@@ -1,0 +1,4939 @@
+{
+  "schema": "vocaflow-prepared-illustration-package@1",
+  "workId": "ozma-of-oz",
+  "title": "Ozma of Oz",
+  "author": "L. Frank Baum",
+  "integrationStatus": "STATIC_ASSETS_AND_CURATORIAL_PACKAGE_PREPARED; NOT_READER_REGISTERED",
+  "source": {
+    "readingSha256": "1e3aed72a7262641dabf59fb279c276a3b4e75ce556be00865830e44c6ac099f",
+    "rawSha256": "fa78b6c997b469a9a236a2841cf463982f6aca0b30283ac28f1fb79d36f5dd60",
+    "chapters": 21,
+    "pages": 70,
+    "rightsScope": "Standard Ebooks U.S. public-domain and digital-contributor CC0 evidence as recorded in source dossier; no Korean publication clearance inferred."
+  },
+  "visualDirection": "Near-future science fantasy across the entire world; creative appearance choices are not textual facts.",
+  "qualityStandardVersion": "vocaflow/illustration-quality@2",
+  "layout": {
+    "readerProxyLevel": 8,
+    "isProductVLevel": false,
+    "staticIllustrationsPerTypesetPage": 1,
+    "displayWidths": [
+      480,
+      720
+    ]
+  },
+  "activationGate": {
+    "bookId": null,
+    "status": "PENDING",
+    "requires": "Existing product book UUID and exact canonical chapter source hashes; explicit rights/publication review remains separate.",
+    "db": "NOT_RUN",
+    "publication": "NOT_RUN",
+    "formalPublicationApproval": "NOT_GRANTED"
+  },
+  "pages": [
+    {
+      "pageId": "c01-p01",
+      "chapter": 1,
+      "chapterTitle": "The Girl in the Chicken-Coop",
+      "sourceSpan": {
+        "startCodepoint": 0,
+        "endCodepoint": 3323,
+        "sha256": "28f48959fe96e72170419e8d6f69c46de1ec649cc0a3861693de5475009c9872",
+        "wordCount": 632,
+        "firstWords": "CHAPTER 1. The Girl in the Chicken-Coop\n\nThe wind blew hard and joggled the water of the ocean, sending ripples across its surface. Then the",
+        "lastWords": "eking of the storm and the creaking of the masts and rigging and trying to keep from bumping into one another when the ship tipped sidewise."
+      },
+      "sceneAction": "A violent ocean storm tips the modern expedition ship sideways. In the dark cabin, Dorothy braces herself among the huddled passengers as waves break past the window.",
+      "sourceAnchor": "so all the passengers stayed huddled up in the dark cabin",
+      "characterIds": [
+        "dorothy-gale"
+      ],
+      "readerValue": "The rolling cabin makes the scale of the storm immediate while Dorothy’s calm steadies the crowded scene.",
+      "visualReinterpretation": true,
+      "qualityStandardVersion": "vocaflow/illustration-quality@2",
+      "reviewStatus": "PASS",
+      "reviewedSizes": [
+        480,
+        720
+      ],
+      "assets": [
+        {
+          "path": "/reading-illustrations/ozma-of-oz/c01-p01-480.webp",
+          "sha256": "51c66d00eef46b5a09151ee9658a3947a2c37bfa8dfd3f7c996cc49eba5e9940",
+          "bytes": 51572,
+          "dimensions": [
+            480,
+            720
+          ]
+        },
+        {
+          "path": "/reading-illustrations/ozma-of-oz/c01-p01-720.webp",
+          "sha256": "f837d9c2e25921f17deb7cf2ee763e0681f1a4afbe17858cb7c49b889381e306",
+          "bytes": 97900,
+          "dimensions": [
+            720,
+            1080
+          ]
+        }
+      ]
+    },
+    {
+      "pageId": "c01-p02",
+      "chapter": 1,
+      "chapterTitle": "The Girl in the Chicken-Coop",
+      "sourceSpan": {
+        "startCodepoint": 3325,
+        "endCodepoint": 6553,
+        "sha256": "e14e8e3418d353c4deb68eb0bbe04da8a3e76a6b0dfe8ffa2cfdbfd0b29f4a6d",
+        "wordCount": 629,
+        "firstWords": "Dorothy had almost fallen asleep when she was aroused with a start to find that Uncle Henry was missing. She couldn't imagine where he had g",
+        "lastWords": " condition; and then, as the coop climbed up to the top of a big wave, she looked eagerly around for the ship from which she had been blown."
+      },
+      "sceneAction": "Dorothy searches the storm-lashed deck for Uncle Henry, grips the rail, then reaches toward the rope-lashed chicken coop; a sudden gust lifts it with her holding the slats.",
+      "sourceAnchor": "it tore away the ropes that held the coop and lifted it high into the air, with Dorothy still clinging to the slats",
+      "characterIds": [
+        "dorothy-gale"
+      ],
+      "readerValue": "A clear diagonal motion and Dorothy’s determined grip turn the accidental separation into a readable moment of peril and courage.",
+      "visualReinterpretation": true,
+      "qualityStandardVersion": "vocaflow/illustration-quality@2",
+      "reviewStatus": "PASS",
+      "reviewedSizes": [
+        480,
+        720
+      ],
+      "assets": [
+        {
+          "path": "/reading-illustrations/ozma-of-oz/c01-p02-480.webp",
+          "sha256": "621c204a077ba88f5f2f72cbd2fcc04c2d980d1d682b897776ff50073abc7605",
+          "bytes": 53224,
+          "dimensions": [
+            480,
+            720
+          ]
+        },
+        {
+          "path": "/reading-illustrations/ozma-of-oz/c01-p02-720.webp",
+          "sha256": "232cc438bcf2135debf754e796d6d76a1d4da1cb9e585ba22820a44a481b7869",
+          "bytes": 100886,
+          "dimensions": [
+            720,
+            1080
+          ]
+        }
+      ]
+    },
+    {
+      "pageId": "c01-p03",
+      "chapter": 1,
+      "chapterTitle": "The Girl in the Chicken-Coop",
+      "sourceSpan": {
+        "startCodepoint": 6555,
+        "endCodepoint": 9382,
+        "sha256": "67f6f64f744346adfee4b61ccdf809a5b83fc473dc35282b53f73a4fbce4d66c",
+        "wordCount": 532,
+        "firstWords": "It was far, far away, by this time. Perhaps no one on board had yet missed her, or knew of her strange adventure. Down into a valley between",
+        "lastWords": "er of the coop, leaned her back against the slats, nodded at the friendly stars before she closed her eyes, and was asleep in half a minute."
+      },
+      "sceneAction": "Alone on the wooden chicken-coop raft, Dorothy rides the now-calming ocean beneath moon and stars, exhausted but composed as she settles to sleep.",
+      "sourceAnchor": "the coop did not toss around any more, but rode the waves more gently",
+      "characterIds": [
+        "dorothy-gale"
+      ],
+      "readerValue": "The image gives the reader a calm breath after danger and shows Dorothy’s resourceful resilience.",
+      "visualReinterpretation": true,
+      "qualityStandardVersion": "vocaflow/illustration-quality@2",
+      "reviewStatus": "PASS",
+      "reviewedSizes": [
+        480,
+        720
+      ],
+      "assets": [
+        {
+          "path": "/reading-illustrations/ozma-of-oz/c01-p03-480.webp",
+          "sha256": "5e494bd8e0bed12d2fbc2b2a90a4052fab27826ac529f2c432b60ec27030dbca",
+          "bytes": 52382,
+          "dimensions": [
+            480,
+            720
+          ]
+        },
+        {
+          "path": "/reading-illustrations/ozma-of-oz/c01-p03-720.webp",
+          "sha256": "e308406567b07bdf873e09ffaee100a8ea2d251e818c31c4c57749aa0e0a9d40",
+          "bytes": 101280,
+          "dimensions": [
+            720,
+            1080
+          ]
+        }
+      ]
+    },
+    {
+      "pageId": "c02-p01",
+      "chapter": 2,
+      "chapterTitle": "The Yellow Hen",
+      "sourceSpan": {
+        "startCodepoint": 9384,
+        "endCodepoint": 12831,
+        "sha256": "855679ba1ded5f19fadf40d1022cc45b796f81af0d549bfc28f1a6c4f5492fe1",
+        "wordCount": 640,
+        "firstWords": "CHAPTER 2. The Yellow Hen\n\nA strange noise awoke Dorothy, who opened her eyes to find that day had dawned and the sun was shining brightly i",
+        "lastWords": "place, with a baker's dozen of eggs under me. That's thirteen, you know, and it's a lucky number for hens. So you may as well eat this egg.\""
+      },
+      "sceneAction": "At sunrise Dorothy wakes inside the slatted coop to the yellow hen’s cackle and sees Billina beside a newly laid egg.",
+      "sourceAnchor": "Why, I've just laid an egg, that's all",
+      "characterIds": [
+        "dorothy-gale",
+        "billina"
+      ],
+      "readerValue": "The contrast between yesterday’s danger and a bright morning, plus the hen’s unexpected presence, adds curiosity and gentle humor.",
+      "visualReinterpretation": true,
+      "qualityStandardVersion": "vocaflow/illustration-quality@2",
+      "reviewStatus": "PASS",
+      "reviewedSizes": [
+        480,
+        720
+      ],
+      "assets": [
+        {
+          "path": "/reading-illustrations/ozma-of-oz/c02-p01-480.webp",
+          "sha256": "1bf6eaacfbe52aa2590ae759dcebcb0c11c7a30ba3cc5d529b6a5e53f1488735",
+          "bytes": 52844,
+          "dimensions": [
+            480,
+            720
+          ]
+        },
+        {
+          "path": "/reading-illustrations/ozma-of-oz/c02-p01-720.webp",
+          "sha256": "29d681e287734d8dd05035da3571b18392ab3df36fc45cbaec818262e73f7a83",
+          "bytes": 101360,
+          "dimensions": [
+            720,
+            1080
+          ]
+        }
+      ]
+    },
+    {
+      "pageId": "c02-p02",
+      "chapter": 2,
+      "chapterTitle": "The Yellow Hen",
+      "sourceSpan": {
+        "startCodepoint": 12833,
+        "endCodepoint": 16268,
+        "sha256": "069dde627b9b6741bd1dc335981e4e4a4fb371b8110cd9b0f3d5659b784e5eb3",
+        "wordCount": 640,
+        "firstWords": "\"Oh, I couldn't poss'bly eat it, unless it was cooked,\" exclaimed Dorothy. \"But I'm much obliged for your kindness, just the same.\"\n\n\"Don't ",
+        "lastWords": "very creature in the barnyard, as well as the people in the house, knew me as 'Bill.' So Bill I've always been called, and Bill is my name.\""
+      },
+      "sceneAction": "Dorothy and the yellow hen talk face to face inside the coop; the hen explains how the farm boy named her Bill, while Dorothy listens with gentle curiosity.",
+      "sourceAnchor": "every creature in the barnyard, as well as the people in the house, knew me as ‘Bill’",
+      "characterIds": [
+        "dorothy-gale",
+        "billina"
+      ],
+      "readerValue": "Expressive eye contact and their mismatched seriousness make the first conversation charming and memorable.",
+      "visualReinterpretation": true,
+      "qualityStandardVersion": "vocaflow/illustration-quality@2",
+      "reviewStatus": "PASS",
+      "reviewedSizes": [
+        480,
+        720
+      ],
+      "assets": [
+        {
+          "path": "/reading-illustrations/ozma-of-oz/c02-p02-480.webp",
+          "sha256": "81e0f8ffeeb8a206617b9be17f716721c6c0bd3d55500b042c4bc222c82a0056",
+          "bytes": 52706,
+          "dimensions": [
+            480,
+            720
+          ]
+        },
+        {
+          "path": "/reading-illustrations/ozma-of-oz/c02-p02-720.webp",
+          "sha256": "2d22be8836a1eb0fbfee6b50c81d76b5b8547db47cfe87ca5ce3763d43f0a237",
+          "bytes": 101642,
+          "dimensions": [
+            720,
+            1080
+          ]
+        }
+      ]
+    },
+    {
+      "pageId": "c02-p03",
+      "chapter": 2,
+      "chapterTitle": "The Yellow Hen",
+      "sourceSpan": {
+        "startCodepoint": 16270,
+        "endCodepoint": 19699,
+        "sha256": "e9829066dcb14b7dd40d6a58bd9ba69850fd8aaad6a45ce64692981b6f848b75",
+        "wordCount": 625,
+        "firstWords": "\"But it's all wrong, you know,\" declared Dorothy, earnestly; \"and, if you don't mind, I shall call you 'Billina.' Putting the 'eena' on the ",
+        "lastWords": "couldn't be any metal on this wild, deserted seashore,\" persisted the girl. \"Where's the place? I'll dig it up, and prove to you I'm right.\""
+      },
+      "sceneAction": "Dorothy gives the hen the name Billina and the pair look toward the approaching shore; Dorothy studies the sand and insists she will dig for the metal she believes is there.",
+      "sourceAnchor": "I shall call you ‘Billina.’ Putting the ‘eena’ on the end makes it a girl’s name",
+      "characterIds": [
+        "dorothy-gale",
+        "billina"
+      ],
+      "readerValue": "The shared naming moment turns a chance meeting into friendship and plants a small discovery question.",
+      "visualReinterpretation": true,
+      "qualityStandardVersion": "vocaflow/illustration-quality@2",
+      "reviewStatus": "PASS",
+      "reviewedSizes": [
+        480,
+        720
+      ],
+      "assets": [
+        {
+          "path": "/reading-illustrations/ozma-of-oz/c02-p03-480.webp",
+          "sha256": "8cc29b3d88f4af0f0d7dd8daaab3ba62a741d5cbd7d588dedb3cd137320d3285",
+          "bytes": 53246,
+          "dimensions": [
+            480,
+            720
+          ]
+        },
+        {
+          "path": "/reading-illustrations/ozma-of-oz/c02-p03-720.webp",
+          "sha256": "e7f8bcbb03ba34d6a1dbc97ab88f4e9f1abbf1b8ff26f235646cfc0d3bd16275",
+          "bytes": 100482,
+          "dimensions": [
+            720,
+            1080
+          ]
+        }
+      ]
+    },
+    {
+      "pageId": "c02-p04",
+      "chapter": 2,
+      "chapterTitle": "The Yellow Hen",
+      "sourceSpan": {
+        "startCodepoint": 19701,
+        "endCodepoint": 21024,
+        "sha256": "c5c553e14288f9736fa86320b3668ff8582fb57c585e0dc58264f6237b9079c3",
+        "wordCount": 253,
+        "firstWords": "Billina showed her the place where she had \"stubbed her bill,\" as she expressed it, and Dorothy dug away the sand until she felt something h",
+        "lastWords": " stockings, which the sun had fully dried.\n\n\"I b'lieve, Billina,\" she said, \"I'll have a look 'round, and see if I can find some breakfast.\""
+      },
+      "sceneAction": "Dorothy digs in the sand where Billina points, uncovers a large golden key, and wonders what it unlocks without revealing its later use.",
+      "sourceAnchor": "discovered it to be a large sized golden key",
+      "characterIds": [
+        "dorothy-gale",
+        "billina"
+      ],
+      "readerValue": "Hands, beak, and the half-revealed golden key create a small discovery that invites the reader to wonder what it unlocks.",
+      "visualReinterpretation": true,
+      "qualityStandardVersion": "vocaflow/illustration-quality@2",
+      "reviewStatus": "PASS",
+      "reviewedSizes": [
+        480,
+        720
+      ],
+      "assets": [
+        {
+          "path": "/reading-illustrations/ozma-of-oz/c02-p04-480.webp",
+          "sha256": "c294374bb9d077ba8f4169476a9d4db9dc72d6a25df437fdf8b3e4a2ec76f680",
+          "bytes": 52562,
+          "dimensions": [
+            480,
+            720
+          ]
+        },
+        {
+          "path": "/reading-illustrations/ozma-of-oz/c02-p04-720.webp",
+          "sha256": "ec36f9a56fdb5e684ce7d39d44e406b5bc973c2be9cd77143d7379a0cfef6ca8",
+          "bytes": 101598,
+          "dimensions": [
+            720,
+            1080
+          ]
+        }
+      ]
+    },
+    {
+      "pageId": "c03-p01",
+      "chapter": 3,
+      "chapterTitle": "Letters in the Sand",
+      "sourceSpan": {
+        "startCodepoint": 21026,
+        "endCodepoint": 24529,
+        "sha256": "7a833acc3cf91983f6651dc7e27208f786772a82fe8c63be800965c425a502bc",
+        "wordCount": 620,
+        "firstWords": "CHAPTER 3. Letters in the Sand\n\nWalking a little way back from the water's edge, toward the grove of trees, Dorothy came to a flat stretch o",
+        "lastWords": "d off the side of the box; but Dorothy found them all to be delicious, and she ate every bit of luncheon in the box before she had finished."
+      },
+      "sceneAction": "Dorothy crouches to study strange large marks in the sand while Billina stands beside her; a grove with fantastical trees bearing closed lunch boxes is visible farther back. The marks are not legible text.",
+      "sourceAnchor": "these words were written in the sand: “Beware the Wheelers!”",
+      "characterIds": [
+        "dorothy-gale",
+        "billina"
+      ],
+      "readerValue": "The contrast between an unexplained warning and impossible food-bearing trees invites curiosity without answering what the warning means.",
+      "visualReinterpretation": true,
+      "qualityStandardVersion": "vocaflow/illustration-quality@2",
+      "reviewStatus": "PASS",
+      "reviewedSizes": [
+        480,
+        720
+      ],
+      "assets": [
+        {
+          "path": "/reading-illustrations/ozma-of-oz/c03-p01-480.webp",
+          "sha256": "ae768fccc44c178fda909d638a5dc949b7a8b0865d21816b5c3c655219bfecb0",
+          "bytes": 52522,
+          "dimensions": [
+            480,
+            720
+          ]
+        },
+        {
+          "path": "/reading-illustrations/ozma-of-oz/c03-p01-720.webp",
+          "sha256": "f38c8a9ad25bedbef50c5146586439577935d2dfe2e3291de0b5ae4a35415c18",
+          "bytes": 102170,
+          "dimensions": [
+            720,
+            1080
+          ]
+        }
+      ]
+    },
+    {
+      "pageId": "c03-p02",
+      "chapter": 3,
+      "chapterTitle": "Letters in the Sand",
+      "sourceSpan": {
+        "startCodepoint": 24531,
+        "endCodepoint": 27988,
+        "sha256": "e8bdf93e2759c430c68199cec69801fdac4a073d8cda4c20c7a7dd7af1f9bcf5",
+        "wordCount": 621,
+        "firstWords": "\"A lunch isn't 'zactly breakfast,\" she said to Billina, who sat beside her curiously watching. \"But when one is hungry one can eat even supp",
+        "lastWords": "nd: 'Beware the Wheelers'? Run, I tell you⁠--run!\"\n\nSo Dorothy ran, and the Wheeler gave a sharp, wild cry and came after her in full chase."
+      },
+      "sceneAction": "A single Wheeler pursues Dorothy as she runs toward the rocky mound, carrying the heavy dinner-pail; Billina is just ahead, guiding her toward cover.",
+      "sourceAnchor": "So Dorothy ran, and the Wheeler gave a sharp, wild cry and came after her in full chase.",
+      "characterIds": [
+        "dorothy-gale",
+        "billina",
+        "one unidentified Wheeler"
+      ],
+      "readerValue": "The chase direction and dinner-pail make the danger and Dorothy’s immediate problem easy to read.",
+      "visualReinterpretation": true,
+      "qualityStandardVersion": "vocaflow/illustration-quality@2",
+      "reviewStatus": "PASS",
+      "reviewedSizes": [
+        480,
+        720
+      ],
+      "assets": [
+        {
+          "path": "/reading-illustrations/ozma-of-oz/c03-p02-480.webp",
+          "sha256": "e6f0ca6f197415f803949aa85d17af70d659676044946fe0549c4cabb5313212",
+          "bytes": 52736,
+          "dimensions": [
+            480,
+            720
+          ]
+        },
+        {
+          "path": "/reading-illustrations/ozma-of-oz/c03-p02-720.webp",
+          "sha256": "72734ac8e8ffb9660424d28b3b9105ce13a39b62cb5bff5b961e1212ea3731ea",
+          "bytes": 102198,
+          "dimensions": [
+            720,
+            1080
+          ]
+        }
+      ]
+    },
+    {
+      "pageId": "c03-p03",
+      "chapter": 3,
+      "chapterTitle": "Letters in the Sand",
+      "sourceSpan": {
+        "startCodepoint": 27990,
+        "endCodepoint": 30862,
+        "sha256": "d8bbe1cf40b0985a31cc0c9eb83df779e6ca2c0a9df9c77fb9507d71c4a83dea",
+        "wordCount": 516,
+        "firstWords": "Looking over her shoulder as she ran, the girl now saw a great procession of Wheelers emerging from the forest⁠--dozens and dozens of them⁠-",
+        "lastWords": " the yellow hen. \"We are safe from the Wheelers until we starve to death, anyhow; and before that time comes a good many things can happen.\""
+      },
+      "sceneAction": "Dorothy and Billina scramble among loose jagged rocks to the mound’s summit while a crowd of Wheelers advances below; the pair reach a sheltered rocky nook.",
+      "sourceAnchor": "We are safe from the Wheelers until we starve to death",
+      "characterIds": [
+        "dorothy-gale",
+        "billina",
+        "Wheelers (group, source-grounded)"
+      ],
+      "readerValue": "A strong height contrast shows the friends’ narrow refuge and the uneasy pause after the chase.",
+      "visualReinterpretation": true,
+      "qualityStandardVersion": "vocaflow/illustration-quality@2",
+      "reviewStatus": "PASS",
+      "reviewedSizes": [
+        480,
+        720
+      ],
+      "assets": [
+        {
+          "path": "/reading-illustrations/ozma-of-oz/c03-p03-480.webp",
+          "sha256": "78a6abe73148c564b10a21aba452eefd5930f6675bc5b8501b60b6dedd8243aa",
+          "bytes": 52950,
+          "dimensions": [
+            480,
+            720
+          ]
+        },
+        {
+          "path": "/reading-illustrations/ozma-of-oz/c03-p03-720.webp",
+          "sha256": "0a7ba407f1e925f1778c91bca4f38c2db6ded5d8e5390d5633916c3da0bc77f4",
+          "bytes": 101966,
+          "dimensions": [
+            720,
+            1080
+          ]
+        }
+      ]
+    },
+    {
+      "pageId": "c04-p01",
+      "chapter": 4,
+      "chapterTitle": "Tik-Tok the Machine Man",
+      "sourceSpan": {
+        "startCodepoint": 30864,
+        "endCodepoint": 34355,
+        "sha256": "7ba3136535030879b15a7cb7e247118aa0b61120dffce168ff436e47f1ffb1c8",
+        "wordCount": 658,
+        "firstWords": "CHAPTER 4. Tik-Tok the Machine Man\n\nAfter an hour or so most of the band of Wheelers rolled back into the forest, leaving only three of thei",
+        "lastWords": "mor worn by knights in days of old. He stood perfectly still, and where the light struck upon his form it glittered as if made of pure gold."
+      },
+      "sceneAction": "Dorothy uses the golden key in a round keyhole and the face of a large rock swings outward like a door; inside the dark chamber stands an unmoving copper mechanical man while Billina peers from a nearby rock.",
+      "sourceAnchor": "the face of the rock fell outward, like a door on hinges, and revealed a small dark chamber just inside",
+      "characterIds": [
+        "dorothy-gale",
+        "billina",
+        "tik-tok"
+      ],
+      "readerValue": "The golden key, hidden doorway and silent figure form a clear discovery sequence without revealing what Tik-Tok can do.",
+      "visualReinterpretation": true,
+      "qualityStandardVersion": "vocaflow/illustration-quality@2",
+      "reviewStatus": "PASS",
+      "reviewedSizes": [
+        480,
+        720
+      ],
+      "assets": [
+        {
+          "path": "/reading-illustrations/ozma-of-oz/c04-p01-480.webp",
+          "sha256": "8cad0933cd5afc6827193f12da65ee7d6cb1bf7a516c61f144760d79ef1039fc",
+          "bytes": 52720,
+          "dimensions": [
+            480,
+            720
+          ]
+        },
+        {
+          "path": "/reading-illustrations/ozma-of-oz/c04-p01-720.webp",
+          "sha256": "578e1cc16b861c3afe9471a1c35a96aaedd46e0ff9e1bf064c2a0eb25304ddf4",
+          "bytes": 100376,
+          "dimensions": [
+            720,
+            1080
+          ]
+        }
+      ]
+    },
+    {
+      "pageId": "c04-p02",
+      "chapter": 4,
+      "chapterTitle": "Tik-Tok the Machine Man",
+      "sourceSpan": {
+        "startCodepoint": 34357,
+        "endCodepoint": 37827,
+        "sha256": "04171e31f890eebdbeaac98d2d8e87cb4fc837aa99adecce357cef98a7ccb129",
+        "wordCount": 627,
+        "firstWords": "\"Don't be frightened,\" called Billina, from her perch. \"It isn't alive.\"\n\n\"I see it isn't,\" replied the girl, drawing a long breath.\n\n\"It is",
+        "lastWords": "iately the clockwork man said, without moving any part of his body except his lips:\n\n\"Good morn-ing, lit-tle girl. Good morn-ing, Mrs. Hen.\""
+      },
+      "sceneAction": "Dorothy has wound Tik-Tok’s speaking mechanism; the copper mechanical man moves only his lips to greet her while Billina watches from a rock perch.",
+      "sourceAnchor": "Good morn-ing, lit-tle girl. Good morn-ing, Mrs. Hen.",
+      "characterIds": [
+        "dorothy-gale",
+        "billina",
+        "tik-tok"
+      ],
+      "readerValue": "The first tiny movement after separate winding makes Tik-Tok’s mechanical constraint understandable and charming.",
+      "visualReinterpretation": true,
+      "qualityStandardVersion": "vocaflow/illustration-quality@2",
+      "reviewStatus": "PASS",
+      "reviewedSizes": [
+        480,
+        720
+      ],
+      "assets": [
+        {
+          "path": "/reading-illustrations/ozma-of-oz/c04-p02-480.webp",
+          "sha256": "417413c32bc3d5b6f9463680aaed30d1eca32cb462ba705f3901eb23f1e50f95",
+          "bytes": 52694,
+          "dimensions": [
+            480,
+            720
+          ]
+        },
+        {
+          "path": "/reading-illustrations/ozma-of-oz/c04-p02-720.webp",
+          "sha256": "13a7c8760ed3cfaaa77fce6b6a4e76bb6ae099c8ebd5fd1ddcfdcabb9dff28dc",
+          "bytes": 102058,
+          "dimensions": [
+            720,
+            1080
+          ]
+        }
+      ]
+    },
+    {
+      "pageId": "c04-p03",
+      "chapter": 4,
+      "chapterTitle": "Tik-Tok the Machine Man",
+      "sourceSpan": {
+        "startCodepoint": 37829,
+        "endCodepoint": 41601,
+        "sha256": "7bc0cdd7fa23d4a6baa6fa993acbc90bd80325ff54f70736b70a43684e14d6ca",
+        "wordCount": 685,
+        "firstWords": "The words sounded a little hoarse and creakey, and they were uttered all in the same tone, without any change of expression whatever; but bo",
+        "lastWords": "Do you lay your egg very early?\" asked Dorothy.\n\n\"About eight o'clock,\" said Billina. \"And everybody ought to be up by that time, I'm sure.\""
+      },
+      "sceneAction": "Dorothy winds Tik-Tok’s action mechanism; he moves in a stiff, jerky manner out through the rock chamber, bows, and identifies himself as Tik-Tok while Dorothy and Billina watch.",
+      "sourceAnchor": "So she wound up Number Three, and at once the copper man",
+      "characterIds": [
+        "dorothy-gale",
+        "billina",
+        "tik-tok"
+      ],
+      "readerValue": "The key causes a visibly stiff mechanical action, establishing both Tik-Tok’s charm and his need to stay wound.",
+      "visualReinterpretation": true,
+      "qualityStandardVersion": "vocaflow/illustration-quality@2",
+      "reviewStatus": "PASS",
+      "reviewedSizes": [
+        480,
+        720
+      ],
+      "assets": [
+        {
+          "path": "/reading-illustrations/ozma-of-oz/c04-p03-480.webp",
+          "sha256": "8b780177f80cda5f25f2e4015c96163af4a410def5189114a73088cafc744c0d",
+          "bytes": 53158,
+          "dimensions": [
+            480,
+            720
+          ]
+        },
+        {
+          "path": "/reading-illustrations/ozma-of-oz/c04-p03-720.webp",
+          "sha256": "21342f504eb3e5bf969511a006989508fa4dfb359c6d32b3a31ed13d9cfa5fbd",
+          "bytes": 100696,
+          "dimensions": [
+            720,
+            1080
+          ]
+        }
+      ]
+    },
+    {
+      "pageId": "c05-p01",
+      "chapter": 5,
+      "chapterTitle": "Dorothy Opens the Dinner-Pail",
+      "sourceSpan": {
+        "startCodepoint": 41603,
+        "endCodepoint": 45086,
+        "sha256": "6cb60f83a6fef57ff1ef8818b8fd221d21de8f8553087b284c608cadd9cf6d6d",
+        "wordCount": 639,
+        "firstWords": "CHAPTER 5. Dorothy Opens the Dinner-Pail\n\n\"Now Tik-Tok,\" said Dorothy, \"the first thing to be done is to find a way for us to escape from th",
+        "lastWords": "ins. Singularly enough, the nuts in this dinner-pail grew already cracked, so that Dorothy had no trouble in picking out their meats to eat."
+      },
+      "sceneAction": "Tik-Tok runs down mid-sentence and freezes with one arm raised; Dorothy and Billina look for his lost key among the rocks, with the dinner-pail nearby.",
+      "sourceAnchor": "he became motionless, with one arm in the air and the other held stiffly before him",
+      "characterIds": [
+        "dorothy-gale",
+        "billina",
+        "tik-tok"
+      ],
+      "readerValue": "A frozen mid-gesture makes the machine’s winding limit visible, while the tiny lost key creates a clear practical problem.",
+      "visualReinterpretation": true,
+      "qualityStandardVersion": "vocaflow/illustration-quality@2",
+      "reviewStatus": "PASS",
+      "reviewedSizes": [
+        480,
+        720
+      ],
+      "assets": [
+        {
+          "path": "/reading-illustrations/ozma-of-oz/c05-p01-480.webp",
+          "sha256": "b7ef6a260ea88b2102f87b5ee712761f1ed59aa10316cd139ff206be581e66a8",
+          "bytes": 52632,
+          "dimensions": [
+            480,
+            720
+          ]
+        },
+        {
+          "path": "/reading-illustrations/ozma-of-oz/c05-p01-720.webp",
+          "sha256": "c3abeeb33d762bdf139ffeee35d54ca699ae5507d5a4f70842570c3ab5cd5b0d",
+          "bytes": 102116,
+          "dimensions": [
+            720,
+            1080
+          ]
+        }
+      ]
+    },
+    {
+      "pageId": "c05-p02",
+      "chapter": 5,
+      "chapterTitle": "Dorothy Opens the Dinner-Pail",
+      "sourceSpan": {
+        "startCodepoint": 45088,
+        "endCodepoint": 48591,
+        "sha256": "69353490e241046e957ef8b2c1098a2d19d3fba087b9fa440e30739cf8b9b09b",
+        "wordCount": 633,
+        "firstWords": "She spread the feast upon the rock beside her and began her dinner, first offering some of it to Tik-Tok, who declined because, as he said, ",
+        "lastWords": "lfway around, in order to think without being disturbed.\n\n\"The best thinker I ever knew,\" said Dorothy to the yellow hen, \"was a scarecrow.\""
+      },
+      "sceneAction": "Dorothy turns the dinner-pail over to inspect its base while Tik-Tok explains where the pail trees belong; Billina stays near the food but declines it.",
+      "sourceAnchor": "Dorothy turned the pail over, and at once discovered the royal mark upon it",
+      "characterIds": [
+        "dorothy-gale",
+        "billina",
+        "tik-tok"
+      ],
+      "readerValue": "Dorothy’s close inspection connects the strange food to Ev’s royal family and sets up the larger mystery.",
+      "visualReinterpretation": true,
+      "qualityStandardVersion": "vocaflow/illustration-quality@2",
+      "reviewStatus": "PASS",
+      "reviewedSizes": [
+        480,
+        720
+      ],
+      "assets": [
+        {
+          "path": "/reading-illustrations/ozma-of-oz/c05-p02-480.webp",
+          "sha256": "ab11be1f4269b2c91b435a3fa380a87252ad08e8df94b0467332b2973f635bb9",
+          "bytes": 53190,
+          "dimensions": [
+            480,
+            720
+          ]
+        },
+        {
+          "path": "/reading-illustrations/ozma-of-oz/c05-p02-720.webp",
+          "sha256": "7d2235e6aee21dd1b30be6a05befd5fc7bb61c683b70b768ed7ace5c657c661d",
+          "bytes": 101496,
+          "dimensions": [
+            720,
+            1080
+          ]
+        }
+      ]
+    },
+    {
+      "pageId": "c05-p03",
+      "chapter": 5,
+      "chapterTitle": "Dorothy Opens the Dinner-Pail",
+      "sourceSpan": {
+        "startCodepoint": 48593,
+        "endCodepoint": 51517,
+        "sha256": "73199e06b4d78a99b007f13448af0acc558157535ea330c22ec53f42e2688997",
+        "wordCount": 536,
+        "firstWords": "\"Nonsense!\" snapped Billina.\n\n\"It is true,\" declared Dorothy. \"I met him in the Land of Oz, and he travelled with me to the city of the grea",
+        "lastWords": "re you will be more com-for-ta-ble, and also I will pro-tect you from the Wheel-ers.\"\n\n\"All right,\" answered Dorothy, promptly. \"I'm ready!\""
+      },
+      "sceneAction": "Dorothy defends her stories about Oz while Billina looks skeptical and Tik-Tok turns back to think; no absent Oz characters appear in the scene.",
+      "sourceAnchor": "Oz-ma of Oz",
+      "characterIds": [
+        "dorothy-gale",
+        "billina",
+        "tik-tok"
+      ],
+      "readerValue": "The three distinct reactions—Dorothy’s certainty, Billina’s skepticism, and Tik-Tok’s measured explanation—give the conversation gentle humor.",
+      "visualReinterpretation": true,
+      "qualityStandardVersion": "vocaflow/illustration-quality@2",
+      "reviewStatus": "PASS",
+      "reviewedSizes": [
+        480,
+        720
+      ],
+      "assets": [
+        {
+          "path": "/reading-illustrations/ozma-of-oz/c05-p03-480.webp",
+          "sha256": "8e75e80ece4a862b50d03d1fca9a3f82a7ffbe46b670385403ff3366d5fe0eaa",
+          "bytes": 53192,
+          "dimensions": [
+            480,
+            720
+          ]
+        },
+        {
+          "path": "/reading-illustrations/ozma-of-oz/c05-p03-720.webp",
+          "sha256": "ce9f86505e73a5c79b548ec7cb5bc17d106ce05b9b415daf9040d1d99bd5ad04",
+          "bytes": 100900,
+          "dimensions": [
+            720,
+            1080
+          ]
+        }
+      ]
+    },
+    {
+      "pageId": "c06-p01",
+      "chapter": 6,
+      "chapterTitle": "The Heads of Langwidere",
+      "sourceSpan": {
+        "startCodepoint": 51519,
+        "endCodepoint": 55084,
+        "sha256": "8495633889c2b879e295003452ca59a1a4cc741db51f20f97176e87ff7792c01",
+        "wordCount": 646,
+        "firstWords": "CHAPTER 6. The Heads of Langwidere\n\nThey walked slowly down the path between the rocks, Tik-Tok going first, Dorothy following him, and the ",
+        "lastWords": "ratch or e-ven pull hair. Nor have you an-y feet to kick with. All you can do is to yell and shout, and that does not hurt an-y-one at all.\""
+      },
+      "sceneAction": "Tik-Tok swings the dinner-pail to fend off the Wheelers and holds their fallen leader by the jacket while Dorothy clutches Billina protectively.",
+      "sourceAnchor": "Tik-Tok swung the tin dinner-pail and struck the Wheeler",
+      "characterIds": [
+        "dorothy-gale",
+        "billina",
+        "tik-tok",
+        "wheeler-group",
+        "wheeler-leader"
+      ],
+      "readerValue": "A noisy but non-graphic reversal shows Tik-Tok protecting his companions and the pail becoming an improvised tool.",
+      "visualReinterpretation": true,
+      "qualityStandardVersion": "vocaflow/illustration-quality@2",
+      "reviewStatus": "PASS",
+      "reviewedSizes": [
+        480,
+        720
+      ],
+      "assets": [
+        {
+          "path": "/reading-illustrations/ozma-of-oz/c06-p01-480.webp",
+          "sha256": "da29562caf9075150fc73c54435a38c228eb889c4bb4c9cc21fc7e1e2be1f33d",
+          "bytes": 52840,
+          "dimensions": [
+            480,
+            720
+          ]
+        },
+        {
+          "path": "/reading-illustrations/ozma-of-oz/c06-p01-720.webp",
+          "sha256": "41df9bda8fd8e1b574cbf28e8fb13bdab61d32626943fb24e4d4fb5ab803867b",
+          "bytes": 100592,
+          "dimensions": [
+            720,
+            1080
+          ]
+        }
+      ]
+    },
+    {
+      "pageId": "c06-p02",
+      "chapter": 6,
+      "chapterTitle": "The Heads of Langwidere",
+      "sourceSpan": {
+        "startCodepoint": 55086,
+        "endCodepoint": 58587,
+        "sha256": "523199a943b0aebfa83b405219f71038cc2e5d422b9f75c30911c48bb27c27f2",
+        "wordCount": 630,
+        "firstWords": "The Wheeler burst into a flood of tears, to Dorothy's great surprise.\n\n\"Now I and my people are ruined forever!\" he sobbed; \"for you have di",
+        "lastWords": "were many fruit trees and green fields, with pretty farmhouses scattered here and there and broad, smooth roads that led in every direction."
+      },
+      "sceneAction": "The Wheeler leader tearfully admits the group’s intimidation is a pretense while Dorothy listens sympathetically; the party walks from the forest toward Ev’s green valley.",
+      "sourceAnchor": "The Wheeler burst into a flood of tears",
+      "characterIds": [
+        "dorothy-gale",
+        "billina",
+        "tik-tok",
+        "wheeler-leader"
+      ],
+      "readerValue": "The contrast between a frightened boastful leader and Dorothy’s sympathy adds humor and nuance before the new landscape opens.",
+      "visualReinterpretation": true,
+      "qualityStandardVersion": "vocaflow/illustration-quality@2",
+      "reviewStatus": "PASS",
+      "reviewedSizes": [
+        480,
+        720
+      ],
+      "assets": [
+        {
+          "path": "/reading-illustrations/ozma-of-oz/c06-p02-480.webp",
+          "sha256": "89b88dbf6a451366ea74bdb5d8311d03f01c210bf5bc5a6b10cc6e8bda741fa2",
+          "bytes": 52424,
+          "dimensions": [
+            480,
+            720
+          ]
+        },
+        {
+          "path": "/reading-illustrations/ozma-of-oz/c06-p02-720.webp",
+          "sha256": "f00fb54551f0de4c450ad20bb691c1f5fb5190f120b7c03522c8e7e4481dd2f5",
+          "bytes": 100574,
+          "dimensions": [
+            720,
+            1080
+          ]
+        }
+      ]
+    },
+    {
+      "pageId": "c06-p03",
+      "chapter": 6,
+      "chapterTitle": "The Heads of Langwidere",
+      "sourceSpan": {
+        "startCodepoint": 58589,
+        "endCodepoint": 62242,
+        "sha256": "adfb005b187c7d8299d4dbb878ea96b431dfbf9cb949017807400365cd49d16a",
+        "wordCount": 637,
+        "firstWords": "In the center of this lovely vale, about a mile from where our friends were standing, rose the tall spires of the royal palace, which glitte",
+        "lastWords": "d and withdrew, going through several passages and mounting two marble stairways before she came to the apartments occupied by her mistress."
+      },
+      "sceneAction": "Dorothy, Billina, and Tik-Tok escort the restrained human Wheeler toward the locked near-future palace; the Wheeler points the way, with wheel-shaped hands and feet clearly visible.",
+      "sourceAnchor": "In the center of this lovely vale",
+      "characterIds": [
+        "dorothy-gale",
+        "billina",
+        "tik-tok",
+        "wheeler-leader"
+      ],
+      "readerValue": "The open palace vista rewards the journey while the locked door adds a small navigational puzzle.",
+      "visualReinterpretation": true,
+      "qualityStandardVersion": "vocaflow/illustration-quality@2",
+      "reviewStatus": "PASS",
+      "reviewedSizes": [
+        480,
+        720
+      ],
+      "assets": [
+        {
+          "path": "/reading-illustrations/ozma-of-oz/c06-p03-480.webp",
+          "sha256": "fd41cbea944a6240269904449184fa8b1d3e2c3dce7ab39ce261c5bcfb7d2995",
+          "bytes": 52498,
+          "dimensions": [
+            480,
+            720
+          ]
+        },
+        {
+          "path": "/reading-illustrations/ozma-of-oz/c06-p03-720.webp",
+          "sha256": "e124867d6358406bc16e896b0a10c5a94ae4491385243b3f604ec389fed11fe0",
+          "bytes": 102168,
+          "dimensions": [
+            720,
+            1080
+          ]
+        }
+      ]
+    },
+    {
+      "pageId": "c06-p04",
+      "chapter": 6,
+      "chapterTitle": "The Heads of Langwidere",
+      "sourceSpan": {
+        "startCodepoint": 62244,
+        "endCodepoint": 66062,
+        "sha256": "0d670d73aeec5310a0f59a05d0594e7293fbaf0036fe6d0cfdee42373c446c7f",
+        "wordCount": 677,
+        "firstWords": "Princess Langwidere's sitting-room was panelled with great mirrors, which reached from the ceiling to the floor; also the ceiling was compos",
+        "lastWords": "ey might be most charming, and one or two heads had freckles upon the faces to contrast the better with the brilliancy of their complexions."
+      },
+      "sceneAction": "Princess Langwidere admires her current living human face in a room of floor-to-ceiling mirrors while her attendant Nanda announces visitors; show one head attached normally, with no detached heads or transformation.",
+      "sourceAnchor": "Princess Langwidere's sitting-room was panelled",
+      "characterIds": [
+        "langwidere"
+      ],
+      "readerValue": "Repeated reflections make Langwidere’s vanity visually playful and introduce her striking mirror-filled world.",
+      "visualReinterpretation": true,
+      "qualityStandardVersion": "vocaflow/illustration-quality@2",
+      "reviewStatus": "PASS",
+      "reviewedSizes": [
+        480,
+        720
+      ],
+      "assets": [
+        {
+          "path": "/reading-illustrations/ozma-of-oz/c06-p04-480.webp",
+          "sha256": "690d1e558644c8bbc29084e6336da6beeafe4350a84626ef3dc52ff4f93f2242",
+          "bytes": 52924,
+          "dimensions": [
+            480,
+            720
+          ]
+        },
+        {
+          "path": "/reading-illustrations/ozma-of-oz/c06-p04-720.webp",
+          "sha256": "0b64d5cc5ed37038ddbc3bd7f045cf30d429767db47b9090b19afd02c2d251a9",
+          "bytes": 100950,
+          "dimensions": [
+            720,
+            1080
+          ]
+        }
+      ]
+    },
+    {
+      "pageId": "c06-p05",
+      "chapter": 6,
+      "chapterTitle": "The Heads of Langwidere",
+      "sourceSpan": {
+        "startCodepoint": 66064,
+        "endCodepoint": 69649,
+        "sha256": "8fea8a562c3d12750cb4f2b57d61c82d71fc266316c62b58d67aa3367523b19d",
+        "wordCount": 641,
+        "firstWords": "One key unlocked all the velvet cupboards containing these treasures⁠--a curious key carved from a single bloodred ruby⁠--and this was faste",
+        "lastWords": "e reply.\n\n\"Then,\" said Langwidere, \"I shall lock you up in a tower until you decide to obey me. Nanda,\" turning to her maid, \"call my army.\""
+      },
+      "sceneAction": "In a sleek mirrored dressing cabinet, Langwidere uses the ruby key on a numbered cupboard and changes from one human head to another as she chooses her appearance; Dorothy, Tik-Tok, and Billina wait as guests, with no gore or injury.",
+      "sourceAnchor": "One key unlocked all the velvet cupboards",
+      "characterIds": [
+        "langwidere",
+        "dorothy-gale",
+        "billina",
+        "tik-tok"
+      ],
+      "readerValue": "The impossible head-changing rule creates uncanny surprise, while the ruby key is a crisp visual clue.",
+      "visualReinterpretation": true,
+      "qualityStandardVersion": "vocaflow/illustration-quality@2",
+      "reviewStatus": "PASS",
+      "reviewedSizes": [
+        480,
+        720
+      ],
+      "assets": [
+        {
+          "path": "/reading-illustrations/ozma-of-oz/c06-p05-480.webp",
+          "sha256": "3e821b70dcdde27158af7158afbc6e7af8d3779c99310524c45dc1a9b57b108c",
+          "bytes": 52986,
+          "dimensions": [
+            480,
+            720
+          ]
+        },
+        {
+          "path": "/reading-illustrations/ozma-of-oz/c06-p05-720.webp",
+          "sha256": "f891c369bd36822eee3789f7a08f0aa1e17b43c81bbeb7540270b14716e4c49a",
+          "bytes": 101668,
+          "dimensions": [
+            720,
+            1080
+          ]
+        }
+      ]
+    },
+    {
+      "pageId": "c06-p06",
+      "chapter": 6,
+      "chapterTitle": "The Heads of Langwidere",
+      "sourceSpan": {
+        "startCodepoint": 69651,
+        "endCodepoint": 72240,
+        "sha256": "7bc2af6602fe3a2f0a745ae72ab02e6de80fe9e34bcdd868e9131a80b2b055d6",
+        "wordCount": 459,
+        "firstWords": "Nanda rang a silver bell, and at once a big fat colonel in a bright red uniform entered the room, followed by ten lean soldiers, who all loo",
+        "lastWords": "ed Langwidere, \"I will not fry the hen, but keep her to lay eggs; and if she doesn't do her duty I'll have her drowned in the horse trough.\""
+      },
+      "sceneAction": "Tik-Tok swings the dinner-pail during the non-graphic palace fight while guards tumble; Dorothy is held and Billina is safe, capturing an earlier action beat before Tik-Tok runs down later on this same page.",
+      "sourceAnchor": "Tik-Tok raised his dinner-pail",
+      "characterIds": [
+        "dorothy-gale",
+        "billina",
+        "tik-tok",
+        "langwidere"
+      ],
+      "readerValue": "Fast, non-graphic slapstick turns Tik-Tok’s useful strength into suspense when his winding limit interrupts the rescue.",
+      "visualReinterpretation": true,
+      "qualityStandardVersion": "vocaflow/illustration-quality@2",
+      "reviewStatus": "PASS",
+      "reviewedSizes": [
+        480,
+        720
+      ],
+      "assets": [
+        {
+          "path": "/reading-illustrations/ozma-of-oz/c06-p06-480.webp",
+          "sha256": "38c9db975af78edf7a3bc9b66845d9f9eb4becf0086ba05cbc67eac924a43afa",
+          "bytes": 52878,
+          "dimensions": [
+            480,
+            720
+          ]
+        },
+        {
+          "path": "/reading-illustrations/ozma-of-oz/c06-p06-720.webp",
+          "sha256": "9122d4af24203c98a89d2e466ca627fc877f91072dfdcb82b35bfab31a3e538f",
+          "bytes": 100700,
+          "dimensions": [
+            720,
+            1080
+          ]
+        }
+      ]
+    },
+    {
+      "pageId": "c07-p01",
+      "chapter": 7,
+      "chapterTitle": "Ozma of Oz to the Rescue",
+      "sourceSpan": {
+        "startCodepoint": 72242,
+        "endCodepoint": 75672,
+        "sha256": "c7ce621bc099bff0468171b2a129c9e56b9f5cb7e3bc64c9fd450dbdd680ee82",
+        "wordCount": 630,
+        "firstWords": "CHAPTER 7. Ozma of Oz to the Rescue\n\nNanda brought Dorothy bread and water for her supper and she slept upon a hard stone couch with a singl",
+        "lastWords": "ld friend the Scarecrow, riding calmly astride a wooden Saw Horse, which pranced and trotted as naturally as any meat horse could have done."
+      },
+      "sceneAction": "From a high palace tower window, Dorothy watches Ozma’s luminous modern chariot and party approach across the magically unrolling green carpet over the dangerous desert; Lion and Tiger draw the chariot, with the Scarecrow riding the wooden Sawhorse.",
+      "sourceAnchor": "A broad green carpet was unrolling itself upon the desert",
+      "characterIds": [
+        "dorothy-gale",
+        "ozma",
+        "cowardly-lion",
+        "hungry-tiger",
+        "scarecrow",
+        "sawhorse"
+      ],
+      "readerValue": "The rainbow procession is a spectacular rescue reveal, seen through Dorothy’s astonished point of view.",
+      "visualReinterpretation": true,
+      "qualityStandardVersion": "vocaflow/illustration-quality@2",
+      "reviewStatus": "PASS",
+      "reviewedSizes": [
+        480,
+        720
+      ],
+      "assets": [
+        {
+          "path": "/reading-illustrations/ozma-of-oz/c07-p01-480.webp",
+          "sha256": "1a8773c0d83b7484afdd560c6bc7057ccedfcb0950561f2f54871db2370ab07c",
+          "bytes": 52972,
+          "dimensions": [
+            480,
+            720
+          ]
+        },
+        {
+          "path": "/reading-illustrations/ozma-of-oz/c07-p01-720.webp",
+          "sha256": "7406f764b998b9f584489ea78b0ebb2b90606a9b07b10b8238ca9be41c1b7478",
+          "bytes": 101678,
+          "dimensions": [
+            720,
+            1080
+          ]
+        }
+      ]
+    },
+    {
+      "pageId": "c07-p02",
+      "chapter": 7,
+      "chapterTitle": "Ozma of Oz to the Rescue",
+      "sourceSpan": {
+        "startCodepoint": 75674,
+        "endCodepoint": 79211,
+        "sha256": "8c89d3bf0ebe54842c61113eccc9ce846164f492be51fda3914326b47b4ea85f",
+        "wordCount": 625,
+        "firstWords": "And then came Nick Chopper, the Tin Woodman, with his funnel-shaped cap tipped carelessly over his left ear, his gleaming axe over his right",
+        "lastWords": "ead in exchange for it.\"\n\n\"I do not blame you,\" exclaimed Ozma, promptly. \"I will see the Princess at once, and oblige her to liberate you.\""
+      },
+      "sceneAction": "The rescue procession reaches the palace; Dorothy calls from the tower window, the Scarecrow looks up and nearly loses his balance, and Ozma promises to free Dorothy after hearing why she was imprisoned.",
+      "sourceAnchor": "Dorothy knew at once it was a magic carpet",
+      "characterIds": [
+        "dorothy-gale",
+        "ozma",
+        "scarecrow",
+        "tin-woodman",
+        "cowardly-lion",
+        "hungry-tiger"
+      ],
+      "readerValue": "The first reunion call and Scarecrow’s comic wobble give the grand arrival a warm personal payoff.",
+      "visualReinterpretation": true,
+      "qualityStandardVersion": "vocaflow/illustration-quality@2",
+      "reviewStatus": "PASS",
+      "reviewedSizes": [
+        480,
+        720
+      ],
+      "assets": [
+        {
+          "path": "/reading-illustrations/ozma-of-oz/c07-p02-480.webp",
+          "sha256": "3368259d08d5697d3dedd52544caec3b3f3e25806e0ea8672a7eb33a4b2b99c1",
+          "bytes": 52182,
+          "dimensions": [
+            480,
+            720
+          ]
+        },
+        {
+          "path": "/reading-illustrations/ozma-of-oz/c07-p02-720.webp",
+          "sha256": "51a6f2ccdc4b057d111c7b889b65d53f962e912f3389f54fd8021c032918d03d",
+          "bytes": 101818,
+          "dimensions": [
+            720,
+            1080
+          ]
+        }
+      ]
+    },
+    {
+      "pageId": "c07-p03",
+      "chapter": 7,
+      "chapterTitle": "Ozma of Oz to the Rescue",
+      "sourceSpan": {
+        "startCodepoint": 79213,
+        "endCodepoint": 82695,
+        "sha256": "a08b334058ed520415140fc3e7d3f8f5a0437e42f03e1144c22aeeffaaef07e7",
+        "wordCount": 640,
+        "firstWords": "\"Oh, thank you very, very much!\" cried Dorothy, who as soon as she heard the sweet voice of the girlish Ruler of Oz knew that she would soon",
+        "lastWords": "ow. \"Dorothy will soon be free, and then she'll attend to your works. But it must be a great misfortune not to be alive. I'm sorry for you.\""
+      },
+      "sceneAction": "In the modern palace drawing room, Ozma calmly confronts an angry Langwidere while Scarecrow mistakes motionless Tik-Tok for a copper statue and leans on his foot; Tik-Tok speaks without moving because his action mechanism is run down.",
+      "sourceAnchor": "a harsh, metallic voice said suddenly in his ear",
+      "characterIds": [
+        "ozma",
+        "langwidere",
+        "scarecrow",
+        "tin-woodman",
+        "tik-tok"
+      ],
+      "readerValue": "The statue-like machine’s dry interruption punctures the tense royal confrontation with surprising mechanical humor.",
+      "visualReinterpretation": true,
+      "qualityStandardVersion": "vocaflow/illustration-quality@2",
+      "reviewStatus": "PASS",
+      "reviewedSizes": [
+        480,
+        720
+      ],
+      "assets": [
+        {
+          "path": "/reading-illustrations/ozma-of-oz/c07-p03-480.webp",
+          "sha256": "734fe97f47bd22099ad5590007f3ff63e5938c898eb7163a0b58bcca7e073abe",
+          "bytes": 52568,
+          "dimensions": [
+            480,
+            720
+          ]
+        },
+        {
+          "path": "/reading-illustrations/ozma-of-oz/c07-p03-720.webp",
+          "sha256": "1879028cda36419c5f328619f3bfcc6c40231a8d8ab665fb12474888f16ac616",
+          "bytes": 101914,
+          "dimensions": [
+            720,
+            1080
+          ]
+        }
+      ]
+    },
+    {
+      "pageId": "c07-p04",
+      "chapter": 7,
+      "chapterTitle": "Ozma of Oz to the Rescue",
+      "sourceSpan": {
+        "startCodepoint": 82697,
+        "endCodepoint": 84508,
+        "sha256": "058257fcbd8b0fc18b882bd1d22f055f858b07f1a23e09e5d16ea938eeb376c6",
+        "wordCount": 321,
+        "firstWords": "\"Why?\" asked Tik-Tok.\n\n\"Because you have no brains, as I have,\" said the Scarecrow.\n\n\"Oh, yes, I have,\" returned Tik-Tok. \"I am fit-ted with",
+        "lastWords": "\n\"Thank you,\" said Tik-Tok.\n\nJust then Ozma reentered the room, leading Dorothy by the hand and followed closely by the Princess Langwidere."
+      },
+      "sceneAction": "Scarecrow and Tik-Tok compare their source-defined brains and conscience while Tin Woodman discusses his heart; Ozma returns leading Dorothy by the hand, with Langwidere following. Dorothy is not yet embracing the friends or winding Tik-Tok.",
+      "sourceAnchor": "Because you have no brains, as I have",
+      "characterIds": [
+        "scarecrow",
+        "tin-woodman",
+        "tik-tok",
+        "ozma",
+        "dorothy-gale",
+        "langwidere"
+      ],
+      "readerValue": "The friends’ playful comparison of brains, conscience, heart and clockwork makes character differences memorable without explanatory labels.",
+      "visualReinterpretation": true,
+      "qualityStandardVersion": "vocaflow/illustration-quality@2",
+      "reviewStatus": "PASS",
+      "reviewedSizes": [
+        480,
+        720
+      ],
+      "assets": [
+        {
+          "path": "/reading-illustrations/ozma-of-oz/c07-p04-480.webp",
+          "sha256": "df2281d33b3a792078a2124dd1f43bc280ec635e7536eba1f3829364c60facc9",
+          "bytes": 52908,
+          "dimensions": [
+            480,
+            720
+          ]
+        },
+        {
+          "path": "/reading-illustrations/ozma-of-oz/c07-p04-720.webp",
+          "sha256": "ef2165091ff69b562738b0f52e5f0cefe8ae23ae7b33a5e329d353096d5d9131",
+          "bytes": 100290,
+          "dimensions": [
+            720,
+            1080
+          ]
+        }
+      ]
+    },
+    {
+      "pageId": "c08-p01",
+      "chapter": 8,
+      "chapterTitle": "The Hungry Tiger",
+      "sourceSpan": {
+        "startCodepoint": 84510,
+        "endCodepoint": 87936,
+        "sha256": "fd0f2b235910fd94f0772ba6ba2838245a2093d2b4b5e964a5f9f625331c695a",
+        "wordCount": 623,
+        "firstWords": "CHAPTER 8. The Hungry Tiger\n\nThe first thing Dorothy did was to rush into the embrace of the Scarecrow, whose painted face beamed with delig",
+        "lastWords": " living creatures I am acting as no good tiger has ever before acted. That is why I left the forest and joined my friend the Cowardly Lion.\""
+      },
+      "sceneAction": "Dorothy joyfully hugs Scarecrow and Tin Woodman, then winds Tik-Tok’s action mechanism so he can bow to them; the friends thank him for protecting her.",
+      "sourceAnchor": "The first thing Dorothy did was to rush into the embrace",
+      "characterIds": [
+        "dorothy-gale",
+        "scarecrow",
+        "tin-woodman",
+        "tik-tok"
+      ],
+      "readerValue": "A generous reunion and Tik-Tok’s courteous wind-up bow turn gratitude into a clear, affectionate group moment.",
+      "visualReinterpretation": true,
+      "qualityStandardVersion": "vocaflow/illustration-quality@2",
+      "reviewStatus": "PASS",
+      "reviewedSizes": [
+        480,
+        720
+      ],
+      "assets": [
+        {
+          "path": "/reading-illustrations/ozma-of-oz/c08-p01-480.webp",
+          "sha256": "f4171fc0a1892ab014f9ca1adc64d93213be76ae6ce748b914fc362757402095",
+          "bytes": 52862,
+          "dimensions": [
+            480,
+            720
+          ]
+        },
+        {
+          "path": "/reading-illustrations/ozma-of-oz/c08-p01-720.webp",
+          "sha256": "251c806fc6a4cc3faf77c3d22128096e152704e3718c3a32dd7a1951a057e499",
+          "bytes": 102140,
+          "dimensions": [
+            720,
+            1080
+          ]
+        }
+      ]
+    },
+    {
+      "pageId": "c08-p02",
+      "chapter": 8,
+      "chapterTitle": "The Hungry Tiger",
+      "sourceSpan": {
+        "startCodepoint": 87938,
+        "endCodepoint": 91482,
+        "sha256": "27d3a501fc0ee30215002bc6b03ad62cf68858fc6d6dc1b84cf72d978dd041af",
+        "wordCount": 646,
+        "firstWords": "\"But the Lion is not really cowardly,\" said Dorothy. \"I have seen him act as bravely as can be.\"\n\n\"All a mistake, my dear,\" protested the Li",
+        "lastWords": "ould only crunch you between my jaws. But don't worry. You would only appease my appetite for a moment; so it isn't worth while to eat you.\""
+      },
+      "sceneAction": "Dorothy looks through the slatted modern chicken-house door at a whirling burst of yellow feathers; Billina has pinned a speckled rooster and then lifts her head proudly, while the other poultry watch from one corner.",
+      "sourceAnchor": "a whirling ball of feathers",
+      "characterIds": [
+        "dorothy-gale",
+        "billina"
+      ],
+      "readerValue": "The mystery of the feather whirlwind resolves into resourceful Billina defending herself, giving the missing friend a funny entrance.",
+      "visualReinterpretation": true,
+      "qualityStandardVersion": "vocaflow/illustration-quality@2",
+      "reviewStatus": "PASS",
+      "reviewedSizes": [
+        480,
+        720
+      ],
+      "assets": [
+        {
+          "path": "/reading-illustrations/ozma-of-oz/c08-p02-480.webp",
+          "sha256": "c7c437081e162e557a9695149010efa554da7bb673dc0f12550c77a18c85b6a3",
+          "bytes": 52966,
+          "dimensions": [
+            480,
+            720
+          ]
+        },
+        {
+          "path": "/reading-illustrations/ozma-of-oz/c08-p02-720.webp",
+          "sha256": "58dd8c036f8ec98620fe54ab3b227fcef215e4411a03d634a0492400dba07ae5",
+          "bytes": 101774,
+          "dimensions": [
+            720,
+            1080
+          ]
+        }
+      ]
+    },
+    {
+      "pageId": "c08-p03",
+      "chapter": 8,
+      "chapterTitle": "The Hungry Tiger",
+      "sourceSpan": {
+        "startCodepoint": 91484,
+        "endCodepoint": 93044,
+        "sha256": "8be8bbb5b80c725adf74135c301bd95e926fef65cb5c4dd969c04d3779eae4d6",
+        "wordCount": 262,
+        "firstWords": "\"Thank you,\" said the hen, nestling closer in Dorothy's arms.\n\n\"Besides, it wouldn't be right,\" continued the Tiger, looking steadily at Bil",
+        "lastWords": "ill hold a solemn conference to decide the best manner of liberating the royal family of this fair Land of Ev from their long imprisonment.\""
+      },
+      "sceneAction": "Dorothy cradles Billina protectively as the Hungry Tiger eyes the hen and makes an awkward promise not to eat her; the Cowardly Lion watches politely, with Ozma’s group gathering for a council in the palace room behind them.",
+      "sourceAnchor": "I'll try to remember that",
+      "characterIds": [
+        "dorothy-gale",
+        "billina",
+        "hungry-tiger",
+        "cowardly-lion",
+        "ozma",
+        "langwidere",
+        "tik-tok",
+        "scarecrow",
+        "tin-woodman"
+      ],
+      "readerValue": "Dorothy’s protective affection and the tiger’s comic self-control lead naturally into the serious rescue council.",
+      "visualReinterpretation": true,
+      "qualityStandardVersion": "vocaflow/illustration-quality@2",
+      "reviewStatus": "PASS",
+      "reviewedSizes": [
+        480,
+        720
+      ],
+      "assets": [
+        {
+          "path": "/reading-illustrations/ozma-of-oz/c08-p03-480.webp",
+          "sha256": "3d6a4f0062310b3a608f5c771bb50af2bc13cdd589d9e4da517873e6705e9b76",
+          "bytes": 52800,
+          "dimensions": [
+            480,
+            720
+          ]
+        },
+        {
+          "path": "/reading-illustrations/ozma-of-oz/c08-p03-720.webp",
+          "sha256": "a18e5277c45ca319f9c6264a8635a1e7d71bed3133a11169de3f4d5f37ad88d6",
+          "bytes": 101074,
+          "dimensions": [
+            720,
+            1080
+          ]
+        }
+      ]
+    },
+    {
+      "pageId": "c09-p01",
+      "chapter": 9,
+      "chapterTitle": "The Royal Family of Ev",
+      "sourceSpan": {
+        "startCodepoint": 93046,
+        "endCodepoint": 96672,
+        "sha256": "0ee72bd8d6b3f6dcc764c501ce21e48176ba787ec6dedd069ca1794de5bba5e2",
+        "wordCount": 663,
+        "firstWords": "CHAPTER 9. The Royal Family of Ev\n\nThe Tin Woodman was the first to address the meeting.\n\n\"To begin with,\" said he, \"word came to our noble ",
+        "lastWords": "to see King Roquat of the Rocks, we must visit his own country, where he is all powerful, and therefore it will be a dangerous undertaking.\""
+      },
+      "sceneAction": "Tin Woodman briefs the assembled group about Queen Ev and her ten captive children, explaining Ozma’s rescue purpose and the difficult desert crossing; Ozma listens with focused resolve.",
+      "sourceAnchor": "To begin with",
+      "characterIds": [
+        "tin-woodman",
+        "ozma",
+        "dorothy-gale",
+        "scarecrow",
+        "tik-tok",
+        "langwidere",
+        "cowardly-lion",
+        "hungry-tiger"
+      ],
+      "readerValue": "A purposeful briefing clarifies the rescue stakes and places the full team around Ozma’s mission.",
+      "visualReinterpretation": true,
+      "qualityStandardVersion": "vocaflow/illustration-quality@2",
+      "reviewStatus": "PASS",
+      "reviewedSizes": [
+        480,
+        720
+      ],
+      "assets": [
+        {
+          "path": "/reading-illustrations/ozma-of-oz/c09-p01-480.webp",
+          "sha256": "f8b393b7ed0645894063d00b50caedc7b82bcf5ff015cb75e873486572fb1456",
+          "bytes": 52624,
+          "dimensions": [
+            480,
+            720
+          ]
+        },
+        {
+          "path": "/reading-illustrations/ozma-of-oz/c09-p01-720.webp",
+          "sha256": "db46fd44771380f46735bd9ccff167e3c680964af02ccb0c92b965b93c8e111c",
+          "bytes": 102074,
+          "dimensions": [
+            720,
+            1080
+          ]
+        }
+      ]
+    },
+    {
+      "pageId": "c09-p02",
+      "chapter": 9,
+      "chapterTitle": "The Royal Family of Ev",
+      "sourceSpan": {
+        "startCodepoint": 96674,
+        "endCodepoint": 100000,
+        "sha256": "8b6c10719649be448f0c19b3e64e2f8fed3cf0db0d3cd1581072ab33e0442654",
+        "wordCount": 607,
+        "firstWords": "\"But, for the sake of the poor prisoners,\" said Dorothy, \"we ought to do it.\"\n\n\"We shall do it,\" replied the Scarecrow, \"although it require",
+        "lastWords": "dentist with a pair of forceps, I'm going to have it pulled.\"\n\n\"What, your tooth?\" asked Dorothy.\n\n\"No, my appetite,\" said the Hungry Tiger."
+      },
+      "sceneAction": "Ozma commits her friends to the rescue despite their fear of the Nome King’s furnaces; Langwidere declines the expedition, while the Hungry Tiger jokes about his outsized appetite and a future dentist.",
+      "sourceAnchor": "But, for the sake of the poor",
+      "characterIds": [
+        "ozma",
+        "scarecrow",
+        "tin-woodman",
+        "langwidere",
+        "hungry-tiger",
+        "dorothy-gale"
+      ],
+      "readerValue": "The rescue group weighs real risks and then breaks the tension with the Tiger’s appetite joke.",
+      "visualReinterpretation": true,
+      "qualityStandardVersion": "vocaflow/illustration-quality@2",
+      "reviewStatus": "PASS",
+      "reviewedSizes": [
+        480,
+        720
+      ],
+      "assets": [
+        {
+          "path": "/reading-illustrations/ozma-of-oz/c09-p02-480.webp",
+          "sha256": "4fa205b4b787df123bb7c58e2ec137b7f889d3fb759335e26c95d9629a25e3fa",
+          "bytes": 53102,
+          "dimensions": [
+            480,
+            720
+          ]
+        },
+        {
+          "path": "/reading-illustrations/ozma-of-oz/c09-p02-720.webp",
+          "sha256": "18593a134be679031dcb62dc300290c11a853520d16e23ede1d7511f7c5b3655",
+          "bytes": 100930,
+          "dimensions": [
+            720,
+            1080
+          ]
+        }
+      ]
+    },
+    {
+      "pageId": "c09-p03",
+      "chapter": 9,
+      "chapterTitle": "The Royal Family of Ev",
+      "sourceSpan": {
+        "startCodepoint": 100002,
+        "endCodepoint": 103414,
+        "sha256": "43b2786b5f55c4d4edac003ecbad8ca026f7514c4be74d729294e5b472ff0eb6",
+        "wordCount": 638,
+        "firstWords": "The little girl spent most of the afternoon talking with the Scarecrow and the Tin Woodman, who related to her all that had taken place in t",
+        "lastWords": "re eating out of a kettle that had been placed upon the floor, while Billina fluttered around to pick up any scraps that might be scattered."
+      },
+      "sceneAction": "The party shares a modern palace meal before departure: Ozma sits at the head of the table with Dorothy beside her and Scarecrow nearby; the Army eats lower down while Lion and Tiger share a floor kettle and Billina gathers crumbs.",
+      "sourceAnchor": "The little girl spent most of the afternoon",
+      "characterIds": [
+        "ozma",
+        "dorothy-gale",
+        "scarecrow",
+        "tin-woodman",
+        "billina",
+        "cowardly-lion",
+        "hungry-tiger"
+      ],
+      "readerValue": "The mixed formal meal shows the team becoming a community before its journey begins.",
+      "visualReinterpretation": true,
+      "qualityStandardVersion": "vocaflow/illustration-quality@2",
+      "reviewStatus": "PASS",
+      "reviewedSizes": [
+        480,
+        720
+      ],
+      "assets": [
+        {
+          "path": "/reading-illustrations/ozma-of-oz/c09-p03-480.webp",
+          "sha256": "08ed0b930976832a20d9935155754a9973119b3f12d33572c04d756f8a054644",
+          "bytes": 52306,
+          "dimensions": [
+            480,
+            720
+          ]
+        },
+        {
+          "path": "/reading-illustrations/ozma-of-oz/c09-p03-720.webp",
+          "sha256": "c70d0508c02f3685a67177b225cbe23d02e1935c24b7e19ca424dddfbc97602c",
+          "bytes": 101218,
+          "dimensions": [
+            720,
+            1080
+          ]
+        }
+      ]
+    },
+    {
+      "pageId": "c09-p04",
+      "chapter": 9,
+      "chapterTitle": "The Royal Family of Ev",
+      "sourceSpan": {
+        "startCodepoint": 103416,
+        "endCodepoint": 104355,
+        "sha256": "54b3a154c484d7d00e2995ac45930927ebe42c5a765e562853c845e0cd4d0b3a",
+        "wordCount": 167,
+        "firstWords": "It did not take long to finish the meal, and then the Lion and the Tiger were harnessed to the chariot and the party was ready to start for ",
+        "lastWords": "just as day was breaking, and by the time the sun came out they had made good progress toward the valley that led to the Nome King's domain."
+      },
+      "sceneAction": "At daybreak the expedition leaves Ev: Ozma and Dorothy ride in the golden modern chariot with Billina in Dorothy’s arms; Lion and Tiger pull it, Scarecrow rides the Sawhorse, Tin Woodman and Tik-Tok march nearby, followed by the colorful army.",
+      "sourceAnchor": "It did not take long to finish the meal",
+      "characterIds": [
+        "ozma",
+        "dorothy-gale",
+        "billina",
+        "cowardly-lion",
+        "hungry-tiger",
+        "scarecrow",
+        "sawhorse",
+        "tin-woodman",
+        "tik-tok"
+      ],
+      "readerValue": "The dawn procession makes the mission feel underway and the party’s unusual transport instantly memorable.",
+      "visualReinterpretation": true,
+      "qualityStandardVersion": "vocaflow/illustration-quality@2",
+      "reviewStatus": "PASS",
+      "reviewedSizes": [
+        480,
+        720
+      ],
+      "assets": [
+        {
+          "path": "/reading-illustrations/ozma-of-oz/c09-p04-480.webp",
+          "sha256": "9c77c2253f13005970e0da39df8c5afdfbca836ad321b26875c3fff6aa40e608",
+          "bytes": 52546,
+          "dimensions": [
+            480,
+            720
+          ]
+        },
+        {
+          "path": "/reading-illustrations/ozma-of-oz/c09-p04-720.webp",
+          "sha256": "a348604c921828fac0736736f433a9b07c79f4b95c33ee6ea21a4082fda120d2",
+          "bytes": 100598,
+          "dimensions": [
+            720,
+            1080
+          ]
+        }
+      ]
+    },
+    {
+      "pageId": "c10-p01",
+      "chapter": 10,
+      "chapterTitle": "The Giant with the Hammer",
+      "sourceSpan": {
+        "startCodepoint": 104357,
+        "endCodepoint": 107923,
+        "sha256": "a7799487e85923b743faf53ee497d1c61849edb15d3d9ab8004618637b3cd0cc",
+        "wordCount": 634,
+        "firstWords": "CHAPTER 10. The Giant with the Hammer\n\nThe road led for a time through a pretty farm country, and then past a picnic grove that was very inv",
+        "lastWords": "e closer together until finally there was but a narrow path between them, along which Ozma and her party were forced to pass in single file."
+      },
+      "sceneAction": "The party crosses a deep rocky gulf on the magically unrolling green carpet, which stretches level between the banks; the chariot leads and the party follows safely in single file.",
+      "sourceAnchor": "The chariot now advanced, and the green carpet",
+      "characterIds": [
+        "ozma",
+        "dorothy-gale",
+        "billina",
+        "cowardly-lion",
+        "hungry-tiger",
+        "scarecrow",
+        "sawhorse",
+        "tin-woodman",
+        "tik-tok"
+      ],
+      "readerValue": "The carpet’s impossible bridge turns the team’s route into a visually bold, suspenseful crossing.",
+      "visualReinterpretation": true,
+      "qualityStandardVersion": "vocaflow/illustration-quality@2",
+      "reviewStatus": "PASS",
+      "reviewedSizes": [
+        480,
+        720
+      ],
+      "assets": [
+        {
+          "path": "/reading-illustrations/ozma-of-oz/c10-p01-480.webp",
+          "sha256": "3b081521e2758850453f56b1b8eff11261e31062d4fe8585d101954d7f7eb2f3",
+          "bytes": 52602,
+          "dimensions": [
+            480,
+            720
+          ]
+        },
+        {
+          "path": "/reading-illustrations/ozma-of-oz/c10-p01-720.webp",
+          "sha256": "bca5a9d2d07cf6559ecace43cc197a0b1dc539fb241c0a0ae4a258b090eadb2b",
+          "bytes": 101720,
+          "dimensions": [
+            720,
+            1080
+          ]
+        }
+      ]
+    },
+    {
+      "pageId": "c10-p02",
+      "chapter": 10,
+      "chapterTitle": "The Giant with the Hammer",
+      "sourceSpan": {
+        "startCodepoint": 107925,
+        "endCodepoint": 111421,
+        "sha256": "71f194881879ad2039755d2283ae840f492c1905a152a0f849c8696d93ebdaad",
+        "wordCount": 647,
+        "firstWords": "They now heard a low and deep \"thump!⁠--thump!⁠--thump!\" which echoed throughout the valley and seemed to grow louder as they advanced. Then",
+        "lastWords": "is was decided upon, and Ozma, as soon as the Lion was unfastened from the chariot, at once mounted the beast's back and said she was ready."
+      },
+      "sceneAction": "The expedition rounds a rock corner and halts before a gigantic man made of iron plates, more than a hundred feet tall, who swings an immense iron mallet across the narrow pass.",
+      "sourceAnchor": "Then, turning a corner of rock, they saw before them",
+      "characterIds": [
+        "ozma",
+        "dorothy-gale",
+        "billina",
+        "cowardly-lion",
+        "hungry-tiger",
+        "scarecrow",
+        "sawhorse",
+        "tin-woodman",
+        "tik-tok"
+      ],
+      "readerValue": "A huge scale contrast makes the obstacle instantly daunting and invites the reader to wonder how the team will pass.",
+      "visualReinterpretation": true,
+      "qualityStandardVersion": "vocaflow/illustration-quality@2",
+      "reviewStatus": "PASS",
+      "reviewedSizes": [
+        480,
+        720
+      ],
+      "assets": [
+        {
+          "path": "/reading-illustrations/ozma-of-oz/c10-p02-480.webp",
+          "sha256": "80d8716f60d2cab91a80954dbca28a090046a597d6a0fc511fe843e8f4487c35",
+          "bytes": 51902,
+          "dimensions": [
+            480,
+            720
+          ]
+        },
+        {
+          "path": "/reading-illustrations/ozma-of-oz/c10-p02-720.webp",
+          "sha256": "b5988abf91efbea05efc22ecd46d13922adfa572a07e35523d4fb7076b14b471",
+          "bytes": 100432,
+          "dimensions": [
+            720,
+            1080
+          ]
+        }
+      ]
+    },
+    {
+      "pageId": "c10-p03",
+      "chapter": 10,
+      "chapterTitle": "The Giant with the Hammer",
+      "sourceSpan": {
+        "startCodepoint": 111423,
+        "endCodepoint": 115044,
+        "sha256": "928ba78b9fe51b50a02b140a529af4db17acc20e70e4f2250346117e11c22782",
+        "wordCount": 681,
+        "firstWords": "\"Cling fast to his mane,\" advised Dorothy. \"I used to ride him myself, and that's the way I held on.\"\n\nSo Ozma clung fast to the mane, and t",
+        "lastWords": "would be unable to hear a sound until some new ones were made for him. Also his left knee was cracked, and had to be bound up with a string."
+      },
+      "sceneAction": "After the party passes the giant’s swinging mallet, the friends discover that the Sawhorse is dazed, has lost both wooden ears, and has a cracked left knee bound with a string; Scarecrow and Dorothy check on him while the team gathers close.",
+      "sourceAnchor": "both his ears were broken off",
+      "characterIds": [
+        "sawhorse",
+        "scarecrow",
+        "dorothy-gale",
+        "ozma",
+        "tin-woodman",
+        "tik-tok",
+        "cowardly-lion",
+        "hungry-tiger"
+      ],
+      "readerValue": "The friends’ care for their damaged companion gives the thrilling escape a tender consequence without graphic harm.",
+      "visualReinterpretation": true,
+      "qualityStandardVersion": "vocaflow/illustration-quality@2",
+      "reviewStatus": "PASS",
+      "reviewedSizes": [
+        480,
+        720
+      ],
+      "assets": [
+        {
+          "path": "/reading-illustrations/ozma-of-oz/c10-p03-480.webp",
+          "sha256": "e8a5c01cc34863a2759e68b92422947a6fff9e0387a100b3474c25249dcaf6b1",
+          "bytes": 52134,
+          "dimensions": [
+            480,
+            720
+          ]
+        },
+        {
+          "path": "/reading-illustrations/ozma-of-oz/c10-p03-720.webp",
+          "sha256": "9fbfa597301f9475a9fe09c098d460b5d7be6ca8169fc941b30d290024e19711",
+          "bytes": 100974,
+          "dimensions": [
+            720,
+            1080
+          ]
+        }
+      ]
+    },
+    {
+      "pageId": "c10-p04",
+      "chapter": 10,
+      "chapterTitle": "The Giant with the Hammer",
+      "sourceSpan": {
+        "startCodepoint": 115046,
+        "endCodepoint": 115747,
+        "sha256": "fc42948df2c1d6daab4081498366fcd9f75179a726966b9f0b4c0a409966a167",
+        "wordCount": 126,
+        "firstWords": "Billina having fluttered under the hammer, it now remained only to rescue the private who was riding upon the iron giant's arm, high in the ",
+        "lastWords": "ving by this time fitted new ears to the Sawhorse, the entire party proceeded upon its way, leaving the giant to pound the path behind them."
+      },
+      "sceneAction": "At the iron giant obstacle, the frightened private soldier jumps from the giant’s lowered arm onto the Scarecrow lying flat below, landing safely on his straw-stuffed body. Behind them the Tin Woodman has just fitted new wooden ears to the Sawhorse; the party prepares to move on while the giant pounds the road behind.",
+      "sourceAnchor": "The Scarecrow lay flat upon the ground and called to the man to jump down upon his body",
+      "characterIds": [
+        "private-soldier",
+        "scarecrow",
+        "tin-woodman",
+        "sawhorse",
+        "dorothy-gale",
+        "ozma",
+        "tik-tok",
+        "billina",
+        "cowardly-lion",
+        "hungry-tiger"
+      ],
+      "readerValue": "A brave rescue and the Scarecrow’s soft-stuffed body turn the frightening giant encounter into a clever, comic save.",
+      "visualReinterpretation": true,
+      "qualityStandardVersion": "vocaflow/illustration-quality@2",
+      "reviewStatus": "PASS",
+      "reviewedSizes": [
+        480,
+        720
+      ],
+      "assets": [
+        {
+          "path": "/reading-illustrations/ozma-of-oz/c10-p04-480.webp",
+          "sha256": "8189020cbd6e8b5f307d43ec3113adcef7a156dccbd053bdee314ef8fb8bbbdb",
+          "bytes": 52980,
+          "dimensions": [
+            480,
+            720
+          ]
+        },
+        {
+          "path": "/reading-illustrations/ozma-of-oz/c10-p04-720.webp",
+          "sha256": "de43611d910a847cb428ddcc5fc07e68b2ba76802cfc3db2820f597df466bd2c",
+          "bytes": 102076,
+          "dimensions": [
+            720,
+            1080
+          ]
+        }
+      ]
+    },
+    {
+      "pageId": "c11-p01",
+      "chapter": 11,
+      "chapterTitle": "The Nome King",
+      "sourceSpan": {
+        "startCodepoint": 115749,
+        "endCodepoint": 119255,
+        "sha256": "a758cc22d381537b46cab1667c1659034ba087ae0c1b347e8a0485e282f0a875",
+        "wordCount": 644,
+        "firstWords": "CHAPTER 11. The Nome King\n\nBy and by, when they drew near to the mountain that blocked their path and which was the furthermost edge of the ",
+        "lastWords": "orders. And if you try to run away again I will have her reduce all the twenty-six officers to privates, and make the private your general.\""
+      },
+      "sceneAction": "At the shadowed mountain wall, rough rock-colored Nomes glide eerily along the cliff face. Dorothy leans toward Tik-Tok as he explains that the moving rock-fairies serve the Nome King; behind them Ozma and the soldiers react to the unsettling laughter, with the officers beginning to turn away in comic panic.",
+      "sourceAnchor": "They are on-ly the Nomes",
+      "characterIds": [
+        "dorothy-gale",
+        "tik-tok",
+        "ozma",
+        "cowardly-lion",
+        "hungry-tiger",
+        "scarecrow",
+        "sawhorse",
+        "tin-woodman",
+        "nome-group",
+        "oz-army"
+      ],
+      "readerValue": "Uncanny figures that blend into the cliff create suspense, while the officers’ fear hints at the chapter’s dry humor.",
+      "visualReinterpretation": true,
+      "qualityStandardVersion": "vocaflow/illustration-quality@2",
+      "reviewStatus": "PASS",
+      "reviewedSizes": [
+        480,
+        720
+      ],
+      "assets": [
+        {
+          "path": "/reading-illustrations/ozma-of-oz/c11-p01-480.webp",
+          "sha256": "c2796519f70a60027fdf028a2b2ae8ad02d85217472b190d24c07f057d207d72",
+          "bytes": 52468,
+          "dimensions": [
+            480,
+            720
+          ]
+        },
+        {
+          "path": "/reading-illustrations/ozma-of-oz/c11-p01-720.webp",
+          "sha256": "b6570df0399f45c7d4adffc8a214b6fc946ff53bcfd9257c94e9ec75c12a131c",
+          "bytes": 101866,
+          "dimensions": [
+            720,
+            1080
+          ]
+        }
+      ]
+    },
+    {
+      "pageId": "c11-p02",
+      "chapter": 11,
+      "chapterTitle": "The Nome King",
+      "sourceSpan": {
+        "startCodepoint": 119257,
+        "endCodepoint": 122647,
+        "sha256": "30b80f2e15889353900b90c9a6b6001f800bf1b1ee65a02577f6c442d1f4eafa",
+        "wordCount": 625,
+        "firstWords": "This terrible threat so frightened them that they at once returned to where Ozma was standing beside the Cowardly Lion.\n\nThen Ozma cried out",
+        "lastWords": "nta Claus⁠--only he isn't the same color!\" whispered Dorothy to her friend; but the Nome King heard the speech, and it made him laugh aloud."
+      },
+      "sceneAction": "In the mountain’s shadow, Ozma calls for the Nome King while shifting Nomes laugh from the rock wall. Tik-Tok advises her to request rather than command him. The Nome King has now appeared in the open doorway of his underground palace, and Dorothy whispers to Ozma that he reminds her of Santa Claus in a different color.",
+      "sourceAnchor": "Why, he looks just like Santa Claus",
+      "characterIds": [
+        "ozma",
+        "dorothy-gale",
+        "tik-tok",
+        "nome-king",
+        "nome-group",
+        "scarecrow",
+        "tin-woodman",
+        "cowardly-lion",
+        "hungry-tiger",
+        "oz-army"
+      ],
+      "readerValue": "The first face-to-face meeting flips the frightening laughter into an unexpectedly jolly ruler, making the reader curious about his intentions.",
+      "visualReinterpretation": true,
+      "qualityStandardVersion": "vocaflow/illustration-quality@2",
+      "reviewStatus": "PASS",
+      "reviewedSizes": [
+        480,
+        720
+      ],
+      "assets": [
+        {
+          "path": "/reading-illustrations/ozma-of-oz/c11-p02-480.webp",
+          "sha256": "5ef19a105d492f6ea461ca172a67912cf932e201e12293044a07c386182c0bd6",
+          "bytes": 52380,
+          "dimensions": [
+            480,
+            720
+          ]
+        },
+        {
+          "path": "/reading-illustrations/ozma-of-oz/c11-p02-720.webp",
+          "sha256": "68f073bc0a840f99378c9892cd79d4cbb9d2b9ff7262a14fbce36d0ea58dd28b",
+          "bytes": 101450,
+          "dimensions": [
+            720,
+            1080
+          ]
+        }
+      ]
+    },
+    {
+      "pageId": "c11-p03",
+      "chapter": 11,
+      "chapterTitle": "The Nome King",
+      "sourceSpan": {
+        "startCodepoint": 122649,
+        "endCodepoint": 126021,
+        "sha256": "a09097dd038108ab7f077816fba273d468566b7569e4c120d65983c11c49a52a",
+        "wordCount": 638,
+        "firstWords": "\"He had a red face and a round little belly\n\nThat shook when he laughed like a bowl full of jelly!\"\n\nquoth the monarch, in a pleasant voice;",
+        "lastWords": "o govern it. If you will liberate them, and restore them to their proper forms, I will give you ten ornaments to replace each one you lose.\""
+      },
+      "sceneAction": "The jolly Nome King welcomes Ozma and Dorothy in his mineral palace, seats them on cushioned stools, and listens as Ozma asks him to free the Queen of Ev and her ten children. She offers ten ornaments in exchange for each royal person; he responds calmly that the captives have been treated kindly.",
+      "sourceAnchor": "If you will liberate them",
+      "characterIds": [
+        "nome-king",
+        "ozma",
+        "dorothy-gale",
+        "tik-tok",
+        "scarecrow",
+        "tin-woodman",
+        "cowardly-lion",
+        "hungry-tiger",
+        "sawhorse",
+        "oz-army"
+      ],
+      "readerValue": "Ozma’s diplomacy meets the King’s unsettlingly casual answer, revealing the emotional conflict without showing future transformations.",
+      "visualReinterpretation": true,
+      "qualityStandardVersion": "vocaflow/illustration-quality@2",
+      "reviewStatus": "PASS",
+      "reviewedSizes": [
+        480,
+        720
+      ],
+      "assets": [
+        {
+          "path": "/reading-illustrations/ozma-of-oz/c11-p03-480.webp",
+          "sha256": "08d4fe8bf8d158fc89acca5532ae5ebf78b74a5ade0775a266def179064fbce3",
+          "bytes": 52916,
+          "dimensions": [
+            480,
+            720
+          ]
+        },
+        {
+          "path": "/reading-illustrations/ozma-of-oz/c11-p03-720.webp",
+          "sha256": "6ae31c99c6cdcd3329da848fd3ee7ebb00d54a3ed649bf77e38f67bb4fd00882",
+          "bytes": 102296,
+          "dimensions": [
+            720,
+            1080
+          ]
+        }
+      ]
+    },
+    {
+      "pageId": "c11-p04",
+      "chapter": 11,
+      "chapterTitle": "The Nome King",
+      "sourceSpan": {
+        "startCodepoint": 126023,
+        "endCodepoint": 129618,
+        "sha256": "bd3efedd626ca78a108f614789dafe1c5db0b70dd6713b86ad92449d4126d20b",
+        "wordCount": 650,
+        "firstWords": "The Nome King looked grave.\n\n\"Suppose I refuse?\" he asked.\n\n\"Then,\" said Ozma, firmly, \"I am here with my friends and my army to conquer you",
+        "lastWords": "earted that I cannot stand coaxing or wheedling. If you really wish to accomplish anything by your journey, my dear Ozma, you must coax me.\""
+      },
+      "sceneAction": "Ozma firmly threatens to conquer the Nome Kingdom if the King refuses, but he laughs and demonstrates his power by summoning ranks of armed Nomes from bright metallic doorways. The small Oz party and its colorful officers see the scale of the force and fall quiet; keep the moment focused on their difficult choice.",
+      "sourceAnchor": "He whistled again, and at once the martial array filed through the silver and gold doorways",
+      "characterIds": [
+        "nome-king",
+        "ozma",
+        "dorothy-gale",
+        "scarecrow",
+        "tin-woodman",
+        "cowardly-lion",
+        "hungry-tiger",
+        "tik-tok",
+        "nome-army",
+        "oz-army"
+      ],
+      "readerValue": "The huge contrast between the well-drilled Nome army and Ozma’s small rescue force makes the stalemate tangible.",
+      "visualReinterpretation": true,
+      "qualityStandardVersion": "vocaflow/illustration-quality@2",
+      "reviewStatus": "PASS",
+      "reviewedSizes": [
+        480,
+        720
+      ],
+      "assets": [
+        {
+          "path": "/reading-illustrations/ozma-of-oz/c11-p04-480.webp",
+          "sha256": "c6f1e299474252e5aa0821a47e11dc39c6506cb35396e5b2f70d4cf61ca08407",
+          "bytes": 52380,
+          "dimensions": [
+            480,
+            720
+          ]
+        },
+        {
+          "path": "/reading-illustrations/ozma-of-oz/c11-p04-720.webp",
+          "sha256": "425d73d3148accc04d000691ce17ac04d641004241e67a966c0dd213a8659d17",
+          "bytes": 102274,
+          "dimensions": [
+            720,
+            1080
+          ]
+        }
+      ]
+    },
+    {
+      "pageId": "c11-p05",
+      "chapter": 11,
+      "chapterTitle": "The Nome King",
+      "sourceSpan": {
+        "startCodepoint": 129620,
+        "endCodepoint": 131511,
+        "sha256": "df48839fd1e29296f10edfd8176f304e0fa17b0499ff3011040264a0189c5473",
+        "wordCount": 339,
+        "firstWords": "\"Very well,\" said Ozma, more cheerfully. \"Let us be friends, and talk this over in a friendly manner.\"\n\n\"To be sure,\" agreed the King, his e",
+        "lastWords": "ansformed into an article of bric-a-brac or an ornament. This is only fair and just, and is the risk you declared you were willing to take.\""
+      },
+      "sceneAction": "After the Nome King invites friendly coaxing, Ozma cheerfully agrees to speak as friends and asks how she can restore the Queen of Ev and her ten children. The King offers her a risky test: she must enter the palace alone and choose eleven objects by saying Ev, or she herself will be transformed if none is correct. Ozma listens with eager resolve while the friends watch.",
+      "sourceAnchor": "You shall go alone and unattended into my palace",
+      "characterIds": [
+        "ozma",
+        "nome-king",
+        "dorothy-gale",
+        "scarecrow",
+        "tin-woodman",
+        "cowardly-lion",
+        "hungry-tiger",
+        "tik-tok",
+        "sawhorse",
+        "oz-army"
+      ],
+      "readerValue": "Ozma accepts personal risk for the Ev family, turning a stalemate into a tense, concrete choice.",
+      "visualReinterpretation": true,
+      "qualityStandardVersion": "vocaflow/illustration-quality@2",
+      "reviewStatus": "PASS",
+      "reviewedSizes": [
+        480,
+        720
+      ],
+      "assets": [
+        {
+          "path": "/reading-illustrations/ozma-of-oz/c11-p05-480.webp",
+          "sha256": "dbd769f772f4876bcab72920872094862e8ca970a7132b8415cdc58204881ba8",
+          "bytes": 52474,
+          "dimensions": [
+            480,
+            720
+          ]
+        },
+        {
+          "path": "/reading-illustrations/ozma-of-oz/c11-p05-720.webp",
+          "sha256": "8a0c2b0429cac8c5dee87aba82c6d7fc270ee1ff189dfd6c222093e63684e2ca",
+          "bytes": 102116,
+          "dimensions": [
+            720,
+            1080
+          ]
+        }
+      ]
+    },
+    {
+      "pageId": "c12-p01",
+      "chapter": 12,
+      "chapterTitle": "The Eleven Guesses",
+      "sourceSpan": {
+        "startCodepoint": 131513,
+        "endCodepoint": 135236,
+        "sha256": "5da5ed16de2d1e0dc85ed1068614a314819b974c66603c62ff50f0f3192d5541",
+        "wordCount": 657,
+        "firstWords": "CHAPTER 12. The Eleven Guesses\n\nHearing this condition imposed by the Nome King, Ozma became silent and thoughtful, and all her friends look",
+        "lastWords": "gain she was unsuccessful. Three guesses; four guesses; five, six, seven, eight, nine and ten she made, and still not one of them was right!"
+      },
+      "sceneAction": "Alone in the rosy-lit near-future Nome palace, Ozma examines a vast array of curious metal, glass and china ornaments. She carefully tests a silver ten-branch candelabrum and a china lamb; neither changes. Show her alert and thoughtful as ten guesses have failed and only one remains, without transforming her.",
+      "sourceAnchor": "Three guesses; four guesses; five, six, seven, eight, nine and ten she made",
+      "characterIds": [
+        "ozma"
+      ],
+      "readerValue": "A visual puzzle of many possible objects makes Ozma's dwindling chances feel tense and invites readers to search with her.",
+      "visualReinterpretation": true,
+      "qualityStandardVersion": "vocaflow/illustration-quality@2",
+      "reviewStatus": "PASS",
+      "reviewedSizes": [
+        480,
+        720
+      ],
+      "assets": [
+        {
+          "path": "/reading-illustrations/ozma-of-oz/c12-p01-480.webp",
+          "sha256": "fffb026e11196b53b5570bd77b860bfb8b71310c293f2e896c32a8c5e4948fdb",
+          "bytes": 52710,
+          "dimensions": [
+            480,
+            720
+          ]
+        },
+        {
+          "path": "/reading-illustrations/ozma-of-oz/c12-p01-720.webp",
+          "sha256": "d20cdffb02d24e597232ac628b7e83b474ee23358be0d2a63cbbbcd901c19c90",
+          "bytes": 102160,
+          "dimensions": [
+            720,
+            1080
+          ]
+        }
+      ]
+    },
+    {
+      "pageId": "c12-p02",
+      "chapter": 12,
+      "chapterTitle": "The Eleven Guesses",
+      "sourceSpan": {
+        "startCodepoint": 135238,
+        "endCodepoint": 137139,
+        "sha256": "024f87254603b99605fb514b4859ad3f91aed15b7583398e7fd986cd49bf3999",
+        "wordCount": 338,
+        "firstWords": "The girl shivered a little and grew pale even under the rosy light; for now but one guess remained, and her own fate depended upon the resul",
+        "lastWords": "iend.\"\n\n\"I will,\" promised the Tin Woodman; and then he followed the Nome King to the entrance to the palace and the rock closed behind him."
+      },
+      "sceneAction": "After Ozma makes her eleventh wrong guess in the Nome King’s palace, she is transformed and vanishes; only a small emerald grasshopper remains on the edge of the table. No person is visible.",
+      "sourceAnchor": "It was all that remained of Ozma of Oz",
+      "characterIds": [
+        "ozma"
+      ],
+      "readerValue": "The sudden absence and tiny emerald figure make the test's risk feel immediate and emotionally clear without graphic imagery.",
+      "visualReinterpretation": true,
+      "qualityStandardVersion": "vocaflow/illustration-quality@2",
+      "reviewStatus": "PASS",
+      "reviewedSizes": [
+        480,
+        720
+      ],
+      "assets": [
+        {
+          "path": "/reading-illustrations/ozma-of-oz/c12-p02-480.webp",
+          "sha256": "c4160d215f83ae8509271dfb736f0d89dae6fcd0883daa6b0776028e0fb41a5f",
+          "bytes": 52122,
+          "dimensions": [
+            480,
+            720
+          ]
+        },
+        {
+          "path": "/reading-illustrations/ozma-of-oz/c12-p02-720.webp",
+          "sha256": "8a9786cf66b0ff3e9e01a18138a19ed7d4a4a80389a0e981cc1ac50ba4b8c0de",
+          "bytes": 101886,
+          "dimensions": [
+            720,
+            1080
+          ]
+        }
+      ]
+    },
+    {
+      "pageId": "c13-p01",
+      "chapter": 13,
+      "chapterTitle": "The Nome King Laughs",
+      "sourceSpan": {
+        "startCodepoint": 137141,
+        "endCodepoint": 140591,
+        "sha256": "120e268f8ac109afdb638183e68808e2f13be74fb919a7972e423b669fb5bfdd",
+        "wordCount": 627,
+        "firstWords": "CHAPTER 13. The Nome King Laughs\n\nIn a moment the King returned to his throne and relighted his pipe, and the rest of the little band of adv",
+        "lastWords": "e crumbs of cake which had been scattered, and now, as it was long after bedtime, she tried to find some dark place in which to go to sleep."
+      },
+      "sceneAction": "In the Nome King's throne room, the King laughs at Tin Woodman's failed guess and calls for the next entrant. Dorothy and the Scarecrow exchange worried looks as a nervous officer is ordered toward the palace entrance; other officers wait in fear. Do not depict a particular transformed shape for Tin Woodman or any other person.",
+      "sourceAnchor": "your friend, the Tin Woodman, has become the funniest thing you can imagine",
+      "characterIds": [
+        "nome-king",
+        "dorothy-gale",
+        "scarecrow",
+        "oz-army",
+        "cowardly-lion",
+        "hungry-tiger",
+        "tik-tok",
+        "sawhorse",
+        "billina"
+      ],
+      "readerValue": "The King's carefree laughter against Dorothy's worry and the officers' comic dread raises suspense while keeping the transformations mysterious.",
+      "visualReinterpretation": true,
+      "qualityStandardVersion": "vocaflow/illustration-quality@2",
+      "reviewStatus": "PASS",
+      "reviewedSizes": [
+        480,
+        720
+      ],
+      "assets": [
+        {
+          "path": "/reading-illustrations/ozma-of-oz/c13-p01-480.webp",
+          "sha256": "237955ff8b279be893c8a0f5f1af940f12ac784bf0be9ab0741b68b73a20d572",
+          "bytes": 52918,
+          "dimensions": [
+            480,
+            720
+          ]
+        },
+        {
+          "path": "/reading-illustrations/ozma-of-oz/c13-p01-720.webp",
+          "sha256": "73d5236052580e8827194f869b48635b0f116c7a1f40844f498f679e054df2b3",
+          "bytes": 101062,
+          "dimensions": [
+            720,
+            1080
+          ]
+        }
+      ]
+    },
+    {
+      "pageId": "c13-p02",
+      "chapter": 13,
+      "chapterTitle": "The Nome King Laughs",
+      "sourceSpan": {
+        "startCodepoint": 140593,
+        "endCodepoint": 144094,
+        "sha256": "c33d40b38a95c2e6558c604492392e2fada2e7f4e5e27cd32bc23dea3cd5bb03",
+        "wordCount": 628,
+        "firstWords": "Presently the hen espied a hollow underneath the King's rocky throne, and crept into it unnoticed. She could still hear the chattering of th",
+        "lastWords": "\"Why, I thought she was with you,\" said the Scarecrow. \"Yet I do not remember seeing the yellow hen since she picked up the crumbs of cake.\""
+      },
+      "sceneAction": "While the Nome King and visitors are distracted, yellow hen Billina slips into a hollow beneath his rocky throne and settles there unnoticed among cake crumbs. Above her the King and companions continue their late-night conversation; the private soldier has just left to make his guesses. Keep the hidden hen clearly visible to the reader but unnoticed by everyone else.",
+      "sourceAnchor": "Presently the hen espied a hollow underneath the King's rocky throne",
+      "characterIds": [
+        "billina",
+        "nome-king",
+        "dorothy-gale",
+        "scarecrow",
+        "tik-tok",
+        "oz-army",
+        "cowardly-lion",
+        "hungry-tiger",
+        "sawhorse"
+      ],
+      "readerValue": "Billina's secret hiding place creates a playful dramatic irony as danger passes overhead and sets up her overheard clue.",
+      "visualReinterpretation": true,
+      "qualityStandardVersion": "vocaflow/illustration-quality@2",
+      "reviewStatus": "PASS",
+      "reviewedSizes": [
+        480,
+        720
+      ],
+      "assets": [
+        {
+          "path": "/reading-illustrations/ozma-of-oz/c13-p02-480.webp",
+          "sha256": "d34e246c17f91e9fd76078e4bb3a6adfe246dcf76dd1d934d164172b61536c85",
+          "bytes": 53182,
+          "dimensions": [
+            480,
+            720
+          ]
+        },
+        {
+          "path": "/reading-illustrations/ozma-of-oz/c13-p02-720.webp",
+          "sha256": "18f8556b33095ce7cae255d7077c80bcd3e4235f164f806f9f9344cb8df18deb",
+          "bytes": 102252,
+          "dimensions": [
+            720,
+            1080
+          ]
+        }
+      ]
+    },
+    {
+      "pageId": "c13-p03",
+      "chapter": 13,
+      "chapterTitle": "The Nome King Laughs",
+      "sourceSpan": {
+        "startCodepoint": 144096,
+        "endCodepoint": 144954,
+        "sha256": "93ec0df0fb67cce5222b22a9ac12d4ea6a74809aa468dac29c6eaccf3d6762f2",
+        "wordCount": 169,
+        "firstWords": "\"We must have left her in the room where the King's throne is,\" decided Dorothy, and at once she turned and ran down the hall to the door th",
+        "lastWords": "ent,\" said Dorothy, sleepily. But she lay down upon her couch, nevertheless, and in spite of all her worries was soon in the land of dreams."
+      },
+      "sceneAction": "In her simple comfortable palace bedroom, worried Dorothy has returned from the locked stone door without Billina. The Cowardly Lion gently reassures her from the doorway; Dorothy lies down on a couch, tired and anxious, and begins to fall asleep.",
+      "sourceAnchor": "The Cowardly Lion stuck his head into her room to try to console the girl",
+      "characterIds": [
+        "dorothy-gale",
+        "cowardly-lion"
+      ],
+      "readerValue": "The Lion's tenderness and Dorothy's lonely worry give the chapter a quiet emotional beat before the next morning.",
+      "visualReinterpretation": true,
+      "qualityStandardVersion": "vocaflow/illustration-quality@2",
+      "reviewStatus": "PASS",
+      "reviewedSizes": [
+        480,
+        720
+      ],
+      "assets": [
+        {
+          "path": "/reading-illustrations/ozma-of-oz/c13-p03-480.webp",
+          "sha256": "8869ab16256ab213966c8ae4dfcc0263caa3e3b4982123be340df1c5428ed5b9",
+          "bytes": 53186,
+          "dimensions": [
+            480,
+            720
+          ]
+        },
+        {
+          "path": "/reading-illustrations/ozma-of-oz/c13-p03-720.webp",
+          "sha256": "21552a28cd4a3100f37ec4a85f3f1e8dc1cbe89e6ad5b231833cd9b398b37211",
+          "bytes": 101688,
+          "dimensions": [
+            720,
+            1080
+          ]
+        }
+      ]
+    },
+    {
+      "pageId": "c14-p01",
+      "chapter": 14,
+      "chapterTitle": "Dorothy Tries to Be Brave",
+      "sourceSpan": {
+        "startCodepoint": 144956,
+        "endCodepoint": 148374,
+        "sha256": "5868a5c03d07b2058d7baeb7d45b95949e86313d0a1d8308723ae1f20c6ff67e",
+        "wordCount": 627,
+        "firstWords": "CHAPTER 14. Dorothy Tries to Be Brave\n\nMeantime the Chief Steward had returned to the throne room, where he said to the King:\n\n\"You are a fo",
+        "lastWords": "ly that he was half starved, and begged to go into the palace and become an ornament, so that he would no longer suffer the pangs of hunger."
+      },
+      "sceneAction": "Hidden beneath the Nome King's throne, Billina listens closely as the King and Chief Steward argue. She hears the King reveal that the Ev royals are purple ornaments, Oz visitors are green ornaments, and the magic belt enables transformations; Billina smiles quietly with a new clue. The King and Steward remain unaware of her.",
+      "sourceAnchor": "Billina, squatting under the throne, had listened carefully to all this talk",
+      "characterIds": [
+        "billina",
+        "nome-king",
+        "nome-chief-steward"
+      ],
+      "readerValue": "The attentive hen discovers the color clue that may change the rescue, rewarding readers who notice her hidden position.",
+      "visualReinterpretation": true,
+      "qualityStandardVersion": "vocaflow/illustration-quality@2",
+      "reviewStatus": "PASS",
+      "reviewedSizes": [
+        480,
+        720
+      ],
+      "assets": [
+        {
+          "path": "/reading-illustrations/ozma-of-oz/c14-p01-480.webp",
+          "sha256": "a8f45a08f209da0f358fadb5f1bf613efbf95edbb64f8e40273334e941dcaa54",
+          "bytes": 52790,
+          "dimensions": [
+            480,
+            720
+          ]
+        },
+        {
+          "path": "/reading-illustrations/ozma-of-oz/c14-p01-720.webp",
+          "sha256": "04df2c7d0e8b0d847ab7ac4fa52295db4f1f9129a0730815532cd39a119c7dcc",
+          "bytes": 101654,
+          "dimensions": [
+            720,
+            1080
+          ]
+        }
+      ]
+    },
+    {
+      "pageId": "c14-p02",
+      "chapter": 14,
+      "chapterTitle": "Dorothy Tries to Be Brave",
+      "sourceSpan": {
+        "startCodepoint": 148376,
+        "endCodepoint": 151779,
+        "sha256": "7e84e94476327fd802a850eb438bad623677873b85f8fab4aea80b5c1547d747",
+        "wordCount": 626,
+        "firstWords": "\"Haven't you had your breakfast?\" asked the Nome King.\n\n\"Oh, I had just a bite,\" replied the beast. \"But what good is a bite, to a hungry ti",
+        "lastWords": "d, then, that she had found a friend in this mysterious palace, so she hastened to wind up the machine man's action and speech and thoughts."
+      },
+      "sceneAction": "After the Nome King says Tik-Tok has stopped in the palace, Dorothy enters the quiet room and winds his separate thought, speech and action mechanisms. Show Tik-Tok still and silent as Dorothy turns his winding key, just as motion begins; the hungry Tiger and Nome King may remain in the distant throne-room background but no baby is shown.",
+      "sourceAnchor": "she hastened to wind up the machine man's action and speech and thoughts",
+      "characterIds": [
+        "dorothy-gale",
+        "tik-tok",
+        "nome-king",
+        "hungry-tiger",
+        "cowardly-lion",
+        "scarecrow"
+      ],
+      "readerValue": "The visible wind-up reminds readers that Tik-Tok must be wound separately to think, speak and move.",
+      "visualReinterpretation": true,
+      "qualityStandardVersion": "vocaflow/illustration-quality@2",
+      "reviewStatus": "PASS",
+      "reviewedSizes": [
+        480,
+        720
+      ],
+      "assets": [
+        {
+          "path": "/reading-illustrations/ozma-of-oz/c14-p02-480.webp",
+          "sha256": "65a6d6948ba1c91061594279788d90dd7c49322b0e24e640a02584704b40925f",
+          "bytes": 52556,
+          "dimensions": [
+            480,
+            720
+          ]
+        },
+        {
+          "path": "/reading-illustrations/ozma-of-oz/c14-p02-720.webp",
+          "sha256": "153e5ec0272ef43e132e4421bc7019144a700a741cb1c939c9df11e615d25c40",
+          "bytes": 101816,
+          "dimensions": [
+            720,
+            1080
+          ]
+        }
+      ]
+    },
+    {
+      "pageId": "c14-p03",
+      "chapter": 14,
+      "chapterTitle": "Dorothy Tries to Be Brave",
+      "sourceSpan": {
+        "startCodepoint": 151781,
+        "endCodepoint": 155168,
+        "sha256": "99306eaee43d913dde71b040813c3b25c89f4e128f5a0332ad5b2eb7710e04f3",
+        "wordCount": 626,
+        "firstWords": "\"Thank you, Dor-oth-y,\" were his first words. \"I have now one more guess to make.\"\n\n\"Oh, be very careful, Tik-Tok; won't you?\" cried the gir",
+        "lastWords": "ried here and there, trying to decide which object to choose next. The third guess was another failure, and so was the fourth and the fifth."
+      },
+      "sceneAction": "Among rows of palace ornaments, Dorothy touches a purple kitten and says Ev; the kitten vanishes and fair-haired Prince Evring appears beside her. Capture the magical rescue at the instant he returns, with Dorothy surprised and glad; do not show any later guesses or rescued family members.",
+      "sourceAnchor": "the kitten disappeared, and a pretty, fair-haired boy stood beside her",
+      "characterIds": [
+        "dorothy-gale",
+        "evring"
+      ],
+      "readerValue": "Dorothy's first correct guess turns the puzzle into a breakthrough and gives the rescue a joyful face.",
+      "visualReinterpretation": true,
+      "qualityStandardVersion": "vocaflow/illustration-quality@2",
+      "reviewStatus": "PASS",
+      "reviewedSizes": [
+        480,
+        720
+      ],
+      "assets": [
+        {
+          "path": "/reading-illustrations/ozma-of-oz/c14-p03-480.webp",
+          "sha256": "0df48f4a3aa69b3d114d4c006833b10be299f618a195e0cb28e65c94ca5cfe09",
+          "bytes": 52422,
+          "dimensions": [
+            480,
+            720
+          ]
+        },
+        {
+          "path": "/reading-illustrations/ozma-of-oz/c14-p03-720.webp",
+          "sha256": "b4661b8ebe685fda6d3bb56da185d3fe0fcfbebf89a8e4f516bf5a99129c3037",
+          "bytes": 102226,
+          "dimensions": [
+            720,
+            1080
+          ]
+        }
+      ]
+    },
+    {
+      "pageId": "c14-p04",
+      "chapter": 14,
+      "chapterTitle": "Dorothy Tries to Be Brave",
+      "sourceSpan": {
+        "startCodepoint": 155170,
+        "endCodepoint": 155972,
+        "sha256": "505ae9829c38a5ca7e060bc7442618e5408121b45a6beda765a0a9b83299db0d",
+        "wordCount": 143,
+        "firstWords": "Little Evring could not imagine what she was doing, but he trotted along beside her very willingly, for he liked the new companion he had fo",
+        "lastWords": "ached, the massive doors of rock opened of their own accord, allowing both Dorothy and Evring to pass the portals and enter the throne room."
+      },
+      "sceneAction": "Dorothy takes Prince Evring by the hand and retraces her steps; the massive rock doors open by themselves and both pass safely into the Nome King's throne room. The boy stays close to Dorothy and looks curious.",
+      "sourceAnchor": "the massive doors of rock opened of their own accord",
+      "characterIds": [
+        "dorothy-gale",
+        "evring"
+      ],
+      "readerValue": "The rescued prince returns to the others, turning Dorothy's lucky guess into a visible success.",
+      "visualReinterpretation": true,
+      "qualityStandardVersion": "vocaflow/illustration-quality@2",
+      "reviewStatus": "PASS",
+      "reviewedSizes": [
+        480,
+        720
+      ],
+      "assets": [
+        {
+          "path": "/reading-illustrations/ozma-of-oz/c14-p04-480.webp",
+          "sha256": "4795e673583ecef712ba55bca55f4664fb666944553a3d64aa6be5a16c2e3d6a",
+          "bytes": 52500,
+          "dimensions": [
+            480,
+            720
+          ]
+        },
+        {
+          "path": "/reading-illustrations/ozma-of-oz/c14-p04-720.webp",
+          "sha256": "db9a058eb81aace721bec497f327db48ba3ef2b22e2b6f411d124ebaec00ad0c",
+          "bytes": 102294,
+          "dimensions": [
+            720,
+            1080
+          ]
+        }
+      ]
+    },
+    {
+      "pageId": "c15-p01",
+      "chapter": 15,
+      "chapterTitle": "Billina Frightens the Nome King",
+      "sourceSpan": {
+        "startCodepoint": 155974,
+        "endCodepoint": 159524,
+        "sha256": "8f16416b4020fe6a20bb7fb183d136bfd2cf0edf71d555aeb2e51a3ac0a59185",
+        "wordCount": 626,
+        "firstWords": "CHAPTER 15. Billina Frightens the Nome King\n\nNow when Dorothy had entered the palace to make her guesses and the Scarecrow was left with the",
+        "lastWords": "ve the right to guess the enchantments of my friends, and to release them if I succeed.\"\n\n\"Very well,\" said the King. \"You have my promise.\""
+      },
+      "sceneAction": "Beneath the Nome King's throne Billina has just laid a fresh egg and now struts proudly as the startled King jumps away from it. The Scarecrow stands ready to collect the egg, while Billina insists that she must be allowed her own guesses and the right to free her friends.",
+      "sourceAnchor": "I've just laid my egg",
+      "characterIds": [
+        "billina",
+        "nome-king",
+        "scarecrow"
+      ],
+      "readerValue": "Billina's bold humor flips the power dynamic and secures her a place in the rescue attempt.",
+      "visualReinterpretation": true,
+      "qualityStandardVersion": "vocaflow/illustration-quality@2",
+      "reviewStatus": "PASS",
+      "reviewedSizes": [
+        480,
+        720
+      ],
+      "assets": [
+        {
+          "path": "/reading-illustrations/ozma-of-oz/c15-p01-480.webp",
+          "sha256": "ef8472aaf5b70a198024070bb941577f5f68f1236c9cac707a8157e6feb327ee",
+          "bytes": 52660,
+          "dimensions": [
+            480,
+            720
+          ]
+        },
+        {
+          "path": "/reading-illustrations/ozma-of-oz/c15-p01-720.webp",
+          "sha256": "cc49216ad8b68c1c9b6fbc2984ab73b68e736e6e6f95aa8427375484df0d3c24",
+          "bytes": 101732,
+          "dimensions": [
+            720,
+            1080
+          ]
+        }
+      ]
+    },
+    {
+      "pageId": "c15-p02",
+      "chapter": 15,
+      "chapterTitle": "Billina Frightens the Nome King",
+      "sourceSpan": {
+        "startCodepoint": 159526,
+        "endCodepoint": 163118,
+        "sha256": "397b8756f730cecbfe29f85387bc0221637c8b92ca2711cfda8cdfe4eacf3fd1",
+        "wordCount": 639,
+        "firstWords": "\"Then,\" said Billina to the Scarecrow, \"you may get the egg.\"\n\nHe knelt down and reached underneath the throne and found the egg, which he p",
+        "lastWords": "\n\"Never mind that, Dorothy. I'm going. I won't say goodbye, because I'm coming back. Keep up your courage, for I'll see you a little later.\""
+      },
+      "sceneAction": "After Dorothy returns safely with Prince Evring and Scarecrow fails his guesses, Billina firmly insists on entering the palace herself. Dorothy and the shy prince watch from the threshold; the Scarecrow's described solid-gold card-receiver ornament sits in the room. Billina marches toward the newly opened stone doorway, undeterred by Dorothy's warning.",
+      "sourceAnchor": "I insist upon having my guesses, as you promised",
+      "characterIds": [
+        "billina",
+        "dorothy-gale",
+        "evring",
+        "nome-king",
+        "scarecrow"
+      ],
+      "readerValue": "Billina's calm resolve against Dorothy's worry builds anticipation for the unlikely hero's turn.",
+      "visualReinterpretation": true,
+      "qualityStandardVersion": "vocaflow/illustration-quality@2",
+      "reviewStatus": "PASS",
+      "reviewedSizes": [
+        480,
+        720
+      ],
+      "assets": [
+        {
+          "path": "/reading-illustrations/ozma-of-oz/c15-p02-480.webp",
+          "sha256": "9a28f5d1bd0db0a7f7c711d9aa04b21bc902d1a211f4c39d9556b60b0682e469",
+          "bytes": 52684,
+          "dimensions": [
+            480,
+            720
+          ]
+        },
+        {
+          "path": "/reading-illustrations/ozma-of-oz/c15-p02-720.webp",
+          "sha256": "c6d353592aef43f8d564dca00bde1c8a4ebb92b62c676e30a5148274b5e89ca2",
+          "bytes": 101162,
+          "dimensions": [
+            720,
+            1080
+          ]
+        }
+      ]
+    },
+    {
+      "pageId": "c15-p03",
+      "chapter": 15,
+      "chapterTitle": "Billina Frightens the Nome King",
+      "sourceSpan": {
+        "startCodepoint": 163120,
+        "endCodepoint": 163681,
+        "sha256": "b28a63dfe71d484537d51de02462a917f380b58a5b3cac67249e87512ce3110b",
+        "wordCount": 90,
+        "firstWords": "Then Billina gave several loud \"cluck-clucks\" that seemed to make the fat little King more nervous than ever, and marched through the entran",
+        "lastWords": "hey're simply dreadful.\"\n\n\"Billina's my friend,\" said Dorothy quietly. \"She may not always be 'zactly polite; but she means well, I'm sure.\""
+      },
+      "sceneAction": "Billina marches through the enchanted-palace entrance after her cluck-clucks. Behind her the Nome King sits back down, sweating and wiping his brow in nervous relief; Dorothy quietly defends her friend as the hen disappears inside.",
+      "sourceAnchor": "Then Billina gave several loud",
+      "characterIds": [
+        "billina",
+        "nome-king",
+        "dorothy-gale"
+      ],
+      "readerValue": "The King's comic fear contrasts with Billina's confidence and makes her entry feel like the start of a clever reversal.",
+      "visualReinterpretation": true,
+      "qualityStandardVersion": "vocaflow/illustration-quality@2",
+      "reviewStatus": "PASS",
+      "reviewedSizes": [
+        480,
+        720
+      ],
+      "assets": [
+        {
+          "path": "/reading-illustrations/ozma-of-oz/c15-p03-480.webp",
+          "sha256": "80c140f1704813fc70d346b69c8b2467124143d2af4920dc616c891b4dd4bf92",
+          "bytes": 53078,
+          "dimensions": [
+            480,
+            720
+          ]
+        },
+        {
+          "path": "/reading-illustrations/ozma-of-oz/c15-p03-720.webp",
+          "sha256": "467dc0820d0668c1cb10e0cf10d7a9c7b3a1222ed7b41427ac07cfec4a94149b",
+          "bytes": 101504,
+          "dimensions": [
+            720,
+            1080
+          ]
+        }
+      ]
+    },
+    {
+      "pageId": "c16-p01",
+      "chapter": 16,
+      "chapterTitle": "Purple, Green, and Gold",
+      "sourceSpan": {
+        "startCodepoint": 163683,
+        "endCodepoint": 167353,
+        "sha256": "5c9a6c474dd75dda3d04ec52c521878ec7204f80966a8d3d0469daeab56b791f",
+        "wordCount": 647,
+        "firstWords": "CHAPTER 16. Purple, Green, and Gold\n\nThe yellow hen, stepping high and with an air of vast importance, walked slowly over the rich velvet ca",
+        "lastWords": "he muttered to herself, \"for where there is no grass there can be no live grasshoppers. This is probably one of the King's transformations.\""
+      },
+      "sceneAction": "Billina strides with comic confidence across the palace, then spots and snaps up a small emerald grasshopper ornament near a low table; keep the grasshopper clearly hard and lifeless after she drops it, a clue rather than a living insect",
+      "sourceAnchor": "Billina pounced upon it and snapped it up in her sharp bill",
+      "characterIds": [
+        "Billina: small golden hen, alert eyes and brisk posture; Queen of Ev may appear following at a distance, stately modern ivory-and-violet attire"
+      ],
+      "readerValue": "A tiny burst of comic suspense and detective-like clue spotting: the bright green ornament could be Ozma, but Billina catches that it is not alive.",
+      "visualReinterpretation": true,
+      "qualityStandardVersion": "vocaflow/illustration-quality@2",
+      "reviewStatus": "PASS",
+      "reviewedSizes": [
+        480,
+        720
+      ],
+      "assets": [
+        {
+          "path": "/reading-illustrations/ozma-of-oz/c16-p01-480.webp",
+          "sha256": "ae8bac2bc8d09ed166da219932ccedf5b9136f8d1be413398e609e002318b07a",
+          "bytes": 52954,
+          "dimensions": [
+            480,
+            720
+          ]
+        },
+        {
+          "path": "/reading-illustrations/ozma-of-oz/c16-p01-720.webp",
+          "sha256": "14f14e95c7acf09ee1eedcb0017851cb759ae051947936c5095433eba7e3fd6c",
+          "bytes": 101202,
+          "dimensions": [
+            720,
+            1080
+          ]
+        }
+      ]
+    },
+    {
+      "pageId": "c16-p02",
+      "chapter": 16,
+      "chapterTitle": "Purple, Green, and Gold",
+      "sourceSpan": {
+        "startCodepoint": 167355,
+        "endCodepoint": 171081,
+        "sha256": "e8083864d4d08eb05c6cdc3b8165bf72c6382fdacba7ed77f2871b15f586d1bb",
+        "wordCount": 658,
+        "firstWords": "A moment later she approached one of the purple ornaments, and while the Queen watched her curiously the hen broke the Nome King's enchantme",
+        "lastWords": "e he entrapped us all, and we would have been forever enchanted had not our wise and clever friend, the yellow hen, found a way to save us.\""
+      },
+      "sceneAction": "Billina's successful guesses restore members of the royal family of Ev; show the Queen joyfully embracing one newly restored golden-haired daughter while the other young princes and princesses stand close by, similar family faces at distinct child-to-youth heights; Billina is the clever center of attention",
+      "sourceAnchor": "until five Princesses and four Princes, all looking very much alike except for the difference in size, stood in a row beside their happy mother",
+      "characterIds": [
+        "Billina",
+        "Queen of Ev",
+        "Evanna and some of her siblings as children and youths, with Evardo visibly the eldest son; keep the group readable and do not invent extra people"
+      ],
+      "readerValue": "A satisfying family reunion with a playful reveal of Billina's skill and the striking visual rhythm of nine royal siblings.",
+      "visualReinterpretation": true,
+      "qualityStandardVersion": "vocaflow/illustration-quality@2",
+      "reviewStatus": "PASS",
+      "reviewedSizes": [
+        480,
+        720
+      ],
+      "assets": [
+        {
+          "path": "/reading-illustrations/ozma-of-oz/c16-p02-480.webp",
+          "sha256": "a8a54b38e55bc6bedc0989fc9ac84522e42e77283308c0d40e017dcb669590c1",
+          "bytes": 53022,
+          "dimensions": [
+            480,
+            720
+          ]
+        },
+        {
+          "path": "/reading-illustrations/ozma-of-oz/c16-p02-720.webp",
+          "sha256": "0442c931e2d4deac8dacd96e80420f7cd5f50aa970c531b6aa470d25ad64baba",
+          "bytes": 100696,
+          "dimensions": [
+            720,
+            1080
+          ]
+        }
+      ]
+    },
+    {
+      "pageId": "c16-p03",
+      "chapter": 16,
+      "chapterTitle": "Purple, Green, and Gold",
+      "sourceSpan": {
+        "startCodepoint": 171083,
+        "endCodepoint": 172637,
+        "sha256": "47fdcf360f67c24759f07e70a928752ccc23f264da2e597ed2566b6ec1169235",
+        "wordCount": 267,
+        "firstWords": "\"The King is a villain,\" declared the Scarecrow.\n\n\"His laugh is worse than another man's frown,\" said the private, with a shudder.\n\n\"I thoug",
+        "lastWords": "tle King upon his throne of rock. But he neither smiled nor laughed. Instead, his face was distorted with rage, and most dreadful to behold."
+      },
+      "sceneAction": "Ozma leads the Queen of Ev, her children, Tik-Tok, Scarecrow with Billina perched on his shoulder, and the Oz officers into the cavern; the group halts in astonishment at the motionless army and furious Nome King on his rock throne",
+      "sourceAnchor": "the room was filled with the mail-clad warriors of the Nome King",
+      "characterIds": [
+        "Ozma: youthful girl ruler in modern emerald-white ceremonial clothing",
+        "Queen of Ev with nine children behind",
+        "Billina perched on Scarecrow's straw-stuffed shoulder",
+        "Scarecrow",
+        "Tik-Tok: compact copper mechanical man with visible winding key",
+        "Oz officers in modern uniforms",
+        "Nome King",
+        "ranks of mail-clad Nome warriors"
+      ],
+      "readerValue": "The restored friends' confident return turns into a sharp visual cliffhanger as the palace opens onto a silent army and the King's fury.",
+      "visualReinterpretation": true,
+      "qualityStandardVersion": "vocaflow/illustration-quality@2",
+      "reviewStatus": "PASS",
+      "reviewedSizes": [
+        480,
+        720
+      ],
+      "assets": [
+        {
+          "path": "/reading-illustrations/ozma-of-oz/c16-p03-480.webp",
+          "sha256": "ddbb9efdac034267cfcd75c811ac356a88ed2228d72dd05cdf362d893cc47789",
+          "bytes": 53036,
+          "dimensions": [
+            480,
+            720
+          ]
+        },
+        {
+          "path": "/reading-illustrations/ozma-of-oz/c16-p03-720.webp",
+          "sha256": "cd8de5f6238414bf1d99163e7760e553d7552f8de351cf9e9bb6a17fa220dd71",
+          "bytes": 100972,
+          "dimensions": [
+            720,
+            1080
+          ]
+        }
+      ]
+    },
+    {
+      "pageId": "c17-p01",
+      "chapter": 17,
+      "chapterTitle": "The Scarecrow Wins the Fight",
+      "sourceSpan": {
+        "startCodepoint": 172639,
+        "endCodepoint": 176225,
+        "sha256": "1dd03e0af6bda25a3d03c038fa0c5458be046e37321dac0265386ae6becec155",
+        "wordCount": 648,
+        "firstWords": "CHAPTER 17. The Scarecrow Wins the Fight\n\nAfter Billina had entered the palace Dorothy and Evring sat down to await the success or failure o",
+        "lastWords": " at once he waved his hand toward the Sawhorse and muttered a magical word. \"Aha!\" he continued; \"now let us see you move, you wooden mule!\""
+      },
+      "sceneAction": "The bell over the throne rings as enchantments break; show the enraged Nome King rising from his rock throne while Dorothy laughs with relief, holding little Evring's hand, with the Lion and Hungry Tiger guarding her; the Sawhorse charges in behind the King at the exact moment of its kick",
+      "sourceAnchor": "the Sawhorse ran up behind him and gave the fat monarch a powerful kick with both his wooden hind legs",
+      "characterIds": [
+        "Dorothy: child in practical modern travel clothes",
+        "Prince Evring: small boy",
+        "Nome King: short, round monarch in a contemporary jeweled dark suit",
+        "Lion",
+        "Hungry Tiger",
+        "Sawhorse: wood-built mechanical equine",
+        "large disciplined ranks of armored Nomes"
+      ],
+      "readerValue": "The restoration bell's joyful rhythm crashes into a protective, high-energy surprise as the Sawhorse intervenes before the King can seize Dorothy.",
+      "visualReinterpretation": true,
+      "qualityStandardVersion": "vocaflow/illustration-quality@2",
+      "reviewStatus": "PASS",
+      "reviewedSizes": [
+        480,
+        720
+      ],
+      "assets": [
+        {
+          "path": "/reading-illustrations/ozma-of-oz/c17-p01-480.webp",
+          "sha256": "8f4660d2bf4b8683ff2fa3d96d28536db1699560b41841facacb5aa90251b22d",
+          "bytes": 52334,
+          "dimensions": [
+            480,
+            720
+          ]
+        },
+        {
+          "path": "/reading-illustrations/ozma-of-oz/c17-p01-720.webp",
+          "sha256": "3a968efc9891a6b3d635a2ea999523fa2a0542c16e327e9fb7d4f4d680d8f865",
+          "bytes": 100524,
+          "dimensions": [
+            720,
+            1080
+          ]
+        }
+      ]
+    },
+    {
+      "pageId": "c17-p02",
+      "chapter": 17,
+      "chapterTitle": "The Scarecrow Wins the Fight",
+      "sourceSpan": {
+        "startCodepoint": 176227,
+        "endCodepoint": 180076,
+        "sha256": "4fdef0b48b2b08d73099ea08addeb925c889aa18882ff8bce6cf5ae41bf76fa6",
+        "wordCount": 677,
+        "firstWords": "But in spite of the magic the Sawhorse moved; and he moved so quickly toward the King, that the fat little man could not get out of his way.",
+        "lastWords": "on by the valor of the private, drew one of Billina's eggs from his right jacket pocket and hurled it straight at the little monarch's head."
+      },
+      "sceneAction": "The Sawhorse resists the King's magic because it is wood and stands protectively beside Dorothy; newly restored Oz and Ev people arrive; Ozma faces the King as the private soldier charges the armored front rank and the Scarecrow draws one egg from his jacket, readying a throw",
+      "sourceAnchor": "drew one of Billina's eggs from his right jacket pocket",
+      "characterIds": [
+        "Dorothy, Ozma, Billina perched on Scarecrow's shoulder, Scarecrow, Sawhorse, Hungry Tiger, Nome King, Nome captain and armored Nomes, Oz private soldier, Queen of Ev and restored family in the doorway"
+      ],
+      "readerValue": "Comic courage and battle tension build together: the private is outmatched, Ozma refuses surrender, and Scarecrow's egg gives the friends a surprising tactic.",
+      "visualReinterpretation": true,
+      "qualityStandardVersion": "vocaflow/illustration-quality@2",
+      "reviewStatus": "PASS",
+      "reviewedSizes": [
+        480,
+        720
+      ],
+      "assets": [
+        {
+          "path": "/reading-illustrations/ozma-of-oz/c17-p02-480.webp",
+          "sha256": "7c889297f83572073551587aaa19b5b545e05e1a9eae76c28a74642ee13b7aac",
+          "bytes": 51932,
+          "dimensions": [
+            480,
+            720
+          ]
+        },
+        {
+          "path": "/reading-illustrations/ozma-of-oz/c17-p02-720.webp",
+          "sha256": "8c98f0e849182ec64783c6d026cee0a5528f51cd9b9df81123bcd4c87d651e02",
+          "bytes": 101294,
+          "dimensions": [
+            720,
+            1080
+          ]
+        }
+      ]
+    },
+    {
+      "pageId": "c17-p03",
+      "chapter": 17,
+      "chapterTitle": "The Scarecrow Wins the Fight",
+      "sourceSpan": {
+        "startCodepoint": 180078,
+        "endCodepoint": 181369,
+        "sha256": "12badd475eedd0d0459eaa5917a1594d6c35cc9b3c31a2ae494e7aa3f0e83af9",
+        "wordCount": 237,
+        "firstWords": "It struck him squarely in his left eye, where the egg smashed and scattered, as eggs will, and covered his face and hair and beard with its ",
+        "lastWords": " the hen whispered eagerly to the girl:\n\n\"Get his belt! Get the Nome King's jeweled belt! It unbuckles in the back. Quick, Dorothy⁠--quick!\""
+      },
+      "sceneAction": "The first egg has splattered across the Nome King's left eye; the second has just struck his right eye as the last warriors flee in alarm, and Billina has flown to Dorothy on the Lion's back to point urgently toward the jeweled belt fastening behind",
+      "sourceAnchor": "Get the Nome King's jeweled belt! It unbuckles in the back. Quick, Dorothy",
+      "characterIds": [
+        "Nome King: obscured eyes, frightened and sticky with egg, not injured",
+        "Scarecrow with one remaining egg in hand",
+        "Billina perched beside Dorothy on the Lion",
+        "Dorothy reaching toward the unique jeweled belt at the King's back",
+        "Lion",
+        "retreating Nomes"
+      ],
+      "readerValue": "Fast comic reversal and a clear next objective: the terrifying army flees the eggs while Billina spots the opening for Dorothy to take the belt.",
+      "visualReinterpretation": true,
+      "qualityStandardVersion": "vocaflow/illustration-quality@2",
+      "reviewStatus": "PASS",
+      "reviewedSizes": [
+        480,
+        720
+      ],
+      "assets": [
+        {
+          "path": "/reading-illustrations/ozma-of-oz/c17-p03-480.webp",
+          "sha256": "3f51a1fb101db15b8dd439540db2139c71128f15fd070399b95778e5736513a3",
+          "bytes": 53016,
+          "dimensions": [
+            480,
+            720
+          ]
+        },
+        {
+          "path": "/reading-illustrations/ozma-of-oz/c17-p03-720.webp",
+          "sha256": "401522663dc6b1cc7baa05bf9fbf2e81eb14bfac0d7501e1fd5f1f73bda4ed4b",
+          "bytes": 102212,
+          "dimensions": [
+            720,
+            1080
+          ]
+        }
+      ]
+    },
+    {
+      "pageId": "c18-p01",
+      "chapter": 18,
+      "chapterTitle": "The Fate of the Tin Woodman",
+      "sourceSpan": {
+        "startCodepoint": 181371,
+        "endCodepoint": 184818,
+        "sha256": "248b099d96b5e638ee1ad3d5f527f12f6a91071b34c56a98826d063405f9431e",
+        "wordCount": 637,
+        "firstWords": "CHAPTER 18. The Fate of the Tin Woodman\n\nDorothy obeyed. She ran at once behind the Nome King, who was still trying to free his eyes from th",
+        "lastWords": "ansformed friend.\n\nSadly they returned to the throne room, where the King, seeing that they had met with failure, jeered at Dorothy, saying:"
+      },
+      "sceneAction": "Dorothy has just slipped the Nome King's jeweled magic belt from behind his waist and buckled it around herself; the King, now able to see after the Steward wipes away egg, realizes the belt is gone while Ozma welcomes the freed Queen and people of Ev; friends prepare to search for the still-missing Tin Woodman",
+      "sourceAnchor": "unbuckled his splendid jeweled belt and carried it away with her",
+      "characterIds": [
+        "Dorothy with the distinct jeweled belt",
+        "Nome King, egg residue being cleaned by Chief Steward",
+        "Ozma",
+        "Queen of Ev and a small group of children",
+        "Scarecrow",
+        "Billina",
+        "Tik-Tok",
+        "Lion and Tiger nearby"
+      ],
+      "readerValue": "A clever reversal: Dorothy quietly takes the source of the King's power, then the celebration turns tender as the team realizes Nick is still missing.",
+      "visualReinterpretation": true,
+      "qualityStandardVersion": "vocaflow/illustration-quality@2",
+      "reviewStatus": "PASS",
+      "reviewedSizes": [
+        480,
+        720
+      ],
+      "assets": [
+        {
+          "path": "/reading-illustrations/ozma-of-oz/c18-p01-480.webp",
+          "sha256": "c851b50160fb15e05fea66393b449479cc3d2f1ea3d299301833557ec6c0a921",
+          "bytes": 52886,
+          "dimensions": [
+            480,
+            720
+          ]
+        },
+        {
+          "path": "/reading-illustrations/ozma-of-oz/c18-p01-720.webp",
+          "sha256": "da7ce8ca860cf6b10d3faf7847c3bce23d39be64d275c9dfb47508856a7b7d92",
+          "bytes": 101548,
+          "dimensions": [
+            720,
+            1080
+          ]
+        }
+      ]
+    },
+    {
+      "pageId": "c18-p02",
+      "chapter": 18,
+      "chapterTitle": "The Fate of the Tin Woodman",
+      "sourceSpan": {
+        "startCodepoint": 184820,
+        "endCodepoint": 188215,
+        "sha256": "0abbce82b72c83f87519205792de02edacdba1dd0f63544486fcf676ff64e51c",
+        "wordCount": 624,
+        "firstWords": "\"You do not know how to use my belt, so it is of no use to you. Give it back to me and I will let you go free⁠--you and all the people who c",
+        "lastWords": "y determined to return to the upper world without their former companion, and so Ozma gave the order to begin the march through the passage."
+      },
+      "sceneAction": "Dorothy keeps the magic belt and gestures toward a seemingly solid wall; a clear passage has just opened for the waiting group, leaving the Nome King dismayed. Show the King's hopeful offer and the friends' guarded refusal to give back the belt; he is sent to seek the Tin Woodman's ornament and returns without it",
+      "sourceAnchor": "Instantly the order was obeyed; the opening appeared and the passage lay plainly before them",
+      "characterIds": [
+        "Dorothy wearing the jeweled belt",
+        "Ozma",
+        "Billina",
+        "Scarecrow",
+        "Nome King",
+        "Tik-Tok and restored companions waiting at the threshold"
+      ],
+      "readerValue": "The magic belt opens a route out, but the missing Tin Woodman keeps the group's victory unsettled.",
+      "visualReinterpretation": true,
+      "qualityStandardVersion": "vocaflow/illustration-quality@2",
+      "reviewStatus": "PASS",
+      "reviewedSizes": [
+        480,
+        720
+      ],
+      "assets": [
+        {
+          "path": "/reading-illustrations/ozma-of-oz/c18-p02-480.webp",
+          "sha256": "69b080f658985baff63ac936e8e8d28abcf1de132bd1114b0459f2fde4850ff5",
+          "bytes": 52696,
+          "dimensions": [
+            480,
+            720
+          ]
+        },
+        {
+          "path": "/reading-illustrations/ozma-of-oz/c18-p02-720.webp",
+          "sha256": "45645c1428500b69001ee64dce7a503b43e5ff7a9df1d3990949dbcb3fcc0a8c",
+          "bytes": 101280,
+          "dimensions": [
+            720,
+            1080
+          ]
+        }
+      ]
+    },
+    {
+      "pageId": "c18-p03",
+      "chapter": 18,
+      "chapterTitle": "The Fate of the Tin Woodman",
+      "sourceSpan": {
+        "startCodepoint": 188217,
+        "endCodepoint": 190278,
+        "sha256": "018aff9c975246915bf95a066da0d6f027610ba00160b3dcb1354cd43b4e1a66",
+        "wordCount": 377,
+        "firstWords": "The army went first, and then the royal family of Ev, and afterward came Dorothy, Ozma, Billina, the Scarecrow and Tik-Tok.\n\nThey left the N",
+        "lastWords": "\n\nThe giant paused, with his hammer held motionless in the air, thus allowing the entire party to pass between his cast-iron legs in safety."
+      },
+      "sceneAction": "The Nome warriors pursue the group; Dorothy commands the magic belt and the foremost attackers become eggs that roll across the cavern floor, making the rest recoil and flee. Show the friends reaching the outer mountain path in safety; do not include the later iron giant encounter on this page",
+      "sourceAnchor": "Instantly the foremost warriors became eggs, which rolled upon the floor of the cavern",
+      "characterIds": [
+        "Dorothy wielding the belt's command",
+        "Ozma",
+        "Billina",
+        "Scarecrow",
+        "Tik-Tok",
+        "Queen of Ev and children",
+        "retreating Nomes and egg transformations"
+      ],
+      "readerValue": "A bright, surprising nonviolent escape: the pursuing army loses its nerve at the sight of eggs, and the party reaches open air.",
+      "visualReinterpretation": true,
+      "qualityStandardVersion": "vocaflow/illustration-quality@2",
+      "reviewStatus": "PASS",
+      "reviewedSizes": [
+        480,
+        720
+      ],
+      "assets": [
+        {
+          "path": "/reading-illustrations/ozma-of-oz/c18-p03-480.webp",
+          "sha256": "ed379c65a3f17c09a1a8671797c3ac778989e328717e10bed21ef637aa5ca449",
+          "bytes": 53032,
+          "dimensions": [
+            480,
+            720
+          ]
+        },
+        {
+          "path": "/reading-illustrations/ozma-of-oz/c18-p03-720.webp",
+          "sha256": "e445440f424b80505ee71adc710b5bd6b299c3228802794004e66dc8f1949f5c",
+          "bytes": 100840,
+          "dimensions": [
+            720,
+            1080
+          ]
+        }
+      ]
+    },
+    {
+      "pageId": "c19-p01",
+      "chapter": 19,
+      "chapterTitle": "The King of Ev",
+      "sourceSpan": {
+        "startCodepoint": 190280,
+        "endCodepoint": 193681,
+        "sha256": "6594377f49a5bb15afaebd186abf70c47e4865991af1aad63fd5ff8b8b4cd19c",
+        "wordCount": 626,
+        "firstWords": "CHAPTER 19. The King of Ev\n\nIf there were any shifting, rock-colored Nomes on the mountain side now, they were silent and respectful, for ou",
+        "lastWords": "er I couldn't find the Tin Woodman,\" she said; \"and no wonder the magic belt didn't make him appear, or the King couldn't find him, either!\""
+      },
+      "sceneAction": "Prince Evring, riding in front of Dorothy on the long-backed wooden Sawhorse, blows the little green-painted tin pig whistle; the sudden shrill sound makes Sawhorse leap and Billina flutter her wings to keep her seat on its head. Keep the whistle as an unexplained clue, with no Tin Woodman reveal yet",
+      "sourceAnchor": "Evring, riding in front of Dorothy, was so overjoyed that he took a curious tin whistle from his pocket",
+      "characterIds": [
+        "Dorothy",
+        "Prince Evring, a small boy",
+        "Billina perched on Sawhorse's head",
+        "Sawhorse, wooden",
+        "Ozma and Queen of Ev with six children in the golden chariot",
+        "Lion and Hungry Tiger pulling the chariot"
+      ],
+      "readerValue": "A playful travel mishap and an intriguing clue as the youngest prince's whistle startles the wooden mount and nearly unseats Billina.",
+      "visualReinterpretation": true,
+      "qualityStandardVersion": "vocaflow/illustration-quality@2",
+      "reviewStatus": "PASS",
+      "reviewedSizes": [
+        480,
+        720
+      ],
+      "assets": [
+        {
+          "path": "/reading-illustrations/ozma-of-oz/c19-p01-480.webp",
+          "sha256": "3b6ae87af05a160273337151355dd6cf9ed823b79b8a1b9ed5e37a27062df45c",
+          "bytes": 52744,
+          "dimensions": [
+            480,
+            720
+          ]
+        },
+        {
+          "path": "/reading-illustrations/ozma-of-oz/c19-p01-720.webp",
+          "sha256": "33d8729b09920da6c0c4339106e4aba1e9a6cf4524065ee0faba50ebee3714d7",
+          "bytes": 102328,
+          "dimensions": [
+            720,
+            1080
+          ]
+        }
+      ]
+    },
+    {
+      "pageId": "c19-p02",
+      "chapter": 19,
+      "chapterTitle": "The King of Ev",
+      "sourceSpan": {
+        "startCodepoint": 193683,
+        "endCodepoint": 196704,
+        "sha256": "da10808b7510918274f79c7ec296e2d507a0e99f3fb812a0dd30db9f5ad333c7",
+        "wordCount": 545,
+        "firstWords": "\"What do you mean?\" questioned Dorothy.\n\n\"Why, the Prince had him in his pocket,\" cried Billina, cackling again.\n\n\"I did not!\" protested lit",
+        "lastWords": "hat evening the yellow hen was publicly presented with a beautiful necklace of pearls and sapphires, as a token of esteem from the new King."
+      },
+      "sceneAction": "Billina touches the little green-painted pig-shaped tin whistle with her claw and says the magic word; the Tin Woodman appears in his polished silver form, greeting Dorothy and Prince Evring as the group reacts with astonished joy. Keep the transformation focal and do not add his final polished parade outfit or crown",
+      "sourceAnchor": "reaching out a claw she touched the whistle and said \"Ev.\"",
+      "characterIds": [
+        "Billina",
+        "Tin Woodman, silver-bodied with funnel cap",
+        "Dorothy embracing him",
+        "Prince Evring surprised beside her",
+        "Scarecrow rushing to his friend",
+        "Tik-Tok",
+        "Ozma and companions gathered behind"
+      ],
+      "readerValue": "A satisfying missing-piece reveal: the Tin Woodman was the tiny whistle in Evring's pocket, and the friends reunite after believing him lost.",
+      "visualReinterpretation": true,
+      "qualityStandardVersion": "vocaflow/illustration-quality@2",
+      "reviewStatus": "PASS",
+      "reviewedSizes": [
+        480,
+        720
+      ],
+      "assets": [
+        {
+          "path": "/reading-illustrations/ozma-of-oz/c19-p02-480.webp",
+          "sha256": "469abe42f6af087d993339e8fd97804c2db0649ad269f83f0349af14ca305d2a",
+          "bytes": 52352,
+          "dimensions": [
+            480,
+            720
+          ]
+        },
+        {
+          "path": "/reading-illustrations/ozma-of-oz/c19-p02-720.webp",
+          "sha256": "5bdf877dda164b2b319a2e453a7b8b2d3dde24be9224036a2e6024fecd912a2e",
+          "bytes": 101566,
+          "dimensions": [
+            720,
+            1080
+          ]
+        }
+      ]
+    },
+    {
+      "pageId": "c20-p01",
+      "chapter": 20,
+      "chapterTitle": "The Emerald City",
+      "sourceSpan": {
+        "startCodepoint": 196706,
+        "endCodepoint": 200226,
+        "sha256": "83cef27a03821cf4d090190029386ec4ad5d9d4db7da15fed0cf59feecaa4334",
+        "wordCount": 650,
+        "firstWords": "CHAPTER 20. The Emerald City\n\nDorothy decided to accept Ozma's invitation to return with her to the Land of Oz. There was no greater chance ",
+        "lastWords": "he foolish man would insist upon milking the red cow when I wanted him to milk the white one; but he will know better next time, I am sure.\""
+      },
+      "sceneAction": "Before the party sets out across the desert, Dorothy carefully winds Tik-Tok's visible key mechanism; the copper mechanical man steps briskly onto the magic carpet beside Dorothy and Billina. Show a determined traveling group and green Oz hills far ahead, without jumping to later palace celebrations",
+      "sourceAnchor": "before they started the girl wound up his machinery as far as possible",
+      "characterIds": [
+        "Dorothy winding Tik-Tok",
+        "Tik-Tok: distinct copper mechanical man, visible winding key",
+        "Ozma",
+        "Billina",
+        "Scarecrow",
+        "Tin Woodman",
+        "Lion",
+        "Tiger",
+        "King and Queen of Ev and children waving goodbye"
+      ],
+      "readerValue": "A fresh journey begins with the team reunited; Dorothy's practical winding of Tik-Tok keeps his clockwork limitation visible as Oz comes back into view.",
+      "visualReinterpretation": true,
+      "qualityStandardVersion": "vocaflow/illustration-quality@2",
+      "reviewStatus": "PASS",
+      "reviewedSizes": [
+        480,
+        720
+      ],
+      "assets": [
+        {
+          "path": "/reading-illustrations/ozma-of-oz/c20-p01-480.webp",
+          "sha256": "3fdd0d2466482dae597ae222edf5e4d14c41a75fd9138bc4c6436b48439de25c",
+          "bytes": 52266,
+          "dimensions": [
+            480,
+            720
+          ]
+        },
+        {
+          "path": "/reading-illustrations/ozma-of-oz/c20-p01-720.webp",
+          "sha256": "06bb6f2374b62c4509e26c17b5b956b6cfbca195dffdc3d8da7fc1b90c3fa460",
+          "bytes": 102164,
+          "dimensions": [
+            720,
+            1080
+          ]
+        }
+      ]
+    },
+    {
+      "pageId": "c20-p02",
+      "chapter": 20,
+      "chapterTitle": "The Emerald City",
+      "sourceSpan": {
+        "startCodepoint": 200228,
+        "endCodepoint": 203776,
+        "sha256": "a1c1891c56f2d707ce3b337155392a7e634401a59a7691827b1928cdf534db60",
+        "wordCount": 633,
+        "firstWords": "Then the party moved on again, and after crossing a broad river on a ferry and passing many fine farm houses that were dome shaped and paint",
+        "lastWords": " royal palace.\"\n\n\"It is very expensive to hold so many offices,\" said the private, hesitating. \"I have no money with which to buy uniforms.\""
+      },
+      "sceneAction": "At the royal table Ozma formally promotes the private soldier Omby Amby to Captain General and commander of her palace bodyguard; he looks respectfully surprised and hesitates that he cannot afford uniforms, while Scarecrow, Tin Woodman, Tik-Tok, Dorothy and Billina attend the celebration",
+      "sourceAnchor": "I promote you to be Captain General of all the armies of my kingdom",
+      "characterIds": [
+        "Ozma, youthful ruler",
+        "Omby Amby, the single private soldier",
+        "Dorothy",
+        "Billina",
+        "Scarecrow",
+        "Tin Woodman",
+        "Tik-Tok",
+        "a modest group of officers and guests"
+      ],
+      "readerValue": "A warm, funny reward for the overlooked private who charged the Nome army alone, set against an extravagant Emerald City welcome.",
+      "visualReinterpretation": true,
+      "qualityStandardVersion": "vocaflow/illustration-quality@2",
+      "reviewStatus": "PASS",
+      "reviewedSizes": [
+        480,
+        720
+      ],
+      "assets": [
+        {
+          "path": "/reading-illustrations/ozma-of-oz/c20-p02-480.webp",
+          "sha256": "e72bfcf302f4f81be5f76ad050f1d840296cde822be50002c19a4563f790318a",
+          "bytes": 53114,
+          "dimensions": [
+            480,
+            720
+          ]
+        },
+        {
+          "path": "/reading-illustrations/ozma-of-oz/c20-p02-720.webp",
+          "sha256": "11d45ae10628ce8490ccf87fec36c129233faff24557a59e0c803ac86f438722",
+          "bytes": 100914,
+          "dimensions": [
+            720,
+            1080
+          ]
+        }
+      ]
+    },
+    {
+      "pageId": "c20-p03",
+      "chapter": 20,
+      "chapterTitle": "The Emerald City",
+      "sourceSpan": {
+        "startCodepoint": 203778,
+        "endCodepoint": 204212,
+        "sha256": "4e01bd5887ca334f9a6cbf472f25f6fe79a4efa29ab087522b366528dfef5391",
+        "wordCount": 70,
+        "firstWords": "\"You shall be supplied from the royal treasury,\" said Ozma.\n\nThen the private was given a seat at the table, where the other officers welcom",
+        "lastWords": "med everything!\"\n\n\"But that is not the worst of it,\" declared the Tiger, mournfully. \"Somewhere or somehow, I've actually lost my appetite!\""
+      },
+      "sceneAction": "Jellia Jamb points out that the Hungry Tiger has eaten everything; the Tiger looks mournfully astonished that he has lost his appetite, while Dorothy, Ozma, Billina and the newly promoted Omby Amby react around the now-empty feast table",
+      "sourceAnchor": "the Hungry Tiger has consumed everything",
+      "characterIds": [
+        "Hungry Tiger, expressive and non-threatening",
+        "Jellia Jamb, young palace maid",
+        "Dorothy",
+        "Ozma",
+        "Billina on a golden roost",
+        "Omby Amby seated with the officers",
+        "Scarecrow, Tin Woodman and Tik-Tok near flowers"
+      ],
+      "readerValue": "A final visual gag for the welcome feast: even the famously hungry Tiger is surprised by the empty platters and his vanished appetite.",
+      "visualReinterpretation": true,
+      "qualityStandardVersion": "vocaflow/illustration-quality@2",
+      "reviewStatus": "PASS",
+      "reviewedSizes": [
+        480,
+        720
+      ],
+      "assets": [
+        {
+          "path": "/reading-illustrations/ozma-of-oz/c20-p03-480.webp",
+          "sha256": "b508dc471075c5b4cafc8003ad5603966b7b694afa40ca12a3bff679167ec22a",
+          "bytes": 52390,
+          "dimensions": [
+            480,
+            720
+          ]
+        },
+        {
+          "path": "/reading-illustrations/ozma-of-oz/c20-p03-720.webp",
+          "sha256": "7fa22d1edfd60be343914c22696645342be93f93fd338a56ecfee3c64582d2f4",
+          "bytes": 101552,
+          "dimensions": [
+            720,
+            1080
+          ]
+        }
+      ]
+    },
+    {
+      "pageId": "c21-p01",
+      "chapter": 21,
+      "chapterTitle": "Dorothy's Magic Belt",
+      "sourceSpan": {
+        "startCodepoint": 204214,
+        "endCodepoint": 207597,
+        "sha256": "8f1a68059fa784bc782fcf404fa44eb74ecfa8001675a2ceb8e11fce9622a9a1",
+        "wordCount": 623,
+        "firstWords": "CHAPTER 21. Dorothy's Magic Belt\n\nDorothy passed several very happy weeks in the Land of Oz as the guest of the royal Ozma, who delighted to",
+        "lastWords": "n you visited Oz before, and no one would ever see it again. It seems too bad to destroy the use of the magic belt in that way, doesn't it?\""
+      },
+      "sceneAction": "Dorothy and Ozma stand before the changing magical picture, now showing Uncle Henry alone and thin in a quiet Sydney room; Dorothy's expression shifts from relief at seeing home to urgent concern, and she turns to ask Ozma to help her go to him",
+      "sourceAnchor": "the scene in the picture at once shifted to Australia",
+      "characterIds": [
+        "Dorothy, a child in practical modern travel clothes",
+        "Ozma, youthful girl ruler in emerald-white attire",
+        "Uncle Henry visible only inside the magical picture, seated in an easy chair"
+      ],
+      "readerValue": "The magical picture brings Dorothy's distant family into view, turning a wondrous Oz visit toward her urgent choice to care for Uncle Henry.",
+      "visualReinterpretation": true,
+      "qualityStandardVersion": "vocaflow/illustration-quality@2",
+      "reviewStatus": "PASS",
+      "reviewedSizes": [
+        480,
+        720
+      ],
+      "assets": [
+        {
+          "path": "/reading-illustrations/ozma-of-oz/c21-p01-480.webp",
+          "sha256": "0df289c07013adae58c8806ec15ecf95bd71096693f6497aac7343315c4e58b7",
+          "bytes": 52722,
+          "dimensions": [
+            480,
+            720
+          ]
+        },
+        {
+          "path": "/reading-illustrations/ozma-of-oz/c21-p01-720.webp",
+          "sha256": "a37d6424acaf190cf0298b4d6b83c36d79d1fd632b996c12a80daf929897a9b1",
+          "bytes": 102098,
+          "dimensions": [
+            720,
+            1080
+          ]
+        }
+      ]
+    },
+    {
+      "pageId": "c21-p02",
+      "chapter": 21,
+      "chapterTitle": "Dorothy's Magic Belt",
+      "sourceSpan": {
+        "startCodepoint": 207599,
+        "endCodepoint": 210038,
+        "sha256": "5ab6641ee282e1ad6027cd0e6be4b0387bfbf92e1f9a3439dd2646ef6a42b4e5",
+        "wordCount": 446,
+        "firstWords": "\"Then,\" said Dorothy, after a moment's thought, \"I will give the magic belt to Ozma, for she can use it in her own country. And she can wish",
+        "lastWords": "et well as soon as poss'ble.\"\n\nUncle Henry smiled and cuddled his little niece close in his lap.\n\n\"I'm better already, my darling,\" said he."
+      },
+      "sceneAction": "Dorothy has returned safely to Uncle Henry and promises to nurse him; he smiles and cuddles his little niece close in his lap. Keep the moment intimate and joyful, with no magic belt on Dorothy and no portal or added magical device visible",
+      "sourceAnchor": "Uncle Henry smiled and cuddled his little niece close in his lap",
+      "characterIds": [
+        "Dorothy, a child in practical modern clothes",
+        "Uncle Henry, elderly, thin and relieved to see her"
+      ],
+      "readerValue": "The adventure ends on Dorothy's choice to return to the family member who needs her, with a close, reassuring reunion.",
+      "visualReinterpretation": true,
+      "qualityStandardVersion": "vocaflow/illustration-quality@2",
+      "reviewStatus": "PASS",
+      "reviewedSizes": [
+        480,
+        720
+      ],
+      "assets": [
+        {
+          "path": "/reading-illustrations/ozma-of-oz/c21-p02-480.webp",
+          "sha256": "0bc52713222cc519eec9b973aa02fd4484ef0ed7083195db8335b2393f1e69d6",
+          "bytes": 52640,
+          "dimensions": [
+            480,
+            720
+          ]
+        },
+        {
+          "path": "/reading-illustrations/ozma-of-oz/c21-p02-720.webp",
+          "sha256": "eafc61ab8f3ad9472e03c3993c20e288a7b96432fd5bbee594c835235d2b9a0a",
+          "bytes": 99916,
+          "dimensions": [
+            720,
+            1080
+          ]
+        }
+      ]
+    }
+  ],
+  "assets": {
+    "count": 140,
+    "totalBytes": 10787926.0,
+    "items": [
+      {
+        "sourcePath": "assets/c01-p01-480.webp",
+        "publicPath": "/reading-illustrations/ozma-of-oz/c01-p01-480.webp",
+        "sha256": "51c66d00eef46b5a09151ee9658a3947a2c37bfa8dfd3f7c996cc49eba5e9940",
+        "bytes": 51572,
+        "dimensions": [
+          480,
+          720
+        ]
+      },
+      {
+        "sourcePath": "assets/c01-p01-720.webp",
+        "publicPath": "/reading-illustrations/ozma-of-oz/c01-p01-720.webp",
+        "sha256": "f837d9c2e25921f17deb7cf2ee763e0681f1a4afbe17858cb7c49b889381e306",
+        "bytes": 97900,
+        "dimensions": [
+          720,
+          1080
+        ]
+      },
+      {
+        "sourcePath": "assets/c01-p02-480.webp",
+        "publicPath": "/reading-illustrations/ozma-of-oz/c01-p02-480.webp",
+        "sha256": "621c204a077ba88f5f2f72cbd2fcc04c2d980d1d682b897776ff50073abc7605",
+        "bytes": 53224,
+        "dimensions": [
+          480,
+          720
+        ]
+      },
+      {
+        "sourcePath": "assets/c01-p02-720.webp",
+        "publicPath": "/reading-illustrations/ozma-of-oz/c01-p02-720.webp",
+        "sha256": "232cc438bcf2135debf754e796d6d76a1d4da1cb9e585ba22820a44a481b7869",
+        "bytes": 100886,
+        "dimensions": [
+          720,
+          1080
+        ]
+      },
+      {
+        "sourcePath": "assets/c01-p03-480.webp",
+        "publicPath": "/reading-illustrations/ozma-of-oz/c01-p03-480.webp",
+        "sha256": "5e494bd8e0bed12d2fbc2b2a90a4052fab27826ac529f2c432b60ec27030dbca",
+        "bytes": 52382,
+        "dimensions": [
+          480,
+          720
+        ]
+      },
+      {
+        "sourcePath": "assets/c01-p03-720.webp",
+        "publicPath": "/reading-illustrations/ozma-of-oz/c01-p03-720.webp",
+        "sha256": "e308406567b07bdf873e09ffaee100a8ea2d251e818c31c4c57749aa0e0a9d40",
+        "bytes": 101280,
+        "dimensions": [
+          720,
+          1080
+        ]
+      },
+      {
+        "sourcePath": "assets/c02-p01-480.webp",
+        "publicPath": "/reading-illustrations/ozma-of-oz/c02-p01-480.webp",
+        "sha256": "1bf6eaacfbe52aa2590ae759dcebcb0c11c7a30ba3cc5d529b6a5e53f1488735",
+        "bytes": 52844,
+        "dimensions": [
+          480,
+          720
+        ]
+      },
+      {
+        "sourcePath": "assets/c02-p01-720.webp",
+        "publicPath": "/reading-illustrations/ozma-of-oz/c02-p01-720.webp",
+        "sha256": "29d681e287734d8dd05035da3571b18392ab3df36fc45cbaec818262e73f7a83",
+        "bytes": 101360,
+        "dimensions": [
+          720,
+          1080
+        ]
+      },
+      {
+        "sourcePath": "assets/c02-p02-480.webp",
+        "publicPath": "/reading-illustrations/ozma-of-oz/c02-p02-480.webp",
+        "sha256": "81e0f8ffeeb8a206617b9be17f716721c6c0bd3d55500b042c4bc222c82a0056",
+        "bytes": 52706,
+        "dimensions": [
+          480,
+          720
+        ]
+      },
+      {
+        "sourcePath": "assets/c02-p02-720.webp",
+        "publicPath": "/reading-illustrations/ozma-of-oz/c02-p02-720.webp",
+        "sha256": "2d22be8836a1eb0fbfee6b50c81d76b5b8547db47cfe87ca5ce3763d43f0a237",
+        "bytes": 101642,
+        "dimensions": [
+          720,
+          1080
+        ]
+      },
+      {
+        "sourcePath": "assets/c02-p03-480.webp",
+        "publicPath": "/reading-illustrations/ozma-of-oz/c02-p03-480.webp",
+        "sha256": "8cc29b3d88f4af0f0d7dd8daaab3ba62a741d5cbd7d588dedb3cd137320d3285",
+        "bytes": 53246,
+        "dimensions": [
+          480,
+          720
+        ]
+      },
+      {
+        "sourcePath": "assets/c02-p03-720.webp",
+        "publicPath": "/reading-illustrations/ozma-of-oz/c02-p03-720.webp",
+        "sha256": "e7f8bcbb03ba34d6a1dbc97ab88f4e9f1abbf1b8ff26f235646cfc0d3bd16275",
+        "bytes": 100482,
+        "dimensions": [
+          720,
+          1080
+        ]
+      },
+      {
+        "sourcePath": "assets/c02-p04-480.webp",
+        "publicPath": "/reading-illustrations/ozma-of-oz/c02-p04-480.webp",
+        "sha256": "c294374bb9d077ba8f4169476a9d4db9dc72d6a25df437fdf8b3e4a2ec76f680",
+        "bytes": 52562,
+        "dimensions": [
+          480,
+          720
+        ]
+      },
+      {
+        "sourcePath": "assets/c02-p04-720.webp",
+        "publicPath": "/reading-illustrations/ozma-of-oz/c02-p04-720.webp",
+        "sha256": "ec36f9a56fdb5e684ce7d39d44e406b5bc973c2be9cd77143d7379a0cfef6ca8",
+        "bytes": 101598,
+        "dimensions": [
+          720,
+          1080
+        ]
+      },
+      {
+        "sourcePath": "assets/c03-p01-480.webp",
+        "publicPath": "/reading-illustrations/ozma-of-oz/c03-p01-480.webp",
+        "sha256": "ae768fccc44c178fda909d638a5dc949b7a8b0865d21816b5c3c655219bfecb0",
+        "bytes": 52522,
+        "dimensions": [
+          480,
+          720
+        ]
+      },
+      {
+        "sourcePath": "assets/c03-p01-720.webp",
+        "publicPath": "/reading-illustrations/ozma-of-oz/c03-p01-720.webp",
+        "sha256": "f38c8a9ad25bedbef50c5146586439577935d2dfe2e3291de0b5ae4a35415c18",
+        "bytes": 102170,
+        "dimensions": [
+          720,
+          1080
+        ]
+      },
+      {
+        "sourcePath": "assets/c03-p02-480.webp",
+        "publicPath": "/reading-illustrations/ozma-of-oz/c03-p02-480.webp",
+        "sha256": "e6f0ca6f197415f803949aa85d17af70d659676044946fe0549c4cabb5313212",
+        "bytes": 52736,
+        "dimensions": [
+          480,
+          720
+        ]
+      },
+      {
+        "sourcePath": "assets/c03-p02-720.webp",
+        "publicPath": "/reading-illustrations/ozma-of-oz/c03-p02-720.webp",
+        "sha256": "72734ac8e8ffb9660424d28b3b9105ce13a39b62cb5bff5b961e1212ea3731ea",
+        "bytes": 102198,
+        "dimensions": [
+          720,
+          1080
+        ]
+      },
+      {
+        "sourcePath": "assets/c03-p03-480.webp",
+        "publicPath": "/reading-illustrations/ozma-of-oz/c03-p03-480.webp",
+        "sha256": "78a6abe73148c564b10a21aba452eefd5930f6675bc5b8501b60b6dedd8243aa",
+        "bytes": 52950,
+        "dimensions": [
+          480,
+          720
+        ]
+      },
+      {
+        "sourcePath": "assets/c03-p03-720.webp",
+        "publicPath": "/reading-illustrations/ozma-of-oz/c03-p03-720.webp",
+        "sha256": "0a7ba407f1e925f1778c91bca4f38c2db6ded5d8e5390d5633916c3da0bc77f4",
+        "bytes": 101966,
+        "dimensions": [
+          720,
+          1080
+        ]
+      },
+      {
+        "sourcePath": "assets/c04-p01-480.webp",
+        "publicPath": "/reading-illustrations/ozma-of-oz/c04-p01-480.webp",
+        "sha256": "8cad0933cd5afc6827193f12da65ee7d6cb1bf7a516c61f144760d79ef1039fc",
+        "bytes": 52720,
+        "dimensions": [
+          480,
+          720
+        ]
+      },
+      {
+        "sourcePath": "assets/c04-p01-720.webp",
+        "publicPath": "/reading-illustrations/ozma-of-oz/c04-p01-720.webp",
+        "sha256": "578e1cc16b861c3afe9471a1c35a96aaedd46e0ff9e1bf064c2a0eb25304ddf4",
+        "bytes": 100376,
+        "dimensions": [
+          720,
+          1080
+        ]
+      },
+      {
+        "sourcePath": "assets/c04-p02-480.webp",
+        "publicPath": "/reading-illustrations/ozma-of-oz/c04-p02-480.webp",
+        "sha256": "417413c32bc3d5b6f9463680aaed30d1eca32cb462ba705f3901eb23f1e50f95",
+        "bytes": 52694,
+        "dimensions": [
+          480,
+          720
+        ]
+      },
+      {
+        "sourcePath": "assets/c04-p02-720.webp",
+        "publicPath": "/reading-illustrations/ozma-of-oz/c04-p02-720.webp",
+        "sha256": "13a7c8760ed3cfaaa77fce6b6a4e76bb6ae099c8ebd5fd1ddcfdcabb9dff28dc",
+        "bytes": 102058,
+        "dimensions": [
+          720,
+          1080
+        ]
+      },
+      {
+        "sourcePath": "assets/c04-p03-480.webp",
+        "publicPath": "/reading-illustrations/ozma-of-oz/c04-p03-480.webp",
+        "sha256": "8b780177f80cda5f25f2e4015c96163af4a410def5189114a73088cafc744c0d",
+        "bytes": 53158,
+        "dimensions": [
+          480,
+          720
+        ]
+      },
+      {
+        "sourcePath": "assets/c04-p03-720.webp",
+        "publicPath": "/reading-illustrations/ozma-of-oz/c04-p03-720.webp",
+        "sha256": "21342f504eb3e5bf969511a006989508fa4dfb359c6d32b3a31ed13d9cfa5fbd",
+        "bytes": 100696,
+        "dimensions": [
+          720,
+          1080
+        ]
+      },
+      {
+        "sourcePath": "assets/c05-p01-480.webp",
+        "publicPath": "/reading-illustrations/ozma-of-oz/c05-p01-480.webp",
+        "sha256": "b7ef6a260ea88b2102f87b5ee712761f1ed59aa10316cd139ff206be581e66a8",
+        "bytes": 52632,
+        "dimensions": [
+          480,
+          720
+        ]
+      },
+      {
+        "sourcePath": "assets/c05-p01-720.webp",
+        "publicPath": "/reading-illustrations/ozma-of-oz/c05-p01-720.webp",
+        "sha256": "c3abeeb33d762bdf139ffeee35d54ca699ae5507d5a4f70842570c3ab5cd5b0d",
+        "bytes": 102116,
+        "dimensions": [
+          720,
+          1080
+        ]
+      },
+      {
+        "sourcePath": "assets/c05-p02-480.webp",
+        "publicPath": "/reading-illustrations/ozma-of-oz/c05-p02-480.webp",
+        "sha256": "ab11be1f4269b2c91b435a3fa380a87252ad08e8df94b0467332b2973f635bb9",
+        "bytes": 53190,
+        "dimensions": [
+          480,
+          720
+        ]
+      },
+      {
+        "sourcePath": "assets/c05-p02-720.webp",
+        "publicPath": "/reading-illustrations/ozma-of-oz/c05-p02-720.webp",
+        "sha256": "7d2235e6aee21dd1b30be6a05befd5fc7bb61c683b70b768ed7ace5c657c661d",
+        "bytes": 101496,
+        "dimensions": [
+          720,
+          1080
+        ]
+      },
+      {
+        "sourcePath": "assets/c05-p03-480.webp",
+        "publicPath": "/reading-illustrations/ozma-of-oz/c05-p03-480.webp",
+        "sha256": "8e75e80ece4a862b50d03d1fca9a3f82a7ffbe46b670385403ff3366d5fe0eaa",
+        "bytes": 53192,
+        "dimensions": [
+          480,
+          720
+        ]
+      },
+      {
+        "sourcePath": "assets/c05-p03-720.webp",
+        "publicPath": "/reading-illustrations/ozma-of-oz/c05-p03-720.webp",
+        "sha256": "ce9f86505e73a5c79b548ec7cb5bc17d106ce05b9b415daf9040d1d99bd5ad04",
+        "bytes": 100900,
+        "dimensions": [
+          720,
+          1080
+        ]
+      },
+      {
+        "sourcePath": "assets/c06-p01-480.webp",
+        "publicPath": "/reading-illustrations/ozma-of-oz/c06-p01-480.webp",
+        "sha256": "da29562caf9075150fc73c54435a38c228eb889c4bb4c9cc21fc7e1e2be1f33d",
+        "bytes": 52840,
+        "dimensions": [
+          480,
+          720
+        ]
+      },
+      {
+        "sourcePath": "assets/c06-p01-720.webp",
+        "publicPath": "/reading-illustrations/ozma-of-oz/c06-p01-720.webp",
+        "sha256": "41df9bda8fd8e1b574cbf28e8fb13bdab61d32626943fb24e4d4fb5ab803867b",
+        "bytes": 100592,
+        "dimensions": [
+          720,
+          1080
+        ]
+      },
+      {
+        "sourcePath": "assets/c06-p02-480.webp",
+        "publicPath": "/reading-illustrations/ozma-of-oz/c06-p02-480.webp",
+        "sha256": "89b88dbf6a451366ea74bdb5d8311d03f01c210bf5bc5a6b10cc6e8bda741fa2",
+        "bytes": 52424,
+        "dimensions": [
+          480,
+          720
+        ]
+      },
+      {
+        "sourcePath": "assets/c06-p02-720.webp",
+        "publicPath": "/reading-illustrations/ozma-of-oz/c06-p02-720.webp",
+        "sha256": "f00fb54551f0de4c450ad20bb691c1f5fb5190f120b7c03522c8e7e4481dd2f5",
+        "bytes": 100574,
+        "dimensions": [
+          720,
+          1080
+        ]
+      },
+      {
+        "sourcePath": "assets/c06-p03-480.webp",
+        "publicPath": "/reading-illustrations/ozma-of-oz/c06-p03-480.webp",
+        "sha256": "fd41cbea944a6240269904449184fa8b1d3e2c3dce7ab39ce261c5bcfb7d2995",
+        "bytes": 52498,
+        "dimensions": [
+          480,
+          720
+        ]
+      },
+      {
+        "sourcePath": "assets/c06-p03-720.webp",
+        "publicPath": "/reading-illustrations/ozma-of-oz/c06-p03-720.webp",
+        "sha256": "e124867d6358406bc16e896b0a10c5a94ae4491385243b3f604ec389fed11fe0",
+        "bytes": 102168,
+        "dimensions": [
+          720,
+          1080
+        ]
+      },
+      {
+        "sourcePath": "assets/c06-p04-480.webp",
+        "publicPath": "/reading-illustrations/ozma-of-oz/c06-p04-480.webp",
+        "sha256": "690d1e558644c8bbc29084e6336da6beeafe4350a84626ef3dc52ff4f93f2242",
+        "bytes": 52924,
+        "dimensions": [
+          480,
+          720
+        ]
+      },
+      {
+        "sourcePath": "assets/c06-p04-720.webp",
+        "publicPath": "/reading-illustrations/ozma-of-oz/c06-p04-720.webp",
+        "sha256": "0b64d5cc5ed37038ddbc3bd7f045cf30d429767db47b9090b19afd02c2d251a9",
+        "bytes": 100950,
+        "dimensions": [
+          720,
+          1080
+        ]
+      },
+      {
+        "sourcePath": "assets/c06-p05-480.webp",
+        "publicPath": "/reading-illustrations/ozma-of-oz/c06-p05-480.webp",
+        "sha256": "3e821b70dcdde27158af7158afbc6e7af8d3779c99310524c45dc1a9b57b108c",
+        "bytes": 52986,
+        "dimensions": [
+          480,
+          720
+        ]
+      },
+      {
+        "sourcePath": "assets/c06-p05-720.webp",
+        "publicPath": "/reading-illustrations/ozma-of-oz/c06-p05-720.webp",
+        "sha256": "f891c369bd36822eee3789f7a08f0aa1e17b43c81bbeb7540270b14716e4c49a",
+        "bytes": 101668,
+        "dimensions": [
+          720,
+          1080
+        ]
+      },
+      {
+        "sourcePath": "assets/c06-p06-480.webp",
+        "publicPath": "/reading-illustrations/ozma-of-oz/c06-p06-480.webp",
+        "sha256": "38c9db975af78edf7a3bc9b66845d9f9eb4becf0086ba05cbc67eac924a43afa",
+        "bytes": 52878,
+        "dimensions": [
+          480,
+          720
+        ]
+      },
+      {
+        "sourcePath": "assets/c06-p06-720.webp",
+        "publicPath": "/reading-illustrations/ozma-of-oz/c06-p06-720.webp",
+        "sha256": "9122d4af24203c98a89d2e466ca627fc877f91072dfdcb82b35bfab31a3e538f",
+        "bytes": 100700,
+        "dimensions": [
+          720,
+          1080
+        ]
+      },
+      {
+        "sourcePath": "assets/c07-p01-480.webp",
+        "publicPath": "/reading-illustrations/ozma-of-oz/c07-p01-480.webp",
+        "sha256": "1a8773c0d83b7484afdd560c6bc7057ccedfcb0950561f2f54871db2370ab07c",
+        "bytes": 52972,
+        "dimensions": [
+          480,
+          720
+        ]
+      },
+      {
+        "sourcePath": "assets/c07-p01-720.webp",
+        "publicPath": "/reading-illustrations/ozma-of-oz/c07-p01-720.webp",
+        "sha256": "7406f764b998b9f584489ea78b0ebb2b90606a9b07b10b8238ca9be41c1b7478",
+        "bytes": 101678,
+        "dimensions": [
+          720,
+          1080
+        ]
+      },
+      {
+        "sourcePath": "assets/c07-p02-480.webp",
+        "publicPath": "/reading-illustrations/ozma-of-oz/c07-p02-480.webp",
+        "sha256": "3368259d08d5697d3dedd52544caec3b3f3e25806e0ea8672a7eb33a4b2b99c1",
+        "bytes": 52182,
+        "dimensions": [
+          480,
+          720
+        ]
+      },
+      {
+        "sourcePath": "assets/c07-p02-720.webp",
+        "publicPath": "/reading-illustrations/ozma-of-oz/c07-p02-720.webp",
+        "sha256": "51a6f2ccdc4b057d111c7b889b65d53f962e912f3389f54fd8021c032918d03d",
+        "bytes": 101818,
+        "dimensions": [
+          720,
+          1080
+        ]
+      },
+      {
+        "sourcePath": "assets/c07-p03-480.webp",
+        "publicPath": "/reading-illustrations/ozma-of-oz/c07-p03-480.webp",
+        "sha256": "734fe97f47bd22099ad5590007f3ff63e5938c898eb7163a0b58bcca7e073abe",
+        "bytes": 52568,
+        "dimensions": [
+          480,
+          720
+        ]
+      },
+      {
+        "sourcePath": "assets/c07-p03-720.webp",
+        "publicPath": "/reading-illustrations/ozma-of-oz/c07-p03-720.webp",
+        "sha256": "1879028cda36419c5f328619f3bfcc6c40231a8d8ab665fb12474888f16ac616",
+        "bytes": 101914,
+        "dimensions": [
+          720,
+          1080
+        ]
+      },
+      {
+        "sourcePath": "assets/c07-p04-480.webp",
+        "publicPath": "/reading-illustrations/ozma-of-oz/c07-p04-480.webp",
+        "sha256": "df2281d33b3a792078a2124dd1f43bc280ec635e7536eba1f3829364c60facc9",
+        "bytes": 52908,
+        "dimensions": [
+          480,
+          720
+        ]
+      },
+      {
+        "sourcePath": "assets/c07-p04-720.webp",
+        "publicPath": "/reading-illustrations/ozma-of-oz/c07-p04-720.webp",
+        "sha256": "ef2165091ff69b562738b0f52e5f0cefe8ae23ae7b33a5e329d353096d5d9131",
+        "bytes": 100290,
+        "dimensions": [
+          720,
+          1080
+        ]
+      },
+      {
+        "sourcePath": "assets/c08-p01-480.webp",
+        "publicPath": "/reading-illustrations/ozma-of-oz/c08-p01-480.webp",
+        "sha256": "f4171fc0a1892ab014f9ca1adc64d93213be76ae6ce748b914fc362757402095",
+        "bytes": 52862,
+        "dimensions": [
+          480,
+          720
+        ]
+      },
+      {
+        "sourcePath": "assets/c08-p01-720.webp",
+        "publicPath": "/reading-illustrations/ozma-of-oz/c08-p01-720.webp",
+        "sha256": "251c806fc6a4cc3faf77c3d22128096e152704e3718c3a32dd7a1951a057e499",
+        "bytes": 102140,
+        "dimensions": [
+          720,
+          1080
+        ]
+      },
+      {
+        "sourcePath": "assets/c08-p02-480.webp",
+        "publicPath": "/reading-illustrations/ozma-of-oz/c08-p02-480.webp",
+        "sha256": "c7c437081e162e557a9695149010efa554da7bb673dc0f12550c77a18c85b6a3",
+        "bytes": 52966,
+        "dimensions": [
+          480,
+          720
+        ]
+      },
+      {
+        "sourcePath": "assets/c08-p02-720.webp",
+        "publicPath": "/reading-illustrations/ozma-of-oz/c08-p02-720.webp",
+        "sha256": "58dd8c036f8ec98620fe54ab3b227fcef215e4411a03d634a0492400dba07ae5",
+        "bytes": 101774,
+        "dimensions": [
+          720,
+          1080
+        ]
+      },
+      {
+        "sourcePath": "assets/c08-p03-480.webp",
+        "publicPath": "/reading-illustrations/ozma-of-oz/c08-p03-480.webp",
+        "sha256": "3d6a4f0062310b3a608f5c771bb50af2bc13cdd589d9e4da517873e6705e9b76",
+        "bytes": 52800,
+        "dimensions": [
+          480,
+          720
+        ]
+      },
+      {
+        "sourcePath": "assets/c08-p03-720.webp",
+        "publicPath": "/reading-illustrations/ozma-of-oz/c08-p03-720.webp",
+        "sha256": "a18e5277c45ca319f9c6264a8635a1e7d71bed3133a11169de3f4d5f37ad88d6",
+        "bytes": 101074,
+        "dimensions": [
+          720,
+          1080
+        ]
+      },
+      {
+        "sourcePath": "assets/c09-p01-480.webp",
+        "publicPath": "/reading-illustrations/ozma-of-oz/c09-p01-480.webp",
+        "sha256": "f8b393b7ed0645894063d00b50caedc7b82bcf5ff015cb75e873486572fb1456",
+        "bytes": 52624,
+        "dimensions": [
+          480,
+          720
+        ]
+      },
+      {
+        "sourcePath": "assets/c09-p01-720.webp",
+        "publicPath": "/reading-illustrations/ozma-of-oz/c09-p01-720.webp",
+        "sha256": "db46fd44771380f46735bd9ccff167e3c680964af02ccb0c92b965b93c8e111c",
+        "bytes": 102074,
+        "dimensions": [
+          720,
+          1080
+        ]
+      },
+      {
+        "sourcePath": "assets/c09-p02-480.webp",
+        "publicPath": "/reading-illustrations/ozma-of-oz/c09-p02-480.webp",
+        "sha256": "4fa205b4b787df123bb7c58e2ec137b7f889d3fb759335e26c95d9629a25e3fa",
+        "bytes": 53102,
+        "dimensions": [
+          480,
+          720
+        ]
+      },
+      {
+        "sourcePath": "assets/c09-p02-720.webp",
+        "publicPath": "/reading-illustrations/ozma-of-oz/c09-p02-720.webp",
+        "sha256": "18593a134be679031dcb62dc300290c11a853520d16e23ede1d7511f7c5b3655",
+        "bytes": 100930,
+        "dimensions": [
+          720,
+          1080
+        ]
+      },
+      {
+        "sourcePath": "assets/c09-p03-480.webp",
+        "publicPath": "/reading-illustrations/ozma-of-oz/c09-p03-480.webp",
+        "sha256": "08ed0b930976832a20d9935155754a9973119b3f12d33572c04d756f8a054644",
+        "bytes": 52306,
+        "dimensions": [
+          480,
+          720
+        ]
+      },
+      {
+        "sourcePath": "assets/c09-p03-720.webp",
+        "publicPath": "/reading-illustrations/ozma-of-oz/c09-p03-720.webp",
+        "sha256": "c70d0508c02f3685a67177b225cbe23d02e1935c24b7e19ca424dddfbc97602c",
+        "bytes": 101218,
+        "dimensions": [
+          720,
+          1080
+        ]
+      },
+      {
+        "sourcePath": "assets/c09-p04-480.webp",
+        "publicPath": "/reading-illustrations/ozma-of-oz/c09-p04-480.webp",
+        "sha256": "9c77c2253f13005970e0da39df8c5afdfbca836ad321b26875c3fff6aa40e608",
+        "bytes": 52546,
+        "dimensions": [
+          480,
+          720
+        ]
+      },
+      {
+        "sourcePath": "assets/c09-p04-720.webp",
+        "publicPath": "/reading-illustrations/ozma-of-oz/c09-p04-720.webp",
+        "sha256": "a348604c921828fac0736736f433a9b07c79f4b95c33ee6ea21a4082fda120d2",
+        "bytes": 100598,
+        "dimensions": [
+          720,
+          1080
+        ]
+      },
+      {
+        "sourcePath": "assets/c10-p01-480.webp",
+        "publicPath": "/reading-illustrations/ozma-of-oz/c10-p01-480.webp",
+        "sha256": "3b081521e2758850453f56b1b8eff11261e31062d4fe8585d101954d7f7eb2f3",
+        "bytes": 52602,
+        "dimensions": [
+          480,
+          720
+        ]
+      },
+      {
+        "sourcePath": "assets/c10-p01-720.webp",
+        "publicPath": "/reading-illustrations/ozma-of-oz/c10-p01-720.webp",
+        "sha256": "bca5a9d2d07cf6559ecace43cc197a0b1dc539fb241c0a0ae4a258b090eadb2b",
+        "bytes": 101720,
+        "dimensions": [
+          720,
+          1080
+        ]
+      },
+      {
+        "sourcePath": "assets/c10-p02-480.webp",
+        "publicPath": "/reading-illustrations/ozma-of-oz/c10-p02-480.webp",
+        "sha256": "80d8716f60d2cab91a80954dbca28a090046a597d6a0fc511fe843e8f4487c35",
+        "bytes": 51902,
+        "dimensions": [
+          480,
+          720
+        ]
+      },
+      {
+        "sourcePath": "assets/c10-p02-720.webp",
+        "publicPath": "/reading-illustrations/ozma-of-oz/c10-p02-720.webp",
+        "sha256": "b5988abf91efbea05efc22ecd46d13922adfa572a07e35523d4fb7076b14b471",
+        "bytes": 100432,
+        "dimensions": [
+          720,
+          1080
+        ]
+      },
+      {
+        "sourcePath": "assets/c10-p03-480.webp",
+        "publicPath": "/reading-illustrations/ozma-of-oz/c10-p03-480.webp",
+        "sha256": "e8a5c01cc34863a2759e68b92422947a6fff9e0387a100b3474c25249dcaf6b1",
+        "bytes": 52134,
+        "dimensions": [
+          480,
+          720
+        ]
+      },
+      {
+        "sourcePath": "assets/c10-p03-720.webp",
+        "publicPath": "/reading-illustrations/ozma-of-oz/c10-p03-720.webp",
+        "sha256": "9fbfa597301f9475a9fe09c098d460b5d7be6ca8169fc941b30d290024e19711",
+        "bytes": 100974,
+        "dimensions": [
+          720,
+          1080
+        ]
+      },
+      {
+        "sourcePath": "assets/c10-p04-480.webp",
+        "publicPath": "/reading-illustrations/ozma-of-oz/c10-p04-480.webp",
+        "sha256": "8189020cbd6e8b5f307d43ec3113adcef7a156dccbd053bdee314ef8fb8bbbdb",
+        "bytes": 52980,
+        "dimensions": [
+          480,
+          720
+        ]
+      },
+      {
+        "sourcePath": "assets/c10-p04-720.webp",
+        "publicPath": "/reading-illustrations/ozma-of-oz/c10-p04-720.webp",
+        "sha256": "de43611d910a847cb428ddcc5fc07e68b2ba76802cfc3db2820f597df466bd2c",
+        "bytes": 102076,
+        "dimensions": [
+          720,
+          1080
+        ]
+      },
+      {
+        "sourcePath": "assets/c11-p01-480.webp",
+        "publicPath": "/reading-illustrations/ozma-of-oz/c11-p01-480.webp",
+        "sha256": "c2796519f70a60027fdf028a2b2ae8ad02d85217472b190d24c07f057d207d72",
+        "bytes": 52468,
+        "dimensions": [
+          480,
+          720
+        ]
+      },
+      {
+        "sourcePath": "assets/c11-p01-720.webp",
+        "publicPath": "/reading-illustrations/ozma-of-oz/c11-p01-720.webp",
+        "sha256": "b6570df0399f45c7d4adffc8a214b6fc946ff53bcfd9257c94e9ec75c12a131c",
+        "bytes": 101866,
+        "dimensions": [
+          720,
+          1080
+        ]
+      },
+      {
+        "sourcePath": "assets/c11-p02-480.webp",
+        "publicPath": "/reading-illustrations/ozma-of-oz/c11-p02-480.webp",
+        "sha256": "5ef19a105d492f6ea461ca172a67912cf932e201e12293044a07c386182c0bd6",
+        "bytes": 52380,
+        "dimensions": [
+          480,
+          720
+        ]
+      },
+      {
+        "sourcePath": "assets/c11-p02-720.webp",
+        "publicPath": "/reading-illustrations/ozma-of-oz/c11-p02-720.webp",
+        "sha256": "68f073bc0a840f99378c9892cd79d4cbb9d2b9ff7262a14fbce36d0ea58dd28b",
+        "bytes": 101450,
+        "dimensions": [
+          720,
+          1080
+        ]
+      },
+      {
+        "sourcePath": "assets/c11-p03-480.webp",
+        "publicPath": "/reading-illustrations/ozma-of-oz/c11-p03-480.webp",
+        "sha256": "08d4fe8bf8d158fc89acca5532ae5ebf78b74a5ade0775a266def179064fbce3",
+        "bytes": 52916,
+        "dimensions": [
+          480,
+          720
+        ]
+      },
+      {
+        "sourcePath": "assets/c11-p03-720.webp",
+        "publicPath": "/reading-illustrations/ozma-of-oz/c11-p03-720.webp",
+        "sha256": "6ae31c99c6cdcd3329da848fd3ee7ebb00d54a3ed649bf77e38f67bb4fd00882",
+        "bytes": 102296,
+        "dimensions": [
+          720,
+          1080
+        ]
+      },
+      {
+        "sourcePath": "assets/c11-p04-480.webp",
+        "publicPath": "/reading-illustrations/ozma-of-oz/c11-p04-480.webp",
+        "sha256": "c6f1e299474252e5aa0821a47e11dc39c6506cb35396e5b2f70d4cf61ca08407",
+        "bytes": 52380,
+        "dimensions": [
+          480,
+          720
+        ]
+      },
+      {
+        "sourcePath": "assets/c11-p04-720.webp",
+        "publicPath": "/reading-illustrations/ozma-of-oz/c11-p04-720.webp",
+        "sha256": "425d73d3148accc04d000691ce17ac04d641004241e67a966c0dd213a8659d17",
+        "bytes": 102274,
+        "dimensions": [
+          720,
+          1080
+        ]
+      },
+      {
+        "sourcePath": "assets/c11-p05-480.webp",
+        "publicPath": "/reading-illustrations/ozma-of-oz/c11-p05-480.webp",
+        "sha256": "dbd769f772f4876bcab72920872094862e8ca970a7132b8415cdc58204881ba8",
+        "bytes": 52474,
+        "dimensions": [
+          480,
+          720
+        ]
+      },
+      {
+        "sourcePath": "assets/c11-p05-720.webp",
+        "publicPath": "/reading-illustrations/ozma-of-oz/c11-p05-720.webp",
+        "sha256": "8a0c2b0429cac8c5dee87aba82c6d7fc270ee1ff189dfd6c222093e63684e2ca",
+        "bytes": 102116,
+        "dimensions": [
+          720,
+          1080
+        ]
+      },
+      {
+        "sourcePath": "assets/c12-p01-480.webp",
+        "publicPath": "/reading-illustrations/ozma-of-oz/c12-p01-480.webp",
+        "sha256": "fffb026e11196b53b5570bd77b860bfb8b71310c293f2e896c32a8c5e4948fdb",
+        "bytes": 52710,
+        "dimensions": [
+          480,
+          720
+        ]
+      },
+      {
+        "sourcePath": "assets/c12-p01-720.webp",
+        "publicPath": "/reading-illustrations/ozma-of-oz/c12-p01-720.webp",
+        "sha256": "d20cdffb02d24e597232ac628b7e83b474ee23358be0d2a63cbbbcd901c19c90",
+        "bytes": 102160,
+        "dimensions": [
+          720,
+          1080
+        ]
+      },
+      {
+        "sourcePath": "assets/c12-p02-480.webp",
+        "publicPath": "/reading-illustrations/ozma-of-oz/c12-p02-480.webp",
+        "sha256": "c4160d215f83ae8509271dfb736f0d89dae6fcd0883daa6b0776028e0fb41a5f",
+        "bytes": 52122,
+        "dimensions": [
+          480,
+          720
+        ]
+      },
+      {
+        "sourcePath": "assets/c12-p02-720.webp",
+        "publicPath": "/reading-illustrations/ozma-of-oz/c12-p02-720.webp",
+        "sha256": "8a9786cf66b0ff3e9e01a18138a19ed7d4a4a80389a0e981cc1ac50ba4b8c0de",
+        "bytes": 101886,
+        "dimensions": [
+          720,
+          1080
+        ]
+      },
+      {
+        "sourcePath": "assets/c13-p01-480.webp",
+        "publicPath": "/reading-illustrations/ozma-of-oz/c13-p01-480.webp",
+        "sha256": "237955ff8b279be893c8a0f5f1af940f12ac784bf0be9ab0741b68b73a20d572",
+        "bytes": 52918,
+        "dimensions": [
+          480,
+          720
+        ]
+      },
+      {
+        "sourcePath": "assets/c13-p01-720.webp",
+        "publicPath": "/reading-illustrations/ozma-of-oz/c13-p01-720.webp",
+        "sha256": "73d5236052580e8827194f869b48635b0f116c7a1f40844f498f679e054df2b3",
+        "bytes": 101062,
+        "dimensions": [
+          720,
+          1080
+        ]
+      },
+      {
+        "sourcePath": "assets/c13-p02-480.webp",
+        "publicPath": "/reading-illustrations/ozma-of-oz/c13-p02-480.webp",
+        "sha256": "d34e246c17f91e9fd76078e4bb3a6adfe246dcf76dd1d934d164172b61536c85",
+        "bytes": 53182,
+        "dimensions": [
+          480,
+          720
+        ]
+      },
+      {
+        "sourcePath": "assets/c13-p02-720.webp",
+        "publicPath": "/reading-illustrations/ozma-of-oz/c13-p02-720.webp",
+        "sha256": "18f8556b33095ce7cae255d7077c80bcd3e4235f164f806f9f9344cb8df18deb",
+        "bytes": 102252,
+        "dimensions": [
+          720,
+          1080
+        ]
+      },
+      {
+        "sourcePath": "assets/c13-p03-480.webp",
+        "publicPath": "/reading-illustrations/ozma-of-oz/c13-p03-480.webp",
+        "sha256": "8869ab16256ab213966c8ae4dfcc0263caa3e3b4982123be340df1c5428ed5b9",
+        "bytes": 53186,
+        "dimensions": [
+          480,
+          720
+        ]
+      },
+      {
+        "sourcePath": "assets/c13-p03-720.webp",
+        "publicPath": "/reading-illustrations/ozma-of-oz/c13-p03-720.webp",
+        "sha256": "21552a28cd4a3100f37ec4a85f3f1e8dc1cbe89e6ad5b231833cd9b398b37211",
+        "bytes": 101688,
+        "dimensions": [
+          720,
+          1080
+        ]
+      },
+      {
+        "sourcePath": "assets/c14-p01-480.webp",
+        "publicPath": "/reading-illustrations/ozma-of-oz/c14-p01-480.webp",
+        "sha256": "a8f45a08f209da0f358fadb5f1bf613efbf95edbb64f8e40273334e941dcaa54",
+        "bytes": 52790,
+        "dimensions": [
+          480,
+          720
+        ]
+      },
+      {
+        "sourcePath": "assets/c14-p01-720.webp",
+        "publicPath": "/reading-illustrations/ozma-of-oz/c14-p01-720.webp",
+        "sha256": "04df2c7d0e8b0d847ab7ac4fa52295db4f1f9129a0730815532cd39a119c7dcc",
+        "bytes": 101654,
+        "dimensions": [
+          720,
+          1080
+        ]
+      },
+      {
+        "sourcePath": "assets/c14-p02-480.webp",
+        "publicPath": "/reading-illustrations/ozma-of-oz/c14-p02-480.webp",
+        "sha256": "65a6d6948ba1c91061594279788d90dd7c49322b0e24e640a02584704b40925f",
+        "bytes": 52556,
+        "dimensions": [
+          480,
+          720
+        ]
+      },
+      {
+        "sourcePath": "assets/c14-p02-720.webp",
+        "publicPath": "/reading-illustrations/ozma-of-oz/c14-p02-720.webp",
+        "sha256": "153e5ec0272ef43e132e4421bc7019144a700a741cb1c939c9df11e615d25c40",
+        "bytes": 101816,
+        "dimensions": [
+          720,
+          1080
+        ]
+      },
+      {
+        "sourcePath": "assets/c14-p03-480.webp",
+        "publicPath": "/reading-illustrations/ozma-of-oz/c14-p03-480.webp",
+        "sha256": "0df48f4a3aa69b3d114d4c006833b10be299f618a195e0cb28e65c94ca5cfe09",
+        "bytes": 52422,
+        "dimensions": [
+          480,
+          720
+        ]
+      },
+      {
+        "sourcePath": "assets/c14-p03-720.webp",
+        "publicPath": "/reading-illustrations/ozma-of-oz/c14-p03-720.webp",
+        "sha256": "b4661b8ebe685fda6d3bb56da185d3fe0fcfbebf89a8e4f516bf5a99129c3037",
+        "bytes": 102226,
+        "dimensions": [
+          720,
+          1080
+        ]
+      },
+      {
+        "sourcePath": "assets/c14-p04-480.webp",
+        "publicPath": "/reading-illustrations/ozma-of-oz/c14-p04-480.webp",
+        "sha256": "4795e673583ecef712ba55bca55f4664fb666944553a3d64aa6be5a16c2e3d6a",
+        "bytes": 52500,
+        "dimensions": [
+          480,
+          720
+        ]
+      },
+      {
+        "sourcePath": "assets/c14-p04-720.webp",
+        "publicPath": "/reading-illustrations/ozma-of-oz/c14-p04-720.webp",
+        "sha256": "db9a058eb81aace721bec497f327db48ba3ef2b22e2b6f411d124ebaec00ad0c",
+        "bytes": 102294,
+        "dimensions": [
+          720,
+          1080
+        ]
+      },
+      {
+        "sourcePath": "assets/c15-p01-480.webp",
+        "publicPath": "/reading-illustrations/ozma-of-oz/c15-p01-480.webp",
+        "sha256": "ef8472aaf5b70a198024070bb941577f5f68f1236c9cac707a8157e6feb327ee",
+        "bytes": 52660,
+        "dimensions": [
+          480,
+          720
+        ]
+      },
+      {
+        "sourcePath": "assets/c15-p01-720.webp",
+        "publicPath": "/reading-illustrations/ozma-of-oz/c15-p01-720.webp",
+        "sha256": "cc49216ad8b68c1c9b6fbc2984ab73b68e736e6e6f95aa8427375484df0d3c24",
+        "bytes": 101732,
+        "dimensions": [
+          720,
+          1080
+        ]
+      },
+      {
+        "sourcePath": "assets/c15-p02-480.webp",
+        "publicPath": "/reading-illustrations/ozma-of-oz/c15-p02-480.webp",
+        "sha256": "9a28f5d1bd0db0a7f7c711d9aa04b21bc902d1a211f4c39d9556b60b0682e469",
+        "bytes": 52684,
+        "dimensions": [
+          480,
+          720
+        ]
+      },
+      {
+        "sourcePath": "assets/c15-p02-720.webp",
+        "publicPath": "/reading-illustrations/ozma-of-oz/c15-p02-720.webp",
+        "sha256": "c6d353592aef43f8d564dca00bde1c8a4ebb92b62c676e30a5148274b5e89ca2",
+        "bytes": 101162,
+        "dimensions": [
+          720,
+          1080
+        ]
+      },
+      {
+        "sourcePath": "assets/c15-p03-480.webp",
+        "publicPath": "/reading-illustrations/ozma-of-oz/c15-p03-480.webp",
+        "sha256": "80c140f1704813fc70d346b69c8b2467124143d2af4920dc616c891b4dd4bf92",
+        "bytes": 53078,
+        "dimensions": [
+          480,
+          720
+        ]
+      },
+      {
+        "sourcePath": "assets/c15-p03-720.webp",
+        "publicPath": "/reading-illustrations/ozma-of-oz/c15-p03-720.webp",
+        "sha256": "467dc0820d0668c1cb10e0cf10d7a9c7b3a1222ed7b41427ac07cfec4a94149b",
+        "bytes": 101504,
+        "dimensions": [
+          720,
+          1080
+        ]
+      },
+      {
+        "sourcePath": "assets/c16-p01-480.webp",
+        "publicPath": "/reading-illustrations/ozma-of-oz/c16-p01-480.webp",
+        "sha256": "ae8bac2bc8d09ed166da219932ccedf5b9136f8d1be413398e609e002318b07a",
+        "bytes": 52954,
+        "dimensions": [
+          480,
+          720
+        ]
+      },
+      {
+        "sourcePath": "assets/c16-p01-720.webp",
+        "publicPath": "/reading-illustrations/ozma-of-oz/c16-p01-720.webp",
+        "sha256": "14f14e95c7acf09ee1eedcb0017851cb759ae051947936c5095433eba7e3fd6c",
+        "bytes": 101202,
+        "dimensions": [
+          720,
+          1080
+        ]
+      },
+      {
+        "sourcePath": "assets/c16-p02-480.webp",
+        "publicPath": "/reading-illustrations/ozma-of-oz/c16-p02-480.webp",
+        "sha256": "a8a54b38e55bc6bedc0989fc9ac84522e42e77283308c0d40e017dcb669590c1",
+        "bytes": 53022,
+        "dimensions": [
+          480,
+          720
+        ]
+      },
+      {
+        "sourcePath": "assets/c16-p02-720.webp",
+        "publicPath": "/reading-illustrations/ozma-of-oz/c16-p02-720.webp",
+        "sha256": "0442c931e2d4deac8dacd96e80420f7cd5f50aa970c531b6aa470d25ad64baba",
+        "bytes": 100696,
+        "dimensions": [
+          720,
+          1080
+        ]
+      },
+      {
+        "sourcePath": "assets/c16-p03-480.webp",
+        "publicPath": "/reading-illustrations/ozma-of-oz/c16-p03-480.webp",
+        "sha256": "ddbb9efdac034267cfcd75c811ac356a88ed2228d72dd05cdf362d893cc47789",
+        "bytes": 53036,
+        "dimensions": [
+          480,
+          720
+        ]
+      },
+      {
+        "sourcePath": "assets/c16-p03-720.webp",
+        "publicPath": "/reading-illustrations/ozma-of-oz/c16-p03-720.webp",
+        "sha256": "cd8de5f6238414bf1d99163e7760e553d7552f8de351cf9e9bb6a17fa220dd71",
+        "bytes": 100972,
+        "dimensions": [
+          720,
+          1080
+        ]
+      },
+      {
+        "sourcePath": "assets/c17-p01-480.webp",
+        "publicPath": "/reading-illustrations/ozma-of-oz/c17-p01-480.webp",
+        "sha256": "8f4660d2bf4b8683ff2fa3d96d28536db1699560b41841facacb5aa90251b22d",
+        "bytes": 52334,
+        "dimensions": [
+          480,
+          720
+        ]
+      },
+      {
+        "sourcePath": "assets/c17-p01-720.webp",
+        "publicPath": "/reading-illustrations/ozma-of-oz/c17-p01-720.webp",
+        "sha256": "3a968efc9891a6b3d635a2ea999523fa2a0542c16e327e9fb7d4f4d680d8f865",
+        "bytes": 100524,
+        "dimensions": [
+          720,
+          1080
+        ]
+      },
+      {
+        "sourcePath": "assets/c17-p02-480.webp",
+        "publicPath": "/reading-illustrations/ozma-of-oz/c17-p02-480.webp",
+        "sha256": "7c889297f83572073551587aaa19b5b545e05e1a9eae76c28a74642ee13b7aac",
+        "bytes": 51932,
+        "dimensions": [
+          480,
+          720
+        ]
+      },
+      {
+        "sourcePath": "assets/c17-p02-720.webp",
+        "publicPath": "/reading-illustrations/ozma-of-oz/c17-p02-720.webp",
+        "sha256": "8c98f0e849182ec64783c6d026cee0a5528f51cd9b9df81123bcd4c87d651e02",
+        "bytes": 101294,
+        "dimensions": [
+          720,
+          1080
+        ]
+      },
+      {
+        "sourcePath": "assets/c17-p03-480.webp",
+        "publicPath": "/reading-illustrations/ozma-of-oz/c17-p03-480.webp",
+        "sha256": "3f51a1fb101db15b8dd439540db2139c71128f15fd070399b95778e5736513a3",
+        "bytes": 53016,
+        "dimensions": [
+          480,
+          720
+        ]
+      },
+      {
+        "sourcePath": "assets/c17-p03-720.webp",
+        "publicPath": "/reading-illustrations/ozma-of-oz/c17-p03-720.webp",
+        "sha256": "401522663dc6b1cc7baa05bf9fbf2e81eb14bfac0d7501e1fd5f1f73bda4ed4b",
+        "bytes": 102212,
+        "dimensions": [
+          720,
+          1080
+        ]
+      },
+      {
+        "sourcePath": "assets/c18-p01-480.webp",
+        "publicPath": "/reading-illustrations/ozma-of-oz/c18-p01-480.webp",
+        "sha256": "c851b50160fb15e05fea66393b449479cc3d2f1ea3d299301833557ec6c0a921",
+        "bytes": 52886,
+        "dimensions": [
+          480,
+          720
+        ]
+      },
+      {
+        "sourcePath": "assets/c18-p01-720.webp",
+        "publicPath": "/reading-illustrations/ozma-of-oz/c18-p01-720.webp",
+        "sha256": "da7ce8ca860cf6b10d3faf7847c3bce23d39be64d275c9dfb47508856a7b7d92",
+        "bytes": 101548,
+        "dimensions": [
+          720,
+          1080
+        ]
+      },
+      {
+        "sourcePath": "assets/c18-p02-480.webp",
+        "publicPath": "/reading-illustrations/ozma-of-oz/c18-p02-480.webp",
+        "sha256": "69b080f658985baff63ac936e8e8d28abcf1de132bd1114b0459f2fde4850ff5",
+        "bytes": 52696,
+        "dimensions": [
+          480,
+          720
+        ]
+      },
+      {
+        "sourcePath": "assets/c18-p02-720.webp",
+        "publicPath": "/reading-illustrations/ozma-of-oz/c18-p02-720.webp",
+        "sha256": "45645c1428500b69001ee64dce7a503b43e5ff7a9df1d3990949dbcb3fcc0a8c",
+        "bytes": 101280,
+        "dimensions": [
+          720,
+          1080
+        ]
+      },
+      {
+        "sourcePath": "assets/c18-p03-480.webp",
+        "publicPath": "/reading-illustrations/ozma-of-oz/c18-p03-480.webp",
+        "sha256": "ed379c65a3f17c09a1a8671797c3ac778989e328717e10bed21ef637aa5ca449",
+        "bytes": 53032,
+        "dimensions": [
+          480,
+          720
+        ]
+      },
+      {
+        "sourcePath": "assets/c18-p03-720.webp",
+        "publicPath": "/reading-illustrations/ozma-of-oz/c18-p03-720.webp",
+        "sha256": "e445440f424b80505ee71adc710b5bd6b299c3228802794004e66dc8f1949f5c",
+        "bytes": 100840,
+        "dimensions": [
+          720,
+          1080
+        ]
+      },
+      {
+        "sourcePath": "assets/c19-p01-480.webp",
+        "publicPath": "/reading-illustrations/ozma-of-oz/c19-p01-480.webp",
+        "sha256": "3b6ae87af05a160273337151355dd6cf9ed823b79b8a1b9ed5e37a27062df45c",
+        "bytes": 52744,
+        "dimensions": [
+          480,
+          720
+        ]
+      },
+      {
+        "sourcePath": "assets/c19-p01-720.webp",
+        "publicPath": "/reading-illustrations/ozma-of-oz/c19-p01-720.webp",
+        "sha256": "33d8729b09920da6c0c4339106e4aba1e9a6cf4524065ee0faba50ebee3714d7",
+        "bytes": 102328,
+        "dimensions": [
+          720,
+          1080
+        ]
+      },
+      {
+        "sourcePath": "assets/c19-p02-480.webp",
+        "publicPath": "/reading-illustrations/ozma-of-oz/c19-p02-480.webp",
+        "sha256": "469abe42f6af087d993339e8fd97804c2db0649ad269f83f0349af14ca305d2a",
+        "bytes": 52352,
+        "dimensions": [
+          480,
+          720
+        ]
+      },
+      {
+        "sourcePath": "assets/c19-p02-720.webp",
+        "publicPath": "/reading-illustrations/ozma-of-oz/c19-p02-720.webp",
+        "sha256": "5bdf877dda164b2b319a2e453a7b8b2d3dde24be9224036a2e6024fecd912a2e",
+        "bytes": 101566,
+        "dimensions": [
+          720,
+          1080
+        ]
+      },
+      {
+        "sourcePath": "assets/c20-p01-480.webp",
+        "publicPath": "/reading-illustrations/ozma-of-oz/c20-p01-480.webp",
+        "sha256": "3fdd0d2466482dae597ae222edf5e4d14c41a75fd9138bc4c6436b48439de25c",
+        "bytes": 52266,
+        "dimensions": [
+          480,
+          720
+        ]
+      },
+      {
+        "sourcePath": "assets/c20-p01-720.webp",
+        "publicPath": "/reading-illustrations/ozma-of-oz/c20-p01-720.webp",
+        "sha256": "06bb6f2374b62c4509e26c17b5b956b6cfbca195dffdc3d8da7fc1b90c3fa460",
+        "bytes": 102164,
+        "dimensions": [
+          720,
+          1080
+        ]
+      },
+      {
+        "sourcePath": "assets/c20-p02-480.webp",
+        "publicPath": "/reading-illustrations/ozma-of-oz/c20-p02-480.webp",
+        "sha256": "e72bfcf302f4f81be5f76ad050f1d840296cde822be50002c19a4563f790318a",
+        "bytes": 53114,
+        "dimensions": [
+          480,
+          720
+        ]
+      },
+      {
+        "sourcePath": "assets/c20-p02-720.webp",
+        "publicPath": "/reading-illustrations/ozma-of-oz/c20-p02-720.webp",
+        "sha256": "11d45ae10628ce8490ccf87fec36c129233faff24557a59e0c803ac86f438722",
+        "bytes": 100914,
+        "dimensions": [
+          720,
+          1080
+        ]
+      },
+      {
+        "sourcePath": "assets/c20-p03-480.webp",
+        "publicPath": "/reading-illustrations/ozma-of-oz/c20-p03-480.webp",
+        "sha256": "b508dc471075c5b4cafc8003ad5603966b7b694afa40ca12a3bff679167ec22a",
+        "bytes": 52390,
+        "dimensions": [
+          480,
+          720
+        ]
+      },
+      {
+        "sourcePath": "assets/c20-p03-720.webp",
+        "publicPath": "/reading-illustrations/ozma-of-oz/c20-p03-720.webp",
+        "sha256": "7fa22d1edfd60be343914c22696645342be93f93fd338a56ecfee3c64582d2f4",
+        "bytes": 101552,
+        "dimensions": [
+          720,
+          1080
+        ]
+      },
+      {
+        "sourcePath": "assets/c21-p01-480.webp",
+        "publicPath": "/reading-illustrations/ozma-of-oz/c21-p01-480.webp",
+        "sha256": "0df289c07013adae58c8806ec15ecf95bd71096693f6497aac7343315c4e58b7",
+        "bytes": 52722,
+        "dimensions": [
+          480,
+          720
+        ]
+      },
+      {
+        "sourcePath": "assets/c21-p01-720.webp",
+        "publicPath": "/reading-illustrations/ozma-of-oz/c21-p01-720.webp",
+        "sha256": "a37d6424acaf190cf0298b4d6b83c36d79d1fd632b996c12a80daf929897a9b1",
+        "bytes": 102098,
+        "dimensions": [
+          720,
+          1080
+        ]
+      },
+      {
+        "sourcePath": "assets/c21-p02-480.webp",
+        "publicPath": "/reading-illustrations/ozma-of-oz/c21-p02-480.webp",
+        "sha256": "0bc52713222cc519eec9b973aa02fd4484ef0ed7083195db8335b2393f1e69d6",
+        "bytes": 52640,
+        "dimensions": [
+          480,
+          720
+        ]
+      },
+      {
+        "sourcePath": "assets/c21-p02-720.webp",
+        "publicPath": "/reading-illustrations/ozma-of-oz/c21-p02-720.webp",
+        "sha256": "eafc61ab8f3ad9472e03c3993c20e288a7b96432fd5bbee594c835235d2b9a0a",
+        "bytes": 99916,
+        "dimensions": [
+          720,
+          1080
+        ]
+      }
+    ]
+  }
+}
