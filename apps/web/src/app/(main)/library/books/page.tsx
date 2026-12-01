@@ -1,13 +1,10 @@
 // apps/web/src/app/(main)/library/books/page.tsx
 //
-// 도서관 — 구역 머리(AreaHero · DD-68) + 책장 그리드.
-// 머리는 참조 도서관 페이지 골격: 글과 수치 왼쪽, 서가 장면 오른쪽. 탐색 격자는 그 아래 BooksExplorer.
+// 도서관 — 간결한 서가 머리, 표지를 보존하는 추천 작품, 학습 상태별 선반과 검색.
 
 import type { SupabaseClient } from '@supabase/supabase-js';
 
-import { AreaHero } from '@/components/layout/AreaHero';
 import { FlowGate } from '@/components/csat/flows/FlowGate';
-import { MATERIAL_TONE } from '@/lib/design/tone';
 import { Screen } from '@/components/ui/ios';
 import { createClient } from '@/lib/supabase/server';
 import { pagedSelect, pagedSelectIn } from '@/lib/supabase/paged-select';
@@ -19,10 +16,6 @@ import { applyBookCatalogGate } from '@/lib/library/publish-gate';
 import { isReadingDoneStatus } from '@/lib/library/reading-lifecycle';
 import { fetchPublishedBookWordSetCounts } from '@/lib/library/word-set-counts';
 import type { PublishedBook } from '@/lib/library/published-book';
-import { MATERIAL_LABEL } from '@/lib/learner/plan-activities'
-
-/** 수치 알약 — 3133만 · 1.1만처럼 한국어 단위로 접는다(예전 `31327k` 는 읽히지 않았다). */
-const COUNT = new Intl.NumberFormat('ko-KR', { notation: 'compact', maximumFractionDigits: 1 });
 
 /** 만화 히어로에 노출할 최대 도서 수 (커버 조회 상한과 동일) */
 const HERO_N = 4;
@@ -395,8 +388,6 @@ export default async function LibraryBooksPage({
   }
 
   const totalBooks = books.length;
-  const totalChapters = books.reduce((s, b) => s + (b.chapter_count ?? 0), 0);
-  const totalWords = books.reduce((s, b) => s + (b.word_count ?? 0), 0);
   const myCount = books.filter(
     (b) =>
       b.enrollment_state === 'enrolled' ||
@@ -425,54 +416,27 @@ export default async function LibraryBooksPage({
   ) : null;
 
   const hero = (
-        <AreaHero
-          kicker="서가 · 영어 원서"
-          title={MATERIAL_LABEL.book}
-          sub="큐레이션된 영어 원서 — 지금 실력보다 한 걸음 위 수준의 도서를 추천해드려요."
-          tile="tile-books"
-          desktopScene="scene-library-v4"
-          desktopSub="읽고 싶은 책을 골라보세요."
-          tint={MATERIAL_TONE.book.tint}
-          tabs={
-            totalBooks > 0
-              ? [
-                  { href: '/library/books', label: '둘러보기', active: !showAll },
-                  { href: '/library/books?show=all', label: '전체 보기', count: `${totalBooks}`, active: showAll },
-                ]
-              : undefined
-          }
-          stats={
-            totalBooks > 0
-              ? [
-                  { label: MATERIAL_LABEL.book, value: `${totalBooks}` },
-                  { label: '챕터', value: COUNT.format(totalChapters) },
-                  { label: '단어', value: COUNT.format(totalWords) },
-                  // 진행을 못 읽었으면 「내 학습」 수를 말하지 않는다(0 도 몇 권도 근거가 없다)
-                  ...(myCount > 0 && !progressUnavailable
-                    ? [{ label: '내 학습', value: inProgressCount > 0 ? `${myCount}권 · 진행 ${inProgressCount}` : `${myCount}권` }]
-                    : []),
-                ]
-              : undefined
-          }
-        >
-          {/* 전체 탐색으로 바로 — 추천 선반은 그대로 두고, 조건 레일 + 결과(아래 「전체 탐색」 구획)로 건너뛰는 길.
-              결과 격자가 y≈2491(세 번째 화면) 에서 시작해서다(2026-10-19 learner-tines-audit S4). */}
-          {totalBooks > 0 && (
-            <a
-              href="#browse"
-              className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[color-mix(in_srgb,var(--on-deep)_14%,transparent)] px-5 font-display text-[14px] font-[600] transition-colors duration-[var(--dur-quick)] hover:bg-[color-mix(in_srgb,var(--on-deep)_24%,transparent)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--on-deep)]"
-            >
-              조건으로 찾기 — 전체 탐색 ↓
-            </a>
-          )}
-        </AreaHero>
+    <header className="books-page-heading">
+      <div>
+        <h1>도서</h1>
+        <p className="break-keep">읽고 싶은 이야기에서, 나의 영어로.</p>
+      </div>
+      <nav aria-label="도서 보기" className="books-page-heading__nav">
+        <a href="/library/books" aria-current={!showAll ? 'page' : undefined}>추천</a>
+        <a href={showAll ? '#browse' : '/library/books?show=all'} aria-current={showAll ? 'page' : undefined}>
+          전체 도서{totalBooks > 0 && <span>{totalBooks}</span>}
+        </a>
+        {myCount > 0 && !progressUnavailable && (
+          <a href="/library/books?enroll=mine">내 학습 <span>{inProgressCount > 0 ? `${inProgressCount}권 읽는 중` : `${myCount}권`}</span></a>
+        )}
+      </nav>
+    </header>
   );
   const header = progressNote ? <>{hero}{progressNote}</> : hero;
   const feature = comicHeroes.length > 0 ? <ComicHeroCard items={comicHeroes} /> : null;
   return (
     <Screen width="shelf" background="bg2" padX="md">
       <div data-shelf-wide className="books-reference-page flex flex-col gap-5 py-6 md:py-8">
-        <FlowGate kind="library" />
         {/* 「아직 없다」와 「못 읽었다」를 가른다 — 조회가 실패했을 때 빈 서가를 보여 주면
             학습자는 재고가 없다고 읽고 돌아오지 않는다(`ComicsBrowser` 와 같은 규칙). */}
         {catalogFailed ? (
@@ -495,6 +459,7 @@ export default async function LibraryBooksPage({
             feature={feature}
           />
         )}
+        <div className="books-reading-guide"><FlowGate kind="library" /></div>
       </div>
     </Screen>
   );

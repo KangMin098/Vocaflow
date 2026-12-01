@@ -1,7 +1,7 @@
 // apps/web/src/components/library/browse/BooksExplorer.tsx
 //
 // 라이브러리 도서 탐색 오케스트레이터.
-//   ① Spotlight  — 기존 LibraryGrid 코버플로우 = "오늘의 추천" 상위 N권 (자체 sheet 보유)
+//   ① Spotlight  — 추천 상위 한 권의 표지와 소개, 추천 도서 선반
 //   ② Rails      — 이어서 학습 · 지금 딱 맞아요(i+1) · 인기 (조건부)
 //   ③ Browse     — FilterBar + 반응형 그리드 (전체, 필터/정렬 반응형)
 // 추천 점수는 recommend-books.ts (TS 순수 함수)로 클라 useMemo 계산 — 마이그레이션 없음.
@@ -72,7 +72,6 @@ import {
   type EnrollFilter,
 } from './BookFilterBar'
 import { BookQuickPicks } from './BookQuickPicks'
-import { LibraryTabs } from '@/components/library/LibraryTabs'
 
 const SPOTLIGHT_N = 10
 const RAIL_N = 12
@@ -442,21 +441,16 @@ export function BooksExplorer({ books, userVLevel, userMastery, showAll = false,
 
   return (
     <div className="books-reference" data-filtering={filtering}>
-      <aside aria-label="도서 검색과 분류" className="books-reference__rail hidden lg:block">
-        <BookFilterBar variant="rail" filters={filters} onChange={patchFilters} sort={sort} onSortChange={applySort}
-          resultCount={visible.length} totalCount={books.length} facets={facets} diagnosed={diagnosed}
-          userVLevel={userVLevel} onReset={() => applyFilters(EMPTY_FILTERS)} navigation={<LibraryTabs variant="rail" />} />
-      </aside>
       <div className="books-reference__body flex min-w-0 flex-col gap-8 lg:gap-0">
       <div className="books-reference__hero">{header}</div>
-      {spotlight[0] && <BookSpotlight book={spotlight[0]} onOpen={openDetail} />}
+      {!filtering && spotlight[0] && <BookSpotlight book={spotlight[0]} onOpen={openDetail} />}
       {feature && <div className="books-reference__comic">{feature}</div>}
       <div className="books-reference__recommendations flex flex-col gap-8">
       {/* 미진단 cold-start 배너 */}
       {!diagnosed && (
         <Link
           href="/diagnostic"
-          className="flex items-center justify-between gap-3 rounded-[var(--r-lg)] border border-dashed border-[color-mix(in_srgb,var(--p)_40%,transparent)] bg-[color-mix(in_srgb,var(--p-light)_50%,transparent)] px-4 py-3 transition-colors hover:bg-[var(--p-light)]"
+          className="books-fit-invitation flex items-center justify-between gap-3"
         >
           {/* ⚠️ 390px 실측(2026-09-16): 이 줄이 «레벨을 진단하 / 면», «을 추천해드려 / 요.» 로
               **낱말 가운데서 끊겼다.** 원인은 폭이 아니라 `inline-flex` 다 — 문장 안의
@@ -477,11 +471,8 @@ export function BooksExplorer({ books, userVLevel, userMastery, showAll = false,
         </Link>
       )}
 
-      {/* ① Spotlight — For You 코버플로우 (LibraryGrid 재사용, 자체 sheet) */}
-      <section aria-label="오늘의 추천" className="lg:hidden">
-        <LibraryGrid books={spotlight} userVLevel={userVLevel} />
-      </section>
-      <div className="books-reference__section hidden lg:block">
+      {/* Curated shelves share the same introduction and preview flow. */}
+      <div className="books-reference__section">
         <BookShelfRail title="추천 도서" icon={<BookOpen aria-hidden size={22} />} books={spotlight}
           userVLevel={userVLevel} reasonsByBook={reasonsByBook} onOpen={openDetail} />
       </div>
@@ -630,13 +621,13 @@ export function BooksExplorer({ books, userVLevel, userMastery, showAll = false,
           title="내 학습에서 제외할까요?"
           byline={unenrollConfirm.title}
           size="sm"
-          className="book-preview-cinematic"
+          className="book-confirm-sheet"
           closeDisabled={unenrollPending}
           onClose={() => { setUnenrollConfirm(null); setUnenrollError(null) }}
           footer={
             <>
-              <button type="button" disabled={unenrollPending} onClick={() => { setUnenrollConfirm(null); setUnenrollError(null) }} className="min-h-11 rounded px-4 text-sm text-white hover:bg-white/10 disabled:opacity-50">취소</button>
-              <button type="button" disabled={unenrollPending} onClick={confirmUnenroll} className="ml-auto min-h-11 rounded bg-[#e50914] px-5 text-sm font-bold text-white hover:bg-[#b20710] disabled:opacity-50">
+              <button type="button" disabled={unenrollPending} onClick={() => { setUnenrollConfirm(null); setUnenrollError(null) }} className="book-dialog-button book-dialog-button--secondary">취소</button>
+              <button type="button" disabled={unenrollPending} onClick={confirmUnenroll} className="book-dialog-button book-dialog-button--danger ml-auto">
                 {unenrollPending ? '제외 중…' : '제외하기'}
               </button>
             </>
@@ -644,7 +635,7 @@ export function BooksExplorer({ books, userVLevel, userMastery, showAll = false,
         >
           <div className="flex flex-col gap-3">
             <p className="break-keep text-sm leading-relaxed text-[var(--t2)]">챕터 진도와 챕터 단어장 구독이 해제돼요. 직접 추가하거나 수정한 단어는 보관함에 남고, 이 책은 언제든 다시 추가할 수 있어요.</p>
-            {unenrollError && <p role="alert" className="break-keep text-sm text-red-300">{unenrollError}</p>}
+            {unenrollError && <p role="alert" className="break-keep text-sm text-[var(--error-ink)]">{unenrollError}</p>}
           </div>
         </Dialog>
       )}

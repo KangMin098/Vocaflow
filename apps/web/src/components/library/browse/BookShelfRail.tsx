@@ -37,7 +37,7 @@ export function BookShelfRail({
   if (books.length === 0) return null
 
   return (
-    <section className="flex flex-col gap-3" aria-label={title}>
+    <section className="book-shelf-rail flex flex-col gap-3" aria-label={title}>
       <div className="flex flex-wrap items-center gap-2">
         <h2 className="inline-flex items-center gap-2 font-display text-[15px] font-[700] text-[var(--t1)]">
           {icon && (
@@ -66,7 +66,7 @@ export function BookShelfRail({
           <div
             key={book.id}
             role="listitem"
-            className="w-[156px] shrink-0 snap-start sm:w-[180px]"
+            className="book-shelf-rail__item shrink-0 snap-start"
           >
             <BookGridCard
               book={book}

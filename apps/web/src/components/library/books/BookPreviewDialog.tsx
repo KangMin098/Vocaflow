@@ -43,8 +43,8 @@ export function BookPreviewDialog({ bookId, title, onClose }: Props) {
   }, [bookId, attempt])
 
   return (
-    <Dialog title={`${title} — 본문 미리보기`} size="xl" className="book-preview-cinematic" onClose={onClose}
-      footer={<button type="button" onClick={onClose} className={`${BTN.secondary} ml-auto`}>미리보기 닫기</button>}>
+    <Dialog title={`${title} — 본문 미리보기`} size="xl" className="book-preview-sheet" onClose={onClose}
+      footer={<button type="button" onClick={onClose} className="book-dialog-button book-dialog-button--secondary ml-auto">미리보기 닫기</button>}>
       {state.status === 'loading' && <p role="status" className="break-keep text-[var(--t2)]">첫 장을 불러오는 중…</p>}
       {state.status === 'error' && (
         <div className="flex flex-wrap items-center gap-3">

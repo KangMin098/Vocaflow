@@ -2,15 +2,8 @@
 //
 // 콘텐츠 상세 팝업 — /library/books · /library/vocab · /text 공통. 카드를 누르면 뜬다.
 //
-// ── 껍데기는 `ui/Dialog` (DD-68 · tines-mapping §28, 2026-09-23) ───────────
-// 예전 골격은 **표지 히어로 위에 흰 제목**이었다(어두운 그라디언트 200~240px + scrim).
-// 참조 팝업은 반대다 — 제목을 크림 머리에 크게 놓고, 그림은 본문 오른쪽 칸의 액자로 내린다.
-// 바꾼 이유는 닮음만이 아니다: 제목이 표지 위에 있으면 대비가 표지마다 달라 `drop-shadow`
-// 로 억지로 읽히게 해야 했고(실 표지 도서는 밝은 표지가 많다), 제목 길이가 두 줄을 넘으면
-// 표지를 가렸다. 크림 머리로 내리면 대비가 한 값으로 고정되고 제목은 40px 까지 커진다.
-//
-// 남긴 것: F-pattern(결정 → 근거 → CTA) · 한 화면 결정 1개 · Esc/바깥/뒤로가기 닫기.
-// 본문은 2열 — 왼쪽은 판단 근거(내 학습 · i+1 · 큐레이션), 오른쪽은 표지 액자 + 수치.
+// 도서는 온전한 표지와 소개 → 읽기 적합도 → 미리보기·학습 순서(Apple TV 참조).
+// 기사·단어장은 기존 2열 소개를 유지한다. 모든 종류의 초점·뒤로가기·스크롤은 ui/Dialog가 소유한다.
 
 'use client'
 
@@ -181,23 +174,44 @@ export function NetflixDetailSheet({ variant, onClose }: Props) {
   // 마운트 = 열림. Esc · 바깥 · 뒤로가기 · 포커스 가둠 · 스크롤 잠금은 Dialog 의 계약이다.
   if (!variant) return null
 
-  const readLabel = variant.type === 'book' ? formatReadingTime(variant.readingMinutes) : null
-  const wordCount =
-    variant.type === 'vocab'
-      ? variant.wordCount
-      : variant.type === 'book'
-        ? variant.wordCount
-        : variant.wordCount
+  // Books have a cover-first introduction; the common Dialog keeps focus, history and scroll contracts.
+  if (variant.type === 'book') return (
+    <Dialog title={null} ariaLabel={variant.title} bare size="xl" className="book-detail-sheet"
+      onClose={onClose} afterUnwindRef={afterUnwindRef}
+      footer={<Footer variant={variant} onClose={onClose} onNavigate={navigate} onPreview={() => setPreviewOpen(true)} />}>
+      <div className="book-detail-intro">
+        <div className="book-detail-intro__art"><CoverFrame variant={variant} /></div>
+        <div className="book-detail-intro__copy">
+          <p className="book-detail-intro__eyebrow">{variant.genreNorm ?? '영어 원서'}{variant.cefrBand || variant.cefrLevel ? ` · ${variant.cefrBand ?? variant.cefrLevel}` : ''}</p>
+          <h2>{variant.title}</h2>
+          {variant.author && <p className="book-detail-intro__author">{variant.author}</p>}
+          {variant.synopsisKo && <p className="book-detail-intro__synopsis">{variant.synopsisKo}</p>}
+          <p className="book-detail-intro__meta">{[
+            variant.chapterCount != null ? `${variant.chapterCount.toLocaleString()}개 챕터` : null,
+            formatReadingTime(variant.readingMinutes),
+            variant.wordCount != null ? `${variant.wordCount.toLocaleString()} 단어` : null,
+          ].filter(Boolean).join(' · ')}</p>
+        </div>
+      </div>
+      <div className="book-detail-content">
+        <div><BookBody v={variant} introInHero /></div>
+        <aside aria-label="도서 읽기 정보"><h3>읽기 정보</h3><BookStats v={variant} /></aside>
+      </div>
+      {previewOpen && <BookPreviewDialog key={variant.id} bookId={variant.id} title={variant.title} author={variant.author}
+        cefrLevel={variant.cefrLevel} wordCount={variant.wordCount} onClose={() => setPreviewOpen(false)} />}
+    </Dialog>
+  )
+
+  const wordCount = variant.wordCount
 
   return (
     <Dialog
       onClose={onClose}
       afterUnwindRef={afterUnwindRef}
       size="xl"
-      className={variant.type === 'book' ? 'book-detail-cinematic' : undefined}
       crumbs={crumbsOf(variant)}
       title={
-        <span className={variant.type === 'book' ? 'font-english' : undefined}>{variant.title}</span>
+        <span>{variant.title}</span>
       }
       ariaLabel={variant.title}
       byline={bylineOf(variant)}
@@ -212,15 +226,6 @@ export function NetflixDetailSheet({ variant, onClose }: Props) {
               단어
             </span>
           )}
-          {readLabel && (
-            <>
-              <span aria-hidden>·</span>
-              <span className="inline-flex items-center gap-1">
-                <Clock size={13} aria-hidden />
-                {readLabel}
-              </span>
-            </>
-          )}
         </>
       }
       footer={<Footer variant={variant} onClose={onClose} onNavigate={navigate} onPreview={() => setPreviewOpen(true)} />}
@@ -228,17 +233,12 @@ export function NetflixDetailSheet({ variant, onClose }: Props) {
       <DialogColumns
         main={
           <>
-            {variant.type === 'book' && <BookBody v={variant} />}
             {variant.type === 'script' && <ScriptBody v={variant} />}
             {variant.type === 'vocab' && <VocabBody v={variant} />}
           </>
         }
         side={<SideColumn variant={variant} />}
       />
-      {variant.type === 'book' && previewOpen && (
-        <BookPreviewDialog key={variant.id} bookId={variant.id} title={variant.title} author={variant.author}
-          cefrLevel={variant.cefrLevel} wordCount={variant.wordCount} onClose={() => setPreviewOpen(false)} />
-      )}
     </Dialog>
   )
 }
@@ -361,12 +361,12 @@ function BookStats({ v }: { v: BookVariant }) {
       <div className="grid grid-cols-2 gap-2">
         <Stat label="CEFR" value={v.cefrBand ?? v.cefrLevel ?? '—'} />
         <Stat label="V-Level" value={v.bookVLevel != null ? `V${v.bookVLevel}` : '—'} sub="한국 학습자" />
-        <Stat label="CEFR-J" value={v.cefrjLevel ?? '—'} sub="외부 표준" />
-        <Stat
+        {v.cefrjLevel && <Stat label="CEFR-J" value={v.cefrjLevel} sub="외부 표준" />}
+        {v.fleschKincaid != null && <Stat
           label="F-K Grade"
           value={v.fleschKincaid != null ? v.fleschKincaid.toFixed(1) : '—'}
           sub="통사 복잡도"
-        />
+        />}
       </div>
 
       <div className="flex flex-col gap-2 rounded-[var(--r-md)] border border-[var(--bd)] bg-[var(--bg2)] px-4 py-3">
@@ -416,7 +416,7 @@ function VocabStats({ v }: { v: VocabVariant }) {
 }
 
 // ─── BookBody ────────────────────────────────────────────
-function BookBody({ v }: { v: BookVariant }) {
+function BookBody({ v, introInHero = false }: { v: BookVariant; introInHero?: boolean }) {
   return (
     <div className="flex flex-col gap-5">
       {/* 내 학습 (내 라이브러리 전용 — 상태·진도·레벨 권장) */}
@@ -456,7 +456,7 @@ function BookBody({ v }: { v: BookVariant }) {
       )}
 
       {/* v06.34 — 큐레이션 메타: 선택 의사결정 보조 */}
-      {v.synopsisKo && (
+      {v.synopsisKo && !introInHero && (
         <Section title="줄거리">
           <p className="font-body text-[13px] leading-[1.65] text-[var(--t1)]">
             {v.synopsisKo}
@@ -489,51 +489,58 @@ function BookBody({ v }: { v: BookVariant }) {
         </Section>
       )}
 
-      {(v.ageBand || v.genreNorm || v.estCefr) && (
-        <Section title="큐레이터 추정">
-          <p className="mb-2 break-keep font-body text-[12px] leading-[1.6] text-[var(--t2)]">
-            큐레이터가 책을 살펴보고 어림한 값이에요. CEFR은 영어 실력을 A1(처음)부터 C2(아주 능숙)까지 여섯 단계로 나눈 국제 기준이에요.
-          </p>
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-[12px]">
-            {v.genreNorm && (
-              <span>
-                <strong className="font-display font-[700] text-[var(--t1)]">유형</strong>{' '}
-                <span className="text-[var(--t2)]">{v.genreNorm}</span>
-              </span>
+      {(v.ageBand || v.genreNorm || v.estCefr || v.estBasis || v.descriptionEn) && (
+        <details className="book-curation-details">
+          <summary>난이도와 큐레이션 근거</summary>
+          <div className="flex flex-col gap-5">
+            {(v.ageBand || v.genreNorm || v.estCefr) && (
+              <Section title="큐레이터 추정">
+                <p className="mb-2 break-keep font-body text-[12px] leading-[1.6] text-[var(--t2)]">
+                  큐레이터가 책을 살펴보고 어림한 값이에요. CEFR은 영어 실력을 A1(처음)부터 C2(아주 능숙)까지 여섯 단계로 나눈 국제 기준이에요.
+                </p>
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-[12px]">
+                  {v.genreNorm && (
+                    <span>
+                      <strong className="font-display font-[700] text-[var(--t1)]">유형</strong>{' '}
+                      <span className="text-[var(--t2)]">{v.genreNorm}</span>
+                    </span>
+                  )}
+                  {v.ageBand && (
+                    <span>
+                      <strong className="font-display font-[700] text-[var(--t1)]">연령</strong>{' '}
+                      <span className="text-[var(--t2)]">{v.ageBand}</span>
+                    </span>
+                  )}
+                  {v.estCefr && (
+                    <span>
+                      <strong className="font-display font-[700] text-[var(--t1)]">CEFR 추정</strong>{' '}
+                      <span className="text-[var(--t2)]">{v.estCefr}</span>
+                    </span>
+                  )}
+                </div>
+              </Section>
             )}
-            {v.ageBand && (
-              <span>
-                <strong className="font-display font-[700] text-[var(--t1)]">연령</strong>{' '}
-                <span className="text-[var(--t2)]">{v.ageBand}</span>
-              </span>
+
+            {v.estBasis && (
+              <Section title="V-Level 추정 근거">
+                <p className="mb-2 break-keep font-body text-[12px] leading-[1.6] text-[var(--t2)]">
+                  V-Level은 Vocaflow가 단어 난이도로 매긴 단계예요. 숫자가 클수록 어려운 단어가 많아요. 아래는 이 단계로 본 이유예요.
+                </p>
+                <p className="font-body text-[12px] italic leading-[1.6] text-[var(--t2)]">
+                  {v.estBasis}
+                </p>
+              </Section>
             )}
-            {v.estCefr && (
-              <span>
-                <strong className="font-display font-[700] text-[var(--t1)]">CEFR 추정</strong>{' '}
-                <span className="text-[var(--t2)]">{v.estCefr}</span>
-              </span>
+
+            {v.descriptionEn && (
+              <Section title="원문 설명 (영어)">
+                <p className="font-body text-[12px] leading-[1.6] text-[var(--t2)] line-clamp-6">
+                  {v.descriptionEn}
+                </p>
+              </Section>
             )}
           </div>
-        </Section>
-      )}
-
-      {v.estBasis && (
-        <Section title="V-Level 추정 근거">
-          <p className="mb-2 break-keep font-body text-[12px] leading-[1.6] text-[var(--t2)]">
-            V-Level은 Vocaflow가 단어 난이도로 매긴 단계예요. 숫자가 클수록 어려운 단어가 많아요. 아래는 이 단계로 본 이유예요.
-          </p>
-          <p className="font-body text-[12px] italic leading-[1.6] text-[var(--t2)]">
-            {v.estBasis}
-          </p>
-        </Section>
-      )}
-
-      {v.descriptionEn && (
-        <Section title="원문 설명 (영어)">
-          <p className="font-body text-[12px] leading-[1.6] text-[var(--t2)] line-clamp-6">
-            {v.descriptionEn}
-          </p>
-        </Section>
+        </details>
       )}
 
       {/* 학습 가이드 */}
@@ -817,6 +824,25 @@ function VocabBody({ v }: { v: VocabVariant }) {
 // `Dialog` 가 `<footer>` 와 가로선·여백을 그린다 — 여기서는 버튼만 낸다(footer 중첩 금지).
 // 참조의 바닥은 알약 버튼 줄이다: 2차는 테두리, 1차는 꽉 찬 보라.
 function Footer({ variant, onClose, onNavigate, onPreview }: { variant: DetailVariant; onClose: () => void; onNavigate: (event: MouseEvent<HTMLAnchorElement>) => void; onPreview: () => void }) {
+  if (variant.type === 'book') return (
+    <>
+      {variant.isEnrolled && variant.onUnenroll && <button type="button" onClick={variant.onUnenroll}
+        disabled={variant.unenrollPending} className="book-dialog-button book-dialog-button--text"
+        title="내 학습 도서 목록에서 빼기 (단어 학습 기록은 보존)">
+        {variant.unenrollPending ? '제외 중…' : '내 학습에서 제외'}
+      </button>}
+      {!variant.isEnrolled && <button type="button" onClick={onClose} className="book-dialog-button book-dialog-button--text">나중에</button>}
+      <div className="book-dialog-actions">
+        {variant.canPreview && <button type="button" onClick={onPreview} className="book-dialog-button book-dialog-button--secondary">
+          <BookOpen size={16} aria-hidden />본문 미리보기
+        </button>}
+        {variant.comicHref && <Link href={variant.comicHref} onClick={onNavigate} className="book-dialog-button book-dialog-button--secondary">
+          <BookImage size={16} aria-hidden />{variant.comicLabel ?? '만화로 읽기'}
+        </Link>}
+        <Link href={variant.ctaHref} onClick={onNavigate} className="book-dialog-button book-dialog-button--primary">{variant.ctaLabel}</Link>
+      </div>
+    </>
+  )
   if (variant.type === 'vocab') {
     return (
       <>
@@ -841,46 +867,10 @@ function Footer({ variant, onClose, onNavigate, onPreview }: { variant: DetailVa
     )
   }
 
-  // enrolled 도서면 왼쪽에 "내 학습에서 제외" 보조 액션 — 되돌릴 수 있는 동작이라 글자 버튼.
-  const showUnenroll = variant.type === 'book' && variant.isEnrolled === true && !!variant.onUnenroll
-  const hasComic = variant.type === 'book' && !!variant.comicHref
-
   return (
     <>
-      {showUnenroll && variant.type === 'book' && (
-        <button
-          type="button"
-          onClick={() => variant.onUnenroll?.()}
-          disabled={variant.unenrollPending}
-          className={`${BTN.text} text-[var(--t2)] hover:text-[var(--error-ink)] disabled:opacity-50`}
-          title="내 학습 도서 목록에서 빼기 (단어 학습 기록은 보존)"
-        >
-          {variant.unenrollPending ? '제외 중…' : '− 내 학습에서 제외'}
-        </button>
-      )}
-      <button type="button" onClick={onClose} className={`${BTN.secondary} ${showUnenroll ? 'ml-auto' : ''}`}>
-        나중에
-      </button>
-      {variant.type === 'book' && variant.canPreview && (
-        <button type="button" onClick={onPreview} className={BTN.soft}>
-          <BookOpen size={14} aria-hidden />
-          본문 미리보기
-        </button>
-      )}
-      {/* 포맷 선택 — 만화 발행 도서만. 본문 CTA 와 동등 위계(강요 아님) */}
-      {variant.type === 'book' && variant.comicHref && (
-        <Link href={variant.comicHref} onClick={onNavigate} className={`${BTN.soft} ${showUnenroll ? '' : 'ml-auto'}`}>
-          <BookImage size={14} aria-hidden />
-          {variant.comicLabel ?? '만화로 읽기'}
-        </Link>
-      )}
-      <Link
-        href={variant.ctaHref}
-        onClick={onNavigate}
-        className={`${BTN.primary} ${showUnenroll || hasComic ? '' : 'ml-auto'}`}
-      >
-        {variant.ctaLabel}
-      </Link>
+      <button type="button" onClick={onClose} className={BTN.secondary}>나중에</button>
+      <Link href={variant.ctaHref} onClick={onNavigate} className={`${BTN.primary} ml-auto`}>{variant.ctaLabel}</Link>
     </>
   )
 }

@@ -20,6 +20,7 @@ import { CompassRibbon } from '@/components/layout/CompassRibbon'
 import { computeTodayStatus } from '@/lib/learner/today-status'
 import { fetchWayfinder } from '@/lib/learner/wayfinder-query'
 import '@/components/layout/learner-reference.css'
+import '@/components/library/books/book-discovery.css'
 import '@/components/layout/account-reference.css'
 
 export default async function MainLayout({ children }: { children: React.ReactNode }) {

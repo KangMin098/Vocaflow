@@ -115,7 +115,9 @@ beforeAll(async () => {
       b.onResolve({ filter: /^@\// }, a => b.resolve('./src/' + a.path.slice(2), { resolveDir: WEB, kind: a.kind }))
     } }],
   })
-  const css = readFileSync(process.env.APP_CSS!, 'utf8') + readFileSync(resolve(WEB, 'src/app/fonts.css'), 'utf8') + (result.outputFiles.find(file => file.path.endsWith('.css'))?.text ?? '')
+  const css = readFileSync(process.env.APP_CSS!, 'utf8') + readFileSync(resolve(WEB, 'src/app/fonts.css'), 'utf8')
+    + readFileSync(resolve(WEB, 'src/components/library/books/book-discovery.css'), 'utf8')
+    + (result.outputFiles.find(file => file.path.endsWith('.css'))?.text ?? '')
   const html = `<html lang="ko" data-skin="tines" class="vf-font-ui vf-font-ko-display vf-font-serif vf-font-mono vf-font-tines-sans vf-font-tines-serif vf-font-tines-mono"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>${css}</style><body class="font-body"><div id="root" data-learner-pc-color="tines"></div><script>${result.outputFiles.find(file => file.path.endsWith('.js'))!.text}</script></body></html>`
   server = http.createServer((req, res) => {
     if (req.url?.startsWith('/reading-illustrations/') || req.url === '/sounds/paper-turn.wav') {
@@ -221,7 +223,7 @@ it('modified clicks preserve native link behavior and keep the dialog open', asy
 })
 it('closing without navigation stays on the filtered shelf', async () => {
   await open()
-  await page.getByRole('button', { name: '나중에' }).click()
+  await page.getByRole('button', { name: '닫기', exact: true }).click()
   await page.waitForFunction(() => !history.state?.vocaflowOverlayId)
   expect(page.url()).toBe(`${origin}/library/books?enroll=in_progress`)
 })
