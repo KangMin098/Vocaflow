@@ -72,42 +72,46 @@ export function IllustratedBookPlayerNav({ chapters, chapterIdx, position, count
   onPage?: (number: number) => void
 }) {
   return (
-    <div><nav aria-label="장과 장면 이동" className="grid min-w-0 grid-cols-[1fr_auto_1fr] items-center gap-1.5 sm:gap-3">
-      {[{ href: previous, label: '이전 장면', Icon: ArrowLeft }, { href: next, label: '다음 장면', Icon: ArrowRight }].map(({ href, label, Icon }, index) => {
-        const className = `inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-[var(--r-md)] px-2 text-xs font-semibold text-[var(--t1)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)] sm:px-3 ${index === 0 ? 'col-start-1 row-start-1 justify-self-start' : 'col-start-3 row-start-1 flex-row-reverse justify-self-end'}`
-        return href ? (
-          <Link key={label} href={href} scroll={false} prefetch={false} onClick={event => {
-            if (!event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) { event.preventDefault(); onScene(index === 0 ? 'previous' : 'next') }
-          }} className={`${className} bg-[var(--bg2)] hover:text-[var(--p)]`}>
-            <Icon size={16} aria-hidden /><span className="break-keep">{label}</span>
-          </Link>
-        ) : (
-          <span key={label} aria-disabled="true" className={`${className} opacity-40`}><Icon size={16} aria-hidden /><span className="break-keep">{label}</span></span>
-        )
-      })}
-      <div className="col-start-2 row-start-1 min-w-0">
-        {chapterIdx != null && chapters.length > 1 ? (
-          <label className="relative flex min-h-11 items-center justify-center gap-2 rounded-[var(--r-md)] border border-[var(--bd)] px-2.5 text-xs focus-within:ring-2 focus-within:ring-[var(--p)] sm:px-3">
-            <span aria-hidden className="shrink-0 font-bold tabular-nums text-[var(--t1)]">{chapterIdx}장</span>
-            <span aria-hidden className="shrink-0 tabular-nums text-[var(--t2)]">장면 {position}/{count}</span>
-            <ChevronDown size={14} className="shrink-0 text-[var(--t2)]" aria-hidden />
-            <select aria-label="장 선택" value={chapters.find(chapter => chapter.chapterIdx === chapterIdx)?.textId ?? ''}
-              onChange={event => onChapter(event.target.value)} className="absolute inset-0 h-full w-full cursor-pointer opacity-0">
-              {chapters.map(chapter => <option key={chapter.textId} value={chapter.textId}>{`${chapter.chapterIdx}장${chapter.chapterTitle ? ` · ${chapter.chapterTitle}` : ''}`}</option>)}
-            </select>
-          </label>
-        ) : <span className="text-xs tabular-nums text-[var(--t2)]">장면 {position}/{count}</span>}
-      </div>
-    </nav>
-      <div className="flex flex-wrap items-center justify-center gap-2">
-        {pages && pages.length > 1 && onPage && <label className="flex min-h-11 items-center gap-2 text-xs text-[var(--t2)]">장면 선택
-          <select aria-label="장면 선택" value={currentPage} onChange={event => onPage(Number(event.target.value))}
-            className="min-h-11 rounded-full border border-[var(--bd)] bg-[var(--bg)] px-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)]">
-            {pages.map((page, i) => <option key={page.number} value={page.number}>{i + 1} / {pages.length}</option>)}
-          </select>
-        </label>}
-        <PaperSoundToggle />
-      </div>
+    <div className="flex min-w-0 items-center gap-1 sm:gap-3">
+      <nav aria-label="장과 장면 이동" className="grid min-w-0 flex-1 grid-cols-[1fr_auto_1fr] items-center gap-1.5 sm:gap-3">
+        {[{ href: previous, label: '이전 장면', Icon: ArrowLeft }, { href: next, label: '다음 장면', Icon: ArrowRight }].map(({ href, label, Icon }, index) => {
+          const className = `inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-[var(--r-md)] px-2 text-xs font-semibold text-[var(--t1)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)] sm:px-3 ${index === 0 ? 'col-start-1 row-start-1 justify-self-start' : 'col-start-3 row-start-1 flex-row-reverse justify-self-end'}`
+          return href ? (
+            <Link key={label} href={href} scroll={false} prefetch={false} onClick={event => {
+              if (!event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) { event.preventDefault(); onScene(index === 0 ? 'previous' : 'next') }
+            }} className={`${className} bg-[var(--bg2)] hover:text-[var(--p)]`}>
+              <Icon size={16} aria-hidden /><span className="break-keep">{label}</span>
+            </Link>
+          ) : (
+            <span key={label} aria-disabled="true" className={`${className} opacity-40`}><Icon size={16} aria-hidden /><span className="break-keep">{label}</span></span>
+          )
+        })}
+        <div className="col-start-2 row-start-1 min-w-0">
+          <div className="flex min-w-0 items-center justify-center gap-1.5 sm:gap-2">
+            {chapterIdx != null && chapters.length > 1 && (
+              <label className="relative flex min-h-11 shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-[var(--r-md)] border border-[var(--bd)] px-2.5 text-xs focus-within:ring-2 focus-within:ring-[var(--p)] sm:px-3">
+                <span aria-hidden className="font-bold tabular-nums text-[var(--t1)]">{chapterIdx}장</span>
+                <ChevronDown size={14} className="text-[var(--t2)]" aria-hidden />
+                <select aria-label="장 선택" value={chapters.find(chapter => chapter.chapterIdx === chapterIdx)?.textId ?? ''}
+                  onChange={event => onChapter(event.target.value)} className="absolute inset-0 h-full w-full cursor-pointer opacity-0">
+                  {chapters.map(chapter => <option key={chapter.textId} value={chapter.textId}>{`${chapter.chapterIdx}장${chapter.chapterTitle ? ` · ${chapter.chapterTitle}` : ''}`}</option>)}
+                </select>
+              </label>
+            )}
+            {pages && pages.length > 1 && onPage ? (
+              <label className="relative flex min-h-11 shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-[var(--r-md)] border border-[var(--bd)] px-2.5 text-xs text-[var(--t1)] focus-within:ring-2 focus-within:ring-[var(--p)] sm:px-3">
+                <span aria-hidden className="tabular-nums">장면 {position}/{count}</span>
+                <ChevronDown size={14} className="text-[var(--t2)]" aria-hidden />
+                <select aria-label="장면 선택" value={currentPage} onChange={event => onPage(Number(event.target.value))}
+                  className="absolute inset-0 h-full w-full cursor-pointer opacity-0">
+                  {pages.map((page, i) => <option key={page.number} value={page.number}>{i + 1} / {pages.length}</option>)}
+                </select>
+              </label>
+            ) : <span className="text-xs tabular-nums text-[var(--t2)]">장면 {position}/{count}</span>}
+          </div>
+        </div>
+      </nav>
+      <PaperSoundToggle />
     </div>
   )
 }
@@ -142,7 +146,7 @@ export function PaperSoundToggle() {
   return <button type="button" aria-label="종이 넘김 소리" aria-pressed={!muted}
     className="inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-full px-3 text-xs text-[var(--t2)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)]"
     onClick={() => { const next = !muted; setMuted(next); try { localStorage.setItem('vocaflow:paper-muted', next ? '1' : '0') } catch { /* optional */ } }}>
-    {muted ? <VolumeX size={15} aria-hidden /> : <Volume2 size={15} aria-hidden />}<span className="break-keep">종이 소리 {muted ? '끔' : '켬'}</span>
+    {muted ? <VolumeX size={15} aria-hidden /> : <Volume2 size={15} aria-hidden />}<span className="hidden break-keep sm:inline">종이 소리 {muted ? '끔' : '켬'}</span>
   </button>
 }
 
