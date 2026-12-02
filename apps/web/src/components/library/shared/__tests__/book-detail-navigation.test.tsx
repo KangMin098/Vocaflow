@@ -8,6 +8,8 @@ import { resolve } from 'node:path'
 import { chromium, expect as browserExpect, type Browser, type Page } from '@playwright/test'
 import { afterAll, beforeAll, beforeEach, expect, it } from 'vitest'
 import scarlet from '@/lib/reader/__fixtures__/scarlet-ch1.json'
+import heldSource from '@/lib/reader/__fixtures__/illustrated-books/the-odyssey-ch21.json'
+import odysseyFilm from '@/lib/reader/books/the-odyssey-film-2026.json'
 
 const WEB = resolve(__dirname, '../../../../..')
 const requireVitest = createRequire(createRequire(resolve(WEB, 'package.json')).resolve('vitest/package.json'))
@@ -24,7 +26,7 @@ const ENTRY = `import { useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { NetflixDetailSheet } from '@/components/library/shared/NetflixDetailSheet'
 import { toBookDetailVariant } from '@/lib/library/book-detail-variant'
-import { resolveScarletIllustratedPages } from '@/lib/reader/illustrated-pages'
+import { resolveScarletIllustratedPages, resolveIllustratedPageDefinitions } from '@/lib/reader/illustrated-pages'
 import { buildParagraphsFromContent } from '@/app/(main)/text/[id]/text-content-helpers'
 import { IllustratedBookSpread, prepareIllustratedPageTurn } from '@/components/library/reader/IllustratedBookSpread'
 window.calls = []
@@ -44,6 +46,11 @@ window.fetch = async (input, init) => {
   if (window.previewFailures-- > 0) return new Response('{}', {status:503})
   const id = decodeURIComponent(String(input).split('/')[4])
   window.previewReads.push({id,idx:1})
+  if (location.search.includes('held-path')) {
+    const source = ${JSON.stringify(heldSource)}
+    const definition = ${JSON.stringify(odysseyFilm.chapters.find(chapter => chapter.chapter === 21))}
+    return new Response(JSON.stringify({chapters:[],content:{...source,chapter_idx:21},pages:resolveIllustratedPageDefinitions(source.content,definition.pages,buildParagraphsFromContent(source.content,source.paragraph_offsets),definition.textOnlyPageNumbers)}))
+  }
   if (location.search.includes('illustrated')) {
     const source = ${JSON.stringify(scarlet)}
     return new Response(JSON.stringify({chapters:[],content:{...source,chapter_idx:1},
@@ -260,6 +267,37 @@ for (const identity of ['catalog=1', 'enroll=not_enrolled']) {
     expect(await page.evaluate(() => (window as unknown as { writes: unknown[] }).writes)).toEqual([])
   })
 }
+
+it.each([1440, 390])('reads and listens through held art without image requests at %spx', async width => {
+  await page.setViewportSize({ width, height: 900 })
+  await page.goto(`${origin}/library/books?catalog=1&held-path=1`)
+  await open()
+  await page.getByRole('button', { name: '본문 미리보기', exact: true }).click()
+  const preview = page.locator('[data-public-book-preview]')
+  await preview.getByLabel('미리보기 장면 선택', { exact: true }).selectOption('2')
+  await browserExpect(preview.locator('[data-illustration]').first()).toHaveAttribute('data-illustration', '3')
+  await preview.getByRole('button', { name: '다음 장면', exact: true }).click()
+  await browserExpect(preview.locator('[data-illustration]').first()).toHaveAttribute('data-illustration', '4')
+  await browserExpect(preview.locator('[data-text-only]')).toBeVisible()
+  await browserExpect(preview.locator('img')).toHaveCount(0)
+  const requests: string[] = []
+  const watch = (request: { resourceType(): string; url(): string }) => { if (request.resourceType() === 'image') requests.push(request.url()) }
+  page.on('request', watch)
+  await preview.getByRole('button', { name: /^문장 \d+ 듣기$/ }).first().click()
+  await browserExpect(preview.getByRole('button', { name: '문장 듣기 정지' })).toBeVisible()
+  expect(await page.evaluate(() => (window as unknown as { speeches: string[] }).speeches.length)).toBe(1)
+  expect(requests).toEqual([])
+  expect(await preview.locator('[data-text-only]').evaluate(node => getComputedStyle(node).gridTemplateColumns.split(' ').length)).toBe(1)
+  page.off('request', watch)
+  await preview.getByRole('button', { name: '다음 장면', exact: true }).click()
+  await browserExpect(preview.locator('[data-illustration]').first()).toHaveAttribute('data-illustration', '5')
+  await preview.getByRole('button', { name: '이전 장면', exact: true }).click()
+  await browserExpect(preview.locator('[data-illustration]').first()).toHaveAttribute('data-illustration', '4')
+  await browserExpect(preview.locator('img')).toHaveCount(0)
+  await preview.getByRole('button', { name: '이전 장면', exact: true }).click()
+  await browserExpect(preview.locator('[data-illustration]').first()).toHaveAttribute('data-illustration', '3')
+  expect(await page.evaluate(() => (window as unknown as { writes: unknown[] }).writes)).toEqual([])
+})
 
 it('turns the right leaf left, the left leaf right, and shows a bounded sequence for a jump', async () => {
   const preview = await openIllustrated()

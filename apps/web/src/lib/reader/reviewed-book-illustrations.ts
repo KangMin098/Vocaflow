@@ -32,7 +32,7 @@ import { summarizeBookIllustrations, type IllustrationChapterEvidence } from '@/
 
 interface ReviewedBook {
   bookId: string
-  chapters: readonly { chapter: number; sourceHash: string; basis?: string; pages: readonly IllustratedPageDefinition[] }[]
+  chapters: readonly { chapter: number; sourceHash: string; basis?: string; textOnlyPageNumbers?: readonly number[]; pages: readonly IllustratedPageDefinition[] }[]
 }
 
 // Server-only metadata: clients receive only the current chapter's resolved pages.
@@ -64,7 +64,7 @@ export function reviewedBookIllustrationStatus(bookId: string, chapterCount: num
 export function reviewedBookShowcase(bookIds: readonly string[]): BookShowcaseImage[] {
   const published = new Set(bookIds)
   return books.filter(book => published.has(book.bookId)).slice(0, 12).flatMap(book =>
-    book.chapters.slice(0, 2).flatMap(chapter => chapter.pages.slice(0, 1).map(page => ({
+    book.chapters.slice(0, 2).flatMap(chapter => chapter.pages.filter(page => page.imageBase !== null).slice(0, 1).map(page => ({
       bookId: book.bookId,
       src: `${page.imageBase}-720.webp`,
       position: page.imagePosition,
@@ -78,7 +78,7 @@ export function reviewedIllustrationStyles(bookId: string) {
   if (!base || !film) return null
   return (['base', 'film'] as const).map(style => {
     const book = style === 'base' ? base : film
-    return { style, chapters: book.chapters.length, pages: book.chapters.reduce((sum, chapter) => sum + chapter.pages.length, 0) }
+    return { style, chapters: book.chapters.length, pages: book.chapters.reduce((sum, chapter) => sum + chapter.pages.filter(page => page.imageBase !== null).length, 0) }
   })
 }
 
@@ -95,5 +95,5 @@ export function resolveReviewedBookIllustrations(bookId: string, chapterIndex: n
   if (bookId === SCARLET_BOOK_ID) return resolveScarletIllustratedPages(content, sourceHash, paragraphs)
   const book = findBook(bookId, style)
   const chapter = book?.chapters.find(item => item.chapter === chapterIndex && item.sourceHash === sourceHash)
-  return chapter ? resolveIllustratedPageDefinitions(content, chapter.pages, paragraphs) : []
+  return chapter ? resolveIllustratedPageDefinitions(content, chapter.pages, paragraphs, chapter.textOnlyPageNumbers) : []
 }

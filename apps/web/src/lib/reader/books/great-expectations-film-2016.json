@@ -2,6 +2,44 @@
   "bookId": "4e5376a7-16e6-4591-ab7f-763b70b862ad",
   "chapters": [
     {
+      "chapter": 1,
+      "sourceHash": "2e3784029e6cf229fc45572d4e2361c4198b02a66b47d9ab44b4de0badb461c0",
+      "basis": "partial",
+      "pages": [
+        {
+          "number": 1,
+          "start": 97,
+          "end": 3846,
+          "alt": "빵을 움켜쥔 죄수의 허기와, 안전한 곳 없이 그를 올려다보는 작은 핍의 두려움이 동시에 읽혀 다음 대화를 궁금하게 한다.",
+          "clue": "When the church came to itself⁠--for he was so sudden and strong",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/great-expectations-film-2016/ch01-p01"
+        },
+        {
+          "number": 2,
+          "start": 3848,
+          "end": 7370,
+          "alt": "삽화 없이 원문 전체를 읽는 쪽",
+          "clue": "I believe they were fat, though I was at that time undersized for my years, and not strong.",
+          "imagePosition": "center",
+          "imageBase": null,
+          "textOnlyReason": "held-scene"
+        },
+        {
+          "number": 3,
+          "start": 7372,
+          "end": 9692,
+          "alt": "작아진 죄수와 돌아보는 아이를 넓은 하늘 아래 떨어뜨려, 직전의 공포 뒤에 외로움과 연민을 남긴다.",
+          "clue": "But presently I looked over my shoulder, and saw him going on",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/great-expectations-film-2016/ch01-p03"
+        }
+      ],
+      "textOnlyPageNumbers": [
+        2
+      ]
+    },
+    {
       "chapter": 2,
       "sourceHash": "d2126d5da742cf10ecfd2ba9e3445f9f05e3e49fbcd65beec9c1d517632e3f49",
       "basis": "typeset",
@@ -1792,6 +1830,62 @@
           "imagePosition": "center",
           "imageBase": "/reading-illustrations/great-expectations-film-2016/ch36-p04"
         }
+      ]
+    },
+    {
+      "chapter": 37,
+      "sourceHash": "a8b07262fa87ed633beb88db5694d674c0cd1efb0ab4500f150e8fa9bf9efb6f",
+      "basis": "partial",
+      "pages": [
+        {
+          "number": 1,
+          "start": 99,
+          "end": 3493,
+          "alt": "노인의 밝은 얼굴과 화롯불, 옆에서 귀 기울이는 핍으로 말보다 표정과 고개 끄덕임이 통하는 환대를 보여 준다.",
+          "clue": "Wemmick's Walworth sentiments, I devoted the next ensuing Sunday afternoon to a",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/great-expectations-film-2016/ch37-p01"
+        },
+        {
+          "number": 2,
+          "start": 3495,
+          "end": 7328,
+          "alt": "어깨에 얹은 핍의 손과 사적인 미소를 띤 웨믹으로 친구를 돕겠다는 부탁이 받아들여지는 순간을 보여 준다.",
+          "clue": "Miss Skiffins was of a wooden appearance, and was, like her escort,",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/great-expectations-film-2016/ch37-p02"
+        },
+        {
+          "number": 3,
+          "start": 7330,
+          "end": 11248,
+          "alt": "차를 따르는 초록 장갑과 불 앞 토스트, 네 사람의 편안한 표정으로 웨믹 집의 따뜻한 질서를 보여 준다.",
+          "clue": "Pip, I'll put on my considering-cap, and I think all you want",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/great-expectations-film-2016/ch37-p03"
+        },
+        {
+          "number": 4,
+          "start": 11250,
+          "end": 15314,
+          "alt": "기회를 얻어 밝아진 허버트와 몰래 기쁨을 참는 핍을 나란히 보여 줘 비밀스러운 도움의 결과를 읽게 한다.",
+          "clue": "As Wemmick and Miss Skiffins sat side by side, and as I",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/great-expectations-film-2016/ch37-p04"
+        },
+        {
+          "number": 5,
+          "start": 15316,
+          "end": 15585,
+          "alt": "삽화 없이 원문 전체를 읽는 쪽",
+          "clue": "A great event in my life, the turning point of my life, now opens on my view.",
+          "imagePosition": "center",
+          "imageBase": null,
+          "textOnlyReason": "held-scene"
+        }
+      ],
+      "textOnlyPageNumbers": [
+        5
       ]
     },
     {

@@ -4,8 +4,8 @@ import { readFileSync, statSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { buildParagraphsFromContent } from '@/app/(main)/text/[id]/text-content-helpers'
-import { resolveReviewedBookIllustrations, reviewedIllustratedChapterEdges, reviewedIllustrationStyles } from '../reviewed-book-illustrations'
-import { illustratedSceneNavigation, sliceIllustratedParagraphs } from '../illustrated-pages'
+import { resolveReviewedBookIllustrations, reviewedIllustratedChapterEdges, reviewedIllustrationStyles, reviewedBookIllustrationStatus } from '../reviewed-book-illustrations'
+import { illustratedSceneNavigation, sliceIllustratedParagraphs, resolveIllustratedPageDefinitions } from '../illustrated-pages'
 import cranford from '../books/cranford.json'
 import twenty from '../books/twenty-years-after.json'
 import blueCastle from '../books/the-blue-castle.json'
@@ -56,7 +56,7 @@ describe('reviewed illustration styles', () => {
           const gap = source.content.slice(end, nextStart)
           expect((slug === 'pride-and-prejudice' ? gap.replace(legacyCaption, '').trim().replace(/^[-–—]+$/, '') : gap.trim())).toBe('')
         })
-        for (const page of pages) for (const width of [480, 720]) {
+        for (const page of pages.filter(page => page.imageBase !== null)) for (const width of [480, 720]) {
           expect(readFileSync(resolve(`public${page.imageBase}-${width}.webp`)).toString('ascii', 0, 4)).toBe('RIFF')
         }
       })
@@ -71,11 +71,33 @@ describe('reviewed illustration styles', () => {
     expect(paragraphs.length).toBeGreaterThan(0)
   })
 
-  it('keeps held Odyssey chapter 21 on its complete text path', () => {
-    const source = JSON.parse(readFileSync(resolve('src/lib/reader/__fixtures__/illustrated-books/the-odyssey-ch21.json'), 'utf8'))
+  it.each([
+    ['the-odyssey', odysseyFilm, 21, 4],
+    ['great-expectations', greatExpectationsFilm, 1, 2],
+    ['great-expectations', greatExpectationsFilm, 37, 5],
+  ] as const)('keeps %s held prose, IDs and both navigation directions (case %#)', (slug, book, chapterIndex, heldNumber) => {
+    const source = JSON.parse(readFileSync(resolve(`src/lib/reader/__fixtures__/illustrated-books/${slug}-ch${chapterIndex}.json`), 'utf8'))
     const paragraphs = buildParagraphsFromContent(source.content, source.paragraph_offsets)
-    expect(resolveReviewedBookIllustrations(odyssey.bookId, 21, source.content, source.content_hash, paragraphs, 'film')).toEqual([])
-    expect(reviewedIllustratedChapterEdges(odyssey.bookId, 'film')).not.toContainEqual(expect.objectContaining({ chapterIdx: 21 }))
+    const definition = book.chapters.find(chapter => chapter.chapter === chapterIndex)!
+    const pages = resolveReviewedBookIllustrations(book.bookId, chapterIndex, source.content, source.content_hash, paragraphs, 'film')
+    const held = pages.find(page => page.number === heldNumber)!
+    expect(held.imageBase).toBeNull()
+    expect(pages.filter(page => page.imageBase === null)).toHaveLength(1)
+    expect(resolveIllustratedPageDefinitions(source.content, definition.pages, paragraphs).some(page => page.number === heldNumber)).toBe(false)
+    const text = sliceIllustratedParagraphs(paragraphs, held).flatMap(paragraph => paragraph.sentences.map(sentence => {
+      expect(paragraphs.flatMap(item => item.sentences).some(item => item.id === sentence.id)).toBe(true)
+      return sentence.parts.map(part => part.text).join('')
+    })).join(' ')
+    const range = definition.pages.find(page => page.number === heldNumber)!
+    expect(normalized(text)).toBe(normalized(source.content.slice(range.start, range.end)))
+    const nav = (number: number) => illustratedSceneNavigation('current', chapterIndex, [{ textId: 'current', chapterIdx: chapterIndex }], reviewedIllustratedChapterEdges(book.bookId, 'film'), pages, number)
+    expect(nav(heldNumber).previous).toEqual({ textId: 'current', number: heldNumber - 1 })
+    expect(nav(heldNumber - 1).next).toEqual({ textId: 'current', number: heldNumber })
+    if (heldNumber < pages.length) {
+      expect(nav(heldNumber).next).toEqual({ textId: 'current', number: heldNumber + 1 })
+      expect(nav(heldNumber + 1).previous).toEqual({ textId: 'current', number: heldNumber })
+    }
+    expect(reviewedBookIllustrationStatus(book.bookId, slug === 'the-odyssey' ? 24 : 59)?.status).toBe('in_progress')
   })
 
   it('preserves both original sections in Les Miserables stored chapter 130', () => {

@@ -172,6 +172,13 @@ export function IllustratedBookSpread({ textId, page, children, fullscreen = fal
   const snapshot = useRef<SpreadSnapshot>()
   const cancelTurn = useRef<() => void>(() => {})
   useLayoutEffect(() => {
+    if (page.imageBase === null) {
+      cancelTurn.current()
+      snapshot.current = undefined
+      departingSpread = undefined
+      pendingPageTurn = null
+      return
+    }
     const book = spreadRef.current?.querySelector<HTMLElement>('[data-book-spread]')
     const prose = book?.querySelector<HTMLElement>('[data-reader-text-scroll]')
     const painting = paintingRef.current?.parentElement
@@ -268,10 +275,10 @@ export function IllustratedBookSpread({ textId, page, children, fullscreen = fal
   }, [fullscreen])
   return (
     <div ref={spreadRef} data-illustrated-book className={fullscreen ? `${styles.fullscreen} min-h-0 min-w-0 flex-1 p-2 lg:px-4` : `${styles.regular} mx-auto max-w-[1200px] px-4 md:px-6`}>
-      <div data-book-spread className={`${styles.spread} mx-auto grid w-full max-w-[1200px] overflow-hidden rounded-[var(--r-lg)] border border-[color-mix(in_srgb,var(--t1)_14%,transparent)] bg-[var(--reading-bg)] ${
+      <div data-book-spread data-text-only={page.imageBase === null || undefined} className={`${styles.spread} ${page.imageBase === null ? styles.textOnly : ''} mx-auto grid w-full max-w-[1200px] overflow-hidden rounded-[var(--r-lg)] border border-[color-mix(in_srgb,var(--t1)_14%,transparent)] bg-[var(--reading-bg)] ${
         fullscreen ? 'h-full grid-cols-2 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] shadow-[var(--sh-sm)]' : ''
       }`}>
-        <figure className={`${styles.figure} relative m-0 overflow-hidden bg-[var(--bg2)] ${fullscreen ? 'min-h-0' : 'aspect-[2/3] lg:aspect-auto lg:min-h-0'}`}>
+        {page.imageBase !== null && <figure className={`${styles.figure} relative m-0 overflow-hidden bg-[var(--bg2)] ${fullscreen ? 'min-h-0' : 'aspect-[2/3] lg:aspect-auto lg:min-h-0'}`}>
           <div ref={paintingRef} className={`${styles.painting} absolute inset-0`}>
             {/* Pre-encoded WebP variants are served directly so the browser fetches just one asset. */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -280,9 +287,10 @@ export function IllustratedBookSpread({ textId, page, children, fullscreen = fal
               alt={page.alt} width={480} height={720} className="absolute inset-0 size-full object-contain" />
             {page.sceneFocus && <SceneFocus imageRef={imageRef} page={page} motionOff={sceneMotionOff} />}
           </div>
-        </figure>
+        </figure>}
         <div role="region" aria-label="삽화 본문" tabIndex={0} data-reader-text-scroll data-illustration={page.number}
           className={`min-h-0 min-w-0 overscroll-y-contain border-[color-mix(in_srgb,var(--t1)_14%,transparent)] focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[var(--p)] ${fullscreen ? 'overflow-y-auto border-l shadow-[inset_10px_0_20px_-20px_rgba(0,0,0,0.4)]' : 'border-t lg:overflow-y-auto lg:border-l lg:border-t-0'}`}>
+          {page.imageBase === null && <p className="break-keep px-6 pt-4 text-xs text-[var(--t3)]">원문으로 읽는 쪽</p>}
           {children}
         </div>
         <div ref={leafHost} className={styles.leafHost} aria-hidden="true" />

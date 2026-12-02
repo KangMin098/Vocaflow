@@ -22,7 +22,7 @@ export const SCARLET_FIRST_ILLUSTRATED_PAGE = SCARLET_PAGES[0].number
 export interface IllustratedPage {
   number: number
   alt: string
-  imageBase: string
+  imageBase: string | null
   imagePosition: string
   sceneFocus?: { x: number; y: number; radiusX: number; radiusY: number; positionY: number }
   clueSentenceId: number
@@ -35,7 +35,8 @@ export interface IllustratedPageDefinition {
   start: number
   end: number
   alt: string
-  imageBase: string
+  imageBase: string | null
+  textOnlyReason?: string
   imagePosition: string
   clue: string
 }
@@ -123,9 +124,10 @@ export function resolveScarletIllustratedPages(content: string, sourceHash: stri
 }
 
 /** Bind reviewed ranges to unchanged live sentence IDs; never infer pages from a title. */
-export function resolveIllustratedPageDefinitions(content: string, definitions: readonly IllustratedPageDefinition[], paragraphs: TextParagraph[]): IllustratedPage[] {
+export function resolveIllustratedPageDefinitions(content: string, definitions: readonly IllustratedPageDefinition[], paragraphs: TextParagraph[], textOnlyPageNumbers: readonly number[] = []): IllustratedPage[] {
   const spans = locateReaderSentences(content, paragraphs)
-  return definitions.flatMap(({ number, start, end, alt, imagePosition, clue, imageBase }) => {
+  return definitions.flatMap(({ number, start, end, alt, imagePosition, clue, imageBase, textOnlyReason }) => {
+    if (imageBase === null ? textOnlyReason !== 'held-scene' || !textOnlyPageNumbers.includes(number) : !imageBase || textOnlyReason !== undefined) return []
     if (!Number.isSafeInteger(start) || !Number.isSafeInteger(end) || start < 0 || start >= end || end > content.length || !clue.trim()) return []
     const first = spans.find((span) => span.start <= start && span.end > start)
     const last = spans.find((span) => span.start < end && span.end >= end)

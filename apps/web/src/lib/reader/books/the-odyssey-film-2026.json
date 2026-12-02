@@ -1726,6 +1726,89 @@
       ]
     },
     {
+      "chapter": 21,
+      "sourceHash": "65854876b58a0febf3e85eb847cf8d3df4325252f087299f02834d38294cadee",
+      "basis": "partial",
+      "pages": [
+        {
+          "number": 1,
+          "start": 134,
+          "end": 2774,
+          "alt": "The conspicuous ivory/brass key makes the queen choosing to retrieve the stored bow readable before the contest.",
+          "clue": "So she climbed the lofty stair,",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/the-odyssey-film-2026/ch21-p01"
+        },
+        {
+          "number": 2,
+          "start": 2776,
+          "end": 5795,
+          "alt": "Unstrung stored bow and tears show the contest growing from memory of her missing husband, rather than a battle weapon brought from Troy.",
+          "clue": "The queen took down the bow, that hung within",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/the-odyssey-film-2026/ch21-p02"
+        },
+        {
+          "number": 3,
+          "start": 5797,
+          "end": 9145,
+          "alt": "The father-son glance and discarded purple mantle distinguish a deliberate stop from simple inability to bend the bow.",
+          "clue": "He would have drawn",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/the-odyssey-film-2026/ch21-p03"
+        },
+        {
+          "number": 4,
+          "start": 9147,
+          "end": 12497,
+          "alt": "삽화 없이 원문 전체를 읽는 쪽",
+          "clue": "He spake, and setting down the bow to lean",
+          "imagePosition": "center",
+          "imageBase": null,
+          "textOnlyReason": "held-scene"
+        },
+        {
+          "number": 5,
+          "start": 12499,
+          "end": 15677,
+          "alt": "Slack cord, sagging shoulders and warm hearth show how even warming the bow fails to overcome its strength.",
+          "clue": "Eurymachus was busy with the bow,",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/the-odyssey-film-2026/ch21-p05"
+        },
+        {
+          "number": 6,
+          "start": 15679,
+          "end": 19253,
+          "alt": "Her steady eyes above the veil and rebuking open palm contrast the suitor pride, making her defense of hospitality readable.",
+          "clue": "it becomes thee",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/the-odyssey-film-2026/ch21-p06"
+        },
+        {
+          "number": 7,
+          "start": 19255,
+          "end": 23115,
+          "alt": "Effortless delicate string test and quiet smile make the old guest mastery contrast the failed young suitors without needing explanatory captions.",
+          "clue": "And drew the cord with his right hand; it twanged",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/the-odyssey-film-2026/ch21-p07"
+        },
+        {
+          "number": 8,
+          "start": 23117,
+          "end": 23730,
+          "alt": "The young prince taking his station and glittering sword/spear make the switch from contest to alliance legible while the father still looks like the old guest.",
+          "clue": "His well-beloved son, who girded on",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/the-odyssey-film-2026/ch21-p08"
+        }
+      ],
+      "textOnlyPageNumbers": [
+        4
+      ]
+    },
+    {
       "chapter": 22,
       "sourceHash": "d6f2255700117d259fafc627f6a971f61d9d79f7d93621f643e46875fd68ef7e",
       "basis": "typeset",
