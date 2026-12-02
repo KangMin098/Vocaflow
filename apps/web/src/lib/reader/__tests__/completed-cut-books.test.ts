@@ -14,7 +14,7 @@ import farFromMaddingCrowd from '../books/far-from-the-madding-crowd.json'
 import enchantedCastle from '../books/the-enchanted-castle-modern-fantasy.json'
 import lilith from '../books/lilith-modern-fantasy.json'
 
-const books = [{ book: enchantedCastle, slug: 'the-enchanted-castle-modern-fantasy', total: 12, pending: 5, cuts: 8 }, { book: farFromMaddingCrowd, slug: 'far-from-the-madding-crowd', total: 57, pending: 58, cuts: 57 }, { book: anneOfAvonlea, slug: 'anne-of-avonlea', total: 30, pending: 11, cuts: 46 }, { book: northangerAbbey, slug: 'northanger-abbey', total: 31, pending: 32, cuts: 44 }, { book: lilith, slug: 'lilith-modern-fantasy', total: 47, pending: 43, cuts: 46 }]
+const books = [{ book: enchantedCastle, slug: 'the-enchanted-castle-modern-fantasy', total: 12, pending: 5, cuts: 8 }, { book: farFromMaddingCrowd, slug: 'far-from-the-madding-crowd', total: 57, pending: 58, cuts: 57 }, { book: anneOfAvonlea, slug: 'anne-of-avonlea', total: 30, pending: 11, cuts: 46 }, { book: northangerAbbey, slug: 'northanger-abbey', total: 31, pending: 32, cuts: 44 }, { book: lilith, slug: 'lilith-modern-fantasy', total: 47, pending: 48, cuts: 47 }]
 for (const { book, slug, total, pending, cuts } of books) {
   it(`${slug} exposes partial chapter representatives without declaring the full book complete`, () => {
     expect(book.chapters.reduce((sum, chapter) => sum + chapter.pages.length, 0)).toBe(cuts)
@@ -58,17 +58,26 @@ it('keeps the four held Enchanted Castle chapters intact without image requests'
   }
 })
 
-it('retains Lilith43 as original prose between accepted chapters42and44', () => {
-  expect(lilith.productionCoverage).toMatchObject({ complete: false, acceptedCuts: 46, totalChapters: 47, heldChapters: [43], sourceBodyChanged: false })
-  expect(lilith.chapters.map(chapter => chapter.chapter)).toEqual([...Array.from({ length: 42 }, (_, index) => index + 1), 44, 45, 46, 47])
+it('accepts corrected lying Lilith43 while preserving literal prose and adjacent chapter navigation', () => {
+  expect(lilith.productionCoverage).toMatchObject({ complete: false, representativeChaptersComplete: true, acceptedCuts: 47, totalChapters: 47, typesetPageCount: 163, heldChapters: [], sourceBodyChanged: false })
+  expect(lilith.chapters.map(chapter => chapter.chapter)).toEqual(Array.from({ length: 47 }, (_, index) => index + 1))
   const source = JSON.parse(readFileSync(resolve('src/lib/reader/__fixtures__/illustrated-books/lilith-modern-fantasy-ch43.json'), 'utf8'))
   expect(createHash('sha256').update(source.content).digest('hex')).toBe(source.content_hash)
   expect(source.content).toContain('I lay naked on a snowy peak.')
-  expect(resolveReviewedBookIllustrations(lilith.bookId, 43, source.content, source.content_hash, buildParagraphsFromContent(source.content, source.paragraph_offsets))).toEqual([])
-  expect(existsSync(resolve('public/reading-illustrations/lilith-modern-fantasy/ch43-representative-720.webp'))).toBe(false)
+  const paragraphs = buildParagraphsFromContent(source.content, source.paragraph_offsets)
+  const pages = resolveReviewedBookIllustrations(lilith.bookId, 43, source.content, source.content_hash, paragraphs)
+  expect(pages).toHaveLength(1)
+  expect(pages[0]!.alt).toContain('lies fully stretched out and motionless')
+  expect(lilith.chapters.find(chapter => chapter.chapter === 43)!.pages[0]!.clue).toBe('had only to lie stretched out and still!')
+  for (const [size, hash, budget] of [[480, '0ceb083e4971f2082c96f044c67f0be6c5d613e06adccf78626142044359e242', 52 * 1024], [720, '94a64592e6b2b2de78612b9a66d980642d508c459d2e89f573287242337b411a', 100 * 1024]] as const) {
+    const bytes = readFileSync(resolve(`public/reading-illustrations/lilith-modern-fantasy/ch43-representative-${size}.webp`))
+    expect(createHash('sha256').update(bytes).digest('hex')).toBe(hash)
+    expect(bytes.length).toBeLessThanOrEqual(budget)
+  }
   const chapters = [42, 43, 44].map(chapterIdx => ({ textId: `fixture-${chapterIdx}`, chapterIdx }))
   const edges = reviewedIllustratedChapterEdges(lilith.bookId)
   const page = { number: 1 } as Parameters<typeof illustratedSceneNavigation>[4][number]
-  expect(illustratedSceneNavigation('fixture-42', 42, chapters, edges, [page], 1).next).toBeUndefined()
-  expect(illustratedSceneNavigation('fixture-44', 44, chapters, edges, [page], 1).previous).toBeUndefined()
+  expect(illustratedSceneNavigation('fixture-42', 42, chapters, edges, [page], 1).next).toEqual({ textId: 'fixture-43', number: 1 })
+  expect(illustratedSceneNavigation('fixture-43', 43, chapters, edges, [page], 1)).toMatchObject({ previous: { textId: 'fixture-42', number: 1 }, next: { textId: 'fixture-44', number: 1 } })
+  expect(illustratedSceneNavigation('fixture-44', 44, chapters, edges, [page], 1).previous).toEqual({ textId: 'fixture-43', number: 1 })
 })

@@ -2,13 +2,13 @@
   "bookId": "377e188e-c8e7-4c55-9ce8-5eb31ec124dd",
   "productionCoverage": {
     "complete": false,
-    "acceptedCuts": 46,
+    "acceptedCuts": 47,
     "totalChapters": 47,
     "sourceBodyChanged": false,
-    "caption": "47장 중46장 대표 삽화 · 43장 그림은 원문 동작 불일치로 보류",
-    "heldChapters": [
-      43
-    ]
+    "caption": "47장 대표 삽화 연결 · 전 163쪽 조판 삽화 완료와 구분",
+    "representativeChaptersComplete": true,
+    "typesetPageCount": 163,
+    "heldChapters": []
   },
   "chapters": [
     {
@@ -680,6 +680,22 @@
           "clue": "I am young enough to desire to live",
           "imagePosition": "center",
           "imageBase": "/reading-illustrations/lilith-modern-fantasy/ch42-representative"
+        }
+      ]
+    },
+    {
+      "chapter": 43,
+      "sourceHash": "d7b0d9820602f5bc59e6c8b92f4dc52fe38b494e81db89db9555641a2ff12b5a",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 108,
+          "end": 16485,
+          "alt": "On a snowy peak above a sea of white mist, Vane lies fully stretched out and motionless with his eyes closed beneath the cold moon; small snowdrops emerge beside him.",
+          "clue": "had only to lie stretched out and still!",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/lilith-modern-fantasy/ch43-representative"
         }
       ]
     },
