@@ -14,7 +14,7 @@ import farFromMaddingCrowd from '../books/far-from-the-madding-crowd.json'
 import enchantedCastle from '../books/the-enchanted-castle-modern-fantasy.json'
 import lilith from '../books/lilith-modern-fantasy.json'
 
-const books = [{ book: enchantedCastle, slug: 'the-enchanted-castle-modern-fantasy', total: 12, pending: 5, cuts: 8 }, { book: farFromMaddingCrowd, slug: 'far-from-the-madding-crowd', total: 57, pending: 58, cuts: 57 }, { book: anneOfAvonlea, slug: 'anne-of-avonlea', total: 30, pending: 11, cuts: 46 }, { book: northangerAbbey, slug: 'northanger-abbey', total: 31, pending: 32, cuts: 44 }, { book: lilith, slug: 'lilith-modern-fantasy', total: 47, pending: 48, cuts: 47 }]
+const books = [{ book: enchantedCastle, slug: 'the-enchanted-castle-modern-fantasy', total: 12, pending: 5, cuts: 8 }, { book: farFromMaddingCrowd, slug: 'far-from-the-madding-crowd', total: 57, pending: 58, cuts: 57 }, { book: anneOfAvonlea, slug: 'anne-of-avonlea', total: 30, pending: 11, cuts: 91 }, { book: northangerAbbey, slug: 'northanger-abbey', total: 31, pending: 32, cuts: 44 }, { book: lilith, slug: 'lilith-modern-fantasy', total: 47, pending: 48, cuts: 47 }]
 for (const { book, slug, total, pending, cuts } of books) {
   it(`${slug} exposes partial chapter representatives without declaring the full book complete`, () => {
     expect(book.chapters.reduce((sum, chapter) => sum + chapter.pages.length, 0)).toBe(cuts)
@@ -56,6 +56,21 @@ it('keeps the four held Enchanted Castle chapters intact without image requests'
     expect(resolveReviewedBookIllustrations(enchantedCastle.bookId, chapter, source.content, source.content_hash, paragraphs)).toEqual([])
     for (const size of [480, 720]) expect(existsSync(resolve(`public/reading-illustrations/the-enchanted-castle-modern-fantasy/ch${String(chapter).padStart(2, '0')}-representative-${size}.webp`))).toBe(false)
   }
+})
+
+it('adds only accepted Avonlea cuts and leaves chapter11 and identity holds readable', () => {
+  const held = ['ch10-p03', 'ch12-p04', 'ch13-p03', 'ch13-p04', 'ch15-p04', 'ch15-p05', 'ch18-p03', 'ch20-p03', 'ch21-p01']
+  expect(anneOfAvonlea.productionCoverage).toMatchObject({ complete: false, acceptedCuts: 91, plannedCuts: 158, sourceBodyChanged: false, heldCuts: held })
+  expect(anneOfAvonlea.chapters.map(chapter => chapter.chapter)).not.toContain(11)
+  for (const id of held) {
+    expect(anneOfAvonlea.chapters.flatMap(chapter => chapter.pages).some(page => page.imageBase.endsWith('/' + id))).toBe(false)
+    for (const size of [480, 720]) expect(existsSync(resolve(`public/reading-illustrations/anne-of-avonlea/${id}-${size}.webp`))).toBe(false)
+  }
+  const chapters = [10, 11, 12].map(chapterIdx => ({ textId: `avonlea-${chapterIdx}`, chapterIdx }))
+  const edges = reviewedIllustratedChapterEdges(anneOfAvonlea.bookId)
+  const page = { number: 1 } as Parameters<typeof illustratedSceneNavigation>[4][number]
+  expect(illustratedSceneNavigation('avonlea-10', 10, chapters, edges, [page], 1).next).toBeUndefined()
+  expect(illustratedSceneNavigation('avonlea-12', 12, chapters, edges, [page], 1).previous).toBeUndefined()
 })
 
 it('accepts corrected lying Lilith43 while preserving literal prose and adjacent chapter navigation', () => {

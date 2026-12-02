@@ -2,10 +2,22 @@
   "bookId": "ce538c3a-e7d2-4c34-8630-49a2226b178e",
   "productionCoverage": {
     "complete": false,
-    "acceptedCuts": 46,
+    "acceptedCuts": 91,
     "totalChapters": 30,
     "sourceBodyChanged": false,
-    "caption": "검수한 완료 컷부터 연결한 부분 삽화 판본"
+    "caption": "30장 중 20장에 검수 대표 삽화 91컷 연결 · 9컷 시각 보류 · 전 158쪽 삽화 미완성",
+    "plannedCuts": 158,
+    "heldCuts": [
+      "ch10-p03",
+      "ch12-p04",
+      "ch13-p03",
+      "ch13-p04",
+      "ch15-p04",
+      "ch15-p05",
+      "ch18-p03",
+      "ch20-p03",
+      "ch21-p01"
+    ]
   },
   "chapters": [
     {
@@ -489,6 +501,481 @@
           "clue": "for a boy to tell what isn't true is almost the worst thing that could happen to him",
           "imagePosition": "center",
           "imageBase": "/reading-illustrations/anne-of-avonlea/ch10-p06"
+        }
+      ]
+    },
+    {
+      "chapter": 12,
+      "sourceHash": "ef4b80065ab546764e97365031bbdc38daf40b49534a6223e360fc1a13fbb063",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 106,
+          "end": 4739,
+          "alt": "Anne stands beside the desk with a hand at her swollen cheek while tearful Barbara looks down at scattered slate pieces and coal; pupils watch quietly by a weak stove.",
+          "clue": "Anne herself felt a prick of conscience but it only served to increase her mental irritation",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-avonlea/ch12-p01"
+        },
+        {
+          "number": 2,
+          "start": 4740,
+          "end": 6878,
+          "alt": "A firecracker bursts from the school stove as smoke and pinwheels fill the room; Anne sits in alarm, pupils scramble onto desks, Joe freezes, and St. Clair laughs.",
+          "clue": "The crackers went off in a thunderclap of noise and the pinwheels bursting out of the door spun madly around the room, hissing and spluttering.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-avonlea/ch12-p02"
+        },
+        {
+          "number": 3,
+          "start": 6879,
+          "end": 13457,
+          "alt": "A small mouse leaps from Anne’s open desk drawer; Anne leans back in surprise while a pupil watches from the next desk.",
+          "clue": "a lively mouse sprang out of the drawer, scampered over the desk, and leaped to the floor.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-avonlea/ch12-p03"
+        }
+      ]
+    },
+    {
+      "chapter": 13,
+      "sourceHash": "a64b7fab9955dd46701ee3ebc2bdbab13d7016ba827006994ca9560aa4436d2b",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 110,
+          "end": 4777,
+          "alt": "Anne and Diana sit together on a mossy log bridge over a brook, talking among violets and unfurling ferns.",
+          "clue": "the mossy old log bridge spanned the brook below the Haunted Wood",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-avonlea/ch13-p01"
+        },
+        {
+          "number": 2,
+          "start": 4779,
+          "end": 13333,
+          "alt": "Anne, Diana, Priscilla and Jane gather by a clear woodland pool; Jane holds a pencil and bark slips as they name the place.",
+          "clue": "a shallow woodland pool in the center of a little open glade",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-avonlea/ch13-p02"
+        },
+        {
+          "number": 3,
+          "start": 13335,
+          "end": 16339,
+          "alt": "Anne wipes away tears as Diana comforts her in the flower garden; Jane and Priscilla listen nearby.",
+          "clue": "wiping away her tears",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-avonlea/ch13-p05"
+        },
+        {
+          "number": 4,
+          "start": 16341,
+          "end": 18671,
+          "alt": "Anne points across the brook to a mossy log touched by sunlight while her friends look on from their picnic.",
+          "clue": "that single shaft of sunshine falling right athwart it",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-avonlea/ch13-p06"
+        }
+      ]
+    },
+    {
+      "chapter": 14,
+      "sourceHash": "4cab03bcacc0a8e2fa7523942801d7c95d69d06ec068f76e8cb212c3ee8ed5fe",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 111,
+          "end": 6079,
+          "alt": "Anne walks beside Rachel on an evening road, holding the post while sharing hopeful news about Marilla’s eyesight.",
+          "clue": "there is a great improvement in them",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-avonlea/ch14-p01"
+        },
+        {
+          "number": 2,
+          "start": 6080,
+          "end": 8732,
+          "alt": "Davy explains his jam joke at the kitchen table; Anne hides a smile while Marilla remains stern beside an open book.",
+          "clue": "Preserves is just a holy way of saying jam",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-avonlea/ch14-p02"
+        },
+        {
+          "number": 3,
+          "start": 8733,
+          "end": 10761,
+          "alt": "Neighbors clear and seed the grassy roadside in front of Mr. Major Spencer’s farm.",
+          "clue": "stumped, graded, and seeded down all the road front of his farm",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-avonlea/ch14-p03"
+        },
+        {
+          "number": 4,
+          "start": 10762,
+          "end": 14691,
+          "alt": "Gertie Pye announces alarming news at the parlour meeting; Anne and the other members turn toward her in surprise.",
+          "clue": "rent all the road fence of his farm to a patent medicine company",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-avonlea/ch14-p04"
+        },
+        {
+          "number": 5,
+          "start": 14692,
+          "end": 18447,
+          "alt": "Judson gives a shrugging concession as Anne, Jane and Diana plead with him in a parlour.",
+          "clue": "he must use only handsome, tasty colours",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-avonlea/ch14-p05"
+        },
+        {
+          "number": 6,
+          "start": 18448,
+          "end": 18575,
+          "alt": "Anne watches as Corcoran offers Judson an unmarked note beneath the beech branches; Judson accepts it with a grin.",
+          "clue": "A man must look out for his own interests in these hard times",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-avonlea/ch14-p06"
+        },
+        {
+          "number": 7,
+          "start": 18576,
+          "end": 21668,
+          "alt": "Anne walks with her chin raised as Judson offers her a ride from his buggy; his smile falters.",
+          "clue": "chin slightly more tilted than usual",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-avonlea/ch14-p07"
+        }
+      ]
+    },
+    {
+      "chapter": 15,
+      "sourceHash": "1138a2945f3f55040f9f57e6f9e9b970f83d377f86f57128fb23a6990fba18e4",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 120,
+          "end": 4615,
+          "alt": "Paul holds white roses beside a grave as Anne listens with sympathy; geraniums rest nearby for his grandmother.",
+          "clue": "in memory of my little mother",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-avonlea/ch15-p01"
+        },
+        {
+          "number": 2,
+          "start": 4617,
+          "end": 7181,
+          "alt": "Paul walks up a sunny hill with Anne, gesturing as he talks about his birthday and his father’s mysterious present.",
+          "clue": "My birthday is next week",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-avonlea/ch15-p02"
+        },
+        {
+          "number": 3,
+          "start": 7182,
+          "end": 14505,
+          "alt": "Paul walks hand in hand with Anne beside the rocky shore, looking up at her as they share a warm, imaginative thought.",
+          "clue": "squeezing her hand chummily",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-avonlea/ch15-p03"
+        }
+      ]
+    },
+    {
+      "chapter": 16,
+      "sourceHash": "11ce3945e84b9c00fa790de8a39f50acbc1ce38b6889545cecea49bcb09efbf4",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 128,
+          "end": 4658,
+          "alt": "Davy kneels on the leather sofa and points toward the ceiling as Anne covers her mouth in surprise, her letter resting on her lap.",
+          "clue": "want to go there",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-avonlea/ch16-p01"
+        },
+        {
+          "number": 2,
+          "start": 4659,
+          "end": 6858,
+          "alt": "Anne holds a letter and beams as she tells Marilla exciting news at the kitchen table; Marilla rests her chin on one hand and listens with a restrained smile.",
+          "clue": "is on the Island",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-avonlea/ch16-p02"
+        },
+        {
+          "number": 3,
+          "start": 6859,
+          "end": 9950,
+          "alt": "Anne looks tenderly toward two white roosters in the yard and places one hand at her chest; Marilla listens from the kitchen table.",
+          "clue": "I cannot kill them",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-avonlea/ch16-p03"
+        },
+        {
+          "number": 4,
+          "start": 9951,
+          "end": 12356,
+          "alt": "Anne touches her freckled nose while Diana smiles reassuringly beside her in a hammock under the willow tree.",
+          "clue": "Try a little lemon juice on them tonight",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-avonlea/ch16-p04"
+        }
+      ]
+    },
+    {
+      "chapter": 17,
+      "sourceHash": "a2687d198dcc14bb5f58e9189d4d3c2f6cc8ff58a2d1d7f2256ff1a83a46ea44",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 117,
+          "end": 6664,
+          "alt": "Anne holds a bowl of white snowball flowers while Diana, in a pink print dress and ruffled apron, finishes a rose arrangement in the newly brightened parlor.",
+          "clue": "you would not have recognized it",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-avonlea/ch17-p01"
+        },
+        {
+          "number": 2,
+          "start": 6666,
+          "end": 7921,
+          "alt": "Anne and Diana stand beside the Green Gables gate in white muslin dresses, looking down the sunlit lane with hopeful, worried expressions.",
+          "clue": "come at all",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-avonlea/ch17-p02"
+        },
+        {
+          "number": 3,
+          "start": 7923,
+          "end": 11719,
+          "alt": "Davy, his blouse streaked with yellow filling, scrambles down from the table beside two ruined pies as Anne and Marilla react from the doorway.",
+          "clue": "brave, becreamed lemon pies",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-avonlea/ch17-p03"
+        },
+        {
+          "number": 4,
+          "start": 11721,
+          "end": 13486,
+          "alt": "Anne grimaces after tasting the peas, Diana holds a spoon and looks surprised, and Marilla sheepishly gestures beside the bowl.",
+          "clue": "too many cooks",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-avonlea/ch17-p04"
+        },
+        {
+          "number": 5,
+          "start": 13488,
+          "end": 17541,
+          "alt": "Anne kneels at the bottom step and carefully gathers broken blue-and-white platter pieces beside a large pink shell while Davy looks down from the stairs.",
+          "clue": "big pink conch shell",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-avonlea/ch17-p05"
+        },
+        {
+          "number": 6,
+          "start": 17542,
+          "end": 19794,
+          "alt": "Anne sits beside Marilla on the red sandstone porch step, gazing toward a bright star over the maple grove as a letter rests beside her.",
+          "clue": "see stars and skies like that",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-avonlea/ch17-p06"
+        }
+      ]
+    },
+    {
+      "chapter": 18,
+      "sourceHash": "f30652607b6d9373b597588725621b9b66f8bb34bd2d0bbf67ac5c8421856a66",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 124,
+          "end": 4733,
+          "alt": "Davy sits up under his quilt and looks toward Anne as she kneels beside a west-facing window filled with a brilliant sunset.",
+          "clue": "where is sleep",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-avonlea/ch18-p01"
+        },
+        {
+          "number": 2,
+          "start": 4734,
+          "end": 11675,
+          "alt": "Anne and Diana ride side by side in a buggy on a sunlit dry road; Anne looks toward withered fields while Diana guides the horse.",
+          "clue": "Everything is so parched up",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-avonlea/ch18-p02"
+        },
+        {
+          "number": 3,
+          "start": 11676,
+          "end": 13049,
+          "alt": "Anne remains stuck in the duck-house roof opening under her parasol in heavy rain; Diana and the pony stand beside the buggy inside a nearby open shed.",
+          "clue": "over her bare head",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-avonlea/ch18-p04"
+        },
+        {
+          "number": 4,
+          "start": 13050,
+          "end": 16917,
+          "alt": "Anne writes her garden idyl on wrapping paper laid on a shingle while she remains in the roof opening; Diana stands beside the duck house after the rain.",
+          "clue": "wrote out her garden idyl",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-avonlea/ch18-p05"
+        },
+        {
+          "number": 5,
+          "start": 16919,
+          "end": 17668,
+          "alt": "Anne holds the blue-and-white platter on her lap while she and Diana laugh together in the buggy on a green road after rain.",
+          "clue": "holding the coveted platter carefully on her lap",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-avonlea/ch18-p06"
+        }
+      ]
+    },
+    {
+      "chapter": 19,
+      "sourceHash": "1d40547445f924593f5ed93bd2ffc29bd8e72cc3774fc97be20b6ea184d0dc1c",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 111,
+          "end": 3463,
+          "alt": "Davy and Dora paddle at the pond edge and hold sweet grass while Anne and Diana watch from beside their rowboat.",
+          "clue": "rowed the delighted twins down the pond to the sandshore",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-avonlea/ch19-p01"
+        },
+        {
+          "number": 2,
+          "start": 3465,
+          "end": 8303,
+          "alt": "Anne speaks gently with Paul beside a grassy bank; Paul looks worried and listens, with his open fairy-tale book nearby.",
+          "clue": "Goodness, no, Paul",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-avonlea/ch19-p02"
+        },
+        {
+          "number": 3,
+          "start": 8304,
+          "end": 9152,
+          "alt": "Paul points to a framed portrait of his mother in a warm sunset-lit bedroom; Anne stands beside him and listens fondly.",
+          "clue": "I got Grandma to hang it there",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-avonlea/ch19-p03"
+        },
+        {
+          "number": 4,
+          "start": 9153,
+          "end": 12605,
+          "alt": "Paul leans his head on Anne’s knee while she gently pats his curly hair beside the sunset-lit window.",
+          "clue": "May I lay my head against your knee",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-avonlea/ch19-p04"
+        },
+        {
+          "number": 5,
+          "start": 12606,
+          "end": 16853,
+          "alt": "Anne sits by Davy’s bed and speaks gently; Davy sits up beneath the quilt and looks toward her.",
+          "clue": "I like you just as well",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-avonlea/ch19-p05"
+        },
+        {
+          "number": 6,
+          "start": 16855,
+          "end": 20891,
+          "alt": "Anne rests her cheek on a white birch tree as Gilbert smiles at her from the ferns beside the pond at dusk.",
+          "clue": "laying her cheek against the creamy satin",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-avonlea/ch19-p06"
+        },
+        {
+          "number": 7,
+          "start": 20892,
+          "end": 20973,
+          "alt": "Anne counts off tomorrow’s plans with her fingers while Marilla listens from the porch step with a knowing half-smile.",
+          "clue": "I never yet planned to do a lot of things but something happened to prevent me",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-avonlea/ch19-p07"
+        }
+      ]
+    },
+    {
+      "chapter": 20,
+      "sourceHash": "ca27cbaff710bba4bc2984e04f7c78925db0c1b54d13e327768c7d9c30817ce3",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 119,
+          "end": 5455,
+          "alt": "Marilla, ready for town with Dora beside her, listens as curly-haired Davy raises both hands to ask a question; Anne leans in behind them, smiling at the exchange.",
+          "clue": "Davy wanted to know.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-avonlea/ch20-p01"
+        },
+        {
+          "number": 2,
+          "start": 5456,
+          "end": 9438,
+          "alt": "Anne, dusted with white feathers and wearing a spotted handkerchief over her braids, turns toward the closed kitchen door as loose down floats around her bed-making work.",
+          "clue": "a veritable halo of feathers",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-avonlea/ch20-p02"
+        },
+        {
+          "number": 3,
+          "start": 9439,
+          "end": 14011,
+          "alt": "Anne leans toward the small kitchen mirror, eyes wide as she sees her bright red nose; Diana watches anxiously just behind her while the red dye bottle sits on the table.",
+          "clue": "Her nose was a brilliant scarlet!",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-avonlea/ch20-p04"
+        },
+        {
+          "number": 4,
+          "start": 14013,
+          "end": 14250,
+          "alt": "Anne tips the little lotion bottle out the open window into the dusk garden, her expression quietly resolute and faintly amused at the day’s chain of mistakes.",
+          "clue": "I shall never try any beautifying messes again",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-avonlea/ch20-p05"
+        }
+      ]
+    },
+    {
+      "chapter": 21,
+      "sourceHash": "a5fb268835a316456a8e85cdab9fb7680041f661bccff6ec266dbd603664f771",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 114,
+          "end": 8120,
+          "alt": "Anne gestures toward a gated lane at a woodland fork while Diana checks her watch, both surrounded by brilliant gold, red and purple autumn leaves.",
+          "clue": "afford to make any more mistakes",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-avonlea/ch21-p02"
+        },
+        {
+          "number": 2,
+          "start": 8121,
+          "end": 23560,
+          "alt": "Anne and Diana stand at the open wooden gate, looking up in wonder at the ivy-covered red stone cottage and its two dormer windows beyond the mossy wall.",
+          "clue": "a bit out of a story book or a dream",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-avonlea/ch21-p03"
         }
       ]
     }
