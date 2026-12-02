@@ -5,6 +5,8 @@ import { useEffect, useState } from 'react'
 import { Dialog } from '@/components/ui/Dialog'
 import { BTN } from '@/components/ui/tines-kit'
 import { IllustratedBookPreview } from '@/components/library/reader/IllustratedBookPreview'
+import { BookAttribution } from '@/components/library/reader/BookAttribution'
+import type { BookAttributionData } from '@/lib/library/book-attribution'
 import type { IllustratedPage } from '@/lib/reader/illustrated-pages'
 import { type ChapterContent, type ChapterListItem } from '@/lib/library/reader-queries'
 
@@ -19,7 +21,7 @@ interface Props {
 
 type PreviewState =
   | { status: 'loading' | 'error' }
-  | { status: 'ready'; chapters: ChapterListItem[]; content: ChapterContent | null; pages: IllustratedPage[]; edition?: string }
+  | { status: 'ready'; chapters: ChapterListItem[]; content: ChapterContent | null; pages: IllustratedPage[]; edition?: string; attribution?: BookAttributionData }
 
 export function BookPreviewDialog({ bookId, title, onClose }: Props) {
   const [state, setState] = useState<PreviewState>({ status: 'loading' })
@@ -32,8 +34,8 @@ export function BookPreviewDialog({ bookId, title, onClose }: Props) {
       try {
         const response = await fetch(`/api/library/books/${encodeURIComponent(bookId)}/preview`, { cache: 'no-store' })
         if (!response.ok) throw new Error('preview unavailable')
-        const { chapters, content, pages, edition } = await response.json() as { chapters: ChapterListItem[]; content: ChapterContent | null; pages: IllustratedPage[]; edition?: string }
-        if (!cancelled) setState({ status: 'ready', chapters, content, pages, edition })
+        const { chapters, content, pages, edition, attribution } = await response.json() as { chapters: ChapterListItem[]; content: ChapterContent | null; pages: IllustratedPage[]; edition?: string; attribution?: BookAttributionData }
+        if (!cancelled) setState({ status: 'ready', chapters, content, pages, edition, attribution })
       } catch {
         if (!cancelled) setState({ status: 'error' })
       }
@@ -56,6 +58,7 @@ export function BookPreviewDialog({ bookId, title, onClose }: Props) {
         <>
           {state.edition === 'public-sample' && <p className="mb-3 break-keep text-xs text-[var(--t2)]">검수된 공개 샘플판 · <a href="https://standardebooks.org/ebooks/arthur-conan-doyle/a-study-in-scarlet/text/chapter-1-1" target="_blank" rel="noopener noreferrer" className="underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)]">원문 출처</a></p>}
           <IllustratedBookPreview bookId={bookId} content={state.content} pages={state.pages} />
+          <BookAttribution attribution={state.attribution} />
         </>
       ) : <p role="status" className="break-keep text-[var(--t2)]">이 도서의 공개 본문을 지금 불러올 수 없어요. 도서 상세에서 읽기 가능 여부를 확인해 주세요.</p>)}
     </Dialog>

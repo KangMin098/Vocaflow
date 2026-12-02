@@ -6,6 +6,8 @@
 // + TextContentProvider로 본문 데이터 client에 전달 (Phase 11.6).
 
 import { classifyPracticeLookup, type ReaderArticlePractice } from '@/lib/learner/reader-article-practice';
+import { BookAttribution } from '@/components/library/reader/BookAttribution';
+import { bookAttributionFromMetadata } from '@/lib/library/book-attribution';
 import { notFound } from 'next/navigation';
 import type { ReactNode } from 'react';
 import type { SupabaseClient } from '@supabase/supabase-js';
@@ -585,6 +587,7 @@ export default async function TextWorkspaceLayout({ children, params }: LayoutPr
           </p>
         )}
         {children}
+        <BookAttribution attribution={bookAttributionFromMetadata(bookContext?.book.curation_metadata)} />
       </ReaderViewerGate>
     </TextContentProvider>
   );

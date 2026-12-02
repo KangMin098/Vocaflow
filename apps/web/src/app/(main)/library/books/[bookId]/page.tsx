@@ -13,6 +13,8 @@ import { fetchChapterImportPendingSetIds } from '@/lib/library/books/import-pend
 import { fetchUserSubscriptions } from '@/lib/library/vocab/queries';
 import type { ChapterSet } from '@/components/library/books/BookDetailClient';
 import { UserPreviewClient } from './UserPreviewClient';
+import { BookAttribution } from '@/components/library/reader/BookAttribution';
+import { bookAttributionFromMetadata } from '@/lib/library/book-attribution';
 import { isAliceFixtureRequest } from '@/components/book-reading-scenes/dev-fixture';
 
 interface PageProps {
@@ -74,7 +76,7 @@ export default async function LibraryBookPreviewPage({
         'id, title, author, source_url, license, cefr_level, cefr_band, book_v_level, ' +
           'v_level_centroid_precise, cefrj_level, cefrj_confidence, ' +
           'flesch_kincaid_grade, flesch_reading_ease, ' +
-          'word_count, chapter_count, reading_minutes, vrl_components',
+          'word_count, chapter_count, reading_minutes, vrl_components, curation_metadata',
       )
       .eq('id', params.bookId)
       .eq('status', 'published')
@@ -116,6 +118,7 @@ export default async function LibraryBookPreviewPage({
     author: string | null;
     source_url: string | null;
     license: string | null;
+    curation_metadata?: unknown;
     cefr_level: string | null;
     cefr_band: string | null;
     book_v_level: number | null;
@@ -181,6 +184,7 @@ export default async function LibraryBookPreviewPage({
           }),
         }}
       />
+      <BookAttribution attribution={bookAttributionFromMetadata(b.curation_metadata)} />
       <UserPreviewClient
         readingSceneOptIn={process.env.NODE_ENV === 'development' && searchParams?.readingScene === '1'}
         bookId={b.id}

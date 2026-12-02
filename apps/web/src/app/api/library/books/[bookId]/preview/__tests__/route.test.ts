@@ -12,7 +12,7 @@ import { GET } from '../route'
 
 const bookId = 'b7706416-107f-4758-9402-f90603c7310c'
 const filters: unknown[][] = []
-let result: { data: { id: string } | null; error: unknown }
+let result: { data: { id: string; curation_metadata?: unknown } | null; error: unknown }
 const query = {
   select: vi.fn(),
   eq: vi.fn(),
@@ -49,6 +49,19 @@ it('offers only the explicitly released, labeled public sample when RLS hides th
   expect(data.pages).toHaveLength(6)
   const other = await GET(new Request('http://localhost'), { params: { bookId: '12345678-1234-1234-1234-123456789abc' } })
   expect((await other.json()).content).toBeNull()
+})
+it('returns only the exact attribution display record, preserving publication gates and private metadata', async () => {
+  result.data!.curation_metadata = {
+    private_notes: 'must not leave the server', rights_hold: 'KEEP',
+    publication_attribution: { schema: 'vocaflow/book-attribution@1', credit: 'Original author © 2014', license: 'CC BY-SA 3.0', changes: 'Line endings normalized; original AI illustrations added.', sources: [{ title: 'Original TXT', url: 'https://example.org/original.txt' }], private_record: 'must not leave the server' },
+  }
+  const data = await (await request()).json()
+  expect(data.attribution.credit).toBe('Original author © 2014')
+  expect(data.attribution.sources).toHaveLength(1)
+  expect(JSON.stringify(data)).not.toContain('must not leave the server')
+  expect(data).not.toHaveProperty('rights_hold')
+  expect(filters).toContainEqual(['status', 'published'])
+  expect(filters).toContainEqual(['copyright_safe_in_kr', true])
 })
 it('does not attach old illustrations to a changed body', async () => {
   mocks.getChapterContent.mockResolvedValue({ ...scarlet, content: scarlet.content + ' Changed edition.' })

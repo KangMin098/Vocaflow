@@ -9,7 +9,7 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
 import tailwindConfig from '../../../../../../../tailwind.config'
 
-const h = vi.hoisted(() => ({ bookId: 'b1', sourceUrl: null as string | null, license: null as string | null }))
+const h = vi.hoisted(() => ({ bookId: 'b1', sourceUrl: null as string | null, license: null as string | null, curationMetadata: null as unknown }))
 
 vi.mock('next/navigation', () => ({
   useRouter: () => ({ push() {}, refresh() {} }),
@@ -30,6 +30,7 @@ vi.mock('@/lib/supabase/server', () => ({
         maybeSingle: async () => {
           const book = {
             id: h.bookId, title: 'Fixture Book', author: 'Fixture Author', source_url: h.sourceUrl, license: h.license,
+            curation_metadata: h.curationMetadata,
             cefr_level: null, cefr_band: null, book_v_level: null, v_level_centroid_precise: null,
             cefrj_level: null, cefrj_confidence: null, flesch_kincaid_grade: null, flesch_reading_ease: null,
             word_count: 20, chapter_count: 1, reading_minutes: 1, vrl_components: null,
@@ -64,9 +65,19 @@ async function render() {
   return renderToStaticMarkup(await LibraryBookPreviewPage({ params: { bookId: h.bookId }, searchParams: {} }))
 }
 
-beforeEach(() => { h.bookId = 'b1'; h.sourceUrl = null; h.license = null })
+beforeEach(() => { h.bookId = 'b1'; h.sourceUrl = null; h.license = null; h.curationMetadata = null })
 
 describe('book detail metadata reaches the reader', () => {
+  it('carries the stored exact licensed-edition notice through the real detail page', async () => {
+    h.curationMetadata = { private_notes: 'private review', publication_attribution: { schema: 'vocaflow/book-attribution@1', credit: 'Original licensed story by the named creator, © 2014.', license: 'CC BY-SA 3.0', illustrationLicense: 'CC BY-SA 3.0', changes: 'New original AI illustrations added.', sources: [{ title: 'Original source', url: 'https://example.org/original.txt' }] } }
+    const html = await render()
+    expect(html).toContain('Original licensed story by the named creator')
+    expect(html).toContain('https://creativecommons.org/licenses/by-sa/3.0/')
+    expect(html).toContain('https://example.org/original.txt')
+    expect(html).toContain('New original AI illustrations added.')
+    expect(html).toContain('curious')
+    expect(html).not.toContain('private review')
+  })
   it('shows the stored source and known license once, preserving the existing author and body', async () => {
     h.sourceUrl = SOURCE
     h.license = 'CC BY 4.0'
