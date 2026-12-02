@@ -1728,7 +1728,7 @@
     {
       "chapter": 21,
       "sourceHash": "65854876b58a0febf3e85eb847cf8d3df4325252f087299f02834d38294cadee",
-      "basis": "partial",
+      "basis": "typeset",
       "pages": [
         {
           "number": 1,
@@ -1761,11 +1761,10 @@
           "number": 4,
           "start": 9147,
           "end": 12497,
-          "alt": "삽화 없이 원문 전체를 읽는 쪽",
-          "clue": "He spake, and setting down the bow to lean",
+          "alt": "멜란티오스가 불 옆의 나무 의자에 양털을 펼쳐 활을 덥힐 준비를 한다.",
+          "clue": "Melanthius kindled instantly",
           "imagePosition": "center",
-          "imageBase": null,
-          "textOnlyReason": "held-scene"
+          "imageBase": "/reading-illustrations/the-odyssey-film-2026/ch21-p04"
         },
         {
           "number": 5,
@@ -1803,9 +1802,6 @@
           "imagePosition": "center",
           "imageBase": "/reading-illustrations/the-odyssey-film-2026/ch21-p08"
         }
-      ],
-      "textOnlyPageNumbers": [
-        4
       ]
     },
     {
