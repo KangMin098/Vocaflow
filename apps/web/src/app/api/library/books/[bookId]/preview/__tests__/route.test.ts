@@ -99,6 +99,7 @@ it.each([
   'the-wood-beyond-the-world', 'tickless-time', 'trifles', 'troll',
   'northanger-abbey',
   'anne-of-avonlea',
+  'far-from-the-madding-crowd',
   'lilith-modern-fantasy',
 ])('prepares %s preview against its actual source without exposing an unpublished book', async slug => {
   const definition = JSON.parse(readFileSync(resolve(`src/lib/reader/books/${slug}.json`), 'utf8'))

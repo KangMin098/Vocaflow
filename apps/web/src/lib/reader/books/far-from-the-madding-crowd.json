@@ -1,0 +1,652 @@
+{
+  "bookId": "a1400815-1c2a-4fae-a966-cf449f0fd043",
+  "productionCoverage": {
+    "complete": false,
+    "acceptedCuts": 40,
+    "totalChapters": 57,
+    "sourceBodyChanged": false,
+    "caption": "검수한 완료 컷부터 연결한 부분 삽화 판본"
+  },
+  "chapters": [
+    {
+      "chapter": 1,
+      "sourceHash": "afdfc6314204b6b4f8c9dbcaf1c2c39d8c4bcac53bc14c15f06f232733bd1437",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 140,
+          "end": 11407,
+          "alt": "Gabriel Oak smiles among his sheep on a quiet Dorset lane.",
+          "clue": "When Farmer Oak smiled, the corners of his mouth",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/far-from-the-madding-crowd/fmmd-ch01-p01"
+        }
+      ]
+    },
+    {
+      "chapter": 2,
+      "sourceHash": "40157e5724c38f7d19a22ebc9dae7eee0fda441071769b5e887c31417022ffe2",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 149,
+          "end": 16236,
+          "alt": "Gabriel cradles a newborn lamb beside the sheep pen during a winter night.",
+          "clue": "He returned to the hut, bringing in his arms",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/far-from-the-madding-crowd/fmmd-ch02-p01"
+        }
+      ]
+    },
+    {
+      "chapter": 3,
+      "sourceHash": "cce044c94b937e6ca5a9e59e7215561e66ae18d1db0639e4bd82374b931a7fad",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 135,
+          "end": 15791,
+          "alt": "Bathsheba rides backwards beneath a low beech branch while Gabriel watches from his shepherd’s hut, holding her lost hat.",
+          "clue": "The girl, who wore no riding-habit, looked around for",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/far-from-the-madding-crowd/fmmd-ch03-p01"
+        }
+      ]
+    },
+    {
+      "chapter": 4,
+      "sourceHash": "aee3f1419d6817e20812da9b7f77b7058617772a7bc2b881b7e9de25de94c58b",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 143,
+          "end": 17955,
+          "alt": "Bathsheba raises a hand to decline Gabriel’s proposal beside a holly bush; Gabriel lowers his gaze.",
+          "clue": "\"No; 'tis no use,\" she said.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/far-from-the-madding-crowd/fmmd-ch04-p01"
+        }
+      ]
+    },
+    {
+      "chapter": 5,
+      "sourceHash": "0a6a021ec0bdda03c23f5912eb41653229251adbc13c3b0e26e53ad17f3380a8",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 144,
+          "end": 10222,
+          "alt": "At a broken rail above a misty chalk pit, Gabriel looks down in shock while the young sheepdog presses hopefully against him.",
+          "clue": "Oak looked over the precipice.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/far-from-the-madding-crowd/fmmd-ch05-p01"
+        }
+      ]
+    },
+    {
+      "chapter": 6,
+      "sourceHash": "9ab271c912d7a30057102e68c41c8b8190914156583fb7060c3da519b5c86b5c",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 133,
+          "end": 19694,
+          "alt": "Gabriel beats burning fragments from a wheat stack with his shepherd’s crook as villagers hold a cloth barrier and Bathsheba watches from horseback.",
+          "clue": "Oak seized the cut ends of the sheaves, as if he were going to engage in the operation of \"reed-drawing,\" and digging in his feet, and occasionally sticking in the stem of his sheep-crook, he clambered up the beetling face.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/far-from-the-madding-crowd/fmmd-ch06-p01"
+        }
+      ]
+    },
+    {
+      "chapter": 7,
+      "sourceHash": "6c9af2724143be2dada92f6134f6105220afcc42cfd00a80384c1e0e6fa027ea",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 127,
+          "end": 6644,
+          "alt": "Bathsheba speaks with Gabriel and her workers at the damaged farm after the fire, placing him among her farm staff.",
+          "clue": "\"Then will you tell him to speak to the bailiff,\" said Bathsheba.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/far-from-the-madding-crowd/fmmd-ch07-p01"
+        }
+      ]
+    },
+    {
+      "chapter": 8,
+      "sourceHash": "f8ba56a3a338b303915cab13c83479fa42a1db28d1480cb6f167039e60daf516",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 131,
+          "end": 36198,
+          "alt": "Bathsheba closes the casement after asking her men to search quietly for Fanny; Liddy stands nearby.",
+          "clue": "\"Do as I told you, then,\" she said in conclusion, closing the casement.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/far-from-the-madding-crowd/fmmd-ch08-p01"
+        }
+      ]
+    },
+    {
+      "chapter": 9,
+      "sourceHash": "6f447a0b45036513bb950fba8c4e4113049f3308f92d0c9d844fc6bf44ed6929",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 144,
+          "end": 11074,
+          "alt": "Bathsheba gives Liddy a shy, candid smile as they share a private conversation at a table covered with household papers.",
+          "clue": "\"Oh, no.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/far-from-the-madding-crowd/fmmd-ch09-p01"
+        }
+      ]
+    },
+    {
+      "chapter": 10,
+      "sourceHash": "e799bbc49eaf0f69e40f88545806037958d897f0e491f4291f100b66b038d32b",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 120,
+          "end": 11511,
+          "alt": "Bathsheba speaks to the gathered farmhands with an open ledger, coins and canvas purse before her; Liddy sews at her side.",
+          "clue": "The first is that the bailiff is dismissed for thieving, and that I have formed a resolution to have no bailiff at all, but to manage everything with my own head and hands.\"",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/far-from-the-madding-crowd/fmmd-ch10-p01"
+        }
+      ]
+    },
+    {
+      "chapter": 11,
+      "sourceHash": "2c5cc3fc482809c38f9f757bf43e64f708f254a26fc6a7baa21fbf3536156180",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 141,
+          "end": 9011,
+          "alt": "Fanny stands in the snow outside the high barracks wall and looks up at Sergeant Troy’s silhouette in a warmly lit window.",
+          "clue": "\"Your wife, Fanny Robin.\"",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/far-from-the-madding-crowd/fmmd-ch11-p01"
+        }
+      ]
+    },
+    {
+      "chapter": 12,
+      "sourceHash": "703e7818e6336367cef92229bdde0dc34a01151fd33e2d878e5017031ed13ca5",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 133,
+          "end": 9587,
+          "alt": "Bathsheba crosses the corn exchange with a grain sample bag as farmers turn to look; sacks of grain and penned pigs frame the market hall.",
+          "clue": "The first public evidence of Bathsheba's decision to be a farmer in her own person and by proxy no more was her appearance the following market-day in the cornmarket at Casterbridge.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/far-from-the-madding-crowd/fmmd-ch12-p01"
+        }
+      ]
+    },
+    {
+      "chapter": 13,
+      "sourceHash": "28eb92106470f49e7328e8789a9ee51d42ec59b75adba289a83e5097b4d5a16a",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 136,
+          "end": 7536,
+          "alt": "Bathsheba presses a red seal onto a Valentine envelope while Liddy leans closer, curious about her playful decision.",
+          "clue": "A large red seal was duly affixed.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/far-from-the-madding-crowd/fmmd-ch13-p01"
+        }
+      ]
+    },
+    {
+      "chapter": 14,
+      "sourceHash": "c29ff2eb8100bb94eafedae58619a3bac7a5642e1298674b4b7b47d27a048516",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 133,
+          "end": 7979,
+          "alt": "Boldwood sits alone at supper by the fire, staring at the red-sealed Valentine on the mantel clock.",
+          "clue": "Here the bachelor's gaze was continually fastening itself, till",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/far-from-the-madding-crowd/fmmd-ch14-p01"
+        }
+      ]
+    },
+    {
+      "chapter": 15,
+      "sourceHash": "f6acc74b8acc296dce9920828cc18b60d2063d7c56b4a0056789bd53221aee1e",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 139,
+          "end": 20370,
+          "alt": "At the malthouse table, Boldwood extends an opened envelope to Gabriel, who reaches to take it while the workers watch quietly.",
+          "clue": "\"I met the mail-cart ten minutes ago, and a letter was put into my hand, which I opened without reading the address.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/far-from-the-madding-crowd/fmmd-ch15-p01"
+        }
+      ]
+    },
+    {
+      "chapter": 16,
+      "sourceHash": "7f66313ccff5100013a5fd2f472a1befd8ca4ce79ea5fe7b94f21377bcf6214a",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 130,
+          "end": 5356,
+          "alt": "Outside the stone church, Fanny reaches toward Troy as he turns away with his cap in hand; a clock and distant spire reveal her mistaken church.",
+          "clue": "\"Oh, Frank⁠--I made a mistake!⁠--I thought that church with the spire was All Saints', and I was at the door at half-past eleven to a minute as you said.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/far-from-the-madding-crowd/fmmd-ch16-p01"
+        }
+      ]
+    },
+    {
+      "chapter": 17,
+      "sourceHash": "89f334912779b3da7ad19d698f05ea46d619d6d3312b9c8bc2e487e012d33f64",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 123,
+          "end": 4886,
+          "alt": "Boldwood watches thoughtfully from the market foreground as Bathsheba passes through the hall carrying a grain sample bag.",
+          "clue": "Boldwood thought her beautiful, but wondered whether he was",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/far-from-the-madding-crowd/fmmd-ch17-p01"
+        }
+      ]
+    },
+    {
+      "chapter": 18,
+      "sourceHash": "c50e4a8547d90484bb1665b5c0e52caa121137aa61832c71284a780941546147",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 134,
+          "end": 9377,
+          "alt": "Gabriel ties fleece around an orphan lamb while Bathsheba holds open a hurdle pen and Boldwood watches from a willow-shaded gate.",
+          "clue": "Bathsheba looked up at the completion of the manoeuvre and saw the farmer by the gate, where he was overhung by a willow tree in full bloom.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/far-from-the-madding-crowd/fmmd-ch18-p01"
+        }
+      ]
+    },
+    {
+      "chapter": 19,
+      "sourceHash": "88bc6a375b26b833529b1dceb23fbcc3fb669236c1cd2b37228f1d113fa7b92d",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 132,
+          "end": 11405,
+          "alt": "Beside the sheep-washing pool, Boldwood speaks earnestly to Bathsheba in her riding habit while Gabriel and the farmhands wash sheep in the background.",
+          "clue": "My life is not my own since I have beheld you clearly, Miss Everdene⁠--I come to make you an offer of marriage.\"",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/far-from-the-madding-crowd/fmmd-ch19-p01"
+        }
+      ]
+    },
+    {
+      "chapter": 20,
+      "sourceHash": "23c69bf5a146ab01dcaeed811fc3203aa542cc658cb13a136227a79b6c2654f1",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 146,
+          "end": 11665,
+          "alt": "Gabriel gently guides Bathsheba’s hands on a single pair of sheep-shears beside the grindstone as she learns the correct grip.",
+          "clue": "He relinquished the winch, and enclosing her two hands completely in his own (taking each as we sometimes slap a child's hand in teaching him to write), grasped the shears with her.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/far-from-the-madding-crowd/fmmd-ch20-p01"
+        }
+      ]
+    },
+    {
+      "chapter": 21,
+      "sourceHash": "7b483dc750c06da21b3e8293fa777a24e537dd61b62f00aea110eca2efeb0487",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 135,
+          "end": 12458,
+          "alt": "Bathsheba hurries from the farmhouse toward sheep in the clover field while worried farmhands point the way; her parasol and prayerbook lie on the threshold.",
+          "clue": "\"That's enough⁠--that's enough!⁠--oh, you fools!\" she cried, throwing the parasol and Prayer-book into the passage, and running out of doors in the direction signified.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/far-from-the-madding-crowd/fmmd-ch21-p01"
+        }
+      ]
+    },
+    {
+      "chapter": 22,
+      "sourceHash": "4e90c14bbad77bb591ffc6ea5bcf840179f70e2e82f865a324b847486482fe83",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 141,
+          "end": 21438,
+          "alt": "Gabriel shears a calm sheep inside the great barn as Bathsheba checks his technique and other workers continue the season’s shearing.",
+          "clue": "Behind all was Bathsheba, carefully watching the men to see that there was no cutting or wounding through carelessness, and that the animals were shorn close.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/far-from-the-madding-crowd/fmmd-ch22-p01"
+        }
+      ]
+    },
+    {
+      "chapter": 23,
+      "sourceHash": "fcb1de54739966ba7bb1aba1cf5b4ee174b036b3e08a25d297dcbf3bb46efb4c",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 134,
+          "end": 12672,
+          "alt": "At the shearing supper, Bathsheba pauses at the open farmhouse window as she speaks with a hopeful but restrained Boldwood; Gabriel has moved down the table and the workers linger in the blue-gold evening.",
+          "clue": "\"I will try to love you,\" she was saying, in a trembling voice quite unlike her usual self-confidence.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/far-from-the-madding-crowd/fmmd-ch23-p01"
+        }
+      ]
+    },
+    {
+      "chapter": 24,
+      "sourceHash": "df3db8c0462cdac78a5bde9c8da1182816b1a336b0c8fe2e6349fbb95df32214",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 138,
+          "end": 12449,
+          "alt": "Bathsheba’s lantern reveals the snagged hem of her dark dress and the brass-and-scarlet figure of Sergeant Troy among moonlit fir trees.",
+          "clue": "A hand seized the lantern, the door was opened, the rays burst out from their prison, and Bathsheba beheld her position with astonishment.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/far-from-the-madding-crowd/fmmd-ch24-p01"
+        }
+      ]
+    },
+    {
+      "chapter": 25,
+      "sourceHash": "31ebf40dba80532b58b52d9fc6568125f22faa846c7eb3194c6fe2042dc11b70",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 134,
+          "end": 6961,
+          "alt": "Bathsheba pauses at the meadow gate as scarlet-coated Sergeant Troy works behind a hay wagon, with the harvest crew raking and loading hay in the sun.",
+          "clue": "From behind the wagon a bright scarlet spot emerged, and went on loading unconcernedly with the rest.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/far-from-the-madding-crowd/fmmd-ch25-p01"
+        }
+      ]
+    },
+    {
+      "chapter": 26,
+      "sourceHash": "91ce75c25f3c0961a44af12dc86f3ba6330dbcf813b885fcaf72367f829bcf1e",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 138,
+          "end": 17274,
+          "alt": "At the hayfield gate, scarlet-coated Sergeant Troy lowers a gold pocket watch into Bathsheba’s open palm as she looks down in surprise.",
+          "clue": "And before she knew what the young man was intending, a heavy gold watch was in her hand.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/far-from-the-madding-crowd/fmmd-ch26-p01"
+        }
+      ]
+    },
+    {
+      "chapter": 27,
+      "sourceHash": "ff6315f874894a52279ef538944ebdca106d25d2d03c5492b9b585777131437c",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 119,
+          "end": 6025,
+          "alt": "At the apple tree, veiled and gloved Troy reaches toward a straw bee skep while Bathsheba laughs from the garden path.",
+          "clue": "So a whimsical fate ordered that her hat should be taken off⁠--veil and all attached⁠--and placed upon his head, Troy tossing his own into a gooseberry bush.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/far-from-the-madding-crowd/fmmd-ch27-p01"
+        }
+      ]
+    },
+    {
+      "chapter": 28,
+      "sourceHash": "f1b3ce361bc5dc5f6497082e9b1a575e1c76dd8fba122c49e27f4ea08daf95e4",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 129,
+          "end": 10408,
+          "alt": "In a fern-ringed hollow, Troy holds one clean sabre upright after a dazzling practice flourish while Bathsheba checks her side in startled relief.",
+          "clue": "The third item of consciousness was that of seeing the same sword, perfectly clean and free from blood held vertically in Troy's hand (in the position technically called \"recover swords\").",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/far-from-the-madding-crowd/fmmd-ch28-p01"
+        }
+      ]
+    },
+    {
+      "chapter": 29,
+      "sourceHash": "7bf50dc93e231c1a3dc5246409c1553c82851b04efff5182f20bbf5b58f4255a",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 134,
+          "end": 14284,
+          "alt": "At twilight Gabriel looks back from the near hillside toward Bathsheba and the distant red silhouette of Troy appearing beside her on the ridge.",
+          "clue": "A distressing explanation of this anxiety to be rid of him at that point now ensued.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/far-from-the-madding-crowd/fmmd-ch29-p01"
+        }
+      ]
+    },
+    {
+      "chapter": 30,
+      "sourceHash": "ec9d2a80b7ee543655b1613d90a08d090d53ef6833b5cc372d6df5ec37da23d5",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 131,
+          "end": 9090,
+          "alt": "By candlelight, flushed but resolute Bathsheba writes a blank letter to Boldwood at her farmhouse desk.",
+          "clue": "In three minutes, without pause or modification, she had",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/far-from-the-madding-crowd/fmmd-ch30-p01"
+        }
+      ]
+    },
+    {
+      "chapter": 31,
+      "sourceHash": "b319337358f7dec3890e78811e33b2c41f7e3fcb747b2bb6f778dbd731483a09",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 115,
+          "end": 17527,
+          "alt": "On the rain-bright hillside, Boldwood pleads with open hands while Bathsheba listens with compassion but keeps her decision.",
+          "clue": "\"A thing strong as death.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/far-from-the-madding-crowd/fmmd-ch31-p01"
+        }
+      ]
+    },
+    {
+      "chapter": 32,
+      "sourceHash": "bd87196a0f431e4e1e7e19a0c83b544a882b0e969ccd13a3193ff3d98dcdfbf4",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 126,
+          "end": 16191,
+          "alt": "From an upstairs window, Maryann watches an indistinct figure lead a horse toward a waiting gig in the moonlit paddock.",
+          "clue": "The figure seized the horse by the forelock, and led it to the corner of the field.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/far-from-the-madding-crowd/fmmd-ch32-p01"
+        }
+      ]
+    },
+    {
+      "chapter": 33,
+      "sourceHash": "694421e62ffcbfbc22c2c0116805697a2dc2dd2645f06ec64562a5b096d648a7",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 127,
+          "end": 15203,
+          "alt": "In a sun-baked oat field, Cain Ball arrives with a bandaged thumb and bread in hand to tell Gabriel and the harvesters what he saw in Bath.",
+          "clue": "Directly Cain mentioned Bath, they all threw down their hooks and forks and drew round him.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/far-from-the-madding-crowd/fmmd-ch33-p01"
+        }
+      ]
+    },
+    {
+      "chapter": 34,
+      "sourceHash": "8539240286a3d646aabec16eceddbc8d9196dffb0053dea79266dcafab586ca1",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 127,
+          "end": 18535,
+          "alt": "At dusk, weary Bathsheba drives her gig past Gabriel at the garden gate, with Liddy beside her and the tired horse moving slowly.",
+          "clue": "It was Miss Everdene's gig, and Liddy and her mistress were the only occupants of the seat.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/far-from-the-madding-crowd/fmmd-ch34-p01"
+        }
+      ]
+    },
+    {
+      "chapter": 35,
+      "sourceHash": "fe7a6f8c6a520f4a1c30942bdaa73eddc1809a7a44f197d718ec0be6f40e3660",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 122,
+          "end": 7583,
+          "alt": "At dawn, Troy leans in the manor’s open upper window while Coggan looks from him to Gabriel, who has turned away beneath the elder bush.",
+          "clue": "\"She has married him!\" he said.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/far-from-the-madding-crowd/fmmd-ch35-p01"
+        }
+      ]
+    },
+    {
+      "chapter": 36,
+      "sourceHash": "befbb4ecb8ef761bfddb6bd3e470cd00d458e8ba495bccbed6148539cea10124",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 133,
+          "end": 16843,
+          "alt": "Lantern in hand, Gabriel looks from the sleeping harvest workers toward the exposed golden ricks as Troy sits awake at the far end of the barn.",
+          "clue": "He saw at once that if the ricks were to be saved that night, or even the next morning, he must save them with his own hands.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/far-from-the-madding-crowd/fmmd-ch36-p01"
+        }
+      ]
+    },
+    {
+      "chapter": 37,
+      "sourceHash": "dce04f846fd86dac31313b6098dcf7ec2735ddca34cb19723fd83f494e60419e",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 131,
+          "end": 13474,
+          "alt": "Bathsheba climbs the golden rick ladder with a sheaf as Gabriel reaches down to steady her beneath a green-white lightning flash.",
+          "clue": "She instantly took a sheaf upon her shoulder, clambered up close to his heels, placed it behind the rod, and descended for another.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/far-from-the-madding-crowd/fmmd-ch37-p01"
+        }
+      ]
+    },
+    {
+      "chapter": 38,
+      "sourceHash": "52a7defbfb983740ea3e81c2e3be347d3fcdedff5d4a5d9d21f68d5095e4ddff",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 136,
+          "end": 6872,
+          "alt": "Drenched Gabriel faces Boldwood beneath an umbrella on a dawn lane, with protected and exposed ricks beyond in the rain.",
+          "clue": "Then not a tenth of your corn will come to measure, sir.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/far-from-the-madding-crowd/fmmd-ch38-p01"
+        }
+      ]
+    },
+    {
+      "chapter": 39,
+      "sourceHash": "98661c62ce4f1bb50d93eba391f44eed2e9017015cde57247a3b2a5caf860e8f",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 122,
+          "end": 7866,
+          "alt": "Troy kneels to support a fainting Fanny on the autumn road while Bathsheba holds the gig reins and watches in alarm.",
+          "clue": "Her face was drawn into an expression which had gladness and agony both among its elements.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/far-from-the-madding-crowd/fmmd-ch39-p01"
+        }
+      ]
+    },
+    {
+      "chapter": 40,
+      "sourceHash": "8cc2921967e19af769154a08f617c1e19591581e1e88de9e71ab49e4c9242e3c",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 127,
+          "end": 13461,
+          "alt": "Exhausted Fanny leans on the shoulders of a huge stray dog as they walk together toward Casterbridge’s distant dawn lights.",
+          "clue": "The ultimate and saddest singularity of woman's effort and",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/far-from-the-madding-crowd/fmmd-ch40-p01"
+        }
+      ]
+    }
+  ]
+}
