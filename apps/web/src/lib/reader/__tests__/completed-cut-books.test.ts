@@ -13,7 +13,7 @@ import anneOfAvonlea from '../books/anne-of-avonlea.json'
 import farFromMaddingCrowd from '../books/far-from-the-madding-crowd.json'
 import lilith from '../books/lilith-modern-fantasy.json'
 
-const books = [{ book: farFromMaddingCrowd, slug: 'far-from-the-madding-crowd', total: 57, pending: 41, cuts: 40 }, { book: anneOfAvonlea, slug: 'anne-of-avonlea', total: 30, pending: 11, cuts: 46 }, { book: northangerAbbey, slug: 'northanger-abbey', total: 31, pending: 32, cuts: 44 }, { book: lilith, slug: 'lilith-modern-fantasy', total: 47, pending: 43, cuts: 42 }]
+const books = [{ book: farFromMaddingCrowd, slug: 'far-from-the-madding-crowd', total: 57, pending: 58, cuts: 57 }, { book: anneOfAvonlea, slug: 'anne-of-avonlea', total: 30, pending: 11, cuts: 46 }, { book: northangerAbbey, slug: 'northanger-abbey', total: 31, pending: 32, cuts: 44 }, { book: lilith, slug: 'lilith-modern-fantasy', total: 47, pending: 43, cuts: 42 }]
 for (const { book, slug, total, pending, cuts } of books) {
   it(`${slug} exposes partial chapter representatives without declaring the full book complete`, () => {
     expect(book.chapters.reduce((sum, chapter) => sum + chapter.pages.length, 0)).toBe(cuts)
@@ -37,3 +37,9 @@ for (const { book, slug, total, pending, cuts } of books) {
     }
   })
 }
+
+it('covers all57registered Madding Crowd chapters with representatives without claiming typeset completeness', () => {
+  expect(farFromMaddingCrowd.chapters.map(chapter => chapter.chapter)).toEqual(Array.from({ length: 57 }, (_, index) => index + 1))
+  expect(farFromMaddingCrowd.productionCoverage).toMatchObject({ complete: false, representativeChaptersComplete: true, acceptedCuts: 57, totalChapters: 57, sourceBodyChanged: false })
+  expect(reviewedBookIllustrationStatus(farFromMaddingCrowd.bookId, 57)).toMatchObject({ status: 'in_progress', representative: true, chapters: 57, total: 57 })
+})

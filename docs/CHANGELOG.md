@@ -1,4 +1,5 @@
 - feat(csat-map): 전망 중간 신호 「채울 칸이 두 주기째 줄지 않음」(S52 · 스위치 CSAT_MAP_OUTLOOK_STALL 기본 꺼짐) · fix(csat-goal): 교재 조회 실패가 목표 화면 전체를 지우지 않고 교재 자리만 「다시 불러오기」(S51) · 도달 · 보조 신호 비교 도구 reach-compare · aux-compare
+- 성난 군중으로부터 멀리: 검수한 41–57장17컷을 추가해57장 대표 삽화를 연결. 전쪽 조판 완료와 구분하고 기존 원문·문장 ID·40컷을 보존.
 - far-from-the-madding-crowd: 검수 완료 40컷을 기존 원문·문장 ID를 보존하는 부분 삽화 Reader와 공개 첫 장 미리보기에 연결.
 - anne-of-avonlea: 검수 완료 46컷을 기존 원문·문장 ID를 보존하는 부분 삽화 Reader와 공개 첫 장 미리보기에 연결.
 - northanger-abbey: 검수 완료 44컷을 기존 원문·문장 ID를 보존하는 부분 삽화 Reader와 공개 첫 장 미리보기에 연결.

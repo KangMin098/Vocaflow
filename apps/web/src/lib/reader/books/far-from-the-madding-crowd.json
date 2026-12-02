@@ -2,10 +2,11 @@
   "bookId": "a1400815-1c2a-4fae-a966-cf449f0fd043",
   "productionCoverage": {
     "complete": false,
-    "acceptedCuts": 40,
+    "acceptedCuts": 57,
     "totalChapters": 57,
     "sourceBodyChanged": false,
-    "caption": "검수한 완료 컷부터 연결한 부분 삽화 판본"
+    "caption": "57장 대표 삽화57컷 · 전쪽 조판 삽화 아님",
+    "representativeChaptersComplete": true
   },
   "chapters": [
     {
@@ -645,6 +646,278 @@
           "clue": "The ultimate and saddest singularity of woman's effort and",
           "imagePosition": "center",
           "imageBase": "/reading-illustrations/far-from-the-madding-crowd/fmmd-ch40-p01"
+        }
+      ]
+    },
+    {
+      "chapter": 41,
+      "sourceHash": "0bececd7682551c06354c037c7cbdd810b1d419a513507d344fc4c0b1114b83d",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 132,
+          "end": 20041,
+          "alt": "Bathsheba notices a tiny coil of golden hair in Troy’s open pocket watch and looks at him in hurt surprise.",
+          "clue": "\"A woman's curl of hair!\" she said.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/far-from-the-madding-crowd/fmmd-ch41-p01"
+        }
+      ]
+    },
+    {
+      "chapter": 42,
+      "sourceHash": "8266ae3343ebf2c6bf0c80cc42d5ff2303d351810255fee70f28734a7111607a",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 138,
+          "end": 22759,
+          "alt": "Bathsheba opens the manor door with a lantern as Gabriel and farmhands carry Fanny’s coffin beneath its flowers out of the fog.",
+          "clue": "\"It is unkind and unchristian,\" she said, \"to leave the poor thing in a coach-house all night.\"",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/far-from-the-madding-crowd/fmmd-ch42-p01"
+        }
+      ]
+    },
+    {
+      "chapter": 43,
+      "sourceHash": "16daae9e13c6ede360f0c3f703a0fba12a5de4280dd46db435ce31119b9adee3",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 119,
+          "end": 20314,
+          "alt": "Troy kneels beside Fanny’s flower-covered coffin as Bathsheba watches in shock from across the candlelit room.",
+          "clue": "sink upon his knees with an indefinable union of remorse and reverence upon his face",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/far-from-the-madding-crowd/fmmd-ch43-p01"
+        }
+      ]
+    },
+    {
+      "chapter": 44,
+      "sourceHash": "daeff03bb5769c1f61d4977da64f8fffcaaeb5cf9eb0b2d58337d71e45eadbea",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 126,
+          "end": 13877,
+          "alt": "Liddy reaches Bathsheba across a misty woodland hollow at sunrise after finding her hidden beneath an oak.",
+          "clue": "She landed safely on the other side, and looked up at the beautiful though pale and weary face of her young mistress.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/far-from-the-madding-crowd/fmmd-ch44-p01"
+        }
+      ]
+    },
+    {
+      "chapter": 45,
+      "sourceHash": "02747fdae6cfad1d1762e95cb21113223899f53c4caeca3771645c85adf059c3",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 122,
+          "end": 9162,
+          "alt": "Troy kneels in the churchyard planting flowers around Fanny’s blank marble grave beneath a lantern in the yew tree.",
+          "clue": "The crocuses and hyacinths were to grow in rows; some of the summer flowers he placed over her head and feet, the lilies and forget-me-nots over her heart.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/far-from-the-madding-crowd/fmmd-ch45-p01"
+        }
+      ]
+    },
+    {
+      "chapter": 46,
+      "sourceHash": "5c7f63ad751684c605950983571ab3ac6f3ca1cb8eeb13ffbed8d2dc0183cb7d",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 128,
+          "end": 16252,
+          "alt": "Troy kneels with a muddy uprooted bulb as a church gargoyle pours rainwater into Fanny’s flower-washed grave.",
+          "clue": "With a face of perplexed dismay Troy turned the corner and then beheld the wreck the stream had made.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/far-from-the-madding-crowd/fmmd-ch46-p01"
+        }
+      ]
+    },
+    {
+      "chapter": 47,
+      "sourceHash": "d5158fb5a8a078589b8733fb454fe6c248cca902c93dfd48ab1224c99935e98b",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 127,
+          "end": 5915,
+          "alt": "Sailors reach from their wooden boat to rescue a soaked Troy from the sea at sunset.",
+          "clue": "Backing their oars and putting the boat about, they pulled towards him with a will, and in five or six minutes from the time of his first halloo, two of the sailors hauled him in over the stern.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/far-from-the-madding-crowd/fmmd-ch47-p01"
+        }
+      ]
+    },
+    {
+      "chapter": 48,
+      "sourceHash": "2153a6882dcec9695ce92bcd54c6224caac4c908715c3ff1566d010699e78694",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 131,
+          "end": 10345,
+          "alt": "Bathsheba faints after hearing that Troy may be drowned, and Boldwood catches her in the market square.",
+          "clue": "\"I have some awkward news to break to her.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/far-from-the-madding-crowd/fmmd-ch48-p01"
+        }
+      ]
+    },
+    {
+      "chapter": 49,
+      "sourceHash": "2e7fc95409cc687d95ecd1b92582ebe2e0161ff325800856d7b1d33fd050c2db",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 135,
+          "end": 10874,
+          "alt": "Newly appointed bailiff Gabriel rides a dark cob along a ridge surveying the green fields and farms he now oversees.",
+          "clue": "All was harmoniously arranged at last, and we now see Oak mounted on a strong cob, and daily trotting the length and breadth of about two thousand acres in a cheerful spirit of surveillance, as if the crops all belonged to him",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/far-from-the-madding-crowd/fmmd-ch49-p01"
+        }
+      ]
+    },
+    {
+      "chapter": 50,
+      "sourceHash": "e81c0f1b3e4a07f9fd46f236f5beed7d8840a345ae0e2f49f9b6232f0d8d1451",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 148,
+          "end": 29894,
+          "alt": "Disguised Troy reaches under the fair tent to steal the folded note from Bathsheba’s fingers while Boldwood offers her tea.",
+          "clue": "Then, with the lightning action in which he was",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/far-from-the-madding-crowd/fmmd-ch50-p01"
+        }
+      ]
+    },
+    {
+      "chapter": 51,
+      "sourceHash": "91bc9caa7d8810c7a860069d4a79dd895f1d4d712c5d5e4012352d33099624ae",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 137,
+          "end": 16012,
+          "alt": "Bathsheba asks Gabriel for advice over the farm accounts, while he answers thoughtfully across the desk.",
+          "clue": "The real sin, ma'am in my mind, lies in thinking of ever wedding wi' a man you don't love honest and true.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/far-from-the-madding-crowd/fmmd-ch51-p01"
+        }
+      ]
+    },
+    {
+      "chapter": 52,
+      "sourceHash": "e1d7b57fb084f4b7994d105c0e2ecdecd93ebfce2083a92c35f7ae76938f62ed",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 122,
+          "end": 20140,
+          "alt": "Boldwood studies a diamond ring in its case as a Christmas party is prepared in the hall behind him.",
+          "clue": "It contained a woman's finger-ring, set all the way round with small diamonds, and from its appearance had evidently been recently purchased.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/far-from-the-madding-crowd/fmmd-ch52-p01"
+        }
+      ]
+    },
+    {
+      "chapter": 53,
+      "sourceHash": "2f6a43cc03d423995704c288428ff7df34c0980159393a66e4c12e5773ceeeea",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 130,
+          "end": 21327,
+          "alt": "At Boldwood’s Christmas party, Troy appears at the open door and Boldwood recognizes him as Bathsheba sits stunned on the stairs.",
+          "clue": "Troy began to laugh a mechanical laugh: Boldwood recognized him now.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/far-from-the-madding-crowd/fmmd-ch53-p01"
+        }
+      ]
+    },
+    {
+      "chapter": 54,
+      "sourceHash": "f1fb8d928c05de1f4389e6ce40aab60effddc72f0dddabb21d0f921284b38714",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 119,
+          "end": 8520,
+          "alt": "Bathsheba cradles Troy and covers his chest with a handkerchief as Gabriel arrives to help.",
+          "clue": "With one hand she held her handkerchief to his breast and covered the wound, though scarcely a single drop of blood had flowed, and with the other she tightly clasped one of his.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/far-from-the-madding-crowd/fmmd-ch54-p01"
+        }
+      ]
+    },
+    {
+      "chapter": 55,
+      "sourceHash": "68fe8ac33fbbdb416b8a5420f889b0b00e58d53ee2389de990913e75aa62ce28",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 145,
+          "end": 8949,
+          "alt": "Laban arrives on horseback with news of Boldwood’s reprieve as Gabriel and the waiting villagers cheer in the moonlit road.",
+          "clue": "He's not to die.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/far-from-the-madding-crowd/fmmd-ch55-p01"
+        }
+      ]
+    },
+    {
+      "chapter": 56,
+      "sourceHash": "8f2fb84c2d1c83f22dcb1a89f0c96d7925c7634c3b3e59fa28d448f68e8befb8",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 135,
+          "end": 17310,
+          "alt": "In the firelit cottage, Bathsheba turns toward Gabriel with a hopeful smile as he understands that she meant “too soon.”",
+          "clue": "Because you never ask.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/far-from-the-madding-crowd/fmmd-ch56-p01"
+        }
+      ]
+    },
+    {
+      "chapter": 57,
+      "sourceHash": "ffe35549ce96c9eaf85693289b106673ea56b4bd362461e6169a8fed3240be52",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 141,
+          "end": 10417,
+          "alt": "Bathsheba and Gabriel walk arm in arm beneath separate umbrellas through silver fog on their wedding morning.",
+          "clue": "arm-in-arm for the first time in their lives",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/far-from-the-madding-crowd/fmmd-ch57-p01"
         }
       ]
     }
