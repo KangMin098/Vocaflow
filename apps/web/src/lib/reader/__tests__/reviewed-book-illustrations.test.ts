@@ -182,7 +182,7 @@ describe('reviewed illustrations bind only the accepted book, chapter and source
         expect(page.sceneFocus).toBeUndefined()
         expect(paragraphs.flatMap(p => p.sentences).some(sentence => sentence.id === page.clueSentenceId)).toBe(true)
         expect(source.content.slice(definition.pages[index]!.start, definition.pages[index]!.end)).toContain(definition.pages[index]!.clue)
-        for (const width of [480, 720]) {
+        for (const width of page.imageBase === null ? [] : [480, 720]) {
           const file = resolve(`public${page.imageBase}-${width}.webp`)
           expect(readFileSync(file).toString('ascii', 0, 4)).toBe('RIFF')
           expect(statSync(file).size).toBeGreaterThan(1000)
@@ -219,5 +219,66 @@ describe('reviewed illustrations bind only the accepted book, chapter and source
     expect(definition.displayRange).toEqual({ start: 4142, end: source.content.length })
     expect(definition.pages[0]!.start).toBe(4142)
     expect(source.content.slice(4142).startsWith('In a splendid chamber')).toBe(true)
+  })
+})
+
+describe('Lost Illusions reviewed stored-source continuation', () => {
+  const newlyConnected = [5, 17, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50]
+  const sourceHeld = [[37, 1], [37, 3], [38, 3], [38, 5], [38, 6], [39, 7], [44, 5], [44, 6], [45, 1], [46, 1], [46, 3]]
+  it('adds 114 reviewed paintings while distinguishing 11 text-only slots and unrepaired original source', () => {
+    expect(lostIllusions.chapters).toHaveLength(50)
+    const additions = lostIllusions.chapters.filter(chapter => newlyConnected.includes(chapter.chapter))
+    expect(additions.reduce((count, chapter) => count + chapter.pages.filter(page => page.imageBase !== null).length, 0)).toBe(114)
+    expect(additions.reduce((count, chapter) => count + chapter.pages.filter(page => page.imageBase === null).length, 0)).toBe(11)
+    expect(lostIllusions.sourceCompleteness).toBe('stored-source-unrepaired')
+    expect(lostIllusions.sourceRecovery.fullPageRepairApplied).toBe(false)
+    expect(reviewedBookIllustrationStatus(lostIllusions.bookId, 50)?.status).toBe('in_progress')
+  })
+  it.each(newlyConnected)('stored segment %s preserves every paragraph, sentence ID and reading boundary', chapterIndex => {
+    const source = JSON.parse(readFileSync(resolve(`src/lib/reader/__fixtures__/illustrated-books/lost-illusions-film-2021-ch${chapterIndex}.json`), 'utf8'))
+    const definition = lostIllusions.chapters.find(chapter => chapter.chapter === chapterIndex)!
+    const paragraphs = buildParagraphsFromContent(source.content, source.paragraph_offsets)
+    const pages = resolveReviewedBookIllustrations(lostIllusions.bookId, chapterIndex, source.content, source.content_hash, paragraphs)
+    expect(pages).toHaveLength(definition.pages.length)
+    expect(definition.pages[0]!.start).toBe(0)
+    expect(source.content.slice(definition.pages.at(-1)!.end).trim()).toBe('')
+    const allIds = new Set(paragraphs.flatMap(paragraph => paragraph.sentences.map(sentence => sentence.id)))
+    const displayedIds = new Set<number>()
+    const rendered = pages.map(page => sliceIllustratedParagraphs(paragraphs, page).flatMap(paragraph => paragraph.sentences.map(sentence => {
+      expect(allIds.has(sentence.id)).toBe(true)
+      displayedIds.add(sentence.id)
+      return sentence.parts.map(part => part.text).join('')
+    })).join(' ')).join(' ')
+    expect(normalized(rendered)).toBe(normalized(source.content))
+    expect([...displayedIds]).toEqual([...allIds])
+    expect(resolveReviewedBookIllustrations(lostIllusions.bookId, chapterIndex, source.content, '0'.repeat(64), paragraphs)).toEqual([])
+  })
+  it.each(sourceHeld)('stored segment %s page %s has no painting and retains next/previous including chapter edges', (chapterIndex, heldNumber) => {
+    const source = JSON.parse(readFileSync(resolve(`src/lib/reader/__fixtures__/illustrated-books/lost-illusions-film-2021-ch${chapterIndex}.json`), 'utf8'))
+    const definition = lostIllusions.chapters.find(chapter => chapter.chapter === chapterIndex)!
+    const paragraphs = buildParagraphsFromContent(source.content, source.paragraph_offsets)
+    const pages = resolveReviewedBookIllustrations(lostIllusions.bookId, chapterIndex, source.content, source.content_hash, paragraphs)
+    const held = pages.find(page => page.number === heldNumber)!
+    expect(held.imageBase).toBeNull()
+    expect(resolveIllustratedPageDefinitions(source.content, definition.pages, paragraphs).some(page => page.number === heldNumber)).toBe(false)
+    expect(sliceIllustratedParagraphs(paragraphs, held).flatMap(paragraph => paragraph.sentences)).not.toHaveLength(0)
+    const chapters = lostIllusions.chapters.map(chapter => ({ textId: `segment-${chapter.chapter}`, chapterIdx: chapter.chapter }))
+    const edges = reviewedIllustratedChapterEdges(lostIllusions.bookId)
+    const nav = (number: number) => illustratedSceneNavigation(`segment-${chapterIndex}`, chapterIndex, chapters, edges, pages, number)
+    const destination = { textId: `segment-${chapterIndex}`, number: heldNumber }
+    if (heldNumber > 1) expect(nav(heldNumber - 1).next).toEqual(destination)
+    else expect(nav(heldNumber).previous?.textId).toBe(`segment-${chapterIndex - 1}`)
+    if (heldNumber < pages.length) {
+      expect(nav(heldNumber).next).toEqual({ textId: `segment-${chapterIndex}`, number: heldNumber + 1 })
+      expect(nav(heldNumber + 1).previous).toEqual(destination)
+    } else expect(nav(heldNumber).next).toEqual({ textId: `segment-${chapterIndex + 1}`, number: 1 })
+  })
+  it.each([[5, 8], [17, 4], [17, 5]])('stored segment %s page %s illustrates only its source-verified subscene', (chapterIndex, pageNumber) => {
+    const chapter = lostIllusions.chapters.find(item => item.chapter === chapterIndex)!
+    const page = chapter.pages.find(item => item.number === pageNumber)!
+    expect(page.imageBase).not.toBeNull()
+    expect(page).toHaveProperty('sourceRecoveryRequired', true)
+    expect(page).toHaveProperty('sceneEvidence.normalizedContiguousOfficialMatch', true)
+    expect(chapter.basis).toBe('partial')
   })
 })

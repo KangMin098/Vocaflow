@@ -4,6 +4,8 @@
 
 삽화 보류 쪽은 닫힌 검수 판본의 장 정의에 `textOnlyPageNumbers`와 `imageBase: null`, `textOnlyReason: 'held-scene'`를 함께 기록할 때만 원문 쪽으로 연결한다. 실제 도서 ID·장·원문 SHA가 일치해야 하며 일반 resolver는 이 허용 목록 없이 그림 없는 정의를 수용하지 않는다. 이 쪽도 같은 문장 ID·본문 범위·듣기·이전/다음 순서를 유지하고 이미지와 이전 그림의 넘김 복제본을 생성하지 않는다. 혼합 장은 `basis: 'partial'`이며 삽화 완료로 계산하지 않는다. 현재 적용은 오디세이아 영화판 21장 4쪽과 위대한 유산 영화판 1장 2쪽·37장 5쪽이다.
 
+《잃어버린 환상》 영화판은 기존 저장 원문 50구간의 SHA에 연결한 381컷과 원문 복구 대기 11쪽으로 구성한다. 이 11쪽에는 기존 원문 전용 쪽 계약을 적용하고, 복구 영향 구간은 `basis: 'partial'`로 둔다. 복구 영향 쪽의 검수 삽화 3컷은 누락 위치를 가로지르지 않는 `sceneEvidence` 범위만 출처와 대조된 독립 장면이며, `sourceRecoveryRequired`·도서 `sourceCompleteness: 'stored-source-unrepaired'`를 보존한다. 이는 누락 서명·추신의 복구나 전권 원문 완성을 뜻하지 않는다. Reader의 닫힌 JSON 수용은 원문 SHA·고정 이미지·장면 검수 결속을 사용하며 Admin 체크포인트 파서에 의존하지 않는다. 인물 52명의 원래 체크포인트와 검수 이력은 유지하고, 현 Admin의 40명 제한과 품질 버전 수용은 별도 미해결 상태로 남긴다.
+
 여러 원본 페이지로 이루어진 전체 작품은 로컬 입력의 `provenance.rawSources`에 각 원본의 URL·실제 원본 SHA·취득 시각을 따로 전달한다. 전체 취득 시각은 마지막 원본의 실제 취득 시각과 같아야 한다. 여러 HTTP 응답을 한 번에 받은 것처럼 가짜 단일 원본 SHA를 만들지 않는다. 원래 첫 5편으로 한정한 작품은 그 범위와 다섯 원본 결속을 보존하며 다른 개정판이나 후속편을 섞지 않는다.
 
 CC BY-SA 3.0 작품의 공개 출처 표시는 실제 판본의 `curation_metadata.publication_attribution`(`schema: vocaflow/book-attribution@1`, `credit`, 정확한 `license`, `changes`, `sources`의 제목/공개 URL, 필요한 경우 `illustrationLicense`)를 사용한다. 상세·본문 미리보기·학습 리더는 검증된 표시 필드만 받으며 비공개 권리 검수 메타는 전달하지 않는다. 취득 파일의 3.0을 현재 사이트의 4.0으로 바꾸지 않는다. 이 레코드는 저작자·원본·변경·새 삽화의 이용허락 표시이며, 그 존재나 파싱 성공은 권리 HOLD 해제·발행 승인이 아니다.
