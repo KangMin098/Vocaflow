@@ -4,10 +4,16 @@
   "mainIntegration": {
     "baseMainSha": "ee2bfb9ef14ae3adce3bd3868a7882b89adee6e4",
     "branch": "codex/ozma-of-oz-main-integration-20261201",
-    "status": "READER_REGISTRY_AND_140_WEBP_ASSETS_PREPARED_ON_BRANCH; MAIN_MERGE_BLOCKED_BY_DIRTY_CANONICAL_MAIN",
+    "status": "CANDIDATE_READER_REGISTRY_AND_140_WEBP_ASSETS_VERIFIED; MAIN_MERGE_BLOCKED_BY_DIRTY_CANONICAL_MAIN",
     "assetDirectory": "apps/web/public/reading-illustrations/ozma-of-oz",
     "metadataPath": "data/reading-illustrations/ozma-of-oz/prepared-reader-manifest.json",
-    "verifiedCommit": "7479f31593bdd55e82b58e2dc3ff434497e075fe (assets package); reader wiring changes pending next commit"
+    "verifiedCommit": "7479f31593bdd55e82b58e2dc3ff434497e075fe (assets package); reader wiring changes pending next commit",
+    "assetsCommit": "7479f31593bdd55e82b58e2dc3ff434497e075fe",
+    "readerCommit": "1d1f36a864133168990bb5055fdeaccea8055e87",
+    "readerCommitResult": "70/70 definitions connected to exact product chapter hashes; 550/550 reader tests passed; scoped TypeScript check passed.",
+    "mainHeadLastObserved": "1bae3cf28847446f334ad6069a8a2cd63074bf1f",
+    "mainDirtyCount": 646,
+    "mainMerge": "NOT_RUN: official clean-main precondition false; 10 tracked edits and 636 untracked entries; lock none"
   },
   "source": {
     "readingSha256": "1e3aed72a7262641dabf59fb279c276a3b4e75ce556be00865830e44c6ac099f",
@@ -46,6 +52,7 @@
     "chapterHashes": "All 21 exact product chapter hashes",
     "readerRuntime": "70/70 pages resolve with existing reader resolver",
     "test": "reviewed-book-illustrations.test.ts: 550 passed",
-    "typecheck": "Scoped app reader typecheck passed; whole web typecheck exited with Node heap OOM"
+    "typecheck": "Scoped app reader typecheck passed; whole web typecheck exited with Node heap OOM",
+    "typecheckWholeWeb": "FAILED: TypeScript process reached Node heap limit (~4 GB), no diagnostics; scoped reader check passed"
   }
 }
