@@ -139,6 +139,18 @@ describe('reviewed illustration styles', () => {
     expect(source.content.slice(chapter.pages[1]!.end).trim()).toBe('')
   })
 
+  it('connects Les Miserables representative chapters through 221 without claiming full typesetting', () => {
+    expect(lesMiserables.chapters.map(chapter => chapter.chapter)).toEqual(Array.from({ length: 221 }, (_, index) => index + 1))
+    expect(lesMiserables.chapters.flatMap(chapter => chapter.pages)).toHaveLength(222)
+    const additions = lesMiserables.chapters.filter(chapter => chapter.chapter >= 167)
+    expect(additions).toHaveLength(55)
+    expect(additions.every(chapter => chapter.basis === 'representative' && chapter.pages.length === 1)).toBe(true)
+    expect(reviewedBookIllustrationStatus(lesMiserables.bookId, 364)).toMatchObject({
+      status: 'in_progress', representative: true, chapters: 221, total: 364,
+    })
+    expect(reviewedIllustratedChapterEdges(lesMiserables.bookId).some(edge => edge.chapterIdx === 222)).toBe(false)
+  })
+
   it('uses only the selected edition for the current chapter and next-scene edges', () => {
     const source = JSON.parse(readFileSync(resolve('src/lib/reader/__fixtures__/illustrated-books/the-adventures-of-tom-sawyer-ch1.json'), 'utf8'))
     const paragraphs = buildParagraphsFromContent(source.content, source.paragraph_offsets)
