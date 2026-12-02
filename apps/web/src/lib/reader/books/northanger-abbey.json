@@ -2,10 +2,15 @@
   "bookId": "492ba39d-e4ed-4242-847c-8f18416d6a76",
   "productionCoverage": {
     "complete": false,
-    "acceptedCuts": 44,
+    "acceptedCuts": 69,
     "totalChapters": 31,
     "sourceBodyChanged": false,
-    "caption": "검수한 완료 컷부터 연결한 부분 삽화 판본"
+    "caption": "31장에 검수 대표 삽화 69컷 연결 · 원래 조판 68/139쪽 · 1컷 시각 보류",
+    "plannedPages": 139,
+    "acceptedNativePages": 68,
+    "heldCuts": [
+      "ch08-catherine-whispers-to-isabella"
+    ]
   },
   "chapters": [
     {
@@ -211,7 +216,7 @@
         {
           "number": 1,
           "start": 91,
-          "end": 7484,
+          "end": 3915,
           "alt": "On Cheap Street in Bath, Catherine and Isabella wait at the crossing as a gig passes in front of them; two distant gentlemen remain indistinct across the street.",
           "clue": "they were prevented crossing by the approach of a gig",
           "imagePosition": "center",
@@ -219,15 +224,33 @@
         },
         {
           "number": 2,
+          "start": 3916,
+          "end": 7484,
+          "alt": "On Bath's street, John Thorpe gestures proudly toward his horse and gig as James calmly corrects his account of their journey time; Catherine listens with quiet doubt and Isabella looks on.",
+          "clue": "This brother of yours would persuade me out of my senses, Miss Morland; do but look at my horse; did you ever see an animal so made for speed in your life?",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/northanger-abbey/ch07-thorpe-boasts-of-horse"
+        },
+        {
+          "number": 3,
           "start": 7486,
-          "end": 14107,
+          "end": 10908,
           "alt": "Beside his gig in Bath, John Thorpe boasts that he will drive Catherine up Lansdown Hill; Catherine politely questions whether the horse needs rest, Isabella turns toward them with an eager smile, and James stands nearby.",
           "clue": "I will drive you up Lansdown Hill tomorrow.",
           "imagePosition": "center",
           "imageBase": "/reading-illustrations/northanger-abbey/ch07-thorpe-offers-catherine-lansdown-drive"
         },
         {
-          "number": 3,
+          "number": 4,
+          "start": 10909,
+          "end": 14107,
+          "alt": "At Mrs Thorpe's Bath lodging, John warmly shakes his mother's hand as she welcomes him; Catherine and James stand nearby, and Catherine watches his joking manner with mild disapproval.",
+          "clue": "said he, giving her a hearty shake of the hand",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/northanger-abbey/ch07-john-greets-mrs-thorpe"
+        },
+        {
+          "number": 5,
           "start": 14109,
           "end": 15565,
           "alt": "Catherine warmly welcomes her brother James when he arrives in Bath, with Isabella and the Thorpes nearby as their social circle expands.",
@@ -245,11 +268,38 @@
         {
           "number": 1,
           "start": 91,
-          "end": 15046,
+          "end": 4457,
+          "alt": "At the Upper Rooms, Catherine sits near the dance floor and sees Henry approaching while speaking with Eleanor, who leans on his arm; Henry has not yet noticed Catherine, whose face brightens with a small blush.",
+          "clue": "he did not see her, and therefore the smile and the blush",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/northanger-abbey/ch08-catherine-sees-henry-with-eleanor"
+        },
+        {
+          "number": 2,
+          "start": 4458,
+          "end": 5722,
+          "alt": "At the Upper Rooms, Catherine tells Henry she is glad to see him again and had feared he left Bath; Mrs Allen joins their friendly conversation.",
+          "clue": "I am very happy to see you again, sir, indeed; I was afraid you had left Bath.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/northanger-abbey/ch08-catherine-greets-henry"
+        },
+        {
+          "number": 3,
+          "start": 5723,
+          "end": 13214,
           "alt": "At the Upper Rooms, Henry asks Catherine to dance, but she must refuse because she has already accepted John Thorpe's invitation.",
           "clue": "he asked Catherine to dance with him.",
           "imagePosition": "center",
           "imageBase": "/reading-illustrations/northanger-abbey/ch08-catherine-refuses-henrys-dance"
+        },
+        {
+          "number": 4,
+          "start": 13216,
+          "end": 15046,
+          "alt": "At the Upper Rooms, Catherine looks across the dance floor and sees Henry leading an unnamed young woman into a dance; Mrs Allen stands beside her and gestures toward them.",
+          "clue": "she saw him leading a young lady to the dance",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/northanger-abbey/ch08-catherine-sees-henry-dancing"
         }
       ]
     },
@@ -261,11 +311,56 @@
         {
           "number": 1,
           "start": 91,
-          "end": 18272,
+          "end": 5283,
+          "alt": "At the Allens' Bath lodging, Catherine sits with her book as John Thorpe hurries in and points toward the two open carriages waiting outside, insisting she had agreed to drive with them; Mrs Allen looks on calmly.",
+          "clue": "Did not we agree together to take a drive this morning?",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/northanger-abbey/ch09-john-interrupts-catherine-reading"
+        },
+        {
+          "number": 2,
+          "start": 5284,
+          "end": 7497,
+          "alt": "Riding in John Thorpe's open gig through Bath, Catherine looks relieved that the horse starts calmly, while Thorpe holds the reins with self-satisfied confidence.",
+          "clue": "off they went in the quietest manner imaginable, without a plunge or a caper, or anything like one",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/northanger-abbey/ch09-catherine-and-john-set-out-calmly"
+        },
+        {
+          "number": 3,
+          "start": 7498,
+          "end": 10785,
+          "alt": "Riding in the gig, John confidently argues that a bottle of wine a day would improve people's health; Catherine listens and calmly challenges his claim.",
+          "clue": "there would not be half the disorders in the world there are now",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/northanger-abbey/ch09-catherine-challenges-thorpe-drinking-boast"
+        },
+        {
+          "number": 4,
+          "start": 10787,
+          "end": 14308,
           "alt": "In an open carriage on the road, Catherine warns John Thorpe that the ride is unsafe while he boasts that the carriage is perfectly safe.",
           "clue": "\"Unsafe!",
           "imagePosition": "center",
           "imageBase": "/reading-illustrations/northanger-abbey/ch09-thorpe-boasts-of-carriage"
+        },
+        {
+          "number": 5,
+          "start": 14309,
+          "end": 17560,
+          "alt": "Outside Mrs Allen's lodging, Isabella hears James confirm the late hour with his pocket watch and turns to Catherine with an exaggerated, affectionate farewell; Catherine answers kindly while James holds the watch nearby.",
+          "clue": "till Morland produced his watch, and ascertained the fact",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/northanger-abbey/ch09-isabella-farewell-over-time"
+        },
+        {
+          "number": 6,
+          "start": 17562,
+          "end": 18272,
+          "alt": "Back in the Allens' sitting room, Catherine asks whether Henry Tilney is an only son; Mrs Allen, holding her sewing, answers that she is not quite sure.",
+          "clue": "I cannot be quite positive about that, my dear; I have some idea he is",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/northanger-abbey/ch09-catherine-asks-about-tilneys"
         }
       ]
     },
@@ -277,6 +372,69 @@
         {
           "number": 1,
           "start": 93,
+          "end": 4743,
+          "alt": "In a theatre box, Isabella eagerly whispers to Catherine and looks around for Henry; Catherine searches the room and tells her she cannot see him, while James sits on Isabella's other side.",
+          "clue": "I cannot see him anywhere.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/northanger-abbey/ch10-isabella-asks-about-henry-at-theatre"
+        },
+        {
+          "number": 2,
+          "start": 4744,
+          "end": 9226,
+          "alt": "At the Pump Room, Catherine approaches Eleanor Tilney and the two young women exchange a warm, courteous greeting before beginning their conversation.",
+          "clue": "Miss Tilney met her with great civility, returned her advances with equal goodwill",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/northanger-abbey/ch10-catherine-meets-eleanor-pump-room"
+        },
+        {
+          "number": 3,
+          "start": 9227,
+          "end": 11043,
+          "alt": "At the Upper Rooms, Catherine lifts her fan to hide from John Thorpe as he comes toward her, while Isabella leans in to whisper; Catherine keeps an anxious eye on the dance floor, hoping to see the Tilneys.",
+          "clue": "hid herself as much as possible from his view",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/northanger-abbey/ch10-catherine-hides-from-thorpe"
+        },
+        {
+          "number": 4,
+          "start": 11044,
+          "end": 13257,
+          "alt": "At the Upper Rooms, Catherine has happily accepted Henry's dance invitation when John Thorpe steps in behind her, complaining he thought she had promised to dance with him; Henry turns toward him with restrained displeasure.",
+          "clue": "I thought you and I were to dance together",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/northanger-abbey/ch10-john-interrupts-catherine-and-henry"
+        },
+        {
+          "number": 5,
+          "start": 13258,
+          "end": 14813,
+          "alt": "On the dance floor, Henry and Catherine move through a country-dance together, exchanging a playful, thoughtful remark about dancing and marriage.",
+          "clue": "I consider a country-dance as an emblem of marriage",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/northanger-abbey/ch10-henry-catherine-country-dance"
+        },
+        {
+          "number": 6,
+          "start": 14814,
+          "end": 19918,
+          "alt": "During their country-dance, Henry playfully explains why he thinks dancing and marriage have similar obligations; Catherine listens but remains unconvinced.",
+          "clue": "In marriage, the man is supposed to provide for the support of the woman, the woman to make the home agreeable to the man;",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/northanger-abbey/ch10-henry-explains-dance-metaphor"
+        },
+        {
+          "number": 7,
+          "start": 19919,
+          "end": 20270,
+          "alt": "Henry identifies his father, General Tilney, to Catherine as the General moves away through the ballroom crowd.",
+          "clue": "It is General Tilney, my father.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/northanger-abbey/ch10-catherine-meets-general-tilney"
+        },
+        {
+          "number": 8,
+          "start": 20272,
           "end": 21530,
           "alt": "Catherine anticipates a country walk proposed with Eleanor and Henry; the illustration visualizes their plan.",
           "clue": "In chatting with Miss Tilney before the evening concluded, a new source of felicity arose to her.",
@@ -293,11 +451,29 @@
         {
           "number": 1,
           "start": 93,
-          "end": 16299,
+          "end": 4148,
           "alt": "Catherine watches rain arrive at the window on the morning of her planned walk with Eleanor and anxiously hopes it will clear.",
           "clue": "a few specks of small rain upon the windows caught Catherine's watchful eye",
           "imagePosition": "center",
           "imageBase": "/reading-illustrations/northanger-abbey/ch11-catherine-waits-in-rain"
+        },
+        {
+          "number": 2,
+          "start": 4149,
+          "end": 13577,
+          "alt": "John Thorpe bursts into the Allens' sitting room to announce the Bristol drive; Catherine looks torn between his sudden plan and waiting for Miss Tilney.",
+          "clue": "we are going to Bristol.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/northanger-abbey/ch11-john-announces-bristol-trip"
+        },
+        {
+          "number": 3,
+          "start": 13579,
+          "end": 16299,
+          "alt": "After returning from the failed drive, Catherine hears that the Tilneys called for her; she pauses on the stairs, disappointed to have missed them.",
+          "clue": "a gentleman and lady had called and inquired for her",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/northanger-abbey/ch11-catherine-hears-tilneys-visited"
         }
       ]
     },
@@ -309,6 +485,24 @@
         {
           "number": 1,
           "start": 93,
+          "end": 4057,
+          "alt": "Catherine calls at the Tilneys' house to explain herself, but the servant tells her that Miss Tilney has gone out; she leaves embarrassed and hurt.",
+          "clue": "Miss Tilney had walked out.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/northanger-abbey/ch12-catherine-finds-eleanor-away"
+        },
+        {
+          "number": 2,
+          "start": 4058,
+          "end": 6903,
+          "alt": "At the theatre, Catherine watches Henry in the opposite box; he finally looks toward her and gives a brief, formal bow without smiling.",
+          "clue": "No smile, no continued observance attended it;",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/northanger-abbey/ch12-catherine-sees-henrys-formal-bow"
+        },
+        {
+          "number": 3,
+          "start": 6905,
           "end": 11227,
           "alt": "At the Bath assembly, Henry explains that Eleanor had wanted to see Catherine but was prevented by their father; Eleanor joins their conversation and Catherine's hurt eases.",
           "clue": "she has been wishing ever since to see you, to explain the reason of such incivility;",
@@ -325,11 +519,38 @@
         {
           "number": 1,
           "start": 93,
-          "end": 17298,
+          "end": 4022,
+          "alt": "On the Royal Crescent, Catherine refuses the Thorpes' renewed Clifton plan because she has promised to walk with Miss Tilney; Isabella and John press her while James looks uneasy.",
+          "clue": "Do not urge me, Isabella.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/northanger-abbey/ch13-catherine-refuses-clifton-plan"
+        },
+        {
+          "number": 2,
+          "start": 4023,
+          "end": 8560,
+          "alt": "Isabella dabs her eyes as James urges Catherine to give in to the Clifton trip; Catherine is distressed that her brother is siding against her.",
+          "clue": "I shall think you quite unkind, if you still refuse.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/northanger-abbey/ch13-james-pressures-catherine"
+        },
+        {
+          "number": 3,
+          "start": 8562,
+          "end": 11156,
           "alt": "Catherine hurries through Bath's crowd after refusing to abandon her promised walk with Miss Tilney, while Isabella and the Thorpe brothers remain behind.",
           "clue": "Away walked Catherine in great agitation, as fast as the crowd would permit her, fearful of being pursued, yet determined to persevere.",
           "imagePosition": "center",
           "imageBase": "/reading-illustrations/northanger-abbey/ch13-catherine-keeps-her-promise"
+        },
+        {
+          "number": 4,
+          "start": 11158,
+          "end": 17298,
+          "alt": "After explaining the false message, Catherine is introduced by Eleanor to General Tilney, who receives her with attentive politeness.",
+          "clue": "The affair thus happily settled, she was introduced by",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/northanger-abbey/ch13-catherine-introduced-to-general"
         }
       ]
     },
@@ -341,11 +562,20 @@
         {
           "number": 1,
           "start": 93,
-          "end": 18843,
+          "end": 13498,
           "alt": "Catherine walks beside the Avon with Henry and Eleanor on Beechen Cliff, comparing the green landscape with the south of France she has encountered in books.",
           "clue": "They determined on walking round Beechen Cliff",
           "imagePosition": "center",
           "imageBase": "/reading-illustrations/northanger-abbey/ch14-beechen-cliff-walk"
+        },
+        {
+          "number": 2,
+          "start": 13500,
+          "end": 18843,
+          "alt": "During the Beechen Cliff walk, Henry corrects Eleanor's mistaken alarm about a London riot: Catherine had only been discussing an upcoming Gothic novel.",
+          "clue": "My dear Eleanor, the riot is only in your own brain.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/northanger-abbey/ch14-henry-clarifies-riot-misunderstanding"
         }
       ]
     },
