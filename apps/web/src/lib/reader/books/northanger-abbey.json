@@ -2,14 +2,15 @@
   "bookId": "492ba39d-e4ed-4242-847c-8f18416d6a76",
   "productionCoverage": {
     "complete": false,
-    "acceptedCuts": 72,
+    "acceptedCuts": 73,
     "totalChapters": 31,
     "sourceBodyChanged": false,
-    "caption": "31장에 검수 대표 삽화 72컷 연결 · 원래 조판 71/139쪽 · 1컷 시각 보류",
+    "caption": "31장에 검수 대표 삽화 73컷 연결 · 원래 조판 72/139쪽 · 2컷 시각 보류",
     "plannedPages": 139,
-    "acceptedNativePages": 71,
+    "acceptedNativePages": 72,
     "heldCuts": [
-      "ch08-catherine-whispers-to-isabella"
+      "ch08-catherine-whispers-to-isabella",
+      "ch17-catherine-abbey-invitation"
     ]
   },
   "chapters": [
@@ -678,11 +679,20 @@
         {
           "number": 1,
           "start": 93,
-          "end": 8584,
+          "end": 4214,
           "alt": "Catherine watches Isabella accept Captain Frederick Tilney's attentions in public, noticing that his company receives as much of her attention as James does.",
           "clue": "admitting Captain Tilney's attentions as readily as they were offered, and allowing him almost an equal share with James in her notice and smiles",
           "imagePosition": "center",
           "imageBase": "/reading-illustrations/northanger-abbey/ch19-isabella-captain-tilney"
+        },
+        {
+          "number": 2,
+          "start": 4216,
+          "end": 8584,
+          "alt": "In Bath's Pump Room, Catherine earnestly questions Henry about Captain Tilney's attention to Isabella while insisting Isabella remains attached to James.",
+          "clue": "Isabella is wrong.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/northanger-abbey/ch19-catherine-asks-henry-about-isabella"
         }
       ]
     },
