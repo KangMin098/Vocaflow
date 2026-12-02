@@ -130,6 +130,22 @@ describe('reviewed illustration styles', () => {
 })
 
 describe('reviewed illustrations bind only the accepted book, chapter and source version', () => {
+  it('keeps Magic City reference-delivery gaps as text without claiming finished illustrations', () => {
+    expect(magicCity.referenceDeliveryHolds).toEqual(['ch08-p08', 'ch08-p09', 'ch09-p01'])
+    expect(magicCity.chapters.reduce((n, chapter) => n + chapter.pages.filter(page => page.imageBase !== null).length, 0)).toBe(98)
+    expect(magicCity.chapters.reduce((n, chapter) => n + chapter.pages.filter(page => page.imageBase === null).length, 0)).toBe(3)
+    expect(reviewedBookIllustrationStatus(magicCity.bookId, 12)?.status).toBe('in_progress')
+    for (const [chapterIndex, heldNumbers] of [[8, [8, 9]], [9, [1]]] as const) {
+      const source = JSON.parse(readFileSync(resolve(`src/lib/reader/__fixtures__/illustrated-books/the-magic-city-ch${chapterIndex}.json`), 'utf8'))
+      const paragraphs = buildParagraphsFromContent(source.content, source.paragraph_offsets)
+      const definition = magicCity.chapters.find(chapter => chapter.chapter === chapterIndex)!
+      const pages = resolveReviewedBookIllustrations(magicCity.bookId, chapterIndex, source.content, source.content_hash, paragraphs)
+      for (const number of heldNumbers) {
+        expect(pages.find(page => page.number === number)?.imageBase).toBeNull()
+        expect(resolveIllustratedPageDefinitions(source.content, definition.pages, paragraphs).some(page => page.number === number)).toBe(false)
+      }
+    }
+  })
   for (const definition of magicCity.chapters) {
     it(`Magic City chapter ${definition.chapter}: preserves every source span and sentence identity`, () => {
       const source = JSON.parse(readFileSync(resolve(`src/lib/reader/__fixtures__/illustrated-books/the-magic-city-ch${definition.chapter}.json`), 'utf8'))
@@ -151,7 +167,7 @@ describe('reviewed illustrations bind only the accepted book, chapter and source
       expect(normalized(rendered)).toBe(normalized(source.content.slice(source.content.indexOf('\n\n') + 2)))
       pages.forEach((page, index) => {
         expect(source.content.slice(definition.pages[index]!.start, definition.pages[index]!.end)).toContain(definition.pages[index]!.clue)
-        for (const width of [480, 720]) expect(readFileSync(resolve(`public${page.imageBase}-${width}.webp`)).toString('ascii', 0, 4)).toBe('RIFF')
+        for (const width of page.imageBase === null ? [] : [480, 720]) expect(readFileSync(resolve(`public${page.imageBase}-${width}.webp`)).toString('ascii', 0, 4)).toBe('RIFF')
       })
       expect(resolveReviewedBookIllustrations(magicCity.bookId, definition.chapter, source.content, '0'.repeat(64), paragraphs)).toEqual([])
       expect(resolveReviewedBookIllustrations('other-book', definition.chapter, source.content, definition.sourceHash, paragraphs)).toEqual([])

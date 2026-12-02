@@ -638,7 +638,7 @@
     {
       "chapter": 8,
       "sourceHash": "2eca7966eef88da475ccc57e8a96834fe9d41eba79773c6dd0c237537022058e",
-      "basis": "typeset",
+      "basis": "partial",
       "pages": [
         {
           "number": 1,
@@ -707,35 +707,45 @@
           "number": 8,
           "start": 22303,
           "end": 25595,
-          "alt": "The nurse and Pretenderette’s matching face resolves Philip’s recognition while his hidden position and the departing Hippogriff keep danger and discovery in the same glance.",
+          "alt": "생성 당시 인물 참조 전달 기록이 확인되지 않아 그림 없이 읽는 쪽",
           "clue": "have chosen a nastier",
           "imagePosition": "center",
-          "imageBase": "/reading-illustrations/the-magic-city/ch08-p08"
+          "imageBase": null,
+          "textOnlyReason": "held-scene",
+          "referenceDeliveryUnverified": true
         },
         {
           "number": 9,
           "start": 25595,
           "end": 26585,
-          "alt": "Philip running into Helen’s open arms turns the island’s familiar path into an emotional reunion and rewards the long separation.",
+          "alt": "생성 당시 인물 참조 전달 기록이 확인되지 않아 그림 없이 읽는 쪽",
           "clue": ", one after the",
           "imagePosition": "center",
-          "imageBase": "/reading-illustrations/the-magic-city/ch08-p09"
+          "imageBase": null,
+          "textOnlyReason": "held-scene",
+          "referenceDeliveryUnverified": true
         }
+      ],
+      "textOnlyPageNumbers": [
+        8,
+        9
       ]
     },
     {
       "chapter": 9,
       "sourceHash": "e3d577623b81859e99c6c6afb3b8c9022174cb614b6c184f8a0f2fd45677b4d1",
-      "basis": "typeset",
+      "basis": "partial",
       "pages": [
         {
           "number": 1,
           "start": 108,
           "end": 3194,
-          "alt": "Toast, the hearth and Polly make Helen and Philip’s reunion feel domestic and safe after the dream journey, while their expressions invite readers into the sister-brother bond.",
+          "alt": "생성 당시 인물 참조 전달 기록이 확인되지 않아 그림 없이 읽는 쪽",
           "clue": "\"But how did you",
           "imagePosition": "center",
-          "imageBase": "/reading-illustrations/the-magic-city/ch09-p01"
+          "imageBase": null,
+          "textOnlyReason": "held-scene",
+          "referenceDeliveryUnverified": true
         },
         {
           "number": 2,
@@ -800,6 +810,9 @@
           "imagePosition": "center",
           "imageBase": "/reading-illustrations/the-magic-city/ch09-p08"
         }
+      ],
+      "textOnlyPageNumbers": [
+        1
       ]
     },
     {
@@ -994,5 +1007,10 @@
         }
       ]
     }
+  ],
+  "referenceDeliveryHolds": [
+    "ch08-p08",
+    "ch08-p09",
+    "ch09-p01"
   ]
 }
