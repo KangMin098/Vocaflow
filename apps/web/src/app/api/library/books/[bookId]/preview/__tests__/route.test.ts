@@ -97,6 +97,7 @@ it.each([
   'antimemetics-original-first-cycle', 'dear-brutus', 'hyacinth-halvey', 'playboy-western-world',
   'scp-1730', 'spreading-the-news', 'suppressed-desires', 'the-proposal-west',
   'the-wood-beyond-the-world', 'tickless-time', 'trifles', 'troll',
+  'lilith-modern-fantasy',
 ])('prepares %s preview against its actual source without exposing an unpublished book', async slug => {
   const definition = JSON.parse(readFileSync(resolve(`src/lib/reader/books/${slug}.json`), 'utf8'))
   const source = JSON.parse(readFileSync(resolve(`src/lib/reader/__fixtures__/illustrated-books/${slug}-ch1.json`), 'utf8'))

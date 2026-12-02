@@ -1,0 +1,684 @@
+{
+  "bookId": "377e188e-c8e7-4c55-9ce8-5eb31ec124dd",
+  "productionCoverage": {
+    "complete": false,
+    "acceptedCuts": 42,
+    "totalChapters": 47,
+    "sourceBodyChanged": false,
+    "caption": "검수한 완료 컷부터 연결한 부분 삽화 판본"
+  },
+  "chapters": [
+    {
+      "chapter": 1,
+      "sourceHash": "8180817c0ca3773b674d0799aed13df91ce82aff5d6a1b3e34c0663cc2086933",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 97,
+          "end": 9765,
+          "alt": "In the quiet library, young Vane watches an elderly figure disappear through the narrow doorway framed by an antique mirror.",
+          "clue": "The same moment I saw the back of a slender old man, in a long, dark coat, shiny as from much wear, in the act of disappearing through the masked door into the closet beyond.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/lilith-modern-fantasy/ch01-representative"
+        }
+      ]
+    },
+    {
+      "chapter": 2,
+      "sourceHash": "635d60dc88010805fa731212e66eb6e27eec96a24cfcda77eba465de55ee2fb4",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 96,
+          "end": 4417,
+          "alt": "Vane, just beyond an antique mirror frame, faces a large ancient raven on a bare open heath.",
+          "clue": "Nowise astonished at the appearance of a live creature",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/lilith-modern-fantasy/ch02-representative"
+        }
+      ]
+    },
+    {
+      "chapter": 3,
+      "sourceHash": "a57ebbbba76b27037a482355e0608babfa9a349348394336dd22b72f9539bc8b",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 95,
+          "end": 12471,
+          "alt": "A thin, elderly man in a long dark coat turns toward Vane on the misty heath; a raven-shaped shadow links him to the bird form.",
+          "clue": "\"Look at me,\" he said, \"and tell me who I am.\"",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/lilith-modern-fantasy/ch03-representative"
+        }
+      ]
+    },
+    {
+      "chapter": 4,
+      "sourceHash": "c087d2bfaf5aad5ff2ebd54abe166fed2e2a21de5e31b89b3b78feb7aaaad7a1",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 107,
+          "end": 12576,
+          "alt": "Vane follows the solemn raven along a narrow heath path toward a small distant cottage.",
+          "clue": "I will take you to my wife.\"",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/lilith-modern-fantasy/ch04-representative"
+        }
+      ]
+    },
+    {
+      "chapter": 5,
+      "sourceHash": "db77d8a20a2d72e325327ea6e42c34b653618254b03adabf2bb2e925fdfde521",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 100,
+          "end": 4837,
+          "alt": "Vane leans close to a small flower growing from worn church stone while elderly Raven watches quietly behind him.",
+          "clue": "Not one prayer-flower is ever quite like another,\" he returned.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/lilith-modern-fantasy/ch05-representative"
+        }
+      ]
+    },
+    {
+      "chapter": 6,
+      "sourceHash": "c17fc4554e7642f731da44848f1542abff76b8d6c8865fbed1fb79beb56a09f7",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 106,
+          "end": 9975,
+          "alt": "Mrs. Raven carries a candle through an inner doorway, with Vane close behind and elderly Mr. Raven following.",
+          "clue": "His eyes seemed to say, \"Will you not trust me?\"",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/lilith-modern-fantasy/ch06-representative"
+        }
+      ]
+    },
+    {
+      "chapter": 7,
+      "sourceHash": "1fec32f5557fad2aec281fa86a0a58012b9e66f9b81e580ee3faf32deead13d6",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 98,
+          "end": 11831,
+          "alt": "Vane reaches the cemetery doorway and looks back at rows of quiet, covered sleepers under moonlight.",
+          "clue": "At last, with loud offence to the gracious silence, I ran, I fled wildly",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/lilith-modern-fantasy/ch07-representative"
+        }
+      ]
+    },
+    {
+      "chapter": 8,
+      "sourceHash": "bac4cf39cfac58bf7c674995595a73c6021c4c4f09d97e63cab33f1ca11c047a",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 108,
+          "end": 9797,
+          "alt": "A manuscript narrator watches the elderly Raven recede through a stone doorway toward distant blue mountains.",
+          "clue": "I laid down my pen and followed him",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/lilith-modern-fantasy/ch08-representative"
+        }
+      ]
+    },
+    {
+      "chapter": 9,
+      "sourceHash": "58ef0005b16a876cf9b3489b0463f90355acec8890aaad28f9ed8fb3a05e68f1",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 94,
+          "end": 9861,
+          "alt": "Vane reaches the attic mirror in morning light, pausing with a humbled, resolved expression.",
+          "clue": "I will go and tell them I am ashamed",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/lilith-modern-fantasy/ch09-representative"
+        }
+      ]
+    },
+    {
+      "chapter": 10,
+      "sourceHash": "7ef124d31381391535ed49b0934511a52e2a00ab6e6c41aedf39f000a307e65a",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 102,
+          "end": 8739,
+          "alt": "Vane studies a dark book as a faint thread of rainbow light fades above it on the moonlit heath.",
+          "clue": "the instant I took it, its light went out",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/lilith-modern-fantasy/ch10-representative"
+        }
+      ]
+    },
+    {
+      "chapter": 11,
+      "sourceHash": "7bfe00021d450a3c871afdc76aa0a9d7495e5760d300f6f7b4b9f6b24cff2504",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 101,
+          "end": 9178,
+          "alt": "Vane watches the moonlit forest fall quiet as spectral leaf-shapes dissolve into withered branches.",
+          "clue": "he saw never a bone, but here and there a withered branch",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/lilith-modern-fantasy/ch11-representative"
+        }
+      ]
+    },
+    {
+      "chapter": 12,
+      "sourceHash": "0b56964af3a831ffbf85407428027422ef5a5e545563421d2d0b88b08cef85bb",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 104,
+          "end": 6859,
+          "alt": "Tiny children gather around Vane beneath miniature apple trees as he smiles at a rosy fruit.",
+          "clue": "overwhelmed with the lovely little goblins",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/lilith-modern-fantasy/ch12-representative"
+        }
+      ]
+    },
+    {
+      "chapter": 13,
+      "sourceHash": "74b0311a7504b2a38185487d865745cfdfc63f264262a221aea138d411aaa5a6",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 103,
+          "end": 16284,
+          "alt": "Lona holds a sleeping baby beneath the tiny tree while Vane listens from the opposite side.",
+          "clue": "as she sat with the baby in her arms at the foot of my tree",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/lilith-modern-fantasy/ch13-representative"
+        }
+      ]
+    },
+    {
+      "chapter": 14,
+      "sourceHash": "855f1aae68dd591bdf8926ee40872267b757b1c13aeeba3dd1e43ae9d86bdfda",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 96,
+          "end": 9264,
+          "alt": "Lona steadies a weary Vane as several tiny children bring fruit under the night sky.",
+          "clue": "Indeed you must go at once",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/lilith-modern-fantasy/ch14-representative"
+        }
+      ]
+    },
+    {
+      "chapter": 15,
+      "sourceHash": "93b70172063461088826ede3e621c87753fc56f433112be449dcccd59b9fadbd",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 105,
+          "end": 18462,
+          "alt": "Vane looks up from a moonlit hollow toward a tall veiled woman seated with a lantern, her face turned away.",
+          "clue": "Will you not come with me?",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/lilith-modern-fantasy/ch15-representative"
+        }
+      ]
+    },
+    {
+      "chapter": 16,
+      "sourceHash": "f070bab14a01dd91c4fcefd267f5c1f44d5b4c9cab22d7772d2a178ba2c0b2e1",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 104,
+          "end": 16403,
+          "alt": "A dark-haired woman in teal pauses at a moonlit doorway while skeletal dancers freeze behind her and Vane watches.",
+          "clue": "in the doorway stood a woman, perfect in form",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/lilith-modern-fantasy/ch16-representative"
+        }
+      ]
+    },
+    {
+      "chapter": 17,
+      "sourceHash": "ceacc307684d400f2da326f6636822b8080998d1d6dbf0132d1a2e4627a8d393",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 107,
+          "end": 13329,
+          "alt": "Vane watches a raven fly low past a broken carriage where a clothed skeletal couple stand together.",
+          "clue": "old man seemed to sink to the ground",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/lilith-modern-fantasy/ch17-representative"
+        }
+      ]
+    },
+    {
+      "chapter": 18,
+      "sourceHash": "45c45365d85beb0a43c5f4e139da352a841903bb56bb4abc9aa9e0cf0430880c",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 102,
+          "end": 16754,
+          "alt": "Vane gently covers a thin, dark-haired woman with his coat on a bed of leaves beneath a forest tree.",
+          "clue": "I spread a thick layer of pine-needles and dry leaves",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/lilith-modern-fantasy/ch18-representative"
+        }
+      ]
+    },
+    {
+      "chapter": 19,
+      "sourceHash": "ea5fc6c818f30a12b736391c751faaf65cdc710cc5a0c5d4cf7c536e5822fa2e",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 103,
+          "end": 10319,
+          "alt": "The recovered woman examines her long black hair beside the river as Vane gestures to the current.",
+          "clue": "brought a great armful of it round from behind her",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/lilith-modern-fantasy/ch19-representative"
+        }
+      ]
+    },
+    {
+      "chapter": 20,
+      "sourceHash": "23dba71ae5fd2e5115514dfe32632a72cf6d5ccd6f24ea26f429c24c1f0e1dbe",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 104,
+          "end": 8083,
+          "alt": "Vane follows the dark-haired woman across an open green slope, keeping several paces between them.",
+          "clue": "She was ascending a gentle slope before me",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/lilith-modern-fantasy/ch20-representative"
+        }
+      ]
+    },
+    {
+      "chapter": 21,
+      "sourceHash": "97505f4502f2454f6ce0d2bc6122cfc02caf88e10f1306449850faa0a1a26422",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 107,
+          "end": 6638,
+          "alt": "A white-clad mother runs with her baby as Vane reaches out from the path to help.",
+          "clue": "a white figure, clasping a child to her bosom",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/lilith-modern-fantasy/ch21-representative"
+        }
+      ]
+    },
+    {
+      "chapter": 22,
+      "sourceHash": "f70cbabf3789f8e350b10d7d2ffaa1c89f1edc96fb5f9cec2c0d5a9b8f1980ec",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 94,
+          "end": 7972,
+          "alt": "A spotless white leopardess walks at the heel of a flat black human silhouette while Vane watches across the lane.",
+          "clue": "the animal flashed into radiance",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/lilith-modern-fantasy/ch22-representative"
+        }
+      ]
+    },
+    {
+      "chapter": 23,
+      "sourceHash": "35a337d4fca5a2a37aecf2dc3c6310b529bd6839c09f3df86d8d9ac0442a4f86",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 105,
+          "end": 4486,
+          "alt": "Vane shields a frightened woman in a stone arch as a dark-spotted white leopardess darts past.",
+          "clue": "a huge leopard, its white skin dappled with many blots, darted across the archway",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/lilith-modern-fantasy/ch23-representative"
+        }
+      ]
+    },
+    {
+      "chapter": 24,
+      "sourceHash": "5e91e80e9d94158c86f6610e8dd70b437ab0ee6471cbe6987d088d47bdea5109",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 108,
+          "end": 6618,
+          "alt": "Vane looks up from the stone landing as a spotless white leopardess peeks over the stair and starts to back away.",
+          "clue": "there was the head of the shining creature I had seen following the Shadow",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/lilith-modern-fantasy/ch24-representative"
+        }
+      ]
+    },
+    {
+      "chapter": 25,
+      "sourceHash": "0201e2a3aa1cb06694cd32e31cb3f167385487ec27238642a90d4cb6ef04b408",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 100,
+          "end": 15238,
+          "alt": "A collared leopardess with wrapped paws waits behind the palace bars while Vane watches.",
+          "clue": "a huge leopardess, chained by a steel collar, with its mouth muzzled and its paws muffled",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/lilith-modern-fantasy/ch25-representative"
+        }
+      ]
+    },
+    {
+      "chapter": 26,
+      "sourceHash": "869c43e499bc8ed841e9c98b7ce9d9cb3b862351b8f1af9143a7d3a2d73f64db",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 102,
+          "end": 8275,
+          "alt": "Vane wakes unharmed as the princess stands over him and the spotted leopardess’s tail disappears through the moonlit doorway.",
+          "clue": "The princess was standing above me on the bed, looking out into the room",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/lilith-modern-fantasy/ch26-representative"
+        }
+      ]
+    },
+    {
+      "chapter": 27,
+      "sourceHash": "3e23bab5affc2ccb62ac6cec8d9605edd8750df7b1ffa87e7af93d73dd0a8ad0",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 107,
+          "end": 6772,
+          "alt": "The princess holds her robe closed at the palace entrance, faint scratches visible as Vane studies her uneasy smile.",
+          "clue": "her wounds were real",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/lilith-modern-fantasy/ch27-representative"
+        }
+      ]
+    },
+    {
+      "chapter": 28,
+      "sourceHash": "7de9ad7d4a10f804855ad84cd56ef4eabcaee50da2ae725c57d3ac753c182bd0",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 101,
+          "end": 6002,
+          "alt": "Soaked in the garden fountain, Vane looks up at a glossy black raven perched on the basin rim.",
+          "clue": "I rubbed the water out of my eyes, and saw the raven on the edge of a huge stone basin",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/lilith-modern-fantasy/ch28-representative"
+        }
+      ]
+    },
+    {
+      "chapter": 29,
+      "sourceHash": "6f6d9885a20039d8391ac945662465086b614bbce32c5e02696dae476759832b",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 103,
+          "end": 13709,
+          "alt": "Vane and Mr Raven watch a rain-soaked blue Persian cat bolt into the garden shrubs.",
+          "clue": "except a disreputable-looking cat that bolted into the shrubbery",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/lilith-modern-fantasy/ch29-representative"
+        }
+      ]
+    },
+    {
+      "chapter": 30,
+      "sourceHash": "d0d9caa6bc90e1a845115c853baaa8d7768b154c4e7cf1cc24224d2a92853f06",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 101,
+          "end": 8930,
+          "alt": "Adam, the same elderly librarian as Mr Raven, explains the children’s sheltering family to Vane beside the sunlit garden.",
+          "clue": "Her family is her absorbing charge",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/lilith-modern-fantasy/ch30-representative"
+        }
+      ]
+    },
+    {
+      "chapter": 31,
+      "sourceHash": "9c63bf2c2bd5fe726f70987e728e6900c39b55b3ccbd0666e14065196417d201",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 110,
+          "end": 9550,
+          "alt": "Vane looks up as the enormous silver-gray horse gallops from the rising moon and slows on the heath; a raven watches nearby.",
+          "clue": "the terrible horse",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/lilith-modern-fantasy/ch31-representative"
+        }
+      ]
+    },
+    {
+      "chapter": 32,
+      "sourceHash": "800b7dc632511f9e139a3b21e532081e763c5746da599f9b0f2a5c1598fe89b8",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 111,
+          "end": 10605,
+          "alt": "Cats led by a large gray cat charge between Vane and the wolves circling him and the horse.",
+          "clue": "a cloud of green eyes came down on their flank",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/lilith-modern-fantasy/ch32-representative"
+        }
+      ]
+    },
+    {
+      "chapter": 33,
+      "sourceHash": "f2ee7987224b0473a30d9016efde71c410b4ca31449627e274963d4c2bc2660f",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 104,
+          "end": 16200,
+          "alt": "Lona sits beside Vane under a tree and tells her story while the Little Ones settle into nests above them.",
+          "clue": "She came at length, sat down beside me",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/lilith-modern-fantasy/ch33-representative"
+        }
+      ]
+    },
+    {
+      "chapter": 34,
+      "sourceHash": "6e2fbe2eae18333a6d176f28f7ab251c099c1c9ec9a7e47a132eb3f2b9176df9",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 99,
+          "end": 11502,
+          "alt": "The Little Ones prepare for the journey with bundles and thorned aloe stalks as Lona and the recovered princess watch.",
+          "clue": "the children chattered of nothing but Bulika",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/lilith-modern-fantasy/ch34-representative"
+        }
+      ]
+    },
+    {
+      "chapter": 35,
+      "sourceHash": "cc19ea587a623a18f93102bf0f69046a141583bf4dbb2ae4b2fe53bc0533db69",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 113,
+          "end": 9969,
+          "alt": "A child riding in hay on an elephant reaches to pat its trunk while Vane and Lona walk with the Little Ones.",
+          "clue": "Nosy dear, I am digging you out of the mountain",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/lilith-modern-fantasy/ch35-representative"
+        }
+      ]
+    },
+    {
+      "chapter": 36,
+      "sourceHash": "6687c8231aa1411faa5895e0ea8f6ce20cbd6bf254bf547bf0a7218dac7c9edb",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 107,
+          "end": 9050,
+          "alt": "Vane and Lona pause at dawn and look toward the distant towers of Bulika as the Little Ones follow.",
+          "clue": "Mother and daughter must meet",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/lilith-modern-fantasy/ch36-representative"
+        }
+      ]
+    },
+    {
+      "chapter": 37,
+      "sourceHash": "dffcd76eadd9ed55b7dc25391f8c32915367483970500d8a878e9c2d7fbe80d8",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 98,
+          "end": 5584,
+          "alt": "The Little Ones gather tenderly around the still Lona on the grass while Vane watches in grief.",
+          "clue": "they bore her away: she would not wake",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/lilith-modern-fantasy/ch37-representative"
+        }
+      ]
+    },
+    {
+      "chapter": 38,
+      "sourceHash": "b97d0ebabdff506509ac0828510819a716061eaf892e55ceb31b9b766b1d36d3",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 114,
+          "end": 15272,
+          "alt": "Luva offers fruit to the hungry princess as Vane kneels to comfort the child after her finger is pinched.",
+          "clue": "a little girl go up to her",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/lilith-modern-fantasy/ch38-representative"
+        }
+      ]
+    },
+    {
+      "chapter": 39,
+      "sourceHash": "da7af1053b801fca51d4357602781cd3ea66a3f1d8ee969685a93a073f24bbc4",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 98,
+          "end": 22482,
+          "alt": "Sleeping Little Ones lie safe as translucent cats drift silently through the attic air while Vane and Mara watch.",
+          "clue": "all the air, they said, inside and out, was full of cats",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/lilith-modern-fantasy/ch39-representative"
+        }
+      ]
+    },
+    {
+      "chapter": 40,
+      "sourceHash": "9cf299c4cdc5d0dcbf10432e31f1215f9fb202b44b3921df4b9524b436611712",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 106,
+          "end": 23756,
+          "alt": "Children watch rain and the streams of tears on the sleeping princess’s cheeks as Mara explains.",
+          "clue": "Look at the rivers of the sky",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/lilith-modern-fantasy/ch40-representative"
+        }
+      ]
+    },
+    {
+      "chapter": 41,
+      "sourceHash": "b15f9cac8e32be6e2d011a6e01b58c52de223fbba9b36c1e1e238a90faf63938",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 97,
+          "end": 7560,
+          "alt": "Vane asks Eve to forgive him and let him sleep near Lona as Adam explains the next errand.",
+          "clue": "The couch next to Lona is the one already prepared for you",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/lilith-modern-fantasy/ch41-representative"
+        }
+      ]
+    },
+    {
+      "chapter": 42,
+      "sourceHash": "cfc94a70bb8f4d7ddd2e27841e496dccd59753f7a395ce9b98b4c8e8821fde14",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 105,
+          "end": 11252,
+          "alt": "Vane speaks compassionately with a weeping gray-haired man and points him toward Mara’s cottage.",
+          "clue": "I am young enough to desire to live",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/lilith-modern-fantasy/ch42-representative"
+        }
+      ]
+    }
+  ]
+}
