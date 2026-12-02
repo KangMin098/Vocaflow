@@ -29,6 +29,24 @@ describe('reviewed local complete-work input', () => {
   it('rejects a stale complete-source hash', () => {
     expect(() => prepareReviewedLocalBook({ ...fixture(), body: fixture().body + 'Added ending.' })).toThrow('source hash mismatch')
   })
+  it('preserves separately acquired original tales without inventing one HTTP source hash', () => {
+    const input = fixture()
+    input.provenance = { provider: 'scp_wiki', providerSourceId: 'original-two-tales', rawSources: [
+      { sourceUrl: 'https://example.org/tale-one', rawSha256: sha('first raw HTTP body'), fetchedAt: '2026-11-28T23:59:00Z' },
+      { sourceUrl: 'https://example.org/tale-two', rawSha256: sha('second raw HTTP body'), fetchedAt: '2026-11-29T00:00:00Z' },
+    ] }
+    const result = prepareReviewedLocalBook(input)
+    expect(result.provenance.rawSha256).toBeUndefined()
+    expect(result.provenance.rawSources).toEqual(input.provenance.rawSources)
+    expect(result.raw.fetched_at).toEqual(input.fetchedAt)
+  })
+  it('rejects a missing individual receipt hash and a falsely early collection acquisition time', () => {
+    const input = fixture()
+    input.provenance = { provider: 'scp_wiki', providerSourceId: 'two-tales', rawSources: [{ sourceUrl: 'https://example.org/tale', rawSha256: '', fetchedAt: '2026-11-30T00:00:00Z' }] }
+    expect(() => prepareReviewedLocalBook(input)).toThrow('invalid acquired source receipt')
+    input.provenance.rawSources![0]!.rawSha256 = sha('raw body')
+    expect(() => prepareReviewedLocalBook(input)).toThrow('last acquired source')
+  })
   it('rejects omitted stage directions between reviewed units', () => {
     const input = fixture(); input.units[0]!.end -= 27
     expect(() => prepareReviewedLocalBook(input)).toThrow()

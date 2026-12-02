@@ -17,7 +17,12 @@ export interface ReviewedLocalBookInput {
   fetchedAt: Date
   body: string
   bodySha256: string
-  provenance: { provider: string; providerSourceId: string; rawSha256: string }
+  provenance: {
+    provider: string
+    providerSourceId: string
+    rawSha256?: string
+    rawSources?: { sourceUrl: string; rawSha256: string; fetchedAt: string }[]
+  }
   units: {
     key: string
     title: string
@@ -42,7 +47,13 @@ export function prepareReviewedLocalBook(input: ReviewedLocalBookInput) {
   requireValue(/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(input.workId), 'invalid work identity')
   requireValue(input.title.trim() && input.language.trim() && input.license.trim(), 'missing bibliography')
   requireValue(hashPattern.test(input.bodySha256) && sha(input.body) === input.bodySha256, 'source hash mismatch')
-  requireValue(hashPattern.test(input.provenance.rawSha256), 'missing acquired-source hash')
+  const sourceList = input.provenance.rawSources
+  requireValue(input.provenance.rawSha256 ? hashPattern.test(input.provenance.rawSha256) : sourceList && sourceList.length > 0, 'missing acquired-source hash')
+  if (sourceList) {
+    requireValue(sourceList.length > 0 && new Set(sourceList.map(source => source.sourceUrl)).size === sourceList.length, 'duplicate or empty acquired sources')
+    for (const source of sourceList) requireValue(/^https?:\/\//.test(source.sourceUrl) && hashPattern.test(source.rawSha256) && Number.isFinite(Date.parse(source.fetchedAt)), 'invalid acquired source receipt')
+    requireValue(Math.max(...sourceList.map(source => Date.parse(source.fetchedAt))) === input.fetchedAt.getTime(), 'whole-work acquisition time must match its last acquired source')
+  }
   requireValue(input.provenance.provider.trim() && input.provenance.providerSourceId.trim(), 'missing parent provenance')
   requireValue(/^https?:\/\//.test(input.sourceUrl), 'invalid source URL')
   requireValue(Number.isFinite(input.fetchedAt.getTime()), 'invalid acquisition time')
