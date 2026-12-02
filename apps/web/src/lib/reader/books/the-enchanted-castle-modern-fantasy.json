@@ -1,0 +1,148 @@
+{
+  "bookId": "180e6369-a980-46a1-b579-a9df3a08ba54",
+  "productionCoverage": {
+    "complete": false,
+    "acceptedCuts": 8,
+    "totalChapters": 12,
+    "sourceBodyChanged": false,
+    "caption": "12장 중 8장 대표 삽화 · 4장 원문 유지 · 전 113쪽 삽화 미완성",
+    "heldChapters": [
+      5,
+      7,
+      8,
+      10
+    ],
+    "typesetPageCount": 113,
+    "catalogPublicationStatus": "ready"
+  },
+  "chapters": [
+    {
+      "chapter": 1,
+      "sourceHash": "411ad1074d548d364cd95751c54348c663bb47b442e9b8b8a5061236ed76af06",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 92,
+          "end": 31592,
+          "alt": "Gerald, Jimmy and Kathleen pause beneath a fern-covered stone arch and peer down a sunlit, mossy passage toward a dark second arch.",
+          "clue": "The narrow passage ended in a round arch all fringed with ferns and creepers.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/the-enchanted-castle-modern-fantasy/ch01-representative"
+        }
+      ]
+    },
+    {
+      "chapter": 2,
+      "sourceHash": "d7c824f76415a40d4a6b53f0b238585487c34e03872c09c210f966ae7d001340",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 92,
+          "end": 25711,
+          "alt": "Gerald, Jimmy and Kathleen stare at an empty velvet-draped space in the jewel room after Mabel disappears with the ring.",
+          "clue": "\"Forty-seven, forty-eight, forty-nine, fifty!\" said Gerald, and they opened their eyes.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/the-enchanted-castle-modern-fantasy/ch02-representative"
+        }
+      ]
+    },
+    {
+      "chapter": 3,
+      "sourceHash": "f4ac11253a72013c0d3dc67ef6fe2ad8ce07f830d008ce6a8c9e12e6e34f0f1e",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 92,
+          "end": 33545,
+          "alt": "Three children sit beneath white marble arches, turning toward the empty space where their invisible friend is speaking.",
+          "clue": "Those of my readers who have gone about much with an invisible companion will not need to be told how awkward the whole business is.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/the-enchanted-castle-modern-fantasy/ch03-representative"
+        }
+      ]
+    },
+    {
+      "chapter": 4,
+      "sourceHash": "8c37c109aaf1dc33c74df61b4d959d0093a1bebbcab23424b69f3c1a9b311c1b",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 92,
+          "end": 25647,
+          "alt": "Mabel stands in the doorway as Jimmy and Kathleen try to act casual around the empty space occupied by invisible Gerald.",
+          "clue": "The difficulty was not only that Gerald had got",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/the-enchanted-castle-modern-fantasy/ch04-representative"
+        }
+      ]
+    },
+    {
+      "chapter": 6,
+      "sourceHash": "3f5875e8d550f45c9231fe29890c140f732b2ec833d4d60da8c43a3b165b585a",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 92,
+          "end": 34036,
+          "alt": "Gerald reads the newspaper aloud while Jimmy, Kathleen and Mabel react to its report.",
+          "clue": "Johnson was the hero of the hour.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/the-enchanted-castle-modern-fantasy/ch06-representative"
+        }
+      ]
+    },
+    {
+      "chapter": 9,
+      "sourceHash": "02e90e477b8392c02915a3a6f6271745d6f91607b6c580bde76a22a1a651251a",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 92,
+          "end": 29798,
+          "alt": "Mabel and Kathleen abruptly turn from the doll tea table toward a bright garden doorway, their expressions puzzled.",
+          "clue": "There is a curtain, thin as gossamer, clear as glass, strong as iron, that hangs forever between the world of magic and the world that seems to us to be real.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/the-enchanted-castle-modern-fantasy/ch09-representative"
+        }
+      ]
+    },
+    {
+      "chapter": 11,
+      "sourceHash": "adad07d0198438b9ecf488f39bb1bc00fd3507071b9796c69a854778954a42da",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 94,
+          "end": 33882,
+          "alt": "The four children exchange a conspiratorial smile among the sunlit castle visitors and flowered stone archways.",
+          "clue": "It was show-day at Yalding Castle, and it seemed",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/the-enchanted-castle-modern-fantasy/ch11-representative"
+        }
+      ]
+    },
+    {
+      "chapter": 12,
+      "sourceHash": "f877de0f99163ed069ad19cba8b83ea9206dfc4b299a392b947c468a26d298cc",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 94,
+          "end": 24221,
+          "alt": "Mabel and Jimmy lead Lord Yalding through the ancestral hall as he looks around in bewilderment.",
+          "clue": "It would be interesting, no doubt, to describe the feelings of Lord Yalding as he followed Mabel and Jimmy through his ancestral halls, but I have no means of knowing at all what he felt.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/the-enchanted-castle-modern-fantasy/ch12-representative"
+        }
+      ]
+    }
+  ]
+}

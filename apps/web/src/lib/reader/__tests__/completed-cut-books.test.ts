@@ -11,9 +11,10 @@ import { stripLeadingChapterMarker } from '../chapter-marker'
 import northangerAbbey from '../books/northanger-abbey.json'
 import anneOfAvonlea from '../books/anne-of-avonlea.json'
 import farFromMaddingCrowd from '../books/far-from-the-madding-crowd.json'
+import enchantedCastle from '../books/the-enchanted-castle-modern-fantasy.json'
 import lilith from '../books/lilith-modern-fantasy.json'
 
-const books = [{ book: farFromMaddingCrowd, slug: 'far-from-the-madding-crowd', total: 57, pending: 58, cuts: 57 }, { book: anneOfAvonlea, slug: 'anne-of-avonlea', total: 30, pending: 11, cuts: 46 }, { book: northangerAbbey, slug: 'northanger-abbey', total: 31, pending: 32, cuts: 44 }, { book: lilith, slug: 'lilith-modern-fantasy', total: 47, pending: 43, cuts: 46 }]
+const books = [{ book: enchantedCastle, slug: 'the-enchanted-castle-modern-fantasy', total: 12, pending: 5, cuts: 8 }, { book: farFromMaddingCrowd, slug: 'far-from-the-madding-crowd', total: 57, pending: 58, cuts: 57 }, { book: anneOfAvonlea, slug: 'anne-of-avonlea', total: 30, pending: 11, cuts: 46 }, { book: northangerAbbey, slug: 'northanger-abbey', total: 31, pending: 32, cuts: 44 }, { book: lilith, slug: 'lilith-modern-fantasy', total: 47, pending: 43, cuts: 46 }]
 for (const { book, slug, total, pending, cuts } of books) {
   it(`${slug} exposes partial chapter representatives without declaring the full book complete`, () => {
     expect(book.chapters.reduce((sum, chapter) => sum + chapter.pages.length, 0)).toBe(cuts)
@@ -42,6 +43,19 @@ it('covers all57registered Madding Crowd chapters with representatives without c
   expect(farFromMaddingCrowd.chapters.map(chapter => chapter.chapter)).toEqual(Array.from({ length: 57 }, (_, index) => index + 1))
   expect(farFromMaddingCrowd.productionCoverage).toMatchObject({ complete: false, representativeChaptersComplete: true, acceptedCuts: 57, totalChapters: 57, sourceBodyChanged: false })
   expect(reviewedBookIllustrationStatus(farFromMaddingCrowd.bookId, 57)).toMatchObject({ status: 'in_progress', representative: true, chapters: 57, total: 57 })
+})
+
+it('keeps the four held Enchanted Castle chapters intact without image requests', () => {
+  expect(enchantedCastle.productionCoverage).toMatchObject({ complete: false, acceptedCuts: 8, totalChapters: 12, typesetPageCount: 113, heldChapters: [5, 7, 8, 10], catalogPublicationStatus: 'ready' })
+  expect(enchantedCastle.chapters.map(chapter => chapter.chapter)).toEqual([1, 2, 3, 4, 6, 9, 11, 12])
+  for (const chapter of [5, 7, 8, 10]) {
+    const source = JSON.parse(readFileSync(resolve(`src/lib/reader/__fixtures__/illustrated-books/the-enchanted-castle-modern-fantasy-ch${chapter}.json`), 'utf8'))
+    const paragraphs = buildParagraphsFromContent(source.content, source.paragraph_offsets)
+    expect(createHash('sha256').update(source.content).digest('hex')).toBe(source.content_hash)
+    expect(paragraphs.flatMap(p => p.sentences).length).toBeGreaterThan(0)
+    expect(resolveReviewedBookIllustrations(enchantedCastle.bookId, chapter, source.content, source.content_hash, paragraphs)).toEqual([])
+    for (const size of [480, 720]) expect(existsSync(resolve(`public/reading-illustrations/the-enchanted-castle-modern-fantasy/ch${String(chapter).padStart(2, '0')}-representative-${size}.webp`))).toBe(false)
+  }
 })
 
 it('retains Lilith43 as original prose between accepted chapters42and44', () => {

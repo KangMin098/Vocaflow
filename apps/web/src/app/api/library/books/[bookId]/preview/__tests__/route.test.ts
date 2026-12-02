@@ -100,6 +100,7 @@ it.each([
   'northanger-abbey',
   'anne-of-avonlea',
   'far-from-the-madding-crowd',
+  'the-enchanted-castle-modern-fantasy',
   'lilith-modern-fantasy',
 ])('prepares %s preview against its actual source without exposing an unpublished book', async slug => {
   const definition = JSON.parse(readFileSync(resolve(`src/lib/reader/books/${slug}.json`), 'utf8'))
@@ -129,4 +130,14 @@ it('reports a failed read as unavailable and rejects malformed IDs without query
   vi.clearAllMocks()
   expect((await GET(new Request('http://localhost'), { params: { bookId: 'private-text-id' } })).status).toBe(404)
   expect(mocks.createClient).not.toHaveBeenCalled()
+})
+
+it('does not expose the ready Enchanted Castle through its prepared sample', async () => {
+  const id = '180e6369-a980-46a1-b579-a9df3a08ba54'
+  // The published/safe query excludes the actual ready catalog row.
+  result.data = null
+  expect((await GET(new Request('http://localhost'), { params: { bookId: id } })).status).toBe(404)
+  expect(filters).toEqual([['id', id], ['status', 'published'], ['copyright_safe_in_kr', true]])
+  expect(mocks.getChapterContent).not.toHaveBeenCalled()
+  expect(mocks.listChapters).not.toHaveBeenCalled()
 })

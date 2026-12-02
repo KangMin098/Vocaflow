@@ -9,6 +9,7 @@ import magicCity from './public-samples/the-magic-city-ch1.json'
 import northangerAbbey from './public-samples/northanger-abbey-ch1.json'
 import anneOfAvonlea from './public-samples/anne-of-avonlea-ch1.json'
 import farFromMaddingCrowd from './public-samples/far-from-the-madding-crowd-ch1.json'
+import enchantedCastle from './public-samples/the-enchanted-castle-modern-fantasy-ch1.json'
 import lilithModernFantasy from './public-samples/lilith-modern-fantasy-ch1.json'
 import reviewedAntimemeticsOriginalFirstCycle from './public-samples/antimemetics-original-first-cycle-ch1.json'
 import reviewedDearBrutus from './public-samples/dear-brutus-ch1.json'
@@ -30,6 +31,7 @@ const samples: ReadonlyMap<string, ChapterContent> = new Map<string, ChapterCont
   ['492ba39d-e4ed-4242-847c-8f18416d6a76', northangerAbbey],
   ['ce538c3a-e7d2-4c34-8630-49a2226b178e', anneOfAvonlea],
   ['a1400815-1c2a-4fae-a966-cf449f0fd043', farFromMaddingCrowd],
+  ['180e6369-a980-46a1-b579-a9df3a08ba54', enchantedCastle],
   ['377e188e-c8e7-4c55-9ce8-5eb31ec124dd', lilithModernFantasy],
   ['8cd9f3d4-6330-405a-bff9-3020f6c6a434', reviewedAntimemeticsOriginalFirstCycle],
   ['36941bfa-3402-420e-9b28-231f673f885a', reviewedDearBrutus],
