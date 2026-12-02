@@ -71,8 +71,24 @@ describe('reviewed illustration styles', () => {
     expect(paragraphs.length).toBeGreaterThan(0)
   })
 
+  it('completes Odyssey film chapter 21 without losing its source or navigation', () => {
+    const source = JSON.parse(readFileSync(resolve('src/lib/reader/__fixtures__/illustrated-books/the-odyssey-ch21.json'), 'utf8'))
+    const paragraphs = buildParagraphsFromContent(source.content, source.paragraph_offsets)
+    const definition = odysseyFilm.chapters.find(chapter => chapter.chapter === 21)!
+    const pages = resolveReviewedBookIllustrations(odysseyFilm.bookId, 21, source.content, source.content_hash, paragraphs, 'film')
+    expect(definition.basis).toBe('typeset')
+    expect(pages.map(page => page.number)).toEqual([1, 2, 3, 4, 5, 6, 7, 8])
+    expect(pages.every(page => Boolean(page.imageBase))).toBe(true)
+    expect(pages[3].imageBase).toBe('/reading-illustrations/the-odyssey-film-2026/ch21-p04')
+    const text = pages.flatMap(page => sliceIllustratedParagraphs(paragraphs, page))
+      .flatMap(paragraph => paragraph.sentences.map(sentence => sentence.parts.map(part => part.text).join(''))).join(' ')
+    expect(normalized(text)).toBe(normalized(source.content.slice(source.content.indexOf('\n\n') + 2)))
+    const nav = illustratedSceneNavigation('current', 21, [{ textId: 'current', chapterIdx: 21 }], reviewedIllustratedChapterEdges(odysseyFilm.bookId, 'film'), pages, 4)
+    expect(nav.previous).toEqual({ textId: 'current', number: 3 })
+    expect(nav.next).toEqual({ textId: 'current', number: 5 })
+  })
+
   it.each([
-    ['the-odyssey', odysseyFilm, 21, 4],
     ['great-expectations', greatExpectationsFilm, 1, 2],
     ['great-expectations', greatExpectationsFilm, 37, 5],
   ] as const)('keeps %s held prose, IDs and both navigation directions (case %#)', (slug, book, chapterIndex, heldNumber) => {
@@ -97,7 +113,7 @@ describe('reviewed illustration styles', () => {
       expect(nav(heldNumber).next).toEqual({ textId: 'current', number: heldNumber + 1 })
       expect(nav(heldNumber + 1).previous).toEqual({ textId: 'current', number: heldNumber })
     }
-    expect(reviewedBookIllustrationStatus(book.bookId, slug === 'the-odyssey' ? 24 : 59)?.status).toBe('in_progress')
+    expect(reviewedBookIllustrationStatus(book.bookId, 59)?.status).toBe('in_progress')
   })
 
   it('preserves both original sections in Les Miserables stored chapter 130', () => {
