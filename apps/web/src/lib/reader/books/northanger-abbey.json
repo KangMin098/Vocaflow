@@ -2,12 +2,12 @@
   "bookId": "492ba39d-e4ed-4242-847c-8f18416d6a76",
   "productionCoverage": {
     "complete": false,
-    "acceptedCuts": 69,
+    "acceptedCuts": 72,
     "totalChapters": 31,
     "sourceBodyChanged": false,
-    "caption": "31장에 검수 대표 삽화 69컷 연결 · 원래 조판 68/139쪽 · 1컷 시각 보류",
+    "caption": "31장에 검수 대표 삽화 72컷 연결 · 원래 조판 71/139쪽 · 1컷 시각 보류",
     "plannedPages": 139,
-    "acceptedNativePages": 68,
+    "acceptedNativePages": 71,
     "heldCuts": [
       "ch08-catherine-whispers-to-isabella"
     ]
@@ -562,7 +562,7 @@
         {
           "number": 1,
           "start": 93,
-          "end": 13498,
+          "end": 10980,
           "alt": "Catherine walks beside the Avon with Henry and Eleanor on Beechen Cliff, comparing the green landscape with the south of France she has encountered in books.",
           "clue": "They determined on walking round Beechen Cliff",
           "imagePosition": "center",
@@ -570,6 +570,15 @@
         },
         {
           "number": 2,
+          "start": 10981,
+          "end": 13498,
+          "alt": "Henry discusses foreground and distance with Catherine during the Beechen Cliff walk; Eleanor listens beside them.",
+          "clue": "He talked of foregrounds, distances, and second distances",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/northanger-abbey/ch14-catherine-learns-picturesque"
+        },
+        {
+          "number": 3,
           "start": 13500,
           "end": 18843,
           "alt": "During the Beechen Cliff walk, Henry corrects Eleanor's mistaken alarm about a London riot: Catherine had only been discussing an upcoming Gothic novel.",
@@ -587,11 +596,20 @@
         {
           "number": 1,
           "start": 93,
-          "end": 17882,
+          "end": 7955,
           "alt": "In the Thorpes' parlour, Isabella tells Catherine that she and James are engaged; Catherine receives the news with wonder and joy.",
           "clue": "Never had Catherine listened to anything so full of interest, wonder, and joy.",
           "imagePosition": "center",
           "imageBase": "/reading-illustrations/northanger-abbey/ch15-catherine-hears-of-engagement"
+        },
+        {
+          "number": 2,
+          "start": 7956,
+          "end": 17882,
+          "alt": "In the Thorpes' parlour, Catherine tells Isabella she hopes they will live near Fullerton, and Isabella warmly agrees.",
+          "clue": "You must settle near Fullerton.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/northanger-abbey/ch15-catherine-and-isabella-plan-near-fullerton"
         }
       ]
     },
@@ -603,11 +621,20 @@
         {
           "number": 1,
           "start": 93,
-          "end": 15301,
+          "end": 14010,
           "alt": "At a Bath assembly, Henry asks Catherine whether Isabella would object to dancing because Captain Tilney would like to be introduced to her.",
           "clue": "Henry's requesting to know, if she thought her friend, Miss Thorpe, would have any objection to dancing, as his brother would be most happy to be introduced to her.",
           "imagePosition": "center",
           "imageBase": "/reading-illustrations/northanger-abbey/ch16-henry-introduces-captain"
+        },
+        {
+          "number": 2,
+          "start": 14012,
+          "end": 15301,
+          "alt": "In the Thorpes' parlour, Catherine quietly objects when Isabella and Mrs. Thorpe imply that Mr. Morland has been ungenerous about James's future income.",
+          "clue": "Catherine was hurt by these insinuations.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/northanger-abbey/ch16-catherine-defends-father-over-income"
         }
       ]
     },
