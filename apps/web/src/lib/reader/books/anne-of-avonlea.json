@@ -1,0 +1,496 @@
+{
+  "bookId": "ce538c3a-e7d2-4c34-8630-49a2226b178e",
+  "productionCoverage": {
+    "complete": false,
+    "acceptedCuts": 46,
+    "totalChapters": 30,
+    "sourceBodyChanged": false,
+    "caption": "검수한 완료 컷부터 연결한 부분 삽화 판본"
+  },
+  "chapters": [
+    {
+      "chapter": 1,
+      "sourceHash": "b0723938ef9f9bff0a1492463eae0d09c148df1d53f525ff738749ba281c315f",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 111,
+          "end": 3856,
+          "alt": "Anne has just risen in bewilderment as Mr. Harrison vaults the fence after the Jersey cow breaks into Green Gables yard; establishes new teaching-year Avonlea and a comic neighbor conflict.",
+          "clue": "He bounced over the fence without waiting to open the gate, and angrily confronted astonished Anne, who had risen to her feet and stood looking at him in some bewilderment.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-avonlea/ch01-p01"
+        },
+        {
+          "number": 2,
+          "start": 3857,
+          "end": 8868,
+          "alt": "John Henry leaves the Harrison household with the food basket his mother sent for Monday, contrasting his relief with Harrison’s irregular meals.",
+          "clue": "John Henry mournfully averred that he would have starved to death if it wasn't that he got home on Sundays and got a good filling up, and that his mother always gave him a basket of \"grub\" to take back with him on Monday mornings.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-avonlea/ch01-p02"
+        },
+        {
+          "number": 3,
+          "start": 8870,
+          "end": 9704,
+          "alt": "Anne’s quick retort about her red hair leaves the bald, angry farmer momentarily speechless.",
+          "clue": "\"I'd rather have red hair than none at all, except a little fringe round my ears,\" she flashed.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-avonlea/ch01-p03"
+        },
+        {
+          "number": 4,
+          "start": 9706,
+          "end": 12840,
+          "alt": "Anne secures the Jersey in the milking pen after promising Harrison she will keep her out of his oats; he walks off, still grumbling.",
+          "clue": "Grievously disturbed in mind, Anne marched across the yard and shut the naughty Jersey up in the milking pen.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-avonlea/ch01-p04"
+        },
+        {
+          "number": 5,
+          "start": 12842,
+          "end": 18530,
+          "alt": "Rachel tells her cow-chasing story while Anne and Marilla share a furtive amused smile.",
+          "clue": "Anne and Marilla furtively exchanged amused smiles.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-avonlea/ch01-p05"
+        },
+        {
+          "number": 6,
+          "start": 18532,
+          "end": 18821,
+          "alt": "Anne lights up at the news that Priscilla Grant will teach at Carmody; Marilla smiles at her reaction while Rachel remains off-frame as the speaker.",
+          "clue": "\"Yes, indeed.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-avonlea/ch01-p06"
+        }
+      ]
+    },
+    {
+      "chapter": 2,
+      "sourceHash": "913d8a6e6f451984bfe9713e46ff4ca9be29ccf635a95ff916bcae26986ff539",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 134,
+          "end": 5925,
+          "alt": "Anne and Diana pass the shabby Avonlea hall in the buggy while planning the Improvement Society’s first project.",
+          "clue": "\"The very first thing we ought to do when we get started is to have that hall painted,\" said Diana, as they drove past the Avonlea hall, a rather shabby building set down in a wooded hollow, with spruce trees hooding it about on all sides.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-avonlea/ch02-p01"
+        },
+        {
+          "number": 2,
+          "start": 5927,
+          "end": 6540,
+          "alt": "Diana runs first and Anne chases the looping Jersey back toward the open fence gap.",
+          "clue": "Diana did run.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-avonlea/ch02-p02"
+        },
+        {
+          "number": 3,
+          "start": 6542,
+          "end": 10628,
+          "alt": "Anne impulsively offers Dolly for sale beside the Shearer buggy; Jim leads the cow away while Diana stands with the flushed, dishevelled Anne.",
+          "clue": "\"I'll sell her to you now, if you want her,\" said her flushed and dishevelled owner.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-avonlea/ch02-p03"
+        },
+        {
+          "number": 4,
+          "start": 10629,
+          "end": 11102,
+          "alt": "Anne packs the pink-iced nut cake as a peace offering after deciding to take responsibility; Marilla watches from the Green Gables kitchen.",
+          "clue": "Anne thought that cake ought to soften the heart of any man, especially one who had to do his own cooking, and she promptly popped it into a box.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-avonlea/ch02-p04"
+        }
+      ]
+    },
+    {
+      "chapter": 3,
+      "sourceHash": "6fa3d96bef4c7ab8946627bb8c00206a2504c00e63132609f2b71af9bc7927c9",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 113,
+          "end": 4601,
+          "alt": "Anne sits in a dusty chair while Ginger the caged parrot insults her; Mr. Harrison is embarrassed and glares at the bird.",
+          "clue": "\"Bless my soul, what's that redheaded snippet coming here for?\"",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-avonlea/ch03-p01"
+        },
+        {
+          "number": 2,
+          "start": 4602,
+          "end": 6951,
+          "alt": "Anne leans forward and tells Mr. Harrison she found his cow still in her pen; he sits stunned as Ginger is carried into the next room.",
+          "clue": "I found my cow still shut up in the pen.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-avonlea/ch03-p02"
+        },
+        {
+          "number": 3,
+          "start": 6953,
+          "end": 12200,
+          "alt": "Anne pours tea for Mr. Harrison at his kitchen table beside the shared nut cake; Ginger watches grumpily from his cage as they begin to reconcile.",
+          "clue": "Well, I'll tell you what, miss, you must help me eat it.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-avonlea/ch03-p03"
+        },
+        {
+          "number": 4,
+          "start": 12202,
+          "end": 13312,
+          "alt": "Anne returns to Green Gables at twilight and happily tells Marilla about her visit; Marilla listens with relief after worrying about the long absence.",
+          "clue": "Anne ran home blithely and recounted her adventures to Marilla, who had been not a little alarmed by her long absence and was on the point of starting out to look for her.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-avonlea/ch03-p04"
+        }
+      ]
+    },
+    {
+      "chapter": 4,
+      "sourceHash": "19b26a4a6b4bddc88568c2be3115f304097072c02ecb145fc433fa863c9b197d",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 111,
+          "end": 4565,
+          "alt": "At the Birch Path fence, Anne reacts with dismay to Jane’s matter-of-fact plan to punish pupils; Gilbert listens as the three friends discuss teaching.",
+          "clue": "Oh, Jane, you wouldn't,\" cried Anne, shocked.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-avonlea/ch04-p01"
+        },
+        {
+          "number": 2,
+          "start": 4567,
+          "end": 8694,
+          "alt": "After Jane’s teasing remark, Anne and Gilbert exchange bashful smiles while Jane notices, hinting at their shared school memory.",
+          "clue": "Gilbert and Anne looked at each other and smiled rather foolishly.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-avonlea/ch04-p02"
+        },
+        {
+          "number": 3,
+          "start": 8696,
+          "end": 8988,
+          "alt": "On the first morning of school, pale and anxious Anne asks Marilla if she might fail while sipping the ginger tea Marilla prepared.",
+          "clue": "Marilla, what if I fail!",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-avonlea/ch04-p03"
+        }
+      ]
+    },
+    {
+      "chapter": 5,
+      "sourceHash": "b3718e6c09f3c18a9808261d3eb9cfdce07e99142fb9e55ed2e7f39c630fbcd3",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 119,
+          "end": 5392,
+          "alt": "Anne arrives at the Avonlea schoolhouse on her first morning as teacher and faces the seated rows of curious pupils.",
+          "clue": "The preceding teacher had trained the children to be in their places at her arrival, and when Anne entered the schoolroom she was confronted by prim rows of \"shining morning faces\" and bright, inquisitive eyes.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-avonlea/ch05-p01"
+        },
+        {
+          "number": 2,
+          "start": 5393,
+          "end": 7977,
+          "alt": "Anne and Paul Irving exchange a first spontaneous smile across the front desk; his dark-blue eyes and chestnut curls establish the new pupil’s visual ID.",
+          "clue": "With a quick interchange of smiles Anne and Paul were fast friends forever before a word had passed between them.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-avonlea/ch05-p02"
+        },
+        {
+          "number": 3,
+          "start": 7979,
+          "end": 10934,
+          "alt": "At the end of Anne’s first school day, Mrs. H. B. Donnell confronts the tired young teacher in her elaborate pale-blue silk, white feathered hat, dotted veil and jewelry.",
+          "clue": "The newcomer was gorgeously arrayed in a pale blue summer silk, puffed, frilled, and shirred wherever puff, frill, or shirring could possibly be placed.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-avonlea/ch05-p03"
+        },
+        {
+          "number": 4,
+          "start": 10935,
+          "end": 13197,
+          "alt": "After school, Paul shyly offers Anne a small cluster of wild rice lilies at the foot of the Birch Path hill; it lifts her first-day discouragement.",
+          "clue": "He held out to her a cluster of the dainty little wild orchids which Avonlea children called \"rice lilies.\"",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-avonlea/ch05-p04"
+        }
+      ]
+    },
+    {
+      "chapter": 6,
+      "sourceHash": "a01a25df1da60703daa1747bb89cccd6aadeed7dac181f582bfd7783eb42a293",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 140,
+          "end": 5944,
+          "alt": "Anne and Diana ride behind a plump brown pony along the red island road through September woods, content in the fine day.",
+          "clue": "But just this minute I'm well content to be Anne Shirley, Avonlea schoolma'am, driving over a road like this on such a sweet, friendly day.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-avonlea/ch06-p01"
+        },
+        {
+          "number": 2,
+          "start": 5945,
+          "end": 7885,
+          "alt": "At the Barry parlour meeting, Anne records the unanimous decision to raise a subscription for repairing and painting the Avonlea hall.",
+          "clue": "Anne gravely recorded it in her minutes.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-avonlea/ch06-p02"
+        },
+        {
+          "number": 3,
+          "start": 7886,
+          "end": 10120,
+          "alt": "Anne and Diana describe the hall-improvement subscription to the Andrews sisters; Eliza sews patchwork with a frown while Catherine listens smiling and crochets lace.",
+          "clue": "Eliza listened with a frown and Catherine with a smile, as the girls explained their errand.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-avonlea/ch06-p03"
+        },
+        {
+          "number": 4,
+          "start": 10121,
+          "end": 13658,
+          "alt": "Catherine runs from the Andrews pasture to catch Anne and Diana’s pony-drawn buggy, breathless and waving before offering two quarters for the hall.",
+          "clue": "As they rounded the curve below the beech wood a plump figure came speeding over Mr. Andrews' pasture, waving to them excitedly.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-avonlea/ch06-p04"
+        },
+        {
+          "number": 5,
+          "start": 13659,
+          "end": 19005,
+          "alt": "Anne and Diana help the flustered Mr. Daniel Blair make a cake in his kitchen; Anne mixes batter, Diana beats eggs, and Blair gathers ingredients with his apron streaming.",
+          "clue": "He got me another apron, and Diana beat the eggs and I mixed the cake.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-avonlea/ch06-p05"
+        },
+        {
+          "number": 6,
+          "start": 19007,
+          "end": 20041,
+          "alt": "Lorenzo White proudly shows his pretty newborn son to Anne and Diana; their genuine delight rewards his surprise subscription after seven daughters.",
+          "clue": "The baby was pretty, however, and Mr. White felt that he got his five dollars' worth of the girls' honest delight over the plump little newcomer.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-avonlea/ch06-p06"
+        }
+      ]
+    },
+    {
+      "chapter": 7,
+      "sourceHash": "4f4f69da82f2a0625ae82d50a1e1c4440b2efbc8f9bac48ef028e0e0bc0e3615",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 113,
+          "end": 4218,
+          "alt": "At the kitchen table, Anne hides her private writing beneath school compositions as Gilbert arrives at the open doorway after hearing her sigh.",
+          "clue": "Anne coloured, and thrust her writing out of sight under some school compositions.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-avonlea/ch07-p01"
+        },
+        {
+          "number": 2,
+          "start": 4219,
+          "end": 7985,
+          "alt": "Memory Anne tells Gilbert: she keeps the boy St. Clair Donnell after school to explain kindly why she uses his given name.",
+          "clue": "So I kept him in after school one night and talked kindly to him.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-avonlea/ch07-p02"
+        },
+        {
+          "number": 3,
+          "start": 7986,
+          "end": 10025,
+          "alt": "At supper in Green Gables, Marilla tells Anne the Keith twins may need a home for winter; Anne clasps her hands, excited by the possibility of taking them in.",
+          "clue": "Anne clasped her hands, all athrill with excitement.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-avonlea/ch07-p03"
+        },
+        {
+          "number": 4,
+          "start": 10027,
+          "end": 10567,
+          "alt": "After Anne argues for taking the twins as a duty, Marilla reluctantly agrees; Anne holds in her delight, aware of the sewing and care involved.",
+          "clue": "\"I suppose it is,\" assented Marilla gloomily.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-avonlea/ch07-p04"
+        }
+      ]
+    },
+    {
+      "chapter": 8,
+      "sourceHash": "54177fd0aa7188b0d4087e1127e0514070bcfba25bc48d554753dc89ad80611e",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 113,
+          "end": 4608,
+          "alt": "From Rachel Lynde’s window, she sees Marilla return from Mary Keith’s funeral with six-year-old twins Davy and Dora; Davy reaches toward the pony while Marilla pulls him back and Dora sits primly.",
+          "clue": "Dora's sitting up on the seat as prim as you please.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-avonlea/ch08-p01"
+        },
+        {
+          "number": 2,
+          "start": 4609,
+          "end": 6087,
+          "alt": "At the Green Gables gate, Anne kneels to welcome the twins; Davy hugs her and introduces himself while Dora stands calmly and Marilla watches beside the buggy.",
+          "clue": "Davy responded to Anne's welcome with one of his hearty hugs and the cheerful announcement, \"I'm Mr. Davy Keith.\"",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-avonlea/ch08-p02"
+        },
+        {
+          "number": 3,
+          "start": 6089,
+          "end": 10410,
+          "alt": "At the twins’ first supper, Anne gently corrects Davy’s manners as he clutches his plum cake; Dora sits primly beside him and Marilla looks on, tired but patient.",
+          "clue": "\"Oh, Davy, gentlemen don't do things like that.\"",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-avonlea/ch08-p03"
+        },
+        {
+          "number": 4,
+          "start": 10411,
+          "end": 13336,
+          "alt": "During prayer at church, six-year-old Davy drops a furry caterpillar toward eight-year-old Lauretta White’s dress; Marilla reaches to stop him as Lauretta startles.",
+          "clue": "Davy dropped the caterpillar down Lauretta's neck.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-avonlea/ch08-p04"
+        },
+        {
+          "number": 5,
+          "start": 13338,
+          "end": 14894,
+          "alt": "Anne kneels beside a crying, rain-soaked Dora in a muddy dress as Marilla and the visiting women look on with concern in the lamplit Green Gables room.",
+          "clue": "\"Dora, what has happened to you?\" cried Anne, with a guilty glance at Mrs. Jasper Bell, whose family was said to be the only one in the world in which accidents never occurred.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-avonlea/ch08-p05"
+        },
+        {
+          "number": 6,
+          "start": 14896,
+          "end": 16751,
+          "alt": "Anne sits on Davy’s bed and holds his hand as he looks up at her anxiously in the warm lamplight; he is dressed for bed, and a quilt and closed door frame the private talk.",
+          "clue": "\"Anne, don't you like me a little bit, even if I ain't a good boy like Paul?\"",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-avonlea/ch08-p06"
+        }
+      ]
+    },
+    {
+      "chapter": 9,
+      "sourceHash": "d1ae0853c6643ed49cea08e5ee9102d85d04866abc1ae1344a921116571b626e",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 113,
+          "end": 5015,
+          "alt": "Anne sits on the veranda and gestures as Mr. Harrison smiles with folded arms; a November sunset and ploughed field frame their friendly conversation.",
+          "clue": "\"I daresay you know it without any telling,\" chuckled Mr. Harrison.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-avonlea/ch09-p01"
+        },
+        {
+          "number": 2,
+          "start": 5016,
+          "end": 6948,
+          "alt": "Marilla steadies curly-haired Davy by the back and shoulder as he peers over the closed well-box in the autumn yard.",
+          "clue": "Marilla says she caught him hanging over the well-box four times today, trying to reach down to the dark.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-avonlea/ch09-p02"
+        },
+        {
+          "number": 3,
+          "start": 6949,
+          "end": 11164,
+          "alt": "Under a bare willow by the Green Gables gate, worried friends gather around Anne as Gilbert arrives and leans toward her; fallen leaves cover the mild autumn ground.",
+          "clue": "They found Diana Barry, Jane Andrews, and Anne Shirley, despair personified, at the yard gate of Green Gables, under the big leafless willows.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-avonlea/ch09-p03"
+        },
+        {
+          "number": 4,
+          "start": 11165,
+          "end": 11602,
+          "alt": "Anne sits beside the path and listens to Mr. Harrison gesture toward the vivid blue, red-roofed community hall among late-autumn spruce trees.",
+          "clue": "Most paints fade uglier every year but that blue is as ugly as it can be to begin with, so it's bound to fade prettier.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-avonlea/ch09-p04"
+        }
+      ]
+    },
+    {
+      "chapter": 10,
+      "sourceHash": "c5448b5ead0165a6f5afcbe0a3cd865b670beaa9df2da459d6800f2bf4285691",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 124,
+          "end": 3677,
+          "alt": "Anne carries a schoolbook along a leaf-strewn path between pale birch trees, looking up into the tranquil November woods.",
+          "clue": "Anne, walking home from school through the Birch Path one November afternoon, felt convinced afresh that life was a very wonderful thing.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-avonlea/ch10-p01"
+        },
+        {
+          "number": 2,
+          "start": 3679,
+          "end": 9769,
+          "alt": "Marilla urgently tells Anne that Dora is missing; Anne turns toward her in alarm while Davy watches from the yard gate behind them.",
+          "clue": "\"Anne, Dora is lost!\"",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-avonlea/ch10-p02"
+        },
+        {
+          "number": 3,
+          "start": 9771,
+          "end": 12066,
+          "alt": "Davy stands with his hands clasped behind him, glancing toward Anne, who sits sadly by the west window; Marilla watches from behind him.",
+          "clue": "\"How could you behave so, Davy?\" she asked sorrowfully.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-avonlea/ch10-p04"
+        },
+        {
+          "number": 4,
+          "start": 12067,
+          "end": 15095,
+          "alt": "Davy looks up with a tear-streaked, curious face as Anne gently raises a finger to explain; Marilla listens from her chair.",
+          "clue": "Why ain't whopper as good as falsehood?",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-avonlea/ch10-p05"
+        },
+        {
+          "number": 5,
+          "start": 15096,
+          "end": 18296,
+          "alt": "Anne bends over the footboard, gently explaining as Davy sits on the bed hugging his knees and listening by lamplight.",
+          "clue": "for a boy to tell what isn't true is almost the worst thing that could happen to him",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-avonlea/ch10-p06"
+        }
+      ]
+    }
+  ]
+}

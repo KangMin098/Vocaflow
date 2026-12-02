@@ -9,9 +9,10 @@ import { resolveReviewedBookIllustrations, reviewedBookIllustrationStatus, revie
 import { sliceIllustratedParagraphs } from '../illustrated-pages'
 import { stripLeadingChapterMarker } from '../chapter-marker'
 import northangerAbbey from '../books/northanger-abbey.json'
+import anneOfAvonlea from '../books/anne-of-avonlea.json'
 import lilith from '../books/lilith-modern-fantasy.json'
 
-const books = [{ book: northangerAbbey, slug: 'northanger-abbey', total: 31, pending: 32, cuts: 44 }, { book: lilith, slug: 'lilith-modern-fantasy', total: 47, pending: 43, cuts: 42 }]
+const books = [{ book: anneOfAvonlea, slug: 'anne-of-avonlea', total: 30, pending: 11, cuts: 46 }, { book: northangerAbbey, slug: 'northanger-abbey', total: 31, pending: 32, cuts: 44 }, { book: lilith, slug: 'lilith-modern-fantasy', total: 47, pending: 43, cuts: 42 }]
 for (const { book, slug, total, pending, cuts } of books) {
   it(`${slug} exposes partial chapter representatives without declaring the full book complete`, () => {
     expect(book.chapters.reduce((sum, chapter) => sum + chapter.pages.length, 0)).toBe(cuts)
