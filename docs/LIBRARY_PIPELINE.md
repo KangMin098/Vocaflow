@@ -1,5 +1,7 @@
 # Library Pipeline
 
+검수한 로컬 전체 작품 입력은 `@vocaflow/library-pipeline/reviewed-local`의 순수 함수 `prepareReviewedLocalBook`을 사용한다. 실제 취득 시각·부모 출처 ID·원본/선택 작품 SHA와 작품 전체를 덮는 장/쪽 UTF-16 범위를 받으며, 기존 `normalizeBook`·문단/문장 offset 계약으로 변환한다. 단위 사이 비공백 누락, 오래된 SHA, Unicode 분할, 전체 본문 재현 실패는 거부한다. 부모 선집이 같아도 `manual`의 `reviewed-local:<작품>:<전체 SHA>`로 입력을 구분하며 Gutenberg ID나 fragment를 꾸미지 않는다. 이 함수는 네트워크·DB·등록 UUID 생성·발행을 수행하지 않는다. 기존 원격 수집 `/api/lcp/process`에는 manual 처리 분기가 없으므로 이 결과를 큐에 넣어 자동 재수집시키지 않는다. 반환한 `ChapterSegment`·쪽 결속은 별도 승인한 실제 콘텐츠 저장/장 등록에서 사용하고, 분석·권리·발행 게이트는 그대로 유지한다. 같은 입력의 변환은 재실행 가능하며 DB 재적재·복구의 안전성은 별도 SQL 계약으로 검증한다.
+
 Story 제작 공정(2026-11-16): 새 easy_reader 과제에 충실한 압축·대화/단서/시점 보존·자연스러운 회차 기준을 포함한다. `story measure`는 기존 WLP·사전 V-Level을 재사용해 편집 목표와 분리한 판본 해시 결속 보고를 생성한다. 새 과제는 독자 관점 검수 profile을 요구하고 기존 검수 결속을 유지한다. 관리자에서 등록 후 계측을 자동 생성하며 실패는 본문 제출과 구분해 재시도한다. 시리즈·첫 회차 공개·활동 목록·판본 전환은 [LCP_STORY](./LCP_STORY.md)의 2026-11-16 개정이 정본이다. 독립 콘텐츠 검수 없는 발행은 계속 거부한다.
 
 > D3 W1~W4(T-0189, 2026-10-27): 기존 Story 제작·검수·발행 체계를 재사용했다. C01 R2 u08의 로컬 S2/S3 비교와 비제작 Codex 검수, W2 기존 민감 맥락 전달(승인 dev 원장20261026235109)을 수용했다. C06은 특정 권리 결정이 제작용 정규화/snapshot/앵커/policy/export/각색보다 선행하며, 현재는 기존 원문 조사 위치표와 비실행 편집·검수 계획까지만 완료했다. 새 Story·권리 결정·발행·개인 진도 변경은 없다. [D3 결과·D4 인계](lcp-story/D3_FOLLOWUP.md).

@@ -7,6 +7,7 @@
   "main": "./src/index.ts",
   "types": "./src/index.ts",
   "exports": {
+    "./reviewed-local": "./src/ingest/reviewed-local.ts",
     "./order-lineage": "./src/textbook/order-lineage.ts",
     "./insert-coordinates": "./src/textbook/insert-coordinates.ts",
     "./factory-order": "./src/textbook/factory-order.ts",
