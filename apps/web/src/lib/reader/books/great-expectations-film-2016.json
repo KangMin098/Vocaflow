@@ -2878,6 +2878,83 @@
           "imageBase": "/reading-illustrations/great-expectations-film-2016/ch57-p08"
         }
       ]
+    },
+    {
+      "chapter": 58,
+      "sourceHash": "7250223249b165a1d6d13512944a49a937c46a70a6bd9a0964ee3d197f1f20a6",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 1,
+          "start": 99,
+          "end": 3983,
+          "alt": "경매 안내와 창밖의 낡은 카펫, 의자를 책상으로 쓰는 사무원으로 사티스 하우스의 몰락을 읽게 한다.",
+          "clue": "announcing a sale by auction of the Household Furniture and Effects, next week.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/great-expectations-film-2016/ch58-p01"
+        },
+        {
+          "number": 2,
+          "start": 3985,
+          "end": 7718,
+          "alt": "차를 든 핍의 표정과 펌블추크의 손짓으로 훈계의 불편함을 보여 준다.",
+          "clue": "Pumblechook shook his head and hand at me,",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/great-expectations-film-2016/ch58-p02"
+        },
+        {
+          "number": 3,
+          "start": 7720,
+          "end": 11322,
+          "alt": "문 앞에 팔짱 낀 두 사람과 멈춰 선 핍으로 낯익은 집에서 맞는 뜻밖의 순간을 전한다.",
+          "clue": "Joe and Biddy stood before me, arm in arm.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/great-expectations-film-2016/ch58-p03"
+        },
+        {
+          "number": 4,
+          "start": 11324,
+          "end": 14680,
+          "alt": "손을 받치는 비디와 어깨를 짚는 조로 핍에게 돌아온 가족의 용서를 보여 준다.",
+          "clue": "Biddy held one of my hands to her lips,",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/great-expectations-film-2016/ch58-p04"
+        },
+        {
+          "number": 5,
+          "start": 14682,
+          "end": 16302,
+          "alt": "장부와 펜, 수수한 사무실 속 핍으로 스스로 일하며 새 삶을 시작했음을 전한다.",
+          "clue": "I was left in sole charge of the Eastern Branch until he brought her back.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/great-expectations-film-2016/ch58-p05"
+        }
+      ]
+    },
+    {
+      "chapter": 59,
+      "sourceHash": "76d331c1e9583bfb15bc7fa89c71f43eacdc16cf0d29926b69ee912e01fbdc6d",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 1,
+          "start": 99,
+          "end": 3955,
+          "alt": "사라진 저택 터와 먼 뒷모습을 함께 보여 누가 그곳에 있는지 다음 쪽에서 확인하고 싶게 한다.",
+          "clue": "I beheld a solitary figure in it.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/great-expectations-film-2016/ch59-p01"
+        },
+        {
+          "number": 2,
+          "start": 3957,
+          "end": 7765,
+          "alt": "성숙한 두 사람이 손을 잡고 빈 터에서 나오는 마지막 동작으로 관계의 변화를 읽게 하되 이후의 삶은 확정하지 않는다.",
+          "clue": "I took her hand in mine, and we went out of the ruined place;",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/great-expectations-film-2016/ch59-p02"
+        }
+      ]
     }
   ]
 }
