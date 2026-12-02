@@ -2,7 +2,7 @@
   "bookId": "492ba39d-e4ed-4242-847c-8f18416d6a76",
   "productionCoverage": {
     "complete": false,
-    "acceptedCuts": 40,
+    "acceptedCuts": 44,
     "totalChapters": 31,
     "sourceBodyChanged": false,
     "caption": "검수한 완료 컷부터 연결한 부분 삽화 판본"
@@ -177,11 +177,29 @@
         {
           "number": 1,
           "start": 91,
-          "end": 9117,
+          "end": 3966,
           "alt": "Catherine and Isabella talk eagerly in Bath's Pump Room about the Gothic novel Udolpho and the reading list Isabella has brought.",
           "clue": "\"Yes, I have been reading it ever since I woke; and I am got to the black veil.\"",
           "imagePosition": "center",
           "imageBase": "/reading-illustrations/northanger-abbey/ch06-catherine-isabella-novels"
+        },
+        {
+          "number": 2,
+          "start": 3967,
+          "end": 7446,
+          "alt": "In the Pump Room, Isabella tells Catherine she saw a young man looking at her yesterday; Catherine blushes at the claim.",
+          "clue": "I saw a young man looking at you so earnestly⁠--I am sure he is in love with you.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/northanger-abbey/ch06-isabella-tells-catherine-of-henry"
+        },
+        {
+          "number": 3,
+          "start": 7447,
+          "end": 9117,
+          "alt": "In the Pump Room, Isabella discreetly asks Catherine to move because two young men have been staring at her.",
+          "clue": "there are two odious young men who have been staring at me this half hour.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/northanger-abbey/ch06-isabella-moves-from-staring-men"
         }
       ]
     },
@@ -193,6 +211,24 @@
         {
           "number": 1,
           "start": 91,
+          "end": 7484,
+          "alt": "On Cheap Street in Bath, Catherine and Isabella wait at the crossing as a gig passes in front of them; two distant gentlemen remain indistinct across the street.",
+          "clue": "they were prevented crossing by the approach of a gig",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/northanger-abbey/ch07-catherine-isabella-delayed-by-gig"
+        },
+        {
+          "number": 2,
+          "start": 7486,
+          "end": 14107,
+          "alt": "Beside his gig in Bath, John Thorpe boasts that he will drive Catherine up Lansdown Hill; Catherine politely questions whether the horse needs rest, Isabella turns toward them with an eager smile, and James stands nearby.",
+          "clue": "I will drive you up Lansdown Hill tomorrow.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/northanger-abbey/ch07-thorpe-offers-catherine-lansdown-drive"
+        },
+        {
+          "number": 3,
+          "start": 14109,
           "end": 15565,
           "alt": "Catherine warmly welcomes her brother James when he arrives in Bath, with Isabella and the Thorpes nearby as their social circle expands.",
           "clue": "Yes, very kind; I never was so happy before; and now you are come it will be more delightful than ever;",

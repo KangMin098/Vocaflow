@@ -11,10 +11,10 @@ import { stripLeadingChapterMarker } from '../chapter-marker'
 import northangerAbbey from '../books/northanger-abbey.json'
 import lilith from '../books/lilith-modern-fantasy.json'
 
-const books = [{ book: northangerAbbey, slug: 'northanger-abbey', total: 31, pending: 32 }, { book: lilith, slug: 'lilith-modern-fantasy', total: 47, pending: 43 }]
-for (const { book, slug, total, pending } of books) {
+const books = [{ book: northangerAbbey, slug: 'northanger-abbey', total: 31, pending: 32, cuts: 44 }, { book: lilith, slug: 'lilith-modern-fantasy', total: 47, pending: 43, cuts: 42 }]
+for (const { book, slug, total, pending, cuts } of books) {
   it(`${slug} exposes partial chapter representatives without declaring the full book complete`, () => {
-    expect(book.chapters).toHaveLength(book.chapters.length)
+    expect(book.chapters.reduce((sum, chapter) => sum + chapter.pages.length, 0)).toBe(cuts)
     expect(reviewedBookIllustrationStatus(book.bookId, total)).toMatchObject({ status: 'in_progress', representative: true, chapters: book.chapters.length, total })
     expect(reviewedIllustratedChapterEdges(book.bookId)).toHaveLength(book.chapters.length)
     expect(resolveReviewedBookIllustrations(book.bookId, pending, 'Unillustrated original chapter.', '0'.repeat(64), [])).toEqual([])
