@@ -12,7 +12,7 @@ import heldSource from '@/lib/reader/__fixtures__/illustrated-books/great-expect
 import greatExpectationsFilm from '@/lib/reader/books/great-expectations-film-2016.json'
 
 const WEB = resolve(__dirname, '../../../../..')
-const reviewedSlugs = ['antimemetics-original-first-cycle', 'dear-brutus', 'hyacinth-halvey', 'playboy-western-world', 'scp-1730', 'spreading-the-news', 'suppressed-desires', 'the-proposal-west', 'the-wood-beyond-the-world', 'tickless-time', 'trifles', 'troll']
+const reviewedSlugs = ['anne-of-avonlea', 'northanger-abbey', 'far-from-the-madding-crowd', 'lilith-modern-fantasy', 'antimemetics-original-first-cycle', 'dear-brutus', 'hyacinth-halvey', 'playboy-western-world', 'scp-1730', 'spreading-the-news', 'suppressed-desires', 'the-proposal-west', 'the-wood-beyond-the-world', 'tickless-time', 'trifles', 'troll']
 const reviewedSamples = Object.fromEntries(reviewedSlugs.map(slug => {
   const source = JSON.parse(readFileSync(resolve(WEB, `src/lib/reader/public-samples/${slug}-ch1.json`), 'utf8'))
   const book = JSON.parse(readFileSync(resolve(WEB, `src/lib/reader/books/${slug}.json`), 'utf8'))
@@ -268,10 +268,15 @@ it.each(reviewedSlugs)('renders the reviewed first chapter without learning writ
   const image = preview.locator('[data-book-spread] > figure img').first()
   await browserExpect.poll(() => image.evaluate((element: HTMLImageElement) => ({ url: element.currentSrc, loaded: element.complete && element.naturalWidth > 0 }))).toMatchObject({ loaded: true })
   await browserExpect(preview.locator('[data-keyboard-words]')).toBeVisible()
-  await preview.getByRole('button', { name: '다음 장면', exact: true }).click()
-  await browserExpect(preview.locator('[data-illustration]:not([inert] [data-illustration])').first()).toHaveAttribute('data-illustration', String(pages[1].number))
-  await preview.getByRole('button', { name: '이전 장면', exact: true }).click()
-  await browserExpect(preview.locator('[data-illustration]:not([inert] [data-illustration])').first()).toHaveAttribute('data-illustration', String(pages[0].number))
+  if (pages.length > 1) {
+    await preview.getByRole('button', { name: '다음 장면', exact: true }).click()
+    await browserExpect(preview.locator('[data-illustration]:not([inert] [data-illustration])').first()).toHaveAttribute('data-illustration', String(pages[1].number))
+    await preview.getByRole('button', { name: '이전 장면', exact: true }).click()
+    await browserExpect(preview.locator('[data-illustration]:not([inert] [data-illustration])').first()).toHaveAttribute('data-illustration', String(pages[0].number))
+  } else {
+    await browserExpect(preview.getByRole('button', { name: '다음 장면', exact: true })).toBeDisabled()
+    await browserExpect(preview.getByRole('button', { name: '이전 장면', exact: true })).toBeDisabled()
+  }
   expect(await page.evaluate(() => (window as unknown as { writes: unknown[] }).writes)).toEqual([])
 })
 
@@ -457,6 +462,10 @@ it.runIf(Boolean(process.env.LIBRARY_PREVIEW_LIVE_ORIGIN))('opens the public loc
 for (const [title, bookId, slug] of [
   ['Ozma', '8e299351-da9c-47ab-827d-9badd9084fd4', 'ozma-of-oz'],
   ['Magic City', 'b2069d6f-a058-42ad-898a-f194841d219c', 'the-magic-city'],
+  ['Anne of Avonlea', 'ce538c3a-e7d2-4c34-8630-49a2226b178e', 'anne-of-avonlea'],
+  ['Northanger Abbey', '492ba39d-e4ed-4242-847c-8f18416d6a76', 'northanger-abbey'],
+  ['Far from the Madding Crowd', 'a1400815-1c2a-4fae-a966-cf449f0fd043', 'far-from-the-madding-crowd'],
+  ['Lilith', '377e188e-c8e7-4c55-9ce8-5eb31ec124dd', 'lilith-modern-fantasy'],
 ] as const) it.runIf(Boolean(process.env.LIBRARY_PREVIEW_LIVE_ORIGIN))(`opens published ${title} with anonymous source-bound artwork`, async () => {
   const live = await browser.newContext({ viewport: { width: 1440, height: 900 } })
   const tab = await live.newPage()
