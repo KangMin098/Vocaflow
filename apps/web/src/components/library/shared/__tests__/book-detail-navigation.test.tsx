@@ -12,6 +12,12 @@ import heldSource from '@/lib/reader/__fixtures__/illustrated-books/great-expect
 import greatExpectationsFilm from '@/lib/reader/books/great-expectations-film-2016.json'
 
 const WEB = resolve(__dirname, '../../../../..')
+const reviewedSlugs = ['antimemetics-original-first-cycle', 'dear-brutus', 'hyacinth-halvey', 'playboy-western-world', 'scp-1730', 'spreading-the-news', 'suppressed-desires', 'the-proposal-west', 'the-wood-beyond-the-world', 'tickless-time', 'trifles', 'troll']
+const reviewedSamples = Object.fromEntries(reviewedSlugs.map(slug => {
+  const source = JSON.parse(readFileSync(resolve(WEB, `src/lib/reader/public-samples/${slug}-ch1.json`), 'utf8'))
+  const book = JSON.parse(readFileSync(resolve(WEB, `src/lib/reader/books/${slug}.json`), 'utf8'))
+  return [slug, { source, bookId: book.bookId, definition: book.chapters[0] }]
+}))
 const requireVitest = createRequire(createRequire(resolve(WEB, 'package.json')).resolve('vitest/package.json'))
 interface Resolved { path?: string; namespace?: string }
 interface PluginBuild {
@@ -41,11 +47,16 @@ window.SpeechSynthesisUtterance = class { constructor(text) { this.text = text }
 Object.defineProperty(window, 'speechSynthesis', {value: {speaking:false, cancel(){this.speaking=false}, speak(s){this.speaking=true;window.speeches.push(s.text)}}})
 window.previewReads = []
 window.previewFailures = 0
+const reviewedSample = ${JSON.stringify(reviewedSamples)}[new URLSearchParams(location.search).get('reviewed-sample')]
 window.fetch = async (input, init) => {
   if (init?.method && init.method !== 'GET') { window.writes.push(input); throw Error('write forbidden') }
   if (window.previewFailures-- > 0) return new Response('{}', {status:503})
   const id = decodeURIComponent(String(input).split('/')[4])
   window.previewReads.push({id,idx:1})
+  if (reviewedSample) {
+    const {source, definition} = reviewedSample
+    return new Response(JSON.stringify({chapters:[],content:source,edition:'public-sample',pages:resolveIllustratedPageDefinitions(source.content,definition.pages,buildParagraphsFromContent(source.content,source.paragraph_offsets),definition.textOnlyPageNumbers)}))
+  }
   if (location.search.includes('held-path')) {
     const source = ${JSON.stringify(heldSource)}
     const definition = ${JSON.stringify(greatExpectationsFilm.chapters.find(chapter => chapter.chapter === 1))}
@@ -79,7 +90,7 @@ function App() {
       <IllustratedBookSpread key={id} textId={id} page={{...first,number}}><p>{highlight?'Speaking':'Ready'}</p></IllustratedBookSpread></>
   }
   const enrolled = !location.search.includes('catalog')
-  const bookId = new URLSearchParams(location.search).has('cast') ? 'b7706416-107f-4758-9402-f90603c7310c' : 'book-one'
+  const bookId = reviewedSample?.bookId ?? (new URLSearchParams(location.search).has('cast') ? 'b7706416-107f-4758-9402-f90603c7310c' : 'book-one')
   const variant = toBookDetailVariant({ id: bookId, title: 'Test book',
     enrollment_state: enrolled ? 'in_progress' : 'not_enrolled',
     cta_href: enrolled ? '/text/chapter-two?mode=read' : '/library/books/book-one',
@@ -245,6 +256,24 @@ async function openIllustrated(query = 'catalog=1') {
   await browserExpect(preview.locator('[data-illustration]').first()).toHaveAttribute('data-illustration', '13')
   return preview
 }
+
+it.each(reviewedSlugs)('renders the reviewed first chapter without learning writes: %s', async slug => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto(`${origin}/library/books?catalog=1&reviewed-sample=${slug}`)
+  await open()
+  await page.getByRole('button', { name: '본문 미리보기', exact: true }).click()
+  const preview = page.locator('[data-public-book-preview]')
+  const pages = reviewedSamples[slug].definition.pages
+  await browserExpect(preview.locator('[data-illustration]').first()).toHaveAttribute('data-illustration', String(pages[0].number))
+  const image = preview.locator('[data-book-spread] > figure img').first()
+  await browserExpect.poll(() => image.evaluate((element: HTMLImageElement) => ({ url: element.currentSrc, loaded: element.complete && element.naturalWidth > 0 }))).toMatchObject({ loaded: true })
+  await browserExpect(preview.locator('[data-keyboard-words]')).toBeVisible()
+  await preview.getByRole('button', { name: '다음 장면', exact: true }).click()
+  await browserExpect(preview.locator('[data-illustration]:not([inert] [data-illustration])').first()).toHaveAttribute('data-illustration', String(pages[1].number))
+  await preview.getByRole('button', { name: '이전 장면', exact: true }).click()
+  await browserExpect(preview.locator('[data-illustration]:not([inert] [data-illustration])').first()).toHaveAttribute('data-illustration', String(pages[0].number))
+  expect(await page.evaluate(() => (window as unknown as { writes: unknown[] }).writes)).toEqual([])
+})
 
 for (const identity of ['catalog=1', 'enroll=not_enrolled']) {
   it(`reads, listens and looks up words without enrollment or learning writes (${identity})`, async () => {

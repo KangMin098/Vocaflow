@@ -1,6 +1,6 @@
 # Library Pipeline
 
-비로그인 첫 장 미리보기는 호출자의 RLS를 유지한다. DB가 본문을 제공하지 않을 때만 `public-book-sample.ts`의 명시적으로 공개한 샘플판을 사용한다. 현재 닫힌 목록은 《주홍색 연구》·Ozma of Oz·The Magic City의 검수된 첫 장이며, 본문 SHA와 도서 ID를 확인한다. 공개 API는 이 목록과 별개로 현재 `published`·권리 안전 상태를 먼저 확인한다. 임의 도서나 개인 text ID의 우회 조회로 확대하지 않는다.
+비로그인 첫 장 미리보기는 호출자의 RLS를 유지한다. DB가 본문을 제공하지 않을 때만 `public-book-sample.ts`의 닫힌 검수 샘플판 목록을 사용하며, 본문 SHA와 실제 도서 ID를 확인한다. 《주홍색 연구》·Ozma of Oz·The Magic City 외 신규 검수 12편의 첫 장도 발행 후 검수용으로 준비되어 있으나, 공개 API는 목록과 별개로 현재 `published`·권리 안전 상태를 먼저 확인하므로 `curating` 도서는 계속 404다. Sugar는 인용 권리 보류로 샘플판 목록에서도 제외한다. 이 준비는 DB 발행·권리 HOLD 해제·임의 도서나 개인 text ID의 우회 조회가 아니다.
 
 검수한 로컬 전체 작품 입력은 `@vocaflow/library-pipeline/reviewed-local`의 순수 함수 `prepareReviewedLocalBook`을 사용한다. 실제 취득 시각·부모 출처 ID·원본/선택 작품 SHA와 작품 전체를 덮는 장/쪽 UTF-16 범위를 받으며, 기존 `normalizeBook`·문단/문장 offset 계약으로 변환한다. 단위 사이 비공백 누락, 오래된 SHA, Unicode 분할, 전체 본문 재현 실패는 거부한다. 부모 선집이 같아도 `manual`의 `reviewed-local:<작품>:<전체 SHA>`로 입력을 구분하며 Gutenberg ID나 fragment를 꾸미지 않는다. 이 함수는 네트워크·DB·등록 UUID 생성·발행을 수행하지 않는다. 기존 원격 수집 `/api/lcp/process`에는 manual 처리 분기가 없으므로 이 결과를 큐에 넣어 자동 재수집시키지 않는다. 반환한 `ChapterSegment`·쪽 결속은 별도 승인한 실제 콘텐츠 저장/장 등록에서 사용하고, 분석·권리·발행 게이트는 그대로 유지한다. 같은 입력의 변환은 재실행 가능하며 DB 재적재·복구의 안전성은 별도 SQL 계약으로 검증한다.
 

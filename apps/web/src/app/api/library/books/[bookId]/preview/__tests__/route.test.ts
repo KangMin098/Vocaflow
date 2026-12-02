@@ -1,5 +1,7 @@
 // apps/web/src/app/api/library/books/[bookId]/preview/__tests__/route.test.ts
 import { beforeEach, expect, it, vi } from 'vitest'
+import { readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
 import scarlet from '@/lib/reader/__fixtures__/scarlet-ch1.json'
 
 const mocks = vi.hoisted(() => ({
@@ -88,6 +90,31 @@ it.each([
   expect(filters).toEqual([['id', id], ['status', 'published'], ['copyright_safe_in_kr', true]])
   mocks.getChapterContent.mockClear()
   result.data = null
+  expect((await GET(new Request('http://localhost'), { params: { bookId: id } })).status).toBe(404)
+  expect(mocks.getChapterContent).not.toHaveBeenCalled()
+})
+it.each([
+  'antimemetics-original-first-cycle', 'dear-brutus', 'hyacinth-halvey', 'playboy-western-world',
+  'scp-1730', 'spreading-the-news', 'suppressed-desires', 'the-proposal-west',
+  'the-wood-beyond-the-world', 'tickless-time', 'trifles', 'troll',
+])('prepares %s preview against its actual source without exposing an unpublished book', async slug => {
+  const definition = JSON.parse(readFileSync(resolve(`src/lib/reader/books/${slug}.json`), 'utf8'))
+  const source = JSON.parse(readFileSync(resolve(`src/lib/reader/__fixtures__/illustrated-books/${slug}-ch1.json`), 'utf8'))
+  const id = definition.bookId
+  result.data = { id }
+  mocks.getChapterContent.mockResolvedValue(null)
+  const publishedResponse = await GET(new Request('http://localhost'), { params: { bookId: id } })
+  const data = await publishedResponse.json()
+  expect(data.edition).toBe('public-sample')
+  expect(data.content.content).toBe(source.content)
+  expect(data.content.content_hash).toBe(definition.chapters[0].sourceHash)
+  expect(data.content.paragraph_offsets).toEqual(source.paragraph_offsets)
+  expect(data.pages).toHaveLength(definition.chapters[0].pages.length)
+  expect(data.pages.map((page: { imageBase: string }) => page.imageBase)).toEqual(definition.chapters[0].pages.map((page: { imageBase: string }) => page.imageBase))
+  expect(filters).toContainEqual(['status', 'published'])
+  expect(filters).toContainEqual(['copyright_safe_in_kr', true])
+  result.data = null
+  mocks.getChapterContent.mockClear()
   expect((await GET(new Request('http://localhost'), { params: { bookId: id } })).status).toBe(404)
   expect(mocks.getChapterContent).not.toHaveBeenCalled()
 })
