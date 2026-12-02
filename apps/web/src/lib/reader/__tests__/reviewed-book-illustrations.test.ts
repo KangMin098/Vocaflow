@@ -45,6 +45,15 @@ describe('reviewed illustration styles', () => {
         const paragraphs = buildParagraphsFromContent(source.content, source.paragraph_offsets)
         const pages = resolveReviewedBookIllustrations(film.bookId, chapter.chapter, source.content, chapter.sourceHash, paragraphs, 'film')
         expect(pages.map(page => page.imageBase)).toEqual(chapter.pages.map(page => page.imageBase))
+        const displayed = pages.flatMap(page => sliceIllustratedParagraphs(paragraphs, page)
+          .flatMap(paragraph => paragraph.sentences.map(sentence => sentence.parts.map(part => part.text).join('')))).join(' ')
+        expect(normalized(displayed)).toBe(normalized(chapter.pages.map(({ start, end }) => source.content.slice(start, end)).join(' ')))
+        chapter.pages.forEach(({ end }, index) => {
+          const nextStart = chapter.pages[index + 1]?.start ?? source.content.length
+          expect(end).toBeLessThanOrEqual(nextStart)
+          const gap = source.content.slice(end, nextStart)
+          expect((slug === 'pride-and-prejudice' ? gap.replace(legacyCaption, '').trim().replace(/^[-–—]+$/, '') : gap.trim())).toBe('')
+        })
         for (const page of pages) for (const width of [480, 720]) {
           expect(readFileSync(resolve(`public${page.imageBase}-${width}.webp`)).toString('ascii', 0, 4)).toBe('RIFF')
         }
@@ -52,8 +61,29 @@ describe('reviewed illustration styles', () => {
     }
   }
   it('shows text without borrowing basic art when a film chapter is unavailable', () => {
-    expect(reviewedIllustratedChapterEdges(twenty.bookId, 'film')).not.toContainEqual(expect.objectContaining({ chapterIdx: 11 }))
-    expect(reviewedIllustratedChapterEdges(twenty.bookId)).toContainEqual(expect.objectContaining({ chapterIdx: 11 }))
+    const source = JSON.parse(readFileSync(resolve('src/lib/reader/__fixtures__/illustrated-books/twenty-years-after-ch67.json'), 'utf8'))
+    const paragraphs = buildParagraphsFromContent(source.content, source.paragraph_offsets)
+    expect(reviewedIllustratedChapterEdges(twenty.bookId, 'film')).not.toContainEqual(expect.objectContaining({ chapterIdx: 67 }))
+    expect(reviewedIllustratedChapterEdges(twenty.bookId)).toContainEqual(expect.objectContaining({ chapterIdx: 67 }))
+    expect(resolveReviewedBookIllustrations(twenty.bookId, 67, source.content, source.content_hash, paragraphs, 'film')).toEqual([])
+    expect(paragraphs.length).toBeGreaterThan(0)
+  })
+
+  it('keeps held Odyssey chapter 21 on its complete text path', () => {
+    const source = JSON.parse(readFileSync(resolve('src/lib/reader/__fixtures__/illustrated-books/the-odyssey-ch21.json'), 'utf8'))
+    const paragraphs = buildParagraphsFromContent(source.content, source.paragraph_offsets)
+    expect(resolveReviewedBookIllustrations(odyssey.bookId, 21, source.content, source.content_hash, paragraphs, 'film')).toEqual([])
+    expect(reviewedIllustratedChapterEdges(odyssey.bookId, 'film')).not.toContainEqual(expect.objectContaining({ chapterIdx: 21 }))
+  })
+
+  it('preserves both original sections in Les Miserables stored chapter 130', () => {
+    const chapter = lesMiserables.chapters.find(item => item.chapter === 130)!
+    const source = JSON.parse(readFileSync(resolve('src/lib/reader/__fixtures__/illustrated-books/les-miserables-film-2026-ch130.json'), 'utf8'))
+    expect(chapter.pages).toHaveLength(2)
+    expect(chapter.pages[0]!.end).toBeLessThanOrEqual(1192)
+    expect(source.content.slice(chapter.pages[0]!.end, 1192).trim()).toBe('')
+    expect(chapter.pages[1]!.start).toBe(1192)
+    expect(source.content.slice(chapter.pages[1]!.end).trim()).toBe('')
   })
 
   it('uses only the selected edition for the current chapter and next-scene edges', () => {
