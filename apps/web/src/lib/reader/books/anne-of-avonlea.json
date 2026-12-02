@@ -2,10 +2,9 @@
   "bookId": "ce538c3a-e7d2-4c34-8630-49a2226b178e",
   "productionCoverage": {
     "complete": false,
-    "acceptedCuts": 98,
+    "acceptedCuts": 103,
     "totalChapters": 30,
     "sourceBodyChanged": false,
-    "caption": "30장 중 22장에 검수 대표 삽화 98컷 연결 · 10컷 시각 보류 · 전 158쪽 삽화 미완성",
     "plannedCuts": 158,
     "heldCuts": [
       "ch10-p03",
@@ -17,8 +16,10 @@
       "ch18-p03",
       "ch20-p03",
       "ch21-p01",
-      "ch22-p03"
-    ]
+      "ch22-p03",
+      "ch24-p03"
+    ],
+    "caption": "30장 중 23장에 검수 대표 삽화 103컷 연결 · 11컷 시각 보류 · 전 158쪽 삽화 미완성"
   },
   "chapters": [
     {
@@ -1049,11 +1050,63 @@
         {
           "number": 1,
           "start": 118,
-          "end": 13321,
+          "end": 6630,
           "alt": "Anne smiles and opens her hands in greeting beneath a snow-dusted fir. Miss Lavendar, wrapped in a silvery shawl over her red gown, reaches warmly toward her.",
           "clue": "queen of the fir wood fairies",
           "imagePosition": "center",
           "imageBase": "/reading-illustrations/anne-of-avonlea/ch23-p01"
+        },
+        {
+          "number": 2,
+          "start": 6631,
+          "end": 9987,
+          "alt": "Miss Lavendar speaks wistfully beside the fire while Anne listens with clasped hands. A plate of candy rests on the low table between them; snow falls outside.",
+          "clue": "he was nine and I was six",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-avonlea/ch23-p02"
+        },
+        {
+          "number": 3,
+          "start": 9989,
+          "end": 11872,
+          "alt": "Anne gestures warmly as she describes Paul. Miss Lavendar listens with a soft, thoughtful smile, her hand near her heart by the fire.",
+          "clue": "pretends things too",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-avonlea/ch23-p03"
+        },
+        {
+          "number": 4,
+          "start": 11874,
+          "end": 13321,
+          "alt": "Miss Lavendar bends to kiss Paul on the cheek, holding one of his hands. Anne smiles nearby in the snowy lane outside Echo Lodge.",
+          "clue": "stooped and kissed him",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-avonlea/ch23-p04"
+        }
+      ]
+    },
+    {
+      "chapter": 24,
+      "sourceHash": "fe872c66058c594bf9fed4e2039834be35e6aac82428d0ae4d656d3adcf15351",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 123,
+          "end": 6377,
+          "alt": "Anne gestures toward blossoming apple trees as she speaks. Marilla sits beside her on the steps, looking cautiously toward the house corner.",
+          "clue": "pearl of a day",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-avonlea/ch24-p01"
+        },
+        {
+          "number": 2,
+          "start": 6379,
+          "end": 15975,
+          "alt": "Annetta clutches Anne’s hand while both stare up at a huge black cloud edged in pale white above the school and distant hills.",
+          "clue": "\"Oh, teacher, look at that awful cloud!\"",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-avonlea/ch24-p02"
         }
       ]
     }
