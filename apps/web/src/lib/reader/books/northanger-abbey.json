@@ -2,15 +2,16 @@
   "bookId": "492ba39d-e4ed-4242-847c-8f18416d6a76",
   "productionCoverage": {
     "complete": false,
-    "acceptedCuts": 73,
+    "acceptedCuts": 78,
     "totalChapters": 31,
     "sourceBodyChanged": false,
-    "caption": "31장에 검수 대표 삽화 73컷 연결 · 원래 조판 72/139쪽 · 2컷 시각 보류",
+    "caption": "31장에 검수 대표 삽화 78컷 연결 · 원래 조판 77/139쪽 · 3컷 시각 보류",
     "plannedPages": 139,
-    "acceptedNativePages": 72,
+    "acceptedNativePages": 77,
     "heldCuts": [
       "ch08-catherine-whispers-to-isabella",
-      "ch17-catherine-abbey-invitation"
+      "ch17-catherine-abbey-invitation",
+      "ch20-catherine-and-henry-curricle-talk"
     ]
   },
   "chapters": [
@@ -704,11 +705,20 @@
         {
           "number": 1,
           "start": 93,
-          "end": 18107,
+          "end": 15880,
           "alt": "At Northanger Abbey's breakfast table, Catherine is awkward under the General's constant attentions while Henry and Eleanor try to put her at ease.",
           "clue": "Miss Tilney's manners and Henry's smile soon did away some of her unpleasant feelings;",
           "imagePosition": "center",
           "imageBase": "/reading-illustrations/northanger-abbey/ch20-northanger-breakfast"
+        },
+        {
+          "number": 2,
+          "start": 15882,
+          "end": 18107,
+          "alt": "Inside Northanger Abbey, Catherine looks around the bright, well-kept reception room and its modern furnishings while General Tilney shows her the room.",
+          "clue": "An abbey!",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/northanger-abbey/ch20-catherine-sees-modern-abbey-room"
         }
       ]
     },
@@ -720,6 +730,15 @@
         {
           "number": 1,
           "start": 93,
+          "end": 13517,
+          "alt": "In her bright bedroom at Northanger Abbey, Catherine kneels to inspect the real cedar chest's tarnished lock after noticing it in the recess by the fireplace.",
+          "clue": "a large high chest",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/northanger-abbey/ch21-catherine-examines-chest"
+        },
+        {
+          "number": 2,
+          "start": 13518,
           "end": 16899,
           "alt": "At night, Catherine searches the bedroom cabinet and discovers a roll of paper hidden in the inner compartment.",
           "clue": "her quick eyes directly fell on a roll of paper pushed back into the further part of the cavity, apparently for concealment, and her feelings at that moment were indescribable.",
@@ -736,11 +755,20 @@
         {
           "number": 1,
           "start": 93,
-          "end": 19134,
+          "end": 15256,
           "alt": "In morning light, Catherine reads the papers and recognizes the supposed Gothic manuscript as ordinary household laundry bills.",
           "clue": "Her greedy eye glanced rapidly over a page.",
           "imagePosition": "center",
           "imageBase": "/reading-illustrations/northanger-abbey/ch22-laundry-list-reveal"
+        },
+        {
+          "number": 2,
+          "start": 15257,
+          "end": 19134,
+          "alt": "On the quiet fir-lined path, Eleanor tells Catherine that the grove was her mother's favourite walk, and Catherine listens with sympathy.",
+          "clue": "It was my mother's favourite walk.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/northanger-abbey/ch22-eleanor-remembers-mother-grove"
         }
       ]
     },
@@ -752,11 +780,20 @@
         {
           "number": 1,
           "start": 93,
-          "end": 14841,
+          "end": 7749,
           "alt": "General Tilney leads Catherine and Eleanor across Northanger Abbey into the family's grand drawing room; Catherine studies the real room with curiosity rather than encountering any supernatural event.",
           "clue": "They set forward; and, with a grandeur of air, a dignified step,",
           "imagePosition": "center",
           "imageBase": "/reading-illustrations/northanger-abbey/ch23-general-house-tour"
+        },
+        {
+          "number": 2,
+          "start": 7750,
+          "end": 14841,
+          "alt": "In the upper gallery, General Tilney calls Eleanor back before she can lead Catherine through the next folding doors; Catherine watches as they turn away.",
+          "clue": "the heavy doors were closed upon the mortified Catherine",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/northanger-abbey/ch23-general-stops-gallery-tour"
         }
       ]
     },
@@ -768,6 +805,15 @@
         {
           "number": 1,
           "start": 93,
+          "end": 13231,
+          "alt": "In the upper gallery, Henry unexpectedly finds Catherine by his mother's closed chamber door and pauses to ask if he alarmed her.",
+          "clue": "You look pale.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/northanger-abbey/ch24-henry-finds-catherine-gallery"
+        },
+        {
+          "number": 2,
+          "start": 13233,
           "end": 15989,
           "alt": "Henry explains his mother's illness and death; Catherine realizes her suspicion about the General was invented by her Gothic expectations.",
           "clue": "\"And from these circumstances,\" he replied (his quick eye fixed on hers), \"you infer perhaps the probability of some negligence⁠--some\"⁠--(involuntarily she shook her head)⁠--\"or it may be⁠--of something still less pardonable.\"",

@@ -14,7 +14,7 @@ import farFromMaddingCrowd from '../books/far-from-the-madding-crowd.json'
 import enchantedCastle from '../books/the-enchanted-castle-modern-fantasy.json'
 import lilith from '../books/lilith-modern-fantasy.json'
 
-const books = [{ book: enchantedCastle, slug: 'the-enchanted-castle-modern-fantasy', total: 12, pending: 5, cuts: 8 }, { book: farFromMaddingCrowd, slug: 'far-from-the-madding-crowd', total: 57, pending: 58, cuts: 57 }, { book: anneOfAvonlea, slug: 'anne-of-avonlea', total: 30, pending: 11, cuts: 98 }, { book: northangerAbbey, slug: 'northanger-abbey', total: 31, pending: 32, cuts: 73 }, { book: lilith, slug: 'lilith-modern-fantasy', total: 47, pending: 48, cuts: 47 }]
+const books = [{ book: enchantedCastle, slug: 'the-enchanted-castle-modern-fantasy', total: 12, pending: 5, cuts: 8 }, { book: farFromMaddingCrowd, slug: 'far-from-the-madding-crowd', total: 57, pending: 58, cuts: 57 }, { book: anneOfAvonlea, slug: 'anne-of-avonlea', total: 30, pending: 11, cuts: 98 }, { book: northangerAbbey, slug: 'northanger-abbey', total: 31, pending: 32, cuts: 78 }, { book: lilith, slug: 'lilith-modern-fantasy', total: 47, pending: 48, cuts: 47 }]
 for (const { book, slug, total, pending, cuts } of books) {
   it(`${slug} exposes partial chapter representatives without declaring the full book complete`, () => {
     expect(book.chapters.reduce((sum, chapter) => sum + chapter.pages.length, 0)).toBe(cuts)
@@ -74,8 +74,8 @@ it('adds only accepted Avonlea cuts and leaves chapter11 and identity holds read
 })
 
 it('northanger-abbey retains all31chapters and excludes the inconsistent held cuts', () => {
-  const held = ['ch08-catherine-whispers-to-isabella', 'ch17-catherine-abbey-invitation']
-  expect(northangerAbbey.productionCoverage).toMatchObject({ complete: false, acceptedCuts: 73, acceptedNativePages: 72, plannedPages: 139, heldCuts: held, sourceBodyChanged: false })
+  const held = ['ch08-catherine-whispers-to-isabella', 'ch17-catherine-abbey-invitation', 'ch20-catherine-and-henry-curricle-talk']
+  expect(northangerAbbey.productionCoverage).toMatchObject({ complete: false, acceptedCuts: 78, acceptedNativePages: 77, plannedPages: 139, heldCuts: held, sourceBodyChanged: false })
   expect(northangerAbbey.chapters.map(chapter => chapter.chapter)).toEqual(Array.from({ length: 31 }, (_, index) => index + 1))
   for (const id of held) {
     expect(northangerAbbey.chapters.flatMap(chapter => chapter.pages).some(page => page.imageBase.endsWith('/' + id))).toBe(false)
