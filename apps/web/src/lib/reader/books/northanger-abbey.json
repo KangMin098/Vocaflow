@@ -2,12 +2,12 @@
   "bookId": "492ba39d-e4ed-4242-847c-8f18416d6a76",
   "productionCoverage": {
     "complete": false,
-    "acceptedCuts": 78,
+    "acceptedCuts": 80,
     "totalChapters": 31,
     "sourceBodyChanged": false,
-    "caption": "31장에 검수 대표 삽화 78컷 연결 · 원래 조판 77/139쪽 · 3컷 시각 보류",
+    "caption": "31장에 검수 대표 삽화 80컷 연결 · 원래 조판 79/139쪽 · 3컷 시각 보류",
     "plannedPages": 139,
-    "acceptedNativePages": 77,
+    "acceptedNativePages": 79,
     "heldCuts": [
       "ch08-catherine-whispers-to-isabella",
       "ch17-catherine-abbey-invitation",
@@ -830,11 +830,20 @@
         {
           "number": 1,
           "start": 93,
-          "end": 16620,
+          "end": 7775,
           "alt": "After Henry explains his father's actions, Catherine is distraught; later that evening he speaks gently to comfort her while Eleanor stays close by.",
           "clue": "Catherine had never wanted comfort more, and he looked as if he was aware of it.",
           "imagePosition": "center",
           "imageBase": "/reading-illustrations/northanger-abbey/ch25-henry-comforts-catherine"
+        },
+        {
+          "number": 2,
+          "start": 7777,
+          "end": 16620,
+          "alt": "Catherine is distressed by James's letter and can barely face breakfast; Henry looks toward her with concern.",
+          "clue": "Catherine had not read three lines before her sudden change of countenance",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/northanger-abbey/ch25-catherine-reads-james-letter"
         }
       ]
     },
@@ -846,11 +855,20 @@
         {
           "number": 1,
           "start": 93,
-          "end": 14296,
+          "end": 5178,
           "alt": "Catherine discusses with Henry and Eleanor the General's likely objection to her modest fortune and his family expectations.",
           "clue": "Catherine found, with some surprise, that her two young friends were perfectly agreed in considering Isabella's want of consequence and fortune as likely to throw great difficulties in the way of her marrying their brother.",
           "imagePosition": "center",
           "imageBase": "/reading-illustrations/northanger-abbey/ch26-catherine-fears-general-opposition"
+        },
+        {
+          "number": 2,
+          "start": 5180,
+          "end": 14296,
+          "alt": "Henry appears in boots and a greatcoat to leave for Woodston, apologizing with playful solemnity while Catherine wishes he would stay and Eleanor watches fondly.",
+          "clue": "I am come, young ladies, in a very moralizing strain",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/northanger-abbey/ch26-henry-leaves-for-woodston"
         }
       ]
     },
