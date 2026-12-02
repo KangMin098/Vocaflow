@@ -1,0 +1,93 @@
+{
+  "bookId": "939dd962-129b-4742-bf52-462756b47917",
+  "chapters": [
+    {
+      "chapter": 1,
+      "sourceHash": "40907366d1b74f6c43bbea8a96262c6661d942f9ed29ecbbeb91db11d3e690ec",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 1,
+          "start": 0,
+          "end": 3324,
+          "alt": "추운 아침, 농가 부엌 문가에 선 두 여성과 난로로 향하는 세 남성.",
+          "clue": "The women have come in slowly, and stand close together near the door.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/trifles/u01-p01"
+        },
+        {
+          "number": 2,
+          "start": 3326,
+          "end": 6719,
+          "alt": "비어 있는 흔들의자를 바라보며 헤일의 이야기를 듣는 사람들.",
+          "clue": "I sleep sound.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/trifles/u01-p02"
+        },
+        {
+          "number": 3,
+          "start": 6721,
+          "end": 10235,
+          "alt": "끈적한 보존식 선반을 확인하는 젊은 검사와 서로 눈을 주고받는 두 여성.",
+          "clue": "Held for murder and worryin' about her preserves.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/trifles/u01-p03"
+        },
+        {
+          "number": 4,
+          "start": 10237,
+          "end": 13560,
+          "alt": "헤일 부인은 빵을 들고, 피터스 부인은 천 덮인 냄비 곁에 선 부엌 장면.",
+          "clue": "She was going to put this in there.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/trifles/u01-p04"
+        },
+        {
+          "number": 5,
+          "start": 13562,
+          "end": 16945,
+          "alt": "퀼트의 삐뚤어진 조각을 살피는 두 여성과 문밖으로 나가는 세 남성.",
+          "clue": "I don't see as it's anything to laugh about.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/trifles/u01-p05"
+        },
+        {
+          "number": 6,
+          "start": 16947,
+          "end": 20267,
+          "alt": "경첩이 뜯긴 빈 새장을 들어 보이며 함께 살피는 두 여성.",
+          "clue": "Why, look at this",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/trifles/u01-p06"
+        },
+        {
+          "number": 7,
+          "start": 20269,
+          "end": 23778,
+          "alt": "비단 안감 상자 속 노란 깃털을 마주한 두 여성과 다가오는 문가의 그림자.",
+          "clue": "Somebody--wrung--its--neck.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/trifles/u01-p07"
+        },
+        {
+          "number": 8,
+          "start": 23780,
+          "end": 27171,
+          "alt": "빈 새장과 퀼트 곁에서 슬픔을 나누는 두 여성과 부엌으로 돌아온 세 남성.",
+          "clue": "We live close together and we live far apart.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/trifles/u01-p08"
+        },
+        {
+          "number": 9,
+          "start": 27173,
+          "end": 28392,
+          "alt": "주머니에 손을 댄 헤일 부인과 마지막 말을 주고받는 두 여성, 곁의 세 남성.",
+          "clue": "We call it--knot it, Mr. Henderson.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/trifles/u01-p09"
+        }
+      ]
+    }
+  ]
+}

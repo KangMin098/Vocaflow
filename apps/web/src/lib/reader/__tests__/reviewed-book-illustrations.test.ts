@@ -15,6 +15,19 @@ import callOfTheWild from '../books/the-call-of-the-wild.json'
 import christmasCarol from '../books/a-christmas-carol.json'
 import ozmaOfOz from '../books/ozma-of-oz.json'
 import magicCity from '../books/the-magic-city.json'
+import antimemeticsOriginalFirstCycleReviewed from '../books/antimemetics-original-first-cycle.json'
+import dearBrutusReviewed from '../books/dear-brutus.json'
+import hyacinthHalveyReviewed from '../books/hyacinth-halvey.json'
+import playboyWesternWorldReviewed from '../books/playboy-western-world.json'
+import scp1730Reviewed from '../books/scp-1730.json'
+import spreadingTheNewsReviewed from '../books/spreading-the-news.json'
+import sugarReviewed from '../books/sugar.json'
+import suppressedDesiresReviewed from '../books/suppressed-desires.json'
+import theProposalWestReviewed from '../books/the-proposal-west.json'
+import theWoodBeyondTheWorldReviewed from '../books/the-wood-beyond-the-world.json'
+import ticklessTimeReviewed from '../books/tickless-time.json'
+import triflesReviewed from '../books/trifles.json'
+import trollReviewed from '../books/troll.json'
 import peterAndWendy from '../books/peter-and-wendy-film-2023.json'
 import tomSawyer from '../books/the-adventures-of-tom-sawyer.json'
 import tomSawyerFilm from '../books/the-adventures-of-tom-sawyer-film-2014.json'
@@ -33,7 +46,7 @@ import prideFilm from '../books/pride-and-prejudice-film-2019.json'
 import twentyFilm from '../books/twenty-years-after-film-1989.json'
 
 const normalized = (text: string) => text.replace(/\s+/g, ' ').trim()
-const cases = [{ slug: 'cranford', book: cranford }, { slug: 'twenty-years-after', book: twenty }, { slug: 'the-blue-castle', book: blueCastle }, { slug: 'pride-and-prejudice', book: pride }, { slug: 'anne-of-green-gables', book: anne }, { slug: 'the-call-of-the-wild', book: callOfTheWild }, { slug: 'a-christmas-carol', book: christmasCarol }, { slug: 'ozma-of-oz', book: ozmaOfOz }, { slug: 'peter-and-wendy-film-2023', book: peterAndWendy }, { slug: 'great-expectations', book: greatExpectations }, { slug: 'the-adventures-of-huckleberry-finn', book: huckleberryFinn }, { slug: 'the-odyssey', book: odyssey }, { slug: 'treasure-island', book: treasureIsland }, { slug: 'lost-illusions-film-2021', book: lostIllusions }, { slug: 'the-three-musketeers-film-2023', book: threeMusketeers }, { slug: 'the-time-machine', book: timeMachine }, { slug: 'les-miserables-film-2026', book: lesMiserables }]
+const cases = [{ slug: 'antimemetics-original-first-cycle', book: antimemeticsOriginalFirstCycleReviewed }, { slug: 'dear-brutus', book: dearBrutusReviewed }, { slug: 'hyacinth-halvey', book: hyacinthHalveyReviewed }, { slug: 'playboy-western-world', book: playboyWesternWorldReviewed }, { slug: 'scp-1730', book: scp1730Reviewed }, { slug: 'spreading-the-news', book: spreadingTheNewsReviewed }, { slug: 'sugar', book: sugarReviewed }, { slug: 'suppressed-desires', book: suppressedDesiresReviewed }, { slug: 'the-proposal-west', book: theProposalWestReviewed }, { slug: 'the-wood-beyond-the-world', book: theWoodBeyondTheWorldReviewed }, { slug: 'tickless-time', book: ticklessTimeReviewed }, { slug: 'trifles', book: triflesReviewed }, { slug: 'troll', book: trollReviewed }, { slug: 'cranford', book: cranford }, { slug: 'twenty-years-after', book: twenty }, { slug: 'the-blue-castle', book: blueCastle }, { slug: 'pride-and-prejudice', book: pride }, { slug: 'anne-of-green-gables', book: anne }, { slug: 'the-call-of-the-wild', book: callOfTheWild }, { slug: 'a-christmas-carol', book: christmasCarol }, { slug: 'ozma-of-oz', book: ozmaOfOz }, { slug: 'peter-and-wendy-film-2023', book: peterAndWendy }, { slug: 'great-expectations', book: greatExpectations }, { slug: 'the-adventures-of-huckleberry-finn', book: huckleberryFinn }, { slug: 'the-odyssey', book: odyssey }, { slug: 'treasure-island', book: treasureIsland }, { slug: 'lost-illusions-film-2021', book: lostIllusions }, { slug: 'the-three-musketeers-film-2023', book: threeMusketeers }, { slug: 'the-time-machine', book: timeMachine }, { slug: 'les-miserables-film-2026', book: lesMiserables }]
 
 // The restored 1894 edition has standalone captions from its original plates between reviewed ranges.
 const legacyCaption = /\[Illustration(?:\s*:[^\[\]]*(?:\[[^\[\]]*\][^\[\]]*)*)?\]/gi

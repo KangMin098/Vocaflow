@@ -115,22 +115,22 @@ API 키를 기다리며 "막혔다" 고 보고하지 않는다 — **지금 돌�
 
 > 이 블록은 `node scripts/docs/gen-db-stats.mjs` 가 DB 에서 생성한다 — **손으로 고치지 말 것.**
 > 고쳐도 다음 실행에 덮어써지고, 그 사이에는 틀린 값이 근거로 쓰인다.
-> 마지막 생성 **2026-10-26**. 낡았는지 확인만 하려면 `--check` (파일을 안 고치고 exit 1).
+> 마지막 생성 **2026-12-02**. 낡았는지 확인만 하려면 `--check` (파일을 안 고치고 exit 1).
 
 **수요 측** — 이 줄이 이 문서에서 가장 중요하다. 공급이 아무리 늘어도 여기가 안 늘면 진단은 `risk` 다.
 
-- 실사용 학습자(검증된 외부) **0** (검증 목록 미설정) · 전체 가입 91 = 내부 3 · 미분류 88(합성 · 예약 도메인 포함)
-- 활동 표(**전 계정** — 내부 · 미분류 · 합성 포함, 실사용 지표 아님): 학습기록 715 · 읽기 세션 287 · 일별 활동 93 · 점수 83 · 프로필 91
-- 교사 채널(전 계정): 학급 **1** · 학급 구성원 0 · 학급 과제 **0** · 퍼널 이벤트 51,746
+- 실사용 학습자(검증된 외부) **0** (검증 목록 미설정) · 전체 가입 823 = 내부 3 · 미분류 820(합성 · 예약 도메인 포함)
+- 활동 표(**전 계정** — 내부 · 미분류 · 합성 포함, 실사용 지표 아님): 학습기록 803 · 읽기 세션 547 · 일별 활동 111 · 점수 108 · 프로필 823
+- 교사 채널(전 계정): 학급 **1** · 학급 구성원 0 · 학급 과제 **0** · 퍼널 이벤트 63,732
 
 **공급 측**
 
 - `shared_dictionary` **50,974** row · meaning_ko 100%
-- `library_books` **401** — published 312 · archived 83 · ready 5 · failed 1
-- `library_articles` **91,793** — ready 84,715 · archived 3,655 · queued 3,165 · published 250 · failed 7 · analyzing 1
-- `shared_word_sets` 11,312 (published 11,099) · `library_chapter_quiz` 2,453
-- `texts` 280 · `vocabularies` 2,293
-- 만화: `pd_comic_issues` 969 · 시리즈 101 · 발행 `comic_books` 1
+- `library_books` **414** — published 242 · archived 83 · ready 75 · curating 13 · failed 1
+- `library_articles` **95,600** — ready 84,734 · queued 6,953 · archived 3,655 · published 250 · failed 7 · analyzing 1
+- `shared_word_sets` 15,483 (published 7,470) · `library_chapter_quiz` 2,453
+- `texts` 1,848 · `vocabularies` 5,650
+- 만화: `pd_comic_issues` 969 · 시리즈 101 · 발행 `comic_books` ?
 
 > **여기 없는 수치는 일부러 안 센다** — 테이블·함수·migration 개수와 DB 용량은 전용 RPC 가 있어야
 > 읽히는데, 그 값들로 바뀌는 결정이 없다. 용량처럼 실제로 의미 있는 것은 분기 진단이 날짜와 함께

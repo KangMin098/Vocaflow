@@ -11,6 +11,19 @@ import callOfTheWild from './books/the-call-of-the-wild.json'
 import christmasCarol from './books/a-christmas-carol.json'
 import ozmaOfOz from './books/ozma-of-oz.json'
 import magicCity from './books/the-magic-city.json'
+import antimemeticsOriginalFirstCycleReviewed from './books/antimemetics-original-first-cycle.json'
+import dearBrutusReviewed from './books/dear-brutus.json'
+import hyacinthHalveyReviewed from './books/hyacinth-halvey.json'
+import playboyWesternWorldReviewed from './books/playboy-western-world.json'
+import scp1730Reviewed from './books/scp-1730.json'
+import spreadingTheNewsReviewed from './books/spreading-the-news.json'
+import sugarReviewed from './books/sugar.json'
+import suppressedDesiresReviewed from './books/suppressed-desires.json'
+import theProposalWestReviewed from './books/the-proposal-west.json'
+import theWoodBeyondTheWorldReviewed from './books/the-wood-beyond-the-world.json'
+import ticklessTimeReviewed from './books/tickless-time.json'
+import triflesReviewed from './books/trifles.json'
+import trollReviewed from './books/troll.json'
 import peterAndWendy from './books/peter-and-wendy-film-2023.json'
 import tomSawyer from './books/the-adventures-of-tom-sawyer.json'
 import tomSawyerFilm from './books/the-adventures-of-tom-sawyer-film-2014.json'
@@ -36,7 +49,7 @@ interface ReviewedBook {
 }
 
 // Server-only metadata: clients receive only the current chapter's resolved pages.
-const books: readonly ReviewedBook[] = [cranford, twentyYearsAfter, blueCastle, prideAndPrejudice, anneOfGreenGables, callOfTheWild, christmasCarol, ozmaOfOz, magicCity, peterAndWendy, tomSawyer, greatExpectations, huckleberryFinn, odyssey, treasureIsland, lostIllusions, threeMusketeers, timeMachine, lesMiserables]
+const books: readonly ReviewedBook[] = [cranford, twentyYearsAfter, blueCastle, prideAndPrejudice, anneOfGreenGables, callOfTheWild, christmasCarol, ozmaOfOz, magicCity, antimemeticsOriginalFirstCycleReviewed, dearBrutusReviewed, hyacinthHalveyReviewed, playboyWesternWorldReviewed, scp1730Reviewed, spreadingTheNewsReviewed, sugarReviewed, suppressedDesiresReviewed, theProposalWestReviewed, theWoodBeyondTheWorldReviewed, ticklessTimeReviewed, triflesReviewed, trollReviewed, peterAndWendy, tomSawyer, greatExpectations, huckleberryFinn, odyssey, treasureIsland, lostIllusions, threeMusketeers, timeMachine, lesMiserables]
 const filmBooks: readonly ReviewedBook[] = [tomSawyerFilm, prideAndPrejudiceFilm, twentyYearsAfterFilm, greatExpectationsFilm, huckleberryFinnFilm, odysseyFilm]
 
 function findBook(bookId: string, style: IllustrationStyle) {

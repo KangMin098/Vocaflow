@@ -1,0 +1,129 @@
+{
+  "bookId": "dbd48718-95ee-41d6-99d6-b7a02bf019df",
+  "chapters": [
+    {
+      "chapter": 1,
+      "sourceHash": "1f342175537fcfaa1df46e45d88fa999d4b8ffe00d62a8b026e4d8b1ddfbe93a",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 1,
+          "start": 0,
+          "end": 4125,
+          "alt": "우체국과 정육점 앞에서 주민들이 절제 강연에 관해 이야기하고, 입을 하모니카에 댄 소년이 곁에 서 있다.",
+          "clue": "There is the four o'clock train, Mr. Quirke.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/hyacinth-halvey/u01-p01"
+        },
+        {
+          "number": 2,
+          "start": 4127,
+          "end": 8079,
+          "alt": "수줍은 Hyacinth가 추천장 봉투가 쏟아지는 소포를 들고 놀란 주민들 앞에 서 있다.",
+          "clue": "He carries a small bag and a large\n brown paper",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/hyacinth-halvey/u01-p02"
+        },
+        {
+          "number": 3,
+          "start": 8081,
+          "end": 11901,
+          "alt": "정육점 주인이 Hyacinth의 옷깃에 단추를 달고, 경찰관과 젊은 여성이 그를 지켜본다.",
+          "clue": "I wouldn't like to be a contrast---",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/hyacinth-halvey/u01-p03"
+        },
+        {
+          "number": 4,
+          "start": 11903,
+          "end": 15837,
+          "alt": "Hyacinth가 추천장들을 찢고, 소년에게 자신의 평범한 즐거움을 털어놓는다.",
+          "clue": "I wish I had never seen Cloon.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/hyacinth-halvey/u01-p04"
+        },
+        {
+          "number": 5,
+          "start": 15839,
+          "end": 19516,
+          "alt": "Hyacinth와 전신 배달 소년이 죽은 양을 몰래 옮기며 범죄를 꾸민다.",
+          "clue": "I'll steal a sheep--or a cow--or a horse--if that will leave me the way I was before.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/hyacinth-halvey/u01-p05"
+        },
+        {
+          "number": 6,
+          "start": 19518,
+          "end": 23352,
+          "alt": "반쯤 면도한 정육점 주인이 전보를 듣고 놀라고, 우체국장이 급히 경고한다.",
+          "clue": "It is an order to the Sergeant bidding him immediately to seize all suspicious meat in your house.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/hyacinth-halvey/u01-p06"
+        },
+        {
+          "number": 7,
+          "start": 23354,
+          "end": 26950,
+          "alt": "정육점 주인이 사라진 양을 찾으며 경찰관을 의심하고, 우체국장이 상황을 설명한다.",
+          "clue": "article to put out of the",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/hyacinth-halvey/u01-p07"
+        },
+        {
+          "number": 8,
+          "start": 26952,
+          "end": 30639,
+          "alt": "Hyacinth가 쐐기풀에 쏘인 손을 내보이며 양을 숨긴 일을 털어놓고, 정육점 주인이 안도한다.",
+          "clue": "In the ditch behind the church",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/hyacinth-halvey/u01-p08"
+        },
+        {
+          "number": 9,
+          "start": 30641,
+          "end": 34722,
+          "alt": "정육점 주인이 Hyacinth에게 감사하는 동안 경찰관이 그를 마을 모임의 연사로 지명한다.",
+          "clue": "The lecturer has failed me, and where am I to go looking for a person that I would think fitting to take his place?",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/hyacinth-halvey/u01-p09"
+        },
+        {
+          "number": 10,
+          "start": 34724,
+          "end": 38377,
+          "alt": "Hyacinth와 소년이 교회 창문을 살피고 몰래 떠나는 순간, 경찰관이 정육점에 돌아온다.",
+          "clue": "Would a Protestant church do?",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/hyacinth-halvey/u01-p10"
+        },
+        {
+          "number": 11,
+          "start": 38379,
+          "end": 42122,
+          "alt": "경찰관이 소년을 흔들자 반 크라운 동전이 떨어지고, 주민들이 그 주변에 모인다.",
+          "clue": "A half-a-crown!",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/hyacinth-halvey/u01-p11"
+        },
+        {
+          "number": 12,
+          "start": 42124,
+          "end": 45907,
+          "alt": "소년이 Hyacinth를 지목하고, 주민들이 동전을 알아보며 소년을 붙잡는다.",
+          "clue": "From that young chap came to-day, Mr. Halvey.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/hyacinth-halvey/u01-p12"
+        },
+        {
+          "number": 13,
+          "start": 45909,
+          "end": 49258,
+          "alt": "Hyacinth가 소년을 위해 자백하겠다고 나서고, 주민들은 항의하는 그를 의자에 태워 간다.",
+          "clue": "I will buy him off with my own confession.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/hyacinth-halvey/u01-p13"
+        }
+      ]
+    }
+  ]
+}

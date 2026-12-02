@@ -424,3 +424,36 @@ it.runIf(Boolean(process.env.LIBRARY_PREVIEW_LIVE_ORIGIN))('opens the public loc
     expect(errors).toEqual([])
   } finally { console.info('public-preview live', {steps,denied,errors}); await live.close() }
 }, 90_000)
+
+for (const [title, bookId, slug] of [
+  ['Ozma', '8e299351-da9c-47ab-827d-9badd9084fd4', 'ozma-of-oz'],
+  ['Magic City', 'b2069d6f-a058-42ad-898a-f194841d219c', 'the-magic-city'],
+] as const) it.runIf(Boolean(process.env.LIBRARY_PREVIEW_LIVE_ORIGIN))(`opens published ${title} with anonymous source-bound artwork`, async () => {
+  const live = await browser.newContext({ viewport: { width: 1440, height: 900 } })
+  const tab = await live.newPage()
+  const forbidden: string[] = []
+  await live.route('**/*', route => {
+    const request = route.request(), url = new URL(request.url())
+    if (request.method() !== 'GET' || /^\/(text|my|play)\//.test(url.pathname)) {
+      if (/^\/(text|my|play)\//.test(url.pathname)) forbidden.push(url.pathname)
+      return route.abort()
+    }
+    return route.continue()
+  })
+  try {
+    await tab.goto(`${process.env.LIBRARY_PREVIEW_LIVE_ORIGIN}/library/books/${bookId}`, { waitUntil: 'domcontentloaded' })
+    await tab.waitForLoadState('networkidle', { timeout: 8000 }).catch(() => {})
+    const open = tab.getByRole('button', { name: '본문 미리보기', exact: true })
+    await browserExpect(open).toBeVisible({ timeout: 30_000 })
+    await open.click()
+    const preview = tab.locator('[data-public-book-preview]')
+    await browserExpect(preview.locator('[data-illustration]').first()).toHaveAttribute('data-illustration', '1', { timeout: 30_000 })
+    await browserExpect.poll(() => preview.locator(`img[src*="${slug}"]`).first().evaluate(image =>
+      (image as HTMLImageElement).complete && (image as HTMLImageElement).naturalWidth > 0
+    ), { timeout: 15_000 }).toBe(true)
+    await tab.screenshot({ path: resolve(WEB, `../../output/codex/library-reader-20261129/published-${slug}-preview.png`), timeout: 8000 })
+    await tab.getByRole('button', { name: '미리보기 닫기', exact: true }).click()
+    await browserExpect(open).toBeFocused()
+    expect(forbidden).toEqual([])
+  } finally { await live.close() }
+}, 75_000)

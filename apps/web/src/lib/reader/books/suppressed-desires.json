@@ -1,0 +1,109 @@
+{
+  "bookId": "d0aaf9d3-9037-40ed-825f-71d393355a89",
+  "chapters": [
+    {
+      "chapter": 1,
+      "sourceHash": "8a01893fbd60e2ef73d6b9b78c173fe5f336116072ec0b3c23a5b5e8a4e60ee1",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 1,
+          "start": 0,
+          "end": 3795,
+          "alt": "아침 식탁에서 커피잔을 밀어 둔 스티븐은 풀이 죽어 있고, 맞은편 헨리에타는 그를 분석하듯 바라본다. 창밖 아치와 심리학 서적·건축 도구가 놓인 작업대가 보인다.",
+          "clue": "As the curtains withdraw STEVE pushes back his coffee cup and sits dejected.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/suppressed-desires/u01-p01"
+        },
+        {
+          "number": 2,
+          "start": 3797,
+          "end": 7464,
+          "alt": "핑크색 실내복의 메이블이 꿈 이야기를 들려주고, 헨리에타는 턱을 괴고 집중한다. 스티븐은 곁에서 듣고, 꿈의 닭과 파란 모자 인물은 흐릿한 장면으로 떠오른다.",
+          "clue": "Well, I dreamed I was a hen.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/suppressed-desires/u01-p02"
+        },
+        {
+          "number": 3,
+          "start": 7466,
+          "end": 11222,
+          "alt": "건축 도면을 든 스티븐이 지하실 안에 그려진 지붕을 보고 당황한다. 헨리에타는 설명하고 메이블은 놀란 표정으로 지켜본다.",
+          "clue": "Good God!",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/suppressed-desires/u01-p03"
+        },
+        {
+          "number": 4,
+          "start": 11224,
+          "end": 14812,
+          "alt": "깨진 접시 조각 옆에서 메이블이 놀라고, 헨리에타는 이를 심각한 증거처럼 살핀다. 뒤편의 스티븐은 답답한 듯 머리를 감싸 쥔다.",
+          "clue": "drops a plate which",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/suppressed-desires/u01-p04"
+        },
+        {
+          "number": 5,
+          "start": 14814,
+          "end": 17365,
+          "alt": "조용한 방에서 메이블이 무거운 심리학 책과 깨진 접시를 바라보며 생각에 잠긴다. 다른 인물은 없고 책이 그녀의 무릎에서 미끄러지려 한다.",
+          "clue": "the floor",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/suppressed-desires/u01-p05"
+        }
+      ]
+    },
+    {
+      "chapter": 2,
+      "sourceHash": "86e66ccf2a43cabd26d3b7f9d58de508027ec48cd5a54fd82479b3e9654d9c9b",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 1,
+          "start": 0,
+          "end": 3707,
+          "alt": "겨울 저녁 작업실에서 스티븐은 장난기 어린 자신감으로 말을 꺼내고, 헨리에타는 기대에 찬 표정으로 그에게 몸을 돌린다.",
+          "clue": "[_Jauntily._] Yes, Henrietta, I've been psyched.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/suppressed-desires/u02-p01"
+        },
+        {
+          "number": 2,
+          "start": 3709,
+          "end": 7302,
+          "alt": "스티븐이 난처하게 손을 내밀어 설명하고, 헨리에타는 충격으로 움츠러든 자세를 보인다. 작업대와 책, 황혼의 창이 조용한 긴장을 만든다.",
+          "clue": "Marriage.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/suppressed-desires/u02-p02"
+        },
+        {
+          "number": 3,
+          "start": 7304,
+          "end": 10979,
+          "alt": "메이블은 들뜬 표정으로 손짓하고, 스티븐은 빈 종이를 들여다보며 어리둥절해한다. 헨리에타는 놀라 뒤로 물러나 세 사람의 엇갈린 반응이 드러난다.",
+          "clue": "Step Hen is Stephen.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/suppressed-desires/u02-p03"
+        },
+        {
+          "number": 4,
+          "start": 10981,
+          "end": 14643,
+          "alt": "메이블은 활짝 손짓하며 서 있고, 스티븐은 의자에 기대 웃음을 참으며 헨리에타는 팔짱을 끼고 못마땅하게 바라본다.",
+          "clue": "HENRIETTA and STEPHEN collapse into the nearest chairs.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/suppressed-desires/u02-p04"
+        },
+        {
+          "number": 5,
+          "start": 14645,
+          "end": 16099,
+          "alt": "스티븐이 한 팔로 헨리에타를 감싸고 다른 팔로 메이블까지 끌어안는다. 헨리에타는 편안해하고 메이블은 서운한 표정으로 세 사람의 어색한 포옹을 완성한다.",
+          "clue": "there's no reason why I should",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/suppressed-desires/u02-p05"
+        }
+      ]
+    }
+  ]
+}

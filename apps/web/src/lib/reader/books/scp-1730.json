@@ -1,0 +1,399 @@
+{
+  "bookId": "256011a9-2ef5-49c4-9977-01d2ad2c9f4e",
+  "chapters": [
+    {
+      "chapter": 1,
+      "sourceHash": "8d51cda636822d889942feb957c516faa2ffa4848950d2fa63117ebb5d8d705b",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 1,
+          "start": 0,
+          "end": 4241,
+          "alt": "광활한 텍사스 황야 한가운데 고립된 연구시설의 거리감으로 ‘저 아래에 무엇이 있을까’ 하는 탐험 욕구를 연다.",
+          "clue": "Item#: 1730",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/scp-1730/p001"
+        },
+        {
+          "number": 2,
+          "start": 4243,
+          "end": 8288,
+          "alt": "평범한 엘리베이터 하강이 지하 탐사의 시작으로 바뀌는 순간을 팀의 어깨등과 좁은 승강기 구도로 생생하게 만든다.",
+          "clue": "Several logs of data were collected by the remaining functional site terminals, the relevant data of which is contained",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/scp-1730/p002"
+        },
+        {
+          "number": 3,
+          "start": 8290,
+          "end": 11919,
+          "alt": "멀리 꺾이는 복도 끝의 단 하나뿐인 불빛과 팀의 분담을 한눈에 보여 탐색 공간의 깊이를 체감하게 한다.",
+          "clue": "D12-1: And away we",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/scp-1730/p003"
+        },
+        {
+          "number": 4,
+          "start": 11921,
+          "end": 15787,
+          "alt": "문틈의 이상현상과 순식간에 화면을 삼키는 섬광을 절제된 비고어 연출로 대비해 기록이 끊기는 공포를 살린다.",
+          "clue": "D12-Cap: What's",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/scp-1730/p004"
+        },
+        {
+          "number": 5,
+          "start": 15789,
+          "end": 19615,
+          "alt": "튼튼한 봉쇄문 앞에서 무리한 돌파 대신 경험자의 도움을 찾는 팀의 실무적 판단과 마른 유머를 드러낸다.",
+          "clue": "Y24-Cap: Check",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/scp-1730/p005"
+        },
+        {
+          "number": 6,
+          "start": 19617,
+          "end": 23569,
+          "alt": "낮게 뻗은 비정상적으로 긴 팔과 거리를 둔 탐사 드론으로 괴물의 정체보다 움직임의 낯섦을 먼저 보여준다.",
+          "clue": "Y24-Cap: Something else written on the",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/scp-1730/p006"
+        },
+        {
+          "number": 7,
+          "start": 23571,
+          "end": 27260,
+          "alt": "천천히 바닥을 더듬는 비정상적으로 긴 팔과 드론의 낮은 시점으로 시설의 규칙이 이미 어긋났음을 느끼게 한다.",
+          "clue": "Entity enters a maintenance closet near the end of the",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/scp-1730/p007"
+        },
+        {
+          "number": 8,
+          "start": 27262,
+          "end": 31251,
+          "alt": "원격 탐사 장비가 하나씩 침묵하는 지휘실의 시점으로 현장과 지원팀 사이의 연결이 끊기는 불안을 만든다.",
+          "clue": "Note: At this point in the operation, site command lost",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/scp-1730/p008"
+        },
+        {
+          "number": 9,
+          "start": 31253,
+          "end": 35011,
+          "alt": "갈라진 바닥 위의 동료와 아래쪽의 고립된 대원을 한 프레임에 두어 구조 선택의 긴장을 보여준다.",
+          "clue": "Z9-1: Lot of bodies in here,",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/scp-1730/p009"
+        },
+        {
+          "number": 10,
+          "start": 35013,
+          "end": 39004,
+          "alt": "수많은 작은 불빛이 둘러싼 거대한 방을 낮은 카메라 시야로 보여 주어 정체를 알 수 없는 공간의 규모를 키운다.",
+          "clue": "Z9-1: I can get it open.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/scp-1730/p010"
+        },
+        {
+          "number": 11,
+          "start": 39006,
+          "end": 42903,
+          "alt": "텅 빈 사무실과 차갑게 정리된 기록 단말로 현장의 괴이함 뒤에 있는 조직의 비인간성을 시각화한다.",
+          "clue": "As for your concerns about Director Emerson's Mortuary Protocol, we",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/scp-1730/p011"
+        },
+        {
+          "number": 12,
+          "start": 42905,
+          "end": 46468,
+          "alt": "꺼져 가는 단말과 반복 송신 표시로 기록 속 연구자의 마지막 경고가 계속 이어지는 여운을 준다.",
+          "clue": "Director Emerson,",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/scp-1730/p012"
+        },
+        {
+          "number": 13,
+          "start": 46470,
+          "end": 50335,
+          "alt": "계단 아래가 사라진 검은 공백으로 내려가는 Apollo-3의 첫 진입과 구조 불가능한 시설 지형을 보여준다.",
+          "clue": "Please help",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/scp-1730/p013"
+        },
+        {
+          "number": 14,
+          "start": 50337,
+          "end": 54259,
+          "alt": "검은 액체 추격 뒤 무릎 아래가 사라졌지만 서 있는 Houston으로 시설의 변칙을 드러낸다.",
+          "clue": "SiteCommand: Copy",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/scp-1730/p014"
+        },
+        {
+          "number": 15,
+          "start": 54261,
+          "end": 57937,
+          "alt": "Four operators face the anomaly while Noah is only a faint fifth figure in the distortion.",
+          "clue": "Good to finally see a familiar",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/scp-1730/p015"
+        },
+        {
+          "number": 16,
+          "start": 57939,
+          "end": 61843,
+          "alt": "The quiet aftermath shows the cost of the anomaly without graphic detail.",
+          "clue": "Ross: Jesus...",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/scp-1730/p016"
+        },
+        {
+          "number": 17,
+          "start": 61845,
+          "end": 65737,
+          "alt": "A flickering red transmission reveals Bobble as a damaged but composed witness.",
+          "clue": "AP-3 Ross: Uh huh.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/scp-1730/p017"
+        },
+        {
+          "number": 18,
+          "start": 65739,
+          "end": 69579,
+          "alt": "Four enhanced rescuers begin the extraction route through the drainage gate.",
+          "clue": "SiteCommand: Where is Ross?",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/scp-1730/p018"
+        },
+        {
+          "number": 19,
+          "start": 69581,
+          "end": 73162,
+          "alt": "Onru’s switch starts the blocked incinerator mass turning, bringing the team closer to a lower route.",
+          "clue": "T-5 Irantu: What's over",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/scp-1730/p019"
+        },
+        {
+          "number": 20,
+          "start": 73164,
+          "end": 76871,
+          "alt": "Glowing pods briefly reveal humanoid shadows in the underground cistern.",
+          "clue": "Onru: Yes.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/scp-1730/p020"
+        },
+        {
+          "number": 21,
+          "start": 76873,
+          "end": 80430,
+          "alt": "Onru reads the leech network through her built-in neural probes to map the unstable site.",
+          "clue": "Munru: What?",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/scp-1730/p021"
+        },
+        {
+          "number": 22,
+          "start": 80432,
+          "end": 84027,
+          "alt": "A flare reveals the vast depth below the broken stairs as the team descends.",
+          "clue": "Irantu: Alright.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/scp-1730/p022"
+        },
+        {
+          "number": 23,
+          "start": 84029,
+          "end": 88003,
+          "alt": "Tau-5 notices the silence and catches a first distant glimpse of the many-limbed anomaly.",
+          "clue": "T-5 Irantu: Through the server room,",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/scp-1730/p023"
+        },
+        {
+          "number": 24,
+          "start": 88005,
+          "end": 91548,
+          "alt": "Nanku’s left arm is sacrificed to escape the white-hot glyphs, with no graphic injury detail.",
+          "clue": "Suddenly, the whining becomes dramatically louder, and begins to draw",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/scp-1730/p024"
+        },
+        {
+          "number": 25,
+          "start": 91550,
+          "end": 95361,
+          "alt": "Three task forces reunite around the trapped staff as black leeches emerge behind the crate barrier.",
+          "clue": "Z-9 Hollis: Oh boy.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/scp-1730/p025"
+        },
+        {
+          "number": 26,
+          "start": 95363,
+          "end": 98975,
+          "alt": "Tau-5 leads, Apollo-3 flanks, Zeta-9 rear-guards, and the civilians move together under pressure.",
+          "clue": "AP-3 Vigo: Why don't we send a team ahead to disable the machine, and then meet",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/scp-1730/p026"
+        },
+        {
+          "number": 27,
+          "start": 98977,
+          "end": 102666,
+          "alt": "A floor collapse reveals a vast red-eyed predator beneath the hallway as the team changes route.",
+          "clue": "Munru: Hold.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/scp-1730/p027"
+        },
+        {
+          "number": 28,
+          "start": 102668,
+          "end": 106145,
+          "alt": "Irantu clears the crystal-winged hazard and the route opens toward the Thresher chamber.",
+          "clue": "Irantu: Unlikely.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/scp-1730/p028"
+        },
+        {
+          "number": 29,
+          "start": 106147,
+          "end": 110074,
+          "alt": "Onru races for the machine while the two anomalous swarms fight around the extraction force.",
+          "clue": "AP-3 Ross: (Whispering) I honestly don't know, I can't make",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/scp-1730/p029"
+        },
+        {
+          "number": 30,
+          "start": 110076,
+          "end": 113891,
+          "alt": "A new topographic reset reveals an impossible dark stair and a water-filled passage hiding bodies.",
+          "clue": "Ross: Fuck!",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/scp-1730/p030"
+        },
+        {
+          "number": 31,
+          "start": 113893,
+          "end": 117451,
+          "alt": "Onru가 거대 기계 위의 작은 장난감 로봇을 빼내 구조물을 무너뜨리는 순간을 포착한다.",
+          "clue": "Mechanical Entity: How dare",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/scp-1730/p031"
+        },
+        {
+          "number": 32,
+          "start": 117453,
+          "end": 121123,
+          "alt": "무너지는 계단과 leech 추격을 뚫고 Olympia 격납실 문을 열며 Hollis가 민간인의 탈출 경로를 지시한다.",
+          "clue": "The group follows Hollis towards a descending stairwell and move",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/scp-1730/p032"
+        },
+        {
+          "number": 33,
+          "start": 121125,
+          "end": 124868,
+          "alt": "불타는 날개 인간형과 빛나는 뿔의 존재가 격납실을 나와 거대한 검은 개체와 맞붙는다.",
+          "clue": "T-5 Onru: I have",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/scp-1730/p033"
+        },
+        {
+          "number": 34,
+          "start": 124870,
+          "end": 128700,
+          "alt": "불타는 금속 파편에 Irantu를 잃고, Hollis는 다른 이들의 탈출 시간을 벌기 위해 되돌아간다.",
+          "clue": "Z-9 Hollis: Alright, just like I",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/scp-1730/p034"
+        },
+        {
+          "number": 35,
+          "start": 128702,
+          "end": 132595,
+          "alt": "Thresher가 백색으로 과부하되는 동안 Onru와 Hollis가 버티고, 교신은 시설의 소멸과 함께 끊긴다.",
+          "clue": "T-5 Onru and Z-9 Hollis are standing in front of the Thresher device, which roars with",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/scp-1730/p035"
+        },
+        {
+          "number": 36,
+          "start": 132597,
+          "end": 136358,
+          "alt": "생존자 증언을 통해 수십 개의 거대한 격리실과 구조팀이 목격한 미지의 규모를 체감한다.",
+          "clue": "Dr. Vincent: It's OK, we can--",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/scp-1730/p036"
+        },
+        {
+          "number": 37,
+          "start": 136360,
+          "end": 140106,
+          "alt": "냉정한 임무 평가 뒤 Hollis의 사망을 듣는 Irantu의 침묵으로 상실의 온도차를 보여준다.",
+          "clue": "T-5 Irantu: Our extraction mission was",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/scp-1730/p037"
+        },
+        {
+          "number": 38,
+          "start": 140108,
+          "end": 144147,
+          "alt": "Munru가 Hollis와 헤어진 시점을 알지 못한다고 답하고, Onru는 꺼진 기록 장치 앞에서 추적 경위를 꺼낸다.",
+          "clue": "Dr. Harris: Brush past",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/scp-1730/p038"
+        },
+        {
+          "number": 39,
+          "start": 144149,
+          "end": 147549,
+          "alt": "Onru의 증언 속 겹쳐진 절벽과 타락한 별의 환영을 기억의 시점으로 표현한다.",
+          "clue": "Dr. Arnold: What do you mean?",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/scp-1730/p039"
+        },
+        {
+          "number": 40,
+          "start": 147551,
+          "end": 151542,
+          "alt": "거대한 해양 생물의 발견과 알래스카행이 Site-13 설립을 바꾼 기원을 보여준다.",
+          "clue": "Dr. Scott: Very well.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/scp-1730/p040"
+        },
+        {
+          "number": 41,
+          "start": 151544,
+          "end": 154424,
+          "alt": "처음의 풍요와 안도감이 Site-13 전출 소문과 맞물려 불길하게 변하는 과정을 대비한다.",
+          "clue": "Vesterland: Nobody resisted the change in",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/scp-1730/p041"
+        },
+        {
+          "number": 42,
+          "start": 154426,
+          "end": 158089,
+          "alt": "윤리 감시가 제거된 뒤 연구가 해부와 처분으로 변질되는 시설의 역사를 보여준다.",
+          "clue": "Dr. Scott: I didn't see much until years later, but... we always heard about things happening",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/scp-1730/p042"
+        },
+        {
+          "number": 43,
+          "start": 158091,
+          "end": 161039,
+          "alt": "Scott과 Vesterland가 빈자리 앞에 함께 멈춰 서며 Emerson에 대한 마지막 애도와 불확실한 귀환을 남긴다.",
+          "clue": "Vesterland: Are you alright?",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/scp-1730/p043"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "bookId": "44a74f66-c2e2-4522-83e6-e6715a7184ad",
+  "chapters": [
+    {
+      "chapter": 1,
+      "sourceHash": "c3c51ea271b3434ee84148d1a9b203e0dc88833728329f5a34c694ab910aab95",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 1,
+          "start": 0,
+          "end": 2653,
+          "alt": "격식을 차린 Lomov의 불안과 Chubukov의 과한 환대가 맞부딪혀 청혼 전부터 어색한 희극의 분위기를 만든다.",
+          "clue": "[LOMOV enters, wearing a dress-jacket and",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/the-proposal-west/u01-p01"
+        },
+        {
+          "number": 2,
+          "start": 2655,
+          "end": 5068,
+          "alt": "결혼을 말하려는 Lomov의 긴장과 앞치마 차림으로 건초 이야기를 하는 Natalya의 일상이 어긋나면서 인물 성격과 관계의 코미디를 더한다.",
+          "clue": "[NATALYA STEPANOVNA comes in.]",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/the-proposal-west/u01-p02"
+        },
+        {
+          "number": 3,
+          "start": 5070,
+          "end": 7996,
+          "alt": "방금 전 청혼 분위기가 소유권 주장으로 급전환되는 순간을 보여 주어 고집과 오해가 만든 희극적 긴장을 살린다.",
+          "clue": "What are you talking",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/the-proposal-west/u01-p03"
+        },
+        {
+          "number": 4,
+          "start": 7998,
+          "end": 10398,
+          "alt": "두 이웃의 반복되는 “mine/ours” 대립에 아버지가 불쑥 끼어들며 말싸움이 삼자 대치로 확대되는 흐름을 보여 준다.",
+          "clue": "[Enter CHUBUKOV.]",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/the-proposal-west/u01-p04"
+        },
+        {
+          "number": 5,
+          "start": 10400,
+          "end": 12677,
+          "alt": "땅 경계의 논쟁이 법정 위협과 집안 모욕으로 번지는 모습을 통해 이들의 사소한 다툼이 어디까지 커지는지 보여 준다.",
+          "clue": "We'll see!",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/the-proposal-west/u01-p05"
+        },
+        {
+          "number": 6,
+          "start": 12679,
+          "end": 15298,
+          "alt": "청혼 사실을 뒤늦게 안 Natalya의 급격한 태도 변화가 직전의 모욕과 대비되어 오해의 소동을 뒤집는다.",
+          "clue": "To propose to me?",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/the-proposal-west/u01-p06"
+        },
+        {
+          "number": 7,
+          "start": 15300,
+          "end": 17778,
+          "alt": "화해 직후 사냥개 우열 논쟁이 새 갈등으로 이어져 두 사람의 다툼이 주제만 바꿔 반복됨을 보여 준다.",
+          "clue": "I'm thinking of having a go at the blackcock, honoured",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/the-proposal-west/u01-p07"
+        },
+        {
+          "number": 8,
+          "start": 17780,
+          "end": 20211,
+          "alt": "딸과 이웃이 아버지를 심판으로 끌어들이지만 어느 쪽 편도 들지 못하는 삼각 구도가 말싸움의 리듬을 키운다.",
+          "clue": "Papa, tell us truly, which is the better dog,\nour",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/the-proposal-west/u01-p08"
+        },
+        {
+          "number": 9,
+          "start": 20213,
+          "end": 22646,
+          "alt": "사냥개 품평이 인신공격과 신체적 소동으로 치닫는 순간을 통해 인물의 과민함과 희극적 과장을 함께 드러낸다.",
+          "clue": "There, there, there ... my heart's",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/the-proposal-west/u01-p09"
+        },
+        {
+          "number": 10,
+          "start": 22648,
+          "end": 24786,
+          "alt": "결혼이 성사되자마자 같은 개 논쟁이 되살아나는 아이러니를 마지막 장면의 관계와 유머로 남긴다.",
+          "clue": "Well, that's a way to start",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/the-proposal-west/u01-p10"
+        }
+      ]
+    }
+  ]
+}

@@ -73,6 +73,24 @@ it('stops before reading chapters for unpublished or rights-held books', async (
   expect(mocks.getChapterContent).not.toHaveBeenCalled()
   expect(mocks.listChapters).not.toHaveBeenCalled()
 })
+it.each([
+  ['8e299351-da9c-47ab-827d-9badd9084fd4', 'ozma-of-oz'],
+  ['b2069d6f-a058-42ad-898a-f194841d219c', 'the-magic-city'],
+])('offers the exact released first chapter of %s while preserving publication gates', async (id, slug) => {
+  result.data = { id }
+  mocks.getChapterContent.mockResolvedValue(null)
+  const response = await GET(new Request('http://localhost'), { params: { bookId: id } })
+  const data = await response.json()
+  expect(data.edition).toBe('public-sample')
+  expect(data.content.chapter_idx).toBe(1)
+  expect(data.pages[0].number).toBe(1)
+  expect(data.pages.every((page: { imageBase: string }) => page.imageBase.startsWith(`/reading-illustrations/${slug}/`))).toBe(true)
+  expect(filters).toEqual([['id', id], ['status', 'published'], ['copyright_safe_in_kr', true]])
+  mocks.getChapterContent.mockClear()
+  result.data = null
+  expect((await GET(new Request('http://localhost'), { params: { bookId: id } })).status).toBe(404)
+  expect(mocks.getChapterContent).not.toHaveBeenCalled()
+})
 it('reports a failed read as unavailable and rejects malformed IDs without querying', async () => {
   result.error = new Error('database read unavailable')
   expect((await request()).status).toBe(503)

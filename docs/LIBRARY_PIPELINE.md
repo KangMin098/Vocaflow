@@ -1,5 +1,7 @@
 # Library Pipeline
 
+비로그인 첫 장 미리보기는 호출자의 RLS를 유지한다. DB가 본문을 제공하지 않을 때만 `public-book-sample.ts`의 명시적으로 공개한 샘플판을 사용한다. 현재 닫힌 목록은 《주홍색 연구》·Ozma of Oz·The Magic City의 검수된 첫 장이며, 본문 SHA와 도서 ID를 확인한다. 공개 API는 이 목록과 별개로 현재 `published`·권리 안전 상태를 먼저 확인한다. 임의 도서나 개인 text ID의 우회 조회로 확대하지 않는다.
+
 검수한 로컬 전체 작품 입력은 `@vocaflow/library-pipeline/reviewed-local`의 순수 함수 `prepareReviewedLocalBook`을 사용한다. 실제 취득 시각·부모 출처 ID·원본/선택 작품 SHA와 작품 전체를 덮는 장/쪽 UTF-16 범위를 받으며, 기존 `normalizeBook`·문단/문장 offset 계약으로 변환한다. 단위 사이 비공백 누락, 오래된 SHA, Unicode 분할, 전체 본문 재현 실패는 거부한다. 부모 선집이 같아도 `manual`의 `reviewed-local:<작품>:<전체 SHA>`로 입력을 구분하며 Gutenberg ID나 fragment를 꾸미지 않는다. 이 함수는 네트워크·DB·등록 UUID 생성·발행을 수행하지 않는다. 기존 원격 수집 `/api/lcp/process`에는 manual 처리 분기가 없으므로 이 결과를 큐에 넣어 자동 재수집시키지 않는다. 반환한 `ChapterSegment`·쪽 결속은 별도 승인한 실제 콘텐츠 저장/장 등록에서 사용하고, 분석·권리·발행 게이트는 그대로 유지한다. 같은 입력의 변환은 재실행 가능하며 DB 재적재·복구의 안전성은 별도 SQL 계약으로 검증한다.
 
 삽화 보류 쪽은 닫힌 검수 판본의 장 정의에 `textOnlyPageNumbers`와 `imageBase: null`, `textOnlyReason: 'held-scene'`를 함께 기록할 때만 원문 쪽으로 연결한다. 실제 도서 ID·장·원문 SHA가 일치해야 하며 일반 resolver는 이 허용 목록 없이 그림 없는 정의를 수용하지 않는다. 이 쪽도 같은 문장 ID·본문 범위·듣기·이전/다음 순서를 유지하고 이미지와 이전 그림의 넘김 복제본을 생성하지 않는다. 혼합 장은 `basis: 'partial'`이며 삽화 완료로 계산하지 않는다. 현재 적용은 오디세이아 영화판 21장 4쪽과 위대한 유산 영화판 1장 2쪽·37장 5쪽이다.

@@ -1,0 +1,93 @@
+{
+  "bookId": "5bcb38b8-6eb2-4032-8a89-87140008b36d",
+  "chapters": [
+    {
+      "chapter": 1,
+      "sourceHash": "d3756daf013a80aaa91c55f176df6a1c6d7020709ccc8a521c9d1cbbd8abf7e9",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 1,
+          "start": 0,
+          "end": 3877,
+          "alt": "The fair’s official seriousness collides with a seller who simply offers apples, making the play’s comic world clear at a glance.",
+          "clue": "The outskirts of a",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/spreading-the-news/u01-p01"
+        },
+        {
+          "number": 2,
+          "start": 3879,
+          "end": 7180,
+          "alt": "Bartley’s habitual pessimism literally spills into the market while the red-haired singer and hayfork become memorable story props.",
+          "clue": "Jack Smith comes in; he is a red-haired man",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/spreading-the-news/u01-p02"
+        },
+        {
+          "number": 3,
+          "start": 7183,
+          "end": 10487,
+          "alt": "A single direction is amplified into a chase by Tim’s eager retelling, showing how rumor begins in confident inference.",
+          "clue": "Following Jack Smith with a hayfork!",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/spreading-the-news/u01-p03"
+        },
+        {
+          "number": 4,
+          "start": 10489,
+          "end": 13898,
+          "alt": "Mrs. Tarpey’s mishearing turns laundry into funeral preparation, a visual joke that shows sound and assumption driving the plot.",
+          "clue": "Laying out a sheet on the hedge.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/spreading-the-news/u01-p04"
+        },
+        {
+          "number": 5,
+          "start": 13900,
+          "end": 17232,
+          "alt": "The crowd’s invented love-and-murder story grows bolder while the real couple disputes an ordinary piece of market gossip.",
+          "clue": "Kitty Keary is gone with him",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/spreading-the-news/u01-p05"
+        },
+        {
+          "number": 6,
+          "start": 17234,
+          "end": 20546,
+          "alt": "Bartley tries to hand off the fork, but the crowd reads his anxiety as guilt; the physical distance around the fork carries the farce.",
+          "clue": "to find",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/spreading-the-news/u01-p06"
+        },
+        {
+          "number": 7,
+          "start": 20548,
+          "end": 23992,
+          "alt": "The magistrate treats Bartley’s fearful, figurative talk as evidence, revealing how authority helps an untested rumor harden.",
+          "clue": "He is sitting alone with a",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/spreading-the-news/u01-p07"
+        },
+        {
+          "number": 8,
+          "start": 23994,
+          "end": 27421,
+          "alt": "A whispered ordinary explanation is mistaken for confession; the handcuffs and Mary’s arrival sharpen the comic injustice.",
+          "clue": "Puts his hand to his mouth, and Magistrate stoops.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/spreading-the-news/u01-p08"
+        },
+        {
+          "number": 9,
+          "start": 27423,
+          "end": 30762,
+          "alt": "Jack’s return punctures the false story, then the crowd and magistrate immediately invent new explanations, completing the cycle of mishearing.",
+          "clue": "Enter Jack Smith.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/spreading-the-news/u01-p09"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,341 @@
+{
+  "bookId": "36941bfa-3402-420e-9b28-231f673f885a",
+  "chapters": [
+    {
+      "chapter": 1,
+      "sourceHash": "3776e0b50b3d38268829b58ca1e9292e620e07da976f577bff8fdc3b37b7b7a2",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 1,
+          "start": 0,
+          "end": 2903,
+          "alt": "어두운 시골집 응접실의 프렌치 창 너머 달빛 정원이 보이고, 호박빛 문간의 두 계단 앞에서 익명의 실루엣들이 멈칫하는 장면.",
+          "clue": "The room is so obscure as to be invisible, but at the back of the obscurity are French windows, through which is seen Lob's garden bathed in moon-shine.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/dear-brutus/u01-p01"
+        },
+        {
+          "number": 2,
+          "start": 2905,
+          "end": 6418,
+          "alt": "다섯 여성의 첫 소개를 한 화면에 담고, 연장자 Mrs. Coade와 네 젊은 여성의 태도와 실루엣을 구분한다.",
+          "clue": "There are five ladies, and one only of them is elderly, the Mrs. Coade whom a voice in the darkness has already proclaimed the nicest.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/dear-brutus/u01-p02"
+        },
+        {
+          "number": 3,
+          "start": 6420,
+          "end": 9864,
+          "alt": "남성들이 식당으로 나간 뒤 Alice가 전보를 쓰고 Joanna가 문 쪽을 살피며 다섯 여성이 비밀 회의를 시작한다.",
+          "clue": "No sooner has the dining-room door closed than purpose leaps to their eyes; oddly enough, the men having been got rid of, the drama begins.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/dear-brutus/u01-p03"
+        },
+        {
+          "number": 4,
+          "start": 9866,
+          "end": 13343,
+          "alt": "여성들이 Matey를 둘러싸고 Lob의 초대 이유와 손님들이 공유하는 비밀을 캐묻는다.",
+          "clue": "The stir among the ladies shows that they have arrived at the more interesting point.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/dear-brutus/u01-p04"
+        },
+        {
+          "number": 5,
+          "start": 13345,
+          "end": 16837,
+          "alt": "Matey가 낡은 면도기들을 늘어놓아 Lob가 여러 시대를 살아온 듯하다는 단서를 설명한다.",
+          "clue": "If you saw his razors--there is a little world of them, from patents of the present day back to implements so horrible, you can picture him with them in his hand scraping his way through the ages.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/dear-brutus/u01-p05"
+        },
+        {
+          "number": 6,
+          "start": 16839,
+          "end": 19712,
+          "alt": "Matey는 떠나기 전 정원은 괜찮지만 숲에는 들어가지 말라고 낮은 목소리로 경고한다.",
+          "clue": "Above all,\nladies, I wouldn't go",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/dear-brutus/u01-p06"
+        },
+        {
+          "number": 7,
+          "start": 19714,
+          "end": 23104,
+          "alt": "온화한 Mr. Coade가 아내의 발을 받칠 발판을 들고 다가오고 Jack Purdie가 합류한다.",
+          "clue": "He is bearing down on her with a footstool when",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/dear-brutus/u01-p07"
+        },
+        {
+          "number": 8,
+          "start": 23106,
+          "end": 26541,
+          "alt": "Lob는 한여름 전야에 나타난다는 숲 이야기를 대수롭지 않게 말하고 손님들은 짝을 지어 찾아가려 한다.",
+          "clue": "They say that on Midsummer Eve there is a strange wood in this part of the country.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/dear-brutus/u01-p08"
+        },
+        {
+          "number": 9,
+          "start": 26543,
+          "end": 30130,
+          "alt": "손님들이 나가자 Lob는 떨어진 꽃 앞에 무릎을 꿇고 꽃잎을 다정하게 살핀다.",
+          "clue": "is a general exodus, and LOB left alone emerges from",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/dear-brutus/u01-p09"
+        },
+        {
+          "number": 10,
+          "start": 30132,
+          "end": 33498,
+          "alt": "정원에서 Joanna는 날개 치듯 외로움을 연기하고 Jack은 그녀의 로맨틱한 말에 반응한다.",
+          "clue": "PURDIE (with considerable enjoyment).",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/dear-brutus/u01-p10"
+        },
+        {
+          "number": 11,
+          "start": 33500,
+          "end": 36828,
+          "alt": "Mabel은 잃어버린 남편의 사랑을 조각이라도 되찾고 싶다고 말하고 Jack은 말을 잇지 못한다.",
+          "clue": "I used to fancy it, Jack.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/dear-brutus/u01-p11"
+        },
+        {
+          "number": 12,
+          "start": 36830,
+          "end": 40244,
+          "alt": "Alice가 조용한 방에 들어서자 Purdie는 반기고 Joanna는 재치 있게 말을 받는다.",
+          "clue": "the intruder is MRS.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/dear-brutus/u01-p12"
+        },
+        {
+          "number": 13,
+          "start": 40246,
+          "end": 43544,
+          "alt": "Alice는 Will에게 Lob가 자신을 초대한 이유를 묻고 Will은 그녀가 특별히 눈에 띄었다고 답한다.",
+          "clue": "I can't make the man out.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/dear-brutus/u01-p13"
+        },
+        {
+          "number": 14,
+          "start": 43546,
+          "end": 46945,
+          "alt": "Alice와 Will은 아이가 없었던 삶과 오래된 실망을 마주한다.",
+          "clue": "Let's be honest; it is too",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/dear-brutus/u01-p14"
+        },
+        {
+          "number": 15,
+          "start": 46947,
+          "end": 49858,
+          "alt": "Will이 커튼을 젖히자 정원 대신 달빛과 어둠이 얼룩진 끝없는 나무숲이 창에 닿아 있다.",
+          "clue": "pulls the curtains apart, and there comes a sudden indrawing of breath from all, for no",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/dear-brutus/u01-p15"
+        }
+      ]
+    },
+    {
+      "chapter": 2,
+      "sourceHash": "fd8db8a2ddba1390758077c7f1750c014e0df2fc4b701bdd250d845ed1b23d44",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 1,
+          "start": 0,
+          "end": 3428,
+          "alt": "달빛 숲의 빈터에서 Lady Caroline과 Matey는 새 삶의 부부처럼 나란히 누워 있다.",
+          "clue": "the second chance has converted them into husband and wife.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/dear-brutus/u02-p01"
+        },
+        {
+          "number": 2,
+          "start": 3430,
+          "end": 6955,
+          "alt": "숲속에서 Joanna는 남편을 찾고, Mr. Coade는 나뭇가지 휘파람을 불며 나무 사이를 돈다.",
+          "clue": "To its ravishing music he is seen pirouetting charmingly among the trees, his new occupation.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/dear-brutus/u02-p02"
+        },
+        {
+          "number": 3,
+          "start": 6957,
+          "end": 10230,
+          "alt": "달빛을 받는 물웅덩이를 바라보는 Mabel 곁에서 Jack은 그녀가 자신이 찾던 여인이라고 털어놓는다.",
+          "clue": "Every time you look in a",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/dear-brutus/u02-p03"
+        },
+        {
+          "number": 4,
+          "start": 10232,
+          "end": 13724,
+          "alt": "Jack과 Mabel은 서로 너무 닮았다고 말하며 손을 맞잡고 잎이 깔린 숲에 가까이 앉는다.",
+          "clue": "We think the same thoughts; we are not two, Mabel; we are one.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/dear-brutus/u02-p04"
+        },
+        {
+          "number": 5,
+          "start": 13726,
+          "end": 17244,
+          "alt": "Margaret는 나무 아래에서 견과를 던지고 William은 웃으며 올려다본다. 보름달이 가지 사이로 비친다.",
+          "clue": "MARGARET (pelting him with",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/dear-brutus/u02-p05"
+        },
+        {
+          "number": 6,
+          "start": 17246,
+          "end": 20723,
+          "alt": "Margaret는 낙엽을 몸에 덮었다가 발로 걷어차며 장난치고, William은 미소로 바라본다.",
+          "clue": "MARGARET (covering herself with leaves and",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/dear-brutus/u02-p06"
+        },
+        {
+          "number": 7,
+          "start": 20725,
+          "end": 24062,
+          "alt": "머리를 올린 Margaret가 아버지 앞에 서서 어른이 된 모습을 보여 주고, William은 다정한 불안이 담긴 눈으로 바라본다.",
+          "clue": "You see, darling, I can't call you Dad when my hair is up.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/dear-brutus/u02-p07"
+        },
+        {
+          "number": 8,
+          "start": 24064,
+          "end": 27422,
+          "alt": "Margaret는 코 위에 비스킷을 올리고, William은 어린 시절의 놀이를 지켜보며 신호를 기다린다.",
+          "clue": "MARGARET (gleaming).",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/dear-brutus/u02-p08"
+        },
+        {
+          "number": 9,
+          "start": 27424,
+          "end": 30880,
+          "alt": "해진 겹옷을 입은 Alice가 숲에 들어와 먹을 것을 찾고, Margaret와 William은 음식을 나누려 멈춰 선다.",
+          "clue": "A vagrant woman has wandered in their direction, one whom the shrill winds of life have lashed and bled; here and there ragged graces still cling to her, and unruly passion smoulders, but she, once a dear, fierce rebel, with eyes of storm, is now first of all a whimperer.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/dear-brutus/u02-p09"
+        },
+        {
+          "number": 10,
+          "start": 30882,
+          "end": 34498,
+          "alt": "Alice가 떠난 뒤 William과 Margaret는 숲의 물가에서 불운한 이들에게 더 친절하자고 약속한다.",
+          "clue": "let's swear always to be kind to people who are down on their luck,\nand then",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/dear-brutus/u02-p10"
+        }
+      ]
+    },
+    {
+      "chapter": 3,
+      "sourceHash": "4f2e84b07bc01720006e15b22fd47b02a66f6c4bd7ab7e55fa8e99fb8377bb61",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 1,
+          "start": 0,
+          "end": 3509,
+          "alt": "어둠 속에 돌아온 Mabel과 Purdie는 창문을 두드리며 서로를 더듬어 찾고, 불을 켜자 Lob의 방이 드러난다.",
+          "clue": "There is a tapping on the window, and anon two intruders are stealing about the floor, with muffled cries when they meet unexpectedly.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/dear-brutus/u03-p01"
+        },
+        {
+          "number": 2,
+          "start": 3511,
+          "end": 7100,
+          "alt": "기억을 되찾은 Jack은 Mabel과 Joanna 중 누가 아내인지 묻고, 두 여성이 잠든 Lob 곁에서 서로 다른 표정으로 그를 바라본다.",
+          "clue": "Which of you is my wife?",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/dear-brutus/u03-p02"
+        },
+        {
+          "number": 3,
+          "start": 7102,
+          "end": 10568,
+          "alt": "Jack은 반복되는 어리석음이 운명이 아니라 자기 안에 있음을 인정하고 Mabel과 Joanna는 듣는다.",
+          "clue": "That it isn't accident that shapes",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/dear-brutus/u03-p03"
+        },
+        {
+          "number": 4,
+          "start": 10570,
+          "end": 14100,
+          "alt": "Joanna가 분위기를 풀려고 모두에게 웃자고 권하지만 Purdie는 흔들리고, 일행은 빠진 사람들을 떠올린다.",
+          "clue": "The ladies succeed in laughing though not prettily, but the man has been too much shaken.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/dear-brutus/u03-p04"
+        },
+        {
+          "number": 5,
+          "start": 14102,
+          "end": 17723,
+          "alt": "Matey가 Lady Caroline을 아내로 소개하자 Joanna, Mabel, Mrs Coade와 Jack이 놀라움과 반가움으로 맞이한다.",
+          "clue": "May I present my wife--Lady Caroline Matey.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/dear-brutus/u03-p05"
+        },
+        {
+          "number": 6,
+          "start": 17725,
+          "end": 21405,
+          "alt": "Lady Caroline은 Matey를 남편이라 부르며 그의 곁에 선다; Mabel과 Joanna는 변화를 바라본다.",
+          "clue": "If you are casting any aspersions on my husband, allow me to say that a prouder",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/dear-brutus/u03-p06"
+        },
+        {
+          "number": 7,
+          "start": 21407,
+          "end": 24925,
+          "alt": "휘파람을 불던 Mr. Coade가 문간에 나타나고 Mrs. Coade는 그가 자신을 알아보지 못하자 놀란다.",
+          "clue": "If I may say so, you have a very soft, lovable face.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/dear-brutus/u03-p07"
+        },
+        {
+          "number": 8,
+          "start": 24927,
+          "end": 28337,
+          "alt": "Mr. Coade는 숲에서 독신으로도 행복했음을 인정하고 Mrs. Coade는 그 말의 뜻을 묻는다.",
+          "clue": "I am surprised at myself, Emma, but I fear I was.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/dear-brutus/u03-p08"
+        },
+        {
+          "number": 9,
+          "start": 28339,
+          "end": 31674,
+          "alt": "Alice가 숲에서 만난 행복한 화가를 말하는 순간, 환한 표정의 Dearth가 노래하며 들어온다.",
+          "clue": "A clear-eyed man of lusty gait comes in.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/dear-brutus/u03-p09"
+        },
+        {
+          "number": 10,
+          "start": 31676,
+          "end": 34582,
+          "alt": "Alice와 Dearth는 서로를 알아보고 손을 맞잡는다; 뒤편 창으로 여름 아침빛이 들어온다.",
+          "clue": "It is you--my husband!",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/dear-brutus/u03-p10"
+        }
+      ]
+    }
+  ]
+}
