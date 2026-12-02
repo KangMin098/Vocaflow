@@ -6,6 +6,7 @@ import { SCARLET_BOOK_ID } from './illustrated-pages'
 import scarlet from './public-samples/scarlet-ch1.json'
 import ozma from './public-samples/ozma-of-oz-ch1.json'
 import magicCity from './public-samples/the-magic-city-ch1.json'
+import northangerAbbey from './public-samples/northanger-abbey-ch1.json'
 import lilithModernFantasy from './public-samples/lilith-modern-fantasy-ch1.json'
 import reviewedAntimemeticsOriginalFirstCycle from './public-samples/antimemetics-original-first-cycle-ch1.json'
 import reviewedDearBrutus from './public-samples/dear-brutus-ch1.json'
@@ -20,10 +21,11 @@ import reviewedTicklessTime from './public-samples/tickless-time-ch1.json'
 import reviewedTrifles from './public-samples/trifles-ch1.json'
 import reviewedTroll from './public-samples/troll-ch1.json'
 
-const samples: ReadonlyMap<string, ChapterContent> = new Map([
+const samples: ReadonlyMap<string, ChapterContent> = new Map<string, ChapterContent>([
   [SCARLET_BOOK_ID, { chapter_idx: 1, chapter_title: 'Mr. Sherlock Holmes', ...scarlet, word_count: scarlet.content.trim().split(/\s+/).length }],
   ['8e299351-da9c-47ab-827d-9badd9084fd4', ozma],
   ['b2069d6f-a058-42ad-898a-f194841d219c', magicCity],
+  ['492ba39d-e4ed-4242-847c-8f18416d6a76', northangerAbbey],
   ['377e188e-c8e7-4c55-9ce8-5eb31ec124dd', lilithModernFantasy],
   ['8cd9f3d4-6330-405a-bff9-3020f6c6a434', reviewedAntimemeticsOriginalFirstCycle],
   ['36941bfa-3402-420e-9b28-231f673f885a', reviewedDearBrutus],

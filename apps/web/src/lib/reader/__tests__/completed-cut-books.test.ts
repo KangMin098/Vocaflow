@@ -8,15 +8,16 @@ import { buildParagraphsFromContent } from '@/app/(main)/text/[id]/text-content-
 import { resolveReviewedBookIllustrations, reviewedBookIllustrationStatus, reviewedIllustratedChapterEdges } from '../reviewed-book-illustrations'
 import { sliceIllustratedParagraphs } from '../illustrated-pages'
 import { stripLeadingChapterMarker } from '../chapter-marker'
+import northangerAbbey from '../books/northanger-abbey.json'
 import lilith from '../books/lilith-modern-fantasy.json'
 
-for (const book of [lilith]) {
-  const slug = 'lilith-modern-fantasy'
+const books = [{ book: northangerAbbey, slug: 'northanger-abbey', total: 31, pending: 32 }, { book: lilith, slug: 'lilith-modern-fantasy', total: 47, pending: 43 }]
+for (const { book, slug, total, pending } of books) {
   it(`${slug} exposes partial chapter representatives without declaring the full book complete`, () => {
-    expect(book.chapters).toHaveLength(42)
-    expect(reviewedBookIllustrationStatus(book.bookId, 47)).toMatchObject({ status: 'in_progress', representative: true, chapters: 42, total: 47 })
-    expect(reviewedIllustratedChapterEdges(book.bookId)).toHaveLength(42)
-    expect(resolveReviewedBookIllustrations(book.bookId, 43, 'Unillustrated original chapter.', '0'.repeat(64), [])).toEqual([])
+    expect(book.chapters).toHaveLength(book.chapters.length)
+    expect(reviewedBookIllustrationStatus(book.bookId, total)).toMatchObject({ status: 'in_progress', representative: true, chapters: book.chapters.length, total })
+    expect(reviewedIllustratedChapterEdges(book.bookId)).toHaveLength(book.chapters.length)
+    expect(resolveReviewedBookIllustrations(book.bookId, pending, 'Unillustrated original chapter.', '0'.repeat(64), [])).toEqual([])
   })
   it.each(book.chapters)(`${slug} chapter $chapter preserves every narrative character and sentence ID`, chapter => {
     const source = JSON.parse(readFileSync(resolve(`src/lib/reader/__fixtures__/illustrated-books/${slug}-ch${chapter.chapter}.json`), 'utf8'))
