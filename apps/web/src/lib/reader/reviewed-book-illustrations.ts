@@ -26,10 +26,11 @@ import odysseyFilm from './books/the-odyssey-film-2026.json'
 import prideAndPrejudiceFilm from './books/pride-and-prejudice-film-2019.json'
 import twentyYearsAfterFilm from './books/twenty-years-after-film-1989.json'
 import type { IllustrationStyle } from './illustration-preference'
+import { summarizeBookIllustrations, type IllustrationChapterEvidence } from '@/lib/library/book-illustration-status'
 
 interface ReviewedBook {
   bookId: string
-  chapters: readonly { chapter: number; sourceHash: string; pages: readonly IllustratedPageDefinition[] }[]
+  chapters: readonly { chapter: number; sourceHash: string; basis?: string; pages: readonly IllustratedPageDefinition[] }[]
 }
 
 // Server-only metadata: clients receive only the current chapter's resolved pages.
@@ -45,6 +46,16 @@ export interface BookShowcaseImage {
   bookId: string
   src: string
   position: string
+}
+
+/** A completed edition must cover every chapter; partial editions are never combined. */
+export function reviewedBookIllustrationStatus(bookId: string, chapterCount: number | null) {
+  const editions: { style: IllustrationStyle; chapters: readonly IllustrationChapterEvidence[] }[] = [
+    ...books.filter(book => book.bookId === bookId).map(book => ({ style: 'base' as const, chapters: book.chapters })),
+    ...filmBooks.filter(book => book.bookId === bookId).map(book => ({ style: 'film' as const, chapters: book.chapters })),
+  ]
+  if (bookId === SCARLET_BOOK_ID) editions.push({ style: 'base', chapters: scarletChapterEdges().map(edge => ({ chapter: edge.chapterIdx, basis: 'typeset', pages: [edge] })) })
+  return summarizeBookIllustrations(editions, chapterCount)
 }
 
 /** Lightweight discovery artwork from published book IDs; chapter text and hashes stay on the server. */

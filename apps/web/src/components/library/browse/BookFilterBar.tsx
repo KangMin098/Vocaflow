@@ -29,6 +29,7 @@ export type EnrollFilter = 'mine' | 'in_progress' | 'completed'
 
 export interface BookFilters {
   search: string
+  illustration: 'available' | 'complete' | 'in_progress' | null
   /** 내 학습 상태 (로그인 + 등록 도서 존재 시 유효) */
   enroll: EnrollFilter | null
   /** i+1 적합도 (진단 사용자만 유효) */
@@ -53,6 +54,7 @@ export type BookSort = 'recommended' | 'easy' | 'hard' | 'short' | 'popular' | '
 
 export const EMPTY_FILTERS: BookFilters = {
   search: '',
+  illustration: null,
   enroll: null,
   fit: null,
   vBand: null,
@@ -95,6 +97,7 @@ export interface FacetData {
   ages: AgeBand[]
   lengths: LengthBucket[]
   hasAudio: boolean
+  hasIllustrations?: boolean
   /** 발행된 만화를 가진 도서가 하나라도 있는지 */
   hasComic: boolean
   /** 로그인 사용자가 등록(내 서재)한 도서가 하나라도 있는지 */
@@ -202,7 +205,7 @@ export function BookFilterBar({
 
   const hasActive =
     filters.search.trim() !== '' ||
-    filters.enroll !== null ||
+    filters.enroll !== null || filters.illustration != null ||
     filters.fit !== null ||
     filters.vBand !== null ||
     filters.genre !== null ||
@@ -409,6 +412,10 @@ export function BookFilterBar({
         </Section>
       )}
 
+      {facets.hasIllustrations && <Section label="본문 삽화" active={filters.illustration != null} defaultOpen>
+        {([{ key: 'available', label: '삽화 있는 도서' }, { key: 'complete', label: '삽화 완료' }, { key: 'in_progress', label: '삽화 진행 중' }] as const).map(option =>
+          <Chip key={option.key} active={filters.illustration === option.key} onClick={() => onChange({ illustration: filters.illustration === option.key ? null : option.key })}>{option.label}</Chip>)}
+      </Section>}
       {/* 포맷 — 같은 책의 다른 표현형(만화/음성). 장르 축과 직교(docs/CCP_LIBRARY_INTEGRATION.md D3). */}
       {(facets.hasComic || facets.hasAudio) && (
         <Section label="포맷" active={filters.comicOnly || filters.audioOnly || filters.readableChaptersOnly}>

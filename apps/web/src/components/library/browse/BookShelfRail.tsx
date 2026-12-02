@@ -5,7 +5,7 @@
 
 'use client'
 
-import { useRef } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { BookGridCard } from './BookGridCard'
 import type { PublishedBook } from '@/lib/library/published-book'
@@ -21,6 +21,7 @@ interface Props {
   userVLevel: number
   reasonsByBook?: Map<string, string[]>
   onOpen: (book: PublishedBook) => void
+  onBrowse?: () => void
 }
 
 export function BookShelfRail({
@@ -32,12 +33,34 @@ export function BookShelfRail({
   userVLevel,
   reasonsByBook,
   onOpen,
+  onBrowse,
 }: Props) {
   const rail = useRef<HTMLDivElement>(null)
+  const railId = useId()
+  const [edges, setEdges] = useState({ previous: false, next: false })
+  useEffect(() => {
+    const element = rail.current
+    if (!element) return
+    const update = () => setEdges({ previous: element.scrollLeft > 2, next: element.scrollLeft + element.clientWidth < element.scrollWidth - 2 })
+    update()
+    const observer = new ResizeObserver(update)
+    observer.observe(element)
+    element.addEventListener('scroll', update, { passive: true })
+    return () => { observer.disconnect(); element.removeEventListener('scroll', update) }
+  }, [books])
+
+  function move(direction: -1 | 1) {
+    const element = rail.current
+    const first = element?.firstElementChild as HTMLElement | null
+    if (!element || !first) return
+    const stride = first.offsetWidth + parseFloat(getComputedStyle(element).columnGap || '0')
+    const count = Math.max(1, Math.floor(element.clientWidth / stride))
+    element.scrollBy({ left: direction * count * stride, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' })
+  }
   if (books.length === 0) return null
 
   return (
-    <section className="book-shelf-rail flex flex-col gap-3" aria-label={title}>
+    <section className="book-shelf-rail flex flex-col gap-3" aria-label={title} data-format={books.every(book => book.is_picture_book) ? 'landscape' : 'portrait'}>
       <div className="flex flex-wrap items-center gap-2">
         <h2 className="inline-flex items-center gap-2 font-display text-[15px] font-[700] text-[var(--t1)]">
           {icon && (
@@ -47,20 +70,19 @@ export function BookShelfRail({
           )}
           {title}
         </h2>
+        {onBrowse && <button type="button" className="book-shelf-rail__browse" aria-label={`${title} 전체 보기`} onClick={onBrowse}><ChevronRight size={22} aria-hidden /></button>}
         {hint && <span className="break-keep font-body text-[11.5px] text-[var(--t2)]">{hint}</span>}
-        <div className="ml-auto flex gap-1">
-          {([-1, 1] as const).map(direction => <button key={direction} type="button"
-            aria-label={`${title} ${direction === -1 ? '이전' : '다음'} 도서 보기`}
-            onClick={() => rail.current?.scrollBy({ left: direction * rail.current.clientWidth * .85, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' })}
-            className="flex min-h-11 min-w-11 items-center justify-center rounded-full border border-[var(--bd)] text-[var(--t1)] hover:bg-[var(--bg2)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)]">
-            {direction === -1 ? <ChevronLeft size={18} aria-hidden /> : <ChevronRight size={18} aria-hidden />}
-          </button>)}
-        </div>
       </div>
 
-      <div ref={rail}
+      <div className="book-shelf-rail__viewport">
+      <div ref={rail} id={railId}
         className="-mx-1 flex snap-x snap-mandatory gap-3 overflow-x-auto px-1 pb-2 [scrollbar-width:thin]"
         role="list"
+        tabIndex={0} aria-label={`${title} 도서 목록`}
+        onKeyDown={event => {
+          if (event.target !== event.currentTarget || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return
+          event.preventDefault(); move(event.key === 'ArrowLeft' ? -1 : 1)
+        }}
       >
         {books.map((book) => (
           <div
@@ -76,6 +98,14 @@ export function BookShelfRail({
             />
           </div>
         ))}
+      </div>
+      {([-1, 1] as const).map(direction => <button key={direction} type="button"
+        className={`book-shelf-rail__arrow book-shelf-rail__arrow--${direction === -1 ? 'previous' : 'next'}`}
+        aria-label={`${title} ${direction === -1 ? '이전' : '다음'} 도서 보기`}
+        aria-controls={railId} disabled={direction === -1 ? !edges.previous : !edges.next}
+        onClick={() => move(direction)}>
+        {direction === -1 ? <ChevronLeft size={32} aria-hidden /> : <ChevronRight size={32} aria-hidden />}
+      </button>)}
       </div>
     </section>
   )

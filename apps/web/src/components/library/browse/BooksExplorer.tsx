@@ -126,6 +126,7 @@ const SORT_KEYS = ['recommended', 'easy', 'hard', 'short', 'popular', 'new'] as 
 function readFilters(searchParams: ReturnType<typeof useShelfUrlState>['searchParams']): BookFilters {
   return {
     search: searchParams?.get('q') ?? '',
+    illustration: readEnumParam(searchParams, 'illustration', ['available', 'complete', 'in_progress'] as const),
     enroll: readEnumParam<EnrollFilter>(searchParams, 'enroll', ENROLL_KEYS),
     fit: readEnumParam<(typeof FIT_KEYS)[number]>(searchParams, 'fit', FIT_KEYS),
     vBand: readEnumParam<VBand>(searchParams, 'v', V_BANDS.map((b) => b.key)),
@@ -202,6 +203,7 @@ export function BooksExplorer({ books, showcase = [], userVLevel, userMastery, s
     (f: BookFilters, s: BookSort) => {
       setParams({
         q: f.search || null,
+        illustration: f.illustration,
         enroll: f.enroll,
         fit: f.fit,
         v: f.vBand,
@@ -299,11 +301,19 @@ export function BooksExplorer({ books, showcase = [], userVLevel, userMastery, s
 
   const popular = useMemo(
     () =>
-      [...books]
-        .sort(compareIllustratedPopularity)
+      books.filter(book => !book.is_picture_book && book.popularity_rank != null)
+        .sort((a, b) => nullsLast(a.popularity_rank, b.popularity_rank, 1))
         .slice(0, RAIL_N),
     [books],
   )
+
+  const illustrated = useMemo(() => rankBooks(books.filter(book => book.illustration), ctx).map(row => row.book).slice(0, RAIL_N), [books, ctx])
+  const shortBooks = useMemo(() => rankBooks(books.filter(book => lengthBucket(book.reading_minutes) === 'short'), ctx).map(row => row.book).slice(0, RAIL_N), [books, ctx])
+
+  function browseCategory(patch: Partial<BookFilters>) {
+    applyFilters({ ...EMPTY_FILTERS, ...patch })
+    requestAnimationFrame(() => document.getElementById('browse')?.scrollIntoView({ behavior: 'instant', block: 'start' }))
+  }
 
   // Facets — 실재하는 값만 칩 노출.
   const facets = useMemo(() => {
@@ -343,6 +353,7 @@ export function BooksExplorer({ books, showcase = [], userVLevel, userMastery, s
       ages: AGE_BANDS.filter((a) => ageSet.has(a.key)).map((a) => a.key),
       lengths: LENGTH_BUCKETS.filter((l) => lengthSet.has(l.key)).map((l) => l.key),
       hasAudio,
+      hasIllustrations: books.some(book => book.illustration),
       hasComic,
       hasEnrollments,
       hasReadableChapters,
@@ -380,6 +391,7 @@ export function BooksExplorer({ books, showcase = [], userVLevel, userMastery, s
       )
         return false
       if (filters.comicOnly && !b.has_comic) return false
+      if (filters.illustration && (!b.illustration || (filters.illustration !== 'available' && b.illustration.status !== filters.illustration))) return false
       return true
     })
 
@@ -445,6 +457,13 @@ export function BooksExplorer({ books, showcase = [], userVLevel, userMastery, s
     <div className="books-reference" data-filtering={filtering}>
       <div className="books-reference__body flex min-w-0 flex-col gap-8 lg:gap-0">
       <div className="books-reference__hero">{header}</div>
+      <nav className="book-discovery-categories" aria-label="읽고 싶은 도서 분류">
+        <button type="button" aria-pressed={!filtering} onClick={() => { applyFilters(EMPTY_FILTERS); requestAnimationFrame(() => document.querySelector('.books-reference__recommendations')?.scrollIntoView({ behavior: 'instant' })) }}>추천</button>
+        <button type="button" aria-pressed={filters.illustration != null} onClick={() => browseCategory({ illustration: 'available' })}>삽화 있는 도서</button>
+        <button type="button" aria-pressed={filters.length === 'short'} onClick={() => browseCategory({ length: 'short' })}>짧게 읽기</button>
+        {diagnosed && <button type="button" aria-pressed={filters.fit === 'ideal'} onClick={() => browseCategory({ fit: 'ideal' })}>내 수준에 맞게</button>}
+        {GENRE_BUCKETS.filter(genre => facets.genres.includes(genre.key)).map(genre => <button key={genre.key} type="button" aria-pressed={filters.genre === genre.key} onClick={() => browseCategory({ genre: genre.key })}>{genre.label}</button>)}
+      </nav>
       {!filtering && spotlight[0] && <BookSpotlight books={books} recommended={spotlight[0]} artwork={showcase} onOpen={openDetail} />}
       {feature && <div className="books-reference__comic">{feature}</div>}
       <div className="books-reference__recommendations flex flex-col gap-8">
@@ -474,6 +493,8 @@ export function BooksExplorer({ books, showcase = [], userVLevel, userMastery, s
       )}
 
       {/* Curated shelves share the same introduction and preview flow. */}
+      <BookShelfRail title="삽화와 함께 읽기" hint="완료·진행 중인 작품을 한눈에" books={illustrated}
+        userVLevel={userVLevel} onOpen={openDetail} onBrowse={() => browseCategory({ illustration: 'available' })} />
       <div className="books-reference__section">
         <BookShelfRail title="추천 도서" icon={<BookOpen aria-hidden size={22} />} books={spotlight}
           userVLevel={userVLevel} reasonsByBook={reasonsByBook} onOpen={openDetail} />
@@ -512,7 +533,12 @@ export function BooksExplorer({ books, showcase = [], userVLevel, userMastery, s
         />
       )}
       <BookShelfRail
-        title="인기 도서"
+        title="짧게 읽고 한 권 완성"
+        hint="예상 읽기 시간 1시간 미만"
+        books={shortBooks} userVLevel={userVLevel} onOpen={openDetail} onBrowse={() => browseCategory({ length: 'short' })}
+      />
+      <BookShelfRail
+        title="많이 알려진 작품"
         icon={<TrendingUp size={16} aria-hidden />}
         accent="var(--active)"
         books={popular}

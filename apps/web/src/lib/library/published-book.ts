@@ -4,6 +4,8 @@
 // LibraryGrid / BooksExplorer / BookGridCard / book-detail-variant 가 공유 —
 // LibraryGrid 에 두면 컴포넌트 ↔ 헬퍼 간 순환 import 가 생기므로 lib 으로 분리.
 
+import type { BookIllustrationStatus } from './book-illustration-status'
+
 export type EnrollmentState = 'not_enrolled' | 'enrolled' | 'in_progress' | 'completed'
 
 export interface PublishedBook {
@@ -15,6 +17,7 @@ export interface PublishedBook {
   book_v_level: number | null
   word_count: number | null
   chapter_count: number | null
+  illustration?: BookIllustrationStatus | null
   reading_minutes: number | null
   word_set_count?: number
   cover_from?: string | null

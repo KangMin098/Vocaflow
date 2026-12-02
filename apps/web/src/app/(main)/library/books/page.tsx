@@ -16,7 +16,7 @@ import { applyBookCatalogGate } from '@/lib/library/publish-gate';
 import { isReadingDoneStatus } from '@/lib/library/reading-lifecycle';
 import { fetchPublishedBookWordSetCounts } from '@/lib/library/word-set-counts';
 import type { PublishedBook } from '@/lib/library/published-book';
-import { reviewedBookShowcase } from '@/lib/reader/reviewed-book-illustrations';
+import { reviewedBookShowcase, reviewedBookIllustrationStatus } from '@/lib/reader/reviewed-book-illustrations';
 
 /** 만화 히어로에 노출할 최대 도서 수 (커버 조회 상한과 동일) */
 const HERO_N = 4;
@@ -388,6 +388,7 @@ export default async function LibraryBooksPage({
     });
   }
 
+  books = books.map(book => ({ ...book, illustration: reviewedBookIllustrationStatus(book.id, book.chapter_count) }));
   const totalBooks = books.length;
   const myCount = books.filter(
     (b) =>

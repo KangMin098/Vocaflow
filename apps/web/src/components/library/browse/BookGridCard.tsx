@@ -11,6 +11,7 @@ import { resolveBookCoverImageUrl } from '@/lib/library/generated-book-covers'
 import { GradientBookCover } from '@/components/library/shared/GradientBookCover'
 import { countReadableChapters, judgeIPlusOne } from '@/lib/library/i-plus-one'
 import type { PublishedBook } from '@/lib/library/published-book'
+import { illustrationLabel } from '@/lib/library/book-illustration-status'
 
 interface Props {
   book: PublishedBook
@@ -39,9 +40,9 @@ export function BookGridCard({ book, userVLevel, reasons = [], onOpen }: Props) 
         }}>
         <div className={`book-title-card__art${coverImageUrl ? ' book-title-card__art--image' : ''}`} style={{ '--book-cover-from': cover.from, '--book-cover-to': cover.to } as CSSProperties}>
           {coverImageUrl ? <>
-            <Image src={coverImageUrl} alt="" fill sizes="(max-width: 700px) 280px, 340px" className="book-title-card__backdrop" aria-hidden />
+            <Image src={coverImageUrl} alt="" fill sizes="200px" className="book-title-card__backdrop" aria-hidden />
             <div className="book-title-card__cover">
-              <Image src={coverImageUrl} alt={`${book.title} 표지`} fill sizes="(max-width: 700px) 280px, 340px" />
+              <Image src={coverImageUrl} alt={`${book.title} 표지`} fill sizes="200px" />
             </div>
           </> : <div className="book-title-card__fallback">
             <GradientBookCover title={book.title} author={book.author} textTone={cover.textTone} compact />
@@ -52,6 +53,10 @@ export function BookGridCard({ book, userVLevel, reasons = [], onOpen }: Props) 
         </div>
         <div className="book-title-card__copy">
           <h3 data-design-title>{book.title}</h3>
+          {book.illustration && <p className="book-title-card__illustration" data-status={book.illustration.status}
+            title="독서 화면에 연결된 검수 삽화 기준입니다. 완료는 한 판본의 모든 장에 삽화가 연결되었음을 뜻합니다.">
+            {illustrationLabel(book.illustration)}<span>{book.illustration.edition === 'film' ? '영화판 · ' : ''}{book.illustration.chapters}{book.illustration.total != null ? `/${book.illustration.total}` : ''}장{book.illustration.representative ? ' · 대표 장면' : ''}</span>
+          </p>}
           <p className="book-title-card__author">{book.author ?? '\u00a0'}</p>
           <p className="book-title-card__metadata" data-book-card-metadata>
             {[level, book.genre_norm ?? (book.book_v_level != null ? `V${book.book_v_level}` : null)].filter(Boolean).join(' · ')}
