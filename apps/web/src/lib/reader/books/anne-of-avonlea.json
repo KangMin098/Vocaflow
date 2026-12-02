@@ -2,10 +2,10 @@
   "bookId": "ce538c3a-e7d2-4c34-8630-49a2226b178e",
   "productionCoverage": {
     "complete": false,
-    "acceptedCuts": 91,
+    "acceptedCuts": 96,
     "totalChapters": 30,
     "sourceBodyChanged": false,
-    "caption": "30장 중 20장에 검수 대표 삽화 91컷 연결 · 9컷 시각 보류 · 전 158쪽 삽화 미완성",
+    "caption": "30장 중 21장에 검수 대표 삽화 96컷 연결 · 9컷 시각 보류 · 전 158쪽 삽화 미완성",
     "plannedCuts": 158,
     "heldCuts": [
       "ch10-p03",
@@ -971,11 +971,63 @@
         {
           "number": 2,
           "start": 8121,
-          "end": 23560,
+          "end": 12457,
           "alt": "Anne and Diana stand at the open wooden gate, looking up in wonder at the ivy-covered red stone cottage and its two dormer windows beyond the mossy wall.",
           "clue": "a bit out of a story book or a dream",
           "imagePosition": "center",
           "imageBase": "/reading-illustrations/anne-of-avonlea/ch21-p03"
+        },
+        {
+          "number": 3,
+          "start": 12458,
+          "end": 14046,
+          "alt": "Anne and Diana look up in surprise as the small, white-haired Miss Lavendar appears at the parlor doorway in a cream dress with pale roses; her gentle brown eyes and dimples make her look unexpectedly youthful.",
+          "clue": "big soft brown eyes and dimples",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-avonlea/ch21-p04"
+        },
+        {
+          "number": 4,
+          "start": 14047,
+          "end": 17969,
+          "alt": "Anne reaches out across the tea table with a warm, animated expression while Miss Lavendar blushes and places a hand at her heart; Diana looks on as their shared love of imagining brings them together.",
+          "clue": "I was so lonely",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-avonlea/ch21-p05"
+        },
+        {
+          "number": 5,
+          "start": 17971,
+          "end": 22490,
+          "alt": "Fourteen-year-old Charlotta stands on a stone bench laughing after sounding a tin horn. Anne and Diana look toward the river and fir woods with delight as Miss Lavendar smiles beside them in the sunset garden.",
+          "clue": "laughed loud and heartily",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-avonlea/ch21-p06"
+        },
+        {
+          "number": 6,
+          "start": 22492,
+          "end": 23560,
+          "alt": "Anne and Diana pause outside the open gate and look back toward Miss Lavendar, who sits alone on the stone bench beneath the poplar with her head resting on one hand. Lavender borders and the dusk garden frame her.",
+          "clue": "does look lonely",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-avonlea/ch21-p07"
+        }
+      ]
+    },
+    {
+      "chapter": 22,
+      "sourceHash": "205be5dcd580eaf3bc03eae3038262541ebd14f2d040daae74020bf49714f729",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 108,
+          "end": 8767,
+          "alt": "Davy raises his plate to lick the last maple syrup while Anne lifts both hands in horror and Marilla looks down sternly at him across the breakfast table.",
+          "clue": "any wasted that way",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-avonlea/ch22-p01"
         }
       ]
     }
