@@ -8,8 +8,8 @@ import { resolve } from 'node:path'
 import { chromium, expect as browserExpect, type Browser, type Page } from '@playwright/test'
 import { afterAll, beforeAll, beforeEach, expect, it } from 'vitest'
 import scarlet from '@/lib/reader/__fixtures__/scarlet-ch1.json'
-import heldSource from '@/lib/reader/__fixtures__/illustrated-books/the-odyssey-ch21.json'
-import odysseyFilm from '@/lib/reader/books/the-odyssey-film-2026.json'
+import heldSource from '@/lib/reader/__fixtures__/illustrated-books/great-expectations-ch1.json'
+import greatExpectationsFilm from '@/lib/reader/books/great-expectations-film-2016.json'
 
 const WEB = resolve(__dirname, '../../../../..')
 const requireVitest = createRequire(createRequire(resolve(WEB, 'package.json')).resolve('vitest/package.json'))
@@ -48,8 +48,8 @@ window.fetch = async (input, init) => {
   window.previewReads.push({id,idx:1})
   if (location.search.includes('held-path')) {
     const source = ${JSON.stringify(heldSource)}
-    const definition = ${JSON.stringify(odysseyFilm.chapters.find(chapter => chapter.chapter === 21))}
-    return new Response(JSON.stringify({chapters:[],content:{...source,chapter_idx:21},pages:resolveIllustratedPageDefinitions(source.content,definition.pages,buildParagraphsFromContent(source.content,source.paragraph_offsets),definition.textOnlyPageNumbers)}))
+    const definition = ${JSON.stringify(greatExpectationsFilm.chapters.find(chapter => chapter.chapter === 1))}
+    return new Response(JSON.stringify({chapters:[],content:{...source,chapter_idx:1},pages:resolveIllustratedPageDefinitions(source.content,definition.pages,buildParagraphsFromContent(source.content,source.paragraph_offsets),definition.textOnlyPageNumbers)}))
   }
   if (location.search.includes('illustrated')) {
     const source = ${JSON.stringify(scarlet)}
@@ -274,10 +274,10 @@ it.each([1440, 390])('reads and listens through held art without image requests 
   await open()
   await page.getByRole('button', { name: '본문 미리보기', exact: true }).click()
   const preview = page.locator('[data-public-book-preview]')
-  await preview.getByLabel('미리보기 장면 선택', { exact: true }).selectOption('2')
-  await browserExpect(preview.locator('[data-illustration]').first()).toHaveAttribute('data-illustration', '3')
+  await preview.getByLabel('미리보기 장면 선택', { exact: true }).selectOption('0')
+  await browserExpect(preview.locator('[data-illustration]').first()).toHaveAttribute('data-illustration', '1')
   await preview.getByRole('button', { name: '다음 장면', exact: true }).click()
-  await browserExpect(preview.locator('[data-illustration]').first()).toHaveAttribute('data-illustration', '4')
+  await browserExpect(preview.locator('[data-illustration]').first()).toHaveAttribute('data-illustration', '2')
   await browserExpect(preview.locator('[data-text-only]')).toBeVisible()
   await browserExpect(preview.locator('img')).toHaveCount(0)
   const requests: string[] = []
@@ -290,12 +290,12 @@ it.each([1440, 390])('reads and listens through held art without image requests 
   expect(await preview.locator('[data-text-only]').evaluate(node => getComputedStyle(node).gridTemplateColumns.split(' ').length)).toBe(1)
   page.off('request', watch)
   await preview.getByRole('button', { name: '다음 장면', exact: true }).click()
-  await browserExpect(preview.locator('[data-illustration]').first()).toHaveAttribute('data-illustration', '5')
+  await browserExpect(preview.locator('[data-illustration]').first()).toHaveAttribute('data-illustration', '3')
   await preview.getByRole('button', { name: '이전 장면', exact: true }).click()
-  await browserExpect(preview.locator('[data-illustration]').first()).toHaveAttribute('data-illustration', '4')
+  await browserExpect(preview.locator('[data-illustration]').first()).toHaveAttribute('data-illustration', '2')
   await browserExpect(preview.locator('img')).toHaveCount(0)
   await preview.getByRole('button', { name: '이전 장면', exact: true }).click()
-  await browserExpect(preview.locator('[data-illustration]').first()).toHaveAttribute('data-illustration', '3')
+  await browserExpect(preview.locator('[data-illustration]').first()).toHaveAttribute('data-illustration', '1')
   expect(await page.evaluate(() => (window as unknown as { writes: unknown[] }).writes)).toEqual([])
 })
 
