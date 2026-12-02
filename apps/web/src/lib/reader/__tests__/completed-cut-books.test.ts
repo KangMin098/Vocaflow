@@ -1,19 +1,19 @@
 // apps/web/src/lib/reader/__tests__/completed-cut-books.test.ts
-import { readFileSync } from 'node:fs'
+import { readFileSync, existsSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { createHash } from 'node:crypto'
 import { expect, it, vi } from 'vitest'
 vi.mock('server-only', () => ({}))
 import { buildParagraphsFromContent } from '@/app/(main)/text/[id]/text-content-helpers'
 import { resolveReviewedBookIllustrations, reviewedBookIllustrationStatus, reviewedIllustratedChapterEdges } from '../reviewed-book-illustrations'
-import { sliceIllustratedParagraphs } from '../illustrated-pages'
+import { sliceIllustratedParagraphs, illustratedSceneNavigation } from '../illustrated-pages'
 import { stripLeadingChapterMarker } from '../chapter-marker'
 import northangerAbbey from '../books/northanger-abbey.json'
 import anneOfAvonlea from '../books/anne-of-avonlea.json'
 import farFromMaddingCrowd from '../books/far-from-the-madding-crowd.json'
 import lilith from '../books/lilith-modern-fantasy.json'
 
-const books = [{ book: farFromMaddingCrowd, slug: 'far-from-the-madding-crowd', total: 57, pending: 58, cuts: 57 }, { book: anneOfAvonlea, slug: 'anne-of-avonlea', total: 30, pending: 11, cuts: 46 }, { book: northangerAbbey, slug: 'northanger-abbey', total: 31, pending: 32, cuts: 44 }, { book: lilith, slug: 'lilith-modern-fantasy', total: 47, pending: 43, cuts: 42 }]
+const books = [{ book: farFromMaddingCrowd, slug: 'far-from-the-madding-crowd', total: 57, pending: 58, cuts: 57 }, { book: anneOfAvonlea, slug: 'anne-of-avonlea', total: 30, pending: 11, cuts: 46 }, { book: northangerAbbey, slug: 'northanger-abbey', total: 31, pending: 32, cuts: 44 }, { book: lilith, slug: 'lilith-modern-fantasy', total: 47, pending: 43, cuts: 46 }]
 for (const { book, slug, total, pending, cuts } of books) {
   it(`${slug} exposes partial chapter representatives without declaring the full book complete`, () => {
     expect(book.chapters.reduce((sum, chapter) => sum + chapter.pages.length, 0)).toBe(cuts)
@@ -42,4 +42,19 @@ it('covers all57registered Madding Crowd chapters with representatives without c
   expect(farFromMaddingCrowd.chapters.map(chapter => chapter.chapter)).toEqual(Array.from({ length: 57 }, (_, index) => index + 1))
   expect(farFromMaddingCrowd.productionCoverage).toMatchObject({ complete: false, representativeChaptersComplete: true, acceptedCuts: 57, totalChapters: 57, sourceBodyChanged: false })
   expect(reviewedBookIllustrationStatus(farFromMaddingCrowd.bookId, 57)).toMatchObject({ status: 'in_progress', representative: true, chapters: 57, total: 57 })
+})
+
+it('retains Lilith43 as original prose between accepted chapters42and44', () => {
+  expect(lilith.productionCoverage).toMatchObject({ complete: false, acceptedCuts: 46, totalChapters: 47, heldChapters: [43], sourceBodyChanged: false })
+  expect(lilith.chapters.map(chapter => chapter.chapter)).toEqual([...Array.from({ length: 42 }, (_, index) => index + 1), 44, 45, 46, 47])
+  const source = JSON.parse(readFileSync(resolve('src/lib/reader/__fixtures__/illustrated-books/lilith-modern-fantasy-ch43.json'), 'utf8'))
+  expect(createHash('sha256').update(source.content).digest('hex')).toBe(source.content_hash)
+  expect(source.content).toContain('I lay naked on a snowy peak.')
+  expect(resolveReviewedBookIllustrations(lilith.bookId, 43, source.content, source.content_hash, buildParagraphsFromContent(source.content, source.paragraph_offsets))).toEqual([])
+  expect(existsSync(resolve('public/reading-illustrations/lilith-modern-fantasy/ch43-representative-720.webp'))).toBe(false)
+  const chapters = [42, 43, 44].map(chapterIdx => ({ textId: `fixture-${chapterIdx}`, chapterIdx }))
+  const edges = reviewedIllustratedChapterEdges(lilith.bookId)
+  const page = { number: 1 } as Parameters<typeof illustratedSceneNavigation>[4][number]
+  expect(illustratedSceneNavigation('fixture-42', 42, chapters, edges, [page], 1).next).toBeUndefined()
+  expect(illustratedSceneNavigation('fixture-44', 44, chapters, edges, [page], 1).previous).toBeUndefined()
 })

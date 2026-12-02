@@ -2,10 +2,13 @@
   "bookId": "377e188e-c8e7-4c55-9ce8-5eb31ec124dd",
   "productionCoverage": {
     "complete": false,
-    "acceptedCuts": 42,
+    "acceptedCuts": 46,
     "totalChapters": 47,
     "sourceBodyChanged": false,
-    "caption": "검수한 완료 컷부터 연결한 부분 삽화 판본"
+    "caption": "47장 중46장 대표 삽화 · 43장 그림은 원문 동작 불일치로 보류",
+    "heldChapters": [
+      43
+    ]
   },
   "chapters": [
     {
@@ -677,6 +680,70 @@
           "clue": "I am young enough to desire to live",
           "imagePosition": "center",
           "imageBase": "/reading-illustrations/lilith-modern-fantasy/ch42-representative"
+        }
+      ]
+    },
+    {
+      "chapter": 44,
+      "sourceHash": "838960acf961fd25ec63a8c85922c258641dfcdf7e8977aec5452dc9d44beecf",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 98,
+          "end": 9728,
+          "alt": "Vane wakes and recognizes the same Lona, now an adult woman, waiting beside his couch.",
+          "clue": "Lona stood by my couch, waiting for me",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/lilith-modern-fantasy/ch44-representative"
+        }
+      ]
+    },
+    {
+      "chapter": 45,
+      "sourceHash": "5bfb29509cb9aeeaa92681e70011dce44ee4097989ec24336b6d0dc66ba5b4df",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 104,
+          "end": 8280,
+          "alt": "Vane and adult Lona pause among softly glowing heather and flowers in the dim spring twilight.",
+          "clue": "every heather-bush, every small shrub, every blade of grass was perfectly visible",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/lilith-modern-fantasy/ch45-representative"
+        }
+      ]
+    },
+    {
+      "chapter": 46,
+      "sourceHash": "b3f33b2f0ce3320414d9d443d24611271c4060313f25e7c1710b77f83f0d0da2",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 96,
+          "end": 7718,
+          "alt": "Vane, adult Lona and the Little Ones discover a city among the clouds as a child points toward a flash of light.",
+          "clue": "they had descried, far across the plain, a curious something",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/lilith-modern-fantasy/ch46-representative"
+        }
+      ]
+    },
+    {
+      "chapter": 47,
+      "sourceHash": "69131cc1c950f1fd3c2b844510f6dd5127eab4ba499063cebf56dcdb0ae49112",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 108,
+          "end": 3238,
+          "alt": "Vane reads in the family library as the old mirror remains dark and a faint glimmer ripples among the books.",
+          "clue": "I have never again sought the mirror",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/lilith-modern-fantasy/ch47-representative"
         }
       ]
     }
