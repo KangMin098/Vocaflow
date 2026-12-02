@@ -14,6 +14,7 @@ import anne from '../books/anne-of-green-gables.json'
 import callOfTheWild from '../books/the-call-of-the-wild.json'
 import christmasCarol from '../books/a-christmas-carol.json'
 import ozmaOfOz from '../books/ozma-of-oz.json'
+import magicCity from '../books/the-magic-city.json'
 import peterAndWendy from '../books/peter-and-wendy-film-2023.json'
 import tomSawyer from '../books/the-adventures-of-tom-sawyer.json'
 import tomSawyerFilm from '../books/the-adventures-of-tom-sawyer-film-2014.json'
@@ -107,6 +108,33 @@ describe('reviewed illustration styles', () => {
 })
 
 describe('reviewed illustrations bind only the accepted book, chapter and source version', () => {
+  for (const definition of magicCity.chapters) {
+    it(`Magic City chapter ${definition.chapter}: preserves every source span and sentence identity`, () => {
+      const source = JSON.parse(readFileSync(resolve(`src/lib/reader/__fixtures__/illustrated-books/the-magic-city-ch${definition.chapter}.json`), 'utf8'))
+      expect(createHash('sha256').update(source.content).digest('hex')).toBe(definition.sourceHash)
+      const paragraphs = buildParagraphsFromContent(source.content, source.paragraph_offsets)
+      const pages = resolveReviewedBookIllustrations(magicCity.bookId, definition.chapter, source.content, definition.sourceHash, paragraphs)
+      expect(pages).toHaveLength(definition.pages.length)
+      const rendered = pages.map((page, index) => {
+        const text = sliceIllustratedParagraphs(paragraphs, page).flatMap(paragraph => paragraph.sentences.map(sentence => {
+        expect(paragraphs.flatMap(item => item.sentences).some(item => item.id === sentence.id)).toBe(true)
+        return sentence.parts.map(part => part.text).join('')
+        })).join(' ')
+        const current = definition.pages[index]!
+        expect(normalized(text)).toBe(normalized(source.content.slice(current.start, current.end)))
+        const nextStart = definition.pages[index + 1]?.start ?? source.content.length
+        expect(source.content.slice(current.end, nextStart).trim()).toBe('')
+        return source.content.slice(current.start, nextStart)
+      }).join('')
+      expect(normalized(rendered)).toBe(normalized(source.content.slice(source.content.indexOf('\n\n') + 2)))
+      pages.forEach((page, index) => {
+        expect(source.content.slice(definition.pages[index]!.start, definition.pages[index]!.end)).toContain(definition.pages[index]!.clue)
+        for (const width of [480, 720]) expect(readFileSync(resolve(`public${page.imageBase}-${width}.webp`)).toString('ascii', 0, 4)).toBe('RIFF')
+      })
+      expect(resolveReviewedBookIllustrations(magicCity.bookId, definition.chapter, source.content, '0'.repeat(64), paragraphs)).toEqual([])
+      expect(resolveReviewedBookIllustrations('other-book', definition.chapter, source.content, definition.sourceHash, paragraphs)).toEqual([])
+    })
+  }
   it('continues from the last Call of the Wild page into the next illustrated chapter', () => {
     const edges = reviewedIllustratedChapterEdges(callOfTheWild.bookId)
     expect(edges.map(edge => edge.chapterIdx)).toEqual([1, 2, 3, 4, 5, 6, 7])

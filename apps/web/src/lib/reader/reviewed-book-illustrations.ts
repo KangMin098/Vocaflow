@@ -10,6 +10,7 @@ import anneOfGreenGables from './books/anne-of-green-gables.json'
 import callOfTheWild from './books/the-call-of-the-wild.json'
 import christmasCarol from './books/a-christmas-carol.json'
 import ozmaOfOz from './books/ozma-of-oz.json'
+import magicCity from './books/the-magic-city.json'
 import peterAndWendy from './books/peter-and-wendy-film-2023.json'
 import tomSawyer from './books/the-adventures-of-tom-sawyer.json'
 import tomSawyerFilm from './books/the-adventures-of-tom-sawyer-film-2014.json'
@@ -35,7 +36,7 @@ interface ReviewedBook {
 }
 
 // Server-only metadata: clients receive only the current chapter's resolved pages.
-const books: readonly ReviewedBook[] = [cranford, twentyYearsAfter, blueCastle, prideAndPrejudice, anneOfGreenGables, callOfTheWild, christmasCarol, ozmaOfOz, peterAndWendy, tomSawyer, greatExpectations, huckleberryFinn, odyssey, treasureIsland, lostIllusions, threeMusketeers, timeMachine, lesMiserables]
+const books: readonly ReviewedBook[] = [cranford, twentyYearsAfter, blueCastle, prideAndPrejudice, anneOfGreenGables, callOfTheWild, christmasCarol, ozmaOfOz, magicCity, peterAndWendy, tomSawyer, greatExpectations, huckleberryFinn, odyssey, treasureIsland, lostIllusions, threeMusketeers, timeMachine, lesMiserables]
 const filmBooks: readonly ReviewedBook[] = [tomSawyerFilm, prideAndPrejudiceFilm, twentyYearsAfterFilm, greatExpectationsFilm, huckleberryFinnFilm, odysseyFilm]
 
 function findBook(bookId: string, style: IllustrationStyle) {
