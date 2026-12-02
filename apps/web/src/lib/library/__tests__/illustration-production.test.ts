@@ -1,5 +1,6 @@
 // apps/web/src/lib/library/__tests__/illustration-production.test.ts
 import { describe, expect, it } from 'vitest'
+import lostIllusionsCheckpoint from '../__fixtures__/lost-illusions-checkpoint.json'
 import {
   blankIllustrationCheckpoint,
   createIllustrationBatch,
@@ -9,6 +10,7 @@ import {
   illustrationProfile,
   illustrationTypesetLayout,
   ILLUSTRATION_QUALITY_STANDARD,
+  ILLUSTRATION_CAST_LIMIT,
   parseIllustrationCheckpoint,
   printedIllustrationPage,
   saveIllustrationCharacter,
@@ -56,6 +58,32 @@ function chapterFrom(parts: string[]): ChapterContent {
 const normalized = (text: string) => text.replace(/\s+/g, ' ').trim()
 
 describe('도서 삽화 제작', () => {
+  it('기존 52명과 381개 검수 기록을 손실 없이 불러오고 같은 저장 상한을 쓴다', () => {
+    const restored = parseIllustrationCheckpoint(JSON.stringify(lostIllusionsCheckpoint), lostIllusionsCheckpoint.bookId)
+    expect(restored.cast).toHaveLength(52)
+    expect(restored.cast).toEqual(lostIllusionsCheckpoint.cast)
+    expect(restored.castVersion).toBe(53)
+    expect(restored.reviewed).toEqual(lostIllusionsCheckpoint.reviewed)
+    expect(restored.reviewed).toHaveLength(381)
+    expect(parseIllustrationCheckpoint(JSON.stringify(restored), restored.bookId)).toEqual(restored)
+    let full = restored
+    for (let index = 52; index < ILLUSTRATION_CAST_LIMIT; index++) {
+      full = saveIllustrationCharacter(full, { ...restored.cast[0]!, id: `additional-${index}` })
+    }
+    expect(parseIllustrationCheckpoint(JSON.stringify(full), full.bookId)).toEqual(full)
+    expect(() => saveIllustrationCharacter(full, { ...restored.cast[0]!, id: 'over-limit' })).toThrow('64명')
+    expect(() => parseIllustrationCheckpoint(JSON.stringify({ ...full, cast: [...full.cast, { ...full.cast[0], id: 'over-limit' }] }), full.bookId)).toThrow('일치하지 않습니다')
+    const updated = saveIllustrationCharacter(full, { ...full.cast[0]!, wardrobe: '원문으로 확인한 다른 복장' })
+    expect(updated.cast).toHaveLength(64)
+    expect(updated.reviewed).toEqual(restored.reviewed)
+    expect(() => parseIllustrationCheckpoint(JSON.stringify({ ...restored, cast: [...restored.cast, restored.cast[0]] }), restored.bookId)).toThrow('일치하지 않습니다')
+    expect(() => parseIllustrationCheckpoint(JSON.stringify({ ...restored, reviewed: [{ ...restored.reviewed[0], review: { ...restored.reviewed[0]!.review, checks: { readerView: 'true' } } }] }), restored.bookId)).toThrow('일치하지 않습니다')
+    expect(() => parseIllustrationCheckpoint(JSON.stringify({ ...restored, reviewed: [{ ...restored.reviewed[0], review: { ...restored.reviewed[0]!.review, checks: { humanApproved: true } } }] }), restored.bookId)).toThrow('일치하지 않습니다')
+    const ageReferences = Array.from({ length: 7 }, (_, index) => ({ stage: `원문 시점 ${index}`, sourceBasis: '원문에 기록된 시점과 복장', reference: `assets/stage-${index}.webp` }))
+    expect(saveIllustrationCharacter(restored, { ...restored.cast[0]!, ageReferences: ageReferences.slice(0, 6) }).cast[0]!.ageReferences).toHaveLength(6)
+    expect(() => saveIllustrationCharacter(restored, { ...restored.cast[0]!, ageReferences })).toThrow('나이대 참조')
+    expect(() => parseIllustrationCheckpoint(JSON.stringify({ ...restored, cast: [{ ...restored.cast[0], ageReferences }, ...restored.cast.slice(1)] }), restored.bookId)).toThrow('일치하지 않습니다')
+  })
   it('제목 없는 SE 장도 첫 그림을 표식 뒤 실제 본문부터 조판한다', () => {
     const marker = 'CHAPTER 1. \u001ehttps://standardebooks.org/ebooks/l-m-montgomery/the-blue-castle/text/chapter-1'
     const body = block('valancy', 590)

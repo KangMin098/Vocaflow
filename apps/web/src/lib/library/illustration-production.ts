@@ -23,6 +23,7 @@ const STRUCTURED = /철학|역사$|교과서|논설|정치|경제|과학기술|s
 const LINES = /운문|시집|서사시|희곡|poetry|drama/i
 
 export const ILLUSTRATION_BATCH_LIMIT = 6
+export const ILLUSTRATION_CAST_LIMIT = 64
 const LATEST_RELEASED_FILM = 'latest-released' as const
 
 // These books already have illustration production outside the browser at rollout.
@@ -260,7 +261,7 @@ export interface IllustrationCheckpoint {
   castVersion: number
   cast: IllustrationCharacter[]
   printPages: { chapter: number; sourceHash: string; label: string; start: number; end: number }[]
-  reviewed: { key: string; asset: string; review?: { criteriaVersion: string; readerValue: string } }[]
+  reviewed: { key: string; asset: string; review?: { criteriaVersion: string; readerValue: string; checks?: { readerView?: boolean; paintingContinuity?: boolean } } }[]
 }
 
 const ID = /^[a-z0-9][a-z0-9-]{0,39}$/
@@ -281,6 +282,12 @@ function ageReference(value: unknown): value is IllustrationAgeReference {
   const v = value as Partial<IllustrationAgeReference>
   return meaningful(v.stage, 80) && meaningful(v.sourceBasis, 240) &&
     typeof v.reference === 'string' && illustrationAssetPath(v.reference)
+}
+
+/** Retain historical producer checks; importing them does not perform a new review. */
+function historicalReviewChecks(value: unknown): boolean {
+  return value === undefined || (!!value && typeof value === 'object' && !Array.isArray(value) &&
+    Object.entries(value).every(([key, checked]) => ['readerView', 'paintingContinuity'].includes(key) && typeof checked === 'boolean'))
 }
 
 function character(value: unknown): value is IllustrationCharacter {
@@ -316,7 +323,7 @@ export function parseIllustrationCheckpoint(raw: string, bookId: string): Illust
   if (v.schema !== 'vocaflow/illustration-checkpoint@1' || v.bookId !== bookId ||
     (v.filmReference !== undefined && v.filmReference !== LATEST_RELEASED_FILM) ||
     typeof v.castVersion !== 'number' || !Number.isSafeInteger(v.castVersion) || v.castVersion < 0 || v.castVersion > 999_999_999 ||
-    !Array.isArray(v.cast) || v.cast.length > 40 || !v.cast.every(character) ||
+    !Array.isArray(v.cast) || v.cast.length > ILLUSTRATION_CAST_LIMIT || !v.cast.every(character) ||
     new Set(v.cast.map((entry) => entry.id)).size !== v.cast.length ||
     !Array.isArray(v.printPages) || v.printPages.length > 5000 || !v.printPages.every((entry) =>
       entry && Number.isSafeInteger(entry.chapter) && entry.chapter > 0 &&
@@ -325,7 +332,7 @@ export function parseIllustrationCheckpoint(raw: string, bookId: string): Illust
     !Array.isArray(v.reviewed) || v.reviewed.length > 5000 || !v.reviewed.every((entry) =>
       entry && typeof entry.key === 'string' && REVIEW_KEY.test(entry.key) &&
       typeof entry.asset === 'string' && illustrationAssetPath(entry.asset) &&
-      (entry.review === undefined || (entry.review && meaningful(entry.review.criteriaVersion, 80) && meaningful(entry.review.readerValue, 400)))) ||
+      (entry.review === undefined || (entry.review && meaningful(entry.review.criteriaVersion, 80) && meaningful(entry.review.readerValue, 400) && historicalReviewChecks(entry.review.checks)))) ||
     new Set(v.reviewed.map((entry) => entry.key)).size !== v.reviewed.length) {
     throw new Error('이 도서의 인물·검수 작업 기록 형식과 일치하지 않습니다.')
   }
@@ -339,7 +346,9 @@ export function parseIllustrationCheckpoint(raw: string, bookId: string): Illust
       ...(ageReferences?.length ? { ageReferences: ageReferences.map(({ stage, sourceBasis, reference }) => ({ stage, sourceBasis, reference })) } : {}),
     })),
     printPages: v.printPages.map(({ chapter, sourceHash, label, start, end }) => ({ chapter, sourceHash, label, start, end })),
-    reviewed: v.reviewed.map(({ key, asset, review }) => ({ key, asset, ...(review ? { review: { criteriaVersion: review.criteriaVersion, readerValue: review.readerValue } } : {}) })),
+    reviewed: v.reviewed.map(({ key, asset, review }) => ({ key, asset, ...(review ? { review: { criteriaVersion: review.criteriaVersion, readerValue: review.readerValue,
+      ...(review.checks ? { checks: { ...review.checks } } : {}),
+    } } : {}) })),
   }
 }
 
@@ -358,7 +367,7 @@ export function saveIllustrationCharacter(checkpoint: IllustrationCheckpoint, en
     return saved?.stage === variant.stage && saved.sourceBasis === variant.sourceBasis && saved.reference === variant.reference
   })
   if (sameBase && sameAgeReferences) return checkpoint
-  if (!previous && checkpoint.cast.length >= 40) throw new Error('반복 인물은 40명까지 등록할 수 있습니다.')
+  if (!previous && checkpoint.cast.length >= ILLUSTRATION_CAST_LIMIT) throw new Error(`반복 인물은 ${ILLUSTRATION_CAST_LIMIT}명까지 등록할 수 있습니다.`)
   return {
     ...checkpoint,
     // Additional time references guide new work while preserving finished pages tied to this base cast.
