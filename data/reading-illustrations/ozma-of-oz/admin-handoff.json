@@ -4,16 +4,20 @@
   "mainIntegration": {
     "baseMainSha": "ee2bfb9ef14ae3adce3bd3868a7882b89adee6e4",
     "branch": "codex/ozma-of-oz-main-integration-20261201",
-    "status": "PREPARED_ON_ISOLATED_BRANCH; MAIN_MERGE_PENDING_MAIN_LOCK_AND_DIRTY_WORKTREE",
+    "status": "READER_REGISTRY_AND_140_WEBP_ASSETS_PREPARED_ON_BRANCH; MAIN_MERGE_BLOCKED_BY_DIRTY_CANONICAL_MAIN",
     "assetDirectory": "apps/web/public/reading-illustrations/ozma-of-oz",
-    "metadataPath": "data/reading-illustrations/ozma-of-oz/prepared-reader-manifest.json"
+    "metadataPath": "data/reading-illustrations/ozma-of-oz/prepared-reader-manifest.json",
+    "verifiedCommit": "7479f31593bdd55e82b58e2dc3ff434497e075fe (assets package); reader wiring changes pending next commit"
   },
   "source": {
     "readingSha256": "1e3aed72a7262641dabf59fb279c276a3b4e75ce556be00865830e44c6ac099f",
     "rawSha256": "fa78b6c997b469a9a236a2841cf463982f6aca0b30283ac28f1fb79d36f5dd60",
     "chapters": 21,
     "pages": 70,
-    "verification": "PASS"
+    "verification": "PASS",
+    "chapterTextCanonicalMatchCount": 21,
+    "chapterContentHashesVerified": 21,
+    "pageSpanMappingsVerified": 70
   },
   "completed": {
     "staticWebpFiles": 140,
@@ -23,11 +27,11 @@
     "rightsEvidence": "U.S. public-domain statement and digital contributor CC0 for exact Standard Ebooks edition only."
   },
   "gates": {
-    "readerBookId": "NOT_BOUND; must use an existing product book row; do not invent ready/published UUID",
-    "chapterHashes": "NOT_BOUND; must match canonical product chapter text",
-    "readerRegistry": "NOT_CONNECTED",
-    "db": "NOT_RUN",
-    "publication": "NOT_RUN",
+    "readerBookId": "READ_ONLY_CONFIRMED existing DB row 8e299351-da9c-47ab-827d-9badd9084fd4",
+    "chapterHashes": "21/21 exact content chunk SHA-256; 21/21 chapter bodies match after only control-marker removal and Tik-Tok spelling canonicalization",
+    "readerRegistry": "CONNECTED_IN_CANDIDATE_BRANCH; MAIN_MERGE_PENDING",
+    "db": "READ_ONLY_VERIFIED; no write",
+    "publication": "NOT_APPLIED",
     "formalPublicationApproval": "NOT_GRANTED",
     "productLevel": "No product V-Level/CEFR claim; proxy layout level 8 only."
   },
@@ -35,5 +39,13 @@
     "webpAssetCount": 140,
     "webpTotalBytes": 10787926.0,
     "metadata": "data/reading-illustrations/ozma-of-oz/prepared-reader-manifest.json"
+  },
+  "reader": {
+    "bookId": "8e299351-da9c-47ab-827d-9badd9084fd4",
+    "registry": "Connected in candidate branch; not integrated to main",
+    "chapterHashes": "All 21 exact product chapter hashes",
+    "readerRuntime": "70/70 pages resolve with existing reader resolver",
+    "test": "reviewed-book-illustrations.test.ts: 550 passed",
+    "typecheck": "Scoped app reader typecheck passed; whole web typecheck exited with Node heap OOM"
   }
 }

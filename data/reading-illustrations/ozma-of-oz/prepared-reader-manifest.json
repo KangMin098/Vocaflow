@@ -3,7 +3,7 @@
   "workId": "ozma-of-oz",
   "title": "Ozma of Oz",
   "author": "L. Frank Baum",
-  "integrationStatus": "STATIC_ASSETS_AND_CURATORIAL_PACKAGE_PREPARED; NOT_READER_REGISTERED",
+  "integrationStatus": "READER_REGISTRY_AND_STATIC_ASSETS_PREPARED_ON_CANDIDATE_BRANCH; NOT_MAIN_OR_LIVE",
   "source": {
     "readingSha256": "1e3aed72a7262641dabf59fb279c276a3b4e75ce556be00865830e44c6ac099f",
     "rawSha256": "fa78b6c997b469a9a236a2841cf463982f6aca0b30283ac28f1fb79d36f5dd60",
@@ -23,12 +23,14 @@
     ]
   },
   "activationGate": {
-    "bookId": null,
-    "status": "PENDING",
+    "bookId": "8e299351-da9c-47ab-827d-9badd9084fd4",
+    "status": "CANDIDATE_BRANCH_ONLY; MAIN_MERGE_PENDING",
     "requires": "Existing product book UUID and exact canonical chapter source hashes; explicit rights/publication review remains separate.",
-    "db": "NOT_RUN",
-    "publication": "NOT_RUN",
-    "formalPublicationApproval": "NOT_GRANTED"
+    "db": "READ_ONLY_VERIFIED; no write",
+    "publication": "NOT_APPLIED",
+    "formalPublicationApproval": "NOT_GRANTED",
+    "chapterHashes": "21/21 exact content hashes; all 70 page offsets mapped to stored product chapter text",
+    "readerRegistry": "Connected in candidate branch; not in main"
   },
   "pages": [
     {
