@@ -2,12 +2,12 @@
   "bookId": "492ba39d-e4ed-4242-847c-8f18416d6a76",
   "productionCoverage": {
     "complete": false,
-    "acceptedCuts": 92,
+    "acceptedCuts": 94,
     "totalChapters": 31,
     "sourceBodyChanged": false,
-    "caption": "31장에 검수 대표 삽화 92컷 연결 · 전 139쪽 중 91쪽 삽화 · 9컷 보류 · 전권 조판 미완성",
+    "caption": "31장에 검수 대표 삽화 94컷 연결 · 전 139쪽 중 93쪽 삽화 · 9컷 보류 · 전권 조판 미완성",
     "plannedPages": 139,
-    "acceptedNativePages": 91,
+    "acceptedNativePages": 93,
     "heldCuts": [
       "ch08-catherine-whispers-to-isabella",
       "ch17-catherine-abbey-invitation",
@@ -869,11 +869,20 @@
         {
           "number": 3,
           "start": 15257,
-          "end": 19134,
+          "end": 18873,
           "alt": "On the quiet fir-lined path, Eleanor tells Catherine that the grove was her mother's favourite walk, and Catherine listens with sympathy.",
           "clue": "It was my mother's favourite walk.",
           "imagePosition": "center",
           "imageBase": "/reading-illustrations/northanger-abbey/ch22-eleanor-remembers-mother-grove"
+        },
+        {
+          "number": 4,
+          "start": 18874,
+          "end": 19134,
+          "alt": "On the garden path, Catherine and Eleanor meet General Tilney. He smiles as he sends them toward the house, then calls Eleanor back to order her not to show Catherine the abbey until he returns.",
+          "clue": "Eleanor was called back in half a minute to receive a strict charge against taking her friend round the abbey till his return.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/northanger-abbey/ch22-catherine-witnesses-general-control"
         }
       ]
     },
@@ -885,7 +894,7 @@
         {
           "number": 1,
           "start": 93,
-          "end": 7749,
+          "end": 4263,
           "alt": "General Tilney leads Catherine and Eleanor across Northanger Abbey into the family's grand drawing room; Catherine studies the real room with curiosity rather than encountering any supernatural event.",
           "clue": "They set forward; and, with a grandeur of air, a dignified step,",
           "imagePosition": "center",
@@ -893,6 +902,15 @@
         },
         {
           "number": 2,
+          "start": 4264,
+          "end": 7749,
+          "alt": "General Tilney proudly gestures toward the abbey's practical service wing as Catherine and Eleanor listen beside the old stone kitchen. Catherine is quietly disappointed by the utilitarian rooms.",
+          "clue": "The new building was not only new, but declared itself to be so;",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/northanger-abbey/ch23-general-shows-modern-service-wing"
+        },
+        {
+          "number": 3,
           "start": 7750,
           "end": 14841,
           "alt": "In the upper gallery, General Tilney calls Eleanor back before she can lead Catherine through the next folding doors; Catherine watches as they turn away.",
