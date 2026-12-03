@@ -2,7 +2,7 @@
   "bookId": "ce538c3a-e7d2-4c34-8630-49a2226b178e",
   "productionCoverage": {
     "complete": false,
-    "acceptedCuts": 121,
+    "acceptedCuts": 122,
     "totalChapters": 30,
     "sourceBodyChanged": false,
     "plannedCuts": 158,
@@ -20,7 +20,7 @@
       "ch24-p03",
       "ch25-p05"
     ],
-    "caption": "30장 중 26장에 검수 대표 삽화 121컷 연결 · 12컷 시각 보류 · 전 158쪽 삽화 미완성"
+    "caption": "30장 중 26장에 검수 대표 삽화 122컷 연결 · 12컷 시각 보류 · 전 158쪽 삽화 미완성"
   },
   "chapters": [
     {
@@ -1286,11 +1286,20 @@
         {
           "number": 3,
           "start": 6802,
-          "end": 22586,
+          "end": 11443,
           "alt": "Miss Lavendar walks between Anne and Paul, holding one hand from each. Her cheeks are faintly pink and her expression is thoughtful as they approach the Stone House.",
           "clue": "she took Paul's hand on one side and Anne's on the other",
           "imagePosition": "center",
           "imageBase": "/reading-illustrations/anne-of-avonlea/ch27-p03"
+        },
+        {
+          "number": 4,
+          "start": 11444,
+          "end": 22586,
+          "alt": "Anne speaks gently to Miss Lavendar on the stone bench beneath the poplar. Miss Lavendar looks wistful and tired as Anne reassures her.",
+          "clue": "I'm not going out of your life",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-avonlea/ch27-p04"
         }
       ]
     }
