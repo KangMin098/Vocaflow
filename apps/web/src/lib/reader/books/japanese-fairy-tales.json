@@ -1,0 +1,260 @@
+{
+  "bookId": "a050fbbd-8d81-41c9-8b3c-fdfa066b071d",
+  "productionCoverage": {
+    "complete": false,
+    "acceptedCuts": 23,
+    "plannedStoryPages": 118,
+    "frontmatterPages": 1,
+    "sourceUnits": 23,
+    "completedStoryChapters": 5,
+    "totalStories": 22,
+    "registeredStatus": "curating",
+    "copyrightSafeInKr": false,
+    "rightsFinalDecision": "UNREVIEWED_BATCH_PENDING",
+    "sourceBodyChanged": false
+  },
+  "chapters": [
+    {
+      "chapter": 2,
+      "sourceHash": "1ac647ad55b50267823127cb6b3fdac66f5a9290495b00ba38c09450286e4ef3",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 1,
+          "start": 0,
+          "end": 2744,
+          "clue": "Crunch, crunch! he stepped now on the dragon's body, now between its coils, and without even one glance backward he went on his way.",
+          "alt": "히데사토가 다리 위에 몸을 감고 누운 거대한 용을 밟고 건너간다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/japanese-fairy-tales/t01-p01"
+        },
+        {
+          "number": 2,
+          "start": 2746,
+          "end": 6061,
+          "clue": "Strange to say, as he followed his host downwards the waters parted to let them pass, and his clothes did not even feel damp as he passed through the flood.",
+          "alt": "히데사토가 용왕을 따라 양옆으로 갈라진 물 사이의 길을 내려간다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/japanese-fairy-tales/t01-p02"
+        },
+        {
+          "number": 3,
+          "start": 6063,
+          "end": 9568,
+          "clue": "So taking his last arrow and first putting the end of it in his mouth, he fitted the notch to his bow, took careful aim once more and let fly.",
+          "alt": "별빛 아래 히데사토가 마지막 화살 끝을 입에 대고 활에 걸 준비를 한다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/japanese-fairy-tales/t01-p03"
+        },
+        {
+          "number": 4,
+          "start": 9570,
+          "end": 12362,
+          "clue": "The single bag of rice, however much was taken from it day after day for the meals of the knight and his whole family, never grew less--the supply in the bag was inexhaustible.",
+          "alt": "히데사토가 줄어들지 않는 쌀자루에서 별도의 나무통으로 쌀을 붓는다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/japanese-fairy-tales/t01-p04"
+        }
+      ]
+    },
+    {
+      "chapter": 3,
+      "sourceHash": "7e3ffdb17a39ee3236f6a575a2a8d1ea923766a8c931963f3de4dd537202a9d4",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 1,
+          "start": 0,
+          "end": 3346,
+          "clue": "Then when supper-time came, he always saved some tit-bits from his meal with which to feed his little bird.",
+          "alt": "노인이 손에 앉은 작은 참새에게 저녁 식사의 먹이를 나누어 준다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/japanese-fairy-tales/t02-p01"
+        },
+        {
+          "number": 2,
+          "start": 3348,
+          "end": 6962,
+          "clue": "She bowed her little head and went through a number of the tricks her master had taught her, to show her pleasure at seeing her old friend again, and, wonderful to relate, she could talk as of old.",
+          "alt": "대숲에서 무릎을 꿇은 노인에게 참새가 낮은 나무 그루터기 위에서 고개를 숙인다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/japanese-fairy-tales/t02-p02"
+        },
+        {
+          "number": 3,
+          "start": 6964,
+          "end": 10119,
+          "clue": "In the middle of the dinner some of the sparrow's daughters performed a wonderful dance, called the \"suzume-odori\" or the\n\"Sparrow's dance,\" to amuse the guest.",
+          "alt": "참새의 집에서 노인이 대접을 받는 동안 참새 딸들이 날개를 펼치며 춤을 춘다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/japanese-fairy-tales/t02-p03"
+        },
+        {
+          "number": 4,
+          "start": 10121,
+          "end": 13375,
+          "clue": "To their utter astonishment they found the box filled to the brim with gold and silver coins and many other precious things.",
+          "alt": "노부부가 작은 상자의 금은 보물을 바라본다. 남편은 기뻐하고 아내는 동전을 자세히 살핀다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/japanese-fairy-tales/t02-p04"
+        },
+        {
+          "number": 5,
+          "start": 13377,
+          "end": 16860,
+          "clue": "The old woman eagerly seized it and hoisted it on her back, and without even stopping to thank the Lady Sparrow began to hurry homewards.",
+          "alt": "노파가 커다란 닫힌 상자를 등에 지고 양손으로 멜끈을 잡은 채 참새의 집을 떠난다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/japanese-fairy-tales/t02-p05"
+        },
+        {
+          "number": 6,
+          "start": 16862,
+          "end": 17446,
+          "clue": "The old woman said nothing more, and from that day she repented of her cross, unkind ways, and by degrees became a good old woman, so that her husband hardly knew her to be the same person, and they spent their last days together happily, free from want or care, spending carefully the treasure the old man had received from his pet, the tongue-cut sparrow.",
+          "alt": "오두막에 앉은 노인이 손바닥을 들며 이야기하고 노파는 고개를 숙여 뉘우친다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/japanese-fairy-tales/t02-p06"
+        }
+      ]
+    },
+    {
+      "chapter": 4,
+      "sourceHash": "adafed2ac1639534d19c6431acd50f05cb8cdd17b1800facae04c966d6718955",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 1,
+          "start": 0,
+          "end": 3258,
+          "clue": "He held up the money to them, strung on a piece of string through a hole in the center of each coin.",
+          "alt": "우라시마가 작은 거북을 안고 아이들에게 구멍 뚫린 동전을 꿴 줄을 내민다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/japanese-fairy-tales/t03-p01"
+        },
+        {
+          "number": 2,
+          "start": 3260,
+          "end": 6752,
+          "clue": "So the tortoise climbed into the boat, the fisherman helping him, and after an exchange of complimentary speeches the tortoise said:",
+          "alt": "바다 위 작은 배에서 우라시마가 거북의 등딱지를 받쳐 배에 오르도록 돕는다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/japanese-fairy-tales/t03-p02"
+        },
+        {
+          "number": 3,
+          "start": 6754,
+          "end": 10052,
+          "clue": "Down through the water the tortoise dived.",
+          "alt": "우라시마가 커다란 거북의 등에 올라 수중 궁전의 문으로 향한다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/japanese-fairy-tales/t03-p03"
+        },
+        {
+          "number": 4,
+          "start": 10054,
+          "end": 13475,
+          "clue": "Then he remembered that he ought to bow, but before he could make a low obeisance the Princess took him by the hand and led him to a beautiful hall, and to the seat of honor at the upper end, and bade him be seated.",
+          "alt": "오토히메가 우라시마의 손을 잡고 산호와 진주로 장식된 궁전의 홀로 이끈다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/japanese-fairy-tales/t03-p04"
+        },
+        {
+          "number": 5,
+          "start": 13477,
+          "end": 16883,
+          "clue": "and she brought him a beautiful lacquer box tied about with a silken cord and tassels of red silk.",
+          "alt": "오토히메가 붉은 끈과 술이 달린 닫힌 칠기 상자를 우라시마에게 건넨다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/japanese-fairy-tales/t03-p05"
+        },
+        {
+          "number": 6,
+          "start": 16885,
+          "end": 19906,
+          "clue": "he stamped on the ground,\nfirst with one foot and then with the other to show the man.",
+          "alt": "젊은 우라시마가 닫힌 상자를 안고 마을 사람에게 설명하지만 상대는 어리둥절한 표정을 짓는다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/japanese-fairy-tales/t03-p06"
+        },
+        {
+          "number": 7,
+          "start": 19908,
+          "end": 22267,
+          "clue": "Slowly, very slowly, he untied the red silk cord, slowly and wonderingly he lifted the lid of the precious box.",
+          "alt": "해변에 홀로 앉은 젊은 우라시마가 상자의 뚜껑을 열자 보랏빛 연기가 얼굴을 지나 피어오른다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/japanese-fairy-tales/t03-p07"
+        }
+      ]
+    },
+    {
+      "chapter": 5,
+      "sourceHash": "2714ddf43c32b4fd47b6dc98e7b245c987553dd3a6d91fd8ac5180a5b57b9ad5",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 1,
+          "start": 0,
+          "end": 3364,
+          "clue": "The farmer's trouble and patience was rewarded, for one fine day on going his rounds he found the badger caught in a hole he had dug for that purpose.",
+          "alt": "농부가 땅에 판 구덩이 안에 갇힌 오소리를 내려다본다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/japanese-fairy-tales/t04-p01"
+        },
+        {
+          "number": 2,
+          "start": 3366,
+          "end": 6778,
+          "clue": "The old man told him all that had happened.",
+          "alt": "해 질 무렵 농부가 소매로 눈물을 닦으며 이야기하고 토끼가 곁에서 귀를 기울인다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/japanese-fairy-tales/t04-p02"
+        },
+        {
+          "number": 3,
+          "start": 6780,
+          "end": 10332,
+          "clue": "When they had each cut down all they wanted they tied it in bundles and then started homewards, each carrying his bundle of grass on his back.",
+          "alt": "오소리와 그 뒤의 토끼가 각각 풀 묶음을 등에 지고 산길을 걸어 내려간다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/japanese-fairy-tales/t04-p03"
+        },
+        {
+          "number": 4,
+          "start": 10334,
+          "end": 12415,
+          "clue": "They both got into their boats and set out.",
+          "alt": "잔잔한 바닷가에서 토끼는 널빤지 배에, 오소리는 진흙 배에 앉아 노를 잡고 출발한다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/japanese-fairy-tales/t04-p04"
+        }
+      ]
+    },
+    {
+      "chapter": 6,
+      "sourceHash": "d26f0393302e83797b4d02fe6570a1db1f0128ecf3369d844a4e7f1789c1a65b",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 1,
+          "start": 0,
+          "end": 3439,
+          "clue": "Kotei by pointing to the shinansha could find his way and directed the army without a single mistake.",
+          "alt": "고테이가 안개 속에서 나무 수레 위의 방향 지시상을 따라 손짓하고 뒤로 군사들의 모습이 흐릿하게 보인다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/japanese-fairy-tales/t05-p01"
+        },
+        {
+          "number": 2,
+          "start": 3441,
+          "end": 6388,
+          "clue": "It did so at last, and was soon floating over the water to the other side of the pond.",
+          "alt": "가을 연못가에 앉은 고테이가 물 위의 잎에 올라탄 작은 거미를 유심히 바라본다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/japanese-fairy-tales/t05-p02"
+        }
+      ]
+    }
+  ]
+}
