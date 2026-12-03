@@ -2,12 +2,12 @@
   "bookId": "492ba39d-e4ed-4242-847c-8f18416d6a76",
   "productionCoverage": {
     "complete": false,
-    "acceptedCuts": 83,
+    "acceptedCuts": 84,
     "totalChapters": 31,
     "sourceBodyChanged": false,
-    "caption": "31장에 검수 대표 삽화 83컷 연결 · 전 139쪽 중 82쪽 삽화 · 5컷 보류 · 전권 조판 미완성",
+    "caption": "31장에 검수 대표 삽화 84컷 연결 · 전 139쪽 중 83쪽 삽화 · 5컷 보류 · 전권 조판 미완성",
     "plannedPages": 139,
-    "acceptedNativePages": 82,
+    "acceptedNativePages": 83,
     "heldCuts": [
       "ch08-catherine-whispers-to-isabella",
       "ch17-catherine-abbey-invitation",
@@ -618,6 +618,15 @@
         {
           "number": 1,
           "start": 93,
+          "end": 3603,
+          "alt": "Catherine listens with relieved satisfaction in the Thorpes’ parlour as Maria, offscreen, recounts the Clifton outing.",
+          "clue": "Catherine listened with heartfelt satisfaction.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/northanger-abbey/ch15-catherine-listens-with-satisfaction"
+        },
+        {
+          "number": 2,
+          "start": 3604,
           "end": 7955,
           "alt": "In the Thorpes' parlour, Isabella tells Catherine that she and James are engaged; Catherine receives the news with wonder and joy.",
           "clue": "Never had Catherine listened to anything so full of interest, wonder, and joy.",
@@ -625,7 +634,7 @@
           "imageBase": "/reading-illustrations/northanger-abbey/ch15-catherine-hears-of-engagement"
         },
         {
-          "number": 2,
+          "number": 3,
           "start": 7956,
           "end": 17882,
           "alt": "In the Thorpes' parlour, Catherine tells Isabella she hopes they will live near Fullerton, and Isabella warmly agrees.",
