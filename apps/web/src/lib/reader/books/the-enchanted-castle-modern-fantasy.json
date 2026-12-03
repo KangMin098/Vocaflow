@@ -3,29 +3,103 @@
   "productionCoverage": {
     "complete": false,
     "representativeChaptersComplete": true,
-    "acceptedCuts": 12,
+    "acceptedCuts": 20,
     "totalChapters": 12,
     "sourceBodyChanged": false,
-    "caption": "12장 대표 삽화 연결 · 전 113쪽 삽화 미완성 · ready/C8 공개 발행 보류 유지",
+    "caption": "12장 대표 삽화와 1장 전 9쪽 연결 · 기존 5쪽 대표 컷 재사용 · 전 113쪽 삽화 미완성 · ready/C8 공개 발행 보류 유지",
     "heldChapters": [],
     "typesetPageCount": 113,
     "catalogPublicationStatus": "ready",
-    "publicationHoldPreserved": "20261112:book-refetch-mismatch"
+    "publicationHoldPreserved": "20261112:book-refetch-mismatch",
+    "acceptedTypesetPagePlacements": 20,
+    "remainingTypesetPagePlacements": 93
   },
   "chapters": [
     {
       "chapter": 1,
       "sourceHash": "411ad1074d548d364cd95751c54348c663bb47b442e9b8b8a5061236ed76af06",
-      "basis": "representative",
+      "basis": "typeset",
       "pages": [
         {
           "number": 1,
           "start": 92,
-          "end": 31592,
+          "end": 3549,
+          "alt": "Gerald gestures toward an outdoor game as Kathleen proposes a book and skeptical Jimmy crosses his arms around the tea table.",
+          "clue": "Suppose we write a book.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/the-enchanted-castle-modern-fantasy/ch01-typeset-p01"
+        },
+        {
+          "number": 2,
+          "start": 3551,
+          "end": 7036,
+          "alt": "Gerald offers Mademoiselle his newly washed hand; she laughs as she catches the mischief in his otherwise solemn eyes.",
+          "clue": "Then Gerald's eyes smiled; they had a trick of doing this when his lips were quite serious.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/the-enchanted-castle-modern-fantasy/ch01-typeset-p02"
+        },
+        {
+          "number": 3,
+          "start": 7038,
+          "end": 10563,
+          "alt": "Kathleen points to toy horns in a crowded shop window while skeptical Jimmy and amused Gerald react beside her.",
+          "clue": "the horns were bought in a tiny shop with a bulging window full of a tangle of toys and sweets and cucumbers and sour apples.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/the-enchanted-castle-modern-fantasy/ch01-typeset-p03-dry-road-v2"
+        },
+        {
+          "number": 4,
+          "start": 10565,
+          "end": 14128,
+          "alt": "Gerald holds a small lit match to a newly uncovered cave opening while worried Kathleen and skeptical Jimmy peer over him.",
+          "clue": "It is a cave!",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/the-enchanted-castle-modern-fantasy/ch01-typeset-p04"
+        },
+        {
+          "number": 5,
+          "start": 14130,
+          "end": 17848,
           "alt": "Gerald, Jimmy and Kathleen pause beneath a fern-covered stone arch and peer down a sunlit, mossy passage toward a dark second arch.",
           "clue": "The narrow passage ended in a round arch all fringed with ferns and creepers.",
           "imagePosition": "center",
           "imageBase": "/reading-illustrations/the-enchanted-castle-modern-fantasy/ch01-representative"
+        },
+        {
+          "number": 6,
+          "start": 17850,
+          "end": 21400,
+          "alt": "The three siblings lean over a marble terrace, astonished by a lake, swans, statues and a distant white castle.",
+          "clue": "a marble terrace that lay broad and white in the sunlight",
+          "imageBase": "/reading-illustrations/the-enchanted-castle-modern-fantasy/ch01-typeset-p06",
+          "imagePosition": "center"
+        },
+        {
+          "number": 7,
+          "start": 21402,
+          "end": 24860,
+          "alt": "Gerald lifts a red thread and crown-marked silver thimble from the yew hedge as Kathleen leans in and Jimmy looks doubtful.",
+          "clue": "It was a thread of cotton.",
+          "imageBase": "/reading-illustrations/the-enchanted-castle-modern-fantasy/ch01-typeset-p07",
+          "imagePosition": "center"
+        },
+        {
+          "number": 8,
+          "start": 24862,
+          "end": 28405,
+          "alt": "Kathleen gently lifts the starred veil from the sleeping black-braided girl while Gerald keeps both hands on his knees and Jimmy watches skeptically.",
+          "clue": "long plaits of black hair",
+          "imageBase": "/reading-illustrations/the-enchanted-castle-modern-fantasy/ch01-typeset-p08-kathleen-v2",
+          "imagePosition": "center"
+        },
+        {
+          "number": 9,
+          "start": 28407,
+          "end": 31592,
+          "alt": "Awake Mabel reaches to shake Jimmy’s hand as he proudly poses like her rescuer, while Gerald and Kathleen react.",
+          "clue": "My noble preserver!",
+          "imageBase": "/reading-illustrations/the-enchanted-castle-modern-fantasy/ch01-typeset-p09",
+          "imagePosition": "center"
         }
       ]
     },
@@ -73,7 +147,7 @@
           "alt": "Mabel stands in the doorway as Jimmy and Kathleen try to act casual around the empty space occupied by invisible Gerald.",
           "clue": "The difficulty was not only that Gerald had got",
           "imagePosition": "center",
-          "imageBase": "/reading-illustrations/the-enchanted-castle-modern-fantasy/ch04-representative"
+          "imageBase": "/reading-illustrations/the-enchanted-castle-modern-fantasy/ch04-representative-mabel-v2"
         }
       ]
     },
@@ -89,7 +163,7 @@
           "alt": "Mabel in her blue cardigan watches as Gerald searches the floor, Jimmy looks beneath the bed, and Kathleen checks a drawer.",
           "clue": "\"Search and research proving vain,\" said Gerald, when every",
           "imagePosition": "center",
-          "imageBase": "/reading-illustrations/the-enchanted-castle-modern-fantasy/ch05-representative"
+          "imageBase": "/reading-illustrations/the-enchanted-castle-modern-fantasy/ch05-representative-mabel-v2"
         }
       ]
     },
@@ -105,7 +179,7 @@
           "alt": "Gerald reads the newspaper aloud while Jimmy, Kathleen and Mabel react to its report.",
           "clue": "Johnson was the hero of the hour.",
           "imagePosition": "center",
-          "imageBase": "/reading-illustrations/the-enchanted-castle-modern-fantasy/ch06-representative"
+          "imageBase": "/reading-illustrations/the-enchanted-castle-modern-fantasy/ch06-representative-mabel-v2"
         }
       ]
     },
@@ -134,10 +208,10 @@
           "number": 1,
           "start": 92,
           "end": 38193,
-          "alt": "Blonde Mabel supports the unconscious bailiff’s head on her lap as Kathleen, Gerald and Jimmy kneel nearby.",
+          "alt": "Black-haired Mabel supports the unconscious bailiff’s head on her lap as Kathleen, Gerald and Jimmy kneel nearby.",
           "clue": "It was but too plain.",
           "imagePosition": "center",
-          "imageBase": "/reading-illustrations/the-enchanted-castle-modern-fantasy/ch08-representative"
+          "imageBase": "/reading-illustrations/the-enchanted-castle-modern-fantasy/ch08-representative-mabel-v2"
         }
       ]
     },
@@ -153,7 +227,7 @@
           "alt": "Mabel and Kathleen abruptly turn from the doll tea table toward a bright garden doorway, their expressions puzzled.",
           "clue": "There is a curtain, thin as gossamer, clear as glass, strong as iron, that hangs forever between the world of magic and the world that seems to us to be real.",
           "imagePosition": "center",
-          "imageBase": "/reading-illustrations/the-enchanted-castle-modern-fantasy/ch09-representative"
+          "imageBase": "/reading-illustrations/the-enchanted-castle-modern-fantasy/ch09-representative-mabel-v2"
         }
       ]
     },
@@ -169,7 +243,7 @@
           "alt": "Phoebus stands dripping on the dry garden path beside the lake and greets Mabel and Kathleen.",
           "clue": "\"What cheer, little sister!\" said a voice behind them a golden voice.",
           "imagePosition": "center",
-          "imageBase": "/reading-illustrations/the-enchanted-castle-modern-fantasy/ch10-representative"
+          "imageBase": "/reading-illustrations/the-enchanted-castle-modern-fantasy/ch10-representative-mabel-v2"
         }
       ]
     },
@@ -185,7 +259,7 @@
           "alt": "The four children exchange a conspiratorial smile among the sunlit castle visitors and flowered stone archways.",
           "clue": "It was show-day at Yalding Castle, and it seemed",
           "imagePosition": "center",
-          "imageBase": "/reading-illustrations/the-enchanted-castle-modern-fantasy/ch11-representative"
+          "imageBase": "/reading-illustrations/the-enchanted-castle-modern-fantasy/ch11-representative-mabel-v2"
         }
       ]
     },
@@ -201,7 +275,7 @@
           "alt": "Mabel and Jimmy lead Lord Yalding through the ancestral hall as he looks around in bewilderment.",
           "clue": "It would be interesting, no doubt, to describe the feelings of Lord Yalding as he followed Mabel and Jimmy through his ancestral halls, but I have no means of knowing at all what he felt.",
           "imagePosition": "center",
-          "imageBase": "/reading-illustrations/the-enchanted-castle-modern-fantasy/ch12-representative"
+          "imageBase": "/reading-illustrations/the-enchanted-castle-modern-fantasy/ch12-representative-mabel-v2"
         }
       ]
     }
