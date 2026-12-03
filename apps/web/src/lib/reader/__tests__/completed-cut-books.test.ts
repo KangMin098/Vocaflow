@@ -80,7 +80,7 @@ it('adds only accepted Avonlea cuts and leaves chapter11 and identity holds read
 })
 
 it('northanger-abbey retains all31chapters and excludes the inconsistent held cuts', () => {
-  const held = ['ch08-catherine-whispers-to-isabella', 'ch17-catherine-abbey-invitation', 'ch20-catherine-and-henry-curricle-talk', 'ch29-catherine-reunited-with-parents', 'ch14-catherine-listens-to-picturesque-talk', 'ch16-catherine-defends-eleanor-to-isabella', 'ch18-catherine-protests-to-isabella', 'ch18-catherine-startled-by-captain']
+  const held = ['ch08-catherine-whispers-to-isabella', 'ch17-catherine-abbey-invitation', 'ch20-catherine-and-henry-curricle-talk', 'ch29-catherine-reunited-with-parents', 'ch14-catherine-listens-to-picturesque-talk', 'ch16-catherine-defends-eleanor-to-isabella', 'ch18-catherine-protests-to-isabella', 'ch18-catherine-startled-by-captain', 'ch19-last-evening-with-thorpes']
   expect(northangerAbbey.productionCoverage).toMatchObject({ complete: false, acceptedCuts: 89, acceptedNativePages: 88, plannedPages: 139, heldCuts: held, sourceBodyChanged: false })
   expect(northangerAbbey.chapters.map(chapter => chapter.chapter)).toEqual(Array.from({ length: 31 }, (_, index) => index + 1))
   for (const id of held) {
