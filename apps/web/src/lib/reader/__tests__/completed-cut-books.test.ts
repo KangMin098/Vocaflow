@@ -14,7 +14,7 @@ import farFromMaddingCrowd from '../books/far-from-the-madding-crowd.json'
 import enchantedCastle from '../books/the-enchanted-castle-modern-fantasy.json'
 import lilith from '../books/lilith-modern-fantasy.json'
 
-const books = [{ book: enchantedCastle, slug: 'the-enchanted-castle-modern-fantasy', total: 12, pending: 13, cuts: 12 }, { book: farFromMaddingCrowd, slug: 'far-from-the-madding-crowd', total: 57, pending: 58, cuts: 57 }, { book: anneOfAvonlea, slug: 'anne-of-avonlea', total: 30, pending: 11, cuts: 110 }, { book: northangerAbbey, slug: 'northanger-abbey', total: 31, pending: 32, cuts: 83 }, { book: lilith, slug: 'lilith-modern-fantasy', total: 47, pending: 48, cuts: 47 }]
+const books = [{ book: enchantedCastle, slug: 'the-enchanted-castle-modern-fantasy', total: 12, pending: 13, cuts: 12 }, { book: farFromMaddingCrowd, slug: 'far-from-the-madding-crowd', total: 57, pending: 58, cuts: 57 }, { book: anneOfAvonlea, slug: 'anne-of-avonlea', total: 30, pending: 11, cuts: 112 }, { book: northangerAbbey, slug: 'northanger-abbey', total: 31, pending: 32, cuts: 83 }, { book: lilith, slug: 'lilith-modern-fantasy', total: 47, pending: 48, cuts: 47 }]
 for (const { book, slug, total, pending, cuts } of books) {
   it(`${slug} exposes partial chapter representatives without declaring the full book complete`, () => {
     expect(book.chapters.reduce((sum, chapter) => sum + chapter.pages.length, 0)).toBe(cuts)
@@ -66,7 +66,7 @@ it('accepts corrected Enchanted Castle representatives while preserving ready/C8
 
 it('adds only accepted Avonlea cuts and leaves chapter11 and identity holds readable', () => {
   const held = ['ch10-p03', 'ch12-p04', 'ch13-p03', 'ch13-p04', 'ch15-p04', 'ch15-p05', 'ch18-p03', 'ch20-p03', 'ch21-p01', 'ch22-p03', 'ch24-p03', 'ch25-p05']
-  expect(anneOfAvonlea.productionCoverage).toMatchObject({ complete: false, acceptedCuts: 110, plannedCuts: 158, sourceBodyChanged: false, heldCuts: held })
+  expect(anneOfAvonlea.productionCoverage).toMatchObject({ complete: false, acceptedCuts: 112, plannedCuts: 158, sourceBodyChanged: false, heldCuts: held })
   expect(anneOfAvonlea.chapters.map(chapter => chapter.chapter)).not.toContain(11)
   for (const id of held) {
     expect(anneOfAvonlea.chapters.flatMap(chapter => chapter.pages).some(page => page.imageBase.endsWith('/' + id))).toBe(false)
