@@ -2,18 +2,20 @@
   "bookId": "492ba39d-e4ed-4242-847c-8f18416d6a76",
   "productionCoverage": {
     "complete": false,
-    "acceptedCuts": 86,
+    "acceptedCuts": 88,
     "totalChapters": 31,
     "sourceBodyChanged": false,
-    "caption": "31장에 검수 대표 삽화 86컷 연결 · 전 139쪽 중 85쪽 삽화 · 5컷 보류 · 전권 조판 미완성",
+    "caption": "31장에 검수 대표 삽화 88컷 연결 · 전 139쪽 중 87쪽 삽화 · 7컷 보류 · 전권 조판 미완성",
     "plannedPages": 139,
-    "acceptedNativePages": 85,
+    "acceptedNativePages": 87,
     "heldCuts": [
       "ch08-catherine-whispers-to-isabella",
       "ch17-catherine-abbey-invitation",
       "ch20-catherine-and-henry-curricle-talk",
       "ch29-catherine-reunited-with-parents",
-      "ch14-catherine-listens-to-picturesque-talk"
+      "ch14-catherine-listens-to-picturesque-talk",
+      "ch16-catherine-defends-eleanor-to-isabella",
+      "ch18-catherine-protests-to-isabella"
     ]
   },
   "chapters": [
@@ -654,11 +656,20 @@
         {
           "number": 5,
           "start": 15446,
-          "end": 17882,
+          "end": 16981,
           "alt": "As John hints that he and Catherine think alike, she answers with polite innocence and turns toward the door to leave.",
           "clue": "But I have a notion, Miss Morland, you and I think pretty much alike upon most matters.",
           "imagePosition": "center",
           "imageBase": "/reading-illustrations/northanger-abbey/ch15-catherine-misreads-johns-hint"
+        },
+        {
+          "number": 6,
+          "start": 16982,
+          "end": 17882,
+          "alt": "Catherine shares James's engagement news with the Allens and is surprised when they respond with composed good wishes, having expected the match already.",
+          "clue": "How great was her disappointment!",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/northanger-abbey/ch15-catherine-surprised-by-allens"
         }
       ]
     },
@@ -670,7 +681,7 @@
         {
           "number": 1,
           "start": 93,
-          "end": 14010,
+          "end": 8466,
           "alt": "At a Bath assembly, Henry asks Catherine whether Isabella would object to dancing because Captain Tilney would like to be introduced to her.",
           "clue": "Henry's requesting to know, if she thought her friend, Miss Thorpe, would have any objection to dancing, as his brother would be most happy to be introduced to her.",
           "imagePosition": "center",
@@ -678,6 +689,15 @@
         },
         {
           "number": 2,
+          "start": 8468,
+          "end": 14010,
+          "alt": "At the Bath ballroom, Catherine turns in surprise as Isabella shrugs and accepts Captain Frederick Tilney's hand after earlier refusing to dance.",
+          "clue": "Isabella shrugged her shoulders and smiled",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/northanger-abbey/ch16-catherine-sees-isabella-dance"
+        },
+        {
+          "number": 3,
           "start": 14012,
           "end": 15301,
           "alt": "In the Thorpes' parlour, Catherine quietly objects when Isabella and Mrs. Thorpe imply that Mr. Morland has been ungenerous about James's future income.",
