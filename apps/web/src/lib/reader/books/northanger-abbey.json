@@ -2,12 +2,12 @@
   "bookId": "492ba39d-e4ed-4242-847c-8f18416d6a76",
   "productionCoverage": {
     "complete": false,
-    "acceptedCuts": 85,
+    "acceptedCuts": 86,
     "totalChapters": 31,
     "sourceBodyChanged": false,
-    "caption": "31장에 검수 대표 삽화 85컷 연결 · 전 139쪽 중 84쪽 삽화 · 5컷 보류 · 전권 조판 미완성",
+    "caption": "31장에 검수 대표 삽화 86컷 연결 · 전 139쪽 중 85쪽 삽화 · 5컷 보류 · 전권 조판 미완성",
     "plannedPages": 139,
-    "acceptedNativePages": 84,
+    "acceptedNativePages": 85,
     "heldCuts": [
       "ch08-catherine-whispers-to-isabella",
       "ch17-catherine-abbey-invitation",
@@ -645,11 +645,20 @@
         {
           "number": 4,
           "start": 11042,
-          "end": 17882,
+          "end": 15445,
           "alt": "Isabella rejoices over James’s letter confirming his parents’ consent. Mrs. Thorpe embraces her as John and Catherine share the family’s joy.",
           "clue": "The brightest glow was instantly spread over Isabella's features",
           "imagePosition": "center",
           "imageBase": "/reading-illustrations/northanger-abbey/ch15-isabella-receives-parental-consent"
+        },
+        {
+          "number": 5,
+          "start": 15446,
+          "end": 17882,
+          "alt": "As John hints that he and Catherine think alike, she answers with polite innocence and turns toward the door to leave.",
+          "clue": "But I have a notion, Miss Morland, you and I think pretty much alike upon most matters.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/northanger-abbey/ch15-catherine-misreads-johns-hint"
         }
       ]
     },
