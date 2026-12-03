@@ -2,12 +2,12 @@
   "bookId": "492ba39d-e4ed-4242-847c-8f18416d6a76",
   "productionCoverage": {
     "complete": false,
-    "acceptedCuts": 91,
+    "acceptedCuts": 92,
     "totalChapters": 31,
     "sourceBodyChanged": false,
-    "caption": "31장에 검수 대표 삽화 91컷 연결 · 전 139쪽 중 90쪽 삽화 · 9컷 보류 · 전권 조판 미완성",
+    "caption": "31장에 검수 대표 삽화 92컷 연결 · 전 139쪽 중 91쪽 삽화 · 9컷 보류 · 전권 조판 미완성",
     "plannedPages": 139,
-    "acceptedNativePages": 90,
+    "acceptedNativePages": 91,
     "heldCuts": [
       "ch08-catherine-whispers-to-isabella",
       "ch17-catherine-abbey-invitation",
@@ -851,7 +851,7 @@
         {
           "number": 1,
           "start": 93,
-          "end": 15256,
+          "end": 4449,
           "alt": "In morning light, Catherine reads the papers and recognizes the supposed Gothic manuscript as ordinary household laundry bills.",
           "clue": "Her greedy eye glanced rapidly over a page.",
           "imagePosition": "center",
@@ -859,6 +859,15 @@
         },
         {
           "number": 2,
+          "start": 4450,
+          "end": 15256,
+          "alt": "At breakfast with Henry, Catherine admires a hyacinth and says she has just learned to love one after Miss Tilney taught her.",
+          "clue": "I have just learnt to love a hyacinth.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/northanger-abbey/ch22-catherine-learns-to-love-hyacinths"
+        },
+        {
+          "number": 3,
           "start": 15257,
           "end": 19134,
           "alt": "On the quiet fir-lined path, Eleanor tells Catherine that the grove was her mother's favourite walk, and Catherine listens with sympathy.",
