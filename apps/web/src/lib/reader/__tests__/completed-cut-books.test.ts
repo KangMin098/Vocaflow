@@ -14,7 +14,7 @@ import farFromMaddingCrowd from '../books/far-from-the-madding-crowd.json'
 import enchantedCastle from '../books/the-enchanted-castle-modern-fantasy.json'
 import lilith from '../books/lilith-modern-fantasy.json'
 
-const books = [{ book: enchantedCastle, slug: 'the-enchanted-castle-modern-fantasy', total: 12, pending: 13, cuts: 31 }, { book: farFromMaddingCrowd, slug: 'far-from-the-madding-crowd', total: 57, pending: 58, cuts: 57 }, { book: anneOfAvonlea, slug: 'anne-of-avonlea', total: 30, pending: 11, cuts: 124 }, { book: northangerAbbey, slug: 'northanger-abbey', total: 31, pending: 32, cuts: 94 }, { book: lilith, slug: 'lilith-modern-fantasy', total: 47, pending: 48, cuts: 47 }]
+const books = [{ book: enchantedCastle, slug: 'the-enchanted-castle-modern-fantasy', total: 12, pending: 13, cuts: 40 }, { book: farFromMaddingCrowd, slug: 'far-from-the-madding-crowd', total: 57, pending: 58, cuts: 57 }, { book: anneOfAvonlea, slug: 'anne-of-avonlea', total: 30, pending: 11, cuts: 124 }, { book: northangerAbbey, slug: 'northanger-abbey', total: 31, pending: 32, cuts: 94 }, { book: lilith, slug: 'lilith-modern-fantasy', total: 47, pending: 48, cuts: 47 }]
 for (const { book, slug, total, pending, cuts } of books) {
   it(`${slug} exposes partial chapter representatives without declaring the full book complete`, () => {
     expect(book.chapters.reduce((sum, chapter) => sum + chapter.pages.filter(page => page.imageBase !== null).length, 0)).toBe(cuts)
@@ -46,7 +46,7 @@ it('covers all57registered Madding Crowd chapters with representatives without c
 })
 
 it('accepts corrected Enchanted Castle representatives while preserving ready/C8 publication hold', () => {
-  expect(enchantedCastle.productionCoverage).toMatchObject({ complete: false, representativeChaptersComplete: true, acceptedCuts: 31, totalChapters: 12, typesetPageCount: 113, heldChapters: [], catalogPublicationStatus: 'ready', publicationHoldPreserved: '20261112:book-refetch-mismatch' })
+  expect(enchantedCastle.productionCoverage).toMatchObject({ complete: false, representativeChaptersComplete: true, acceptedCuts: 40, totalChapters: 12, typesetPageCount: 113, heldChapters: [], catalogPublicationStatus: 'ready', publicationHoldPreserved: '20261112:book-refetch-mismatch' })
   expect(enchantedCastle.chapters.map(chapter => chapter.chapter)).toEqual(Array.from({ length: 12 }, (_, index) => index + 1))
   const corrections = [
     [5, 'Mabel in her blue cardigan'],

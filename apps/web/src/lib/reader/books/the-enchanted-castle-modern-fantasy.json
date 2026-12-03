@@ -3,16 +3,16 @@
   "productionCoverage": {
     "complete": false,
     "representativeChaptersComplete": true,
-    "acceptedCuts": 31,
+    "acceptedCuts": 40,
     "totalChapters": 12,
     "sourceBodyChanged": false,
-    "caption": "12장 대표 삽화와 1장·3장 전 쪽 및 4장 2·3쪽 연결 · 전체 본문·문장 ID 보존 · 전 113쪽 삽화 미완성 · Chapter 6 발행 제한 유지",
+    "caption": "12장 대표 삽화와 1장·3장·5장 전 쪽 및 4장 2·3쪽 연결 · 전체 본문·문장 ID 보존 · 전 113쪽 삽화 미완성 · Chapter 6 발행 제한 유지",
     "heldChapters": [],
     "typesetPageCount": 113,
     "catalogPublicationStatus": "ready",
     "publicationHoldPreserved": "20261112:book-refetch-mismatch",
-    "acceptedTypesetPagePlacements": 31,
-    "remainingTypesetPagePlacements": 82
+    "acceptedTypesetPagePlacements": 40,
+    "remainingTypesetPagePlacements": 73
   },
   "chapters": [
     {
@@ -328,16 +328,97 @@
     {
       "chapter": 5,
       "sourceHash": "168bc06132e396b357f4b869b0567ad6e0b1496b967b77b7afa2882ac5fe248d",
-      "basis": "representative",
+      "basis": "typeset",
       "pages": [
         {
           "number": 1,
           "start": 92,
-          "end": 32649,
+          "end": 3883,
           "alt": "Mabel in her blue cardigan watches as Gerald searches the floor, Jimmy looks beneath the bed, and Kathleen checks a drawer.",
           "clue": "\"Search and research proving vain,\" said Gerald, when every",
           "imagePosition": "center",
           "imageBase": "/reading-illustrations/the-enchanted-castle-modern-fantasy/ch05-representative-mabel-v2"
+        },
+        {
+          "number": 2,
+          "start": 3885,
+          "end": 7310,
+          "clue": "one of the sacks of silver grazed my front part",
+          "alt": "달빛 정원에서 세 도둑이 각각 자루를 메고 걷는다. 덤불 사이 돌 생물이 내다보며 보이지 않는 제럴드는 나타나지 않는다. 제럴드가 들려주는 전날 밤의 장면이다.",
+          "imageBase": "/reading-illustrations/the-enchanted-castle-modern-fantasy/ch05-p02",
+          "imagePosition": "center"
+        },
+        {
+          "number": 3,
+          "start": 7312,
+          "end": 10589,
+          "clue": "It's the chance of your lifetime, Johnson!",
+          "alt": "늦은 오전의 밝은 창가에서 세 남매와 메이블이 존슨에게 계획을 설명한다. 창밖에는 평범한 마을 지붕과 대장간이 보인다.",
+          "imageBase": "/reading-illustrations/the-enchanted-castle-modern-fantasy/ch05-p03-source-v2",
+          "imagePosition": "center"
+        },
+        {
+          "number": 4,
+          "start": 10591,
+          "end": 14053,
+          "clue": "blew his nose with loud fervour.",
+          "alt": "낡은 나무 선착장에서 제럴드가 손수건 없이 코를 풀어 신호한다. 세 아이가 따라오고 존슨이 물가 길을 지나간다. 물속 기둥이 위치의 단서가 된다.",
+          "imageBase": "/reading-illustrations/the-enchanted-castle-modern-fantasy/ch05-p04-source-v2",
+          "imagePosition": "center"
+        },
+        {
+          "number": 5,
+          "start": 14055,
+          "end": 17854,
+          "clue": "a young man, with his hat very much on one side, his mouth open under his fair bristly mustache, and his eyes as nearly round as human eyes can be",
+          "alt": "문간의 세 남매와 메이블이 겨자색 정장과 비스듬한 모자를 쓴 콧수염 난 방문객을 놀라 바라본다. 방문객은 한 팔을 문 쪽으로 뻗고 몸을 뒤로 젖힌다. 마당에는 펌프와 물통, 쓰레기통이 있다.",
+          "imageBase": "/reading-illustrations/the-enchanted-castle-modern-fantasy/ch05-p05",
+          "imagePosition": "center"
+        },
+        {
+          "number": 6,
+          "start": 17856,
+          "end": 21261,
+          "clue": "Have I been talking very strange-like?",
+          "alt": "겨자색 정장의 방문객이 모자를 벗어 들고 다른 손으로 이마를 짚으며 당황해 묻는다. 문간의 세 남매와 메이블이 그를 바라보고, 엘라이자는 보이지 않는다.",
+          "imageBase": "/reading-illustrations/the-enchanted-castle-modern-fantasy/ch05-p06-source-v2",
+          "imagePosition": "center"
+        },
+        {
+          "number": 7,
+          "start": 21263,
+          "end": 24694,
+          "clue": "fetched the little mahogany looking-glass from its nail over the kitchen sink, and convinced her that she was really invisible",
+          "alt": "제럴드가 작은 갈색 거울을 들고 세 남매와 메이블이 보이지 않는 엘라이자를 달랜다. 거울에는 네 아이와 빈 방이 비치며 엘라이자는 나타나지 않는다.",
+          "imageBase": "/reading-illustrations/the-enchanted-castle-modern-fantasy/ch05-p07",
+          "imagePosition": "center"
+        },
+        {
+          "number": 8,
+          "start": 24696,
+          "end": 28120,
+          "clue": "under a weeping willow where a statue of Diana, bow in hand, stood poised on one toe",
+          "alt": "세 남매와 메이블이 버드나무 아래에서 저녁 소풍을 즐긴다. 캐슬린은 모자를 들고 메이블은 열린 신전을 가리킨다. 호수에는 백조와 반사가 보이고, 보이지 않는 엘라이자의 그림자만 길에 남아 있다.",
+          "imageBase": "/reading-illustrations/the-enchanted-castle-modern-fantasy/ch05-p08",
+          "imagePosition": "center"
+        },
+        {
+          "number": 9,
+          "start": 28122,
+          "end": 31620,
+          "clue": "But Eliza saw other things.",
+          "alt": "보이지 않는 엘라이자의 시점에서 달빛 정원의 움직이는 대리석 인물들과 새끼 사슴이 보인다. 활을 든 디아나상은 정지해 있으며 아이들은 화면에 없다.",
+          "imageBase": "/reading-illustrations/the-enchanted-castle-modern-fantasy/ch05-p09-source-v2",
+          "imagePosition": "center"
+        },
+        {
+          "number": 10,
+          "start": 31622,
+          "end": 32649,
+          "clue": "the dark circle of the magic ring",
+          "alt": "흐트러진 파란 외출복을 입은 엘라이자가 밤의 문간에서 손바닥의 어두운 반지를 내보인다. 앞치마는 없고 두 소년이 놀라 바라본다.",
+          "imageBase": "/reading-illustrations/the-enchanted-castle-modern-fantasy/ch05-p10-source-v2",
+          "imagePosition": "center"
         }
       ]
     },
