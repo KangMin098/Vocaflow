@@ -140,11 +140,11 @@ describe('reviewed illustration styles', () => {
   })
 
   it('connects independently accepted Les Miserables chapters without borrowing excluded art', () => {
-    const accepted = [...Array.from({ length: 221 }, (_, index) => index + 1), ...Array.from({ length: 19 }, (_, index) => index + 264), 284, 285, ...Array.from({ length: 11 }, (_, index) => index + 287)]
+    const accepted = [...Array.from({ length: 221 }, (_, index) => index + 1), ...Array.from({ length: 19 }, (_, index) => index + 264), 283, 284, 285, ...Array.from({ length: 11 }, (_, index) => index + 287)]
     expect(lesMiserables.chapters.map(chapter => chapter.chapter)).toEqual(accepted)
-    expect(lesMiserables.chapters.flatMap(chapter => chapter.pages)).toHaveLength(254)
+    expect(lesMiserables.chapters.flatMap(chapter => chapter.pages)).toHaveLength(255)
     const additions = lesMiserables.chapters.filter(chapter => chapter.chapter >= 264)
-    expect(additions).toHaveLength(32)
+    expect(additions).toHaveLength(33)
     expect(additions.every(chapter => chapter.basis === 'representative' && chapter.pages.length === 1)).toBe(true)
     for (const chapter of additions) {
       const source = JSON.parse(readFileSync(resolve(`src/lib/reader/__fixtures__/illustrated-books/les-miserables-film-2026-ch${chapter.chapter}.json`), 'utf8'))
@@ -152,11 +152,11 @@ describe('reviewed illustration styles', () => {
       expect(chapter.pages[0]!.end).toBe(source.content.length)
     }
     expect(reviewedBookIllustrationStatus(lesMiserables.bookId, 364)).toMatchObject({
-      status: 'in_progress', representative: true, chapters: 253, total: 364,
+      status: 'in_progress', representative: true, chapters: 254, total: 364,
     })
     const edges = reviewedIllustratedChapterEdges(lesMiserables.bookId)
-    for (const excluded of [222, 263, 283, 286]) expect(edges.some(edge => edge.chapterIdx === excluded)).toBe(false)
-    for (const chapterIdx of [264, 282, 284, 285, 287, 297]) expect(edges.some(edge => edge.chapterIdx === chapterIdx)).toBe(true)
+    for (const excluded of [222, 263, 286]) expect(edges.some(edge => edge.chapterIdx === excluded)).toBe(false)
+    for (const chapterIdx of [264, 282, 283, 284, 285, 287, 297]) expect(edges.some(edge => edge.chapterIdx === chapterIdx)).toBe(true)
   })
 
   it('uses only the selected edition for the current chapter and next-scene edges', () => {
