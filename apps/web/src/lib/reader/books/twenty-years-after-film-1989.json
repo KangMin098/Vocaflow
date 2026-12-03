@@ -2983,6 +2983,49 @@
           "imageBase": "/reading-illustrations/twenty-years-after-film-1989/ch75-p04"
         }
       ]
+    },
+    {
+      "chapter": 76,
+      "sourceHash": "a44bc3c9d3baf6e5ddf9b5b6b608cba5d9ddb90d06a14376c7348ceb5ac54efa",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 1,
+          "start": 0,
+          "end": 3723,
+          "clue": "take a boat",
+          "alt": "침수된 파리 길에서 아토스와 아라미스가 작은 배를 타고 이동한다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/twenty-years-after-film-1989/ch76-p01"
+        },
+        {
+          "number": 2,
+          "start": 3727,
+          "end": 7489,
+          "clue": "He opened the case and offered them to the queen",
+          "alt": "아토스가 유품함을 열어 왕비에게 내보인다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/twenty-years-after-film-1989/ch76-p02"
+        },
+        {
+          "number": 3,
+          "start": 7493,
+          "end": 11128,
+          "clue": "pressed it\r\nconvulsively to her lips",
+          "alt": "왕비가 되찾은 반지를 입술에 누르며 감정을 드러낸다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/twenty-years-after-film-1989/ch76-p03"
+        },
+        {
+          "number": 4,
+          "start": 11132,
+          "end": 13739,
+          "clue": "Athos curled his lip with disdain.",
+          "alt": "아토스와 아라미스가 밤에 대화하며 아토스가 경멸의 표정을 짓는다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/twenty-years-after-film-1989/ch76-p04"
+        }
+      ]
     }
   ]
 }
