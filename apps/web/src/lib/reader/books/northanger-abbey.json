@@ -2,16 +2,17 @@
   "bookId": "492ba39d-e4ed-4242-847c-8f18416d6a76",
   "productionCoverage": {
     "complete": false,
-    "acceptedCuts": 81,
+    "acceptedCuts": 82,
     "totalChapters": 31,
     "sourceBodyChanged": false,
-    "caption": "31장에 검수 대표 삽화 81컷 연결 · 전 139쪽 중 80쪽 삽화 · 3컷 보류 · 전권 조판 미완성",
+    "caption": "31장에 검수 대표 삽화 82컷 연결 · 전 139쪽 중 81쪽 삽화 · 4컷 보류 · 전권 조판 미완성",
     "plannedPages": 139,
-    "acceptedNativePages": 80,
+    "acceptedNativePages": 81,
     "heldCuts": [
       "ch08-catherine-whispers-to-isabella",
       "ch17-catherine-abbey-invitation",
-      "ch20-catherine-and-henry-curricle-talk"
+      "ch20-catherine-and-henry-curricle-talk",
+      "ch29-catherine-reunited-with-parents"
     ]
   },
   "chapters": [
@@ -548,11 +549,20 @@
         {
           "number": 4,
           "start": 11158,
-          "end": 17298,
+          "end": 15074,
           "alt": "After explaining the false message, Catherine is introduced by Eleanor to General Tilney, who receives her with attentive politeness.",
           "clue": "The affair thus happily settled, she was introduced by",
           "imagePosition": "center",
           "imageBase": "/reading-illustrations/northanger-abbey/ch13-catherine-introduced-to-general"
+        },
+        {
+          "number": 5,
+          "start": 15076,
+          "end": 17298,
+          "alt": "In the Allens' Bath sitting room, Catherine asks Mrs. Allen why she was not told that riding in an open carriage with Mr. Thorpe was improper; Mr. Allen listens with practical concern.",
+          "clue": "then why did not you tell me so before?",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/northanger-abbey/ch13-catherine-consults-allens"
         }
       ]
     },
