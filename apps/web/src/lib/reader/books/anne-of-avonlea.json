@@ -2,7 +2,7 @@
   "bookId": "ce538c3a-e7d2-4c34-8630-49a2226b178e",
   "productionCoverage": {
     "complete": false,
-    "acceptedCuts": 113,
+    "acceptedCuts": 114,
     "totalChapters": 30,
     "sourceBodyChanged": false,
     "plannedCuts": 158,
@@ -20,7 +20,7 @@
       "ch24-p03",
       "ch25-p05"
     ],
-    "caption": "30장 중 25장에 검수 대표 삽화 113컷 연결 · 12컷 시각 보류 · 전 158쪽 삽화 미완성"
+    "caption": "30장 중 25장에 검수 대표 삽화 114컷 연결 · 12컷 시각 보류 · 전 158쪽 삽화 미완성"
   },
   "chapters": [
     {
@@ -1207,11 +1207,20 @@
         {
           "number": 2,
           "start": 5926,
-          "end": 21233,
+          "end": 6276,
           "alt": "Anne clasps her hands and looks warmly toward Marilla, who smiles with relief from the edge of the neatly made bed. Anne’s schoolwork rests on the desk beside them.",
           "clue": "Then ask her",
           "imagePosition": "center",
           "imageBase": "/reading-illustrations/anne-of-avonlea/ch26-p02"
+        },
+        {
+          "number": 3,
+          "start": 6277,
+          "end": 21233,
+          "alt": "Anne sits alone at the window beneath the moon, thoughtful and wistful. Her school exercises and books remain on the desk behind her in the softly lit bedroom.",
+          "clue": "Joy and regret struggled together in her heart.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-avonlea/ch26-p03"
         }
       ]
     }
