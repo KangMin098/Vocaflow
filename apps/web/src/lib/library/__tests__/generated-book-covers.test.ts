@@ -1,7 +1,11 @@
 // apps/web/src/lib/library/__tests__/generated-book-covers.test.ts
 import { describe, expect, it } from 'vitest'
 import { readFileSync } from 'node:fs'
+import { createHash } from 'node:crypto'
 import { resolveBookCoverImageUrl } from '../generated-book-covers'
+import latest from '../book-cover-artwork.json'
+
+const readerFirst = new Map((latest.assets as { id: string; title: string; url: string }[]).map(asset => [asset.id, asset]))
 
 const covers = [
   ['ac506006-6147-4d23-8dba-72698eb7e9ae', 'Pride and Prejudice', 'pride-and-prejudice'],
@@ -46,7 +50,7 @@ describe('resolveBookCoverImageUrl', () => {
     }
     expect(new Set(manifest.assets.map(asset => asset.id)).size).toBe(manifest.assets.length)
     for (const asset of manifest.assets) {
-      expect(resolveBookCoverImageUrl(asset)).toBe(asset.file.replace('apps/web/public', ''))
+      expect(resolveBookCoverImageUrl(asset)).toBe(readerFirst.get(asset.id)?.url ?? asset.file.replace('apps/web/public', ''))
       const bytes = readFileSync(new URL(asset.file, root))
       expect(bytes.toString('ascii', 0, 4)).toBe('RIFF')
       expect(bytes.toString('ascii', 8, 12)).toBe('WEBP')
@@ -55,7 +59,7 @@ describe('resolveBookCoverImageUrl', () => {
 
   it.each(covers)('uses generated artwork for the matching catalog book %s', (id, title, slug) => {
     expect(resolveBookCoverImageUrl({ id, title, cover_image_url: '/original.webp' }))
-      .toBe(`/images/catalog-artwork/${slug}-20261111.webp`)
+      .toBe(readerFirst.get(id)?.url ?? `/images/catalog-artwork/${slug}-20261111.webp`)
   })
 
   it.each(covers)('requires both identity and title for %s', (id, title) => {
@@ -73,5 +77,28 @@ describe('resolveBookCoverImageUrl', () => {
   it('preserves the missing-cover fallback', () => {
     expect(resolveBookCoverImageUrl({ id: 'other', title: 'Other' })).toBeNull()
     expect(resolveBookCoverImageUrl({ id: 'other', title: 'Other', cover_image_url: null })).toBeNull()
+  })
+
+  it('ships only reviewed, identity-bound reader-first WebP assets with matching hashes', () => {
+    const root = new URL('../../../../../../', import.meta.url)
+    type Artwork = { id: string; title: string; url: string; policy: string; sha256: string; width: number; height: number; generator: string; checks: Record<string, boolean> }
+    const assets = latest.assets as Artwork[]
+    expect(new Set(assets.map(asset => asset.id)).size).toBe(assets.length)
+    for (const asset of assets) {
+      expect(asset.policy).toBe('reader-first-20261203')
+      expect(asset.generator).toBe('built-in image_gen')
+      for (const key of ['story_accuracy', 'contemporary_design', 'thumbnail_appeal', 'distinct_identity', 'title_accuracy']) {
+        expect(asset.checks[key]).toBe(true)
+      }
+      expect(asset.url).toMatch(/^\/images\/book-covers\/[a-f0-9-]+-[a-f0-9]{16}\.webp$/)
+      const bytes = readFileSync(new URL(`apps/web/public${asset.url}`, root))
+      expect(bytes.toString('ascii', 0, 4)).toBe('RIFF')
+      expect(bytes.toString('ascii', 8, 12)).toBe('WEBP')
+      expect(createHash('sha256').update(bytes).digest('hex')).toBe(asset.sha256)
+      expect(asset.width).toBeGreaterThanOrEqual(768)
+      expect(Math.abs(asset.width / asset.height - 2 / 3)).toBeLessThan(.025)
+      expect(resolveBookCoverImageUrl({ ...asset, cover_image_url: '/origin.webp' })).toBe(asset.url)
+      expect(resolveBookCoverImageUrl({ ...asset, title: 'wrong edition', cover_image_url: '/origin.webp' })).toBe('/origin.webp')
+    }
   })
 })

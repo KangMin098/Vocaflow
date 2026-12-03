@@ -1,4 +1,5 @@
 // apps/web/src/lib/library/generated-book-covers.ts
+import readerFirstArtwork from './book-cover-artwork.json'
 
 interface BookCoverSource {
   id: string
@@ -256,6 +257,11 @@ const GENERATED_BOOK_COVERS: Record<string, { title: string; url: string }> = {
     "title": "Winnie-the-Pooh",
     "url": "/images/catalog-artwork/winnie-the-pooh-20261115.webp"
   }
+}
+
+// Reviewed reader-first covers supersede earlier pilots. Original URLs stay intact.
+for (const artwork of readerFirstArtwork.assets as { id: string; title: string; url: string }[]) {
+  GENERATED_BOOK_COVERS[artwork.id] = { title: artwork.title, url: artwork.url }
 }
 
 function normalizeTitle(title: string): string {

@@ -12,6 +12,14 @@
 import fs from 'node:fs'
 import path from 'node:path'
 
+function coverRunbook(bookId) {
+  console.log('\n🎨 독자가 고르고 싶은 표지 (내장 image_gen · DB 쓰기 없음)')
+  console.log('  node scripts/lcp/book-cover-drain.mjs export   # 최신 도서/장르/줄거리 읽기; 재실행 안전')
+  console.log('  node scripts/lcp/book-cover-drain.mjs status   # 발행/대기별 실제 완료와 생성 대기')
+  console.log(`  node scripts/lcp/book-cover-drain.mjs next${bookId ? ` ${bookId}` : ''}   # 책별 디자인 근거 → 생성 → 시각 검수 → accept`)
+  console.log('  고전 제본·회화풍 반복을 피하고 책별 매체·구도·색·타이포를 다르게 설계합니다. 기존 원천 표지는 폴백으로 보존합니다.')
+}
+
 const envPath = path.resolve('apps/web/.env.local')
 if (fs.existsSync(envPath)) {
   for (const line of fs.readFileSync(envPath, 'utf8').split('\n')) {
@@ -96,9 +104,10 @@ function progressStr(j) {
 
 // ── list ──────────────────────────────────────────────────────
 async function cmdList() {
+  coverRunbook()
   const { byBook, titles } = await loadJobs()
   if (byBook.size === 0) {
-    console.log('✓ 미완 드레인 잡 없음 (모두 done).')
+    console.log('DB 큐에 미완 잡 없음. 표지 대기는 전용 status에서 별도로 확인합니다.')
     return
   }
   const counts = {}
@@ -120,9 +129,10 @@ async function cmdList() {
 
 // ── next ──────────────────────────────────────────────────────
 async function cmdNext(bookIdArg) {
+  coverRunbook(bookIdArg)
   const { byBook, titles } = await loadJobs()
   if (byBook.size === 0) {
-    console.log('✓ 드레인할 잡 없음.')
+    console.log('DB 큐에 드레인할 잡 없음. 표지 제작은 위 런북으로 이어갑니다.')
     return
   }
   const bookId = bookIdArg ?? byBook.keys().next().value
