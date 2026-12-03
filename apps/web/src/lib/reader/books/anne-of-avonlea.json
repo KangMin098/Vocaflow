@@ -2,7 +2,7 @@
   "bookId": "ce538c3a-e7d2-4c34-8630-49a2226b178e",
   "productionCoverage": {
     "complete": false,
-    "acceptedCuts": 119,
+    "acceptedCuts": 120,
     "totalChapters": 30,
     "sourceBodyChanged": false,
     "plannedCuts": 158,
@@ -20,7 +20,7 @@
       "ch24-p03",
       "ch25-p05"
     ],
-    "caption": "30장 중 26장에 검수 대표 삽화 119컷 연결 · 12컷 시각 보류 · 전 158쪽 삽화 미완성"
+    "caption": "30장 중 26장에 검수 대표 삽화 120컷 연결 · 12컷 시각 보류 · 전 158쪽 삽화 미완성"
   },
   "chapters": [
     {
@@ -1268,11 +1268,20 @@
         {
           "number": 1,
           "start": 126,
-          "end": 22586,
+          "end": 5791,
           "alt": "At the dinner table, eight-year-old Davy admires Anne’s pale-green muslin dress. Anne smiles toward him while Marilla sits beside them with one finger raised.",
           "clue": "You look bully in that dress",
           "imagePosition": "center",
           "imageBase": "/reading-illustrations/anne-of-avonlea/ch27-p01"
+        },
+        {
+          "number": 2,
+          "start": 5792,
+          "end": 22586,
+          "alt": "Miss Lavendar hurries toward Anne and Paul with an open smile; her garden shears lie in the flower bed. Charlotta the Fourth grins nearby.",
+          "clue": "ran joyously to meet her guests",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-avonlea/ch27-p02"
         }
       ]
     }
