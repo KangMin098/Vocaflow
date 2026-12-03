@@ -290,11 +290,11 @@ describe('reviewed illustrations bind only the accepted book, chapter and source
 describe('Lost Illusions reviewed stored-source continuation', () => {
   const newlyConnected = [5, 17, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50]
   const sourceHeld = [[37, 1], [37, 3], [38, 3], [38, 5], [38, 6], [39, 7], [44, 5], [44, 6], [45, 1], [46, 1], [46, 3]]
-  it('adds 114 reviewed paintings while distinguishing 11 text-only slots and unrepaired original source', () => {
+  it('connects 125 reviewed paintings while preserving the unrepaired source distinction', () => {
     expect(lostIllusions.chapters).toHaveLength(50)
     const additions = lostIllusions.chapters.filter(chapter => newlyConnected.includes(chapter.chapter))
-    expect(additions.reduce((count, chapter) => count + chapter.pages.filter(page => page.imageBase !== null).length, 0)).toBe(114)
-    expect(additions.reduce((count, chapter) => count + chapter.pages.filter(page => page.imageBase === null).length, 0)).toBe(11)
+    expect(additions.reduce((count, chapter) => count + chapter.pages.filter(page => page.imageBase !== null).length, 0)).toBe(125)
+    expect(additions.reduce((count, chapter) => count + chapter.pages.filter(page => page.imageBase === null).length, 0)).toBe(0)
     expect(lostIllusions.sourceCompleteness).toBe('stored-source-unrepaired')
     expect(lostIllusions.sourceRecovery.fullPageRepairApplied).toBe(false)
     expect(reviewedBookIllustrationStatus(lostIllusions.bookId, 50)?.status).toBe('in_progress')
@@ -318,14 +318,14 @@ describe('Lost Illusions reviewed stored-source continuation', () => {
     expect([...displayedIds]).toEqual([...allIds])
     expect(resolveReviewedBookIllustrations(lostIllusions.bookId, chapterIndex, source.content, '0'.repeat(64), paragraphs)).toEqual([])
   })
-  it.each(sourceHeld)('stored segment %s page %s has no painting and retains next/previous including chapter edges', (chapterIndex, heldNumber) => {
+  it.each(sourceHeld)('stored segment %s page %s binds its reviewed painting and retains next/previous including chapter edges', (chapterIndex, heldNumber) => {
     const source = JSON.parse(readFileSync(resolve(`src/lib/reader/__fixtures__/illustrated-books/lost-illusions-film-2021-ch${chapterIndex}.json`), 'utf8'))
     const definition = lostIllusions.chapters.find(chapter => chapter.chapter === chapterIndex)!
     const paragraphs = buildParagraphsFromContent(source.content, source.paragraph_offsets)
     const pages = resolveReviewedBookIllustrations(lostIllusions.bookId, chapterIndex, source.content, source.content_hash, paragraphs)
     const held = pages.find(page => page.number === heldNumber)!
-    expect(held.imageBase).toBeNull()
-    expect(resolveIllustratedPageDefinitions(source.content, definition.pages, paragraphs).some(page => page.number === heldNumber)).toBe(false)
+    expect(held.imageBase).not.toBeNull()
+    expect(resolveIllustratedPageDefinitions(source.content, definition.pages, paragraphs).some(page => page.number === heldNumber)).toBe(true)
     expect(sliceIllustratedParagraphs(paragraphs, held).flatMap(paragraph => paragraph.sentences)).not.toHaveLength(0)
     const chapters = lostIllusions.chapters.map(chapter => ({ textId: `segment-${chapter.chapter}`, chapterIdx: chapter.chapter }))
     const edges = reviewedIllustratedChapterEdges(lostIllusions.bookId)
