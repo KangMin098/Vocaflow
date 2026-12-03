@@ -2,12 +2,12 @@
   "bookId": "492ba39d-e4ed-4242-847c-8f18416d6a76",
   "productionCoverage": {
     "complete": false,
-    "acceptedCuts": 90,
+    "acceptedCuts": 91,
     "totalChapters": 31,
     "sourceBodyChanged": false,
-    "caption": "31장에 검수 대표 삽화 90컷 연결 · 전 139쪽 중 89쪽 삽화 · 9컷 보류 · 전권 조판 미완성",
+    "caption": "31장에 검수 대표 삽화 91컷 연결 · 전 139쪽 중 90쪽 삽화 · 9컷 보류 · 전권 조판 미완성",
     "plannedPages": 139,
-    "acceptedNativePages": 89,
+    "acceptedNativePages": 90,
     "heldCuts": [
       "ch08-catherine-whispers-to-isabella",
       "ch17-catherine-abbey-invitation",
@@ -826,11 +826,20 @@
         {
           "number": 2,
           "start": 13518,
-          "end": 16899,
+          "end": 14679,
           "alt": "At night, Catherine searches the bedroom cabinet and discovers a roll of paper hidden in the inner compartment.",
           "clue": "her quick eyes directly fell on a roll of paper pushed back into the further part of the cavity, apparently for concealment, and her feelings at that moment were indescribable.",
           "imagePosition": "center",
           "imageBase": "/reading-illustrations/northanger-abbey/ch21-cabinet-manuscript"
+        },
+        {
+          "number": 3,
+          "start": 14680,
+          "end": 16899,
+          "alt": "In her bedroom, Catherine freezes in alarm as the candle she has just snuffed leaves her in darkness during the storm.",
+          "clue": "Catherine, for a few moments, was motionless with horror.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/northanger-abbey/ch21-catherine-candle-extinguished"
         }
       ]
     },
