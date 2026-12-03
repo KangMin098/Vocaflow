@@ -1,0 +1,2913 @@
+{
+  "bookId": "d93788c1-a6f1-410f-90d3-51b5b979db91",
+  "chapters": [
+    {
+      "chapter": 1,
+      "sourceHash": "9c2624af91cec60fec4225881fc3546b9961a9bfb84c8ac7449d8ca262ff31f9",
+      "basis": "typeset",
+      "castVersion": 2,
+      "pages": [
+        {
+          "number": 1,
+          "title": "대대로 이어진 노랜드 파크",
+          "start": 0,
+          "end": 3775,
+          "alt": "대대로 이어온 대저택 노랜드 파크가 오래된 나무와 넓은 정원에 둘러싸여 서식스 시골에 자리한다.",
+          "clue": "The family of Dashwood had long been settled in Sussex.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch01-p01-v2",
+          "sourceHash": "9c2624af91cec60fec4225881fc3546b9961a9bfb84c8ac7449d8ca262ff31f9",
+          "pageTextSha256": "a26425ad8c3d2b8ba3cfb17c8ebb8c32fba1506db9813e7b7f382c684490cded"
+        },
+        {
+          "number": 2,
+          "title": "아버지의 부탁",
+          "start": 3777,
+          "end": 7509,
+          "alt": "병상에 누운 헨리 대시우드가 아들 존의 손을 잡고, 아들은 계모와 이복자매를 돌보겠다고 약속한다.",
+          "clue": "His son was sent for as soon as his danger was known, and to him Mr. Dashwood recommended, with all the strength and urgency which illness could command, the interest of his mother-in-law and sisters.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch01-p02-v2",
+          "sourceHash": "9c2624af91cec60fec4225881fc3546b9961a9bfb84c8ac7449d8ca262ff31f9",
+          "pageTextSha256": "04a8f6d094ad16bf56ccb74adb31982f6af3d1f75e4370a36f2bf7b1d666da38"
+        },
+        {
+          "number": 3,
+          "title": "서로 다른 슬픔",
+          "start": 7511,
+          "end": 8880,
+          "alt": "엘리너가 슬픔을 억누르며 동생 마리앤을 위로하고, 마리앤은 눈물을 참지 못한다.",
+          "clue": "Marianne's abilities were, in many respects, quite equal to Elinor's.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch01-p03-v2",
+          "sourceHash": "9c2624af91cec60fec4225881fc3546b9961a9bfb84c8ac7449d8ca262ff31f9",
+          "pageTextSha256": "0f1ef98989a9ff3e14534fb8fba0c707abdbb6ef0e52fcbedb9c4278de6b97b2"
+        }
+      ]
+    },
+    {
+      "chapter": 2,
+      "sourceHash": "c4cc4a6c18765de0f6d5133eb70360c2dec27a989fadeef2d4564d35f7bd2c74",
+      "basis": "typeset",
+      "castVersion": 2,
+      "pages": [
+        {
+          "number": 1,
+          "title": "아버지의 부탁과 패니의 태도",
+          "start": 0,
+          "end": 3611,
+          "sourceHash": "c4cc4a6c18765de0f6d5133eb70360c2dec27a989fadeef2d4564d35f7bd2c74",
+          "pageTextSha256": "b5e8eeb1c6be21c59e5c473ef3cf9279a9de420662e81340f20939f18d0cb1be",
+          "alt": "존은 아버지의 마지막 부탁을 지키겠다고 말하고, 패니는 노랜드의 장부 곁에서 차분히 그의 말을 듣는다.",
+          "clue": "Mrs. John Dashwood now installed herself mistress of Norland; and her mother and sisters-in-law were degraded to the condition of visitors.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch02-p01-v2"
+        },
+        {
+          "number": 2,
+          "title": "연금 논쟁",
+          "start": 3613,
+          "end": 7014,
+          "sourceHash": "c4cc4a6c18765de0f6d5133eb70360c2dec27a989fadeef2d4564d35f7bd2c74",
+          "pageTextSha256": "6eb14aedc0db710e85affd85a1d389a4882e16f28718bdfd57f4070e9f4cbd68",
+          "alt": "패니가 장부 위로 손을 들어 연금의 부담을 설명하고, 존은 맞은편에서 망설이며 듣는다.",
+          "clue": "One had rather, on such occasions, do too much than too little.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch02-p02-v2"
+        },
+        {
+          "number": 3,
+          "title": "가끔 주는 선물",
+          "start": 7016,
+          "end": 10722,
+          "sourceHash": "c4cc4a6c18765de0f6d5133eb70360c2dec27a989fadeef2d4564d35f7bd2c74",
+          "pageTextSha256": "587b69d0af1f5fb907e9db5a5dcfb3725920e54d49ca971164082778176ce71e",
+          "alt": "존이 고개를 끄덕이며 패니의 제안에 동의하고, 패니는 장부를 덮으며 작게 미소 짓는다.",
+          "clue": "It will certainly be much the best way.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch02-p03-v2"
+        }
+      ]
+    },
+    {
+      "chapter": 3,
+      "sourceHash": "4fa368d0e7252fc2c7089fdcb95406c71aa22872f7eac8c2068285d4c11791e7",
+      "basis": "typeset",
+      "castVersion": 2,
+      "pages": [
+        {
+          "number": 1,
+          "title": "엘리너와 에드워드",
+          "start": 0,
+          "end": 3179,
+          "sourceHash": "4fa368d0e7252fc2c7089fdcb95406c71aa22872f7eac8c2068285d4c11791e7",
+          "pageTextSha256": "9706e8b7a77bc8f832d9b46bcbef6239d4de0050999cfef3304329e7ddc8d68a",
+          "alt": "노랜드의 정원 길에서 엘리너와 에드워드가 조용히 눈을 맞추고, 어머니는 문간에서 두 사람을 바라본다.",
+          "clue": "Mrs. Dashwood remained at Norland several months; not from any disinclination to move when the sight of every well known spot ceased to raise the violent emotion which it produced for a while; for when her spirits began to revive, and her mind became capable of some other exertion than that of heightening its affliction by melancholy remembrances, she was impatient to be gone, and indefatigable in her inquiries for a suitable dwelling in the neighbourhood of Norland; for to remove far from that beloved spot was impossible.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch03-p01-v2"
+        },
+        {
+          "number": 2,
+          "title": "서로에게 마음을 열다",
+          "start": 3181,
+          "end": 6510,
+          "sourceHash": "4fa368d0e7252fc2c7089fdcb95406c71aa22872f7eac8c2068285d4c11791e7",
+          "pageTextSha256": "26f61cc5dc45fd6721761761776a32c84c3dbff4cf4c87b788f98598b5cd963b",
+          "alt": "에드워드가 대시우드 부인과 조용히 이야기하고, 그림을 그리던 엘리너가 그를 바라본다.",
+          "clue": "Edward Ferrars was not recommended to their good opinion by any peculiar graces of person or address.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch03-p02-v2"
+        },
+        {
+          "number": 3,
+          "title": "마리앤의 기준",
+          "start": 6512,
+          "end": 8792,
+          "sourceHash": "4fa368d0e7252fc2c7089fdcb95406c71aa22872f7eac8c2068285d4c11791e7",
+          "pageTextSha256": "b1e0ed639319e07191e05c466d94e6eb05835637a1f836555776ea7e507f1bb7",
+          "alt": "마리앤이 어머니에게 열정적으로 말하고, 엘리너는 시집 곁에서 차분히 듣는다.",
+          "clue": "Edward is very amiable, and I love him tenderly.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch03-p03-v2"
+        }
+      ]
+    },
+    {
+      "chapter": 4,
+      "sourceHash": "4b113bda49c10056ac8c3a8a0be711a1ac6b5d505bf2c78e96e8e1dc849e62a9",
+      "basis": "typeset",
+      "castVersion": 2,
+      "pages": [
+        {
+          "number": 1,
+          "title": "그림을 보는 눈",
+          "start": 0,
+          "end": 3672,
+          "sourceHash": "4b113bda49c10056ac8c3a8a0be711a1ac6b5d505bf2c78e96e8e1dc849e62a9",
+          "pageTextSha256": "5240f945f608a328418a920a66a65e93238377e71c163661a3607bcb2f22b400",
+          "alt": "엘리너가 그림을 보며 에드워드의 취향을 두둔하고, 마리앤은 그림 앞에서 생각에 잠긴다.",
+          "clue": "\"What a pity it is, Elinor,\" said Marianne, \"that Edward should have no taste for drawing.\"",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch04-p01-v2"
+        },
+        {
+          "number": 2,
+          "title": "엘리너의 신중함",
+          "start": 3674,
+          "end": 7470,
+          "sourceHash": "4b113bda49c10056ac8c3a8a0be711a1ac6b5d505bf2c78e96e8e1dc849e62a9",
+          "pageTextSha256": "1af9aa258c4bbd163360f7b9cb88bbcc2b600228b8ec75bc2c55c12b064279a0",
+          "alt": "마리앤이 언니의 절제된 말에 발끈하고, 엘리너는 웃으며 자신의 신중함을 설명한다.",
+          "clue": "She felt that Edward stood very high in her opinion.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch04-p02-v2"
+        },
+        {
+          "number": 3,
+          "title": "새 집의 제안",
+          "start": 7472,
+          "end": 10996,
+          "sourceHash": "4b113bda49c10056ac8c3a8a0be711a1ac6b5d505bf2c78e96e8e1dc849e62a9",
+          "pageTextSha256": "fda16b2395ec857a73be7a3b8e829698f39c5b41e03ee4138566fdd9e6ac62a8",
+          "alt": "대시우드 부인이 편지를 들고 문가에 서며, 노랜드를 떠날 결심과 데번셔의 새 집 소식을 맞이한다.",
+          "clue": "But, whatever might really be its limits, it was enough, when perceived by his sister, to make her uneasy, and at the same time (which was still more common) to make her uncivil.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch04-p03-v2"
+        }
+      ]
+    },
+    {
+      "chapter": 5,
+      "sourceHash": "0eb5904373c2f0b790515ec1ebad4e0f34afbd2999e807acfba13e75fd6e9dff",
+      "basis": "typeset",
+      "castVersion": 2,
+      "pages": [
+        {
+          "number": 1,
+          "title": "데번셔로 떠난다는 소식",
+          "start": 0,
+          "end": 3359,
+          "sourceHash": "0eb5904373c2f0b790515ec1ebad4e0f34afbd2999e807acfba13e75fd6e9dff",
+          "pageTextSha256": "41c026d98171783576cc746a2d8eef85a5660be8455b919d50c4e462cdedcf42",
+          "alt": "대시우드 부인이 이주를 알리자 에드워드가 엘리너를 바라보며 놀라 돌아선다.",
+          "clue": "No sooner was her answer dispatched, than Mrs. Dashwood indulged herself in the pleasure of announcing to her son-in-law and his wife that she was provided with a house, and should incommode them no longer than till everything were ready for her inhabiting it.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch05-p01-v2"
+        },
+        {
+          "number": 2,
+          "title": "이삿짐을 준비하다",
+          "start": 3361,
+          "end": 5817,
+          "sourceHash": "0eb5904373c2f0b790515ec1ebad4e0f34afbd2999e807acfba13e75fd6e9dff",
+          "pageTextSha256": "1809fed6905328d6e563fce0972e03006606275a088d66256bba349c31b72312",
+          "alt": "하인과 하녀가 바튼 코티지를 준비하러 노랜드 문을 나서고, 존은 뒤편에서 살림 비용을 이야기한다.",
+          "clue": "The man and one of the maids were sent off immediately into Devonshire, to prepare the house for their mistress's arrival; for as Lady Middleton was entirely unknown to Mrs. Dashwood, she preferred going directly to the cottage to being a visitor at Barton Park; and she relied so undoubtingly on Sir John's description of the house, as to feel no curiosity to examine it herself till she entered it as her own.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch05-p02-v2"
+        }
+      ]
+    },
+    {
+      "chapter": 6,
+      "sourceHash": "a555391ed6ad7bed20f4529af09afc75be6a23d178c9e2a7d879d63930b9cdb5",
+      "basis": "typeset",
+      "castVersion": 2,
+      "pages": [
+        {
+          "number": 1,
+          "title": "바튼 코티지에 도착하다",
+          "start": 0,
+          "end": 3530,
+          "sourceHash": "a555391ed6ad7bed20f4529af09afc75be6a23d178c9e2a7d879d63930b9cdb5",
+          "pageTextSha256": "b17a09db0433027aae49b555a4a6d12d8043367829cbd84d8bc9baf7105b8280",
+          "alt": "대시우드 가족이 바튼 코티지 앞에 도착해 서로를 북돋우며 새 집과 골짜기를 바라본다.",
+          "clue": "The first part of their journey was performed in too melancholy a disposition to be otherwise than tedious and unpleasant.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch06-p01-v2"
+        },
+        {
+          "number": 2,
+          "title": "새 집에 온기를 더하다",
+          "start": 3532,
+          "end": 7281,
+          "sourceHash": "a555391ed6ad7bed20f4529af09afc75be6a23d178c9e2a7d879d63930b9cdb5",
+          "pageTextSha256": "441f24943ee40dc75e98bb67ac1c25cfe120ee1f5eef85c7e34c1512166549c5",
+          "alt": "마리앤의 피아노가 놓이고 엘리너의 그림이 걸린 바튼 코티지에 시어 존이 찾아와 가족을 반긴다.",
+          "clue": "Marianne's pianoforte was unpacked and properly disposed of; and Elinor's drawings were affixed to the walls of their sitting room.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch06-p02-v2"
+        },
+        {
+          "number": 3,
+          "title": "바튼 파크의 초대",
+          "start": 7283,
+          "end": 7481,
+          "sourceHash": "a555391ed6ad7bed20f4529af09afc75be6a23d178c9e2a7d879d63930b9cdb5",
+          "pageTextSha256": "3f4034724f4a59dfecd6add273b9f8f4c1513c8c8ec95157df3490a1b8922439",
+          "alt": "시어 존이 다음 날 바튼 파크에서 저녁을 함께하자고 거듭 권하고, 대시우드 가족이 응한다.",
+          "clue": "An opportunity was soon to be given to the Dashwoods of debating on the rest of the children, as Sir John would not leave the house without securing their promise of dining at the park the next day.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch06-p03-v2"
+        }
+      ]
+    },
+    {
+      "chapter": 7,
+      "sourceHash": "8bbb8a453706091c7f9ab0abc5d694f4923bb4ed49415a303da1c3b4b4e79256",
+      "basis": "typeset",
+      "castVersion": 2,
+      "pages": [
+        {
+          "number": 1,
+          "title": "골짜기 너머 바튼 파크",
+          "start": 0,
+          "end": 2909,
+          "sourceHash": "8bbb8a453706091c7f9ab0abc5d694f4923bb4ed49415a303da1c3b4b4e79256",
+          "pageTextSha256": "5e6a434b93a0c524466cf1722aba910dd70504d40d900c70161fae342f8f679c",
+          "alt": "골짜기와 언덕 너머에 바튼 코티지보다 크고 화려한 바튼 파크가 자리한다.",
+          "clue": "Barton Park was about half a mile from the cottage.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch07-p01-v2"
+        },
+        {
+          "number": 2,
+          "title": "첫 저녁 모임",
+          "start": 2911,
+          "end": 6256,
+          "sourceHash": "8bbb8a453706091c7f9ab0abc5d694f4923bb4ed49415a303da1c3b4b4e79256",
+          "pageTextSha256": "3767f12e1aeb3e0392ba7f066cfc15d8935b9ce2c40520d30c55bcc0ae2fca99",
+          "alt": "시어 존이 바튼 파크 입구에서 대시우드 가족을 맞고, 안쪽에는 레이디 미들턴과 제닝스 부인, 콜로넬 브랜든이 보인다.",
+          "clue": "Mrs. Dashwood and her daughters were met at the door of the house by Sir John, who welcomed them to Barton Park with unaffected sincerity; and as he attended them to the drawing room repeated to the young ladies the concern which the same subject had drawn from him the day before, at being unable to get any smart young men to meet them.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch07-p02-v2"
+        },
+        {
+          "number": 3,
+          "title": "마리앤의 연주",
+          "start": 6258,
+          "end": 7356,
+          "sourceHash": "8bbb8a453706091c7f9ab0abc5d694f4923bb4ed49415a303da1c3b4b4e79256",
+          "pageTextSha256": "4e14f1e68bcc46922c8c4a29e435e0a805f31230ee04a6a49280b0cc568f9708",
+          "alt": "마리앤이 피아노를 연주하고, 시어 존은 떠들썩한 가운데 브랜든 대령은 조용히 귀 기울인다.",
+          "clue": "Marianne's performance was highly applauded.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch07-p03-v2"
+        }
+      ]
+    },
+    {
+      "chapter": 8,
+      "sourceHash": "6aaa68b9e0f32a640d1391b7edd089e2a02c3825f85558077b09aa42ac3d7081",
+      "basis": "typeset",
+      "castVersion": 2,
+      "pages": [
+        {
+          "number": 1,
+          "title": "제닝스 부인의 짐작",
+          "start": 0,
+          "end": 3736,
+          "sourceHash": "6aaa68b9e0f32a640d1391b7edd089e2a02c3825f85558077b09aa42ac3d7081",
+          "pageTextSha256": "3a313f4c65ec7fa9c23418466a8992fdc4d7b7b5dc9f563e8dd18803390efdfd",
+          "alt": "제닝스 부인이 마리앤의 연주에 귀 기울이는 브랜든 대령을 바라보며, 대시우드 부인에게 즐거운 표정으로 말을 건넨다.",
+          "clue": "Mrs. Jennings was a widow with an ample jointure.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch08-p01-v2"
+        },
+        {
+          "number": 2,
+          "title": "나이와 사랑에 대한 논쟁",
+          "start": 3738,
+          "end": 6987,
+          "sourceHash": "6aaa68b9e0f32a640d1391b7edd089e2a02c3825f85558077b09aa42ac3d7081",
+          "pageTextSha256": "729e153f9aff3fb0cdcf6341661a4d42bc26722d8ac8361798ec6ba21576f3fb",
+          "alt": "마리앤이 결혼에 대한 생각을 힘주어 말하고, 엘리너는 미소를 띠고 차분히 반박한다.",
+          "clue": "In his marrying such a woman therefore there would be nothing unsuitable.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch08-p02-v2"
+        }
+      ]
+    },
+    {
+      "chapter": 9,
+      "sourceHash": "18d8860d3325a8bd88a02b140da9d8f71217d35154031f317c8dd18a3c6f01da",
+      "basis": "typeset",
+      "castVersion": 2,
+      "pages": [
+        {
+          "number": 1,
+          "title": "앨런햄 코트",
+          "start": 0,
+          "end": 3628,
+          "sourceHash": "18d8860d3325a8bd88a02b140da9d8f71217d35154031f317c8dd18a3c6f01da",
+          "pageTextSha256": "2f49d1e5e222e40f8b430b35f7bf03356e039b358fc9f469d6c7b12d1e1c87ec",
+          "alt": "엘리너와 마리앤이 골짜기 산책길에서 나무 사이로 오래된 앨런햄 코트를 발견한다.",
+          "clue": "The Dashwoods were now settled at Barton with tolerable comfort to themselves.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch09-p01-v2"
+        },
+        {
+          "number": 2,
+          "title": "언덕에서의 사고",
+          "start": 3630,
+          "end": 7186,
+          "sourceHash": "18d8860d3325a8bd88a02b140da9d8f71217d35154031f317c8dd18a3c6f01da",
+          "pageTextSha256": "2b589fdb2c83ec94c41385d1e7a4c9064378dcf84962ffed8a514463a231bc81",
+          "alt": "언덕에서 발목을 다친 마리앤을 윌러비가 안아 옮기고, 두 마리 포인터가 뒤따른다.",
+          "clue": "A gentleman carrying a gun, with two pointers playing round him, was passing up the hill and within a few yards of Marianne, when her accident happened.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch09-p02-v2"
+        },
+        {
+          "number": 3,
+          "title": "윌러비에 대한 질문",
+          "start": 7188,
+          "end": 10468,
+          "sourceHash": "18d8860d3325a8bd88a02b140da9d8f71217d35154031f317c8dd18a3c6f01da",
+          "pageTextSha256": "c9b1522362d515b37b5fd6056ea079e9bf0b80e7167aa9b947ade138b0b9b996",
+          "alt": "마리앤이 윌러비의 사람됨을 묻고 엘리너가 사는 곳을 묻자, 시어 존이 쾌활하게 답한다.",
+          "clue": "A very decent shot, and there is not a bolder rider in England.\"",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch09-p03-v2"
+        }
+      ]
+    },
+    {
+      "chapter": 10,
+      "sourceHash": "00e7acf948571ce43ad1ca41792c0ce5a09d3bfc351f8a4002f63ed3dec9c5e5",
+      "basis": "typeset",
+      "castVersion": 2,
+      "pages": [
+        {
+          "number": 1,
+          "title": "윌러비의 첫 방문",
+          "start": 0,
+          "end": 4059,
+          "sourceHash": "00e7acf948571ce43ad1ca41792c0ce5a09d3bfc351f8a4002f63ed3dec9c5e5",
+          "pageTextSha256": "bf4acf2f0113b184c859947825993012c8d0a3f5bec55af64412982a4fadb579",
+          "alt": "윌러비가 다음 날 아침 찾아오고, 대시우드 부인이 그를 바튼 코티지 안으로 반긴다.",
+          "clue": "Marianne's preserver, as Margaret, with more elegance than precision, styled Willoughby, called at the cottage early the next morning to make his personal enquiries.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch10-p01-v2"
+        },
+        {
+          "number": 2,
+          "title": "함께 읽는 시간",
+          "start": 4061,
+          "end": 8203,
+          "sourceHash": "00e7acf948571ce43ad1ca41792c0ce5a09d3bfc351f8a4002f63ed3dec9c5e5",
+          "pageTextSha256": "6ec4b478f785e6e41e46547c78c2ca84318305ab89ddb581cdeedb5b600399a7",
+          "alt": "윌러비가 마리앤에게 책을 읽어 주고 두 사람은 이야기에 빠져든다.",
+          "clue": "I should scold her myself, if she were capable of wishing to check the delight of your conversation with our new friend.\"",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch10-p02-v2"
+        },
+        {
+          "number": 3,
+          "title": "브랜든 대령을 두고",
+          "start": 8205,
+          "end": 11959,
+          "sourceHash": "00e7acf948571ce43ad1ca41792c0ce5a09d3bfc351f8a4002f63ed3dec9c5e5",
+          "pageTextSha256": "bbf78637243c75682ebb02a290cb397a76796b83317aeef4ce129d035e3f8f08",
+          "alt": "윌러비와 마리앤이 브랜든 대령을 낮게 평가하자 엘리너가 조용히 그의 장점을 말한다.",
+          "clue": "Perhaps she pitied and esteemed him the more because he was slighted by Willoughby and Marianne, who, prejudiced against him for being neither lively nor young, seemed resolved to undervalue his merits.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch10-p03-v2"
+        }
+      ]
+    },
+    {
+      "chapter": 11,
+      "sourceHash": "440cb1493f8cd0691a860c7430b4a089bd0fc134be95d51681371f8f03c0a1a3",
+      "basis": "typeset",
+      "castVersion": 2,
+      "pages": [
+        {
+          "number": 1,
+          "title": "바튼 파크의 무도회",
+          "start": 0,
+          "end": 2726,
+          "sourceHash": "440cb1493f8cd0691a860c7430b4a089bd0fc134be95d51681371f8f03c0a1a3",
+          "pageTextSha256": "3e29e790798c8f0968f77e58a22bc2647373997d7292e65958446872cfda9c5b",
+          "alt": "바튼 파크의 무도회에서 윌러비와 마리앤이 함께 춤추고, 엘리너는 가장자리에서 두 사람을 바라본다.",
+          "clue": "Little had Mrs. Dashwood or her daughters imagined when they first came into Devonshire, that so many engagements would arise to occupy their time as shortly presented themselves, or that they should have such frequent invitations and such constant visitors as to leave them little leisure for serious employment.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch11-p01-v2"
+        },
+        {
+          "number": 2,
+          "title": "엘리너의 조용한 동행",
+          "start": 2728,
+          "end": 6667,
+          "sourceHash": "440cb1493f8cd0691a860c7430b4a089bd0fc134be95d51681371f8f03c0a1a3",
+          "pageTextSha256": "9c33f873bbeef99d1664e17f51063c039779a9e76e512394344a088151d5577c",
+          "alt": "다른 이들이 춤추는 동안 엘리너와 브랜든 대령은 한쪽에 앉아 조용히 이야기를 나눈다.",
+          "clue": "Elinor's happiness was not so great.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch11-p02-v2"
+        },
+        {
+          "number": 3,
+          "title": "브랜든의 말끝",
+          "start": 6669,
+          "end": 8391,
+          "sourceHash": "440cb1493f8cd0691a860c7430b4a089bd0fc134be95d51681371f8f03c0a1a3",
+          "pageTextSha256": "0723cfc13e5fb38cb66948076e038498b0eed821e27df4af71899e3f8c05b342",
+          "alt": "브랜든 대령이 과거의 사랑을 꺼내다 말을 멈추고, 엘리너가 염려하며 그를 바라본다.",
+          "clue": "Are those who have been disappointed in their first choice, whether from the inconstancy of its object, or the perverseness of circumstances, to be equally indifferent during the rest of their lives?\"",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch11-p03-v2"
+        }
+      ]
+    },
+    {
+      "chapter": 12,
+      "sourceHash": "ae811e1be82b37cb142543d406fff5acdacf307b8cd40f4d5971a12fc1ac5478",
+      "basis": "typeset",
+      "castVersion": 2,
+      "pages": [
+        {
+          "number": 1,
+          "title": "말 선물 소식",
+          "start": 0,
+          "end": 3561,
+          "sourceHash": "ae811e1be82b37cb142543d406fff5acdacf307b8cd40f4d5971a12fc1ac5478",
+          "pageTextSha256": "51565333bd7041fd8e20d74261d7afa5bc675cce5489667c21da850d2cb38419",
+          "alt": "산책길에서 마리앤이 윌러비가 말을 선물했다는 소식을 들뜬 채 전하고, 엘리너는 걱정스럽게 듣는다.",
+          "clue": "As Elinor and Marianne were walking together the next morning the latter communicated a piece of news to her sister, which in spite of all that she knew before of Marianne's imprudence and want of thought, surprised her by its extravagant testimony of both.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch12-p01-v2"
+        },
+        {
+          "number": 2,
+          "title": "마거릿의 비밀",
+          "start": 3563,
+          "end": 6961,
+          "sourceHash": "ae811e1be82b37cb142543d406fff5acdacf307b8cd40f4d5971a12fc1ac5478",
+          "pageTextSha256": "10250454f5d741dbf9bb15359295efcea24b505fa6c9e7edfb2e96052fa0c0a6",
+          "alt": "마거릿이 엘리너에게 마리앤과 윌러비의 결혼을 확신한다며 비밀을 속삭인다.",
+          "clue": "I am sure they will be married very soon, for he has got a lock of her hair.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch12-p02-v2"
+        },
+        {
+          "number": 3,
+          "title": "비 오는 날의 화제",
+          "start": 6963,
+          "end": 9189,
+          "sourceHash": "ae811e1be82b37cb142543d406fff5acdacf307b8cd40f4d5971a12fc1ac5478",
+          "pageTextSha256": "d9566ac976c720beabbea31b50f4a4b52faf1db8672974f1ca7b5dbebda97df2",
+          "alt": "마리앤이 마거릿의 농담에 발끈하고, 레이디 미들턴과 브랜든 대령이 화제를 비로 돌린다.",
+          "clue": "He is the curate of the parish I dare say.\"",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch12-p03-v2"
+        }
+      ]
+    },
+    {
+      "chapter": 13,
+      "sourceHash": "805d98add53ea297f7e43424e43462382d2bbaeeedb253cfb637307c00d936ea",
+      "basis": "typeset",
+      "castVersion": 2,
+      "pages": [
+        {
+          "number": 1,
+          "title": "취소된 휘트웰 소풍",
+          "start": 0,
+          "end": 3769,
+          "sourceHash": "805d98add53ea297f7e43424e43462382d2bbaeeedb253cfb637307c00d936ea",
+          "pageTextSha256": "cf090384cd19bad87d5f8d2003e67481ba6e7d76875a641887585c7fa26357da",
+          "alt": "휘트웰 소풍 전 아침 식사 중 브랜든 대령이 편지를 받고 안색이 변해 급히 자리를 뜬다.",
+          "clue": "Their intended excursion to Whitwell turned out very different from what Elinor had expected.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch13-p01-v2"
+        },
+        {
+          "number": 2,
+          "title": "브랜든의 작별",
+          "start": 3771,
+          "end": 7576,
+          "sourceHash": "805d98add53ea297f7e43424e43462382d2bbaeeedb253cfb637307c00d936ea",
+          "pageTextSha256": "caf92378084ddffa5d4cb0c30f3b8453f026e101a74fd3e25b8eebfa0e6ee55b",
+          "alt": "브랜든 대령이 엘리너에게 작별 인사를 건네고, 마리앤에게는 말없이 고개를 숙인다.",
+          "clue": "To Marianne, he merely bowed and said nothing.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch13-p02-v2"
+        },
+        {
+          "number": 3,
+          "title": "앨런햄 방문",
+          "start": 7578,
+          "end": 11366,
+          "sourceHash": "805d98add53ea297f7e43424e43462382d2bbaeeedb253cfb637307c00d936ea",
+          "pageTextSha256": "459fa7f2a2b21c1d52ef08a625b62fcf8bd4a1214dd19f7e3c415f511584b188",
+          "alt": "제닝스 부인이 앨런햄 방문을 놀리자 마리앤이 얼굴을 붉히고 엘리너가 놀란다.",
+          "clue": "I hope you like your house, Miss Marianne.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch13-p03-v2"
+        },
+        {
+          "number": 4,
+          "title": "집 이야기를 나누다",
+          "start": 11368,
+          "end": 11508,
+          "sourceHash": "805d98add53ea297f7e43424e43462382d2bbaeeedb253cfb637307c00d936ea",
+          "pageTextSha256": "09ddfb377dcc1f89b51afcf49642b5650b21fb5d0811a02c18b60d8060634e5e",
+          "alt": "마리앤이 앨런햄의 방들을 하나씩 들려주고, 엘리너가 끊지 않고 귀 기울인다.",
+          "clue": "Could Elinor have listened to her without interruption from the others, she would have described every room in the house with equal delight.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch13-p04-v2"
+        }
+      ]
+    },
+    {
+      "chapter": 14,
+      "sourceHash": "02e7f0160a9fae9b25d3c3212d8b979f6a4564131577fbfb3d3e85e32219a7fb",
+      "basis": "typeset",
+      "castVersion": 2,
+      "pages": [
+        {
+          "number": 1,
+          "title": "제닝스 부인의 추측",
+          "start": 0,
+          "end": 3316,
+          "sourceHash": "02e7f0160a9fae9b25d3c3212d8b979f6a4564131577fbfb3d3e85e32219a7fb",
+          "pageTextSha256": "7838b90940b2cd3148900615063c167ae6e63b66621cb0517e3817f91ba8bcfc",
+          "alt": "제닝스 부인이 브랜든 대령이 떠난 까닭을 여러 가지로 상상하며 엘리너에게 이야기한다.",
+          "clue": "The sudden termination of Colonel Brandon's visit at the park, with his steadiness in concealing its cause, filled the mind, and raised the wonder of Mrs. Jennings for two or three days; she was a great wonderer, as everyone must be who takes a very lively interest in all the comings and goings of all their acquaintance.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch14-p01-v2"
+        },
+        {
+          "number": 2,
+          "title": "바튼 코티지의 익숙한 오후",
+          "start": 3318,
+          "end": 6335,
+          "sourceHash": "02e7f0160a9fae9b25d3c3212d8b979f6a4564131577fbfb3d3e85e32219a7fb",
+          "pageTextSha256": "b158fc778681b30dd0f317d415ffec1c090078a1c59566f406aa3cc189222d8d",
+          "alt": "바튼 코티지에서 마리앤 곁에 앉은 윌러비와 그녀의 발치에서 쉬는 포인터가 익숙한 시간을 보낸다.",
+          "clue": "Nothing could be more expressive of attachment to them all, than Willoughby's behaviour.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch14-p02-v2"
+        },
+        {
+          "number": 3,
+          "title": "거실을 바꾸지 말아요",
+          "start": 6337,
+          "end": 8351,
+          "sourceHash": "02e7f0160a9fae9b25d3c3212d8b979f6a4564131577fbfb3d3e85e32219a7fb",
+          "pageTextSha256": "00c0f9c7d1fa5845cfab3fd9cb2d87592e181e6a11edf7fd87f0990ba4a6690f",
+          "alt": "윌러비가 바튼 코티지의 거실을 둘러보며 집을 바꾸지 말아 달라고 진심으로 말한다.",
+          "clue": "\"How often did I wish,\" added he, \"when I was at Allenham this time twelvemonth, that Barton cottage were inhabited!",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch14-p03-v2"
+        }
+      ]
+    },
+    {
+      "chapter": 15,
+      "sourceHash": "0f5c028e6102aff18860a2c329de585908e6e118913c6be866ad6db091b94a4c",
+      "basis": "typeset",
+      "castVersion": 2,
+      "pages": [
+        {
+          "number": 1,
+          "title": "뜻밖의 작별",
+          "start": 0,
+          "end": 3639,
+          "sourceHash": "0f5c028e6102aff18860a2c329de585908e6e118913c6be866ad6db091b94a4c",
+          "pageTextSha256": "4678196f1e7cd11a02899980536a95fa9716207b1800202366d464077a7f7a9d",
+          "alt": "마리앤이 눈물을 흘리며 위층으로 달아나고, 윌러비는 어머니와 엘리너에게 런던으로 떠난다고 말한다.",
+          "clue": "I am now suffering under a very heavy disappointment!",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch15-p01-v2"
+        },
+        {
+          "number": 2,
+          "title": "엘리너의 불안",
+          "start": 3641,
+          "end": 6786,
+          "sourceHash": "0f5c028e6102aff18860a2c329de585908e6e118913c6be866ad6db091b94a4c",
+          "pageTextSha256": "3f39b9a457829a2e0b6e08a917fdc6b86cf029e15aef2514dc93bef0d52451b3",
+          "alt": "엘리너가 의심을 거두지 못하는 가운데, 대시우드 부인은 눈이 붉어진 채 윌러비를 믿을 이유를 설명한다.",
+          "clue": "Elinor's uneasiness was at least equal to her mother's.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch15-p02-v2"
+        },
+        {
+          "number": 3,
+          "title": "믿음과 의심",
+          "start": 6788,
+          "end": 10346,
+          "sourceHash": "0f5c028e6102aff18860a2c329de585908e6e118913c6be866ad6db091b94a4c",
+          "pageTextSha256": "e970da759e93e7ee312eb9c0a87009fc7d4591ac4e58aa98f30d024a5700fedc",
+          "alt": "어머니는 윌러비를 믿어 보자고 설득하고, 엘리너는 걱정을 차분히 털어놓는다.",
+          "clue": "Oh, Elinor, how incomprehensible are your feelings!",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch15-p03-v2"
+        },
+        {
+          "number": 4,
+          "title": "사랑과 남은 의문",
+          "start": 10348,
+          "end": 14255,
+          "sourceHash": "0f5c028e6102aff18860a2c329de585908e6e118913c6be866ad6db091b94a4c",
+          "pageTextSha256": "04905e6f4902205f6d59efd52d7637387b8ab5377f8be265400dffed576e6fe6",
+          "alt": "엘리너가 윌러비를 진심으로 사랑하지만 아직 의심이 남았다고 말하고, 대시우드 부인은 그의 사랑을 확신한다.",
+          "clue": "He must and does love her I am sure.\"",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch15-p04-v2"
+        }
+      ]
+    },
+    {
+      "chapter": 16,
+      "sourceHash": "158e9ed9818371497130f85a8e7b40e945a675061f174a3b0a797b3a84814372",
+      "basis": "typeset",
+      "castVersion": 2,
+      "pages": [
+        {
+          "number": 1,
+          "title": "마리앤의 밤",
+          "start": 0,
+          "end": 3725,
+          "sourceHash": "158e9ed9818371497130f85a8e7b40e945a675061f174a3b0a797b3a84814372",
+          "pageTextSha256": "cbbd45a39294aa02610967203e9fdda3d2a032e6023f253483d68128cf9ad905",
+          "alt": "밤새 울었던 마리앤이 피아노 앞에 앉아 윌러비와 함께 연주하던 악보를 바라본다.",
+          "clue": "Marianne would have thought herself very inexcusable had she been able to sleep at all the first night after parting from Willoughby.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch16-p01-v2"
+        },
+        {
+          "number": 2,
+          "title": "계곡 산책",
+          "start": 3727,
+          "end": 7414,
+          "sourceHash": "158e9ed9818371497130f85a8e7b40e945a675061f174a3b0a797b3a84814372",
+          "pageTextSha256": "57b3ae16526c2efabbf304fe0b952034b5096564839712830c1d83d3f1cc580f",
+          "alt": "혼자 슬퍼하던 마리앤이 마침내 엘리너와 마거릿의 계곡 산책에 함께한다.",
+          "clue": "It was several days before Willoughby's name was mentioned",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch16-p02-v2"
+        },
+        {
+          "number": 3,
+          "title": "에드워드의 방문",
+          "start": 7416,
+          "end": 11422,
+          "sourceHash": "158e9ed9818371497130f85a8e7b40e945a675061f174a3b0a797b3a84814372",
+          "pageTextSha256": "10a5dd528f13ae52d4616cdc9b64462a3d05d85d46fd7e6aec0f61e33e7a64ae",
+          "alt": "에드워드가 바튼 코티지를 찾아오자 마리앤은 반갑게 맞고, 엘리너는 그의 어색한 조심스러움을 살핀다.",
+          "clue": "He was welcomed by them all with great cordiality, but especially by Marianne, who showed more warmth of regard in her reception of him than even Elinor herself.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch16-p03-v2"
+        }
+      ]
+    },
+    {
+      "chapter": 17,
+      "sourceHash": "9111d59dec480f61336b038d256d7a30cf50723fcf6f84ab3d84e25490d9138c",
+      "basis": "typeset",
+      "castVersion": 2,
+      "pages": [
+        {
+          "number": 1,
+          "title": "진로를 묻는 저녁",
+          "start": 0,
+          "end": 3623,
+          "sourceHash": "9111d59dec480f61336b038d256d7a30cf50723fcf6f84ab3d84e25490d9138c",
+          "pageTextSha256": "90b4286829ffb289210c6b024eafff10e769ab2fbfa5d0181926d320fd9d81ae",
+          "alt": "저녁 식사 뒤 모닥불 곁에서 대시우드 부인이 에드워드의 진로를 묻고, 그는 수줍게 답한다.",
+          "clue": "Mrs. Dashwood was surprised only for a moment at seeing him; for his coming to Barton was, in her opinion, of all things the most natural.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch17-p01-v2"
+        },
+        {
+          "number": 2,
+          "title": "책과 음악의 농담",
+          "start": 3625,
+          "end": 7088,
+          "sourceHash": "9111d59dec480f61336b038d256d7a30cf50723fcf6f84ab3d84e25490d9138c",
+          "pageTextSha256": "c5f2b845ab080a78e38114999785d76eecc6d131a76012435b59171882d3abb0",
+          "alt": "에드워드가 마리앤은 재산을 책과 음악에 쓸 것이라 농담하고, 마리앤이 웃으며 맞장구친다.",
+          "clue": "\"We are all unanimous in that wish, I suppose,\" said Elinor, \"in spite of the insufficiency of wealth.\"",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch17-p02-v2"
+        },
+        {
+          "number": 3,
+          "title": "수줍음에 대한 대화",
+          "start": 7090,
+          "end": 9140,
+          "sourceHash": "9111d59dec480f61336b038d256d7a30cf50723fcf6f84ab3d84e25490d9138c",
+          "pageTextSha256": "ac5eec07be105a9b22ba200296d51f467710d17df83478013a1afa97d27ee97f",
+          "alt": "마리앤이 에드워드에게 수줍음을 지적하자, 놀란 에드워드가 얼굴을 붉히며 되묻고 엘리너가 지켜본다.",
+          "clue": "My doctrine has never aimed at the subjection of the understanding.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch17-p03-v2"
+        }
+      ]
+    },
+    {
+      "chapter": 18,
+      "sourceHash": "98b8ef62dd0ae185e04ae40ed4e9c5334b65d5409ac7587929f0d085c028d6a7",
+      "basis": "typeset",
+      "castVersion": 2,
+      "pages": [
+        {
+          "number": 1,
+          "title": "바튼 풍경과 픽처레스크",
+          "start": 0,
+          "end": 3469,
+          "sourceHash": "98b8ef62dd0ae185e04ae40ed4e9c5334b65d5409ac7587929f0d085c028d6a7",
+          "pageTextSha256": "cf3b655c0732b9a12f541b61803fc91702be2b3040e96de8495cc149d18fac66",
+          "alt": "바튼 계곡을 설명하는 에드워드의 말에 마리앤이 귀 기울이고 엘리너가 그의 꾸민 듯한 무심함을 짚는다.",
+          "clue": "Elinor saw, with great uneasiness, the low spirits of her friend.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch18-p01-v2"
+        },
+        {
+          "number": 2,
+          "title": "머리카락이 든 반지",
+          "start": 3471,
+          "end": 7103,
+          "sourceHash": "98b8ef62dd0ae185e04ae40ed4e9c5334b65d5409ac7587929f0d085c028d6a7",
+          "pageTextSha256": "002491dc44909873f76ded00e82561feb46a26e665d8058de1e7cc8ff4f58f53",
+          "alt": "마리앤이 에드워드의 반지 속 머리카락을 알아보고, 에드워드가 엘리너를 향해 당황한 눈길을 보낸다.",
+          "clue": "But, in return, your sister must allow me to feel no more than I profess.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch18-p02-v2"
+        },
+        {
+          "number": 3,
+          "title": "윌러비를 둘러싼 농담",
+          "start": 7105,
+          "end": 8665,
+          "sourceHash": "98b8ef62dd0ae185e04ae40ed4e9c5334b65d5409ac7587929f0d085c028d6a7",
+          "pageTextSha256": "a07ab20714af2d79d8d5cd31a219d26c173defedb8f75a95454822f0877761cf",
+          "alt": "차를 마시던 중 윌러비를 두고 농담이 나오자 마리앤이 얼굴을 붉히고 에드워드는 엘리너에게 조용히 묻는다.",
+          "clue": "\"And who knows but you may raise a dance,\" said she.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch18-p03-v2"
+        }
+      ]
+    },
+    {
+      "chapter": 19,
+      "sourceHash": "505e5865dd4c0caef108716e3d1ae2968a7628b209e282f6d65d062b7f841ca1",
+      "basis": "typeset",
+      "castVersion": 2,
+      "pages": [
+        {
+          "number": 1,
+          "title": "에드워드의 망설이는 작별",
+          "start": 0,
+          "end": 3070,
+          "sourceHash": "505e5865dd4c0caef108716e3d1ae2968a7628b209e282f6d65d062b7f841ca1",
+          "pageTextSha256": "310b4f8f8c86e698b2cc2064933090f413da27d02355b9990dd0e76dd03bb4bb",
+          "alt": "바튼에서의 시간을 즐긴 에드워드가 떠나야 한다고 말하고, 엘리너는 그의 망설임과 엇갈린 태도를 바라본다.",
+          "clue": "Edward remained a week at the cottage; he was earnestly pressed by Mrs. Dashwood to stay longer; but, as if he were bent only on self-mortification, he seemed resolved to be gone when his enjoyment among his friends was at the height.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch19-p01-v2"
+        },
+        {
+          "number": 2,
+          "title": "직업에 대한 고백",
+          "start": 3072,
+          "end": 6770,
+          "sourceHash": "505e5865dd4c0caef108716e3d1ae2968a7628b209e282f6d65d062b7f841ca1",
+          "pageTextSha256": "e53da4fcd45a360c73cedeed13a860002bdbe19cd665e064626bca7ba7b1a814",
+          "alt": "에드워드가 자신이 원한 진로를 가족이 받아들이지 않아 직업 없이 지내게 된 사정을 엘리너에게 털어놓는다.",
+          "clue": "It has been, and is, and probably will always be a heavy misfortune to me, that I have had no necessary business to engage me, no profession to give me employment, or afford me anything like independence.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch19-p02-v2"
+        },
+        {
+          "number": 3,
+          "title": "절제와 애정",
+          "start": 6772,
+          "end": 10217,
+          "sourceHash": "505e5865dd4c0caef108716e3d1ae2968a7628b209e282f6d65d062b7f841ca1",
+          "pageTextSha256": "fd4420557126c0be3c8e51404234c4335b91e2a105a5bdcbcb964986e6eb2a5a",
+          "alt": "마리앤이 엘리너의 절제된 감정을 생각하며, 자신과 다른 언니의 태도에도 존경과 애정을 느낀다.",
+          "clue": "Such behaviour as this, so exactly the reverse of her own, appeared no more meritorious to Marianne, than her own had seemed faulty to her.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch19-p03-v2"
+        },
+        {
+          "number": 4,
+          "title": "팔머 부부의 방문",
+          "start": 10219,
+          "end": 13653,
+          "sourceHash": "505e5865dd4c0caef108716e3d1ae2968a7628b209e282f6d65d062b7f841ca1",
+          "pageTextSha256": "c6fa75834a9ba70ebb3435650fe41b895ab12c65cc570fbd82dc375a09484d34",
+          "alt": "팔머 부부가 바튼 코티지를 방문하고, 늘 웃는 팰머 부인 곁에서 팰머 씨는 신문을 읽는다.",
+          "clue": "Mrs. Palmer was several years younger than Lady Middleton, and totally unlike her in every respect.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch19-p04-v2"
+        },
+        {
+          "number": 5,
+          "title": "마리앤의 등장",
+          "start": 13655,
+          "end": 16178,
+          "sourceHash": "505e5865dd4c0caef108716e3d1ae2968a7628b209e282f6d65d062b7f841ca1",
+          "pageTextSha256": "215907342dc49ceff552c3d9bb108435c30d2a921a291d668a0652af04d0bbc8",
+          "alt": "존 경이 마리앤을 안내하자 제닝스 부인이 앨런햄을 묻고, 팰머 부인은 웃으며 팰머 씨는 신문으로 시선을 돌린다.",
+          "clue": "\"Here comes Marianne,\" cried Sir John.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch19-p05-v2"
+        }
+      ]
+    },
+    {
+      "chapter": 20,
+      "sourceHash": "e0b3576fdda59a54e900a73131c33ed649b56ebe79bd5a1b29b4de19d9b5eaa3",
+      "basis": "typeset",
+      "castVersion": 2,
+      "pages": [
+        {
+          "number": 1,
+          "title": "바튼 파크의 환대",
+          "start": 0,
+          "end": 3269,
+          "sourceHash": "e0b3576fdda59a54e900a73131c33ed649b56ebe79bd5a1b29b4de19d9b5eaa3",
+          "pageTextSha256": "b6246f0a32cc45dc80abb493521f770f9ca02920b8dadafb5a9ba39324e8857f",
+          "alt": "바튼 파크에서 팰머 부인이 대시우드 자매를 반갑게 맞고 곧 런던에서 다시 만나리라 말한다.",
+          "clue": "As the Miss Dashwoods entered the drawing-room of the park the next day, at one door, Mrs. Palmer came running in at the other, looking as good humoured and merry as before.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch20-p01-v2"
+        },
+        {
+          "number": 2,
+          "title": "팰머 씨의 퉁명스러움",
+          "start": 3271,
+          "end": 6791,
+          "sourceHash": "e0b3576fdda59a54e900a73131c33ed649b56ebe79bd5a1b29b4de19d9b5eaa3",
+          "pageTextSha256": "f9e6ebb38cbb7da5e10192c716050f1069aa33669526dd4e1f9d5649dd8e0854",
+          "alt": "팰머 씨가 제닝스 부인을 무례하다고 직설하고, 팰머 부인은 남편의 퉁명스러움을 웃어넘긴다.",
+          "clue": "\"My love, you contradict everybody,\" said his wife with her usual laugh.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch20-p02-v2"
+        },
+        {
+          "number": 3,
+          "title": "클리블랜드 초대",
+          "start": 6793,
+          "end": 10075,
+          "sourceHash": "e0b3576fdda59a54e900a73131c33ed649b56ebe79bd5a1b29b4de19d9b5eaa3",
+          "pageTextSha256": "8def2ee37d58b8a8b58b722174cf8da639c1931d446aabb1f655da4843bce190",
+          "alt": "팰머 부인이 클리블랜드 방문을 거듭 권하지만 엘리너는 예의 있게 사양하며 화제를 바꾼다.",
+          "clue": "This is always the way with him!",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch20-p03-v2"
+        },
+        {
+          "number": 4,
+          "title": "윌러비에 대한 질문",
+          "start": 10077,
+          "end": 12874,
+          "sourceHash": "e0b3576fdda59a54e900a73131c33ed649b56ebe79bd5a1b29b4de19d9b5eaa3",
+          "pageTextSha256": "92c3964a0cb02047bea9c11ecf2cce3023567b61db500eb086109d828999bffe",
+          "alt": "엘리너가 윌러비에 대해 묻자 팰머 부인은 그가 인기 있지만 실제로 아는 사람은 많지 않다고 답한다.",
+          "clue": "It will be quite delightful, I declare!",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch20-p04-v2"
+        }
+      ]
+    },
+    {
+      "chapter": 21,
+      "sourceHash": "8fdbba6e1b25e050d5555b84bf86dbf9bf2b476cfd37a2f601392746866880d1",
+      "basis": "typeset",
+      "castVersion": 2,
+      "pages": [
+        {
+          "number": 1,
+          "title": "엑서터에서의 초대",
+          "start": 0,
+          "end": 3682,
+          "sourceHash": "8fdbba6e1b25e050d5555b84bf86dbf9bf2b476cfd37a2f601392746866880d1",
+          "pageTextSha256": "8b27fbcdfbabd2ebe470264edde45054c391d54783c6cf861d26f0a7c6ea46dc",
+          "alt": "엑서터에서 존 경이 스틸 자매를 바튼 파크로 초대하고, 언니 앤과 젊고 눈치 빠른 루시의 대비가 드러난다.",
+          "clue": "The Palmers returned to Cleveland the next day, and the two families at Barton were again left to entertain each other.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch21-p01-v2"
+        },
+        {
+          "number": 2,
+          "title": "스틸 자매의 방문",
+          "start": 3684,
+          "end": 6557,
+          "sourceHash": "8fdbba6e1b25e050d5555b84bf86dbf9bf2b476cfd37a2f601392746866880d1",
+          "pageTextSha256": "3ded9696c82ae0e7506fe7c458876e1269eb3ed8a0a839f143f5edc6ae50988c",
+          "alt": "첫 방문에서 루시는 레이디 미들턴에게 세심히 맞추고 아이들이 곧 그녀 곁에 모인다.",
+          "clue": "He could only obtain a promise of their calling at the Park within a day or two, and then left them in amazement at their indifference, to walk home and boast anew of their attractions to the Miss Steeles, as he had been already boasting of the Miss Steeles to them.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch21-p02-v2"
+        },
+        {
+          "number": 3,
+          "title": "아이를 달래는 자매들",
+          "start": 6559,
+          "end": 10152,
+          "sourceHash": "8fdbba6e1b25e050d5555b84bf86dbf9bf2b476cfd37a2f601392746866880d1",
+          "pageTextSha256": "9c4bd9aa44401212d19add1b6c9a553708658a94f71231ea425a28e995534011",
+          "alt": "머리 장식 핀이 애너마리아의 목을 살짝 긁자 레이디 미들턴이 놀라고 스틸 자매가 아이를 달랜다.",
+          "clue": "The mother's consternation was excessive; but it could not surpass the alarm of the Miss Steeles, and everything was done by all three, in so critical an emergency, which affection could suggest as likely to assuage the agonies of the little sufferer.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch21-p03-v2"
+        },
+        {
+          "number": 4,
+          "title": "노랜드의 신사들",
+          "start": 10154,
+          "end": 13879,
+          "sourceHash": "8fdbba6e1b25e050d5555b84bf86dbf9bf2b476cfd37a2f601392746866880d1",
+          "pageTextSha256": "96d61ca8b13e546b8a5e8a44feca6986316e2b8d6cfec35704ba9537884a8a3a",
+          "alt": "앤이 노랜드의 젊은 신사들을 묻자 루시는 민망해하며 언니의 말을 바로잡는다.",
+          "clue": "\"Norland is a prodigious beautiful place, is not it?\" added Miss Steele.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch21-p04-v2"
+        },
+        {
+          "number": 5,
+          "title": "엘리너를 향한 농담",
+          "start": 13881,
+          "end": 16573,
+          "sourceHash": "8fdbba6e1b25e050d5555b84bf86dbf9bf2b476cfd37a2f601392746866880d1",
+          "pageTextSha256": "6ed1e3754180fe65320180e57502c688317eec689255bcc03f28f4642dc11e91",
+          "alt": "존 경이 엘리너의 구혼자를 두고 농담하자 앤은 캐묻고 루시는 그를 잘 알지 못한다고 언니를 바로잡는다.",
+          "clue": "\" 'Twill be a fine thing to have her married so young to be sure,\" said she, \"and I hear he is quite a beau, and prodigious handsome.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch21-p05-v2"
+        }
+      ]
+    },
+    {
+      "chapter": 22,
+      "sourceHash": "7d4f09b9adfe2df55c769dca894f22b7f9b9d8bdf5c37d3f8c6401df1453c6ea",
+      "basis": "typeset",
+      "castVersion": 2,
+      "pages": [
+        {
+          "number": 1,
+          "title": "루시의 접근",
+          "start": 0,
+          "end": 3666,
+          "sourceHash": "7d4f09b9adfe2df55c769dca894f22b7f9b9d8bdf5c37d3f8c6401df1453c6ea",
+          "pageTextSha256": "7055f9605483fa2f3e5c28c0d7dffa132f2ae2269011e2c09bf374d26d319c1d",
+          "alt": "루시가 엘리너와 가까워지려 말을 건네고, 마리앤은 스틸 자매에게 냉담하게 거리를 둔다.",
+          "clue": "Marianne, who had never much toleration for anything like impertinence, vulgarity, inferiority of parts, or even difference of taste from herself, was at this time particularly ill-disposed, from the state of her spirits, to be pleased with the Miss Steeles, or to encourage their advances; and to the invariable coldness of her behaviour towards them, which checked every endeavour at intimacy on their side, Elinor principally attributed that preference of herself which soon became evident in the manners of both, but especially of Lucy, who missed no opportunity of engaging her in conversation, or of striving to improve their acquaintance by an easy and frank communication of her sentiments.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch22-p01-v2"
+        },
+        {
+          "number": 2,
+          "title": "뜻밖의 암시",
+          "start": 3668,
+          "end": 7167,
+          "sourceHash": "7d4f09b9adfe2df55c769dca894f22b7f9b9d8bdf5c37d3f8c6401df1453c6ea",
+          "pageTextSha256": "89ecda6a2673d6e1106ce677a440e87b61307b7c4a4d23223e59c45508a849d3",
+          "alt": "루시가 페러스 부인과 가까워질 수 있다고 암시하고 에드워드의 가족을 뜻한다고 밝히자 엘리너가 놀란다.",
+          "clue": "But if I dared tell you all, you would not be so much surprised.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch22-p02-v2"
+        },
+        {
+          "number": 3,
+          "title": "비밀 약혼의 고백",
+          "start": 7169,
+          "end": 10385,
+          "sourceHash": "7d4f09b9adfe2df55c769dca894f22b7f9b9d8bdf5c37d3f8c6401df1453c6ea",
+          "pageTextSha256": "ee55906f3e6eaa0f68dfc65bcff5f20df343630e06a74ea928445f781e965084",
+          "alt": "엘리너가 에드워드 페러스가 맞는지 확인하고 루시는 그와 약혼했다고 단언한다.",
+          "clue": "We cannot mean the same Mr. Ferrars.\"",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch22-p03-v2"
+        },
+        {
+          "number": 4,
+          "title": "루시의 불안",
+          "start": 10387,
+          "end": 13987,
+          "sourceHash": "7d4f09b9adfe2df55c769dca894f22b7f9b9d8bdf5c37d3f8c6401df1453c6ea",
+          "pageTextSha256": "a2d93831c7f31a941e57f2c3dc895016c30952a459178d884d8a1def6188ce72",
+          "alt": "루시가 엘리너에게 불안을 털어놓으며 조언을 구할 사람이 없다고 말한다.",
+          "clue": "\"I was afraid you would think I was taking a great liberty with you,\" said she, \"in telling you all this.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch22-p04-v2"
+        },
+        {
+          "number": 5,
+          "title": "편지와 초상",
+          "start": 13989,
+          "end": 15467,
+          "sourceHash": "7d4f09b9adfe2df55c769dca894f22b7f9b9d8bdf5c37d3f8c6401df1453c6ea",
+          "pageTextSha256": "fca6ee57534d972a2d4924f3f9e05e0564009c759a25bba46e5422b58607f110",
+          "alt": "루시가 편지와 에드워드의 초상을 보이고, 필체를 알아본 엘리너는 약혼을 더는 의심할 수 없다.",
+          "clue": "This picture, she had allowed herself to believe, might have been accidentally obtained; it might not have been Edward's gift; but a correspondence between them by letter, could subsist only under a positive engagement, could be authorised by nothing else; for a few moments, she was almost overcome⁠--her heart sunk within her, and she could hardly stand; but exertion was indispensably necessary; and she struggled so resolutely against the oppression of her feelings, that her success was speedy, and for the time complete.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch22-p05-v2"
+        }
+      ]
+    },
+    {
+      "chapter": 23,
+      "sourceHash": "b8658aa18005fd5435e95d6151853fe97da9729d0881172fb1317e6b53ac433a",
+      "basis": "typeset",
+      "castVersion": 2,
+      "pages": [
+        {
+          "number": 1,
+          "title": "혼자 감당하는 슬픔",
+          "start": 0,
+          "end": 3525,
+          "sourceHash": "b8658aa18005fd5435e95d6151853fe97da9729d0881172fb1317e6b53ac433a",
+          "pageTextSha256": "378de44e1460968c4dc3faedcd9b6911bc43558219809e5c433b651068ad0303",
+          "alt": "혼자 남은 엘리너가 에드워드를 원망하지 않으려 애쓰며 조용히 슬퍼한다.",
+          "clue": "However small Elinor's general dependence on Lucy's veracity might be, it was impossible for her on serious reflection to suspect it in the present case, where no temptation could be answerable to the folly of inventing a falsehood of such a description.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch23-p01-v2"
+        },
+        {
+          "number": 2,
+          "title": "식탁에서 감춘 마음",
+          "start": 3527,
+          "end": 7526,
+          "sourceHash": "b8658aa18005fd5435e95d6151853fe97da9729d0881172fb1317e6b53ac433a",
+          "pageTextSha256": "0862d7d65e00c3c329a61cafa28a8bf81b3b72593619cbb5cf4cac4ede016a97",
+          "alt": "저녁 식사에서 엘리너는 슬픔을 감추고 마리앤은 윌러비 생각에 잠겨 가족은 아무것도 눈치채지 못한다.",
+          "clue": "As these considerations occurred to her in painful succession, she wept for him, more than for herself.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch23-p02-v2"
+        },
+        {
+          "number": 3,
+          "title": "사적인 대화의 틈",
+          "start": 7528,
+          "end": 11068,
+          "sourceHash": "b8658aa18005fd5435e95d6151853fe97da9729d0881172fb1317e6b53ac433a",
+          "pageTextSha256": "032d13d34f2fef017a3479fe05fe5a612472374c9a6e47b978fab2d777d067dd",
+          "alt": "사람들로 붐비는 저녁 모임에서 루시와 엘리너는 둘만 이야기할 틈을 얻지 못한다.",
+          "clue": "But it was not immediately that an opportunity of doing so could be commanded, though Lucy was as well disposed as herself to take advantage of any that occurred; for the weather was not often fine enough to allow of their joining in a walk, where they might most easily separate themselves from the others; and though they met at least every other evening either at the park or cottage, and chiefly at the former, they could not be supposed to meet for the sake of conversation.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch23-p03-v2"
+        },
+        {
+          "number": 4,
+          "title": "피아노를 택한 마리앤",
+          "start": 11070,
+          "end": 13634,
+          "sourceHash": "b8658aa18005fd5435e95d6151853fe97da9729d0881172fb1317e6b53ac433a",
+          "pageTextSha256": "045d3e3edc8e2f085ec540279c1adbb06135bc696e01ffa2e40f3dd8d408363b",
+          "alt": "마리앤이 카드놀이를 거절하고 피아노로 향하자 엘리너가 레이디 미들턴의 불쾌함을 누그러뜨리고 루시는 바구니를 만든다.",
+          "clue": "Lady Middleton proposed a rubber of Casino to the others.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch23-p04-v2"
+        }
+      ]
+    },
+    {
+      "chapter": 24,
+      "sourceHash": "63bc627470d4b1c4c006c47768de139fe038b231583eca762cfee01965573a1c",
+      "basis": "typeset",
+      "castVersion": 2,
+      "pages": [
+        {
+          "number": 1,
+          "title": "다시 꺼낸 고백",
+          "start": 0,
+          "end": 3168,
+          "sourceHash": "63bc627470d4b1c4c006c47768de139fe038b231583eca762cfee01965573a1c",
+          "pageTextSha256": "e596aef7aa27edfd6198f805d7087a7612bb5a8d56992643b5bd167557635e84",
+          "alt": "엘리너가 진심으로 대화를 다시 꺼내자 루시는 자신을 불쾌하게 여긴 게 아니라며 안도한다.",
+          "clue": "In a firm, though cautious tone, Elinor thus began⁠--",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch24-p01-v2"
+        },
+        {
+          "number": 2,
+          "title": "노랜드 성직록 구상",
+          "start": 3170,
+          "end": 6585,
+          "sourceHash": "63bc627470d4b1c4c006c47768de139fe038b231583eca762cfee01965573a1c",
+          "pageTextSha256": "1749f589a5f61dc6fc6712629496849ba0010929b3f1ed4838d477fd1177e278",
+          "alt": "루시가 에드워드가 성직에 들어가 노랜드 성직록을 얻도록 엘리너 가족의 도움을 구상한다.",
+          "clue": "Lucy went on.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch24-p02-v2"
+        },
+        {
+          "number": 3,
+          "title": "파혼을 묻는 루시",
+          "start": 6587,
+          "end": 10440,
+          "sourceHash": "63bc627470d4b1c4c006c47768de139fe038b231583eca762cfee01965573a1c",
+          "pageTextSha256": "1345a55f1a28b1618cbbc3da6edf4f0aa08c922d3c3ab6671511f07385368387",
+          "alt": "루시가 약혼을 끝낼지 묻지만 엘리너는 동요를 감추고 조언을 거절한다.",
+          "clue": "He is brother to Mrs. John Dashwood⁠--that must be recommendation enough to her husband.\"",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch24-p03-v2"
+        },
+        {
+          "number": 4,
+          "title": "편지가 올 때마다",
+          "start": 10442,
+          "end": 11531,
+          "sourceHash": "63bc627470d4b1c4c006c47768de139fe038b231583eca762cfee01965573a1c",
+          "pageTextSha256": "e5ddaaa650714a8b873f31fd0b2a213b2a9867bef87271b776c1f9376b22132f",
+          "alt": "스틸 자매가 오래 머무는 동안 루시는 에드워드의 편지가 올 때마다 말하고 엘리너는 조심스레 대한다.",
+          "clue": "From this time the subject was never revived by Elinor, and when entered on by Lucy, who seldom missed an opportunity of introducing it, and was particularly careful to inform her confidante, of her happiness whenever she received a letter from Edward, it was treated by the former with calmness and caution, and dismissed as soon as civility would allow; for she felt such conversations to be an indulgence which Lucy did not deserve, and which were dangerous to herself.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch24-p04-v2"
+        }
+      ]
+    },
+    {
+      "chapter": 25,
+      "sourceHash": "134be59e1a3880d24a840c205cf595539bf018bd52ba01e4883fb8b3cddaa35d",
+      "basis": "typeset",
+      "castVersion": 2,
+      "pages": [
+        {
+          "number": 1,
+          "title": "런던행 초대",
+          "start": 0,
+          "end": 3397,
+          "sourceHash": "134be59e1a3880d24a840c205cf595539bf018bd52ba01e4883fb8b3cddaa35d",
+          "pageTextSha256": "89138b132c9429bceac2cc0e4de2faaac713aca82fbf0cd9bed4aa2dddc20684",
+          "alt": "제닝스 부인이 런던에 함께 가자고 하지만 엘리너는 마리앤의 기대를 알아차리기 전에 거절한다.",
+          "clue": "Though Mrs. Jennings was in the habit of spending a large portion of the year at the houses of her children and friends, she was not without a settled habitation of her own.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch25-p01-v2"
+        },
+        {
+          "number": 2,
+          "title": "마리앤의 기대",
+          "start": 3399,
+          "end": 7190,
+          "sourceHash": "134be59e1a3880d24a840c205cf595539bf018bd52ba01e4883fb8b3cddaa35d",
+          "pageTextSha256": "fbd60140ed10688c6e1faae8fb70b301b2c706e9c7f856b433bbcff4acc35e19",
+          "alt": "엘리너는 마리앤이 윌러비를 다시 만나고 싶어 한다는 것을 알아차리고 런던행 결정을 어머니에게 맡긴다.",
+          "clue": "Whatever Marianne was desirous of, her mother would be eager to promote⁠--she could not expect to influence the latter to cautiousness of conduct in an affair respecting which she had never been able to inspire her with distrust; and she dared not explain the motive of her own disinclination for going to London.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch25-p02-v2"
+        },
+        {
+          "number": 3,
+          "title": "어머니의 결정",
+          "start": 7192,
+          "end": 10799,
+          "sourceHash": "134be59e1a3880d24a840c205cf595539bf018bd52ba01e4883fb8b3cddaa35d",
+          "pageTextSha256": "66bb3fbb44c623b7feea513d18c9bf7a5a1367a15500c839017c0e0dc368b9b8",
+          "alt": "대시우드 부인이 런던행을 결정하고 엘리너는 마지못해 마리앤과 동행하기로 한다.",
+          "clue": "To this determination she was the more easily reconciled, by recollecting that Edward Ferrars, by Lucy's account, was not to be in town before February; and that their visit, without any unreasonable abridgement, might be previously finished.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch25-p03-v2"
+        }
+      ]
+    },
+    {
+      "chapter": 26,
+      "sourceHash": "1f45ef1dd79d88336ba68af99a9dae9989c77196fb603be95e437bb4185ad035",
+      "basis": "typeset",
+      "castVersion": 2,
+      "pages": [
+        {
+          "number": 1,
+          "title": "런던행 마차",
+          "start": 0,
+          "end": 3666,
+          "sourceHash": "1f45ef1dd79d88336ba68af99a9dae9989c77196fb603be95e437bb4185ad035",
+          "pageTextSha256": "ddd730766f110eed6fef13ffa971828cf6b9569225d5555b1ad568eaa78405e7",
+          "alt": "런던으로 가는 마차에서 마리앤은 기대에 차 있고 엘리너는 자신의 어두운 처지를 조용히 생각한다.",
+          "clue": "Elinor could not find herself in the carriage with Mrs. Jennings, and beginning a journey to London under her protection, and as her guest, without wondering at her own situation, so short had their acquaintance with that lady been, so wholly unsuited were they in age and disposition, and so many had been her objections against such a measure only a few days before!",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch26-p01-v2"
+        },
+        {
+          "number": 2,
+          "title": "윌러비에게 보내는 편지",
+          "start": 3668,
+          "end": 7475,
+          "sourceHash": "1f45ef1dd79d88336ba68af99a9dae9989c77196fb603be95e437bb4185ad035",
+          "pageTextSha256": "a3640bff45c530c7ddc3affcb6e8b72039a09494fa0d7f2dd8ff6b8b57bb27da",
+          "alt": "마리앤이 윌러비에게 짧은 편지를 봉해 우편으로 보내고 엘리너는 이를 보고 사정을 짐작한다.",
+          "clue": "Elinor said no more; it immediately struck her that she must then be writing to Willoughby; and the conclusion which as instantly followed was, that, however mysteriously they might wish to conduct the affair, they must be engaged.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch26-p02-v2"
+        },
+        {
+          "number": 3,
+          "title": "브랜든 대령의 방문",
+          "start": 7477,
+          "end": 11280,
+          "sourceHash": "1f45ef1dd79d88336ba68af99a9dae9989c77196fb603be95e437bb4185ad035",
+          "pageTextSha256": "ca599509c52940a5fddbcd38e7c72e0ba10334011b1cc13d7242f8e5f8919306",
+          "alt": "런던의 제닝스 부인을 브랜든 대령이 찾아오고 엘리너가 관심을 두고 지켜본다.",
+          "clue": "Mrs. Jennings soon came in.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch26-p03-v2"
+        },
+        {
+          "number": 4,
+          "title": "본드 스트리트 쇼핑",
+          "start": 11282,
+          "end": 14377,
+          "sourceHash": "1f45ef1dd79d88336ba68af99a9dae9989c77196fb603be95e437bb4185ad035",
+          "pageTextSha256": "d0c7aba98c164dbc7d7b5a3a0aa91f6110c9d29255448fa767ad37bcf782f110",
+          "alt": "본드 스트리트에서 마리앤은 집에 가고 싶어 하고 팰머 부인은 예쁘고 비싼 물건을 고르느라 지체한다.",
+          "clue": "Wherever they went, she was evidently always on the watch.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch26-p04-v2"
+        }
+      ]
+    },
+    {
+      "chapter": 27,
+      "sourceHash": "c3cf3f83c42b2c9817cc8ec5cd318fb0f3141704397dd57919c08a90087177ce",
+      "basis": "typeset",
+      "castVersion": 2,
+      "pages": [
+        {
+          "number": 1,
+          "title": "날씨와 기다림",
+          "start": 0,
+          "end": 3925,
+          "sourceHash": "c3cf3f83c42b2c9817cc8ec5cd318fb0f3141704397dd57919c08a90087177ce",
+          "pageTextSha256": "c0c8c1aaa1fc03932452d52f2c5775ae4e119060921d16fed99eda44846b15f9",
+          "alt": "아침 식사 중 마리앤은 좋은 날씨에 잠시 기뻐하다 다시 불안해진다.",
+          "clue": "\"If this open weather holds much longer,\" said Mrs. Jennings, when they met at breakfast the following morning, \"Sir John will not like leaving Barton next week; 'tis a sad thing for sportsmen to lose a day's pleasure.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch27-p01-v2"
+        },
+        {
+          "number": 2,
+          "title": "윌러비의 명함",
+          "start": 3927,
+          "end": 7312,
+          "sourceHash": "c3cf3f83c42b2c9817cc8ec5cd318fb0f3141704397dd57919c08a90087177ce",
+          "pageTextSha256": "c9a52410ced637d1dd922fe5923e71e4fb352072a4a322436b27bde9b0cfec37",
+          "alt": "윌러비의 명함이 놓이자 마리앤은 급히 집어 들고 엘리너는 그가 런던에 있음을 반긴다.",
+          "clue": "About a week after their arrival, it became certain that Willoughby was also arrived.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch27-p02-v2"
+        },
+        {
+          "number": 3,
+          "title": "파티에서의 실망",
+          "start": 7314,
+          "end": 11277,
+          "sourceHash": "c3cf3f83c42b2c9817cc8ec5cd318fb0f3141704397dd57919c08a90087177ce",
+          "pageTextSha256": "662b059e9a8d7dd3e5be7e53dd609708b775b17978fc1cda67739b095a79ec61",
+          "alt": "저녁 모임에서 윌러비가 없음을 안 마리앤은 가라앉고 팰머 씨가 대시우드 자매에게 말을 건다.",
+          "clue": "Mr. and Mrs. Palmer were of the party; from the former, whom they had not seen before since their arrival in town, as he was careful to avoid the appearance of any attention to his mother-in-law, and therefore never came near her, they received no mark of recognition on their entrance.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch27-p03-v2"
+        },
+        {
+          "number": 4,
+          "title": "브랜든 대령의 확인",
+          "start": 11279,
+          "end": 14178,
+          "sourceHash": "c3cf3f83c42b2c9817cc8ec5cd318fb0f3141704397dd57919c08a90087177ce",
+          "pageTextSha256": "7d8026a620bcea538d9804b69e140079235e1c8d6c8d98271ad5db273e3e1188",
+          "alt": "브랜든 대령이 마리앤의 윌러비 앞으로 된 편지를 보았다고 엘리너에게 말하며 약혼이 확정됐는지 묻는다.",
+          "clue": "By whom can you have heard it mentioned?\"",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch27-p04-v2"
+        }
+      ]
+    },
+    {
+      "chapter": 28,
+      "sourceHash": "61548e470e77a7bd0296e7c568d3b1d26d3c7b5ba12136a41962c94212680ed9",
+      "basis": "typeset",
+      "castVersion": 2,
+      "pages": [
+        {
+          "number": 1,
+          "title": "연락 없는 날들",
+          "start": 0,
+          "end": 3844,
+          "sourceHash": "61548e470e77a7bd0296e7c568d3b1d26d3c7b5ba12136a41962c94212680ed9",
+          "pageTextSha256": "84b1f44afbd833bde86a3562b0a658c9187b1a643c054633f9db87ea71648bc0",
+          "alt": "며칠째 윌러비의 소식이 없자 마리앤은 불가에 가라앉아 앉아 있고 엘리너는 걱정스럽게 지켜본다.",
+          "clue": "Nothing occurred during the next three or four days, to make Elinor regret what she had done, in applying to her mother; for Willoughby neither came nor wrote.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch28-p01-v2"
+        },
+        {
+          "number": 2,
+          "title": "파티에서 마주친 윌러비",
+          "start": 3846,
+          "end": 7709,
+          "sourceHash": "61548e470e77a7bd0296e7c568d3b1d26d3c7b5ba12136a41962c94212680ed9",
+          "pageTextSha256": "bef9d72be3838f9c7566f620e78fe26b2d363cd2603517cae352c1cb7bbb055c",
+          "alt": "윌러비가 마리앤의 편지를 받았다고 인정하고 다른 여성에게 돌아서자 마리앤이 창백해지고 엘리너가 부축한다.",
+          "clue": "\"I did myself the honour of calling in Berkeley Street last Tuesday, and very much regretted that I was not fortunate enough to find yourselves and Mrs. Jennings at home.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch28-p02-v2"
+        },
+        {
+          "number": 3,
+          "title": "밤의 엘리너",
+          "start": 7711,
+          "end": 8300,
+          "sourceHash": "61548e470e77a7bd0296e7c568d3b1d26d3c7b5ba12136a41962c94212680ed9",
+          "pageTextSha256": "e9e69563246e3f451c9494b65380c240efd46d429657ed510425844759b3f207",
+          "alt": "그날 밤 엘리너는 잠든 마리앤 곁에서 윌러비와의 이별을 겪을 언니의 고통을 생각한다.",
+          "clue": "As for Marianne, on the pangs which so unhappy a meeting must already have given her, and on those still more severe which might await her in its probable consequence, she could not reflect without the deepest concern.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch28-p03-v2"
+        }
+      ]
+    },
+    {
+      "chapter": 29,
+      "sourceHash": "72fb066974422958a8673891b732f7741e4099a87d8c86acb0f4429bba317794",
+      "basis": "typeset",
+      "castVersion": 2,
+      "pages": [
+        {
+          "number": 1,
+          "title": "새벽의 편지",
+          "start": 0,
+          "end": 3876,
+          "sourceHash": "72fb066974422958a8673891b732f7741e4099a87d8c86acb0f4429bba317794",
+          "pageTextSha256": "9d12ef04356dd82cea736b11f75a29b2cc0d36d6e0b197791c207d3348fbed1e",
+          "alt": "추운 1월 새벽, 마리앤은 눈물 속에 윌러비에게 편지를 쓰고 막 잠에서 깬 엘리너는 말을 보태지 않고 지켜본다.",
+          "clue": "Before the housemaid had lit their fire the next day, or the sun gained any power over a cold, gloomy morning in January, Marianne, only half dressed, was kneeling against one of the window-seats for the sake of all the little light she could command from it, and writing as fast as a continual flow of tears would permit her.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch29-p01-v2"
+        },
+        {
+          "number": 2,
+          "title": "편지를 받아든 엘리너",
+          "start": 3878,
+          "end": 7097,
+          "sourceHash": "72fb066974422958a8673891b732f7741e4099a87d8c86acb0f4429bba317794",
+          "pageTextSha256": "6c378e87ce61ccf0a572df18ac90306d92ce95b982310a4f615ac086700b4922",
+          "alt": "윌러비의 편지들 곁에서 무너진 마리앤을 발견한 엘리너가 침대 옆에 앉아 함께 눈물을 흘린다.",
+          "clue": "Don't we all know that it must be a match⁠--that they were over head and ears in love with each other from the first moment they met?",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch29-p02-v2"
+        },
+        {
+          "number": 3,
+          "title": "잔인한 답장",
+          "start": 7099,
+          "end": 10731,
+          "sourceHash": "72fb066974422958a8673891b732f7741e4099a87d8c86acb0f4429bba317794",
+          "pageTextSha256": "380ca8fb5d2e1da6a57d052fe956acb3a5d4ff098a190ef0af69cdc2edfc042b",
+          "alt": "엘리너가 윌러비의 잔인한 답장을 읽으며 분노하는 순간, 창밖으로 제닝스 부인의 마차가 도착한다.",
+          "clue": "Though aware, before she began it, that it must bring a confession of his inconstancy, and confirm their separation forever, she was not aware that such language could be suffered to announce it; nor could she have supposed Willoughby capable of departing so far from the appearance of every honourable and delicate feeling⁠--so far from the common decorum of a gentleman⁠--as to send a letter so impudently cruel: a letter which, instead of bringing with his desire of a release any professions of regret, acknowledged no breach of faith, denied all peculiar affection whatever⁠--a letter of which every line was an insult, and which proclaimed its writer to be deep in hardened villainy.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch29-p03-v2"
+        },
+        {
+          "number": 4,
+          "title": "약혼은 아니었다",
+          "start": 10733,
+          "end": 14163,
+          "sourceHash": "72fb066974422958a8673891b732f7741e4099a87d8c86acb0f4429bba317794",
+          "pageTextSha256": "d5a3663446a20a6f5b2e543e8c23805f3beb9db81cbc14075c60d9d043777084",
+          "alt": "공식적인 약혼은 없었다고 말한 마리앤이 엘리너를 끌어안고, 엘리너는 엄숙하면서 다정하게 받아 준다.",
+          "clue": "Oh! how easy for those, who have no sorrow of their own to talk of exertion!",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch29-p04-v2"
+        },
+        {
+          "number": 5,
+          "title": "보내지 못한 마음",
+          "start": 14165,
+          "end": 17773,
+          "sourceHash": "72fb066974422958a8673891b732f7741e4099a87d8c86acb0f4429bba317794",
+          "pageTextSha256": "dabcb9bab0d4fced0d62ffe46c9b92dbc4383cb09e4720d52a5368e99fb9cf8c",
+          "alt": "윌러비가 사랑을 명확히 고백한 적 없었다는 마리앤의 말을 들으며 엘리너는 애정 어린 편지를 걱정스레 살핀다.",
+          "clue": "That such letters, so full of affection and confidence",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch29-p05-v2"
+        },
+        {
+          "number": 6,
+          "title": "엘리너의 대답",
+          "start": 17775,
+          "end": 21218,
+          "sourceHash": "72fb066974422958a8673891b732f7741e4099a87d8c86acb0f4429bba317794",
+          "pageTextSha256": "f24858518141d66f05cd7f20d6d46dc7026f812f69ec19bde77c77f2c465cc65",
+          "alt": "마리앤이 윌러비를 변호할 수 있느냐고 묻자 엘리너는 창가에서 돌아서 단호하고 차분하게 답한다.",
+          "clue": "It is a reasonable and laudable pride which resists such malevolence.\"",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch29-p06-v2"
+        }
+      ]
+    },
+    {
+      "chapter": 30,
+      "sourceHash": "ccfc6b9727eb0c881d5b0f79d669c200446c6985fdef152a479d7900043bb0ce",
+      "basis": "typeset",
+      "castVersion": 2,
+      "pages": [
+        {
+          "number": 1,
+          "title": "제닝스 부인의 소식",
+          "start": 0,
+          "end": 3690,
+          "sourceHash": "ccfc6b9727eb0c881d5b0f79d669c200446c6985fdef152a479d7900043bb0ce",
+          "pageTextSha256": "0d88e3fc2a323f877211875b8e84bd17a7bc48d940f27e3639a60b7e43398925",
+          "alt": "제닝스 부인이 윌러비의 결혼 소식을 전하자 마리앤은 얼굴을 돌리고 엘리너는 곁을 지킨다.",
+          "clue": "Mrs. Jennings came immediately to their room on her return, and without waiting to have her request of admittance answered, opened the door and walked in with a look of real concern.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch30-p01-v2"
+        },
+        {
+          "number": 2,
+          "title": "그레이 양의 재산",
+          "start": 3692,
+          "end": 7095,
+          "sourceHash": "ccfc6b9727eb0c881d5b0f79d669c200446c6985fdef152a479d7900043bb0ce",
+          "pageTextSha256": "fabaf5d9887ce84151e784c9e2a5c539cd3371be9b2771a43b9ba06f8402d391",
+          "alt": "제닝스 부인은 그레이 양이 부유하다며 윌러비의 선택에 재산이 영향을 주었다고 추측한다.",
+          "clue": "\"Poor soul!\" cried Mrs. Jennings, as soon as she was gone, \"how it grieves me to see her!",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch30-p02-v2"
+        },
+        {
+          "number": 3,
+          "title": "말을 삼가 달라는 부탁",
+          "start": 7097,
+          "end": 10526,
+          "sourceHash": "ccfc6b9727eb0c881d5b0f79d669c200446c6985fdef152a479d7900043bb0ce",
+          "pageTextSha256": "96ce2efb5b11ce93c41676c024f59ff2745f173aa7bf4e7240907c12cb420106",
+          "alt": "엘리너는 마리앤 앞에서 윌러비 이야기를 삼가 달라 부탁하고 그가 공식 약속을 한 적은 없다고 설명한다.",
+          "clue": "Their own good-nature must point out to them the",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch30-p03-v2"
+        },
+        {
+          "number": 4,
+          "title": "사그라드는 불",
+          "start": 10528,
+          "end": 13891,
+          "sourceHash": "ccfc6b9727eb0c881d5b0f79d669c200446c6985fdef152a479d7900043bb0ce",
+          "pageTextSha256": "3e6fd6676fae4194e430f61b27a65ebe280ad6c8d66ed1d870e5107419f136d7",
+          "alt": "사그라드는 불가에 마리앤이 말없이 앉아 있고 엘리너는 조용히 침대에 들도록 설득한다.",
+          "clue": "\"You had better leave me,\" was all the notice that her sister received from her.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch30-p04-v2"
+        },
+        {
+          "number": 5,
+          "title": "브랜든 대령의 소식",
+          "start": 13893,
+          "end": 16399,
+          "sourceHash": "ccfc6b9727eb0c881d5b0f79d669c200446c6985fdef152a479d7900043bb0ce",
+          "pageTextSha256": "294c5e12b4acbf06822f84dab14d8cf90ae3a6e2674dd7b052234fcd5409f852",
+          "alt": "브랜든 대령은 팰몰 문구점에서 윌러비와 그레이 양의 결혼이 확정됐다는 말을 들었다고 엘리너에게 전한다.",
+          "clue": "Two ladies were waiting for their carriage, and one of them was giving the other an account of the intended match, in a voice so little attempting concealment, that it was impossible for me not to hear all.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch30-p05-v2"
+        }
+      ]
+    },
+    {
+      "chapter": 31,
+      "sourceHash": "1bf2fc4423dbfa0a14e2c6c9ae630b29bd8341756539271062836aa5cdf14e6e",
+      "basis": "typeset",
+      "castVersion": 2,
+      "pages": [
+        {
+          "number": 1,
+          "title": "아침의 흔들림",
+          "start": 0,
+          "end": 3994,
+          "sourceHash": "1bf2fc4423dbfa0a14e2c6c9ae630b29bd8341756539271062836aa5cdf14e6e",
+          "pageTextSha256": "6c76058509e369666a80bf9fd4bb5ed62390fc49c17d4dfd8ac1bc72d69304d4",
+          "alt": "잠 못 이룬 밤 뒤 아침, 마리앤은 식탁에서 괴로워하고 엘리너는 오락가락하는 마음을 차분히 들어 준다.",
+          "clue": "From a night of more sleep than she had expected, Marianne awoke the next morning to the same consciousness of misery in which she had closed her eyes.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch31-p01-v2"
+        },
+        {
+          "number": 2,
+          "title": "어머니에게 쓰는 편지",
+          "start": 3996,
+          "end": 7788,
+          "sourceHash": "1bf2fc4423dbfa0a14e2c6c9ae630b29bd8341756539271062836aa5cdf14e6e",
+          "pageTextSha256": "cf94ed15823fa4f4c10ffa4fa1583017d049ed22d87342cf805f18b68f02dc1a",
+          "alt": "엘리너가 어머니에게 보낼 편지로 일어난 일을 알리고 마리앤은 곁에서 어머니의 마음을 걱정한다.",
+          "clue": "All her impatience to be at home again now returned; her mother was dearer to her than ever; dearer through the very excess of her mistaken confidence in Willoughby, and she was wildly urgent to be gone.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch31-p02-v2"
+        },
+        {
+          "number": 3,
+          "title": "사촌 엘리자의 초상",
+          "start": 7790,
+          "end": 11383,
+          "sourceHash": "1bf2fc4423dbfa0a14e2c6c9ae630b29bd8341756539271062836aa5cdf14e6e",
+          "pageTextSha256": "e1d192ac2afd78b9023df3d379fe3951c7f3d2d58d63c6a79cf278113c519f88",
+          "alt": "In their private conversation in London, elinor listens as Brandon recalls his youthful attachment; he gestures with empty hands.",
+          "clue": "\"You have probably entirely forgotten a conversation⁠--(it is not",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/independent-ch31-p03-v3"
+        },
+        {
+          "number": 4,
+          "title": "감사의 손길",
+          "start": 11385,
+          "end": 13684,
+          "sourceHash": "1bf2fc4423dbfa0a14e2c6c9ae630b29bd8341756539271062836aa5cdf14e6e",
+          "pageTextSha256": "cf0e3cfa3fa801c88598076b7c4d12edc30858e8dfc930fae81afb08b8d067cb",
+          "alt": "괴로운 이야기에 마음이 흔들린 브랜든이 조용한 응접실에서 엘리너의 손을 감사와 존경을 담아 입맞춘다.",
+          "clue": "Elinor, affected by his relation, and still more by his distress, could not speak.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch31-p04-v2"
+        },
+        {
+          "number": 5,
+          "title": "맡겨진 어린 딸",
+          "start": 13686,
+          "end": 16495,
+          "sourceHash": "1bf2fc4423dbfa0a14e2c6c9ae630b29bd8341756539271062836aa5cdf14e6e",
+          "pageTextSha256": "0489ed598c913b4ec3d562811bdc0bc05cef04fea65cf2126de80a20abaabf42",
+          "alt": "In their private conversation in London, brandon explains that his cousin entrusted her little daughter to him; Elinor listens with compassion.",
+          "clue": "\"Your sister, I hope, cannot be offended,\" said he, \"by the resemblance I have fancied between her and my poor disgraced relation.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/independent-ch31-p05-v3"
+        },
+        {
+          "number": 6,
+          "title": "버림받은 엘리자",
+          "start": 16497,
+          "end": 20112,
+          "sourceHash": "1bf2fc4423dbfa0a14e2c6c9ae630b29bd8341756539271062836aa5cdf14e6e",
+          "pageTextSha256": "823782f6f0c294c9eb101888119a0b58e49cf0e780ace761c0373b5d6dc2f8fc",
+          "alt": "In their private conversation in London, brandon speaks gravely and Elinor reacts with shock as he recounts Willoughby abandoning his ward.",
+          "clue": "It was forwarded to me from Delaford, and I received it on the very morning of our intended party to Whitwell; and this was the reason of my leaving Barton so suddenly, which I am sure must at the time have appeared strange to everybody, and which I believe gave offence to some.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/independent-ch31-p06-v3"
+        },
+        {
+          "number": 7,
+          "title": "다치지 않은 결투",
+          "start": 20114,
+          "end": 21285,
+          "sourceHash": "1bf2fc4423dbfa0a14e2c6c9ae630b29bd8341756539271062836aa5cdf14e6e",
+          "pageTextSha256": "39a1a6c2a2088e1a9895a1fe00825ef8e39ec9206a7502f50fe514ee3049224f",
+          "alt": "브랜든은 윌러비와 약속된 결투를 했지만 둘 다 다치지 않았다고 털어놓고, 엘리너는 그의 침통한 말을 듣는다.",
+          "clue": "One meeting was unavoidable.\"",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch31-p07-v2"
+        }
+      ]
+    },
+    {
+      "chapter": 32,
+      "sourceHash": "2e019f5b60b98df7cd8ae98df846b76af4ef3400a78283ba84773181d3b2363d",
+      "basis": "typeset",
+      "castVersion": 2,
+      "pages": [
+        {
+          "number": 1,
+          "title": "진실을 받아들이는 마리앤",
+          "start": 0,
+          "end": 3667,
+          "sourceHash": "2e019f5b60b98df7cd8ae98df846b76af4ef3400a78283ba84773181d3b2363d",
+          "pageTextSha256": "88bd319d359e3aef4d3f306d43b69a6c81107eb2d2d631e08ab2d5e7e80a98be",
+          "alt": "Эл리너가 브랜든 대령의 이야기를 전하자 마리앤은 눈물 속에 진실을 받아들이고 이후 그를 연민과 존중으로 대한다.",
+          "clue": "When the particulars of this conversation were repeated by Miss Dashwood to her sister, as they very soon were, the effect on her was not entirely such as the former had hoped to see.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch32-p01-v2"
+        },
+        {
+          "number": 2,
+          "title": "어머니의 결정",
+          "start": 3669,
+          "end": 7182,
+          "sourceHash": "2e019f5b60b98df7cd8ae98df846b76af4ef3400a78283ba84773181d3b2363d",
+          "pageTextSha256": "0b226244ace92ad4f67fc4373040ed52ffe8a6c369fe0f7fb8fb4bbf80753db6",
+          "alt": "어머니의 편지는 런던에 더 머물라고 전하고, 마리앤은 집에 가고 싶어 하면서도 그 결정을 따른다.",
+          "clue": "She had yet another reason for wishing her children to remain where they were; a letter from her son-in-law had told her that he and his wife were to be in town before the middle of February, and she judged it right that they should sometimes see their brother.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch32-p02-v2"
+        },
+        {
+          "number": 3,
+          "title": "형식적인 위로와 진심",
+          "start": 7184,
+          "end": 10814,
+          "sourceHash": "2e019f5b60b98df7cd8ae98df846b76af4ef3400a78283ba84773181d3b2363d",
+          "pageTextSha256": "6a4ff3d22f9094ba4861ec1c539d19c12e4d8678e2376ff3fadff8fafc029d49",
+          "alt": "엘리너는 레이디 미들턴의 형식적인 위로를 지켜보지만 브랜든 대령의 세심한 안부에서는 진심 어린 배려를 느낀다.",
+          "clue": "Every qualification is raised at times, by the circumstances of the moment, to more than its real value; and she was sometimes worried down by officious condolence to rate good-breeding as more indispensable to comfort than good-nature.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch32-p03-v2"
+        },
+        {
+          "number": 4,
+          "title": "다시 만난 루시",
+          "start": 10816,
+          "end": 14542,
+          "sourceHash": "2e019f5b60b98df7cd8ae98df846b76af4ef3400a78283ba84773181d3b2363d",
+          "pageTextSha256": "71ae6b17aee2dcee9a8de386bd02646bd949cd5a9c8ffd0212f0b0ae7436fe5d",
+          "alt": "루시 스틸이 엘리너를 런던에서 다시 만나 기쁘다고 말하고 엘리너는 침착한 표정을 유지한다.",
+          "clue": "Elinor only was sorry to see them.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch32-p04-v2"
+        }
+      ]
+    },
+    {
+      "chapter": 33,
+      "sourceHash": "028aaef09bf116b8b4fce39200ecf60a1fcb50fb485ae291384786a883eedee9",
+      "basis": "typeset",
+      "castVersion": 2,
+      "pages": [
+        {
+          "number": 1,
+          "title": "그레이 보석상에서의 재회",
+          "start": 0,
+          "end": 3296,
+          "sourceHash": "028aaef09bf116b8b4fce39200ecf60a1fcb50fb485ae291384786a883eedee9",
+          "pageTextSha256": "f4b9acb6d6c9ef72d6ab463d80bbd647a80a62d55d62a574d67c4076a17ffaee",
+          "alt": "그레이 보석상에서 존 대시우드는 화려한 이쑤시개 케이스를 고른 뒤 엘리너와 마리앤을 마주친다.",
+          "clue": "After some opposition, Marianne yielded to her sister's entreaties, and consented to go out with her and Mrs. Jennings one morning for half an hour.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch33-p01-v2"
+        },
+        {
+          "number": 2,
+          "title": "마차 앞 인사",
+          "start": 3298,
+          "end": 6789,
+          "sourceHash": "028aaef09bf116b8b4fce39200ecf60a1fcb50fb485ae291384786a883eedee9",
+          "pageTextSha256": "3b9705197b108527c4432bd883d8f6bf47e8677c88b5ef8ade5fd6764307da75",
+          "alt": "마차 앞에서 존이 제닝스 부인에게 소개되고 엘리너와 마리앤이 곁에서 지켜본다.",
+          "clue": "\"I wished very much to call upon you yesterday,\" said he, \"but it was impossible, for we were obliged to take Harry to see the wild beasts at Exeter Exchange; and we spent the rest of the day with Mrs. Ferrars.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch33-p02-v2"
+        },
+        {
+          "number": 3,
+          "title": "브랜든을 권하는 존",
+          "start": 6791,
+          "end": 10232,
+          "sourceHash": "028aaef09bf116b8b4fce39200ecf60a1fcb50fb485ae291384786a883eedee9",
+          "pageTextSha256": "ed7aa42de6153922fcb661c1ab06f40d917064884f1a359e864b4cfdd016b174",
+          "alt": "존은 엘리너에게 브랜든 대령을 권하지만 엘리너는 이를 부인하고 에드워드가 결혼할지 묻는다.",
+          "clue": "A very little trouble on your side secures him.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch33-p03-v2"
+        },
+        {
+          "number": 4,
+          "title": "온실 정원 계획",
+          "start": 10234,
+          "end": 13663,
+          "sourceHash": "028aaef09bf116b8b4fce39200ecf60a1fcb50fb485ae291384786a883eedee9",
+          "pageTextSha256": "13c88e10873a13124e3505ba0d44909832c6be7b4a0f7708345e5e46d8b4e957",
+          "alt": "존은 패니의 온실과 정원 계획을 가리키며 지출을 걱정하고 엘리너는 조용히 믿기 어렵다는 표정을 짓는다.",
+          "clue": "I might have sold it again, the next day,",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch33-p04-v2"
+        },
+        {
+          "number": 5,
+          "title": "존의 성급한 예상",
+          "start": 13665,
+          "end": 16781,
+          "sourceHash": "028aaef09bf116b8b4fce39200ecf60a1fcb50fb485ae291384786a883eedee9",
+          "pageTextSha256": "336da02476e3bbd70c95ee37f5ef9b85a81b4a43dbbbbcbf5a4d18e00951e1f9",
+          "alt": "미들턴 부부를 찾아가며 존은 엘리너가 브랜든과 결혼할 거라 예상하고 마리앤의 병색을 언급한다.",
+          "clue": "Indeed, brother, your anxiety for our welfare and prosperity carries you too far.\"",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch33-p05-v2"
+        }
+      ]
+    },
+    {
+      "chapter": 34,
+      "sourceHash": "58f6f30992bb915b10e7beb838f6f79beafb2ecf815e183174f404cc31083e20",
+      "basis": "typeset",
+      "castVersion": 2,
+      "pages": [
+        {
+          "number": 1,
+          "title": "패니의 형식적인 방문",
+          "start": 0,
+          "end": 3957,
+          "sourceHash": "58f6f30992bb915b10e7beb838f6f79beafb2ecf815e183174f404cc31083e20",
+          "pageTextSha256": "7ead4e7397caad4345eef5b2721422b977286a0737cb578fbb786db28e165490",
+          "alt": "패니가 제닝스 부인과 레이디 미들턴을 형식적으로 방문하고 엘리너는 에드워드 소식이 나오기를 기다린다.",
+          "clue": "Mrs. John Dashwood had so much confidence in her husband's judgment, that she waited the very next day both on Mrs. Jennings and her daughter; and her confidence was rewarded by finding even the former, even the woman with whom her sisters were staying, by no means unworthy her notice; and as for Lady Middleton, she found her one of the most charming women in the world!",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch34-p01-v2"
+        },
+        {
+          "number": 2,
+          "title": "초대장과 엘리너의 불안",
+          "start": 3959,
+          "end": 7800,
+          "sourceHash": "58f6f30992bb915b10e7beb838f6f79beafb2ecf815e183174f404cc31083e20",
+          "pageTextSha256": "d9c55435f0a8be034e8da39f681ef8311a3c1f53a5b6eb42514e91d225931d4a",
+          "alt": "루시가 대시우드 부부의 초대장을 엘리너에게 보이며 에드워드는 오지 않을 거라 말하고 엘리너는 불안을 감춘다.",
+          "clue": "Their claims to the notice of Mrs. John Dashwood, as the nieces of the gentleman who for many years had had the care of her brother, might not have done much, however, towards procuring them seats at her table; but as Lady Middleton's guests they must be welcome; and Lucy, who had long wanted to be personally known to the family, to have a nearer view of their characters and her own difficulties, and to have an opportunity of endeavouring to please them, had seldom been happier in her life, than she was on receiving Mrs. John Dashwood's card.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch34-p02-v2"
+        },
+        {
+          "number": 3,
+          "title": "화려한 저녁 식사",
+          "start": 7802,
+          "end": 11732,
+          "sourceHash": "58f6f30992bb915b10e7beb838f6f79beafb2ecf815e183174f404cc31083e20",
+          "pageTextSha256": "bbf68c5b8556a9a74d728703e96fa74f86e74699cbaddcb12b93f5db031e85dc",
+          "alt": "대시우드 부부가 하인과 손님이 많은 성대한 저녁을 열지만 화려한 식탁과 달리 대화는 활기가 없다.",
+          "clue": "Lucy was all exultation on being so honorably distinguished; and Miss Steele wanted only to be teased about Dr. Davies to be perfectly happy.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch34-p03-v2"
+        },
+        {
+          "number": 4,
+          "title": "마리앤의 변호",
+          "start": 11734,
+          "end": 15244,
+          "sourceHash": "58f6f30992bb915b10e7beb838f6f79beafb2ecf815e183174f404cc31083e20",
+          "pageTextSha256": "da7e05817b043ec96211437f5d4a6c96f20c574744e21a2d4b2bf075874bd4de",
+          "alt": "페러스 부인이 엘리너의 병풍을 낮게 평가하고 모턴 양을 칭찬하자 마리앤이 병풍을 들어 언니를 옹호한다.",
+          "clue": "\"Hum\"⁠--said Mrs. Ferrars⁠--\"very pretty,\"⁠--and without regarding them at all, returned them to her daughter.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch34-p04-v2"
+        }
+      ]
+    },
+    {
+      "chapter": 35,
+      "sourceHash": "b138d1be47acff4bdb99e9a3beba3cfd9dee8bdfbedc368e67e516836f33f2e2",
+      "basis": "typeset",
+      "castVersion": 2,
+      "pages": [
+        {
+          "number": 1,
+          "title": "페러스 부인을 만난 뒤",
+          "start": 0,
+          "end": 3584,
+          "sourceHash": "b138d1be47acff4bdb99e9a3beba3cfd9dee8bdfbedc368e67e516836f33f2e2",
+          "pageTextSha256": "7eba1efbc5c1435bc8f298804419854c919483825169b1bf702b84a07f3fc958",
+          "alt": "페러스 부인을 만난 뒤 엘리너는 그녀의 변덕에 의존하지 않아도 된다는 안도감을 느끼고 루시는 받은 친절에 기뻐하며 떠난다.",
+          "clue": "Elinor's curiosity to see Mrs. Ferrars was satisfied.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch35-p01-v2"
+        },
+        {
+          "number": 2,
+          "title": "루시의 만족",
+          "start": 3586,
+          "end": 7250,
+          "sourceHash": "b138d1be47acff4bdb99e9a3beba3cfd9dee8bdfbedc368e67e516836f33f2e2",
+          "pageTextSha256": "c284d54bd3a7faa699c219613b57edb7e3c8930a508046f2f3c4d3662da3b988",
+          "alt": "루시는 페러스 부인이 자신을 반겼다고 엘리너에게 말하고 에드워드의 방문 소식이 전해진다.",
+          "clue": "But it seemed to satisfy Lucy, for she directly replied⁠--",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch35-p02-v2"
+        },
+        {
+          "number": 3,
+          "title": "에드워드와의 재회",
+          "start": 7252,
+          "end": 11239,
+          "sourceHash": "b138d1be47acff4bdb99e9a3beba3cfd9dee8bdfbedc368e67e516836f33f2e2",
+          "pageTextSha256": "7976657b25a4fd1e2ec25c3f2c2a674c4b0fe51d5d01d5e01f2eb0d4b28863da",
+          "alt": "마리앤이 숨김없는 애정으로 에드워드를 맞고 그는 루시가 있는 자리에서 감정을 절제하며 내민 손을 잡는다.",
+          "clue": "Her exertions did not stop here; for she soon afterwards felt herself so heroically disposed as to determine, under pretence of fetching Marianne, to leave the others by themselves; and she really did it, and that in the handsomest manner, for she loitered away several minutes on the landing-place, with the most high-minded fortitude, before she went to her sister.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch35-p03-v2"
+        },
+        {
+          "number": 4,
+          "title": "마리앤의 질문",
+          "start": 11241,
+          "end": 13009,
+          "sourceHash": "b138d1be47acff4bdb99e9a3beba3cfd9dee8bdfbedc368e67e516836f33f2e2",
+          "pageTextSha256": "015af097d5cd099a7c06cf97e36d8fae0ade4e244290efa9bec0efd6261678c2",
+          "alt": "루시가 떠난 뒤 마리앤은 에드워드와 루시에 대한 엘리너의 조심스러운 말을 따져 묻고 엘리너는 비밀 약속 때문에 설명하지 못한다.",
+          "clue": "\"Going so soon!\" said Marianne; \"my dear Edward, this must not be.\"",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch35-p04-v2"
+        }
+      ]
+    },
+    {
+      "chapter": 36,
+      "sourceHash": "581e02afd6913bee4b4717433cf219f8644504aa8119faa5fefc395213f5baa6",
+      "basis": "typeset",
+      "castVersion": 2,
+      "pages": [
+        {
+          "number": 1,
+          "title": "바뀐 일과",
+          "start": 0,
+          "end": 3075,
+          "sourceHash": "581e02afd6913bee4b4717433cf219f8644504aa8119faa5fefc395213f5baa6",
+          "pageTextSha256": "660ac2ff6374cea687fa9e737fdb076181280c978ae39f1ba1eb36e4bb2653cb",
+          "alt": "제닝스 부인의 손자 탄생으로 일과가 바뀌어 대시우드 자매는 미들턴 부인 집에서 질투하는 스틸 자매와 긴 시간을 보낸다.",
+          "clue": "Within a few days after this meeting, the newspapers announced to the world, that the lady of Thomas Palmer, Esq. was safely delivered of a son and heir; a very interesting and satisfactory paragraph, at least to all those intimate connections who knew it before.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch36-p01-v2"
+        },
+        {
+          "number": 2,
+          "title": "새로 태어난 손자",
+          "start": 3077,
+          "end": 6222,
+          "sourceHash": "581e02afd6913bee4b4717433cf219f8644504aa8119faa5fefc395213f5baa6",
+          "pageTextSha256": "47aa8bdc88eab6236f2f690daeeb8f9bbec0c1661c0ecbbc2711903348ef4e81",
+          "alt": "제닝스 부인은 갓 태어난 손자를 자랑스럽게 보여 주고 팔머 씨는 아이가 친척을 닮았다는 말에 시큰둥하며 앤 스틸은 호기심을 보인다.",
+          "clue": "All these jealousies and discontents, however, were so totally unsuspected by Mrs. Jennings, that she thought it a delightful thing for the girls to be together; and generally congratulated her young friends every night, on having escaped the company of a stupid old woman so long.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch36-p02-v2"
+        },
+        {
+          "number": 3,
+          "title": "앤 스틸의 질문",
+          "start": 6224,
+          "end": 10018,
+          "sourceHash": "581e02afd6913bee4b4717433cf219f8644504aa8119faa5fefc395213f5baa6",
+          "pageTextSha256": "edd946d0c93b7439da2fa198089dfb699c6996b6b305507cea37e013b50aa0a2",
+          "alt": "앤 스틸은 외출을 앞둔 마리앤의 옷과 머리 모양을 캐묻고 원치 않는 칭찬을 건넨다.",
+          "clue": "To her dress and appearance she was grown so perfectly indifferent, as not to bestow half the consideration on it, during the whole of her toilet, which it received from Miss Steele in the first five minutes of their being together, when it was finished.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch36-p03-v2"
+        },
+        {
+          "number": 4,
+          "title": "오두막을 묻는 존",
+          "start": 10020,
+          "end": 13815,
+          "sourceHash": "581e02afd6913bee4b4717433cf219f8644504aa8119faa5fefc395213f5baa6",
+          "pageTextSha256": "98849eca9e5317f1a5cee2321bf140dd80ef80f957f58b60f41f2e70116b183d",
+          "alt": "존은 에드워드의 교육과 데번셔의 오두막을 묻고 엘리너는 그 위치를 차분히 바로잡아 준다.",
+          "clue": "\"Upon my soul,\" he added, \"I believe it is nothing more; and so I often tell my mother, when she is grieving about it.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch36-p04-v2"
+        },
+        {
+          "number": 5,
+          "title": "스틸 자매의 초대",
+          "start": 13817,
+          "end": 17360,
+          "sourceHash": "581e02afd6913bee4b4717433cf219f8644504aa8119faa5fefc395213f5baa6",
+          "pageTextSha256": "33d2051adee2f3d989739716d50baf626ba1668f8978dcfbcb22410083007e3b",
+          "alt": "패니는 자매 대신 스틸 양들을 초대하도록 존을 설득하고 다음 날 아침 초대 편지를 쓴다.",
+          "clue": "\"I do not see how it can be done,\" said she, \"without affronting Lady Middleton, for they spend every day with her; otherwise I should be exceedingly glad to do it.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch36-p05-v2"
+        }
+      ]
+    },
+    {
+      "chapter": 37,
+      "sourceHash": "3cea3592fe1186421587d9a421b7b68e1da63a3edc93be5f357723ffec2f5a7a",
+      "basis": "typeset",
+      "castVersion": 2,
+      "pages": [
+        {
+          "number": 1,
+          "title": "제닝스 부인의 소식",
+          "start": 0,
+          "end": 3505,
+          "sourceHash": "3cea3592fe1186421587d9a421b7b68e1da63a3edc93be5f357723ffec2f5a7a",
+          "pageTextSha256": "497244db29f032b54969787f94f178495a8252f02a7d2d21f2a9861cbfa7b87d",
+          "alt": "제닝스 부인이 급히 들어와 팔머 부부의 아기에게 난 붉은 잇몸 자국 소식을 엘리너에게 전한다.",
+          "clue": "Mrs. Palmer was so well at the end of a fortnight, that her mother felt it no longer necessary to give up the whole of her time to her; and, contenting herself with visiting her once or twice a day, returned from that period to her own home, and her own habits, in which she found the Miss Dashwoods very ready to resume their former share.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch37-p01-v2"
+        },
+        {
+          "number": 2,
+          "title": "대시우드 집안의 소동",
+          "start": 3506,
+          "end": 6851,
+          "sourceHash": "3cea3592fe1186421587d9a421b7b68e1da63a3edc93be5f357723ffec2f5a7a",
+          "pageTextSha256": "7d9e78bb78440b7518157d6f33bd789872582bfb54588108492a2c15553d3b5c",
+          "alt": "에드워드와 루시의 비밀 약혼을 알게 된 패니가 쓰러지듯 괴로워하고 존은 달래며 루시는 곁에서 정신을 차린다.",
+          "clue": "So you may think what a blow it was to all her vanity and pride.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch37-p02-v2"
+        },
+        {
+          "number": 3,
+          "title": "에드워드의 비밀 약혼",
+          "start": 6853,
+          "end": 10425,
+          "sourceHash": "3cea3592fe1186421587d9a421b7b68e1da63a3edc93be5f357723ffec2f5a7a",
+          "pageTextSha256": "96073059a23b574f27f55cb61a18f1973a9cc666bf6f73bfa7cc5904707e4a06",
+          "alt": "엘리너가 에드워드와 루시가 비밀리에 약혼한 사실을 말하고 마리앤은 놀란 채 조용히 받아들인다.",
+          "clue": "She could hardly determine what her own expectation of its event really was; though she earnestly tried to drive away the notion of its being possible to end otherwise at last, than in the marriage of Edward and Lucy.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch37-p03-v2"
+        },
+        {
+          "number": 4,
+          "title": "마리앤의 깨달음",
+          "start": 10427,
+          "end": 12747,
+          "sourceHash": "3cea3592fe1186421587d9a421b7b68e1da63a3edc93be5f357723ffec2f5a7a",
+          "pageTextSha256": "3559302c90ce433fb4717ce2e48b0c03af95375b722f8f732b9336907fa18a7f",
+          "alt": "엘리너가 자신을 돌보면서도 슬픔을 감춰왔음을 깨달은 마리앤에게 엘리너가 그때 알리는 것은 옳지 않았다고 말한다.",
+          "clue": "\"What! while attending me in all my misery, has this been on your heart? and I have reproached you for being happy!\"",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch37-p04-v2"
+        },
+        {
+          "number": 5,
+          "title": "네 달 동안의 침묵",
+          "start": 12749,
+          "end": 16235,
+          "sourceHash": "3cea3592fe1186421587d9a421b7b68e1da63a3edc93be5f357723ffec2f5a7a",
+          "pageTextSha256": "d6d9ad53c6152f4df2c3c2e9f4b2567bec5103ed8bb038f3e53e99d295bf320d",
+          "alt": "엘리너는 에드워드를 사랑하면서도 네 달 동안 루시와의 비밀 약속을 지켰다고 말하고 마리앤은 연민 어린 마음으로 듣는다.",
+          "clue": "You do not suppose that I have ever felt much.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch37-p05-v2"
+        },
+        {
+          "number": 6,
+          "title": "존의 방문",
+          "start": 16237,
+          "end": 19982,
+          "sourceHash": "3cea3592fe1186421587d9a421b7b68e1da63a3edc93be5f357723ffec2f5a7a",
+          "pageTextSha256": "ccda1bc950a9c4b3ef24b80fc0b0eb321b89c7186aef57094edd43d40a4cd035",
+          "alt": "존이 찾아와 에드워드의 약혼을 알게 된 뒤 패니가 겪은 소동을 엘리너·마리앤·제닝스 부인에게 전한다.",
+          "clue": "\"You have heard, I suppose,\" said he with great solemnity, as soon as he was seated, \"of the very shocking discovery that took place under our roof yesterday.\"",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch37-p06-v2"
+        },
+        {
+          "number": 7,
+          "title": "루시를 옹호하는 제닝스 부인",
+          "start": 19984,
+          "end": 23444,
+          "sourceHash": "3cea3592fe1186421587d9a421b7b68e1da63a3edc93be5f357723ffec2f5a7a",
+          "pageTextSha256": "c1f6ea73647b18e3be0b28f3dc74e45727e311d39ff8bf8da0bfaf8182df94a9",
+          "alt": "제닝스 부인은 루시를 옹호하며 약혼을 불가능하다고 말한 존을 꾸짖고, 존은 정중하지만 난처하게 답한다.",
+          "clue": "I beg your pardon, Mr. Dashwood, but if he had done otherwise, I should have thought him a rascal.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch37-p07-v2"
+        },
+        {
+          "number": 8,
+          "title": "마리앤의 분노",
+          "start": 23446,
+          "end": 24526,
+          "sourceHash": "3cea3592fe1186421587d9a421b7b68e1da63a3edc93be5f357723ffec2f5a7a",
+          "pageTextSha256": "b30356b849d0faf979901b848ee709fbc4b704c8111eccd9da98e6ba78028a2f",
+          "alt": "존이 어머니의 결정을 변호한 뒤 떠나고 마리앤은 분노해 서성인다. 엘리너와 제닝스 부인은 에드워드가 부당하게 대우받았다고 여긴다.",
+          "clue": "Everybody has a way of their own.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch37-p08-v2"
+        }
+      ]
+    },
+    {
+      "chapter": 38,
+      "sourceHash": "3e27371c51a3c708ff63c4d91beb1a41ebe9dd52ed190652b3b567a8567478f7",
+      "basis": "typeset",
+      "castVersion": 2,
+      "pages": [
+        {
+          "number": 1,
+          "title": "자매가 알아본 진실성",
+          "start": 0,
+          "end": 3627,
+          "sourceHash": "3e27371c51a3c708ff63c4d91beb1a41ebe9dd52ed190652b3b567a8567478f7",
+          "pageTextSha256": "31269a6496d2b8986289678869d78d089058e11c4ade953a293ee79075a098d9",
+          "alt": "엘리너와 마리앤은 에드워드의 올곧은 선택을 자매끼리만 알아보고, 아픈 이야기를 길게 꺼내지 않은 채 각자의 마음으로 반응한다.",
+          "clue": "Mrs. Jennings was very warm in her praise of Edward's conduct, but only Elinor and Marianne understood its true merit.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch38-p01-v2"
+        },
+        {
+          "number": 2,
+          "title": "마거릿의 새 보닛",
+          "start": 3629,
+          "end": 5124,
+          "sourceHash": "3e27371c51a3c708ff63c4d91beb1a41ebe9dd52ed190652b3b567a8567478f7",
+          "pageTextSha256": "5e89378c2f205b381a9ec2cc7c13efa8af264cfa233517486709fcf4fff12331",
+          "alt": "Miss Steele shows Elinor the pink bow and feather on her hat during their Kensington Gardens walk.",
+          "clue": "And Lady Middleton, is she angry?\"",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/independent-ch38-p02-v3"
+        },
+        {
+          "number": 3,
+          "title": "에드워드의 갑작스러운 방문",
+          "start": 5126,
+          "end": 8444,
+          "sourceHash": "3e27371c51a3c708ff63c4d91beb1a41ebe9dd52ed190652b3b567a8567478f7",
+          "pageTextSha256": "4a86a13028f89c180ab4928b8a00ec0f3a7b5e1df2ce3e48d4defb6c555032aa",
+          "alt": "Miss Steele animatedly recounts Edward’s declaration, while Elinor listens with restraint.",
+          "clue": "\"Oh, did not you?",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/independent-ch38-p03-v3"
+        },
+        {
+          "number": 4,
+          "title": "문밖에서 들은 이야기",
+          "start": 8446,
+          "end": 11841,
+          "sourceHash": "3e27371c51a3c708ff63c4d91beb1a41ebe9dd52ed190652b3b567a8567478f7",
+          "pageTextSha256": "c217590fe2f015a5ebd26e2a2f92035766cc0806e5df51ab68854e4cc2446f75",
+          "alt": "Elinor firmly reproves Miss Steele, who looks embarrassed after admitting she listened at a door.",
+          "clue": "How could you behave so unfairly by your sister?",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/independent-ch38-p04-v3"
+        },
+        {
+          "number": 5,
+          "title": "아침에 도착한 편지",
+          "start": 11843,
+          "end": 13819,
+          "sourceHash": "3e27371c51a3c708ff63c4d91beb1a41ebe9dd52ed190652b3b567a8567478f7",
+          "pageTextSha256": "ec6c64781dae690d318956bc774e06a1fbc91d3922d716d79fe6e41fa0e95951",
+          "alt": "다음 날 아침, 엘리너는 우편으로 도착한 루시의 편지를 식탁에서 혼자 펼쳐 읽는다.",
+          "clue": "Edward's marriage with Lucy was as firmly determined on, and the time of its taking place remained as absolutely uncertain, as she had concluded it would be;⁠--everything depended, exactly after her expectation, on his getting that preferment, of which, at present, there seemed not the smallest chance.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch38-p05-v2"
+        },
+        {
+          "number": 6,
+          "title": "제닝스 부인과 편지",
+          "start": 13821,
+          "end": 16604,
+          "sourceHash": "3e27371c51a3c708ff63c4d91beb1a41ebe9dd52ed190652b3b567a8567478f7",
+          "pageTextSha256": "185d125a01bc29b70d19fcfceca9eb337c24205246b6242012e21018cc6d8df5",
+          "alt": "엘리너가 루시의 기쁜 편지를 제닝스 부인에게 보여 주고, 부인은 편지와 루시의 세심함을 함께 칭찬한다.",
+          "clue": "I hope my dear Miss Dashwood will excuse the liberty I take of writing to her; but I know your friendship for me will make you pleased to hear such a good account of myself and my dear Edward, after all the troubles we have went through lately, therefore will make no more apologies, but proceed to say that, thank God! though we have suffered dreadfully, we are both quite well now, and as happy as we must always be in one another's love.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch38-p06-v2"
+        }
+      ]
+    },
+    {
+      "chapter": 39,
+      "sourceHash": "dfcfd6dfc15aa2b650b0d90c6c980bd2be8af06c8a4c5e72db4601d3ccac28e9",
+      "basis": "typeset",
+      "castVersion": 2,
+      "pages": [
+        {
+          "number": 1,
+          "title": "바턴을 그리워하는 자매",
+          "start": 0,
+          "end": 3464,
+          "sourceHash": "dfcfd6dfc15aa2b650b0d90c6c980bd2be8af06c8a4c5e72db4601d3ccac28e9",
+          "pageTextSha256": "b15a96d5e5455f36f2e9aa453375d63e293022d7d7ea432588ee1feb99e406c7",
+          "alt": "마리앤은 바턴으로 돌아가면 마음이 편해질 것이라며 시골의 공기와 고요를 그리워하고, 엘리너도 긴 여정을 생각하며 귀향을 바란다.",
+          "clue": "The Miss Dashwoods had now been rather more than two months in town, and Marianne's impatience to be gone increased every day.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch39-p01-v2"
+        },
+        {
+          "number": 2,
+          "title": "창가에서 나눈 질문",
+          "start": 3466,
+          "end": 6487,
+          "sourceHash": "dfcfd6dfc15aa2b650b0d90c6c980bd2be8af06c8a4c5e72db4601d3ccac28e9",
+          "pageTextSha256": "dbc6942992dc44d4de53e255f900852f5511600cd43afcec36d5b710c5beae60",
+          "alt": "엘리너가 창가의 그림을 살피자 브랜든 대령이 다가와 에드워드가 약혼을 지킨 일로 부당한 대우를 받았는지 묻는다.",
+          "clue": "The effect of his discourse on the lady too, could not escape her observation, for though she was too honorable to listen, and had even changed her seat, on purpose that she might not hear, to one close by the pianoforte on which Marianne was playing, she could not keep herself from seeing that Elinor changed colour, attended with agitation, and was too intent on what he said to pursue her employment.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch39-p02-v2"
+        },
+        {
+          "number": 3,
+          "title": "두 연인을 갈라놓는 일",
+          "start": 6489,
+          "end": 10077,
+          "sourceHash": "dfcfd6dfc15aa2b650b0d90c6c980bd2be8af06c8a4c5e72db4601d3ccac28e9",
+          "pageTextSha256": "1122e1613dd0fcb13464111cadb9b27133f1a691e01761639aac4115431c0180",
+          "alt": "브랜든 대령은 오래 사랑해 온 두 사람을 갈라놓으려는 잔인함을 안타까워하고 엘리너는 진지하게 듣는다.",
+          "clue": "\"The cruelty, the impolitic cruelty,\" he replied, with great feeling, \"of dividing, or attempting to divide, two young people long attached to each other, is terrible.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch39-p03-v2"
+        },
+        {
+          "number": 4,
+          "title": "델라포드의 작은 수입",
+          "start": 10079,
+          "end": 11181,
+          "sourceHash": "dfcfd6dfc15aa2b650b0d90c6c980bd2be8af06c8a4c5e72db4601d3ccac28e9",
+          "pageTextSha256": "e2db54c9e387533a2ed38caf6fcc9f91acbe959d9a8f4255c39c23642766ba5b",
+          "alt": "브랜든 대령은 델라포드의 목사관 수입이 독신 에드워드의 생활은 돕지만 결혼을 뒷받침하기엔 부족하다며, 더 도울 기회를 바란다고 말한다.",
+          "clue": "\"This little rectory can do no more than make Mr. Ferrars comfortable as a bachelor; it cannot enable him to marry.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch39-p04-v2"
+        }
+      ]
+    },
+    {
+      "chapter": 40,
+      "sourceHash": "855686023fc677398863d3420fdcf4d1ad5acbd22fcbb18282352754ec9af62f",
+      "basis": "typeset",
+      "castVersion": 2,
+      "pages": [
+        {
+          "number": 1,
+          "title": "브랜든의 배려",
+          "start": 0,
+          "end": 3339,
+          "sourceHash": "855686023fc677398863d3420fdcf4d1ad5acbd22fcbb18282352754ec9af62f",
+          "pageTextSha256": "1293f4f5133c281edc95d5613d930bb6fea741f9d5458e2555e174d3aa999e09",
+          "alt": "제닝스 부인은 브랜든 대령이 에드워드에게 베푼 호의를 엘리너와 함께 기뻐하고, 엘리너는 그의 따뜻한 마음을 고마워한다.",
+          "clue": "\"Well, Miss Dashwood,\" said Mrs. Jennings, sagaciously smiling, as soon as the gentleman had withdrawn, \"I do not ask you what the Colonel has been saying to you; for though, upon my honour, I tried to keep out of hearing, I could not help catching enough to understand his business.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch40-p01-v2"
+        },
+        {
+          "number": 2,
+          "title": "엘리너의 편지",
+          "start": 3341,
+          "end": 6517,
+          "sourceHash": "855686023fc677398863d3420fdcf4d1ad5acbd22fcbb18282352754ec9af62f",
+          "pageTextSha256": "ec7663bfaa0ab0069e9ab1b3ceb525b1d4e309a8cad0d96a4c987086787d74b9",
+          "alt": "엘리너는 브랜든 대령이 다른 사람을 통해 제안을 전하고 싶어 했다고 설명하며 에드워드에게 편지를 쓰려 하고, 제닝스 부인은 기뻐하며 자리를 뜬다.",
+          "clue": "\"Colonel Brandon is so delicate a man, that he rather wished anyone to announce his intentions to Mr. Ferrars than himself.\"",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch40-p02-v2"
+        },
+        {
+          "number": 3,
+          "title": "에드워드에게 전한 제안",
+          "start": 6519,
+          "end": 10177,
+          "sourceHash": "855686023fc677398863d3420fdcf4d1ad5acbd22fcbb18282352754ec9af62f",
+          "pageTextSha256": "385b25ebe1b61a1156a9ee763115b0c0d5b514c602a9b0162d696aaa8fcc8748",
+          "alt": "엘리너가 델라포드 목사관을 맡아 달라는 브랜든 대령의 제안을 전하자 에드워드는 놀라고 깊이 감동한다.",
+          "clue": "Mrs. Jennings was quite right in what she said.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch40-p03-v2"
+        },
+        {
+          "number": 4,
+          "title": "옥스퍼드로 떠나며",
+          "start": 10179,
+          "end": 13775,
+          "sourceHash": "855686023fc677398863d3420fdcf4d1ad5acbd22fcbb18282352754ec9af62f",
+          "pageTextSha256": "38c1de641407d9cdb202d4df4e5ddb63d1f01c8fd01aa6a30f16452285110d3c",
+          "alt": "옥스퍼드로 떠나려는 에드워드는 엘리너를 향해 진지하고 애틋한 눈길을 보내며 두 사람 사이의 미묘한 거리를 드러낸다.",
+          "clue": "\"Colonel Brandon, I think, lodges in St. James Street,\" said he, soon afterwards, rising from his chair.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch40-p04-v2"
+        },
+        {
+          "number": 5,
+          "title": "제닝스 부인의 확신",
+          "start": 13777,
+          "end": 14259,
+          "sourceHash": "855686023fc677398863d3420fdcf4d1ad5acbd22fcbb18282352754ec9af62f",
+          "pageTextSha256": "f6a8fc418871cfd3c4ee3033a004c20af240d063b59edd21295f3009afb56afa",
+          "alt": "제닝스 부인은 적은 수입에도 에드워드와 루시가 곧 결혼하리라 자신 있게 말하고 엘리너도 그 생각에 동의한다.",
+          "clue": "But Colonel Brandon does not seem to have any idea of the living's being enough to allow them to marry.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch40-p05-v2"
+        }
+      ]
+    },
+    {
+      "chapter": 41,
+      "sourceHash": "0d0df1a24dd1b647d7b144c1062ef83243ec3a1a3df274c86219ab789a599fd8",
+      "basis": "typeset",
+      "castVersion": 2,
+      "pages": [
+        {
+          "number": 1,
+          "title": "루시에게 달려간 에드워드",
+          "start": 0,
+          "end": 3491,
+          "sourceHash": "0d0df1a24dd1b647d7b144c1062ef83243ec3a1a3df274c86219ab789a599fd8",
+          "pageTextSha256": "29b125393fc7b698cc5bb44bfd1e1ce167ef422254eea21af279f02407239e53",
+          "alt": "에드워드는 브랜든 대령에게 감사를 전한 뒤 루시에게 달려간다. 다음 날 제닝스 부인은 그가 얼마나 기뻐했는지 엘리너에게 들려준다.",
+          "clue": "Edward, having carried his thanks to Colonel Brandon, proceeded with his happiness to Lucy; and such was the excess of it by the time he reached Bartlett's Buildings, that she was able to assure Mrs. Jennings, who called on her again the next day with her congratulations, that she had never seen him in such spirits before in her life.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch41-p01-v2"
+        },
+        {
+          "number": 2,
+          "title": "목사관 수입을 듣고",
+          "start": 3493,
+          "end": 6954,
+          "sourceHash": "0d0df1a24dd1b647d7b144c1062ef83243ec3a1a3df274c86219ab789a599fd8",
+          "pageTextSha256": "01338f552b48b813476df2b6c213c99ad10cb619431fde91c98f3344e856c072",
+          "alt": "제닝스 부인은 목사관 수입의 가치를 궁금해하며 에드워드의 앞날을 묻고, 엘리너는 페러스 부인이 다정한 어머니라고 말한다.",
+          "clue": "Well, this is very astonishing!⁠--no relationship!⁠--no connection between them!⁠--and now that livings fetch such a price!⁠--what was the value of this?\"",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch41-p02-v2"
+        },
+        {
+          "number": 3,
+          "title": "로버트의 결혼 계획",
+          "start": 6956,
+          "end": 10661,
+          "sourceHash": "0d0df1a24dd1b647d7b144c1062ef83243ec3a1a3df274c86219ab789a599fd8",
+          "pageTextSha256": "7c99cc5b12765bc0b62d6c52897dd4c23b5bea735e399e44a0fd7a243b6799c0",
+          "alt": "존 대시우드는 로버트와 모턴 양의 결혼을 생각한다고 말하고, 엘리너는 예의 바른 반어로 답한다.",
+          "clue": "\"We think now,\" said Mr. Dashwood, after a short pause, \"of Robert's marrying Miss Morton.\"",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch41-p03-v2"
+        },
+        {
+          "number": 4,
+          "title": "존을 바라보는 엘리너",
+          "start": 10663,
+          "end": 13783,
+          "sourceHash": "0d0df1a24dd1b647d7b144c1062ef83243ec3a1a3df274c86219ab789a599fd8",
+          "pageTextSha256": "cbe58c245568896804db8af29ee44f0c239e82f74e8880e6c6fac77f4960ae36",
+          "alt": "에드워드가 굶게 되리라 말하는 존을 엘리너가 조용한 경멸의 눈길로 바라보지만, 존은 침묵을 동의로 오해한다.",
+          "clue": "Elinor, while she waited in silence and immovable gravity the conclusion of such folly, could not restrain her eyes from being fixed on him with a look that spoke all the contempt it excited.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch41-p04-v2"
+        },
+        {
+          "number": 5,
+          "title": "패니의 어색한 인사",
+          "start": 13785,
+          "end": 14456,
+          "sourceHash": "0d0df1a24dd1b647d7b144c1062ef83243ec3a1a3df274c86219ab789a599fd8",
+          "pageTextSha256": "f8cad354e858ac4f98ca50cc8f29821586b668c44acf064fe9cc2475f3a693fe",
+          "alt": "패니가 들어와 어색하게 다정한 인사를 건네고, 엘리너는 올케의 표정에 스친 혼란을 알아차린다.",
+          "clue": "But though she never spoke of it out of her own family, Elinor could see its influence on her mind, in the something like confusion of countenance with which she entered, and an attempt at cordiality in her behaviour to herself.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch41-p05-v2"
+        }
+      ]
+    },
+    {
+      "chapter": 42,
+      "sourceHash": "913e74f9de29c6ca7a304e6a7797ced73e8d00275cba86fc0d1439a6738c7e91",
+      "basis": "typeset",
+      "castVersion": 2,
+      "pages": [
+        {
+          "number": 1,
+          "title": "클리블랜드에 도착하다",
+          "start": 0,
+          "end": 3876,
+          "sourceHash": "913e74f9de29c6ca7a304e6a7797ced73e8d00275cba86fc0d1439a6738c7e91",
+          "pageTextSha256": "a846f5fe5238c6a72fad6bf4b7e0eea8097adfddf76baee3c2d9f581843dd62d",
+          "alt": "대시우드 자매는 런던을 떠나 클리블랜드로 향하고, 마리앤은 4월의 풍경 너머 먼 언덕을 바라보며 그 너머에 콤 매그나가 있을지 상상한다.",
+          "clue": "One other short call in Harley Street, in which Elinor received her brother's congratulations on their travelling so far towards Barton without any expense, and on Colonel Brandon's being to follow them to Cleveland in a day or two, completed the intercourse of the brother and sisters in town; and a faint invitation from Fanny, to come to Norland whenever it should happen to be in their way, which of all things was the most unlikely to occur, with a more warm, though less public, assurance, from John to Elinor, of the promptitude with which he should come to see her at Delaford, was all that foretold any meeting in the country.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch42-p01-v2"
+        },
+        {
+          "number": 2,
+          "title": "정원에서 누리는 고요",
+          "start": 3878,
+          "end": 6771,
+          "sourceHash": "913e74f9de29c6ca7a304e6a7797ced73e8d00275cba86fc0d1439a6738c7e91",
+          "pageTextSha256": "1acb9e398a491a9f955abeca380a1d2d6aad020f4de4b61fb405146f88d45a55",
+          "alt": "Marianne walks alone through Cleveland’s garden, absorbed in painful thoughts.",
+          "clue": "In such moments of precious, invaluable misery, she rejoiced in tears of agony to be at Cleveland; and as she returned by a different circuit to the house, feeling all the happy privilege of country liberty, of wandering from place to place in free and luxurious solitude, she resolved to spend almost every hour of every day while she remained with the Palmers, in the indulgence of such solitary rambles.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/independent-ch42-p02-v3"
+        },
+        {
+          "number": 3,
+          "title": "마리앤의 열병",
+          "start": 6773,
+          "end": 10335,
+          "sourceHash": "913e74f9de29c6ca7a304e6a7797ced73e8d00275cba86fc0d1439a6738c7e91",
+          "pageTextSha256": "8b629a54a11beeae65a551155199b4808a55886d785d631682fd67fa3785557b",
+          "alt": "몸이 차가워져 열과 기침이 난 마리앤을 엘리너가 간단한 약으로 돌보며 침대 곁을 지킨다.",
+          "clue": "Elinor had seen so little of Mr. Palmer, and in that little had seen so much variety in his address to her sister and herself, that she knew not what to expect to find him in his own family.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch42-p03-v2"
+        }
+      ]
+    },
+    {
+      "chapter": 43,
+      "sourceHash": "1c1428a657c7760f2e4056c1c30e2ca97f94cedc12a2b26747412121747a0b34",
+      "basis": "typeset",
+      "castVersion": 2,
+      "pages": [
+        {
+          "number": 1,
+          "title": "병을 부인하는 마리앤",
+          "start": 0,
+          "end": 3241,
+          "sourceHash": "1c1428a657c7760f2e4056c1c30e2ca97f94cedc12a2b26747412121747a0b34",
+          "pageTextSha256": "22fd5183c2fefa710eea295aad2cff28cea848cd652e21bd8ca67622cff06574",
+          "alt": "마리앤은 나아졌다고 말하지만 책도 읽지 못한 채 떨고 지친다. 엘리너는 하루 종일 곁에서 간호하고 약을 먹인다.",
+          "clue": "Marianne got up the next morning at her usual time; to every inquiry replied that she was better, and tried to prove herself so, by engaging in her accustomary employments.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch43-p01-v2"
+        },
+        {
+          "number": 2,
+          "title": "변함없는 열",
+          "start": 3243,
+          "end": 7279,
+          "sourceHash": "1c1428a657c7760f2e4056c1c30e2ca97f94cedc12a2b26747412121747a0b34",
+          "pageTextSha256": "a4007bb24b30e8ed04e12ff1041dcfb1f5dbe18000b1e438bfeb6514cd9abd23",
+          "alt": "마리앤의 병세는 나아지지 않고, 제닝스 부인은 브랜든 대령에게 클리블랜드에 남아 달라고 부탁한다.",
+          "clue": "The next day produced little or no alteration in the state of the patient; she certainly was not better, and, except that there was no amendment, did not appear worse.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch43-p02-v2"
+        },
+        {
+          "number": 3,
+          "title": "어머니를 찾는 밤",
+          "start": 7281,
+          "end": 10856,
+          "sourceHash": "1c1428a657c7760f2e4056c1c30e2ca97f94cedc12a2b26747412121747a0b34",
+          "pageTextSha256": "4050bed1fcfdcabc4e340847539e3a4d24123873c599ec5b76b0de5ba02fa5e9",
+          "alt": "밤중에 열에 들뜬 마리앤이 어머니가 오시느냐고 묻자 엘리너는 불안을 감추고 동생을 달랜다.",
+          "clue": "The repose of the latter became more and more",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch43-p03-v2"
+        },
+        {
+          "number": 4,
+          "title": "해리스 의사의 진찰",
+          "start": 10858,
+          "end": 14149,
+          "sourceHash": "1c1428a657c7760f2e4056c1c30e2ca97f94cedc12a2b26747412121747a0b34",
+          "pageTextSha256": "4e5b4ef5250cdf8a09fa71ace9638f88ba65085293a00ffe4b6155b5f0edc27a",
+          "alt": "해리스 의사는 엘리너와 제닝스 부인에게 마리앤의 갑작스러운 악화가 당장 위태로운 정도는 아니라고 말한다.",
+          "clue": "Marianne's ideas were still, at intervals, fixed incoherently on her mother, and whenever she mentioned her name, it gave a pang to the heart of poor Elinor, who, reproaching herself for having trifled with so many days of illness, and wretched for some immediate relief, fancied that all relief might soon be in vain, that everything had been delayed too long, and pictured to herself her suffering mother arriving too late to see this darling child, or to see her rational.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch43-p04-v2"
+        },
+        {
+          "number": 5,
+          "title": "조심스러운 희망",
+          "start": 14151,
+          "end": 18091,
+          "sourceHash": "1c1428a657c7760f2e4056c1c30e2ca97f94cedc12a2b26747412121747a0b34",
+          "pageTextSha256": "f55ad5ab84d4a9d4ed3b01ce12a471217c5bd241a61cd31054cf7680e1a437f6",
+          "alt": "엘리너는 마리앤의 맥박이 조금 나아진 듯해 조심스럽게 희망을 품고 곁에서 계속 살핀다.",
+          "clue": "About noon, however, she began⁠--but with a caution⁠--a dread of disappointment which for some time kept her silent, even to her friend⁠--to fancy, to hope she could perceive a slight amendment in her sister's pulse; she waited, watched, and examined it again and again; and at last, with an agitation more difficult to bury under exterior calmness, than all her foregoing distress, ventured to communicate her hopes.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch43-p05-v2"
+        },
+        {
+          "number": 6,
+          "title": "폭풍우 속 방문객",
+          "start": 18093,
+          "end": 19692,
+          "sourceHash": "1c1428a657c7760f2e4056c1c30e2ca97f94cedc12a2b26747412121747a0b34",
+          "pageTextSha256": "e9e05d3fe2f390060589768eba1403d64f3fd7eb2b245937d483e835ddb8152d",
+          "alt": "폭풍우 치는 밤 마차가 도착하자 어머니가 오신 줄 알고 내려간 엘리너는 응접실에서 윌러비를 발견한다.",
+          "clue": "The night was cold and stormy.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch43-p06-v2"
+        }
+      ]
+    },
+    {
+      "chapter": 44,
+      "sourceHash": "f35ff44476edacbc2fb64c31509ada1d66cfed6b74e98e5f7722c15c5e229d0b",
+      "basis": "typeset",
+      "castVersion": 2,
+      "pages": [
+        {
+          "number": 1,
+          "title": "문을 나서려는 엘리너",
+          "start": 0,
+          "end": 3614,
+          "sourceHash": "f35ff44476edacbc2fb64c31509ada1d66cfed6b74e98e5f7722c15c5e229d0b",
+          "pageTextSha256": "0cab28234c7da9b4bc9238d47937e86f742314d67b89ac3fce900a0b1d05f5d0",
+          "alt": "엘리너는 윌러비를 보고 놀라 방을 나가려 하지만, 그가 다가와 자신의 말을 들어 달라고 한다.",
+          "clue": "Elinor, starting back with a look of horror at",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch44-p01-v2"
+        },
+        {
+          "number": 2,
+          "title": "뒤늦은 사과",
+          "start": 3616,
+          "end": 7398,
+          "sourceHash": "f35ff44476edacbc2fb64c31509ada1d66cfed6b74e98e5f7722c15c5e229d0b",
+          "pageTextSha256": "d7c8432169ba4ae13d1ca0babfd07504830528dd732cd61710ccd46908c00f4d",
+          "alt": "윌러비는 해명하고 사과하고 싶다며, 부를 좇다가 행복을 잃었다고 털어놓는다.",
+          "clue": "I mean to offer some kind of explanation, some",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch44-p02-v2"
+        },
+        {
+          "number": 3,
+          "title": "마리앤을 사랑했는가",
+          "start": 7400,
+          "end": 11019,
+          "sourceHash": "f35ff44476edacbc2fb64c31509ada1d66cfed6b74e98e5f7722c15c5e229d0b",
+          "pageTextSha256": "a67499742de7e420bde8f66b3297e9b887a3baf2fafd3bf541562645898295e2",
+          "alt": "엘리너가 마리앤을 진심으로 사랑했는지 묻자 윌러비는 두 사람의 애정을 떠올리고, 엘리너는 그가 마리앤을 고통 속에 둔 일을 꾸짖는다.",
+          "clue": "Is there a man on earth who could have done it?",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch44-p03-v2"
+        },
+        {
+          "number": 4,
+          "title": "주소를 남기지 않은 일",
+          "start": 11021,
+          "end": 14493,
+          "sourceHash": "f35ff44476edacbc2fb64c31509ada1d66cfed6b74e98e5f7722c15c5e229d0b",
+          "pageTextSha256": "9a0f9b955aeb9f4d63d78c4a3bb545bfb0e96066f97915ed74bca174270b04dd",
+          "alt": "윌러비는 마리앤에게 주소를 남기는 일을 잊었다고 인정하고, 자신이 끼친 상처를 지적한 스미스 부인을 떠올린다.",
+          "clue": "The purity of her life, the formality of her notions, her ignorance of the world⁠--everything was against me.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch44-p04-v2"
+        },
+        {
+          "number": 5,
+          "title": "런던에서의 회피",
+          "start": 14495,
+          "end": 18232,
+          "sourceHash": "f35ff44476edacbc2fb64c31509ada1d66cfed6b74e98e5f7722c15c5e229d0b",
+          "pageTextSha256": "908d01ea65888929708de8df5a75a9b38e6835b15902895d0b1fbe312c0c8788",
+          "alt": "엘리너는 마리앤에게 무엇을 약속했는지 묻지만 윌러비는 분명히 기억하지 못하고, 런던에서 대시우드 자매를 피했다고 말한다.",
+          "clue": "Elinor first spoke.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch44-p05-v2"
+        },
+        {
+          "number": 6,
+          "title": "편지에 대한 질문",
+          "start": 18234,
+          "end": 21046,
+          "sourceHash": "f35ff44476edacbc2fb64c31509ada1d66cfed6b74e98e5f7722c15c5e229d0b",
+          "pageTextSha256": "69d998fc5b7447fb013d1ceaaf9751c3d1679228192ec097d328a99aac50b864",
+          "alt": "윌러비는 자매들을 멀리서 지켜보며 마주치지 않으려 했다고 말하고, 엘리너는 그가 보낸 잔인한 편지를 따져 묻는다.",
+          "clue": "You would be surprised to hear how often I watched you, how often I was on the point of falling in with you.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch44-p06-v2"
+        },
+        {
+          "number": 7,
+          "title": "엘리슨 부부의 아침 식탁",
+          "start": 21048,
+          "end": 24679,
+          "sourceHash": "f35ff44476edacbc2fb64c31509ada1d66cfed6b74e98e5f7722c15c5e229d0b",
+          "pageTextSha256": "305afe792a559fe35f7f539ae75d86c6e09f68e4c0db1cc3c788f15954076c1b",
+          "alt": "윌러비는 엘리슨 부부의 아침 식탁에서 마리앤의 편지를 받았고 소피아가 먼저 보았다고 설명한다.",
+          "clue": "Your sister wrote to me again, you know, the very next morning.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch44-p07-v2"
+        },
+        {
+          "number": 8,
+          "title": "조금 덜한 죄책감",
+          "start": 24681,
+          "end": 28514,
+          "sourceHash": "f35ff44476edacbc2fb64c31509ada1d66cfed6b74e98e5f7722c15c5e229d0b",
+          "pageTextSha256": "012815ab8abe6b2d19e5cfca742a99fee809092a0e82f4975662149ddfd4701c",
+          "alt": "엘리너는 해명으로 윌러비가 조금 덜 잘못된 사람으로 보이지만 마리앤에게 준 고통은 잊을 수 없다고 말한다.",
+          "clue": "You have proved yourself, on the whole, less faulty than I had believed you.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch44-p08-v2"
+        },
+        {
+          "number": 9,
+          "title": "콤 매그나로 떠나며",
+          "start": 28516,
+          "end": 30155,
+          "sourceHash": "f35ff44476edacbc2fb64c31509ada1d66cfed6b74e98e5f7722c15c5e229d0b",
+          "pageTextSha256": "67d72955835c3008296ff60e8f08fc49d0c2f1447d76f83a14f4f51b1cbfd69d",
+          "alt": "콤 매그나로 떠나는 윌러비가 작별을 고하고, 엘리너는 그의 손을 잡아 주며 절제된 축복을 건넨다.",
+          "clue": "I have business there; from thence to town in a day or two.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch44-p09-v2"
+        }
+      ]
+    },
+    {
+      "chapter": 45,
+      "sourceHash": "9c9119937ce934987119071e6a7bd74928c68656eaf2faff2ad71af69807daa6",
+      "basis": "typeset",
+      "castVersion": 2,
+      "pages": [
+        {
+          "number": 1,
+          "title": "폭풍우 끝의 재회",
+          "start": 0,
+          "end": 2730,
+          "sourceHash": "9c9119937ce934987119071e6a7bd74928c68656eaf2faff2ad71af69807daa6",
+          "pageTextSha256": "10a16787312b54128c8efd339954ea9cb29f26ac3e1651cca792fe62d1794fe7",
+          "alt": "At the door Elinor supports her mother as she arrives, then reassures her that Marianne is alive.",
+          "clue": "Elinor, for some time after he left her, for some time even after the sound of his carriage had died away, remained too much oppressed by a crowd of ideas, widely differing in themselves, but of which sadness was the general result, to think even of her sister.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/independent-ch45-p01-v3"
+        },
+        {
+          "number": 2,
+          "title": "어머니와 마리앤",
+          "start": 2732,
+          "end": 6636,
+          "sourceHash": "9c9119937ce934987119071e6a7bd74928c68656eaf2faff2ad71af69807daa6",
+          "pageTextSha256": "844eca063a0e33ad628be992dfdf77b02d0096e16a9b659d4abdf3d7645f04e0",
+          "alt": "Mrs. Dashwood stays beside her recovering daughter as Elinor watches their reunion.",
+          "clue": "As soon as Mrs. Dashwood had recovered herself, to see Marianne was her first desire; and in two minutes she was with her beloved child, rendered dearer to her than ever by absence, unhappiness, and danger.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/independent-ch45-p02-v3"
+        },
+        {
+          "number": 3,
+          "title": "브랜든의 고백",
+          "start": 6638,
+          "end": 10513,
+          "sourceHash": "9c9119937ce934987119071e6a7bd74928c68656eaf2faff2ad71af69807daa6",
+          "pageTextSha256": "a088ac23adf34adaf22c93c36f2dc5b0382badcbae9f221b3a0e75b6c10fdd26",
+          "alt": "Mrs. Dashwood recounts Brandon’s confession; Elinor listens calmly.",
+          "clue": "\"He opened his whole heart to me yesterday as we travelled.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/independent-ch45-p03-v3"
+        },
+        {
+          "number": 4,
+          "title": "엘리너의 복잡한 마음",
+          "start": 10515,
+          "end": 12108,
+          "sourceHash": "9c9119937ce934987119071e6a7bd74928c68656eaf2faff2ad71af69807daa6",
+          "pageTextSha256": "4ffb41ccaeb938f0ef8cb9141886004fddeb7d556761c52d4011e4d4120b0370",
+          "alt": "엘리너는 어머니가 브랜든 대령을 칭찬한 말을 조용히 되새기며 친구를 위한 희망과 윌러비에 대한 남은 슬픔을 함께 느낀다.",
+          "clue": "Their gentleness, their genuine attention to other people, and their manly unstudied simplicity is much more accordant with her real disposition, than the liveliness, often artificial, and often ill-timed of the other.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch45-p04-v2"
+        }
+      ]
+    },
+    {
+      "chapter": 46,
+      "sourceHash": "eb3a9751ca210611106d4e0d4cf0c355b028be51e55afb68b817cbb40dafb8cd",
+      "basis": "typeset",
+      "castVersion": 2,
+      "pages": [
+        {
+          "number": 1,
+          "title": "회복의 시작",
+          "start": 0,
+          "end": 4020,
+          "sourceHash": "eb3a9751ca210611106d4e0d4cf0c355b028be51e55afb68b817cbb40dafb8cd",
+          "pageTextSha256": "8772eb4844de1c03164acfed5ebdc9f74c2b70ba10dbbeccf89c96ff26da2232",
+          "alt": "Brandon receives Marianne’s pale hand while her mother and Elinor observe his emotion.",
+          "clue": "Marianne's illness, though weakening in its kind, had not been long enough to make her recovery slow; and with youth, natural strength, and her mother's presence in aid, it proceeded so smoothly as to enable her to remove, within four days after the arrival of the latter, into Mrs. Palmer's dressing-room.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/independent-ch46-p01-v3"
+        },
+        {
+          "number": 2,
+          "title": "바턴으로 돌아오며",
+          "start": 4022,
+          "end": 7792,
+          "sourceHash": "eb3a9751ca210611106d4e0d4cf0c355b028be51e55afb68b817cbb40dafb8cd",
+          "pageTextSha256": "f99bf6c6d6050a8bad247fde24ade2a8c29362ee6b8d41632a9ef7fd1782b34c",
+          "alt": "마차가 바턴에 가까워지자 마리앤은 익숙한 들판과 나무를 생각에 잠겨 바라본다.",
+          "clue": "As they approached Barton, indeed, and entered on scenes of which every field and every tree brought some peculiar, some painful recollection, she grew silent and thoughtful, and turning away her face from their notice, sat earnestly gazing through the window.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch46-p02-v2"
+        },
+        {
+          "number": 3,
+          "title": "자매의 아침 산책",
+          "start": 7794,
+          "end": 10549,
+          "sourceHash": "eb3a9751ca210611106d4e0d4cf0c355b028be51e55afb68b817cbb40dafb8cd",
+          "pageTextSha256": "0cdd8aa33bfe58a32380f52f21bef6ebe7565b686d4599c2212eb16a388cdcd7",
+          "alt": "온화한 아침 산책에서 마리앤은 엘리너에게 기대어 윌러비를 대했던 자신의 태도와 에드워드를 대했던 엘리너의 절제를 비교한다.",
+          "clue": "Marianne had been two or three days at home, before the weather was fine enough for an invalid like herself to venture out.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch46-p03-v2"
+        },
+        {
+          "number": 4,
+          "title": "마리앤의 반성",
+          "start": 10551,
+          "end": 13592,
+          "sourceHash": "eb3a9751ca210611106d4e0d4cf0c355b028be51e55afb68b817cbb40dafb8cd",
+          "pageTextSha256": "0eed8ab2853304268d34b4453696fd434a89715eacfd4d2e96b29249cde39d35",
+          "alt": "마리앤은 병을 앓으며 가족을 소홀히 한 자신의 이기심을 깨달았다고 고백하고 엘리너는 손을 잡아 준다.",
+          "clue": "Do not, my dearest Elinor, let your kindness defend what I know your judgment must censure.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch46-p04-v2"
+        },
+        {
+          "number": 5,
+          "title": "가족을 위한 결심",
+          "start": 13594,
+          "end": 16393,
+          "sourceHash": "eb3a9751ca210611106d4e0d4cf0c355b028be51e55afb68b817cbb40dafb8cd",
+          "pageTextSha256": "27a10526e48767ff49d2499c2eca3a8995fea26b5839f5baa8237c2980fd1643",
+          "alt": "마리앤은 감정을 다스리고 성격을 고치며 가족을 위해 살겠다고 약속하고 엘리너는 그 결심을 지지한다.",
+          "clue": "The future must be my proof.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch46-p05-v2"
+        }
+      ]
+    },
+    {
+      "chapter": 47,
+      "sourceHash": "e2c8c45a7e7f2e0c46f8ad7bc3704dc1143bdbf0ea9f49de1a37071298d9684a",
+      "basis": "typeset",
+      "castVersion": 2,
+      "pages": [
+        {
+          "number": 1,
+          "title": "윌러비에 대한 판단",
+          "start": 0,
+          "end": 2763,
+          "sourceHash": "e2c8c45a7e7f2e0c46f8ad7bc3704dc1143bdbf0ea9f49de1a37071298d9684a",
+          "pageTextSha256": "a9d9fd1084a2a131c1f3ee16cc62b43f682970e989c59d057acc842a74cadbad",
+          "alt": "Mrs. Dashwood listens with sympathy as Elinor explains Willoughby’s account and Marianne reflects.",
+          "clue": "Mrs. Dashwood did not hear unmoved the vindication of her former favourite.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/independent-ch47-p01-v3"
+        },
+        {
+          "number": 2,
+          "title": "마리앤의 새로운 성찰",
+          "start": 2765,
+          "end": 6500,
+          "sourceHash": "e2c8c45a7e7f2e0c46f8ad7bc3704dc1143bdbf0ea9f49de1a37071298d9684a",
+          "pageTextSha256": "6ebf6f4c11457ccffac37e0d02220f8504891c82cd370a5c7e56e69c274428f8",
+          "alt": "엘리너는 마리앤이 이제 사려 깊게 판단한다고 말하며 윌러비의 과거 행동이 남긴 해악도 생각해 보자고 한다.",
+          "clue": "Had you married, you must have been always poor.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch47-p02-v2"
+        },
+        {
+          "number": 3,
+          "title": "브랜든을 칭찬하는 어머니",
+          "start": 6502,
+          "end": 10235,
+          "sourceHash": "e2c8c45a7e7f2e0c46f8ad7bc3704dc1143bdbf0ea9f49de1a37071298d9684a",
+          "pageTextSha256": "74ea61e4d75ff36f55e19d177c34ebfb68ba9234cc7e42980ddafa1cb8d81b04",
+          "alt": "Mrs. Dashwood praises Brandon while Marianne is lost in thought and Elinor watches.",
+          "clue": "Her daughter did not look, however, as if much of it were heard by her.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/independent-ch47-p03-v3"
+        },
+        {
+          "number": 4,
+          "title": "루시의 결혼 소식",
+          "start": 10237,
+          "end": 13482,
+          "sourceHash": "e2c8c45a7e7f2e0c46f8ad7bc3704dc1143bdbf0ea9f49de1a37071298d9684a",
+          "pageTextSha256": "eaf00d6d8a246c8884cb381138f703416e55692aed25b8a919e6c2ff9e693b9d",
+          "alt": "Thomas tells Mrs. Dashwood and Elinor that he saw Lucy and Edward together in Exeter.",
+          "clue": "She smiled, and said how she had changed her name since she was in these parts.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/independent-ch47-p04-v3"
+        }
+      ]
+    },
+    {
+      "chapter": 48,
+      "sourceHash": "7fe86b8bde37cbf92d350eea93a479caa136345b4ec2accac47ad8c62655e7ae",
+      "basis": "typeset",
+      "castVersion": 2,
+      "pages": [
+        {
+          "number": 1,
+          "title": "바턴 문 앞의 에드워드",
+          "start": 0,
+          "end": 3661,
+          "sourceHash": "7fe86b8bde37cbf92d350eea93a479caa136345b4ec2accac47ad8c62655e7ae",
+          "pageTextSha256": "54a84cfc0ac80061d441cea92a060318b510278c9c0c18d6f525a9c92663e63d",
+          "alt": "엘리너는 에드워드가 루시와 결혼했다는 소식을 받아들이려 애쓰다가 바턴 문 앞에 도착한 에드워드를 발견한다.",
+          "clue": "Elinor now found the difference between the expectation of an unpleasant event, however certain the mind may be told to consider it, and certainty itself.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch48-p01-v2"
+        },
+        {
+          "number": 2,
+          "title": "뜻밖의 결혼 소식",
+          "start": 3663,
+          "end": 7305,
+          "sourceHash": "7fe86b8bde37cbf92d350eea93a479caa136345b4ec2accac47ad8c62655e7ae",
+          "pageTextSha256": "48a9557ff7f046471004509e916811c7f39b28b717eaf01942f6ee1cfd7f6be2",
+          "alt": "에드워드는 동생 로버트가 루시와 결혼했다고 밝히고, 놀란 가족 앞에서 엘리너는 기쁨의 눈물을 참지 못하고 방을 나간다.",
+          "clue": "Not a syllable passed aloud.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch48-p02-v2"
+        }
+      ]
+    },
+    {
+      "chapter": 49,
+      "sourceHash": "d3ff8615de3c6905670e645fe4d56a938f8b64a0d73c6f950fd17f690657af0f",
+      "basis": "typeset",
+      "castVersion": 2,
+      "pages": [
+        {
+          "number": 1,
+          "title": "다시 만난 두 사람",
+          "start": 0,
+          "end": 2146,
+          "sourceHash": "d3ff8615de3c6905670e645fe4d56a938f8b64a0d73c6f950fd17f690657af0f",
+          "pageTextSha256": "04edffd82d40ddfd16a7d98761b9d44f2808cedf5874225cfc759174a2764ae1",
+          "alt": "Edward asks Elinor to marry him as her mother looks on with warm approval.",
+          "clue": "Unaccountable, however, as the circumstances of his release might appear to the whole family, it was certain that Edward was free; and to what purpose that freedom would be employed was easily predetermined by all;⁠--for after experiencing the blessings of one imprudent engagement, contracted without his mother's consent, as he had already done for more than four years, nothing less could be expected of him in the failure of that, than the immediate contraction of another.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/independent-ch49-p01-v3"
+        },
+        {
+          "number": 2,
+          "title": "첫 약혼의 후회",
+          "start": 2148,
+          "end": 5534,
+          "sourceHash": "d3ff8615de3c6905670e645fe4d56a938f8b64a0d73c6f950fd17f690657af0f",
+          "pageTextSha256": "74b1fb1482ce89fc34bcc9468a0873042f0809d93bc1fbe998209912e8a43112",
+          "alt": "에드워드는 루시를 향한 첫 애정이 젊은 시절의 무료함에서 시작되어 오래전부터 후회의 원인이 되었다고 설명한다.",
+          "clue": "\"It was a foolish, idle inclination on my side,\" said he, \"the consequence of ignorance of the world, and want of employment.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch49-p02-v2"
+        },
+        {
+          "number": 3,
+          "title": "바턴에서 나눈 이야기",
+          "start": 5536,
+          "end": 9148,
+          "sourceHash": "d3ff8615de3c6905670e645fe4d56a938f8b64a0d73c6f950fd17f690657af0f",
+          "pageTextSha256": "184caa2448e85f4458d2af5bcf86efe0cd9457ee7abbba442115d68fe8c62835",
+          "alt": "에드워드와 엘리너는 바턴에서 조용히 시간을 보내며 과거와 미래의 바람을 이야기한다.",
+          "clue": "Edward was now fixed at the cottage at least for a week;⁠--for whatever other claims might be made on him, it was impossible that less than a week should be given up to the enjoyment of Elinor's company, or suffice to say half that was to be said of the past, the present, and the future; for though a very few hours spent in the hard labor of incessant talking will despatch more subjects than can really be in common between any two rational creatures, yet with lovers it is different.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch49-p03-v2"
+        },
+        {
+          "number": 4,
+          "title": "루시의 편지",
+          "start": 9150,
+          "end": 12437,
+          "sourceHash": "d3ff8615de3c6905670e645fe4d56a938f8b64a0d73c6f950fd17f690657af0f",
+          "pageTextSha256": "41b0b10815ba91c921c319c29c0f31f88b2790984943356ed4583f44658da2c1",
+          "alt": "엘리너는 루시 페러스의 편지를 에드워드에게 읽어 주고, 로버트와 결혼해 약혼에서 그를 놓아주었다는 사실을 확인한다.",
+          "clue": "I have burnt all your letters, and will return your picture the first opportunity.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch49-p04-v2"
+        },
+        {
+          "number": 5,
+          "title": "약속을 지킨 이유",
+          "start": 12439,
+          "end": 15856,
+          "sourceHash": "d3ff8615de3c6905670e645fe4d56a938f8b64a0d73c6f950fd17f690657af0f",
+          "pageTextSha256": "f51c64d52110bb4ddd631fd1ec6fb2440933f3a48ff3c94d47b8638bd8982ddb",
+          "alt": "에드워드는 상속에서 제외되었을 때에도 루시가 사랑을 맹세해 약혼을 이어갈 선택권을 주었다고 설명한다.",
+          "clue": "\"I thought it my duty,\" said he, \"independent of my feelings, to give her the option of continuing the engagement or not, when I was renounced by my mother, and stood to all appearance without a friend in the world to assist me.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch49-p05-v2"
+        },
+        {
+          "number": 6,
+          "title": "함께할 미래",
+          "start": 15858,
+          "end": 18817,
+          "sourceHash": "d3ff8615de3c6905670e645fe4d56a938f8b64a0d73c6f950fd17f690657af0f",
+          "pageTextSha256": "d031893da580e2348e1952e93b9d21efc24da5390c041f4a6d7c000915054cd7",
+          "alt": "에드워드와 엘리너는 서로의 애정을 확인하고 결혼 후 살림을 꾸릴 수입을 의논한다.",
+          "clue": "One question after this only remained undecided, between them, one difficulty only was to be overcome.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch49-p06-v2"
+        },
+        {
+          "number": 7,
+          "title": "제닝스 부인의 오해",
+          "start": 18819,
+          "end": 22345,
+          "sourceHash": "d3ff8615de3c6905670e645fe4d56a938f8b64a0d73c6f950fd17f690657af0f",
+          "pageTextSha256": "d37dd6692576021eba87fa46b1a9074cb06833313cb1943e38d7bf808ab8a786",
+          "alt": "엘리너는 루시에게 버림받았다고 오해한 제닝스 부인의 우스운 편지를 읽는다.",
+          "clue": "The letters from town, which a few days before would have made every nerve in Elinor's body thrill with transport, now arrived to be read with less emotion than mirth.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch49-p07-v2"
+        },
+        {
+          "number": 8,
+          "title": "어머니에게 돌아가다",
+          "start": 22347,
+          "end": 23745,
+          "sourceHash": "d3ff8615de3c6905670e645fe4d56a938f8b64a0d73c6f950fd17f690657af0f",
+          "pageTextSha256": "2dd61331319380d5fe38521c5052581fecff5bfc8cfa0109dc6fdef5a7d47a9f",
+          "alt": "엘리너는 에드워드에게 어머니의 용서를 구하고 두 사람의 약혼도 겸손히 알리라고 권하며, 그는 길을 떠날 준비를 한다.",
+          "clue": "\"And when she has forgiven you, perhaps a little humility may be convenient while acknowledging a second engagement, almost as imprudent in her eyes as the first.\"",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch49-p08-v2"
+        }
+      ]
+    },
+    {
+      "chapter": 50,
+      "sourceHash": "fd401fa4c23af39de854b3b408e4cd5dd7eb9ad6dbb383d05b894c64fa2a76b6",
+      "basis": "typeset",
+      "castVersion": 2,
+      "pages": [
+        {
+          "number": 1,
+          "title": "에드워드와 어머니의 화해",
+          "start": 0,
+          "end": 3834,
+          "sourceHash": "fd401fa4c23af39de854b3b408e4cd5dd7eb9ad6dbb383d05b894c64fa2a76b6",
+          "pageTextSha256": "998461c793198a1d1f9e4a3db82977dbf1c55989b412a79af84b5a3d03d360cc",
+          "alt": "화해를 거친 뒤 페러스 부인은 에드워드를 다시 아들로 받아들이고, 엘리너도 조심스러운 가족의 재회 자리에 함께한다.",
+          "clue": "After a proper resistance on the part of Mrs. Ferrars, just so violent and so steady as to preserve her from that reproach which she always seemed fearful of incurring, the reproach of being too amiable, Edward was admitted to her presence, and pronounced to be again her son.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch50-p01-v2"
+        },
+        {
+          "number": 2,
+          "title": "델라포드의 새 보금자리",
+          "start": 3836,
+          "end": 5815,
+          "sourceHash": "fd401fa4c23af39de854b3b408e4cd5dd7eb9ad6dbb383d05b894c64fa2a76b6",
+          "pageTextSha256": "b38135b186e36fbaee8e70e009d886684f20ca48e45349cdc26b2ec88480b120",
+          "alt": "대시우드 가족은 델라포드의 엘리너와 에드워드를 찾아가 안정된 새 보금자리의 기쁨을 함께 나눈다.",
+          "clue": "They were visited on their first settling by almost all their relations and friends.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch50-p02-v2"
+        },
+        {
+          "number": 3,
+          "title": "루시와 로버트의 살림",
+          "start": 5817,
+          "end": 9779,
+          "sourceHash": "fd401fa4c23af39de854b3b408e4cd5dd7eb9ad6dbb383d05b894c64fa2a76b6",
+          "pageTextSha256": "0177eec49a336739991d95ad0ce862ed4707789c6934f222d9cf2d5e1b600550",
+          "alt": "루시와 로버트는 루시가 바라던 안정을 누리고, 루시는 만족스러운 표정으로 살림 장부를 살핀다.",
+          "clue": "The whole of Lucy's behaviour in the affair, and the prosperity which crowned it, therefore, may be held forth as a most encouraging instance of what an earnest, an unceasing attention to self-interest, however its progress may be apparently obstructed, will do in securing every advantage of fortune, with no other sacrifice than that of time and conscience.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch50-p03-v2"
+        },
+        {
+          "number": 4,
+          "title": "엘리너의 결혼",
+          "start": 9781,
+          "end": 13460,
+          "sourceHash": "fd401fa4c23af39de854b3b408e4cd5dd7eb9ad6dbb383d05b894c64fa2a76b6",
+          "pageTextSha256": "eac1cb5c579f70b908161bb56f808b035bfef33755793256da6fdaad90de24e5",
+          "alt": "엘리너와 에드워드는 델라포드에서 결혼하고, 대시우드 부인과 마리앤 곁에서 가깝게 지낸다.",
+          "clue": "Elinor's marriage divided her as little from her family as could well be contrived, without rendering the cottage at Barton entirely useless, for her mother and sisters spent much more than half their time with her.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch50-p04-v2"
+        },
+        {
+          "number": 5,
+          "title": "마리앤의 결혼",
+          "start": 13462,
+          "end": 14496,
+          "sourceHash": "fd401fa4c23af39de854b3b408e4cd5dd7eb9ad6dbb383d05b894c64fa2a76b6",
+          "pageTextSha256": "54a4ea8aafa4b51c93d47f8f8fe5a8013564244a6bea1029f6375ea2ce479973",
+          "alt": "마리앤과 브랜든 대령도 결혼하고, 자매와 두 남편은 서로 가까운 곳에서 화목하게 살아간다.",
+          "clue": "For Marianne, however, in spite of his incivility in surviving her loss, he always retained that decided regard which interested him in everything that befell her, and made her his secret standard of perfection in woman; and many a rising beauty would be slighted by him in after-days as bearing no comparison with Mrs. Brandon.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/sense-and-sensibility/anime-ch50-p05-v2"
+        }
+      ]
+    }
+  ]
+}
