@@ -2,12 +2,12 @@
   "bookId": "492ba39d-e4ed-4242-847c-8f18416d6a76",
   "productionCoverage": {
     "complete": false,
-    "acceptedCuts": 88,
+    "acceptedCuts": 89,
     "totalChapters": 31,
     "sourceBodyChanged": false,
-    "caption": "31장에 검수 대표 삽화 88컷 연결 · 전 139쪽 중 87쪽 삽화 · 7컷 보류 · 전권 조판 미완성",
+    "caption": "31장에 검수 대표 삽화 89컷 연결 · 전 139쪽 중 88쪽 삽화 · 8컷 보류 · 전권 조판 미완성",
     "plannedPages": 139,
-    "acceptedNativePages": 87,
+    "acceptedNativePages": 88,
     "heldCuts": [
       "ch08-catherine-whispers-to-isabella",
       "ch17-catherine-abbey-invitation",
@@ -15,7 +15,8 @@
       "ch29-catherine-reunited-with-parents",
       "ch14-catherine-listens-to-picturesque-talk",
       "ch16-catherine-defends-eleanor-to-isabella",
-      "ch18-catherine-protests-to-isabella"
+      "ch18-catherine-protests-to-isabella",
+      "ch18-catherine-startled-by-captain"
     ]
   },
   "chapters": [
@@ -731,11 +732,20 @@
         {
           "number": 1,
           "start": 93,
-          "end": 11340,
+          "end": 9554,
           "alt": "In Bath's Pump Room, Isabella draws Catherine to a bench for a private conversation while watching the entrance with distracted expectation.",
           "clue": "Catherine, observing that Isabella's eyes were continually bent towards one door or the other, as in eager expectation,",
           "imagePosition": "center",
           "imageBase": "/reading-illustrations/northanger-abbey/ch18-isabella-private-conference"
+        },
+        {
+          "number": 2,
+          "start": 9555,
+          "end": 11340,
+          "alt": "Catherine leaves the Pump Room beside Mrs. Allen, looking back uneasily while Isabella remains seated with Captain Tilney.",
+          "clue": "she joined her and walked out of the Pump Room, leaving Isabella still sitting with Captain Tilney.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/northanger-abbey/ch18-catherine-leaves-isabella-with-captain"
         }
       ]
     },
