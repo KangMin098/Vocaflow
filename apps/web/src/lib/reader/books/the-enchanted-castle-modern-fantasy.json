@@ -3,16 +3,16 @@
   "productionCoverage": {
     "complete": false,
     "representativeChaptersComplete": true,
-    "acceptedCuts": 40,
+    "acceptedCuts": 42,
     "totalChapters": 12,
     "sourceBodyChanged": false,
-    "caption": "12장 대표 삽화와 1장·3장·5장 전 쪽 및 4장 2·3쪽 연결 · 전체 본문·문장 ID 보존 · 전 113쪽 삽화 미완성 · Chapter 6 발행 제한 유지",
+    "caption": "12장 대표 삽화와 1장·3장·5장 전 쪽, 4장 2·3쪽 및 7장 3·4쪽 연결 · 전체 본문·문장 ID 보존 · 전 113쪽 삽화 미완성 · Chapter 6 발행 제한 유지",
     "heldChapters": [],
     "typesetPageCount": 113,
     "catalogPublicationStatus": "ready",
     "publicationHoldPreserved": "20261112:book-refetch-mismatch",
-    "acceptedTypesetPagePlacements": 40,
-    "remainingTypesetPagePlacements": 73
+    "acceptedTypesetPagePlacements": 42,
+    "remainingTypesetPagePlacements": 71
   },
   "chapters": [
     {
@@ -446,12 +446,125 @@
         {
           "number": 1,
           "start": 92,
-          "end": 36414,
-          "alt": "Gerald stares at the complete, well-dressed middle-aged man who has just spoken in the moonlit garden; the man carries an umbrella and an unlit cigar.",
+          "end": 3609,
           "clue": "\"Och em er,\" said the Ugly-Wugly.",
+          "alt": "Gerald stares at the complete, well-dressed middle-aged man who has just spoken in the moonlit garden; the man carries an umbrella and an unlit cigar.",
+          "imageBase": "/reading-illustrations/the-enchanted-castle-modern-fantasy/ch07-representative",
+          "imagePosition": "center"
+        },
+        {
+          "number": 2,
+          "start": 3611,
+          "end": 6918,
+          "clue": "As he went up the steps he heard them talking among themselves in that strange language of theirs, all oo's and ah's; and he thought he distinguished the voice ",
+          "alt": "",
+          "imageBase": null,
           "imagePosition": "center",
-          "imageBase": "/reading-illustrations/the-enchanted-castle-modern-fantasy/ch07-representative"
+          "textOnlyReason": "held-scene"
+        },
+        {
+          "number": 3,
+          "start": 6920,
+          "end": 10380,
+          "clue": "Mabel and Kathleen were holding hands",
+          "alt": "제럴드가 식당 문에서 억지로 쾌활한 표정으로 친구들을 안심시키려 한다. 검은 땋은 머리의 메이블과 붉은 곱슬머리의 캐슬린은 손을 맞잡고 두려워하며, 지미는 분홍 이불이 덮인 임시 무대에 앉아 있다. 복도 너머 색유리 뒷문은 닫혀 있다.",
+          "imageBase": "/reading-illustrations/the-enchanted-castle-modern-fantasy/ch07-p03-source-v2",
+          "imagePosition": "center"
+        },
+        {
+          "number": 4,
+          "start": 10382,
+          "end": 13930,
+          "clue": "I'm not an idiot",
+          "alt": "골목 모퉁이에서 외투를 입은 제럴드가 메이블에게 함께 위험을 감당할지 묻는다. 검은 땋은 머리의 메이블은 작은 모자와 커다란 빌린 망토를 쓰고 겁난 표정으로 그를 올려다본다.",
+          "imageBase": "/reading-illustrations/the-enchanted-castle-modern-fantasy/ch07-p04-source-v2",
+          "imagePosition": "center"
+        },
+        {
+          "number": 5,
+          "start": 13932,
+          "end": 17534,
+          "clue": "Think of it⁠--to stand there, firm and quiet, and wait for those hollow, unbelievable things to come up to her, clattering on the pavement with their stumpy fee",
+          "alt": "",
+          "imageBase": null,
+          "imagePosition": "center",
+          "textOnlyReason": "held-scene"
+        },
+        {
+          "number": 6,
+          "start": 17536,
+          "end": 20789,
+          "clue": "So they went round by the road, and coming to the hole⁠--it was a little difficult to find in the moonlight, which always disguises the most familiar things⁠--G",
+          "alt": "",
+          "imageBase": null,
+          "imagePosition": "center",
+          "textOnlyReason": "held-scene"
+        },
+        {
+          "number": 7,
+          "start": 20791,
+          "end": 24113,
+          "clue": "Gerald was thinking this, or something like it (what he really thought was, \"I bet there never was such ado as this, even here!\"), when he saw the statue of Her",
+          "alt": "",
+          "imageBase": null,
+          "imagePosition": "center",
+          "textOnlyReason": "held-scene"
+        },
+        {
+          "number": 8,
+          "start": 24115,
+          "end": 27798,
+          "clue": "A strong, velveteen-covered shoulder pushed suddenly between the shoulders of Gerald and Mabel; a stout man's heel sought the aid of the goddess's pedestal; the",
+          "alt": "",
+          "imageBase": null,
+          "imagePosition": "center",
+          "textOnlyReason": "held-scene"
+        },
+        {
+          "number": 9,
+          "start": 27800,
+          "end": 31222,
+          "clue": "Gerald got up⁠--if he was not up already, or still up⁠--and pulled at the limp and now hot hand of the sobbing Mabel; and as he did so the unsquarable one took ",
+          "alt": "",
+          "imageBase": null,
+          "imagePosition": "center",
+          "textOnlyReason": "held-scene"
+        },
+        {
+          "number": 10,
+          "start": 31224,
+          "end": 34741,
+          "clue": "Now look here, Mr. Bailiff, will you promise us on an English gentleman's word of honour⁠--because, of course, I can see you're that, bailiff or not⁠--will you ",
+          "alt": "",
+          "imageBase": null,
+          "imagePosition": "center",
+          "textOnlyReason": "held-scene"
+        },
+        {
+          "number": 11,
+          "start": 34743,
+          "end": 36414,
+          "clue": "And what she pointed at was a big glossy-leaved rhododendron bush, from which a painted pointed paper face peered out⁠--very white, very red, in the sunlight⁠--",
+          "alt": "",
+          "imageBase": null,
+          "imagePosition": "center",
+          "textOnlyReason": "held-scene"
         }
+      ],
+      "textOnlyPageNumbers": [
+        2,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "partialTypesetPageImages": [
+        1,
+        3,
+        4
       ]
     },
     {
