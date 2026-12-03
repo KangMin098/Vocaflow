@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs'
 import { createHash } from 'node:crypto'
 import { resolveBookCoverImageUrl } from '../generated-book-covers'
 import latest from '../book-cover-artwork.json'
+import runtimeRegistry from '../book-cover-registry.json'
 
 const readerFirst = new Map((latest.assets as { id: string; title: string; url: string }[]).map(asset => [asset.id, asset]))
 
@@ -38,7 +39,7 @@ describe('resolveBookCoverImageUrl', () => {
     for (const book of coverage.published_books) {
       expect(book.artwork_status).toBe(assetIds.has(book.id) ? 'generated' : 'generation_rejected')
       if (!assetIds.has(book.id)) {
-        expect(resolveBookCoverImageUrl({ ...book, cover_image_url: '/original.webp' })).toBe('/original.webp')
+        expect(resolveBookCoverImageUrl({ ...book, cover_image_url: '/original.webp' })).toBe(readerFirst.get(book.id)?.url ?? '/original.webp')
       }
     }
   })
@@ -83,6 +84,9 @@ describe('resolveBookCoverImageUrl', () => {
     const root = new URL('../../../../../../', import.meta.url)
     type Artwork = { id: string; title: string; url: string; policy: string; sha256: string; width: number; height: number; generator: string; checks: Record<string, boolean> }
     const assets = latest.assets as Artwork[]
+    expect(runtimeRegistry.policy).toBe(latest.policy)
+    expect(runtimeRegistry.assets).toEqual(assets.map(({ id, title, url }) => ({ id, title, url })))
+    for (const entry of runtimeRegistry.assets) expect(Object.keys(entry).sort()).toEqual(['id', 'title', 'url'])
     expect(new Set(assets.map(asset => asset.id)).size).toBe(assets.length)
     for (const asset of assets) {
       expect(asset.policy).toBe('reader-first-20261203')

@@ -8,13 +8,15 @@ import { COVER_POLICY, coverRequest, coverProgress, hash, reviewCover } from './
 const root = fileURLToPath(new URL('../../', import.meta.url))
 const catalogPath = path.join(root, 'scripts/lcp/book-covers/catalog.json')
 const manifestPath = path.join(root, 'apps/web/src/lib/library/book-cover-artwork.json')
+const registryPath = path.join(root, 'apps/web/src/lib/library/book-cover-registry.json')
 const publicDir = path.join(root, 'apps/web/public')
 const args = process.argv.slice(2)
 const flag = key => args[args.indexOf(key) + 1]
 const read = file => JSON.parse(fs.readFileSync(file, 'utf8'))
 function write(file, value) {
   fs.mkdirSync(path.dirname(file), { recursive: true })
-  fs.writeFileSync(file, `${JSON.stringify(value, null, 2)}\n`)
+  fs.writeFileSync(`${file}.tmp`, `${JSON.stringify(value, null, 2)}\n`)
+  fs.renameSync(`${file}.tmp`, file)
 }
 const manifest = fs.existsSync(manifestPath) ? read(manifestPath) : { policy: COVER_POLICY, assets: [] }
 if (manifest.policy !== COVER_POLICY) throw new Error('표지 manifest 정책 불일치')
@@ -39,13 +41,15 @@ async function main() {
   }
   if (!fs.existsSync(catalogPath)) throw new Error('먼저 export로 도서별 내용 근거를 가져오세요.')
   const { requests } = read(catalogPath)
+  const registry = fs.existsSync(registryPath) ? read(registryPath) : { assets: [] }
   // A missing/corrupt file remains pending even if an old manifest entry survives.
   const usableAssets = manifest.assets.filter(asset => {
     const request = requests.find(row => row.id === asset.id)
     if (!request || !/^\/images\/book-covers\/[a-f0-9-]+-[a-f0-9]{16}\.webp$/.test(asset.url ?? '')) return false
     try {
       reviewCover(request, asset)
-      return hash(fs.readFileSync(path.join(publicDir, asset.url))) === asset.sha256
+      return hash(fs.readFileSync(path.join(publicDir, asset.url))) === asset.sha256 &&
+        registry.assets.some(row => row.id === asset.id && row.title === asset.title && row.url === asset.url)
     } catch { return false }
   })
   const progress = coverProgress(requests, usableAssets)
@@ -87,6 +91,8 @@ async function main() {
     const asset = { ...review, title: request.title, author: request.author, url, sha256, width: metadata.width, height: metadata.height }
     manifest.assets = [...manifest.assets.filter(row => row.id !== request.id), asset].sort((a, b) => a.title.localeCompare(b.title))
     write(manifestPath, manifest)
+    // Keep prompts, review notes and local generation paths out of browser bundles.
+    write(registryPath, { policy: COVER_POLICY, assets: manifest.assets.map(({ id, title, url }) => ({ id, title, url })) })
     console.log(JSON.stringify({ accepted: request.title, url, bytes: bytes.length, db_writes: 0 }))
     return
   }

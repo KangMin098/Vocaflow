@@ -177,7 +177,7 @@ queued
 
 `node scripts/lcp/book-cover-drain.mjs export → status → next [book_id]`가 발행 전량과 ready/curating 도서의 내용 근거를 읽어 도서별 요청을 만든다. 현재 에이전트가 내장 `image_gen`으로 한 권씩 생성하고 원본·160px 썸네일을 확인한다. `accept --id <id> --image <path> --review <json>`은 정책·도서·내용 근거·이미지 SHA와 내용 일치/현대성/선택 매력/다양성/문자 정확성의 검수, 개별 프롬프트·디자인 근거를 요구한다. 최소 768×1152의 2:3 원본을 자르지 않고 버전 WebP로 저장한다. 실패·미생성은 대기이며 이전 파일은 삭제하지 않는다. export/동일 이미지 accept는 재실행 안전하다. `drain.mjs list/next`에서도 이 절차를 안내한다. 서버 요청에서 내장 도구를 직접 호출하지 않으며 API 비용으로 자동 전환하지 않는다.
 
-검수 자산 정본은 `apps/web/src/lib/library/book-cover-artwork.json`, 파일은 `public/images/book-covers/`다. `resolveBookCoverImageUrl`이 책 ID와 제목을 모두 확인해 새 표지 → 기존 생성 표지 → 원천 표지 순으로 공용·개인 서가/상세에 연결한다. DB 쓰기·마이그레이션 없이 적용하며 원천 `cover_image_url`은 보존한다. 로컬 통합과 운영 배포는 별개다. `status`는 현재 정책으로 검수된 표지만 완료로 세며 과거 파일이나 요청 생성만으로 완료를 주장하지 않는다.
+검수 자산 정본은 `apps/web/src/lib/library/book-cover-artwork.json`, 파일은 `public/images/book-covers/`다. 브라우저는 `book-cover-registry.json`의 ID·제목·URL만 읽어 프롬프트·검수 소견·로컬 경로를 내려보내지 않는다. accept는 두 JSON을 임시 파일 후 교체하며 status는 실제 파일 해시와 런타임 연결까지 일치해야 완료로 센다. `resolveBookCoverImageUrl`이 책 ID와 제목을 모두 확인해 새 표지 → 기존 생성 표지 → 원천 표지 순으로 공용·개인 서가/상세에 연결한다. DB 쓰기·마이그레이션 없이 적용하며 원천 `cover_image_url`은 보존한다. 로컬 통합과 운영 배포는 별개다. `status`는 현재 정책으로 검수된 표지만 완료로 세며 과거 파일이나 요청 생성만으로 완료를 주장하지 않는다.
 
 **원천 폴백 이미지 — 시드가 먼저다 (v06.142, 실측 2026-08-15)**
 

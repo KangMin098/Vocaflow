@@ -1,5 +1,5 @@
 // apps/web/src/lib/library/generated-book-covers.ts
-import readerFirstArtwork from './book-cover-artwork.json'
+import readerFirstArtwork from './book-cover-registry.json'
 
 interface BookCoverSource {
   id: string
