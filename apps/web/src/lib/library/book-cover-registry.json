@@ -259,7 +259,7 @@
     {
       "id": "6804dcca-f79f-47bf-a0b9-12cfd1bb4a3f",
       "title": "Ashenden",
-      "url": "/images/book-covers/6804dcca-f79f-47bf-a0b9-12cfd1bb4a3f-39233a17187a4e8f.webp"
+      "url": "/images/book-covers/6804dcca-f79f-47bf-a0b9-12cfd1bb4a3f-bd602268a6ef9ae2.webp"
     },
     {
       "id": "94004966-efff-412e-a57a-b082be26dbb4",
@@ -347,6 +347,11 @@
       "url": "/images/book-covers/0a5fc83a-2588-4158-898b-376ba101d8b4-ffb162602b3f1901.webp"
     },
     {
+      "id": "c91e577b-c1fa-4a8f-b25c-34e274237463",
+      "title": "Cornelli",
+      "url": "/images/book-covers/c91e577b-c1fa-4a8f-b25c-34e274237463-a96ac90f6dc6f2ab.webp"
+    },
+    {
       "id": "cc1086b0-6a2d-425b-8e73-bb2706484e97",
       "title": "Cranford",
       "url": "/images/book-covers/cc1086b0-6a2d-425b-8e73-bb2706484e97-dbbb68976dc31347.webp"
@@ -387,14 +392,44 @@
       "url": "/images/book-covers/352a5808-8ec3-4011-aa86-fffacfe20e0d-45be9923234315f7.webp"
     },
     {
+      "id": "ba3267f4-744c-49d5-9dec-2fdb7522190a",
+      "title": "Dialogues",
+      "url": "/images/book-covers/ba3267f4-744c-49d5-9dec-2fdb7522190a-7fbb8a9750789805.webp"
+    },
+    {
+      "id": "80ba554c-5586-4f7d-98a4-083a47f47de9",
+      "title": "Discourses",
+      "url": "/images/book-covers/80ba554c-5586-4f7d-98a4-083a47f47de9-1418d379835a78da.webp"
+    },
+    {
+      "id": "7471d3e4-e64d-4b79-82f6-d0c5b92516a4",
+      "title": "Discourses on Livy",
+      "url": "/images/book-covers/7471d3e4-e64d-4b79-82f6-d0c5b92516a4-30a11cb976d323da.webp"
+    },
+    {
       "id": "b77e2202-2a55-4ef8-a29b-358fd75b8f93",
       "title": "Do Not Feed The Troll!",
       "url": "/images/book-covers/b77e2202-2a55-4ef8-a29b-358fd75b8f93-9f3677b4b01132a6.webp"
     },
     {
+      "id": "85a18df2-dc97-4d8e-8420-d4aaaa124ea3",
+      "title": "Dombey and Son",
+      "url": "/images/book-covers/85a18df2-dc97-4d8e-8420-d4aaaa124ea3-aaf7cc89aa2cb950.webp"
+    },
+    {
       "id": "a099f749-0bab-4f76-a6fe-da98dae9044f",
       "title": "Don Quixote",
       "url": "/images/book-covers/a099f749-0bab-4f76-a6fe-da98dae9044f-738665bbdc6c2232.webp"
+    },
+    {
+      "id": "79aeeabb-87ee-4f60-ab69-157904bbdefb",
+      "title": "Dorothy and the Wizard in Oz",
+      "url": "/images/book-covers/79aeeabb-87ee-4f60-ab69-157904bbdefb-ee60aced99fc70f5.webp"
+    },
+    {
+      "id": "ed25f0d5-9fe1-4b6a-b043-9567416dbfe3",
+      "title": "Dr. Mabuse, the Gambler",
+      "url": "/images/book-covers/ed25f0d5-9fe1-4b6a-b043-9567416dbfe3-40342eaf4f9a074d.webp"
     },
     {
       "id": "f04be9fa-cfb3-4bc1-94ee-a89c7d29c63a",
@@ -427,6 +462,11 @@
       "url": "/images/book-covers/621d31ef-89d1-4cbd-a3fa-f15d9f6fdd4f-e842388bc9dada2f.webp"
     },
     {
+      "id": "a486f651-3b67-40a9-80ae-de1eded4b4aa",
+      "title": "Electra",
+      "url": "/images/book-covers/a486f651-3b67-40a9-80ae-de1eded4b4aa-b1be9191cefea38a.webp"
+    },
+    {
       "id": "82afb4c2-048c-4670-9388-c0e7831a1f6a",
       "title": "Eminent Victorians",
       "url": "/images/book-covers/82afb4c2-048c-4670-9388-c0e7831a1f6a-e45518b8cad7d6fe.webp"
@@ -442,9 +482,19 @@
       "url": "/images/book-covers/8c7da9a0-91fd-437e-b987-c4a9360ff006-f64cefc70932b6fe.webp"
     },
     {
+      "id": "350250ca-2e05-4e2e-96d4-051032abf78b",
+      "title": "Fables",
+      "url": "/images/book-covers/350250ca-2e05-4e2e-96d4-051032abf78b-1b19401d556af066.webp"
+    },
+    {
       "id": "a1400815-1c2a-4fae-a966-cf449f0fd043",
       "title": "Far from the Madding Crowd",
       "url": "/images/book-covers/a1400815-1c2a-4fae-a966-cf449f0fd043-2fdb3004adf1281d.webp"
+    },
+    {
+      "id": "27de7a35-f911-462f-ac94-2961918a1750",
+      "title": "Fathers and Children",
+      "url": "/images/book-covers/27de7a35-f911-462f-ac94-2961918a1750-4c986aa14d9d59fd.webp"
     },
     {
       "id": "efd37d46-e1a8-43d3-82c3-e7334cba4abf",
@@ -455,6 +505,11 @@
       "id": "05739782-e1b5-4a3e-bccc-acbee9b9de73",
       "title": "Figures of Earth",
       "url": "/images/book-covers/05739782-e1b5-4a3e-bccc-acbee9b9de73-58d41711fa615b8d.webp"
+    },
+    {
+      "id": "a353ff94-a59b-4a24-aff4-b6eb07b8a792",
+      "title": "Five Weeks in a Balloon",
+      "url": "/images/book-covers/a353ff94-a59b-4a24-aff4-b6eb07b8a792-d886b9f5d11c652e.webp"
     },
     {
       "id": "72197c33-419b-4594-83d9-ea3b5bd1a831",
@@ -492,6 +547,11 @@
       "url": "/images/book-covers/9940464d-4438-4ed5-bb1e-23a3f586c95e-1b9b49f62c43c34e.webp"
     },
     {
+      "id": "4dda5bab-4cc6-4348-b87c-cdbfbc20484e",
+      "title": "Gil Blas",
+      "url": "/images/book-covers/4dda5bab-4cc6-4348-b87c-cdbfbc20484e-0d8d0fc48766552d.webp"
+    },
+    {
       "id": "25a1a127-719c-4834-a446-3c5617489b72",
       "title": "Goodnight, Tinku!",
       "url": "/images/book-covers/25a1a127-719c-4834-a446-3c5617489b72-a1da831bc0cb759d.webp"
@@ -525,6 +585,11 @@
       "id": "1dbb3093-dc4d-4e09-a85a-2eef0cf7fc78",
       "title": "Harding’s Luck",
       "url": "/images/book-covers/1dbb3093-dc4d-4e09-a85a-2eef0cf7fc78-4c72675dd86fef4d.webp"
+    },
+    {
+      "id": "f7c5e965-311c-4459-b5c9-d5b630a46b09",
+      "title": "Heidi",
+      "url": "/images/book-covers/f7c5e965-311c-4459-b5c9-d5b630a46b09-76e98eadab205521.webp"
     },
     {
       "id": "58fe9c13-cbfc-4c00-a910-48cb63f5fefe",
@@ -577,6 +642,11 @@
       "url": "/images/book-covers/dbd48718-95ee-41d6-99d6-b7a02bf019df-6cbac6805c8a7254.webp"
     },
     {
+      "id": "dbcde946-283b-49ed-8e06-1f2236f167b1",
+      "title": "In Search of Lost Time",
+      "url": "/images/book-covers/dbcde946-283b-49ed-8e06-1f2236f167b1-30a84a7c5e7e7bfc.webp"
+    },
+    {
       "id": "d7c4e83c-d0e9-40c5-8efb-b2811f388900",
       "title": "In the Midst of Life",
       "url": "/images/book-covers/d7c4e83c-d0e9-40c5-8efb-b2811f388900-d59a04505e47ac67.webp"
@@ -585,6 +655,11 @@
       "id": "406dbc3e-d723-4e03-b613-73536c5e8dee",
       "title": "Introduction to Sociology - 2nd Canadian Edition",
       "url": "/images/book-covers/406dbc3e-d723-4e03-b613-73536c5e8dee-fa59de9535b47f67.webp"
+    },
+    {
+      "id": "a050fbbd-8d81-41c9-8b3c-fdfa066b071d",
+      "title": "Japanese Fairy Tales",
+      "url": "/images/book-covers/a050fbbd-8d81-41c9-8b3c-fdfa066b071d-8ee5211680623210.webp"
     },
     {
       "id": "ae33fa57-2221-4c07-ace8-de18d452275e",
@@ -657,6 +732,11 @@
       "url": "/images/book-covers/1caae460-89ae-428a-a53f-20a1f4b50e79-dfaf9193141d56b1.webp"
     },
     {
+      "id": "076e6424-2f35-4b42-b148-809d2ebf5b19",
+      "title": "Love’s Labour’s Lost",
+      "url": "/images/book-covers/076e6424-2f35-4b42-b148-809d2ebf5b19-3b5cdfd4b5e859c6.webp"
+    },
+    {
       "id": "49009238-de3b-4e43-98fe-4c4e45efda47",
       "title": "Lud-in-the-Mist",
       "url": "/images/book-covers/49009238-de3b-4e43-98fe-4c4e45efda47-c3305b3cd8e8d622.webp"
@@ -677,9 +757,19 @@
       "url": "/images/book-covers/3c7c8674-3f7e-4910-a91c-bfea9889f550-42644c62d1eef130.webp"
     },
     {
+      "id": "fa1bdfa3-dd9d-4bcb-ab1f-4f3e8db15483",
+      "title": "Metamorphoses",
+      "url": "/images/book-covers/fa1bdfa3-dd9d-4bcb-ab1f-4f3e8db15483-f252471842555319.webp"
+    },
+    {
       "id": "0b84a368-4ab4-418a-b959-a399e6c9108c",
       "title": "Mike",
       "url": "/images/book-covers/0b84a368-4ab4-418a-b959-a399e6c9108c-0a4d888c98c828df.webp"
+    },
+    {
+      "id": "770e721d-24cf-4e84-814d-45252e1a547a",
+      "title": "Moll Flanders",
+      "url": "/images/book-covers/770e721d-24cf-4e84-814d-45252e1a547a-5eaa0a1900e17abb.webp"
     },
     {
       "id": "fb1da33f-4165-4ad6-b244-aeac3ec3ac96",
@@ -705,6 +795,11 @@
       "id": "b32820bf-868a-4edb-8171-64d665cfc350",
       "title": "No More Parades",
       "url": "/images/book-covers/b32820bf-868a-4edb-8171-64d665cfc350-83d2e85434964e00.webp"
+    },
+    {
+      "id": "b0dd02f8-d17c-406c-b6d2-fe03d0a54834",
+      "title": "Noli Me Tangere",
+      "url": "/images/book-covers/b0dd02f8-d17c-406c-b6d2-fe03d0a54834-08ccab1e8ad8162c.webp"
     },
     {
       "id": "33513f83-a573-431c-8f67-90afdf55a0a1",
@@ -742,6 +837,11 @@
       "url": "/images/book-covers/8e299351-da9c-47ab-827d-9badd9084fd4-c4e97495d18682e8.webp"
     },
     {
+      "id": "3d588592-a18a-494d-94fe-67a07dfe066b",
+      "title": "Pan Tadeusz",
+      "url": "/images/book-covers/3d588592-a18a-494d-94fe-67a07dfe066b-8bbaa42401685976.webp"
+    },
+    {
       "id": "04f7dceb-fc85-4472-b038-281ac40aa2e9",
       "title": "Paradise Lost",
       "url": "/images/book-covers/04f7dceb-fc85-4472-b038-281ac40aa2e9-68aedb9870bfc592.webp"
@@ -757,9 +857,19 @@
       "url": "/images/book-covers/2073fd09-30ff-45b3-915f-eebecbdcfbc7-712912291f446094.webp"
     },
     {
+      "id": "343f0cdf-16be-47f3-a77c-cfe56a3e786a",
+      "title": "Personal Recollections of Joan of Arc",
+      "url": "/images/book-covers/343f0cdf-16be-47f3-a77c-cfe56a3e786a-02bd05076e6cc679.webp"
+    },
+    {
       "id": "79dd722e-ed1b-4b8b-a977-cbb4ecc058ee",
       "title": "Peter and Wendy",
       "url": "/images/book-covers/79dd722e-ed1b-4b8b-a977-cbb4ecc058ee-315ec29e1f80b0ee.webp"
+    },
+    {
+      "id": "b3050408-baff-4ef9-bfcd-071ff2b54302",
+      "title": "Philoctetes",
+      "url": "/images/book-covers/b3050408-baff-4ef9-bfcd-071ff2b54302-181da3f90a99d9b7.webp"
     },
     {
       "id": "123508b4-b804-452d-8c70-7d54e263a528",
@@ -770,6 +880,11 @@
       "id": "b6a31b69-49e4-4aed-8d67-1f4964863279",
       "title": "Piccadilly Jim",
       "url": "/images/book-covers/b6a31b69-49e4-4aed-8d67-1f4964863279-4adf298aa3a549b8.webp"
+    },
+    {
+      "id": "224b291c-3c6f-4e8d-8892-25d822d92cc8",
+      "title": "Plays",
+      "url": "/images/book-covers/224b291c-3c6f-4e8d-8892-25d822d92cc8-4de5372cf9050042.webp"
     },
     {
       "id": "05ca9187-2fe3-46d3-b151-45a2fe983fe9",
@@ -795,6 +910,21 @@
       "id": "d1703d70-0c78-46ce-9a3d-a6c2a65b7e32",
       "title": "Poetry",
       "url": "/images/book-covers/d1703d70-0c78-46ce-9a3d-a6c2a65b7e32-f7ae5eda0742e615.webp"
+    },
+    {
+      "id": "58dd73b2-49f6-4344-8f58-7ebf8e584b11",
+      "title": "Poetry",
+      "url": "/images/book-covers/58dd73b2-49f6-4344-8f58-7ebf8e584b11-80ab1457b22a499d.webp"
+    },
+    {
+      "id": "5aff71d1-288a-41a5-904e-50b6d14a1196",
+      "title": "Poetry",
+      "url": "/images/book-covers/5aff71d1-288a-41a5-904e-50b6d14a1196-4ae2bc5b74053441.webp"
+    },
+    {
+      "id": "21b873b6-9eee-4fab-943a-a5e95c5f2a3d",
+      "title": "Poirot Investigates",
+      "url": "/images/book-covers/21b873b6-9eee-4fab-943a-a5e95c5f2a3d-ba14ca18a6940a99.webp"
     },
     {
       "id": "6e9fc49a-f8de-49e5-8b22-5d197afa329a",
@@ -837,6 +967,11 @@
       "url": "/images/book-covers/2d00d34f-b0a0-4d37-9daf-59f5954719c1-d636ce081d3e8041.webp"
     },
     {
+      "id": "1fc34a3b-1a4b-4e65-a628-6ffd71d54103",
+      "title": "R.U.R.",
+      "url": "/images/book-covers/1fc34a3b-1a4b-4e65-a628-6ffd71d54103-720203c9a72889af.webp"
+    },
+    {
       "id": "4f9493fa-5ad2-4b9f-a76d-33aa02c3f71b",
       "title": "Ragged Dick",
       "url": "/images/book-covers/4f9493fa-5ad2-4b9f-a76d-33aa02c3f71b-613f7932c47f3d30.webp"
@@ -857,9 +992,24 @@
       "url": "/images/book-covers/29f37272-6c65-46b0-9e43-85b31324358d-43bd437ffc2dad32.webp"
     },
     {
+      "id": "2c764be0-0e74-45ed-9614-72877b439051",
+      "title": "School Stories",
+      "url": "/images/book-covers/2c764be0-0e74-45ed-9614-72877b439051-558c0ad4dbf981c4.webp"
+    },
+    {
       "id": "256011a9-2ef5-49c4-9977-01d2ad2c9f4e",
       "title": "SCP-1730 — What Happened to Site-13?",
       "url": "/images/book-covers/256011a9-2ef5-49c4-9977-01d2ad2c9f4e-e491c74d01093343.webp"
+    },
+    {
+      "id": "d93788c1-a6f1-410f-90d3-51b5b979db91",
+      "title": "Sense and Sensibility",
+      "url": "/images/book-covers/d93788c1-a6f1-410f-90d3-51b5b979db91-f1cc5cf24056d639.webp"
+    },
+    {
+      "id": "d079751b-e8d9-4ea5-89e5-f8e2993049fe",
+      "title": "Shirley",
+      "url": "/images/book-covers/d079751b-e8d9-4ea5-89e5-f8e2993049fe-b3d19dd2c503b6e2.webp"
     },
     {
       "id": "14be9f44-5c00-4396-bd9a-9f7b107e67e5",
@@ -880,6 +1030,21 @@
       "id": "ffa757c8-237c-4284-9380-ea744a301f11",
       "title": "Short Fiction",
       "url": "/images/book-covers/ffa757c8-237c-4284-9380-ea744a301f11-e441bc5cebcf32b2.webp"
+    },
+    {
+      "id": "abb524fd-aced-4dab-b5a0-40bc704936fb",
+      "title": "Short Fiction",
+      "url": "/images/book-covers/abb524fd-aced-4dab-b5a0-40bc704936fb-b34c49abdc3be29d.webp"
+    },
+    {
+      "id": "35fba768-22df-4bb2-8595-17c72974dedd",
+      "title": "Short Fiction",
+      "url": "/images/book-covers/35fba768-22df-4bb2-8595-17c72974dedd-0a71f04c846e2d96.webp"
+    },
+    {
+      "id": "af9a93ce-928c-41bb-ab64-9f0ab22473a3",
+      "title": "Short Fiction",
+      "url": "/images/book-covers/af9a93ce-928c-41bb-ab64-9f0ab22473a3-dc51ac7fcdc80a9c.webp"
     },
     {
       "id": "c101c00e-65b4-4806-9104-b3ff9b9d2c1b",
@@ -912,6 +1077,11 @@
       "url": "/images/book-covers/cfbdc0cd-7354-41e9-9af8-a3ee14d84c9e-aff952d4aacdab65.webp"
     },
     {
+      "id": "20372f72-1b5e-4bcc-85ba-29ee03da4ead",
+      "title": "Sugar the Robot and the Race to save the Earth",
+      "url": "/images/book-covers/20372f72-1b5e-4bcc-85ba-29ee03da4ead-3f678fcaac66a9a4.webp"
+    },
+    {
       "id": "d0aaf9d3-9037-40ed-825f-71d393355a89",
       "title": "Suppressed Desires",
       "url": "/images/book-covers/d0aaf9d3-9037-40ed-825f-71d393355a89-d4f105617c23fef1.webp"
@@ -937,9 +1107,19 @@
       "url": "/images/book-covers/0aa30fe1-f1b3-4f48-8777-e431b130f920-752494a63d60edfe.webp"
     },
     {
+      "id": "e29ca9b8-f15c-423c-8161-cd15798b66cf",
+      "title": "The Adventures of Pinocchio",
+      "url": "/images/book-covers/e29ca9b8-f15c-423c-8161-cd15798b66cf-490b1b2d40bc0927.webp"
+    },
+    {
       "id": "3ad17074-9702-47dc-9271-2c07508a429c",
       "title": "The Adventures of Tom Sawyer",
       "url": "/images/book-covers/3ad17074-9702-47dc-9271-2c07508a429c-9ac5a9b394acdee6.webp"
+    },
+    {
+      "id": "e9b6c98d-93ea-4333-8fd3-c1299ec8b5db",
+      "title": "The Adventurous Simplicissimus",
+      "url": "/images/book-covers/e9b6c98d-93ea-4333-8fd3-c1299ec8b5db-38c72f6529ca3bc2.webp"
     },
     {
       "id": "2276c143-fde4-4089-bfd4-c6b449fab370",
@@ -1012,6 +1192,31 @@
       "url": "/images/book-covers/1374500f-cc2f-4459-a6cb-ff270e6c97cb-57541a472d93d35c.webp"
     },
     {
+      "id": "847e4032-e075-4dd1-8762-b7df17e8fb9d",
+      "title": "The Diary",
+      "url": "/images/book-covers/847e4032-e075-4dd1-8762-b7df17e8fb9d-cd1c4f9c72c3b17c.webp"
+    },
+    {
+      "id": "3a27b0e4-45a5-42f4-9d73-c2efcc441362",
+      "title": "The Divine Comedy",
+      "url": "/images/book-covers/3a27b0e4-45a5-42f4-9d73-c2efcc441362-4b78f2bc5ed5eade.webp"
+    },
+    {
+      "id": "180e6369-a980-46a1-b579-a9df3a08ba54",
+      "title": "The Enchanted Castle",
+      "url": "/images/book-covers/180e6369-a980-46a1-b579-a9df3a08ba54-cf3a66eb0af4eb4b.webp"
+    },
+    {
+      "id": "7f29429c-7e55-40d0-afb2-c8abdff3ee93",
+      "title": "The Federalist Papers",
+      "url": "/images/book-covers/7f29429c-7e55-40d0-afb2-c8abdff3ee93-9ebc2cf4d66c9e91.webp"
+    },
+    {
+      "id": "8a967cc0-9a15-4181-8600-8424042d1fa6",
+      "title": "The Four Feathers",
+      "url": "/images/book-covers/8a967cc0-9a15-4181-8600-8424042d1fa6-42461fac0116e0c9.webp"
+    },
+    {
       "id": "ad6c3273-b60a-4f1b-9bf5-a7db0b016778",
       "title": "The Gadfly",
       "url": "/images/book-covers/ad6c3273-b60a-4f1b-9bf5-a7db0b016778-1a60bee2e00b8e51.webp"
@@ -1022,6 +1227,11 @@
       "url": "/images/book-covers/1983fc74-31cb-4fb9-a997-ec3fdd2a8477-45d2382fa136114a.webp"
     },
     {
+      "id": "a55f616f-0205-49d7-bfea-a73e19347da5",
+      "title": "The Genealogy of Morals",
+      "url": "/images/book-covers/a55f616f-0205-49d7-bfea-a73e19347da5-d7028d1c18f0add0.webp"
+    },
+    {
       "id": "931cbe31-471e-43a4-8f2f-4c68caf3984d",
       "title": "The Golden Ass",
       "url": "/images/book-covers/931cbe31-471e-43a4-8f2f-4c68caf3984d-98835981607a6e2b.webp"
@@ -1030,6 +1240,11 @@
       "id": "e361a0ba-dde7-4016-afc8-2e616f7da7a4",
       "title": "The Golden Bowl",
       "url": "/images/book-covers/e361a0ba-dde7-4016-afc8-2e616f7da7a4-143053ca2e725d90.webp"
+    },
+    {
+      "id": "a3b63147-0cea-473e-aff4-5367dc33670f",
+      "title": "The Golden Triangle",
+      "url": "/images/book-covers/a3b63147-0cea-473e-aff4-5367dc33670f-192b6bce2384934f.webp"
     },
     {
       "id": "02b2a7e2-1ecd-4f38-8ea5-d242e93e7d9c",
@@ -1052,14 +1267,29 @@
       "url": "/images/book-covers/236e78ab-cb2c-477b-9efd-3b81faced48e-d7d040ed4ae43be5.webp"
     },
     {
+      "id": "c3e2bc23-958c-48c0-846e-4b2a14d0024a",
+      "title": "The Hollow Needle",
+      "url": "/images/book-covers/c3e2bc23-958c-48c0-846e-4b2a14d0024a-d0ed8d251aa8ce21.webp"
+    },
+    {
       "id": "bad53629-1808-4159-a5d2-17fbac336cd2",
       "title": "The House at Pooh Corner",
       "url": "/images/book-covers/bad53629-1808-4159-a5d2-17fbac336cd2-27464f6bcf810a0b.webp"
     },
     {
+      "id": "b261b36d-d0e1-481d-aa61-a133d568fb4f",
+      "title": "The House by the River",
+      "url": "/images/book-covers/b261b36d-d0e1-481d-aa61-a133d568fb4f-e2c2c8e5e5655e1a.webp"
+    },
+    {
       "id": "9e75984c-60aa-4bb3-8b21-5b8456404126",
       "title": "The House of Mirth",
       "url": "/images/book-covers/9e75984c-60aa-4bb3-8b21-5b8456404126-a6fc97f636771344.webp"
+    },
+    {
+      "id": "e832b567-62cf-44dc-8fdd-e7d1870e3e3d",
+      "title": "The House on the Cliff",
+      "url": "/images/book-covers/e832b567-62cf-44dc-8fdd-e7d1870e3e3d-68817b0995f71620.webp"
     },
     {
       "id": "3c6ba094-65ec-42e1-993a-f9bcd33e1bae",
@@ -1080,6 +1310,11 @@
       "id": "b2069d6f-a058-42ad-898a-f194841d219c",
       "title": "The Magic City",
       "url": "/images/book-covers/b2069d6f-a058-42ad-898a-f194841d219c-4cb74610b6a814bb.webp"
+    },
+    {
+      "id": "5541c102-abb5-4846-9f75-c62b11ea211a",
+      "title": "The Man in the Brown Suit",
+      "url": "/images/book-covers/5541c102-abb5-4846-9f75-c62b11ea211a-b6ffaa091a7e20ab.webp"
     },
     {
       "id": "e4886200-0a88-4863-9324-b004f98238be",
@@ -1125,6 +1360,11 @@
       "id": "0085b9ef-6a70-4865-b7e4-787bd175ef79",
       "title": "The Mystery of Cabin Island",
       "url": "/images/book-covers/0085b9ef-6a70-4865-b7e4-787bd175ef79-369f35b0cd84cc88.webp"
+    },
+    {
+      "id": "5f8128d5-bb8b-40fa-8374-8931720850a9",
+      "title": "The Mystery of the Blue Train",
+      "url": "/images/book-covers/5f8128d5-bb8b-40fa-8374-8931720850a9-a563c1fa2eaa1dcc.webp"
     },
     {
       "id": "d6d55054-511a-44b6-b98d-21a5502dfdba",
@@ -1197,6 +1437,11 @@
       "url": "/images/book-covers/03d906d3-b71f-4198-95c2-2eb98514addd-13ae389b0642b79c.webp"
     },
     {
+      "id": "f72c9b62-54bd-4167-9552-dbe52be614f9",
+      "title": "The Road to Oz",
+      "url": "/images/book-covers/f72c9b62-54bd-4167-9552-dbe52be614f9-dd9f46acce29f332.webp"
+    },
+    {
       "id": "4d44ae41-d846-432e-a819-6e727db51f6a",
       "title": "The Scarlet Pimpernel",
       "url": "/images/book-covers/4d44ae41-d846-432e-a819-6e727db51f6a-d1d586565a26c852.webp"
@@ -1242,6 +1487,11 @@
       "url": "/images/book-covers/5dc12236-88c4-4bae-a8da-5babf31a7350-6db77ad5051b7a56.webp"
     },
     {
+      "id": "166773ba-56e7-469c-87ed-901aa9dd42cc",
+      "title": "The Varieties of Religious Experience",
+      "url": "/images/book-covers/166773ba-56e7-469c-87ed-901aa9dd42cc-267762475814dbc5.webp"
+    },
+    {
       "id": "32774309-0d73-4b53-bca0-48f464f4f758",
       "title": "The Venetians",
       "url": "/images/book-covers/32774309-0d73-4b53-bca0-48f464f4f758-4244e809742e3e13.webp"
@@ -1257,6 +1507,11 @@
       "url": "/images/book-covers/808f346b-35cd-439e-a0a6-c3b3203ddee8-89a3ffc4d51db073.webp"
     },
     {
+      "id": "0a98bd58-97e0-415a-914a-efc11f30779c",
+      "title": "The Voyages of Doctor Dolittle",
+      "url": "/images/book-covers/0a98bd58-97e0-415a-914a-efc11f30779c-581567141805d2fd.webp"
+    },
+    {
       "id": "7a00e2a6-0e13-4234-b020-a9ee74ab2eb7",
       "title": "The Way of All Flesh",
       "url": "/images/book-covers/7a00e2a6-0e13-4234-b020-a9ee74ab2eb7-4283867083091268.webp"
@@ -1265,6 +1520,11 @@
       "id": "5cd30c72-2c74-43d6-a03f-a9fdc3090765",
       "title": "The Way of the World",
       "url": "/images/book-covers/5cd30c72-2c74-43d6-a03f-a9fdc3090765-c76a8b0034258e96.webp"
+    },
+    {
+      "id": "6636d829-0120-483d-b7ae-8aea25c10afb",
+      "title": "The Wealth of Nations",
+      "url": "/images/book-covers/6636d829-0120-483d-b7ae-8aea25c10afb-d14954f7d3dc6771.webp"
     },
     {
       "id": "4bd27f9a-b4c5-417b-8cff-50decb629cba",
@@ -1295,6 +1555,11 @@
       "id": "8cd9f3d4-6330-405a-bff9-3020f6c6a434",
       "title": "There Is No Antimemetics Division — original first five-tale cycle",
       "url": "/images/book-covers/8cd9f3d4-6330-405a-bff9-3020f6c6a434-34b17e1c0d582d1c.webp"
+    },
+    {
+      "id": "fa65783d-83f2-4707-a36a-3fca73e7c00f",
+      "title": "Through the Looking-Glass",
+      "url": "/images/book-covers/fa65783d-83f2-4707-a36a-3fca73e7c00f-3226285246c3f244.webp"
     },
     {
       "id": "8ac2ce0e-3762-4cf6-9b50-ff1eaaff0611",
@@ -1342,6 +1607,21 @@
       "url": "/images/book-covers/a38204f0-5978-42a6-a657-0e98f7c3e241-d0bdf35d64efcd29.webp"
     },
     {
+      "id": "9124af41-6254-4b6e-b921-3c7a74cc4b97",
+      "title": "Twenty Years After",
+      "url": "/images/book-covers/9124af41-6254-4b6e-b921-3c7a74cc4b97-1e0d45ede107bb8c.webp"
+    },
+    {
+      "id": "8674009b-9acc-4ba1-9484-e7c8f2b49031",
+      "title": "Two Treatises of Government",
+      "url": "/images/book-covers/8674009b-9acc-4ba1-9484-e7c8f2b49031-d5336698566abf27.webp"
+    },
+    {
+      "id": "7ba3b85d-2721-4c85-9a36-566e3118940c",
+      "title": "Two Years Before the Mast",
+      "url": "/images/book-covers/7ba3b85d-2721-4c85-9a36-566e3118940c-d0e6583749856d64.webp"
+    },
+    {
       "id": "bd538ca7-d690-4e87-89ef-7c8d5964d3bb",
       "title": "Understood Betsy",
       "url": "/images/book-covers/bd538ca7-d690-4e87-89ef-7c8d5964d3bb-2a9ba1a1b437fe35.webp"
@@ -1360,6 +1640,11 @@
       "id": "eb4feef0-0bb3-44d9-b196-e2834430764d",
       "title": "Who Stole Bhaiya's Smile?",
       "url": "/images/book-covers/eb4feef0-0bb3-44d9-b196-e2834430764d-382225835761571d.webp"
+    },
+    {
+      "id": "ab2c80d7-8dee-440f-9022-7d610968f981",
+      "title": "Wild Animals I Have Known",
+      "url": "/images/book-covers/ab2c80d7-8dee-440f-9022-7d610968f981-48cf95e30a84b411.webp"
     },
     {
       "id": "fff11297-96b0-46ad-8e4d-7c036ec12ceb",
