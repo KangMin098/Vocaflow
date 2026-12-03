@@ -2,7 +2,7 @@
   "bookId": "ce538c3a-e7d2-4c34-8630-49a2226b178e",
   "productionCoverage": {
     "complete": false,
-    "acceptedCuts": 103,
+    "acceptedCuts": 108,
     "totalChapters": 30,
     "sourceBodyChanged": false,
     "plannedCuts": 158,
@@ -19,7 +19,7 @@
       "ch22-p03",
       "ch24-p03"
     ],
-    "caption": "30장 중 23장에 검수 대표 삽화 103컷 연결 · 11컷 시각 보류 · 전 158쪽 삽화 미완성"
+    "caption": "30장 중 24장에 검수 대표 삽화 108컷 연결 · 11컷 시각 보류 · 전 158쪽 삽화 미완성"
   },
   "chapters": [
     {
@@ -1102,11 +1102,63 @@
         {
           "number": 2,
           "start": 6379,
-          "end": 15975,
+          "end": 12796,
           "alt": "Annetta clutches Anne’s hand while both stare up at a huge black cloud edged in pale white above the school and distant hills.",
           "clue": "\"Oh, teacher, look at that awful cloud!\"",
           "imagePosition": "center",
           "imageBase": "/reading-illustrations/anne-of-avonlea/ch24-p02"
+        },
+        {
+          "number": 3,
+          "start": 12797,
+          "end": 15885,
+          "alt": "Mr. Harrison bows over the still parrot Ginger and strokes its feathers. Anne sits beside him in quiet sympathy, holding back tears.",
+          "clue": "cry like a baby",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-avonlea/ch24-p04"
+        },
+        {
+          "number": 4,
+          "start": 15886,
+          "end": 15975,
+          "alt": "Anne turns from the storm-damaged orchard with a hopeful expression. Gilbert and Marilla listen beside the oilcloth-covered window.",
+          "clue": "sure to be more springs",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-avonlea/ch24-p05"
+        }
+      ]
+    },
+    {
+      "chapter": 25,
+      "sourceHash": "98cdb0460831b3a90722c079f655e2214f2fa0cfda4cc9d9af7a92d2e04e8d55",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 113,
+          "end": 4394,
+          "alt": "Anne points toward a distant white house while a petite black-haired woman in an elaborate flowered bonnet steps down beside a wagon and trunk.",
+          "clue": "a scrap of a woman",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-avonlea/ch25-p01"
+        },
+        {
+          "number": 2,
+          "start": 4395,
+          "end": 9797,
+          "alt": "Emily gestures as she reveals she is James A. Harrison’s wife. Anne stands wide-eyed beside the wagon and large trunk.",
+          "clue": "I am his wife",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-avonlea/ch25-p02"
+        },
+        {
+          "number": 3,
+          "start": 9798,
+          "end": 22816,
+          "alt": "Davy stands with one foot planted and hands on his hips as he repeats the gossip. Anne tries not to laugh; Marilla raises a hand in dismay.",
+          "clue": "put my foot down",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-avonlea/ch25-p03"
         }
       ]
     }
