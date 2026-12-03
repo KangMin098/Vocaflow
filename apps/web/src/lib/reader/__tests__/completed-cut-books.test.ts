@@ -14,7 +14,7 @@ import farFromMaddingCrowd from '../books/far-from-the-madding-crowd.json'
 import enchantedCastle from '../books/the-enchanted-castle-modern-fantasy.json'
 import lilith from '../books/lilith-modern-fantasy.json'
 
-const books = [{ book: enchantedCastle, slug: 'the-enchanted-castle-modern-fantasy', total: 12, pending: 5, cuts: 8 }, { book: farFromMaddingCrowd, slug: 'far-from-the-madding-crowd', total: 57, pending: 58, cuts: 57 }, { book: anneOfAvonlea, slug: 'anne-of-avonlea', total: 30, pending: 11, cuts: 103 }, { book: northangerAbbey, slug: 'northanger-abbey', total: 31, pending: 32, cuts: 81 }, { book: lilith, slug: 'lilith-modern-fantasy', total: 47, pending: 48, cuts: 47 }]
+const books = [{ book: enchantedCastle, slug: 'the-enchanted-castle-modern-fantasy', total: 12, pending: 13, cuts: 12 }, { book: farFromMaddingCrowd, slug: 'far-from-the-madding-crowd', total: 57, pending: 58, cuts: 57 }, { book: anneOfAvonlea, slug: 'anne-of-avonlea', total: 30, pending: 11, cuts: 103 }, { book: northangerAbbey, slug: 'northanger-abbey', total: 31, pending: 32, cuts: 81 }, { book: lilith, slug: 'lilith-modern-fantasy', total: 47, pending: 48, cuts: 47 }]
 for (const { book, slug, total, pending, cuts } of books) {
   it(`${slug} exposes partial chapter representatives without declaring the full book complete`, () => {
     expect(book.chapters.reduce((sum, chapter) => sum + chapter.pages.length, 0)).toBe(cuts)
@@ -45,16 +45,22 @@ it('covers all57registered Madding Crowd chapters with representatives without c
   expect(reviewedBookIllustrationStatus(farFromMaddingCrowd.bookId, 57)).toMatchObject({ status: 'in_progress', representative: true, chapters: 57, total: 57 })
 })
 
-it('keeps the four held Enchanted Castle chapters intact without image requests', () => {
-  expect(enchantedCastle.productionCoverage).toMatchObject({ complete: false, acceptedCuts: 8, totalChapters: 12, typesetPageCount: 113, heldChapters: [5, 7, 8, 10], catalogPublicationStatus: 'ready' })
-  expect(enchantedCastle.chapters.map(chapter => chapter.chapter)).toEqual([1, 2, 3, 4, 6, 9, 11, 12])
-  for (const chapter of [5, 7, 8, 10]) {
-    const source = JSON.parse(readFileSync(resolve(`src/lib/reader/__fixtures__/illustrated-books/the-enchanted-castle-modern-fantasy-ch${chapter}.json`), 'utf8'))
-    const paragraphs = buildParagraphsFromContent(source.content, source.paragraph_offsets)
-    expect(createHash('sha256').update(source.content).digest('hex')).toBe(source.content_hash)
-    expect(paragraphs.flatMap(p => p.sentences).length).toBeGreaterThan(0)
-    expect(resolveReviewedBookIllustrations(enchantedCastle.bookId, chapter, source.content, source.content_hash, paragraphs)).toEqual([])
-    for (const size of [480, 720]) expect(existsSync(resolve(`public/reading-illustrations/the-enchanted-castle-modern-fantasy/ch${String(chapter).padStart(2, '0')}-representative-${size}.webp`))).toBe(false)
+it('accepts corrected Enchanted Castle representatives while preserving ready/C8 publication hold', () => {
+  expect(enchantedCastle.productionCoverage).toMatchObject({ complete: false, representativeChaptersComplete: true, acceptedCuts: 12, totalChapters: 12, typesetPageCount: 113, heldChapters: [], catalogPublicationStatus: 'ready', publicationHoldPreserved: '20261112:book-refetch-mismatch' })
+  expect(enchantedCastle.chapters.map(chapter => chapter.chapter)).toEqual(Array.from({ length: 12 }, (_, index) => index + 1))
+  const corrections = [
+    [5, 'Mabel in her blue cardigan'],
+    [7, 'complete, well-dressed middle-aged man'],
+    [8, 'Blonde Mabel supports'],
+    [10, 'dry garden path'],
+  ] as const
+  for (const [chapter, alt] of corrections) {
+    const definition = enchantedCastle.chapters.find(value => value.chapter === chapter)!
+    expect(definition.pages[0].alt).toContain(alt)
+    for (const size of [480, 720]) {
+      const bytes = readFileSync(resolve(`public/reading-illustrations/the-enchanted-castle-modern-fantasy/ch${String(chapter).padStart(2, '0')}-representative-${size}.webp`))
+      expect(bytes.length).toBeLessThanOrEqual((size === 480 ? 52 : 100) * 1024)
+    }
   }
 })
 

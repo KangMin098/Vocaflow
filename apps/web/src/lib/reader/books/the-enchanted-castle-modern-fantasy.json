@@ -2,18 +2,15 @@
   "bookId": "180e6369-a980-46a1-b579-a9df3a08ba54",
   "productionCoverage": {
     "complete": false,
-    "acceptedCuts": 8,
+    "representativeChaptersComplete": true,
+    "acceptedCuts": 12,
     "totalChapters": 12,
     "sourceBodyChanged": false,
-    "caption": "12장 중 8장 대표 삽화 · 4장 원문 유지 · 전 113쪽 삽화 미완성",
-    "heldChapters": [
-      5,
-      7,
-      8,
-      10
-    ],
+    "caption": "12장 대표 삽화 연결 · 전 113쪽 삽화 미완성 · ready/C8 공개 발행 보류 유지",
+    "heldChapters": [],
     "typesetPageCount": 113,
-    "catalogPublicationStatus": "ready"
+    "catalogPublicationStatus": "ready",
+    "publicationHoldPreserved": "20261112:book-refetch-mismatch"
   },
   "chapters": [
     {
@@ -81,6 +78,22 @@
       ]
     },
     {
+      "chapter": 5,
+      "sourceHash": "168bc06132e396b357f4b869b0567ad6e0b1496b967b77b7afa2882ac5fe248d",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 92,
+          "end": 32649,
+          "alt": "Mabel in her blue cardigan watches as Gerald searches the floor, Jimmy looks beneath the bed, and Kathleen checks a drawer.",
+          "clue": "\"Search and research proving vain,\" said Gerald, when every",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/the-enchanted-castle-modern-fantasy/ch05-representative"
+        }
+      ]
+    },
+    {
       "chapter": 6,
       "sourceHash": "3f5875e8d550f45c9231fe29890c140f732b2ec833d4d60da8c43a3b165b585a",
       "basis": "representative",
@@ -97,6 +110,38 @@
       ]
     },
     {
+      "chapter": 7,
+      "sourceHash": "00b56e9300bab4829e71c22fcbc8e79bbf97c11e9bfe3ae2c3a0a0d56c7b947c",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 92,
+          "end": 36414,
+          "alt": "Gerald stares at the complete, well-dressed middle-aged man who has just spoken in the moonlit garden; the man carries an umbrella and an unlit cigar.",
+          "clue": "\"Och em er,\" said the Ugly-Wugly.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/the-enchanted-castle-modern-fantasy/ch07-representative"
+        }
+      ]
+    },
+    {
+      "chapter": 8,
+      "sourceHash": "1a57c3b24793b6db5aa3d38efc92535b9d8eca38fdf46890a0d2b01f6e89995d",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 92,
+          "end": 38193,
+          "alt": "Blonde Mabel supports the unconscious bailiff’s head on her lap as Kathleen, Gerald and Jimmy kneel nearby.",
+          "clue": "It was but too plain.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/the-enchanted-castle-modern-fantasy/ch08-representative"
+        }
+      ]
+    },
+    {
       "chapter": 9,
       "sourceHash": "02e90e477b8392c02915a3a6f6271745d6f91607b6c580bde76a22a1a651251a",
       "basis": "representative",
@@ -109,6 +154,22 @@
           "clue": "There is a curtain, thin as gossamer, clear as glass, strong as iron, that hangs forever between the world of magic and the world that seems to us to be real.",
           "imagePosition": "center",
           "imageBase": "/reading-illustrations/the-enchanted-castle-modern-fantasy/ch09-representative"
+        }
+      ]
+    },
+    {
+      "chapter": 10,
+      "sourceHash": "53b06e66edf6bc67dd0dcd883f811c6d3e21db02fa7a7cd7c424150af3aa110a",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 94,
+          "end": 34136,
+          "alt": "Phoebus stands dripping on the dry garden path beside the lake and greets Mabel and Kathleen.",
+          "clue": "\"What cheer, little sister!\" said a voice behind them a golden voice.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/the-enchanted-castle-modern-fantasy/ch10-representative"
         }
       ]
     },
