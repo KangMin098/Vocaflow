@@ -2,12 +2,12 @@
   "bookId": "492ba39d-e4ed-4242-847c-8f18416d6a76",
   "productionCoverage": {
     "complete": false,
-    "acceptedCuts": 84,
+    "acceptedCuts": 85,
     "totalChapters": 31,
     "sourceBodyChanged": false,
-    "caption": "31장에 검수 대표 삽화 84컷 연결 · 전 139쪽 중 83쪽 삽화 · 5컷 보류 · 전권 조판 미완성",
+    "caption": "31장에 검수 대표 삽화 85컷 연결 · 전 139쪽 중 84쪽 삽화 · 5컷 보류 · 전권 조판 미완성",
     "plannedPages": 139,
-    "acceptedNativePages": 83,
+    "acceptedNativePages": 84,
     "heldCuts": [
       "ch08-catherine-whispers-to-isabella",
       "ch17-catherine-abbey-invitation",
@@ -636,11 +636,20 @@
         {
           "number": 3,
           "start": 7956,
-          "end": 17882,
+          "end": 11041,
           "alt": "In the Thorpes' parlour, Catherine tells Isabella she hopes they will live near Fullerton, and Isabella warmly agrees.",
           "clue": "You must settle near Fullerton.",
           "imagePosition": "center",
           "imageBase": "/reading-illustrations/northanger-abbey/ch15-catherine-and-isabella-plan-near-fullerton"
+        },
+        {
+          "number": 4,
+          "start": 11042,
+          "end": 17882,
+          "alt": "Isabella rejoices over James’s letter confirming his parents’ consent. Mrs. Thorpe embraces her as John and Catherine share the family’s joy.",
+          "clue": "The brightest glow was instantly spread over Isabella's features",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/northanger-abbey/ch15-isabella-receives-parental-consent"
         }
       ]
     },
