@@ -2682,6 +2682,49 @@
           "imageBase": "/reading-illustrations/twenty-years-after-film-1989/ch50-p04"
         }
       ]
+    },
+    {
+      "chapter": 69,
+      "sourceHash": "f458e1793627695584940a82da11903f13ae46a7c7c20f5c9088e1b382d2001e",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 1,
+          "start": 0,
+          "end": 3742,
+          "clue": "bowed to Mordaunt with true French grace",
+          "alt": "모자를 내려놓고 우아하게 결투를 청하는 다르타냥과 서둘러 나서려는 포르토스",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/twenty-years-after-film-1989/ch69-p01"
+        },
+        {
+          "number": 2,
+          "start": 3746,
+          "end": 7283,
+          "clue": "took out one of the three papers",
+          "alt": "아라미스가 내민 모자에서 작은 종이 하나를 뽑는 모르던트와 결과를 기다리는 다르타냥",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/twenty-years-after-film-1989/ch69-p02"
+        },
+        {
+          "number": 3,
+          "start": 7287,
+          "end": 11289,
+          "clue": "the two lamps placed on Cromwell's desk",
+          "alt": "책상 위 두 등불이 비추는 빈 공간에서 맞부딪힌 다르타냥과 모르던트의 검",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/twenty-years-after-film-1989/ch69-p03"
+        },
+        {
+          "number": 4,
+          "start": 11293,
+          "end": 13166,
+          "clue": "pushing his huge shoulder against the\r\nhinges",
+          "alt": "닫힌 숨은 문에 어깨를 미는 포르토스와 부러진 검을 쥔 다르타냥, 홀로 안도하는 아토스",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/twenty-years-after-film-1989/ch69-p04"
+        }
+      ]
     }
   ]
 }
