@@ -2,17 +2,18 @@
   "bookId": "492ba39d-e4ed-4242-847c-8f18416d6a76",
   "productionCoverage": {
     "complete": false,
-    "acceptedCuts": 82,
+    "acceptedCuts": 83,
     "totalChapters": 31,
     "sourceBodyChanged": false,
-    "caption": "31장에 검수 대표 삽화 82컷 연결 · 전 139쪽 중 81쪽 삽화 · 4컷 보류 · 전권 조판 미완성",
+    "caption": "31장에 검수 대표 삽화 83컷 연결 · 전 139쪽 중 82쪽 삽화 · 5컷 보류 · 전권 조판 미완성",
     "plannedPages": 139,
-    "acceptedNativePages": 81,
+    "acceptedNativePages": 82,
     "heldCuts": [
       "ch08-catherine-whispers-to-isabella",
       "ch17-catherine-abbey-invitation",
       "ch20-catherine-and-henry-curricle-talk",
-      "ch29-catherine-reunited-with-parents"
+      "ch29-catherine-reunited-with-parents",
+      "ch14-catherine-listens-to-picturesque-talk"
     ]
   },
   "chapters": [
@@ -574,7 +575,7 @@
         {
           "number": 1,
           "start": 93,
-          "end": 10980,
+          "end": 4863,
           "alt": "Catherine walks beside the Avon with Henry and Eleanor on Beechen Cliff, comparing the green landscape with the south of France she has encountered in books.",
           "clue": "They determined on walking round Beechen Cliff",
           "imagePosition": "center",
@@ -582,6 +583,15 @@
         },
         {
           "number": 2,
+          "start": 4865,
+          "end": 10980,
+          "alt": "On their country walk, Catherine tells Henry and Eleanor that she would rather read novels than solemn histories, while they respond with playful interest.",
+          "clue": "I do not much like any other.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/northanger-abbey/ch14-catherine-prefers-novels"
+        },
+        {
+          "number": 3,
           "start": 10981,
           "end": 13498,
           "alt": "Henry discusses foreground and distance with Catherine during the Beechen Cliff walk; Eleanor listens beside them.",
@@ -590,7 +600,7 @@
           "imageBase": "/reading-illustrations/northanger-abbey/ch14-catherine-learns-picturesque"
         },
         {
-          "number": 3,
+          "number": 4,
           "start": 13500,
           "end": 18843,
           "alt": "During the Beechen Cliff walk, Henry corrects Eleanor's mistaken alarm about a London riot: Catherine had only been discussing an upcoming Gothic novel.",
