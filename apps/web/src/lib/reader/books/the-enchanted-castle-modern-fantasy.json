@@ -3,16 +3,16 @@
   "productionCoverage": {
     "complete": false,
     "representativeChaptersComplete": true,
-    "acceptedCuts": 26,
+    "acceptedCuts": 31,
     "totalChapters": 12,
     "sourceBodyChanged": false,
-    "caption": "12장 대표 삽화와 1장 전 9쪽·3장 2–7쪽 연결 · 3장 나머지 쪽의 전체 본문 보존 · 전 113쪽 삽화 미완성 · ready/C8 공개 발행 보류 유지",
+    "caption": "12장 대표 삽화와 1장·3장 전 쪽 및 4장 2·3쪽 연결 · 전체 본문·문장 ID 보존 · 전 113쪽 삽화 미완성 · Chapter 6 발행 제한 유지",
     "heldChapters": [],
     "typesetPageCount": 113,
     "catalogPublicationStatus": "ready",
     "publicationHoldPreserved": "20261112:book-refetch-mismatch",
-    "acceptedTypesetPagePlacements": 26,
-    "remainingTypesetPagePlacements": 87
+    "acceptedTypesetPagePlacements": 31,
+    "remainingTypesetPagePlacements": 82
   },
   "chapters": [
     {
@@ -122,7 +122,7 @@
     {
       "chapter": 3,
       "sourceHash": "f4ac11253a72013c0d3dc67ef6fe2ad8ce07f830d008ce6a8c9e12e6e34f0f1e",
-      "basis": "representative",
+      "basis": "typeset",
       "pages": [
         {
           "number": 1,
@@ -191,38 +191,31 @@
           "number": 8,
           "start": 24433,
           "end": 27844,
-          "alt": "",
-          "clue": "\"Right you are,\" said Gerald firmly.",
-          "imageBase": null,
-          "imagePosition": "center",
-          "textOnlyReason": "held-scene"
+          "clue": "He pulled a letter from his pocket",
+          "alt": "천막 옆 야외에서 앉은 제럴드가 편지를 든 농부를 관객에게 소개한다. 농부의 어깨 뒤는 비어 있고 운영자가 지켜본다.",
+          "imageBase": "/reading-illustrations/the-enchanted-castle-modern-fantasy/ch03-p08-source-v3",
+          "imagePosition": "center"
         },
         {
           "number": 9,
           "start": 27846,
           "end": 31238,
-          "alt": "",
-          "clue": "\"Now,\" said he, laying the nine pennies down on the shawl, \"you keep your eyes on those pennies, and one by one you'll see them disappear.\"",
-          "imageBase": null,
-          "imagePosition": "center",
-          "textOnlyReason": "held-scene"
+          "clue": "Then one by one they were laid down again by the invisible hand of Mabel.",
+          "alt": "제럴드가 빨간 체크 숄 뒤에 앉아 손을 떨어뜨린 채 동전 마술을 보인다. 보이지 않는 메이블이 동전을 옮기고 천막 운영자가 북을 친다.",
+          "imageBase": "/reading-illustrations/the-enchanted-castle-modern-fantasy/ch03-p09-source-v2",
+          "imagePosition": "center"
         },
         {
           "number": 10,
           "start": 31240,
           "end": 33545,
-          "alt": "",
-          "clue": "\"I wish I could put you in my pocket,\" said Mabel.",
-          "imageBase": null,
-          "imagePosition": "center",
-          "textOnlyReason": "held-scene"
+          "clue": "He's got the ring; come on, before the crowd begins to scatter.",
+          "alt": "빈 야외 공연장 곁에서 메이블이 지미와 캐슬린에게 이야기한다. 메이블의 손은 비어 있고, 반지를 받은 제럴드는 보이지 않는다.",
+          "imageBase": "/reading-illustrations/the-enchanted-castle-modern-fantasy/ch03-p10-source-v2",
+          "imagePosition": "center"
         }
       ],
-      "textOnlyPageNumbers": [
-        8,
-        9,
-        10
-      ],
+      "textOnlyPageNumbers": [],
       "partialTypesetPageImages": [
         1,
         2,
@@ -230,7 +223,10 @@
         4,
         5,
         6,
-        7
+        7,
+        8,
+        9,
+        10
       ]
     },
     {
@@ -241,12 +237,92 @@
         {
           "number": 1,
           "start": 92,
-          "end": 25647,
+          "end": 3680,
           "alt": "Mabel stands in the doorway as Jimmy and Kathleen try to act casual around the empty space occupied by invisible Gerald.",
           "clue": "The difficulty was not only that Gerald had got",
           "imagePosition": "center",
           "imageBase": "/reading-illustrations/the-enchanted-castle-modern-fantasy/ch04-representative-mabel-v2"
+        },
+        {
+          "number": 2,
+          "start": 3682,
+          "end": 7168,
+          "clue": "while Cathy and Jimmy were in the shop",
+          "alt": "메이블이 제과점 밖에서 걱정스러운 표정을 짓는다. 유리 안쪽 가게에서 지미와 캐슬린이 빵 봉지를 들고 있다. 제럴드는 보이지 않는다.",
+          "imageBase": "/reading-illustrations/the-enchanted-castle-modern-fantasy/ch04-p02-source-v2",
+          "imagePosition": "center"
+        },
+        {
+          "number": 3,
+          "start": 7170,
+          "end": 10902,
+          "clue": "I'll climb in at the window",
+          "alt": "제과점 앞 마을 길에서 빵 봉지를 든 메이블과 지미·캐슬린이 보이지 않는 제럴드의 제안을 듣는다.",
+          "imageBase": "/reading-illustrations/the-enchanted-castle-modern-fantasy/ch04-p03-source-v2",
+          "imagePosition": "center"
+        },
+        {
+          "number": 4,
+          "start": 10904,
+          "end": 14231,
+          "clue": "The aunt started back, then made a step towards Mabel.",
+          "alt": "",
+          "imageBase": null,
+          "imagePosition": "center",
+          "textOnlyReason": "held-scene"
+        },
+        {
+          "number": 5,
+          "start": 14233,
+          "end": 17818,
+          "clue": "The feeling was very wonderful; perhaps you will feel it some day.",
+          "alt": "",
+          "imageBase": null,
+          "imagePosition": "center",
+          "textOnlyReason": "held-scene"
+        },
+        {
+          "number": 6,
+          "start": 17820,
+          "end": 21310,
+          "clue": "He opened many doors, wandered into long rooms with furniture dressed in brown holland covers that looked white in that strange light, rooms with chandeliers hanging in big bags from the high ceilings, rooms whose walls were alive with pictures, rooms whose walls were deadened with rows on rows of old books, state bedrooms in whose great plumed four-posters Queen Elizabeth had no doubt slept.",
+          "alt": "",
+          "imageBase": null,
+          "imagePosition": "center",
+          "textOnlyReason": "held-scene"
+        },
+        {
+          "number": 7,
+          "start": 21312,
+          "end": 24699,
+          "clue": "Then with pencil, notebook, a window-ledge, and all the cleverness he could find at the moment, he wrote:",
+          "alt": "",
+          "imageBase": null,
+          "imagePosition": "center",
+          "textOnlyReason": "held-scene"
+        },
+        {
+          "number": 8,
+          "start": 24701,
+          "end": 25647,
+          "clue": "\"I didn't ought to take it,\" said Eliza, holding out her hand eagerly.",
+          "alt": "",
+          "imageBase": null,
+          "imagePosition": "center",
+          "textOnlyReason": "held-scene"
         }
+      ],
+      "textOnlyPageNumbers": [
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "partialTypesetPageImages": [
+        1,
+        2,
+        3
       ]
     },
     {
