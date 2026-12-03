@@ -7711,6 +7711,24 @@
       "generation": "현재 에이전트의 내장 image_gen으로 권당 1회 생성. 전면만 2:3 세로, 제목·저자 정확히, 로고·평점·광고 문구 없음. 그림책도 연령에 맞는 별도 표지로 만들고 내부 삽화는 바꾸지 않는다. 생성 전 개별 장면·매체·색·구도·타이포를 설계하고 같은 서가의 표지와 대조한다. 근거 부족이면 원문/소스 정보를 확인하며 제목만으로 내용을 지어내지 않는다."
     },
     {
+      "id": "a050fbbd-8d81-41c9-8b3c-fdfa066b071d",
+      "title": "Japanese Fairy Tales",
+      "author": "Yei Theodora Ozaki",
+      "status": "curating",
+      "source": "manual",
+      "source_id": "reviewed-local:japanese-fairy-tales-ozaki-pg4018:1ea30dd4631dc9a2a5826968f668c4e844579f2a20ec681f566ed83f38044689",
+      "is_picture_book": false,
+      "tags": [],
+      "genre": "동화·민담집",
+      "synopsis": null,
+      "themes": [],
+      "age_band": null,
+      "evidence_sha256": "9930ddc2aba67ccce68b329acec083ae70bbc24388204d419ef0935c836e5446",
+      "policy": "reader-first-20261203",
+      "brief": "독자가 선택하고 읽고 싶어지는 현대적인 OTT 키아트 수준의 책 표지. 작품의 장르·유형·내용·연령에 맞는 한 가지 강한 호기심을 표현한다. 고전이라는 이유로 옛 제본·세피아·고전 회화·장식 테두리를 반복하지 않는다. 사진·그래픽·콜라주·3D·일러스트 등에서 책에 맞는 매체를 고르고 서가의 다른 책과 구도·색감·타이포까지 구별한다. 시대 배경과 내용은 왜곡하지 않는다. 작은 썸네일에서 제목과 주제가 읽혀야 한다. 기존 판본·영화 포스터·배우의 얼굴·브랜드를 복제하지 않는다.",
+      "generation": "현재 에이전트의 내장 image_gen으로 권당 1회 생성. 전면만 2:3 세로, 제목·저자 정확히, 로고·평점·광고 문구 없음. 그림책도 연령에 맞는 별도 표지로 만들고 내부 삽화는 바꾸지 않는다. 생성 전 개별 장면·매체·색·구도·타이포를 설계하고 같은 서가의 표지와 대조한다. 근거 부족이면 원문/소스 정보를 확인하며 제목만으로 내용을 지어내지 않는다."
+    },
+    {
       "id": "076e6424-2f35-4b42-b148-809d2ebf5b19",
       "title": "Love’s Labour’s Lost",
       "author": "William Shakespeare",
