@@ -3,16 +3,16 @@
   "productionCoverage": {
     "complete": false,
     "representativeChaptersComplete": true,
-    "acceptedCuts": 20,
+    "acceptedCuts": 26,
     "totalChapters": 12,
     "sourceBodyChanged": false,
-    "caption": "12장 대표 삽화와 1장 전 9쪽 연결 · 기존 5쪽 대표 컷 재사용 · 전 113쪽 삽화 미완성 · ready/C8 공개 발행 보류 유지",
+    "caption": "12장 대표 삽화와 1장 전 9쪽·3장 2–7쪽 연결 · 3장 나머지 쪽의 전체 본문 보존 · 전 113쪽 삽화 미완성 · ready/C8 공개 발행 보류 유지",
     "heldChapters": [],
     "typesetPageCount": 113,
     "catalogPublicationStatus": "ready",
     "publicationHoldPreserved": "20261112:book-refetch-mismatch",
-    "acceptedTypesetPagePlacements": 20,
-    "remainingTypesetPagePlacements": 93
+    "acceptedTypesetPagePlacements": 26,
+    "remainingTypesetPagePlacements": 87
   },
   "chapters": [
     {
@@ -127,12 +127,110 @@
         {
           "number": 1,
           "start": 92,
-          "end": 33545,
+          "end": 3662,
           "alt": "Three children sit beneath white marble arches, turning toward the empty space where their invisible friend is speaking.",
           "clue": "Those of my readers who have gone about much with an invisible companion will not need to be told how awkward the whole business is.",
           "imagePosition": "center",
           "imageBase": "/reading-illustrations/the-enchanted-castle-modern-fantasy/ch03-representative"
+        },
+        {
+          "number": 2,
+          "start": 3664,
+          "end": 6935,
+          "alt": "비 내리는 저녁 학교 식당에서 세 남매가 허공에 떠 있는 우유 머그를 바라본다. 메이블의 몸과 옷은 보이지 않는다.",
+          "clue": "a mug of milk was suspended in the air without visible means of support.",
+          "imageBase": "/reading-illustrations/the-enchanted-castle-modern-fantasy/ch03-p02-school-v2",
+          "imagePosition": "center"
+        },
+        {
+          "number": 3,
+          "start": 6937,
+          "end": 10553,
+          "alt": "학교 침실에서 긴 잠옷을 입은 캐슬린이 손을 뻗어, 의자에 놓인 분홍 공주 드레스에 손대려는 하녀 Eliza를 막는다. 메이블은 보이지 않는다.",
+          "clue": "Kathleen leaped out of bed as Eliza was reaching out her hand.",
+          "imageBase": "/reading-illustrations/the-enchanted-castle-modern-fantasy/ch03-p03-school-v2",
+          "imagePosition": "center"
+        },
+        {
+          "number": 4,
+          "start": 10555,
+          "end": 14113,
+          "alt": "밝은 거리에서 세 남매가 보이지 않는 메이블의 그림자를 돌아본다. 캐슬린의 등에도 소녀 모양 그림자가 드리우고 개가 빈 곳을 킁킁댄다.",
+          "clue": "In the blazing sunlight that flooded the High Street four shadows to three children seemed dangerously noticeable.",
+          "imageBase": "/reading-illustrations/the-enchanted-castle-modern-fantasy/ch03-p04",
+          "imagePosition": "center"
+        },
+        {
+          "number": 5,
+          "start": 14115,
+          "end": 17675,
+          "alt": "덩굴이 감싼 창가의 이모가 분홍 소설책을 읽으며 아이들을 내보낸다. 지미는 보이지 않는 메이블이 있는 빈 곳을 가리킨다.",
+          "clue": "a silly falsehood",
+          "imageBase": "/reading-illustrations/the-enchanted-castle-modern-fantasy/ch03-p05",
+          "imagePosition": "center"
+        },
+        {
+          "number": 6,
+          "start": 17677,
+          "end": 21019,
+          "alt": "플로라 여신상 아래 흰 대리석 계단에 세 남매가 앉아 보이지 않는 메이블을 도울 방법을 의논한다.",
+          "clue": "When the three children were comfortably settled on the steps that led up to the white statue",
+          "imageBase": "/reading-illustrations/the-enchanted-castle-modern-fantasy/ch03-p06",
+          "imagePosition": "center"
+        },
+        {
+          "number": 7,
+          "start": 21021,
+          "end": 24431,
+          "alt": "학교 스카프를 머리에 두르고 얼굴과 손을 검게 분장한 제럴드가 천막 운영자와 이야기한다. 하얀 귀가 드러나고 지미와 캐슬린은 뒤에서 지켜본다.",
+          "clue": "Why, the backs of yer ears is all white.",
+          "imageBase": "/reading-illustrations/the-enchanted-castle-modern-fantasy/ch03-p07-operator-v2",
+          "imagePosition": "center"
+        },
+        {
+          "number": 8,
+          "start": 24433,
+          "end": 27844,
+          "alt": "",
+          "clue": "\"Right you are,\" said Gerald firmly.",
+          "imageBase": null,
+          "imagePosition": "center",
+          "textOnlyReason": "held-scene"
+        },
+        {
+          "number": 9,
+          "start": 27846,
+          "end": 31238,
+          "alt": "",
+          "clue": "\"Now,\" said he, laying the nine pennies down on the shawl, \"you keep your eyes on those pennies, and one by one you'll see them disappear.\"",
+          "imageBase": null,
+          "imagePosition": "center",
+          "textOnlyReason": "held-scene"
+        },
+        {
+          "number": 10,
+          "start": 31240,
+          "end": 33545,
+          "alt": "",
+          "clue": "\"I wish I could put you in my pocket,\" said Mabel.",
+          "imageBase": null,
+          "imagePosition": "center",
+          "textOnlyReason": "held-scene"
         }
+      ],
+      "textOnlyPageNumbers": [
+        8,
+        9,
+        10
+      ],
+      "partialTypesetPageImages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
       ]
     },
     {
