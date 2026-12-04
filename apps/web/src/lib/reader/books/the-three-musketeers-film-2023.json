@@ -1974,6 +1974,180 @@
           "imagePosition": "center"
         }
       ]
+    },
+    {
+      "chapter": 45,
+      "sourceHash": "ae9004f25c2f7bf0c66e66caf832a9a5c10bc6506d7f7c432ecae1fb04c67c2d",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 1,
+          "start": 132,
+          "end": 3712,
+          "clue": "And letting fall his cloak and raising his hat",
+          "alt": "아토스가 모자를 들어 얼굴을 드러내자 밀라디가 벽으로 물러선다.",
+          "imageBase": "/reading-illustrations/the-three-musketeers-film-2023/ch45-p01",
+          "imagePosition": "center"
+        },
+        {
+          "number": 2,
+          "start": 3714,
+          "end": 7320,
+          "clue": "Athos remained sitting.",
+          "alt": "밀라디가 일어서서 묻고 아토스는 의자에 앉은 채 올려다본다.",
+          "imageBase": "/reading-illustrations/the-three-musketeers-film-2023/ch45-p02",
+          "imagePosition": "center"
+        },
+        {
+          "number": 3,
+          "start": 7322,
+          "end": 10644,
+          "clue": "approached the lamp to be assured that it was the paper",
+          "alt": "아토스가 등불 곁에서 문서를 펼쳐 읽고 밀라디는 그 종이를 지켜본다.",
+          "imageBase": "/reading-illustrations/the-three-musketeers-film-2023/ch45-p03",
+          "imagePosition": "center"
+        },
+        {
+          "number": 4,
+          "start": 10646,
+          "end": 11577,
+          "clue": "steered its course toward England.",
+          "alt": "작은 배의 갑판에서 밀라디가 멀어지는 아침 해안을 바라본다.",
+          "imageBase": "/reading-illustrations/the-three-musketeers-film-2023/ch45-p04",
+          "imagePosition": "center"
+        }
+      ]
+    },
+    {
+      "chapter": 46,
+      "sourceHash": "f1d7cc8c894b3aaf2766c8f1b5a934f48131d28f7b80391e3ad010487c74c80c",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 1,
+          "start": 144,
+          "end": 3683,
+          "clue": "Aramis was saying his prayers",
+          "alt": "숙소에 모인 네 친구 중 아라미스가 푸른 기도서를 읽고 포르토스는 콧수염을 만진다.",
+          "imageBase": "/reading-illustrations/the-three-musketeers-film-2023/ch46-p01",
+          "imagePosition": "center"
+        },
+        {
+          "number": 2,
+          "start": 3685,
+          "end": 7223,
+          "clue": "Grimaud understood that it was to be a breakfast on the grass",
+          "alt": "아토스의 손짓에 그리모가 냅킨과 병을 아침 식사 바구니에 담는다.",
+          "imageBase": "/reading-illustrations/the-three-musketeers-film-2023/ch46-p02",
+          "imagePosition": "center"
+        },
+        {
+          "number": 3,
+          "start": 7225,
+          "end": 10760,
+          "clue": "said Athos, pointing to the bastion",
+          "alt": "들판에서 아토스가 보루를 가리키자 다르타냥이 묻고 그리모는 바구니를 들고 뒤따른다.",
+          "imageBase": "/reading-illustrations/the-three-musketeers-film-2023/ch46-p03",
+          "imagePosition": "center"
+        },
+        {
+          "number": 4,
+          "start": 10762,
+          "end": 12825,
+          "clue": "Arrived at the bastion, the four friends turned round.",
+          "alt": "보루 입구에 도착한 네 친구가 군영 앞의 구경꾼을 돌아본다.",
+          "imageBase": "/reading-illustrations/the-three-musketeers-film-2023/ch46-p04",
+          "imagePosition": "center"
+        }
+      ]
+    },
+    {
+      "chapter": 47,
+      "sourceHash": "50a8aff0357fabcc787b593645bf75489a0687620da384c594bc356fb7955ac3",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 1,
+          "start": 145,
+          "end": 3878,
+          "clue": "his hand trembled so",
+          "alt": "다르타냥이 밀라디의 이름을 듣고 잔을 땅에 내려놓는다.",
+          "imageBase": "/reading-illustrations/the-three-musketeers-film-2023/ch47-p01",
+          "imagePosition": "center"
+        },
+        {
+          "number": 2,
+          "start": 3880,
+          "end": 7586,
+          "clue": "to drink one glass of wine to your health",
+          "alt": "아토스와 친구들이 다르타냥의 건강을 위해 잔을 든다.",
+          "imageBase": "/reading-illustrations/the-three-musketeers-film-2023/ch47-p02",
+          "imagePosition": "center"
+        },
+        {
+          "number": 3,
+          "start": 7588,
+          "end": 11109,
+          "clue": "D'Artagnan unfolded it with one hand",
+          "alt": "다르타냥이 아토스가 꺼낸 문서를 펼쳐 읽는다.",
+          "imageBase": "/reading-illustrations/the-three-musketeers-film-2023/ch47-p03",
+          "imagePosition": "center"
+        },
+        {
+          "number": 4,
+          "start": 11111,
+          "end": 14664,
+          "clue": "with a sad smile which d'Artagnan alone understood.",
+          "alt": "아토스의 슬픈 미소를 다르타냥이 조용히 바라본다.",
+          "imageBase": "/reading-illustrations/the-three-musketeers-film-2023/ch47-p04",
+          "imagePosition": "center"
+        },
+        {
+          "number": 5,
+          "start": 14666,
+          "end": 18157,
+          "clue": "We must inform the queen.",
+          "alt": "아라미스가 제안하고 아토스가 귀를 기울인다.",
+          "imageBase": "/reading-illustrations/the-three-musketeers-film-2023/ch47-p05",
+          "imagePosition": "center"
+        },
+        {
+          "number": 6,
+          "start": 18159,
+          "end": 21688,
+          "clue": "The four friends looked at one another",
+          "alt": "돈이 있느냐는 질문에 네 친구가 서로를 바라본다.",
+          "imageBase": "/reading-illustrations/the-three-musketeers-film-2023/ch47-p06",
+          "imagePosition": "center"
+        },
+        {
+          "number": 7,
+          "start": 21690,
+          "end": 25225,
+          "clue": "Athos continued to march majestically",
+          "alt": "아토스가 흰 냅킨 깃발을 회수해 친구들과 돌아간다.",
+          "imageBase": "/reading-illustrations/the-three-musketeers-film-2023/ch47-p07",
+          "imagePosition": "center"
+        },
+        {
+          "number": 8,
+          "start": 25227,
+          "end": 28963,
+          "clue": "as there is a diamond, let us sell it.",
+          "alt": "포르토스가 다르타냥의 흰 다이아몬드 반지를 알아본다.",
+          "imageBase": "/reading-illustrations/the-three-musketeers-film-2023/ch47-p08",
+          "imagePosition": "center"
+        },
+        {
+          "number": 9,
+          "start": 28965,
+          "end": 30929,
+          "clue": "a bag containing seven thousand livres.",
+          "alt": "다르타냥이 숙소에서 반지 대금이 든 주머니를 받는다.",
+          "imageBase": "/reading-illustrations/the-three-musketeers-film-2023/ch47-p09",
+          "imagePosition": "center"
+        }
+      ]
     }
   ]
 }
