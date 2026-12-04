@@ -5673,6 +5673,70 @@
           "imagePosition": "center"
         }
       ]
+    },
+    {
+      "chapter": 356,
+      "sourceHash": "871b5aa6db13cc211faa27b38e5c6850645e6abde393385146cf25e52915ee24",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 177,
+          "end": 5891,
+          "clue": "And he turned aside so that she might not see him wipe his eyes.",
+          "alt": "눈물을가리려돌아앉다 — And he turned aside so that she might not see him wipe his eyes.",
+          "imageBase": "/reading-illustrations/les-miserables-film-2026/ch356-p01",
+          "imagePosition": "center"
+        }
+      ]
+    },
+    {
+      "chapter": 357,
+      "sourceHash": "34db967ae9cc9fb4a187a4271ffc494b1fc044be12efc83cc72f1e37f498b127",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 195,
+          "end": 9382,
+          "clue": "There was not a single chair of any sort.",
+          "alt": "의자가사라진방 — There was not a single chair of any sort.",
+          "imageBase": "/reading-illustrations/les-miserables-film-2026/ch357-p01",
+          "imagePosition": "center"
+        }
+      ]
+    },
+    {
+      "chapter": 359,
+      "sourceHash": "c39305ea09e072268dce16fe60d213a8bff9c151ab8b1f9db536ccb169820f4d",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 206,
+          "end": 4972,
+          "clue": "Marius had taken Cosette to his father's grave.",
+          "alt": "베르농에서함께기억하는아버지 — Marius had taken Cosette to his father's grave.",
+          "imageBase": "/reading-illustrations/les-miserables-film-2026/ch359-p01",
+          "imagePosition": "center"
+        }
+      ]
+    },
+    {
+      "chapter": 360,
+      "sourceHash": "d6b2cb1620b98fa7e879e9534eae31e257ff1b11feba994f2783c6d220549ee2",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 194,
+          "end": 3468,
+          "clue": "The plate is quite full.",
+          "alt": "가득한접시와빈물병 — The plate is quite full.",
+          "imageBase": "/reading-illustrations/les-miserables-film-2026/ch360-p01",
+          "imagePosition": "center"
+        }
+      ]
     }
   ]
 }
