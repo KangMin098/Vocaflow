@@ -1,0 +1,321 @@
+// @vitest-environment happy-dom
+// apps/web/src/components/csat/bundle/__tests__/BundleFlow.test.tsx
+//
+// 기출 묶음 화면 — 수용 #1(키보드만으로 완주, 컴포넌트 수준) · #2(세 갈래가 다르게 열린다) · 전이 제출(phase transfer + src).
+// 서버는 fetch 흉내로 대신한다. 모든 조작은 `press` — 초점을 옮기고(Tab 순서에 있는 활성 단추인지 확인) Enter 로 누른다.
+// (저장소에 @testing-library 가 없다 — happy-dom 은 단추의 Enter → click 기본 동작을 하지 않아 그 기본 동작을 같은 자리에서 낸다.)
+import { act } from 'react'
+import { createRoot, type Root } from 'react-dom/client'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+
+vi.mock('@/lib/analytics/client', () => ({ track: vi.fn() }))
+const store = vi.hoisted(() => ({ formulas: [] as unknown[] }))
+vi.mock('@/lib/csat/session/store', () => ({
+  updateDissectionRecord: async (fn: (r: { formulas: unknown[]; updatedAt: number }) => { formulas: unknown[] }) => {
+    const next = fn({ formulas: store.formulas, updatedAt: 0 })
+    store.formulas = next.formulas
+    return { record: next, saved: true }
+  },
+}))
+
+// 기기 문제지 — 읽힌 원문을 알리고, 문장 범위를 고르는 단추 하나
+vi.mock('@/components/csat/theater/ItemPaper', async () => {
+  const { useEffect } = await import('react')
+  return {
+    ItemPaper: ({ examId, no, onPassageChange, onSentenceSelect }: { examId: string; no: number; onPassageChange?: (p: unknown) => void; onSentenceSelect?: (r: { start: number; end: number }) => void }) => {
+      useEffect(() => { onPassageChange?.({ itemId: `${examId}#${no}`, passage: 'PASSAGE', status: 'ready' }) }, [examId, no])
+      return onSentenceSelect ? <button type="button" data-testid="paper-pick" onClick={() => onSentenceSelect({ start: 10, end: 20 })}>짚기</button> : null
+    },
+  }
+})
+vi.mock('@/components/csat/theater/judge-paper-pick', async (orig) => ({ ...(await orig<object>()), skeletonSentenceForRange: () => 5 }))
+
+import { track } from '@/lib/analytics/client'
+import type { TtsAdapter } from '@/lib/csat/lecture/tts'
+import type { PublicBundle } from '@/lib/csat/bundles/model'
+import { BundleFlow } from '../BundleFlow'
+
+;(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true
+
+const BUNDLE: PublicBundle = {
+  id: 'purpose-01',
+  title: '글의 목적 — 배경과 용건 가르기',
+  typeId: 'R-PURPOSE',
+  relationLabel: '글의 목적',
+  task: { prompt: '이 유형이 재는 관계는 무엇일까요?', options: ['가장 자세한 사실', '배경과 새로 요구하는 문장을 가른다', '마지막 문단 요약'] },
+  items: [
+    { id: '2026#18', slug: '2026-18', role: 'study', label: '2026 수능 18번', analysisVersion: 4, sentences: [80, 90, 70, 60, 100, 120, 80, 40, 30], judgeable: true, srcSlug: null },
+    { id: 'M2609#18', slug: 'M2609-18', role: 'study', label: '2025.09 모평 18번', analysisVersion: 4, sentences: [60, 70, 80, 90, 100, 60, 50, 40, 30], judgeable: true, srcSlug: null },
+    { id: 'M2706#18', slug: 'M2706-18', role: 'transfer', label: '2026.06 모평 18번', analysisVersion: 5, sentences: [50, 60, 70, 80, 90, 60, 50, 40], judgeable: true, srcSlug: 'M2609-18' },
+  ],
+}
+const LABELS = { background: '배경', support: '뒷받침', speech_act: '용건', closing: '맺음' }
+const NOTES: Record<string, object> = {
+  '2026#18': { itemId: '2026#18', roles: ['background', 'background', 'background', 'background', 'background', 'speech_act', 'support', 'closing', 'closing'], roleLabels: LABELS, evidence: [5, 6], lureSpots: { '1': [1], '3': [5], '4': [3, 4], '5': [2, 4] }, lureHow: { '4': '주체를 뒤집었다' }, speechAct: '요청', cue: '학교의 결정은 배경이다' },
+  'M2609#18': { itemId: 'M2609#18', roles: ['background', 'background', 'support', 'support', 'speech_act', 'support', 'closing', 'closing', 'closing'], roleLabels: LABELS, evidence: [4, 5], lureSpots: { '1': [1, 2], '3': [0, 2], '4': [0], '5': [3, 4] }, lureHow: { '4': '강사를 섭외 대상으로 주체를 뒤집었다', '5': '옮긴다는 결정을 취소로 뒤집었다' }, speechAct: '통보', cue: '좌석 부족은 원인이다' },
+  'M2706#18': { itemId: 'M2706#18', roles: ['background', 'background', 'background', 'speech_act', 'support', 'support', 'closing', 'closing'], roleLabels: LABELS, evidence: [3], lureSpots: {}, lureHow: {}, speechAct: '요청', cue: '뒷절에 요청이 붙어 있다' },
+}
+const cue = (id: string, text: string, t = 'head') => ({ id, order: 1, target: t.startsWith('sentence:') ? { kind: 'anchor', id: t } : { kind: 'analysis', id: t }, role: 'intro', segments: [{ lang: 'ko-KR', text }], est_sec: 0, pause_after_ms: 0 })
+const FRAG: Record<string, object> = {
+  open: { kind: 'open', choice: null, size: null, parts: [{ cues: [cue('c1', '여는 말')], pause: { after: 'c1', ask: 'pick-option', prompt: '결정은 무엇일까요?', options: ['배경', '할 일'], accept: 0 } }, { cues: [cue('c2', '이어서')], pause: null }] },
+  transform: { kind: 'transform', choice: null, size: null, parts: [{ cues: [cue('c1', '여기 여섯 번째 문장', 'sentence:5')], pause: { after: 'c1', ask: 'pick-sentence', prompt: '용건 문장을 짚어 보세요', accept: [5] } }, { cues: [cue('c2', '옮겼죠')], pause: null }] },
+  lure: { kind: 'lure', choice: null, size: 'short', parts: [{ cues: [cue('l1-c1', '짧은 오답')], pause: null }] },
+  contrast: { kind: 'contrast', choice: null, size: null, parts: [{ cues: [cue('c1', '두 편지를 나란히')], pause: null }] },
+}
+const CONTRAST = {
+  contrast: { same: ['앞쪽은 배경이었다'], different: ['하나는 요청, 하나는 통보'] },
+  criterion: { rule: '용건 문장 하나가 목적을 정한다', condition: '배경과 용건이 나뉜 편지', shortcut: '결론 연결어 뒤', breaks: '연결어 없이 뒷절에 요청', fallback: '받는 사람에게 새로 일어날 일인지 묻는다' },
+  roleLabels: LABELS,
+  maps: [
+    { itemId: '2026#18', roles: (NOTES['2026#18'] as { roles: string[] }).roles, evidence: [5, 6] },
+    { itemId: 'M2609#18', roles: (NOTES['M2609#18'] as { roles: string[] }).roles, evidence: [4, 5] },
+  ],
+}
+const reveal = (answer: number) => ({ gate: { answer, evidence: [], selection: null, transform_note: null }, blocks: [{ key: 'analysis:reject:4', kind: 'reject', title: '', chips: [{ text: '오답', tone: 'warn' }, { text: '주체 역전' }], body: [], quote: null }] })
+
+type Judged = { isCorrect: boolean; answer: number }
+let answers: Record<string, Judged>
+let calls: { url: string; method: string; body: Record<string, unknown> | null }[]
+const ok = (b: object) => new Response(JSON.stringify({ ok: true, ...b }), { status: 200, headers: { 'content-type': 'application/json' } })
+
+function server(url: string, init?: RequestInit): Response {
+  const method = init?.method ?? 'GET'
+  const body = init?.body ? (JSON.parse(String(init.body)) as Record<string, unknown>) : null
+  calls.push({ url, method, body })
+  const u = new URL(url, 'http://x')
+  const item = /\/api\/csat\/item\/([^/]+)\/(\w+)/.exec(u.pathname)
+  if (u.pathname.endsWith('/task')) return ok({ correct: body?.pick === 1, accept: 1, why: '목적은 받는 사람에게 일어날 일입니다' })
+  if (item && item[2] === 'reveal') return ok({ outcome: 'applied' })
+  if (item && item[2] === 'judgment') return ok({ reveal: reveal(2) })
+  if (item && item[2] === 'answer') {
+    const a = answers[item[1]]
+    return ok({ stored: true, isCorrect: a.isCorrect, choice: body?.choice, evidenceSentence: body?.evidenceSentence, evidenceMatch: a.isCorrect, reveal: reveal(a.answer) })
+  }
+  if (u.pathname.endsWith('/reveal') && u.searchParams.get('part') === 'contrast') return ok({ contrast: CONTRAST })
+  if (u.pathname.endsWith('/reveal')) {
+    const id = BUNDLE.items.find((x) => x.slug === u.searchParams.get('item'))!.id
+    return ok({ reveal: NOTES[id] })
+  }
+  if (u.pathname.endsWith('/lecture')) return ok({ fragment: FRAG[u.searchParams.get('kind')!] })
+  return new Response('{}', { status: 404 })
+}
+
+const instant = async (): Promise<TtsAdapter> => ({
+  kind: 'silent',
+  leadMs: 0,
+  speak: async () => ({ completed: true, cancelled: false, errors: [], spoken: 1, planned: 1 }),
+  pause() {},
+  resume() {},
+  cancel() {},
+  setRate() {},
+})
+
+let root: Root | null = null
+let host: HTMLDivElement | null = null
+beforeEach(() => {
+  answers = {}
+  calls = []
+  store.formulas = []
+  vi.stubGlobal('fetch', vi.fn(async (url: string, init?: RequestInit) => server(url, init)))
+  vi.mocked(track).mockClear()
+})
+afterEach(() => {
+  act(() => root?.unmount())
+  host?.remove()
+  root = null
+  vi.unstubAllGlobals()
+})
+
+function mount(paperCatalog: unknown = null) {
+  host = document.createElement('div')
+  document.body.appendChild(host)
+  root = createRoot(host)
+  act(() => root!.render(<BundleFlow bundle={BUNDLE} signedIn makeAdapter={instant} paperCatalog={paperCatalog as never} />))
+}
+const q = (id: string) => host!.querySelector<HTMLElement>(`[data-testid="${id}"]`)
+const flush = () => act(async () => { await new Promise((r) => setTimeout(r, 0)) })
+async function until(id: string) {
+  for (let i = 0; i < 60; i += 1) {
+    if (q(id)) return q(id)!
+    await flush()
+  }
+  throw new Error(`안 보임: ${id} (지금 장면 ${q('bundle-flow')?.dataset.stage})`)
+}
+/** 키보드로 누른다 — 초점이 갈 수 있는 활성 단추 · 링크여야 한다 */
+async function press(id: string) {
+  const el = await until(id)
+  expect(['BUTTON', 'A']).toContain(el.tagName)
+  expect((el as HTMLButtonElement).disabled ?? false).toBe(false)
+  expect(Number(el.getAttribute("tabindex") ?? 0)).toBeGreaterThanOrEqual(0)
+  el.focus()
+  expect(document.activeElement).toBe(el)
+  await act(async () => {
+    el.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }))
+    el.click()
+    el.dispatchEvent(new KeyboardEvent('keyup', { key: 'Enter', bubbles: true }))
+  })
+  await flush()
+}
+async function toFirstItem() {
+  mount()
+  await press('bundle-task-1')
+  expect(q('bundle-task-feedback')!.textContent).toContain('목적은 받는 사람에게')
+  await press('bundle-start')
+  await until('bundle-item-0')
+}
+async function judge(choice: number, sentence: number, confidence: 'sure' | 'unsure' | 'guess' | null) {
+  await press(`judge-choice-${choice}`)
+  await press(`judge-sentence-${sentence}`)
+  if (confidence) await press(`judge-confidence-${confidence}`)
+  await press('judge-submit')
+}
+/** 같이 가는 강의를 끝까지 — 멈춤 둘(고르기 · 짚기)에 답하며 */
+async function walkGuided() {
+  await press('bundle-lecture-start')
+  await until('bundle-lecture-pause')
+  expect(q('bundle-lecture-pause')!.dataset.ask).toBe('pick-option')
+  await press('bundle-lecture-pause-opt-1')
+  expect(q('bundle-lecture-pause-feedback')!.textContent).not.toMatch(/틀렸|오답|점/)
+  await press('bundle-lecture-continue')
+  await until('bundle-lecture-pause-map')
+  await press('bundle-lecture-pause-map-s5')
+  expect(q('bundle-lecture-pause-feedback')!.textContent).toContain('그 자리예요')
+  await press('bundle-lecture-continue')
+  await until('bundle-lecture-done')
+}
+
+describe('기출 묶음 — 키보드만으로 완주', () => {
+  it('시작 → 과제 → 문항1(같이 가는 길) → 문항2(대조 길) → 대조 장 → 전이 → 마침', async () => {
+    answers = { 'M2609-18': { isCorrect: false, answer: 2 }, 'M2706-18': { isCorrect: true, answer: 2 } }
+    await toFirstItem()
+    // 정답 자료는 판단 전에 받지 않는다
+    expect(calls.some((c) => c.url.includes('/api/csat/bundle/purpose-01/reveal'))).toBe(false)
+    expect(q('bundle-recommend')).not.toBeNull()
+
+    // 문항 1 — 권한 대로 같이 가는 길(판단 없이 = viewed_first 열람 → 정답 요청)
+    await press('bundle-recommend-guided')
+    await until('bundle-guided')
+    expect(q('bundle-item-0')!.dataset.path).toBe('guided')
+    expect(calls.find((c) => c.url === '/api/csat/item/2026-18/reveal')?.body).toMatchObject({ help: 'viewed_first' })
+    expect(calls.find((c) => c.url === '/api/csat/item/2026-18/judgment')?.body).toMatchObject({ analysisVersion: 4, source: 'judgment_scene' })
+    await walkGuided()
+    expect(q('bundle-answer')!.textContent).toContain('②')
+    await press('bundle-next')
+
+    // 문항 2 — ④ 를 헷갈린 채 골랐다 → 대조 길: 비튼 자리를 먼저 짚고 나서 비튼 방식 · 함정 이름
+    await until('bundle-item-1')
+    expect(q('bundle-recommend')).toBeNull()
+    await judge(4, 3, 'unsure')
+    await until('bundle-contrast-ask')
+    expect(q('bundle-lure-how')).toBeNull()
+    expect(q('bundle-contrast-map-tag-4')!.textContent).toBe('')
+    await press('bundle-contrast-map-s0')
+    expect(q('bundle-contrast-reveal')!.dataset.hit).toBe('true')
+    expect(q('bundle-lure-how')!.textContent).toContain('주체를 뒤집었다')
+    expect(q('bundle-trap-name')!.textContent).toBe('주체 역전')
+    expect(q('bundle-contrast-map-tag-4')!.textContent).toContain('용건')
+    await press('bundle-next')
+
+    // 대조 장 — 겹쳐 보기 → 같았던 것 · 달랐던 것 · 기준 → 내 기준에 넣기
+    await until('bundle-overlay-go')
+    expect(q('bundle-criterion')).toBeNull()
+    await press('bundle-overlay-go')
+    expect(q('bundle-overlay')!.dataset.overlaid).toBe('true')
+    expect(q('bundle-criterion')!.textContent).toContain('깨지면 돌아갈 원리')
+    await press('bundle-criterion-save')
+    expect(q('bundle-criterion-saved')).not.toBeNull()
+    expect(store.formulas).toHaveLength(1)
+    expect(store.formulas[0]).toMatchObject({ text: '용건 문장 하나가 목적을 정한다', conditions: '배경과 용건이 나뉜 편지', sources: ['2026#18', 'M2609#18'] })
+    await press('bundle-to-transfer')
+
+    // 전이 — 혼자(강의 없음 · 확신도 칸 없음) → phase transfer + src
+    await until('bundle-transfer')
+    expect(q('bundle-lecture-start')).toBeNull()
+    expect(q('judge-confidence-sure')).toBeNull()
+    const lectureCallsBefore = calls.filter((c) => c.url.includes('/lecture') && c.url.includes('M2706')).length
+    await judge(2, 3, null)
+    const sent = calls.find((c) => c.url === '/api/csat/item/M2706-18/answer')!
+    expect(sent.body).toMatchObject({ phase: 'transfer', src: 'M2609-18', choice: 2, evidenceSentence: 3, analysisVersion: 5 })
+    expect(lectureCallsBefore).toBe(0)
+    await until('bundle-transfer-result')
+    expect(q('bundle-transfer')!.dataset.outcome).toBe('held')
+    expect(q('bundle-transfer-result')!.textContent).not.toMatch(/점수|정답률|\d+\s*%/)
+    await press('bundle-finish-go')
+
+    await until('bundle-finish')
+    expect(q('bundle-finish-criterion')!.textContent).toContain('용건 문장 하나가 목적을 정한다')
+    expect(q('bundle-finish-criteria')!.getAttribute('href')).toBe('/csat/criteria')
+    // 장면이 바뀌면 제목에 초점
+    expect(document.activeElement).toBe(q('bundle-stage-title'))
+    const steps = vi.mocked(track).mock.calls.map((c) => (c[0] as { name: string; props: { step: string } }).props.step)
+    expect(steps).toEqual(expect.arrayContaining(['start', 'task', 'skip', 'path', 'pause', 'judge', 'lure_tap', 'overlay', 'criterion_saved', 'transfer', 'finish']))
+  })
+})
+
+describe('세 갈래가 실제로 다르게 열린다', () => {
+  it('맞음 + 확실 → 빠른 길: 짚기 없이 근거 → 정답 변환이 바로', async () => {
+    answers = { '2026-18': { isCorrect: true, answer: 2 } }
+    await toFirstItem()
+    await judge(2, 5, 'sure')
+    await until('bundle-fast')
+    expect(q('bundle-item-0')!.dataset.path).toBe('fast')
+    expect(q('bundle-transform')).not.toBeNull()
+    expect(q('bundle-contrast-ask')).toBeNull()
+    expect(q('bundle-guided')).toBeNull()
+    expect(q('bundle-map-tag-5')!.textContent).toContain('근거')
+  })
+
+  it('틀림 → 대조 길: 짚기 전에는 비튼 방식 · 함정 이름 · 역할이 없다', async () => {
+    answers = { '2026-18': { isCorrect: false, answer: 2 } }
+    await toFirstItem()
+    await judge(4, 1, 'sure')
+    await until('bundle-contrast-ask')
+    expect(q('bundle-item-0')!.dataset.path).toBe('contrast')
+    expect(q('bundle-contrast-ask')!.textContent).toContain('④')
+    expect(q('bundle-lure-how')).toBeNull()
+    expect(q('bundle-trap-name')).toBeNull()
+    expect(q('bundle-transform')).toBeNull()
+    await press('bundle-contrast-map-s8')
+    expect(q('bundle-contrast-reveal')!.dataset.hit).toBe('false')
+    expect(q('bundle-contrast-reveal')!.textContent).toContain('점선')
+    expect(q('bundle-contrast-map-s3')!.dataset.lure).toBe('true')
+    expect(q('bundle-transform')).not.toBeNull()
+  })
+
+  it('찍음 → 같이 가는 길: 강의가 앞에서 끌고 멈춤에서 묻는다', async () => {
+    answers = { '2026-18': { isCorrect: true, answer: 2 } }
+    await toFirstItem()
+    await judge(2, 5, 'guess')
+    await until('bundle-guided')
+    expect(q('bundle-item-0')!.dataset.path).toBe('guided')
+    expect(q('bundle-transform')).toBeNull()
+    await walkGuided()
+    expect(q('bundle-transform')).not.toBeNull()
+    expect(calls.filter((c) => c.url.includes('/lecture')).map((c) => new URL(c.url, 'http://x').searchParams.get('kind'))).toEqual(['open', 'transform', 'lure'])
+  })
+})
+
+describe('원문 곁판', () => {
+  it('곁판 없이(카탈로그 없음)도 판단 → 길이 열린다', async () => {
+    answers = { '2026-18': { isCorrect: true, answer: 2 } }
+    await toFirstItem()
+    expect(q('bundle-paper')).toBeNull()
+    await judge(2, 5, 'sure')
+    await until('bundle-fast')
+  })
+
+  it('문제지에서 고른 문장이 근거 문장으로 제출된다', async () => {
+    answers = { '2026-18': { isCorrect: true, answer: 2 } }
+    mount({ items: [], exams: [] })
+    await press('bundle-task-1')
+    await press('bundle-start')
+    await until('bundle-item-0')
+    expect(q('bundle-paper')).not.toBeNull()
+    await press('paper-pick')
+    await press('judge-choice-2')
+    await press('judge-confidence-sure')
+    await press('judge-submit')
+    await until('bundle-fast')
+    expect(calls.find((c) => c.url === '/api/csat/item/2026-18/answer')?.body).toMatchObject({ choice: 2, evidenceSentence: 5 })
+  })
+})

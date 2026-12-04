@@ -219,6 +219,17 @@ export const LEARNER_ROUTES: LearnerRoute[] = [
     kind: 'lab',
     section: '학습 관리',
   },
+  // 기출 묶음 샘플(2026-12-04 · docs/csat-learner/CSAT_LEARNER_SAMPLE_TASK.md) — `CSAT_BUNDLE_SAMPLES=1` 스위치 뒤(꺼지면 404). 들어오는 링크가 없다 — 그래서 `lab`.
+  {
+    path: '/csat/bundle/[id]',
+    screen: 'csat-bundle',
+    label: '기출 묶음',
+    says: '같은 설계의 두 문항을 먼저 판단하고 겹쳐 본 뒤, 기준을 새 문항에 혼자 써 본다(스위치 뒤).',
+    group: 'app',
+    kind: 'lab',
+    dynamic: true,
+    section: '학습 관리',
+  },
   // 내 기준 모아 보기(B3 · 2026-11-22) — `CSAT_ANALYSIS_V2` 스위치 뒤. 같은 까닭으로 `lab`.
   {
     path: '/csat/criteria',

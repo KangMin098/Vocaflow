@@ -89,6 +89,10 @@ const PUBLIC: ReadonlyArray<{ route: string; why: string }> = [
   { route: 'csat/diagnosis/sessions', why: '영어 진단 — 본인 시험 기록(OMR) 저장·채점. 로그인 확인은 라우트 안, 점수는 서버가 매긴다' },
   { route: 'csat/item/[slug]/task', why: '문항 확인 과제 응답 — 로그인 확인은 라우트 안(learnerContext), userId 는 세션에서만 · 채점 · 채택 사슬 게이트는 서버(product-server)' },
   { route: 'csat/item/[slug]/reveal', why: '해설 극장 공개를 서버 학습 세션에 남김(시도 아님) — 로그인 확인은 라우트 안(learnerContext), userId · 합성 여부는 세션에서만' },
+  // 기출 묶음 샘플(CSAT_BUNDLE_SAMPLES 스위치 뒤 · 꺼지면 404) — bundleRouteContext 가 auth.getUser() 로 401, 정답 자료는 본인 RLS 노출 원장(answer_direct) 확인 뒤에만(fail-closed 403)
+  { route: 'csat/bundle/[id]/reveal', why: '묶음 문항 메모 · 대조 장 — 로그인 확인은 라우트 안(bundleRouteContext), 정답 자료는 본인 answer_direct 노출 원장 뒤에만 · 조회 실패는 403' },
+  { route: 'csat/bundle/[id]/lecture', why: '묶음 강의 조각 — 로그인 확인은 라우트 안(bundleRouteContext), open 외 조각 · 멈춤 정답은 본인 answer_direct 노출 원장 뒤에만' },
+  { route: 'csat/bundle/[id]/task', why: '묶음 과제 특정 보기 판정 — 로그인 확인은 라우트 안(bundleRouteContext), 기록 없음 · 문항 정답과 무관' },
   { route: 'csat/diagnosis/map/goal', why: '학습 지도 — 본인 목표 점수(0~100). 로그인 확인은 라우트 안(learnerContext), userId 는 세션에서만 온다' },
   { route: 'csat/item/[slug]/structure', why: '글 전체 구조 예측 대조 — 로그인 확인은 라우트 안(learnerContext), Reveal Gate fail-closed · 판정은 서버가 검수 주석과 대조 · 기록은 지도 근거 키 밖' },
   { route: 'csat/delivery/bind', why: '결속 복구 — 로그인 확인은 라우트 안(learnerContext), 학습자 세션으로 본인 납품 · 시도만 · 판정은 bindDeliveryAttempt + DB(FI-001)' },
