@@ -2,11 +2,11 @@
   "bookId": "a050fbbd-8d81-41c9-8b3c-fdfa066b071d",
   "productionCoverage": {
     "complete": false,
-    "acceptedCuts": 23,
+    "acceptedCuts": 27,
     "plannedStoryPages": 118,
     "frontmatterPages": 1,
     "sourceUnits": 23,
-    "completedStoryChapters": 5,
+    "completedStoryChapters": 6,
     "totalStories": 22,
     "registeredStatus": "curating",
     "copyrightSafeInKr": false,
@@ -253,6 +253,49 @@
           "alt": "가을 연못가에 앉은 고테이가 물 위의 잎에 올라탄 작은 거미를 유심히 바라본다.",
           "imagePosition": "center",
           "imageBase": "/reading-illustrations/japanese-fairy-tales/t05-p02"
+        }
+      ]
+    },
+    {
+      "chapter": 21,
+      "sourceHash": "1a5f8fc00c5a2d92acc2a6bd6e36f2931dbaba82d7197080ef9728852e6e65a2",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 1,
+          "start": 0,
+          "end": 3560,
+          "clue": "the four comrades wrote their names on a piece of paper.",
+          "alt": "와타나베와 네 동료가 탁자에 둘러앉고, 한 동료가 증표로 삼을 종이에 붓으로 이름을 쓴다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/japanese-fairy-tales/t20-p01"
+        },
+        {
+          "number": 2,
+          "start": 3562,
+          "end": 6764,
+          "clue": "He fastened the piece of paper, signed by all his four companions, on the gate,",
+          "alt": "폭풍우 속에서 말을 탄 와타나베가 라쇼몽 문에 종이를 붙인다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/japanese-fairy-tales/t20-p02"
+        },
+        {
+          "number": 3,
+          "start": 6766,
+          "end": 10050,
+          "clue": "Watanabe was very troubled at the old woman's pleading, but he still persisted in refusing.",
+          "alt": "와타나베가 손바닥을 들어 노파의 간청을 거절하고, 노파는 두 손을 무릎 위에 모은 채 앉아 있다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/japanese-fairy-tales/t20-p03"
+        },
+        {
+          "number": 4,
+          "start": 10052,
+          "end": 11419,
+          "clue": "the ogre sprang up to the ceiling, and bursting through the roof,\ndisappeared in the mist and clouds.",
+          "alt": "와타나베가 아래에서 바라보는 가운데 거대한 도깨비가 지붕을 뚫고 안개 속으로 뛰어오른다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/japanese-fairy-tales/t20-p04"
         }
       ]
     }
