@@ -1,3 +1,4 @@
+- 레 미제라블 영화판: 344–355장 독립 검수 12컷을 기존 342장·343컷 정의를 보존해 추가. 동일 판본의 검수 자산과 286 거부, 전체 본문·문장 ID·진도·DB 상태 보존.
 - 본문 삽화: 검증된 WebP를 해시 주소의 R2 CDN으로 제공할 수 있게 하고, 도서 DB의 경로 연결과 미이전 정적 이미지 경로를 지원.
 - LCP 소싱 마무리: 본문 접근이 막힌 StoryWeaver·Bloom 카탈로그 행을 권리 hold(후보 제외), 관리자 카탈로그 소스 필터에 GDL·Book Dash·Bloom, `catalog-appeal-filler` Codex 짝, 관리자 카탈로그·소싱 요청 스모크(`lcp-catalog-admin.live`), 소싱 정본을 LIBRARY_PIPELINE 으로 모으고 지시 파일 archive.
 - Lit2Go 소스 제거(사이트 500 지속, 사용자 결정): 수집기·ingester·관리자 필터·소싱/카탈로그 분기 삭제, source CHECK 에서 lit2go 제거(`20261204180000_lcp_remove_lit2go_source`).
