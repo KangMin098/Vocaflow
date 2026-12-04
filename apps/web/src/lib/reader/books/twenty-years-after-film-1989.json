@@ -2684,6 +2684,391 @@
       ]
     },
     {
+      "chapter": 63,
+      "sourceHash": "89b6545340dac643e8200118f62935f940704054bcf42aad40bc5705a949bd44",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 1,
+          "start": 0,
+          "end": 3686,
+          "clue": "whose face betrayed all those emotions",
+          "alt": "방청석에서 격해진 아토스를 걱정스럽게 살피며 자제를 당부하는 다르타냥",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/twenty-years-after-film-1989/ch63-p01",
+          "castVersion": 78,
+          "castIds": [
+            "d-artagnan",
+            "athos"
+          ]
+        },
+        {
+          "number": 2,
+          "start": 3690,
+          "end": 7390,
+          "clue": "The feather in\r\nhis hat",
+          "alt": "엄숙한 법정에서도 왕의 값비싼 모자 깃털에 감탄하는 포르토스와 곁의 아라미스",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/twenty-years-after-film-1989/ch63-p02",
+          "castVersion": 78,
+          "castIds": [
+            "porthos",
+            "aramis",
+            "charles-i"
+          ]
+        },
+        {
+          "number": 3,
+          "start": 7394,
+          "end": 11011,
+          "clue": "Then rising, with his head still covered",
+          "alt": "모자를 벗지 않은 채 일어나 재판할 권한을 묻는 찰스 1세",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/twenty-years-after-film-1989/ch63-p03",
+          "castVersion": 78,
+          "castIds": [
+            "charles-i"
+          ]
+        },
+        {
+          "number": 4,
+          "start": 11015,
+          "end": 14594,
+          "clue": "touching it with the cane",
+          "alt": "법정 출구의 도끼를 작은 지팡이로 가볍게 건드리고 지나가는 왕",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/twenty-years-after-film-1989/ch63-p04",
+          "castVersion": 78,
+          "castIds": [
+            "charles-i"
+          ]
+        },
+        {
+          "number": 5,
+          "start": 14598,
+          "end": 16223,
+          "clue": "entertain no further doubts about\r\nme",
+          "alt": "강변에서 아토스에게 왕에 관한 일은 맡겠다고 단호히 말하는 다르타냥",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/twenty-years-after-film-1989/ch63-p05",
+          "castVersion": 78,
+          "castIds": [
+            "d-artagnan",
+            "athos",
+            "porthos"
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 64,
+      "sourceHash": "0f011f6daf45abcb9aa658d9801017b338817a979ae56ec9f10e5a892076c0c7",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 1,
+          "start": 0,
+          "end": 3970,
+          "clue": "bowed his head upon his hand",
+          "alt": "두 촛불만 남은 방에서 손에 머리를 기댄 채 홀로 생각에 잠긴 왕",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/twenty-years-after-film-1989/ch64-p01",
+          "castVersion": 78,
+          "castIds": [
+            "charles-i"
+          ]
+        },
+        {
+          "number": 2,
+          "start": 3974,
+          "end": 7826,
+          "clue": "Aramis\r\nplaced his finger on his lips",
+          "alt": "주교의 옷을 입고 나타나 입술에 손가락을 대는 아라미스와 놀란 왕",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/twenty-years-after-film-1989/ch64-p02",
+          "castVersion": 78,
+          "castIds": [
+            "aramis",
+            "charles-i"
+          ]
+        },
+        {
+          "number": 3,
+          "start": 7830,
+          "end": 11304,
+          "clue": "pressed it to his heart",
+          "alt": "아라미스의 손을 잡아 가슴에 대며 감사를 전하는 찰스 1세",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/twenty-years-after-film-1989/ch64-p03",
+          "castVersion": 78,
+          "castIds": [
+            "aramis",
+            "charles-i"
+          ]
+        },
+        {
+          "number": 4,
+          "start": 11308,
+          "end": 15272,
+          "clue": "and\r\nhere's the key",
+          "alt": "동료들에게 지하실 열쇠를 보여 주며 시간을 벌 방법을 설명하는 다르타냥",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/twenty-years-after-film-1989/ch64-p04",
+          "castVersion": 78,
+          "castIds": [
+            "d-artagnan",
+            "athos",
+            "aramis",
+            "porthos"
+          ]
+        },
+        {
+          "number": 5,
+          "start": 15276,
+          "end": 15875,
+          "clue": "workmen's clothes",
+          "alt": "목수 옷으로 갈아입고 각자 연장 하나씩을 맡아 나서는 네 친구",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/twenty-years-after-film-1989/ch64-p05",
+          "castVersion": 78,
+          "castIds": [
+            "athos",
+            "porthos",
+            "aramis",
+            "d-artagnan"
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 65,
+      "sourceHash": "0895a81f3387623903cf145fb2769cfd007b295286f96ade9c976ebbb5e60006",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 1,
+          "start": 0,
+          "end": 3844,
+          "clue": "placed his finger on his lips",
+          "alt": "발판 위에서 돌을 치우던 아토스가 입술에 손가락을 대어 정체를 알리는 밤",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/twenty-years-after-film-1989/ch65-p01",
+          "castVersion": 79,
+          "castIds": [
+            "athos",
+            "porthos"
+          ]
+        },
+        {
+          "number": 2,
+          "start": 3848,
+          "end": 7510,
+          "clue": "embraced him",
+          "alt": "숨을 틈의 벽 구멍 앞에서 아라미스를 끌어안고 작별하는 아토스",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/twenty-years-after-film-1989/ch65-p02",
+          "castVersion": 79,
+          "castIds": [
+            "athos",
+            "aramis"
+          ]
+        },
+        {
+          "number": 3,
+          "start": 7514,
+          "end": 11175,
+          "clue": "Charles perceived it and took his hand.",
+          "alt": "희망이 무너져 탁자에 기댄 아라미스의 손을 잡고 오히려 용기를 주는 왕",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/twenty-years-after-film-1989/ch65-p03",
+          "castVersion": 79,
+          "castIds": [
+            "charles-i",
+            "aramis"
+          ]
+        },
+        {
+          "number": 4,
+          "start": 11179,
+          "end": 12043,
+          "clue": "kneeling humbly before him",
+          "alt": "앉아 있는 주교 앞에 무릎을 꿇고 고백을 시작하는 찰스 1세",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/twenty-years-after-film-1989/ch65-p04",
+          "castVersion": 79,
+          "castIds": [
+            "charles-i",
+            "juxon"
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 66,
+      "sourceHash": "11aaa8963b38559157d36a7cb76acccc2ec817eda82b28f6e1c9731df6cb373b",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 1,
+          "start": 0,
+          "end": 3415,
+          "clue": "Peeping out from the\r\ndrapery",
+          "alt": "검은 천을 조금 젖히고 광장에 모인 사람들과 병사들을 살피는 아토스",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/twenty-years-after-film-1989/ch66-p01",
+          "castVersion": 79,
+          "castIds": [
+            "athos"
+          ]
+        },
+        {
+          "number": 2,
+          "start": 3419,
+          "end": 6906,
+          "clue": "he placed it in the hands of the priest",
+          "alt": "아라미스에게 보석 장식을 맡기고 작은 십자가는 자기 손에 남기는 왕",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/twenty-years-after-film-1989/ch66-p02",
+          "castVersion": 79,
+          "castIds": [
+            "charles-i",
+            "aramis"
+          ]
+        },
+        {
+          "number": 3,
+          "start": 6910,
+          "end": 9571,
+          "clue": "chilled with\r\nterror",
+          "alt": "발판 아래에서 왕의 마지막 부탁을 듣고 얼어붙은 목소리로 작별하는 아토스",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/twenty-years-after-film-1989/ch66-p03",
+          "castVersion": 79,
+          "castIds": [
+            "athos"
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 67,
+      "sourceHash": "0845feda2d69f9ae7d68531af485cc63074ce8b472387fbd0d6480c2182d19b0",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 1,
+          "start": 0,
+          "end": 3528,
+          "clue": "the cross I took from his hand",
+          "alt": "숙소로 돌아온 아라미스가 왕의 별 장식과 십자가를 아토스가 내민 천에 놓는 순간",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/twenty-years-after-film-1989/ch67-p01",
+          "castVersion": 79,
+          "castIds": [
+            "athos",
+            "aramis"
+          ]
+        },
+        {
+          "number": 2,
+          "start": 3532,
+          "end": 7044,
+          "clue": "for you must have suffered much",
+          "alt": "아토스의 고통을 알아주며 먼저 손을 내미는 다르타냥",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/twenty-years-after-film-1989/ch67-p02",
+          "castVersion": 79,
+          "castIds": [
+            "d-artagnan",
+            "athos"
+          ]
+        },
+        {
+          "number": 3,
+          "start": 7048,
+          "end": 10642,
+          "clue": "girded on their swords",
+          "alt": "다시 검을 차고 큰 망토에 몸을 감싼 채 눈 내리는 밤거리로 나서는 네 친구",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/twenty-years-after-film-1989/ch67-p03",
+          "castVersion": 79,
+          "castIds": [
+            "d-artagnan",
+            "athos",
+            "aramis",
+            "porthos"
+          ]
+        },
+        {
+          "number": 4,
+          "start": 10646,
+          "end": 13797,
+          "clue": "seizing his master's\r\nhand",
+          "alt": "주인의 손을 붙잡고 본 사람의 정체를 전하는 그리모와 이마를 짚는 아토스",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/twenty-years-after-film-1989/ch67-p04",
+          "castVersion": 79,
+          "castIds": [
+            "grimaud",
+            "athos",
+            "d-artagnan"
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 68,
+      "sourceHash": "d191512e2a685c2533bafee4e220aefe83c70ee1b0698a09c0b271babb9cdf22",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 1,
+          "start": 0,
+          "end": 3728,
+          "clue": "look fixedly at Mordaunt",
+          "alt": "한 등불 아래에서 속내를 읽으려는 크롬웰과 표정을 잠그는 모르던트",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/twenty-years-after-film-1989/ch68-p01",
+          "castVersion": 79,
+          "castIds": [
+            "oliver-cromwell",
+            "young-augustine"
+          ]
+        },
+        {
+          "number": 2,
+          "start": 3732,
+          "end": 7224,
+          "clue": "concealed by the tapestry",
+          "alt": "태피스트리 뒤의 숨은 문을 열고 사라지는 크롬웰과 방에 남은 모르던트",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/twenty-years-after-film-1989/ch68-p02",
+          "castVersion": 79,
+          "castIds": [
+            "oliver-cromwell",
+            "young-augustine"
+          ]
+        },
+        {
+          "number": 3,
+          "start": 7228,
+          "end": 10086,
+          "clue": "Athos alone kept away",
+          "alt": "모르던트를 둘러앉은 세 친구와 멀찍이 떨어진 아토스, 차분하게 말을 여는 다르타냥",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/twenty-years-after-film-1989/ch68-p03",
+          "castVersion": 79,
+          "castIds": [
+            "d-artagnan",
+            "porthos",
+            "aramis",
+            "athos",
+            "young-augustine"
+          ]
+        }
+      ]
+    },
+    {
       "chapter": 69,
       "sourceHash": "f458e1793627695584940a82da11903f13ae46a7c7c20f5c9088e1b382d2001e",
       "basis": "typeset",
@@ -3649,6 +4034,253 @@
           "castIds": [
             "athos",
             "mazarin"
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 88,
+      "sourceHash": "c6ccb87d251464648c8404ea89fceb19c962c7e2f97b339204361d5507806aea",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 1,
+          "start": 0,
+          "end": 3642,
+          "clue": "He pressed the hand of the lord of Pierrefonds",
+          "alt": "달타냥이 임무를 맡긴 포르토스의 손을 굳게 잡는다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/twenty-years-after-film-1989/ch88-p01",
+          "castVersion": 79,
+          "castIds": [
+            "d-artagnan",
+            "porthos"
+          ]
+        },
+        {
+          "number": 2,
+          "start": 3646,
+          "end": 7261,
+          "clue": "I give you my word that\r\nyou will find the cardinal where you leave him.",
+          "alt": "아토스가 가슴에 손을 얹어 약속하고 달타냥이 듣는다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/twenty-years-after-film-1989/ch88-p02",
+          "castVersion": 79,
+          "castIds": [
+            "d-artagnan",
+            "athos"
+          ]
+        },
+        {
+          "number": 3,
+          "start": 7265,
+          "end": 10960,
+          "clue": "having fallen on his knees presented to her the cardinal's\r\nletter",
+          "alt": "달타냥이 앉아 있는 왕비 앞에 무릎을 꿇고 추기경의 편지를 내민다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/twenty-years-after-film-1989/ch88-p03",
+          "castVersion": 79,
+          "castIds": [
+            "d-artagnan",
+            "anne-of-austria"
+          ]
+        },
+        {
+          "number": 4,
+          "start": 10964,
+          "end": 14678,
+          "clue": "a heart devoted to you",
+          "alt": "달타냥이 가슴에 손을 대고 호소하며 왕비가 엄숙하게 듣는다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/twenty-years-after-film-1989/ch88-p04",
+          "castVersion": 79,
+          "castIds": [
+            "d-artagnan",
+            "anne-of-austria"
+          ]
+        },
+        {
+          "number": 5,
+          "start": 14682,
+          "end": 18300,
+          "clue": "a document, which she filled up and signed.",
+          "alt": "왕비가 탁자에서 깃펜으로 문서에 서명한다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/twenty-years-after-film-1989/ch88-p05",
+          "castVersion": 79,
+          "castIds": [
+            "d-artagnan",
+            "anne-of-austria"
+          ]
+        },
+        {
+          "number": 6,
+          "start": 18304,
+          "end": 22083,
+          "clue": "Here goes the barony.",
+          "alt": "왕비가 고개를 숙인 달타냥에게 작성한 문서를 건넨다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/twenty-years-after-film-1989/ch88-p06",
+          "castVersion": 79,
+          "castIds": [
+            "d-artagnan",
+            "anne-of-austria"
+          ]
+        },
+        {
+          "number": 7,
+          "start": 22087,
+          "end": 25984,
+          "clue": "take and keep this ring in\r\nremembrance of me.",
+          "alt": "눈물짓는 왕비가 달타냥의 펼친 손에 흰 보석 반지를 건네려 한다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/twenty-years-after-film-1989/ch88-p07",
+          "castVersion": 79,
+          "castIds": [
+            "d-artagnan",
+            "anne-of-austria"
+          ]
+        },
+        {
+          "number": 8,
+          "start": 25988,
+          "end": 27447,
+          "clue": "the coadjutor spent with them a part of the\r\nnight.",
+          "alt": "곤디가 밤의 탁자에 앉고 로슈포르와 모자 든 마이야르가 양옆에 선다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/twenty-years-after-film-1989/ch88-p08",
+          "castVersion": 79,
+          "castIds": [
+            "gondy",
+            "rochefort",
+            "maillard"
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 89,
+      "sourceHash": "12d527fc44db534257614494c4edf4059e4af3fc270188c27b118ea6f1da8c87",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 1,
+          "start": 0,
+          "end": 3659,
+          "clue": "Madame de Longueville was persuaded.",
+          "alt": "아라미스가 앉아 있는 롱그빌 부인을 설득한다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/twenty-years-after-film-1989/ch89-p01",
+          "castVersion": 79,
+          "castIds": [
+            "aramis",
+            "longueville"
+          ]
+        },
+        {
+          "number": 2,
+          "start": 3663,
+          "end": 7442,
+          "clue": "The royal procession set out for Paris.",
+          "alt": "말을 탄 달타냥과 포르토스가 새벽의 왕실 마차 행렬을 호위한다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/twenty-years-after-film-1989/ch89-p02",
+          "castVersion": 79,
+          "castIds": [
+            "d-artagnan",
+            "porthos"
+          ]
+        },
+        {
+          "number": 3,
+          "start": 7446,
+          "end": 11371,
+          "clue": "I have not said good-morning to you",
+          "alt": "소년 왕이 마차 창에서 달타냥에게 인사한다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/twenty-years-after-film-1989/ch89-p03",
+          "castVersion": 79,
+          "castIds": [
+            "d-artagnan",
+            "louis-xiv"
+          ]
+        },
+        {
+          "number": 4,
+          "start": 11375,
+          "end": 15037,
+          "clue": "Rochefort extended his hand to D'Artagnan, who took it.",
+          "alt": "흰 머리의 로슈포르가 내민 손을 달타냥이 무릎을 꿇고 잡는다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/twenty-years-after-film-1989/ch89-p04",
+          "castVersion": 79,
+          "castIds": [
+            "d-artagnan",
+            "rochefort"
+          ]
+        },
+        {
+          "number": 5,
+          "start": 15041,
+          "end": 18592,
+          "clue": "found it full of gold.",
+          "alt": "어린 프리케가 무거운 가죽 주머니를 받쳐 열고 안의 금화를 발견한다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/twenty-years-after-film-1989/ch89-p05",
+          "castVersion": 79,
+          "castIds": [
+            "friquet"
+          ]
+        },
+        {
+          "number": 6,
+          "start": 18596,
+          "end": 20142,
+          "clue": "to recall where I had seen that",
+          "alt": "식사 뒤 계단을 내려가는 포르토스가 기억을 더듬으며 이마를 짚는다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/twenty-years-after-film-1989/ch89-p06",
+          "castVersion": 79,
+          "castIds": [
+            "d-artagnan",
+            "porthos"
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 90,
+      "sourceHash": "68e82a4e5fb5d1a0a35fa738f74102da18e06f46d5e2d836532b3a3a5e894afc",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 1,
+          "start": 0,
+          "end": 3596,
+          "clue": "The four friends embraced with tears in their eyes.",
+          "alt": "네 친구가 눈물 어린 얼굴로 어깨와 팔을 맞잡고 작별한다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/twenty-years-after-film-1989/ch90-p01",
+          "castVersion": 79,
+          "castIds": [
+            "d-artagnan",
+            "porthos",
+            "athos",
+            "aramis"
+          ]
+        },
+        {
+          "number": 2,
+          "start": 3600,
+          "end": 4288,
+          "clue": "reserve my old room on the fifth story for\r\nme",
+          "alt": "달타냥이 마들렌에게 계단 위의 예전 방을 부탁한다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/twenty-years-after-film-1989/ch90-p02",
+          "castVersion": 79,
+          "castIds": [
+            "d-artagnan",
+            "madeleine"
           ]
         }
       ]
