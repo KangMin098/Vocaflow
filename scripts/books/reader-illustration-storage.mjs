@@ -1,6 +1,6 @@
 // scripts/books/reader-illustration-storage.mjs
 import { createHash } from 'node:crypto'
-import { execFileSync } from 'node:child_process'
+import { spawnSync } from 'node:child_process'
 import { readFile, realpath, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { pathToFileURL } from 'node:url'
@@ -66,29 +66,42 @@ function releaseFiles(release) {
 }
 
 async function uploadRelease(release, publicDir) {
-  const endpoint = new URL(process.env.READER_ILLUSTRATION_R2_ENDPOINT ?? '')
+  const configuredEndpoint = process.env.READER_ILLUSTRATION_R2_ENDPOINT
   const bucket = process.env.READER_ILLUSTRATION_R2_BUCKET ?? ''
+  if (!configuredEndpoint) throw new Error('Configure READER_ILLUSTRATION_R2_ENDPOINT')
+  const endpoint = new URL(configuredEndpoint)
   if (endpoint.protocol !== 'https:' || endpoint.href !== `${endpoint.origin}/` ||
       !endpoint.hostname.endsWith('.r2.cloudflarestorage.com') ||
       !/^[a-z\d][a-z\d-]{1,61}[a-z\d]$/.test(bucket)) throw new Error('Configure the R2 endpoint and bucket')
 
+  const accessKey = process.env.READER_ILLUSTRATION_R2_ACCESS_KEY_ID ?? ''
+  const secretKey = process.env.READER_ILLUSTRATION_R2_SECRET_ACCESS_KEY ?? ''
+  if (!/^[a-z0-9]+$/i.test(accessKey) || !/^[a-z0-9+/=]+$/i.test(secretKey)) {
+    throw new Error('Configure the bucket-scoped R2 access key and secret')
+  }
+
+  // curl reads credentials from stdin so they cannot appear in command arguments or error output.
+  const credentials = `user = "${accessKey}:${secretKey}"\n`
+  const curl = process.platform === 'win32' ? 'curl.exe' : 'curl'
+  const discard = process.platform === 'win32' ? 'NUL' : '/dev/null'
   const root = await realpath(publicDir)
-  const failures = []
   for (const [key, file] of releaseFiles(release)) {
     const source = await sourceFile(root, file.imageBase, file.size)
     const bytes = await readFile(source)
     if (bytes.length !== file.bytes || sha256(bytes) !== file.sha256) throw new Error(`Local asset no longer matches the release: ${file.imageBase}`)
-    try {
-      execFileSync('aws', ['s3api', 'put-object', '--endpoint-url', endpoint.origin, '--region', 'auto',
-        '--bucket', bucket, '--key', key, '--body', source, '--if-none-match', '*',
-        '--content-type', 'image/webp', '--cache-control', 'public, max-age=31536000, immutable'],
-      { stdio: ['ignore', 'ignore', 'pipe'] })
-    } catch (error) {
-      if (!String(error.stderr).includes('PreconditionFailed')) failures.push(key)
-      if (error.code === 'ENOENT') throw new Error('Install or connect the AWS CLI with scoped R2 credentials')
+
+    const result = spawnSync(curl, ['-q', '--config', '-', '--silent', '--proto', '=https',
+      '--connect-timeout', '10', '--max-time', '45', '--output', discard, '--write-out', '%{http_code}',
+      '--aws-sigv4', 'aws:amz:auto:s3', '--upload-file', source,
+      '--header', 'If-None-Match: *', '--header', 'Content-Type: image/webp',
+      '--header', 'Cache-Control: public, max-age=31536000, immutable',
+      '--header', `X-Amz-Content-Sha256: ${file.sha256}`, `${endpoint.origin}/${bucket}/${key}`],
+    { input: credentials, encoding: 'utf8', stdio: ['pipe', 'pipe', 'ignore'] })
+    if (result.error?.code === 'ENOENT') throw new Error('curl with AWS SigV4 support is required for R2 uploads')
+    if (result.error || result.status !== 0 || !['200', '412'].includes(result.stdout.trim())) {
+      throw new Error(`R2 upload failed for ${key} (HTTP ${result.stdout?.trim() || 'unavailable'}). No verification receipt was created.`)
     }
   }
-  if (failures.length) throw new Error(`Upload failed for ${failures.length} objects. The release has no verification receipt.`)
 }
 
 export async function verifyRelease(release, configuredOrigin, fetchObject = fetch) {
