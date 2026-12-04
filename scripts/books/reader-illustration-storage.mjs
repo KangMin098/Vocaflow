@@ -2,6 +2,7 @@
 import { createHash } from 'node:crypto'
 import { spawnSync } from 'node:child_process'
 import { readFile, realpath, writeFile } from 'node:fs/promises'
+import { createRequire } from 'node:module'
 import path from 'node:path'
 import { pathToFileURL } from 'node:url'
 
@@ -9,6 +10,7 @@ const schema = 'vocaflow/reader-illustration-storage@1'
 const digestPattern = /^[a-f0-9]{64}$/
 const imageBasePattern = /^\/reading-illustrations\/[\w-]+\/[\w-]+$/
 const sizes = [480, 720]
+const supabaseBucket = 'book-reader-assets'
 const sha256 = bytes => createHash('sha256').update(bytes).digest('hex')
 const pairDigest = files => sha256(files.map(file => file.sha256).join('\n'))
 const objectKey = (digest, size) => `reader-illustrations/${digest}-${size}.webp`
@@ -104,13 +106,66 @@ async function uploadRelease(release, publicDir) {
   }
 }
 
-export async function verifyRelease(release, configuredOrigin, fetchObject = fetch) {
+function httpsOrigin(configuredOrigin) {
   const origin = new URL(configuredOrigin ?? '')
   if (origin.protocol !== 'https:' || origin.href !== `${origin.origin}/`) throw new Error('Configure an HTTPS CDN origin')
+  return origin
+}
+
+async function transferToSupabase(release, publicDir, projectRef) {
+  const origin = httpsOrigin(process.env.NEXT_PUBLIC_SUPABASE_URL)
+  const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY
+  if (!projectRef || origin.hostname !== `${projectRef}.supabase.co` || !serviceKey) {
+    throw new Error('The configured Supabase service credentials must match the specified project')
+  }
+  const objects = [...releaseFiles(release)]
+  const root = await realpath(publicDir)
+  const require = createRequire(new URL('../../apps/web/package.json', import.meta.url))
+  const { createClient } = require('@supabase/supabase-js')
+  const client = createClient(origin.origin, serviceKey, { auth: { persistSession: false } })
+  const { data: book, error: bookError } = await client.from('library_books').select('id')
+    .eq('id', release.bookId).eq('status', 'published').eq('copyright_safe_in_kr', true)
+    .not('published_at', 'is', null).maybeSingle()
+  if (bookError || !book) throw new Error('Public illustration delivery requires an officially published, rights-cleared book')
+
+  const { data: buckets, error: bucketListError } = await client.storage.listBuckets()
+  if (bucketListError) throw new Error('Could not check the dedicated Supabase Storage bucket')
+  if (!buckets.some(bucket => bucket.id === supabaseBucket)) {
+    await client.storage.createBucket(supabaseBucket, {
+      public: true, fileSizeLimit: 2_000_000, allowedMimeTypes: ['image/webp'],
+    })
+  }
+  const { data: bucket, error: bucketError } = await client.storage.getBucket(supabaseBucket)
+  if (bucketError || !bucket?.public || !bucket.allowed_mime_types?.includes('image/webp')) {
+    throw new Error('The dedicated public WebP bucket is unavailable or misconfigured')
+  }
+
+  const storage = client.storage.from(supabaseBucket)
+  for (let index = 0; index < objects.length; index += 6) {
+    await Promise.all(objects.slice(index, index + 6).map(async ([key, file]) => {
+      const source = await sourceFile(root, file.imageBase, file.size)
+      const bytes = await readFile(source)
+      if (bytes.length !== file.bytes || sha256(bytes) !== file.sha256) {
+        throw new Error(`Local asset no longer matches the release: ${file.imageBase}`)
+      }
+      const { error } = await storage.upload(key, bytes, { contentType: 'image/webp', upsert: false, cacheControl: '31536000' })
+      if (error && !['409', 'Duplicate', 'ResourceAlreadyExists'].includes(String(error.statusCode)) &&
+          !/already exists/i.test(error.message)) throw new Error(`Supabase upload failed for ${key} (status ${error.statusCode ?? 'unknown'})`)
+    }))
+  }
+
+  return verifyRelease(release, origin.origin, fetch, 'supabase')
+}
+
+export async function verifyRelease(release, configuredOrigin, fetchObject = fetch, provider = 'r2') {
+  const origin = httpsOrigin(configuredOrigin)
+  const assetRoot = provider === 'supabase'
+    ? new URL(`/storage/v1/object/public/${supabaseBucket}/`, origin)
+    : origin
   const objects = [...releaseFiles(release)]
   for (let index = 0; index < objects.length; index += 4) {
     await Promise.all(objects.slice(index, index + 4).map(async ([key, file]) => {
-      const response = await fetchObject(new URL(key, origin), { redirect: 'error', signal: AbortSignal.timeout(25_000) })
+      const response = await fetchObject(new URL(key, assetRoot), { redirect: 'error', signal: AbortSignal.timeout(25_000) })
       if (!response.ok || response.status !== 200 || response.headers.get('content-type')?.split(';')[0].trim().toLowerCase() !== 'image/webp') {
         throw new Error(`Public WebP verification failed: ${key} (HTTP ${response.status})`)
       }
@@ -122,13 +177,17 @@ export async function verifyRelease(release, configuredOrigin, fetchObject = fet
     schema,
     bookId: release.bookId,
     manifestSha256: sha256(JSON.stringify(release)),
+    provider,
     publicOrigin: origin.origin,
     verifiedObjects: objects.length,
-    metadataPatch: { reader_illustration_assets: Object.fromEntries(release.entries.map(entry => [entry.imageBase, entry.digest])) },
+    metadataPatch: {
+      reader_illustration_assets: Object.fromEntries(release.entries.map(entry => [entry.imageBase, entry.digest])),
+      ...(provider === 'supabase' ? { reader_illustration_provider: 'supabase' } : {}),
+    },
   }
 }
 
-async function run([command, input, target, output]) {
+async function run([command, input, target, output, projectRef]) {
   if (command === 'prepare' && input && target && output) {
     await writeFile(output, JSON.stringify(await prepareRelease(await readJson(input), target), null, 2) + '\n', { flag: 'wx' })
   } else if (command === 'upload' && input && target && !output) {
@@ -136,8 +195,12 @@ async function run([command, input, target, output]) {
     process.stdout.write('Upload finished. Run verify before activating Reader or removing local assets.\n')
   } else if (command === 'verify' && input && target && !output) {
     await writeFile(target, JSON.stringify(await verifyRelease(await readJson(input), process.env.READER_ILLUSTRATION_CDN_ORIGIN), null, 2) + '\n', { flag: 'wx' })
+  } else if (command === 'transfer-supabase' && input && target && output && projectRef) {
+    const receipt = await transferToSupabase(await readJson(input), target, projectRef)
+    await writeFile(output, JSON.stringify(receipt, null, 2) + '\n', { flag: 'wx' })
+    process.stdout.write(`Supabase Storage verified ${receipt.verifiedObjects} WebP objects.\n`)
   } else {
-    throw new Error('Usage: prepare <reader-manifest.json> <public-dir> <release.json> | upload <release.json> <public-dir> | verify <release.json> <receipt.json>')
+    throw new Error('Usage: prepare <reader-manifest.json> <public-dir> <release.json> | upload <release.json> <public-dir> | verify <release.json> <receipt.json> | transfer-supabase <release.json> <public-dir> <receipt.json> <project-ref>')
   }
 }
 

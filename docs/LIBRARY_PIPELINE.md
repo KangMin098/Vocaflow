@@ -91,10 +91,11 @@ VOA ingestion은 관측된 댓글 안내 문단 제거 후 최소 길이를 검�
 
 ### 본문 삽화 저장 및 전환
 
-이미지 파일은 CDN에서 제공하는 R2에 두고, 기존 도서 행의 `curation_metadata.reader_illustration_assets`에 Reader 경로와 해시를 기록한다. 480·720 WebP 한 쌍의 해시로 오브젝트 주소를 고정하므로 보정본은 새 주소를 받고 같은 파일 쌍은 재사용한다. 해당 주소가 확인된 장면만 Hosted URL을 사용하며, 미전환 장면은 기존 정적 이미지 경로를 사용한다.
+이미지 파일은 R2 또는 Supabase Storage에서 제공하고, 기존 도서 행의 `curation_metadata.reader_illustration_assets`에 Reader 경로와 해시를 기록한다. 480·720 WebP 한 쌍의 해시로 오브젝트 주소를 고정하므로 보정본은 새 주소를 받고 같은 파일 쌍은 재사용한다. 해당 주소가 확인된 장면은 CDN URL을 사용하며, 미전환 장면은 기존 정적 이미지 경로를 사용한다.
 
 1. 각 도서 제작 세션에서 권리와 독립 검수가 확인된 본문 컷의 Reader 매니페스트를 기준으로 `node scripts/books/reader-illustration-storage.mjs prepare <reader-manifest.json> <public-dir> <release.json>`을 실행한다. 제작 폴더에서는 `bookId`와 `imageBases` 배열이 있는 JSON과 `reading-illustrations` 트리의 상위 경로를 사용할 수 있다.
 2. AWS SigV4를 지원하는 curl과 `READER_ILLUSTRATION_R2_ENDPOINT`, `READER_ILLUSTRATION_R2_BUCKET`을 사용해 `upload <release.json> <public-dir>`을 실행한다. 쓰기 대상 버킷 전용 자격 증명은 실행 환경의 `READER_ILLUSTRATION_R2_ACCESS_KEY_ID`, `READER_ILLUSTRATION_R2_SECRET_ACCESS_KEY`에 넣는다. 운영 앱과 검증 명령에 동일한 HTTPS 커스텀 도메인 `READER_ILLUSTRATION_CDN_ORIGIN`을 설정하고 `verify <release.json> <receipt.json>`으로 모든 파일의 공개 응답과 SHA-256을 대조한다. 파일은 덮어쓰지 않으며, 재실행 시에도 모든 대상은 다시 검증한다.
+   Supabase Storage로 전송할 때는 연결된 웹 앱의 서버 환경에서 `transfer-supabase <release.json> <public-dir> <receipt.json> <project-ref>`를 실행한다. 이 명령은 발행된 권리 확인 도서의 WebP를 전용 `book-reader-assets` 버킷에 올리고, 공개 응답과 해시를 검증한 뒤 `reader_illustration_provider: "supabase"`를 포함한 영수증을 만든다.
 3. 단일 통합 담당자가 영수증의 도서 ID와 SHA를 실제 판본·원문·승인 범위에 대조한다. 해당 키만 기존 JSONB에 병합하는 정확한 SQL과 원복 SQL을 승인받아 적용하고, 실제 Reader에서 480·720 제공, 장면 위치와 원문을 확인한다.
 4. 원본과 채택된 제공 파일을 별도 보존한 뒤, 실제 전환 확인을 받은 제작 세션이 자기 경로의 중복 이미지 파일만 정리한다. 공유 main의 정적 이미지 삭제는 단일 통합 담당자가 모든 사용처와 롤백 경로를 확인하고 처리한다. 장면 모션 데모나 인물 소개 등 정적 URL을 사용 중인 자산은 해당 사용처 전환도 확인해야 한다. 표지와 미검수 원본은 이 절차의 대상에서 제외한다.
 
