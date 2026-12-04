@@ -2684,6 +2684,217 @@
       ]
     },
     {
+      "chapter": 51,
+      "sourceHash": "930eaf430a512a511f0f0c148a0da210bbe9179af9e1d0830ff1166e0dcaf57e",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 1,
+          "start": 0,
+          "end": 3801,
+          "clue": "a complete dress for an officer",
+          "alt": "은실로 수놓인 장교복을 드러내며 변장을 묻는 마자랭",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/twenty-years-after-film-1989/ch51-p01",
+          "castVersion": 68,
+          "castIds": [
+            "mazarin",
+            "d-artagnan"
+          ]
+        },
+        {
+          "number": 2,
+          "start": 3805,
+          "end": 7579,
+          "clue": "passed it on his finger",
+          "alt": "왕비의 다이아몬드를 돌려받아 손가락에 끼는 다르타냥",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/twenty-years-after-film-1989/ch51-p02",
+          "castVersion": 68,
+          "castIds": [
+            "mazarin",
+            "d-artagnan"
+          ]
+        },
+        {
+          "number": 3,
+          "start": 7583,
+          "end": 11321,
+          "clue": "the tip of a velvet slipper",
+          "alt": "휘장 밑의 벨벳 실내화 끝을 눈치채는 다르타냥",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/twenty-years-after-film-1989/ch51-p03",
+          "castVersion": 68,
+          "castIds": [
+            "d-artagnan"
+          ]
+        },
+        {
+          "number": 4,
+          "start": 11325,
+          "end": 15066,
+          "clue": "he could not find the\r\nkeyhole",
+          "alt": "떨리는 변장한 추기경 대신 정원 문을 열어 주는 다르타냥",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/twenty-years-after-film-1989/ch51-p04",
+          "castVersion": 68,
+          "castIds": [
+            "mazarin",
+            "d-artagnan"
+          ]
+        },
+        {
+          "number": 5,
+          "start": 15070,
+          "end": 19008,
+          "clue": "I am very\r\nill",
+          "alt": "중환자인 척하는 포르토스와 걱정하는 플랑셰, 이야기를 보태는 다르타냥",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/twenty-years-after-film-1989/ch51-p05",
+          "castVersion": 68,
+          "castIds": [
+            "d-artagnan",
+            "porthos",
+            "planchet"
+          ]
+        },
+        {
+          "number": 6,
+          "start": 19012,
+          "end": 20559,
+          "clue": "I think I have sprained my wrist",
+          "alt": "작별 악수에 손목이 아파 얼굴을 찡그리는 포르토스와 놀라는 친구",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/twenty-years-after-film-1989/ch51-p06",
+          "castVersion": 68,
+          "castIds": [
+            "d-artagnan",
+            "porthos",
+            "mazarin"
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 52,
+      "sourceHash": "93a1e4c4cc0662b849bbafad17a22a8d737701a7aa3cff53e085bbb243c0c4fb",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 1,
+          "start": 0,
+          "end": 3584,
+          "clue": "examined the arms on the panels",
+          "alt": "잠든 마부 곁에서 마차 문장을 살피며 묘안을 떠올리는 다르타냥",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/twenty-years-after-film-1989/ch52-p01",
+          "castVersion": 71,
+          "castIds": [
+            "d-artagnan"
+          ]
+        },
+        {
+          "number": 2,
+          "start": 3588,
+          "end": 6846,
+          "clue": "the white, smooth brow",
+          "alt": "어른스레 이마를 내민 어린 왕에게 취침 인사를 하는 어머니",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/twenty-years-after-film-1989/ch52-p02",
+          "castVersion": 71,
+          "castIds": [
+            "anne-of-austria",
+            "louis-xiv"
+          ]
+        },
+        {
+          "number": 3,
+          "start": 6850,
+          "end": 10527,
+          "clue": "held it out to the\r\nmusketeer",
+          "alt": "새 보호자의 얼굴을 기억하며 손을 내미는 어린 왕과 무릎 꿇은 다르타냥",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/twenty-years-after-film-1989/ch52-p03",
+          "castVersion": 71,
+          "castIds": [
+            "anne-of-austria",
+            "louis-xiv",
+            "d-artagnan"
+          ]
+        },
+        {
+          "number": 4,
+          "start": 10531,
+          "end": 14286,
+          "clue": "here, sleeping in his bed",
+          "alt": "빈 침대를 가리키며 군중을 안심시킬 방법을 제안하는 다르타냥",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/twenty-years-after-film-1989/ch52-p04",
+          "castVersion": 71,
+          "castIds": [
+            "anne-of-austria",
+            "d-artagnan"
+          ]
+        },
+        {
+          "number": 5,
+          "start": 14290,
+          "end": 17876,
+          "clue": "put her finger\r\non her lips",
+          "alt": "왕의 침실 문에서 손가락을 입술에 대고 침묵을 청하는 왕비",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/twenty-years-after-film-1989/ch52-p05",
+          "castVersion": 71,
+          "castIds": [
+            "anne-of-austria",
+            "louis-xiv",
+            "d-artagnan"
+          ]
+        },
+        {
+          "number": 6,
+          "start": 17880,
+          "end": 21528,
+          "clue": "a portion of his face was uncovered",
+          "alt": "망토 사이로 얼굴을 드러내며 잠든 왕을 확인하는 곤디",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/twenty-years-after-film-1989/ch52-p06",
+          "castVersion": 71,
+          "castIds": [
+            "gondy",
+            "anne-of-austria",
+            "louis-xiv"
+          ]
+        },
+        {
+          "number": 7,
+          "start": 21532,
+          "end": 25188,
+          "clue": "mounted the box",
+          "alt": "빌린 모자와 망토를 두르고 마부석에 올라앉은 다르타냥",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/twenty-years-after-film-1989/ch52-p07",
+          "castVersion": 71,
+          "castIds": [
+            "d-artagnan"
+          ]
+        },
+        {
+          "number": 8,
+          "start": 25192,
+          "end": 26236,
+          "clue": "put the lantern near the panel",
+          "alt": "마차 문장 가까이 든 등불과 평범한 마부처럼 기다리는 다르타냥",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/twenty-years-after-film-1989/ch52-p08",
+          "castVersion": 71,
+          "castIds": [
+            "d-artagnan"
+          ]
+        }
+      ]
+    },
+    {
       "chapter": 63,
       "sourceHash": "89b6545340dac643e8200118f62935f940704054bcf42aad40bc5705a949bd44",
       "basis": "typeset",
