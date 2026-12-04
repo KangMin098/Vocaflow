@@ -34,6 +34,8 @@ export type CatalogSort = (typeof CATALOG_SORTS)[number]
 /** 대상 적합도 하한 — audience_fit[aud] >= 이 값이면 그 대상에 맞는다고 본다 */
 export const AUDIENCE_FIT_MIN = 0.6
 export const CATALOG_PAGE_SIZE = 30
+/** 쪽 크기 선택지 — 촘촘한 표라 한 화면에 많이 본다 */
+export const CATALOG_PAGE_SIZES = [30, 100, 200] as const
 const MAX_OFFSET = 100_000
 
 export interface CatalogBrowseFilter {
@@ -48,6 +50,8 @@ export interface CatalogBrowseFilter {
   search: string | null
   sort: CatalogSort
   offset: number
+  /** 쪽 크기(CATALOG_PAGE_SIZES 중 하나) — 없으면 CATALOG_PAGE_SIZE */
+  limit?: number
 }
 
 function pick<T extends string>(list: readonly T[], raw: string | null | undefined): T | null {
@@ -74,6 +78,9 @@ export function parseCatalogFilter(params: Pick<URLSearchParams, 'get'>): Catalo
     search: searchRaw || null,
     sort: pick(CATALOG_SORTS, params.get('sort')) ?? 'popularity',
     offset,
+    limit: (CATALOG_PAGE_SIZES as readonly number[]).includes(Number(params.get('limit')))
+      ? Number(params.get('limit'))
+      : CATALOG_PAGE_SIZE,
   }
 }
 
@@ -89,6 +96,7 @@ export function catalogFilterQuery(f: CatalogBrowseFilter): string {
   if (f.search) p.set('q', f.search)
   if (f.sort !== 'popularity') p.set('sort', f.sort)
   if (f.offset > 0) p.set('offset', String(f.offset))
+  if (f.limit != null && f.limit !== CATALOG_PAGE_SIZE) p.set('limit', String(f.limit))
   return p.toString()
 }
 
@@ -206,4 +214,80 @@ export const AUDIENCE_LABEL: Record<Audience, string> = {
 export function fitAudiences(fit: Record<Audience, number> | null): Audience[] {
   if (!fit) return []
   return AUDIENCES.filter((a) => fit[a] >= AUDIENCE_FIT_MIN)
+}
+
+// ── 파이프라인 요약(깔때기 + 소스 × 권리 행렬) ──────────────────────────────
+
+export interface CatalogSummaryInput {
+  source: string | null
+  verdict: 'pass' | 'hold' | 'reject' | null
+  owned: boolean
+  workKey: string | null
+  hasPopularity: boolean
+}
+
+export interface CatalogSourceSummary {
+  source: string
+  total: number
+  pass: number
+  hold: number
+  reject: number
+  none: number
+  owned: number
+  popularity: number
+}
+
+export interface CatalogSummary {
+  /** 목록 행(SE 중복 Gutenberg 제외) */
+  total: number
+  /** 판본을 묶은 작품 수 — work.key 없는 행은 각자 한 작품 */
+  works: number
+  pass: number
+  /** 권리 통과 중 아직 보유하지 않은 행 = 다음 주문 후보 */
+  passNotOwned: number
+  owned: number
+  sources: CatalogSourceSummary[]
+}
+
+/** 요약용 최소 행 정규화 — DB 의 평평한 select 결과를 받는다 */
+export function toSummaryInput(raw: unknown): CatalogSummaryInput | null {
+  if (!isObj(raw)) return null
+  const verdict = str(raw.verdict)
+  return {
+    source: str(raw.source),
+    verdict: verdict === 'pass' || verdict === 'hold' || verdict === 'reject' ? verdict : null,
+    owned: raw.imported_to_books === true || str(raw.owned_book_id) !== null,
+    workKey: str(raw.work_key),
+    hasPopularity: raw.pop != null && raw.pop !== '',
+  }
+}
+
+export function summarizeCatalog(rows: readonly CatalogSummaryInput[]): CatalogSummary {
+  const by = new Map<string, CatalogSourceSummary>()
+  const works = new Set<string>()
+  let pass = 0
+  let passNotOwned = 0
+  let owned = 0
+  rows.forEach((r, i) => {
+    const key = r.source ?? 'unknown'
+    let s = by.get(key)
+    if (!s) {
+      s = { source: key, total: 0, pass: 0, hold: 0, reject: 0, none: 0, owned: 0, popularity: 0 }
+      by.set(key, s)
+    }
+    s.total += 1
+    s[r.verdict ?? 'none'] += 1
+    if (r.owned) {
+      s.owned += 1
+      owned += 1
+    }
+    if (r.hasPopularity) s.popularity += 1
+    if (r.verdict === 'pass') {
+      pass += 1
+      if (!r.owned) passNotOwned += 1
+    }
+    works.add(r.workKey ?? `row:${i}`)
+  })
+  const sources = [...by.values()].sort((a, b) => b.total - a.total || a.source.localeCompare(b.source))
+  return { total: rows.length, works: works.size, pass, passNotOwned, owned, sources }
 }

@@ -60,3 +60,26 @@ describe('normalizeCatalogRow', () => {
     expect(r.audienceFit).toBeNull()
   })
 })
+
+describe('pipeline summary', () => {
+  it('깔때기와 소스 × 권리 행렬을 센다', async () => {
+    const { summarizeCatalog, toSummaryInput } = await import('../browse')
+    const raw = [
+      { source: 'gdl', verdict: 'pass', imported_to_books: false, owned_book_id: null, work_key: 'a', pop: '0.5' },
+      { source: 'gdl', verdict: 'pass', imported_to_books: true, owned_book_id: null, work_key: 'a', pop: null },
+      { source: 'gdl', verdict: 'weird', imported_to_books: false, owned_book_id: 'b1', work_key: null, pop: null },
+      { source: 'standard_ebooks', verdict: 'reject', imported_to_books: false, owned_book_id: null, work_key: null, pop: 0.9 },
+      'junk',
+    ]
+    const s = summarizeCatalog(raw.map(toSummaryInput).filter((r) => r !== null))
+    expect(s).toMatchObject({ total: 4, works: 3, pass: 2, passNotOwned: 1, owned: 2 })
+    expect(s.sources[0]).toEqual({ source: 'gdl', total: 3, pass: 2, hold: 0, reject: 0, none: 1, owned: 2, popularity: 1 })
+    expect(s.sources[1]).toMatchObject({ source: 'standard_ebooks', reject: 1, popularity: 1 })
+  })
+
+  it('쪽 크기는 허용 값만 받고 기본값은 쿼리에서 생략한다', () => {
+    expect(parseCatalogFilter(new URLSearchParams('limit=100')).limit).toBe(100)
+    expect(parseCatalogFilter(new URLSearchParams('limit=5000')).limit).toBe(30)
+    expect(catalogFilterQuery(parseCatalogFilter(new URLSearchParams('limit=30')))).toBe('')
+  })
+})

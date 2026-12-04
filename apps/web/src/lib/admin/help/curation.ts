@@ -379,7 +379,7 @@ export const LCP_HELP: HelpRegistry = {
           {
             label: '카탈로그 보기',
             detail:
-              '탭 위 「카탈로그」로 바꾸면 library_seed_catalog 를 읽기 전용으로 거른다 — 소스·장르(genre_norm)·대상(audience_fit ≥ 0.6)·권리 판정(통과/보류/불가/미판정)·인기 백분위·보유 여부. 행마다 appeal·주의·known_for 링크·권리 사유와 근거 URL 을 보여 준다. 필터는 서버에서 30행씩 나눠 읽는다. 값이 비면 enrich·rights 드레인 전이라는 뜻이다(오류 아님). StoryWeaver·Bloom 행이 전부 「보류」인 것은 권리가 아니라 본문 접근 문제다(StoryWeaver /read 인증 필요 · Bloom API 키 없음) — 접근이 풀리면 catalog rights 를 다시 돌린다. 큐 추가는 하지 않는다 — 주문은 /book-source, 개별 적재는 「소스 GET (대량)」.',
+              '탭 위 「카탈로그」로 바꾸면 library_seed_catalog 를 읽기 전용으로 거른다 — 소스·장르(genre_norm)·대상(audience_fit ≥ 0.6)·권리 판정(통과/보류/불가/미판정)·인기 백분위·보유 여부. 맨 위 깔때기(목록 → 작품 → 권리 통과 → 보유 · 주문 후보=통과·미보유)와 소스 × 권리 행렬은 DB 즉석 집계이고, 숫자·칸을 누르면 그 조건으로 거른다(필터와 무관하게 전체 그림을 유지 — 화면을 다시 열어야 갱신). 아래 표는 한 행 한 줄이고, 제목을 누르면 appeal·주의·known_for 링크·권리 사유와 근거 URL 이 펼쳐진다. 서버에서 30/100/200행씩 나눠 읽는다. 값이 비면 enrich·rights 드레인 전이라는 뜻이다(오류 아님). StoryWeaver·Bloom 행이 전부 「보류」인 것은 권리가 아니라 본문 접근 문제다(StoryWeaver /read 인증 필요 · Bloom API 키 없음) — 접근이 풀리면 catalog rights 를 다시 돌린다. 큐 추가는 하지 않는다 — 주문은 /book-source, 개별 적재는 「소스 GET (대량)」.',
           },
           {
             label: '선택',

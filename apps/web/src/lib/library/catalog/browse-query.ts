@@ -8,7 +8,11 @@ import {
   AUDIENCE_FIT_MIN,
   CATALOG_PAGE_SIZE,
   normalizeCatalogRow,
+  summarizeCatalog,
+  toSummaryInput,
   type CatalogBrowseFilter,
+  type CatalogSummary,
+  type CatalogSummaryInput,
   type CatalogBrowseRow,
 } from './browse'
 
@@ -43,11 +47,36 @@ export async function browseSeedCatalog(
       .order(`${VALUE}->popularity->pct`, { ascending: false, nullsFirst: false })
       .order('popularity_rank', { ascending: true, nullsFirst: false })
   }
-  q = q.order('id', { ascending: true }).range(f.offset, f.offset + CATALOG_PAGE_SIZE - 1)
+  q = q.order('id', { ascending: true }).range(f.offset, f.offset + (f.limit ?? CATALOG_PAGE_SIZE) - 1)
 
   const { data, error, count } = await q
   if (error) throw new Error(`browseSeedCatalog failed: ${error.message}`)
   if (count == null) throw new Error('browseSeedCatalog: count 없음')
   const rows = (data ?? []).map(normalizeCatalogRow).filter((r): r is CatalogBrowseRow => r !== null)
   return { rows, total: count }
+}
+
+const SUMMARY_COLUMNS =
+  'source, imported_to_books, verdict:curation_meta->rights->>verdict, owned_book_id:curation_meta->work->>owned_book_id, work_key:curation_meta->work->>key, pop:curation_meta->value->popularity->>pct'
+const SUMMARY_PAGE = 1000
+
+/** 깔때기·행렬 요약 — 필터와 무관한 전체 그림. 평평한 열만 1,000행씩 읽어 집계한다. */
+export async function summarizeSeedCatalog(client: SupabaseClient): Promise<CatalogSummary> {
+  const all: CatalogSummaryInput[] = []
+  for (let from = 0; ; from += SUMMARY_PAGE) {
+    const { data, error } = await client
+      .from('library_seed_catalog_view')
+      .select(SUMMARY_COLUMNS)
+      .eq('shadowed_by_se', false)
+      .order('id', { ascending: true })
+      .range(from, from + SUMMARY_PAGE - 1)
+    if (error) throw new Error(`summarizeSeedCatalog failed: ${error.message}`)
+    const page = (data ?? []) as unknown[]
+    for (const raw of page) {
+      const r = toSummaryInput(raw)
+      if (r) all.push(r)
+    }
+    if (page.length < SUMMARY_PAGE) break
+  }
+  return summarizeCatalog(all)
 }
