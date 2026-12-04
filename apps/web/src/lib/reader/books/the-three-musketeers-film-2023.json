@@ -2331,6 +2331,67 @@
           "imagePosition": "center"
         }
       ]
+    },
+    {
+      "chapter": 51,
+      "sourceHash": "0748aafe7bd376d4be02b68759615207d006a1740725a244fba689edbefdaaf0",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 1,
+          "start": 123,
+          "end": 4050,
+          "clue": "The cardinal looked, then, with great impatience",
+          "alt": "영국의 소식을 기다리는 리슐리외.",
+          "imageBase": "/reading-illustrations/the-three-musketeers-film-2023/ch51-p01",
+          "imagePosition": "center"
+        },
+        {
+          "number": 2,
+          "start": 4052,
+          "end": 7753,
+          "clue": "This letter was read publicly",
+          "alt": "라로셸 거리에서 편지 사본을 읽는 주민들.",
+          "imageBase": "/reading-illustrations/the-three-musketeers-film-2023/ch51-p02",
+          "imagePosition": "center"
+        },
+        {
+          "number": 3,
+          "start": 7755,
+          "end": 11463,
+          "clue": "pointing his index finger in the direction of the hedge",
+          "alt": "그리모가 울타리 쪽을 가리키자 아토스가 몸을 일으킨다.",
+          "imageBase": "/reading-illustrations/the-three-musketeers-film-2023/ch51-p03",
+          "imagePosition": "center"
+        },
+        {
+          "number": 4,
+          "start": 11465,
+          "end": 15176,
+          "clue": "D'Artagnan came forward and stammered",
+          "alt": "다르타냥이 추기경에게 감사 인사를 한다.",
+          "imageBase": "/reading-illustrations/the-three-musketeers-film-2023/ch51-p04",
+          "imagePosition": "center"
+        },
+        {
+          "number": 5,
+          "start": 15178,
+          "end": 18687,
+          "clue": "Then they looked at one another.",
+          "alt": "추기경이 사라진 뒤 서로 바라보는 네 친구.",
+          "imageBase": "/reading-illustrations/the-three-musketeers-film-2023/ch51-p05",
+          "imagePosition": "center"
+        },
+        {
+          "number": 6,
+          "start": 18689,
+          "end": 22561,
+          "clue": "Dear Constance!",
+          "alt": "아라미스가 편지를 다시 읽자 다르타냥이 기뻐한다.",
+          "imageBase": "/reading-illustrations/the-three-musketeers-film-2023/ch51-p06",
+          "imagePosition": "center"
+        }
+      ]
     }
   ]
 }
