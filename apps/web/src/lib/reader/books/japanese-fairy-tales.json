@@ -2,11 +2,11 @@
   "bookId": "a050fbbd-8d81-41c9-8b3c-fdfa066b071d",
   "productionCoverage": {
     "complete": false,
-    "acceptedCuts": 109,
+    "acceptedCuts": 113,
     "plannedStoryPages": 118,
     "frontmatterPages": 1,
     "sourceUnits": 23,
-    "completedStoryChapters": 20,
+    "completedStoryChapters": 21,
     "totalStories": 22,
     "registeredStatus": "curating",
     "copyrightSafeInKr": false,
@@ -1132,6 +1132,49 @@
           "alt": "와타나베가 아래에서 바라보는 가운데 거대한 도깨비가 지붕을 뚫고 안개 속으로 뛰어오른다.",
           "imagePosition": "center",
           "imageBase": "/reading-illustrations/japanese-fairy-tales/t20-p04"
+        }
+      ]
+    },
+    {
+      "chapter": 22,
+      "sourceHash": "d76e00cecc59b7fe01c33c5cebaa02d5f1bb962462a65c536797b4275277df66",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 1,
+          "start": 0,
+          "end": 3308,
+          "clue": "he crept in easily, and sat down in hopes",
+          "alt": "노인이 비를 피해 커다란 나무의 빈 구멍에 앉고, 밖에는 장작과 도끼가 놓여 있다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/japanese-fairy-tales/t21-p01"
+        },
+        {
+          "number": 2,
+          "start": 3310,
+          "end": 6932,
+          "clue": "came out before the whole party of demons and began to dance at once.",
+          "alt": "노인이 도깨비들 앞으로 나서서 빈손으로 흥겹게 춤추기 시작한다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/japanese-fairy-tales/t21-p02"
+        },
+        {
+          "number": 3,
+          "start": 6934,
+          "end": 10253,
+          "clue": "The old man now stood up and opened his fan and began to dance.",
+          "alt": "다른 노인이 부채를 펼쳐 도깨비들 앞에서 춤을 추기 시작한다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/japanese-fairy-tales/t21-p03"
+        },
+        {
+          "number": 4,
+          "start": 10255,
+          "end": 11225,
+          "clue": "He put up first one hand and then the other to each side of his face",
+          "alt": "두 볼에 혹이 생긴 노인이 양손으로 얼굴을 만지며 놀란다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/japanese-fairy-tales/t21-p04"
         }
       ]
     }
