@@ -32,7 +32,7 @@
   "itemNotes": {
     "2026#35": {
       "roles": ["topic", "cause", "effect", "concession", "concession", "off", "conclusion"],
-      "evidence": [4, 5, 6],
+      "evidence": [5], "support": [4,6],
       "lureSpots": { "1": [1, 2], "2": [2, 3], "3": [2, 4], "5": [4, 6] },
       "lureHow": {
         "1": "긴 부사절로 시작해 새 이야기처럼 보이지만, 앞 문장의 이메일 · 회의에 붙잡힌 상황의 결과(자기 관리가 먼저 밀린다)를 댄다",
@@ -67,7 +67,7 @@
     },
     "M2609#35": {
       "roles": ["topic", "support", "preview", "support", "support", "off", "conclusion"],
-      "evidence": [2, 5, 6],
+      "evidence": [5], "support": [2,6],
       "lureSpots": { "1": [2, 3, 4], "2": [2, 3], "3": [2, 4], "5": [4, 6] },
       "lureHow": {
         "1": "넓은 일반론처럼 보이지만, 다수 · 소수 집단 모두라는 두 짝을 예고하고 뒤의 두 문장이 그 짝을 차례로 채운다",
@@ -102,7 +102,7 @@
     },
     "M2706#35": {
       "roles": ["topic", "support", "cause", "contrast", "cause", "off", "conclusion"],
-      "evidence": [3, 4, 5, 6],
+      "evidence": [5], "support": [3,4,6],
       "lureSpots": { "1": [1, 2], "2": [0, 2, 3], "3": [2, 3, 4], "5": [3, 4, 6] },
       "lureHow": {
         "1": "물리 용어로 시작해 원리 설명으로 뛴 듯하지만, Their 가 아기를 받고 아기가 심하게 다치지 않는 이유를 댄다",

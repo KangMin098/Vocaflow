@@ -250,9 +250,9 @@ export function LureScene({ choice, pairs, trap, how, size }: { choice: number; 
 }
 
 /** 고른 오답은 크게, 나머지 오답은 눌렀을 때 작게 */
-export function LureSet({ reveal, chosen, traps }: { reveal: ItemReveal; chosen: number | null; traps: Record<string, string> }) {
+export function LureSet({ reveal, chosen, traps, withOthers = true }: { reveal: ItemReveal; chosen: number | null; traps: Record<string, string>; withOthers?: boolean }) {
   const lures = reveal.pairs?.lures ?? {}
-  const others = Object.keys(lures)
+  const others = !withOthers ? [] : Object.keys(lures)
     .map(Number)
     .filter((n) => n !== chosen && lures[String(n)]?.length)
     .sort((a, b) => a - b)

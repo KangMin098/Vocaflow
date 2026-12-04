@@ -27,7 +27,7 @@
   "itemNotes": {
     "2026#18": {
       "roles": ["background", "background", "background", "background", "background", "speech_act", "support", "closing", "closing"],
-      "evidence": [5, 6],
+      "evidence": [5], "support": [6],
       "lureSpots": { "1": [1], "3": [5], "4": [3, 4], "5": [2, 4] },
       "lureHow": {
         "1": "요청이 있었다는 배경을 조사로 바꿨다",
@@ -53,7 +53,7 @@
     },
     "M2609#18": {
       "roles": ["background", "background", "support", "support", "speech_act", "support", "closing", "closing", "closing"],
-      "evidence": [4, 5],
+      "evidence": [4], "support": [5],
       "lureSpots": { "1": [1, 2], "3": [0, 2], "4": [0], "5": [3, 4] },
       "lureHow": {
         "1": "등록하며 보인 열의와 관심을 참여 동기 조사로 바꿨다",

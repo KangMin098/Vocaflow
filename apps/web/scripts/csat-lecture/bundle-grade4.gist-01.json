@@ -1,0 +1,37 @@
+{
+  "grader": "independent-subagent",
+  "gradedAt": "2026-12-05T12:00:00.000Z",
+  "grades": {
+    "2026#22": {
+      "relation": 15,
+      "transform": 19,
+      "lure": 19,
+      "instance": 9,
+      "factual_error": false,
+      "total_with_bundle_criterion": 77,
+      "notes": "Grade3 fixes applied: open c1 now says all choices are sports-related (true), transform c3 names the source of the hedge shift. Ordinals re-verified (sentence:5/8/3/6/2/7 spoken as 6/9/4/7/3/8); pause accept [8,9] matches the two This means/closing sentences. Lure 5 says competition appears only as a tendency, though k=2 also has 'potentially compete'; still a hedge, not an error.",
+      "fixes": []
+    },
+    "M2609#22": {
+      "relation": 13,
+      "transform": 18,
+      "lure": 18,
+      "instance": 9,
+      "factual_error": false,
+      "total_with_bundle_criterion": 73,
+      "notes": "Ordinals correct (sentence:1/7/2/6 spoken as 2/8/3/7); pause accept [7] correct. Lure 2 gloss of the definition drops mutuality/understanding but is not wrong. Lure 4 long elimination still leads with the reversed direction and adds human vs social capital; acceptable.",
+      "fixes": [
+        { "cue": "lures.4.long c3", "what": "Optional: 인적/사회적 구분은 보조로 두고 방향 역전을 결정 근거로 한 번 더 강조한다." }
+      ]
+    },
+    "bundle": {
+      "criterion": 15,
+      "transfer_leak": false,
+      "breaks_consistent": true,
+      "notes": "Criterion and contrast describe only the two study items (intro opening, This means prescriptions, short early claim closed at the end, tendency diagnosis before judgment). Nothing describes M2706's quote-interleaved writer statements, angry-face trend or closing sales report. Caveat: the fallback says to confirm claims outside quotes, while M2706's last sentence is itself a quoted report; this is a hint mismatch, not a leak.",
+      "fixes": []
+    }
+  },
+  "factual_error_count": 0,
+  "verdict": "PASS"
+}

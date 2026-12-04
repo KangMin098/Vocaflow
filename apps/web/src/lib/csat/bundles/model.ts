@@ -22,8 +22,10 @@ export interface BundleItemRef {
 export interface BundleItemNote {
   /** 문장별 역할 키(0부터) — 묶음의 roleLabels 로 이름을 붙인다(유형마다 키가 다르다) */
   roles?: string[]
-  /** 근거 문장(0부터) */
+  /** 결정 근거 문장(0부터) — 서버 판정(문항 분석본 정답 앵커)이 받는 문장의 부분집합이어야 한다(검사기) */
   evidence: number[]
+  /** 뒷받침 문장(0부터) — 근거를 거드는 문장. 판정에는 쓰지 않는다 */
+  support?: number[]
   /** 오답 번호 → 그 오답이 비튼 자리(문장, 0부터) */
   lureSpots?: Record<string, number[]>
   /** 오답 번호 → 어떻게 비틀었나 */
@@ -133,6 +135,7 @@ export interface ItemReveal {
   roles: string[]
   roleLabels: Record<string, string>
   evidence: number[]
+  support: number[]
   lureSpots: Record<string, number[]>
   lureHow: Record<string, string>
   /** 이 문항의 틀(유형 중립 · 없으면 null) */

@@ -1,0 +1,1599 @@
+{
+  "bundle": "purpose-01",
+  "note": "화면에 내려가는 공개 자료 그대로(publicBundleOf · itemRevealOf · contrastRevealOf · pickFragment). 지문 원문 문장은 없다. 생성: scripts/csat-bundle/reveal-fixture.mts",
+  "public": {
+    "id": "purpose-01",
+    "title": "글의 목적 — 배경과 용건 가르기",
+    "typeId": "R-PURPOSE",
+    "relationLabel": "",
+    "task": {
+      "prompt": "이 유형이 재는 관계는 무엇일까요?",
+      "options": [
+        "편지에서 가장 길게 설명된 사실을 찾아 목적으로 삼는다",
+        "이미 있었던 배경과, 받는 사람에게 새로 생길 일을 가른다",
+        "편지의 마지막 문단을 줄여 목적 한 줄로 바꿔 쓴다"
+      ]
+    },
+    "items": [
+      {
+        "id": "2026#18",
+        "slug": "2026-18",
+        "role": "study",
+        "label": "2026#18",
+        "analysisVersion": null,
+        "sentences": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "judgeable": false,
+        "srcSlug": null
+      },
+      {
+        "id": "M2609#18",
+        "slug": "M2609-18",
+        "role": "study",
+        "label": "M2609#18",
+        "analysisVersion": null,
+        "sentences": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "judgeable": false,
+        "srcSlug": null
+      },
+      {
+        "id": "M2706#18",
+        "slug": "M2706-18",
+        "role": "transfer",
+        "label": "M2706#18",
+        "analysisVersion": null,
+        "sentences": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "judgeable": false,
+        "srcSlug": "M2609-18"
+      }
+    ]
+  },
+  "task": {
+    "accept": 1,
+    "why": "목적은 많이 말한 화제가 아니라 받는 사람에게 일어나야 할 일입니다. 배경은 그 일의 이유일 뿐입니다."
+  },
+  "items": [
+    {
+      "id": "2026#18",
+      "role": "study",
+      "reveal": {
+        "itemId": "2026#18",
+        "roles": [
+          "background",
+          "background",
+          "background",
+          "background",
+          "background",
+          "speech_act",
+          "support",
+          "closing",
+          "closing"
+        ],
+        "roleLabels": {
+          "background": "배경",
+          "support": "뒷받침",
+          "speech_act": "용건",
+          "closing": "맺음"
+        },
+        "evidence": [
+          5
+        ],
+        "support": [
+          6
+        ],
+        "lureSpots": {
+          "1": [
+            1
+          ],
+          "3": [
+            5
+          ],
+          "4": [
+            3,
+            4
+          ],
+          "5": [
+            2,
+            4
+          ]
+        },
+        "lureHow": {
+          "1": "요청이 있었다는 배경을 조사로 바꿨다",
+          "3": "무언가를 내 달라는 요청은 그대로 두고, 내는 물건을 결과 보고서로 바꿨다",
+          "4": "동아리를 만드는 학생을, 회원을 뽑는 동아리로 주체를 뒤집었다",
+          "5": "예시로 든 동아리 종류를 글 전체의 용건으로 키웠다"
+        },
+        "frame": "요청",
+        "cue": "학교의 결정은 배경이고, 학생에게 권하는 동사와 그 목적어가 용건이다",
+        "pairs": {
+          "answer": [
+            {
+              "from": "I am encouraging you to",
+              "to": "독려하려고",
+              "k": "서술어"
+            },
+            {
+              "from": "a proposal for a new club",
+              "to": "동아리 개설 제안서",
+              "k": "목적어"
+            },
+            {
+              "from": "submit",
+              "to": "제출",
+              "k": "할 일"
+            }
+          ],
+          "lures": {
+            "1": [
+              {
+                "from": "제안서 제출",
+                "to": "만족도 조사",
+                "k": "목적어",
+                "kind": "목적어 바뀜",
+                "keep": "학생에게"
+              }
+            ],
+            "3": [
+              {
+                "from": "새 동아리 제안서",
+                "to": "결과 보고서",
+                "k": "목적어",
+                "kind": "목적어 바뀜",
+                "keep": "내 달라는 요청"
+              }
+            ],
+            "4": [
+              {
+                "from": "학생이 만든다",
+                "to": "동아리가 뽑는다",
+                "k": "주체",
+                "kind": "주체 뒤집힘",
+                "keep": "동아리"
+              }
+            ],
+            "5": [
+              {
+                "from": "예로 든 것",
+                "to": "글 전체 설명",
+                "k": "범위",
+                "kind": "범위 키움",
+                "keep": "동아리 종류"
+              }
+            ]
+          }
+        }
+      },
+      "fragments": {
+        "open": {
+          "kind": "open",
+          "choice": null,
+          "size": null,
+          "parts": [
+            {
+              "cues": [
+                {
+                  "id": "c1",
+                  "order": 1,
+                  "role": "intro",
+                  "target": {
+                    "kind": "analysis",
+                    "id": "head"
+                  },
+                  "segments": [
+                    {
+                      "lang": "ko-KR",
+                      "text": "여러분, 글의 목적 문항이에요."
+                    },
+                    {
+                      "lang": "ko-KR",
+                      "text": "이 편지는 학교 동아리 이야기로 시작해요."
+                    },
+                    {
+                      "lang": "ko-KR",
+                      "text": "편지를 쓴 까닭은 어디서 드러날까요?"
+                    }
+                  ],
+                  "est_sec": 11.9,
+                  "pause_after_ms": 500
+                }
+              ],
+              "pause": {
+                "after": "c1",
+                "ask": "pick-option",
+                "prompt": "학교가 동아리 수를 늘리기로 한 일은 학생에게 무엇일까요?",
+                "options": [
+                  "이미 정해진 배경",
+                  "학생이 새로 해야 할 일"
+                ],
+                "accept": 0
+              }
+            },
+            {
+              "cues": [
+                {
+                  "id": "c2",
+                  "order": 2,
+                  "role": "intro",
+                  "target": {
+                    "kind": "analysis",
+                    "id": "ability"
+                  },
+                  "segments": [
+                    {
+                      "lang": "ko-KR",
+                      "text": "학교가 동아리를 늘린 일은 이미 일어난 배경이죠."
+                    },
+                    {
+                      "lang": "ko-KR",
+                      "text": "목적은 받는 사람에게 새로 일어날 일이 정합니다."
+                    },
+                    {
+                      "lang": "ko-KR",
+                      "text": "배경 뒤에서 그 일을 찾고, 그 동사와 목적어를 붙잡으세요."
+                    }
+                  ],
+                  "est_sec": 16.7,
+                  "pause_after_ms": 500
+                }
+              ],
+              "pause": null
+            }
+          ]
+        },
+        "transform": {
+          "kind": "transform",
+          "choice": null,
+          "size": null,
+          "parts": [
+            {
+              "cues": [
+                {
+                  "id": "c1",
+                  "order": 1,
+                  "role": "evidence",
+                  "target": {
+                    "kind": "analysis",
+                    "id": "map"
+                  },
+                  "segments": [
+                    {
+                      "lang": "ko-KR",
+                      "text": "인사 뒤 앞쪽 문장들은 배경이에요."
+                    },
+                    {
+                      "lang": "ko-KR",
+                      "text": "요청이 있었고, 학교가 동아리를 늘렸고, 학생이 새로 만들 수 있다는 말이죠."
+                    },
+                    {
+                      "lang": "ko-KR",
+                      "text": "그러면 학생에게 새로 일어날 일은 어느 문장에 있을까요?"
+                    }
+                  ],
+                  "est_sec": 17.7,
+                  "pause_after_ms": 500
+                }
+              ],
+              "pause": {
+                "after": "c1",
+                "ask": "pick-sentence",
+                "prompt": "학생에게 할 일을 권하는 문장을 짚어 보세요",
+                "accept": [
+                  5
+                ]
+              }
+            },
+            {
+              "cues": [
+                {
+                  "id": "c2",
+                  "order": 2,
+                  "role": "evidence",
+                  "target": {
+                    "kind": "anchor",
+                    "id": "sentence:5"
+                  },
+                  "segments": [
+                    {
+                      "lang": "ko-KR",
+                      "text": "여기 여섯 번째 문장이에요."
+                    },
+                    {
+                      "lang": "en-US",
+                      "text": "Therefore, I am encouraging you"
+                    },
+                    {
+                      "lang": "ko-KR",
+                      "text": "권한다는 화행이죠."
+                    },
+                    {
+                      "lang": "ko-KR",
+                      "text": "학생에게 할 일을 직접 권합니다."
+                    }
+                  ],
+                  "est_sec": 11.1,
+                  "pause_after_ms": 700
+                },
+                {
+                  "id": "c3",
+                  "order": 3,
+                  "role": "evidence",
+                  "target": {
+                    "kind": "analysis",
+                    "id": "answer"
+                  },
+                  "segments": [
+                    {
+                      "lang": "en-US",
+                      "text": "encouraging"
+                    },
+                    {
+                      "lang": "ko-KR",
+                      "text": "은 독려하려고로,"
+                    },
+                    {
+                      "lang": "en-US",
+                      "text": "submit a proposal"
+                    },
+                    {
+                      "lang": "ko-KR",
+                      "text": "는 제안서 제출로 옮겨졌어요."
+                    },
+                    {
+                      "lang": "ko-KR",
+                      "text": "새로 만들고 싶은 동아리는 동아리 개설이죠."
+                    },
+                    {
+                      "lang": "ko-KR",
+                      "text": "정답은 이 번입니다."
+                    }
+                  ],
+                  "est_sec": 14.6,
+                  "pause_after_ms": 900
+                },
+                {
+                  "id": "c4",
+                  "order": 4,
+                  "role": "evidence",
+                  "target": {
+                    "kind": "anchor",
+                    "id": "sentence:6"
+                  },
+                  "segments": [
+                    {
+                      "lang": "ko-KR",
+                      "text": "여기 일곱 번째 문장도 보세요."
+                    },
+                    {
+                      "lang": "ko-KR",
+                      "text": "이번 주 안에 사무실로 내라는 마감이 붙어, 이 권유가 용건임을 굳힙니다."
+                    }
+                  ],
+                  "est_sec": 10.9,
+                  "pause_after_ms": 600
+                }
+              ],
+              "pause": null
+            }
+          ]
+        },
+        "lures": {
+          "1": {
+            "kind": "lure",
+            "choice": 1,
+            "size": "long",
+            "parts": [
+              {
+                "cues": [
+                  {
+                    "id": "c1",
+                    "order": 1,
+                    "role": "trap",
+                    "target": {
+                      "kind": "anchor",
+                      "id": "sentence:1"
+                    },
+                    "segments": [
+                      {
+                        "lang": "ko-KR",
+                        "text": "여기 두 번째 문장을 보세요."
+                      },
+                      {
+                        "lang": "ko-KR",
+                        "text": "더 다양한 동아리를 바라는 요청이 지난 몇 학기 동안 있었죠."
+                      },
+                      {
+                        "lang": "ko-KR",
+                        "text": "일 번은 이미 있었던 요청을, 지금 하는 만족도 조사로 바꿨어요."
+                      }
+                    ],
+                    "est_sec": 15.9,
+                    "pause_after_ms": 600
+                  },
+                  {
+                    "id": "c2",
+                    "order": 2,
+                    "role": "eliminate",
+                    "target": {
+                      "kind": "analysis",
+                      "id": "reject:1"
+                    },
+                    "segments": [
+                      {
+                        "lang": "ko-KR",
+                        "text": "부분 사실 함정입니다."
+                      },
+                      {
+                        "lang": "ko-KR",
+                        "text": "학생 의견이 나오니 조사처럼 끌리죠."
+                      },
+                      {
+                        "lang": "ko-KR",
+                        "text": "그런데 편지는 의견을 묻지 않아요."
+                      },
+                      {
+                        "lang": "ko-KR",
+                        "text": "학생에게 권하는 일은 제안서 하나입니다."
+                      }
+                    ],
+                    "est_sec": 15,
+                    "pause_after_ms": 400
+                  }
+                ],
+                "pause": null
+              }
+            ]
+          },
+          "3": {
+            "kind": "lure",
+            "choice": 3,
+            "size": "long",
+            "parts": [
+              {
+                "cues": [
+                  {
+                    "id": "c1",
+                    "order": 1,
+                    "role": "trap",
+                    "target": {
+                      "kind": "anchor",
+                      "id": "sentence:5"
+                    },
+                    "segments": [
+                      {
+                        "lang": "ko-KR",
+                        "text": "여기 여섯 번째 문장을 보세요."
+                      },
+                      {
+                        "lang": "ko-KR",
+                        "text": "무언가를 내 달라는 요청은 그대로 살렸어요."
+                      },
+                      {
+                        "lang": "ko-KR",
+                        "text": "내는 물건만 새 동아리 제안서에서 활동 결과 보고서로 바꿨습니다."
+                      }
+                    ],
+                    "est_sec": 15.2,
+                    "pause_after_ms": 600
+                  },
+                  {
+                    "id": "c2",
+                    "order": 2,
+                    "role": "eliminate",
+                    "target": {
+                      "kind": "analysis",
+                      "id": "reject:3"
+                    },
+                    "segments": [
+                      {
+                        "lang": "ko-KR",
+                        "text": "무언가를 내라는 말이 겹쳐 끌리는 어휘 함정이죠."
+                      },
+                      {
+                        "lang": "ko-KR",
+                        "text": "목적어까지 읽어 보면,"
+                      },
+                      {
+                        "lang": "ko-KR",
+                        "text": "지문이 내라는 것은 만들고 싶은 동아리의 제안서예요."
+                      },
+                      {
+                        "lang": "ko-KR",
+                        "text": "결과 보고서가 아닙니다."
+                      }
+                    ],
+                    "est_sec": 16.5,
+                    "pause_after_ms": 400
+                  }
+                ],
+                "pause": null
+              }
+            ]
+          },
+          "4": {
+            "kind": "lure",
+            "choice": 4,
+            "size": "long",
+            "parts": [
+              {
+                "cues": [
+                  {
+                    "id": "c1",
+                    "order": 1,
+                    "role": "trap",
+                    "target": {
+                      "kind": "anchor",
+                      "id": "sentence:4"
+                    },
+                    "segments": [
+                      {
+                        "lang": "ko-KR",
+                        "text": "여기 다섯 번째 문장을 보세요."
+                      },
+                      {
+                        "lang": "ko-KR",
+                        "text": "동아리를 만드는 쪽은 학생이에요."
+                      },
+                      {
+                        "lang": "ko-KR",
+                        "text": "사 번은 이걸 뒤집어, 동아리가 신규 회원을 모집한다고 공지하는 글로 바꿨죠."
+                      }
+                    ],
+                    "est_sec": 15.2,
+                    "pause_after_ms": 600
+                  },
+                  {
+                    "id": "c2",
+                    "order": 2,
+                    "role": "eliminate",
+                    "target": {
+                      "kind": "analysis",
+                      "id": "reject:4"
+                    },
+                    "segments": [
+                      {
+                        "lang": "ko-KR",
+                        "text": "주체 역전 함정입니다."
+                      },
+                      {
+                        "lang": "ko-KR",
+                        "text": "동아리가 늘어난다니 신입 모집으로 끌리죠."
+                      },
+                      {
+                        "lang": "ko-KR",
+                        "text": "그런데 네 번째 문장도 학생이 동아리를 더 만들 기회라고 말해요."
+                      }
+                    ],
+                    "est_sec": 14.2,
+                    "pause_after_ms": 400
+                  }
+                ],
+                "pause": null
+              }
+            ]
+          },
+          "5": {
+            "kind": "lure",
+            "choice": 5,
+            "size": "long",
+            "parts": [
+              {
+                "cues": [
+                  {
+                    "id": "c1",
+                    "order": 1,
+                    "role": "trap",
+                    "target": {
+                      "kind": "anchor",
+                      "id": "sentence:2"
+                    },
+                    "segments": [
+                      {
+                        "lang": "ko-KR",
+                        "text": "여기 세 번째 문장을 보세요."
+                      },
+                      {
+                        "lang": "ko-KR",
+                        "text": "교과 밖 활동이라는 말이 방과 후 활동의 출처예요."
+                      },
+                      {
+                        "lang": "ko-KR",
+                        "text": "오 번은 다섯 번째 문장의 동아리 예시까지 묶어, 프로그램을 설명하는 글로 키웠죠."
+                      }
+                    ],
+                    "est_sec": 16.9,
+                    "pause_after_ms": 600
+                  },
+                  {
+                    "id": "c2",
+                    "order": 2,
+                    "role": "eliminate",
+                    "target": {
+                      "kind": "analysis",
+                      "id": "reject:5"
+                    },
+                    "segments": [
+                      {
+                        "lang": "ko-KR",
+                        "text": "범위 과대 함정입니다."
+                      },
+                      {
+                        "lang": "ko-KR",
+                        "text": "예시가 길어 소개문처럼 끌리죠."
+                      },
+                      {
+                        "lang": "ko-KR",
+                        "text": "하지만 예시는 만들 수 있는 동아리 종류일 뿐이에요."
+                      },
+                      {
+                        "lang": "ko-KR",
+                        "text": "편지는 설명에서 멈추지 않고 제안서를 권합니다."
+                      }
+                    ],
+                    "est_sec": 17,
+                    "pause_after_ms": 400
+                  }
+                ],
+                "pause": null
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "M2609#18",
+      "role": "study",
+      "reveal": {
+        "itemId": "M2609#18",
+        "roles": [
+          "background",
+          "background",
+          "support",
+          "support",
+          "speech_act",
+          "support",
+          "closing",
+          "closing",
+          "closing"
+        ],
+        "roleLabels": {
+          "background": "배경",
+          "support": "뒷받침",
+          "speech_act": "용건",
+          "closing": "맺음"
+        },
+        "evidence": [
+          4
+        ],
+        "support": [
+          5
+        ],
+        "lureSpots": {
+          "1": [
+            1,
+            2
+          ],
+          "3": [
+            0,
+            2
+          ],
+          "4": [
+            0
+          ],
+          "5": [
+            3,
+            4
+          ]
+        },
+        "lureHow": {
+          "1": "등록하며 보인 열의와 관심을 참여 동기 조사로 바꿨다",
+          "3": "이미 등록한 이 프로그램에 관한 알림을, 새로운 프로그램을 홍보하는 글로 바꿨다",
+          "4": "편지를 보낸 강사를 섭외할 대상으로 주체를 뒤집었다",
+          "5": "좌석이 모자라 옮긴다는 결정을 취소로 뒤집었다"
+        },
+        "frame": "통보",
+        "cue": "좌석 부족은 원인이고, 우리가 정했다며 알리는 결정과 그 목적어가 용건이다",
+        "pairs": {
+          "answer": [
+            {
+              "from": "we have decided to",
+              "to": "알리려고",
+              "k": "서술어"
+            },
+            {
+              "from": "move the location",
+              "to": "장소 변경",
+              "k": "목적어"
+            },
+            {
+              "from": "classroom 103",
+              "to": "바뀐 자리",
+              "k": "구체 내용"
+            }
+          ],
+          "lures": {
+            "1": [
+              {
+                "from": "등록 감사 인사",
+                "to": "참여 동기 조사",
+                "k": "목적어",
+                "kind": "목적어 바뀜",
+                "keep": "참가자"
+              }
+            ],
+            "3": [
+              {
+                "from": "이미 등록한 프로그램",
+                "to": "새 프로그램 홍보",
+                "k": "대상",
+                "kind": "대상 바뀜",
+                "keep": "프로그램"
+              }
+            ],
+            "4": [
+              {
+                "from": "강사가 보낸다",
+                "to": "강사를 섭외한다",
+                "k": "주체",
+                "kind": "주체 뒤집힘",
+                "keep": "강사"
+              }
+            ],
+            "5": [
+              {
+                "from": "장소를 옮긴다",
+                "to": "프로그램 취소",
+                "k": "방향",
+                "kind": "방향 뒤집힘",
+                "keep": "결정"
+              }
+            ]
+          }
+        }
+      },
+      "fragments": {
+        "open": {
+          "kind": "open",
+          "choice": null,
+          "size": null,
+          "parts": [
+            {
+              "cues": [
+                {
+                  "id": "c1",
+                  "order": 1,
+                  "role": "intro",
+                  "target": {
+                    "kind": "analysis",
+                    "id": "head"
+                  },
+                  "segments": [
+                    {
+                      "lang": "ko-KR",
+                      "text": "여러분, 두 번째 편지예요."
+                    },
+                    {
+                      "lang": "ko-KR",
+                      "text": "앞 편지에서 목적을 정한 건 어떤 문장이었는지 떠올려 보세요."
+                    }
+                  ],
+                  "est_sec": 9.4,
+                  "pause_after_ms": 500
+                }
+              ],
+              "pause": {
+                "after": "c1",
+                "ask": "pick-option",
+                "prompt": "강의실 자리가 모자란다는 사정은 참가자에게 무엇일까요?",
+                "options": [
+                  "이미 생긴 사정, 곧 배경",
+                  "참가자가 새로 해야 할 일"
+                ],
+                "accept": 0
+              }
+            },
+            {
+              "cues": [
+                {
+                  "id": "c2",
+                  "order": 2,
+                  "role": "intro",
+                  "target": {
+                    "kind": "analysis",
+                    "id": "ability"
+                  },
+                  "segments": [
+                    {
+                      "lang": "ko-KR",
+                      "text": "자, 여기서 질문. 이 편지를 받은 참가자에게 새로 일어날 일은 무엇일까요?"
+                    },
+                    {
+                      "lang": "ko-KR",
+                      "text": "배경과 그 일이 갈리는 곳을 찾아 보세요."
+                    }
+                  ],
+                  "est_sec": 12.2,
+                  "pause_after_ms": 500
+                }
+              ],
+              "pause": null
+            }
+          ]
+        },
+        "transform": {
+          "kind": "transform",
+          "choice": null,
+          "size": null,
+          "parts": [
+            {
+              "cues": [
+                {
+                  "id": "c1",
+                  "order": 1,
+                  "role": "evidence",
+                  "target": {
+                    "kind": "analysis",
+                    "id": "map"
+                  },
+                  "segments": [
+                    {
+                      "lang": "ko-KR",
+                      "text": "인사 뒤 앞쪽 문장들은 배경이에요."
+                    },
+                    {
+                      "lang": "ko-KR",
+                      "text": "등록을 반기고, 예상보다 많이 등록했고, 그래서 자리가 모자라죠."
+                    },
+                    {
+                      "lang": "ko-KR",
+                      "text": "그러면 참가자에게 새로 알리는 말은 어느 문장에 있을까요?"
+                    }
+                  ],
+                  "est_sec": 16.9,
+                  "pause_after_ms": 500
+                }
+              ],
+              "pause": {
+                "after": "c1",
+                "ask": "pick-sentence",
+                "prompt": "참가자에게 정한 일을 알리는 문장을 짚어 보세요",
+                "accept": [
+                  4
+                ]
+              }
+            },
+            {
+              "cues": [
+                {
+                  "id": "c2",
+                  "order": 2,
+                  "role": "evidence",
+                  "target": {
+                    "kind": "anchor",
+                    "id": "sentence:4"
+                  },
+                  "segments": [
+                    {
+                      "lang": "ko-KR",
+                      "text": "여기 다섯 번째 문장이에요."
+                    },
+                    {
+                      "lang": "en-US",
+                      "text": "we have decided to move"
+                    },
+                    {
+                      "lang": "ko-KR",
+                      "text": "정한 일을 알리는 화행이죠."
+                    },
+                    {
+                      "lang": "ko-KR",
+                      "text": "앞 문장에도 결론 연결어가 있지만, 거기는 자리가 모자란 사정뿐이에요."
+                    }
+                  ],
+                  "est_sec": 15.9,
+                  "pause_after_ms": 700
+                },
+                {
+                  "id": "c3",
+                  "order": 3,
+                  "role": "evidence",
+                  "target": {
+                    "kind": "anchor",
+                    "id": "sentence:5"
+                  },
+                  "segments": [
+                    {
+                      "lang": "ko-KR",
+                      "text": "여기 여섯 번째 문장이에요."
+                    },
+                    {
+                      "lang": "ko-KR",
+                      "text": "원래 강의실에서 다른 건물 강의실로 바뀐다고, 옮길 곳까지 알려 줍니다."
+                    }
+                  ],
+                  "est_sec": 10.6,
+                  "pause_after_ms": 600
+                },
+                {
+                  "id": "c4",
+                  "order": 4,
+                  "role": "evidence",
+                  "target": {
+                    "kind": "analysis",
+                    "id": "answer"
+                  },
+                  "segments": [
+                    {
+                      "lang": "en-US",
+                      "text": "move the location"
+                    },
+                    {
+                      "lang": "ko-KR",
+                      "text": "이 말이 장소 변경이 됐어요."
+                    },
+                    {
+                      "lang": "ko-KR",
+                      "text": "정했다고 전하는 말은 알리려고로 옮겨졌죠."
+                    },
+                    {
+                      "lang": "ko-KR",
+                      "text": "정답은 이 번입니다."
+                    }
+                  ],
+                  "est_sec": 11.6,
+                  "pause_after_ms": 900
+                }
+              ],
+              "pause": null
+            }
+          ]
+        },
+        "lures": {
+          "1": {
+            "kind": "lure",
+            "choice": 1,
+            "size": "long",
+            "parts": [
+              {
+                "cues": [
+                  {
+                    "id": "c1",
+                    "order": 1,
+                    "role": "trap",
+                    "target": {
+                      "kind": "anchor",
+                      "id": "sentence:1"
+                    },
+                    "segments": [
+                      {
+                        "lang": "ko-KR",
+                        "text": "여기 두 번째 문장을 보세요."
+                      },
+                      {
+                        "lang": "ko-KR",
+                        "text": "강사는 참가자들이 등록하며 보인 열의를 반깁니다."
+                      },
+                      {
+                        "lang": "ko-KR",
+                        "text": "세 번째 문장도 관심 덕분에 등록이 늘었다고 하죠."
+                      },
+                      {
+                        "lang": "ko-KR",
+                        "text": "일 번은 이 열의를 참여 동기 조사로 바꿨어요."
+                      }
+                    ],
+                    "est_sec": 18.7,
+                    "pause_after_ms": 600
+                  },
+                  {
+                    "id": "c2",
+                    "order": 2,
+                    "role": "eliminate",
+                    "target": {
+                      "kind": "analysis",
+                      "id": "reject:1"
+                    },
+                    "segments": [
+                      {
+                        "lang": "ko-KR",
+                        "text": "부분 사실 함정입니다."
+                      },
+                      {
+                        "lang": "ko-KR",
+                        "text": "열의와 관심이 되풀이되니 동기가 화제처럼 끌리죠."
+                      },
+                      {
+                        "lang": "ko-KR",
+                        "text": "그런데 참가자에게 답을 청하는 문장은 없어요."
+                      },
+                      {
+                        "lang": "ko-KR",
+                        "text": "새로 알리는 건 장소를 옮긴다는 결정입니다."
+                      }
+                    ],
+                    "est_sec": 18,
+                    "pause_after_ms": 400
+                  }
+                ],
+                "pause": null
+              }
+            ]
+          },
+          "3": {
+            "kind": "lure",
+            "choice": 3,
+            "size": "long",
+            "parts": [
+              {
+                "cues": [
+                  {
+                    "id": "c1",
+                    "order": 1,
+                    "role": "trap",
+                    "target": {
+                      "kind": "anchor",
+                      "id": "sentence:1"
+                    },
+                    "segments": [
+                      {
+                        "lang": "ko-KR",
+                        "text": "여기 두 번째 문장을 보세요."
+                      },
+                      {
+                        "lang": "ko-KR",
+                        "text": "참가자들은 이미 이 프로그램에 등록했고, 세 번째 문장은 예상보다 많이 왔다고 하죠."
+                      },
+                      {
+                        "lang": "ko-KR",
+                        "text": "삼 번은 이걸 새 프로그램 홍보로 바꿨어요."
+                      }
+                    ],
+                    "est_sec": 16.4,
+                    "pause_after_ms": 600
+                  },
+                  {
+                    "id": "c2",
+                    "order": 2,
+                    "role": "eliminate",
+                    "target": {
+                      "kind": "analysis",
+                      "id": "reject:3"
+                    },
+                    "segments": [
+                      {
+                        "lang": "ko-KR",
+                        "text": "무관 함정입니다."
+                      },
+                      {
+                        "lang": "ko-KR",
+                        "text": "프로그램 이름이 계속 나와 홍보처럼 끌리죠."
+                      },
+                      {
+                        "lang": "ko-KR",
+                        "text": "하지만 새 프로그램은 편지 어디에도 나오지 않아요."
+                      },
+                      {
+                        "lang": "ko-KR",
+                        "text": "편지가 알리는 건 강의 장소를 옮긴다는 결정입니다."
+                      }
+                    ],
+                    "est_sec": 18,
+                    "pause_after_ms": 400
+                  }
+                ],
+                "pause": null
+              }
+            ]
+          },
+          "4": {
+            "kind": "lure",
+            "choice": 4,
+            "size": "long",
+            "parts": [
+              {
+                "cues": [
+                  {
+                    "id": "c1",
+                    "order": 1,
+                    "role": "trap",
+                    "target": {
+                      "kind": "anchor",
+                      "id": "sentence:0"
+                    },
+                    "segments": [
+                      {
+                        "lang": "ko-KR",
+                        "text": "여기 첫 문장을 보세요."
+                      },
+                      {
+                        "lang": "ko-KR",
+                        "text": "편지를 쓴 사람이 바로 강사예요."
+                      },
+                      {
+                        "lang": "ko-KR",
+                        "text": "사 번은 보낸 사람인 강사를, 섭외할 대상으로 뒤집었죠."
+                      }
+                    ],
+                    "est_sec": 11.9,
+                    "pause_after_ms": 600
+                  },
+                  {
+                    "id": "c2",
+                    "order": 2,
+                    "role": "eliminate",
+                    "target": {
+                      "kind": "analysis",
+                      "id": "reject:4"
+                    },
+                    "segments": [
+                      {
+                        "lang": "ko-KR",
+                        "text": "주체 역전 함정입니다."
+                      },
+                      {
+                        "lang": "ko-KR",
+                        "text": "강사라는 낱말이 그대로 보여 끌리죠."
+                      },
+                      {
+                        "lang": "ko-KR",
+                        "text": "그런데 강사는 이미 정해져 이 편지를 씁니다."
+                      },
+                      {
+                        "lang": "ko-KR",
+                        "text": "누군가를 찾는 말은 편지 어디에도 없어요."
+                      }
+                    ],
+                    "est_sec": 16,
+                    "pause_after_ms": 400
+                  }
+                ],
+                "pause": null
+              }
+            ]
+          },
+          "5": {
+            "kind": "lure",
+            "choice": 5,
+            "size": "long",
+            "parts": [
+              {
+                "cues": [
+                  {
+                    "id": "c1",
+                    "order": 1,
+                    "role": "trap",
+                    "target": {
+                      "kind": "anchor",
+                      "id": "sentence:3"
+                    },
+                    "segments": [
+                      {
+                        "lang": "ko-KR",
+                        "text": "여기 네 번째 문장을 보세요."
+                      },
+                      {
+                        "lang": "ko-KR",
+                        "text": "자리가 모자란다는 나쁜 소식이죠."
+                      },
+                      {
+                        "lang": "ko-KR",
+                        "text": "오 번은 다음 문장의 결정을 이어 붙여, 옮기는 결정을 취소로 뒤집었어요."
+                      }
+                    ],
+                    "est_sec": 14.4,
+                    "pause_after_ms": 600
+                  },
+                  {
+                    "id": "c2",
+                    "order": 2,
+                    "role": "eliminate",
+                    "target": {
+                      "kind": "analysis",
+                      "id": "reject:5"
+                    },
+                    "segments": [
+                      {
+                        "lang": "ko-KR",
+                        "text": "반대 진술 함정입니다."
+                      },
+                      {
+                        "lang": "ko-KR",
+                        "text": "나쁜 소식 뒤 결정이라 취소로 넘겨짚죠."
+                      },
+                      {
+                        "lang": "ko-KR",
+                        "text": "그런데 결정은 장소 옮기기고, 새 강의실도 나와요."
+                      },
+                      {
+                        "lang": "ko-KR",
+                        "text": "여덟 번째 문장도 참가자들을 만나기를 기다린다고 하죠."
+                      }
+                    ],
+                    "est_sec": 18.2,
+                    "pause_after_ms": 400
+                  }
+                ],
+                "pause": null
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "M2706#18",
+      "role": "transfer",
+      "reveal": {
+        "itemId": "M2706#18",
+        "roles": [
+          "background",
+          "background",
+          "background",
+          "speech_act",
+          "support",
+          "support",
+          "closing",
+          "closing"
+        ],
+        "roleLabels": {
+          "background": "배경",
+          "support": "뒷받침",
+          "speech_act": "용건",
+          "closing": "맺음"
+        },
+        "evidence": [
+          3
+        ],
+        "support": [],
+        "lureSpots": {
+          "1": [
+            2
+          ],
+          "2": [
+            2,
+            3
+          ],
+          "4": [
+            1
+          ]
+        },
+        "lureHow": {
+          "1": "해마다 강타자를 모은다는 소개를 참가 선수 발표로 바꿨다",
+          "2": "해마다 · 올해라는 시간 표현을 일정 변경으로 바꿨다",
+          "4": "이미 본 영상을 앞으로 찍을 녹화로 바꿨다",
+          "5": "지문에 없는 환불 이야기를 들여왔다"
+        },
+        "frame": "요청",
+        "cue": "결론 연결어 없이, 대회를 소개하는 문장의 뒷절에 요청이 붙어 있다",
+        "pairs": {
+          "answer": [
+            {
+              "from": "would like to ask you to",
+              "to": "요청하려고",
+              "k": "서술어"
+            },
+            {
+              "from": "join the competition",
+              "to": "홈런 대회 참가",
+              "k": "목적어"
+            }
+          ],
+          "lures": {
+            "1": [
+              {
+                "from": "참가를 요청",
+                "to": "참가 선수 발표",
+                "k": "서술어",
+                "kind": "서술어 바뀜",
+                "keep": "대회 · 선수"
+              }
+            ],
+            "2": [
+              {
+                "from": "해마다 열리는 대회",
+                "to": "일정 변경",
+                "k": "목적어",
+                "kind": "목적어 바뀜",
+                "keep": "해마다 · 올해"
+              }
+            ],
+            "4": [
+              {
+                "from": "이미 본 영상",
+                "to": "앞으로 찍을 녹화",
+                "k": "시점",
+                "kind": "시점 뒤집힘",
+                "keep": "영상"
+              }
+            ],
+            "5": [
+              {
+                "from": "지문에 없음",
+                "to": "관람권 환불",
+                "k": "목적어",
+                "kind": "지문 밖에서 들여옴",
+                "keep": "대회 운영"
+              }
+            ]
+          }
+        }
+      },
+      "fragments": {
+        "open": null,
+        "transform": null,
+        "lures": {
+          "1": null,
+          "2": null,
+          "4": null,
+          "5": null
+        }
+      }
+    }
+  ],
+  "contrast": {
+    "contrast": {
+      "same": [
+        "두 편지 모두 앞쪽은 이미 일어난 배경이고, 받는 사람에게 새로 일어날 일을 말하는 문장이 따로 있었다",
+        "정답은 그 문장의 동사를 선지의 서술어로, 목적어를 선지의 명사구로 옮겼다",
+        "오답은 배경에 나온 낱말을 가져오거나 주체를 뒤집어 만들었다"
+      ],
+      "different": [
+        "하나는 학생에게 할 일을 권하는 요청이었고, 다른 하나는 이미 내린 결정을 알리는 통보였다",
+        "같은 decided 라도 한 편지에서는 요청의 배경이었고, 다른 편지에서는 알리는 용건 자체였다",
+        "한 문항은 서술어가 같은 오답을 목적어에서 갈랐고, 다른 문항은 결정의 방향(옮김과 취소)에서 갈랐다"
+      ],
+      "marks": [
+        {
+          "item": "2026#18",
+          "at": 4,
+          "note": "decided — 여기선 배경"
+        },
+        {
+          "item": "M2609#18",
+          "at": 4,
+          "note": "decided — 여기선 용건"
+        }
+      ]
+    },
+    "criterion": {
+      "rule": "편지의 목적은 받는 사람에게 새로 요구하거나 알리는 문장 하나가 정한다. 그 문장의 동사와 목적어를 선지의 서술어와 명사구에 짝짓는다.",
+      "condition": "배경(이미 있었던 일 · 감사 · 칭찬 · 소개)과 용건이 다른 문장 또는 다른 절로 나뉜 편지 · 안내문일 때",
+      "shortcut": "Therefore · So 같은 결론 연결어 뒤, 또는 we have decided · I am asking you 같은 화행 표현이 든 문장을 먼저 본다",
+      "breaks": "결론 연결어가 원인 문장에도 붙어 있을 때, 용건 앞에 연결어 표지가 아예 없을 때, 용건의 동사와 그 구체 내용이 서로 다른 문장에 나뉠 때, decided 처럼 같은 동사가 배경에도 쓰일 때",
+      "fallback": "그 결정 · 요청이 받는 사람에게 새로 일어날 일인지 묻는다. 이미 끝난 일이면 배경이고, 받는 사람이 하거나 알아야 할 일이면 용건이다. 목적어까지 읽고 선지와 짝짓는다"
+    },
+    "roleLabels": {
+      "background": "배경",
+      "support": "뒷받침",
+      "speech_act": "용건",
+      "closing": "맺음"
+    },
+    "maps": [
+      {
+        "itemId": "2026#18",
+        "roles": [
+          "background",
+          "background",
+          "background",
+          "background",
+          "background",
+          "speech_act",
+          "support",
+          "closing",
+          "closing"
+        ],
+        "evidence": [
+          5
+        ],
+        "frame": "요청"
+      },
+      {
+        "itemId": "M2609#18",
+        "roles": [
+          "background",
+          "background",
+          "support",
+          "support",
+          "speech_act",
+          "support",
+          "closing",
+          "closing",
+          "closing"
+        ],
+        "evidence": [
+          4
+        ],
+        "frame": "통보"
+      }
+    ],
+    "fragment": {
+      "kind": "contrast",
+      "choice": null,
+      "size": null,
+      "parts": [
+        {
+          "cues": [
+            {
+              "id": "c1",
+              "order": 1,
+              "role": "wrapup",
+              "target": {
+                "kind": "analysis",
+                "id": "procedure"
+              },
+              "segments": [
+                {
+                  "lang": "ko-KR",
+                  "text": "여러분, 두 편지를 나란히 보세요."
+                },
+                {
+                  "lang": "ko-KR",
+                  "text": "같았던 것부터요."
+                },
+                {
+                  "lang": "ko-KR",
+                  "text": "앞쪽은 배경, 새로 일어날 일은 따로 한 문장이었죠."
+                },
+                {
+                  "lang": "ko-KR",
+                  "text": "정답은 그 동사를 서술어로, 목적어를 명사구로 옮겼습니다."
+                }
+              ],
+              "est_sec": 17.2,
+              "pause_after_ms": 600
+            },
+            {
+              "id": "c2",
+              "order": 2,
+              "role": "wrapup",
+              "target": {
+                "kind": "analysis",
+                "id": "procedure"
+              },
+              "segments": [
+                {
+                  "lang": "ko-KR",
+                  "text": "달랐던 것은 이래요."
+                },
+                {
+                  "lang": "ko-KR",
+                  "text": "이번 사례 하나는 권하는 요청, 다른 하나는 정한 일을 알리는 통보였어요."
+                },
+                {
+                  "lang": "ko-KR",
+                  "text": "같은 동사"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "decided"
+                },
+                {
+                  "lang": "ko-KR",
+                  "text": "도 한쪽에선 배경, 다른 쪽에선 용건이었죠."
+                }
+              ],
+              "est_sec": 16.4,
+              "pause_after_ms": 600
+            },
+            {
+              "id": "c3",
+              "order": 3,
+              "role": "wrapup",
+              "target": {
+                "kind": "analysis",
+                "id": "procedure"
+              },
+              "segments": [
+                {
+                  "lang": "ko-KR",
+                  "text": "이제 기준을 보세요."
+                },
+                {
+                  "lang": "ko-KR",
+                  "text": "조건은, 배경과 용건이 다른 문장이나 절로 나뉜 편지일 때."
+                },
+                {
+                  "lang": "ko-KR",
+                  "text": "단축은, 결론 연결어 뒤나 화행 표현이 든 문장부터 보는 것."
+                }
+              ],
+              "est_sec": 14.4,
+              "pause_after_ms": 600
+            },
+            {
+              "id": "c4",
+              "order": 4,
+              "role": "wrapup",
+              "target": {
+                "kind": "analysis",
+                "id": "procedure"
+              },
+              "segments": [
+                {
+                  "lang": "ko-KR",
+                  "text": "단, 이 단축이 깨질 때가 있어요."
+                },
+                {
+                  "lang": "ko-KR",
+                  "text": "두 편지에서 본 건 둘이에요. 결론 연결어가 원인 문장에도 붙어 있었고,"
+                },
+                {
+                  "lang": "en-US",
+                  "text": "decided"
+                },
+                {
+                  "lang": "ko-KR",
+                  "text": "같은 동사가 배경에도 쓰였죠."
+                },
+                {
+                  "lang": "ko-KR",
+                  "text": "나머지 경우는 화면의 기준 카드에 있어요."
+                }
+              ],
+              "est_sec": 19.4,
+              "pause_after_ms": 600
+            },
+            {
+              "id": "c5",
+              "order": 5,
+              "role": "wrapup",
+              "target": {
+                "kind": "analysis",
+                "id": "procedure"
+              },
+              "segments": [
+                {
+                  "lang": "ko-KR",
+                  "text": "그때는 원리로 돌아가세요."
+                },
+                {
+                  "lang": "ko-KR",
+                  "text": "받는 사람에게 새로 일어날 일인지 묻습니다."
+                },
+                {
+                  "lang": "ko-KR",
+                  "text": "이미 끝난 일이면 배경, 하거나 알아야 할 일이면 용건이에요."
+                },
+                {
+                  "lang": "ko-KR",
+                  "text": "목적어까지 읽고 선지와 짝지어 보세요."
+                }
+              ],
+              "est_sec": 18.5,
+              "pause_after_ms": 900
+            }
+          ],
+          "pause": null
+        }
+      ]
+    }
+  }
+}

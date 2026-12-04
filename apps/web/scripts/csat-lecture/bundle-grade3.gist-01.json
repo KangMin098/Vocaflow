@@ -1,0 +1,40 @@
+{
+  "grader": "independent-subagent",
+  "gradedAt": "2026-12-05T00:00:00.000Z",
+  "grades": {
+    "2026#22": {
+      "relation": 14,
+      "transform": 19,
+      "lure": 19,
+      "instance": 9,
+      "factual_error": true,
+      "total_with_bundle_criterion": 75,
+      "notes": "All cue ordinals verified against k (sentence:5/8/3/6/2/7 spoken as 6/9/4/7/3/8). Hedges kept (may be required, might be better, potentially compete, Often, may need to share). Pause accept [8,9] matches the two restating sentences. Lure names and twist spots match the passage. One overstatement in open c1 about the choices.",
+      "fixes": [
+        { "cue": "open c1", "what": "「선지 다섯이 모두 스포츠 산업 이야기」는 선지 배열과 어긋난다: 2번은 스포츠 정신 교육, 3번은 「스포츠에서는」으로 산업을 말하지 않는다. 「모두 스포츠 이야기」로 고친다." },
+        { "cue": "transform c3", "what": "Optional: 「요구될 수도 있다는 선지에서 요구된다로」는 주어가 모호하다. 「지문의 요구될 수도 있다가 선지에서 요구된다로」처럼 출처를 밝힌다." }
+      ]
+    },
+    "M2609#22": {
+      "relation": 13,
+      "transform": 18,
+      "lure": 18,
+      "instance": 9,
+      "factual_error": false,
+      "total_with_bundle_criterion": 72,
+      "notes": "Cue ordinals correct (sentence:1/7/2/6 spoken as 2/8/3/7). Pause accept [7] correct. Lure 5 calls sentence 7 a scholar's statement; it paraphrases Lin's work, acceptable. Lure 4 elimination leads with 인적/사회적 rather than the reversed arrow, but the trap cue already states the reversal.",
+      "fixes": [
+        { "cue": "lures.4.long c3", "what": "Optional: 결정 근거로 방향(참여 → 자본 증가)을 먼저 다시 말하고 인적/사회적 구분을 보조로 둔다." }
+      ]
+    },
+    "bundle": {
+      "criterion": 15,
+      "transfer_leak": false,
+      "breaks_consistent": true,
+      "notes": "criterion.breaks now lists only two cases, both observed: opening sentence is intro/concept (true of both study items) and a tendency diagnosis right before the writer's judgment (2026#22 k=6,7 before k=8). Contrast fragment matches. Criterion and contrast mention quotes only generically as support, which M2609 also has; nothing describes M2706's shape (quotes interleaved with writer statements, closing sales report, angry-face trend). The 'last sentence' shortcut would actually point at a quote in M2706, so it is not a giveaway.",
+      "fixes": []
+    }
+  },
+  "factual_error_count": 1,
+  "verdict": "FAIL"
+}

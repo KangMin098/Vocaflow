@@ -8,7 +8,7 @@
 //   · 공개 뒤에는 근거(실선) · 비튼 자리(점선)를 문제지 위에도 그린다(ItemPaper tones).
 // 곁판일 뿐 두 번째 과제가 아니다 — 단추 · 주 행동이 없다.
 
-import { useState } from 'react'
+import { useCallback, useState } from 'react'
 
 import { paperSentenceRanges } from '@/lib/csat/attempts/paper-ranges'
 import type { LearnerCatalog } from '@/lib/csat/session/catalog'
@@ -17,18 +17,24 @@ import { skeletonSentenceForRange } from '@/components/csat/theater/judge-paper-
 
 import styles from './bundle.module.css'
 
-export function BundlePaper({ catalog, itemId, label, sentences, onPick, evidence = [], lure = [], mine = null }: {
+export function BundlePaper({ catalog, itemId, label, sentences, onPick, onStatus, evidence = [], lure = [], mine = null }: {
   catalog: LearnerCatalog
   itemId: string
   label: string
   /** 골격 문장 길이 — 문제지 범위 ↔ 문장 번호 */
   sentences: number[]
   onPick?: (sentence: number) => void
+  /** 문제지 상태(여는 중 · 없음 · 못 읽음 · 열림) — 판단 칸이 「문제지에서 고르기」 와 막대 중 무엇을 보일지 정한다 */
+  onStatus?: (status: NonNullable<PaperPassage['status']>) => void
   evidence?: readonly number[]
   lure?: readonly number[]
   mine?: number | null
 }) {
-  const [passage, setPassage] = useState<PaperPassage | null>(null)
+  const [passage, setPassageState] = useState<PaperPassage | null>(null)
+  const setPassage = useCallback((p: PaperPassage) => {
+    setPassageState(p)
+    if (p.itemId === itemId) onStatus?.(p.status ?? 'ready')
+  }, [itemId, onStatus])
   const [examId, noRaw] = itemId.split('#')
   const text = passage?.itemId === itemId ? passage.passage : null
   const ranges = (xs: readonly number[]) => paperSentenceRanges(text, sentences, xs)

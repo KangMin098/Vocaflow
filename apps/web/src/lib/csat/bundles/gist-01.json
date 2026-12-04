@@ -31,7 +31,7 @@
   "itemNotes": {
     "2026#22": {
       "roles": ["background", "definition", "support", "support", "support", "conclusion", "diagnosis", "diagnosis", "conclusion", "conclusion"],
-      "evidence": [5, 8, 9],
+      "evidence": [5], "support": [8,9],
       "lureSpots": { "2": [3], "3": [6], "4": [2], "5": [6, 7] },
       "lureHow": {
         "2": "특별한 관계를 신뢰 문제 때문에 잘 관리해야 한다는 대목을, 지문에 없는 스포츠 정신 교육으로 바꿨다",
@@ -66,7 +66,7 @@
     },
     "M2609#22": {
       "roles": ["background", "claim", "definition", "example", "example", "quote", "quote", "conclusion"],
-      "evidence": [1, 7],
+      "evidence": [1], "support": [7],
       "lureSpots": { "2": [2], "3": [7], "4": [1], "5": [0, 6] },
       "lureHow": {
         "2": "사회적 자본 정의문의 수식절(규범 · 가치의 공유)을 가져와, 소셜 미디어가 빠진 일반론으로 만들었다",
@@ -102,7 +102,7 @@
     },
     "M2706#22": {
       "roles": ["claim", "quote", "quote", "claim", "quote", "claim", "conclusion"],
-      "evidence": [3, 5, 6],
+      "evidence": [6], "support": [3,5],
       "lureSpots": { "2": [1], "3": [0, 2], "4": [2], "5": [4] },
       "lureHow": {
         "2": "2006년 기사 인용 안의 심리학자 · 인류학자 동원을, 판매 증가를 위한 다양한 학문적 접근이라는 요지로 승격시켰다",

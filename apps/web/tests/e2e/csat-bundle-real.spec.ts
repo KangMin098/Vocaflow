@@ -39,6 +39,23 @@ async function press(page: Page, testId: string, timeout = 20_000) {
   await page.keyboard.press('Enter')
 }
 
+/** 근거 문장 고르기 — 문제지가 열려 있으면 원문 문장을(주 경로), 아니면 번호 막대를 누른다 */
+async function pickSentence(page: Page, n: number) {
+  const paperPick = page.getByTestId('judge-paper-pick')
+  const bars = page.getByTestId(`judge-sentence-${n}`)
+  await expect(paperPick.or(bars).first()).toBeVisible({ timeout: 60_000 })
+  if (await paperPick.count()) {
+    const s = page.locator(`[data-testid="paper-sentence-pick"] button[data-sentence="${n + 1}"]`).first()
+    await s.focus()
+    await page.keyboard.press('Enter')
+    await expect(page.getByTestId('judge-paper-picked')).not.toHaveAttribute('data-picked', '')
+    return 'paper'
+  }
+  await bars.focus()
+  await page.keyboard.press('Enter')
+  return 'bars'
+}
+
 let account: FreshAccount['storageState'] | null = null
 test.beforeAll(async ({ browser }) => {
   test.setTimeout(240_000)
@@ -62,6 +79,10 @@ for (const w of WALKS) {
 
     await page.goto(`/csat/bundle/${w.id}`)
     await expect(page.getByTestId('bundle-flow')).toBeVisible({ timeout: 60_000 })
+    // 시험지 준비 — 회차별 확인이 끝날 때까지(개발 서버는 로컬 문제지를 이때 한 번 읽는다)
+    const prep = page.getByTestId('bundle-paper-prep')
+    if (await prep.count()) await expect(prep).toHaveAttribute('data-busy', 'false', { timeout: 180_000 })
+    const prepState = await page.locator('[data-testid^="bundle-paper-"][data-state]').evaluateAll((xs) => xs.map((x) => `${x.getAttribute('data-testid')}=${x.getAttribute('data-state')}`))
     await shot('01-start')
 
     await press(page, 'bundle-task-1')
@@ -83,7 +104,7 @@ for (const w of WALKS) {
 
     // 문항 2 — 오답 → 대조 길
     await press(page, `judge-choice-${w.wrong.choice}`)
-    await press(page, `judge-sentence-${w.wrong.tap}`)
+    const how2 = await pickSentence(page, w.wrong.tap)
     await press(page, 'judge-confidence-unsure')
     await press(page, 'judge-submit')
     await expect(page.getByTestId('bundle-contrast-ask')).toBeVisible({ timeout: 30_000 })
@@ -91,10 +112,17 @@ for (const w of WALKS) {
     await expect(page.getByTestId('bundle-contrast-reveal')).toBeVisible()
     await page.waitForTimeout(SETTLE)
     await shot('03-contrast-reveal')
-    const other = page.locator('[data-testid^="bundle-lure-other-"]').first()
-    if (PREFIX && (await other.count())) {
-      await other.focus()
-      await page.keyboard.press('Enter')
+    // 한 장면씩: 내 오답 어긋남 → 근거 → 정답 → (요청 시) 나머지 오답
+    await press(page, 'bundle-scene-answer')
+    await page.waitForTimeout(SETTLE)
+    await shot('03a-answer-scene')
+    if (await page.getByTestId('bundle-scene-others').count()) {
+      await press(page, 'bundle-scene-others')
+      const other = page.locator('[data-testid^="bundle-lure-other-"]').first()
+      if (await other.count()) {
+        await other.focus()
+        await page.keyboard.press('Enter')
+      }
       await page.waitForTimeout(SETTLE)
       await shot('03b-lure-other')
     }
@@ -112,7 +140,7 @@ for (const w of WALKS) {
 
     // 전이 — 혼자
     await press(page, `judge-choice-${w.transfer.choice}`)
-    await press(page, `judge-sentence-${w.transfer.sentence}`)
+    const how3 = await pickSentence(page, w.transfer.sentence)
     await press(page, 'judge-submit')
     await expect(page.getByTestId('bundle-transfer-result')).toBeVisible({ timeout: 30_000 })
     await page.waitForTimeout(SETTLE)
@@ -121,6 +149,6 @@ for (const w of WALKS) {
     await press(page, 'bundle-finish-go')
     await expect(page.getByTestId('bundle-finish')).toBeVisible()
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true)
-    console.log(`[bundle-real] ${w.id} transfer=${outcome} papers=${JSON.stringify(papers)}`)
+    console.log(`[bundle-real] ${w.id} transfer=${outcome} prep=${prepState.join(',')} pick2=${how2} pickT=${how3} papers=${JSON.stringify(papers)}`)
   })
 }
