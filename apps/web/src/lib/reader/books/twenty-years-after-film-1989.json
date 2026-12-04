@@ -3028,6 +3028,327 @@
       ]
     },
     {
+      "chapter": 77,
+      "sourceHash": "6f8d2badc48d4e3614f0692407b79d06d723eedf9fae083695194122a20990c5",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 1,
+          "start": 0,
+          "end": 4099,
+          "clue": "stopped by sentinels placed before the\r\nbarricades",
+          "alt": "밤의 바리케이드 앞에서 아토스와 아라미스가 보초에게 길을 막힌다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/twenty-years-after-film-1989/ch77-p01",
+          "castVersion": 79,
+          "castIds": [
+            "athos",
+            "aramis"
+          ]
+        },
+        {
+          "number": 2,
+          "start": 4103,
+          "end": 7636,
+          "clue": "ran to embrace them.",
+          "alt": "흰 머리의 로슈포르가 반갑게 아토스를 안고 아라미스와 인사한다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/twenty-years-after-film-1989/ch77-p02",
+          "castVersion": 79,
+          "castIds": [
+            "athos",
+            "aramis",
+            "rochefort"
+          ]
+        },
+        {
+          "number": 3,
+          "start": 7640,
+          "end": 11132,
+          "clue": "he rose\r\nquickly on hearing the two friends announced.",
+          "alt": "아토스와 아라미스의 방문을 알리는 말을 들은 보포르 공작이 자리에서 일어난다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/twenty-years-after-film-1989/ch77-p03",
+          "castVersion": 79,
+          "castIds": [
+            "athos",
+            "aramis",
+            "beaufort"
+          ]
+        },
+        {
+          "number": 4,
+          "start": 11136,
+          "end": 14713,
+          "clue": "expressed delight at seeing them.",
+          "alt": "검은 옷과 은장식 지팡이를 갖춘 바쟁이 두 친구를 기쁘게 맞는다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/twenty-years-after-film-1989/ch77-p04",
+          "castVersion": 79,
+          "castIds": [
+            "athos",
+            "aramis",
+            "bazin"
+          ]
+        },
+        {
+          "number": 5,
+          "start": 14717,
+          "end": 18271,
+          "clue": "ordered to take up his position on the\r\nPlace Royale",
+          "alt": "대장이 된 플랑셰가 모인 시민들을 지휘하고 아토스와 아라미스가 바라본다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/twenty-years-after-film-1989/ch77-p05",
+          "castVersion": 79,
+          "castIds": [
+            "athos",
+            "aramis",
+            "planchet"
+          ]
+        },
+        {
+          "number": 6,
+          "start": 18275,
+          "end": 19048,
+          "clue": "putting a finger on his lips",
+          "alt": "아토스가 입술에 손가락을 대며 아라미스에게 신중하라고 신호한다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/twenty-years-after-film-1989/ch77-p06",
+          "castVersion": 79,
+          "castIds": [
+            "athos",
+            "aramis"
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 78,
+      "sourceHash": "3b7f0b766e25e04b5eaca50caf2bebbc89a7edae8aa466ebe4881575ccb140fb",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 1,
+          "start": 0,
+          "end": 3735,
+          "clue": "The two friends looked at each other.",
+          "alt": "말을 탄 아토스와 아라미스가 서로를 걱정스럽게 바라본다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/twenty-years-after-film-1989/ch78-p01",
+          "castVersion": 79,
+          "castIds": [
+            "athos",
+            "aramis"
+          ]
+        },
+        {
+          "number": 2,
+          "start": 3739,
+          "end": 7659,
+          "clue": "Athos with his sword in his\r\nscabbard, his pistol in his",
+          "alt": "아토스는 칼을 검집에 둔 채 고삐를 잡고, 아라미스는 검과 권총을 들고 돌진한다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/twenty-years-after-film-1989/ch78-p02",
+          "castVersion": 79,
+          "castIds": [
+            "athos",
+            "aramis"
+          ]
+        },
+        {
+          "number": 3,
+          "start": 7663,
+          "end": 11232,
+          "clue": "Athos took his son's horse by the bridle and led him forth",
+          "alt": "아토스가 라울의 얼룩말 굴레를 붙잡고 이끌며 이야기를 나눈다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/twenty-years-after-film-1989/ch78-p03",
+          "castVersion": 79,
+          "castIds": [
+            "athos",
+            "aramis",
+            "raoul"
+          ]
+        },
+        {
+          "number": 4,
+          "start": 11236,
+          "end": 14754,
+          "clue": "Raoul gave it up reluctantly; Aramis instantly seized and read it.",
+          "alt": "라울이 아쉬운 표정으로 편지를 내주고 아라미스가 펼쳐 읽는다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/twenty-years-after-film-1989/ch78-p04",
+          "castVersion": 79,
+          "castIds": [
+            "athos",
+            "aramis",
+            "raoul"
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 79,
+      "sourceHash": "e1e9eeea982d528d60dc6d72496c9b30769ce18a2f6612fa8672411928366c8b",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 1,
+          "start": 0,
+          "end": 4057,
+          "clue": "He turned up the cloth and found these hieroglyphics carved upon the",
+          "alt": "아토스가 탁자보를 들추고 나무 탁자에 새겨진 흔적을 더듬는다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/twenty-years-after-film-1989/ch79-p01",
+          "castVersion": 79,
+          "castIds": [
+            "athos",
+            "aramis"
+          ]
+        },
+        {
+          "number": 2,
+          "start": 4061,
+          "end": 7917,
+          "clue": "'Tis D'Artagnan's sword",
+          "alt": "칼을 알아본 아토스와 아라미스가 달타냥의 행방을 묻는다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/twenty-years-after-film-1989/ch79-p02",
+          "castVersion": 79,
+          "castIds": [
+            "athos",
+            "aramis"
+          ]
+        },
+        {
+          "number": 3,
+          "start": 7921,
+          "end": 11465,
+          "clue": "The counter was\r\ncovered with a plate of pewter",
+          "alt": "주석판을 덮은 연속된 카운터 상판에서 두 친구가 남겨진 단서를 살핀다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/twenty-years-after-film-1989/ch79-p03",
+          "castVersion": 79,
+          "castIds": [
+            "athos",
+            "aramis"
+          ]
+        },
+        {
+          "number": 4,
+          "start": 11469,
+          "end": 13575,
+          "clue": "The two friends departed--Aramis to return to Paris, Athos to take",
+          "alt": "두 친구가 서로 다른 길로 나서기 전 의논한다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/twenty-years-after-film-1989/ch79-p04",
+          "castVersion": 79,
+          "castIds": [
+            "athos",
+            "aramis"
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 80,
+      "sourceHash": "9eb34af364193aaf7b507b305d3abb7dfc0b71ee76295507c24e443477c57aad",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 1,
+          "start": 0,
+          "end": 3689,
+          "clue": "Mazarin, who was sitting at a table folding up papers",
+          "alt": "아토스가 왕비에게 청하고 마자랭은 탁자에서 서류를 접는다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/twenty-years-after-film-1989/ch80-p01",
+          "castVersion": 79,
+          "castIds": [
+            "athos",
+            "anne-of-austria",
+            "mazarin"
+          ]
+        },
+        {
+          "number": 2,
+          "start": 3693,
+          "end": 7438,
+          "clue": "Scarcely, however, had the tapestry closed behind Athos",
+          "alt": "아토스가 나간 뒤 마자랭과 왕비가 은밀히 이야기를 나눈다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/twenty-years-after-film-1989/ch80-p02",
+          "castVersion": 79,
+          "castIds": [
+            "anne-of-austria",
+            "mazarin"
+          ]
+        },
+        {
+          "number": 3,
+          "start": 7442,
+          "end": 9017,
+          "clue": "giving him politely his\r\nsword by the hilt",
+          "alt": "아토스가 예의를 갖춰 검의 손잡이를 상대에게 내민다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/twenty-years-after-film-1989/ch80-p03",
+          "castVersion": 79,
+          "castIds": [
+            "athos"
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 81,
+      "sourceHash": "65c9ae0590bb4fe98d603f0e77629e687e180ac361e403ff544295fc29d0f465",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 1,
+          "start": 0,
+          "end": 3910,
+          "clue": "Since\r\nyou demand my resignation, I retire.",
+          "alt": "마자랭이 사람들 앞에서 손을 펼치며 사임하겠다고 말한다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/twenty-years-after-film-1989/ch81-p01",
+          "castVersion": 79,
+          "castIds": [
+            "anne-of-austria",
+            "mazarin"
+          ]
+        },
+        {
+          "number": 2,
+          "start": 3914,
+          "end": 7762,
+          "clue": "clasped her beautiful hands",
+          "alt": "왕비가 두 손을 맞잡고 마자랭의 말을 듣는다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/twenty-years-after-film-1989/ch81-p02",
+          "castVersion": 79,
+          "castIds": [
+            "anne-of-austria",
+            "mazarin"
+          ]
+        },
+        {
+          "number": 3,
+          "start": 7766,
+          "end": 8795,
+          "clue": "in taking leave, kissed her hand.",
+          "alt": "마자랭이 작별 인사를 하며 왕비의 손에 입맞춘다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/twenty-years-after-film-1989/ch81-p03",
+          "castVersion": 79,
+          "castIds": [
+            "anne-of-austria",
+            "mazarin"
+          ]
+        }
+      ]
+    },
+    {
       "chapter": 82,
       "sourceHash": "b6c6ced0c4b3288aabeb7b794e123e498b55b749004ffe3acbf3041091bfde75",
       "basis": "typeset",
