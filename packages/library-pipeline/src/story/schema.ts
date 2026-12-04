@@ -42,6 +42,10 @@ export const LIBRARY_BOOK_SOURCES = [
   'storyweaver',
   'pressbooks',
   'manual',
+  // 그림책 소스 — 20261204130000_lcp_new_sources_check
+  'gdl',
+  'book_dash',
+  'bloom',
 ] as const satisfies readonly string[]
 const LIBRARY_SOURCES = LIBRARY_BOOK_SOURCES
 

@@ -1,0 +1,30 @@
+{
+  "at": "2026-12-04T03:29:11.913Z",
+  "commit": false,
+  "argv": [
+    "--source",
+    "storyweaver"
+  ],
+  "summary": [
+    {
+      "source": "storyweaver",
+      "fetched": 1152,
+      "kept": 288,
+      "filtered": {},
+      "nonBookSamples": [],
+      "scopes": {
+        "level-1": 288,
+        "level-2": 288,
+        "level-3": 288,
+        "level-4": 288
+      },
+      "errors": [],
+      "inserted": 0,
+      "updated": 0,
+      "same": 288,
+      "changedCols": {},
+      "dead": false,
+      "mode": "dry-run"
+    }
+  ]
+}

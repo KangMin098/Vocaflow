@@ -1,0 +1,653 @@
+{
+  "items": [
+    {
+      "id": "f8ce8c82-06bd-478b-8703-b8b31178cae6",
+      "appeal": "폴란드 혼란기, 몰락하는 왕정 주변을 맴도는 외교관과 투기꾼들 — '독수리'들은 무엇을 노리나.",
+      "audience_fit": {
+        "child": 0,
+        "teen": 0.3,
+        "adult": 0.5
+      },
+      "cautions": [
+        "낡은 표현"
+      ]
+    },
+    {
+      "id": "f8fc4756-85ca-417e-9117-74c68496fadf",
+      "appeal": "인도네시아 최초 여성 전투기 조종사처럼 되고 싶은 리타. \"나 좀 기다려!\" 꿈을 향해 달려요.",
+      "audience_fit": {
+        "child": 0.9,
+        "teen": 0.15,
+        "adult": 0.05
+      },
+      "cautions": []
+    },
+    {
+      "id": "f92610f5-638c-429d-8520-eaaa62706433",
+      "appeal": "호랑이의 맛있는 간식이라니! 호랑이는 무엇을 먹고 싶을까요?",
+      "audience_fit": {
+        "child": 0.9,
+        "teen": 0.05,
+        "adult": 0.05
+      },
+      "cautions": []
+    },
+    {
+      "id": "f951dfc0-1dc7-4574-92ab-2a4ba10f1a0f",
+      "appeal": "나른한 일요일 오후, 아미나는 무엇을 하고 있을까? 모두가 궁금해해요.",
+      "audience_fit": {
+        "child": 0.9,
+        "teen": 0.05,
+        "adult": 0.05
+      },
+      "cautions": []
+    },
+    {
+      "id": "f952ec2f-d266-4ab0-827a-fd4cb0294eb5",
+      "appeal": "우리 몸은 여러 부분으로 되어 있어요. 각 부분은 무엇을 할 때 쓸까요?",
+      "audience_fit": {
+        "child": 0.9,
+        "teen": 0.05,
+        "adult": 0.05
+      },
+      "cautions": []
+    },
+    {
+      "id": "f95ae16b-1446-4681-91ad-7c789bc2b391",
+      "appeal": "꾀 많은 거미 아난시가 하늘신의 이야기를 손에 넣으려 한다. 서아프리카 민담 모음.",
+      "audience_fit": {
+        "child": 0.7,
+        "teen": 0.45,
+        "adult": 0.35
+      },
+      "cautions": [
+        "낡은 표현"
+      ]
+    },
+    {
+      "id": "f9df1541-cdc8-4fa1-9db6-a3c77d4a6c8f",
+      "appeal": "사랑하는 가이오에게 보낸 짧은 편지, 손님을 환대하라는 당부. 신약에서 가장 짧은 책 중 하나.",
+      "audience_fit": {
+        "child": 0.05,
+        "teen": 0.15,
+        "adult": 0.35
+      },
+      "cautions": [
+        "방언·고어 문체"
+      ]
+    },
+    {
+      "id": "f9e57a27-40f8-43b7-bc82-bed099cf23a6",
+      "appeal": "매일 엄마가 노래로 카티티를 불러요. 그런데 꾀 많은 고릴라가 엄마 노래를 흉내 낸다면?",
+      "audience_fit": {
+        "child": 0.9,
+        "teen": 0.05,
+        "adult": 0.05
+      },
+      "cautions": []
+    },
+    {
+      "id": "fa0b510f-c9db-4ee9-af0a-926b146b61ac",
+      "appeal": "엄마와 정원을 걷는 소페아, 무엇을 하나 둘 셀까요?",
+      "audience_fit": {
+        "child": 0.9,
+        "teen": 0.05,
+        "adult": 0.05
+      },
+      "cautions": []
+    },
+    {
+      "id": "fa1ed99c-5493-4e66-9efb-6c52f425c07f",
+      "appeal": "동물들이 춤을 출 수 있다면 어떤 춤을 출까요?",
+      "audience_fit": {
+        "child": 0.9,
+        "teen": 0.05,
+        "adult": 0.05
+      },
+      "cautions": []
+    },
+    {
+      "id": "fa706c28-bf06-41ee-8d31-c99ae3fc8c71",
+      "appeal": "어느 밤 영국 들판에 떨어진 원통에서 화성인이 기어 나온다. 인류는 압도적인 침략자 앞에서 살아남을 수 있을까?",
+      "audience_fit": {
+        "child": 0.15,
+        "teen": 0.75,
+        "adult": 0.7
+      },
+      "cautions": [
+        "폭력"
+      ],
+      "known_for": [
+        {
+          "text": "위키백과 문서",
+          "url": "https://en.wikipedia.org/wiki/The_War_of_the_Worlds"
+        }
+      ]
+    },
+    {
+      "id": "faa798d0-ca89-49ee-af0c-67e197468465",
+      "appeal": "들판에서 일하던 농부 시인 존 클레어가 계절과 시골 풍경을 노래한다. 시선집 1권.",
+      "audience_fit": {
+        "child": 0.05,
+        "teen": 0.3,
+        "adult": 0.6
+      },
+      "cautions": [
+        "방언·고어 문체"
+      ]
+    },
+    {
+      "id": "faa9beb7-b4d7-4d55-bad5-ec5043703768",
+      "appeal": "꼬리가 도망쳤어요! 돼지는 달아난 꼬리를 되찾을 수 있을까요?",
+      "audience_fit": {
+        "child": 0.9,
+        "teen": 0.05,
+        "adult": 0.05
+      },
+      "cautions": []
+    },
+    {
+      "id": "fac9c1b8-4f2c-4326-8a3b-7707cc3ca154",
+      "appeal": "할머니가 등껍질을 다쳐 엄마 아빠가 떠나야 해요. 거북 텐다이는 누구네 집에 머물게 될까요?",
+      "audience_fit": {
+        "child": 0.9,
+        "teen": 0.05,
+        "adult": 0.05
+      },
+      "cautions": []
+    },
+    {
+      "id": "facfc18e-7e66-432c-84d9-dd6c0cfa72ce",
+      "appeal": "작은 메뚜기들이 힘을 모아 커다란 코끼리와 맞섰어요! 어떻게 이겼을까요?",
+      "audience_fit": {
+        "child": 0.9,
+        "teen": 0.05,
+        "adult": 0.05
+      },
+      "cautions": []
+    },
+    {
+      "id": "fad2b981-f3e0-47c2-bf91-a61f07d44b81",
+      "appeal": "노므분들라와 소코가 고추 먹기 대회에 나가요! 멀리서 모인 동물들 중 누가 가장 매운 걸 견딜까요?",
+      "audience_fit": {
+        "child": 0.9,
+        "teen": 0.05,
+        "adult": 0.05
+      },
+      "cautions": []
+    },
+    {
+      "id": "fae89559-93fd-4dc0-8815-363cf3a38552",
+      "appeal": "골드러시 서부의 도박꾼, 광부, 추방자들. 거친 사람들이 뜻밖의 온정을 드러내는 하트의 단편들.",
+      "audience_fit": {
+        "child": 0.05,
+        "teen": 0.5,
+        "adult": 0.6
+      },
+      "cautions": [
+        "인종·민족 고정관념",
+        "방언·고어 문체",
+        "폭력"
+      ]
+    },
+    {
+      "id": "fb252974-4a04-435e-8a63-7959727b3b9a",
+      "appeal": "\"아름다운 수프, 진하고 푸르스름한 수프!\" 『이상한 나라의 앨리스』 속 가짜 거북이의 엉뚱한 노래.",
+      "audience_fit": {
+        "child": 0.8,
+        "teen": 0.3,
+        "adult": 0.2
+      },
+      "cautions": []
+    },
+    {
+      "id": "fb37aa4e-20b8-4a3f-a44f-b35fc3c409b2",
+      "appeal": "보잉 보잉 보잉… 아만에게 들리는 이 소리의 정체는? 수수께끼를 함께 풀어 봐요!",
+      "audience_fit": {
+        "child": 0.9,
+        "teen": 0.1,
+        "adult": 0.05
+      },
+      "cautions": []
+    },
+    {
+      "id": "fb414a66-bfc9-4054-9ae2-087b583a4a31",
+      "appeal": "노부부를 계속 골탕 먹이는 꾀돌이 여우 차투. 지친 노부부는 여우를 혼내 줄 수 있을까요?",
+      "audience_fit": {
+        "child": 0.9,
+        "teen": 0.05,
+        "adult": 0.05
+      },
+      "cautions": []
+    },
+    {
+      "id": "fb7e434a-93e5-46fe-b0cd-1fdc4fc41cf4",
+      "appeal": "비둘기 파코가 사라졌어요! 정원에도 없어요. 남와이와 다이린은 파코를 찾을 수 있을까요?",
+      "audience_fit": {
+        "child": 0.9,
+        "teen": 0.05,
+        "adult": 0.05
+      },
+      "cautions": []
+    },
+    {
+      "id": "fb8e742b-26eb-4d23-87e3-88e6432e08c1",
+      "appeal": "엄마는 왜 늘 손을 씻고 마스크를 쓸까요? 탐탐은 우리 '궁전'을 지키는 방법을 배워요.",
+      "audience_fit": {
+        "child": 0.9,
+        "teen": 0.05,
+        "adult": 0.05
+      },
+      "cautions": []
+    },
+    {
+      "id": "fbd1bc88-686b-4599-9c6d-a81cbb1bfc5e",
+      "appeal": "기린 할아버지는 고층 건물을 짓는대요. 우리 할아버지의 '보물'은 무엇일까요?",
+      "audience_fit": {
+        "child": 0.9,
+        "teen": 0.05,
+        "adult": 0.05
+      },
+      "cautions": []
+    },
+    {
+      "id": "fc5582f2-5073-4816-9cdc-ef96c3ec7a3d",
+      "appeal": "아이와 어른 모두를 위한 시. 환상적인 이야기와 숨 막히는 모험이 리듬 속에 담긴 시집.",
+      "audience_fit": {
+        "child": 0.6,
+        "teen": 0.15,
+        "adult": 0.3
+      },
+      "cautions": [
+        "낡은 표현"
+      ]
+    },
+    {
+      "id": "fc6062b6-21ac-4d76-a0f7-10600e849fc9",
+      "appeal": "사니아 생일 파티에서 시작한 '나는 찾았다!' 놀이가 엉뚱한 소동으로 번져요!",
+      "audience_fit": {
+        "child": 0.9,
+        "teen": 0.05,
+        "adult": 0.05
+      },
+      "cautions": []
+    },
+    {
+      "id": "fc63c0f3-8636-48fb-a262-cf40a9e3318d",
+      "appeal": "수수는 책을 좋아해요. 드디어 내 책이 생겼는데, 모두가 읽고 싶어 해요! \"이건 내 책이야!\"",
+      "audience_fit": {
+        "child": 0.9,
+        "teen": 0.05,
+        "adult": 0.05
+      },
+      "cautions": []
+    },
+    {
+      "id": "fcac9dc1-b39e-40b0-aa08-d204acd71e7d",
+      "appeal": "학교, 놀이, 집안일로 바쁜 한 주! 소녀의 일주일을 하루씩 따라가요.",
+      "audience_fit": {
+        "child": 0.9,
+        "teen": 0.05,
+        "adult": 0.05
+      },
+      "cautions": []
+    },
+    {
+      "id": "fcdc70ee-6013-43cb-ae1c-0877bd54a589",
+      "appeal": "사슴, 거북, 까마귀, 생쥐 네 친구가 사냥꾼의 덫을 걱정해요. 힘을 합치면 덫을 이길 수 있을까요?",
+      "audience_fit": {
+        "child": 0.9,
+        "teen": 0.1,
+        "adult": 0.05
+      },
+      "cautions": []
+    },
+    {
+      "id": "fceea753-e82c-4c26-b325-a4e834826476",
+      "appeal": "성공을 꿈꾸며 뉴욕 틴 팬 앨리로 온 순진한 작사가, 그를 둘러싼 속물들. 대중가요 업계를 비꼬는 코미디 희곡.",
+      "audience_fit": {
+        "child": 0,
+        "teen": 0.4,
+        "adult": 0.55
+      },
+      "cautions": [
+        "낡은 표현"
+      ]
+    },
+    {
+      "id": "fd09bb08-b29b-4ab8-be52-46462cbd84da",
+      "appeal": "물가의 장난꾸러기 피터 밍크는 오늘도 말썽을 피워요. 숲속 동물 친구들과 벌이는 소동.",
+      "audience_fit": {
+        "child": 0.85,
+        "teen": 0.1,
+        "adult": 0.05
+      },
+      "cautions": []
+    },
+    {
+      "id": "fd1afb93-5847-49f6-9d56-b543ee1c0f84",
+      "appeal": "\"리빙스턴 박사님이시죠?\" 아프리카에서 행방불명된 탐험가를 찾아 나선 기자 스탠리의 실제 탐험기.",
+      "audience_fit": {
+        "child": 0.05,
+        "teen": 0.45,
+        "adult": 0.55
+      },
+      "cautions": [
+        "인종·민족 고정관념",
+        "낡은 표현",
+        "매우 긴 분량"
+      ]
+    },
+    {
+      "id": "fd2276ed-fb8c-4845-96b5-f0798954cdec",
+      "appeal": "아기 원숭이 집은 늘 엉망이에요. 배가 고픈데 바나나가 어디 있는지 모르겠어요!",
+      "audience_fit": {
+        "child": 0.9,
+        "teen": 0.05,
+        "adult": 0.05
+      },
+      "cautions": []
+    },
+    {
+      "id": "fd23c703-9dc5-4ba0-9c65-c22f0a7edff9",
+      "appeal": "이메일 보낼 줄 알죠? 그럼 인터넷이 뭔지도 알겠네요? 음… 월드와이드웹 속을 들여다봐요.",
+      "audience_fit": {
+        "child": 0.8,
+        "teen": 0.3,
+        "adult": 0.05
+      },
+      "cautions": []
+    },
+    {
+      "id": "fd41b14c-558b-4643-a380-52bcc40ebd16",
+      "appeal": "춤춰, 미랄리! 음악이 들리면 미랄리는 몸을 움직여요.",
+      "audience_fit": {
+        "child": 0.9,
+        "teen": 0.05,
+        "adult": 0.05
+      },
+      "cautions": []
+    },
+    {
+      "id": "fd41e7b6-ab9e-49c0-be5e-f721ba745a07",
+      "appeal": "뷰티가 사라졌어요! 뷰티는 어디로 갔을까요? 단서를 따라 찾아봐요.",
+      "audience_fit": {
+        "child": 0.9,
+        "teen": 0.1,
+        "adult": 0.05
+      },
+      "cautions": []
+    },
+    {
+      "id": "fd57d0be-fbee-413d-80b8-5c96274bd024",
+      "appeal": "매일 아침 짜는 치약, 그런데 치약은 어떻게 튜브 속에 들어갔을까요?",
+      "audience_fit": {
+        "child": 0.9,
+        "teen": 0.15,
+        "adult": 0.05
+      },
+      "cautions": []
+    },
+    {
+      "id": "fd5f4bed-e0c3-4afb-beee-abcf96e83611",
+      "appeal": "짧은 이야기 한 편에 담긴 동물들의 지혜와 어리석음. 이솝 우화 251~275번.",
+      "audience_fit": {
+        "child": 0.85,
+        "teen": 0.4,
+        "adult": 0.3
+      },
+      "cautions": [],
+      "known_for": [
+        {
+          "text": "위키백과 문서",
+          "url": "https://en.wikipedia.org/wiki/Aesop%27s_Fables"
+        }
+      ]
+    },
+    {
+      "id": "fd6533a2-bc0e-41b8-9306-32fcbb7f168b",
+      "appeal": "우리 친구는 누구일까요? 하나씩 만나 봐요.",
+      "audience_fit": {
+        "child": 0.9,
+        "teen": 0.05,
+        "adult": 0.05
+      },
+      "cautions": []
+    },
+    {
+      "id": "fd87b4fa-a411-4334-a60f-f47f8237fe33",
+      "appeal": "룸니야와 할머니는 늘 즐거워요. 결국엔 다 잘될 거라는 걸 알거든요.",
+      "audience_fit": {
+        "child": 0.9,
+        "teen": 0.05,
+        "adult": 0.05
+      },
+      "cautions": []
+    },
+    {
+      "id": "fda2cb7c-236b-4ce3-afda-774f04726936",
+      "appeal": "옛날 옛적, 세상의 모든 새는 하얀색이었어요. 마법 할아버지만이 새의 색을 바꿀 수 있었는데…",
+      "audience_fit": {
+        "child": 0.9,
+        "teen": 0.05,
+        "adult": 0.05
+      },
+      "cautions": []
+    },
+    {
+      "id": "fdb9acd9-c776-43d7-80e2-c1fc6031be12",
+      "appeal": "살과 친구들이 할아버지의 오래된 자동차를 예술 작품으로 바꿔요!",
+      "audience_fit": {
+        "child": 0.9,
+        "teen": 0.05,
+        "adult": 0.05
+      },
+      "cautions": []
+    },
+    {
+      "id": "fdd0e801-f289-40dc-9271-23113e888296",
+      "appeal": "여러 시인의 짧은 시 스무 편 모음. 짧은 호흡으로 영시의 다양한 목소리를 만난다.",
+      "audience_fit": {
+        "child": 0.15,
+        "teen": 0.45,
+        "adult": 0.6
+      },
+      "cautions": [
+        "낡은 표현"
+      ]
+    },
+    {
+      "id": "fdd72c43-f58c-4f83-975d-c0435237a487",
+      "appeal": "소카는 왜 자꾸 아빠 물건을 숨길까요? 그 이유가 궁금해요.",
+      "audience_fit": {
+        "child": 0.85,
+        "teen": 0.1,
+        "adult": 0.05
+      },
+      "cautions": []
+    },
+    {
+      "id": "fdf8a411-f791-454d-a226-645eb85a083f",
+      "appeal": "엄마 지네가 아기들 신발을 사러 가요. 다리가 그렇게 많은데, 신발을 다 살 수 있을까요?",
+      "audience_fit": {
+        "child": 0.9,
+        "teen": 0.05,
+        "adult": 0.05
+      },
+      "cautions": []
+    },
+    {
+      "id": "fdfbfe04-fdc0-4584-8e46-5611e00b1087",
+      "appeal": "도시락 친구들 '티핀 갱'! 점심시간에 어떤 사건이 벌어질까요?",
+      "audience_fit": {
+        "child": 0.9,
+        "teen": 0.1,
+        "adult": 0.05
+      },
+      "cautions": []
+    },
+    {
+      "id": "fe2bf7a0-c86f-440d-9440-2fd20189fc6e",
+      "appeal": "친구들이 축제 이야기를 하자 에우이스도 너무 가고 싶어요. 그런데 그 전에 해야 할 일이 있어요.",
+      "audience_fit": {
+        "child": 0.9,
+        "teen": 0.05,
+        "adult": 0.05
+      },
+      "cautions": []
+    },
+    {
+      "id": "fe571fd0-9359-4816-9fce-ac331099f515",
+      "appeal": "봄은 다시 오지만 예전 같지 않다. 상실과 아름다움을 날카롭게 노래한 밀레이의 시집.",
+      "audience_fit": {
+        "child": 0.05,
+        "teen": 0.45,
+        "adult": 0.6
+      },
+      "cautions": [
+        "무거운 주제(죽음·자살·전쟁 등)"
+      ]
+    },
+    {
+      "id": "fe59b173-33be-458a-8bf3-c4d5a7d01ca2",
+      "appeal": "니나와 오빠 호세는 자주 싸워요. 하지만 호세가 다쳤을 때 니나는 무엇을 해야 할지 알아요.",
+      "audience_fit": {
+        "child": 0.9,
+        "teen": 0.05,
+        "adult": 0.05
+      },
+      "cautions": []
+    },
+    {
+      "id": "fe8a0bbe-4cef-44cc-b0ba-031f07fa11ce",
+      "appeal": "자원봉사자들이 한 달 동안 한 장씩 이어 쓴 미스터리 소설. 이야기가 어디로 튈지 작가들도 몰랐다.",
+      "audience_fit": {
+        "child": 0.05,
+        "teen": 0.45,
+        "adult": 0.45
+      },
+      "cautions": []
+    },
+    {
+      "id": "fe913584-0715-4c74-a35f-5882e8a28c9a",
+      "appeal": "1905년 실패한 러시아 혁명의 한복판, 레닌이 혁명 전술을 두고 다른 진영과 논쟁한다.",
+      "audience_fit": {
+        "child": 0,
+        "teen": 0.05,
+        "adult": 0.35
+      },
+      "cautions": [
+        "방언·고어 문체"
+      ]
+    },
+    {
+      "id": "fea71788-6131-4875-b955-1582ba32f1ad",
+      "appeal": "거리에서 음식을 훔치며 함께 사는 세 고양이. 그런데 한 마리에게 무슨 일이 생기는데…",
+      "audience_fit": {
+        "child": 0.9,
+        "teen": 0.1,
+        "adult": 0.05
+      },
+      "cautions": []
+    },
+    {
+      "id": "feb79d1a-2e4d-4d9d-9fc0-b4ff54b4b02d",
+      "appeal": "쌍둥이 형제 지부와 지조는 닮았지만 달라요. 다르다는 건 나쁜 게 아니에요.",
+      "audience_fit": {
+        "child": 0.9,
+        "teen": 0.05,
+        "adult": 0.05
+      },
+      "cautions": []
+    },
+    {
+      "id": "fec90d75-0ef2-4a91-bf05-946ea4e298b5",
+      "appeal": "돔돔에게 커다란 케이크가 하나 있어요. 이 케이크로 무엇을 할까요?",
+      "audience_fit": {
+        "child": 0.9,
+        "teen": 0.05,
+        "adult": 0.05
+      },
+      "cautions": []
+    },
+    {
+      "id": "fed4296c-4e08-4bce-8caa-8e98550e69a5",
+      "appeal": "나만의 킥보드를 만들고 싶은 아담. 도시락통에서 영감을 얻을 수 있을까요?",
+      "audience_fit": {
+        "child": 0.9,
+        "teen": 0.05,
+        "adult": 0.05
+      },
+      "cautions": []
+    },
+    {
+      "id": "fed51193-a0d7-43ba-8c74-3d7d3255f8f6",
+      "appeal": "무정부주의자 비밀 조직에 잠입한 시인 형사, 일곱 간부는 요일 이름으로 불린다. 그런데 모두의 정체가 뒤집히기 시작한다.",
+      "audience_fit": {
+        "child": 0.02,
+        "teen": 0.55,
+        "adult": 0.7
+      },
+      "cautions": [],
+      "known_for": [
+        {
+          "text": "위키백과 문서",
+          "url": "https://en.wikipedia.org/wiki/The_Man_Who_Was_Thursday"
+        }
+      ]
+    },
+    {
+      "id": "fed51b41-f042-4a21-830a-8b67e00845bf",
+      "appeal": "감자 도무와 무 라무가 마을을 떠나 데굴데굴 굴러가요! 담푸로 가는 두 번째 모험.",
+      "audience_fit": {
+        "child": 0.9,
+        "teen": 0.05,
+        "adult": 0.05
+      },
+      "cautions": []
+    },
+    {
+      "id": "fed54b34-e374-4143-8679-bae0be5758a9",
+      "appeal": "믿음, 소망, 사랑이란 무엇인가? 아우구스티누스가 신앙의 핵심을 간추린 안내서.",
+      "audience_fit": {
+        "child": 0,
+        "teen": 0.05,
+        "adult": 0.35
+      },
+      "cautions": [
+        "방언·고어 문체"
+      ]
+    },
+    {
+      "id": "fedf1c3b-8dfe-4f6f-a92d-31595d19498c",
+      "appeal": "오스트레일리아 숲에서 길 잃은 소녀 도트, 캥거루가 마법 열매를 주자 동물들의 말을 알아듣게 된다.",
+      "audience_fit": {
+        "child": 0.8,
+        "teen": 0.3,
+        "adult": 0.2
+      },
+      "cautions": [
+        "낡은 표현",
+        "인종·민족 고정관념"
+      ],
+      "known_for": [
+        {
+          "text": "위키백과 문서",
+          "url": "https://en.wikipedia.org/wiki/Dot_and_the_Kangaroo"
+        }
+      ]
+    },
+    {
+      "id": "ff2654ab-3efc-45d0-951c-b49af9720436",
+      "appeal": "그날 신문은 사건을 어떻게 전했을까? 당대 기사 스무 편으로 엿보는 역사의 현장.",
+      "audience_fit": {
+        "child": 0.02,
+        "teen": 0.35,
+        "adult": 0.55
+      },
+      "cautions": [
+        "낡은 표현"
+      ]
+    }
+  ]
+}

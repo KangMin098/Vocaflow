@@ -1,0 +1,627 @@
+{
+ "items": [
+  {
+   "id": "1702baa9-86b3-46bc-bf67-1766005f4fd1",
+   "appeal": "땅콩을 좋아하는 피터. 키라 이모가 땅콩 요리하는 법을 알려 줘요. 냠냠! 무엇이 만들어질까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "171bfc2a-549c-4d68-9dca-5e1cc487082e",
+   "appeal": "첫째도 아니고 막내도 아닌 칸이스와. 가운데 아이라서 좋은 점은 무엇일까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "171dbee2-584b-4fec-aa93-4de6de3dfbff",
+   "appeal": "심심한 오후, 소년이 상자를 여는 순간 뜻밖의 모험이 시작돼요!",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "1732dee9-e593-4147-8b67-e6bac432c018",
+   "appeal": "바다에서 건진 구리 통 속 원고. 남극 너머에서 죽음을 숭배하고 가난을 소원하는 거꾸로 된 문명을 만난 사나이의 기록.",
+   "audience_fit": {
+    "child": 0.25,
+    "teen": 0.75,
+    "adult": 0.7
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "1737ecd0-329e-48ac-a0fc-a278ac7cbdf3",
+   "appeal": "우리 주변 어디에나 있는 나무. 여러 가지 나무를 살펴봐요.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "1763c70e-4b95-4caa-a16d-bc642a503282",
+   "appeal": "생김새 때문에 사람들이 피하는 이코. 이코에게도 첫 친구가 생길 수 있을까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "176bc557-a2f0-411e-b04a-45ad0d13f79a",
+   "appeal": "과일을 좋아하는 오이사. 씨앗 하나가 거대한 나무로 자라면서 마법 같은 일이 벌어져요!",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "1773f67e-d330-427d-af68-1664a2ef24e3",
+   "appeal": "돌 전날 밤, 설레서 잠 못 드는 팔레사. 생일에 팔레사가 처음으로 걸을 수 있을까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "17ac3873-c301-4531-96be-858b8f6d844d",
+   "appeal": "귀신(부트)들이 가득한 책! 무섭지만 자꾸 넘겨 보고 싶은 귀신 이야기.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.35,
+    "adult": 0.2
+   },
+   "cautions": []
+  },
+  {
+   "id": "17ac46ba-061c-4ae6-9758-8fffcd28c3d5",
+   "appeal": "죽은 연인을 잊지 못한 청년이 강령회에 빠져든다. 저편과 이어지려던 시도가 무엇을 불러들이는지 그린 영적 공포 소설.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.35,
+    "adult": 0.8
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "17af7912-b2ef-40cf-b228-8d4502f217dd",
+   "appeal": "트로브리안드 섬에서 나무를 깎는 마타. 커다란 그릇을 어떻게 만드는지 지켜봐요.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "17f3dc17-07c9-4623-958f-3a561ffbe55b",
+   "appeal": "색깔을 아주 좋아하는 하얀 곰. 새로운 색을 볼 때마다 사랑에 빠져요!",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "18284f85-395d-4e2d-9bb1-85a2ce6b5070",
+   "appeal": "사람들은 여러 방법으로 일해요. 무엇을 팔고, 무엇을 만들까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "18585745-97a1-4b97-a3c1-91317c0aacbe",
+   "appeal": "오토바이, 자동차와 달리기 경주를 하는 강아지 랄루. 이번엔 이길 수 있을까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "18650305-d4f4-479b-9780-f23fbaa4bf59",
+   "appeal": "타고난 싸움꾼, 고집 센 소녀 아마르가 기자가 되기까지. 진실을 쓰려는 그녀의 여정.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.35,
+    "adult": 0.2
+   },
+   "cautions": []
+  },
+  {
+   "id": "18675747-6ad4-421c-b5fd-a8c37660645c",
+   "appeal": "땀을 흘리며 깬 쿠초. 대체 무슨 이상한 꿈을 꾼 걸까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "186e1114-39aa-4a29-865c-b8dd2ec0d5d8",
+   "appeal": "이크루의 학교 첫날! 두근두근 첫날은 어떻게 지나갈까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "187c9048-18d7-47a9-9f67-b2d5fa6ea343",
+   "appeal": "벨의 전화기부터 손안의 휴대폰까지. 멀리 있는 목소리를 듣게 된 놀라운 발명의 역사.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.35,
+    "adult": 0.2
+   },
+   "cautions": []
+  },
+  {
+   "id": "18d220ef-dec3-40c2-91f2-10b788e8f06e",
+   "appeal": "여덟 살 꼬마 셰프! 다른 아이들과 달리 부엌에서 요리하는 걸 좋아해요. 오늘은 무엇을 만들까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "18f2fc41-11e8-4aef-b22e-4081aa631418",
+   "appeal": "강아지에게 깜짝 생일 파티를 해 주려는 송이. 그런데 강아지가 사라졌어요!",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "19440e1b-4cfe-48f5-b44a-9aa32a6f518f",
+   "appeal": "이런! 늦잠 잔 베나가 서둘러 학교에 가다가 무언가를 두고 왔어요. 무엇일까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "196390b5-2176-44b6-a456-833721fc5b1e",
+   "appeal": "17세기 사람들은 초콜릿을 약으로 마셨다? 신대륙에서 건너온 낯선 음료를 극찬한 초기 초콜릿 안내서.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.35,
+    "adult": 0.8
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "1979b155-95a2-4f55-a51b-d1ea517dfc2f",
+   "appeal": "통제할 수 있는 것과 없는 것을 구분하라. 노예 출신 철학자의 짧은 스토아 지침서.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.35,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "197e4882-2a92-4378-a28c-326ee432f99a",
+   "appeal": "트랙터가 아파요! 친구들이 도와주러 와요.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "198d800f-8736-4440-afcb-fd096c8b2b92",
+   "appeal": "스무 편의 짧은 고전 시를 한 번에. 마음에 드는 한 편을 찾는 재미가 있는 시 모음.",
+   "audience_fit": {
+    "child": 0.25,
+    "teen": 0.75,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "19bd04f0-171c-4a59-a2b9-3619a9437035",
+   "appeal": "뱀이 엄마 오리의 알을 훔쳐 갔어요! 알을 되찾은 엄마 오리는 뜻밖의 것까지 얻게 돼요.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "19eb14a5-abb8-4d53-a816-7691189ebcf0",
+   "appeal": "대학에 가고 싶었던 석공 주드. 계급과 결혼 제도에 번번이 막힌 그의 꿈은 끝내 비극으로 향한다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.35,
+    "adult": 0.8
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)",
+    "성적 내용"
+   ],
+   "known_for": [
+    {
+     "text": "영화 「주드」(1996)",
+     "url": "https://en.wikipedia.org/wiki/Jude_(1996_film)"
+    }
+   ]
+  },
+  {
+   "id": "19fb6796-5224-47d5-94d3-5eabee197cc5",
+   "appeal": "고양이 안에 쥐가 있다고? 이상하고 웃긴 말놀이 그림책.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "1a041c68-4155-45cb-a2a3-ce3961024b6b",
+   "appeal": "고고학자의 집에 도착한 미라 관 속에 미라 대신 시신이 들어 있다. 녹색 미라는 어디로 갔을까.",
+   "audience_fit": {
+    "child": 0.25,
+    "teen": 0.75,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "1a159294-91ca-4ca0-bd90-1d5bfdff9d70",
+   "appeal": "오늘 나는 무엇일까요? 기분에 따라 달라지는 나를 만나요.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "1a17faaa-33df-49f3-bf84-6834389af124",
+   "appeal": "죽은 몸에 생명을 불어넣은 과학자는 자기 피조물을 보자마자 도망친다. 버려진 '괴물'은 창조자에게 무엇을 요구할까.",
+   "audience_fit": {
+    "child": 0.25,
+    "teen": 0.75,
+    "adult": 0.7
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ],
+   "known_for": [
+    {
+     "text": "영화(1931)",
+     "url": "https://en.wikipedia.org/wiki/Frankenstein_(1931_film)"
+    }
+   ]
+  },
+  {
+   "id": "1a1fe1e9-814a-4a21-b4f9-e522e3f98d1f",
+   "appeal": "집이 물에 잠겨 무서운 반유. 이건 바닷물일까? 저건 게일까? 홍수가 난 날의 이야기.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "1a2882ad-abb9-4d31-b25e-fd40ff1b68f5",
+   "appeal": "엄마, 아빠와 킴벌리까지 자동차 여행을 떠나는 쿠모. 가는 길에 무엇을 발견할까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "1a2ee67c-1298-44ee-9167-23c05c693e13",
+   "appeal": "뉴욕 뒷골목의 소년 세드릭이 하루아침에 영국 백작의 상속자가 된다. 심술궂은 할아버지 백작을 바꾼 건 소년의 순수함이었다.",
+   "audience_fit": {
+    "child": 0.75,
+    "teen": 0.65,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "1a426129-6361-449b-ac33-b5507f8afffc",
+   "appeal": "할머니는 맨날 안경을 잃어버려요. 꼬마 탐정이 할머니 안경을 찾아 줄까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "1a428220-a051-424c-9e21-276eb6a6bf6b",
+   "appeal": "삼촌을 돌로 만든 마법을 풀기 위해 먼치킨 소년 오조가 재료를 찾아 오즈를 누빈다. 동행은 살아 움직이는 누더기 인형.",
+   "audience_fit": {
+    "child": 0.75,
+    "teen": 0.65,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "1a502f07-46b9-4120-bfc6-a87bb6095075",
+   "appeal": "1930년대 미국 잡지가 내놓은 결혼 조언 모음. 지금 읽으면 그 시대의 남녀 역할 기대가 고스란히 드러난다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.35,
+    "adult": 0.8
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "1a7d2ca3-9e93-40be-977c-ed27e89d4e20",
+   "appeal": "모두 어디로 가는 걸까요? 따라가서 알아봐요!",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "1a8f4ced-4ee9-4ea1-8644-69986e25ab1b",
+   "appeal": "늙은 마담 말던의 집에서 일하는 레이첼. 사랑하는 남자와 사라진 돈 사이에서 그녀는 무엇을 의심하고 무엇을 믿을까.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.35,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "1a918bf7-b43c-40ce-a1b4-028081ebbad2",
+   "appeal": "기구파 과학자들이 정체불명의 비행기 '앨버트로스'에 납치된다. 하늘을 정복한 로뷔르는 무엇을 증명하려는가.",
+   "audience_fit": {
+    "child": 0.25,
+    "teen": 0.75,
+    "adult": 0.7
+   },
+   "cautions": [
+    "인종·민족 고정관념"
+   ]
+  },
+  {
+   "id": "1ac48346-b897-435b-946a-4e41b7c6d888",
+   "appeal": "물 위 마을에 사는 콩키아. 아빠와 오빠를 따라 하고 싶은데, 물 위 정원에서는 무슨 일이 있을까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "1ac589fc-3351-40a8-b0d2-d2f7e9c50eaf",
+   "appeal": "15세기 피렌체, 메디치 몰락과 사보나롤라의 시대. 학자의 딸 로몰라는 매력적인 남편의 배신을 알아차리며 홀로 서는 법을 배운다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.35,
+    "adult": 0.8
+   },
+   "cautions": [
+    "매우 긴 분량"
+   ]
+  },
+  {
+   "id": "1ac9642b-c7ea-4961-abfc-c5120e2a4b9f",
+   "appeal": "무엇도 그녀를 멈추지 못했다. 미얀마의 인도주의자 라파이 셍 라의 용기 있는 삶 이야기.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.35,
+    "adult": 0.2
+   },
+   "cautions": []
+  },
+  {
+   "id": "1ad72f12-a4c8-433f-88d1-0806b277004e",
+   "appeal": "케이크 대회의 우승자는 누구일까요? 최고의 케이크를 만들고 싶은 꼬마의 달콤한 이야기.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "1ad8bc15-f7ad-4434-8eb6-f08c7c86d950",
+   "appeal": "『생각하는 대로』의 제임스 앨런이 내면의 평화와 순수한 마음을 이야기하는 짧은 명상록.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.35,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "1b06adaa-36aa-4652-b4cc-08b0d9e41863",
+   "appeal": "내 몸은 어떻게 생겼고 아기는 어떻게 생길까? 아이들 눈높이로 몸과 탄생을 설명하는 그림책.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.35,
+    "adult": 0.2
+   },
+   "cautions": []
+  },
+  {
+   "id": "1b155ded-f413-4c38-9147-b36fe23d55f8",
+   "appeal": "수백만 년 전 지구에는 어떤 생물들이 살았을까요? 옛날 생물들을 만나러 가요.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "1b46a6e2-18cd-4d9f-822c-0e4c9640f3dc",
+   "appeal": "마녀 학교에서 주문을 외워야 하는 꼬마 마녀 크닙. 그런데 기침이 나서 주문이 엉망이 돼요!",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "1b53b9ea-41df-484e-9aaf-489f1051391a",
+   "appeal": "죽마 축제에 나가고 싶은 수티하. 하지만 팀이 없어요. 함께할 친구를 찾을 수 있을까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "1b6920cd-68aa-4c46-834e-94ae130aa6a2",
+   "appeal": "뒷마당 큰 나무 아래가 제일 좋은 템비. 그런데 그 나무가 노래를 한대요!",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "1b9463a9-6888-4b64-be59-2a1a00ed90e3",
+   "appeal": "비닐봉지를 길에 휙 던진 톡. 그게 무슨 문제냐고요? 봉지가 어디로 가는지 따라가 봐요.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "1b9c4186-c3ba-45fe-88ce-2868ac6b3855",
+   "appeal": "날고 싶은 꼬마 닭 데이지. 모두가 안 된다고 하지만 데이지는 포기하지 않아요!",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "1bf80229-3ba0-4911-b92d-5a8ddc8d276d",
+   "appeal": "새 집으로 이사 온 양지가 조용한 소녀 럭키를 만나요. 둘은 친구가 될 수 있을까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "1c0b31f0-cbec-406a-ad0c-929a6f99fa8a",
+   "appeal": "케냐 투르카나의 열아홉 개 돌기둥, 나모라퉁가. 이 고대 유적에는 어떤 이야기가 전해질까요?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.35,
+    "adult": 0.2
+   },
+   "cautions": []
+  },
+  {
+   "id": "1c393100-52c9-4bdd-b1b0-c728d1523b69",
+   "appeal": "금주법 직전 세인트루이스 명문 클럽의 흑인 바텐더가 남긴 칵테일 레시피 북. 한 세기 전 바 문화가 고스란히 담겼다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.35,
+    "adult": 0.8
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "1c3e419b-1e62-4aad-ab0c-ac75a38a344b",
+   "appeal": "암탉은 왜 알을 품으며 '꼬꼬꼬' 할까요? 그 이유를 알려 주는 옛이야기.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "1c81c0b6-7ca4-4c07-8efe-c8d3433ed895",
+   "appeal": "학교 첫날, 닌이 혼자 교복을 입고 싶어요. 단추와 소매가 말을 들어줄까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "1c8d70ee-1ac4-4305-aeec-95cf36f10db9",
+   "appeal": "산 이모가 준 새 장난감. 나리와 소카는 이게 뭔지 몰라요. 무엇일까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "1c949965-3aac-468d-b71d-5e7a83f029dc",
+   "appeal": "잭의 목욕 시간에 욕조 속 물건들이 야생 동물로 변해요! 욕조 사파리를 떠나요.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  }
+ ]
+}

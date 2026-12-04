@@ -1,0 +1,670 @@
+{
+ "items": [
+  {
+   "id": "272aa3fb-6b53-451f-b373-d92d54519a58",
+   "appeal": "골루와 초투는 정말 웃기는 짝꿍! 둘이 함께 노는 시간엔 무슨 일이 생길까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "272e50c7-b38f-472a-b8b4-0033502c79e2",
+   "appeal": "카니 선생님 반 아이들은 주말에 바빴다. 다음엔 어디로 갈까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "2732f117-4ebe-441b-b3dd-ccda0090e3d6",
+   "appeal": "식물학자 로카 교수는 털모자 쓴 쥐를 식물 지식으로 쫓아내려 한다. 성공할까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "2769dc1e-fb7d-46b7-876e-492b81370ae8",
+   "appeal": "스파이크는 스팟이 지루하다고 생각한다. 스팟에게 숨겨진 비밀이 있다는 건 모른 채!",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "276aac32-ae9b-4efc-b516-809d00b8e19e",
+   "appeal": "밤이 되면 아이들이 나와 논다. 같이 반딧불이를 불러 볼까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "27a28249-a82e-4fb3-a7cf-c848cc5d5844",
+   "appeal": "같은 걸까, 다른 걸까? 그림을 자세히 보며 비교해 보자.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "27a5068f-2519-415f-845f-aceeaa115f42",
+   "appeal": "사라는 엄마 생일에 팔찌를 만들어 주고 싶다. 그런데 먼저 필요한 게 있다!",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "27a99bed-3c44-423f-9276-b8fcf23b8987",
+   "appeal": "흰개미 테리가 갇힌 친구들을 구하러 나선다. 목초지 너머엔 무엇이 있을까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "27cac60f-34eb-41f5-b2e8-b2e7ab61d836",
+   "appeal": "소년이 전기의 정령을 불러내 신기한 발명품 세 개를 받는다. 이 힘을 어떻게 써야 할까?",
+   "audience_fit": {
+    "child": 0.55,
+    "teen": 0.5,
+    "adult": 0.3
+   },
+   "cautions": [
+    "낡은 표현",
+    "인종·민족 고정관념"
+   ]
+  },
+  {
+   "id": "27cbb756-05fe-49c1-9217-71de3d61d85d",
+   "appeal": "친구들이 보에게 진흙 웅덩이를 뛰어넘어 보래요. 보는 성공했을까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "27cd1e15-857f-476b-b2b1-4a7e1ae68e89",
+   "appeal": "집에 돌아가면 무엇이 보일까? 하나씩 찾아보자.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "27fbe16a-8757-45c2-a894-747f5304cd3e",
+   "appeal": "늑대가 잠자리를 달라고 하면, 용감한 아기 토끼 둘은 어떻게 할까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "28066912-96de-4b01-ae3b-68d7291fedf4",
+   "appeal": "도망치던 요나가 큰 물고기 배 속에 갇힌다. 짧지만 성경에서 가장 유명한 이야기 중 하나.",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.4,
+    "adult": 0.4
+   },
+   "cautions": [
+    "방언·고어 문체"
+   ]
+  },
+  {
+   "id": "280fbcaf-cf80-43d6-b053-49c080af532b",
+   "appeal": "아이들이 엄마에게 케이크를 만들어 달라고 했다. 누가 엄마를 도와줄까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "2810e046-4f74-4cb3-b64e-9d7c8470be06",
+   "appeal": "새를 좋아한다면 첫걸음은 여기서. 둥지, 먹이, 철새 이동을 관찰 안내와 함께 배운다.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.35,
+    "adult": 0.4
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "281198c4-389c-42b1-956e-5362766d83bb",
+   "appeal": "폭력적인 아버지에게서 도망친 헉과 탈출 노예 짐이 뗏목으로 미시시피강을 내려간다. 양심과 법 사이에서 헉은 선택해야 한다.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.6,
+    "adult": 0.7
+   },
+   "cautions": [
+    "인종·민족 고정관념",
+    "방언·고어 문체",
+    "낡은 표현"
+   ],
+   "known_for": [
+    {
+     "text": "미국 문학 대표작",
+     "url": "https://en.wikipedia.org/wiki/Adventures_of_Huckleberry_Finn"
+    }
+   ]
+  },
+  {
+   "id": "283daab8-bb23-4df2-8ef3-231a76e7e9f2",
+   "appeal": "원숭이가 나무의 자전거를 타고 가 버렸다! 나무는 자전거를 되찾을 수 있을까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "283e1cdf-9e86-42fa-9c96-ee360612566f",
+   "appeal": "블레이크가 젊은이들을 새 시대의 아침으로 부르는 짧은 시. 여러 목소리로 비교해 듣기 좋다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": [
+    "방언·고어 문체"
+   ]
+  },
+  {
+   "id": "2860e62a-127c-4c8e-9101-632f80cfe6c6",
+   "appeal": "돼지 코는 왜 납작할까? 그 이유를 알려 주는 옛이야기.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "2893eb1b-030e-4e68-8ba7-32b2c133466e",
+   "appeal": "왕국 사람들이 모두 졸고 있다! 코타비 왕은 잠든 나라를 어떻게 깨울까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "289cb784-d3da-492b-b637-91c12052cb78",
+   "appeal": "한 편이 긴 영시 여덟 편. 이야기가 있는 시를 천천히 따라가고 싶은 독자에게.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.45
+   },
+   "cautions": [
+    "방언·고어 문체",
+    "매우 긴 분량"
+   ]
+  },
+  {
+   "id": "28b3d3af-13ca-459d-8c42-2a4bf5c74abf",
+   "appeal": "하얀 토끼는 채소를 좋아하지만 흙 묻은 건 싫다. 으, 더러워!",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "28be5fee-fbb0-4020-abac-3e62d9cd47e2",
+   "appeal": "친구 말만 듣고 생각 없이 따라 한 남자. 그는 어디에 이르게 될까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "28c04a74-1ebd-4658-b496-b2cfe42bb9f3",
+   "appeal": "목마른 개미가 강가에서 물에 빠질 뻔한다. 비둘기와 개미는 서로를 어떻게 도울까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "291ae986-5350-4ccc-8f0d-7feb6badc164",
+   "appeal": "한밤중 스프링필드 거리에 링컨이 걸어 나온다. 전쟁으로 잠들지 못하는 그의 근심을 그린 시.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "2929c5ee-73f8-4d87-b9b5-ce7d8711d313",
+   "appeal": "마법 거울 속에는 무엇이 비칠까? 거울 앞에서 벌어지는 신기한 일.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "293b5e92-6c19-4617-a2a9-7a21ef96b662",
+   "appeal": "온 가족이 집안일을 돕는다. 오늘은 무슨 특별한 날일까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "294c8e40-f505-45c2-9cf3-0d5bdac49a24",
+   "appeal": "화살을 아슬아슬하게 피한 토끼가 숲의 왕을 찾아 길을 떠난다.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "29654131-708e-48b8-accb-6d4b4f92d6c8",
+   "appeal": "올해 징기실레의 생일은 학교 가는 날이다. 어떻게 축하할까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "2974b8d7-cb6f-4eca-87ab-9450c685060d",
+   "appeal": "조니 까마귀가 정원에서 파티를 연다. 어떤 동물 손님들이 올까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "2978f754-4e26-4fd3-894c-d2a66b611b4a",
+   "appeal": "배가 난파된 소녀 벳시가 오즈 근처 낯선 나라에 떠밀려 온다. 태엽 로봇 틱톡과 함께 갇힌 왕을 구하러 간다.",
+   "audience_fit": {
+    "child": 0.7,
+    "teen": 0.4,
+    "adult": 0.2
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "298fa420-cba2-4d4f-b180-9c90a5fb9008",
+   "appeal": "음푸부와 친구들의 수영장이 더러워졌다. 물에 무슨 일이 생긴 걸까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "29beccf4-d9ac-496a-bb3b-5f6a42363897",
+   "appeal": "가난하지만 눈부시게 아름다운 소녀가 도시에서 성공을 꿈꾼다. 대가는 무엇일까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.45
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "29d86b21-2702-4358-8b51-314cc87c029c",
+   "appeal": "주나이다에게는 특별한 씨앗 한 자루가 있다. 그런데 키우기가 생각보다 어렵다.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "29df6039-c4e8-4be1-9dba-4252ff51846c",
+   "appeal": "\"사랑이 장미라면 나는 그 잎이 되리.\" 스윈번이 사랑의 짝을 노래하는 짧은 시.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": [
+    "방언·고어 문체"
+   ]
+  },
+  {
+   "id": "2a12bb9e-16ee-4771-9941-64cc68c5c6d5",
+   "appeal": "까마귀가 \"네버모어\"를 되풀이하는 밤. 포의 음울하고 음악적인 시를 모아 듣는다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)",
+    "방언·고어 문체"
+   ]
+  },
+  {
+   "id": "2a15cf48-1f06-4c24-885e-c71176626e14",
+   "appeal": "어둠과 싸운 예술가 헬렌 마틴스. 그녀가 만든 마법 같은 세상을 들여다보자.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "2a2890f9-e480-4c7b-a0c0-b16283298890",
+   "appeal": "우리 마을에서 물고기를 잡아요! 강가에서는 무슨 일이 생길까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "2a310b70-3dd6-4ba9-abe3-7048283d5661",
+   "appeal": "달리는 주말에 할아버지가 오기만을 기다린다. 할아버지가 오면 뭘 할까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "2a6eb67a-a413-4ccd-a611-092698935149",
+   "appeal": "이 소리는 누구 소리일까? 귀 기울여 맞혀 보자!",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "2a7148a5-3ce1-4a98-b2c0-fc275e95ae7e",
+   "appeal": "꿈은 소금 한 줌을 꼬리에 뿌려 잡으려는 새처럼 달아난다. 그레이브스의 짧은 시.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "2a7f61d0-a5ad-4d69-a015-395dde966bcb",
+   "appeal": "엄마는 아픈데 사이라 이모가 온다고 한다! 바샤와 사이나비는 비리야니를 만들 수 있을까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "2a8fb685-274e-4b77-9f90-c79873c8a955",
+   "appeal": "1870년대 한 영국 여성이 아무도 가지 않던 돌로미티 산골짜기를 여행한다. 노새와 함께한 모험 기록.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "2aa2622d-77d7-4f80-a8ca-e54e220ed0e4",
+   "appeal": "매일 사람들이 늦지 않게 돕는 부지런한 시계. 시계에게도 쉬는 날이 있을까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "2aca7464-4787-4945-9c53-26c1c0d2000e",
+   "appeal": "찻집 구석의 노인은 끈을 매듭지으며 경찰이 못 푼 사건을 풀어 낸다. 안락의자 탐정의 원조.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": [
+    "폭력",
+    "낡은 표현"
+   ],
+   "known_for": [
+    {
+     "text": "안락의자 탐정 고전",
+     "url": "https://en.wikipedia.org/wiki/The_Old_Man_in_the_Corner"
+    }
+   ]
+  },
+  {
+   "id": "2acc8314-4328-4978-8cd9-0cace83c6071",
+   "appeal": "엄마에게 화난 팁이 집을 나가기로 했다. 팁은 어디까지 갈까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "2b01bf1b-c58b-4a02-837f-496698a251a5",
+   "appeal": "스레이 렉이 도서관에서 빌린 책이 알고 보니 평범한 책이 아니다! 용의 섬을 찾아 떠난다.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "2b193ff2-4bce-4ed9-b032-d68aa77adf70",
+   "appeal": "돌 달팽이는 사촌의 생일 파티에 늦고 싶지 않다. 하지만 너무 느린데 어쩌지?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "2b1edd7a-7074-4113-8001-1a1a53986253",
+   "appeal": "17세기 예수회 선교사들이 캐나다 숲속 원주민 마을로 들어간다. 신념과 충돌, 순교의 기록.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.4
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)",
+    "인종·민족 고정관념",
+    "폭력"
+   ]
+  },
+  {
+   "id": "2b1f9b3f-d70e-4d4b-8375-ae5991950ac1",
+   "appeal": "\"사람은 모두 자기가 사랑하는 것을 죽인다.\" 감옥에서 사형수를 지켜본 와일드가 남긴 장시.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.6
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ],
+   "known_for": [
+    {
+     "text": "오스카 와일드 대표 시",
+     "url": "https://en.wikipedia.org/wiki/The_Ballad_of_Reading_Gaol"
+    }
+   ]
+  },
+  {
+   "id": "2b297728-741f-4fcd-8ecf-8a422b4f0dc5",
+   "appeal": "세상의 설계를 보고 신을 증명할 수 있을까? 세 사람이 대화로 서로의 논리를 무너뜨린다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.5
+   },
+   "cautions": [],
+   "known_for": [
+    {
+     "text": "종교철학 고전",
+     "url": "https://en.wikipedia.org/wiki/Dialogues_Concerning_Natural_Religion"
+    }
+   ]
+  },
+  {
+   "id": "2b395173-7930-4720-8a52-9465676678c1",
+   "appeal": "동물들이 배가 고프다. 무엇을 찾아 먹을까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "2b3a81fc-4795-4948-8662-c041f147aab8",
+   "appeal": "론와보는 할머니와 채소를 키워 맛있는 요리를 만든다. 오늘의 요리는 뭘까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "2c1b695a-b910-48cb-8932-ff1852924c17",
+   "appeal": "광부 소년 커디가 위험에 빠진 왕국과 공주를 구하러 간다. 손을 잡으면 사람의 진짜 본성이 느껴진다.",
+   "audience_fit": {
+    "child": 0.6,
+    "teen": 0.5,
+    "adult": 0.35
+   },
+   "cautions": [
+    "낡은 표현",
+    "폭력"
+   ]
+  },
+  {
+   "id": "2c3ae8e2-1553-45ec-8d03-e2003c1da35e",
+   "appeal": "작은 버스 띤 쫑은 언덕을 오르내리며 먼 길을 달린다. 오늘은 어디로 갈까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "2c405e58-381c-49d0-9d07-4d9989ddb006",
+   "appeal": "알도는 축구부에 들어가서 신이 났다. 좋은 공격수라는 걸 보여 줄 수 있을까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "2c468beb-27a1-4035-9823-d2176b0cd274",
+   "appeal": "저작권이 풀린 짧은 영시 20편. 짧게 듣고 마음에 드는 시를 골라 보는 묶음.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "2c98c400-d687-4aa7-ace0-f5f3ca023e86",
+   "appeal": "난파된 남자가 도착한 외딴섬, 밤마다 비명이 들린다. 모로 박사는 동물을 사람으로 바꾸고 있었다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.65,
+    "adult": 0.65
+   },
+   "cautions": [
+    "폭력",
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ],
+   "known_for": [
+    {
+     "text": "SF 고전·영화화",
+     "url": "https://en.wikipedia.org/wiki/The_Island_of_Doctor_Moreau"
+    }
+   ]
+  },
+  {
+   "id": "2cc6994a-dbd4-451a-90ac-2ab99f52b192",
+   "appeal": "피터와 니나가 학교 갈 준비를 한다. 우리 학교에서는 무엇을 할 수 있을까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  }
+ ]
+}

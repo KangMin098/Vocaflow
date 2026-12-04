@@ -1,0 +1,674 @@
+{
+  "items": [
+    {
+      "id": "f35f2283-ca62-4a15-9284-a9a3b093adc2",
+      "appeal": "한 잔의 술, 한 권의 시, 그리고 덧없는 인생. 페르시아 시인의 사행시를 피츠제럴드가 옮긴 명시.",
+      "audience_fit": {
+        "child": 0.02,
+        "teen": 0.35,
+        "adult": 0.65
+      },
+      "cautions": [
+        "방언·고어 문체"
+      ],
+      "known_for": [
+        {
+          "text": "위키백과 문서",
+          "url": "https://en.wikipedia.org/wiki/Rubaiyat_of_Omar_Khayyam"
+        }
+      ]
+    },
+    {
+      "id": "f36f73c6-c9e2-4adf-b423-1243437be8bf",
+      "appeal": "토끼굴로 떨어진 앨리스, 몸이 커졌다 작아지고 미친 모자장수의 다과회에 끼게 된다. 짧게 줄인 판본.",
+      "audience_fit": {
+        "child": 0.85,
+        "teen": 0.5,
+        "adult": 0.4
+      },
+      "cautions": [],
+      "known_for": [
+        {
+          "text": "위키백과 문서",
+          "url": "https://en.wikipedia.org/wiki/Alice%27s_Adventures_in_Wonderland"
+        }
+      ]
+    },
+    {
+      "id": "f3be20d7-d2d7-4e2a-8700-ca156be334f0",
+      "appeal": "새 비옷을 입고 싶은 마누, 그런데 비가 오지 않아요… 기다리고 또 기다려요.",
+      "audience_fit": {
+        "child": 0.9,
+        "teen": 0.05,
+        "adult": 0.05
+      },
+      "cautions": []
+    },
+    {
+      "id": "f3f79987-3e13-4049-86a2-9b3424a176ab",
+      "appeal": "학교 옆 귀신 숲이 무서운 온노. 어쩔 수 없이 숲에 들어갔을 때 만난 건 다른 세상의 친구들?",
+      "audience_fit": {
+        "child": 0.85,
+        "teen": 0.2,
+        "adult": 0.05
+      },
+      "cautions": []
+    },
+    {
+      "id": "f40db2ed-b670-47a8-b886-3c4ea5caf33c",
+      "appeal": "키푸 마을에서 귀신이 창문으로 아이들을 데려간대요. 마을 사람들은 이 수수께끼를 풀 수 있을까요?",
+      "audience_fit": {
+        "child": 0.8,
+        "teen": 0.2,
+        "adult": 0.05
+      },
+      "cautions": []
+    },
+    {
+      "id": "f41160e7-d963-4855-a45d-21bb0274ab1a",
+      "appeal": "\"나는 아무도 아니에요, 당신은 누구죠?\" 대시와 짧은 행 속에 죽음과 영원을 담은 디킨슨의 시들.",
+      "audience_fit": {
+        "child": 0.1,
+        "teen": 0.5,
+        "adult": 0.7
+      },
+      "cautions": [
+        "무거운 주제(죽음·자살·전쟁 등)"
+      ],
+      "known_for": [
+        {
+          "text": "위키백과 문서",
+          "url": "https://en.wikipedia.org/wiki/Emily_Dickinson"
+        }
+      ]
+    },
+    {
+      "id": "f4269b7c-d8a0-45f6-b3dd-210a210a2370",
+      "appeal": "뉴잉글랜드 작은 마을에 갇힌 채리티, 도시에서 온 청년과 사랑에 빠진 여름. 그 사랑은 그녀를 데려갈 수 있을까?",
+      "audience_fit": {
+        "child": 0,
+        "teen": 0.4,
+        "adult": 0.65
+      },
+      "cautions": [
+        "성적 내용"
+      ]
+    },
+    {
+      "id": "f44f63bd-4fed-452f-be0f-7db7da290d33",
+      "appeal": "자부는 디코차 놀이만 하고 싶은데 모두 바빠요. 자부는 어떻게 할까요?",
+      "audience_fit": {
+        "child": 0.9,
+        "teen": 0.05,
+        "adult": 0.05
+      },
+      "cautions": []
+    },
+    {
+      "id": "f4781442-a6c9-4b81-a60e-b807ae4356eb",
+      "appeal": "꿈속에서 본 쿠빌라이 칸의 환락궁, 그런데 시인은 받아 적다 손님 때문에 꿈을 잃었다. 미완의 환상시.",
+      "audience_fit": {
+        "child": 0.1,
+        "teen": 0.5,
+        "adult": 0.65
+      },
+      "cautions": [
+        "방언·고어 문체"
+      ],
+      "known_for": [
+        {
+          "text": "위키백과 문서",
+          "url": "https://en.wikipedia.org/wiki/Kubla_Khan"
+        }
+      ]
+    },
+    {
+      "id": "f47d476e-ba0d-4a84-ab70-9dbece8549a0",
+      "appeal": "나만의 알파벳 책을 만들고, 작가가 되어 보고, 신분증도 만들어 봐요! 직접 해 보는 글자 놀이책.",
+      "audience_fit": {
+        "child": 0.8,
+        "teen": 0.05,
+        "adult": 0.05
+      },
+      "cautions": []
+    },
+    {
+      "id": "f497cb19-9f6a-4627-956a-02d60fb84585",
+      "appeal": "투미가 공원에 가요! 공원에서는 무엇을 하며 놀까요?",
+      "audience_fit": {
+        "child": 0.9,
+        "teen": 0.05,
+        "adult": 0.05
+      },
+      "cautions": []
+    },
+    {
+      "id": "f498b709-eff3-4fa6-b43a-ce6d2e13d8fc",
+      "appeal": "장에 가는 데 사계절이 걸린 꼬마 거북이! 느리지만 꾸준한 여행길을 따라가요.",
+      "audience_fit": {
+        "child": 0.9,
+        "teen": 0.1,
+        "adult": 0.05
+      },
+      "cautions": []
+    },
+    {
+      "id": "f4a28812-64d2-423d-9a98-928b592c17d8",
+      "appeal": "산꼭대기 마을의 트랑은 친구 다람쥐에게 학교에 같이 가자고 해요. 다람쥐가 학교에 가면 어떻게 될까요?",
+      "audience_fit": {
+        "child": 0.9,
+        "teen": 0.1,
+        "adult": 0.05
+      },
+      "cautions": []
+    },
+    {
+      "id": "f4ae0f99-aae9-4ffd-a93b-3a8bc1ff97ef",
+      "appeal": "아이들이 바닷가에 세상에서 가장 멋진 모래성을 지었어요. 그런데 그다음엔?",
+      "audience_fit": {
+        "child": 0.9,
+        "teen": 0.05,
+        "adult": 0.05
+      },
+      "cautions": []
+    },
+    {
+      "id": "f4d97f8d-8881-4a80-aa2e-061825c83767",
+      "appeal": "가족들이 옥수수를 심는 동안 봉기도 자기만의 씨앗을 심어요. 봉기의 씨앗은 어떻게 자랄까요?",
+      "audience_fit": {
+        "child": 0.9,
+        "teen": 0.1,
+        "adult": 0.05
+      },
+      "cautions": []
+    },
+    {
+      "id": "f4e71c00-393e-4916-8c19-bd0170818bec",
+      "appeal": "직접 만든 작은 배로 태평양을 건너겠다는 잭 런던의 무모한 도전. 항해 초보 부부의 2년간 모험 기록.",
+      "audience_fit": {
+        "child": 0.05,
+        "teen": 0.5,
+        "adult": 0.6
+      },
+      "cautions": [
+        "인종·민족 고정관념",
+        "낡은 표현"
+      ]
+    },
+    {
+      "id": "f52f1306-053c-42a1-9885-7eb92e339a9c",
+      "appeal": "학교 끝나고 배고픈 아룸, 그런데 아빠는 가게 일로 너무 바빠요. 작업장에서의 하루는 어떨까요?",
+      "audience_fit": {
+        "child": 0.9,
+        "teen": 0.1,
+        "adult": 0.05
+      },
+      "cautions": []
+    },
+    {
+      "id": "f54b3086-cd87-4f0f-a17b-bbff598a99ef",
+      "appeal": "야생 고양이다! 인도에 사는 여러 야생 고양잇과 동물들을 만나 봐요.",
+      "audience_fit": {
+        "child": 0.9,
+        "teen": 0.15,
+        "adult": 0.05
+      },
+      "cautions": []
+    },
+    {
+      "id": "f55e9df9-28ef-4071-8837-cd99e099dbbc",
+      "appeal": "이게 무슨 냄새지? 코를 킁킁, 냄새의 정체를 찾아 나서요!",
+      "audience_fit": {
+        "child": 0.9,
+        "teen": 0.05,
+        "adult": 0.05
+      },
+      "cautions": []
+    },
+    {
+      "id": "f572d5f0-e750-4024-ab88-af4294958e0f",
+      "appeal": "오리는 뛸 수 있을까? 나는 이걸 할 줄 알고, 너는 저걸 할 줄 알아. 우리는 모두 달라요.",
+      "audience_fit": {
+        "child": 0.9,
+        "teen": 0.05,
+        "adult": 0.05
+      },
+      "cautions": []
+    },
+    {
+      "id": "f575abfb-d1dd-4725-b446-ac60f36b8bbb",
+      "appeal": "엠마가 할 일은 낡은 신발 닦기! 그런데 신발 청소가 이렇게 재미있을 줄이야.",
+      "audience_fit": {
+        "child": 0.9,
+        "teen": 0.05,
+        "adult": 0.05
+      },
+      "cautions": []
+    },
+    {
+      "id": "f5846fd2-ac59-4425-b20d-ffdc0547bdc2",
+      "appeal": "존은 다른 친구들처럼 걷거나 말하지 못해요. 하지만 반 친구들은 존에게서 많은 것을 배워요.",
+      "audience_fit": {
+        "child": 0.85,
+        "teen": 0.15,
+        "adult": 0.05
+      },
+      "cautions": []
+    },
+    {
+      "id": "f5ad90ec-5163-4967-ac77-43e29f5aa40d",
+      "appeal": "돌아다니기 좋아하는 아기 염소가 길을 잃었어요. 집으로 돌아가는 길을 찾을 수 있을까요?",
+      "audience_fit": {
+        "child": 0.9,
+        "teen": 0.05,
+        "adult": 0.05
+      },
+      "cautions": []
+    },
+    {
+      "id": "f5b471d0-f9cc-41f2-a12c-f7acd0d673c6",
+      "appeal": "빨강, 주황, 초록… 무지개 색 음식을 먹어요! 너는 어떤 색 음식을 먹니?",
+      "audience_fit": {
+        "child": 0.9,
+        "teen": 0.05,
+        "adult": 0.05
+      },
+      "cautions": []
+    },
+    {
+      "id": "f5d66356-652a-428c-8835-2aa43c5b5ea1",
+      "appeal": "손을 잡고 빙글빙글, '링 어 로지즈'! 익숙한 동요와 처음 듣는 동요를 모은 영국 전래 동요집.",
+      "audience_fit": {
+        "child": 0.9,
+        "teen": 0.1,
+        "adult": 0.1
+      },
+      "cautions": [
+        "낡은 표현"
+      ]
+    },
+    {
+      "id": "f5f192dc-fa53-4224-b6ee-55d6a75a98e2",
+      "appeal": "집이란 무엇일까? 저마다의 '집'을 찾아가는 이야기.",
+      "audience_fit": {
+        "child": 0.8,
+        "teen": 0.2,
+        "adult": 0.1
+      },
+      "cautions": []
+    },
+    {
+      "id": "f61a3d76-0a33-4281-91a2-0f374db5b22e",
+      "appeal": "안녕, 해님! 아침이 오면 무엇이 깨어날까요?",
+      "audience_fit": {
+        "child": 0.9,
+        "teen": 0.05,
+        "adult": 0.05
+      },
+      "cautions": []
+    },
+    {
+      "id": "f621b4d3-5799-4da4-abb5-bf331e879f02",
+      "appeal": "고양이야, 돌아와! 도망간 고양이를 쫓아 어디까지 가게 될까요?",
+      "audience_fit": {
+        "child": 0.9,
+        "teen": 0.05,
+        "adult": 0.05
+      },
+      "cautions": []
+    },
+    {
+      "id": "f62b39c9-8272-4d36-a4a6-755cb8162560",
+      "appeal": "민족운동의 열기 속, 아내 비말라는 카리스마 넘치는 산디프에게 끌린다. 가정과 세계 사이에서 흔들리는 세 사람의 목소리.",
+      "audience_fit": {
+        "child": 0,
+        "teen": 0.35,
+        "adult": 0.65
+      },
+      "cautions": [
+        "무거운 주제(죽음·자살·전쟁 등)"
+      ],
+      "known_for": [
+        {
+          "text": "위키백과 문서",
+          "url": "https://en.wikipedia.org/wiki/The_Home_and_the_World"
+        }
+      ]
+    },
+    {
+      "id": "f63bca21-ad62-455d-a7fe-c6b6471814ac",
+      "appeal": "아기를 재우며 불러 주던 가장 다정한 노래들. 유진 필드의 자장가 시 모음.",
+      "audience_fit": {
+        "child": 0.7,
+        "teen": 0.15,
+        "adult": 0.3
+      },
+      "cautions": [
+        "낡은 표현"
+      ]
+    },
+    {
+      "id": "f65fbf33-c79a-47a0-a0fe-33d0752daa70",
+      "appeal": "스무 살 첫 항해, 낡은 배는 불타고 침몰하지만 청년은 오히려 젊음의 환희를 느낀다. 콘래드가 돌아본 청춘.",
+      "audience_fit": {
+        "child": 0.02,
+        "teen": 0.5,
+        "adult": 0.65
+      },
+      "cautions": []
+    },
+    {
+      "id": "f6622131-482d-4969-9949-e0ec4cae3dd3",
+      "appeal": "학교 발표 시간이 다가와 신난 테마. 그런데 뭘 이야기하지?",
+      "audience_fit": {
+        "child": 0.9,
+        "teen": 0.1,
+        "adult": 0.05
+      },
+      "cautions": []
+    },
+    {
+      "id": "f6a690cf-d802-46a1-9262-2f65beafbddd",
+      "appeal": "차쿠는 세발자전거가 너무 갖고 싶어요. 릴라 것처럼 멋진 자전거를 어떻게 구할까요?",
+      "audience_fit": {
+        "child": 0.9,
+        "teen": 0.05,
+        "adult": 0.05
+      },
+      "cautions": []
+    },
+    {
+      "id": "f6b3bc06-3ccf-4a38-85e4-c01aa71eb52e",
+      "appeal": "소나의 코는 정말 똑똑해요! 냄새만으로 무엇을 알아낼 수 있을까요?",
+      "audience_fit": {
+        "child": 0.9,
+        "teen": 0.05,
+        "adult": 0.05
+      },
+      "cautions": []
+    },
+    {
+      "id": "f6b40ebd-8c45-4258-865f-8764e1999430",
+      "appeal": "여러 시인의 짧은 시 스무 편을 한 번에. 한 편씩 골라 소리 내 읽기 좋은 시 모음.",
+      "audience_fit": {
+        "child": 0.15,
+        "teen": 0.45,
+        "adult": 0.6
+      },
+      "cautions": [
+        "낡은 표현"
+      ]
+    },
+    {
+      "id": "f6b9ac16-70c9-4ce1-b579-5d1111b2e24f",
+      "appeal": "거울 속으로 들어간 앨리스, 세상이 체스판이 되고 졸이 되어 여왕을 향해 나아간다. 거꾸로 된 세계의 말놀이.",
+      "audience_fit": {
+        "child": 0.7,
+        "teen": 0.6,
+        "adult": 0.5
+      },
+      "cautions": [],
+      "known_for": [
+        {
+          "text": "위키백과 문서",
+          "url": "https://en.wikipedia.org/wiki/Through_the_Looking-Glass"
+        }
+      ]
+    },
+    {
+      "id": "f6f50179-325b-4825-af78-25ddbba2613b",
+      "appeal": "알래스카 금광의 혹한 속에서 사람은 무엇을 믿고 무엇을 배신하는가. 잭 런던의 북방 단편들.",
+      "audience_fit": {
+        "child": 0.05,
+        "teen": 0.55,
+        "adult": 0.6
+      },
+      "cautions": [
+        "폭력",
+        "인종·민족 고정관념"
+      ]
+    },
+    {
+      "id": "f73c3380-8b2d-49c9-aec3-f4a6714f59a7",
+      "appeal": "\"내 촛불은 양쪽 끝에서 타오른다.\" 자유분방한 젊음을 노래한 밀레이의 짧고 날카로운 시들.",
+      "audience_fit": {
+        "child": 0.05,
+        "teen": 0.55,
+        "adult": 0.65
+      },
+      "cautions": []
+    },
+    {
+      "id": "f749ee62-a9c4-44ca-850f-5f05459626ca",
+      "appeal": "어항 가득 물고기를 키우고 싶은 곰, 낚시를 떠나요! 곰은 물고기를 잡을 수 있을까요?",
+      "audience_fit": {
+        "child": 0.9,
+        "teen": 0.05,
+        "adult": 0.05
+      },
+      "cautions": []
+    },
+    {
+      "id": "f7559ab9-0f9b-4124-8097-0e4309e51e9b",
+      "appeal": "우리가 집에 있을 때는 무엇을 할까요? 집 안에서의 소소한 하루.",
+      "audience_fit": {
+        "child": 0.9,
+        "teen": 0.05,
+        "adult": 0.05
+      },
+      "cautions": []
+    },
+    {
+      "id": "f761ae77-41a2-4ca8-9012-2545ff06bf94",
+      "appeal": "할머니 신발을 찾으러 침대 밑에 들어간 페질레, 그런데 다른 신발만 잔뜩 나와요. 이건 누구 신발일까?",
+      "audience_fit": {
+        "child": 0.9,
+        "teen": 0.05,
+        "adult": 0.05
+      },
+      "cautions": []
+    },
+    {
+      "id": "f773ee05-db16-4869-aa7b-0eaffc877599",
+      "appeal": "뿔이 하나뿐이고 꼬리도 없는 소를 본 적 있나요? 그 소에게는 무슨 사연이 있을까요?",
+      "audience_fit": {
+        "child": 0.9,
+        "teen": 0.05,
+        "adult": 0.05
+      },
+      "cautions": []
+    },
+    {
+      "id": "f78877d9-15b4-4482-8955-a2c6fff6f1ae",
+      "appeal": "크리켓 하자! 공을 치고 달리는 아이들의 신나는 시합.",
+      "audience_fit": {
+        "child": 0.9,
+        "teen": 0.05,
+        "adult": 0.05
+      },
+      "cautions": []
+    },
+    {
+      "id": "f7890990-4c70-40da-9a2f-83466492b973",
+      "appeal": "자기 안의 더 큰 자아를 향해 나아가는 '선구자'. 『예언자』 작가 지브란의 짧은 우화와 산문시.",
+      "audience_fit": {
+        "child": 0.05,
+        "teen": 0.45,
+        "adult": 0.6
+      },
+      "cautions": []
+    },
+    {
+      "id": "f7a105c4-dba0-450a-b435-a277084650e0",
+      "appeal": "정원에서 땅을 파고 씨를 뿌리던 아저씨, 비가 오자 이상한 일들이 벌어져요!",
+      "audience_fit": {
+        "child": 0.9,
+        "teen": 0.05,
+        "adult": 0.05
+      },
+      "cautions": []
+    },
+    {
+      "id": "f7a6427b-07a5-4036-aee5-611ce3c1c316",
+      "appeal": "나 혼자 옷 입을 수 있어요! 단추, 양말, 신발… 하나씩 해내는 뿌듯함.",
+      "audience_fit": {
+        "child": 0.9,
+        "teen": 0.05,
+        "adult": 0.05
+      },
+      "cautions": []
+    },
+    {
+      "id": "f7d1bb1b-eaac-4e59-866d-a020e5610c12",
+      "appeal": "순다리는 웃음을 멈출 수가 없어서 매일 혼나요. 웃음이 특별한 힘이 될 수 있을까요?",
+      "audience_fit": {
+        "child": 0.9,
+        "teen": 0.1,
+        "adult": 0.05
+      },
+      "cautions": []
+    },
+    {
+      "id": "f7e192f6-085a-4d5d-ab2f-ebf029367343",
+      "appeal": "동물과 자연, 그리고 지구를 지키는 일에 대한 신비로운 이야기 세 편.",
+      "audience_fit": {
+        "child": 0.9,
+        "teen": 0.1,
+        "adult": 0.05
+      },
+      "cautions": []
+    },
+    {
+      "id": "f7e19fb2-fd19-4dd8-ab03-fe799bd370ed",
+      "appeal": "사람들을 돕기 위해 무엇이든 하는 신시아 마웅 박사. 국경의 진료소를 세운 치유자의 이야기.",
+      "audience_fit": {
+        "child": 0.75,
+        "teen": 0.3,
+        "adult": 0.1
+      },
+      "cautions": []
+    },
+    {
+      "id": "f7f35778-6fb9-48a1-b685-0d5951f373ae",
+      "appeal": "혁명은 자유를 가져올까, 혼돈을 부를까? 프랑스 혁명을 지켜본 버크가 전통과 개혁을 놓고 던진 보수주의의 고전.",
+      "audience_fit": {
+        "child": 0,
+        "teen": 0.1,
+        "adult": 0.5
+      },
+      "cautions": [
+        "방언·고어 문체"
+      ],
+      "known_for": [
+        {
+          "text": "위키백과 문서",
+          "url": "https://en.wikipedia.org/wiki/Reflections_on_the_Revolution_in_France"
+        }
+      ]
+    },
+    {
+      "id": "f7fa73e2-ba03-4c22-8d59-fe58e4732fa6",
+      "appeal": "열일곱 살에 첫 시집을 낸 베네가 젊음의 모험과 꿈을 노래한다.",
+      "audience_fit": {
+        "child": 0.05,
+        "teen": 0.45,
+        "adult": 0.5
+      },
+      "cautions": []
+    },
+    {
+      "id": "f7fd9584-5457-4389-8659-2af66c60d347",
+      "appeal": "두 마리 새가 세상에서 가장 좋은 둥지를 찾아 모험을 떠나요!",
+      "audience_fit": {
+        "child": 0.9,
+        "teen": 0.05,
+        "adult": 0.05
+      },
+      "cautions": []
+    },
+    {
+      "id": "f813c0cc-139d-40e0-a012-50fed6873a82",
+      "appeal": "위를 봐! 고개를 들면 볼 게 이렇게나 많아요.",
+      "audience_fit": {
+        "child": 0.9,
+        "teen": 0.05,
+        "adult": 0.05
+      },
+      "cautions": []
+    },
+    {
+      "id": "f828605f-7fb3-490b-b1d9-8d4213542563",
+      "appeal": "부유한 미망인이 독살된 것일까? 프랑스 디종의 저택에서 하나우 형사가 화살 모양 단서를 쫓는다.",
+      "audience_fit": {
+        "child": 0.05,
+        "teen": 0.55,
+        "adult": 0.65
+      },
+      "cautions": [
+        "폭력"
+      ]
+    },
+    {
+      "id": "f859ed4b-2a0a-45d9-bb6e-48ba694fb120",
+      "appeal": "토끼와 개는 친구예요. 오늘은 둘이서 무엇을 할까요?",
+      "audience_fit": {
+        "child": 0.9,
+        "teen": 0.05,
+        "adult": 0.05
+      },
+      "cautions": []
+    },
+    {
+      "id": "f86357e9-7f04-4153-8cb7-a46f1cf0372a",
+      "appeal": "책을 늘 끼고 사는 라라. 이야기를 계속 만나는 새로운 방법을 찾을 수 있을까요?",
+      "audience_fit": {
+        "child": 0.9,
+        "teen": 0.1,
+        "adult": 0.05
+      },
+      "cautions": []
+    },
+    {
+      "id": "f8676db7-d9d2-41e7-b6d4-636760c8a326",
+      "appeal": "파나마 운하는 배가 대서양과 태평양을 오가게 해 줘요. 위치가 왜 그렇게 중요할까요?",
+      "audience_fit": {
+        "child": 0.75,
+        "teen": 0.25,
+        "adult": 0.1
+      },
+      "cautions": []
+    },
+    {
+      "id": "f87d04fb-78a0-4552-8673-abad20e466f8",
+      "appeal": "할아버지가 보고 싶어 슬픈 템비와 툴라니. 엄마 아빠는 할아버지를 기억하는 특별한 방법을 찾아요.",
+      "audience_fit": {
+        "child": 0.85,
+        "teen": 0.15,
+        "adult": 0.1
+      },
+      "cautions": [
+        "무거운 주제(죽음·자살·전쟁 등)"
+      ]
+    },
+    {
+      "id": "f8948f1b-9fd9-42a2-a29c-aee920e8a18c",
+      "appeal": "저녁이 너무 기다려지는 샘. 냄비 안에는 뭐가 들었을까? 기다려 봐요!",
+      "audience_fit": {
+        "child": 0.9,
+        "teen": 0.05,
+        "adult": 0.05
+      },
+      "cautions": []
+    },
+    {
+      "id": "f8c7e40b-7ae2-4820-b54c-f47d9ff5b0e3",
+      "appeal": "잔디에게는 아무도 볼 수 없는 친구 버디 몬스터가 있어요. 둘이 섞는 마법의 물약에선 무엇이 나올까요?",
+      "audience_fit": {
+        "child": 0.9,
+        "teen": 0.1,
+        "adult": 0.05
+      },
+      "cautions": []
+    }
+  ]
+}

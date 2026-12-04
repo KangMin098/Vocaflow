@@ -1,0 +1,1158 @@
+{
+ "chunk": 28,
+ "count": 60,
+ "items": [
+  {
+   "id": "de01381c-d924-4448-87d7-778dbcf0ad50",
+   "source": "standard_ebooks",
+   "title": "Leaves of Grass",
+   "author": "Walt Whitman",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "미국과 자아를 노래한 자유시.",
+   "themes": [
+    "자아",
+    "민주",
+    "자연"
+   ],
+   "age_band": "15+",
+   "genre_norm": "시집",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "de02f4a7-0cc0-490e-8ea9-74f4f5105a98",
+   "source": "standard_ebooks",
+   "title": "The Stainless Steel Rat",
+   "author": "Harry Harrison",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "은하계 사기꾼이 특수요원이 되다.",
+   "themes": [
+    "SF",
+    "범죄",
+    "유머"
+   ],
+   "age_band": "14+",
+   "genre_norm": "SF",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "de1115c2-c9d6-42e4-9726-666771b5f9eb",
+   "source": "standard_ebooks",
+   "title": "The Time Machine",
+   "author": "H. G. Wells",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "미래로 떠난 시간여행자의 목격.",
+   "themes": [
+    "SF",
+    "시간",
+    "미래"
+   ],
+   "age_band": "13+",
+   "genre_norm": "SF",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "de14cc0d-e4c8-425a-b450-280096ef024a",
+   "source": "standard_ebooks",
+   "title": "Poetry",
+   "author": "Ameen Rihani",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "아랍계 미국 시인의 자유시.",
+   "themes": [
+    "동서",
+    "신비",
+    "자유"
+   ],
+   "age_band": "16+",
+   "genre_norm": "시집",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "de17e6ac-c08c-41fe-89da-abee32351758",
+   "source": "standard_ebooks",
+   "title": "The Secret of the Old Mill",
+   "author": "Franklin W. Dixon",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "하디 보이즈의 위조지폐 사건.",
+   "themes": [
+    "추리",
+    "위조",
+    "모험"
+   ],
+   "age_band": "10+",
+   "genre_norm": "소년 추리",
+   "est_cefr": "B1"
+  },
+  {
+   "id": "de255101-6155-4522-afd2-11bd29e49139",
+   "source": "standard_ebooks",
+   "title": "Mark Rutherford’s Deliverance",
+   "author": "Mark Rutherford",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "신앙을 잃은 목사의 내적 구원.",
+   "themes": [
+    "신앙",
+    "회의",
+    "구원"
+   ],
+   "age_band": "17+",
+   "genre_norm": "자전 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "de2fac94-eb82-4927-bbc8-132c032fbaf2",
+   "source": "standard_ebooks",
+   "title": "The Seagull",
+   "author": "Anton Chekhov",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "예술과 사랑에 좌절하는 인물들 (번역).",
+   "themes": [
+    "예술",
+    "사랑",
+    "좌절"
+   ],
+   "age_band": "15+",
+   "genre_norm": "희곡",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "deb28917-62fc-41a3-add0-63775dea8c9b",
+   "source": "standard_ebooks",
+   "title": "The Tenant of Wildfell Hall",
+   "author": "Anne Brontë",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "학대를 피해 도망친 여성의 독립.",
+   "themes": [
+    "독립",
+    "결혼",
+    "여성"
+   ],
+   "age_band": "16+",
+   "genre_norm": "사회 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "dee12070-fa9c-4c56-8df4-7fd90f306c7d",
+   "source": "standard_ebooks",
+   "title": "Memoirs of a Foxhunting Man",
+   "author": "Siegfried Sassoon",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "전원의 사냥 청년기와 1차대전.",
+   "themes": [
+    "전원",
+    "전쟁",
+    "성장"
+   ],
+   "age_band": "16+",
+   "genre_norm": "자전 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "def38391-e0d5-4433-95bb-bd2bcd1ef9eb",
+   "source": "standard_ebooks",
+   "title": "A General History of the Pirates",
+   "author": "Captain Charles Johnson",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "18세기 악명 높은 해적들의 행적을 모은 열전.",
+   "themes": [
+    "해적",
+    "역사",
+    "범죄"
+   ],
+   "age_band": "15+",
+   "genre_norm": "역사/논픽션",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "df01c035-b4ee-4c48-8d8e-dc45310ed66f",
+   "source": "standard_ebooks",
+   "title": "The Gold Bat",
+   "author": "P. G. Wodehouse",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "럭비와 도난 사건의 기숙학교.",
+   "themes": [
+    "학교",
+    "럭비",
+    "우정"
+   ],
+   "age_band": "12+",
+   "genre_norm": "학교 소설",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "df151a91-4678-4a0a-8b74-20bbf5610b21",
+   "source": "standard_ebooks",
+   "title": "Poetry",
+   "author": "Wilfred Owen",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "1차대전 참호의 비극 시.",
+   "themes": [
+    "전쟁",
+    "죽음",
+    "연민"
+   ],
+   "age_band": "16+",
+   "genre_norm": "시집",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "df28f4be-b0a5-40d2-a234-9e40dac6c4af",
+   "source": "standard_ebooks",
+   "title": "Short Fiction",
+   "author": "George MacDonald",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "「경공주」 등 동화·환상 단편.",
+   "themes": [
+    "환상",
+    "동화",
+    "영성"
+   ],
+   "age_band": "13+",
+   "genre_norm": "환상 단편집",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "df3c4ca4-6a78-430b-a319-7e49e06f5c31",
+   "source": "standard_ebooks",
+   "title": "Michael Strogoff",
+   "author": "Jules Verne",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "시베리아를 가로지르는 황제의 밀사 (번역).",
+   "themes": [
+    "모험",
+    "충성",
+    "시베리아"
+   ],
+   "age_band": "12+",
+   "genre_norm": "모험 소설",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "df4e2192-37bf-4c23-8697-8db3df21edb1",
+   "source": "standard_ebooks",
+   "title": "The Mystery of Orcival",
+   "author": "Émile Gaboriau",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "르콕 형사의 시골 저택 살인 (번역).",
+   "themes": [
+    "추리",
+    "살인",
+    "탐정"
+   ],
+   "age_band": "15+",
+   "genre_norm": "추리 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "df52dd93-f6f5-4b06-9329-f12086ce3058",
+   "source": "standard_ebooks",
+   "title": "Home to Harlem",
+   "author": "Claude McKay",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "1920년대 할렘 흑인 청년의 삶.",
+   "themes": [
+    "인종",
+    "할렘",
+    "도시"
+   ],
+   "age_band": "17+",
+   "genre_norm": "사회 소설",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "df94d571-e689-4bac-8b97-082f718bdf29",
+   "source": "standard_ebooks",
+   "title": "The Big Four",
+   "author": "Agatha Christie",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "국제 범죄 조직에 맞선 푸아로.",
+   "themes": [
+    "추리",
+    "음모",
+    "탐정"
+   ],
+   "age_band": "13+",
+   "genre_norm": "추리 소설",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "dfb36b45-e6a5-46b9-b72a-0059a8c9b77e",
+   "source": "standard_ebooks",
+   "title": "Victory Odes",
+   "author": "Pindar",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "경기 승자를 찬미한 고대 그리스 송시 (번역).",
+   "themes": [
+    "승리",
+    "영광",
+    "신화"
+   ],
+   "age_band": "17+",
+   "genre_norm": "송시",
+   "est_cefr": "C2"
+  },
+  {
+   "id": "dfc2defa-ee37-4df0-92de-69e6c78a0958",
+   "source": "standard_ebooks",
+   "title": "Leave It to Psmith",
+   "author": "P. G. Wodehouse",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "사기꾼 신사 프스미스의 성 사건.",
+   "themes": [
+    "코미디",
+    "사기",
+    "성"
+   ],
+   "age_band": "13+",
+   "genre_norm": "코믹 소설",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "dfce0aa3-e470-4db2-9083-d3838098174e",
+   "source": "standard_ebooks",
+   "title": "The Everlasting Man",
+   "author": "G. K. Chesterton",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "인류와 그리스도를 변호한 호교론.",
+   "themes": [
+    "신앙",
+    "역사",
+    "인간"
+   ],
+   "age_band": "17+",
+   "genre_norm": "종교 에세이",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "dff2b21b-7e1e-4c33-b478-7f26e24ccbae",
+   "source": "librivox",
+   "title": "Story Girl",
+   "author": "Lucy Maud Montgomery",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "The Story Girl, by Anne of Green Gables author L.M. Montgomery, tells about the summer Felix and Beverly King visit their cousins in Carlise, Canada. Along with various cousins and other soon-to-be-friends, they meet Sara Stanley, the Story Girl, a cousin who has a story for every situation. As the children pass the summer, they get into trouble, have adventures, listen to the Story Girl's enchant",
+   "synopsis_ko": "Montgomery (《빨강머리 앤》 작가) 의 소설 — Felix·Beverly King 형제가 캐나다 Carlisle 사촌들 집에서 보낸 여름. 모든 상황에 이야기를 들려주는 사촌 Sara Stanley (Story Girl) 와 함께한 모험.",
+   "themes": [
+    "어린이",
+    "이야기",
+    "캐나다",
+    "Montgomery"
+   ],
+   "age_band": "10+",
+   "genre_norm": "어린이/성장",
+   "est_cefr": "B1"
+  },
+  {
+   "id": "e000dff9-74c2-4da6-b43e-2ff92d41aaaf",
+   "source": "standard_ebooks",
+   "title": "Poetry",
+   "author": "Thomas Gray",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "「비가」 등 18세기 명상 운문.",
+   "themes": [
+    "죽음",
+    "명상",
+    "전원"
+   ],
+   "age_band": "16+",
+   "genre_norm": "시집",
+   "est_cefr": "C2"
+  },
+  {
+   "id": "e032fb6f-bd66-4b17-a55c-6f3bfbebbfc2",
+   "source": "librivox",
+   "title": "Ideal Husband",
+   "author": "Oscar Wilde",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "An Ideal Husband is an 1895 comedy by Oscar Wilde which revolves around blackmail and political corruption, and touches on the themes of public and private honor. The action is set in London, in \"the present\", and takes place within a single day. \"Sooner or later,\" Wilde notes, \"we shall all have to pay for what we do.\" But he adds that, \"No one should be entirely judged by their past.\" (Summary f",
+   "synopsis_ko": "와일드 1895년 코미디 — 공갈·정치 부패·공사 명예 갈등.",
+   "themes": [
+    "희곡",
+    "코미디",
+    "와일드",
+    "정치"
+   ],
+   "age_band": "15+",
+   "genre_norm": "희곡/코미디",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "e0351da3-7605-47d0-8ce0-5e1168e3be5f",
+   "source": "standard_ebooks",
+   "title": "Cornelli",
+   "author": "Johanna Spyri",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "알프스 소녀의 성장 (하이디 작가, 번역).",
+   "themes": [
+    "유년",
+    "성장",
+    "치유"
+   ],
+   "age_band": "10+",
+   "genre_norm": "아동 소설",
+   "est_cefr": "B1"
+  },
+  {
+   "id": "e04c8c37-ef58-459b-898d-71457ea9a2df",
+   "source": "standard_ebooks",
+   "title": "The Arrow of Gold",
+   "author": "Joseph Conrad",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "카를로스파 음모 속의 사랑.",
+   "themes": [
+    "사랑",
+    "음모",
+    "바다"
+   ],
+   "age_band": "17+",
+   "genre_norm": "로맨스 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "e0c5413c-b51d-4546-83b0-b0b7cf773c25",
+   "source": "standard_ebooks",
+   "title": "Trafalgar",
+   "author": "Benito Pérez Galdós",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "트라팔가르 해전을 소년의 눈으로 (번역).",
+   "themes": [
+    "전쟁",
+    "해전",
+    "스페인"
+   ],
+   "age_band": "15+",
+   "genre_norm": "역사 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "e0dc1364-5609-4518-b755-6269b3558957",
+   "source": "librivox",
+   "title": "Johnny Crow's Garden",
+   "author": "L. Leslie Brooke",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "A beautifully illustrated children's picture book featuring Johnny Crow who made a garden in which a variety of animals do bizarre things in rhyme.Listen to the audio while you view the pictures on gutenberg.org (Summary by Jim)",
+   "synopsis_ko": "Johnny Crow 가 정원을 만들어 동물들이 운문에 맞춰 기이한 일을 하는 어린이 그림책.",
+   "themes": [
+    "동화",
+    "그림책",
+    "동물",
+    "유아"
+   ],
+   "age_band": "5+",
+   "genre_norm": "어린이/그림책",
+   "est_cefr": "A2"
+  },
+  {
+   "id": "e0fedb2e-48a0-4e1a-81bc-7e4ce698c5ac",
+   "source": "librivox",
+   "title": "Villette",
+   "author": "Charlotte Brontë",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "After a tragedy in her family, Lucy Snow leaves her home to become a teacher at a French boarding school. Lucy soon begins to fight against an overwhelming sense of desolation. Meeting a charming doctor and a strict, peculiar schoolmaster changes her life forever-- and threatens to break her spirit. (summary by heatherausten)",
+   "synopsis_ko": "영국 여성 Lucy Snowe 가 프랑스풍 도시 Villette 의 기숙학교에서 교사로 일하며 외로움과 사랑을 경험하는 샬럿 브론테 후기 자전적 소설.",
+   "themes": [
+    "빅토리아",
+    "심리",
+    "외로움",
+    "Brontë"
+   ],
+   "age_band": "18+",
+   "genre_norm": "소설/심리",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "e1623ca3-299c-415e-8157-85031adb7fcd",
+   "source": "librivox",
+   "title": "Secret Chambers and Hiding Places",
+   "author": "Allan Fea",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "“Secret Chambers and Hiding Places” is a collection of concealments and their uses, almost all within England, although a very few passages and chambers in continental Europe are mentioned, Jacobite hidey holes in Scotland, while the final chapter of the book covers Bonnie Prince Charlie’s wanderings around Scotland, among caves and other hiding places. Most chapters are devoted to historical even",
+   "synopsis_ko": "영국의 비밀 방·은신처 모음 — 17세기 가톨릭 박해 시기 \"priest holes\"·자코바이트 은신처·Bonnie Prince Charlie 의 스코틀랜드 동굴 등.",
+   "themes": [
+    "역사",
+    "은신처",
+    "영국",
+    "건축"
+   ],
+   "age_band": "13+",
+   "genre_norm": "역사/안내서",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "e168abcb-11ba-4aa5-94e7-c5b4248e6e50",
+   "source": "librivox",
+   "title": "Velveteen Rabbit",
+   "author": "Margery Williams",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "\"What is REAL?\" asked the Rabbit one day... Written in 1922, The Velveteen Rabbit , or, How Toys Become Real is the tale of a sweet unassuming toy rabbit who questions what it is to live and to love. It was the first children's title written by Margery Williams (1881 - 1944), who had previously created only for adults. This story eclipsed all others, to become her most famous work, and an ever ado",
+   "synopsis_ko": "1922년 Margery Williams 의 어린이 명작 — 봉제 토끼가 진짜가 되는 것이 무엇인지 묻는 다정한 이야기. 모든 연령이 사랑하는 고전.",
+   "themes": [
+    "어린이",
+    "동화",
+    "사랑",
+    "Williams"
+   ],
+   "age_band": "5+",
+   "genre_norm": "어린이/동화",
+   "est_cefr": "A2"
+  },
+  {
+   "id": "e1773648-6303-41f0-9b35-396e4bdb0cfd",
+   "source": "standard_ebooks",
+   "title": "Religion and the Rise of Capitalism",
+   "author": "R. H. Tawney",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "종교가 자본주의에 미친 영향 연구.",
+   "themes": [
+    "종교",
+    "자본주의",
+    "역사"
+   ],
+   "age_band": "18+",
+   "genre_norm": "경제사",
+   "est_cefr": "C2"
+  },
+  {
+   "id": "e18d6970-1ad8-4c1f-b18f-50983053d470",
+   "source": "standard_ebooks",
+   "title": "The Vicomte de Bragelonne",
+   "author": "Alexandre Dumas",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "삼총사 후속편, 철가면의 비밀 (번역).",
+   "themes": [
+    "모험",
+    "음모",
+    "충성"
+   ],
+   "age_band": "14+",
+   "genre_norm": "역사 모험",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "e1d22144-89d8-4aff-be83-534403dee249",
+   "source": "librivox",
+   "title": "Danse Russe",
+   "author": "William Carlos Williams",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "Williams spent his life as a doctor practicing pediatric medicine in northern New Jersey, a few miles west of New York City. During the work day, between seeing patients, he often dashed off poems on the backs of blank prescription pads that he kept in his pocket. This particular poem was written in just such a spontaneous way, after seeing the Russian Ballet perform in Manhattan. Each of the 16 r",
+   "synopsis_ko": "뉴저지 소아과 의사이자 시인 William Carlos Williams 가 러시아 발레 공연을 본 후 처방전 뒷면에 즉흥적으로 쓴 시. 16명이 즉흥 낭독.",
+   "themes": [
+    "시",
+    "자유시",
+    "모더니즘",
+    "Williams"
+   ],
+   "age_band": "15+",
+   "genre_norm": "시/단편",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "e1d5c106-c9ff-4d34-9102-6dc8f7f4ee2c",
+   "source": "standard_ebooks",
+   "title": "Noli Me Tangere",
+   "author": "José Rizal",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "스페인 식민 필리핀 부패를 고발 (번역).",
+   "themes": [
+    "식민",
+    "부패",
+    "개혁"
+   ],
+   "age_band": "16+",
+   "genre_norm": "정치 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "e1dd8640-74bf-4732-9216-b406df1475f7",
+   "source": "librivox",
+   "title": "Consolation of Philosophy",
+   "author": "Anicius Manlius Severinus Boethius",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "Consolation of Philosophy (Latin: Consolatio Philosophiae) is a philosophical work by Boethius written in about the year 524 AD. It has been described as the single most important and influential work in the West in medieval and early Renaissance Christianity, and is also the last great work that can be called Classical. Consolation of Philosophy was written during Boethius' one year imprisonment ",
+   "synopsis_ko": "523년 사형을 앞둔 보에티우스가 옥중에서 철학과 대화하며 운명·행복·신의 섭리를 묻는 대화편. 중세 유럽 사상에 가장 큰 영향을 끼친 철학 고전.",
+   "themes": [
+    "중세 철학",
+    "운명",
+    "보에티우스",
+    "대화편"
+   ],
+   "age_band": "18+",
+   "genre_norm": "철학/번역고전",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "e1dd99fd-7e92-487c-a571-e0f0cbea04c6",
+   "source": "standard_ebooks",
+   "title": "Leviathan",
+   "author": "Thomas Hobbes",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "사회계약과 국가를 논한 정치철학 고전.",
+   "themes": [
+    "국가",
+    "계약",
+    "권력"
+   ],
+   "age_band": "18+",
+   "genre_norm": "정치 철학",
+   "est_cefr": "C2"
+  },
+  {
+   "id": "e1e171b8-1ed7-4e90-8e08-f1f62dc149a5",
+   "source": "standard_ebooks",
+   "title": "Dorothy and the Wizard in Oz",
+   "author": "L. Frank Baum",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "오즈 시리즈 모험.",
+   "themes": [
+    "환상",
+    "모험",
+    "오즈"
+   ],
+   "age_band": "10+",
+   "genre_norm": "환상 동화",
+   "est_cefr": "B1"
+  },
+  {
+   "id": "e1f78910-d129-4ad3-bdae-15308b7962c4",
+   "source": "standard_ebooks",
+   "title": "There Is Confusion",
+   "author": "Jessie Redmon Fauset",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "할렘 흑인 중산층의 야망과 사랑.",
+   "themes": [
+    "인종",
+    "야망",
+    "여성"
+   ],
+   "age_band": "16+",
+   "genre_norm": "사회 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "e1fb2799-bf28-4fe8-9cac-8eff253351cf",
+   "source": "standard_ebooks",
+   "title": "Through the Brazilian Wilderness",
+   "author": "Theodore Roosevelt",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "아마존 미답 강 탐험 회고.",
+   "themes": [
+    "탐험",
+    "아마존",
+    "모험"
+   ],
+   "age_band": "15+",
+   "genre_norm": "탐험 회고",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "e2018ab1-0a53-465d-a07a-f780e547b049",
+   "source": "librivox",
+   "title": "Declaration of Rights",
+   "author": "Stamp Act Congress",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "On June 8, 1765 James Otis, supported by the Massachusetts Assembly sent a letter to each colony calling for a general meeting of delegates. The meeting was to be held in New York City in October. Representatives from nine colonies met in New York. Though New Hampshire, Virginia, North Carolina and Georgia did not send delegates, the Assemblies of those missing colonies nonetheless agreed to suppo",
+   "synopsis_ko": "1765년 Stamp Act Congress 가 채택한 13개 식민지 권리 선언. 미국 독립의 전조가 된 영국 의회 대상 청원.",
+   "themes": [
+    "권리선언",
+    "미국 식민지",
+    "Stamp Act",
+    "18세기"
+   ],
+   "age_band": "17+",
+   "genre_norm": "법률/정치 문서",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "e232957d-787f-4cfc-9feb-63479b73fef2",
+   "source": "standard_ebooks",
+   "title": "Getting Married",
+   "author": "George Bernard Shaw",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "결혼 제도를 토론하는 쇼의 희극.",
+   "themes": [
+    "결혼",
+    "사상",
+    "사회"
+   ],
+   "age_band": "15+",
+   "genre_norm": "사상 희극",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "e24429d2-6cba-49ba-ac91-c54d02d844c1",
+   "source": "standard_ebooks",
+   "title": "The Missing Chums",
+   "author": "Franklin W. Dixon",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "하디 보이즈의 실종 친구 추적.",
+   "themes": [
+    "추리",
+    "모험",
+    "친구"
+   ],
+   "age_band": "10+",
+   "genre_norm": "소년 추리",
+   "est_cefr": "B1"
+  },
+  {
+   "id": "e286e7e9-9254-4af9-98f6-e449ad6a784b",
+   "source": "librivox",
+   "title": "Emma",
+   "author": "Jane Austen",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "Sherry reads Jane Austen’s sparkling comedy of manners with wit and vivacity, and brings the characters to life. Mr. Woodhouse worries and frets, Miss Bates chatters on, and Emma blithely manipulates and misunderstands her friends and family until she finally learns her lesson! (Summary by Kara)",
+   "synopsis_ko": "부유한 시골 영애 Emma 가 자신은 결혼하지 않은 채 친구들을 짝지어주려다 좌충우돌하는 코미디. 오스틴 후기 걸작이며 자기 인식·성장 주제를 다룬다.",
+   "themes": [
+    "Austen",
+    "사교계",
+    "코미디",
+    "로맨스"
+   ],
+   "age_band": "15+",
+   "genre_norm": "소설/코미디",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "e29ae51d-8858-4c4e-8c3a-cdf693662663",
+   "source": "standard_ebooks",
+   "title": "Cane",
+   "author": "Jean Toomer",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "시·산문 혼합의 할렘 르네상스 실험작.",
+   "themes": [
+    "인종",
+    "남부",
+    "실험"
+   ],
+   "age_band": "17+",
+   "genre_norm": "모더니즘",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "e29d7fa8-a79d-45d4-b84e-a88a8648fae3",
+   "source": "standard_ebooks",
+   "title": "Backwater",
+   "author": "Dorothy M. Richardson",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "의식의 흐름 선구작 「순례」 연작.",
+   "themes": [
+    "모더니즘",
+    "여성",
+    "의식"
+   ],
+   "age_band": "17+",
+   "genre_norm": "모더니즘 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "e2a054ca-eaf1-4319-a82b-64f8c6280dd9",
+   "source": "standard_ebooks",
+   "title": "The Adventurous Simplicissimus",
+   "author": "Hans Jakob Christoffel von Grimmelshausen",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "30년 전쟁기 순박한 청년의 편력 (번역).",
+   "themes": [
+    "전쟁",
+    "편력",
+    "풍자"
+   ],
+   "age_band": "17+",
+   "genre_norm": "피카레스크 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "e2bfe264-83b7-4150-9e10-be60dd57a05b",
+   "source": "gutenberg",
+   "title": "Hegel's Lectures on the History of Philosophy: Volume 3 (of 3)",
+   "author": "Georg Wilhelm Friedrich Hegel",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "헤겔의 철학사 강의 3권 (번역).",
+   "themes": [
+    "철학",
+    "역사",
+    "관념론"
+   ],
+   "age_band": "18+",
+   "genre_norm": "철학 강의",
+   "est_cefr": "C2"
+  },
+  {
+   "id": "e34360d7-8323-45f5-bd4c-d276514bf5fb",
+   "source": "librivox",
+   "title": "Swiss Family Robinson",
+   "author": "Johann David Wyss",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "The Swiss Family Robinson has delighted generations of readers with its exciting tale of a family which, though shipwrecked, displays “the right stuff” and builds a charming colony that later, they do not want to leave. Cut off from the comforts and companionship of other humans, they use a familiarity with natural history and biology to find the resources and build the tools to construct a canoe,",
+   "synopsis_ko": "Wyss 의 스위스 가족 — 난파 후 무인도에서 자연 지식과 생물학으로 카누·옷감·정원·나무집을 짓는 가족. 1849년 Kingston 영역 단축판.",
+   "themes": [
+    "어린이",
+    "모험",
+    "무인도",
+    "Wyss"
+   ],
+   "age_band": "10+",
+   "genre_norm": "어린이/모험",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "e3845b92-4834-493a-979b-2a1c7b42314e",
+   "source": "standard_ebooks",
+   "title": "The Return of the Native",
+   "author": "Thomas Hardy",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "황야를 배경으로 한 운명적 사랑.",
+   "themes": [
+    "운명",
+    "사랑",
+    "황야"
+   ],
+   "age_band": "16+",
+   "genre_norm": "비극 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "e3d00123-1191-44c5-a2cb-3bc1d14d1475",
+   "source": "standard_ebooks",
+   "title": "Little Fuzzy",
+   "author": "H. Beam Piper",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "외계 생명의 지성 여부를 다투는 SF.",
+   "themes": [
+    "SF",
+    "외계",
+    "법정"
+   ],
+   "age_band": "12+",
+   "genre_norm": "SF",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "e42c2340-ce53-4dca-b7ac-99bb32814505",
+   "source": "standard_ebooks",
+   "title": "Lilith",
+   "author": "George MacDonald",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "거울 너머 세계의 영적 환상.",
+   "themes": [
+    "환상",
+    "죽음",
+    "구원"
+   ],
+   "age_band": "16+",
+   "genre_norm": "환상 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "e455367a-1db1-41c0-9930-2ca69a758420",
+   "source": "standard_ebooks",
+   "title": "The Story of the Amulet",
+   "author": "E. Nesbit",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "시간을 넘나드는 부적 모험.",
+   "themes": [
+    "환상",
+    "시간",
+    "모험"
+   ],
+   "age_band": "10+",
+   "genre_norm": "환상 소설",
+   "est_cefr": "B1"
+  },
+  {
+   "id": "e4b266ba-099a-470b-b682-c3e1be8bb096",
+   "source": "standard_ebooks",
+   "title": "Democracy",
+   "author": "Henry Adams",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "워싱턴 정계의 부패를 그린 풍자.",
+   "themes": [
+    "정치",
+    "부패",
+    "권력"
+   ],
+   "age_band": "16+",
+   "genre_norm": "정치 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "e4b6f367-7721-4ba0-be7f-6d7424af6232",
+   "source": "standard_ebooks",
+   "title": "Romance",
+   "author": "Joseph Conrad",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "콘래드·포드 공저 카리브 모험 로맨스.",
+   "themes": [
+    "모험",
+    "사랑",
+    "바다"
+   ],
+   "age_band": "16+",
+   "genre_norm": "모험 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "e5162551-7893-4fc0-a90c-f3639fe7948d",
+   "source": "standard_ebooks",
+   "title": "The Invisible Man",
+   "author": "H. G. Wells",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "투명인간이 된 과학자의 광기.",
+   "themes": [
+    "SF",
+    "투명",
+    "광기"
+   ],
+   "age_band": "13+",
+   "genre_norm": "SF",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "e55da725-2ca5-4841-b7f4-c7c6cc6ab181",
+   "source": "librivox",
+   "title": "Bible (Biblia Sacra Vulgata) 19: Psalmi XXII",
+   "author": "Biblia Sacra Vulgata",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "Psalm 22 appears as Psalm 23 in modern English translations of the Bible. - Psalmi XXII Bibliae Sacrae Vulgatae, recitatus in lingua Latina. (Summary by Jim Cadwell)",
+   "synopsis_ko": "라틴어 불가타 성경 시편 22편 (현대 영역본 23편 — 여호와는 나의 목자). 라틴어 원전 낭독.",
+   "themes": [
+    "성경",
+    "시편",
+    "라틴어",
+    "불가타"
+   ],
+   "age_band": "15+",
+   "genre_norm": "종교/성경 (라틴어)",
+   "est_cefr": "N/A"
+  },
+  {
+   "id": "e57eb71f-8016-4e33-9519-27c3d05e717e",
+   "source": "standard_ebooks",
+   "title": "Liberalism",
+   "author": "L. T. Hobhouse",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "자유주의 사상을 정리한 논저.",
+   "themes": [
+    "자유주의",
+    "정치",
+    "사회"
+   ],
+   "age_band": "18+",
+   "genre_norm": "정치 철학",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "e58f0cc2-a2ec-4ed6-afab-9fd2f36c59e3",
+   "source": "standard_ebooks",
+   "title": "Pablo de Segovia, the Spanish Sharper",
+   "author": "Francisco de Quevedo",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "스페인 사기꾼의 일대기 (번역).",
+   "themes": [
+    "사기",
+    "생존",
+    "풍자"
+   ],
+   "age_band": "16+",
+   "genre_norm": "피카레스크 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "e5db93a5-ec35-4c72-99db-6744cc4d464d",
+   "source": "standard_ebooks",
+   "title": "Women and Economics",
+   "author": "Charlotte Perkins Gilman",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "여성의 경제적 종속을 분석한 페미니즘 고전.",
+   "themes": [
+    "여성",
+    "경제",
+    "평등"
+   ],
+   "age_band": "18+",
+   "genre_norm": "사회 이론",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "e5fd7688-4ce1-4e60-9eab-186558e3069c",
+   "source": "standard_ebooks",
+   "title": "Notre-Dame de Paris",
+   "author": "Victor Hugo",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "노트르담 종지기 콰지모도와 에스메랄다 (번역).",
+   "themes": [
+    "사랑",
+    "운명",
+    "중세"
+   ],
+   "age_band": "14+",
+   "genre_norm": "역사 소설",
+   "est_cefr": "C1"
+  }
+ ]
+}

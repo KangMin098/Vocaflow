@@ -1,0 +1,665 @@
+{
+ "items": [
+  {
+   "id": "dc16d801-c3a3-4dc5-8720-953b13ef69f7",
+   "appeal": "할머니와 공원까지 걷는 길, 그 길에는 무엇이 있을까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "dc4811ee-2ab0-484d-b07c-2f11c5852d39",
+   "appeal": "요정들이 등장하는 짧은 동화 세 편, 저마다 작은 교훈이 담겨 있다.",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "dc50adce-bc8e-4b31-848d-3dd556810be9",
+   "appeal": "서로 다른 시인 스무 명의 공유 저작권 시 모음 — 한 편씩 골라 읽기 좋다.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "dc5b783e-6675-485d-8da8-27b3f158b596",
+   "appeal": "부부 탐정 토미와 터펜스가 탐정 사무소를 인수해 유명 소설 탐정들을 흉내 내며 사건을 푼다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.7,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "dc89ab6d-dda0-4dad-9a74-e82e8845217e",
+   "appeal": "덩치 큰 토끼를 괴롭히는 장난꾸러기들, 토끼는 어떻게 할까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "dc8df8fd-bb1f-4887-be21-ebe2a5fed3d6",
+   "appeal": "이야기를 사랑한 소녀 신디웨와 밤의 반딧불이 이야기.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "dca0f60c-0784-4dc7-8f97-9531e1d31286",
+   "appeal": "힌디어 관용구 '이 입에 마수르 달?'로 웃음을 주는 그림책.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "dcc4045b-6acc-4c5a-9dc8-768396d3af5b",
+   "appeal": "열심히 일하는 소와 꾀 많은 당나귀, 누가 더 잘 살까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "dccba3aa-245c-4fb6-8c44-c8e04d3c04af",
+   "appeal": "방탕한 아버지가 살해되고 세 아들 중 누가 범인인지가 법정에 오른다. 신과 자유를 둘러싼 형제들의 격론.",
+   "audience_fit": {
+    "child": 0.01,
+    "teen": 0.3,
+    "adult": 0.7
+   },
+   "cautions": [
+    "매우 긴 분량",
+    "폭력",
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ],
+   "known_for": [
+    {
+     "text": "도스토옙스키의 마지막 장편",
+     "url": "https://en.wikipedia.org/wiki/The_Brothers_Karamazov"
+    }
+   ]
+  },
+  {
+   "id": "dcd5176b-6205-426d-ad19-7aef05e3f37a",
+   "appeal": "부당한 법에 따르는 것도 잘못일까? 세금 납부를 거부하고 감옥에 간 소로의 반론.",
+   "audience_fit": {
+    "child": 0.02,
+    "teen": 0.5,
+    "adult": 0.7
+   },
+   "cautions": [],
+   "known_for": [
+    {
+     "text": "간디·킹 목사에게 영향",
+     "url": "https://en.wikipedia.org/wiki/Civil_Disobedience_(Thoreau)"
+    }
+   ]
+  },
+  {
+   "id": "dcd864ce-1d22-4bec-8add-4bc072b5ca32",
+   "appeal": "빠르고 똑똑한 꿀벌 소피, 그런데 무엇이 문제일까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "dcec5ed2-c7b7-466b-a227-bc3e10cff15f",
+   "appeal": "라마 친구들, 라미고스! 함께라서 즐거운 이야기.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "dcf40d74-554b-465f-946a-36fb84be5ea1",
+   "appeal": "엄마를 도와 토마토를 찾으러 나선 꼬마의 이야기.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "dd1d4179-4b6d-474b-a7fa-29d871a1b7d3",
+   "appeal": "엄청 넓은 오토바이 하발하발을 타 본 적 있니? 얼마나 신나는지 알아보자!",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "dd3c3060-c9e3-404a-967d-2014cdfe7bad",
+   "appeal": "야생에서 원숭이는 하루 종일 바쁘다. 뭐 때문에 그렇게 바쁠까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "dd59453a-25ad-4b89-82ac-87a77348efdf",
+   "appeal": "구조된 아기 동물들이 고아 동물 보육원에 도착한다. 돌보미 키퍼의 하루.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "dd6a30c8-0c17-426a-95f9-8b3792c9f995",
+   "appeal": "휘슈! 언덕 마을 에찰리에서 티네는 산이 속삭이는 소리를 듣는다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "dd814de3-b0f6-407e-8046-129a5b7f3425",
+   "appeal": "투명하게 태어난 로리 도리. 아무도 그가 진짜라고 믿지 않는데…",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "dd8ae6fc-5727-4c0d-8036-a91fa80cfbcc",
+   "appeal": "아기 동물들의 첫 등교 날! 선생님이 내준 건 무엇일까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "dd92c0e2-5f2f-4234-8529-e5dcea18d917",
+   "appeal": "정직한 목수 아담이 사랑하는 헤티는 젊은 지주의 유혹에 흔들리고, 마을은 비극으로 치닫는다.",
+   "audience_fit": {
+    "child": 0.02,
+    "teen": 0.3,
+    "adult": 0.7
+   },
+   "cautions": [
+    "매우 긴 분량",
+    "방언·고어 문체",
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "dda3f6c8-8273-41dd-bdb3-1be856c9d7fa",
+   "appeal": "가수 카카와 가장 큰 팬 디누, 빗속에서도 노래는 계속된다!",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "ddb6978e-04b6-4079-83b6-b5f93acb46ad",
+   "appeal": "수수한 상속녀 캐서린에게 매력적인 청년이 구혼하자, 아버지는 그가 돈을 노린다고 확신한다.",
+   "audience_fit": {
+    "child": 0.02,
+    "teen": 0.5,
+    "adult": 0.7
+   },
+   "cautions": [],
+   "known_for": [
+    {
+     "text": "영화 『사랑의 상속녀』 원작",
+     "url": "https://en.wikipedia.org/wiki/Washington_Square_(novel)"
+    }
+   ]
+  },
+  {
+   "id": "ddbc3ace-2fd2-48c6-83dd-90f353a37d82",
+   "appeal": "휴지는 쓰레기통에! 그런데 툴리는 과연 넣을 수 있을까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "ddd7cca4-7449-4d0a-9a45-94a18a46ffd4",
+   "appeal": "미리엄이 낯선 여인과 함께 쓰는 좁은 방, 의식의 흐름으로 그린 '순례' 연작의 한 권.",
+   "audience_fit": {
+    "child": 0.01,
+    "teen": 0.15,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "dddd7779-1148-41a5-a283-3de5ea010640",
+   "appeal": "'비범한 인간은 살인해도 된다'고 믿은 가난한 학생이 도끼를 든 뒤, 죄의식이 그를 조여 온다.",
+   "audience_fit": {
+    "child": 0.01,
+    "teen": 0.5,
+    "adult": 0.8
+   },
+   "cautions": [
+    "매우 긴 분량",
+    "폭력",
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ],
+   "known_for": [
+    {
+     "text": "도스토옙스키의 대표작",
+     "url": "https://en.wikipedia.org/wiki/Crime_and_Punishment"
+    }
+   ]
+  },
+  {
+   "id": "ddec54ae-9fcd-46e6-9794-5845229ae979",
+   "appeal": "빙산이 무너져 엄마를 잃은 키미, 엄마 없이 먹이를 구할 수 있을까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "de1e6a38-1194-428f-90fa-d11eb40ffc48",
+   "appeal": "누가 키가 크고 누가 작을까? 가족들로 비교해 보는 그림책.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "de4da571-93f2-4691-8325-16faf689802a",
+   "appeal": "이름 없는 소년이 자기 이름을 찾아 떠난다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "de55f20e-0a56-4097-b842-8c4bcc272f62",
+   "appeal": "꽃과 리본으로 꾸며진 동네, 오늘은 옥 옴 복 축제 날!",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "de72e374-9f90-42af-bb3d-42ed60434452",
+   "appeal": "자원봉사자들이 고른 '가장 좋아하는 장' 모음 — 여러 소설의 명장면을 한 번에 맛본다.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "de78054e-4bdf-4124-aa80-cc531d9f20d7",
+   "appeal": "하나를 둘로 나누면? 나누기를 재미있게 알아보는 그림책.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "de78ead4-f3a7-4890-81ea-d4a60d658e98",
+   "appeal": "방학이 시작됐지만 리티는 기쁘지 않다. 학교 친구가 보고 싶기 때문이다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "deb0d77e-72f1-4d42-a1bd-946359f75815",
+   "appeal": "'하나님은 사랑이시다' — 사랑과 빛을 반복해 말하는 짧은 신약 편지.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.2,
+    "adult": 0.4
+   },
+   "cautions": [
+    "방언·고어 문체"
+   ]
+  },
+  {
+   "id": "deb5de79-6c79-416e-9745-5222dbaff739",
+   "appeal": "곁에 있지만 결코 길들지 않는 고양이에게 바치는 짧은 시.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "deb88233-1896-4ed0-953a-bb7a4ef8c16c",
+   "appeal": "명사 성별, 끝없는 분리동사 — 독일어를 배우다 지친 마크 트웨인의 분노 섞인 유머 에세이.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.6,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "df0c2cf9-be9b-4927-932c-79d12479e65f",
+   "appeal": "열심히 공부한 팁티다에게 엄마가 깜짝 선물을 약속했다. 무엇일까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "df1c582a-a686-40f7-832d-3947669280a6",
+   "appeal": "'택하심을 받은 부인'에게 보낸 몇 줄의 편지 — 신약에서 가장 짧은 책 중 하나.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.2,
+    "adult": 0.4
+   },
+   "cautions": [
+    "방언·고어 문체"
+   ]
+  },
+  {
+   "id": "df210b91-0b90-4b92-815c-ba3715c04c45",
+   "appeal": "하늘에 고래가 떠 있다? 상상 속 바다와 하늘을 오가는 그림책.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "df45d7e0-703b-4c77-af60-6aec392a7cbb",
+   "appeal": "노래와 음악으로 이야기하는 인형극 푸툴 나치, 인형들이 살아 움직인다!",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "df6d265d-a771-40db-b7d0-6ed8b455632d",
+   "appeal": "여섯 식구가 서로 돕는 우리 가족 이야기.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "df70cf50-b1d8-4e4e-9f49-bae2773c86ce",
+   "appeal": "네미 숲의 사제는 왜 전임자를 죽여야 했나? 세계의 신화·주술을 비교해 종교의 뿌리를 캐는 고전 인류학.",
+   "audience_fit": {
+    "child": 0.01,
+    "teen": 0.2,
+    "adult": 0.6
+   },
+   "cautions": [
+    "매우 긴 분량",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "df795d50-6a58-4605-bb8c-a8e054d87485",
+   "appeal": "툴사는 친구들과 칸하 호랑이 보호구역에 간다. 호랑이를 만날 수 있을까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "df9a21a3-0d44-4840-a036-5c5baa4fcee2",
+   "appeal": "약탈 기사의 성에서 태어난 평화로운 소년 오토, 원수 가문의 복수가 그를 덮친다.",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.5,
+    "adult": 0.3
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "dfab3e72-83dc-4d74-9e19-5547465ed49b",
+   "appeal": "뜨거운 여름 햇살 아래 만난 친구들의 이야기.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "dff69329-0f73-4d5d-bc72-2bf04b2495bc",
+   "appeal": "체호프 단편선 1권 — 평범한 사람들의 짧은 순간에서 삶의 쓸쓸함과 우스움을 잡아낸다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.4,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "e000e058-0157-450e-b223-45a4694618ac",
+   "appeal": "늑대인간, 말하는 고양이, 장난꾸러기 조카 — 사키의 짧고 잔인하게 웃긴 단편들.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.6,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "e00fd06f-1671-4bb3-b673-22902280b316",
+   "appeal": "숲에서 약초를 키우는 청년이 꿈에서 본 여인을 찾아 나선다. 자연과 사랑의 로맨스.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "e03d20b9-b209-4076-8bbf-2c0531954d30",
+   "appeal": "아빠가 배를 띄우고 유수프는 해변에서 기다린다. 서퍼, 거북, 상어가 지나가는데…",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "e05d64f4-1008-41ab-9390-bb6941abf837",
+   "appeal": "약혼자가 있는 로테를 사랑하게 된 청년 베르테르의 편지. 출간 당시 유럽을 뒤흔든 짝사랑의 끝.",
+   "audience_fit": {
+    "child": 0.02,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ],
+   "known_for": [
+    {
+     "text": "괴테의 출세작",
+     "url": "https://en.wikipedia.org/wiki/The_Sorrows_of_Young_Werther"
+    }
+   ]
+  },
+  {
+   "id": "e072a690-86dc-4fd8-a4d8-bc41d6444e54",
+   "appeal": "\"내 물고기야!\" \"아니, 내 거야!\" 세 친구와 영리한 물고기 세 마리.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "e07b62e2-f644-43c0-b95e-21174467e599",
+   "appeal": "오남 축제 꽃 장식 푸칼람에는 어떤 모양이 숨어 있을까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "e0819058-c30a-4a7d-bf88-062583c1e477",
+   "appeal": "앵무새(parrot)와 당근(carrot)을 어떻게 구별할까? 말장난 그림 시로 엮은 엉터리 자연 도감.",
+   "audience_fit": {
+    "child": 0.6,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "e0e7be65-a46a-4c60-8cc0-89653c79cc7c",
+   "appeal": "도덕은 이성에서 올까, 감정에서 올까? 우리가 무엇을 칭찬하는지에서 답을 찾는 흄의 윤리학.",
+   "audience_fit": {
+    "child": 0.01,
+    "teen": 0.2,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "e136ef32-ea17-43dc-bbd1-5316d1e81a42",
+   "appeal": "손바닥만 한 소년 에크비테가 공주와 결혼하겠다니! 왕은 뭐라고 할까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "e14010d7-2f09-48ec-83de-53e456c6bcfe",
+   "appeal": "모든 아이가 학교에 갈 수 있어야 할까? 교육의 의미를 생각해 보는 그림책.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.1,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "e140df38-2924-4af0-aded-e7353a9a57cb",
+   "appeal": "모모가 게보다 작은 동물을 찾았는데 새끼를 낳았다! 어디서 살게 해야 할까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "e14aabd1-ab7f-4b0a-ae35-f533d3fab127",
+   "appeal": "신사 도둑 뤼팽이 대서양 횡단선에서, 감옥 안에서도 유유히 보석을 훔친다. 뤼팽의 첫 단편집.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.8,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "e15b30b4-3cec-43aa-8d26-a9f0b5fbbbd6",
+   "appeal": "자유분방한 미국 아가씨 데이지가 유럽 사교계의 눈총을 무시하다 맞는 결말.",
+   "audience_fit": {
+    "child": 0.02,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": [],
+   "known_for": [
+    {
+     "text": "헨리 제임스의 중편",
+     "url": "https://en.wikipedia.org/wiki/Daisy_Miller"
+    }
+   ]
+  },
+  {
+   "id": "e16060cd-414b-4136-84c7-17b87d54f329",
+   "appeal": "마녀의 저주로 아이들이 무서운 괴물로 변한다. 샘만이 구할 수 있는데…",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "e16b28f4-4920-4da4-88de-8c7fbb5b6fba",
+   "appeal": "염소, 개, 소가 시내로 쇼핑을 간다. 무엇을 살까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  }
+ ]
+}

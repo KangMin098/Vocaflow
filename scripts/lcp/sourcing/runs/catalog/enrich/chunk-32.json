@@ -1,0 +1,201 @@
+{
+ "chunk": 32,
+ "count": 10,
+ "items": [
+  {
+   "id": "fec1196b-f46b-44d9-85d0-e9f4701aeefc",
+   "source": "standard_ebooks",
+   "title": "The Blue Lagoon",
+   "author": "H. de Vere Stacpoole",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "무인도에서 자란 두 남녀의 사랑.",
+   "themes": [
+    "무인도",
+    "사랑",
+    "순수"
+   ],
+   "age_band": "15+",
+   "genre_norm": "로맨스 소설",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "feef3556-4ca1-4340-b4eb-5ed5e25c132a",
+   "source": "standard_ebooks",
+   "title": "Edward III",
+   "author": "William Shakespeare",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "백년전쟁기 에드워드 3세 사극.",
+   "themes": [
+    "전쟁",
+    "왕권",
+    "명예"
+   ],
+   "age_band": "15+",
+   "genre_norm": "사극(운문)",
+   "est_cefr": "C2"
+  },
+  {
+   "id": "ff1b0a3b-a22c-4de3-ba98-e632ba21a6f2",
+   "source": "librivox",
+   "title": "Bible (WEB) NT 09: Galatians",
+   "author": "World English Bible",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "The Epistle to Galatians is a book of the New Testament. It is a letter from Paul of Tarsus to a number of early Christian communities in the Roman province of Galatia in central Anatolia. It is principally concerned with the controversy surrounding Gentile Christians and the Mosaic Law within Early Christianity. Along with the Epistle to the Romans, it is the most theologically significant of the",
+   "synopsis_ko": "신약 갈라디아서 (WEB). 바울이 갈라디아 지방 초기 그리스도교 공동체에 보낸 편지. 이방인 그리스도교와 모세 율법 논쟁이 주제.",
+   "themes": [
+    "성경",
+    "갈라디아서",
+    "바울",
+    "신학"
+   ],
+   "age_band": "15+",
+   "genre_norm": "종교/신약",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "ff3260d5-1c45-46d6-97c2-b9749d829d87",
+   "source": "standard_ebooks",
+   "title": "Short Fiction",
+   "author": "Algis Budrys",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "냉전기 SF.",
+   "themes": [
+    "SF",
+    "정체성",
+    "냉전"
+   ],
+   "age_band": "14+",
+   "genre_norm": "SF 단편집",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "ff5fa4b6-1923-451f-82d6-0fd0094e9069",
+   "source": "standard_ebooks",
+   "title": "A Negro Explorer at the North Pole",
+   "author": "Matthew Henson",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "북극점 도달에 동행한 흑인 탐험가 헨슨의 회고록.",
+   "themes": [
+    "탐험",
+    "북극",
+    "인종"
+   ],
+   "age_band": "13+",
+   "genre_norm": "탐험 회고록",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "ff892faa-9876-4e84-9852-8c62308b92b8",
+   "source": "standard_ebooks",
+   "title": "The Mystery of the Blue Train",
+   "author": "Agatha Christie",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "호화 열차 살인을 푸는 푸아로.",
+   "themes": [
+    "추리",
+    "기차",
+    "살인"
+   ],
+   "age_band": "13+",
+   "genre_norm": "추리 소설",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "ff9200c4-5387-4af3-bdf4-d25e65bcf9b8",
+   "source": "standard_ebooks",
+   "title": "Voodoo Planet",
+   "author": "Andre Norton",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "외계 행성의 부두 음모를 다룬 SF.",
+   "themes": [
+    "SF",
+    "행성",
+    "음모"
+   ],
+   "age_band": "13+",
+   "genre_norm": "SF",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "ffb461ab-c565-4e42-998b-33ef60b97c70",
+   "source": "standard_ebooks",
+   "title": "The Purple Land",
+   "author": "W. H. Hudson",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "우루과이를 떠도는 청년의 모험.",
+   "themes": [
+    "모험",
+    "남미",
+    "사랑"
+   ],
+   "age_band": "15+",
+   "genre_norm": "모험 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "ffbafa76-6bac-4e57-9cc0-1b06fc40172e",
+   "source": "storyweaver",
+   "title": "The Night the Moon Went Missing",
+   "author": "Shreya Yadav",
+   "year": null,
+   "genre": "Level 3",
+   "subjects": [
+    "storyweaver",
+    "picture-book",
+    "level-3"
+   ],
+   "description": null,
+   "synopsis_ko": "어느 날 밤 바다에서 달이 떠오르지 않자 마이샤와 날치 친구 우츨리가 달을 찾아 나서요. 하지만 빛 하나 없이 어떻게 달을 찾을까요?",
+   "themes": [
+    "달·밤하늘",
+    "모험",
+    "우정"
+   ],
+   "age_band": "6+",
+   "genre_norm": "이야기 그림책",
+   "est_cefr": "A2"
+  },
+  {
+   "id": "ffd8ee5e-200c-4068-a7b2-19cae8175b02",
+   "source": "standard_ebooks",
+   "title": "María",
+   "author": "Jorge Isaacs",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "콜롬비아를 배경으로 한 비극적 사랑 (번역).",
+   "themes": [
+    "사랑",
+    "비극",
+    "자연"
+   ],
+   "age_band": "15+",
+   "genre_norm": "낭만 소설",
+   "est_cefr": "C1"
+  }
+ ]
+}

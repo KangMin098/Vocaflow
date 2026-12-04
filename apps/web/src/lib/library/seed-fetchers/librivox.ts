@@ -114,7 +114,8 @@ export const librivoxFetcher: SourceFetcher = {
       source: 'librivox',
       total_available: null,
       fetched: rows,
-      next_offset: books.length === limit ? offset + limit : null,
+      // 다음 페이지 판정은 API 가 돌려준 원래 건수로 — 사후 언어 필터로 줄어든 수로 보면 첫 페이지에서 멈춘다
+      next_offset: (data.books ?? []).length === limit ? offset + limit : null,
     }
   },
   getOptions(): SourceOptions {

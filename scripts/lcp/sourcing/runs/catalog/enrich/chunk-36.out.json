@@ -1,0 +1,634 @@
+{
+ "items": [
+  {
+   "id": "109431dd-33aa-49a4-afe5-46bbb0f46daf",
+   "appeal": "케냐산 기슭에서 자란 소녀 왕가리 마타이. 작은 씨앗 하나에서 시작해 수백만 그루의 나무를 심고 노벨평화상을 받기까지.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.35,
+    "adult": 0.2
+   },
+   "cautions": []
+  },
+  {
+   "id": "10d80e49-668a-4820-bdc2-5aad991e1862",
+   "appeal": "라임 주스를 만들어 볼까요? 무엇이 필요하고 어떻게 만들까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "10daa9c9-56eb-46c5-8712-f624ac38fbca",
+   "appeal": "모내기부터 추수까지, 까마귀 가족이 직접 쌀을 길러요.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "10dc8814-b96e-40b7-af0e-8f1d79c6c858",
+   "appeal": "춤을 좋아하는 쿠즈와요. 하지만 사람들 앞에서 춤추는 건 싫어요! 쿠즈와요는 어떻게 무대에 설까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "10e11f3a-e0cb-40f9-b911-8193d056b887",
+   "appeal": "남극 탐사대가 빙하 아래에서 인류 이전의 거대한 도시를 발견한다. 살아남은 자가 '절대 가지 말라'고 경고하는 그곳에는 무엇이 있었나.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.35,
+    "adult": 0.8
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "10e39ed5-67f7-4844-ab41-2e2ac86e47c8",
+   "appeal": "밤마다 쿵-쿵-쿵 소리를 내는 건 뭘까요? 시끄러운 잠자리 이야기.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "110db482-37ec-4683-b16f-ac6f91bc4df3",
+   "appeal": "아프리카 정글에 버려진 영국 귀족의 아기가 유인원 손에 자란다. 거울도 없이 자란 그가 책을 통해 스스로 글을 깨친다.",
+   "audience_fit": {
+    "child": 0.25,
+    "teen": 0.75,
+    "adult": 0.7
+   },
+   "cautions": [
+    "인종·민족 고정관념",
+    "폭력"
+   ],
+   "known_for": [
+    {
+     "text": "디즈니 애니메이션(1999)",
+     "url": "https://en.wikipedia.org/wiki/Tarzan_(1999_film)"
+    }
+   ]
+  },
+  {
+   "id": "1117a5a7-9d5f-488c-bcf5-6b550fb6579a",
+   "appeal": "구루와 피추가 나들이를 가요! 둘의 하루는 어떻게 흘러갈까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "11392840-c714-462a-b243-cb9f82393aee",
+   "appeal": "숙제를 끝내지 못한 소년. 다 장난꾸러기 고양이 탓이래요!",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "11d09a0b-31ea-479e-862c-2c41027312ae",
+   "appeal": "네 살에 춤을 시작한 필리스 스파이라. 남아프리카의 발레리나가 되기까지 그녀의 여정을 따라가요.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.35,
+    "adult": 0.2
+   },
+   "cautions": []
+  },
+  {
+   "id": "11f3eb33-4f2b-4393-bd97-008070e35ecd",
+   "appeal": "사랑을 말로 증명하라는 늙은 왕의 요구. 진심을 말하지 못한 막내딸을 내쫓은 순간부터 왕국과 리어의 정신이 무너진다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.35,
+    "adult": 0.8
+   },
+   "cautions": [
+    "폭력",
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ],
+   "known_for": [
+    {
+     "text": "구로사와 아키라 「란」 원작",
+     "url": "https://en.wikipedia.org/wiki/Ran_(film)"
+    }
+   ]
+  },
+  {
+   "id": "120a87ee-4bc1-4ead-8d43-048306805786",
+   "appeal": "책을 좋아하는 레아가 할머니 집에 가는데 좋아하는 책을 두고 왔어요! 할머니 집에는 어떤 책이 있을까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "122d9b95-46c4-4a0f-aa65-fbf2d7ce69bf",
+   "appeal": "꼬마 병아리가 아빠를 찾아 나서요. 누가 병아리의 아빠일까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "1237298d-259d-4a59-8bbc-25633d11f17d",
+   "appeal": "신발 고양이 투고양이? 이상한 이름의 고양이에게 무슨 일이 생길까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "1248ac5f-2c7a-49ee-bc07-8e662fe01d49",
+   "appeal": "알프스 할아버지 오두막에 맡겨진 고아 소녀 하이디. 산이 그리운 하이디가 도시로 떠나며 모두의 삶이 달라진다.",
+   "audience_fit": {
+    "child": 0.75,
+    "teen": 0.65,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현"
+   ],
+   "known_for": [
+    {
+     "text": "영화(1937)",
+     "url": "https://en.wikipedia.org/wiki/Heidi_(1937_film)"
+    }
+   ]
+  },
+  {
+   "id": "1253b93d-b15e-4ca9-bd2d-bbaec92c823d",
+   "appeal": "쌍둥이 추누와 무누가 서로에게 노래해요. 우리 학교는 얼마나 신나는 곳일까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "1271784c-0e85-401d-aa18-2839b7ceb5ed",
+   "appeal": "토마토 나무가 슬퍼해요. 친구가 기분을 풀어 줄 수 있을까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "1288675f-a873-4720-bc3a-f3f2bf2a6f2c",
+   "appeal": "이 꼬마는 학교 가는 걸 좋아할까요? 알고 싶다면 책장을 넘겨 봐요!",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "12abb6a5-a47c-4977-aef2-1b08f7ed9427",
+   "appeal": "남자아이를 원했던 집에 잘못 온 수다쟁이 빨강머리 고아 앤. 상상력 하나로 초록 지붕 집 사람들의 마음을 바꿔 간다.",
+   "audience_fit": {
+    "child": 0.75,
+    "teen": 0.65,
+    "adult": 0.5
+   },
+   "cautions": [],
+   "known_for": [
+    {
+     "text": "영화(1985)",
+     "url": "https://en.wikipedia.org/wiki/Anne_of_Green_Gables_(1985_film)"
+    }
+   ]
+  },
+  {
+   "id": "12b8f969-6536-45cd-8b4e-6d94ed1ee30d",
+   "appeal": "시골 가족이 숨바꼭질을 해요. 너는 어떤 놀이를 좋아하니?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "12c6e41c-fb58-4b70-84a3-3c2ef1b1f014",
+   "appeal": "스무 편의 짧은 고전 시를 한 번에. 마음에 드는 한 편을 찾는 재미가 있는 시 모음.",
+   "audience_fit": {
+    "child": 0.25,
+    "teen": 0.75,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "12e9dbc3-50f5-400f-ab4d-4c4f3e6feab6",
+   "appeal": "낮에는 말랑한 인형, 밤에는 비밀 영웅! 슈퍼카우의 모험이 시작돼요.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "1310bcd8-75da-41bb-914a-11faba5b0257",
+   "appeal": "딱 달라붙는 바이러스 클링이. 어떻게 하면 떼어낼 수 있을까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "134a5179-b288-411f-90b6-2fd67fe57670",
+   "appeal": "켈람에게 낙타가 생긴다면? 켈람과 낙타의 이야기.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "134bbb11-f0c2-4940-9ff9-1623ddca7c6b",
+   "appeal": "코로나바이러스 치료제가 없어 속상한 사라. 사라는 어떻게 영웅이 될 수 있을까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "13555ead-a263-40cb-844f-35452465dfe7",
+   "appeal": "그림이 들려주는 아주 웃긴 이야기. 뱀을 본 아빠는 어떻게 할까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "139ff6c7-d358-490a-80d7-285375c6e2d6",
+   "appeal": "레만 아저씨 창고에서 크리켓 방망이가 사라졌어요. 범인으로 의심받는 건 누구고, 진짜 범인은 누구일까요?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.35,
+    "adult": 0.2
+   },
+   "cautions": []
+  },
+  {
+   "id": "13afbce2-be3d-4a21-979b-28a7695ed5f0",
+   "appeal": "노란 동그라미가 다른 도형들의 도움으로 행복한 동그라미가 돼요.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "13f1f9cd-9ba4-4012-b691-9e230004397b",
+   "appeal": "까마귀는 예쁘지도, 노래를 잘하지도 않아요. 하지만 까마귀에게는 아무도 모르는 좋은 점이 있어요.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "141acdbc-0647-4921-b94f-889fc6504a4c",
+   "appeal": "친구 생일에 초콜릿을 주고 싶은 투툴. 그런데 집에 아무도 초콜릿을 안 사 줘요!",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "1429cf52-8cbb-4523-a888-e52a3f23fd2e",
+   "appeal": "루 아저씨의 트럭이 진흙에 빠졌어요. 밀어라, 빨리빨리! 몇 명이 함께 밀어야 할까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "142e4352-24f9-4ff0-9d08-c5af06c8814b",
+   "appeal": "누가 토마토 처트니를 만들었을까요? 맛있는 소스 뒤의 이야기를 따라가 봐요.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "1457586c-6ae2-43eb-8293-7ca2e0db0705",
+   "appeal": "들고양이다! 들고양이다! 마을에 나타난 들고양이에 모두가 깜짝 놀라요. (마라티어 그림책)",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "146b5173-0b33-4490-8062-cbd605f9905e",
+   "appeal": "떨어지는 잎을 보며 우는 소녀 마거릿에게 시인은 말한다 — 네가 슬퍼하는 건 사실 너 자신이라고. 짧지만 오래 남는 시.",
+   "audience_fit": {
+    "child": 0.25,
+    "teen": 0.75,
+    "adult": 0.7
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "1475ef68-281e-4c2e-8103-867e5a6948b1",
+   "appeal": "엄마가 작은 물고기로 점심을 차렸어요. 핏리는 이 작은 물고기들이 아기 물고기는 아닐까 걱정해요!",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "14df47a9-be54-4958-9994-030e43a5e4a5",
+   "appeal": "등에 무거운 짐을 진 크리스천이 '멸망의 도시'를 떠나 천국의 도시로 향한다. 절망의 늪과 허영의 시장을 지나는 우화 여행.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.35,
+    "adult": 0.8
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "14f10374-ae97-4419-997c-a00c6bd0ed01",
+   "appeal": "스코틀랜드 황야와 먼 식민지에서 평범한 사람이 문득 초자연적 공포나 음모와 맞닥뜨린다. 『39계단』 작가의 긴장감 있는 단편들.",
+   "audience_fit": {
+    "child": 0.25,
+    "teen": 0.75,
+    "adult": 0.7
+   },
+   "cautions": [
+    "낡은 표현",
+    "인종·민족 고정관념"
+   ]
+  },
+  {
+   "id": "14f1d42f-2817-4c91-b9dd-29539e8e9fdf",
+   "appeal": "엄마에게 매일 배우는 소녀. 이제 많은 것을 할 줄 알게 됐어요. 무엇을 배웠을까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "14f8a1df-31f6-4ed2-9df7-c374b5011b14",
+   "appeal": "어느 아침 거대한 벌레가 되어 깨어난 그레고르. 그를 먹여 살리던 가족은 이제 그를 어떻게 대할까.",
+   "audience_fit": {
+    "child": 0.25,
+    "teen": 0.75,
+    "adult": 0.7
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "14fbef67-f308-481e-b131-7631b7a65ef3",
+   "appeal": "우주 사관학교를 졸업한 바트는 외계 종족만 아는 초광속 비행의 비밀에 휘말린다. 비밀을 훔치려면 그들 중 하나로 변장해야 한다.",
+   "audience_fit": {
+    "child": 0.25,
+    "teen": 0.75,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "152829b0-594b-4c7f-bf69-2d4bf3197ff7",
+   "appeal": "19세기 미국 기술자가 머리를 맞고 깨어나니 아서왕의 궁정. 총과 전기로 '마법사'가 된 그가 기사도 사회를 뒤엎으려 한다.",
+   "audience_fit": {
+    "child": 0.25,
+    "teen": 0.75,
+    "adult": 0.7
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "1535e695-a660-4c37-9beb-741164a3107b",
+   "appeal": "고모가 만들어 주는 얇은 생선 과자를 좋아하는 야마드. 이 과자는 어떻게 만들어질까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "155876d9-acd6-4ad6-8c41-712332062cb2",
+   "appeal": "스테인리스 스틸 쥐의 작가 해리 해리슨의 SF 단편. 기발한 설정을 비틀어 웃음으로 끝내는 짧은 이야기들.",
+   "audience_fit": {
+    "child": 0.25,
+    "teen": 0.75,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "15596daa-8d9e-461c-8eda-65b461c1ae3a",
+   "appeal": "친구들이 할아버지 자랑을 해요. 기린 할아버지는 고층 건물을 지을 수 있대요. 우리 할아버지는 무엇을 할 수 있을까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "15768c59-bfbb-4ed1-b9aa-fffcb108a3a0",
+   "appeal": "'망치로 철학하기.' 소크라테스부터 독일 문화까지, 니체가 우상으로 섬겨진 가치들을 두드려 속이 비었는지 확인한다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.35,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "15837c24-a017-4ed5-aca7-b9f2dc6a2358",
+   "appeal": "놀기를 좋아하고 집안일은 싫어하는 티타이. 쾅! 와장창! 이렇게 해도 괜찮을까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "1583af5c-b5df-4b0b-9fb8-30e7bc2af844",
+   "appeal": "카멜레온의 결혼식 날! 색이 바뀌는 신랑 신부에게 무슨 일이 생길까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "158ce5b7-011b-4f9a-b976-0b51eb8b5b88",
+   "appeal": "빠른 토끼와 느린 거북이의 경주! 누가 이길까요? (칸나다어 그림책)",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "1596c56a-992b-471f-ac24-635c0f41a9bd",
+   "appeal": "예쁜 새들에게는 왕관 같은 깃털이 있어요. 소년도 왕관을 갖고 싶어요. 어떻게 할까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "16096a2c-1051-402a-ae95-b57f522b9a52",
+   "appeal": "'하지 마!' '그거 하지 마!' 늘 '하지 마'만 듣는 소년. 소년은 무엇을 하고 싶을까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "164e5657-f452-428c-8cdc-73c83e3e3a09",
+   "appeal": "산악자전거를 좋아하는 누누가 큰 대회에 나가요. 험한 산길을 끝까지 달릴 수 있을까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "166b5527-96bc-43cb-a0d3-4325f5bcfa0c",
+   "appeal": "열여덟 살 프레데리크는 배 위에서 본 유부녀에게 반해 평생을 그 사랑에 건다. 1848년 혁명 속에서 꿈과 야망이 하나씩 빠져나간다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.35,
+    "adult": 0.8
+   },
+   "cautions": [
+    "매우 긴 분량",
+    "성적 내용"
+   ]
+  },
+  {
+   "id": "1674b098-ba3d-473c-87e9-caf7e0cc8498",
+   "appeal": "말 부니는 부릉부릉 자동차 흉내를 좋아해요. 친구들은 말리지만, 부니는 계속 차가 되고 싶어요!",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "16968881-9965-4dec-a13d-8dd757eff199",
+   "appeal": "열 편의 짧은 고전 단편 모음. 작가도 분위기도 제각각이라 한 편씩 골라 듣기 좋다.",
+   "audience_fit": {
+    "child": 0.25,
+    "teen": 0.75,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "169a50b5-8675-4d28-8aee-dd78cc232569",
+   "appeal": "가위 하나가 아비와 토토의 하루를 뒤죽박죽으로 만들어요. 장난꾸러기 가위가 무엇을 자를까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "16c24f6d-a98e-4468-9d46-c7b91a48e97e",
+   "appeal": "날고 싶은 꼬마 돼지! 돼지도 하늘을 날 수 있을까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "16eaccc8-2b1f-4fa5-b6ce-d237b9e3d5e4",
+   "appeal": "못된 지주에게 시달리던 두쿠와 가족이 새 보금자리를 찾아 떠나요. 낯선 땅에서 다시 시작할 수 있을까요?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.35,
+    "adult": 0.2
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "16fd7a0d-8857-4a88-a9bf-b449ad3d1727",
+   "appeal": "스무 편의 짧은 고전 시를 한 번에. 마음에 드는 한 편을 찾는 재미가 있는 시 모음.",
+   "audience_fit": {
+    "child": 0.25,
+    "teen": 0.75,
+    "adult": 0.7
+   },
+   "cautions": []
+  }
+ ]
+}

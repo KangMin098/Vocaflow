@@ -1,0 +1,638 @@
+{
+ "items": [
+  {
+   "id": "78960021-d320-4a63-b262-7d01abc2a718",
+   "appeal": "왕이 되겠다고 나선 염소! 염소가 왜 그렇게 고집이 센지 이제 알게 될 거예요.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "78a2f211-ec1d-445a-b7b5-6f005f828d40",
+   "appeal": "일 년에 한 번 머리 깎는 날이 또 돌아왔어요! 이번에는 무슨 소동이 벌어질까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "78afe075-e245-4a21-a4b7-4b0f6965ac73",
+   "appeal": "폭포에서 죽은 줄 알았던 셜록 홈스가 3년 만에 왓슨 앞에 나타난다. 그리고 다시 런던의 사건들이 시작된다.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.7,
+    "adult": 0.7
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "78c5d59b-fe05-4db1-877a-3754fe8249d1",
+   "appeal": "쓰레기 구름이 머리 위를 따라다녀요! 이 구름을 없앨 방법이 있을까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "78ebf3ab-dd4b-495d-9193-ae8dfa499f11",
+   "appeal": "인도의 터번은 왜, 어떻게 감을까요? 터번에 담긴 다양한 문화를 알아봐요.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "791304d8-5667-4673-809d-846c8a2188d7",
+   "appeal": "같이 놀던 군두 물고기와 쿠티 물고기가 그물에 갇혔어요! 둘은 빠져나갈 수 있을까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "791e65c3-9184-4945-82f6-73631c0acc29",
+   "appeal": "물고기 떼에게 임무가 생겼어요. 우리 집 바다에서 쓰레기를 치워라!",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "792b136e-4ac0-4896-abe2-a095b6ffc8d7",
+   "appeal": "천왕성이 슬퍼 보여요. 우주비행사가 천왕성이 다시 행복해지도록 도울 수 있을까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "7935551d-5b16-4c24-8492-04b8d11e2345",
+   "appeal": "유명한 가수 수키야 아저씨가 가장 열렬한 팬 디누를 만났어요. 둘이 함께 비 속에서 노래해요.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "7943e79b-446d-4872-bf82-4ee3764cec19",
+   "appeal": "굴뚝 청소부 소년 톰이 강물에 빠져 물의 아기가 된다. 물속 세계에서 그는 무엇을 배우게 될까.",
+   "audience_fit": {
+    "child": 0.7,
+    "teen": 0.6,
+    "adult": 0.4
+   },
+   "cautions": [
+    "낡은 표현",
+    "인종·민족 고정관념"
+   ]
+  },
+  {
+   "id": "7945775b-d013-441b-bf72-26a63bfb4ab6",
+   "appeal": "우리는 원인과 결과를 정말 아는가, 습관으로 믿을 뿐인가 — 흄이 경험의 한계를 묻는다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.15,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "79695f95-a669-4748-a01b-b6e1e3f4b4ee",
+   "appeal": "발명을 좋아하는 수라즈와 할머니가 간단한 기계를 이용해 새로운 모험을 해요.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "798d5bac-aa2b-4e0a-a7fb-485fb9987e9e",
+   "appeal": "다리를 앗아간 흰 고래를 쫓아 세상 끝까지 가려는 에이해브 선장, 그 배에 오른 이슈메일.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.35,
+    "adult": 0.8
+   },
+   "cautions": [
+    "매우 긴 분량",
+    "폭력"
+   ],
+   "known_for": [
+    {
+     "text": "1956년 그레고리 펙 주연 영화 등으로 각색",
+     "url": "https://en.wikipedia.org/wiki/Moby-Dick"
+    }
+   ]
+  },
+  {
+   "id": "79be2647-2f1f-4384-8088-cb684180cbe9",
+   "appeal": "마을로 돌아온 티다는 사람들이 아픈 것을 봐요. 모두 「말라깽이 괴물」 이야기를 하는데, 그건 뭘까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "79eb0d55-36f7-4cec-bb11-0caccdf7dbb7",
+   "appeal": "두 친구가 놀이터에 가고 싶어요. 무엇을 타고 갈까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "7a0e5032-3532-4262-a19c-9da1d40771ba",
+   "appeal": "슈퍼히어로가 되고 싶은 클라리타. 그런데 힘을 내려면 밥을 먹어야 해요!",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "7a10d30c-7be6-4471-a9e5-1f42e1ce7aea",
+   "appeal": "사람들이 아직도 환경을 아끼지 않는다고 생각하는 스트롤라. 쓰레기 여왕의 여정을 따라가요.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "7a161c65-a4bc-48ac-9e48-879528b77c47",
+   "appeal": "무엇은 굴러가고 무엇은 안 굴러갈까요? 하나씩 굴려 봐요.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "7a2311ac-e1b5-48d8-8ded-9a7b7bb15ede",
+   "appeal": "디디의 스쿠터를 타고 신나는 모험을 떠나요!",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "7a31dce4-f31a-42fd-a98f-0184f8ff9a0e",
+   "appeal": "뚱뚱한 왕이 마른 개를 쫓아 달려요! 같이 달려 볼까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "7a3e6a68-b847-46ad-989c-5aee21281e94",
+   "appeal": "지구를 떠난 인간 정착민이 낯선 행성에서 외계 종족과 맞닥뜨린다. 그곳의 옛 지배자는 누구였을까.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.7,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "7a3f2de6-3ccf-4dd1-bacf-3e4a1185f5e1",
+   "appeal": "모모는 하루를 어떻게 보낼까요? 시간표를 따라가 봐요.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "7a7fd121-f928-4dee-873b-32a293b18446",
+   "appeal": "기사 소설을 너무 읽은 시골 신사가 스스로 기사가 되어 풍차에 돌격한다. 산초와의 엇갈린 대화가 웃음을 만든다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.35,
+    "adult": 0.8
+   },
+   "cautions": [
+    "매우 긴 분량",
+    "낡은 표현"
+   ],
+   "known_for": [
+    {
+     "text": "뮤지컬 「라 만차의 사나이」 등으로 각색",
+     "url": "https://en.wikipedia.org/wiki/Don_Quixote"
+    }
+   ]
+  },
+  {
+   "id": "7a9d3bce-2bca-46d8-a2bd-9a9c297041f5",
+   "appeal": "금보다 귀한 새 금속이 발견되자 금융 세계가 뒤흔들린다. 그 출처는 달이라는데 — 초기 SF 중편.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.7,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "7ad5ab8f-cc04-4f33-af1b-41fcea07b175",
+   "appeal": "쓰레기 구름이 치쿠의 머리 위에 떠 있어 치쿠는 세상에서 가장 슬픈 아이가 됐어요. 어떻게 하면 될까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "7aebc021-1915-49a0-a592-4a4ff5f75440",
+   "appeal": "임금은 무엇이고 자본은 어떻게 노동에서 생기는가 — 마르크스가 노동자들을 위해 쓴 짧은 경제 강의.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.15,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "7b11ecd5-d927-4179-9ac5-2f1577ec23d5",
+   "appeal": "다양한 친구와 다양한 놀이를 찾아가는 짧은 동시. 츄누와 무누랑 같이 놀자!",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "7b29116a-ef8c-454e-9dbc-49ad1a8b981f",
+   "appeal": "오즈의 마법이 몽땅 사라지고 오즈마 공주까지 실종됐다! 도로시와 친구들이 오즈 구석구석을 뒤진다.",
+   "audience_fit": {
+    "child": 0.7,
+    "teen": 0.6,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "7b317e29-bbb8-4703-a243-3d59612f3983",
+   "appeal": "밤마다 무서운 소리가 들려요. 혹시 유령일까요? 로니는 두려움을 이겨낼 수 있을까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "7b4206a1-1616-4ed8-9f7d-3383a7c6ce87",
+   "appeal": "어른들은 모르는 아이들만의 상상 세계. 「게으른 용」이 실린 그레이엄의 어린 시절 이야기 모음.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.7,
+    "adult": 0.7
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "7b6cadb1-f808-49d2-8fd8-b1302376816b",
+   "appeal": "익숙한 얼굴들을 지나 달려가면 거리가 알록달록하게 스쳐 가요. 우리 동네 거리를 함께 걸어요.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "7bdda93a-87be-47d5-85a8-0c7664b42790",
+   "appeal": "방 청소를 다 하면 과자 통을 열어도 된대요! 미키와 친구들은 과자를 먹을 수 있을까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "7bde9138-eb54-4fb0-9163-9124fb444b63",
+   "appeal": "사실만 가르치라는 교육자 그래드그라인드. 상상을 빼앗긴 아이들은 공업 도시 코크타운에서 어떤 어른이 될까.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.35,
+    "adult": 0.8
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "7be4bccc-73f0-4bb3-b0e1-ccfe6eb808f7",
+   "appeal": "린디의 방에 엄청 큰 코끼리가 있어요. 그런데 아무도 믿지 않는다면, 코끼리는 정말 있는 걸까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "7bfd2620-9420-4a98-b650-5905ff5035f4",
+   "appeal": "우주는 어떻게 만들어졌는가 — 플라톤이 천문학자 티마이오스의 입을 빌려 그리는 우주 창조와 아틀란티스.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.15,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "7c043274-8983-4741-a35c-8068be67190b",
+   "appeal": "청교도 혁명기, 왕당파 장교의 고아 넷이 숲지기 집에 숨어 사냥꾼으로 살아간다. 정체를 숨긴 채 버틸 수 있을까.",
+   "audience_fit": {
+    "child": 0.7,
+    "teen": 0.6,
+    "adult": 0.4
+   },
+   "cautions": [
+    "낡은 표현",
+    "폭력"
+   ]
+  },
+  {
+   "id": "7c0b25ab-b2f9-4ad0-85f1-4d9fff7be64c",
+   "appeal": "삶은 고통이고 행복은 고통이 없는 상태일 뿐인가. 쇼펜하우어의 짧고 날 선 비관주의 에세이.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.15,
+    "adult": 0.6
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "7c3cddec-7e99-4868-9e98-c74cf7e0bd38",
+   "appeal": "나를 찾을 수 없을걸! 꼭꼭 숨은 동물 친구들을 찾아봐요.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "7c604aaf-ccce-42e2-ad12-750847e00b72",
+   "appeal": "남북전쟁 참전 노병의 딸 도로시가 아버지의 주간 신문을 도우며 겪는 사건들. 20세기 초 소녀 시리즈.",
+   "audience_fit": {
+    "child": 0.7,
+    "teen": 0.6,
+    "adult": 0.4
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "7c825ad1-92cf-416f-90db-b371dfb98396",
+   "appeal": "남북전쟁이 끝나 할 일이 없어진 대포 클럽이 결심한다. 거대한 대포로 달까지 포탄을 쏘자!",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.7,
+    "adult": 0.7
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "7c84da2d-1012-4a5d-95dc-75407df6262f",
+   "appeal": "1… 2… 3… 동물이 몇 마리 있을까요? 함께 세어 봐요!",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "7c88c5e8-ae1f-4935-a702-82efcd60e2ca",
+   "appeal": "해적, 나무, 곰 때문에 잠을 잘 수가 없어요. 낮에는 좋은 친구인데 밤에는 왜 그럴까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "7cb5c697-fb88-42fd-988a-c1a1982d2ed7",
+   "appeal": "작지만 용감한 새 한 마리가 못된 까마귀에게서 가족을 구해요.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "7cbb6650-5840-4890-b954-d455c44f6e5e",
+   "appeal": "아이작 뉴턴은 어떻게 중력의 법칙을 생각해 냈을까요? 책 속에서 찾아봐요!",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "7cc45ac6-c17a-4899-8f04-05d3a3aceea7",
+   "appeal": "학교가 너무 커서 무서운 아기 염소. 학교에서 친구를 만날 수 있을까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "7cce3577-935e-4101-b613-a2eef7401262",
+   "appeal": "새로운 곳을 걷기 좋아하는 아난드 씨. 이번 산책에서는 어떤 모험이 기다릴까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "7cd9b580-4514-45dc-82fc-d8c204995e23",
+   "appeal": "정원에는 어떤 꽃들이 피어 있을까요? 하나씩 이름을 불러 봐요.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "7d08b228-1b09-49ad-9afd-865489007cb6",
+   "appeal": "우리 거리에는 누가 살고 무엇이 있을까요? 동네 사람들의 하루를 들여다봐요.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "7d3486da-061b-4067-8570-d88e59956b45",
+   "appeal": "산책하던 고양이 루비가 빈 미용실을 발견하고 이것저것 만져 봐요. 루비의 새 모습은?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "7d4e9f98-6632-4df0-b409-4e244c282766",
+   "appeal": "양치기 소녀가 저주받은 왕자와 사랑에 빠졌어요. 왕자는 영원히 백조로 살아야 할까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "7d6b5cac-b067-4a4b-af23-9f4a23011162",
+   "appeal": "큰 산속에 사는 작은 새의 이야기. 높은 산에서 작은 새는 무엇을 만날까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "7dc5f1a8-0f24-44a3-93c0-91e409786121",
+   "appeal": "왕은 신이 세운 자리라 믿는 리처드 2세. 사촌 볼링브룩이 돌아오자 왕관은 말이 아닌 힘으로 옮겨 간다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.35,
+    "adult": 0.8
+   },
+   "cautions": [
+    "방언·고어 문체",
+    "폭력"
+   ]
+  },
+  {
+   "id": "7de9a9bb-9d86-42fc-8270-d42978594f56",
+   "appeal": "연 날리기는 연습이 필요해요! 지반과 함께 연 날리는 법을 배워요.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "7e13452c-6719-48a9-807c-fca309cf3459",
+   "appeal": "스레이 퍼우의 마을에 해가 더 이상 뜨지 않아요. 스레이 퍼우는 해를 만나러 길을 떠나요.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "7e550c46-d793-4fc6-84f5-202b0fc05031",
+   "appeal": "새 주교 부부와 야심 찬 사제 슬로프가 들어오며 성당 마을 바체스터에 권력 다툼과 혼담이 얽힌다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.35,
+    "adult": 0.8
+   },
+   "cautions": [
+    "매우 긴 분량"
+   ]
+  },
+  {
+   "id": "7e629c25-797e-4bbd-9f44-9c4b05ad75f7",
+   "appeal": "아이들이 직접 공연할 수 있는 우스운 연극. 친구끼리 다투다가도 결국 「우정 만세!」",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "7e9cd48a-f8c4-4664-bc0a-ca4c221f77e5",
+   "appeal": "두 젊은 여성이 메인주 바닷가 마을 디프헤이븐에서 여름을 보내며 만난 사람들과 풍경.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.35,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "7eb7fee5-c940-4a4e-9634-7e113437ccad",
+   "appeal": "거대한 쥐가오리 피시가 인도양에서 큰 폭풍을 만났어요! 어떻게 될까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "7ef43337-3554-4093-819c-6993c2b824a8",
+   "appeal": "화성으로 가려던 로켓이 금성에 떨어졌다. 거대한 나무 위 도시, 그리고 낯선 왕국의 공주를 만난 카슨 네이피어.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.7,
+    "adult": 0.7
+   },
+   "cautions": [
+    "폭력",
+    "낡은 표현"
+   ]
+  }
+ ]
+}

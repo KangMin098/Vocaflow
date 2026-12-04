@@ -1,10 +1,10 @@
 // apps/web/src/lib/library/sourcing/committable.ts
 // commit(S6) 이 적재해도 되는 소스 — DB source CHECK 제약에 있는 소스만.
-// plan 은 신규 소스(GDL·Book Dash·Bloom)로 후보를 찾을 수 있지만, 제약이 바뀌기 전까지 commit 은 거부한다.
-// 제약 값은 2026-12-04 개발 DB 조회(pg_constraint) 결과 그대로. 제약 변경 초안:
-//   docs/proposals/lcp-sourcing-p2-new-sources.sql (미적용 — 사용자 승인 대상)
+// 제약 값은 2026-12-04 개발 DB 조회(pg_constraint) + 그림책 소스 3종(gdl·book_dash·bloom) —
+//   마이그레이션 20261204130000_lcp_new_sources_check.sql 이 두 제약에 더한다(commit 전에 적용돼 있어야 한다).
+//   이 목록과 DB 제약이 어긋나면 commit 이 DB 에서 CHECK 위반으로 실패한다 — 바꿀 때는 마이그레이션과 함께.
 
-/** library_seed_catalog_source_check (2026-12-04) */
+/** library_seed_catalog_source_check (2026-12-04 + 20261204130000) */
 export const SEED_CATALOG_SOURCES = [
   'gutenberg',
   'standard_ebooks',
@@ -15,9 +15,12 @@ export const SEED_CATALOG_SOURCES = [
   'lit2go',
   'storyweaver',
   'pressbooks',
+  'gdl',
+  'book_dash',
+  'bloom',
 ] as const
 
-/** library_books_source_check (2026-12-04) */
+/** library_books_source_check (2026-12-04 + 20261204130000) */
 export const LIBRARY_BOOKS_SOURCES = [
   'gutenberg',
   'standard_ebooks',
@@ -33,6 +36,9 @@ export const LIBRARY_BOOKS_SOURCES = [
   'storyweaver',
   'pressbooks',
   'manual',
+  'gdl',
+  'book_dash',
+  'bloom',
 ] as const
 
 export interface CommittableSplit {
@@ -63,7 +69,7 @@ export function committableSources(
     else
       out.refused.push({
         source: s,
-        reason: `${missing.join('·')} source CHECK 에 '${s}' 없음 — plan 전용(docs/proposals/lcp-sourcing-p2-new-sources.sql 승인·적용 전 적재 불가)`,
+        reason: `${missing.join('·')} source CHECK 에 '${s}' 없음 — 적재 불가(제약 확장 마이그레이션 필요)`,
       })
   }
   return out

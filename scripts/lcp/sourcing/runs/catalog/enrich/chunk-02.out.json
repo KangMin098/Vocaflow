@@ -1,0 +1,769 @@
+{
+ "items": [
+  {
+   "id": "082fe6c1-6684-42a6-8983-f1159d004ca8",
+   "appeal": "한 마을의 땅 상속을 둘러싸고 얽힌 음모와 사랑 — 누가 땅을 차지하고 누가 밀려날까.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현",
+    "방언·고어 문체"
+   ]
+  },
+  {
+   "id": "08443725-6fda-40a7-9a99-4380c0a077b9",
+   "appeal": "난파 끝에 닿은 외딴섬, 그곳의 박사는 짐승을 수술해 사람으로 만들고 있었다. 인간과 짐승의 경계는 어디인가.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.7,
+    "adult": 0.75
+   },
+   "cautions": [
+    "폭력",
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ],
+   "known_for": [
+    {
+     "text": "여러 차례 영화화(1996 등)",
+     "url": "https://en.wikipedia.org/wiki/The_Island_of_Doctor_Moreau"
+    }
+   ]
+  },
+  {
+   "id": "0862542c-6297-4460-8fcf-dcef32858390",
+   "appeal": "존경받는 의사 지킬과 그 집을 드나드는 흉측한 하이드 — 둘은 무슨 관계인가. 한 사람 안의 선과 악을 파고드는 짧은 공포.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.75,
+    "adult": 0.75
+   },
+   "cautions": [
+    "폭력",
+    "낡은 표현"
+   ],
+   "known_for": [
+    {
+     "text": "수많은 영화·연극 각색",
+     "url": "https://en.wikipedia.org/wiki/Strange_Case_of_Dr_Jekyll_and_Mr_Hyde"
+    }
+   ]
+  },
+  {
+   "id": "086b71da-7ec3-4998-8b54-f5c1a50ea7de",
+   "appeal": "떠나고 싶지만 끝내 떠나지 못하는 더블린 사람들. 평범한 하루 끝에 찾아오는 작은 깨달음의 순간들.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.7
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "0872b285-a8eb-43b3-beaa-f23ec44a9ecb",
+   "appeal": "런던 차링크로스역 열차 안에서 독살된 남자 — 단서를 좇는 젊은 변호사가 뜻밖의 음모에 다가간다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "087b1280-6279-4ff2-80b3-f201859ebec0",
+   "appeal": "『나니아 연대기』의 작가 C. S. 루이스가 쓴 시들. 신앙과 상상, 의심이 함께 들어 있다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.45
+   },
+   "cautions": [
+    "종교적 내용"
+   ]
+  },
+  {
+   "id": "0882ffac-fac7-4a28-aad0-aa52fc6050fa",
+   "appeal": "석유 붐 시대 캘리포니아, 부유한 석유업자의 아들은 아버지의 사업과 노동자들의 투쟁 사이에서 무엇을 고를까.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.6
+   },
+   "cautions": [
+    "매우 긴 분량",
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ],
+   "known_for": [
+    {
+     "text": "영화 「데어 윌 비 블러드」의 원작",
+     "url": "https://en.wikipedia.org/wiki/There_Will_Be_Blood"
+    }
+   ]
+  },
+  {
+   "id": "08b46aed-7160-46eb-9364-77761dd27d57",
+   "appeal": "하나의 살인에 아홉 가지 해석 — 단서가 늘수록 가능성이 갈라지는 퍼즐형 추리.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "08b4b335-b987-46fa-b23f-87cc27ae1f08",
+   "appeal": "뚱뚱한 허풍쟁이 기사 폴스타프가 두 부인에게 같은 연애편지를 보냈다가 차례로 골탕을 먹는다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.45,
+    "adult": 0.5
+   },
+   "cautions": [
+    "방언·고어 문체"
+   ]
+  },
+  {
+   "id": "08b7850a-1536-4e02-b5a3-1faae864cf4c",
+   "appeal": "아서왕과 원탁의 기사들, 그 찬란한 왕국은 어떻게 무너졌나 — 사랑과 배신을 운문으로 노래한다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.3,
+    "adult": 0.45
+   },
+   "cautions": [
+    "방언·고어 문체",
+    "매우 긴 분량"
+   ]
+  },
+  {
+   "id": "08bf2021-82e8-4b49-bc8a-0deb7a61a0b6",
+   "appeal": "유럽인이 오기 전 캐나다 원주민 사회의 모습과 첫 접촉의 기록을 따라간다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.35,
+    "adult": 0.5
+   },
+   "cautions": [
+    "인종·민족 고정관념",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "08e529b3-2a38-49fc-9e01-2c6c1edb77fd",
+   "appeal": "시골에서 온 상상력 넘치는 소녀가 멜버른 기숙학교의 규칙과 위선 속에서 어떻게 살아남을까.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.6,
+    "adult": 0.55
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "0905a5bd-0ec5-492f-8ab4-ff187942360f",
+   "appeal": "「지금은 사람의 영혼을 시험하는 때다」 — 패배 직전의 독립군을 일으켜 세운 격문.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "0983c516-37b5-4f84-8653-7c51b782f0dd",
+   "appeal": "기존 도덕을 비웃고 욕망대로 사는 청년 사닌 — 출간 당시 러시아를 뒤흔든 논쟁작.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.15,
+    "adult": 0.5
+   },
+   "cautions": [
+    "성적 내용",
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "099ad104-1318-453b-b850-a7a62bd8f0f1",
+   "appeal": "비 오는 런던에서 지친 네 여성이 이탈리아 바닷가 성을 한 달 빌린다. 햇살 아래 그들은 어떻게 달라질까.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.45,
+    "adult": 0.75
+   },
+   "cautions": [],
+   "known_for": [
+    {
+     "text": "1992년 영화화",
+     "url": "https://en.wikipedia.org/wiki/Enchanted_April_(1992_film)"
+    }
+   ]
+  },
+  {
+   "id": "09b4432e-1b9c-44f6-bc72-f61f7bce618f",
+   "appeal": "남북전쟁 뒤 남부 도시에서 벌어진 인종 폭동 — 두 가문의 운명이 그 한가운데서 엇갈린다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.6
+   },
+   "cautions": [
+    "인종·민족 고정관념",
+    "폭력",
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "09d3fc1d-eb69-4b9c-9741-d5dcc62f8daa",
+   "appeal": "사회는 어떻게 작동하는가 — 캐나다 사례로 사회학의 기본 개념을 짚는 개방형 교재.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "09ff6c3a-c8f5-4cb1-b76e-64b855becd18",
+   "appeal": "극장 앞 줄에 서 있던 남자가 등에 칼을 맞고 쓰러졌다. 범인은 군중 속 누구인가 — 그랜트 경감의 첫 사건.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.5,
+    "adult": 0.65
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "0a056eac-f8d9-41b7-96b9-09ec78a2800c",
+   "appeal": "로마 시대 한 청년이 쾌락·철학·신앙을 차례로 거치며 삶의 의미를 찾는 내면의 여정.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.4
+   },
+   "cautions": [
+    "방언·고어 문체"
+   ]
+  },
+  {
+   "id": "0a0a00e3-54c8-448a-87b1-acfdeb4b4778",
+   "appeal": "도시를 떠나 야생에서 양치기가 된 사람의 모험 — 자연 속에서 자신을 다시 찾을 수 있을까.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.45,
+    "adult": 0.45
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "0a1aa263-30b6-4913-8905-85f1c201275c",
+   "appeal": "기쁨과 탄식, 구원을 노래한 시편 몇 편을 여러 목소리로 듣는다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.25,
+    "adult": 0.4
+   },
+   "cautions": [
+    "종교적 내용"
+   ]
+  },
+  {
+   "id": "0a1b5a79-f59b-4d95-993b-d827e44a0dd4",
+   "appeal": "영혼을 얻으려면 한 여인의 사랑을 받아야 하는 정령 — 아라비아 사막을 무대로 한 환상 로맨스.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.4,
+    "adult": 0.45
+   },
+   "cautions": [
+    "인종·민족 고정관념"
+   ]
+  },
+  {
+   "id": "0acbe2ad-8c12-4fd1-ab78-60c4e2d16584",
+   "appeal": "배의 화부 양크는 자신이 세상을 움직인다고 믿었다. 그 믿음이 무너진 뒤 그는 어디에 속하게 될까.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.55
+   },
+   "cautions": [
+    "방언·고어 문체",
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "0b535bbe-3570-41c9-9f13-cc7563cbc589",
+   "appeal": "도박 빚 누명을 쓰고 노상강도가 된 귀족 — 18세기 영국의 납치 소동과 사랑.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.55,
+    "adult": 0.55
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "0b5c277c-e3df-457f-ae92-865430e1c1bc",
+   "appeal": "광부 아버지와 아들에게 모든 것을 건 어머니. 그 사랑 속에서 청년 폴은 다른 여자를 사랑할 수 있을까.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.65
+   },
+   "cautions": [
+    "성적 내용",
+    "매우 긴 분량"
+   ]
+  },
+  {
+   "id": "0b9c2ed5-88c8-4a2c-872c-619ec3f48b34",
+   "appeal": "미국 건국의 주역 해밀턴의 정치 투쟁과 사생활을 무대에 올린 희곡.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.45
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "0badb826-741e-45a3-a832-d6dc1a827a55",
+   "appeal": "백 명의 시인이 한 수씩 — 일본 고전 와카 백 수를 원문으로 듣는다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.15,
+    "adult": 0.3
+   },
+   "cautions": [
+    "방언·고어 문체"
+   ]
+  },
+  {
+   "id": "0baf2178-ce39-4c68-a325-38d315a478d7",
+   "appeal": "대기업과 독점에 맞서 「보통 사람의 기회」를 되찾겠다는 윌슨의 정치 연설 모음.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.4
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "0bb61dbf-bc38-4efb-afd9-cfc39f100833",
+   "appeal": "고집 센 카타리나와 그녀를 「길들이겠다」는 페트루키오 — 오늘 읽으면 웃음과 불편함이 함께 온다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.45,
+    "adult": 0.5
+   },
+   "cautions": [
+    "방언·고어 문체",
+    "낡은 표현"
+   ],
+   "known_for": [
+    {
+     "text": "뮤지컬 「키스 미 케이트」의 원작",
+     "url": "https://en.wikipedia.org/wiki/Kiss_Me,_Kate"
+    }
+   ]
+  },
+  {
+   "id": "0bc62cea-f925-4862-8500-805ab1275c90",
+   "appeal": "일부러 지루하게 고른 글들을 낭독한다 — 잠들기 위한 다양한 짧은 글 모음.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.35
+   },
+   "cautions": []
+  },
+  {
+   "id": "0befaa97-f0dc-4880-9c24-8d5e756e819c",
+   "appeal": "로봇과 외계인이 등장하지만 중심은 시골 사람들의 따뜻함 — 조용한 SF 단편들.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.55,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "0c17beb2-d625-4d7f-9810-7f070bd3e16d",
+   "appeal": "총에 맞은 월스트리트 투자가 — 오만한 탐정 파일로 밴스는 증거보다 심리로 범인을 짚는다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.45,
+    "adult": 0.55
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "0c1fe424-a493-4ab2-80ec-3cc419f71d89",
+   "appeal": "1차대전 중 홀로 섬에 남은 영국 수병이 독일 순양함 한 척을 붙잡아 두려 한다. 한 사람이 얼마나 버틸 수 있을까.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": [
+    "폭력",
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "0c4095aa-f3c5-45e6-9671-25916198c60a",
+   "appeal": "꿈속에서 원시 인류 조상의 삶을 생생히 겪는 소년 — 불과 무리, 적과 싸우던 시대로.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력",
+    "인종·민족 고정관념"
+   ]
+  },
+  {
+   "id": "0c4935c3-86ab-4453-9ffe-a1a9abcb65b1",
+   "appeal": "전쟁은 기독교 정신과 함께 갈 수 있는가 — 퀘이커 학자의 정면 논증.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.3
+   },
+   "cautions": [
+    "종교적 내용",
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "0c76c315-bae8-4ccf-8170-70ab8cc94b52",
+   "appeal": "대도시를 떠나 시골 소도시로 시집간 캐럴은 마을을 바꾸려 하지만, 마을은 쉽게 바뀌지 않는다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": [
+    "매우 긴 분량"
+   ]
+  },
+  {
+   "id": "0c7fa538-abd0-4825-99d5-d8d183dbe89b",
+   "appeal": "명성과 부를 다 가진 톨스토이가 왜 자살을 생각했을까 — 삶의 의미를 찾아간 솔직한 고백.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)",
+    "종교적 내용"
+   ]
+  },
+  {
+   "id": "0c961c25-c38b-4d47-b2a1-65870d206e88",
+   "appeal": "약혼자가 있는 로테를 사랑하게 된 베르테르의 편지들. 짝사랑은 어디까지 사람을 몰아가는가.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.55,
+    "adult": 0.6
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "0ce151c6-df85-4618-94b8-59acfb8a8f51",
+   "appeal": "험담 클럽이 퍼뜨린 소문 속에서 위선자 형과 방탕한 동생, 누가 진짜 좋은 사람인가.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": [
+    "방언·고어 문체"
+   ]
+  },
+  {
+   "id": "0d0c1c0c-4b47-426c-95f6-a1a8e1ad1443",
+   "appeal": "노예제가 남아 있던 쿠바로 떠난 짧은 여행 — 『2년간의 선원 생활』 작가의 견문록.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.4
+   },
+   "cautions": [
+    "인종·민족 고정관념",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "0d65406e-0c9a-442c-bcfd-495f9f9fdca2",
+   "appeal": "술집에서 노는 왕자 할과 반란을 꿈꾸는 핫스퍼 — 결국 전장에서 마주친다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": [
+    "방언·고어 문체",
+    "폭력"
+   ]
+  },
+  {
+   "id": "0db72196-0b80-4352-9fe3-6da538d1f11d",
+   "appeal": "낮에는 충직한 하녀, 밤에는 다른 삶 — 파리 하녀 제르미니의 이중생활과 몰락.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.15,
+    "adult": 0.5
+   },
+   "cautions": [
+    "성적 내용",
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "0dba598a-cab1-4341-924e-2d3717449a9d",
+   "appeal": "남부를 노래한 시 「O Southland!」를 여러 목소리로 듣는다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.3,
+    "adult": 0.35
+   },
+   "cautions": [
+    "인종·민족 고정관념"
+   ]
+  },
+  {
+   "id": "0dcf0f59-73cc-43ba-a7db-fb0b190a48dc",
+   "appeal": "연구에 모든 것을 건 의사 애로스미스 — 과학의 이상은 돈과 명예 앞에서 지켜질 수 있을까.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.6
+   },
+   "cautions": [
+    "매우 긴 분량",
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "0e2adf51-7292-4ca2-89b8-871c8bd9b6a7",
+   "appeal": "전쟁터의 공포와 정신병원의 광기 — 짧은 생을 산 러시아 작가의 날카로운 단편들.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.55
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "0e42db28-ccb3-49de-91d2-b91e784b8e5d",
+   "appeal": "빚에 몰려 벚꽃 동산이 경매에 넘어가는데 주인 가족은 아무것도 하지 않는다. 웃음과 슬픔이 섞인 마지막 희곡.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "0e76fbad-d442-4905-9118-bd8cdc9a8e0a",
+   "appeal": "수도원에서 자란 청년이 백년전쟁의 용병단에 들어간다 — 기사도와 모험의 행군.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "0e830f3b-0e33-473c-a86b-d758645018bd",
+   "appeal": "정계에 돌아온 피니어스가 살인 누명을 쓴다. 정치와 법정이 엇갈리는 후반부.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.15,
+    "adult": 0.5
+   },
+   "cautions": [
+    "매우 긴 분량"
+   ]
+  },
+  {
+   "id": "0e8f9863-9199-44f6-9a26-780b4db4a2f1",
+   "appeal": "절름발이 소년 필립이 예술과 의학, 집착적인 사랑을 거치며 삶의 의미를 찾는다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.7
+   },
+   "cautions": [
+    "매우 긴 분량",
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "0eb28216-68d7-42ae-a3d7-6c22186626e9",
+   "appeal": "기적처럼 보이는 사건마다 브라운 신부는 상식의 답을 찾는다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "0ee656a7-5190-44b3-a8ac-99acbf4e68fe",
+   "appeal": "뉴욕 아파트 옥상의 수줍은 청년과 사랑 소동 — 우드하우스식 말장난 코미디.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "0eed6805-3b2d-458b-af8b-ccb0b06933f3",
+   "appeal": "아쿠는 오늘 끔찍한 하루를 보내 몹시 화가 났어요. 이 화는 어떻게 가라앉을까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "0efd726d-a174-4d4c-954d-acd0b5e04613",
+   "appeal": "검은 매 조각상을 노리는 사람들 사이에서 냉정한 탐정 샘 스페이드는 누구를 믿을까.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.75
+   },
+   "cautions": [
+    "폭력"
+   ],
+   "known_for": [
+    {
+     "text": "1941년 험프리 보가트 주연 영화",
+     "url": "https://en.wikipedia.org/wiki/The_Maltese_Falcon_(1941_film)"
+    }
+   ]
+  },
+  {
+   "id": "0f308275-8de0-466d-b94f-2c1f600c94c9",
+   "appeal": "아이슬란드 전통 민요와 인기곡 가사를 곡의 유래와 함께 모아 둔 노래책.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.2,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "0f3f78c6-9932-48f0-985e-e80bd646d121",
+   "appeal": "유령이 나온다는 저택, 숨겨진 계단 — 낸시 드루가 밤의 수수께끼를 추적한다.",
+   "audience_fit": {
+    "child": 0.65,
+    "teen": 0.5,
+    "adult": 0.2
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "0f4b926d-215d-4b79-8c8e-342fd039fa2b",
+   "appeal": "인도 산탈 지역에 전해지는 민담 — 동물, 마법, 마을 사람들의 이야기.",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.4,
+    "adult": 0.4
+   },
+   "cautions": [
+    "인종·민족 고정관념"
+   ]
+  },
+  {
+   "id": "0f4d54f1-d3ac-4d10-8c78-5f0a0ac68433",
+   "appeal": "1920년대 대학에 들어간 청년이 술·연애·파티 속에서 길을 잃고 다시 찾는다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.5
+   },
+   "cautions": [
+    "성적 내용"
+   ]
+  },
+  {
+   "id": "0f4d8f66-ba02-43e7-ae7c-8f53d17540ce",
+   "appeal": "촌스러운 시골 청년이 연인에게 퇴짜를 맞고 파리에서 멋쟁이가 되어 돌아온다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "0f91458a-259e-43ce-b36d-557081893089",
+   "appeal": "기사들이 저마다 미덕을 지키려 괴물과 마법에 맞선다 — 길고 화려한 우의 서사시.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.15,
+    "adult": 0.35
+   },
+   "cautions": [
+    "방언·고어 문체",
+    "매우 긴 분량"
+   ]
+  },
+  {
+   "id": "0fadee9d-914a-4f28-ad2e-7e6ce741de32",
+   "appeal": "왕이 시체를 업고 갈 때마다 시체귀는 수수께끼 이야기를 들려주고, 답을 알면서 말하면 시체는 달아난다.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": [
+    "인종·민족 고정관념"
+   ]
+  }
+ ]
+}

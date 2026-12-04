@@ -1,0 +1,26 @@
+{
+  "at": "2026-12-04T04:03:53.594Z",
+  "commit": true,
+  "argv": [
+    "--source",
+    "book_dash",
+    "--commit"
+  ],
+  "summary": [
+    {
+      "source": "book_dash",
+      "fetched": 214,
+      "kept": 214,
+      "filtered": {},
+      "nonBookSamples": [],
+      "scopes": {},
+      "errors": [],
+      "inserted": 214,
+      "updated": 0,
+      "same": 0,
+      "changedCols": {},
+      "dead": false,
+      "mode": "commit"
+    }
+  ]
+}

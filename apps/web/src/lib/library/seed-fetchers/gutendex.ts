@@ -124,7 +124,7 @@ async function fetchFromGutendex(params: FetchBatchParams): Promise<FetchBatchRe
   const controller = new AbortController()
   // Gutendex(서드파티 호스팅)는 종종 다운/지연됨. 6s 안에 응답 없으면 빠르게 gutenberg.org
   // 본가 HTML fallback 으로 전환 (이전 15s 는 다운 시 가져오기가 멈춘 듯 느껴짐).
-  const timer = setTimeout(() => controller.abort(), 6_000)
+  const timer = setTimeout(() => controller.abort(), params.timeoutMs ?? 6_000)
   try {
     const res = await fetch(url, {
       headers: {
@@ -164,6 +164,10 @@ async function fetchFromGutendex(params: FetchBatchParams): Promise<FetchBatchRe
         published_year: null, // Gutendex 에 published 없음 — 저자 사망 연도로 대체 가능
         word_count: null,
         translators: (b.translators ?? []).map((t) => ({ name: t.name, death_year: t.death_year ?? null })),
+        signals: { pg_downloads: b.download_count },
+        media_type: b.media_type ?? null,
+        bookshelves: b.bookshelves ?? [],
+        copyright: b.copyright ?? null,
       }
     })
 

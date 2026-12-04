@@ -1,0 +1,1304 @@
+{
+  "chunk": 20,
+  "exported_at": "2026-12-04T04:24:55.801Z",
+  "groups": [
+    {
+      "author": "Franz Kafka",
+      "books": [
+        {
+          "id": "14f8a1df-31f6-4ed2-9df7-c374b5011b14",
+          "title": "Metamorphosis",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "527",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": 1924,
+          "need_author": false,
+          "translation_signals": [
+            "known_non_english_author"
+          ],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Friedrich Engels",
+      "books": [
+        {
+          "id": "eb82c125-171e-4381-a1bf-758060df35db",
+          "title": "The Condition of the Working Class in England",
+          "status": "pending",
+          "source": "standard_ebooks",
+          "source_id": "friedrich-engels/the-condition-of-the-working-class-in-england/florence-kelley-wischnewetzky",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "florence-kelley-wischnewetzky",
+              "name": "Florence Kelley Wischnewetzky"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "Friedrich Nietzsche",
+      "books": [
+        {
+          "id": "15768c59-bfbb-4ed1-b9aa-fffcb108a3a0",
+          "title": "Twilight of the Idols",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "985",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": 1900,
+          "need_author": false,
+          "translation_signals": [
+            "known_non_english_author"
+          ],
+          "contributor_candidates": []
+        },
+        {
+          "id": "c325e6da-eb15-4164-a363-734a1c6af29d",
+          "title": "Antichrist",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "498",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": 1900,
+          "need_author": false,
+          "translation_signals": [
+            "known_non_english_author"
+          ],
+          "contributor_candidates": []
+        },
+        {
+          "id": "d6fb35c6-6908-4b10-9252-5a47ab6a3bcb",
+          "title": "Thus Spake Zarathustra: A Book for All and None",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "509",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": 1900,
+          "need_author": false,
+          "translation_signals": [
+            "known_non_english_author"
+          ],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Fyodor Dostoyevsky",
+      "books": [
+        {
+          "id": "dccba3aa-245c-4fb6-8c44-c8e04d3c04af",
+          "title": "Brothers Karamazov",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "743",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": 1881,
+          "need_author": false,
+          "translation_signals": [
+            "known_non_english_author"
+          ],
+          "contributor_candidates": []
+        },
+        {
+          "id": "dddd7779-1148-41a5-a283-3de5ea010640",
+          "title": "Crime and Punishment",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "755",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": 1881,
+          "need_author": false,
+          "translation_signals": [
+            "known_non_english_author"
+          ],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Gaius Valerius Catullus",
+      "books": [
+        {
+          "id": "d174adad-e049-4ef9-998a-2b14ac5d9abb",
+          "title": "To Lesbia",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "1328",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "George Eliot",
+      "books": [
+        {
+          "id": "1ac589fc-3351-40a8-b0d2-d2f7e9c50eaf",
+          "title": "Romola",
+          "status": "pending",
+          "source": "standard_ebooks",
+          "source_id": "george-eliot/romola",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "George MacDonald",
+      "books": [
+        {
+          "id": "3b202d21-7b0a-4d85-99d3-f2e38925c731",
+          "title": "If I Had a Father",
+          "status": "pending",
+          "source": "standard_ebooks",
+          "source_id": "george-macdonald/if-i-had-a-father",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "6417d73a-db7e-412f-b69f-aca9a67d385f",
+          "title": "Within and Without",
+          "status": "pending",
+          "source": "standard_ebooks",
+          "source_id": "george-macdonald/within-and-without",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Gregory of Nyssa",
+      "books": [
+        {
+          "id": "3c74ebed-6da1-49ef-b8c6-4ba01af12558",
+          "title": "On the Making of Man",
+          "status": "pending",
+          "source": "standard_ebooks",
+          "source_id": "gregory-of-nyssa/on-the-making-of-man/william-moore_henry-austin-wilson",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "william-moore",
+              "name": "William Moore"
+            },
+            {
+              "slug": "henry-austin-wilson",
+              "name": "Henry Austin Wilson"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "Gustave Flaubert",
+      "books": [
+        {
+          "id": "166b5527-96bc-43cb-a0d3-4325f5bcfa0c",
+          "title": "Sentimental Education",
+          "status": "pending",
+          "source": "standard_ebooks",
+          "source_id": "gustave-flaubert/sentimental-education/m-walter-dunne",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug",
+            "known_non_english_author"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "m-walter-dunne",
+              "name": "M. Walter Dunne"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "H. C. McNeile",
+      "books": [
+        {
+          "id": "85ff7037-a046-4aa1-a95c-766d7f46d73d",
+          "title": "The Third Round",
+          "status": "pending",
+          "source": "standard_ebooks",
+          "source_id": "h-c-mcneile/the-third-round",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "b26cb531-86c5-406a-8b8e-138320b48933",
+          "title": "The Final Count",
+          "status": "pending",
+          "source": "standard_ebooks",
+          "source_id": "h-c-mcneile/the-final-count",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "bbea9562-c8cc-499d-aa26-ef13a550368c",
+          "title": "The Black Gang",
+          "status": "pending",
+          "source": "standard_ebooks",
+          "source_id": "h-c-mcneile/the-black-gang",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "H. G. Wells",
+      "books": [
+        {
+          "id": "6fcb2413-aad8-419f-8df7-0cb66af3c807",
+          "title": "The Wheels of Chance",
+          "status": "pending",
+          "source": "standard_ebooks",
+          "source_id": "h-g-wells/the-wheels-of-chance",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Harry Harrison",
+      "books": [
+        {
+          "id": "155876d9-acd6-4ad6-8c41-712332062cb2",
+          "title": "Short Fiction",
+          "status": "pending",
+          "source": "standard_ebooks",
+          "source_id": "harry-harrison/short-fiction",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Heinrich Kramer",
+      "books": [
+        {
+          "id": "3d908023-268c-41ed-a8b1-fdc2e473e98f",
+          "title": "Malleus Maleficarum",
+          "status": "pending",
+          "source": "standard_ebooks",
+          "source_id": "heinrich-kramer/malleus-maleficarum/montague-summers",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "montague-summers",
+              "name": "Montague Summers"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "Henry Seton Merriman",
+      "books": [
+        {
+          "id": "20946dd3-cca0-449f-8425-e126167a1f8f",
+          "title": "With Edged Tools",
+          "status": "pending",
+          "source": "standard_ebooks",
+          "source_id": "henry-seton-merriman/with-edged-tools",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "5baa0255-4ef9-4fe2-ba83-42a357808a4f",
+          "title": "The Sowers",
+          "status": "pending",
+          "source": "standard_ebooks",
+          "source_id": "henry-seton-merriman/the-sowers",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "d4985745-e181-4286-9b7a-b4af3d963978",
+          "title": "Barlasch of the Guard",
+          "status": "pending",
+          "source": "standard_ebooks",
+          "source_id": "henry-seton-merriman/barlasch-of-the-guard",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "ece24c0a-5c7e-4ce4-ba1d-556e94f93292",
+          "title": "Suspense",
+          "status": "pending",
+          "source": "standard_ebooks",
+          "source_id": "henry-seton-merriman/suspense",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "f8ce8c82-06bd-478b-8703-b8b31178cae6",
+          "title": "The Vultures",
+          "status": "pending",
+          "source": "standard_ebooks",
+          "source_id": "henry-seton-merriman/the-vultures",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Henry van Dyke Jr.",
+      "books": [
+        {
+          "id": "498e71d8-6bf0-462a-b0ac-e9e084beed3e",
+          "title": "The House of Rimmon",
+          "status": "pending",
+          "source": "standard_ebooks",
+          "source_id": "henry-van-dyke-jr/the-house-of-rimmon",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Henry Wade",
+      "books": [
+        {
+          "id": "a66da3c3-b08e-4a01-b3e8-ad2c24e15e27",
+          "title": "The Duke of York’s Steps",
+          "status": "pending",
+          "source": "standard_ebooks",
+          "source_id": "henry-wade/the-duke-of-yorks-steps",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Herbert Gorman",
+      "books": [
+        {
+          "id": "d139cc05-c977-41d5-90bc-814a5dfc8cd1",
+          "title": "The Place Called Dagon",
+          "status": "pending",
+          "source": "standard_ebooks",
+          "source_id": "herbert-gorman/the-place-called-dagon",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Herman Whitaker",
+      "books": [
+        {
+          "id": "88ef8c5c-070a-4fda-90be-8be566b62bee",
+          "title": "The Mystery of the Barranca",
+          "status": "pending",
+          "source": "standard_ebooks",
+          "source_id": "herman-whitaker/the-mystery-of-the-barranca",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Homer",
+      "books": [
+        {
+          "id": "81fd7d2d-c103-4337-9c92-e98a3fdbbd11",
+          "title": "Iliad",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "690",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "known_non_english_author"
+          ],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Italo Svevo",
+      "books": [
+        {
+          "id": "9e81e061-c597-44f3-9dda-0435e178efa6",
+          "title": "Confessions of Zeno",
+          "status": "pending",
+          "source": "standard_ebooks",
+          "source_id": "italo-svevo/confessions-of-zeno/beryl-de-zoete",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "beryl-de-zoete",
+              "name": "Beryl De Zoete"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "J. Storer Clouston",
+      "books": [
+        {
+          "id": "561b4207-ee56-4668-91a8-1a585c374e7a",
+          "title": "The Man from the Clouds",
+          "status": "pending",
+          "source": "standard_ebooks",
+          "source_id": "j-storer-clouston/the-man-from-the-clouds",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Jacob & Wilhelm Grimm",
+      "books": [
+        {
+          "id": "094b2ad4-9c37-4386-8132-49109f162bb5",
+          "title": "Grimms' Fairy Tales",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "375",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": 1863,
+          "need_author": false,
+          "translation_signals": [
+            "known_non_english_author"
+          ],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "James Branch Cabell",
+      "books": [
+        {
+          "id": "072c9162-665b-4d0a-9fb0-41685c351e35",
+          "title": "The Line of Love",
+          "status": "pending",
+          "source": "standard_ebooks",
+          "source_id": "james-branch-cabell/the-line-of-love",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Jane C. Loudon",
+      "books": [
+        {
+          "id": "356eab4d-9797-4ec5-acb0-68dafd7603fb",
+          "title": "The Mummy!",
+          "status": "pending",
+          "source": "standard_ebooks",
+          "source_id": "jane-c-loudon/the-mummy",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Jean-Jacques Rousseau",
+      "books": [
+        {
+          "id": "d0653657-e653-444a-91ad-972edfccfb7d",
+          "title": "Discourse Upon the Origin and the Foundation of the Inequality Among Mankind",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "1349",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": 1778,
+          "need_author": false,
+          "translation_signals": [
+            "known_non_english_author"
+          ],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Johann Wolfgang von Goethe",
+      "books": [
+        {
+          "id": "5f1dfd21-5025-490f-a616-8d332af41954",
+          "title": "Faust I",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "855",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": 1832,
+          "need_author": false,
+          "translation_signals": [
+            "known_non_english_author"
+          ],
+          "contributor_candidates": []
+        },
+        {
+          "id": "e05d64f4-1008-41ab-9390-bb6941abf837",
+          "title": "Sorrows of Young Werther",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "902",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": 1832,
+          "need_author": false,
+          "translation_signals": [
+            "known_non_english_author"
+          ],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Johanna Spyri",
+      "books": [
+        {
+          "id": "1248ac5f-2c7a-49ee-bc07-8e662fe01d49",
+          "title": "Heidi",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "491",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": 1901,
+          "need_author": false,
+          "translation_signals": [
+            "known_non_english_author"
+          ],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "John Buchan",
+      "books": [
+        {
+          "id": "14f10374-ae97-4419-997c-a00c6bd0ed01",
+          "title": "Short Fiction",
+          "status": "pending",
+          "source": "standard_ebooks",
+          "source_id": "john-buchan/short-fiction",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "John Donne",
+      "books": [
+        {
+          "id": "38f3b4a0-17f0-4938-a920-2dc891140927",
+          "title": "Poetry",
+          "status": "pending",
+          "source": "standard_ebooks",
+          "source_id": "john-donne/poetry",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "John Gay",
+      "books": [
+        {
+          "id": "85ff295b-1366-45d2-9364-d51a19271d1e",
+          "title": "The Beggar’s Opera",
+          "status": "pending",
+          "source": "standard_ebooks",
+          "source_id": "john-gay/the-beggars-opera",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "John Meade Falkner",
+      "books": [
+        {
+          "id": "e686d61e-ce5d-4195-8878-80046a75b6de",
+          "title": "The Lost Stradivarius",
+          "status": "pending",
+          "source": "standard_ebooks",
+          "source_id": "john-meade-falkner/the-lost-stradivarius",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Joseph Conrad",
+      "books": [
+        {
+          "id": "0898dfbc-c7ab-4487-962f-9c0c21d233bd",
+          "title": "Short Fiction",
+          "status": "pending",
+          "source": "standard_ebooks",
+          "source_id": "joseph-conrad/short-fiction",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "c4be97b9-b7ff-4952-bc21-1c799899c0d3",
+          "title": "Suspense",
+          "status": "pending",
+          "source": "standard_ebooks",
+          "source_id": "joseph-conrad/suspense",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "c9cd8762-094a-403a-846a-f0464674d769",
+          "title": "The Rescue",
+          "status": "pending",
+          "source": "standard_ebooks",
+          "source_id": "joseph-conrad/the-rescue",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Joseph Trienens",
+      "books": [
+        {
+          "id": "517efdac-3953-4365-8a53-f582408ba9f3",
+          "title": "Handy Cyclopedia of Things Worth Knowing",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "802",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Jules Verne",
+      "books": [
+        {
+          "id": "0ed1bac5-081a-4909-9e9d-118f7156fd8f",
+          "title": "Around the World in Eighty Days",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "714",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": 1905,
+          "need_author": false,
+          "translation_signals": [
+            "known_non_english_author"
+          ],
+          "contributor_candidates": []
+        },
+        {
+          "id": "1a918bf7-b43c-40ce-a1b4-028081ebbad2",
+          "title": "Robur the Conqueror",
+          "status": "pending",
+          "source": "standard_ebooks",
+          "source_id": "jules-verne/robur-the-conqueror/sampson-low-marston-searle-rivington",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug",
+            "known_non_english_author"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "sampson-low-marston-searle-rivington",
+              "name": "Sampson Low Marston Searle Rivington"
+            }
+          ]
+        },
+        {
+          "id": "23b32d60-6132-4521-9dc5-b7770eae6c5a",
+          "title": "From the Earth to the Moon",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "594",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": 1905,
+          "need_author": false,
+          "translation_signals": [
+            "known_non_english_author"
+          ],
+          "contributor_candidates": []
+        },
+        {
+          "id": "2e7cb574-a52f-427f-aca8-85cbab5353cc",
+          "title": "The Survivors of the Chancellor",
+          "status": "pending",
+          "source": "standard_ebooks",
+          "source_id": "jules-verne/the-survivors-of-the-chancellor/ellen-e-frewer",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug",
+            "known_non_english_author"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "ellen-e-frewer",
+              "name": "Ellen E. Frewer"
+            }
+          ]
+        },
+        {
+          "id": "72098b4a-f205-4bf7-9f95-cbb7abf64150",
+          "title": "Mysterious Island",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "783",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": 1905,
+          "need_author": false,
+          "translation_signals": [
+            "known_non_english_author"
+          ],
+          "contributor_candidates": []
+        },
+        {
+          "id": "7c825ad1-92cf-416f-90db-b371dfb98396",
+          "title": "From the Earth to the Moon",
+          "status": "pending",
+          "source": "standard_ebooks",
+          "source_id": "jules-verne/from-the-earth-to-the-moon/louis-mercier",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug",
+            "known_non_english_author"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "louis-mercier",
+              "name": "Louis Mercier"
+            }
+          ]
+        },
+        {
+          "id": "ae43cf2c-0cf1-4052-ab73-1335f4c0c913",
+          "title": "Round the Moon",
+          "status": "pending",
+          "source": "standard_ebooks",
+          "source_id": "jules-verne/round-the-moon/louis-mercier",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug",
+            "known_non_english_author"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "louis-mercier",
+              "name": "Louis Mercier"
+            }
+          ]
+        },
+        {
+          "id": "c3b80faf-5551-40b1-a216-a68efb102ca8",
+          "title": "The Fur Country",
+          "status": "pending",
+          "source": "standard_ebooks",
+          "source_id": "jules-verne/the-fur-country/nancy-bell",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug",
+            "known_non_english_author"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "nancy-bell",
+              "name": "Nancy Bell"
+            }
+          ]
+        },
+        {
+          "id": "d2453aca-2d13-4689-8704-85274459c4a3",
+          "title": "Eight Hundred Leagues on the Amazon",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "1127",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": 1905,
+          "need_author": false,
+          "translation_signals": [
+            "known_non_english_author"
+          ],
+          "contributor_candidates": []
+        },
+        {
+          "id": "e6225407-10b5-471b-a792-1420abd923d9",
+          "title": "Round the Moon",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "1078",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": 1905,
+          "need_author": false,
+          "translation_signals": [
+            "known_non_english_author"
+          ],
+          "contributor_candidates": []
+        },
+        {
+          "id": "e9329f37-f95c-49d2-abbe-d2f37c98ca8f",
+          "title": "Fur Country",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "1138",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": 1905,
+          "need_author": false,
+          "translation_signals": [
+            "known_non_english_author"
+          ],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Kahlil Gibran",
+      "books": [
+        {
+          "id": "6b5750e2-6785-42b5-9acf-557b39e657c0",
+          "title": "The Madman",
+          "status": "pending",
+          "source": "standard_ebooks",
+          "source_id": "kahlil-gibran/the-madman",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "cbda7930-682b-4725-93ec-cf67462ee154",
+          "title": "The Prophet",
+          "status": "pending",
+          "source": "standard_ebooks",
+          "source_id": "kahlil-gibran/the-prophet",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "cd6abe9b-6b56-4dd8-a4d8-fa810252f0c8",
+          "title": "Jesus the Son of Man",
+          "status": "pending",
+          "source": "standard_ebooks",
+          "source_id": "kahlil-gibran/jesus-the-son-of-man",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "f7890990-4c70-40da-9a2f-83466492b973",
+          "title": "The Forerunner",
+          "status": "pending",
+          "source": "standard_ebooks",
+          "source_id": "kahlil-gibran/the-forerunner",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Karel Čapek",
+      "books": [
+        {
+          "id": "5169eade-afb0-4174-b3c7-4f937789576e",
+          "title": "Krakatit",
+          "status": "pending",
+          "source": "standard_ebooks",
+          "source_id": "karel-capek/krakatit/lawrence-hyde",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug",
+            "known_non_english_author"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "lawrence-hyde",
+              "name": "Lawrence Hyde"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "King James Version (KJV)",
+      "books": [
+        {
+          "id": "742db029-ce58-4466-9e09-18dc2ea2878b",
+          "title": "Bible (KJV) Apocrypha/Deuterocanon:  Prayer of Manasses",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "1256",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "7454a897-cc2e-4e18-aa2a-da214171ca95",
+          "title": "Bible (KJV) Apocrypha/Deuterocanon:  Additions to Daniel",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "1258",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "8bb94905-fe82-46ef-bbf4-6fcc034f074b",
+          "title": "Bible (KJV) NT 03: Luke",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "501",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Leo Tolstoy",
+      "books": [
+        {
+          "id": "031737ad-0c01-4f0d-a495-6bcd2ca1683b",
+          "title": "War and Peace, Book 03: 1805",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "1253",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": 1910,
+          "need_author": false,
+          "translation_signals": [
+            "known_non_english_author"
+          ],
+          "contributor_candidates": []
+        },
+        {
+          "id": "091d8d80-221b-42b4-b6a1-708ea8d83ad7",
+          "title": "War and Peace, Book 01: 1805",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "722",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": 1910,
+          "need_author": false,
+          "translation_signals": [
+            "known_non_english_author"
+          ],
+          "contributor_candidates": []
+        },
+        {
+          "id": "803ba4c9-2328-4039-b70c-da7072764587",
+          "title": "Death of Ivan Ilyitch",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "724",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": 1910,
+          "need_author": false,
+          "translation_signals": [
+            "known_non_english_author"
+          ],
+          "contributor_candidates": []
+        },
+        {
+          "id": "9dbcf7cc-87ca-445f-87b4-b1e2698c4ee7",
+          "title": "What Men Live By and Other Tales",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "524",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": 1910,
+          "need_author": false,
+          "translation_signals": [
+            "known_non_english_author"
+          ],
+          "contributor_candidates": []
+        },
+        {
+          "id": "e53ee994-ca47-43fb-991d-9e300e1b729d",
+          "title": "Master and Man",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "826",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": 1910,
+          "need_author": false,
+          "translation_signals": [
+            "known_non_english_author"
+          ],
+          "contributor_candidates": []
+        },
+        {
+          "id": "e7f0d443-b47a-4773-9cf3-78a47b172acc",
+          "title": "War and Peace, Book 02: 1805",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "1016",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": 1910,
+          "need_author": false,
+          "translation_signals": [
+            "known_non_english_author"
+          ],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "LibriVox Volunteers",
+      "books": [
+        {
+          "id": "fe8a0bbe-4cef-44cc-b0ba-031f07fa11ce",
+          "title": "Mystery (LibriVox NaNoWriMo novel 2006)",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "800",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Liezi",
+      "books": [
+        {
+          "id": "05844fa4-f658-4558-8727-0baa1a37b7c5",
+          "title": "Yang Chu's Garden of Pleasure",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "1070",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "460bf122-51d6-42c3-a412-9e735b3cc1af",
+          "title": "Book of Lieh-Tzu",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "1263",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    }
+  ]
+}

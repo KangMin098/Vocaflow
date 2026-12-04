@@ -1,0 +1,679 @@
+{
+  "items": [
+    {
+      "id": "e75325b2-0756-48a6-b2a1-599377a4c18f",
+      "appeal": "모래사장에 변화가 밀려와 투투의 집이 위험해졌어요. 마쿠는 친구가 새 집을 찾도록 도울 수 있을까요?",
+      "audience_fit": {
+        "child": 0.9,
+        "teen": 0.2,
+        "adult": 0.1
+      },
+      "cautions": []
+    },
+    {
+      "id": "e75a1ed6-a8b3-4cee-b954-b34d817e5bc0",
+      "appeal": "캄보디아 시엠레아프로 떠나는 여행! 책장을 넘기며 함께 어떤 곳을 구경할지 따라가 봐요.",
+      "audience_fit": {
+        "child": 0.85,
+        "teen": 0.15,
+        "adult": 0.1
+      },
+      "cautions": []
+    },
+    {
+      "id": "e7809341-7976-4bdc-88c4-f22a93564a44",
+      "appeal": "엄마에게 화가 난 메리가 이야기를 쓰기 시작해요. 축제가 끝나기 전에 마음을 풀 수 있을까요?",
+      "audience_fit": {
+        "child": 0.85,
+        "teen": 0.25,
+        "adult": 0.1
+      },
+      "cautions": []
+    },
+    {
+      "id": "e7bb524a-6bb6-407d-81f3-eda7a831b878",
+      "appeal": "비가 쏟아지면 무엇을 할 수 있을까? 빗속에서 할 수 있는 신나는 일들을 하나씩 찾아봐요.",
+      "audience_fit": {
+        "child": 0.9,
+        "teen": 0.1,
+        "adult": 0.05
+      },
+      "cautions": []
+    },
+    {
+      "id": "e7c23617-d0d4-46a8-9476-2c1f597f49f6",
+      "appeal": "희망 없이 일하는 사람의 마음은 어떨까? 봄이 와도 홀로 멈춰 선 시인의 짧고 쓸쓸한 고백.",
+      "audience_fit": {
+        "child": 0.1,
+        "teen": 0.5,
+        "adult": 0.7
+      },
+      "cautions": [
+        "방언·고어 문체"
+      ]
+    },
+    {
+      "id": "e7db2f66-c71e-412f-abf8-1d8df98e7d4a",
+      "appeal": "메라와 아메라, 이름이 닮은 두 아이는 어떤 사이일까요? 둘의 하루를 따라가 봐요.",
+      "audience_fit": {
+        "child": 0.85,
+        "teen": 0.1,
+        "adult": 0.05
+      },
+      "cautions": []
+    },
+    {
+      "id": "e7dc8ab3-2342-45d1-9a79-04293c34d5e6",
+      "appeal": "키키와 고양이 야옹이가 가만히 있질 않아요! 완벽한 사진이 아니어도 사진 찍기가 즐거울 수 있을까요?",
+      "audience_fit": {
+        "child": 0.9,
+        "teen": 0.15,
+        "adult": 0.05
+      },
+      "cautions": []
+    },
+    {
+      "id": "e7f0d443-b47a-4773-9cf3-78a47b172acc",
+      "appeal": "1805년, 전쟁터로 나간 안드레이와 니콜라이는 아우스터리츠에서 무엇을 보게 될까. 영광의 환상이 무너지는 순간을 그린 대작의 2부.",
+      "audience_fit": {
+        "child": 0.02,
+        "teen": 0.3,
+        "adult": 0.75
+      },
+      "cautions": [
+        "매우 긴 분량",
+        "무거운 주제(죽음·자살·전쟁 등)"
+      ]
+    },
+    {
+      "id": "e80b105a-e115-47e2-9fbb-cba01245f117",
+      "appeal": "표범은 어떻게 점박이가 되었고 코끼리 코는 왜 길어졌을까? 아이들의 '왜?'에 키플링이 엉뚱한 답을 들려준다.",
+      "audience_fit": {
+        "child": 0.8,
+        "teen": 0.5,
+        "adult": 0.4
+      },
+      "cautions": [
+        "낡은 표현",
+        "인종·민족 고정관념"
+      ],
+      "known_for": [
+        {
+          "text": "위키백과 문서",
+          "url": "https://en.wikipedia.org/wiki/Just_So_Stories"
+        }
+      ]
+    },
+    {
+      "id": "e830056f-4191-45a4-a45c-cc17f16e4937",
+      "appeal": "하늘의 구름에 누가 색을 칠했을까? 질문을 따라 하늘을 올려다보게 되는 그림책.",
+      "audience_fit": {
+        "child": 0.85,
+        "teen": 0.1,
+        "adult": 0.05
+      },
+      "cautions": []
+    },
+    {
+      "id": "e83a1fdd-ca0d-4e39-a854-e201606ec7ce",
+      "appeal": "여러 시인의 짧은 시 스무 편 — 한 편씩 골라 읽으며 마음에 남는 목소리를 찾는 모음집.",
+      "audience_fit": {
+        "child": 0.15,
+        "teen": 0.45,
+        "adult": 0.6
+      },
+      "cautions": [
+        "낡은 표현"
+      ]
+    },
+    {
+      "id": "e875dafe-b687-45aa-a8e2-9b4c154b5c6f",
+      "appeal": "미국 최초의 영국 정착지 제임스타운, 땅속에서 무엇이 발굴되었을까? 고고학이 밝혀낸 식민지 생활의 흔적.",
+      "audience_fit": {
+        "child": 0.05,
+        "teen": 0.35,
+        "adult": 0.6
+      },
+      "cautions": []
+    },
+    {
+      "id": "e8856016-f62c-4fd3-9a65-8c4aebbdfa03",
+      "appeal": "너희 학교는 어디에 있니? 여러 아이들이 저마다 다른 학교를 소개해요.",
+      "audience_fit": {
+        "child": 0.9,
+        "teen": 0.1,
+        "adult": 0.05
+      },
+      "cautions": []
+    },
+    {
+      "id": "e8aa3ed3-c342-4a16-8971-b57026736189",
+      "appeal": "조심해! 호랑이가 나타났어! 호랑이를 만난 동물들은 어떻게 할까요?",
+      "audience_fit": {
+        "child": 0.85,
+        "teen": 0.1,
+        "adult": 0.05
+      },
+      "cautions": []
+    },
+    {
+      "id": "e8bb9436-a9b8-4d81-8039-0dd692158ea2",
+      "appeal": "젊은 날의 방황과 욕망을 신 앞에 털어놓는 고백. 한 인간이 어떻게 회심에 이르렀는지 내면을 따라가는 최초의 자서전.",
+      "audience_fit": {
+        "child": 0.02,
+        "teen": 0.25,
+        "adult": 0.7
+      },
+      "cautions": [
+        "방언·고어 문체"
+      ],
+      "known_for": [
+        {
+          "text": "위키백과 문서",
+          "url": "https://en.wikipedia.org/wiki/Confessions_(Augustine)"
+        }
+      ]
+    },
+    {
+      "id": "e8e7d4e1-52e7-49c3-903c-0b4ef69bbdf6",
+      "appeal": "카비르는 재채기를 멈출 수가 없어요. 에취! 할 때마다 어떤 소동이 벌어질까요?",
+      "audience_fit": {
+        "child": 0.9,
+        "teen": 0.15,
+        "adult": 0.05
+      },
+      "cautions": []
+    },
+    {
+      "id": "e90437c4-a541-42e6-b82a-c7af5c5e2b2f",
+      "appeal": "과일을 너무 많이 먹어 버린 욕심쟁이 소년, 어떤 벌을 받게 될까요?",
+      "audience_fit": {
+        "child": 0.85,
+        "teen": 0.1,
+        "adult": 0.05
+      },
+      "cautions": []
+    },
+    {
+      "id": "e90f37e3-597a-4d9c-ad74-793723e164a5",
+      "appeal": "짧은 에세이와 논픽션 열 편을 모은 묶음 — 주제가 제각각이라 골라 읽기 좋다.",
+      "audience_fit": {
+        "child": 0.1,
+        "teen": 0.4,
+        "adult": 0.55
+      },
+      "cautions": []
+    },
+    {
+      "id": "e90f689f-3e00-417d-90bc-676a931be693",
+      "appeal": "헤엄을 못 치는 물고기라니, 들어 본 적 있나요? 물고기는 어떻게 해결할까요?",
+      "audience_fit": {
+        "child": 0.9,
+        "teen": 0.1,
+        "adult": 0.05
+      },
+      "cautions": []
+    },
+    {
+      "id": "e9329f37-f95c-49d2-abbe-d2f37c98ca8f",
+      "appeal": "북극권 모피 교역소를 세운 일행, 그런데 발밑의 땅이 사실은 떠다니는 얼음이라면? 베른의 극지 생존 모험.",
+      "audience_fit": {
+        "child": 0.3,
+        "teen": 0.65,
+        "adult": 0.5
+      },
+      "cautions": [
+        "낡은 표현"
+      ]
+    },
+    {
+      "id": "e96e37be-7cb7-4ed5-a226-44c9d76cc33b",
+      "appeal": "새 짝꿍 펠랑이는 아무와도 말하지 않아요. 타리는 말 대신 색깔로 마음을 전할 수 있을까요?",
+      "audience_fit": {
+        "child": 0.9,
+        "teen": 0.2,
+        "adult": 0.1
+      },
+      "cautions": []
+    },
+    {
+      "id": "e9715ac5-8de1-47b7-a74c-2d2edada34a2",
+      "appeal": "뭔가가 자꾸 테주를 따라와요! 무서워하는 테주, 그 정체는 무엇일까요?",
+      "audience_fit": {
+        "child": 0.9,
+        "teen": 0.1,
+        "adult": 0.05
+      },
+      "cautions": []
+    },
+    {
+      "id": "e997328a-c5c9-4d76-a623-8b4d685e7758",
+      "appeal": "방글라데시의 밝은 미래를 꿈꾼 셰이크 하시나는 어떻게 정치인이 되었을까? 한 지도자의 이야기.",
+      "audience_fit": {
+        "child": 0.7,
+        "teen": 0.25,
+        "adult": 0.1
+      },
+      "cautions": []
+    },
+    {
+      "id": "e9a53039-9429-4d49-8f1e-562ba8c93824",
+      "appeal": "달걀은 이렇게 세는 거야! 숫자를 세며 따라 읽는 재미있는 그림책.",
+      "audience_fit": {
+        "child": 0.9,
+        "teen": 0.05,
+        "adult": 0.05
+      },
+      "cautions": []
+    },
+    {
+      "id": "e9d00013-a3f1-483a-acdc-cedeb13de43d",
+      "appeal": "개구리가 말벌을 잡았어요. \"이제 잡았다!\" 그런데 말벌은 개구리가 위험에 처한 걸 알아채요. 어떻게 될까요?",
+      "audience_fit": {
+        "child": 0.9,
+        "teen": 0.1,
+        "adult": 0.05
+      },
+      "cautions": []
+    },
+    {
+      "id": "e9fdfe7b-26b0-4601-9f3f-e0f639e7560c",
+      "appeal": "도도가 엄마와 숨바꼭질을 해요. 도도는 무엇을 찾게 될까요?",
+      "audience_fit": {
+        "child": 0.9,
+        "teen": 0.05,
+        "adult": 0.05
+      },
+      "cautions": []
+    },
+    {
+      "id": "ea2bfb41-84f0-44a4-b322-7eff4f17f5ca",
+      "appeal": "물병 아리스토텔레스에게는 큰 꿈이 있어요! 꿈을 이룰 때까지 멈추지 않는 물병의 이야기.",
+      "audience_fit": {
+        "child": 0.9,
+        "teen": 0.15,
+        "adult": 0.05
+      },
+      "cautions": []
+    },
+    {
+      "id": "ea48c152-29d7-48c3-a146-776227ad490a",
+      "appeal": "갈기가 멋지지 않다고 아무도 루디를 골라 주지 않아요. 가엾은 루디에게 특별한 날이 올까요?",
+      "audience_fit": {
+        "child": 0.9,
+        "teen": 0.1,
+        "adult": 0.05
+      },
+      "cautions": []
+    },
+    {
+      "id": "ea7c7bc9-f399-4fe0-8afe-d07e6c9b5869",
+      "appeal": "5분이 넘는 긴 시 열 편을 모은 묶음. 서사시와 명상시를 천천히 음미하고 싶은 독자에게.",
+      "audience_fit": {
+        "child": 0.05,
+        "teen": 0.35,
+        "adult": 0.55
+      },
+      "cautions": [
+        "방언·고어 문체"
+      ]
+    },
+    {
+      "id": "ea83f0a5-f8ca-4e9a-9e08-9a157cf79736",
+      "appeal": "새 아기가 놀러 왔어요. 누구일까요? 단서를 따라 맞혀 봐요.",
+      "audience_fit": {
+        "child": 0.9,
+        "teen": 0.05,
+        "adult": 0.05
+      },
+      "cautions": []
+    },
+    {
+      "id": "ea91d7bb-03c3-479a-8239-ebcb9d418d04",
+      "appeal": "조용한 대성당 마을에서 시체가 발견된다. 수군대는 이웃들 중 누가 겉과 속이 다른가?",
+      "audience_fit": {
+        "child": 0.1,
+        "teen": 0.6,
+        "adult": 0.65
+      },
+      "cautions": [
+        "폭력"
+      ]
+    },
+    {
+      "id": "eaabe9ba-04bd-49c1-8ce8-8ce7577fcf4b",
+      "appeal": "니추마니는 길 잃고 다친 아기 오리를 집에 데려와요. 하지만 돌보는 일은 생각보다 어려운데…",
+      "audience_fit": {
+        "child": 0.9,
+        "teen": 0.15,
+        "adult": 0.05
+      },
+      "cautions": []
+    },
+    {
+      "id": "eabdec5c-a169-4053-8960-ec8e108e6396",
+      "appeal": "트로이 전쟁 후 고향으로 돌아가는 율리시스 앞에 외눈박이 거인과 마녀, 세이렌이 기다린다. 오디세이아를 쉽게 다시 쓴 모험담.",
+      "audience_fit": {
+        "child": 0.5,
+        "teen": 0.65,
+        "adult": 0.4
+      },
+      "cautions": [
+        "폭력"
+      ]
+    },
+    {
+      "id": "eabe8460-a283-41bd-a405-81a0ccdbae94",
+      "appeal": "고마운 마음에 대한 멋진 답례 선물은 무엇일까요? 주는 기쁨을 담은 그림책.",
+      "audience_fit": {
+        "child": 0.8,
+        "teen": 0.1,
+        "adult": 0.05
+      },
+      "cautions": []
+    },
+    {
+      "id": "ead74d21-5726-401a-af74-76445f9f48ac",
+      "appeal": "칼디의 염소들은 왜 신나게 춤을 출까요? 커피가 처음 발견된 전설을 만나 봐요.",
+      "audience_fit": {
+        "child": 0.85,
+        "teen": 0.2,
+        "adult": 0.1
+      },
+      "cautions": []
+    },
+    {
+      "id": "eaf15e3a-f049-4dc3-a14b-4e408075d0c9",
+      "appeal": "새로 온 친구는 장애가 있어 공을 찰 수 없어요. 아이들이 웃지만, 마누에게는 다른 특별한 재능이 있어요.",
+      "audience_fit": {
+        "child": 0.85,
+        "teen": 0.2,
+        "adult": 0.05
+      },
+      "cautions": []
+    },
+    {
+      "id": "eaf2df7a-6c45-4a4d-a816-23070a6bda78",
+      "appeal": "바닷가 마을의 하루, 가족 한 사람 한 사람의 마음속에 스치는 기쁨과 불안. 맨스필드가 순간의 감정을 섬세하게 포착한다.",
+      "audience_fit": {
+        "child": 0.02,
+        "teen": 0.35,
+        "adult": 0.75
+      },
+      "cautions": []
+    },
+    {
+      "id": "eb06fa0a-f693-489b-beba-bf0d8b6f86fb",
+      "appeal": "교활한 고양이가 내 양말을 훔쳐 갔어! 나와 강아지와 함께 고양이를 잡으러 가자!",
+      "audience_fit": {
+        "child": 0.9,
+        "teen": 0.05,
+        "adult": 0.05
+      },
+      "cautions": []
+    },
+    {
+      "id": "eb3a89b5-9012-4f77-acc0-10b35a974bcd",
+      "appeal": "부지런한 개미 가족의 우추크타는 아무리 애써도 일이 서툴러요. 대신 그녀만의 노래를 지을 수 있다면?",
+      "audience_fit": {
+        "child": 0.85,
+        "teen": 0.15,
+        "adult": 0.05
+      },
+      "cautions": []
+    },
+    {
+      "id": "eb499c1a-095f-4b8a-b7dc-9b8b1252f598",
+      "appeal": "룰루는 어디 있을까? 그리고 왜 숨어 있을까요?",
+      "audience_fit": {
+        "child": 0.9,
+        "teen": 0.05,
+        "adult": 0.05
+      },
+      "cautions": []
+    },
+    {
+      "id": "eb559ccd-8350-475d-aeb3-a7ba76489738",
+      "appeal": "언니는 용을 볼 수 있대요! 나는 왜 안 보일까? 언니가 가진 특별한 능력의 비밀.",
+      "audience_fit": {
+        "child": 0.9,
+        "teen": 0.15,
+        "adult": 0.05
+      },
+      "cautions": []
+    },
+    {
+      "id": "eb55c3ec-9a59-4dfb-a21f-6f8d867154fa",
+      "appeal": "오라녜 공 윌리엄은 어떤 인물이었기에 영국 명예혁명의 주인공이 되었을까? 매콜리가 그리는 역사 인물의 초상.",
+      "audience_fit": {
+        "child": 0.01,
+        "teen": 0.15,
+        "adult": 0.55
+      },
+      "cautions": [
+        "방언·고어 문체"
+      ]
+    },
+    {
+      "id": "eb5ffdd1-95c2-420c-829a-372673195569",
+      "appeal": "돌에 박힌 검을 뽑은 소년이 왕이 되고, 원탁의 기사들이 모험에 나선다. 아서 왕 전설의 원류 1권.",
+      "audience_fit": {
+        "child": 0.05,
+        "teen": 0.4,
+        "adult": 0.6
+      },
+      "cautions": [
+        "방언·고어 문체",
+        "폭력",
+        "매우 긴 분량"
+      ],
+      "known_for": [
+        {
+          "text": "위키백과 문서",
+          "url": "https://en.wikipedia.org/wiki/Le_Morte_d%27Arthur"
+        }
+      ]
+    },
+    {
+      "id": "eb7ccf9e-0ff8-4e61-8e82-61ea9d90d34f",
+      "appeal": "아기 여우는 거짓말을 하나, 또 하나 해요. 친구들이 상처받은 걸 알게 되었을 때 무엇을 할까요?",
+      "audience_fit": {
+        "child": 0.9,
+        "teen": 0.1,
+        "adult": 0.05
+      },
+      "cautions": []
+    },
+    {
+      "id": "eb82c125-171e-4381-a1bf-758060df35db",
+      "appeal": "산업혁명기 맨체스터 노동자들은 어떤 거리에서 어떻게 살았나? 젊은 엥겔스가 직접 걸으며 기록한 고발.",
+      "audience_fit": {
+        "child": 0,
+        "teen": 0.2,
+        "adult": 0.55
+      },
+      "cautions": [
+        "무거운 주제(죽음·자살·전쟁 등)"
+      ],
+      "known_for": [
+        {
+          "text": "위키백과 문서",
+          "url": "https://en.wikipedia.org/wiki/The_Condition_of_the_Working_Class_in_England"
+        }
+      ]
+    },
+    {
+      "id": "eba2c359-4acf-4121-9c54-0bac1aaaf6d4",
+      "appeal": "무인도에 홀로 남은 로빈슨 크루소, 그 생존기를 한 음절 낱말로만 다시 쓴다면? 쉬운 말로 읽는 표류 모험.",
+      "audience_fit": {
+        "child": 0.7,
+        "teen": 0.4,
+        "adult": 0.2
+      },
+      "cautions": [
+        "낡은 표현",
+        "인종·민족 고정관념"
+      ]
+    },
+    {
+      "id": "ebc8afd1-ebbe-4719-a0f5-4030751133ee",
+      "appeal": "처음으로 남쪽으로 날아가는 작은 카나리아. 무리 곁에 꼭 붙어 있어야 하는데, 길을 잃지 않을 수 있을까요?",
+      "audience_fit": {
+        "child": 0.9,
+        "teen": 0.1,
+        "adult": 0.05
+      },
+      "cautions": []
+    },
+    {
+      "id": "ebd93b07-ce43-4170-bbb2-fa7112239b4f",
+      "appeal": "엄마의 손이 춤추듯 수어를 만들어요. 나는 그 손을 보며 배워요. 손으로 나누는 사랑 이야기.",
+      "audience_fit": {
+        "child": 0.85,
+        "teen": 0.15,
+        "adult": 0.1
+      },
+      "cautions": []
+    },
+    {
+      "id": "ebf171d8-1b22-4640-9589-f946fb184c02",
+      "appeal": "17세기 여성 작가 애프라 벤이 사랑과 욕망을 노래한 짧은 시. 짧아서 여러 번 소리 내 읽기 좋다.",
+      "audience_fit": {
+        "child": 0.05,
+        "teen": 0.4,
+        "adult": 0.55
+      },
+      "cautions": [
+        "방언·고어 문체"
+      ]
+    },
+    {
+      "id": "ec105368-1fa6-4f63-96aa-77df9a40c218",
+      "appeal": "라지브는 악몽을 꾸고, 털어놓지 못하는 비밀을 숨기고 있어요. 무언가 달라질 수 있을까요?",
+      "audience_fit": {
+        "child": 0.65,
+        "teen": 0.4,
+        "adult": 0.1
+      },
+      "cautions": [
+        "무거운 주제(죽음·자살·전쟁 등)"
+      ]
+    },
+    {
+      "id": "ec111c04-6f3c-4ebf-a86b-2857556da4f1",
+      "appeal": "인도 최초로 올림픽 체조 결선에 오른 디파 카르마카르. 위험한 기술을 완벽하게 해내기까지의 균형 잡기.",
+      "audience_fit": {
+        "child": 0.85,
+        "teen": 0.25,
+        "adult": 0.1
+      },
+      "cautions": []
+    },
+    {
+      "id": "ec191d91-730f-4fe6-87cd-8ae88f8b127d",
+      "appeal": "프랑스 포도주 마을에서 이어지는 실종과 오컬트 의식. 하나우 형사는 보석 '오팔 속 죄수'의 비밀을 풀 수 있을까?",
+      "audience_fit": {
+        "child": 0.05,
+        "teen": 0.5,
+        "adult": 0.6
+      },
+      "cautions": [
+        "폭력"
+      ]
+    },
+    {
+      "id": "ec1a6d79-4119-4a9a-a7df-3d7eaca60b91",
+      "appeal": "아주 작고 가벼운 꿈을 상자에 넣어 서랍 속에 숨겨 두었어요. 그 꿈은 언제 밖으로 나올까요?",
+      "audience_fit": {
+        "child": 0.85,
+        "teen": 0.2,
+        "adult": 0.1
+      },
+      "cautions": []
+    },
+    {
+      "id": "ec523bbf-7880-49fb-bde0-3c3c71206558",
+      "appeal": "신비가들은 무엇을 체험했고 그 길은 어떤 단계로 이어지는가? 기독교 신비주의를 체계적으로 정리한 연구서.",
+      "audience_fit": {
+        "child": 0,
+        "teen": 0.05,
+        "adult": 0.45
+      },
+      "cautions": [
+        "매우 긴 분량"
+      ]
+    },
+    {
+      "id": "ec5fd665-6f51-4194-81b6-c50d3fd09e67",
+      "appeal": "첫 헤엄에 나선 아기 가비알 굼굼, 그런데 가족들이 멀리 가 버렸어요! 혼자서 길을 찾을 수 있을까요?",
+      "audience_fit": {
+        "child": 0.9,
+        "teen": 0.1,
+        "adult": 0.05
+      },
+      "cautions": []
+    },
+    {
+      "id": "eccd42fa-7555-4c2c-9c34-762fd811f201",
+      "appeal": "깜깜한 숲길을 걸으면 어떤 기분일까요? 무엇을 보고 무엇을 듣게 될까요?",
+      "audience_fit": {
+        "child": 0.85,
+        "teen": 0.1,
+        "adult": 0.05
+      },
+      "cautions": []
+    },
+    {
+      "id": "ece24c0a-5c7e-4ce4-ba1d-556e94f93292",
+      "appeal": "사랑과 의무, 비밀 사이에서 매달린 '긴장'의 시간. 메리먼이 그리는 유럽 배경의 사랑 이야기.",
+      "audience_fit": {
+        "child": 0.02,
+        "teen": 0.35,
+        "adult": 0.5
+      },
+      "cautions": [
+        "낡은 표현"
+      ]
+    },
+    {
+      "id": "ece4283c-a933-4965-92f5-3317280b09d1",
+      "appeal": "더블린의 단 하루, 블룸과 스티븐의 머릿속을 흐르는 생각을 그대로 따라간다. 현대 소설을 뒤바꾼 실험의 정점.",
+      "audience_fit": {
+        "child": 0,
+        "teen": 0.1,
+        "adult": 0.5
+      },
+      "cautions": [
+        "성적 내용",
+        "매우 긴 분량",
+        "방언·고어 문체"
+      ],
+      "known_for": [
+        {
+          "text": "위키백과 문서",
+          "url": "https://en.wikipedia.org/wiki/Ulysses_(novel)"
+        }
+      ]
+    },
+    {
+      "id": "ed24c43b-2979-49fe-b169-254b2f5fa459",
+      "appeal": "숙제로 잠자리를 관찰하는 트리스나와 숙마. 그런데 잠자리 잡기가 생각보다 너무 어려워요!",
+      "audience_fit": {
+        "child": 0.9,
+        "teen": 0.1,
+        "adult": 0.05
+      },
+      "cautions": []
+    },
+    {
+      "id": "ed260ca1-23c6-482c-a3e5-0e6eed1cad1c",
+      "appeal": "학교 가는 길, 차쇼는 무엇을 보게 될까요? 길 위의 작은 발견들.",
+      "audience_fit": {
+        "child": 0.9,
+        "teen": 0.05,
+        "adult": 0.05
+      },
+      "cautions": []
+    }
+  ]
+}

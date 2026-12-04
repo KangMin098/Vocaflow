@@ -1,0 +1,38 @@
+# LCP 소싱 — 지시함 (검수 세션이 쓰고 `/lcp-next` 로 전달)
+
+위에서부터 순서대로, **끝난 항목은 건너뛰고** 남은 것을 끝까지 진행한다. 사용자에게 되묻지 않는다. 항목을 끝낼 때마다 맨 아래 「진행 기록」에 한 줄(날짜·커밋·결과)을 덧붙인다.
+
+## 최종 목표 (여기 닿을 때까지 멈추지 않는다)
+
+1. **목록**: 카탈로그에 소스별 목록 + 가치 정보(인기·매력·대상 적합·주의) + 권리 판정 + 작품 묶기가 채워져 있고, `/book-catalog <말>` 로 비정기 갱신할 수 있다.
+2. **주문**: `/book-source <말>`(Codex `book-source`)이 카탈로그만으로 후보를 내고, 확정된 책만 소스 get → LCP → **발행**까지 간다. 「추천해줘」류는 목록만 보여 주고 끝난다.
+3. **권리**: 새 책은 카탈로그·주문 단계 권리 판정으로 막고, 기존 발행본은 내리지 않고 표지만 단다(② 참조).
+4. **화면**: 관리자 `/admin/curation` 에서 카탈로그와 소싱 요청 기록을 볼 수 있다.
+5. lint·typecheck·test 통과, 문서·도움말 갱신, 로컬 main 커밋. 마지막에 최종 보고.
+
+막히면 멈추지 말고 우회한다(죽은 소스는 건너뛰고 기록, Codex 리뷰가 안 되면 자기 검토로 대체하고 기록). 진짜로 사람만 할 수 있는 일(운영 배포, main push)만 보고에 남긴다.
+
+## 지시
+
+### ① 3차 지시 — 2단 공정 전환
+`docs/proposals/lcp-sourcing-request.next2.md` 전부.
+
+### ② 권리 처리 — 분리해서 진행 (2026-12-04 12:34 사용자 결정)
+기존 발행본과 새로 들이는 책을 **따로** 다룬다. 어떤 책도 `archived` 로 내리지 않고, 발행 상태·`copyright_safe_in_kr` 값을 바꾸지 않는다.
+
+1. **기존 발행본(한국 보호기간 내 30권)** — 전부 그대로 둔다. 다만 권리자가 적극적인 저자의 책(Agatha Christie 4 · P. G. Wodehouse 6 · Philip K. Dick 1 · T. S. Eliot 1, 약 12권)에만 `curation_metadata.rights_review = { "kr_protected": true, "action": "hide_before_public_launch", "free_from": "<연도>", "evidence": "<URL>" }` 표지를 단다(jsonb 키 하나 추가 — 통째로 덮지 않는다). 나머지 18권에는 `"action": "keep_takedown_on_request"` 로 같은 키를 단다. **지금은 표지만 달고 화면 노출은 바꾸지 않는다.** 관리자 화면에서 이 표지로 거를 수 있게 한다.
+2. **수동 확인 19권**(필명 4 · 사망연도 없음 11 · 번역자 미확인 4) — 조사해서 사망연도·근거 URL 만 채운다. 상태는 바꾸지 않는다. 보호기간 내로 확인되면 1번의 `keep_takedown_on_request` 표지를 단다.
+3. **새로 들이는 책** — 카탈로그·주문 단계의 권리 판정(`rightsVerdict`)으로 막는다(지금 구조 그대로). 한국 보호기간 내·NC·ND 는 후보에 나오지 않는다.
+4. **권리 게이트 마이그레이션**(`lcp-sourcing-p2-rights-gate.sql`) — **적용하지 않는다.** 기존 발행본의 노출을 바꾸기 때문이다. 초안은 「새 책에만 적용(기존 발행본은 건드리지 않음)」 형태로 고쳐 문서로만 남긴다.
+5. **신규 소스 마이그레이션**(`lcp-sourcing-p2-new-sources.sql`) — 파이프라인 완성에 필요하므로 개발 DB 에 적용한다(source CHECK 제약에 gdl·book_dash·bloom 추가 — 기존 행에 영향 없음을 적용 전에 확인, `/db-checkpoint` 앞뒤). `supabase/migrations/` 에 겹치지 않는 번호로 넣고 DB_SCHEMA·CHANGELOG 갱신. 이어서 세 소스의 ingester 를 만들어 그림책 주문 한 건이 발행까지 가는지 실증한다.
+6. 삭제 요청이 왔을 때 바로 내릴 수 있게 `request.mjs takedown --book <id> --reason <말>`(관리자 내림 경로 호출, 기본 dry-run)과 RUNBOOK 절차를 만들어 둔다. **만들기만 하고 실행하지 않는다.**
+
+### ③ 마무리
+- 세 주문(판타지 teen 3 · 그림책 child 5 · 추리 단편 teen 3)을 최종 구조로 다시 돌려 발행까지 확인하고, 「추천해줘」 주문 하나가 아무것도 적재하지 않는지 확인한다.
+- 최종 보고: 최종 목표 1–5 항목별 결과(실측 수치) · 카탈로그 현황표 · 권리 표지를 단 책 수 · 사람만 할 수 있어 남긴 일.
+
+## 진행 기록
+
+- 2026-12-04 ① 2단 공정: `catalog.mjs harvest|enrich|rights|dedupe|report` + 카탈로그 질의 `plan`(외부 호출 0 실측). 카탈로그 4,515행(SE 1,560 · GDL 1,313 · LibriVox 1,066 · StoryWeaver 288 · Book Dash 214 · PG 60 · 기타 14). 권리 pass 3,367 · hold 499 · reject 649 · 미판정 0. 매력 98.9% · 인기 36.1%. 작품 묶음 3,929(보유 538행). harvest·enrich(popularity·import)·rights·dedupe 재실행 변경 0. Lit2Go 500·Gutendex 503 은 죽은 소스로 기록.
+- 2026-12-04 ② 권리: 발행본 34권에 `rights_review` 표지(hide_before_public_launch 12 · keep_takedown_on_request 22), 상태·`copyright_safe_in_kr` 불변. 수동 19권 조사(보호 4 · 만료 14 · 미해결 1). 권리 게이트 SQL 은 새 책 전용 초안 문서로만(미적용). 신규 소스 CHECK 마이그레이션 적용(`20261204130000`, 체크포인트 앞뒤). GDL·Book Dash·Bloom ingester. `takedown` 명령·RUNBOOK(실행 안 함).
+- 2026-12-04 ③ 주문: 판타지 teen 3(Gods of Mars · Princess and Curdie · MacDonald 단편) · 그림책 child 5(Book Dash: Fifi and Teddy · Hugs in the City · Sleepy Mr Sloth · Let's have an inside day! · Walking Together) · 추리 단편 teen 3(Adventures/Memoirs of Sherlock Holmes · Poe 단편) 전부 카탈로그 → 적재 → LCP → 발행(11권 visible · 세트 전부 발행). 「추천해줘」 주문은 candidates_only 로 받기·적재 0(외부 호출 0). Book Dash 폴더명 변형(`/ebook`·`en-`) 보정. 소싱 적재본 14권 `cefr_level` 공란 → `cefr_band` 로 채우고 reprocess 가 빈 값을 채우게 고침.

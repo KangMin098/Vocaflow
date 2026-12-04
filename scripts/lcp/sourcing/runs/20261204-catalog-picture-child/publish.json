@@ -1,0 +1,65 @@
+{
+  "published_at": "2026-12-04T05:13:44.020Z",
+  "books": [
+    {
+      "book_id": "59e51357-18a5-49e1-a6e5-020a5819c2a5",
+      "title": "Fifi and Teddy",
+      "before": "published",
+      "result": "already_published",
+      "cover": "none(no rule)",
+      "word_sets": {
+        "total": 1,
+        "published": 1
+      },
+      "learner_visible": true
+    },
+    {
+      "book_id": "fbb32fc8-6c70-44a6-937b-1d249740b39e",
+      "title": "Hugs in the City",
+      "before": "published",
+      "result": "already_published",
+      "cover": "none(no rule)",
+      "word_sets": {
+        "total": 1,
+        "published": 1
+      },
+      "learner_visible": true
+    },
+    {
+      "book_id": "0793464b-8211-455e-963f-045fc98ce301",
+      "title": "Sleepy Mr Sloth",
+      "before": "published",
+      "result": "already_published",
+      "cover": "none(no rule)",
+      "word_sets": {
+        "total": 1,
+        "published": 1
+      },
+      "learner_visible": true
+    },
+    {
+      "book_id": "ecf67ca5-42a2-4097-a154-627ef8640738",
+      "title": "Let’s have an inside day!",
+      "before": "published",
+      "result": "already_published",
+      "cover": "none(no rule)",
+      "word_sets": {
+        "total": 1,
+        "published": 1
+      },
+      "learner_visible": true
+    },
+    {
+      "book_id": "5c146c63-ae43-4283-a107-d102a0d080e3",
+      "title": "Walking Together",
+      "before": "published",
+      "result": "already_published",
+      "cover": "none(no rule)",
+      "word_sets": {
+        "total": 1,
+        "published": 1
+      },
+      "learner_visible": true
+    }
+  ]
+}

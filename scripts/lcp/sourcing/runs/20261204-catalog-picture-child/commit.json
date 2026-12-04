@@ -1,0 +1,53 @@
+{
+  "committed_at": "2026-12-04T04:57:59.241Z",
+  "seed": [
+    {
+      "source": "book_dash",
+      "inserted": 0,
+      "skipped": 5,
+      "insertedIds": []
+    }
+  ],
+  "books": [
+    {
+      "key": "fifi and teddy|",
+      "title": "Fifi and Teddy",
+      "source": "book_dash",
+      "source_id": "fifi-and-teddy",
+      "book_id": "59e51357-18a5-49e1-a6e5-020a5819c2a5",
+      "state": "신규"
+    },
+    {
+      "key": "hugs in the city|",
+      "title": "Hugs in the City",
+      "source": "book_dash",
+      "source_id": "hugs-in-the-city",
+      "book_id": "fbb32fc8-6c70-44a6-937b-1d249740b39e",
+      "state": "신규"
+    },
+    {
+      "key": "sleepy mr sloth|",
+      "title": "Sleepy Mr Sloth",
+      "source": "book_dash",
+      "source_id": "sleepy-mr-sloth",
+      "book_id": "0793464b-8211-455e-963f-045fc98ce301",
+      "state": "신규"
+    },
+    {
+      "key": "let s have an inside day|",
+      "title": "Let’s have an inside day!",
+      "source": "book_dash",
+      "source_id": "lets-have-an-inside-day",
+      "book_id": "ecf67ca5-42a2-4097-a154-627ef8640738",
+      "state": "신규"
+    },
+    {
+      "key": "walking together|",
+      "title": "Walking Together",
+      "source": "book_dash",
+      "source_id": "walking-together",
+      "book_id": "5c146c63-ae43-4283-a107-d102a0d080e3",
+      "state": "신규"
+    }
+  ]
+}

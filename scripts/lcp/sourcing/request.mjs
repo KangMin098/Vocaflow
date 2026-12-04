@@ -4,9 +4,10 @@
 // 런북: scripts/lcp/sourcing/RUNBOOK.md · 설계: docs/proposals/lcp-sourcing-request.md
 //
 // 실행(tsx — apps/web 의 TS fetcher 를 그대로 import):
-//   pnpm dlx tsx scripts/lcp/sourcing/request.mjs plan --request <file|-> [--out <dir>] [--refresh]
-//       S1–S4. DB 는 SELECT 만(기존 보유 대조), 외부는 GET 만. 작업 폴더에 request.json·candidates.json.
-//       재실행 안전 — candidates.json 이 있으면 건너뛴다(--refresh 로 다시 수집).
+//   pnpm dlx tsx scripts/lcp/sourcing/request.mjs plan --request <file|-> [--out <dir>] [--refresh] [--live]
+//       S1–S4. 기본 = 카탈로그 질의(library_seed_catalog SELECT 만 · 외부 호출 0 — catalog-plan.ts).
+//       --live = 옛 실시간 수집 경로(소스 GET + Open Library) — 주문에 「없으면 찾아와」가 있을 때만.
+//       작업 폴더에 request.json·candidates.json. 재실행 안전 — candidates.json 이 있으면 건너뛴다(--refresh).
 //   pnpm dlx tsx scripts/lcp/sourcing/request.mjs commit --dir <dir> [--commit]
 //       S6. selection.json 검증 → library_seed_catalog upsert → library_books queued 적재.
 //       기본 dry-run. --commit 일 때만 쓴다. 같은 선정 재실행은 신규 0(멱등).
@@ -14,6 +15,8 @@
 //       queued 책을 로컬 dev 서버 /api/lcp/dev-process 로 처리(X-LCP-Token). 서버·토큰 없으면 안내만.
 //   pnpm dlx tsx scripts/lcp/sourcing/request.mjs publish --dir <dir> [--commit]
 //       S7(dev). ready → published(관리자 발행과 같은 게이트) · SE 표지 · 챕터 단어장·학습자 노출 확인. 재실행 안전.
+//   pnpm dlx tsx scripts/lcp/sourcing/request.mjs takedown --book <id> --reason <사유> [--commit]
+//       삭제 요청 대응 — 발행본 내림(admin_revert_published_book 과 같은 효과). 기본 dry-run. RUNBOOK 「삭제 요청」.
 //   pnpm dlx tsx scripts/lcp/sourcing/request.mjs status --dir <dir>
 //       넣은 책의 LCP 상태(published/ready/failed + 사유).
 //
@@ -150,6 +153,13 @@ async function cmdPlan() {
   const { client } = db()
   const owned = await loadOwned(client)
   console.log(`\n기존 보유 작품 키 ${owned.size}개 대조`)
+  if (!flag('--live')) {
+    const result = await planCatalog(client, req, owned, now)
+    writeJson(candPath, result)
+    printPlan(result, dir)
+    return
+  }
+  console.log('[--live] 실시간 수집 경로(외부 GET)')
   const result = await runPlan(req, {
     fetchers: planFetchers,
     owned,
@@ -160,7 +170,26 @@ async function cmdPlan() {
   printPlan(result, dir)
 }
 
+/** S1 카탈로그 질의 — library_seed_catalog SELECT 만(외부 호출 없음). 거르기·점수는 catalog-plan.ts. */
+async function planCatalog(client, req, owned, now) {
+  const { planFromCatalog, CATALOG_SELECT } = await import('../../../apps/web/src/lib/library/sourcing/catalog-plan.ts')
+  const rows = []
+  for (let from = 0; ; from += 1000) {
+    const { data, error } = await client.from('library_seed_catalog').select(CATALOG_SELECT).order('id').range(from, from + 999)
+    if (error) throw new Error(`library_seed_catalog 조회 실패: ${error.message}`)
+    rows.push(...data)
+    if (data.length < 1000) break
+  }
+  return planFromCatalog(req, rows, { owned, now })
+}
+
 function printPlan(result, dir) {
+  if (result.mode === 'catalog') {
+    const c = result.catalog
+    console.log(`\n── S1 카탈로그 질의(외부 호출 0) — ${c.scanned}행 중 조건 일치 ${c.matched}작품 ──`)
+    for (const [k, n] of Object.entries(c.excluded).sort((a, b) => b[1] - a[1])) console.log(`  제외 ${n}  ${k}`)
+    if (c.advice) console.log(`  ⚠ ${c.advice}`)
+  }
   console.log('\n── S1 소스 ──')
   for (const s of result.sources) console.log(`  ${s.status.padEnd(7)} ${s.source.padEnd(17)} ${s.fetched}건${s.reason ? ' · ' + s.reason : ''}`)
   for (const g of result.signals ?? []) console.log(`  meta    ${g.name.padEnd(17)} 조회 ${g.looked_up} · 찾음 ${g.found} · 실패 ${g.failed}`)
@@ -169,20 +198,34 @@ function printPlan(result, dir) {
   console.log(`\n── S3 이미 보유 ${result.already_owned.length}작품 · 보류(hold) ${result.held.length}작품 · 통과 ${result.ranked.length}작품`)
   const n = result.request.count * 3
   console.log(`\n── S4 상위 ${n} (S5 에이전트 선정 대상) ──`)
-  result.ranked.slice(0, n).forEach((w, i) => console.log(`  ${String(i + 1).padStart(2)}. ${short(w)}`))
+  result.ranked.slice(0, n).forEach((w, i) => {
+    console.log(`  ${String(i + 1).padStart(2)}. ${short(w)}`)
+    if (w.appeal) console.log(`      매력: ${w.appeal}`)
+    if (w.cautions?.length) console.log(`      주의: ${w.cautions.join('; ')}`)
+  })
   if (result.held.length) {
     // 통과가 모자라면 보류 후보까지 합쳐 상위 n 을 채운다 — 사망연도 확인(S5) 뒤에만 선정 가능
     const m = Math.max(5, n - Math.min(n, result.ranked.length))
     console.log(`\n── 보류 상위 ${m} (사망연도·번역자 확인 후 선정 가능) ──`)
     result.held.slice(0, m).forEach((w) => console.log(`   · ${short(w)}  key=${w.key}`))
   }
-  console.log(`\n작업 폴더: ${dir}\n다음: selection.json 작성(RUNBOOK §S5) → commit --dir "${dir}"`)
+  if (result.request.after === 'candidates_only') {
+    console.log(`\n작업 폴더: ${dir}\nafter=candidates_only — 목록만 보여 주고 끝(받기·적재 없음). 확정은 사용자 말(「1, 3번으로 진행」).`)
+    if (result.catalog?.advice) console.log(result.catalog.advice)
+    return
+  }
+  if (result.catalog?.advice) console.log(`\n보고에 남길 것: ${result.catalog.advice}`)
+  console.log(`\n작업 폴더: ${dir}\n다음: selection.json 작성(RUNBOOK §S5 — appeal·cautions 를 읽고) → commit --dir "${dir}"`)
 }
 
 async function cmdCommit() {
   const dir = path.resolve(arg('--dir') ?? '')
   const doCommit = flag('--commit')
   const cand = readJson(path.join(dir, 'candidates.json'))
+  if (cand.request.after === 'candidates_only') {
+    console.log('after=candidates_only — 적재하지 않음(확정하려면 request.json 의 after 를 enqueue 로 바꾼 뒤 다시 plan)')
+    return
+  }
   const sel = readJson(path.join(dir, 'selection.json'))
   const v = validateSelection(sel, cand, new Date())
   if (!v.ok) {
@@ -195,10 +238,6 @@ async function cmdCommit() {
   if (cs.refused.length) {
     console.error('적재 불가 소스:\n  ' + cs.refused.map((r) => `${r.source}: ${r.reason}`).join('\n  '))
     process.exit(4)
-  }
-  if (cand.request.after === 'candidates_only') {
-    console.log('after=candidates_only — 적재하지 않음')
-    return
   }
   const { client, url } = db()
   if (!url.includes(DEV_PROJECT_REF)) {
@@ -362,6 +401,79 @@ async function cmdPublish() {
   if (doCommit) writeJson(path.join(dir, 'publish.json'), { published_at: new Date().toISOString(), books: out })
 }
 
+/**
+ * 삭제 요청 대응 — 발행본 한 권을 내린다(관리자 내림 경로 admin_revert_published_book 과 같은 효과).
+ * 그 RPC 는 auth.uid() 관리자 검사라 service-role 로는 부를 수 없어, 같은 두 단계를 그대로 실행한다:
+ *   ① 이 책의 챕터 단어장(shared_word_sets category=library_book · curation_query.book_id) 삭제
+ *   ② status='ready', published_at=NULL (status='published' 행만)
+ * 사유는 curation_metadata.takedown 키 하나로 남긴다(통째로 덮지 않는다).
+ * 기본 dry-run — 영향(단어장 수·구독 수)만 보여 준다. --commit 일 때만 쓴다. 개발 DB 전용.
+ * 운영은 /admin/curation 검수 화면의 「발행 취소」(같은 RPC). 절차: RUNBOOK 「삭제 요청」.
+ */
+async function cmdTakedown() {
+  const bookId = arg('--book')
+  const reason = arg('--reason')
+  const doCommit = flag('--commit')
+  if (!bookId || !reason || reason.trim().length < 4) {
+    console.error('usage: request.mjs takedown --book <id> --reason <사유 4자 이상> [--commit]')
+    process.exit(1)
+  }
+  const { client, url } = db()
+  if (!url.includes(DEV_PROJECT_REF)) {
+    console.error(`개발 DB(${DEV_PROJECT_REF})가 아니면 내리지 않는다 — 운영은 /admin/curation 「발행 취소」`)
+    process.exit(3)
+  }
+  const { data: book, error } = await client
+    .from('library_books')
+    .select('id, title, author, status, published_at, curation_metadata')
+    .eq('id', bookId)
+    .maybeSingle()
+  if (error) throw new Error(error.message)
+  if (!book) {
+    console.error(`책 없음: ${bookId}`)
+    process.exit(2)
+  }
+  const { data: sets, error: sErr } = await client
+    .from('shared_word_sets')
+    .select('id')
+    .eq('category', 'library_book')
+    .eq('curation_query->>book_id', book.id)
+  if (sErr) throw new Error(sErr.message)
+  const setIds = (sets ?? []).map((s) => s.id)
+  let subs = 0
+  if (setIds.length) {
+    const { count, error: cErr } = await client
+      .from('user_word_set_subscriptions')
+      .select('*', { count: 'exact', head: true })
+      .in('set_id', setIds)
+    if (cErr) throw new Error(`구독 수 조회 실패: ${cErr.message}`)
+    subs = count ?? 0
+  }
+  console.log(`${doCommit ? '[COMMIT]' : '[DRY-RUN]'} ${book.title} — ${book.author ?? '?'} · status=${book.status}`)
+  console.log(`  챕터 단어장 ${setIds.length}개 삭제 · 그 단어장 구독 ${subs}건이 끊긴다 · 사유: ${reason}`)
+  if (book.status !== 'published') {
+    console.log('  발행 상태가 아니다 — 내릴 것이 없다(재실행 안전).')
+    return
+  }
+  if (!doCommit) {
+    console.log('  dry-run — 바꾸지 않았다. --commit 으로 실행하면 반영된다.')
+    return
+  }
+  if (setIds.length) {
+    const { error: dErr } = await client.from('shared_word_sets').delete().in('id', setIds)
+    if (dErr) throw new Error(`단어장 삭제 실패: ${dErr.message}`)
+  }
+  const meta = { ...(book.curation_metadata ?? {}), takedown: { reason, at: new Date().toISOString(), word_sets_deleted: setIds.length, by: 'request.mjs takedown' } }
+  const { data: upd, error: uErr } = await client
+    .from('library_books')
+    .update({ status: 'ready', published_at: null, curation_metadata: meta })
+    .eq('id', book.id)
+    .eq('status', 'published')
+    .select('id')
+  if (uErr) throw new Error(`내림 실패: ${uErr.message}`)
+  console.log(upd?.length ? '  내림 완료 — status=ready(관리자 검수 대기)' : '  그 사이 상태가 바뀌어 건너뜀')
+}
+
 async function cmdProcess() {
   const dir = path.resolve(arg('--dir') ?? '')
   const commit = readJson(path.join(dir, 'commit.json'))
@@ -411,7 +523,7 @@ async function cmdStatus() {
 }
 
 const cmd = process.argv[2]
-const run = { plan: cmdPlan, commit: cmdCommit, process: cmdProcess, publish: cmdPublish, status: cmdStatus }[cmd]
+const run = { plan: cmdPlan, commit: cmdCommit, process: cmdProcess, publish: cmdPublish, takedown: cmdTakedown, status: cmdStatus }[cmd]
 if (!run) {
   console.error('usage: request.mjs plan|commit|process|status …  (파일 머리 주석 참조)')
   process.exit(1)

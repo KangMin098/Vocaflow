@@ -1,0 +1,1911 @@
+{
+  "chunk": 4,
+  "exported_at": "2026-12-04T03:08:22.149Z",
+  "groups": [
+    {
+      "author": "Dante Alighieri",
+      "books": [
+        {
+          "id": "7a02c78c-430d-49b7-9d19-65952ef9881d",
+          "title": "The Divine Comedy",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "dante-alighieri/the-divine-comedy/henry-wadsworth-longfellow",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug",
+            "known_non_english_author"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "henry-wadsworth-longfellow",
+              "name": "Henry Wadsworth Longfellow"
+            }
+          ]
+        },
+        {
+          "id": "b359fb65-f77c-4756-bb21-173e2b56bc8b",
+          "title": "Divine Comedy",
+          "status": "done",
+          "source": "librivox",
+          "source_id": "67",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": 1321,
+          "need_author": false,
+          "translation_signals": [
+            "known_non_english_author"
+          ],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Daphne du Maurier",
+      "books": [
+        {
+          "id": "eb20aee4-483b-4375-9737-0a7124c2e754",
+          "title": "Short Fiction",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "daphne-du-maurier/short-fiction",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Dashiell Hammett",
+      "books": [
+        {
+          "id": "0efd726d-a174-4d4c-954d-acd0b5e04613",
+          "title": "The Maltese Falcon",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "dashiell-hammett/the-maltese-falcon",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "4ac6b4c2-3092-4e21-87f4-66729b1c9cbe",
+          "title": "Red Harvest",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "dashiell-hammett/red-harvest",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "67b6f790-0d5d-40e5-9d63-04695f42143b",
+          "title": "The Dain Curse",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "dashiell-hammett/the-dain-curse",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "7c540e89-2755-4f8c-baf8-f7db8204f1e0",
+          "title": "Continental Op Stories",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "dashiell-hammett/continental-op-stories",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "David Garnett",
+      "books": [
+        {
+          "id": "2dce4e78-15ec-4307-8d7d-b4678d25b1f4",
+          "title": "Lady Into Fox",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "david-garnett/lady-into-fox",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "David Hume",
+      "books": [
+        {
+          "id": "8723dad1-cc54-4caf-92f6-01deb4bd1b29",
+          "title": "An Enquiry Concerning Human Understanding",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "david-hume/an-enquiry-concerning-human-understanding",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "David Lindsay",
+      "books": [
+        {
+          "id": "7182b9b4-84f1-44d0-95fd-76da04a7ef0f",
+          "title": "A Voyage to Arcturus",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "david-lindsay/a-voyage-to-arcturus",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "David Park Barnitz",
+      "books": [
+        {
+          "id": "f513fa14-b94b-4ccc-a708-cad7be4308be",
+          "title": "The Book of Jade",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "david-park-barnitz/the-book-of-jade",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Denis Diderot",
+      "books": [
+        {
+          "id": "d8d2574e-d5b2-4688-8a36-9d43c9bd1020",
+          "title": "The Indiscreet Jewels",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "denis-diderot/the-indiscreet-jewels/r-freeman",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "r-freeman",
+              "name": "R. Freeman"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "Diogenes Laërtius",
+      "books": [
+        {
+          "id": "c5c98986-30ed-4d24-b81b-6ab6fdf0f51e",
+          "title": "The Lives and Opinions of Eminent Philosophers",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "diogenes-laertius/the-lives-and-opinions-of-eminent-philosophers/c-d-yonge",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "c-d-yonge",
+              "name": "C. D. Yonge"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "Dornford Yates",
+      "books": [
+        {
+          "id": "218248e6-464b-4f98-affc-c4e6a01326c9",
+          "title": "Perishable Goods",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "dornford-yates/perishable-goods",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "59f393ea-0635-4e2d-aeb3-8591be53139e",
+          "title": "Blind Corner",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "dornford-yates/blind-corner",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Dorothy Canfield Fisher",
+      "books": [
+        {
+          "id": "354a4a43-f3f2-4803-bb9d-f2df9e064c86",
+          "title": "Understood Betsy",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "dorothy-canfield-fisher/understood-betsy",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "6417cc90-289c-476e-85d9-eb8fc32f8f89",
+          "title": "The Homemaker",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "dorothy-canfield-fisher/the-homemaker",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Dorothy Day",
+      "books": [
+        {
+          "id": "9194aac0-9c9e-448d-ba40-f8d07a6375f1",
+          "title": "The Eleventh Virgin",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "dorothy-day/the-eleventh-virgin",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Dorothy L. Sayers",
+      "books": [
+        {
+          "id": "1783651a-fe68-4541-8b5c-9ce7e203a42c",
+          "title": "Unnatural Death",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "dorothy-l-sayers/unnatural-death",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "4368fb46-054a-4ed2-9096-c7d814b11a70",
+          "title": "Strong Poison",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "dorothy-l-sayers/strong-poison",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "5c4ed53b-84bb-4010-9000-a6334db96168",
+          "title": "The Documents in the Case",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "dorothy-l-sayers_robert-eustace/the-documents-in-the-case",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "5cdd21df-b270-4a26-b5be-fb42f54b70ee",
+          "title": "The Unpleasantness at the Bellona Club",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "dorothy-l-sayers/the-unpleasantness-at-the-bellona-club",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "8d8191c3-2032-4816-9f1d-859a27accb80",
+          "title": "Lord Peter Views the Body",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "dorothy-l-sayers/lord-peter-views-the-body",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "beafc5bf-4331-4311-8e6f-c06b28b339a6",
+          "title": "Whose Body?",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "dorothy-l-sayers/whose-body",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "fcb2fd95-a689-4137-89eb-5be8796f0e6c",
+          "title": "Clouds of Witness",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "dorothy-l-sayers/clouds-of-witness",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Dorothy M. Richardson",
+      "books": [
+        {
+          "id": "425b4560-a0e1-465c-8421-6ea1caf36e18",
+          "title": "The Tunnel",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "dorothy-m-richardson/the-tunnel",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "a5ea3d05-48a5-446e-8a43-69de6498da44",
+          "title": "Honeycomb",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "dorothy-m-richardson/honeycomb",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "e29d7fa8-a79d-45d4-b84e-a88a8648fae3",
+          "title": "Backwater",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "dorothy-m-richardson/backwater",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "fc06a32a-a255-49df-926d-6c6cb33cc4f2",
+          "title": "Pointed Roofs",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "dorothy-m-richardson/pointed-roofs",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Douay-Rheims Version (DRV)",
+      "books": [
+        {
+          "id": "6b840c22-2883-45ce-8471-aa46e07de532",
+          "title": "Bible (DRV) Apocrypha/Deuterocanon: Judith",
+          "status": "done",
+          "source": "librivox",
+          "source_id": "305",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "E. C. Bentley",
+      "books": [
+        {
+          "id": "ac6c1a8e-8cee-4a71-b42f-ab56af0314dd",
+          "title": "Trent’s Last Case",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "e-c-bentley/trents-last-case",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "E. E. Cummings",
+      "books": [
+        {
+          "id": "dc3def2f-9e86-410f-8ee9-a8b4f7370dac",
+          "title": "The Enormous Room",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "e-e-cummings/the-enormous-room",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "E. E. Smith",
+      "books": [
+        {
+          "id": "bcd9fd67-5802-4e81-a6bd-4c46ecfdbc9e",
+          "title": "Triplanetary",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "e-e-smith/triplanetary",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "c655b87f-a592-4b3a-b9cb-5638f8d90b84",
+          "title": "First Lensman",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "e-e-smith/first-lensman",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "dc3f3011-4186-448d-9659-9dc7ee92d109",
+          "title": "The Skylark of Space",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "e-e-smith/the-skylark-of-space",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "E. F. Benson",
+      "books": [
+        {
+          "id": "fba9a746-e9b9-4022-b441-e0c171f27aad",
+          "title": "Ghost Stories",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "e-f-benson/ghost-stories",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "E. F. Knight",
+      "books": [
+        {
+          "id": "554a8655-64f0-4589-80f3-8088acc2be24",
+          "title": "The Cruise of the Alerte",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "e-f-knight/the-cruise-of-the-alerte",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "E. H. Young",
+      "books": [
+        {
+          "id": "7f0b0ef3-60ce-4fba-9211-2d748ec2403b",
+          "title": "Miss Mole",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "e-h-young/miss-mole",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "E. M. Forster",
+      "books": [
+        {
+          "id": "1a4df06b-3cee-4888-942a-c91a91c9b2ca",
+          "title": "Where Angels Fear to Tread",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "e-m-forster/where-angels-fear-to-tread",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "3d79f95d-3e06-44eb-8b53-861f151c9b44",
+          "title": "A Passage to India",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "e-m-forster/a-passage-to-india",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "4314a496-22b9-4dd2-ba46-f57c7439de31",
+          "title": "A Room With a View",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "e-m-forster/a-room-with-a-view",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "61044235-bbba-4910-80b8-920cd1847e73",
+          "title": "Aspects of the Novel",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "e-m-forster/aspects-of-the-novel",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "6612301e-72d6-4fe1-848f-fc7e7dce23bb",
+          "title": "Short Fiction",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "e-m-forster/short-fiction",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "bd2cadd0-e960-4b28-9717-fb942e5a5eb0",
+          "title": "A Room with a View",
+          "status": "done",
+          "source": "gutenberg",
+          "source_id": "2641",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "c5b1284c-9b85-4dfb-bffe-9ee79ce2adf2",
+          "title": "Howards End",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "e-m-forster/howards-end",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "E. Nesbit",
+      "books": [
+        {
+          "id": "21d5620c-7814-42eb-a466-729f7ad8164b",
+          "title": "Harding’s Luck",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "e-nesbit/hardings-luck",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "36dabd6e-03a2-4501-9ca4-6c09f7537b3c",
+          "title": "The Story of the Treasure Seekers",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "e-nesbit/the-story-of-the-treasure-seekers",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "5689c574-b46a-4a41-a8a4-7a08c0dd3509",
+          "title": "Five Children and It",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "e-nesbit/five-children-and-it",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "5b6718a4-d666-4baa-b712-e7b516316499",
+          "title": "The House of Arden",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "e-nesbit/the-house-of-arden",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "7fff7eac-25cc-450e-877a-c54a94236b22",
+          "title": "The Railway Children",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "e-nesbit/the-railway-children",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "80167a0d-23fc-45f5-b31a-ee782b101f38",
+          "title": "The Magic City",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "e-nesbit/the-magic-city",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "8ed61b5a-8fe5-4ecd-a4d3-c15cab8ed406",
+          "title": "The Enchanted Castle",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "e-nesbit/the-enchanted-castle",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "d5a82a67-c5f8-4513-b33d-96c35317eaf4",
+          "title": "Wet Magic",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "e-nesbit/wet-magic",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "e455367a-1db1-41c0-9930-2ca69a758420",
+          "title": "The Story of the Amulet",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "e-nesbit/the-story-of-the-amulet",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "fa7f4cfc-e060-423a-95e8-27369305438c",
+          "title": "The Phoenix and the Carpet",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "e-nesbit/the-phoenix-and-the-carpet",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "E. Pauline Johnson",
+      "books": [
+        {
+          "id": "f7f6b169-43a1-42d0-ad23-4f46016a3518",
+          "title": "Legends of Vancouver",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "e-pauline-johnson/legends-of-vancouver",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "E. Phillips Oppenheim",
+      "books": [
+        {
+          "id": "4cc4adf2-1296-4915-a4ce-57b07aeb01e9",
+          "title": "The Great Impersonation",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "e-phillips-oppenheim/the-great-impersonation",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "E. R. Eddison",
+      "books": [
+        {
+          "id": "2019f220-111e-475e-a1b5-9b5341719e10",
+          "title": "Styrbiorn the Strong",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "e-r-eddison/styrbiorn-the-strong",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "298b4c6c-d9ca-47de-aeb5-eab700af368a",
+          "title": "The Worm Ouroboros",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "e-r-eddison/the-worm-ouroboros",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "E. T. A. Hoffmann",
+      "books": [
+        {
+          "id": "5fc41aae-e936-41d6-bb11-8aa9a83d2bec",
+          "title": "Elixiere des Teufels",
+          "status": "done",
+          "source": "librivox",
+          "source_id": "686",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": 1822,
+          "need_author": false,
+          "translation_signals": [
+            "known_non_english_author"
+          ],
+          "contributor_candidates": []
+        },
+        {
+          "id": "ea74d001-587e-419e-9e78-d751a62adb24",
+          "title": "Master Flea",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "e-t-a-hoffmann/master-flea/george-soane",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug",
+            "known_non_english_author"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "george-soane",
+              "name": "George Soane"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "E. W. Hornung",
+      "books": [
+        {
+          "id": "1196ffc3-8cab-44b4-89fa-5d5f9cdb6ef5",
+          "title": "The Black Mask",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "e-w-hornung/the-black-mask",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "8d393dbb-d553-474e-8140-966b56f20417",
+          "title": "The Amateur Cracksman",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "e-w-hornung/the-amateur-cracksman",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "af49721d-d5d8-4765-8a9f-e2b179be2bee",
+          "title": "A Thief in the Night",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "e-w-hornung/a-thief-in-the-night",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Earl Derr Biggers",
+      "books": [
+        {
+          "id": "01781322-eb0a-4e5f-8256-a67f2a66235a",
+          "title": "The Chinese Parrot",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "earl-derr-biggers/the-chinese-parrot",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "79486a29-4c31-4327-a42e-632cf3057690",
+          "title": "The House Without a Key",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "earl-derr-biggers/the-house-without-a-key",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "b2acf1cb-d089-42eb-9ad9-7d1a0bb4129e",
+          "title": "Behind That Curtain",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "earl-derr-biggers/behind-that-curtain",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Edgar Allan Poe",
+      "books": [
+        {
+          "id": "479e9f66-3e81-4253-9ba6-5328a826af65",
+          "title": "The Narrative of Arthur Gordon Pym of Nantucket",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "edgar-allan-poe/the-narrative-of-arthur-gordon-pym-of-nantucket",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "8cb8e194-61ef-4a9e-aed6-38297f1b42ad",
+          "title": "Short Fiction",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "edgar-allan-poe/short-fiction",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "a5329957-9872-4f45-9af8-2e0ece4353d7",
+          "title": "Poetry",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "edgar-allan-poe/poetry",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Edgar Lee Masters",
+      "books": [
+        {
+          "id": "a800189e-7dea-482a-bc32-292d1028ed94",
+          "title": "Spoon River Anthology",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "edgar-lee-masters/spoon-river-anthology",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Edgar Rice Burroughs",
+      "books": [
+        {
+          "id": "1647042e-4bd3-4d00-aa42-36520419f44e",
+          "title": "Tarzan the Terrible",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "edgar-rice-burroughs/tarzan-the-terrible",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "24a3a653-4d0b-43b8-ac49-1a62601e9234",
+          "title": "Tarzan and the Golden Lion",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "edgar-rice-burroughs/tarzan-and-the-golden-lion",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "27a667c1-7acc-4180-ad48-dcf9fbd328da",
+          "title": "Tarzan, Lord of the Jungle",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "edgar-rice-burroughs/tarzan-lord-of-the-jungle",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "2ef9b68e-d4e5-4130-be6a-d84a895ac611",
+          "title": "The Master Mind of Mars",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "edgar-rice-burroughs/the-master-mind-of-mars",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "3bc2148a-36d4-4721-94c6-afb60d9fd3e3",
+          "title": "The Gods of Mars",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "edgar-rice-burroughs/the-gods-of-mars",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "3e16b7bf-2698-4f55-843d-e7fe036718ce",
+          "title": "The Moon Maid",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "edgar-rice-burroughs/the-moon-maid",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "415bab67-81b7-43a5-a9e1-80648e858d3f",
+          "title": "The Warlord of Mars",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "edgar-rice-burroughs/the-warlord-of-mars",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "494e5c67-9c78-49bc-b23d-2ef82ca91956",
+          "title": "Tarzan the Untamed",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "edgar-rice-burroughs/tarzan-the-untamed",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "4d9dc76f-2868-4a54-ab94-e4836a555b81",
+          "title": "Jungle Tales of Tarzan",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "edgar-rice-burroughs/jungle-tales-of-tarzan",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "52ca369a-7335-4c59-8ac1-ac9a1c54a7ad",
+          "title": "Tarzan and the Jewels of Opar",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "edgar-rice-burroughs/tarzan-and-the-jewels-of-opar",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "571d9b5c-8799-4cc3-abc6-af1b12903b9a",
+          "title": "The Beasts of Tarzan",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "edgar-rice-burroughs/the-beasts-of-tarzan",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "577f194e-3245-4020-8910-51607f4f16db",
+          "title": "The Chessmen of Mars",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "edgar-rice-burroughs/the-chessmen-of-mars",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "671e21d7-9383-4211-95d2-a1eccb4ca4c1",
+          "title": "Tarzan and the Ant Men",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "edgar-rice-burroughs/tarzan-and-the-ant-men",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "6e786189-9387-4b3f-a5fd-d97fa9a9d12c",
+          "title": "Pellucidar",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "edgar-rice-burroughs/pellucidar",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "7d8f7e16-f818-48e0-9193-2fc40d7385fc",
+          "title": "A Princess of Mars",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "edgar-rice-burroughs/a-princess-of-mars",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "8287d545-d375-466e-b062-390b9fcf80b8",
+          "title": "At the Earth’s Core",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "edgar-rice-burroughs/at-the-earths-core",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "ae885f42-a3db-425c-bb29-095a8d908c16",
+          "title": "Thuvia, Maid of Mars",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "edgar-rice-burroughs/thuvia-maid-of-mars",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "bed3963c-ff84-4de0-8766-641522ed6d02",
+          "title": "The Return of Tarzan",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "edgar-rice-burroughs/the-return-of-tarzan",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "bf8af775-11fd-45e2-9660-92239ae0de39",
+          "title": "Beyond Thirty",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "edgar-rice-burroughs/beyond-thirty",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "c745cb7c-1dad-4cb5-a75e-bfb8750f7b4e",
+          "title": "The Outlaw of Torn",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "edgar-rice-burroughs/the-outlaw-of-torn",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "d89c87cf-b02f-47e3-b654-3e560b80406d",
+          "title": "The Son of Tarzan",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "edgar-rice-burroughs/the-son-of-tarzan",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "dbbb288f-3fb4-4b56-b9f0-3383eebf9752",
+          "title": "The Land That Time Forgot",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "edgar-rice-burroughs/the-land-that-time-forgot",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "efffbf52-b1c2-484c-b94f-cdba08f0b3cd",
+          "title": "The Mucker",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "edgar-rice-burroughs/the-mucker",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "f253f51e-95da-4308-af63-e1f1c2152466",
+          "title": "Tarzan of the Apes",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "edgar-rice-burroughs/tarzan-of-the-apes",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Edgar Saltus",
+      "books": [
+        {
+          "id": "1073e320-f8be-4129-acea-baf08f61c40e",
+          "title": "The Truth About Tristrem Varick",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "edgar-saltus/the-truth-about-tristrem-varick",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "2b4df052-c7b7-40fe-83e9-8cd962745a2c",
+          "title": "Mr. Incoul’s Misadventure",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "edgar-saltus/mr-incouls-misadventure",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "5ada1201-ceb6-411f-8085-b5eb3474801f",
+          "title": "The Monster",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "edgar-saltus/the-monster",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Edgar Wallace",
+      "books": [
+        {
+          "id": "04f8b124-7421-4725-87ea-b0d2ff0acf9b",
+          "title": "Blue Hand",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "edgar-wallace/blue-hand",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "10a7c2c3-b9c8-4287-8f86-2a14ef96cd12",
+          "title": "The Crimson Circle",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "edgar-wallace/the-crimson-circle",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "21c5ad86-051d-4d00-985b-3a3373fc7b24",
+          "title": "The Avenger",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "edgar-wallace/the-avenger",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "28bd6c34-259d-4fc5-a9c8-cb92d17993ac",
+          "title": "Terror Keep",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "edgar-wallace/terror-keep",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "2a519974-f3c8-4a6f-a71a-53d777539f7c",
+          "title": "The Four Just Men",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "edgar-wallace/the-four-just-men",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "2b8ac14e-fcca-49b8-ba80-48998137ad2a",
+          "title": "The Door with Seven Locks",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "edgar-wallace/the-door-with-seven-locks",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "2da839b9-07ea-4283-b08c-c3f61a4f2103",
+          "title": "The Mind of Mr. J. G. Reeder",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "edgar-wallace/the-mind-of-mr-j-g-reeder",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "370afbaf-df6e-4cec-90d2-73b9b6e68394",
+          "title": "The Man Who Knew",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "edgar-wallace/the-man-who-knew",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "3959d367-412d-4c51-b735-ac439a414935",
+          "title": "The Clue of the New Pin",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "edgar-wallace/the-clue-of-the-new-pin",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "39fe4344-adc6-4ad8-bb78-552d3abe79dd",
+          "title": "The Clue of the Twisted Candle",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "edgar-wallace/the-clue-of-the-twisted-candle",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "462fbe79-9591-458c-b322-224900fbf962",
+          "title": "The Three Just Men",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "edgar-wallace/the-three-just-men",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "5f7cef9f-3bf8-4bcf-ade8-ce28f86d94e7",
+          "title": "Kate Plus 10",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "edgar-wallace/kate-plus-10",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "60964be8-c3a0-4405-8a95-608b47563f04",
+          "title": "The Council of Justice",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "edgar-wallace/the-council-of-justice",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "9d4fb2e1-38e1-4faf-9468-7e0b7dfca39f",
+          "title": "The Melody of Death",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "edgar-wallace/the-melody-of-death",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "a5d96e78-4fc6-4b32-a3c7-23c535ddb77c",
+          "title": "The Secret House",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "edgar-wallace/the-secret-house",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "ba287921-5e02-4767-b9e3-d3f436d371f7",
+          "title": "The Just Men of Cordova",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "edgar-wallace/the-just-men-of-cordova",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "d62a55df-8c37-4d8a-b287-46ea9d6c77fc",
+          "title": "The Square Emerald",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "edgar-wallace/the-square-emerald",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "e7e63a3d-1095-4b4f-8414-4310bd86f5fe",
+          "title": "Room 13",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "edgar-wallace/room-13",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "f6c73e23-8243-4fa9-8e1f-901b30fd8e4a",
+          "title": "The Law of the Four Just Men",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "edgar-wallace/the-law-of-the-four-just-men",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Edison Marshall",
+      "books": [
+        {
+          "id": "0a0a00e3-54c8-448a-87b1-acfdeb4b4778",
+          "title": "Shepherds of the Wild",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "edison-marshall/shepherds-of-the-wild",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Edith Wharton",
+      "books": [
+        {
+          "id": "2310f4b5-d0c4-49b5-bba4-f7afa0dce07c",
+          "title": "The House of Mirth",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "edith-wharton/the-house-of-mirth",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "5676fe76-34e5-4319-8fa0-d498fb942930",
+          "title": "Summer",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "edith-wharton/summer",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "5c19c54d-6d30-452d-800a-fa17409a3578",
+          "title": "Ethan Frome",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "edith-wharton/ethan-frome",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "6b1e9119-48b7-4973-afdf-d6c4415fed19",
+          "title": "Hudson River Bracketed",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "edith-wharton/hudson-river-bracketed",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "aa3d620e-8575-4e3e-a571-f649a4deb5d3",
+          "title": "The Age of Innocence",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "edith-wharton/the-age-of-innocence",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Edmond de Goncourt",
+      "books": [
+        {
+          "id": "0db72196-0b80-4352-9fe3-6da538d1f11d",
+          "title": "Germinie Lacerteux",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "edmond-de-goncourt_jules-de-goncourt/germinie-lacerteux/john-chestershire",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "john-chestershire",
+              "name": "John Chestershire"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "Edmund Spenser",
+      "books": [
+        {
+          "id": "0f91458a-259e-43ce-b36d-557081893089",
+          "title": "The Faerie Queene",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "edmund-spenser/the-faerie-queene",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Edna Ferber",
+      "books": [
+        {
+          "id": "473bb51e-a02e-44a7-bc79-bfb821014c30",
+          "title": "Cimarron",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "edna-ferber/cimarron",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "73980d69-b8c2-40e3-b601-0c315e72472b",
+          "title": "So Big",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "edna-ferber/so-big",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Edward Bellamy",
+      "books": [
+        {
+          "id": "fb45d5c5-7102-45ff-8710-e54706e82132",
+          "title": "Looking Backward",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "edward-bellamy/looking-backward",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,758 @@
+{
+ "items": [
+  {
+   "id": "bc060b5c-a94d-4a87-96e8-b8c44ebf278b",
+   "appeal": "동굴에서 눈을 뜨니 화성 — 낮은 중력 덕에 초인이 된 존 카터가 녹색 전사들 틈에서 공주를 구한다.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.65,
+    "adult": 0.45
+   },
+   "cautions": [
+    "폭력",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "bc3204c3-9d99-4340-8c57-5504bd316ddb",
+   "appeal": "한 시인이 서로 다른 이름과 성격의 시인 여럿이 되어 썼다 — 누가 진짜 페소아인가.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "bc52d6c0-93ec-43e3-87db-2a945d62d3bb",
+   "appeal": "아버지를 죽인 어머니, 어머니를 죽인 아들 — 피의 복수는 법정에서야 멈춘다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.55
+   },
+   "cautions": [
+    "폭력",
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "bc95a07a-2573-49cc-ad05-bd86bd00df88",
+   "appeal": "파티에서 파티로 떠도는 런던의 젊은이들, 즐거움 뒤로 전쟁의 그림자가 다가온다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.6
+   },
+   "cautions": [
+    "성적 내용"
+   ]
+  },
+  {
+   "id": "bcb706e3-985e-4fce-b2ec-f0fef5b99db8",
+   "appeal": "겁 많은 교사 이카보드가 밤길에서 목 없는 기사를 만난다 — 슬리피 할로우의 전설.",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.7,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현"
+   ],
+   "known_for": [
+    {
+     "text": "여러 차례 영화화",
+     "url": "https://en.wikipedia.org/wiki/The_Legend_of_Sleepy_Hollow"
+    }
+   ]
+  },
+  {
+   "id": "bcd9fd67-5802-4e81-a6bd-4c46ecfdbc9e",
+   "appeal": "수십억 년 전 두 은하 종족의 대결이 지구 인류의 우주 전쟁으로 이어진다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.45
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "bcdb3af4-0974-473a-b182-cc1656ccc9db",
+   "appeal": "로마가 함락된 뒤, 하나님의 도성과 지상의 도성을 대비해 역사를 다시 읽은 대작의 첫 권.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.05,
+    "adult": 0.35
+   },
+   "cautions": [
+    "매우 긴 분량"
+   ]
+  },
+  {
+   "id": "bd1de955-a18f-41e7-b32f-8fe958af7790",
+   "appeal": "정체를 숨긴 선장이 이끄는 배가 북극점을 향해 얼음 바다로 들어간다 — 집착은 어디까지 가나.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.55,
+    "adult": 0.5
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "bd2cadd0-e960-4b28-9717-fb942e5a5eb0",
+   "appeal": "피렌체 숙소 방이 바뀌며 만난 청년, 루시는 약혼자와 그 사이에서 진짜 마음을 고른다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.65
+   },
+   "cautions": [],
+   "known_for": [
+    {
+     "text": "1985년 영화화",
+     "url": "https://en.wikipedia.org/wiki/A_Room_with_a_View_(1985_film)"
+    }
+   ]
+  },
+  {
+   "id": "bd4250e5-b650-40ad-b432-74160d1c4938",
+   "appeal": "종교를 계시가 아니라 이성으로 세울 수 있을까 — 18세기 도덕 철학 논저.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.05,
+    "adult": 0.3
+   },
+   "cautions": [
+    "방언·고어 문체"
+   ]
+  },
+  {
+   "id": "bd63ab54-75b4-42d4-9782-2c5b8b984b93",
+   "appeal": "스무 편의 짧은 시를 다른 낭독자들이 읽는 모음, 한 편이 몇 분이라 가볍게 고를 수 있다.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.4,
+    "adult": 0.55
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "bd68c3ef-028a-476c-bf33-299ec308a12d",
+   "appeal": "게으른 척하는 의사 포춘이 경찰도 놓친 작은 단서로 사건을 뒤집는다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "bd738a63-02cb-4eb5-9d5a-7898a1163acc",
+   "appeal": "골동 권총 수집가가 밀실 총기실에서 죽었다 — 무기에 정통한 탐정이 그 총들을 하나씩 살핀다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.55
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "bdb1ecc2-78ee-403f-a3bd-0fd19d2e15ba",
+   "appeal": "마더 구스 동요 뒤에는 어떤 사연이 있을까 — 짧은 노래를 이야기로 풀어낸 바움의 동화.",
+   "audience_fit": {
+    "child": 0.75,
+    "teen": 0.3,
+    "adult": 0.25
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "bdfb725c-20f0-47b2-97ec-192582d3a87a",
+   "appeal": "바지를 벗긴 장난에 휘말려 옥스퍼드에서 쫓겨난 청년, 끝없이 엉뚱한 곳으로 굴러떨어진다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": [
+    "인종·민족 고정관념"
+   ]
+  },
+  {
+   "id": "bdfb8fb1-a035-4277-b160-186036dd7933",
+   "appeal": "소도시 독신자들 사이의 작은 다툼과 탐욕 — 발자크가 들여다본 평범한 인간의 잔인함.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.25,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "be030797-ee3b-4e09-b517-2220b4c794be",
+   "appeal": "원자부터 화학 반응까지, 화학을 처음 배우는 학생을 위한 개론 교재.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.45
+   },
+   "cautions": [
+    "매우 긴 분량"
+   ]
+  },
+  {
+   "id": "be0352db-769c-4cb8-b877-f95fb06de1f6",
+   "appeal": "빅토리아 시대 영국, 결혼을 둘러싼 비밀과 오해가 얽히는 로맨스.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.45
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "be1fc434-80a1-4dd1-8e01-43f37bc87a45",
+   "appeal": "길 잃은 떠돌이와 함께 걷던 도로시가 다시 오즈로 — 오즈마 공주의 생일 잔치로 가는 길.",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.4,
+    "adult": 0.25
+   },
+   "cautions": []
+  },
+  {
+   "id": "be249dd0-ac85-4ee7-9e7b-606b4d87980b",
+   "appeal": "더 나은 삶을 꿈꾸며 농장 공동체에 모인 사람들, 그 이상은 질투와 비밀 앞에서 흔들린다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.25,
+    "adult": 0.5
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "be2767e2-10b1-431d-8ae4-145b6b75e533",
+   "appeal": "붕대로 얼굴을 감싼 낯선 남자가 시골 여관에 묵는다 — 그 아래에는 아무것도 없었다.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.7,
+    "adult": 0.55
+   },
+   "cautions": [
+    "폭력"
+   ],
+   "known_for": [
+    {
+     "text": "1933년 영화 등",
+     "url": "https://en.wikipedia.org/wiki/The_Invisible_Man"
+    }
+   ]
+  },
+  {
+   "id": "be32a35f-9ae2-49e2-b03d-70a5a09036f0",
+   "appeal": "은행에 억지로 들어간 마이크 옆에 나타난 괴짜 프스미스, 지루한 직장이 소동으로 바뀐다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "be3e3e62-c960-4455-a16d-877ed6a80d79",
+   "appeal": "할렘 르네상스의 흑인 여성 시인이 사랑과 인종의 상처를 짧은 시로 노래한다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "be57af14-f17f-4387-9129-90bf7f73d6bb",
+   "appeal": "우리 힘에 달린 것과 달리지 않은 것을 나눠라 — 노예 출신 철학자의 짧은 삶의 안내서.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "be586a0f-ddb4-4d46-bcf0-2a59efaec451",
+   "appeal": "뉴욕에서 곤란에 빠지기만 하는 버티, 그를 매번 구해 내는 만능 집사 지브스.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "be6e35c5-486e-4cce-835f-94fae4c72a21",
+   "appeal": "반역자로 낙인찍힌 오빠를 묻으면 사형 — 안티고네는 왕의 법보다 신의 법을 택한다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.55,
+    "adult": 0.55
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ],
+   "known_for": [
+    {
+     "text": "교과서에 자주 실리는 그리스 비극",
+     "url": "https://en.wikipedia.org/wiki/Antigone_(Sophocles_play)"
+    }
+   ]
+  },
+  {
+   "id": "be7799b1-f9d2-4358-a82f-86c1bb4f1198",
+   "appeal": "청년 찰스가 18세기 조상의 기록을 파헤치다 점점 그 조상을 닮아 간다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.6
+   },
+   "cautions": [
+    "폭력",
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "beafc5bf-4331-4311-8e6f-c06b28b339a6",
+   "appeal": "안경만 쓴 낯선 시신이 욕조에서 발견되고, 귀족 탐정 피터 윔지가 첫 사건에 뛰어든다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.6
+   },
+   "cautions": [
+    "인종·민족 고정관념"
+   ]
+  },
+  {
+   "id": "bed3963c-ff84-4de0-8766-641522ed6d02",
+   "appeal": "문명 세계로 나간 타잔이 파리에서 음모에 휘말리고, 결국 다시 정글로 돌아간다.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.55,
+    "adult": 0.4
+   },
+   "cautions": [
+    "폭력",
+    "인종·민족 고정관념"
+   ]
+  },
+  {
+   "id": "bf057c5f-961f-4f75-a63a-1bb193ca2435",
+   "appeal": "세 명의 인질, 단서는 짧은 시 한 편 — 리처드 해니는 최면술을 쓰는 악당의 정체를 쫓는다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.55
+   },
+   "cautions": [
+    "인종·민족 고정관념"
+   ]
+  },
+  {
+   "id": "bf15bd15-3e61-4f33-8417-2bb9dff7a205",
+   "appeal": "미국인 가족이 유령 나오는 영국 저택을 샀는데, 아무도 무서워하지 않아 유령이 더 괴롭다.",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.7,
+    "adult": 0.6
+   },
+   "cautions": [],
+   "known_for": [
+    {
+     "text": "여러 차례 영화화",
+     "url": "https://en.wikipedia.org/wiki/The_Canterville_Ghost"
+    }
+   ]
+  },
+  {
+   "id": "bf20eaa9-d0c4-4ec7-a4df-8d1027cee2f7",
+   "appeal": "평범한 시골 신부 브라운이 사람의 마음을 읽어 기묘한 범죄를 푼다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.6
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "bf2f3bb5-948b-41b5-9dff-5d2006fbda9f",
+   "appeal": "진리는 쓸모로 판단할 수 있을까 — 윌리엄 제임스의 실용주의 강의.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.15,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "bf6541a7-931d-42b5-a146-def8a17c62ce",
+   "appeal": "한 여인에게 평생을 바친 기사, 그 헌신은 사랑일까 집착일까.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.45
+   },
+   "cautions": [
+    "방언·고어 문체"
+   ]
+  },
+  {
+   "id": "bf66d4de-a3e2-4d8c-9a0a-bfbf1a434d17",
+   "appeal": "아편 환상 속에서 슬픔의 세 여신을 만난 작가 — 꿈 같은 자전 산문.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.15,
+    "adult": 0.45
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)",
+    "방언·고어 문체"
+   ]
+  },
+  {
+   "id": "bf8af775-11fd-45e2-9660-92239ae0de39",
+   "appeal": "서반구가 고립된 200년 뒤, 미국 함대가 처음으로 30도 경선을 넘어 무너진 유럽에 닿는다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.5,
+    "adult": 0.45
+   },
+   "cautions": [
+    "인종·민족 고정관념"
+   ]
+  },
+  {
+   "id": "bf9f62c2-1473-4775-8aaa-79ae93f63030",
+   "appeal": "잠긴 서재에서 살해된 백만장자, 상속녀 두 조카 중 누가 범인일까.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.55
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "bfb71802-29f2-413f-8bfe-cabf15e1efe2",
+   "appeal": "피부색이 밝은 안젤라는 백인 행세로 뉴욕에서 새 삶을 시작하지만, 그 대가가 기다린다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "bfc64b8e-4c02-4519-993c-a13e28c5a9ac",
+   "appeal": "열 편의 유령·괴담 모음, 밤에 한 편씩 듣기 좋은 길이.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.55
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "bfe1387b-9b7b-41a0-bd69-edf9dff4beba",
+   "appeal": "아버지를 죽인 어머니 아래 노예처럼 사는 엘렉트라, 동생 오레스테스가 죽었다는 소식이 날아든다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력",
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "c00da17f-d5dd-4d26-85e1-967cb4c5b88f",
+   "appeal": "트란실바니아 성에 간 변호사가 갇힌 사이, 백작은 런던으로 향한다 — 일기와 편지로 맞춰 가는 공포.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.65
+   },
+   "cautions": [
+    "폭력"
+   ],
+   "known_for": [
+    {
+     "text": "흡혈귀 소설의 원형",
+     "url": "https://en.wikipedia.org/wiki/Dracula"
+    }
+   ]
+  },
+  {
+   "id": "c0309967-3284-45c3-9e3b-aec8b4b9e8ee",
+   "appeal": "도시 생활에 지친 가족이 농장으로 옮겨 가며 아이들이 자연 속에서 달라진다.",
+   "audience_fit": {
+    "child": 0.25,
+    "teen": 0.3,
+    "adult": 0.4
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "c0582280-d62a-4d91-8530-a80d0fbf9a89",
+   "appeal": "브르타뉴 청년이 유명 여성 작가 베아트릭스에게 빠져 가정의 행복을 흔든다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.5
+   },
+   "cautions": [
+    "성적 내용"
+   ]
+  },
+  {
+   "id": "c07ef192-9e84-4495-a6ca-f72b977f231a",
+   "appeal": "밤길에서 만난 흰옷의 여인, 그리고 그녀와 꼭 닮은 상속녀를 노리는 음모.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.65
+   },
+   "cautions": [
+    "매우 긴 분량"
+   ],
+   "known_for": [
+    {
+     "text": "드라마화",
+     "url": "https://en.wikipedia.org/wiki/The_Woman_in_White_(novel)"
+    }
+   ]
+  },
+  {
+   "id": "c0813ff8-8b53-437a-8f03-47fdb8c16c1a",
+   "appeal": "발자크가 그린 파리 사생활의 짧은 장면들 — 결혼과 돈이 얽힌 인간 군상.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "c0cc57a6-14f9-4869-b912-6f112810f90d",
+   "appeal": "브랭귄 집안 3대가 사랑과 결혼에서 각자 자기다움을 찾으려 몸부림친다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.5
+   },
+   "cautions": [
+    "성적 내용",
+    "매우 긴 분량"
+   ]
+  },
+  {
+   "id": "c0e1e6a0-a2fc-49a1-a766-c1e49e08be44",
+   "appeal": "원수 집안 남녀가 첫눈에 사랑에 빠지고, 단 며칠 만에 비밀 결혼과 엇갈린 죽음에 이른다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.65,
+    "adult": 0.6
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)",
+    "폭력",
+    "방언·고어 문체"
+   ],
+   "known_for": [
+    {
+     "text": "가장 자주 각색되는 셰익스피어 비극",
+     "url": "https://en.wikipedia.org/wiki/Romeo_and_Juliet"
+    }
+   ]
+  },
+  {
+   "id": "c0eb20c2-57c0-4fc6-87cb-74e2c0b2c1af",
+   "appeal": "연극 도중 관객석에서 죽은 변호사, 사라진 모자 하나가 범인을 가리킨다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "c137879f-5710-4017-9e84-a1c5226de0aa",
+   "appeal": "폭도에게 해산을 명할 때 읽어야 했던 1714년 법 — \"riot act를 읽다\"라는 표현의 출처.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.15,
+    "adult": 0.3
+   },
+   "cautions": [
+    "방언·고어 문체"
+   ]
+  },
+  {
+   "id": "c1513516-1c51-4cd6-aab5-5d1c34985931",
+   "appeal": "읽으면 미쳐 버린다는 희곡 「노란 옷의 왕」, 그 희곡을 둘러싼 기괴한 단편들.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.6
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "c171101a-a13f-40c1-b8bd-90a614486bd5",
+   "appeal": "손 하나를 잃은 고아 프레클스가 늪지 숲을 지키는 일을 맡으며 자기 자리를 찾는다.",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.55,
+    "adult": 0.4
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "c18591ef-ca52-49ac-a961-31804b5be15b",
+   "appeal": "시체 조각으로 생명을 만든 빅터는 피조물을 버리고, 버림받은 괴물은 창조자에게 묻는다 — 나는 왜 만들어졌나.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.65,
+    "adult": 0.65
+   },
+   "cautions": [
+    "폭력",
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ],
+   "known_for": [
+    {
+     "text": "SF의 효시로 꼽히는 소설",
+     "url": "https://en.wikipedia.org/wiki/Frankenstein"
+    }
+   ]
+  },
+  {
+   "id": "c1b61e72-a546-4fbc-8528-f8e8cb55ecad",
+   "appeal": "요정의 땅과 아일랜드 독립, 늙음과 사랑을 노래한 예이츠의 시.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "c1fd454b-f794-4dfb-9db7-5260c9d8ec32",
+   "appeal": "제이콥은 거의 직접 나오지 않는다 — 주변 사람들의 시선 조각으로 그려진 한 청년의 초상.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.15,
+    "adult": 0.5
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "c1ffd649-5817-40a4-b968-fa0d7d3335db",
+   "appeal": "1차대전 승전국이 독일에 지운 배상금, 케인스는 그것이 유럽 전체를 무너뜨릴 것이라 경고했다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "c2076153-e89c-481e-9fdc-da87caf6dafb",
+   "appeal": "오페라 극장 지하에 사는 가면 쓴 천재가 젊은 소프라노 크리스틴에게 노래를 가르친다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.65,
+    "adult": 0.6
+   },
+   "cautions": [
+    "폭력"
+   ],
+   "known_for": [
+    {
+     "text": "뮤지컬 「오페라의 유령」 원작",
+     "url": "https://en.wikipedia.org/wiki/The_Phantom_of_the_Opera"
+    }
+   ]
+  },
+  {
+   "id": "c21ef5dd-c297-4a25-977d-f4f0342eb262",
+   "appeal": "작은 교역선이 행성에서 거래권을 따냈는데, 승무원들이 하나둘 쓰러지며 모든 항구가 그들을 거부한다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.6,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "c21f9da1-e2bf-4f33-98e4-5c8791cb8af5",
+   "appeal": "누명을 쓰고 감옥에 간 아버지, 남은 가족은 뉴욕에서 살길을 찾지만 도시는 더 가혹하다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.55
+   },
+   "cautions": [
+    "인종·민족 고정관념",
+    "무거운 주제(죽음·자살·전쟁 등)",
+    "방언·고어 문체"
+   ]
+  },
+  {
+   "id": "c24a2667-ab40-44b3-822b-6e4ca0777d64",
+   "appeal": "마을 회계 담당이 살해되고, 그의 과거와 시장의 과거가 얽혀 있다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "c25ce548-3547-4cfc-8851-3164a2df9a0c",
+   "appeal": "서커스 관객석의 청년이 보는 두 가지 장면 — 카프카의 아주 짧은 독일어 단편.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.25,
+    "adult": 0.45
+   },
+   "cautions": []
+  }
+ ]
+}

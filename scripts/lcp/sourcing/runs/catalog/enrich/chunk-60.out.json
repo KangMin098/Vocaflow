@@ -1,0 +1,638 @@
+{
+ "items": [
+  {
+   "id": "9cc2ec06-83d8-41a4-bf99-e2c7f96bb7a3",
+   "appeal": "80만 년 뒤 미래에 도착한 시간 여행자. 평화로워 보이는 인류 뒤에 땅속의 끔찍한 비밀이 숨어 있다.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.75,
+    "adult": 0.75
+   },
+   "cautions": [
+    "폭력"
+   ],
+   "known_for": [
+    {
+     "text": "1960년 영화 등 영화화",
+     "url": "https://en.wikipedia.org/wiki/The_Time_Machine"
+    }
+   ]
+  },
+  {
+   "id": "9cd207ae-e3e5-4920-a1a8-d1e525d01838",
+   "appeal": "영원히 젊게 해 준다는 신비한 베틀 북. 그걸 가진 사람에게는 어떤 일이 벌어질까요?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "9ce01845-38d9-40c2-b64c-4e3041a48699",
+   "appeal": "배가 고프다고요? 과일은 어디에서 찾을 수 있을까요?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "9cea308c-b3db-4253-a43b-4514318b3ad4",
+   "appeal": "꿈속에서 예티를 만난 돌마. 예티가 돌마에게 무슨 말을 했을까요?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "9d44b232-bafe-4fd8-9434-26beae98ccf8",
+   "appeal": "마당이 쓰레기로 엉망이에요! 아이들은 어떻게 깨끗이 치울까요?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "9d49af1f-793b-4ab1-adfd-ebc48905ca23",
+   "appeal": "아내를 잃은 젊은 농부가 재혼할 상대를 만나러 가는 길에 가난한 소녀와 함께 숲에서 길을 잃는다. 하룻밤이 그의 마음을 바꾼다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.4,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "9d5a3ce6-2986-4a0d-a86a-e4fc2511a144",
+   "appeal": "머리, 어깨, 무릎, 발! 내 몸은 어떤 일을 할 수 있을까요?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.15,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "9d81ec43-b4c6-4960-b70d-158aac9f05ff",
+   "appeal": "한 발 먼저 내디디면 무슨 일이 생길까요? 씩씩하게 앞으로 나아가는 이야기예요.",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "9d885832-b8cb-44d3-a8b6-c58c58645e61",
+   "appeal": "숲속에서 신비한 여우와 마법 같은 문을 발견한 아이. 그 문을 열어 볼까요?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "9d8bb93a-baad-47c7-86e8-f9bbf784849c",
+   "appeal": "17세기 영국의 사회와 생활상을 그린 매콜리의 역사서 한 장. 도로, 도시, 계층의 모습을 생생하게 재현한다.",
+   "audience_fit": {
+    "child": 0.02,
+    "teen": 0.25,
+    "adult": 0.5
+   },
+   "cautions": [
+    "방언·고어 문체"
+   ]
+  },
+  {
+   "id": "9dbcf7cc-87ca-445f-87b4-b1e2698c4ee7",
+   "appeal": "사람은 무엇으로 사는가? 천사, 구두장이, 농부가 등장하는 톨스토이의 짧은 우화들이 단순한 질문에 묵직한 답을 낸다.",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.65,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "9dd2785d-e9a9-4b02-86ab-696abe5b2a5b",
+   "appeal": "모로코에서 지중해, 이집트, 터키까지 떠도는 실 잣는 소녀 파티마. 계속되는 불행 끝에 그녀는 무엇을 만들게 될까요?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "9dd47028-c399-4486-8734-fb5ba40332d3",
+   "appeal": "「만국의 노동자여, 단결하라!」 세계사를 흔든 짧은 선언문을 직접 읽고 그 주장을 스스로 따져 볼 수 있다.",
+   "audience_fit": {
+    "child": 0.02,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "9dfb6532-b79f-4f6a-ba97-da3e5b22d127",
+   "appeal": "모든 것에서 아름다움을 본 시인 수피아 카말. 그녀는 시로 어떻게 세상을 바꾸려 했을까요?",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.3,
+    "adult": 0.15
+   },
+   "cautions": []
+  },
+  {
+   "id": "9e243cf6-eb36-439d-bd54-0c4e45f17a5c",
+   "appeal": "'가장 싼 값에 사고 가장 비싸게 파는' 경제학은 정의로운가? 러스킨이 부와 노동의 의미를 근본부터 다시 묻는다.",
+   "audience_fit": {
+    "child": 0.02,
+    "teen": 0.25,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "9e68514a-0fae-47c8-8355-84b7e62d53b3",
+   "appeal": "아이들이 놀이터에 가고 싶어요. 놀이터까지 어떻게 갈 수 있을까요?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "9e6f50e4-0cf0-4f61-8ad4-aaf55e94bc18",
+   "appeal": "하나, 셋, 다섯… 도와줘! 숫자를 세다 무슨 일이 생겼을까요?",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "9e81e061-c597-44f3-9dda-0435e178efa6",
+   "appeal": "담배를 끊겠다고 수없이 다짐하는 제노가 정신분석을 받으며 자기 인생을 털어놓는다. 자기기만이 이렇게 우스울 수 있을까.",
+   "audience_fit": {
+    "child": 0.01,
+    "teen": 0.3,
+    "adult": 0.75
+   },
+   "cautions": [
+    "매우 긴 분량"
+   ]
+  },
+  {
+   "id": "9e8ab0d0-06a4-49c0-9ba7-f90f745d5693",
+   "appeal": "건망증 심한 백작이 귀한 풍뎅이 소장품을 무심코 들고 와 버렸다. 이를 되찾으려는 사람들이 블랜딩스 성에 몰려든다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.5,
+    "adult": 0.75
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "9e8e96ec-8858-45dc-8d42-6cb2b6740b4b",
+   "appeal": "울퉁불퉁 호박은 다른 채소들처럼 매끈해지고 싶어요. 다르다는 게 왜 싫을까요?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "9e9caade-dcd6-4fd5-9120-b6c74f28110a",
+   "appeal": "여우가 결혼하는 날엔 왜 비가 올까요? 누가 비를 내리게 할까요?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "9ea16975-c888-488a-b237-c81b750e3376",
+   "appeal": "책을 사러 가 본 적 있나요? 서점에 가서 책을 고르는 설레는 하루를 따라가요.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "9edb17aa-781d-462b-944a-a5c3233c7a01",
+   "appeal": "친구와 배구를 하러 학교에 가는 통디. 가는 길에 안전하게 지켜야 할 것들은 무엇일까요?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "9f19a995-7699-4613-b1ff-345f62cbadef",
+   "appeal": "빅토리아 시대 영국 가정을 꾸리는 모든 것—요리, 하인 관리, 예절까지. 당시 사람들의 실제 생활이 고스란히 보인다.",
+   "audience_fit": {
+    "child": 0.02,
+    "teen": 0.2,
+    "adult": 0.45
+   },
+   "cautions": [
+    "매우 긴 분량",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "9f36166b-2478-4983-9163-f9e6864cc212",
+   "appeal": "엄지 빨기를 좋아하는 아나야. 동물원에 갔더니 아기 동물들도 좋아하는 게 따로 있었어요.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "9f3bcefd-3add-4cf5-8051-1f8cd90492ae",
+   "appeal": "투명하게 태어나 아무도 존재를 알아주지 않는 로리 도리. 어느 날 자기를 볼 수 있는 누군가를 만나게 될까요?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "9f4789fc-2eb9-4235-9c13-2d1c9a8e9386",
+   "appeal": "인터넷 속에 빠져 길을 잃은 쿠날! 빠져나오는 방법을 함께 찾아요.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "9f5481a7-c920-4eb6-bd54-5c07db0cd350",
+   "appeal": "봄 축제를 손꼽아 기다리는 은칸예지, 그런데 마을 사람들이 봄의 기운을 잃어버렸어요. 은칸예지가 찾아 나설 수 있을까요?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "9f6aad39-f0b5-41b2-86f5-0255cc99136f",
+   "appeal": "숲의 위쪽 세계와 아래쪽 세계는 늘 서로를 의심해 왔어요. 두 세계가 힘을 합쳐야 할 때가 온다면?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "9f6cacc8-f66d-4e0c-8f1e-bd7b33bf8baa",
+   "appeal": "예수를 옛 제사장·제사 제도와 견주어 설명하는 신약 서신. 믿음의 선배들을 나열하는 11장이 특히 유명하다.",
+   "audience_fit": {
+    "child": 0.02,
+    "teen": 0.2,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "9f8496e9-d25e-4364-bbc9-0bcc44ff33d3",
+   "appeal": "하루 종일 벌집에 갇혀 있기 싫은 여왕벌 넥타. 새로운 삶을 찾을 수 있을까요?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "9fa62e06-9290-45b7-9a8e-90029fba22c3",
+   "appeal": "공짜 쿨피(아이스크림)를 먹을 수 있다고? 정말 공짜일까요?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "9ff7ef4d-0c6e-40af-8ee9-f924345b0d93",
+   "appeal": "소년의 집에서 모든 게 거꾸로 뒤집히고 있어요! 대체 무슨 일일까요?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "a00f80e7-88e7-44ce-906c-3c079ac8687c",
+   "appeal": "도서관에서 벌어지는 이야기. 책장 사이에서 무슨 일이 생길까요?",
+   "audience_fit": {
+    "child": 0.75,
+    "teen": 0.25,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "a01112ba-266a-4820-b759-1ac6f5ea7709",
+   "appeal": "날지 못하는 카카포는 속상해요. \"꼭 나는 법을 배울 거야!\" 카카포의 도전은 어떻게 될까요?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "a01a0d5f-e294-413e-b17d-baf7464f0673",
+   "appeal": "침대 옆 벚나무에 올라 담 너머 먼 나라를 바라보는 아이. 스티븐슨의 짧은 동시가 어린 시절의 설렘을 담았다.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.3,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "a03cd913-6bdd-475c-96d0-b2b7a3123ca5",
+   "appeal": "영국이 인도 북서부 국경을 어떻게 다뤄야 했는가를 두고 쓴 19세기 장군의 정책 논평. 제국주의 시대의 시각을 그대로 볼 수 있다.",
+   "audience_fit": {
+    "child": 0.01,
+    "teen": 0.15,
+    "adult": 0.35
+   },
+   "cautions": [
+    "인종·민족 고정관념",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "a0a6cce7-cc13-4f7e-8a6d-4a872072edd5",
+   "appeal": "어떤 꼬마는 뭐든지 \"싫어!\"라고 해요. 정말 모든 것에 '싫어'라고 하면 어떻게 될까요?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "a0da523f-5288-47b9-b191-bf3dc85d1856",
+   "appeal": "옥수수밭을 메뚜기 떼가 공격해요! 통통 할머니는 메뚜기를 어떻게 물리칠까요?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "a1162ac5-ff97-47ac-b0a2-72a08728359e",
+   "appeal": "여러 시인의 짧은 공공 저작물 시 20편 모음. 한 편씩 골라 읽으며 마음에 드는 목소리를 찾아보자.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.45,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "a11b5494-b9f6-4c7a-8d41-1a361d2adb45",
+   "appeal": "앤드루 랭이 세계 곳곳에서 모은 요정 이야기 모음. 마법, 시험, 변신이 가득한 옛이야기를 골라 읽는 재미가 있다.",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.45,
+    "adult": 0.35
+   },
+   "cautions": [
+    "낡은 표현",
+    "폭력"
+   ]
+  },
+  {
+   "id": "a11cdaac-d856-48a9-9a4a-36be74fb79fb",
+   "appeal": "반딧불이처럼 빛나고 싶다면? 우리는 왜 반딧불이처럼 빛나지 못할까요?",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.25,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "a11e7812-a8df-421b-bded-d5b439f1ad86",
+   "appeal": "비행장에서 벌어진 수상한 사건에 하디 형제가 뛰어든다. 비행기 밀수의 비밀을 형제는 밝혀낼 수 있을까?",
+   "audience_fit": {
+    "child": 0.7,
+    "teen": 0.6,
+    "adult": 0.2
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "a126b8ed-e441-4af3-877c-8e4b045fba0e",
+   "appeal": "엄마는 힘세고 뭐든 할 수 있어요. 나닝도 엄마처럼 강해질 수 있을까요?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "a143e216-0bf4-465a-96a2-e070af6a4ea6",
+   "appeal": "신데렐라, 라푼젤의 원형이 담긴 가장 오래된 동화집 중 하나. 익숙한 이야기의 낯선 옛 모습을 만나 보자.",
+   "audience_fit": {
+    "child": 0.6,
+    "teen": 0.5,
+    "adult": 0.45
+   },
+   "cautions": [
+    "폭력",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "a15b7ef4-0654-45eb-9f3a-05bd75f40255",
+   "appeal": "양치질도 목욕도 싫은 로한. 누나 리야가 알려 준 비밀은 무엇일까요?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "a17bc117-42a5-4d27-b0c2-8fd88c2a4259",
+   "appeal": "이 책을 열지 마세요… 그림 작가가 자기 이야기 속으로 뛰어들어 부엉이에 대해 배우게 돼요!",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "a1a4bd8d-33cd-4135-b42b-aa7a639a97a4",
+   "appeal": "친절한 할아버지가 나를 여러 곳에 데려가 많은 것을 가르쳐 줘요. 오늘은 어디로 갈까요?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "a1c11c50-bfa8-4d8d-a377-5542cd0ce53d",
+   "appeal": "꽃과 나비가 가득한 정원에서 하루를 보내는 소녀. 정원에선 무엇을 만날 수 있을까요?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "a1c23e69-f997-4918-b1d4-94f2c1076065",
+   "appeal": "1887년 젊은 기자가 정신이상을 연기해 악명 높은 정신병원에 잠입했다. 열흘간 목격한 학대가 실제 개혁을 이끌었다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.65,
+    "adult": 0.7
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "a1c73964-ec60-44a4-a83f-57e4ce55fa2e",
+   "appeal": "네 살부터 춤추던 필리스 스피라. 그 첫걸음이 어디까지 이어졌을까요?",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.3,
+    "adult": 0.15
+   },
+   "cautions": []
+  },
+  {
+   "id": "a1ea2a52-ac59-4b5d-a3a7-e5322e6e44ce",
+   "appeal": "할아버지의 이야기를 좋아하는 콘톱은 언젠가 멋진 이야기꾼이 되고 싶어요. 늑대 소리에는 어떤 이야기가 숨어 있을까요?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "a221a6a0-2ea5-42fb-9e3a-fed7c7cbc63c",
+   "appeal": "런던에서 하숙하며 일하는 미리엄이 한 망명자와 가까워지며 자신의 생각과 감정을 끝없이 들여다본다. 의식의 흐름 기법의 선구적 연작 중 한 권.",
+   "audience_fit": {
+    "child": 0.01,
+    "teen": 0.2,
+    "adult": 0.6
+   },
+   "cautions": [
+    "매우 긴 분량"
+   ]
+  },
+  {
+   "id": "a241e129-4613-433d-b11f-7afe084e0559",
+   "appeal": "무엇이 또렷하게 보이고 무엇이 또렷하게 들리나요? 눈과 귀를 크게 열어 봐요.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "a2622c28-934f-4633-a5ee-92ca9967c905",
+   "appeal": "사미라와 무착의 아주 특별한 장보기를 따라가 봐요!",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "a264d6a2-f1dc-414c-911f-e730f1f166b6",
+   "appeal": "연기 자욱한 도시에 사는 공주와 뜻밖의 친구들. 함께 힘을 모아 집과 환경을 지킬 수 있을까요?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "a2672231-f9a6-4a38-a205-e546ea85aefc",
+   "appeal": "재치 있는 역설가 체스터턴이 세상을 이해할 가장 그럴듯한 답을 찾아가는 지적 여정을 들려준다.",
+   "audience_fit": {
+    "child": 0.01,
+    "teen": 0.2,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "a27f6249-641e-4aa5-a654-c35d14ad8040",
+   "appeal": "죽은 뒤 혜성과 경주하다 엉뚱한 천국 문에 도착한 스톰필드 선장. 트웨인이 사람들이 상상하는 천국을 유쾌하게 비튼다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.5,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "a292bb13-1651-40bf-a7aa-9d0fb0081e3f",
+   "appeal": "코감기에 걸렸지만 축구 대회에 나가야 하는 디비야. 친구들과 함께 경기를 끝까지 할 수 있을까요?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "a29a2241-24dc-46ad-955e-adf942a86f25",
+   "appeal": "모든 걸 알지만 아무것도 할 수 없는 사나이 혼 피셔. 권력자의 범죄 앞에서 진실을 아는 것이 무슨 소용일까?",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.5,
+    "adult": 0.7
+   },
+   "cautions": [
+    "폭력"
+   ]
+  }
+ ]
+}

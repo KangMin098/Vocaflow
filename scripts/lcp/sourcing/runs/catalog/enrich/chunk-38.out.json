@@ -1,0 +1,656 @@
+{
+ "items": [
+  {
+   "id": "1c94c32c-7884-4ea6-8e4b-eb500c24aba0",
+   "appeal": "아티초크는 어떻게 먹고, 청혼은 누가 먼저 해야 할까? 100년 전 미국 상류층의 사소한 규칙들이 오늘 읽으면 낯설고 웃기다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "1cb4c2c2-7ecb-4a2c-acd2-134653308d6c",
+   "appeal": "집을 떠나 멀리멀리 달려간 기차는 무엇을 보고, 다시 집을 찾아올 수 있을까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "1cb69563-ab44-4697-a596-59d4e02dbb36",
+   "appeal": "원숭이들이 먹는 우드애플이 너무 먹고 싶은 거북이. 나무도 못 타는 거북이는 어떤 꾀를 낼까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "1cbf967b-3f1c-47c9-8104-e7e59fa02399",
+   "appeal": "아빠를 도와 옥수수를 키우는 추누와 무누. 다 자라면 우리도 먹을 수 있을까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "1cd1c6ee-5c93-4bc9-9139-01e32e927fa2",
+   "appeal": "가뭄으로 개미 마을이 말라 간다. 작은 개미 두 마리가 물을 찾아 길을 나선다.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "1cd379bd-b320-4492-9d4d-c1c0105becb4",
+   "appeal": "가난한 과부와 다섯 아이가 작은 갈색 집에서 서로 기대며 버틴다. 생일 케이크 하나에도 온 가족이 머리를 맞대는 이야기.",
+   "audience_fit": {
+    "child": 0.7,
+    "teen": 0.5,
+    "adult": 0.4
+   },
+   "cautions": [
+    "낡은 표현"
+   ],
+   "known_for": [
+    {
+     "text": "고전 아동문학 시리즈",
+     "url": "https://en.wikipedia.org/wiki/Five_Little_Peppers_and_How_They_Grew"
+    }
+   ]
+  },
+  {
+   "id": "1ce37c8f-ed6d-433a-9e9a-0de892cd75c4",
+   "appeal": "마음은 말하기 어렵지만 날씨는 누구나 말할 수 있다. 오늘 내 마음속 날씨는 맑음일까, 폭풍일까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "1cec0dc8-7923-483d-8967-e146acb0a33b",
+   "appeal": "그림을 보며 세어 보고 말해 보자! 하나, 둘, 셋… 몇 개가 숨어 있을까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "1cf63216-373e-49a5-b26e-f6e30da4e688",
+   "appeal": "서커스를 보고 돌아온 베루의 머릿속엔 엄청나게 큰 생각이 가득하다. 무슨 일을 벌일까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "1d3197c3-f999-4120-be4b-5786163652ff",
+   "appeal": "엄마가 학교에 갔다는데 무슨 일일까? 엄마가 학교에 간 날 벌어진 이야기(힌디어).",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "1d3565b2-f5f8-4b29-a1b1-907e23ef76d4",
+   "appeal": "식민지 사람들은 왜 영국 왕에게 등을 돌렸을까? 미국 독립을 경제적 이해관계로 읽어 낸 역사가의 시선.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.35,
+    "adult": 0.55
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "1d775267-be15-4ae0-a272-b434ca60635d",
+   "appeal": "산속에서 우는 나무를 만난 세 아이. 나무는 왜 울고, 마을을 지키려면 무엇을 해야 할까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "1d819d6d-2649-4082-aeea-06095222bf88",
+   "appeal": "늘 바쁘던 엄마가 오늘은 게으름을 피우겠다고 선언했다! 그럼 집안일은 누가 하지?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "1d8bcba1-304b-4bc1-9d59-c82ab41f6bab",
+   "appeal": "사람들은 휠체어를 탄 소년을 보지만, 암바르에게는 사람들이 모르는 노래가 있다.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "1d912792-8686-461b-85ee-a446099f4f29",
+   "appeal": "현실과 비현실의 경계를 다룬 유령 이야기 열 편. 불을 끄고 들으면 등 뒤가 서늘해진다.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "1d9a8420-3692-46f4-b775-8ad266980f20",
+   "appeal": "아이스크림 한 입만 원했던 소년이 어떻게 아이스크림 두 개를 갖게 됐을까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "1da89fb7-f249-480f-b686-5f7d87a47704",
+   "appeal": "우리 고양이가 갑자기 이상해졌다! 고양이에게 무슨 일이 생긴 걸까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "1dbd3007-ecdf-4052-9377-66ffe7089432",
+   "appeal": "늘 환자를 돌보던 꼬마 치료사 닐람. 이번엔 누가, 무엇이 아플까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "1dd254e0-ab54-4877-9c6e-41dbf932bf6c",
+   "appeal": "작은 정령이 아이들을 건강하게 지키려고 먼 길을 떠난다. 무엇을 만나게 될까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "1df03511-774c-4ebd-af69-8ac534447bd6",
+   "appeal": "사알이 놀이터로 쓰던 낡은 차를 아빠가 버리겠다고 한다. 그 차를 지킬 방법이 있을까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "1df47e9e-63a0-412b-a96c-7d52d6eb8f6f",
+   "appeal": "앨프리드 노이스가 일본을 노래한 짧은 시. 같은 시를 여러 목소리로 비교해 듣는 재미가 있다.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "1e01a2b0-83b2-43a4-9fe0-db65244fc4d0",
+   "appeal": "사람들은 도무와 라무, 딱따구리가 비를 다시 부를 수 있다고 믿는다. 정말 춤으로 비가 올까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "1e062711-8fb1-4126-8f54-35ad274b0713",
+   "appeal": "새로 전학 온 여자아이. 반 친구들은 어떻게 다가가고, 그 아이는 어떤 친구일까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "1e0be41f-a477-4429-83fb-b9e0bb34de70",
+   "appeal": "가방이 도둑맞았는데 아무도 훔쳤다고 말하지 않는다. 마을 어른은 어떻게 범인을 찾을까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "1e45eee1-52e6-4ef9-9b3d-3b194baee521",
+   "appeal": "여름 별장에 든 첫날 밤, 계단에서 시체가 발견된다. 독신 숙모는 겁먹기는커녕 직접 범인을 쫓는다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.6,
+    "adult": 0.7
+   },
+   "cautions": [
+    "폭력",
+    "낡은 표현"
+   ],
+   "known_for": [
+    {
+     "text": "미국 추리소설 고전·영화화",
+     "url": "https://en.wikipedia.org/wiki/The_Circular_Staircase"
+    }
+   ]
+  },
+  {
+   "id": "1e49e9d9-38ce-4726-a14f-c883a82b49cf",
+   "appeal": "동굴인부터 산타클로스, 스파이와 아는 척 대장까지 — 리콕이 세상의 허세를 비틀어 웃기는 단편 모음.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.5,
+    "adult": 0.7
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "1e55b9f4-b28e-4324-ba20-9ec6f9143632",
+   "appeal": "겁이 많은 기차가 있대요! 터널도 다리도 무서운 기차는 끝까지 달릴 수 있을까?(힌디어)",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "1e61dd21-2722-4038-866f-5a96362fe7fb",
+   "appeal": "니나는 축구를 할 수 있어. 그럼 피터는 무엇을 할 수 있을까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "1e6962c5-b888-49db-866a-fe3d9b89fc32",
+   "appeal": "존 뮤어가 직접 걸으며 본 요세미티 계곡. 폭포와 화강암 절벽 앞에서 느낀 경이를 그대로 따라간다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "1e6a7c54-8e4e-45a4-b4f0-5d100ee44cfe",
+   "appeal": "엄마가 학교에 왔는데 메라도 선생님도 친구들도 다 사라졌다! 모두 어디 갔을까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "1e77a764-935a-4297-b571-1fe26dc74075",
+   "appeal": "정부가 지키는 버려진 건물 52채, 파남 시티. 그곳에는 어떤 옛이야기가 숨어 있을까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "1e80549d-c1ce-4874-ac5d-8b349227618b",
+   "appeal": "세계 곳곳의 아이들이 보보 삼촌을 그리는데 그림이 다 다르다. 삼촌은 진짜 어떻게 생겼을까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "1ee6a07b-cb32-45b8-8935-059b99e56199",
+   "appeal": "낮잠은 싫어! 기운이 넘치는 그리니가 달려 나간 날, 세상은 온통 초록빛이다.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "1ee6eeda-88bb-4143-9a07-b121054219e5",
+   "appeal": "선반 위 달콤한 재거리를 맛보려는 생쥐 두 마리. 온갖 방법을 다 써 보는데 성공할까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "1efd3b70-78f8-4dd4-90d7-748a5815e14a",
+   "appeal": "레바논 출신 청년 칼리드가 뉴욕으로 건너가 장사꾼, 시인, 예언자를 오간다. 동양과 서양 사이에서 길을 찾는 풍자 소설.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.35,
+    "adult": 0.6
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "1efee9ea-332a-49a0-931d-744d853c8b74",
+   "appeal": "포 작품집 제1권. 기괴한 사건과 논리적 추리를 오가며 공포와 이성이 부딪치는 순간을 보여 준다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.6,
+    "adult": 0.7
+   },
+   "cautions": [
+    "폭력",
+    "무거운 주제(죽음·자살·전쟁 등)",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "1f1283f9-7885-4ff9-9e2c-921ba70950a2",
+   "appeal": "돼지 포키가 텔루를 따라 학교에 왔다! 아이들과 선생님은 어떻게 할까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "1f21b1cb-427f-4312-95f8-94418993fc59",
+   "appeal": "꼬마 원숭이가 바나나를 찾으러 간다. 바나나는 어디에 있을까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "1f2f388c-ee98-4369-abf7-58db7dd332b7",
+   "appeal": "이 아이들에게는 오빠와 남동생이 있다. 이름이 뭘까? 무엇을 함께 할까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "1f3abaf1-a436-4952-ba79-1e478b4dfaff",
+   "appeal": "선생님께 혼난 소년. 그런데 이번엔 선생님이 소년에게서 한 가지를 배운다.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "1f3ba667-0ffb-4c88-b7c8-7b02e2e61a44",
+   "appeal": "우리 사람들을 만나 봐! 파푸아뉴기니의 여러 얼굴이 모두 한 가족이다.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "1f53d13f-9ac5-4d79-abd0-05a05de54b57",
+   "appeal": "온 가족이 집안일을 돕는다. 오늘은 무슨 특별한 날일까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "1f680091-3e0a-42ed-ba64-14d66997937c",
+   "appeal": "가난한 아난시는 부자 친구 토끼가 샘이 난다. 질투가 아난시를 어디로 끌고 갈까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "1f6ff3cf-eb28-4c50-9d1d-19940f06044a",
+   "appeal": "쉼표 하나로 뜻이 바뀐다면? 옛 영어 구두점 안내서로, 마침표·쉼표가 왜 거기 있는지 따져 본다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.35,
+    "adult": 0.45
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "1f7d6460-9f02-4742-a09a-bd5c8bf37a20",
+   "appeal": "호기심 많은 아이가 자기 집을 소개한다. 그런데 이 집은 누구의 집일까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "1f919bcd-33e1-46dd-93c3-b08fadd1ad27",
+   "appeal": "아누가 아빠에게서 제일 좋아하는 건 \"모\"래요. 모가 뭔지 알아?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "1fbba876-f747-41f9-8e3a-c7bdab12b82b",
+   "appeal": "동생 루키와 노는 건 즐겁지만, 가끔은 하모니카 소리가 듣고 싶다.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "1fd94b2e-19ec-406b-b80c-0a8483ee0c53",
+   "appeal": "우리는 어떻게 다른 사람을 도울까? 다른 사람은 나를 어떻게 도와줄까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "20494e6b-1052-4632-9af0-92af27c7a989",
+   "appeal": "이 다리는 누구 다리일까? 하나, 둘, 셋, 넷… 같이 세어 보자!",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "205fc3c2-ec5a-480b-9a22-b796b7be8a53",
+   "appeal": "기린 할아버지는 고층 빌딩을 짓는대. 그럼 우리 할아버지의 보물은 뭘까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "2060070a-a76f-475f-8ccb-5e1c9c9af9c1",
+   "appeal": "새 집을 찾는 생쥐. 동물 친구들이 집을 나눠 주겠다는데 딱 맞는 집이 있을까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "209412a6-c22a-4dea-9325-5db6a91e9b32",
+   "appeal": "할아버지는 보는 것마다 운율을 붙인다. 오늘은 어떤 재미있는 말놀이가 나올까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "20946dd3-cca0-449f-8425-e126167a1f8f",
+   "appeal": "아프리카 오지 원정과 영국 사교계를 오가며, 한 남자의 비밀 약속이 사랑과 명예를 시험한다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.35,
+    "adult": 0.55
+   },
+   "cautions": [
+    "낡은 표현",
+    "인종·민족 고정관념"
+   ]
+  },
+  {
+   "id": "20980ec1-df95-4035-af34-b95cc1a951a4",
+   "appeal": "양지와 러키는 좋아하는 게 다 다르다. 그래도 단짝 친구일 수 있을까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "209aa04e-9562-49f1-9081-51ea42626e2b",
+   "appeal": "기숙학교의 세 악동이 교사와 상급생을 꾀로 골탕 먹인다. 장난 뒤에는 제국 시대 소년들의 거친 성장기가 있다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.45,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현",
+    "인종·민족 고정관념",
+    "방언·고어 문체"
+   ]
+  },
+  {
+   "id": "209ac6fd-6a5c-4974-818d-3eff276478c1",
+   "appeal": "지도 한 장을 따라 아프리카 오지로 들어간 세 남자. 솔로몬 왕의 다이아몬드 광산은 정말 있을까?",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.65,
+    "adult": 0.6
+   },
+   "cautions": [
+    "인종·민족 고정관념",
+    "폭력",
+    "낡은 표현"
+   ],
+   "known_for": [
+    {
+     "text": "여러 차례 영화화",
+     "url": "https://en.wikipedia.org/wiki/King_Solomon%27s_Mines"
+    }
+   ]
+  },
+  {
+   "id": "20a0df01-2d91-4712-ba01-91d1f0037a30",
+   "appeal": "영성은 수도원이 아니라 지금 일상 속에 있다고 언더힐은 말한다. 바쁜 현대인을 위한 신앙 에세이.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.15,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "20d0f7ea-f9ad-43f2-b6a4-0afacf6af47d",
+   "appeal": "다카에 아르메니아 사람들이 살았다고? 방글라데시에 남은 낯선 문화의 흔적을 찾아가 보자.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "2109b5b8-3523-4096-b25c-233271594a7c",
+   "appeal": "구름은 하늘에 떠서 무엇을 할까? 구름이 우리에게 가져다주는 것들.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "21919f39-fd44-40fd-b3ae-20ad9effc21f",
+   "appeal": "선생님과 야외 활동을 나간 아이들이 쓰레기를 발견한다. 우리 동네를 지키려면 어떻게 해야 할까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  }
+ ]
+}

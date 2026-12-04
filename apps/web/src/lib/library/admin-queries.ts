@@ -22,6 +22,8 @@
 
 import type { SupabaseClient } from '@supabase/supabase-js'
 
+import type { RightsReview } from './rights-review'
+
 type AdminClient = SupabaseClient
 
 // ─────────────────────────────────────────────
@@ -112,6 +114,8 @@ export interface LibraryBookAdminRow {
    * 0/null = admin 검수·발행 작업 안 됨, N = N개 챕터 단어장 발행됨.
    */
   word_set_count: number | null
+  /** curation_metadata.rights_review — 권리 표지(scripts/lcp/rights-review/mark.mjs). 없으면 null. */
+  rights_review?: RightsReview | null
 }
 
 export type BookStatus =
@@ -190,7 +194,8 @@ export async function listAllAdminBooks(
         'word_count, chapter_count, reading_minutes, status, status_message, ' +
         'llm_cost_usd, copyright_safe_in_kr, published_at, created_at, updated_at, ' +
         'book_v_level, v_level_centroid_precise, cefr_band, cefrj_level, cefrj_confidence, ' +
-        'flesch_kincaid_grade, flesch_reading_ease, lexical_coverage',
+        'flesch_kincaid_grade, flesch_reading_ease, lexical_coverage, ' +
+        'rights_review:curation_metadata->rights_review',
     )
     .order('updated_at', { ascending: false })
 

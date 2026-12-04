@@ -1,0 +1,1236 @@
+{
+  "chunk": 3,
+  "exported_at": "2026-12-04T03:08:22.148Z",
+  "groups": [
+    {
+      "author": "C. E. Montague",
+      "books": [
+        {
+          "id": "41924395-7606-49f1-874f-052dca3b1480",
+          "title": "Disenchantment",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "c-e-montague/disenchantment",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "C. J. Cutcliffe Hyne",
+      "books": [
+        {
+          "id": "8d105fe1-e8ca-47d3-8dc9-cd04a5352ef8",
+          "title": "The Lost Continent",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "c-j-cutcliffe-hyne/the-lost-continent",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "C. Kay Scott",
+      "books": [
+        {
+          "id": "8cbc17bc-db68-445f-bca5-0336a488c081",
+          "title": "Blind Mice",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "c-kay-scott/blind-mice",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "C. S. Forester",
+      "books": [
+        {
+          "id": "0c1fe424-a493-4ab2-80ec-3cc419f71d89",
+          "title": "Brown on Resolution",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "c-s-forester/brown-on-resolution",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "80768980-b03a-4690-9104-916c4d65699c",
+          "title": "Payment Deferred",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "c-s-forester/payment-deferred",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "C. S. Lewis",
+      "books": [
+        {
+          "id": "087b1280-6279-4ff2-80b3-f201859ebec0",
+          "title": "Poetry",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "c-s-lewis/poetry",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Caedmon",
+      "books": [
+        {
+          "id": "7e26d97c-1dcc-445a-9df0-8d380c4cabd1",
+          "title": "Caedmon's Hymn",
+          "status": "done",
+          "source": "librivox",
+          "source_id": "157",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Camille Flammarion",
+      "books": [
+        {
+          "id": "ed604508-4084-4468-9c17-d83da925dda2",
+          "title": "Omega",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "camille-flammarion/omega/j-b-walker",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "j-b-walker",
+              "name": "J. B. Walker"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "Captain Charles Johnson",
+      "books": [
+        {
+          "id": "def38391-e0d5-4433-95bb-bd2bcd1ef9eb",
+          "title": "A General History of the Pirates",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "captain-charles-johnson/a-general-history-of-the-pirates",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Carey Rockwell",
+      "books": [
+        {
+          "id": "f7c5dbf6-067a-4257-9f78-103874d82c82",
+          "title": "Stand by for Mars!",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "carey-rockwell/stand-by-for-mars",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Carlo Collodi",
+      "books": [
+        {
+          "id": "3cf2be07-30f8-4563-9eee-0d5c819a4721",
+          "title": "The Adventures of Pinocchio",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "carlo-collodi/the-adventures-of-pinocchio",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "known_non_english_author"
+          ],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Carolyn Keene",
+      "books": [
+        {
+          "id": "0f3f78c6-9932-48f0-985e-e80bd646d121",
+          "title": "The Hidden Staircase",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "carolyn-keene/the-hidden-staircase",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "25dde68f-de3e-40a3-bb63-826899a81b8f",
+          "title": "The Mystery at Lilac Inn",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "carolyn-keene/the-mystery-at-lilac-inn",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "daaae684-7cab-4774-b208-49d118ca86f7",
+          "title": "The Bungalow Mystery",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "carolyn-keene/the-bungalow-mystery",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "f4a26990-5821-4937-9842-6ae9a3ab7120",
+          "title": "The Secret of the Old Clock",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "carolyn-keene/the-secret-of-the-old-clock",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Carolyn Wells",
+      "books": [
+        {
+          "id": "da6e8f8d-13c9-4c22-a068-a4452cffcbc4",
+          "title": "The Clue",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "carolyn-wells/the-clue",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Catherine Louisa Pirkis",
+      "books": [
+        {
+          "id": "105fe6db-b633-4f04-be8f-45ca198a54fa",
+          "title": "The Experiences of Loveday Brooke, Lady Detective",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "catherine-louisa-pirkis/the-experiences-of-loveday-brooke-lady-detective",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "be0352db-769c-4cb8-b877-f95fb06de1f6",
+          "title": "A Bride of a Summer’s Day",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "catherine-louisa-pirkis/a-bride-of-a-summers-day",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "f5e7806a-01b3-471d-83f9-88cf5e8d6cdf",
+          "title": "Short Fiction",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "catherine-louisa-pirkis/short-fiction",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Charles A. Lindbergh",
+      "books": [
+        {
+          "id": "ad857d0c-f031-4b4e-8755-0cbd2604a388",
+          "title": "“We”",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "charles-a-lindbergh/we",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Charles Babbage",
+      "books": [
+        {
+          "id": "449b66fa-a76c-4032-8b55-3184aba10965",
+          "title": "Passages from the Life of a Philosopher",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "charles-babbage/passages-from-the-life-of-a-philosopher",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Charles Beaumont",
+      "books": [
+        {
+          "id": "2d6c97dd-529e-432e-b6bd-2d139142e3da",
+          "title": "Short Fiction",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "charles-beaumont/short-fiction",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Charles Brockden Brown",
+      "books": [
+        {
+          "id": "d9db018f-1def-44f0-ac97-327bc3c92a60",
+          "title": "Wieland",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "charles-brockden-brown/wieland",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Charles Darwin",
+      "books": [
+        {
+          "id": "2454035d-caf8-4b08-aadf-801c86231e12",
+          "title": "The Voyage of the Beagle",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "charles-darwin/the-voyage-of-the-beagle",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "55047b82-8b2a-4b2d-84bf-ef3708126326",
+          "title": "The Origin of Species",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "charles-darwin/the-origin-of-species",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Charles Dickens",
+      "books": [
+        {
+          "id": "1731d183-51d6-4d8c-a329-dea3c69ab888",
+          "title": "The Pickwick Papers",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "charles-dickens/the-pickwick-papers",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "2a39e764-da98-46cd-9d46-a635505e0b57",
+          "title": "Bleak House",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "charles-dickens/bleak-house",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "44a9bfea-b649-4270-aad0-c149b775ab80",
+          "title": "Nicholas Nickleby",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "charles-dickens/nicholas-nickleby",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "47df007b-d2a4-4fe5-8778-a7689ca4f307",
+          "title": "Great Expectations",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "charles-dickens/great-expectations",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "69e78a72-d413-4ff8-ae7e-fcf5ab088947",
+          "title": "Hard Times",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "charles-dickens/hard-times",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "8aacb5c8-e831-429c-841f-93a01b2f0532",
+          "title": "Oliver Twist",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "charles-dickens/oliver-twist",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "91a099a7-240d-4e86-9492-4780746f99d6",
+          "title": "Our Mutual Friend",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "charles-dickens/our-mutual-friend",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "99987652-d8c9-44a3-b2ff-886fbcd2f87d",
+          "title": "Dombey and Son",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "charles-dickens/dombey-and-son",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "9a0b7d7d-3f3e-4119-bcac-5eca43eb93d1",
+          "title": "A Christmas Carol",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "charles-dickens/a-christmas-carol",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "a4fc7cd0-de0e-4de0-b572-3b95dbf3ca03",
+          "title": "Barnaby Rudge",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "charles-dickens/barnaby-rudge",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "b651a526-7637-44c0-925f-6a31b8428a8e",
+          "title": "The Old Curiosity Shop",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "charles-dickens/the-old-curiosity-shop",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "c777cc37-b96e-4eb5-a283-9e61ccf7178f",
+          "title": "A Tale of Two Cities",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "charles-dickens/a-tale-of-two-cities",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "ea6aaaf7-1e40-4ba5-90dd-fdd3ceb82b0a",
+          "title": "David Copperfield",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "charles-dickens/david-copperfield",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "ef857e37-0175-42a7-9bc0-d7d1464fdd53",
+          "title": "Little Dorrit",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "charles-dickens/little-dorrit",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "f3e9c571-aa34-488d-a869-e0037f184d38",
+          "title": "Martin Chuzzlewit",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "charles-dickens/martin-chuzzlewit",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Charles Kingsley",
+      "books": [
+        {
+          "id": "7dccdbf1-c572-481c-92a0-0e554bb3cbe5",
+          "title": "The Water-Babies",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "charles-kingsley/the-water-babies",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Charles Robert Maturin",
+      "books": [
+        {
+          "id": "8692d194-f6e3-4f64-9b28-914aef7d74f7",
+          "title": "Melmoth the Wanderer",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "charles-robert-maturin/melmoth-the-wanderer",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Charles W. Chesnutt",
+      "books": [
+        {
+          "id": "09b4432e-1b9c-44f6-bc72-f61f7bce618f",
+          "title": "The Marrow of Tradition",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "charles-w-chesnutt/the-marrow-of-tradition",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "88560d74-d9a0-44b9-a156-4f542f0a6ab9",
+          "title": "The Conjure Woman",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "charles-w-chesnutt/the-conjure-woman",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Charlotte Brontë",
+      "books": [
+        {
+          "id": "223cb8f9-99ab-49c2-bbcc-109a2cc3c258",
+          "title": "Jane Eyre: An Autobiography",
+          "status": "done",
+          "source": "gutenberg",
+          "source_id": "1260",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "67ee1828-3ab5-49df-94ce-efe19ac38fe4",
+          "title": "Villette",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "charlotte-bronte/villette",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "971cfc13-7fcf-4300-a96f-146fa86eef93",
+          "title": "Shirley",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "charlotte-bronte/shirley",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "f9023402-b7c5-4989-bc7b-98b9c8ae4f27",
+          "title": "Jane Eyre",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "charlotte-bronte/jane-eyre",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Charlotte Perkins Gilman",
+      "books": [
+        {
+          "id": "e5db93a5-ec35-4c72-99db-6744cc4d464d",
+          "title": "Women and Economics",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "charlotte-perkins-gilman/women-and-economics",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "f5014c04-23c1-48ab-9a3e-11d8148b21aa",
+          "title": "Herland",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "charlotte-perkins-gilman/herland",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "fa54c01a-b026-4349-9b80-05361cd92e51",
+          "title": "Moving the Mountain",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "charlotte-perkins-gilman/moving-the-mountain",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Christopher Marlowe",
+      "books": [
+        {
+          "id": "1f1e227c-f060-4542-a46f-36014d46f627",
+          "title": "Edward II",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "christopher-marlowe/edward-ii",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "bb91c90a-9296-47ff-b095-030763bef2f0",
+          "title": "The Tragical History of Doctor Faustus",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "christopher-marlowe/the-tragical-history-of-doctor-faustus",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "dd20d14a-449b-4daf-ae81-ff603a634311",
+          "title": "The Jew of Malta",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "christopher-marlowe/the-jew-of-malta",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Christopher Morley",
+      "books": [
+        {
+          "id": "95bdf006-d47b-4710-bbea-2c74de61fd0f",
+          "title": "Parnassus on Wheels",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "christopher-morley/parnassus-on-wheels",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "c3bf65d8-4d0d-44d5-a6c0-9f5b246edfca",
+          "title": "The Haunted Bookshop",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "christopher-morley/the-haunted-bookshop",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Cicely Hamilton",
+      "books": [
+        {
+          "id": "dda462e6-1353-4b12-8f94-6cef6dced6f1",
+          "title": "Theodore Savage",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "cicely-hamilton/theodore-savage",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "f9be463e-c982-4a37-93fb-8faa452a6f9a",
+          "title": "William—An Englishman",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "cicely-hamilton/william-an-englishman",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Cicero",
+      "books": [
+        {
+          "id": "69d131ca-b236-4b23-ae3e-cc4a57b3114c",
+          "title": "Tusculan Disputations",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "cicero/tusculan-disputations/c-d-yonge",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "c-d-yonge",
+              "name": "C. D. Yonge"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "Clara Reeve",
+      "books": [
+        {
+          "id": "f1ef9c2a-df03-418c-9986-ca5cabfb82ff",
+          "title": "The Old English Baron",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "clara-reeve/the-old-english-baron",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Clarence Edgar Edwords",
+      "books": [
+        {
+          "id": "458f69ea-89e6-423b-ab1f-b373638a5912",
+          "title": "Bohemian San Francisco",
+          "status": "done",
+          "source": "librivox",
+          "source_id": "657",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Clark Ashton Smith",
+      "books": [
+        {
+          "id": "eb7437e6-03e3-41f8-8bf7-33081ccac93b",
+          "title": "Short Fiction",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "clark-ashton-smith/short-fiction",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Claude McKay",
+      "books": [
+        {
+          "id": "5fababd0-3f4f-4f70-a50f-3208114c32cd",
+          "title": "Banjo",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "claude-mckay/banjo",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "df52dd93-f6f5-4b06-9329-f12086ce3058",
+          "title": "Home to Harlem",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "claude-mckay/home-to-harlem",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Clifford D. Simak",
+      "books": [
+        {
+          "id": "0befaa97-f0dc-4880-9c24-8d5e756e819c",
+          "title": "Short Fiction",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "clifford-d-simak/short-fiction",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Compton Mackenzie",
+      "books": [
+        {
+          "id": "2d46ed1a-1318-4363-9b00-7b6a8a016db7",
+          "title": "Sinister Street",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "compton-mackenzie/sinister-street",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Confucius 孔子",
+      "books": [
+        {
+          "id": "aa79e2d6-2390-4614-b146-283b12f87f60",
+          "title": "Sayings of Confucius",
+          "status": "done",
+          "source": "librivox",
+          "source_id": "280",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Constance Holme",
+      "books": [
+        {
+          "id": "84adf6d6-e05c-476c-a8bf-21c1e690bdb1",
+          "title": "The Splendid Fairing",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "constance-holme/the-splendid-fairing",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Cordwainer Smith",
+      "books": [
+        {
+          "id": "7a197990-3087-4276-b344-753cd7eccae6",
+          "title": "Short Fiction",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "cordwainer-smith/short-fiction",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "D. H. Lawrence",
+      "books": [
+        {
+          "id": "0b5c277c-e3df-457f-ae92-865430e1c1bc",
+          "title": "Sons and Lovers",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "d-h-lawrence/sons-and-lovers",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "16bd45ec-7c44-45a4-98d5-e32e0ec2d8ad",
+          "title": "Women in Love",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "d-h-lawrence/women-in-love",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "78c6002c-046c-4611-a10b-0f73c948ad5c",
+          "title": "Lady Chatterley’s Lover",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "d-h-lawrence/lady-chatterleys-lover",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "c0cc57a6-14f9-4869-b912-6f112810f90d",
+          "title": "The Rainbow",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "d-h-lawrence/the-rainbow",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "ecff8cf5-f72f-4cf5-a579-d4fea1008b72",
+          "title": "The Lost Girl",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "d-h-lawrence/the-lost-girl",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Daisy Ashford",
+      "books": [
+        {
+          "id": "aeb749b3-6eb3-4d7a-ba1e-1ff8dcaac166",
+          "title": "The Young Visiters",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "daisy-ashford/the-young-visiters",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Daniel Defoe",
+      "books": [
+        {
+          "id": "11499f35-d73b-4c86-bfd4-670513817b0a",
+          "title": "A Journal of the Plague Year",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "daniel-defoe/a-journal-of-the-plague-year",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "99e8536e-d85b-464d-9ddd-d9e9f19e3671",
+          "title": "Moll Flanders",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "daniel-defoe/moll-flanders",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "a57d7964-4319-4696-a0af-5cde3a745542",
+          "title": "The Life and Adventures of Robinson Crusoe",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "daniel-defoe/the-life-and-adventures-of-robinson-crusoe",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    }
+  ]
+}

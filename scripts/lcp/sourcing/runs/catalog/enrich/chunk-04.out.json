@@ -1,0 +1,721 @@
+{
+ "items": [
+  {
+   "id": "1783651a-fe68-4541-8b5c-9ce7e203a42c",
+   "appeal": "의사는 자연사라 했지만 윔지 경은 믿지 않는다. 흔적 없는 살인은 어떻게 가능했을까.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.6
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "178ddfd4-09c6-40c3-8d80-fb32548bcd6d",
+   "appeal": "숨겨진 금을 찾아 서부로 간 하디 형제 — 광산과 악당의 모험.",
+   "audience_fit": {
+    "child": 0.7,
+    "teen": 0.45,
+    "adult": 0.15
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "17aa4eeb-9d52-455e-a106-3a78abc5da05",
+   "appeal": "목사의 딸 엘프리드에게 다가온 두 남자 — 그녀의 선택이 비극을 부른다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "17ab18fa-29e0-4d68-a0ff-d8e32046f3e7",
+   "appeal": "「사월은 가장 잔인한 달」 — 전쟁 뒤 부서진 세계를 조각난 목소리로 엮은 시.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "17ce5d4a-cede-4f97-90e6-2e7eadb10b98",
+   "appeal": "4차원에서 온 종족이 영국 정치를 슬그머니 장악한다 — 콘래드와 포드의 풍자 SF.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "18293988-775e-4e5d-898a-e81641b4f865",
+   "appeal": "묘지에서 잠든 사이 얼굴이 낯선 죽은 자의 얼굴로 바뀌었다. 그는 여전히 그 자신인가.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.5
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "184d0bcd-9062-4f25-a2e3-8c5b8a9500cb",
+   "appeal": "인디애나 시골 학교에 부임한 젊은 교사 — 거친 학생들을 이길 수 있을까.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.4,
+    "adult": 0.4
+   },
+   "cautions": [
+    "방언·고어 문체"
+   ]
+  },
+  {
+   "id": "184d67ba-3c0e-48ab-b0d0-e4f42fa43c8d",
+   "appeal": "억울하게 감옥에 갇힌 지 14년, 탈옥한 에드몽 당테스가 복수를 시작한다.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.75,
+    "adult": 0.75
+   },
+   "cautions": [
+    "매우 긴 분량",
+    "폭력"
+   ],
+   "known_for": [
+    {
+     "text": "여러 차례 영화·드라마화",
+     "url": "https://en.wikipedia.org/wiki/The_Count_of_Monte_Cristo"
+    }
+   ]
+  },
+  {
+   "id": "18716d46-26c9-412e-9c36-9b0d8aecc840",
+   "appeal": "수호천사가 신을 의심하고 파리에서 반란을 모의한다 — 아나톨 프랑스의 풍자.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.55
+   },
+   "cautions": [
+    "종교적 내용"
+   ]
+  },
+  {
+   "id": "18897688-aed0-41f0-a79a-6088133f4145",
+   "appeal": "눈 덮인 클론다이크에서 금광꾼과 원주민의 생존 — 잭 런던 첫 단편집.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": [
+    "인종·민족 고정관념",
+    "폭력"
+   ]
+  },
+  {
+   "id": "18ca23be-1613-4279-820d-b0d69984e511",
+   "appeal": "제정 러시아 시골 부대의 젊은 장교 — 환멸과 결투로 치닫는 이야기.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.55
+   },
+   "cautions": [
+    "폭력",
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "18cdd346-b649-4943-b362-f6910d0564bc",
+   "appeal": "아프리카 깊은 곳, 2,000년을 살며 연인을 기다린 여왕 「그녀」를 찾아서.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.55,
+    "adult": 0.5
+   },
+   "cautions": [
+    "인종·민족 고정관념",
+    "폭력"
+   ]
+  },
+  {
+   "id": "18e368e5-65be-4d4b-bd3c-4db8246115e1",
+   "appeal": "세 살에 그리스어를 배운 신동이 스무 살에 무너졌다 — 밀이 직접 쓴 회복의 기록.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.25,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "190b8203-60c8-4f9a-b11e-16b69f8cd64d",
+   "appeal": "마들렌 한 조각에서 쏟아지는 어린 시절 — 기억으로 쓴 거대한 의식의 소설.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.45
+   },
+   "cautions": [
+    "매우 긴 분량",
+    "성적 내용"
+   ]
+  },
+  {
+   "id": "190deb50-0e4e-4cb2-937e-d278a12391ea",
+   "appeal": "형과 함께 배를 타고 강을 일주일 내려가며 자연과 우정, 삶을 사색한다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.15,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "1962b7d1-9f2a-4ee4-b242-b42d70b44dca",
+   "appeal": "러시아 귀족으로 태어나 아나키스트가 된 크로폿킨 — 감옥 탈출까지 담긴 회고록.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.5
+   },
+   "cautions": [
+    "매우 긴 분량"
+   ]
+  },
+  {
+   "id": "1971687e-4502-4414-a10d-1ee373cebe3a",
+   "appeal": "한 저택의 가족이 차례로 살해된다 — 밴스는 남은 이들 중 범인을 찾아야 한다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.55
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "19a5685d-2c7f-4b77-9a2f-52a6c30c1890",
+   "appeal": "기숙학교의 공주 같던 세라가 하루아침에 고아 하녀가 된다. 상상력으로 버티는 소녀.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.5,
+    "adult": 0.3
+   },
+   "cautions": [
+    "인종·민족 고정관념"
+   ],
+   "known_for": [
+    {
+     "text": "여러 차례 영화화",
+     "url": "https://en.wikipedia.org/wiki/A_Little_Princess"
+    }
+   ]
+  },
+  {
+   "id": "19d1a937-6f48-4326-9160-a7ec7e2d33f0",
+   "appeal": "아랍 반란을 이끈 영국 장교의 사막 전쟁 — 「아라비아의 로렌스」 본인의 기록.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.25,
+    "adult": 0.5
+   },
+   "cautions": [
+    "매우 긴 분량",
+    "폭력",
+    "인종·민족 고정관념"
+   ]
+  },
+  {
+   "id": "1a07f06a-3214-410b-b8db-a4d5cc8e3338",
+   "appeal": "밭 갈기, 포도, 양봉 — 농사를 시로 가르친 베르길리우스.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.3
+   },
+   "cautions": [
+    "방언·고어 문체"
+   ]
+  },
+  {
+   "id": "1a1c013c-0a7a-49a5-b44e-9284c7900e99",
+   "appeal": "사랑 때문에 미쳐 버린 기사 오를란도, 마녀·괴물·달까지 가는 기사 모험.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.25,
+    "adult": 0.35
+   },
+   "cautions": [
+    "매우 긴 분량",
+    "폭력"
+   ]
+  },
+  {
+   "id": "1a4df06b-3cee-4888-942a-c91a91c9b2ca",
+   "appeal": "과부가 이탈리아에서 젊은 남자와 결혼하자 영국 시댁이 「구하러」 간다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.55
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "1a56eea1-14bb-4f82-94fb-4eed789d08c7",
+   "appeal": "미국 독립전쟁 중 정체를 숨긴 첩자 하비 버치 — 그는 누구 편인가.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.4,
+    "adult": 0.4
+   },
+   "cautions": [
+    "방언·고어 문체",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "1a5872b9-e10e-4370-865c-49b0feb84abf",
+   "appeal": "처형 직전의 이야기꾼 카이 룽이 이야기로 목숨을 잇는다 — 정중한 문체의 우화.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.45
+   },
+   "cautions": [
+    "인종·민족 고정관념"
+   ]
+  },
+  {
+   "id": "1ae03aad-9bb5-4f7f-a1c1-985393e7d12e",
+   "appeal": "피렌체에서 다시 만난 젊은 날의 기억과 중년 남자의 늦은 사랑.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.15,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "1ae08380-bf26-460b-8619-98b91155378d",
+   "appeal": "러시아 사창가 여성들의 삶을 정면으로 그린 소설.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.05,
+    "adult": 0.4
+   },
+   "cautions": [
+    "성적 내용",
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "1b43289d-e147-4aea-9d9c-6d456d8a6816",
+   "appeal": "할렘 르네상스 작가 넬라 라슨의 짧은 소설들 — 계급과 인종의 미묘한 경계.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": [
+    "인종·민족 고정관념"
+   ]
+  },
+  {
+   "id": "1b81ff75-0ae6-4416-b72f-9b1187630f23",
+   "appeal": "토론토 거리의 기묘한 집, 죽은 삼촌과의 만남 — 19세기 캐나다의 괴기 단편들.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "1b879218-2e8c-43f0-857b-fe7bc4a4ffd3",
+   "appeal": "어디에도 속하지 못하는 혼혈 여성 헬가의 방황 — 그녀가 찾는 곳은 있을까.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.55
+   },
+   "cautions": [
+    "인종·민족 고정관념",
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "1c0e9f40-c978-4fe6-aee0-0ba94ad7f24d",
+   "appeal": "결혼한 여인 오로라에게 숨겨진 과거와 살인 — 빅토리아 선정 소설.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "1c66680a-cbf1-406d-ab8f-07d593098cc5",
+   "appeal": "대학가 청년 버트럼을 둘러싼 사람들의 은근한 애착 — 조용한 풍속 소설.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.15,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "1c74a39d-b65e-4956-bdd9-84d49b3211fd",
+   "appeal": "샤누는 엄마 품엔 너무 크고 혼자 학교 가기엔 너무 작아요. 그럼 샤누는 얼마만 할까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "1c932257-dc69-4fcf-8a2d-674f188e390f",
+   "appeal": "중국 곳곳에서 만난 사람들을 짧게 스케치한 여행 기록.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.25,
+    "adult": 0.5
+   },
+   "cautions": [
+    "인종·민족 고정관념"
+   ]
+  },
+  {
+   "id": "1c96ba8a-0a80-4f9b-bc26-af1d375f31c6",
+   "appeal": "신사 도둑 뤼팽, 감옥에서도 훔칠 수 있을까? 첫 등장 단편들.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.65,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "1caadae0-4d18-4cf3-9d24-c7d8c01afba9",
+   "appeal": "가난한 집 딸 애그니스가 가정교사가 되어 버릇없는 아이들과 씨름한다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "1cc5bad5-acd2-434b-8679-111be2b95a66",
+   "appeal": "지진에 갈라진 땅속으로 떨어진 도로시, 다시 마법사를 만난다.",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.3,
+    "adult": 0.15
+   },
+   "cautions": []
+  },
+  {
+   "id": "1ce101d1-9d2e-4a8e-8166-f18eb2fee1dd",
+   "appeal": "신의 사랑은 왜 벌을 포함하는가 — 맥도널드의 묵상 설교.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.3
+   },
+   "cautions": [
+    "종교적 내용"
+   ]
+  },
+  {
+   "id": "1cf8d58e-62d8-48d9-a967-7193027af012",
+   "appeal": "거울 속 세계로 간 앨리스, 체스판 위에서 여왕이 되려 한다.",
+   "audience_fit": {
+    "child": 0.75,
+    "teen": 0.6,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "1d0f45b1-7e25-45ce-87d8-239e3c5d2a25",
+   "appeal": "한 장짜리 짧은 신약 서신 — 거짓 교사들을 경고한다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.2
+   },
+   "cautions": [
+    "종교적 내용",
+    "방언·고어 문체"
+   ]
+  },
+  {
+   "id": "1d1c3ecc-a38c-4c5a-9796-e62fcf986b66",
+   "appeal": "영국 시골길과 새소리, 그리고 전쟁 — 전사한 시인의 조용한 시.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "1d4f56c8-0cd6-4e18-8893-45a32df0b070",
+   "appeal": "소설 속 사랑을 꿈꾼 시골 의사의 아내 엠마 — 현실과 꿈의 간극이 그녀를 무너뜨린다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.6
+   },
+   "cautions": [
+    "성적 내용",
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "1d511e64-232c-4494-af9f-f65f6467e0dc",
+   "appeal": "존경받는 의사 지킬과 그 집을 드나드는 흉측한 하이드 — 한 사람 안의 선과 악.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.75,
+    "adult": 0.75
+   },
+   "cautions": [
+    "폭력",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "1d6373cf-2069-4e7e-8a30-2af68d621c46",
+   "appeal": "피부를 하얗게 만드는 기계가 나오자 미국의 인종 질서가 엉망이 된다 — 날카로운 풍자.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": [
+    "인종·민족 고정관념",
+    "폭력"
+   ]
+  },
+  {
+   "id": "1d63bde2-feed-4b47-bd12-10ed027b6478",
+   "appeal": "억압적인 목사 아버지 아래서 자란 어니스트 — 빅토리아 가정의 위선을 풍자한다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.5
+   },
+   "cautions": [
+    "매우 긴 분량"
+   ]
+  },
+  {
+   "id": "1d8e8ab0-51bc-4809-8576-9a12e13c066b",
+   "appeal": "어떤 일에도 기쁜 점을 찾는 고아 폴리애나 — 무뚝뚝한 이모와 마을을 바꾼다.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.4,
+    "adult": 0.25
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "1d97bcd5-defd-4d0e-ad91-25ca0efcf3ef",
+   "appeal": "사회주의·아나키즘·생디칼리슴 — 더 자유로운 사회로 가는 길은 무엇인가.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.15,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "1db94a1f-e92b-4dbf-b260-057561a4c823",
+   "appeal": "짧은 이야기 한 편마다 교훈 하나 — 이솝 우화 25편.",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.3,
+    "adult": 0.25
+   },
+   "cautions": []
+  },
+  {
+   "id": "1dd6bdd7-9d5c-4ee0-acf6-4e42d96e2005",
+   "appeal": "1차대전 러시아 전선의 야전병원 — 사랑과 죽음 사이의 영국 청년.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.25,
+    "adult": 0.45
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "1e0eb704-263a-4413-a0f0-90da40cfa5f2",
+   "appeal": "「나는 생각한다, 그러므로 나는 존재한다」 — 모든 것을 의심한 끝에 남는 것.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "1e143e03-8d09-43cf-b33e-819367fe716c",
+   "appeal": "마을이 버린 여인 캐리를 변호하는 시골 목사 — 체면과 연민의 대립.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.4
+   },
+   "cautions": [
+    "매우 긴 분량"
+   ]
+  },
+  {
+   "id": "1e60c909-a382-40a5-b74b-238b61dfd9e4",
+   "appeal": "혁명가를 경찰에 넘긴 러시아 학생 라주모프 — 죄책감은 그를 어디로 몰아갈까.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.25,
+    "adult": 0.55
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "1e8ae2eb-6df5-4cad-a34f-0b38a4abba6c",
+   "appeal": "일상에서 예술까지 — 해즐릿이 거침없이 쓴 날카로운 수필들.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.15,
+    "adult": 0.4
+   },
+   "cautions": [
+    "방언·고어 문체"
+   ]
+  },
+  {
+   "id": "1efbbbaa-6dc9-4d7c-a703-259995c79364",
+   "appeal": "건지섬 어부 질리아트가 사랑을 얻으려 난파선의 엔진을 홀로 건져 내려 한다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.5
+   },
+   "cautions": [
+    "매우 긴 분량"
+   ]
+  },
+  {
+   "id": "1f010c99-e7ab-4b28-960f-662064795bd4",
+   "appeal": "수표 도둑 누명을 쓴 가난한 목사 — 바셋셔 연대기의 마지막 이야기.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.45
+   },
+   "cautions": [
+    "매우 긴 분량"
+   ]
+  },
+  {
+   "id": "1f1e227c-f060-4542-a46f-36014d46f627",
+   "appeal": "총신 개버스턴에게 빠진 왕 에드워드 2세 — 귀족들의 반란과 처참한 몰락.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.25,
+    "adult": 0.45
+   },
+   "cautions": [
+    "방언·고어 문체",
+    "폭력"
+   ]
+  },
+  {
+   "id": "1f2d88b2-c27b-4fc2-84ad-19e7fb75dd71",
+   "appeal": "오만한 다아시와 편견에 찬 엘리자베스 — 첫인상이 틀렸음을 인정하기까지.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.6,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "1fcd09b1-547c-4a8e-9052-e88a8eda438e",
+   "appeal": "빅토리아 시대 영국의 소소한 사건들을 담은 트롤럽의 단편.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.15,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "1ffe4733-3e5e-4f13-a52b-7a84b3280116",
+   "appeal": "전학 온 소녀가 기숙학교의 인기 여학생이 되기까지 — 우정과 경쟁.",
+   "audience_fit": {
+    "child": 0.6,
+    "teen": 0.45,
+    "adult": 0.15
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "2019f220-111e-475e-a1b5-9b5341719e10",
+   "appeal": "바이킹 시대 왕좌를 노린 영웅 스튀르비외른 — 강하지만 비극으로 향한다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.4
+   },
+   "cautions": [
+    "방언·고어 문체",
+    "폭력"
+   ]
+  },
+  {
+   "id": "203898ed-3ef0-4535-a4a2-d4462ec83309",
+   "appeal": "스페인어로 읽는 이솝 우화 — 짧은 이야기마다 하나의 교훈.",
+   "audience_fit": {
+    "child": 0.6,
+    "teen": 0.3,
+    "adult": 0.25
+   },
+   "cautions": []
+  }
+ ]
+}

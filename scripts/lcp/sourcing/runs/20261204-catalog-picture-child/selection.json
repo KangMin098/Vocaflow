@@ -1,0 +1,83 @@
+{
+  "picks": [
+    {
+      "key": "fifi and teddy|",
+      "why": "피피가 가장 아끼는 갈색 곰 인형 테디가 사라졌다! 테디는 어디로 갔을까? — Book Dash 그림책(CC BY 4.0), 초등 저학년 낭독 분량.",
+      "rights_basis": {
+        "author": "Book Dash",
+        "author_death_year": null,
+        "death_year_source_url": "",
+        "license": "CC BY 4.0",
+        "source_url": "https://bookdash.org/books/fifi-and-teddy/",
+        "translator": null
+      },
+      "cautions": []
+    },
+    {
+      "key": "hugs in the city|",
+      "why": "이 아이는 질리. 오늘 질리는 동네 고양이 거의 전부를 안아 주었다! 마지막 고양이도 안을 수 있을까? — Book Dash 그림책(CC BY 4.0), 초등 저학년 낭독 분량.",
+      "rights_basis": {
+        "author": "Book Dash",
+        "author_death_year": null,
+        "death_year_source_url": "",
+        "license": "CC BY 4.0",
+        "source_url": "https://bookdash.org/books/hugs-in-the-city/",
+        "translator": null
+      },
+      "cautions": []
+    },
+    {
+      "key": "sleepy mr sloth|",
+      "why": "나무 타기도 잘하고 매달리기도 잘하지만 나무늘보 씨가 제일 좋아하는 건 바로 잠! — Book Dash 그림책(CC BY 4.0), 초등 저학년 낭독 분량.",
+      "rights_basis": {
+        "author": "Book Dash",
+        "author_death_year": null,
+        "death_year_source_url": "",
+        "license": "CC BY 4.0",
+        "source_url": "https://bookdash.org/books/sleepy-mr-sloth/",
+        "translator": null
+      },
+      "cautions": []
+    },
+    {
+      "key": "let s have an inside day|",
+      "why": "비 오는 날이 신나는 날이 될 수 없다고 누가 그래? 집 안에서 보내는 신나는 하루! — Book Dash 그림책(CC BY 4.0), 초등 저학년 낭독 분량.",
+      "rights_basis": {
+        "author": "Book Dash",
+        "author_death_year": null,
+        "death_year_source_url": "",
+        "license": "CC BY 4.0",
+        "source_url": "https://bookdash.org/books/lets-have-an-inside-day/",
+        "translator": null
+      },
+      "cautions": []
+    },
+    {
+      "key": "walking together|",
+      "why": "보건소까지 걸어가는 길이 꼭 지루할 필요는 없다. 가는 길에 만나는 신기한 것들을 함께 찾아보자. — Book Dash 그림책(CC BY 4.0), 초등 저학년 낭독 분량.",
+      "rights_basis": {
+        "author": "Book Dash",
+        "author_death_year": null,
+        "death_year_source_url": "",
+        "license": "CC BY 4.0",
+        "source_url": "https://bookdash.org/books/walking-together/",
+        "translator": null
+      },
+      "cautions": []
+    }
+  ],
+  "runners_up": [
+    {
+      "key": "baby babble|",
+      "title": "Baby Babble",
+      "reason": "영아 대상 — 초등학생에겐 너무 쉽다"
+    },
+    {
+      "key": "hello baby|",
+      "title": "Hello Baby",
+      "reason": "영아 대상"
+    }
+  ],
+  "overrode_rank": true,
+  "override_reason": "동점 상위 GDL 행은 책 단위 라이선스가 후보에 비어 있어(행 license 공란) CC BY 4.0 이 명시된 Book Dash 를 골랐고, 영아용은 뺐다"
+}

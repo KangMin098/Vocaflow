@@ -1,0 +1,1327 @@
+{
+  "chunk": 13,
+  "exported_at": "2026-12-04T03:08:22.154Z",
+  "groups": [
+    {
+      "author": "Noah Brooks",
+      "books": [
+        {
+          "id": "3a3fb282-c494-4323-abd3-17f030ff4654",
+          "title": "Our Baseball Club and How It Won the Championship",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "noah-brooks/our-baseball-club-and-how-it-won-the-championship",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Noël Coward",
+      "books": [
+        {
+          "id": "761a7310-76a9-47c5-bdc9-720c01cd124a",
+          "title": "The Vortex",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "noel-coward/the-vortex",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Norbert Jacques",
+      "books": [
+        {
+          "id": "9aca6be0-2bb0-43cc-82ab-4b3555ef81d5",
+          "title": "Dr. Mabuse, the Gambler",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "norbert-jacques/dr-mabuse-the-gambler/lilian-a-clare",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "lilian-a-clare",
+              "name": "Lilian A. Clare"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "Norman Angell",
+      "books": [
+        {
+          "id": "441730cc-7b87-46f6-bcde-b48411e9bddf",
+          "title": "The Great Illusion",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "norman-angell/the-great-illusion",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "O. Henry",
+      "books": [
+        {
+          "id": "b1a11997-f0ee-4f40-9f10-803b7406786b",
+          "title": "Short Fiction",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "o-henry/short-fiction",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Octave Mirbeau",
+      "books": [
+        {
+          "id": "88810ebb-0a63-494b-b737-b90af53a405e",
+          "title": "Calvary",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "octave-mirbeau/calvary/louis-rich",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "louis-rich",
+              "name": "Louis Rich"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "Okakura Kakuzō",
+      "books": [
+        {
+          "id": "ea8c7165-3cdd-47ee-bcc2-51f60a07127d",
+          "title": "The Book of Tea",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "okakura-kakuzo/the-book-of-tea",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Olaf Stapledon",
+      "books": [
+        {
+          "id": "b9c22d90-aef0-4bcc-a09a-abca31936a15",
+          "title": "Last and First Men",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "olaf-stapledon/last-and-first-men",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Olaudah Equiano",
+      "books": [
+        {
+          "id": "5f8ab029-3da0-4488-9a8c-dcfd8ebaf08a",
+          "title": "The Interesting Narrative of the Life of Olaudah Equiano",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "olaudah-equiano/the-interesting-narrative-of-the-life-of-olaudah-equiano",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Oliver Goldsmith",
+      "books": [
+        {
+          "id": "a9804c72-d10c-45cd-8878-c970c124800d",
+          "title": "The Vicar of Wakefield",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "oliver-goldsmith/the-vicar-of-wakefield",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "dc9e56c7-b537-4f55-94e7-ea718aa22b8e",
+          "title": "She Stoops to Conquer",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "oliver-goldsmith/she-stoops-to-conquer",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Oliver La Farge",
+      "books": [
+        {
+          "id": "5b8bcb64-67f6-4121-a3c4-9100b7e230e8",
+          "title": "Laughing Boy",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "oliver-la-farge/laughing-boy",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Omar Khayyám",
+      "books": [
+        {
+          "id": "d270cca7-3a61-4f8b-aaa4-81bfe857961d",
+          "title": "The Rubáiyát of Omar Khayyám",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "omar-khayyam/the-rubaiyat-of-omar-khayyam/edward-fitzgerald",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "edward-fitzgerald",
+              "name": "Edward Fitzgerald"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "Oscar Wilde",
+      "books": [
+        {
+          "id": "0718dbde-54ab-450b-ac22-40bf38d4e31c",
+          "title": "The Importance of Being Earnest",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "oscar-wilde/the-importance-of-being-earnest",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "16357906-72d5-461c-81d8-7b4754adbeb9",
+          "title": "Poetry",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "oscar-wilde/poetry",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "3e5bbe98-8e96-4b7f-b582-b63342f70516",
+          "title": "The Picture of Dorian Gray",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "oscar-wilde/the-picture-of-dorian-gray",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "4fe5c53c-e5ef-41fd-9183-92b59f704306",
+          "title": "An Ideal Husband",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "oscar-wilde/an-ideal-husband",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "58f544bd-9240-4966-a731-3fe0d36a7a9d",
+          "title": "Children’s Stories",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "oscar-wilde/childrens-stories",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "71469ebc-1db1-42bd-a754-23317af0d2ef",
+          "title": "Lady Windermere’s Fan",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "oscar-wilde/lady-windermeres-fan",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "73fcdf77-d7c4-4010-a8d9-ddc360be9692",
+          "title": "A Woman of No Importance",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "oscar-wilde/a-woman-of-no-importance",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "a0da7ec0-e12a-414e-b14a-8e976d8b6f6f",
+          "title": "Lord Arthur Savile’s Crime and Other Stories",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "oscar-wilde/lord-arthur-saviles-crime-and-other-stories",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Ovid",
+      "books": [
+        {
+          "id": "d326a584-94b1-4342-8e9d-4bd7302f7a5a",
+          "title": "Metamorphoses",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "ovid/metamorphoses/various-translators",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug",
+            "known_non_english_author"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "various-translators",
+              "name": "Various Translators"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "Owen Johnson",
+      "books": [
+        {
+          "id": "ee7c3a82-2c56-428d-aa98-bde034d6f8c6",
+          "title": "Stover at Yale",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "owen-johnson/stover-at-yale",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Owen Wister",
+      "books": [
+        {
+          "id": "6e929da8-4af7-4c58-a907-360e9446115c",
+          "title": "The Virginian",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "owen-wister/the-virginian",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "P. G. Wodehouse",
+      "books": [
+        {
+          "id": "05f4a790-fe26-4172-a405-94aa8a8b0432",
+          "title": "A Damsel in Distress",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "p-g-wodehouse/a-damsel-in-distress",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "0ee656a7-5190-44b3-a8ac-99acbf4e68fe",
+          "title": "The Small Bachelor",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "p-g-wodehouse/the-small-bachelor",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "2888b882-f463-4fdb-8320-bd85e60965d9",
+          "title": "Mr. Mulliner Stories",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "p-g-wodehouse/mr-mulliner-stories",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "2af57f8f-e0e4-4f0e-80fa-c969c77f67ad",
+          "title": "A Prefect’s Uncle",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "p-g-wodehouse/a-prefects-uncle",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "30eb9375-3325-4b70-b866-fcd1b78ebdce",
+          "title": "Golf Stories",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "p-g-wodehouse/golf-stories",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "35432e29-f2cc-44e4-b025-ab07d34e7502",
+          "title": "Short Fiction",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "p-g-wodehouse/short-fiction",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "36ebd19c-2f69-4003-9d5e-90f973ebfc50",
+          "title": "Indiscretions of Archie",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "p-g-wodehouse/indiscretions-of-archie",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "48c354e0-c236-4ef5-8819-47f59c1519cf",
+          "title": "The Coming of Bill",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "p-g-wodehouse/the-coming-of-bill",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "48ea0336-635c-48c2-9870-6a21434e0e6d",
+          "title": "The Little Nugget",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "p-g-wodehouse/the-little-nugget",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "5a6b751c-c05d-4d7a-ac6c-7ff782e029b4",
+          "title": "The Adventures of Sally",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "p-g-wodehouse/the-adventures-of-sally",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "65ed40bd-59e1-49f2-8a40-053e9abc65c7",
+          "title": "Psmith, Journalist",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "p-g-wodehouse/psmith-journalist",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "66ea0ca9-d075-4b58-8d6a-fa5be2b0f670",
+          "title": "Love Among the Chickens",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "p-g-wodehouse/love-among-the-chickens",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "7625a94d-0e7b-4cf9-869e-c0f25c38cdd6",
+          "title": "Right Ho, Jeeves",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "p-g-wodehouse/right-ho-jeeves",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "83aefad4-d533-42d3-a8ac-45ba1a31ae5d",
+          "title": "Piccadilly Jim",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "p-g-wodehouse/piccadilly-jim",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "88bd2e97-dc9f-44ff-9529-db9f990f6038",
+          "title": "Jeeves Stories",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "p-g-wodehouse/jeeves-stories",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "9d8f9664-f7ee-47ac-a1e9-3ca927131c94",
+          "title": "The Head of Kay’s",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "p-g-wodehouse/the-head-of-kays",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "9f0ed4ec-0153-4a95-b2a5-86d70e0f38ab",
+          "title": "Mike",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "p-g-wodehouse/mike",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "af46cbf8-0961-4751-acbc-7566ed874688",
+          "title": "Something New",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "p-g-wodehouse/something-new",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "be32a35f-9ae2-49e2-b03d-70a5a09036f0",
+          "title": "Psmith in the City",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "p-g-wodehouse/psmith-in-the-city",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "c9f793d2-42fc-48dc-9f82-35688544fe4c",
+          "title": "The White Feather",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "p-g-wodehouse/the-white-feather",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "cd51c1dc-e2df-4a0c-a161-cc28bd581643",
+          "title": "School Stories",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "p-g-wodehouse/school-stories",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "cec73d58-a12f-4663-9086-210351b0c4e8",
+          "title": "Uneasy Money",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "p-g-wodehouse/uneasy-money",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "dcea5f89-76db-4581-8714-703ba0641d02",
+          "title": "The Pothunters",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "p-g-wodehouse/the-pothunters",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "df01c035-b4ee-4c48-8d8e-dc45310ed66f",
+          "title": "The Gold Bat",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "p-g-wodehouse/the-gold-bat",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "dfc2defa-ee37-4df0-92de-69e6c78a0958",
+          "title": "Leave It to Psmith",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "p-g-wodehouse/leave-it-to-psmith",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "ea99740e-ef0d-42c6-91e1-5cc617242fda",
+          "title": "A Gentleman of Leisure",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "p-g-wodehouse/a-gentleman-of-leisure",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "edb4d156-1714-4aa4-aa30-78c38b8cf377",
+          "title": "Ukridge Stories",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "p-g-wodehouse/ukridge-stories",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "P. T. Barnum",
+      "books": [
+        {
+          "id": "2bcf0992-50cf-4e74-962d-0cc99caa4afe",
+          "title": "Struggles and Triumphs",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "p-t-barnum/struggles-and-triumphs",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "7161d604-6634-4713-80ca-f2914acbb53a",
+          "title": "The Humbugs of the World",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "p-t-barnum/the-humbugs-of-the-world",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "f00121d6-076b-47a6-84f2-320f08b851f4",
+          "title": "The Art of Money Getting",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "p-t-barnum/the-art-of-money-getting",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Parliament of the United Kingdom of Great Britain",
+      "books": [
+        {
+          "id": "c137879f-5710-4017-9e84-a1c5226de0aa",
+          "title": "Riot Act",
+          "status": "done",
+          "source": "librivox",
+          "source_id": "401",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Paul Dukes",
+      "books": [
+        {
+          "id": "476dc655-ef93-4b48-8bf6-fb66cf647bcb",
+          "title": "Red Dusk and the Morrow",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "paul-dukes/red-dusk-and-the-morrow",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Paul Laurence Dunbar",
+      "books": [
+        {
+          "id": "c21f9da1-e2bf-4f33-98e4-5c8791cb8af5",
+          "title": "The Sport of the Gods",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "paul-laurence-dunbar/the-sport-of-the-gods",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "cdfc6adc-e598-4d35-b5fe-1e1c7790398c",
+          "title": "The Uncalled",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "paul-laurence-dunbar/the-uncalled",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Pearl S. Buck",
+      "books": [
+        {
+          "id": "9ebf6aa3-7f63-4c74-a146-5194e95e2784",
+          "title": "The Mother",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "pearl-s-buck/the-mother",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Pedro Carolino",
+      "books": [
+        {
+          "id": "1341a6bd-ae5b-4442-8265-86493c4013ec",
+          "title": "English as She Is Spoke",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "pedro-carolino_jose-da-fonseca/english-as-she-is-spoke",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Percy Marks",
+      "books": [
+        {
+          "id": "0f4d54f1-d3ac-4d10-8c78-5f0a0ac68433",
+          "title": "The Plastic Age",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "percy-marks/the-plastic-age",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Peter Kropotkin",
+      "books": [
+        {
+          "id": "1962b7d1-9f2a-4ee4-b242-b42d70b44dca",
+          "title": "Memoirs of a Revolutionist",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "peter-kropotkin/memoirs-of-a-revolutionist",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "8971809c-88a8-4ab5-b865-907826fd0adf",
+          "title": "Mutual Aid",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "peter-kropotkin/mutual-aid",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "ba0ba740-38e0-4a00-b631-8b34a24ae4ae",
+          "title": "The Conquest of Bread",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "peter-kropotkin/the-conquest-of-bread/chapman-and-hall",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "chapman-and-hall",
+              "name": "Chapman And Hall"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "Philip Francis Nowlan",
+      "books": [
+        {
+          "id": "9f89e0da-162f-4305-8793-6cd87bfa5875",
+          "title": "Armageddon 2419 A.D.",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "philip-francis-nowlan/armageddon-2419-a-d",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "f319a9e8-673d-4482-8658-48dd012c775e",
+          "title": "The Airlords of Han",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "philip-francis-nowlan/the-airlords-of-han",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Philip Gibbs",
+      "books": [
+        {
+          "id": "91d5bd9f-9dbe-4094-9a27-d13ed1ec5e25",
+          "title": "Now It Can Be Told",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "philip-gibbs/now-it-can-be-told",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Philip James Bailey",
+      "books": [
+        {
+          "id": "ed772e82-b571-4ecc-8b2b-372f6b342957",
+          "title": "Festus",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "philip-james-bailey/festus",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Philip K. Dick",
+      "books": [
+        {
+          "id": "e96f8664-0d10-4a29-905a-35b137bd0b32",
+          "title": "Short Fiction",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "philip-k-dick/short-fiction",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Philip MacDonald",
+      "books": [
+        {
+          "id": "a71be7e6-17f2-4414-a3fc-35b9b0b2a388",
+          "title": "The Rasp",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "philip-macdonald/the-rasp",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Philip Wylie",
+      "books": [
+        {
+          "id": "8990fac4-baf3-4f11-b88c-9866bb58cdc1",
+          "title": "Gladiator",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "philip-wylie/gladiator",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Phillis Wheatley",
+      "books": [
+        {
+          "id": "ec06a1e5-098c-42f7-8858-09fedbd713da",
+          "title": "Poems on Various Subjects, Religious and Moral",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "phillis-wheatley/poems-on-various-subjects-religious-and-moral",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Pierre Choderlos de Laclos",
+      "books": [
+        {
+          "id": "747324f2-786f-4766-9fe0-f2a7f0760488",
+          "title": "Dangerous Liaisons",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "pierre-choderlos-de-laclos/dangerous-liaisons/thomas-moore",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "thomas-moore",
+              "name": "Thomas Moore"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "Pierre Souvestre",
+      "books": [
+        {
+          "id": "5a7450fb-2026-4997-bdbf-cd20b285a61e",
+          "title": "Fantômas",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "pierre-souvestre_marcel-allain/fantomas/cranstoun-metcalfe",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "cranstoun-metcalfe",
+              "name": "Cranstoun Metcalfe"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "Pierre-Joseph Proudhon",
+      "books": [
+        {
+          "id": "905ab565-1fe2-46dc-a7af-baca4c6b98df",
+          "title": "What Is Property?",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "pierre-joseph-proudhon/what-is-property/benjamin-tucker",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "benjamin-tucker",
+              "name": "Benjamin Tucker"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "Pindar",
+      "books": [
+        {
+          "id": "dfb36b45-e6a5-46b9-b72a-0059a8c9b77e",
+          "title": "Victory Odes",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "pindar/victory-odes/arthur-s-way",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "arthur-s-way",
+              "name": "Arthur S. Way"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "Plato",
+      "books": [
+        {
+          "id": "75eb3319-5198-4add-a31c-b0754e74f54d",
+          "title": "Dialogues",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "plato/dialogues/benjamin-jowett",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug",
+            "known_non_english_author"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "benjamin-jowett",
+              "name": "Benjamin Jowett"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "Plato (Πλάτων)",
+      "books": [
+        {
+          "id": "4201c3f8-4462-4a37-a4f2-13b42b6a0514",
+          "title": "Euthyphro",
+          "status": "done",
+          "source": "librivox",
+          "source_id": "275",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "known_non_english_author"
+          ],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Poul Anderson",
+      "books": [
+        {
+          "id": "cfabf7ac-2a25-4f11-a5a6-19882b8e735f",
+          "title": "Short Fiction",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "poul-anderson/short-fiction",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Procopius",
+      "books": [
+        {
+          "id": "6804b472-e667-4ffc-8aef-3c445e279e8c",
+          "title": "The Secret History",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "procopius/the-secret-history/richard-atwater",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "richard-atwater",
+              "name": "Richard Atwater"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

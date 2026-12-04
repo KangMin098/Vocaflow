@@ -1,0 +1,608 @@
+{
+ "items": [
+  {
+   "id": "7f06e6a5-a7cb-44ce-922f-28b025fc987b",
+   "appeal": "북소리처럼 쿵쿵 울리는 리듬으로 낭독되도록 쓰인 시. 20세기 초 미국 시인이 상상한 「콩고」.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": [
+    "인종·민족 고정관념",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "7f07cd3e-f666-4735-83da-93641a08c18b",
+   "appeal": "티티, 아누, 쿠숨은 날개가 없어도 날 수 있대요. 어떻게요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "7f22c606-2603-41b7-b0f5-083c2047484b",
+   "appeal": "칭찬을 들으면 내 얼굴이 환하게 빛나요. 또 무엇이 빛날까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "7f37bc37-60f9-4a6d-a5cd-2fca19c4f7f0",
+   "appeal": "꼬마가 위로 올라가는 법을 배웠어요. 그런데 내려올 수도 있을까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "7f39cd3b-2770-457f-a767-07c0c2b2937c",
+   "appeal": "시장에 신이 난 예시가 할머니와 부딪혔어요. 그 할머니는 사실 대단한 사람이었대요!",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "7f44b579-66b5-448e-87b0-3a1e1b6393c6",
+   "appeal": "발명가 톰 스위프트가 이번엔 하늘을 나는 전함을 만든다. 그 무기를 노리는 자들이 나타난다.",
+   "audience_fit": {
+    "child": 0.7,
+    "teen": 0.6,
+    "adult": 0.4
+   },
+   "cautions": [
+    "낡은 표현",
+    "인종·민족 고정관념"
+   ]
+  },
+  {
+   "id": "7f4f1ee7-239a-4a57-92a2-4a2a474d4b08",
+   "appeal": "옛날엔 왕자였던 개구리! 개구리가 된 왕자는 어떤 모험을 하게 될까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "7f5fb57e-5638-4dc0-b331-42d72583fe68",
+   "appeal": "새 기차 로코는 어딘가 가는 게 무서워요. 「우우」 하고 소리를 낼 때마다 무슨 일이?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "7f9506f8-2ff8-4202-aee7-972c2d3fefed",
+   "appeal": "무정부주의자 비밀 조직에 잠입한 시인 사임. 요일 이름을 가진 간부들은 하나같이 수상한데, 진짜 정체는?",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.7,
+    "adult": 0.7
+   },
+   "cautions": [
+    "방언·고어 문체"
+   ]
+  },
+  {
+   "id": "7fbc3a7f-b43d-4c9e-8166-3abc07049fca",
+   "appeal": "타토의 생일에 깜짝 선물이 기다려요! 무엇일까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "7fcd987e-ad96-49d4-bb6c-49ce89e93941",
+   "appeal": "큰 연못에 알록달록한 물속 동물이 가득해요. 보러 갈까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "7fd07033-76db-4dd2-855f-8a83978290b9",
+   "appeal": "엄마 심부름으로 야자 설탕을 사러 간 베두. 친구 산나의 가게엔 설탕이 없는데, 왜일까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "80033435-17af-4b96-ab42-6ee11ff1cd28",
+   "appeal": "아이가 엄마에게 새를 불러 달라고 해요. 새를 친구로 맞을 수 있을까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "8009a3d5-8926-4e17-9e59-f659222362de",
+   "appeal": "별을 좋아하는 개구리가 별을 만져 보고 싶어 높이 올라가요. 소원이 이루어질까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "803ba4c9-2328-4039-b70c-da7072764587",
+   "appeal": "성공만 좇던 판사 이반 일리치가 불치병에 걸리자 처음으로 묻는다. 내 삶은 옳았는가?",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.35,
+    "adult": 0.8
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ],
+   "known_for": [
+    {
+     "text": "톨스토이의 대표 중편",
+     "url": "https://en.wikipedia.org/wiki/The_Death_of_Ivan_Ilyich"
+    }
+   ]
+  },
+  {
+   "id": "806ca901-4ee8-4637-89e9-f515cef5b28f",
+   "appeal": "내 정원에는 무엇이 살고 있을까요? 꽃과 벌레를 하나씩 만나요.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "809f2696-c5ab-46b7-b6a1-a5f55bbbe6e8",
+   "appeal": "바다 건너 숨겨진 땅, 키 작은 스너그족의 나라에 두 아이가 길을 잃는다. 「호빗」보다 앞선 판타지.",
+   "audience_fit": {
+    "child": 0.7,
+    "teen": 0.6,
+    "adult": 0.4
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "80ac7a34-856d-4faa-a3a9-6747a61cdb6e",
+   "appeal": "아기가 태어날 때마다 왕비의 동생이 몰래 아기를 바꿔치기해요. 진실은 밝혀질까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "80dfb770-bbea-450c-bb74-6c490efe9579",
+   "appeal": "트라가 심은 팥이 쑥쑥 자라요. 팥 한 알이 어떻게 식물이 될까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "80e61517-3726-49d2-aa4b-679214c975eb",
+   "appeal": "아주 더운 날, 바다에 간 아이가 파도와 할 수 있는 놀이를 발견해요.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "80fe2061-1939-435d-ada3-8894291cfe4a",
+   "appeal": "미니가 처음으로 투표를 해요! 투표는 어떻게 하고 왜 중요할까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "80fe812a-7f20-45f0-8a40-376d0cc0648a",
+   "appeal": "공포 소설가 아서 매켄이 웨일스의 어린 시절과 런던 글쟁이 생활을 돌아본 회고록.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.15,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "8109694d-d225-418e-b784-5f68bd37c417",
+   "appeal": "투투르는 친구 생일에 초콜릿을 주고 싶어요. 그런데 가족 아무도 도와주지 않아요.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "81199732-54fa-47af-89ec-5045fe6bca00",
+   "appeal": "눈, 코, 손, 발 — 우리 몸 이곳저곳의 이름을 알아봐요.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "8141e922-91f3-478d-b23c-71d43122722d",
+   "appeal": "아말레는 돕고 싶은데 모두 「안 돼!」래요. 아말레가 할 수 있는 일은 없을까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "816437e3-1658-4e48-82fd-727591d166ca",
+   "appeal": "흩어진 기록을 맞춰 가던 남자가 깨닫는다. 바다 밑에서 잠든 무언가가 깨어나려 한다.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.7,
+    "adult": 0.7
+   },
+   "cautions": [
+    "폭력",
+    "인종·민족 고정관념"
+   ],
+   "known_for": [
+    {
+     "text": "크툴루 신화의 시작점",
+     "url": "https://en.wikipedia.org/wiki/The_Call_of_Cthulhu"
+    }
+   ]
+  },
+  {
+   "id": "8170f652-1b45-4109-9e30-a85e796cd1e4",
+   "appeal": "여러 시인의 짧은 공공 도메인 시 스무 편을 한 권에 모았다. 한 편씩 골라 읽기 좋다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "81849d9b-0e23-4138-ac35-bb57b5b5debb",
+   "appeal": "특별한 펜이 침대 밑으로 굴러 들어갔어요! 손이 닿지 않는데 린키는 어떻게 꺼낼까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "8198b3fe-dbca-4fa4-958c-8546519d68fd",
+   "appeal": "다람쥐가 밤을 숨긴 나무 구멍. 그런데 밤이 사라졌어요! 누가 가져갔을까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "81a57383-3e67-458a-86d6-ccf488b0f358",
+   "appeal": "국제무역의 이익은 어떻게 나뉘는가 등, 밀이 젊은 날 경제학의 미해결 문제를 다룬 논문 다섯 편.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.15,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "81c07438-8868-42c1-8271-8687c74b65ba",
+   "appeal": "부지런한 개미는 우기를 준비하는데 게으른 나비는 놀기만 해요. 비가 오면 어떻게 될까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "81d233e0-cd36-4509-af9a-5924e624d2e7",
+   "appeal": "루탄도는 잘 듣고 냄새도 잘 맡지만 잘 보지는 않아요. 조심해, 루탄도!",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "81fd7d2d-c103-4337-9c92-e98a3fdbbd11",
+   "appeal": "트로이 전쟁 십 년째, 명예를 빼앗긴 아킬레우스가 싸움을 거부하자 전세가 뒤집힌다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.35,
+    "adult": 0.8
+   },
+   "cautions": [
+    "폭력",
+    "무거운 주제(죽음·자살·전쟁 등)",
+    "매우 긴 분량"
+   ],
+   "known_for": [
+    {
+     "text": "서양 문학의 출발점이 된 서사시",
+     "url": "https://en.wikipedia.org/wiki/Iliad"
+    }
+   ]
+  },
+  {
+   "id": "82012134-d58a-4561-8c24-63574e7e1497",
+   "appeal": "공감 능력을 가진 브라이언이 멸망 직전의 행성을 구하러 간다. 그곳 주민들은 왜 서로를 죽이는가.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.7,
+    "adult": 0.7
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "8208cdf5-bc17-450c-a0a4-393d6fd6968f",
+   "appeal": "모자 장수가 나무 아래서 쉬는 사이, 원숭이들이 모자를 몽땅 가져갔어요! 어떻게 되찾을까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "821286d5-20ab-4041-bd61-8b49c237da2c",
+   "appeal": "은광 붐의 네바다와 하와이로 떠난 젊은 트웨인. 역마차, 일확천금의 꿈, 허풍 섞인 서부 모험담.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.7,
+    "adult": 0.7
+   },
+   "cautions": [
+    "인종·민족 고정관념",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "82476243-e96d-4903-8fd8-b340bc68b048",
+   "appeal": "어둠 속에 혼자 나간 소녀. 무엇을 발견할까요? 글자 없는 그림책이에요.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "82516622-c219-43c3-93a3-cd81b11f7c37",
+   "appeal": "작은 쥐는 왜 재료가 그렇게 많이 필요할까요? 무엇을 만들려는 걸까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "825ca433-4d01-46d4-89af-34e19f627703",
+   "appeal": "나가르주나의 격언을 티베트어로 옮긴 「지혜의 나무」. 짧은 운문 속에 처세와 지혜를 담았다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.15,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "82818600-027e-48e5-a3a7-d2cd462e6585",
+   "appeal": "투르카나의 한 엄마가 아기를 나무 아래 두고 올라간 사이, 아기가 다툼을 멈추게 하는 일이 벌어져요.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "82a97846-3774-4d91-9de1-2638aa04338e",
+   "appeal": "진화론의 옹호자 헉슬리가 19세기 후반 50년 동안 과학이 어디까지 왔는지 정리한 글.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.15,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "82b36a2a-f40b-4bde-8413-190dfc0fcc3f",
+   "appeal": "파리 하숙집에 머무는 젊은 영국 여인. 친절한 이웃들 사이에 숨은 위험을 그녀는 알아챌 수 있을까.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.35,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "82baff22-7395-47f3-aea0-8fe9c7ca19c9",
+   "appeal": "진지와 팀탐은 단짝이에요. 그런데 어느 날 팀탐이 학교에 오지 않았어요. 진지는 어떻게 할까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "830e56d3-7651-4c01-a253-b48510396259",
+   "appeal": "사니가 학교에서 돌아왔는데 고양이 수리가 보이지 않아요. 어디 있을까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "83108ecb-3ecf-4d0c-a495-a96472fb70bc",
+   "appeal": "두 소녀가 파란 요정과 친구가 되어 함께 놀아요.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "83331198-b3ac-455f-a66b-405d3ffdebd3",
+   "appeal": "축제 준비로 바쁜 노르부네 집. 노르부도 토르마 만들기를 돕고 싶어요.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "835c3fdf-69e9-46d1-ada8-258ffe5377ce",
+   "appeal": "추수철, 마을 아이들이 들판에 모여 연을 날려요. 내 연은 높이 날 수 있을까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "839b6389-2fdc-4863-872a-f7003d3d37c6",
+   "appeal": "작은 범선 한 척으로 혼자 세계를 일주한 첫 사람, 슬로컴이 직접 쓴 항해기.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.7,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "839b7b7f-fdc1-4482-8a93-58499de06f3b",
+   "appeal": "춤추고 싶은 행복한 하마. 그런데 하마가 춤을 추면 다른 동물들이 곤란해져요!",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "83a202ab-8416-476d-b145-96c926ff2ff5",
+   "appeal": "지금 뭐 하고 있니? 짧은 문장으로 친구들이 하는 일을 알아봐요.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "83b5e740-6bd2-45e5-b0b9-29e9ec60803a",
+   "appeal": "온 가족이 사랑하는 소 펜도의 이야기.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "83c00009-5b3e-4ac9-9eec-9e6bf3a6b3a2",
+   "appeal": "재니스가 차이나타운에 갔어요. 무엇을 보고 무엇을 먹을까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "83ed29cf-4c13-4189-8128-08e73bb4ef30",
+   "appeal": "가장 짧고 빠른 복음서. 세례 요한에서 빈 무덤까지 예수의 행적이 숨 가쁘게 이어진다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": [
+    "방언·고어 문체"
+   ]
+  },
+  {
+   "id": "841b6533-3c09-41da-a176-211a3f62cb29",
+   "appeal": "마음의 소리를 따랐던 신소부 여왕. 왜 그토록 사랑받았는지 알아봐요.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "8429142f-fe20-4aae-a57d-baa3462225a1",
+   "appeal": "니타가 거꾸로 매달려 있어요! 다시 똑바로 돌아올 수 있을까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "8497a431-b74b-439c-bc91-143ae5d26b00",
+   "appeal": "거북이는 더위와 비를 피할 집이 필요해요. 거북이는 어떻게 집을 지을까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  }
+ ]
+}

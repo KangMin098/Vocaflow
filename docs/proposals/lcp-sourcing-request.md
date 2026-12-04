@@ -5,6 +5,8 @@
 > 정본 파이프라인 문서는 [LIBRARY_PIPELINE](../LIBRARY_PIPELINE.md) — 이 안이 구현되면 그 문서의 LCP 절에 합친다.
 > 기준 저장소는 `D:\workspace\Vocaflow-main-serving`(main)이다. 「현재 상태」는 2026-12-04 이 저장소의 파일을 읽은 결과다(수집기 8종·`fetch-seed-batch`·`seed-enqueue.ts`·권리 게이트 마이그레이션 확인). DB 수치와 라우트 `curation-jobs`·`story`·`illustration-style`, `book-cover-drain.mjs` 의 내용은 읽지 않았다 — 구현 전에 확인한다.
 
+> **공정 개정(2026-12-04 사용자 결정)**: 주문 때마다 소스를 뒤지지 않는다. **A 목록 확보(비정기 — 목록·가치 정보·권리 판정만 카탈로그에)** 와 **B 주문 처리(카탈로그에서 대상 확정 → 확정분만 소스 get → LCP)** 의 2단으로 바꾼다. 상세 [lcp-sourcing-request.next2.md](./lcp-sourcing-request.next2.md). 아래 §4·§7 의 실시간 탐색(S1)은 `--live` 예외 경로로만 남는다.
+
 ## 1. 목적
 
 관리자가 Claude Code 나 Codex 세션에 **말로** 주문하면 소스 확보부터 큐레이션 대기열까지 간다.
@@ -73,7 +75,8 @@
 
 ```
 S0 해석      말 → SourcingRequest (에이전트)                       → 출력
-S1 탐색      소스별 fetcher 팬아웃 (count × 과표집 10배, 소스당 상한) → candidates.json
+S1 탐색      카탈로그 질의 (library_seed_catalog SELECT, 외부 호출 0) → candidates.json
+             (--live: 소스별 fetcher 팬아웃 — 「없으면 찾아와」 주문만)
 S2 권리 판정  rights-verdict (순수 함수, §5.2)                       → 탈락 사유 기록
 S3 묶기      작품 키로 판본 묶기 + 기존 보유 제외 (§5.3)
 S4 점수      인기 + 적합 (§5.4)
@@ -82,6 +85,8 @@ S6 적재      library_seed_catalog upsert → admin_enqueue_book        (after 
 S7 LCP       기존 공정 그대로
 S8 보고      고른 책·근거·권리 표지·탈락 상위 사유·다음에 할 일
 ```
+
+**2단 공정(2026-12-04 개정, next2 §B)**: 목록 확보(`catalog.mjs harvest → enrich → rights → dedupe`, 비정기)가 S2 권리·S3 묶기·인기 신호를 미리 `curation_meta.value/rights/work` 에 채우고, 주문의 S1–S4 는 그것을 읽어 거르기·점수만 한다(`catalog-plan.ts`). 권리 `reject` 는 후보에 없고, `hold`·미판정은 보류로 표시돼 S5 에서 확인 후 풀 수 있다. 일치가 `count×3` 미만이면 harvest 권장을 보고한다(자동 수확 없음). `after` 를 비우면 주문 말로 정한다 — 「큐레이션해줘/가져와」 `enqueue` · 「추천해줘/뭐가 있어/골라줘」 `candidates_only`(목록만, 받기·적재 없음). S6 은 확정된 책만 적재한다.
 
 S1–S4 는 스크립트(결정적), S0·S5 는 에이전트 판단, S6 은 스크립트. AGENTS.md 의 3단 드레인(export → 에이전트 → import)과 같은 꼴이다.
 
@@ -156,10 +161,11 @@ Project Gutenberg 본문은 PG 상표·라이선스 머리말/꼬리말을 떼�
 ## 7. 진입점
 
 - CLI `scripts/lcp/sourcing/request.mjs`
-  - `plan --request <json|-> [--out <dir>]` : S1–S4, DB 읽기만, `candidates.json` 출력 (재실행 안전)
+  - `plan --request <json|-> [--out <dir>] [--live]` : S1–S4, 기본 카탈로그 질의(DB 읽기만 · 외부 호출 0), `--live` 는 옛 실시간 수집. `candidates.json` 출력 (재실행 안전)
   - `commit --dir <dir>` : `selection.json` 을 읽어 S6. `--dry-run` 기본, `--commit` 을 줘야 쓴다. 같은 선정 재실행은 변경 0.
   - `status --dir <dir>` : 넣은 책의 LCP 상태
   - fetcher 는 `apps/web/src/lib/library/seed-fetchers` 를 그대로 import 한다(로직 복제 금지). API 라우트 `fetch-seed-batch` 도 같은 upsert 헬퍼를 쓰도록 뽑아낸다.
+- 목록 갱신 CLI `scripts/lcp/sourcing/catalog.mjs harvest|enrich|rights|dedupe|report` — Claude Code `/book-catalog <말>`(`.claude/commands/book-catalog.md`) · Codex `.agents/skills/book-catalog/SKILL.md`, 절차는 RUNBOOK 「카탈로그 갱신」.
 - Claude Code: `.claude/commands/book-source.md` (`/book-source <말>`) — S0 → plan → S5 → commit → 보고까지의 런북.
 - Codex: `.agents/skills/book-source/SKILL.md` — 같은 런북. 두 파일의 공통 본문은 `scripts/lcp/sourcing/RUNBOOK.md` 하나를 가리킨다(규칙을 두 번 쓰지 않는다).
 - 도움말: `apps/web/src/lib/admin/help/curation.ts` 의 `drain` 에 절차·재실행 안전 여부 추가.

@@ -1,0 +1,703 @@
+{
+ "items": [
+  {
+   "id": "38a37577-f464-43f8-9467-ec9fc31dc127",
+   "appeal": "외롭고 심술 난 검은 개가 통통 튀어 오르기 시작하면 어떤 일이 벌어질까? 기분이 바뀌는 순간을 따라가는 그림책.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "38a5d393-1efe-4d01-8c0a-7cfd2735154c",
+   "appeal": "같은 빗방울로 떨어진 아쿠아와 하이드라, 한쪽이 증발해 버리면 둘은 다시 만날 수 있을까? 물의 순환을 모험으로 따라간다.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "38e609be-21c0-490d-8805-89a74164e8c7",
+   "appeal": "느린 달팽이와 빠른 토끼가 경주를 한다면 누가 이길까? 결과를 예상하며 넘기는 짧은 그림책.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "38f3b4a0-17f0-4938-a920-2dc891140927",
+   "appeal": "죽음에게 「뽐내지 마라」고 말하고, 연인과 함께 누운 벼룩 한 마리로 사랑을 논증하는 시인. 기발한 비유가 머리를 쓰게 만드는 형이상학파 시집.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.4,
+    "adult": 0.7
+   },
+   "cautions": [
+    "방언·고어 문체"
+   ],
+   "known_for": [
+    {
+     "text": "위키백과 문서",
+     "url": "https://en.wikipedia.org/wiki/John_Donne"
+    }
+   ]
+  },
+  {
+   "id": "38f55b0a-f97d-43ff-aa53-f839d0d37dca",
+   "appeal": "내 정원에는 무엇이 자랄까? 아주 쉬운 문장으로 정원 구경을 하는 첫걸음 그림책.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "39fbca66-d80a-4d2b-af2c-aef7b3654fa1",
+   "appeal": "아차야가 받은 숙제는 미디어 제작자 되기! 카메라 뒤에서는 무슨 일이 일어날까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.3,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "3a17a715-6fd5-42c9-bfd1-e4d5363c361d",
+   "appeal": "꽃은 왜 이렇게 색이 다양할까? 꽃에 대해 내가 아는 것을 확인해 보는 지식 그림책.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.1,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "3a204926-a3b4-4b3f-92f9-87c10622cef0",
+   "appeal": "가족 모임이 열리는 섬으로 가는 마라이아, 사촌들이 나랑 놀아 줄까 걱정이다. 낯선 자리 앞의 두근거림을 담았다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "3a245546-e430-4079-ba36-11f6e50c4ca2",
+   "appeal": "빙산이 무너져 엄마를 잃은 키미, 이제 혼자서 먹이를 구할 수 있을까? 슬픔을 딛고 일어서는 이야기.",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.25,
+    "adult": 0.15
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "3a440947-7530-4d11-96d3-789017a759f8",
+   "appeal": "아이들이 밖에서 발견한 토탈라 나무, 할머니는 그 나무에 어떤 비밀이 있다고 알려 줄까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "3a51245d-5b96-4852-97b4-2f9546ea7eb5",
+   "appeal": "이교도 침략자들에게 몰린 알프레드 대왕이 다시 일어서는 장편 서사시. 쿵쿵 울리는 리듬 속에 패배와 신념의 싸움이 펼쳐진다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.35,
+    "adult": 0.65
+   },
+   "cautions": [
+    "방언·고어 문체",
+    "폭력",
+    "매우 긴 분량"
+   ],
+   "known_for": [
+    {
+     "text": "위키백과 문서",
+     "url": "https://en.wikipedia.org/wiki/The_Ballad_of_the_White_Horse"
+    }
+   ]
+  },
+  {
+   "id": "3a607afd-a169-422b-aa53-76be327a9a27",
+   "appeal": "왕국에 큰 문제가 생겼고, 어린 공주 바하티에게 해결책이 떠올랐다. 하지만 어른들이 공주의 말을 들어 줄까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "3a6089dc-b9fd-4773-8372-3cdf26d6b5a3",
+   "appeal": "보이샤키 축제 구경에 정신이 팔린 리마, 삼촌을 놓쳐 버렸다! 혼자서 어떻게 길을 찾을까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "3a869309-6b6b-43ec-ac84-6cc1b7f0cbd6",
+   "appeal": "토성의 외계인들은 어떻게 멀리 있는 친구와 이야기할까? 전파 통신을 잔치 이야기로 풀어 낸 과학 그림책.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.25,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "3aa014ea-2144-40e6-b8dc-cc801aabddd3",
+   "appeal": "「글럭」들이 사는 고쉬 나라에서는 모두가 똑같이 생각해야 한다. 우스꽝스러운 운율로 사회를 비꼬는 오스트레일리아 풍자시.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.45,
+    "adult": 0.6
+   },
+   "cautions": [
+    "방언·고어 문체"
+   ]
+  },
+  {
+   "id": "3ab8ac2a-1f47-42f9-a6be-247c10e85456",
+   "appeal": "산속에서 아버지와 바이올린만 알고 자란 소년 데이비드, 아버지를 잃고 낯선 마을에 홀로 남는다. 그의 순수함이 사람들을 바꿀 수 있을까?",
+   "audience_fit": {
+    "child": 0.55,
+    "teen": 0.6,
+    "adult": 0.45
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "3b0a8793-f6ad-49dd-a6c9-da6296dafb74",
+   "appeal": "하루 종일 꿈꾸기를 좋아하는 론디, 그 꿈은 그녀를 어디까지 데려갈까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "3b0fc140-1b73-40a5-a918-9a30cb393629",
+   "appeal": "천국에서 쫓겨난 사탄은 굴복하지 않고 인간을 타락시킬 계획을 세운다. 악마가 가장 매력적인 인물로 그려지는 영어 최고의 서사시.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.55
+   },
+   "cautions": [
+    "방언·고어 문체",
+    "매우 긴 분량",
+    "폭력"
+   ],
+   "known_for": [
+    {
+     "text": "위키백과 문서",
+     "url": "https://en.wikipedia.org/wiki/Paradise_Lost"
+    }
+   ]
+  },
+  {
+   "id": "3b125664-4ec7-4c0d-a845-ca69813798e5",
+   "appeal": "한 소녀의 비밀 노트에 적힌 이상한 의식과 「하얀 사람들」. 악이란 무엇인지 묻는 대화로 시작해 점점 섬뜩해지는 공포 단편.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ],
+   "known_for": [
+    {
+     "text": "위키백과 문서",
+     "url": "https://en.wikipedia.org/wiki/The_White_People"
+    }
+   ]
+  },
+  {
+   "id": "3b202d21-7b0a-4d85-99d3-f2e38925c731",
+   "appeal": "「내게 아버지가 있었다면」이라는 제목처럼 아버지와 아들 사이의 갈등을 다룬 희곡. 대사로만 진행되는 가족 드라마다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.35,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "3b29b5ba-89ec-46b5-98da-14725e517305",
+   "appeal": "「진정한 사랑은 변하지 않는다」—폭풍에도 흔들리지 않는 등대처럼 사랑을 정의한 열네 줄. 결혼식에서 자주 낭독되는 소네트를 여러 목소리로 들어 본다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.6,
+    "adult": 0.7
+   },
+   "cautions": [
+    "방언·고어 문체"
+   ],
+   "known_for": [
+    {
+     "text": "위키백과 문서",
+     "url": "https://en.wikipedia.org/wiki/Sonnet_116"
+    }
+   ]
+  },
+  {
+   "id": "3b3caa6e-8f4d-42d9-8dc8-a4ecd0ab6274",
+   "appeal": "시험 성적 때문에 망원경을 빼앗긴 주니어, 그래도 별을 향한 꿈은 멈출 수 없다. 그는 별까지 도망칠 수 있을까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.35,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "3b474f8d-3571-4648-ae7c-53afe3a850be",
+   "appeal": "서로 다른 시인 스무 명의 짧은 시를 한 편씩 맛보는 모음집. 마음에 드는 목소리를 골라 듣는 재미가 있다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.4,
+    "adult": 0.55
+   },
+   "cautions": [
+    "방언·고어 문체"
+   ]
+  },
+  {
+   "id": "3b6a4377-de15-40e2-84c1-2c825c68d4e9",
+   "appeal": "아노도스는 어느 날 아침 눈을 뜨자 방이 숲으로 변해 있는 것을 본다. 나무 정령과 그림자가 따라다니는 꿈 같은 요정 나라 여행.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.45,
+    "adult": 0.6
+   },
+   "cautions": [
+    "방언·고어 문체"
+   ],
+   "known_for": [
+    {
+     "text": "위키백과 문서",
+     "url": "https://en.wikipedia.org/wiki/Phantastes"
+    }
+   ]
+  },
+  {
+   "id": "3b856973-1793-4ea8-8ec2-9a51219c93d6",
+   "appeal": "니아는 늘 애완동물을 잃어버린다! 여러 색으로 칠해 보지만, 과연 찾기 쉬워질까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "3ba97da4-b728-4ed4-b69d-74beebbfc408",
+   "appeal": "암마치 할머니가 수상한 사건을 조사한다! 할머니 탐정은 어떤 단서를 찾아낼까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "3bcd2b6e-f9f2-445e-a93f-6a614c8873fe",
+   "appeal": "매일 수돗가에 물을 길으러 가는 올루흘레, 어느 날 가장 아끼는 분홍 양동이를 잃어버렸다!",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "3c371748-715e-4e85-8620-b75d7eb1bbbe",
+   "appeal": "남미 팜파스 초원에서 새와 들짐승을 쫓으며 자란 박물학자가 어린 시절을 돌아본다. 말 타고 달리던 넓은 세상이 눈앞에 펼쳐지는 회고록.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.35,
+    "adult": 0.6
+   },
+   "cautions": [
+    "매우 긴 분량"
+   ],
+   "known_for": [
+    {
+     "text": "위키백과 문서",
+     "url": "https://en.wikipedia.org/wiki/Far_Away_and_Long_Ago"
+    }
+   ]
+  },
+  {
+   "id": "3c3f90a9-b4f1-4c4b-94e2-a54e15a254f1",
+   "appeal": "용감한 검은 개미가 덤불 속으로 모험을 떠나 다른 동물들을 만난다. 작은 개미가 무엇을 배우게 될까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "3c72c6b8-b843-4cd0-940b-16cb48cb0444",
+   "appeal": "고양이를 사랑하고 관찰한 작가가 자기 고양이와 남의 고양이 이야기를 풀어 놓는다. 고양이가 정말 생각하고 느낀다는 증거들.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "3c74ebed-6da1-49ef-b8c6-4ba01af12558",
+   "appeal": "인간은 왜 똑바로 서고, 손을 가지고, 생각하는 존재로 만들어졌을까? 4세기 신학자가 인간의 몸과 영혼을 풀이한 글.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.4
+   },
+   "cautions": [
+    "방언·고어 문체"
+   ]
+  },
+  {
+   "id": "3cbd694b-78a2-4ca6-b427-b57b315053c6",
+   "appeal": "버티와 지브스의 작가 우드하우스의 짧은 글 모음. 엉뚱하게 꼬이는 상황과 말장난이 웃음을 만든다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.5,
+    "adult": 0.7
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "3cc9e6db-5cf8-4b1e-975d-dd73a3944f80",
+   "appeal": "학교 종이 울리면 할아버지가 파티마를 데리러 온다. 오늘은 둘이 무슨 모험을 할까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "3ce89c97-cbb9-4454-b4ad-516da863b41b",
+   "appeal": "나와 똑같은 사람하고만 친구가 될 수 있을까? 서로 다른 둘이 단짝이 될 수 있는지 묻는 그림책.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "3cfa5c39-94e5-4ccd-a3f9-9fe95f875df7",
+   "appeal": "탐부가 날리던 연줄이 툭 끊어졌다! 탐부는 어떻게 할까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "3d013be2-3973-427e-886c-a3dff4f321d0",
+   "appeal": "호랑이는 매일 맛있는 과자를 굽지만 아무도 먹으러 오지 않는다. 왜일까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "3d0efc6f-9e96-4a09-8a2a-464334bd736c",
+   "appeal": "노예로 태어난 소년이 몰래 글을 배우며 「읽는 것이 자유로 가는 길」임을 깨닫는다. 직접 탈출한 사람이 쓴 노예제의 실상.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.65,
+    "adult": 0.75
+   },
+   "cautions": [
+    "폭력",
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ],
+   "known_for": [
+    {
+     "text": "위키백과 문서",
+     "url": "https://en.wikipedia.org/wiki/Narrative_of_the_Life_of_Frederick_Douglass"
+    }
+   ]
+  },
+  {
+   "id": "3d4b760e-2e32-41ca-ae4b-4d18ba72c124",
+   "appeal": "나는 어디에나 있고 너는 나를 매일 써. 나는 누구일까? 수수께끼를 풀며 읽는 그림책.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "3d607c7b-df97-4d83-a358-c695f4fb4690",
+   "appeal": "하늘은 왜 파랄까? 질문쟁이 남동생과 뭐든 아는 누나의 문답 그림책.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "3d796527-b68c-406b-9a0b-876f0cef65a4",
+   "appeal": "마흔을 앞둔 로버트 프로스트의 첫 시집. 숲과 들판, 홀로 걷는 젊은이의 망설임이 담긴 짧은 서정시들.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": [],
+   "known_for": [
+    {
+     "text": "위키백과 문서",
+     "url": "https://en.wikipedia.org/wiki/A_Boy%27s_Will"
+    }
+   ]
+  },
+  {
+   "id": "3d86dbdc-08ba-4b52-a227-d315d9c795e6",
+   "appeal": "반에서 제일 똑똑한 우타만이 중요한 시험을 두려워한다. 무엇이 그를 겁나게 할까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.3,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "3d908023-268c-41ed-a8b1-fdc2e473e98f",
+   "appeal": "15세기 마녀 사냥의 지침서. 사람들이 어떻게 「마녀」를 찾아내고 처벌했는지, 그 광기의 논리를 직접 읽는다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.15,
+    "adult": 0.4
+   },
+   "cautions": [
+    "폭력",
+    "성적 내용",
+    "무거운 주제(죽음·자살·전쟁 등)",
+    "매우 긴 분량"
+   ],
+   "known_for": [
+    {
+     "text": "위키백과 문서",
+     "url": "https://en.wikipedia.org/wiki/Malleus_Maleficarum"
+    }
+   ]
+  },
+  {
+   "id": "3daa089a-8f9f-4ba8-bc64-4b66a382d0a7",
+   "appeal": "말릭은 아빠 장화를 신고 쿵쿵 소리를 내며 마당을 치우고 싶다. 그런데 아빠 장화가 발에 맞을까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "3df2e6d7-dc76-4438-b751-6f07d73670d2",
+   "appeal": "비주가 실을 잣는다—그 손끝에서 어떤 마법이 펼쳐질까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "3e07bf1e-2669-41f3-8c42-57212beeb891",
+   "appeal": "캄보디아의 열두 달에는 어떤 특별한 날이 있을까? 달마다 다른 풍경을 구경한다.",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "3e0e1560-d6c4-4a2a-b306-3146892d4821",
+   "appeal": "세상에서 가장 좋은 것은 뭘까? 계속 바뀌는 「최고」를 따라가는 그림책.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "3e2134e3-f6f6-4238-8dd5-2636b26333df",
+   "appeal": "오래된 성당과 도서관에서 학자들이 건드리지 말아야 할 것을 건드린다. 조용히 다가오는 영국 고전 유령 이야기 모음.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.5,
+    "adult": 0.7
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)",
+    "낡은 표현"
+   ],
+   "known_for": [
+    {
+     "text": "위키백과 문서",
+     "url": "https://en.wikipedia.org/wiki/Ghost_Stories_of_an_Antiquary"
+    }
+   ]
+  },
+  {
+   "id": "3e2c793e-3f9e-4c93-afe0-88dd20341686",
+   "appeal": "비누가 싫어 씻지 않는 번티, 어느 밤 이상한 꿈을 꾼다. 꿈에서 무슨 일이 일어났을까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "3e47f5a8-d354-4e79-b89e-f43f0efa4392",
+   "appeal": "화가가 자연의 색으로 놀이를 한다. 어떤 그림이 나올까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.1,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "3e6c9d9e-d57d-4e18-9727-297698f1d5a7",
+   "appeal": "딸을 너무 사랑한 가난한 아버지는 딸이 떠난 뒤 자신을 「포르투갈리아의 황제」라 믿게 된다. 사랑이 광기가 되는 스웨덴 소설.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ],
+   "known_for": [
+    {
+     "text": "위키백과 문서",
+     "url": "https://en.wikipedia.org/wiki/The_Emperor_of_Portugallia"
+    }
+   ]
+  },
+  {
+   "id": "3e7e1288-9d52-485e-ace3-e2429fd1ced5",
+   "appeal": "펜을 든 시인이 쓰려는 것은 전쟁도 영웅도 아닌, 두 사람이 헤어지며 나누는 포옹이다. 휘트먼의 짧은 시를 여러 목소리로 듣는다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.45,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "3e930de7-16db-4d77-afac-4f3cb9150e27",
+   "appeal": "물을 함부로 쓰는 마을에는 무슨 일이 생길까? 물 아끼기를 생각해 보는 그림책.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "3eed4163-ca91-4412-b372-6f8dcc62e096",
+   "appeal": "읽을 책이 다 떨어진 푸치쿠, 맨 위 책장에서 새 책을 발견했다. 그런데 손이 닿지 않는다!",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "3f0f2c3a-725f-4eef-87ef-2332525a8b06",
+   "appeal": "고고(할머니)와 모험하는 날을 기대한 레보, 그런데 고고가 다쳤다. 둘은 무엇을 하며 놀 수 있을까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "3f18b779-afb4-4b4d-89a5-16de188564d1",
+   "appeal": "강가에서 운동하던 위티 씨가 코코넛에 머리를 맞고 집을 잊어버렸다! 집을 다시 찾을 수 있을까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "3f1c0331-e1f1-4f06-83cd-451e5142f495",
+   "appeal": "벼농사 철이 왔다. 논에서 쓰는 도구들은 무엇이고 어떻게 쓸까?",
+   "audience_fit": {
+    "child": 0.75,
+    "teen": 0.2,
+    "adult": 0.15
+   },
+   "cautions": []
+  },
+  {
+   "id": "3f2e8081-cb32-4935-8adc-ceff8f4368a4",
+   "appeal": "화성 소년이 받은 생일 선물로 지구와 자기 행성을 배운다. 화성 아이의 눈으로 본 지구는 어떤 모습일까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.25,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "3f4b20fa-df5e-40fa-bcae-378c9c501667",
+   "appeal": "할아버지는 집에 있으면서도 온 세계를 여행했다. 그 비밀은 무엇일까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  }
+ ]
+}

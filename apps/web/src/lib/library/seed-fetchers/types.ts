@@ -70,6 +70,9 @@ export interface FetchBatchParams {
   lit2goGradeBand?: 'k-2' | '3-5' | '6-8' | '9-12' | 'all' | null
   /** Lit2Go — 오디오 보유 항목만 (USF audiobooks) */
   lit2goAudioOnly?: boolean
+
+  /** Gutendex — 응답 대기 상한(ms, 기본 6000). 대량 목록 수확은 느린 Gutendex 를 더 기다린다. */
+  timeoutMs?: number
 }
 
 export interface SeedRow {
@@ -98,6 +101,12 @@ export interface SeedRow {
   translators?: Array<{ name: string; death_year: number | null }>
   /** 책마다 라이선스가 다른 소스(GDL·Bloom)만 — plan 의 권리 판정이 SOURCE_LICENSE 대신 쓴다. upsert 전 제거. */
   license?: string | null
+  /** 목록 수확(catalog harvest)용 원시 신호·분류 힌트 — 열이 아니므로 upsert 전 제거된다. */
+  signals?: Record<string, number>
+  /** Gutendex — media_type('Text'·'Sound'·…)·서가·저작권 플래그(수확 필터용) */
+  media_type?: string | null
+  bookshelves?: string[]
+  copyright?: boolean | null
 }
 
 export interface FetchBatchResult {

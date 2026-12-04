@@ -1,0 +1,1618 @@
+{
+  "chunk": 20,
+  "resolved_at": "2026-12-04T04:26:02.945Z",
+  "groups": [
+    {
+      "author": "Franz Kafka",
+      "author_result": {
+        "name": "Franz Kafka",
+        "death_year": 1924,
+        "birth_year": 1883,
+        "method": "wikidata_p570",
+        "match": "p800:The Metamorphosis",
+        "qid": "Q905",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q905"
+        ],
+        "namesakes": 2
+      },
+      "books": [
+        {
+          "id": "14f8a1df-31f6-4ed2-9df7-c374b5011b14",
+          "title": "Metamorphosis",
+          "status": "pending",
+          "need_author": false,
+          "translation_signals": [
+            "known_non_english_author"
+          ],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": "translator_unknown"
+        }
+      ]
+    },
+    {
+      "author": "Friedrich Engels",
+      "author_result": {
+        "name": "Friedrich Engels",
+        "death_year": 1895,
+        "birth_year": 1820,
+        "method": "wikidata_p570",
+        "match": "writer:German philosopher, sociologist and economist (1820–1895)",
+        "qid": "Q34787",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q34787"
+        ],
+        "namesakes": 3
+      },
+      "books": [
+        {
+          "id": "eb82c125-171e-4381-a1bf-758060df35db",
+          "title": "The Condition of the Working Class in England",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug"
+          ],
+          "translators": [
+            {
+              "slug": "florence-kelley-wischnewetzky",
+              "role": "contributor_role_unverified",
+              "name": "Florence Kelley Wischnewetzky",
+              "death_year": null,
+              "reason": "wikidata_no_hit+openlibrary_no_death_date"
+            }
+          ],
+          "translator_death_year": null,
+          "translator_reason": "translator_unresolved"
+        }
+      ]
+    },
+    {
+      "author": "Friedrich Nietzsche",
+      "author_result": {
+        "name": "Friedrich Nietzsche",
+        "death_year": 1900,
+        "birth_year": 1844,
+        "method": "wikidata_p570",
+        "match": "notability:sitelinks 257 vs 0 (German philosopher (1844-1900))",
+        "qid": "Q9358",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q9358"
+        ],
+        "namesakes": 2
+      },
+      "books": [
+        {
+          "id": "15768c59-bfbb-4ed1-b9aa-fffcb108a3a0",
+          "title": "Twilight of the Idols",
+          "status": "pending",
+          "need_author": false,
+          "translation_signals": [
+            "known_non_english_author"
+          ],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": "translator_unknown"
+        },
+        {
+          "id": "c325e6da-eb15-4164-a363-734a1c6af29d",
+          "title": "Antichrist",
+          "status": "pending",
+          "need_author": false,
+          "translation_signals": [
+            "known_non_english_author"
+          ],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": "translator_unknown"
+        },
+        {
+          "id": "d6fb35c6-6908-4b10-9252-5a47ab6a3bcb",
+          "title": "Thus Spake Zarathustra: A Book for All and None",
+          "status": "pending",
+          "need_author": false,
+          "translation_signals": [
+            "known_non_english_author"
+          ],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": "translator_unknown"
+        }
+      ]
+    },
+    {
+      "author": "Fyodor Dostoyevsky",
+      "author_result": {
+        "name": "Fyodor Dostoyevsky",
+        "death_year": 1881,
+        "birth_year": 1821,
+        "method": "wikidata_p570",
+        "match": "p800:Crime and Punishment",
+        "qid": "Q991",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q991"
+        ],
+        "namesakes": 2
+      },
+      "books": [
+        {
+          "id": "dccba3aa-245c-4fb6-8c44-c8e04d3c04af",
+          "title": "Brothers Karamazov",
+          "status": "pending",
+          "need_author": false,
+          "translation_signals": [
+            "known_non_english_author"
+          ],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": "translator_unknown"
+        },
+        {
+          "id": "dddd7779-1148-41a5-a283-3de5ea010640",
+          "title": "Crime and Punishment",
+          "status": "pending",
+          "need_author": false,
+          "translation_signals": [
+            "known_non_english_author"
+          ],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": "translator_unknown"
+        }
+      ]
+    },
+    {
+      "author": "Gaius Valerius Catullus",
+      "author_result": {
+        "name": "Gaius Valerius Catullus",
+        "death_year": -54,
+        "birth_year": -84,
+        "method": "wikidata_p570",
+        "match": "writer:lyric Latin poet of the Roman Republic",
+        "qid": "Q163079",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q163079"
+        ],
+        "namesakes": 1
+      },
+      "books": [
+        {
+          "id": "d174adad-e049-4ef9-998a-2b14ac5d9abb",
+          "title": "To Lesbia",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "George Eliot",
+      "author_result": {
+        "name": "George Eliot",
+        "death_year": 1880,
+        "birth_year": 1819,
+        "method": "wikidata_p570",
+        "match": "p800:Romola",
+        "qid": "Q131333",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q131333"
+        ],
+        "namesakes": 2
+      },
+      "books": [
+        {
+          "id": "1ac589fc-3351-40a8-b0d2-d2f7e9c50eaf",
+          "title": "Romola",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "George MacDonald",
+      "author_result": {
+        "name": "George MacDonald",
+        "death_year": null,
+        "reason": "ambiguous_namesake",
+        "candidates": [
+          "Q368519:1905",
+          "Q18671315:1967",
+          "Q15994747:1940"
+        ]
+      },
+      "books": [
+        {
+          "id": "3b202d21-7b0a-4d85-99d3-f2e38925c731",
+          "title": "If I Had a Father",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "6417d73a-db7e-412f-b69f-aca9a67d385f",
+          "title": "Within and Without",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Gregory of Nyssa",
+      "author_result": {
+        "name": "Gregory of Nyssa",
+        "death_year": 395,
+        "birth_year": 335,
+        "method": "wikidata_p570",
+        "match": "writer:bishop of Nyssa Christian saint",
+        "qid": "Q191734",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q191734"
+        ],
+        "namesakes": 1
+      },
+      "books": [
+        {
+          "id": "3c74ebed-6da1-49ef-b8c6-4ba01af12558",
+          "title": "On the Making of Man",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug"
+          ],
+          "translators": [
+            {
+              "slug": "william-moore",
+              "role": "contributor_role_unverified",
+              "name": "William Moore",
+              "death_year": null,
+              "reason": "ambiguous_namesake",
+              "candidates": [
+                "Q1403287:1878",
+                "Q41760224:1900"
+              ]
+            },
+            {
+              "slug": "henry-austin-wilson",
+              "role": "contributor_role_unverified",
+              "name": "Henry Austin Wilson",
+              "death_year": 1927,
+              "birth_year": 1854,
+              "method": "wikidata_p570",
+              "match": "writer:Scottish Episcopalian clergyman and liturgical scholar (1854-1927)",
+              "qid": "Q18911534",
+              "evidence": [
+                "https://www.wikidata.org/wiki/Q18911534"
+              ],
+              "namesakes": 1
+            }
+          ],
+          "translator_death_year": null,
+          "translator_reason": "translator_unresolved"
+        }
+      ]
+    },
+    {
+      "author": "Gustave Flaubert",
+      "author_result": {
+        "name": "Gustave Flaubert",
+        "death_year": 1880,
+        "birth_year": 1821,
+        "method": "wikidata_p570",
+        "match": "p800:Sentimental Education",
+        "qid": "Q43444",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q43444"
+        ],
+        "namesakes": 1
+      },
+      "books": [
+        {
+          "id": "166b5527-96bc-43cb-a0d3-4325f5bcfa0c",
+          "title": "Sentimental Education",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug",
+            "known_non_english_author"
+          ],
+          "translators": [
+            {
+              "slug": "m-walter-dunne",
+              "role": "translator",
+              "name": "M. Walter Dunne",
+              "death_year": null,
+              "reason": "wikidata_no_hit+openlibrary_no_death_date"
+            }
+          ],
+          "translator_death_year": null,
+          "translator_reason": "translator_unresolved"
+        }
+      ]
+    },
+    {
+      "author": "H. C. McNeile",
+      "author_result": {
+        "name": "H. C. McNeile",
+        "death_year": 1937,
+        "birth_year": 1888,
+        "method": "wikidata_p570",
+        "match": "writer:British soldier and author (1888–1937)",
+        "qid": "Q3134064",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q3134064"
+        ],
+        "namesakes": 1
+      },
+      "books": [
+        {
+          "id": "85ff7037-a046-4aa1-a95c-766d7f46d73d",
+          "title": "The Third Round",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "b26cb531-86c5-406a-8b8e-138320b48933",
+          "title": "The Final Count",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "bbea9562-c8cc-499d-aa26-ef13a550368c",
+          "title": "The Black Gang",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "H. G. Wells",
+      "author_result": {
+        "name": "H. G. Wells",
+        "death_year": 1946,
+        "birth_year": 1866,
+        "method": "wikidata_p570",
+        "match": "writer:English writer (1866–1946)",
+        "qid": "Q42511",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q42511"
+        ],
+        "namesakes": 2
+      },
+      "books": [
+        {
+          "id": "6fcb2413-aad8-419f-8df7-0cb66af3c807",
+          "title": "The Wheels of Chance",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Harry Harrison",
+      "author_result": {
+        "name": "Harry Harrison",
+        "death_year": 2012,
+        "birth_year": null,
+        "method": "wikidata_p570",
+        "match": "writer:American science fiction author (1925–2012)",
+        "qid": "Q489193",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q489193"
+        ],
+        "namesakes": 6
+      },
+      "books": [
+        {
+          "id": "155876d9-acd6-4ad6-8c41-712332062cb2",
+          "title": "Short Fiction",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Heinrich Kramer",
+      "author_result": {
+        "name": "Heinrich Kramer",
+        "death_year": 1505,
+        "birth_year": 1430,
+        "method": "wikidata_p570",
+        "match": "p800:Malleus maleficarum",
+        "qid": "Q61019",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q61019"
+        ],
+        "namesakes": 8
+      },
+      "books": [
+        {
+          "id": "3d908023-268c-41ed-a8b1-fdc2e473e98f",
+          "title": "Malleus Maleficarum",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug"
+          ],
+          "translators": [
+            {
+              "slug": "montague-summers",
+              "role": "contributor_role_unverified",
+              "name": "Montague Summers",
+              "death_year": 1948,
+              "birth_year": 1880,
+              "method": "wikidata_p570",
+              "match": "p800:Malleus Maleficarum",
+              "qid": "Q712220",
+              "evidence": [
+                "https://www.wikidata.org/wiki/Q712220"
+              ],
+              "namesakes": 1
+            }
+          ],
+          "translator_death_year": 1948,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Henry Seton Merriman",
+      "author_result": {
+        "name": "Henry Seton Merriman",
+        "death_year": 1903,
+        "birth_year": 1862,
+        "method": "wikidata_p570",
+        "match": "writer:English novelist (1862–1903)",
+        "qid": "Q5932767",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q5932767"
+        ],
+        "namesakes": 1
+      },
+      "books": [
+        {
+          "id": "20946dd3-cca0-449f-8425-e126167a1f8f",
+          "title": "With Edged Tools",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "5baa0255-4ef9-4fe2-ba83-42a357808a4f",
+          "title": "The Sowers",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "d4985745-e181-4286-9b7a-b4af3d963978",
+          "title": "Barlasch of the Guard",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "ece24c0a-5c7e-4ce4-ba1d-556e94f93292",
+          "title": "Suspense",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "f8ce8c82-06bd-478b-8703-b8b31178cae6",
+          "title": "The Vultures",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Henry van Dyke Jr.",
+      "author_result": {
+        "name": "Henry van Dyke Jr.",
+        "death_year": 1933,
+        "birth_year": 1852,
+        "method": "wikidata_p570",
+        "match": "writer:American diplomat (1852–1933)",
+        "qid": "Q950959",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q950959"
+        ],
+        "namesakes": 1
+      },
+      "books": [
+        {
+          "id": "498e71d8-6bf0-462a-b0ac-e9e084beed3e",
+          "title": "The House of Rimmon",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Henry Wade",
+      "author_result": {
+        "name": "Henry Wade",
+        "death_year": 1969,
+        "birth_year": 1887,
+        "method": "wikidata_p570",
+        "match": "writer:English cricketer and mystery writer (1887-1969)",
+        "qid": "Q2597902",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q2597902"
+        ],
+        "namesakes": 7
+      },
+      "books": [
+        {
+          "id": "a66da3c3-b08e-4a01-b3e8-ad2c24e15e27",
+          "title": "The Duke of York’s Steps",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Herbert Gorman",
+      "author_result": {
+        "name": "Herbert Gorman",
+        "death_year": 1954,
+        "birth_year": 1893,
+        "method": "wikidata_p570",
+        "match": "writer:20th-century United States writer and literary critic",
+        "qid": "Q5894712",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q5894712"
+        ],
+        "namesakes": 1
+      },
+      "books": [
+        {
+          "id": "d139cc05-c977-41d5-90bc-814a5dfc8cd1",
+          "title": "The Place Called Dagon",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Herman Whitaker",
+      "author_result": {
+        "name": "Herman Whitaker",
+        "death_year": 1919,
+        "birth_year": 1867,
+        "method": "wikidata_p570",
+        "match": "writer:Anglo-American writer (1867-1919)",
+        "qid": "Q15459950",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q15459950"
+        ],
+        "namesakes": 1
+      },
+      "books": [
+        {
+          "id": "88ef8c5c-070a-4fda-90be-8be566b62bee",
+          "title": "The Mystery of the Barranca",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Homer",
+      "author_result": {
+        "name": "Homer",
+        "death_year": null,
+        "reason": "wikidata_no_p570+openlibrary_no_death_date"
+      },
+      "books": [
+        {
+          "id": "81fd7d2d-c103-4337-9c92-e98a3fdbbd11",
+          "title": "Iliad",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [
+            "known_non_english_author"
+          ],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": "translator_unknown"
+        }
+      ]
+    },
+    {
+      "author": "Italo Svevo",
+      "author_result": {
+        "name": "Italo Svevo",
+        "death_year": 1928,
+        "birth_year": 1861,
+        "method": "wikidata_p570",
+        "match": "writer:Italian writer (1861-1928)",
+        "qid": "Q216478",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q216478"
+        ],
+        "namesakes": 1
+      },
+      "books": [
+        {
+          "id": "9e81e061-c597-44f3-9dda-0435e178efa6",
+          "title": "Confessions of Zeno",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug"
+          ],
+          "translators": [
+            {
+              "slug": "beryl-de-zoete",
+              "role": "translator",
+              "name": "Beryl De Zoete",
+              "death_year": 1962,
+              "birth_year": 1879,
+              "method": "wikidata_p570",
+              "match": "occupation:translator",
+              "qid": "Q829287",
+              "evidence": [
+                "https://www.wikidata.org/wiki/Q829287"
+              ],
+              "namesakes": 1
+            }
+          ],
+          "translator_death_year": 1962,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "J. Storer Clouston",
+      "author_result": {
+        "name": "J. Storer Clouston",
+        "death_year": 1944,
+        "birth_year": 1870,
+        "method": "wikidata_p570",
+        "match": "writer:author and historian from Orkney",
+        "qid": "Q14945734",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q14945734"
+        ],
+        "namesakes": 1
+      },
+      "books": [
+        {
+          "id": "561b4207-ee56-4668-91a8-1a585c374e7a",
+          "title": "The Man from the Clouds",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Jacob & Wilhelm Grimm",
+      "author_result": {
+        "death_year": null,
+        "reason": "joint_authors",
+        "persons": [
+          {
+            "name": "Jacob",
+            "death_year": null,
+            "reason": "wikidata_no_human_match+openlibrary_no_death_date"
+          },
+          {
+            "name": "Wilhelm Grimm",
+            "death_year": 1859,
+            "birth_year": 1786,
+            "method": "wikidata_p570",
+            "match": "p800:Grimms' fairy tales",
+            "qid": "Q6714",
+            "evidence": [
+              "https://www.wikidata.org/wiki/Q6714"
+            ],
+            "namesakes": 5
+          }
+        ]
+      },
+      "books": [
+        {
+          "id": "094b2ad4-9c37-4386-8132-49109f162bb5",
+          "title": "Grimms' Fairy Tales",
+          "status": "pending",
+          "need_author": false,
+          "translation_signals": [
+            "known_non_english_author"
+          ],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": "translator_unknown"
+        }
+      ]
+    },
+    {
+      "author": "James Branch Cabell",
+      "author_result": {
+        "name": "James Branch Cabell",
+        "death_year": 1958,
+        "birth_year": 1879,
+        "method": "wikidata_p570",
+        "match": "writer:American author (1879–1958)",
+        "qid": "Q723374",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q723374"
+        ],
+        "namesakes": 1
+      },
+      "books": [
+        {
+          "id": "072c9162-665b-4d0a-9fb0-41685c351e35",
+          "title": "The Line of Love",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Jane C. Loudon",
+      "author_result": {
+        "name": "Jane C. Loudon",
+        "death_year": 1858,
+        "birth_year": 1807,
+        "method": "wikidata_p570",
+        "match": "p800:The Mummy!",
+        "qid": "Q514667",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q514667"
+        ],
+        "namesakes": 2
+      },
+      "books": [
+        {
+          "id": "356eab4d-9797-4ec5-acb0-68dafd7603fb",
+          "title": "The Mummy!",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Jean-Jacques Rousseau",
+      "author_result": {
+        "name": "Jean-Jacques Rousseau",
+        "death_year": 1778,
+        "birth_year": 1712,
+        "method": "wikidata_p570",
+        "match": "notability:sitelinks 237 vs 6 (Genevan philosopher, writer, and composer (1712-1778))",
+        "qid": "Q6527",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q6527"
+        ],
+        "namesakes": 4
+      },
+      "books": [
+        {
+          "id": "d0653657-e653-444a-91ad-972edfccfb7d",
+          "title": "Discourse Upon the Origin and the Foundation of the Inequality Among Mankind",
+          "status": "pending",
+          "need_author": false,
+          "translation_signals": [
+            "known_non_english_author"
+          ],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": "translator_unknown"
+        }
+      ]
+    },
+    {
+      "author": "Johann Wolfgang von Goethe",
+      "author_result": {
+        "name": "Johann Wolfgang von Goethe",
+        "death_year": 1832,
+        "birth_year": 1749,
+        "method": "wikidata_p570",
+        "match": "p800:Faust",
+        "qid": "Q5879",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q5879"
+        ],
+        "namesakes": 1
+      },
+      "books": [
+        {
+          "id": "5f1dfd21-5025-490f-a616-8d332af41954",
+          "title": "Faust I",
+          "status": "pending",
+          "need_author": false,
+          "translation_signals": [
+            "known_non_english_author"
+          ],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": "translator_unknown"
+        },
+        {
+          "id": "e05d64f4-1008-41ab-9390-bb6941abf837",
+          "title": "Sorrows of Young Werther",
+          "status": "pending",
+          "need_author": false,
+          "translation_signals": [
+            "known_non_english_author"
+          ],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": "translator_unknown"
+        }
+      ]
+    },
+    {
+      "author": "Johanna Spyri",
+      "author_result": {
+        "name": "Johanna Spyri",
+        "death_year": 1901,
+        "birth_year": 1827,
+        "method": "wikidata_p570",
+        "match": "p800:Heidi",
+        "qid": "Q123053",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q123053"
+        ],
+        "namesakes": 1
+      },
+      "books": [
+        {
+          "id": "1248ac5f-2c7a-49ee-bc07-8e662fe01d49",
+          "title": "Heidi",
+          "status": "pending",
+          "need_author": false,
+          "translation_signals": [
+            "known_non_english_author"
+          ],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": "translator_unknown"
+        }
+      ]
+    },
+    {
+      "author": "John Buchan",
+      "author_result": {
+        "name": "John Buchan",
+        "death_year": 1940,
+        "birth_year": 1875,
+        "method": "wikidata_p570",
+        "match": "notability:sitelinks 50 vs 0 (Scottish author and politician (1875–1940))",
+        "qid": "Q333004",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q333004"
+        ],
+        "namesakes": 6
+      },
+      "books": [
+        {
+          "id": "14f10374-ae97-4419-997c-a00c6bd0ed01",
+          "title": "Short Fiction",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "John Donne",
+      "author_result": {
+        "name": "John Donne",
+        "death_year": 1631,
+        "birth_year": 1572,
+        "method": "wikidata_p570",
+        "match": "writer:English poet and cleric (1572–1631)",
+        "qid": "Q140412",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q140412"
+        ],
+        "namesakes": 4
+      },
+      "books": [
+        {
+          "id": "38f3b4a0-17f0-4938-a920-2dc891140927",
+          "title": "Poetry",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "John Gay",
+      "author_result": {
+        "name": "John Gay",
+        "death_year": 1732,
+        "birth_year": 1685,
+        "method": "wikidata_p570",
+        "match": "p800:The Beggar's Opera",
+        "qid": "Q321660",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q321660"
+        ],
+        "namesakes": 7
+      },
+      "books": [
+        {
+          "id": "85ff295b-1366-45d2-9364-d51a19271d1e",
+          "title": "The Beggar’s Opera",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "John Meade Falkner",
+      "author_result": {
+        "name": "John Meade Falkner",
+        "death_year": 1932,
+        "birth_year": 1858,
+        "method": "wikidata_p570",
+        "match": "writer:British writer (1858–1932)",
+        "qid": "Q1676368",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q1676368"
+        ],
+        "namesakes": 1
+      },
+      "books": [
+        {
+          "id": "e686d61e-ce5d-4195-8878-80046a75b6de",
+          "title": "The Lost Stradivarius",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Joseph Conrad",
+      "author_result": {
+        "name": "Joseph Conrad",
+        "death_year": 1924,
+        "birth_year": 1857,
+        "method": "wikidata_p570",
+        "match": "writer:Polish-British writer (1857–1924)",
+        "qid": "Q82925",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q82925"
+        ],
+        "namesakes": 5
+      },
+      "books": [
+        {
+          "id": "0898dfbc-c7ab-4487-962f-9c0c21d233bd",
+          "title": "Short Fiction",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "c4be97b9-b7ff-4952-bc21-1c799899c0d3",
+          "title": "Suspense",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "c9cd8762-094a-403a-846a-f0464674d769",
+          "title": "The Rescue",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Joseph Trienens",
+      "author_result": {
+        "name": "Joseph Trienens",
+        "death_year": null,
+        "reason": "wikidata_no_hit+openlibrary_no_death_date"
+      },
+      "books": [
+        {
+          "id": "517efdac-3953-4365-8a53-f582408ba9f3",
+          "title": "Handy Cyclopedia of Things Worth Knowing",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Jules Verne",
+      "author_result": {
+        "name": "Jules Verne",
+        "death_year": 1905,
+        "birth_year": 1828,
+        "method": "wikidata_p570",
+        "match": "p800:From the Earth to the Moon",
+        "qid": "Q33977",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q33977"
+        ],
+        "namesakes": 1
+      },
+      "books": [
+        {
+          "id": "0ed1bac5-081a-4909-9e9d-118f7156fd8f",
+          "title": "Around the World in Eighty Days",
+          "status": "pending",
+          "need_author": false,
+          "translation_signals": [
+            "known_non_english_author"
+          ],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": "translator_unknown"
+        },
+        {
+          "id": "1a918bf7-b43c-40ce-a1b4-028081ebbad2",
+          "title": "Robur the Conqueror",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug",
+            "known_non_english_author"
+          ],
+          "translators": [
+            {
+              "slug": "sampson-low-marston-searle-rivington",
+              "role": "translator",
+              "name": "Sampson Low Marston Searle Rivington",
+              "death_year": null,
+              "reason": "wikidata_no_hit+openlibrary_no_death_date"
+            }
+          ],
+          "translator_death_year": null,
+          "translator_reason": "translator_unresolved"
+        },
+        {
+          "id": "23b32d60-6132-4521-9dc5-b7770eae6c5a",
+          "title": "From the Earth to the Moon",
+          "status": "pending",
+          "need_author": false,
+          "translation_signals": [
+            "known_non_english_author"
+          ],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": "translator_unknown"
+        },
+        {
+          "id": "2e7cb574-a52f-427f-aca8-85cbab5353cc",
+          "title": "The Survivors of the Chancellor",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug",
+            "known_non_english_author"
+          ],
+          "translators": [
+            {
+              "slug": "ellen-e-frewer",
+              "role": "translator",
+              "name": "Ellen E. Frewer",
+              "death_year": 1940,
+              "birth_year": 1848,
+              "method": "wikidata_p570",
+              "match": "occupation:translator",
+              "qid": "Q18912500",
+              "evidence": [
+                "https://www.wikidata.org/wiki/Q18912500"
+              ],
+              "namesakes": 1
+            }
+          ],
+          "translator_death_year": 1940,
+          "translator_reason": null
+        },
+        {
+          "id": "72098b4a-f205-4bf7-9f95-cbb7abf64150",
+          "title": "Mysterious Island",
+          "status": "pending",
+          "need_author": false,
+          "translation_signals": [
+            "known_non_english_author"
+          ],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": "translator_unknown"
+        },
+        {
+          "id": "7c825ad1-92cf-416f-90db-b371dfb98396",
+          "title": "From the Earth to the Moon",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug",
+            "known_non_english_author"
+          ],
+          "translators": [
+            {
+              "slug": "louis-mercier",
+              "role": "translator",
+              "name": "Louis Mercier",
+              "death_year": null,
+              "reason": "wikidata_no_p570+openlibrary_ambiguous"
+            }
+          ],
+          "translator_death_year": null,
+          "translator_reason": "translator_unresolved"
+        },
+        {
+          "id": "ae43cf2c-0cf1-4052-ab73-1335f4c0c913",
+          "title": "Round the Moon",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug",
+            "known_non_english_author"
+          ],
+          "translators": [
+            {
+              "slug": "louis-mercier",
+              "role": "translator",
+              "name": "Louis Mercier",
+              "death_year": null,
+              "reason": "wikidata_no_p570+openlibrary_ambiguous"
+            }
+          ],
+          "translator_death_year": null,
+          "translator_reason": "translator_unresolved"
+        },
+        {
+          "id": "c3b80faf-5551-40b1-a216-a68efb102ca8",
+          "title": "The Fur Country",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug",
+            "known_non_english_author"
+          ],
+          "translators": [
+            {
+              "slug": "nancy-bell",
+              "role": "translator",
+              "name": "Nancy Bell",
+              "death_year": 1933,
+              "birth_year": 1844,
+              "method": "wikidata_p570",
+              "match": "occupation:translator",
+              "qid": "Q43259389",
+              "evidence": [
+                "https://www.wikidata.org/wiki/Q43259389"
+              ],
+              "namesakes": 6
+            }
+          ],
+          "translator_death_year": 1933,
+          "translator_reason": null
+        },
+        {
+          "id": "d2453aca-2d13-4689-8704-85274459c4a3",
+          "title": "Eight Hundred Leagues on the Amazon",
+          "status": "pending",
+          "need_author": false,
+          "translation_signals": [
+            "known_non_english_author"
+          ],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": "translator_unknown"
+        },
+        {
+          "id": "e6225407-10b5-471b-a792-1420abd923d9",
+          "title": "Round the Moon",
+          "status": "pending",
+          "need_author": false,
+          "translation_signals": [
+            "known_non_english_author"
+          ],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": "translator_unknown"
+        },
+        {
+          "id": "e9329f37-f95c-49d2-abbe-d2f37c98ca8f",
+          "title": "Fur Country",
+          "status": "pending",
+          "need_author": false,
+          "translation_signals": [
+            "known_non_english_author"
+          ],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": "translator_unknown"
+        }
+      ]
+    },
+    {
+      "author": "Kahlil Gibran",
+      "author_result": {
+        "name": "Kahlil Gibran",
+        "death_year": 1931,
+        "birth_year": 1883,
+        "method": "wikidata_p570",
+        "match": "p800:The Prophet",
+        "qid": "Q47737",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q47737"
+        ],
+        "namesakes": 2
+      },
+      "books": [
+        {
+          "id": "6b5750e2-6785-42b5-9acf-557b39e657c0",
+          "title": "The Madman",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "cbda7930-682b-4725-93ec-cf67462ee154",
+          "title": "The Prophet",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "cd6abe9b-6b56-4dd8-a4d8-fa810252f0c8",
+          "title": "Jesus the Son of Man",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "f7890990-4c70-40da-9a2f-83466492b973",
+          "title": "The Forerunner",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Karel Čapek",
+      "author_result": {
+        "name": "Karel Čapek",
+        "death_year": 1938,
+        "birth_year": 1890,
+        "method": "wikidata_p570",
+        "match": "p800:Krakatit",
+        "qid": "Q155855",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q155855"
+        ],
+        "namesakes": 8
+      },
+      "books": [
+        {
+          "id": "5169eade-afb0-4174-b3c7-4f937789576e",
+          "title": "Krakatit",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug",
+            "known_non_english_author"
+          ],
+          "translators": [
+            {
+              "slug": "lawrence-hyde",
+              "role": "translator",
+              "name": "Lawrence Hyde",
+              "death_year": 1957,
+              "birth_year": 1894,
+              "method": "wikidata_p570",
+              "match": "occupation:translator",
+              "qid": "Q104618616",
+              "evidence": [
+                "https://www.wikidata.org/wiki/Q104618616"
+              ],
+              "namesakes": 6
+            }
+          ],
+          "translator_death_year": 1957,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "King James Version (KJV)",
+      "author_result": {
+        "name": "King James Version (KJV)",
+        "death_year": null,
+        "reason": "wikidata_no_hit+openlibrary_no_death_date"
+      },
+      "books": [
+        {
+          "id": "742db029-ce58-4466-9e09-18dc2ea2878b",
+          "title": "Bible (KJV) Apocrypha/Deuterocanon:  Prayer of Manasses",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "7454a897-cc2e-4e18-aa2a-da214171ca95",
+          "title": "Bible (KJV) Apocrypha/Deuterocanon:  Additions to Daniel",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "8bb94905-fe82-46ef-bbf4-6fcc034f074b",
+          "title": "Bible (KJV) NT 03: Luke",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Leo Tolstoy",
+      "author_result": {
+        "name": "Leo Tolstoy",
+        "death_year": 1910,
+        "birth_year": 1828,
+        "method": "wikidata_p570",
+        "match": "p800:War and Peace",
+        "qid": "Q7243",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q7243"
+        ],
+        "namesakes": 1
+      },
+      "books": [
+        {
+          "id": "031737ad-0c01-4f0d-a495-6bcd2ca1683b",
+          "title": "War and Peace, Book 03: 1805",
+          "status": "pending",
+          "need_author": false,
+          "translation_signals": [
+            "known_non_english_author"
+          ],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": "translator_unknown"
+        },
+        {
+          "id": "091d8d80-221b-42b4-b6a1-708ea8d83ad7",
+          "title": "War and Peace, Book 01: 1805",
+          "status": "pending",
+          "need_author": false,
+          "translation_signals": [
+            "known_non_english_author"
+          ],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": "translator_unknown"
+        },
+        {
+          "id": "803ba4c9-2328-4039-b70c-da7072764587",
+          "title": "Death of Ivan Ilyitch",
+          "status": "pending",
+          "need_author": false,
+          "translation_signals": [
+            "known_non_english_author"
+          ],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": "translator_unknown"
+        },
+        {
+          "id": "9dbcf7cc-87ca-445f-87b4-b1e2698c4ee7",
+          "title": "What Men Live By and Other Tales",
+          "status": "pending",
+          "need_author": false,
+          "translation_signals": [
+            "known_non_english_author"
+          ],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": "translator_unknown"
+        },
+        {
+          "id": "e53ee994-ca47-43fb-991d-9e300e1b729d",
+          "title": "Master and Man",
+          "status": "pending",
+          "need_author": false,
+          "translation_signals": [
+            "known_non_english_author"
+          ],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": "translator_unknown"
+        },
+        {
+          "id": "e7f0d443-b47a-4773-9cf3-78a47b172acc",
+          "title": "War and Peace, Book 02: 1805",
+          "status": "pending",
+          "need_author": false,
+          "translation_signals": [
+            "known_non_english_author"
+          ],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": "translator_unknown"
+        }
+      ]
+    },
+    {
+      "author": "LibriVox Volunteers",
+      "author_result": {
+        "name": "LibriVox Volunteers",
+        "death_year": null,
+        "reason": "wikidata_no_hit+openlibrary_no_death_date"
+      },
+      "books": [
+        {
+          "id": "fe8a0bbe-4cef-44cc-b0ba-031f07fa11ce",
+          "title": "Mystery (LibriVox NaNoWriMo novel 2006)",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Liezi",
+      "author_result": {
+        "name": "Liezi",
+        "death_year": null,
+        "reason": "wikidata_no_human_match+openlibrary_no_death_date"
+      },
+      "books": [
+        {
+          "id": "05844fa4-f658-4558-8727-0baa1a37b7c5",
+          "title": "Yang Chu's Garden of Pleasure",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "460bf122-51d6-42c3-a412-9e735b3cc1af",
+          "title": "Book of Lieh-Tzu",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    }
+  ]
+}

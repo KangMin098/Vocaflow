@@ -1,0 +1,1156 @@
+{
+ "chunk": 3,
+ "count": 60,
+ "items": [
+  {
+   "id": "0feef4d9-c51b-463f-a01b-04b9eb4cc1fc",
+   "source": "standard_ebooks",
+   "title": "Short Fiction",
+   "author": "Arthur Machen",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "웨일스 신비·공포 단편.",
+   "themes": [
+    "신비",
+    "공포",
+    "이교"
+   ],
+   "age_band": "16+",
+   "genre_norm": "괴기 단편집",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "0ff6c85c-b7f6-4df6-abf4-ae36c2e98211",
+   "source": "standard_ebooks",
+   "title": "The Federalist Papers",
+   "author": "Alexander Hamilton",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "미국 헌법을 옹호한 논설 모음.",
+   "themes": [
+    "헌법",
+    "연방",
+    "정치"
+   ],
+   "age_band": "18+",
+   "genre_norm": "정치",
+   "est_cefr": "C2"
+  },
+  {
+   "id": "102e14d3-4384-424d-898c-433f63981404",
+   "source": "standard_ebooks",
+   "title": "The Seven Dials Mystery",
+   "author": "Agatha Christie",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "비밀 결사를 둘러싼 저택 미스터리.",
+   "themes": [
+    "추리",
+    "결사",
+    "음모"
+   ],
+   "age_band": "13+",
+   "genre_norm": "추리 스릴러",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "10401d51-0ce9-403d-a881-2119cb4f2111",
+   "source": "standard_ebooks",
+   "title": "Gallions Reach",
+   "author": "H. M. Tomlinson",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "살인 후 도주해 동방을 떠도는 남자.",
+   "themes": [
+    "도주",
+    "바다",
+    "구원"
+   ],
+   "age_band": "16+",
+   "genre_norm": "모험 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "105fe6db-b633-4f04-be8f-45ca198a54fa",
+   "source": "standard_ebooks",
+   "title": "The Experiences of Loveday Brooke, Lady Detective",
+   "author": "Catherine Louisa Pirkis",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "여성 탐정 러브데이 브룩 단편.",
+   "themes": [
+    "추리",
+    "여성탐정",
+    "범죄"
+   ],
+   "age_band": "14+",
+   "genre_norm": "추리 단편집",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "106fa4f3-0a6a-4b21-b9b0-68be85caa6e8",
+   "source": "standard_ebooks",
+   "title": "The Secret Tomb",
+   "author": "Maurice Leblanc",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "보물을 좇는 여성 모험가 (번역).",
+   "themes": [
+    "보물",
+    "모험",
+    "추리"
+   ],
+   "age_band": "14+",
+   "genre_norm": "추리 소설",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "1073e320-f8be-4129-acea-baf08f61c40e",
+   "source": "standard_ebooks",
+   "title": "The Truth About Tristrem Varick",
+   "author": "Edgar Saltus",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "사랑과 살인을 둘러싼 비극.",
+   "themes": [
+    "사랑",
+    "살인",
+    "비극"
+   ],
+   "age_band": "16+",
+   "genre_norm": "데카당스 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "10a7c2c3-b9c8-4287-8f86-2a14ef96cd12",
+   "source": "standard_ebooks",
+   "title": "The Crimson Circle",
+   "author": "Edgar Wallace",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "협박 조직 \"진홍원\"을 쫓는 수사.",
+   "themes": [
+    "범죄",
+    "협박",
+    "조직"
+   ],
+   "age_band": "15+",
+   "genre_norm": "범죄 스릴러",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "10a97e5d-516b-45db-a1ab-2b51d4b24bdf",
+   "source": "standard_ebooks",
+   "title": "Eugénie Grandet",
+   "author": "Honoré de Balzac",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "구두쇠 아버지 밑 처녀의 비극 (번역).",
+   "themes": [
+    "탐욕",
+    "사랑",
+    "가족"
+   ],
+   "age_band": "15+",
+   "genre_norm": "사실주의 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "10ee799a-951f-4bd9-a192-62bb84deee02",
+   "source": "standard_ebooks",
+   "title": "The Idiot",
+   "author": "Fyodor Dostoevsky",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "순수한 미시킨 공작이 부딪히는 세상 (번역).",
+   "themes": [
+    "순수",
+    "사랑",
+    "비극"
+   ],
+   "age_band": "17+",
+   "genre_norm": "철학 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "10ef40bc-b83b-42e6-bda7-fbab976e9783",
+   "source": "librivox",
+   "title": "Three Musketeers",
+   "author": "Alexandre Dumas",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "The Three Musketeers (Les Trois Mousquetaires) is a novel by Alexandre Dumas, père. It recounts the adventures of a young man named d'Artagnan after he leaves home to become a musketeer. D'Artagnan is not one of the musketeers of the title; those are his friends Athos, Porthos, and Aramis -- inseparable friends who live by the motto, \"One for all, and all for one\". The Three Musketeers was first p",
+   "synopsis_ko": "시골 청년 d'Artagnan 이 파리에 와서 세 총사 — Athos·Porthos·Aramis — 와 의리로 맺어져 추기경 리슐리외의 음모와 맞서는 17세기 모험. 뒤마의 대표작.",
+   "themes": [
+    "모험",
+    "의리",
+    "17세기 프랑스",
+    "Dumas"
+   ],
+   "age_band": "13+",
+   "genre_norm": "소설/모험",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "11499f35-d73b-4c86-bfd4-670513817b0a",
+   "source": "standard_ebooks",
+   "title": "A Journal of the Plague Year",
+   "author": "Daniel Defoe",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "1665년 런던 흑사병을 기록한 사실적 소설.",
+   "themes": [
+    "역병",
+    "런던",
+    "죽음"
+   ],
+   "age_band": "15+",
+   "genre_norm": "역사 기록소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "1149b491-3a90-4c24-bec4-043906dbd70e",
+   "source": "standard_ebooks",
+   "title": "Short Fiction",
+   "author": "Ivan Bunin",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "서정적 러시아 단편 (번역·노벨상).",
+   "themes": [
+    "사랑",
+    "향수",
+    "러시아"
+   ],
+   "age_band": "16+",
+   "genre_norm": "단편집",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "115002f7-e2dd-4795-85a9-d2b32d5d5d53",
+   "source": "standard_ebooks",
+   "title": "Short Fiction",
+   "author": "Aleksandr Kuprin",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "러시아 사실주의 단편 (번역).",
+   "themes": [
+    "사랑",
+    "군대",
+    "러시아"
+   ],
+   "age_band": "16+",
+   "genre_norm": "단편집",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "116927ff-9bfa-4e32-976d-6bf7c5f3cee2",
+   "source": "standard_ebooks",
+   "title": "Memoirs of Arsène Lupin",
+   "author": "Maurice Leblanc",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "괴도 신사 뤼팽의 활약 (번역).",
+   "themes": [
+    "괴도",
+    "추리",
+    "모험"
+   ],
+   "age_band": "13+",
+   "genre_norm": "추리 소설",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "1196ffc3-8cab-44b4-89fa-5d5f9cdb6ef5",
+   "source": "standard_ebooks",
+   "title": "The Black Mask",
+   "author": "E. W. Hornung",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "신사 도둑 래플스 속편.",
+   "themes": [
+    "도둑",
+    "범죄",
+    "신사"
+   ],
+   "age_band": "14+",
+   "genre_norm": "범죄 소설",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "11b128c8-9707-4423-9fca-85de29d148b0",
+   "source": "standard_ebooks",
+   "title": "Kusamakura",
+   "author": "Natsume Sōseki",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "산속을 거니는 화가의 명상적 여정 (번역).",
+   "themes": [
+    "예술",
+    "명상",
+    "자연"
+   ],
+   "age_band": "16+",
+   "genre_norm": "예술 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "11b1f3c1-ffd6-4ad9-9d54-ab1b4f7d4402",
+   "source": "standard_ebooks",
+   "title": "The Rough Riders",
+   "author": "Theodore Roosevelt",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "미서전쟁 의용 기병대의 회고.",
+   "themes": [
+    "전쟁",
+    "기병",
+    "미국"
+   ],
+   "age_band": "15+",
+   "genre_norm": "전쟁 회고",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "121020d8-99f5-4d1b-9954-ddaaba56b19f",
+   "source": "standard_ebooks",
+   "title": "The Courts of the Morning",
+   "author": "John Buchan",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "남미 혁명을 다룬 모험 (한네이 세계).",
+   "themes": [
+    "혁명",
+    "모험",
+    "남미"
+   ],
+   "age_band": "15+",
+   "genre_norm": "모험 스릴러",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "1253bacd-3c57-41df-9e8b-f39c1988cdf5",
+   "source": "standard_ebooks",
+   "title": "The Man Who Was Thursday",
+   "author": "G. K. Chesterton",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "무정부주의 결사에 잠입한 형사의 환상.",
+   "themes": [
+    "음모",
+    "역설",
+    "환상"
+   ],
+   "age_band": "15+",
+   "genre_norm": "부조리 스릴러",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "128a635d-c39e-46ef-924c-9f7588ba0392",
+   "source": "standard_ebooks",
+   "title": "The Eclogues",
+   "author": "Virgil",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "목가적 전원을 노래한 베르길리우스 시 (번역).",
+   "themes": [
+    "전원",
+    "목가",
+    "사랑"
+   ],
+   "age_band": "16+",
+   "genre_norm": "전원시",
+   "est_cefr": "C2"
+  },
+  {
+   "id": "129eb5f7-d579-43a5-8099-f494730c7f11",
+   "source": "standard_ebooks",
+   "title": "A Voice from the South",
+   "author": "Anna Julia Cooper",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "흑인 여성의 시각에서 쓴 19세기 사회 에세이.",
+   "themes": [
+    "인종",
+    "여성",
+    "정의"
+   ],
+   "age_band": "17+",
+   "genre_norm": "사회 에세이",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "12f281ae-41fe-4b45-8efb-55fc8c54ef08",
+   "source": "standard_ebooks",
+   "title": "The Venetians",
+   "author": "M. E. Braddon",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "사랑과 음모를 둘러싼 비밀.",
+   "themes": [
+    "사랑",
+    "음모",
+    "비밀"
+   ],
+   "age_band": "15+",
+   "genre_norm": "선정 소설",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "12feefa4-4e68-46bb-a130-09980aee3395",
+   "source": "librivox",
+   "title": "Art of War",
+   "author": "Sun Tzu 孙武",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "\"The Art of War is a Chinese military treatise written during the 6th century BC by Sun Tzu. Composed of 13 chapters, each of which is devoted to one aspect of warfare, it has long been praised as the definitive work on military strategies and tactics of its time. The Art of War is one of the oldest and most famous studies of strategy and has had a huge influence on both military planning and beyo",
+   "synopsis_ko": "기원전 6세기 손자가 정리한 13장의 군사 전략서. 적을 알고 자신을 알면 위태롭지 않다는 등 전략·리더십·심리에 관한 격언이 압축적으로 담겨 있다.",
+   "themes": [
+    "전략",
+    "리더십",
+    "동양 고전",
+    "격언"
+   ],
+   "age_band": "15+",
+   "genre_norm": "전략/번역고전",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "1341a6bd-ae5b-4442-8265-86493c4013ec",
+   "source": "standard_ebooks",
+   "title": "English as She Is Spoke",
+   "author": "Pedro Carolino",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "엉터리 포르투갈-영어 회화책 (의도치 않은 코미디).",
+   "themes": [
+    "유머",
+    "언어",
+    "오류"
+   ],
+   "age_band": "13+",
+   "genre_norm": "유머/언어",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "13664c6a-dec7-4a3e-8194-98e2625541f0",
+   "source": "standard_ebooks",
+   "title": "Sense and Sensibility",
+   "author": "Jane Austen",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "이성과 감성이 다른 두 자매의 사랑.",
+   "themes": [
+    "사랑",
+    "이성",
+    "감성"
+   ],
+   "age_band": "13+",
+   "genre_norm": "로맨스 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "137d9224-3b07-49c4-8db8-549ea921439a",
+   "source": "standard_ebooks",
+   "title": "The Mystery of Cabin Island",
+   "author": "Franklin W. Dixon",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "하디 보이즈의 섬 보물 사건.",
+   "themes": [
+    "추리",
+    "보물",
+    "모험"
+   ],
+   "age_band": "10+",
+   "genre_norm": "소년 추리",
+   "est_cefr": "B1"
+  },
+  {
+   "id": "13ad3f3a-4481-4c5a-9e7d-1f16dc12d6cf",
+   "source": "standard_ebooks",
+   "title": "The Maid of Sker",
+   "author": "R. D. Blackmore",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "웨일스 해안의 어부와 미스터리.",
+   "themes": [
+    "바다",
+    "미스터리",
+    "웨일스"
+   ],
+   "age_band": "16+",
+   "genre_norm": "전원 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "13c46d91-1aa8-4910-a802-aaeac4d98f3a",
+   "source": "standard_ebooks",
+   "title": "The Story of Doctor Dolittle",
+   "author": "Hugh Lofting",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "동물과 대화하는 의사의 모험.",
+   "themes": [
+    "동물",
+    "모험",
+    "유년"
+   ],
+   "age_band": "7+",
+   "genre_norm": "아동 소설",
+   "est_cefr": "B1"
+  },
+  {
+   "id": "13fa2428-cd4f-484c-b66b-0b7d646d2e62",
+   "source": "gutenberg",
+   "title": "Pride and Prejudice",
+   "author": "Jane Austen",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "엘리자베스와 다아시가 오만과 편견을 넘는 사랑.",
+   "themes": [
+    "사랑",
+    "계급",
+    "편견"
+   ],
+   "age_band": "13+",
+   "genre_norm": "로맨스 소설",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "146c8073-fa65-4a70-a962-1796c087f5db",
+   "source": "storyweaver",
+   "title": "Lost and Found",
+   "author": "Sukhada Rahalkar",
+   "year": null,
+   "genre": "Level 1",
+   "subjects": [
+    "storyweaver",
+    "picture-book",
+    "level-1"
+   ],
+   "description": null,
+   "synopsis_ko": "한 남자아이가 잃어버린 것을 찾아 헤매요. 그것을 찾았을 때 어떤 일이 벌어질까요? 직접 읽으며 확인해 보세요.",
+   "themes": [
+    "잃어버림·찾기",
+    "호기심",
+    "일상"
+   ],
+   "age_band": "4+",
+   "genre_norm": "이야기 그림책",
+   "est_cefr": "A1"
+  },
+  {
+   "id": "1470c94d-9499-4342-a905-035a99e1fcdf",
+   "source": "standard_ebooks",
+   "title": "The Nigger of the Narcissus",
+   "author": "Joseph Conrad",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "죽어가는 선원을 둘러싼 선상의 군상.",
+   "themes": [
+    "바다",
+    "죽음",
+    "연대"
+   ],
+   "age_band": "17+",
+   "genre_norm": "중편 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "14843efd-d6da-4291-97dc-b818f55cb73a",
+   "source": "librivox",
+   "title": "Song of Wandering Aengus",
+   "author": "William Butler Yeats",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "LibriVox volunteers bring you eighteen different readings of The Song of Wandering Aengus , by Irish poet William Butler Yeats, to celebrate St. Patrick's Day. This is Yeats in his faerie folklore vein, and he paints an evocative picture of a beautiful brush with the supernatural. This was the weekly poetry project for the week of March 12, 2006. (Summary by Fox in the Stars)",
+   "synopsis_ko": "성 패트릭의 날 기념 18명 낭독한 W. B. Yeats 의 \"The Song of Wandering Aengus\" — 아일랜드 요정 민속 분위기.",
+   "themes": [
+    "시",
+    "아일랜드",
+    "민속",
+    "Yeats"
+   ],
+   "age_band": "12+",
+   "genre_norm": "시/단편",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "14af5cfd-6fea-40e6-85df-ba95e17199a0",
+   "source": "librivox",
+   "title": "Secret Garden",
+   "author": "Frances Hodgson Burnett",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "Mary Lennox is a spoiled, middle-class, self-centered child who has been recently orphaned. She is accepted into the quiet and remote country house of an uncle, who has almost completely withdrawn into himself after the death of his wife. Mary gradually becomes drawn into the hidden side of the house: why does she hear the crying of a unseen child? Why is there an overgrown, walled garden, its doo",
+   "synopsis_ko": "부모를 잃고 영국 시골 친척 집으로 보내진 인도 태생 소녀 Mary 가 비밀의 정원을 발견하고 병약한 사촌 Colin 과 함께 재생하는 어린이 명작.",
+   "themes": [
+    "어린이 명작",
+    "정원",
+    "우정",
+    "재생"
+   ],
+   "age_band": "8+",
+   "genre_norm": "어린이/명작",
+   "est_cefr": "B1"
+  },
+  {
+   "id": "14d28448-6b6f-4adf-bcdc-9b7df69498df",
+   "source": "standard_ebooks",
+   "title": "The Voyages of Doctor Dolittle",
+   "author": "Hugh Lofting",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "동물 의사 둘리틀의 항해 모험 (뉴베리상).",
+   "themes": [
+    "동물",
+    "모험",
+    "항해"
+   ],
+   "age_band": "7+",
+   "genre_norm": "아동 소설",
+   "est_cefr": "B1"
+  },
+  {
+   "id": "14d2e73e-0899-4ed7-a46e-7a86e082bd24",
+   "source": "standard_ebooks",
+   "title": "Doctor Syn",
+   "author": "Russell Thorndike",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "밀수꾼이 된 목사 닥터 신의 모험.",
+   "themes": [
+    "밀수",
+    "모험",
+    "이중생활"
+   ],
+   "age_band": "14+",
+   "genre_norm": "모험 소설",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "150ca0b6-8c7d-4429-9514-58e182e64acf",
+   "source": "standard_ebooks",
+   "title": "My Brilliant Career",
+   "author": "Miles Franklin",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "호주 시골 처녀의 자아와 야망.",
+   "themes": [
+    "여성",
+    "야망",
+    "호주"
+   ],
+   "age_band": "14+",
+   "genre_norm": "성장 소설",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "15462853-4133-492f-8bf6-3e943273a782",
+   "source": "standard_ebooks",
+   "title": "The Problems of Philosophy",
+   "author": "Bertrand Russell",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "철학의 기본 문제를 다룬 입문.",
+   "themes": [
+    "철학",
+    "인식",
+    "입문"
+   ],
+   "age_band": "17+",
+   "genre_norm": "철학",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "156cbceb-0eee-4efa-8f61-ec6e047d8153",
+   "source": "standard_ebooks",
+   "title": "The Pilgrim Kamanita",
+   "author": "Karl Gjellerup",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "불교 윤회를 그린 동방 환상 (번역·노벨상).",
+   "themes": [
+    "윤회",
+    "불교",
+    "사랑"
+   ],
+   "age_band": "16+",
+   "genre_norm": "종교 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "1581abe2-4bf7-4290-9c45-4cd4c40b93db",
+   "source": "standard_ebooks",
+   "title": "The Midnight Guest",
+   "author": "Fred M. White",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "한밤의 손님이 부른 음모.",
+   "themes": [
+    "미스터리",
+    "음모",
+    "범죄"
+   ],
+   "age_band": "15+",
+   "genre_norm": "미스터리",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "15963996-8e61-4469-a9c1-5e539807a90d",
+   "source": "standard_ebooks",
+   "title": "David Harum",
+   "author": "Edward Noyes Westcott",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "시골 은행가의 유머와 인정.",
+   "themes": [
+    "시골",
+    "유머",
+    "인정"
+   ],
+   "age_band": "14+",
+   "genre_norm": "미국 소설",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "15ac008c-77db-46d6-81e1-eb9498c77146",
+   "source": "standard_ebooks",
+   "title": "A Strange Disappearance",
+   "author": "Anna Katharine Green",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "초기 여성 탐정소설 작가 그린의 미스터리.",
+   "themes": [
+    "추리",
+    "실종",
+    "범죄"
+   ],
+   "age_band": "13+",
+   "genre_norm": "추리 소설",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "15aefed6-d3de-493c-9d3c-66a501f05ff7",
+   "source": "standard_ebooks",
+   "title": "Prince Otto",
+   "author": "Robert Louis Stevenson",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "가상 공국의 왕과 음모.",
+   "themes": [
+    "왕권",
+    "사랑",
+    "음모"
+   ],
+   "age_band": "15+",
+   "genre_norm": "로맨스 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "15eaea37-4ee6-4b74-9f4a-f83fcf827f72",
+   "source": "standard_ebooks",
+   "title": "Philoctetes",
+   "author": "Sophocles",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "버려진 명궁수를 둘러싼 갈등 (번역).",
+   "themes": [
+    "명예",
+    "배신",
+    "연민"
+   ],
+   "age_band": "16+",
+   "genre_norm": "그리스 비극",
+   "est_cefr": "C2"
+  },
+  {
+   "id": "1605a581-e797-4ced-b940-72b1fb4d6db4",
+   "source": "standard_ebooks",
+   "title": "The Autobiography of an Ex-Colored Man",
+   "author": "James Weldon Johnson",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "백인 행세를 택한 혼혈 남성의 고백.",
+   "themes": [
+    "인종",
+    "정체성",
+    "음악"
+   ],
+   "age_band": "16+",
+   "genre_norm": "사회 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "16265085-45aa-4a43-a72f-28192100d378",
+   "source": "standard_ebooks",
+   "title": "Inspector French’s Greatest Case",
+   "author": "Freeman Wills Crofts",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "프렌치 경감의 치밀한 수사.",
+   "themes": [
+    "추리",
+    "경찰",
+    "알리바이"
+   ],
+   "age_band": "14+",
+   "genre_norm": "추리 소설",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "16357906-72d5-461c-81d8-7b4754adbeb9",
+   "source": "standard_ebooks",
+   "title": "Poetry",
+   "author": "Oscar Wilde",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "유미주의 시인 와일드 시선.",
+   "themes": [
+    "미",
+    "사랑",
+    "감옥"
+   ],
+   "age_band": "16+",
+   "genre_norm": "시집",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "163fe5b2-e1ba-415a-b557-812429b76a18",
+   "source": "standard_ebooks",
+   "title": "The Merchant of Venice",
+   "author": "William Shakespeare",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "살 한 파운드를 건 계약과 재판.",
+   "themes": [
+    "정의",
+    "자비",
+    "편견"
+   ],
+   "age_band": "14+",
+   "genre_norm": "희극(운문)",
+   "est_cefr": "C2"
+  },
+  {
+   "id": "1647042e-4bd3-4d00-aa42-36520419f44e",
+   "source": "standard_ebooks",
+   "title": "Tarzan the Terrible",
+   "author": "Edgar Rice Burroughs",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "공룡의 땅에서 아내를 찾는 타잔.",
+   "themes": [
+    "정글",
+    "모험",
+    "타잔"
+   ],
+   "age_band": "13+",
+   "genre_norm": "모험 소설",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "164b7f55-01a4-435e-91bb-64a9c483527f",
+   "source": "librivox",
+   "title": "Noiseless Patient Spider",
+   "author": "Walt Whitman",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "LibriVox volunteers bring you eight different readings of Walt Whitman’s A Noiseless Patient Spider, a weekly poetry project. (Summary by Annie Coleman)",
+   "synopsis_ko": "휘트먼 \"A Noiseless Patient Spider\" — 8명 낭독.",
+   "themes": [
+    "시",
+    "휘트먼",
+    "명상",
+    "자연"
+   ],
+   "age_band": "12+",
+   "genre_norm": "시/단편",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "16554223-24b6-4d69-aa44-da1cc6a8dd6d",
+   "source": "standard_ebooks",
+   "title": "Darkwater",
+   "author": "W. E. B. Du Bois",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "인종·정의를 논한 두 보이스의 산문·시 모음.",
+   "themes": [
+    "인종",
+    "정의",
+    "영성"
+   ],
+   "age_band": "17+",
+   "genre_norm": "에세이",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "16591700-e6d9-4e1c-b3a4-af436e186001",
+   "source": "standard_ebooks",
+   "title": "Mary, Mary",
+   "author": "James Stephens",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "더블린 처녀의 사랑과 일상.",
+   "themes": [
+    "사랑",
+    "여성",
+    "더블린"
+   ],
+   "age_band": "14+",
+   "genre_norm": "소설",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "165ff293-4fac-4c6a-9e69-505b3877da8e",
+   "source": "standard_ebooks",
+   "title": "A Hazard of New Fortunes",
+   "author": "William Dean Howells",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "뉴욕을 무대로 한 잡지 창간과 계급 갈등의 사실주의 소설.",
+   "themes": [
+    "계급",
+    "도시",
+    "자본"
+   ],
+   "age_band": "15+",
+   "genre_norm": "미국 사실주의소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "16768fb8-23a9-48ba-ac5d-c6432d71128f",
+   "source": "librivox",
+   "title": "Story of a Stuffed Elephant",
+   "author": "Laura Lee Hope",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "The Story of a Stuffed Elephant is... well, the story of a Stuffed Elephant and the little boy who owns him, and his sister, and all their adventures. A delightful children's book by the author of The Bobbsey Twins series. (Summary by Vlooi and Kara) Laura Lee Hope is a pseudonym used by the Stratemeyer Syndicate for several series of children's and young adult novels.",
+   "synopsis_ko": "한 소년이 가지고 노는 봉제 코끼리 인형의 시점에서 들려주는 짧은 모험과 가족 일상. 6세 이하 어린이 청취 자료에 적합.",
+   "themes": [
+    "어린이",
+    "인형",
+    "일상",
+    "입문"
+   ],
+   "age_band": "7+",
+   "genre_norm": "어린이/동화",
+   "est_cefr": "A2"
+  },
+  {
+   "id": "1677e5b0-15c1-4495-9f29-cbd7437e671e",
+   "source": "standard_ebooks",
+   "title": "These Old Shades",
+   "author": "Georgette Heyer",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "18세기 공작의 복수와 사랑.",
+   "themes": [
+    "복수",
+    "사랑",
+    "18세기"
+   ],
+   "age_band": "14+",
+   "genre_norm": "역사 로맨스",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "16b963d6-776c-4234-a605-41c7e6a0ec1f",
+   "source": "gutenberg",
+   "title": "The Adventures of Sherlock Holmes",
+   "author": "Arthur Conan Doyle",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "셜록 홈즈와 왓슨의 12편 추리 단편 모음.",
+   "themes": [
+    "추리",
+    "논리",
+    "범죄"
+   ],
+   "age_band": "12+",
+   "genre_norm": "추리 단편집",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "16bd45ec-7c44-45a4-98d5-e32e0ec2d8ad",
+   "source": "standard_ebooks",
+   "title": "Women in Love",
+   "author": "D. H. Lawrence",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "두 자매와 두 남자의 사랑과 자아.",
+   "themes": [
+    "사랑",
+    "자아",
+    "관능"
+   ],
+   "age_band": "17+",
+   "genre_norm": "사회 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "1731d183-51d6-4d8c-a329-dea3c69ab888",
+   "source": "standard_ebooks",
+   "title": "The Pickwick Papers",
+   "author": "Charles Dickens",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "픽윅 클럽의 유쾌한 여행기.",
+   "themes": [
+    "코미디",
+    "여행",
+    "영국"
+   ],
+   "age_band": "14+",
+   "genre_norm": "코믹 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "1738aaec-441a-4540-bff3-ce2eb1d01e13",
+   "source": "standard_ebooks",
+   "title": "The Cords of Vanity",
+   "author": "James Branch Cabell",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "허영에 빠진 남부 신사의 사랑 편력.",
+   "themes": [
+    "허영",
+    "사랑",
+    "남부"
+   ],
+   "age_band": "16+",
+   "genre_norm": "사회 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "175fd967-faf9-4ee0-86ee-aa5d98869eea",
+   "source": "standard_ebooks",
+   "title": "Green Forest Stories",
+   "author": "Thornton W. Burgess",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "숲 동물들의 이야기 (유아·아동).",
+   "themes": [
+    "동물",
+    "자연",
+    "유년"
+   ],
+   "age_band": "7+",
+   "genre_norm": "동물 동화",
+   "est_cefr": "B1"
+  }
+ ]
+}

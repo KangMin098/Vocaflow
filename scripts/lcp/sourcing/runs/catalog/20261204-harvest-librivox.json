@@ -1,0 +1,39 @@
+{
+  "at": "2026-12-04T03:29:50.307Z",
+  "commit": true,
+  "argv": [
+    "--source",
+    "librivox",
+    "--commit"
+  ],
+  "summary": [
+    {
+      "source": "librivox",
+      "fetched": 1034,
+      "kept": 1028,
+      "filtered": {
+        "non_book": 6
+      },
+      "nonBookSamples": [
+        "Foolish Dictionary",
+        "Goop Directory",
+        "Devil's Dictionary",
+        "Who Was Who: 5000 BC - 1914 Biographical Dictionary of the Famous and Those Who Wanted to Be",
+        "Plan and Preface to a Dictionary of the English Language",
+        "Dictionary of English Synonymes, Vol. 01"
+      ],
+      "scopes": {},
+      "errors": [],
+      "inserted": 716,
+      "updated": 312,
+      "same": 0,
+      "changedCols": {
+        "description": 96,
+        "curation_meta.harvest": 312,
+        "author": 1
+      },
+      "dead": false,
+      "mode": "commit"
+    }
+  ]
+}

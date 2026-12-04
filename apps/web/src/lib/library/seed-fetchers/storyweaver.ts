@@ -63,6 +63,9 @@ interface SWBook {
   language: string
   level: string | null
   slug: string
+  readsCount?: number
+  likesCount?: number
+  authors?: Array<{ name?: string }>
   coverImage?: { sizes?: Array<{ url: string; width: number; height: number }> } | null
 }
 
@@ -103,7 +106,10 @@ function pickCover(b: SWBook): string | null {
 export const storyweaverFetcher: SourceFetcher = {
   getOptions(): SourceOptions {
     return {
-      sorts: [{ value: 'popular', label: '관련/인기순 (기본)' }],
+      sorts: [
+        { value: 'popular', label: '관련/인기순 (기본)' },
+        { value: 'most_read', label: '많이 읽힌 순' },
+      ],
       genres: [
         { value: '', label: '레벨 전체' },
         { value: '1', label: 'Level 1 (입문 · 한 줄)' },
@@ -130,6 +136,8 @@ export const storyweaverFetcher: SourceFetcher = {
     qs.set('page', String(page))
     if (genre && /^[1-4]$/.test(genre)) qs.append('reading_levels[]', genre)
     if (search && search.trim()) qs.set('query', search.trim())
+    // 'most_read' → API 의 「Most Read」 정렬(readsCount 내림차순). 기본은 관련/추천순.
+    if (params.sort === 'most_read') qs.set('sort', 'Most Read')
 
     const json = (await swFetchJson(`${API}?${qs.toString()}`)) as {
       ok?: boolean
@@ -144,7 +152,7 @@ export const storyweaverFetcher: SourceFetcher = {
         source: 'storyweaver',
         source_id: b.slug || String(b.id),
         title: b.title,
-        author: null, // books-search 미포함 — ingest(read API) 에서 채움
+        author: b.authors?.[0]?.name?.trim() || null,
         author_birth_year: null,
         author_death_year: null,
         language: 'en',
@@ -160,6 +168,10 @@ export const storyweaverFetcher: SourceFetcher = {
         enriched_at: null,
         // 레벨은 신뢰 가능한 난이도 신호 → fetch 시점에 est_v_level 설정 (난이도 밴드 필터용).
         est_v_level: levelToEstV(b.level),
+        signals: {
+          ...(typeof b.readsCount === 'number' ? { storyweaver_reads: b.readsCount } : {}),
+          ...(typeof b.likesCount === 'number' ? { storyweaver_likes: b.likesCount } : {}),
+        },
       }))
 
     const total = json.metadata?.hits ?? null

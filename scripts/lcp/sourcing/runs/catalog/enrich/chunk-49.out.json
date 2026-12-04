@@ -1,0 +1,689 @@
+{
+ "items": [
+  {
+   "id": "5b80caa7-e865-4e3a-b486-dd68ee8bd6c0",
+   "appeal": "도형을 사랑하는 고양이가 꼬마 친구와 여기저기 돌아다닌다. 둘이 찾아낸 네모, 동그라미, 원뿔을 함께 세어 보자.",
+   "audience_fit": {
+    "child": 0.95,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "5b8f27dc-5246-4443-a59b-87ddf054a558",
+   "appeal": "원수가 된 두 집안의 아들과 딸이 사랑에 빠진다. 부모 세대의 오랜 상처를 모르는 두 사람은 그 사랑을 지킬 수 있을까? 「포사이트 사가」의 마지막 권.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.65
+   },
+   "cautions": [
+    "매우 긴 분량",
+    "낡은 표현"
+   ],
+   "known_for": [
+    {
+     "text": "『포사이트 사가』 3부작 완결편",
+     "url": "https://en.wikipedia.org/wiki/The_Forsyte_Saga"
+    }
+   ]
+  },
+  {
+   "id": "5baa0255-4ef9-4fe2-ba83-42a357808a4f",
+   "appeal": "러시아 시골 영지를 배경으로 귀족과 농민 사이의 긴장을 그린 메리먼의 모험 소설. 누가 씨를 뿌리고 누가 거두는가?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현",
+    "폭력"
+   ]
+  },
+  {
+   "id": "5baf9670-4fcb-452a-a160-41f32d870d5c",
+   "appeal": "보건소까지 걸어가는 길이 꼭 지루할 필요는 없다. 가는 길에 만나는 신기한 것들을 함께 찾아보자.",
+   "audience_fit": {
+    "child": 0.95,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "5bcf3a30-591a-4cae-9b83-9fdfd9df0264",
+   "appeal": "스물두 살 청년 다윈이 비글호를 타고 갈라파고스와 남미를 누빈다. 훗날 진화론이 될 질문이 이 항해에서 싹튼다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.45,
+    "adult": 0.7
+   },
+   "cautions": [
+    "매우 긴 분량",
+    "낡은 표현"
+   ],
+   "known_for": [
+    {
+     "text": "다윈의 비글호 항해 기록",
+     "url": "https://en.wikipedia.org/wiki/The_Voyage_of_the_Beagle"
+    }
+   ]
+  },
+  {
+   "id": "5be2f817-28a8-4a1f-8fdc-8b09d6235bab",
+   "appeal": "알이 깨기를 기다리는 엄마 닭. 얼마나 더 기다려야 할까? 장터 구경은 놓치게 될까?",
+   "audience_fit": {
+    "child": 0.95,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "5bff9e42-1c5b-407d-96b3-f428c8988e4c",
+   "appeal": "「이론으로는 맞지만 현실에선 안 통한다」는 흔한 말은 정말 옳을까? 칸트가 도덕·국가·국제관계에서 그 말을 반박한다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "5c2656b2-41b1-42c7-8e85-5831e4f605b8",
+   "appeal": "로마 제국은 왜 무너졌을까? 유스티니아누스 시대부터 이어지는 제국의 흥망을 기번이 장대한 문장으로 따라간다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.4
+   },
+   "cautions": [
+    "매우 긴 분량",
+    "폭력",
+    "방언·고어 문체"
+   ]
+  },
+  {
+   "id": "5c3f11b3-bfc7-4845-a845-041226aeab98",
+   "appeal": "믿음은 말이 아니라 행동으로 드러난다 — 혀를 다스리는 법, 부자와 가난한 이를 대하는 법을 짧고 단호하게 묻는 신약 서신.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.25,
+    "adult": 0.45
+   },
+   "cautions": [
+    "방언·고어 문체"
+   ]
+  },
+  {
+   "id": "5c89efbd-8e6c-4cff-9f32-e4b4e0f6b921",
+   "appeal": "손에는 신발, 발에는 장갑! 무슨 일이지? 오늘은 모든 걸 거꾸로 하는 날이다!",
+   "audience_fit": {
+    "child": 0.95,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "5cbfebbe-6f67-4f8d-ac32-fd802597ea33",
+   "appeal": "바스터블 집 아이들이 이번엔 「착한 아이」가 되겠다고 결심한다. 그런데 좋은 일을 하려 할수록 사고가 커진다.",
+   "audience_fit": {
+    "child": 0.6,
+    "teen": 0.5,
+    "adult": 0.4
+   },
+   "cautions": [
+    "낡은 표현",
+    "인종·민족 고정관념"
+   ]
+  },
+  {
+   "id": "5cd7d08f-2302-49b2-bfd6-4caa04724dfc",
+   "appeal": "프놈펜의 웅덩이에 살던 물방울 아토엑틀록이 바세 아저씨를 만나러 여행을 떠난다. 가는 길에 무엇을 만날까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "5cef2edb-e742-4552-b584-7dc6cfb2786c",
+   "appeal": "바위에도 이야기가 숨어 있다고? 돌을 읽어 지구의 비밀을 밝히는 과학자 수딥타 센굽타를 만나 보자.",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.3,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "5d14fd52-8922-4dfa-9859-3f9cadf13aef",
+   "appeal": "밤이 되면 해는 어디로 갈까? 질문쟁이 남동생에게 누나는 어떤 대답을 해 줄까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "5d2ac30d-3ee0-46d2-a479-ff2d12ab2c65",
+   "appeal": "쓰레기로 둘러싸인 해변에 사는 펭귄 가족. 펭귄 부인이 「우리도 집이 필요해!」라고 외친다. 어떻게 집을 지을까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "5d4f9423-7c7c-46b5-b21c-047bd3119447",
+   "appeal": "귀 기울여 봐! 새들은 서로에게 정말 많은 말을 하고 있다.",
+   "audience_fit": {
+    "child": 0.95,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "5dd57ef8-d5f0-42d9-88cf-975a77d1e4b1",
+   "appeal": "바다거북은 어떻게 태어나 먼 바다를 건너고, 다시 같은 해변으로 돌아올까? 거북의 긴 여행을 따라가 본다.",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.3,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "5df8faee-1e44-4dba-a34c-433549b40479",
+   "appeal": "아빠가 비닐봉지를 태우는 걸 본 니타. 더 좋은 방법이 없을까? 니타의 아이디어가 아름다운 가방이 된다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "5dfc92f3-5769-429f-8f36-d1880a09e2b1",
+   "appeal": "힘자랑하며 괴롭히던 씨름꾼 페헬완 지, 꼬마 가푸가 그를 혼내 주기로 한다. 둘의 씨름은 어떻게 될까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "5e02ef5e-fd05-4e3d-a2b9-4e198fd24655",
+   "appeal": "영국 서부 철도가 지나는 마을마다 내려오는 거인, 요정, 성인의 옛이야기 — 기차 노선을 따라 떠나는 전설 여행.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.4,
+    "adult": 0.4
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "5e0ceb36-86d1-481c-9ff4-384d7f695c18",
+   "appeal": "엄마, 기(버터기름)는 어떻게 만들어요? 우유가 노란 기가 되기까지를 엄마와 함께 지켜보자.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "5e8c3067-e6b9-4999-97b8-c5b46d98cb34",
+   "appeal": "국왕 제임스 2세가 달아나고, 악명 높은 판사 제프리스가 몰락한다. 왕좌가 비어 버린 혼란의 순간을 매콜리가 생생하게 그린다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.4
+   },
+   "cautions": [
+    "방언·고어 문체"
+   ]
+  },
+  {
+   "id": "5e9a3cee-30b1-4c22-bbcd-22810c2d3e37",
+   "appeal": "사랑하는 여인을 납치당한 화성의 전사 한 타스가 정체 모를 무기와 괴물을 넘어 추격에 나선다. 「바숨」 시리즈의 모험.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.6,
+    "adult": 0.45
+   },
+   "cautions": [
+    "폭력",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "5ea55bc9-64e4-4375-acd3-7fc5d97e49f5",
+   "appeal": "1757년 북미 전쟁터, 사령관의 두 딸을 안내하던 정찰병 호크아이와 모히칸 부족의 마지막 두 사람이 매복과 추격 속을 내달린다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.55,
+    "adult": 0.6
+   },
+   "cautions": [
+    "폭력",
+    "인종·민족 고정관념",
+    "낡은 표현"
+   ],
+   "known_for": [
+    {
+     "text": "1992년 영화화",
+     "url": "https://en.wikipedia.org/wiki/The_Last_of_the_Mohicans"
+    }
+   ]
+  },
+  {
+   "id": "5ec56d1a-341b-4f56-a5b2-8d9449ef4d48",
+   "appeal": "아이들이 다니는 유치원 「발와디」에서 하루하루 무슨 일이 있을까? 아이들이 신나는 경험을 들려준다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "5ef544fb-60a5-49aa-ae77-a744604a7e05",
+   "appeal": "하루 24시간을 그냥 흘려보내지 않고 정말 「사는」 법은? 출퇴근길 시간부터 다시 짜 보자는, 100년 전의 시간 관리 에세이.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "5f1b6ac2-8110-400a-af75-67f0736d4479",
+   "appeal": "「어떤 소년이 해골이 된 연인을 사랑했는가」 — 유령의 구애를 노래한 기묘하고 짧은 시를 여러 목소리로 들어 본다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.3,
+    "adult": 0.4
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)",
+    "방언·고어 문체"
+   ]
+  },
+  {
+   "id": "5f1dfd21-5025-490f-a616-8d332af41954",
+   "appeal": "모든 학문을 익히고도 허무한 학자 파우스트가 악마 메피스토와 영혼을 건 계약을 맺는다. 대가로 얻은 쾌락과 사랑은 어디로 이끌까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": [
+    "방언·고어 문체",
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ],
+   "known_for": [
+    {
+     "text": "괴테의 대표 희곡",
+     "url": "https://en.wikipedia.org/wiki/Goethe%27s_Faust"
+    }
+   ]
+  },
+  {
+   "id": "5f32110d-8606-4210-8978-f3c364fc22d7",
+   "appeal": "빵이 부푸는 이유, 땅이 곡식을 기르는 원리 — 농화학의 아버지 리비히가 일반 독자에게 편지로 들려주는 화학.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.4
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "5f42ca2f-bf93-4586-a1a4-f39d51e38e0f",
+   "appeal": "배고플 때도, 쪽쪽이를 찾을 때도, 목욕할 때도 아기는 옹알옹알! 아기의 하루를 소리로 따라가 보자.",
+   "audience_fit": {
+    "child": 0.95,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "5f47bcc5-7022-4747-949f-45a6309a8434",
+   "appeal": "개미들을 따라가 봐! 바쁜 개미들은 하루 종일 무엇을 할까?",
+   "audience_fit": {
+    "child": 0.95,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "5f796bc8-748b-41e7-b156-3677d1f93da3",
+   "appeal": "세모와 두 친구가 함께 별이 되었다고? 하늘의 별에 얽힌 이야기를 들어 보자.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "5f9576d5-a7e2-4729-8f7e-aa04d6752597",
+   "appeal": "여름이 오고 날씨가 점점 더워진다. 염소 아가씨는 더위를 피할 곳을 어디서 찾을까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "5f9c843f-2f25-4d32-b014-f06007e6ce10",
+   "appeal": "흑인 차별에 맞서 평생을 바친 남아프리카의 알베르티나 시술루. 용감한 소녀가 어떻게 모두의 어머니가 되었을까?",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.3,
+    "adult": 0.15
+   },
+   "cautions": []
+  },
+  {
+   "id": "5fafa4e1-8b69-40e4-9f92-e4448e9039e3",
+   "appeal": "천둥은 어디서 올까? 질문쟁이 남동생이 이번에도 누나에게 묻는다. 누나는 어떻게 대답할까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "5fc9ed56-2adc-4598-80e0-5bfdc119df5e",
+   "appeal": "우리 집에 온 걸 환영해! 집 안 곳곳을 함께 둘러보자.",
+   "audience_fit": {
+    "child": 0.95,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "5fcb2f42-9e07-4b5b-a140-db790dd94415",
+   "appeal": "「검은 새를 바라보는 열세 가지 방법」 — 변호사로 일하며 시를 쓴 스티븐스가 평범한 사물을 낯설게 보는 눈을 보여 준다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "60267aba-cded-49df-9649-4aa10b36f74a",
+   "appeal": "새 학기가 곧 시작된다! 소피는 학교 갈 준비물을 사러 간다. 무엇이 필요할까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "60500e25-8a04-4756-a135-f2fcfe00afb2",
+   "appeal": "노예제와 해방, 차별 속에서 쓰인 흑인 작가들의 시와 글을 한데 모았다. 그 시대의 목소리를 직접 들어 본다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.55
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "60512f3a-d32a-439d-b621-2cb3f1d368c4",
+   "appeal": "긁적! 긁적! 긁적! 누가 자꾸 몸을 긁고 있을까? 소리를 따라가 보자.",
+   "audience_fit": {
+    "child": 0.95,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "6069e714-790e-4c57-84f3-c410c6cc6c9c",
+   "appeal": "시간 여행자가 80만 년 뒤의 세계에 도착한다. 아름다운 엘로이와 지하의 몰록 — 인류는 왜 이렇게 둘로 나뉘었을까?",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.75,
+    "adult": 0.75
+   },
+   "cautions": [
+    "폭력"
+   ],
+   "known_for": [
+    {
+     "text": "1960년·2002년 영화화",
+     "url": "https://en.wikipedia.org/wiki/The_Time_Machine"
+    }
+   ]
+  },
+  {
+   "id": "6089f9e7-e76f-4524-9da0-110d7cbee953",
+   "appeal": "남을 도우려고 애쓰는 미홍, 그런데 모두 불만이다. 미홍은 뭘 잘못한 걸까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "608a4922-a621-4a16-92b5-5baf9c225b03",
+   "appeal": "엄마 새가 먹이를 찾으러 간 사이 둥지의 알이 바뀌었다? 「개의 알」이라니, 무슨 일일까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "60bf2d23-f62a-4e99-acb4-8f9707b0e7e9",
+   "appeal": "한 소년과 친구들이 좋아하는 놀이는 무엇일까? 함께 놀면 무엇이 더 재미있을까?",
+   "audience_fit": {
+    "child": 0.95,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "60d0cb14-2059-47d2-b99b-59e046a03085",
+   "appeal": "사기꾼 치치코프가 지주들을 찾아다니며 이미 죽은 농노의 명부를 사들인다. 대체 무슨 꿍꿍이일까? 러시아 사회를 비튼 블랙코미디.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.65
+   },
+   "cautions": [
+    "매우 긴 분량",
+    "낡은 표현"
+   ],
+   "known_for": [
+    {
+     "text": "고골의 대표 장편",
+     "url": "https://en.wikipedia.org/wiki/Dead_Souls"
+    }
+   ]
+  },
+  {
+   "id": "60d7b282-4467-41cc-a80e-d7ae2b8eb1a7",
+   "appeal": "한 소년이 자기 그림자를 발견했다. 빛과 그림자로 어떤 놀이를 할 수 있을까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "60e81eb2-9af7-485a-9aa5-806444dfe8c2",
+   "appeal": "천사처럼 아름다운 여인이 실은 냉혹한 범죄자라면? 겉모습을 믿는 사람들 사이에서 벌어지는 에드거 월리스의 스릴러.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.55
+   },
+   "cautions": [
+    "폭력",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "60e886f2-c557-4eae-8c16-c0eccf159bbb",
+   "appeal": "자기 이야기가 책으로 나온 걸 알게 된 돈키호테와 산초가 다시 길을 나선다. 이번엔 그들을 속이려는 사람들까지 기다린다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": [
+    "매우 긴 분량",
+    "폭력"
+   ],
+   "known_for": [
+    {
+     "text": "세르반테스의 『돈키호테』 2부",
+     "url": "https://en.wikipedia.org/wiki/Don_Quixote"
+    }
+   ]
+  },
+  {
+   "id": "60f3ab6d-0006-43a9-be8f-e75c21ff8e96",
+   "appeal": "하늘을 나는 코끼리가 가난한 농부의 삶을 어떻게 바꿔 놓을까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "61285d72-ad0d-4a06-8be7-4532db13fd6a",
+   "appeal": "하마가 춤을 추고 싶대! 덩치 큰 하마는 어떤 춤을 출 수 있을까?",
+   "audience_fit": {
+    "child": 0.95,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "61314d6d-d008-40a8-a9af-15815ab60474",
+   "appeal": "집을 찾아 길을 나선 거북이. 도와주는 친구들을 만나지만 하늘은 점점 어두워진다. 해가 지기 전에 집에 갈 수 있을까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "6136446a-0702-4e01-9e71-172534fc090d",
+   "appeal": "우주에서 정체 모를 신호가 온다. 톰 스위프트 주니어는 외계 존재와 처음 만나는 순간을 준비할 수 있을까?",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.5,
+    "adult": 0.25
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "613f4d7f-9622-48fd-a0c8-09b1a5673cac",
+   "appeal": "이야기는 어디서 처음 생겨났을까? 세상의 모든 이야기의 시작을 찾아가는 이야기.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "61470f09-29e0-4b0b-81db-cb29bd4ed292",
+   "appeal": "미인 대회 우승자 바세차나 쿠말로. 그녀가 말하는 진짜 아름다움은 무엇일까?",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.25,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "615f0b54-d4c2-4f6a-84f0-11b621e56b81",
+   "appeal": "원숭이 사가 이번엔 또 무슨 일을 저질렀을까? 「여기 놔」라는 말에 무슨 일이 생길까?",
+   "audience_fit": {
+    "child": 0.95,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "617d6548-18b9-4516-aaac-cefc37d6297d",
+   "appeal": "집 안에 생쥐 한 마리가 들어왔다! 온 집이 난장판이 되는 소동을 따라가 보자.",
+   "audience_fit": {
+    "child": 0.95,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "617e3ec5-322d-4884-9613-83ca6361667c",
+   "appeal": "할머니 안경이 없어졌다! 할머니는 안경 없이 무엇을 볼 수 있을까? 함께 찾아보자.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "61893bfc-8e68-4553-98ad-2213add6242f",
+   "appeal": "까마귀가 공룡이 된다면? 「까까사우루스」라는 이상한 이름에 숨은 이야기를 알아보자.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.15,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "61ae2339-9609-431e-a566-260cd62aa3fb",
+   "appeal": "휘이잉! 새 모자를 쓰고 들판을 달리는 분통. 바람이 모자를 노리는데, 모자를 지킬 수 있을까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  }
+ ]
+}

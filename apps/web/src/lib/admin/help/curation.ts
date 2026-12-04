@@ -123,6 +123,11 @@ export const LCP_HELP: HelpRegistry = {
               '드레인·소스 GET 처럼 이 화면 밖에서 바뀐 결과는 자동으로 들어오지 않는다. 목록·상단 통계·드레인 큐 배너를 한 번에 다시 읽는다.',
           },
           {
+            label: '권리 표지 필터 · 배지',
+            detail:
+              '한국 보호기간 내 발행본에 단 표지(curation_metadata.rights_review)로 거른다. 「공개 전 숨김」은 권리자가 적극적인 저자(Christie·Wodehouse·P. K. Dick·T. S. Eliot), 「요청 시 내림」은 나머지다. 표지는 기록일 뿐 화면 노출·상태를 바꾸지 않는다. 표지는 scripts/lcp/rights-review/mark.mjs 가 달며 재실행해도 같은 표지는 다시 쓰지 않는다. 내림은 별도 사용자 결정이다.',
+          },
+          {
             label: '소스 칩의 TS · TB 배지',
             detail:
               'T + 소스 tier(S/A/B/C/M). tier 는 레벨 판정 confidence 계산에 그대로 들어간다 — Std Ebooks·OpenStax 가 S, Gutenberg 가 B.',
@@ -212,6 +217,12 @@ export const LCP_HELP: HelpRegistry = {
               detail:
                 'quiz-distractor-drain.mjs export --size 60 이 길이로 풀리는 문항만 뽑아 scripts/lcp/quiz-distractor/chunk-NN.json 으로 낸다(사양은 같은 폴더의 _PROMPT.md). 서브에이전트가 chunk-NN.out.json 을 채우면 import --commit 이 넣는다. import 는 ①정답 문장이 한 글자라도 바뀐 문항 ②여전히 정답이 단독 최장인 문항을 **넣지 않고 건너뛴 수를 출력한다** — 우회 플래그는 없다. export 는 이미 고쳐진 문항을 건너뛰므로 **몇 번을 다시 돌려도 안전하다.** ⚠️ 에이전트가 도는 중에 export 를 다시 돌리지 말 것 — 청크가 갈아치워져 에이전트가 처음부터 다시 한다(실측). 한 웨이브가 다 끝난 뒤에만 재추출한다.',
               done: 'import 출력의 「여전히 길이로 풀림」이 0 이고, 적재 후 정답이 단독 최장인 비율이 0% 다(2026-09-05: 2,406문항 전량 0%).',
+            },
+            {
+              title: '카탈로그 가치 정보 채우기 (enrich)',
+              detail:
+                'pnpm dlx tsx scripts/lcp/sourcing/catalog.mjs enrich popularity --commit 이 소스 안 인기 백분위를 스크립트로 넣는다. 이어 enrich export 가 appeal·audience_fit·cautions 가 빈 행을 scripts/lcp/sourcing/runs/catalog/enrich/chunk-NN.json(60행)으로 내고, catalog-appeal-filler 서브에이전트가 chunk-NN.out.json 을 채우면 enrich import --commit 이 curation_meta.value 키만 고쳐 넣는다(popularity·다른 키 보존). import 는 빈 값·짧은 값·영어 appeal·범위 밖 수치를 **넣지 않고 사유별 건너뛴 수를 출력**하고, URL 없는 known_for 는 버린다. 세 단계 모두 **다시 돌려도 안전하다**(같으면 변경 0). ⚠️ export 는 이미 청크에 든 행을 다시 내지 않으므로 채우는 중에 재실행해도 청크가 바뀌지 않는다 — 새 청크만 이어 번호로 생긴다.',
+              done: 'import 를 한 번 더 돌리면 「변경 0 · 동일 N」이 나온다.',
             },
           ],
           verify: [
@@ -359,6 +370,11 @@ export const LCP_HELP: HelpRegistry = {
           },
         ],
         fields: [
+          {
+            label: '카탈로그 보기',
+            detail:
+              '탭 위 「카탈로그」로 바꾸면 library_seed_catalog 를 읽기 전용으로 거른다 — 소스·장르(genre_norm)·대상(audience_fit ≥ 0.6)·권리 판정(통과/보류/불가/미판정)·인기 백분위·보유 여부. 행마다 appeal·주의·known_for 링크·권리 사유와 근거 URL 을 보여 준다. 필터는 서버에서 30행씩 나눠 읽는다. 값이 비면 enrich·rights 드레인 전이라는 뜻이다(오류 아님). 큐 추가는 하지 않는다 — 주문은 /book-source, 개별 적재는 「소스 GET (대량)」.',
+          },
           {
             label: '선택',
             detail:

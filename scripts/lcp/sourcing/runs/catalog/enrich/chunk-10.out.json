@@ -1,0 +1,771 @@
+{
+ "items": [
+  {
+   "id": "48c4cffd-7d66-4b25-8699-73a9e4f289ef",
+   "appeal": "해적에게 딸을 빼앗기고 아내를 바다에 잃은 왕자 — 수십 년 떠돌던 가족이 다시 만날 수 있을까.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": [
+    "방언·고어 문체"
+   ]
+  },
+  {
+   "id": "48c63877-3c29-4a0d-9d1a-7c398b1ca09f",
+   "appeal": "캘리포니아 밀밭 위로 철도 회사라는 거대한 '문어'가 촉수를 뻗는다. 농부들은 맞서 싸울 수 있을까.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": [
+    "폭력",
+    "무거운 주제(죽음·자살·전쟁 등)",
+    "매우 긴 분량"
+   ]
+  },
+  {
+   "id": "48cce8dc-9a32-4394-aa0b-cea85bbb7f20",
+   "appeal": "짧은 시 22편을 한 편씩 골라 읽는 모음집. 시대도 목소리도 다른 시를 가볍게 맛볼 수 있다.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "48ea0336-635c-48c2-9870-6a21434e0e6d",
+   "appeal": "부잣집 소년 '너깃'을 노리는 유괴단이 여럿 — 학교 교사로 잠입한 주인공은 누구 편에 서야 할까.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.6,
+    "adult": 0.7
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "4945b10e-ecb4-4241-a155-27576973f7eb",
+   "appeal": "유산 다이아몬드를 내놓지 않으려는 젊은 미망인. 작은 거짓말 하나가 법정과 사교계를 뒤흔든다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": [
+    "매우 긴 분량"
+   ]
+  },
+  {
+   "id": "494e5c67-9c78-49bc-b23d-2ef82ca91956",
+   "appeal": "1차대전 중 아내를 잃었다고 믿은 타잔이 독일군에게 복수하러 정글을 나선다.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력",
+    "인종·민족 고정관념",
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "495f3245-ad84-4827-92e2-663a338d7c3b",
+   "appeal": "사회를 증오하며 지하에 틀어박힌 남자의 독백 — 왜 인간은 이익에 반해 행동하는가를 집요하게 묻는다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.7
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "49725ff5-0ff4-4538-b538-75edc7657fe4",
+   "appeal": "토끼를 따라 굴에 떨어진 순간부터 말도 안 되는 규칙이 판치는 세계 — 앨리스는 끝까지 따져 묻는다.",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": [
+    "낡은 표현"
+   ],
+   "known_for": [
+    {
+     "text": "디즈니 애니메이션 등 영화화",
+     "url": "https://en.wikipedia.org/wiki/Alice%27s_Adventures_in_Wonderland"
+    }
+   ]
+  },
+  {
+   "id": "499f95d0-7855-4834-83b4-1b067fbd8273",
+   "appeal": "잠긴 금고에서 돈이 사라졌는데 열쇠를 가진 사람은 둘뿐. 르콕 형사가 진짜 범인을 쫓는다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "49cc0587-dd89-464a-8fd7-8bf130696521",
+   "appeal": "죽은 거장 작가의 전기를 쓰려는 사람들 — 그런데 그의 첫 아내를 기억하는 화자는 다른 이야기를 알고 있다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.7
+   },
+   "cautions": [
+    "성적 내용"
+   ]
+  },
+  {
+   "id": "49f3dc30-2ec9-4c3a-abf3-2c622ad26ecf",
+   "appeal": "누명을 쓴 아내, 쫓겨난 왕자들, 바뀐 정체 — 얽히고설킨 오해가 마지막 장면에서 한꺼번에 풀린다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": [
+    "방언·고어 문체"
+   ]
+  },
+  {
+   "id": "49fd0e9f-01ff-4aee-8386-d31ac00ba8e0",
+   "appeal": "1차대전 스코틀랜드 해안, 영국 함대를 노리는 독일 첩자의 임무에 누가 진짜 편인지 알 수 없다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "4a2c1d0b-8655-429c-9513-e0a4b0d54e28",
+   "appeal": "인류 사회를 과학처럼 설명할 수 있을까 — 실증주의 창시자가 직접 체계를 요약한 철학서.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.4
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "4a57e43e-d880-43f4-afb4-357f32509800",
+   "appeal": "형 바이야가 요즘 웃지 않는다. 동생 치루만 그 곁에 붙은 '괴물'을 알아본다.",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.4,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "4a96031a-6137-4ca9-bd98-4b11e2e9ec6c",
+   "appeal": "왕의 근거 없는 질투가 아내와 아이를 앗아 간다. 16년 뒤, 되돌릴 수 없는 일에 용서가 가능할까.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": [
+    "방언·고어 문체",
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "4a97b4af-8c44-4456-adc4-5807706eedb0",
+   "appeal": "충직한 늙은 집사가 자랑스레 들려주는 주인 가문 이야기 — 그런데 듣다 보면 몰락의 원인이 보인다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": [
+    "방언·고어 문체",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "4aa60a48-aee2-4c11-9343-cc3b91fa0fa8",
+   "appeal": "빵집 주인은 왜 친절해서가 아니라 자기 이익 때문에 빵을 구울까 — 시장경제를 설명한 출발점.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.5
+   },
+   "cautions": [
+    "매우 긴 분량"
+   ]
+  },
+  {
+   "id": "4abc8d8a-67cf-4b3b-98e9-d337ec45579d",
+   "appeal": "회사 돈을 빼돌린 남자가 사랑하는 여자에게 보내는 고백 편지. 그는 무엇을 털어놓으려 하는가.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "4ac014a3-9a21-4be3-8d28-ebf862870937",
+   "appeal": "오대호 원주민이 입으로 전해 온 옛이야기 — 동물과 정령이 세상 이치를 알려 준다.",
+   "audience_fit": {
+    "child": 0.7,
+    "teen": 0.4,
+    "adult": 0.3
+   },
+   "cautions": [
+    "인종·민족 고정관념",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "4ac6b4c2-3092-4e21-87f4-66729b1c9cbe",
+   "appeal": "갱단과 부패 경찰이 장악한 광산 도시에 들어선 탐정 — 그는 세력끼리 서로 죽이게 만든다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.7
+   },
+   "cautions": [
+    "폭력"
+   ],
+   "known_for": [
+    {
+     "text": "하드보일드 소설 고전",
+     "url": "https://en.wikipedia.org/wiki/Red_Harvest"
+    }
+   ]
+  },
+  {
+   "id": "4b800caa-610e-40e7-a7b1-7003f910914f",
+   "appeal": "가난한 어부 사이드가 꾀와 욕심으로 출세하지만, 그 대가는 무엇일까.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": [
+    "인종·민족 고정관념",
+    "폭력"
+   ]
+  },
+  {
+   "id": "4b8a1a77-f773-427b-8115-e89fa1f8d8ce",
+   "appeal": "가면을 쓴 배우가 유령과 신을 연기하는 일본 노(能) — 그 정적인 무대를 글로 읽는다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.4
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "4b8ba137-1ccb-410b-acb6-12b8e4a2af83",
+   "appeal": "총성 직후 붉은 집에 도착한 앤터니 — 죽은 이는 있고 집주인은 사라졌다. 곰돌이 푸 작가의 추리극.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.7,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "4bd8b20a-1891-4018-b9b8-7b8574e5f251",
+   "appeal": "궁정에서 쫓겨난 로절린드가 남장을 하고 숲으로 간다. 사랑에 빠진 상대는 그녀를 알아보지 못한다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": [
+    "방언·고어 문체"
+   ]
+  },
+  {
+   "id": "4bf990bf-a034-4e10-bd4d-e4e0524f8879",
+   "appeal": "안에서 잠긴 방, 비명 소리, 쓰러진 여인 — 범인은 어떻게 빠져나갔나. 밀실 추리의 대표작.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.6,
+    "adult": 0.7
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "4c2be093-f2e3-43bb-b090-cb0a207f8ed9",
+   "appeal": "가상의 남미 공화국, 은광을 둘러싼 혁명과 탐욕 — 믿을 만한 사내 노스트로모마저 흔들린다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.6
+   },
+   "cautions": [
+    "폭력",
+    "매우 긴 분량"
+   ]
+  },
+  {
+   "id": "4ca1689f-e295-4f9d-bcbf-1e043c29eebf",
+   "appeal": "멜버른의 마차 안에서 신원 모를 남자가 독살된다. 함께 탔던 승객은 어디로 갔나.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "4cc4adf2-1296-4915-a4ce-57b07aeb01e9",
+   "appeal": "얼굴이 똑같은 영국 귀족과 독일 장교 — 살아 돌아온 쪽은 과연 누구인가.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "4cc89771-3cde-4fd6-8ad8-1140fc4f12a3",
+   "appeal": "타락한 전직 학생이 화려한 부흥 설교자로 성공한다. 신앙은 사업이 될 수 있을까.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": [
+    "성적 내용"
+   ]
+  },
+  {
+   "id": "4cfff682-05cf-4149-bd35-38731b418d7f",
+   "appeal": "파리에서 신비 체험과 편집증에 빠진 작가가 자신의 붕괴를 기록한다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.4
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "4d0b025e-70dc-4002-b8a4-fabaad0dbff0",
+   "appeal": "가난한 마치 가 네 자매 — 작가를 꿈꾸는 조와 자매들이 각자의 길을 찾는다.",
+   "audience_fit": {
+    "child": 0.6,
+    "teen": 0.7,
+    "adult": 0.5
+   },
+   "cautions": [],
+   "known_for": [
+    {
+     "text": "여러 차례 영화화",
+     "url": "https://en.wikipedia.org/wiki/Little_Women"
+    }
+   ]
+  },
+  {
+   "id": "4d1ef320-1e9f-4d90-a204-719ff58c4ac5",
+   "appeal": "칠면조 사냥 뒤 노새 뼈로 친구를 때린 사건 — 마을 재판이 우정을 갈라놓는다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": [
+    "방언·고어 문체",
+    "인종·민족 고정관념"
+   ]
+  },
+  {
+   "id": "4d24d604-f372-4282-b39b-2fc2c15500f1",
+   "appeal": "죽어 가는 마님이 남긴 비밀 편지를 하녀가 숨겼다. 15년 뒤 그 편지를 찾는 부부.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "4d29cad2-d18b-49d2-a2dc-48796fcc219f",
+   "appeal": "엄격한 대리 통치자가 사형을 선고한다. 그런데 정작 자신이 같은 죄를 원한다면?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": [
+    "방언·고어 문체",
+    "성적 내용"
+   ]
+  },
+  {
+   "id": "4d6c89e8-d858-4be4-b119-53837db67bdf",
+   "appeal": "노예제 폐지 운동에 시로 참여한 19세기 흑인 여성의 목소리.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.4
+   },
+   "cautions": [
+    "낡은 표현",
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "4d9dc76f-2868-4a54-ab94-e4836a555b81",
+   "appeal": "아직 어린 타잔이 정글에서 사랑·신·두려움을 처음 마주하는 일화들.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.6,
+    "adult": 0.4
+   },
+   "cautions": [
+    "폭력",
+    "인종·민족 고정관념"
+   ]
+  },
+  {
+   "id": "4dccd2e8-b1bd-4e43-b98d-35cfbd4450de",
+   "appeal": "늑대왕 로보, 까마귀 은점 — 실제 관찰을 바탕으로 한 야생동물들의 마지막까지 이어지는 삶.",
+   "audience_fit": {
+    "child": 0.6,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "4ddb6206-af53-440f-83f6-2733a0bf9757",
+   "appeal": "원수 가문에서 만난 두 청소년이 닷새 만에 모든 것을 건다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.7,
+    "adult": 0.6
+   },
+   "cautions": [
+    "방언·고어 문체",
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ],
+   "known_for": [
+    {
+     "text": "영화화 다수",
+     "url": "https://en.wikipedia.org/wiki/Romeo_and_Juliet"
+    }
+   ]
+  },
+  {
+   "id": "4de2320b-1c17-410c-b606-2615f3b3683d",
+   "appeal": "교수를 위해 평생 일한 바냐가 그가 사기꾼임을 깨닫는다. 남은 삶은 무엇이 될까.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "4decba53-ccda-417d-a736-2b63b51841bb",
+   "appeal": "기숙학교의 공주처럼 대우받던 세라가 하루아침에 하녀가 된다. 그래도 공주처럼 살 수 있을까.",
+   "audience_fit": {
+    "child": 0.7,
+    "teen": 0.6,
+    "adult": 0.4
+   },
+   "cautions": [
+    "인종·민족 고정관념"
+   ],
+   "known_for": [
+    {
+     "text": "여러 차례 영화화",
+     "url": "https://en.wikipedia.org/wiki/A_Little_Princess"
+    }
+   ]
+  },
+  {
+   "id": "4df07970-fd53-42c8-ac9c-4c53664e6354",
+   "appeal": "프랑스-인디언 전쟁의 숲, 자매를 지키는 호크아이와 마지막 모히칸족.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력",
+    "인종·민족 고정관념",
+    "매우 긴 분량"
+   ],
+   "known_for": [
+    {
+     "text": "1992년 영화화",
+     "url": "https://en.wikipedia.org/wiki/The_Last_of_the_Mohicans"
+    }
+   ]
+  },
+  {
+   "id": "4e20b7aa-37e2-4c89-91c0-f78c5f39f4e2",
+   "appeal": "여러 언어로 된 시들을 한데 모은 모음 — 영어가 아닌 작품도 섞여 있다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.3,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "4e2cd618-c579-436e-897f-aeb4cf52b54c",
+   "appeal": "야만 행성에 불시착해 노예가 된 우주인 앨런 그린 — 탈출할 배가 나타났다는 소문.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "4e5f8714-cd8a-43fb-9617-3a639571dbe1",
+   "appeal": "폐광 깊은 곳에 사는 누군가가 광부들을 돕기도 방해하기도 한다. 지하 도시의 비밀.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.6,
+    "adult": 0.4
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "4e82a5d7-9410-40aa-b3c5-2ce3f5c3b3ba",
+   "appeal": "평생 가족의 독신 이모로 살던 로라가 중년에 시골로 떠나 마녀가 되기로 한다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "4e96837d-dab7-4d79-9645-88252c81fdad",
+   "appeal": "몰락한 가문의 남매가 낡은 저택에 얽힌 보물과 행운의 비밀을 쫓는다.",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.6,
+    "adult": 0.3
+   },
+   "cautions": [
+    "인종·민족 고정관념"
+   ]
+  },
+  {
+   "id": "4e97d649-79ec-4966-9629-18e8d2664568",
+   "appeal": "오만한 다아시와 편견에 찬 엘리자베스 — 첫인상은 어디까지 틀릴 수 있을까.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.6,
+    "adult": 0.8
+   },
+   "cautions": [
+    "낡은 표현"
+   ],
+   "known_for": [
+    {
+     "text": "영화·드라마화",
+     "url": "https://en.wikipedia.org/wiki/Pride_and_Prejudice"
+    }
+   ]
+  },
+  {
+   "id": "4eb095ee-1336-4001-82b5-80de5c9027bf",
+   "appeal": "돈과 소유로 모든 걸 재는 포사이트 가문 — 아내마저 재산이 될 수 있을까.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.6
+   },
+   "cautions": [
+    "매우 긴 분량",
+    "성적 내용"
+   ]
+  },
+  {
+   "id": "4ed42403-66aa-400b-a25b-d55a7e2189f9",
+   "appeal": "전쟁과 평화 사이를 오가는 귀족들 — 피에르·안드레이·나타샤는 각자 삶의 의미를 찾는다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.6
+   },
+   "cautions": [
+    "매우 긴 분량",
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "4ef9189e-2c12-4970-8e51-0f011ff70f9e",
+   "appeal": "구두닦이 소년 딕이 정직과 노력으로 뉴욕에서 자리를 잡아 간다.",
+   "audience_fit": {
+    "child": 0.6,
+    "teen": 0.4,
+    "adult": 0.3
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "4f354957-8dc0-48f5-9446-66fe7a956d2d",
+   "appeal": "캘리포니아 개 벅이 납치돼 알래스카 썰매개가 된다. 문명이 벗겨지면 무엇이 남을까.",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.7,
+    "adult": 0.6
+   },
+   "cautions": [
+    "폭력"
+   ],
+   "known_for": [
+    {
+     "text": "영화화",
+     "url": "https://en.wikipedia.org/wiki/The_Call_of_the_Wild"
+    }
+   ]
+  },
+  {
+   "id": "4f7cdbbe-0ac6-4d0f-836a-7410b3014aae",
+   "appeal": "13개 식민지가 왕에게서 독립을 선언한 문서 — '모든 인간은 평등하게 창조되었다'.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "4f95b4ea-a5d6-4fb0-b991-9d4c9beda1fb",
+   "appeal": "어머니를 잃고 돌아온 루시아가 소도시 사교계를 주무르려 한다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": [
+    "매우 긴 분량"
+   ]
+  },
+  {
+   "id": "4f961eb2-1cfa-4c72-a89e-2dc23dd34ebf",
+   "appeal": "결핵 요양원에 3주 머무르려던 청년이 7년을 머문다. 시간은 그곳에서 어떻게 흐르는가.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.5
+   },
+   "cautions": [
+    "매우 긴 분량",
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "4fa7c149-cc74-4a56-9e09-fc438f87ae08",
+   "appeal": "살인 재판이 열린 8일간의 법정 — 독자도 배심원이 되어 판결을 내려야 한다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "4fcc1ca1-29c1-4e75-9017-908ae59e4312",
+   "appeal": "바다에서 평생을 보낸 작가가 닻·폭풍·배를 회고한다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "4fd1f846-a7d5-4885-b3f7-1a46e889a61b",
+   "appeal": "갑작스런 유산이 동생에게만 남겨진다. 형은 어머니의 비밀을 의심하기 시작한다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": [
+    "성적 내용"
+   ]
+  },
+  {
+   "id": "4fe5c53c-e5ef-41fd-9183-92b59f704306",
+   "appeal": "존경받는 정치인의 과거 부정을 쥔 여자가 협박해 온다. 완벽한 남편의 정체는?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "5032bbf2-c7c2-4808-9607-b7c64605600b",
+   "appeal": "사회 제도를 비튼 SF 단편들 — 이런 세상이라면 어떻게 될까를 묻는다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "50717cd3-344d-4dea-b4f4-2241f922b785",
+   "appeal": "혁명 프랑스에 붙잡힌 핌퍼넬 — 이번엔 구출하는 자가 아닌 갇힌 자다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력"
+   ]
+  }
+ ]
+}

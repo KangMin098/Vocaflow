@@ -1,0 +1,733 @@
+{
+ "items": [
+  {
+   "id": "207fb872-8962-49e6-b7be-46cd59201d2b",
+   "appeal": "해변 저택의 상속과 썰물에 드러난 시체 — 사건은 조수 시간표에 숨어 있다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "208ab5eb-a13a-48f7-bab9-e422da599dfb",
+   "appeal": "재미로 뽑힌 왕이 런던 구역들에 중세식 깃발을 주자, 한 청년이 진짜로 전쟁을 일으킨다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.55
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "209c1402-33a8-47d8-aaaf-9196169e6fbc",
+   "appeal": "사람의 껍질을 벗고 앞서 걸어가는 자 — 지브란의 우화와 잠언.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "20d3a878-a904-419b-8900-0b0210ed1c09",
+   "appeal": "모두가 눈먼 골짜기에서 볼 수 있는 남자는 왕이 될까? 웰스의 SF 단편들.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "212d4cff-16a4-4c9a-ba75-82a05f2ca0d6",
+   "appeal": "중국 고전 시를 에즈라 파운드가 영어로 옮긴 시집 — 국경 병사와 이별의 노래.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.25,
+    "adult": 0.4
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "2162c9b2-94d1-4c69-895a-bb926a34cd56",
+   "appeal": "영국 시골에 떨어진 천사, 그의 눈에 인간 사회는 이상하기만 하다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.45,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "216c454c-85ca-45c7-99e9-da96bfe92344",
+   "appeal": "인형처럼 살아온 아내 노라가 남편의 진짜 얼굴을 보고 문을 열고 나간다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.55,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "217257f3-a882-4029-83bb-cfabfeb89fc8",
+   "appeal": "20편의 짧은 영시를 여러 낭독자의 목소리로 듣는 모음집.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.35,
+    "adult": 0.35
+   },
+   "cautions": [
+    "방언·고어 문체"
+   ]
+  },
+  {
+   "id": "218248e6-464b-4f98-affc-c4e6a01326c9",
+   "appeal": "납치된 부인을 구하러 나선 영국 신사들 — 경쾌한 모험 스릴러.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.45
+   },
+   "cautions": [
+    "낡은 표현",
+    "폭력"
+   ]
+  },
+  {
+   "id": "219420a8-c347-4f80-8572-5ec0d72ba531",
+   "appeal": "연극이 끝난 뒤 비평가들이 작가가 누군지 맞히려 든다 — 극 속 극의 쇼 희극.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "219ce5d8-fa05-4fdd-b505-c484103519a7",
+   "appeal": "노예제를 확대할 권한이 연방에 있는가 — 링컨을 대통령 후보로 만든 연설.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.45
+   },
+   "cautions": [
+    "인종·민족 고정관념"
+   ]
+  },
+  {
+   "id": "21c5ad86-051d-4d00-985b-3a3373fc7b24",
+   "appeal": "머리 없는 시체가 이어진다 — 연쇄 살인범 「복수자」를 쫓는 추격극.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "21c94c10-904f-4e6e-8a81-d3d58becc9c4",
+   "appeal": "20세기 초 아이들에게 읽혀 온 동요와 시를 모은 선집.",
+   "audience_fit": {
+    "child": 0.7,
+    "teen": 0.35,
+    "adult": 0.3
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "21ca866a-1a24-4bde-963c-310f5960ba35",
+   "appeal": "헨젤과 그레텔, 라푼첼, 백설공주 — 그림 형제가 모은 독일 민담.",
+   "audience_fit": {
+    "child": 0.7,
+    "teen": 0.45,
+    "adult": 0.45
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "21d5620c-7814-42eb-a466-729f7ad8164b",
+   "appeal": "다리를 저는 소년 딕키가 시간을 넘어 과거의 자신과 만난다.",
+   "audience_fit": {
+    "child": 0.65,
+    "teen": 0.45,
+    "adult": 0.3
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "21e9673f-8d1e-413b-a810-18e8396fae9b",
+   "appeal": "그리스·로마 신들과 영웅의 이야기를 한 권으로 — 서양 문학을 읽기 위한 기초.",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.65,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "21f06953-0027-4629-b2cc-12eb675b8412",
+   "appeal": "이솝 우화를 비튼 재치 있는 운문 패러디 — 교훈이 엉뚱하게 뒤집힌다.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "21f57ca8-5728-4a6c-a9ad-af696496a99a",
+   "appeal": "아무 일도 일어나지 않는 듯한데 마음이 흔들리는 — 체호프의 단편들.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.65
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "223cb8f9-99ab-49c2-bbcc-109a2cc3c258",
+   "appeal": "고아 제인이 손필드 저택 가정교사가 된다. 밤마다 들리는 웃음소리, 주인 로체스터의 비밀은?",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.6,
+    "adult": 0.75
+   },
+   "cautions": [
+    "매우 긴 분량",
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ],
+   "known_for": [
+    {
+     "text": "여러 차례 영화화",
+     "url": "https://en.wikipedia.org/wiki/Jane_Eyre"
+    }
+   ]
+  },
+  {
+   "id": "227e23a5-d42e-4906-a305-bb318d25e27c",
+   "appeal": "아그라 보물과 네 사람의 서명 — 홈즈와 왓슨이 템스강 추격전을 벌인다.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.7,
+    "adult": 0.65
+   },
+   "cautions": [
+    "인종·민족 고정관념",
+    "폭력"
+   ]
+  },
+  {
+   "id": "22adf69b-2c9f-4ce0-b3fd-57617bf6313c",
+   "appeal": "할머니 암마치와 함께 기발한 기계를 만들어 문제를 풀어요.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "22b2832d-f4df-4063-8910-80ce60edda6a",
+   "appeal": "악마적 아름다움과 상징으로 가득한 러시아 단편들.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.25,
+    "adult": 0.45
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "22de1b7f-4e95-4554-a911-bb24457d3caf",
+   "appeal": "헨리 8세의 다섯 번째 왕비 캐서린 하워드 — 궁정 음모의 한가운데로.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.45
+   },
+   "cautions": [
+    "매우 긴 분량"
+   ]
+  },
+  {
+   "id": "22ef4789-c7e2-44ac-bc20-cbdf5fe3bc7f",
+   "appeal": "시인을 꿈꾸고 파리로 간 시골 청년 뤼시앵 — 언론계의 타락 속에서 환상은 깨진다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.55
+   },
+   "cautions": [
+    "매우 긴 분량"
+   ]
+  },
+  {
+   "id": "23099d1f-27f5-4d92-96ef-78fe7a468981",
+   "appeal": "1917년 페테르부르크, 기자가 혁명을 눈앞에서 기록한다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": [
+    "매우 긴 분량",
+    "폭력"
+   ]
+  },
+  {
+   "id": "2310f4b5-d0c4-49b5-bba4-f7afa0dce07c",
+   "appeal": "결혼으로 신분을 지켜야 하는 릴리 바트 — 망설임 하나하나가 그녀를 밀어낸다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "2343e111-da56-4e4d-ae4d-53a9da95a977",
+   "appeal": "권력을 위해 형제와 조카까지 해치는 리처드 — 매혹적이고 무서운 악역.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.55
+   },
+   "cautions": [
+    "방언·고어 문체",
+    "폭력"
+   ]
+  },
+  {
+   "id": "236352ec-1ffa-41ec-8282-129e28c88355",
+   "appeal": "광고와 소비가 지배하는 미래 — 프레더릭 폴의 풍자 SF 단편들.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "239982cf-f70f-4a3f-b280-cb6dea332e2e",
+   "appeal": "문명을 뒤흔들 비밀 조직 「파워하우스」 — 한 변호사가 그 실체에 다가간다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "23a54aa0-8730-4cbc-b88e-2df5b86ceb34",
+   "appeal": "아무것도 믿지 않는다는 허무주의자 바자로프 — 아버지 세대와 충돌한다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.6
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "23c764a3-0dce-467d-aed8-a1edcff6a210",
+   "appeal": "과거를 가진 여인과 재혼한 남자 — 사회의 시선 앞에서 행복은 지켜질까.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.45
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "23faa7af-163c-4d14-a63a-d371c92c95bd",
+   "appeal": "모피 교역 기지가 세워진 땅이 통째로 떨어져 나가 북극해를 떠돌기 시작한다.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.55,
+    "adult": 0.4
+   },
+   "cautions": [
+    "인종·민족 고정관념"
+   ]
+  },
+  {
+   "id": "23fb7ffb-19c6-4f2c-85a3-2f703ec43d79",
+   "appeal": "미덕과 부, 사랑에 관한 짧은 2행 잠언 — 타밀의 지혜 시.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.25,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "2428edf0-5399-421a-88e2-c382e04b7f31",
+   "appeal": "처형을 기다리는 옥중 철학자에게 철학의 여신이 찾아와 묻는다 — 행운이란 무엇인가.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.15,
+    "adult": 0.45
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)",
+    "방언·고어 문체"
+   ]
+  },
+  {
+   "id": "244b3c07-159c-451c-a801-b13090167875",
+   "appeal": "스코틀랜드 형제의 평생에 걸친 증오 — 매혹적인 악당 형과 충직한 동생.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "2454035d-caf8-4b08-aadf-801c86231e12",
+   "appeal": "갈라파고스 거북과 남미의 화석 — 다윈이 진화론의 실마리를 얻은 항해의 관찰기.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.5
+   },
+   "cautions": [
+    "인종·민족 고정관념",
+    "매우 긴 분량"
+   ]
+  },
+  {
+   "id": "2476ab94-b947-4b06-89d2-794a7fb56a00",
+   "appeal": "지방 도시의 노처녀를 둘러싼 구혼과 상속 다툼 — 발자크의 풍속극.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "24a3a653-4d0b-43b8-ac49-1a62601e9234",
+   "appeal": "황금 사자와 함께 잃어버린 도시를 찾는 타잔.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.55,
+    "adult": 0.35
+   },
+   "cautions": [
+    "인종·민족 고정관념",
+    "폭력"
+   ]
+  },
+  {
+   "id": "24c35311-590c-40cd-a04b-150a5a9819ed",
+   "appeal": "「상식」에서 「인간의 권리」까지 — 혁명 시대를 움직인 페인의 정치 글.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.25,
+    "adult": 0.45
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "24c64dd0-9937-461a-a2de-112db08aaaec",
+   "appeal": "남편의 방탕을 감추고 살아온 알빙 부인, 아들에게서 그 과거가 되살아난다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.55
+   },
+   "cautions": [
+    "성적 내용",
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "24cd84a7-1e5e-4da6-90d6-829c49395bab",
+   "appeal": "조상의 죄로 저주받은 집안 — 일곱 박공 저택에 남은 후손들의 이야기.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "24da3040-10f3-4bbc-a712-f5f63c9bedb3",
+   "appeal": "늑대 피가 섞인 개 화이트 팽 — 야생에서 사람 곁으로 가기까지.",
+   "audience_fit": {
+    "child": 0.6,
+    "teen": 0.65,
+    "adult": 0.45
+   },
+   "cautions": [
+    "폭력"
+   ],
+   "known_for": [
+    {
+     "text": "여러 차례 영화화",
+     "url": "https://en.wikipedia.org/wiki/White_Fang"
+    }
+   ]
+  },
+  {
+   "id": "24e482d6-7956-45e3-aafd-d83f057d2736",
+   "appeal": "소녀는 커다란 망고나무에 숨는 걸 좋아해요. 누가 소녀를 찾아낼까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "256a1c54-1c27-4039-b4e9-88c453599983",
+   "appeal": "콜럼버스의 눈으로 신대륙과 미국의 미래를 노래한 애국 서사시.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.05,
+    "adult": 0.2
+   },
+   "cautions": [
+    "방언·고어 문체",
+    "매우 긴 분량",
+    "인종·민족 고정관념"
+   ]
+  },
+  {
+   "id": "25d1f52a-557f-4b7c-b7d7-59972f5feeb9",
+   "appeal": "생명체 모두가 서로를 공격하는 행성 — 그 원인을 찾아야 사람들이 산다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.55,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "25dde68f-de3e-40a3-bb63-826899a81b8f",
+   "appeal": "라일락 여관에서 벌어진 도난 사건 — 낸시 드루가 가짜 낸시를 쫓는다.",
+   "audience_fit": {
+    "child": 0.65,
+    "teen": 0.45,
+    "adult": 0.15
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "261ca58d-7e0f-4afc-97e6-ca5e3c2519e7",
+   "appeal": "약혼자 안에 또 다른 사람이 있다 — 이중인격을 다룬 심리 SF.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.45
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "262140a2-0bfa-4b6e-97a4-dce9330cd2d3",
+   "appeal": "이아고의 속삭임 하나로 무너지는 오셀로 — 질투는 어떻게 사람을 삼키는가.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": [
+    "방언·고어 문체",
+    "폭력",
+    "인종·민족 고정관념"
+   ]
+  },
+  {
+   "id": "26487da4-1147-498b-9854-1b97f5c6aeba",
+   "appeal": "가스 사고인가 살인인가 — 보험사 탐정 브레든이 수도꼭지 세 개의 수수께끼를 푼다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "266d0f1a-eef3-47e8-9831-557dde81e06a",
+   "appeal": "노예 해방, 여성 참정권 — 미국 헌법이 어떻게 고쳐져 왔는지 원문으로 듣는다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "268dd9fb-24ab-4506-a279-26c58f8d37c1",
+   "appeal": "오마하족 소년들이 선교 기숙학교에서 보낸 날들 — 우정과 문화의 충돌.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.5,
+    "adult": 0.45
+   },
+   "cautions": [
+    "인종·민족 고정관념"
+   ]
+  },
+  {
+   "id": "2691aeae-bc9d-4895-8526-d89c4897e2a4",
+   "appeal": "억울하게 감옥에 갇힌 지 14년, 탈옥한 에드몽 당테스가 복수를 시작한다.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.75,
+    "adult": 0.75
+   },
+   "cautions": [
+    "매우 긴 분량",
+    "폭력"
+   ]
+  },
+  {
+   "id": "269a00b2-c068-43ff-82b5-5cddf7dfb8fa",
+   "appeal": "도망친 살인범을 쫓는 젊은 형사 르콕 — 근대 추리소설의 선구.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "26cdf076-b740-4568-943e-94b729dd22aa",
+   "appeal": "산속 성의 공주와 광부 소년 커디가 지하의 고블린 음모에 맞선다.",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.4,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "26d7e745-04f2-4692-aabe-de0646fd6c48",
+   "appeal": "홈즈와 숙적 모리아티의 마지막 대결 — 라이헨바흐 폭포를 포함한 단편들.",
+   "audience_fit": {
+    "child": 0.25,
+    "teen": 0.7,
+    "adult": 0.65
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "26ea80a4-7df0-47e1-ac30-6800faa32e83",
+   "appeal": "사랑과 배신 끝에 혁명가 「등에」가 된 청년 — 신념과 신앙의 비극.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.55
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)",
+    "폭력"
+   ]
+  },
+  {
+   "id": "2704344f-8ba5-436b-9dae-647a1b0a8061",
+   "appeal": "「시간이 충분하다면」 — 망설이는 연인에게 지금을 붙잡자고 설득하는 시.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.5
+   },
+   "cautions": [
+    "성적 내용"
+   ]
+  },
+  {
+   "id": "272d9f72-88a5-427d-8557-30eb99ee8fad",
+   "appeal": "검과 마법의 두 영웅 파프르드와 그레이 마우저 — 라이버의 판타지·SF 단편.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.55
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "275ae9d9-d3a7-45ba-a831-8e7683d62963",
+   "appeal": "광부 소년 커디가 타락한 왕국을 구하러 길을 떠난다 — 『공주와 고블린』 속편.",
+   "audience_fit": {
+    "child": 0.7,
+    "teen": 0.4,
+    "adult": 0.3
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "2790e6e5-f9d9-440a-b3fe-c5b927b23f8d",
+   "appeal": "꽃 파는 처녀 일라이자의 사투리를 고쳐 숙녀로 만들겠다는 내기 — 그런데 그녀는 물건이 아니다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.65
+   },
+   "cautions": [
+    "방언·고어 문체"
+   ],
+   "known_for": [
+    {
+     "text": "뮤지컬·영화 「마이 페어 레이디」의 원작",
+     "url": "https://en.wikipedia.org/wiki/My_Fair_Lady"
+    }
+   ]
+  }
+ ]
+}

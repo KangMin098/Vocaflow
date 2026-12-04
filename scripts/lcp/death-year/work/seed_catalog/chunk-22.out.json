@@ -1,0 +1,314 @@
+{
+  "chunk": 22,
+  "resolved_at": "2026-12-04T04:26:51.558Z",
+  "groups": [
+    {
+      "author": "Voltaire",
+      "author_result": {
+        "name": "Voltaire",
+        "death_year": 1778,
+        "birth_year": 1694,
+        "method": "wikidata_p570",
+        "match": "p800:Candide",
+        "qid": "Q9068",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q9068"
+        ],
+        "namesakes": 1
+      },
+      "books": [
+        {
+          "id": "513addc2-8c50-489d-aef9-cc31c46b04c7",
+          "title": "Candide",
+          "status": "pending",
+          "need_author": false,
+          "translation_signals": [
+            "known_non_english_author"
+          ],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": "translator_unknown"
+        },
+        {
+          "id": "577b17f3-3cbb-452e-a8d8-658b7c077e48",
+          "title": "Candide (version 2)",
+          "status": "pending",
+          "need_author": false,
+          "translation_signals": [
+            "known_non_english_author"
+          ],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": "translator_unknown"
+        },
+        {
+          "id": "f32ac79f-91cb-4daf-b366-a11dd7868ee3",
+          "title": "Zadig or the Book of Fate",
+          "status": "pending",
+          "need_author": false,
+          "translation_signals": [
+            "known_non_english_author"
+          ],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": "translator_unknown"
+        }
+      ]
+    },
+    {
+      "author": "W. E. B. Du Bois",
+      "author_result": {
+        "name": "W. E. B. Du Bois",
+        "death_year": 1963,
+        "birth_year": 1868,
+        "method": "wikidata_p570",
+        "match": "writer:American sociologist and activist (1868–1963)",
+        "qid": "Q158060",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q158060"
+        ],
+        "namesakes": 1
+      },
+      "books": [
+        {
+          "id": "bd3f1f43-f92f-4daf-a5e1-453912ebf88b",
+          "title": "The Quest of the Silver Fleece",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "W. E. Hutchinson",
+      "author_result": {
+        "name": "W. E. Hutchinson",
+        "death_year": null,
+        "reason": "wikidata_no_hit+openlibrary_no_death_date"
+      },
+      "books": [
+        {
+          "id": "63edbd7b-9a9a-486d-9fae-ab4e07f50f28",
+          "title": "Byways Around San Francisco Bay",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "W. H. Davies",
+      "author_result": {
+        "name": "W. H. Davies",
+        "death_year": 1940,
+        "birth_year": 1871,
+        "method": "wikidata_p570",
+        "match": "p800:The Autobiography of a Super-Tramp",
+        "qid": "Q985138",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q985138"
+        ],
+        "namesakes": 1
+      },
+      "books": [
+        {
+          "id": "b5febdcc-4d56-4fbe-953d-80d39a8a4866",
+          "title": "The Autobiography of a Super-Tramp",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Walter White",
+      "author_result": {
+        "name": "Walter White",
+        "death_year": 1955,
+        "birth_year": 1893,
+        "method": "wikidata_p570",
+        "match": "writer:American civil rights activist (1893-1955)",
+        "qid": "Q3565918",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q3565918"
+        ],
+        "namesakes": 6
+      },
+      "books": [
+        {
+          "id": "a7c2b064-2784-42ff-88c9-e0b018ebb040",
+          "title": "Flight",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "cab1e2d6-7d81-4b5a-9533-6599c148b22a",
+          "title": "The Fire in the Flint",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Wilkie Collins",
+      "author_result": {
+        "name": "Wilkie Collins",
+        "death_year": 1889,
+        "birth_year": 1824,
+        "method": "wikidata_p570",
+        "match": "writer:British writer (1824–1889)",
+        "qid": "Q210740",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q210740"
+        ],
+        "namesakes": 1
+      },
+      "books": [
+        {
+          "id": "d427a4a9-10dd-4c8e-b8e8-5bb3291bb7f9",
+          "title": "Basil",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Willa Cather",
+      "author_result": {
+        "name": "Willa Cather",
+        "death_year": 1947,
+        "birth_year": 1873,
+        "method": "wikidata_p570",
+        "match": "p800:The Professor's House",
+        "qid": "Q229480",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q229480"
+        ],
+        "namesakes": 1
+      },
+      "books": [
+        {
+          "id": "0086d359-7a6d-4bda-a5c8-df09fad54cd3",
+          "title": "The Professor’s House",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Winnifred Eaton Reeve",
+      "author_result": {
+        "name": "Winnifred Eaton Reeve",
+        "death_year": null,
+        "reason": "wikidata_no_hit+openlibrary_no_death_date"
+      },
+      "books": [
+        {
+          "id": "5a961d50-f897-405c-b369-54d460bba516",
+          "title": "His Royal Nibs",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "World English Bible",
+      "author_result": {
+        "name": "World English Bible",
+        "death_year": null,
+        "reason": "wikidata_no_human_match+openlibrary_no_death_date"
+      },
+      "books": [
+        {
+          "id": "053cb9d0-4884-42fd-a64e-a6d5277a5024",
+          "title": "Bible (WEB) NT 01: Matthew",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "0f0d8f27-387f-48cf-8176-16a3e1ea2b74",
+          "title": "Bible (WEB) NT 02: The Good News According to Mark",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "28066912-96de-4b01-ae3b-68d7291fedf4",
+          "title": "Bible (WEB) 32: Jonah",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "496cde80-00db-4c7b-8da2-cfcce713cb52",
+          "title": "Bible (WEB) NT 18: Philemon",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "6c2aa640-6d2e-4514-9348-e7e5405283d3",
+          "title": "Bible (WEB) NT 10: Ephesians",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "bb0eb124-5dd7-4d36-b96c-a1b453e9771e",
+          "title": "Bible (WEB) NT 20: James",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    }
+  ]
+}

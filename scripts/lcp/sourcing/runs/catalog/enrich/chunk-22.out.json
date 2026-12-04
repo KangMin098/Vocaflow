@@ -1,0 +1,787 @@
+{
+ "items": [
+  {
+   "id": "ab4906c4-45f1-4235-9836-725f7f60d740",
+   "appeal": "과자 가게 저울 위에서 누가 얼마나 사는지 맞혀 보며, 무게를 재는 일이 군것질만큼 재미있어진다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "ab4940f0-b8f0-4108-a057-8165f9a1cd24",
+   "appeal": "나라를 잃은 우크라이나 농노 출신 시인이 고향과 자유를 어떻게 노래했는지, 번역 시로 그 목소리를 따라가 본다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.35,
+    "adult": 0.6
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "ab4d47dc-4909-40b6-87fb-4f6065c521b2",
+   "appeal": "스무 편의 짧은 소설이 한데 묶여 있어, 한 편씩 골라 읽으며 마음에 드는 작가를 찾아볼 수 있다.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "ab7b248f-cebd-494e-adcc-f48f61b76057",
+   "appeal": "「형태는 기능을 따른다」를 말한 건축가가 어린 시절부터 자기 생각이 어떻게 자랐는지를 3인칭으로 되짚는다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.25,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "ab8eee0b-9c31-42c9-9c22-4db452a41c89",
+   "appeal": "얼어붙은 퀘벡 숲가에서 마리아는 세 구혼자 중 누구를 택할까 — 떠남과 머묾 사이의 조용한 선택.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.45,
+    "adult": 0.6
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "abaed537-d626-4f8d-aaeb-00f788c3690c",
+   "appeal": "골프장 고가교 아래 시신 한 구, 탐정 흉내를 내는 골프 친구 넷이 서로 다른 추리로 엇갈린다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "abc66fe8-175e-4d9e-959d-55d54ebdfff3",
+   "appeal": "눈먼 채 떠돌던 오이디푸스가 마침내 쉴 땅을 찾지만, 아들과 크레온이 그를 다시 끌어들이려 한다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.45,
+    "adult": 0.55
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "abc9dd01-c9b0-4632-b60e-03c920db10d1",
+   "appeal": "신데렐라·빨간 모자·푸른 수염의 원래 모습은 어땠을까 — 끝에 붙은 교훈까지 프랑스어로 들어 보는 원본 동화.",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.4,
+    "adult": 0.4
+   },
+   "cautions": [
+    "폭력",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "ac31e75d-e100-404d-9812-2babab6b4775",
+   "appeal": "짧은 동물 이야기 하나마다 한 줄 교훈이 숨어 있어, 결말을 듣기 전에 무엇을 말하려는지 맞혀 보게 된다.",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.5,
+    "adult": 0.4
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "ac44805d-0bcd-40e4-8be0-8e5b72a33765",
+   "appeal": "아름다움에 대한 집착이 어디까지 사람을 몰고 가는지, 일본 근대 작가가 그린 기묘하고 관능적인 단편들.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": [
+    "성적 내용"
+   ]
+  },
+  {
+   "id": "ac4b2910-208f-448e-8a16-3f9b0eea02ae",
+   "appeal": "사무라이 집안에서 엄격하게 자란 딸이 미국에서 새 삶을 꾸리며 두 문화 사이의 차이를 하나씩 발견한다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.5,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "ac6c1a8e-8cee-4a71-b42f-ab56af0314dd",
+   "appeal": "완벽한 추리를 해낸 명탐정이 틀렸다면? 탐정 소설의 공식을 비튼 반전 미스터리.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.5,
+    "adult": 0.65
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "ace8d8ed-9574-4aeb-a4cd-4ff9ac06ef20",
+   "appeal": "낮에는 게으른 귀족, 밤에는 검으로 Z를 새기는 의적 — 정체가 들킬까 조마조마한 이중생활.",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.75,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력"
+   ],
+   "known_for": [
+    {
+     "text": "여러 차례 영화·드라마화된 조로의 원작",
+     "url": "https://en.wikipedia.org/wiki/Zorro"
+    }
+   ]
+  },
+  {
+   "id": "acf6055c-1a18-48c4-a340-c598259883f7",
+   "appeal": "손가락을 빨거나 밥을 안 먹으면 무슨 일이 생길까 — 19세기 아이들을 겁주던 과장된 경고 그림 시.",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.4,
+    "adult": 0.4
+   },
+   "cautions": [
+    "폭력",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "ad0b1281-a27a-4c39-a637-38f09f6e09c2",
+   "appeal": "웨섹스 시골 사람들의 사랑과 운명이 한 번의 우연으로 뒤틀리는 순간들을 담은 하디의 단편.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)",
+    "방언·고어 문체"
+   ]
+  },
+  {
+   "id": "ad377d78-0d02-4922-ba7c-0a570823178b",
+   "appeal": "답답한 농장을 떠나 1차대전 전장에서 삶의 의미를 찾으려는 청년, 그가 찾은 것은 무엇이었을까.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.6
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)",
+    "폭력"
+   ]
+  },
+  {
+   "id": "ad5eb55a-56b1-43a1-92b0-bcc84fefdbef",
+   "appeal": "모든 것이 갖춰진 행복의 골짜기를 탈출한 왕자, 세상 어디에 진짜 행복이 있는지 묻고 또 묻는다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "ad63065c-3f1c-4efa-934d-2bc27a84ba85",
+   "appeal": "마녀 손에 자란 처녀가 마법의 배를 타고 기이한 섬들을 하나씩 지나며 자유를 찾아간다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": [
+    "방언·고어 문체"
+   ]
+  },
+  {
+   "id": "ad857d0c-f031-4b4e-8755-0cbd2604a388",
+   "appeal": "혼자 비행기를 몰고 대서양을 건넌 청년 조종사가 직접 들려주는 그 비행까지의 길.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.45,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "ad917545-1d66-42b2-a496-8b918a0538b1",
+   "appeal": "영국의 프랑스 영토가 무너지는 동안 궁정에서는 붉은 장미와 흰 장미가 갈라진다 — 내전의 씨앗.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.45
+   },
+   "cautions": [
+    "폭력",
+    "방언·고어 문체",
+    "인종·민족 고정관념"
+   ]
+  },
+  {
+   "id": "ad933baa-ecf3-4c06-9df2-12fe7809c6a1",
+   "appeal": "얼굴이 똑같은 왕자와 거지 소년이 옷을 바꿔 입은 순간, 둘 다 돌아갈 길을 잃는다.",
+   "audience_fit": {
+    "child": 0.6,
+    "teen": 0.75,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현"
+   ],
+   "known_for": [
+    {
+     "text": "여러 차례 영화화",
+     "url": "https://en.wikipedia.org/wiki/The_Prince_and_the_Pauper"
+    }
+   ]
+  },
+  {
+   "id": "adb061a2-d5a1-43e3-8f70-7dc69143dfe3",
+   "appeal": "런던에 연쇄 살인이 이어지는 동안, 하숙집 부부는 밤마다 외출하는 조용한 하숙인을 의심하기 시작한다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.55,
+    "adult": 0.65
+   },
+   "cautions": [
+    "폭력"
+   ],
+   "known_for": [
+    {
+     "text": "히치콕 영화 원작",
+     "url": "https://en.wikipedia.org/wiki/The_Lodger:_A_Story_of_the_London_Fog"
+    }
+   ]
+  },
+  {
+   "id": "aded9a41-889a-4a6e-b7ef-d87e2314aa35",
+   "appeal": "우리는 왜 남의 고통에 마음이 움직일까 — 「국부론」 이전에 애덤 스미스가 파고든 공감의 원리.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.15,
+    "adult": 0.45
+   },
+   "cautions": [
+    "매우 긴 분량"
+   ]
+  },
+  {
+   "id": "ae1ed48a-7ba4-4170-b794-8f468b11aef9",
+   "appeal": "미시시피 강가 소년들이 괴짜 친구 지비와 함께 엉뚱한 보물찾기와 소동을 벌인다.",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.5,
+    "adult": 0.3
+   },
+   "cautions": [
+    "낡은 표현",
+    "인종·민족 고정관념"
+   ]
+  },
+  {
+   "id": "ae885f42-a3db-425c-bb29-095a8d908c16",
+   "appeal": "납치된 공주 투비아를 쫓아 화성 사막과 유령 궁수의 도시로 — 칼싸움과 추격이 쉬지 않는다.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.65,
+    "adult": 0.4
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "aeb749b3-6eb3-4d7a-ba1e-1ff8dcaac166",
+   "appeal": "아홉 살 소녀가 상상한 어른들의 사교계 — 철자 틀린 진지함이 오히려 웃음을 터뜨린다.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "aef21390-65ba-42f1-9a20-aa0eb855ca97",
+   "appeal": "전쟁은 끝났는데 집에 가는 데 10년 — 외눈 거인, 마녀, 세이렌을 지나 오디세우스는 돌아갈 수 있을까.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.55,
+    "adult": 0.6
+   },
+   "cautions": [
+    "폭력",
+    "매우 긴 분량"
+   ],
+   "known_for": [
+    {
+     "text": "서양 문학의 근간 서사시",
+     "url": "https://en.wikipedia.org/wiki/Odyssey"
+    }
+   ]
+  },
+  {
+   "id": "aefd8c9c-7538-4d15-8483-77a5db15f84e",
+   "appeal": "요정에게 벌받아 엄지만 해진 말썽꾸러기 닐스, 거위 등에 올라 스웨덴 하늘을 가로지른다.",
+   "audience_fit": {
+    "child": 0.75,
+    "teen": 0.5,
+    "adult": 0.4
+   },
+   "cautions": [
+    "매우 긴 분량"
+   ],
+   "known_for": [
+    {
+     "text": "애니메이션 등으로 제작",
+     "url": "https://en.wikipedia.org/wiki/The_Wonderful_Adventures_of_Nils"
+    }
+   ]
+  },
+  {
+   "id": "af11b35d-59ce-4286-92a9-7621f2cc7129",
+   "appeal": "복권 당첨금 5천 달러가 한 부부의 사랑을 어떻게 갉아먹는지, 탐욕이 사막 끝까지 따라간다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.6
+   },
+   "cautions": [
+    "폭력",
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "af1dac22-812b-477d-ae1d-74cf31c39807",
+   "appeal": "눈먼 성인이 펭귄에게 세례를 주는 바람에 펭귄들이 인간이 된다 — 그 뒤 프랑스 역사 전체를 비꼬는 풍자.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "af31e746-8699-4eff-87c0-c2889ac20714",
+   "appeal": "평면 세계에 사는 정사각형이 3차원을 만난다면? 도형들의 계급 사회로 상상력을 시험하는 이야기.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": [
+    "낡은 표현"
+   ],
+   "known_for": [
+    {
+     "text": "차원을 설명할 때 자주 인용되는 고전",
+     "url": "https://en.wikipedia.org/wiki/Flatland"
+    }
+   ]
+  },
+  {
+   "id": "af3b0c0c-ef72-494a-a24a-4a5e64846986",
+   "appeal": "난파한 문학 평론가가 냉혹한 선장 울프 라슨의 배에 갇혀, 힘이 곧 정의인 세계에서 살아남아야 한다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.55,
+    "adult": 0.6
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "af46cbf8-0961-4751-acbc-7566ed874688",
+   "appeal": "백작 집안의 귀한 스카라브를 되찾으면 돈을 준다 — 블랜딩스 성에 몰려든 가짜 하인들의 소동.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.5,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "af49721d-d5d8-4765-8a9f-e2b179be2bee",
+   "appeal": "상류 사회의 크리켓 선수가 밤에는 도둑 — 래플스와 친구 버니의 아슬아슬한 범행 기록.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "af5f9c49-f26b-4107-b94e-2d378dca2075",
+   "appeal": "방탕하던 왕자가 왕이 되어 수적으로 불리한 아쟁쿠르 전장에 선다 — \"우리 몇 안 되는 형제들이여.\"",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력",
+    "방언·고어 문체"
+   ]
+  },
+  {
+   "id": "af6f5392-5ef2-468c-bff4-ba130544555f",
+   "appeal": "신분을 숨기고 서커스에서 뺨 맞는 광대가 된 남자, 그가 숨긴 과거와 곡예사 소녀를 향한 사랑.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.55
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "afa85c2b-3641-491b-8a59-cf549a8ede3b",
+   "appeal": "감금된 42일 동안 방 안을 여행하기로 한 남자 — 의자에서 침대까지가 한 편의 여행기가 된다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.35,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "afd4e44d-f5fb-4536-a227-a53b93acd2a0",
+   "appeal": "시간 전쟁의 병사들이 쉬어 가는 작은 술집, 갑자기 그곳이 시간 밖에서 고립된다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "afec88b9-058d-4a29-b5fd-10d5fc87b2f8",
+   "appeal": "아버지를 죽인 어머니에게 복수해야 하는 아들, 무덤 앞에서 누나와 재회한 오레스테스의 결단.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.55
+   },
+   "cautions": [
+    "폭력",
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "aff51dfd-1cd9-46bc-bd36-0e568221af50",
+   "appeal": "평범한 구혼자들 대신 불가리아 혁명가를 택한 엘레나, 사랑이 곧 조국과 운명이 된다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.6
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "b0370133-d72d-443c-b264-c6fbbbcee427",
+   "appeal": "장미전쟁의 숲속, 검은 화살단의 경고장이 날아들고 딕은 아버지를 죽인 자가 자기 후견인임을 의심한다.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.6,
+    "adult": 0.45
+   },
+   "cautions": [
+    "폭력",
+    "방언·고어 문체"
+   ]
+  },
+  {
+   "id": "b0456ccb-382b-4970-861c-9efc5ca4144a",
+   "appeal": "시골 처녀 캐리가 시카고로 와 배우로 떠오르는 동안, 그녀를 데려온 남자는 끝없이 추락한다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.6
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)",
+    "성적 내용"
+   ]
+  },
+  {
+   "id": "b0e72a39-2f01-4b12-ac0a-d549e02ecd37",
+   "appeal": "떠나는 배를 기다리는 예언자에게 사람들이 묻는다 — 사랑, 일, 아이, 죽음에 대해.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.6,
+    "adult": 0.7
+   },
+   "cautions": [],
+   "known_for": [
+    {
+     "text": "20세기 가장 많이 팔린 시집 중 하나",
+     "url": "https://en.wikipedia.org/wiki/The_Prophet_(book)"
+    }
+   ]
+  },
+  {
+   "id": "b1111e3d-278c-44fe-86eb-8d7b4bd6fc79",
+   "appeal": "말이 직접 들려주는 자기 일생 — 좋은 주인과 나쁜 주인을 거치며 사람의 친절과 잔인함을 본다.",
+   "audience_fit": {
+    "child": 0.75,
+    "teen": 0.6,
+    "adult": 0.4
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ],
+   "known_for": [
+    {
+     "text": "여러 차례 영화화",
+     "url": "https://en.wikipedia.org/wiki/Black_Beauty"
+    }
+   ]
+  },
+  {
+   "id": "b16b949f-c111-48e1-9484-e53a29351dac",
+   "appeal": "단 하나의 분노가 트로이 전쟁의 판을 바꾼다 — 아킬레우스는 언제 다시 싸우러 나설까.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.45,
+    "adult": 0.55
+   },
+   "cautions": [
+    "폭력",
+    "매우 긴 분량"
+   ],
+   "known_for": [
+    {
+     "text": "서양 문학 최초의 서사시",
+     "url": "https://en.wikipedia.org/wiki/Iliad"
+    }
+   ]
+  },
+  {
+   "id": "b1a11997-f0ee-4f40-9f10-803b7406786b",
+   "appeal": "가난한 부부가 서로를 위해 가장 소중한 것을 판다 — 마지막 한 줄에서 뒤집히는 오 헨리의 단편들.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.75,
+    "adult": 0.65
+   },
+   "cautions": [
+    "낡은 표현"
+   ],
+   "known_for": [
+    {
+     "text": "「크리스마스 선물」 교과서 수록 단편",
+     "url": "https://en.wikipedia.org/wiki/The_Gift_of_the_Magi"
+    }
+   ]
+  },
+  {
+   "id": "b282db0d-0683-45fc-8aa8-39dad69a478f",
+   "appeal": "외딴 저택의 가정교사만 보이는 유령, 아이들은 정말 홀린 걸까, 아니면 그녀가 미쳐 가는 걸까.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.6
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "b291e41f-cd5b-4aa2-91d8-65c29bdc8cee",
+   "appeal": "콩고 강 깊숙이 들어갈수록 상아 상인 커츠의 소문은 더 섬뜩해진다 — 문명이란 무엇인가.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.6
+   },
+   "cautions": [
+    "인종·민족 고정관념",
+    "폭력"
+   ]
+  },
+  {
+   "id": "b2acf1cb-d089-42eb-9ad9-7d1a0bb4129e",
+   "appeal": "15년 전 사라진 여인과 런던 경시청 전 국장의 살인, 찰리 챈은 그 사이의 끈을 찾는다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.6
+   },
+   "cautions": [
+    "인종·민족 고정관념"
+   ]
+  },
+  {
+   "id": "b3152960-10db-4702-8cde-e73c9ecaa7bb",
+   "appeal": "강가 생활에 반한 두더지, 자동차에 미친 두꺼비 — 친구들이 두꺼비를 말썽에서 구해 낼 수 있을까.",
+   "audience_fit": {
+    "child": 0.75,
+    "teen": 0.6,
+    "adult": 0.55
+   },
+   "cautions": [],
+   "known_for": [
+    {
+     "text": "애니메이션·무대로 여러 번 각색",
+     "url": "https://en.wikipedia.org/wiki/The_Wind_in_the_Willows"
+    }
+   ]
+  },
+  {
+   "id": "b359fb65-f77c-4756-bb21-173e2b56bc8b",
+   "appeal": "길 잃은 시인이 지옥 아홉 층을 내려가고 연옥 산을 올라 천국에 이르는 저승 여행.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.55
+   },
+   "cautions": [
+    "폭력",
+    "매우 긴 분량",
+    "방언·고어 문체"
+   ]
+  },
+  {
+   "id": "b37e029c-af11-4c81-828d-041896885ba0",
+   "appeal": "모험을 꿈꾸던 앤은 지하철역 사고를 목격한 뒤 쪽지 한 장을 따라 남아프리카행 배에 오른다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.6,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "b3905980-e7bd-4ffd-a3d5-be030e75d69a",
+   "appeal": "잘못 배달된 편지 한 통이 살인의 단서가 된다 — 고전 추리의 밀실 퍼즐.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "b3ac62a4-6a08-4c34-935e-04e5da55925c",
+   "appeal": "밤새 페리를 타고 오가던 두 연인의 기억, \"우리는 아주 피곤했고 아주 즐거웠다.\"",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "b3ddb633-5b3e-4b90-9704-8de230f25ae6",
+   "appeal": "태평양 외딴 섬에서 깨어난 고대 왕은 지구를 뒤흔들 힘을 가지고 있다 — 그를 깨운 탐험가들의 선택.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.45,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현",
+    "인종·민족 고정관념"
+   ]
+  },
+  {
+   "id": "b3f653c4-e7be-4fd6-8ac1-67bf106b5f07",
+   "appeal": "찻집 구석에서 끈을 매듭짓는 노인이 신문 기사만으로 경찰이 못 푼 사건을 풀어낸다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "b401d9af-1ecd-4ac3-9af4-090d62df3f02",
+   "appeal": "백 년 전 할머니의 초상화를 보며, 그녀의 젊은 날과 지금 손자의 마음을 이어 보는 짧은 시.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.4,
+    "adult": 0.55
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "b4239a65-6c07-4e42-a7c0-c5db60285c0b",
+   "appeal": "모두가 부러워하던 신사 리처드 코리, 그는 어느 여름밤 집에 가서 스스로 머리를 쏜다 — 겉모습 뒤의 비밀.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "b44729ea-2bad-4931-ba12-c2f0a3ba0e74",
+   "appeal": "마법을 엿보다 당나귀가 된 루키우스, 도둑과 사제들 사이를 떠돌며 사람으로 돌아갈 길을 찾는다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.55
+   },
+   "cautions": [
+    "성적 내용",
+    "폭력"
+   ]
+  },
+  {
+   "id": "b46b8d97-8a3d-4472-bb17-e56a6f8c234b",
+   "appeal": "8년 전 설득에 밀려 약혼을 깬 앤 앞에, 성공한 해군 장교가 되어 그가 돌아왔다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.7
+   },
+   "cautions": [
+    "낡은 표현"
+   ],
+   "known_for": [
+    {
+     "text": "여러 차례 영화·드라마화",
+     "url": "https://en.wikipedia.org/wiki/Persuasion_(novel)"
+    }
+   ]
+  }
+ ]
+}

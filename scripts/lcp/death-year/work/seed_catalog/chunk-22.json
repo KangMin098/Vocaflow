@@ -1,0 +1,278 @@
+{
+  "chunk": 22,
+  "exported_at": "2026-12-04T04:24:55.803Z",
+  "groups": [
+    {
+      "author": "Voltaire",
+      "books": [
+        {
+          "id": "513addc2-8c50-489d-aef9-cc31c46b04c7",
+          "title": "Candide",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "761",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": 1778,
+          "need_author": false,
+          "translation_signals": [
+            "known_non_english_author"
+          ],
+          "contributor_candidates": []
+        },
+        {
+          "id": "577b17f3-3cbb-452e-a8d8-658b7c077e48",
+          "title": "Candide (version 2)",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "801",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": 1778,
+          "need_author": false,
+          "translation_signals": [
+            "known_non_english_author"
+          ],
+          "contributor_candidates": []
+        },
+        {
+          "id": "f32ac79f-91cb-4daf-b366-a11dd7868ee3",
+          "title": "Zadig or the Book of Fate",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "1250",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": 1778,
+          "need_author": false,
+          "translation_signals": [
+            "known_non_english_author"
+          ],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "W. E. B. Du Bois",
+      "books": [
+        {
+          "id": "bd3f1f43-f92f-4daf-a5e1-453912ebf88b",
+          "title": "The Quest of the Silver Fleece",
+          "status": "pending",
+          "source": "standard_ebooks",
+          "source_id": "w-e-b-du-bois/the-quest-of-the-silver-fleece",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "W. E. Hutchinson",
+      "books": [
+        {
+          "id": "63edbd7b-9a9a-486d-9fae-ab4e07f50f28",
+          "title": "Byways Around San Francisco Bay",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "374",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "W. H. Davies",
+      "books": [
+        {
+          "id": "b5febdcc-4d56-4fbe-953d-80d39a8a4866",
+          "title": "The Autobiography of a Super-Tramp",
+          "status": "pending",
+          "source": "standard_ebooks",
+          "source_id": "w-h-davies/the-autobiography-of-a-super-tramp",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Walter White",
+      "books": [
+        {
+          "id": "a7c2b064-2784-42ff-88c9-e0b018ebb040",
+          "title": "Flight",
+          "status": "pending",
+          "source": "standard_ebooks",
+          "source_id": "walter-white/flight",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "cab1e2d6-7d81-4b5a-9533-6599c148b22a",
+          "title": "The Fire in the Flint",
+          "status": "pending",
+          "source": "standard_ebooks",
+          "source_id": "walter-white/the-fire-in-the-flint",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Wilkie Collins",
+      "books": [
+        {
+          "id": "d427a4a9-10dd-4c8e-b8e8-5bb3291bb7f9",
+          "title": "Basil",
+          "status": "pending",
+          "source": "standard_ebooks",
+          "source_id": "wilkie-collins/basil",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Willa Cather",
+      "books": [
+        {
+          "id": "0086d359-7a6d-4bda-a5c8-df09fad54cd3",
+          "title": "The Professor’s House",
+          "status": "pending",
+          "source": "standard_ebooks",
+          "source_id": "willa-cather/the-professors-house",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Winnifred Eaton Reeve",
+      "books": [
+        {
+          "id": "5a961d50-f897-405c-b369-54d460bba516",
+          "title": "His Royal Nibs",
+          "status": "pending",
+          "source": "standard_ebooks",
+          "source_id": "winnifred-eaton-reeve/his-royal-nibs",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "World English Bible",
+      "books": [
+        {
+          "id": "053cb9d0-4884-42fd-a64e-a6d5277a5024",
+          "title": "Bible (WEB) NT 01: Matthew",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "506",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "0f0d8f27-387f-48cf-8176-16a3e1ea2b74",
+          "title": "Bible (WEB) NT 02: The Good News According to Mark",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "1162",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "28066912-96de-4b01-ae3b-68d7291fedf4",
+          "title": "Bible (WEB) 32: Jonah",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "521",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "496cde80-00db-4c7b-8da2-cfcce713cb52",
+          "title": "Bible (WEB) NT 18: Philemon",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "1032",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "6c2aa640-6d2e-4514-9348-e7e5405283d3",
+          "title": "Bible (WEB) NT 10: Ephesians",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "1089",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "bb0eb124-5dd7-4d36-b96c-a1b453e9771e",
+          "title": "Bible (WEB) NT 20: James",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "1348",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    }
+  ]
+}

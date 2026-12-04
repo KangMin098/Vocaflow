@@ -1,6 +1,8 @@
 # LCP 소싱 요청 런북 — 말로 주문해 도서 소스 확보 → 큐레이션 대기열
 
-Claude Code `/book-source` 와 Codex `book-source` 스킬이 이 파일 하나를 따른다(규칙을 두 번 쓰지 않는다).
+**2단 공정(2026-12-04, next2 §B)**: ① 목록 확보(비정기 · `/book-catalog` · [카탈로그 갱신](#카탈로그-갱신)) — 소스 목록·인기·매력·권리·판본 묶음을 `library_seed_catalog` 에 미리 쌓는다. ② 주문 처리(`/book-source`) — 그 카탈로그만 질의해 후보를 내고, **확정된 책만** 본문을 받아 적재한다. 주문 중에는 외부 소스를 부르지 않는다.
+
+Claude Code `/book-source`·`/book-catalog` 와 Codex `book-source`·`book-catalog` 스킬이 이 파일 하나를 따른다(규칙을 두 번 쓰지 않는다).
 설계·근거: [docs/proposals/lcp-sourcing-request.md](../../../docs/proposals/lcp-sourcing-request.md). 코드: `apps/web/src/lib/library/sourcing/`.
 
 사용자에게 되묻지 않는다. 해석 결과를 출력하고 권고안으로 진행한다.
@@ -9,7 +11,9 @@ Claude Code `/book-source` 와 Codex `book-source` 스킬이 이 파일 하나�
 
 주문을 `SourcingRequest`(설계 §3)로 옮겨 작업 폴더 밖 임시 파일에 쓰고 **그대로 출력**한다.
 - 장르는 닫힌 목록에서만: fantasy adventure mystery sci_fi horror romance humor fairy_tale myth_folklore school_family animal historical biography science history philosophy
-- 「학생」→ `audience: "teen"` · 「인기순위」→ `rank: "popularity"` · 「N개」→ `count: N` · 「큐레이션해줘」→ `after: "enqueue"` · 「후보만」→ `candidates_only`
+- 「학생」→ `audience: "teen"` · 「인기순위」→ `rank: "popularity"` · 「N개」→ `count: N`
+- `after` 를 비우면 주문 말로 정해진다(`defaultAfter`): 「큐레이션해줘/가져와/넣어줘」→ `enqueue` · 「추천해줘/뭐가 있어/골라줘」→ `candidates_only`(목록만 보여 주고 끝 — 받기·적재 없음). 확정은 사용자 말(「1, 3번으로 진행」 → `after: "enqueue"` 로 다시 plan) 또는 `enqueue` 주문일 때 에이전트 선정.
+- 「없으면 찾아와」가 있을 때만 plan 에 `--live`(옛 실시간 수집)를 붙인다.
 - 권리 기본값은 가장 엄격(KR·US 자유, 상업·변경 가능). 느슨하게는 주문에 명시가 있을 때만.
 
 ## S1–S4 plan (재실행 안전)
@@ -17,13 +21,18 @@ Claude Code `/book-source` 와 Codex `book-source` 스킬이 이 파일 하나�
 ```
 pnpm dlx tsx scripts/lcp/sourcing/request.mjs plan --request <req.json> [--out scripts/lcp/sourcing/runs/<YYYYMMDD>-<slug>]
 ```
-- 외부 GET·DB SELECT 만. `candidates.json` 이 있으면 건너뛴다(`--refresh` 로 재수집).
-- 소스가 죽거나(타임아웃·5xx) 장르 매핑이 없으면 그 소스만 빠지고 출력 「S1 소스」에 사유가 남는다 — 보고에 옮겨 적는다.
-- 출력: 통과 상위 `count×3`, 보류(사망연도·번역자 미확인) 상위, 이미 보유, 권리 탈락 사유 집계.
+- 기본 = **카탈로그 질의**: `library_seed_catalog` SELECT 만, 외부 호출 0(`apps/web/src/lib/library/sourcing/catalog-plan.ts`). 죽은 소스와 무관하다.
+  - 거르기: 소스·형태(그림책 ↔ 그림책 소스) → 장르(`genre`·`subjects`·`curation_meta.genre_norm`) → 대상(`value.audience_fit` ≥ 0.4, 없으면 `age_band`) → 수준·길이 → 제외 목록 → 권리(`rights.verdict=reject` 제외 · `pass` 우선 · `hold`/미판정은 보류로 표시) → 대표 판본(`work.primary=false` 제외, 묶이지 않은 행은 대표로 봄) → 보유(`work.owned_book_id` · `imported_to_books` · `library_books` 작품 키).
+  - 점수: `value.popularity.pct`(없으면 인기 성분 0) + 적합(`score.ts`, `audience_fit` 20% 반영).
+  - 후보마다 `appeal`·`cautions`·`known_for` 가 붙는다 — S5 가 읽는다.
+  - 조건 일치가 `count×3` 미만이면 있는 만큼으로 진행하고 출력의 「목록이 얕다 — `catalog harvest --source … --scope …` 권장」을 **보고에 옮긴다**. 주문 중 자동 수확하지 않는다.
+- `--live`: 옛 실시간 경로(소스 GET + Open Library). 소스가 죽으면 그 소스만 빠지고 「S1 소스」에 사유가 남는다.
+- `candidates.json` 이 있으면 건너뛴다(`--refresh`). 출력: 통과 상위 `count×3`, 보류 상위, 이미 보유, 권리 탈락 사유 집계.
+- `after=candidates_only` 면 여기서 끝 — 목록을 사용자에게 보여 주고 받기·적재를 하지 않는다(commit 도 DB 연결 전에 멈춘다).
 
 ## S5 선정 (에이전트 판단)
 
-상위 `count×3`(통과가 모자라면 보류 포함)의 메타데이터와 원문 페이지(분량·읽기 쉬움·첫 장)를 읽고 `count` 권을 고른다.
+상위 `count×3`(통과가 모자라면 보류 포함)의 `appeal`·`cautions`·메타데이터와 원문 페이지(분량·읽기 쉬움·첫 장)를 읽고 `count` 권을 고른다. `why` 는 `appeal` 근거로 쓴다(없으면 원문을 읽고).
 - 보류 후보는 저자 사망연도를 Wikidata(`Special:EntityData/<Q>.json` 의 P570) 또는 Open Library 저자 레코드로 확인한 뒤에만 고른다. 번역서는 번역자도.
 - 시리즈는 1권부터. 청소년 대상이면 무거운 성인 주제는 차점으로.
 - `selection.json` 을 작업 폴더에 쓴다 — 모양은 `apps/web/src/lib/library/sourcing/selection.ts`(picks: key·why·rights_basis{author, author_death_year, death_year_source_url, license, source_url, translator}·cautions / runners_up / overrode_rank·override_reason).
@@ -56,9 +65,38 @@ pnpm dlx tsx scripts/lcp/sourcing/request.mjs publish --dir <dir> --commit   # r
 - `source_fetched_at … 없음` 오류 — 계보 트리거 차단. `reprocess-book.mjs <id> --commit` 로 다시 처리하면 채워진다(2026-12-04 이전 이 스크립트는 값을 안 썼다).
 - `statement timeout` — 챕터가 많은 책은 트리거가 REST 시간 한도(약 8초)를 넘는다. 게이트가 통과한 책만 SQL 로 올린다: `set statement_timeout='300s'; update library_books set status='published', published_at=now() where id='<id>' and status='ready' and copyright_safe_in_kr and content_gate_publishable('book',id);` 그다음 `publish --commit` 을 다시 돌려 검증 결과를 남긴다.
 
+## 카탈로그 갱신
+
+`/book-catalog <말>`(Codex `book-catalog`) — 예: 「구텐베르크 판타지·모험 인기 500권 목록 갱신해줘」. 주문 처리와 따로 돈다(비정기). 본문은 받지 않는다.
+키 계약: `apps/web/src/lib/library/catalog/contract.ts`(`curation_meta.value` · `rights` · `work` — 단계마다 자기 키만 쓴다).
+
+```
+pnpm dlx tsx scripts/lcp/sourcing/catalog.mjs harvest --source <s|all> [--scope a,b] [--limit N] [--commit]   # 목록 + 인기 신호
+pnpm dlx tsx scripts/lcp/sourcing/catalog.mjs enrich  [popularity|export|import] [--commit]                # value: 백분위(스크립트) + 매력·대상·주의(드레인)
+pnpm dlx tsx scripts/lcp/sourcing/catalog.mjs rights  [--commit]                                           # rights: pass/hold/reject 사전 판정
+pnpm dlx tsx scripts/lcp/sourcing/catalog.mjs dedupe  [--commit]                                           # work: 작품 키·대표 판본·보유
+pnpm dlx tsx scripts/lcp/sourcing/catalog.mjs report                                                       # 소스별 행 수·채움률·권리 분포
+```
+- 순서: harvest → enrich popularity → enrich export/드레인/import → rights → dedupe → report. 소스별 범위는 `scripts/lcp/sourcing/catalog/harvest.mjs` 머리 주석.
+- 기본 dry-run, `--commit` 일 때만 쓴다(개발 DB). 모든 단계 재실행 안전 — 같은 입력이면 변경 0.
+- 말 → 인자: 소스 이름(구텐베르크 `gutenberg` · SE `standard_ebooks` · StoryWeaver `storyweaver` …) · 장르 → `--scope` · 「N권」→ `--limit N`. 끝나면 `report` 결과를 보고한다.
+
 ## S8 보고
 
 ```
 pnpm dlx tsx scripts/lcp/sourcing/request.mjs status --dir <dir>
 ```
-작업 폴더 `report.md` 에 쓰고 사용자에게도 요약한다: 고른 책·한 줄 근거·권리 표지(저자·사망연도·근거 URL·라이선스) · 점수 순위를 뒤집었는지 · 차점작과 사유 · 죽은 소스 · 탈락 상위 사유 · LCP 상태 · 다음에 할 일.
+작업 폴더 `report.md` 에 쓰고 사용자에게도 요약한다: 고른 책·한 줄 근거·권리 표지(저자·사망연도·근거 URL·라이선스) · 점수 순위를 뒤집었는지 · 차점작과 사유 · 목록이 얕았으면 harvest 권장 문구 · (`--live` 였으면) 죽은 소스 · 탈락 상위 사유 · LCP 상태 · 다음에 할 일.
+
+## 삭제 요청 (권리자·저자 측 요청이 왔을 때)
+
+평소에는 쓰지 않는다. 기존 발행본은 내리지 않고 `curation_metadata.rights_review` 표지만 단다(2026-12-04 사용자 결정) — 이 절차는 **실제 삭제 요청이 왔을 때만**.
+
+```
+pnpm dlx tsx scripts/lcp/sourcing/request.mjs takedown --book <book_id> --reason "<요청자·날짜·사유>"            # dry-run — 단어장 수·끊길 구독 수
+pnpm dlx tsx scripts/lcp/sourcing/request.mjs takedown --book <book_id> --reason "<요청자·날짜·사유>" --commit   # 내림
+```
+- 효과는 관리자 「발행 취소」(`admin_revert_published_book`)와 같다: 챕터 단어장 삭제 → `status='ready'`, `published_at=NULL`. 사유는 `curation_metadata.takedown` 키에 남는다.
+- **되돌릴 수 없는 부분**: 삭제된 단어장과 학습자 구독은 복구되지 않는다(다시 발행하면 단어장은 새로 만들어진다). dry-run 의 구독 수를 먼저 본다.
+- 개발 DB 전용. 운영은 `/admin/curation` 검수 화면의 「발행 취소」.
+- 재실행 안전 — 이미 내려간 책은 「내릴 것이 없다」로 끝난다.

@@ -1,0 +1,1176 @@
+{
+ "chunk": 16,
+ "count": 60,
+ "items": [
+  {
+   "id": "77e1d24b-683b-4f0b-8cfe-09a50b140ccc",
+   "source": "librivox",
+   "title": "Barbara Frietchie",
+   "author": "John Greenleaf Whittier",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "This was the weekly poem for Flag Day 2006. It tells the largely-apocryphal but nonetheless inspiring story of one old woman’s act of patriotism during a Confederate advance in the civil war. (summary by LauraFox)",
+   "synopsis_ko": "미국 깃발의 날 2006 기념 시. 남북전쟁 시기 노부인의 애국 행동을 다룬 (대부분 가공된) 이야기 시.",
+   "themes": [
+    "시",
+    "애국",
+    "남북전쟁",
+    "19세기"
+   ],
+   "age_band": "12+",
+   "genre_norm": "시/단편",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "77e551b3-3247-4763-a045-3fe16ee9aa58",
+   "source": "librivox",
+   "title": "Cow",
+   "author": "Robert Louis Stevenson",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "LibriVox volunteers bring you fourteen different readings of Robert Louis Stevenson’s The Cow, a weekly poetry project. (Summary by Annie Coleman)",
+   "synopsis_ko": "LibriVox 가 14가지로 낭독한 R. L. Stevenson 의 짧은 어린이 시 \"The Cow\".",
+   "themes": [
+    "시",
+    "어린이",
+    "동물",
+    "Stevenson"
+   ],
+   "age_band": "7+",
+   "genre_norm": "시/단편",
+   "est_cefr": "A2"
+  },
+  {
+   "id": "7817d843-f39d-42bb-9008-114fc0f2ed27",
+   "source": "standard_ebooks",
+   "title": "Women",
+   "author": "Zofia Nałkowska",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "한 여성을 둘러싼 사랑과 환멸 (번역).",
+   "themes": [
+    "여성",
+    "사랑",
+    "환멸"
+   ],
+   "age_band": "17+",
+   "genre_norm": "사실주의 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "7843ed80-18d1-4e81-bc9c-e9c6465acc14",
+   "source": "standard_ebooks",
+   "title": "Lay Down Your Arms",
+   "author": "Bertha von Suttner",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "전쟁의 참상을 고발한 평화주의 소설 (번역·노벨평화상).",
+   "themes": [
+    "반전",
+    "평화",
+    "여성"
+   ],
+   "age_band": "16+",
+   "genre_norm": "반전 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "78493f14-483b-43c7-9bac-71eefb689366",
+   "source": "pressbooks",
+   "title": "Introduction to Psychology – 1st Canadian Edition",
+   "author": "Jennifer Walinga, Charles Stangor",
+   "year": null,
+   "genre": "Psychology",
+   "subjects": [
+    "Psychology"
+   ],
+   "description": "Psychology OA 교재 (Pressbooks · CC-BY · 실 메타는 ingest 시 재취득)",
+   "synopsis_ko": null,
+   "themes": null,
+   "age_band": null,
+   "genre_norm": null,
+   "est_cefr": null
+  },
+  {
+   "id": "78649798-e35f-448b-8ece-77b108aadc7e",
+   "source": "standard_ebooks",
+   "title": "Round the Moon",
+   "author": "Jules Verne",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "달 궤도를 도는 포탄 여행 속편 (번역).",
+   "themes": [
+    "SF",
+    "달",
+    "모험"
+   ],
+   "age_band": "12+",
+   "genre_norm": "모험 SF",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "787fccad-46fa-4e4b-b3f2-8a785001ee3f",
+   "source": "standard_ebooks",
+   "title": "Progress and Poverty",
+   "author": "Henry George",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "빈곤과 토지를 다룬 경제 고전.",
+   "themes": [
+    "경제",
+    "토지",
+    "빈곤"
+   ],
+   "age_band": "18+",
+   "genre_norm": "경제",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "7894401a-ff6a-4bdd-bb85-162c2877a311",
+   "source": "standard_ebooks",
+   "title": "You Never Can Tell",
+   "author": "George Bernard Shaw",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "가족 재회를 둘러싼 위트 있는 희극.",
+   "themes": [
+    "가족",
+    "위트",
+    "사랑"
+   ],
+   "age_band": "15+",
+   "genre_norm": "사회 희극",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "78aa00ba-ef13-4102-b03c-564079fda029",
+   "source": "standard_ebooks",
+   "title": "Short Fiction",
+   "author": "Hjalmar Söderberg",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "스웨덴 근대 도시 단편 (번역).",
+   "themes": [
+    "도시",
+    "권태",
+    "사랑"
+   ],
+   "age_band": "16+",
+   "genre_norm": "단편집",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "78b45879-405b-4649-804e-321d90ba52e8",
+   "source": "standard_ebooks",
+   "title": "The Nebuly Coat",
+   "author": "John Meade Falkner",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "무너지는 교회와 가문의 비밀.",
+   "themes": [
+    "미스터리",
+    "교회",
+    "가문"
+   ],
+   "age_band": "16+",
+   "genre_norm": "미스터리",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "78b8b3a0-6c8d-4642-b9ef-58f15fda8cdb",
+   "source": "standard_ebooks",
+   "title": "The Life and Opinions of Tristram Shandy, Gentleman",
+   "author": "Laurence Sterne",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "곁길로 새는 디지털식 자전 코미디.",
+   "themes": [
+    "실험",
+    "코미디",
+    "자전"
+   ],
+   "age_band": "17+",
+   "genre_norm": "실험 소설",
+   "est_cefr": "C2"
+  },
+  {
+   "id": "78c50cb6-3f61-437c-92a4-e112450f3114",
+   "source": "standard_ebooks",
+   "title": "The History of Henry Esmond",
+   "author": "William Makepeace Thackeray",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "앤 여왕 시대를 그린 의고체 역사 소설.",
+   "themes": [
+    "충성",
+    "사랑",
+    "역사"
+   ],
+   "age_band": "16+",
+   "genre_norm": "역사 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "78c6002c-046c-4611-a10b-0f73c948ad5c",
+   "source": "standard_ebooks",
+   "title": "Lady Chatterley’s Lover",
+   "author": "D. H. Lawrence",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "계급을 넘은 관능과 사랑 (논쟁작).",
+   "themes": [
+    "사랑",
+    "계급",
+    "관능"
+   ],
+   "age_band": "18+",
+   "genre_norm": "사회 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "78ce2b4b-88df-4186-9b01-a74b11162df0",
+   "source": "standard_ebooks",
+   "title": "Behind a Mask",
+   "author": "Louisa May Alcott",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "가정교사로 위장한 여인의 음모 (올컷 익명작).",
+   "themes": [
+    "위장",
+    "음모",
+    "여성"
+   ],
+   "age_band": "14+",
+   "genre_norm": "스릴러",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "78ff6524-51ac-42ce-830c-bed3052ccf9b",
+   "source": "standard_ebooks",
+   "title": "A Pluralistic Universe",
+   "author": "William James",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "윌리엄 제임스의 다원주의 철학 강의.",
+   "themes": [
+    "철학",
+    "다원주의",
+    "경험"
+   ],
+   "age_band": "18+",
+   "genre_norm": "철학",
+   "est_cefr": "C2"
+  },
+  {
+   "id": "7901ba3f-611b-4052-bee2-5217a50e7b84",
+   "source": "standard_ebooks",
+   "title": "Dark Princess",
+   "author": "W. E. B. Du Bois",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "인종 해방을 꿈꾸는 흑인 청년의 로맨스.",
+   "themes": [
+    "인종",
+    "혁명",
+    "사랑"
+   ],
+   "age_band": "17+",
+   "genre_norm": "정치 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "79486a29-4c31-4327-a42e-632cf3057690",
+   "source": "standard_ebooks",
+   "title": "The House Without a Key",
+   "author": "Earl Derr Biggers",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "찰리 챈의 첫 사건 (하와이 살인).",
+   "themes": [
+    "추리",
+    "탐정",
+    "하와이"
+   ],
+   "age_band": "14+",
+   "genre_norm": "추리 소설",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "79d835ec-7447-44ed-8d45-fb58d9501bf7",
+   "source": "wikibooks",
+   "title": "Essays in Early Modern Literary Studies, 1995-2000",
+   "author": "Wikibooks contributors",
+   "year": null,
+   "genre": "Subject:Humanities",
+   "subjects": [
+    "Subject:Humanities"
+   ],
+   "description": null,
+   "synopsis_ko": "1995~2000년에 발표된 초기 근대(셰익스피어 시대 전후) 영문학 비평 에세이를 골라 묶은 선집. 말로·존슨·시드니 등 르네상스 작가의 작품을 분석하며 페미니즘·신역사주의 등 비평 방법론도 함께 다룬다.",
+   "themes": [
+    "영문학 비평",
+    "셰익스피어 시대",
+    "르네상스",
+    "문학 이론"
+   ],
+   "age_band": "18+",
+   "genre_norm": "문학 비평",
+   "est_cefr": "C2"
+  },
+  {
+   "id": "79e45674-c8c5-4451-9dd8-b1005396eadb",
+   "source": "standard_ebooks",
+   "title": "Much Ado About Nothing",
+   "author": "William Shakespeare",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "재치 다툼과 음모를 넘은 사랑.",
+   "themes": [
+    "사랑",
+    "위트",
+    "오해"
+   ],
+   "age_band": "14+",
+   "genre_norm": "희극(운문)",
+   "est_cefr": "C2"
+  },
+  {
+   "id": "7a02c78c-430d-49b7-9d19-65952ef9881d",
+   "source": "standard_ebooks",
+   "title": "The Divine Comedy",
+   "author": "Dante Alighieri",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "지옥·연옥·천국을 순례하는 영혼의 여정 (번역).",
+   "themes": [
+    "구원",
+    "지옥",
+    "신앙"
+   ],
+   "age_band": "16+",
+   "genre_norm": "서사시",
+   "est_cefr": "C2"
+  },
+  {
+   "id": "7a197990-3087-4276-b344-753cd7eccae6",
+   "source": "standard_ebooks",
+   "title": "Short Fiction",
+   "author": "Cordwainer Smith",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "신비로운 미래사 SF.",
+   "themes": [
+    "SF",
+    "미래",
+    "초월"
+   ],
+   "age_band": "15+",
+   "genre_norm": "SF 단편집",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "7a2c26ec-37d3-47a3-9927-f648f2b4e7e3",
+   "source": "standard_ebooks",
+   "title": "The Pit",
+   "author": "Frank Norris",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "시카고 밀 투기의 광기 (밀 3부작).",
+   "themes": [
+    "투기",
+    "자본",
+    "결혼"
+   ],
+   "age_band": "17+",
+   "genre_norm": "자연주의 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "7a8d5ecb-d57f-42c6-911b-29fb6c330d59",
+   "source": "standard_ebooks",
+   "title": "Letters of Two Brides",
+   "author": "Honoré de Balzac",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "두 여인의 상반된 결혼을 그린 서간체 (번역).",
+   "themes": [
+    "결혼",
+    "우정",
+    "여성"
+   ],
+   "age_band": "16+",
+   "genre_norm": "서간 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "7ae6315c-c2cc-4431-8c7d-72ef2bb9e8e1",
+   "source": "standard_ebooks",
+   "title": "Look Homeward, Angel",
+   "author": "Thomas Wolfe",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "남부 소년의 성장 대하소설.",
+   "themes": [
+    "성장",
+    "가족",
+    "남부"
+   ],
+   "age_band": "17+",
+   "genre_norm": "자전 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "7b4e262c-7eb9-4861-8c8a-931dc0bb6f4c",
+   "source": "standard_ebooks",
+   "title": "The Lost World",
+   "author": "Arthur Conan Doyle",
+   "year": null,
+   "genre": "fantasy",
+   "subjects": [
+    "fantasy"
+   ],
+   "description": null,
+   "synopsis_ko": "공룡이 사는 고원을 탐험하는 챌린저 교수.",
+   "themes": [
+    "공룡",
+    "탐험",
+    "모험"
+   ],
+   "age_band": "12+",
+   "genre_norm": "모험 SF",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "7bc0a4da-cf5b-4a46-add8-c3f9c5f68436",
+   "source": "gutenberg",
+   "title": "The Picture of Dorian Gray",
+   "author": "Wilde, Oscar",
+   "year": null,
+   "genre": "Category: British Literature",
+   "subjects": [
+    "Category: British Literature",
+    "Category: Classics of Literature",
+    "Category: Novels",
+    "Gothic Fiction",
+    "Movie Books",
+    "Appearance (Philosophy) -- Fiction",
+    "Conduct of life -- Fiction",
+    "Didactic fiction"
+   ],
+   "description": null,
+   "synopsis_ko": "초상화가 늙음과 죄를 대신 짊어지는 동안 타락해가는 청년의 이야기.",
+   "themes": [
+    "미학",
+    "도덕",
+    "이중생활"
+   ],
+   "age_band": "15+",
+   "genre_norm": "고딕/철학소설",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "7bd50a7b-ca67-44b2-84c5-286d91c561da",
+   "source": "standard_ebooks",
+   "title": "Tartuffe",
+   "author": "Molière",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "위선적 사기꾼 타르튀프의 풍자극 (번역).",
+   "themes": [
+    "위선",
+    "풍자",
+    "종교"
+   ],
+   "age_band": "14+",
+   "genre_norm": "풍자 희극",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "7c125cf2-408d-42c2-bfee-f0f3584b0c55",
+   "source": "wikibooks",
+   "title": "Engaging Knowledge Diversity",
+   "author": "Wikibooks contributors",
+   "year": null,
+   "genre": "Subject:Humanities",
+   "subjects": [
+    "Subject:Humanities"
+   ],
+   "description": null,
+   "synopsis_ko": "서구 학계 중심의 지식 생산 체계 안에서 비서구·토착·소수 집단 지식을 포함시키기 위한 정책·실천 사례를 다룬다. 캐나다·라틴아메리카·아프리카의 협력 연구 사례가 곁들여진다.",
+   "themes": [
+    "지식 다양성",
+    "토착 지식",
+    "학술 형평성",
+    "국제 협력"
+   ],
+   "age_band": "18+",
+   "genre_norm": "학술/정책 연구",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "7c3b1449-bc41-4f3a-b1a7-f339f271b76f",
+   "source": "standard_ebooks",
+   "title": "Sylvie and Bruno",
+   "author": "Lewis Carroll",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "현실과 요정나라를 오가는 캐럴 환상.",
+   "themes": [
+    "환상",
+    "동화",
+    "사랑"
+   ],
+   "age_band": "12+",
+   "genre_norm": "환상 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "7c42576d-88a4-44fa-a9c6-60cb16976398",
+   "source": "librivox",
+   "title": "Drei korte verhaole in 't Mestreechs",
+   "author": "Alphonse Olterdissen",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "Drei korte verhaole in 't Mestreechs dialek. Eder verhaol gief 'ne klein inziech vaan de gebeurtenisse in Mestreech op 't leste vaan de 19de en 't vreuge begin vaan de 20ste iew. De ierste twie verhaole goon euver de werkmaan en de naobersjap vaan dee tied. Ut derde verhaol geit euver de veranderinge in Mestreech in 't begin vaan de 20ste iew. Three short stories in the Maastricht dialect of The N",
+   "synopsis_ko": "네덜란드 마스트리흐트 방언 단편 3편. 19세기 말~20세기 초 마스트리흐트 노동자·이웃 생활을 다룬다.",
+   "themes": [
+    "네덜란드어",
+    "방언",
+    "마스트리흐트",
+    "단편"
+   ],
+   "age_band": "15+",
+   "genre_norm": "단편 (네덜란드어 방언)",
+   "est_cefr": "N/A"
+  },
+  {
+   "id": "7c540e89-2755-4f8c-baf8-f7db8204f1e0",
+   "source": "standard_ebooks",
+   "title": "Continental Op Stories",
+   "author": "Dashiell Hammett",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "무명 탐정 콘티넨털 옵의 단편.",
+   "themes": [
+    "추리",
+    "하드보일드",
+    "범죄"
+   ],
+   "age_band": "15+",
+   "genre_norm": "하드보일드 추리",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "7cd5d4f3-d61f-417e-8574-ce00ddd2b1b2",
+   "source": "standard_ebooks",
+   "title": "Tractatus Logico-Philosophicus",
+   "author": "Ludwig Wittgenstein",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "언어와 세계의 한계를 논한 논리철학 (번역).",
+   "themes": [
+    "언어",
+    "논리",
+    "철학"
+   ],
+   "age_band": "18+",
+   "genre_norm": "철학",
+   "est_cefr": "C2"
+  },
+  {
+   "id": "7d1f15f7-9486-45f1-910a-af7379061f19",
+   "source": "wikibooks",
+   "title": "Branding a University Media Department",
+   "author": "Wikibooks contributors",
+   "year": null,
+   "genre": "Subject:Humanities",
+   "subjects": [
+    "Subject:Humanities"
+   ],
+   "description": null,
+   "synopsis_ko": "대학의 미디어·홍보 부서가 자체 브랜드를 어떻게 정립하고 학생·교직원·외부 청중과 소통하는지 단계별로 정리한 실무 가이드. 사례 연구·체크리스트·SNS 운영 팁이 포함된다.",
+   "themes": [
+    "대학 행정",
+    "미디어 마케팅",
+    "브랜딩",
+    "소셜미디어"
+   ],
+   "age_band": "18+",
+   "genre_norm": "실용/경영",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "7d8f7e16-f818-48e0-9193-2fc40d7385fc",
+   "source": "standard_ebooks",
+   "title": "A Princess of Mars",
+   "author": "Edgar Rice Burroughs",
+   "year": null,
+   "genre": "fantasy",
+   "subjects": [
+    "fantasy"
+   ],
+   "description": null,
+   "synopsis_ko": "지구인 존 카터가 화성에서 펼치는 영웅 모험.",
+   "themes": [
+    "SF",
+    "모험",
+    "화성"
+   ],
+   "age_band": "12+",
+   "genre_norm": "SF 모험",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "7dccdbf1-c572-481c-92a0-0e554bb3cbe5",
+   "source": "standard_ebooks",
+   "title": "The Water-Babies",
+   "author": "Charles Kingsley",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "물의 요정이 된 굴뚝 청소 소년.",
+   "themes": [
+    "환상",
+    "구원",
+    "유년"
+   ],
+   "age_band": "10+",
+   "genre_norm": "환상 동화",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "7e26d97c-1dcc-445a-9df0-8d380c4cabd1",
+   "source": "librivox",
+   "title": "Caedmon's Hymn",
+   "author": "Caedmon",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "Cædmon was an Anglo-Saxon herdsman attached to the double monastery of Streonæshalch (657–681). Originally ignorant of the art of song, Cædmon learned to compose one night in the course of a dream. Cædmon’s only known surviving work is Cædmon’s Hymn, the nine-line alliterative vernacular praise poem in honour of the Christian god he supposedly learned to sing in his initial dream. The poem is one ",
+   "synopsis_ko": "7세기 앵글로색슨 시인 캐드몬의 9행 두운체 찬가. 가장 오래 보존된 영시 중 하나. 고대 영어 원문 낭독.",
+   "themes": [
+    "시",
+    "고대 영어",
+    "캐드몬",
+    "7세기"
+   ],
+   "age_band": "15+",
+   "genre_norm": "시 (고대 영어)",
+   "est_cefr": "N/A"
+  },
+  {
+   "id": "7e3838f7-f273-4f91-906d-d31ad3716860",
+   "source": "standard_ebooks",
+   "title": "The Secret Agent",
+   "author": "Joseph Conrad",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "무정부주의 테러와 첩자의 비극.",
+   "themes": [
+    "테러",
+    "첩보",
+    "가족"
+   ],
+   "age_band": "17+",
+   "genre_norm": "정치 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "7eedc43d-9ef0-4af8-beee-6f2dc313835f",
+   "source": "standard_ebooks",
+   "title": "The Last of the Mohicans",
+   "author": "James Fenimore Cooper",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "프렌치-인디언 전쟁기 변경의 모험.",
+   "themes": [
+    "변경",
+    "전쟁",
+    "원주민"
+   ],
+   "age_band": "13+",
+   "genre_norm": "역사 모험",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "7ef9eb12-86ee-413e-ac48-5fb0ece54cb1",
+   "source": "librivox",
+   "title": "Fábulas de Esopo, Vol. 3",
+   "author": "Aesop",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "Las clásicas Fábulas de Esopo han sido traducidas a todos idiomas por cientos de años. Las fábulas, en forma de alegorias, nos dan consejos en una forma universal. El uso de animales y dioses antiguos hace que las lecciones sean imparcial. Cortitas y sabias, cada fábula nos entretiene y enriquese nuestras vidas. En este volúmen encontrará 30 de las 300 fábulas que le ofrecemos en Español. The clas",
+   "synopsis_ko": "이솝 우화 스페인어 번역 3권.",
+   "themes": [
+    "스페인어",
+    "우화",
+    "이솝",
+    "어린이"
+   ],
+   "age_band": "7+",
+   "genre_norm": "우화 (스페인어)",
+   "est_cefr": "N/A"
+  },
+  {
+   "id": "7f0b0ef3-60ce-4fba-9211-2d748ec2403b",
+   "source": "standard_ebooks",
+   "title": "Miss Mole",
+   "author": "E. H. Young",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "가정부로 일하는 중년 독신 여성의 재치.",
+   "themes": [
+    "여성",
+    "독신",
+    "위트"
+   ],
+   "age_band": "15+",
+   "genre_norm": "사회 소설",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "7f181317-5dd1-45b4-b0fd-4dbc91041795",
+   "source": "standard_ebooks",
+   "title": "The Pursuit of God",
+   "author": "A. W. Tozer",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "하나님을 향한 영적 추구를 권한 책.",
+   "themes": [
+    "신앙",
+    "영성",
+    "추구"
+   ],
+   "age_band": "16+",
+   "genre_norm": "신앙",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "7f5cf3a2-4aa8-4763-a45d-f592b359dd3a",
+   "source": "standard_ebooks",
+   "title": "The Secret of Sarek",
+   "author": "Maurice Leblanc",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "켈트 전설이 얽힌 섬의 미스터리 (번역).",
+   "themes": [
+    "미스터리",
+    "전설",
+    "범죄"
+   ],
+   "age_band": "14+",
+   "genre_norm": "추리 소설",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "7f62c730-24cd-4f1f-a5e2-fdadba0c86f3",
+   "source": "standard_ebooks",
+   "title": "An Autobiography",
+   "author": "Theodore Roosevelt",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "시어도어 루스벨트의 생애 회고.",
+   "themes": [
+    "정치",
+    "개혁",
+    "생애"
+   ],
+   "age_band": "15+",
+   "genre_norm": "자서전",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "7f8ccbf7-910f-42fb-94a1-3c6b7083fd90",
+   "source": "standard_ebooks",
+   "title": "Vathek",
+   "author": "William Beckford",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "권력을 좇아 지옥에 이른 칼리프 (번역).",
+   "themes": [
+    "권력",
+    "지옥",
+    "동방"
+   ],
+   "age_band": "16+",
+   "genre_norm": "고딕 환상",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "7fff7eac-25cc-450e-877a-c54a94236b22",
+   "source": "standard_ebooks",
+   "title": "The Railway Children",
+   "author": "E. Nesbit",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "시골로 이사한 세 남매와 기차역.",
+   "themes": [
+    "가족",
+    "유년",
+    "기차"
+   ],
+   "age_band": "8+",
+   "genre_norm": "아동 소설",
+   "est_cefr": "B1"
+  },
+  {
+   "id": "80081e66-51b9-4ddc-9c6b-f2a72e4cadf2",
+   "source": "standard_ebooks",
+   "title": "Henry IV, Part II",
+   "author": "William Shakespeare",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "할 왕자의 즉위와 폴스타프 추방.",
+   "themes": [
+    "왕권",
+    "책임",
+    "성장"
+   ],
+   "age_band": "15+",
+   "genre_norm": "사극(운문)",
+   "est_cefr": "C2"
+  },
+  {
+   "id": "80167a0d-23fc-45f5-b31a-ee782b101f38",
+   "source": "standard_ebooks",
+   "title": "The Magic City",
+   "author": "E. Nesbit",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "장난감으로 만든 도시로 들어간 아이들.",
+   "themes": [
+    "환상",
+    "유년",
+    "모험"
+   ],
+   "age_band": "10+",
+   "genre_norm": "환상 소설",
+   "est_cefr": "B1"
+  },
+  {
+   "id": "801bad39-a482-47f6-84f4-743c88182682",
+   "source": "standard_ebooks",
+   "title": "Quo Vadis",
+   "author": "Henryk Sienkiewicz",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "네로 시대 로마의 기독교 박해와 사랑 (번역·노벨상).",
+   "themes": [
+    "신앙",
+    "사랑",
+    "로마"
+   ],
+   "age_band": "15+",
+   "genre_norm": "역사 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "8032651a-f474-428e-9579-04dcca8c45a3",
+   "source": "standard_ebooks",
+   "title": "The History of Tom Jones, a Foundling",
+   "author": "Henry Fielding",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "업둥이 톰 존스의 사랑과 모험.",
+   "themes": [
+    "모험",
+    "사랑",
+    "풍자"
+   ],
+   "age_band": "16+",
+   "genre_norm": "피카레스크 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "80391d15-314b-40b2-b76d-dacd0d99a80c",
+   "source": "standard_ebooks",
+   "title": "Poetry",
+   "author": "George MacDonald",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "스코틀랜드 시인의 종교 서정시.",
+   "themes": [
+    "신앙",
+    "자연",
+    "서정"
+   ],
+   "age_band": "14+",
+   "genre_norm": "시집",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "80768980-b03a-4690-9104-916c4d65699c",
+   "source": "standard_ebooks",
+   "title": "Payment Deferred",
+   "author": "C. S. Forester",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "살인 후 죄책감에 무너지는 가장.",
+   "themes": [
+    "범죄",
+    "죄책",
+    "가족"
+   ],
+   "age_band": "16+",
+   "genre_norm": "범죄 소설",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "808ecdbe-3252-4780-825c-79828a44cbec",
+   "source": "standard_ebooks",
+   "title": "The Education of Henry Adams",
+   "author": "Henry Adams",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "근대 변화를 성찰한 3인칭 자서전 (퓰리처).",
+   "themes": [
+    "교육",
+    "근대",
+    "역사"
+   ],
+   "age_band": "18+",
+   "genre_norm": "자서전",
+   "est_cefr": "C2"
+  },
+  {
+   "id": "809154c9-e06c-4ef6-b205-53f7fe8137e2",
+   "source": "standard_ebooks",
+   "title": "The Small House at Allington",
+   "author": "Anthony Trollope",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "버림받은 처녀의 사랑과 자존 (바셋셔).",
+   "themes": [
+    "사랑",
+    "자존",
+    "계급"
+   ],
+   "age_band": "16+",
+   "genre_norm": "로맨스 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "809a806c-43bc-4ea9-bf77-25cb10ced203",
+   "source": "standard_ebooks",
+   "title": "The Windfairies",
+   "author": "Mary De Morgan",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "빅토리아 창작 동화 모음.",
+   "themes": [
+    "동화",
+    "환상",
+    "교훈"
+   ],
+   "age_band": "8+",
+   "genre_norm": "동화집",
+   "est_cefr": "B1"
+  },
+  {
+   "id": "80ce188b-d230-400d-8903-a232b5920fae",
+   "source": "standard_ebooks",
+   "title": "The Golden Bowl",
+   "author": "Henry James",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "결혼과 불륜을 둘러싼 미묘한 심리극.",
+   "themes": [
+    "결혼",
+    "불륜",
+    "인식"
+   ],
+   "age_band": "18+",
+   "genre_norm": "심리 소설",
+   "est_cefr": "C2"
+  },
+  {
+   "id": "80f233e7-8af9-4e13-b509-72f665616359",
+   "source": "librivox",
+   "title": "Sara Crewe: or, What Happened at Miss Minchin’s Boarding School",
+   "author": "Frances Hodgson Burnett",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "The story told in Frances Hodgson Burnett’s classic novel, A Little Princess , was first written as a serialized novella, Sara Crewe, or What Happened at Miss Minchin’s , and published in St. Nicholas Magazine , in 1888. It tells the story of Sara Crewe, an intelligent, wealthy, young girl at Miss Minchin’s Select Seminary for Young Ladies. Sara’s fortunes change when her father dies, and she goes",
+   "synopsis_ko": "《소공녀 (A Little Princess)》 의 원전 — 1888년 St. Nicholas Magazine 연재 짧은 버전. Miss Minchin 학교의 Sara Crewe 가 아버지 사망 후 처지 변화를 겪는 이야기.",
+   "themes": [
+    "어린이",
+    "성장",
+    "빅토리아",
+    "Burnett"
+   ],
+   "age_band": "8+",
+   "genre_norm": "어린이/단편",
+   "est_cefr": "B1"
+  },
+  {
+   "id": "8130b0cc-0a0e-41c4-9d52-35f68119446c",
+   "source": "standard_ebooks",
+   "title": "Scaramouche",
+   "author": "Rafael Sabatini",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "프랑스 혁명기 검객이 된 청년의 복수.",
+   "themes": [
+    "혁명",
+    "복수",
+    "검"
+   ],
+   "age_band": "14+",
+   "genre_norm": "역사 모험",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "81d5bb59-b615-424f-97a0-7836b4404333",
+   "source": "storyweaver",
+   "title": "The Case of the Missing Water",
+   "author": "Shalini Srinivasan",
+   "year": null,
+   "genre": "Level 4",
+   "subjects": [
+    "storyweaver",
+    "picture-book",
+    "level-4"
+   ],
+   "description": null,
+   "synopsis_ko": "마을의 물탱크가 말라버리자 란지가 사라진 물을 찾아 나서요. 탐정 란지와 함께 사건을 풀어가는 추리 그림책.",
+   "themes": [
+    "추리·탐정",
+    "물 부족(환경)",
+    "문제 해결"
+   ],
+   "age_band": "8+",
+   "genre_norm": "추리 그림책",
+   "est_cefr": "B1"
+  },
+  {
+   "id": "81d603be-b2b3-4b6b-88bc-46627db8d9ba",
+   "source": "standard_ebooks",
+   "title": "Titus Andronicus",
+   "author": "William Shakespeare",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "복수가 복수를 부르는 잔혹 비극.",
+   "themes": [
+    "복수",
+    "잔혹",
+    "로마"
+   ],
+   "age_band": "17+",
+   "genre_norm": "비극(운문)",
+   "est_cefr": "C2"
+  },
+  {
+   "id": "81eced49-bedb-444a-b4ef-451fd68404a1",
+   "source": "standard_ebooks",
+   "title": "A Personal Record",
+   "author": "Joseph Conrad",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "콘래드가 작가·뱃사람으로서의 삶을 돌아본 회고.",
+   "themes": [
+    "바다",
+    "글쓰기",
+    "기억"
+   ],
+   "age_band": "16+",
+   "genre_norm": "회고록",
+   "est_cefr": "C1"
+  }
+ ]
+}

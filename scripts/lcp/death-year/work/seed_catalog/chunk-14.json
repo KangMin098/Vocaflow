@@ -1,0 +1,1260 @@
+{
+  "chunk": 14,
+  "exported_at": "2026-12-04T03:08:22.155Z",
+  "groups": [
+    {
+      "author": "R. A. Lafferty",
+      "books": [
+        {
+          "id": "c2b76cb0-7ad0-45c0-b45c-764d01922907",
+          "title": "Short Fiction",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "r-a-lafferty/short-fiction",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "R. Austin Freeman",
+      "books": [
+        {
+          "id": "40f8a2c8-f5f6-469c-82e9-e97f26bcb07c",
+          "title": "The Red Thumbmark",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "r-austin-freeman/the-red-thumbmark",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "51ca29d1-652e-4238-a9fc-6e5b1183bdeb",
+          "title": "The Eye of Osiris",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "r-austin-freeman/the-eye-of-osiris",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "d9c365e9-6809-4d5d-9bb7-41a9f81bcb4b",
+          "title": "The D’Arblay Mystery",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "r-austin-freeman/the-darblay-mystery",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "eebc5897-d94c-4cf8-8b4b-1b82fc4e3867",
+          "title": "The Mystery of 31, New Inn",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "r-austin-freeman/the-mystery-of-31-new-inn",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "R. D. Blackmore",
+      "books": [
+        {
+          "id": "0076045b-fe20-4cf1-8754-55106bcd5a4a",
+          "title": "Lorna Doone",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "r-d-blackmore/lorna-doone",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "13ad3f3a-4481-4c5a-9e7d-1f16dc12d6cf",
+          "title": "The Maid of Sker",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "r-d-blackmore/the-maid-of-sker",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "R. H. Tawney",
+      "books": [
+        {
+          "id": "70410ee7-c19b-4469-9e5b-1b2a1bf7b65a",
+          "title": "The Acquisitive Society",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "r-h-tawney/the-acquisitive-society",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "e1773648-6303-41f0-9b35-396e4bdb0cfd",
+          "title": "Religion and the Rise of Capitalism",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "r-h-tawney/religion-and-the-rise-of-capitalism",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "R. M. Ballantyne",
+      "books": [
+        {
+          "id": "61e6a9e3-e42e-4718-8f78-66f2b06342f2",
+          "title": "The Coral Island",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "r-m-ballantyne/the-coral-island",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Rabindranath Tagore",
+      "books": [
+        {
+          "id": "87117e30-78b1-4296-89d5-8657ad09d324",
+          "title": "Gitanjali",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "rabindranath-tagore/gitanjali",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "known_non_english_author"
+          ],
+          "contributor_candidates": []
+        },
+        {
+          "id": "d73741ec-ad00-4465-ac07-28c21e4289bb",
+          "title": "Sadhana, the Realisation of Life",
+          "status": "done",
+          "source": "librivox",
+          "source_id": "244",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": 1941,
+          "need_author": false,
+          "translation_signals": [
+            "known_non_english_author"
+          ],
+          "contributor_candidates": []
+        },
+        {
+          "id": "f218a7f2-048e-4bac-9150-29042b1a4814",
+          "title": "My Reminiscences",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "rabindranath-tagore/my-reminiscences/the-macmillan-company",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug",
+            "known_non_english_author"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "the-macmillan-company",
+              "name": "The Macmillan Company"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "Radclyffe Hall",
+      "books": [
+        {
+          "id": "674dc8dd-11f9-412d-99c2-120ee3e3f0bf",
+          "title": "Adam’s Breed",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "radclyffe-hall/adams-breed",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "7727f1c1-777a-48aa-a100-cc1785b0c1b1",
+          "title": "The Well of Loneliness",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "radclyffe-hall/the-well-of-loneliness",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Rafael Sabatini",
+      "books": [
+        {
+          "id": "2dc9f13f-0a7d-4d2f-8ca1-64e6f57c9f2e",
+          "title": "Bellarion the Fortunate",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "rafael-sabatini/bellarion-the-fortunate",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "8130b0cc-0a0e-41c4-9d52-35f68119446c",
+          "title": "Scaramouche",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "rafael-sabatini/scaramouche",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "9bbe5f21-a2f1-4f03-b2d5-478219973178",
+          "title": "Captain Blood",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "rafael-sabatini/captain-blood",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "c2e8af29-583d-4d8b-8ef3-a0f8f0ca9c33",
+          "title": "The Sea Hawk",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "rafael-sabatini/the-sea-hawk",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Ralph Waldo Emerson",
+      "books": [
+        {
+          "id": "0709f6b5-582d-437a-af32-d911ed28905e",
+          "title": "Representative Men",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "ralph-waldo-emerson/representative-men",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "6f7fde61-b73d-4652-9f46-0043159a8f55",
+          "title": "Essays",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "ralph-waldo-emerson/essays",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Ray Bradbury",
+      "books": [
+        {
+          "id": "2b447fa7-c805-48c5-999e-f3bbd9647fc9",
+          "title": "Short Fiction",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "ray-bradbury/short-fiction",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "René Descartes",
+      "books": [
+        {
+          "id": "1e0eb704-263a-4413-a0f0-90da40cfa5f2",
+          "title": "Philosophical Works",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "rene-descartes/philosophical-works/john-veitch",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "john-veitch",
+              "name": "John Veitch"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "Richard Brinsley Sheridan",
+      "books": [
+        {
+          "id": "0ce151c6-df85-4618-94b8-59acfb8a8f51",
+          "title": "The School for Scandal",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "richard-brinsley-sheridan/the-school-for-scandal",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Richard F. Burton",
+      "books": [
+        {
+          "id": "0fadee9d-914a-4f28-ad2e-7e6ce741de32",
+          "title": "Vikram and the Vampire",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "richard-f-burton/vikram-and-the-vampire",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Richard Henry Dana Jr.",
+      "books": [
+        {
+          "id": "0d0c1c0c-4b47-426c-95f6-a1a8e1ad1443",
+          "title": "To Cuba and Back",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "richard-henry-dana-jr/to-cuba-and-back",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "5ba197a5-abc6-4119-b8d3-331748204bfd",
+          "title": "Two Years Before the Mast",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "richard-henry-dana-jr/two-years-before-the-mast",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Richard Hughes",
+      "books": [
+        {
+          "id": "73a16182-41c5-4c5a-b9e0-5492ec977543",
+          "title": "A High Wind in Jamaica",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "richard-hughes/a-high-wind-in-jamaica",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Richard Jefferies",
+      "books": [
+        {
+          "id": "04188bf3-f1cd-421c-95f0-df00cd67fce5",
+          "title": "Amaryllis at the Fair",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "richard-jefferies/amaryllis-at-the-fair",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "08051c42-9793-47fe-9130-66ee4c9482de",
+          "title": "The Dewy Morn",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "richard-jefferies/the-dewy-morn",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "082fe6c1-6684-42a6-8983-f1159d004ca8",
+          "title": "World’s End",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "richard-jefferies/worlds-end",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "2f4f14f8-9a93-4227-82f0-95dfa6cc6411",
+          "title": "After London",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "richard-jefferies/after-london",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "b8737937-fc95-4c83-9c98-00470bad4e02",
+          "title": "Greene Ferne Farm",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "richard-jefferies/greene-ferne-farm",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Richard Marsh",
+      "books": [
+        {
+          "id": "a54b2b27-e507-4bf2-b333-98d9e21f0bc6",
+          "title": "The Beetle",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "richard-marsh/the-beetle",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Richard Steele",
+      "books": [
+        {
+          "id": "56b77fb8-732a-4c03-b3dc-b46e4482cff2",
+          "title": "The Conscious Lovers",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "richard-steele/the-conscious-lovers",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Richard Wagner",
+      "books": [
+        {
+          "id": "a3419f79-5e96-4f4d-b22f-22102f897c13",
+          "title": "My Life — Volume 1",
+          "status": "done",
+          "source": "gutenberg",
+          "source_id": "5197",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Richmal Crompton",
+      "books": [
+        {
+          "id": "c2add6c3-1930-4dc6-8a92-ba360e9c1442",
+          "title": "Just William",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "richmal-crompton/just-william",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Ring Lardner",
+      "books": [
+        {
+          "id": "064949e4-3c3d-454d-a0eb-eb2303fba1a3",
+          "title": "Short Fiction",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "ring-lardner/short-fiction",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "3a6635d0-8f03-4f5b-8b11-830064804ee4",
+          "title": "Poetry",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "ring-lardner/poetry",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "572f40c4-d361-4c27-a69e-8dd46f7b34d2",
+          "title": "Gullible’s Travels",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "ring-lardner/gullibles-travels",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "c52cd787-e57e-4aaf-a241-5198deca35b4",
+          "title": "My Four Weeks in France",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "ring-lardner/my-four-weeks-in-france",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "fc2c3b9d-e238-495e-8edc-6c5d412bb8c0",
+          "title": "Jack Keefe Stories",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "ring-lardner/jack-keefe-stories",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Robert Derby Holmes",
+      "books": [
+        {
+          "id": "29ac0eb4-d4d4-46de-afc4-de382b94617f",
+          "title": "A Yankee in the Trenches",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "robert-derby-holmes/a-yankee-in-the-trenches",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Robert E. Howard",
+      "books": [
+        {
+          "id": "63c269ac-d5ed-4d28-8fdf-b4c7784fbdf8",
+          "title": "Short Fiction",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "robert-e-howard/short-fiction",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "d42a70fd-2707-4e23-9756-2cc9205c8d8d",
+          "title": "Conan Stories",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "robert-e-howard/conan-stories",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Robert Frost",
+      "books": [
+        {
+          "id": "05f24619-7bad-4cc0-a35b-95e9f9d2e94a",
+          "title": "New Hampshire",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "robert-frost/new-hampshire",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "ef5a7baa-1edf-4e40-acf5-3f27dbb1c209",
+          "title": "North of Boston",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "robert-frost/north-of-boston",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Robert Louis Stevenson",
+      "books": [
+        {
+          "id": "15aefed6-d3de-493c-9d3c-66a501f05ff7",
+          "title": "Prince Otto",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "robert-louis-stevenson/prince-otto",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "1d511e64-232c-4494-af9f-f65f6467e0dc",
+          "title": "The strange case of Dr. Jekyll and Mr. Hyde",
+          "status": "done",
+          "source": "gutenberg",
+          "source_id": "43",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "244b3c07-159c-451c-a801-b13090167875",
+          "title": "The Master of Ballantrae",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "robert-louis-stevenson/the-master-of-ballantrae",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "35fc4887-2b98-465c-91f5-21cfbcc33967",
+          "title": "The Strange Case of Dr. Jekyll and Mr. Hyde",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "robert-louis-stevenson/the-strange-case-of-dr-jekyll-and-mr-hyde",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "5ad8ced0-6741-4a6c-8811-7af08367e029",
+          "title": "Poetry",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "robert-louis-stevenson/poetry",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "87f4eec8-548e-4022-916f-19679516d2ba",
+          "title": "Catriona",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "robert-louis-stevenson/catriona",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "a1464d6c-56ce-456f-a5b6-4672ff8ceea3",
+          "title": "Treasure Island",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "robert-louis-stevenson/treasure-island",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "a2dd52fa-5163-4fd1-9f9e-878458c3b412",
+          "title": "Kidnapped",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "robert-louis-stevenson/kidnapped",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "b0370133-d72d-443c-b264-c6fbbbcee427",
+          "title": "The Black Arrow",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "robert-louis-stevenson/the-black-arrow",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "fccabf18-86a2-4c6f-8240-feee71f9c4d0",
+          "title": "Travel Essays",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "robert-louis-stevenson/travel-essays",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Robert Sheckley",
+      "books": [
+        {
+          "id": "41fe0eff-a614-4a1d-9ae1-fe8a17654865",
+          "title": "Short Fiction",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "robert-sheckley/short-fiction",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Robert W. Chambers",
+      "books": [
+        {
+          "id": "58412895-f305-49ca-9dc9-b0ad1c8766ba",
+          "title": "The King in Yellow",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "robert-w-chambers/the-king-in-yellow",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "c1513516-1c51-4cd6-aab5-5d1c34985931",
+          "title": "The King in Yellow",
+          "status": "done",
+          "source": "gutenberg",
+          "source_id": "8492",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Robert W. Service",
+      "books": [
+        {
+          "id": "75a03990-19a8-4980-b2a8-cf6b95fae979",
+          "title": "Songs of a Sourdough",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "robert-w-service/songs-of-a-sourdough",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Robert Williams Wood",
+      "books": [
+        {
+          "id": "f51b3fb5-5a5a-48e0-a9b7-fabdbe0893f1",
+          "title": "How to Tell the Birds from the Flowers and Other Woodcuts",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "robert-williams-wood/how-to-tell-the-birds-from-the-flowers-and-other-woodcuts",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Rolf Boldrewood",
+      "books": [
+        {
+          "id": "fdf98840-056e-4e3f-b295-a58faa9ea940",
+          "title": "Robbery Under Arms",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "rolf-boldrewood/robbery-under-arms",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Romain Rolland",
+      "books": [
+        {
+          "id": "3451eef4-6a58-4700-b8f3-1c57525ceb04",
+          "title": "Jean-Christophe",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "romain-rolland/jean-christophe/gilbert-cannan",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "gilbert-cannan",
+              "name": "Gilbert Cannan"
+            }
+          ]
+        },
+        {
+          "id": "840c4d4a-46a1-46d9-851e-a431db5eb505",
+          "title": "Clerambault",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "romain-rolland/clerambault/katherine-miller",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "katherine-miller",
+              "name": "Katherine Miller"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "Ronald A. Knox",
+      "books": [
+        {
+          "id": "26487da4-1147-498b-9854-1b97f5c6aeba",
+          "title": "The Three Taps",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "ronald-a-knox/the-three-taps",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "41bca70e-efc0-449f-ba48-fed9b6ad01b8",
+          "title": "The Footsteps at the Lock",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "ronald-a-knox/the-footsteps-at-the-lock",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "abaed537-d626-4f8d-aaeb-00f788c3690c",
+          "title": "The Viaduct Murder",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "ronald-a-knox/the-viaduct-murder",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Rose Macaulay",
+      "books": [
+        {
+          "id": "cb092002-15df-4a8e-801d-9d1b12888ef4",
+          "title": "Dangerous Ages",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "rose-macaulay/dangerous-ages",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Rose Wilder Lane",
+      "books": [
+        {
+          "id": "53b20a72-b851-4518-bb13-35341d97d71d",
+          "title": "Diverging Roads",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "rose-wilder-lane/diverging-roads",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Roswitha of Gandersheim",
+      "books": [
+        {
+          "id": "9f410a23-df70-44a7-a375-633bccfaffda",
+          "title": "Plays",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "roswitha-of-gandersheim/plays/christopher-st-john",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "christopher-st-john",
+              "name": "Christopher St John"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "Rudolph Erich Raspe",
+      "books": [
+        {
+          "id": "45d4ace6-d397-4e65-bff5-05c6ffd40d27",
+          "title": "The Surprising Adventures of Baron Munchausen",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "rudolph-erich-raspe/the-surprising-adventures-of-baron-munchausen",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Rudolph Fisher",
+      "books": [
+        {
+          "id": "92aab2c8-a0db-4f4d-8dd9-7fd742276352",
+          "title": "The Walls of Jericho",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "rudolph-fisher/the-walls-of-jericho",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Rudyard Kipling",
+      "books": [
+        {
+          "id": "009cac8e-5deb-4cd1-a16f-a19e7c87b4f3",
+          "title": "Just So Stories",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "rudyard-kipling/just-so-stories",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "29f236fe-64f3-49fa-8a0f-3083b0c3411f",
+          "title": "Kim",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "rudyard-kipling/kim",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "62d86441-5afc-4adc-aad8-8d0aed58044c",
+          "title": "The Jungle Book",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "rudyard-kipling/the-jungle-book",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Rufus King",
+      "books": [
+        {
+          "id": "d78ea51e-2e78-434c-a802-edf570d7325c",
+          "title": "Murder by the Clock",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "rufus-king/murder-by-the-clock",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Russell Thorndike",
+      "books": [
+        {
+          "id": "14d2e73e-0899-4ed7-a46e-7a86e082bd24",
+          "title": "Doctor Syn",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "russell-thorndike/doctor-syn",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    }
+  ]
+}

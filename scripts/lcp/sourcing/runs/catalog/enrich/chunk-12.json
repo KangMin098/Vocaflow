@@ -1,0 +1,1164 @@
+{
+ "chunk": 12,
+ "count": 60,
+ "items": [
+  {
+   "id": "58412895-f305-49ca-9dc9-b0ad1c8766ba",
+   "source": "standard_ebooks",
+   "title": "The King in Yellow",
+   "author": "Robert W. Chambers",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "광기를 부르는 금단의 희곡 단편.",
+   "themes": [
+    "광기",
+    "초자연",
+    "예술"
+   ],
+   "age_band": "16+",
+   "genre_norm": "괴기 단편집",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "58ed5cdb-508c-4949-b5f4-5376b0bb99d0",
+   "source": "standard_ebooks",
+   "title": "The Law and the Lady",
+   "author": "Wilkie Collins",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "남편의 무죄를 밝히려는 여성 탐정.",
+   "themes": [
+    "추리",
+    "결혼",
+    "여성"
+   ],
+   "age_band": "15+",
+   "genre_norm": "추리 소설",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "58f544bd-9240-4966-a731-3fe0d36a7a9d",
+   "source": "standard_ebooks",
+   "title": "Children’s Stories",
+   "author": "Oscar Wilde",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "「행복한 왕자」 등 와일드 동화 모음.",
+   "themes": [
+    "동화",
+    "희생",
+    "사랑"
+   ],
+   "age_band": "10+",
+   "genre_norm": "동화집",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "595a0974-5546-47cd-ba6d-56385c62016e",
+   "source": "standard_ebooks",
+   "title": "Crime and Punishment",
+   "author": "Fyodor Dostoevsky",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "가난한 학생의 살인과 구원 (번역).",
+   "themes": [
+    "죄",
+    "구원",
+    "도덕"
+   ],
+   "age_band": "17+",
+   "genre_norm": "심리 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "596f118a-67df-4a1c-8770-dbbcc6f0a6e2",
+   "source": "standard_ebooks",
+   "title": "The First Sir Percy",
+   "author": "Baroness Orczy",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "핌퍼넬 조상의 17세기 모험.",
+   "themes": [
+    "역사",
+    "모험",
+    "영웅"
+   ],
+   "age_band": "14+",
+   "genre_norm": "역사 로맨스",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "59792eca-2455-4bc3-8ad6-d8ccc32b56f9",
+   "source": "standard_ebooks",
+   "title": "The House on the Borderland",
+   "author": "William Hope Hodgson",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "외딴 집을 둘러싼 코스믹 공포.",
+   "themes": [
+    "코스믹",
+    "공포",
+    "시간"
+   ],
+   "age_band": "16+",
+   "genre_norm": "괴기 SF",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "5984299b-1ebe-4757-ac2a-fd74378639f4",
+   "source": "librivox",
+   "title": "Adventures of Huckleberry Finn",
+   "author": "Mark Twain",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "Adventures of Huckleberry Finn (1884) by Mark Twain is one of the truly great American novels, beloved by children, adults, and literary critics alike. The book tells the story of “Huck” Finn (first introduced as Tom Sawyer’s sidekick in The Adventures of Tom Sawyer ), his friend Jim, and their journey down the Mississippi River on a raft. Both are on the run, Huck from his drunk and abusive fathe",
+   "synopsis_ko": "허클베리 핀이 노예 짐과 함께 미시시피강을 따라 도망치는 모험. 19세기 미국 남부의 인종 차별과 양심의 갈등을 풍자한 트웨인의 대표작.",
+   "themes": [
+    "미국 고전",
+    "모험",
+    "자유",
+    "풍자"
+   ],
+   "age_band": "13+",
+   "genre_norm": "소설/풍자",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "59919b53-a00a-4ed4-9a5a-b8b20917831d",
+   "source": "librivox",
+   "title": "Robinson Crusoe Written Anew for Children",
+   "author": "James Baldwin",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "Adaptation of the story of Robinson Crusoe for grammar school children. Tells how the shipwrecked sailor makes a new life for himself on the island, providing shelter, food, and clothing for himself from the few tools he rescued from the ship and what he is able to find on the island. He lives on the island over twenty years before he is finally rescued and during that time must re-invent almost e",
+   "synopsis_ko": "Baldwin 의 《로빈슨 크루소》 초등학생용 재화. 난파한 선원이 20년 넘게 무인도에서 생존하며 일상에 필요한 거의 모든 것을 재발명하는 이야기.",
+   "themes": [
+    "어린이",
+    "모험",
+    "무인도",
+    "재화"
+   ],
+   "age_band": "7+",
+   "genre_norm": "어린이/모험",
+   "est_cefr": "B1"
+  },
+  {
+   "id": "5991e379-5f78-46d7-a585-4456e17a827b",
+   "source": "librivox",
+   "title": "Dracula",
+   "author": "Bram Stoker",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "The classic vampire story by Bram Stoker revolves around a struggle between good and evil, tradition and modernity, and lust versus chastity. The author didn’t invent vampires, but his novel has so captured the public’s imagination that he is rightly considered their popularizer. Listen and you will meet not only the Count himself, but heroes Jonathan Harker and Abraham Van Helsing, plus an array ",
+   "synopsis_ko": "브램 스토커의 흡혈귀 고전 — 선·악, 전통·근대, 욕망·정조의 갈등. Jonathan Harker·Van Helsing 영웅들이 광인·정신과 의사·여인들과 함께 송곳니 위협에 맞선다.",
+   "themes": [
+    "고딕",
+    "흡혈귀",
+    "빅토리아",
+    "Stoker"
+   ],
+   "age_band": "15+",
+   "genre_norm": "고딕 호러",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "59926eb0-8696-4bf3-a002-b4b883dc2549",
+   "source": "standard_ebooks",
+   "title": "The Perpetual Curate",
+   "author": "Margaret Oliphant",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "교파 갈등 속 부목사의 사랑 (카링퍼드 연작).",
+   "themes": [
+    "성직",
+    "사랑",
+    "교파"
+   ],
+   "age_band": "16+",
+   "genre_norm": "사회 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "599a59fd-3f3d-4158-8378-735c8dedf3b4",
+   "source": "standard_ebooks",
+   "title": "An American Tragedy",
+   "author": "Theodore Dreiser",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "출세욕이 부른 살인과 파멸.",
+   "themes": [
+    "야망",
+    "범죄",
+    "계급"
+   ],
+   "age_band": "16+",
+   "genre_norm": "자연주의 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "59be475a-2e81-472b-ac1c-ac12f090fc7c",
+   "source": "gutenberg",
+   "title": "Charles Bradlaugh: a Record of His Life and Work, Volume 1 (of 2)",
+   "author": "J. M. Robertson and Hypatia Bradlaugh Bonner",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "19세기 영국 자유사상가·정치인 브래들로의 생애와 활동.",
+   "themes": [
+    "자유사상",
+    "정치",
+    "개혁"
+   ],
+   "age_band": "17+",
+   "genre_norm": "전기",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "59f393ea-0635-4e2d-aeb3-8591be53139e",
+   "source": "standard_ebooks",
+   "title": "Blind Corner",
+   "author": "Dornford Yates",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "보물 찾기 모험 스릴러.",
+   "themes": [
+    "모험",
+    "보물",
+    "스릴러"
+   ],
+   "age_band": "14+",
+   "genre_norm": "스릴러",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "5a6b751c-c05d-4d7a-ac6c-7ff782e029b4",
+   "source": "standard_ebooks",
+   "title": "The Adventures of Sally",
+   "author": "P. G. Wodehouse",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "유산을 받은 처녀 샐리의 좌충우돌.",
+   "themes": [
+    "코미디",
+    "사랑",
+    "독립"
+   ],
+   "age_band": "13+",
+   "genre_norm": "코믹 소설",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "5a7450fb-2026-4997-bdbf-cd20b285a61e",
+   "source": "standard_ebooks",
+   "title": "Fantômas",
+   "author": "Pierre Souvestre",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "악당 팡토마의 범죄 행각 (번역).",
+   "themes": [
+    "범죄",
+    "악당",
+    "추격"
+   ],
+   "age_band": "15+",
+   "genre_norm": "범죄 스릴러",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "5a74f1b1-5903-4b9c-adf1-2ffd47e839b9",
+   "source": "librivox",
+   "title": "Main Street",
+   "author": "Sinclair Lewis",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "Carol Milford is a liberal, free-spirited young woman, reared in the metropolis of Minneapolis. She marries Will Kennicott, a doctor, who is a small-town boy at heart. When they marry, Will convinces her to live in his home-town of Gopher Prairie, Minnesota. Carol is appalled at the backwardness of Gopher Prairie. But her disdain for the town's physical ugliness and smug conservatism compels her t",
+   "synopsis_ko": "자유분방한 미니애폴리스 여성 Carol Milford 가 의사 Will Kennicott 와 결혼해 미네소타 시골 마을 Gopher Prairie 의 후진성·보수성을 개혁하려 한다. Sinclair Lewis 의 노벨문학상 수상 배경작.",
+   "themes": [
+    "미국",
+    "시골",
+    "사실주의",
+    "Lewis"
+   ],
+   "age_band": "15+",
+   "genre_norm": "소설/사실주의",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "5ad169e9-57d7-4565-aacb-1374a614046d",
+   "source": "standard_ebooks",
+   "title": "Thus Spake Zarathustra",
+   "author": "Friedrich Nietzsche",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "초인과 영원회귀를 노래한 철학 산문시 (번역).",
+   "themes": [
+    "초인",
+    "의지",
+    "영원회귀"
+   ],
+   "age_band": "18+",
+   "genre_norm": "철학",
+   "est_cefr": "C2"
+  },
+  {
+   "id": "5ad20df5-3384-4eab-ad4e-f3559f516094",
+   "source": "librivox",
+   "title": "Card",
+   "author": "Arnold Bennett",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "The ‘Card’ in question is Edward Henry Machin - His mother called him ‘Denry’. This light-hearted story is of his rise from humble beginnings as the son of a washerwoman and sempstress in the last quarter of the nineteenth century, in the pottery towns (which Arnold Bennett christened ‘The Five Towns’) of the English Midlands; how, by his own wits, enterprise and ‘nerve’ he rose to wealth, married",
+   "synopsis_ko": "잉글랜드 중부 도자기 마을 출신 세탁부의 아들 Denry Machin 이 재치와 배짱으로 부와 명예를 얻어 최연소 시장이 되는 가벼운 성공담.",
+   "themes": [
+    "성공담",
+    "코미디",
+    "잉글랜드 중부",
+    "베넷"
+   ],
+   "age_band": "13+",
+   "genre_norm": "소설/코미디",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "5ad8ced0-6741-4a6c-8811-7af08367e029",
+   "source": "standard_ebooks",
+   "title": "Poetry",
+   "author": "Robert Louis Stevenson",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "While celebrated for his enduring adventure novels , Robert Louis Stevenson also possessed a profound and deeply personal poetic voice. This complete collection of his verse journeys from the vibrant, unbounded imagination of youth—where everyday surroundings transform into realms of discovery, as seen in “My Shadow”—to the contemplative reflections of a lifelong wanderer.",
+   "synopsis_ko": "「어린이 시의 정원」 동시집.",
+   "themes": [
+    "유년",
+    "놀이",
+    "상상"
+   ],
+   "age_band": "7+",
+   "genre_norm": "시집",
+   "est_cefr": "B1"
+  },
+  {
+   "id": "5ada1201-ceb6-411f-8085-b5eb3474801f",
+   "source": "standard_ebooks",
+   "title": "The Monster",
+   "author": "Edgar Saltus",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "욕망에 사로잡힌 인물을 그린 소설.",
+   "themes": [
+    "욕망",
+    "악",
+    "냉혹"
+   ],
+   "age_band": "16+",
+   "genre_norm": "데카당스 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "5afcd1b9-3790-42c0-b69b-58d44129f110",
+   "source": "standard_ebooks",
+   "title": "The Valley of Fear",
+   "author": "Arthur Conan Doyle",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "비밀 결사가 얽힌 홈즈 장편.",
+   "themes": [
+    "추리",
+    "결사",
+    "탐정"
+   ],
+   "age_band": "13+",
+   "genre_norm": "추리 소설",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "5b0393d9-69ea-482c-8744-867c50e5a969",
+   "source": "standard_ebooks",
+   "title": "Parisians in the Country",
+   "author": "Honoré de Balzac",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "지방을 무대로 한 파리인의 술수 (번역).",
+   "themes": [
+    "사기",
+    "지방",
+    "돈"
+   ],
+   "age_band": "16+",
+   "genre_norm": "사실주의 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "5b0c0326-45f6-4499-a588-7e4359285fb2",
+   "source": "librivox",
+   "title": "Dialogue Between a Methodist and a Churchman",
+   "author": "William Law",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "William Law (1686-1761) was an Anglican priest, Christian mystic, and one of the most prominent, popular, and controversial theological writers of his time. Law revolutionized the way in which 18th century Anglicans engaged the spiritual aspect of their faith, and his popularity rivaled that of John and Charles Wesley. Law adapted mystical practices from early church writings to the practice and d",
+   "synopsis_ko": "18세기 영국 성공회 사제·기독교 신비주의자 William Law 의 신학 대화체 저작. 감리교의 칼빈주의 예정설·전적 타락 교리를 변증법적으로 반박.",
+   "themes": [
+    "신학",
+    "감리교",
+    "칼빈주의",
+    "18세기"
+   ],
+   "age_band": "17+",
+   "genre_norm": "종교/신학",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "5b0c4077-4b06-4a2e-9c0b-c814e23940e9",
+   "source": "standard_ebooks",
+   "title": "Nightmare Abbey",
+   "author": "Thomas Love Peacock",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "낭만주의 우울을 조롱한 풍자.",
+   "themes": [
+    "풍자",
+    "낭만",
+    "우울"
+   ],
+   "age_band": "16+",
+   "genre_norm": "풍자 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "5b3cf9dc-229b-45f2-a3ed-7af25dbcd57f",
+   "source": "standard_ebooks",
+   "title": "Orlando",
+   "author": "Virginia Woolf",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "수세기를 사는 성전환 주인공의 환상 전기.",
+   "themes": [
+    "성",
+    "시간",
+    "예술"
+   ],
+   "age_band": "17+",
+   "genre_norm": "모더니즘 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "5b645ed3-23d6-4d97-89ca-74d1580da6e1",
+   "source": "standard_ebooks",
+   "title": "The Food of the Gods",
+   "author": "H. G. Wells",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "거대화 식품이 부른 혼란을 그린 SF.",
+   "themes": [
+    "SF",
+    "거대화",
+    "과학"
+   ],
+   "age_band": "14+",
+   "genre_norm": "SF",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "5b6718a4-d666-4baa-b712-e7b516316499",
+   "source": "standard_ebooks",
+   "title": "The House of Arden",
+   "author": "E. Nesbit",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "시간을 넘나드는 남매의 보물찾기.",
+   "themes": [
+    "환상",
+    "시간",
+    "보물"
+   ],
+   "age_band": "10+",
+   "genre_norm": "환상 소설",
+   "est_cefr": "B1"
+  },
+  {
+   "id": "5b8bcb64-67f6-4121-a3c4-9100b7e230e8",
+   "source": "standard_ebooks",
+   "title": "Laughing Boy",
+   "author": "Oliver La Farge",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "나바호 청년의 사랑과 문화 충돌 (퓰리처).",
+   "themes": [
+    "원주민",
+    "사랑",
+    "문화"
+   ],
+   "age_band": "15+",
+   "genre_norm": "사회 소설",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "5ba197a5-abc6-4119-b8d3-331748204bfd",
+   "source": "standard_ebooks",
+   "title": "Two Years Before the Mast",
+   "author": "Richard Henry Dana Jr.",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "평선원으로 보낸 캘리포니아 항해 회고.",
+   "themes": [
+    "항해",
+    "노동",
+    "바다"
+   ],
+   "age_band": "15+",
+   "genre_norm": "항해 회고",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "5bbc56d8-75c3-41e8-9a3a-5155795c8cfe",
+   "source": "standard_ebooks",
+   "title": "When Charles the First Was King",
+   "author": "J. S. Fletcher",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "영국 내전기를 배경으로 한 사랑과 충성.",
+   "themes": [
+    "내전",
+    "사랑",
+    "충성"
+   ],
+   "age_band": "15+",
+   "genre_norm": "역사 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "5c1365ac-1a20-465a-ac56-a9f053b80bc5",
+   "source": "librivox",
+   "title": "Journey to the Interior of the Earth",
+   "author": "Jules Verne",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "Journey to the Interior of the Earth is an 1864 science fiction novel by Jules Verne (published in the original French as Voyage au centre de la Terre). The story involves a professor who leads his nephew and hired guide down a volcano in Iceland to the “center of the Earth”. They encounter many adventures, including prehistoric animals and natural hazards, eventually coming to the surface again i",
+   "synopsis_ko": "1864년 Verne SF — 아이슬란드 화산으로 지구 중심을 향한 탐험.",
+   "themes": [
+    "SF",
+    "모험",
+    "지구 중심",
+    "Verne"
+   ],
+   "age_band": "10+",
+   "genre_norm": "SF/모험",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "5c19c54d-6d30-452d-800a-fa17409a3578",
+   "source": "standard_ebooks",
+   "title": "Ethan Frome",
+   "author": "Edith Wharton",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "뉴잉글랜드 농부의 좌절된 사랑.",
+   "themes": [
+    "사랑",
+    "좌절",
+    "빈곤"
+   ],
+   "age_band": "15+",
+   "genre_norm": "비극 소설",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "5c4ed53b-84bb-4010-9000-a6334db96168",
+   "source": "standard_ebooks",
+   "title": "The Documents in the Case",
+   "author": "Dorothy L. Sayers",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "서간·문서로 구성된 독살 추리.",
+   "themes": [
+    "추리",
+    "독살",
+    "서간"
+   ],
+   "age_band": "15+",
+   "genre_norm": "추리 소설",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "5c62064e-1eee-4e8f-924d-0171a6384cba",
+   "source": "standard_ebooks",
+   "title": "National Avenue",
+   "author": "Booth Tarkington",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "변모하는 중서부 거리의 가족.",
+   "themes": [
+    "도시화",
+    "가족",
+    "중서부"
+   ],
+   "age_band": "16+",
+   "genre_norm": "사회 소설",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "5c8510b9-23d5-46b5-9e2c-d7ce6c5a43b6",
+   "source": "standard_ebooks",
+   "title": "Demian",
+   "author": "Hermann Hesse",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "자아를 찾아가는 청년의 정신적 성장 (번역).",
+   "themes": [
+    "자아",
+    "성장",
+    "영성"
+   ],
+   "age_band": "15+",
+   "genre_norm": "성장 소설",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "5c8b8f86-97e9-4cbd-9a50-e7b205f9b78f",
+   "source": "standard_ebooks",
+   "title": "Don Quixote",
+   "author": "Miguel de Cervantes Saavedra",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "기사도에 빠진 노인의 모험 (번역 고전).",
+   "themes": [
+    "환상",
+    "기사도",
+    "풍자"
+   ],
+   "age_band": "14+",
+   "genre_norm": "풍자 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "5c904732-1e17-4747-ba1a-51430c0f04cf",
+   "source": "standard_ebooks",
+   "title": "The Mysterious Island",
+   "author": "Jules Verne",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "무인도에 표류한 다섯 사람의 생존 (번역).",
+   "themes": [
+    "무인도",
+    "생존",
+    "모험"
+   ],
+   "age_band": "12+",
+   "genre_norm": "모험 SF",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "5caa74e7-847c-4cac-a50f-2f9a24905adc",
+   "source": "standard_ebooks",
+   "title": "The Jewels of Aptor",
+   "author": "Samuel R. Delany",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "핵 이후 세계의 보석 탐색 SF.",
+   "themes": [
+    "SF",
+    "모험",
+    "핵이후"
+   ],
+   "age_band": "15+",
+   "genre_norm": "SF",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "5cdd21df-b270-4a26-b5be-fb42f54b70ee",
+   "source": "standard_ebooks",
+   "title": "The Unpleasantness at the Bellona Club",
+   "author": "Dorothy L. Sayers",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "클럽 노인의 사망 시각을 푸는 윔지.",
+   "themes": [
+    "추리",
+    "유산",
+    "클럽"
+   ],
+   "age_band": "15+",
+   "genre_norm": "추리 소설",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "5cf1a228-2e60-41e9-9088-ddf239616b38",
+   "source": "librivox",
+   "title": "Anne of Green Gables (version 4)",
+   "author": "Lucy Maud Montgomery",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "Lucy Maud Montgomery’s classic children’s novel, Anne of Green Gables tells the story of a red headed orphan girl with a personality you can’t help but love. Despite her “tragical” past, Anne’s optimism and imagination have helped her to always see the best in things. Anne’s life changes considerably when she is accidentally adopted by the Cuthberts, a brother and sister who thought they were gett",
+   "synopsis_ko": "《빨강머리 앤》 (version 4 낭독). 빨강머리 고아 앤이 매튜·마릴라 남매 마음을 사로잡는 이야기.",
+   "themes": [
+    "성장",
+    "입양",
+    "캐나다",
+    "어린이"
+   ],
+   "age_band": "10+",
+   "genre_norm": "성장 소설",
+   "est_cefr": "B1"
+  },
+  {
+   "id": "5d19ba6d-2d38-496b-a72d-35fdeb327ceb",
+   "source": "standard_ebooks",
+   "title": "The Lazy Detective",
+   "author": "George Dilnot",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "게으른 듯한 형사의 사건 해결.",
+   "themes": [
+    "추리",
+    "형사",
+    "범죄"
+   ],
+   "age_band": "15+",
+   "genre_norm": "추리 소설",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "5d2ed480-afa6-4d4e-9ae8-d33debcc6bdf",
+   "source": "librivox",
+   "title": "Journal of the Plague Year",
+   "author": "Daniel Defoe",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "The novel is a fictionalized account of one man's experiences of the year 1665, in which the Great Plague struck the city of London. The book is told roughly chronologically, though without sections or chapter headings.",
+   "synopsis_ko": "Defoe 의 허구적 회고 — 1665년 런던 대역병을 직접 겪은 시점.",
+   "themes": [
+    "역사 소설",
+    "역병",
+    "런던",
+    "Defoe"
+   ],
+   "age_band": "15+",
+   "genre_norm": "소설/역사",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "5d391513-187b-407a-a809-6ded1c84b57f",
+   "source": "librivox",
+   "title": "Death Be Not Proud",
+   "author": "John Donne",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "This week we’re marking the American Memorial Day with eleven readings of a John Donne poem. Memorial Day was conceived as a time to remember military men and women who had lost their lives in war. Kings and presidents come and go and some of the reasons that wars have come about are now lost from memory or are obscured in our history texts. A consistent aspect of war is that those who fight them ",
+   "synopsis_ko": "미국 메모리얼 데이 기념으로 11명이 낭독한 John Donne 의 메타피지컬 시. 죽음에 맞서는 인간 정신의 불굴.",
+   "themes": [
+    "시",
+    "죽음",
+    "metaphysical",
+    "Donne"
+   ],
+   "age_band": "13+",
+   "genre_norm": "시/단편",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "5d5dd06a-53f9-4175-a39d-e814d96a22a1",
+   "source": "standard_ebooks",
+   "title": "Lord Jim",
+   "author": "Joseph Conrad",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "명예를 잃은 선원의 속죄 여정.",
+   "themes": [
+    "명예",
+    "속죄",
+    "바다"
+   ],
+   "age_band": "16+",
+   "genre_norm": "심리 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "5d745a7b-517c-465f-b560-d060697b0427",
+   "source": "standard_ebooks",
+   "title": "The Cosmic Computer",
+   "author": "H. Beam Piper",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "전후 행성의 재건과 전설의 컴퓨터.",
+   "themes": [
+    "SF",
+    "재건",
+    "행성"
+   ],
+   "age_band": "14+",
+   "genre_norm": "SF",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "5d746c43-3460-4bc2-a3f1-010e463d7f06",
+   "source": "storyweaver",
+   "title": "Tell Me, What is a Drone?",
+   "author": "Shabnam Minwalla",
+   "year": null,
+   "genre": "Level 2",
+   "subjects": [
+    "storyweaver",
+    "picture-book",
+    "level-2"
+   ],
+   "description": null,
+   "synopsis_ko": "드론은 하늘을 날아요. 사진을 찍고, 야생동물을 지키고, 지진 때 사람을 구하기도 해요. 드론을 만나 보고 싶나요? 드론을 소개하는 정보 그림책.",
+   "themes": [
+    "드론·과학기술",
+    "정보",
+    "호기심"
+   ],
+   "age_band": "6+",
+   "genre_norm": "STEM 정보 그림책",
+   "est_cefr": "A2"
+  },
+  {
+   "id": "5d9830e4-40b1-4d61-a0d4-9bb091bd6e65",
+   "source": "librivox",
+   "title": "Wind in the Willows",
+   "author": "Kenneth Grahame",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "This much-loved story follows a group of animal friends in the English countryside as they pursue adventure … and as adventure pursues them! The chief characters - Mole, Rat, and Toad - generally lead upbeat and happy lives, but their tales are leavened with moments of terror, homesickness, awe, madcap antics, and derring-do. Although classed as children’s literature, The Wind in the Willows holds",
+   "synopsis_ko": "두더지·물쥐·오소리·두꺼비 네 동물 친구가 영국 시골 강가에서 사계절을 보내며 우정과 모험을 나누는 어린이 영문 명작.",
+   "themes": [
+    "어린이 명작",
+    "동물",
+    "우정",
+    "영국 시골"
+   ],
+   "age_band": "8+",
+   "genre_norm": "어린이/동물",
+   "est_cefr": "B1"
+  },
+  {
+   "id": "5e1caedd-2d0d-40a9-8a2e-8d7829cbc182",
+   "source": "standard_ebooks",
+   "title": "Mauprat",
+   "author": "George Sand",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "야성적 남자가 사랑으로 교화되는 이야기 (번역).",
+   "themes": [
+    "사랑",
+    "교화",
+    "복수"
+   ],
+   "age_band": "16+",
+   "genre_norm": "낭만 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "5e4d9496-aa06-400e-bacf-86079aa1897e",
+   "source": "standard_ebooks",
+   "title": "All Quiet on the Western Front",
+   "author": "Erich Maria Remarque",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "1차대전 독일 병사의 참혹한 경험 (번역).",
+   "themes": [
+    "전쟁",
+    "상실",
+    "세대"
+   ],
+   "age_band": "15+",
+   "genre_norm": "반전 소설",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "5e54ee56-feb4-4884-923c-14e954e1d8c4",
+   "source": "gutenberg",
+   "title": "The Great Gatsby",
+   "author": "F. Scott Fitzgerald",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "1920년대 롱아일랜드, 개츠비의 덧없는 부와 사랑을 닉의 시선으로.",
+   "themes": [
+    "아메리칸드림",
+    "계급",
+    "환멸"
+   ],
+   "age_band": "14+",
+   "genre_norm": "모더니즘 소설",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "5e8ff1f3-cd58-469c-b4b0-72d60323f0de",
+   "source": "standard_ebooks",
+   "title": "Silas Marner",
+   "author": "George Eliot",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "외톨이 직조공이 고아를 키우며 구원받는 이야기.",
+   "themes": [
+    "구원",
+    "고아",
+    "공동체"
+   ],
+   "age_band": "13+",
+   "genre_norm": "사회 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "5ec25523-d45e-48a4-8790-e89658b3c284",
+   "source": "standard_ebooks",
+   "title": "The Ambassadors",
+   "author": "Henry James",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "유럽으로 청년을 데리러 간 중년의 각성.",
+   "themes": [
+    "자각",
+    "유럽",
+    "도덕"
+   ],
+   "age_band": "18+",
+   "genre_norm": "심리 소설",
+   "est_cefr": "C2"
+  },
+  {
+   "id": "5ec64914-3113-45ce-9751-3b649b7f5cc7",
+   "source": "librivox",
+   "title": "Aesop's Fables, Volume 05 (Fables 101-125)",
+   "author": "Aesop",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "Dating back to the 6th century BC, Aesop's Fables tell universal truths through the use of simple allegories that are easily understood. Though almost nothing is known of Aesop himself, and some scholars question whether he existed at all, these stories stand as timeless classics known in almost every culture in the world. This is volume 5 of 12. (Summary by Chip)",
+   "synopsis_ko": "이솝 우화 12권 중 5권 — Fable 101~125.",
+   "themes": [
+    "우화",
+    "도덕",
+    "동물",
+    "이솝"
+   ],
+   "age_band": "7+",
+   "genre_norm": "우화집",
+   "est_cefr": "B1"
+  },
+  {
+   "id": "5ed98867-5615-444f-8555-07113b537d96",
+   "source": "librivox",
+   "title": "Sunshine Sketches of a Little Town",
+   "author": "Stephen Leacock",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "Sunshine Sketches of a Little Town is a sequence of stories by Stephen Leacock, first published in 1912. It is generally considered to be one of the most enduring classics of Canadian humorous literature. The fictional setting for these stories is Mariposa, a small town on the shore of Lake Wissanotti. Although drawn from his experiences in Orillia, Ontario, Leacock writes in the introduction: “Ma",
+   "synopsis_ko": "1912년 Stephen Leacock 의 단편 연작. 가공의 캐나다 작은 마을 Mariposa (실제로는 70-80개 시골 마을의 합성). 작은 마을 사람들의 약점을 애정 어린 유머로.",
+   "themes": [
+    "유머",
+    "캐나다",
+    "시골",
+    "Leacock"
+   ],
+   "age_band": "13+",
+   "genre_norm": "소설/유머",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "5f05ea23-e6db-4053-875d-9dff93a0e8fc",
+   "source": "gutenberg",
+   "title": "The Blue Castle: a novel",
+   "author": "L. M. Montgomery",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "억압된 삶을 살던 여성이 시한부 선고 후 자유를 찾는 이야기.",
+   "themes": [
+    "자유",
+    "용기",
+    "사랑"
+   ],
+   "age_band": "12+",
+   "genre_norm": "로맨스/힐링소설",
+   "est_cefr": "B1"
+  },
+  {
+   "id": "5f0cc455-7fb5-4aa2-bb7a-85283be38a77",
+   "source": "standard_ebooks",
+   "title": "Saint Joan",
+   "author": "George Bernard Shaw",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "잔 다르크를 그린 쇼의 비극 (노벨상).",
+   "themes": [
+    "신앙",
+    "영웅",
+    "재판"
+   ],
+   "age_band": "15+",
+   "genre_norm": "역사 희곡",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "5f0ccc33-959e-4d9d-8c37-c12380603f52",
+   "source": "standard_ebooks",
+   "title": "The Starvel Hollow Tragedy",
+   "author": "Freeman Wills Crofts",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "화재로 위장된 살인을 푸는 프렌치.",
+   "themes": [
+    "추리",
+    "방화",
+    "살인"
+   ],
+   "age_band": "15+",
+   "genre_norm": "추리 소설",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "5f32ff0c-a280-4e25-a3f0-ed180a7be528",
+   "source": "standard_ebooks",
+   "title": "The Sketchbook of Geoffrey Crayon, Gent.",
+   "author": "Washington Irving",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "「립 밴 윙클」 등 미국 단편·스케치.",
+   "themes": [
+    "전설",
+    "향수",
+    "미국"
+   ],
+   "age_band": "13+",
+   "genre_norm": "단편집",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "5f43e041-9175-4823-bccb-58c192e60f45",
+   "source": "standard_ebooks",
+   "title": "Vanity Fair",
+   "author": "William Makepeace Thackeray",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "출세를 좇는 베키 샤프와 사회 풍자.",
+   "themes": [
+    "풍자",
+    "야망",
+    "사회"
+   ],
+   "age_band": "16+",
+   "genre_norm": "풍자 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "5f4d49c4-f2de-40fc-958f-f62ca32cf122",
+   "source": "librivox",
+   "title": "Adventures of Tom Sawyer",
+   "author": "Mark Twain",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "The Adventures of Tom Sawyer (published 1876) is a very well-known and popular story concerning American youth. Mark Twain's lively tale of the scrapes and adventures of boyhood is set in St. Petersburg, Missouri, where Tom Sawyer and his friend Huckleberry Finn have the kinds of adventures many boys can imagine: racing bugs during class, impressing girls, especially Becky Thatcher, with fights an",
+   "synopsis_ko": "미시시피 강변 St. Petersburg 마을 소년 톰 소여가 친구 허클베리 핀과 함께 동굴 모험·해적 놀이·판자 페인트칠 꾀 등 장난스러운 일상을 보내는 마크 트웨인의 미국 소년기 고전.",
+   "themes": [
+    "미국 고전",
+    "성장",
+    "모험",
+    "트웨인"
+   ],
+   "age_band": "10+",
+   "genre_norm": "소설/성장",
+   "est_cefr": "B1"
+  }
+ ]
+}

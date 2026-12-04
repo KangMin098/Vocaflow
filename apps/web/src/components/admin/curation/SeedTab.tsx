@@ -14,6 +14,7 @@ import type {
 } from '@/lib/library/admin-queries';
 import { classifyStatus } from '@/lib/library/admin-queries';
 import type { SeedItem } from './SeedCard';
+import { CatalogBrowser } from './CatalogBrowser';
 
 const SEED_DATA = seedDataRaw as SeedItem[];
 
@@ -52,7 +53,40 @@ function statusKey(source: string, sourceId: string): string {
   return `${source}::${sourceId}`;
 }
 
-export function SeedTab({ existingBooks, onPickSeed }: SeedTabProps) {
+type SeedMode = 'seed' | 'catalog';
+
+/** 「추천 시드」 탭 — 패키지 시드 목록과 DB 카탈로그(library_seed_catalog 가치·권리 보기)를 오간다. */
+export function SeedTab(props: SeedTabProps) {
+  const [mode, setMode] = useState<SeedMode>('seed');
+  return (
+    <div className="flex flex-col gap-4">
+      <div role="group" aria-label="보기 전환" className="flex gap-1">
+        {([
+          ['seed', '추천 시드'],
+          ['catalog', '카탈로그'],
+        ] as const).map(([key, label]) => (
+          <button
+            key={key}
+            type="button"
+            aria-pressed={mode === key}
+            onClick={() => setMode(key)}
+            className={
+              'min-h-[44px] rounded-[var(--r-sm)] border px-3 text-[12px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--bdf)] ' +
+              (mode === key
+                ? 'border-[var(--p)] font-[700] text-[var(--t1)] underline underline-offset-4'
+                : 'border-[var(--bd)] text-[var(--t2)]')
+            }
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+      {mode === 'seed' ? <SeedList {...props} /> : <CatalogBrowser />}
+    </div>
+  );
+}
+
+function SeedList({ existingBooks, onPickSeed }: SeedTabProps) {
   const [sourceFilter, setSourceFilter] = useState<string>('all');
   const [genreFilter, setGenreFilter] = useState<string>('all');
   const [cefrFilter, setCefrFilter] = useState<string>('all');

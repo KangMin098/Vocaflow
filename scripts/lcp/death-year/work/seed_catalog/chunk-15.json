@@ -1,0 +1,1137 @@
+{
+  "chunk": 15,
+  "exported_at": "2026-12-04T03:08:22.155Z",
+  "groups": [
+    {
+      "author": "S. Fowler Wright",
+      "books": [
+        {
+          "id": "b5657d67-e3fe-4015-88c4-a4ec4d08950f",
+          "title": "The World Below",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "s-fowler-wright/the-world-below",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "S. M. Mitra",
+      "books": [
+        {
+          "id": "f7320a49-e838-42af-b6b0-0b9580d19b0c",
+          "title": "Hindu Tales from the Sanskrit",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "s-m-mitra/hindu-tales-from-the-sanskrit",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "S. S. Van Dine",
+      "books": [
+        {
+          "id": "0c17beb2-d625-4d7f-9810-7f070bd3e16d",
+          "title": "The Benson Murder Case",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "s-s-van-dine/the-benson-murder-case",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "1971687e-4502-4414-a10d-1ee373cebe3a",
+          "title": "The Greene Murder Case",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "s-s-van-dine/the-greene-murder-case",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "4680dc2e-4ef2-4a2a-8731-e175d42b9250",
+          "title": "The Canary Murder Case",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "s-s-van-dine/the-canary-murder-case",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Saint of Hippo Augustine",
+      "books": [
+        {
+          "id": "bcdb3af4-0974-473a-b182-cc1656ccc9db",
+          "title": "The City of God, Volume I",
+          "status": "done",
+          "source": "gutenberg",
+          "source_id": "45304",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Saki",
+      "books": [
+        {
+          "id": "696ac40e-9616-4dca-a1f8-486e6e94df6f",
+          "title": "Short Fiction",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "saki/short-fiction",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Samuel Butler",
+      "books": [
+        {
+          "id": "1d63bde2-feed-4b47-bd12-10ed027b6478",
+          "title": "The Way of All Flesh",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "samuel-butler/the-way-of-all-flesh",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "3729f374-2363-4f65-8d86-a4eb8d5cc42e",
+          "title": "Erewhon",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "samuel-butler/erewhon",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "554b1e9a-5782-4a47-884c-87c50d0e252c",
+          "title": "Erewhon Revisited",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "samuel-butler/erewhon-revisited",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "a4975ab8-7483-424b-898a-c1393829c5aa",
+          "title": "Hudibras",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "samuel-butler-1612-1680/hudibras",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Samuel Johnson",
+      "books": [
+        {
+          "id": "ad5eb55a-56b1-43a1-92b0-bcc84fefdbef",
+          "title": "The History of Rasselas, Prince of Abyssinia",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "samuel-johnson/the-history-of-rasselas-prince-of-abyssinia",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Samuel Pepys",
+      "books": [
+        {
+          "id": "d756e78d-df73-4e41-88d2-dd04f4cf738d",
+          "title": "The Diary",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "samuel-pepys/the-diary",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Samuel R. Delany",
+      "books": [
+        {
+          "id": "5caa74e7-847c-4cac-a50f-2f9a24905adc",
+          "title": "The Jewels of Aptor",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "samuel-r-delany/the-jewels-of-aptor",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Samuel Richardson",
+      "books": [
+        {
+          "id": "83c74b3b-78b9-4302-9b8f-ff9011241cc8",
+          "title": "Clarissa",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "samuel-richardson/clarissa",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Sarah Louisa Forten Purvis",
+      "books": [
+        {
+          "id": "4d6c89e8-d858-4be4-b119-53837db67bdf",
+          "title": "Poetry",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "sarah-louisa-forten-purvis/poetry",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Sarah Orne Jewett",
+      "books": [
+        {
+          "id": "3cf6ab34-6c76-44cd-a115-859b6a76d3e8",
+          "title": "The Country of the Pointed Firs",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "sarah-orne-jewett/the-country-of-the-pointed-firs",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Sax Rohmer",
+      "books": [
+        {
+          "id": "2da1bfe7-98cf-425c-8c18-875349fb4da0",
+          "title": "The Insidious Dr. Fu-Manchu",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "sax-rohmer/the-insidious-dr-fu-manchu",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "3a09ba09-4201-4d97-96c5-2438b0194ad9",
+          "title": "Brood of the Witch-Queen",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "sax-rohmer/brood-of-the-witch-queen",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Selma Lagerlöf",
+      "books": [
+        {
+          "id": "aefd8c9c-7538-4d15-8483-77a5db15f84e",
+          "title": "The Wonderful Adventures of Nils",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "selma-lagerlof/the-wonderful-adventures-of-nils/velma-swanston-howard",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug",
+            "known_non_english_author"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "velma-swanston-howard",
+              "name": "Velma Swanston Howard"
+            }
+          ]
+        },
+        {
+          "id": "b76cd3d6-8cf6-4fcd-aca6-49cd5a003975",
+          "title": "Short Fiction",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "selma-lagerlof/short-fiction/various-translators",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug",
+            "known_non_english_author"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "various-translators",
+              "name": "Various Translators"
+            }
+          ]
+        },
+        {
+          "id": "ecc924fa-3b76-4b9a-9a67-e8c7c7739104",
+          "title": "The Story of Gösta Berling",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "selma-lagerlof/the-story-of-gosta-berling/pauline-bancroft-flach",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug",
+            "known_non_english_author"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "pauline-bancroft-flach",
+              "name": "Pauline Bancroft Flach"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "Seneca",
+      "books": [
+        {
+          "id": "f491c901-8717-4106-9d0e-aab08b1cda19",
+          "title": "Dialogues",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "seneca/dialogues/aubrey-stewart",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "aubrey-stewart",
+              "name": "Aubrey Stewart"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "Sherwood Anderson",
+      "books": [
+        {
+          "id": "d42b98d0-b836-482a-a107-9965c83dbc3a",
+          "title": "Winesburg, Ohio",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "sherwood-anderson/winesburg-ohio",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Siegfried Sassoon",
+      "books": [
+        {
+          "id": "dee12070-fa9c-4c56-8df4-7fd90f306c7d",
+          "title": "Memoirs of a Foxhunting Man",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "siegfried-sassoon/memoirs-of-a-foxhunting-man",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Sigfrid Siwertz",
+      "books": [
+        {
+          "id": "5309437b-cae7-44d2-85ef-7065a48139db",
+          "title": "Downstream",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "sigfrid-siwertz/downstream/e-classen",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "e-classen",
+              "name": "E. Classen"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "Sigmund Freud",
+      "books": [
+        {
+          "id": "b7effbca-1348-4271-8d88-7e6685411922",
+          "title": "Die Traumdeutung (German)",
+          "status": "done",
+          "source": "gutenberg",
+          "source_id": "40739",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Sigrid Undset",
+      "books": [
+        {
+          "id": "363636bb-8d07-48d3-9518-6be42df42ac0",
+          "title": "The Bridal Wreath",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "sigrid-undset/the-bridal-wreath/charles-archer_j-s-scott",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "charles-archer",
+              "name": "Charles Archer"
+            },
+            {
+              "slug": "j-s-scott",
+              "name": "J. S. Scott"
+            }
+          ]
+        },
+        {
+          "id": "da7cbea9-a7a1-4f32-8ccc-cb12b236d1bd",
+          "title": "Jenny",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "sigrid-undset/jenny/w-emme",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "w-emme",
+              "name": "W. Emme"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "Sinclair Lewis",
+      "books": [
+        {
+          "id": "02f8114a-3353-45ea-96aa-d6264a7f8370",
+          "title": "Dodsworth",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "sinclair-lewis/dodsworth",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "0c76c315-bae8-4ccf-8170-70ab8cc94b52",
+          "title": "Main Street",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "sinclair-lewis/main-street",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "0dcf0f59-73cc-43ba-a7db-fb0b190a48dc",
+          "title": "Arrowsmith",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "sinclair-lewis/arrowsmith",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "4cc89771-3cde-4fd6-8ad8-1140fc4f12a3",
+          "title": "Elmer Gantry",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "sinclair-lewis/elmer-gantry",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "53045a93-e156-4082-bd9f-c4bcb60d587e",
+          "title": "Babbitt",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "sinclair-lewis/babbitt",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Solomon Northup",
+      "books": [
+        {
+          "id": "281b1e59-d9e0-4cf6-a165-7a965e4c9bd0",
+          "title": "Twelve Years a Slave",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "solomon-northup/twelve-years-a-slave",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Sophocles",
+      "books": [
+        {
+          "id": "15eaea37-4ee6-4b74-9f4a-f83fcf827f72",
+          "title": "Philoctetes",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "sophocles/philoctetes/francis-storr",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug",
+            "known_non_english_author"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "francis-storr",
+              "name": "Francis Storr"
+            }
+          ]
+        },
+        {
+          "id": "42959591-a010-4160-a2b8-11b75a0453a6",
+          "title": "Ajax",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "sophocles/ajax/francis-storr",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug",
+            "known_non_english_author"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "francis-storr",
+              "name": "Francis Storr"
+            }
+          ]
+        },
+        {
+          "id": "abc66fe8-175e-4d9e-959d-55d54ebdfff3",
+          "title": "Oedipus at Colonus",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "sophocles/oedipus-at-colonus/francis-storr",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug",
+            "known_non_english_author"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "francis-storr",
+              "name": "Francis Storr"
+            }
+          ]
+        },
+        {
+          "id": "be6e35c5-486e-4cce-835f-94fae4c72a21",
+          "title": "Antigone",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "sophocles/antigone/francis-storr",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug",
+            "known_non_english_author"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "francis-storr",
+              "name": "Francis Storr"
+            }
+          ]
+        },
+        {
+          "id": "bfe1387b-9b7b-41a0-bd69-edf9dff4beba",
+          "title": "Electra",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "sophocles/electra/francis-storr",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug",
+            "known_non_english_author"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "francis-storr",
+              "name": "Francis Storr"
+            }
+          ]
+        },
+        {
+          "id": "cd04f6d6-adc2-46ad-8bc6-614236627cff",
+          "title": "Oedipus Rex",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "sophocles/oedipus-rex/francis-storr",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug",
+            "known_non_english_author"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "francis-storr",
+              "name": "Francis Storr"
+            }
+          ]
+        },
+        {
+          "id": "fcf68565-de5f-4b89-a62c-62850441e879",
+          "title": "The Trachiniae",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "sophocles/the-trachiniae/francis-storr",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug",
+            "known_non_english_author"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "francis-storr",
+              "name": "Francis Storr"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "Stamp Act Congress",
+      "books": [
+        {
+          "id": "e2018ab1-0a53-465d-a07a-f780e547b049",
+          "title": "Declaration of Rights",
+          "status": "done",
+          "source": "librivox",
+          "source_id": "171",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Stanley G. Weinbaum",
+      "books": [
+        {
+          "id": "261ca58d-7e0f-4afc-97e6-ca5e3c2519e7",
+          "title": "The Dark Other",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "stanley-g-weinbaum/the-dark-other",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "2f88e9ae-5b26-448a-be1c-4f600304b19c",
+          "title": "Short Fiction",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "stanley-g-weinbaum/short-fiction",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Stella Benson",
+      "books": [
+        {
+          "id": "0178afc4-be9f-45e6-b89a-bb5ef1f0cc91",
+          "title": "The Faraway Bride",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "stella-benson/the-faraway-bride",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Stendhal",
+      "books": [
+        {
+          "id": "d647f5e6-2f4a-4f65-9910-dca9eca345cb",
+          "title": "The Charterhouse of Parma",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "stendhal/the-charterhouse-of-parma/c-k-scott-moncrieff",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug",
+            "known_non_english_author"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "c-k-scott-moncrieff",
+              "name": "C. K. Scott Moncrieff"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "Stephen Crane",
+      "books": [
+        {
+          "id": "f52a2be7-646d-4233-ae0e-4bbb7d99a402",
+          "title": "The Red Badge of Courage",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "stephen-crane/the-red-badge-of-courage",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Stephen Leacock",
+      "books": [
+        {
+          "id": "87b6afce-e398-437a-86f2-16608a1f5792",
+          "title": "Sunshine Sketches of a Little Town",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "stephen-leacock/sunshine-sketches-of-a-little-town",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Stephen Vincent Benét",
+      "books": [
+        {
+          "id": "eb1462e7-2946-498b-851e-f5ba9893529b",
+          "title": "John Brown’s Body",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "stephen-vincent-benet/john-browns-body",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Suetonius",
+      "books": [
+        {
+          "id": "a462f679-b3d6-403b-82be-1eb6c321b904",
+          "title": "The Lives of the Caesars",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "suetonius/the-lives-of-the-caesars/j-c-rolfe",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "j-c-rolfe",
+              "name": "J. C. Rolfe"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "Sun Tzu",
+      "books": [
+        {
+          "id": "fd652785-b1e3-451b-affe-2645904ff4f7",
+          "title": "The Art of War",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "sun-tzu/the-art-of-war/lionel-giles",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug",
+            "known_non_english_author"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "lionel-giles",
+              "name": "Lionel Giles"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "Sun Tzu 孙武",
+      "books": [
+        {
+          "id": "12feefa4-4e68-46bb-a130-09980aee3395",
+          "title": "Art of War",
+          "status": "done",
+          "source": "librivox",
+          "source_id": "119",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "known_non_english_author"
+          ],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Susanna Haswell Rowson",
+      "books": [
+        {
+          "id": "827e395b-88a1-4dea-9846-dfd4f4894848",
+          "title": "Charlotte Temple",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "susanna-haswell-rowson/charlotte-temple",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Sylvia Townsend Warner",
+      "books": [
+        {
+          "id": "4e82a5d7-9410-40aa-b3c5-2ce3f5c3b3ba",
+          "title": "Lolly Willowes",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "sylvia-townsend-warner/lolly-willowes",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "T. E. Lawrence",
+      "books": [
+        {
+          "id": "19d1a937-6f48-4326-9160-a7ec7e2d33f0",
+          "title": "Seven Pillars of Wisdom",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "t-e-lawrence/seven-pillars-of-wisdom",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "T. S. Eliot",
+      "books": [
+        {
+          "id": "fa2c4eef-ced8-4485-906c-27965abd81b1",
+          "title": "Poetry",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "t-s-eliot/poetry",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "T. Smollett",
+      "books": [
+        {
+          "id": "8e9f9fb4-0142-4186-a979-d5731f39dc93",
+          "title": "The Adventures of Ferdinand Count Fathom — Complete",
+          "status": "done",
+          "source": "gutenberg",
+          "source_id": "6761",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Tanizaki Jun’ichirō",
+      "books": [
+        {
+          "id": "ac44805d-0bcd-40e4-8be0-8e5b72a33765",
+          "title": "Short Fiction",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "tanizaki-junichiro/short-fiction/various-translators",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "various-translators",
+              "name": "Various Translators"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "Taras Shevchenko",
+      "books": [
+        {
+          "id": "ab4940f0-b8f0-4108-a057-8165f9a1cd24",
+          "title": "Poetry",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "taras-shevchenko/poetry/various-translators",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "various-translators",
+              "name": "Various Translators"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

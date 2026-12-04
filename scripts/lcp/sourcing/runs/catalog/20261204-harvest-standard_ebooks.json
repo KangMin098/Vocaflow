@@ -1,0 +1,52 @@
+{
+  "at": "2026-12-04T03:19:37.436Z",
+  "commit": true,
+  "argv": [
+    "--source",
+    "standard_ebooks",
+    "--commit"
+  ],
+  "summary": [
+    {
+      "source": "standard_ebooks",
+      "fetched": 3891,
+      "kept": 1550,
+      "filtered": {},
+      "nonBookSamples": [],
+      "scopes": {
+        "all": 1550,
+        "adventure": 140,
+        "autobiography": 36,
+        "biography": 7,
+        "childrens": 85,
+        "comedy": 75,
+        "drama": 116,
+        "fantasy": 72,
+        "fiction": 929,
+        "horror": 34,
+        "memoir": 30,
+        "mystery": 142,
+        "nonfiction": 137,
+        "philosophy": 89,
+        "poetry": 81,
+        "satire": 44,
+        "science-fiction": 102,
+        "shorts": 154,
+        "spirituality": 39,
+        "travel": 29
+      },
+      "errors": [],
+      "inserted": 110,
+      "updated": 1440,
+      "same": 0,
+      "changedCols": {
+        "subjects": 1439,
+        "popularity_rank": 1440,
+        "cover_url": 1437,
+        "curation_meta.harvest": 1440
+      },
+      "dead": false,
+      "mode": "commit"
+    }
+  ]
+}

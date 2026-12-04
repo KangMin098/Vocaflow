@@ -17,6 +17,7 @@ import {
   type LibraryBookAdminRow,
 } from '@/lib/library/admin-queries';
 import { bookSourceUrl, sourceLabel } from '@/lib/library/source-urls';
+import { countRightsReview, matchesRightsReviewFilter, rightsReviewBadge, type RightsReviewFilter } from '@/lib/library/rights-review';
 import {
   bulkRequeueBooksAction,
   deleteFailedBookAction,
@@ -82,6 +83,7 @@ export function MyLibraryTab({ books, onRefetch, initialStatus }: MyLibraryTabPr
   const [sourceFilter, setSourceFilterState] = useState<SourceFilter>(params.get('source') || 'all');
   const [levelFilter, setLevelFilterState] = useState<LevelFilter>(params.get('level') || 'all');
   const [titleSearch, setTitleSearchState] = useState(params.get('q') || '');
+  const [rightsFilter, setRightsFilterState] = useState<RightsReviewFilter>((params.get('rights') as RightsReviewFilter | null) || 'all');
   const [selectedBook, setSelectedBookState] = useState<LibraryBookAdminRow | null>(() => books.find((book) => book.id === selectedId) ?? null);
   function setQuery(key: string, value: string | null) {
     const url = new URL(window.location.href);
@@ -93,12 +95,15 @@ export function MyLibraryTab({ books, onRefetch, initialStatus }: MyLibraryTabPr
   const setFilter = (value: StatusFilter) => { setFilterState(value); setQuery('status', value); };
   const setSourceFilter = (value: SourceFilter) => { setSourceFilterState(value); setQuery('source', value === 'all' ? null : value); };
   const setLevelFilter = (value: LevelFilter) => { setLevelFilterState(value); setQuery('level', value === 'all' ? null : value); };
+  const setRightsFilter = (value: RightsReviewFilter) => { setRightsFilterState(value); setQuery('rights', value === 'all' ? null : value); };
+  const rightsCounts = useMemo(() => countRightsReview(books), [books]);
   const setTitleSearch = (value: string) => { setTitleSearchState(value); setQuery('q', value || null); };
   const setSelectedBook = (value: LibraryBookAdminRow | null) => { setSelectedBookState(value); setQuery('selected', value?.id ?? null); };
   useEffect(() => {
     setFilterState(requestedStatus);
     setSourceFilterState(params.get('source') || 'all');
     setLevelFilterState(params.get('level') || 'all');
+    setRightsFilterState((params.get('rights') as RightsReviewFilter | null) || 'all');
     setTitleSearchState(params.get('q') || '');
     setSelectedBookState(books.find((book) => book.id === selectedId) ?? null);
   }, [params, requestedStatus, selectedId, books]);
@@ -199,6 +204,10 @@ export function MyLibraryTab({ books, onRefetch, initialStatus }: MyLibraryTabPr
     } else if (levelFilter !== 'all') {
       list = list.filter((b) => String(b.book_v_level) === levelFilter);
     }
+    // 권리 표지(curation_metadata.rights_review) 필터
+    if (rightsFilter !== 'all') {
+      list = list.filter((b) => matchesRightsReviewFilter(b.rights_review, rightsFilter));
+    }
     // v06.34 — 제목·저자 검색 필터 (대소문자 무시)
     const q = titleSearch.trim().toLowerCase();
     if (q) {
@@ -214,7 +223,7 @@ export function MyLibraryTab({ books, onRefetch, initialStatus }: MyLibraryTabPr
       return list.filter((b) => b.status !== 'queued' && IN_PROGRESS_STATUSES.includes(b.status));
     }
     return list.filter((b) => b.status === (filter as BookStatus));
-  }, [books, filter, sourceFilter, levelFilter, titleSearch]);
+  }, [books, filter, sourceFilter, levelFilter, rightsFilter, titleSearch]);
 
   const pagination = curationPage(visible, params.get('page'));
   const pageRows = pagination.rows;
@@ -701,6 +710,20 @@ export function MyLibraryTab({ books, onRefetch, initialStatus }: MyLibraryTabPr
             </div>
           )}
 
+          {/* 권리 표지 필터 — 표지가 하나라도 있을 때만 */}
+          {rightsCounts.hide_before_public_launch + rightsCounts.keep_takedown_on_request > 0 && (
+            <div
+              role="radiogroup"
+              aria-label="권리 표지 필터"
+              className="inline-flex flex-wrap rounded-[var(--r-sm)] border border-[var(--bd)] bg-[var(--bg2)] p-1"
+            >
+              <FilterChip label="권리 전체" count={books.length} active={rightsFilter === 'all'} onClick={() => setRightsFilter('all')} />
+              <FilterChip label="공개 전 숨김" count={rightsCounts.hide_before_public_launch} active={rightsFilter === 'hide_before_public_launch'} onClick={() => setRightsFilter('hide_before_public_launch')} />
+              <FilterChip label="요청 시 내림" count={rightsCounts.keep_takedown_on_request} active={rightsFilter === 'keep_takedown_on_request'} onClick={() => setRightsFilter('keep_takedown_on_request')} />
+              <FilterChip label="표지 없음" count={rightsCounts.none} active={rightsFilter === 'none'} onClick={() => setRightsFilter('none')} />
+            </div>
+          )}
+
           {/* Title/author search */}
           <div className="relative">
             <Search
@@ -970,6 +993,14 @@ function BookRow({
         <span className="line-clamp-1 font-body text-[12px] text-[var(--t2)]">
           {book.author ?? '—'}
         </span>
+        {rightsReviewBadge(book.rights_review) && (
+          <span
+            className="mt-0.5 inline-block rounded-[var(--r-sm)] border border-[var(--bd)] px-1.5 font-body text-[11px] text-[var(--t2)] break-keep"
+            title={book.rights_review?.evidence ?? undefined}
+          >
+            권리 표지: {rightsReviewBadge(book.rights_review)}
+          </span>
+        )}
       </Td>
       <Td align="center">
         <SourceBadge

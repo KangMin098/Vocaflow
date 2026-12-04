@@ -1,0 +1,721 @@
+{
+ "items": [
+  {
+   "id": "4fab581e-3897-4c3f-b4c8-1cd03b4ac19c",
+   "appeal": "TV에서 조정 선수를 본 카야, 언젠가 노를 젓고 싶다. 할아버지가 특별한 깜짝 선물을 준비한다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "4fc83bdd-2101-4040-904c-fb51325ea1a0",
+   "appeal": "아빠가 가져온 상자, 지루해 보였는데 친구들이 놀러 오자 상자가 변신한다!",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "500429ac-24eb-4e2e-9a12-0c8c237c6e32",
+   "appeal": "누군가에게 보낼 생각 없이 쓴 한 여인의 사랑 편지들. 설렘에서 엇갈림까지, 편지 너머로 비치는 관계의 끝.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.55
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "5034c537-bc1a-48be-a2e2-535640ab8fdb",
+   "appeal": "『마의 산』의 작가 토마스 만의 단편 모음. 예술가와 평범한 삶 사이에서 흔들리는 인물들.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.55
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ],
+   "known_for": [
+    {
+     "text": "위키백과 문서",
+     "url": "https://en.wikipedia.org/wiki/Thomas_Mann"
+    }
+   ]
+  },
+  {
+   "id": "50467ca4-a07a-41de-a9d9-68db70f0e044",
+   "appeal": "굴이 우주로 간다! 우주에서는 무슨 일이 생길까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "504fbda6-d05a-48ee-a75f-78f7e2eebdca",
+   "appeal": "창가 자리는 하나, 자매는 둘! 마법 같은 기차 여행이 시작된다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "50599e93-e374-484c-829e-09815c6d91e6",
+   "appeal": "남부의 목사 딸 마거릿이 연기 자욱한 북부 공업 도시로 온다. 오만한 공장주 손턴과의 충돌은 파업과 사랑으로 번진다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.7
+   },
+   "cautions": [
+    "매우 긴 분량",
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ],
+   "known_for": [
+    {
+     "text": "위키백과 문서",
+     "url": "https://en.wikipedia.org/wiki/North_and_South_(Gaskell_novel)"
+    }
+   ]
+  },
+  {
+   "id": "505abb22-dba5-437e-95ba-bd45cabbbf14",
+   "appeal": "할아버지의 손자 응이는 그림을 그리고 싶다. 무엇을 그리고 싶을까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "509a0ddd-5c33-43a8-bae2-2b85e553cd06",
+   "appeal": "인도의 과학자 안나 마니가 여덟 살 생일에 선물로 바란 것은 뭐였을까? 호기심 많은 소녀의 실험 이야기.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "50b6de14-ff3f-4d41-a9b9-24368c0ce1a1",
+   "appeal": "새들이 왕을 뽑는다. 가장 높이 나는 새가 왕! 그런데 가장 작은 새에게 꾀가 있다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "5111d787-f633-4ce7-86c3-d3a4e9eba1d1",
+   "appeal": "루비 가족의 신나는 바닷가 나들이!",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "511397e6-93c1-485b-9493-0d0d9de0c4e8",
+   "appeal": "200년 동안 잠들었다 깨어난 남자, 그 사이 그의 재산은 세계를 지배하는 돈이 되어 있었다. 웰스가 그린 미래 디스토피아.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.55
+   },
+   "cautions": [
+    "폭력"
+   ],
+   "known_for": [
+    {
+     "text": "위키백과 문서",
+     "url": "https://en.wikipedia.org/wiki/The_Sleeper_Awakes"
+    }
+   ]
+  },
+  {
+   "id": "5117db5d-2395-4465-80ae-50fafd1393b4",
+   "appeal": "서로 다른 시인 스무 명의 짧은 시를 한 편씩 맛보는 모음집. 마음에 드는 목소리를 골라 듣는다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.4,
+    "adult": 0.55
+   },
+   "cautions": [
+    "방언·고어 문체"
+   ]
+  },
+  {
+   "id": "512b5f49-54c3-4fcc-a523-aa73badacd22",
+   "appeal": "이 꼬마 아기는 원하는 게 확실하다. 먹고 싶고, 놀고 싶고, 읽고 싶어!",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "513addc2-8c50-489d-aef9-cc31c46b04c7",
+   "appeal": "「모든 것은 최선의 상태다」라고 배운 순진한 청년 캉디드가 전쟁, 지진, 노예제를 차례로 겪는다. 그래도 세상이 최선일까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.65
+   },
+   "cautions": [
+    "폭력",
+    "성적 내용",
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ],
+   "known_for": [
+    {
+     "text": "위키백과 문서",
+     "url": "https://en.wikipedia.org/wiki/Candide"
+    }
+   ]
+  },
+  {
+   "id": "51480d13-d079-4dc1-bba3-92fd0b5a2463",
+   "appeal": "20세기 초 중국의 절과 승려, 신자들은 실제로 어떻게 불교를 믿고 살았을까? 현장을 기록한 인류학 보고.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.35
+   },
+   "cautions": []
+  },
+  {
+   "id": "5169eade-afb0-4174-b3c7-4f937789576e",
+   "appeal": "엄청난 위력의 폭약 「크라카티트」를 발명한 화학자, 세계가 그 공식을 노리기 시작한다. 원자폭탄 이전에 쓰인 체코 SF.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.55
+   },
+   "cautions": [
+    "폭력"
+   ],
+   "known_for": [
+    {
+     "text": "위키백과 문서",
+     "url": "https://en.wikipedia.org/wiki/Krakatit"
+    }
+   ]
+  },
+  {
+   "id": "517efdac-3953-4365-8a53-f582408ba9f3",
+   "appeal": "1910년 사람들이 「알아 두면 좋은 것」이라 여긴 지식 모음. 백 년 전 상식은 지금 보면 얼마나 낯설까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.15,
+    "adult": 0.35
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "51932fc9-ba27-4268-bfbd-f00fd1012487",
+   "appeal": "다리를 건너려는 염소 삼 형제, 그런데 다리 밑에는 트롤이 산다!",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "51941682-38f5-436c-8f63-b2ae68421b8d",
+   "appeal": "강아지는 놀고 싶은데 아기는 무섭다. 멍멍!",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "51969daa-a874-41d9-bb5f-560bcb57aab4",
+   "appeal": "샘이 받을 크리스마스 선물은 무엇일까? 짧은 크리스마스 이야기.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "51d1f5c3-7fa0-44d6-9d26-c944ddb6a36f",
+   "appeal": "억울하게 노예로 팔려 간 의사 피터 블러드가 탈출해 카리브해의 해적 선장이 된다. 재치와 검술로 운명을 뒤집는 해양 모험.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.7,
+    "adult": 0.6
+   },
+   "cautions": [
+    "폭력"
+   ],
+   "known_for": [
+    {
+     "text": "위키백과 문서",
+     "url": "https://en.wikipedia.org/wiki/Captain_Blood_(novel)"
+    }
+   ]
+  },
+  {
+   "id": "51df4b8a-5269-441d-84f7-7ded0432bdff",
+   "appeal": "투르카나 소녀 아카이에게는 아주 특별한 돗자리가 있다. 그 돗자리에는 무슨 사연이 있을까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "51e63825-9a6b-4315-a9f4-44892afd7bd8",
+   "appeal": "다 자란 듀공 두고, 이제 엄마 없이 해초 들판을 탐험해야 한다. 혼자서 할 수 있을까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "52115b2b-3f30-4a47-b79c-cef200bb9b86",
+   "appeal": "누구의 말도 듣지 않는 독립적인 고양이, 돌아와!",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "521e2196-f2dd-48eb-a7bc-8f2c28806f1b",
+   "appeal": "여자아이가 학교에 다니기 어렵던 시절, 학교를 사랑한 인도네시아 소녀 카르티니의 이야기.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.25,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "52289028-36dd-427d-9b64-9ee8e68cc3af",
+   "appeal": "죽음 직전의 병상에서 환시를 본 중세 여성이 「모든 것이 잘될 것이다」라고 쓴다. 영어로 쓴 최초의 여성 저술로 꼽히는 신비 체험 기록.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.4
+   },
+   "cautions": [
+    "방언·고어 문체",
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ],
+   "known_for": [
+    {
+     "text": "위키백과 문서",
+     "url": "https://en.wikipedia.org/wiki/Revelations_of_Divine_Love"
+    }
+   ]
+  },
+  {
+   "id": "524f1755-5757-4e42-9739-74afd1e03d25",
+   "appeal": "식물은 어디에나 있다! 우리 주변 어디에서 식물을 찾을 수 있을까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "5253fd93-f2d7-4568-932b-c49587a55936",
+   "appeal": "숨겨진 마야 문명의 도시를 찾아 멕시코 밀림으로. 황금과 비밀을 지키는 「세계의 심장」을 둘러싼 해거드의 모험담.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": [
+    "인종·민족 고정관념",
+    "폭력",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "52573169-71a2-4356-9b04-6d0a1eb76c1b",
+   "appeal": "우리 가족을 소개합니다! 아주 쉬운 문장으로 가족을 이야기하는 그림책.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "525e1a3f-3323-4653-87a3-21def0d8404f",
+   "appeal": "배고픈 사미르, 가족이 말해 주는 힌트로 음식을 맞힐 수 있을까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "52755352-06d3-492a-86d0-d89eb2b9d2ab",
+   "appeal": "착한 일을 자랑하던 작은 갈색 다람쥐가 겸손을 배운다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "52a5b76b-12c8-46d8-9990-d73dca5943fd",
+   "appeal": "메기와 바다를 탐험하던 쿠쿠, 갑자기 악어가 쫓아온다! 메기는 쿠쿠를 도울까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "52cdc00e-96df-403b-b7cc-37340c46f300",
+   "appeal": "동생 라니가 설사로 위험해졌다. 메나는 어떻게 동생의 목숨을 구했을까?",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "52dbc504-f9e3-45c6-b987-b410c02121ee",
+   "appeal": "운니에게는 소원이 하나 있다. 그 소원은 이루어질까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "52e15122-0d0b-4a47-bfe9-a14c457be838",
+   "appeal": "코뿔소, 악어, 기린, 얼룩말에게 뜻밖의 친구가 있다. 누구일지 맞혀 볼래?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "52edb676-88e3-4137-af6f-466d1fccf258",
+   "appeal": "밤바다의 파도 소리를 들으며 시인은 믿음이 빠져나간 세상을 생각한다. 「사랑하는 이여, 서로에게 진실하자」. 짧은 명시를 여러 목소리로.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.5,
+    "adult": 0.65
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ],
+   "known_for": [
+    {
+     "text": "위키백과 문서",
+     "url": "https://en.wikipedia.org/wiki/Dover_Beach"
+    }
+   ]
+  },
+  {
+   "id": "5310b68c-555a-4bed-9779-88e978785952",
+   "appeal": "자카담은 춤을 못 춘다. 그래도 춤을 출 수 있을까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "5320425e-455b-417c-9bc4-74e0f680d46b",
+   "appeal": "학교에서 춤 대회가 열린다. 어느 팀이 이길까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "5341f26f-314e-4bc4-af67-109623928b56",
+   "appeal": "머리가 아주 긴 스링게리 스리니바스, 일 년에 한 번 이발하는 날인데 모두 바쁘다. 어떻게 될지 상상도 못할걸!",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "53580b9d-a875-491b-b69a-e908cc8a3061",
+   "appeal": "코끼리 코는 왜 길어졌고 표범에게는 왜 무늬가 생겼을까? 키플링이 딸에게 들려준 엉뚱한 기원 이야기.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.35,
+    "adult": 0.35
+   },
+   "cautions": [
+    "인종·민족 고정관념",
+    "낡은 표현"
+   ],
+   "known_for": [
+    {
+     "text": "위키백과 문서",
+     "url": "https://en.wikipedia.org/wiki/Just_So_Stories"
+    }
+   ]
+  },
+  {
+   "id": "537cf516-f893-4ab5-bb4c-c2eaa2783ca4",
+   "appeal": "엄마가 일 때문에 멀리 간다. 엄마의 빨간 코트를 두고 가면 덜 보고 싶을까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "53c47302-f0a2-4b96-88be-b54f57aa4cec",
+   "appeal": "엄마가 자는 동안, 꼬마 소녀는 혼자 옷을 입기로 한다!",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "53d518fe-35b5-435d-a452-2a42ef11e6d1",
+   "appeal": "마술사가 되고 싶은 두앙케오, 강아지 앞에서 마술 공연을 한다. 무슨 마술일까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "53d7a9b9-892b-4526-b06e-e46af9398914",
+   "appeal": "락샤스(도깨비) 사탕 아저씨가 무섭다고? 누가 그를 무서워할까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.1,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "53f4a578-47d3-4024-9fbe-f85c8fdeea1f",
+   "appeal": "하늘 위 외로운 해는 강물 속 물고기들과 헤엄치고 싶다. 그런데 해가 목욕을 하면?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "54261508-7d43-4ac9-8493-55cbfcc4fab9",
+   "appeal": "라먀의 다이아몬드 귀걸이는 어디서 왔을까? 반짝이는 짧은 이야기.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "543cf31b-b6b9-4730-827c-12de07acec16",
+   "appeal": "소년이 콩을 심었는데 싹이 나지 않는다. 왜일까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "544721db-f40d-4b32-ab77-6b4d9596d9fb",
+   "appeal": "그리기 시간에 프랑지파니 꽃을 가져간 마니, 친구들과 무엇을 그리게 될까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "549ccdd5-da86-4795-aa5d-1411d25c1d28",
+   "appeal": "작은 왕국의 뚱뚱하고 잘 웃는 왕 링키팅크와 왕자가 납치된 가족을 구하러 나선다. 도로시는 끝에야 등장하는 오즈 시리즈 열 번째.",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.35,
+    "adult": 0.2
+   },
+   "cautions": [],
+   "known_for": [
+    {
+     "text": "위키백과 문서",
+     "url": "https://en.wikipedia.org/wiki/Rinkitink_in_Oz"
+    }
+   ]
+  },
+  {
+   "id": "54a698df-a3e3-42fe-bbb5-cd360fb7261b",
+   "appeal": "시골 청년들이 사랑하고, 군대에 가고, 젊어서 죽는다. 짧고 단순한 운율 속에 담긴 덧없음의 시 63편.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.6
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ],
+   "known_for": [
+    {
+     "text": "위키백과 문서",
+     "url": "https://en.wikipedia.org/wiki/A_Shropshire_Lad"
+    }
+   ]
+  },
+  {
+   "id": "54bca3a9-f862-45df-aaa1-2d4a9ad989c3",
+   "appeal": "서로 다른 시인 스무 명의 짧은 시를 한 편씩 맛보는 모음집. 마음에 드는 목소리를 골라 듣는다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.4,
+    "adult": 0.55
+   },
+   "cautions": [
+    "방언·고어 문체"
+   ]
+  },
+  {
+   "id": "54df9626-3f6f-47d1-bd77-63a5c922b024",
+   "appeal": "남동생을 돌보다 깜빡 잠든 소녀, 깨어 보니 빈빈이 없다!",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "54e59fe1-ce9f-4c95-a9ee-5bf6d3625e16",
+   "appeal": "동글동글! 둥근 것들을 찾아보는 그림책.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "5500e2c6-43e2-4699-83e5-b0679fcb5386",
+   "appeal": "해도 되는 것과 하면 안 되는 것, 어떻게 구별할까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "55089963-a868-4127-8ae6-0b31d05d32e1",
+   "appeal": "기사, 성, 십자군과 수도원—중세 천 년을 청소년 눈높이로 들려주는 역사 이야기.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.5,
+    "adult": 0.35
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "5510ee1b-8084-4d94-bc7a-fec3d52d4b74",
+   "appeal": "시골에 사는 누이의 집에 도시 사촌 엑이 놀러 왔다. 시골이 처음인 사촌에게 무엇을 보여 줄까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "552bcde2-ffa6-4117-a9ec-3ef3af8b1a94",
+   "appeal": "서로 다른 동물들이 어떻게 사이좋게 함께 살까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "554dcdeb-3023-4d4e-93e0-cc16829d3cb4",
+   "appeal": "과학자 탐정 크레이그 케네디는 거짓말 탐지기와 실험실 장비로 범인을 잡는다. 셜록 홈스의 미국판 과학 수사 단편.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.5,
+    "adult": 0.55
+   },
+   "cautions": [
+    "낡은 표현",
+    "폭력"
+   ]
+  },
+  {
+   "id": "558eac12-e279-4ec6-bd01-a05c48efe43f",
+   "appeal": "할아버지와 골동품 가게에 사는 소녀 넬, 할아버지의 도박 빚과 악랄한 고리대금업자 퀼프를 피해 길을 떠난다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": [
+    "매우 긴 분량",
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ],
+   "known_for": [
+    {
+     "text": "위키백과 문서",
+     "url": "https://en.wikipedia.org/wiki/The_Old_Curiosity_Shop"
+    }
+   ]
+  }
+ ]
+}

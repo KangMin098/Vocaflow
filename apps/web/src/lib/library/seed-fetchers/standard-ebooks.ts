@@ -171,3 +171,22 @@ export const standardEbooksFetcher: SourceFetcher = {
     }
   },
 }
+
+/** SE 주제(tags[] 선택 상자) 의 slug — 주제별 인기 순위 수확용. /subjects 색인 페이지는 404 라 목록 페이지의 필터에서 읽는다. */
+export function parseStandardEbooksSubjects(html: string): string[] {
+  const sel = html.match(/<select[^>]*name="tags\[\]"[^>]*>([\s\S]*?)<\/select>/)?.[1] ?? ''
+  const out: string[] = []
+  for (const m of sel.matchAll(/<option[^>]*value="([a-z0-9-]+)"/g)) {
+    const slug = m[1]!
+    if (slug !== 'all' && !out.includes(slug)) out.push(slug)
+  }
+  return out
+}
+
+export async function listStandardEbooksSubjects(): Promise<string[]> {
+  const res = await fetch(`${LIST_URL}?per-page=12`, {
+    headers: { 'User-Agent': 'Vocaflow-Curator/1.0 (https://vocaflow.app)', Accept: 'text/html' },
+  })
+  if (!res.ok) throw new Error(`standard-ebooks subjects HTTP ${res.status}`)
+  return parseStandardEbooksSubjects(await res.text())
+}

@@ -1,0 +1,1158 @@
+{
+ "chunk": 2,
+ "count": 60,
+ "items": [
+  {
+   "id": "082fe6c1-6684-42a6-8983-f1159d004ca8",
+   "source": "standard_ebooks",
+   "title": "World’s End",
+   "author": "Richard Jefferies",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "토지 상속을 둘러싼 음모와 사랑.",
+   "themes": [
+    "상속",
+    "음모",
+    "사랑"
+   ],
+   "age_band": "16+",
+   "genre_norm": "사회 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "08443725-6fda-40a7-9a99-4380c0a077b9",
+   "source": "standard_ebooks",
+   "title": "The Island of Doctor Moreau",
+   "author": "H. G. Wells",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "짐승을 인간으로 만드는 박사의 섬.",
+   "themes": [
+    "SF",
+    "생체실험",
+    "인간성"
+   ],
+   "age_band": "15+",
+   "genre_norm": "SF",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "0862542c-6297-4460-8fcf-dcef32858390",
+   "source": "librivox",
+   "title": "Strange Case of Dr. Jekyll and Mr. Hyde",
+   "author": "Robert Louis Stevenson",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "The Strange Case of Dr Jekyll and Mr Hyde is a novella by the Scottish author Robert Louis Stevenson, first published in 1886. London lawyer Utterson is driven to investigate Edward Hyde, the unlikely protégé of his friend Dr Henry Jekyll, suspecting the relationship to be founded on blackmail. The truth is worse than he could have imagined. Jekyll’s ‘full statement of the case’, the final chapter",
+   "synopsis_ko": "1886년 Stevenson 의 중편. 런던 변호사 Utterson 이 친구 의사 Jekyll 과 미스터리한 Edward Hyde 의 관계를 조사. 이중인격이라는 진실에 도달한다.",
+   "themes": [
+    "고딕",
+    "이중인격",
+    "빅토리아",
+    "Stevenson"
+   ],
+   "age_band": "13+",
+   "genre_norm": "소설/고딕",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "086b71da-7ec3-4998-8b54-f5c1a50ea7de",
+   "source": "standard_ebooks",
+   "title": "Dubliners",
+   "author": "James Joyce",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "더블린 사람들의 일상과 마비를 그린 단편.",
+   "themes": [
+    "일상",
+    "마비",
+    "더블린"
+   ],
+   "age_band": "16+",
+   "genre_norm": "단편집",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "0872b285-a8eb-43b3-beaa-f23ec44a9ecb",
+   "source": "standard_ebooks",
+   "title": "The Charing Cross Mystery",
+   "author": "J. S. Fletcher",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "기차역 독살 사건 수사.",
+   "themes": [
+    "추리",
+    "독살",
+    "런던"
+   ],
+   "age_band": "15+",
+   "genre_norm": "추리 소설",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "087b1280-6279-4ff2-80b3-f201859ebec0",
+   "source": "standard_ebooks",
+   "title": "Poetry",
+   "author": "C. S. Lewis",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "기독교 변증가의 시.",
+   "themes": [
+    "신앙",
+    "상상",
+    "서정"
+   ],
+   "age_band": "15+",
+   "genre_norm": "시집",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "0882ffac-fac7-4a28-aad0-aa52fc6050fa",
+   "source": "standard_ebooks",
+   "title": "Oil!",
+   "author": "Upton Sinclair",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "석유 산업의 부패를 고발한 소설.",
+   "themes": [
+    "석유",
+    "부패",
+    "자본"
+   ],
+   "age_band": "17+",
+   "genre_norm": "사회 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "08b46aed-7160-46eb-9364-77761dd27d57",
+   "source": "standard_ebooks",
+   "title": "The Case with Nine Solutions",
+   "author": "J. J. Connington",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "아홉 가지 해석이 가능한 살인.",
+   "themes": [
+    "추리",
+    "살인",
+    "논리"
+   ],
+   "age_band": "15+",
+   "genre_norm": "추리 소설",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "08b4b335-b987-46fa-b23f-87cc27ae1f08",
+   "source": "standard_ebooks",
+   "title": "The Merry Wives of Windsor",
+   "author": "William Shakespeare",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "폴스타프를 골탕먹이는 두 부인.",
+   "themes": [
+    "코미디",
+    "위트",
+    "복수"
+   ],
+   "age_band": "13+",
+   "genre_norm": "희극(운문)",
+   "est_cefr": "C2"
+  },
+  {
+   "id": "08b7850a-1536-4e02-b5a3-1faae864cf4c",
+   "source": "standard_ebooks",
+   "title": "Idylls of the King",
+   "author": "Alfred, Lord Tennyson",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "아서왕 전설을 노래한 테니슨 운문.",
+   "themes": [
+    "아서왕",
+    "기사도",
+    "전설"
+   ],
+   "age_band": "15+",
+   "genre_norm": "서사시",
+   "est_cefr": "C2"
+  },
+  {
+   "id": "08bf2021-82e8-4b49-bc8a-0deb7a61a0b6",
+   "source": "librivox",
+   "title": "Chronicles of Canada Volume 01 - The Dawn of Canadian History: A Chronicle of Aboriginal Canada",
+   "author": "Stephen Leacock",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "This book describes Canada from the beginning of existence to its first European discoverers and includes a brief history of the aboriginal people. These little books were designed to cover Canadian history in a scholarly and readable fashion.",
+   "synopsis_ko": "캐나다 역사 연대기 1권 — 캐나다의 존재 시작부터 첫 유럽 발견자까지, 원주민 역사 개관. Stephen Leacock 의 학술 입문.",
+   "themes": [
+    "캐나다 역사",
+    "원주민",
+    "학술",
+    "Leacock"
+   ],
+   "age_band": "15+",
+   "genre_norm": "역사/학술",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "08e529b3-2a38-49fc-9e01-2c6c1edb77fd",
+   "source": "standard_ebooks",
+   "title": "The Getting of Wisdom",
+   "author": "Henry Handel Richardson",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "호주 기숙학교 소녀의 성장.",
+   "themes": [
+    "성장",
+    "학교",
+    "여성"
+   ],
+   "age_band": "14+",
+   "genre_norm": "성장 소설",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "0905a5bd-0ec5-492f-8ab4-ff187942360f",
+   "source": "standard_ebooks",
+   "title": "The American Crisis",
+   "author": "Thomas Paine",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "독립혁명을 고취한 페인의 격문.",
+   "themes": [
+    "혁명",
+    "자유",
+    "애국"
+   ],
+   "age_band": "16+",
+   "genre_norm": "정치 에세이",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "0983c516-37b5-4f84-8653-7c51b782f0dd",
+   "source": "standard_ebooks",
+   "title": "Sanine",
+   "author": "Mikhail Artsybashev",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "개인주의·관능을 옹호한 논쟁 소설 (번역).",
+   "themes": [
+    "개인주의",
+    "관능",
+    "허무"
+   ],
+   "age_band": "18+",
+   "genre_norm": "사상 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "099ad104-1318-453b-b850-a7a62bd8f0f1",
+   "source": "gutenberg",
+   "title": "The Enchanted April",
+   "author": "Elizabeth Von Arnim",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "네 영국 여성이 이탈리아 성을 한 달 빌려 지내며 변화하는 이야기.",
+   "themes": [
+    "회복",
+    "우정",
+    "자연"
+   ],
+   "age_band": "12+",
+   "genre_norm": "힐링 소설",
+   "est_cefr": "B1"
+  },
+  {
+   "id": "09b4432e-1b9c-44f6-bc72-f61f7bce618f",
+   "source": "standard_ebooks",
+   "title": "The Marrow of Tradition",
+   "author": "Charles W. Chesnutt",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "인종 폭동을 다룬 흑인 작가의 소설.",
+   "themes": [
+    "인종",
+    "폭동",
+    "정의"
+   ],
+   "age_band": "16+",
+   "genre_norm": "사회 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "09d3fc1d-eb69-4b9c-9741-d5dcc62f8daa",
+   "source": "pressbooks",
+   "title": "Introduction to Sociology – 2nd Canadian Edition",
+   "author": "William Little",
+   "year": null,
+   "genre": "Sociology",
+   "subjects": [
+    "Sociology"
+   ],
+   "description": "Sociology OA 교재 (Pressbooks · CC-BY · 실 메타는 ingest 시 재취득)",
+   "synopsis_ko": null,
+   "themes": null,
+   "age_band": null,
+   "genre_norm": null,
+   "est_cefr": null
+  },
+  {
+   "id": "09ff6c3a-c8f5-4cb1-b76e-64b855becd18",
+   "source": "standard_ebooks",
+   "title": "The Man in the Queue",
+   "author": "Josephine Tey",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "줄 서다 살해된 남자 사건 (그랜트 경감).",
+   "themes": [
+    "추리",
+    "살인",
+    "경찰"
+   ],
+   "age_band": "15+",
+   "genre_norm": "추리 소설",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "0a056eac-f8d9-41b7-96b9-09ec78a2800c",
+   "source": "standard_ebooks",
+   "title": "Marius the Epicurean",
+   "author": "Walter Pater",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "로마 청년의 미학·정신 편력.",
+   "themes": [
+    "미학",
+    "철학",
+    "로마"
+   ],
+   "age_band": "18+",
+   "genre_norm": "철학 소설",
+   "est_cefr": "C2"
+  },
+  {
+   "id": "0a0a00e3-54c8-448a-87b1-acfdeb4b4778",
+   "source": "standard_ebooks",
+   "title": "Shepherds of the Wild",
+   "author": "Edison Marshall",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "야생에서 자아를 찾는 모험.",
+   "themes": [
+    "자연",
+    "성장",
+    "모험"
+   ],
+   "age_band": "14+",
+   "genre_norm": "자연 소설",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "0a1aa263-30b6-4913-8905-85f1c201275c",
+   "source": "librivox",
+   "title": "Bible (WEB) 19: Psalms - Selections",
+   "author": "World English Bible",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "To celebrate Easter, LibriVox volunteers bring you nine different recordings of various psalms from the World English Bible . This was the weekly poetry project for the week of April 9th, 2006. (Summary by Annie Coleman) This collection includes: Psalm 5 Psalm 23 Psalm 27 Psalm 88 Psalm 96 Psalm 98 Psalm 123 Psalm 131",
+   "synopsis_ko": "부활절 기념으로 9명이 낭독한 WEB 성경 시편 모음 (5·23·27·88·96·98·123·131편).",
+   "themes": [
+    "성경",
+    "시편",
+    "부활절",
+    "WEB"
+   ],
+   "age_band": "12+",
+   "genre_norm": "종교/시편",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "0a1b5a79-f59b-4d95-993b-d827e44a0dd4",
+   "source": "standard_ebooks",
+   "title": "Khaled",
+   "author": "F. Marion Crawford",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "영혼을 얻으려는 정령의 아라비안 로맨스.",
+   "themes": [
+    "환상",
+    "영혼",
+    "사랑"
+   ],
+   "age_band": "15+",
+   "genre_norm": "환상 로맨스",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "0acbe2ad-8c12-4fd1-ab78-60c4e2d16584",
+   "source": "standard_ebooks",
+   "title": "The Hairy Ape",
+   "author": "Eugene O’Neill",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "소속을 잃은 화부의 비극.",
+   "themes": [
+    "소외",
+    "계급",
+    "정체성"
+   ],
+   "age_band": "16+",
+   "genre_norm": "표현주의 희곡",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "0b535bbe-3570-41c9-9f13-cc7563cbc589",
+   "source": "standard_ebooks",
+   "title": "The Black Moth",
+   "author": "Georgette Heyer",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "18세기 노상강도가 된 귀족.",
+   "themes": [
+    "귀족",
+    "모험",
+    "사랑"
+   ],
+   "age_band": "14+",
+   "genre_norm": "역사 로맨스",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "0b5c277c-e3df-457f-ae92-865430e1c1bc",
+   "source": "standard_ebooks",
+   "title": "Sons and Lovers",
+   "author": "D. H. Lawrence",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "모자 관계에 매인 청년의 성장.",
+   "themes": [
+    "모성",
+    "사랑",
+    "성장"
+   ],
+   "age_band": "17+",
+   "genre_norm": "자전 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "0b9c2ed5-88c8-4a2c-872c-619ec3f48b34",
+   "source": "standard_ebooks",
+   "title": "Hamilton",
+   "author": "Mary P. Hamlin",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "알렉산더 해밀턴을 다룬 희곡.",
+   "themes": [
+    "정치",
+    "역사",
+    "미국"
+   ],
+   "age_band": "14+",
+   "genre_norm": "역사 희곡",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "0badb826-741e-45a3-a832-d6dc1a827a55",
+   "source": "librivox",
+   "title": "小倉百人一首 (Ogura Hyakunin Isshu)",
+   "author": "Teika no Fujiwara",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "Hyakunin isshu (百人一首) is a traditional style of compiling Japanese waka poetry where each contributor writes one poem for the anthology. (Summary from Wikipedia)",
+   "synopsis_ko": "오구라 백인일수 — 100명 시인 와카 모음 (일본어 원전).",
+   "themes": [
+    "일본어",
+    "와카",
+    "100인1수",
+    "일본"
+   ],
+   "age_band": "13+",
+   "genre_norm": "시 (일본어)",
+   "est_cefr": "N/A"
+  },
+  {
+   "id": "0baf2178-ce39-4c68-a325-38d315a478d7",
+   "source": "standard_ebooks",
+   "title": "The New Freedom",
+   "author": "Woodrow Wilson",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "윌슨 대통령의 진보 정치 강령.",
+   "themes": [
+    "진보",
+    "자유",
+    "정치"
+   ],
+   "age_band": "17+",
+   "genre_norm": "정치",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "0bb61dbf-bc38-4efb-afd9-cfc39f100833",
+   "source": "standard_ebooks",
+   "title": "The Taming of the Shrew",
+   "author": "William Shakespeare",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "고집 센 여인을 길들이는 코미디.",
+   "themes": [
+    "결혼",
+    "길들임",
+    "위트"
+   ],
+   "age_band": "13+",
+   "genre_norm": "희극(운문)",
+   "est_cefr": "C2"
+  },
+  {
+   "id": "0bc62cea-f925-4862-8500-805ab1275c90",
+   "source": "librivox",
+   "title": "Insomnia Collection Vol. 003",
+   "author": "Various",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "Soporific dullness is in the ear of the listener, and what's tedium incarnate to one person will be another person's passion and delight. However, it is hoped that at least one from the range of topics here presented will lull the busy mind to a state of sweet sleep. Introduction by Cori Samuel.",
+   "synopsis_ko": "LibriVox 불면증용 단편 모음 3권.",
+   "themes": [
+    "단편 모음",
+    "LibriVox",
+    "평이",
+    "수면"
+   ],
+   "age_band": "13+",
+   "genre_norm": "단편 모음",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "0befaa97-f0dc-4880-9c24-8d5e756e819c",
+   "source": "standard_ebooks",
+   "title": "Short Fiction",
+   "author": "Clifford D. Simak",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "전원적 인간미의 SF.",
+   "themes": [
+    "SF",
+    "전원",
+    "인간성"
+   ],
+   "age_band": "14+",
+   "genre_norm": "SF 단편집",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "0c17beb2-d625-4d7f-9810-7f070bd3e16d",
+   "source": "standard_ebooks",
+   "title": "The Benson Murder Case",
+   "author": "S. S. Van Dine",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "탐정 파일로 밴스의 첫 사건.",
+   "themes": [
+    "추리",
+    "살인",
+    "탐정"
+   ],
+   "age_band": "15+",
+   "genre_norm": "추리 소설",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "0c1fe424-a493-4ab2-80ec-3cc419f71d89",
+   "source": "standard_ebooks",
+   "title": "Brown on Resolution",
+   "author": "C. S. Forester",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "한 수병의 고독한 저항을 그린 해군 소설.",
+   "themes": [
+    "전쟁",
+    "의무",
+    "바다"
+   ],
+   "age_band": "14+",
+   "genre_norm": "해전 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "0c4095aa-f3c5-45e6-9671-25916198c60a",
+   "source": "standard_ebooks",
+   "title": "Before Adam",
+   "author": "Jack London",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "원시 인류의 기억을 꿈꾸는 소설.",
+   "themes": [
+    "진화",
+    "원시",
+    "꿈"
+   ],
+   "age_band": "13+",
+   "genre_norm": "선사 SF",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "0c4935c3-86ab-4453-9ffe-a1a9abcb65b1",
+   "source": "standard_ebooks",
+   "title": "An Inquiry Into the Accordancy of War with the Principles of Christianity",
+   "author": "Jonathan Dymond",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "전쟁과 기독교 원리의 양립성을 따진 논고.",
+   "themes": [
+    "평화",
+    "윤리",
+    "종교"
+   ],
+   "age_band": "18+",
+   "genre_norm": "윤리 논설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "0c76c315-bae8-4ccf-8170-70ab8cc94b52",
+   "source": "standard_ebooks",
+   "title": "Main Street",
+   "author": "Sinclair Lewis",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "소도시의 편협함과 맞선 여성.",
+   "themes": [
+    "소도시",
+    "순응",
+    "여성"
+   ],
+   "age_band": "16+",
+   "genre_norm": "사회 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "0c7fa538-abd0-4825-99d5-d8d183dbe89b",
+   "source": "standard_ebooks",
+   "title": "A Confession",
+   "author": "Leo Tolstoy",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "톨스토이가 삶의 의미와 신앙을 탐구한 고백 (번역).",
+   "themes": [
+    "신앙",
+    "삶의의미",
+    "회심"
+   ],
+   "age_band": "17+",
+   "genre_norm": "철학 에세이",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "0c961c25-c38b-4d47-b2a1-65870d206e88",
+   "source": "standard_ebooks",
+   "title": "The Sorrows of Young Werther",
+   "author": "J. W. von Goethe",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "이루지 못한 사랑에 절망하는 청년 (번역).",
+   "themes": [
+    "사랑",
+    "절망",
+    "낭만"
+   ],
+   "age_band": "16+",
+   "genre_norm": "서간 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "0ce151c6-df85-4618-94b8-59acfb8a8f51",
+   "source": "standard_ebooks",
+   "title": "The School for Scandal",
+   "author": "Richard Brinsley Sheridan",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "험담과 위선을 풍자한 18세기 희극.",
+   "themes": [
+    "위선",
+    "험담",
+    "풍자"
+   ],
+   "age_band": "14+",
+   "genre_norm": "풍속 희극",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "0d0c1c0c-4b47-426c-95f6-a1a8e1ad1443",
+   "source": "standard_ebooks",
+   "title": "To Cuba and Back",
+   "author": "Richard Henry Dana Jr.",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "노예제 시대 쿠바 여행 견문록.",
+   "themes": [
+    "여행",
+    "쿠바",
+    "노예제"
+   ],
+   "age_band": "15+",
+   "genre_norm": "여행 회고",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "0d65406e-0c9a-442c-bcfd-495f9f9fdca2",
+   "source": "standard_ebooks",
+   "title": "Henry IV, Part I",
+   "author": "William Shakespeare",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "핫스퍼 반란과 할 왕자·폴스타프.",
+   "themes": [
+    "왕권",
+    "명예",
+    "성장"
+   ],
+   "age_band": "15+",
+   "genre_norm": "사극(운문)",
+   "est_cefr": "C2"
+  },
+  {
+   "id": "0db72196-0b80-4352-9fe3-6da538d1f11d",
+   "source": "standard_ebooks",
+   "title": "Germinie Lacerteux",
+   "author": "Edmond de Goncourt",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "하녀의 이중생활과 파멸 (번역).",
+   "themes": [
+    "타락",
+    "이중생활",
+    "계급"
+   ],
+   "age_band": "17+",
+   "genre_norm": "자연주의 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "0dba598a-cab1-4341-924e-2d3717449a9d",
+   "source": "librivox",
+   "title": "O Southland!",
+   "author": "James Weldon Johnson",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "In celebration of Juneteenth , LibriVox volunteers bring you five different versions of O Southland! , by James Weldon Johnson. This was the weekly poetry project for 18 June 2006. (Summary by Annie Coleman)",
+   "synopsis_ko": "준틴스 기념 5명 낭독한 James Weldon Johnson 의 \"O Southland!\".",
+   "themes": [
+    "시",
+    "흑인 미국",
+    "Johnson",
+    "남부"
+   ],
+   "age_band": "13+",
+   "genre_norm": "시/단편",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "0dcf0f59-73cc-43ba-a7db-fb0b190a48dc",
+   "source": "standard_ebooks",
+   "title": "Arrowsmith",
+   "author": "Sinclair Lewis",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "이상과 현실 사이에서 갈등하는 의사 (퓰리처).",
+   "themes": [
+    "과학",
+    "이상",
+    "타협"
+   ],
+   "age_band": "16+",
+   "genre_norm": "사회 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "0e2adf51-7292-4ca2-89b8-871c8bd9b6a7",
+   "source": "standard_ebooks",
+   "title": "Short Fiction",
+   "author": "Vsevolod Garshin",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "전쟁·광기를 그린 러시아 단편 (번역).",
+   "themes": [
+    "전쟁",
+    "광기",
+    "연민"
+   ],
+   "age_band": "16+",
+   "genre_norm": "단편집",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "0e42db28-ccb3-49de-91d2-b91e784b8e5d",
+   "source": "standard_ebooks",
+   "title": "The Cherry Orchard",
+   "author": "Anton Chekhov",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "몰락하는 귀족 가문과 벚꽃 동산 (번역).",
+   "themes": [
+    "몰락",
+    "변화",
+    "러시아"
+   ],
+   "age_band": "15+",
+   "genre_norm": "희곡",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "0e76fbad-d442-4905-9118-bd8cdc9a8e0a",
+   "source": "standard_ebooks",
+   "title": "The White Company",
+   "author": "Arthur Conan Doyle",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "백년전쟁기 영국 용병단의 무용담.",
+   "themes": [
+    "기사도",
+    "전쟁",
+    "모험"
+   ],
+   "age_band": "14+",
+   "genre_norm": "역사 모험",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "0e830f3b-0e33-473c-a86b-d758645018bd",
+   "source": "standard_ebooks",
+   "title": "Phineas Redux",
+   "author": "Anthony Trollope",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "정계로 돌아온 피니어스의 시련.",
+   "themes": [
+    "정치",
+    "재판",
+    "명예"
+   ],
+   "age_band": "16+",
+   "genre_norm": "정치 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "0e8f9863-9199-44f6-9a26-780b4db4a2f1",
+   "source": "standard_ebooks",
+   "title": "Of Human Bondage",
+   "author": "W. Somerset Maugham",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "집착적 사랑에 매인 청년의 성장.",
+   "themes": [
+    "집착",
+    "성장",
+    "예술"
+   ],
+   "age_band": "17+",
+   "genre_norm": "자전 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "0eb28216-68d7-42ae-a3d7-6c22186626e9",
+   "source": "standard_ebooks",
+   "title": "The Incredulity of Father Brown",
+   "author": "G. K. Chesterton",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "브라운 신부의 합리적 미스터리.",
+   "themes": [
+    "추리",
+    "신부",
+    "위트"
+   ],
+   "age_band": "14+",
+   "genre_norm": "추리 단편집",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "0ee656a7-5190-44b3-a8ac-99acbf4e68fe",
+   "source": "standard_ebooks",
+   "title": "The Small Bachelor",
+   "author": "P. G. Wodehouse",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "뉴욕을 무대로 한 사랑 소동.",
+   "themes": [
+    "코미디",
+    "사랑",
+    "뉴욕"
+   ],
+   "age_band": "14+",
+   "genre_norm": "코믹 소설",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "0eed6805-3b2d-458b-af8b-ccb0b06933f3",
+   "source": "storyweaver",
+   "title": "Angry Akku",
+   "author": "Vinayak Varma",
+   "year": null,
+   "genre": "Level 2",
+   "subjects": [
+    "storyweaver",
+    "picture-book",
+    "level-2"
+   ],
+   "description": null,
+   "synopsis_ko": "아쿠는 끔찍한 하루를 보내며 몹시, 아주 몹시 화가 나요. 아쿠의 화가 어떻게 가라앉는지 보며 화가 났을 때 무엇을 하면 좋을지 알려주는 감정 그림책.",
+   "themes": [
+    "분노 다스리기",
+    "감정 표현",
+    "자기조절"
+   ],
+   "age_band": "6+",
+   "genre_norm": "감정 그림책",
+   "est_cefr": "A2"
+  },
+  {
+   "id": "0efd726d-a174-4d4c-954d-acd0b5e04613",
+   "source": "standard_ebooks",
+   "title": "The Maltese Falcon",
+   "author": "Dashiell Hammett",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "탐정 샘 스페이드와 검은 매 조각상.",
+   "themes": [
+    "범죄",
+    "탐정",
+    "배신"
+   ],
+   "age_band": "16+",
+   "genre_norm": "하드보일드",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "0f308275-8de0-466d-b94f-2c1f600c94c9",
+   "source": "wikibooks",
+   "title": "Icelandic Songbook",
+   "author": "Wikibooks contributors",
+   "year": null,
+   "genre": "Subject:Humanities",
+   "subjects": [
+    "Subject:Humanities"
+   ],
+   "description": null,
+   "synopsis_ko": "아이슬란드의 전통 민요와 현대 인기곡 가사를 정리한 노래책. 영어 해설과 함께 곡명·작곡가·기원이 짧게 곁들여 있다. 영어 학습 자료보다는 음악·문화 자료에 가깝다.",
+   "themes": [
+    "음악",
+    "아이슬란드 문화",
+    "민요",
+    "다국어"
+   ],
+   "age_band": "15+",
+   "genre_norm": "노래책/가사집",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "0f3f78c6-9932-48f0-985e-e80bd646d121",
+   "source": "standard_ebooks",
+   "title": "The Hidden Staircase",
+   "author": "Carolyn Keene",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "낸시 드루의 유령 저택 사건.",
+   "themes": [
+    "추리",
+    "소녀",
+    "유령"
+   ],
+   "age_band": "10+",
+   "genre_norm": "소녀 추리",
+   "est_cefr": "B1"
+  },
+  {
+   "id": "0f4b926d-215d-4b79-8c8e-342fd039fa2b",
+   "source": "librivox",
+   "title": "Folklore of the Santal Parganas, Vol. 1",
+   "author": "Unknown",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "This is an intriguing collection of folklore from the Santal Parganas, a district in India located about 150 miles from Calcutta. As its preface implies, this collection is intended to give an unadulterated view of a culture through its folklore. It contains a variety of stories about different aspects of life, including family and marriage, religion, and work. In this first volume, taken from Par",
+   "synopsis_ko": "인도 Santal Parganas 지역 민담 모음 1권. 특정 인물 중심 — 영리한 자, 비극적 코미디.",
+   "themes": [
+    "민담",
+    "인도",
+    "Santal",
+    "구전"
+   ],
+   "age_band": "12+",
+   "genre_norm": "민담/지역",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "0f4d54f1-d3ac-4d10-8c78-5f0a0ac68433",
+   "source": "standard_ebooks",
+   "title": "The Plastic Age",
+   "author": "Percy Marks",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "1920년대 대학생의 방황과 사랑.",
+   "themes": [
+    "대학",
+    "청춘",
+    "사랑"
+   ],
+   "age_band": "16+",
+   "genre_norm": "사회 소설",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "0f4d8f66-ba02-43e7-ae7c-8f53d17540ce",
+   "source": "standard_ebooks",
+   "title": "The Transformation of Philip Jettan",
+   "author": "Georgette Heyer",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "멋쟁이로 변신해 사랑을 되찾는 청년.",
+   "themes": [
+    "변신",
+    "사랑",
+    "18세기"
+   ],
+   "age_band": "14+",
+   "genre_norm": "역사 로맨스",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "0f91458a-259e-43ce-b36d-557081893089",
+   "source": "standard_ebooks",
+   "title": "The Faerie Queene",
+   "author": "Edmund Spenser",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "미덕을 우의로 노래한 엘리자베스기 서사시.",
+   "themes": [
+    "미덕",
+    "기사도",
+    "우의"
+   ],
+   "age_band": "17+",
+   "genre_norm": "우의 서사시",
+   "est_cefr": "C2"
+  },
+  {
+   "id": "0fadee9d-914a-4f28-ad2e-7e6ce741de32",
+   "source": "standard_ebooks",
+   "title": "Vikram and the Vampire",
+   "author": "Richard F. Burton",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "시체귀가 들려주는 인도 액자 설화 (번역).",
+   "themes": [
+    "설화",
+    "인도",
+    "수수께끼"
+   ],
+   "age_band": "14+",
+   "genre_norm": "설화집",
+   "est_cefr": "C1"
+  }
+ ]
+}

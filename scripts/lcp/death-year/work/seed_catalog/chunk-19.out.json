@@ -1,0 +1,1439 @@
+{
+  "chunk": 19,
+  "resolved_at": "2026-12-04T04:25:25.699Z",
+  "groups": [
+    {
+      "author": "A. E. W. Mason",
+      "author_result": {
+        "name": "A. E. W. Mason",
+        "death_year": 1948,
+        "birth_year": 1865,
+        "method": "wikidata_p570",
+        "match": "writer:British writer (1865-1948)",
+        "qid": "Q382786",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q382786"
+        ],
+        "namesakes": 1
+      },
+      "books": [
+        {
+          "id": "ec191d91-730f-4fe6-87cd-8ae88f8b127d",
+          "title": "The Prisoner in the Opal",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "f828605f-7fb3-490b-b1d9-8d4213542563",
+          "title": "The House of the Arrow",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Aesop",
+      "author_result": {
+        "name": "Aesop",
+        "death_year": -564,
+        "birth_year": -620,
+        "method": "wikidata_p570",
+        "match": "p800:Aesop's Fables",
+        "qid": "Q43423",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q43423"
+        ],
+        "namesakes": 2
+      },
+      "books": [
+        {
+          "id": "49f63f04-b31a-4ffc-a940-36c89f27642b",
+          "title": "Aesop's Fables, Volume 10 (Fables 226-250)",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [
+            "known_non_english_author"
+          ],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": "translator_unknown"
+        },
+        {
+          "id": "4e5575cd-ad16-43fb-929c-d7839fe9e53f",
+          "title": "Aesop's Fables, Volume 01 (Fables 1-25)",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [
+            "known_non_english_author"
+          ],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": "translator_unknown"
+        },
+        {
+          "id": "daf68003-c5b5-4b80-a998-a8f8fc008962",
+          "title": "Aesop's Fables, Volume 12 (Fables 276-284)",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [
+            "known_non_english_author"
+          ],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": "translator_unknown"
+        },
+        {
+          "id": "f06bd8a4-2cc6-4acb-b394-36a693472341",
+          "title": "Aesop's Fables, Volume 02 (Fables 26-50)",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [
+            "known_non_english_author"
+          ],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": "translator_unknown"
+        },
+        {
+          "id": "fd5f4bed-e0c3-4afb-beee-abcf96e83611",
+          "title": "Aesop's Fables, Volume 11 (Fables 251-275)",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [
+            "known_non_english_author"
+          ],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": "translator_unknown"
+        }
+      ]
+    },
+    {
+      "author": "Agatha Christie",
+      "author_result": {
+        "name": "Agatha Christie",
+        "death_year": 1976,
+        "birth_year": 1890,
+        "method": "wikidata_p570",
+        "match": "writer:English mystery and detective writer (1890–1976)",
+        "qid": "Q35064",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q35064"
+        ],
+        "namesakes": 1
+      },
+      "books": [
+        {
+          "id": "dc5b783e-6675-485d-8da8-27b3f158b596",
+          "title": "Partners in Crime",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Ameen Rihani",
+      "author_result": {
+        "name": "Ameen Rihani",
+        "death_year": null,
+        "reason": "wikidata_no_human_match+openlibrary_no_death_date"
+      },
+      "books": [
+        {
+          "id": "1efd3b70-78f8-4dd4-90d7-748a5815e14a",
+          "title": "The Book of Khalid",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "American Standard Version",
+      "author_result": {
+        "name": "American Standard Version",
+        "death_year": null,
+        "reason": "wikidata_no_human_match+openlibrary_no_death_date"
+      },
+      "books": [
+        {
+          "id": "08b2fb51-d909-4709-b40e-e10d1db151d3",
+          "title": "Bible (ASV) 18: Job",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "46130bd2-f063-459e-acd1-5f7fe1c186c0",
+          "title": "Bible (ASV) NT 18: Epistle to Philemon",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "5c3f11b3-bfc7-4845-a845-041226aeab98",
+          "title": "Bible (ASV) NT 20: James",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "83ed29cf-4c13-4189-8128-08e73bb4ef30",
+          "title": "Bible (ASV) NT 02: Mark",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "9f6cacc8-f66d-4e0c-8f1e-bd7b33bf8baa",
+          "title": "Bible (ASV) NT 19: Hebrews",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "acde6e51-6389-47fc-90c7-e574e0a4c00e",
+          "title": "Bible (ASV) NT 26: Epistle of Jude",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "b13964db-e536-41fe-873d-ddb3ae401d2d",
+          "title": "Bible (ASV) NT 21: 1 Peter",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "c260aa74-a8ac-4086-809e-444c83591237",
+          "title": "Bible (ASV) NT 10: Ephesians",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "ca5b6a2f-3ab5-4ebf-ba8b-7ae69e10c33f",
+          "title": "Bible (ASV) NT 06: Romans",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "d4782990-b627-4c1b-80a5-de3af353786b",
+          "title": "Bible (ASV) NT 22: 2 Peter",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "d49e3be3-bdd9-40f3-a944-19532ddc905a",
+          "title": "Bible (ASV) NT 09: Galatians",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "deb0d77e-72f1-4d42-a1bd-946359f75815",
+          "title": "Bible (ASV) NT 23: 1 John",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "df1c582a-a686-40f7-832d-3947669280a6",
+          "title": "Bible (ASV) NT 24: 2 John",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "e308e4c4-2d89-4483-9e44-6b1990ddb792",
+          "title": "Bible (ASV) NT 12: Colossians",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "e3097fc7-010d-4eb0-b98b-27ee7b5def80",
+          "title": "Bible (ASV) NT 11: Philippians",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "f9df1541-cdc8-4fa1-9db6-a3c77d4a6c8f",
+          "title": "Bible (ASV) NT 25: 3 John",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Ann Radcliffe",
+      "author_result": {
+        "name": "Ann Radcliffe",
+        "death_year": 1823,
+        "birth_year": 1764,
+        "method": "wikidata_p570",
+        "match": "writer:English author and pioneer of the Gothic novel (1764–1823)",
+        "qid": "Q231944",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q231944"
+        ],
+        "namesakes": 2
+      },
+      "books": [
+        {
+          "id": "b07e396c-bd7c-4a4f-8b02-3ffaff66dbe2",
+          "title": "The Italian",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Anna Katharine Green",
+      "author_result": {
+        "name": "Anna Katharine Green",
+        "death_year": 1935,
+        "birth_year": 1846,
+        "method": "wikidata_p570",
+        "match": "writer:American novelist (1846–1935)",
+        "qid": "Q442130",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q442130"
+        ],
+        "namesakes": 1
+      },
+      "books": [
+        {
+          "id": "e2eff147-9d76-4a24-b42b-e840e8265a04",
+          "title": "Hand and Ring",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Anonymous",
+      "author_result": {
+        "death_year": null,
+        "reason": "anonymous_or_no_author"
+      },
+      "books": [
+        {
+          "id": "943070be-9ccc-4b14-b2d9-a92bbac25c2b",
+          "title": "Arabian Nights Entertainments, Volume 01",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Anton Chekhov",
+      "author_result": {
+        "name": "Anton Chekhov",
+        "death_year": 1904,
+        "birth_year": 1860,
+        "method": "wikidata_p570",
+        "match": "writer:Russian dramatist and author (1860–1904)",
+        "qid": "Q5685",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q5685"
+        ],
+        "namesakes": 1
+      },
+      "books": [
+        {
+          "id": "95a5abcb-d9e5-4c4f-b1ac-1a4730d556cb",
+          "title": "Ivanov",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug",
+            "known_non_english_author"
+          ],
+          "translators": [
+            {
+              "slug": "constance-garnett",
+              "role": "translator",
+              "name": "Constance Garnett",
+              "death_year": 1946,
+              "birth_year": 1861,
+              "method": "wikidata_p570",
+              "match": "occupation:translator",
+              "qid": "Q2495818",
+              "evidence": [
+                "https://www.wikidata.org/wiki/Q2495818"
+              ],
+              "namesakes": 1
+            }
+          ],
+          "translator_death_year": 1946,
+          "translator_reason": null
+        },
+        {
+          "id": "dff69329-0f73-4d5d-bc72-2bf04b2495bc",
+          "title": "Tales of Chekhov Vol. 01",
+          "status": "pending",
+          "need_author": false,
+          "translation_signals": [
+            "known_non_english_author"
+          ],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": "translator_unknown"
+        }
+      ]
+    },
+    {
+      "author": "Antonio Colmenero de Ledesma",
+      "author_result": {
+        "name": "Antonio Colmenero de Ledesma",
+        "death_year": null,
+        "reason": "wikidata_no_writer_match+openlibrary_no_death_date"
+      },
+      "books": [
+        {
+          "id": "196390b5-2176-44b6-a456-833721fc5b1e",
+          "title": "Chocolate: or, An Indian Drinke",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Aristophanes",
+      "author_result": {
+        "name": "Aristophanes",
+        "death_year": -385,
+        "birth_year": -445,
+        "method": "wikidata_p570",
+        "match": "p800:The Birds",
+        "qid": "Q43353",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q43353"
+        ],
+        "namesakes": 4
+      },
+      "books": [
+        {
+          "id": "054c2bfe-4dfd-46b8-9240-8d5d9a34ab27",
+          "title": "The Birds",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug"
+          ],
+          "translators": [
+            {
+              "slug": "the-athenian-society",
+              "role": "contributor_role_unverified",
+              "name": "The Athenian Society",
+              "death_year": null,
+              "reason": "wikidata_no_human_match+openlibrary_no_death_date"
+            }
+          ],
+          "translator_death_year": null,
+          "translator_reason": "translator_unresolved"
+        }
+      ]
+    },
+    {
+      "author": "Aristotle",
+      "author_result": {
+        "name": "Aristotle",
+        "death_year": -322,
+        "birth_year": -384,
+        "method": "wikidata_p570",
+        "match": "p800:Politics",
+        "qid": "Q868",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q868"
+        ],
+        "namesakes": 1
+      },
+      "books": [
+        {
+          "id": "ffd8f9bf-9309-49d0-a1d0-436a38a89402",
+          "title": "Politics",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [
+            "known_non_english_author"
+          ],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": "translator_unknown"
+        }
+      ]
+    },
+    {
+      "author": "Arthur B. Reeve",
+      "author_result": {
+        "name": "Arthur B. Reeve",
+        "death_year": 1936,
+        "birth_year": 1880,
+        "method": "wikidata_p570",
+        "match": "writer:American journalist (1880-1936)",
+        "qid": "Q605989",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q605989"
+        ],
+        "namesakes": 1
+      },
+      "books": [
+        {
+          "id": "554dcdeb-3023-4d4e-93e0-cc16829d3cb4",
+          "title": "Craig Kennedy Stories",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Arthur Conan Doyle",
+      "author_result": {
+        "name": "Arthur Conan Doyle",
+        "death_year": 1930,
+        "birth_year": 1859,
+        "method": "wikidata_p570",
+        "match": "writer:British writer and physician (1859–1930)",
+        "qid": "Q35610",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q35610"
+        ],
+        "namesakes": 1
+      },
+      "books": [
+        {
+          "id": "8dac5127-e2a0-4f84-9e32-715d9b5780aa",
+          "title": "Brigadier Gerard Stories",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "abe1e83c-8320-4604-ba13-e00d4a4b7a1a",
+          "title": "The Maracot Deep",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "af0a22be-1a45-41b9-bf15-e05f27ea193a",
+          "title": "Sir Nigel",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Arthur Ransome",
+      "author_result": {
+        "name": "Arthur Ransome",
+        "death_year": 1967,
+        "birth_year": 1884,
+        "method": "wikidata_p570",
+        "match": "writer:English author and journalist (1884–1967)",
+        "qid": "Q515845",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q515845"
+        ],
+        "namesakes": 2
+      },
+      "books": [
+        {
+          "id": "2efe4d36-0f64-444f-b8b2-641619ec24c2",
+          "title": "Racundra’s First Cruise",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Bai Li 李白",
+      "author_result": {
+        "name": "Bai Li 李白",
+        "death_year": null,
+        "reason": "wikidata_no_hit+openlibrary_no_death_date"
+      },
+      "books": [
+        {
+          "id": "cc942425-6ec9-40f2-ae2b-6b223494fea4",
+          "title": "Drinking Alone by Moonlight",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Benito Pérez Galdós",
+      "author_result": {
+        "name": "Benito Pérez Galdós",
+        "death_year": 1920,
+        "birth_year": 1843,
+        "method": "wikidata_p570",
+        "match": "writer:Spanish realist novelist (1843–1920)",
+        "qid": "Q189869",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q189869"
+        ],
+        "namesakes": 1
+      },
+      "books": [
+        {
+          "id": "976409bb-6797-4521-9003-31d9b405f0cf",
+          "title": "Saragossa",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug",
+            "known_non_english_author"
+          ],
+          "translators": [
+            {
+              "slug": "minna-caroline-smith",
+              "role": "translator",
+              "name": "Minna Caroline Smith",
+              "death_year": 1929,
+              "birth_year": 1860,
+              "method": "wikidata_p570",
+              "match": "occupation:translator",
+              "qid": "Q63619199",
+              "evidence": [
+                "https://www.wikidata.org/wiki/Q63619199"
+              ],
+              "namesakes": 1
+            }
+          ],
+          "translator_death_year": 1929,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Brewster Kahle",
+      "author_result": {
+        "name": "Brewster Kahle",
+        "death_year": null,
+        "reason": "wikidata_no_p570+openlibrary_no_death_date"
+      },
+      "books": [
+        {
+          "id": "36cf0f33-3dcd-4fc5-b5bf-57a8b18859b6",
+          "title": "Open Library",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "C. H. Spurgeon",
+      "author_result": {
+        "name": "C. H. Spurgeon",
+        "death_year": 1892,
+        "birth_year": 1834,
+        "method": "wikidata_p570",
+        "match": "writer:British preacher, author, pastor and evangelist (1834-1892)",
+        "qid": "Q278825",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q278825"
+        ],
+        "namesakes": 1
+      },
+      "books": [
+        {
+          "id": "47dffd7f-ecb7-493a-ad80-963df63c5e05",
+          "title": "The Art of Illustration",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Calvin Coolidge",
+      "author_result": {
+        "name": "Calvin Coolidge",
+        "death_year": null,
+        "reason": "wikidata_no_writer_match+openlibrary_no_title_match"
+      },
+      "books": [
+        {
+          "id": "4036df71-7005-42f0-b5c7-e5562c12db4a",
+          "title": "The Autobiography of Calvin Coolidge",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Carlo Collodi",
+      "author_result": {
+        "name": "Carlo Collodi",
+        "death_year": 1890,
+        "birth_year": 1826,
+        "method": "wikidata_p570",
+        "match": "p800:The Adventures of Pinocchio",
+        "qid": "Q199588",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q199588"
+        ],
+        "namesakes": 2
+      },
+      "books": [
+        {
+          "id": "a364adca-09f3-43cf-ad68-e7f8da9b5251",
+          "title": "Adventures of Pinocchio",
+          "status": "pending",
+          "need_author": false,
+          "translation_signals": [
+            "known_non_english_author"
+          ],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": "translator_unknown"
+        }
+      ]
+    },
+    {
+      "author": "Carolyn Wells",
+      "author_result": {
+        "name": "Carolyn Wells",
+        "death_year": null,
+        "reason": "ambiguous_namesake",
+        "candidates": [
+          "Q5045486:1942",
+          "Q137485500:2023"
+        ]
+      },
+      "books": [
+        {
+          "id": "db1d5840-78ae-447d-ab32-b8187e7ac5fc",
+          "title": "The Gold Bag",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Charles Dickens",
+      "author_result": {
+        "name": "Charles Dickens",
+        "death_year": 1870,
+        "birth_year": 1812,
+        "method": "wikidata_p570",
+        "match": "p800:The Mystery of Edwin Drood",
+        "qid": "Q5686",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q5686"
+        ],
+        "namesakes": 3
+      },
+      "books": [
+        {
+          "id": "351ece49-2934-4455-9bf3-c3eef946b361",
+          "title": "The Mystery of Edwin Drood",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Charles Kingsley",
+      "author_result": {
+        "name": "Charles Kingsley",
+        "death_year": 1875,
+        "birth_year": 1819,
+        "method": "wikidata_p570",
+        "match": "writer:British clergyman, historian and novelist (1819–1875)",
+        "qid": "Q353238",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q353238"
+        ],
+        "namesakes": 6
+      },
+      "books": [
+        {
+          "id": "89e4effb-a6f5-4623-854d-c92670060c26",
+          "title": "Hypatia",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Charlotte M. Yonge",
+      "author_result": {
+        "name": "Charlotte M. Yonge",
+        "death_year": 1901,
+        "birth_year": 1823,
+        "method": "wikidata_p570",
+        "match": "writer:English writer, editor (1823–1901)",
+        "qid": "Q433098",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q433098"
+        ],
+        "namesakes": 1
+      },
+      "books": [
+        {
+          "id": "c2fab4b2-e2d3-4792-8c98-d00e6ac9b005",
+          "title": "The Clever Woman of the Family",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Chrétien, de Troyes, active 12th century",
+      "author_result": {
+        "name": "Chrétien, de Troyes, active 12th century",
+        "death_year": null,
+        "reason": "wikidata_no_hit+openlibrary_no_death_date"
+      },
+      "books": [
+        {
+          "id": "cf423dfb-c2df-4a12-92b3-f239adb2a68e",
+          "title": "Four Arthurian Romances",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Confucius",
+      "author_result": {
+        "name": "Confucius",
+        "death_year": -479,
+        "birth_year": -551,
+        "method": "wikidata_p570",
+        "match": "p800:Analects",
+        "qid": "Q4604",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q4604"
+        ],
+        "namesakes": 1
+      },
+      "books": [
+        {
+          "id": "26f06540-8b46-42fd-b7d0-52e23a06b75c",
+          "title": "Analects",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug",
+            "known_non_english_author"
+          ],
+          "translators": [
+            {
+              "slug": "james-legge",
+              "role": "translator",
+              "name": "James Legge",
+              "death_year": 1897,
+              "birth_year": null,
+              "method": "wikidata_p570",
+              "match": "occupation:translator",
+              "qid": "Q1287990",
+              "evidence": [
+                "https://www.wikidata.org/wiki/Q1287990"
+              ],
+              "namesakes": 2
+            }
+          ],
+          "translator_death_year": 1897,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "D. L. Moody",
+      "author_result": {
+        "name": "D. L. Moody",
+        "death_year": 1899,
+        "birth_year": 1837,
+        "method": "wikidata_p570",
+        "match": "writer:American evangelist (1837–1899)",
+        "qid": "Q453218",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q453218"
+        ],
+        "namesakes": 1
+      },
+      "books": [
+        {
+          "id": "0cdf4de2-6b71-47fe-8ba6-fdfbd9d9b554",
+          "title": "The Way to God and How to Find It",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "David Hume",
+      "author_result": {
+        "name": "David Hume",
+        "death_year": 1776,
+        "birth_year": 1711,
+        "method": "wikidata_p570",
+        "match": "p800:An Enquiry Concerning the Principles of Morals",
+        "qid": "Q37160",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q37160"
+        ],
+        "namesakes": 7
+      },
+      "books": [
+        {
+          "id": "0b85e819-4bf9-4741-b888-800e03ba3bcf",
+          "title": "A Treatise of Human Nature",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "e0e7be65-a46a-4c60-8cc0-89653c79cc7c",
+          "title": "An Enquiry Concerning the Principles of Morals",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Dorothy M. Richardson",
+      "author_result": {
+        "name": "Dorothy M. Richardson",
+        "death_year": 1957,
+        "birth_year": 1873,
+        "method": "wikidata_p570",
+        "match": "writer:British writer (1873–1957)",
+        "qid": "Q447268",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q447268"
+        ],
+        "namesakes": 1
+      },
+      "books": [
+        {
+          "id": "62c95586-0bb6-4811-8205-b9c11d2d6c09",
+          "title": "Oberland",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "6adaeaf8-c986-4d23-8371-4e172dbd7348",
+          "title": "Revolving Lights",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "a221a6a0-2ea5-42fb-9e3a-fed7c7cbc63c",
+          "title": "Deadlock",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "d8181b4b-46d6-4ce2-92f1-833dd089c943",
+          "title": "Interim",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "ddd7cca4-7449-4d0a-9a45-94a18a46ffd4",
+          "title": "The Trap",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Douay-Rheims Version (DRV)",
+      "author_result": {
+        "name": "Douay-Rheims Version (DRV)",
+        "death_year": null,
+        "reason": "wikidata_no_hit+openlibrary_no_death_date"
+      },
+      "books": [
+        {
+          "id": "b4166036-5a65-475f-a7f4-ec77526e96d5",
+          "title": "Bible (DRV) Apocrypha/Deuterocanon: Tobias",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "E. Nesbit",
+      "author_result": {
+        "name": "E. Nesbit",
+        "death_year": 1924,
+        "birth_year": 1858,
+        "method": "wikidata_p570",
+        "match": "writer:English author and poet (1858–1924)",
+        "qid": "Q231708",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q231708"
+        ],
+        "namesakes": 1
+      },
+      "books": [
+        {
+          "id": "c8b5a190-f3b5-4441-8745-d7093c4bd307",
+          "title": "Beautiful Stories from Shakespeare",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Edgar Rice Burroughs",
+      "author_result": {
+        "name": "Edgar Rice Burroughs",
+        "death_year": 1950,
+        "birth_year": 1875,
+        "method": "wikidata_p570",
+        "match": "writer:American writer (1875–1950)",
+        "qid": "Q148234",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q148234"
+        ],
+        "namesakes": 1
+      },
+      "books": [
+        {
+          "id": "5e9a3cee-30b1-4c22-bbcd-22810c2d3e37",
+          "title": "A Fighting Man of Mars",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "7ef43337-3554-4093-819c-6993c2b824a8",
+          "title": "Pirates of Venus",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "d4ca6394-088a-420b-b6b5-6aa0ad874ecf",
+          "title": "The Cave Girl",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Edgar Saltus",
+      "author_result": {
+        "name": "Edgar Saltus",
+        "death_year": 1921,
+        "birth_year": 1855,
+        "method": "wikidata_p570",
+        "match": "writer:American writer (1855–1921)",
+        "qid": "Q3719069",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q3719069"
+        ],
+        "namesakes": 1
+      },
+      "books": [
+        {
+          "id": "40975f31-4de7-4bfb-9918-8600bc9f467d",
+          "title": "Short Fiction",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "7101584e-1b4b-4a39-9080-eaaef400d2be",
+          "title": "The Perfume of Eros",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Edmund Burke",
+      "author_result": {
+        "name": "Edmund Burke",
+        "death_year": 1797,
+        "birth_year": 1729,
+        "method": "wikidata_p570",
+        "match": "p800:Reflections on the Revolution in France",
+        "qid": "Q165792",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q165792"
+        ],
+        "namesakes": 8
+      },
+      "books": [
+        {
+          "id": "f7f35778-6fb9-48a1-b685-0d5951f373ae",
+          "title": "Reflections on the Revolution in France",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Émile Gaboriau",
+      "author_result": {
+        "name": "Émile Gaboriau",
+        "death_year": 1873,
+        "birth_year": 1832,
+        "method": "wikidata_p570",
+        "match": "writer:French writer (1832-1873)",
+        "qid": "Q463513",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q463513"
+        ],
+        "namesakes": 1
+      },
+      "books": [
+        {
+          "id": "968a177f-69b1-48d4-8fc1-2ae37ee12bcf",
+          "title": "File No. 113",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug"
+          ],
+          "translators": [
+            {
+              "slug": "james-r-osgood-and-company",
+              "role": "contributor_role_unverified",
+              "name": "James R. Osgood And Company",
+              "death_year": null,
+              "reason": "wikidata_no_human_match+openlibrary_no_death_date"
+            }
+          ],
+          "translator_death_year": null,
+          "translator_reason": "translator_unresolved"
+        }
+      ]
+    },
+    {
+      "author": "Epictetus",
+      "author_result": {
+        "name": "Epictetus",
+        "death_year": null,
+        "reason": "conflicting_p570",
+        "candidates": [
+          "Q183144:138/125"
+        ]
+      },
+      "books": [
+        {
+          "id": "1979b155-95a2-4f55-a51b-d1ea517dfc2f",
+          "title": "Enchiridion of Epictetus",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "db3b7178-3411-4058-a06a-9a4213aadf68",
+          "title": "Golden Sayings of Epictetus",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Ernst Jünger",
+      "author_result": {
+        "name": "Ernst Jünger",
+        "death_year": 1998,
+        "birth_year": 1895,
+        "method": "wikidata_p570",
+        "match": "p800:Storm of Steel",
+        "qid": "Q76727",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q76727"
+        ],
+        "namesakes": 4
+      },
+      "books": [
+        {
+          "id": "06760f64-9d88-4fd7-b3c8-9bf0f84fe33c",
+          "title": "The Storm of Steel",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug"
+          ],
+          "translators": [
+            {
+              "slug": "basil-creighton",
+              "role": "translator",
+              "name": "Basil Creighton",
+              "death_year": 1989,
+              "birth_year": 1885,
+              "method": "wikidata_p570",
+              "match": "occupation:translator",
+              "qid": "Q59531813",
+              "evidence": [
+                "https://www.wikidata.org/wiki/Q59531813"
+              ],
+              "namesakes": 1
+            }
+          ],
+          "translator_death_year": 1989,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Fergus Hume",
+      "author_result": {
+        "name": "Fergus Hume",
+        "death_year": 1932,
+        "birth_year": 1859,
+        "method": "wikidata_p570",
+        "match": "writer:British writer (1859–1932)",
+        "qid": "Q866496",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q866496"
+        ],
+        "namesakes": 1
+      },
+      "books": [
+        {
+          "id": "1a041c68-4155-45cb-a2a3-ce3961024b6b",
+          "title": "The Green Mummy",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Franklin W. Dixon",
+      "author_result": {
+        "name": "Franklin W. Dixon",
+        "death_year": null,
+        "reason": "pseudonym",
+        "candidates": [
+          "Q1293795:1930",
+          "Q3040664:1982"
+        ]
+      },
+      "books": [
+        {
+          "id": "a11e7812-a8df-421b-bded-d5b439f1ad86",
+          "title": "The Great Airport Mystery",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    }
+  ]
+}

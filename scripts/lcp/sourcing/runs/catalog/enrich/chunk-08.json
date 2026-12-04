@@ -1,0 +1,1157 @@
+{
+ "chunk": 8,
+ "count": 60,
+ "items": [
+  {
+   "id": "3729f374-2363-4f65-8d86-a4eb8d5cc42e",
+   "source": "standard_ebooks",
+   "title": "Erewhon",
+   "author": "Samuel Butler",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "거꾸로 된 사회를 통한 빅토리아 풍자.",
+   "themes": [
+    "풍자",
+    "유토피아",
+    "사회"
+   ],
+   "age_band": "16+",
+   "genre_norm": "풍자 유토피아",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "3761cca9-682e-478c-8e88-912e6a2e4500",
+   "source": "standard_ebooks",
+   "title": "His Family",
+   "author": "Ernest Poole",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "변화하는 뉴욕 속 아버지와 세 딸 (퓰리처 1호).",
+   "themes": [
+    "가족",
+    "세대",
+    "도시"
+   ],
+   "age_band": "16+",
+   "genre_norm": "사회 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "376d4b50-b7fc-4ebc-afb6-767c512169d4",
+   "source": "standard_ebooks",
+   "title": "Mansfield Park",
+   "author": "Jane Austen",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "가난한 친척 패니의 도덕적 성장.",
+   "themes": [
+    "도덕",
+    "계급",
+    "사랑"
+   ],
+   "age_band": "14+",
+   "genre_norm": "로맨스 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "37c68eaf-5a96-41b4-ae04-2b888dbc9d8f",
+   "source": "standard_ebooks",
+   "title": "Five Weeks in a Balloon",
+   "author": "Jules Verne",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "기구로 아프리카를 횡단하는 모험 (번역).",
+   "themes": [
+    "모험",
+    "기구",
+    "탐험"
+   ],
+   "age_band": "12+",
+   "genre_norm": "모험 SF",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "38618b40-26df-49ce-bde1-e42f5be5949b",
+   "source": "standard_ebooks",
+   "title": "Richard II",
+   "author": "William Shakespeare",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "왕위를 잃는 리처드 2세의 비극.",
+   "themes": [
+    "왕권",
+    "폐위",
+    "운명"
+   ],
+   "age_band": "15+",
+   "genre_norm": "사극(운문)",
+   "est_cefr": "C2"
+  },
+  {
+   "id": "387de41f-0c5a-4456-998c-425c6e7e8372",
+   "source": "standard_ebooks",
+   "title": "The Defiant Agents",
+   "author": "Andre Norton",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "외계 행성의 원주민 후예 식민 SF.",
+   "themes": [
+    "SF",
+    "식민",
+    "모험"
+   ],
+   "age_band": "13+",
+   "genre_norm": "SF",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "38a12697-33ac-4eb4-a0b2-0dc2581ceff1",
+   "source": "standard_ebooks",
+   "title": "Coriolanus",
+   "author": "William Shakespeare",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "자존심 강한 로마 장군의 몰락.",
+   "themes": [
+    "권력",
+    "자존",
+    "배신"
+   ],
+   "age_band": "15+",
+   "genre_norm": "비극(운문)",
+   "est_cefr": "C2"
+  },
+  {
+   "id": "3951c675-63b0-44b2-8eb8-3525c4919dc1",
+   "source": "librivox",
+   "title": "Eve’s Diary",
+   "author": "Mark Twain",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "Eve’s Diary is a humorous monologue about Eve’s experiences at the dawn of creation. She is fascinated by every aspect of the new world around her and… Adam! The following is an extract from Adam: “She is all interest, eagerness, vivacity, the world is to her a charm, a wonder, a mystery, a joy; she can’t speak for delight when she finds a new flower, she must pet it and caress it and smell it and",
+   "synopsis_ko": "트웨인의 유머 단편 — 창세기 시작 시점 이브의 일기. 새로운 세계에 매료된 이브 + 그녀에 무관심한 아담을 가벼운 위트로 묘사.",
+   "themes": [
+    "유머",
+    "단편",
+    "창세기",
+    "트웨인"
+   ],
+   "age_band": "12+",
+   "genre_norm": "단편/유머",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "3959d367-412d-4c51-b735-ac439a414935",
+   "source": "standard_ebooks",
+   "title": "The Clue of the New Pin",
+   "author": "Edgar Wallace",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "밀실 금고 살인 사건.",
+   "themes": [
+    "추리",
+    "밀실",
+    "살인"
+   ],
+   "age_band": "15+",
+   "genre_norm": "추리 소설",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "3959feaa-956e-482f-8b9c-8c40c13011e8",
+   "source": "standard_ebooks",
+   "title": "The Survivors",
+   "author": "Tom Godwin",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "추방된 식민자들의 행성 생존.",
+   "themes": [
+    "SF",
+    "생존",
+    "식민"
+   ],
+   "age_band": "14+",
+   "genre_norm": "SF",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "399e2a1f-4e88-4cf5-b2c8-1cb6ff0b7447",
+   "source": "standard_ebooks",
+   "title": "Anna of the Five Towns",
+   "author": "Arnold Bennett",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "도예 마을 처녀의 억압된 삶.",
+   "themes": [
+    "가부장",
+    "돈",
+    "자아"
+   ],
+   "age_band": "14+",
+   "genre_norm": "사실주의 소설",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "39a08a77-e06d-40ac-8203-93c8c8a056c6",
+   "source": "standard_ebooks",
+   "title": "What Is to Be Done?",
+   "author": "Nikolay Chernyshevsky",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "새로운 인간상을 그린 러시아 사상 소설 (번역).",
+   "themes": [
+    "혁명",
+    "이상",
+    "여성"
+   ],
+   "age_band": "17+",
+   "genre_norm": "사상 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "39a424dc-7dfd-47c6-b971-e3ab646f392b",
+   "source": "standard_ebooks",
+   "title": "Sonnets from the Portuguese",
+   "author": "Elizabeth Barrett Browning",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "사랑을 노래한 소네트 연작.",
+   "themes": [
+    "사랑",
+    "헌신",
+    "소네트"
+   ],
+   "age_band": "15+",
+   "genre_norm": "시집",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "39e5820e-5bf9-45f0-82e3-f95d75e93026",
+   "source": "librivox",
+   "title": "Slant Book",
+   "author": "Peter Newell",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "This recording of Peter Newell’s The Slant Book (1910) kicks off voiced renderings by LibriVox of public domain books in the International Children's Digital Library (ICDL). The ICDL book can be found at: http://www.childrenslibrary.org/ . The Slant Book is literally the shape of a parallelogram, with the spine of the book running down one side. When opened, facing pages form a \"V\" shape. All the ",
+   "synopsis_ko": "1910년 Newell 의 그림책 — 페이지가 평행사변형 모양이라 펼치면 V 자. 유모차 탄 아기가 언덕을 내달리며 일으키는 혼란을 묘사. 특수 포맷 어린이책의 선구.",
+   "themes": [
+    "그림책",
+    "어린이",
+    "유아",
+    "Newell"
+   ],
+   "age_band": "5+",
+   "genre_norm": "어린이/그림책",
+   "est_cefr": "A2"
+  },
+  {
+   "id": "39fe4344-adc6-4ad8-bb78-552d3abe79dd",
+   "source": "standard_ebooks",
+   "title": "The Clue of the Twisted Candle",
+   "author": "Edgar Wallace",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "협박범 살인을 둘러싼 수사.",
+   "themes": [
+    "추리",
+    "협박",
+    "살인"
+   ],
+   "age_band": "15+",
+   "genre_norm": "추리 소설",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "3a09ba09-4201-4d97-96c5-2438b0194ad9",
+   "source": "standard_ebooks",
+   "title": "Brood of the Witch-Queen",
+   "author": "Sax Rohmer",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "마법사의 음모를 다룬 공포 스릴러.",
+   "themes": [
+    "오컬트",
+    "공포",
+    "음모"
+   ],
+   "age_band": "14+",
+   "genre_norm": "오컬트 스릴러",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "3a3fb282-c494-4323-abd3-17f030ff4654",
+   "source": "standard_ebooks",
+   "title": "Our Baseball Club and How It Won the Championship",
+   "author": "Noah Brooks",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "동네 야구단의 우승 도전.",
+   "themes": [
+    "야구",
+    "소년",
+    "우정"
+   ],
+   "age_band": "10+",
+   "genre_norm": "소년 소설",
+   "est_cefr": "B1"
+  },
+  {
+   "id": "3a46689d-297d-4e81-b5b9-ac82f68a1897",
+   "source": "standard_ebooks",
+   "title": "Magnolia Leaves",
+   "author": "Mary Weston Fordham",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "19세기 흑인 여성 시인의 시집.",
+   "themes": [
+    "신앙",
+    "애도",
+    "여성"
+   ],
+   "age_band": "14+",
+   "genre_norm": "시집",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "3a6635d0-8f03-4f5b-8b11-830064804ee4",
+   "source": "standard_ebooks",
+   "title": "Poetry",
+   "author": "Ring Lardner",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "유머·패러디 시.",
+   "themes": [
+    "유머",
+    "패러디",
+    "일상"
+   ],
+   "age_band": "14+",
+   "genre_norm": "시집",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "3a6981c3-48f5-479c-9b9a-ee5f6cd2c976",
+   "source": "standard_ebooks",
+   "title": "The Middle of Things",
+   "author": "J. S. Fletcher",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "의문의 살인과 숨겨진 유산.",
+   "themes": [
+    "추리",
+    "유산",
+    "살인"
+   ],
+   "age_band": "15+",
+   "genre_norm": "추리 소설",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "3ad0fe62-8105-466b-b257-aae4611425f9",
+   "source": "standard_ebooks",
+   "title": "The Shadow Line",
+   "author": "Joseph Conrad",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "첫 선장직을 맡은 청년의 시련.",
+   "themes": [
+    "바다",
+    "성장",
+    "시험"
+   ],
+   "age_band": "16+",
+   "genre_norm": "중편 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "3b1e90b3-8385-4932-92fc-d7e0b665db93",
+   "source": "standard_ebooks",
+   "title": "Invaders from the Infinite",
+   "author": "John W. Campbell",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "외계 침략에 맞서는 SF.",
+   "themes": [
+    "SF",
+    "외계",
+    "모험"
+   ],
+   "age_band": "13+",
+   "genre_norm": "스페이스 오페라",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "3b2f23f5-a9a9-49f1-bfcb-e1f888a8eac8",
+   "source": "standard_ebooks",
+   "title": "The Land of Little Rain",
+   "author": "Mary Austin",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "미국 남서부 사막의 자연을 그린 에세이.",
+   "themes": [
+    "사막",
+    "자연",
+    "서남부"
+   ],
+   "age_band": "15+",
+   "genre_norm": "자연 에세이",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "3b7cde54-77a3-449f-bdb9-619429e807b6",
+   "source": "standard_ebooks",
+   "title": "Winnie-the-Pooh",
+   "author": "A. A. Milne",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "곰돌이 푸와 친구들의 따뜻한 이야기.",
+   "themes": [
+    "동화",
+    "우정",
+    "유년"
+   ],
+   "age_band": "6+",
+   "genre_norm": "동화",
+   "est_cefr": "B1"
+  },
+  {
+   "id": "3bc2148a-36d4-4721-94c6-afb60d9fd3e3",
+   "source": "standard_ebooks",
+   "title": "The Gods of Mars",
+   "author": "Edgar Rice Burroughs",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "존 카터의 화성 모험 2부.",
+   "themes": [
+    "SF",
+    "화성",
+    "모험"
+   ],
+   "age_band": "13+",
+   "genre_norm": "모험 SF",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "3c499263-90a0-4841-b324-a7ef1ce1005f",
+   "source": "standard_ebooks",
+   "title": "The Kingdom of God Is Within You",
+   "author": "Leo Tolstoy",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "비폭력 무저항을 설파한 논저 (번역).",
+   "themes": [
+    "비폭력",
+    "신앙",
+    "양심"
+   ],
+   "age_band": "17+",
+   "genre_norm": "종교/정치",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "3c80ad44-5707-4a0a-b191-bedf90d7b5e7",
+   "source": "standard_ebooks",
+   "title": "The House by the River",
+   "author": "A. P. Herbert",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "살인을 은폐하는 시인의 몰락.",
+   "themes": [
+    "살인",
+    "죄책",
+    "템스"
+   ],
+   "age_band": "16+",
+   "genre_norm": "심리 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "3c930f94-a82f-49e5-ad3a-680bfd044064",
+   "source": "standard_ebooks",
+   "title": "South!",
+   "author": "Ernest Shackleton",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "남극 인듀어런스호 조난 생존기.",
+   "themes": [
+    "남극",
+    "탐험",
+    "생존"
+   ],
+   "age_band": "13+",
+   "genre_norm": "탐험 회고",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "3caa8e88-cc5f-4173-90e5-ffa9e79943c0",
+   "source": "standard_ebooks",
+   "title": "Irish Fairy Tales",
+   "author": "James Stephens",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "아일랜드 신화 재화.",
+   "themes": [
+    "신화",
+    "아일랜드",
+    "영웅"
+   ],
+   "age_band": "12+",
+   "genre_norm": "설화집",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "3cccc190-74f0-496c-9f97-1055e9be1dcd",
+   "source": "librivox",
+   "title": "Calendar of Sonnets",
+   "author": "Helen Hunt Jackson",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "Helen Hunt Jackson is probably most famous for her work on behalf of Native Americans’ rights. However, this short volume presents a sonnet for each month of the year, devoted simply and beautifully to the shifting wonder of nature through the seasons. (Summary by Laura Fox)",
+   "synopsis_ko": "Helen Hunt Jackson 의 12개월 소네트 모음. 각 달마다 자연의 변화를 노래한 짧고 아름다운 시 모음.",
+   "themes": [
+    "시",
+    "소네트",
+    "자연",
+    "계절"
+   ],
+   "age_band": "12+",
+   "genre_norm": "시집/소네트",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "3cee9399-7041-451b-9d2d-eb9961f415b7",
+   "source": "standard_ebooks",
+   "title": "The Aeneid",
+   "author": "Virgil",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "트로이 유민 아이네아스의 로마 건국 (번역).",
+   "themes": [
+    "영웅",
+    "운명",
+    "건국"
+   ],
+   "age_band": "15+",
+   "genre_norm": "서사시",
+   "est_cefr": "C2"
+  },
+  {
+   "id": "3cf2be07-30f8-4563-9eee-0d5c819a4721",
+   "source": "standard_ebooks",
+   "title": "The Adventures of Pinocchio",
+   "author": "Carlo Collodi",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "거짓말하면 코가 자라는 나무인형 (번역).",
+   "themes": [
+    "동화",
+    "성장",
+    "거짓말"
+   ],
+   "age_band": "8+",
+   "genre_norm": "환상 동화",
+   "est_cefr": "B1"
+  },
+  {
+   "id": "3cf6ab34-6c76-44cd-a115-859b6a76d3e8",
+   "source": "standard_ebooks",
+   "title": "The Country of the Pointed Firs",
+   "author": "Sarah Orne Jewett",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "메인주 어촌 마을의 잔잔한 스케치.",
+   "themes": [
+    "어촌",
+    "공동체",
+    "향수"
+   ],
+   "age_band": "15+",
+   "genre_norm": "전원 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "3d179dd6-b06b-49d1-99a4-0a347d2cf233",
+   "source": "standard_ebooks",
+   "title": "Short Fiction",
+   "author": "Jonas Lie",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "노르웨이 바다·민담 단편 (번역).",
+   "themes": [
+    "바다",
+    "민담",
+    "노르웨이"
+   ],
+   "age_band": "15+",
+   "genre_norm": "단편집",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "3d40012c-4749-426a-968e-086b5269c868",
+   "source": "librivox",
+   "title": "War of the Worlds",
+   "author": "H. G. Wells",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "H. G. Wells wrote The War of the Worlds in 1898, when there was much speculation about life on the planet Mars. The book is considered to be one of the first science fiction novels. In the story, an English gentleman narrates the events of a violent and fast paced Martian invasion. The frightening images of people fleeing from gigantic tripod machines and the prospect of life under Martian rule ha",
+   "synopsis_ko": "웰스의 1898년 SF — 영국 신사가 화성인의 폭력적·빠른 침공을 서술. 외계 침공 장르의 원형. 거대 삼각대 기계로 도망치는 사람들의 이미지.",
+   "themes": [
+    "SF",
+    "침공",
+    "화성",
+    "웰스"
+   ],
+   "age_band": "13+",
+   "genre_norm": "SF",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "3d44059a-193e-46fd-8938-3e80a4885730",
+   "source": "standard_ebooks",
+   "title": "The Financier",
+   "author": "Theodore Dreiser",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "금융가 카우퍼우드의 흥망 (욕망 3부작 1부).",
+   "themes": [
+    "금융",
+    "욕망",
+    "권력"
+   ],
+   "age_band": "17+",
+   "genre_norm": "사회 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "3d4cf812-7d55-431b-8d60-09337a02d8f3",
+   "source": "standard_ebooks",
+   "title": "The Elusive Pimpernel",
+   "author": "Baroness Orczy",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "스칼렛 핌퍼넬과 쇼블랭의 대결.",
+   "themes": [
+    "혁명",
+    "구출",
+    "영웅"
+   ],
+   "age_band": "14+",
+   "genre_norm": "역사 로맨스",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "3d539f0a-a87b-4dae-9b31-45ec3a6b3137",
+   "source": "standard_ebooks",
+   "title": "We",
+   "author": "Yevgeny Zamyatin",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "전체주의 미래 국가의 개인 (번역·디스토피아 효시).",
+   "themes": [
+    "디스토피아",
+    "전체주의",
+    "자유"
+   ],
+   "age_band": "16+",
+   "genre_norm": "디스토피아",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "3d66b8c4-d95a-4f03-8270-0806bff381a3",
+   "source": "standard_ebooks",
+   "title": "The Night Land",
+   "author": "William Hope Hodgson",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "태양이 꺼진 먼 미래의 어둠 세계.",
+   "themes": [
+    "미래",
+    "어둠",
+    "사랑"
+   ],
+   "age_band": "17+",
+   "genre_norm": "환상 SF",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "3d79f95d-3e06-44eb-8b53-861f151c9b44",
+   "source": "standard_ebooks",
+   "title": "A Passage to India",
+   "author": "E. M. Forster",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "영국령 인도에서 벌어진 오해와 재판을 통해 식민의 균열을 그림.",
+   "themes": [
+    "식민",
+    "인종",
+    "오해"
+   ],
+   "age_band": "16+",
+   "genre_norm": "식민/사회 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "3dca637d-23e5-4951-935d-ba67bcae2cd1",
+   "source": "standard_ebooks",
+   "title": "Indian Fairy Tales",
+   "author": "Joseph Jacobs",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "인도 민담 모음.",
+   "themes": [
+    "동화",
+    "인도",
+    "교훈"
+   ],
+   "age_band": "10+",
+   "genre_norm": "동화집",
+   "est_cefr": "B1"
+  },
+  {
+   "id": "3de8fbca-5638-41b8-8b52-cb31342c31e8",
+   "source": "standard_ebooks",
+   "title": "The Portrait of a Lady",
+   "author": "Henry James",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "자유를 좇다 함정에 빠지는 여성.",
+   "themes": [
+    "자유",
+    "결혼",
+    "배신"
+   ],
+   "age_band": "18+",
+   "genre_norm": "심리 소설",
+   "est_cefr": "C2"
+  },
+  {
+   "id": "3e16b7bf-2698-4f55-843d-e7fe036718ce",
+   "source": "standard_ebooks",
+   "title": "The Moon Maid",
+   "author": "Edgar Rice Burroughs",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "달 내부 세계와 지구 침공.",
+   "themes": [
+    "SF",
+    "달",
+    "전쟁"
+   ],
+   "age_band": "13+",
+   "genre_norm": "모험 SF",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "3e5bbe98-8e96-4b7f-b582-b63342f70516",
+   "source": "standard_ebooks",
+   "title": "The Picture of Dorian Gray",
+   "author": "Oscar Wilde",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "늙지 않는 청년과 그의 초상화의 타락.",
+   "themes": [
+    "미",
+    "타락",
+    "영혼"
+   ],
+   "age_band": "16+",
+   "genre_norm": "철학 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "3e6c6aa1-cced-42ad-8d64-b1bad5e2b343",
+   "source": "standard_ebooks",
+   "title": "The Argonautica",
+   "author": "Apollonius of Rhodes",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "황금 양털을 찾는 아르고호 원정 (번역).",
+   "themes": [
+    "영웅",
+    "원정",
+    "신화"
+   ],
+   "age_band": "16+",
+   "genre_norm": "서사시",
+   "est_cefr": "C2"
+  },
+  {
+   "id": "3e92a25d-de59-4725-9391-162d1bf6327b",
+   "source": "librivox",
+   "title": "Vagabond Song",
+   "author": "Bliss Carman",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "LibriVox volunteers bring you fifteen different recordings of A Vagabond Song, by Bliss Carman, to celebrate the Autumnal Equinox. This was the weekly poetry project for the week of September 24th, 2006.",
+   "synopsis_ko": "추분 기념 15명 낭독한 Bliss Carman 의 \"A Vagabond Song\".",
+   "themes": [
+    "시",
+    "가을",
+    "캐나다",
+    "Carman"
+   ],
+   "age_band": "12+",
+   "genre_norm": "시/단편",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "3ebda46c-b7e9-48a7-9051-fc762cf90f33",
+   "source": "standard_ebooks",
+   "title": "The Crock of Gold",
+   "author": "James Stephens",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "아일랜드 요정·철학자의 우화.",
+   "themes": [
+    "환상",
+    "아일랜드",
+    "철학"
+   ],
+   "age_band": "14+",
+   "genre_norm": "환상 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "3ed9d532-eee2-4580-87df-4f19c08f2d9f",
+   "source": "librivox",
+   "title": "Poems of Gerard Manley Hopkins",
+   "author": "Robert Bridges",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "Gerard Manley Hopkins (1844–89) was an English poet, educated at Oxford. Entering the Roman Catholic Church in 1866 and the Jesuit novitiate in 1868, he was ordained in 1877. Upon becoming a Jesuit he burned much of his early verse and abandoned the writing of poetry. However, the sinking in 1875 of a German ship carrying five Franciscan nuns, exiles from Germany, inspired him to write one of his ",
+   "synopsis_ko": "영국 예수회 사제·시인 Hopkins (1844~89) 의 시 모음. 격렬한 운율 실험 (sprung rhythm) — God's Grandeur·The Windhover 등 명작.",
+   "themes": [
+    "시",
+    "종교",
+    "운율",
+    "Hopkins"
+   ],
+   "age_band": "15+",
+   "genre_norm": "시집",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "3f024a98-93a4-4306-ae5e-f8d507eae401",
+   "source": "librivox",
+   "title": "Rocket Book",
+   "author": "Peter Newell",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "The Rocket Book can be listened to while viewing a beautiful facsimile edition at the International Children's Digital Libarary (ICDL): http://childrenslibrary.org/ The Rocket Book begins when the son of a building superintendent sets a match to a rocket he discovered in the basement. Suddenly, the rocket blasts its way up through apartment after apartment in a high-rise, disrupting and transformi",
+   "synopsis_ko": "관리인 아들이 지하실에서 발견한 로켓에 불을 붙이자 고층 아파트의 20가구를 차례로 통과해 다락에서 멈추는 어린이 그림책. 각 페이지에 로켓 구멍.",
+   "themes": [
+    "그림책",
+    "어린이",
+    "로켓",
+    "Newell"
+   ],
+   "age_band": "5+",
+   "genre_norm": "어린이/그림책",
+   "est_cefr": "A2"
+  },
+  {
+   "id": "3f07fcab-181b-4a6f-842f-748fb71bc923",
+   "source": "standard_ebooks",
+   "title": "A Man Could Stand Up—",
+   "author": "Ford Madox Ford",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "1차대전을 배경으로 한 포드의 모더니즘 4부작 중 한 권.",
+   "themes": [
+    "전쟁",
+    "기억",
+    "사랑"
+   ],
+   "age_band": "16+",
+   "genre_norm": "모더니즘 전쟁소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "3f3a8fbe-eda5-4eff-a5bb-3c2248a0d4d4",
+   "source": "librivox",
+   "title": "Poetics",
+   "author": "Aristotle",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "Aristotle’s Poetics from the 4th century B.C. aims to give a short study of storytelling. It discusses things like unity of plot, reversal of situation, and character in the context of Greek tragedy, comedy and epic poetry. But it still applies today. It is especially popular with screenwriters as seen in many script gurus’ how-to books. (Summary by Robert Foster)",
+   "synopsis_ko": "기원전 4세기 아리스토텔레스의 \"시학\" — 그리스 비극·희극·서사시의 스토리텔링 원리. 플롯의 단일성, 상황 전환, 인물 등을 다루며 오늘날 시나리오 작가 입문서로도 쓰인다.",
+   "themes": [
+    "문학이론",
+    "아리스토텔레스",
+    "시학",
+    "고대"
+   ],
+   "age_band": "15+",
+   "genre_norm": "문학/학술 고전",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "3f5ae222-3e82-4253-b731-c82a29cef12a",
+   "source": "librivox",
+   "title": "Lost World",
+   "author": "Sir Arthur Conan Doyle",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "The Lost World is a 1912 novel by Arthur Conan Doyle concerning an expedition to a plateau (native name is Tepuyes) in South America (Venezuela) where prehistoric animals (dinosaurs and other extinct creatures) still survive. The character of Professor Challenger was introduced in this book. Interestingly, for a seminal work of dinosaur-related fiction, the reptiles only occupy a small portion of ",
+   "synopsis_ko": "코난 도일 1912년 SF — 베네수엘라 고원에서 공룡과 멸종 생물이 살아남은 모습을 다룬다. Professor Challenger 시리즈 첫 작.",
+   "themes": [
+    "SF",
+    "탐험",
+    "공룡",
+    "Doyle"
+   ],
+   "age_band": "12+",
+   "genre_norm": "SF/모험",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "3ff5e11b-1d92-4b3b-8ed2-53d743433a0a",
+   "source": "standard_ebooks",
+   "title": "Short Fiction",
+   "author": "Beatrix Potter",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "피터 래빗 등 그림 동화 (단문).",
+   "themes": [
+    "동물",
+    "유년",
+    "자연"
+   ],
+   "age_band": "6+",
+   "genre_norm": "동물 동화",
+   "est_cefr": "B1"
+  },
+  {
+   "id": "4007bd73-9a6c-416a-91d2-4b93681ccc16",
+   "source": "librivox",
+   "title": "Book of the Damned",
+   "author": "Charles Hoy Fort",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "The Book of the Damned was the first published nonfiction work of the author Charles Fort (first edition 1919). Dealing with various types of anomalous phenomena including UFOs, strange falls of both organic and inorganic materials from the sky, odd weather patterns, the possible existence of creatures generally held to be mythological, disappearances of people under strange circumstances, and man",
+   "synopsis_ko": "1919년 출간된 Charles Fort 의 첫 논픽션. UFO·하늘에서 떨어진 이상한 물체·기괴한 기상 패턴·신화 생물·실종 사건 등 \"이상 현상학(anomalistics)\" 분야의 시초.",
+   "themes": [
+    "이상학",
+    "초자연",
+    "과학사",
+    "Fort"
+   ],
+   "age_band": "17+",
+   "genre_norm": "학술/논픽션",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "400ddefb-fa92-4b1a-bc9f-4ddc2d7b3e80",
+   "source": "standard_ebooks",
+   "title": "Orthodoxy",
+   "author": "G. K. Chesterton",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "정통 신앙을 변호한 체스터턴 명저.",
+   "themes": [
+    "신앙",
+    "역설",
+    "이성"
+   ],
+   "age_band": "17+",
+   "genre_norm": "종교 에세이",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "402c745d-d58f-418b-984f-ca47b42d70d7",
+   "source": "standard_ebooks",
+   "title": "Emily of New Moon",
+   "author": "L. M. Montgomery",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "작가를 꿈꾸는 고아 소녀 에밀리의 성장.",
+   "themes": [
+    "성장",
+    "글쓰기",
+    "상상"
+   ],
+   "age_band": "10+",
+   "genre_norm": "성장 소설",
+   "est_cefr": "B1"
+  },
+  {
+   "id": "40520c6f-65a4-416b-a368-18a7771ba221",
+   "source": "librivox",
+   "title": "Short Poetry Collection 006",
+   "author": "Various",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "LibriVox’s Short Poetry Collection 006: a collection of 20 public-domain poems.",
+   "synopsis_ko": "LibriVox 짧은 시 모음 6집 (20편).",
+   "themes": [
+    "시",
+    "모음",
+    "LibriVox",
+    "운문"
+   ],
+   "age_band": "12+",
+   "genre_norm": "시 모음",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "409084d1-d480-455a-8fa5-cd6fb478d80d",
+   "source": "standard_ebooks",
+   "title": "The Prime Minister",
+   "author": "Anthony Trollope",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "총리가 된 공작의 시련 (팰리저 연작).",
+   "themes": [
+    "정치",
+    "권력",
+    "결혼"
+   ],
+   "age_band": "16+",
+   "genre_norm": "정치 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "40f8a2c8-f5f6-469c-82e9-e97f26bcb07c",
+   "source": "standard_ebooks",
+   "title": "The Red Thumbmark",
+   "author": "R. Austin Freeman",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "지문 증거를 다룬 손다이크 첫 사건.",
+   "themes": [
+    "추리",
+    "지문",
+    "법의학"
+   ],
+   "age_band": "15+",
+   "genre_norm": "추리 소설",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "4125d6b0-c42a-43e3-83ff-0213b6483abc",
+   "source": "standard_ebooks",
+   "title": "Little Lord Fauntleroy",
+   "author": "Frances Hodgson Burnett",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "미국 소년이 영국 백작이 되는 이야기.",
+   "themes": [
+    "유년",
+    "신분",
+    "선의"
+   ],
+   "age_band": "10+",
+   "genre_norm": "아동 소설",
+   "est_cefr": "B1"
+  }
+ ]
+}

@@ -1,0 +1,731 @@
+{
+ "items": [
+  {
+   "id": "f6c73e23-8243-4fa9-8e1f-901b30fd8e4a",
+   "appeal": "법이 처벌하지 못하는 악인을 직접 심판하는 네 사람. 정의와 살인 사이에 선 그들을 독자는 응원해도 될까.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "f6cef329-369b-49c6-ae8e-a73c6e730a2d",
+   "appeal": "백만장자가 홧김에 호텔을 통째로 산 그날 밤, 손님 하나가 사라진다. 호화 호텔 속 왕실 음모극.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "f6fda1ed-6a18-4d6d-b6cd-48ac1c79b7a8",
+   "appeal": "회오리바람에 날려 간 도로시는 허수아비·양철 나무꾼·겁쟁이 사자와 함께 마법사를 찾아간다. 원하는 건 모두 각자 안에 있었을까.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.5,
+    "adult": 0.3
+   },
+   "cautions": [],
+   "known_for": [
+    {
+     "text": "1939년 MGM 영화 원작",
+     "url": "https://en.wikipedia.org/wiki/The_Wonderful_Wizard_of_Oz"
+    }
+   ]
+  },
+  {
+   "id": "f7107cda-c097-419f-966f-5734b9ed9c9d",
+   "appeal": "성자의 기적으로 눈을 뜬 맹인 부부는 서로가 아름답지 않다는 사실에 실망한다. 보는 게 나을까, 보지 못하는 게 나을까.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": [
+    "방언·고어 문체"
+   ]
+  },
+  {
+   "id": "f718210a-b86c-4759-a57a-bf11d5f7a63e",
+   "appeal": "외계 행성에 홀로 남은 생존자가 꿈을 조종하는 원주민과 마주친다. 살아남으려면 그들의 방식을 배워야 한다.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.7,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "f7320a49-e838-42af-b6b0-0b9580d19b0c",
+   "appeal": "욕심 많은 브라만, 영리한 동물, 지혜로운 왕 — 산스크리트 전통에서 온 짧은 인도 설화와 교훈.",
+   "audience_fit": {
+    "child": 0.6,
+    "teen": 0.4,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "f751e726-04e4-41b0-adf9-83c74c170538",
+   "appeal": "가난 속에서 글을 팔던 작가가 뜻밖의 유산으로 시골에 은거한다. 책·음식·계절에 대한 조용한 단상.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "f778a4c1-11f5-4d2d-99ba-7d47b5521635",
+   "appeal": "매미와 개미, 늑대와 어린 양 — 프랑스어 원문으로 듣는 라 퐁텐 우화 2권. 짧은 운문 안에 날카로운 교훈이 숨어 있다.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.4,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "f78e7939-96b2-4aa9-8fa9-16a5481b1b07",
+   "appeal": "사냥꾼 앨런 콰터메인의 아프리카 단편 모험들. 사냥·주술·부족 전쟁이 빠르게 이어진다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.5,
+    "adult": 0.4
+   },
+   "cautions": [
+    "인종·민족 고정관념",
+    "폭력"
+   ]
+  },
+  {
+   "id": "f79be702-0979-4054-b1bc-850ee66fb2ed",
+   "appeal": "친구의 배신으로 노예가 된 유다 벤허는 전차 경주장에서 복수를 노린다. 그의 길은 예수의 길과 교차한다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": [
+    "매우 긴 분량",
+    "폭력"
+   ],
+   "known_for": [
+    {
+     "text": "1959년 영화 아카데미 11관왕",
+     "url": "https://en.wikipedia.org/wiki/Ben-Hur:_A_Tale_of_the_Christ"
+    }
+   ]
+  },
+  {
+   "id": "f7c5dbf6-067a-4257-9f78-103874d82c82",
+   "appeal": "우주사관학교 생도 톰 코벳과 동료들이 화성 탐사 훈련 중 조난당한다. 팀워크로 살아남아야 하는 청소년 SF.",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.6,
+    "adult": 0.2
+   },
+   "cautions": []
+  },
+  {
+   "id": "f7ef9abc-ff28-457e-9c88-d5f12a0efbbd",
+   "appeal": "LibriVox 자원봉사자들이 고른 영어 단편 20편 모음. 작가와 장르가 제각각이라 짧게 골라 듣기 좋다.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.4,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "f7f6b169-43a1-42d0-ad23-4f46016a3518",
+   "appeal": "밴쿠버의 바위와 섬에 얽힌 스쿼미시 족 전설을 추장이 직접 들려주고 시인이 옮겨 적었다.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.4,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "f83fb378-be79-41f7-98e6-51642578e8b7",
+   "appeal": "한겨울 극야 속 남극에서 펭귄 알을 구하러 떠난 세 사람, 그리고 스콧 탐험대의 비극. 생존자가 쓴 탐험 기록.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.7
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ],
+   "known_for": [
+    {
+     "text": "최고의 탐험 기록으로 꼽힘",
+     "url": "https://en.wikipedia.org/wiki/The_Worst_Journey_in_the_World"
+    }
+   ]
+  },
+  {
+   "id": "f8739b36-544a-4e1f-ad5e-88c180200101",
+   "appeal": "콜로라도 작은 마을 소녀 시아가 피아노와 노래로 세상에 나아간다. 재능을 키우는 데 무엇을 버려야 할까.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "f87d5c81-53f1-44a1-96fe-20375cd3d0a3",
+   "appeal": "운명은 사람의 계획을 비웃는다 — 사랑, 복수, 남태평양을 배경으로 한 잭 런던의 아이러니 단편들.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "f88795cd-61ab-4c52-bc9e-13c31ce3712a",
+   "appeal": "마부의 아들 다이아몬드는 밤마다 북풍 아주머니를 따라 날아다닌다. 가난한 런던과 꿈 같은 북풍의 나라 사이의 이야기.",
+   "audience_fit": {
+    "child": 0.6,
+    "teen": 0.3,
+    "adult": 0.4
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "f9000aa4-26e5-41fd-b085-1f01064a32cc",
+   "appeal": "늘 자신을 두 개의 눈으로 보아야 하는 흑인의 '이중 의식'. 미국 사회의 색깔선을 정면으로 분석한다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.7
+   },
+   "cautions": [],
+   "known_for": [
+    {
+     "text": "미국 사상의 고전",
+     "url": "https://en.wikipedia.org/wiki/The_Souls_of_Black_Folk"
+    }
+   ]
+  },
+  {
+   "id": "f901e8bb-f11a-4a00-9718-42a04ab95ce9",
+   "appeal": "작고 순해 보이는 신부가 범인의 마음을 읽어 사건을 푼다. 범죄자를 잡기보다 구하려는 독특한 탐정.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "f9023402-b7c5-4989-bc7b-98b9c8ae4f27",
+   "appeal": "고아 제인은 손필드 저택의 가정교사가 되고, 주인 로체스터를 사랑하게 된다. 그런데 밤마다 들리는 웃음소리는 누구의 것일까.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.8
+   },
+   "cautions": [],
+   "known_for": [
+    {
+     "text": "여러 차례 영화·드라마화",
+     "url": "https://en.wikipedia.org/wiki/Jane_Eyre"
+    }
+   ]
+  },
+  {
+   "id": "f93b9ee9-5c55-4442-91ad-51adbe5a4b23",
+   "appeal": "주교가 죽자 성당 도시에서 자리 다툼이 시작된다. 성직자들의 처세와 야심을 웃으며 꼬집는 풍자.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "f9be463e-c982-4a37-93fb-8faa452a6f9a",
+   "appeal": "정치에 열 올리던 평범한 영국인 부부가 신혼여행 중 전쟁에 휘말린다. 말로만 알던 폭력이 현실이 된다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)",
+    "폭력"
+   ]
+  },
+  {
+   "id": "fa2c4eef-ced8-4485-906c-27965abd81b1",
+   "appeal": "「황무지」와 「프루프록의 연가」 — 조각난 인용과 목소리로 전후 세계의 공허를 그린 모더니즘 시.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "fa54c01a-b026-4349-9b80-05361cd92e51",
+   "appeal": "30년간 티베트에 있던 남자가 미국에 돌아오니 여성들이 사회를 완전히 바꿔 놓았다. 그는 이 세상을 받아들일 수 있을까.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "fa623e75-b9c6-4c1a-900b-028a76c2a8fd",
+   "appeal": "심술궂은 고아 메리는 잠긴 정원의 열쇠를 찾아내고, 그 정원을 살리면서 자신과 병약한 사촌을 함께 살려 낸다.",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": [
+    "방언·고어 문체"
+   ],
+   "known_for": [
+    {
+     "text": "여러 차례 영화화",
+     "url": "https://en.wikipedia.org/wiki/The_Secret_Garden"
+    }
+   ]
+  },
+  {
+   "id": "fa628d32-0f34-4adc-8034-6c232bc89d1b",
+   "appeal": "영국 시골 저택에서 옛 방식 그대로 치르는 크리스마스 — 장작불, 캐럴, 가면극까지 미국인 여행자의 눈으로 구경한다.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "fa7f4cfc-e060-423a-95e8-27369305438c",
+   "appeal": "알에서 깨어난 불사조와 마법 양탄자가 네 남매를 엉뚱한 곳으로 데려간다. 소원이 늘 뜻대로 되는 건 아니다.",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.4,
+    "adult": 0.3
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "faf72c19-733d-4447-89ef-051569c1f4bc",
+   "appeal": "대장장이, 노래하는 현자, 마법의 맷돌 삼포 — 핀란드 민족을 만든 영웅 신화 서사시.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": [
+    "매우 긴 분량"
+   ],
+   "known_for": [
+    {
+     "text": "핀란드 민족 서사시",
+     "url": "https://en.wikipedia.org/wiki/Kalevala"
+    }
+   ]
+  },
+  {
+   "id": "fb45d5c5-7102-45ff-8710-e54706e82132",
+   "appeal": "1887년에 잠든 청년이 2000년 보스턴에서 깨어난다. 가난도 파업도 없는 사회는 어떻게 가능했을까.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": [],
+   "known_for": [
+    {
+     "text": "19세기 베스트셀러",
+     "url": "https://en.wikipedia.org/wiki/Looking_Backward"
+    }
+   ]
+  },
+  {
+   "id": "fb7b29b7-555a-454c-8d2b-e96d6e4588b4",
+   "appeal": "독일어 원문으로 듣는 그림 형제 동화 1집. 익숙한 이야기의 원래 모습은 생각보다 거칠다.",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.4,
+    "adult": 0.4
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "fb89d58b-185d-4437-afe8-765c3cb53d39",
+   "appeal": "여우와 포도, 토끼와 거북 — 스페인어로 듣는 이솝 우화 1권. 짧은 이야기 끝마다 교훈이 붙는다.",
+   "audience_fit": {
+    "child": 0.6,
+    "teen": 0.3,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "fba9a746-e9b9-4022-b441-e0c171f27aad",
+   "appeal": "유령, 흡혈귀, 불길한 정원 — 평온한 영국 일상 속에서 슬그머니 다가오는 공포를 그린 벤슨의 괴담들.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "fbc3d887-2822-4fa4-87f5-b36d7600de7c",
+   "appeal": "앤이 대학에 가면서 섬을 떠난다. 새 친구, 첫 청혼들, 그리고 길버트에 대한 마음이 흔들린다.",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.8,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "fbece48e-644c-407c-9308-9e2c15ae1467",
+   "appeal": "독일어 원문으로 듣는 그림 형제 동화 2집. 같은 이야기를 원어로 다시 만나는 경험.",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.4,
+    "adult": 0.4
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "fc06a32a-a255-49df-926d-6c6cb33cc4f2",
+   "appeal": "영국 소녀 미리엄이 독일 기숙학교의 교사가 된다. 줄거리보다 그녀가 느끼는 순간순간의 감각을 따라가는 실험 소설.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "fc150543-b034-4cfb-b96a-1cb57dbbbe4c",
+   "appeal": "떠돌이 아이 히스클리프와 캐서린의 사랑은 복수로 변해 두 세대를 집어삼킨다. 황야의 바람만큼 거친 감정.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.7
+   },
+   "cautions": [
+    "폭력",
+    "방언·고어 문체"
+   ],
+   "known_for": [
+    {
+     "text": "여러 차례 영화화",
+     "url": "https://en.wikipedia.org/wiki/Wuthering_Heights"
+    }
+   ]
+  },
+  {
+   "id": "fc273857-b87f-46eb-8012-cb89d185f127",
+   "appeal": "태초에 말씀이 계시니라 — 19세기 루이 스공 프랑스어 번역으로 듣는 요한복음.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "fc2c3b9d-e238-495e-8edc-6c5d412bb8c0",
+   "appeal": "허풍쟁이 야구 투수 잭 키프가 친구에게 보내는 맞춤법 엉망인 편지. 자기 자랑과 실수가 웃음을 만든다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": [
+    "방언·고어 문체"
+   ]
+  },
+  {
+   "id": "fc3fdea0-bdef-4c81-a7f1-d3d62a2719cd",
+   "appeal": "페르시아 왕비가 된 유대인 에스더는 민족 학살 계획을 막기 위해 목숨을 걸고 왕 앞에 선다.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "fc64f042-4b48-4830-9426-11ea29f0bea7",
+   "appeal": "이상주의 청년 아르비드는 신문·관청·출판계의 위선을 차례로 겪는다. 스톡홀름 사회를 해부한 풍자.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "fc666be8-5953-4ad9-9a35-0ba9b6979587",
+   "appeal": "흑인 설교의 리듬을 시로 옮긴 「하느님의 트롬본」과 「모든 목소리 높여 노래하라」를 쓴 시인의 시선.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "fc8dcef0-5efa-4310-8451-82bf3f2ef062",
+   "appeal": "모르몬 장로들에게 압박받는 목장주 제인 앞에 검은 옷의 총잡이 래시터가 나타난다. 서부 소설의 원형.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "fcb2fd95-a689-4137-89eb-5be8796f0e6c",
+   "appeal": "피터 윔지 경의 형이 살인 혐의로 체포된다. 귀족 탐정은 가족의 비밀까지 파헤쳐야 한다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "fccabf18-86a2-4c6f-8240-feee71f9c4d0",
+   "appeal": "당나귀 한 마리와 프랑스 산길을, 카누로 벨기에 강을 — 스티븐슨의 유머 섞인 여행 산문.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "fcf68565-de5f-4b89-a62c-62850441e879",
+   "appeal": "헤라클레스의 아내는 남편의 마음을 되찾으려 사랑의 묘약을 보냈지만, 그것은 독이었다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "fcfe56c1-66bf-4208-91f0-b578dde8fd45",
+   "appeal": "1889년, 젊은 여성 기자가 가방 하나만 들고 「80일간의 세계일주」 기록을 깨러 떠난다. 실제 이야기다.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.7,
+    "adult": 0.6
+   },
+   "cautions": [
+    "인종·민족 고정관념"
+   ],
+   "known_for": [
+    {
+     "text": "넬리 블라이의 세계일주",
+     "url": "https://en.wikipedia.org/wiki/Nellie_Bly"
+    }
+   ]
+  },
+  {
+   "id": "fd1c95f6-e4b1-41e5-9d27-1792bf6b7fb2",
+   "appeal": "친구들이 왼손을 들면 가푸는 오른손을 든다. 모두와 반대로 움직이는 가푸의 춤도 춤일까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0
+   },
+   "cautions": []
+  },
+  {
+   "id": "fd2decc7-6a4f-4d91-ba0a-0fb94dfbeb8a",
+   "appeal": "노예 톰 아저씨와 아이를 안고 얼음 강을 건너는 엘리자. 노예제에 대한 미국 여론을 뒤흔든 소설.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": [
+    "인종·민족 고정관념",
+    "폭력",
+    "낡은 표현"
+   ],
+   "known_for": [
+    {
+     "text": "노예제 폐지 여론에 큰 영향",
+     "url": "https://en.wikipedia.org/wiki/Uncle_Tom%27s_Cabin"
+    }
+   ]
+  },
+  {
+   "id": "fd4ade68-51f1-4d7c-b0eb-ffcf7b5b6b1e",
+   "appeal": "두 여성이 사랑과 결혼, 일 사이에서 저울질한다. 무엇을 위해 결혼해야 할까 — 울프의 두 번째 장편.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "fd652785-b1e3-451b-affe-2645904ff4f7",
+   "appeal": "싸우지 않고 이기는 것이 최선이다 — 2,500년 전 병법서가 오늘의 경쟁과 전략에 던지는 짧은 문장들.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "fd6abdca-16c8-44f5-818c-2ed92de9ffcf",
+   "appeal": "난파 후 무인도에 남은 스위스 가족은 집을 짓고, 동물을 길들이며 새 삶을 일군다. 생존 지혜의 연속.",
+   "audience_fit": {
+    "child": 0.6,
+    "teen": 0.5,
+    "adult": 0.3
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "fd93b6de-4eb7-47eb-bd6d-070c2410a49e",
+   "appeal": "중력을 차단하는 물질로 달에 간 두 남자가 지하의 곤충 문명 셀레나이트를 만난다.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "fdad63bf-e8ef-4da1-9605-a6d194105a5f",
+   "appeal": "가난한 연인에게 차인 해리는 다른 여자와 약혼하지만, 첫사랑이 다시 나타나며 흔들린다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "fdd7137c-d792-4853-9eae-fdcddcf951e8",
+   "appeal": "1599년 스페인 점령하의 안트베르펜, 어둠 속을 떠도는 검은 갤리선과 연인들의 탈출 — 독일어 원문 중편.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.4
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "fddfe564-c233-4db6-a85f-62bd9cc5f20f",
+   "appeal": "손가락을 빠는 아이, 밥을 안 먹는 아이 — 말 안 듣는 아이들이 끔찍한 결과를 맞는 독일 그림 운문.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.4,
+    "adult": 0.4
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "fdf98840-056e-4e3f-b295-a58faa9ea940",
+   "appeal": "호주 오지에서 소도둑이 된 형제의 무법 인생, 그리고 피할 수 없는 대가. 사형을 앞둔 주인공의 회고.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "fe09836e-5c3c-4bdb-a60e-0dbb6a5c8176",
+   "appeal": "결혼 계약서 한 장을 두고 양쪽 집안의 변호사가 벌이는 두뇌 싸움. 돈이 사랑을 어떻게 결정하는지 보여 준다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "fe12c47a-d084-451c-90a1-6d7059f6bc55",
+   "appeal": "매일 밤 잠자리에서 남편에게 잔소리를 퍼붓는 코들 부인. 한 편씩 짧게 읽는 빅토리아 시대 유머.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "fe4cde62-c8dd-45c1-a97e-ee57ea0a493f",
+   "appeal": "아름다운 새 귀부인 레이디 오들리에게는 지워 버린 과거가 있다. 사라진 남자와 그녀는 어떤 관계일까.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "fe4e4d51-ded9-4e9b-ad28-240c4cfdd749",
+   "appeal": "'달콤함과 빛'으로서의 문화가 무질서한 사회를 구할 수 있는가. 빅토리아 시대 문화 논쟁의 출발점.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.4
+   },
+   "cautions": []
+  }
+ ]
+}

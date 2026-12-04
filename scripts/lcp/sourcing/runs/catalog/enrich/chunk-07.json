@@ -1,0 +1,1159 @@
+{
+ "chunk": 7,
+ "count": 60,
+ "items": [
+  {
+   "id": "2dc9f13f-0a7d-4d2f-8ca1-64e6f57c9f2e",
+   "source": "standard_ebooks",
+   "title": "Bellarion the Fortunate",
+   "author": "Rafael Sabatini",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "르네상스 이탈리아 책략가의 모험.",
+   "themes": [
+    "모험",
+    "책략",
+    "르네상스"
+   ],
+   "age_band": "14+",
+   "genre_norm": "역사 모험",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "2dce4e78-15ec-4307-8d7d-b4678d25b1f4",
+   "source": "standard_ebooks",
+   "title": "Lady Into Fox",
+   "author": "David Garnett",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "여우로 변한 아내를 둔 남편.",
+   "themes": [
+    "변신",
+    "사랑",
+    "환상"
+   ],
+   "age_band": "15+",
+   "genre_norm": "환상 우화",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "2dd495bb-37d4-4a1f-acc2-ad9b0d93ab95",
+   "source": "gutenberg",
+   "title": "The Count of Monte Cristo",
+   "author": "Alexandre Dumas and Auguste Maquet",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "누명을 쓴 단테스가 탈옥 후 복수를 펼치는 대모험 (번역).",
+   "themes": [
+    "복수",
+    "정의",
+    "운명"
+   ],
+   "age_band": "13+",
+   "genre_norm": "모험/복수소설",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "2e00fc03-a83a-47d2-9a51-53e9758723cc",
+   "source": "librivox",
+   "title": "Ivanhoe",
+   "author": "Sir Walter Scott",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "Follows the fortunes of the son of a noble Saxon family in Norman England as he woos his lady, disobeys his father, and is loved by another. Set in late 12C England and in Palestine with Richard Cœur-de-Lion at the Crusades, it's another ripping historical yarn by Scott. (summary by annise)",
+   "synopsis_ko": "12세기 노르만 잉글랜드 색슨 귀족 청년 Ivanhoe 의 모험. Richard 사자왕 등장.",
+   "themes": [
+    "역사 로맨스",
+    "12세기",
+    "기사도",
+    "Scott"
+   ],
+   "age_band": "13+",
+   "genre_norm": "소설/역사 로맨스",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "2e20ef94-0b97-4f17-8c78-9bcaf7199ee2",
+   "source": "librivox",
+   "title": "Denslow's Three Bears",
+   "author": "W. W. Denslow",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "This version of the classic tale of the three bears has a heroine named Golden Hair. The jolly bears, instead of chasing her away from their home, come to live with her at Grandmother's house. The recording can be enjoyed by itself, or you can read along with the Library of Congress facsimile version from the International Children's Digital Library.",
+   "synopsis_ko": "곰 세 마리 고전 동화의 Denslow 판 — 여주인공이 Golden Hair. 곰들이 그녀를 쫓아내지 않고 할머니 집에서 함께 살게 된다.",
+   "themes": [
+    "동화",
+    "곰",
+    "유아",
+    "Denslow"
+   ],
+   "age_band": "5+",
+   "genre_norm": "동화/그림책",
+   "est_cefr": "A2"
+  },
+  {
+   "id": "2e89c424-9798-4f17-beae-20ba60031a6b",
+   "source": "standard_ebooks",
+   "title": "The Communist Manifesto",
+   "author": "Karl Marx",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "공산주의 강령 선언문 (번역).",
+   "themes": [
+    "계급",
+    "혁명",
+    "자본"
+   ],
+   "age_band": "17+",
+   "genre_norm": "정치",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "2ef9b68e-d4e5-4130-be6a-d84a895ac611",
+   "source": "standard_ebooks",
+   "title": "The Master Mind of Mars",
+   "author": "Edgar Rice Burroughs",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "화성의 뇌 이식을 다룬 모험.",
+   "themes": [
+    "SF",
+    "화성",
+    "모험"
+   ],
+   "age_band": "13+",
+   "genre_norm": "모험 SF",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "2f452aa8-361f-4c1e-85d3-c6617f9996d8",
+   "source": "standard_ebooks",
+   "title": "A Farewell to Arms",
+   "author": "Ernest Hemingway",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "1차대전 이탈리아 전선의 미군 장교와 간호사의 사랑과 상실.",
+   "themes": [
+    "전쟁",
+    "사랑",
+    "상실"
+   ],
+   "age_band": "15+",
+   "genre_norm": "전쟁/연애소설",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "2f46bbac-4dd3-441e-a547-dbfdd985645d",
+   "source": "librivox",
+   "title": "Understood Betsy (version 2)",
+   "author": "Dorothy Canfield Fisher",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "Elizabeth Ann is a timid, sickly little girl who lives with her Aunt Frances and her Great-Aunt Harriet. When Great-Aunt Harriet becomes ill, poor little Elizabeth Ann is sent to live with the much-feared Putney cousins, whom, as Great-Aunt Harriet said \"Such lack of sympathy, such perfect indifference to the sacred sensitiveness of child-life, such a starving of the child-heart ... No, I shall ne",
+   "synopsis_ko": "겁많고 병약한 Elizabeth Ann 이 Frances 이모 집에서 Vermont 의 두려운 Putney 사촌들 집으로 보내져 자립과 행복을 배워 진정한 \"Understood Betsy\" 가 되는 성장담.",
+   "themes": [
+    "어린이",
+    "성장",
+    "자립",
+    "Fisher"
+   ],
+   "age_band": "10+",
+   "genre_norm": "어린이/성장",
+   "est_cefr": "B1"
+  },
+  {
+   "id": "2f4f14f8-9a93-4227-82f0-95dfa6cc6411",
+   "source": "standard_ebooks",
+   "title": "After London",
+   "author": "Richard Jefferies",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "문명 붕괴 후 야생화된 영국을 그린 초기 종말 SF.",
+   "themes": [
+    "종말",
+    "자연",
+    "문명"
+   ],
+   "age_band": "15+",
+   "genre_norm": "종말 SF",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "2f88e9ae-5b26-448a-be1c-4f600304b19c",
+   "source": "standard_ebooks",
+   "title": "Short Fiction",
+   "author": "Stanley G. Weinbaum",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "외계 생명을 그린 초기 SF.",
+   "themes": [
+    "SF",
+    "외계",
+    "모험"
+   ],
+   "age_band": "14+",
+   "genre_norm": "SF 단편집",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "2fa0d7bb-776c-4651-8c6c-f738df652f2a",
+   "source": "standard_ebooks",
+   "title": "Pelle the Conqueror",
+   "author": "Martin Andersen Nexø",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "노동운동에 눈뜨는 소년 펠레 (번역).",
+   "themes": [
+    "노동",
+    "성장",
+    "계급"
+   ],
+   "age_band": "16+",
+   "genre_norm": "사회 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "2fa1ae82-27a5-4574-9ced-ebe2df2cfea3",
+   "source": "standard_ebooks",
+   "title": "The Works of Max Beerbohm",
+   "author": "Max Beerbohm",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "위트 넘치는 에드워드기 에세이·패러디.",
+   "themes": [
+    "위트",
+    "풍자",
+    "예술"
+   ],
+   "age_band": "17+",
+   "genre_norm": "에세이/풍자",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "3012c9c0-e7c7-4912-b5ac-1e8e1385fdf6",
+   "source": "librivox",
+   "title": "Bible (ASV) 21: Ecclesiastes",
+   "author": "American Standard Version",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "Ecclesiastes (or The Preacher) is the twenty-first book of The Bible. The author of this book is unknown but is considered by many biblical scholars to be Solomon.The author describes how all endeavors in life are in vain and a grasping for the wind, since all comes to naught in the end when we return to the dust from whence we came. The generations to come will not remember us. In the end, The Pr",
+   "synopsis_ko": "성경 21번째 책 — 전도서 (American Standard Version). \"모든 수고가 헛되다\" 는 솔로몬의 성찰 + 신에 대한 헌신과 일상의 즐거움 권고.",
+   "themes": [
+    "성경",
+    "전도서",
+    "지혜",
+    "솔로몬"
+   ],
+   "age_band": "15+",
+   "genre_norm": "종교/성경",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "30593b66-57a5-4053-9b2f-502b07af3d33",
+   "source": "librivox",
+   "title": "Psmith in the City",
+   "author": "P. G. Wodehouse",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "Mike’s dream of studying and playing cricket at Cambridge are thwarted as his father runs into financial difficulties. Instead, Mike takes on the job of clerk at the “New Asiatic Bank.” Luckily, school friend Psmith, with his boundless optimism and original views, soon joins his department, and together they endeavour to make the best of their new life in London. (Summary written by Gesine)",
+   "synopsis_ko": "케임브리지에서 크리켓하는 꿈이 가족 재정난으로 좌절된 Mike 가 \"New Asiatic Bank\" 사원으로 일하다 학교 친구 Psmith 와 합류해 런던에서 분투하는 우드하우스 코미디.",
+   "themes": [
+    "코미디",
+    "크리켓",
+    "은행",
+    "우드하우스"
+   ],
+   "age_band": "12+",
+   "genre_norm": "소설/코미디",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "306abb81-5afd-4d09-ae45-2558da5953b1",
+   "source": "librivox",
+   "title": "O Canada!",
+   "author": "Robert Stanley Weir",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "In celebration of Canada Day , 2006, LibriVox volunteers bring you ten different recordings of O Canada! . If you prefer English or French, spoken or sung, you will find a version that suits you here! This was the Weekly Poetry project for the week of June 25th, 2006. (Summary by Annie Coleman)",
+   "synopsis_ko": "캐나다 데이 2006 기념 10명 낭독 (영어/프랑스어 모두) — 캐나다 국가 \"O Canada!\".",
+   "themes": [
+    "시",
+    "국가",
+    "캐나다",
+    "애국"
+   ],
+   "age_band": "7+",
+   "genre_norm": "시/단편",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "30700425-19a7-4771-bb7b-c8e6622f19b5",
+   "source": "standard_ebooks",
+   "title": "Darby O’Gill and the Good People",
+   "author": "Herminie Templeton Kavanagh",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "요정과 어울리는 아일랜드 민담.",
+   "themes": [
+    "요정",
+    "민담",
+    "아일랜드"
+   ],
+   "age_band": "12+",
+   "genre_norm": "아일랜드 환상",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "30d6b80b-e270-4d31-ab93-fc3fee870a5a",
+   "source": "standard_ebooks",
+   "title": "Ulysses",
+   "author": "James Joyce",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "더블린 하루를 그린 의식의 흐름 대작.",
+   "themes": [
+    "일상",
+    "의식",
+    "더블린"
+   ],
+   "age_band": "18+",
+   "genre_norm": "모더니즘 대작",
+   "est_cefr": "C2"
+  },
+  {
+   "id": "30eb9375-3325-4b70-b866-fcd1b78ebdce",
+   "source": "standard_ebooks",
+   "title": "Golf Stories",
+   "author": "P. G. Wodehouse",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "골프를 소재로 한 우드하우스 유머.",
+   "themes": [
+    "골프",
+    "코미디",
+    "사랑"
+   ],
+   "age_band": "13+",
+   "genre_norm": "코믹 단편집",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "30f2175e-cbf2-45df-b6fd-d8ce81e4c2cc",
+   "source": "standard_ebooks",
+   "title": "Bel Ami",
+   "author": "Guy de Maupassant",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "야심으로 출세하는 기자의 이야기 (번역).",
+   "themes": [
+    "야망",
+    "출세",
+    "욕망"
+   ],
+   "age_band": "16+",
+   "genre_norm": "사실주의 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "30f693a1-231c-4bb4-afe3-0086ed8f0020",
+   "source": "standard_ebooks",
+   "title": "Demons",
+   "author": "Fyodor Dostoevsky",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "혁명 사상의 광기를 그린 도스토옙스키 (번역).",
+   "themes": [
+    "혁명",
+    "광기",
+    "허무"
+   ],
+   "age_band": "17+",
+   "genre_norm": "정치 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "31197927-8663-40e4-a49c-251de16c0958",
+   "source": "standard_ebooks",
+   "title": "The Sword of Damocles",
+   "author": "Anna Katharine Green",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "가문의 비밀을 둘러싼 살인.",
+   "themes": [
+    "추리",
+    "비밀",
+    "가문"
+   ],
+   "age_band": "15+",
+   "genre_norm": "추리 소설",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "311b6274-a59f-423f-9b59-0697b9021c34",
+   "source": "librivox",
+   "title": "Universal Declaration of Human Rights, Volume 01",
+   "author": "United Nations",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "The Universal Declaration of Human Rights was ratified in 1948 by the United Nations General Assembly. It defines the fundamental rights of individuals, and exhorts all governments to protect these rights. The UN has translated the document into over three hundred languages and dialects. This audiobook includes readings in 21 languages, by LibriVox volunteers. (summary by David Barnes) Section 14 ",
+   "synopsis_ko": "UN 세계인권선언 (1948 채택) 21개 언어 낭독. 개인의 기본 권리·정부의 보호 의무.",
+   "themes": [
+    "인권",
+    "UN",
+    "다국어",
+    "선언"
+   ],
+   "age_band": "13+",
+   "genre_norm": "문서 (다국어)",
+   "est_cefr": "N/A"
+  },
+  {
+   "id": "314035dc-9dae-45c4-925e-074cf1c0db37",
+   "source": "librivox",
+   "title": "Present at a Hanging and Other Ghost Stories",
+   "author": "Ambrose Bierce",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "Ambrose Bierce (1842 - 1914?), satirist, critic, poet, short story writer and journalist. His fiction showed a clean economical style often sprinkled with subtle cynical comments on human behaviour. Nothing is known of his death, as he went missing while an observer with Pancho Villa’s army in 1913/14. (Summaries by Peter Yearsley) The Ways of Ghosts : Stories of encounters with the ghosts of the ",
+   "synopsis_ko": "Ambrose Bierce 의 유령 이야기 모음 — Ways of Ghosts·Soldier Folk·Some Haunted Houses 등 짧은 괴기 + 풍자.",
+   "themes": [
+    "괴기",
+    "단편",
+    "풍자",
+    "Bierce"
+   ],
+   "age_band": "15+",
+   "genre_norm": "단편/괴기",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "31716e6b-302e-4952-b31c-2e429285a4f1",
+   "source": "standard_ebooks",
+   "title": "Mirèio",
+   "author": "Frédéric Mistral",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "프로방스 처녀의 비극적 사랑 (번역·노벨상).",
+   "themes": [
+    "사랑",
+    "전원",
+    "비극"
+   ],
+   "age_band": "16+",
+   "genre_norm": "전원 서사시",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "31a199f0-3037-48ba-b0a1-a22bb13de24c",
+   "source": "standard_ebooks",
+   "title": "The Moonstone",
+   "author": "Wilkie Collins",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "저주받은 인도 다이아몬드 도난 (영국 추리 효시).",
+   "themes": [
+    "추리",
+    "보석",
+    "저주"
+   ],
+   "age_band": "14+",
+   "genre_norm": "추리 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "31c3ec0f-3626-4ef5-8d13-3ee95a27e6d1",
+   "source": "librivox",
+   "title": "Schimmelreiter",
+   "author": "Theodor Storm",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "In einer Nordseegemeinde taucht vor drohenden Sturmfluten und Deichbrüchen eine gespenstische Gestalt auf dem Deich auf. Der Geist reitet auf seinem Schimmel lautlos in die Fluten um dort unterzugehen. Das gesamte Dorf kennt dieses Zeichen seit über hundert Jahren. Der Erzähler aber nimmt die Gestalt während eines Sturmes wahr, ohne je davor von ihr gehört zu haben. Da der Sturm zunimmt, sucht er ",
+   "synopsis_ko": "Storm 의 독일어 소설 \"Schimmelreiter\" — 폭풍에 백마를 탄 유령이 둑을 따라 나타나는 북해 마을의 전설.",
+   "themes": [
+    "독일어",
+    "Storm",
+    "전설",
+    "북해"
+   ],
+   "age_band": "15+",
+   "genre_norm": "소설 (독일어)",
+   "est_cefr": "N/A"
+  },
+  {
+   "id": "31d0a2a9-1be8-4269-873e-f3eb8015bf16",
+   "source": "standard_ebooks",
+   "title": "Tao Te Ching",
+   "author": "Laozi",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "도가 사상의 근본 경전 (번역).",
+   "themes": [
+    "도",
+    "무위",
+    "자연"
+   ],
+   "age_band": "15+",
+   "genre_norm": "철학",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "31ef3814-40e4-4ee8-bf2e-8b8f05313e91",
+   "source": "standard_ebooks",
+   "title": "Beyond Good and Evil",
+   "author": "Friedrich Nietzsche",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "도덕의 기원을 해체한 니체의 고전 (번역).",
+   "themes": [
+    "도덕",
+    "철학",
+    "권력"
+   ],
+   "age_band": "18+",
+   "genre_norm": "철학",
+   "est_cefr": "C2"
+  },
+  {
+   "id": "325d0077-fb80-47dc-9b2c-c94d7764823c",
+   "source": "standard_ebooks",
+   "title": "The Poisoned Chocolates Case",
+   "author": "Anthony Berkeley",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "한 사건에 여섯 가지 해법을 내놓는 추리.",
+   "themes": [
+    "추리",
+    "독살",
+    "논리"
+   ],
+   "age_band": "15+",
+   "genre_norm": "추리 소설",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "32667027-af83-462c-b4f7-a423767418e8",
+   "source": "standard_ebooks",
+   "title": "Maiwa’s Revenge",
+   "author": "H. Rider Haggard",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "아프리카 복수극 (콰터메인 시리즈).",
+   "themes": [
+    "모험",
+    "복수",
+    "아프리카"
+   ],
+   "age_band": "13+",
+   "genre_norm": "모험 소설",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "3296ee6d-c4bc-460c-bb0f-f631e1e93604",
+   "source": "standard_ebooks",
+   "title": "Peter and Wendy",
+   "author": "J. M. Barrie",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "영원히 자라지 않는 피터 팬.",
+   "themes": [
+    "환상",
+    "유년",
+    "모험"
+   ],
+   "age_band": "10+",
+   "genre_norm": "환상 동화",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "32bd17d4-bb31-4cc3-9092-76047ab286b2",
+   "source": "standard_ebooks",
+   "title": "Privy Seal",
+   "author": "Ford Madox Ford",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "헨리 8세 시대 캐서린 하워드 삼부작 2부.",
+   "themes": [
+    "궁정",
+    "음모",
+    "튜더"
+   ],
+   "age_band": "16+",
+   "genre_norm": "역사 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "32f58c7c-f10b-4be9-9882-bf9e00c14853",
+   "source": "standard_ebooks",
+   "title": "The Madman",
+   "author": "Khalil Gibran",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "우화와 잠언의 영적 산문시 (번역).",
+   "themes": [
+    "영성",
+    "우화",
+    "자아"
+   ],
+   "age_band": "14+",
+   "genre_norm": "산문시",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "3338f15e-e2b5-4e5c-abec-c5346552cd71",
+   "source": "standard_ebooks",
+   "title": "Father Goriot",
+   "author": "Honoré de Balzac",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "딸들에게 헌신하다 버림받는 아버지 (번역).",
+   "themes": [
+    "부성",
+    "탐욕",
+    "파리"
+   ],
+   "age_band": "16+",
+   "genre_norm": "사실주의 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "33909f94-0258-4548-ba70-7d67fed49f5c",
+   "source": "librivox",
+   "title": "Amateur Cracksman",
+   "author": "E. W. Hornung",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "\"I'd tasted blood, and it was all over with me. Why should I work when I could steal? Why settle down to some humdrum uncongenial billet, when excitement, romance, danger and a decent living were all going begging together?\"- A. J. Raffles, The Ides of March. The Amateur Cracksman is the first collection of stories about A. J. Raffles, gentleman, cricketer, and thief. After stopping his old school",
+   "synopsis_ko": "품격 있는 신사 크리켓 선수 Raffles 가 밤에는 도둑으로 변신해 런던 사교계를 누비는 단편집. Hornung 이 셜록 홈즈에 대한 영감을 받아 쓴 반(反)영웅 시리즈.",
+   "themes": [
+    "추리",
+    "신사 범죄",
+    "Edwardian",
+    "단편"
+   ],
+   "age_band": "15+",
+   "genre_norm": "추리/단편",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "340944c6-ea4d-4553-9504-3527cc3ec5df",
+   "source": "librivox",
+   "title": "Eclogae (dramatic reading)",
+   "author": "Virgil",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "This book of poems, written between 42 en 39 BC, was a bestseller in ancient Rome, and still holds a fascination today. Held to be divinely inspired not only by the Romans themselves, but by the Medieval Catholic church, The Eclogues is one of the most beloved collections of Latin short poetry. (Summary by Caeristhiona) This recording is done in the original Latin, in the form of a dramatic readin",
+   "synopsis_ko": "베르길리우스 전원시 (Eclogae) 라틴어 극낭독. 기원전 42~39년 작 — 고대 로마 베스트셀러, 신성한 영감으로 여겨졌던 가장 사랑받는 라틴 시 모음.",
+   "themes": [
+    "라틴어",
+    "베르길리우스",
+    "전원시",
+    "고대"
+   ],
+   "age_band": "15+",
+   "genre_norm": "시 (라틴어 원전)",
+   "est_cefr": "N/A"
+  },
+  {
+   "id": "34388854-4f7c-4999-b4ed-31c52a1f0a29",
+   "source": "standard_ebooks",
+   "title": "Jude the Obscure",
+   "author": "Thomas Hardy",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "학자를 꿈꾼 노동자의 좌절과 비극.",
+   "themes": [
+    "계급",
+    "결혼",
+    "좌절"
+   ],
+   "age_band": "17+",
+   "genre_norm": "비극 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "3451eef4-6a58-4700-b8f3-1c57525ceb04",
+   "source": "standard_ebooks",
+   "title": "Jean-Christophe",
+   "author": "Romain Rolland",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "음악 천재의 일생 대하소설 (번역·노벨상).",
+   "themes": [
+    "음악",
+    "예술",
+    "성장"
+   ],
+   "age_band": "17+",
+   "genre_norm": "교양 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "34633f91-b5d9-401a-a61e-5e8f03faacb3",
+   "source": "standard_ebooks",
+   "title": "The Ladies Lindores",
+   "author": "Margaret Oliphant",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "결혼과 권력을 둘러싼 귀족 여성들.",
+   "themes": [
+    "결혼",
+    "권력",
+    "여성"
+   ],
+   "age_band": "16+",
+   "genre_norm": "사회 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "348f40bd-9cf4-4844-acf1-9a661c881e8f",
+   "source": "standard_ebooks",
+   "title": "Lyrical Ballads",
+   "author": "William Wordsworth",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "낭만주의를 연 워즈워스·콜리지 공동 시집.",
+   "themes": [
+    "자연",
+    "일상",
+    "낭만"
+   ],
+   "age_band": "15+",
+   "genre_norm": "시집",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "34ba6d6f-64f2-449f-aa0d-69949309f97d",
+   "source": "standard_ebooks",
+   "title": "The Enchanted April",
+   "author": "Elizabeth von Arnim",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "이탈리아 성에서 되살아나는 네 여성.",
+   "themes": [
+    "여성",
+    "치유",
+    "이탈리아"
+   ],
+   "age_band": "14+",
+   "genre_norm": "소설",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "34e82c43-629c-4fcc-853f-29ee693bb523",
+   "source": "standard_ebooks",
+   "title": "Mary Olivier: A Life",
+   "author": "May Sinclair",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "한 여성의 일생을 그린 의식의 흐름.",
+   "themes": [
+    "여성",
+    "의식",
+    "성장"
+   ],
+   "age_band": "17+",
+   "genre_norm": "모더니즘 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "3512b133-0a67-4b63-9251-07e907c7c1bb",
+   "source": "librivox",
+   "title": "This Side of Paradise",
+   "author": "F. Scott Fitzgerald",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "This Side of Paradise is the debut novel of F. Scott Fitzgerald. Published in 1920, and taking its title from a line of the Rupert Brooke poem Tiare Tahiti, the book examines the lives and morality of post-World War I youth. Its protagonist, Amory Blaine, is a wealthy and attractive Princeton University student who dabbles in literature and has a series of romances that eventually lead to his disi",
+   "synopsis_ko": "피츠제럴드의 데뷔 장편 — Princeton 졸업생 Amory Blaine 이 1차 대전 전후의 청춘·사랑·환멸을 통과하며 jazz age 의 정신을 그려낸다.",
+   "themes": [
+    "Fitzgerald",
+    "청춘",
+    "jazz age",
+    "모더니즘"
+   ],
+   "age_band": "18+",
+   "genre_norm": "소설/모더니스트",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "3517a3e4-8764-4cfc-9d92-75dba8a1ddcc",
+   "source": "standard_ebooks",
+   "title": "Candide",
+   "author": "Voltaire",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "낙관주의를 조롱하는 볼테르의 풍자 (번역).",
+   "themes": [
+    "풍자",
+    "낙관",
+    "고난"
+   ],
+   "age_band": "15+",
+   "genre_norm": "철학 풍자소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "353a0681-7ce7-45fb-8bb0-461e8d80f563",
+   "source": "standard_ebooks",
+   "title": "After the Divorce",
+   "author": "Grazia Deledda",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "사르데냐를 무대로 한 이혼과 운명 (번역·노벨상).",
+   "themes": [
+    "이혼",
+    "운명",
+    "시골"
+   ],
+   "age_band": "16+",
+   "genre_norm": "사실주의 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "353dbf43-03fe-4dd8-9e7b-9b3bcfdc4e97",
+   "source": "librivox",
+   "title": "Short Poetry Collection 013",
+   "author": "Various",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "LibriVox’s Short Poetry Collection 013: a collection of 20 public-domain poems.",
+   "synopsis_ko": "LibriVox 짧은 시 모음 13집 (20편).",
+   "themes": [
+    "시",
+    "모음",
+    "LibriVox",
+    "운문"
+   ],
+   "age_band": "12+",
+   "genre_norm": "시 모음",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "35432e29-f2cc-44e4-b025-ab07d34e7502",
+   "source": "standard_ebooks",
+   "title": "Short Fiction",
+   "author": "P. G. Wodehouse",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "위트 넘치는 영국 코미디 단편.",
+   "themes": [
+    "코미디",
+    "영국",
+    "위트"
+   ],
+   "age_band": "13+",
+   "genre_norm": "코믹 단편집",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "354a4a43-f3f2-4803-bb9d-f2df9e064c86",
+   "source": "standard_ebooks",
+   "title": "Understood Betsy",
+   "author": "Dorothy Canfield Fisher",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "시골 친척집에서 자립을 배우는 소녀.",
+   "themes": [
+    "성장",
+    "자립",
+    "유년"
+   ],
+   "age_band": "8+",
+   "genre_norm": "아동 소설",
+   "est_cefr": "B1"
+  },
+  {
+   "id": "355fd753-cef9-4b10-937e-9883483e6f9b",
+   "source": "standard_ebooks",
+   "title": "The Charwoman’s Shadow",
+   "author": "Lord Dunsany",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "그림자를 되찾으려는 견습 마법사.",
+   "themes": [
+    "환상",
+    "마법",
+    "그림자"
+   ],
+   "age_band": "14+",
+   "genre_norm": "환상 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "35d0d322-c83d-4acb-b08d-75b77bc0a373",
+   "source": "standard_ebooks",
+   "title": "The Prisoner of Zenda",
+   "author": "Anthony Hope",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "가상 왕국에서 왕을 대역하는 영국 신사.",
+   "themes": [
+    "대역",
+    "모험",
+    "사랑"
+   ],
+   "age_band": "13+",
+   "genre_norm": "모험 로맨스",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "35ed9a1a-af4d-49c1-9fb1-d7314508eeff",
+   "source": "standard_ebooks",
+   "title": "Little Caesar",
+   "author": "W. R. Burnett",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "갱단 두목의 흥망 (하드보일드 원조).",
+   "themes": [
+    "범죄",
+    "야망",
+    "몰락"
+   ],
+   "age_band": "16+",
+   "genre_norm": "갱스터 소설",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "35fc4887-2b98-465c-91f5-21cfbcc33967",
+   "source": "standard_ebooks",
+   "title": "The Strange Case of Dr. Jekyll and Mr. Hyde",
+   "author": "Robert Louis Stevenson",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "선악의 이중인격을 다룬 고전.",
+   "themes": [
+    "이중인격",
+    "선악",
+    "과학"
+   ],
+   "age_band": "14+",
+   "genre_norm": "고딕 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "363636bb-8d07-48d3-9518-6be42df42ac0",
+   "source": "standard_ebooks",
+   "title": "The Bridal Wreath",
+   "author": "Sigrid Undset",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "중세 노르웨이 여인 크리스틴 1부 (번역·노벨상).",
+   "themes": [
+    "중세",
+    "사랑",
+    "신앙"
+   ],
+   "age_band": "16+",
+   "genre_norm": "역사 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "365238b5-c54b-41f7-870e-d53d0ac91b8b",
+   "source": "standard_ebooks",
+   "title": "The Masqueraders",
+   "author": "Georgette Heyer",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "남장·여장으로 신분을 감춘 남매.",
+   "themes": [
+    "변장",
+    "사랑",
+    "음모"
+   ],
+   "age_band": "14+",
+   "genre_norm": "역사 로맨스",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "369e6d10-72d4-44da-bb40-2b734e64650e",
+   "source": "standard_ebooks",
+   "title": "Resurrection",
+   "author": "Leo Tolstoy",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "배심원이 된 귀족의 속죄 (번역).",
+   "themes": [
+    "속죄",
+    "정의",
+    "구원"
+   ],
+   "age_band": "16+",
+   "genre_norm": "사회 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "36dabd6e-03a2-4501-9ca4-6c09f7537b3c",
+   "source": "standard_ebooks",
+   "title": "The Story of the Treasure Seekers",
+   "author": "E. Nesbit",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "가난을 벗으려는 남매들의 보물찾기.",
+   "themes": [
+    "가족",
+    "보물",
+    "유년"
+   ],
+   "age_band": "10+",
+   "genre_norm": "아동 소설",
+   "est_cefr": "B1"
+  },
+  {
+   "id": "36ebd19c-2f69-4003-9d5e-90f973ebfc50",
+   "source": "standard_ebooks",
+   "title": "Indiscretions of Archie",
+   "author": "P. G. Wodehouse",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "사위 아치의 좌충우돌.",
+   "themes": [
+    "코미디",
+    "결혼",
+    "호텔"
+   ],
+   "age_band": "13+",
+   "genre_norm": "코믹 소설",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "370a6844-509c-4ab7-aaa5-99810dde46ab",
+   "source": "standard_ebooks",
+   "title": "My Disillusionment in Russia",
+   "author": "Emma Goldman",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "혁명 후 러시아에 환멸한 아나키스트.",
+   "themes": [
+    "혁명",
+    "환멸",
+    "러시아"
+   ],
+   "age_band": "18+",
+   "genre_norm": "정치 회고",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "370afbaf-df6e-4cec-90d2-73b9b6e68394",
+   "source": "standard_ebooks",
+   "title": "The Man Who Knew",
+   "author": "Edgar Wallace",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "비밀을 아는 남자를 둘러싼 음모.",
+   "themes": [
+    "범죄",
+    "비밀",
+    "추격"
+   ],
+   "age_band": "15+",
+   "genre_norm": "범죄 스릴러",
+   "est_cefr": "B2"
+  }
+ ]
+}

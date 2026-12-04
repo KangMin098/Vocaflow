@@ -1,0 +1,671 @@
+{
+ "items": [
+  {
+   "id": "054c2bfe-4dfd-46b8-9240-8d5d9a34ab27",
+   "appeal": "사람 사회에 질린 두 아테네인이 새들을 설득해 하늘에 도시를 세운다. 신들까지 굶기려는 이 허황된 계획은 어디까지 갈까.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.35,
+    "adult": 0.8
+   },
+   "cautions": [
+    "성적 내용"
+   ]
+  },
+  {
+   "id": "0551fa14-773f-48d5-8967-e0b3516b5dc5",
+   "appeal": "토끼에게 중요한 임무가 생겼어요. 종을 치지 말라고 모두에게 알리는 것! 그런데 왜 치면 안 될까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "0560dd13-6ce6-4237-8d74-b223e3c42e90",
+   "appeal": "늘 빵 세 조각을 나눠 먹던 고양이 세 마리. 빵 하나가 사라지면 어떻게 될까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "05844fa4-f658-4558-8727-0baa1a37b7c5",
+   "appeal": "쾌락을 좇는 것이 정말 잘못일까? 고대 중국 사상가 양주의 이단적 쾌락론을 우화와 대화로 만난다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.35,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "0597180d-e5ed-4bfb-8f0b-3f943345f5bf",
+   "appeal": "영국 여왕에게 '아니요!'라고 말한 고집 센 여성 나와브 파이준네사. 글과 나눔으로 세상을 바꾼 그녀의 이야기.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.35,
+    "adult": 0.2
+   },
+   "cautions": []
+  },
+  {
+   "id": "059e468d-4799-42d4-9112-d5bf5f4acc61",
+   "appeal": "꼬마 뱀이 친구들을 찾아가요. 친구들은 무엇을 하고 있을까요? 함께 잘 살펴봐요.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "05a32c2f-203e-49c1-9a54-5eafc03af5dc",
+   "appeal": "에취! 재채기 한 번이 무슨 일을 일으킬까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "05a4866c-fbbc-43cd-8302-42398a8d3c36",
+   "appeal": "노래기 숑골롤로가 신발을 잃어버렸어요. 그런데 다른 동물들은 하나도 도와주지 않아요!",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "05c3a4c9-041c-4be5-b1b5-d9b6d21444b8",
+   "appeal": "왜 밖에 나가면 안 돼? 묻는 아이에게 엄마가 이유를 들려주고, 둘은 집 안에서 할 일을 찾아요.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "05da4c29-6aa6-40ef-a21d-505e90e0fa7c",
+   "appeal": "아픈 비크람을 데려가려는 저승사자 얌라지. 그런데 비크람의 엉뚱한 친구들 때문에 일이 꼬이는 웃긴 어린이 연극.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.35,
+    "adult": 0.2
+   },
+   "cautions": []
+  },
+  {
+   "id": "05faaafa-e20a-4084-b633-348c75798a48",
+   "appeal": "여성이 남성보다 더 영리하다? 독설가 멘켄이 결혼과 성 역할을 비꼬며 1918년의 통념을 뒤집으려 한 도발적 에세이.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.35,
+    "adult": 0.8
+   },
+   "cautions": [
+    "낡은 표현",
+    "성적 내용"
+   ]
+  },
+  {
+   "id": "06137cb8-0bb6-464f-a2b6-e14faa814904",
+   "appeal": "드럼을 갖고 싶은 소년이 나눔을 거듭하며 벌어지는 일. 민담이 신나는 연극으로 바뀌었어요.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "06202a88-914c-4331-b963-be02060766e0",
+   "appeal": "나는 ~하고 싶어! 아이가 하고 싶은 것들은 무엇일까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "06370724-2fa4-44fe-9f81-d7939fd0f73d",
+   "appeal": "노래를 듣고, 작은 폭포를 보고, 공작새를 만나는 비 오는 계절의 여행. 맛있는 파코라도 함께예요.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "063d4b91-8cba-4be5-b6f7-f79cf6f13b8b",
+   "appeal": "그 무거운 비행기는 어떻게 하늘에 뜰까요? 날개와 공기의 비밀을 알아봐요.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "06543b36-0280-40a1-aafa-e1e45934ee9e",
+   "appeal": "오늘은 보가 슈퍼맨! 위험에 빠진 고양이를 구할 수 있을까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "0655a951-cab6-461b-a416-f5e54c6a373a",
+   "appeal": "닌이 혼자 옷을 입고 싶어요. 단추와 소매가 말을 들어줄까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "0674130f-1669-4e8e-8511-1f29f071e194",
+   "appeal": "가난한 친척 집에 얹혀 자란 소심한 패니. 화려한 크로퍼드 남매가 등장해 모두가 흔들릴 때, 가장 약해 보이는 그녀만 자기 판단을 지킨다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.35,
+    "adult": 0.8
+   },
+   "cautions": [
+    "낡은 표현",
+    "매우 긴 분량"
+   ],
+   "known_for": [
+    {
+     "text": "영화(1999)",
+     "url": "https://en.wikipedia.org/wiki/Mansfield_Park_(1999_film)"
+    }
+   ]
+  },
+  {
+   "id": "06760f64-9d88-4fd7-b3c8-9bf0f84fe33c",
+   "appeal": "서부 전선 참호에서 4년을 버티며 열네 번 부상당한 독일 장교의 기록. 전쟁을 고발하지도 미화하지도 않는 차가운 시선이 오히려 섬뜩하다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.25,
+    "adult": 0.75
+   },
+   "cautions": [
+    "폭력",
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "06859cd3-77fc-47f3-ab8c-dd7e646eef7d",
+   "appeal": "시타와 산 남매가 최고의 아이스크림 가게를 디자인하려고 겨뤄요. 둘 다 이기고 싶은데, 상은 누가 받을까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "06873af3-8067-48ac-88fc-9dad6bf13988",
+   "appeal": "할머니의 금은 어디로 갔을까요? 집안에 숨겨진 이야기를 따라가 봐요.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "068b5b53-8e56-41ba-8a5d-91abe0b8dd57",
+   "appeal": "순다리를 본 적 있나요? 모두가 순다리를 찾아 나서요.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "06bf5ec8-cdb0-44d9-a07d-0347c86821d2",
+   "appeal": "스무 편의 짧은 고전 시를 한 번에. 마음에 드는 한 편을 찾는 재미가 있는 시 모음.",
+   "audience_fit": {
+    "child": 0.25,
+    "teen": 0.75,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "06dfceac-2090-4fdc-9b59-30a37dd035cb",
+   "appeal": "할머니가 낮잠 자는 동안 집을 치우기로 한 크웨지와 음자모. 무슨 일이 생길 수 있을까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "06faffc9-841f-4093-92e8-0e4ec0fe24ba",
+   "appeal": "여러 행성을 차례로 떠도는 영혼의 여행. 기묘한 세계마다 다른 생물과 사회가 기다리는 우주판 걸리버 여행기.",
+   "audience_fit": {
+    "child": 0.25,
+    "teen": 0.75,
+    "adult": 0.7
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "072c9162-665b-4d0a-9fb0-41685c351e35",
+   "appeal": "1293년부터 1750년까지, 한 가문의 연애사를 이어 가는 열 편의 이야기. 중세 기사도 로맨스를 비틀어 사랑의 허상을 웃음으로 드러낸다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.35,
+    "adult": 0.8
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "075557dc-9e53-4ad0-8965-7d475f0c8c2e",
+   "appeal": "제3차 십자군 막바지, 병든 사자왕 리처드와 술탄 살라딘의 대결. 한 스코틀랜드 기사가 맡은 깃발이 사라지며 진영 전체가 흔들린다.",
+   "audience_fit": {
+    "child": 0.25,
+    "teen": 0.75,
+    "adult": 0.7
+   },
+   "cautions": [
+    "폭력",
+    "인종·민족 고정관념"
+   ]
+  },
+  {
+   "id": "0762ddd5-43da-4896-88b5-00a8190544d9",
+   "appeal": "맛있는 람부탄을 찾아 나선 야키와 친구들. 그런데 가는 길에 위험이 기다리고 있어요!",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "077b4afe-7aed-4f3a-908e-36e5cb9bb0ec",
+   "appeal": "집 석탄 창고에 사는 작은 요정 브라우니. 아이들이 착할 때는 몰래 돕고, 말썽을 피울 때는 장난을 치는 이야기.",
+   "audience_fit": {
+    "child": 0.75,
+    "teen": 0.65,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "078a403d-b53a-49bf-b43e-3997bf9e7e9f",
+   "appeal": "인터넷에서 만난 친구, 정말 믿어도 될까? 수상한 사이버 친구의 정체를 밝히는 미스터리.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.35,
+    "adult": 0.2
+   },
+   "cautions": []
+  },
+  {
+   "id": "0790ee6c-a4f3-4a3b-b2bb-ebb9376fdee7",
+   "appeal": "앞을 보지 못하는 탐정 맥스 캐러도스. 그는 소리, 냄새, 손끝으로 눈 뜬 사람들이 놓친 단서를 찾아낸다.",
+   "audience_fit": {
+    "child": 0.25,
+    "teen": 0.75,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "07a494e0-ac3d-4c6f-aed0-b29dba5dd7ff",
+   "appeal": "해가 하는 일과 구름이 하는 일, 어느 쪽이 더 중요할까요? 질투하는 구름 이야기.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "07dc2afc-0079-45db-b94c-688fc854bdee",
+   "appeal": "찻집에서 일하는 보쿨은 손님들의 대화를 엿듣게 돼요. 그 이야기가 보쿨에게 어떤 꿈을 꾸게 할까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "07e17ac6-2d50-4e73-80ee-379b34f590e2",
+   "appeal": "아프간 전쟁에서 돌아온 군의관 왓슨이 괴짜 하숙 동료 셜록 홈스를 만난다. 벽에 피로 쓴 'RACHE'의 의미는 무엇일까.",
+   "audience_fit": {
+    "child": 0.25,
+    "teen": 0.75,
+    "adult": 0.7
+   },
+   "cautions": [
+    "폭력"
+   ],
+   "known_for": [
+    {
+     "text": "BBC 「셜록」 첫 화 원작",
+     "url": "https://en.wikipedia.org/wiki/A_Study_in_Pink"
+    }
+   ]
+  },
+  {
+   "id": "07f7260d-9210-474f-9f45-2bb84c9865ae",
+   "appeal": "영리한 소나는 어떤 문제를 어떻게 해결할까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "08050a97-4af9-4704-8c89-cb1d8b1ce467",
+   "appeal": "꼬마 애벌레가 신발 한 짝을 잃어버렸어요! 모두에게 빌려 보지만 딱 맞는 신발이 없어요.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "080a4be1-c40a-45a6-b4fc-742985a0e55f",
+   "appeal": "아빠와 큰 배를 타고 바다에 나간 릴리. 물속에는 무엇이 기다리고 있을까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "0811d748-a29c-45b6-8752-ef77a4a96fbe",
+   "appeal": "아기 동생을 씻기는 엄마를 돕는 소년. 몸을 깨끗이 하는 방법을 함께 배워요.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "08182901-cc69-4409-9e9e-81012dbc80ba",
+   "appeal": "로마 황제가 전쟁터 막사에서 오직 자신에게 쓴 메모. 통제할 수 없는 것 앞에서 마음을 다스리는 법을 묻는다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.35,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "081aa2a9-809a-4171-b84c-5bac44c9c53a",
+   "appeal": "갈색 토끼가 꾀 하나로 숲속 동물들을 모두 구했대요. 어떤 꾀였을까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "084736f7-764e-4503-8697-b4a036c444cd",
+   "appeal": "다른 동물들을 겁주며 다니는 장난꾸러기 노래기. 그러다 누군가 노래기를 겁주면 어떻게 될까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "08598ac2-5ea6-433d-8fa1-e24830a5677f",
+   "appeal": "나뭇잎을 보고, 나뭇잎으로 놀고, 나뭇잎에 대해 배워요.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "088450ce-2eec-41d2-a16c-8d730d773548",
+   "appeal": "가족과 외출하려고 옷을 고르는 소녀. 이 옷 저 옷 다 입어 보다가 결국 빨간 치마를 고를까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "0886c48b-3001-49c2-a3ee-5da9bffa9ec8",
+   "appeal": "물은 어떤 소리를 낼까요? 귀를 기울이면 들리는 물소리를 따라가 봐요.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "0898dfbc-c7ab-4487-962f-9c0c21d233bd",
+   "appeal": "바다, 정글, 식민지의 변두리에서 한계에 몰린 사람들. 콘래드 단편은 고립된 인간이 무엇에 기대고 무엇에 무너지는지 묻는다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.35,
+    "adult": 0.8
+   },
+   "cautions": [
+    "인종·민족 고정관념",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "08a4a6bf-7d25-48b6-bbab-6edfec8d77db",
+   "appeal": "여섯 살 생일, 에타보는 처음으로 시장에 가요. 북적이는 시장에서 무엇을 보게 될까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "08a79c89-723c-4b91-8a4e-7bef5e701d5d",
+   "appeal": "무엇을 마시고 싶나요? 동물 친구들은 각자 무엇을 마실까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "08b2fb51-d909-4709-b40e-e10d1db151d3",
+   "appeal": "모든 것을 잃은 의인 욥이 묻는다 — 왜 선한 사람이 고통받는가. 친구들과의 논쟁 끝에 폭풍 속에서 신이 대답한다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.35,
+    "adult": 0.8
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "08bd14b1-9a53-480a-babb-9c984d47565a",
+   "appeal": "잠들지 못하는 밤을 위해 일부러 고른 지루한 글 모음. 듣다 보면 어느새 눈이 감기는지 시험해 보자.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.35,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "08d42fc6-d540-4e38-acdc-a1e002dc27c1",
+   "appeal": "세상에는 정말 다양한 집이 있어요. 아이들이 사는 여러 집을 구경하러 가요.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "08e24f80-31cd-4f34-881c-519a0b734bb0",
+   "appeal": "동물이 하는 것을 우리도 할 수 있을까요? 아이들과 동물들의 재미있는 몸짓 비교.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "08efcd50-ecee-411e-b6c9-b4a5b2fc71c1",
+   "appeal": "하이에나 스포티가 웃음을 잃어버렸어요! 웃음은 어디로 갔고, 다시 찾을 수 있을까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "091d8d80-221b-42b4-b6a1-708ea8d83ad7",
+   "appeal": "1805년 페테르부르크의 살롱에서 시작되는 이야기. 나폴레옹과의 전쟁 소문 속에 피에르, 안드레이, 나타샤의 운명이 엇갈리기 시작한다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.25,
+    "adult": 0.75
+   },
+   "cautions": [
+    "매우 긴 분량",
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ],
+   "known_for": [
+    {
+     "text": "BBC 드라마(2016)",
+     "url": "https://en.wikipedia.org/wiki/War_and_Peace_(2016_TV_series)"
+    }
+   ]
+  },
+  {
+   "id": "091eee8a-9492-4038-afb0-1bed51e35d3b",
+   "appeal": "위험이 닥치면 몸을 풍선처럼 부풀리는 복어! 복어는 왜, 어떻게 부풀까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "094b2ad4-9c37-4386-8132-49109f162bb5",
+   "appeal": "백설공주, 헨젤과 그레텔, 라푼첼의 원래 이야기. 디즈니판보다 훨씬 어둡고 잔혹한 결말이 기다린다.",
+   "audience_fit": {
+    "child": 0.75,
+    "teen": 0.65,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "09745fff-54e7-43ca-b5c1-7464a415f1c4",
+   "appeal": "이탈리아 여행 중 만난 자유분방한 청년 조지. 예의범절에 갇힌 루시는 '창밖 풍경'과 진짜 마음 중 무엇을 고를까.",
+   "audience_fit": {
+    "child": 0.25,
+    "teen": 0.75,
+    "adult": 0.7
+   },
+   "cautions": [
+    "낡은 표현"
+   ],
+   "known_for": [
+    {
+     "text": "영화(1985)",
+     "url": "https://en.wikipedia.org/wiki/A_Room_with_a_View_(1985_film)"
+    }
+   ]
+  },
+  {
+   "id": "097886dc-a86b-46ad-bcc3-cc50953ca3d2",
+   "appeal": "곱슬머리, 땋은 머리, 짧은 머리 — 내 머리카락은 얼마나 특별할까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "09932c4e-4041-423c-9e13-00ede7de0446",
+   "appeal": "매일 먹고 또 먹는 꼬마 애벌레. 그렇게 먹다 보면 어떻게 될까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "09962c07-9337-4584-9e63-e0cc984bd88b",
+   "appeal": "청혼을 거절하고 자기 운명을 스스로 정하겠다는 미국 처녀 이저벨. 큰 유산이 그녀에게 날개가 될까, 덫이 될까.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.35,
+    "adult": 0.8
+   },
+   "cautions": [
+    "매우 긴 분량"
+   ],
+   "known_for": [
+    {
+     "text": "소설 원작 영화(1996)",
+     "url": "https://en.wikipedia.org/wiki/The_Portrait_of_a_Lady_(film)"
+    }
+   ]
+  },
+  {
+   "id": "09cbf0c9-61fc-429b-b0b6-c735d2549f43",
+   "appeal": "앗! 몰래 들어온 고양이가 내 양말을 훔쳐 갔어요. 강아지와 함께 고양이를 쫓아가요!",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  }
+ ]
+}

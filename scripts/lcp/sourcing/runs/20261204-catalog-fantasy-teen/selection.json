@@ -1,0 +1,29 @@
+{
+  "picks": [
+    {
+      "key": "gods of mars|burroughs",
+      "why": "보유 중인 「화성의 공주」의 바로 다음 권(1913) — 존 카터가 화성의 금지된 계곡에서 벌이는 탈출·반전 모험으로, 1권을 읽은 청소년이 이어 읽기 좋다. 카탈로그 판타지 인기 상위.",
+      "rights_basis": { "author": "Edgar Rice Burroughs", "author_death_year": 1950, "death_year_source_url": "https://www.wikidata.org/wiki/Q148234", "license": "PD-US", "source_url": "https://standardebooks.org/ebooks/edgar-rice-burroughs/the-gods-of-mars", "translator": null },
+      "cautions": ["전투 폭력 묘사가 잦다", "종족 묘사에 시대적 표현이 있다"]
+    },
+    {
+      "key": "princess and curdie|macdonald",
+      "why": "보유 중인 「공주와 고블린」의 속편(1883) — 손을 잡으면 사람의 본모습을 알아보는 능력을 얻은 광부 소년 이야기로, 우화형 판타지라 문장이 평이하다.",
+      "rights_basis": { "author": "George MacDonald", "author_death_year": 1905, "death_year_source_url": "https://www.wikidata.org/wiki/Q368519", "license": "PD-US", "source_url": "https://standardebooks.org/ebooks/george-macdonald/the-princess-and-curdie", "translator": null },
+      "cautions": ["결말이 어둡고 처벌 장면이 있다"]
+    },
+    {
+      "key": "short fiction|macdonald",
+      "why": "「가벼운 공주」 등 맥도널드 동화 단편 모음 — 한 편씩 끊어 읽을 수 있어 청소년 판타지 입문용으로 분량 부담이 적다.",
+      "rights_basis": { "author": "George MacDonald", "author_death_year": 1905, "death_year_source_url": "https://www.wikidata.org/wiki/Q368519", "license": "PD-US", "source_url": "https://standardebooks.org/ebooks/george-macdonald/short-fiction", "translator": null },
+      "cautions": ["일부 단편은 종교적 우의가 짙다"]
+    }
+  ],
+  "runners_up": [
+    { "key": "fighting man of mars|burroughs", "title": "A Fighting Man of Mars", "reason": "바숨 시리즈 7권 — 앞 권 없이 들어가기 어렵다" },
+    { "key": "of one blood|hopkins", "title": "Of One Blood", "reason": "근친·인종 폭력 등 성인 주제" },
+    { "key": "conan stories|howard", "title": "Conan Stories", "reason": "폭력·선정 묘사가 강해 teen 부적합" }
+  ],
+  "overrode_rank": true,
+  "override_reason": "1위는 시리즈 7권, 2위는 성인 주제 — 보유 도서의 후속작과 단편 모음을 우선했다"
+}

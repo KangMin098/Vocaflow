@@ -1,0 +1,35 @@
+{
+  "utterance": "초등학생용 짧은 그림책 5권 가져와",
+  "kind": "picture_book",
+  "genres": [],
+  "audience": "child",
+  "level": {
+    "vLevelMin": null,
+    "vLevelMax": null
+  },
+  "length": {
+    "minWords": null,
+    "maxWords": null
+  },
+  "rank": "fit",
+  "count": 5,
+  "sources": [
+    "gdl",
+    "book_dash"
+  ],
+  "rights": {
+    "market": [
+      "KR",
+      "US"
+    ],
+    "commercial": true,
+    "derivatives": true,
+    "allowShareAlike": false
+  },
+  "exclude": {
+    "alreadyInLibrary": true,
+    "authors": [],
+    "titles": []
+  },
+  "after": "enqueue"
+}

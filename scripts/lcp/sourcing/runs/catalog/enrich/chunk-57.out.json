@@ -1,0 +1,603 @@
+{
+ "items": [
+  {
+   "id": "8aa2b58c-5055-48d3-8b2a-2224a2d9aff2",
+   "appeal": "라하의 생일 파티, 누구를 초대할까요? 다 같이 들어갈 수 있을까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "8aa37c91-850b-4a23-bdc0-a8aeef7609e8",
+   "appeal": "이 아이가 책을 만들 때 누가 도와줄까요? 함께 찾아봐요!",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "8affcd7b-a72c-4d5f-bc7b-9c9bf97fe8d6",
+   "appeal": "한꺼번에 여러 일을 해내는 슈퍼맘 「슈퍼노바」! 엄마의 놀라운 활약을 만나요.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "8b3e1638-b37a-4cb9-bc1b-329a2da9845a",
+   "appeal": "두꺼비 모드는 모험을 하고 싶어 집을 떠나요. 무엇을 하고 누구를 만날까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "8b57b13c-f171-41bd-bee3-8941768139ec",
+   "appeal": "아기 토끼는 자기와 다른 친구를 받아들이지 못해요. 그래도 친구가 될 수 있을까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "8b6626d5-e111-4b27-9be3-770f9075e2aa",
+   "appeal": "투미가 처음으로 공원에 갔어요! 신나는 모험이 가득해요.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "8b7e0563-6aaf-4357-8884-7938c7018f4b",
+   "appeal": "시마는 커서 간호사가 되고 싶어요. 그런데 아빠와 사람들은 뭐라고 할까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "8b806759-a676-4fa0-8fee-fb1d66de6848",
+   "appeal": "평범하고 밋밋하다고 슬퍼하던 작은 돌. 그런데 그 돌에게도 특별한 무언가가 있었어요.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "8ba12e48-883a-4e19-b390-8772ec5d327a",
+   "appeal": "타보와 투미가 엄마와 함께 마법 같은 점심을 먹어요! 오늘 점심은 뭘까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "8bb599a7-cd06-43f9-9372-ea5c61e44a56",
+   "appeal": "그림 그리기 놀이를 해요! 선 하나가 무엇으로 변할까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "8bb94905-fe82-46ef-bbf4-6fcc034f074b",
+   "appeal": "가장 문학적인 복음서. 탕자와 선한 사마리아인 비유가 실린, 예수의 탄생부터 승천까지.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": [
+    "방언·고어 문체"
+   ]
+  },
+  {
+   "id": "8bd48667-0a8e-48f5-8f6e-9ebabab828b4",
+   "appeal": "힘을 잃은 마법 용 드레이크. 다시 힘을 되찾을 수 있을까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "8bfe14d5-da5b-4c83-98e2-8c95a38a0c0a",
+   "appeal": "놀라운 곤충들을 하나, 둘, 셋 세어 봐요!",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "8c2b69e5-5169-4b4e-b3ca-5ec59765829f",
+   "appeal": "17세기 누벨프랑스를 키운 행정관 장 탈롱. 식민지 캐나다의 건설 과정을 다룬 역사서.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.15,
+    "adult": 0.6
+   },
+   "cautions": [
+    "인종·민족 고정관념"
+   ]
+  },
+  {
+   "id": "8c363cf3-76fb-4131-9a84-bcca143360d3",
+   "appeal": "황금 거위에 손을 댄 사람마다 줄줄이 달라붙는다! 옛날 동화 네 편을 그림과 함께 읽는다.",
+   "audience_fit": {
+    "child": 0.7,
+    "teen": 0.6,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "8c36bdf5-8081-403a-964d-fa87317bb550",
+   "appeal": "멍멍, 야옹, 와우! 동물들이 내는 소리를 따라 해 봐요.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "8c3d44a4-45e5-4a37-a169-159cd09fb546",
+   "appeal": "여러 시인의 짧은 공공 도메인 시 스무 편을 한 권에 모았다. 한 편씩 골라 읽기 좋다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "8c3f3870-f863-4747-adef-53244e206230",
+   "appeal": "셜록 홈스의 작가가 쓴 공포와 미스터리 단편들. 다른 세계에서 온 공포와 풀리지 않는 사건.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.7,
+    "adult": 0.7
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "8c59f6e6-1942-425a-86d4-c6850613e29a",
+   "appeal": "아주 특별한 친구를 갖고 싶니? 이 책을 들여다보면 찾을 수 있을지도 몰라요.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "8c7c8f0c-a7e3-4055-8d43-9a44e0d05101",
+   "appeal": "숲과 들로 걷는 일이 왜 인간을 자유롭게 하는가. 소로가 야생과 산책을 예찬한 강연.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "8c9d1964-147e-4d32-a82f-6be6cad05f1e",
+   "appeal": "옛날 인도 땅에도 공룡이 살았어요. 그 이름이 뭐였는지 하나씩 만나 봐요!",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "8cd346a7-3425-4d03-b927-df79d625cdff",
+   "appeal": "파푸아뉴기니의 어디에 이런 집들이 있을까요? 집에서 무엇을 하는지, 동물도 찾아봐요.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "8ce00c54-4127-43a4-9fdc-5a425a808333",
+   "appeal": "마을에서 결혼식 음악을 들은 보체보체가 자기도 결혼하고 싶어졌어요!",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "8cebcbe5-f815-48c6-9a4c-6a163df3d727",
+   "appeal": "「도와줘!」 걸어 다니는 커다란 오고오고 인형이 나타났어요. 환경을 지키는 루 아유가 나서요.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "8d1673ec-8895-42a5-a0c8-643777930e98",
+   "appeal": "멋진 아키니 선생님과 선생님이 가르쳐 주는 것들에 관한 짧은 이야기.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "8d23b4eb-0aac-4707-aabb-09f2e7a383d4",
+   "appeal": "옛날 사람들이 동굴에 살던 시절, 인도 북동부의 두 형제가 처음으로 집을 지었어요.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "8d646a9a-7d1c-4353-a7c6-0e0173972061",
+   "appeal": "1685년 왕위에 오른 제임스 2세와 그를 둘러싼 반란과 분쟁. 매콜리 「영국사」의 한 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.15,
+    "adult": 0.6
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "8d65e57c-7b90-4b03-ab06-ac99ceeb1eb5",
+   "appeal": "연을 살 돈이 없는 에디는 직접 연을 만들기로 해요! 잘 날 수 있을까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "8d85a361-de69-47a6-980e-ca07e55cc2c9",
+   "appeal": "젊은이를 타락시켰다는 죄로 재판에 선 소크라테스. 사형을 앞두고 그는 왜 물러서지 않았나.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "8dac5127-e2a0-4f84-9e32-715d9b5780aa",
+   "appeal": "허풍 가득한 나폴레옹 군의 기병 제라르 준장이 자기 무용담을 늘어놓는다. 진지한 그는 정작 웃음을 준다.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.7,
+    "adult": 0.7
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "8e1b8967-8412-4db5-a087-0efa57909748",
+   "appeal": "에세이, 연설, 짧은 글 열 편을 모은 논픽션 모음. 주제가 다양해 골라 읽기 좋다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "8e267729-e76f-4b67-bc17-d0d9deff163c",
+   "appeal": "매력적이고 교활한 미망인 레이디 수전이 딸과 자신의 혼처를 두고 편지로 판을 짠다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.35,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "8e435925-a82a-41a3-903e-624266e34c0e",
+   "appeal": "엄마 기린은 뜨거운 해 아래서 오렌지를 따요. 아기 기린은 엄마를 위해 해와 이야기하러 가요.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "8e4714f6-5d12-48bb-b7bb-e897b565a72e",
+   "appeal": "모험을 좋아하는 망고가 세계 여행을 떠나요! 어디에 갔을지 맞혀 봐요. 글자 없는 그림책이에요.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "8e79f043-c597-4ed5-bb4c-b0bcc85ded32",
+   "appeal": "모두 잠들어야 할 밤, 이상한 불빛이 새와 벌레를 깨워요. 틱오클릭을 본 적 있니?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "8e88a475-5251-4a0e-a620-5fdef2aaadbf",
+   "appeal": "인종 분리 교육을 뒤집은 브라운 판결 등, 1950년대 미국 대법원의 민권 판결문.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.15,
+    "adult": 0.6
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "8eaeb266-5744-4984-9c8d-55832bd8bf7d",
+   "appeal": "망고가 너무 많아요! 이 망고들을 누구와 나눠 먹을까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "8ec7e101-0ed8-4c7a-be1c-6925c090febf",
+   "appeal": "휴대폰을 두고 싸우던 티토와 리카가 실수로 버튼을 눌렀더니 놀라운 모험이 시작돼요!",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "8ed19472-4722-422a-83a4-1039820ac8ae",
+   "appeal": "셰익스피어 희곡에서 뽑은 독백 모음. 인물이 혼자 속내를 털어놓는 장면만 모았다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.35,
+    "adult": 0.8
+   },
+   "cautions": [
+    "방언·고어 문체"
+   ]
+  },
+  {
+   "id": "8ed734bd-9121-4216-b70a-68178526c596",
+   "appeal": "고슴도치 쿠루가 거미 게툼에게 새해 옷을 부탁해요. 가시투성이 몸에 맞는 옷이 있을까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "8ed8eccd-4cf7-4a50-abcd-68fa44b1ebbf",
+   "appeal": "뉴욕의 점원, 가난한 연인들 — 「400만」 시민의 평범한 삶에 반전을 숨긴 오 헨리 단편들.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.7,
+    "adult": 0.7
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "8f14a99f-d30c-4582-87b3-0737e361b0c8",
+   "appeal": "둥지에서 떨어진 새가 짹짹 울어요. 부아반은 어떻게 할까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "8f1ddaa0-c946-48a4-b3bf-a396dab13709",
+   "appeal": "세 가지 소원을 들어주는 원숭이 손. 노부부의 첫 소원은 소박했지만, 대가는 끔찍했다.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.7,
+    "adult": 0.7
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ],
+   "known_for": [
+    {
+     "text": "가장 널리 각색된 영국 공포 단편 중 하나",
+     "url": "https://en.wikipedia.org/wiki/The_Monkey%27s_Paw"
+    }
+   ]
+  },
+  {
+   "id": "8f37f13b-38b5-4985-b5fe-cb7d2495998f",
+   "appeal": "단짝은 꼭 닮아야 할까요? 데비와 본다는 서로 조금 달라요.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "8f4064e8-3f63-4ea3-9bc6-de270c8d96eb",
+   "appeal": "추운 밤, 감자밭에 홀로 남은 도무. 따뜻한 곳을 찾아 큰 모험이 시작돼요.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "8f45e299-52b8-417a-8a87-c25110e00271",
+   "appeal": "뉴올리언스의 상류층 아내 에드나가 여름 휴양지에서 자기 욕망과 자유에 눈뜨기 시작한다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.35,
+    "adult": 0.8
+   },
+   "cautions": [
+    "성적 내용",
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "8f470d1e-705b-4f5a-9990-47bfb9ca1b0e",
+   "appeal": "3, 2, 1, 발사! 카운트다운하며 신기한 우주 천체들을 만나요.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "8f5440c5-1e07-46eb-a800-c619d90b990b",
+   "appeal": "휴일인데 할머니가 같이 걷자고 해요. 침대에 있고 싶은 두마도 해낼 수 있을까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "8fe07c64-f350-4220-9eb3-4a9704e98b87",
+   "appeal": "편안한 새 집에 있던 소라게 허미의 집을 베니가 빼앗아 갔어요! 쫓고 쫓기는 추격전!",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "8fe3f543-261b-4945-84e4-194d684907ff",
+   "appeal": "언니 공연을 보러 가는 하나. 그런데 사람 많은 곳에 가면 무서운 괴물이 나타나요.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "901c789b-287c-41f7-b5f9-3035a48ace68",
+   "appeal": "바다를 사랑하는 미겔은 물고기가 줄어드는 게 슬퍼요. 모래 위에 어떤 메시지를 남길까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "903310f9-a77a-4444-a45b-e2c33af5bd43",
+   "appeal": "너무 뚱뚱해서 대문을 못 지나가는 마트코. 친구들은 운동을 권하는데, 꼭 바뀌어야 할까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "90589103-3c09-482c-a715-bb819c7bd8db",
+   "appeal": "20세기 초 미국 역사학을 이끈 비어드가 쓴 미국사 개론의 셋째 권.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.15,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "90702ee1-ac0e-4745-a94f-85faa7824f1f",
+   "appeal": "너 그거 들었어? 소문이 한 입 한 입 건너가며 어떻게 바뀔까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "90728209-ec78-471d-88e3-39d4390923f7",
+   "appeal": "18세기 런던에 올라온 시골 소녀의 회고. 출간 당시 외설 시비로 금서가 된 소설.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.35,
+    "adult": 0.8
+   },
+   "cautions": [
+    "성적 내용"
+   ]
+  },
+  {
+   "id": "907b9fa5-8245-439d-8bfd-93c53c8ff61a",
+   "appeal": "다른 동물들은 아무도 토끼가 토끼라고 생각하지 않아요. 딱 한 동물만 빼고요.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "90be1e14-f8df-4fea-b20c-d26eb6d843fc",
+   "appeal": "대가족이라 피곤하고 속상할 때도 있어요. 혼자라면 더 편할까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  }
+ ]
+}

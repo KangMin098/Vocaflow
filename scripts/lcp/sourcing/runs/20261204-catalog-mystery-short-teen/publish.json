@@ -1,0 +1,41 @@
+{
+  "published_at": "2026-12-04T05:13:56.292Z",
+  "books": [
+    {
+      "book_id": "550359f7-a278-4c36-b34b-15b5fa35d7c1",
+      "title": "The Adventures of Sherlock Holmes",
+      "before": "published",
+      "result": "already_published",
+      "cover": "present",
+      "word_sets": {
+        "total": 14,
+        "published": 14
+      },
+      "learner_visible": true
+    },
+    {
+      "book_id": "fa1f3d50-44b5-4403-bf7c-23116c7a0fe3",
+      "title": "Short Fiction",
+      "before": "published",
+      "result": "already_published",
+      "cover": "present",
+      "word_sets": {
+        "total": 66,
+        "published": 66
+      },
+      "learner_visible": true
+    },
+    {
+      "book_id": "e53f5a19-c9aa-4e5c-b18e-5bc8cfefa76e",
+      "title": "The Memoirs of Sherlock Holmes",
+      "before": "published",
+      "result": "already_published",
+      "cover": "present",
+      "word_sets": {
+        "total": 12,
+        "published": 12
+      },
+      "learner_visible": true
+    }
+  ]
+}

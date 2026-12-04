@@ -1,0 +1,635 @@
+{
+ "items": [
+  {
+   "id": "09e2efab-b95f-4ee3-ab92-c9f32fc78297",
+   "appeal": "간식을 찾던 카멜레온 두 친구가 반짝이는 동굴을 발견해요. 그 빛의 정체는 무엇일까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "09f716d2-4a16-4e7f-b492-7ff3a64bf000",
+   "appeal": "영화도 책도 없던 옛날, 사람들은 두루마리 그림으로 이야기를 들려줬어요. 파타치트라 두루마리를 펼쳐 봐요.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "0a2ab697-a8a8-4258-b232-6d775f11e8b6",
+   "appeal": "사티아, 조심해! 사티아에게 무슨 일이 생기려는 걸까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "0a504c89-2c40-46f8-951d-37af85e8c96c",
+   "appeal": "'나'라는 단어가 사라진 미래 사회. 금지된 말을 되찾으려는 한 청년의 반란을 짧고 강렬하게 그린 디스토피아.",
+   "audience_fit": {
+    "child": 0.25,
+    "teen": 0.75,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "0a6791bd-514e-4bd4-bbbb-8ef962366352",
+   "appeal": "어른들이 하는 일을 지켜보던 꼬마 카라보가 묻게 돼요. '나는 무엇을 할 수 있을까?'",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "0ab8facc-c246-4215-bcdc-cf259b30ae68",
+   "appeal": "자불라니의 학교 신발이 사라졌어요. 어디에도 없어요. 대체 어디 있을까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "0ac44d2b-b427-4b7b-b6b0-d5e934f72eb6",
+   "appeal": "오만한 부자 다아시와 편견에 찬 엘리자베스. 첫인상이 최악이었던 두 사람이 서로를 다시 보게 되기까지.",
+   "audience_fit": {
+    "child": 0.25,
+    "teen": 0.75,
+    "adult": 0.7
+   },
+   "cautions": [
+    "낡은 표현"
+   ],
+   "known_for": [
+    {
+     "text": "영화(2005)",
+     "url": "https://en.wikipedia.org/wiki/Pride_%26_Prejudice_(2005_film)"
+    }
+   ]
+  },
+  {
+   "id": "0ad8b134-0a8f-4f0a-a3db-a73469fc51b4",
+   "appeal": "공주가 농부가 될 수 있을까요? 직접 확인해 봐요.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "0b0fb687-0adb-4c3d-96a8-38daa135cf04",
+   "appeal": "눈 내리는 숲가에 멈춰 선 사람, 갈라진 두 길 앞의 선택. 평범한 시골 풍경이 삶의 갈림길로 바뀌는 프로스트의 시.",
+   "audience_fit": {
+    "child": 0.25,
+    "teen": 0.75,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "0b1225fc-5ef0-4947-b42f-d25a1bbe4e0e",
+   "appeal": "알록달록 나비를 잡고 싶은 고양이와 강아지. 그런데 나비가 너무 빨라요!",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "0b2c30fe-8858-4082-b286-30993c3f0ec8",
+   "appeal": "삼촌과 우주로 떠난 그레이스. 몇 년 뒤 돌아온 지구는 어떻게 달라져 있을까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "0b2fbb9d-2931-4d0b-be06-3455b512864f",
+   "appeal": "여우 족시가 장난을 쳐요! 누가 속고 누가 웃게 될까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "0b615e3c-cbc4-4bfa-99c3-7dad214f6935",
+   "appeal": "동물들은 어떤 집에 살까요? 여러 가지 집을 구경해 봐요.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "0b70671b-ce4d-4827-a19b-9553301b88e4",
+   "appeal": "로마 시대부터 17세기까지, 영국이 어떻게 '자유의 나라'가 되었는지 맥컬리가 웅변조로 압축한 역사서의 서장.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.35,
+    "adult": 0.8
+   },
+   "cautions": [
+    "방언·고어 문체"
+   ]
+  },
+  {
+   "id": "0b826ea0-cefd-4864-9641-9cdfa12bb968",
+   "appeal": "버스 여행을 하고 싶은 달팽이 체타. 너무 느려서 매번 버스를 놓쳐요. 언젠가 탈 수 있을까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "0b85e819-4bf9-4741-b888-800e03ba3bcf",
+   "appeal": "우리가 '원인'과 '나'라고 믿는 것은 정말 있을까? 젊은 흄이 인간 이성의 근거를 끝까지 의심한 철학서.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.35,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "0b880573-a760-48a4-972b-7f39f7cb1651",
+   "appeal": "친구가 멋진 장난감 배를 자랑하자 보가 집으로 달려가 자기 보물을 찾아요. 보의 보물은 무엇일까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "0bb5f0e9-cbc7-4533-8835-b386036d7a92",
+   "appeal": "메나의 선생님은 공부가 재미있을 수 있다는 걸 몬티와 친구들에게 어떻게 보여 줬을까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "0bbf0b21-4621-4550-a69d-50dcf470de48",
+   "appeal": "기숙학교에 간 케이티. 엄격한 규칙과 새 친구들 사이에서 말괄량이 케이티는 어떤 학교생활을 하게 될까?",
+   "audience_fit": {
+    "child": 0.75,
+    "teen": 0.65,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "0bcbb7f1-d293-4b8f-b413-7be5603fb7a4",
+   "appeal": "친구의 생명을 구한 죄로 의사 면허를 빼앗긴 다니엘 펠드먼. 의료 독점이 지배하는 미래에서 그는 화성으로 도망친다.",
+   "audience_fit": {
+    "child": 0.25,
+    "teen": 0.75,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "0bf37b4c-4812-4d76-b429-f94e02765516",
+   "appeal": "트라팔가르 해전 승리의 순간 저격당한 넬슨 제독. 그의 마지막 몇 시간을 곁에서 지킨 군의관이 직접 남긴 기록.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.35,
+    "adult": 0.8
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "0c28f9da-4375-439d-b1b2-6d701668ea47",
+   "appeal": "단짝 베하와 아크라가 종이비행기 대회에 나가요. 그런데 문제가 생기면 둘은 어떻게 할까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "0c2a31c7-c809-4802-a2d6-344306da88db",
+   "appeal": "천국이라 믿었던 화성의 성지는 거대한 속임수였다. 화성에 돌아온 존 카터가 신을 사칭하는 종교의 정체를 파헤친다.",
+   "audience_fit": {
+    "child": 0.25,
+    "teen": 0.75,
+    "adult": 0.7
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "0c2ff574-8a12-46f6-82dd-0584ee92eaeb",
+   "appeal": "빙하가 깎은 계곡, 폭풍 속 나무 꼭대기, 산을 뛰노는 물까마귀. 존 뮤어가 시에라네바다를 온몸으로 기록한 자연 기행.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.35,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "0c3311df-27ef-42a1-b770-0ddd622cf82d",
+   "appeal": "왕자가 결혼하고 싶은 상대를 알리자 코조만 왕은 편지를 써요. 그 편지에는 무엇이 적혀 있을까요?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.35,
+    "adult": 0.2
+   },
+   "cautions": []
+  },
+  {
+   "id": "0c352829-9e32-47c3-b309-57480ab9bdec",
+   "appeal": "라주가 처음으로 비행기를 타요! 하늘 위에서 무엇을 보고 느낄까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "0c71e466-bb45-43ad-a1d7-714b196365a3",
+   "appeal": "방학에도 학교에 남게 된 세 아이가 모험을 찾아 나섰다가 마법의 성과 잠든 공주를 발견한다. 그런데 소원을 들어주는 반지가 자꾸 일을 꼬이게 한다.",
+   "audience_fit": {
+    "child": 0.75,
+    "teen": 0.65,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "0c997454-405c-42e1-9b8a-cda997c6eb75",
+   "appeal": "소풍 가기 좋은 날! 모두가 함께 놀고 싶어 해요.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "0cdf4de2-6b71-47fe-8ba6-fdfbd9d9b554",
+   "appeal": "19세기 미국의 대중 설교자 무디가 신앙의 출발점을 쉬운 말로 풀어 쓴 짧은 안내서.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.35,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "0d171b96-71ff-44fa-997c-9d7fff84420a",
+   "appeal": "1830년대 미국을 여행한 젊은 프랑스 귀족이 묻는다 — 평등한 사회는 자유를 지킬까, 다수의 폭정을 낳을까.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.35,
+    "adult": 0.8
+   },
+   "cautions": [
+    "낡은 표현",
+    "인종·민족 고정관념"
+   ]
+  },
+  {
+   "id": "0d676b36-90f3-4707-95aa-eedfa3a28723",
+   "appeal": "걱정, 또 걱정하는 강아지. 걱정을 멈추는 방법이 있을까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "0d694872-5596-430d-b145-8a0479627d3c",
+   "appeal": "생쥐 삼형제가 축제에 가요! 장난감 차를 타고 신나게 놀아요.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "0d8568df-08ae-40e6-af34-fae93aa8c1f4",
+   "appeal": "여기도 새, 저기도 새! 여러 새를 만나 봐요.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "0db7bbf6-83ca-46f9-90c6-46d448ca1d7a",
+   "appeal": "생명은 어떻게 이토록 다양해졌을까? 비둘기 품종에서 섬의 새까지, 다윈이 증거를 쌓아 자연선택을 설득해 가는 과정.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.35,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "0dbbbef6-d0be-4712-bc12-cbea56a95b1e",
+   "appeal": "청동기 크레타에서 페르시아 전쟁까지, 작은 도시국가들이 어떻게 서양 문명의 뼈대를 세웠는지 한 권으로 따라간다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.35,
+    "adult": 0.8
+   },
+   "cautions": [
+    "매우 긴 분량"
+   ]
+  },
+  {
+   "id": "0dd80bbb-7327-4035-8cd3-1718561eb63b",
+   "appeal": "띵똥! 이 소리는 어디서 나는 걸까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "0dda2eab-c4e4-41a7-bf78-8c14d1ffa97f",
+   "appeal": "무대에 오르기 전 가슴이 두근두근. 떨림을 이기고 무대에 설 수 있을까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "0df9fdef-2617-4dc9-bc47-8bba9052c2c5",
+   "appeal": "진리, 죽음, 복수, 우정, 학문에 대하여. 짧고 단단한 문장으로 삶의 원칙을 던지는 베이컨의 에세이.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.35,
+    "adult": 0.8
+   },
+   "cautions": [
+    "방언·고어 문체"
+   ]
+  },
+  {
+   "id": "0e494013-0e26-4f94-8a04-4d6029b370e0",
+   "appeal": "사람들이 두려워하던 거인 쿠라콕. 달이 하늘을 떠나지 않자 그가 나서게 돼요.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.35,
+    "adult": 0.2
+   },
+   "cautions": []
+  },
+  {
+   "id": "0e530180-07eb-4811-94ac-3798c8277b69",
+   "appeal": "기쁨, 슬픔, 화남, 무서움 — 지금 나는 어떤 기분일까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "0e61d699-a353-439b-b327-7e9ca99b7dc5",
+   "appeal": "택시 운전사 맥가이버가 은하계와 행성을 누비며 잃어버린 물건의 주인을 찾아요.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "0e708be1-9c2f-4e2f-9c10-2b037d6310b7",
+   "appeal": "학교에 가면 나는 많은 걸 알게 돼요. 무엇을 알게 될까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "0e859abc-c78e-44eb-b919-f11cbb0714d8",
+   "appeal": "낚시하러 간 형제. 양동이를 가져와! 어떤 물고기를 잡게 될까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "0ea9dc9e-177e-4d2e-aa37-127fd0966cd5",
+   "appeal": "글자 없는 그림책. 금붕어 그림을 보며 내가 직접 이야기를 만들어 봐요.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "0eac006a-5231-4653-831f-f4f4dd90b84f",
+   "appeal": "새 동네로 이사 온 비아타는 아는 사람이 없어요. 어떻게 이웃들과 친해질까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "0eb48653-4835-4da7-82dd-006c8701faa1",
+   "appeal": "좋아하는 음식을 하나씩 먹는 아이. 너는 무엇을 제일 좋아하니?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "0ed1bac5-081a-4909-9e9d-118f7156fd8f",
+   "appeal": "80일 안에 세계를 한 바퀴 돌 수 있다는 내기에 전 재산을 건 필리어스 포그. 기차, 배, 코끼리까지 동원한 시간과의 경주.",
+   "audience_fit": {
+    "child": 0.75,
+    "teen": 0.65,
+    "adult": 0.5
+   },
+   "cautions": [
+    "인종·민족 고정관념"
+   ],
+   "known_for": [
+    {
+     "text": "영화(1956)",
+     "url": "https://en.wikipedia.org/wiki/Around_the_World_in_80_Days_(1956_film)"
+    }
+   ]
+  },
+  {
+   "id": "0ee37c8e-32be-4e73-aa20-c7816a9e5401",
+   "appeal": "아침부터 밤까지 뭐든 함께하는 남매 키와 디. 둘에게 좋은 하루란 어떤 하루일까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "0efcc458-1395-44c2-b5bb-9d16d6e73b8c",
+   "appeal": "친구가 된 초록 도마뱀과 도마뱀붙이. 서로 무엇이 다르고 무엇이 같을까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "0f0d8f27-387f-48cf-8176-16a3e1ea2b74",
+   "appeal": "가장 짧고 가장 빠른 복음서. 숨 가쁘게 이어지는 장면들로 예수의 사역과 죽음을 전한다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.35,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "0f1ffd3b-4cee-438a-a5ed-f808b617fdb1",
+   "appeal": "옛날에 해는 너무 게을렀고, 달과 별은 너무 바빴어요. 그래서 낮과 밤이 어떻게 생겼을까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "0f846dcd-19d1-4f9b-9d4b-09cd49f8f96c",
+   "appeal": "물을 찾아 길을 떠난 개구리. 어디에서 물을 찾을 수 있을까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "0f8b466a-ef0d-4092-8adb-f15dcb43baf7",
+   "appeal": "쓰레기 괴물이 베노의 고양이를 잡아갔어요! 베노는 고양이를 구할 수 있을까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "0fb57266-3696-4072-bfcb-94783fe3ee45",
+   "appeal": "아파서 기운이 없는 포타레이. 무엇이 다시 웃게 해 줄까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "100ec4c9-92fe-493e-b109-4557c4de83a0",
+   "appeal": "강도들이 별장에 숨어든 밤, 혼자 남은 젊은 여성이 꾀 하나로 그들을 상대한다. 재치 있는 단막 코미디.",
+   "audience_fit": {
+    "child": 0.25,
+    "teen": 0.75,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "103103d8-8f42-4266-95a9-4a4a796f2dd6",
+   "appeal": "무늬 탐정 프라나브! 우리 주변에 숨은 규칙과 패턴을 찾아봐요.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "105eb1d7-b164-472c-a05e-c9bdb1154803",
+   "appeal": "책을 몰래 베껴 파는 것은 왜 잘못인가? 칸트가 저작권을 '저자의 말할 권리'로 풀어 낸 짧은 논문.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.35,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "105f67b5-9fae-470d-807b-ac1fd7faf00f",
+   "appeal": "엄마에게 매일 배우는 소녀. 이제 많은 것을 할 줄 알게 됐어요. 무엇을 배웠을까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "106985cd-0eee-4155-9c84-5ab282283553",
+   "appeal": "크든 작든 동물들은 모두 같은 점이 있어요. 무엇일까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "1089622d-1d8e-4b76-a1a5-80b37b2b7947",
+   "appeal": "해를 본 적 없는 밤의 소녀와 달을 본 적 없는 낮의 소년. 서로가 두려워하는 세계에서 둘은 어떻게 만날까.",
+   "audience_fit": {
+    "child": 0.75,
+    "teen": 0.65,
+    "adult": 0.5
+   },
+   "cautions": []
+  }
+ ]
+}

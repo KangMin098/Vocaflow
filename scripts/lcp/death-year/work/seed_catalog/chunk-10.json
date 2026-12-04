@@ -1,0 +1,1803 @@
+{
+  "chunk": 10,
+  "exported_at": "2026-12-04T03:08:22.152Z",
+  "groups": [
+    {
+      "author": "John Newton",
+      "books": [
+        {
+          "id": "c7d0ff23-9095-4a39-9230-badbe914fe23",
+          "title": "Olney Hymns",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "john-newton_william-cowper/olney-hymns",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "John Reed",
+      "books": [
+        {
+          "id": "23099d1f-27f5-4d92-96ef-78fe7a468981",
+          "title": "Ten Days That Shook the World",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "john-reed/ten-days-that-shook-the-world",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "John Rhode",
+      "books": [
+        {
+          "id": "8ebdaa75-39ad-4ba1-8824-7760d9ab212c",
+          "title": "The Murders in Praed Street",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "john-rhode/the-murders-in-praed-street",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "John Ruskin",
+      "books": [
+        {
+          "id": "a5f1dd84-06ab-4220-a0b7-3b9a5d5cff5a",
+          "title": "Unto This Last",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "john-ruskin/unto-this-last",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "John Steinbeck",
+      "books": [
+        {
+          "id": "cddef198-ca49-4419-9380-814db2c932d6",
+          "title": "Cup of Gold",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "john-steinbeck/cup-of-gold",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "John Stuart Mill",
+      "books": [
+        {
+          "id": "18e368e5-65be-4d4b-bd3c-4db8246115e1",
+          "title": "The Autobiography of John Stuart Mill",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "john-stuart-mill/the-autobiography-of-john-stuart-mill",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "669cdda4-7b2f-4950-addd-87e2bce7b0c4",
+          "title": "On Liberty",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "john-stuart-mill/on-liberty",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "ba2e93b1-3615-46c4-9ae5-ba3ff47a6955",
+          "title": "The Subjection of Women",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "john-stuart-mill/the-subjection-of-women",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "John T. McIntyre",
+      "books": [
+        {
+          "id": "72afb64e-1a9d-4378-8120-e2673af53281",
+          "title": "Ashton-Kirk, Investigator",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "john-t-mcintyre/ashton-kirk-investigator",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "John W. Campbell",
+      "books": [
+        {
+          "id": "3b1e90b3-8385-4932-92fc-d7e0b665db93",
+          "title": "Invaders from the Infinite",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "john-w-campbell/invaders-from-the-infinite",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "9417323f-3d50-4daf-ba32-e3e1dc202892",
+          "title": "The Black Star Passes",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "john-w-campbell/the-black-star-passes",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "98318264-8aa8-42f6-a63b-ab91a1d5054d",
+          "title": "Islands of Space",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "john-w-campbell/islands-of-space",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "John Webster",
+      "books": [
+        {
+          "id": "89510456-3811-4c8b-b85d-119c22ba01c9",
+          "title": "The Duchess of Malfi",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "john-webster/the-duchess-of-malfi",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "John William Polidori",
+      "books": [
+        {
+          "id": "7364bd30-5945-4d73-b96a-423ee443da0b",
+          "title": "The Vampire",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "john-william-polidori/the-vampire",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Johnston McCulley",
+      "books": [
+        {
+          "id": "ace8d8ed-9574-4aeb-a4cd-4ff9ac06ef20",
+          "title": "The Mark of Zorro",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "johnston-mcculley/the-mark-of-zorro",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Jonas Lie",
+      "books": [
+        {
+          "id": "3d179dd6-b06b-49d1-99a4-0a347d2cf233",
+          "title": "Short Fiction",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "jonas-lie/short-fiction/various-translators",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "various-translators",
+              "name": "Various Translators"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "Jonathan Dymond",
+      "books": [
+        {
+          "id": "0c4935c3-86ab-4453-9ffe-a1a9abcb65b1",
+          "title": "An Inquiry Into the Accordancy of War with the Principles of Christianity",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "jonathan-dymond/an-inquiry-into-the-accordancy-of-war-with-the-principles-of-christianity",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Jonathan Swift",
+      "books": [
+        {
+          "id": "c3279aff-225f-4ae4-a256-90629f3696aa",
+          "title": "Gulliver’s Travels",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "jonathan-swift/gullivers-travels",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Jorge Isaacs",
+      "books": [
+        {
+          "id": "ffd8ee5e-200c-4068-a7b2-19cae8175b02",
+          "title": "María",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "jorge-isaacs/maria/rollo-ogden",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "rollo-ogden",
+              "name": "Rollo Ogden"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "José Rizal",
+      "books": [
+        {
+          "id": "b754e3fe-7013-4013-b6aa-a872d1732369",
+          "title": "El Filibusterismo",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "jose-rizal/el-filibusterismo/charles-e-derbyshire",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "charles-e-derbyshire",
+              "name": "Charles E. Derbyshire"
+            }
+          ]
+        },
+        {
+          "id": "e1d5c106-c9ff-4d34-9102-6dc8f7f4ee2c",
+          "title": "Noli Me Tangere",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "jose-rizal/noli-me-tangere/charles-e-derbyshire",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "charles-e-derbyshire",
+              "name": "Charles E. Derbyshire"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "Joseph Conrad",
+      "books": [
+        {
+          "id": "1470c94d-9499-4342-a905-035a99e1fcdf",
+          "title": "The Nigger of the Narcissus",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "joseph-conrad/the-nigger-of-the-narcissus",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "17ce5d4a-cede-4f97-90e6-2e7eadb10b98",
+          "title": "The Inheritors",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "joseph-conrad_ford-madox-ford/the-inheritors",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "1e60c909-a382-40a5-b74b-238b61dfd9e4",
+          "title": "Under Western Eyes",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "joseph-conrad/under-western-eyes",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "3ad0fe62-8105-466b-b257-aae4611425f9",
+          "title": "The Shadow Line",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "joseph-conrad/the-shadow-line",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "468ff3a3-8b5b-4f3b-ba1a-75558b5d50a1",
+          "title": "An Outcast of the Islands",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "joseph-conrad/an-outcast-of-the-islands",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "4abc8d8a-67cf-4b3b-98e9-d337ec45579d",
+          "title": "The Nature of a Crime",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "joseph-conrad_ford-madox-ford/the-nature-of-a-crime",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "4c2be093-f2e3-43bb-b090-cb0a207f8ed9",
+          "title": "Nostromo",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "joseph-conrad/nostromo",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "4fcc1ca1-29c1-4e75-9017-908ae59e4312",
+          "title": "The Mirror of the Sea",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "joseph-conrad/the-mirror-of-the-sea",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "5d5dd06a-53f9-4175-a39d-e814d96a22a1",
+          "title": "Lord Jim",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "joseph-conrad/lord-jim",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "7e3838f7-f273-4f91-906d-d31ad3716860",
+          "title": "The Secret Agent",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "joseph-conrad/the-secret-agent",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "81eced49-bedb-444a-b4ef-451fd68404a1",
+          "title": "A Personal Record",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "joseph-conrad/a-personal-record",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "9fb4b168-2bf7-4cbe-9966-1e637f920928",
+          "title": "Chance",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "joseph-conrad/chance",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "b291e41f-cd5b-4aa2-91d8-65c29bdc8cee",
+          "title": "Heart of Darkness",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "joseph-conrad/heart-of-darkness",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "d17d80e4-f99e-496b-b16d-df893c686af2",
+          "title": "The Rover",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "joseph-conrad/the-rover",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "d947f4fa-c773-48c4-8273-e5b966783c4d",
+          "title": "Almayer’s Folly",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "joseph-conrad/almayers-folly",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "d9b739cc-80f4-45b7-b294-f28029a96624",
+          "title": "The End of the Tether",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "joseph-conrad/the-end-of-the-tether",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "e04c8c37-ef58-459b-898d-71457ea9a2df",
+          "title": "The Arrow of Gold",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "joseph-conrad/the-arrow-of-gold",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "e4b6f367-7721-4ba0-be7f-6d7424af6232",
+          "title": "Romance",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "joseph-conrad_ford-madox-ford/romance",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "eae8ada5-fc1f-4730-b2d4-d50b74b8806a",
+          "title": "Victory",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "joseph-conrad/victory",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Joseph Furphy",
+      "books": [
+        {
+          "id": "a0057016-4aa5-4a4c-8853-42f273d71ae6",
+          "title": "Such Is Life",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "joseph-furphy/such-is-life",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Joseph Jacobs",
+      "books": [
+        {
+          "id": "3dca637d-23e5-4951-935d-ba67bcae2cd1",
+          "title": "Indian Fairy Tales",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "joseph-jacobs/indian-fairy-tales",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Josephine Tey",
+      "books": [
+        {
+          "id": "09ff6c3a-c8f5-4cb1-b76e-64b855becd18",
+          "title": "The Man in the Queue",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "josephine-tey/the-man-in-the-queue",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Joshua Slocum",
+      "books": [
+        {
+          "id": "8227ba34-6036-4877-bbb5-6797498e3548",
+          "title": "Sailing Alone Around the World",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "joshua-slocum/sailing-alone-around-the-world",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Josiah Henson",
+      "books": [
+        {
+          "id": "d3553da4-236c-4ae6-a5a1-a488c8f5055c",
+          "title": "Father Henson’s Story of His Own Life",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "josiah-henson/father-hensons-story-of-his-own-life",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Jules Verne",
+      "books": [
+        {
+          "id": "067da6bc-f6e8-40f0-b0e4-82af8fcfce23",
+          "title": "In Search of the Castaways",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "jules-verne/in-search-of-the-castaways/j-b-lippincott-co",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug",
+            "known_non_english_author"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "j-b-lippincott-co",
+              "name": "J. B. Lippincott Co"
+            }
+          ]
+        },
+        {
+          "id": "23faa7af-163c-4d14-a63a-d371c92c95bd",
+          "title": "The Fur Country",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "jules-verne/the-fur-country/n-danvers",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug",
+            "known_non_english_author"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "n-danvers",
+              "name": "N. Danvers"
+            }
+          ]
+        },
+        {
+          "id": "37c68eaf-5a96-41b4-ae04-2b888dbc9d8f",
+          "title": "Five Weeks in a Balloon",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "jules-verne/five-weeks-in-a-balloon/william-lackland",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug",
+            "known_non_english_author"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "william-lackland",
+              "name": "William Lackland"
+            }
+          ]
+        },
+        {
+          "id": "4e5f8714-cd8a-43fb-9617-3a639571dbe1",
+          "title": "The Child of the Cavern",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "jules-verne/the-child-of-the-cavern/vincent-parke-and-company",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug",
+            "known_non_english_author"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "vincent-parke-and-company",
+              "name": "Vincent Parke And Company"
+            }
+          ]
+        },
+        {
+          "id": "5c1365ac-1a20-465a-ac56-a9f053b80bc5",
+          "title": "Journey to the Interior of the Earth",
+          "status": "done",
+          "source": "librivox",
+          "source_id": "174",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": 1905,
+          "need_author": false,
+          "translation_signals": [
+            "known_non_english_author"
+          ],
+          "contributor_candidates": []
+        },
+        {
+          "id": "5c904732-1e17-4747-ba1a-51430c0f04cf",
+          "title": "The Mysterious Island",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "jules-verne/the-mysterious-island/stephen-w-white",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug",
+            "known_non_english_author"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "stephen-w-white",
+              "name": "Stephen W. White"
+            }
+          ]
+        },
+        {
+          "id": "636c2f19-df87-4ba1-bf86-20382cab3480",
+          "title": "The Giant Raft",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "jules-verne/the-giant-raft/w-j-gordon",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug",
+            "known_non_english_author"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "w-j-gordon",
+              "name": "W. J. Gordon"
+            }
+          ]
+        },
+        {
+          "id": "6f95cf36-3427-4879-b574-04ba4e967bcf",
+          "title": "Facing the Flag",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "jules-verne/facing-the-flag/f-tennyson-neely",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug",
+            "known_non_english_author"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "f-tennyson-neely",
+              "name": "F. Tennyson Neely"
+            }
+          ]
+        },
+        {
+          "id": "73fed71c-5d90-4379-8376-994bd13dd078",
+          "title": "Ticket No. 9672",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "jules-verne/ticket-no-9672/laura-e-kendall",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug",
+            "known_non_english_author"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "laura-e-kendall",
+              "name": "Laura E. Kendall"
+            }
+          ]
+        },
+        {
+          "id": "78649798-e35f-448b-8ece-77b108aadc7e",
+          "title": "Round the Moon",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "jules-verne/round-the-moon/ward-lock-co",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug",
+            "known_non_english_author"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "ward-lock-co",
+              "name": "Ward Lock Co"
+            }
+          ]
+        },
+        {
+          "id": "8224f36e-a63d-462e-9755-136a8bc84a92",
+          "title": "From the Earth to the Moon",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "jules-verne/from-the-earth-to-the-moon/ward-lock-co",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug",
+            "known_non_english_author"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "ward-lock-co",
+              "name": "Ward Lock Co"
+            }
+          ]
+        },
+        {
+          "id": "8276d3a0-00cf-40fb-b7a7-bef95e758705",
+          "title": "Dick Sands, the Boy Captain",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "jules-verne/dick-sands-the-boy-captain/ellen-e-frewer",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug",
+            "known_non_english_author"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "ellen-e-frewer",
+              "name": "Ellen E. Frewer"
+            }
+          ]
+        },
+        {
+          "id": "836fd2fa-deac-4fd9-a62a-3e7c72b823eb",
+          "title": "Journey to the Center of the Earth",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "jules-verne/journey-to-the-center-of-the-earth/f-a-malleson",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug",
+            "known_non_english_author"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "f-a-malleson",
+              "name": "F. A. Malleson"
+            }
+          ]
+        },
+        {
+          "id": "9dc47be6-778f-484d-8ffa-4a87508eca51",
+          "title": "Around the World in Eighty Days",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "jules-verne/around-the-world-in-eighty-days/george-makepeace-towle",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug",
+            "known_non_english_author"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "george-makepeace-towle",
+              "name": "George Makepeace Towle"
+            }
+          ]
+        },
+        {
+          "id": "9dcb58cd-5733-4834-8e9a-c97f3b1ee277",
+          "title": "Topsy-Turvy",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "jules-verne/topsy-turvy/j-g-ogilvie",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug",
+            "known_non_english_author"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "j-g-ogilvie",
+              "name": "J. G. Ogilvie"
+            }
+          ]
+        },
+        {
+          "id": "9ffd4ff8-ced8-43e2-9011-cbedfe01b5b3",
+          "title": "The Special Correspondent",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "jules-verne/the-special-correspondent/the-boys-own-paper",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug",
+            "known_non_english_author"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "the-boys-own-paper",
+              "name": "The Boys Own Paper"
+            }
+          ]
+        },
+        {
+          "id": "b95b1fb7-f7e7-4def-8bfd-f4afed563228",
+          "title": "Twenty Thousand Leagues Under the Sea",
+          "status": "done",
+          "source": "librivox",
+          "source_id": "665",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": 1905,
+          "need_author": false,
+          "translation_signals": [
+            "known_non_english_author"
+          ],
+          "contributor_candidates": []
+        },
+        {
+          "id": "bd1de955-a18f-41e7-b32f-8fe958af7790",
+          "title": "The Adventures of Captain Hatteras",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "jules-verne/the-adventures-of-captain-hatteras/james-r-osgood-and-company",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug",
+            "known_non_english_author"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "james-r-osgood-and-company",
+              "name": "James R. Osgood And Company"
+            }
+          ]
+        },
+        {
+          "id": "dce894b6-85c4-4783-9710-3752bad52f5c",
+          "title": "An Antarctic Mystery",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "jules-verne/an-antarctic-mystery/frances-cashel-hoey",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug",
+            "known_non_english_author"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "frances-cashel-hoey",
+              "name": "Frances Cashel Hoey"
+            }
+          ]
+        },
+        {
+          "id": "df3c4ca4-6a78-430b-a319-7e49e06f5c31",
+          "title": "Michael Strogoff",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "jules-verne/michael-strogoff/w-h-g-kingston",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug",
+            "known_non_english_author"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "w-h-g-kingston",
+              "name": "W. H. G. Kingston"
+            }
+          ]
+        },
+        {
+          "id": "e60d1980-6230-40b9-8673-a3e7e13986f6",
+          "title": "The Survivors of the Chancellor",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "jules-verne/the-survivors-of-the-chancellor/ellen-frewer",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug",
+            "known_non_english_author"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "ellen-frewer",
+              "name": "Ellen Frewer"
+            }
+          ]
+        },
+        {
+          "id": "ea80acbe-d2f1-4151-90eb-a403801f74e5",
+          "title": "Around the World in Eighty Days (version 3)",
+          "status": "done",
+          "source": "librivox",
+          "source_id": "627",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": 1905,
+          "need_author": false,
+          "translation_signals": [
+            "known_non_english_author"
+          ],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Julia Peterkin",
+      "books": [
+        {
+          "id": "82bc7889-0a9b-4ab8-b2db-51cc7b54d567",
+          "title": "Scarlet Sister Mary",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "julia-peterkin/scarlet-sister-mary",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Julius Caesar",
+      "books": [
+        {
+          "id": "ce65077a-c172-4e52-8bac-63954b5dcedb",
+          "title": "Commentaries on the Gallic War",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "julius-caesar/commentaries-on-the-gallic-war/w-a-mcdevitte_w-s-bohn",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "w-a-mcdevitte",
+              "name": "W. A. Mcdevitte"
+            },
+            {
+              "slug": "w-s-bohn",
+              "name": "W. S. Bohn"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "Karel Čapek",
+      "books": [
+        {
+          "id": "6693397b-ef95-4c6c-9546-933dd2168a53",
+          "title": "R.U.R.",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "karel-capek/r-u-r/paul-selver_nigel-playfair",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug",
+            "known_non_english_author"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "paul-selver",
+              "name": "Paul Selver"
+            },
+            {
+              "slug": "nigel-playfair",
+              "name": "Nigel Playfair"
+            }
+          ]
+        },
+        {
+          "id": "9be19743-4d40-4733-b49a-f667606c155e",
+          "title": "The Absolute at Large",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "karel-capek/the-absolute-at-large/sarka-b-hrbkova",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug",
+            "known_non_english_author"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "sarka-b-hrbkova",
+              "name": "Sarka B. Hrbkova"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "Karl Gjellerup",
+      "books": [
+        {
+          "id": "156cbceb-0eee-4efa-8f61-ec6e047d8153",
+          "title": "The Pilgrim Kamanita",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "karl-gjellerup/the-pilgrim-kamanita/john-e-logie",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "john-e-logie",
+              "name": "John E. Logie"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "Karl Marx",
+      "books": [
+        {
+          "id": "2e89c424-9798-4f17-beae-20ba60031a6b",
+          "title": "The Communist Manifesto",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "karl-marx_friedrich-engels/the-communist-manifesto/samuel-moore",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "samuel-moore",
+              "name": "Samuel Moore"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "Kate Chopin",
+      "books": [
+        {
+          "id": "07edd71c-7eb2-4414-b617-1299d607a681",
+          "title": "The Awakening",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "kate-chopin/the-awakening",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "e89de733-2794-474a-b8bc-a2c7120610b5",
+          "title": "Short Fiction",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "kate-chopin/short-fiction",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Katharine A. Carl",
+      "books": [
+        {
+          "id": "545e42b1-1185-4500-846a-4996a764cc1f",
+          "title": "With the Empress Dowager of China",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "katharine-a-carl/with-the-empress-dowager-of-china",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Katharine Susannah Prichard",
+      "books": [
+        {
+          "id": "98d0ae78-9ba0-4b9a-9d7c-5a4a5d52ff5d",
+          "title": "The Black Opal",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "katharine-susannah-prichard/the-black-opal",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Kenneth Grahame",
+      "books": [
+        {
+          "id": "b3152960-10db-4702-8cde-e73c9ecaa7bb",
+          "title": "The Wind in the Willows",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "kenneth-grahame/the-wind-in-the-willows",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Khalil Gibran",
+      "books": [
+        {
+          "id": "209c1402-33a8-47d8-aaaf-9196169e6fbc",
+          "title": "The Forerunner",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "khalil-gibran/the-forerunner",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "32f58c7c-f10b-4be9-9882-bf9e00c14853",
+          "title": "The Madman",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "khalil-gibran/the-madman",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "b0e72a39-2f01-4b12-ac0a-d549e02ecd37",
+          "title": "The Prophet",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "khalil-gibran/the-prophet",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "King James Version (KJV)",
+      "books": [
+        {
+          "id": "1d0f45b1-7e25-45ce-87d8-239e3c5d2a25",
+          "title": "Bible (KJV) NT 26: Jude",
+          "status": "done",
+          "source": "librivox",
+          "source_id": "325",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "849a26bc-1f5d-4532-ae8c-dfac93a47c28",
+          "title": "Bible (KJV) NT 20: James",
+          "status": "done",
+          "source": "librivox",
+          "source_id": "327",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "88b1fc83-fcce-4757-8268-9eee715084cf",
+          "title": "Bible (KJV) NT 01: The Sermon On the Mount, Matthew 5-7",
+          "status": "done",
+          "source": "librivox",
+          "source_id": "408",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "f257c692-42a8-482a-9832-71f60a0c0427",
+          "title": "Bible (KJV) 19: Psalm 133",
+          "status": "done",
+          "source": "librivox",
+          "source_id": "315",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "fc3fdea0-bdef-4c81-a7f1-d3d62a2719cd",
+          "title": "Bible (KJV) 17: Esther",
+          "status": "done",
+          "source": "librivox",
+          "source_id": "156",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Knut Hamsun",
+      "books": [
+        {
+          "id": "680f5599-9af8-4b93-a7bb-9061fcb965db",
+          "title": "Hunger",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "knut-hamsun/hunger/george-egerton",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "george-egerton",
+              "name": "George Egerton"
+            }
+          ]
+        },
+        {
+          "id": "f0a57088-d661-4bab-a3cf-1385b271c1c6",
+          "title": "Growth of the Soil",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "knut-hamsun/growth-of-the-soil/w-w-worster",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "w-w-worster",
+              "name": "W. W. Worster"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "L. Frank Baum",
+      "books": [
+        {
+          "id": "07754375-88aa-42f7-a0c5-6b6eb8262526",
+          "title": "Ozma of Oz",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "l-frank-baum/ozma-of-oz",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "a6e3f7a0-3781-4819-98b1-0c412b4cea57",
+          "title": "The Road to Oz",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "l-frank-baum/the-road-to-oz",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "e1e171b8-1ed7-4e90-8e08-f1f62dc149a5",
+          "title": "Dorothy and the Wizard in Oz",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "l-frank-baum/dorothy-and-the-wizard-in-oz",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "e680d99e-bd8c-4bf5-8477-b4403c73b3e3",
+          "title": "The Marvelous Land of Oz",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "l-frank-baum/the-marvelous-land-of-oz",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "f6fda1ed-6a18-4d6d-b6cd-48ac1c79b7a8",
+          "title": "The Wonderful Wizard of Oz",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "l-frank-baum/the-wonderful-wizard-of-oz",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "L. M. Montgomery",
+      "books": [
+        {
+          "id": "402c745d-d58f-418b-984f-ca47b42d70d7",
+          "title": "Emily of New Moon",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "l-m-montgomery/emily-of-new-moon",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "5f05ea23-e6db-4053-875d-9dff93a0e8fc",
+          "title": "The Blue Castle: a novel",
+          "status": "done",
+          "source": "gutenberg",
+          "source_id": "67979",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "82d1f79e-076a-4d2e-bd9e-7d21154388a0",
+          "title": "Anne of Avonlea",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "l-m-montgomery/anne-of-avonlea",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "87cb0ef1-6cbf-4a5e-881b-68f903ff7af5",
+          "title": "Anne of Green Gables",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "l-m-montgomery/anne-of-green-gables",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "d24702bf-2759-4609-b45d-e06efdc03417",
+          "title": "Anne of the Island",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "l-m-montgomery/anne-of-the-island",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "f5a527b0-14bd-41c7-bd83-8211a6adf2d6",
+          "title": "The Blue Castle",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "l-m-montgomery/the-blue-castle",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "L. T. Hobhouse",
+      "books": [
+        {
+          "id": "e57eb71f-8016-4e33-9519-27c3d05e717e",
+          "title": "Liberalism",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "l-t-hobhouse/liberalism",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Lady Gregory",
+      "books": [
+        {
+          "id": "a42df832-7366-45e6-8d95-3143c7eee9f7",
+          "title": "The Unicorn from the Stars",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "lady-gregory_w-b-yeats/the-unicorn-from-the-stars",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Langston Hughes",
+      "books": [
+        {
+          "id": "4d1ef320-1e9f-4d90-a204-719ff58c4ac5",
+          "title": "The Mule-Bone",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "langston-hughes_zora-neale-hurston/the-mule-bone",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "aa519bc5-e341-43e0-ab8f-0a1a2a02749f",
+          "title": "Poetry",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "langston-hughes/poetry",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "e944d476-8db8-442b-acc3-c9ae664c8496",
+          "title": "Not Without Laughter",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "langston-hughes/not-without-laughter",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    }
+  ]
+}

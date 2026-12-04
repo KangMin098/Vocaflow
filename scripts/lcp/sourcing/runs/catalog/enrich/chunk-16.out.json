@@ -1,0 +1,691 @@
+{
+ "items": [
+  {
+   "id": "77e1d24b-683b-4f0b-8cfe-09a50b140ccc",
+   "appeal": "남군이 행진하는 거리에 노부인이 성조기를 내건다 — \"쏘려면 이 흰 머리를 쏘라.\"",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.6,
+    "adult": 0.4
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "77e551b3-3247-4763-a045-3fe16ee9aa58",
+   "appeal": "들판에서 풀을 먹는 붉고 흰 소 — 스티븐슨이 아이 눈높이로 쓴 짧은 동시.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.2
+   },
+   "cautions": []
+  },
+  {
+   "id": "7817d843-f39d-42bb-9008-114fc0f2ed27",
+   "appeal": "한 여성을 둘러싼 사랑과 환멸 — 나우코프스카가 여성의 내면을 그린 소설.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": [
+    "성적 내용"
+   ]
+  },
+  {
+   "id": "7843ed80-18d1-4e81-bc9c-e9c6465acc14",
+   "appeal": "전쟁마다 남편과 가족을 잃는 여성의 고백 — 노벨평화상 작가가 고발한 전쟁의 참상.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)",
+    "폭력"
+   ]
+  },
+  {
+   "id": "78493f14-483b-43c7-9bac-71eefb689366",
+   "appeal": "왜 우리는 기억을 잘못하고 남을 쉽게 판단할까 — 심리학 개념을 입문 수준으로 정리한 교재.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "78649798-e35f-448b-8ece-77b108aadc7e",
+   "appeal": "달을 향해 쏘아 올린 포탄이 궤도에 갇힌다 — 세 사람은 무사히 돌아올 수 있을까.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.6,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "787fccad-46fa-4e4b-b3f2-8a785001ee3f",
+   "appeal": "부는 늘어나는데 가난은 왜 사라지지 않는가 — 토지에서 답을 찾은 경제 고전.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "7894401a-ff6a-4bdd-bb85-162c2877a311",
+   "appeal": "18년 만에 아버지를 찾아 나선 세 남매 — 쇼가 쓴 가족 재회 소동극.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "78aa00ba-ef13-4102-b03c-564079fda029",
+   "appeal": "스톡홀름 도시 사람들의 권태와 고독을 짧게 포착한 쇠데르베리의 단편들.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "78b45879-405b-4649-804e-321d90ba52e8",
+   "appeal": "무너져 가는 교회와 한 가문의 비밀 — 건축가는 그 문장(紋章) 뒤의 진실을 알게 된다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "78b8b3a0-6c8d-4642-b9ef-58f15fda8cdb",
+   "appeal": "주인공은 수백 쪽이 지나도 태어나지 않는다 — 곁길로 계속 새는 이 이야기는 정말 무엇에 관한 것인가.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.5
+   },
+   "cautions": [
+    "매우 긴 분량",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "78c50cb6-3f61-437c-92a4-e112450f3114",
+   "appeal": "앤 여왕 시대, 고아 헨리가 은인의 가문과 사랑 사이에서 흔들린다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.5
+   },
+   "cautions": [
+    "방언·고어 문체",
+    "매우 긴 분량"
+   ]
+  },
+  {
+   "id": "78c6002c-046c-4611-a10b-0f73c948ad5c",
+   "appeal": "전쟁으로 장애를 입은 남편 곁에서 숨 막혀 하던 귀부인이 사냥터지기에게 끌린다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.6
+   },
+   "cautions": [
+    "성적 내용"
+   ]
+  },
+  {
+   "id": "78ce2b4b-88df-4186-9b01-a74b11162df0",
+   "appeal": "가정교사로 들어온 얌전한 여인 — 혼자일 때 가면을 벗는 그녀의 진짜 목적은?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "78ff6524-51ac-42ce-830c-bed3052ccf9b",
+   "appeal": "세계는 하나의 체계인가, 여러 조각인가 — 제임스가 일상 경험에서 철학을 다시 묻는다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "7901ba3f-611b-4052-bee2-5217a50e7b84",
+   "appeal": "유색 인종 해방을 꿈꾸는 비밀 조직과 인도 공주 — 젊은 흑인 의학도가 그 한가운데 선다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": [
+    "인종·민족 고정관념"
+   ]
+  },
+  {
+   "id": "79486a29-4c31-4327-a42e-632cf3057690",
+   "appeal": "하와이 해변, 잠그지 않는 집에서 일어난 살인 — 찰리 챈의 첫 등장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": [
+    "인종·민족 고정관념",
+    "폭력"
+   ]
+  },
+  {
+   "id": "79d835ec-7447-44ed-8d45-fb58d9501bf7",
+   "appeal": "셰익스피어 시대 문학을 다룬 연구 에세이 선집 — 말로·존슨·시드니를 새로 읽는 관점들.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "79e45674-c8c5-4451-9dd8-b1005396eadb",
+   "appeal": "만나기만 하면 입씨름하는 베아트리체와 베네딕 — 친구들이 몰래 이 둘을 엮으려 한다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.7
+   },
+   "cautions": [
+    "방언·고어 문체"
+   ]
+  },
+  {
+   "id": "7a02c78c-430d-49b7-9d19-65952ef9881d",
+   "appeal": "지옥 문 앞에 선 단테 — 죄의 무게만큼 깊어지는 아홉 개의 원을 내려간다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": [
+    "폭력",
+    "방언·고어 문체"
+   ]
+  },
+  {
+   "id": "7a197990-3087-4276-b344-753cd7eccae6",
+   "appeal": "먼 미래, 인간과 동물에서 태어난 하층민이 권리를 묻는다 — 낯설고 시적인 SF.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "7a2c26ec-37d3-47a3-9927-f648f2b4e7e3",
+   "appeal": "시카고 곡물 거래소에서 밀을 사재기하는 사내 — 시장을 쥐려다 자신이 먹힌다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "7a8d5ecb-d57f-42c6-911b-29fb6c330d59",
+   "appeal": "열정을 택한 친구와 안정을 택한 친구 — 두 신부의 편지가 결혼의 두 얼굴을 비춘다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "7ae6315c-c2cc-4431-8c7d-72ef2bb9e8e1",
+   "appeal": "작은 산골 마을의 가족 안에서 숨 막혀 하는 소년 유진 — 그는 어떻게 떠나는가.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": [
+    "매우 긴 분량",
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "7b4e262c-7eb9-4861-8c8a-931dc0bb6f4c",
+   "appeal": "남미 깊은 곳 고원에 아직 공룡이 살아 있다 — 챌린저 교수의 탐험대가 그 위에 갇힌다.",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.7,
+    "adult": 0.6
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "7bc0a4da-cf5b-4a46-add8-c3f9c5f68436",
+   "appeal": "초상화가 늙는 대신 도리언은 영원히 젊다 — 그 그림 속 얼굴은 점점 추악해진다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.7
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "7bd50a7b-ca67-44b2-84c5-286d91c561da",
+   "appeal": "가장 경건해 보이는 사기꾼에게 집안 전체가 넘어간다 — 누가 그의 가면을 벗길까.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "7c125cf2-408d-42c2-bfee-f0f3584b0c55",
+   "appeal": "누구의 지식이 학문으로 인정받는가 — 비서구·토착 지식을 학계에 담기 위한 정책과 사례.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "7c3b1449-bc41-4f3a-b1a7-f339f271b76f",
+   "appeal": "현실과 요정나라를 오가는 두 아이 — 캐럴의 말장난과 이상한 논리가 다시 펼쳐진다.",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.3,
+    "adult": 0.4
+   },
+   "cautions": [
+    "낡은 표현",
+    "매우 긴 분량"
+   ]
+  },
+  {
+   "id": "7c42576d-88a4-44fa-a9c6-60cb16976398",
+   "appeal": "마스트리흐트 방언으로 쓴 짧은 세 이야기 — 지역 언어와 생활을 엿보는 기록.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.2
+   },
+   "cautions": [
+    "원문 외국어(네덜란드어 방언)"
+   ]
+  },
+  {
+   "id": "7c540e89-2755-4f8c-baf8-f7db8204f1e0",
+   "appeal": "이름조차 없는 탐정, 콘티넨털 옵은 주먹과 거짓말로 사건을 푼다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.7
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "7cd5d4f3-d61f-417e-8574-ce00ddd2b1b2",
+   "appeal": "말할 수 없는 것에 대해서는 침묵해야 한다 — 짧은 명제들로 언어의 한계를 그은 철학.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "7d1f15f7-9486-45f1-910a-af7379061f19",
+   "appeal": "대학 미디어 부서는 어떻게 브랜드를 만드는가 — 사례와 체크리스트로 정리한 실무 안내.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "7d8f7e16-f818-48e0-9193-2fc40d7385fc",
+   "appeal": "잠든 동굴에서 화성으로 옮겨진 존 카터 — 낮은 중력 덕분에 그는 그곳 최강의 전사가 된다.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.7,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "7dccdbf1-c572-481c-92a0-0e554bb3cbe5",
+   "appeal": "학대받던 굴뚝 청소 소년이 강에 빠져 물의 아이가 된다 — 그곳에서 다시 배우는 착함.",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.3,
+    "adult": 0.3
+   },
+   "cautions": [
+    "낡은 표현",
+    "인종·민족 고정관념"
+   ]
+  },
+  {
+   "id": "7e26d97c-1dcc-445a-9df0-8d380c4cabd1",
+   "appeal": "노래를 못하던 목동이 꿈속에서 처음 노래를 부른다 — 기록된 가장 오래된 영어 시.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.4
+   },
+   "cautions": [
+    "방언·고어 문체"
+   ]
+  },
+  {
+   "id": "7e3838f7-f273-4f91-906d-d31ad3716860",
+   "appeal": "폭탄 테러를 꾸미는 이중 첩자, 그 계획은 가족을 산산조각 낸다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": [
+    "폭력",
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "7eedc43d-9ef0-4af8-beee-6f2dc313835f",
+   "appeal": "숲속을 건너야 하는 두 자매와 마지막 모히칸 — 추격은 멈추지 않는다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": [
+    "폭력",
+    "인종·민족 고정관념"
+   ]
+  },
+  {
+   "id": "7ef9eb12-86ee-413e-ac48-5fb0ece54cb1",
+   "appeal": "이솝 우화 스페인어 원문 — 짧은 동물 이야기에 담긴 교훈을 원어로 만난다.",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.3,
+    "adult": 0.2
+   },
+   "cautions": [
+    "원문 외국어(스페인어)"
+   ]
+  },
+  {
+   "id": "7f0b0ef3-60ce-4fba-9211-2d748ec2403b",
+   "appeal": "가정부로 일하는 중년의 미스 몰 — 그녀의 재치 있는 거짓말이 한 가정을 흔든다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "7f181317-5dd1-45b4-b0fd-4dbc91041795",
+   "appeal": "종교를 지식이 아닌 갈망으로 — 하나님을 추구하는 삶을 권하는 영적 묵상.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "7f5cf3a2-4aa8-4763-a45d-f592b359dd3a",
+   "appeal": "켈트 전설이 남은 외딴 섬, 서른 개의 관과 십자가 — 뤼팽이 저주를 풀어야 한다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "7f62c730-24cd-4f1f-a5e2-fdadba0c86f3",
+   "appeal": "병약한 소년에서 대통령까지 — 루스벨트가 직접 말하는 '격렬한 삶'.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "7f8ccbf7-910f-42fb-94a1-3c6b7083fd90",
+   "appeal": "영원한 지식을 위해 무엇이든 하겠다는 칼리프 — 그는 결국 지옥의 궁전에 이른다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "7fff7eac-25cc-450e-877a-c54a94236b22",
+   "appeal": "아버지가 갑자기 사라진 뒤 시골로 이사 온 세 남매 — 매일 기차에 손을 흔들던 그들이 사건을 맞는다.",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.5,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "80081e66-51b9-4ddc-9c6b-f2a72e4cadf2",
+   "appeal": "왕이 된 할 왕자는 옛 술친구 폴스타프를 어떻게 대할까.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": [
+    "방언·고어 문체"
+   ]
+  },
+  {
+   "id": "80167a0d-23fc-45f5-b31a-ee782b101f38",
+   "appeal": "장난감 블록으로 만든 도시가 진짜가 되어 아이들을 집어삼킨다.",
+   "audience_fit": {
+    "child": 0.7,
+    "teen": 0.4,
+    "adult": 0.2
+   },
+   "cautions": []
+  },
+  {
+   "id": "801bad39-a482-47f6-84f4-743c88182682",
+   "appeal": "네로의 로마, 젊은 귀족은 기독교도 여인을 사랑하게 된다 — 박해가 시작된다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": [
+    "폭력",
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "8032651a-f474-428e-9579-04dcca8c45a3",
+   "appeal": "업둥이 톰은 착하지만 늘 사고를 친다 — 사랑하는 소피아에게 돌아갈 수 있을까.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": [
+    "성적 내용",
+    "매우 긴 분량"
+   ]
+  },
+  {
+   "id": "80391d15-314b-40b2-b76d-dacd0d99a80c",
+   "appeal": "스코틀랜드 시인의 종교 서정시 — 신앙과 죽음을 조용히 묵상하는 시들.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.4
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "80768980-b03a-4690-9104-916c4d65699c",
+   "appeal": "빚에 몰린 가장이 조카를 독살한다 — 그 뒤 매일 정원 밑 시체를 의식하며 무너진다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "808ecdbe-3252-4780-825c-79828a44cbec",
+   "appeal": "18세기식 교육을 받은 남자가 20세기를 이해하려 애쓴다 — 3인칭으로 쓴 자서전.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "809154c9-e06c-4ef6-b205-53f7fe8137e2",
+   "appeal": "약혼자에게 버림받은 릴리 — 그녀는 다시 사랑할 수 있을까, 아니면 끝까지 지킬까.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": [
+    "매우 긴 분량"
+   ]
+  },
+  {
+   "id": "809a806c-43bc-4ea9-bf77-25cb10ced203",
+   "appeal": "바람의 요정이 등장하는 빅토리아 창작 동화들 — 기묘하고 조금 쓸쓸한 이야기.",
+   "audience_fit": {
+    "child": 0.6,
+    "teen": 0.3,
+    "adult": 0.3
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "80ce188b-d230-400d-8903-a232b5920fae",
+   "appeal": "겉으로는 완벽한 결혼, 그 안에 숨은 금 간 그릇 — 아내는 조용히 판을 뒤집는다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.6
+   },
+   "cautions": [
+    "성적 내용"
+   ]
+  },
+  {
+   "id": "80f233e7-8af9-4e13-b509-72f665616359",
+   "appeal": "하루아침에 공주에서 다락방 하녀가 된 세라 — 상상력만은 누구도 빼앗지 못한다.",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.5,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "8130b0cc-0a0e-41c4-9d52-35f68119446c",
+   "appeal": "웃음을 무기로 연극 배우가 된 청년 — 그의 목표는 친구를 죽인 귀족에 대한 복수.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "81d5bb59-b615-424f-97a0-7836b4404333",
+   "appeal": "마을 물탱크가 바닥났다! 탐정 란지가 사라진 물의 행방을 쫓는다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "81d603be-b2b3-4b6b-88bc-46627db8d9ba",
+   "appeal": "복수가 복수를 부르는 셰익스피어의 가장 잔혹한 비극.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력",
+    "방언·고어 문체"
+   ]
+  },
+  {
+   "id": "81eced49-bedb-444a-b4ef-451fd68404a1",
+   "appeal": "폴란드 소년은 어떻게 영어 소설가가 되었나 — 콘래드가 돌아본 바다와 글쓰기.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.5
+   },
+   "cautions": []
+  }
+ ]
+}

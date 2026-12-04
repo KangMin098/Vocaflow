@@ -150,6 +150,7 @@ scripts/dict/SLUR_CANDIDATES.json
 !.agents/skills/vocaflow-design/
 !.agents/skills/vocaflow-design-loop/
 !.agents/skills/book-source/
+!.agents/skills/book-catalog/
 .claude/skills/*
 !.claude/skills/vocaflow-design/
 .claude/_disabled/

@@ -1,0 +1,1159 @@
+{
+ "chunk": 1,
+ "count": 60,
+ "items": [
+  {
+   "id": "001ad107-8c45-4c21-b92a-e4ccaddc84e1",
+   "source": "standard_ebooks",
+   "title": "Alice’s Adventures in Wonderland",
+   "author": "Lewis Carroll",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "토끼굴에 빠진 앨리스의 환상 모험.",
+   "themes": [
+    "환상",
+    "논리",
+    "유년"
+   ],
+   "age_band": "8+",
+   "genre_norm": "환상 동화",
+   "est_cefr": "B1"
+  },
+  {
+   "id": "0076045b-fe20-4cf1-8754-55106bcd5a4a",
+   "source": "standard_ebooks",
+   "title": "Lorna Doone",
+   "author": "R. D. Blackmore",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "17세기 데번을 배경으로 한 사랑과 복수.",
+   "themes": [
+    "사랑",
+    "복수",
+    "전원"
+   ],
+   "age_band": "14+",
+   "genre_norm": "역사 로맨스",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "008edccd-dabe-4ec9-8045-025fecdeeb44",
+   "source": "standard_ebooks",
+   "title": "Verses on Various Occasions",
+   "author": "John Henry Newman",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "신앙을 노래한 뉴먼의 종교시.",
+   "themes": [
+    "신앙",
+    "영성",
+    "찬미"
+   ],
+   "age_band": "16+",
+   "genre_norm": "시집",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "009cac8e-5deb-4cd1-a16f-a19e7c87b4f3",
+   "source": "standard_ebooks",
+   "title": "Just So Stories",
+   "author": "Rudyard Kipling",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "\"왜?\"를 설명하는 키플링 유희 동화.",
+   "themes": [
+    "동화",
+    "기원",
+    "동물"
+   ],
+   "age_band": "7+",
+   "genre_norm": "동화집",
+   "est_cefr": "B1"
+  },
+  {
+   "id": "00b1e586-da12-4939-a5de-a940357fc0ef",
+   "source": "standard_ebooks",
+   "title": "Mrs. Dalloway",
+   "author": "Virginia Woolf",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "하루 동안의 의식의 흐름.",
+   "themes": [
+    "의식",
+    "시간",
+    "전쟁"
+   ],
+   "age_band": "17+",
+   "genre_norm": "모더니즘 소설",
+   "est_cefr": "C2"
+  },
+  {
+   "id": "00be48b0-a9eb-4eac-b360-ced747bd4aea",
+   "source": "standard_ebooks",
+   "title": "Ragged Dick",
+   "author": "Horatio Alger Jr.",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "구두닦이 소년의 자수성가 (미국 신화).",
+   "themes": [
+    "자수성가",
+    "근면",
+    "소년"
+   ],
+   "age_band": "10+",
+   "genre_norm": "성장 소설",
+   "est_cefr": "B1"
+  },
+  {
+   "id": "0151a1f8-fe7c-4d41-b020-1f4311d0a77c",
+   "source": "standard_ebooks",
+   "title": "The Adventures of Huckleberry Finn",
+   "author": "Mark Twain",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "뗏목으로 미시시피를 떠도는 허크와 짐.",
+   "themes": [
+    "자유",
+    "인종",
+    "성장"
+   ],
+   "age_band": "13+",
+   "genre_norm": "모험 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "01781322-eb0a-4e5f-8256-a67f2a66235a",
+   "source": "standard_ebooks",
+   "title": "The Chinese Parrot",
+   "author": "Earl Derr Biggers",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "찰리 챈 형사의 진주 목걸이 사건.",
+   "themes": [
+    "추리",
+    "탐정",
+    "진주"
+   ],
+   "age_band": "14+",
+   "genre_norm": "추리 소설",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "0178afc4-be9f-45e6-b89a-bb5ef1f0cc91",
+   "source": "standard_ebooks",
+   "title": "The Faraway Bride",
+   "author": "Stella Benson",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "동서를 오가는 결혼과 환상.",
+   "themes": [
+    "결혼",
+    "환상",
+    "동서"
+   ],
+   "age_band": "16+",
+   "genre_norm": "소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "01891ac8-a97e-44d5-a840-a9c6d267ddee",
+   "source": "standard_ebooks",
+   "title": "Ashenden",
+   "author": "W. Somerset Maugham",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "1차대전 스파이 애션든의 단편 모음.",
+   "themes": [
+    "첩보",
+    "전쟁",
+    "도덕"
+   ],
+   "age_band": "15+",
+   "genre_norm": "첩보 단편집",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "018e399c-9f3a-4836-952b-0adbe55eea35",
+   "source": "standard_ebooks",
+   "title": "Geronimo’s Story of His Life",
+   "author": "Geronimo",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "아파치 추장 제로니모의 구술 생애.",
+   "themes": [
+    "원주민",
+    "저항",
+    "생애"
+   ],
+   "age_band": "14+",
+   "genre_norm": "자서전",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "01b1b570-3265-4ff4-838a-677cf4cead8f",
+   "source": "standard_ebooks",
+   "title": "The Counterfeiters",
+   "author": "André Gide",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "소설을 쓰는 소설가의 메타 소설 (번역).",
+   "themes": [
+    "위선",
+    "예술",
+    "청춘"
+   ],
+   "age_band": "17+",
+   "genre_norm": "모더니즘 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "01d0b32d-37af-4cce-bb61-383b6bb018cd",
+   "source": "librivox",
+   "title": "King in Yellow (part 1)",
+   "author": "Robert W. Chambers",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "Robert W. Chambers (1865-1933) studied art in Paris in the late 80's and early 90's, where his work was displayed at the Salon. However, shortly after returning to America, he decided to spend his time in writing. He became popular as the writer of a number of romantic novels, but is now best known as the author of \"The King In Yellow\". This is a collection of the first half of this work of short ",
+   "synopsis_ko": "Chambers 1895년 단편집 (전반부) — 가공의 희곡 \"King in Yellow\" 을 읽은 사람들이 미쳐 가는 단편.",
+   "themes": [
+    "괴기",
+    "단편",
+    "19세기 말",
+    "Chambers"
+   ],
+   "age_band": "15+",
+   "genre_norm": "괴기/단편",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "01e61aee-29fb-498d-bd7d-78df0f63318a",
+   "source": "standard_ebooks",
+   "title": "North and South",
+   "author": "Elizabeth Gaskell",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "남부 처녀와 북부 공장주의 사랑·계급.",
+   "themes": [
+    "계급",
+    "사랑",
+    "산업"
+   ],
+   "age_band": "15+",
+   "genre_norm": "사회 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "01e9b24f-b5ec-45a3-9820-e0b39c86f496",
+   "source": "standard_ebooks",
+   "title": "Ivanhoe",
+   "author": "Walter Scott",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "12세기 잉글랜드 기사 아이반호.",
+   "themes": [
+    "기사도",
+    "중세",
+    "명예"
+   ],
+   "age_band": "14+",
+   "genre_norm": "역사 로맨스",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "01f4ae60-66c2-4792-8c28-3219c50684a3",
+   "source": "librivox",
+   "title": "Beyond Good and Evil",
+   "author": "Friedrich Nietzsche",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "First published in 1886 at Nietzsche’s own expense, the book was not initially considered important. In it, Nietzsche denounced what he considered to be the moral vacuity of 19th century thinkers. He attacked philosophers for what he considered to be their lack of critical sense and their blind acceptance of Christian premises in their considerations of morality and values. Beyond Good and Evil is",
+   "synopsis_ko": "1886년 출간 니체 후기 철학 종합편. 19세기 사상가들의 도덕적 공허를 비판하고 그리스도교 전제를 무비판적으로 수용한 철학자들을 통렬히 공격한다.",
+   "themes": [
+    "철학",
+    "니체",
+    "도덕",
+    "격언"
+   ],
+   "age_band": "18+",
+   "genre_norm": "철학/학술",
+   "est_cefr": "C2"
+  },
+  {
+   "id": "023374b8-f3e6-4dad-9d4a-0cc9215589f5",
+   "source": "librivox",
+   "title": "Age of Innocence",
+   "author": "Edith Wharton",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "In an era before the advent of electric lights, telephones or motor vehicles, there exists a small cluster of aristocratic \"old revolutionary stock\" families that rule New York's social life. Under the rules of this society, \"being things\" is better than \"doing things\" and reputation and outward appearances come at the exclusion of everything else. In this Gilded Age, when America’s expansion and ",
+   "synopsis_ko": "19세기 말 황금시대 뉴욕 상류층에서 약혼한 변호사 Newland Archer 가 약혼녀 사촌 백작부인 Ellen Olenska 에게 끌리면서 \"올바른\" 사회 규약과 진짜 욕망 사이에서 갈등하는 풍속 소설.",
+   "themes": [
+    "황금시대",
+    "사교계",
+    "와튼",
+    "풍속"
+   ],
+   "age_band": "17+",
+   "genre_norm": "소설/풍속",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "024c1598-1639-49c5-bd9c-e08ede4ad119",
+   "source": "standard_ebooks",
+   "title": "My Life in China and America",
+   "author": "Yung Wing",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "Born to a family of humble origins near Macau, Yung Wing was educated in an English-language mission school. As a teenager, he was given the opportunity to attend a boarding school in Massachusetts. Afterwards, he enrolled at Yale and graduated in 1854, becoming the first Chinese graduate of an American university, as well as a naturalized citizen of the United States.",
+   "synopsis_ko": "미국 유학 1세대 중국인의 회고.",
+   "themes": [
+    "유학",
+    "중국",
+    "교육"
+   ],
+   "age_band": "16+",
+   "genre_norm": "자서전",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "02f8114a-3353-45ea-96aa-d6264a7f8370",
+   "source": "standard_ebooks",
+   "title": "Dodsworth",
+   "author": "Sinclair Lewis",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "은퇴한 사업가 부부의 유럽 여행과 균열.",
+   "themes": [
+    "결혼",
+    "중년",
+    "미국"
+   ],
+   "age_band": "16+",
+   "genre_norm": "사회 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "0315b9fd-dfbf-4162-950f-aac28a727e09",
+   "source": "standard_ebooks",
+   "title": "Là-Bas",
+   "author": "J.-K. Huysmans",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "중세 악마주의를 탐구하는 작가 (번역).",
+   "themes": [
+    "악마",
+    "예술",
+    "탐닉"
+   ],
+   "age_band": "18+",
+   "genre_norm": "데카당스 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "0318b6d9-15d5-4681-88e6-7ccb7a5369a3",
+   "source": "standard_ebooks",
+   "title": "To the Lighthouse",
+   "author": "Virginia Woolf",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "시간과 기억을 그린 의식의 흐름 대작.",
+   "themes": [
+    "시간",
+    "기억",
+    "예술"
+   ],
+   "age_band": "17+",
+   "genre_norm": "모더니즘 소설",
+   "est_cefr": "C2"
+  },
+  {
+   "id": "0325fb97-81a4-43c3-8b39-38727aeae013",
+   "source": "librivox",
+   "title": "Christmas Carol",
+   "author": "Charles Dickens",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "A classic tale of what comes to those whose hearts are hard. In a series of ghostly visits, Scrooge visits his happy past, sees the difficulties of the present, views a bleak future, and in the end amends his mean ways. (Summary written by Kristen McQuillin)",
+   "synopsis_ko": "구두쇠 노인 Scrooge 가 크리스마스 이브 세 유령(과거·현재·미래)의 방문을 받아 자신의 삶을 돌아보고 회개하는 디킨스 대표 단편.",
+   "themes": [
+    "크리스마스",
+    "디킨스",
+    "구원",
+    "빅토리아"
+   ],
+   "age_band": "12+",
+   "genre_norm": "소설/단편",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "0348bc72-d485-475c-82e0-5f238242c9b4",
+   "source": "standard_ebooks",
+   "title": "Poetry",
+   "author": "James Joyce",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "「실내악」 등 조이스 서정시.",
+   "themes": [
+    "사랑",
+    "음악",
+    "서정"
+   ],
+   "age_band": "15+",
+   "genre_norm": "시집",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "039822e3-3eee-4bef-909e-b556779f3167",
+   "source": "standard_ebooks",
+   "title": "The Lily of the Valley",
+   "author": "Honoré de Balzac",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "순애와 헌신을 그린 비극적 사랑 (번역).",
+   "themes": [
+    "사랑",
+    "헌신",
+    "희생"
+   ],
+   "age_band": "16+",
+   "genre_norm": "낭만 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "03ac6523-4db6-4891-bbfc-5408af6b4a00",
+   "source": "standard_ebooks",
+   "title": "An Outback Marriage",
+   "author": "Banjo Paterson",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "호주 오지를 배경으로 한 모험·로맨스.",
+   "themes": [
+    "호주",
+    "오지",
+    "로맨스"
+   ],
+   "age_band": "13+",
+   "genre_norm": "호주 소설",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "04188bf3-f1cd-421c-95f0-df00cd67fce5",
+   "source": "standard_ebooks",
+   "title": "Amaryllis at the Fair",
+   "author": "Richard Jefferies",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "영국 농촌 가족의 삶을 그린 소설.",
+   "themes": [
+    "농촌",
+    "가족",
+    "자연"
+   ],
+   "age_band": "15+",
+   "genre_norm": "전원 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "043d3d7f-ed24-4423-b1bf-0a5eccda9301",
+   "source": "standard_ebooks",
+   "title": "The Middle Temple Murder",
+   "author": "J. S. Fletcher",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "런던 법조 지구의 살인 수사.",
+   "themes": [
+    "추리",
+    "살인",
+    "런던"
+   ],
+   "age_band": "15+",
+   "genre_norm": "추리 소설",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "046067f1-e0b1-40b5-bea2-82eb37ab0390",
+   "source": "standard_ebooks",
+   "title": "Antic Hay",
+   "author": "Aldous Huxley",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "전후 런던 지식인들의 공허를 풍자.",
+   "themes": [
+    "풍자",
+    "공허",
+    "지식인"
+   ],
+   "age_band": "17+",
+   "genre_norm": "풍자 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "04a1e128-5c59-42f2-9690-33a688ea7665",
+   "source": "librivox",
+   "title": "Short Story Collection Vol. 001",
+   "author": "Various",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "LibriVox’s Short Story Collection 001: a collection of 10 short works of fiction in the public domain read by a variety of LibriVox members.",
+   "synopsis_ko": "LibriVox 단편 모음 1집 (10편 공공도메인 단편).",
+   "themes": [
+    "단편",
+    "모음",
+    "LibriVox",
+    "픽션"
+   ],
+   "age_band": "13+",
+   "genre_norm": "단편 모음",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "04a875eb-fda9-46dc-85b6-40c5ca0665c6",
+   "source": "librivox",
+   "title": "Songs of Innocence and Experience",
+   "author": "William Blake",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "William Blake’s volume of poetry entitled Songs of Innocence and Experience is the embodiment of his belief that innocence and experience were “the two contrary states of the human soul,” and that true innocence was impossible without experience. Songs of Innocence contains poems either written from the perspective of children or written about them. Many of the poems appearing in Songs of Innocenc",
+   "synopsis_ko": "Blake 의 시집 \"Songs of Innocence and Experience\" — 인간 영혼의 두 상반된 상태 (순수와 경험) 의 시.",
+   "themes": [
+    "시",
+    "낭만주의",
+    "Blake",
+    "순수와 경험"
+   ],
+   "age_band": "15+",
+   "genre_norm": "시집",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "04caa453-5166-4e90-ad6e-bf5dbebe7867",
+   "source": "standard_ebooks",
+   "title": "Anna Karenina",
+   "author": "Leo Tolstoy",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "불륜에 빠진 안나의 비극과 러시아 사회 (번역).",
+   "themes": [
+    "사랑",
+    "사회",
+    "도덕"
+   ],
+   "age_band": "16+",
+   "genre_norm": "사실주의 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "04f8b124-7421-4725-87ea-b0d2ff0acf9b",
+   "source": "standard_ebooks",
+   "title": "Blue Hand",
+   "author": "Edgar Wallace",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "에드거 월리스의 범죄 미스터리.",
+   "themes": [
+    "범죄",
+    "미스터리",
+    "음모"
+   ],
+   "age_band": "14+",
+   "genre_norm": "범죄 스릴러",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "04fa56b3-78d6-4711-8892-02dc761f7a2b",
+   "source": "librivox",
+   "title": "Book of Tea",
+   "author": "Kakuzō Okakura",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "The Book of Tea was written by Okakura Kakuzo in the early 20th century. It was first published in 1906, and has since been republished many times. - In the book, Kakuzo introduces the term Teaism and how Tea has affected nearly every aspect of Japanese culture, thought, and life. The book is noted to be accessible to Western audiences because though Kakuzo was born and raised Japanese, he was tra",
+   "synopsis_ko": "오카쿠라 가쿠조가 1906년 영어로 쓴 \"Teaism\" 개론. 차가 일본 문화·사상·삶에 미친 영향을 다룬 차도 에세이. 선·도교와 차의 단순함을 서양에 소개.",
+   "themes": [
+    "차도",
+    "일본 문화",
+    "선",
+    "오카쿠라"
+   ],
+   "age_band": "15+",
+   "genre_norm": "에세이/문화",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "0522be03-62cf-4751-8366-984457af87fd",
+   "source": "standard_ebooks",
+   "title": "Phineas Finn",
+   "author": "Anthony Trollope",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "의회에 입성한 아일랜드 청년.",
+   "themes": [
+    "정치",
+    "야망",
+    "사랑"
+   ],
+   "age_band": "16+",
+   "genre_norm": "정치 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "057c0635-31f3-47d2-845e-aad4238d05d7",
+   "source": "standard_ebooks",
+   "title": "The Beautiful and Damned",
+   "author": "F. Scott Fitzgerald",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "향락에 무너지는 젊은 부부.",
+   "themes": [
+    "향락",
+    "몰락",
+    "재즈시대"
+   ],
+   "age_band": "17+",
+   "genre_norm": "사회 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "05a3ce8b-3b8b-4abf-86a8-a79f32afd83a",
+   "source": "standard_ebooks",
+   "title": "The History of Mr. Polly",
+   "author": "H. G. Wells",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "권태로운 점원의 탈출과 자유.",
+   "themes": [
+    "권태",
+    "자유",
+    "코미디"
+   ],
+   "age_band": "15+",
+   "genre_norm": "코믹 소설",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "05ab42fd-1173-480f-b5bc-5a11429f03a0",
+   "source": "standard_ebooks",
+   "title": "The Crystal Stopper",
+   "author": "Maurice Leblanc",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "정치 음모에 휘말린 뤼팽 (번역).",
+   "themes": [
+    "괴도",
+    "음모",
+    "추리"
+   ],
+   "age_band": "13+",
+   "genre_norm": "추리 소설",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "05e074dc-8e14-4e49-9c42-f40f9913741a",
+   "source": "standard_ebooks",
+   "title": "Steppenwolf",
+   "author": "Hermann Hesse",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "분열된 자아의 영적 위기 (번역).",
+   "themes": [
+    "자아",
+    "소외",
+    "예술"
+   ],
+   "age_band": "17+",
+   "genre_norm": "철학 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "05f24619-7bad-4cc0-a35b-95e9f9d2e94a",
+   "source": "standard_ebooks",
+   "title": "New Hampshire",
+   "author": "Robert Frost",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "뉴잉글랜드를 노래한 프로스트 시집 (퓰리처).",
+   "themes": [
+    "자연",
+    "뉴잉글랜드",
+    "일상"
+   ],
+   "age_band": "15+",
+   "genre_norm": "시집",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "05f4a790-fe26-4172-a405-94aa8a8b0432",
+   "source": "standard_ebooks",
+   "title": "A Damsel in Distress",
+   "author": "P. G. Wodehouse",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "우드하우스 특유의 위트가 넘치는 사랑·소동 코미디.",
+   "themes": [
+    "코미디",
+    "사랑",
+    "계급"
+   ],
+   "age_band": "13+",
+   "genre_norm": "코믹 소설",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "060e2282-04ac-4408-9506-3e7137c8ac26",
+   "source": "standard_ebooks",
+   "title": "Some Thoughts Concerning Education",
+   "author": "John Locke",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "신사 교육론을 펼친 로크 논저.",
+   "themes": [
+    "교육",
+    "덕",
+    "이성"
+   ],
+   "age_band": "17+",
+   "genre_norm": "교육 철학",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "062a9a27-2e6f-4481-a679-ccf9f650ad37",
+   "source": "librivox",
+   "title": "Road",
+   "author": "Siegfried Sassoon",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "LibriVox volunteers bring you eight different readings of Siegfried Sassoon's The Road , a weekly poetry project. (Summary by Annie Coleman)",
+   "synopsis_ko": "Siegfried Sassoon 의 시 \"The Road\" — 8명 낭독.",
+   "themes": [
+    "시",
+    "전쟁",
+    "1차대전",
+    "Sassoon"
+   ],
+   "age_band": "13+",
+   "genre_norm": "시/단편",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "064949e4-3c3d-454d-a0eb-eb2303fba1a3",
+   "source": "standard_ebooks",
+   "title": "Short Fiction",
+   "author": "Ring Lardner",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "Ring Lardner was a prolific 20th century American humorist and journalist best known for his baseball stories and reportage, whose corpus nevertheless spans a wide range of genres and styles. He began his professional career as a sports reporter, but his literary career began in earnest in 1913 when he took over the Chicago Tribune’s popular “In the Wake of the News” column, for which he wrote dai",
+   "synopsis_ko": "야구·구어 풍자 미국 단편.",
+   "themes": [
+    "풍자",
+    "스포츠",
+    "일상"
+   ],
+   "age_band": "15+",
+   "genre_norm": "단편집",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "06520e5e-9119-477f-a97e-26436ce37d77",
+   "source": "librivox",
+   "title": "China and the Chinese",
+   "author": "Herbert Allen Giles",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "Herbert Allen Giles (1845-1935) spent several years as a diplomat in China and in 1897 was appointed Cambridge University’s second professor of Chinese. His published works cover Chinese language and literature, history and philosophy. This series of lectures, published as “China and the Chinese”, was given at Columbia University in 1902, to mark the establishment of a Chinese professorship there.",
+   "synopsis_ko": "19세기 말 중국 외교관 + 케임브리지 중문학 교수 Giles 가 1902년 컬럼비아대에서 중국학 도입 기념으로 한 강연 모음. 중국 언어·문학·역사·철학 개관.",
+   "themes": [
+    "중국학",
+    "강연",
+    "문화",
+    "Giles"
+   ],
+   "age_band": "15+",
+   "genre_norm": "학술/문화",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "065f5799-8cf7-4f6b-9888-c90046f05fc5",
+   "source": "standard_ebooks",
+   "title": "The Playboy of the Western World",
+   "author": "J. M. Synge",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "아버지를 죽였다는 청년을 떠받드는 마을.",
+   "themes": [
+    "영웅",
+    "환상",
+    "아일랜드"
+   ],
+   "age_band": "16+",
+   "genre_norm": "희곡",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "066c385c-1f34-4726-af64-cd5211ce00dc",
+   "source": "standard_ebooks",
+   "title": "Four-Day Planet",
+   "author": "H. Beam Piper",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "외계 행성의 소년 기자 모험 SF.",
+   "themes": [
+    "SF",
+    "행성",
+    "모험"
+   ],
+   "age_band": "13+",
+   "genre_norm": "SF",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "0673d0c3-4a12-40c8-9944-7ac3fba54dbd",
+   "source": "librivox",
+   "title": "Fenimore Cooper's Literary Offences",
+   "author": "Mark Twain",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "Fenimore Cooper - author of The Deerslayer , The Last of the Mohicans , etc - has often been praised, but just as often been criticised for his writing. Mark Twain wrote a funny, vicious little essay on the subject, in which he states: \"In one place in 'Deerslayer,' and in the restricted space of two-thirds of a page, Cooper has scored 114 offences against literary art out of a possible 115.\" (Sum",
+   "synopsis_ko": "트웨인이 Fenimore Cooper 의 문학적 결함을 통렬하게 비판한 짧은 에세이.",
+   "themes": [
+    "풍자",
+    "문학비평",
+    "트웨인",
+    "에세이"
+   ],
+   "age_band": "13+",
+   "genre_norm": "에세이/풍자",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "067da6bc-f6e8-40f0-b0e4-82af8fcfce23",
+   "source": "standard_ebooks",
+   "title": "In Search of the Castaways",
+   "author": "Jules Verne",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "난파선장을 찾는 세계 일주 (번역).",
+   "themes": [
+    "모험",
+    "탐험",
+    "항해"
+   ],
+   "age_band": "12+",
+   "genre_norm": "모험 SF",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "068cb3a6-06cc-4226-9429-8347de153cbf",
+   "source": "librivox",
+   "title": "Riddle of the Sands",
+   "author": "Erskine Childers",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "Containing many realistic details based on Childers' own sailing trips along the German North Sea coast, the book is the retelling of a yachting expedition in the early 20th century combined with an adventurous spy story. It was one of the early invasion novels which predicted war with Germany and called for British preparedness. The plot involves the uncovering of secret German preparations for a",
+   "synopsis_ko": "Childers 자신의 독일 북해 연안 항해 경험을 바탕으로 한 20세기 초 첩보·요트 모험. 영국에 대한 독일 침공 비밀을 발견. 최초의 현대 첩보 소설로 평가.",
+   "themes": [
+    "첩보",
+    "요트",
+    "독일",
+    "Childers"
+   ],
+   "age_band": "13+",
+   "genre_norm": "소설/첩보",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "06b71128-1c28-4ceb-836b-654227dfeda8",
+   "source": "librivox",
+   "title": "Rilla of Ingleside",
+   "author": "Lucy Maud Montgomery",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "Written in 1921, this is the final book in L. M. Montgomery's Anne of Green Gables series. Set during World War I, it shows the courage and endurance of the sisters, mothers and wives (and brothers and fathers) left to tend the home front. The main focus of the book is on Anne and Gilbert’s youngest daughter, Rilla. (Summary by Karen Savage) Other books in this series by this reader: Anne of Green",
+   "synopsis_ko": "《빨강머리 앤》 시리즈 마지막 권 (1921). 1차 대전 시기 — 앤과 Gilbert 의 막내딸 Rilla 가 후방에서 보여주는 용기와 인내.",
+   "themes": [
+    "전쟁",
+    "성장",
+    "캐나다",
+    "Montgomery"
+   ],
+   "age_band": "12+",
+   "genre_norm": "성장 소설",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "0709f6b5-582d-437a-af32-d911ed28905e",
+   "source": "standard_ebooks",
+   "title": "Representative Men",
+   "author": "Ralph Waldo Emerson",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "위인 6인을 통한 에머슨 인물론.",
+   "themes": [
+    "위인",
+    "철학",
+    "개성"
+   ],
+   "age_band": "17+",
+   "genre_norm": "에세이",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "0718dbde-54ab-450b-ac22-40bf38d4e31c",
+   "source": "standard_ebooks",
+   "title": "The Importance of Being Earnest",
+   "author": "Oscar Wilde",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "이름을 둘러싼 위트 넘치는 코미디.",
+   "themes": [
+    "위트",
+    "정체",
+    "사랑"
+   ],
+   "age_band": "13+",
+   "genre_norm": "사회 희극",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "075feea5-76d5-47bf-9434-662dd857a38e",
+   "source": "standard_ebooks",
+   "title": "I Will Repay",
+   "author": "Baroness Orczy",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "프랑스 혁명기 복수와 사랑.",
+   "themes": [
+    "혁명",
+    "복수",
+    "사랑"
+   ],
+   "age_band": "14+",
+   "genre_norm": "역사 로맨스",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "076b7af0-ca66-4221-baea-9f4e69d1061a",
+   "source": "standard_ebooks",
+   "title": "The Story of Ivy",
+   "author": "Marie Belloc Lowndes",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "남편을 독살하려는 여인의 심리.",
+   "themes": [
+    "독살",
+    "심리",
+    "결혼"
+   ],
+   "age_band": "16+",
+   "genre_norm": "범죄 소설",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "07754375-88aa-42f7-a0c5-6b6eb8262526",
+   "source": "standard_ebooks",
+   "title": "Ozma of Oz",
+   "author": "L. Frank Baum",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "도로시의 오즈 모험 시리즈.",
+   "themes": [
+    "환상",
+    "모험",
+    "오즈"
+   ],
+   "age_band": "8+",
+   "genre_norm": "환상 동화",
+   "est_cefr": "B1"
+  },
+  {
+   "id": "07e94596-cde8-42a3-8c1f-f5c40060027d",
+   "source": "standard_ebooks",
+   "title": "The American Senator",
+   "author": "Anthony Trollope",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "영국 시골을 관찰하는 미국 상원의원.",
+   "themes": [
+    "사랑",
+    "관습",
+    "영미"
+   ],
+   "age_band": "16+",
+   "genre_norm": "사회 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "07ebfb64-c029-4497-824d-648d3aec8177",
+   "source": "librivox",
+   "title": "Anne of Avonlea",
+   "author": "Lucy Maud Montgomery",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "Following Anne of Green Gables, the book covers the second chapter in the life of Anne Shirley. Anne of Avonlea follows Anne from the age of 16 to 18, during the two years that she teaches at Avonlea school. It includes many of the characters from Anne of Green Gables, as well new ones like Mr Harrison, Miss Lavendar Lewis, Paul Irving, and the twins Dora and Davy. (Summary from Wikipedia.org)",
+   "synopsis_ko": "《빨강머리 앤》 후속편. 16~18세 앤이 에이번리 학교 교사로 일하며 마을 사람들·새 친구들과 함께 보내는 두 해. Mr Harrison·Lavendar Lewis·Davy 등 새 인물 등장.",
+   "themes": [
+    "성장",
+    "학교",
+    "우정",
+    "캐나다"
+   ],
+   "age_band": "10+",
+   "genre_norm": "성장 소설",
+   "est_cefr": "B1"
+  },
+  {
+   "id": "07edd71c-7eb2-4414-b617-1299d607a681",
+   "source": "standard_ebooks",
+   "title": "The Awakening",
+   "author": "Kate Chopin",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "자아에 눈뜬 여성의 각성과 비극.",
+   "themes": [
+    "여성",
+    "자아",
+    "각성"
+   ],
+   "age_band": "16+",
+   "genre_norm": "사회 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "07f037b5-9a5e-4d57-a8ab-5b5201939b60",
+   "source": "standard_ebooks",
+   "title": "The Wings of the Dove",
+   "author": "Henry James",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "죽어가는 상속녀를 둘러싼 음모.",
+   "themes": [
+    "사랑",
+    "배신",
+    "돈"
+   ],
+   "age_band": "18+",
+   "genre_norm": "심리 소설",
+   "est_cefr": "C2"
+  },
+  {
+   "id": "08051c42-9793-47fe-9130-66ee4c9482de",
+   "source": "standard_ebooks",
+   "title": "The Dewy Morn",
+   "author": "Richard Jefferies",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "자연과 교감하는 시골 처녀.",
+   "themes": [
+    "자연",
+    "사랑",
+    "전원"
+   ],
+   "age_band": "16+",
+   "genre_norm": "전원 소설",
+   "est_cefr": "C1"
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+{
+  "at": "2026-12-04T03:24:39.067Z",
+  "commit": false,
+  "argv": [
+    "--source",
+    "gdl"
+  ],
+  "summary": [
+    {
+      "source": "gdl",
+      "fetched": 1313,
+      "kept": 1313,
+      "filtered": {},
+      "nonBookSamples": [],
+      "scopes": {},
+      "errors": [],
+      "inserted": 1313,
+      "updated": 0,
+      "same": 0,
+      "changedCols": {},
+      "dead": false,
+      "mode": "jsonl"
+    }
+  ]
+}

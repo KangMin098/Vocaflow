@@ -1,0 +1,1736 @@
+{
+  "chunk": 16,
+  "exported_at": "2026-12-04T03:08:22.156Z",
+  "groups": [
+    {
+      "author": "Thea von Harbou",
+      "books": [
+        {
+          "id": "bae83e95-6d90-4c1a-884c-ce650737c982",
+          "title": "Metropolis",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "thea-von-harbou/metropolis/the-readers-library",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "the-readers-library",
+              "name": "The Readers Library"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "Theodore Dreiser",
+      "books": [
+        {
+          "id": "3d44059a-193e-46fd-8938-3e80a4885730",
+          "title": "The Financier",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "theodore-dreiser/the-financier",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "599a59fd-3f3d-4158-8378-735c8dedf3b4",
+          "title": "An American Tragedy",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "theodore-dreiser/an-american-tragedy",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "a8f28c85-862b-4727-a086-394c0b49cde4",
+          "title": "The Titan",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "theodore-dreiser/the-titan",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "b0456ccb-382b-4970-861c-9efc5ca4144a",
+          "title": "Sister Carrie",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "theodore-dreiser/sister-carrie",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Theodore Roosevelt",
+      "books": [
+        {
+          "id": "11b1f3c1-ffd6-4ad9-9d54-ab1b4f7d4402",
+          "title": "The Rough Riders",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "theodore-roosevelt/the-rough-riders",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "7f62c730-24cd-4f1f-a5e2-fdadba0c86f3",
+          "title": "An Autobiography",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "theodore-roosevelt/an-autobiography",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "e1fb2799-bf28-4fe8-9cac-8eff253351cf",
+          "title": "Through the Brazilian Wilderness",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "theodore-roosevelt/through-the-brazilian-wilderness",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Thiruvalluvar",
+      "books": [
+        {
+          "id": "23fb7ffb-19c6-4f2c-85a3-2f703ec43d79",
+          "title": "The Kural",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "thiruvalluvar/the-kural/v-v-s-aiyar",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "v-v-s-aiyar",
+              "name": "V. V. S. Aiyar"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "Thomas à Kempis",
+      "books": [
+        {
+          "id": "f1ae7f8f-de71-4ae5-b20b-6cbb74cc2bbd",
+          "title": "The Imitation of Christ",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "thomas-a-kempis/the-imitation-of-christ/william-benham",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "william-benham",
+              "name": "William Benham"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "Thomas Bulfinch",
+      "books": [
+        {
+          "id": "550d3d50-5ce6-417b-b8e7-96e1393bac80",
+          "title": "Bulfinch’s Mythology",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "thomas-bulfinch/bulfinchs-mythology",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Thomas Carlyle",
+      "books": [
+        {
+          "id": "99d3310d-fabf-4c77-90cb-c01709e7f523",
+          "title": "Sartor Resartus",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "thomas-carlyle/sartor-resartus",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Thomas De Quincey",
+      "books": [
+        {
+          "id": "560b62c7-4987-40ea-8e65-1304c9f64800",
+          "title": "Confessions of an English Opium-Eater",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "thomas-de-quincey/confessions-of-an-english-opium-eater",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "bf66d4de-a3e2-4d8c-9a0a-bfbf1a434d17",
+          "title": "Suspiria de Profundis",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "thomas-de-quincey/suspiria-de-profundis",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Thomas Gray",
+      "books": [
+        {
+          "id": "e000dff9-74c2-4da6-b43e-2ff92d41aaaf",
+          "title": "Poetry",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "thomas-gray/poetry",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Thomas Hardy",
+      "books": [
+        {
+          "id": "17aa4eeb-9d52-455e-a106-3a78abc5da05",
+          "title": "A Pair of Blue Eyes",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "thomas-hardy/a-pair-of-blue-eyes",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "34388854-4f7c-4999-b4ed-31c52a1f0a29",
+          "title": "Jude the Obscure",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "thomas-hardy/jude-the-obscure",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "42dd27ff-601c-4f7e-83b1-58361c30308c",
+          "title": "Far from the Madding Crowd",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "thomas-hardy/far-from-the-madding-crowd",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "9c735054-172b-48b5-9946-cad1e7072a5f",
+          "title": "Tess of the d’Urbervilles",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "thomas-hardy/tess-of-the-durbervilles",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "a171cbaa-0063-437c-b395-d965cda5ed8e",
+          "title": "The Woodlanders",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "thomas-hardy/the-woodlanders",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "ad0b1281-a27a-4c39-a637-38f09f6e09c2",
+          "title": "Short Fiction",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "thomas-hardy/short-fiction",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "e3845b92-4834-493a-979b-2a1c7b42314e",
+          "title": "The Return of the Native",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "thomas-hardy/the-return-of-the-native",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "e73fa821-2b02-473c-88a7-45d8d8f9ce23",
+          "title": "The Mayor of Casterbridge",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "thomas-hardy/the-mayor-of-casterbridge",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Thomas Hobbes",
+      "books": [
+        {
+          "id": "e1dd99fd-7e92-487c-a571-e0f0cbea04c6",
+          "title": "Leviathan",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "thomas-hobbes/leviathan",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Thomas Hughes",
+      "books": [
+        {
+          "id": "849f2ec3-b7b7-473e-8c9f-8d878440ce04",
+          "title": "Tom Brown’s School Days",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "thomas-hughes/tom-browns-school-days",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Thomas Love Peacock",
+      "books": [
+        {
+          "id": "5b0c4077-4b06-4a2e-9c0b-c814e23940e9",
+          "title": "Nightmare Abbey",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "thomas-love-peacock/nightmare-abbey",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Thomas Malory",
+      "books": [
+        {
+          "id": "a6ad9501-e29b-417f-8c43-4d29cd2e0415",
+          "title": "Le Morte d’Arthur",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "thomas-malory/le-morte-darthur",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Thomas Mann",
+      "books": [
+        {
+          "id": "4f961eb2-1cfa-4c72-a89e-2dc23dd34ebf",
+          "title": "The Magic Mountain",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "thomas-mann/the-magic-mountain/h-t-lowe-porter",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug",
+            "known_non_english_author"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "h-t-lowe-porter",
+              "name": "H. T. Lowe Porter"
+            }
+          ]
+        },
+        {
+          "id": "55f473e0-f9be-4af1-9dd7-8e4bf0f71514",
+          "title": "Bashan and I",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "thomas-mann/bashan-and-i/herman-george-scheffauer",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug",
+            "known_non_english_author"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "herman-george-scheffauer",
+              "name": "Herman George Scheffauer"
+            }
+          ]
+        },
+        {
+          "id": "e87785e4-109a-466b-bdb7-0e472334ba00",
+          "title": "Buddenbrooks",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "thomas-mann/buddenbrooks/h-t-lowe-porter",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug",
+            "known_non_english_author"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "h-t-lowe-porter",
+              "name": "H. T. Lowe Porter"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "Thomas Paine",
+      "books": [
+        {
+          "id": "0905a5bd-0ec5-492f-8ab4-ff187942360f",
+          "title": "The American Crisis",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "thomas-paine/the-american-crisis",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "24c35311-590c-40cd-a04b-150a5a9819ed",
+          "title": "Essays",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "thomas-paine/essays",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "71ca22df-a952-4358-8e3d-60c33141382a",
+          "title": "The Age of Reason",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "thomas-paine/the-age-of-reason",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "845cd669-b611-43e7-a1aa-61572ecfd57d",
+          "title": "The Rights of Man",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "thomas-paine/the-rights-of-man",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Thomas Wolfe",
+      "books": [
+        {
+          "id": "7ae6315c-c2cc-4431-8c7d-72ef2bb9e8e1",
+          "title": "Look Homeward, Angel",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "thomas-wolfe/look-homeward-angel",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Thornton W. Burgess",
+      "books": [
+        {
+          "id": "175fd967-faf9-4ee0-86ee-aa5d98869eea",
+          "title": "Green Forest Stories",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "thornton-w-burgess/green-forest-stories",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "9852db95-a815-41c5-81ed-2280ab0e1675",
+          "title": "Green Meadow Stories",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "thornton-w-burgess/green-meadow-stories",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Thornton Wilder",
+      "books": [
+        {
+          "id": "a3bb1237-fa95-429b-9267-5ec4d3e494d0",
+          "title": "The Bridge of San Luis Rey",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "thornton-wilder/the-bridge-of-san-luis-rey",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Thorstein Veblen",
+      "books": [
+        {
+          "id": "f22fa2f2-8598-4fbc-8781-01e16528e535",
+          "title": "The Theory of the Leisure Class",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "thorstein-veblen/the-theory-of-the-leisure-class",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Thucydides",
+      "books": [
+        {
+          "id": "52c541ac-eac8-4938-b60d-89159849051f",
+          "title": "History of the Peloponnesian War",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "thucydides/history-of-the-peloponnesian-war/richard-crawley",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "richard-crawley",
+              "name": "Richard Crawley"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "Thucydides (Θουκυδίδης)",
+      "books": [
+        {
+          "id": "d6fed2c9-dacf-478b-8765-b57c1b89c7f8",
+          "title": "History of the Peloponnesian War",
+          "status": "done",
+          "source": "librivox",
+          "source_id": "422",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Tom Godwin",
+      "books": [
+        {
+          "id": "3959feaa-956e-482f-8b9c-8c40c13011e8",
+          "title": "The Survivors",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "tom-godwin/the-survivors",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Tom Taylor",
+      "books": [
+        {
+          "id": "d31df9dd-2890-440f-8e65-b51095aa5beb",
+          "title": "Our American Cousin",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "tom-taylor/our-american-cousin",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Ulysses S. Grant",
+      "books": [
+        {
+          "id": "758d5250-9886-4f96-b71a-335c443cc36e",
+          "title": "Personal Memoirs of Ulysses S. Grant",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "ulysses-s-grant/personal-memoirs-of-ulysses-s-grant",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "United Nations",
+      "books": [
+        {
+          "id": "311b6274-a59f-423f-9b59-0697b9021c34",
+          "title": "Universal Declaration of Human Rights, Volume 01",
+          "status": "done",
+          "source": "librivox",
+          "source_id": "345",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "United States Government",
+      "books": [
+        {
+          "id": "266d0f1a-eef3-47e8-9831-557dde81e06a",
+          "title": "Amendments to the United States Constitution",
+          "status": "done",
+          "source": "librivox",
+          "source_id": "201",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "f1e1f8df-44f0-42f1-a5a0-de23244f1d66",
+          "title": "Amendments to the United States Constitution (version 2)",
+          "status": "done",
+          "source": "librivox",
+          "source_id": "202",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "United States Rubber Company",
+      "books": [
+        {
+          "id": "8a6e7f4a-bb6c-4a30-be52-f77dbfb578e3",
+          "title": "Romance of Rubber",
+          "status": "done",
+          "source": "librivox",
+          "source_id": "405",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "United States. Central Intelligence Agency",
+      "books": [
+        {
+          "id": "ee38bb29-bef2-4a2e-98a3-2add6a1423c8",
+          "title": "The 2003 CIA World Factbook",
+          "status": "done",
+          "source": "gutenberg",
+          "source_id": "27558",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Unknown",
+      "books": [
+        {
+          "id": "0f4b926d-215d-4b79-8c8e-342fd039fa2b",
+          "title": "Folklore of the Santal Parganas, Vol. 1",
+          "status": "done",
+          "source": "librivox",
+          "source_id": "650",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "8276aa04-2ddf-4be5-a343-c56539aba595",
+          "title": "Beowulf",
+          "status": "done",
+          "source": "librivox",
+          "source_id": "151",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Upton Sinclair",
+      "books": [
+        {
+          "id": "0882ffac-fac7-4a28-aad0-aa52fc6050fa",
+          "title": "Oil!",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "upton-sinclair/oil",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "8c5448e2-1896-46ac-8309-cad62b3c6dcf",
+          "title": "King Coal",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "upton-sinclair/king-coal",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "c537b347-6cfe-4e81-8542-c3999c3031b4",
+          "title": "The Jungle",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "upton-sinclair/the-jungle",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Various",
+      "books": [
+        {
+          "id": "04a1e128-5c59-42f2-9690-33a688ea7665",
+          "title": "Short Story Collection Vol. 001",
+          "status": "done",
+          "source": "librivox",
+          "source_id": "296",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "0bc62cea-f925-4862-8500-805ab1275c90",
+          "title": "Insomnia Collection Vol. 003",
+          "status": "done",
+          "source": "librivox",
+          "source_id": "282",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "217257f3-a882-4029-83bb-cfabfeb89fc8",
+          "title": "Short Poetry Collection 003",
+          "status": "done",
+          "source": "librivox",
+          "source_id": "250",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "353dbf43-03fe-4dd8-9e7b-9b3bcfdc4e97",
+          "title": "Short Poetry Collection 013",
+          "status": "done",
+          "source": "librivox",
+          "source_id": "292",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "40520c6f-65a4-416b-a368-18a7771ba221",
+          "title": "Short Poetry Collection 006",
+          "status": "done",
+          "source": "librivox",
+          "source_id": "285",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "45abf465-4918-4957-b706-a82cc957135d",
+          "title": "Short Poetry Collection 001",
+          "status": "done",
+          "source": "librivox",
+          "source_id": "248",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "48cce8dc-9a32-4394-aa0b-cea85bbb7f20",
+          "title": "Short Poetry Collection 002",
+          "status": "done",
+          "source": "librivox",
+          "source_id": "249",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "4e20b7aa-37e2-4c89-91c0-f78c5f39f4e2",
+          "title": "Multilingual Poetry Collection 002",
+          "status": "done",
+          "source": "librivox",
+          "source_id": "675",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "54d04aa8-5e0f-4036-a431-96c6e2924cfc",
+          "title": "Short Story Collection Vol. 002",
+          "status": "done",
+          "source": "librivox",
+          "source_id": "297",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "6318156a-65f0-44cc-9cc2-fb3a1af6dde7",
+          "title": "Christmas Poetry and Hymn Collection",
+          "status": "done",
+          "source": "librivox",
+          "source_id": "674",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "63e0094b-f495-495c-8d50-76ee1663e4b7",
+          "title": "唐诗三百首 卷一  Three Hundred Tang Poems, Volume 1",
+          "status": "done",
+          "source": "librivox",
+          "source_id": "441",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "700d0541-b239-49c2-91ab-fb312c8c45eb",
+          "title": "Short Poetry Collection 007",
+          "status": "done",
+          "source": "librivox",
+          "source_id": "286",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "76dcb1d3-cbc5-461f-96ba-fd25fbc9fe66",
+          "title": "Short Poetry Collection 009",
+          "status": "done",
+          "source": "librivox",
+          "source_id": "288",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "8e6fc214-f7b4-4ce5-8e34-a4bad66c2f28",
+          "title": "Ghost Story Collection 001",
+          "status": "done",
+          "source": "librivox",
+          "source_id": "261",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "92c4a95d-53b4-4272-b682-5eb45bf8c653",
+          "title": "Short Poetry Collection 005",
+          "status": "done",
+          "source": "librivox",
+          "source_id": "284",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "92ce5d15-617b-4d83-825e-176fd2f2a1b5",
+          "title": "Long Poems Collection 001",
+          "status": "done",
+          "source": "librivox",
+          "source_id": "266",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "9a4d3998-278b-4f17-b347-8002b22efa9d",
+          "title": "Short Poetry Collection 011",
+          "status": "done",
+          "source": "librivox",
+          "source_id": "290",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "a017a88e-bc64-41d9-b224-588ca95342e5",
+          "title": "Christmas Carol Collection 2006",
+          "status": "done",
+          "source": "librivox",
+          "source_id": "668",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "a20df64e-b346-4af9-9589-0f10e9139328",
+          "title": "Short Story Collection Vol. 004",
+          "status": "done",
+          "source": "librivox",
+          "source_id": "299",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "a218ee3f-d7e6-4dd5-8016-368f0b25cdcd",
+          "title": "Short Poetry Collection 014",
+          "status": "done",
+          "source": "librivox",
+          "source_id": "293",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "a6c3c360-cf07-4723-a997-b603bc52961a",
+          "title": "Short Story Collection Vol. 007",
+          "status": "done",
+          "source": "librivox",
+          "source_id": "335",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "a7e7df3d-1535-4169-93bd-40a102196738",
+          "title": "Long Poems Collection 002",
+          "status": "done",
+          "source": "librivox",
+          "source_id": "267",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "ab4d47dc-4909-40b6-87fb-4f6065c521b2",
+          "title": "Short Story Collection Vol. 008",
+          "status": "done",
+          "source": "librivox",
+          "source_id": "666",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "b744aed5-38c7-4568-9cc8-1ed124bd3a6e",
+          "title": "Short Poetry Collection 010",
+          "status": "done",
+          "source": "librivox",
+          "source_id": "289",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "bb06d6c9-f343-430a-8383-267be330c35a",
+          "title": "Short Story Collection Vol. 006",
+          "status": "done",
+          "source": "librivox",
+          "source_id": "262",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "bd63ab54-75b4-42d4-9782-2c5b8b984b93",
+          "title": "Short Poetry Collection 008",
+          "status": "done",
+          "source": "librivox",
+          "source_id": "287",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "bfc64b8e-4c02-4519-993c-a13e28c5a9ac",
+          "title": "Ghost Story Collection 002",
+          "status": "done",
+          "source": "librivox",
+          "source_id": "322",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "cd979902-3da2-4872-82c1-c8adba16083a",
+          "title": "Short Poetry Collection 004",
+          "status": "done",
+          "source": "librivox",
+          "source_id": "283",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "d0c227ff-233b-44d9-aaf6-5d23f3d1cc00",
+          "title": "Short Poetry Collection 016",
+          "status": "done",
+          "source": "librivox",
+          "source_id": "295",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "d57e315c-e92b-40e5-960d-ca5703211090",
+          "title": "Short Story Collection Vol. 003",
+          "status": "done",
+          "source": "librivox",
+          "source_id": "298",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "da5367d3-641e-4959-b80f-811d5263a43d",
+          "title": "Christmas Short Works Collection 2006",
+          "status": "done",
+          "source": "librivox",
+          "source_id": "671",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "e75c667b-51fc-4106-b755-33d99b2cb54c",
+          "title": "Short Poetry Collection 015",
+          "status": "done",
+          "source": "librivox",
+          "source_id": "294",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "e9b6da73-706b-4116-b95d-e5f6f1c0f1d0",
+          "title": "Short Poetry Collection 012",
+          "status": "done",
+          "source": "librivox",
+          "source_id": "291",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "f7ef9abc-ff28-457e-9c88-d5f12a0efbbd",
+          "title": "Short Story Collection Vol. 005",
+          "status": "done",
+          "source": "librivox",
+          "source_id": "300",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Victor Hugo",
+      "books": [
+        {
+          "id": "1efbbbaa-6dc9-4d7c-a703-259995c79364",
+          "title": "Toilers of the Sea",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "victor-hugo/toilers-of-the-sea/william-moy-thomas",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug",
+            "known_non_english_author"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "william-moy-thomas",
+              "name": "William Moy Thomas"
+            }
+          ]
+        },
+        {
+          "id": "2d968fb4-b10a-4942-be0d-239b44cbd2a6",
+          "title": "Les Misérables",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "victor-hugo/les-miserables/isabel-f-hapgood",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug",
+            "known_non_english_author"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "isabel-f-hapgood",
+              "name": "Isabel F. Hapgood"
+            }
+          ]
+        },
+        {
+          "id": "e5fd7688-4ce1-4e60-9eab-186558e3069c",
+          "title": "Notre-Dame de Paris",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "victor-hugo/notre-dame-de-paris/isabel-f-hapgood",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug",
+            "known_non_english_author"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "isabel-f-hapgood",
+              "name": "Isabel F. Hapgood"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "Virgil",
+      "books": [
+        {
+          "id": "128a635d-c39e-46ef-924c-9f7588ba0392",
+          "title": "The Eclogues",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "virgil/the-eclogues/john-dryden",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug",
+            "known_non_english_author"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "john-dryden",
+              "name": "John Dryden"
+            }
+          ]
+        },
+        {
+          "id": "1a07f06a-3214-410b-b8db-a4d5cc8e3338",
+          "title": "The Georgics",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "virgil/the-georgics/john-dryden",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug",
+            "known_non_english_author"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "john-dryden",
+              "name": "John Dryden"
+            }
+          ]
+        },
+        {
+          "id": "340944c6-ea4d-4553-9504-3527cc3ec5df",
+          "title": "Eclogae (dramatic reading)",
+          "status": "done",
+          "source": "librivox",
+          "source_id": "135",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "known_non_english_author"
+          ],
+          "contributor_candidates": []
+        },
+        {
+          "id": "3cee9399-7041-451b-9d2d-eb9961f415b7",
+          "title": "The Aeneid",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "virgil/the-aeneid/john-dryden",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug",
+            "known_non_english_author"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "john-dryden",
+              "name": "John Dryden"
+            }
+          ]
+        },
+        {
+          "id": "688cc44f-dc12-481a-a1f6-66695a2058d9",
+          "title": "Eclogues",
+          "status": "done",
+          "source": "librivox",
+          "source_id": "134",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "known_non_english_author"
+          ],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Virginia Woolf",
+      "books": [
+        {
+          "id": "00b1e586-da12-4939-a5de-a940357fc0ef",
+          "title": "Mrs. Dalloway",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "virginia-woolf/mrs-dalloway",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "0318b6d9-15d5-4681-88e6-7ccb7a5369a3",
+          "title": "To the Lighthouse",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "virginia-woolf/to-the-lighthouse",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "2cafc248-bb36-479f-8aaa-0c9c70739d90",
+          "title": "The Voyage Out",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "virginia-woolf/the-voyage-out",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "5b3cf9dc-229b-45f2-a3ed-7af25dbcd57f",
+          "title": "Orlando",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "virginia-woolf/orlando",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "c1fd454b-f794-4dfb-9db7-5260c9d8ec32",
+          "title": "Jacob’s Room",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "virginia-woolf/jacobs-room",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "fd4ade68-51f1-4d7c-b0eb-ffcf7b5b6b1e",
+          "title": "Night and Day",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "virginia-woolf/night-and-day",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Vladimir Korolenko",
+      "books": [
+        {
+          "id": "768cf650-9850-4aca-b1c9-615b0c6f69ec",
+          "title": "Short Fiction",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "vladimir-korolenko/short-fiction/various-translators",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "various-translators",
+              "name": "Various Translators"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "Voltaire",
+      "books": [
+        {
+          "id": "3517a3e4-8764-4cfc-9d92-75dba8a1ddcc",
+          "title": "Candide",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "voltaire/candide/the-modern-library",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug",
+            "known_non_english_author"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "the-modern-library",
+              "name": "The Modern Library"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "Voltairine de Cleyre",
+      "books": [
+        {
+          "id": "6d3c5f9a-eb36-4605-8e4c-a0847b8bc59f",
+          "title": "Short Fiction",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "voltairine-de-cleyre/short-fiction",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "8b031402-2ea0-4454-84f7-a0c3f428ba26",
+          "title": "Poetry",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "voltairine-de-cleyre/poetry",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Vsevolod Garshin",
+      "books": [
+        {
+          "id": "0e2adf51-7292-4ca2-89b8-871c8bd9b6a7",
+          "title": "Short Fiction",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "vsevolod-garshin/short-fiction/rowland-smith",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "rowland-smith",
+              "name": "Rowland Smith"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "W. B. Yeats",
+      "books": [
+        {
+          "id": "c1b61e72-a546-4fbc-8528-f8e8cb55ecad",
+          "title": "Poetry",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "w-b-yeats/poetry",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    }
+  ]
+}

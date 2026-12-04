@@ -1,0 +1,683 @@
+{
+ "items": [
+  {
+   "id": "c686be5d-f36f-42f0-bbc1-17585eefae89",
+   "appeal": "모두 먹어요. 동물들은 무엇을 먹을까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "c6a92d1f-e2da-410d-9163-6331e308732f",
+   "appeal": "캄보디아 해안의 새우 씨가 사라진다! 기후 변화가 바다에 무슨 일을 하는지 알아보자.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "c6c92489-3cf6-4955-8e8f-8c93b5c67ac7",
+   "appeal": "시골 할아버지 댁이 지루하던 티다, 밤이 되자 작은 불빛들을 발견한다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "c6ce65d1-9b85-4205-aedf-beed3d4dd3e5",
+   "appeal": "크리켓을 좋아하는 아르비, 동물원에서 만난 새 친구들은 더 좋아한다!",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "c73ae852-7790-439c-8c0a-eaa3b7f637d7",
+   "appeal": "신발 끈은 묶을 수 있지만 페인트칠은 못 한다. 나는 어린 걸까, 큰 걸까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "c75c6208-893e-4a54-9296-23f06157fd1e",
+   "appeal": "날고 싶은 앵무새 카카포, 날지 못해도 즐겁게 사는 법을 찾는다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "c7938b1f-2584-4af9-8b74-01aab7f6e386",
+   "appeal": "잘 듣고 냄새도 잘 맡지만 잘 보지는 않는 루탄도, 조심해!",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "c7a922b8-5d26-4373-be54-59cfa38fd60d",
+   "appeal": "착한 일을 하려 할수록 일을 키우는 열한 살 말썽꾸러기 윌리엄의 두 번째 소동 모음.",
+   "audience_fit": {
+    "child": 0.55,
+    "teen": 0.6,
+    "adult": 0.55
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "c7b4482e-341f-4cfc-babc-c45c11eb096b",
+   "appeal": "만약에…? 상상이 꼬리를 무는 짧은 그림책.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "c7db693c-d287-4916-a570-e335218fbbd8",
+   "appeal": "티모르의 영웅 이야기를 배운 아시카, 영웅이 되려면 무엇이 필요할까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "c7e1467c-8cb7-482b-87a3-430fe131069d",
+   "appeal": "공원에서 드디어 안경원숭이를 본 잉가, 그런데 원숭이가 자꾸 따라 한다?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "c7eef315-c360-478a-8c45-5dcbcb4aa9b6",
+   "appeal": "버려진 아기로 자란 톰이 사랑과 실수를 거듭하며 영국을 떠돈다. 활기찬 풍자와 모험이 넘치는 초기 장편 소설.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": [
+    "성적 내용",
+    "매우 긴 분량",
+    "낡은 표현"
+   ],
+   "known_for": [
+    {
+     "text": "1963년 아카데미 작품상 영화 원작",
+     "url": "https://en.wikipedia.org/wiki/The_History_of_Tom_Jones,_a_Foundling"
+    }
+   ]
+  },
+  {
+   "id": "c7fc97c5-a4d9-44b3-92cd-4baeee69fa06",
+   "appeal": "「인생 찬가」 등 롱펠로의 시를 여러 목소리로 모았다. 리듬이 분명해 소리 내 읽기 좋다.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.4,
+    "adult": 0.45
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "c7ffcaa1-028c-4978-b16f-4408de313bfe",
+   "appeal": "구아바를 따러 갔는데 누군가 먼저 먹고 있었다. 범인은 누구?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "c803cfea-424d-4514-a090-1f9e0cfc5743",
+   "appeal": "마을을 괴롭히는 뱀을 잡는 사람에게 왕관을 준다! 누가 해낼까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "c839e46a-4ccc-4384-81da-c3e72c6ea953",
+   "appeal": "숫자가 춤추는 모루의 세계, 계산이 놀이처럼 펼쳐진다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "c8598839-db7d-4669-949f-a89b1059007a",
+   "appeal": "학교 가는 첫날 아침, 떠오르는 햇살 속에서 소녀는 어떤 마음일까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "c85ea156-219e-4308-932c-16ea861571bd",
+   "appeal": "성탄 전야 자정에 소들이 무릎을 꿇는다는 옛이야기, 하디는 그 이야기를 믿고 싶은 마음을 노래한다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.35,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "c863a901-e883-41e1-a474-8bd782a951ee",
+   "appeal": "신과 씨름하는 마음을 정교한 형식의 시로 그린 허버트의 『성전』 선집.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.15,
+    "adult": 0.45
+   },
+   "cautions": [
+    "방언·고어 문체"
+   ]
+  },
+  {
+   "id": "c8652ee3-c4a4-4203-89fc-741285dba29f",
+   "appeal": "본타 없이는 잠을 못 자는 판카, 그런데 본타가 사라졌다! 같이 찾아볼까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "c8688b95-cd2d-4448-b6a5-656c80c95ec1",
+   "appeal": "망고를 먹고 싶은 페드로, 다 익었는지 어떻게 알 수 있을까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "c89391b0-09c1-4c7e-aead-21c4991acbc8",
+   "appeal": "엄마가 없는 아침, 아빠가 죽을 끓인다. 잘 끓일 수 있을까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "c89d0fab-31dc-4ff3-8be6-e427c6aa9555",
+   "appeal": "마을에 버려진 플라스틱 병들, 콩키아는 병으로 배를 만들 수 있을까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "c8b5a190-f3b5-4441-8745-d7093c4bd307",
+   "appeal": "『햄릿』, 『맥베스』 같은 셰익스피어 희곡을 『철도의 아이들』 작가가 짧은 이야기로 풀었다.",
+   "audience_fit": {
+    "child": 0.65,
+    "teen": 0.5,
+    "adult": 0.35
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "c90e7741-dc36-4791-886d-db1ac550c94d",
+   "appeal": "복숭아에서 태어난 소년, 용궁에 간 어부 우라시마. 일본 옛이야기를 영어로 옮긴 모음집.",
+   "audience_fit": {
+    "child": 0.7,
+    "teen": 0.45,
+    "adult": 0.4
+   },
+   "cautions": [
+    "낡은 표현",
+    "폭력"
+   ]
+  },
+  {
+   "id": "c930b456-700c-4356-b81f-89f05daab607",
+   "appeal": "시장 가는 길, 무엇을 사고 누구를 만날까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "c9312c8c-bd12-41f5-829c-e0ec2902ef8e",
+   "appeal": "혁명의 파리와 런던 사이, 닮은 두 남자와 한 여인. 「최고의 시절이자 최악의 시절」에 누가 목숨을 내놓을까?",
+   "audience_fit": {
+    "child": 0.02,
+    "teen": 0.5,
+    "adult": 0.65
+   },
+   "cautions": [
+    "폭력",
+    "무거운 주제(죽음·자살·전쟁 등)",
+    "낡은 표현"
+   ],
+   "known_for": [
+    {
+     "text": "디킨스 대표작, 여러 차례 영화화",
+     "url": "https://en.wikipedia.org/wiki/A_Tale_of_Two_Cities"
+    }
+   ]
+  },
+  {
+   "id": "c9415140-7524-43cb-aca7-7c514fead5ec",
+   "appeal": "뭐든지 묻는 호기심 많은 아이, 이번엔 무엇이 궁금할까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "c9441400-43a3-40a0-a837-cf41dcea3890",
+   "appeal": "부시와 개척지, 광산의 삶을 담은 호주 공공 저작 시와 산문 모음.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.35,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현",
+    "인종·민족 고정관념"
+   ]
+  },
+  {
+   "id": "c95b39a2-3b93-4082-801c-4fca165bb080",
+   "appeal": "책을 사랑하는 작은 개미의 큰 계획이 개미 마을을 구한다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "c96077b3-c5a1-4756-aec9-d612eacf10b7",
+   "appeal": "고아 에밀리가 갇힌 아펜니노 산맥의 음산한 성, 검은 베일 뒤에는 무엇이 있을까? 고딕 소설의 고전.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": [
+    "매우 긴 분량",
+    "방언·고어 문체"
+   ]
+  },
+  {
+   "id": "c971f4c9-47ed-4984-81c6-aec31efbdcd0",
+   "appeal": "너는 방학을 어떻게 보내? 친구들의 방학 이야기를 들어 보자.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "c98c3651-cb9b-4f36-af2c-d6607f0ab45a",
+   "appeal": "1차 대전 직전 독일 간첩망을 쫓는 「마지막 인사」까지, 은퇴 무렵 셜록 홈즈의 사건들.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.65,
+    "adult": 0.6
+   },
+   "cautions": [
+    "폭력",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "c991945c-94ae-4b15-bbe8-a1f7180c795c",
+   "appeal": "권력을 나누고 서로 견제하게 만든 1787년의 설계도. 지금도 쓰이는 가장 오래된 성문 헌법.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.25,
+    "adult": 0.4
+   },
+   "cautions": [
+    "낡은 표현"
+   ],
+   "known_for": [
+    {
+     "text": "미국 헌법",
+     "url": "https://en.wikipedia.org/wiki/Constitution_of_the_United_States"
+    }
+   ]
+  },
+  {
+   "id": "c9af65e6-840b-4153-88e8-3f670289fe68",
+   "appeal": "세 친구가 밤에 망고 횃불을 들고 나선다. 어떤 일이 생길까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "c9c89449-7031-422d-bd80-4148ee0ccd93",
+   "appeal": "오늘은 베아 생일인데 아무도 기억 못 하는 것 같다. 정말 다 잊은 걸까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "c9cd8762-094a-403a-846a-f0464674d769",
+   "appeal": "좌초한 요트의 영국 귀족들과 말레이 왕족을 돕기로 한 선장 링그 사이, 충성과 사랑이 충돌한다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.25,
+    "adult": 0.45
+   },
+   "cautions": [
+    "인종·민족 고정관념",
+    "폭력",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "c9e585a9-ce6c-4893-858e-8a5bb6430f82",
+   "appeal": "사부와 조조는 멋진 짝꿍! 둘은 함께 무엇을 할까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "ca124da0-3ebc-4ea7-a268-d15631b7e312",
+   "appeal": "치쿠도 그렇게 한대! 따라쟁이 치쿠의 하루.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "ca139628-9395-420c-9583-477fb78289a0",
+   "appeal": "북극곰은 왜 떠났을까? 이유를 따라가 보자.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "ca334ee0-3759-4ba8-a63d-167903dbb2e9",
+   "appeal": "아이들이 벌집을 쑤시자 벌떼가 몰려나왔다! 어디에 숨어야 할까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "ca4451ef-0c14-4431-b767-a921ac6c4ef7",
+   "appeal": "노처녀로 사는 법을 안내서처럼 비꼬며 풀어낸 재치 있는 사회 풍자.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "ca4e5445-4077-4d7b-91cb-0f460425ee7d",
+   "appeal": "피자 모양 행성이 나타났다! 우주로 피자 여행을 떠나 보자.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "ca55b051-f012-4c65-89f6-ce7e751c3d22",
+   "appeal": "언니가 되었으니 이제 혼자 버스를 타고 학교에 간다!",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "ca5b6a2f-3ab5-4ebf-ba8b-7ae69e10c33f",
+   "appeal": "믿음과 율법, 은혜를 체계적으로 논한 바울의 가장 긴 편지.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.15,
+    "adult": 0.45
+   },
+   "cautions": [
+    "방언·고어 문체"
+   ]
+  },
+  {
+   "id": "ca7df07c-a890-4b91-a49d-d13c9f6e8d47",
+   "appeal": "엔지니어가 되고 싶었던 방글라데시 여성 세 사람의 꿈과 도전.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "cab1e2d6-7d81-4b5a-9533-6599c148b22a",
+   "appeal": "1차 대전에서 돌아온 흑인 의사가 조지아 고향에서 의술로 공동체를 도우려다 린치의 폭력과 마주한다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.55
+   },
+   "cautions": [
+    "폭력",
+    "인종·민족 고정관념",
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "caca318c-cd52-447b-a41c-07356d961df5",
+   "appeal": "아기 새가 엄마에게 둥지를 지어 달라고 한다. 안전한 곳은 어디일까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "cae9e546-9817-4e34-9f81-38026cdd707f",
+   "appeal": "호랑이가 숲을 지나가면 동물과 새들이 먼저 안다. 어떤 소리로 알릴까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "cb0837b1-f6d0-478c-ba91-b4ff1bd2b87d",
+   "appeal": "할머니가 일흔 살이 되었다. 가족들은 할머니를 위해 무엇을 할까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "cb097552-5cc7-4f85-a0bb-bc0f9bcfb257",
+   "appeal": "함께 걸으면 무엇이 달라질까? 나란히 걷는 길 위의 이야기.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "cb18f35a-4c6e-4ad9-8963-d77e43c38e14",
+   "appeal": "농부가 안 와서 동물들이 배고프다. 돼지가 앞장서서 먹이를 찾아 나선다!",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "cb2254be-57a4-4c5f-bb37-75f9ee855e23",
+   "appeal": "짧은 소설 10편 모음. 한 번에 끝나는 이야기를 골라 읽기 좋다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.45,
+    "adult": 0.55
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "cb378dcd-ccfe-4f0a-a82e-166b0c4238b6",
+   "appeal": "귀 없는 호이치, 눈 내리는 밤의 설녀. 오래된 일본 괴담을 서늘하게 다시 들려준다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ],
+   "known_for": [
+    {
+     "text": "일본 괴담집, 1964년 영화화",
+     "url": "https://en.wikipedia.org/wiki/Kwaidan:_Stories_and_Studies_of_Strange_Things"
+    }
+   ]
+  },
+  {
+   "id": "cb6512e3-cc6a-46f9-99f1-f6b2bb26e227",
+   "appeal": "어둠 속에 혼자 나간 소녀, 무엇을 발견하게 될까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "cb6911d1-9102-41ef-9e04-dbd73fca0af4",
+   "appeal": "살쾡이다! 살쾡이다! 숲에서 무슨 일이 벌어질까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "cb6f0db1-1577-4e8d-83aa-45c337b5b7a6",
+   "appeal": "오늘의 날씨는? 해, 비, 바람을 알려 주는 일기예보 그림책.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "cb7300ed-fdba-4543-a506-e8c66ea400e2",
+   "appeal": "엉뚱한 신사 픽윅 씨와 클럽 친구들이 영국 곳곳을 돌며 사고를 친다. 디킨스의 첫 장편 코미디.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.55
+   },
+   "cautions": [
+    "매우 긴 분량",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "cb881e4f-173b-469c-b866-85f15c7284fb",
+   "appeal": "마을이 쥐 떼로 난리다! 부엉이 아저씨가 도와줄 수 있을까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "cb95b71d-f9cf-4933-9cd1-49dd0c48d276",
+   "appeal": "회오리바람에 날아간 도로시가 허수아비, 양철 나무꾼, 겁쟁이 사자와 노란 벽돌 길을 걷는다. 오즈의 마법사는 소원을 들어줄까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.6,
+    "adult": 0.45
+   },
+   "cautions": [],
+   "known_for": [
+    {
+     "text": "1939년 영화 「오즈의 마법사」 원작",
+     "url": "https://en.wikipedia.org/wiki/The_Wonderful_Wizard_of_Oz"
+    }
+   ]
+  }
+ ]
+}

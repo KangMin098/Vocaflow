@@ -1,0 +1,631 @@
+{
+ "items": [
+  {
+   "id": "b58da930-3d4d-4552-bd56-8cfa326ba12f",
+   "appeal": "짧은 공공 저작 영시 20편 모음. 시인도 시대도 다른 시들을 한 편씩 골라 읽을 수 있다.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "b5b46da8-64b6-45d9-89bb-e023158bfdce",
+   "appeal": "친구 귀뚜라미와 개구리에게 무슨 일이 생긴 걸 안 메뚜기, 용기 내어 말할 수 있을까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "b5ba6526-b78d-4bec-afa4-e7fd81f16869",
+   "appeal": "이야기를 품은 건물을 짓고 싶었던 건축가 마리나 타바숨의 꿈을 따라가는 인물 그림책.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "b5be8884-e357-452f-8f02-05f349a4ff68",
+   "appeal": "날고 싶은 공작새가 슬프다. 다른 새들처럼 날아 보려 하면 무슨 일이 생길까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "b5c86fbd-4dd4-415d-b080-4e94f26c6e7f",
+   "appeal": "치타공 산지 원주민의 권리를 위해 목소리를 낸 칼파나 차크마의 이야기.",
+   "audience_fit": {
+    "child": 0.7,
+    "teen": 0.4,
+    "adult": 0.2
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "b5d17276-6bbe-4a8e-9b55-07c7cda40340",
+   "appeal": "20세기 초 작가들이 쓴 「현대」 유령 이야기 모음. 오래된 집, 남겨진 원한, 설명되지 않는 소리들.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": [
+    "낡은 표현",
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "b5d62a35-83a8-4e8b-9862-d68ffb9e7916",
+   "appeal": "동물들이 모두 달리고 있다! 왜 이렇게 뛰는 걸까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "b5e0802d-c58f-4a57-9dcb-fbaebdd45306",
+   "appeal": "다친 아기 오리를 집에 데려간 타룰, 오리를 끝까지 지킬 수 있을까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "b5f3d1a9-4cac-4db6-8e6b-96ffc74adeef",
+   "appeal": "비 오는 날 학교 가는 고양이와 개. 개가 우산을 안 쓰겠다고 하면 어떻게 될까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "b5febdcc-4d56-4fbe-953d-80d39a8a4866",
+   "appeal": "한쪽 다리를 잃고도 기차에 몰래 올라타며 미국과 영국을 떠돈 시인의 실제 방랑기.",
+   "audience_fit": {
+    "child": 0.02,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "b601679d-75cb-43d6-9075-7e2a56f5cd35",
+   "appeal": "생일에 입을 드레스를 고르기가 너무 어려운 미나, 결국 어떤 옷을 고를까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "b6049401-6eee-4c7e-aba8-4026e266bbbd",
+   "appeal": "보보와 지렁이들, 땅속 친구들과 어떤 일이 벌어질까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "b61ccac1-1036-49b4-b90e-36db6abf3018",
+   "appeal": "1부터 10까지 하나씩 세어 보며 숫자와 친해지는 그림책.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "b6299ede-1dac-4ef7-9715-a87cd4750046",
+   "appeal": "무대 위에 오르기 직전, 다리가 덜덜 떨린다. 무대 공포증을 이겨 낼 수 있을까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.3,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "b64d5d64-3aba-4535-b385-81c8bcc5d12c",
+   "appeal": "고양이는 수영을 배울 수 있을까? 친구들이 알려 주는 소중한 교훈.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "b679c294-22a3-4771-9bda-630630922961",
+   "appeal": "친구를 사귀는 건 쉽지 않아. 그래도 같이 해 볼까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "b6b17f07-2c31-4423-a272-970f83b7401c",
+   "appeal": "영국 시골 저택 지하에 고대 거대 뱀이 숨어 있다. 드라큘라 작가의 마지막 기괴한 공포 소설.",
+   "audience_fit": {
+    "child": 0.02,
+    "teen": 0.4,
+    "adult": 0.45
+   },
+   "cautions": [
+    "인종·민족 고정관념",
+    "폭력",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "b6df60b8-993b-4f32-bf4c-381817d07f12",
+   "appeal": "납치된 공주를 쫓아 화성 북극의 숨겨진 왕국까지 칼 한 자루로 돌파하는 존 카터의 세 번째 모험.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.65,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "b6e4ad03-1a25-4f19-90cf-78dd1d778c87",
+   "appeal": "바다를 꿈꾸는 이야기. 읽고 나서 내용 확인 질문에도 답해 볼 수 있다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "b6ecc80b-bcb3-4742-a76b-ced542750d1b",
+   "appeal": "새 색연필들은 토토가 너무 세게 쓸까 봐 무섭다. 색연필들은 어떻게 될까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "b6f97e3f-38ac-4ca4-96f0-7d239a6248e1",
+   "appeal": "일은 다른 개미에게 맡기는 게으른 개미, 과연 달라질 수 있을까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "b6fa3cff-2496-47a5-af67-2f98d0edffd0",
+   "appeal": "곰 발루의 생일 파티에 하늘에서 물고기가 쏟아진다! 무슨 일이 벌어진 걸까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "b6fa7094-6493-44f3-be88-eea650bd57a5",
+   "appeal": "새와 박쥐, 연과 비행기. 고개를 들면 보이는 하늘 위의 세상을 탐험해 보자.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "b729b42b-88a5-4d84-8e22-3c2067cc4c11",
+   "appeal": "쓰레기장 옆에 사는 아이들이 학교 대신 쓰레기 속을 뛰논다. 디디가 찾은 알록달록한 보물은?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "b77c784e-b5c9-437e-b051-c84cc6ac03c4",
+   "appeal": "추누와 무누가 책 읽는 즐거움을 발견한다!",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "b7bb4fe6-16a2-4297-8c1d-656b38f32ce8",
+   "appeal": "텃밭에서 열심히 일한다. 달걀과 파파야와 옥수수는 어떻게 될까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "b7bba82a-4390-4812-b256-af5c613c6926",
+   "appeal": "외딴 성에 사는 소녀 앞에 마차 사고로 나타난 아름다운 손님 카르밀라, 그 뒤로 소녀는 밤마다 쇠약해진다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": [
+    "성적 내용",
+    "폭력",
+    "낡은 표현"
+   ],
+   "known_for": [
+    {
+     "text": "드라큘라보다 앞선 흡혈귀 소설",
+     "url": "https://en.wikipedia.org/wiki/Carmilla"
+    }
+   ]
+  },
+  {
+   "id": "b8129a92-e0e6-42d3-8b18-b5a14561db76",
+   "appeal": "나랑 같이 지내자! 누구에게, 왜 이렇게 말하는 걸까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "b84eb2f0-cb38-46df-8a9e-e590b8889119",
+   "appeal": "숲속 웅덩이에 핀 꽃은 누구에게 보이려 핀 걸까? 「아름다움은 그 자체로 존재 이유」라 답하는 에머슨의 짧은 시.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": [
+    "방언·고어 문체"
+   ]
+  },
+  {
+   "id": "b8b2ae83-7462-42ad-ad8d-3657e11b5fa9",
+   "appeal": "단짝이던 보나와 나리, 화가 난 보나는 다시 친구가 될 수 있을까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "b8c710df-2d2f-4a50-84dd-e709870f2164",
+   "appeal": "바닷속에서 이상한 케이블을 발견한 호기심 많은 게 루, 그 정체를 찾아 나선다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "b8cc3fec-a70e-45d3-a22a-6cec6643ec31",
+   "appeal": "이게 뭐지? 나랑 다르게 생겼어. 위험한 걸까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "b8e629d9-f22f-4581-84e5-c6b6e3cfe18f",
+   "appeal": "짧은 공공 저작 영시 20편 모음. 짧은 시 하나씩 영어 소리와 운율을 익히기 좋다.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "b90b4673-4a46-4c69-8900-88dab70344d9",
+   "appeal": "매일 함께 놀던 리니와 강아지 부자르, 어느 날 무슨 일이 생길까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "b921dabf-2fbc-4144-a5f4-4eb85a353f7b",
+   "appeal": "마을 사람들을 돕고 싶었던 탄 지, 어느 날 마을을 이끌게 된다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "b99245a7-b373-4715-8aa4-441749ec778d",
+   "appeal": "나는 지금 어디로 가고 있을까? 페이지를 넘기며 함께 맞혀 보자.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "b9a9f0f6-07d6-4fc6-b71a-6dd981271dec",
+   "appeal": "노예제의 상처를 안은 가족사가 보스턴 하숙집 사람들의 사랑과 비밀로 이어진다. 흑인 여성 작가의 초기 장편.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.55
+   },
+   "cautions": [
+    "인종·민족 고정관념",
+    "성적 내용",
+    "매우 긴 분량"
+   ]
+  },
+  {
+   "id": "b9af5d32-cfab-400f-bdac-5839dad8aad9",
+   "appeal": "가슴에 주홍 글자 A를 달고 사는 여인, 아이의 아버지는 누구이며 그는 왜 침묵하는가?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.55,
+    "adult": 0.65
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)",
+    "낡은 표현"
+   ],
+   "known_for": [
+    {
+     "text": "미국 고교 필독서, 여러 차례 영화화",
+     "url": "https://en.wikipedia.org/wiki/The_Scarlet_Letter"
+    }
+   ]
+  },
+  {
+   "id": "b9bd8977-cc58-45ff-bb4b-786ee925b9ad",
+   "appeal": "더운 날 작은 선풍기로는 어림없다. 소피에게 거대한 선풍기가 생긴다면?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "b9c02f7d-78e5-43fd-93e3-1a08a7700bf0",
+   "appeal": "라타의 가장 친한 친구는 나무다. 그 나무에 억울한 일이 생기면 라타는 어떻게 할까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "b9eea7b2-e31d-4805-82a9-1388413bf695",
+   "appeal": "짧은 소설과 수필 11편 모음. 작가도 분위기도 제각각이라 마음에 맞는 한 편을 골라 읽을 수 있다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.45,
+    "adult": 0.55
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "b9f3c698-3965-44a0-bb1e-29482d4781bf",
+   "appeal": "장애가 있어도 할 수 있는 일은 많다. 서로 다른 능력을 응원하는 짧은 이야기.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "b9f7a2a4-38ce-4556-bb43-49679005f41a",
+   "appeal": "책 속 마법 세계로 빠져들고 싶은 로하나, 그런데 동생들이 자꾸 방해한다!",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "ba10cb60-f4e1-47ed-9afd-08b6893ee1ef",
+   "appeal": "200년 전 여자는 의사가 될 수 없었다. 꿈 많은 마거릿은 어떤 방법을 찾았을까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "ba12fd36-b823-405c-945b-25d6f3abb4ba",
+   "appeal": "미소는 주고도 줄어들지 않는 선물. 시즈웨가 오늘 그걸 알게 된다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "ba37d7d8-e10c-4e14-8a8a-ccd95d6c6f50",
+   "appeal": "숲 경비원 아빠는 늘 바쁘다. 케니는 아빠와 낚시를 갈 수 있을까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "ba40cf30-9518-40fe-a6bd-6b880ceda22a",
+   "appeal": "산호초 속으로 풍덩! 화려한 바다 생물들을 만나러 가자.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "bad59769-2f04-4b87-918a-5b420042afa7",
+   "appeal": "왜 신을 사랑해야 하며 어디까지 사랑할 수 있는가? 사랑의 네 단계를 따라가는 중세 영성 고전.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.4
+   },
+   "cautions": [
+    "방언·고어 문체"
+   ]
+  },
+  {
+   "id": "bafccc1f-2939-4680-a81f-651f091c939c",
+   "appeal": "땅에 떨어진 동전 코니를 올린이 주웠다. 코니는 특별한 목걸이가 될까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "bb0eb124-5dd7-4d36-b96c-a1b453e9771e",
+   "appeal": "행함이 없는 믿음은 죽은 것이라고 말하는 짧고 단호한 서신. 말과 부와 시련에 대한 직설이 이어진다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.25,
+    "adult": 0.45
+   },
+   "cautions": [
+    "방언·고어 문체"
+   ]
+  },
+  {
+   "id": "bb7685fd-d905-49e3-ac07-0853821bf583",
+   "appeal": "가게 주인이 거스름돈을 너무 많이 줬다. 레바는 아이스크림을 살까, 돈을 돌려줄까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "bba54a10-5518-440f-8767-993e362fa84c",
+   "appeal": "엄마 휴대폰으로 좋아하는 게임만 하고 싶은 소피압, 그 결과는?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "bbbbcca3-ce5f-4599-a685-0bf7d8ebf399",
+   "appeal": "금 장신구를 무엇보다 사랑하게 된 차멜리, 그 반짝임 뒤에 무엇이 기다릴까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "bbbeb571-820a-4533-80bc-a083698d27ad",
+   "appeal": "보석을 노리고 낯선 행성에 내린 우주 상선, 그 뒤 승무원들이 하나둘 쓰러지고 배는 역병선으로 낙인찍힌다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.65,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "bbddf88d-a5d8-4bbc-896e-b7fb21d05297",
+   "appeal": "엄마 왜가리가 도움이 필요할 때, 룽길레가 달려간다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "bbe454ba-f142-417a-b5ba-72c6d5519ffd",
+   "appeal": "셰익스피어 희곡 20편을 어린 독자를 위해 이야기로 풀었다. 원작을 읽기 전 줄거리를 잡기에 좋다.",
+   "audience_fit": {
+    "child": 0.55,
+    "teen": 0.6,
+    "adult": 0.45
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "bbea9562-c8cc-499d-aa26-ef13a550368c",
+   "appeal": "전쟁 뒤 영국에 숨어든 혁명 음모를 드러먼드가 비밀 조직 「블랙 갱」을 이끌고 사적으로 응징한다.",
+   "audience_fit": {
+    "child": 0.02,
+    "teen": 0.4,
+    "adult": 0.45
+   },
+   "cautions": [
+    "폭력",
+    "인종·민족 고정관념",
+    "낡은 표현"
+   ]
+  }
+ ]
+}

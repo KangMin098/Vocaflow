@@ -1,0 +1,35 @@
+{
+  "at": "2026-12-04T03:28:32.609Z",
+  "commit": true,
+  "argv": [
+    "--source",
+    "storyweaver",
+    "--commit"
+  ],
+  "summary": [
+    {
+      "source": "storyweaver",
+      "fetched": 1152,
+      "kept": 288,
+      "filtered": {},
+      "nonBookSamples": [],
+      "scopes": {
+        "level-1": 288,
+        "level-2": 288,
+        "level-3": 288,
+        "level-4": 288
+      },
+      "errors": [],
+      "inserted": 266,
+      "updated": 22,
+      "same": 0,
+      "changedCols": {
+        "author": 7,
+        "curation_meta.harvest": 22,
+        "cover_url": 15
+      },
+      "dead": false,
+      "mode": "commit"
+    }
+  ]
+}

@@ -1,0 +1,669 @@
+{
+ "items": [
+  {
+   "id": "6d7c3840-1d0e-4dee-8817-5834b3902833",
+   "appeal": "아무도 이해해 주지 않는 소년이 우주로 날아가는 꿈을 꾼다. 그는 어디까지 도망칠까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "6db65dc4-1966-4cad-85c9-55ec77c0fe4c",
+   "appeal": "용은 왜 늘 모든 걸 망칠까? 릴리와 티나마가 말썽꾸러기 용을 쫓아 구출 작전에 나선다!",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "6e0db72b-5645-422f-846e-330bb10e14d2",
+   "appeal": "부모를 잃고 깐깐한 이모 집에 온 폴리애나. 어떤 일에서도 기쁜 점을 찾는 「기쁨 놀이」가 마을 사람들을 하나씩 바꿔 놓는다.",
+   "audience_fit": {
+    "child": 0.6,
+    "teen": 0.55,
+    "adult": 0.35
+   },
+   "cautions": [
+    "낡은 표현"
+   ],
+   "known_for": [
+    {
+     "text": "1960년 디즈니 영화화",
+     "url": "https://en.wikipedia.org/wiki/Pollyanna"
+    }
+   ]
+  },
+  {
+   "id": "6e3dad6f-abaf-4c1c-8793-b61b5cc3d088",
+   "appeal": "오월 첫날의 설렘과 그리움을 짧은 몇 줄에 담은 티즈데일의 서정시를 여러 목소리로 들어 본다.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.35,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "6e431fe2-8329-4550-8d87-d8567f33fa28",
+   "appeal": "해적과 미치광이가 남태평양 섬에서 엮이면 무슨 일이 벌어질까? 『산호섬』 작가 밸런타인의 바다 모험.",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.45,
+    "adult": 0.3
+   },
+   "cautions": [
+    "폭력",
+    "인종·민족 고정관념",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "6e78aeb4-6af3-482a-8c68-c13f0de620cc",
+   "appeal": "동네 개를 무서워하는 아기 고양이 세 마리. 개는 같이 놀고 싶을 뿐인데, 서로 친해질 수 있을까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "6e78e8fc-330d-4aba-9d8f-fae23044a94e",
+   "appeal": "발명가 톰 스위프트가 새 비행선을 타고 아프리카의 전설적인 「경이의 땅」을 찾아 나선다.",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.45,
+    "adult": 0.2
+   },
+   "cautions": [
+    "인종·민족 고정관념",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "6e84e857-503d-4549-998d-c4c2603f0fe3",
+   "appeal": "배고픈 아기 송아지가 엄마 소를 부른다. 그런데 누군가 엄마를 풀어 줘야 하는데!",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "6e887993-5972-46b9-81b1-801f4edcddba",
+   "appeal": "요정 퍽이 데려온 옛사람들이 두 아이에게 영국 역사 속 이야기를 들려준다. 시 「만약(If—)」이 처음 실린 책.",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.4,
+    "adult": 0.4
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "6e94ed54-1d73-4087-b4d0-36e3a08a12b9",
+   "appeal": "모두가 아프지 않기를 바라는 미나가 소원 세 개를 들어줄 요정을 꿈꾼다. 미나의 소원은 무엇일까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "6ea1d9c9-0328-4484-ae8a-e3a1c7512426",
+   "appeal": "왜 자본주의는 하필 개신교 지역에서 꽃피었을까? 근면과 절약을 신앙의 증거로 본 사람들에게서 베버가 답을 찾는다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.45
+   },
+   "cautions": [],
+   "known_for": [
+    {
+     "text": "사회학 고전",
+     "url": "https://en.wikipedia.org/wiki/The_Protestant_Ethic_and_the_Spirit_of_Capitalism"
+    }
+   ]
+  },
+  {
+   "id": "6ea2ac16-f5d5-4915-ae0e-f36e6f5293ba",
+   "appeal": "세상 모든 아이를 위한 그림을 그리는 날, 물감들이 신났다. 그런데 노랑은 어디 갔지?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "6ea80268-ee41-486e-be7b-3b4ede40e3ea",
+   "appeal": "기쁠 때, 화날 때, 무서울 때 — 지금 내 기분은 어떨까? 마음을 이름 붙여 보자.",
+   "audience_fit": {
+    "child": 0.95,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "6eb5dc45-ae7b-4947-867a-7b1a52c44bd9",
+   "appeal": "엄마가 새 옷을 안 사 줘서 속상한 메리, 대신 새 드레스를 입는 소녀 이야기를 쓰기로 한다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "6ee8b290-3687-403f-b6e5-ac710398f382",
+   "appeal": "할머니와 모험의 날을 기대하던 레보. 할머니가 다치자 레보는 다른 즐거움을 찾아야 한다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "6ef3680c-d4f4-46cb-98d0-119087cdcec4",
+   "appeal": "파티에 입을 완벽한 옷을 못 찾은 신타. 친구와 책을 읽다가 좋은 생각이 떠오를까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "6ef54f2f-5dcf-41dc-b749-03da4caf324a",
+   "appeal": "시낙은 하고 싶은 게 많다. 그럴 때마다 아빠는 뭐라고 할까?",
+   "audience_fit": {
+    "child": 0.95,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "6f00cfb4-1b41-4cac-936d-d88e03947174",
+   "appeal": "토끼와 거북이가 다시 만났다! 이번 경주는 어떻게 될까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "6f2994a1-5b0a-4c37-bdea-792517e26915",
+   "appeal": "통통한 구아바가 가시덤불에 떨어졌다! 참새 구비는 온갖 꾀를 써서 열매를 되찾는다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "6f386a13-a77c-417e-920a-d4d1fb385239",
+   "appeal": "20세기 초 철학의 새 흐름을 산타야나가 날카롭게 비평한다. 근대 철학은 어디로 가고 있었나?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.05,
+    "adult": 0.25
+   },
+   "cautions": []
+  },
+  {
+   "id": "6f429178-ab93-4f1d-b84b-3be8c195b069",
+   "appeal": "나무도 잘 타고 종이비행기도 잘 날리는 언니 리사. 그런데 어느 날 언니가 운다. 무슨 일일까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "6f566c35-005f-435e-b684-47ca5450634a",
+   "appeal": "모두 뒤죽박죽 섞여 버렸다! 제자리를 찾아 줄 수 있을까?",
+   "audience_fit": {
+    "child": 0.95,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "6f9c9a3d-0b71-4a99-bf33-50afa9f42cde",
+   "appeal": "세상은 불로 끝날까, 얼음으로 끝날까? 욕망과 증오를 아홉 줄에 담은 프로스트의 짧은 시를 여러 목소리로.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": [],
+   "known_for": [
+    {
+     "text": "로버트 프로스트의 대표 단시",
+     "url": "https://en.wikipedia.org/wiki/Fire_and_Ice_(poem)"
+    }
+   ]
+  },
+  {
+   "id": "6fcb2413-aad8-419f-8df7-0cb66af3c807",
+   "appeal": "포목점 점원 후프드라이버가 휴가를 얻어 자전거 여행을 떠났다가 가출한 아가씨를 돕게 된다. H. G. 웰스의 유쾌한 로맨틱 코미디.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.55
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "6fe05bf2-09b3-4a16-aeac-0e0c7878cfde",
+   "appeal": "1547년 런던, 똑같이 생긴 왕자와 거지 소년이 옷을 바꿔 입는다. 궁궐과 빈민가를 오가며 둘은 무엇을 보게 될까?",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.65,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력",
+    "낡은 표현"
+   ],
+   "known_for": [
+    {
+     "text": "여러 차례 영화화",
+     "url": "https://en.wikipedia.org/wiki/The_Prince_and_the_Pauper"
+    }
+   ]
+  },
+  {
+   "id": "700e9430-1b57-48e7-bf81-49551618d053",
+   "appeal": "비 오는 날이 신나는 날이 될 수 없다고 누가 그래? 집 안에서 보내는 신나는 하루!",
+   "audience_fit": {
+    "child": 0.95,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "7014f426-b779-4761-a46d-ae2a18cd5bd0",
+   "appeal": "사자가 코끼리 등 위 가마를 탄다고? 사자의 하우다 이야기를 들어 보자.",
+   "audience_fit": {
+    "child": 0.95,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "7017a9c8-d7a0-4111-b9f9-f974ee1635cc",
+   "appeal": "외로운 개구리가 게으른 소년의 방에 몰래 들어가 글자와 숫자를 익힌다. 개구리가 더 똑똑해지면 무슨 일이 생길까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "701c2b46-25a5-4a2e-a8d5-e31fc74a8dd1",
+   "appeal": "밤하늘에서 달이 사라졌다! 여우와 토끼는 달을 구해 숲을 밝힐 수 있을까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "702b90d1-4390-483b-85fd-7fb0bcef0707",
+   "appeal": "암무에게 강아지가 생겼다! 강아지와 함께하는 하루는 어떨까?",
+   "audience_fit": {
+    "child": 0.95,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "704d87e8-2e3d-4607-8afc-6f4a8fd7fc17",
+   "appeal": "숲에 새 손님이 왔다고 동물들이 들떴다. 누구일까?",
+   "audience_fit": {
+    "child": 0.95,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "709a2723-03ff-4013-a7ed-ca16f86d130a",
+   "appeal": "매달 다정한 편지 봉투를 받는 마를리나, 이번엔 자기가 친구에게 봉투를 건네고 싶다. 누구에게, 무슨 말을 쓸까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "70ca60c2-54cf-40d5-96b4-3b008fd712d9",
+   "appeal": "잠의 달콤함을 찬양하고, 잠 못 드는 밤을 한탄하는 시들을 모았다. 잠에 대한 시인들의 각기 다른 노래.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.2,
+    "adult": 0.4
+   },
+   "cautions": [
+    "방언·고어 문체"
+   ]
+  },
+  {
+   "id": "70e04c0f-5bb7-41a7-8d5c-0714cae8f577",
+   "appeal": "돌은 깃털보다 무겁고 바위보다 가볍다. 그럼 돌은 무거운 걸까, 가벼운 걸까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "70e83281-dd2f-4aa8-bf0f-889e5c1602eb",
+   "appeal": "목욕 수건 「파카오마」 하나로 이불도, 겉옷도 된다고? 몇 가지나 쓸 수 있을지 세어 보자.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "70ec477a-031c-48eb-98bb-dcbd3f056dd8",
+   "appeal": "파푸아뉴기니 곳곳에서는 크리스마스를 어떻게 보낼까? 지역마다 다른 축제를 구경해 보자.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "7101584e-1b4b-4a39-9080-eaaef400d2be",
+   "appeal": "19세기 뉴욕 사교계, 향수처럼 스며드는 욕망과 계산. 에드거 솔터스의 탐미적인 소설.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.35
+   },
+   "cautions": [
+    "성적 내용",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "7143b4df-44f0-4213-bb16-756830bada7f",
+   "appeal": "남매 콩과 쿵은 날마다 엄마 집안일을 돕는다. 무엇을 도울까?",
+   "audience_fit": {
+    "child": 0.95,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "714bc5a1-2486-46b7-a1f2-177efc77cf97",
+   "appeal": "리마와 아니는 단짝 친구! 둘이랑 같이 놀자!",
+   "audience_fit": {
+    "child": 0.95,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "715c89d5-81f7-4883-ae55-ae0f9f52cbd8",
+   "appeal": "너무 피곤한 암사자. 자매와 딸들은 사냥에 가자고 하지만 햇볕이 그녀를 부른다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "716c4555-a799-4d14-ab30-b9169e6ec284",
+   "appeal": "놀이 시간이다! 오늘은 무엇을 하고 놀까?",
+   "audience_fit": {
+    "child": 0.95,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "71952fad-0b13-4b2e-9d93-9fa8f580da39",
+   "appeal": "졸릴 때 양치하기는 힘든 샴. 하지만 크게 꿈꾸는 건 하나도 어렵지 않다! 「만약에…」",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "71a2cfff-128e-40f1-bf64-67d5849410a8",
+   "appeal": "방을 치우지 않는 중게다이에게 물건들이 화가 났다! 물건들은 어떻게 할까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "71c3966c-8987-4478-b523-b2e706682d0d",
+   "appeal": "「착한 아이」 교훈인 듯 아닌 듯, 기묘하고 때로 섬뜩한 동화와 시. 루시 클리퍼드의 아이를 위한 이야기 모음.",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.35,
+    "adult": 0.35
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "71c583d2-4b16-455b-b803-6cd5c6dbfe9f",
+   "appeal": "까악! 까악! 이 책의 까마귀가 어서 읽어 달라고 부른다!",
+   "audience_fit": {
+    "child": 0.95,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "71c81d0f-0331-4209-b2c6-3545855a726e",
+   "appeal": "카이로의 가면무도회, 정체를 감춘 젊은 여인, 사라진 프랑스인. 미국 고고학자가 「마흔 번째 문」 너머의 비밀을 쫓는다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.5
+   },
+   "cautions": [
+    "인종·민족 고정관념",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "71d25d37-cabc-4b2d-b5b6-0d704d5c3c11",
+   "appeal": "개는 고양이를 어디서도 찾을 수 없다. 어, 그런데 저 나무 위에 있는 건 뭐지?",
+   "audience_fit": {
+    "child": 0.95,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "71ff9926-7995-489c-99c6-75c81e16525b",
+   "appeal": "「나에게는 기적 아닌 것이 없다」 — 휘트먼이 거리와 바다, 일상의 모든 순간을 기적으로 바라보는 짧은 시.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.45,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "7202bab0-6105-4976-94f7-0c9f33d3bdbe",
+   "appeal": "고향을 지키려고 군대에 맞선 두 자매 — 베트남의 영웅 쯩 자매의 전설을 만나 보자.",
+   "audience_fit": {
+    "child": 0.75,
+    "teen": 0.3,
+    "adult": 0.1
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "72053cef-9f9f-4c6d-abba-487d9627651a",
+   "appeal": "모자 벗어! 두두와 두미사니가 새 놀이를 만들었다. 쉿! 선생님께는 비밀이야.",
+   "audience_fit": {
+    "child": 0.95,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "72098b4a-f205-4bf7-9f95-cbb7abf64150",
+   "appeal": "남북전쟁 중 기구를 타고 탈출한 다섯 사람이 무인도에 떨어진다. 맨손으로 문명을 다시 일구는 그들을 몰래 돕는 존재는 누구일까?",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.65,
+    "adult": 0.5
+   },
+   "cautions": [
+    "매우 긴 분량",
+    "낡은 표현"
+   ],
+   "known_for": [
+    {
+     "text": "쥘 베른 『신비의 섬』",
+     "url": "https://en.wikipedia.org/wiki/The_Mysterious_Island"
+    }
+   ]
+  },
+  {
+   "id": "7236a412-8dc2-4cc1-a261-eba6f716182d",
+   "appeal": "장난감 병정과 대포로 하는 전쟁 놀이의 규칙을 H. G. 웰스가 직접 만들었다. 미니어처 워게임의 원조.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.35,
+    "adult": 0.35
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "72947821-03ae-4ad1-9e90-47687c33e7fb",
+   "appeal": "대자연 여신에게 왕관이 필요하다! 세계 곳곳의 동물과 아이들이 여신의 왕관을 만들려고 경연에 나선다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "7294b3f1-2001-49cd-b289-e7f965451522",
+   "appeal": "돌아가신 할머니가 너무 보고 싶은 작은 병아리. 어느 날 새 할머니를 만나게 된다.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.1,
+    "adult": 0.1
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "72a83624-71b1-44b3-8ee4-7fea2cae1805",
+   "appeal": "라잡 달을 맞는 아팜 떡 만들기 축제, 그런데 압둘 엄마가 팔을 다쳤다. 올해 떡은 누가 만들까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "72ca4402-eb15-4ba4-920c-82fe56207356",
+   "appeal": "사누와 친구들이 풍선을 불고 펑! 터뜨린다. 마지막 풍선이 터지면 무슨 일이 생길까?",
+   "audience_fit": {
+    "child": 0.95,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "72f0683f-4f5d-46bb-8651-befb63b2f9e6",
+   "appeal": "오른손 손가락이 없지만 그림 그리기를 사랑하는 테오. 테오는 화가가 될 수 있을까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "7325e287-ad23-4476-8dd1-ae3cf9ddd503",
+   "appeal": "몇 개일까? 그림 속 물건들을 하나씩 세어 보자.",
+   "audience_fit": {
+    "child": 0.95,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "7328c8c6-7cd6-44b7-9480-066fe9bac100",
+   "appeal": "친구가 없던 케이트가 구해 준 아기 거미와 단짝이 된다. 그렇게 다른데도 친구가 될 수 있을까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "732a4e9b-fb1e-4f3e-955a-5033425f6607",
+   "appeal": "누가 다 먹어 치웠지? 범인을 찾아보자!",
+   "audience_fit": {
+    "child": 0.95,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  }
+ ]
+}

@@ -1,0 +1,675 @@
+{
+ "items": [
+  {
+   "id": "9bdbb511-f990-4864-955f-335869fd9e87",
+   "appeal": "아름답지만 사악한 공주, 구혼자들을 구슬 목걸이 속에 가둬 버린다 — 빅토리아 시대 창작 동화.",
+   "audience_fit": {
+    "child": 0.7,
+    "teen": 0.4,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "9be19743-4d40-4733-b49a-f667606c155e",
+   "appeal": "원자를 태워 에너지를 만드는 기계가 부산물로 '신'을 뿜어낸다면 세상은 어떻게 될까.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "9c5effe8-f78f-4eed-b828-c6d8262720b4",
+   "appeal": "북극에서 돌아온 탐험가, 보랏빛 구름이 지나간 뒤 지구에 살아 있는 사람은 그 혼자뿐이다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "9c602d95-62ad-4cff-ad70-37f470510c3f",
+   "appeal": "왕좌는 흔들리고 귀족들은 칼을 갈며, 반란과 장미전쟁의 불씨가 타오른다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력",
+    "방언·고어 문체"
+   ]
+  },
+  {
+   "id": "9c735054-172b-48b5-9946-cad1e7072a5f",
+   "appeal": "가난한 시골 처녀 테스, 귀족 친척을 찾아간 날부터 그녀의 운명이 비틀린다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.7
+   },
+   "cautions": [
+    "성적 내용",
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "9c73b54b-dab3-48b0-9321-4d5344950c60",
+   "appeal": "방탕한 아버지가 살해되고, 세 아들 모두에게 동기가 있다 — 신이 없다면 모든 것이 허용되는가.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.7
+   },
+   "cautions": [
+    "매우 긴 분량",
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "9c85b479-2a1f-4124-8681-df47326512d2",
+   "appeal": "은퇴한 식료품 상인이 도보 여행 중 갇힌 러시아 공주를 구하러 부랑 소년들과 함께 나선다.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "9cb486af-9146-4c66-a901-f974cc8f3151",
+   "appeal": "좋은 글이란 무엇인가 — 케임브리지 교수가 들려주는 정확하고 구체적으로 쓰는 법.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "9cc52581-9fe2-484c-9ae0-a4c483ab8bf6",
+   "appeal": "파리 오페라 하우스 지하에 사는 가면의 유령, 젊은 가수 크리스틴에게 노래를 가르친다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.7,
+    "adult": 0.7
+   },
+   "cautions": [
+    "폭력"
+   ],
+   "known_for": [
+    {
+     "text": "뮤지컬 「오페라의 유령」",
+     "url": "https://en.wikipedia.org/wiki/The_Phantom_of_the_Opera_(1986_musical)"
+    }
+   ]
+  },
+  {
+   "id": "9cf07865-4a22-40d4-9f66-2223f4594dc3",
+   "appeal": "시골에서 벵갈루루로 이사 온 카비야, 나비 공원에서 새 친구를 만날 수 있을까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0
+   },
+   "cautions": []
+  },
+  {
+   "id": "9d0191f6-63a0-448a-97ff-3385d785369b",
+   "appeal": "작은 마을의 새 목사와 젊은 의사, 각자 예상하지 못한 가족 문제에 부딪힌다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "9d3bb1c9-103b-45a7-8398-3542b79b1b70",
+   "appeal": "몇 문장에 우주와 신, 죽음의 우화를 담은 던세이니의 초단편들.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "9d4fb2e1-38e1-4faf-9468-7e0b7dfca39f",
+   "appeal": "협박범을 쫓는 한 남자, 그 끝에는 '죽음의 선율'이 기다린다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "9d5daf8f-cf00-4e5a-9420-50f9dbf69386",
+   "appeal": "고요한 어머니 같은 밤이 지친 영혼을 품어 준다 — 제임스 웰던 존슨의 짧은 시를 여러 목소리로.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "9d8f9664-f7ee-47ac-a1e9-3ca927131c94",
+   "appeal": "엉망이 된 기숙사를 맡은 반장 소년, 크리켓과 규율로 명예를 되찾을 수 있을까.",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.6,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "9dc47be6-778f-484d-8ffa-4a87508eca51",
+   "appeal": "80일 안에 세계를 일주하겠다고 2만 파운드를 건 포그, 시간은 째깍째깍 줄어든다.",
+   "audience_fit": {
+    "child": 0.6,
+    "teen": 0.8,
+    "adult": 0.6
+   },
+   "cautions": [
+    "인종·민족 고정관념"
+   ]
+  },
+  {
+   "id": "9dcb58cd-5733-4834-8e9a-c97f3b1ee277",
+   "appeal": "지구 자전축을 비틀어 북극의 석탄을 차지하려는 대포 클럽의 무모한 계획.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "9dd1c1d5-d2f6-4ecf-b125-1e1494f33ab5",
+   "appeal": "사촌과의 결혼을 망설이는 앨리스, 그녀를 용서할 수 있겠는가 — 팰리서 연작의 시작.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.6
+   },
+   "cautions": [
+    "매우 긴 분량"
+   ]
+  },
+  {
+   "id": "9e9dc26f-5ca6-478a-af91-acf46424722f",
+   "appeal": "눈 어두운 성자가 펭귄에게 세례를 주자 펭귄들이 인간이 되어 역사를 반복한다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "9eb115de-3ce1-4947-8341-48b00fb9ae20",
+   "appeal": "노처녀가 빌린 여름 별장의 나선 계단에서 총성이 울린다 — 밤마다 누가 집 안을 돌아다니나.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "9ebf6aa3-7f63-4c74-a146-5194e95e2784",
+   "appeal": "남편이 떠난 뒤 홀로 밭과 아이들을 지키는 중국 농촌 어머니의 일생.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "9f0ed4ec-0153-4a95-b2a5-86d70e0f38ab",
+   "appeal": "크리켓 천재 소년 마이크가 새 학교로 옮겨 가며 우정과 경기를 배운다.",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.6,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "9f17ffa6-b542-4d34-a944-028ea5e538b8",
+   "appeal": "이미 죽은 농노의 명부를 사들이는 수상한 신사 치치코프, 그는 대체 무엇을 꾸미나.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "9f410a23-df70-44a7-a375-633bccfaffda",
+   "appeal": "10세기 수녀가 쓴 희곡 — 유혹과 순결을 둘러싼 성자 이야기.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.3
+   },
+   "cautions": [
+    "방언·고어 문체"
+   ]
+  },
+  {
+   "id": "9f628f59-57c6-47a5-8b6c-032d516d493e",
+   "appeal": "포목점의 두 자매, 하나는 고향에 남고 하나는 파리로 도망친다 — 두 삶의 반세기.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.6
+   },
+   "cautions": [
+    "매우 긴 분량"
+   ]
+  },
+  {
+   "id": "9f89e0da-162f-4305-8793-6cd87bfa5875",
+   "appeal": "광산 가스에 갇혀 500년을 잠든 벅 로저스가 깨어난 곳은 점령당한 미래의 미국.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": [
+    "인종·민족 고정관념"
+   ]
+  },
+  {
+   "id": "9fb4b168-2bf7-4cbe-9966-1e637f920928",
+   "appeal": "사기꾼 금융가의 딸 플로라는 버림받은 채 세상에 홀로 남는다 — 그녀를 구할 사람은 있을까.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "9ffd4ff8-ced8-43e2-9011-cbedfe01b5b3",
+   "appeal": "중앙아시아 횡단 열차에 오른 특파원, 승객 가운데 누군가 수상하다.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "a0057016-4aa5-4a4c-8853-42f273d71ae6",
+   "appeal": "호주 오지를 떠도는 화자의 일기는 우연과 엇갈림으로 가득하다 — 삶이란 그런 것이다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.4
+   },
+   "cautions": [
+    "방언·고어 문체"
+   ]
+  },
+  {
+   "id": "a017a88e-bc64-41d9-b224-588ca95342e5",
+   "appeal": "여러 낭독자가 부른 크리스마스 캐럴 모음 — 노래 가사를 따라 읽는다.",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.4,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "a06d0921-3b6e-4b47-b5c5-990aa7a03f36",
+   "appeal": "노예 엄마가 자기 아기와 주인의 아기를 바꿔치기한다 — 그 비밀을 지문이 밝혀낸다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": [
+    "인종·민족 고정관념",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "a0717645-87e0-48e5-8106-d01a2167252d",
+   "appeal": "눈에 띄지 않는 상속녀 캐서린, 그녀에게 구애하는 청년은 사랑일까 재산일까.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "a098a6ee-d6d5-47e8-82ba-bd11dbf9cf81",
+   "appeal": "한 달 안에 백만 달러를 다 써야 7백만 달러를 상속받는다 — 하지만 돈 쓰기가 생각보다 어렵다.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.7,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "a0a00cbf-716b-4ca8-b08c-35cd7a0703f2",
+   "appeal": "\"그대를 무대 위 서툰 배우에 비하리\" — 사랑 앞에 말문이 막힌 시인의 소네트.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "a0ad401a-211b-4ab2-b7a6-7a84ec313084",
+   "appeal": "낡아도 사랑받으면 '진짜'가 된다 — 소년의 벨벳 토끼 인형 이야기.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.3,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "a0b2014c-81b6-4c1d-ade3-7201aff4ebaf",
+   "appeal": "시카고 상류층 여성 제인의 일생 — 시대가 바뀌면서 그녀가 지켜 온 가치는 어떻게 되나.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "a0da7ec0-e12a-414e-b14a-8e976d8b6f6f",
+   "appeal": "손금쟁이가 \"당신은 살인을 하게 된다\"고 예언하자, 결혼을 앞둔 아서 경은 먼저 살인을 해치우려 한다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "a0e41bb7-0054-4f40-9c91-3a7ea7c7b236",
+   "appeal": "말이 직접 들려주는 삶 — 다정한 주인과 잔인한 주인 사이를 오가는 블랙뷰티.",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.5,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "a122096f-f357-4ccf-a267-625f57f666f0",
+   "appeal": "서식스를 걷는 네 사람, 술집과 노래와 이야기 속에서 고향과 시간에 대해 생각한다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "a13f2f7b-5a99-45a4-aeb4-44d88593ad25",
+   "appeal": "포경선 밀항, 반란, 난파, 그리고 남극으로 갈수록 이상해지는 바다 — 포의 유일한 장편.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력",
+    "인종·민족 고정관념"
+   ]
+  },
+  {
+   "id": "a1464d6c-56ce-456f-a5b6-4672ff8ceea3",
+   "appeal": "보물섬 지도를 손에 넣은 소년 짐, 그런데 배의 요리사 실버는 외다리 해적이었다.",
+   "audience_fit": {
+    "child": 0.7,
+    "teen": 0.8,
+    "adult": 0.6
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "a162c9f2-b227-4cfb-9545-2e545b96f79f",
+   "appeal": "런던의 두 남녀가 결혼과 사랑, 자기만의 일 사이에서 서로를 시험한다 — 울프의 초기작.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "a171cbaa-0063-437c-b395-d965cda5ed8e",
+   "appeal": "숲 마을의 처녀 그레이스, 성실한 나무꾼과 세련된 의사 사이에서 흔들린다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "a184104c-cf26-4034-be89-38dffdcc1fbc",
+   "appeal": "짧은 문장 아래 감춰진 상실과 긴장 — 헤밍웨이의 간결한 단편들.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.7
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "a1d03d2b-8771-473f-957a-885f51712928",
+   "appeal": "플라톤부터 근대까지, 사람들은 왜 계속 이상 사회를 상상해 왔을까.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "a1e414da-44bb-4544-9641-cd40681407e8",
+   "appeal": "절친한 두 친구가 같은 여인을 사랑하게 되면, 우정은 어디까지 버틸까.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": [
+    "방언·고어 문체"
+   ]
+  },
+  {
+   "id": "a1f849d5-74e1-4c73-9e88-3ded6dd953ca",
+   "appeal": "은퇴한 홈즈가 1차대전 직전 독일 스파이를 상대로 마지막 인사를 건넨다.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.7,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "a20df64e-b346-4af9-9589-0f10e9139328",
+   "appeal": "여러 작가의 짧은 소설 스무 편 — 한 편씩 골라 읽는 단편 모음.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "a218ee3f-d7e6-4dd5-8016-368f0b25cdcd",
+   "appeal": "여러 시인의 짧은 공개 저작권 시 스무 편을 모은 모음.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "a242f007-edeb-4b0f-82d0-6c0fb4363fa9",
+   "appeal": "보이지 않는 존재, 죽은 자의 목소리 — 비어스가 모은 초자연 공포 단편.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "a2474dca-8a7d-41f2-92f2-c391a81aeb34",
+   "appeal": "시간 관측 장비로 고대 문명을 엿보던 요원들이 진짜 과거로 끌려 들어간다.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "a27ca540-8af2-4759-9bd6-7713275a938a",
+   "appeal": "외계 행성과 핵 시대의 미래, 냉정한 상상으로 쌓아 올린 SF 단편들.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "a29d3811-d1e4-4e60-95b9-e9a2d8dbb818",
+   "appeal": "작은 마을 크랜퍼드의 여인들, 체면과 절약과 사소한 소문이 큰 사건이 된다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "a2a0b5f5-a7a9-44d2-b78e-747f4f204b24",
+   "appeal": "스웨덴군이 폴란드를 휩쓸 때, 한때 반역자였던 기사 크미치츠는 조국을 구할 수 있을까.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": [
+    "매우 긴 분량",
+    "폭력"
+   ]
+  },
+  {
+   "id": "a2a30cad-102d-45bf-bd5e-abe7e5f5399b",
+   "appeal": "트란실바니아 성에 간 변호사는 백작이 거울에 비치지 않는다는 사실을 알아챈다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.7,
+    "adult": 0.8
+   },
+   "cautions": [
+    "폭력",
+    "성적 내용"
+   ]
+  },
+  {
+   "id": "a2dd52fa-5163-4fd1-9f9e-878458c3b412",
+   "appeal": "유산을 빼앗기고 노예선에 팔려 간 소년 데이비드, 반역자 앨런과 스코틀랜드 고원을 달아난다.",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.7,
+    "adult": 0.6
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "a31fe0c0-ccb7-448f-bc5e-b5778243fb83",
+   "appeal": "거대 자본가 과두제 '철의 뒤꿈치'가 미국을 장악한다 — 혁명가의 아내가 남긴 기록.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "a328819b-b6ac-4e39-97b4-c5926218d192",
+   "appeal": "남북전쟁에 자원한 청년 헨리, 첫 전투에서 도망친 그는 '용기의 붉은 훈장'을 얻을 수 있을까.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": [
+    "폭력",
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "a33e7c1d-0bf5-4e0f-86aa-05f4dab37b5c",
+   "appeal": "가난한 대학생 라스콜니코프는 '비범한 인간'이라는 생각으로 노파를 죽인다 — 그리고 죄책감이 시작된다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.8
+   },
+   "cautions": [
+    "폭력",
+    "매우 긴 분량"
+   ]
+  },
+  {
+   "id": "a3419f79-5e96-4f4d-b22f-22102f897c13",
+   "appeal": "어린 시절부터 혁명가 망명까지, 작곡가 바그너가 직접 쓴 자기 인생.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.4
+   },
+   "cautions": [
+    "매우 긴 분량"
+   ]
+  }
+ ]
+}

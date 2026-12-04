@@ -1,0 +1,744 @@
+{
+ "items": [
+  {
+   "id": "0feef4d9-c51b-463f-a01b-04b9eb4cc1fc",
+   "appeal": "웨일스 언덕 아래 숨은 오래된 존재 — 보이지 않는 것이 더 무서운 신비 공포 단편들.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "0ff6c85c-b7f6-4df6-abf4-ae36c2e98211",
+   "appeal": "새 헌법을 받아들여야 하는 이유 — 해밀턴·매디슨·제이가 신문에 연재한 설득의 글.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.25,
+    "adult": 0.45
+   },
+   "cautions": [
+    "낡은 표현",
+    "매우 긴 분량"
+   ]
+  },
+  {
+   "id": "102e14d3-4384-424d-898c-433f63981404",
+   "appeal": "시계 여덟 개를 놓아둔 침실에서 청년이 숨졌다. 비밀 결사 「세븐 다이얼스」의 정체는?",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "10401d51-0ce9-403d-a881-2119cb4f2111",
+   "appeal": "순간의 분노로 사람을 죽인 남자가 배를 타고 동방으로 떠나며 자신을 마주한다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력",
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "105fe6db-b633-4f04-be8f-45ca198a54fa",
+   "appeal": "빅토리아 시대 여성 탐정 러브데이 브룩이 남자들이 놓친 단서를 집어낸다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.5,
+    "adult": 0.55
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "106fa4f3-0a6a-4b21-b9b0-68be85caa6e8",
+   "appeal": "사라진 보물과 숨겨진 무덤 — 여성 모험가가 뤼팽 작가의 미스터리를 헤친다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "1073e320-f8be-4129-acea-baf08f61c40e",
+   "appeal": "사랑에 빠진 귀족 청년이 살인에 이르기까지 — 그는 왜 그렇게 되었을까.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.4
+   },
+   "cautions": [
+    "폭력",
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "10a7c2c3-b9c8-4287-8f86-2a14ef96cd12",
+   "appeal": "협박 편지와 붉은 원 표식 — 정체 모를 범죄 조직 「진홍원」을 쫓는 형사와 탐정.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "10a97e5d-516b-45db-a1ab-2b51d4b24bdf",
+   "appeal": "딸에게 한 푼도 쓰지 않는 구두쇠 아버지, 사촌을 사랑하게 된 외제니의 조용한 저항.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "10ee799a-951f-4bd9-a192-62bb84deee02",
+   "appeal": "너무 순수해서 「백치」라 불리는 공작이 탐욕과 질투의 사교계에 들어선다 — 선은 살아남을 수 있는가.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.25,
+    "adult": 0.6
+   },
+   "cautions": [
+    "매우 긴 분량",
+    "무거운 주제(죽음·자살·전쟁 등)",
+    "폭력"
+   ]
+  },
+  {
+   "id": "10ef40bc-b83b-42e6-bda7-fbab976e9783",
+   "appeal": "시골 청년 다르타냥이 세 총사와 함께 왕비의 목걸이를 둘러싼 음모에 뛰어든다.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.7,
+    "adult": 0.6
+   },
+   "cautions": [
+    "폭력",
+    "매우 긴 분량"
+   ],
+   "known_for": [
+    {
+     "text": "여러 차례 영화화",
+     "url": "https://en.wikipedia.org/wiki/The_Three_Musketeers"
+    }
+   ]
+  },
+  {
+   "id": "11499f35-d73b-4c86-bfd4-670513817b0a",
+   "appeal": "1665년, 흑사병이 런던을 덮친다. 봉쇄된 집과 늘어가는 시체 속에서 사람들은 어떻게 버텼나.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.6
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "1149b491-3a90-4c24-bec4-043906dbd70e",
+   "appeal": "사라져 가는 러시아 시골과 사랑의 기억 — 노벨상 작가 부닌의 서정적 단편.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.25,
+    "adult": 0.55
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "115002f7-e2dd-4795-85a9-d2b32d5d5d53",
+   "appeal": "군인·서커스 단원·연인 — 러시아 보통 사람들의 삶을 생생히 그린 쿠프린 단편.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "116927ff-9bfa-4e32-976d-6bf7c5f3cee2",
+   "appeal": "경찰을 비웃으며 훔치는 신사 도둑 뤼팽 — 이번에도 그는 한발 앞서 있다.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.6,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "1196ffc3-8cab-44b4-89fa-5d5f9cdb6ef5",
+   "appeal": "신사 도둑 래플스가 돌아왔다 — 하지만 이번엔 사정이 다르다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "11b128c8-9707-4423-9fca-85de29d148b0",
+   "appeal": "세상을 떠나 산속 온천 마을로 간 화가 — 그림이 될 순간을 찾는 명상적 여행.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "11b1f3c1-ffd6-4ad9-9d54-ab1b4f7d4402",
+   "appeal": "쿠바 전장에 의용 기병대를 이끌고 간 루스벨트 — 미래 대통령의 전쟁 회고.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.45
+   },
+   "cautions": [
+    "폭력",
+    "인종·민족 고정관념",
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "121020d8-99f5-4d1b-9954-ddaaba56b19f",
+   "appeal": "남미의 가상 공화국에서 세계를 노리는 음모가에 맞서는 한네이의 동료들.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력",
+    "인종·민족 고정관념"
+   ]
+  },
+  {
+   "id": "1253bacd-3c57-41df-9e8b-f39c1988cdf5",
+   "appeal": "무정부주의자 결사에 잠입한 시인 형사 — 그런데 단원들이 하나씩 정체를 드러내는데…",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.55,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "128a635d-c39e-46ef-924c-9f7588ba0392",
+   "appeal": "목동들이 노래로 겨루고 사랑을 탄식한다 — 로마 시인의 전원시.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.15,
+    "adult": 0.35
+   },
+   "cautions": [
+    "방언·고어 문체"
+   ]
+  },
+  {
+   "id": "129eb5f7-d579-43a5-8099-f494730c7f11",
+   "appeal": "19세기 남부 흑인 여성의 목소리로 교육과 평등을 요구한 에세이.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": [
+    "인종·민족 고정관념"
+   ]
+  },
+  {
+   "id": "12f281ae-41fe-4b45-8efb-55fc8c54ef08",
+   "appeal": "베네치아의 매혹 속에 숨겨진 비밀과 사랑 — 선정소설 작가의 음모극.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "12feefa4-4e68-46bb-a130-09980aee3395",
+   "appeal": "싸우지 않고 이기는 것이 최선이다 — 2,500년 전 병법서가 지금도 읽히는 이유.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "1341a6bd-ae5b-4442-8265-86493c4013ec",
+   "appeal": "사전만 들고 쓴 엉터리 영어 회화책 — 진지할수록 더 웃기는 오역의 고전.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "13664c6a-dec7-4a3e-8194-98e2625541f0",
+   "appeal": "이성적인 언니 엘리너와 감정에 충실한 동생 메리앤. 사랑 앞에서 누구의 방식이 옳을까.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.55,
+    "adult": 0.75
+   },
+   "cautions": [],
+   "known_for": [
+    {
+     "text": "1995년 영화화",
+     "url": "https://en.wikipedia.org/wiki/Sense_and_Sensibility_(1995_film)"
+    }
+   ]
+  },
+  {
+   "id": "137d9224-3b07-49c4-8db8-549ea921439a",
+   "appeal": "외딴 섬 오두막에 숨겨진 비밀 — 하디 형제가 겨울방학에 수수께끼를 쫓는다.",
+   "audience_fit": {
+    "child": 0.7,
+    "teen": 0.45,
+    "adult": 0.15
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "13ad3f3a-4481-4c5a-9e7d-1f16dc12d6cf",
+   "appeal": "웨일스 해안의 늙은 어부가 바다에서 건진 아이 — 그 아이는 누구인가.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.25,
+    "adult": 0.4
+   },
+   "cautions": [
+    "방언·고어 문체",
+    "매우 긴 분량"
+   ]
+  },
+  {
+   "id": "13c46d91-1aa8-4910-a802-aaeac4d98f3a",
+   "appeal": "앵무새에게 동물 말을 배운 의사 둘리틀이 병든 원숭이들을 구하러 아프리카로 간다.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.45,
+    "adult": 0.25
+   },
+   "cautions": [
+    "인종·민족 고정관념"
+   ]
+  },
+  {
+   "id": "13fa2428-cd4f-484c-b66b-0b7d646d2e62",
+   "appeal": "오만한 다아시와 편견에 찬 엘리자베스 — 첫인상이 틀렸다는 걸 인정하기까지.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.6,
+    "adult": 0.8
+   },
+   "cautions": [],
+   "known_for": [
+    {
+     "text": "여러 차례 영화·드라마화",
+     "url": "https://en.wikipedia.org/wiki/Pride_and_Prejudice"
+    }
+   ]
+  },
+  {
+   "id": "146c8073-fa65-4a70-a962-1796c087f5db",
+   "appeal": "한 남자아이가 잃어버린 것을 찾아 헤매요. 그것을 찾았을 때 무슨 일이 벌어질까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "1470c94d-9499-4342-a905-035a99e1fcdf",
+   "appeal": "죽어가는 흑인 선원 한 명이 배 전체의 분위기를 흔든다 — 동정과 두려움 사이의 선원들.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.55
+   },
+   "cautions": [
+    "인종·민족 고정관념",
+    "낡은 표현",
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "14843efd-d6da-4291-97dc-b818f55cb73a",
+   "appeal": "은빛 송어가 소녀로 변해 사라졌다 — 평생 그녀를 찾아 헤매는 예이츠의 짧은 시.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "14af5cfd-6fea-40e6-85df-ba95e17199a0",
+   "appeal": "버릇없고 외로운 메리가 숨겨진 정원을 발견한다. 정원이 살아날수록 아이들도 달라진다.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.55,
+    "adult": 0.4
+   },
+   "cautions": [
+    "낡은 표현"
+   ],
+   "known_for": [
+    {
+     "text": "여러 차례 영화화",
+     "url": "https://en.wikipedia.org/wiki/The_Secret_Garden"
+    }
+   ]
+  },
+  {
+   "id": "14d28448-6b6f-4adf-bcdc-9b7df69498df",
+   "appeal": "동물과 말하는 의사 둘리틀이 떠다니는 섬을 찾아 바다로 나선다.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.45,
+    "adult": 0.25
+   },
+   "cautions": [
+    "인종·민족 고정관념"
+   ]
+  },
+  {
+   "id": "14d2e73e-0899-4ed7-a46e-7a86e082bd24",
+   "appeal": "존경받는 시골 목사의 정체는 전설의 밀수꾼이었다 — 늪지대의 이중생활.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.55,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "150ca0b6-8c7d-4429-9514-58e182e64acf",
+   "appeal": "결혼만이 길이던 호주 시골에서 소녀 시빌라는 「나만의 빛나는 인생」을 꿈꾼다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": [],
+   "known_for": [
+    {
+     "text": "1979년 영화화",
+     "url": "https://en.wikipedia.org/wiki/My_Brilliant_Career_(film)"
+    }
+   ]
+  },
+  {
+   "id": "15462853-4133-492f-8bf6-3e943273a782",
+   "appeal": "내 앞의 탁자는 정말 있는가 — 러셀이 쉬운 말로 여는 철학의 첫 질문들.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "156cbceb-0eee-4efa-8f61-ec6e047d8153",
+   "appeal": "인연을 따라 여러 생을 오가는 순례자 카마니타 — 불교 윤회 세계관의 환상 소설.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.15,
+    "adult": 0.4
+   },
+   "cautions": [
+    "종교적 내용"
+   ]
+  },
+  {
+   "id": "1581abe2-4bf7-4290-9c45-4cd4c40b93db",
+   "appeal": "한밤에 찾아온 낯선 손님이 불러온 음모 — 오락형 미스터리.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.4,
+    "adult": 0.45
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "15963996-8e61-4469-a9c1-5e539807a90d",
+   "appeal": "말투는 투박하고 셈은 빠른 시골 은행가 데이비드 하럼 — 그 속의 인정.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.45
+   },
+   "cautions": [
+    "방언·고어 문체"
+   ]
+  },
+  {
+   "id": "15ac008c-77db-46d6-81e1-eb9498c77146",
+   "appeal": "부잣집에서 하녀가 사라졌다 — 초기 탐정 소설가 그린의 수수께끼.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.45,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "15aefed6-d3de-493c-9d3c-66a501f05ff7",
+   "appeal": "나랏일에 관심 없는 왕자 오토, 그를 몰아내려는 음모 — 가상의 작은 공국에서.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.45
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "15eaea37-4ee6-4b74-9f4a-f83fcf827f72",
+   "appeal": "상처 때문에 섬에 버려진 명궁 필록테테스. 그 활이 필요해진 그리스군은 그를 속여야 할까.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.5
+   },
+   "cautions": [
+    "방언·고어 문체"
+   ]
+  },
+  {
+   "id": "1605a581-e797-4ced-b940-72b1fb4d6db4",
+   "appeal": "흑인 혼혈로 태어나 백인으로 살기를 택한 남자 — 그가 잃은 것은 무엇인가.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": [
+    "인종·민족 고정관념",
+    "폭력"
+   ]
+  },
+  {
+   "id": "16265085-45aa-4a43-a72f-28192100d378",
+   "appeal": "다이아몬드 상점 살인을 끈질기게 추적하는 프렌치 경감 — 알리바이 깨기의 재미.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.55
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "16357906-72d5-461c-81d8-7b4754adbeb9",
+   "appeal": "와일드가 남긴 시 — 아름다움을 향한 찬미와 감옥의 슬픔이 함께 있다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "163fe5b2-e1ba-415a-b557-812429b76a18",
+   "appeal": "빚을 갚지 못하면 살 한 파운드를 — 기괴한 계약은 법정에서 어떻게 뒤집히는가.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.5,
+    "adult": 0.55
+   },
+   "cautions": [
+    "방언·고어 문체",
+    "인종·민족 고정관념"
+   ]
+  },
+  {
+   "id": "1647042e-4bd3-4d00-aa42-36520419f44e",
+   "appeal": "공룡이 사는 잃어버린 땅, 납치된 아내 제인을 찾는 타잔.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.55,
+    "adult": 0.35
+   },
+   "cautions": [
+    "폭력",
+    "인종·민족 고정관념"
+   ]
+  },
+  {
+   "id": "164b7f55-01a4-435e-91bb-64a9c483527f",
+   "appeal": "허공에 실을 던지는 거미, 연결될 곳을 찾는 영혼 — 휘트먼의 짧은 시.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "16554223-24b6-4d69-aa44-da1cc6a8dd6d",
+   "appeal": "인종과 정의, 노동과 여성을 이야기하는 두 보이스의 산문과 시.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": [
+    "인종·민족 고정관념",
+    "폭력"
+   ]
+  },
+  {
+   "id": "16591700-e6d9-4e1c-b3a4-af436e186001",
+   "appeal": "더블린 빈민가의 소녀 메리가 첫사랑과 세상을 배워 간다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.4,
+    "adult": 0.45
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "165ff293-4fac-4c6a-9e69-505b3877da8e",
+   "appeal": "뉴욕에서 잡지를 창간한 사람들, 파업과 계급 갈등이 그들의 관계를 시험한다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.15,
+    "adult": 0.45
+   },
+   "cautions": [
+    "매우 긴 분량"
+   ]
+  },
+  {
+   "id": "16768fb8-23a9-48ba-ac5d-c6432d71128f",
+   "appeal": "봉제 코끼리 인형이 주인을 잃고 여러 집을 떠돈다 — 그는 집으로 돌아갈 수 있을까.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.1,
+    "adult": 0.1
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "1677e5b0-15c1-4495-9f29-cbd7437e671e",
+   "appeal": "파리의 공작 앨러스테어가 소년 하나를 사들인다 — 그 소년에게 얽힌 복수의 비밀.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.55,
+    "adult": 0.55
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "16b963d6-776c-4234-a605-41c7e6a0ec1f",
+   "appeal": "붉은 머리 연맹, 얼룩 끈 — 홈즈가 사소한 단서로 기묘한 사건을 푸는 12편.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.75,
+    "adult": 0.75
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "16bd45ec-7c44-45a4-98d5-e32e0ec2d8ad",
+   "appeal": "구드런과 어설라 두 자매, 그리고 두 남자 — 사랑이 서로를 살릴까 파괴할까.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.15,
+    "adult": 0.55
+   },
+   "cautions": [
+    "성적 내용",
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "1731d183-51d6-4d8c-a329-dea3c69ab888",
+   "appeal": "픽윅 씨와 친구들의 영국 여행 — 가는 곳마다 우스꽝스러운 소동이 벌어진다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": [
+    "매우 긴 분량",
+    "방언·고어 문체"
+   ]
+  },
+  {
+   "id": "1738aaec-441a-4540-bff3-ce2eb1d01e13",
+   "appeal": "허영에 빠진 남부 신사가 연애에서 연애로 옮겨 다니는 이야기.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.35
+   },
+   "cautions": [
+    "성적 내용"
+   ]
+  },
+  {
+   "id": "175fd967-faf9-4ee0-86ee-aa5d98869eea",
+   "appeal": "초록 숲의 동물 친구들이 저마다의 지혜로 하루를 보내는 짧은 이야기.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  }
+ ]
+}

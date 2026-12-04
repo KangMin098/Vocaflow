@@ -1,0 +1,706 @@
+{
+ "items": [
+  {
+   "id": "4b067031-8711-4a37-a40f-472bd8ce8307",
+   "appeal": "미소는 남에게 줘도 줄어들지 않는다. 시즈웨는 오늘 누구에게 미소를 건넬까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "4b13d7fb-f969-4510-8598-59a78eea2b10",
+   "appeal": "산호초 마을로 이사 온 흰동가리 씨, 모두 바빠서 인사할 틈이 없다. 어떻게 이웃을 사귈까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "4b1d10b9-31f3-48ce-b623-75aadf3cc6e7",
+   "appeal": "팬케이크만 먹는 레카이, 엄마는 팬케이크를 더 좋게 만들 방법을 찾아낸다!",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "4b2fa730-7a33-4c51-a387-ad9f18d72720",
+   "appeal": "행성들이 사라진 명왕성을 찾아 나선다. 명왕성은 왜 태양계 가족에서 빠졌을까?(필리핀어 그림책)",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.15,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "4b39c76e-86bd-4be3-9fc8-143872e56e42",
+   "appeal": "강아지가 너무 추워한다! 고양이가 남는 옷을 잔뜩 꺼내 입혀 보는데…",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "4b496111-85d7-430c-9a1a-c9a211b554ee",
+   "appeal": "사방치기 하고 싶은 쥐, 그런데 이웃 염소는 집에만 있고 싶어 한다. 둘은 함께 놀 수 있을까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "4b5bb6a8-ecfe-4651-833f-9cf844162402",
+   "appeal": "어느 건축가의 욕조에 코안경 하나만 걸친 낯선 시체가 누워 있다. 귀족 탐정 피터 윔지 경의 첫 사건.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.6,
+    "adult": 0.7
+   },
+   "cautions": [
+    "폭력",
+    "인종·민족 고정관념"
+   ],
+   "known_for": [
+    {
+     "text": "위키백과 문서",
+     "url": "https://en.wikipedia.org/wiki/Whose_Body%3F"
+    }
+   ]
+  },
+  {
+   "id": "4b7e4add-3d24-4270-90ba-3e3c7bcaa39f",
+   "appeal": "섬 하나가 대륙을 다스리는 건 말이 되는가? 독립을 망설이던 미국인들을 단숨에 설득한 50쪽짜리 팸플릿.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.55
+   },
+   "cautions": [
+    "방언·고어 문체"
+   ],
+   "known_for": [
+    {
+     "text": "위키백과 문서",
+     "url": "https://en.wikipedia.org/wiki/Common_Sense"
+    }
+   ]
+  },
+  {
+   "id": "4b89da9a-a217-4cd8-893f-37a766c46b28",
+   "appeal": "어려운 시기에 아이들이 세계를 돌며 서로를 돕는다. 코로나19와 싸우는 방법을 배우는 모험 그림책.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "4b986e3f-fa06-4ce7-9cf6-2c09ff3303bf",
+   "appeal": "앤 여왕 시대, 몰락한 귀족 가문에서 자란 헨리 에즈먼드는 사랑과 충성 사이에서 길을 찾는다. 궁정과 전쟁을 넘나드는 역사소설.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.45
+   },
+   "cautions": [
+    "매우 긴 분량",
+    "방언·고어 문체"
+   ],
+   "known_for": [
+    {
+     "text": "위키백과 문서",
+     "url": "https://en.wikipedia.org/wiki/The_History_of_Henry_Esmond"
+    }
+   ]
+  },
+  {
+   "id": "4bb70406-edae-41b1-bd91-6291fafc81ac",
+   "appeal": "남자 탐험가 셋이 2천 년 동안 여자만 살아온 나라에 들어간다. 그들의 상식은 얼마나 버틸까?",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.65,
+    "adult": 0.65
+   },
+   "cautions": [],
+   "known_for": [
+    {
+     "text": "위키백과 문서",
+     "url": "https://en.wikipedia.org/wiki/Herland_(novel)"
+    }
+   ]
+  },
+  {
+   "id": "4bc9cf48-0ee4-4e34-91fc-322f5e5d148d",
+   "appeal": "7월에 생일을 맞은 플로라, 엄마는 멋진 생일 파티를 준비한다. 19세기 아이들의 생일은 어땠을까?",
+   "audience_fit": {
+    "child": 0.6,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "4bcb75d4-ac87-4cc9-a4ec-a67555b14070",
+   "appeal": "5분이 넘는 긴 시 여덟 편을 낭독으로 듣는다. 한 편 한 편 이야기처럼 이어지는 시의 흐름.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.35,
+    "adult": 0.5
+   },
+   "cautions": [
+    "방언·고어 문체"
+   ]
+  },
+  {
+   "id": "4bdbaa67-d86a-4b89-bea6-1a349cfe0f8e",
+   "appeal": "내 앞의 탁자는 정말 존재할까? 우리가 확실히 안다고 할 수 있는 것은 무엇일까? 러셀이 쉽게 풀어 쓴 철학 입문.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": [],
+   "known_for": [
+    {
+     "text": "위키백과 문서",
+     "url": "https://en.wikipedia.org/wiki/The_Problems_of_Philosophy"
+    }
+   ]
+  },
+  {
+   "id": "4beffbc2-7da6-4d55-aab2-7e6b5dd07868",
+   "appeal": "누군가 영양 엄마 집에 들어가 있다! 동물들 모두 문을 못 여는데 아기 영양만이…",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "4c045c41-e105-4e72-9029-122b4c70ab69",
+   "appeal": "「재버워키」—뜻 모를 낱말들이 가득한데도 왜 무슨 이야기인지 알 것 같을까? 루이스 캐럴의 말장난 시를 여러 목소리로 듣는다.",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": [],
+   "known_for": [
+    {
+     "text": "위키백과 문서",
+     "url": "https://en.wikipedia.org/wiki/Jabberwocky"
+    }
+   ]
+  },
+  {
+   "id": "4c27a0e2-2fdc-4b09-9556-737a840b86b4",
+   "appeal": "19세기 미국 유머 작가가 영국 역사를 시대착오적인 농담으로 엉망진창 비틀어 다시 쓴다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현",
+    "인종·민족 고정관념"
+   ]
+  },
+  {
+   "id": "4c3f7516-c878-4cc1-969a-eb33e4b575ca",
+   "appeal": "단 272단어로 전쟁의 의미를 다시 쓴 링컨의 연설. 「국민의, 국민에 의한, 국민을 위한」이 나온 그 연설.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.75,
+    "adult": 0.7
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ],
+   "known_for": [
+    {
+     "text": "위키백과 문서",
+     "url": "https://en.wikipedia.org/wiki/Gettysburg_Address"
+    }
+   ]
+  },
+  {
+   "id": "4c4c13fe-d829-4490-a1a8-d8f8d1adaa39",
+   "appeal": "장난감 부품이 사라졌다! 범인은 그것을 기발하게 재활용하는 외계인들이었다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "4c5158e2-6813-4e7b-9e04-6a8439c053b6",
+   "appeal": "세상에는 어떤 색들이 있을까? 색깔을 찾는 힌디어 그림책.",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "4c51c3bf-faf8-490b-875f-e4c9b4c2c06b",
+   "appeal": "낭독 봉사자들이 가장 좋아하는 소설 속 한 장씩을 모았다. 명작의 결정적 장면만 맛보기.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.4,
+    "adult": 0.55
+   },
+   "cautions": [
+    "방언·고어 문체"
+   ]
+  },
+  {
+   "id": "4c69b076-275d-425f-81bf-effa2d2d125f",
+   "appeal": "뭐든 먹어 치우는 음식 괴물이 나타났다! 괴물은 무엇을 먹을까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "4c77006e-12be-4c8c-9f28-fe307b679ca1",
+   "appeal": "「어어!」 무언가 잘못됐다. 이번엔 무슨 일이 벌어졌을까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "4c8a99f1-cfb8-4ab0-a22a-0cbd921749c2",
+   "appeal": "불타는 해와 뽐내는 바람, 누가 더 셀까? 나그네의 외투를 벗기는 내기.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "4cb07f31-30b1-4839-9854-c1a429a11a7f",
+   "appeal": "케냐산 기슭 마을의 소녀, 엄마와 밭에서 일하며 사라지는 숲을 걱정한다. 작은 씨앗 하나로 무엇을 바꿀 수 있을까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "4cbf82c3-9837-4cab-9d57-ec7f78754744",
+   "appeal": "단 272단어로 전쟁의 의미를 다시 쓴 링컨의 연설을 또 다른 목소리로 듣는다. 「국민의, 국민에 의한, 국민을 위한」.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.75,
+    "adult": 0.7
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ],
+   "known_for": [
+    {
+     "text": "위키백과 문서",
+     "url": "https://en.wikipedia.org/wiki/Gettysburg_Address"
+    }
+   ]
+  },
+  {
+   "id": "4cc2c971-849e-46db-8df8-4f072d8c6be0",
+   "appeal": "시장에는 볼거리가 가득하다. 무엇을 볼 수 있을까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "4cd93e3f-0541-4ebf-a5ad-89a7d9de2c8a",
+   "appeal": "신데렐라, 미녀와 야수, 알라딘… 오래된 요정 이야기들을 한 권에 모은 앤드루 랭의 첫 동화집.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.35,
+    "adult": 0.3
+   },
+   "cautions": [
+    "낡은 표현",
+    "폭력"
+   ],
+   "known_for": [
+    {
+     "text": "위키백과 문서",
+     "url": "https://en.wikipedia.org/wiki/The_Blue_Fairy_Book"
+    }
+   ]
+  },
+  {
+   "id": "4cdd2d52-839b-430f-90be-ff1f7ad49ff7",
+   "appeal": "러시아 황제가 신분을 숨기고 네덜란드 조선소에서 목수로 일했다? 나라를 통째로 바꾼 표트르 대제의 전기.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.45,
+    "adult": 0.45
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "4cef533f-5ec5-4744-a6aa-78d064e347f8",
+   "appeal": "샌프란시스코 골드러시에 뛰어든 젊은이들, 황금의 꿈은 이뤄질까? 금광촌의 거친 삶을 그린 모험담.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.5,
+    "adult": 0.4
+   },
+   "cautions": [
+    "낡은 표현",
+    "폭력"
+   ]
+  },
+  {
+   "id": "4cfdb64b-5f9e-4b3a-b37e-ad6d489a18f8",
+   "appeal": "「침대 밑에 괴물이 있으면 어떡해?」 겁먹은 투미에게 엄마는 괜찮다는 걸 보여 주려 한다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "4d1b84d4-08d8-40f5-94ab-7a697f48a965",
+   "appeal": "상품의 가격은 어디서 오고, 이윤은 누구의 노동에서 나오는가? 자본주의를 해부한 마르크스의 대표작.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.05,
+    "adult": 0.3
+   },
+   "cautions": [
+    "매우 긴 분량"
+   ],
+   "known_for": [
+    {
+     "text": "위키백과 문서",
+     "url": "https://en.wikipedia.org/wiki/Das_Kapital"
+    }
+   ]
+  },
+  {
+   "id": "4d256095-d516-41c8-8dd3-385dcbb550ee",
+   "appeal": "나무에 올라가 본 적 있니? 나무 위에서는 세상이 어떻게 보일까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "4d437fff-dbda-4a15-9e84-b69085b9832c",
+   "appeal": "아난드의 하루를 따라가는 짧은 그림책. 아난드에게는 무슨 일이 생길까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "4db2a972-59c4-430f-93d3-491f66e1c03d",
+   "appeal": "오늘은 색칠하는 날, 식물 심는 날! 무엇을 칠하고 무엇을 심을까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "4df85639-9634-490a-8907-bf11defa521e",
+   "appeal": "집에 페인트칠하는 건 정말 재미있어! 그런데 대문은 무슨 색으로 칠할까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "4e06b0b4-3e9a-420f-bfb3-b97372a91de7",
+   "appeal": "실베스터가 일자리를 찾아 나선다. 어떤 일이 그에게 맞을까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "4e5575cd-ad16-43fb-929c-d7839fe9e53f",
+   "appeal": "여우와 신 포도, 개와 그림자… 짧은 동물 이야기 끝에 붙은 교훈 한 줄. 이솝 우화 첫 25편.",
+   "audience_fit": {
+    "child": 0.75,
+    "teen": 0.3,
+    "adult": 0.3
+   },
+   "cautions": [
+    "낡은 표현"
+   ],
+   "known_for": [
+    {
+     "text": "위키백과 문서",
+     "url": "https://en.wikipedia.org/wiki/Aesop%27s_Fables"
+    }
+   ]
+  },
+  {
+   "id": "4e6b19d4-d0be-4af4-acce-04b944e9cb88",
+   "appeal": "데니는 탈것을 잔뜩 갖고 싶다. 어떤 탈것을 원할까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "4e6b4090-bd7e-445b-ab7b-590be8b6c8d2",
+   "appeal": "발표가 무서운 수줍은 윌리엄, 카멜레온의 결혼식 날 무슨 일이 일어났을까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.15,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "4e70fdff-2743-46f7-bad0-2c10004cd2ab",
+   "appeal": "아빠와 마술 쇼를 보러 간 바부, 가장 좋아하게 될 마술은 무엇일까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "4ea390fa-a560-4057-89bd-d9eb328b6204",
+   "appeal": "하늘을 날고 싶은 꼬마 닭 데이지, 다른 닭들은 비웃지만 데이지는 포기하지 않는다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "4eaab7b3-cea4-4d1b-b391-d1be9e4f2926",
+   "appeal": "벵골의 새해 축제 「포헬라 보이샤크」, 일 년 동안 어떤 축제와 전통이 이어질까?",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "4eb03ce1-5c3e-4cef-bfba-765d1ef6110c",
+   "appeal": "어디에 둥지를 지어도 무언가가 방해한다. 새는 특별한 둥지를 찾을 수 있을까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "4ede05fd-c961-4bd7-8d41-3b8cf1819470",
+   "appeal": "일주일 동안의 휴가, 날마다 무엇을 하며 놀까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "4ee1836f-74a3-4cc9-9c56-46dbc7521e1f",
+   "appeal": "결혼을 축하하며 고른 사랑과 결혼의 시들. 여러 시대 시인들이 말하는 「함께」의 의미.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.35,
+    "adult": 0.55
+   },
+   "cautions": [
+    "방언·고어 문체"
+   ]
+  },
+  {
+   "id": "4ee60f1c-aac8-4638-9104-eb2c791d2d0f",
+   "appeal": "하늘을 나는 꿈을 꾸는 찬두를 따라가 보자. 너는 무슨 꿈을 꾸니?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "4ef3b72b-ce59-430f-9ad9-e37e21492c05",
+   "appeal": "자연재해가 지나간 뒤, 티나는 숲속 친구들을 찾아 나선다. 친구들은 무사할까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.15,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "4f052b09-3fe8-438e-9929-0fd410362b70",
+   "appeal": "툴리는 쿠키를 가졌고, 스페셜은 그 쿠키를 노린다. 둘의 비밀은 무엇일까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "4f0ad9de-9435-4470-9a7f-71e4f1f4d045",
+   "appeal": "새로 태어난 아기 때문에 떠들면 안 되는 주와 지, 어떻게 하면 조용히 놀 수 있을까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "4f1546c8-2f1d-4513-938c-ea455f47a246",
+   "appeal": "하마는 춤추고 싶다. 누가 함께 춤춰 줄까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "4f4a2001-df29-4d60-ae1c-43c33be3bfa5",
+   "appeal": "모래 폭풍에 묻힌 낙타, 혹만 보이자 거북 둘이 산인 줄 알고 올라간다. 그런데 산이 걷기 시작한다!",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "4f4a681e-c9eb-4dbc-9efa-c307e973e488",
+   "appeal": "학교 첫날에는 무엇을 할까? 누구를 만날까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "4f4ec136-e247-413d-9b26-661f6d99c1b9",
+   "appeal": "흔들리는 이를 뽑기가 무서운 차루, 용기를 낼 수 있을까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "4f4ee67d-607b-4491-9a03-da6a98162f8a",
+   "appeal": "4세기 밀라노 주교가 성직자에게 요구한 덕목—정의, 용기, 절제는 어떻게 실천되어야 할까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.05,
+    "adult": 0.3
+   },
+   "cautions": [
+    "방언·고어 문체",
+    "매우 긴 분량"
+   ]
+  },
+  {
+   "id": "4f70cf31-45c2-4698-bb96-fc9023950b8e",
+   "appeal": "고양이와 개, 누가 더 셀까? 다투는 대신 악수할 수 있을까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "4f8002a1-64e2-4cd4-a70a-25b480659c1b",
+   "appeal": "가난한 청년 브루스터가 700만 달러를 물려받으려면, 1년 안에 100만 달러를 몽땅 써 버려야 한다. 그것도 아무에게도 이유를 말하지 않고.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.65,
+    "adult": 0.6
+   },
+   "cautions": [
+    "낡은 표현"
+   ],
+   "known_for": [
+    {
+     "text": "위키백과 문서",
+     "url": "https://en.wikipedia.org/wiki/Brewster%27s_Millions"
+    }
+   ]
+  },
+  {
+   "id": "4f99844d-a700-425e-a3c9-d1b6cc176805",
+   "appeal": "배, 비행기, 버스를 타고 여행하는 가족, 어디로 가는 걸까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "4f9998b5-73eb-4ac7-9229-be5db1e7276d",
+   "appeal": "투루와 친구는 하루 동안 영웅이 되기로 한다. 어떤 일을 하게 될까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0.05
+   },
+   "cautions": []
+  }
+ ]
+}

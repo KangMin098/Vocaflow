@@ -1,0 +1,41 @@
+{
+  "published_at": "2026-12-04T05:13:51.835Z",
+  "books": [
+    {
+      "book_id": "d104b853-f1ea-4538-ae42-843bf766e75d",
+      "title": "The Gods of Mars",
+      "before": "published",
+      "result": "already_published",
+      "cover": "present",
+      "word_sets": {
+        "total": 22,
+        "published": 22
+      },
+      "learner_visible": true
+    },
+    {
+      "book_id": "2e7d6d4f-20ca-4af3-a553-510dc4a475f1",
+      "title": "The Princess and Curdie",
+      "before": "published",
+      "result": "already_published",
+      "cover": "present",
+      "word_sets": {
+        "total": 35,
+        "published": 35
+      },
+      "learner_visible": true
+    },
+    {
+      "book_id": "4f9de355-ad20-4558-8d2d-f00662950545",
+      "title": "Short Fiction",
+      "before": "published",
+      "result": "already_published",
+      "cover": "present",
+      "word_sets": {
+        "total": 87,
+        "published": 87
+      },
+      "learner_visible": true
+    }
+  ]
+}

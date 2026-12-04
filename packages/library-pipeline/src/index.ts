@@ -22,6 +22,11 @@ export { ingestFromLit2Go } from './ingest/lit2go'
 export { ingestFromStoryWeaver } from './ingest/storyweaver'
 // LCP T-2 (α) — Pressbooks OA book (OBP 동결 해제 retarget · CC-BY 서버렌더 HTML)
 export { ingestFromPressbooks } from './ingest/pressbooks'
+// 그림책 소스(2026-12-04) — CC BY·CC0 만 적재 · 표기는 curation_metadata.attribution
+export { ingestFromGdl } from './ingest/gdl'
+export { ingestFromBookDash } from './ingest/book-dash'
+export { ingestFromBloom } from './ingest/bloom'
+export { mergeAttributionMetadata } from './ingest/_picture-book'
 export { prepareReviewedLocalBook, type ReviewedLocalBookInput } from './ingest/reviewed-local'
 
 // S2 INGEST — Articles (ACP — VOA / NASA / NIH + v06.66 wikinews/the_conversation/simple_wikipedia.

@@ -1,0 +1,24 @@
+{
+  "at": "2026-12-04T04:50:29.730Z",
+  "commit": true,
+  "rows": 1313,
+  "changed": 0,
+  "written": 0,
+  "total": {
+    "pass": 917,
+    "hold": 27,
+    "reject": 369
+  },
+  "by_source": {
+    "gdl": {
+      "pass": 917,
+      "hold": 27,
+      "reject": 369
+    }
+  },
+  "reasons": {
+    "reject: CC NC — 상업 이용 불가": 369,
+    "hold: 소스… 라이선스가 책마다 다름 — 개별 확인 전 판정 보류": 7,
+    "hold: CC BY-SA — 동일조건 전파…": 20
+  }
+}

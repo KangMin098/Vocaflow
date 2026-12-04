@@ -1,0 +1,656 @@
+{
+ "items": [
+  {
+   "id": "d5bd0922-99b8-40aa-9a0d-eb259f9ba58b",
+   "appeal": "나무도 잘 타고 그네도 잘 타지만 나무늘보가 제일 좋아하는 건 바로 잠!",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "d5cff86e-4c2a-41e9-bd1a-c0d1c574a356",
+   "appeal": "가난한 인쇄공 견습생이 스스로를 고쳐 가며 신문 발행인·과학자·정치가가 된 이야기, 13가지 덕목표까지.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.5,
+    "adult": 0.7
+   },
+   "cautions": [],
+   "known_for": [
+    {
+     "text": "미국 자서전 문학의 고전",
+     "url": "https://en.wikipedia.org/wiki/The_Autobiography_of_Benjamin_Franklin"
+    }
+   ]
+  },
+  {
+   "id": "d5d03b88-3529-44da-ad98-5f127cb7a037",
+   "appeal": "가뭄에서 왕국을 구하려고 물을 찾아 떠난 전사가 가져온 것은 무엇일까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "d5e10cb2-fc4c-4695-8cf2-552930f90081",
+   "appeal": "토미와 팅구, 둘이 함께라서 신나는 짧은 그림책.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "d5e11e01-1c77-412b-8e6f-27cb95c9469d",
+   "appeal": "로마는 왜 무너졌나 — 서로마 제국 몰락의 결정적 시기를 다룬 대역사서 3권.",
+   "audience_fit": {
+    "child": 0.01,
+    "teen": 0.15,
+    "adult": 0.5
+   },
+   "cautions": [
+    "매우 긴 분량",
+    "방언·고어 문체"
+   ]
+  },
+  {
+   "id": "d610745b-7585-45f1-ae9a-812931dd1138",
+   "appeal": "아서 왕과 원탁의 기사들을 여러 시대 작가들이 다시 쓴 작품 모음 — 같은 전설의 다른 얼굴.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": [
+    "방언·고어 문체"
+   ]
+  },
+  {
+   "id": "d665869e-c1ad-48d0-bee1-bb970c31bc26",
+   "appeal": "케오는 친구들과 나눠 먹을 망고를 엄마에게 달라고 한다. 몇 개가 필요할까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "d6687e27-ddf9-4713-9e88-19ee9122094d",
+   "appeal": "토끼를 따라 굴에 떨어진 순간부터 몸이 커졌다 작아지고, 말이 되지 않는 규칙이 판치는 세계에서 앨리스는 끝까지 따져 묻는다.",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.7,
+    "adult": 0.6
+   },
+   "cautions": [
+    "말장난·19세기 표현"
+   ],
+   "known_for": [
+    {
+     "text": "디즈니 애니메이션 등 수차례 영화화",
+     "url": "https://en.wikipedia.org/wiki/Alice's_Adventures_in_Wonderland"
+    }
+   ]
+  },
+  {
+   "id": "d695695d-7267-4b86-9639-3d7a5d8ad385",
+   "appeal": "우리 가족을 소개할게! 파푸아뉴기니의 커다란 가족 이야기.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "d6b4b277-08f3-476c-afc8-98722abbee4b",
+   "appeal": "원숭이들이 먹는 나무사과를 맛보고 싶은 거북. 먼저 해결할 문제가 있는데…",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "d6f550bb-22a7-47ef-8279-b8fd58a861c1",
+   "appeal": "한밤중 비밀 만남에서 첫 시체가 나온다. 스코틀랜드 국경 마을의 젊은 서기가 사건에 휘말린다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "d6fb35c6-6908-4b10-9252-5a47ab6a3bcb",
+   "appeal": "산에서 내려온 예언자 차라투스트라가 '신은 죽었다'며 초인을 외친다. 시처럼 쓰인 철학서.",
+   "audience_fit": {
+    "child": 0.01,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": [],
+   "known_for": [
+    {
+     "text": "니체의 대표작",
+     "url": "https://en.wikipedia.org/wiki/Thus_Spoke_Zarathustra"
+    }
+   ]
+  },
+  {
+   "id": "d70593ab-487b-4768-99cf-81ebcf0a77f1",
+   "appeal": "아누가 아빠에게서 제일 좋아하는 건 '모'! 모가 뭔지 아니?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "d70da530-6cfa-4a33-b9ea-5cb8f6418430",
+   "appeal": "작은 애벌레가 과일 속 깜짝 선물을 찾아 똑똑 두드리며 모험을 떠난다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "d7193aa2-27d2-440e-9c11-421ac8977043",
+   "appeal": "나비와 코뿔새가 만나면 무슨 일이 생길까? 숲속 친구들 이야기.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "d724aa47-75dc-4939-9e27-a10993bbbf61",
+   "appeal": "드레드 스콧부터 1948년까지, 시민권과 평등 보호를 두고 미국 연방대법원이 내린 판결문 모음.",
+   "audience_fit": {
+    "child": 0.01,
+    "teen": 0.2,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현",
+    "인종·민족 고정관념"
+   ]
+  },
+  {
+   "id": "d7835105-b9e5-4d95-a9cd-d370ce866d14",
+   "appeal": "할머니 꽃밭의 꽃이 너무 예뻐서 로빈은 다 따고 싶다…",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "d8181b4b-46d6-4ce2-92f1-833dd089c943",
+   "appeal": "런던 하숙집에서 일하며 사는 미리엄의 의식을 따라가는 의식의 흐름 연작 '순례'의 한 권.",
+   "audience_fit": {
+    "child": 0.01,
+    "teen": 0.15,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "d84919bf-25d1-40d9-81bc-a5e3304e6b00",
+   "appeal": "자기 싫은 난디는 모험을 떠나고 싶다! 난디와 함께 떠나 볼까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "d853ebe6-8c2b-4b23-98a5-ec59f237c918",
+   "appeal": "브러 래빗이 꾀로 브러 폭스를 골탕 먹이는 동물 민담. 미국 남부 흑인 구전 이야기를 옮긴 책.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.3,
+    "adult": 0.4
+   },
+   "cautions": [
+    "인종·민족 고정관념",
+    "방언·고어 문체"
+   ]
+  },
+  {
+   "id": "d85861f4-8317-43b1-aab3-edf60e986fe5",
+   "appeal": "18세기 말 동성애 처벌이 왜 부당한지를 공리주의로 따진 벤담의 미발표 에세이.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.5
+   },
+   "cautions": [
+    "성적 내용",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "d87b13ec-07b7-450b-ad00-7485eaad3a99",
+   "appeal": "미어캣 본케와 페오는 좋아하는 언덕 꼭대기에 뭐가 있는지 모른다. 올라가 볼까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "d87d7afe-85d9-4c53-8fa4-a1e7a7eedc86",
+   "appeal": "숨바꼭질 하자! 어디에 숨었을까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "d882c77c-ca27-4f41-b2f1-6a9507b9320f",
+   "appeal": "공유 저작권 단편 10편 모음 — 작가도 분위기도 제각각이라 한 편씩 골라 읽기 좋다.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "d8b0d462-43af-43bc-a35c-d00baf8fed84",
+   "appeal": "첫 등교 날 준비를 마친 아기 코끼리, 그런데 학교에 도착하니 뭔가 잘못됐다!",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "d8dd4060-c2d6-4d4f-bdb3-98db10d3a1ef",
+   "appeal": "반짝이는 별이 좋은 티나는 별을 따고 싶다. 어떻게 딸까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "d8e955ba-2717-4494-aa5e-e9a570e36b50",
+   "appeal": "마법에 걸린 개구리와 공주 — 월터 크레인의 그림으로 다시 만나는 해피엔딩 동화 세 편.",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.2,
+    "adult": 0.2
+   },
+   "cautions": []
+  },
+  {
+   "id": "d8eab3ea-c078-4b82-a094-8bebb8e7dfdf",
+   "appeal": "인터넷에서 내 정보는 어떻게 지킬까? 어린이를 위한 개인정보 이야기.",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.1,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "d8f730c8-7ee6-456f-958b-7c1d45092074",
+   "appeal": "공원에서 샘이 찾은 보물은 무엇일까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "d905db08-019b-44cb-b31a-1cd5d2c59001",
+   "appeal": "미국 중서부 소도시의 유대인 소녀 패니가 어머니의 가게와 자기 재능 사이에서 성공의 의미를 고민한다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "d924d4f0-f420-4ecd-b6d2-f02dd17bb2e5",
+   "appeal": "말썽꾸러기 원숭이 마카우를 만나 보자!",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "d92d4df5-706c-4bd0-af05-b4bf46c2a691",
+   "appeal": "뭐든 자기 뜻대로 하라는 셀비. 셀비가 정말 제일 잘 알까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "d93b0825-67c2-4f18-b79b-d9043dd675db",
+   "appeal": "할 수 있는 것과 할 수 없는 것 — 말놀이로 가득한 작은 책.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "d93d06ad-24b9-42e5-91a4-e465a661a371",
+   "appeal": "고아 남매들이 '올림피언'이라 부르는 어른들의 세계를 아이의 눈으로 비꼬는 어린 시절 회상기.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "d95ac70b-2935-4ab1-982c-60d255865420",
+   "appeal": "구두구 타두구! 소리부터 재미있는 그림책.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "d972b1b7-06d5-4f3a-9807-014235e2a4ac",
+   "appeal": "아기 병아리와 아기 오리가 모험을 떠나 서로를 구한다!",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "d99318c5-d75c-4969-8cc2-65f5cb7a342c",
+   "appeal": "달팽이들이 빙글빙글 나선을 그린다. 어디로 가는 걸까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "d9b0d86c-690d-4d0f-94cc-643b7c666dba",
+   "appeal": "니타는 장난감을 동생과 나누기 싫다. 함께 놀 방법을 찾을 수 있을까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "d9da203f-c604-44e5-8648-4ca32f6f280c",
+   "appeal": "악어, 거북, 펭귄, 닭이 알을 하나 발견했다. \"우리 알이야!\" 진짜 주인은 누구?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "da4f7190-500a-4be4-bf4e-f801e85d190e",
+   "appeal": "사원 벽에 새겨진 그림 속에 옛 이야기가 숨어 있다. 칸타지 사원 구경.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "da6d988d-75ed-4acb-9cdb-eb585d16427e",
+   "appeal": "깨진 거울, 가려운 손바닥 — 19세기 미국인이 믿던 미신 수천 가지를 모은 민속 기록.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "da8d9f8a-55c0-47c5-a951-5a51cf9509e1",
+   "appeal": "날개도 비행기도 없는 맥클라우드가 구름 맛을 보고 싶다!",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "da9ae3d3-067c-4336-b67d-4bae2edf1ee9",
+   "appeal": "창고에 쌓아 둔 수확물을 고양이에게 지키라고 했는데, 가장 큰 호박에 무슨 일이?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "daf68003-c5b5-4b80-a998-a8f8fc008962",
+   "appeal": "짧은 동물 우화 몇 편, 끝에 한 줄 교훈 — 2,500년을 살아남은 이야기들.",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.3,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "dafaa50f-a3d8-460d-adcd-571d67b9ff85",
+   "appeal": "서로 다른 시인 스무 명의 공유 저작권 시 모음 — 한 편씩 골라 읽기 좋다.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "dafcbafe-f7f1-4a6c-b1c6-924d1c940d69",
+   "appeal": "떡 잔치에서 시난은 새 모양 떡을 고르고 싶은데 루마도 같은 걸 원한다!",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "db03b38d-2e11-4238-a958-93e38790ffe4",
+   "appeal": "수천만 마리였던 아메리카 들소가 몇십 년 만에 수백 마리로 — 그 학살을 직접 조사한 동물학자의 보고서.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": [
+    "폭력",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "db06f5f6-ec34-4bd4-aca3-056cbacd9283",
+   "appeal": "걸을 수 없지만 친절하고 호기심 많은 첀발레, 세상을 어떻게 누빌까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "db1d5840-78ae-447d-ab32-b8187e7ac5fc",
+   "appeal": "금색 가방 하나만 남은 살인 현장. 젊은 탐정 버넷과 괴짜 탐정 플레밍 스톤이 범인을 쫓는다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "db34599c-5671-467b-a661-b14e9664308f",
+   "appeal": "70대의 프롱트나크 총독이 이로쿼이 전쟁과 영국 침공 속 누벨프랑스를 지켜 낸 이야기.",
+   "audience_fit": {
+    "child": 0.02,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": [
+    "인종·민족 고정관념",
+    "폭력"
+   ]
+  },
+  {
+   "id": "db3b7178-3411-4058-a06a-9a4213aadf68",
+   "appeal": "노예 출신 철학자가 '바꿀 수 있는 것과 없는 것을 구분하라'고 말한다. 짧은 스토아 격언 모음.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.5,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "db551f36-d101-45cf-83ab-10a1b2939058",
+   "appeal": "천 년 전 인도 학자 헤마찬드라가 발견한 신기한 수열, 꽃과 솔방울 속에도 숨어 있다!",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "db5569af-483f-4933-a536-9fc324344983",
+   "appeal": "노래를 좋아하는 매미가 새로운 노래를 배우러 새와 곤충을 찾아간다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "db60f844-27f6-41f5-a87f-d5f85ab934c8",
+   "appeal": "숲속 호숫가 오두막에서 2년을 혼자 살며 '인생의 골수'를 빨아들이려 한 실험.",
+   "audience_fit": {
+    "child": 0.02,
+    "teen": 0.4,
+    "adult": 0.7
+   },
+   "cautions": [
+    "매우 긴 분량"
+   ],
+   "known_for": [
+    {
+     "text": "미국 비소설의 고전",
+     "url": "https://en.wikipedia.org/wiki/Walden"
+    }
+   ]
+  },
+  {
+   "id": "db657686-324a-4523-9b98-649989d6352d",
+   "appeal": "어디서 이렇게 달콤한 냄새가 날까? 냄새를 따라가 보자.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "db698b9c-85bc-4571-9511-1677ff72dce0",
+   "appeal": "코로나19 바이러스는 무엇이고 우리는 어떻게 안전하게 지낼 수 있을까? 아이를 위한 설명 그림책.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.1,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "db87cdd0-9df6-4020-8967-51e26ab5eef4",
+   "appeal": "새 전기 세발자전거를 타고 나간 토마시에게 문제가 생겼다. 해결할 수 있을까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "db8ea6dd-140e-4200-8f2f-cffcdf8f5585",
+   "appeal": "초자연을 믿지 않던 생리학자가 최면술사 여인에게 의지를 빼앗겨 간다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "dbb3c78d-cd80-4a16-ba3b-406e61a7cb85",
+   "appeal": "17세기 트란실바니아, 오스만 술탄의 그늘 아래 귀족들의 음모와 사랑이 얽힌다.",
+   "audience_fit": {
+    "child": 0.02,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "dbe1e1a7-e97d-4b3f-9ba1-0cd7febe054e",
+   "appeal": "\"산타는 정말 있나요?\" 여덟 살 소녀의 편지에 신문사가 사설로 답했다.",
+   "audience_fit": {
+    "child": 0.6,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": []
+  }
+ ]
+}

@@ -8,8 +8,18 @@ import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
-export const WORK_DIR = resolve(__dirname, 'work')
-export const CACHE_DIR = join(WORK_DIR, 'cache')
+// --table seed_catalog → library_seed_catalog(청크는 work/seed_catalog/, HTTP 캐시는 공유). 기본 library_books.
+const tIdx = process.argv.findIndex((a) => a === '--table' || a.startsWith('--table='))
+export const TABLE_ARG = tIdx < 0 ? 'books' : process.argv[tIdx].includes('=') ? process.argv[tIdx].split('=')[1] : process.argv[tIdx + 1]
+if (!['books', 'seed_catalog'].includes(TABLE_ARG)) throw new Error(`--table books|seed_catalog (받은 값 ${TABLE_ARG})`)
+export const IS_CATALOG = TABLE_ARG === 'seed_catalog'
+/** 대상 테이블·사망연도 열·메타 열 */
+export const TARGET = IS_CATALOG
+  ? { table: 'library_seed_catalog', meta: 'curation_meta', pubYear: 'published_year' }
+  : { table: 'library_books', meta: 'curation_metadata', pubYear: 'original_publish_year' }
+const BASE_WORK = resolve(__dirname, 'work')
+export const WORK_DIR = IS_CATALOG ? join(BASE_WORK, 'seed_catalog') : BASE_WORK
+export const CACHE_DIR = join(BASE_WORK, 'cache')
 export const EVIDENCE_KEY = 'death_year_evidence'
 export const USER_AGENT = 'Vocaflow-LCP-death-year-backfill/1.0 (public-domain rights research; low-rate, cached; +https://www.mediawiki.org/wiki/API:Etiquette) node-fetch'
 

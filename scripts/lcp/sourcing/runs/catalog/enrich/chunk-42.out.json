@@ -1,0 +1,668 @@
+{
+ "items": [
+  {
+   "id": "31f53ad8-b334-49ea-a126-1b6b8b52df90",
+   "appeal": "갈루는 TV로 퍼레이드를 보고 싶은데 닭들을 지켜야 한다. 닭 대 소녀, 누가 이길까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "321d0920-8c21-467c-9840-379754159df0",
+   "appeal": "책 읽기를 너무 좋아하는 소년. 얼마나 좋아하길래?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "3225d428-623d-437c-82c8-dd732df85991",
+   "appeal": "작은 나뭇잎 하나가 바람을 타고 날아간다. 어디까지 갈까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "32281734-5af3-4c42-b8b1-af28781d4889",
+   "appeal": "작은 식물이 쑥쑥 자란다. 무엇이 필요할까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "323f5c66-89fe-487a-9745-49831f79b5be",
+   "appeal": "엄마는 하루 종일 노래를 불러요. 특히 아기에게!",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "32544c55-0913-4673-ade5-68eb2e79e16f",
+   "appeal": "저녁을 먹기 싫어 입이 없는 척한 소년. 그런데 일이 커지고 만다!",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "32a11bd2-e784-4aaf-8ec1-c0aa9fcd2e3e",
+   "appeal": "\"여름 오후\"라는 짧은 시. 늦여름 나른한 오후의 공기를 여러 목소리로 비교해 듣는다.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.35,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "32a130a0-4b4c-400f-96c4-4e223a865e4a",
+   "appeal": "산책을 나선 소년들이 온갖 새를 발견한다. 어떤 새들일까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "32de725f-3d0a-441b-b5ac-e5966ee9c2b1",
+   "appeal": "뱀과 친구가 되자, 하지만 멀리서! 뱀에 대해 몰랐던 사실들.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "3322e19c-f1b0-452d-af35-9e55cdfed035",
+   "appeal": "새 손전등과 돋보기를 가진 카우시크는 진짜 탐정 같다. 어떤 사건을 풀까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "333f99c9-122e-4301-8c7b-970b27ba4b5f",
+   "appeal": "한 여인이 매년 진주를 보내오는 정체불명의 후원자를 찾아 홈스를 찾는다. 인도의 보물과 네 사람의 서명이 얽힌 사건.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.65,
+    "adult": 0.65
+   },
+   "cautions": [
+    "인종·민족 고정관념",
+    "폭력"
+   ],
+   "known_for": [
+    {
+     "text": "셜록 홈스 장편",
+     "url": "https://en.wikipedia.org/wiki/The_Sign_of_the_Four"
+    }
+   ]
+  },
+  {
+   "id": "338bae97-4c10-47fb-bd85-42bb198cc04e",
+   "appeal": "샬럿, 에밀리, 앤 브론테 자매가 남자 이름으로 처음 함께 낸 시집. 소설가가 되기 전 자매의 목소리.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.5
+   },
+   "cautions": [
+    "방언·고어 문체",
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "33b4ab5f-1034-44ff-9933-26a3c2f9193c",
+   "appeal": "18세기 베네치아의 모험가 카사노바가 직접 쓴 인생. 사기, 연애, 탈출이 이어지는 회고록의 첫 권.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.15,
+    "adult": 0.5
+   },
+   "cautions": [
+    "성적 내용",
+    "매우 긴 분량"
+   ]
+  },
+  {
+   "id": "33cd4ff6-98be-4a2a-87d3-6ca8116c93b5",
+   "appeal": "신이 있다면 인간은 노예다. 아나키스트 바쿠닌이 국가와 종교 권위를 정면으로 공격한다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "33e4efb9-5f57-48e6-87da-92de85bb3d87",
+   "appeal": "배신당해 갤리선 노예로 팔린 영국 귀족이 바다의 해적 왕이 되어 돌아온다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.55,
+    "adult": 0.6
+   },
+   "cautions": [
+    "폭력",
+    "인종·민족 고정관념"
+   ],
+   "known_for": [
+    {
+     "text": "영화화",
+     "url": "https://en.wikipedia.org/wiki/The_Sea_Hawk_(novel)"
+    }
+   ]
+  },
+  {
+   "id": "341e39eb-cbb6-442b-8121-759f5631f55c",
+   "appeal": "봄맞이 청소를 내던진 두더지가 강가로 나간다. 물쥐, 오소리와 함께 사고뭉치 두꺼비를 구하는 이야기.",
+   "audience_fit": {
+    "child": 0.7,
+    "teen": 0.45,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현"
+   ],
+   "known_for": [
+    {
+     "text": "영국 아동문학 고전",
+     "url": "https://en.wikipedia.org/wiki/The_Wind_in_the_Willows"
+    }
+   ]
+  },
+  {
+   "id": "34200197-4e6c-4b38-a5d7-1fdd82068eeb",
+   "appeal": "앤의 마을 에이번리 사람들의 작은 사연들. 오래된 오해와 늦은 사랑이 풀리는 단편 모음.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.55,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "3426125b-f3fe-4e8f-af22-60055606495f",
+   "appeal": "스무 살에 왕이 되어 세계 끝까지 진군한 알렉산드로스. 그의 정복과 성격을 쉽게 풀어 쓴 전기.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.5,
+    "adult": 0.45
+   },
+   "cautions": [
+    "폭력",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "3469fedb-65e8-4820-b8e7-6f588d3b22fe",
+   "appeal": "지조는 열기구가 어떻게 나는지 알아내야 한다. 무엇을 보았을까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "34811c3c-23b2-40a2-b99a-092eda78c5b2",
+   "appeal": "바람을 잡을 수 있을까? 바람을 붙잡는 여러 방법을 찾아보자.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "34a52241-a456-450d-a887-92784c358863",
+   "appeal": "화성 탐사대가 사라진 문명의 글자를 발견한다. 아무 단서도 없는 외계 언어를 어떻게 읽을까?",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "34ae6dae-28f1-4608-a6f6-715187c7db16",
+   "appeal": "빨간 무당벌레들 사이 노란 무당벌레 라라. 라라는 그저 어울리고 싶다.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "350272c0-4193-4f46-8243-6ea7b46a7743",
+   "appeal": "알리프는 우리랑 놀고 싶은데 늘 놀이를 엉망으로 만든다. 같이 놀 방법이 있을까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "351bc5c3-b550-461b-b172-b1bc161e2ec5",
+   "appeal": "할머니 텃밭에서 감자를 가져와야 하는 말루. 그런데 일이 꼬이기 시작한다!",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "351ece49-2934-4455-9bf3-c3eef946b361",
+   "appeal": "청년 에드윈 드루드가 크리스마스 밤에 사라진다. 디킨스가 미완으로 남긴 탓에 범인은 끝내 밝혀지지 않았다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.4,
+    "adult": 0.65
+   },
+   "cautions": [
+    "매우 긴 분량",
+    "낡은 표현"
+   ],
+   "known_for": [
+    {
+     "text": "디킨스 미완성 유작",
+     "url": "https://en.wikipedia.org/wiki/The_Mystery_of_Edwin_Drood"
+    }
+   ]
+  },
+  {
+   "id": "354a3d32-b239-492d-89ee-00f0ddb8aefe",
+   "appeal": "앤이 길버트와 결혼해 바닷가 작은 집에서 새 삶을 시작한다. 이웃들의 사연과 첫 슬픔이 찾아온다.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.55,
+    "adult": 0.55
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "35587832-f70b-4e41-93de-a08b1d9a50bc",
+   "appeal": "병에 걸리지 않으려면 어떻게 깨끗하게 지낼까? 함께 알아보자.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "356494b3-79e5-4467-9011-ff1cdecf5365",
+   "appeal": "차투니가 길 잃은 새끼 고양이를 찾았다. 무엇을 해도 계속 우는데, 어떻게 하지?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "35651125-1a2e-4836-98b1-bbac0e6133c6",
+   "appeal": "머리가 아주 긴 농부 스링게리 스리니바스가 소들을 데리고 간다. 그런데 너무 시끄럽다!",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "356eab4d-9797-4ec5-acb0-68dafd7603fb",
+   "appeal": "2126년, 되살아난 미라 쿠푸가 미래 영국의 정치에 뛰어든다. 『프랑켄슈타인』 직후 나온 초기 SF.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.45
+   },
+   "cautions": [
+    "낡은 표현",
+    "매우 긴 분량"
+   ]
+  },
+  {
+   "id": "357a4aea-bcf5-4447-87ee-faca3fac0fd0",
+   "appeal": "티다네 마을 강이 갑자기 화가 났다. 티다는 그 이유를 알아낼 수 있을까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "357c3a12-cc88-4636-aa40-17753d1efa72",
+   "appeal": "노르부는 아케처럼 절하고 싶은데 아케가 소리친다. 무엇이 잘못됐을까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "35880089-3919-4944-a8ca-9cecd167df22",
+   "appeal": "너무 추워! 추누와 무누는 꽁꽁 언 날 무엇을 할까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "35a279ae-5305-4de9-8015-929d807bd912",
+   "appeal": "엄격한 두 이모 집에 간 수다쟁이 소녀 레베카. 그녀의 상상력이 조용한 마을을 뒤흔든다.",
+   "audience_fit": {
+    "child": 0.6,
+    "teen": 0.55,
+    "adult": 0.35
+   },
+   "cautions": [
+    "낡은 표현"
+   ],
+   "known_for": [
+    {
+     "text": "영화화",
+     "url": "https://en.wikipedia.org/wiki/Rebecca_of_Sunnybrook_Farm"
+    }
+   ]
+  },
+  {
+   "id": "35cf9b27-8d00-46ad-98fb-04b6d191da36",
+   "appeal": "두 소녀가 낙타 인형이 고래처럼 헤엄칠 수 있는지 확인해 보기로 한다!",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "35d10294-a135-419f-b6fe-983a9a9a2848",
+   "appeal": "맥클라우드는 새처럼 날고 싶어 휠체어로 기발한 방법을 찾는다. 구름을 맛볼 수 있을까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "3602d8d8-3bb2-4e4d-80d1-cd5cd205d827",
+   "appeal": "모두가 모두와 싸우는 자연 상태에서 인간은 왜 국가에 복종할까? 홉스의 국가론 앞부분.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.45
+   },
+   "cautions": [
+    "방언·고어 문체",
+    "매우 긴 분량"
+   ],
+   "known_for": [
+    {
+     "text": "정치철학 고전",
+     "url": "https://en.wikipedia.org/wiki/Leviathan_(Hobbes_book)"
+    }
+   ]
+  },
+  {
+   "id": "366f699e-1d5b-4e22-a2f6-c01c03a2d4c7",
+   "appeal": "비눗방울이 사라졌다! 거품 미스터리를 풀어 보자.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "367f92ad-d4e2-4874-a374-e5ef0e60c48d",
+   "appeal": "『거울 나라의 앨리스』 끝에 숨은 시 — 각 행 첫 글자가 실제 앨리스의 이름을 이룬다.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.4,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "368bcf45-fee6-4920-91de-0f409b55e349",
+   "appeal": "아비가 아끼는 인형이 사라졌다. 아비는 어떻게 할까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "369ea61e-87d7-4810-af55-367fc63aa994",
+   "appeal": "불이야! 불이 나면 누가 어떻게 끌까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "36cf0f33-3dcd-4fc5-b5bf-57a8b18859b6",
+   "appeal": "모든 책을 한 곳에 모을 수 있을까? 인터넷 아카이브 설립자가 누구나 쓰는 열린 도서관을 꿈꾼 연설.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "370961f7-89ad-4cab-98b3-405a0e849efb",
+   "appeal": "영국 시인이 대서양 건너 미국에 보내는 짧은 시. 두 나라의 우정을 노래한다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.3,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "370dc720-e0e3-4ae6-9161-e69f7d504556",
+   "appeal": "매튜는 해와 함께 일어났다. 그런데 일어난 건 매튜뿐이다!",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "372b50f4-2955-4cc5-8c27-102efad0fea4",
+   "appeal": "반지는 고고와 정원 가꾸기를, 그중에서도 벌을 좋아한다. 그런데 어느 날 벌들이 사라졌다!",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "374adf2d-23f1-4bbf-be70-1c7ed73a4b70",
+   "appeal": "나폴레옹 전쟁기 영국 시골 마을, 앤을 사이에 둔 나팔수와 그 동생, 허세 가득한 시골 신사의 삼각관계.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.55
+   },
+   "cautions": [
+    "방언·고어 문체",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "375714ea-85b6-412a-8d93-fe208a870de2",
+   "appeal": "똑, 똑, 똑. 물방울이 떨어진다. 어디서 떨어지는 걸까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "37869580-5ea7-494d-97da-7b9af04e6066",
+   "appeal": "안아 달라고 조르는 꼬마, 아빠는 집에 가는 길을 어떻게 해결할까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "37ab73e8-8425-45f6-aa7d-2a62f6f5920c",
+   "appeal": "비토우는 누나가 공부할 때 태블릿만 한다. 아빠가 보여 준 책 속엔 무엇이 있을까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "37bc178a-7969-47c7-a9ce-17eed6597190",
+   "appeal": "재료 몇 개만 있으면 팡팡은 누구든 놀라게 할 수 있다. 숲속 동물들, 조심해!",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "380f8ca0-3473-4a0f-9680-f50f6f1ea08a",
+   "appeal": "200여 년 미국 신문 기사들을 골라 읽는다. 그 시절 사람들이 무엇에 놀라고 분노했는지 엿볼 수 있다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "38269a3f-43c3-44cf-995c-1dad4941b611",
+   "appeal": "처음 기차를 타는 날레디. 어떤 사람들과 함께 타게 될까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "3833f3cc-0dfd-4777-bd3f-beb4c31fec47",
+   "appeal": "그라사 마셸에게는 모든 아이가 책을 사랑하게 하겠다는 꿈이 있었다.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "38619caf-4487-4f70-9384-748fdee92bcc",
+   "appeal": "땔감을 가지러 간 세 친구가 놀다가 어둠 속에서 길을 잃는다. 집에 돌아갈 수 있을까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "38635854-d702-4e60-85f8-4c8e931b05b6",
+   "appeal": "무킬의 피 이야기! 상처에서 피가 나면 몸속에서는 무슨 일이 일어날까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "386682f1-f274-4135-b0d7-d28b0068e34a",
+   "appeal": "까마귀는 예쁘지도, 노래를 잘하지도 않는다. 하지만 까마귀만의 멋진 점이 있다.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "386c6955-8391-4a99-a5f0-48ed444f7f7a",
+   "appeal": "누구나 음악을 만들 수 있어! 붐! 티키! 우바! 티시!",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "3886b6e7-4dab-4593-ad63-85dc78e7f85e",
+   "appeal": "정글 속 모두가 말하는 신비한 장소. 불불리는 그곳을 찾아간다.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "389c4f0a-78c0-4c63-8b9c-c8684f03cb18",
+   "appeal": "새 친구 때문에 자마가 엄마에게 혼날 위기! 진흙투성이 사건을 어떻게 해결할까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  }
+ ]
+}

@@ -309,6 +309,10 @@ manifest(파일) · `storage.objects` · `funnel_events` 셋으로 전부 답한
 
 URL: view=library|collect|review, method=sources|bulk|seed|id|wikibooks|wikisource|openstax|storyweaver. 목록의 q/source/level/status/page/selected도 URL에서 복원한다. 25행씩 표시하고 전체 선택은 현재 페이지만 대상으로 한다. 명시적으로 고른 다른 페이지의 항목은 일괄 선택 수에 남는다. 필터 변경 시 페이지를 초기화하고, 큐 추가 성공 후에는 검색 조건을 해제한 전체 목록으로 돌아간다.
 
+### 추천 시드 › 카탈로그 보기 (2026-12-04)
+
+`method=seed` 탭 위 전환으로 「카탈로그」를 고르면 `library_seed_catalog`(view, SE 그림자 행 제외)를 읽기 전용으로 거른다. `GET /api/admin/library/seed-catalog-browse`(requireAdminApi · service role)가 소스·`genre_norm`·대상(`value.audience_fit[대상] ≥ 0.6`)·권리(`rights.verdict`, 미판정 포함)·인기(`value.popularity.pct` 하한)·보유(`imported_to_books` 또는 `work.owned_book_id`)·제목/저자 검색을 서버에서 적용하고 30행씩 나눈다. 행에는 appeal·cautions·known_for 링크·권리 사유/근거 URL·대표/대체 판본을 보인다. 키 계약은 `lib/library/catalog/contract.ts`, 필터·정규화는 `lib/library/catalog/browse.ts`. 큐 추가 동작은 없다.
+
 ### 작업 라인 — 소싱 요청 (2026-12-04)
 
 「작업 라인」의 세 번째 항목 **소싱 요청**(`line=sourcing`)은 말로 주문한 도서 소싱(`/book-source`) 실행 기록을 읽기 전용으로 보여 준다. 파일 기반 · 새 테이블 없음.
@@ -350,6 +354,7 @@ AdminShell 레이아웃의 requireAdmin · middleware · page.tsx RSC 로딩 · 
 #### 필터
 - 소스 필터 (composite_score 기반 9 카탈로그)
 - 레벨 필터 (V-Level 0-11)
+- 권리 표지 필터 (`curation_metadata.rights_review.action`: 공개 전 숨김 `hide_before_public_launch` / 요청 시 내림 `keep_takedown_on_request` / 표지 없음) — 저자 칸 아래 「권리 표지」 배지. 표지만 있고 노출·상태는 바꾸지 않는다(2026-12-04 사용자 결정 · `scripts/lcp/rights-review/mark.mjs`)
 - 상태 필터 (전체 / 처리 중 / 검토 대기 / 게시됨 / 실패 / 보관됨)
 - 제목/저자 검색
 

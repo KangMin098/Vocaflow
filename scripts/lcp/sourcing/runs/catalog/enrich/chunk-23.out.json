@@ -1,0 +1,757 @@
+{
+ "items": [
+  {
+   "id": "b472e2b8-5137-4bcc-8af2-5f798ff6c49a",
+   "appeal": "비 내리는 라쇼몬 문 아래 굶주린 하인의 선택, 숲속 살인에 엇갈리는 증언 — 진실은 어느 쪽인가.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.55,
+    "adult": 0.65
+   },
+   "cautions": [
+    "폭력",
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ],
+   "known_for": [
+    {
+     "text": "구로사와 영화 「라쇼몽」의 원작",
+     "url": "https://en.wikipedia.org/wiki/Rashomon"
+    }
+   ]
+  },
+  {
+   "id": "b4735f46-76dc-451f-897d-2beb7cafba9a",
+   "appeal": "한 번 보고 직업을 맞히는 홈즈, 붉은 머리 연맹부터 얼룩 띠까지 기묘한 의뢰들.",
+   "audience_fit": {
+    "child": 0.25,
+    "teen": 0.75,
+    "adult": 0.65
+   },
+   "cautions": [
+    "낡은 표현"
+   ],
+   "known_for": [
+    {
+     "text": "수많은 영상화",
+     "url": "https://en.wikipedia.org/wiki/The_Adventures_of_Sherlock_Holmes"
+    }
+   ]
+  },
+  {
+   "id": "b4c1d098-00f2-4130-9d6c-d97ebca79269",
+   "appeal": "왕관이 몇 번이나 주인을 바꾸는 전쟁터, 그 사이에서 리처드는 왕좌를 향한 야심을 키운다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.45
+   },
+   "cautions": [
+    "폭력",
+    "방언·고어 문체"
+   ]
+  },
+  {
+   "id": "b4c26f39-37b3-4de9-bd4e-7f2a5be6e796",
+   "appeal": "시계가 여덟 번 칠 때까지 여덟 사건 — 레닌 공작이 된 뤼팽이 한 여인의 마음을 얻으려 한다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.55,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "b4cd1bfe-8bcb-46d0-a05d-f210323ceb42",
+   "appeal": "사랑하는 이를 시간의 파괴에서 지킬 수 있을까 — 154편의 소네트가 그 질문을 되풀이한다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.55
+   },
+   "cautions": [
+    "방언·고어 문체"
+   ]
+  },
+  {
+   "id": "b4cef2bf-1908-4133-8a82-5dcb091552cc",
+   "appeal": "말 안 듣는 아이들이 끔찍한 벌을 받는 독일어 그림 시 — 과장된 경고가 지금은 섬뜩하게 우습다.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.4,
+    "adult": 0.4
+   },
+   "cautions": [
+    "폭력",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "b4eb2743-80f3-4c70-befd-d0d3c7f50e16",
+   "appeal": "수녀원에서 함께 자란 두 친구, 한 명은 열정적 사랑을, 한 명은 이성적 결혼을 택한다 — 편지로 비교되는 두 삶.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "b533a498-2d61-4678-a652-098a151e8012",
+   "appeal": "트로이를 무너뜨리고 돌아온 왕을 아내는 붉은 융단으로 맞이한다 — 환영인가, 함정인가.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.55
+   },
+   "cautions": [
+    "폭력",
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "b5657d67-e3fe-4015-88c4-a4ec4d08950f",
+   "appeal": "수천 년 뒤 미래로 보내진 남자, 인류가 사라진 세계에서 낯선 지배 종족을 만난다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "b59feebe-eb6e-4ad2-a376-24b7b36b498f",
+   "appeal": "대성당 경내 「낙원」에서 발견된 시신, 젊은 의사와 소녀가 마을의 오랜 비밀을 캐낸다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "b5cd0271-e3fa-4c53-b049-c3437693a87c",
+   "appeal": "혼자 일해 온 전설의 보석 도둑이 사랑 때문에 손을 씻으려 하자 범죄 조직이 그를 쫓기 시작한다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.55
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "b5d777b8-4d94-495f-a66c-fb114266bd5a",
+   "appeal": "주인이 바뀔 때마다 더 굶주리는 소년 라사리요, 살아남으려 맹인과 사제를 속이는 꾀가 늘어난다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.55,
+    "adult": 0.55
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "b61ec2e5-9b9f-4fdc-93fb-e41cf84c77aa",
+   "appeal": "1차대전 참호에서 막 돌아온 젊은 루이스가 쓴 시 — 신과 자연에 대한 분노와 갈망.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "b651a526-7637-44c0-925f-6a31b8428a8e",
+   "appeal": "도박 빚에 쫓겨 런던을 떠난 할아버지와 어린 넬, 그들을 노리는 고리대금업자 퀼프.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.4,
+    "adult": 0.55
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)",
+    "매우 긴 분량"
+   ]
+  },
+  {
+   "id": "b6598052-3b60-4373-8294-167724395eec",
+   "appeal": "에덴동산부터 먼 미래까지, 인간이 300년을 살 수 있다면 무엇이 달라질까 묻는 쇼의 5부작 희곡.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.45
+   },
+   "cautions": [
+    "매우 긴 분량"
+   ]
+  },
+  {
+   "id": "b6ada4fe-c8b0-4b11-bbcb-9c506d7b80d0",
+   "appeal": "남편 행세하며 거짓 소문을 낸 바람둥이, 질투심 많은 남편의 시골 아내 — 체면 뒤의 속셈을 비웃는 희극.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.15,
+    "adult": 0.5
+   },
+   "cautions": [
+    "성적 내용",
+    "방언·고어 문체"
+   ]
+  },
+  {
+   "id": "b6bc5e59-f439-490e-91f9-3bb40bb15306",
+   "appeal": "옆집에서 일어난 살인, 참견 좋아하는 노처녀 아멜리아가 형사보다 먼저 진실에 다가간다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.6
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "b6bd19eb-8b81-4d56-a5f2-82f289e35b26",
+   "appeal": "로마 유적 언덕에서 환상을 본 청년 작가, 런던의 가난 속에서 꿈과 현실의 경계가 무너진다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.25,
+    "adult": 0.5
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "b6e17fc1-f7fb-4a1c-89a6-d3ca7a7a60f1",
+   "appeal": "음악에 사로잡힌 부잣집 아들, 사랑과 예술 중 무엇을 택할까 — 크리스티가 추리 없이 쓴 소설.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.6
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "b71aad37-ea5b-4f9f-b05b-0efd3b2b4724",
+   "appeal": "「군주론」의 저자가 쓴 공화국론 — 로마는 어떻게 자유를 지키고 잃었나.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.15,
+    "adult": 0.45
+   },
+   "cautions": [
+    "매우 긴 분량"
+   ]
+  },
+  {
+   "id": "b71da6ee-2ad4-4e31-8e7e-874b740b23ab",
+   "appeal": "낭독자가 좋아하는 셰익스피어 대사만 골랐다 — 극 전체 없이도 유명한 장면의 말맛을 들어 본다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": [
+    "방언·고어 문체"
+   ]
+  },
+  {
+   "id": "b73d65c9-337f-41e0-a27f-711d299b009f",
+   "appeal": "요람을 흔드는 손이 세상을 다스린다 — 어머니의 힘을 노래한 짧은 찬가.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.4,
+    "adult": 0.4
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "b744aed5-38c7-4568-9cc8-1ed124bd3a6e",
+   "appeal": "스무 편의 짧은 시 모음, 한 편씩 듣다 보면 마음에 남는 시인이 하나쯤 생긴다.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.4,
+    "adult": 0.55
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "b754e3fe-7013-4013-b6aa-a872d1732369",
+   "appeal": "죽은 줄 알았던 이바라가 부유한 보석상 시몬으로 돌아와 식민 정부를 무너뜨릴 계획을 꾸민다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.55
+   },
+   "cautions": [
+    "폭력",
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "b76cd3d6-8cf6-4fcd-aca6-49cd5a003975",
+   "appeal": "스웨덴의 전설과 시골 마을에서 길어 올린 이야기들, 기적과 양심이 한 장면에서 만난다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.4,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "b7a392a4-8608-4bc4-bd78-e702b49b9b2f",
+   "appeal": "늑대에게 길러진 인간 아이 모글리, 호랑이 시어 칸이 그를 노리고 정글의 법칙이 그를 지킨다.",
+   "audience_fit": {
+    "child": 0.7,
+    "teen": 0.6,
+    "adult": 0.45
+   },
+   "cautions": [
+    "폭력",
+    "낡은 표현"
+   ],
+   "known_for": [
+    {
+     "text": "디즈니 애니메이션 원작",
+     "url": "https://en.wikipedia.org/wiki/The_Jungle_Book"
+    }
+   ]
+  },
+  {
+   "id": "b7b3412b-af34-4a0f-959f-e747eae579fd",
+   "appeal": "흑사병을 피해 별장에 모인 열 명이 열흘간 하루 열 편씩 — 웃기고 야하고 잔인한 이야기 백 편.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.25,
+    "adult": 0.55
+   },
+   "cautions": [
+    "성적 내용",
+    "매우 긴 분량"
+   ]
+  },
+  {
+   "id": "b7b68b3f-d855-4b07-9058-88ff2e925f2b",
+   "appeal": "스타일스 저택에서 독살된 부인, 벨기에 피난민 푸아로가 처음으로 회색 뇌세포를 움직인다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.65,
+    "adult": 0.65
+   },
+   "cautions": [],
+   "known_for": [
+    {
+     "text": "푸아로 첫 등장작",
+     "url": "https://en.wikipedia.org/wiki/The_Mysterious_Affair_at_Styles"
+    }
+   ]
+  },
+  {
+   "id": "b7b6f7d5-dd92-461a-aca5-8524c273e09b",
+   "appeal": "\"왕이 되리라\"는 마녀의 한마디, 맥베스는 왕을 죽이고 피는 피를 부른다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.55,
+    "adult": 0.55
+   },
+   "cautions": [
+    "폭력",
+    "방언·고어 문체"
+   ],
+   "known_for": [
+    {
+     "text": "수많은 영화·무대 각색",
+     "url": "https://en.wikipedia.org/wiki/Macbeth"
+    }
+   ]
+  },
+  {
+   "id": "b7effbca-1348-4271-8d88-7e6685411922",
+   "appeal": "왜 꿈을 꾸는가 — 프로이트가 꿈을 무의식으로 가는 길로 읽은 책을 독일어 원문으로.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.05,
+    "adult": 0.35
+   },
+   "cautions": [
+    "매우 긴 분량"
+   ]
+  },
+  {
+   "id": "b7f9500f-dc03-4958-92ba-f2c0c29b9da7",
+   "appeal": "19세기 미국 가정의 요리법과 살림 비결, 옛 부엌이 어떻게 돌아갔는지 엿본다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.2,
+    "adult": 0.45
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "b8293be1-47c6-4d43-9f34-2f45f62ea005",
+   "appeal": "\"나는 너를 사랑하지 않아\" — 그런데 왜 네가 떠나면 슬플까, 부정할수록 드러나는 마음의 시.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "b84ed4d8-14a4-4e42-a814-f8a46c85aa30",
+   "appeal": "독재에 맞서는 웅변가 사브롤라, 혁명과 사랑 사이에서 — 젊은 처칠이 쓴 유일한 소설.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "b87179a1-d941-44ee-909b-2e6647292b18",
+   "appeal": "친구가 결투에서 살해된 날, 앙드레는 복수를 다짐하고 혁명 직전 프랑스에서 광대로 숨어든다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "b8737937-fc95-4c83-9c98-00470bad4e02",
+   "appeal": "영국 농장 마을의 소박한 연애와 계절 — 자연을 사랑한 작가가 그린 시골 풍경.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": [
+    "방언·고어 문체"
+   ]
+  },
+  {
+   "id": "b8a56104-4a8a-48d0-92e8-e4258693eb67",
+   "appeal": "아낌없이 베풀던 부자 티몬, 빈털터리가 되자 친구들이 모두 등을 돌린다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.45
+   },
+   "cautions": [
+    "방언·고어 문체"
+   ]
+  },
+  {
+   "id": "b8bd93f3-548d-4f12-b684-03ec1214ade1",
+   "appeal": "프랑스 여관에서 만난 수수께끼의 백작부인, 젊은 영국 청년은 사라지는 방의 음모에 빠져든다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "b95b1fb7-f7e7-4def-8bfd-f4afed563228",
+   "appeal": "바다 괴물을 쫓던 교수가 잠수함 노틸러스에 포로로 잡히고, 네모 선장과 바닷속을 여행한다.",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.7,
+    "adult": 0.55
+   },
+   "cautions": [
+    "매우 긴 분량"
+   ],
+   "known_for": [
+    {
+     "text": "여러 차례 영화화",
+     "url": "https://en.wikipedia.org/wiki/Twenty_Thousand_Leagues_Under_the_Seas"
+    }
+   ]
+  },
+  {
+   "id": "b96d87bb-3fa3-4a97-a2c1-7f7cf71ba359",
+   "appeal": "미국 목사 시인이 자연과 신앙, 일상의 감사를 노래한 시들.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.3,
+    "adult": 0.45
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "b975ffd3-4ca4-414e-9964-92ecdd8fdc64",
+   "appeal": "순박한 목사 테론이 지적이고 세련된 사람들을 만나며 자신이 깨어난다고 믿지만, 사실은 무너지고 있다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "b9a78484-ce6b-4fda-94d2-4b2d4d3ac4ea",
+   "appeal": "권력의 정점에서 추락하는 울지 추기경과 버림받는 캐서린 왕비, 헨리 8세 궁정의 흥망.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.25,
+    "adult": 0.45
+   },
+   "cautions": [
+    "방언·고어 문체"
+   ]
+  },
+  {
+   "id": "b9c22d90-aef0-4bcc-a09a-abca31936a15",
+   "appeal": "20억 년에 걸친 인류 18종의 흥망을 마지막 인류가 들려준다 — 소설로 쓴 미래사.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.55
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)",
+    "매우 긴 분량"
+   ]
+  },
+  {
+   "id": "ba0ba740-38e0-4a00-b631-8b34a24ae4ae",
+   "appeal": "모두에게 빵이 돌아가는 사회는 가능할까 — 크로포트킨이 그린 상호부조의 경제.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "ba287921-5e02-4767-b9e3-d3f436d371f7",
+   "appeal": "정의를 직접 집행하는 사인조가 스페인 코르도바에서 악당을 쫓는다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "ba2e93b1-3615-46c4-9ae5-ba3ff47a6955",
+   "appeal": "여성이 왜 남성 아래 있어야 하나 — 1869년에 밀이 펼친 평등 논증.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "ba8540b5-3f23-4e26-8b7f-4e708e83b99a",
+   "appeal": "죽은 숙부의 진짜 유언장을 찾은 헨리, 숨겨 두면 재산은 그의 것이지만 양심이 그를 괴롭힌다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "baa666e8-a78e-48bf-a4ad-e3d541d680c7",
+   "appeal": "시카고 빈민가에 집을 열고 이민자 이웃과 함께 산 개혁가의 기록 — 사회복지가 어떻게 시작됐나.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "baa94c64-8281-490c-af90-f3d6edfa7287",
+   "appeal": "아무도 아닌 남자 푸터가 진지하게 써 내려간 일기, 그 진지함이 끝없이 웃긴다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "baaf2753-c075-460b-8e2c-c39e8b0a2556",
+   "appeal": "평생 갈망하던 외투를 마련한 날, 하급 관리의 삶이 바뀐다 — 그리고 사라진 코의 기묘한 사건.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "babb1d8b-f413-4d70-9d16-85bd30bfa2b1",
+   "appeal": "셰익스피어의 소네트와 서사시 — 희곡 밖에서 그가 사랑과 시간에 대해 쓴 운문.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": [
+    "방언·고어 문체",
+    "성적 내용"
+   ]
+  },
+  {
+   "id": "bae83e95-6d90-4c1a-884c-ce650737c982",
+   "appeal": "지상의 부유층과 지하의 노동자로 나뉜 도시, 그 사이에서 로봇 마리아가 깨어난다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.55
+   },
+   "cautions": [],
+   "known_for": [
+    {
+     "text": "프리츠 랑 영화 원작",
+     "url": "https://en.wikipedia.org/wiki/Metropolis_(1927_film)"
+    }
+   ]
+  },
+  {
+   "id": "bb06d6c9-f343-430a-8383-267be330c35a",
+   "appeal": "스무 편의 에세이와 소설이 섞인 모음집, 한 편씩 골라 들으며 취향을 찾아본다.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.45,
+    "adult": 0.55
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "bb0a9a43-6be9-474f-8442-48abc2f247ab",
+   "appeal": "거친 선원 마틴이 상류층 여인에게 반해 독학으로 작가가 되지만, 성공 뒤에 남은 건 공허였다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.65
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "bb1700bb-5a75-48ff-992b-a9a370cae3e2",
+   "appeal": "언덕 동굴에 사는 용이 싸우기 싫어 시를 쓴다면 — 용 퇴치자가 오자 꾸민 가짜 결투.",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.5,
+    "adult": 0.4
+   },
+   "cautions": [],
+   "known_for": [
+    {
+     "text": "디즈니 애니메이션",
+     "url": "https://en.wikipedia.org/wiki/The_Reluctant_Dragon_(1941_film)"
+    }
+   ]
+  },
+  {
+   "id": "bb1c2059-37b0-4562-8248-b6db0913e75b",
+   "appeal": "역사란 무엇이고 역사가는 어떻게 과거를 알아내는가 — 쉬운 영어로 정리한 백과 글.",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.55,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "bb561870-11ef-404e-975d-1db1a2e4656e",
+   "appeal": "꿈은 정말 무의미할까 — 프로이트가 일반 독자를 위해 정리한 꿈 해석 입문.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": [
+    "성적 내용"
+   ]
+  },
+  {
+   "id": "bb810ff6-fcfd-486e-909b-0c66b3a35df6",
+   "appeal": "유럽과 성지를 도는 호화 유람선, 트웨인은 유명 명소 앞에서 감탄 대신 비꼬기를 택한다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": [
+    "인종·민족 고정관념",
+    "매우 긴 분량"
+   ]
+  },
+  {
+   "id": "bb91c90a-9296-47ff-b095-030763bef2f0",
+   "appeal": "모든 지식을 얻으려고 24년에 영혼을 판 학자, 마지막 시간이 다가온다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": [
+    "방언·고어 문체",
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "bbc50886-5fe2-4a15-82d2-d99bca8d9538",
+   "appeal": "미국 대통령 부인이 백악관과 필리핀 시절을 직접 돌아본다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.45
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "bbcce1d4-38cd-4ff6-bc8d-ad65aa3ac1e2",
+   "appeal": "아버지가 전쟁에 간 동안 네 자매는 가난 속에서 각자의 꿈과 사랑을 키워 간다.",
+   "audience_fit": {
+    "child": 0.6,
+    "teen": 0.7,
+    "adult": 0.55
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ],
+   "known_for": [
+    {
+     "text": "여러 차례 영화화",
+     "url": "https://en.wikipedia.org/wiki/Little_Women"
+    }
+   ]
+  }
+ ]
+}

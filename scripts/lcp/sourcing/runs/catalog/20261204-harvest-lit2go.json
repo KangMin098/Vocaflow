@@ -1,0 +1,28 @@
+{
+  "at": "2026-12-04T04:04:22.510Z",
+  "commit": true,
+  "argv": [
+    "--source",
+    "lit2go",
+    "--commit"
+  ],
+  "summary": [
+    {
+      "source": "lit2go",
+      "fetched": 0,
+      "kept": 0,
+      "filtered": {},
+      "nonBookSamples": [],
+      "scopes": {},
+      "errors": [
+        "lit2go:all: Lit2Go listing fetch failed: 500 https://etc.usf.edu/lit2go/books/"
+      ],
+      "inserted": 0,
+      "updated": 0,
+      "same": 0,
+      "changedCols": {},
+      "dead": true,
+      "mode": ""
+    }
+  ]
+}

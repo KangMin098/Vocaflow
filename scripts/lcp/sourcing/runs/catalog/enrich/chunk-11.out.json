@@ -1,0 +1,727 @@
+{
+ "items": [
+  {
+   "id": "50c38658-e6d2-4419-b180-059047b1efe1",
+   "appeal": "외딴 성에 찾아온 아름다운 손님 카르밀라 — 그 뒤로 소녀는 밤마다 기운을 잃는다. 흡혈귀 소설의 원조.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "50dea746-1af7-4acd-8bbe-eaa8ba9f53f2",
+   "appeal": "화가 개러스는 노래하는 여인 제인을 사랑하지만, 그녀는 외모 때문에 청혼을 거절한다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "50f4e854-4ceb-4f65-9c65-6dfb326d7b2f",
+   "appeal": "명문대에 들어간 청년 에이머리는 이름과 사랑을 좇지만 무엇 하나 붙잡지 못한다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "50fbbf9b-5517-4bde-9c84-467cded2f75a",
+   "appeal": "시골 저택에 비행기가 추락하며 낯선 사람들이 모인다. 부모와 자식, 결혼을 두고 끝없는 논쟁.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "517b5dbe-e27c-424a-ab4c-affa09b51e8e",
+   "appeal": "오컬트에 빠진 거구의 마술사가 신부를 노린다. 과학자 친구들은 그를 막을 수 있을까.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "51ca29d1-652e-4238-a9fc-6e5b1183bdeb",
+   "appeal": "이집트 학자가 사라졌다. 미라와 유산 상속 사이에서 법의학 탐정 손다이크가 단서를 찾는다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "51cf498f-8377-4f91-9f3d-0db0652a0407",
+   "appeal": "리비에라 별장에서 부유한 노부인이 살해되고 동반자는 사라졌다. 아노 형사의 수사.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "521378f7-4e0a-47b3-ab6e-853722bd429c",
+   "appeal": "하루치 걱정만 지라는 묵상 글 — 짧은 경건 에세이 모음.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.4
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "522bfad0-fe7b-4ddf-ae75-780acebc2ce4",
+   "appeal": "달밤에 흰옷 입은 여인을 만난 화가 — 그녀는 정신병원에서 탈출한 사람이었다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.7
+   },
+   "cautions": [
+    "매우 긴 분량"
+   ]
+  },
+  {
+   "id": "523d6dec-b873-44f3-9c20-aa305e43e69c",
+   "appeal": "가공의 신 마나유드수샤이가 잠든 동안 작은 신들이 세계를 만들었다 — 처음 보는 신화.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "52b66ad7-8290-45d6-badb-4fbad393fcb2",
+   "appeal": "셔우드 숲의 무법자 로빈 후드와 동료들이 활과 꾀로 탐욕스런 관리를 골탕먹인다.",
+   "audience_fit": {
+    "child": 0.6,
+    "teen": 0.5,
+    "adult": 0.3
+   },
+   "cautions": [
+    "방언·고어 문체"
+   ]
+  },
+  {
+   "id": "52c541ac-eac8-4938-b60d-89159849051f",
+   "appeal": "아테네와 스파르타는 왜 서로를 파멸시켰나 — 권력과 두려움에 대한 현장 기록.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.5
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)",
+    "매우 긴 분량"
+   ]
+  },
+  {
+   "id": "52ca369a-7335-4c59-8ac1-ac9a1c54a7ad",
+   "appeal": "오파르의 금을 찾아 떠난 타잔이 머리를 다쳐 기억을 잃는다.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.6,
+    "adult": 0.4
+   },
+   "cautions": [
+    "폭력",
+    "인종·민족 고정관념"
+   ]
+  },
+  {
+   "id": "52f538a5-aae3-4ef5-873c-e9e68de1dfd3",
+   "appeal": "푸와 친구들에게 새 친구 티거가 온다 — 그리고 크리스토퍼 로빈과의 작별이 다가온다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.4,
+    "adult": 0.4
+   },
+   "cautions": [],
+   "known_for": [
+    {
+     "text": "디즈니 '곰돌이 푸' 원작",
+     "url": "https://en.wikipedia.org/wiki/The_House_at_Pooh_Corner"
+    }
+   ]
+  },
+  {
+   "id": "53045a93-e156-4082-bd9f-c4bcb60d587e",
+   "appeal": "모든 것을 갖춘 부동산업자 배빗 — 그런데 왜 그는 행복하지 않을까.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "5309437b-cae7-44d2-85ef-7065a48139db",
+   "appeal": "스톡홀름의 부유한 가족이 무너져 가는 과정을 지켜본다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.5
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "5310df9d-f8af-44b1-88fc-4c2c7980282c",
+   "appeal": "막스와 모리츠 등 장난꾸러기들의 그림 이야기 — 독일어 운문.",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.3,
+    "adult": 0.3
+   },
+   "cautions": [
+    "폭력",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "53354568-1c7e-4cce-8563-bcd0dc060125",
+   "appeal": "팔리는 글을 쓰는 자와 예술을 고집하는 자 — 런던 문단에서 누가 살아남나.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.6
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "535cc659-b85d-41ef-885f-3e1742890b85",
+   "appeal": "엉성한 결혼법 탓에 원치 않는 남자의 아내가 될 위기에 놓인 여인.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": [
+    "매우 긴 분량"
+   ]
+  },
+  {
+   "id": "53b144cb-2f31-4cd1-9406-b27958d17a9a",
+   "appeal": "회심·신비 체험은 무엇인가 — 종교를 믿음이 아닌 경험으로 분석한 강의.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "53b20a72-b851-4518-bb13-35341d97d71d",
+   "appeal": "작은 마을을 떠나 샌프란시스코로 간 헬렌, 일과 결혼 사이에서 길을 찾는다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "53b7010a-fc50-4c60-a5e6-614a5c2c9dd0",
+   "appeal": "여름방학, 남매들이 보트를 타고 무인도로 — 해적 '아마존'들과 한판 대결.",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.5,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "53cb8344-393c-4861-8249-499b59956ae1",
+   "appeal": "크리스마스 이브, 구두쇠 스크루지에게 세 유령이 찾아온다.",
+   "audience_fit": {
+    "child": 0.6,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": [
+    "낡은 표현"
+   ],
+   "known_for": [
+    {
+     "text": "여러 차례 영화화",
+     "url": "https://en.wikipedia.org/wiki/A_Christmas_Carol"
+    }
+   ]
+  },
+  {
+   "id": "53e8c362-96ea-47c4-b804-593cc1d8aca5",
+   "appeal": "돈 없는 두 청년 토미와 터펜스가 '무엇이든 합니다' 광고를 냈다가 국가 음모에 휘말린다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.7,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "53ec6fdc-69a5-42e9-ac02-f32ac094cef5",
+   "appeal": "수상한 직업만 모인 클럽 — 범죄인 줄 알았던 사건이 기상천외한 직업으로 드러난다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "54377637-689e-41ad-ae6b-2693e7a93d73",
+   "appeal": "안정된 가정을 버리고 그림을 그리겠다며 떠난 남자 — 그는 천재인가 괴물인가.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.7
+   },
+   "cautions": [
+    "성적 내용"
+   ]
+  },
+  {
+   "id": "5447db93-4343-48d9-bf49-1ee6f4811115",
+   "appeal": "민주주의에서 자선과 정의는 어떻게 달라야 하는가 — 빈민가에서 일한 개혁가의 성찰.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "545e42b1-1185-4500-846a-4996a764cc1f",
+   "appeal": "미국 여성 화가가 서태후의 초상을 그리며 청 궁궐에서 보낸 날들.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "54bb06db-8c96-480b-a3be-14d2711ec5fd",
+   "appeal": "감옥 창밖으로 같은 여인을 본 두 사촌 — 우정이 경쟁으로 바뀐다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.4
+   },
+   "cautions": [
+    "방언·고어 문체",
+    "폭력"
+   ]
+  },
+  {
+   "id": "54c2bfe5-7a74-4e59-965e-8b36bbf25eaf",
+   "appeal": "사크족 추장 블랙 호크가 땅을 잃고 전쟁에 이른 과정을 직접 이야기한다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)",
+    "폭력"
+   ]
+  },
+  {
+   "id": "54d04aa8-5e0f-4036-a431-96c6e2924cfc",
+   "appeal": "단편 10편을 골라 읽는 모음집 — 작가와 분위기가 매번 달라진다.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "55047b82-8b2a-4b2d-84bf-ef3708126326",
+   "appeal": "갈라파고스의 핀치와 사육 비둘기 — 생물은 어떻게 변해 왔는가를 증거로 쌓아 간 책.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.5
+   },
+   "cautions": [
+    "매우 긴 분량"
+   ]
+  },
+  {
+   "id": "550541d7-e75a-4583-b411-6f97c1af9d36",
+   "appeal": "핌퍼넬의 도움으로 혁명을 피한 귀족, 그러나 그의 아내가 납치된다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "550d3d50-5ce6-417b-b8e7-96e1393bac80",
+   "appeal": "제우스·아서왕·북유럽 신 — 서양 문학의 바탕이 되는 신화를 한 권에.",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "554a8655-64f0-4589-80f3-8088acc2be24",
+   "appeal": "무인도 트리니다드에 해적 보물이 묻혀 있다는 소문 — 실제로 떠난 탐험 항해.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "554b1e9a-5782-4a47-884c-87c50d0e252c",
+   "appeal": "에레혼을 떠난 남자가 돌아와 보니 자신이 신으로 숭배되고 있다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.4
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "55ecb0e8-88d6-44dc-9593-fc0fb0028deb",
+   "appeal": "1920년대 런던 지식인들이 서로의 생각과 욕망을 맞부딪친다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.5
+   },
+   "cautions": [
+    "성적 내용",
+    "매우 긴 분량"
+   ]
+  },
+  {
+   "id": "55f473e0-f9be-4af1-9dd7-8e4bf0f71514",
+   "appeal": "주인과 개 바산이 매일 걷는 산책길 — 개를 이해하려는 작가의 관찰.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "560b62c7-4987-40ea-8e65-1304c9f64800",
+   "appeal": "아편이 준 황홀과 악몽을 고백한 낭만주의 산문 — 중독의 기록.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.5
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "562e3875-eac5-45a7-a7c4-867f89c102ee",
+   "appeal": "목사의 아내 캔디다에게 젊은 시인이 사랑을 고백한다. 그녀는 누구를 선택할까.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "562e5b0f-d91a-4d98-8d4c-596d4f491b40",
+   "appeal": "사랑하는 여인과 결혼하려면 숙모의 재산 허락이 필요하다 — 재치 대결의 왕정복고 희극.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.4
+   },
+   "cautions": [
+    "방언·고어 문체",
+    "성적 내용"
+   ]
+  },
+  {
+   "id": "5668d6b7-79db-409b-9285-00aa394626bb",
+   "appeal": "동물의 말을 배운 둘리틀 선생이 원숭이들을 구하러 아프리카로 간다.",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.4,
+    "adult": 0.3
+   },
+   "cautions": [
+    "인종·민족 고정관념"
+   ]
+  },
+  {
+   "id": "5671e961-b116-4c37-8217-156c0042f19c",
+   "appeal": "외딴 저택의 가정교사가 아이들 곁에서 유령을 본다 — 정말 유령일까, 그녀의 착각일까.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.7
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ],
+   "known_for": [
+    {
+     "text": "오페라·영화화",
+     "url": "https://en.wikipedia.org/wiki/The_Turn_of_the_Screw"
+    }
+   ]
+  },
+  {
+   "id": "5676fe76-34e5-4319-8fa0-d498fb942930",
+   "appeal": "작은 마을의 채리티가 여름 동안 도시 청년과 사랑에 빠진다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": [
+    "성적 내용"
+   ]
+  },
+  {
+   "id": "5682e101-ec24-496a-bc9e-fb4e03d5418e",
+   "appeal": "친구 빚보증을 선 젊은 목사가 위기에 빠진다 — 바셋셔 연작.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.5
+   },
+   "cautions": [
+    "매우 긴 분량"
+   ]
+  },
+  {
+   "id": "5684ec58-7218-4749-b07b-b4435e6abcbf",
+   "appeal": "콩고강을 거슬러 오른 선원 말로, 그 끝에서 만나는 상아상인 커츠의 정체.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.7
+   },
+   "cautions": [
+    "인종·민족 고정관념",
+    "폭력",
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ],
+   "known_for": [
+    {
+     "text": "현대 영화 '지옥의 묵시록'의 원천",
+     "url": "https://en.wikipedia.org/wiki/Heart_of_Darkness"
+    }
+   ]
+  },
+  {
+   "id": "56870731-59ce-4991-86c9-739d6b6a19f3",
+   "appeal": "바지선에 탄 여인, 소원을 들어주는 원숭이 손 — 섬뜩함과 웃음이 섞인 단편들.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": [
+    "방언·고어 문체"
+   ]
+  },
+  {
+   "id": "5689c574-b46a-4a41-a8a4-7a08c0dd3509",
+   "appeal": "모래 속에서 소원을 들어주는 요정을 찾은 다섯 아이 — 그런데 소원은 늘 엉뚱하게 이루어진다.",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.4,
+    "adult": 0.4
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "56b77fb8-732a-4c03-b3dc-b46e4482cff2",
+   "appeal": "강제 결혼과 진실한 사랑 사이에서 — 18세기 감상주의 희극.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.3
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "56bf1341-9874-4d73-983f-fc6dd4e5dac8",
+   "appeal": "노인 복지원 원장의 높은 봉급이 신문에 공격받는다. 선한 목사는 어떻게 해야 할까.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "57077eb2-d110-4772-b141-1f57761c0448",
+   "appeal": "불가사의한 악당 닥터 니콜라와의 대결 — 빅토리아 시대 모험 스릴러.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": [
+    "인종·민족 고정관념"
+   ]
+  },
+  {
+   "id": "571869c6-37d9-41e8-b339-d88347c1f2f9",
+   "appeal": "트로이 전쟁 중 맹세한 사랑이 하룻밤 만에 배신된다 — 영웅들은 냉소의 대상이 된다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": [
+    "방언·고어 문체",
+    "성적 내용"
+   ]
+  },
+  {
+   "id": "571d9b5c-8799-4cc3-abc6-af1b12903b9a",
+   "appeal": "납치된 아들을 찾아 타잔이 표범·원숭이와 함께 정글을 누빈다.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.6,
+    "adult": 0.4
+   },
+   "cautions": [
+    "폭력",
+    "인종·민족 고정관념"
+   ]
+  },
+  {
+   "id": "572f40c4-d361-4c27-a69e-8dd46f7b34d2",
+   "appeal": "시카고 부부가 상류 사교계에 끼어 보려는 좌충우돌 — 말투 그대로의 유머.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": [
+    "방언·고어 문체"
+   ]
+  },
+  {
+   "id": "577f194e-3245-4020-8910-51607f4f16db",
+   "appeal": "화성 공주가 살아있는 말로 하는 체스 경기장에 갇힌다.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.6,
+    "adult": 0.4
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "579bb55b-b3f3-440d-b689-a8ed55959099",
+   "appeal": "작은 마을 사교계의 여왕 루시아와 그 자리를 노리는 경쟁자들.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "57a35f94-f100-4f57-8298-07e1d61570d4",
+   "appeal": "전쟁 직전 사직한 해리에게 친구들이 비겁의 상징 흰 깃털을 보낸다. 그는 명예를 되찾을 수 있을까.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": [
+    "폭력",
+    "인종·민족 고정관념"
+   ],
+   "known_for": [
+    {
+     "text": "여러 차례 영화화",
+     "url": "https://en.wikipedia.org/wiki/The_Four_Feathers"
+    }
+   ]
+  },
+  {
+   "id": "57d98c37-3691-4ab3-bf6c-7c09b888e190",
+   "appeal": "별장 주인이 서재에서 숨졌다. 손님 중 한 명이 아마추어 탐정으로 나선다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "58177ca2-a4fb-4a6b-b252-dde1217164d6",
+   "appeal": "혁명 러시아를 직접 방문한 러셀이 볼셰비즘을 비판한 논저.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "5833bf54-6899-466f-b41c-cc8e3ca90bfc",
+   "appeal": "돈 때문에 저지른 죄가 다음 죄를 부르는 농촌 가정의 비극.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력",
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  }
+ ]
+}

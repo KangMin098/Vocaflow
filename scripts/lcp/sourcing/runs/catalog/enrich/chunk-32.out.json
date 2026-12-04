@@ -1,0 +1,113 @@
+{
+ "items": [
+  {
+   "id": "fec1196b-f46b-44d9-85d0-e9f4701aeefc",
+   "appeal": "난파선에서 살아남은 두 아이가 섬에서 어른 없이 자라며 사랑을 알게 된다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": [
+    "성적 내용"
+   ]
+  },
+  {
+   "id": "feef3556-4ca1-4340-b4eb-5ed5e25c132a",
+   "appeal": "프랑스와의 전쟁에서 왕은 백작 부인에 대한 욕망과 명예 사이에서 갈등한다. 셰익스피어 공동 집필로 인정된 사극.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.4
+   },
+   "cautions": [
+    "방언·고어 문체",
+    "폭력"
+   ]
+  },
+  {
+   "id": "ff1b0a3b-a22c-4de3-ba98-e632ba21a6f2",
+   "appeal": "율법을 지켜야 구원받는가, 믿음만으로 충분한가 — 바울이 갈라디아 교회에 쓴 격정적인 편지.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "ff3260d5-1c45-46d6-97c2-b9749d829d87",
+   "appeal": "냉전기 미국 SF 작가의 단편들. 기술과 권력 앞에서 인간이 어떤 선택을 하는지 묻는다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "ff5fa4b6-1923-451f-82d6-0fd0094e9069",
+   "appeal": "피어리 탐험대와 함께 북극점에 선 흑인 탐험가 헨슨이 직접 쓴 기록. 개썰매와 얼음 위의 생존.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "ff892faa-9876-4e84-9852-8c62308b92b8",
+   "appeal": "리비에라로 가는 호화 열차 안에서 상속녀가 살해되고 루비가 사라진다. 푸아로가 승객들의 비밀을 추적한다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.7,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "ff9200c4-5387-4af3-bdf4-d25e65bcf9b8",
+   "appeal": "주술사가 지배하는 행성에서 원인 모를 병이 퍼진다. 우주 상인들이 과학과 주술의 대결에 휘말린다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.6,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "ffb461ab-c565-4e42-998b-33ef60b97c70",
+   "appeal": "영국 청년이 아내와 함께 내전의 우루과이를 떠돌며 사랑·전투·우정을 겪는다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "ffbafa76-6bac-4e57-9cc0-1b06fc40172e",
+   "appeal": "바다에서 달이 떠오르지 않은 밤, 마이샤와 날치 우츨리가 빛 하나 없이 달을 찾아 나선다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0
+   },
+   "cautions": []
+  },
+  {
+   "id": "ffd8ee5e-200c-4068-a7b2-19cae8175b02",
+   "appeal": "콜롬비아 산골 저택, 공부하러 떠나야 하는 에프라인과 병을 앓는 사촌 마리아. 시간이 그들의 편이 아니다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  }
+ ]
+}

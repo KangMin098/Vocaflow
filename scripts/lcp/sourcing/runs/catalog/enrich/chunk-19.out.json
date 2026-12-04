@@ -1,0 +1,663 @@
+{
+ "items": [
+  {
+   "id": "92a3d441-c7b0-493c-832a-7c6afa947bfa",
+   "appeal": "장난감 병정을 좋아하던 소년 징크스가 진짜 군인이 되어 전쟁 영웅으로 떠받들어진다 — 그 영광은 진짜일까.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "92aab2c8-a0db-4f4d-8dd9-7fd742276352",
+   "appeal": "할렘의 백인 동네로 이사한 흑인 변호사, 그 사건을 둘러싼 노동자들의 웃음과 계급 풍자.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": [
+    "낡은 표현",
+    "인종·민족 고정관념"
+   ]
+  },
+  {
+   "id": "92b00842-f4ed-455e-b933-da46b6a9c778",
+   "appeal": "노르망디 해안 바위 속 '속 빈 바늘'에 숨겨진 프랑스 왕들의 보물, 소년 탐정이 뤼팽을 쫓는다.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.7,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "92c4a95d-53b4-4272-b682-5eb45bf8c653",
+   "appeal": "여러 시인의 짧은 공개 저작권 시 스무 편을 한자리에서 골라 읽을 수 있다.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "92c96aaf-641a-4ad0-8c87-b1f8e33dee08",
+   "appeal": "단어마다 엉뚱한 뜻풀이를 붙인 장난 사전 — 한 줄짜리 말장난을 넘기며 읽는다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "92ce5d15-617b-4d83-825e-176fd2f2a1b5",
+   "appeal": "한 편씩 길게 이어지는 서사시와 장시 다섯 편을 모은 모음집.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "92e7d524-ff8f-4f1f-b9ae-6df6e4269a9e",
+   "appeal": "세 친구와 개 한 마리의 템스강 보트 여행, 텐트 치기부터 통조림 따기까지 모든 게 엉망이 된다.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.7,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "9376ae8b-94ad-43b7-9c21-993e1fc33bd2",
+   "appeal": "장군의 딸 헤다는 지루한 결혼 생활 속에서 남의 운명을 쥐고 흔들려 한다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.7
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "93bbae94-eb20-44c3-b9d8-c306701e03af",
+   "appeal": "마차 안에서 허세를 떤 청년 한마디가 그의 인생 첫발을 꼬이게 한다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "93f20ad0-74c3-4f6f-bc5b-cdd9c57281bc",
+   "appeal": "브루클린 명문가에서 잇달아 벌어지는 살인, 유산을 노린 자는 누구인가.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "9417323f-3d50-4daf-ba32-e3e1dc202892",
+   "appeal": "태양계로 다가오는 검은 별, 그 위에서 죽어 가는 종족이 지구를 노린다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "94658195-24c9-4ca9-9b3e-ca9cffd93cb6",
+   "appeal": "학교는 삶을 준비하는 곳인가, 삶 그 자체인가 — 민주 사회의 교육을 다시 정의한 듀이의 질문.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "947a5ade-3b5a-4b9a-9948-e57c23bc047b",
+   "appeal": "고아 제인은 손필드 저택의 가정교사가 되지만, 밤마다 다락에서 기묘한 웃음소리가 들린다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.7,
+    "adult": 0.8
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "94faed10-12e5-442d-94e3-120ed9069ef9",
+   "appeal": "어머니를 죽인 오레스테스를 복수의 여신들이 쫓는다 — 피의 복수는 법정에서 끝날 수 있을까.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "955e6c17-3c83-4955-b2a6-601b99618345",
+   "appeal": "인도에서 보낸 흰 코끼리가 사라지자 미국 형사들이 요란하게 수사에 나서지만 엉뚱한 단서만 쌓인다.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.6,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "957ac7f4-50a3-4051-b2a8-3ede097507cb",
+   "appeal": "부모의 사망으로 '이름 없는' 사생아가 되어 유산을 잃은 막달렌, 그녀는 변장하고 복수를 계획한다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.7
+   },
+   "cautions": [
+    "매우 긴 분량"
+   ]
+  },
+  {
+   "id": "95bdf006-d47b-4710-bbea-2c74de61fd0f",
+   "appeal": "노처녀 헬렌이 마차 이동 서점을 덜컥 사들이고 낯선 남자와 시골길 여행을 떠난다.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.6,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "95c85f8c-6370-4581-b5d0-c63449c00d41",
+   "appeal": "여성이 이성을 지녔다면 왜 교육받지 못하는가 — 18세기에 던진 페미니즘의 첫 논증.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "96132e2c-8e4a-4fec-b4c9-88adabd6898b",
+   "appeal": "바다에 떠다니던 통 속에서 시신이 발견되고, 프렌치 경감이 철저한 알리바이 검증에 나선다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "961be3bc-64eb-4075-a2c8-594c34162bb0",
+   "appeal": "프랑스어 짧은 경구시를 여러 낭독자가 각기 읽은 녹음 — 같은 시가 목소리마다 어떻게 다른지 듣는다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "9624cc02-82b5-4131-9af1-8b229d0bfdf2",
+   "appeal": "일상의 사소한 곤란을 과장해 비트는 벤칠리의 유머 에세이 모음.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "962dc6de-811e-452a-b01a-cbb9d0849c24",
+   "appeal": "로봇과 돌연변이, 시간 기계 — 장난기 넘치는 발상으로 반전을 만드는 쿠트너의 SF 단편.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "9631797a-2fff-46f7-8a01-13f043bf590a",
+   "appeal": "스톡홀름의 청년 마르틴은 신앙과 사랑, 예술의 꿈을 차례로 잃어 간다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "9696169d-d254-43a2-9c80-9e95633f4d70",
+   "appeal": "희망봉을 돌아 인도로 간 바스쿠 다 가마의 항해를 신들의 싸움과 함께 노래한 포르투갈 서사시.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.5
+   },
+   "cautions": [
+    "방언·고어 문체"
+   ]
+  },
+  {
+   "id": "96ddaf73-0908-4175-b612-e8133050510c",
+   "appeal": "살해된 백만장자가 남긴 숫자 '813', 누명을 쓴 뤼팽이 유럽을 뒤흔든 음모를 추적한다.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.7,
+    "adult": 0.6
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "971238ad-867e-49b4-95aa-cbbaa8f4def4",
+   "appeal": "드럼과 색소폰이 울부짖는 듯한 리듬 — 재즈를 말로 연주한 샌드버그의 시.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "971cfc13-7fcf-4300-a96f-146fa86eef93",
+   "appeal": "러다이트 폭동이 일어나는 요크셔, 공장주와 두 여인의 운명이 기계 파괴 사건으로 엮인다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": [
+    "매우 긴 분량"
+   ]
+  },
+  {
+   "id": "973f0c01-4d19-47bc-82be-3c86366950cc",
+   "appeal": "숲에서 태어난 새끼 사슴 밤비는 '그'라 불리는 인간의 총소리를 배우며 자란다.",
+   "audience_fit": {
+    "child": 0.6,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "974b5ce9-b919-4fa7-a9c9-08b1afff28e7",
+   "appeal": "네 아이, 네 개의 장난감, 그리고 경주! 누가 가장 먼저 결승선에 닿을까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0
+   },
+   "cautions": []
+  },
+  {
+   "id": "97ae47ae-1974-4804-a92b-8dbb7b069d0a",
+   "appeal": "땅속 깊은 곳에서 '브릴'이라는 힘을 다루는 초인 종족을 만난 인간 — 그들이 지상으로 올라온다면?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "980627ff-9a0b-494b-b2b6-aea3ede936bf",
+   "appeal": "시골 처녀 레이철은 가난한 청년을 사랑하지만, 교회와 가족은 그를 믿지 않는다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "98082d0f-6922-4931-b6ca-5367004b3242",
+   "appeal": "한 통의 배달되지 않은 편지가 살인 사건의 열쇠가 된다 — 미국 최초의 장편 추리소설.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "98318264-8aa8-42f6-a63b-ab91a1d5054d",
+   "appeal": "두 청년이 탄 실험 우주선이 은하 밖으로 날아가 낯선 문명을 만난다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "9852db95-a815-41c5-81ed-2280ab0e1675",
+   "appeal": "초원의 다람쥐·토끼·새들이 서로 꾀를 부리고 도우며 하루를 보내는 짧은 동물 이야기.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "9852eab6-735d-45da-ab6e-0527589aa228",
+   "appeal": "딸들의 아첨에 왕국을 나눠 준 노왕, 진심을 말한 막내를 내쫓은 대가는 폭풍처럼 돌아온다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.7
+   },
+   "cautions": [
+    "폭력",
+    "방언·고어 문체",
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "987e5c67-a6dd-46fa-b09c-6de8552795e9",
+   "appeal": "콜럼버스의 항해를 \"Sail on!\" 한마디로 밀어붙이는 시, 여러 낭독자의 목소리로.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.5,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "98bfa61e-d50a-410c-ab13-985d2b98313e",
+   "appeal": "총알 대신 초콜릿을 들고 다니는 군인이 전쟁 영웅 숭배를 우스꽝스럽게 무너뜨린다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "98cb7726-191d-4339-bc91-66d0b28e2133",
+   "appeal": "'선'과 '악'이라는 말은 어디서 왔을까 — 도덕의 뿌리를 파헤친 니체의 도발.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "98d0ae78-9ba0-4b9a-9d7c-5a4a5d52ff5d",
+   "appeal": "호주 오팔 광산촌, 함께 나눠 온 공동체가 외부 자본의 유혹 앞에 흔들린다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "99330a00-54da-43b6-995c-b1f9459204eb",
+   "appeal": "태평양 유적의 달빛 웅덩이에서 사람을 삼키는 빛나는 존재가 나타난다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": [
+    "인종·민족 고정관념"
+   ]
+  },
+  {
+   "id": "998acb60-f593-4642-8f33-debf1e1b9492",
+   "appeal": "얼굴에 큰 상처를 입고 돌아온 전쟁 영웅, 그를 둘러싼 사람들은 저마다 다른 것을 원한다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.6
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "99987652-d8c9-44a3-b2ff-886fbcd2f87d",
+   "appeal": "아들만을 원한 상인 돔비, 버려진 딸 플로렌스의 사랑을 그는 알아볼 수 있을까.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": [
+    "매우 긴 분량"
+   ]
+  },
+  {
+   "id": "99d3310d-fabf-4c77-90cb-c01709e7f523",
+   "appeal": "가상의 독일 교수의 '옷의 철학'을 해설하는 척하며 인생과 사회를 꼬집는 기묘한 책.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.4
+   },
+   "cautions": [
+    "방언·고어 문체"
+   ]
+  },
+  {
+   "id": "99e445b2-be0d-40af-a367-680c2f29a066",
+   "appeal": "가슴에 붉은 A자를 단 헤스터, 그녀는 아이의 아버지 이름을 끝내 밝히지 않는다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.7
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "99e8536e-d85b-464d-9ddd-d9e9f19e3671",
+   "appeal": "감옥에서 태어나 결혼 다섯 번, 도둑질 12년 — 살아남기 위해 무엇이든 한 여인의 고백.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": [
+    "성적 내용"
+   ]
+  },
+  {
+   "id": "9a0b7d7d-3f3e-4119-bcac-5eca43eb93d1",
+   "appeal": "크리스마스 이브, 구두쇠 스크루지 앞에 죽은 동업자의 유령이 사슬을 끌고 나타난다.",
+   "audience_fit": {
+    "child": 0.6,
+    "teen": 0.8,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "9a1fe999-4bc4-45be-a83a-51cf979a9046",
+   "appeal": "바이야의 펜이 침대 밑으로 굴러들어 갔다! 작은 검은 블록으로 꺼낼 방법이 있을까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0
+   },
+   "cautions": []
+  },
+  {
+   "id": "9a28d391-eab7-4ac6-ac54-2f020e914dda",
+   "appeal": "거의 대화로만 이어지는 작은 학교 이야기, 위선적인 교장들의 말 속에 날이 숨어 있다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "9a4d3998-278b-4f17-b347-8002b22efa9d",
+   "appeal": "여러 시인의 짧은 공개 저작권 시 스무 편을 골라 읽는 모음.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "9a59dd82-4efd-4a39-9eb1-f4e8d7ca29cb",
+   "appeal": "템스강에서 시체를 건지는 사내, 바뀐 신분과 유산 — 디킨스의 마지막 완성 장편.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.6
+   },
+   "cautions": [
+    "매우 긴 분량"
+   ]
+  },
+  {
+   "id": "9a5e9ae2-7b3c-4739-81f2-43d6d50a8d97",
+   "appeal": "내 힘으로 바꿀 수 있는 것과 없는 것을 구분하라 — 노예 출신 철학자의 실전 스토아 강의.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "9ab47b99-4a77-4a06-88f7-cd270c5ddc84",
+   "appeal": "러시아에 투항한 캅카스의 전사 하지 무라트, 두 제국 사이에서 가족을 구하려는 마지막 싸움.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.7
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "9aca6be0-2bb0-43cc-82ab-4b3555ef81d5",
+   "appeal": "변장의 천재 마부제 박사가 최면과 도박으로 베를린을 장악해 간다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "9aeb9a04-b739-4aa2-9152-bcebf837ca47",
+   "appeal": "돈을 모으라는 신의 자비를 받았다는 상인의 일생 — 부와 위선을 꼬집은 풍자.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "9b2f622d-d0e6-4bac-a523-a9664c7e1999",
+   "appeal": "고딕 소설에 빠진 소녀 캐서린은 수도원 저택에서 끔찍한 비밀을 상상하기 시작한다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "9b3e5636-0471-4127-8a54-f8809464211e",
+   "appeal": "시인이 사랑하는 이에게 건네는 짧은 시, 열세 가지 목소리로 다시 읽는다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "9b4c259d-7e08-4fb3-93b2-c198932e0dc8",
+   "appeal": "행진하는 깃발 앞에 모자를 벗자 — 미국 독립기념일을 노래한 짧은 애국시.",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.4,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "9b69a898-38e0-4e50-bf9f-37c9ad706117",
+   "appeal": "누이들이 떠받든 응석받이 오빠, 그를 위해 희생한 세월이 한 가족을 어떻게 바꾸었나.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "9bbe5f21-a2f1-4f03-b2d5-478219973178",
+   "appeal": "반란 누명으로 노예가 된 의사 피터 블러드, 그는 카리브 해의 해적 선장이 된다.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.7,
+    "adult": 0.7
+   },
+   "cautions": [
+    "폭력"
+   ],
+   "known_for": [
+    {
+     "text": "1935년 에롤 플린 주연 영화",
+     "url": "https://en.wikipedia.org/wiki/Captain_Blood_(1935_film)"
+    }
+   ]
+  },
+  {
+   "id": "9bc4fc17-8a3b-47ed-bf8f-02a478ae83f9",
+   "appeal": "구세군 장교 바버라 앞에 군수 재벌 아버지가 나타나 자선 단체에 거액을 내민다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": []
+  }
+ ]
+}

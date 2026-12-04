@@ -1,0 +1,649 @@
+{
+ "items": [
+  {
+   "id": "e17355b4-ccae-468a-982c-8d15f39f0ec2",
+   "appeal": "누나가 아파서 퐁은 엄마를 도와 잠자리를 준비한다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "e176cd0f-f6f8-4587-9c5b-eadd4ab088c2",
+   "appeal": "모험을 사랑해 세계의 꼭대기에 오른 방글라데시 산악인 니샤트 마줌데르 이야기.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "e18007db-fd30-4cc7-86f3-8e3f0adf0840",
+   "appeal": "카이소세는 선생님이 되고 싶지만 여자아이는 학교에 갈 수 없다. 왕국을 바꿀 수 있을까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "e18619da-c84f-4da6-9af8-0fea3bcae25f",
+   "appeal": "배고픈 라니와 발라, 그런데 받은 음식이 마음에 안 든다. 어떻게 할까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "e199f026-5be6-4518-b96f-43113f959cb7",
+   "appeal": "어른들을 지켜보던 꼬마 카라보는 묻는다. \"나는 뭘 하지?\"",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "e2089df5-6c69-4e3e-a920-02c90ad39140",
+   "appeal": "1차 대전 중 리처드 해니가 중동 전체를 들썩일 '녹색 망토'의 예언자 음모를 막으러 적국 독일로 잠입한다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": [
+    "인종·민족 고정관념",
+    "폭력"
+   ]
+  },
+  {
+   "id": "e21082ed-b247-49c4-ae60-c0d074ee7c84",
+   "appeal": "로마는 왜 무너졌나 — 오현제 시대의 정점에서 쇠퇴가 시작되는 대역사서 1권.",
+   "audience_fit": {
+    "child": 0.01,
+    "teen": 0.15,
+    "adult": 0.5
+   },
+   "cautions": [
+    "매우 긴 분량",
+    "방언·고어 문체"
+   ]
+  },
+  {
+   "id": "e2229a35-9033-432b-9aef-978cdbe90aa4",
+   "appeal": "망고를 먹으러 간 쥐와 개구리, 그런데 둘을 먹으려는 손님이 나타났다! 함께 읽는 연극.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "e22b8cb9-8e58-49e5-b7dd-ac32ffd8b502",
+   "appeal": "서로 다른 시인 스무 명의 공유 저작권 시 모음 — 한 편씩 골라 읽기 좋다.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "e2585541-7562-4719-9871-d5f2d9fa8281",
+   "appeal": "화려한 가든파티 날, 이웃 노동자의 죽음 소식이 들려온다. 계급과 삶의 균열을 비추는 맨스필드 단편집.",
+   "audience_fit": {
+    "child": 0.02,
+    "teen": 0.5,
+    "adult": 0.7
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "e26044e7-74dd-4226-a287-48ac99cd1085",
+   "appeal": "올웨투가 마법의 문을 열자 모험이 시작된다!",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "e27d3899-e6ce-45f0-8e2b-9bb74a6e8d58",
+   "appeal": "바닷가에서 심심하던 라딘카가 새 친구 엠마를 만난다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "e2857314-7748-4252-8c20-c702d7799fd2",
+   "appeal": "열심히 하면 결과가 따라온다 — 노력에 관한 짧은 그림책.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "e2bdee92-46e4-44d1-9b13-d67da0a1188a",
+   "appeal": "엄마 왜가리가 도움이 필요할 때 룽길레가 나선다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "e2eff147-9d76-4a24-b42b-e840e8265a04",
+   "appeal": "총에 맞은 부자 과부, 반지 낀 손 하나만 목격됐다. 탐정 그라이스가 엇갈린 증언을 파고든다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "e308e4c4-2d89-4483-9e44-6b1990ddb792",
+   "appeal": "그리스도가 만물의 중심이라며 철학과 규율에 흔들리는 교회를 다독이는 바울의 편지.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.2,
+    "adult": 0.4
+   },
+   "cautions": [
+    "방언·고어 문체"
+   ]
+  },
+  {
+   "id": "e3097fc7-010d-4eb0-b98b-27ee7b5def80",
+   "appeal": "감옥에서 쓴 편지인데 '기뻐하라'를 거듭 말한다. 바울이 빌립보 교회에 보낸 감사 편지.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.2,
+    "adult": 0.4
+   },
+   "cautions": [
+    "방언·고어 문체"
+   ]
+  },
+  {
+   "id": "e32d3bb4-e42e-4718-b29f-72c11fe1a59e",
+   "appeal": "비투가 알록달록 공을 잃어버렸다. 동물들이 찾아 줄 수 있을까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "e339d30b-e292-493b-9019-5ee0a61e8974",
+   "appeal": "가난한 베키 샤프는 미모와 꾀만으로 상류사회 사다리를 오른다. '영웅 없는 소설'의 신랄한 풍자.",
+   "audience_fit": {
+    "child": 0.01,
+    "teen": 0.4,
+    "adult": 0.7
+   },
+   "cautions": [
+    "매우 긴 분량"
+   ],
+   "known_for": [
+    {
+     "text": "여러 차례 영화·드라마화",
+     "url": "https://en.wikipedia.org/wiki/Vanity_Fair_(novel)"
+    }
+   ]
+  },
+  {
+   "id": "e34668ab-70f3-4205-9c3c-040aeed5077a",
+   "appeal": "의사 놀이를 좋아하는 비타, 그런데 진짜로 누가 다쳤다!",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "e38bf4c6-9bcf-4869-b355-b1a72226582c",
+   "appeal": "참호 속 병사가 떠올린 '나의 성모' — 사실은 거리의 여인이었다는 짧은 반전 시.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": [
+    "성적 내용"
+   ]
+  },
+  {
+   "id": "e38ef6b2-c297-4acd-a62e-0b0ce231b5b1",
+   "appeal": "'마음이 모든 것을 앞선다' — 부처의 가르침을 423개의 짧은 게송으로 엮은 경전.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.4,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "e3c41c8f-3429-45b2-8183-3fe0475a3d79",
+   "appeal": "빗방울 토네는 저 아래 땅에 뭐가 있을지 궁금하다. 친구와 함께 뛰어내릴까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "e3cfcae0-724b-4c80-9d93-f84d18b2f5f2",
+   "appeal": "토끼는 어떻게 사자를 속이고 살아남았을까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "e3dec675-22b7-4bcd-8f08-1f3e86608d85",
+   "appeal": "별 아래서 자는 걸 좋아하는 타라, 별을 찾아 신나는 여행을 떠난다!",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "e403e5a7-28f3-4f50-b0dd-d2eab16886eb",
+   "appeal": "강아지가 어느 날 고양이처럼 야옹 하고 울어 봤다. 왜 그랬을까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "e408c414-ecf0-4f4b-a507-f092de4e803f",
+   "appeal": "나의 친구들을 소개할게! 타밀어로 된 짧은 그림책.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "e4090eee-8ed6-454d-a571-7aa1f3bee2e8",
+   "appeal": "아일랜드 소년 스티븐이 종교·가족·조국의 그물을 하나씩 끊고 예술가가 되기로 결심하기까지.",
+   "audience_fit": {
+    "child": 0.01,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ],
+   "known_for": [
+    {
+     "text": "조이스의 첫 장편",
+     "url": "https://en.wikipedia.org/wiki/A_Portrait_of_the_Artist_as_a_Young_Man"
+    }
+   ]
+  },
+  {
+   "id": "e410f463-099f-4aca-9c90-7b4a6523450b",
+   "appeal": "친구가 되려고 똑같을 필요는 없다! 아주 다른 두 아이가 신기한 동물을 만난다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "e41e9055-a545-4ad3-8bae-8af7edb27552",
+   "appeal": "격리 기간 동안 이만은 하루를 어떻게 채울까? 창밖의 변화를 지켜보자.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "e43f6ad3-97b5-44d2-aea6-23b63efa10c4",
+   "appeal": "겨울에 돌모, 팔모 자매와 동물들이 추위에 떤다. 해 엄마가 들어 줄까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "e4439b9a-378f-45a4-849e-284a733d43d7",
+   "appeal": "이웃에게 못되게 굴던 소녀, 이웃이 떠나자 마음이 이상해진다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "e44711fe-6e00-44c8-af8a-3dc1a3c01cac",
+   "appeal": "친구가 되려고 똑같을 필요는 없다! 아주 다른 두 아이가 신기한 동물을 만난다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "e4507479-4873-4cfa-9c10-e7fdfc865083",
+   "appeal": "아기 거북들이 알을 깨고 나왔다! 바다로 가는 길을 따라가 보자.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "e45c76d8-4b6d-4ebb-a7fb-788abd7625ae",
+   "appeal": "말라르의 큰 집에는 무엇이 있을까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "e46ad5d1-a1fb-4190-b73f-c236bbd1c62d",
+   "appeal": "'보라색 소는 본 적도 없고 보고 싶지도 않다' — 네 줄짜리 유명한 넌센스 시.",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "e48f64fc-0eb9-4820-918e-3e24c43b8c6f",
+   "appeal": "커피에 소금을 넣고 해결책을 못 찾는 피터킨 가족, 결국 '보스턴 부인'에게 묻는다. 엉뚱한 가족 소동극.",
+   "audience_fit": {
+    "child": 0.7,
+    "teen": 0.4,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "e4a0fbe4-d0bd-4598-b38f-0c8a442bc494",
+   "appeal": "음악을 들을 수 없는 멘타리, 진동을 느끼며 춤을 배운다!",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "e4ba4d19-8ef3-4cfe-9bc6-6c178d5fd862",
+   "appeal": "생일 파티가 끝나고 선물을 열어 본 소년, 신나는 선물을 발견한다!",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "e4da6fa3-b7d3-4aee-a0f2-1a473217cd7a",
+   "appeal": "양지는 친구에게 말도 없이 시골 이모 댁에 갔다. 친구가 보고 싶다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "e4e2b9df-f1b0-40d4-94eb-bda892dd2c9c",
+   "appeal": "다람쥐는 욕심쟁이가 아니야! 나눔에 관한 짧은 그림책.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "e53ee994-ca47-43fb-991d-9e300e1b729d",
+   "appeal": "눈보라 속에 길을 잃은 지주와 하인, 얼어 가는 밤에 지주는 마지막 선택을 한다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.5,
+    "adult": 0.7
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "e54c4c66-3075-4e3d-902a-0abe39757640",
+   "appeal": "드래곤은 왜 맨날 다 망칠까? 릴리와 티나마가 드래곤을 쫓아간다!",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "e574e087-ec94-4079-935c-ccaf7cdde5c3",
+   "appeal": "꿀벌은 왜 윙윙거릴까? 몽골 옛이야기 속에 답이 있다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "e5750acf-24eb-41a5-8b97-bdd792e58715",
+   "appeal": "'바른 길 학교'에서는 모든 걸 바르게만 해야 한다. 정말 그게 좋을까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "e57daff4-b8f3-416c-a945-259f079e588e",
+   "appeal": "도깨비, 영리한 농부, 얄궂은 결말 — 교훈과 비꼼이 섞인 체코 민담 23편.",
+   "audience_fit": {
+    "child": 0.6,
+    "teen": 0.5,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "e5866a3a-bcac-45ac-a663-6c6df86c9f00",
+   "appeal": "낙타가 온다! 힌디어 시인 프라야그 슈클라의 동시 모음.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "e5c14570-f0a4-44b3-8b66-94a48ce9da87",
+   "appeal": "아기 때 사고로 걷지 못하게 된 왕자가 탑에 갇힌다. 그에게 하늘을 나는 망토가 생긴다.",
+   "audience_fit": {
+    "child": 0.7,
+    "teen": 0.4,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "e5e8205c-b230-4f9e-919a-3c7a4c595da8",
+   "appeal": "아기 동생이 좋아하는 바틱 담요를 찾아라! 바유는 찾을 수 있을까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "e5eb27b8-7f3d-47df-82ee-b16406d38a0a",
+   "appeal": "남북전쟁 첫 대규모 전투를 남군 지휘관이 직접 쓴 회고 — 이긴 쪽 장군의 눈으로 본 불런.",
+   "audience_fit": {
+    "child": 0.01,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력",
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "e6031b4b-d7d7-417f-ba9b-3c6495349815",
+   "appeal": "밤마다 큰 새가 벌레를 잡으러 내려온다. 무서운 벌레들은 거대한 확성기를 생각해 낸다!",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "e6225407-10b5-471b-a792-1420abd923d9",
+   "appeal": "달을 향해 쏘아 올린 포탄 안의 세 사람, 궤도를 벗어나 달을 한 바퀴 돌게 된다. 무사히 돌아올 수 있을까?",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "e63202d3-5dbf-44b1-8962-ef9025431a24",
+   "appeal": "'고블린이 잡아간다!' — 미국 중서부 아이들의 사투리로 쓴 리듬감 있는 동시 모음.",
+   "audience_fit": {
+    "child": 0.6,
+    "teen": 0.3,
+    "adult": 0.3
+   },
+   "cautions": [
+    "방언·고어 문체"
+   ]
+  },
+  {
+   "id": "e640cda5-c198-4ae2-bbdf-73bd310fb76e",
+   "appeal": "지성파 슐레겔 자매와 실리파 윌콕스 가문이 한 시골집 '하워즈 엔드'를 두고 얽힌다. '오직 연결하라'.",
+   "audience_fit": {
+    "child": 0.01,
+    "teen": 0.3,
+    "adult": 0.7
+   },
+   "cautions": [],
+   "known_for": [
+    {
+     "text": "1992년 영화화",
+     "url": "https://en.wikipedia.org/wiki/Howards_End"
+    }
+   ]
+  },
+  {
+   "id": "e6473c09-5e83-4c45-83a7-a69e4c15e0b8",
+   "appeal": "어르신들을 공경하는 마음을 담은 짧은 그림책.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "e686d61e-ce5d-4195-8878-80046a75b6de",
+   "appeal": "오래된 스트라디바리우스로 한 곡을 연주할 때마다 방 안에 낯선 존재가 나타난다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "e6ae0695-618a-4ddb-8ab5-39b44ef6a299",
+   "appeal": "고고의 새장이 비었다! 토토를 도와 고고를 찾아 줄래?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "e6f62170-2be3-48a8-a026-d59d59d88ab2",
+   "appeal": "\"자유가 아니면 죽음을 달라!\" 미국 독립 전쟁 직전 버지니아 의회를 움직인 연설.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "e7076034-23c0-4458-9282-e095d3ff681f",
+   "appeal": "아빠가 가져온 상자, 시시해 보였는데 친구들이 놀러 오자…",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "e72f7c01-95d3-4c9c-bd10-9add4499f4c6",
+   "appeal": "할아버지와 네팔의 수도 카트만두를 여행하는 노르부, 무엇을 보게 될까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  }
+ ]
+}

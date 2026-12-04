@@ -1,0 +1,685 @@
+{
+ "items": [
+  {
+   "id": "2d16763e-1718-4918-840c-66e803dffca7",
+   "appeal": "형의 신발을 신어 본 동생이 깜짝 놀란다. 이 신발엔 무슨 비밀이 있을까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "2d2076e4-e5e3-4b1a-a311-42dc81d34201",
+   "appeal": "요정의 사랑 묘약이 뒤죽박죽 뿌려지자, 숲속 네 연인이 엉뚱한 상대에게 반한다. 셰익스피어의 한여름 밤 소동극.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.6,
+    "adult": 0.65
+   },
+   "cautions": [
+    "방언·고어 문체"
+   ],
+   "known_for": [
+    {
+     "text": "셰익스피어 대표 희극",
+     "url": "https://en.wikipedia.org/wiki/A_Midsummer_Night%27s_Dream"
+    }
+   ]
+  },
+  {
+   "id": "2d530b29-b052-476b-9318-452c76895d68",
+   "appeal": "나쁜 마녀가 빗자루를 얼음 벌판으로 쫓아냈다. 그런데 빗자루가 그곳에서 뭔가를 발견한다!",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "2d55d8a0-f4a7-40c8-8c3d-0c868514f73a",
+   "appeal": "핀투가 파이(π)를 찾았다고? 동그라미 속 신기한 숫자를 따라가 보자.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "2d6d6535-807d-43ea-aa1c-0ddad41a27ca",
+   "appeal": "생일 파티가 열린다! 누가 오고 무슨 일이 벌어질까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "2d8aafd1-1c4d-4cba-a1eb-c8b9f53cee95",
+   "appeal": "할머니 가방에 뭐가 들었을까? 마리우는 알록달록 과일과 채소를 맞힐 수 있을까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "2d8cf0d3-5a2d-4188-897c-2a6671bc5902",
+   "appeal": "생선을 굽고, 찌고, 튀기는 100여 년 전 요리법. 그 시절 부엌을 엿보는 레시피 모음.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.4
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "2db90486-403d-4197-9f05-c43753a1e4f7",
+   "appeal": "케오나는 계속 학교에 다니고 싶지만 엄마는 학비를 낼 수 없다. 케오나는 길을 찾을 수 있을까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "2dff8a1d-4432-4506-8e20-8c0a010fef7d",
+   "appeal": "지그재그 철도를 타고 도착한 루타바가 나라에선 무엇이든 엉뚱하다. 샌드버그가 딸들에게 들려준 말놀이 동화.",
+   "audience_fit": {
+    "child": 0.7,
+    "teen": 0.35,
+    "adult": 0.35
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "2e173e1a-3592-4e3e-aa33-581ad54b4f8a",
+   "appeal": "델리의 꽉 막힌 도로에서 오토릭샤가 마법을 느낀다. 하늘로 날아오를까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "2e20a913-5900-427d-8848-76ecdcc48357",
+   "appeal": "읽는 사람을 미치게 한다는 희곡 『노란 옷의 왕』. 그 그림자가 드리운 기묘한 단편들의 후반부.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.55
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "2e3573a0-21c3-45ca-88f1-0b22cca3e1a2",
+   "appeal": "닭과 노래기는 늘 경쟁하는 친구. 어느 날 닭이 아프면서 일이 생긴다.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "2e48fb94-0a3f-459a-a146-59aba301f4c9",
+   "appeal": "병아리 두 마리가 벌레 한 마리를 찾았다. 나눠 먹을 수 있을까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "2e545b71-9e3e-48c2-951f-024266cc61d7",
+   "appeal": "삶은 달걀? 스크램블? 프라이? 루주코는 달걀을 어떻게 먹고 싶을까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "2e7cb574-a52f-427f-aca8-85cbab5353cc",
+   "appeal": "불붙은 화물을 실은 배가 대서양 한가운데서 침몰한다. 뗏목 위 생존자들은 굶주림과 서로를 견뎌야 한다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.5,
+    "adult": 0.55
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)",
+    "폭력"
+   ]
+  },
+  {
+   "id": "2e9b741b-a117-4581-b59d-8f34b5bf65a2",
+   "appeal": "나무는 왜 필요할까? 나무의 어떤 부분으로 물건을 만들까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "2ea8d6db-e32a-432f-989f-18484a0cdd4f",
+   "appeal": "다와 사는 누구를 만나러 가고 싶을까? 함께 무엇을 할까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "2ed0e351-fe41-4b9c-9e50-5215ee155a11",
+   "appeal": "누가 우리 선생님이 될까 걱정하는 소년. 아빠의 대답은 놀랍다.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "2ed54b0a-26a2-4cdd-bb0d-88d842e55dc7",
+   "appeal": "북을 가진 소년이 나누고 또 나눈다. 친절이 돌고 돌아 어디로 갈까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "2ee4b9ba-b45c-4668-a57a-fd6131d7ccc2",
+   "appeal": "학교 종이 울리면 신나는 일이 시작된다! 할아버지와 파티마는 다음엔 뭘 할까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "2eec1a8a-d362-46fa-9c53-011cdbdc37bb",
+   "appeal": "정글 행성 주말라 어딘가에 숨은 한 남자를 다른 사람으로 바꿔치기하려는 음모. 노턴의 짧은 SF 모험.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.55,
+    "adult": 0.45
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "2ef75f4a-8872-4525-af45-1f2c9e695ac8",
+   "appeal": "공연 날이 다가올수록 미흘라리는 점점 떨린다. 무대에서 춤출 수 있을까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "2efe4d36-0f64-444f-b8b2-641619ec24c2",
+   "appeal": "『제비호와 아마존호』의 랜섬이 직접 만든 작은 배로 발트해를 항해한다. 실제 항해 일지 같은 여행기.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "2efeea93-d509-4b44-ac1c-361842e17147",
+   "appeal": "디킨스가 아이들에게 들려주는 영국사. 왕과 전쟁 이야기를 생생하고 거침없는 평가와 함께.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.4,
+    "adult": 0.4
+   },
+   "cautions": [
+    "낡은 표현",
+    "폭력",
+    "매우 긴 분량"
+   ]
+  },
+  {
+   "id": "2f54196b-c4a6-4666-88d7-89d5ba8a6b23",
+   "appeal": "전쟁을 영원히 끝낼 조약은 가능할까? 칸트가 국가들 사이의 평화 조건을 조목조목 설계한다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.5
+   },
+   "cautions": [],
+   "known_for": [
+    {
+     "text": "국제정치 사상 고전",
+     "url": "https://en.wikipedia.org/wiki/Perpetual_peace"
+    }
+   ]
+  },
+  {
+   "id": "2f7f5907-ea52-4cae-86bf-4fa2291d1d88",
+   "appeal": "익숙한 곳을 떠나기가 무서운 엘사. 그래도 골을 넣을 수 있을까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "2f805eb6-ab7e-4dab-8de9-2ab999259d24",
+   "appeal": "숲에서 길을 잃은 왕자, 그 뒤를 호랑이가 쫓는다. 왕자는 어떻게 할까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "2f882cab-07b4-42cd-bbf7-ebd48c37a30e",
+   "appeal": "화성의 공주 투비아가 납치된다. 카터의 아들이 사막과 유령 궁수들의 도시를 지나 그녀를 쫓는다.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.6,
+    "adult": 0.45
+   },
+   "cautions": [
+    "폭력",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "2fa3eb38-fca7-4945-978f-c594b2570000",
+   "appeal": "잃어버린 것을 찾는 꼬마. 찾고 나니 무슨 일이 생길까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "2fb529b1-100f-4bdd-84f6-e6c1b99c0843",
+   "appeal": "은성 경주마 실종, 그리고 라이헨바흐 폭포에서의 마지막 대결. 홈스의 두 번째 단편집.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.65,
+    "adult": 0.65
+   },
+   "cautions": [
+    "폭력"
+   ],
+   "known_for": [
+    {
+     "text": "셜록 홈스 단편집",
+     "url": "https://en.wikipedia.org/wiki/The_Memoirs_of_Sherlock_Holmes"
+    }
+   ]
+  },
+  {
+   "id": "2fcd436c-2869-4e6a-b8b0-0b020cc52da9",
+   "appeal": "케이크를 훔친 꼬마 생쥐가 덤으로 교훈까지 얻는다!",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "2fd1dcb5-4bcf-4d68-a757-c70117217371",
+   "appeal": "건기가 오면 지휘자 팡풍이 숲의 연주자들을 모은다. 어떤 음악회가 열릴까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "2fee5d7a-48b3-4c82-a7d0-816796a59a1f",
+   "appeal": "사비오가 딱 맞는 각도를 찾는다! 주변에서 각도를 찾아볼까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "2ff54083-8456-4811-a023-2a1b912d885c",
+   "appeal": "카르파티아 산맥 깊은 숲, 오래된 가문들 사이의 원한과 사랑. 헝가리 작가 요카이의 낭만 소설.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.45
+   },
+   "cautions": [
+    "낡은 표현",
+    "폭력"
+   ]
+  },
+  {
+   "id": "30032352-2e88-41aa-9fe5-e8ad01ba76c4",
+   "appeal": "조 마치가 운영하는 플럼필드 학교에 말썽꾸러기 소년들이 모여든다. 『작은 아씨들』 그 후 이야기.",
+   "audience_fit": {
+    "child": 0.6,
+    "teen": 0.55,
+    "adult": 0.4
+   },
+   "cautions": [
+    "낡은 표현"
+   ],
+   "known_for": [
+    {
+     "text": "『작은 아씨들』 속편",
+     "url": "https://en.wikipedia.org/wiki/Little_Men"
+    }
+   ]
+  },
+  {
+   "id": "30118d30-2ccf-4a28-b30c-958f17bcf1af",
+   "appeal": "\"죽 좀 더 주세요.\" 구빈원 고아 올리버가 런던 소매치기 소굴에 빠져든다.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": [
+    "인종·민족 고정관념",
+    "폭력",
+    "낡은 표현"
+   ],
+   "known_for": [
+    {
+     "text": "뮤지컬·영화화",
+     "url": "https://en.wikipedia.org/wiki/Oliver_Twist"
+    }
+   ]
+  },
+  {
+   "id": "3019893d-5e67-4b2d-bf4a-1898a2a44836",
+   "appeal": "형이 요즘 놀고 싶어 하지 않는다. 혹시 새 휴대폰 때문일까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "303f0f82-9e0a-496e-a9b3-94ff155c8179",
+   "appeal": "엄마 염소가 새끼 둘을 낳았다! 새끼 염소들은 무엇을 할까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "304576c3-c5a8-44ce-98e0-27069dcaee92",
+   "appeal": "소니아가 커피가 어떻게 만들어지는지 알려 준다. 왜 파푸아뉴기니 커피가 최고일까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "304c927a-f045-4592-ae32-d3aa0b3e47e5",
+   "appeal": "저녁이 되면 이야기꾼이 찾아온다. 오늘 밤엔 어떤 이야기를 들려줄까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "306f081c-5550-4280-a99e-8ecda870f77c",
+   "appeal": "옥수수밭과 대평원, 그리고 전쟁의 그림자. 샌드버그가 미국 중서부의 삶을 노래한 시집.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.55
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "30888782-4594-4657-89ec-d8a05a241f52",
+   "appeal": "쉿! 시미가 듣고 있다. 시미 귀에는 어떤 소리가 들릴까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "308d7bb9-1cf4-4343-a181-77b6aeae402c",
+   "appeal": "배고픈 사미르! 아빠의 힌트만 듣고 음식을 맞힐 수 있을까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "309d5217-d70a-48b6-a199-0c99d6eebf4f",
+   "appeal": "새 도로가 생기면 날개 흰개미들은 어떻게 될까? 차판시는 걱정하지만 흰개미에게도 계획이 있다.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "30be836f-ae77-45d3-a880-0312629b11b3",
+   "appeal": "모래 구덩이에서 소원을 들어주는 괴물을 찾은 다섯 아이. 그런데 소원은 해가 지면 사라지고 늘 엉망이 된다.",
+   "audience_fit": {
+    "child": 0.7,
+    "teen": 0.45,
+    "adult": 0.35
+   },
+   "cautions": [
+    "낡은 표현",
+    "인종·민족 고정관념"
+   ],
+   "known_for": [
+    {
+     "text": "영국 아동 판타지 고전",
+     "url": "https://en.wikipedia.org/wiki/Five_Children_and_It"
+    }
+   ]
+  },
+  {
+   "id": "30c83155-48e1-4326-a71b-91b446e71a76",
+   "appeal": "동물 왕국에 물이 없다! 왕이 회의를 열자 토끼가 꾀를 낸다.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "30e85a61-9d23-4935-86bb-c282bc284377",
+   "appeal": "위기에 빠진 시로를 친구들이 구하러 온다! 어떻게 해냈을까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "30f2659c-7e95-4c55-b070-20ae797ead46",
+   "appeal": "빨리 크고 싶은 라요. 할머니와 심은 대나무 씨앗처럼 자라는 데는 시간이 걸린다.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "30ff2312-e8d8-4f97-9657-8cfc549685f5",
+   "appeal": "졸리지 않은 강아지 틴쿠가 밤에 몰래 밖으로 나간다. 무엇을 만날까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "311a4201-febd-467b-9f16-fe2529bd9db2",
+   "appeal": "아나벨은 소원 언덕에서 멋진 소원을 빈다. 소원을 이룰 만큼 용감할까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "311b0a4e-4e81-4cc0-8702-d619f29d7a5a",
+   "appeal": "고추 한 개가 세계를 돌았다고? 고추가 어떻게 우리 식탁에 왔는지 따라가 보자.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "312140ca-3acb-41ff-a030-4cdcee20344f",
+   "appeal": "폭풍에 휩쓸린 도로시가 닭 빌리나와 함께 에브 나라에 닿는다. 놈 왕에게 갇힌 왕족을 구할 수 있을까? 배역별 낭독판.",
+   "audience_fit": {
+    "child": 0.7,
+    "teen": 0.4,
+    "adult": 0.2
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "312e1ab2-a5b8-4f21-bd38-f9139a4acc69",
+   "appeal": "집안이 기울자 바스터블 남매가 보물을 찾아 나선다. 엉뚱한 계획마다 사고가 터진다.",
+   "audience_fit": {
+    "child": 0.65,
+    "teen": 0.45,
+    "adult": 0.35
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "31372f00-73f3-4416-b523-babc49011794",
+   "appeal": "난디는 세상에 대해 이상한 걸 잔뜩 궁금해한다. 만약… 이라면?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "3149aaf3-da48-4f0a-8e7c-30f80465b2e4",
+   "appeal": "누나, 해는 밤에 어디로 가? 질문이 끝없는 동생과 대답하는 누나.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "316e8d2c-86e7-4205-be64-d5566a900c36",
+   "appeal": "잭이 얻은 마법의 포도씨. 땅에 심으면 무슨 일이 생길까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "3176a65f-11f6-4138-9e2e-cf46f1de679d",
+   "appeal": "여우 사냥을 즐기던 청년이 서부전선 참호로 간다. 사순이 직접 겪은 1차대전을 담담하게 되짚는다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)",
+    "폭력"
+   ]
+  },
+  {
+   "id": "31df264b-9fc6-4c1d-bf62-51e49b5e76a8",
+   "appeal": "한 시골 목사가 평생 마을의 새와 벌레를 관찰해 편지로 기록했다. 자연 관찰 기록의 원조.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.25,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현",
+    "방언·고어 문체"
+   ]
+  },
+  {
+   "id": "31eb0770-7b6e-4690-b200-2f2e7579bd00",
+   "appeal": "\"갇힌 새가 왜 노래하는지 나는 안다.\" 던바가 억압 속의 고통을 새장 속 새로 노래한 짧은 시.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.5,
+    "adult": 0.55
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ],
+   "known_for": [
+    {
+     "text": "미국 시 대표작",
+     "url": "https://en.wikipedia.org/wiki/Sympathy_(poem)"
+    }
+   ]
+  }
+ ]
+}

@@ -23,6 +23,9 @@
 //   번역자 후보로 같은 방식으로 조회한다. 번역자 사망연도는 열이 없어 death_year_evidence.translators[]·
 //   translator_death_year(전원 확인됐을 때 가장 늦은 해, 하나라도 미확인이면 null)로 남긴다.
 // 공저: 각 사람을 조회해 근거에 남기되 author_death_year 는 비운다(reason=joint_authors) — 사용자 결정.
+// --table seed_catalog: library_seed_catalog.author_death_year 대상(라이선스 열이 없어 소스 정책 SOURCE_LICENSE 로
+//   CC 소스를 거른다). 청크는 work/seed_catalog/, 캐시는 공유. 이미 처리된 판단 단위는 저자가 아니라 **행 id** —
+//   수확으로 기존 저자의 새 행이 늘어도 다시 내보내고, resolve 는 같은 이름을 캐시로 푼다(네트워크 0).
 // DB 쓰기 전후로 /db-checkpoint 를 건다. 드레인 도움말: apps/web/src/lib/admin/help/curation.ts drain.
 
 import { existsSync, rmSync } from 'node:fs'
@@ -30,9 +33,12 @@ import { join } from 'node:path'
 
 import { makeClient } from '../../dict-common.mjs'
 import { classifyTranslationRights, standardEbooksUnresolvedContributorSlugs } from '../../../packages/library-pipeline/src/rights/translation-rights.ts'
-import { EVIDENCE_KEY, WORK_DIR, chunkFiles, ensureDirs, readJson, slugToName, writeJson } from './common.mjs'
+import { EVIDENCE_KEY, IS_CATALOG, TARGET, WORK_DIR, chunkFiles, ensureDirs, readJson, slugToName, writeJson } from './common.mjs'
 
 const CHUNK = 40
+// 카탈로그에는 license 열이 없다 — 사망연도가 판정에 쓰이는 PD 소스만(정본 SOURCE_LICENSE: apps/web/src/lib/library/sourcing/plan.ts).
+// plan.ts 는 확장자 없는 import 라 node 로 직접 못 읽어 PD 소스 목록만 둔다. CC·개별 확인 소스는 사망연도와 무관.
+const PD_CATALOG_SOURCES = new Set(['gutenberg', 'standard_ebooks', 'lit2go', 'librivox'])
 const fresh = process.argv.includes('--fresh')
 const nowYear = new Date().getUTCFullYear()
 
@@ -40,12 +46,20 @@ const sb = makeClient()
 const rows = []
 for (let from = 0; ; from += 1000) {
   const { data, error } = await sb
-    .from('library_books')
-    .select('id,title,author,status,source,source_id,license,original_publish_year,author_death_year,language,curation_metadata')
+    .from(TARGET.table)
+    .select(
+      IS_CATALOG
+        ? 'id,title,author,status:curation_status,source,source_id,published_year,author_death_year,language,curation_meta'
+        : 'id,title,author,status,source,source_id,license,original_publish_year,author_death_year,language,curation_metadata',
+    )
     .order('id')
     .range(from, from + 999)
   if (error) throw new Error(error.message)
-  rows.push(...data)
+  rows.push(
+    ...(IS_CATALOG
+      ? data.map((r) => ({ ...r, license: r.curation_meta?.license ?? (PD_CATALOG_SOURCES.has(r.source) ? 'PD-US' : 'CC (source policy)'), original_publish_year: r.published_year, curation_metadata: r.curation_meta }))
+      : data),
+  )
   if (data.length < 1000) break
 }
 
@@ -54,7 +68,11 @@ const done = new Set()
 if (fresh) {
   for (const f of [...chunkFiles('in'), ...chunkFiles('out')]) rmSync(f)
 } else {
-  for (const f of chunkFiles('out')) for (const g of readJson(f).groups ?? []) done.add(g.author)
+  // books: 저자 단위 · seed_catalog: 행 id 단위(수확 뒤 재실행에서 기존 저자의 새 행도 잡는다)
+  for (const f of chunkFiles('out')) for (const g of readJson(f).groups ?? []) {
+    if (IS_CATALOG) for (const b of g.books ?? []) done.add(b.id)
+    else done.add(g.author)
+  }
   // 아직 resolve 되지 않은 입력 청크는 다시 만든다(중복 방지)
   for (const f of chunkFiles('in')) if (!existsSync(f.replace(/\.json$/, '.out.json'))) rmSync(f)
 }
@@ -74,7 +92,7 @@ for (const r of rows) {
   if (/^\s*cc/i.test(r.license ?? '') && !needTranslator) continue // CC 는 사망연도와 무관
   targeted++
   const key = (r.author ?? '').trim() || '(null)'
-  if (done.has(key)) continue
+  if (done.has(IS_CATALOG ? r.id : key)) continue
   const g = groups.get(key) ?? { author: key, books: [] }
   const contribSlugs = r.source === 'standard_ebooks' ? standardEbooksUnresolvedContributorSlugs(r.source_id) : []
   g.books.push({
@@ -100,4 +118,4 @@ for (let i = 0; i < list.length; i += CHUNK) {
   const file = join(WORK_DIR, `chunk-${String(n).padStart(2, '0')}.json`)
   writeJson(file, { chunk: n, exported_at: new Date().toISOString(), groups: list.slice(i, i + CHUNK) })
 }
-console.log(`대상 행 ${targeted} · 새로 내보낸 저자 ${list.length} · 이미 처리된 저자 ${done.size} · 청크 ${Math.ceil(list.length / CHUNK)}`)
+console.log(`[${TARGET.table}] 대상 행 ${targeted} · 새로 내보낸 저자 ${list.length} · 이미 처리된 저자 ${done.size} · 청크 ${Math.ceil(list.length / CHUNK)}`)

@@ -1,0 +1,1367 @@
+{
+  "chunk": 11,
+  "exported_at": "2026-12-04T03:08:22.153Z",
+  "groups": [
+    {
+      "author": "Lao Tzu",
+      "books": [
+        {
+          "id": "f23a77f6-16ae-4541-ad55-56b3f9e9c39b",
+          "title": "Tao Teh King",
+          "status": "done",
+          "source": "librivox",
+          "source_id": "419",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "known_non_english_author"
+          ],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Laozi",
+      "books": [
+        {
+          "id": "31d0a2a9-1be8-4269-873e-f3eb8015bf16",
+          "title": "Tao Te Ching",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "laozi/tao-te-ching/james-legge",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "james-legge",
+              "name": "James Legge"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "Laura Lee Hope",
+      "books": [
+        {
+          "id": "16768fb8-23a9-48ba-ac5d-c6432d71128f",
+          "title": "Story of a Stuffed Elephant",
+          "status": "done",
+          "source": "librivox",
+          "source_id": "93",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Laurence Sterne",
+      "books": [
+        {
+          "id": "78b8b3a0-6c8d-4642-b9ef-58f15fda8cdb",
+          "title": "The Life and Opinions of Tristram Shandy, Gentleman",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "laurence-sterne/the-life-and-opinions-of-tristram-shandy-gentleman",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Leo Tolstoy",
+      "books": [
+        {
+          "id": "04caa453-5166-4e90-ad6e-bf5dbebe7867",
+          "title": "Anna Karenina",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "leo-tolstoy/anna-karenina/constance-garnett",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug",
+            "known_non_english_author"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "constance-garnett",
+              "name": "Constance Garnett"
+            }
+          ]
+        },
+        {
+          "id": "0c7fa538-abd0-4825-99d5-d8d183dbe89b",
+          "title": "A Confession",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "leo-tolstoy/a-confession/aylmer-maude",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug",
+            "known_non_english_author"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "aylmer-maude",
+              "name": "Aylmer Maude"
+            }
+          ]
+        },
+        {
+          "id": "369e6d10-72d4-44da-bb40-2b734e64650e",
+          "title": "Resurrection",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "leo-tolstoy/resurrection/louise-maude",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug",
+            "known_non_english_author"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "louise-maude",
+              "name": "Louise Maude"
+            }
+          ]
+        },
+        {
+          "id": "3c499263-90a0-4841-b324-a7ef1ce1005f",
+          "title": "The Kingdom of God Is Within You",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "leo-tolstoy/the-kingdom-of-god-is-within-you/leo-wiener",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug",
+            "known_non_english_author"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "leo-wiener",
+              "name": "Leo Wiener"
+            }
+          ]
+        },
+        {
+          "id": "4ed42403-66aa-400b-a25b-d55a7e2189f9",
+          "title": "War and Peace",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "leo-tolstoy/war-and-peace/louise-maude_aylmer-maude",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug",
+            "known_non_english_author"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "louise-maude",
+              "name": "Louise Maude"
+            },
+            {
+              "slug": "aylmer-maude",
+              "name": "Aylmer Maude"
+            }
+          ]
+        },
+        {
+          "id": "5833bf54-6899-466f-b41c-cc8e3ca90bfc",
+          "title": "The Power of Darkness",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "leo-tolstoy/the-power-of-darkness/louise-maude_aylmer-maude",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug",
+            "known_non_english_author"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "louise-maude",
+              "name": "Louise Maude"
+            },
+            {
+              "slug": "aylmer-maude",
+              "name": "Aylmer Maude"
+            }
+          ]
+        },
+        {
+          "id": "6a88a663-1b6b-45e2-9398-8cd0a0a2357e",
+          "title": "What Is Art?",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "leo-tolstoy/what-is-art/aylmer-maude",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug",
+            "known_non_english_author"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "aylmer-maude",
+              "name": "Aylmer Maude"
+            }
+          ]
+        },
+        {
+          "id": "9ab47b99-4a77-4a06-88f7-cd270c5ddc84",
+          "title": "Hadji Murád",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "leo-tolstoy/hadji-murad/aylmer-maude",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug",
+            "known_non_english_author"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "aylmer-maude",
+              "name": "Aylmer Maude"
+            }
+          ]
+        },
+        {
+          "id": "c811fb6c-51d7-43be-a364-33d2b6e5cafa",
+          "title": "Childhood",
+          "status": "done",
+          "source": "librivox",
+          "source_id": "162",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": 1910,
+          "need_author": false,
+          "translation_signals": [
+            "known_non_english_author"
+          ],
+          "contributor_candidates": []
+        },
+        {
+          "id": "c8ea8725-3e9a-4412-a9c8-017c1c765587",
+          "title": "Childhood - Детство",
+          "status": "done",
+          "source": "librivox",
+          "source_id": "210",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": 1910,
+          "need_author": false,
+          "translation_signals": [
+            "known_non_english_author"
+          ],
+          "contributor_candidates": []
+        },
+        {
+          "id": "d8c8d4f9-9985-44bb-943a-4255cbf85867",
+          "title": "Short Fiction",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "leo-tolstoy/short-fiction/various-translators",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug",
+            "known_non_english_author"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "various-translators",
+              "name": "Various Translators"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "Leonid Andreyev",
+      "books": [
+        {
+          "id": "67247668-416c-478e-88b1-0d9d8aa1ceef",
+          "title": "Satan’s Diary",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "leonid-andreyev/satans-diary/herman-bernstein",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "herman-bernstein",
+              "name": "Herman Bernstein"
+            }
+          ]
+        },
+        {
+          "id": "a5c11fda-bbdf-474b-bd95-e9caf211c966",
+          "title": "Short Fiction",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "leonid-andreyev/short-fiction/various-translators",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "various-translators",
+              "name": "Various Translators"
+            }
+          ]
+        },
+        {
+          "id": "af6f5392-5ef2-468c-bff4-ba130544555f",
+          "title": "He Who Gets Slapped",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "leonid-andreyev/he-who-gets-slapped/gregory-zilboorg",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "gregory-zilboorg",
+              "name": "Gregory Zilboorg"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "Lew Wallace",
+      "books": [
+        {
+          "id": "f79be702-0979-4054-b1bc-850ee66fb2ed",
+          "title": "Ben Hur",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "lew-wallace/ben-hur",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Lewis Carroll",
+      "books": [
+        {
+          "id": "001ad107-8c45-4c21-b92a-e4ccaddc84e1",
+          "title": "Alice’s Adventures in Wonderland",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "lewis-carroll/alices-adventures-in-wonderland/john-tenniel",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "49725ff5-0ff4-4538-b538-75edc7657fe4",
+          "title": "Alice's Adventures in Wonderland",
+          "status": "done",
+          "source": "gutenberg",
+          "source_id": "11",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "7c3b1449-bc41-4f3a-b1a7-f339f271b76f",
+          "title": "Sylvie and Bruno",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "lewis-carroll/sylvie-and-bruno",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "c44f801b-eadf-45cb-9a50-d371b1852fab",
+          "title": "A Tangled Tale",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "lewis-carroll/a-tangled-tale",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "db92115b-8854-4eee-851a-1cf8f2fa149e",
+          "title": "Through the Looking-Glass",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "lewis-carroll/through-the-looking-glass/john-tenniel",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Lewis Mumford",
+      "books": [
+        {
+          "id": "620f12f8-fc05-4c28-b43e-813f30cc2b7d",
+          "title": "Sticks and Stones",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "lewis-mumford/sticks-and-stones",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "a1d03d2b-8771-473f-957a-885f51712928",
+          "title": "The Story of Utopias",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "lewis-mumford/the-story-of-utopias",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Liam O’Flaherty",
+      "books": [
+        {
+          "id": "64cf32d5-1b45-4bee-a018-d2125c9e5038",
+          "title": "The Informer",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "liam-oflaherty/the-informer",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Linda Brent",
+      "books": [
+        {
+          "id": "dd2056f9-5c5b-4e23-b0b8-84bfaa943e80",
+          "title": "Incidents in the Life of a Slave Girl",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "linda-brent/incidents-in-the-life-of-a-slave-girl",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Lloyd C. Douglas",
+      "books": [
+        {
+          "id": "2cb20049-ad80-4dc0-9f42-887edb039535",
+          "title": "Magnificent Obsession",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "lloyd-c-douglas/magnificent-obsession",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Lord Byron",
+      "books": [
+        {
+          "id": "6cad3fa1-9373-469f-ae72-607b5a36a2d6",
+          "title": "Don Juan",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "lord-byron/don-juan",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Lord Dunsany",
+      "books": [
+        {
+          "id": "2b07ef9e-802b-4245-ba23-ad3a26e706ef",
+          "title": "The King of Elfland’s Daughter",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "lord-dunsany/the-king-of-elflands-daughter",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "355fd753-cef9-4b10-937e-9883483e6f9b",
+          "title": "The Charwoman’s Shadow",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "lord-dunsany/the-charwomans-shadow",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "523d6dec-b873-44f3-9c20-aa305e43e69c",
+          "title": "The Gods of Pegāna",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "lord-dunsany/the-gods-of-pegana",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "642bfe1c-b148-4ca1-936d-980202f90065",
+          "title": "The Book of Wonder",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "lord-dunsany/the-book-of-wonder/sidney-h-sime",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "sidney-h-sime",
+              "name": "Sidney H. Sime"
+            }
+          ]
+        },
+        {
+          "id": "9d3bb1c9-103b-45a7-8398-3542b79b1b70",
+          "title": "Fifty-One Tales",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "lord-dunsany/fifty-one-tales",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Louis Bromfield",
+      "books": [
+        {
+          "id": "d8bea6c9-d9ac-43bb-9142-d2be1143ac75",
+          "title": "Early Autumn",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "louis-bromfield/early-autumn",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Louis Couperus",
+      "books": [
+        {
+          "id": "a5a6b926-75c1-4954-89e6-0045799e589d",
+          "title": "The Tour",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "louis-couperus/the-tour/alexander-teixeira-de-mattos",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "alexander-teixeira-de-mattos",
+              "name": "Alexander Teixeira De Mattos"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "Louis H. Sullivan",
+      "books": [
+        {
+          "id": "ab7b248f-cebd-494e-adcc-f48f61b76057",
+          "title": "The Autobiography of an Idea",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "louis-h-sullivan/the-autobiography-of-an-idea",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Louis Hémon",
+      "books": [
+        {
+          "id": "ab8eee0b-9c31-42c9-9c22-4db452a41c89",
+          "title": "Maria Chapdelaine",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "louis-hemon/maria-chapdelaine/w-h-blake",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "w-h-blake",
+              "name": "W. H. Blake"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "Louis Joseph Vance",
+      "books": [
+        {
+          "id": "b5cd0271-e3fa-4c53-b049-c3437693a87c",
+          "title": "The Lone Wolf",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "louis-joseph-vance/the-lone-wolf",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Louisa May Alcott",
+      "books": [
+        {
+          "id": "4d0b025e-70dc-4002-b8a4-fabaad0dbff0",
+          "title": "Little Women",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "louisa-may-alcott/little-women",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "78ce2b4b-88df-4186-9b01-a74b11162df0",
+          "title": "Behind a Mask",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "louisa-may-alcott/behind-a-mask",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "c737450e-8b61-4027-898f-9ca971aca2c6",
+          "title": "Little Women; Or, Meg, Jo, Beth, and Amy",
+          "status": "done",
+          "source": "gutenberg",
+          "source_id": "37106",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Ludovico Ariosto",
+      "books": [
+        {
+          "id": "1a1c013c-0a7a-49a5-b44e-9284c7900e99",
+          "title": "Orlando Furioso",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "ludovico-ariosto/orlando-furioso/william-stewart-rose",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "william-stewart-rose",
+              "name": "William Stewart Rose"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "Ludwig Wittgenstein",
+      "books": [
+        {
+          "id": "7cd5d4f3-d61f-417e-8574-ce00ddd2b1b2",
+          "title": "Tractatus Logico-Philosophicus",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "ludwig-wittgenstein/tractatus-logico-philosophicus/c-k-ogden",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "c-k-ogden",
+              "name": "C. K. Ogden"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "Luigi Pirandello",
+      "books": [
+        {
+          "id": "46d9b0fc-ad9c-41e0-9e33-3c35e17659d6",
+          "title": "Six Characters in Search of an Author",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "luigi-pirandello/six-characters-in-search-of-an-author/edward-storer",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "edward-storer",
+              "name": "Edward Storer"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "Luís de Camões",
+      "books": [
+        {
+          "id": "9696169d-d254-43a2-9c80-9e95633f4d70",
+          "title": "The Lusiads",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "luis-de-camoes/the-lusiads/richard-f-burton",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "richard-f-burton",
+              "name": "Richard F. Burton"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "Lysander Spooner",
+      "books": [
+        {
+          "id": "cf0b7f7c-c02f-4984-8192-69e4336b8bfb",
+          "title": "No Treason",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "lysander-spooner/no-treason",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Lytton Strachey",
+      "books": [
+        {
+          "id": "64684bbd-a919-4e4b-9390-acb72047a72a",
+          "title": "Eminent Victorians",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "lytton-strachey/eminent-victorians",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "cf9dfee4-5432-4b28-a339-8b9117727dd2",
+          "title": "Queen Victoria",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "lytton-strachey/queen-victoria",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "M. E. Braddon",
+      "books": [
+        {
+          "id": "12f281ae-41fe-4b45-8efb-55fc8c54ef08",
+          "title": "The Venetians",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "m-e-braddon/the-venetians",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "1c0e9f40-c978-4fe6-aee0-0ba94ad7f24d",
+          "title": "Aurora Floyd",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "m-e-braddon/aurora-floyd",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "8fa3f189-e91f-47fd-b9b4-2329ab107eb7",
+          "title": "The Trail of the Serpent",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "m-e-braddon/the-trail-of-the-serpent",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "a4a70480-a58e-4e0a-b316-2e85a064ddf6",
+          "title": "The Cloven Foot",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "m-e-braddon/the-cloven-foot",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "fe4cde62-c8dd-45c1-a97e-ee57ea0a493f",
+          "title": "Lady Audley’s Secret",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "m-e-braddon/lady-audleys-secret",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "M. G. Lewis",
+      "books": [
+        {
+          "id": "4382b401-f75b-453a-bbb1-1bf3a4b46862",
+          "title": "The Monk",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "m-g-lewis/the-monk",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "M. P. Shiel",
+      "books": [
+        {
+          "id": "9c5effe8-f78f-4eed-b828-c6d8262720b4",
+          "title": "The Purple Cloud",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "m-p-shiel/the-purple-cloud",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "M. R. James",
+      "books": [
+        {
+          "id": "f556b253-a077-4a0b-93fa-e87cfe816d02",
+          "title": "Short Fiction",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "m-r-james/short-fiction",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Mack Reynolds",
+      "books": [
+        {
+          "id": "5032bbf2-c7c2-4808-9607-b7c64605600b",
+          "title": "Short Fiction",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "mack-reynolds/short-fiction",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Mahatma Gandhi",
+      "books": [
+        {
+          "id": "8b79502c-b339-48c5-8543-686f0c3a7256",
+          "title": "The Story of My Experiments with Truth",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "mahatma-gandhi/the-story-of-my-experiments-with-truth/mahadev-desai",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "mahadev-desai",
+              "name": "Mahadev Desai"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "Manly Wade Wellman",
+      "books": [
+        {
+          "id": "e865e31a-8b74-46b7-9eec-393f4ea507b9",
+          "title": "Short Fiction",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "manly-wade-wellman/short-fiction",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Marcel Proust",
+      "books": [
+        {
+          "id": "190b8203-60c8-4f9a-b11e-16b69f8cd64d",
+          "title": "In Search of Lost Time",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "marcel-proust/in-search-of-lost-time/c-k-scott-moncrieff",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug",
+            "known_non_english_author"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "c-k-scott-moncrieff",
+              "name": "C. K. Scott Moncrieff"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "Marcus Aurelius",
+      "books": [
+        {
+          "id": "a6d91207-4869-4a14-a049-5666d7e545c5",
+          "title": "Meditations",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "marcus-aurelius/meditations/george-long",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug",
+            "known_non_english_author"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "george-long",
+              "name": "George Long"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "Margaret Ayer Barnes",
+      "books": [
+        {
+          "id": "a0b2014c-81b6-4c1d-ade3-7201aff4ebaf",
+          "title": "Years of Grace",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "margaret-ayer-barnes/years-of-grace",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Margaret Cavendish",
+      "books": [
+        {
+          "id": "dcd976ab-a032-4416-bf6b-408b48533a66",
+          "title": "The Blazing World",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "margaret-cavendish/the-blazing-world",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Margaret Oliphant",
+      "books": [
+        {
+          "id": "34633f91-b5d9-401a-a61e-5e8f03faacb3",
+          "title": "The Ladies Lindores",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "margaret-oliphant/the-ladies-lindores",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "4f95b4ea-a5d6-4fb0-b991-9d4c9beda1fb",
+          "title": "Miss Marjoribanks",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "margaret-oliphant/miss-marjoribanks",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "59926eb0-8696-4bf3-a002-b4b883dc2549",
+          "title": "The Perpetual Curate",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "margaret-oliphant/the-perpetual-curate",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "68e67ad6-1a64-465e-bf61-d88537c30d3c",
+          "title": "A Country Gentleman and His Family",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "margaret-oliphant/a-country-gentleman-and-his-family",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "9d0191f6-63a0-448a-97ff-3385d785369b",
+          "title": "The Rector and The Doctor’s Family",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "margaret-oliphant/the-rector-and-the-doctors-family",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "db0e702a-ac35-4d0a-9d9f-31210eddc9cb",
+          "title": "Phoebe, Junior",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "margaret-oliphant/phoebe-junior",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "e615372e-6a23-4444-8ad6-1a8ef6e3cc30",
+          "title": "Salem Chapel",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "margaret-oliphant/salem-chapel",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "f0b5ea5d-6290-4fd9-9063-b36544c00e28",
+          "title": "Hester",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "margaret-oliphant/hester",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Margaret Wilson",
+      "books": [
+        {
+          "id": "c7f50235-0f13-4a51-9bfb-5ffaeaf1a09f",
+          "title": "The Able McLaughlins",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "margaret-wilson/the-able-mclaughlins",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Margery Allingham",
+      "books": [
+        {
+          "id": "89625033-0c90-4e9a-9770-6c68a3c8600b",
+          "title": "The Crime at Black Dudley",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "margery-allingham/the-crime-at-black-dudley",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    }
+  ]
+}

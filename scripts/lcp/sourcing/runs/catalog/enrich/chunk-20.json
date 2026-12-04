@@ -1,0 +1,1161 @@
+{
+ "chunk": 20,
+ "count": 60,
+ "items": [
+  {
+   "id": "9bdbb511-f990-4864-955f-335869fd9e87",
+   "source": "standard_ebooks",
+   "title": "The Necklace of Princess Fiorimonde",
+   "author": "Mary De Morgan",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "사악한 공주를 그린 빅토리아 창작 동화.",
+   "themes": [
+    "동화",
+    "마법",
+    "교훈"
+   ],
+   "age_band": "8+",
+   "genre_norm": "동화집",
+   "est_cefr": "B1"
+  },
+  {
+   "id": "9be19743-4d40-4733-b49a-f667606c155e",
+   "source": "standard_ebooks",
+   "title": "The Absolute at Large",
+   "author": "Karel Čapek",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "절대자를 생산하는 기계의 풍자 SF (번역).",
+   "themes": [
+    "SF",
+    "종교",
+    "풍자"
+   ],
+   "age_band": "16+",
+   "genre_norm": "SF 풍자",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "9c5effe8-f78f-4eed-b828-c6d8262720b4",
+   "source": "standard_ebooks",
+   "title": "The Purple Cloud",
+   "author": "M. P. Shiel",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "인류 멸망 후 홀로 남은 남자.",
+   "themes": [
+    "종말",
+    "고독",
+    "광기"
+   ],
+   "age_band": "16+",
+   "genre_norm": "종말 SF",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "9c602d95-62ad-4cff-ad70-37f470510c3f",
+   "source": "standard_ebooks",
+   "title": "Henry VI, Part II",
+   "author": "William Shakespeare",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "장미전쟁의 격화.",
+   "themes": [
+    "권력",
+    "반란",
+    "혼란"
+   ],
+   "age_band": "15+",
+   "genre_norm": "사극(운문)",
+   "est_cefr": "C2"
+  },
+  {
+   "id": "9c735054-172b-48b5-9946-cad1e7072a5f",
+   "source": "standard_ebooks",
+   "title": "Tess of the d’Urbervilles",
+   "author": "Thomas Hardy",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "순수한 시골 처녀의 비극적 운명.",
+   "themes": [
+    "운명",
+    "순수",
+    "사회"
+   ],
+   "age_band": "16+",
+   "genre_norm": "비극 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "9c73b54b-dab3-48b0-9321-4d5344950c60",
+   "source": "gutenberg",
+   "title": "The Brothers Karamazov",
+   "author": "Fyodor Dostoyevsky",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "한 가문의 부친 살해를 둘러싼 신·도덕·신앙의 대서사 (번역).",
+   "themes": [
+    "신앙",
+    "도덕",
+    "자유의지"
+   ],
+   "age_band": "17+",
+   "genre_norm": "철학 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "9c85b479-2a1f-4124-8681-df47326512d2",
+   "source": "standard_ebooks",
+   "title": "Huntingtower",
+   "author": "John Buchan",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "은퇴 상인의 우연한 모험.",
+   "themes": [
+    "모험",
+    "구출",
+    "스코틀랜드"
+   ],
+   "age_band": "13+",
+   "genre_norm": "모험 스릴러",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "9cb486af-9146-4c66-a901-f974cc8f3151",
+   "source": "standard_ebooks",
+   "title": "On the Art of Writing",
+   "author": "Arthur Quiller-Couch",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "글쓰기의 기술을 논한 케임브리지 강의.",
+   "themes": [
+    "글쓰기",
+    "문체",
+    "교양"
+   ],
+   "age_band": "17+",
+   "genre_norm": "문학 강의",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "9cc52581-9fe2-484c-9ae0-a4c483ab8bf6",
+   "source": "librivox",
+   "title": "Phantom of the Opera",
+   "author": "Gaston Leroux",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "An old theatre under new management; a diva who thinks she can sing; a young ingenue who really can; a masked man who wreaks havoc if he doesn't get his own way. Secrets, intrigues, falling chandeliers! The Phantom of the Opera is here! (Summary by Karen Savage)",
+   "synopsis_ko": "오페라 극장의 새 운영진 — 거품 다이바·진짜 노래하는 신인 가수·가면 쓴 남자가 일으키는 비밀과 음모. 떨어지는 샹들리에! 오페라의 유령이 여기 있다!",
+   "themes": [
+    "고딕",
+    "오페라",
+    "미스터리",
+    "Leroux"
+   ],
+   "age_band": "13+",
+   "genre_norm": "소설/고딕",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "9cf07865-4a22-40d4-9f66-2223f4594dc3",
+   "source": "storyweaver",
+   "title": "A Butterfly Smile",
+   "author": "Mathangi Subramanian",
+   "year": null,
+   "genre": "Level 3",
+   "subjects": [
+    "storyweaver",
+    "picture-book",
+    "level-3"
+   ],
+   "description": null,
+   "synopsis_ko": "마을에서 벵갈루루로 막 이사 온 카비야는 반에서 가장 새로운 친구예요. 나비 공원에서 나비와 특별한 인연을 맺고 새 친구도 사귀는 이야기.",
+   "themes": [
+    "전학·이사",
+    "우정",
+    "나비·자연"
+   ],
+   "age_band": "6+",
+   "genre_norm": "생활 그림책",
+   "est_cefr": "A2"
+  },
+  {
+   "id": "9d0191f6-63a0-448a-97ff-3385d785369b",
+   "source": "standard_ebooks",
+   "title": "The Rector and The Doctor’s Family",
+   "author": "Margaret Oliphant",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "카링퍼드 연작의 두 중편.",
+   "themes": [
+    "성직",
+    "가족",
+    "사랑"
+   ],
+   "age_band": "16+",
+   "genre_norm": "사회 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "9d3bb1c9-103b-45a7-8398-3542b79b1b70",
+   "source": "standard_ebooks",
+   "title": "Fifty-One Tales",
+   "author": "Lord Dunsany",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "던세이니의 짧은 환상·우화 모음.",
+   "themes": [
+    "환상",
+    "우화",
+    "신화"
+   ],
+   "age_band": "14+",
+   "genre_norm": "환상 단편집",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "9d4fb2e1-38e1-4faf-9468-7e0b7dfca39f",
+   "source": "standard_ebooks",
+   "title": "The Melody of Death",
+   "author": "Edgar Wallace",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "협박과 살인을 둘러싼 추격.",
+   "themes": [
+    "범죄",
+    "협박",
+    "추격"
+   ],
+   "age_band": "15+",
+   "genre_norm": "범죄 스릴러",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "9d5daf8f-cf00-4e5a-9420-50f9dbf69386",
+   "source": "librivox",
+   "title": "Mother Night",
+   "author": "James Weldon Johnson",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "LibriVox volunteers bring you fifteen different readings of Mother Night , by James Weldon Johnson. This weekly poetry project (for the week of Feb 26, 2006) was selected to celebrate Black History Month. (Summary by Annie Coleman)",
+   "synopsis_ko": "흑인 역사의 달 기념 15명 낭독한 James Weldon Johnson 의 시 \"Mother Night\".",
+   "themes": [
+    "시",
+    "흑인 미국",
+    "Johnson",
+    "20세기 초"
+   ],
+   "age_band": "13+",
+   "genre_norm": "시/단편",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "9d8f9664-f7ee-47ac-a1e9-3ca927131c94",
+   "source": "standard_ebooks",
+   "title": "The Head of Kay’s",
+   "author": "P. G. Wodehouse",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "기숙사 자치를 둘러싼 소년들.",
+   "themes": [
+    "학교",
+    "책임",
+    "우정"
+   ],
+   "age_band": "12+",
+   "genre_norm": "학교 소설",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "9dc47be6-778f-484d-8ffa-4a87508eca51",
+   "source": "standard_ebooks",
+   "title": "Around the World in Eighty Days",
+   "author": "Jules Verne",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "80일 세계일주 내기를 건 포그의 여정 (번역).",
+   "themes": [
+    "모험",
+    "여행",
+    "시간"
+   ],
+   "age_band": "12+",
+   "genre_norm": "모험 소설",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "9dcb58cd-5733-4834-8e9a-c97f3b1ee277",
+   "source": "standard_ebooks",
+   "title": "Topsy-Turvy",
+   "author": "Jules Verne",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "지축을 바꾸려는 음모를 그린 SF (번역).",
+   "themes": [
+    "SF",
+    "음모",
+    "과학"
+   ],
+   "age_band": "13+",
+   "genre_norm": "SF 풍자",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "9dd1c1d5-d2f6-4ecf-b125-1e1494f33ab5",
+   "source": "standard_ebooks",
+   "title": "Can You Forgive Her?",
+   "author": "Anthony Trollope",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "결혼과 정치를 엮은 트롤럽 연작 1권.",
+   "themes": [
+    "결혼",
+    "정치",
+    "선택"
+   ],
+   "age_band": "15+",
+   "genre_norm": "사회 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "9e9dc26f-5ca6-478a-af91-acf46424722f",
+   "source": "standard_ebooks",
+   "title": "Penguin Island",
+   "author": "Anatole France",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "펭귄이 인간이 된 가상 역사 풍자 (번역).",
+   "themes": [
+    "풍자",
+    "역사",
+    "문명"
+   ],
+   "age_band": "16+",
+   "genre_norm": "풍자 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "9eb115de-3ce1-4947-8341-48b00fb9ae20",
+   "source": "standard_ebooks",
+   "title": "The Circular Staircase",
+   "author": "Mary Roberts Rinehart",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "별장 괴사건을 푸는 노처녀.",
+   "themes": [
+    "추리",
+    "저택",
+    "유령"
+   ],
+   "age_band": "14+",
+   "genre_norm": "추리 소설",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "9ebf6aa3-7f63-4c74-a146-5194e95e2784",
+   "source": "standard_ebooks",
+   "title": "The Mother",
+   "author": "Pearl S. Buck",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "중국 농촌 어머니의 고된 일생.",
+   "themes": [
+    "모성",
+    "농촌",
+    "중국"
+   ],
+   "age_band": "16+",
+   "genre_norm": "사회 소설",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "9f0ed4ec-0153-4a95-b2a5-86d70e0f38ab",
+   "source": "standard_ebooks",
+   "title": "Mike",
+   "author": "P. G. Wodehouse",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "크리켓을 좋아하는 소년들의 기숙학교.",
+   "themes": [
+    "학교",
+    "크리켓",
+    "우정"
+   ],
+   "age_band": "12+",
+   "genre_norm": "학교 소설",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "9f17ffa6-b542-4d34-a944-028ea5e538b8",
+   "source": "standard_ebooks",
+   "title": "Dead Souls",
+   "author": "Nikolai Gogol",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "죽은 농노를 사들이는 사기꾼의 풍자 (번역).",
+   "themes": [
+    "풍자",
+    "부패",
+    "러시아"
+   ],
+   "age_band": "16+",
+   "genre_norm": "풍자 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "9f410a23-df70-44a7-a375-633bccfaffda",
+   "source": "standard_ebooks",
+   "title": "Plays",
+   "author": "Roswitha of Gandersheim",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "중세 수녀가 쓴 라틴 희곡 (번역).",
+   "themes": [
+    "중세",
+    "신앙",
+    "순교"
+   ],
+   "age_band": "16+",
+   "genre_norm": "중세 희곡",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "9f628f59-57c6-47a5-8b6c-032d516d493e",
+   "source": "standard_ebooks",
+   "title": "The Old Wives’ Tale",
+   "author": "Arnold Bennett",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "두 자매의 평생을 그린 사실주의 대작.",
+   "themes": [
+    "일생",
+    "자매",
+    "시간"
+   ],
+   "age_band": "16+",
+   "genre_norm": "사회 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "9f89e0da-162f-4305-8793-6cd87bfa5875",
+   "source": "standard_ebooks",
+   "title": "Armageddon 2419 A.D.",
+   "author": "Philip Francis Nowlan",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "벅 로저스의 기원이 된 미래 전쟁 SF.",
+   "themes": [
+    "SF",
+    "미래",
+    "전쟁"
+   ],
+   "age_band": "13+",
+   "genre_norm": "펄프 SF",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "9fb4b168-2bf7-4cbe-9966-1e637f920928",
+   "source": "standard_ebooks",
+   "title": "Chance",
+   "author": "Joseph Conrad",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "복잡한 서술로 한 여성의 운명을 그린 콘래드.",
+   "themes": [
+    "운명",
+    "결혼",
+    "서술"
+   ],
+   "age_band": "17+",
+   "genre_norm": "심리 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "9ffd4ff8-ced8-43e2-9011-cbedfe01b5b3",
+   "source": "standard_ebooks",
+   "title": "The Special Correspondent",
+   "author": "Jules Verne",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "종군기자가 겪는 중앙아시아 모험 (번역).",
+   "themes": [
+    "모험",
+    "기자",
+    "전쟁"
+   ],
+   "age_band": "12+",
+   "genre_norm": "모험 소설",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "a0057016-4aa5-4a4c-8853-42f273d71ae6",
+   "source": "standard_ebooks",
+   "title": "Such Is Life",
+   "author": "Joseph Furphy",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "호주 오지 생활을 그린 실험적 소설.",
+   "themes": [
+    "호주",
+    "일상",
+    "철학"
+   ],
+   "age_band": "16+",
+   "genre_norm": "사회 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "a017a88e-bc64-41d9-b224-588ca95342e5",
+   "source": "librivox",
+   "title": "Christmas Carol Collection 2006",
+   "author": "Various",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "The LibriVox community wants to bring you a special treat for the 2006 Holiday Season. Here is a collection of traditional Christmas carols recorded by our wonderful volunteers. Enjoy! (Summary by Linda)",
+   "synopsis_ko": "2006년 LibriVox 자원봉사자들이 녹음한 전통 크리스마스 캐럴 모음. 영어·라틴어·독일어 등 여러 언어 포함.",
+   "themes": [
+    "크리스마스",
+    "캐럴",
+    "다국어",
+    "전통"
+   ],
+   "age_band": "7+",
+   "genre_norm": "크리스마스 캐럴 모음",
+   "est_cefr": "N/A"
+  },
+  {
+   "id": "a06d0921-3b6e-4b47-b5c5-990aa7a03f36",
+   "source": "standard_ebooks",
+   "title": "Pudd’nhead Wilson",
+   "author": "Mark Twain",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "뒤바뀐 아기와 지문을 통한 인종 풍자.",
+   "themes": [
+    "인종",
+    "정체성",
+    "풍자"
+   ],
+   "age_band": "15+",
+   "genre_norm": "사회 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "a0717645-87e0-48e5-8106-d01a2167252d",
+   "source": "standard_ebooks",
+   "title": "Washington Square",
+   "author": "Henry James",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "재산을 노린 구애와 아버지의 반대.",
+   "themes": [
+    "사랑",
+    "재산",
+    "가족"
+   ],
+   "age_band": "16+",
+   "genre_norm": "심리 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "a098a6ee-d6d5-47e8-82ba-bd11dbf9cf81",
+   "source": "standard_ebooks",
+   "title": "Brewster’s Millions",
+   "author": "George Barr McCutcheon",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "한 달 안에 백만 달러를 써야 하는 청년의 소동.",
+   "themes": [
+    "돈",
+    "코미디",
+    "유산"
+   ],
+   "age_band": "13+",
+   "genre_norm": "코믹 소설",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "a0a00cbf-716b-4ca8-b08c-35cd7a0703f2",
+   "source": "librivox",
+   "title": "Sonnet 023",
+   "author": "William Shakespeare",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "LibriVox volunteers bring you eight different readings of William Shakespeare’s Sonnet 23, a weekly poetry project. (Summary by Annie Coleman)",
+   "synopsis_ko": "셰익스피어 소네트 23편 — 8명 낭독.",
+   "themes": [
+    "소네트",
+    "셰익스피어",
+    "사랑",
+    "Elizabeth기"
+   ],
+   "age_band": "13+",
+   "genre_norm": "시/소네트",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "a0ad401a-211b-4ab2-b7a6-7a84ec313084",
+   "source": "librivox",
+   "title": "Velveteen Rabbit (version 2)",
+   "author": "Margery Williams",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "This classic story by Margery Williams, published in 1922, imparts the timeless message that toys need not be expensive or modern to be appreciated. Through giving and receiving love, even a commonplace stuffed animal can become real in the eyes of a child. This recording, read by a mother and daughter, is dedicated to Barbara Bear, who is real. Read by Barbara Bear and Mama Bear",
+   "synopsis_ko": "《Velveteen Rabbit》 — Williams 1922 어린이 명작 (version 2 낭독 — 어머니와 딸 듀엣).",
+   "themes": [
+    "어린이",
+    "동화",
+    "사랑",
+    "Williams"
+   ],
+   "age_band": "5+",
+   "genre_norm": "어린이/동화",
+   "est_cefr": "A2"
+  },
+  {
+   "id": "a0b2014c-81b6-4c1d-ade3-7201aff4ebaf",
+   "source": "standard_ebooks",
+   "title": "Years of Grace",
+   "author": "Margaret Ayer Barnes",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "한 여성의 평생과 시대 변화 (퓰리처).",
+   "themes": [
+    "여성",
+    "결혼",
+    "시대"
+   ],
+   "age_band": "16+",
+   "genre_norm": "사회 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "a0da7ec0-e12a-414e-b14a-8e976d8b6f6f",
+   "source": "standard_ebooks",
+   "title": "Lord Arthur Savile’s Crime and Other Stories",
+   "author": "Oscar Wilde",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "운명을 받아들인 살인 등 와일드 단편.",
+   "themes": [
+    "운명",
+    "위트",
+    "범죄"
+   ],
+   "age_band": "14+",
+   "genre_norm": "단편집",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "a0e41bb7-0054-4f40-9c91-3a7ea7c7b236",
+   "source": "standard_ebooks",
+   "title": "Black Beauty",
+   "author": "Anna Sewell",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "말 블랙뷰티의 시선으로 본 삶.",
+   "themes": [
+    "동물",
+    "연민",
+    "삶"
+   ],
+   "age_band": "10+",
+   "genre_norm": "동물 소설",
+   "est_cefr": "B1"
+  },
+  {
+   "id": "a122096f-f357-4ccf-a267-625f57f666f0",
+   "source": "standard_ebooks",
+   "title": "The Four Men",
+   "author": "Hilaire Belloc",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "서식스를 걷는 네 사람의 도보 사색.",
+   "themes": [
+    "도보",
+    "향토",
+    "사색"
+   ],
+   "age_band": "15+",
+   "genre_norm": "여행 에세이",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "a13f2f7b-5a99-45a4-aeb4-44d88593ad25",
+   "source": "librivox",
+   "title": "Narrative of Arthur Gordon Pym of Nantucket",
+   "author": "Edgar Allan Poe",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "The Narrative of Arthur Gordon Pym of Nantucket is Edgar Allan Poe’s only complete novel, published in 1838. The work relates the tale of the young Arthur Gordon Pym who stows away aboard a whaling ship called Grampus. Various adventures and mis-adventures befall Pym including shipwreck, mutiny and cannibalism. The story starts out as a fairly conventional adventure at sea, but it becomes increasi",
+   "synopsis_ko": "포의 유일한 장편 — 청년 Pym 이 포경선에 몰래 타고 떠난 후 폭풍·식인·남극 미스터리 등 끔찍한 모험을 겪는 1838년 고딕 모험 소설.",
+   "themes": [
+    "Poe",
+    "고딕",
+    "항해",
+    "모험"
+   ],
+   "age_band": "15+",
+   "genre_norm": "소설/모험",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "a1464d6c-56ce-456f-a5b6-4672ff8ceea3",
+   "source": "standard_ebooks",
+   "title": "Treasure Island",
+   "author": "Robert Louis Stevenson",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "보물 지도를 따라 떠나는 해적 모험.",
+   "themes": [
+    "모험",
+    "보물",
+    "해적"
+   ],
+   "age_band": "12+",
+   "genre_norm": "모험 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "a162c9f2-b227-4cfb-9545-2e545b96f79f",
+   "source": "librivox",
+   "title": "Night and Day",
+   "author": "Virginia Woolf",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "Night and Day (1919) is a novel by Virginia Woolf. Set in Edwardian London, Night and Day contrasts the daily lives of two friends, Katharine Hilbery and Mary Datchet. The novel examines the relationships between love, marriage, happiness, and success. (Wikipedia)",
+   "synopsis_ko": "1919년 Woolf 의 소설. 에드워드 시대 런던 — 두 친구 Katharine 와 Mary 의 일상이 사랑·결혼·행복·성공 관계를 탐구한다.",
+   "themes": [
+    "모더니즘",
+    "런던",
+    "우정",
+    "Woolf"
+   ],
+   "age_band": "15+",
+   "genre_norm": "소설/사실주의",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "a171cbaa-0063-437c-b395-d965cda5ed8e",
+   "source": "standard_ebooks",
+   "title": "The Woodlanders",
+   "author": "Thomas Hardy",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "숲 마을의 엇갈린 사랑과 계급.",
+   "themes": [
+    "사랑",
+    "계급",
+    "전원"
+   ],
+   "age_band": "16+",
+   "genre_norm": "전원 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "a184104c-cf26-4034-be89-38dffdcc1fbc",
+   "source": "standard_ebooks",
+   "title": "Short Fiction",
+   "author": "Ernest Hemingway",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "간결한 빙산 문체의 미국 단편.",
+   "themes": [
+    "전쟁",
+    "상실",
+    "남성성"
+   ],
+   "age_band": "16+",
+   "genre_norm": "단편집",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "a1d03d2b-8771-473f-957a-885f51712928",
+   "source": "standard_ebooks",
+   "title": "The Story of Utopias",
+   "author": "Lewis Mumford",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "유토피아 사상의 역사를 정리한 논저.",
+   "themes": [
+    "유토피아",
+    "사상",
+    "역사"
+   ],
+   "age_band": "17+",
+   "genre_norm": "사상사",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "a1e414da-44bb-4544-9641-cd40681407e8",
+   "source": "standard_ebooks",
+   "title": "The Two Gentlemen of Verona",
+   "author": "William Shakespeare",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "우정과 사랑이 엇갈리는 청년들.",
+   "themes": [
+    "우정",
+    "사랑",
+    "배신"
+   ],
+   "age_band": "13+",
+   "genre_norm": "희극(운문)",
+   "est_cefr": "C2"
+  },
+  {
+   "id": "a1f849d5-74e1-4c73-9e88-3ded6dd953ca",
+   "source": "standard_ebooks",
+   "title": "His Last Bow",
+   "author": "Arthur Conan Doyle",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "셜록 홈즈 단편집.",
+   "themes": [
+    "추리",
+    "탐정",
+    "범죄"
+   ],
+   "age_band": "13+",
+   "genre_norm": "추리 단편집",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "a20df64e-b346-4af9-9589-0f10e9139328",
+   "source": "librivox",
+   "title": "Short Story Collection Vol. 004",
+   "author": "Various",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "LibriVox’s Short Story Collection 004: a collection of 20 short works of fiction in the public domain read by a variety of LibriVox members.",
+   "synopsis_ko": "LibriVox 단편 모음 4집 (20편).",
+   "themes": [
+    "단편",
+    "모음",
+    "LibriVox",
+    "픽션"
+   ],
+   "age_band": "13+",
+   "genre_norm": "단편 모음",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "a218ee3f-d7e6-4dd5-8016-368f0b25cdcd",
+   "source": "librivox",
+   "title": "Short Poetry Collection 014",
+   "author": "Various",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "LibriVox’s Short Poetry Collection 014: a collection of 20 public-domain poems.",
+   "synopsis_ko": "LibriVox 짧은 시 모음 14집 (20편).",
+   "themes": [
+    "시",
+    "모음",
+    "LibriVox",
+    "운문"
+   ],
+   "age_band": "12+",
+   "genre_norm": "시 모음",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "a242f007-edeb-4b0f-82d0-6c0fb4363fa9",
+   "source": "standard_ebooks",
+   "title": "Can Such Things Be?",
+   "author": "Ambrose Bierce",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "비어스의 초자연 공포 단편 모음.",
+   "themes": [
+    "공포",
+    "초자연",
+    "죽음"
+   ],
+   "age_band": "15+",
+   "genre_norm": "괴기 단편집",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "a2474dca-8a7d-41f2-92f2-c391a81aeb34",
+   "source": "standard_ebooks",
+   "title": "Key Out of Time",
+   "author": "Andre Norton",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "시간 여행 모험 SF.",
+   "themes": [
+    "SF",
+    "시간",
+    "모험"
+   ],
+   "age_band": "13+",
+   "genre_norm": "SF",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "a27ca540-8af2-4759-9bd6-7713275a938a",
+   "source": "standard_ebooks",
+   "title": "Short Fiction",
+   "author": "H. Beam Piper",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "우주·미래 SF 단편.",
+   "themes": [
+    "SF",
+    "우주",
+    "미래"
+   ],
+   "age_band": "14+",
+   "genre_norm": "SF 단편집",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "a29d3811-d1e4-4e60-95b9-e9a2d8dbb818",
+   "source": "standard_ebooks",
+   "title": "Cranford",
+   "author": "Elizabeth Gaskell",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "작은 마을 여인들의 일상을 그린 따뜻한 소설.",
+   "themes": [
+    "마을",
+    "여성",
+    "일상"
+   ],
+   "age_band": "14+",
+   "genre_norm": "사회 소설",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "a2a0b5f5-a7a9-44d2-b78e-747f4f204b24",
+   "source": "standard_ebooks",
+   "title": "The Deluge",
+   "author": "Henryk Sienkiewicz",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "폴란드 삼부작 2부, 스웨덴 침공 (번역·노벨상).",
+   "themes": [
+    "전쟁",
+    "애국",
+    "폴란드"
+   ],
+   "age_band": "15+",
+   "genre_norm": "역사 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "a2a30cad-102d-45bf-bd5e-abe7e5f5399b",
+   "source": "standard_ebooks",
+   "title": "Dracula",
+   "author": "Bram Stoker",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "흡혈귀 백작의 서간체 공포.",
+   "themes": [
+    "공포",
+    "선악",
+    "근대"
+   ],
+   "age_band": "15+",
+   "genre_norm": "고딕 호러",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "a2dd52fa-5163-4fd1-9f9e-878458c3b412",
+   "source": "standard_ebooks",
+   "title": "Kidnapped",
+   "author": "Robert Louis Stevenson",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "유산을 빼앗긴 소년의 스코틀랜드 도주.",
+   "themes": [
+    "모험",
+    "배신",
+    "스코틀랜드"
+   ],
+   "age_band": "12+",
+   "genre_norm": "모험 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "a31fe0c0-ccb7-448f-bc5e-b5778243fb83",
+   "source": "standard_ebooks",
+   "title": "The Iron Heel",
+   "author": "Jack London",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "과두제 폭정에 맞서는 미래 혁명.",
+   "themes": [
+    "디스토피아",
+    "혁명",
+    "계급"
+   ],
+   "age_band": "16+",
+   "genre_norm": "디스토피아",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "a328819b-b6ac-4e39-97b4-c5926218d192",
+   "source": "librivox",
+   "title": "Red Badge of Courage",
+   "author": "Stephen Crane",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "This is a short novel published in 1895 and based vaguely on the battle of Chancellorsville of the American Civil War. Unlike other works on the subject, Crane's novel does not concentrate on the big picture or the glory of war but on the psychology of one of its soldiers.",
+   "synopsis_ko": "1895년 Crane 의 짧은 소설 — 남북전쟁 Chancellorsville 전투를 배경으로 한 병사의 심리에 집중. 전쟁의 영광이 아닌 한 병사의 내면.",
+   "themes": [
+    "전쟁",
+    "자연주의",
+    "남북전쟁",
+    "Crane"
+   ],
+   "age_band": "13+",
+   "genre_norm": "소설/전쟁",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "a33e7c1d-0bf5-4e0f-86aa-05f4dab37b5c",
+   "source": "gutenberg",
+   "title": "Crime and Punishment",
+   "author": "Fyodor Dostoyevsky",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "가난한 대학생 라스콜니코프가 노파를 살해한 뒤 죄책감과 구원 사이에서 고뇌하는 심리 소설.",
+   "themes": [
+    "죄책감",
+    "구원",
+    "도덕",
+    "가난"
+   ],
+   "age_band": "16+",
+   "genre_norm": "심리 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "a3419f79-5e96-4f4d-b22f-22102f897c13",
+   "source": "gutenberg",
+   "title": "My Life — Volume 1",
+   "author": "Richard Wagner",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "작곡가 바그너의 자서전 1권 (번역).",
+   "themes": [
+    "음악",
+    "예술가",
+    "19세기"
+   ],
+   "age_band": "16+",
+   "genre_norm": "자서전",
+   "est_cefr": "C1"
+  }
+ ]
+}

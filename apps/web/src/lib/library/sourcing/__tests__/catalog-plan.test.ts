@@ -1,0 +1,220 @@
+// apps/web/src/lib/library/sourcing/__tests__/catalog-plan.test.ts
+import { afterEach, describe, expect, it, vi } from 'vitest'
+
+import type { CatalogCurationMeta, CatalogRights } from '../../catalog/contract'
+import { audienceOk, planFromCatalog, toSeedRow, type CatalogRow } from '../catalog-plan'
+import { defaultAfter, normalizeSourcingRequest, type SourcingRequest } from '../request'
+import { validateSelection } from '../selection'
+
+const NOW = new Date('2026-12-04T00:00:00Z')
+
+function req(over: Record<string, unknown> = {}): SourcingRequest {
+  const n = normalizeSourcingRequest(
+    { utterance: '판타지 teen 3권 큐레이션해줘', genres: ['fantasy'], audience: 'teen', count: 1, ...over } as never,
+    ['gutenberg', 'standard_ebooks', 'storyweaver'],
+  )
+  if (!n.ok) throw new Error(n.errors.join())
+  return n.request
+}
+
+const passRights = (death = 1900): CatalogRights => ({
+  us: 'free',
+  kr: 'free',
+  commercial: true,
+  derivatives: true,
+  verdict: 'pass',
+  reasons: [],
+  evidence_urls: [],
+  author_death_year: death,
+  decided_at: '2026-12-04',
+})
+
+function row(id: string, over: Partial<CatalogRow> = {}, meta: CatalogCurationMeta | null = null): CatalogRow {
+  return {
+    source: 'gutenberg',
+    source_id: id,
+    title: `Book ${id}`,
+    author: `Author ${id}`,
+    author_birth_year: 1850,
+    author_death_year: 1900,
+    language: 'en',
+    genre: null,
+    subjects: ['Fantasy fiction'],
+    popularity_rank: 100,
+    cover_url: null,
+    source_url: `https://www.gutenberg.org/ebooks/${id}`,
+    published_year: 1900,
+    word_count: 50_000,
+    est_v_level: null,
+    imported_to_books: false,
+    imported_book_id: null,
+    curation_meta: meta,
+    ...over,
+  }
+}
+
+afterEach(() => {
+  vi.unstubAllGlobals()
+})
+
+describe('planFromCatalog — 카탈로그 질의(S1)', () => {
+  it('① 외부 호출 0 — fetch 가 던져도 후보가 나온다', () => {
+    const fetchSpy = vi.fn(() => {
+      throw new Error('external fetch forbidden')
+    })
+    vi.stubGlobal('fetch', fetchSpy)
+    const r = planFromCatalog(req(), [row('1', {}, { rights: passRights(), value: { popularity: { pct: 0.9, raw: 5000, signal: 'pg_downloads', as_of: '2026-12-04' }, appeal: '용과 마법' } })], {
+      owned: new Map(),
+      now: NOW,
+    })
+    expect(fetchSpy).not.toHaveBeenCalled()
+    expect(r.mode).toBe('catalog')
+    expect(r.ranked).toHaveLength(1)
+    expect(r.ranked[0]!.appeal).toBe('용과 마법')
+    expect(r.ranked[0]!.pop).toBe(0.9)
+  })
+
+  it('언어 — LibriVox 의 「English」 도 영어로, 다른 언어는 뺀다', () => {
+    const meta = { rights: passRights() }
+    const r = planFromCatalog(req(), [row('en', { language: 'English' }, meta), row('de', { language: 'German' }, meta)], { owned: new Map(), now: NOW })
+    expect(r.ranked.map((w) => w.title)).toHaveLength(1)
+  })
+
+  it('장르(영어 subjects·한국어 genre_norm) 로 거른다', () => {
+    const r = planFromCatalog(
+      req(),
+      [
+        row('1', { subjects: ['Detective'] }),
+        row('2', { subjects: [] }, { genre_norm: '판타지 소설' }),
+        row('3', { subjects: ['Fantasy'] }),
+      ],
+      { owned: new Map(), now: NOW },
+    )
+    const ids = [...r.ranked, ...r.held].map((w) => w.text_edition.source_id).sort()
+    expect(ids).toEqual(['2', '3'])
+  })
+
+  it('rights reject 은 후보에 없고, 미판정은 hold 로 표시', () => {
+    const r = planFromCatalog(
+      req(),
+      [row('1', {}, { rights: { ...passRights(1970), verdict: 'reject', kr: 'restricted', reasons: ['한국 사후 70년'] } }), row('2'), row('3', {}, { rights: passRights() })],
+      { owned: new Map(), now: NOW },
+    )
+    expect(r.rejected.total).toBe(1)
+    expect(r.ranked.map((w) => w.text_edition.source_id)).toEqual(['3'])
+    expect(r.held.map((w) => w.text_edition.source_id)).toEqual(['2'])
+    expect(r.held[0]!.catalog.rights_decided).toBe(false)
+  })
+
+  it('보유(work.owned_book_id·imported·작품 키)와 비대표 판본은 뺀다', () => {
+    const r = planFromCatalog(
+      req({ count: 2 }),
+      [
+        row('1', {}, { rights: passRights(), work: { key: 'k1', primary: true, alternates: [], owned_book_id: 'b1' } }),
+        row('2', { imported_to_books: true }, { rights: passRights() }),
+        row('3', { title: 'Owned Title', author: 'X Smith' }, { rights: passRights() }),
+        row('4', {}, { rights: passRights(), work: { key: 'k4', primary: false, alternates: [], owned_book_id: null } }),
+        row('5', {}, { rights: passRights(), work: { key: 'k5', primary: true, alternates: [], owned_book_id: null } }),
+      ],
+      { owned: new Map([['owned title|smith', 'library_books:published']]), now: NOW },
+    )
+    expect(r.already_owned.map((o) => o.title).sort()).toEqual(['Book 1', 'Book 2', 'Owned Title'])
+    expect(r.ranked.map((w) => w.key)).toEqual(['k5'])
+    expect(r.catalog.excluded['대표 판본 아님(work.primary=false)']).toBe(1)
+  })
+
+  it('대상 — audience_fit 우선, 없으면 age_band', () => {
+    expect(audienceOk(row('1', {}, { value: { audience_fit: { child: 0.1, teen: 0.2, adult: 0.9 } } }), 'teen')).toBe(false)
+    expect(audienceOk(row('1', {}, { age_band: '18+' }), 'teen')).toBe(false)
+    expect(audienceOk(row('1', {}, { age_band: '13+' }), 'teen')).toBe(true)
+    expect(audienceOk(row('1'), 'child')).toBe(true)
+  })
+
+  it('인기 신호 없으면 인기 성분 0 — 있는 쪽이 앞선다', () => {
+    const r = planFromCatalog(
+      req({ count: 2 }),
+      [row('1', {}, { rights: passRights() }), row('2', {}, { rights: passRights(), value: { popularity: { pct: 0.5, raw: 1, signal: 'pg_downloads', as_of: '2026-12-04' } } })],
+      { owned: new Map(), now: NOW },
+    )
+    expect(r.ranked.map((w) => w.text_edition.source_id)).toEqual(['2', '1'])
+    expect(r.ranked[1]!.pop).toBeNull()
+  })
+
+  it('count×3 미만이면 얕음 + harvest 권장', () => {
+    const r = planFromCatalog(req({ count: 3 }), [row('1', {}, { rights: passRights() })], { owned: new Map(), now: NOW })
+    expect(r.catalog.shallow).toBe(true)
+    expect(r.catalog.advice).toContain('catalog harvest --source')
+  })
+
+  it('dedupe 전 같은 작품의 판본은 SE 우선 하나로', () => {
+    const r = planFromCatalog(
+      req(),
+      [row('1', { title: 'Same', author: 'A B' }, { rights: passRights() }), row('se/b', { source: 'standard_ebooks', title: 'Same', author: 'A B' }, { rights: passRights() })],
+      { owned: new Map(), now: NOW },
+    )
+    expect(r.ranked).toHaveLength(1)
+    expect(r.ranked[0]!.text_edition.source).toBe('standard_ebooks')
+    expect(r.ranked[0]!.other_editions).toHaveLength(1)
+  })
+
+  it('그림책 주문은 그림책 소스만', () => {
+    const r = planFromCatalog(
+      req({ kind: 'picture_book', genres: [], audience: 'child' }),
+      [row('1'), row('sw1', { source: 'storyweaver', subjects: [] }, { rights: passRights() })],
+      { owned: new Map(), now: NOW },
+    )
+    expect(r.ranked.map((w) => w.text_edition.source)).toEqual(['storyweaver'])
+  })
+
+  it('후보는 commit 이 쓰는 seed_row 와 selection 검증을 그대로 통과', () => {
+    const r = planFromCatalog(req(), [row('9', {}, { rights: passRights(1900) })], { owned: new Map(), now: NOW })
+    const w = r.ranked[0]!
+    expect(w.seed_row).toEqual(toSeedRow(row('9')))
+    expect(w.seed_row).not.toHaveProperty('curation_meta')
+    const v = validateSelection(
+      {
+        picks: [
+          {
+            key: w.key,
+            why: 'x',
+            rights_basis: { author: 'Author 9', author_death_year: 1900, death_year_source_url: 'https://x', license: w.license, source_url: 'https://x' },
+            cautions: [],
+          },
+        ],
+        runners_up: [{ key: 'z', title: 'z', reason: 'z' }],
+        overrode_rank: false,
+      },
+      r,
+      NOW,
+    )
+    expect(v.ok).toBe(true)
+  })
+})
+
+describe('after 기본값 — 주문 말로(④)', () => {
+  it('큐레이션해줘/가져와 → enqueue · 추천해줘/뭐가 있어/골라줘 → candidates_only', () => {
+    expect(defaultAfter('판타지 3권 큐레이션해줘')).toBe('enqueue')
+    expect(defaultAfter('추리 단편 가져와')).toBe('enqueue')
+    expect(defaultAfter('그림책 추천해줘')).toBe('candidates_only')
+    expect(defaultAfter('판타지 뭐가 있어?')).toBe('candidates_only')
+    expect(defaultAfter('세 권 골라줘')).toBe('candidates_only')
+    expect(defaultAfter('골라서 가져와')).toBe('enqueue')
+    expect(req({ utterance: '판타지 추천해줘' }).after).toBe('candidates_only')
+    expect(req({ utterance: '판타지 추천해줘', after: 'enqueue' }).after).toBe('enqueue')
+  })
+
+  it('④ candidates_only 주문은 받지도(fetch) 적재하지도(DB) 않는다', () => {
+    const fetchSpy = vi.fn(() => {
+      throw new Error('external fetch forbidden')
+    })
+    vi.stubGlobal('fetch', fetchSpy)
+    const rows = [row('1', {}, { rights: passRights() })]
+    const frozen = JSON.stringify(rows)
+    const r = planFromCatalog(req({ utterance: '판타지 추천해줘' }), rows, { owned: new Map(), now: NOW })
+    expect(r.request.after).toBe('candidates_only')
+    expect(r.ranked).toHaveLength(1)
+    expect(fetchSpy).not.toHaveBeenCalled()
+    // 입력 행을 바꾸지 않는다(쓰기 경로 없음 — commit 은 candidates_only 면 DB 연결 전에 끝난다)
+    expect(JSON.stringify(rows)).toBe(frozen)
+  })
+})

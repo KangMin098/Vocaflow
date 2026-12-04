@@ -1,0 +1,26 @@
+{
+  "at": "2026-12-04T04:47:11.248Z",
+  "commit": true,
+  "argv": [
+    "--source",
+    "gdl",
+    "--commit"
+  ],
+  "summary": [
+    {
+      "source": "gdl",
+      "fetched": 1313,
+      "kept": 1313,
+      "filtered": {},
+      "nonBookSamples": [],
+      "scopes": {},
+      "errors": [],
+      "inserted": 0,
+      "updated": 0,
+      "same": 1313,
+      "changedCols": {},
+      "dead": false,
+      "mode": "commit"
+    }
+  ]
+}

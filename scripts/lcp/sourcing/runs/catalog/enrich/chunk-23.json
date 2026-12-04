@@ -1,0 +1,1164 @@
+{
+ "chunk": 23,
+ "count": 60,
+ "items": [
+  {
+   "id": "b472e2b8-5137-4bcc-8af2-5f798ff6c49a",
+   "source": "standard_ebooks",
+   "title": "Short Fiction",
+   "author": "Akutagawa Ryūnosuke",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "「라쇼몬」 등 일본 근대 단편 (번역).",
+   "themes": [
+    "인간성",
+    "진실",
+    "일본"
+   ],
+   "age_band": "16+",
+   "genre_norm": "단편집",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "b4735f46-76dc-451f-897d-2beb7cafba9a",
+   "source": "standard_ebooks",
+   "title": "The Adventures of Sherlock Holmes",
+   "author": "Arthur Conan Doyle",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "셜록 홈즈 대표 단편 모음.",
+   "themes": [
+    "추리",
+    "탐정",
+    "범죄"
+   ],
+   "age_band": "13+",
+   "genre_norm": "추리 단편집",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "b4c1d098-00f2-4130-9d6c-d97ebca79269",
+   "source": "standard_ebooks",
+   "title": "Henry VI, Part III",
+   "author": "William Shakespeare",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "장미전쟁의 절정과 요크가.",
+   "themes": [
+    "전쟁",
+    "왕권",
+    "복수"
+   ],
+   "age_band": "15+",
+   "genre_norm": "사극(운문)",
+   "est_cefr": "C2"
+  },
+  {
+   "id": "b4c26f39-37b3-4de9-bd4e-7f2a5be6e796",
+   "source": "standard_ebooks",
+   "title": "The Eight Strokes of the Clock",
+   "author": "Maurice Leblanc",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "괴도 뤼팽이 푸는 여덟 사건 (번역).",
+   "themes": [
+    "괴도",
+    "추리",
+    "모험"
+   ],
+   "age_band": "13+",
+   "genre_norm": "추리 단편집",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "b4cd1bfe-8bcb-46d0-a05d-f210323ceb42",
+   "source": "librivox",
+   "title": "Shakespeare's Sonnets",
+   "author": "William Shakespeare",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "Shakespeare’s sonnets comprise a collection of 154 poems in sonnet form that deal with such themes as love, beauty, politics, and mortality. (Summary from wikipedia.org)",
+   "synopsis_ko": "셰익스피어의 154편 소네트 모음. 사랑·아름다움·정치·죽음을 다루는 시.",
+   "themes": [
+    "소네트",
+    "셰익스피어",
+    "시",
+    "사랑"
+   ],
+   "age_band": "13+",
+   "genre_norm": "시집/소네트",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "b4cef2bf-1908-4133-8a82-5dcb091552cc",
+   "source": "librivox",
+   "title": "Struwwelpeter",
+   "author": "Heinrich Hoffmann",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "Der Struwwelpeter, zuerst erschienen als “Lustige Geschichten und drollige Bilder mit 15 schön kolorierten Tafeln für Kinder von 3-6 Jahren”, wurde 1845 von Heinrich Hoffmann als ein Kinderbuch für seine eigene Familie geschrieben. Es wurde als eine illustrierte Sammlung von Kindergeschichten sehr bekannt durch seine erste englische Übersetzung im Jahre 1848. Das Buch wird oft als brutal angesehen",
+   "synopsis_ko": "Hoffmann 의 1845년 어린이 그림책 운문 — 못된 아이들이 벌받는 짧은 이야기들 (독일어 원전).",
+   "themes": [
+    "독일어",
+    "어린이",
+    "Hoffmann",
+    "19세기"
+   ],
+   "age_band": "6+",
+   "genre_norm": "어린이/시 (독일어)",
+   "est_cefr": "N/A"
+  },
+  {
+   "id": "b4eb2743-80f3-4c70-befd-d0d3c7f50e16",
+   "source": "librivox",
+   "title": "Letters of Two Brides",
+   "author": "Honoré de Balzac",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "Letters of Two Brides is an epistolary novel. The two brides are Louise de Chaulieu (Madame Gaston) and Renée de Maucombe (Madame l'Estorade). The women became friends during their education at a convent and upon leaving began a life-long correspondence. For a 17 year period, they exchange letters describing their lives. Michelle Crandall reads Renee’s letters, and Kara Shallenberg reads Louise’s.",
+   "synopsis_ko": "수녀원 친구였던 두 여인 — 정열적 Louise 와 가정적 Renée — 가 결혼 후 17년간 주고받는 편지로 사랑·결혼·모성을 대비시킨 발자크의 서간체 소설.",
+   "themes": [
+    "서간체",
+    "결혼",
+    "19세기",
+    "Balzac"
+   ],
+   "age_band": "18+",
+   "genre_norm": "소설/서간체",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "b533a498-2d61-4678-a652-098a151e8012",
+   "source": "standard_ebooks",
+   "title": "Agamemnon",
+   "author": "Aeschylus",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "트로이 귀환 후 살해되는 아가멤논의 비극 (번역).",
+   "themes": [
+    "복수",
+    "운명",
+    "신"
+   ],
+   "age_band": "16+",
+   "genre_norm": "그리스 비극",
+   "est_cefr": "C2"
+  },
+  {
+   "id": "b5657d67-e3fe-4015-88c4-a4ec4d08950f",
+   "source": "standard_ebooks",
+   "title": "The World Below",
+   "author": "S. Fowler Wright",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "먼 미래로 시간 여행한 남자의 모험.",
+   "themes": [
+    "SF",
+    "미래",
+    "모험"
+   ],
+   "age_band": "15+",
+   "genre_norm": "SF",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "b59feebe-eb6e-4ad2-a376-24b7b36b498f",
+   "source": "standard_ebooks",
+   "title": "The Paradise Mystery",
+   "author": "J. S. Fletcher",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "대성당 도시의 살인 수사.",
+   "themes": [
+    "추리",
+    "살인",
+    "성당"
+   ],
+   "age_band": "15+",
+   "genre_norm": "추리 소설",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "b5cd0271-e3fa-4c53-b049-c3437693a87c",
+   "source": "standard_ebooks",
+   "title": "The Lone Wolf",
+   "author": "Louis Joseph Vance",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "신사 도둑 론 울프의 회심과 활약.",
+   "themes": [
+    "도둑",
+    "회심",
+    "모험"
+   ],
+   "age_band": "14+",
+   "genre_norm": "범죄 소설",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "b5d777b8-4d94-495f-a66c-fb114266bd5a",
+   "source": "standard_ebooks",
+   "title": "The Life of Lazarillo de Tormes",
+   "author": null,
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "최초의 피카레스크, 굶주린 소년의 생존 (번역).",
+   "themes": [
+    "생존",
+    "풍자",
+    "계급"
+   ],
+   "age_band": "15+",
+   "genre_norm": "피카레스크 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "b61ec2e5-9b9f-4fdc-93fb-e41cf84c77aa",
+   "source": "librivox",
+   "title": "Spirits in Bondage",
+   "author": "C. S. Lewis",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "Spirits in Bondage is C.S. Lewis’s first book and the first of his works to be available in the public domain. It was released in 1919 under the pseudonym of Clive Hamilton and was written in a period of darker thought for C.S. Lewis than was later evidenced in his Christian apologist writings. The darkness of the verse is most evident in Part One (The Prison House), begins to change in the short ",
+   "synopsis_ko": "C.S. Lewis 의 첫 책 (1919) 시집 40편 — 후기 기독교 변증가가 되기 전 어두운 사색 시기. 켈트·드루이드 신화 영향. 나니아 연대기 풍경 예고.",
+   "themes": [
+    "시",
+    "신화",
+    "Lewis",
+    "켈트"
+   ],
+   "age_band": "13+",
+   "genre_norm": "시집",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "b651a526-7637-44c0-925f-6a31b8428a8e",
+   "source": "standard_ebooks",
+   "title": "The Old Curiosity Shop",
+   "author": "Charles Dickens",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "빚에 쫓기는 노인과 손녀 넬의 유랑.",
+   "themes": [
+    "빈곤",
+    "순수",
+    "유랑"
+   ],
+   "age_band": "14+",
+   "genre_norm": "사회 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "b6598052-3b60-4373-8294-167724395eec",
+   "source": "standard_ebooks",
+   "title": "Back to Methuselah",
+   "author": "George Bernard Shaw",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "창조진화를 다룬 쇼의 사상 희곡 연작.",
+   "themes": [
+    "진화",
+    "사상",
+    "희곡"
+   ],
+   "age_band": "17+",
+   "genre_norm": "사상극",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "b6ada4fe-c8b0-4b11-bbcb-9c506d7b80d0",
+   "source": "standard_ebooks",
+   "title": "The Country Wife",
+   "author": "William Wycherley",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "17세기 왕정복고기 외설 풍자 희극.",
+   "themes": [
+    "위선",
+    "욕망",
+    "풍자"
+   ],
+   "age_band": "17+",
+   "genre_norm": "풍속 희극",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "b6bc5e59-f439-490e-91f9-3bb40bb15306",
+   "source": "standard_ebooks",
+   "title": "That Affair Next Door",
+   "author": "Anna Katharine Green",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "노처녀 목격자가 푸는 이웃 살인.",
+   "themes": [
+    "추리",
+    "살인",
+    "목격"
+   ],
+   "age_band": "14+",
+   "genre_norm": "추리 소설",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "b6bd19eb-8b81-4d56-a5f2-82f289e35b26",
+   "source": "standard_ebooks",
+   "title": "The Hill of Dreams",
+   "author": "Arthur Machen",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "환상에 빠져드는 고독한 청년 작가.",
+   "themes": [
+    "환상",
+    "고독",
+    "예술"
+   ],
+   "age_band": "17+",
+   "genre_norm": "데카당스 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "b6e17fc1-f7fb-4a1c-89a6-d3ca7a7a60f1",
+   "source": "standard_ebooks",
+   "title": "Giant’s Bread",
+   "author": "Agatha Christie",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "크리스티가 본명으로 쓴 음악가의 삶.",
+   "themes": [
+    "음악",
+    "사랑",
+    "예술"
+   ],
+   "age_band": "15+",
+   "genre_norm": "소설",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "b71aad37-ea5b-4f9f-b05b-0efd3b2b4724",
+   "source": "standard_ebooks",
+   "title": "Discourses on Livy",
+   "author": "Niccolò Machiavelli",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "공화정을 논한 마키아벨리 정치론 (번역).",
+   "themes": [
+    "정치",
+    "공화",
+    "권력"
+   ],
+   "age_band": "18+",
+   "genre_norm": "정치 철학",
+   "est_cefr": "C2"
+  },
+  {
+   "id": "b71da6ee-2ad4-4e31-8e7e-874b740b23ab",
+   "source": "librivox",
+   "title": "Personal Anthology of Shakespeare",
+   "author": "William Shakespeare",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "This personal anthology is my choice of speeches from Shakespeare that I enjoy reading (that I would like to have had by heart years ago!) and that seem to me to illustrate his unsurpassed use of language. He was a man who seemed to know everything about human nature and as Orson Welles said ‘he speaks to everyone and we all claim him’. I know that it has been said that ‘it is impossible to be a g",
+   "synopsis_ko": "한 자원봉사자가 즐기는 셰익스피어 명대사 발췌집. 셰익스피어 언어 사용의 정수를 보여주는 자선의 모음.",
+   "themes": [
+    "셰익스피어",
+    "명대사",
+    "발췌",
+    "운문"
+   ],
+   "age_band": "15+",
+   "genre_norm": "희곡 발췌/명대사 모음",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "b73d65c9-337f-41e0-a27f-711d299b009f",
+   "source": "librivox",
+   "title": "Hand that Rocks the Cradle is the Hand that Rules the World",
+   "author": "William Ross Wallace",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "For Mother’s Day 2006, we’ve recorded five versions of this tribute to Mothers and their role in shaping the future. The title is very famous out of its context, but now you can hear how it was originally intended.",
+   "synopsis_ko": "어머니의 날 2006 기념 5명 낭독.",
+   "themes": [
+    "시",
+    "어머니",
+    "19세기",
+    "Wallace"
+   ],
+   "age_band": "12+",
+   "genre_norm": "시/단편",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "b744aed5-38c7-4568-9cc8-1ed124bd3a6e",
+   "source": "librivox",
+   "title": "Short Poetry Collection 010",
+   "author": "Various",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "LibriVox’s Short Poetry Collection 010: a collection of 20 public-domain poems.",
+   "synopsis_ko": "LibriVox 짧은 시 모음 10집 (20편).",
+   "themes": [
+    "시",
+    "모음",
+    "LibriVox",
+    "운문"
+   ],
+   "age_band": "12+",
+   "genre_norm": "시 모음",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "b754e3fe-7013-4013-b6aa-a872d1732369",
+   "source": "standard_ebooks",
+   "title": "El Filibusterismo",
+   "author": "José Rizal",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "스페인 식민 필리핀의 부패를 고발 (번역).",
+   "themes": [
+    "식민",
+    "혁명",
+    "부패"
+   ],
+   "age_band": "16+",
+   "genre_norm": "정치 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "b76cd3d6-8cf6-4fcd-aca6-49cd5a003975",
+   "source": "standard_ebooks",
+   "title": "Short Fiction",
+   "author": "Selma Lagerlöf",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "스웨덴 전설·서정 단편 (번역·노벨상).",
+   "themes": [
+    "전설",
+    "서정",
+    "스웨덴"
+   ],
+   "age_band": "14+",
+   "genre_norm": "단편집",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "b7a392a4-8608-4bc4-bd78-e702b49b9b2f",
+   "source": "librivox",
+   "title": "Jungle Book",
+   "author": "Rudyard Kipling",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "This classic children's book by Rudyard Kipling tells the story of Mowgli, a young boy raised by wolves: his escapades and adventures with his dear friends Bagheera the panther and Baloo the bear, his capture by the Monkey-People, his attempt at reintegration into human society, and his ultimate triumph over the lame tiger Shere Khan. The account of Mowgli's adventures is followed by several short",
+   "synopsis_ko": "늑대 무리에 키워진 소년 Mowgli 의 모험 — 흑표범 Bagheera·곰 Baloo·호랑이 Shere Khan.",
+   "themes": [
+    "어린이",
+    "모험",
+    "정글",
+    "Kipling"
+   ],
+   "age_band": "10+",
+   "genre_norm": "어린이/모험",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "b7b3412b-af34-4a0f-959f-e747eae579fd",
+   "source": "standard_ebooks",
+   "title": "The Decameron",
+   "author": "Giovanni Boccaccio",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "흑사병을 피한 열 명이 들려주는 백 가지 이야기 (번역).",
+   "themes": [
+    "사랑",
+    "기지",
+    "풍자"
+   ],
+   "age_band": "16+",
+   "genre_norm": "설화집",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "b7b68b3f-d855-4b07-9058-88ff2e925f2b",
+   "source": "standard_ebooks",
+   "title": "The Mysterious Affair at Styles",
+   "author": "Agatha Christie",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "푸아로의 첫 사건, 독살 미스터리.",
+   "themes": [
+    "추리",
+    "독살",
+    "탐정"
+   ],
+   "age_band": "13+",
+   "genre_norm": "추리 소설",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "b7b6f7d5-dd92-461a-aca5-8524c273e09b",
+   "source": "standard_ebooks",
+   "title": "Macbeth",
+   "author": "William Shakespeare",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "예언에 휘둘려 왕을 죽인 장군의 파멸.",
+   "themes": [
+    "야망",
+    "죄책",
+    "운명"
+   ],
+   "age_band": "14+",
+   "genre_norm": "비극(운문)",
+   "est_cefr": "C2"
+  },
+  {
+   "id": "b7effbca-1348-4271-8d88-7e6685411922",
+   "source": "gutenberg",
+   "title": "Die Traumdeutung (German)",
+   "author": "Sigmund Freud",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "프로이트 「꿈의 해석」 독일어 원문.",
+   "themes": [
+    "심리학",
+    "꿈"
+   ],
+   "age_band": "18+",
+   "genre_norm": "학술(독일어)",
+   "est_cefr": null
+  },
+  {
+   "id": "b7f9500f-dc03-4958-92ba-f2c0c29b9da7",
+   "source": "librivox",
+   "title": "Domestic Cookery, Useful Receipts, and Hints to Young Housekeepers",
+   "author": "Elizabeth E. Lea",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "The compiler of [this book] having entered early in life upon a train of duties, was frequently embarrassed by her ignorance of domestic affairs. For, whilst receipt books for elegant preparations were often seen, those connected with the ordinary, but far more useful part of household duties, were not easily procured; thus situated, she applied to persons of experience, and embodied the informati",
+   "synopsis_ko": "19세기 중반 Elizabeth Lea 가 젊은 주부를 위해 쓴 가정 살림·요리 안내서. 평이체 + 실용 조언.",
+   "themes": [
+    "요리",
+    "가정",
+    "19세기",
+    "실용"
+   ],
+   "age_band": "15+",
+   "genre_norm": "요리·가정 안내서",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "b8293be1-47c6-4d43-9f34-2f45f62ea005",
+   "source": "librivox",
+   "title": "I Do Not Love Thee",
+   "author": "Caroline Elizabeth Sarah Norton",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "LibriVox volunteers bring you twenty different readings of Caroline Elizabeth Sarah Norton’s I Do Not Love Thee , a weekly poetry project. (Summary by Annie Coleman)",
+   "synopsis_ko": "Caroline Norton 의 빅토리아 시 — 20명 낭독.",
+   "themes": [
+    "시",
+    "로맨스",
+    "빅토리아",
+    "Norton"
+   ],
+   "age_band": "13+",
+   "genre_norm": "시/단편",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "b84ed4d8-14a4-4e42-a814-f8a46c85aa30",
+   "source": "standard_ebooks",
+   "title": "Savrola",
+   "author": "Winston Churchill",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "가상 국가의 혁명을 그린 처칠의 유일한 소설.",
+   "themes": [
+    "혁명",
+    "정치",
+    "사랑"
+   ],
+   "age_band": "16+",
+   "genre_norm": "정치 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "b87179a1-d941-44ee-909b-2e6647292b18",
+   "source": "librivox",
+   "title": "Scaramouche",
+   "author": "Rafael Sabatini",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "Scaramouche is a romantic adventure and tells the story of a young aristocrat during the French Revolution. His successive endeavors as a lawyer, politician, actor, lover, and buffoon lead his enemies to call him \"Scaramouche\" (also called Scaramuccia, a roguish character in the commedia dell'arte), but he impresses many with his elegant orations and precision swordsmanship. The later film version",
+   "synopsis_ko": "프랑스 혁명기 젊은 귀족이 변호사·정치인·배우·연인·광대로 변신하며 적들에게 \"Scaramouche\" 라 불리지만 우아한 연설과 검술로 이름을 떨치는 Sabatini 의 로맨틱 모험.",
+   "themes": [
+    "모험",
+    "혁명",
+    "검술",
+    "Sabatini"
+   ],
+   "age_band": "13+",
+   "genre_norm": "소설/모험",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "b8737937-fc95-4c83-9c98-00470bad4e02",
+   "source": "standard_ebooks",
+   "title": "Greene Ferne Farm",
+   "author": "Richard Jefferies",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "영국 농촌의 사랑과 일상.",
+   "themes": [
+    "농촌",
+    "사랑",
+    "자연"
+   ],
+   "age_band": "15+",
+   "genre_norm": "전원 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "b8a56104-4a8a-48d0-92e8-e4258693eb67",
+   "source": "standard_ebooks",
+   "title": "Timon of Athens",
+   "author": "William Shakespeare",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "부를 탕진하고 인간을 혐오하게 된 부자.",
+   "themes": [
+    "배신",
+    "인간혐오",
+    "부"
+   ],
+   "age_band": "16+",
+   "genre_norm": "비극(운문)",
+   "est_cefr": "C2"
+  },
+  {
+   "id": "b8bd93f3-548d-4f12-b684-03ec1214ade1",
+   "source": "standard_ebooks",
+   "title": "The Room in the Dragon Volant",
+   "author": "J. Sheridan Le Fanu",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "사라지는 방의 음모를 다룬 미스터리.",
+   "themes": [
+    "미스터리",
+    "음모",
+    "함정"
+   ],
+   "age_band": "15+",
+   "genre_norm": "미스터리",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "b95b1fb7-f7e7-4def-8bfd-f4afed563228",
+   "source": "librivox",
+   "title": "Twenty Thousand Leagues Under the Sea",
+   "author": "Jules Verne",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "Captain Nemo, The Nautilus, and the mysterious depths of the ocean. Unforgettable. Come join an adventure that will roam among coral and pearls, sharks and giant squid, with wonders of biology and engineering that will thrust us from the Antarctic to Atlantis. Whether voyaging a yarn of the glorious unknown, a tale of the darkness that grips the heart of men, or a reinterpretation of Homer’s Odyss",
+   "synopsis_ko": "Verne SF — Captain Nemo·Nautilus 잠수함이 산호·진주·상어·거대 오징어를 거쳐 남극·아틀란티스까지 모험. 영원한 해양 SF 고전.",
+   "themes": [
+    "SF",
+    "해양",
+    "잠수함",
+    "Verne"
+   ],
+   "age_band": "10+",
+   "genre_norm": "SF/모험",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "b96d87bb-3fa3-4a97-a2c1-7f7cf71ba359",
+   "source": "standard_ebooks",
+   "title": "Poetry",
+   "author": "Henry van Dyke Jr.",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "미국 목사 시인의 서정·종교시.",
+   "themes": [
+    "신앙",
+    "자연",
+    "서정"
+   ],
+   "age_band": "14+",
+   "genre_norm": "시집",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "b975ffd3-4ca4-414e-9964-92ecdd8fdc64",
+   "source": "standard_ebooks",
+   "title": "The Damnation of Theron Ware",
+   "author": "Harold Frederic",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "신앙과 지성 사이 타락하는 목사.",
+   "themes": [
+    "신앙",
+    "타락",
+    "지성"
+   ],
+   "age_band": "16+",
+   "genre_norm": "사회 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "b9a78484-ce6b-4fda-94d2-4b2d4d3ac4ea",
+   "source": "standard_ebooks",
+   "title": "Henry VIII",
+   "author": "William Shakespeare",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "헨리 8세와 캐서린·울지의 몰락.",
+   "themes": [
+    "권력",
+    "총애",
+    "몰락"
+   ],
+   "age_band": "15+",
+   "genre_norm": "사극(운문)",
+   "est_cefr": "C2"
+  },
+  {
+   "id": "b9c22d90-aef0-4bcc-a09a-abca31936a15",
+   "source": "standard_ebooks",
+   "title": "Last and First Men",
+   "author": "Olaf Stapledon",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "We rely on your support to help us keep producing beautiful, free, and unrestricted editions of literature for the digital age.",
+   "synopsis_ko": "20억 년 인류 진화의 미래사.",
+   "themes": [
+    "SF",
+    "진화",
+    "미래"
+   ],
+   "age_band": "17+",
+   "genre_norm": "SF",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "ba0ba740-38e0-4a00-b631-8b34a24ae4ae",
+   "source": "standard_ebooks",
+   "title": "The Conquest of Bread",
+   "author": "Peter Kropotkin",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "아나키즘 코뮌주의 경제 논저 (번역).",
+   "themes": [
+    "아나키즘",
+    "경제",
+    "공동체"
+   ],
+   "age_band": "18+",
+   "genre_norm": "정치",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "ba287921-5e02-4767-b9e3-d3f436d371f7",
+   "source": "standard_ebooks",
+   "title": "The Just Men of Cordova",
+   "author": "Edgar Wallace",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "사인조의 코르도바 추격극.",
+   "themes": [
+    "범죄",
+    "정의",
+    "결사"
+   ],
+   "age_band": "15+",
+   "genre_norm": "범죄 스릴러",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "ba2e93b1-3615-46c4-9ae5-ba3ff47a6955",
+   "source": "standard_ebooks",
+   "title": "The Subjection of Women",
+   "author": "John Stuart Mill",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "여성 평등을 옹호한 논저.",
+   "themes": [
+    "여성",
+    "평등",
+    "자유"
+   ],
+   "age_band": "17+",
+   "genre_norm": "정치 철학",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "ba8540b5-3f23-4e26-8b7f-4e708e83b99a",
+   "source": "standard_ebooks",
+   "title": "Cousin Henry",
+   "author": "Anthony Trollope",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "유산 상속을 둘러싼 죄의식의 심리극.",
+   "themes": [
+    "유산",
+    "양심",
+    "죄"
+   ],
+   "age_band": "15+",
+   "genre_norm": "심리 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "baa666e8-a78e-48bf-a4ad-e3d541d680c7",
+   "source": "standard_ebooks",
+   "title": "Twenty Years at Hull House",
+   "author": "Jane Addams",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "사회 복지관을 세운 개혁가의 회고.",
+   "themes": [
+    "복지",
+    "개혁",
+    "여성"
+   ],
+   "age_band": "16+",
+   "genre_norm": "자서전",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "baa94c64-8281-490c-af90-f3d6edfa7287",
+   "source": "librivox",
+   "title": "Diary of a Nobody",
+   "author": "George Grossmith",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "The Diary of a Nobody is the fictitious record of fifteen months in the life of Charles Pooter, his family, friends and small circle of acquaintances. It first appeared, serialised in Punch magazine and might be regarded as the first ‘blog’; being a record of the simplicities and humiliations in the life of this mundane, but upright, city clerk, who had an incontestable faith that a record of his ",
+   "synopsis_ko": "1891년경 런던 Holloway 교외 사무원 Charles Pooter 의 15개월 일기 — 가족·친구·소소한 일상. 풍자 잡지 Punch 연재. 첫 \"블로그\" 라 할 만한 빅토리아 평범인의 회상.",
+   "themes": [
+    "일기체",
+    "빅토리아",
+    "일상",
+    "코미디"
+   ],
+   "age_band": "13+",
+   "genre_norm": "소설/일기체",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "baaf2753-c075-460b-8e2c-c39e8b0a2556",
+   "source": "standard_ebooks",
+   "title": "Short Fiction",
+   "author": "Nikolai Gogol",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "「외투」 등 러시아 그로테스크 단편 (번역).",
+   "themes": [
+    "그로테스크",
+    "관료",
+    "풍자"
+   ],
+   "age_band": "15+",
+   "genre_norm": "단편집",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "babb1d8b-f413-4d70-9d16-85bd30bfa2b1",
+   "source": "standard_ebooks",
+   "title": "Poetry",
+   "author": "William Shakespeare",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "소네트와 서사시 (운문·고어).",
+   "themes": [
+    "사랑",
+    "시간",
+    "미"
+   ],
+   "age_band": "15+",
+   "genre_norm": "시집",
+   "est_cefr": "C2"
+  },
+  {
+   "id": "bae83e95-6d90-4c1a-884c-ce650737c982",
+   "source": "standard_ebooks",
+   "title": "Metropolis",
+   "author": "Thea von Harbou",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "계급으로 분열된 미래 도시 (번역·영화 원작).",
+   "themes": [
+    "미래",
+    "계급",
+    "기계"
+   ],
+   "age_band": "15+",
+   "genre_norm": "SF",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "bb06d6c9-f343-430a-8383-267be330c35a",
+   "source": "librivox",
+   "title": "Short Story Collection Vol. 006",
+   "author": "Various",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "LibriVox's Short Story Collection 006: a collection of 20 short essays and fiction in the public domain read by a variety of LibriVox members.",
+   "synopsis_ko": "LibriVox 단편 모음 6집 (20편 단편·에세이).",
+   "themes": [
+    "단편",
+    "에세이",
+    "LibriVox",
+    "모음"
+   ],
+   "age_band": "13+",
+   "genre_norm": "단편 모음",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "bb0a9a43-6be9-474f-8442-48abc2f247ab",
+   "source": "standard_ebooks",
+   "title": "Martin Eden",
+   "author": "Jack London",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "독학으로 작가가 된 선원의 흥망.",
+   "themes": [
+    "야망",
+    "계급",
+    "예술"
+   ],
+   "age_band": "16+",
+   "genre_norm": "자전 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "bb1700bb-5a75-48ff-992b-a9a370cae3e2",
+   "source": "librivox",
+   "title": "Reluctant Dragon",
+   "author": "Kenneth Grahame",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "What would you do if you discovered a dragon living in a cave on a hill above your home? Make friends, read poetry together? It turns out that not all dragons are intent on pillaging the countryside. Some might actually enjoy peace, quiet, and the occasional banquet. The Boy of this story knows how to handle dragons, and life is good… until a knight in shining armor arrives in town to exterminate ",
+   "synopsis_ko": "Grahame 의 어린이 단편 — 동굴에 사는 평화로운 용과 그를 죽이려는 기사가 친구가 되는 코믹 환상.",
+   "themes": [
+    "어린이",
+    "환상",
+    "용",
+    "Grahame"
+   ],
+   "age_band": "7+",
+   "genre_norm": "어린이/환상",
+   "est_cefr": "B1"
+  },
+  {
+   "id": "bb1c2059-37b0-4562-8248-b6db0913e75b",
+   "source": "simple_wikipedia",
+   "title": "History",
+   "author": "Wikipedia contributors",
+   "year": null,
+   "genre": "History",
+   "subjects": [
+    "History"
+   ],
+   "description": null,
+   "synopsis_ko": "역사가 무엇이며 어떻게 연구하는지 쉬운 영어로 설명한 위키백과 글.",
+   "themes": [
+    "역사",
+    "학문",
+    "지식"
+   ],
+   "age_band": "10+",
+   "genre_norm": "정보/백과",
+   "est_cefr": "A2"
+  },
+  {
+   "id": "bb561870-11ef-404e-975d-1db1a2e4656e",
+   "source": "librivox",
+   "title": "Dream Psychology",
+   "author": "Sigmund Freud",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "Not a few serious-minded students, [...], have been discouraged from attempting a study of Freud's dream psychology. The book in which he originally offered to the world his interpretation of dreams was as circumstantial as a legal record to be pondered over by scientists at their leisure, not to be assimilated in a few hours by the average alert reader. In those days, Freud could not leave out an",
+   "synopsis_ko": "프로이트가 일반 독자를 위해 정신분석 이론의 핵심 — 무의식·꿈의 상징·소망 충족 — 을 간추린 입문서. 그의 더 두꺼운 \"꿈의 해석\"보다 접근 쉬움.",
+   "themes": [
+    "정신분석",
+    "꿈",
+    "무의식",
+    "Freud"
+   ],
+   "age_band": "18+",
+   "genre_norm": "학술/심리학",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "bb810ff6-fcfd-486e-909b-0c66b3a35df6",
+   "source": "standard_ebooks",
+   "title": "The Innocents Abroad",
+   "author": "Mark Twain",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "유럽·성지 여행을 풍자한 트웨인 기행.",
+   "themes": [
+    "여행",
+    "풍자",
+    "미국"
+   ],
+   "age_band": "14+",
+   "genre_norm": "여행 회고",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "bb91c90a-9296-47ff-b095-030763bef2f0",
+   "source": "standard_ebooks",
+   "title": "The Tragical History of Doctor Faustus",
+   "author": "Christopher Marlowe",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "지식을 위해 악마와 계약한 파우스투스.",
+   "themes": [
+    "계약",
+    "지식",
+    "파멸"
+   ],
+   "age_band": "15+",
+   "genre_norm": "비극(운문)",
+   "est_cefr": "C2"
+  },
+  {
+   "id": "bbc50886-5fe2-4a15-82d2-d99bca8d9538",
+   "source": "standard_ebooks",
+   "title": "Recollections of Full Years",
+   "author": "Helen Herron Taft",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "영부인 헬렌 태프트의 회고.",
+   "themes": [
+    "정치",
+    "회고",
+    "여성"
+   ],
+   "age_band": "16+",
+   "genre_norm": "회고록",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "bbcce1d4-38cd-4ff6-bc8d-ad65aa3ac1e2",
+   "source": "librivox",
+   "title": "Little Women",
+   "author": "Louisa May Alcott",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "Little Women is the classic story of The March family, which consists of Mr. and Mrs. March and their four girls--Practical, yet fashion conscious Meg, who longs for the nice things they used to have. Rambunctious, book worm, Jo, who wants to become a writer and wishes she were born a boy. Shy and quiet, home-loving Beth, who loves to play the piano and play with her kitties. Finally, the youngest",
+   "synopsis_ko": "남북전쟁 시기 March 가 자매 4명 — 실용 Meg·문학 Jo·수줍은 Beth·예술 Amy 의 성장 가족 고전.",
+   "themes": [
+    "성장",
+    "가족",
+    "남북전쟁",
+    "Alcott"
+   ],
+   "age_band": "10+",
+   "genre_norm": "성장 소설",
+   "est_cefr": "B2"
+  }
+ ]
+}

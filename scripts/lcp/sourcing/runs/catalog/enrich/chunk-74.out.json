@@ -1,0 +1,677 @@
+{
+  "items": [
+    {
+      "id": "ed2a3742-6160-4420-ab66-e05f6b37af96",
+      "appeal": "1분 1초가 중요한 순간! 시간에 쫓기는 아이들에게 무슨 일이 생길까요?",
+      "audience_fit": {
+        "child": 0.85,
+        "teen": 0.15,
+        "adult": 0.05
+      },
+      "cautions": []
+    },
+    {
+      "id": "ed32e593-b846-4857-a266-4f25195ad0ca",
+      "appeal": "이성을 따르는 엘리너와 감정에 몸을 던지는 메리앤. 사랑과 배신을 겪으며 두 자매는 어떤 선택을 할까?",
+      "audience_fit": {
+        "child": 0.05,
+        "teen": 0.6,
+        "adult": 0.8
+      },
+      "cautions": [
+        "매우 긴 분량"
+      ],
+      "known_for": [
+        {
+          "text": "위키백과 문서",
+          "url": "https://en.wikipedia.org/wiki/Sense_and_Sensibility"
+        }
+      ]
+    },
+    {
+      "id": "ed478300-bc5c-4942-b2f4-929f16456d98",
+      "appeal": "전설의 바람둥이 돈 후안이 소년 시절 첫 스캔들에 휘말린다. 바이런의 신랄한 풍자와 유머가 담긴 서사시 1곡.",
+      "audience_fit": {
+        "child": 0,
+        "teen": 0.3,
+        "adult": 0.6
+      },
+      "cautions": [
+        "성적 내용",
+        "방언·고어 문체"
+      ],
+      "known_for": [
+        {
+          "text": "위키백과 문서",
+          "url": "https://en.wikipedia.org/wiki/Don_Juan_(poem)"
+        }
+      ]
+    },
+    {
+      "id": "ed4af257-15d3-4769-974f-3e0197f493e4",
+      "appeal": "동그랗고, 납작하고, 달콤한 피타 떡들! 인도 전통 쌀떡을 하나씩 소개하는 작은 사전.",
+      "audience_fit": {
+        "child": 0.85,
+        "teen": 0.15,
+        "adult": 0.1
+      },
+      "cautions": []
+    },
+    {
+      "id": "edad5c7e-2b45-40e7-a000-84ba599336bd",
+      "appeal": "반딧불이는 어떻게 빛날까요? 그리고 우리는 왜 빛나지 못할까요? 궁금증을 따라가는 과학 그림책.",
+      "audience_fit": {
+        "child": 0.9,
+        "teen": 0.15,
+        "adult": 0.05
+      },
+      "cautions": []
+    },
+    {
+      "id": "edb7eb8a-734c-4b98-aa30-aedfd68d8cd7",
+      "appeal": "단서를 따라 보물을 찾는 보물찾기! 아이들은 마지막 단서까지 풀 수 있을까요?",
+      "audience_fit": {
+        "child": 0.85,
+        "teen": 0.15,
+        "adult": 0.05
+      },
+      "cautions": []
+    },
+    {
+      "id": "ee25768a-2469-4200-8eff-20ddd5713faa",
+      "appeal": "다른 길로 가 볼까요? 늘 가던 길이 아닌 곳에서 무엇을 만날지 몰라요.",
+      "audience_fit": {
+        "child": 0.9,
+        "teen": 0.05,
+        "adult": 0.05
+      },
+      "cautions": []
+    },
+    {
+      "id": "ee3e9d3f-7243-4377-bb3e-163befcb5bd8",
+      "appeal": "생일 선물로 받은 빨간 콩 씨앗 세 알! 트라는 책을 보며 정말 키워 낼 수 있을까요?",
+      "audience_fit": {
+        "child": 0.9,
+        "teen": 0.1,
+        "adult": 0.05
+      },
+      "cautions": []
+    },
+    {
+      "id": "ee77b2cf-f0d8-4dfc-b1d8-1ce983d04fb2",
+      "appeal": "두 친구가 사과를 걸고 달리기 시합을 해요. 누가 이길까요? 그리고 모두 행복해질 수 있을까요?",
+      "audience_fit": {
+        "child": 0.9,
+        "teen": 0.1,
+        "adult": 0.05
+      },
+      "cautions": []
+    },
+    {
+      "id": "ee96570c-8f85-47dc-9900-b89039a8fab7",
+      "appeal": "피터 래빗이 '대자연' 선생님에게 학교를 다닌다. 숲속 동물들의 진짜 생태를 이야기로 배우는 동물 책.",
+      "audience_fit": {
+        "child": 0.8,
+        "teen": 0.25,
+        "adult": 0.15
+      },
+      "cautions": [
+        "낡은 표현"
+      ]
+    },
+    {
+      "id": "eeb4cff1-7f7f-49cd-ab2e-7596ded1cbbe",
+      "appeal": "사촌 언니가 법적 나이도 되기 전에 결혼하게 됐어요. 미나는 언니를 도울 수 있을까요?",
+      "audience_fit": {
+        "child": 0.65,
+        "teen": 0.4,
+        "adult": 0.1
+      },
+      "cautions": [
+        "무거운 주제(죽음·자살·전쟁 등)"
+      ]
+    },
+    {
+      "id": "eedb5d09-fbf9-4428-9819-fe507edb9bf8",
+      "appeal": "빵 한 조각으로 19년을 복역한 장 발장. 주교의 은촛대가 그의 인생을 어떻게 바꿀까?",
+      "audience_fit": {
+        "child": 0.03,
+        "teen": 0.5,
+        "adult": 0.75
+      },
+      "cautions": [
+        "매우 긴 분량",
+        "무거운 주제(죽음·자살·전쟁 등)"
+      ],
+      "known_for": [
+        {
+          "text": "위키백과 문서",
+          "url": "https://en.wikipedia.org/wiki/Les_Mis%C3%A9rables"
+        }
+      ]
+    },
+    {
+      "id": "eedfadcc-e3c3-440f-af66-54aa407e4f1e",
+      "appeal": "길거리가 동물원으로 변했다고? 소누, 모누, 리나가 거리에서 또 어떤 것을 발견할까요?",
+      "audience_fit": {
+        "child": 0.9,
+        "teen": 0.1,
+        "adult": 0.05
+      },
+      "cautions": []
+    },
+    {
+      "id": "eef2b733-b8d5-403a-9c49-015f55e0c230",
+      "appeal": "고플루가 기차를 타요! 창밖으로 지나가는 풍경과 기차 안의 소동을 함께 즐겨요.",
+      "audience_fit": {
+        "child": 0.9,
+        "teen": 0.1,
+        "adult": 0.05
+      },
+      "cautions": []
+    },
+    {
+      "id": "ef0ab709-a088-4f68-a075-27989f93ab9f",
+      "appeal": "여행에 꼭 가져가야 할 가장 소중한 것은 무엇일까요? 주키와 탄도 가족과 함께 짐을 꾸려 봐요.",
+      "audience_fit": {
+        "child": 0.9,
+        "teen": 0.1,
+        "adult": 0.05
+      },
+      "cautions": []
+    },
+    {
+      "id": "ef0ae1f4-0dc6-42a0-b968-69aa806db32f",
+      "appeal": "숨어 있던 도로시가 마침내 나왔다. 캠핑장에서 벌어진 수상한 일, 그녀는 진실을 밝힐 수 있을까?",
+      "audience_fit": {
+        "child": 0.5,
+        "teen": 0.5,
+        "adult": 0.15
+      },
+      "cautions": [
+        "낡은 표현"
+      ]
+    },
+    {
+      "id": "ef11101d-9191-48c1-af1d-47823a2f8d1f",
+      "appeal": "시간 여행, 평행 세계, 외계 문명 — 고전 SF 작가 파이퍼의 아이디어가 번뜩이는 단편 다섯 편.",
+      "audience_fit": {
+        "child": 0.1,
+        "teen": 0.6,
+        "adult": 0.6
+      },
+      "cautions": []
+    },
+    {
+      "id": "ef3683b9-de4a-442d-a102-6feb85b3ab24",
+      "appeal": "쓰레기 괴물이 나타났다! 이 괴물은 어디서 왔고 어떻게 물리칠 수 있을까요?",
+      "audience_fit": {
+        "child": 0.9,
+        "teen": 0.1,
+        "adult": 0.05
+      },
+      "cautions": []
+    },
+    {
+      "id": "ef4bec3a-bdbc-4b4d-ab4f-3df859099f40",
+      "appeal": "큰 눈보라 속 탱글우드 공원을 둘러싼 수수께끼. 도로시의 이상한 휴가에 무슨 일이 숨어 있을까?",
+      "audience_fit": {
+        "child": 0.5,
+        "teen": 0.5,
+        "adult": 0.15
+      },
+      "cautions": [
+        "낡은 표현"
+      ]
+    },
+    {
+      "id": "ef5ee929-90e7-46c0-8bd8-948f75a293ea",
+      "appeal": "씨앗을 모으러 가자! 숲과 들에는 어떤 씨앗이 숨어 있을까요?",
+      "audience_fit": {
+        "child": 0.9,
+        "teen": 0.1,
+        "adult": 0.05
+      },
+      "cautions": []
+    },
+    {
+      "id": "ef63da83-d9e0-40ad-a833-90412fb221fe",
+      "appeal": "노래로 전해 온 사랑, 배신, 죽음의 이야기들. 부르고 낭송한 민요 발라드 열세 편.",
+      "audience_fit": {
+        "child": 0.1,
+        "teen": 0.4,
+        "adult": 0.55
+      },
+      "cautions": [
+        "무거운 주제(죽음·자살·전쟁 등)",
+        "방언·고어 문체"
+      ]
+    },
+    {
+      "id": "ef876773-e572-4bd1-aab3-c1fc7c9b85e4",
+      "appeal": "투명 망토가 생긴다면 무엇을 할래요? 숨바꼭질은 식은 죽 먹기겠지요!",
+      "audience_fit": {
+        "child": 0.9,
+        "teen": 0.15,
+        "adult": 0.05
+      },
+      "cautions": []
+    },
+    {
+      "id": "efc55892-c12f-488e-b628-7bbf3739f289",
+      "appeal": "토미 토마토는 크면 클수록 좋다고 생각해요. 자기 모습 그대로를 좋아하게 될까요?",
+      "audience_fit": {
+        "child": 0.9,
+        "teen": 0.1,
+        "adult": 0.05
+      },
+      "cautions": []
+    },
+    {
+      "id": "efd546b5-1bad-42b5-beea-54812a1e14ce",
+      "appeal": "독수리처럼, 비행기처럼 높이 날고 싶은 사를라. 비행기는 대체 어떻게 하늘에 뜨는 걸까요?",
+      "audience_fit": {
+        "child": 0.9,
+        "teen": 0.15,
+        "adult": 0.05
+      },
+      "cautions": []
+    },
+    {
+      "id": "f017c20e-2cf5-493d-a69e-040a3e21d2be",
+      "appeal": "양을 돌보며 진흙 인형을 만들던 키르티푸르의 아이들. 바그 바이라브 사원에는 어떤 전설이 숨어 있을까요?",
+      "audience_fit": {
+        "child": 0.85,
+        "teen": 0.15,
+        "adult": 0.1
+      },
+      "cautions": []
+    },
+    {
+      "id": "f023564c-a60e-4955-a56f-edfbd0f8acff",
+      "appeal": "진짜 슈퍼히어로는 누구일까? 2반의 누군가는 알고 있어요.",
+      "audience_fit": {
+        "child": 0.9,
+        "teen": 0.1,
+        "adult": 0.05
+      },
+      "cautions": []
+    },
+    {
+      "id": "f03de4ab-a130-4e58-88dd-59f747d9575c",
+      "appeal": "생일 선물이 흙 저금통이라니, 쿠시는 실망했어요. 하지만 이 저금통에는 놀라운 쓸모가 있었어요.",
+      "audience_fit": {
+        "child": 0.9,
+        "teen": 0.1,
+        "adult": 0.05
+      },
+      "cautions": []
+    },
+    {
+      "id": "f047241e-6dda-4990-8c20-5c4c6f41233d",
+      "appeal": "작가도 분위기도 다른 단편소설 열한 편. 짧게 한 편씩 끝낼 수 있는 이야기 묶음.",
+      "audience_fit": {
+        "child": 0.1,
+        "teen": 0.5,
+        "adult": 0.6
+      },
+      "cautions": [
+        "낡은 표현"
+      ]
+    },
+    {
+      "id": "f0627df8-3123-4e47-b48d-58ec02161cac",
+      "appeal": "들판에서 일하던 농부 시인 존 클레어가 새 둥지, 풀꽃, 잃어버린 마을을 노래한다. 시선집 2권.",
+      "audience_fit": {
+        "child": 0.05,
+        "teen": 0.3,
+        "adult": 0.6
+      },
+      "cautions": [
+        "방언·고어 문체"
+      ]
+    },
+    {
+      "id": "f06bd8a4-2cc6-4acb-b394-36a693472341",
+      "appeal": "여우, 사자, 까마귀가 짧은 이야기 한 편마다 삶의 진실을 들려준다. 이솝 우화 26~50번.",
+      "audience_fit": {
+        "child": 0.85,
+        "teen": 0.4,
+        "adult": 0.3
+      },
+      "cautions": [],
+      "known_for": [
+        {
+          "text": "위키백과 문서",
+          "url": "https://en.wikipedia.org/wiki/Aesop%27s_Fables"
+        }
+      ]
+    },
+    {
+      "id": "f091263e-df4e-4515-a32e-3636aab9af50",
+      "appeal": "하킴의 딸꾹질이 멈추지 않아요! 딸! 꾹! 가족들은 온갖 방법을 다 써 보는데…",
+      "audience_fit": {
+        "child": 0.9,
+        "teen": 0.1,
+        "adult": 0.05
+      },
+      "cautions": []
+    },
+    {
+      "id": "f0ab2783-8d2e-49b3-9117-ef898ffae591",
+      "appeal": "생일 케이크를 만드는 날! 그런데 일이 생각대로 풀리지 않는다면?",
+      "audience_fit": {
+        "child": 0.85,
+        "teen": 0.15,
+        "adult": 0.05
+      },
+      "cautions": []
+    },
+    {
+      "id": "f0af032a-e85e-423b-8357-432b1025d856",
+      "appeal": "바닷가에서 보내는 케야의 하루! 모래와 파도 사이에서 무엇을 할까요?",
+      "audience_fit": {
+        "child": 0.9,
+        "teen": 0.05,
+        "adult": 0.05
+      },
+      "cautions": []
+    },
+    {
+      "id": "f0f8e243-a189-4d92-bc70-6e2eb846f403",
+      "appeal": "생쥐가 새 집을 찾아요. 친절한 동물들이 함께 살자고 하지만, 어디도 딱 맞지 않아요.",
+      "audience_fit": {
+        "child": 0.9,
+        "teen": 0.05,
+        "adult": 0.05
+      },
+      "cautions": []
+    },
+    {
+      "id": "f1197f3c-c907-4435-a21d-4eeae9593db0",
+      "appeal": "누가 작을까? 누가 클까? 나비와 코뿔새를 견주며 크기를 비교해 봐요.",
+      "audience_fit": {
+        "child": 0.9,
+        "teen": 0.05,
+        "adult": 0.05
+      },
+      "cautions": []
+    },
+    {
+      "id": "f132dc57-4609-4b8f-8933-cb080aa0523c",
+      "appeal": "드루비에게 우산이 필요해요! 어떤 우산이 드루비에게 꼭 맞을까요?",
+      "audience_fit": {
+        "child": 0.9,
+        "teen": 0.05,
+        "adult": 0.05
+      },
+      "cautions": []
+    },
+    {
+      "id": "f15fecaa-9f1c-4052-9aa1-323a41d63416",
+      "appeal": "피터 래빗이 숲과 들의 새들을 하나하나 만나며 생김새와 습성을 배운다. 이야기로 배우는 조류 도감.",
+      "audience_fit": {
+        "child": 0.8,
+        "teen": 0.25,
+        "adult": 0.15
+      },
+      "cautions": []
+    },
+    {
+      "id": "f1bc096e-7153-4d8b-aa75-f97741ff1843",
+      "appeal": "발트해 외딴 섬에서 캠핑하던 일행을 밤마다 거대한 늑대가 위협한다. 그런데 정말 늑대일까?",
+      "audience_fit": {
+        "child": 0.05,
+        "teen": 0.6,
+        "adult": 0.6
+      },
+      "cautions": [
+        "폭력"
+      ]
+    },
+    {
+      "id": "f1bf6a03-d2d3-481b-8358-1c98b6118b67",
+      "appeal": "홍수로 마을이 사라지고 부모와 헤어진 니나. 그때 누군가 니나를 돌봐 주는데…",
+      "audience_fit": {
+        "child": 0.75,
+        "teen": 0.3,
+        "adult": 0.1
+      },
+      "cautions": [
+        "무거운 주제(죽음·자살·전쟁 등)"
+      ]
+    },
+    {
+      "id": "f1e0cc25-f995-4444-a576-0d0610557d45",
+      "appeal": "'바보만 학교에 간다'고? 학교에 가기 싫은 아이에게 무슨 일이 생길까요?",
+      "audience_fit": {
+        "child": 0.85,
+        "teen": 0.15,
+        "adult": 0.05
+      },
+      "cautions": []
+    },
+    {
+      "id": "f1e20fc7-a0ed-4578-9a81-e0b65ee7b6d4",
+      "appeal": "반에서 최고는 아니지만 더 잘할 수 있다는 걸 아는 카도구. 그는 무엇을 바꿀까요?",
+      "audience_fit": {
+        "child": 0.85,
+        "teen": 0.15,
+        "adult": 0.05
+      },
+      "cautions": []
+    },
+    {
+      "id": "f1f04a92-6499-4220-b34e-ad2789a929a9",
+      "appeal": "연합규약에서 헌법까지, 미국이라는 나라를 세운 문서들은 무엇을 약속했나? 원문으로 읽는 건국 문서.",
+      "audience_fit": {
+        "child": 0,
+        "teen": 0.3,
+        "adult": 0.5
+      },
+      "cautions": [
+        "방언·고어 문체"
+      ]
+    },
+    {
+      "id": "f1fbca34-d0aa-4b25-b74b-8b66d4efc91e",
+      "appeal": "쓰레기가 가득한 빈터, 아이와 아빠는 이곳을 멋진 정원으로 바꿀 수 있을까요?",
+      "audience_fit": {
+        "child": 0.9,
+        "teen": 0.1,
+        "adult": 0.05
+      },
+      "cautions": []
+    },
+    {
+      "id": "f2106d3e-da63-481f-a1f6-000d305972d4",
+      "appeal": "동물과 말하는 의사 둘리틀이 거대한 바다달팽이를 찾아 떠다니는 섬으로 항해한다. 뉴베리상 수상작.",
+      "audience_fit": {
+        "child": 0.8,
+        "teen": 0.5,
+        "adult": 0.3
+      },
+      "cautions": [
+        "인종·민족 고정관념",
+        "낡은 표현"
+      ],
+      "known_for": [
+        {
+          "text": "위키백과 문서",
+          "url": "https://en.wikipedia.org/wiki/The_Voyages_of_Doctor_Dolittle"
+        }
+      ]
+    },
+    {
+      "id": "f2278b9f-31b0-49e2-803a-e9ed4eba45ee",
+      "appeal": "쿠야이는 누구이고 어떤 이야기를 품고 있을까요? 책장을 넘기며 알아봐요.",
+      "audience_fit": {
+        "child": 0.8,
+        "teen": 0.1,
+        "adult": 0.05
+      },
+      "cautions": []
+    },
+    {
+      "id": "f22e83a4-d3a4-48cc-a6ad-3715831706ca",
+      "appeal": "새 학교 첫날, 프리야는 배 속에 나비가 날아다니는 것처럼 떨려요. 잘 해낼 수 있을까요?",
+      "audience_fit": {
+        "child": 0.9,
+        "teen": 0.1,
+        "adult": 0.05
+      },
+      "cautions": []
+    },
+    {
+      "id": "f23aa139-9208-4976-8f77-82f0d4151e30",
+      "appeal": "백인 아버지와 원주민 어머니 사이에서 태어난 코제와, 두 세계 어디에도 온전히 속하지 못하는 여자의 선택. 원주민 여성 작가의 초기 소설.",
+      "audience_fit": {
+        "child": 0.02,
+        "teen": 0.45,
+        "adult": 0.6
+      },
+      "cautions": [
+        "인종·민족 고정관념",
+        "폭력"
+      ]
+    },
+    {
+      "id": "f24f37c5-1589-4c64-8081-94674a24c2fe",
+      "appeal": "다리가 짧아 페달에 닿지 않는 아기 코뿔소. 자전거를 타고 학교에 갈 방법을 찾을 수 있을까요?",
+      "audience_fit": {
+        "child": 0.9,
+        "teen": 0.1,
+        "adult": 0.05
+      },
+      "cautions": []
+    },
+    {
+      "id": "f261591e-038b-4d82-a645-dd7cf5e2a31f",
+      "appeal": "집을 잃고 도시로 온 미나는 남의 집에서 일해야 해요. 미나에게 다시 배울 기회가 올까요?",
+      "audience_fit": {
+        "child": 0.65,
+        "teen": 0.35,
+        "adult": 0.1
+      },
+      "cautions": [
+        "무거운 주제(죽음·자살·전쟁 등)"
+      ]
+    },
+    {
+      "id": "f2853191-c613-4f54-9d87-eb9c31c8c791",
+      "appeal": "할머니가 바나나를 익히려고 무엇을 하는지 아이가 궁금하게 지켜봐요.",
+      "audience_fit": {
+        "child": 0.9,
+        "teen": 0.05,
+        "adult": 0.05
+      },
+      "cautions": []
+    },
+    {
+      "id": "f286dae8-8f8e-4683-95e2-f2c95931f2bc",
+      "appeal": "사자는 힘세고, 빠르고, 무엇보다 용감하대요. 그런데 이 꼬마 사자도 정말 늘 용감할까요?",
+      "audience_fit": {
+        "child": 0.9,
+        "teen": 0.1,
+        "adult": 0.05
+      },
+      "cautions": []
+    },
+    {
+      "id": "f2ade0a6-0031-4647-9bde-212df9660005",
+      "appeal": "인도는 어떻게 첫 시도에 화성 궤도에 탐사선을 보냈을까? 망갈리안의 여정을 따라가요.",
+      "audience_fit": {
+        "child": 0.85,
+        "teen": 0.35,
+        "adult": 0.15
+      },
+      "cautions": []
+    },
+    {
+      "id": "f2b14206-0be5-48f6-b236-79e0848b8ceb",
+      "appeal": "운송업자 존과 젊은 아내 닷의 집, 난롯가의 귀뚜라미가 노래한다. 그런데 수상한 노인 손님이 찾아오는데…",
+      "audience_fit": {
+        "child": 0.15,
+        "teen": 0.4,
+        "adult": 0.55
+      },
+      "cautions": [
+        "낡은 표현"
+      ],
+      "known_for": [
+        {
+          "text": "위키백과 문서",
+          "url": "https://en.wikipedia.org/wiki/The_Cricket_on_the_Hearth"
+        }
+      ]
+    },
+    {
+      "id": "f2fde4e1-f9f6-477d-b733-c9ba1b99fc4c",
+      "appeal": "시골 생활이 지루해진 아기 개미 투투, 도시로 떠나요! 도시는 생각만큼 멋진 곳일까요?",
+      "audience_fit": {
+        "child": 0.9,
+        "teen": 0.1,
+        "adult": 0.05
+      },
+      "cautions": []
+    },
+    {
+      "id": "f3117162-caa7-4904-b971-83ab730fbaa6",
+      "appeal": "동생이 생긴다니 마야는 신나요. 하고 싶은 일이 잔뜩인데, 아실라를 만나면 어떻게 될까요?",
+      "audience_fit": {
+        "child": 0.9,
+        "teen": 0.1,
+        "adult": 0.05
+      },
+      "cautions": []
+    },
+    {
+      "id": "f32ac79f-91cb-4daf-b366-a11dd7868ee3",
+      "appeal": "지혜로운 젊은이 자디그는 선행을 할수록 더 큰 불행을 겪는다. 운명은 공정한가? 볼테르의 철학 풍자 모험.",
+      "audience_fit": {
+        "child": 0.05,
+        "teen": 0.45,
+        "adult": 0.6
+      },
+      "cautions": [
+        "낡은 표현"
+      ],
+      "known_for": [
+        {
+          "text": "위키백과 문서",
+          "url": "https://en.wikipedia.org/wiki/Zadig"
+        }
+      ]
+    },
+    {
+      "id": "f3335254-9042-4086-bfa3-3fe9e8b4d349",
+      "appeal": "스마트폰을 사겠다는 목표에 끝없이 매달리는 라라. 호기심 많은 소녀가 시간 속에서 길을 잃는다면?",
+      "audience_fit": {
+        "child": 0.8,
+        "teen": 0.25,
+        "adult": 0.05
+      },
+      "cautions": []
+    },
+    {
+      "id": "f33a1436-e887-4216-83b4-6cbd0c59a807",
+      "appeal": "비라와 틸리, 둘이 함께라면 어떤 일이 벌어질까요?",
+      "audience_fit": {
+        "child": 0.85,
+        "teen": 0.1,
+        "adult": 0.05
+      },
+      "cautions": []
+    },
+    {
+      "id": "f33f2b1d-5854-42df-959e-ae73a6ecdf95",
+      "appeal": "남아프리카 목사 앤드루 머리가 전하는 짧은 설교들 — '완전한 내어 맡김'이란 무엇인가?",
+      "audience_fit": {
+        "child": 0,
+        "teen": 0.1,
+        "adult": 0.35
+      },
+      "cautions": []
+    }
+  ]
+}

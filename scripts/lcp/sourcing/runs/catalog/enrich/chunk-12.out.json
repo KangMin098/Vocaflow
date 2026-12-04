@@ -1,0 +1,749 @@
+{
+ "items": [
+  {
+   "id": "58412895-f305-49ca-9dc9-b0ad1c8766ba",
+   "appeal": "읽은 사람을 미치게 한다는 희곡 『노란 옷의 왕』 — 그 책이 스쳐 간 사람들의 이야기.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "58ed5cdb-508c-4949-b5f4-5376b0bb99d0",
+   "appeal": "결혼하자마자 남편이 전처 독살 혐의 재판을 받은 과거를 알게 된 신부, 직접 진실을 캔다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "58f544bd-9240-4966-a731-3fe0d36a7a9d",
+   "appeal": "자기 보석을 하나씩 내어 주는 행복한 왕자 동상, 장미를 피우려 가슴을 내준 나이팅게일.",
+   "audience_fit": {
+    "child": 0.7,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "595a0974-5546-47cd-ba6d-56385c62016e",
+   "appeal": "가난한 대학생 라스콜니코프가 '비범한 인간'에게는 살인도 허락된다는 생각을 실행한다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.7
+   },
+   "cautions": [
+    "폭력",
+    "무거운 주제(죽음·자살·전쟁 등)",
+    "매우 긴 분량"
+   ],
+   "known_for": [
+    {
+     "text": "러시아 문학 대표작",
+     "url": "https://en.wikipedia.org/wiki/Crime_and_Punishment"
+    }
+   ]
+  },
+  {
+   "id": "596f118a-67df-4a1c-8770-dbbcc6f0a6e2",
+   "appeal": "핌퍼넬 이전에도 퍼시 경이 있었다 — 17세기 플랑드르에서 벌이는 조상의 모험.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "59792eca-2455-4bc3-8ad6-d8ccc32b56f9",
+   "appeal": "외딴 아일랜드 집, 밤마다 구덩이에서 돼지 얼굴 괴물이 기어오르고 시간이 무너진다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "5984299b-1ebe-4757-ac2a-fd74378639f4",
+   "appeal": "뗏목을 타고 미시시피강을 내려가는 헉과 탈주 노예 짐 — 양심은 무엇을 따라야 하나.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.6,
+    "adult": 0.7
+   },
+   "cautions": [
+    "인종·민족 고정관념",
+    "방언·고어 문체",
+    "낡은 표현"
+   ],
+   "known_for": [
+    {
+     "text": "미국 문학 대표작",
+     "url": "https://en.wikipedia.org/wiki/Adventures_of_Huckleberry_Finn"
+    }
+   ]
+  },
+  {
+   "id": "59919b53-a00a-4ed4-9a5a-b8b20917831d",
+   "appeal": "무인도에 홀로 남은 크루소가 집을 짓고 곡식을 키운다 — 어린이용으로 다시 쓴 이야기.",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.3,
+    "adult": 0.2
+   },
+   "cautions": [
+    "인종·민족 고정관념"
+   ]
+  },
+  {
+   "id": "5991e379-5f78-46d7-a585-4456e17a827b",
+   "appeal": "트란실바니아 성에 간 변호사, 그리고 영국에 도착한 백작 — 일기와 편지로 엮인 흡혈귀 사냥.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.7,
+    "adult": 0.7
+   },
+   "cautions": [
+    "폭력"
+   ],
+   "known_for": [
+    {
+     "text": "수많은 영화의 원작",
+     "url": "https://en.wikipedia.org/wiki/Dracula"
+    }
+   ]
+  },
+  {
+   "id": "59926eb0-8696-4bf3-a002-b4b883dc2549",
+   "appeal": "교파 싸움이 한창인 소도시, 젊은 부목사는 사랑과 원칙 사이에서 흔들린다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.5
+   },
+   "cautions": [
+    "매우 긴 분량"
+   ]
+  },
+  {
+   "id": "599a59fd-3f3d-4158-8378-735c8dedf3b4",
+   "appeal": "가난한 청년 클라이드가 부자 처녀와 결혼하려 임신한 연인을 없애려 한다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)",
+    "성적 내용",
+    "매우 긴 분량"
+   ]
+  },
+  {
+   "id": "59be475a-2e81-472b-ac1c-ac12f090fc7c",
+   "appeal": "자유사상가이자 정치인 브래들로가 무신론 때문에 의회 선서를 거부당한 싸움의 기록.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.3
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "59f393ea-0635-4e2d-aeb3-8591be53139e",
+   "appeal": "오스트리아 성 지하에 숨겨진 보물을 노리는 두 영국 신사와 악당들.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "5a6b751c-c05d-4d7a-ac6c-7ff782e029b4",
+   "appeal": "유산을 받은 샐리가 파리와 뉴욕에서 엉뚱한 남자들에게 휘말린다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "5a7450fb-2026-4997-bdbf-cd20b285a61e",
+   "appeal": "경찰을 비웃는 범죄의 천재 팡토마 — 쥐브 형사의 끝나지 않는 추격.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "5a74f1b1-5903-4b9c-adf1-2ffd47e839b9",
+   "appeal": "대도시 출신 캐럴이 시골 소도시에 시집와 마을을 바꾸려 한다 — 마을은 꿈쩍도 않는다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "5ad169e9-57d7-4565-aacb-1374a614046d",
+   "appeal": "산에서 내려온 예언자 차라투스트라가 '신은 죽었다'고 외친다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.4
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "5ad20df5-3384-4eab-ad4e-f3559f516094",
+   "appeal": "꾀 하나로 신분을 높여 가는 덴리 — '카드'라 불리는 사내의 출세기.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "5ad8ced0-6741-4a6c-8811-7af08367e029",
+   "appeal": "『보물섬』 작가가 쓴 동시 — 침대 나라, 그림자, 바람 같은 아이의 세계.",
+   "audience_fit": {
+    "child": 0.7,
+    "teen": 0.3,
+    "adult": 0.4
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "5ada1201-ceb6-411f-8085-b5eb3474801f",
+   "appeal": "욕망과 파멸에 사로잡힌 인물을 화려한 문체로 그린 데카당스 소설.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.3
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "5afcd1b9-3790-42c0-b69b-58d44129f110",
+   "appeal": "암호 편지 한 장과 함께 살해된 남자 — 홈즈는 미국 비밀 결사의 과거로 거슬러 간다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.7,
+    "adult": 0.6
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "5b0393d9-69ea-482c-8744-867c50e5a969",
+   "appeal": "시골로 내려온 파리 사람들이 벌이는 계략과 체면 다툼.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "5b0c0326-45f6-4499-a588-7e4359285fb2",
+   "appeal": "감리교도와 국교도가 나누는 문답 — 18세기 신학 논쟁.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.2
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "5b0c4077-4b06-4a2e-9c0b-c814e23940e9",
+   "appeal": "낭만적 우울에 빠진 청년 시인과 주변 인물들을 웃음거리로 만든 짧은 풍자.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "5b3cf9dc-229b-45f2-a3ed-7af25dbcd57f",
+   "appeal": "16세기 귀족 청년 올랜도가 수백 년을 살며 어느 날 여성이 된다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "5b645ed3-23d6-4d97-89ca-74d1580da6e1",
+   "appeal": "아이를 거인으로 만드는 식품이 퍼진다 — 거인과 보통 사람은 공존할 수 있을까.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "5b6718a4-d666-4baa-b712-e7b516316499",
+   "appeal": "주문으로 과거로 건너간 남매가 잃어버린 가문의 보물을 찾는다.",
+   "audience_fit": {
+    "child": 0.7,
+    "teen": 0.4,
+    "adult": 0.3
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "5b8bcb64-67f6-4121-a3c4-9100b7e230e8",
+   "appeal": "나바호 청년이 백인 문화에 익숙한 여인을 사랑한다 — 두 세계 사이의 사랑.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": [
+    "인종·민족 고정관념"
+   ]
+  },
+  {
+   "id": "5ba197a5-abc6-4119-b8d3-331748204bfd",
+   "appeal": "하버드 학생이 평선원으로 혼곶을 돈다 — 채찍과 폭풍의 항해 기록.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "5bbc56d8-75c3-41e8-9a3a-5155795c8cfe",
+   "appeal": "왕당파와 의회파가 맞선 영국 내전, 사랑과 충성이 엇갈린다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.4
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "5c1365ac-1a20-465a-ac56-a9f053b80bc5",
+   "appeal": "지구 중심으로 내려가는 화산 입구 — 리덴브로크 교수와 조카의 지하 탐험.",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "5c19c54d-6d30-452d-800a-fa17409a3578",
+   "appeal": "가난한 농부 이선이 아내의 사촌에게 마음을 빼앗기고, 썰매가 언덕을 내려간다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "5c4ed53b-84bb-4010-9000-a6334db96168",
+   "appeal": "편지와 진술서만으로 재구성된 독살 사건 — 진짜 범인은 문서 속에 있다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "5c62064e-1eee-4e8f-924d-0171a6384cba",
+   "appeal": "변해 가는 중서부 거리의 가족 이야기.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "5c8510b9-23d5-46b5-9e2c-d7ce6c5a43b6",
+   "appeal": "싱클레어는 데미안을 만나 선과 악 두 세계를 넘어서기 시작한다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": [],
+   "known_for": [
+    {
+     "text": "한국 청소년 필독서로 널리 읽힘",
+     "url": "https://en.wikipedia.org/wiki/Demian"
+    }
+   ]
+  },
+  {
+   "id": "5c8b8f86-97e9-4cbd-9a50-e7b205f9b78f",
+   "appeal": "기사 소설에 빠진 노인이 풍차를 거인이라 믿고 돌진한다 — 현실과 이상의 끝없는 엇갈림.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": [
+    "매우 긴 분량",
+    "폭력"
+   ],
+   "known_for": [
+    {
+     "text": "최초의 근대 소설로 평가",
+     "url": "https://en.wikipedia.org/wiki/Don_Quixote"
+    }
+   ]
+  },
+  {
+   "id": "5c904732-1e17-4747-ba1a-51430c0f04cf",
+   "appeal": "기구를 타고 탈출한 다섯 사람이 무인도에 떨어진다 — 맨손으로 문명을 세울 수 있을까.",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.7,
+    "adult": 0.5
+   },
+   "cautions": [
+    "매우 긴 분량"
+   ]
+  },
+  {
+   "id": "5caa74e7-847c-4cac-a50f-2f9a24905adc",
+   "appeal": "핵전쟁 후 세계, 시인 청년과 동료들이 신비한 보석을 찾아 섬으로 간다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "5cdd21df-b270-4a26-b5be-fb42f54b70ee",
+   "appeal": "클럽 안락의자에서 숨진 노장군 — 사망 시각에 따라 거액의 유산이 바뀐다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "5cf1a228-2e60-41e9-9088-ddf239616b38",
+   "appeal": "항구 섬에 온 고아 앤 — 상상력과 수다로 초록 지붕 집을 바꿔 놓는다.",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.7,
+    "adult": 0.5
+   },
+   "cautions": [],
+   "known_for": [
+    {
+     "text": "드라마·애니메이션화",
+     "url": "https://en.wikipedia.org/wiki/Anne_of_Green_Gables"
+    }
+   ]
+  },
+  {
+   "id": "5d19ba6d-2d38-496b-a72d-35fdeb327ceb",
+   "appeal": "게을러 보이는 형사가 결정적 순간에 사건을 해결한다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "5d2ed480-afa6-4d4e-9ae8-d33debcc6bdf",
+   "appeal": "1665년 런던 대역병, 매일 늘어나는 사망자 수를 기록한 한 남자의 시선.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "5d391513-187b-407a-a809-6ded1c84b57f",
+   "appeal": "'죽음이여, 뽐내지 마라' — 존 던의 소네트를 여러 낭독자가 읽는다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)",
+    "방언·고어 문체"
+   ]
+  },
+  {
+   "id": "5d5dd06a-53f9-4175-a39d-e814d96a22a1",
+   "appeal": "배를 버리고 도망친 순간 명예를 잃은 짐 — 그는 먼 섬에서 다시 기회를 얻는다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "5d745a7b-517c-465f-b560-d060697b0427",
+   "appeal": "전설의 거대 컴퓨터가 행성을 구해 줄까 — 전쟁 후 몰락한 식민 행성의 재건기.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "5d746c43-3460-4bc2-a3f1-010e463d7f06",
+   "appeal": "드론은 무엇을 할 수 있을까? 사진 찍기부터 지진 구조까지 하늘을 나는 기계를 소개한다.",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "5d9830e4-40b1-4d61-a0d4-9bb091bd6e65",
+   "appeal": "두더지·물쥐·두꺼비가 강가에서 벌이는 모험 — 자동차에 빠진 두꺼비가 사고를 친다.",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "5e1caedd-2d0d-40a9-8a2e-8d7829cbc182",
+   "appeal": "거친 산적 가문에서 자란 청년이 사촌 에드메를 사랑하며 변해 간다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.4
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "5e4d9496-aa06-400e-bacf-86079aa1897e",
+   "appeal": "학교에서 애국심을 배워 입대한 소년들 — 전선에서 하나씩 사라진다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.7
+   },
+   "cautions": [
+    "폭력",
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ],
+   "known_for": [
+    {
+     "text": "영화화(2022 아카데미상)",
+     "url": "https://en.wikipedia.org/wiki/All_Quiet_on_the_Western_Front"
+    }
+   ]
+  },
+  {
+   "id": "5e54ee56-feb4-4884-923c-14e954e1d8c4",
+   "appeal": "호화 파티를 여는 개츠비는 왜 만 건너편 초록 불빛을 바라보는가.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.7
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ],
+   "known_for": [
+    {
+     "text": "여러 차례 영화화",
+     "url": "https://en.wikipedia.org/wiki/The_Great_Gatsby"
+    }
+   ]
+  },
+  {
+   "id": "5e8ff1f3-cd58-469c-b4b0-72d60323f0de",
+   "appeal": "금화를 도둑맞은 외톨이 직조공의 집에 금발의 아기가 걸어 들어온다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "5ec25523-d45e-48a4-8790-e89658b3c284",
+   "appeal": "유럽에 간 아들을 데려오라는 임무를 받은 중년 남자, 정작 자신이 파리에 매혹된다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.5
+   },
+   "cautions": [
+    "매우 긴 분량"
+   ]
+  },
+  {
+   "id": "5ec64914-3113-45ce-9751-3b649b7f5cc7",
+   "appeal": "짧은 우화마다 교훈 한 줄 — 이솝 우화 101~125번.",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.3,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "5ed98867-5615-444f-8555-07113b537d96",
+   "appeal": "캐나다 작은 마을 마리포사의 사람들 — 은행원·이발사·교회 이야기에 웃음이 스민다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "5f05ea23-e6db-4053-875d-9dff93a0e8fc",
+   "appeal": "평생 억눌려 산 29세 밸런시가 시한부 선고를 받고 처음으로 하고 싶은 대로 살기 시작한다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "5f0cc455-7fb5-4aa2-bb7a-85283be38a77",
+   "appeal": "목소리를 들은 시골 소녀 잔이 왕을 세우고, 교회 재판정에 선다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "5f0ccc33-959e-4d9d-8c37-c12380603f52",
+   "appeal": "화재로 타 버린 외딴 집 — 그러나 시신은 화재 전에 죽었다. 프렌치 경감의 수사.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "5f32ff0c-a280-4e25-a3f0-ed180a7be528",
+   "appeal": "20년을 자고 일어난 립 밴 윙클, 목 없는 기사가 나오는 슬리피 할로 — 미국 단편의 출발.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "5f43e041-9175-4823-bccb-58c192e60f45",
+   "appeal": "가난한 베키 샤프가 수단을 가리지 않고 상류 사회로 올라간다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": [
+    "매우 긴 분량",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "5f4d49c4-f2de-40fc-958f-f62ca32cf122",
+   "appeal": "울타리 칠하기 벌을 친구들에게 팔아넘긴 톰 — 묘지에서 살인을 목격한다.",
+   "audience_fit": {
+    "child": 0.6,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": [
+    "인종·민족 고정관념",
+    "낡은 표현"
+   ],
+   "known_for": [
+    {
+     "text": "미국 아동문학 대표작",
+     "url": "https://en.wikipedia.org/wiki/The_Adventures_of_Tom_Sawyer"
+    }
+   ]
+  }
+ ]
+}

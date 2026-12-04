@@ -1,0 +1,642 @@
+{
+ "items": [
+  {
+   "id": "a2be42da-26e0-4c65-8e32-3969af1eeb75",
+   "appeal": "곰 바블루의 삶은 우여곡절 투성이예요. 껑충껑충 앞으로 나아가는 바블루의 모험을 따라가요.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "a2e0a088-6664-4faa-aa52-869eadf1c543",
+   "appeal": "헛된 명예보다 내면의 평화를 구하라는 짧은 묵상들. 수백 년 동안 사람들이 곁에 두고 읽은 경건서다.",
+   "audience_fit": {
+    "child": 0.02,
+    "teen": 0.2,
+    "adult": 0.5
+   },
+   "cautions": [
+    "방언·고어 문체"
+   ]
+  },
+  {
+   "id": "a358acc7-7a88-4eb4-a634-080ae28fca1c",
+   "appeal": "감옥에서 태어나 결혼, 사기, 도둑질로 살아남은 몰 플랜더스가 자기 인생을 거침없이 털어놓는다. 살아남기 위한 선택을 판단할 수 있을까?",
+   "audience_fit": {
+    "child": 0.01,
+    "teen": 0.35,
+    "adult": 0.7
+   },
+   "cautions": [
+    "성적 내용",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "a364adca-09f3-43cf-ad68-e7f8da9b5251",
+   "appeal": "거짓말을 하면 코가 길어지는 나무 인형 피노키오. 진짜 아이가 되기까지 그는 얼마나 많은 유혹과 위험을 지나야 할까?",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.55,
+    "adult": 0.4
+   },
+   "cautions": [
+    "폭력"
+   ],
+   "known_for": [
+    {
+     "text": "디즈니 애니메이션 등 영화화",
+     "url": "https://en.wikipedia.org/wiki/The_Adventures_of_Pinocchio"
+    }
+   ]
+  },
+  {
+   "id": "a3669fb5-0b93-49e5-b228-99e536457041",
+   "appeal": "곱슬 꼬리가 좋아요, 곧은 꼬리가 좋아요? 곱슬과 곧음을 비교하며 찾아봐요.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "a376d227-2163-4f80-8ebb-4e6d9f33de30",
+   "appeal": "밤마다 무서운 소리에 잠을 깨는 강아지. 누가 그 소리를 내는지 찾아 나서요!",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "a3a8be95-6f4e-4a49-a350-a7ec27a143de",
+   "appeal": "\"저분이 선생님이니? 이모니?\" 피부색 때문에 자꾸 이런 질문을 받는 아만다. 나는 꿀색이라고 말할 수 있을까요?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "a3ca4783-bbe5-4acf-8041-43b65e1d528e",
+   "appeal": "헝겊 인형 래기디 앤이 밤이면 다른 장난감들과 함께 움직이며 작은 사건들을 해결해요.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.15
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "a3db7766-8f34-4db5-8f65-85cad8e5862e",
+   "appeal": "저글링을 좋아하는 밝고 장난기 많은 할머니를 만나 봐요!",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "a3dffeac-158c-420b-94f2-4929c0e962ec",
+   "appeal": "아버지가 갑자기 사라진 뒤 시골로 이사한 세 남매는 철길 옆에서 매일 기차에 손을 흔든다. 그 기차가 아버지의 비밀과 이어져 있다.",
+   "audience_fit": {
+    "child": 0.75,
+    "teen": 0.55,
+    "adult": 0.45
+   },
+   "cautions": [
+    "낡은 표현"
+   ],
+   "known_for": [
+    {
+     "text": "1970년 영화화",
+     "url": "https://en.wikipedia.org/wiki/The_Railway_Children"
+    }
+   ]
+  },
+  {
+   "id": "a3e937d3-2e6c-4b15-8715-c1923a37e032",
+   "appeal": "친구가 멋진 장난감 배를 자랑하자, 보는 자기 보물을 찾으러 집으로 달려가요. 보의 보물은 무엇일까요?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "a4022245-ddd8-41ff-8127-6123b7dcfc62",
+   "appeal": "단짝 이웃 메리와 호사나가 싸웠어요. 메리는 어떻게 화해할 수 있을까요?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "a47ab1f5-ac6a-48d6-a7d5-1d14190af295",
+   "appeal": "희생될 운명의 쌍둥이로 태어난 음카바이, 괴롭히는 아이와 무서운 유령까지 맞서야 해요. 자매의 우정이 그녀를 지켜 줄까요?",
+   "audience_fit": {
+    "child": 0.75,
+    "teen": 0.3,
+    "adult": 0.1
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "a4993719-d800-4de0-b24e-e1556b99f414",
+   "appeal": "예쁜 옷을 입고 삼촌 댁에 가던 논쿵구가 길에서 꾀 많은 임불루를 만나요. 임불루의 속임수에 넘어가면 어떻게 될까요?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "a4b648e6-c4b7-4d14-996a-136d485a1fd4",
+   "appeal": "단짝 이웃 메리와 호사나가 싸웠어요. 메리는 어떻게 화해할 수 있을까요?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "a4b99d24-7698-4ffe-80b6-4e6652378f0e",
+   "appeal": "'여자애처럼' 공을 차는 게 자랑스러운 자야 착마. 그녀는 어떻게 멋진 축구 심판이 되었을까요?",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.3,
+    "adult": 0.15
+   },
+   "cautions": []
+  },
+  {
+   "id": "a4f18592-0014-4076-a231-074bfdcde8fc",
+   "appeal": "행성들이 명왕성을 찾아 나서요. 과학자들은 왜 명왕성을 태양계 행성에서 뺐을까요?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "a50586a1-8f48-45c8-9c68-1fe861bca824",
+   "appeal": "마들렌 한 조각에 어린 시절이 통째로 되살아난다. 기억과 사랑과 질투를 끝없이 섬세하게 파고드는 대작의 첫 권.",
+   "audience_fit": {
+    "child": 0.01,
+    "teen": 0.15,
+    "adult": 0.6
+   },
+   "cautions": [
+    "매우 긴 분량"
+   ]
+  },
+  {
+   "id": "a52cc0af-1644-490f-aa38-8fa355940e03",
+   "appeal": "네브래스카 황무지에서 아무도 믿지 않던 땅을 일궈 낸 스웨덴 이민자 딸 알렉산드라. 땅은 보답하지만 사랑과 가족은 다르다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.5,
+    "adult": 0.75
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)",
+    "폭력"
+   ]
+  },
+  {
+   "id": "a55e0bf7-6a48-4c60-bf7b-e3d1e0cc91ae",
+   "appeal": "풀밭으로 소풍을 가요! 풀밭에는 누가, 무엇이 있을까요?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.15,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "a58b1bf8-d58b-44ec-83ec-93f8f0b9495a",
+   "appeal": "닭 도둑을 잡는 미나의 모험! 미나는 부모님도 설득할 수 있을까요?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "a5a4152b-fe53-4363-9e41-252ee6ceb4f7",
+   "appeal": "누가 악어 머리에 신발을 던졌을까요? 범인을 찾아봐요!",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "a5a711b9-4f53-439b-9fb7-da904e58fb71",
+   "appeal": "세상 어딘가에 나와 똑같은 아이가 또 있을까? 나만의 특별함을 찾아봐요.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "a5a7ac07-a929-422d-a596-455665b106b8",
+   "appeal": "원소 도시에 사는 쌍둥이 질소 1호와 2호. 서로 함께 있기 싫어하는 둘에게 물 축제에서 무슨 일이 생길까요?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "a60c04c3-6b24-4cd8-83ed-6423ad3cd8be",
+   "appeal": "어디든 들쑤시고 다니는 리미, 가끔 오빠 일까지 방해해요. 리미의 빨간 책에는 무엇이 있을까요?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "a63c9b2b-a2d4-41d9-ae0d-9ef29f91a009",
+   "appeal": "나라의 자연을 아끼는 비달. 초록 나라를 지키기 위해 작은 행동으로 무엇을 할 수 있을까요?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "a66da3c3-b08e-4a01-b3e8-ad2c24e15e27",
+   "appeal": "런던 계단에서 쓰러져 죽은 은행가, 사고일까 살인일까? 풀 경감이 차분하게 단서를 쌓아 간다.",
+   "audience_fit": {
+    "child": 0.02,
+    "teen": 0.4,
+    "adult": 0.7
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "a67f103c-fad5-4df1-b42f-769b88ebe3c9",
+   "appeal": "작은 새는 거인을 좋아해요. 그런데 거인이 어디 갔을까요? 거인을 찾는 모험이 시작돼요.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "a6905b13-dd7d-4a62-9793-75f016c11d85",
+   "appeal": "1950년대 SF 잡지에 실린 노엘 루미스의 단편들. 미래 기술과 낯선 세계가 짧은 분량 안에서 반전을 만든다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.55,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "a697ba93-4323-4509-a1ac-969e829d4e38",
+   "appeal": "위대한 작곡가 베토벤의 편지 모음. 돈 걱정, 친구와의 다툼, 귀가 멀어 가는 고통까지 인간 베토벤의 목소리가 들린다.",
+   "audience_fit": {
+    "child": 0.02,
+    "teen": 0.3,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "a6a28b4c-d7f9-43a8-869e-cb96aec5f812",
+   "appeal": "봉제 인형 축제에 가고 싶은 팁, 그런데 인형이 하나도 없어요! 이제 어쩌죠?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "a6bb0670-ac6a-458c-bfa1-a169925727c2",
+   "appeal": "황금새를 가지면 우주의 황제가 된다는 소식을 들은 왕. 황금새를 찾는 여정에는 무엇이 기다릴까요?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "a6c49393-e4e8-4a0e-ac33-774c411c8dfd",
+   "appeal": "골드러시 이전 멜버른과 빅토리아 식민지의 초창기를 직접 겪은 상인이 회고한다. 도시가 생겨나는 현장을 들여다본다.",
+   "audience_fit": {
+    "child": 0.01,
+    "teen": 0.15,
+    "adult": 0.4
+   },
+   "cautions": [
+    "인종·민족 고정관념",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "a6cb9786-caf7-412a-8f47-4622ec40ffa7",
+   "appeal": "여러 시인의 짧은 공공 저작물 시 20편 모음. 한 편씩 골라 읽으며 마음에 드는 목소리를 찾아보자.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.45,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "a6d3a396-b424-41c0-b89f-f0985053cdcd",
+   "appeal": "새는 많은 동물들의 좋은 친구예요. 새가 동물 친구들을 어떻게 돕는지 알아봐요.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "a6e633d6-6b4e-4b56-997a-daa887b2446e",
+   "appeal": "배고픈 고양이와 강아지, 그런데 마가 자꾸 도망가요! 도망가는 마를 어떻게 먹죠?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "a72568c6-2c75-4a8b-aae3-d3e6df99134e",
+   "appeal": "뉴욕 사람 400만 명 모두에게 이야기가 있다. 「크리스마스 선물」을 비롯해 마지막 줄에서 뒤집히는 오 헨리 단편들.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.7,
+    "adult": 0.75
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "a72fb0ed-e293-4fae-9289-434a1aabd17f",
+   "appeal": "노예로 태어나 기차 식당칸 요리사가 된 루퍼스 에스테스가 남긴 요리책. 레시피 속에 한 사람의 인생이 보인다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.2,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "a753eab9-6e4c-4e92-9e08-4ac4b6ae5f76",
+   "appeal": "하굣길에 무당벌레를 발견한 두 아이. 이건 어떤 곤충일까요?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "a77d09a3-fe6f-4838-a033-604308891cb3",
+   "appeal": "아침 해가 떠올라 센조를 깨워요. 해와 함께 시작하는 센조의 하루를 따라가 봐요.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "a7c2b064-2784-42ff-88c9-e0b018ebb040",
+   "appeal": "피부가 밝아 백인으로 '통과'할 수 있었던 흑인 여성 미미. 가족과 공동체를 떠날 것인가, 자기를 지킬 것인가의 선택을 마주한다.",
+   "audience_fit": {
+    "child": 0.01,
+    "teen": 0.4,
+    "adult": 0.75
+   },
+   "cautions": [
+    "인종·민족 고정관념",
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "a7eab13a-fa77-4097-a71b-fa28b5a038f2",
+   "appeal": "나무 삼각형 하나로 무엇을 할 수 있을까요? 모양을 따라 상상해 봐요.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "a7f2d530-e469-41e1-91cd-cf44613702ae",
+   "appeal": "남자아이를 원했던 남매 집에 실수로 온 수다쟁이 빨강머리 고아 앤. 상상력 넘치는 소녀가 조용한 마을을 뒤흔든다.",
+   "audience_fit": {
+    "child": 0.7,
+    "teen": 0.75,
+    "adult": 0.6
+   },
+   "cautions": [],
+   "known_for": [
+    {
+     "text": "1985년 드라마 등 영상화",
+     "url": "https://en.wikipedia.org/wiki/Anne_of_Green_Gables"
+    }
+   ]
+  },
+  {
+   "id": "a7f39eb3-235a-4849-b3f2-6bb9645dd332",
+   "appeal": "나무는 사람보다 훨씬 먼저 지구에 살았어요. 나무가 없다면 우리는 어떻게 될까요? 나무 사이를 걸으며 알아봐요.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "a808b1d7-17b8-4483-830a-5ee81a6bd1cf",
+   "appeal": "상상력이 큰 꼬마 체자는 가끔 무서워요. 그런데 상상력이 무서움을 이기게 해 줄 수도 있지 않을까요?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "a8177990-6b4f-49b1-8ac4-068f00c821eb",
+   "appeal": "주말에 학교 뒷산에서 고구마를 굽던 곰인형, 오리, 물고기. 그런데 학교에 불이 났어요!",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "a8294606-a181-4ec0-a0e1-ce41a1a76db6",
+   "appeal": "해적은 어떻게 생겨나 아메리카 해안으로 퍼졌을까? 실존 해적들의 약탈과 최후를 이야기처럼 들려주는 역사서.",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.65,
+    "adult": 0.55
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "a888a6a9-7654-45ae-946b-98b405522d65",
+   "appeal": "하루 종일 꿈꾸는 걸 좋아하는 론디. 꿈은 론디를 어디로 데려갈까요?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "a89c0ee2-b3f2-4a59-bf23-b1487c6d9c20",
+   "appeal": "도움의 손길이 필요한 순간, 누가 손을 내밀까요?",
+   "audience_fit": {
+    "child": 0.75,
+    "teen": 0.25,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "a8c870d4-52dd-4dc5-a2f6-f4c9eb710042",
+   "appeal": "가뭄철 물이 귀한 동숨바 마을로 이사 온 네사. 물을 지키는 전사가 될 수 있을까요?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "a90c6587-a8f5-429f-a615-672e4a794ef7",
+   "appeal": "겨울 교복을 꺼내고 볶은 견과 냄새가 퍼지는 계절. 메누의 따뜻한 겨울 이야기를 들어 봐요.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "a9313ecd-7f6d-43d6-8f79-b022438cb586",
+   "appeal": "최고의 둥지를 찾아 길을 떠난 새 두 마리. 최고의 둥지는 어디에 있을까요?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "a9440a1e-d91a-4f21-aad4-49a350978fe2",
+   "appeal": "어느 날 파파는 심술구름과 함께 일어났어요. 엄마와 파파는 심술구름을 쫓아낼 수 있을까요?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "a950949e-0c98-45d9-85c6-917155709f2b",
+   "appeal": "선생님을 좋아하는 소녀는 선생님처럼 되고 싶어요. 무엇부터 따라 해 볼까요?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "a98780a9-25eb-4ef2-a9e9-491bbf8b9ea8",
+   "appeal": "젖었을까, 말랐을까? 그림을 보며 맞혀 봐요.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.1,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "a98cdfe8-8f2a-4f66-9c95-15666529ae20",
+   "appeal": "링의 여섯 번째 생일, 엄마는 국수를 만들고 아빠는 등불을 걸어요. 그런데 특별한 선물은 있을까요?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "a99f0a5a-2a65-4b8f-95f4-5475ef5118f8",
+   "appeal": "무지개처럼 알록달록한 삼바르를 만든다고? 냄비 속에 무엇이 들어갈까요?",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "a9e811e1-7d0a-4b26-9eea-3b321d855c54",
+   "appeal": "달콤한 것과 새콤한 것, 무엇이 무엇일까요? 맛을 맞혀 봐요.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.1,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "aa0c2b99-d9ef-41fd-a00b-b070bf39de36",
+   "appeal": "산골로 여행을 간 아샤 가족이 새해를 맞는 새로운 방법, 바이사비 축제를 경험해요.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  }
+ ]
+}

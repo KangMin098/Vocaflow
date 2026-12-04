@@ -3,10 +3,10 @@
 > 측정: vocaflow-dev `library_books`, status='published' · license PD 계열 · `author_death_year` > 1962 이고 사망+70 ≥ 2026.
 > 사망연도 근거: 사망연도 백필 드레인(`scripts/lcp/death-year`, Wikidata P570) — 각 행 `curation_metadata.death_year_evidence` 에 같은 URL 이 있다.
 > 규칙: 한국 저작권 사후 70년(사망 다음 해 1월 1일 기산) → **사망연도+71 년 1월 1일부터 자유 이용**. 1962 이전 사망자는 2013 연장 비소급으로 만료.
-> 영향 측정 전체: [lcp-sourcing-p2-impact.md](./lcp-sourcing-p2-impact.md) · 게이트 SQL 초안: [lcp-sourcing-p2-rights-gate.sql](./lcp-sourcing-p2-rights-gate.sql)(미적용).
+> 영향 측정 전체: [lcp-sourcing-p2-impact.md](./lcp-sourcing-p2-impact.md) · 게이트 SQL 초안: [lcp-sourcing-p2-rights-gate.sql](./lcp-sourcing-p2-rights-gate.sql)(문서 전용 · 적용하지 않음).
 
-**발행본 30권 · 저자 19명.** 번역자 때문에 보호기간 내인 발행본은 0권(확인된 번역자 사망연도 최댓값 1961).
-이 문서는 목록만 낸다 — 내림·유지는 사용자 결정이며 아무 책도 내리지 않았다.
+**발행본 30권 · 저자 19명**(+ 수동 조사로 필명 4권 추가 확인 → 표지 34권). 번역자 때문에 보호기간 내인 발행본은 0권(확인된 번역자 사망연도 최댓값 1961).
+아무 책도 내리지 않았다 — 사용자 결정(2026-12-04): 전부 유지하고 표지만 단다.
 
 | 저자 | 사망 | 자유 이용 시작 | 권수 | 제목 | 근거 |
 |---|---:|---:|---:|---|---|
@@ -30,25 +30,40 @@
 | Robert Sheckley | 2005 | 2076-01-01 | 1 | Short Fiction | https://www.wikidata.org/wiki/Q333246 |
 | Andre Norton | 2005 | 2076-01-01 | 2 | Ralestone Luck · Star Born | https://www.wikidata.org/wiki/Q235899 |
 
-## 확정하지 못한 발행본 (보호기간 판단 보류 · 15권 + 번역자 미확정 4권)
+## 수동 확인 19권 — 조사 결과 (2026-12-04)
 
-| 저자 | 권수 | 미확정 사유 |
-|---|---:|---|
-| Carolyn Keene | 1 | 공동 필명(Wikidata 후보 사망 1930·1982·2002 — 실제 집필자 확인 필요, 1963 이후 사망자 포함) |
-| Franklin W. Dixon | 3 | 공동 필명(후보 1930·1982) |
-| Samuel Butler | 3 | 동명이인 미해소(1902·1680·1839) |
-| Maurice Leblanc | 2 | 동명이인 미해소(1941·1923) |
-| Homer · Plato | 1 · 1 | 고대 — P570 없음 |
-| J. P. Jacobsen · Ethel Voynich · Ronald A. Knox | 1 · 1 · 1 | Wikidata 라벨 불일치·Open Library 사망일 없음 |
-| Robert Derby Holmes | 1 | 검색 결과 없음 |
-| 번역자 미확정 | 4 | The Golden Ass(Adlington) · The Three Musketeers(Robson) · The Decameron(Payne) · The Proposal(번역자 정보 없음) |
+조사 데이터: `scripts/lcp/rights-review/manual-research.json` · DB 반영: `curation_metadata.death_year_evidence.manual_review`(키 병합) · `author_death_year` 는 null 일 때만 채움(13권). 상태는 바꾸지 않았다.
+
+| 책 | 구분 | 결과 | 사망연도 | 판정 | 근거 |
+|---|---|---|---:|---|---|
+| The Bungalow Mystery (Carolyn Keene) | 필명 | 채움 | 2002 (Mildred Wirt Benson) | **보호** → keep_takedown_on_request · 2073 | https://en.wikipedia.org/wiki/Mildred_Benson |
+| The Secret of the Old Mill (Franklin W. Dixon) | 필명 | 채움 | 1977 (Leslie McFarlane) | **보호** → keep_takedown_on_request · 2048 | https://en.wikipedia.org/wiki/Leslie_McFarlane |
+| Hunting for Hidden Gold (Dixon) | 필명 | 채움 | 1977 (McFarlane) | **보호** → keep_takedown_on_request · 2048 | 같음 |
+| The Mystery of Cabin Island (Dixon) | 필명 | 채움 | 1977 (McFarlane) | **보호** → keep_takedown_on_request · 2048 | 같음 |
+| Erewhon · The Way of All Flesh (Samuel Butler) | 동명이인 | 채움 | 1902 | 만료 | https://en.wikipedia.org/wiki/Samuel_Butler_(novelist) |
+| Hudibras (Samuel Butler) | 동명이인 | 채움 | 1680 | 만료 | https://en.wikipedia.org/wiki/Samuel_Butler_(poet) |
+| The Confessions of Arsène Lupin · 813 (Leblanc) | 동명이인 | 채움 | 1941 | 만료(번역자 1921) | https://en.wikipedia.org/wiki/Maurice_Leblanc |
+| Dialogues (Plato) | 고대 | 채움 | -348 (기원전 348/347) | 만료(번역자 1893) | https://en.wikipedia.org/wiki/Plato |
+| The Odyssey (Homer) | 고대 | 근거만 | 미상(열 비움) | 만료(번역자 1878) | https://en.wikipedia.org/wiki/Homer |
+| Niels Lyhne (J. P. Jacobsen) | 라벨 불일치 | 채움 | 1885 | 만료(번역자 1945) | https://en.wikipedia.org/wiki/Jens_Peter_Jacobsen |
+| The Gadfly (Ethel Voynich) | 라벨 불일치 | 채움 | 1960 | 만료 | https://en.wikipedia.org/wiki/Ethel_Lilian_Voynich |
+| The Viaduct Murder (Ronald A. Knox) | 라벨 불일치 | 채움 | 1957 | 만료 | https://en.wikipedia.org/wiki/Ronald_Knox |
+| A Yankee in the Trenches (Robert Derby Holmes) | 검색 없음 | **미해결** | — | 판단 보류(1918 출간 보스턴 출신 참전 하사, 생몰년 공개 자료 없음 — 1963 이후 사망 배제 불가) | https://standardebooks.org/ebooks/robert-derby-holmes/a-yankee-in-the-trenches |
+| The Golden Ass | 번역자 | 근거만 | Adlington 1574 | 만료 | https://en.wikipedia.org/wiki/William_Adlington |
+| The Three Musketeers | 번역자 | 근거만 | Robson 1863 | 만료 | https://en.wikisource.org/wiki/Author:William_Robson_(1785-1863) |
+| The Decameron | 번역자 | 근거만 | Payne 1916 | 만료 | https://en.wikipedia.org/wiki/John_Payne_(poet) |
+| The Proposal | 번역자 | 근거만(추정) | Julius West 1918 | 만료(추정 일치 — Wikisource 원본 번역자 표기 없음) | https://www.gutenberg.org/ebooks/7986 |
+
+요약: 19권 중 **보호 4**(필명 — 표지 부착) · 만료 확인 14 · **미해결 1**(Holmes).
+
+## 권리 표지 (사용자 결정 2026-12-04 · 적용 완료)
+
+`curation_metadata.rights_review = { kr_protected, action, free_from, evidence, marked_at }` — `scripts/lcp/rights-review/mark.mjs --commit`.
+상태·`copyright_safe_in_kr`·화면 노출은 바꾸지 않았다. 관리자 `/admin/curation` 도서 목록에서 「권리 표지」로 거를 수 있다.
+
+- `hide_before_public_launch` **12권** — Agatha Christie 4 · P. G. Wodehouse 6 · Philip K. Dick 1 · T. S. Eliot 1
+- `keep_takedown_on_request` **22권** — 위 표의 나머지 18권 + 필명 4권(Keene 1 · Dixon 3)
 
 ## 같은 기준의 비발행 행 (참고)
 
-ready 9권 · archived 12권도 보호기간 내다. 게이트 SQL 을 적용하면 ready 9권은 발행 전이가 막힌다.
-
-## 사용자 결정
-
-1. 위 30권 처리 — 내림(archived) / 유지(검토 뷰에 남김).
-2. 게이트 SQL 적용 여부(적용 시 기존 발행본은 건드리지 않고 새 발행 전이만 차단).
-3. 필명 4권(Keene·Dixon)의 실제 집필자 기준 판단.
+ready 9권 · archived 12권도 보호기간 내다. 권리 게이트 SQL 은 **적용하지 않는다**(사용자 결정 2026-12-04) — 초안은 새 발행에만 적용되는 형태의 문서로만 남겼다.

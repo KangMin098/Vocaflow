@@ -1,0 +1,329 @@
+{
+  "chunk": 18,
+  "resolved_at": "2026-12-04T03:28:33.057Z",
+  "groups": [
+    {
+      "author": "Woodrow Wilson",
+      "author_result": {
+        "name": "Woodrow Wilson",
+        "death_year": 1924,
+        "birth_year": 1856,
+        "method": "wikidata_p570",
+        "match": "writer:28th President of the United States (1913–1921)",
+        "qid": "Q34296",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q34296"
+        ],
+        "namesakes": 2
+      },
+      "books": [
+        {
+          "id": "0baf2178-ce39-4c68-a325-38d315a478d7",
+          "title": "The New Freedom",
+          "status": "done",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "World English Bible",
+      "author_result": {
+        "name": "World English Bible",
+        "death_year": null,
+        "reason": "wikidata_no_human_match+openlibrary_no_death_date"
+      },
+      "books": [
+        {
+          "id": "0a1aa263-30b6-4913-8905-85f1c201275c",
+          "title": "Bible (WEB) 19: Psalms - Selections",
+          "status": "done",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "a7aa9005-bdbc-42b0-8174-5e0a6058f288",
+          "title": "Bible (WEB) NT 04: John",
+          "status": "done",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "ff1b0a3b-a22c-4de3-ba98-e632ba21a6f2",
+          "title": "Bible (WEB) NT 09: Galatians",
+          "status": "done",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Xavier de Maistre",
+      "author_result": {
+        "name": "Xavier de Maistre",
+        "death_year": 1852,
+        "birth_year": 1763,
+        "method": "wikidata_p570",
+        "match": "writer:French writer (1763-1852)",
+        "qid": "Q2737006",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q2737006"
+        ],
+        "namesakes": 3
+      },
+      "books": [
+        {
+          "id": "afa85c2b-3641-491b-8a59-cf549a8ede3b",
+          "title": "Short Fiction",
+          "status": "done",
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug"
+          ],
+          "translators": [
+            {
+              "slug": "various-translators",
+              "role": "contributor_role_unverified",
+              "name": "Various Translators",
+              "death_year": null,
+              "reason": "wikidata_no_hit+openlibrary_no_death_date"
+            }
+          ],
+          "translator_death_year": null,
+          "translator_reason": "translator_unresolved"
+        }
+      ]
+    },
+    {
+      "author": "Yevgeny Zamyatin",
+      "author_result": {
+        "name": "Yevgeny Zamyatin",
+        "death_year": 1937,
+        "birth_year": 1884,
+        "method": "wikidata_p570",
+        "match": "p800:We",
+        "qid": "Q204868",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q204868"
+        ],
+        "namesakes": 3
+      },
+      "books": [
+        {
+          "id": "3d539f0a-a87b-4dae-9b31-45ec3a6b3137",
+          "title": "We",
+          "status": "done",
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug"
+          ],
+          "translators": [
+            {
+              "slug": "gregory-zilboorg",
+              "role": "translator",
+              "name": "Gregory Zilboorg",
+              "death_year": 1959,
+              "birth_year": 1890,
+              "method": "wikidata_p570",
+              "match": "occupation:translator",
+              "qid": "Q1545432",
+              "evidence": [
+                "https://www.wikidata.org/wiki/Q1545432"
+              ],
+              "namesakes": 1
+            }
+          ],
+          "translator_death_year": 1959,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Yung Wing",
+      "author_result": {
+        "name": "Yung Wing",
+        "death_year": null,
+        "reason": "wikidata_no_writer_match+openlibrary_no_title_match"
+      },
+      "books": [
+        {
+          "id": "024c1598-1639-49c5-bd9c-e08ede4ad119",
+          "title": "My Life in China and America",
+          "status": "done",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Zane Grey",
+      "author_result": {
+        "name": "Zane Grey",
+        "death_year": 1939,
+        "birth_year": 1872,
+        "method": "wikidata_p570",
+        "match": "p800:Riders of the Purple Sage",
+        "qid": "Q146763",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q146763"
+        ],
+        "namesakes": 2
+      },
+      "books": [
+        {
+          "id": "6d3fd359-fac4-4b39-b77e-6a1cf22d65c8",
+          "title": "Betty Zane",
+          "status": "done",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "fc8dcef0-5efa-4310-8451-82bf3f2ef062",
+          "title": "Riders of the Purple Sage",
+          "status": "done",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Zeami Motokiyo",
+      "author_result": {
+        "name": "Zeami Motokiyo",
+        "death_year": 1443,
+        "birth_year": 1363,
+        "method": "wikidata_p570",
+        "match": "writer:Japanese aesthetician and playwright",
+        "qid": "Q169352",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q169352"
+        ],
+        "namesakes": 1
+      },
+      "books": [
+        {
+          "id": "4b8a1a77-f773-427b-8115-e89fa1f8d8ce",
+          "title": "Plays",
+          "status": "done",
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug"
+          ],
+          "translators": [
+            {
+              "slug": "various-translators",
+              "role": "contributor_role_unverified",
+              "name": "Various Translators",
+              "death_year": null,
+              "reason": "wikidata_no_hit+openlibrary_no_death_date"
+            }
+          ],
+          "translator_death_year": null,
+          "translator_reason": "translator_unresolved"
+        }
+      ]
+    },
+    {
+      "author": "Zitkála-Šá",
+      "author_result": {
+        "name": "Zitkála-Šá",
+        "death_year": 1938,
+        "birth_year": 1876,
+        "method": "wikidata_p570",
+        "match": "writer:Yankton Dakota writer (1876-1938)",
+        "qid": "Q2668090",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q2668090"
+        ],
+        "namesakes": 1
+      },
+      "books": [
+        {
+          "id": "882f7599-91de-41ed-a8fc-28462b8e86e6",
+          "title": "Old Indian Legends",
+          "status": "done",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "8d2a62a6-0466-40ce-ad79-c199fcc64c7f",
+          "title": "American Indian Stories",
+          "status": "done",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Zofia Nałkowska",
+      "author_result": {
+        "name": "Zofia Nałkowska",
+        "death_year": 1954,
+        "birth_year": 1884,
+        "method": "wikidata_p570",
+        "match": "writer:Polish prose writer, journalist & dramatist (1884-1954)",
+        "qid": "Q218319",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q218319"
+        ],
+        "namesakes": 1
+      },
+      "books": [
+        {
+          "id": "7817d843-f39d-42bb-9008-114fc0f2ed27",
+          "title": "Women",
+          "status": "done",
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug"
+          ],
+          "translators": [
+            {
+              "slug": "michael-henry-dziewicki",
+              "role": "translator",
+              "name": "Michael Henry Dziewicki",
+              "death_year": 1928,
+              "birth_year": 1851,
+              "method": "wikidata_p570",
+              "match": "occupation:translator",
+              "qid": "Q46563352",
+              "evidence": [
+                "https://www.wikidata.org/wiki/Q46563352"
+              ],
+              "namesakes": 1
+            }
+          ],
+          "translator_death_year": 1928,
+          "translator_reason": null
+        }
+      ]
+    }
+  ]
+}

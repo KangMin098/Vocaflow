@@ -1,0 +1,671 @@
+{
+ "items": [
+  {
+   "id": "a3488d22-6a61-4554-98f2-030107a5aab7",
+   "appeal": "외딴 스코틀랜드 섬에서의 의문의 죽음, 정말 사고였을까.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "a388c07a-dc74-4f4c-a652-358bad7fe5c2",
+   "appeal": "탈레랑의 처세 격언대로 움직인 사무원이 유언장 음모에 휘말린다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "a3bb1237-fa95-429b-9267-5ec4d3e494d0",
+   "appeal": "1714년 페루의 다리가 무너져 다섯 명이 죽는다 — 왜 하필 그들이었는지를 수도사가 추적한다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.7
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "a3cd94e3-941d-4ed7-a9b3-029a1cf4d3b1",
+   "appeal": "대수는 지루한 규칙이 아니라 '모르는 것'을 다루는 사고법이다 — 아이들에게 건넨 대수의 철학.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.5,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "a3da65e1-7448-4070-b19e-2f6132c622b5",
+   "appeal": "낭만적인 영국 청년이 스코틀랜드 고원에서 자코바이트 반란에 휩쓸린다 — 역사소설의 출발점.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.5
+   },
+   "cautions": [
+    "방언·고어 문체",
+    "매우 긴 분량"
+   ]
+  },
+  {
+   "id": "a3e824cd-ec26-464f-92d2-80710fbcd902",
+   "appeal": "런던 거리에서 만난 낯선 이들이 들려주는 기괴한 이야기들, 그들은 서로 짜고 무엇을 쫓는가.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "a42df832-7366-45e6-8d95-3143c7eee9f7",
+   "appeal": "환상을 본 마차공은 천상의 명령이라 믿고 세상을 뒤엎으려 한다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "a462f679-b3d6-403b-82be-1eb6c321b904",
+   "appeal": "카이사르부터 도미티아누스까지 로마 황제 12인의 정치와 사생활, 소문까지 낱낱이.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": [
+    "폭력",
+    "성적 내용"
+   ]
+  },
+  {
+   "id": "a473ccfd-bfdd-4d52-b92b-8daa3628112c",
+   "appeal": "연기 자욱한 산업 도시, 시인이 되고 싶은 막내아들과 성공에 집착하는 아버지.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "a4836623-0aaa-4594-ba5f-a8230af97570",
+   "appeal": "강가에서 발견된 남작의 시신, 자살로 보이지만 알리바이들이 어딘가 어긋난다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "a4975ab8-7483-424b-898a-c1393829c5aa",
+   "appeal": "청교도 기사 휴디브라스가 하인과 함께 벌이는 우스꽝스러운 모험 — 17세기 풍자 운문.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.4
+   },
+   "cautions": [
+    "방언·고어 문체"
+   ]
+  },
+  {
+   "id": "a4a70480-a58e-4e0a-b316-2e85a064ddf6",
+   "appeal": "사랑스러운 얼굴 뒤에 숨은 이중생활과 독살 — 선정 소설의 대가 브래든.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "a4cb84f4-a874-44f3-8054-60ee661c412f",
+   "appeal": "눈 위에 남은 발자국 하나가 살인범을 가리킨다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "a4d3aab6-9234-4baf-ae08-f37bdf89df05",
+   "appeal": "쌍둥이 남매가 난파로 헤어지고, 남장한 바이올라가 엉킨 짝사랑의 한가운데 선다.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": [
+    "방언·고어 문체"
+   ]
+  },
+  {
+   "id": "a4e02ded-af12-4228-90ab-6d723adfba80",
+   "appeal": "보물섬 지도를 손에 넣은 소년 짐, 그런데 배의 요리사 실버는 외다리 해적이었다.",
+   "audience_fit": {
+    "child": 0.7,
+    "teen": 0.8,
+    "adult": 0.6
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "a4fc7cd0-de0e-4de0-b572-3b95dbf3ca03",
+   "appeal": "1780년 런던 고든 폭동, 순진한 청년 바너비와 그의 갈까마귀가 폭도 속에 휩쓸린다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력",
+    "매우 긴 분량"
+   ]
+  },
+  {
+   "id": "a5329957-9872-4f45-9af8-2e0ece4353d7",
+   "appeal": "\"Nevermore\" — 밤에 찾아온 갈까마귀 한 마리가 되풀이하는 말, 음악처럼 울리는 포의 시.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "a54b2b27-e507-4bf2-b333-98d9e21f0bc6",
+   "appeal": "런던 거리에 나타난 이집트 딱정벌레 괴물, 네 사람의 증언으로 퍼즐처럼 맞춰지는 공포.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": [
+    "인종·민족 고정관념",
+    "폭력"
+   ]
+  },
+  {
+   "id": "a563274d-b48b-47df-bce6-6a710b90a96a",
+   "appeal": "독일인 측량 기사 올드 섀터핸드와 아파치 추장 비네투의 우정 — 독일어 원문 모험 소설.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.5,
+    "adult": 0.4
+   },
+   "cautions": [
+    "인종·민족 고정관념",
+    "폭력"
+   ]
+  },
+  {
+   "id": "a57d7964-4319-4696-a0af-5cde3a745542",
+   "appeal": "무인도에 홀로 남은 크루소, 맨손으로 집을 짓고 농사를 지으며 28년을 버틴다.",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": [
+    "인종·민족 고정관념"
+   ]
+  },
+  {
+   "id": "a5a6b926-75c1-4954-89e6-0045799e589d",
+   "appeal": "고대 이집트 나일강을 거슬러 오르는 여행, 사라진 왕국의 풍경이 펼쳐진다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "a5b33c96-96c3-413e-8e19-a921ea941b48",
+   "appeal": "로마군이 브리튼을 침공하자 족장의 아들 베릭은 반란군에 가담한다 — 결국 노예로 로마에 끌려가고.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.6,
+    "adult": 0.4
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "a5c11fda-bbdf-474b-bd95-e9caf211c966",
+   "appeal": "사형수, 미치광이, 거짓말쟁이 — 어둡고 강렬한 러시아 단편들.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)",
+    "폭력"
+   ]
+  },
+  {
+   "id": "a5d96e78-4fc6-4b32-a3c7-23c535ddb77c",
+   "appeal": "협박과 살인, 비밀의 집에서 벌어지는 에드거 월리스식 추격.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "a5ea3d05-48a5-446e-8a43-69de6498da44",
+   "appeal": "가정교사 미리엄의 생각이 흐르는 대로 따라가는 의식의 흐름 소설.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "a5f1dd84-06ab-4220-a0b7-3b9a5d5cff5a",
+   "appeal": "이익만 따지는 경제학은 옳은가 — 노동과 정의를 다시 묻는 러스킨의 도전.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "a61c81c7-03c5-4ef9-8bd0-77f43275da7a",
+   "appeal": "파리에서 팜플로나의 투우 축제로, 상처 입은 사랑과 술에 젖은 '길 잃은 세대'.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.7
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "a66dcabe-4f45-47c2-8178-9048a274f0af",
+   "appeal": "열두 살 로라, 멜버른 기숙학교에서 친구와 거짓말, 체면의 규칙을 배운다.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "a6ad9501-e29b-417f-8c43-4d29cd2e0415",
+   "appeal": "아서왕과 원탁의 기사, 성배 탐색과 랜슬롯의 배신까지 — 아서 전설의 집대성.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": [
+    "방언·고어 문체",
+    "매우 긴 분량",
+    "폭력"
+   ]
+  },
+  {
+   "id": "a6c3c360-cf07-4723-a997-b603bc52961a",
+   "appeal": "여러 작가의 짧은 소설 스무 편 — 골라 읽는 단편 모음.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "a6d91207-4869-4a14-a049-5666d7e545c5",
+   "appeal": "전쟁터 막사에서 로마 황제가 자신에게 쓴 메모 — 화내지 말고, 할 일을 하라.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "a6e3f7a0-3781-4819-98b1-0c412b4cea57",
+   "appeal": "오즈로 가는 길 위에서 도로시는 털북숭이 남자, 무지개 딸과 함께 길을 잃는다.",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.3,
+    "adult": 0.2
+   },
+   "cautions": []
+  },
+  {
+   "id": "a71be7e6-17f2-4414-a3fc-35b9b0b2a388",
+   "appeal": "별장에서 살해된 장관, 신문사 소유주 탐정 게스린이 뛰어든다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "a758867c-e46c-474e-b35e-36b0cb3e82f8",
+   "appeal": "신비한 여인을 따라 세상 너머 숲으로 간 청년, 거기서 마녀 여주인의 노예가 된 처녀를 만난다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": [
+    "방언·고어 문체"
+   ]
+  },
+  {
+   "id": "a7a79399-869b-4b6e-9c64-29b17f4106d4",
+   "appeal": "브라운 신부가 밝히는 추리의 비밀 — 범인의 마음 속으로 들어가는 것.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "a7aa9005-bdbc-42b0-8174-5e0a6058f288",
+   "appeal": "\"태초에 말씀이 계시니라\" — 예수의 삶을 상징과 대화로 그린 요한복음.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "a7b63a3b-11f4-40d4-b534-a1d8b0db6fac",
+   "appeal": "몰락한 귀족 라브레츠키는 고향 영지에서 순수한 처녀 리자를 만나지만, 죽은 줄 알았던 아내가 돌아온다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "a7e7df3d-1535-4169-93bd-40a102196738",
+   "appeal": "길이가 긴 시 일곱 편을 모은 모음.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "a800189e-7dea-482a-bc32-292d1028ed94",
+   "appeal": "무덤 속 마을 사람들이 한 명씩 입을 열어 살아서 못 한 진실을 털어놓는다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.7
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "a8215127-a278-4ac9-90da-7e7c1bc34975",
+   "appeal": "까마귀와 여우, 매미와 개미 — 라퐁텐 우화 1권을 프랑스어로.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.4,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "a83e1af2-2818-4365-bc4c-d8f8facfaf60",
+   "appeal": "\"나는 아픈 인간이다\" — 지하에 틀어박힌 남자가 이성과 진보를 비웃으며 스스로를 해부한다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "a8468ef5-0981-4bc3-b261-bcda636aaaf1",
+   "appeal": "머리를 맞고 깨어 보니 6세기 아서왕의 궁정 — 19세기 공장장이 기술로 중세를 바꾸려 한다.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.6,
+    "adult": 0.7
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "a853bed7-e257-48ed-8fd2-a97050cc5432",
+   "appeal": "남에게 해를 끼치지 않는 한 개인은 자유로워야 한다 — 표현의 자유를 지킨 고전 논증.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "a88c1901-bfe3-4c71-8b5c-3101e2d6e6d9",
+   "appeal": "무엇이든 웃겨서 웃음을 멈추지 못하는 순다리, 혹시 나한테 문제가 있는 걸까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "a8a8d29d-35b4-4124-9de6-27440ca04b46",
+   "appeal": "복수를 위해 냉정하게 살아온 중세 기사 사이먼, 그가 사로잡은 여인 앞에서 처음 흔들린다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "a8bb444b-efa3-492e-b9d4-8eaaee112646",
+   "appeal": "빈민 여성으로 위장해 런던 밤거리와 숙소를 떠돈 기자의 생생한 잠입 르포.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "a8f28c85-862b-4727-a086-394c0b49cde4",
+   "appeal": "시카고의 교통 사업을 장악하려는 금융가 카우퍼우드, 그의 욕망은 끝이 없다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.5
+   },
+   "cautions": [
+    "매우 긴 분량",
+    "성적 내용"
+   ]
+  },
+  {
+   "id": "a8f94a5b-d351-4dfd-b698-92d3b616e25d",
+   "appeal": "엄마는 잠자기 전에 돌아온다고 했어요 — 로자는 엄마 없는 긴 하루를 무엇을 하며 보낼까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0
+   },
+   "cautions": []
+  },
+  {
+   "id": "a9212490-1e3f-4bf6-b811-e9d805fe7d80",
+   "appeal": "대마 환각에 빠졌다 헤어 나오기까지, 19세기 청년의 솔직한 체험 기록.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": [
+    "약물"
+   ]
+  },
+  {
+   "id": "a92c5f95-e121-4bf8-9f4c-2e8bc5612c7e",
+   "appeal": "혁명기 러시아, 상징주의 시인이 섬나라 여왕이 되는 꿈과 현실이 겹치는 기묘한 삼부작.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "a95096e3-7a01-4daa-8728-b2cb8173157a",
+   "appeal": "아프가니스탄에서 돌아온 군의관 왓슨이 셜록 홈즈와 처음 만나고, 벽에는 피로 쓴 'RACHE'가 남아 있다.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.8,
+    "adult": 0.7
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "a9804c72-d10c-45cd-8878-c970c124800d",
+   "appeal": "선량한 목사 가족에게 파산과 유괴, 투옥이 차례로 닥친다 — 그래도 그는 웃을 수 있을까.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "a9c53d78-3f29-4c0e-9069-8e7262b1103f",
+   "appeal": "전신기 너머의 상대와 사랑에 빠진 여성 전신수 — 19세기판 온라인 연애.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "aa364c5f-4f79-492b-83db-74087761672b",
+   "appeal": "봄의 수선화 들판을 떠올리며 외로움을 견디는 워즈워스의 시, 여러 목소리로 읽는다.",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "aa3d620e-8575-4e3e-a571-f649a4deb5d3",
+   "appeal": "약혼녀와 자유분방한 백작부인 사이에서 뉴욕 신사 뉴랜드는 사회의 규칙을 깰 수 있을까.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "aa519bc5-e341-43e0-ab8f-0a1a2a02749f",
+   "appeal": "블루스와 재즈의 리듬으로 할렘의 일상과 꿈을 노래한 랭스턴 휴스의 시.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "aa79e2d6-2390-4614-b146-283b12f87f60",
+   "appeal": "효도와 예, 배움에 대한 공자의 짧은 말들 — 영어로 옮긴 논어.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "aa994a7e-ed51-445e-b342-9dc9de1d08b2",
+   "appeal": "나이팅게일의 노래, 그리스 항아리 — 아름다움과 죽음을 노래한 키츠의 송시.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "aa9e7ffb-650b-44ae-9e23-fc9b2bfdd232",
+   "appeal": "뉴욕에 모여든 수십 명의 삶이 몽타주처럼 교차한다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "aad0ea2e-155f-4206-9226-258b2d9571de",
+   "appeal": "가난한 집 딸 앨리스는 부잣집 청년에게 잘 보이려 거짓 체면을 꾸며 간다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": []
+  }
+ ]
+}

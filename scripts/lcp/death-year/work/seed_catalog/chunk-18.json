@@ -1,0 +1,248 @@
+{
+  "chunk": 18,
+  "exported_at": "2026-12-04T03:08:22.157Z",
+  "groups": [
+    {
+      "author": "Woodrow Wilson",
+      "books": [
+        {
+          "id": "0baf2178-ce39-4c68-a325-38d315a478d7",
+          "title": "The New Freedom",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "woodrow-wilson/the-new-freedom",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "World English Bible",
+      "books": [
+        {
+          "id": "0a1aa263-30b6-4913-8905-85f1c201275c",
+          "title": "Bible (WEB) 19: Psalms - Selections",
+          "status": "done",
+          "source": "librivox",
+          "source_id": "255",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "a7aa9005-bdbc-42b0-8174-5e0a6058f288",
+          "title": "Bible (WEB) NT 04: John",
+          "status": "done",
+          "source": "librivox",
+          "source_id": "324",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "ff1b0a3b-a22c-4de3-ba98-e632ba21a6f2",
+          "title": "Bible (WEB) NT 09: Galatians",
+          "status": "done",
+          "source": "librivox",
+          "source_id": "687",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Xavier de Maistre",
+      "books": [
+        {
+          "id": "afa85c2b-3641-491b-8a59-cf549a8ede3b",
+          "title": "Short Fiction",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "xavier-de-maistre/short-fiction/various-translators",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "various-translators",
+              "name": "Various Translators"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "Yevgeny Zamyatin",
+      "books": [
+        {
+          "id": "3d539f0a-a87b-4dae-9b31-45ec3a6b3137",
+          "title": "We",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "yevgeny-zamyatin/we/gregory-zilboorg",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "gregory-zilboorg",
+              "name": "Gregory Zilboorg"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "Yung Wing",
+      "books": [
+        {
+          "id": "024c1598-1639-49c5-bd9c-e08ede4ad119",
+          "title": "My Life in China and America",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "yung-wing/my-life-in-china-and-america",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Zane Grey",
+      "books": [
+        {
+          "id": "6d3fd359-fac4-4b39-b77e-6a1cf22d65c8",
+          "title": "Betty Zane",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "zane-grey/betty-zane",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "fc8dcef0-5efa-4310-8451-82bf3f2ef062",
+          "title": "Riders of the Purple Sage",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "zane-grey/riders-of-the-purple-sage",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Zeami Motokiyo",
+      "books": [
+        {
+          "id": "4b8a1a77-f773-427b-8115-e89fa1f8d8ce",
+          "title": "Plays",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "zeami-motokiyo/plays/various-translators",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "various-translators",
+              "name": "Various Translators"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "Zitkála-Šá",
+      "books": [
+        {
+          "id": "882f7599-91de-41ed-a8fc-28462b8e86e6",
+          "title": "Old Indian Legends",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "zitkala-sa/old-indian-legends",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "8d2a62a6-0466-40ce-ad79-c199fcc64c7f",
+          "title": "American Indian Stories",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "zitkala-sa/american-indian-stories",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Zofia Nałkowska",
+      "books": [
+        {
+          "id": "7817d843-f39d-42bb-9008-114fc0f2ed27",
+          "title": "Women",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "zofia-nalkowska/women/michael-henry-dziewicki",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "michael-henry-dziewicki",
+              "name": "Michael Henry Dziewicki"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

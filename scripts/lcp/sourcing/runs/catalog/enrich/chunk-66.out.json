@@ -1,0 +1,684 @@
+{
+ "items": [
+  {
+   "id": "c13bae42-81c0-4120-8973-caf4775f9a07",
+   "appeal": "작은 마을에서 자란 아름다운 새 뷰티, 어느 날 용기가 필요한 순간이 온다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "c14d5160-6631-46a1-9b21-37719be596d4",
+   "appeal": "짧은 공공 저작 영시 20편 모음. 하루 한 편씩 골라 읽기 좋은 분량이다.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "c177c01b-4105-4205-a9d0-490bfa93eb8e",
+   "appeal": "하늘에서 떨어진 원통에서 화성인이 기어 나오고, 런던이 하루아침에 무너진다. 인간은 어떻게 살아남을까?",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.75,
+    "adult": 0.6
+   },
+   "cautions": [
+    "폭력",
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ],
+   "known_for": [
+    {
+     "text": "라디오극·영화로 유명",
+     "url": "https://en.wikipedia.org/wiki/The_War_of_the_Worlds"
+    }
+   ]
+  },
+  {
+   "id": "c18488bf-352a-49dd-94f9-05a50c59945a",
+   "appeal": "유령들의 극장이라니! 무대 위에서 무슨 일이 벌어질까?",
+   "audience_fit": {
+    "child": 0.75,
+    "teen": 0.35,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "c18afa45-caa4-48c1-9da9-4807d64b43ea",
+   "appeal": "어둠과 싸우며 집을 빛과 조각상으로 가득 채운 헬렌 마틴스의 이야기를 그녀가 만든 조각상이 들려준다.",
+   "audience_fit": {
+    "child": 0.6,
+    "teen": 0.4,
+    "adult": 0.2
+   },
+   "cautions": []
+  },
+  {
+   "id": "c19a0377-5dd8-4c8d-ad0d-17eea5089274",
+   "appeal": "짧은 소설 10편 모음. 한 번에 끝나는 이야기들이라 부담 없이 고를 수 있다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.45,
+    "adult": 0.55
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "c1abe382-5169-4a7a-b155-c33c0061bf42",
+   "appeal": "오빠 학교 축제에서 알리자가 네팔의 여러 민족을 만난다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "c1cb66c9-1df5-4a91-90ef-aabd7af2217d",
+   "appeal": "아기 개구리 프롬이 마을 밖 아름다운 곳을 찾아 길을 떠난다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "c1e6499f-dcfa-4f94-99fa-30adb2f3c030",
+   "appeal": "노예로 태어나 서부 카우보이가 된 「데드우드 딕」이 자기 목소리로 들려주는 거친 서부 모험.",
+   "audience_fit": {
+    "child": 0.02,
+    "teen": 0.45,
+    "adult": 0.55
+   },
+   "cautions": [
+    "폭력",
+    "인종·민족 고정관념",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "c1efac6e-a580-4e93-9217-a747545d249f",
+   "appeal": "역기를 드는 공주라니! 공주는 어떤 힘을 보여 줄까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.3,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "c1f00278-c649-47cd-ac7b-985bf3547832",
+   "appeal": "손님을 한 명씩 초대해 놓고 서로 상대를 바꿔 치는 괴짜 예술가 가족의 주말. 대사만으로 웃기는 희극.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.65
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "c1f4a406-02ce-4c79-a021-95ab92911e08",
+   "appeal": "엄마가 5분만 나갔다 온대. 그동안 무슨 일이 생길 수 있을까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "c222d142-ab37-4022-95b2-ecfbbc147c01",
+   "appeal": "공 하나로 할 수 있는 일이 이렇게 많다! 여러 스포츠를 알아보자.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "c2247042-d5e8-4d2c-96ba-851aadd82ca9",
+   "appeal": "놀기 좋아하는 돼지가 어느 날 사라졌다. 돼지는 돌아올까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "c260aa74-a8ac-4086-809e-444c83591237",
+   "appeal": "「서신들의 여왕」으로 불리는 바울의 편지. 교회와 화해, 영적 전쟁의 비유가 담겼다.",
+   "audience_fit": {
+    "child": 0.02,
+    "teen": 0.2,
+    "adult": 0.45
+   },
+   "cautions": [
+    "방언·고어 문체"
+   ]
+  },
+  {
+   "id": "c2824705-6e65-4db8-88c9-9e161aa64195",
+   "appeal": "호랑이가 숲을 지나가면 동물들이 소리로 알린다. 읽고 나서 이해 질문도 풀어 보자.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "c2a0713b-0bbe-46f4-8437-d4cddd0aa4a8",
+   "appeal": "여름날의 모험, 어떤 일이 기다리고 있을까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "c2a76eb4-5de7-4925-8142-033714c2fede",
+   "appeal": "늘 바쁘게 돌아다니는 리미, 형의 일을 자꾸 방해하는데 빨간 책은 무슨 역할을 할까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "c2c8c4d2-e471-4b2a-9a35-b65f2c7a0c7c",
+   "appeal": "올빼미와 고양이가 초록 배를 타고 결혼 반지를 찾아 떠난다. 말도 안 되는 리듬이 즐거운 난센스 시.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.4,
+    "adult": 0.4
+   },
+   "cautions": [],
+   "known_for": [
+    {
+     "text": "넌센스 시의 대표작",
+     "url": "https://en.wikipedia.org/wiki/The_Owl_and_the_Pussy-cat"
+    }
+   ]
+  },
+  {
+   "id": "c2efa531-dcd0-4853-b95b-29824fa315ac",
+   "appeal": "쐐기풀에 손을 다친 파상, 할머니는 그 풀로 무엇을 할까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "c2fab4b2-e2d3-4792-8c98-d00e6ac9b005",
+   "appeal": "똑똑하다고 자부하는 젊은 과부 레이첼이 세상을 바꾸려다 사기꾼에게 걸려든다. 여성의 지성과 한계를 묻는 소설.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.25,
+    "adult": 0.5
+   },
+   "cautions": [
+    "매우 긴 분량",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "c3070787-a470-4e13-b634-7fe298a665cd",
+   "appeal": "망가진 자연을 함께 되살리는 방법을 알아보는 그림책.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "c325e6da-eb15-4164-a363-734a1c6af29d",
+   "appeal": "니체가 기독교 도덕 전체를 고발하며 「가치의 재평가」를 선언한다. 가장 공격적인 마지막 저작.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.45
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "c343a0f8-af07-4be8-9504-8b56785fa9b8",
+   "appeal": "1215년, 귀족들이 왕에게 받아낸 약속문. 「법 앞에서 왕도 예외가 아니다」의 출발점.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.4
+   },
+   "cautions": [
+    "방언·고어 문체"
+   ],
+   "known_for": [
+    {
+     "text": "마그나 카르타",
+     "url": "https://en.wikipedia.org/wiki/Magna_Carta"
+    }
+   ]
+  },
+  {
+   "id": "c366ce56-25f6-4eec-8553-6ac7d7ac7ed6",
+   "appeal": "숲 가장자리의 노래하는 여인은 누구의 딸일까? 밀레이의 신비로운 민담풍 시.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.35,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "c36bee35-4093-405a-9b9e-d4cc0d048ea6",
+   "appeal": "크리켓 스타이자 신사 도둑 래플스가 다시 런던 상류층의 보석을 노린다. 홈즈와 반대편에 선 범죄 모험.",
+   "audience_fit": {
+    "child": 0.02,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "c374773d-80cc-4bc0-9e22-6a518bc66e44",
+   "appeal": "개구리의 다리가 머리 없이도 움직인다면 영혼은 어디 있는가? 다윈의 불도그가 던지는 도발적 질문.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.4
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "c374e828-7446-4d64-9d91-085d0a0f3d7a",
+   "appeal": "앞이 보이지 않는 흰개미들이 개미에게 고마워하는 이유는 무엇일까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "c380b667-2709-469d-8df2-2eb65c096268",
+   "appeal": "침대에서 보는 「이불 나라」, 그림자 친구, 그네 타기. 아이의 눈으로 본 하루를 노래한 동시집.",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.3,
+    "adult": 0.45
+   },
+   "cautions": [
+    "낡은 표현"
+   ],
+   "known_for": [
+    {
+     "text": "스티븐슨의 대표 동시집",
+     "url": "https://en.wikipedia.org/wiki/A_Child's_Garden_of_Verses"
+    }
+   ]
+  },
+  {
+   "id": "c39e9bdc-d13d-4fa0-846a-72393b2c6488",
+   "appeal": "자라지 않는 소년 피터가 웬디 남매를 창밖으로 데리고 날아간다. 네버랜드에는 후크 선장과 요정이 기다린다.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.6,
+    "adult": 0.55
+   },
+   "cautions": [
+    "인종·민족 고정관념",
+    "낡은 표현"
+   ],
+   "known_for": [
+    {
+     "text": "디즈니 애니메이션 등 수차례 영화화",
+     "url": "https://en.wikipedia.org/wiki/Peter_and_Wendy"
+    }
+   ]
+  },
+  {
+   "id": "c3a978df-c4a9-4112-8026-e460729d64e5",
+   "appeal": "꽃밭에는 여러 꽃과 그 꽃을 좋아하는 곤충들이 있다. 누가 누구를 찾아올까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "c3b80faf-5551-40b1-a216-a68efb102ca8",
+   "appeal": "북극 모피 기지를 세운 탐험대, 그런데 그들이 선 땅이 빙산째 떨어져 나가 떠다니기 시작한다.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.55,
+    "adult": 0.45
+   },
+   "cautions": [
+    "낡은 표현",
+    "매우 긴 분량"
+   ]
+  },
+  {
+   "id": "c3c0bde1-2248-4a7b-9795-5dd825d5e560",
+   "appeal": "한쪽 눈 뜨고 잘 수 있을까? 나무 위에서? 풀라는 동물들처럼 자 보고 싶다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "c3ed2439-0c0c-4ae2-85ff-bbbb9453c59d",
+   "appeal": "다는 어디에 갈까? 사는 다가 무엇을 하는지 보게 된다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "c3f73001-98c9-44d5-989c-1e82862e6267",
+   "appeal": "대관식 전날 납치된 왕을 꼭 닮은 영국 신사가 대신 왕관을 쓴다. 들키면 끝인 대역극.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.65,
+    "adult": 0.6
+   },
+   "cautions": [
+    "폭력",
+    "낡은 표현"
+   ],
+   "known_for": [
+    {
+     "text": "여러 차례 영화화",
+     "url": "https://en.wikipedia.org/wiki/The_Prisoner_of_Zenda"
+    }
+   ]
+  },
+  {
+   "id": "c41f5691-4f20-4963-b5b3-64ac5d191ace",
+   "appeal": "정체 모를 알이 엄마를 찾는데, 도와주는 건 심술궂은 양이다!",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "c42add58-319b-4ec5-8134-592df677dcb2",
+   "appeal": "강에 산다는 괴물을 꼭 보고 싶은 소메네아, 망루를 세우고 기다린다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "c44004af-988c-4a3c-9a0a-606039d16c9a",
+   "appeal": "인도에도 공룡이 살았다고? 어떤 공룡들이 있었는지 만나 보자.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "c4685d01-55bf-49c2-b192-f4fcfb77fe91",
+   "appeal": "오늘은 뭘 입지? 옷 고르기가 너무 어려운 소녀의 하루.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "c4917266-318c-4cb3-8ef6-5c3bd6b4e251",
+   "appeal": "소카의 인형이 찢어졌다. 외과의사 엄마와 함께 첫 수술을 해 볼까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "c49e0cfd-e4fe-441a-b148-a4e899a111e5",
+   "appeal": "열두 달 계절의 변화를 가볍고 재치 있게 노래한 네스빗의 시 모음.",
+   "audience_fit": {
+    "child": 0.7,
+    "teen": 0.3,
+    "adult": 0.3
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "c4be97b9-b7ff-4952-bc21-1c799899c0d3",
+   "appeal": "나폴레옹 엘바 탈출 직전의 제노바, 한 영국 청년이 음모와 사랑에 휘말린다. 콘래드의 미완 유작.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.45
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "c4d3dded-5b4e-44b0-9fb3-0e2dddfd4b77",
+   "appeal": "찰스 2세의 죽음부터 제임스 2세의 즉위까지, 왕좌를 둘러싼 긴장을 매콜리가 생생히 그린다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.15,
+    "adult": 0.45
+   },
+   "cautions": [
+    "매우 긴 분량",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "c4dd5d9b-ad43-4926-baae-15980aa6bebb",
+   "appeal": "책을 사랑하는 작은 개미의 큰 계획이 개미 마을을 구한다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "c4e73eb6-55c0-45dc-b4a5-4245452f097b",
+   "appeal": "우주선을 타던 메리 앞에 거대한 피자 모양 행성이 나타났다. 냄새까지 피자다!",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "c4e9d122-2eeb-42db-9b26-201b677c382c",
+   "appeal": "시간을 거슬러 흐르는 강이라니! 강을 따라가면 무엇을 보게 될까?",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.3,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "c5199701-7202-495f-a85c-89be973b48b4",
+   "appeal": "지구가 둥글다면 아래쪽 사람들은 왜 안 떨어질까? 티그 엄마의 대답은?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "c53a3ace-ed6e-429b-b54b-be9b51fb3475",
+   "appeal": "거울 속으로 들어간 앨리스가 거대한 체스판의 졸이 되어 여왕이 되기까지 한 칸씩 나아간다.",
+   "audience_fit": {
+    "child": 0.75,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": [
+    "낡은 표현"
+   ],
+   "known_for": [
+    {
+     "text": "앨리스 속편",
+     "url": "https://en.wikipedia.org/wiki/Through_the_Looking-Glass"
+    }
+   ]
+  },
+  {
+   "id": "c54c5e03-697d-456d-b653-0899f52af838",
+   "appeal": "꽁꽁 언 아침, 추누와 무누가 따뜻한 옷을 못 찾는다! 옷은 어디 있을까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "c55330e1-d430-4055-8e6f-20b4b700a765",
+   "appeal": "자기 피부가 싫은 도마뱀이 피부를 바꾸려고 애쓴다. 결국 좋아하게 될까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "c56f87a8-c43c-4149-a4d9-44a21f981e99",
+   "appeal": "패턴 탐정 프라나브와 함께 숨은 규칙을 찾아보자.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "c5931c4f-07ac-4d37-9a33-b94ced5c163c",
+   "appeal": "코딩은 어디에나 있다! 우리 주변의 기술 속 코딩을 찾아보자.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "c5956a33-c4ed-437a-8d70-446263eca750",
+   "appeal": "멀리멀리 여행하며 자기 집을 찾는 소녀, 어디가 진짜 집일까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "c59dceda-7757-4dd0-a0b4-30b08f52f648",
+   "appeal": "방글라데시 난민촌에서 로힝야 소년 파이살이 뜻밖의 친구를 만난다.",
+   "audience_fit": {
+    "child": 0.75,
+    "teen": 0.35,
+    "adult": 0.15
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "c5a62a47-ba4c-43cf-bfc2-dda2c8595a39",
+   "appeal": "끔찍한 일이 지나간 뒤, 사람들을 돕고 싶은 자불릴레의 꿈이 무지개처럼 이루어진다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "c5e1c471-ba87-4fff-ac92-5ed1ec0f9d9e",
+   "appeal": "새들은 왜 머리를 빗지 않을까? 엉뚱한 질문에서 시작하는 새 이야기.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "c6171f3c-4940-48f9-ac07-ce6cba06b5a1",
+   "appeal": "물뱀을 잡은 칸! 물속 모험에서 이상한 생물들을 만난다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "c62ce7e9-2414-4bef-b349-2413fa606d2f",
+   "appeal": "혼자 놀기 좋아하는 말리, 할머니 말대로 친구를 사귈 수 있을까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "c65b631a-5616-4f07-8a7d-cbab0f200a15",
+   "appeal": "올빼미 씨는 왜 낮에 나오기 부끄러워할까? 밤에만 나오는 이유가 있다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  }
+ ]
+}

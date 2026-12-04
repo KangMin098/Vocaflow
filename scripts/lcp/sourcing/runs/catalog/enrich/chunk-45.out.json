@@ -1,0 +1,683 @@
+{
+ "items": [
+  {
+   "id": "45807a2d-38b6-4db5-a4b2-bdc384b7a3d9",
+   "appeal": "이건 누구일까? 단서를 보고 맞혀 보는 쉬운 그림책.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "45afc562-745f-4143-8f54-07c8aff9b26b",
+   "appeal": "자기 집을 찾아 길을 나선 거북이, 하늘은 어두워지는데 새 친구들이 도와줄 수 있을까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "45c71dc1-7b87-40e2-aa8b-876fc2c58546",
+   "appeal": "꼬마 염소는 친구를 찾고 있다. 누가 친구가 되어 줄까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "45f70dab-e408-42a7-a1ed-7483556c569c",
+   "appeal": "책을 너무 좋아하지만 읽을 책이 모자란 아리, 직접 책을 만들어 보면 어떨까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "46049cef-eafd-4e23-9947-a7e18c416c21",
+   "appeal": "땅콩을 좋아하는 피터, 이모에게 요리법을 배웠다. 그 땅콩으로 무엇을 할까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "460bf122-51d6-42c3-a412-9e735b3cc1af",
+   "appeal": "꿈과 현실은 무엇이 다를까? 바람을 타는 도인과 엉뚱한 우화로 가득한 도가 고전.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.25,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "46130bd2-f063-459e-acd1-5f7fe1c186c0",
+   "appeal": "감옥에 갇힌 바울이 도망친 노예 오네시모를 받아 달라고 주인 빌레몬에게 부탁하는 짧은 편지. 주인과 노예가 형제가 될 수 있을까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.25,
+    "adult": 0.4
+   },
+   "cautions": [
+    "방언·고어 문체"
+   ]
+  },
+  {
+   "id": "46271d0b-a170-40cd-9baf-62bf1775a1c6",
+   "appeal": "수수께끼 풀기를 좋아하는 라나, 채소 수레가 사라졌다! 새로 배운 기자 기술로 해결할 수 있을까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "463f613e-a6f7-4a28-a21c-6fcc86b77200",
+   "appeal": "가난해서 꿈밖에 줄 것이 없다는 시인이 「내 꿈을 밟고 가니 사뿐히 밟아 주오」라고 말한다. 짧고 아름다운 예이츠의 시를 여러 목소리로.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.55,
+    "adult": 0.65
+   },
+   "cautions": [],
+   "known_for": [
+    {
+     "text": "위키백과 문서",
+     "url": "https://en.wikipedia.org/wiki/Aedh_Wishes_for_the_Cloths_of_Heaven"
+    }
+   ]
+  },
+  {
+   "id": "4645a888-9216-4eb6-819a-5b4f322b00ab",
+   "appeal": "코조만 왕은 네드 왕에게 중요한 편지를 보내야 한다. 그런데 어떻게 보내야 제대로 전해질까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "46528597-0f45-4d78-8d5e-e4e01ba221e2",
+   "appeal": "희극 그림으로 먹고살던 랄프 앞에 그림자들의 왕국이 찾아온다. 사람의 그림자는 무엇을 말하려는 걸까?",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.35,
+    "adult": 0.45
+   },
+   "cautions": [
+    "방언·고어 문체"
+   ]
+  },
+  {
+   "id": "4674b135-b174-4d9c-85a4-6c46a1f4b1df",
+   "appeal": "누구의 말도 듣지 않는 독립적인 고양이, 돌아와!",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "46957bdf-8975-4eba-8198-9c29c3e89806",
+   "appeal": "더블린의 평범한 사람들이 작은 깨달음의 순간 앞에서 멈춰 선다. 소년의 첫사랑부터 「죽은 사람들」의 눈 내리는 밤까지 이어지는 단편집.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.65
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ],
+   "known_for": [
+    {
+     "text": "위키백과 문서",
+     "url": "https://en.wikipedia.org/wiki/Dubliners"
+    }
+   ]
+  },
+  {
+   "id": "4697421d-a26d-4155-810e-f6884d1f1f73",
+   "appeal": "엄마가 들려주는 옛이야기 모음(칸나다어 그림책).",
+   "audience_fit": {
+    "child": 0.75,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "46b6f4ae-9721-4e25-be23-ec9747694634",
+   "appeal": "수줍은 코뿔소가 숨바꼭질에 초대받았다. 큰 몸으로 어디에 숨을까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "46d83fba-87c9-49ee-b26a-d0a944571b25",
+   "appeal": "처음 공원에 간 투미, 신나는 모험이 가득하다. 새 친구도 사귈 수 있을까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "46daaed8-b249-4e56-8584-9b44abdfd5ba",
+   "appeal": "악어, 거북이, 펭귄, 닭이 알 하나를 발견했다. 「우리 알이야!」 진짜 주인은 누구일까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "46f8ac4a-f5c8-47ba-b189-9d82217b3a6f",
+   "appeal": "전학 온 토끼는 1등을 하면 친구가 생길 거라 생각한다. 정말 그럴까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "46fdb3b8-96bd-4ea1-86ff-42dd213835fb",
+   "appeal": "못된 까마귀가 참새 알을 노린다. 하지만 영리한 참새 문니와 친구들이 가만있지 않는다. 펀자브 민담.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "4706c1bf-357b-4836-a8f6-223fcfedd230",
+   "appeal": "소풍 가기 딱 좋은 날, 모두가 함께하고 싶어 한다!",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "47201765-c8a5-4a30-8e1d-2827462cded6",
+   "appeal": "맛있는 셀로티를 서로 더 먹겠다고 싸우는 노부부. 이 다툼은 어떻게 끝날까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "4721443c-ce3e-41e5-93aa-0bc2e5e5398d",
+   "appeal": "라피키의 스타일은 자기만의 것. 그런데 멋쟁이 고양이 패거리를 보자 이대로 괜찮을까 고민한다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "472e0639-9e6a-45e2-ba45-44d5b9a31c8e",
+   "appeal": "즐거운 소풍날, 무엇을 가져가고 무엇을 할까? 아주 쉬운 문장의 그림책.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "4754a716-4f3b-4577-8103-020b0adb77ac",
+   "appeal": "짧은 단막극 여러 편을 다양한 낭독자의 목소리로 듣는다. 대사만으로 장면이 바뀌는 재미.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.4,
+    "adult": 0.55
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "4763b5de-9437-438a-9356-df407f47a1b8",
+   "appeal": "새끼 돼지가 너무 귀여운 소피, 돼지를 심으면 새끼 돼지가 자랄까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "47785d0e-e346-41cf-8079-570f8bb37c79",
+   "appeal": "교실에 갑자기 거센 바람이 불어 책이 날아갔다! 아이들은 이동 도서관을 만들기로 한다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "479d3d4e-315e-44ac-a3f5-36a63e731ad9",
+   "appeal": "망고 하나의 처음부터 끝까지를 노래한 시. 꽃에서 달콤한 과일까지.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "47b3e6ae-7ab5-4c91-ac22-881315d6d841",
+   "appeal": "배가 난파된 도로시가 말하는 암탉과 함께 에브 나라에 닿는다. 머리를 갈아 끼우는 공주와 노움 왕에 맞서는 오즈 시리즈 세 번째 모험.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.4,
+    "adult": 0.25
+   },
+   "cautions": [],
+   "known_for": [
+    {
+     "text": "위키백과 문서",
+     "url": "https://en.wikipedia.org/wiki/Ozma_of_Oz"
+    }
+   ]
+  },
+  {
+   "id": "47dffd7f-ecb7-493a-ad80-963df63c5e05",
+   "appeal": "설교자 스펄전이 말할 때 비유와 예화를 어떻게 써야 하는지 강의한다. 이야기 하나가 설득력을 바꾸는 이유.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.35
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "47f06a14-c9a0-4143-be76-7ec2ce0d6a7e",
+   "appeal": "외딴 성에 사는 외로운 소녀 앞에 아름답고 수상한 친구 카밀라가 나타난다. 『드라큘라』보다 먼저 나온 여성 흡혈귀 이야기.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.65
+   },
+   "cautions": [
+    "성적 내용",
+    "폭력"
+   ],
+   "known_for": [
+    {
+     "text": "위키백과 문서",
+     "url": "https://en.wikipedia.org/wiki/Carmilla"
+    }
+   ]
+  },
+  {
+   "id": "481faf52-3005-42a0-a70c-115b20e54aa0",
+   "appeal": "나는 우리 행성을 사랑해! 지구를 아끼는 마음을 담은 그림책.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "48777f74-9946-4cc0-904a-6de7c9fb403e",
+   "appeal": "똑같이 나눌 수 없을 때는 어떻게 공평하게 나눌까? 나눗셈이 들어간 수학 이야기.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "488839c5-04e3-4ab0-9ea6-695da27ba9f0",
+   "appeal": "길을 잃은 꼬마 염소, 집으로 돌아갈 수 있을까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "48a43c7e-6977-41c6-aa89-c00503579e85",
+   "appeal": "아기 탕왕과 곰 발루카는 서로 이야기하는 걸 좋아한다. 「가아!」「그르르!」 무슨 말일까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "48ccbfaa-6872-4a9f-bea1-502a1957fa96",
+   "appeal": "성급하고 자기중심적인 소녀 케이티가 일기 속에서 사랑과 결혼, 상실을 거치며 성숙해 간다. 신앙 성장 일기 소설.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현",
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "4915abe9-65e8-4de3-b8e3-93ffab510a3d",
+   "appeal": "오래 아픈 소년에게 이불 요정이 찾아와 이불 무늬 속 이야기 세계로 데려간다.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.15
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "4925c733-ea12-4372-b89e-55ed616793e1",
+   "appeal": "양말을 사랑하는 아누는 양말로 별걸 다 한다. 그런데 엄마가 양말을 좀 쓰자고 하신다!",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "49306364-bbec-471b-a6ca-b29f10963de5",
+   "appeal": "우리는 세상을 있는 그대로 보는가, 아니면 우리 마음의 틀을 통해 보는가? 근대 철학의 방향을 바꾼 칸트의 대작.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.05,
+    "adult": 0.3
+   },
+   "cautions": [
+    "매우 긴 분량"
+   ],
+   "known_for": [
+    {
+     "text": "위키백과 문서",
+     "url": "https://en.wikipedia.org/wiki/Critique_of_Pure_Reason"
+    }
+   ]
+  },
+  {
+   "id": "493447c5-3ade-4e0e-b1ca-7b72ec56b342",
+   "appeal": "케냐의 이모가 선물을 보냈다. 코파노와 레아는 선물을 찾으러 시내로 가는데, 대단한 여정이 된다!",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "496cde80-00db-4c7b-8da2-cfcce713cb52",
+   "appeal": "감옥에 갇힌 바울이 도망친 노예 오네시모를 받아 달라고 주인 빌레몬에게 쓴 짧은 편지. 용서와 형제애에 대한 부탁.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.25,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "497e96eb-e6a9-45ac-ad1b-e6adbb70fb14",
+   "appeal": "1, 2, 3, 4, 5… 옥수수를 먹는 새가 몇 마리인지 세어 볼까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "498587d7-4636-4d74-b9a6-b6229a1245d8",
+   "appeal": "디자이너가 되고 싶은 아카라, 그런데 꿈의 직업은 생각보다 쉽지 않다.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.25,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "498e71d8-6bf0-462a-b0ac-e9e084beed3e",
+   "appeal": "시리아의 장군 나아만과 이교 신전 「림몬의 집」을 무대로, 믿음과 권력 사이에서 흔들리는 사람들을 그린 운문극.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.25,
+    "adult": 0.4
+   },
+   "cautions": [
+    "방언·고어 문체"
+   ]
+  },
+  {
+   "id": "499476cc-bfc5-4469-9860-b288f91e1c07",
+   "appeal": "키푸 마을에서 유령이 창문으로 아이들을 데려간다. 마을 사람들은 아이들을 지킬 수 있을까?",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.2,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "49968007-1621-45c3-a9df-0eabe5483088",
+   "appeal": "라피키의 스타일은 자기만의 것. 그런데 멋쟁이 고양이 패거리를 보자 이대로 괜찮을까 고민한다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "49d57392-3421-40eb-9701-793efa3b717f",
+   "appeal": "딸까지 이용해 복수하는 몰타의 유대인 바라바스. 셰익스피어 『베니스의 상인』에 영향을 준 말로의 잔혹 블랙 코미디.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": [
+    "인종·민족 고정관념",
+    "폭력",
+    "방언·고어 문체"
+   ],
+   "known_for": [
+    {
+     "text": "위키백과 문서",
+     "url": "https://en.wikipedia.org/wiki/The_Jew_of_Malta"
+    }
+   ]
+  },
+  {
+   "id": "49e3bfcf-9975-4fee-b3cf-8fbef6ca32ee",
+   "appeal": "친구 사귀기는 늘 쉽지 않다. 그래도 한번 해 볼까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "49f63f04-b31a-4ffc-a940-36c89f27642b",
+   "appeal": "동물들이 등장하는 짧은 이야기 끝에 교훈 한 줄. 이솝 우화 226",
+   "audience_fit": {
+    "child": null,
+    "teen": null,
+    "adult": null
+   },
+   "cautions": [
+    ".7 .3 .3"
+   ],
+   "known_for": [
+    {
+     "text": "위키백과 문서",
+     "url": "낡은 표현"
+    }
+   ]
+  },
+  {
+   "id": "4a1e6da2-420a-46e8-a021-55a6373b5d8d",
+   "appeal": "형과 누나랑 피구를 하고 싶은 마지, 그러려면 먼저 규칙을 배워야 한다!",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "4a2b22bd-6bc9-49d7-9943-6851b0bb2416",
+   "appeal": "가모하나 언덕에는 어떤 동물이 살까? 루보는 할머니와 언덕을 탐험한다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "4a472f13-a9ed-4dc9-9b9e-f71554455bf5",
+   "appeal": "물떼새 라벤더는 두려움을 이기고 악어의 입속에서 식사를 해야 한다!",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "4a5cece5-e52d-4cf8-a8a2-a7de0f47eceb",
+   "appeal": "머리 모양을 바꾸면 누구처럼 보일까? 여러 헤어스타일을 구경하는 그림책.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.1,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "4a64bf54-db1d-41f9-bbbd-366849a1cabf",
+   "appeal": "1689년 명예혁명 직후의 잉글랜드, 새 정권은 어떻게 자리를 잡았을까? 매콜리 『영국사』의 한 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.35
+   },
+   "cautions": [
+    "방언·고어 문체"
+   ]
+  },
+  {
+   "id": "4a876e78-9f87-4f66-9abf-eb67aded129d",
+   "appeal": "마을 아이들은 덩치 큰 페헬완 아저씨가 무서웠다. 그런 아저씨가 크리켓을 하고 싶다는데?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "4aa33f56-5b7e-4698-982f-414e775e784a",
+   "appeal": "「나는 나 자신을 찬양하고, 나 자신을 노래한다」. 몸과 자연과 평범한 사람들을 거침없이 노래한 미국 시의 출발점.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": [
+    "매우 긴 분량",
+    "성적 내용"
+   ],
+   "known_for": [
+    {
+     "text": "위키백과 문서",
+     "url": "https://en.wikipedia.org/wiki/Leaves_of_Grass"
+    }
+   ]
+  },
+  {
+   "id": "4ac817ab-7cda-4210-ac08-1178aca8ae86",
+   "appeal": "『월든』의 작가 소로가 쓴 짧은 시 「어부의 아이」를 여러 목소리로 듣는다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "4ae545ad-b7ba-4bff-b2f6-3a66447bf837",
+   "appeal": "가족, 친구와 놀기 좋아하는 투타, 그런데 요즘 뭔가 달라졌는데 왜인지 모르겠다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "4b00740c-d8d0-4f38-bb9f-e81dcc604324",
+   "appeal": "작은 지방 도시에서 큰 이상을 품은 도로시아는 왜 잘못된 결혼을 택했을까? 여러 사람의 야망과 실패가 엮인 영국 사실주의 대작.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": [
+    "매우 긴 분량"
+   ],
+   "known_for": [
+    {
+     "text": "위키백과 문서",
+     "url": "https://en.wikipedia.org/wiki/Middlemarch"
+    }
+   ]
+  },
+  {
+   "id": "4b02610a-3f66-49d8-99df-d9e26049c124",
+   "appeal": "학교 친구들이 함께 춤을 배운다. 어떤 춤을 연습할까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  }
+ ]
+}

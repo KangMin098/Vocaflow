@@ -1,0 +1,1162 @@
+{
+ "chunk": 9,
+ "count": 60,
+ "items": [
+  {
+   "id": "413a5138-0614-4f6b-93cc-44bdbc31e74a",
+   "source": "standard_ebooks",
+   "title": "Roughing It",
+   "author": "Mark Twain",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "서부 개척지를 떠돈 트웨인의 유머 회고.",
+   "themes": [
+    "서부",
+    "유머",
+    "모험"
+   ],
+   "age_band": "14+",
+   "genre_norm": "여행 회고",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "414315cf-0263-4dc7-93ee-acc08c4f1723",
+   "source": "standard_ebooks",
+   "title": "Short Fiction",
+   "author": "Guy de Maupassant",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "「목걸이」 등 프랑스 자연주의 단편 (번역).",
+   "themes": [
+    "운명",
+    "반전",
+    "사회"
+   ],
+   "age_band": "15+",
+   "genre_norm": "단편집",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "414bff89-dd3b-4ee6-8555-ebd1d4903357",
+   "source": "standard_ebooks",
+   "title": "The Laughing Cavalier",
+   "author": "Baroness Orczy",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "핌퍼넬 조상의 17세기 네덜란드 모험.",
+   "themes": [
+    "역사",
+    "모험",
+    "사랑"
+   ],
+   "age_band": "14+",
+   "genre_norm": "역사 로맨스",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "414fb04a-f1de-470e-b888-3cfbe5a84697",
+   "source": "wikibooks",
+   "title": "Extensions: Open Scholarship Policy Observatory, 2021-2024",
+   "author": "Wikibooks contributors",
+   "year": null,
+   "genre": "Subject:Humanities",
+   "subjects": [
+    "Subject:Humanities"
+   ],
+   "description": null,
+   "synopsis_ko": "캐나다·국제 오픈 스칼라십 정책 관찰 컨소시엄이 2021~2024년 사이 추적한 학술 출판 정책 변화·이해관계자 협의·디지털 인프라 확장 사례를 묶은 후속편. 정책 분석 보고서 양식으로 서술된다.",
+   "themes": [
+    "학술 정책",
+    "오픈 액세스",
+    "연구 윤리",
+    "디지털 인프라"
+   ],
+   "age_band": "18+",
+   "genre_norm": "학술 보고서",
+   "est_cefr": "C2"
+  },
+  {
+   "id": "41597f76-41a7-4238-8b2a-a0ee6f9bdd2d",
+   "source": "standard_ebooks",
+   "title": "Short Plays",
+   "author": "George Bernard Shaw",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "쇼의 단막 풍자 희극 모음.",
+   "themes": [
+    "풍자",
+    "사회",
+    "위트"
+   ],
+   "age_band": "15+",
+   "genre_norm": "단막 희곡집",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "415a55b9-cbb5-4598-836e-ec51dea31a75",
+   "source": "standard_ebooks",
+   "title": "The Return of Sherlock Holmes",
+   "author": "Arthur Conan Doyle",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "부활한 셜록 홈즈 단편.",
+   "themes": [
+    "추리",
+    "탐정",
+    "범죄"
+   ],
+   "age_band": "13+",
+   "genre_norm": "추리 단편집",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "415bab67-81b7-43a5-a9e1-80648e858d3f",
+   "source": "standard_ebooks",
+   "title": "The Warlord of Mars",
+   "author": "Edgar Rice Burroughs",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "존 카터의 화성 모험 3부.",
+   "themes": [
+    "SF",
+    "화성",
+    "모험"
+   ],
+   "age_band": "13+",
+   "genre_norm": "모험 SF",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "417914f2-ce4f-4843-aa37-4076b5bb1ae8",
+   "source": "standard_ebooks",
+   "title": "Scarhaven Keep",
+   "author": "J. S. Fletcher",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "해안 마을의 실종과 음모 수사.",
+   "themes": [
+    "추리",
+    "실종",
+    "해안"
+   ],
+   "age_band": "15+",
+   "genre_norm": "추리 소설",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "41924395-7606-49f1-874f-052dca3b1480",
+   "source": "standard_ebooks",
+   "title": "Disenchantment",
+   "author": "C. E. Montague",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "1차대전 환멸을 그린 산문.",
+   "themes": [
+    "전쟁",
+    "환멸",
+    "진실"
+   ],
+   "age_band": "16+",
+   "genre_norm": "전쟁 에세이",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "4197e71b-6dbc-44ad-951e-a0b497b6e603",
+   "source": "standard_ebooks",
+   "title": "Gudrun",
+   "author": null,
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "중세 게르만 영웅 서사시 (번역).",
+   "themes": [
+    "영웅",
+    "운명",
+    "복수"
+   ],
+   "age_band": "16+",
+   "genre_norm": "영웅 서사시",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "41bca70e-efc0-449f-ba48-fed9b6ad01b8",
+   "source": "standard_ebooks",
+   "title": "The Footsteps at the Lock",
+   "author": "Ronald A. Knox",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "보트 여행 중 실종 사건 수사.",
+   "themes": [
+    "추리",
+    "실종",
+    "강"
+   ],
+   "age_band": "15+",
+   "genre_norm": "추리 소설",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "41fe0eff-a614-4a1d-9ae1-fe8a17654865",
+   "source": "standard_ebooks",
+   "title": "Short Fiction",
+   "author": "Robert Sheckley",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "위트 넘치는 풍자 SF.",
+   "themes": [
+    "SF",
+    "풍자",
+    "유머"
+   ],
+   "age_band": "14+",
+   "genre_norm": "SF 단편집",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "4201c3f8-4462-4a37-a4f2-13b42b6a0514",
+   "source": "librivox",
+   "title": "Euthyphro",
+   "author": "Plato (Πλάτων)",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "Awaiting his trial on charges of impiety and heresy, Socrates encounters Euthyphro, a self-proclaimed authority on matters of piety and the will of the gods. Socrates, desiring instruction in these matters, converses with Euthyphro, but as usual, the man who professes to know nothing fares better than the man who claims to be an expert. One of Plato’s well-known Socratic Dialogues, Euthyphro probe",
+   "synopsis_ko": "플라톤 대화편 중 하나. 신성 모독 재판을 앞둔 소크라테스가 경건 전문가를 자처하는 Euthyphro 와 경건의 본질을 묻는 대화. \"신이 좋아하기에 경건한가, 경건하기에 신이 좋아하는가\" — Euthyphro 딜레마.",
+   "themes": [
+    "철학",
+    "플라톤",
+    "경건",
+    "대화편"
+   ],
+   "age_band": "15+",
+   "genre_norm": "철학/대화편",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "421ce7c3-ab45-4330-8677-641a455d7369",
+   "source": "librivox",
+   "title": "North of Boston",
+   "author": "Robert Frost",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "One of the first collections of poetry by Robert Frost, published in 1914. (Summary written by Gesine) Contents (with beginning time): Part 1 Mending Wall (00:01:20) The Death of the Hired Man (00:03:45) The Mountain (00:12:20) A Hundred Collars (00:18:14) Part 2 Home Burial (00:00:18) The Black Cottage (00:06:16) Blueberries (00:12:56) A Servant to Servants (00:18:44) Part 3 After Apple-picking (",
+   "synopsis_ko": "1914년 Robert Frost 의 초기 시집. Mending Wall·Home Burial·After Apple-picking 등 명작 다수.",
+   "themes": [
+    "시",
+    "자연",
+    "뉴잉글랜드",
+    "Frost"
+   ],
+   "age_band": "13+",
+   "genre_norm": "시집",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "424b43ae-ae4e-48b9-b7f8-ed11cc1b5eaa",
+   "source": "standard_ebooks",
+   "title": "Ursule Mirouët",
+   "author": "Honoré de Balzac",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "상속을 둘러싼 음모와 순수한 처녀 (번역).",
+   "themes": [
+    "상속",
+    "음모",
+    "순수"
+   ],
+   "age_band": "16+",
+   "genre_norm": "사실주의 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "425b4560-a0e1-465c-8421-6ea1caf36e18",
+   "source": "standard_ebooks",
+   "title": "The Tunnel",
+   "author": "Dorothy M. Richardson",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "의식의 흐름 연작 「순례」 4편.",
+   "themes": [
+    "의식",
+    "여성",
+    "런던"
+   ],
+   "age_band": "17+",
+   "genre_norm": "모더니즘 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "42670cde-16fa-40de-b11c-9b98e880de36",
+   "source": "librivox",
+   "title": "Tolle Mensch",
+   "author": "Friedrich Nietzsche",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "“Der tolle Mensch” ist der Aphorismus 125 aus dem dritten Buch der “Fröhlichen Wissenschaft” und befaßt sich mit dem Thema “Gott ist tot”. Der stilistisch dichte Aphorismus enthält Anspielungen an klassische Werke der Philosophie und Tragödie. Dieser Text lässt den Tod Gottes als bedrohliches Ereignis erscheinen. Dem Sprecher in diesem Text graut vor der Aussicht, dass die zivilisierte Welt ihr bi",
+   "synopsis_ko": "니체 \"즐거운 학문\" 3권 125번 격언 — \"신은 죽었다\" (독일어 원전).",
+   "themes": [
+    "독일어",
+    "니체",
+    "철학",
+    "격언"
+   ],
+   "age_band": "17+",
+   "genre_norm": "철학 (독일어)",
+   "est_cefr": "N/A"
+  },
+  {
+   "id": "42959591-a010-4160-a2b8-11b75a0453a6",
+   "source": "standard_ebooks",
+   "title": "Ajax",
+   "author": "Sophocles",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "명예를 잃은 영웅 아이아스의 광기와 죽음 (번역).",
+   "themes": [
+    "명예",
+    "광기",
+    "수치"
+   ],
+   "age_band": "16+",
+   "genre_norm": "그리스 비극",
+   "est_cefr": "C2"
+  },
+  {
+   "id": "42aab076-2496-4fdb-9b7b-4f88c4e836f4",
+   "source": "standard_ebooks",
+   "title": "The Social Contract",
+   "author": "Jean-Jacques Rousseau",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "일반의지와 주권을 논한 고전 (번역).",
+   "themes": [
+    "주권",
+    "계약",
+    "자유"
+   ],
+   "age_band": "17+",
+   "genre_norm": "정치 철학",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "42dd27ff-601c-4f7e-83b1-58361c30308c",
+   "source": "standard_ebooks",
+   "title": "Far from the Madding Crowd",
+   "author": "Thomas Hardy",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "여성 농장주를 둘러싼 세 남자의 사랑.",
+   "themes": [
+    "사랑",
+    "전원",
+    "운명"
+   ],
+   "age_band": "15+",
+   "genre_norm": "전원 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "43034c06-1167-4fec-a225-7ec86cc2ba5c",
+   "source": "librivox",
+   "title": "Art and Heart",
+   "author": "Ella Wheeler Wilcox",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "This special poetry collection was assembled to celebrate the first anniversary of the creation of LibriVox. LibriVox volunteers bring you 38 different recordings of Art and Heart, by Ella Wheeler Wilcox. This poem, originally suggested by Betsie Bush, was chosen for this special collection due to a general consensus that the message of the poem corresponds with the spirit of LibriVox. The poem as",
+   "synopsis_ko": "LibriVox 1주년 기념으로 38명이 각자 낭독한 Ella Wheeler Wilcox 의 시 \"Art and Heart\". \"예술이 아닌 마음이 세상을 이긴다\" 메시지.",
+   "themes": [
+    "시",
+    "마음",
+    "예술",
+    "LibriVox"
+   ],
+   "age_band": "13+",
+   "genre_norm": "시집/단편",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "4314a496-22b9-4dd2-ba46-f57c7439de31",
+   "source": "standard_ebooks",
+   "title": "A Room With a View",
+   "author": "E. M. Forster",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "이탈리아 여행 후 관습과 사랑 사이에서 갈등하는 영국 여성.",
+   "themes": [
+    "사랑",
+    "관습",
+    "자유"
+   ],
+   "age_band": "14+",
+   "genre_norm": "사회/로맨스소설",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "431b1d1f-97d8-4e43-b04e-a254b2c80d45",
+   "source": "librivox",
+   "title": "Odyssey",
+   "author": "Homer",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "The Odyssey is one of the two major ancient Greek epic poems (the other being the Iliad), attributed to the poet Homer. The poem is commonly dated to between 800 and 600 BC. The poem is, in part, a sequel to the Iliad, and concerns the events that befall the Greek hero Odysseus in his long journey back to his native land Ithaca after the fall of Troy. It takes Odysseus ten years to return to his n",
+   "synopsis_ko": "트로이 전쟁을 마치고 고향 이타카로 돌아가는 영웅 오디세우스의 10년 표류와 귀환을 그린 호메로스의 서사시. 서양 문학의 원형.",
+   "themes": [
+    "서사시",
+    "호메로스",
+    "그리스",
+    "귀환"
+   ],
+   "age_band": "18+",
+   "genre_norm": "서사시/번역고전",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "43205ec5-0d95-4c07-ba1f-834be4a8e501",
+   "source": "librivox",
+   "title": "Three Short Works",
+   "author": "Gustave Flaubert",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "Here is a collection of strikingly different pieces by Flaubert: a prose poem in the voices of Death, Satan and Nero; the trials and apotheosis of a medieval saint; and the life of a selfless maid in 19th century France. Each exhibits the vigorous exactness, and the mixture of realism and romanticism, for which Flaubert is renowned.",
+   "synopsis_ko": "Flaubert 의 세 단편 — 죽음·악마·네로 화법의 산문시·중세 성인 시련·19세기 프랑스의 헌신적 하녀. 사실주의와 낭만주의의 정밀한 결합.",
+   "themes": [
+    "단편",
+    "사실주의",
+    "프랑스",
+    "Flaubert"
+   ],
+   "age_band": "15+",
+   "genre_norm": "단편 모음",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "43351b82-aa79-4ed7-aa61-5036fa48cc70",
+   "source": "librivox",
+   "title": "Secret Agent",
+   "author": "Joseph Conrad",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "The Secret Agent is Conrad's dark, and darkly comic story of a band of spies, anarchists, agents-provocateurs plotting and counter-plotting in the back streets of London in the early 20th Century. The novel centers on Verloc, a shop-owner, phony-anarchist and double-agent, who becomes embroiled in an ambitious terrorist plan to bomb the Greenwich Observatory. (Summary by Hugh McGuire)",
+   "synopsis_ko": "콘래드의 어둡고 어두운 코미디 — 20세기 초 런던 뒷골목의 스파이·아나키스트·이중 첩자들. Verloc 가 그리니치 천문대 폭파 음모에 휘말리는 이야기.",
+   "themes": [
+    "스파이",
+    "모더니즘",
+    "콘래드",
+    "런던"
+   ],
+   "age_band": "15+",
+   "genre_norm": "소설/스릴러",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "4368fb46-054a-4ed2-9096-c7d814b11a70",
+   "source": "standard_ebooks",
+   "title": "Strong Poison",
+   "author": "Dorothy L. Sayers",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "피터 윔지가 연인을 구하는 독살 사건.",
+   "themes": [
+    "추리",
+    "독살",
+    "사랑"
+   ],
+   "age_band": "15+",
+   "genre_norm": "추리 소설",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "436f55da-b2e9-4688-b5d7-f5d07bc86027",
+   "source": "librivox",
+   "title": "Sonnet 130",
+   "author": "William Shakespeare",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "LibriVox volunteers bring you seventeen different readings of Shakespeare’s Sonnet 130. This sonnet offers a look into the Elizabethan ideal of womanly beauty, then turns it on its head with wry realism. Then as now, real beauty is inside. This was the weekly poetry project for the week of March 5, 2006. (Summary by Fox in the Stars)",
+   "synopsis_ko": "17명 낭독한 셰익스피어 소네트 130편 — 엘리자베스기 여성 미의 이상을 반어로 뒤집은 시.",
+   "themes": [
+    "소네트",
+    "셰익스피어",
+    "반어",
+    "미"
+   ],
+   "age_band": "13+",
+   "genre_norm": "시/소네트",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "4382b401-f75b-453a-bbb1-1bf3a4b46862",
+   "source": "standard_ebooks",
+   "title": "The Monk",
+   "author": "M. G. Lewis",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "타락하는 수도사의 충격적 고딕.",
+   "themes": [
+    "타락",
+    "악마",
+    "관능"
+   ],
+   "age_band": "17+",
+   "genre_norm": "고딕 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "43942d3b-19c6-464c-9a8b-b450d3e61438",
+   "source": "librivox",
+   "title": "Daddy-Long-Legs",
+   "author": "Jean Webster",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "Daddy-Long-Legs is a 1912 novel by an American writer Jean Webster, written in the form of letters. It follows the protagonist, a young girl named Jerusha “Judy” Abbott, through her college years. She writes the letters to her benefactor, a rich man whom she has never seen. (Summary from Wikipedia)",
+   "synopsis_ko": "고아원 출신 소녀 Jerusha \"Judy\" Abbott 가 익명 후원자 (긴 다리 아저씨) 에게 보내는 편지로 진행되는 1912년 미국 청소년 소설. 대학 생활과 정체성 탐구.",
+   "themes": [
+    "서간체",
+    "대학",
+    "성장",
+    "Webster"
+   ],
+   "age_band": "12+",
+   "genre_norm": "소설/서간체",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "43bf39ed-d69c-40a3-b803-d2f81bcee820",
+   "source": "standard_ebooks",
+   "title": "The Portent",
+   "author": "George MacDonald",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "예지력과 운명을 그린 고딕 로맨스.",
+   "themes": [
+    "예지",
+    "운명",
+    "사랑"
+   ],
+   "age_band": "15+",
+   "genre_norm": "환상 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "43cf1ef5-03c8-4990-b634-0fe1b6ed3c15",
+   "source": "standard_ebooks",
+   "title": "Heretics",
+   "author": "G. K. Chesterton",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "동시대 사상가들을 논박한 체스터턴 에세이.",
+   "themes": [
+    "사상",
+    "신앙",
+    "비평"
+   ],
+   "age_band": "17+",
+   "genre_norm": "비평 에세이",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "43e6c062-4f37-497b-8cb4-472fa5091e5d",
+   "source": "standard_ebooks",
+   "title": "The National Being",
+   "author": "George William Russell",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "아일랜드 사회 이상을 논한 에세이.",
+   "themes": [
+    "사회",
+    "이상",
+    "아일랜드"
+   ],
+   "age_band": "18+",
+   "genre_norm": "정치 에세이",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "43ff934b-40f9-4cfb-814f-693ead6acc65",
+   "source": "standard_ebooks",
+   "title": "The Luck of Barry Lyndon",
+   "author": "William Makepeace Thackeray",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "출세를 좇은 아일랜드 건달의 흥망.",
+   "themes": [
+    "출세",
+    "허영",
+    "몰락"
+   ],
+   "age_band": "16+",
+   "genre_norm": "피카레스크 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "441730cc-7b87-46f6-bcde-b48411e9bddf",
+   "source": "standard_ebooks",
+   "title": "The Great Illusion",
+   "author": "Norman Angell",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "The Great Illusion challenges the deeply ingrained theory that military dominance secures national wealth and prosperity. Norman Angell argues that human development has reached a critical turning point where the traditional spoils of war—territory, trade, and tribute—are no longer attainable through force. In a global system defined by complex financial and commercial interdependence, a nation ca",
+   "synopsis_ko": "전쟁의 경제적 무익을 논한 논저.",
+   "themes": [
+    "전쟁",
+    "경제",
+    "평화"
+   ],
+   "age_band": "18+",
+   "genre_norm": "정치 경제",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "4498ad5c-5a57-45c5-b8a1-9b0ab2b566a3",
+   "source": "standard_ebooks",
+   "title": "The Secret of Chimneys",
+   "author": "Agatha Christie",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "가상 왕국 음모와 저택 살인.",
+   "themes": [
+    "추리",
+    "음모",
+    "저택"
+   ],
+   "age_band": "13+",
+   "genre_norm": "추리 스릴러",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "449b66fa-a76c-4032-8b55-3184aba10965",
+   "source": "standard_ebooks",
+   "title": "Passages from the Life of a Philosopher",
+   "author": "Charles Babbage",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "계산기 선구자 배비지의 회고.",
+   "themes": [
+    "발명",
+    "과학",
+    "수학"
+   ],
+   "age_band": "17+",
+   "genre_norm": "회고록",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "44a9bfea-b649-4270-aad0-c149b775ab80",
+   "source": "standard_ebooks",
+   "title": "Nicholas Nickleby",
+   "author": "Charles Dickens",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "청년 니컬러스의 모험과 악행 고발.",
+   "themes": [
+    "가족",
+    "악행",
+    "모험"
+   ],
+   "age_band": "14+",
+   "genre_norm": "사회 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "44c62cb5-17ce-4744-830d-147175b57fe7",
+   "source": "standard_ebooks",
+   "title": "Yashka",
+   "author": "Maria Bochkareva",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "러시아 여성 결사대대 지휘관의 회고.",
+   "themes": [
+    "전쟁",
+    "여성",
+    "러시아"
+   ],
+   "age_band": "16+",
+   "genre_norm": "회고록",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "44f4a78b-8bbe-4ee6-9930-a1071e915951",
+   "source": "standard_ebooks",
+   "title": "The Little Demon",
+   "author": "Fyodor Sologub",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "광기에 빠진 시골 교사의 추악함 (번역).",
+   "themes": [
+    "광기",
+    "추악",
+    "상징"
+   ],
+   "age_band": "17+",
+   "genre_norm": "상징주의 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "45143bc7-668c-4f26-b530-f9e906539171",
+   "source": "librivox",
+   "title": "Reginald",
+   "author": "Saki",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "Saki (December 18, 1870 - November 14, 1916) was the pen name of the British author Hector Hugh Munro. His witty, biting and occasionally odd short stories satirised Edwardian culture. Saki is considered a master of the short story and has been compared to O. Henry and Dorothy Parker as well as Noel Coward and Oscar Wilde (who clearly influenced Saki.) His first collection of short stories, Regina",
+   "synopsis_ko": "Saki (Hector H. Munro) 의 첫 단편집 (1904). 에드워드기 영국 사회를 통렬히 풍자한 Reginald 단편들. O. Henry·Dorothy Parker·Wilde 에 비유되는 단편 대가.",
+   "themes": [
+    "풍자",
+    "단편",
+    "에드워드기",
+    "Saki"
+   ],
+   "age_band": "13+",
+   "genre_norm": "단편/풍자",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "453c6443-6669-4614-bc32-d3411b2a5de0",
+   "source": "standard_ebooks",
+   "title": "Twelfth Night",
+   "author": "William Shakespeare",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "쌍둥이 남매가 빚는 사랑의 착각.",
+   "themes": [
+    "사랑",
+    "착각",
+    "위트"
+   ],
+   "age_band": "13+",
+   "genre_norm": "희극(운문)",
+   "est_cefr": "C2"
+  },
+  {
+   "id": "456645f6-2138-4604-a379-1569d47ebad1",
+   "source": "standard_ebooks",
+   "title": "The Cruise of the Nona",
+   "author": "Hilaire Belloc",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "영국 해안 항해와 사색을 엮은 에세이.",
+   "themes": [
+    "항해",
+    "사색",
+    "영국"
+   ],
+   "age_band": "16+",
+   "genre_norm": "항해 에세이",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "458f69ea-89e6-423b-ab1f-b373638a5912",
+   "source": "librivox",
+   "title": "Bohemian San Francisco",
+   "author": "Clarence Edgar Edwords",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "While describing his dining experiences throughout \"Bohemian San Francisco,\" Clarence Edwords paints an historic panorama of California cuisine with all its cosmopolitan influences. Best of all, he offers tantalizing recipes culled from conversations with the master chefs of 1914 in \"The City by the Bay.\" (Summary by Denny)",
+   "synopsis_ko": "1914년 샌프란시스코 식당가의 다국적 영향을 묘사하면서 당시 주방장들과의 대화로 얻은 요리법까지 소개하는 캘리포니아 미식 역사.",
+   "themes": [
+    "식문화",
+    "샌프란시스코",
+    "20세기 초",
+    "요리법"
+   ],
+   "age_band": "15+",
+   "genre_norm": "여행기/식문화",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "45abf465-4918-4957-b706-a82cc957135d",
+   "source": "librivox",
+   "title": "Short Poetry Collection 001",
+   "author": "Various",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "LibriVox’s Short Poetry Collection 001: a collection of 29 public-domain poems.",
+   "synopsis_ko": "LibriVox 짧은 시 모음 1집 (29편).",
+   "themes": [
+    "시",
+    "모음",
+    "LibriVox",
+    "운문"
+   ],
+   "age_band": "12+",
+   "genre_norm": "시 모음",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "45d4ace6-d397-4e65-bff5-05c6ffd40d27",
+   "source": "standard_ebooks",
+   "title": "The Surprising Adventures of Baron Munchausen",
+   "author": "Rudolph Erich Raspe",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "허풍선이 남작의 황당한 모험담 (번역).",
+   "themes": [
+    "허풍",
+    "모험",
+    "풍자"
+   ],
+   "age_band": "12+",
+   "genre_norm": "풍자 모험",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "45d9a573-039c-4928-97be-258936058584",
+   "source": "standard_ebooks",
+   "title": "The Blue Bird",
+   "author": "Maurice Maeterlinck",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "행복의 파랑새를 찾는 남매의 여정 (번역·노벨상).",
+   "themes": [
+    "행복",
+    "환상",
+    "유년"
+   ],
+   "age_band": "10+",
+   "genre_norm": "환상 희곡",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "45e8d8b9-50c8-4b2a-bbe1-fe294efa877e",
+   "source": "standard_ebooks",
+   "title": "Nicomachean Ethics",
+   "author": "Aristotle",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "행복과 덕을 논한 윤리학 고전 (번역).",
+   "themes": [
+    "윤리",
+    "덕",
+    "행복"
+   ],
+   "age_band": "18+",
+   "genre_norm": "철학",
+   "est_cefr": "C2"
+  },
+  {
+   "id": "45fe8234-59f0-4cf3-86e9-2cf86db3a92f",
+   "source": "librivox",
+   "title": "Roughing It in the Bush",
+   "author": "Susanna Moodie",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "'Roughing It In the Bush' is Susanna Moodie's account of how she coped with the harshness of life in the woods of Upper Canada, as an Englishwoman homesteading abroad. Her narrative was constructed partly as a response to the glowing falsehoods European land-agents were circulating about life in the New World. Her chronicle is frank and humorous, and was a popular sensation at the time of its publ",
+   "synopsis_ko": "1852년 Susanna Moodie 의 회상기 — 영국인 여성이 어퍼 캐나다 숲에서 홈스테딩하며 겪은 가혹함. 유럽 토지 중개인의 거짓 정보에 대한 반박으로 인기 출간.",
+   "themes": [
+    "회상기",
+    "캐나다",
+    "정착",
+    "19세기"
+   ],
+   "age_band": "13+",
+   "genre_norm": "회상기/논픽션",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "462fbe79-9591-458c-b322-224900fbf962",
+   "source": "standard_ebooks",
+   "title": "The Three Just Men",
+   "author": "Edgar Wallace",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "사인조의 정의 실현 추격.",
+   "themes": [
+    "범죄",
+    "정의",
+    "결사"
+   ],
+   "age_band": "15+",
+   "genre_norm": "범죄 스릴러",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "4680dc2e-4ef2-4a2a-8731-e175d42b9250",
+   "source": "standard_ebooks",
+   "title": "The Canary Murder Case",
+   "author": "S. S. Van Dine",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "파일로 밴스의 가수 살인 수사.",
+   "themes": [
+    "추리",
+    "살인",
+    "탐정"
+   ],
+   "age_band": "15+",
+   "genre_norm": "추리 소설",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "468ff3a3-8b5b-4f3b-ba1a-75558b5d50a1",
+   "source": "standard_ebooks",
+   "title": "An Outcast of the Islands",
+   "author": "Joseph Conrad",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "말레이를 무대로 한 배신과 파멸.",
+   "themes": [
+    "식민",
+    "배신",
+    "몰락"
+   ],
+   "age_band": "16+",
+   "genre_norm": "식민 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "469f91e1-3a7f-43d1-afb2-53f0e54754a1",
+   "source": "standard_ebooks",
+   "title": "Mrs. Warren’s Profession",
+   "author": "George Bernard Shaw",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "매춘업과 사회 위선을 폭로하는 쇼 희곡.",
+   "themes": [
+    "위선",
+    "여성",
+    "자본"
+   ],
+   "age_band": "16+",
+   "genre_norm": "사상 희극",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "46d9b0fc-ad9c-41e0-9e33-3c35e17659d6",
+   "source": "standard_ebooks",
+   "title": "Six Characters in Search of an Author",
+   "author": "Luigi Pirandello",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "작가를 찾는 등장인물들의 메타극 (번역·노벨상).",
+   "themes": [
+    "메타연극",
+    "환상",
+    "정체성"
+   ],
+   "age_band": "16+",
+   "genre_norm": "메타 희곡",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "470998fe-67f1-48fe-9f69-71becd9c89d3",
+   "source": "standard_ebooks",
+   "title": "Lavengro",
+   "author": "George Borrow",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "떠돌이 학자의 집시 체험 자전.",
+   "themes": [
+    "방랑",
+    "집시",
+    "언어"
+   ],
+   "age_band": "16+",
+   "genre_norm": "자전 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "473bb51e-a02e-44a7-bc79-bfb821014c30",
+   "source": "standard_ebooks",
+   "title": "Cimarron",
+   "author": "Edna Ferber",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "오클라호마 개척을 그린 가족 서사 (퓰리처).",
+   "themes": [
+    "개척",
+    "가족",
+    "서부"
+   ],
+   "age_band": "15+",
+   "genre_norm": "서부 대하소설",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "476dc655-ef93-4b48-8bf6-fb66cf647bcb",
+   "source": "standard_ebooks",
+   "title": "Red Dusk and the Morrow",
+   "author": "Paul Dukes",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "혁명 러시아 잠입 첩보 회고.",
+   "themes": [
+    "첩보",
+    "러시아",
+    "혁명"
+   ],
+   "age_band": "17+",
+   "genre_norm": "첩보 회고",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "479e9f66-3e81-4253-9ba6-5328a826af65",
+   "source": "standard_ebooks",
+   "title": "The Narrative of Arthur Gordon Pym of Nantucket",
+   "author": "Edgar Allan Poe",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "표류와 식인을 그린 포의 유일한 장편.",
+   "themes": [
+    "표류",
+    "공포",
+    "바다"
+   ],
+   "age_band": "15+",
+   "genre_norm": "모험 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "47df007b-d2a4-4fe5-8778-a7689ca4f307",
+   "source": "standard_ebooks",
+   "title": "Great Expectations",
+   "author": "Charles Dickens",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "고아 핍의 신분 상승과 환멸.",
+   "themes": [
+    "성장",
+    "신분",
+    "환멸"
+   ],
+   "age_band": "13+",
+   "genre_norm": "성장 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "4829c5cb-fcb1-4956-81ee-0dd9ed52d0e0",
+   "source": "standard_ebooks",
+   "title": "Three Lives",
+   "author": "Gertrude Stein",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "세 여성의 삶을 실험적으로 그린 소설.",
+   "themes": [
+    "여성",
+    "실험",
+    "일상"
+   ],
+   "age_band": "17+",
+   "genre_norm": "모더니즘 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "48c354e0-c236-4ef5-8819-47f59c1519cf",
+   "source": "standard_ebooks",
+   "title": "The Coming of Bill",
+   "author": "P. G. Wodehouse",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "우생학에 빠진 이모와 신혼부부.",
+   "themes": [
+    "코미디",
+    "육아",
+    "결혼"
+   ],
+   "age_band": "14+",
+   "genre_norm": "코믹 소설",
+   "est_cefr": "B2"
+  }
+ ]
+}

@@ -1,0 +1,688 @@
+{
+ "items": [
+  {
+   "id": "21a0a44c-29c1-4179-baae-c54c6d8eaab9",
+   "appeal": "타보의 상상 세계에는 동생 케이투 자리가 없다. 그런데 케이투에게도 꿍꿍이가 있다!",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "21e009bb-3bda-43e4-9a55-82eb82b89c7a",
+   "appeal": "다시 걷게 된 폴리애나가 보스턴으로 간다. 기쁨 찾기 놀이는 어른이 되어 가는 그녀에게도 통할까?",
+   "audience_fit": {
+    "child": 0.55,
+    "teen": 0.55,
+    "adult": 0.35
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "2206e4aa-0295-4d28-8fa9-00ca74082dfa",
+   "appeal": "만들기를 좋아하는 수팜마. 이번엔 무엇으로 어떤 걸 만들까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "2255ba39-6fd1-4cf7-a8f9-7eccaa322b47",
+   "appeal": "커서 뭐가 될까? 아이들이 꿈꾸는 여러 가지 모습을 만나 보자.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "22560312-fa49-4f1e-9ca8-ec02171541ab",
+   "appeal": "알마와 비루가 오토바이 택시를 처음 하는 날, 그런데 일이 꼬이기 시작한다!",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "225a085b-40b7-4b08-b79f-8c9fe83af3ae",
+   "appeal": "파비와 부는 무지개를 먹고 싶다. 무지개를 찾을 수 있을까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "2272be7c-92f4-4d08-a527-94e00d284db3",
+   "appeal": "강이 실핏줄처럼 흐르는 방글라데시. 강은 사람들에게 무엇을 가르쳐 줄까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "2290c0ee-20cf-4b80-a3cd-5d2aaf4a71c3",
+   "appeal": "할아버지 마을에 간 지미가 붉은 달의 과학을 알려 준다. 전설과 과학, 누가 맞을까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "22a39859-0303-4ccd-a898-8f5b0fa200ea",
+   "appeal": "어린 나이에 납치돼 노예로 팔린 소년이 대서양을 건너 마침내 자유를 산다. 본인이 직접 쓴 증언이다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.5,
+    "adult": 0.7
+   },
+   "cautions": [
+    "폭력",
+    "무거운 주제(죽음·자살·전쟁 등)",
+    "낡은 표현"
+   ],
+   "known_for": [
+    {
+     "text": "대표적 노예 서사",
+     "url": "https://en.wikipedia.org/wiki/The_Interesting_Narrative_of_the_Life_of_Olaudah_Equiano"
+    }
+   ]
+  },
+  {
+   "id": "22b2b0c9-f54a-42c8-8a40-3729e06bb65f",
+   "appeal": "저작권이 풀린 짧은 영시 20편. 한 편씩 짧게 들으며 마음에 남는 시를 골라 보는 묶음.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "22cdfec5-9742-480b-8e80-0abb81e5ad42",
+   "appeal": "\"이것은 내가 들은 가장 슬픈 이야기다.\" 두 부부의 9년 우정 뒤에 숨은 배신을, 믿을 수 없는 화자가 천천히 털어놓는다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.65
+   },
+   "cautions": [
+    "성적 내용",
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ],
+   "known_for": [
+    {
+     "text": "20세기 영문학 대표작",
+     "url": "https://en.wikipedia.org/wiki/The_Good_Soldier"
+    }
+   ]
+  },
+  {
+   "id": "22d3ebce-e259-4981-817b-76dc0c4f1908",
+   "appeal": "베쿠와 여자아이는 좋아하는 게 다르다. 그런데 둘 다 좋아하는 게 딱 하나 있다!",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "22e4a3b9-6254-43ce-a78d-df9233ba4614",
+   "appeal": "푸츠쿠는 노래를 찾아 나선다. 노래는 어디에 숨어 있을까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "2336ad5b-6f43-48c2-acbf-14d2b056b049",
+   "appeal": "할머니 댁 콩밭에서 놀던 남, 그날 아주 특별한 콩 축제가 시작된다.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "234ec7fa-fd4b-46cb-b7d5-72b366f55fbf",
+   "appeal": "바다가 위험에 빠졌는데 아무도 해결책을 모른다. 물고기들이 큰 회의를 연다!",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "23894805-5079-4f0a-9748-ef4332dbb650",
+   "appeal": "우리 세상은 얼마나 아름다울까? 산과 바다, 다양한 생명을 둘러보자.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "23a3a9c6-4ec1-4b3a-8b81-5888dfa956d6",
+   "appeal": "루시는 언니 타비를 찾는데, 가는 곳마다 수상한 하마가 있다!",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "23b28737-7d43-4992-bc6f-559eefb90244",
+   "appeal": "공원에는 동그라미가 가득! 어디에 동그라미가 숨어 있는지 찾아보자.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "23b32d60-6132-4521-9dc5-b7770eae6c5a",
+   "appeal": "남북전쟁 뒤 할 일이 없어진 대포 클럽이 결심한다 — 거대한 대포로 달까지 포탄을 쏘자!",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.6,
+    "adult": 0.55
+   },
+   "cautions": [
+    "낡은 표현"
+   ],
+   "known_for": [
+    {
+     "text": "쥘 베른 대표작",
+     "url": "https://en.wikipedia.org/wiki/From_the_Earth_to_the_Moon"
+    }
+   ]
+  },
+  {
+   "id": "23bbb12e-c003-4aae-8886-bd141e5b3590",
+   "appeal": "축음기, 전구, 영화… 에디슨은 어떻게 그 많은 발명을 했을까? 실패와 실험의 과정을 자세히 따라간다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": [
+    "매우 긴 분량"
+   ]
+  },
+  {
+   "id": "23d12a82-b6b1-4a44-a9c6-555779adfb88",
+   "appeal": "림부 마을에 여신으로 변장한 신이 내려왔다. 그녀는 왜 땅으로 왔을까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "23e6087d-b2b6-4159-8338-a29d29f31e51",
+   "appeal": "예이츠가 자기 책과 말이 어디로 흘러가는지 묻는 아주 짧은 시. 여러 낭독을 비교하기 좋다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "23f2642d-5f21-43b1-8956-c5d7c691cba7",
+   "appeal": "청년 에드윈 드루드가 크리스마스 밤에 사라진다. 디킨스가 미완으로 남긴 탓에 범인은 끝내 밝혀지지 않았다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.4,
+    "adult": 0.65
+   },
+   "cautions": [
+    "매우 긴 분량",
+    "낡은 표현"
+   ],
+   "known_for": [
+    {
+     "text": "디킨스 미완성 유작",
+     "url": "https://en.wikipedia.org/wiki/The_Mystery_of_Edwin_Drood"
+    }
+   ]
+  },
+  {
+   "id": "23f406ed-9b42-4853-9562-402683001903",
+   "appeal": "고아 닭 치키즈와와 물고기가 결혼한다고? 이상한 결혼식에 무슨 일이 벌어질까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "240036c9-3c83-4a69-9f29-3acb456bd1af",
+   "appeal": "연못 위를 나는 파리 한 마리. 연못의 생물들은 어떻게 서로 이어져 있을까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "2402dfdd-a176-454e-8248-76c5480c9af5",
+   "appeal": "똑! 똑! 똑! 교장 선생님은 딸의 결혼식에 누구를 초대할까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "24068ee2-9053-4a97-b9b6-2dfc3c05283e",
+   "appeal": "현실의 연애 이야기와 요정 나라의 동화가 번갈아 펼쳐진다. 루이스 캐럴의 마지막 장편이 꿈과 현실을 뒤섞는다.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.35,
+    "adult": 0.45
+   },
+   "cautions": [
+    "낡은 표현",
+    "매우 긴 분량"
+   ]
+  },
+  {
+   "id": "240dd4f9-b09a-4264-90b3-46ea4f1f921a",
+   "appeal": "뾰족한 이, 넓적한 이. 동물들은 왜 이 모양이 다를까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "244b125c-fdcf-44db-a268-bb751f21d88d",
+   "appeal": "동생이 생긴 뒤로 주와 지는 소리를 낼 수 없다. 아기를 깨우면 안 돼!",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "244efbb3-335a-42e7-8ff3-228dbc1729df",
+   "appeal": "별을 보기 좋아하는 개구리가 별을 만지고 싶어졌다. 어떻게 하늘까지 갈까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "24704d60-cd4d-4e51-9c7c-37ad98a152cc",
+   "appeal": "크리스마스 잔치에 나타난 녹색 기사가 목을 베어 보라고 한다. 1년 뒤 그 대가를 치르러 가는 가웨인의 여정.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.5,
+    "adult": 0.55
+   },
+   "cautions": [
+    "방언·고어 문체",
+    "폭력"
+   ],
+   "known_for": [
+    {
+     "text": "중세 영문학 대표작",
+     "url": "https://en.wikipedia.org/wiki/Sir_Gawain_and_the_Green_Knight"
+    }
+   ]
+  },
+  {
+   "id": "248f982d-6ec5-4829-a243-e9b62cfeb114",
+   "appeal": "구름을 따라 굴러가 보자! 비가 오면 무슨 일이 생길까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "24c91934-fc83-4bf1-b4e0-2d099ba01223",
+   "appeal": "학교 가는 길에 온갖 채소가 걸어간다?! 라주는 눈을 의심한다.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "2526ce36-25cf-44d5-abb1-2b65ed0ebf10",
+   "appeal": "정글 동물들이 다 노는데 사자만 안 논다. 사자는 왜 해 보지 않으려 할까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "254d3239-c1be-42f9-b92e-e282591cc26b",
+   "appeal": "혁명의 주역 로베스피에르가 하루 만에 몰락한다. 젊은 콜리지가 쓴 프랑스 혁명 극.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.25,
+    "adult": 0.4
+   },
+   "cautions": [
+    "방언·고어 문체",
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "255bd2c1-4b1d-45c1-9013-3db92b5b1357",
+   "appeal": "쿠초가 땀에 흠뻑 젖어 깼다! 도대체 무슨 꿈을 꿨을까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "258e8e4b-355e-43a5-9071-2ad1966ac0d2",
+   "appeal": "바다 학교 첫날, 틴틴은 다른 친구들보다 작고 느리다. 그래도 잘할 수 있을까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "259e17be-77a7-4142-b796-d514d3b98954",
+   "appeal": "다코타 족 작가 지트칼라-샤가 들려주는 원주민 전설 14편. 꾀쟁이 이크토미의 장난이 이어진다.",
+   "audience_fit": {
+    "child": 0.55,
+    "teen": 0.5,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "25a26c93-b9a5-469f-b525-25fc071f35ad",
+   "appeal": "하추람이 무언가를 하면 온 마을이 뒤죽박죽! 무엇을 하길래 그럴까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "25ba91c7-86a3-4c21-8905-521c814dcd41",
+   "appeal": "목마른 정글 동물들이 물을 마시러 간다. 몇 마리인지 함께 세어 보자!",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "25ce076a-8d2c-44da-8f0b-73dcc3305e88",
+   "appeal": "아미르가 사랑하는 할아버지의 정원이 말라 간다. 아미르가 할 수 있는 일은 뭘까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "25d3a3e7-8c9b-4a7e-97ad-18fb67af45ee",
+   "appeal": "똑똑! 누가 문을 두드릴까? 문 너머의 손님을 상상해 보자(타밀어).",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "25fb6234-70e6-41bc-a5bb-2d5dd41c50b4",
+   "appeal": "죽은 유명인들이 저승의 강 위 하우스보트 클럽에 모였다. 셰익스피어와 나폴레옹이 수다를 떤다면?",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.4,
+    "adult": 0.55
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "260ed3b6-394b-484a-8fa0-2358d1cddbc1",
+   "appeal": "추누와 무누가 그리고, 칠하고, 색을 섞어 본다. 어떤 색이 나올까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "261a9218-4f28-4436-9b65-dbbc9e5a49a2",
+   "appeal": "잭과 콩나무, 아기 돼지 삼형제… 영국에서 전해 오는 옛이야기 모음. 거인과 꾀돌이들이 가득하다.",
+   "audience_fit": {
+    "child": 0.75,
+    "teen": 0.4,
+    "adult": 0.3
+   },
+   "cautions": [
+    "방언·고어 문체",
+    "폭력"
+   ],
+   "known_for": [
+    {
+     "text": "영국 민담 대표 선집",
+     "url": "https://en.wikipedia.org/wiki/English_Fairy_Tales"
+    }
+   ]
+  },
+  {
+   "id": "261eaf0c-1180-417a-978c-3b8f0539a5da",
+   "appeal": "홍수로 잠긴 하숙집에서 한 여자가 사라진다. 물이 빠질수록 수상한 단서가 떠오른다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.55,
+    "adult": 0.65
+   },
+   "cautions": [
+    "폭력",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "267475e1-618b-4252-96c1-6a6d7fb13172",
+   "appeal": "아빠가 부르는데 오빠와 동생은 들리지 않는다. 무슨 일이 생길까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "2694f316-f3c4-4556-b768-7f0afb444ec4",
+   "appeal": "네 살부터 춤을 춘 필리스 스파이라. 그녀는 어떻게 큰 무대의 발레리나가 됐을까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "269ef913-38b9-4ae0-84b0-782f90782f5c",
+   "appeal": "새는 둥지, 거미는 거미줄. 동물들은 어디에 살까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "26aae1e7-3d1a-4551-856f-bc8ec37a211c",
+   "appeal": "세예다 카남은 남다른 눈을 가진 사진기자였다. 그녀가 찍은 순간들을 만나 보자.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "26af01c3-0ef3-4d36-992d-f04e557cbf90",
+   "appeal": "동생 티누가 자꾸 운다. 타요는 이유를 알아낼 수 있을까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "26af9ad0-0f56-4c9e-9ea8-b304f09e09aa",
+   "appeal": "하늘을 나는 마법의 말을 탄 왕자. 아라비안나이트 전통의 옛이야기 속 모험이 펼쳐진다.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "26c49c99-298b-4beb-a981-7437fe3536ec",
+   "appeal": "산호초가 뜨거워져 생물들이 아프다. 바다 친구들은 산호초를 구할 수 있을까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "26cf213a-aea1-4e38-bc2e-6cd6cb2dcef8",
+   "appeal": "저작권이 풀린 짧은 영시 20편. 짧게 듣고 마음에 드는 시를 골라 보는 묶음.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "26d65f0f-11f2-4920-93d7-551d15e76699",
+   "appeal": "선풍기 아래서 자고, 시원한 라임주스를 마시고, 만화를 보고 싶은 운니. 소원이 이루어질까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "26e1783c-ed64-44ac-9d5b-441423201f85",
+   "appeal": "창문으로 날아든 소년을 따라 네버랜드로! 절대 어른이 되지 않는 섬에서 웬디는 해적 후크와 맞선다.",
+   "audience_fit": {
+    "child": 0.75,
+    "teen": 0.55,
+    "adult": 0.45
+   },
+   "cautions": [
+    "인종·민족 고정관념",
+    "낡은 표현"
+   ],
+   "known_for": [
+    {
+     "text": "디즈니 등 영화화",
+     "url": "https://en.wikipedia.org/wiki/Peter_Pan"
+    }
+   ]
+  },
+  {
+   "id": "26f06540-8b46-42fd-b7d0-52e23a06b75c",
+   "appeal": "\"배우고 때때로 익히면 즐겁지 않은가.\" 2500년 전 공자와 제자들의 짧은 문답을 영어로 다시 읽는다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.55
+   },
+   "cautions": [],
+   "known_for": [
+    {
+     "text": "동양 고전",
+     "url": "https://en.wikipedia.org/wiki/Analects"
+    }
+   ]
+  },
+  {
+   "id": "270f5e2d-6372-491d-ae52-b8d59a20a273",
+   "appeal": "소년 시절 꿈이던 미시시피 증기선 수로 안내인이 된 트웨인. 강의 모든 굽이를 외워야 했던 시절의 회고.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": [
+    "낡은 표현",
+    "매우 긴 분량"
+   ]
+  },
+  {
+   "id": "271cf9ff-6b34-40d7-b2b3-5fd8455f69f5",
+   "appeal": "유명 추리 작가가 살인죄로 감옥에 간다. 그가 쓴 이야기보다 더 교묘한 함정을 풀어야 한다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": [
+    "폭력",
+    "낡은 표현"
+   ]
+  }
+ ]
+}

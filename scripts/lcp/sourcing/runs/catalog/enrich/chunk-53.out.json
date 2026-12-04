@@ -1,0 +1,641 @@
+{
+ "items": [
+  {
+   "id": "734ab346-2320-4fe8-bee6-5d6d7ec0f4f3",
+   "appeal": "껍질이 매끈하지 않다는 이유로 숲속 과일들이 완다와 놀아 주지 않아요. 완다는 어떻게 친구를 사귈까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "735cbeeb-d0f5-4c6b-8e41-d49280c9ef82",
+   "appeal": "여름방학, 아무도 놀아 주지 않아 심심한 본이 직접 파티를 열기로 해요. 친구들이 와 줄까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "737df452-a376-40ea-8786-92c6604d5f55",
+   "appeal": "돌리의 빨간 우산이 사라졌어요! 누가 어디서 봤을까요? 하나씩 물어보며 찾아가요.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "73827842-cd91-47f0-98ca-af808196490b",
+   "appeal": "휠체어를 타는 리부는 도움을 받으면 고맙지만, 가끔은 혼자 해내고 싶어요. 「내가 할 수 있어!」",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "7387b45b-ba52-4d1d-997a-0b5ea7ac9ea5",
+   "appeal": "친구들과 함께 달리는 아기 사슴을 따라가 봐요. 마지막엔 모두 「치즈!」 하고 웃을까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "73a80506-6447-4f3c-8cab-2d8d0cbd3199",
+   "appeal": "숲에 마른 나무를 주우러 간 반과 뎅. 곤란한 순간이 오면 서로 도와줄까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "73b28c81-896b-4a1c-98a9-b664c96c7e5b",
+   "appeal": "어느 날 도착한 신비한 편지 한 통. 그 편지에는 어떤 마법이 숨어 있을까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "7401497c-e8c2-494d-a772-37dec64faaca",
+   "appeal": "티타는 옥상을 예쁜 식물로 가득 채우고 싶어요. 식물이 잘 자라려면 무엇이 필요할까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "741a1efc-6d54-4c2b-b87b-a102b8737edc",
+   "appeal": "우리 집에 시끄럽고 지저분하고 냄새나는 괴물이 산다! 이제 괴물을 내보낼 시간이에요. 그런데 그 괴물의 정체는?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "742db029-ce58-4466-9e09-18dc2ea2878b",
+   "appeal": "포로로 잡힌 유다 왕 므낫세가 회개하며 올렸다는 짧은 기도. 악명 높은 왕도 용서받을 수 있는가를 묻는다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": [
+    "방언·고어 문체"
+   ]
+  },
+  {
+   "id": "74310aea-13fb-4a71-bd90-d6c9f30bb16c",
+   "appeal": "코로나바이러스는 어떻게 퍼지고, 우리는 어떻게 몸을 지킬 수 있을까요? 그림으로 쉽게 알아봐요.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "744556bf-822a-4c64-b816-4a0d0f42ab2b",
+   "appeal": "나무에 처음 보는 새가 날아왔어요. 다른 새들은 모두 궁금해해요. 너도 알고 싶지 않니?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "7448293f-e87e-4de7-a318-54856690392f",
+   "appeal": "난파 끝에 소인국과 거인국을 차례로 떠도는 걸리버. 기묘한 나라들의 풍습은 사실 영국 사회를 비추는 거울이다.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.7,
+    "adult": 0.7
+   },
+   "cautions": [
+    "낡은 표현",
+    "성적 내용"
+   ],
+   "known_for": [
+    {
+     "text": "수차례 영화·애니메이션화된 풍자 소설",
+     "url": "https://en.wikipedia.org/wiki/Gulliver%27s_Travels"
+    }
+   ]
+  },
+  {
+   "id": "74500412-2145-489e-b602-0ab1f431f02f",
+   "appeal": "10월 혁명부터 브레스트-리토프스크 강화까지, 그 협상 테이블에 앉았던 트로츠키 본인의 증언.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.15,
+    "adult": 0.6
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "7454a897-cc2e-4e18-aa2a-da214171ca95",
+   "appeal": "수산나와 장로들, 벨과 용 이야기 등 히브리어 다니엘서에 없는 세 장. 재판극과 우상 폭로가 담겼다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": [
+    "방언·고어 문체"
+   ]
+  },
+  {
+   "id": "745c4e1d-4953-4beb-8e50-a1c2d8e01da2",
+   "appeal": "부유한 런던 포사이트 가문의 소유욕 강한 변호사 소암스와, 그 소유가 될 수 없는 아내 아이린의 균열.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.35,
+    "adult": 0.8
+   },
+   "cautions": [
+    "매우 긴 분량"
+   ],
+   "known_for": [
+    {
+     "text": "BBC 드라마 「포사이트 사가」 원작",
+     "url": "https://en.wikipedia.org/wiki/The_Forsyte_Saga"
+    }
+   ]
+  },
+  {
+   "id": "745f6685-72bf-4a61-aabf-88212e192df4",
+   "appeal": "아닐이 뭘 가리키든 엄마는 「그거 말고!」래요. 아닐이 정말 갖고 싶은 건 무엇일까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "74637725-1c3d-4d0a-a896-b599bfe78896",
+   "appeal": "이야기 소녀 사라가 돌아와 킹 집안 아이들과 손수 신문을 만든다. 섬 마을에서 보내는 한 해의 소동과 성장.",
+   "audience_fit": {
+    "child": 0.7,
+    "teen": 0.6,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "747283ad-f03d-4e88-a80c-d8644d078682",
+   "appeal": "개와 고양이가 친구라니! 흔치 않은 우정에 어떤 일이 벌어질까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "7491fa70-49c5-41d1-84f3-09b4788a2c2c",
+   "appeal": "아누는 주변에서 멋진 것들을 많이 봐요. 너도 찾을 수 있니?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "749634c9-4189-4c99-99db-561fdc37c479",
+   "appeal": "흔들흔들 이가 빠질 듯 말 듯! 언제 빠질까 조마조마한 하루를 함께해요.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "74a68f9d-6716-4591-8d09-74ae0266dc22",
+   "appeal": "하마가 실수로 토끼를 밟았는데 토끼는 용서하지 않아요. 그래서 하마는 털을 잃었대요. 르완다 옛이야기.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "74df2edf-ba5f-495b-9ad5-6b3e94258844",
+   "appeal": "북극성 폴라리스는 자기가 쓸모없다고 느껴요. 지구에 내려왔다가 자신이 얼마나 중요한지 알게 되지요.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "74fd874a-d5be-4d47-9c43-22ae3cb04ccc",
+   "appeal": "프랑스 혁명기, 단두대에서 귀족들을 빼돌리는 정체불명의 영웅. 그의 정체는 모두가 얕보는 멋쟁이 귀족일까?",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.7,
+    "adult": 0.7
+   },
+   "cautions": [
+    "폭력"
+   ],
+   "known_for": [
+    {
+     "text": "수차례 영화·뮤지컬화",
+     "url": "https://en.wikipedia.org/wiki/The_Scarlet_Pimpernel"
+    }
+   ]
+  },
+  {
+   "id": "7501b3c1-ea0d-4005-b6d7-a1dea6dc917d",
+   "appeal": "가끔 내 침대 밑엔 이상한 것이 숨어 있어요. 지난번에 뭘 찾았는지 알고 싶니?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "752a8a00-8801-4883-b41c-740c5e2a2e4a",
+   "appeal": "공작이 꼬리를 활짝 펴고 춤을 춰요. 공작은 언제, 왜 춤을 출까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "7545cca7-601c-4676-8e9b-2856f6c8f9d1",
+   "appeal": "1914–15년 서부전선에 선 프랑스 기병 장교가 직접 겪은 전투의 시간을 기록했다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.15,
+    "adult": 0.6
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)",
+    "폭력"
+   ]
+  },
+  {
+   "id": "75479fab-91f2-4b74-b2da-24df7f53f319",
+   "appeal": "늘 티격태격하던 개와 고양이는 어떻게 친구가 되었을까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "7556bec5-56c6-4670-bc9a-155a9ec983c2",
+   "appeal": "릭샤 뒤에 그려진 화려한 호랑이 그림! 길 위를 달리는 그림 속 동물들을 만나요.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "7569c8ff-7429-46c5-8c82-c157711ca3f1",
+   "appeal": "풍경화는 무엇을 보고 어떻게 그려야 하는가 — 러스킨이 1871년 옥스퍼드에서 한 강의.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.15,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "756c3186-02b5-4b9f-bfee-a05ba2000973",
+   "appeal": "인형의 집 게이블스는 자기가 어떻게 생겼는지 몰라요. 자와 연필이 도와주기로 해요.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "759d778c-f8f3-42e6-bc16-c427786a1772",
+   "appeal": "바닷가에서 놀고 낮잠 자고 싶던 마스키가 바람에 휩쓸려 밤의 모험을 떠나요.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "75b00d0f-86fd-4a74-b26e-05e7785c401c",
+   "appeal": "생일에 꼭 반려동물을 갖고 싶은 매디. 그런데 까다로운 매디는 어떤 엉뚱한 동물을 고를까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "75b1b2db-0577-4d52-8a71-48d2c404c0b6",
+   "appeal": "보이지 않는 괴물 스플래시가 숲을 온통 엉망으로 만들어요! 괴물의 정체는 무엇일까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "75e02973-1f20-44dd-bcc9-793ef5b8ef74",
+   "appeal": "버티가 남의 연애와 집안 일을 해결해 주겠다고 나설수록 일은 꼬여만 간다. 하인 지브스가 수습할 수 있을까?",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.7,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "75eb9c41-8612-4b6b-af00-b1d56429cf39",
+   "appeal": "밤하늘엔 별이 가득해요. 나만의 별을 만들 수 있다면? 알리와 함께 만들어 봐요.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "761957b2-f2f2-4bce-8a3c-5b45a3d709c5",
+   "appeal": "깊은 밤, 연인을 잃은 남자의 방에 까마귀가 날아들어 단 한 마디만 되풀이한다. 「Nevermore」.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.7,
+    "adult": 0.7
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ],
+   "known_for": [
+    {
+     "text": "영미 시에서 가장 널리 알려진 시 중 하나",
+     "url": "https://en.wikipedia.org/wiki/The_Raven"
+    }
+   ]
+  },
+  {
+   "id": "7627458b-bc28-4e73-b7f8-16c989a2f301",
+   "appeal": "모두 어디로 가는 걸까요? 책장을 넘기며 찾아봐요!",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "763d69e5-0345-4542-92b0-3a88fa76a8db",
+   "appeal": "계단 밑에 숨어 있다가 불만 켜면 사라지는 것은? 친구들이 무서운 캬아의 정체를 밝히러 가요.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "765eb834-aab0-4bcf-a38c-9a62eeffd97b",
+   "appeal": "도니카니 들판의 밤, 박쥐가 날고 연인이 노래하는 짧은 서정시. 조이스의 소설과는 다른 얼굴을 볼 수 있다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "766609a3-207f-4a3f-88ac-51ece63ab3f3",
+   "appeal": "병원에 걸어가는 길도 지루하지 않아요. 길에서 만나는 멋진 것들을 함께 찾아봐요.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "767103a1-f329-4c4c-b657-857f46ca0bdb",
+   "appeal": "수미의 식물이 잘 자라지 않아요. 진짜 농부를 만나 무엇을 배우게 될까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "767c370d-baa4-48d0-899e-bfde6a01a880",
+   "appeal": "동생이 형 스부의 신발을 몰래 신어 봤더니 신기한 일이 벌어져요!",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "768ac480-abee-4117-a062-e81248218c90",
+   "appeal": "봄 숲에 앉아 자연의 기쁨을 느끼다 문득 「인간이 인간에게 한 일」을 슬퍼하는 짧은 시.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "76d44e07-8256-4f66-b713-ac600a0d33be",
+   "appeal": "토끼와 개는 단짝이에요. 둘이 함께 무엇을 하며 노는지 볼까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "77058058-0e02-484a-b996-44dfd6fc8034",
+   "appeal": "사촌 비마는 왜 과일 껍질을 모을까요? 하니가 그 비밀을 알게 돼요.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "77110c9a-4ada-4ef7-a25f-f43b7de423f0",
+   "appeal": "어두운 밤, 모래 속에서 태어난 아기 올리브바다거북들이 바다를 향해 달려가요. 무사히 닿을 수 있을까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "7717385c-e388-406c-b09c-4a2d8a45067f",
+   "appeal": "1902년 열아홉 살 소녀가 몬태나 시골에서 자기 자신과 욕망을 거침없이 털어놓아 큰 소동을 일으킨 일기.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.35,
+    "adult": 0.8
+   },
+   "cautions": [
+    "성적 내용"
+   ]
+  },
+  {
+   "id": "771b339a-1489-4e7b-9bb0-f8f45ac9d660",
+   "appeal": "나는 나를 좋아해! 내 몸과 마음의 좋은 점을 하나씩 찾아봐요.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "771c492a-7b48-4fef-8155-d0bd25dc1443",
+   "appeal": "조안나에게는 할머니가 두 분 있어요. 둘은 아주 다르지만 조안나를 똑같이 사랑해요.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "77237af2-4f5f-4643-92d5-f33cc76e1a3a",
+   "appeal": "만주가 주운 종이 한 장이 친구들 손에서 무엇으로 변할까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "773399fd-6dcf-40c3-9085-528faecfb991",
+   "appeal": "꼬마가 위로 올라가는 법을 배웠어요. 그런데 내려올 수도 있을까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "775e7525-53cf-4ffb-afde-6c94fecf99dd",
+   "appeal": "작은 마을 와인즈버그 사람들은 저마다 아무에게도 말 못한 외로움을 품고 산다. 젊은 기자 조지가 그 이야기들을 듣는다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.35,
+    "adult": 0.8
+   },
+   "cautions": [
+    "성적 내용",
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "7768169a-66c2-4ead-8abb-8e5f4f5a12f6",
+   "appeal": "크리스마스 전날 밤, 지붕 위 썰매 소리에 깬 아버지가 산타를 목격한다. 오늘날 산타 이미지를 만든 시.",
+   "audience_fit": {
+    "child": 0.7,
+    "teen": 0.6,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "7775b82c-ae30-4be9-8f65-d5898959d13a",
+   "appeal": "사랑과 음악을 노래한 조이스의 젊은 날 서정시 서른여섯 편.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "77b2630b-70c0-4704-96fb-1fe5f8ea23e3",
+   "appeal": "나는 내 모자가 정말 좋아. 그런데 누가 내 모자를 먹었지?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "77befaa9-6f5f-48cd-9212-6a7c9ec529be",
+   "appeal": "방글라데시를 떠도는 노래꾼 바울. 마음의 노래를 따라 살아가는 이들의 이야기를 만나요.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "7849067f-2dcb-490a-a474-d4104546d7c3",
+   "appeal": "한쪽 눈을 뜨고 잘 수 있을까? 나무 위에서는? 풀라는 동물들처럼 자 보고 싶어요.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "7882153d-6081-4c2d-888f-f4846f17f143",
+   "appeal": "누구나 음악을 만들 수 있어요! 「붐! 티키! 와바! 티시!」 따라 해 봐요.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  }
+ ]
+}

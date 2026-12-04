@@ -1,0 +1,660 @@
+{
+ "items": [
+  {
+   "id": "af8ff72b-5a67-488b-9ea5-16025150820f",
+   "appeal": "괴물과 싸우는 중인 주인공이 책 밖의 너에게 도와 달라고 외친다. 정말 네가 도울 수 있을까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "afb49de6-26f3-443f-996b-4652988c2692",
+   "appeal": "겁쟁이라고 놀림받는 몰리, 오빠에게 용기를 증명할 기회가 갑자기 찾아온다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "afb81e89-e13c-42af-99b8-e9d914f14835",
+   "appeal": "시를 읊는 음유시인은 정말 기술로 노래하는 걸까, 신들린 걸까? 소크라테스의 질문이 예술가의 자부심을 하나씩 흔든다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": [
+    "고대 철학 문체"
+   ]
+  },
+  {
+   "id": "afb99608-6baf-48d9-837a-a366c8a0ddac",
+   "appeal": "두 남자 사이에서 흔들리는 앨리스의 선택을 독자는 용서할 수 있을까? 결혼과 독립을 둘러싼 빅토리아 시대의 심리극.",
+   "audience_fit": {
+    "child": 0.02,
+    "teen": 0.25,
+    "adult": 0.65
+   },
+   "cautions": [
+    "매우 긴 분량",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "afebc31e-7b9e-49d7-8186-fec9c68f42f2",
+   "appeal": "지렁이 낚시라는 소박한 취미에서 출발해 자연과 삶을 곱씹는 짧은 수필.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.3,
+    "adult": 0.55
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "afed6f14-08b5-4810-9866-c183bbbad3d7",
+   "appeal": "어떤 음식이 우리를 크고 튼튼하게 만들어 줄까? 슈퍼 푸드 영웅들을 만나 보자.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "b010a76e-a7aa-4573-b01d-de87f076d970",
+   "appeal": "재 곁에 앉던 소녀가 염소를 치던 높은 바위산을 떠나 운명을 바꾼다. 아일랜드 시인이 다시 쓴 신데렐라 이야기.",
+   "audience_fit": {
+    "child": 0.6,
+    "teen": 0.5,
+    "adult": 0.4
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "b01a71cc-cd30-44c0-ac78-b6731f4b675c",
+   "appeal": "짧은 공공 저작 영시 20편 모음. 한 편씩 골라 소리 내어 읽으며 영시의 리듬을 맛볼 수 있다.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "b0257696-563d-42ec-8ca2-635227bc975b",
+   "appeal": "바닷가에서 처음 보는 이상한 발자국을 발견했다. 누구의 발자국일까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "b0303652-1e3b-4193-9568-a4b75a7b8b3a",
+   "appeal": "장난꾸러기 원숭이가 물고기를 만나며 배우게 되는 것은 무엇일까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "b0337be8-171c-450e-8de5-a6c4e2429e00",
+   "appeal": "시골 목사 허버트가 신 앞에서 느낀 의심과 위로를 정교한 형식의 시로 남겼다. 모양 자체가 그림인 시도 있다.",
+   "audience_fit": {
+    "child": 0.02,
+    "teen": 0.2,
+    "adult": 0.5
+   },
+   "cautions": [
+    "방언·고어 문체"
+   ]
+  },
+  {
+   "id": "b03c644c-4fc2-46d4-85b3-f5cf02a30c22",
+   "appeal": "수부는 아름다운 산을 그리고 싶은데 도움이 필요하다. 산에 대해 무엇을 알게 될까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "b0436fa6-f709-4f16-b5a0-e12ac4a8678f",
+   "appeal": "호랑이가 숲을 지나가면 동물과 새들이 먼저 안다. 어떤 소리로 서로에게 알릴까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "b06fa910-bfaa-4603-b67e-be524b4efd57",
+   "appeal": "과학을 좋아하는 니타가 산 너머에서 들려오는 이상한 소리를 따라간다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "b07b3392-dd29-4014-9393-1ae2771e430d",
+   "appeal": "다른 시간선에서 온 경찰이 우리 세계에 숨어든 괴물을 처리해야 한다. 평행세계 순찰대의 짧은 SF.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "b07e396c-bd7c-4a4f-8b02-3ffaff66dbe2",
+   "appeal": "사랑하는 여인과 맺어지려는 청년 앞을 음산한 수도사와 종교재판이 가로막는다. 고딕 소설의 원조격 서스펜스.",
+   "audience_fit": {
+    "child": 0.02,
+    "teen": 0.35,
+    "adult": 0.6
+   },
+   "cautions": [
+    "매우 긴 분량",
+    "방언·고어 문체"
+   ]
+  },
+  {
+   "id": "b0c007d2-5576-49df-95cf-ffc70160e443",
+   "appeal": "땔감이 필요하다며 도움을 청하는 거인, 세 소녀는 그 말을 믿어도 될까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "b0c8ae86-fd50-4c72-aeda-31daa87147d4",
+   "appeal": "혁명기 프랑스에서 단두대 직전의 귀족들을 빼돌리는 정체불명의 영웅, 그는 런던 사교계의 한량일지도 모른다.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.7,
+    "adult": 0.65
+   },
+   "cautions": [
+    "폭력",
+    "낡은 표현"
+   ],
+   "known_for": [
+    {
+     "text": "여러 차례 영화·드라마화",
+     "url": "https://en.wikipedia.org/wiki/The_Scarlet_Pimpernel"
+    }
+   ]
+  },
+  {
+   "id": "b0fa6960-0689-4675-acc8-f59be2b77f5d",
+   "appeal": "독자를 불안하게 만들겠다고 작정하고 고른 공포 단편 10편. 밤에 한 편씩 꺼내 읽기 좋다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.55,
+    "adult": 0.6
+   },
+   "cautions": [
+    "폭력",
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "b10a3d8c-9084-4cbb-a8b4-165c91e0d9c2",
+   "appeal": "배고픈 아기 원숭이가 바나나를 찾아 나섰다. 바나나는 어디에 있을까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "b112c490-cd91-4aba-9bba-9e36bfe9dd08",
+   "appeal": "개의 하루는 어떻게 흘러갈까? 강아지의 눈으로 따라가는 그림책.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.25,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "b13964db-e536-41fe-873d-ddb3ae401d2d",
+   "appeal": "고난 속의 공동체에게 보낸 편지. 박해를 견디는 법과 희망을 짧은 장들로 전한다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.25,
+    "adult": 0.45
+   },
+   "cautions": [
+    "방언·고어 문체"
+   ]
+  },
+  {
+   "id": "b1547eee-048d-4e34-badc-7d4a57bb9333",
+   "appeal": "은하계 택시 운전사 맥가이버가 우주 손님을 태우다 뜻밖의 것을 발견한다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "b15b808d-87a2-49f4-b24e-551f6fa9bbb7",
+   "appeal": "칼리는 춤추고 싶다. 그런데 무엇이 칼리를 가로막고 있을까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.3,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "b16ca615-7188-40df-8d1d-f9daf1c4ea36",
+   "appeal": "개를 키울 수 없는 템시가 강아지를 갖기 위해 기발한 계획을 세운다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "b1823671-3cb7-4797-aa19-ce1c78bd71a0",
+   "appeal": "엄마가 아픈 동생을 돌보러 가면, 남은 우리는 누가 돌봐 줄까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "b18c3c91-d0bf-488a-8904-78f3b16e81d2",
+   "appeal": "동물원에 다녀온 무나와 밀란이 동물 흉내 놀이를 시작한다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "b1a00154-00cf-47aa-8af6-119a71db7c20",
+   "appeal": "거리에서 다른 아이들과 살게 된 소년 마고즈웨, 책 한 권이 그의 삶을 바꿀 수 있을까?",
+   "audience_fit": {
+    "child": 0.7,
+    "teen": 0.45,
+    "adult": 0.2
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "b1a24414-fc09-4e6f-b730-6801cd0d1aea",
+   "appeal": "세상에는 색깔이 아주 많아. 네가 제일 좋아하는 색은 뭐야?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "b20a459d-3dc3-4aff-95ce-04a5ceab8e84",
+   "appeal": "큰비가 내리는 날, 제난데와 이웃들이 작은 친절로 서로를 돕는다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "b20ab9a7-228c-439a-8702-849208aa6f4d",
+   "appeal": "아기 공룡이 엄마에게 줄 과일 바구니를 만들려고 애쓴다. 선물은 무사히 전해질까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "b23487c3-9585-4b42-9ccb-4d10431e25db",
+   "appeal": "진짜 쥐와 컴퓨터 마우스가 만났는데, 갑자기 고양이가 쫓아온다!",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "b24ed343-5b97-4257-8abf-7a97ebc43239",
+   "appeal": "편집장이 자리를 비운 사이 잡지를 맡은 프스미스가 뉴욕 빈민가 집주인과 갱단에 정면으로 맞선다. 말맛 넘치는 코미디.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.5,
+    "adult": 0.7
+   },
+   "cautions": [
+    "낡은 표현",
+    "폭력"
+   ]
+  },
+  {
+   "id": "b26cb531-86c5-406a-8b8e-138320b48933",
+   "appeal": "드러먼드 일행이 사라진 과학자와 끔찍한 신무기의 행방을 쫓는다. 불독 드러먼드 시리즈의 모험극.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.45,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력",
+    "낡은 표현",
+    "인종·민족 고정관념"
+   ]
+  },
+  {
+   "id": "b27c529f-7cc4-4cf4-bdca-eb724a29ad53",
+   "appeal": "엄마와 떨어진 아기 새가 엄마를 찾아 헤맨다. 엄마는 어디 있을까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "b29071d5-6fcd-4ed6-9e5f-afd8b65d3fd6",
+   "appeal": "벽에 왜 구멍이 났을까? 룽기사가 묻자 사람마다 다른 답이 돌아온다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "b29debb1-b3d8-4f13-8505-676626453d3b",
+   "appeal": "헤일리는 물방울이 왜 아래로 떨어지는지 궁금하다. 중력의 비밀을 알아보자.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "b2b941b9-df15-4612-be70-935f37d6239e",
+   "appeal": "물을 무서워하던 투트투트가 이상한 거품을 발견한다. 거품의 정체는?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "b2fd512d-1a8a-40c0-af0f-c8fa9fb6366c",
+   "appeal": "창세기부터 신약까지 성경 이야기를 한 줄기 이야기로 엮어 아이와 함께 읽도록 다시 쓴 책.",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.3,
+    "adult": 0.35
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "b301d099-8937-4f4d-a3d7-fc15245f746a",
+   "appeal": "「전쟁은 친절하다」는 반어적 제목 아래 전쟁과 신앙을 냉소적으로 비트는 크레인의 짧은 자유시들.",
+   "audience_fit": {
+    "child": 0.02,
+    "teen": 0.35,
+    "adult": 0.55
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "b31341bf-6814-4e7b-88bb-2da5c15e3108",
+   "appeal": "밤마다 칸을 도와주던 작은 등잔. 전기가 들어오면 등잔은 어떻게 될까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "b34fd209-919c-45ad-906b-a2fcfd65bcba",
+   "appeal": "고대 항아리 조각의 수수께끼를 따라 아프리카 오지로 간 청년들이 영원히 사는 여왕 「그녀」를 만난다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.55,
+    "adult": 0.6
+   },
+   "cautions": [
+    "인종·민족 고정관념",
+    "폭력",
+    "낡은 표현"
+   ],
+   "known_for": [
+    {
+     "text": "모험 소설의 고전, 여러 차례 영화화",
+     "url": "https://en.wikipedia.org/wiki/She:_A_History_of_Adventure"
+    }
+   ]
+  },
+  {
+   "id": "b380e5ec-2579-40d5-803a-97b7e8735fc1",
+   "appeal": "이번에는 아이가 아빠를 가르친다! 무엇을 가르쳐 주게 될까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.25,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "b3c3f54e-41b1-43e1-b7f9-691a10e61405",
+   "appeal": "모두 기차에 올라타요! 창밖으로 무엇이 지나갈까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "b3ee9f65-0a83-4ebc-a8a0-10b34459d86b",
+   "appeal": "하루라는 이름의 주인공에게 무슨 일이 생길까? 짧은 그림책 이야기.",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.15,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "b404be00-033c-416e-b84b-e99b7d2e98d6",
+   "appeal": "사람은 오래전부터 야생 동물과 함께 살아왔다. 우리 곁의 동물 친구들을 알아보는 지식 그림책.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "b4166036-5a65-475f-a7f4-ec77526e96d5",
+   "appeal": "눈먼 아버지와 길 떠난 아들, 천사 동행자와 마귀를 쫓는 이야기가 얽힌 구약 외경의 모험담.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.3,
+    "adult": 0.4
+   },
+   "cautions": [
+    "방언·고어 문체"
+   ]
+  },
+  {
+   "id": "b41d2ad5-2716-41bc-af6b-891bd3b2292d",
+   "appeal": "교실 청소를 피하려고 아프다고 거짓말한 캄사이, 그 비밀은 지켜질까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "b4312ab3-bf61-4a21-a870-75911efeaf69",
+   "appeal": "시간과 사랑, 젊음의 소멸을 14행에 눌러 담은 154편의 소네트. 수수께끼의 청년과 「검은 여인」은 누구일까?",
+   "audience_fit": {
+    "child": 0.02,
+    "teen": 0.35,
+    "adult": 0.6
+   },
+   "cautions": [
+    "방언·고어 문체"
+   ],
+   "known_for": [
+    {
+     "text": "셰익스피어 소네트",
+     "url": "https://en.wikipedia.org/wiki/Shakespeare's_sonnets"
+    }
+   ]
+  },
+  {
+   "id": "b4436781-bd72-4925-880d-6c258d05f215",
+   "appeal": "여성 참정권 운동을 이끈 스탠턴이 80년 삶을 직접 돌아본다. 투표권을 얻기까지의 싸움이 생생하다.",
+   "audience_fit": {
+    "child": 0.02,
+    "teen": 0.35,
+    "adult": 0.55
+   },
+   "cautions": [
+    "낡은 표현",
+    "매우 긴 분량"
+   ]
+  },
+  {
+   "id": "b4565e17-e51d-4f03-8d8d-132cb37c7b87",
+   "appeal": "얕은 바다에서 엄마와 헤엄치던 작은 물고기 플렉 플록에게 무슨 일이 생길까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "b4b4a381-a52d-4302-8315-65c2635e3cce",
+   "appeal": "손으로 먹고 떼쓰는 「구프」들을 보며 웃다 보면 예절이 저절로 몸에 붙는 우스꽝스러운 그림 시.",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.2,
+    "adult": 0.3
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "b4fc760c-aec8-4347-b52b-50d4944f0044",
+   "appeal": "제임스 2세 치하 아일랜드, 런던데리 포위전으로 치닫는 갈등을 매콜리의 웅장한 서술로 따라간다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.15,
+    "adult": 0.45
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)",
+    "매우 긴 분량",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "b50a5842-a377-45a4-aae0-2ba00bfb5e59",
+   "appeal": "짧은 공공 저작 영시 20편 모음. 마음에 드는 한 편을 찾아 소리 내어 읽어 보기 좋다.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "b5470435-03de-4bc2-9418-d4a49ea4cae0",
+   "appeal": "의무감 때문에 해적이 된 청년이 스물한 살 생일이 아니라 「스물한 번째 생일」에야 풀려난다는 황당한 반전의 코믹 오페라.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": [
+    "낡은 표현"
+   ],
+   "known_for": [
+    {
+     "text": "길버트와 설리번의 대표 코믹 오페라",
+     "url": "https://en.wikipedia.org/wiki/The_Pirates_of_Penzance"
+    }
+   ]
+  },
+  {
+   "id": "b55b6ef4-1bf2-4aab-8ec5-e71e92f8a4f2",
+   "appeal": "물에 잠긴 오필리아를 그린 드 라 메어의 짧은 시. 여러 목소리로 같은 시를 비교해 들을 수 있다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.35,
+    "adult": 0.45
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "b56559cb-df75-4b9a-b43e-f26a139dbc86",
+   "appeal": "수줍은 코뿔소가 숨바꼭질에 초대받았다. 그 큰 몸으로 어디에 숨을까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  }
+ ]
+}

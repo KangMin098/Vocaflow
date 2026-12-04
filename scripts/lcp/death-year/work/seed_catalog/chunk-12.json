@@ -1,0 +1,1409 @@
+{
+  "chunk": 12,
+  "exported_at": "2026-12-04T03:08:22.154Z",
+  "groups": [
+    {
+      "author": "Maria Bochkareva",
+      "books": [
+        {
+          "id": "44c62cb5-17ce-4744-830d-147175b57fe7",
+          "title": "Yashka",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "maria-bochkareva/yashka",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Maria Edgeworth",
+      "books": [
+        {
+          "id": "4a97b4af-8c44-4456-adc4-5807706eedb0",
+          "title": "Castle Rackrent",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "maria-edgeworth/castle-rackrent",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Marie Belloc Lowndes",
+      "books": [
+        {
+          "id": "076b7af0-ca66-4221-baea-9f4e69d1061a",
+          "title": "The Story of Ivy",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "marie-belloc-lowndes/the-story-of-ivy",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "adb061a2-d5a1-43e3-8f70-7dc69143dfe3",
+          "title": "The Lodger",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "marie-belloc-lowndes/the-lodger",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Marie de France",
+      "books": [
+        {
+          "id": "d1b21eab-0c28-49e6-b421-910d88f648a7",
+          "title": "Lais",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "marie-de-france/lais/eugene-mason",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "eugene-mason",
+              "name": "Eugene Mason"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "Mark Rutherford",
+      "books": [
+        {
+          "id": "c65ee1df-60ce-4489-9d3d-4f08f6bb811f",
+          "title": "The Revolution in Tanner’s Lane",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "mark-rutherford/the-revolution-in-tanners-lane",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "c8b5400b-77f7-4925-bde0-70364561bfe7",
+          "title": "The Autobiography of Mark Rutherford",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "mark-rutherford/the-autobiography-of-mark-rutherford",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "de255101-6155-4522-afd2-11bd29e49139",
+          "title": "Mark Rutherford’s Deliverance",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "mark-rutherford/mark-rutherfords-deliverance",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Mark Twain",
+      "books": [
+        {
+          "id": "0151a1f8-fe7c-4d41-b020-1f4311d0a77c",
+          "title": "The Adventures of Huckleberry Finn",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "mark-twain/the-adventures-of-huckleberry-finn",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "413a5138-0614-4f6b-93cc-44bdbc31e74a",
+          "title": "Roughing It",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "mark-twain/roughing-it",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "6267348b-100b-475b-ab22-be292242340c",
+          "title": "The Autobiography of Mark Twain",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "mark-twain/the-autobiography-of-mark-twain",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "a06d0921-3b6e-4b47-b5c5-990aa7a03f36",
+          "title": "Pudd’nhead Wilson",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "mark-twain/puddnhead-wilson",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "a8468ef5-0981-4bc3-b261-bcda636aaaf1",
+          "title": "A Connecticut Yankee in King Arthur’s Court",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "mark-twain/a-connecticut-yankee-in-king-arthurs-court",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "ad933baa-ecf3-4c06-9df2-12fe7809c6a1",
+          "title": "The Prince and the Pauper",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "mark-twain/the-prince-and-the-pauper",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "bb810ff6-fcfd-486e-909b-0c66b3a35df6",
+          "title": "The Innocents Abroad",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "mark-twain/the-innocents-abroad",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "c6f5000d-93dc-4b8e-89d0-e6632ee00832",
+          "title": "Personal Recollections of Joan of Arc",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "mark-twain/personal-recollections-of-joan-of-arc",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "c9163753-4cc6-45fc-a419-f9cc72d91c33",
+          "title": "The Adventures of Tom Sawyer",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "mark-twain/the-adventures-of-tom-sawyer",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Marmaduke Pickthall",
+      "books": [
+        {
+          "id": "4b800caa-610e-40e7-a7b1-7003f910914f",
+          "title": "Saïd the Fisherman",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "marmaduke-pickthall/said-the-fisherman",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "d9610f5b-d1c4-4359-af13-7ee79cad0cae",
+          "title": "Veiled Women",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "marmaduke-pickthall/veiled-women",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Martin Andersen Nexø",
+      "books": [
+        {
+          "id": "2fa0d7bb-776c-4651-8c6c-f738df652f2a",
+          "title": "Pelle the Conqueror",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "martin-andersen-nexo/pelle-the-conqueror/jessie-muir_bernard-miall",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "jessie-muir",
+              "name": "Jessie Muir"
+            },
+            {
+              "slug": "bernard-miall",
+              "name": "Bernard Miall"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "Mary Augusta Ward",
+      "books": [
+        {
+          "id": "914c1eb3-f2aa-4535-a7f4-fc2a72a025b3",
+          "title": "Lady Rose’s Daughter",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "mary-augusta-ward/lady-roses-daughter",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Mary Austin",
+      "books": [
+        {
+          "id": "3b2f23f5-a9a9-49f1-bfcb-e1f888a8eac8",
+          "title": "The Land of Little Rain",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "mary-austin/the-land-of-little-rain",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Mary Butts",
+      "books": [
+        {
+          "id": "c3786247-c363-4760-86d3-ae2736515571",
+          "title": "Armed with Madness",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "mary-butts/armed-with-madness",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Mary De Morgan",
+      "books": [
+        {
+          "id": "809a806c-43bc-4ea9-bf77-25cb10ced203",
+          "title": "The Windfairies",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "mary-de-morgan/the-windfairies",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "883d2caf-a57f-4e8a-83b8-798e00003dcb",
+          "title": "On a Pincushion",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "mary-de-morgan/on-a-pincushion",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "9bdbb511-f990-4864-955f-335869fd9e87",
+          "title": "The Necklace of Princess Fiorimonde",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "mary-de-morgan/the-necklace-of-princess-fiorimonde",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Mary P. Hamlin",
+      "books": [
+        {
+          "id": "0b9c2ed5-88c8-4a2c-872c-619ec3f48b34",
+          "title": "Hamilton",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "mary-p-hamlin_george-arliss/hamilton",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Mary Parker Follett",
+      "books": [
+        {
+          "id": "8a594cfe-58a6-421f-867e-bd03ae6c0d44",
+          "title": "The New State",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "mary-parker-follett/the-new-state",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Mary Roberts Rinehart",
+      "books": [
+        {
+          "id": "9eb115de-3ce1-4947-8341-48b00fb9ae20",
+          "title": "The Circular Staircase",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "mary-roberts-rinehart/the-circular-staircase",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "e9e4cb3d-b49e-4721-9162-1943662e5bc7",
+          "title": "The Man in Lower Ten",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "mary-roberts-rinehart/the-man-in-lower-ten",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Mary Seacole",
+      "books": [
+        {
+          "id": "c4005164-e229-4ffa-93bf-8210335781da",
+          "title": "Wonderful Adventures of Mrs. Seacole in Many Lands",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "mary-seacole/wonderful-adventures-of-mrs-seacole-in-many-lands",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Mary Shelley",
+      "books": [
+        {
+          "id": "290475d6-2727-4b30-a49a-871969d00bda",
+          "title": "Frankenstein",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "mary-shelley/frankenstein",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "d0e151fa-feed-4e56-86d9-08a8f317f487",
+          "title": "Short Fiction",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "mary-shelley/short-fiction",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "da624efa-ffb7-491b-835f-1cbfe9dc3a37",
+          "title": "The Last Man",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "mary-shelley/the-last-man",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Mary Weston Fordham",
+      "books": [
+        {
+          "id": "3a46689d-297d-4e81-b5b9-ac82f68a1897",
+          "title": "Magnolia Leaves",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "mary-weston-fordham/magnolia-leaves",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Mary Wollstonecraft",
+      "books": [
+        {
+          "id": "637c3f42-22a4-4e9f-bfa1-4d08b564bf43",
+          "title": "Letters Written During a Short Residence in Sweden, Norway, and Denmark",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "mary-wollstonecraft/letters-written-during-a-short-residence-in-sweden-norway-and-denmark",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "95c85f8c-6370-4581-b5d0-c63449c00d41",
+          "title": "A Vindication of the Rights of Woman",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "mary-wollstonecraft/a-vindication-of-the-rights-of-woman",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Mary Wollstonecraft Shelley",
+      "books": [
+        {
+          "id": "c18591ef-ca52-49ac-a961-31804b5be15b",
+          "title": "Frankenstein; or, the modern prometheus",
+          "status": "done",
+          "source": "gutenberg",
+          "source_id": "84",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Matthew Arnold",
+      "books": [
+        {
+          "id": "8db27651-e317-49a1-b25e-58316115647b",
+          "title": "Poetry",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "matthew-arnold/poetry",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "fe4e4d51-ded9-4e9b-ad28-240c4cfdd749",
+          "title": "Culture and Anarchy",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "matthew-arnold/culture-and-anarchy",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Matthew Henson",
+      "books": [
+        {
+          "id": "ff5fa4b6-1923-451f-82d6-0fd0094e9069",
+          "title": "A Negro Explorer at the North Pole",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "matthew-henson/a-negro-explorer-at-the-north-pole",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Maurice Leblanc",
+      "books": [
+        {
+          "id": "05ab42fd-1173-480f-b5bc-5a11429f03a0",
+          "title": "The Crystal Stopper",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "maurice-leblanc/the-crystal-stopper/alexander-teixeira-de-mattos",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug",
+            "known_non_english_author"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "alexander-teixeira-de-mattos",
+              "name": "Alexander Teixeira De Mattos"
+            }
+          ]
+        },
+        {
+          "id": "106fa4f3-0a6a-4b21-b9b0-68be85caa6e8",
+          "title": "The Secret Tomb",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "maurice-leblanc/the-secret-tomb/alexander-teixeira-de-mattos",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug",
+            "known_non_english_author"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "alexander-teixeira-de-mattos",
+              "name": "Alexander Teixeira De Mattos"
+            }
+          ]
+        },
+        {
+          "id": "116927ff-9bfa-4e32-976d-6bf7c5f3cee2",
+          "title": "Memoirs of Arsène Lupin",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "maurice-leblanc/memoirs-of-arsene-lupin/alexander-teixeira-de-mattos",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug",
+            "known_non_english_author"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "alexander-teixeira-de-mattos",
+              "name": "Alexander Teixeira De Mattos"
+            }
+          ]
+        },
+        {
+          "id": "1c96ba8a-0a80-4f9b-bc26-af1d375f31c6",
+          "title": "The Extraordinary Adventures of Arsène Lupin, Gentleman-Burglar",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "maurice-leblanc/the-extraordinary-adventures-of-arsene-lupin-gentleman-burglar/george-morehead",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug",
+            "known_non_english_author"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "george-morehead",
+              "name": "George Morehead"
+            }
+          ]
+        },
+        {
+          "id": "6a7b2f3c-c2fa-490c-af34-4444993595aa",
+          "title": "The Golden Triangle",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "maurice-leblanc/the-golden-triangle/alexander-teixeira-de-mattos",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug",
+            "known_non_english_author"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "alexander-teixeira-de-mattos",
+              "name": "Alexander Teixeira De Mattos"
+            }
+          ]
+        },
+        {
+          "id": "73997abb-c7e4-4f0e-9c3f-f4607fcb63cd",
+          "title": "The Teeth of the Tiger",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "maurice-leblanc/the-teeth-of-the-tiger/alexander-teixeira-de-mattos",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug",
+            "known_non_english_author"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "alexander-teixeira-de-mattos",
+              "name": "Alexander Teixeira De Mattos"
+            }
+          ]
+        },
+        {
+          "id": "7f5cf3a2-4aa8-4763-a45d-f592b359dd3a",
+          "title": "The Secret of Sarek",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "maurice-leblanc/the-secret-of-sarek/alexander-teixeira-de-mattos",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug",
+            "known_non_english_author"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "alexander-teixeira-de-mattos",
+              "name": "Alexander Teixeira De Mattos"
+            }
+          ]
+        },
+        {
+          "id": "8f873b7d-00ac-44d9-b7bd-c70fe25cc347",
+          "title": "Arsène Lupin Versus Herlock Sholmes",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "maurice-leblanc/arsene-lupin-versus-herlock-sholmes/george-morehead",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug",
+            "known_non_english_author"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "george-morehead",
+              "name": "George Morehead"
+            }
+          ]
+        },
+        {
+          "id": "92b00842-f4ed-455e-b933-da46b6a9c778",
+          "title": "The Hollow Needle",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "maurice-leblanc/the-hollow-needle/alexander-teixeira-de-mattos",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug",
+            "known_non_english_author"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "alexander-teixeira-de-mattos",
+              "name": "Alexander Teixeira De Mattos"
+            }
+          ]
+        },
+        {
+          "id": "96ddaf73-0908-4175-b612-e8133050510c",
+          "title": "813",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "maurice-leblanc/813/alexander-teixeira-de-mattos",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug",
+            "known_non_english_author"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "alexander-teixeira-de-mattos",
+              "name": "Alexander Teixeira De Mattos"
+            }
+          ]
+        },
+        {
+          "id": "b4c26f39-37b3-4de9-bd4e-7f2a5be6e796",
+          "title": "The Eight Strokes of the Clock",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "maurice-leblanc/the-eight-strokes-of-the-clock/alexander-teixeira-de-mattos",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug",
+            "known_non_english_author"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "alexander-teixeira-de-mattos",
+              "name": "Alexander Teixeira De Mattos"
+            }
+          ]
+        },
+        {
+          "id": "c91e89de-69e3-4468-ba3f-b6092b4f5587",
+          "title": "The Confessions of Arsène Lupin",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "maurice-leblanc/the-confessions-of-arsene-lupin/alexander-teixeira-de-mattos",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug",
+            "known_non_english_author"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "alexander-teixeira-de-mattos",
+              "name": "Alexander Teixeira De Mattos"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "Maurice Maeterlinck",
+      "books": [
+        {
+          "id": "45d9a573-039c-4928-97be-258936058584",
+          "title": "The Blue Bird",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "maurice-maeterlinck_georgette-leblanc/the-blue-bird/alexander-teixeira-de-mattos",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "alexander-teixeira-de-mattos",
+              "name": "Alexander Teixeira De Mattos"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "Max Beerbohm",
+      "books": [
+        {
+          "id": "2fa1ae82-27a5-4574-9ced-ebe2df2cfea3",
+          "title": "The Works of Max Beerbohm",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "max-beerbohm/the-works-of-max-beerbohm",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "667882c8-0c04-49df-90e7-d018fe338a3e",
+          "title": "Zuleika Dobson",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "max-beerbohm/zuleika-dobson",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "May Sinclair",
+      "books": [
+        {
+          "id": "34e82c43-629c-4fcc-853f-29ee693bb523",
+          "title": "Mary Olivier: A Life",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "may-sinclair/mary-olivier-a-life",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Metta Victor",
+      "books": [
+        {
+          "id": "98082d0f-6922-4931-b6ca-5367004b3242",
+          "title": "The Dead Letter",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "metta-victor/the-dead-letter",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Michael Arlen",
+      "books": [
+        {
+          "id": "cbd42c28-7332-4887-a933-2d59f0cfa50a",
+          "title": "The Green Hat",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "michael-arlen/the-green-hat",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Mignon G. Eberhart",
+      "books": [
+        {
+          "id": "2baf601d-928d-44b4-aefd-c55d7547ab11",
+          "title": "The Patient in Room 18",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "mignon-g-eberhart/the-patient-in-room-18",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Miguel de Cervantes Saavedra",
+      "books": [
+        {
+          "id": "5c8b8f86-97e9-4cbd-9a50-e7b205f9b78f",
+          "title": "Don Quixote",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "miguel-de-cervantes-saavedra/don-quixote/john-ormsby",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug",
+            "known_non_english_author"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "john-ormsby",
+              "name": "John Ormsby"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "Mikhail Artsybashev",
+      "books": [
+        {
+          "id": "0983c516-37b5-4f84-8653-7c51b782f0dd",
+          "title": "Sanine",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "mikhail-artsybashev/sanine/percy-pinkerton",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "percy-pinkerton",
+              "name": "Percy Pinkerton"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "Miles Franklin",
+      "books": [
+        {
+          "id": "150ca0b6-8c7d-4429-9514-58e182e64acf",
+          "title": "My Brilliant Career",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "miles-franklin/my-brilliant-career",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Mina Loy",
+      "books": [
+        {
+          "id": "f12c3889-1f76-49f2-b998-11ac6b162f60",
+          "title": "Poetry",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "mina-loy/poetry",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Molière",
+      "books": [
+        {
+          "id": "7bd50a7b-ca67-44b2-84c5-286d91c561da",
+          "title": "Tartuffe",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "moliere/tartuffe/curtis-hidden-page",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug",
+            "known_non_english_author"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "curtis-hidden-page",
+              "name": "Curtis Hidden Page"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "Nathaniel Hawthorne",
+      "books": [
+        {
+          "id": "24cd84a7-1e5e-4da6-90d6-829c49395bab",
+          "title": "The House of the Seven Gables",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "nathaniel-hawthorne/the-house-of-the-seven-gables",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "99e445b2-be0d-40af-a367-680c2f29a066",
+          "title": "The Scarlet Letter",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "nathaniel-hawthorne/the-scarlet-letter",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "be249dd0-ac85-4ee7-9e7b-606b4d87980b",
+          "title": "The Blithedale Romance",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "nathaniel-hawthorne/the-blithedale-romance",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Natsume Sōseki",
+      "books": [
+        {
+          "id": "11b128c8-9707-4423-9fca-85de29d148b0",
+          "title": "Kusamakura",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "natsume-soseki/kusamakura/takahashi-kazutomo",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "takahashi-kazutomo",
+              "name": "Takahashi Kazutomo"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "Nella Larsen",
+      "books": [
+        {
+          "id": "1b43289d-e147-4aea-9d9c-6d456d8a6816",
+          "title": "Short Fiction",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "nella-larsen/short-fiction",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "1b879218-2e8c-43f0-857b-fe7bc4a4ffd3",
+          "title": "Quicksand",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "nella-larsen/quicksand",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Niccolò Machiavelli",
+      "books": [
+        {
+          "id": "b71aad37-ea5b-4f9f-b05b-0efd3b2b4724",
+          "title": "Discourses on Livy",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "niccolo-machiavelli/discourses-on-livy/ninian-hill-thomson",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug",
+            "known_non_english_author"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "ninian-hill-thomson",
+              "name": "Ninian Hill Thomson"
+            }
+          ]
+        },
+        {
+          "id": "e94c2fad-fdb0-4aa5-b5ba-18f3a9d7dd99",
+          "title": "The Prince",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "niccolo-machiavelli/the-prince/w-k-marriott",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug",
+            "known_non_english_author"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "w-k-marriott",
+              "name": "W. K. Marriott"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "Nikolai Gogol",
+      "books": [
+        {
+          "id": "86ddadbd-4d61-4103-a457-b617f28493bd",
+          "title": "The Inspector General",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "nikolai-gogol/the-inspector-general/thomas-seltzer",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug",
+            "known_non_english_author"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "thomas-seltzer",
+              "name": "Thomas Seltzer"
+            }
+          ]
+        },
+        {
+          "id": "9f17ffa6-b542-4d34-a944-028ea5e538b8",
+          "title": "Dead Souls",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "nikolai-gogol/dead-souls/c-j-hogarth",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug",
+            "known_non_english_author"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "c-j-hogarth",
+              "name": "C. J. Hogarth"
+            }
+          ]
+        },
+        {
+          "id": "baaf2753-c075-460b-8e2c-c39e8b0a2556",
+          "title": "Short Fiction",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "nikolai-gogol/short-fiction/various-translators",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug",
+            "known_non_english_author"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "various-translators",
+              "name": "Various Translators"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "Nikolay Chernyshevsky",
+      "books": [
+        {
+          "id": "39a08a77-e06d-40ac-8203-93c8c8a056c6",
+          "title": "What Is to Be Done?",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "nikolay-chernyshevsky/what-is-to-be-done/nathan-haskell-dole_simon-s-skidelsky",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "nathan-haskell-dole",
+              "name": "Nathan Haskell Dole"
+            },
+            {
+              "slug": "simon-s-skidelsky",
+              "name": "Simon S. Skidelsky"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

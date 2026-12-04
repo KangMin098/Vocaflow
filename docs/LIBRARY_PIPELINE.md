@@ -89,7 +89,9 @@ VOA ingestion은 관측된 댓글 안내 문단 제거 후 최소 길이를 검�
 
 ## LCP — Library Curation Pipeline v2.0
 
-**소싱 요청(2026-12-04, P1)** — 관리자가 말로 주문하면(`/book-source` · Codex `book-source`) 요청 명세 → 소스 팬아웃(죽은 소스는 건너뛰고 보고) → 권리 판정(KR 사망 ≤1962/사후 70년 · US 95년 · CC NC/ND/SA 구분 · 번역자) → 작품 키 묶기·기존 보유 제외 → 인기·적합 점수 → 에이전트 선정(근거 URL 필수) → seed catalog·`library_books` queued 적재(개발 DB, 멱등). 런북 [scripts/lcp/sourcing/RUNBOOK.md](../scripts/lcp/sourcing/RUNBOOK.md) · 코드 `apps/web/src/lib/library/sourcing/` · 설계 [proposals/lcp-sourcing-request](./proposals/lcp-sourcing-request.md). DB 권리 게이트 보강(P2)은 측정·SQL 초안만 있고 미적용이다.
+**소싱 2단 공정(2026-12-04, next2)** — ① 목록 확보(`/book-catalog` · Codex `book-catalog` → `scripts/lcp/sourcing/catalog.mjs harvest|enrich|rights|dedupe|report`): 소스 목록·인기 백분위·매력/대상/주의·권리 사전 판정·대표 판본을 `library_seed_catalog.curation_meta`(`value`·`rights`·`work`, 계약 `apps/web/src/lib/library/catalog/contract.ts`)에 미리 쌓는다. ② 주문 처리(`/book-source`): `plan` 기본 경로가 카탈로그만 SELECT 해 후보를 낸다(외부 호출 0, `catalog-plan.ts`) — 조건 일치가 `count×3` 미만이면 harvest 권장을 보고하고, 「추천해줘」 주문은 `candidates_only` 로 목록만 보여 주고 끝난다. 확정된 책만 적재한다. 옛 실시간 수집은 `plan --live`.
+
+**소싱 요청(2026-12-04, P1)** — 관리자가 말로 주문하면(`/book-source` · Codex `book-source`) 요청 명세 → 후보(기본 카탈로그 질의 · `--live` 는 소스 팬아웃, 죽은 소스는 건너뛰고 보고) → 권리 판정(KR 사망 ≤1962/사후 70년 · US 95년 · CC NC/ND/SA 구분 · 번역자) → 작품 키 묶기·기존 보유 제외 → 인기·적합 점수 → 에이전트 선정(근거 URL 필수) → seed catalog·`library_books` queued 적재(개발 DB, 멱등). 런북 [scripts/lcp/sourcing/RUNBOOK.md](../scripts/lcp/sourcing/RUNBOOK.md) · 코드 `apps/web/src/lib/library/sourcing/` · 설계 [proposals/lcp-sourcing-request](./proposals/lcp-sourcing-request.md). DB 권리 게이트 보강(P2)은 측정·SQL 초안만 있고 미적용이다.
 
 **추가 라인 — LCP Story(2026-10-25, 원본 라인은 그대로).** 검증된 원천에서 읽고 싶은 이야기 · 읽을 수 있는 판본(Story Edition ·
 Easy Reader) · 선택적 의미 탐구(Original Bridge · Deep Reading)를 만드는 이야기 중심 판본 라인이다. 원본 도서를 복제하지 않고,
@@ -130,6 +132,9 @@ queued
 | **S** | openstax | 교과서 |
 | **S** | voa_learning | VOA Learning English |
 | **S** | storyweaver | StoryWeaver 그림책 CC BY 4.0 (삽화+낭독, v06.56) |
+| **A** | gdl | Global Digital Library 그림책 — 목록 API + EPUB(쪽=문단). 책마다 라이선스 · CC BY·CC0 만 (2026-12-04) |
+| **A** | book_dash | Book Dash 그림책 — WP REST + e-book PDF 텍스트층(pdfjs) · 판권면에서 CC BY 4.0 확인 (2026-12-04) |
+| **B** | bloom | Bloom Library — OPDS + EPUB · `BLOOM_API_KEY` 필수(없으면 오류) · CC BY·CC0 만 (2026-12-04, 실피드 미검증) |
 | **A** | wikibooks | 위키북스 |
 | **A** | wikisource | 위키소스 |
 | **B** | gutenberg | Project Gutenberg PD |
@@ -143,6 +148,8 @@ queued
 **Pressbooks ingester (v06.163, OBP 동결 해제 α)** — `ingest/pressbooks.ts`. OBP 는 챕터 전문 PDF-only(client-render + `__NEXT_DATA__` 메타만)라 dependency-0 불가 → 동결. 대신 Pressbooks(opentextbc.ca 등)는 챕터별 서버렌더 HTML(CC-BY 다수) → SE 계약 그대로 EPUB/PDF 파싱 없이 `RawBook` 산출. `source_id="<host>/<book-slug>"`(host allowlist), book landing→`citation_*` 메타·CC 링크·TOC 챕터 URL, 챕터 페이지→`hentry` `<section>` 슬라이스(entry-title 중복 제거) 후 산문화, `CHAPTER N.` 마커+`CHAPTER_HREF_SEP` deep-link. dev 라우트: `/api/lcp/dev-ingest-preview`(fetch 미리보기) · `/api/lcp/dev-enqueue-book`(service-role enqueue) · dev-process `pressbooks` 케이스(`max_chapters` 옵션). **마이그레이션 적용 완료**(`library_books_source_add_pressbooks`, source CHECK +`pressbooks`). **end-to-end 실증(2026-07-09)**: `Introduction to Sociology 2e` published · CEFR C1 · V-Level 8 · 23 챕터 · 23/23 챕터 단어세트(894단어) · llm_cost 0.
 
 **그림책 삽화/낭독 (StoryWeaver, v06.56)** — `library_books.illustrations`(`[{idx,url,alt}]` 링크, 문단 idx 정합) + `library_books.audio_url`(readalong mp3). ingester `storyweaver.ts` 가 `/api/v1/stories/{id|slug}/read` 파싱(StoryPage→문단, coverImage→삽화, FrontCover→표지, audioPath→낭독). ReadingUniverse 가 문단별 `<figure>` 렌더, workspace layout 이 audio_url→단일 스트림 chapterAudio. 자체 표지·오디오 제공 → resolveCoverImageUrl·LibriVox 매핑 우회.
+
+**그림책 소스 3종 (GDL · Book Dash · Bloom, 2026-12-04)** — ingester `ingest/{gdl,book-dash,bloom}.ts` · 공용 `ingest/_picture-book.ts`. 쪽 하나 = 문단 하나(StoryWeaver 와 같은 구조), 표지·「This book belongs to」·판권/표기 쪽은 본문에서 뺀다. **라이선스 게이트**: CC BY·CC0 만 적재 — 목록/피드 라이선스와 책 안 판권 문장을 모두 보고 NC·ND·SA·「All rights reserved」·표기 없음은 오류로 멈춘다(허용으로 채우지 않는다). **표기**: 크레디트·Story Attribution 을 `raw.attribution` → `library_books.curation_metadata.attribution` 에 키 하나로 병합(`mergeAttributionMetadata`, 기존 키 보존). 디스패치: `/api/lcp/process` · `/api/lcp/dev-process` · `scripts/lcp/reprocess-book.mjs`. 실측 함정: GDL epub-generator 는 Content-Length 를 5바이트 짧게 보내 zip 끝 레코드가 잘린다(`readZip` 이 로컬 헤더 순회로 폴백) · Book Dash PDF 는 302 → CloudFront 이고 Referer 없으면 403. 적재 전제: source CHECK 확장 `20261204130000_lcp_new_sources_check` 적용. 고정 자료 재녹화: `pnpm exec tsx packages/library-pipeline/src/ingest/__fixtures__/record-picture-books.ts`.
 
 ### 데이터 흐름
 

@@ -1,0 +1,1727 @@
+{
+  "chunk": 21,
+  "exported_at": "2026-12-04T04:24:55.802Z",
+  "groups": [
+    {
+      "author": "Lyonesse",
+      "books": [
+        {
+          "id": "5e02ef5e-fd05-4e3d-a2b9-4e198fd24655",
+          "title": "Legend Land Volume 1 & 2",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "810",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Marcel Proust",
+      "books": [
+        {
+          "id": "a50586a1-8f48-45c8-9c68-1fe861bca824",
+          "title": "Swann's Way",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "612",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": 1922,
+          "need_author": false,
+          "translation_signals": [
+            "known_non_english_author"
+          ],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Marcus Aurelius",
+      "books": [
+        {
+          "id": "08182901-cc69-4409-9e9e-81012dbc80ba",
+          "title": "Meditations",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "1095",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "known_non_english_author"
+          ],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Margaret Penrose",
+      "books": [
+        {
+          "id": "7c604aaf-ccce-42e2-ad12-750847e00b72",
+          "title": "Dorothy Dale - A Girl of Today",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "1018",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "ef0ae1f4-0dc6-42a0-b968-69aa806db32f",
+          "title": "Dorothy Dale's Camping Days",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "1120",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "ef4bec3a-bdbc-4b4d-ab4f-3df859099f40",
+          "title": "Dorothy Dale's Queer Holidays",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "1064",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Maria Lowell",
+      "books": [
+        {
+          "id": "6aa728cf-d5f4-432a-9d8b-445f3dd81c90",
+          "title": "Poetry",
+          "status": "pending",
+          "source": "standard_ebooks",
+          "source_id": "maria-lowell/poetry",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Marie Belloc Lowndes",
+      "books": [
+        {
+          "id": "82b36a2a-f40b-4bde-8413-190dfc0fcc3f",
+          "title": "The Chink in the Armour",
+          "status": "pending",
+          "source": "standard_ebooks",
+          "source_id": "marie-belloc-lowndes/the-chink-in-the-armour",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Maurice Leblanc",
+      "books": [
+        {
+          "id": "cf716624-65c1-442b-b518-663cf626ae1f",
+          "title": "Hollow Needle: Further Adventures of Arsène Lupin",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "705",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": 1941,
+          "need_author": false,
+          "translation_signals": [
+            "known_non_english_author"
+          ],
+          "contributor_candidates": []
+        },
+        {
+          "id": "e14aabd1-ab7f-4b0a-ae35-f533d3fab127",
+          "title": "Extraordinary Adventures of Arsène Lupin, Gentleman-Burglar",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "608",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": 1941,
+          "need_author": false,
+          "translation_signals": [
+            "known_non_english_author"
+          ],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Max Weber",
+      "books": [
+        {
+          "id": "6ea1d9c9-0328-4484-ae8a-e3a1c7512426",
+          "title": "The Protestant Ethic and the Spirit of Capitalism",
+          "status": "pending",
+          "source": "standard_ebooks",
+          "source_id": "max-weber/the-protestant-ethic-and-the-spirit-of-capitalism/talcott-parsons",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "talcott-parsons",
+              "name": "Talcott Parsons"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "Miguel de Cervantes Saavedra",
+      "books": [
+        {
+          "id": "60e886f2-c557-4eae-8c16-c0eccf159bbb",
+          "title": "Don Quixote - Vol. 2",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "1069",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": 1616,
+          "need_author": false,
+          "translation_signals": [
+            "known_non_english_author"
+          ],
+          "contributor_candidates": []
+        },
+        {
+          "id": "7a7fd121-f928-4dee-873b-32a293b18446",
+          "title": "Don Quixote - Vol. 1",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "480",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": 1616,
+          "need_author": false,
+          "translation_signals": [
+            "known_non_english_author"
+          ],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Mór Jókai",
+      "books": [
+        {
+          "id": "2ff54083-8456-4811-a023-2a1b912d885c",
+          "title": "’Midst the Wild Carpathians",
+          "status": "pending",
+          "source": "standard_ebooks",
+          "source_id": "mor-jokai/midst-the-wild-carpathians/robert-nisbet-bain",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "robert-nisbet-bain",
+              "name": "Robert Nisbet Bain"
+            }
+          ]
+        },
+        {
+          "id": "dbb3c78d-cd80-4a16-ba3b-406e61a7cb85",
+          "title": "The Slaves of the Padishah",
+          "status": "pending",
+          "source": "standard_ebooks",
+          "source_id": "mor-jokai/the-slaves-of-the-padishah/robert-nisbet-bain",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "robert-nisbet-bain",
+              "name": "Robert Nisbet Bain"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "Mourning Dove",
+      "books": [
+        {
+          "id": "f23aa139-9208-4976-8f77-82f0d4151e30",
+          "title": "Cogewea, the Half-Blood",
+          "status": "pending",
+          "source": "standard_ebooks",
+          "source_id": "mourning-dove/cogewea-the-half-blood",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Nagarjuna",
+      "books": [
+        {
+          "id": "825ca433-4d01-46d4-89af-34e19f627703",
+          "title": "She-rab Dong-bu (The Tree of Wisdom)",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "1141",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Niccolò Machiavelli",
+      "books": [
+        {
+          "id": "bdd97b13-68b1-4354-9481-3477ea9ed5d7",
+          "title": "Prince",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "368",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": 1527,
+          "need_author": false,
+          "translation_signals": [
+            "known_non_english_author"
+          ],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Noël Coward",
+      "books": [
+        {
+          "id": "c1f00278-c649-47cd-ac7b-985bf3547832",
+          "title": "Hay Fever",
+          "status": "pending",
+          "source": "standard_ebooks",
+          "source_id": "noel-coward/hay-fever",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Noel Loomis",
+      "books": [
+        {
+          "id": "a6905b13-dd7d-4a62-9793-75f016c11d85",
+          "title": "Short Science Fiction",
+          "status": "pending",
+          "source": "standard_ebooks",
+          "source_id": "noel-loomis/short-science-fiction",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Olive Green",
+      "books": [
+        {
+          "id": "ca4451ef-0c14-4431-b767-a921ac6c4ef7",
+          "title": "Spinster Book",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "618",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Pauline E. Hopkins",
+      "books": [
+        {
+          "id": "93d555c8-e0a3-408e-83d4-f4005297d2a4",
+          "title": "Of One Blood",
+          "status": "pending",
+          "source": "standard_ebooks",
+          "source_id": "pauline-e-hopkins/of-one-blood",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "b9a9f0f6-07d6-4fc6-b71a-6dd981271dec",
+          "title": "Contending Forces",
+          "status": "pending",
+          "source": "standard_ebooks",
+          "source_id": "pauline-e-hopkins/contending-forces",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Plato (Πλάτων)",
+      "books": [
+        {
+          "id": "7bfd2620-9420-4a98-b650-5905ff5035f4",
+          "title": "Timaeus",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "842",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "known_non_english_author"
+          ],
+          "contributor_candidates": []
+        },
+        {
+          "id": "8d85a361-de69-47a6-980e-ca07e55cc2c9",
+          "title": "Apology of Socrates (version 3)",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "1268",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "known_non_english_author"
+          ],
+          "contributor_candidates": []
+        },
+        {
+          "id": "afb81e89-e13c-42af-99b8-e9d914f14835",
+          "title": "Ion",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "1171",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "known_non_english_author"
+          ],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Rabindranath Tagore",
+      "books": [
+        {
+          "id": "f62b39c9-8272-4d36-a4a6-755cb8162560",
+          "title": "The Home and the World",
+          "status": "pending",
+          "source": "standard_ebooks",
+          "source_id": "rabindranath-tagore/the-home-and-the-world/surendranath-tagore",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug",
+            "known_non_english_author"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "surendranath-tagore",
+              "name": "Surendranath Tagore"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "Ring Lardner",
+      "books": [
+        {
+          "id": "aae30ff8-0d91-4ffa-80b5-6d0e636799d3",
+          "title": "Fred Gross Stories",
+          "status": "pending",
+          "source": "standard_ebooks",
+          "source_id": "ring-lardner/fred-gross-stories",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "fceea753-e82c-4c26-b325-a4e834826476",
+          "title": "June Moon",
+          "status": "pending",
+          "source": "standard_ebooks",
+          "source_id": "ring-lardner_george-s-kaufman/june-moon",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Robert Hugh Benson",
+      "books": [
+        {
+          "id": "17ac46ba-061c-4ae6-9758-8fffcd28c3d5",
+          "title": "The Necromancers",
+          "status": "pending",
+          "source": "standard_ebooks",
+          "source_id": "robert-hugh-benson/the-necromancers",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Rudyard Kipling",
+      "books": [
+        {
+          "id": "452aed50-6496-4205-818f-bd68ebcb32ff",
+          "title": "Captains Courageous",
+          "status": "pending",
+          "source": "standard_ebooks",
+          "source_id": "rudyard-kipling/captains-courageous",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Saint Ambrose",
+      "books": [
+        {
+          "id": "4f4ee67d-607b-4491-9a03-da6a98162f8a",
+          "title": "On the Duties of the Clergy",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "932",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "d5437984-58b6-48fc-8f6e-0de3236f7a1b",
+          "title": "Concerning Virgins",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "899",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Saint Augustine of Hippo",
+      "books": [
+        {
+          "id": "e8bb9436-a9b8-4d81-8039-0dd692158ea2",
+          "title": "Confessions (Outler translation)",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "754",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "fed54b34-e374-4143-8679-bae0be5758a9",
+          "title": "Enchiridion of Augustine",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "1047",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Saint Patrick",
+      "books": [
+        {
+          "id": "0202f8c4-14c0-46d7-9975-d44a54c21685",
+          "title": "Collected Works of Saint Patrick",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "965",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Samuel Taylor Coleridge",
+      "books": [
+        {
+          "id": "254d3239-c1be-42f9-b92e-e282591cc26b",
+          "title": "The Fall of Robespierre",
+          "status": "pending",
+          "source": "standard_ebooks",
+          "source_id": "samuel-taylor-coleridge_robert-southey/the-fall-of-robespierre",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Selma Lagerlöf",
+      "books": [
+        {
+          "id": "3e6c9d9e-d57d-4e18-9727-297698f1d5a7",
+          "title": "The Emperor of Portugallia",
+          "status": "pending",
+          "source": "standard_ebooks",
+          "source_id": "selma-lagerlof/the-emperor-of-portugallia/velma-swanston-howard",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug",
+            "known_non_english_author"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "velma-swanston-howard",
+              "name": "Velma Swanston Howard"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "Seneca",
+      "books": [
+        {
+          "id": "95b2f249-0f74-4836-829e-bd94085bd0b2",
+          "title": "Moral Letters to Lucilius",
+          "status": "pending",
+          "source": "standard_ebooks",
+          "source_id": "seneca/moral-letters-to-lucilius/richard-m-gummere",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "richard-m-gummere",
+              "name": "Richard M. Gummere"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "Siegfried Sassoon",
+      "books": [
+        {
+          "id": "3176a65f-11f6-4138-9e2e-cf46f1de679d",
+          "title": "Memoirs of an Infantry Officer",
+          "status": "pending",
+          "source": "standard_ebooks",
+          "source_id": "siegfried-sassoon/memoirs-of-an-infantry-officer",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Sun Tzu 孙武",
+      "books": [
+        {
+          "id": "bf19ab59-cc45-4b6a-ace1-0c2a94616b0c",
+          "title": "Art of War (version 2)",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "1184",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "known_non_english_author"
+          ],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "The Gawain Poet",
+      "books": [
+        {
+          "id": "24704d60-cd4d-4e51-9c7c-37ad98a152cc",
+          "title": "Gawayne and the Green Knight (Lewis Translation)",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "860",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Theodore Roosevelt",
+      "books": [
+        {
+          "id": "bd0ac3db-cb2c-48d5-8ade-5520389fabd8",
+          "title": "A Book-Lover’s Holidays in the Open",
+          "status": "pending",
+          "source": "standard_ebooks",
+          "source_id": "theodore-roosevelt/a-book-lovers-holidays-in-the-open",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Thomas Mann",
+      "books": [
+        {
+          "id": "5034c537-bc1a-48be-a2e2-535640ab8fdb",
+          "title": "Short Fiction",
+          "status": "pending",
+          "source": "standard_ebooks",
+          "source_id": "thomas-mann/short-fiction/various-translators",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug",
+            "known_non_english_author"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "various-translators",
+              "name": "Various Translators"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "United States Government",
+      "books": [
+        {
+          "id": "c991945c-94ae-4b15-bbe8-a1f7180c795c",
+          "title": "Constitution of the United States of America, 1787",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "465",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "United States Supreme Court",
+      "books": [
+        {
+          "id": "8e88a475-5251-4a0e-a620-5fdef2aaadbf",
+          "title": "Civil Rights and Equal Protection Cases 1950-1960",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "1287",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "d724aa47-75dc-4939-9e27-a10993bbbf61",
+          "title": "Civil Rights and Equal Protection Cases 1856-1948",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "834",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Unknown",
+      "books": [
+        {
+          "id": "26b3902d-3740-4758-aa9d-c084e21cc7c7",
+          "title": "Prime Numbers",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "570",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "c343a0f8-af07-4be8-9504-8b56785fa9b8",
+          "title": "Magna Carta",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "536",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "e38ef6b2-c297-4acd-a62e-0b0ce231b5b1",
+          "title": "Dhammapada",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "1193",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Various",
+      "books": [
+        {
+          "id": "06bf5ec8-cdb0-44d9-a07d-0347c86821d2",
+          "title": "Short Poetry Collection 039",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "1267",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "08bd14b1-9a53-480a-babb-9c984d47565a",
+          "title": "Insomnia Collection Vol. 001",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "895",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "12c6e41c-fb58-4b70-84a3-3c2ef1b1f014",
+          "title": "Short Poetry Collection 037",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "1251",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "16968881-9965-4dec-a13d-8dd757eff199",
+          "title": "Short Story Collection Vol. 016",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "1311",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "16fd7a0d-8857-4a88-a9bf-b449ad3d1727",
+          "title": "Short Poetry Collection 038",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "1257",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "198d800f-8736-4440-afcb-fd096c8b2b92",
+          "title": "Short Poetry Collection 034",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "1227",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "1d912792-8686-461b-85ee-a446099f4f29",
+          "title": "Ghost Story Collection 003",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "766",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "22b2b0c9-f54a-42c8-8a40-3729e06bb65f",
+          "title": "Short Poetry Collection 030",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "1146",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "26cf213a-aea1-4e38-bc2e-6cd6cb2dcef8",
+          "title": "Short Poetry Collection 031",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "1173",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "289cb784-d3da-492b-b637-91c12052cb78",
+          "title": "Long Poems Collection 003",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "475",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "2c468beb-27a1-4035-9823-d2176b0cd274",
+          "title": "Short Poetry Collection 033",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "1218",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "380f8ca0-3473-4a0f-9680-f50f6f1ea08a",
+          "title": "Historical Newspaper Articles, Volume 1",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "771",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "3b474f8d-3571-4648-ae7c-53afe3a850be",
+          "title": "Short Poetry Collection 022",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "893",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "4754a716-4f3b-4577-8103-020b0adb77ac",
+          "title": "One-Act Play Collection 001",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "768",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "4bcb75d4-ac87-4cc9-a4ec-a67555b14070",
+          "title": "Long Poems Collection 004",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "535",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "4c51c3bf-faf8-490b-875f-e4c9b4c2c06b",
+          "title": "Favourite Chapters Collection 001",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "892",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "4ee1836f-74a3-4cc9-9c56-46dbc7521e1f",
+          "title": "Wedding Poems",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "553",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "5117db5d-2395-4465-80ae-50fafd1393b4",
+          "title": "Short Poetry Collection 029",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "1106",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "54bca3a9-f862-45df-aaa1-2d4a9ad989c3",
+          "title": "Short Poetry Collection 026",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "964",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "60500e25-8a04-4756-a135-f2fcfe00afb2",
+          "title": "African-American Collection",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "907",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "689e327b-4cb7-48b2-8af6-04320327487c",
+          "title": "Short Story Collection Vol. 011",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "921",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "8170f652-1b45-4109-9e30-a85e796cd1e4",
+          "title": "Short Poetry Collection 032",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "1203",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "8c3d44a4-45e5-4a37-a169-159cd09fb546",
+          "title": "Short Poetry Collection 043",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "1355",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "8e1b8967-8412-4db5-a087-0efa57909748",
+          "title": "Short Nonfiction Collection Vol. 002",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "1382",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "9881d520-63e4-4900-8266-786c2aab800e",
+          "title": "Bed Time Stories for Aidan Christopher",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "1191",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "a1162ac5-ff97-47ac-b0a2-72a08728359e",
+          "title": "Short Poetry Collection 021",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "870",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "a6cb9786-caf7-412a-8f47-4622ec40ffa7",
+          "title": "Short Poetry Collection 040",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "1276",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "abf2fd4b-edf4-42d0-a0d3-6215fd81fcda",
+          "title": "Short Poetry Collection 028",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "1059",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "aeb635e5-b693-4586-ae1b-c522c7a1b93a",
+          "title": "Short Story Collection Vol. 009",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "807",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "b01a71cc-cd30-44c0-ac78-b6731f4b675c",
+          "title": "Short Poetry Collection 020",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "806",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "b0fa6960-0689-4675-acc8-f59be2b77f5d",
+          "title": "Horror Story Collection 001",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "765",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "b50a5842-a377-45a4-aae0-2ba00bfb5e59",
+          "title": "Short Poetry Collection 042",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "1343",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "b58da930-3d4d-4552-bd56-8cfa326ba12f",
+          "title": "Short Poetry Collection 019",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "577",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "b8e629d9-f22f-4581-84e5-c6b6e3cfe18f",
+          "title": "Short Poetry Collection 041",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "1296",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "b9eea7b2-e31d-4805-82a9-1388413bf695",
+          "title": "Short Story Collection Vol. 012",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "1036",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "c14d5160-6631-46a1-9b21-37719be596d4",
+          "title": "Short Poetry Collection 024",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "923",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "c19a0377-5dd8-4c8d-ad0d-17eea5089274",
+          "title": "Short Story Collection Vol. 015",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "1183",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "c9441400-43a3-40a0-a837-cf41dcea3890",
+          "title": "Selection of Australian Poetry and Prose",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "950",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "cb2254be-57a4-4c5f-bb37-75f9ee855e23",
+          "title": "Short Story Collection Vol. 014",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "1150",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "d4aa1801-cfb8-48b7-a898-447d45d6e0d6",
+          "title": "Romantic Poetry Collection 001",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "872",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "d4bc1987-9c5e-49d4-80d1-8e0929147c5f",
+          "title": "Short Poetry Collection 036",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "1247",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "d610745b-7585-45f1-ae9a-812931dd1138",
+          "title": "Arthurian Miscellany",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "721",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "d882c77c-ca27-4f41-b2f1-6a9507b9320f",
+          "title": "Short Story Collection Vol. 010",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "896",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "dafaa50f-a3d8-460d-adcd-571d67b9ff85",
+          "title": "Short Poetry Collection 018",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "516",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "dc50adce-bc8e-4b31-848d-3dd556810be9",
+          "title": "Short Poetry Collection 025",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "945",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "de72e374-9f90-42af-bb3d-42ed60434452",
+          "title": "Favourite Chapters Collection 002",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "1206",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "e22b8cb9-8e58-49e5-b7dd-ac32ffd8b502",
+          "title": "Short Poetry Collection 035",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "1236",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "e83a1fdd-ca0d-4e39-a854-e201606ec7ce",
+          "title": "Short Poetry Collection 023",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "912",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "e90f37e3-597a-4d9c-ad74-793723e164a5",
+          "title": "Short Nonfiction Collection Vol. 001",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "1318",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "ea7c7bc9-f399-4fe0-8afe-d07e6c9b5869",
+          "title": "Long Poems Collection 005",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "986",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "ef63da83-d9e0-40ad-a833-90412fb221fe",
+          "title": "Folk Ballad Collection 001",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "777",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "f047241e-6dda-4990-8c20-5c4c6f41233d",
+          "title": "Short Story Collection Vol. 013",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "1054",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "f1f04a92-6499-4220-b34e-ad2789a929a9",
+          "title": "United States Historical Documents",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "453",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "f6b40ebd-8c45-4258-865f-8764e1999430",
+          "title": "Short Poetry Collection 044",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "1376",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "fdd0e801-f289-40dc-9271-23113e888296",
+          "title": "Short Poetry Collection 027",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "995",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "ff2654ab-3efc-45d0-951c-b49af9720436",
+          "title": "Historical Newspaper Articles, Volume 2",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "1354",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Verne, Jules",
+      "books": [
+        {
+          "id": "cbd22940-ef98-4fa0-a944-204d99c450d9",
+          "title": "Twenty Thousand Leagues under the Sea",
+          "status": "pending",
+          "source": "gutenberg",
+          "source_id": "164",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": 1905,
+          "need_author": false,
+          "translation_signals": [
+            "known_non_english_author"
+          ],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Victor Appleton",
+      "books": [
+        {
+          "id": "6136446a-0702-4e01-9e71-172534fc090d",
+          "title": "Tom Swift and the Visitor From Planet X",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "1055",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "6e78e8fc-330d-4aba-9d8f-fae23044a94e",
+          "title": "Tom Swift in the Land of Wonders",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "1336",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "7f44b579-66b5-448e-87b0-3a1e1b6393c6",
+          "title": "Tom Swift and His Aerial Warship, or, the Naval Terror of the Seas",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "1177",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Victor Hugo",
+      "books": [
+        {
+          "id": "eedb5d09-fbf9-4428-9819-fe507edb9bf8",
+          "title": "Misérables, Volume 1",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "894",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": 1885,
+          "need_author": false,
+          "translation_signals": [
+            "known_non_english_author"
+          ],
+          "contributor_candidates": []
+        }
+      ]
+    }
+  ]
+}

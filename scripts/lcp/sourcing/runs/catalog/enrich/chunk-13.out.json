@@ -1,0 +1,716 @@
+{
+ "items": [
+  {
+   "id": "5f59c875-293f-436d-8aae-3807e953efd2",
+   "appeal": "부자와 빈자, 서로 다른 '두 국민'이 사는 영국 — 귀족 청년과 노동자의 딸이 만난다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "5f7cef9f-3bf8-4bcf-ade8-ce28f86d94e7",
+   "appeal": "매력적인 도둑 케이트와 그녀 일당을 쫓는 형사 — 누가 먼저 한 수 앞설까.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "5f8ab029-3da0-4488-9a8c-dcfd8ebaf08a",
+   "appeal": "어린 나이에 납치돼 노예가 된 이퀴아노가 스스로 자유를 사고 자신의 삶을 쓴다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": [
+    "폭력",
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "5f9f8602-af5d-4790-8117-4a47ae0091d4",
+   "appeal": "『보물섬』 해적 존 실버를 노래한 시를 여러 목소리로 듣는다.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.5,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "5fababd0-3f4f-4f70-a50f-3208114c32cd",
+   "appeal": "마르세유 부두를 떠도는 흑인 음악가 방조와 친구들의 거리 생활.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.5
+   },
+   "cautions": [
+    "인종·민족 고정관념",
+    "성적 내용"
+   ]
+  },
+  {
+   "id": "5fad20f2-963d-4009-9655-4ab02e4a486e",
+   "appeal": "고아원 원장이 된 사교계 아가씨, 무뚝뚝한 의사와 편지로 다툰다. 『키다리 아저씨』 속편.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.7,
+    "adult": 0.6
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "5fc41aae-e936-41d6-bb11-8aa9a83d2bec",
+   "appeal": "설교로 이름난 수도사 메다르두스가 악마의 영약을 마신 뒤 분신과 죄에 쫓긴다. 독일어 원문.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.4
+   },
+   "cautions": [
+    "폭력",
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "5fcb1a6f-5733-4685-b4bf-808bb6529c91",
+   "appeal": "혁명 러시아에 기대를 품고 간 아나키스트가 환멸에 이르는 일기.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.4
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "5fd7ae94-cede-4cf5-bde9-ff517acbea5c",
+   "appeal": "가상의 동생을 핑계로 도시와 시골을 오가는 두 신사 — 이름 하나가 사랑을 뒤흔든다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.7
+   },
+   "cautions": [],
+   "known_for": [
+    {
+     "text": "여러 차례 영화화",
+     "url": "https://en.wikipedia.org/wiki/The_Importance_of_Being_Earnest"
+    }
+   ]
+  },
+  {
+   "id": "600a7515-6ff3-4667-b8b1-21c415d17968",
+   "appeal": "프랑스 선원 카르티에가 세인트로렌스강을 거슬러 캐나다를 처음 탐험한다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.4
+   },
+   "cautions": [
+    "인종·민족 고정관념"
+   ]
+  },
+  {
+   "id": "60964be8-c3a0-4405-8a95-608b47563f04",
+   "appeal": "법이 처벌하지 못하는 자를 처단하는 비밀 결사 '정의의 사인조'.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "60c8085d-102b-4301-8540-d85cd888e519",
+   "appeal": "폴레시예 숲으로 떠난 짧은 여행 — 투르게네프의 러시아어 단편.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "60d45989-0e51-4e52-8538-d27c0e4066da",
+   "appeal": "몰락한 귀족 가문들의 다툼과 사랑 — 폴란드인이 가장 사랑하는 민족 서사시.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.3
+   },
+   "cautions": [
+    "매우 긴 분량"
+   ]
+  },
+  {
+   "id": "60f424bf-ddbe-45c0-9732-e2ba61d0c6cb",
+   "appeal": "돈 많은 남자를 사랑하는 금발 로렐라이의 맞춤법 틀린 일기 — 재즈 시대 풍자.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": [
+    "성적 내용"
+   ],
+   "known_for": [
+    {
+     "text": "1953년 영화화",
+     "url": "https://en.wikipedia.org/wiki/Gentlemen_Prefer_Blondes_(novel)"
+    }
+   ]
+  },
+  {
+   "id": "61044235-bbba-4910-80b8-920cd1847e73",
+   "appeal": "소설에서 이야기·인물·플롯은 어떻게 다른가 — 작가가 직접 들려주는 소설 읽기.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "6126ee94-f779-4fe7-843c-7e9cda5c79fd",
+   "appeal": "섬에 유배된 마법사 프로스페로가 폭풍을 일으켜 원수들을 불러들인다. 복수일까 용서일까.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": [
+    "방언·고어 문체"
+   ]
+  },
+  {
+   "id": "6131d801-8d78-4295-bf17-7d8fa4a2dc91",
+   "appeal": "양 떼를 따라 시에라네바다로 들어간 청년 뮤어 — 한 여름의 산 관찰 일지.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "614e8352-c393-4eb8-96d2-fdf15f5d0858",
+   "appeal": "'플랑드르 들판에 양귀비가 피었네' — 전사한 병사의 목소리로 쓴 1차대전 시.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "6166997c-162c-4df7-b073-c7cdd8506683",
+   "appeal": "신의 선택을 받았다고 믿는 광신자 곁에 정체 모를 분신이 나타난다. 그는 악마인가.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력",
+    "방언·고어 문체"
+   ]
+  },
+  {
+   "id": "61e27a98-a235-4b74-bd54-8041a0931ea1",
+   "appeal": "이 새로운 생물(이브)은 왜 자꾸 따라다닐까 — 아담의 일기로 본 에덴.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "61e6a9e3-e42e-4718-8f78-66f2b06342f2",
+   "appeal": "무인도에 난파한 세 소년이 산호섬에서 살아간다.",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.5,
+    "adult": 0.3
+   },
+   "cautions": [
+    "인종·민족 고정관념",
+    "폭력"
+   ]
+  },
+  {
+   "id": "620f12f8-fc05-4c28-b43e-813f30cc2b7d",
+   "appeal": "건물은 문명을 어떻게 보여 주는가 — 미국 건축의 역사를 읽는 비평.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "625283b0-86eb-4a47-b5cb-af140d384f84",
+   "appeal": "상처한 농부가 재혼할 상대를 찾아가는 길, 어린 양치기 소녀와 숲에서 하룻밤을 보낸다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "6267348b-100b-475b-ab22-be292242340c",
+   "appeal": "어린 시절, 형제, 강연 여행 — 시간 순서 없이 자유롭게 떠오르는 대로 말하는 트웨인.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "626a4f7f-1610-4e5e-8f2f-cc9402927764",
+   "appeal": "말 우편 기수, 들소 사냥꾼, 정찰병 — 버펄로 빌이 직접 쓴 서부 생애.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.4
+   },
+   "cautions": [
+    "인종·민족 고정관념",
+    "폭력"
+   ]
+  },
+  {
+   "id": "627c7ff5-a863-4824-a909-943f5fc5e583",
+   "appeal": "영국 들판에 떨어진 원통에서 화성인이 나와 모든 것을 태운다.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.7,
+    "adult": 0.6
+   },
+   "cautions": [
+    "폭력"
+   ],
+   "known_for": [
+    {
+     "text": "영화·라디오극화",
+     "url": "https://en.wikipedia.org/wiki/The_War_of_the_Worlds"
+    }
+   ]
+  },
+  {
+   "id": "62895eeb-492f-4f4f-b465-ce03fe743b77",
+   "appeal": "음산한 와이번 저택에 비밀 아내가 숨어 있다 — 위협은 어디서 오는가.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "62a7e5c2-a1be-4ad3-993b-831c5d41482f",
+   "appeal": "죽은 백작의 방에 묵은 손님마다 악몽을 꾼다. 베네치아 호텔에 숨은 범죄.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "62bd7dbd-1926-4526-92eb-5856fb2f6e04",
+   "appeal": "20년 뒤 다시 모인 삼총사 — 이번엔 서로 다른 편에 서 있다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력",
+    "매우 긴 분량"
+   ]
+  },
+  {
+   "id": "62d29b85-0e16-4c83-be56-a9dd57cd5668",
+   "appeal": "이룰 수 없는 사랑에 빠진 청년 베르테르의 편지 — 독일어 원문.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.4
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "62d86441-5afc-4adc-aad8-8d0aed58044c",
+   "appeal": "늑대 손에 자란 소년 모글리와 호랑이 시어 칸의 대결.",
+   "audience_fit": {
+    "child": 0.7,
+    "teen": 0.5,
+    "adult": 0.4
+   },
+   "cautions": [
+    "폭력"
+   ],
+   "known_for": [
+    {
+     "text": "디즈니 영화 원작",
+     "url": "https://en.wikipedia.org/wiki/The_Jungle_Book"
+    }
+   ]
+  },
+  {
+   "id": "6318156a-65f0-44cc-9cc2-fb3a1af6dde7",
+   "appeal": "크리스마스 캐럴과 찬송 40곡을 낭독으로 모은 모음.",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.3,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "6358549d-93c4-44dd-b89e-ca60cabc7b4e",
+   "appeal": "존경받는 교장이 채용한 교사 부부에게 숨겨진 결혼 비밀이 있다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "636c2f19-df87-4ba1-bf86-20382cab3480",
+   "appeal": "아마존을 내려가는 거대한 뗏목 위, 한 가족과 숨겨진 과거의 범죄 혐의.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.5,
+    "adult": 0.4
+   },
+   "cautions": [
+    "인종·민족 고정관념"
+   ]
+  },
+  {
+   "id": "637c3f42-22a4-4e9f-bfa1-4d08b564bf43",
+   "appeal": "스칸디나비아를 여행한 여성 사상가가 풍경과 고독을 편지로 적는다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "63937eb9-dd52-4e36-b0ea-b885442418ee",
+   "appeal": "실종이 잇따르는 시골 길 — 호기심 많은 노부인이 사건을 캔다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "63a4eb7f-fc8b-490c-8be6-e81bff4f4f62",
+   "appeal": "돈 후안을 피해 달아나는 남자와 그를 쫓는 여자 — 사랑과 생명력을 둘러싼 대논쟁.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.5
+   },
+   "cautions": [
+    "매우 긴 분량"
+   ]
+  },
+  {
+   "id": "63c269ac-d5ed-4d28-8fdf-b4c7784fbdf8",
+   "appeal": "검을 든 야만인 코난이 고대 왕국을 누빈다 — 검과 마법 판타지의 원형.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력",
+    "인종·민족 고정관념"
+   ]
+  },
+  {
+   "id": "63e0094b-f495-495c-8d50-76ee1663e4b7",
+   "appeal": "이백·두보 등 당나라 시인들의 시를 중국어 원문으로 듣는다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "6417cc90-289c-476e-85d9-eb8fc32f8f89",
+   "appeal": "가사에 지친 아내와 집안일에 재능이 있는 남편 — 역할을 바꾸자 가족이 살아난다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "642bfe1c-b148-4ca1-936d-980202f90065",
+   "appeal": "보석 도둑이 신의 성채를 노리는 등 짧고 기묘한 환상 이야기들.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "644ceabf-3bc5-4c3d-bd56-692a91d4ec40",
+   "appeal": "옥으로 만든 신상이 있는 저택에서 잇따르는 이상한 일.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "64684bbd-a919-4e4b-9390-acb72047a72a",
+   "appeal": "빅토리아 시대 위인 넷의 위선을 꼬집은 날카로운 전기.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "64cf32d5-1b45-4bee-a018-d2125c9e5038",
+   "appeal": "현상금을 노리고 동료를 밀고한 남자의 하룻밤 도주.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": [
+    "폭력",
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ],
+   "known_for": [
+    {
+     "text": "존 포드 영화 원작",
+     "url": "https://en.wikipedia.org/wiki/The_Informer_(1935_film)"
+    }
+   ]
+  },
+  {
+   "id": "64e68c0e-8c6d-48df-b3ae-f08bc28ec136",
+   "appeal": "보석을 나눠 주는 행복한 왕자, 거인의 정원 — 사랑과 희생을 그린 동화.",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.4,
+    "adult": 0.4
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "64f197f4-d33d-455b-8375-eb6ba72a16ed",
+   "appeal": "잠들지 않으려는 꼬마 해벨만이 침대를 타고 하늘을 날아다닌다. 독일어 동화.",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.2,
+    "adult": 0.2
+   },
+   "cautions": []
+  },
+  {
+   "id": "64fe7cb0-d22a-40e4-9201-002974a61e11",
+   "appeal": "예수는 실존했나 — 신화설을 주장하는 연속 강연.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "651e7742-608d-42d6-8402-263c0c8686ff",
+   "appeal": "러시아 시골 마을의 가난과 폭력을 냉정하게 그린 부닌의 소설.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.4
+   },
+   "cautions": [
+    "폭력",
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "65ed40bd-59e1-49f2-8a40-053e9abc65c7",
+   "appeal": "프스미스가 뉴욕의 시시한 잡지를 맡아 빈민가 부패를 폭로한다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "66009492-4d18-424d-ab5c-a51edc19e0ac",
+   "appeal": "치즈를 노래한 '치즈 시인' — 진지해서 오히려 웃긴 향토 시.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.4,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "6612301e-72d6-4fe1-848f-fc7e7dce23bb",
+   "appeal": "옴니버스를 타면 다른 세계로 — 환상과 풍자가 깃든 포스터의 단편.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "661f0745-04ca-4b2c-87b1-b43fdc3882df",
+   "appeal": "봄의 첫 기운을 노래한 짧은 시.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.3,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "66232d03-28d1-4ad2-94a9-873a1846ecc8",
+   "appeal": "야심 찬 변호사의 사랑을 시기한 여인이 편지를 가로챈다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "667882c8-0c04-49df-90e7-d018fe338a3e",
+   "appeal": "옥스퍼드에 온 미녀 줄레이카에게 학생들이 모두 반한다 — 사랑 때문에 목숨까지 던질 만큼.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "66820fcd-c100-4049-8d35-28c2f2616826",
+   "appeal": "천국에서 쫓겨난 사탄, 그리고 에덴의 아담과 이브 — 반역자는 왜 매력적인가.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.4
+   },
+   "cautions": [
+    "방언·고어 문체",
+    "매우 긴 분량"
+   ]
+  },
+  {
+   "id": "6693397b-ef95-4c6c-9546-933dd2168a53",
+   "appeal": "'로봇'이라는 단어를 처음 만든 희곡 — 인조인간 노동자가 인간에게 반기를 든다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": [
+    "폭력"
+   ],
+   "known_for": [
+    {
+     "text": "'로봇' 낱말의 유래",
+     "url": "https://en.wikipedia.org/wiki/R.U.R."
+    }
+   ]
+  },
+  {
+   "id": "669cdda4-7b2f-4950-addd-87e2bce7b0c4",
+   "appeal": "국가와 다수는 어디까지 개인을 간섭할 수 있는가 — 자유주의의 원칙.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "66a5a9ef-ef6e-456a-957d-7ab7d36e5946",
+   "appeal": "세금을 거부하고 감옥에 간 소로 — '시민 불복종' 등 에세이.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "66e0fe01-2f49-4bf4-8cf8-9905eb7d7fd4",
+   "appeal": "아프리카 오지에 숨은 백인 문명을 찾아 떠난 콰터메인 일행.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.5,
+    "adult": 0.4
+   },
+   "cautions": [
+    "인종·민족 고정관념",
+    "폭력"
+   ]
+  },
+  {
+   "id": "66ea0ca9-d075-4b58-8d6a-fa5be2b0f670",
+   "appeal": "허풍쟁이 친구 우커리지가 양계장으로 한몫 잡겠다고 나선다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": []
+  }
+ ]
+}

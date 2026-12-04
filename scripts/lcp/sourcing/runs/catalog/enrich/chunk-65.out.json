@@ -1,0 +1,669 @@
+{
+ "items": [
+  {
+   "id": "bbf069a0-e20b-418a-a593-71b4448294c1",
+   "appeal": "40년 우정을 나눈 하웰스가 기억하는 마크 트웨인의 맨얼굴. 유머 뒤의 분노와 슬픔까지.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.55
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "bc177cde-1e20-4a4b-8c65-abdf9cbdbb98",
+   "appeal": "스칼렛 핌퍼넬의 후속작. 공포정치의 파리에서 갇힌 어린 왕세자를 구하려는 작전이 위태롭게 흔들린다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.55,
+    "adult": 0.55
+   },
+   "cautions": [
+    "폭력",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "bc5db88b-7553-4139-9139-e0cba10bcf25",
+   "appeal": "마음과 몸은 어떻게 연결될까? 지능 검사를 만든 비네가 감각과 의식의 문제를 파고든다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.15,
+    "adult": 0.4
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "bc948b6a-c63f-40ba-a7e0-165b6ee8af52",
+   "appeal": "1차 대전기 프랑스라는 이름에 바친 반다이크의 짧은 헌시. 여러 낭독을 비교해 들을 수 있다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.25,
+    "adult": 0.4
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "bc9b254c-a259-4622-a566-609807c0b550",
+   "appeal": "사촌 결혼식 들러리가 된 레나, 그런데 남은 드레스가 너무 작다!",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "bcc8768d-7629-45ee-a1e1-2fa8bbfa23c8",
+   "appeal": "처음 먹이를 구하러 나선 무투, 커다란 땅콩을 옮길 수 있을까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "bced16a1-5684-4413-878f-7b69a6db1380",
+   "appeal": "3분도 안 되는 연설이 「국민의, 국민에 의한, 국민을 위한 정부」라는 말로 전쟁의 의미를 바꿨다.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ],
+   "known_for": [
+    {
+     "text": "링컨의 게티즈버그 연설",
+     "url": "https://en.wikipedia.org/wiki/Gettysburg_Address"
+    }
+   ]
+  },
+  {
+   "id": "bd0ac3db-cb2c-48d5-8ade-5520389fabd8",
+   "appeal": "퇴임한 대통령이 사냥총과 책을 들고 미국 서부와 남미 야생으로 떠난 여행기.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.25,
+    "adult": 0.45
+   },
+   "cautions": [
+    "낡은 표현",
+    "인종·민족 고정관념"
+   ]
+  },
+  {
+   "id": "bd116b7c-0493-44ad-b108-07e2c1934dbc",
+   "appeal": "인터넷 속에서 길을 잃었다! 링크와 창 사이에서 빠져나올 수 있을까?",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.35,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "bd281f47-8c75-44bb-9530-46bc5fe0ae4d",
+   "appeal": "거짓말은 언제나 나쁜가? 결과가 아니라 의무에서 도덕을 세우려는 칸트의 정언명령 입문서.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.25,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "bd3f1f43-f92f-4daf-a5e1-453912ebf88b",
+   "appeal": "남부 목화밭의 흑인 소녀와 소년이 교육과 땅을 꿈꾸지만 목화 산업의 거대한 이해관계가 앞을 막는다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.55
+   },
+   "cautions": [
+    "인종·민족 고정관념",
+    "폭력",
+    "매우 긴 분량"
+   ]
+  },
+  {
+   "id": "bd654998-59e2-43c7-9fd4-5e124a4dc7c3",
+   "appeal": "칼 삼촌의 오래된 자동차에 어떤 이야기가 숨어 있을까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "bd6df41b-0665-4fa6-845b-a4de61b095f9",
+   "appeal": "축구를 사랑하는 루이사, 남자 친구들이 끼워 주지 않으면 어떻게 할까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "bd71c812-c0cb-40d5-80b7-4942992e3f82",
+   "appeal": "잭의 목욕 시간, 욕조가 점점 야생 사파리로 변하기 시작한다!",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "bd72d4b0-ba5b-46c7-b084-523902d50c6d",
+   "appeal": "여름이 부리는 마법을 노래한 레슬리 핑크니 힐의 짧은 시. 같은 시를 열다섯 가지 목소리로 들어 본다.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.3,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "bd815136-8b4e-404d-a5fb-e545100b55a4",
+   "appeal": "티파티를 준비하는 틀로틀레고, 그런데 상을 차릴 때마다 이상한 일이 생긴다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "bd9d97d2-954a-43b2-bdec-d5e29b1476f8",
+   "appeal": "정글을 떠나 파리와 알제리로 간 타잔, 문명 사회에서 다시 적과 맞서고 정글로 돌아간다.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.6,
+    "adult": 0.45
+   },
+   "cautions": [
+    "인종·민족 고정관념",
+    "폭력",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "bdd93b77-5ce4-4375-91f5-1d7a87f8150e",
+   "appeal": "큰비에 집에서 멀리 떠내려간 고야, 집으로 가는 길을 찾을 수 있을까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "bdd97b13-68b1-4354-9481-3477ea9ed5d7",
+   "appeal": "군주는 사랑받기보다 두려움의 대상이 되는 편이 안전하다? 권력의 냉정한 계산서.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.6
+   },
+   "cautions": [
+    "폭력",
+    "낡은 표현"
+   ],
+   "known_for": [
+    {
+     "text": "정치학 고전",
+     "url": "https://en.wikipedia.org/wiki/The_Prince"
+    }
+   ]
+  },
+  {
+   "id": "bddf2ddf-eb26-4e02-a82f-0643e7e5406a",
+   "appeal": "장난감을 두고 할머니 댁에 간 무지, 거기서 최고의 무언가를 찾을 수 있을까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "bde113e2-4f06-45a2-8c07-a04335c2480d",
+   "appeal": "아빠가 배를 띄우는 동안 바닷가에서 기다리는 유수프, 아빠는 어떤 선물을 가져올까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "bde91870-9f2a-4d4b-9465-43fa078b9003",
+   "appeal": "화성에 운하와 문명이 있다는 주장에 진화론의 공동 발견자가 정면으로 반박한다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.25,
+    "adult": 0.4
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "bdf662ab-0433-4664-8c6d-89075a655a3f",
+   "appeal": "부엌에서 냄비를 닦으면서도 기도할 수 있을까? 수도원 요리사 로렌스 형제의 편지와 대화.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "bdfdc900-a651-4818-afda-7525a838585b",
+   "appeal": "낡은 해를 울려 보내고 새해를 울려 들이라는 테니슨의 시. 새해 낭독으로 자주 쓰인다.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.35,
+    "adult": 0.5
+   },
+   "cautions": [
+    "방언·고어 문체"
+   ]
+  },
+  {
+   "id": "be1deb8b-283b-41a3-842e-af65e396cfaf",
+   "appeal": "공원에서 놀다 갑자기 날씨가 바뀐다. 비가 꼭 나쁜 걸까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "be3da8ee-82fe-4e9f-8b03-88e95539a8ed",
+   "appeal": "세상엔 숫자가 가득한데 잔엘레 눈에는 안 보인다. 숫자를 찾아볼까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "be4a857f-6c0b-403b-a46a-95bb2237e9cb",
+   "appeal": "물곰 미니 눔은 남들과 다르다. 다르다는 게 어떤 힘이 될까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "be5970d9-2cdd-4ef2-a3ad-57d1ea372519",
+   "appeal": "로힝야 소년이 할아버지에게서 흰 코끼리가 평화의 상징이라는 이야기를 듣는다.",
+   "audience_fit": {
+    "child": 0.75,
+    "teen": 0.3,
+    "adult": 0.15
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "be68df00-3c5d-438b-8612-e5a47f7e581c",
+   "appeal": "세계적 다리 건축가가 옛사랑과 아내 사이에서 갈라지는 사이, 그가 지은 다리에도 균열이 번진다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.6
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "be981907-51d4-4e3a-93b3-fc6910cbb18a",
+   "appeal": "한 사람의 힘으로 무엇을 바꿀 수 있을까? 작은 행동이 퍼져 가는 이야기.",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.3,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "bea002d8-83ba-459e-b890-5821b6c29db6",
+   "appeal": "배고픈 클라라, 장난꾸러기 국수를 먹을 수 있을까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "beab9065-69e0-4f4d-8ac7-8f59bc9a06fc",
+   "appeal": "우리 집에 온 걸 환영해! 방마다 무엇이 있는지 둘러보자.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "bebd00b0-a127-453c-8791-f28338db418a",
+   "appeal": "먹보 왕이 밤마다 들리는 「톡톡」 소리 때문에 잠을 못 잔다. 소리의 정체는?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "bed1aa66-b61e-44ef-8480-392148aa73b3",
+   "appeal": "정신없이 하루를 준비하는 가족, 그런데 타보는 어디 있지?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "bef97020-430b-4da4-93cd-1e7fde94f4e7",
+   "appeal": "로마 황제들의 음모와 몰락을 타키투스가 날카롭게 기록했다. 18세기 고든의 번역으로 읽는다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.4
+   },
+   "cautions": [
+    "폭력",
+    "낡은 표현",
+    "매우 긴 분량"
+   ]
+  },
+  {
+   "id": "bf17d4a6-1c4e-4012-ad1e-eae2d231da43",
+   "appeal": "임금님에게는 아무도 알면 안 되는 비밀이 있다. 그게 뭘까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "bf19ab59-cc45-4b6a-ace1-0c2a94616b0c",
+   "appeal": "싸우지 않고 이기는 것이 최상이다. 2,500년 전 병법이 지금 경쟁과 협상에도 읽힌다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": [],
+   "known_for": [
+    {
+     "text": "손자병법",
+     "url": "https://en.wikipedia.org/wiki/The_Art_of_War"
+    }
+   ]
+  },
+  {
+   "id": "bf3a92d8-b347-49d0-b88f-0503c69aec05",
+   "appeal": "제일 좋아하는 장난감을 잃어버렸다. 친절한 사람들이 찾아 줄까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "bf7805c9-e31a-49b7-a5ce-8cd5cfc99233",
+   "appeal": "보지도 듣지도 못하던 소녀가 손바닥에 쓰인 「물」이라는 낱말로 세상과 이어진 순간을 직접 쓴다.",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.6,
+    "adult": 0.55
+   },
+   "cautions": [],
+   "known_for": [
+    {
+     "text": "헬렌 켈러 자서전",
+     "url": "https://en.wikipedia.org/wiki/The_Story_of_My_Life_(biography)"
+    }
+   ]
+  },
+  {
+   "id": "bf7d0074-6be4-45d1-a1b1-55fae185f878",
+   "appeal": "초기 미국 바하이 신자가 신앙의 핵심을 네 번의 강의로 정리한 짧은 교리 해설.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.05,
+    "adult": 0.25
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "bf944510-37cd-4bd3-a4b8-dc2d9fc60db8",
+   "appeal": "파리 보헤미안 생활과 전쟁 경험을 노래와 일기로 엮은 로버트 서비스의 이야기 시집.",
+   "audience_fit": {
+    "child": 0.02,
+    "teen": 0.35,
+    "adult": 0.5
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "bfce3f2b-fee0-4a78-a9d3-4647a44285ff",
+   "appeal": "출처 모를 부를 앞세운 금융가 멜모트에게 런던 사교계 전체가 줄을 선다. 지금 읽어도 통하는 투기 풍자.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.25,
+    "adult": 0.6
+   },
+   "cautions": [
+    "매우 긴 분량",
+    "인종·민족 고정관념"
+   ]
+  },
+  {
+   "id": "bfd009f8-03e4-4206-b934-390c7d1bf2de",
+   "appeal": "런던 법조 거리 계단에서 발견된 시신, 주머니 속 쪽지 한 장이 기자를 20년 전 비밀로 끌고 간다.",
+   "audience_fit": {
+    "child": 0.02,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": [
+    "폭력",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "bfebd138-3069-423a-b051-85437e8b9f3a",
+   "appeal": "특별한 친구에게 줄 선물을 준비하던 사무, 갑자기 소란이 벌어진다. 누구일까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "bff4c3db-eb4f-4f4c-807a-814332f1e49e",
+   "appeal": "아빠의 낚싯배에서 떨어진 릴리, 바닷속에서 놀라운 모험이 시작된다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "c0078b09-8497-4229-a122-e63cd57ed03f",
+   "appeal": "소피와 소피압은 함께 무엇을 하며 놀까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "c01333d9-df81-4fee-b024-647baf42ac0c",
+   "appeal": "비 내리는 런던, 신문 광고 한 줄을 보고 낯선 여자 넷이 이탈리아 성을 빌린다. 그 4월이 그들을 바꾼다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.65
+   },
+   "cautions": [
+    "낡은 표현"
+   ],
+   "known_for": [
+    {
+     "text": "1991년 영화화",
+     "url": "https://en.wikipedia.org/wiki/The_Enchanted_April"
+    }
+   ]
+  },
+  {
+   "id": "c0258e1f-5d30-455b-b5c1-ff9f5bc54d0f",
+   "appeal": "2월 21일은 세계 모국어의 날. 그날이 왜 생겼는지 방글라데시 이야기로 알아보자.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "c036d28d-77d3-4f2d-8d4f-96a2bd14181d",
+   "appeal": "러시아 귀족 가문의 보석 「위험의 북」을 노리는 자들 사이에 휘말린 청년의 뉴욕 모험.",
+   "audience_fit": {
+    "child": 0.02,
+    "teen": 0.45,
+    "adult": 0.45
+   },
+   "cautions": [
+    "폭력",
+    "낡은 표현",
+    "인종·민족 고정관념"
+   ]
+  },
+  {
+   "id": "c03891ca-11af-415d-8ad2-e84fd1f036b8",
+   "appeal": "코를 킁킁, 무슨 냄새가 날까? 냄새로 하루를 따라가는 그림책.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "c043ad62-6bf4-40f5-a225-0ce5fa706586",
+   "appeal": "매미 축제의 날기 대회에 나가고 싶은 토리, 그런데 문제가 있다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "c078c549-d298-4968-87ba-7edfc2123864",
+   "appeal": "원주민들이 하늘에서 「옴펠」이 내려와 세상이 끝난다고 믿는다. 행성 행정관은 그 믿음을 어떻게 다룰까?",
+   "audience_fit": {
+    "child": 0.02,
+    "teen": 0.45,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "c0796b96-dbb6-4c4e-b824-1f53de520c42",
+   "appeal": "마을 아이들의 건강을 지키고 싶은 작은 정령 낫 폭 시의 여행.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "c09c7fb8-c3fe-41ef-9cc6-bce206573215",
+   "appeal": "옷장 속에 정원이? 수백 년을 이어 온 잠다니 직물의 무늬를 따라가 보자.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "c09fd967-cc0e-4ab1-b141-3e8ec4e8f7e4",
+   "appeal": "노래하고 춤추기 좋아하는 신디, 학교에 가면 그 모든 게 끝나 버릴까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "c0d43f3b-2acd-4d62-bc9f-b0ee35931191",
+   "appeal": "생일까지 일주일, 엄마가 큰 깜짝선물이 있다고 한다. 뭘까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "c1343dd9-59d6-4c96-b109-dd3ba10dfcfa",
+   "appeal": "모두 진흙탕에 뛰어든다. 하마도 뛰어들면 어떻게 될까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "c139e33b-abe6-47ef-98c2-0f8da07114df",
+   "appeal": "학교 가는 날을 기다리던 우르무와 우르겐, 그런데 선생님이 뜻밖이다!",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  }
+ ]
+}

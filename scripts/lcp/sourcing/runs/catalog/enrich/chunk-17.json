@@ -1,0 +1,1162 @@
+{
+ "chunk": 17,
+ "count": 60,
+ "items": [
+  {
+   "id": "8224f36e-a63d-462e-9755-136a8bc84a92",
+   "source": "standard_ebooks",
+   "title": "From the Earth to the Moon",
+   "author": "Jules Verne",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "대포로 달에 가려는 계획 (번역).",
+   "themes": [
+    "SF",
+    "달",
+    "모험"
+   ],
+   "age_band": "12+",
+   "genre_norm": "모험 SF",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "8227ba34-6036-4877-bbb5-6797498e3548",
+   "source": "standard_ebooks",
+   "title": "Sailing Alone Around the World",
+   "author": "Joshua Slocum",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "단독 세계 일주 항해 회고.",
+   "themes": [
+    "항해",
+    "모험",
+    "바다"
+   ],
+   "age_band": "13+",
+   "genre_norm": "여행 회고",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "8253c80a-8e01-4dc9-9d4e-991047984be1",
+   "source": "standard_ebooks",
+   "title": "Poor Folk",
+   "author": "Fyodor Dostoevsky",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "가난한 두 사람의 편지 (번역·데뷔작).",
+   "themes": [
+    "빈곤",
+    "사랑",
+    "연민"
+   ],
+   "age_band": "16+",
+   "genre_norm": "서간 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "8276aa04-2ddf-4be5-a343-c56539aba595",
+   "source": "librivox",
+   "title": "Beowulf",
+   "author": "Unknown",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "This is a short but beautiful book, and the Gummere translation really captures the feel of the Old English. Beowulf tells the story of a mysterious young warrior who saves the Spear-Danes from the terrible monster Grendel and his venomous mother. Long a mainstay of English Literature 101 courses at universities around the world, it is not only one of the oldest, but one of the most exciting Engli",
+   "synopsis_ko": "고대 영어 서사시. 신비로운 청년 전사 베어울프가 덴마크 왕국을 괴롭히는 괴물 그렌델과 그 독을 품은 어미를 무찌르는 가장 오래된 영문 영웅담 중 하나.",
+   "themes": [
+    "서사시",
+    "영웅",
+    "중세",
+    "앵글로색슨"
+   ],
+   "age_band": "15+",
+   "genre_norm": "서사시/영역",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "8276d3a0-00cf-40fb-b7a7-bef95e758705",
+   "source": "standard_ebooks",
+   "title": "Dick Sands, the Boy Captain",
+   "author": "Jules Verne",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "소년 선장의 항해 모험 (번역).",
+   "themes": [
+    "모험",
+    "항해",
+    "용기"
+   ],
+   "age_band": "12+",
+   "genre_norm": "모험 소설",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "827e395b-88a1-4dea-9846-dfd4f4894848",
+   "source": "standard_ebooks",
+   "title": "Charlotte Temple",
+   "author": "Susanna Haswell Rowson",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "유혹당한 처녀의 비극을 그린 초기 미국 베스트셀러.",
+   "themes": [
+    "유혹",
+    "비극",
+    "도덕"
+   ],
+   "age_band": "14+",
+   "genre_norm": "감상 소설",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "8287d545-d375-466e-b062-390b9fcf80b8",
+   "source": "standard_ebooks",
+   "title": "At the Earth’s Core",
+   "author": "Edgar Rice Burroughs",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "지구 속 세계 펠루시다 모험.",
+   "themes": [
+    "SF",
+    "모험",
+    "지저"
+   ],
+   "age_band": "13+",
+   "genre_norm": "SF 모험",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "82bc7889-0a9b-4ab8-b2db-51cc7b54d567",
+   "source": "standard_ebooks",
+   "title": "Scarlet Sister Mary",
+   "author": "Julia Peterkin",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "미국 남부 흑인 공동체 여성의 삶 (퓰리처).",
+   "themes": [
+    "인종",
+    "여성",
+    "공동체"
+   ],
+   "age_band": "16+",
+   "genre_norm": "사회 소설",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "82d1f79e-076a-4d2e-bd9e-7d21154388a0",
+   "source": "standard_ebooks",
+   "title": "Anne of Avonlea",
+   "author": "L. M. Montgomery",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "앤이 교사가 되어 가는 후속편.",
+   "themes": [
+    "성장",
+    "시골",
+    "우정"
+   ],
+   "age_band": "10+",
+   "genre_norm": "성장 소설",
+   "est_cefr": "B1"
+  },
+  {
+   "id": "82d7926f-3fa6-4b50-a29c-71751d886fbb",
+   "source": "librivox",
+   "title": "Crome Yellow",
+   "author": "Aldous Huxley",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "Crome Yellow , published in 1921 was Aldous Huxley’s first novel. In it he satirizes the fads and fashions of the time. It is the witty story of a house party at ‘Crome’ where there is a gathering of bright young things. We hear some of the history of the house from Henry Wimbush, its owner and self appointed historian; Apocalypse is prophesied, virginity is lost, and inspirational aphorisms are g",
+   "synopsis_ko": "1921년 헉슬리 첫 소설 — 시골 별장 \"Crome\" 에 모인 젊은 지식인들 사이의 사교·예술 풍자. 시인 Denis 가 운문으로 모든 걸 담으려다 사랑에 실패하는 영국 위트.",
+   "themes": [
+    "풍자",
+    "지식인",
+    "별장",
+    "헉슬리"
+   ],
+   "age_band": "15+",
+   "genre_norm": "소설/풍자",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "82db9e17-cd4c-4034-abf5-de4387b537f0",
+   "source": "standard_ebooks",
+   "title": "Daniel Deronda",
+   "author": "George Eliot",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "정체성과 유대 민족주의를 다룬 엘리엇 대작.",
+   "themes": [
+    "정체성",
+    "민족",
+    "도덕"
+   ],
+   "age_band": "16+",
+   "genre_norm": "사실주의 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "82f5f14d-14f5-48bf-9804-01faa607e798",
+   "source": "librivox",
+   "title": "Personal Collection of Short Tales compiled by Carmie",
+   "author": "Jacob & Wilhelm Grimm",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "This is a selection of the fairy tales (in English) written by Jacob Ludwig Carl Grimm and Wilhelm Karl Grimm in the early 19th Century. These stories are fantastical and although aimed squarely at the flexible mind of a child which can assimilate much stranger concepts than an adult they are quite dark and occasionally brutal. The stakes can be quite high as in Rumpelstiltskin where a terrible ba",
+   "synopsis_ko": "한 자원봉사자가 선별한 그림 형제 동화 영문 모음. 룸펠슈틸츠킨·톰 섬·장화 신은 고양이 등 도덕 동화의 정수.",
+   "themes": [
+    "동화",
+    "그림 형제",
+    "도덕",
+    "어린이"
+   ],
+   "age_band": "7+",
+   "genre_norm": "동화 모음",
+   "est_cefr": "B1"
+  },
+  {
+   "id": "830d0245-9635-41c2-84d8-074fb5e80094",
+   "source": "standard_ebooks",
+   "title": "Nonsense Books",
+   "author": "Edward Lear",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "리머릭과 난센스 시 모음.",
+   "themes": [
+    "유머",
+    "난센스",
+    "운율"
+   ],
+   "age_band": "7+",
+   "genre_norm": "유머 운문",
+   "est_cefr": "B1"
+  },
+  {
+   "id": "83462538-5701-47eb-9518-28c7d968ae48",
+   "source": "standard_ebooks",
+   "title": "Persuasion",
+   "author": "Jane Austen",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "뒤늦게 사랑을 되찾는 앤 엘리엇.",
+   "themes": [
+    "사랑",
+    "후회",
+    "계급"
+   ],
+   "age_band": "14+",
+   "genre_norm": "로맨스 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "836fd2fa-deac-4fd9-a62a-3e7c72b823eb",
+   "source": "standard_ebooks",
+   "title": "Journey to the Center of the Earth",
+   "author": "Jules Verne",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "지하 세계를 탐험하는 모험 (번역).",
+   "themes": [
+    "SF",
+    "탐험",
+    "지하"
+   ],
+   "age_band": "12+",
+   "genre_norm": "모험 SF",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "837488b4-1b9a-4bd8-ae34-13284a7138cb",
+   "source": "standard_ebooks",
+   "title": "Running a Thousand Miles for Freedom",
+   "author": "William Craft",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "변장으로 탈출한 부부의 자유 여정.",
+   "themes": [
+    "노예제",
+    "탈출",
+    "자유"
+   ],
+   "age_band": "15+",
+   "genre_norm": "노예 서사",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "839dad51-1120-4269-9bce-7d80934bbeda",
+   "source": "standard_ebooks",
+   "title": "Mr. Britling Sees It Through",
+   "author": "H. G. Wells",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "1차대전을 겪는 영국 지식인.",
+   "themes": [
+    "전쟁",
+    "영국",
+    "상실"
+   ],
+   "age_band": "16+",
+   "genre_norm": "전쟁 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "83aefad4-d533-42d3-a8ac-45ba1a31ae5d",
+   "source": "standard_ebooks",
+   "title": "Piccadilly Jim",
+   "author": "P. G. Wodehouse",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "평판을 고치려는 청년의 변장 소동.",
+   "themes": [
+    "코미디",
+    "변장",
+    "사랑"
+   ],
+   "age_band": "13+",
+   "genre_norm": "코믹 소설",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "83b36c72-ed55-4741-8a97-6088d5de98b0",
+   "source": "standard_ebooks",
+   "title": "The Canterbury Tales",
+   "author": "Geoffrey Chaucer",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "순례자들이 들려주는 중세 이야기 모음.",
+   "themes": [
+    "순례",
+    "풍자",
+    "중세"
+   ],
+   "age_band": "16+",
+   "genre_norm": "운문 설화집",
+   "est_cefr": "C2"
+  },
+  {
+   "id": "83bf49af-254b-48e3-881e-a416bdcb5da5",
+   "source": "standard_ebooks",
+   "title": "Greenmantle",
+   "author": "John Buchan",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "1차대전 첩보 모험 (한네이 시리즈).",
+   "themes": [
+    "첩보",
+    "전쟁",
+    "모험"
+   ],
+   "age_band": "14+",
+   "genre_norm": "첩보 스릴러",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "83c74b3b-78b9-4302-9b8f-ff9011241cc8",
+   "source": "standard_ebooks",
+   "title": "Clarissa",
+   "author": "Samuel Richardson",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "한 처녀의 유혹과 파멸을 그린 방대한 18세기 서간소설.",
+   "themes": [
+    "유혹",
+    "미덕",
+    "비극"
+   ],
+   "age_band": "17+",
+   "genre_norm": "서간체 소설",
+   "est_cefr": "C2"
+  },
+  {
+   "id": "840c4d4a-46a1-46d9-851e-a431db5eb505",
+   "source": "standard_ebooks",
+   "title": "Clerambault",
+   "author": "Romain Rolland",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "전쟁에 환멸한 지식인의 양심 (번역).",
+   "themes": [
+    "전쟁",
+    "양심",
+    "개인"
+   ],
+   "age_band": "17+",
+   "genre_norm": "반전 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "845cd669-b611-43e7-a1aa-61572ecfd57d",
+   "source": "standard_ebooks",
+   "title": "The Rights of Man",
+   "author": "Thomas Paine",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "프랑스 혁명을 옹호한 인권 논저.",
+   "themes": [
+    "인권",
+    "혁명",
+    "자유"
+   ],
+   "age_band": "17+",
+   "genre_norm": "정치",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "8494674a-61be-44b1-bbb3-e36cbd6153cf",
+   "source": "standard_ebooks",
+   "title": "Poetry",
+   "author": "Ambrose Bierce",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "냉소적 풍자 시.",
+   "themes": [
+    "풍자",
+    "냉소",
+    "죽음"
+   ],
+   "age_band": "16+",
+   "genre_norm": "시집",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "849a26bc-1f5d-4532-ae8c-dfac93a47c28",
+   "source": "librivox",
+   "title": "Bible (KJV) NT 20: James",
+   "author": "King James Version (KJV)",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "The writer of this letter instructs the early Christians on the value of showing patience, controlling an unruly tongue and treating all people with kindness without respect to their social position. It also provides the basis for the practice of blessing the sick with an anointing of oil. The book has been historically controversial because of its teaching that both faith and works are necessary ",
+   "synopsis_ko": "신약 야고보서 (KJV). 인내·말의 절제·가난한 자에 대한 태도를 가르치며 \"믿음과 행위가 함께 구원에 필요하다\" 는 논쟁적 주장으로 유명.",
+   "themes": [
+    "성경",
+    "야고보",
+    "믿음",
+    "윤리"
+   ],
+   "age_band": "15+",
+   "genre_norm": "종교/신약",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "849f2ec3-b7b7-473e-8c9f-8d878440ce04",
+   "source": "standard_ebooks",
+   "title": "Tom Brown’s School Days",
+   "author": "Thomas Hughes",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "럭비교 소년 톰 브라운의 성장.",
+   "themes": [
+    "학교",
+    "성장",
+    "우정"
+   ],
+   "age_band": "12+",
+   "genre_norm": "학교 소설",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "84a2eeac-7a43-4e2c-aa56-9816f7a47666",
+   "source": "standard_ebooks",
+   "title": "Typee",
+   "author": "Herman Melville",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "남태평양 식인 부족 사이의 체류.",
+   "themes": [
+    "모험",
+    "문명",
+    "남태평양"
+   ],
+   "age_band": "15+",
+   "genre_norm": "모험 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "84a6cbe1-2860-46f0-8afa-5072bc9a2d3b",
+   "source": "librivox",
+   "title": "Faerie Queene  Book 1",
+   "author": "Edmund Spenser",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "\"The First Book of the Faerie Queene Contayning The Legende of the Knight of the Red Crosse or Holinesse\". The Faerie Queene was never completed, but it continues to be one of the most beautiful and important works of literature ever written. Spenser wrote it as a paean to the Virgin Queen Elizabeth, and to the golden age which she had brought to England. Sponsored by Sir Walter Raleigh and commen",
+   "synopsis_ko": "1590년대 스펜서가 엘리자베스 여왕에 헌사한 미완 서사시 1권 — Red Crosse Knight (거룩함의 알레고리). Sir Walter Raleigh 후원.",
+   "themes": [
+    "서사시",
+    "엘리자베스기",
+    "알레고리",
+    "스펜서"
+   ],
+   "age_band": "17+",
+   "genre_norm": "서사시",
+   "est_cefr": "C2"
+  },
+  {
+   "id": "84adf6d6-e05c-476c-a8bf-21c1e690bdb1",
+   "source": "standard_ebooks",
+   "title": "The Splendid Fairing",
+   "author": "Constance Holme",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "영국 호수지방 노부부의 비극.",
+   "themes": [
+    "노년",
+    "희생",
+    "운명"
+   ],
+   "age_band": "16+",
+   "genre_norm": "전원 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "85196ed5-785b-4554-b268-abfd3fd2c2e2",
+   "source": "standard_ebooks",
+   "title": "The Sound and the Fury",
+   "author": "William Faulkner",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "남부 가문의 몰락을 4시점으로 그린 대작.",
+   "themes": [
+    "몰락",
+    "시간",
+    "가족"
+   ],
+   "age_band": "18+",
+   "genre_norm": "모더니즘 소설",
+   "est_cefr": "C2"
+  },
+  {
+   "id": "85999f22-dd3b-48f3-9283-336ce045555a",
+   "source": "standard_ebooks",
+   "title": "The Shore Road Mystery",
+   "author": "Franklin W. Dixon",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "하디 보이즈의 자동차 절도 사건.",
+   "themes": [
+    "추리",
+    "절도",
+    "모험"
+   ],
+   "age_band": "10+",
+   "genre_norm": "소년 추리",
+   "est_cefr": "B1"
+  },
+  {
+   "id": "85c45dc4-262f-46e7-acdd-5d8f64562960",
+   "source": "standard_ebooks",
+   "title": "Up from Slavery",
+   "author": "Booker T. Washington",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "노예에서 교육자가 된 워싱턴의 회고.",
+   "themes": [
+    "노예제",
+    "교육",
+    "자수성가"
+   ],
+   "age_band": "14+",
+   "genre_norm": "자서전",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "85f01d16-720b-40ce-a46c-0a79fa7a6945",
+   "source": "standard_ebooks",
+   "title": "The League of the Scarlet Pimpernel",
+   "author": "Baroness Orczy",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "핌퍼넬 동맹의 구출 단편.",
+   "themes": [
+    "혁명",
+    "구출",
+    "영웅"
+   ],
+   "age_band": "14+",
+   "genre_norm": "역사 단편집",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "85ff9eb8-f4fb-4ed1-82a5-2f7733dbb6a2",
+   "source": "standard_ebooks",
+   "title": "The House on the Cliff",
+   "author": "Franklin W. Dixon",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "하디 보이즈의 밀수 사건.",
+   "themes": [
+    "추리",
+    "밀수",
+    "모험"
+   ],
+   "age_band": "10+",
+   "genre_norm": "소년 추리",
+   "est_cefr": "B1"
+  },
+  {
+   "id": "86157da2-194f-442c-be51-3a03191d4dd1",
+   "source": "standard_ebooks",
+   "title": "Short Fiction",
+   "author": "Gustave Flaubert",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "「세 가지 이야기」 등 프랑스 단편 (번역).",
+   "themes": [
+    "신앙",
+    "예술",
+    "운명"
+   ],
+   "age_band": "16+",
+   "genre_norm": "단편집",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "864f4d12-43e5-4838-a9bb-3dd7e35fa010",
+   "source": "standard_ebooks",
+   "title": "Evelina",
+   "author": "Fanny Burney",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "사교계에 입문한 처녀의 좌충우돌 (18세기).",
+   "themes": [
+    "사교계",
+    "성장",
+    "사랑"
+   ],
+   "age_band": "15+",
+   "genre_norm": "서간체 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "865f4f94-9d45-4920-8c39-f2e642206d24",
+   "source": "librivox",
+   "title": "Discourse on the Method of Rightly Conducting One’s Reason and of Seeking Truth",
+   "author": "René Descartes",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "The Discourse on Method is best known as the source of the famous quotation “cogito ergo sum”, “I think, therefore I am.” …. It is a method which gives a solid platform from which all modern natural sciences could evolve. With this work, the idea of skepticism was revived from the ancients such as Sextus Empiricus and modified to account for a truth that Descartes found to be incontrovertible. Des",
+   "synopsis_ko": "데카르트의 \"방법서설\" — \"cogito ergo sum\" (나는 생각한다 고로 존재한다) 의 원천. 모든 것을 의심하는 회의에서 출발해 근대 자연과학의 견고한 토대를 마련.",
+   "themes": [
+    "철학",
+    "데카르트",
+    "회의",
+    "근대"
+   ],
+   "age_band": "17+",
+   "genre_norm": "철학",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "866910ac-a6f1-49b0-9043-75faefee36f6",
+   "source": "standard_ebooks",
+   "title": "Human Nature and Conduct",
+   "author": "John Dewey",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "습관과 도덕을 다룬 듀이의 사회심리학.",
+   "themes": [
+    "윤리",
+    "습관",
+    "심리"
+   ],
+   "age_band": "18+",
+   "genre_norm": "철학",
+   "est_cefr": "C2"
+  },
+  {
+   "id": "867719ff-43c3-4114-95cb-a9d5327e7420",
+   "source": "gutenberg",
+   "title": "Cranford",
+   "author": "Elizabeth Cleghorn Gaskell",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "영국 시골 마을 크랜포드 중년 여성들의 잔잔한 일상과 공동체를 그린 19세기 소설.",
+   "themes": [
+    "여성",
+    "공동체",
+    "계급",
+    "일상"
+   ],
+   "age_band": "13+",
+   "genre_norm": "사실주의 소설",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "867e5d16-95d7-4029-873d-fe8e6a2277ee",
+   "source": "standard_ebooks",
+   "title": "The Demi-Gods",
+   "author": "James Stephens",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "천사들과 동행하는 아일랜드 우화.",
+   "themes": [
+    "환상",
+    "아일랜드",
+    "철학"
+   ],
+   "age_band": "14+",
+   "genre_norm": "환상 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "868c4c4b-61e0-428b-a1d1-c837bae120ec",
+   "source": "storyweaver",
+   "title": "How Many?",
+   "author": "Sudeshna Shome Ghosh",
+   "year": null,
+   "genre": "Level 1",
+   "subjects": [
+    "storyweaver",
+    "picture-book",
+    "level-1"
+   ],
+   "description": null,
+   "synopsis_ko": "기어가는 달팽이, 팔랑이는 나비, 진흙 속 돼지들. 이 책엔 동물이 아주 많고 계속 늘어나요. 모두 셀 수 있나요? 덧셈을 다룬 쉬운 그림책.",
+   "themes": [
+    "수 세기·덧셈",
+    "동물",
+    "자연"
+   ],
+   "age_band": "4+",
+   "genre_norm": "STEM 그림책 (수·덧셈)",
+   "est_cefr": "A1"
+  },
+  {
+   "id": "8692d194-f6e3-4f64-9b28-914aef7d74f7",
+   "source": "standard_ebooks",
+   "title": "Melmoth the Wanderer",
+   "author": "Charles Robert Maturin",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "영혼을 판 방랑자의 액자식 공포.",
+   "themes": [
+    "악마",
+    "영혼",
+    "공포"
+   ],
+   "age_band": "17+",
+   "genre_norm": "고딕 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "86940faf-01fc-477a-adf8-cdab2566cf1a",
+   "source": "wikibooks",
+   "title": "Foundational Observations: Open Scholarship Policy Observatory, 2017-2020",
+   "author": "Wikibooks contributors",
+   "year": null,
+   "genre": "Subject:Humanities",
+   "subjects": [
+    "Subject:Humanities"
+   ],
+   "description": null,
+   "synopsis_ko": "캐나다 오픈 사이언스 정책 관측소가 2017-2020 사이 발표한 17편의 정책 관찰 보고서를 묶은 학술 자료. 오픈 액세스·연구 데이터 공유·학술 출판 정책을 다룬다.",
+   "themes": [
+    "학술 정책",
+    "오픈 사이언스",
+    "출판",
+    "캐나다"
+   ],
+   "age_band": "18+",
+   "genre_norm": "학술/정책 보고서",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "86ddadbd-4d61-4103-a457-b617f28493bd",
+   "source": "standard_ebooks",
+   "title": "The Inspector General",
+   "author": "Nikolai Gogol",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "가짜 감찰관에 농락당하는 관리들 (번역).",
+   "themes": [
+    "풍자",
+    "부패",
+    "관료"
+   ],
+   "age_band": "15+",
+   "genre_norm": "풍자 희곡",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "8703bb26-a317-4ebe-8937-2598a262e32c",
+   "source": "standard_ebooks",
+   "title": "Poetry",
+   "author": "Frances Ellen Watkins Harper",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "19세기 흑인 여성 시인 하퍼 시선.",
+   "themes": [
+    "인종",
+    "신앙",
+    "여성"
+   ],
+   "age_band": "14+",
+   "genre_norm": "시집",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "87117e30-78b1-4296-89d5-8657ad09d324",
+   "source": "standard_ebooks",
+   "title": "Gitanjali",
+   "author": "Rabindranath Tagore",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "신에게 바치는 서정시 모음 (번역·노벨상).",
+   "themes": [
+    "신앙",
+    "서정",
+    "영성"
+   ],
+   "age_band": "14+",
+   "genre_norm": "종교 시집",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "8723dad1-cc54-4caf-92f6-01deb4bd1b29",
+   "source": "standard_ebooks",
+   "title": "An Enquiry Concerning Human Understanding",
+   "author": "David Hume",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "흄의 경험론 인식론 고전.",
+   "themes": [
+    "인식론",
+    "경험",
+    "회의"
+   ],
+   "age_band": "18+",
+   "genre_norm": "철학",
+   "est_cefr": "C2"
+  },
+  {
+   "id": "877cdc4a-418b-48d4-b564-c59eec46d7ea",
+   "source": "librivox",
+   "title": "Fifteen Thousand Useful Phrases",
+   "author": "Grenville Kleiser",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "A Practical Handbook of Pertinent Expressions, Striking Similes, Literary, Commercial, Conversational, and Oratorical Terms, for the Embellishment of Speech and Literature, and The Improvement of the Vocabulary of Those Persons Who Read, Write, and Speak English Alt-BC: Lucy Burgoyne",
+   "synopsis_ko": "15,000개의 유용한 영어 표현·비유·문학·대화·연설 어구 모음.",
+   "themes": [
+    "어휘",
+    "표현",
+    "연설",
+    "참고서"
+   ],
+   "age_band": "15+",
+   "genre_norm": "어휘 안내서",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "87b6afce-e398-437a-86f2-16608a1f5792",
+   "source": "standard_ebooks",
+   "title": "Sunshine Sketches of a Little Town",
+   "author": "Stephen Leacock",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "캐나다 소도시를 정겹게 풍자한 스케치.",
+   "themes": [
+    "풍자",
+    "소도시",
+    "캐나다"
+   ],
+   "age_band": "14+",
+   "genre_norm": "코믹 소설",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "87cb0ef1-6cbf-4a5e-881b-68f903ff7af5",
+   "source": "standard_ebooks",
+   "title": "Anne of Green Gables",
+   "author": "L. M. Montgomery",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "입양된 빨간머리 앤의 성장.",
+   "themes": [
+    "성장",
+    "상상",
+    "가족"
+   ],
+   "age_band": "10+",
+   "genre_norm": "성장 소설",
+   "est_cefr": "B1"
+  },
+  {
+   "id": "87f3aa9a-d069-4cf9-a090-e5fdd942fb2a",
+   "source": "standard_ebooks",
+   "title": "Short Fiction",
+   "author": "Herman Melville",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "「필경사 바틀비」 등 미국 단편.",
+   "themes": [
+    "소외",
+    "노동",
+    "바다"
+   ],
+   "age_band": "16+",
+   "genre_norm": "단편집",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "87f4eec8-548e-4022-916f-19679516d2ba",
+   "source": "standard_ebooks",
+   "title": "Catriona",
+   "author": "Robert Louis Stevenson",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "「유괴」 속편, 스코틀랜드 모험.",
+   "themes": [
+    "모험",
+    "스코틀랜드",
+    "사랑"
+   ],
+   "age_band": "14+",
+   "genre_norm": "역사 모험",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "88248fcd-0293-41d2-bab0-1fd854309fc5",
+   "source": "standard_ebooks",
+   "title": "The Alchemist",
+   "author": "Ben Jonson",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "연금술 사기를 다룬 17세기 희극.",
+   "themes": [
+    "사기",
+    "탐욕",
+    "풍자"
+   ],
+   "age_band": "16+",
+   "genre_norm": "풍자 희극",
+   "est_cefr": "C2"
+  },
+  {
+   "id": "882f7599-91de-41ed-a8fc-28462b8e86e6",
+   "source": "standard_ebooks",
+   "title": "Old Indian Legends",
+   "author": "Zitkála-Šá",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "수족 원주민 구전 설화 모음.",
+   "themes": [
+    "설화",
+    "원주민",
+    "교훈"
+   ],
+   "age_band": "10+",
+   "genre_norm": "설화집",
+   "est_cefr": "B1"
+  },
+  {
+   "id": "883d2caf-a57f-4e8a-83b8-798e00003dcb",
+   "source": "standard_ebooks",
+   "title": "On a Pincushion",
+   "author": "Mary De Morgan",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "빅토리아 창작 동화 모음.",
+   "themes": [
+    "동화",
+    "환상",
+    "교훈"
+   ],
+   "age_band": "8+",
+   "genre_norm": "동화집",
+   "est_cefr": "B1"
+  },
+  {
+   "id": "88560d74-d9a0-44b9-a156-4f542f0a6ab9",
+   "source": "standard_ebooks",
+   "title": "The Conjure Woman",
+   "author": "Charles W. Chesnutt",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "남부 흑인 민담을 액자식으로 그린 단편.",
+   "themes": [
+    "인종",
+    "민담",
+    "남부"
+   ],
+   "age_band": "15+",
+   "genre_norm": "단편집",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "88718a48-4ef2-4a4d-b068-bcd3a6bf8965",
+   "source": "standard_ebooks",
+   "title": "The Warden",
+   "author": "Anthony Trollope",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "양심에 시달리는 자선원 원장 (바셋셔 1부).",
+   "themes": [
+    "양심",
+    "명예",
+    "성직"
+   ],
+   "age_band": "15+",
+   "genre_norm": "사회 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "88810ebb-0a63-494b-b737-b90af53a405e",
+   "source": "standard_ebooks",
+   "title": "Calvary",
+   "author": "Octave Mirbeau",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "환멸과 사랑을 그린 미르보 소설 (번역).",
+   "themes": [
+    "환멸",
+    "사랑",
+    "전쟁"
+   ],
+   "age_band": "16+",
+   "genre_norm": "사실주의 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "88adfecf-6a45-48a6-9392-5bc2d360b258",
+   "source": "standard_ebooks",
+   "title": "Murder in the Maze",
+   "author": "J. J. Connington",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "미로 정원의 쌍둥이 살인.",
+   "themes": [
+    "추리",
+    "미로",
+    "쌍둥이"
+   ],
+   "age_band": "15+",
+   "genre_norm": "추리 소설",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "88b1fc83-fcce-4757-8268-9eee715084cf",
+   "source": "librivox",
+   "title": "Bible (KJV) NT 01: The Sermon On the Mount, Matthew 5-7",
+   "author": "King James Version (KJV)",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "The Sermon On The Mount is one of the teachings in the ministry of Jesus Christ. In The Sermon On The Mount is found many sayings and important precepts held by Christian churches, sayings such as The Beatitudes, The Lord's Prayer, and other teachings about forgiveness, giving, and the \"Golden Rule\" about doing unto others as you would have them do unto you. Men such as Tolstoy and Gandhi found sp",
+   "synopsis_ko": "산상수훈 (마태복음 5~7장 KJV). 팔복·주기도문·황금률 등 예수 가르침의 핵심. 톨스토이·간디도 깊이 영향받음.",
+   "themes": [
+    "성경",
+    "산상수훈",
+    "마태",
+    "윤리"
+   ],
+   "age_band": "12+",
+   "genre_norm": "종교/성경",
+   "est_cefr": "B2"
+  }
+ ]
+}

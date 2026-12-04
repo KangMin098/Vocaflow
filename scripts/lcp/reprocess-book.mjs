@@ -49,6 +49,11 @@ const {
   ingestFromOpenStax,
   ingestFromSimpleWikipedia,
   ingestFromLit2Go,
+  ingestFromStoryWeaver,
+  ingestFromGdl,
+  ingestFromBookDash,
+  ingestFromBloom,
+  mergeAttributionMetadata,
   normalizeBook,
   segmentBook,
   analyzeBook,
@@ -71,11 +76,15 @@ const INGEST = {
   openstax: ingestFromOpenStax,
   simple_wikipedia: ingestFromSimpleWikipedia,
   lit2go: ingestFromLit2Go,
+  storyweaver: ingestFromStoryWeaver,
+  gdl: ingestFromGdl,
+  book_dash: ingestFromBookDash,
+  bloom: ingestFromBloom, // BLOOM_API_KEY 없으면 명확한 오류
 }
 
 const { data: book, error: bErr } = await db
   .from('library_books')
-  .select('id, source, source_id, title, status')
+  .select('id, source, source_id, title, status, cefr_level')
   .eq('id', bookId)
   .single()
 if (bErr || !book) {
@@ -134,9 +143,19 @@ const { error: upErr } = await db
     source_fetched_at: pipeline.bookSourceFetchedAt(raw),
     status: 'ready',
     status_message: null,
+    // 비어 있을 때만 채운다(새로 적재한 책) — 있으면 보존. 비면 enroll_library_book 이 'invalid cefr_level' 로 막는다.
+    ...(book.cefr_level ? {} : { cefr_level: result.cefr_level, cefr_confidence: result.cefr_confidence }),
   })
   .eq('id', bookId)
 if (upErr) { console.error('meta update failed:', upErr.message); process.exit(1) }
+
+// 그림책 소스 표기 — curation_metadata.attribution 키 하나만 더한다(기존 키 보존)
+if (raw.attribution) {
+  const { data: cm } = await db.from('library_books').select('curation_metadata').eq('id', bookId).single()
+  const merged = mergeAttributionMetadata(cm?.curation_metadata, raw)
+  const { error } = merged ? await db.from('library_books').update({ curation_metadata: merged }).eq('id', bookId) : { error: null }
+  console.log(`[attribution] ${error ? 'ERR ' + error.message : 'ok'}`)
+}
 
 // 난이도/커버리지 재산정 + lemma backfill (best-effort)
 for (const fn of ['backfill_book_lemmas', 'compute_book_vrl', 'compute_book_chapter_v_levels', 'compute_book_cefrj', 'compute_book_coverage']) {

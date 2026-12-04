@@ -1,0 +1,1358 @@
+{
+  "chunk": 9,
+  "exported_at": "2026-12-04T03:08:22.152Z",
+  "groups": [
+    {
+      "author": "Jack Black",
+      "books": [
+        {
+          "id": "8f18d362-e731-461e-b285-9f3449f680fa",
+          "title": "You Can’t Win",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "jack-black/you-cant-win",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Jack London",
+      "books": [
+        {
+          "id": "0c4095aa-f3c5-45e6-9671-25916198c60a",
+          "title": "Before Adam",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "jack-london/before-adam",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "18897688-aed0-41f0-a79a-6088133f4145",
+          "title": "The Son of the Wolf",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "jack-london/the-son-of-the-wolf",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "24da3040-10f3-4bbc-a712-f5f63c9bedb3",
+          "title": "White Fang",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "jack-london/white-fang",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "4f354957-8dc0-48f5-9446-66fe7a956d2d",
+          "title": "The Call of the Wild",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "jack-london/the-call-of-the-wild",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "6f7d7c1a-f206-4b50-ac3f-aaaa96a9f1b0",
+          "title": "Lost Face",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "jack-london/lost-face",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "a31fe0c0-ccb7-448f-bc5e-b5778243fb83",
+          "title": "The Iron Heel",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "jack-london/the-iron-heel",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "af3b0c0c-ef72-494a-a24a-4a5e64846986",
+          "title": "The Sea-Wolf",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "jack-london/the-sea-wolf",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "bb0a9a43-6be9-474f-8442-48abc2f247ab",
+          "title": "Martin Eden",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "jack-london/martin-eden",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "f87d5c81-53f1-44a1-96fe-20375cd3d0a3",
+          "title": "When God Laughs",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "jack-london/when-god-laughs",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Jacob & Wilhelm Grimm",
+      "books": [
+        {
+          "id": "29672797-1843-4aa1-9fe7-7c47cb97040b",
+          "title": "Märchen (Index aller Märchen)",
+          "status": "done",
+          "source": "librivox",
+          "source_id": "66",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": 1863,
+          "need_author": false,
+          "translation_signals": [
+            "known_non_english_author"
+          ],
+          "contributor_candidates": []
+        },
+        {
+          "id": "82f5f14d-14f5-48bf-9804-01faa607e798",
+          "title": "Personal Collection of Short Tales compiled by Carmie",
+          "status": "done",
+          "source": "librivox",
+          "source_id": "637",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": 1863,
+          "need_author": false,
+          "translation_signals": [
+            "known_non_english_author"
+          ],
+          "contributor_candidates": []
+        },
+        {
+          "id": "fb7b29b7-555a-454c-8d2b-e96d6e4588b4",
+          "title": "Märchen 1",
+          "status": "done",
+          "source": "librivox",
+          "source_id": "445",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": 1863,
+          "need_author": false,
+          "translation_signals": [
+            "known_non_english_author"
+          ],
+          "contributor_candidates": []
+        },
+        {
+          "id": "fbece48e-644c-407c-9308-9e2c15ae1467",
+          "title": "Märchen 2",
+          "status": "done",
+          "source": "librivox",
+          "source_id": "444",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": 1863,
+          "need_author": false,
+          "translation_signals": [
+            "known_non_english_author"
+          ],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Jacob Grimm",
+      "books": [
+        {
+          "id": "21ca866a-1a24-4bde-963c-310f5960ba35",
+          "title": "Household Tales",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "jacob-grimm_wilhelm-grimm/household-tales/margaret-hunt",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug",
+            "known_non_english_author"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "margaret-hunt",
+              "name": "Margaret Hunt"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "Jacob Riis",
+      "books": [
+        {
+          "id": "d20f163a-47e1-4385-986d-153b064bc2da",
+          "title": "How the Other Half Lives",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "jacob-riis/how-the-other-half-lives",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "James Branch Cabell",
+      "books": [
+        {
+          "id": "1738aaec-441a-4540-bff3-ce2eb1d01e13",
+          "title": "The Cords of Vanity",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "james-branch-cabell/the-cords-of-vanity",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "290520df-1056-4827-9b51-7834c0d0048d",
+          "title": "Figures of Earth",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "james-branch-cabell/figures-of-earth",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "6c31a1ea-025d-4ab9-b503-95650dfab061",
+          "title": "Jurgen",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "james-branch-cabell/jurgen",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "8e6ab165-719f-4c44-ab32-ad0aefaf80a2",
+          "title": "Chivalry",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "james-branch-cabell/chivalry",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "bf6541a7-931d-42b5-a146-def8a17c62ce",
+          "title": "Domnei",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "james-branch-cabell/domnei",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "f3204bd1-a792-4f4f-bdd4-9142847887d0",
+          "title": "The Cream of the Jest",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "james-branch-cabell/the-cream-of-the-jest",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "James De Mille",
+      "books": [
+        {
+          "id": "ed93cbf7-1f0c-4fc9-9209-0c18b420ff7a",
+          "title": "A Strange Manuscript Found in a Copper Cylinder",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "james-de-mille/a-strange-manuscript-found-in-a-copper-cylinder",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "James Fenimore Cooper",
+      "books": [
+        {
+          "id": "7eedc43d-9ef0-4af8-beee-6f2dc313835f",
+          "title": "The Last of the Mohicans",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "james-fenimore-cooper/the-last-of-the-mohicans",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "James Hogg",
+      "books": [
+        {
+          "id": "6166997c-162c-4df7-b073-c7cdd8506683",
+          "title": "The Private Memoirs and Confessions of a Justified Sinner",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "james-hogg/the-private-memoirs-and-confessions-of-a-justified-sinner",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "James Joyce",
+      "books": [
+        {
+          "id": "0348bc72-d485-475c-82e0-5f238242c9b4",
+          "title": "Poetry",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "james-joyce/poetry",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "086b71da-7ec3-4998-8b54-f5c1a50ea7de",
+          "title": "Dubliners",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "james-joyce/dubliners",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "30d6b80b-e270-4d31-ab93-fc3fee870a5a",
+          "title": "Ulysses",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "james-joyce/ulysses",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "d96313f7-6006-4bce-8eae-a3ce2a247814",
+          "title": "A Portrait of the Artist as a Young Man",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "james-joyce/a-portrait-of-the-artist-as-a-young-man",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "e9bba7a6-bdd4-434d-9005-1efc9d00cbd1",
+          "title": "Exiles",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "james-joyce/exiles",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "James McIntyre",
+      "books": [
+        {
+          "id": "66009492-4d18-424d-ab5c-a51edc19e0ac",
+          "title": "Poetry",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "james-mcintyre/poetry",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "James Stephens",
+      "books": [
+        {
+          "id": "16591700-e6d9-4e1c-b3a4-af436e186001",
+          "title": "Mary, Mary",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "james-stephens/mary-mary",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "3caa8e88-cc5f-4173-90e5-ffa9e79943c0",
+          "title": "Irish Fairy Tales",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "james-stephens/irish-fairy-tales",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "3ebda46c-b7e9-48a7-9051-fc762cf90f33",
+          "title": "The Crock of Gold",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "james-stephens/the-crock-of-gold",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "867e5d16-95d7-4029-873d-fe8e6a2277ee",
+          "title": "The Demi-Gods",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "james-stephens/the-demi-gods",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "James Weldon Johnson",
+      "books": [
+        {
+          "id": "1605a581-e797-4ced-b940-72b1fb4d6db4",
+          "title": "The Autobiography of an Ex-Colored Man",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "james-weldon-johnson/the-autobiography-of-an-ex-colored-man",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "fc666be8-5953-4ad9-9a35-0ba9b6979587",
+          "title": "Poetry",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "james-weldon-johnson/poetry",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Jane Addams",
+      "books": [
+        {
+          "id": "5447db93-4343-48d9-bf49-1ee6f4811115",
+          "title": "Democracy and Social Ethics",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "jane-addams/democracy-and-social-ethics",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "baa666e8-a78e-48bf-a4ad-e3d541d680c7",
+          "title": "Twenty Years at Hull House",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "jane-addams/twenty-years-at-hull-house",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Jane Austen",
+      "books": [
+        {
+          "id": "13664c6a-dec7-4a3e-8194-98e2625541f0",
+          "title": "Sense and Sensibility",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "jane-austen/sense-and-sensibility",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "13fa2428-cd4f-484c-b66b-0b7d646d2e62",
+          "title": "Pride and Prejudice",
+          "status": "done",
+          "source": "gutenberg",
+          "source_id": "1342",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "376d4b50-b7fc-4ebc-afb6-767c512169d4",
+          "title": "Mansfield Park",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "jane-austen/mansfield-park",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "83462538-5701-47eb-9518-28c7d968ae48",
+          "title": "Persuasion",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "jane-austen/persuasion",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "c7ed8752-d39f-4695-a8c9-1925b91fcbcd",
+          "title": "Pride and Prejudice",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "jane-austen/pride-and-prejudice",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "c94f78a7-085d-4005-af54-91e6b42b3007",
+          "title": "Northanger Abbey",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "jane-austen/northanger-abbey",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "d69f4091-9931-4080-a162-c8f81647380b",
+          "title": "Emma",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "jane-austen/emma",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Jean Grave",
+      "books": [
+        {
+          "id": "cd485d55-2056-4ee1-a01a-7cf94c6b4f8a",
+          "title": "Moribund Society and Anarchy",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "jean-grave/moribund-society-and-anarchy/voltairine-de-cleyre",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "voltairine-de-cleyre",
+              "name": "Voltairine De Cleyre"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "Jean Toomer",
+      "books": [
+        {
+          "id": "e29ae51d-8858-4c4e-8c3a-cdf693662663",
+          "title": "Cane",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "jean-toomer/cane",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Jean-Jacques Rousseau",
+      "books": [
+        {
+          "id": "42aab076-2496-4fdb-9b7b-4f88c4e836f4",
+          "title": "The Social Contract",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "jean-jacques-rousseau/the-social-contract/g-d-h-cole",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug",
+            "known_non_english_author"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "g-d-h-cole",
+              "name": "G. D. H. Cole"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "Jerome K. Jerome",
+      "books": [
+        {
+          "id": "680dc150-ac56-45a4-8b93-0204b01196d3",
+          "title": "Three Men in a Boat",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "jerome-k-jerome/three-men-in-a-boat",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Jerry Bonnell",
+      "books": [
+        {
+          "id": "67165f42-df9d-446f-a983-ebafbcc324d2",
+          "title": "Golden mean to 5000 digits",
+          "status": "done",
+          "source": "librivox",
+          "source_id": "127",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Jessie Redmon Fauset",
+      "books": [
+        {
+          "id": "bfb71802-29f2-413f-8bfe-cabf15e1efe2",
+          "title": "Plum Bun",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "jessie-redmon-fauset/plum-bun",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "e1f78910-d129-4ad3-bdae-15308b7962c4",
+          "title": "There Is Confusion",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "jessie-redmon-fauset/there-is-confusion",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Joel Barlow",
+      "books": [
+        {
+          "id": "256a1c54-1c27-4039-b4e9-88c453599983",
+          "title": "The Columbiad",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "joel-barlow/the-columbiad",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Johann David Wyss",
+      "books": [
+        {
+          "id": "fd6abdca-16c8-44f5-818c-2ed92de9ffcf",
+          "title": "The Swiss Family Robinson",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "johann-david-wyss/the-swiss-family-robinson/mary-jane-godwin_william-godwin",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "mary-jane-godwin",
+              "name": "Mary Jane Godwin"
+            },
+            {
+              "slug": "william-godwin",
+              "name": "William Godwin"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "Johann Wolfgang von Goethe",
+      "books": [
+        {
+          "id": "62d29b85-0e16-4c83-be56-a9dd57cd5668",
+          "title": "Leiden des jungen Werther",
+          "status": "done",
+          "source": "librivox",
+          "source_id": "182",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": 1832,
+          "need_author": false,
+          "translation_signals": [
+            "known_non_english_author"
+          ],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Johanna Spyri",
+      "books": [
+        {
+          "id": "d1d19305-5911-46b5-971a-1f920b91944a",
+          "title": "Heidi",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "johanna-spyri/heidi/elisabeth-p-stork",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug",
+            "known_non_english_author"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "elisabeth-p-stork",
+              "name": "Elisabeth P. Stork"
+            }
+          ]
+        },
+        {
+          "id": "e0351da3-7605-47d0-8ce0-5e1168e3be5f",
+          "title": "Cornelli",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "johanna-spyri/cornelli/elisabeth-p-stork",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug",
+            "known_non_english_author"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "elisabeth-p-stork",
+              "name": "Elisabeth P. Stork"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "John A. Lomax",
+      "books": [
+        {
+          "id": "293c340e-f4e7-450c-af80-ee1ed8793066",
+          "title": "Songs of the Cattle Trail and Cow Camp",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "john-a-lomax/songs-of-the-cattle-trail-and-cow-camp",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "John Buchan",
+      "books": [
+        {
+          "id": "121020d8-99f5-4d1b-9954-ddaaba56b19f",
+          "title": "The Courts of the Morning",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "john-buchan/the-courts-of-the-morning",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "239982cf-f70f-4a3f-b280-cb6dea332e2e",
+          "title": "The Powerhouse",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "john-buchan/the-powerhouse",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "6a0c8da6-103e-4ecb-95de-44878b021fb3",
+          "title": "Mr. Standfast",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "john-buchan/mr-standfast",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "83bf49af-254b-48e3-881e-a416bdcb5da5",
+          "title": "Greenmantle",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "john-buchan/greenmantle",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "9c85b479-2a1f-4124-8681-df47326512d2",
+          "title": "Huntingtower",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "john-buchan/huntingtower",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "bf057c5f-961f-4f75-a63a-1bb193ca2435",
+          "title": "The Three Hostages",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "john-buchan/the-three-hostages",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "c557bd6f-47fc-4912-ad91-cdefcc9cf047",
+          "title": "Midwinter",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "john-buchan/midwinter",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "e7818f61-d797-4d8b-921a-63cef9adf503",
+          "title": "The Thirty-Nine Steps",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "john-buchan/the-thirty-nine-steps",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "John Bunyan",
+      "books": [
+        {
+          "id": "d7ea3a20-1adc-4c6b-9ad2-37dd39db1e2f",
+          "title": "The Pilgrim’s Progress",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "john-bunyan/the-pilgrims-progress",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "John Cowper Powys",
+      "books": [
+        {
+          "id": "8a440a2d-5f38-4d8c-8432-933249702f05",
+          "title": "Wolf Solent",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "john-cowper-powys/wolf-solent",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "John Dewey",
+      "books": [
+        {
+          "id": "866910ac-a6f1-49b0-9043-75faefee36f6",
+          "title": "Human Nature and Conduct",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "john-dewey/human-nature-and-conduct",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "94658195-24c9-4ca9-9b3e-ca9cffd93cb6",
+          "title": "Democracy and Education",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "john-dewey/democracy-and-education",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "e801d03d-1c91-4765-ae2e-ac7b5a7737f7",
+          "title": "The Public and Its Problems",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "john-dewey/the-public-and-its-problems",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "John Dos Passos",
+      "books": [
+        {
+          "id": "aa9e7ffb-650b-44ae-9e23-fc9b2bfdd232",
+          "title": "Manhattan Transfer",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "john-dos-passos/manhattan-transfer",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "John G. Neihardt",
+      "books": [
+        {
+          "id": "f149a693-7972-4357-a9a9-a8f0cc51669e",
+          "title": "A Cycle of the West",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "john-g-neihardt/a-cycle-of-the-west",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "John Galsworthy",
+      "books": [
+        {
+          "id": "4eb095ee-1336-4001-82b5-80de5c9027bf",
+          "title": "The Forsyte Saga",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "john-galsworthy/the-forsyte-saga",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "John Henry Newman",
+      "books": [
+        {
+          "id": "008edccd-dabe-4ec9-8045-025fecdeeb44",
+          "title": "Verses on Various Occasions",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "john-henry-newman/verses-on-various-occasions",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "John Keats",
+      "books": [
+        {
+          "id": "aa994a7e-ed51-445e-b342-9dc9de1d08b2",
+          "title": "Poetry",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "john-keats/poetry",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "John Locke",
+      "books": [
+        {
+          "id": "060e2282-04ac-4408-9506-3e7137c8ac26",
+          "title": "Some Thoughts Concerning Education",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "john-locke/some-thoughts-concerning-education",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "cf56a24d-5e99-430b-aab1-1053b128cb51",
+          "title": "Two Treatises of Government",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "john-locke/two-treatises-of-government",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "John Maynard Keynes",
+      "books": [
+        {
+          "id": "c1ffd649-5817-40a4-b968-fa0d7d3335db",
+          "title": "The Economic Consequences of the Peace",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "john-maynard-keynes/the-economic-consequences-of-the-peace",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "John Meade Falkner",
+      "books": [
+        {
+          "id": "78b45879-405b-4649-804e-321d90ba52e8",
+          "title": "The Nebuly Coat",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "john-meade-falkner/the-nebuly-coat",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "f50ac697-e0f5-406d-90e1-181573c2da12",
+          "title": "Moonfleet",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "john-meade-falkner/moonfleet",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "John Milton",
+      "books": [
+        {
+          "id": "66820fcd-c100-4049-8d35-28c2f2616826",
+          "title": "Paradise Lost",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "john-milton/paradise-lost",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "John Muir",
+      "books": [
+        {
+          "id": "6131d801-8d78-4295-bf17-7d8fa4a2dc91",
+          "title": "My First Summer in the Sierra",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "john-muir/my-first-summer-in-the-sierra",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1169 @@
+{
+ "chunk": 26,
+ "count": 60,
+ "items": [
+  {
+   "id": "c94f78a7-085d-4005-af54-91e6b42b3007",
+   "source": "standard_ebooks",
+   "title": "Northanger Abbey",
+   "author": "Jane Austen",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "고딕 소설에 빠진 처녀의 성장.",
+   "themes": [
+    "풍자",
+    "사랑",
+    "상상"
+   ],
+   "age_band": "13+",
+   "genre_norm": "풍자 로맨스",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "c94f9e9b-cce4-456f-bb2a-176893543e58",
+   "source": "librivox",
+   "title": "Aesop's Fables, Volume 08 (Fables 176-200)",
+   "author": "Aesop",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "Dating back to the 6th century BC, Aesop's Fables tell universal truths through the use of simple allegories that are easily understood. Though almost nothing is known of Aesop himself, and some scholars question whether he existed at all, these stories stand as timeless classics known in almost every culture in the world. This is volume 8 of 12. (Summary by Chip)",
+   "synopsis_ko": "이솝 우화 12권 중 8권 — Fable 176~200.",
+   "themes": [
+    "우화",
+    "도덕",
+    "동물",
+    "이솝"
+   ],
+   "age_band": "7+",
+   "genre_norm": "우화집",
+   "est_cefr": "B1"
+  },
+  {
+   "id": "c9f793d2-42fc-48dc-9f82-35688544fe4c",
+   "source": "standard_ebooks",
+   "title": "The White Feather",
+   "author": "P. G. Wodehouse",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "겁쟁이 누명을 벗으려는 소년.",
+   "themes": [
+    "학교",
+    "용기",
+    "권투"
+   ],
+   "age_band": "12+",
+   "genre_norm": "학교 소설",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "c9f9e477-ea80-4281-820e-774d8bfcdce5",
+   "source": "librivox",
+   "title": "Song (Donne version)",
+   "author": "John Donne",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "LibriVox volunteers bring you seven different readings of the short poem Song by John Donne, a weekly poetry project. Song is a bitter little poem on the falsity of women: search the world for ages, see mythical wonders, but you’ll not find a true woman. Deep hurt is the bane of the loving heart. (Summary by Peter Yearsley)",
+   "synopsis_ko": "John Donne 의 짧은 시 \"Song\" — 7명 낭독. 여인의 정조에 관한 쓰라린 풍자.",
+   "themes": [
+    "시",
+    "metaphysical",
+    "풍자",
+    "Donne"
+   ],
+   "age_band": "13+",
+   "genre_norm": "시/단편",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "cac95dd3-0d17-44dc-95ea-f2dbd9b633a9",
+   "source": "standard_ebooks",
+   "title": "In the Midst of Life",
+   "author": "Ambrose Bierce",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "남북전쟁·괴기 단편 모음.",
+   "themes": [
+    "전쟁",
+    "죽음",
+    "공포"
+   ],
+   "age_band": "16+",
+   "genre_norm": "전쟁 단편집",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "cafeedb3-dd56-4072-996a-95f55cae1dc7",
+   "source": "standard_ebooks",
+   "title": "Star Hunter",
+   "author": "Andre Norton",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "정글 행성의 음모를 다룬 SF.",
+   "themes": [
+    "SF",
+    "행성",
+    "음모"
+   ],
+   "age_band": "13+",
+   "genre_norm": "SF",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "cb092002-15df-4a8e-801d-9d1b12888ef4",
+   "source": "standard_ebooks",
+   "title": "Dangerous Ages",
+   "author": "Rose Macaulay",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "여러 세대 여성들의 삶을 그린 소설.",
+   "themes": [
+    "여성",
+    "세대",
+    "나이"
+   ],
+   "age_band": "16+",
+   "genre_norm": "소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "cb2439ce-0dd5-452e-a460-518cb2c6450e",
+   "source": "librivox",
+   "title": "Andersen's Fairy Tales",
+   "author": "Hans Christian Andersen",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "A collection of eighteen fairy tales - some popular, some lesser known - by famous Danish author H.C. Andersen. (Summary by Gesine)",
+   "synopsis_ko": "덴마크 작가 안데르센의 인기 + 덜 알려진 18편의 동화 모음. 인어공주·미운 오리 새끼·성냥팔이 소녀 등 유아부터 성인까지 즐기는 고전.",
+   "themes": [
+    "동화",
+    "안데르센",
+    "북유럽",
+    "어린이"
+   ],
+   "age_band": "7+",
+   "genre_norm": "동화집",
+   "est_cefr": "A2"
+  },
+  {
+   "id": "cba385fe-495e-4a9a-aa46-9855d5997dd6",
+   "source": "standard_ebooks",
+   "title": "Middlemarch",
+   "author": "George Eliot",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "시골 마을 사람들의 이상과 좌절 대작.",
+   "themes": [
+    "이상",
+    "결혼",
+    "사회"
+   ],
+   "age_band": "16+",
+   "genre_norm": "사회 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "cbd42c28-7332-4887-a933-2d59f0cfa50a",
+   "source": "standard_ebooks",
+   "title": "The Green Hat",
+   "author": "Michael Arlen",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "1920년대 자유분방한 여성의 비극.",
+   "themes": [
+    "사랑",
+    "자유",
+    "스캔들"
+   ],
+   "age_band": "17+",
+   "genre_norm": "사회 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "cbec1fc4-0666-4448-a0aa-f3e6b40c0941",
+   "source": "librivox",
+   "title": "History of England, from the Accession of James II - (Volume 1, Chapter 05)",
+   "author": "Thomas Babington Macaulay",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "This chapter of Macaulay’s History of England is concerned, for a large part, with insurrection against James II and his manoeuverings to suppress these. Argyle has been sheltering in Holland and returns to raise an army against James. Although brave and quick witted, he was no leader of men and the army became a confused rabble and were dispersed. Argyle was captured and died bravely. Monmouth ha",
+   "synopsis_ko": "Macaulay 영국사 1권 5장 — 제임스 2세에 대한 Argyle·Monmouth 반란.",
+   "themes": [
+    "영국사",
+    "반란",
+    "17세기",
+    "Macaulay"
+   ],
+   "age_band": "17+",
+   "genre_norm": "역사/학술",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "cc06ec68-f080-4610-a355-a91474e30fb0",
+   "source": "librivox",
+   "title": "Our Island Story, Part 1",
+   "author": "Henrietta Elizabeth Marshall",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "Our Island Story was first published in 1905 and became an instant classic. Beginning with the Romans and following the triumphs and foibles of the good, not so good and the downright despicable figures of history; we are treated to a dazzling montage of kings, queens, barons, knights, explorers, movers and shakers that have played a key role in the history of England. Marshall freely mixes folk t",
+   "synopsis_ko": "1905년 H. E. Marshall 의 영국사 1권 — 로마 시대부터 장미전쟁까지 약 1500년. 민담과 역사적 사실을 자유롭게 섞은 어린이용 역사 이야기.",
+   "themes": [
+    "영국사",
+    "어린이",
+    "이야기",
+    "Marshall"
+   ],
+   "age_band": "8+",
+   "genre_norm": "어린이/역사",
+   "est_cefr": "B1"
+  },
+  {
+   "id": "ccf86ac7-2b31-498b-8449-a5f2abc1ef36",
+   "source": "librivox",
+   "title": "Little Wizard Stories of Oz",
+   "author": "L. Frank Baum",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "The \"Little Wizard Stories of Oz\" are six short stories written by L. Frank Baum in 1913. By all accounts, Baum intended to finish the Oz series with \"The Emerald City of Oz,\" published in 1910. Following that, he attempted to write non-Oz books, publishing \"The Sea Fairies\" in 1911 and \"Sky Island\" in 1912. But, (as Baum himself laments in the prefaces of many of his Oz books,) his \"little tyrant",
+   "synopsis_ko": "Baum 1913년 6편 짧은 오즈 단편 — 어린 아이용 평이체.",
+   "themes": [
+    "환상",
+    "어린이",
+    "오즈",
+    "Baum"
+   ],
+   "age_band": "7+",
+   "genre_norm": "어린이/단편",
+   "est_cefr": "B1"
+  },
+  {
+   "id": "cd04f6d6-adc2-46ad-8bc6-614236627cff",
+   "source": "standard_ebooks",
+   "title": "Oedipus Rex",
+   "author": "Sophocles",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "운명에 파멸하는 오이디푸스 왕 (번역).",
+   "themes": [
+    "운명",
+    "진실",
+    "비극"
+   ],
+   "age_band": "15+",
+   "genre_norm": "그리스 비극",
+   "est_cefr": "C2"
+  },
+  {
+   "id": "cd485d55-2056-4ee1-a01a-7cf94c6b4f8a",
+   "source": "standard_ebooks",
+   "title": "Moribund Society and Anarchy",
+   "author": "Jean Grave",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "아나키즘 사회 비판 논저 (번역).",
+   "themes": [
+    "아나키즘",
+    "사회",
+    "혁명"
+   ],
+   "age_band": "18+",
+   "genre_norm": "정치 에세이",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "cd51c1dc-e2df-4a0c-a161-cc28bd581643",
+   "source": "standard_ebooks",
+   "title": "School Stories",
+   "author": "P. G. Wodehouse",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "기숙학교 소년들의 일화 모음.",
+   "themes": [
+    "학교",
+    "크리켓",
+    "우정"
+   ],
+   "age_band": "12+",
+   "genre_norm": "학교 단편집",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "cd979902-3da2-4872-82c1-c8adba16083a",
+   "source": "librivox",
+   "title": "Short Poetry Collection 004",
+   "author": "Various",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "LibriVox’s Short Poetry Collection 004: a collection of 20 public-domain poems.",
+   "synopsis_ko": "LibriVox 짧은 시 모음 4집 (20편).",
+   "themes": [
+    "시",
+    "모음",
+    "LibriVox",
+    "운문"
+   ],
+   "age_band": "12+",
+   "genre_norm": "시 모음",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "cddef198-ca49-4419-9380-814db2c932d6",
+   "source": "standard_ebooks",
+   "title": "Cup of Gold",
+   "author": "John Steinbeck",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "해적 헨리 모건을 그린 스타인벡 데뷔작.",
+   "themes": [
+    "해적",
+    "야망",
+    "환멸"
+   ],
+   "age_band": "15+",
+   "genre_norm": "역사 모험",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "cdfc6adc-e598-4d35-b5fe-1e1c7790398c",
+   "source": "standard_ebooks",
+   "title": "The Uncalled",
+   "author": "Paul Laurence Dunbar",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "목회를 강요받은 청년의 신앙 갈등.",
+   "themes": [
+    "신앙",
+    "자유",
+    "성장"
+   ],
+   "age_band": "16+",
+   "genre_norm": "사회 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "ce282b0b-652f-4a05-b6d9-de30cc989035",
+   "source": "standard_ebooks",
+   "title": "King John",
+   "author": "William Shakespeare",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "존 왕의 권력 투쟁.",
+   "themes": [
+    "왕권",
+    "정통성",
+    "배신"
+   ],
+   "age_band": "15+",
+   "genre_norm": "사극(운문)",
+   "est_cefr": "C2"
+  },
+  {
+   "id": "ce65077a-c172-4e52-8bac-63954b5dcedb",
+   "source": "standard_ebooks",
+   "title": "Commentaries on the Gallic War",
+   "author": "Julius Caesar",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "카이사르의 갈리아 정복 기록 (번역).",
+   "themes": [
+    "전쟁",
+    "로마",
+    "정복"
+   ],
+   "age_band": "16+",
+   "genre_norm": "역사/회고",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "cea8513c-e86b-499c-b082-35c9842b54e1",
+   "source": "standard_ebooks",
+   "title": "The Mysteries of Udolpho",
+   "author": "Ann Radcliffe",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "음산한 성에 갇힌 처녀의 공포.",
+   "themes": [
+    "고딕",
+    "공포",
+    "음모"
+   ],
+   "age_band": "15+",
+   "genre_norm": "고딕 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "cec73d58-a12f-4663-9086-210351b0c4e8",
+   "source": "standard_ebooks",
+   "title": "Uneasy Money",
+   "author": "P. G. Wodehouse",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "뜻밖의 유산을 둘러싼 사랑 소동.",
+   "themes": [
+    "코미디",
+    "유산",
+    "사랑"
+   ],
+   "age_band": "14+",
+   "genre_norm": "코믹 소설",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "cef07914-77ac-46ae-96a9-b181af7f8483",
+   "source": "standard_ebooks",
+   "title": "The Nibelungenlied",
+   "author": null,
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "지크프리트와 복수를 그린 게르만 서사시 (번역).",
+   "themes": [
+    "영웅",
+    "복수",
+    "배신"
+   ],
+   "age_band": "15+",
+   "genre_norm": "영웅 서사시",
+   "est_cefr": "C2"
+  },
+  {
+   "id": "cf01aee9-f6d7-4eab-9fd2-c39236073b18",
+   "source": "wikibooks",
+   "title": "Engaging Platforms in Open Scholarship",
+   "author": "Wikibooks contributors",
+   "year": null,
+   "genre": "Subject:Humanities",
+   "subjects": [
+    "Subject:Humanities"
+   ],
+   "description": null,
+   "synopsis_ko": "오픈 스칼라십을 떠받치는 디지털 플랫폼(저장소·출판 인프라·협업 도구)을 학계가 어떻게 활용·평가·운영하는지 사례 중심으로 정리. 플랫폼 거버넌스·지속 가능성 이슈를 함께 다룬다.",
+   "themes": [
+    "디지털 플랫폼",
+    "오픈 액세스",
+    "학술 인프라",
+    "거버넌스"
+   ],
+   "age_band": "18+",
+   "genre_norm": "학술 보고서",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "cf0b7f7c-c02f-4984-8192-69e4336b8bfb",
+   "source": "standard_ebooks",
+   "title": "No Treason",
+   "author": "Lysander Spooner",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "헌법의 정당성을 부정한 논설.",
+   "themes": [
+    "헌법",
+    "국가",
+    "자유"
+   ],
+   "age_band": "18+",
+   "genre_norm": "정치 에세이",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "cf56a24d-5e99-430b-aab1-1053b128cb51",
+   "source": "standard_ebooks",
+   "title": "Two Treatises of Government",
+   "author": "John Locke",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "자연권과 사회계약을 논한 고전.",
+   "themes": [
+    "자연권",
+    "정부",
+    "자유"
+   ],
+   "age_band": "18+",
+   "genre_norm": "정치 철학",
+   "est_cefr": "C2"
+  },
+  {
+   "id": "cf9dfee4-5432-4b28-a339-8b9117727dd2",
+   "source": "standard_ebooks",
+   "title": "Queen Victoria",
+   "author": "Lytton Strachey",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "빅토리아 여왕의 생애를 그린 전기.",
+   "themes": [
+    "전기",
+    "왕실",
+    "빅토리아"
+   ],
+   "age_band": "17+",
+   "genre_norm": "전기",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "cfabf7ac-2a25-4f11-a5a6-19882b8e735f",
+   "source": "standard_ebooks",
+   "title": "Short Fiction",
+   "author": "Poul Anderson",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "하드 SF·판타지 단편.",
+   "themes": [
+    "SF",
+    "우주",
+    "영웅"
+   ],
+   "age_band": "14+",
+   "genre_norm": "SF 단편집",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "d003cffb-aa38-40a6-8147-370beb017eac",
+   "source": "standard_ebooks",
+   "title": "Kipps",
+   "author": "H. G. Wells",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "유산을 받은 점원의 신분 상승 코미디.",
+   "themes": [
+    "계급",
+    "신분",
+    "코미디"
+   ],
+   "age_band": "15+",
+   "genre_norm": "사회 코미디",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "d03f1b30-c534-4dd7-9c9e-dcffdb5673bd",
+   "source": "standard_ebooks",
+   "title": "Memoirs of a Midget",
+   "author": "Walter de la Mare",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "소인 여성의 시선으로 본 세상.",
+   "themes": [
+    "소외",
+    "시선",
+    "환상"
+   ],
+   "age_band": "16+",
+   "genre_norm": "환상 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "d0686291-bc4e-4f9f-b80e-c74969391dd6",
+   "source": "librivox",
+   "title": "Aesop's Fables, Volume 09 (Fables 201-225)",
+   "author": "Aesop",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "Dating back to the 6th century BC, Aesop's Fables tell universal truths through the use of simple allegories that are easily understood. Though almost nothing is known of Aesop himself, and some scholars question whether he existed at all, these stories stand as timeless classics known in almost every culture in the world. This is volume 9 of 12. (Summary by Chip)",
+   "synopsis_ko": "이솝 우화 12권 중 9권 — Fable 201~225.",
+   "themes": [
+    "우화",
+    "도덕",
+    "동물",
+    "이솝"
+   ],
+   "age_band": "7+",
+   "genre_norm": "우화집",
+   "est_cefr": "B1"
+  },
+  {
+   "id": "d0b48055-f53f-4af4-9315-26f5f47168d7",
+   "source": "standard_ebooks",
+   "title": "Antony and Cleopatra",
+   "author": "William Shakespeare",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "안토니우스와 클레오파트라의 사랑과 파멸.",
+   "themes": [
+    "사랑",
+    "권력",
+    "파멸"
+   ],
+   "age_band": "14+",
+   "genre_norm": "비극(운문)",
+   "est_cefr": "C2"
+  },
+  {
+   "id": "d0c227ff-233b-44d9-aaf6-5d23f3d1cc00",
+   "source": "librivox",
+   "title": "Short Poetry Collection 016",
+   "author": "Various",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "LibriVox’s Short Poetry Collection 016: a collection of 20 public-domain poems.",
+   "synopsis_ko": "LibriVox 짧은 시 모음 16집 (20편).",
+   "themes": [
+    "시",
+    "모음",
+    "LibriVox",
+    "운문"
+   ],
+   "age_band": "12+",
+   "genre_norm": "시 모음",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "d0d84588-fe8d-4869-b04d-66971d2afbac",
+   "source": "librivox",
+   "title": "King Henry IV, Part 1",
+   "author": "William Shakespeare",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "King Henry IV, Part 1 is the second of Shakespeare’s eight Wars of the Roses history plays, with events following those of King Richard II . As the play opens, King Henry IV (formerly Henry Bolingbroke) and Henry Percy (Hotspur) argue over the disposition of prisoners from the Battle of Holmedon. The King’s attitude toward Mortimer and the Percy family prompts them to plot rebellion. In the meanti",
+   "synopsis_ko": "셰익스피어 장미전쟁 8부작 두 번째. Hal 왕자와 Falstaff 의 방탕한 우정, Shrewsbury 전투.",
+   "themes": [
+    "역사극",
+    "셰익스피어",
+    "Falstaff",
+    "왕정"
+   ],
+   "age_band": "15+",
+   "genre_norm": "희곡/역사극",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "d0e151fa-feed-4e56-86d9-08a8f317f487",
+   "source": "standard_ebooks",
+   "title": "Short Fiction",
+   "author": "Mary Shelley",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "메리 셸리의 환상·고딕 단편.",
+   "themes": [
+    "환상",
+    "고딕",
+    "운명"
+   ],
+   "age_band": "15+",
+   "genre_norm": "단편집",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "d138ab4c-da69-4f1e-b720-cea3c10590ab",
+   "source": "librivox",
+   "title": "Romeo and Juliet",
+   "author": "William Shakespeare",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "Romeo and Juliet is perhaps the most famous of Shakespeare’s plays and is thought to be the most famous love story in Western history. It concerns the fate of two very young lovers who would do anything to be together The Montagues and the Capulets of Verona, Italy, are in the midst of a long-standing feud when Romeo Montague drops in on a masquerade party at the Capulets’. While there he meets an",
+   "synopsis_ko": "베로나의 원수 가문 청춘 남녀의 비극. 가장면 무도회에서 만난 로미오와 줄리엣이 비밀 결혼·운명의 어긋남으로 함께 목숨을 잃는 셰익스피어 가장 유명한 비극.",
+   "themes": [
+    "비극",
+    "로맨스",
+    "셰익스피어",
+    "운명"
+   ],
+   "age_band": "13+",
+   "genre_norm": "희곡/비극",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "d15faa87-861c-4a78-b5bb-c2d78a06439a",
+   "source": "librivox",
+   "title": "Chronicles of Canada Volume 03 - Founder of New France: A Chronicle of Champlain",
+   "author": "Charles W. Colby",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "For Canada, Champlain is not alone a heroic explorer of the seventeenth century, but the founder of Quebec; and it is a rich part of our heritage that he founded New France in the spirit of unselfishness, of loyalty, and of faith.",
+   "synopsis_ko": "캐나다 역사 연대기 3권 — Champlain 의 퀘벡 건설과 뉴프랑스 창건. 17세기 캐나다 식민지 시초.",
+   "themes": [
+    "캐나다 역사",
+    "Champlain",
+    "퀘벡",
+    "17세기"
+   ],
+   "age_band": "15+",
+   "genre_norm": "역사/학술",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "d17d80e4-f99e-496b-b16d-df893c686af2",
+   "source": "standard_ebooks",
+   "title": "The Rover",
+   "author": "Joseph Conrad",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "We rely on your support to help us keep producing beautiful, free, and unrestricted editions of literature for the digital age.",
+   "synopsis_ko": "은퇴한 노선원의 마지막 항해와 희생.",
+   "themes": [
+    "바다",
+    "희생",
+    "혁명"
+   ],
+   "age_band": "16+",
+   "genre_norm": "모험 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "d18675a6-4edd-49f6-9749-8c10c9af3920",
+   "source": "standard_ebooks",
+   "title": "The Well at the World’s End",
+   "author": "William Morris",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "생명의 샘을 찾아 떠나는 기사 (판타지 선구).",
+   "themes": [
+    "환상",
+    "모험",
+    "샘"
+   ],
+   "age_band": "16+",
+   "genre_norm": "환상 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "d18ef0bd-dd88-46ce-86fe-4e6314794c09",
+   "source": "standard_ebooks",
+   "title": "The Wolf-Leader",
+   "author": "Alexandre Dumas",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "늑대와 계약한 남자의 파멸 (번역).",
+   "themes": [
+    "계약",
+    "복수",
+    "초자연"
+   ],
+   "age_band": "15+",
+   "genre_norm": "환상 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "d19eff74-81a2-4c2b-affb-94dbe1bbbc3d",
+   "source": "librivox",
+   "title": "Lady Susan",
+   "author": "Jane Austen",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "Jane Austen demonstrated her mastery of the epistolary novel genre in Lady Susan , which she wrote in 1795 but never published. Although the primary focus of this short novel is the selfish behavior of Lady Susan as she engages in affairs and searches for suitable husbands for herself and her young daughter, the actual action shares its importance with Austen’s manipulation of her characters' beha",
+   "synopsis_ko": "1795년 오스틴의 짧은 서간체 소설. 이기적 Lady Susan 의 신랑 찾기.",
+   "themes": [
+    "서간체",
+    "오스틴",
+    "사교계",
+    "초기작"
+   ],
+   "age_band": "13+",
+   "genre_norm": "소설/서간체",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "d1b21eab-0c28-49e6-b421-910d88f648a7",
+   "source": "standard_ebooks",
+   "title": "Lais",
+   "author": "Marie de France",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "사랑을 노래한 중세 기사 운문 (번역).",
+   "themes": [
+    "사랑",
+    "기사도",
+    "중세"
+   ],
+   "age_band": "16+",
+   "genre_norm": "중세 운문",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "d1d19305-5911-46b5-971a-1f920b91944a",
+   "source": "standard_ebooks",
+   "title": "Heidi",
+   "author": "Johanna Spyri",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "알프스 소녀 하이디의 이야기 (번역).",
+   "themes": [
+    "유년",
+    "자연",
+    "향수"
+   ],
+   "age_band": "8+",
+   "genre_norm": "아동 고전",
+   "est_cefr": "B1"
+  },
+  {
+   "id": "d20f163a-47e1-4385-986d-153b064bc2da",
+   "source": "standard_ebooks",
+   "title": "How the Other Half Lives",
+   "author": "Jacob Riis",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "뉴욕 빈민가 실태 고발 르포.",
+   "themes": [
+    "빈곤",
+    "도시",
+    "개혁"
+   ],
+   "age_band": "16+",
+   "genre_norm": "사회 르포",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "d23da34d-394c-49d5-84c7-86e67397c6ca",
+   "source": "pressbooks",
+   "title": "Writing for Success",
+   "author": "BCcampus (adapted)",
+   "year": null,
+   "genre": "Writing",
+   "subjects": [
+    "Writing"
+   ],
+   "description": "Writing OA 교재 (Pressbooks · CC-BY · 실 메타는 ingest 시 재취득)",
+   "synopsis_ko": null,
+   "themes": null,
+   "age_band": null,
+   "genre_norm": null,
+   "est_cefr": null
+  },
+  {
+   "id": "d24702bf-2759-4609-b45d-e06efdc03417",
+   "source": "standard_ebooks",
+   "title": "Anne of the Island",
+   "author": "L. M. Montgomery",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "앤의 대학 시절 이야기.",
+   "themes": [
+    "성장",
+    "사랑",
+    "대학"
+   ],
+   "age_band": "12+",
+   "genre_norm": "성장 소설",
+   "est_cefr": "B1"
+  },
+  {
+   "id": "d270cca7-3a61-4f8b-aaa4-81bfe857961d",
+   "source": "standard_ebooks",
+   "title": "The Rubáiyát of Omar Khayyám",
+   "author": "Omar Khayyám",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "삶과 술을 노래한 페르시아 4행시 (영역).",
+   "themes": [
+    "무상",
+    "향락",
+    "운명"
+   ],
+   "age_band": "14+",
+   "genre_norm": "시집",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "d274468d-4d54-40b6-8afe-26681f756728",
+   "source": "standard_ebooks",
+   "title": "Death Comes for the Archbishop",
+   "author": "Willa Cather",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "뉴멕시코 개척기 두 신부의 삶.",
+   "themes": [
+    "신앙",
+    "개척",
+    "우정"
+   ],
+   "age_band": "15+",
+   "genre_norm": "역사 소설",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "d27c0d7e-1fd4-4938-afc5-6e93d61a778d",
+   "source": "standard_ebooks",
+   "title": "The Blacker the Berry",
+   "author": "Wallace Thurman",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "피부색 차별에 시달리는 흑인 여성 (할렘 르네상스).",
+   "themes": [
+    "인종",
+    "차별",
+    "여성"
+   ],
+   "age_band": "16+",
+   "genre_norm": "사회 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "d31df9dd-2890-440f-8e65-b51095aa5beb",
+   "source": "standard_ebooks",
+   "title": "Our American Cousin",
+   "author": "Tom Taylor",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "미국 사촌의 영국 방문 코미디 (링컨 암살 당시 공연).",
+   "themes": [
+    "코미디",
+    "계급",
+    "영미"
+   ],
+   "age_band": "14+",
+   "genre_norm": "희극",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "d326a584-94b1-4342-8e9d-4bd7302f7a5a",
+   "source": "standard_ebooks",
+   "title": "Metamorphoses",
+   "author": "Ovid",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "변신을 주제로 한 그리스·로마 신화 (번역).",
+   "themes": [
+    "신화",
+    "변신",
+    "사랑"
+   ],
+   "age_band": "15+",
+   "genre_norm": "신화 서사시",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "d3553da4-236c-4ae6-a5a1-a488c8f5055c",
+   "source": "standard_ebooks",
+   "title": "Father Henson’s Story of His Own Life",
+   "author": "Josiah Henson",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "「톰 아저씨」 모델이 된 도망 노예 회고.",
+   "themes": [
+    "노예제",
+    "자유",
+    "신앙"
+   ],
+   "age_band": "14+",
+   "genre_norm": "노예 서사",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "d372e99c-8355-4dd4-bef9-0555ed45e310",
+   "source": "gutenberg",
+   "title": "A Doll's House : a play",
+   "author": "Ibsen, Henrik",
+   "year": null,
+   "genre": "Best Books Ever Listings",
+   "subjects": [
+    "Best Books Ever Listings",
+    "Category: Classics of Literature",
+    "Category: Plays/Films/Dramas",
+    "Man-woman relationships -- Drama",
+    "Marriage -- Drama",
+    "Norwegian drama -- Translations into English",
+    "Wives -- Drama"
+   ],
+   "description": null,
+   "synopsis_ko": "한 여성이 가부장적 결혼의 환상에서 깨어나 집을 떠나는 사실주의 희곡.",
+   "themes": [
+    "여성",
+    "자아",
+    "결혼"
+   ],
+   "age_band": "15+",
+   "genre_norm": "사실주의 희곡",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "d3c80ee6-69e5-435c-825b-2c7bc6663cc3",
+   "source": "standard_ebooks",
+   "title": "The Peasants",
+   "author": "Władysław Reymont",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "폴란드 농촌 사계의 대하소설 (번역·노벨상).",
+   "themes": [
+    "농촌",
+    "사계",
+    "폴란드"
+   ],
+   "age_band": "16+",
+   "genre_norm": "사회 대작",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "d3d568f2-6054-42a8-8750-7701a4b30589",
+   "source": "librivox",
+   "title": "International Episode",
+   "author": "Henry James",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "Two men visiting the US from London meet a pair of charming women who return the visit the following year in London. Romantic intrigues, miscommunication and cultural faux pas abound in this short but delightful novel. (Summary written by Kristen McQuillin)",
+   "synopsis_ko": "런던 남성 두 명이 미국 방문 후 답방하는 미국 여성 두 명과 겪는 문화 충돌·로맨스 단편.",
+   "themes": [
+    "단편",
+    "문화",
+    "로맨스",
+    "제임스"
+   ],
+   "age_band": "15+",
+   "genre_norm": "소설/단편",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "d42a70fd-2707-4e23-9756-2cc9205c8d8d",
+   "source": "standard_ebooks",
+   "title": "Conan Stories",
+   "author": "Robert E. Howard",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "야만인 코난의 모험 단편.",
+   "themes": [
+    "검과마법",
+    "모험",
+    "야만"
+   ],
+   "age_band": "14+",
+   "genre_norm": "검과 마법",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "d42b98d0-b836-482a-a107-9965c83dbc3a",
+   "source": "standard_ebooks",
+   "title": "Winesburg, Ohio",
+   "author": "Sherwood Anderson",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "소도시 사람들의 고립과 갈망.",
+   "themes": [
+    "고립",
+    "소도시",
+    "갈망"
+   ],
+   "age_band": "16+",
+   "genre_norm": "연작 단편",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "d4e4fb38-2d75-423a-9c2d-10a63da80b60",
+   "source": "standard_ebooks",
+   "title": "The Painted Veil",
+   "author": "W. Somerset Maugham",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "콜레라 창궐 중국에서 자아를 찾는 여인.",
+   "themes": [
+    "불륜",
+    "구원",
+    "중국"
+   ],
+   "age_band": "16+",
+   "genre_norm": "사회 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "d523cc79-6ebb-4263-8472-eb879e67ead7",
+   "source": "standard_ebooks",
+   "title": "The House of the Wolfings",
+   "author": "William Morris",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "로마에 맞서는 게르만 부족의 영웅담.",
+   "themes": [
+    "영웅",
+    "부족",
+    "운명"
+   ],
+   "age_band": "16+",
+   "genre_norm": "환상 소설",
+   "est_cefr": "C1"
+  }
+ ]
+}

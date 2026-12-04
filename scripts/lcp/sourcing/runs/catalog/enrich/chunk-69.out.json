@@ -1,0 +1,652 @@
+{
+ "items": [
+  {
+   "id": "d05e844e-881c-4a64-9fb8-f9bd0405602a",
+   "appeal": "나무를 끌어안아 숲을 지킨 사람들, 칩코 운동을 그린 힌디어 그림책.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "d0653657-e653-444a-91ad-972edfccfb7d",
+   "appeal": "인간은 원래 평등했는데 왜 불평등해졌을까? 사유재산의 탄생을 문명의 갈림길로 보는 루소의 논증.",
+   "audience_fit": {
+    "child": 0.02,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "d076bd96-eb32-4802-b956-6e618bf1d531",
+   "appeal": "두 친구는 날마다 함께 논다. 너는 친구랑 뭐 하고 노니?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "d08c4a1f-234a-4176-b21e-8ecf3443476c",
+   "appeal": "난민촌에 사는 하프사가 마법의 반지를 손에 넣는다. 반지는 무엇을 바꿀까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "d0956bf3-c8aa-4b8a-b643-83c332344b22",
+   "appeal": "올드 다카의 하늘을 연으로 뒤덮는 샤크라인 축제, 누가 하늘의 여왕이 될까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "d0a63646-5d85-4a45-a963-9a5267442df7",
+   "appeal": "경험 바깥에 따로 실재가 있을까? 경험 자체만으로 세계를 설명하려는 윌리엄 제임스의 철학 논문.",
+   "audience_fit": {
+    "child": 0.01,
+    "teen": 0.1,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "d0ad3e48-c5a5-4eaf-8acd-a0a0d81e120f",
+   "appeal": "하늘을 날고 싶은 소녀. 너도 날고 싶니?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "d0e0dc04-e99e-4411-a182-95aac327217c",
+   "appeal": "황야에 나타나는 지옥의 사냥개 전설, 의문의 죽음, 그리고 다음 표적이 된 상속자. 홈즈가 초자연의 가면을 벗긴다.",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.8,
+    "adult": 0.8
+   },
+   "cautions": [],
+   "known_for": [
+    {
+     "text": "셜록 홈즈 장편, 다수 영화화",
+     "url": "https://en.wikipedia.org/wiki/The_Hound_of_the_Baskervilles"
+    }
+   ]
+  },
+  {
+   "id": "d0f33ba1-2d64-45f6-9886-2fdd6c1feaba",
+   "appeal": "말괄량이 케이티는 큰 사람이 되겠다고 큰소리치지만, 사고로 침대에 묶이며 전혀 다른 성장을 겪는다.",
+   "audience_fit": {
+    "child": 0.7,
+    "teen": 0.5,
+    "adult": 0.3
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "d101e65e-e8d1-4608-a735-1267d25b702c",
+   "appeal": "별들이 밤하늘에서 신나게 노는데 수줍은 달은 끼지 못한다. 달도 함께 놀 수 있을까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "d1077f05-033f-4d06-9ab7-c7c56b16af46",
+   "appeal": "강아지 툰툰이 사라졌다! 아이들은 툰툰을 찾아 나선다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "d129aa66-92ae-4511-9dbb-60a563b65dbc",
+   "appeal": "랑글렌은 아빠의 곱슬머리, 엄마의 턱을 닮았다. 그런데 보조개는 어디서 왔을까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "d139cc05-c977-41d5-90bc-814a5dfc8cd1",
+   "appeal": "뉴잉글랜드 외딴 마을 다곤, 금지된 의식이 되살아나며 마을 사람들이 하나둘 변해 간다.",
+   "audience_fit": {
+    "child": 0.02,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "d166a9ee-b955-456a-ac85-f19126673d95",
+   "appeal": "장미전쟁 한복판, 소년 딕은 자기 후견인이 아버지를 죽였다는 검은 화살의 경고를 받는다.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.7,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력",
+    "방언·고어 문체"
+   ]
+  },
+  {
+   "id": "d174adad-e049-4ef9-998a-2b14ac5d9abb",
+   "appeal": "로마 시인이 연인 레스비아에게 '키스를 천 번, 또 백 번' 달라고 조른다. 2천 년 전의 연애시.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "d18a6923-f53a-4035-9410-94adcb2768a3",
+   "appeal": "선생님이 학생들에게 무엇을 물어볼까? 질문과 대답 놀이.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "d1b6688f-ebd2-4194-9286-9daed89ac83b",
+   "appeal": "괴물이 라라의 쿠키를 훔쳐 간다! 쿠키를 되찾으려면 먼 길을 떠나야 한다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "d1c9267a-8342-441e-8ad7-0ded6a98efe9",
+   "appeal": "약은 싫지만 낫고 싶은 알렉스, 그만의 작전이 필요하다!",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "d1d0f1b7-57b4-4ffd-bab4-26eb477c2848",
+   "appeal": "우리가 소중히 여기는 가치는 무엇일까? 함께 생각해 보는 그림책.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "d1e24d3c-cace-4f26-9e56-460cf6dad15b",
+   "appeal": "로마는 왜 무너졌나 — 콘스탄티누스 이후 제국과 기독교가 얽히는 시기를 따라가는 대역사서 2권.",
+   "audience_fit": {
+    "child": 0.01,
+    "teen": 0.15,
+    "adult": 0.5
+   },
+   "cautions": [
+    "매우 긴 분량",
+    "방언·고어 문체"
+   ]
+  },
+  {
+   "id": "d201bae9-e140-478d-b451-67764f94baba",
+   "appeal": "지방마다 볼거리가 다른 우리나라, 어디부터 가 볼까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "d232f3f3-aef8-49a1-8801-d6325732abd3",
+   "appeal": "할아버지에게 영감을 받은 레일라가 지구 온난화에 맞서는 프로젝트를 시작한다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "d244d40a-5cf8-4534-a115-2a5768b7a87e",
+   "appeal": "새우를 쫓다 무리에서 떨어진 아치. 다시 해 보면 할 수 있을까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "d2453aca-2d13-4689-8704-85274459c4a3",
+   "appeal": "아마존 강을 거대한 뗏목으로 내려가는 가족, 그런데 가장에게는 숨겨진 과거와 암호문이 따라붙는다.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": [
+    "인종·민족 고정관념"
+   ]
+  },
+  {
+   "id": "d24955fc-4ddb-491e-a855-7c4fc098cc0f",
+   "appeal": "금장신구를 너무 사랑하게 된 차멜리. 그게 무엇보다 소중해지면 어떻게 될까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "d24d7d48-288a-4edc-8c97-255092f9632e",
+   "appeal": "생일이 너무 늦게 오는 것 같은 니마는 엄마 아빠가 장난치는 거라 생각한다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "d27a228e-cd14-4407-9025-373caa2998ed",
+   "appeal": "작은 씨앗 하나가 어떻게 큰 나무가 될까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "d27ec1e9-334a-438d-98f4-5326eecb27ed",
+   "appeal": "축제의 풍경, 소리, 냄새를 온몸으로 느껴 보는 그림책.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "d286f376-11c8-4708-b0af-75465ef70a2e",
+   "appeal": "별에서 별로 뛰어다니며 잠 못 드는 아이들에게 꿈가루를 뿌리는 제시 이모.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "d2bd725f-e5ba-496f-8488-43c48b824dd3",
+   "appeal": "남부 시골 목사의 딸 마거릿이 북부 공장 도시로 이사해 오만한 공장주 손턴과 부딪힌다. 노동과 계급, 그리고 사랑.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.5,
+    "adult": 0.8
+   },
+   "cautions": [
+    "매우 긴 분량"
+   ],
+   "known_for": [
+    {
+     "text": "BBC 드라마화(2004)",
+     "url": "https://en.wikipedia.org/wiki/North_and_South_(2004_TV_serial)"
+    }
+   ]
+  },
+  {
+   "id": "d2e9a936-d12a-4105-9c11-9d30ad3740fd",
+   "appeal": "새해 새 바지가 찢어졌다! 피피는 그래도 즐거운 새해를 맞을 수 있을까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "d2ed5684-b51d-4ebc-8a24-866dc13f7238",
+   "appeal": "사고 뒤로 시무룩한 아빠를 웃게 하려는 니켄의 작전.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "d2f78ad9-8dbe-42de-bcbf-d74d928bdeb4",
+   "appeal": "매달 다정한 편지를 받던 마를리나가 이번엔 자기가 누군가에게 보내려 한다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "d31d8ed1-d156-48ec-abb8-710dc8969ca7",
+   "appeal": "일 년에 한 번 이발하는 날, 화가 나 머리를 쥐어뜯던 스링게리 스리니바스가 웃음을 배운다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "d3792d5e-fb66-4de1-b954-b46285cc59bd",
+   "appeal": "자전거 타기 대작전! 넘어져도 다시 페달을 밟을 수 있을까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "d381caff-60c1-4464-9849-653f9dc08a08",
+   "appeal": "재치 있는 위티 선생님과 야자나무 사이에 무슨 일이 벌어질까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "d39bb325-06f6-4d9c-85a7-1e1866922ac9",
+   "appeal": "뼈로 만든 퍼즐? 우리 몸의 뼈를 맞춰 보는 그림책.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "d3ae2249-3471-4363-b048-5c8d5172c0ab",
+   "appeal": "소누 가족과 연극을 보며 네팔에 대해 알아보자.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "d3ae7bc5-6e7b-48a0-9229-0f05ba6e189a",
+   "appeal": "강아지는 하루 종일 뭘 할까? 글 없이 그림으로 따라가는 개의 하루.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "d401f114-8ad9-4527-a67a-4e8217c93b13",
+   "appeal": "수 가르기, 자릿값, 도형과 무늬 — 주변에서 수학을 찾아보는 6~9세용 수 활동 책.",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.05,
+    "adult": 0.02
+   },
+   "cautions": []
+  },
+  {
+   "id": "d427a4a9-10dd-4c8e-b8e8-5bb3291bb7f9",
+   "appeal": "한 번 본 상인의 딸에게 반해 비밀 결혼을 한 귀족 청년 바질, 그러나 그 결혼에는 함정이 숨어 있었다.",
+   "audience_fit": {
+    "child": 0.02,
+    "teen": 0.4,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "d44ce73b-5bca-4c45-b1f8-2236c79fa3d9",
+   "appeal": "라오스에는 어떤 집과 사원이 있을까? 집 구경을 떠나 보자.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "d45ef6e2-eaa2-49f7-9b1f-840ba2115b59",
+   "appeal": "한 소녀가 좋아하는 것들을 글 없이 그림으로 보여 준다. 너는 뭘 좋아하니?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "d46c2cc4-49d5-4cfe-8103-0e2a1a76e7af",
+   "appeal": "하마 빌리는 커서 뭐가 될지 모르겠다. 빌리는 자기만의 꿈을 찾을까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "d4782990-b627-4c1b-80a5-de3af353786b",
+   "appeal": "거짓 교사들과 '주님은 언제 오시나'는 조롱 앞에서 신앙을 지키라고 당부하는 짧은 편지.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.2,
+    "adult": 0.4
+   },
+   "cautions": [
+    "방언·고어 문체"
+   ]
+  },
+  {
+   "id": "d4981e10-9bb5-4bc0-a607-cabfa376d6b0",
+   "appeal": "물속에서 반짝이는 빛은 무엇일까? 신비로운 물빛을 따라가는 그림책.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "d4985745-e181-4286-9b7a-b4af3d963978",
+   "appeal": "나폴레옹의 러시아 원정 퇴각 속, 늙은 근위병 바를라슈가 한 여인과 단치히의 운명을 몰래 지킨다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "d49e3be3-bdd9-40f3-a944-19532ddc905a",
+   "appeal": "율법을 지켜야 구원받는가? 갈라디아 교회에 보낸 바울의 격한 편지.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.2,
+    "adult": 0.4
+   },
+   "cautions": [
+    "방언·고어 문체"
+   ]
+  },
+  {
+   "id": "d4aa1801-cfb8-48b7-a898-447d45d6e0d6",
+   "appeal": "밸런타인데이에 맞춰 모은 사랑의 시 모음. 여러 시인의 짧은 연애시를 골라 읽는다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "d4bc1987-9c5e-49d4-80d1-8e0929147c5f",
+   "appeal": "서로 다른 시인 스무 명의 공유 저작권 시 모음 — 한 편씩 골라 읽기 좋다.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "d4be3355-a878-4b09-98ab-9f819e49fc05",
+   "appeal": "'이중 의식'과 '피부색의 경계선' — 20세기의 문제를 처음 이름 붙인 흑인 지식인의 에세이.",
+   "audience_fit": {
+    "child": 0.02,
+    "teen": 0.4,
+    "adult": 0.7
+   },
+   "cautions": [
+    "낡은 표현",
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ],
+   "known_for": [
+    {
+     "text": "미국 흑인 문학의 고전",
+     "url": "https://en.wikipedia.org/wiki/The_Souls_of_Black_Folk"
+    }
+   ]
+  },
+  {
+   "id": "d4c6d72c-fec9-461d-a7b5-bd15ba57d095",
+   "appeal": "병, 신문지, 헌책으로 자동차를 만든 네 아이, 누가 제일 빨리 달릴까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "d4ca6394-088a-420b-b6b5-6aa0ad874ecf",
+   "appeal": "외딴 섬에 표류한 허약한 청년이 원시 부족의 소녀를 만나 살아남기 위해 강해져야 한다.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.6,
+    "adult": 0.4
+   },
+   "cautions": [
+    "폭력",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "d5437984-58b6-48fc-8f6e-0de3236f7a1b",
+   "appeal": "4세기 밀라노 주교가 누이에게 쓴 글 — 동정 생활을 왜, 어떻게 지켜야 하는지 설교한다.",
+   "audience_fit": {
+    "child": 0.01,
+    "teen": 0.1,
+    "adult": 0.3
+   },
+   "cautions": [
+    "방언·고어 문체"
+   ]
+  },
+  {
+   "id": "d54ef8a7-8382-4d15-b7ee-534f9ec84613",
+   "appeal": "새 기차 로코는 어디 가는 게 무섭다. 그런데 '뿌우' 소리를 낼 때마다 무슨 일이?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "d57109a7-9845-4319-8ac3-35e68c89d3a4",
+   "appeal": "소체아타와 티나는 서로가 가진 걸 원한다. 어떻게 하면 좋을까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "d577567f-c925-4291-a681-5f6f1d56e929",
+   "appeal": "'강을 건너고 숲을 지나 할머니 댁으로' — 추수감사절 썰매 길을 노래한 미국 동요의 원시.",
+   "audience_fit": {
+    "child": 0.7,
+    "teen": 0.3,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "d5796d07-880c-4c74-9089-822ff90ffcdd",
+   "appeal": "아디는 집 밖에서 뭔가를 기다리는데 누나에게 말해 주지 않는다. 뭘 기다리는 걸까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "d57bcd24-c3c1-4d87-8f63-0d825550686f",
+   "appeal": "병약한 고아 소녀 로즈가 삼촌과 일곱 사촌 소년들 틈에서 건강과 웃음을 되찾아 간다.",
+   "audience_fit": {
+    "child": 0.7,
+    "teen": 0.5,
+    "adult": 0.3
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "d589353c-9e98-4516-9056-64dafa10b1fe",
+   "appeal": "정글의 왕도 이를 닦아야 한다! 사자에게 양치를 가르친 건 누구일까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  }
+ ]
+}

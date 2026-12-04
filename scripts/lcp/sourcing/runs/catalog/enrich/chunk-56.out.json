@@ -1,0 +1,615 @@
+{
+ "items": [
+  {
+   "id": "8498fafd-56ff-462b-abe1-adb022735463",
+   "appeal": "나의 작은 정원에서는 무엇이 자랄까요? 씨앗부터 함께 키워 봐요.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "84ba643e-9aee-4f0e-bb09-f3499ddf3040",
+   "appeal": "내 방망이 어디 갔지? 이곳저곳 찾아봐요.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "84c42aa2-4458-4d6e-8086-70bbefe572c8",
+   "appeal": "시곗바늘 소리가 너무 커서 잠 못 드는 헨리. 그날 밤 무슨 일이 벌어질까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "84e0e030-55c1-45b5-bee3-899d6ebf71c1",
+   "appeal": "청교도 복수자 솔로몬 케인이 소녀를 죽인 무법자를 쫓아 아프리카 정글까지 간다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.35,
+    "adult": 0.8
+   },
+   "cautions": [
+    "폭력",
+    "인종·민족 고정관념"
+   ]
+  },
+  {
+   "id": "84ec8c42-1ce5-40f2-aaea-60b6fe676933",
+   "appeal": "작은 물고기 푸투에게 이빨 큰 물고기 구투가 다가와요! 푸투는 무사할까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "84f90222-a68f-4dca-b4b8-573176f3d45c",
+   "appeal": "토토는 할아버지 흉내를 내요. 할아버지에게서 무엇을 배울까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "85038e5e-73ae-4c86-9c67-6f9766f4aba2",
+   "appeal": "보라도 나비만큼 할 수 있어요. 둘은 똑같이 할 수 있답니다!",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "8509830c-4e5d-49be-8bc8-ef71e909abda",
+   "appeal": "잉글랜드 농가 브랭웬 집안 3대. 결혼과 욕망, 자유를 향한 갈망이 세대마다 다르게 부딪친다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.35,
+    "adult": 0.8
+   },
+   "cautions": [
+    "성적 내용",
+    "매우 긴 분량"
+   ]
+  },
+  {
+   "id": "8575f437-50a8-4243-8e26-d16d112f7ce3",
+   "appeal": "티네는 저 먼 산까지 가 보고 싶어요. 산 너머에는 무엇이 있을까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "858b64b4-2e42-4db7-8c3a-5f903205b97f",
+   "appeal": "명예혁명 직전의 잉글랜드, 제임스 2세 치하의 정치·종교 갈등을 다룬 매콜리 「영국사」의 한 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.15,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "85a95f22-d4bc-42fa-9682-eb222996ad0f",
+   "appeal": "라자니는 상상으로 그림을 그려요. 엄마는 왜 사과가 그런 색인지 궁금해하는데…",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "85c55c50-8eda-4a2c-9539-242f286ab7f7",
+   "appeal": "이라가 처음으로 병원에서 수혈을 받아요. 이라는 무서워하지 않을 수 있을까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "85cb7a93-b6b0-476f-aa04-51a7f6844297",
+   "appeal": "우리 집에 외계인이 있다면? 싸울까, 친구가 될까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "85ff295b-1366-45d2-9364-d51a19271d1e",
+   "appeal": "노상강도 맥히스와 그를 팔아넘기려는 장물아비. 런던 뒷골목 인물들이 노래로 상류사회를 비웃는다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.35,
+    "adult": 0.8
+   },
+   "cautions": [
+    "낡은 표현",
+    "성적 내용"
+   ]
+  },
+  {
+   "id": "85ff7037-a046-4aa1-a95c-766d7f46d73d",
+   "appeal": "불독 드러먼드가 다이아몬드 합성 공식을 노리는 악당 일당과 세 번째 대결을 벌인다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.35,
+    "adult": 0.8
+   },
+   "cautions": [
+    "폭력",
+    "인종·민족 고정관념"
+   ]
+  },
+  {
+   "id": "8609e1ee-16c0-4e04-a63d-89e0377413eb",
+   "appeal": "카말과 함께 도시를 지나 집으로 가요. 길에서 어떤 소리와 풍경을 만날까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "863dda96-8af5-43d8-977a-0e0349ca4706",
+   "appeal": "메레와 친구들이 인어 사샤를 만났어요. 사샤를 집으로 돌려보낼 수 있을까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "8681350b-5d74-41c4-9da4-696a4f14e4f1",
+   "appeal": "레보의 옷이 다 작아졌어요! 이제 어떻게 할까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "8688455c-8149-4b23-a83f-37e2b3cdc880",
+   "appeal": "겁쟁이 토끼가 하늘이 무너졌다고 생각하고 허둥지둥! 정말 하늘이 무너졌을까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "86bfef27-4ca9-4d75-babb-6bc080d2b109",
+   "appeal": "이건 뭐지? 저 애들은 뭐 하고 있지? 하나씩 가리키며 말해 봐요.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "87040a60-4afe-426a-a3fc-ac2bf2c26494",
+   "appeal": "자라지 않는 소년 피터가 런던의 창문으로 날아들어 웬디 남매를 네버랜드로 데려간다. 후크 선장과 해적이 기다린다.",
+   "audience_fit": {
+    "child": 0.7,
+    "teen": 0.6,
+    "adult": 0.4
+   },
+   "cautions": [
+    "인종·민족 고정관념"
+   ],
+   "known_for": [
+    {
+     "text": "디즈니 애니메이션 등 수많은 각색",
+     "url": "https://en.wikipedia.org/wiki/Peter_Pan"
+    }
+   ]
+  },
+  {
+   "id": "871c0f98-0c13-4ea9-87eb-79b7883559c7",
+   "appeal": "아모의 옥수수밭에서 옥수수가 하나씩 사라져요! 아모와 코코는 범인을 찾을 수 있을까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "879f6f58-7fec-4437-b474-00c1c4090881",
+   "appeal": "교역 금지를 당한 솔라 퀸 호 선원들이 주술이 실재하는 듯한 행성에서 위험한 일에 휘말린다.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.7,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "87ae253a-73d3-481c-9592-b14dc6ee4060",
+   "appeal": "자기 신뢰, 보상, 대령 — 스스로 생각하고 자기 길을 가라고 말하는 에머슨의 대표 에세이 모음.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.15,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "87bc4c68-9720-43cd-9078-ae94ecf764ed",
+   "appeal": "보데 마을의 밭을 누군가 자꾸 망가뜨려요. 마침내 사람들이 찾아낸 범인은 숲의 정령?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "87c8e4ac-84d8-415a-81c2-f0d8987588fb",
+   "appeal": "츈누와 문누가 첨벙첨벙 목욕을 해요. 소리 내어 읽기 좋은 그림책이에요.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "87c97d61-c3ae-4bd8-9059-d3d68c1d9cff",
+   "appeal": "비야, 비야! 비 오는 날 무슨 일이 생길까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "87e1e26c-53d3-451b-8bd3-d1980ceea8f4",
+   "appeal": "바다는 피그미에게 위험할 수 있어요. 피그미는 딱 맞는 자리를 찾을 수 있을까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "87e2ac21-9777-4679-bf2c-58d98bb2641d",
+   "appeal": "호랑아, 호랑아, 어디 있니? 숲속에서 호랑이를 찾아봐요.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "87f85018-0106-4d80-9c7d-e97652d0a255",
+   "appeal": "과일과 채소는 어떻게 바뀌고 자랄까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "8809bc98-3470-402a-983b-92a3d503feca",
+   "appeal": "물건은 왜 위로 떨어지지 않을까? 궁금한 게 많은 동생이 누나에게 묻고 또 물어요.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "881f32f2-c83a-45e6-a922-1e8e2ee65621",
+   "appeal": "맛있는 풀을 찾아 헤매던 아기 염소가 집에서 너무 멀리 와 버렸어요!",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "88309dac-140d-466e-af14-2411196c29d8",
+   "appeal": "나도 오토바이를 타고 싶어! 오토바이를 타려면 어떻게 해야 할까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "88605644-869d-447c-b794-e52265d83654",
+   "appeal": "옳은 행동은 가장 많은 사람의 행복을 낳는 행동인가? 밀이 공리주의를 정면으로 변호한다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.15,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "8867953f-8a1d-48af-ac79-0823c8ca6003",
+   "appeal": "모두가 살 수 있는 값싼 백신을 만들고 싶었던 면역학자 피르다우시 카드리 박사의 이야기.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "886f7332-e6a5-4be6-a84e-3527d4c64839",
+   "appeal": "고양이와 개는 무엇을 그릴지 정하지 못해요. 둘이 함께 무지개를 그릴 수 있을까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "88d0495d-221f-43c5-8160-c7a5c4e32771",
+   "appeal": "우리 이모는 시장에서 생선을 팔아요. 생선을 몇 마리 팔았는지 같이 세어 봐요.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "88ef8c5c-070a-4fda-90be-8be566b62bee",
+   "appeal": "멕시코 협곡의 목장에서 벌어지는 수수께끼와 모험. 혁명기 국경 지대를 배경으로 한 추리 소설.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.35,
+    "adult": 0.8
+   },
+   "cautions": [
+    "낡은 표현",
+    "인종·민족 고정관념"
+   ]
+  },
+  {
+   "id": "88f92939-40d0-42b7-8223-a33f7ea9dfb1",
+   "appeal": "무지개처럼 여러 빛깔을 가진 소녀들! 소녀들은 무엇이든 될 수 있어요.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "890f61db-9e09-47fe-af14-b377d4ee36f8",
+   "appeal": "이가 다 난 채로 태어난 아기? 기적이 틀림없어요! 모가우의 모험을 따라가요.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "89291367-d36a-4739-84b9-f0911548bfd0",
+   "appeal": "아일랜드 시골에 부임한 영국인 치안판사 앞에 말 거래, 사냥, 사기극이 줄줄이 벌어지는 유머 연작.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.35,
+    "adult": 0.8
+   },
+   "cautions": [
+    "방언·고어 문체"
+   ]
+  },
+  {
+   "id": "892cc74f-4ea5-49a2-8711-facae39264d6",
+   "appeal": "고향 행성에 숨겨진 전설의 슈퍼컴퓨터 「멀린」. 그것을 찾아내면 몰락한 행성을 살릴 수 있을까.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.7,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "892cd3c9-aec2-4755-948f-7953b6122d92",
+   "appeal": "빨간 장미만 자라는 마을에 한 농부가 이상한 꽃을 심었어요. 무슨 일이 생길까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "894e07f4-9f8a-4f0d-90dc-c9aa37fbde57",
+   "appeal": "신비한 안경을 쓰면 무엇이 보일까요? 세상이 다르게 보여요!",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "89611d00-4b42-4bac-90d2-893d97248db5",
+   "appeal": "날마다 누군가를 놀래 주던 유령이 어느 날 새로운 것을 찾아 나서요.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "896ecd14-ec65-4840-87f8-f4cd71b7f64a",
+   "appeal": "아푸이와 사란은 게를 잡고 수영하기로 했어요. 그런데 아푸이가 자꾸 깜빡해요!",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "897ebc8a-4a97-4df9-926a-55e7a1e77b71",
+   "appeal": "고집스럽고 상상력 없는 맥워 선장이 태풍 한가운데로 배를 몰고, 선창에선 중국인 노동자들의 은화가 쏟아진다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.35,
+    "adult": 0.8
+   },
+   "cautions": [
+    "인종·민족 고정관념"
+   ]
+  },
+  {
+   "id": "8989607d-6b41-4e8d-94cd-9b369537bc91",
+   "appeal": "크리켓 천재 마이크가 새 학교로 전학 가 괴짜 프스미스를 만난다. 워드하우스의 기숙학교 이야기.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.7,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "8993633d-9237-4ec5-a35f-6cb7d8651040",
+   "appeal": "캄보디아의 중요한 명절, 가족을 돕고 싶은 비락은 자꾸 실수를 해요. 그래도 최선을 다해요!",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "899a4703-ca00-4dd3-971b-7d4a69477b6d",
+   "appeal": "옛날엔 모든 새가 하얀색이었대요. 새들은 어떻게 알록달록해졌을까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "89a131d4-48b4-4b7f-b8fc-778436a7192d",
+   "appeal": "쉿! 아기가 자요! 그런데 왜 모두 이렇게 시끄러울까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "89d3bca9-2f11-4eaf-89ff-77995dc11a31",
+   "appeal": "피쿠의 작은 세상에는 무엇이 있을까요? 피쿠와 함께 둘러봐요.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "89d6ab11-bb68-422e-805d-f210875b4b73",
+   "appeal": "자다브는 세상에서 가장 멋진 일을 해요. 숲을 만드는 일이요! 어떻게 하는 걸까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "89e1118b-db11-4110-b12b-683eb99fd7eb",
+   "appeal": "병원에 가는 건 무서울 수 있어요! 보라는 할머니의 도움으로 두려움을 이겨낼까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "89e4effb-a6f5-4623-854d-c92670060c26",
+   "appeal": "5세기 알렉산드리아, 이교 철학자 히파티아와 젊은 수도사, 그리고 격해지는 종교 분쟁.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.35,
+    "adult": 0.8
+   },
+   "cautions": [
+    "폭력",
+    "낡은 표현",
+    "인종·민족 고정관념"
+   ]
+  },
+  {
+   "id": "8a03f191-4760-49d4-85ea-a7d13ccff7de",
+   "appeal": "금빛 머리카락을 가진 착한 공주 순케시를 괴물이 납치했어요! 공주는 어떻게 될까요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "8a2c3b77-48f2-4a3f-aa43-113a577e763a",
+   "appeal": "고마와 강아지가 동물원에서 서로를 잃어버렸어요! 찾는 걸 도와줄래요?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "8a91cee1-86d9-4dbf-bf9e-3215ee75208c",
+   "appeal": "시간과 공간, 자연은 따로 있는가 — 화이트헤드가 물리학과 철학 사이에서 자연 개념을 다시 짠다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.15,
+    "adult": 0.6
+   },
+   "cautions": []
+  }
+ ]
+}

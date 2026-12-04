@@ -1,0 +1,1203 @@
+{
+  "chunk": 19,
+  "exported_at": "2026-12-04T04:24:55.800Z",
+  "groups": [
+    {
+      "author": "A. E. W. Mason",
+      "books": [
+        {
+          "id": "ec191d91-730f-4fe6-87cd-8ae88f8b127d",
+          "title": "The Prisoner in the Opal",
+          "status": "pending",
+          "source": "standard_ebooks",
+          "source_id": "a-e-w-mason/the-prisoner-in-the-opal",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "f828605f-7fb3-490b-b1d9-8d4213542563",
+          "title": "The House of the Arrow",
+          "status": "pending",
+          "source": "standard_ebooks",
+          "source_id": "a-e-w-mason/the-house-of-the-arrow",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Aesop",
+      "books": [
+        {
+          "id": "49f63f04-b31a-4ffc-a940-36c89f27642b",
+          "title": "Aesop's Fables, Volume 10 (Fables 226-250)",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "356",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "known_non_english_author"
+          ],
+          "contributor_candidates": []
+        },
+        {
+          "id": "4e5575cd-ad16-43fb-929c-d7839fe9e53f",
+          "title": "Aesop's Fables, Volume 01 (Fables 1-25)",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "353",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "known_non_english_author"
+          ],
+          "contributor_candidates": []
+        },
+        {
+          "id": "daf68003-c5b5-4b80-a998-a8f8fc008962",
+          "title": "Aesop's Fables, Volume 12 (Fables 276-284)",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "359",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "known_non_english_author"
+          ],
+          "contributor_candidates": []
+        },
+        {
+          "id": "f06bd8a4-2cc6-4acb-b394-36a693472341",
+          "title": "Aesop's Fables, Volume 02 (Fables 26-50)",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "360",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "known_non_english_author"
+          ],
+          "contributor_candidates": []
+        },
+        {
+          "id": "fd5f4bed-e0c3-4afb-beee-abcf96e83611",
+          "title": "Aesop's Fables, Volume 11 (Fables 251-275)",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "357",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "known_non_english_author"
+          ],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Agatha Christie",
+      "books": [
+        {
+          "id": "dc5b783e-6675-485d-8da8-27b3f158b596",
+          "title": "Partners in Crime",
+          "status": "pending",
+          "source": "standard_ebooks",
+          "source_id": "agatha-christie/partners-in-crime",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Ameen Rihani",
+      "books": [
+        {
+          "id": "1efd3b70-78f8-4dd4-90d7-748a5815e14a",
+          "title": "The Book of Khalid",
+          "status": "pending",
+          "source": "standard_ebooks",
+          "source_id": "ameen-rihani/the-book-of-khalid",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "American Standard Version",
+      "books": [
+        {
+          "id": "08b2fb51-d909-4709-b40e-e10d1db151d3",
+          "title": "Bible (ASV) 18: Job",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "520",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "46130bd2-f063-459e-acd1-5f7fe1c186c0",
+          "title": "Bible (ASV) NT 18: Epistle to Philemon",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "1308",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "5c3f11b3-bfc7-4845-a845-041226aeab98",
+          "title": "Bible (ASV) NT 20: James",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "1365",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "83ed29cf-4c13-4189-8128-08e73bb4ef30",
+          "title": "Bible (ASV) NT 02: Mark",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "1346",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "9f6cacc8-f66d-4e0c-8f1e-bd7b33bf8baa",
+          "title": "Bible (ASV) NT 19: Hebrews",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "1363",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "acde6e51-6389-47fc-90c7-e574e0a4c00e",
+          "title": "Bible (ASV) NT 26: Epistle of Jude",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "1309",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "b13964db-e536-41fe-873d-ddb3ae401d2d",
+          "title": "Bible (ASV) NT 21: 1 Peter",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "1374",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "c260aa74-a8ac-4086-809e-444c83591237",
+          "title": "Bible (ASV) NT 10: Ephesians",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "1380",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "ca5b6a2f-3ab5-4ebf-ba8b-7ae69e10c33f",
+          "title": "Bible (ASV) NT 06: Romans",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "1274",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "d4782990-b627-4c1b-80a5-de3af353786b",
+          "title": "Bible (ASV) NT 22: 2 Peter",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "1375",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "d49e3be3-bdd9-40f3-a944-19532ddc905a",
+          "title": "Bible (ASV) NT 09: Galatians",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "1230",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "deb0d77e-72f1-4d42-a1bd-946359f75815",
+          "title": "Bible (ASV) NT 23: 1 John",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "1305",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "df1c582a-a686-40f7-832d-3947669280a6",
+          "title": "Bible (ASV) NT 24: 2 John",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "1306",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "e308e4c4-2d89-4483-9e44-6b1990ddb792",
+          "title": "Bible (ASV) NT 12: Colossians",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "1383",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "e3097fc7-010d-4eb0-b98b-27ee7b5def80",
+          "title": "Bible (ASV) NT 11: Philippians",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "1381",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "f9df1541-cdc8-4fa1-9db6-a3c77d4a6c8f",
+          "title": "Bible (ASV) NT 25: 3 John",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "1307",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Ann Radcliffe",
+      "books": [
+        {
+          "id": "b07e396c-bd7c-4a4f-8b02-3ffaff66dbe2",
+          "title": "The Italian",
+          "status": "pending",
+          "source": "standard_ebooks",
+          "source_id": "ann-radcliffe/the-italian",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Anna Katharine Green",
+      "books": [
+        {
+          "id": "e2eff147-9d76-4a24-b42b-e840e8265a04",
+          "title": "Hand and Ring",
+          "status": "pending",
+          "source": "standard_ebooks",
+          "source_id": "anna-katharine-green/hand-and-ring",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Anonymous",
+      "books": [
+        {
+          "id": "943070be-9ccc-4b14-b2d9-a92bbac25c2b",
+          "title": "Arabian Nights Entertainments, Volume 01",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "958",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Anton Chekhov",
+      "books": [
+        {
+          "id": "95a5abcb-d9e5-4c4f-b1ac-1a4730d556cb",
+          "title": "Ivanov",
+          "status": "pending",
+          "source": "standard_ebooks",
+          "source_id": "anton-chekhov/ivanov/constance-garnett",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug",
+            "known_non_english_author"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "constance-garnett",
+              "name": "Constance Garnett"
+            }
+          ]
+        },
+        {
+          "id": "dff69329-0f73-4d5d-bc72-2bf04b2495bc",
+          "title": "Tales of Chekhov Vol. 01",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "1325",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": 1904,
+          "need_author": false,
+          "translation_signals": [
+            "known_non_english_author"
+          ],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Antonio Colmenero de Ledesma",
+      "books": [
+        {
+          "id": "196390b5-2176-44b6-a456-833721fc5b1e",
+          "title": "Chocolate: or, An Indian Drinke",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "1214",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Aristophanes",
+      "books": [
+        {
+          "id": "054c2bfe-4dfd-46b8-9240-8d5d9a34ab27",
+          "title": "The Birds",
+          "status": "pending",
+          "source": "standard_ebooks",
+          "source_id": "aristophanes/the-birds/the-athenian-society",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "the-athenian-society",
+              "name": "The Athenian Society"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "Aristotle",
+      "books": [
+        {
+          "id": "ffd8f9bf-9309-49d0-a1d0-436a38a89402",
+          "title": "Politics",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "1360",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "known_non_english_author"
+          ],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Arthur B. Reeve",
+      "books": [
+        {
+          "id": "554dcdeb-3023-4d4e-93e0-cc16829d3cb4",
+          "title": "Craig Kennedy Stories",
+          "status": "pending",
+          "source": "standard_ebooks",
+          "source_id": "arthur-b-reeve/craig-kennedy-stories",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Arthur Conan Doyle",
+      "books": [
+        {
+          "id": "8dac5127-e2a0-4f84-9e32-715d9b5780aa",
+          "title": "Brigadier Gerard Stories",
+          "status": "pending",
+          "source": "standard_ebooks",
+          "source_id": "arthur-conan-doyle/brigadier-gerard-stories",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "abe1e83c-8320-4604-ba13-e00d4a4b7a1a",
+          "title": "The Maracot Deep",
+          "status": "pending",
+          "source": "standard_ebooks",
+          "source_id": "arthur-conan-doyle/the-maracot-deep",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "af0a22be-1a45-41b9-bf15-e05f27ea193a",
+          "title": "Sir Nigel",
+          "status": "pending",
+          "source": "standard_ebooks",
+          "source_id": "arthur-conan-doyle/sir-nigel",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Arthur Ransome",
+      "books": [
+        {
+          "id": "2efe4d36-0f64-444f-b8b2-641619ec24c2",
+          "title": "Racundra’s First Cruise",
+          "status": "pending",
+          "source": "standard_ebooks",
+          "source_id": "arthur-ransome/racundras-first-cruise",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Bai Li 李白",
+      "books": [
+        {
+          "id": "cc942425-6ec9-40f2-ae2b-6b223494fea4",
+          "title": "Drinking Alone by Moonlight",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "1130",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Benito Pérez Galdós",
+      "books": [
+        {
+          "id": "976409bb-6797-4521-9003-31d9b405f0cf",
+          "title": "Saragossa",
+          "status": "pending",
+          "source": "standard_ebooks",
+          "source_id": "benito-perez-galdos/saragossa/minna-caroline-smith",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug",
+            "known_non_english_author"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "minna-caroline-smith",
+              "name": "Minna Caroline Smith"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "Brewster Kahle",
+      "books": [
+        {
+          "id": "36cf0f33-3dcd-4fc5-b5bf-57a8b18859b6",
+          "title": "Open Library",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "358",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "C. H. Spurgeon",
+      "books": [
+        {
+          "id": "47dffd7f-ecb7-493a-ad80-963df63c5e05",
+          "title": "The Art of Illustration",
+          "status": "pending",
+          "source": "standard_ebooks",
+          "source_id": "c-h-spurgeon/the-art-of-illustration",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Calvin Coolidge",
+      "books": [
+        {
+          "id": "4036df71-7005-42f0-b5c7-e5562c12db4a",
+          "title": "The Autobiography of Calvin Coolidge",
+          "status": "pending",
+          "source": "standard_ebooks",
+          "source_id": "calvin-coolidge/the-autobiography-of-calvin-coolidge",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Carlo Collodi",
+      "books": [
+        {
+          "id": "a364adca-09f3-43cf-ad68-e7f8da9b5251",
+          "title": "Adventures of Pinocchio",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "351",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": 1890,
+          "need_author": false,
+          "translation_signals": [
+            "known_non_english_author"
+          ],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Carolyn Wells",
+      "books": [
+        {
+          "id": "db1d5840-78ae-447d-ab32-b8187e7ac5fc",
+          "title": "The Gold Bag",
+          "status": "pending",
+          "source": "standard_ebooks",
+          "source_id": "carolyn-wells/the-gold-bag",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Charles Dickens",
+      "books": [
+        {
+          "id": "351ece49-2934-4455-9bf3-c3eef946b361",
+          "title": "The Mystery of Edwin Drood",
+          "status": "pending",
+          "source": "standard_ebooks",
+          "source_id": "charles-dickens/the-mystery-of-edwin-drood",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Charles Kingsley",
+      "books": [
+        {
+          "id": "89e4effb-a6f5-4623-854d-c92670060c26",
+          "title": "Hypatia",
+          "status": "pending",
+          "source": "standard_ebooks",
+          "source_id": "charles-kingsley/hypatia",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Charlotte M. Yonge",
+      "books": [
+        {
+          "id": "c2fab4b2-e2d3-4792-8c98-d00e6ac9b005",
+          "title": "The Clever Woman of the Family",
+          "status": "pending",
+          "source": "standard_ebooks",
+          "source_id": "charlotte-m-yonge/the-clever-woman-of-the-family",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Chrétien, de Troyes, active 12th century",
+      "books": [
+        {
+          "id": "cf423dfb-c2df-4a12-92b3-f239adb2a68e",
+          "title": "Four Arthurian Romances",
+          "status": "pending",
+          "source": "gutenberg",
+          "source_id": "831",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Confucius",
+      "books": [
+        {
+          "id": "26f06540-8b46-42fd-b7d0-52e23a06b75c",
+          "title": "Analects",
+          "status": "pending",
+          "source": "standard_ebooks",
+          "source_id": "confucius/analects/james-legge",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug",
+            "known_non_english_author"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "james-legge",
+              "name": "James Legge"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "D. L. Moody",
+      "books": [
+        {
+          "id": "0cdf4de2-6b71-47fe-8ba6-fdfbd9d9b554",
+          "title": "The Way to God and How to Find It",
+          "status": "pending",
+          "source": "standard_ebooks",
+          "source_id": "d-l-moody/the-way-to-god-and-how-to-find-it",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "David Hume",
+      "books": [
+        {
+          "id": "0b85e819-4bf9-4741-b888-800e03ba3bcf",
+          "title": "A Treatise of Human Nature",
+          "status": "pending",
+          "source": "standard_ebooks",
+          "source_id": "david-hume/a-treatise-of-human-nature",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "e0e7be65-a46a-4c60-8cc0-89653c79cc7c",
+          "title": "An Enquiry Concerning the Principles of Morals",
+          "status": "pending",
+          "source": "standard_ebooks",
+          "source_id": "david-hume/an-enquiry-concerning-the-principles-of-morals",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Dorothy M. Richardson",
+      "books": [
+        {
+          "id": "62c95586-0bb6-4811-8205-b9c11d2d6c09",
+          "title": "Oberland",
+          "status": "pending",
+          "source": "standard_ebooks",
+          "source_id": "dorothy-m-richardson/oberland",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "6adaeaf8-c986-4d23-8371-4e172dbd7348",
+          "title": "Revolving Lights",
+          "status": "pending",
+          "source": "standard_ebooks",
+          "source_id": "dorothy-m-richardson/revolving-lights",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "a221a6a0-2ea5-42fb-9e3a-fed7c7cbc63c",
+          "title": "Deadlock",
+          "status": "pending",
+          "source": "standard_ebooks",
+          "source_id": "dorothy-m-richardson/deadlock",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "d8181b4b-46d6-4ce2-92f1-833dd089c943",
+          "title": "Interim",
+          "status": "pending",
+          "source": "standard_ebooks",
+          "source_id": "dorothy-m-richardson/interim",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "ddd7cca4-7449-4d0a-9a45-94a18a46ffd4",
+          "title": "The Trap",
+          "status": "pending",
+          "source": "standard_ebooks",
+          "source_id": "dorothy-m-richardson/the-trap",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Douay-Rheims Version (DRV)",
+      "books": [
+        {
+          "id": "b4166036-5a65-475f-a7f4-ec77526e96d5",
+          "title": "Bible (DRV) Apocrypha/Deuterocanon: Tobias",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "812",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "E. Nesbit",
+      "books": [
+        {
+          "id": "c8b5a190-f3b5-4441-8745-d7093c4bd307",
+          "title": "Beautiful Stories from Shakespeare",
+          "status": "pending",
+          "source": "standard_ebooks",
+          "source_id": "e-nesbit/beautiful-stories-from-shakespeare",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Edgar Rice Burroughs",
+      "books": [
+        {
+          "id": "5e9a3cee-30b1-4c22-bbcd-22810c2d3e37",
+          "title": "A Fighting Man of Mars",
+          "status": "pending",
+          "source": "standard_ebooks",
+          "source_id": "edgar-rice-burroughs/a-fighting-man-of-mars",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "7ef43337-3554-4093-819c-6993c2b824a8",
+          "title": "Pirates of Venus",
+          "status": "pending",
+          "source": "standard_ebooks",
+          "source_id": "edgar-rice-burroughs/pirates-of-venus",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "d4ca6394-088a-420b-b6b5-6aa0ad874ecf",
+          "title": "The Cave Girl",
+          "status": "pending",
+          "source": "standard_ebooks",
+          "source_id": "edgar-rice-burroughs/the-cave-girl",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Edgar Saltus",
+      "books": [
+        {
+          "id": "40975f31-4de7-4bfb-9918-8600bc9f467d",
+          "title": "Short Fiction",
+          "status": "pending",
+          "source": "standard_ebooks",
+          "source_id": "edgar-saltus/short-fiction",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "7101584e-1b4b-4a39-9080-eaaef400d2be",
+          "title": "The Perfume of Eros",
+          "status": "pending",
+          "source": "standard_ebooks",
+          "source_id": "edgar-saltus/the-perfume-of-eros",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Edmund Burke",
+      "books": [
+        {
+          "id": "f7f35778-6fb9-48a1-b685-0d5951f373ae",
+          "title": "Reflections on the Revolution in France",
+          "status": "pending",
+          "source": "standard_ebooks",
+          "source_id": "edmund-burke/reflections-on-the-revolution-in-france",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Émile Gaboriau",
+      "books": [
+        {
+          "id": "968a177f-69b1-48d4-8fc1-2ae37ee12bcf",
+          "title": "File No. 113",
+          "status": "pending",
+          "source": "standard_ebooks",
+          "source_id": "emile-gaboriau/file-no-113/james-r-osgood-and-company",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "james-r-osgood-and-company",
+              "name": "James R. Osgood And Company"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "Epictetus",
+      "books": [
+        {
+          "id": "1979b155-95a2-4f55-a51b-d1ea517dfc2f",
+          "title": "Enchiridion of Epictetus",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "518",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "db3b7178-3411-4058-a06a-9a4213aadf68",
+          "title": "Golden Sayings of Epictetus",
+          "status": "pending",
+          "source": "librivox",
+          "source_id": "1358",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Ernst Jünger",
+      "books": [
+        {
+          "id": "06760f64-9d88-4fd7-b3c8-9bf0f84fe33c",
+          "title": "The Storm of Steel",
+          "status": "pending",
+          "source": "standard_ebooks",
+          "source_id": "ernst-junger/the-storm-of-steel/basil-creighton",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "basil-creighton",
+              "name": "Basil Creighton"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "Fergus Hume",
+      "books": [
+        {
+          "id": "1a041c68-4155-45cb-a2a3-ce3961024b6b",
+          "title": "The Green Mummy",
+          "status": "pending",
+          "source": "standard_ebooks",
+          "source_id": "fergus-hume/the-green-mummy",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Franklin W. Dixon",
+      "books": [
+        {
+          "id": "a11e7812-a8df-421b-bded-d5b439f1ad86",
+          "title": "The Great Airport Mystery",
+          "status": "pending",
+          "source": "standard_ebooks",
+          "source_id": "franklin-w-dixon/the-great-airport-mystery",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    }
+  ]
+}

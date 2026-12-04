@@ -1,0 +1,753 @@
+{
+ "items": [
+  {
+   "id": "c296c56d-a1ef-4cb2-b81f-1345dc38e485",
+   "appeal": "외딴 집에서 살해된 과부, 아마추어 탐정 타바레가 단서를 하나씩 엮어 간다 — 근대 추리의 선구.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.55
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "c2add6c3-1930-4dc6-8a92-ba360e9c1442",
+   "appeal": "열한 살 윌리엄은 좋은 뜻으로 시작하지만 언제나 소동으로 끝난다.",
+   "audience_fit": {
+    "child": 0.6,
+    "teen": 0.55,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "c2b76cb0-7ad0-45c0-b45c-764d01922907",
+   "appeal": "허풍쟁이 이야기꾼의 말투로 펼쳐지는 기발하고 엉뚱한 SF 단편들.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "c2bf955d-cb43-4c88-ac18-a4ca56d2bbd6",
+   "appeal": "브라만의 아들 싯다르타는 가르침을 버리고 직접 살아 보며 깨달음을 찾는다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.55,
+    "adult": 0.65
+   },
+   "cautions": [],
+   "known_for": [
+    {
+     "text": "헤세의 대표작",
+     "url": "https://en.wikipedia.org/wiki/Siddhartha_(novel)"
+    }
+   ]
+  },
+  {
+   "id": "c2d104d5-da4d-42bd-b5d9-009d1c221d9b",
+   "appeal": "요정의 과일이 금지된 마을, 시장의 아들이 그것을 먹고 사라진다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "c2e8af29-583d-4d8b-8ef3-a0f8f0ca9c33",
+   "appeal": "형제의 배신으로 노예선에 팔린 영국 신사가 바르바리 해적이 되어 돌아온다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.55,
+    "adult": 0.55
+   },
+   "cautions": [
+    "폭력",
+    "인종·민족 고정관념"
+   ]
+  },
+  {
+   "id": "c2f5bf71-7a79-417c-8d52-1a3ea848416e",
+   "appeal": "포목점 점원이 자전거 휴가를 떠났다가 곤경에 처한 처녀를 돕게 된다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.45,
+    "adult": 0.55
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "c2f79e22-3874-41be-b7d2-0399d2c16aef",
+   "appeal": "마크 트웨인이 자기 인생을 시간 순서 없이 생각나는 대로 이야기한다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.55
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "c31ebd1a-0a01-43e4-9f80-070e2048e493",
+   "appeal": "페르시아는 왜 그리스를 쳤나 — 소문과 일화가 가득한 서양 최초의 역사서.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.25,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력",
+    "매우 긴 분량"
+   ]
+  },
+  {
+   "id": "c3279aff-225f-4ae4-a256-90629f3696aa",
+   "appeal": "소인국에선 거인, 거인국에선 장난감 — 걸리버가 가는 곳마다 인간의 모습이 우스워진다.",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": [
+    "낡은 표현"
+   ],
+   "known_for": [
+    {
+     "text": "여러 차례 영화화",
+     "url": "https://en.wikipedia.org/wiki/Gulliver%27s_Travels"
+    }
+   ]
+  },
+  {
+   "id": "c35b1b27-4ef2-40bf-86b7-aca5eb4828fd",
+   "appeal": "빨간 손수레, 냉장고 속 자두 — 평범한 사물이 시가 되는 순간들.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "c3670085-968a-41cf-89b7-15814946e7d9",
+   "appeal": "전 세계 요정 이야기와 신기한 이야기를 아이들을 위해 한 권에 모았다.",
+   "audience_fit": {
+    "child": 0.75,
+    "teen": 0.35,
+    "adult": 0.25
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "c3786247-c363-4760-86d3-ae2736515571",
+   "appeal": "영국 해안가 젊은이들이 우물에서 성배일지 모를 잔을 건져 올린다 — 실험적 모더니즘 소설.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.15,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "c3b22298-3681-423c-a8ef-66ec1b726492",
+   "appeal": "바바 야가, 불사신 코셰이, 바보 이반 — 러시아 민담 속 마녀와 영웅들.",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.5,
+    "adult": 0.45
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "c3bf65d8-4d0d-44d5-a6c0-9f5b246edfca",
+   "appeal": "유령이 나온다는 브루클린 헌책방, 사라진 책 한 권에 폭탄 음모가 숨어 있다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "c4005164-e229-4ffa-93bf-8210335781da",
+   "appeal": "자메이카 출신 메리 시콜이 크림전쟁 전장 가까이 호텔을 세워 병사들을 돌본 이야기.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.55
+   },
+   "cautions": [
+    "인종·민족 고정관념"
+   ]
+  },
+  {
+   "id": "c44f801b-eadf-45cb-9a50-d371b1852fab",
+   "appeal": "이야기 속에 수학 문제가 숨어 있다 — 캐럴이 잡지에 연재한 퍼즐 이야기.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.35,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "c4909298-a3e5-4e32-bd69-6461c298fd12",
+   "appeal": "냉전 시대 요원들이 시간을 거슬러 청동기 시대로 간다 — 적도 그곳에 와 있었다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.6,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "c4d008c3-4602-4c4f-b485-47106d3a5233",
+   "appeal": "딸을 잃은 아버지가 꿈속에서 천국의 강 건너편 딸을 만난다 — 14세기 영시.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.45
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)",
+    "방언·고어 문체"
+   ]
+  },
+  {
+   "id": "c4d6643c-94e8-4ac3-baf7-fa6992180c0e",
+   "appeal": "학대하는 아버지에게서 도망친 허크와 자유를 찾는 짐, 뗏목 위에서 우정과 양심이 자란다.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.65,
+    "adult": 0.6
+   },
+   "cautions": [
+    "인종·민족 고정관념",
+    "방언·고어 문체"
+   ],
+   "known_for": [
+    {
+     "text": "미국 문학의 대표작",
+     "url": "https://en.wikipedia.org/wiki/Adventures_of_Huckleberry_Finn"
+    }
+   ]
+  },
+  {
+   "id": "c4e2e42d-bb5c-45ae-a0e6-e869892de253",
+   "appeal": "페인트로 부자가 된 사일러스, 보스턴 상류 사회에 끼려다 정직과 파산 사이에 선다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.25,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "c52c7ec1-b8c2-4652-aca1-4428e5a9d75a",
+   "appeal": "로마는 왜 무너졌나, 기독교 탓인가 — 아우구스티누스가 두 도성으로 답한 대작.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.05,
+    "adult": 0.35
+   },
+   "cautions": [
+    "매우 긴 분량"
+   ]
+  },
+  {
+   "id": "c52ca31c-8c83-4313-8bd9-31097206ea90",
+   "appeal": "한 번의 겁먹은 도약으로 명예를 잃은 짐, 멀리 떠나 그 실수를 만회하려 한다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": [
+    "인종·민족 고정관념"
+   ]
+  },
+  {
+   "id": "c52cd787-e57e-4aaf-a241-5198deca35b4",
+   "appeal": "1차대전 종군기자로 간 링 라드너가 투덜거림과 농담으로 쓴 프랑스 체류기.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "c537b347-6cfe-4e81-8542-c3999c3031b4",
+   "appeal": "리투아니아 이민자 유르기스가 시카고 도축장에서 겪는 끔찍한 노동 — 법까지 바꾼 고발 소설.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.6
+   },
+   "cautions": [
+    "폭력",
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "c557bd6f-47fc-4912-ad91-cdefcc9cf047",
+   "appeal": "자코바이트 반란 중 밀사가 된 청년이 잉글랜드 시골을 가로지르며 비밀 임무를 수행한다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "c55fc217-e146-4d09-a824-0b73ff573541",
+   "appeal": "납치된 개 벅이 알래스카 썰매개가 되어 살아남으며 안에 잠든 야생을 깨운다.",
+   "audience_fit": {
+    "child": 0.35,
+    "teen": 0.7,
+    "adult": 0.55
+   },
+   "cautions": [
+    "폭력"
+   ],
+   "known_for": [
+    {
+     "text": "여러 차례 영화화",
+     "url": "https://en.wikipedia.org/wiki/The_Call_of_the_Wild"
+    }
+   ]
+  },
+  {
+   "id": "c5b1284c-9b85-4dfb-bffe-9ee79ce2adf2",
+   "appeal": "교양 있는 슐레겔 자매, 실리적인 윌콕스 가, 가난한 사무원 — 하워즈 엔드는 결국 누구의 집이 될까.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "c5bad63f-6620-40ff-b267-caf846dc4de0",
+   "appeal": "전쟁 전 런던 강변에 웅크린 노숙자들, 로런스가 본 밤의 풍경.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "c5c98986-30ed-4d24-b81b-6ab6fdf0f51e",
+   "appeal": "물통에서 산 디오게네스, 콩을 피하던 피타고라스 — 고대 철학자들의 일화 모음.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.25,
+    "adult": 0.5
+   },
+   "cautions": [
+    "매우 긴 분량"
+   ]
+  },
+  {
+   "id": "c5cdbf9c-e344-4591-8fff-014cb0ae8567",
+   "appeal": "권태로운 귀족 오네긴은 시골 처녀 타티야나의 고백을 거절한다 — 몇 년 뒤 다시 만나기 전까지.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "c5fa542a-0b6f-4f50-a757-510b890af149",
+   "appeal": "다리를 앗아 간 흰 고래를 쫓는 에이해브 선장, 배 전체가 그의 광기에 끌려간다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.55
+   },
+   "cautions": [
+    "매우 긴 분량",
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ],
+   "known_for": [
+    {
+     "text": "미국 문학의 대표작",
+     "url": "https://en.wikipedia.org/wiki/Moby-Dick"
+    }
+   ]
+  },
+  {
+   "id": "c655b87f-a592-4b3a-b9cb-5638f8d90b84",
+   "appeal": "은하 순찰대의 첫 렌즈맨이 되는 버지니아 킨니슨의 이야기 — 렌즈맨 시리즈의 출발.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.45
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "c65ee1df-60ce-4489-9d3d-4f08f6bb811f",
+   "appeal": "런던 인쇄공과 비국교도 신자들이 개혁의 꿈을 꾸다 좌절한다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.15,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "c670fdc8-aa0b-4856-98e9-45bc6c9d6e92",
+   "appeal": "인간과 기술, 신앙을 진지하게 묻는 1950년대 SF 단편들.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "c6a49701-fd12-4029-91a3-f68eecb2724d",
+   "appeal": "사제가 되지 못한 남자가 하루아침에 교황으로 선출된다 — 작가의 소망이 담긴 환상 풍자.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.15,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "c6ccc25f-506a-49b6-b0d5-65f135997dc6",
+   "appeal": "짧은 동물 이야기마다 한 줄 교훈이 숨어 있어, 결말 전에 교훈을 맞혀 보게 된다.",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.5,
+    "adult": 0.4
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "c6f0c08e-5af1-4cee-8b5b-ab12fb9685de",
+   "appeal": "일본 귀족이 고른 시인 백 명의 시 한 수씩 — 계절과 사랑을 짧게 담은 와카.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "c6f5000d-93dc-4b8e-89d0-e6632ee00832",
+   "appeal": "시골 소녀 잔이 군대를 이끌다 화형당하기까지, 그녀의 시종이 지켜본 일생.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.45,
+    "adult": 0.55
+   },
+   "cautions": [
+    "폭력",
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "c737450e-8b61-4027-898f-9ca971aca2c6",
+   "appeal": "아버지가 전쟁에 간 동안 네 자매는 가난 속에서 각자의 꿈과 사랑을 키워 간다.",
+   "audience_fit": {
+    "child": 0.6,
+    "teen": 0.7,
+    "adult": 0.55
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ],
+   "known_for": [
+    {
+     "text": "여러 차례 영화화",
+     "url": "https://en.wikipedia.org/wiki/Little_Women"
+    }
+   ]
+  },
+  {
+   "id": "c73fe739-1377-4bb9-aae7-1f2078140c28",
+   "appeal": "러시아 혁명기, 세 자매에 얽힌 영국 청년은 아무것도 이루지 못한 채 시간을 흘려보낸다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "c745cb7c-1dad-4cb5-a75e-bfb8750f7b4e",
+   "appeal": "납치되어 무법자로 길러진 영국 왕자 노먼, 자기 출생을 모른 채 귀족들과 싸운다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.5,
+    "adult": 0.4
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "c75ce724-5e4c-4550-b4ed-28e2fb462c7d",
+   "appeal": "정부 없는 사회는 가능할까 — 이탈리아 아나키스트가 쓴 짧은 정치 에세이.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "c76961a5-36f8-427c-bca3-6774049ae0d2",
+   "appeal": "메인 주 해안 마을에서 한 여름을 보낸 작가가 늙은 주민들의 이야기를 듣는다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.5
+   },
+   "cautions": [
+    "방언·고어 문체"
+   ]
+  },
+  {
+   "id": "c777cc37-b96e-4eb5-a283-9e61ccf7178f",
+   "appeal": "\"최고의 시절이자 최악의 시절\" — 혁명 파리의 단두대 앞에서 한 남자가 사랑을 위해 대신 선다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": [
+    "폭력",
+    "매우 긴 분량"
+   ],
+   "known_for": [
+    {
+     "text": "역대 가장 많이 팔린 소설 중 하나",
+     "url": "https://en.wikipedia.org/wiki/A_Tale_of_Two_Cities"
+    }
+   ]
+  },
+  {
+   "id": "c78aa483-1002-4123-83ec-49722489a8b9",
+   "appeal": "생일에 물려받은 인도 다이아몬드가 그날 밤 사라진다 — 여러 증인의 기록으로 짜 맞추는 추리.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.65
+   },
+   "cautions": [
+    "인종·민족 고정관념",
+    "매우 긴 분량"
+   ]
+  },
+  {
+   "id": "c7aa19fa-4dc6-4050-b63c-a131e81ad9e5",
+   "appeal": "도움을 청한 편지를 받고 프랑스로 간 푸아로, 도착해 보니 의뢰인은 골프장에서 죽어 있었다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "c7d0ff23-9095-4a39-9230-badbe914fe23",
+   "appeal": "「Amazing Grace」의 노랫말이 처음 실린 찬송시집 — 노예선 선장이었던 작사가의 고백.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "c7ed8752-d39f-4695-a8c9-1925b91fcbcd",
+   "appeal": "첫 무도회에서 오만한 다아시를 싫어하게 된 엘리자베스, 첫인상은 얼마나 틀릴 수 있을까.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.65,
+    "adult": 0.7
+   },
+   "cautions": [],
+   "known_for": [
+    {
+     "text": "수많은 영화·드라마화",
+     "url": "https://en.wikipedia.org/wiki/Pride_and_Prejudice"
+    }
+   ]
+  },
+  {
+   "id": "c7f50235-0f13-4a51-9bfb-5ffaeaf1a09f",
+   "appeal": "아이오와 개척지로 돌아온 웰리가 자신의 연인을 둘러싼 비밀을 알게 된다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": [
+    "성적 내용"
+   ]
+  },
+  {
+   "id": "c811fb6c-51d7-43be-a364-33d2b6e5cafa",
+   "appeal": "열 살 소년 니콜렌카의 하루와 감정을 섬세하게 따라가는 톨스토이의 첫 소설.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.4,
+    "adult": 0.55
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "c8884e8f-9ae6-4bcc-a103-809dfe12c271",
+   "appeal": "인색한 헌책방 주인과 결혼한 과부, 돈을 아끼는 마음이 사랑과 생명까지 갉아먹는다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.55
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "c8985479-5673-43e3-8daf-2e4f5564069d",
+   "appeal": "마을 유지가 살해되고 은퇴한 푸아로가 나선다 — 추리 소설 역사상 가장 유명한 반전 중 하나.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.7
+   },
+   "cautions": [],
+   "known_for": [
+    {
+     "text": "추리 소설 명작으로 꼽힘",
+     "url": "https://en.wikipedia.org/wiki/The_Murder_of_Roger_Ackroyd"
+    }
+   ]
+  },
+  {
+   "id": "c8a4b0a6-557a-4f08-9580-aeea3092e8e8",
+   "appeal": "시드니 근교의 말썽꾸러기 일곱 남매, 엄격한 아버지 아래 웃기고도 가슴 아픈 일들이 생긴다.",
+   "audience_fit": {
+    "child": 0.6,
+    "teen": 0.55,
+    "adult": 0.4
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "c8b5400b-77f7-4925-bde0-70364561bfe7",
+   "appeal": "신앙에 확신을 잃은 젊은 목사가 고독 속에서 자기 길을 찾는 내면 고백.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.15,
+    "adult": 0.45
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "c8ea8725-3e9a-4412-a9c8-017c1c765587",
+   "appeal": "열 살 소년 니콜렌카의 하루와 감정 — 톨스토이의 첫 소설을 러시아어 원문으로.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.35
+   },
+   "cautions": []
+  },
+  {
+   "id": "c8eccae3-65ba-4055-8f62-28b1f76d2505",
+   "appeal": "팔려 가는 톰 아저씨와 아이를 안고 얼음 강을 건너는 엘리자 — 남북전쟁을 앞당겼다는 소설.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.4,
+    "adult": 0.55
+   },
+   "cautions": [
+    "인종·민족 고정관념",
+    "폭력",
+    "방언·고어 문체"
+   ],
+   "known_for": [
+    {
+     "text": "노예제 반대 여론을 키운 소설",
+     "url": "https://en.wikipedia.org/wiki/Uncle_Tom%27s_Cabin"
+    }
+   ]
+  },
+  {
+   "id": "c9163753-4cc6-45fc-a419-f9cc72d91c33",
+   "appeal": "담장 칠하기를 놀이로 바꾸는 꾀돌이 톰, 한밤 묘지에서 살인을 목격한다.",
+   "audience_fit": {
+    "child": 0.6,
+    "teen": 0.65,
+    "adult": 0.5
+   },
+   "cautions": [
+    "인종·민족 고정관념",
+    "낡은 표현"
+   ],
+   "known_for": [
+    {
+     "text": "여러 차례 영화화",
+     "url": "https://en.wikipedia.org/wiki/The_Adventures_of_Tom_Sawyer"
+    }
+   ]
+  },
+  {
+   "id": "c91e89de-69e3-4468-ba3f-b6092b4f5587",
+   "appeal": "괴도 뤼팽이 직접 털어놓는 사건들 — 그는 이번엔 누구를 속였을까.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.55,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "c94796f9-94f8-41b5-93ec-f156c4552681",
+   "appeal": "살찐 몸 구석구석을 유머 소재로 삼은 코브의 해부학 농담.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.45
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  }
+ ]
+}

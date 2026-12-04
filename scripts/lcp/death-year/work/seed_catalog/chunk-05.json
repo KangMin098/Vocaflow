@@ -1,0 +1,1033 @@
+{
+  "chunk": 5,
+  "exported_at": "2026-12-04T03:08:22.150Z",
+  "groups": [
+    {
+      "author": "Edward Bulwer-Lytton",
+      "books": [
+        {
+          "id": "97ae47ae-1974-4804-a92b-8dbb7b069d0a",
+          "title": "The Coming Race",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "edward-bulwer-lytton/the-coming-race",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Edward Eggleston",
+      "books": [
+        {
+          "id": "184d0bcd-9062-4f25-a2e3-8c5b8a9500cb",
+          "title": "The Hoosier Schoolmaster",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "edward-eggleston/the-hoosier-schoolmaster",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Edward Gibbon",
+      "books": [
+        {
+          "id": "70378d22-e270-4324-97d4-ca4c9637a833",
+          "title": "The History of the Decline and Fall of the Roman Empire",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "edward-gibbon/the-history-of-the-decline-and-fall-of-the-roman-empire",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Edward Lear",
+      "books": [
+        {
+          "id": "830d0245-9635-41c2-84d8-074fb5e80094",
+          "title": "Nonsense Books",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "edward-lear/nonsense-books",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Edward Noyes Westcott",
+      "books": [
+        {
+          "id": "15963996-8e61-4469-a9c1-5e539807a90d",
+          "title": "David Harum",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "edward-noyes-westcott/david-harum",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Edward Payson Roe",
+      "books": [
+        {
+          "id": "2d92b1af-76b0-4b09-8f7c-dfee7c4d5396",
+          "title": "Barriers Burned Away",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "edward-payson-roe/barriers-burned-away",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "c0309967-3284-45c3-9e3b-aec8b4b9e8ee",
+          "title": "Driven Back to Eden",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "edward-payson-roe/driven-back-to-eden",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Edward Thomas",
+      "books": [
+        {
+          "id": "1d1c3ecc-a38c-4c5a-9796-e62fcf986b66",
+          "title": "Poetry",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "edward-thomas/poetry",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Edward Whymper",
+      "books": [
+        {
+          "id": "f2724a91-2bf4-4225-aa99-11c6fddff971",
+          "title": "Scrambles Amongst the Alps in the Years 1860–69",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "edward-whymper/scrambles-amongst-the-alps-in-the-years-1860-69",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Edwin A. Abbott",
+      "books": [
+        {
+          "id": "af31e746-8699-4eff-87c0-c2889ac20714",
+          "title": "Flatland",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "edwin-a-abbott/flatland",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Eleanor H. Porter",
+      "books": [
+        {
+          "id": "1d8e8ab0-51bc-4809-8576-9a12e13c066b",
+          "title": "Pollyanna",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "eleanor-h-porter/pollyanna",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "8bcffc2b-a7f0-4026-8c7a-23f8f569993f",
+          "title": "Pollyanna Grows Up",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "eleanor-h-porter/pollyanna-grows-up",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Elias Lönnrot",
+      "books": [
+        {
+          "id": "faf72c19-733d-4447-89ef-051569c1f4bc",
+          "title": "The Kalevala",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "elias-lonnrot/the-kalevala/john-martin-crawford",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "john-martin-crawford",
+              "name": "John Martin Crawford"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "Elizabeth Barrett Browning",
+      "books": [
+        {
+          "id": "39a424dc-7dfd-47c6-b971-e3ab646f392b",
+          "title": "Sonnets from the Portuguese",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "elizabeth-barrett-browning/sonnets-from-the-portuguese",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Elizabeth Cleghorn Gaskell",
+      "books": [
+        {
+          "id": "867719ff-43c3-4114-95cb-a9d5327e7420",
+          "title": "Cranford",
+          "status": "done",
+          "source": "gutenberg",
+          "source_id": "394",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Elizabeth Gaskell",
+      "books": [
+        {
+          "id": "01e61aee-29fb-498d-bd7d-78df0f63318a",
+          "title": "North and South",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "elizabeth-gaskell/north-and-south",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "a29d3811-d1e4-4e60-95b9-e9a2d8dbb818",
+          "title": "Cranford",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "elizabeth-gaskell/cranford",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Elizabeth von Arnim",
+      "books": [
+        {
+          "id": "34ba6d6f-64f2-449f-aa0d-69949309f97d",
+          "title": "The Enchanted April",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "elizabeth-von-arnim/the-enchanted-april",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "eaed9949-bc1e-478b-92a4-8c80a24d2308",
+          "title": "Elizabeth and Her German Garden",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "elizabeth-von-arnim/elizabeth-and-her-german-garden",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Elizabeth Von Arnim",
+      "books": [
+        {
+          "id": "099ad104-1318-453b-b850-a7a62bd8f0f1",
+          "title": "The Enchanted April",
+          "status": "done",
+          "source": "gutenberg",
+          "source_id": "16389",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Ella Cheever Thayer",
+      "books": [
+        {
+          "id": "a9c53d78-3f29-4c0e-9069-8e7262b1103f",
+          "title": "Wired Love",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "ella-cheever-thayer/wired-love",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Ellery Queen",
+      "books": [
+        {
+          "id": "c0eb20c2-57c0-4fc6-87cb-74e2c0b2c1af",
+          "title": "The Roman Hat Mystery",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "ellery-queen/the-roman-hat-mystery",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Ellis Parker Butler",
+      "books": [
+        {
+          "id": "ae1ed48a-7ba4-4170-b794-8f468b11aef9",
+          "title": "Jibby Jones",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "ellis-parker-butler/jibby-jones",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Émile Gaboriau",
+      "books": [
+        {
+          "id": "269a00b2-c068-43ff-82b5-5cddf7dfb8fa",
+          "title": "Monsieur Lecoq",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "emile-gaboriau/monsieur-lecoq/laura-e-kendall",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "laura-e-kendall",
+              "name": "Laura E. Kendall"
+            }
+          ]
+        },
+        {
+          "id": "29cbb532-6a7e-4360-a070-b25c2ac8e32a",
+          "title": "The Slaves of Paris",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "emile-gaboriau/the-slaves-of-paris/charles-scribners-sons",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "charles-scribners-sons",
+              "name": "Charles Scribners Sons"
+            }
+          ]
+        },
+        {
+          "id": "499f95d0-7855-4834-83b4-1b067fbd8273",
+          "title": "File No. 113",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "emile-gaboriau/file-no-113/james-r-osgood-co",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "james-r-osgood-co",
+              "name": "James R. Osgood Co"
+            }
+          ]
+        },
+        {
+          "id": "c296c56d-a1ef-4cb2-b81f-1345dc38e485",
+          "title": "The Lerouge Case",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "emile-gaboriau/the-lerouge-case/vizetelly-and-company",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "vizetelly-and-company",
+              "name": "Vizetelly And Company"
+            }
+          ]
+        },
+        {
+          "id": "df4e2192-37bf-4c23-8697-8db3df21edb1",
+          "title": "The Mystery of Orcival",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "emile-gaboriau/the-mystery-of-orcival/holt-williams",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "holt-williams",
+              "name": "Holt Williams"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "Émile Zola",
+      "books": [
+        {
+          "id": "ea9cd990-d896-4c41-866a-2e46c4212ddf",
+          "title": "Germinal",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "emile-zola/germinal/havelock-ellis",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug",
+            "known_non_english_author"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "havelock-ellis",
+              "name": "Havelock Ellis"
+            }
+          ]
+        },
+        {
+          "id": "ef1e6c42-d422-4866-921b-4474aa7ded5e",
+          "title": "His Masterpiece",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "emile-zola/his-masterpiece/ernest-alfred-vizetelly",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug",
+            "known_non_english_author"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "ernest-alfred-vizetelly",
+              "name": "Ernest Alfred Vizetelly"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "Emily Brontë",
+      "books": [
+        {
+          "id": "f5b37824-274c-4bb9-bccf-b35ccc600295",
+          "title": "Wuthering Heights",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "emily-bronte/wuthering-heights",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Emma Goldman",
+      "books": [
+        {
+          "id": "370a6844-509c-4ab7-aaa5-99810dde46ab",
+          "title": "My Disillusionment in Russia",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "emma-goldman/my-disillusionment-in-russia",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Epictetus",
+      "books": [
+        {
+          "id": "9a5e9ae2-7b3c-4739-81f2-43d6d50a8d97",
+          "title": "Discourses",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "epictetus/discourses/george-long",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "george-long",
+              "name": "George Long"
+            }
+          ]
+        },
+        {
+          "id": "be57af14-f17f-4387-9129-90bf7f73d6bb",
+          "title": "Short Works",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "epictetus/short-works/george-long",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "george-long",
+              "name": "George Long"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "Erich Maria Remarque",
+      "books": [
+        {
+          "id": "5e4d9496-aa06-400e-bacf-86079aa1897e",
+          "title": "All Quiet on the Western Front",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "erich-maria-remarque/all-quiet-on-the-western-front/a-w-wheen",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "a-w-wheen",
+              "name": "A. W. Wheen"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "Ernest Bramah",
+      "books": [
+        {
+          "id": "1a5872b9-e10e-4370-865c-49b0feb84abf",
+          "title": "Kai Lung’s Golden Hours",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "ernest-bramah/kai-lungs-golden-hours",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Ernest Hemingway",
+      "books": [
+        {
+          "id": "2f452aa8-361f-4c1e-85d3-c6617f9996d8",
+          "title": "A Farewell to Arms",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "ernest-hemingway/a-farewell-to-arms",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "a184104c-cf26-4034-be89-38dffdcc1fbc",
+          "title": "Short Fiction",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "ernest-hemingway/short-fiction",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "a61c81c7-03c5-4ef9-8bd0-77f43275da7a",
+          "title": "The Sun Also Rises",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "ernest-hemingway/the-sun-also-rises",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Ernest Howard Crosby",
+      "books": [
+        {
+          "id": "92a3d441-c7b0-493c-832a-7c6afa947bfa",
+          "title": "Captain Jinks, Hero",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "ernest-howard-crosby/captain-jinks-hero",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Ernest Poole",
+      "books": [
+        {
+          "id": "3761cca9-682e-478c-8e88-912e6a2e4500",
+          "title": "His Family",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "ernest-poole/his-family",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Ernest Shackleton",
+      "books": [
+        {
+          "id": "3c930f94-a82f-49e5-ad3a-680bfd044064",
+          "title": "South!",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "ernest-shackleton/south",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Ernest Thompson Seton",
+      "books": [
+        {
+          "id": "4dccd2e8-b1bd-4e43-b98d-35cfbd4450de",
+          "title": "Wild Animals I Have Known",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "ernest-thompson-seton/wild-animals-i-have-known",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Errico Malatesta",
+      "books": [
+        {
+          "id": "c75ce724-5e4c-4550-b4ed-28e2fb462c7d",
+          "title": "Essays",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "errico-malatesta/essays/various-translators",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "various-translators",
+              "name": "Various Translators"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "Erskine Childers",
+      "books": [
+        {
+          "id": "d7e7e0d3-706c-4391-ad5a-74b115ea263e",
+          "title": "The Riddle of the Sands",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "erskine-childers/the-riddle-of-the-sands",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Ethel Voynich",
+      "books": [
+        {
+          "id": "26ea80a4-7df0-47e1-ac30-6800faa32e83",
+          "title": "The Gadfly",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "ethel-voynich/the-gadfly",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Etsu Inagaki Sugimoto",
+      "books": [
+        {
+          "id": "ac4b2910-208f-448e-8a16-3f9b0eea02ae",
+          "title": "A Daughter of the Samurai",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "etsu-inagaki-sugimoto/a-daughter-of-the-samurai",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Eugene O’Neill",
+      "books": [
+        {
+          "id": "0acbe2ad-8c12-4fd1-ab78-60c4e2d16584",
+          "title": "The Hairy Ape",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "eugene-oneill/the-hairy-ape",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Evelyn Underhill",
+      "books": [
+        {
+          "id": "2ce8fda7-c96d-45f5-bfc3-d6e205897160",
+          "title": "Practical Mysticism",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "evelyn-underhill/practical-mysticism",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Evelyn Waugh",
+      "books": [
+        {
+          "id": "bc95a07a-2573-49cc-ad05-bd86bd00df88",
+          "title": "Vile Bodies",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "evelyn-waugh/vile-bodies",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "bdfb725c-20f0-47b2-97ec-192582d3a87a",
+          "title": "Decline and Fall",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "evelyn-waugh/decline-and-fall",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "F. Marion Crawford",
+      "books": [
+        {
+          "id": "0a1b5a79-f59b-4d95-993b-d827e44a0dd4",
+          "title": "Khaled",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "f-marion-crawford/khaled",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "F. Scott Fitzgerald",
+      "books": [
+        {
+          "id": "057c0635-31f3-47d2-845e-aad4238d05d7",
+          "title": "The Beautiful and Damned",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "f-scott-fitzgerald/the-beautiful-and-damned",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "50f4e854-4ceb-4f65-9c65-6dfb326d7b2f",
+          "title": "This Side of Paradise",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "f-scott-fitzgerald/this-side-of-paradise",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "5e54ee56-feb4-4884-923c-14e954e1d8c4",
+          "title": "The Great Gatsby",
+          "status": "done",
+          "source": "gutenberg",
+          "source_id": "64317",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "6e7b86e6-d802-4fd3-9aa0-51f567bf9e22",
+          "title": "Short Fiction",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "f-scott-fitzgerald/short-fiction",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "72724dc0-a66f-447b-85b6-3adb3eb4fb7a",
+          "title": "The Great Gatsby",
+          "status": "done",
+          "source": "standard_ebooks",
+          "source_id": "f-scott-fitzgerald/the-great-gatsby",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    }
+  ]
+}

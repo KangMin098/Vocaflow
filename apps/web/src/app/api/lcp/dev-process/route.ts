@@ -21,6 +21,10 @@ import {
   ingestFromLit2Go,
   ingestFromStoryWeaver,
   ingestFromPressbooks,
+  ingestFromGdl,
+  ingestFromBookDash,
+  ingestFromBloom,
+  mergeAttributionMetadata,
   normalizeBook,
   segmentBook,
   analyzeBook,
@@ -124,6 +128,12 @@ export async function POST(request: Request): Promise<NextResponse> {
       raw = await ingestFromStoryWeaver(book.source_id as string)
     } else if (book.source === 'pressbooks') {
       raw = await ingestFromPressbooks(book.source_id as string, body.max_chapters ?? 0)
+    } else if (book.source === 'gdl') {
+      raw = await ingestFromGdl(book.source_id as string)
+    } else if (book.source === 'book_dash') {
+      raw = await ingestFromBookDash(book.source_id as string)
+    } else if (book.source === 'bloom') {
+      raw = await ingestFromBloom(book.source_id as string) // BLOOM_API_KEY 없으면 명확한 오류
     } else {
       throw new Error(`Source not implemented in dev-process: ${book.source}`)
     }
@@ -176,6 +186,16 @@ export async function POST(request: Request): Promise<NextResponse> {
       if (raw.audio_url) assets.audio_url = raw.audio_url
       if (Object.keys(assets).length > 0) {
         await client.from('library_books').update(assets).eq('id', book_id)
+      }
+    }
+
+    // 그림책 소스 표기(CC BY 표기 의무) — curation_metadata.attribution 키 하나만 더한다(기존 키 보존).
+    if (raw.attribution) {
+      const { data: cm } = await client.from('library_books').select('curation_metadata').eq('id', book_id).single()
+      const merged = mergeAttributionMetadata((cm as { curation_metadata?: unknown } | null)?.curation_metadata, raw)
+      if (merged) {
+        const { error } = await client.from('library_books').update({ curation_metadata: merged }).eq('id', book_id)
+        if (error) console.warn(`[lcp/dev-process] attribution 저장 실패: ${error.message}`)
       }
     }
 

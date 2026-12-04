@@ -298,10 +298,15 @@ describe('Open Library 메타', () => {
 })
 
 describe('committableSources', () => {
-  it('DB source CHECK 에 없는 신규 소스는 거부', () => {
+  it('그림책 소스 3종(20261204130000 제약 확장)은 적재 가능', () => {
     const r = committableSources(['standard_ebooks', 'gdl', 'storyweaver', 'book_dash', 'gdl', 'bloom'])
-    expect(r.ok).toEqual(['standard_ebooks', 'storyweaver'])
-    expect(r.refused.map((x) => x.source)).toEqual(['gdl', 'book_dash', 'bloom'])
+    expect(r.ok).toEqual(['standard_ebooks', 'gdl', 'storyweaver', 'book_dash', 'bloom'])
+    expect(r.refused).toEqual([])
+  })
+  it('두 제약 모두에 없는 소스는 거부 — 사유에 두 표', () => {
+    const r = committableSources(['standard_ebooks', 'unknown_src'])
+    expect(r.ok).toEqual(['standard_ebooks'])
+    expect(r.refused.map((x) => x.source)).toEqual(['unknown_src'])
     expect(r.refused[0]!.reason).toContain('library_seed_catalog·library_books')
   })
   it('한 표에만 있으면 그 표를 사유에 적는다', () => {
@@ -309,7 +314,7 @@ describe('committableSources', () => {
     expect(r.refused[0]!.reason).toMatch(/^library_seed_catalog source CHECK/)
   })
   it('제약이 바뀌면(주입) 통과', () => {
-    const r = committableSources(['gdl'], { seedCatalog: ['gdl'], libraryBooks: ['gdl'] })
-    expect(r).toEqual({ ok: ['gdl'], refused: [] })
+    const r = committableSources(['x'], { seedCatalog: ['x'], libraryBooks: ['x'] })
+    expect(r).toEqual({ ok: ['x'], refused: [] })
   })
 })

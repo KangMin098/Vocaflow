@@ -1,0 +1,32 @@
+{
+  "at": "2026-12-04T03:24:26.761Z",
+  "commit": false,
+  "argv": [
+    "--source",
+    "librivox"
+  ],
+  "summary": [
+    {
+      "source": "librivox",
+      "fetched": 42,
+      "kept": 41,
+      "filtered": {
+        "non_book": 1
+      },
+      "nonBookSamples": [
+        "Foolish Dictionary"
+      ],
+      "scopes": {},
+      "errors": [],
+      "inserted": 0,
+      "updated": 41,
+      "same": 0,
+      "changedCols": {
+        "description": 14,
+        "curation_meta.harvest": 41
+      },
+      "dead": false,
+      "mode": "dry-run"
+    }
+  ]
+}

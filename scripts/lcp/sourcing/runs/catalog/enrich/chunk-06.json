@@ -1,0 +1,1154 @@
+{
+ "chunk": 6,
+ "count": 60,
+ "items": [
+  {
+   "id": "27a667c1-7acc-4180-ad48-dcf9fbd328da",
+   "source": "standard_ebooks",
+   "title": "Tarzan, Lord of the Jungle",
+   "author": "Edgar Rice Burroughs",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "십자군 후예 계곡을 발견한 타잔.",
+   "themes": [
+    "정글",
+    "모험",
+    "타잔"
+   ],
+   "age_band": "13+",
+   "genre_norm": "모험 소설",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "27ac3196-d7ed-4d3a-a6da-5bb6a9ee47f6",
+   "source": "standard_ebooks",
+   "title": "All’s Well That Ends Well",
+   "author": "William Shakespeare",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "신분 차 사랑을 그린 셰익스피어 희극.",
+   "themes": [
+    "사랑",
+    "신분",
+    "책략"
+   ],
+   "age_band": "14+",
+   "genre_norm": "희극(운문)",
+   "est_cefr": "C2"
+  },
+  {
+   "id": "27c34772-08a6-4bc0-bfdc-45f53b964e69",
+   "source": "standard_ebooks",
+   "title": "Some Do Not …",
+   "author": "Ford Madox Ford",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "1차대전기 명예와 사랑 (Parade's End 1부).",
+   "themes": [
+    "전쟁",
+    "명예",
+    "사랑"
+   ],
+   "age_band": "17+",
+   "genre_norm": "모더니즘 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "27c7b506-db12-40ae-9666-86d93e504639",
+   "source": "standard_ebooks",
+   "title": "The Servile State",
+   "author": "Hilaire Belloc",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "자본주의가 예속으로 향한다는 논저.",
+   "themes": [
+    "자본",
+    "예속",
+    "분배"
+   ],
+   "age_band": "18+",
+   "genre_norm": "정치 경제",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "28052d50-11f4-445a-aca8-a1e766a33093",
+   "source": "standard_ebooks",
+   "title": "The Cask",
+   "author": "Freeman Wills Crofts",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "시신이 든 통을 추적하는 정통 추리.",
+   "themes": [
+    "추리",
+    "알리바이",
+    "범죄"
+   ],
+   "age_band": "15+",
+   "genre_norm": "추리 소설",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "281b1e59-d9e0-4cf6-a165-7a965e4c9bd0",
+   "source": "standard_ebooks",
+   "title": "Twelve Years a Slave",
+   "author": "Solomon Northup",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "납치되어 12년 노예가 된 자유인의 회고.",
+   "themes": [
+    "노예제",
+    "자유",
+    "고통"
+   ],
+   "age_band": "15+",
+   "genre_norm": "노예 서사",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "285000a0-d737-4433-866e-5affe5d750e6",
+   "source": "librivox",
+   "title": "Vindication of the Rights of Woman",
+   "author": "Mary Wollstonecraft",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "Wollstonecraft (1759-1797) is best known for A Vindication of the Rights of Woman, in which she argued that women are not naturally inferior to men, but only appeared to be because they lacked education. She suggested that both men and women should be treated as rational beings and imagined a social order founded on reason. - Today, Wollstonecraft is considered a foundational thinker in feminist p",
+   "synopsis_ko": "1792년 출간 — 여성에게 동등한 교육과 이성적 존재로의 인정을 요구한 페미니즘 고전. 형식적 18세기 영어로 정치·교육·도덕을 논한다.",
+   "themes": [
+    "페미니즘",
+    "계몽주의",
+    "교육",
+    "권리"
+   ],
+   "age_band": "18+",
+   "genre_norm": "철학/페미니즘",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "28741854-b879-4eda-a063-694f6d11af25",
+   "source": "standard_ebooks",
+   "title": "Uller Uprising",
+   "author": "H. Beam Piper",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "외계 행성의 원주민 반란 SF.",
+   "themes": [
+    "SF",
+    "반란",
+    "식민"
+   ],
+   "age_band": "14+",
+   "genre_norm": "SF",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "2888b882-f463-4fdb-8320-bd85e60965d9",
+   "source": "standard_ebooks",
+   "title": "Mr. Mulliner Stories",
+   "author": "P. G. Wodehouse",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "허풍쟁이 멀리너의 기담.",
+   "themes": [
+    "코미디",
+    "허풍",
+    "영국"
+   ],
+   "age_band": "13+",
+   "genre_norm": "코믹 단편집",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "28bd6c34-259d-4fc5-a9c8-cb92d17993ac",
+   "source": "standard_ebooks",
+   "title": "Terror Keep",
+   "author": "Edgar Wallace",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "탈옥한 광인을 쫓는 추격극.",
+   "themes": [
+    "범죄",
+    "추격",
+    "공포"
+   ],
+   "age_band": "15+",
+   "genre_norm": "범죄 스릴러",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "28c96b40-344b-4f7b-9c10-54a626d5672d",
+   "source": "standard_ebooks",
+   "title": "The Journal of a Disappointed Man",
+   "author": "W. N. P. Barbellion",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "병으로 죽어가는 젊은 박물학자의 일기.",
+   "themes": [
+    "죽음",
+    "자연",
+    "성찰"
+   ],
+   "age_band": "17+",
+   "genre_norm": "일기",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "28ce9b6b-1ff3-49f5-9ff6-1dd706f746e8",
+   "source": "standard_ebooks",
+   "title": "Plague of Pythons",
+   "author": "Frederik Pohl",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "정신을 점령당하는 디스토피아 SF.",
+   "themes": [
+    "SF",
+    "정신",
+    "디스토피아"
+   ],
+   "age_band": "15+",
+   "genre_norm": "SF",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "28d75aac-e028-41f8-8cc7-f923d68fb0b7",
+   "source": "standard_ebooks",
+   "title": "Harry Heathcote of Gangoil",
+   "author": "Anthony Trollope",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "호주 목장주의 크리스마스 분쟁.",
+   "themes": [
+    "호주",
+    "목장",
+    "분쟁"
+   ],
+   "age_band": "14+",
+   "genre_norm": "호주 소설",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "28dc9bed-57e0-47d7-a0fe-17bf6aed3f95",
+   "source": "standard_ebooks",
+   "title": "Our Nig",
+   "author": "Harriet E. Wilson",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "북부 흑인 하녀의 고난을 그린 초기 흑인 소설.",
+   "themes": [
+    "인종",
+    "노동",
+    "여성"
+   ],
+   "age_band": "16+",
+   "genre_norm": "자전 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "290475d6-2727-4b30-a49a-871969d00bda",
+   "source": "standard_ebooks",
+   "title": "Frankenstein",
+   "author": "Mary Shelley",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "괴물을 창조한 과학자의 비극.",
+   "themes": [
+    "창조",
+    "책임",
+    "고독"
+   ],
+   "age_band": "15+",
+   "genre_norm": "고딕/SF",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "290520df-1056-4827-9b51-7834c0d0048d",
+   "source": "standard_ebooks",
+   "title": "Figures of Earth",
+   "author": "James Branch Cabell",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "푸아투의 마누엘 전설을 그린 양식적 환상.",
+   "themes": [
+    "환상",
+    "야망",
+    "전설"
+   ],
+   "age_band": "16+",
+   "genre_norm": "환상 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "290c8691-e06d-4a84-94c1-5287ad054b0a",
+   "source": "librivox",
+   "title": "Ranald Bannerman's Boyhood",
+   "author": "George MacDonald",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "George MacDonald is mainly known for his fantasy works and fairy tales such as At the Back of the North Wind and the Princess and the Goblin. However, during his life he was more famous for many more realistic novels. . . among them the somewhat autobiographical Ranald Bannerman's Boyhood. This story of a young motherless boy growing up with his brothers in a Scottish manse is full of delightful c",
+   "synopsis_ko": "판타지 작가 MacDonald 가 스코틀랜드 시골에서 보낸 자신의 소년 시절을 회상해 쓴 자전적 소설. 가족·자연·신앙이 담담하게 그려진다.",
+   "themes": [
+    "자전",
+    "소년기",
+    "스코틀랜드",
+    "자연"
+   ],
+   "age_band": "10+",
+   "genre_norm": "소설/자전",
+   "est_cefr": "B1"
+  },
+  {
+   "id": "29284579-1f89-4ea1-a3bc-51646108bc47",
+   "source": "standard_ebooks",
+   "title": "Against the Grain",
+   "author": "J.-K. Huysmans",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "은둔 귀족의 탐미적 삶을 그린 데카당스 고전 (번역).",
+   "themes": [
+    "데카당스",
+    "미학",
+    "은둔"
+   ],
+   "age_band": "17+",
+   "genre_norm": "데카당스 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "293c340e-f4e7-450c-af80-ee1ed8793066",
+   "source": "standard_ebooks",
+   "title": "Songs of the Cattle Trail and Cow Camp",
+   "author": "John A. Lomax",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "카우보이 발라드 모음.",
+   "themes": [
+    "카우보이",
+    "서부",
+    "노동"
+   ],
+   "age_band": "13+",
+   "genre_norm": "시집",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "29672797-1843-4aa1-9fe7-7c47cb97040b",
+   "source": "librivox",
+   "title": "Märchen (Index aller Märchen)",
+   "author": "Jacob & Wilhelm Grimm",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "Anfang des 19. Jahrhunderts begannen die Brüder Jacob und Wilhelm Grimm, traditionelle, bisher vor allem mündlich weitergegebene Erzählungen zusammenzutragen. Diese Sammlung ist als die Märchen der Gebrüder Grimm weltbekannt geworden und umfaßt so berühmte Geschichten wie Rapunzel, Hänsel und Gretel, Rumpelstilzchen, Rotkäppchen, Aschenputtel und viele andere. (Zusammenfassung von Rainer) Die Märc",
+   "synopsis_ko": "그림 형제 동화 전체 색인 페이지 (독일어 원전).",
+   "themes": [
+    "독일어",
+    "그림 형제",
+    "동화",
+    "색인"
+   ],
+   "age_band": "7+",
+   "genre_norm": "동화 색인 (독일어)",
+   "est_cefr": "N/A"
+  },
+  {
+   "id": "29687de1-3c60-4595-90c8-25801bb4729b",
+   "source": "standard_ebooks",
+   "title": "My Ántonia",
+   "author": "Willa Cather",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "네브래스카 개척지 이민 처녀의 삶.",
+   "themes": [
+    "개척",
+    "이민",
+    "향수"
+   ],
+   "age_band": "14+",
+   "genre_norm": "전원 소설",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "298b4c6c-d9ca-47de-aeb5-eab700af368a",
+   "source": "standard_ebooks",
+   "title": "The Worm Ouroboros",
+   "author": "E. R. Eddison",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "머큐리를 무대로 한 영웅 판타지 대작.",
+   "themes": [
+    "환상",
+    "영웅",
+    "전쟁"
+   ],
+   "age_band": "16+",
+   "genre_norm": "환상 소설",
+   "est_cefr": "C2"
+  },
+  {
+   "id": "29ac0eb4-d4d4-46de-afc4-de382b94617f",
+   "source": "standard_ebooks",
+   "title": "A Yankee in the Trenches",
+   "author": "Robert Derby Holmes",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "1차대전 참호의 미군 병사 회고.",
+   "themes": [
+    "전쟁",
+    "참호",
+    "회고"
+   ],
+   "age_band": "15+",
+   "genre_norm": "전쟁 회고록",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "29cbb532-6a7e-4360-a070-b25c2ac8e32a",
+   "source": "standard_ebooks",
+   "title": "The Slaves of Paris",
+   "author": "Émile Gaboriau",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "협박 조직을 추적하는 르콕 (번역).",
+   "themes": [
+    "추리",
+    "협박",
+    "파리"
+   ],
+   "age_band": "15+",
+   "genre_norm": "추리 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "29f236fe-64f3-49fa-8a0f-3083b0c3411f",
+   "source": "standard_ebooks",
+   "title": "Kim",
+   "author": "Rudyard Kipling",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "인도를 떠도는 소년 킴의 첩보와 구도.",
+   "themes": [
+    "인도",
+    "첩보",
+    "정체성"
+   ],
+   "age_band": "14+",
+   "genre_norm": "모험 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "29f2bd21-e869-43aa-b4ba-ffeea049f9a1",
+   "source": "standard_ebooks",
+   "title": "With Fire and Sword",
+   "author": "Henryk Sienkiewicz",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "폴란드 삼부작 1부, 코사크 봉기 (번역·노벨상).",
+   "themes": [
+    "전쟁",
+    "애국",
+    "폴란드"
+   ],
+   "age_band": "15+",
+   "genre_norm": "역사 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "2a39e764-da98-46cd-9d46-a635505e0b57",
+   "source": "standard_ebooks",
+   "title": "Bleak House",
+   "author": "Charles Dickens",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "끝없는 소송을 둘러싼 디킨스 대작.",
+   "themes": [
+    "법",
+    "사회",
+    "비밀"
+   ],
+   "age_band": "15+",
+   "genre_norm": "사회 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "2a519974-f3c8-4a6f-a71a-53d777539f7c",
+   "source": "standard_ebooks",
+   "title": "The Four Just Men",
+   "author": "Edgar Wallace",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "사형 결사 \"사인조\"의 정의 실현.",
+   "themes": [
+    "범죄",
+    "정의",
+    "결사"
+   ],
+   "age_band": "15+",
+   "genre_norm": "범죄 스릴러",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "2a5230ee-d321-402e-acc9-a5c82441f482",
+   "source": "standard_ebooks",
+   "title": "The Conscience of a Conservative",
+   "author": "Barry Goldwater",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "미국 보수주의 정치 선언.",
+   "themes": [
+    "보수",
+    "자유",
+    "정치"
+   ],
+   "age_band": "17+",
+   "genre_norm": "정치",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "2a90fc2a-6e73-435a-b7e2-7c1cb0c67851",
+   "source": "standard_ebooks",
+   "title": "Sir Gawain and the Green Knight",
+   "author": null,
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "가웨인 경의 시험을 그린 중세 로맨스 (번역).",
+   "themes": [
+    "기사도",
+    "명예",
+    "시험"
+   ],
+   "age_band": "15+",
+   "genre_norm": "중세 운문",
+   "est_cefr": "C2"
+  },
+  {
+   "id": "2a9fdc2b-2b9d-44e1-8387-c2e8b9cf45c6",
+   "source": "librivox",
+   "title": "Hamlet",
+   "author": "William Shakespeare",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": "Hamlet is commonly regarded as one of the greatest plays ever written. Drawing on Danish chronicles and the Elizabethan vogue for revenge tragedy, Shakespeare created a play that is at once a philosophic treatise, a family drama, and a supernatural thriller. In the wake of his father's death, Prince Hamlet finds that his Uncle Claudius has swiftly taken the throne and married his mother, Queen Ger",
+   "synopsis_ko": "덴마크 햄릿 왕자가 부왕의 죽음 후 숙부의 왕위 찬탈을 알게 된다. 부왕 유령이 살인 폭로를 명한다 — 셰익스피어 최대 비극.",
+   "themes": [
+    "비극",
+    "복수",
+    "햄릿",
+    "셰익스피어"
+   ],
+   "age_band": "15+",
+   "genre_norm": "희곡/비극",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "2ac4afc3-7e98-4d34-833a-f8b67f6fa1a3",
+   "source": "standard_ebooks",
+   "title": "Beauvallet",
+   "author": "Georgette Heyer",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "엘리자베스 시대 해적 모험 로맨스.",
+   "themes": [
+    "모험",
+    "로맨스",
+    "해적"
+   ],
+   "age_band": "14+",
+   "genre_norm": "역사 로맨스",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "2af57f8f-e0e4-4f0e-80fa-c969c77f67ad",
+   "source": "standard_ebooks",
+   "title": "A Prefect’s Uncle",
+   "author": "P. G. Wodehouse",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "기숙학교를 무대로 한 우드하우스 초기 코미디.",
+   "themes": [
+    "학교",
+    "코미디",
+    "소년"
+   ],
+   "age_band": "12+",
+   "genre_norm": "학교 코믹소설",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "2afe04f4-10c6-49e4-b79c-e0d8861f602b",
+   "source": "standard_ebooks",
+   "title": "The Man of Destiny",
+   "author": "George Bernard Shaw",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "나폴레옹을 다룬 위트 있는 단막극.",
+   "themes": [
+    "나폴레옹",
+    "위트",
+    "운명"
+   ],
+   "age_band": "15+",
+   "genre_norm": "단막 희극",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "2b07ef9e-802b-4245-ba23-ad3a26e706ef",
+   "source": "standard_ebooks",
+   "title": "The King of Elfland’s Daughter",
+   "author": "Lord Dunsany",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "요정나라 공주와 인간의 사랑.",
+   "themes": [
+    "환상",
+    "요정",
+    "사랑"
+   ],
+   "age_band": "14+",
+   "genre_norm": "환상 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "2b437cdd-b91e-4d41-a8ae-570ca5bae2cf",
+   "source": "standard_ebooks",
+   "title": "While the Billy Boils",
+   "author": "Henry Lawson",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "호주 오지의 삶을 그린 단편.",
+   "themes": [
+    "호주",
+    "오지",
+    "노동"
+   ],
+   "age_band": "15+",
+   "genre_norm": "단편집",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "2b447fa7-c805-48c5-999e-f3bbd9647fc9",
+   "source": "standard_ebooks",
+   "title": "Short Fiction",
+   "author": "Ray Bradbury",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "서정적 SF·환상 단편.",
+   "themes": [
+    "SF",
+    "향수",
+    "환상"
+   ],
+   "age_band": "14+",
+   "genre_norm": "SF 단편집",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "2b4df052-c7b7-40fe-83e9-8cd962745a2c",
+   "source": "standard_ebooks",
+   "title": "Mr. Incoul’s Misadventure",
+   "author": "Edgar Saltus",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "냉혹한 남편의 복수극.",
+   "themes": [
+    "복수",
+    "결혼",
+    "냉혹"
+   ],
+   "age_band": "16+",
+   "genre_norm": "데카당스 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "2b85b5f0-d5cd-4cc4-a2db-e6c3b3768c96",
+   "source": "standard_ebooks",
+   "title": "The House of the Dead",
+   "author": "Fyodor Dostoevsky",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "시베리아 유형지 체험을 그린 소설 (번역).",
+   "themes": [
+    "유형",
+    "고통",
+    "인간성"
+   ],
+   "age_band": "17+",
+   "genre_norm": "자전 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "2b8ac14e-fcca-49b8-ba80-48998137ad2a",
+   "source": "standard_ebooks",
+   "title": "The Door with Seven Locks",
+   "author": "Edgar Wallace",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "일곱 자물쇠 금고를 둘러싼 음모.",
+   "themes": [
+    "범죄",
+    "보물",
+    "추격"
+   ],
+   "age_band": "15+",
+   "genre_norm": "범죄 스릴러",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "2ba097a2-946d-4cb3-a729-ea2193ee8685",
+   "source": "standard_ebooks",
+   "title": "The Black Tulip",
+   "author": "Alexandre Dumas",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "검은 튤립을 둘러싼 음모와 사랑 (번역).",
+   "themes": [
+    "음모",
+    "사랑",
+    "네덜란드"
+   ],
+   "age_band": "14+",
+   "genre_norm": "역사 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "2baf601d-928d-44b4-aefd-c55d7547ab11",
+   "source": "standard_ebooks",
+   "title": "The Patient in Room 18",
+   "author": "Mignon G. Eberhart",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "병원을 무대로 한 간호사 탐정 사건.",
+   "themes": [
+    "추리",
+    "병원",
+    "살인"
+   ],
+   "age_band": "15+",
+   "genre_norm": "추리 소설",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "2bcd845f-cd88-4ed2-aeaf-073c98b15d42",
+   "source": "standard_ebooks",
+   "title": "Three Sisters",
+   "author": "Anton Chekhov",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "모스크바를 그리워하는 세 자매 (번역).",
+   "themes": [
+    "권태",
+    "희망",
+    "러시아"
+   ],
+   "age_band": "15+",
+   "genre_norm": "희곡",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "2bcf0992-50cf-4e74-962d-0cc99caa4afe",
+   "source": "standard_ebooks",
+   "title": "Struggles and Triumphs",
+   "author": "P. T. Barnum",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "흥행사 바넘의 성공과 실패 회고.",
+   "themes": [
+    "흥행",
+    "성공",
+    "광고"
+   ],
+   "age_band": "15+",
+   "genre_norm": "자서전",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "2c764ddb-c086-4413-9524-cb329360bb67",
+   "source": "standard_ebooks",
+   "title": "Smoky the Cowhorse",
+   "author": "Will James",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "카우보이 말 스모키의 일생 (뉴베리상).",
+   "themes": [
+    "동물",
+    "서부",
+    "자유"
+   ],
+   "age_band": "10+",
+   "genre_norm": "동물 소설",
+   "est_cefr": "B1"
+  },
+  {
+   "id": "2c793be9-c6e0-4519-8693-bc0360998e5e",
+   "source": "standard_ebooks",
+   "title": "The Tower Treasure",
+   "author": "Franklin W. Dixon",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "하디 보이즈 시리즈 첫 사건.",
+   "themes": [
+    "추리",
+    "보물",
+    "모험"
+   ],
+   "age_band": "10+",
+   "genre_norm": "소년 추리",
+   "est_cefr": "B1"
+  },
+  {
+   "id": "2c7a6eb9-939c-479b-aee8-ed403434d922",
+   "source": "standard_ebooks",
+   "title": "The Man Within",
+   "author": "Graham Greene",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "배신과 죄책에 쫓기는 청년 (그린 데뷔작).",
+   "themes": [
+    "배신",
+    "죄책",
+    "도주"
+   ],
+   "age_band": "16+",
+   "genre_norm": "심리 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "2cafc248-bb36-479f-8aaa-0c9c70739d90",
+   "source": "standard_ebooks",
+   "title": "The Voyage Out",
+   "author": "Virginia Woolf",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "남미로 떠난 처녀의 각성과 비극 (울프 데뷔작).",
+   "themes": [
+    "각성",
+    "사랑",
+    "여행"
+   ],
+   "age_band": "17+",
+   "genre_norm": "소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "2cb20049-ad80-4dc0-9f42-887edb039535",
+   "source": "standard_ebooks",
+   "title": "Magnificent Obsession",
+   "author": "Lloyd C. Douglas",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "비밀 선행으로 변화하는 의사.",
+   "themes": [
+    "구원",
+    "선행",
+    "사랑"
+   ],
+   "age_band": "15+",
+   "genre_norm": "종교 소설",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "2ce8fda7-c96d-45f5-bfc3-d6e205897160",
+   "source": "standard_ebooks",
+   "title": "Practical Mysticism",
+   "author": "Evelyn Underhill",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "신비주의를 일상에 풀어낸 입문.",
+   "themes": [
+    "신비",
+    "영성",
+    "명상"
+   ],
+   "age_band": "17+",
+   "genre_norm": "종교 에세이",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "2ce9cc79-9e45-4a85-b441-87bb95e61462",
+   "source": "standard_ebooks",
+   "title": "The Last Post",
+   "author": "Ford Madox Ford",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "Parade's End 4부, 전후의 삶.",
+   "themes": [
+    "전후",
+    "화해",
+    "명예"
+   ],
+   "age_band": "17+",
+   "genre_norm": "모더니즘 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "2cff3a69-09c9-4534-bd00-4b3dba76d2d0",
+   "source": "standard_ebooks",
+   "title": "Bulldog Drummond",
+   "author": "H. C. McNeile",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "제대 군인 드러먼드의 모험 스릴러.",
+   "themes": [
+    "모험",
+    "스릴러",
+    "음모"
+   ],
+   "age_band": "14+",
+   "genre_norm": "스릴러",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "2d22cc7b-c227-446a-9c55-fa3fbd454af5",
+   "source": "storyweaver",
+   "title": "Bed-Time Stories",
+   "author": "Kanchan Bannerjee",
+   "year": null,
+   "genre": "Level 1",
+   "subjects": [
+    "storyweaver",
+    "picture-book",
+    "level-1"
+   ],
+   "description": null,
+   "synopsis_ko": "다 같이 이불 속에 폭 안겨요! 잠들기 전 엄마가 아들에게 들려주는 이야기에 관한 이야기예요.",
+   "themes": [
+    "잠자리·취침",
+    "엄마·이야기",
+    "상상"
+   ],
+   "age_band": "4+",
+   "genre_norm": "생활 그림책",
+   "est_cefr": "A1"
+  },
+  {
+   "id": "2d46ed1a-1318-4363-9b00-7b6a8a016db7",
+   "source": "standard_ebooks",
+   "title": "Sinister Street",
+   "author": "Compton Mackenzie",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "옥스퍼드 청년의 성장 대하소설.",
+   "themes": [
+    "성장",
+    "교육",
+    "타락"
+   ],
+   "age_band": "17+",
+   "genre_norm": "교양 소설",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "2d6c97dd-529e-432e-b6bd-2d139142e3da",
+   "source": "standard_ebooks",
+   "title": "Short Fiction",
+   "author": "Charles Beaumont",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "「환상특급」 작가의 기묘한 단편.",
+   "themes": [
+    "기묘",
+    "공포",
+    "환상"
+   ],
+   "age_band": "15+",
+   "genre_norm": "단편집",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "2d8bd9f8-5c7c-41d6-891b-9753ac5b6f59",
+   "source": "standard_ebooks",
+   "title": "Nordenholt’s Million",
+   "author": "J. J. Connington",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "재앙 후 인류 재건을 다룬 SF.",
+   "themes": [
+    "재앙",
+    "재건",
+    "권력"
+   ],
+   "age_band": "16+",
+   "genre_norm": "SF",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "2d92b1af-76b0-4b09-8f7c-dfee7c4d5396",
+   "source": "standard_ebooks",
+   "title": "Barriers Burned Away",
+   "author": "Edward Payson Roe",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "시카고 대화재를 배경으로 한 회심 로맨스.",
+   "themes": [
+    "회심",
+    "사랑",
+    "재난"
+   ],
+   "age_band": "14+",
+   "genre_norm": "종교 로맨스",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "2d968fb4-b10a-4942-be0d-239b44cbd2a6",
+   "source": "standard_ebooks",
+   "title": "Les Misérables",
+   "author": "Victor Hugo",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "장발장을 통한 구원과 혁명의 대서사 (번역).",
+   "themes": [
+    "구원",
+    "혁명",
+    "정의"
+   ],
+   "age_band": "14+",
+   "genre_norm": "사회 대작",
+   "est_cefr": "C1"
+  },
+  {
+   "id": "2da1bfe7-98cf-425c-8c18-875349fb4da0",
+   "source": "standard_ebooks",
+   "title": "The Insidious Dr. Fu-Manchu",
+   "author": "Sax Rohmer",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "악당 푸만추와 맞서는 추격극.",
+   "themes": [
+    "범죄",
+    "음모",
+    "추격"
+   ],
+   "age_band": "15+",
+   "genre_norm": "범죄 스릴러",
+   "est_cefr": "B2"
+  },
+  {
+   "id": "2da839b9-07ea-4283-b08c-c3f61a4f2103",
+   "source": "standard_ebooks",
+   "title": "The Mind of Mr. J. G. Reeder",
+   "author": "Edgar Wallace",
+   "year": null,
+   "genre": null,
+   "subjects": [],
+   "description": null,
+   "synopsis_ko": "온화한 수사관 리더의 사건 모음.",
+   "themes": [
+    "추리",
+    "수사",
+    "범죄"
+   ],
+   "age_band": "15+",
+   "genre_norm": "추리 단편집",
+   "est_cefr": "B2"
+  }
+ ]
+}

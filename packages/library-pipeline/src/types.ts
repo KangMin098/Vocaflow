@@ -13,6 +13,10 @@ export type LibrarySource =
   | 'storyweaver'
   | 'pressbooks'
   | 'manual'
+  // 그림책 소스(2026-12-04 · source CHECK 확장 마이그레이션 적용 후 적재 가능)
+  | 'gdl'
+  | 'book_dash'
+  | 'bloom'
 
 /** 그림책 페이지(=문단)별 삽화 (링크 방식). idx = 본문 문단 인덱스. */
 export interface BookIllustration {
@@ -58,6 +62,11 @@ export interface RawBook {
   audio_url?: string
   /** 짧은 줄거리/시놉시스 (소스 제공 시 — library_books.description). */
   description?: string
+  /**
+   * 원천 표기(저작자·출판사·라이선스 문장) — CC BY 표기 의무. library_books.curation_metadata.attribution 에
+   * 키 하나로 보관(mergeAttributionMetadata). 그림책 소스(GDL·Book Dash·Bloom)가 채운다.
+   */
+  attribution?: string
 }
 
 /** Stage S3 NORMALIZE 결과 */

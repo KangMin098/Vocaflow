@@ -1,0 +1,4109 @@
+{
+  "mode": "catalog",
+  "generated_at": "2026-12-04T04:53:34.991Z",
+  "request": {
+    "utterance": "학생들이 좋아하는 판타지 도서 인기순위로 3개 소스get, 큐레이션해줘",
+    "kind": "book",
+    "genres": [
+      "fantasy"
+    ],
+    "audience": "teen",
+    "level": {
+      "vLevelMin": null,
+      "vLevelMax": null
+    },
+    "length": {
+      "minWords": null,
+      "maxWords": null
+    },
+    "rank": "popularity",
+    "count": 3,
+    "sources": "auto",
+    "rights": {
+      "market": [
+        "KR",
+        "US"
+      ],
+      "commercial": true,
+      "derivatives": true,
+      "allowShareAlike": false
+    },
+    "exclude": {
+      "alreadyInLibrary": true,
+      "authors": [],
+      "titles": []
+    },
+    "after": "enqueue"
+  },
+  "sources": [
+    {
+      "source": "gutenberg",
+      "status": "ok",
+      "fetched": 6,
+      "reason": "catalog"
+    },
+    {
+      "source": "librivox",
+      "status": "ok",
+      "fetched": 4,
+      "reason": "catalog"
+    },
+    {
+      "source": "standard_ebooks",
+      "status": "ok",
+      "fetched": 38,
+      "reason": "catalog"
+    }
+  ],
+  "ranked": [
+    {
+      "key": "fighting man of mars|burroughs",
+      "title": "A Fighting Man of Mars",
+      "author": "Edgar Rice Burroughs",
+      "author_birth_year": null,
+      "author_death_year": 1950,
+      "translators": [],
+      "subjects": [
+        "adventure",
+        "fantasy",
+        "science-fiction"
+      ],
+      "genre": null,
+      "text_edition": {
+        "source": "standard_ebooks",
+        "source_id": "edgar-rice-burroughs/a-fighting-man-of-mars",
+        "title": "A Fighting Man of Mars",
+        "author": "Edgar Rice Burroughs",
+        "source_url": "https://standardebooks.org/ebooks/edgar-rice-burroughs/a-fighting-man-of-mars",
+        "cover_url": "https://standardebooks.org/images/covers/edgar-rice-burroughs_a-fighting-man-of-mars/cb5e97616333ed511f021792947ba465b9de5406/cover@2x.jpg",
+        "popularity_raw": 16,
+        "pop": 0.99
+      },
+      "other_editions": [],
+      "audio_pair": null,
+      "pop": 0.99,
+      "fit": 0.545,
+      "score": 0.856,
+      "fit_notes": [],
+      "rights": {
+        "attribution": null,
+        "licenseClass": "pd",
+        "us": "free",
+        "kr": "free",
+        "commercial": true,
+        "derivatives": true,
+        "verdict": "pass",
+        "reasons": []
+      },
+      "license": "PD-US",
+      "seed_row": {
+        "source": "standard_ebooks",
+        "source_id": "edgar-rice-burroughs/a-fighting-man-of-mars",
+        "title": "A Fighting Man of Mars",
+        "author": "Edgar Rice Burroughs",
+        "author_birth_year": null,
+        "author_death_year": 1950,
+        "language": "en",
+        "genre": null,
+        "subjects": [
+          "adventure",
+          "fantasy",
+          "science-fiction"
+        ],
+        "popularity_rank": 16,
+        "cover_url": "https://standardebooks.org/images/covers/edgar-rice-burroughs_a-fighting-man-of-mars/cb5e97616333ed511f021792947ba465b9de5406/cover@2x.jpg",
+        "source_url": "https://standardebooks.org/ebooks/edgar-rice-burroughs/a-fighting-man-of-mars",
+        "published_year": null,
+        "word_count": null,
+        "description": null,
+        "reading_time_minutes": null,
+        "est_v_level": null
+      },
+      "appeal": null,
+      "cautions": [],
+      "known_for": [],
+      "catalog": {
+        "age_band": null,
+        "genre_norm": null,
+        "popularity_signal": "se_rank",
+        "audience_fit": null,
+        "rights_decided": true,
+        "grouped": true
+      }
+    },
+    {
+      "key": "of one blood|hopkins",
+      "title": "Of One Blood",
+      "author": "Pauline E. Hopkins",
+      "author_birth_year": null,
+      "author_death_year": 1930,
+      "translators": [],
+      "subjects": [
+        "fantasy",
+        "spirituality"
+      ],
+      "genre": null,
+      "text_edition": {
+        "source": "standard_ebooks",
+        "source_id": "pauline-e-hopkins/of-one-blood",
+        "title": "Of One Blood",
+        "author": "Pauline E. Hopkins",
+        "source_url": "https://standardebooks.org/ebooks/pauline-e-hopkins/of-one-blood",
+        "cover_url": "https://standardebooks.org/images/covers/pauline-e-hopkins_of-one-blood/6af029974447a5b9479d0c997bb4c95c7ed13286/cover@2x.jpg",
+        "popularity_raw": 172,
+        "pop": 0.89
+      },
+      "other_editions": [],
+      "audio_pair": null,
+      "pop": 0.89,
+      "fit": 0.545,
+      "score": 0.787,
+      "fit_notes": [],
+      "rights": {
+        "attribution": null,
+        "licenseClass": "pd",
+        "us": "free",
+        "kr": "free",
+        "commercial": true,
+        "derivatives": true,
+        "verdict": "pass",
+        "reasons": []
+      },
+      "license": "PD-US",
+      "seed_row": {
+        "source": "standard_ebooks",
+        "source_id": "pauline-e-hopkins/of-one-blood",
+        "title": "Of One Blood",
+        "author": "Pauline E. Hopkins",
+        "author_birth_year": null,
+        "author_death_year": 1930,
+        "language": "en",
+        "genre": null,
+        "subjects": [
+          "fantasy",
+          "spirituality"
+        ],
+        "popularity_rank": 172,
+        "cover_url": "https://standardebooks.org/images/covers/pauline-e-hopkins_of-one-blood/6af029974447a5b9479d0c997bb4c95c7ed13286/cover@2x.jpg",
+        "source_url": "https://standardebooks.org/ebooks/pauline-e-hopkins/of-one-blood",
+        "published_year": null,
+        "word_count": null,
+        "description": null,
+        "reading_time_minutes": null,
+        "est_v_level": null
+      },
+      "appeal": null,
+      "cautions": [],
+      "known_for": [],
+      "catalog": {
+        "age_band": null,
+        "genre_norm": null,
+        "popularity_signal": "se_rank",
+        "audience_fit": null,
+        "rights_decided": true,
+        "grouped": true
+      }
+    },
+    {
+      "key": "conan stories|howard",
+      "title": "Conan Stories",
+      "author": "Robert E. Howard",
+      "author_birth_year": null,
+      "author_death_year": 1936,
+      "translators": [],
+      "subjects": [
+        "fiction",
+        "shorts",
+        "fantasy"
+      ],
+      "genre": null,
+      "text_edition": {
+        "source": "standard_ebooks",
+        "source_id": "robert-e-howard/conan-stories",
+        "title": "Conan Stories",
+        "author": "Robert E. Howard",
+        "source_url": "https://standardebooks.org/ebooks/robert-e-howard/conan-stories",
+        "cover_url": "https://standardebooks.org/images/covers/robert-e-howard_conan-stories/cec81a60e58b411b130846a2ab171239fd5ed9d5/cover@2x.jpg",
+        "popularity_raw": 193,
+        "pop": 0.876
+      },
+      "other_editions": [],
+      "audio_pair": null,
+      "pop": 0.876,
+      "fit": 0.556,
+      "score": 0.78,
+      "fit_notes": [
+        "audience_fit.teen=0.6"
+      ],
+      "rights": {
+        "attribution": null,
+        "licenseClass": "pd",
+        "us": "free",
+        "kr": "free",
+        "commercial": true,
+        "derivatives": true,
+        "verdict": "pass",
+        "reasons": []
+      },
+      "license": "PD-US",
+      "seed_row": {
+        "source": "standard_ebooks",
+        "source_id": "robert-e-howard/conan-stories",
+        "title": "Conan Stories",
+        "author": "Robert E. Howard",
+        "author_birth_year": null,
+        "author_death_year": 1936,
+        "language": "en",
+        "genre": null,
+        "subjects": [
+          "fiction",
+          "shorts"
+        ],
+        "popularity_rank": 193,
+        "cover_url": "https://standardebooks.org/images/covers/robert-e-howard_conan-stories/cec81a60e58b411b130846a2ab171239fd5ed9d5/cover@2x.jpg",
+        "source_url": "https://standardebooks.org/ebooks/robert-e-howard/conan-stories",
+        "published_year": null,
+        "word_count": null,
+        "description": null,
+        "reading_time_minutes": null,
+        "est_v_level": 7
+      },
+      "appeal": "힘과 칼 하나로 저주받은 신전과 사악한 마법사에 맞서는 야만인 코난의 모험.",
+      "cautions": [
+        "폭력",
+        "인종·민족 고정관념"
+      ],
+      "known_for": [],
+      "catalog": {
+        "age_band": "14+",
+        "genre_norm": "검과 마법",
+        "popularity_signal": "se_rank",
+        "audience_fit": {
+          "teen": 0.6,
+          "adult": 0.6,
+          "child": 0
+        },
+        "rights_decided": true,
+        "grouped": true
+      }
+    },
+    {
+      "key": "short fiction|macdonald",
+      "title": "Short Fiction",
+      "author": "George MacDonald",
+      "author_birth_year": null,
+      "author_death_year": 1905,
+      "translators": [],
+      "subjects": [
+        "childrens",
+        "fantasy",
+        "horror",
+        "shorts",
+        "spirituality"
+      ],
+      "genre": null,
+      "text_edition": {
+        "source": "standard_ebooks",
+        "source_id": "george-macdonald/short-fiction",
+        "title": "Short Fiction",
+        "author": "George MacDonald",
+        "source_url": "https://standardebooks.org/ebooks/george-macdonald/short-fiction",
+        "cover_url": "https://standardebooks.org/images/covers/george-macdonald_short-fiction/2c8cc05095d01779dac37e2ff50028f581ff4b74/cover@2x.jpg",
+        "popularity_raw": 309,
+        "pop": 0.801
+      },
+      "other_editions": [],
+      "audio_pair": null,
+      "pop": 0.801,
+      "fit": 0.636,
+      "score": 0.752,
+      "fit_notes": [
+        "청소년/아동 표지",
+        "audience_fit.teen=0.5"
+      ],
+      "rights": {
+        "attribution": null,
+        "licenseClass": "pd",
+        "us": "free",
+        "kr": "free",
+        "commercial": true,
+        "derivatives": true,
+        "verdict": "pass",
+        "reasons": []
+      },
+      "license": "PD-US",
+      "seed_row": {
+        "source": "standard_ebooks",
+        "source_id": "george-macdonald/short-fiction",
+        "title": "Short Fiction",
+        "author": "George MacDonald",
+        "author_birth_year": null,
+        "author_death_year": 1905,
+        "language": "en",
+        "genre": null,
+        "subjects": [
+          "childrens",
+          "fantasy",
+          "horror",
+          "shorts",
+          "spirituality"
+        ],
+        "popularity_rank": 309,
+        "cover_url": "https://standardebooks.org/images/covers/george-macdonald_short-fiction/2c8cc05095d01779dac37e2ff50028f581ff4b74/cover@2x.jpg",
+        "source_url": "https://standardebooks.org/ebooks/george-macdonald/short-fiction",
+        "published_year": null,
+        "word_count": null,
+        "description": null,
+        "reading_time_minutes": null,
+        "est_v_level": 8
+      },
+      "appeal": "중력을 잃어 둥둥 떠다니는 공주처럼, 기묘하고 따뜻한 동화와 환상 단편들.",
+      "cautions": [],
+      "known_for": [],
+      "catalog": {
+        "age_band": "13+",
+        "genre_norm": "환상 단편집",
+        "popularity_signal": "se_rank",
+        "audience_fit": {
+          "teen": 0.5,
+          "adult": 0.5,
+          "child": 0.6
+        },
+        "rights_decided": true,
+        "grouped": true
+      }
+    },
+    {
+      "key": "king of elfland s daughter|dunsany",
+      "title": "The King of Elfland’s Daughter",
+      "author": "Lord Dunsany",
+      "author_birth_year": null,
+      "author_death_year": 1957,
+      "translators": [],
+      "subjects": [
+        "fantasy"
+      ],
+      "genre": null,
+      "text_edition": {
+        "source": "standard_ebooks",
+        "source_id": "lord-dunsany/the-king-of-elflands-daughter",
+        "title": "The King of Elfland’s Daughter",
+        "author": "Lord Dunsany",
+        "source_url": "https://standardebooks.org/ebooks/lord-dunsany/the-king-of-elflands-daughter",
+        "cover_url": "https://standardebooks.org/images/covers/lord-dunsany_the-king-of-elflands-daughter/1cb76ebac330176769e94c9b3bd8a5b862d3c766/cover@2x.jpg",
+        "popularity_raw": 263,
+        "pop": 0.831
+      },
+      "other_editions": [],
+      "audio_pair": null,
+      "pop": 0.831,
+      "fit": 0.526,
+      "score": 0.739,
+      "fit_notes": [
+        "audience_fit.teen=0.45"
+      ],
+      "rights": {
+        "attribution": null,
+        "licenseClass": "pd",
+        "us": "free",
+        "kr": "free",
+        "commercial": true,
+        "derivatives": true,
+        "verdict": "pass",
+        "reasons": []
+      },
+      "license": "PD-US",
+      "seed_row": {
+        "source": "standard_ebooks",
+        "source_id": "lord-dunsany/the-king-of-elflands-daughter",
+        "title": "The King of Elfland’s Daughter",
+        "author": "Lord Dunsany",
+        "author_birth_year": null,
+        "author_death_year": 1957,
+        "language": "en",
+        "genre": null,
+        "subjects": [
+          "fantasy"
+        ],
+        "popularity_rank": 263,
+        "cover_url": "https://standardebooks.org/images/covers/lord-dunsany_the-king-of-elflands-daughter/1cb76ebac330176769e94c9b3bd8a5b862d3c766/cover@2x.jpg",
+        "source_url": "https://standardebooks.org/ebooks/lord-dunsany/the-king-of-elflands-daughter",
+        "published_year": null,
+        "word_count": null,
+        "description": null,
+        "reading_time_minutes": null,
+        "est_v_level": 8
+      },
+      "appeal": "요정의 나라 공주와 결혼한 인간 왕자. 하지만 시간이 흐르지 않는 나라와 흐르는 나라의 사랑은 가능할까.",
+      "cautions": [],
+      "known_for": [],
+      "catalog": {
+        "age_band": "14+",
+        "genre_norm": "환상 소설",
+        "popularity_signal": "se_rank",
+        "audience_fit": {
+          "teen": 0.45,
+          "adult": 0.55,
+          "child": 0.2
+        },
+        "rights_decided": true,
+        "grouped": true
+      }
+    },
+    {
+      "key": "gods of mars|burroughs",
+      "title": "The Gods of Mars",
+      "author": "Edgar Rice Burroughs",
+      "author_birth_year": null,
+      "author_death_year": 1950,
+      "translators": [],
+      "subjects": [
+        "fantasy"
+      ],
+      "genre": null,
+      "text_edition": {
+        "source": "standard_ebooks",
+        "source_id": "edgar-rice-burroughs/the-gods-of-mars",
+        "title": "The Gods of Mars",
+        "author": "Edgar Rice Burroughs",
+        "source_url": "https://standardebooks.org/ebooks/edgar-rice-burroughs/the-gods-of-mars",
+        "cover_url": "https://standardebooks.org/images/covers/edgar-rice-burroughs_the-gods-of-mars/f44e0ee26104aaf7b1d12d1d1ba989ff14614290/cover@2x.jpg",
+        "popularity_raw": 379,
+        "pop": 0.756
+      },
+      "other_editions": [],
+      "audio_pair": null,
+      "pop": 0.756,
+      "fit": 0.546,
+      "score": 0.693,
+      "fit_notes": [
+        "audience_fit.teen=0.55"
+      ],
+      "rights": {
+        "attribution": null,
+        "licenseClass": "pd",
+        "us": "free",
+        "kr": "free",
+        "commercial": true,
+        "derivatives": true,
+        "verdict": "pass",
+        "reasons": []
+      },
+      "license": "PD-US",
+      "seed_row": {
+        "source": "standard_ebooks",
+        "source_id": "edgar-rice-burroughs/the-gods-of-mars",
+        "title": "The Gods of Mars",
+        "author": "Edgar Rice Burroughs",
+        "author_birth_year": null,
+        "author_death_year": 1950,
+        "language": "en",
+        "genre": null,
+        "subjects": [
+          "fantasy"
+        ],
+        "popularity_rank": 379,
+        "cover_url": "https://standardebooks.org/images/covers/edgar-rice-burroughs_the-gods-of-mars/f44e0ee26104aaf7b1d12d1d1ba989ff14614290/cover@2x.jpg",
+        "source_url": "https://standardebooks.org/ebooks/edgar-rice-burroughs/the-gods-of-mars",
+        "published_year": null,
+        "word_count": null,
+        "description": null,
+        "reading_time_minutes": null,
+        "est_v_level": 7
+      },
+      "appeal": "존 카터가 화성의 낙원이라 믿어진 곳으로 가 보니, 그곳은 신을 사칭한 자들의 함정이었다.",
+      "cautions": [
+        "폭력",
+        "인종·민족 고정관념"
+      ],
+      "known_for": [],
+      "catalog": {
+        "age_band": "13+",
+        "genre_norm": "모험 SF",
+        "popularity_signal": "se_rank",
+        "audience_fit": {
+          "teen": 0.55,
+          "adult": 0.4,
+          "child": 0.2
+        },
+        "rights_decided": true,
+        "grouped": true
+      }
+    },
+    {
+      "key": "phantastes|macdonald",
+      "title": "Phantastes",
+      "author": "George MacDonald",
+      "author_birth_year": null,
+      "author_death_year": 1905,
+      "translators": [],
+      "subjects": [
+        "fantasy"
+      ],
+      "genre": null,
+      "text_edition": {
+        "source": "standard_ebooks",
+        "source_id": "george-macdonald/phantastes",
+        "title": "Phantastes",
+        "author": "George MacDonald",
+        "source_url": "https://standardebooks.org/ebooks/george-macdonald/phantastes",
+        "cover_url": "https://standardebooks.org/images/covers/george-macdonald_phantastes/3289429beb313b0cc3452ab7adf678f5f53ec9c3/cover@2x.jpg",
+        "popularity_raw": 365,
+        "pop": 0.765
+      },
+      "other_editions": [],
+      "audio_pair": null,
+      "pop": 0.765,
+      "fit": 0.516,
+      "score": 0.69,
+      "fit_notes": [
+        "audience_fit.teen=0.4"
+      ],
+      "rights": {
+        "attribution": null,
+        "licenseClass": "pd",
+        "us": "free",
+        "kr": "free",
+        "commercial": true,
+        "derivatives": true,
+        "verdict": "pass",
+        "reasons": []
+      },
+      "license": "PD-US",
+      "seed_row": {
+        "source": "standard_ebooks",
+        "source_id": "george-macdonald/phantastes",
+        "title": "Phantastes",
+        "author": "George MacDonald",
+        "author_birth_year": null,
+        "author_death_year": 1905,
+        "language": "en",
+        "genre": null,
+        "subjects": [
+          "fantasy"
+        ],
+        "popularity_rank": 365,
+        "cover_url": "https://standardebooks.org/images/covers/george-macdonald_phantastes/3289429beb313b0cc3452ab7adf678f5f53ec9c3/cover@2x.jpg",
+        "source_url": "https://standardebooks.org/ebooks/george-macdonald/phantastes",
+        "published_year": null,
+        "word_count": null,
+        "description": null,
+        "reading_time_minutes": null,
+        "est_v_level": 8
+      },
+      "appeal": "침실이 숲으로 바뀌는 아침, 요정나라에 들어선 청년이 그림자에 쫓긴다 — 꿈같은 세계를 헤매는 환상.",
+      "cautions": [
+        "낡은 표현"
+      ],
+      "known_for": [],
+      "catalog": {
+        "age_band": "15+",
+        "genre_norm": "환상 소설",
+        "popularity_signal": "se_rank",
+        "audience_fit": {
+          "teen": 0.4,
+          "adult": 0.6,
+          "child": 0
+        },
+        "rights_decided": true,
+        "grouped": true
+      }
+    },
+    {
+      "key": "well at the world s end|morris",
+      "title": "The Well at the World’s End",
+      "author": "William Morris",
+      "author_birth_year": null,
+      "author_death_year": 1896,
+      "translators": [],
+      "subjects": [
+        "fantasy"
+      ],
+      "genre": null,
+      "text_edition": {
+        "source": "standard_ebooks",
+        "source_id": "william-morris/the-well-at-the-worlds-end",
+        "title": "The Well at the World’s End",
+        "author": "William Morris",
+        "source_url": "https://standardebooks.org/ebooks/william-morris/the-well-at-the-worlds-end",
+        "cover_url": "https://standardebooks.org/images/covers/william-morris_the-well-at-the-worlds-end/7a7ce75a38deaec851d1cd1ee2f253715e8775e3/cover@2x.jpg",
+        "popularity_raw": 395,
+        "pop": 0.746
+      },
+      "other_editions": [],
+      "audio_pair": null,
+      "pop": 0.746,
+      "fit": 0.516,
+      "score": 0.677,
+      "fit_notes": [
+        "audience_fit.teen=0.4"
+      ],
+      "rights": {
+        "attribution": null,
+        "licenseClass": "pd",
+        "us": "free",
+        "kr": "free",
+        "commercial": true,
+        "derivatives": true,
+        "verdict": "pass",
+        "reasons": []
+      },
+      "license": "PD-US",
+      "seed_row": {
+        "source": "standard_ebooks",
+        "source_id": "william-morris/the-well-at-the-worlds-end",
+        "title": "The Well at the World’s End",
+        "author": "William Morris",
+        "author_birth_year": null,
+        "author_death_year": 1896,
+        "language": "en",
+        "genre": null,
+        "subjects": [
+          "fantasy"
+        ],
+        "popularity_rank": 395,
+        "cover_url": "https://standardebooks.org/images/covers/william-morris_the-well-at-the-worlds-end/7a7ce75a38deaec851d1cd1ee2f253715e8775e3/cover@2x.jpg",
+        "source_url": "https://standardebooks.org/ebooks/william-morris/the-well-at-the-worlds-end",
+        "published_year": null,
+        "word_count": null,
+        "description": null,
+        "reading_time_minutes": null,
+        "est_v_level": 9
+      },
+      "appeal": "막내 왕자가 생명을 준다는 세상 끝의 샘을 찾아 길을 나선다. 톨킨 이전의 판타지 모험.",
+      "cautions": [
+        "방언·고어 문체",
+        "매우 긴 분량"
+      ],
+      "known_for": [],
+      "catalog": {
+        "age_band": "16+",
+        "genre_norm": "환상 소설",
+        "popularity_signal": "se_rank",
+        "audience_fit": {
+          "teen": 0.4,
+          "adult": 0.5,
+          "child": 0
+        },
+        "rights_decided": true,
+        "grouped": true
+      }
+    },
+    {
+      "key": "princess and curdie|macdonald",
+      "title": "The Princess and Curdie",
+      "author": "George MacDonald",
+      "author_birth_year": null,
+      "author_death_year": 1905,
+      "translators": [],
+      "subjects": [
+        "childrens",
+        "fantasy"
+      ],
+      "genre": null,
+      "text_edition": {
+        "source": "standard_ebooks",
+        "source_id": "george-macdonald/the-princess-and-curdie",
+        "title": "The Princess and Curdie",
+        "author": "George MacDonald",
+        "source_url": "https://standardebooks.org/ebooks/george-macdonald/the-princess-and-curdie",
+        "cover_url": "https://standardebooks.org/images/covers/george-macdonald_the-princess-and-curdie/9392a1ff20707548a6f3022d1f13e3168c74bffd/cover@2x.jpg",
+        "popularity_raw": 483,
+        "pop": 0.689
+      },
+      "other_editions": [],
+      "audio_pair": null,
+      "pop": 0.689,
+      "fit": 0.616,
+      "score": 0.667,
+      "fit_notes": [
+        "청소년/아동 표지",
+        "audience_fit.teen=0.4"
+      ],
+      "rights": {
+        "attribution": null,
+        "licenseClass": "pd",
+        "us": "free",
+        "kr": "free",
+        "commercial": true,
+        "derivatives": true,
+        "verdict": "pass",
+        "reasons": []
+      },
+      "license": "PD-US",
+      "seed_row": {
+        "source": "standard_ebooks",
+        "source_id": "george-macdonald/the-princess-and-curdie",
+        "title": "The Princess and Curdie",
+        "author": "George MacDonald",
+        "author_birth_year": null,
+        "author_death_year": 1905,
+        "language": "en",
+        "genre": null,
+        "subjects": [
+          "childrens",
+          "fantasy"
+        ],
+        "popularity_rank": 483,
+        "cover_url": "https://standardebooks.org/images/covers/george-macdonald_the-princess-and-curdie/9392a1ff20707548a6f3022d1f13e3168c74bffd/cover@2x.jpg",
+        "source_url": "https://standardebooks.org/ebooks/george-macdonald/the-princess-and-curdie",
+        "published_year": null,
+        "word_count": null,
+        "description": null,
+        "reading_time_minutes": null,
+        "est_v_level": 6
+      },
+      "appeal": "광부 소년 커디가 타락한 왕국을 구하러 길을 떠난다 — 『공주와 고블린』 속편.",
+      "cautions": [
+        "폭력"
+      ],
+      "known_for": [],
+      "catalog": {
+        "age_band": "10+",
+        "genre_norm": "환상 동화",
+        "popularity_signal": "se_rank",
+        "audience_fit": {
+          "teen": 0.4,
+          "adult": 0.3,
+          "child": 0.7
+        },
+        "rights_decided": true,
+        "grouped": true
+      }
+    },
+    {
+      "key": "short fiction|howard",
+      "title": "Short Fiction",
+      "author": "Robert E. Howard",
+      "author_birth_year": null,
+      "author_death_year": 1936,
+      "translators": [],
+      "subjects": [
+        "fiction",
+        "shorts",
+        "fantasy"
+      ],
+      "genre": null,
+      "text_edition": {
+        "source": "standard_ebooks",
+        "source_id": "robert-e-howard/short-fiction",
+        "title": "Short Fiction",
+        "author": "Robert E. Howard",
+        "source_url": "https://standardebooks.org/ebooks/robert-e-howard/short-fiction",
+        "cover_url": "https://standardebooks.org/images/covers/robert-e-howard_short-fiction/dbf99277f0a3f515b8b9c36bbe641ee98f9b3928/cover@2x.jpg",
+        "popularity_raw": 457,
+        "pop": 0.706
+      },
+      "other_editions": [],
+      "audio_pair": null,
+      "pop": 0.706,
+      "fit": 0.556,
+      "score": 0.661,
+      "fit_notes": [
+        "audience_fit.teen=0.6"
+      ],
+      "rights": {
+        "attribution": null,
+        "licenseClass": "pd",
+        "us": "free",
+        "kr": "free",
+        "commercial": true,
+        "derivatives": true,
+        "verdict": "pass",
+        "reasons": []
+      },
+      "license": "PD-US",
+      "seed_row": {
+        "source": "standard_ebooks",
+        "source_id": "robert-e-howard/short-fiction",
+        "title": "Short Fiction",
+        "author": "Robert E. Howard",
+        "author_birth_year": null,
+        "author_death_year": 1936,
+        "language": "en",
+        "genre": null,
+        "subjects": [
+          "fiction",
+          "shorts"
+        ],
+        "popularity_rank": 457,
+        "cover_url": "https://standardebooks.org/images/covers/robert-e-howard_short-fiction/dbf99277f0a3f515b8b9c36bbe641ee98f9b3928/cover@2x.jpg",
+        "source_url": "https://standardebooks.org/ebooks/robert-e-howard/short-fiction",
+        "published_year": null,
+        "word_count": null,
+        "description": null,
+        "reading_time_minutes": null,
+        "est_v_level": 7
+      },
+      "appeal": "검을 든 야만인 코난이 고대 왕국을 누빈다 — 검과 마법 판타지의 원형.",
+      "cautions": [
+        "폭력",
+        "인종·민족 고정관념"
+      ],
+      "known_for": [],
+      "catalog": {
+        "age_band": "15+",
+        "genre_norm": "검과마법 단편집",
+        "popularity_signal": "se_rank",
+        "audience_fit": {
+          "teen": 0.6,
+          "adult": 0.5,
+          "child": 0
+        },
+        "rights_decided": true,
+        "grouped": true
+      }
+    },
+    {
+      "key": "short fiction|smith",
+      "title": "Short Fiction",
+      "author": "Clark Ashton Smith",
+      "author_birth_year": null,
+      "author_death_year": 1961,
+      "translators": [],
+      "subjects": [
+        "fantasy",
+        "science-fiction",
+        "shorts"
+      ],
+      "genre": null,
+      "text_edition": {
+        "source": "standard_ebooks",
+        "source_id": "clark-ashton-smith/short-fiction",
+        "title": "Short Fiction",
+        "author": "Clark Ashton Smith",
+        "source_url": "https://standardebooks.org/ebooks/clark-ashton-smith/short-fiction",
+        "cover_url": "https://standardebooks.org/images/covers/clark-ashton-smith_short-fiction/f5992fbc42cd12376ddf752c164918835d506860/cover@2x.jpg",
+        "popularity_raw": 448,
+        "pop": 0.711
+      },
+      "other_editions": [],
+      "audio_pair": null,
+      "pop": 0.711,
+      "fit": 0.516,
+      "score": 0.652,
+      "fit_notes": [
+        "audience_fit.teen=0.4"
+      ],
+      "rights": {
+        "attribution": null,
+        "licenseClass": "pd",
+        "us": "free",
+        "kr": "free",
+        "commercial": true,
+        "derivatives": true,
+        "verdict": "pass",
+        "reasons": []
+      },
+      "license": "PD-US",
+      "seed_row": {
+        "source": "standard_ebooks",
+        "source_id": "clark-ashton-smith/short-fiction",
+        "title": "Short Fiction",
+        "author": "Clark Ashton Smith",
+        "author_birth_year": null,
+        "author_death_year": 1961,
+        "language": "en",
+        "genre": null,
+        "subjects": [
+          "fantasy",
+          "science-fiction",
+          "shorts"
+        ],
+        "popularity_rank": 448,
+        "cover_url": "https://standardebooks.org/images/covers/clark-ashton-smith_short-fiction/f5992fbc42cd12376ddf752c164918835d506860/cover@2x.jpg",
+        "source_url": "https://standardebooks.org/ebooks/clark-ashton-smith/short-fiction",
+        "published_year": null,
+        "word_count": null,
+        "description": null,
+        "reading_time_minutes": null,
+        "est_v_level": 8
+      },
+      "appeal": "사라진 대륙과 죽어 가는 태양 아래의 마법사들, 화려한 문장으로 펼쳐지는 기괴한 판타지.",
+      "cautions": [
+        "폭력"
+      ],
+      "known_for": [],
+      "catalog": {
+        "age_band": "15+",
+        "genre_norm": "환상 단편집",
+        "popularity_signal": "se_rank",
+        "audience_fit": {
+          "teen": 0.4,
+          "adult": 0.5,
+          "child": 0
+        },
+        "rights_decided": true,
+        "grouped": true
+      }
+    },
+    {
+      "key": "sketchbook of geoffrey crayon gent|irving",
+      "title": "The Sketchbook of Geoffrey Crayon, Gent.",
+      "author": "Washington Irving",
+      "author_birth_year": null,
+      "author_death_year": 1859,
+      "translators": [],
+      "subjects": [
+        "fantasy",
+        "shorts"
+      ],
+      "genre": null,
+      "text_edition": {
+        "source": "standard_ebooks",
+        "source_id": "washington-irving/the-sketchbook-of-geoffrey-crayon-gent",
+        "title": "The Sketchbook of Geoffrey Crayon, Gent.",
+        "author": "Washington Irving",
+        "source_url": "https://standardebooks.org/ebooks/washington-irving/the-sketchbook-of-geoffrey-crayon-gent",
+        "cover_url": "https://standardebooks.org/images/covers/washington-irving_the-sketchbook-of-geoffrey-crayon-gent/4031cee236487a4fdc05e329665c26f825d25c04/cover@2x.jpg",
+        "popularity_raw": 471,
+        "pop": 0.697
+      },
+      "other_editions": [],
+      "audio_pair": null,
+      "pop": 0.697,
+      "fit": 0.536,
+      "score": 0.649,
+      "fit_notes": [
+        "audience_fit.teen=0.5"
+      ],
+      "rights": {
+        "attribution": null,
+        "licenseClass": "pd",
+        "us": "free",
+        "kr": "free",
+        "commercial": true,
+        "derivatives": true,
+        "verdict": "pass",
+        "reasons": []
+      },
+      "license": "PD-US",
+      "seed_row": {
+        "source": "standard_ebooks",
+        "source_id": "washington-irving/the-sketchbook-of-geoffrey-crayon-gent",
+        "title": "The Sketchbook of Geoffrey Crayon, Gent.",
+        "author": "Washington Irving",
+        "author_birth_year": null,
+        "author_death_year": 1859,
+        "language": "en",
+        "genre": null,
+        "subjects": [
+          "fantasy",
+          "shorts"
+        ],
+        "popularity_rank": 471,
+        "cover_url": "https://standardebooks.org/images/covers/washington-irving_the-sketchbook-of-geoffrey-crayon-gent/4031cee236487a4fdc05e329665c26f825d25c04/cover@2x.jpg",
+        "source_url": "https://standardebooks.org/ebooks/washington-irving/the-sketchbook-of-geoffrey-crayon-gent",
+        "published_year": null,
+        "word_count": null,
+        "description": null,
+        "reading_time_minutes": null,
+        "est_v_level": 8
+      },
+      "appeal": "20년을 자고 일어난 립 밴 윙클, 목 없는 기사가 나오는 슬리피 할로 — 미국 단편의 출발.",
+      "cautions": [
+        "낡은 표현"
+      ],
+      "known_for": [],
+      "catalog": {
+        "age_band": "13+",
+        "genre_norm": "단편집",
+        "popularity_signal": "se_rank",
+        "audience_fit": {
+          "teen": 0.5,
+          "adult": 0.5,
+          "child": 0.2
+        },
+        "rights_decided": true,
+        "grouped": true
+      }
+    },
+    {
+      "key": "warlord of mars|burroughs",
+      "title": "The Warlord of Mars",
+      "author": "Edgar Rice Burroughs",
+      "author_birth_year": null,
+      "author_death_year": 1950,
+      "translators": [],
+      "subjects": [
+        "fantasy"
+      ],
+      "genre": null,
+      "text_edition": {
+        "source": "standard_ebooks",
+        "source_id": "edgar-rice-burroughs/the-warlord-of-mars",
+        "title": "The Warlord of Mars",
+        "author": "Edgar Rice Burroughs",
+        "source_url": "https://standardebooks.org/ebooks/edgar-rice-burroughs/the-warlord-of-mars",
+        "cover_url": "https://standardebooks.org/images/covers/edgar-rice-burroughs_the-warlord-of-mars/facb0f9d55bcbc5e54b867fbcf64113b5dbdcf16/cover@2x.jpg",
+        "popularity_raw": 482,
+        "pop": 0.689
+      },
+      "other_editions": [],
+      "audio_pair": null,
+      "pop": 0.689,
+      "fit": 0.546,
+      "score": 0.646,
+      "fit_notes": [
+        "audience_fit.teen=0.55"
+      ],
+      "rights": {
+        "attribution": null,
+        "licenseClass": "pd",
+        "us": "free",
+        "kr": "free",
+        "commercial": true,
+        "derivatives": true,
+        "verdict": "pass",
+        "reasons": []
+      },
+      "license": "PD-US",
+      "seed_row": {
+        "source": "standard_ebooks",
+        "source_id": "edgar-rice-burroughs/the-warlord-of-mars",
+        "title": "The Warlord of Mars",
+        "author": "Edgar Rice Burroughs",
+        "author_birth_year": null,
+        "author_death_year": 1950,
+        "language": "en",
+        "genre": null,
+        "subjects": [
+          "fantasy"
+        ],
+        "popularity_rank": 482,
+        "cover_url": "https://standardebooks.org/images/covers/edgar-rice-burroughs_the-warlord-of-mars/facb0f9d55bcbc5e54b867fbcf64113b5dbdcf16/cover@2x.jpg",
+        "source_url": "https://standardebooks.org/ebooks/edgar-rice-burroughs/the-warlord-of-mars",
+        "published_year": null,
+        "word_count": null,
+        "description": null,
+        "reading_time_minutes": null,
+        "est_v_level": 7
+      },
+      "appeal": "납치된 아내를 쫓아 존 카터가 화성 북극의 얼음 땅까지 간다.",
+      "cautions": [
+        "폭력",
+        "인종·민족 고정관념"
+      ],
+      "known_for": [],
+      "catalog": {
+        "age_band": "13+",
+        "genre_norm": "모험 SF",
+        "popularity_signal": "se_rank",
+        "audience_fit": {
+          "teen": 0.55,
+          "adult": 0.4,
+          "child": 0.2
+        },
+        "rights_decided": true,
+        "grouped": true
+      }
+    },
+    {
+      "key": "master mind of mars|burroughs",
+      "title": "The Master Mind of Mars",
+      "author": "Edgar Rice Burroughs",
+      "author_birth_year": null,
+      "author_death_year": 1950,
+      "translators": [],
+      "subjects": [
+        "fantasy"
+      ],
+      "genre": null,
+      "text_edition": {
+        "source": "standard_ebooks",
+        "source_id": "edgar-rice-burroughs/the-master-mind-of-mars",
+        "title": "The Master Mind of Mars",
+        "author": "Edgar Rice Burroughs",
+        "source_url": "https://standardebooks.org/ebooks/edgar-rice-burroughs/the-master-mind-of-mars",
+        "cover_url": "https://standardebooks.org/images/covers/edgar-rice-burroughs_the-master-mind-of-mars/bd4eea74bf861262066ff5b1943e3af5b7843e8f/cover@2x.jpg",
+        "popularity_raw": 516,
+        "pop": 0.668
+      },
+      "other_editions": [],
+      "audio_pair": null,
+      "pop": 0.668,
+      "fit": 0.546,
+      "score": 0.631,
+      "fit_notes": [
+        "audience_fit.teen=0.55"
+      ],
+      "rights": {
+        "attribution": null,
+        "licenseClass": "pd",
+        "us": "free",
+        "kr": "free",
+        "commercial": true,
+        "derivatives": true,
+        "verdict": "pass",
+        "reasons": []
+      },
+      "license": "PD-US",
+      "seed_row": {
+        "source": "standard_ebooks",
+        "source_id": "edgar-rice-burroughs/the-master-mind-of-mars",
+        "title": "The Master Mind of Mars",
+        "author": "Edgar Rice Burroughs",
+        "author_birth_year": null,
+        "author_death_year": 1950,
+        "language": "en",
+        "genre": null,
+        "subjects": [
+          "fantasy"
+        ],
+        "popularity_rank": 516,
+        "cover_url": "https://standardebooks.org/images/covers/edgar-rice-burroughs_the-master-mind-of-mars/bd4eea74bf861262066ff5b1943e3af5b7843e8f/cover@2x.jpg",
+        "source_url": "https://standardebooks.org/ebooks/edgar-rice-burroughs/the-master-mind-of-mars",
+        "published_year": null,
+        "word_count": null,
+        "description": null,
+        "reading_time_minutes": null,
+        "est_v_level": 7
+      },
+      "appeal": "화성에서 다친 지구인이 천재 외과의에게 구조된다. 그런데 그 의사는 몸과 뇌를 바꿔치기하는 수술을 하고 있었다.",
+      "cautions": [
+        "폭력"
+      ],
+      "known_for": [],
+      "catalog": {
+        "age_band": "13+",
+        "genre_norm": "모험 SF",
+        "popularity_signal": "se_rank",
+        "audience_fit": {
+          "teen": 0.55,
+          "adult": 0.4,
+          "child": 0.2
+        },
+        "rights_decided": true,
+        "grouped": true
+      }
+    },
+    {
+      "key": "book of wonder|dunsany",
+      "title": "The Book of Wonder",
+      "author": "Lord Dunsany",
+      "author_birth_year": null,
+      "author_death_year": 1957,
+      "translators": [
+        {
+          "name": "(번역자 — catalog rights 판정)",
+          "death_year": 1941
+        }
+      ],
+      "subjects": [
+        "fantasy",
+        "shorts"
+      ],
+      "genre": null,
+      "text_edition": {
+        "source": "standard_ebooks",
+        "source_id": "lord-dunsany/the-book-of-wonder/sidney-h-sime",
+        "title": "The Book of Wonder",
+        "author": "Lord Dunsany",
+        "source_url": "https://standardebooks.org/ebooks/lord-dunsany/the-book-of-wonder/sidney-h-sime",
+        "cover_url": "https://standardebooks.org/images/covers/lord-dunsany_the-book-of-wonder_sidney-h-sime/7d72629cc318d6d0f991f44edc45769c7f5fac63/cover@2x.jpg",
+        "popularity_raw": 535,
+        "pop": 0.655
+      },
+      "other_editions": [],
+      "audio_pair": null,
+      "pop": 0.655,
+      "fit": 0.556,
+      "score": 0.625,
+      "fit_notes": [
+        "audience_fit.teen=0.6"
+      ],
+      "rights": {
+        "attribution": null,
+        "licenseClass": "pd",
+        "us": "free",
+        "kr": "free",
+        "commercial": true,
+        "derivatives": true,
+        "verdict": "pass",
+        "reasons": []
+      },
+      "license": "PD-US",
+      "seed_row": {
+        "source": "standard_ebooks",
+        "source_id": "lord-dunsany/the-book-of-wonder/sidney-h-sime",
+        "title": "The Book of Wonder",
+        "author": "Lord Dunsany",
+        "author_birth_year": null,
+        "author_death_year": 1957,
+        "language": "en",
+        "genre": null,
+        "subjects": [
+          "fantasy",
+          "shorts"
+        ],
+        "popularity_rank": 535,
+        "cover_url": "https://standardebooks.org/images/covers/lord-dunsany_the-book-of-wonder_sidney-h-sime/7d72629cc318d6d0f991f44edc45769c7f5fac63/cover@2x.jpg",
+        "source_url": "https://standardebooks.org/ebooks/lord-dunsany/the-book-of-wonder/sidney-h-sime",
+        "published_year": null,
+        "word_count": null,
+        "description": null,
+        "reading_time_minutes": null,
+        "est_v_level": 8
+      },
+      "appeal": "보석 도둑이 신의 성채를 노리는 등 짧고 기묘한 환상 이야기들.",
+      "cautions": [],
+      "known_for": [],
+      "catalog": {
+        "age_band": "13+",
+        "genre_norm": "환상 단편집",
+        "popularity_signal": "se_rank",
+        "audience_fit": {
+          "teen": 0.6,
+          "adult": 0.5,
+          "child": 0.3
+        },
+        "rights_decided": true,
+        "grouped": true
+      }
+    },
+    {
+      "key": "chessmen of mars|burroughs",
+      "title": "The Chessmen of Mars",
+      "author": "Edgar Rice Burroughs",
+      "author_birth_year": null,
+      "author_death_year": 1950,
+      "translators": [],
+      "subjects": [
+        "fantasy"
+      ],
+      "genre": null,
+      "text_edition": {
+        "source": "standard_ebooks",
+        "source_id": "edgar-rice-burroughs/the-chessmen-of-mars",
+        "title": "The Chessmen of Mars",
+        "author": "Edgar Rice Burroughs",
+        "source_url": "https://standardebooks.org/ebooks/edgar-rice-burroughs/the-chessmen-of-mars",
+        "cover_url": "https://standardebooks.org/images/covers/edgar-rice-burroughs_the-chessmen-of-mars/d07736885d0f1e46378249e3898480debf605f35/cover@2x.jpg",
+        "popularity_raw": 546,
+        "pop": 0.648
+      },
+      "other_editions": [],
+      "audio_pair": null,
+      "pop": 0.648,
+      "fit": 0.556,
+      "score": 0.62,
+      "fit_notes": [
+        "audience_fit.teen=0.6"
+      ],
+      "rights": {
+        "attribution": null,
+        "licenseClass": "pd",
+        "us": "free",
+        "kr": "free",
+        "commercial": true,
+        "derivatives": true,
+        "verdict": "pass",
+        "reasons": []
+      },
+      "license": "PD-US",
+      "seed_row": {
+        "source": "standard_ebooks",
+        "source_id": "edgar-rice-burroughs/the-chessmen-of-mars",
+        "title": "The Chessmen of Mars",
+        "author": "Edgar Rice Burroughs",
+        "author_birth_year": null,
+        "author_death_year": 1950,
+        "language": "en",
+        "genre": null,
+        "subjects": [
+          "fantasy"
+        ],
+        "popularity_rank": 546,
+        "cover_url": "https://standardebooks.org/images/covers/edgar-rice-burroughs_the-chessmen-of-mars/d07736885d0f1e46378249e3898480debf605f35/cover@2x.jpg",
+        "source_url": "https://standardebooks.org/ebooks/edgar-rice-burroughs/the-chessmen-of-mars",
+        "published_year": null,
+        "word_count": null,
+        "description": null,
+        "reading_time_minutes": null,
+        "est_v_level": 7
+      },
+      "appeal": "화성 공주가 살아있는 말로 하는 체스 경기장에 갇힌다.",
+      "cautions": [
+        "폭력"
+      ],
+      "known_for": [],
+      "catalog": {
+        "age_band": "13+",
+        "genre_norm": "모험 SF",
+        "popularity_signal": "se_rank",
+        "audience_fit": {
+          "teen": 0.6,
+          "adult": 0.4,
+          "child": 0.2
+        },
+        "rights_decided": true,
+        "grouped": true
+      }
+    },
+    {
+      "key": "thuvia maid of mars|burroughs",
+      "title": "Thuvia, Maid of Mars",
+      "author": "Edgar Rice Burroughs",
+      "author_birth_year": null,
+      "author_death_year": 1950,
+      "translators": [],
+      "subjects": [
+        "fantasy"
+      ],
+      "genre": null,
+      "text_edition": {
+        "source": "standard_ebooks",
+        "source_id": "edgar-rice-burroughs/thuvia-maid-of-mars",
+        "title": "Thuvia, Maid of Mars",
+        "author": "Edgar Rice Burroughs",
+        "source_url": "https://standardebooks.org/ebooks/edgar-rice-burroughs/thuvia-maid-of-mars",
+        "cover_url": "https://standardebooks.org/images/covers/edgar-rice-burroughs_thuvia-maid-of-mars/c87a072639fe05a377251ca82adec093695591a7/cover@2x.jpg",
+        "popularity_raw": 557,
+        "pop": 0.641
+      },
+      "other_editions": [],
+      "audio_pair": null,
+      "pop": 0.641,
+      "fit": 0.566,
+      "score": 0.618,
+      "fit_notes": [
+        "audience_fit.teen=0.65"
+      ],
+      "rights": {
+        "attribution": null,
+        "licenseClass": "pd",
+        "us": "free",
+        "kr": "free",
+        "commercial": true,
+        "derivatives": true,
+        "verdict": "pass",
+        "reasons": []
+      },
+      "license": "PD-US",
+      "seed_row": {
+        "source": "standard_ebooks",
+        "source_id": "edgar-rice-burroughs/thuvia-maid-of-mars",
+        "title": "Thuvia, Maid of Mars",
+        "author": "Edgar Rice Burroughs",
+        "author_birth_year": null,
+        "author_death_year": 1950,
+        "language": "en",
+        "genre": null,
+        "subjects": [
+          "fantasy"
+        ],
+        "popularity_rank": 557,
+        "cover_url": "https://standardebooks.org/images/covers/edgar-rice-burroughs_thuvia-maid-of-mars/c87a072639fe05a377251ca82adec093695591a7/cover@2x.jpg",
+        "source_url": "https://standardebooks.org/ebooks/edgar-rice-burroughs/thuvia-maid-of-mars",
+        "published_year": null,
+        "word_count": null,
+        "description": null,
+        "reading_time_minutes": null,
+        "est_v_level": 7
+      },
+      "appeal": "납치된 공주 투비아를 쫓아 화성 사막과 유령 궁수의 도시로 — 칼싸움과 추격이 쉬지 않는다.",
+      "cautions": [
+        "폭력"
+      ],
+      "known_for": [],
+      "catalog": {
+        "age_band": "13+",
+        "genre_norm": "모험 SF",
+        "popularity_signal": "se_rank",
+        "audience_fit": {
+          "teen": 0.65,
+          "adult": 0.4,
+          "child": 0.3
+        },
+        "rights_decided": true,
+        "grouped": true
+      }
+    },
+    {
+      "key": "line of love|cabell",
+      "title": "The Line of Love",
+      "author": "James Branch Cabell",
+      "author_birth_year": null,
+      "author_death_year": 1958,
+      "translators": [],
+      "subjects": [
+        "comedy",
+        "fantasy"
+      ],
+      "genre": null,
+      "text_edition": {
+        "source": "standard_ebooks",
+        "source_id": "james-branch-cabell/the-line-of-love",
+        "title": "The Line of Love",
+        "author": "James Branch Cabell",
+        "source_url": "https://standardebooks.org/ebooks/james-branch-cabell/the-line-of-love",
+        "cover_url": "https://standardebooks.org/images/covers/james-branch-cabell_the-line-of-love/6a641c87567e18ddd28e68eeda3bb756015e512a/cover@2x.jpg",
+        "popularity_raw": 585,
+        "pop": 0.623
+      },
+      "other_editions": [],
+      "audio_pair": null,
+      "pop": 0.623,
+      "fit": 0.545,
+      "score": 0.6,
+      "fit_notes": [],
+      "rights": {
+        "attribution": null,
+        "licenseClass": "pd",
+        "us": "free",
+        "kr": "free",
+        "commercial": true,
+        "derivatives": true,
+        "verdict": "pass",
+        "reasons": []
+      },
+      "license": "PD-US",
+      "seed_row": {
+        "source": "standard_ebooks",
+        "source_id": "james-branch-cabell/the-line-of-love",
+        "title": "The Line of Love",
+        "author": "James Branch Cabell",
+        "author_birth_year": null,
+        "author_death_year": 1958,
+        "language": "en",
+        "genre": null,
+        "subjects": [
+          "comedy",
+          "fantasy"
+        ],
+        "popularity_rank": 585,
+        "cover_url": "https://standardebooks.org/images/covers/james-branch-cabell_the-line-of-love/6a641c87567e18ddd28e68eeda3bb756015e512a/cover@2x.jpg",
+        "source_url": "https://standardebooks.org/ebooks/james-branch-cabell/the-line-of-love",
+        "published_year": null,
+        "word_count": null,
+        "description": null,
+        "reading_time_minutes": null,
+        "est_v_level": null
+      },
+      "appeal": null,
+      "cautions": [],
+      "known_for": [],
+      "catalog": {
+        "age_band": null,
+        "genre_norm": null,
+        "popularity_signal": "se_rank",
+        "audience_fit": null,
+        "rights_decided": true,
+        "grouped": true
+      }
+    },
+    {
+      "key": "gods of pegana|dunsany",
+      "title": "The Gods of Pegāna",
+      "author": "Lord Dunsany",
+      "author_birth_year": null,
+      "author_death_year": 1957,
+      "translators": [],
+      "subjects": [
+        "fantasy"
+      ],
+      "genre": null,
+      "text_edition": {
+        "source": "standard_ebooks",
+        "source_id": "lord-dunsany/the-gods-of-pegana",
+        "title": "The Gods of Pegāna",
+        "author": "Lord Dunsany",
+        "source_url": "https://standardebooks.org/ebooks/lord-dunsany/the-gods-of-pegana",
+        "cover_url": "https://standardebooks.org/images/covers/lord-dunsany_the-gods-of-pegana/214535699dc6006b227e74120e87c9973ffcc362/cover@2x.jpg",
+        "popularity_raw": 608,
+        "pop": 0.608
+      },
+      "other_editions": [],
+      "audio_pair": null,
+      "pop": 0.608,
+      "fit": 0.536,
+      "score": 0.586,
+      "fit_notes": [
+        "audience_fit.teen=0.5"
+      ],
+      "rights": {
+        "attribution": null,
+        "licenseClass": "pd",
+        "us": "free",
+        "kr": "free",
+        "commercial": true,
+        "derivatives": true,
+        "verdict": "pass",
+        "reasons": []
+      },
+      "license": "PD-US",
+      "seed_row": {
+        "source": "standard_ebooks",
+        "source_id": "lord-dunsany/the-gods-of-pegana",
+        "title": "The Gods of Pegāna",
+        "author": "Lord Dunsany",
+        "author_birth_year": null,
+        "author_death_year": 1957,
+        "language": "en",
+        "genre": null,
+        "subjects": [
+          "fantasy"
+        ],
+        "popularity_rank": 608,
+        "cover_url": "https://standardebooks.org/images/covers/lord-dunsany_the-gods-of-pegana/214535699dc6006b227e74120e87c9973ffcc362/cover@2x.jpg",
+        "source_url": "https://standardebooks.org/ebooks/lord-dunsany/the-gods-of-pegana",
+        "published_year": null,
+        "word_count": null,
+        "description": null,
+        "reading_time_minutes": null,
+        "est_v_level": 8
+      },
+      "appeal": "가공의 신 마나유드수샤이가 잠든 동안 작은 신들이 세계를 만들었다 — 처음 보는 신화.",
+      "cautions": [],
+      "known_for": [],
+      "catalog": {
+        "age_band": "14+",
+        "genre_norm": "환상 신화",
+        "popularity_signal": "se_rank",
+        "audience_fit": {
+          "teen": 0.5,
+          "adult": 0.5,
+          "child": 0.1
+        },
+        "rights_decided": true,
+        "grouped": true
+      }
+    },
+    {
+      "key": "phoenix and the carpet|nesbit",
+      "title": "The Phoenix and the Carpet",
+      "author": "E. Nesbit",
+      "author_birth_year": null,
+      "author_death_year": 1924,
+      "translators": [],
+      "subjects": [
+        "childrens",
+        "fantasy"
+      ],
+      "genre": null,
+      "text_edition": {
+        "source": "standard_ebooks",
+        "source_id": "e-nesbit/the-phoenix-and-the-carpet",
+        "title": "The Phoenix and the Carpet",
+        "author": "E. Nesbit",
+        "source_url": "https://standardebooks.org/ebooks/e-nesbit/the-phoenix-and-the-carpet",
+        "cover_url": "https://standardebooks.org/images/covers/e-nesbit_the-phoenix-and-the-carpet/2ba4a6f949069d04ed1a82b3916e14d6d2ef651d/cover@2x.jpg",
+        "popularity_raw": 682,
+        "pop": 0.56
+      },
+      "other_editions": [],
+      "audio_pair": null,
+      "pop": 0.56,
+      "fit": 0.616,
+      "score": 0.577,
+      "fit_notes": [
+        "청소년/아동 표지",
+        "audience_fit.teen=0.4"
+      ],
+      "rights": {
+        "attribution": null,
+        "licenseClass": "pd",
+        "us": "free",
+        "kr": "free",
+        "commercial": true,
+        "derivatives": true,
+        "verdict": "pass",
+        "reasons": []
+      },
+      "license": "PD-US",
+      "seed_row": {
+        "source": "standard_ebooks",
+        "source_id": "e-nesbit/the-phoenix-and-the-carpet",
+        "title": "The Phoenix and the Carpet",
+        "author": "E. Nesbit",
+        "author_birth_year": null,
+        "author_death_year": 1924,
+        "language": "en",
+        "genre": null,
+        "subjects": [
+          "childrens",
+          "fantasy"
+        ],
+        "popularity_rank": 682,
+        "cover_url": "https://standardebooks.org/images/covers/e-nesbit_the-phoenix-and-the-carpet/2ba4a6f949069d04ed1a82b3916e14d6d2ef651d/cover@2x.jpg",
+        "source_url": "https://standardebooks.org/ebooks/e-nesbit/the-phoenix-and-the-carpet",
+        "published_year": null,
+        "word_count": null,
+        "description": null,
+        "reading_time_minutes": null,
+        "est_v_level": 6
+      },
+      "appeal": "알에서 깨어난 불사조와 마법 양탄자가 네 남매를 엉뚱한 곳으로 데려간다. 소원이 늘 뜻대로 되는 건 아니다.",
+      "cautions": [
+        "낡은 표현"
+      ],
+      "known_for": [],
+      "catalog": {
+        "age_band": "10+",
+        "genre_norm": "환상 동화",
+        "popularity_signal": "se_rank",
+        "audience_fit": {
+          "teen": 0.4,
+          "adult": 0.3,
+          "child": 0.8
+        },
+        "rights_decided": true,
+        "grouped": true
+      }
+    },
+    {
+      "key": "fifty one tales|dunsany",
+      "title": "Fifty-One Tales",
+      "author": "Lord Dunsany",
+      "author_birth_year": null,
+      "author_death_year": 1957,
+      "translators": [],
+      "subjects": [
+        "fantasy",
+        "shorts"
+      ],
+      "genre": null,
+      "text_edition": {
+        "source": "standard_ebooks",
+        "source_id": "lord-dunsany/fifty-one-tales",
+        "title": "Fifty-One Tales",
+        "author": "Lord Dunsany",
+        "source_url": "https://standardebooks.org/ebooks/lord-dunsany/fifty-one-tales",
+        "cover_url": "https://standardebooks.org/images/covers/lord-dunsany_fifty-one-tales/d012f2551b24ee94b239ce170977abe6e42d95bb/cover@2x.jpg",
+        "popularity_raw": 647,
+        "pop": 0.583
+      },
+      "other_editions": [],
+      "audio_pair": null,
+      "pop": 0.583,
+      "fit": 0.536,
+      "score": 0.569,
+      "fit_notes": [
+        "audience_fit.teen=0.5"
+      ],
+      "rights": {
+        "attribution": null,
+        "licenseClass": "pd",
+        "us": "free",
+        "kr": "free",
+        "commercial": true,
+        "derivatives": true,
+        "verdict": "pass",
+        "reasons": []
+      },
+      "license": "PD-US",
+      "seed_row": {
+        "source": "standard_ebooks",
+        "source_id": "lord-dunsany/fifty-one-tales",
+        "title": "Fifty-One Tales",
+        "author": "Lord Dunsany",
+        "author_birth_year": null,
+        "author_death_year": 1957,
+        "language": "en",
+        "genre": null,
+        "subjects": [
+          "fantasy",
+          "shorts"
+        ],
+        "popularity_rank": 647,
+        "cover_url": "https://standardebooks.org/images/covers/lord-dunsany_fifty-one-tales/d012f2551b24ee94b239ce170977abe6e42d95bb/cover@2x.jpg",
+        "source_url": "https://standardebooks.org/ebooks/lord-dunsany/fifty-one-tales",
+        "published_year": null,
+        "word_count": null,
+        "description": null,
+        "reading_time_minutes": null,
+        "est_v_level": 7
+      },
+      "appeal": "몇 문장에 우주와 신, 죽음의 우화를 담은 던세이니의 초단편들.",
+      "cautions": [],
+      "known_for": [],
+      "catalog": {
+        "age_band": "14+",
+        "genre_norm": "환상 단편집",
+        "popularity_signal": "se_rank",
+        "audience_fit": {
+          "teen": 0.5,
+          "adult": 0.6,
+          "child": 0.2
+        },
+        "rights_decided": true,
+        "grouped": true
+      }
+    },
+    {
+      "key": "moon pool|merritt",
+      "title": "The Moon Pool",
+      "author": "A. Merritt",
+      "author_birth_year": null,
+      "author_death_year": 1943,
+      "translators": [],
+      "subjects": [
+        "science-fiction",
+        "fantasy"
+      ],
+      "genre": null,
+      "text_edition": {
+        "source": "standard_ebooks",
+        "source_id": "a-merritt/the-moon-pool",
+        "title": "The Moon Pool",
+        "author": "A. Merritt",
+        "source_url": "https://standardebooks.org/ebooks/a-merritt/the-moon-pool",
+        "cover_url": "https://standardebooks.org/images/covers/a-merritt_the-moon-pool/8bb2c93aad43c05162476a1eda0e0b55c63f2a07/cover@2x.jpg",
+        "popularity_raw": 703,
+        "pop": 0.547
+      },
+      "other_editions": [],
+      "audio_pair": null,
+      "pop": 0.547,
+      "fit": 0.556,
+      "score": 0.55,
+      "fit_notes": [
+        "audience_fit.teen=0.6"
+      ],
+      "rights": {
+        "attribution": null,
+        "licenseClass": "pd",
+        "us": "free",
+        "kr": "free",
+        "commercial": true,
+        "derivatives": true,
+        "verdict": "pass",
+        "reasons": []
+      },
+      "license": "PD-US",
+      "seed_row": {
+        "source": "standard_ebooks",
+        "source_id": "a-merritt/the-moon-pool",
+        "title": "The Moon Pool",
+        "author": "A. Merritt",
+        "author_birth_year": null,
+        "author_death_year": 1943,
+        "language": "en",
+        "genre": null,
+        "subjects": [
+          "science-fiction"
+        ],
+        "popularity_rank": 703,
+        "cover_url": "https://standardebooks.org/images/covers/a-merritt_the-moon-pool/8bb2c93aad43c05162476a1eda0e0b55c63f2a07/cover@2x.jpg",
+        "source_url": "https://standardebooks.org/ebooks/a-merritt/the-moon-pool",
+        "published_year": null,
+        "word_count": null,
+        "description": null,
+        "reading_time_minutes": null,
+        "est_v_level": 8
+      },
+      "appeal": "태평양 유적의 달빛 웅덩이에서 사람을 삼키는 빛나는 존재가 나타난다.",
+      "cautions": [
+        "인종·민족 고정관념"
+      ],
+      "known_for": [],
+      "catalog": {
+        "age_band": "15+",
+        "genre_norm": "환상 SF",
+        "popularity_signal": "se_rank",
+        "audience_fit": {
+          "teen": 0.6,
+          "adult": 0.6,
+          "child": 0
+        },
+        "rights_decided": true,
+        "grouped": true
+      }
+    },
+    {
+      "key": "charwoman s shadow|dunsany",
+      "title": "The Charwoman’s Shadow",
+      "author": "Lord Dunsany",
+      "author_birth_year": null,
+      "author_death_year": 1957,
+      "translators": [],
+      "subjects": [
+        "fantasy"
+      ],
+      "genre": null,
+      "text_edition": {
+        "source": "standard_ebooks",
+        "source_id": "lord-dunsany/the-charwomans-shadow",
+        "title": "The Charwoman’s Shadow",
+        "author": "Lord Dunsany",
+        "source_url": "https://standardebooks.org/ebooks/lord-dunsany/the-charwomans-shadow",
+        "cover_url": "https://standardebooks.org/images/covers/lord-dunsany_the-charwomans-shadow/0fcda63d1a3efef24e79c9448d475e63d4973305/cover@2x.jpg",
+        "popularity_raw": 708,
+        "pop": 0.544
+      },
+      "other_editions": [],
+      "audio_pair": null,
+      "pop": 0.544,
+      "fit": 0.536,
+      "score": 0.542,
+      "fit_notes": [
+        "audience_fit.teen=0.5"
+      ],
+      "rights": {
+        "attribution": null,
+        "licenseClass": "pd",
+        "us": "free",
+        "kr": "free",
+        "commercial": true,
+        "derivatives": true,
+        "verdict": "pass",
+        "reasons": []
+      },
+      "license": "PD-US",
+      "seed_row": {
+        "source": "standard_ebooks",
+        "source_id": "lord-dunsany/the-charwomans-shadow",
+        "title": "The Charwoman’s Shadow",
+        "author": "Lord Dunsany",
+        "author_birth_year": null,
+        "author_death_year": 1957,
+        "language": "en",
+        "genre": null,
+        "subjects": [
+          "fantasy"
+        ],
+        "popularity_rank": 708,
+        "cover_url": "https://standardebooks.org/images/covers/lord-dunsany_the-charwomans-shadow/0fcda63d1a3efef24e79c9448d475e63d4973305/cover@2x.jpg",
+        "source_url": "https://standardebooks.org/ebooks/lord-dunsany/the-charwomans-shadow",
+        "published_year": null,
+        "word_count": null,
+        "description": null,
+        "reading_time_minutes": null,
+        "est_v_level": 8
+      },
+      "appeal": "연금술사의 제자 람론이 마법사에게 그림자를 판 늙은 청소부를 위해 그림자를 되찾으려 한다.",
+      "cautions": [],
+      "known_for": [],
+      "catalog": {
+        "age_band": "14+",
+        "genre_norm": "환상 소설",
+        "popularity_signal": "se_rank",
+        "audience_fit": {
+          "teen": 0.5,
+          "adult": 0.5,
+          "child": 0.3
+        },
+        "rights_decided": true,
+        "grouped": true
+      }
+    },
+    {
+      "key": "marvellous land of snergs|wykesmith",
+      "title": "The marvellous land of Snergs",
+      "author": "Wyke-Smith, E. A. (Edward Augustine)",
+      "author_birth_year": 1871,
+      "author_death_year": 1935,
+      "translators": [],
+      "subjects": [
+        "Fantasy fiction",
+        "Imaginary places -- Juvenile fiction",
+        "fantasy"
+      ],
+      "genre": "Fantasy fiction",
+      "text_edition": {
+        "source": "gutenberg",
+        "source_id": "78120",
+        "title": "The marvellous land of Snergs",
+        "author": "Wyke-Smith, E. A. (Edward Augustine)",
+        "source_url": "https://www.gutenberg.org/ebooks/78120",
+        "cover_url": "https://www.gutenberg.org/cache/epub/78120/pg78120.cover.medium.jpg",
+        "popularity_raw": 24859,
+        "pop": 0.322
+      },
+      "other_editions": [],
+      "audio_pair": null,
+      "pop": 0.322,
+      "fit": 0.85,
+      "score": 0.48,
+      "fit_notes": [
+        "청소년/아동 표지"
+      ],
+      "rights": {
+        "attribution": null,
+        "licenseClass": "pd",
+        "us": "free",
+        "kr": "free",
+        "commercial": true,
+        "derivatives": true,
+        "verdict": "pass",
+        "reasons": []
+      },
+      "license": "Public domain in the USA.",
+      "seed_row": {
+        "source": "gutenberg",
+        "source_id": "78120",
+        "title": "The marvellous land of Snergs",
+        "author": "Wyke-Smith, E. A. (Edward Augustine)",
+        "author_birth_year": 1871,
+        "author_death_year": 1935,
+        "language": "en",
+        "genre": "Fantasy fiction",
+        "subjects": [
+          "Fantasy fiction",
+          "Imaginary places -- Juvenile fiction"
+        ],
+        "popularity_rank": 24859,
+        "cover_url": "https://www.gutenberg.org/cache/epub/78120/pg78120.cover.medium.jpg",
+        "source_url": "https://www.gutenberg.org/ebooks/78120",
+        "published_year": null,
+        "word_count": null,
+        "description": null,
+        "reading_time_minutes": null,
+        "est_v_level": null
+      },
+      "appeal": null,
+      "cautions": [],
+      "known_for": [],
+      "catalog": {
+        "age_band": null,
+        "genre_norm": null,
+        "popularity_signal": "pg_downloads",
+        "audience_fit": null,
+        "rights_decided": true,
+        "grouped": true
+      }
+    },
+    {
+      "key": "wonderful visit|wells",
+      "title": "The Wonderful Visit",
+      "author": "H. G. Wells",
+      "author_birth_year": null,
+      "author_death_year": 1946,
+      "translators": [],
+      "subjects": [
+        "fantasy"
+      ],
+      "genre": null,
+      "text_edition": {
+        "source": "standard_ebooks",
+        "source_id": "h-g-wells/the-wonderful-visit",
+        "title": "The Wonderful Visit",
+        "author": "H. G. Wells",
+        "source_url": "https://standardebooks.org/ebooks/h-g-wells/the-wonderful-visit",
+        "cover_url": "https://standardebooks.org/images/covers/h-g-wells_the-wonderful-visit/8414d5973f1d6f8bf1b2835c542d15829abe1279/cover@2x.jpg",
+        "popularity_raw": 839,
+        "pop": 0.459
+      },
+      "other_editions": [],
+      "audio_pair": null,
+      "pop": 0.459,
+      "fit": 0.526,
+      "score": 0.479,
+      "fit_notes": [
+        "audience_fit.teen=0.45"
+      ],
+      "rights": {
+        "attribution": null,
+        "licenseClass": "pd",
+        "us": "free",
+        "kr": "free",
+        "commercial": true,
+        "derivatives": true,
+        "verdict": "pass",
+        "reasons": []
+      },
+      "license": "PD-US",
+      "seed_row": {
+        "source": "standard_ebooks",
+        "source_id": "h-g-wells/the-wonderful-visit",
+        "title": "The Wonderful Visit",
+        "author": "H. G. Wells",
+        "author_birth_year": null,
+        "author_death_year": 1946,
+        "language": "en",
+        "genre": null,
+        "subjects": [
+          "fantasy"
+        ],
+        "popularity_rank": 839,
+        "cover_url": "https://standardebooks.org/images/covers/h-g-wells_the-wonderful-visit/8414d5973f1d6f8bf1b2835c542d15829abe1279/cover@2x.jpg",
+        "source_url": "https://standardebooks.org/ebooks/h-g-wells/the-wonderful-visit",
+        "published_year": null,
+        "word_count": null,
+        "description": null,
+        "reading_time_minutes": null,
+        "est_v_level": 7
+      },
+      "appeal": "영국 시골에 떨어진 천사, 그의 눈에 인간 사회는 이상하기만 하다.",
+      "cautions": [],
+      "known_for": [],
+      "catalog": {
+        "age_band": "14+",
+        "genre_norm": "풍자 소설",
+        "popularity_signal": "se_rank",
+        "audience_fit": {
+          "teen": 0.45,
+          "adult": 0.5,
+          "child": 0.05
+        },
+        "rights_decided": true,
+        "grouped": true
+      }
+    },
+    {
+      "key": "surprising adventures of baron munchausen|raspe",
+      "title": "The Surprising Adventures of Baron Munchausen",
+      "author": "Rudolph Erich Raspe",
+      "author_birth_year": null,
+      "author_death_year": 1794,
+      "translators": [],
+      "subjects": [
+        "comedy",
+        "fantasy",
+        "satire"
+      ],
+      "genre": null,
+      "text_edition": {
+        "source": "standard_ebooks",
+        "source_id": "rudolph-erich-raspe/the-surprising-adventures-of-baron-munchausen",
+        "title": "The Surprising Adventures of Baron Munchausen",
+        "author": "Rudolph Erich Raspe",
+        "source_url": "https://standardebooks.org/ebooks/rudolph-erich-raspe/the-surprising-adventures-of-baron-munchausen",
+        "cover_url": "https://standardebooks.org/images/covers/rudolph-erich-raspe_the-surprising-adventures-of-baron-munchausen/66b48e4147bb1ff47faadd66b7ec28a8cbefebe3/cover@2x.jpg",
+        "popularity_raw": 852,
+        "pop": 0.451
+      },
+      "other_editions": [],
+      "audio_pair": null,
+      "pop": 0.451,
+      "fit": 0.536,
+      "score": 0.477,
+      "fit_notes": [
+        "audience_fit.teen=0.5"
+      ],
+      "rights": {
+        "attribution": null,
+        "licenseClass": "pd",
+        "us": "free",
+        "kr": "free",
+        "commercial": true,
+        "derivatives": true,
+        "verdict": "pass",
+        "reasons": []
+      },
+      "license": "PD-US",
+      "seed_row": {
+        "source": "standard_ebooks",
+        "source_id": "rudolph-erich-raspe/the-surprising-adventures-of-baron-munchausen",
+        "title": "The Surprising Adventures of Baron Munchausen",
+        "author": "Rudolph Erich Raspe",
+        "author_birth_year": null,
+        "author_death_year": 1794,
+        "language": "en",
+        "genre": null,
+        "subjects": [
+          "comedy",
+          "fantasy",
+          "satire"
+        ],
+        "popularity_rank": 852,
+        "cover_url": "https://standardebooks.org/images/covers/rudolph-erich-raspe_the-surprising-adventures-of-baron-munchausen/66b48e4147bb1ff47faadd66b7ec28a8cbefebe3/cover@2x.jpg",
+        "source_url": "https://standardebooks.org/ebooks/rudolph-erich-raspe/the-surprising-adventures-of-baron-munchausen",
+        "published_year": null,
+        "word_count": null,
+        "description": null,
+        "reading_time_minutes": null,
+        "est_v_level": 7
+      },
+      "appeal": "대포알을 타고 날아가고, 달에 오르고 — 허풍선이 남작이 정색하고 늘어놓는 황당한 모험.",
+      "cautions": [],
+      "known_for": [],
+      "catalog": {
+        "age_band": "12+",
+        "genre_norm": "풍자 모험",
+        "popularity_signal": "se_rank",
+        "audience_fit": {
+          "teen": 0.5,
+          "adult": 0.4,
+          "child": 0.6
+        },
+        "rights_decided": true,
+        "grouped": true
+      }
+    },
+    {
+      "key": "sundering flood|morris",
+      "title": "The Sundering Flood",
+      "author": "William Morris",
+      "author_birth_year": null,
+      "author_death_year": 1896,
+      "translators": [],
+      "subjects": [
+        "fantasy"
+      ],
+      "genre": null,
+      "text_edition": {
+        "source": "standard_ebooks",
+        "source_id": "william-morris/the-sundering-flood",
+        "title": "The Sundering Flood",
+        "author": "William Morris",
+        "source_url": "https://standardebooks.org/ebooks/william-morris/the-sundering-flood",
+        "cover_url": "https://standardebooks.org/images/covers/william-morris_the-sundering-flood/53e7ba854845bdb92b2c86b70c40d0a7d3ffd1f9/cover@2x.jpg",
+        "popularity_raw": 840,
+        "pop": 0.458
+      },
+      "other_editions": [],
+      "audio_pair": null,
+      "pop": 0.458,
+      "fit": 0.516,
+      "score": 0.475,
+      "fit_notes": [
+        "audience_fit.teen=0.4"
+      ],
+      "rights": {
+        "attribution": null,
+        "licenseClass": "pd",
+        "us": "free",
+        "kr": "free",
+        "commercial": true,
+        "derivatives": true,
+        "verdict": "pass",
+        "reasons": []
+      },
+      "license": "PD-US",
+      "seed_row": {
+        "source": "standard_ebooks",
+        "source_id": "william-morris/the-sundering-flood",
+        "title": "The Sundering Flood",
+        "author": "William Morris",
+        "author_birth_year": null,
+        "author_death_year": 1896,
+        "language": "en",
+        "genre": null,
+        "subjects": [
+          "fantasy"
+        ],
+        "popularity_rank": 840,
+        "cover_url": "https://standardebooks.org/images/covers/william-morris_the-sundering-flood/53e7ba854845bdb92b2c86b70c40d0a7d3ffd1f9/cover@2x.jpg",
+        "source_url": "https://standardebooks.org/ebooks/william-morris/the-sundering-flood",
+        "published_year": null,
+        "word_count": null,
+        "description": null,
+        "reading_time_minutes": null,
+        "est_v_level": 9
+      },
+      "appeal": "거대한 강이 갈라놓은 두 연인. 소년 오스버른은 강 건너 엘프힐드를 만나기 위해 전사가 되어 긴 여정을 떠난다.",
+      "cautions": [
+        "방언·고어 문체"
+      ],
+      "known_for": [],
+      "catalog": {
+        "age_band": "16+",
+        "genre_norm": "환상 소설",
+        "popularity_signal": "se_rank",
+        "audience_fit": {
+          "teen": 0.4,
+          "adult": 0.5,
+          "child": 0.1
+        },
+        "rights_decided": true,
+        "grouped": true
+      }
+    },
+    {
+      "key": "peter pan|barrie",
+      "title": "Peter Pan : $b [Peter and Wendy]",
+      "author": "Barrie, J. M. (James Matthew)",
+      "author_birth_year": 1860,
+      "author_death_year": 1937,
+      "translators": [],
+      "subjects": [
+        "Fairies -- Fiction",
+        "Fantasy literature",
+        "Never-Never Land (Imaginary place) -- Fiction",
+        "Peter Pan (Fictitious character) -- Fiction",
+        "Pirates -- Fiction",
+        "fantasy"
+      ],
+      "genre": "Category: Adventure",
+      "text_edition": {
+        "source": "gutenberg",
+        "source_id": "16",
+        "title": "Peter Pan : $b [Peter and Wendy]",
+        "author": "Barrie, J. M. (James Matthew)",
+        "source_url": "https://www.gutenberg.org/ebooks/16",
+        "cover_url": "https://www.gutenberg.org/cache/epub/16/pg16.cover.medium.jpg",
+        "popularity_raw": 25701,
+        "pop": 0.339
+      },
+      "other_editions": [],
+      "audio_pair": null,
+      "pop": 0.339,
+      "fit": 0.725,
+      "score": 0.455,
+      "fit_notes": [],
+      "rights": {
+        "attribution": null,
+        "licenseClass": "pd",
+        "us": "free",
+        "kr": "free",
+        "commercial": true,
+        "derivatives": true,
+        "verdict": "pass",
+        "reasons": []
+      },
+      "license": "Public domain in the USA.",
+      "seed_row": {
+        "source": "gutenberg",
+        "source_id": "16",
+        "title": "Peter Pan : $b [Peter and Wendy]",
+        "author": "Barrie, J. M. (James Matthew)",
+        "author_birth_year": 1860,
+        "author_death_year": 1937,
+        "language": "en",
+        "genre": "Category: Adventure",
+        "subjects": [
+          "Fairies -- Fiction",
+          "Fantasy literature",
+          "Never-Never Land (Imaginary place) -- Fiction",
+          "Peter Pan (Fictitious character) -- Fiction",
+          "Pirates -- Fiction"
+        ],
+        "popularity_rank": 25701,
+        "cover_url": "https://www.gutenberg.org/cache/epub/16/pg16.cover.medium.jpg",
+        "source_url": "https://www.gutenberg.org/ebooks/16",
+        "published_year": null,
+        "word_count": null,
+        "description": null,
+        "reading_time_minutes": null,
+        "est_v_level": null
+      },
+      "appeal": null,
+      "cautions": [],
+      "known_for": [],
+      "catalog": {
+        "age_band": null,
+        "genre_norm": null,
+        "popularity_signal": "pg_downloads",
+        "audience_fit": null,
+        "rights_decided": true,
+        "grouped": true
+      }
+    },
+    {
+      "key": "weird of the wanderer|rolfe",
+      "title": "The weird of the wanderer : $b Being the papyrus records of some incidents in one of the previous lives of  Mr. Nicholas Crabbe",
+      "author": "Rolfe, Frederick",
+      "author_birth_year": 1860,
+      "author_death_year": 1913,
+      "translators": [],
+      "subjects": [
+        "Fantasy fiction",
+        "Time travel -- Fiction",
+        "fantasy"
+      ],
+      "genre": "Fantasy fiction",
+      "text_edition": {
+        "source": "gutenberg",
+        "source_id": "78126",
+        "title": "The weird of the wanderer : $b Being the papyrus records of some incidents in one of the previous lives of  Mr. Nicholas Crabbe",
+        "author": "Rolfe, Frederick",
+        "source_url": "https://www.gutenberg.org/ebooks/78126",
+        "cover_url": "https://www.gutenberg.org/cache/epub/78126/pg78126.cover.medium.jpg",
+        "popularity_raw": 24530,
+        "pop": 0.305
+      },
+      "other_editions": [],
+      "audio_pair": null,
+      "pop": 0.305,
+      "fit": 0.725,
+      "score": 0.431,
+      "fit_notes": [],
+      "rights": {
+        "attribution": null,
+        "licenseClass": "pd",
+        "us": "free",
+        "kr": "free",
+        "commercial": true,
+        "derivatives": true,
+        "verdict": "pass",
+        "reasons": []
+      },
+      "license": "Public domain in the USA.",
+      "seed_row": {
+        "source": "gutenberg",
+        "source_id": "78126",
+        "title": "The weird of the wanderer : $b Being the papyrus records of some incidents in one of the previous lives of  Mr. Nicholas Crabbe",
+        "author": "Rolfe, Frederick",
+        "author_birth_year": 1860,
+        "author_death_year": 1913,
+        "language": "en",
+        "genre": "Fantasy fiction",
+        "subjects": [
+          "Fantasy fiction",
+          "Time travel -- Fiction"
+        ],
+        "popularity_rank": 24530,
+        "cover_url": "https://www.gutenberg.org/cache/epub/78126/pg78126.cover.medium.jpg",
+        "source_url": "https://www.gutenberg.org/ebooks/78126",
+        "published_year": null,
+        "word_count": null,
+        "description": null,
+        "reading_time_minutes": null,
+        "est_v_level": null
+      },
+      "appeal": null,
+      "cautions": [],
+      "known_for": [],
+      "catalog": {
+        "age_band": null,
+        "genre_norm": null,
+        "popularity_signal": "pg_downloads",
+        "audience_fit": null,
+        "rights_decided": true,
+        "grouped": true
+      }
+    },
+    {
+      "key": "zuni folktales|cushing",
+      "title": "Zuni Folktales",
+      "author": "Frank Hamilton Cushing",
+      "author_birth_year": null,
+      "author_death_year": 1900,
+      "translators": [],
+      "subjects": [
+        "fantasy",
+        "shorts"
+      ],
+      "genre": null,
+      "text_edition": {
+        "source": "standard_ebooks",
+        "source_id": "frank-hamilton-cushing/zuni-folktales",
+        "title": "Zuni Folktales",
+        "author": "Frank Hamilton Cushing",
+        "source_url": "https://standardebooks.org/ebooks/frank-hamilton-cushing/zuni-folktales",
+        "cover_url": "https://standardebooks.org/images/covers/frank-hamilton-cushing_zuni-folktales/c3cebc5706bc78a32df66d67673dd4f7dad3b296/cover@2x.jpg",
+        "popularity_raw": 969,
+        "pop": 0.375
+      },
+      "other_editions": [],
+      "audio_pair": null,
+      "pop": 0.375,
+      "fit": 0.536,
+      "score": 0.423,
+      "fit_notes": [
+        "audience_fit.teen=0.5"
+      ],
+      "rights": {
+        "attribution": null,
+        "licenseClass": "pd",
+        "us": "free",
+        "kr": "free",
+        "commercial": true,
+        "derivatives": true,
+        "verdict": "pass",
+        "reasons": []
+      },
+      "license": "PD-US",
+      "seed_row": {
+        "source": "standard_ebooks",
+        "source_id": "frank-hamilton-cushing/zuni-folktales",
+        "title": "Zuni Folktales",
+        "author": "Frank Hamilton Cushing",
+        "author_birth_year": null,
+        "author_death_year": 1900,
+        "language": "en",
+        "genre": null,
+        "subjects": [
+          "fantasy",
+          "shorts"
+        ],
+        "popularity_rank": 969,
+        "cover_url": "https://standardebooks.org/images/covers/frank-hamilton-cushing_zuni-folktales/c3cebc5706bc78a32df66d67673dd4f7dad3b296/cover@2x.jpg",
+        "source_url": "https://standardebooks.org/ebooks/frank-hamilton-cushing/zuni-folktales",
+        "published_year": null,
+        "word_count": null,
+        "description": null,
+        "reading_time_minutes": null,
+        "est_v_level": 7
+      },
+      "appeal": "주니족이 전해 온 신과 동물, 영웅 이야기 — 자연과 공동체의 규칙이 이야기 속에 숨어 있다.",
+      "cautions": [],
+      "known_for": [],
+      "catalog": {
+        "age_band": "13+",
+        "genre_norm": "설화집",
+        "popularity_signal": "se_rank",
+        "audience_fit": {
+          "teen": 0.5,
+          "adult": 0.5,
+          "child": 0.3
+        },
+        "rights_decided": true,
+        "grouped": true
+      }
+    },
+    {
+      "key": "demi gods|stephens",
+      "title": "The Demi-Gods",
+      "author": "James Stephens",
+      "author_birth_year": null,
+      "author_death_year": 1950,
+      "translators": [],
+      "subjects": [
+        "fantasy",
+        "philosophy"
+      ],
+      "genre": null,
+      "text_edition": {
+        "source": "standard_ebooks",
+        "source_id": "james-stephens/the-demi-gods",
+        "title": "The Demi-Gods",
+        "author": "James Stephens",
+        "source_url": "https://standardebooks.org/ebooks/james-stephens/the-demi-gods",
+        "cover_url": "https://standardebooks.org/images/covers/james-stephens_the-demi-gods/f69ec0035d7c708f3e271c0a7c8e805df96ed07d/cover@2x.jpg",
+        "popularity_raw": 961,
+        "pop": 0.38
+      },
+      "other_editions": [],
+      "audio_pair": null,
+      "pop": 0.38,
+      "fit": 0.516,
+      "score": 0.421,
+      "fit_notes": [
+        "audience_fit.teen=0.4"
+      ],
+      "rights": {
+        "attribution": null,
+        "licenseClass": "pd",
+        "us": "free",
+        "kr": "free",
+        "commercial": true,
+        "derivatives": true,
+        "verdict": "pass",
+        "reasons": []
+      },
+      "license": "PD-US",
+      "seed_row": {
+        "source": "standard_ebooks",
+        "source_id": "james-stephens/the-demi-gods",
+        "title": "The Demi-Gods",
+        "author": "James Stephens",
+        "author_birth_year": null,
+        "author_death_year": 1950,
+        "language": "en",
+        "genre": null,
+        "subjects": [
+          "fantasy",
+          "philosophy"
+        ],
+        "popularity_rank": 961,
+        "cover_url": "https://standardebooks.org/images/covers/james-stephens_the-demi-gods/f69ec0035d7c708f3e271c0a7c8e805df96ed07d/cover@2x.jpg",
+        "source_url": "https://standardebooks.org/ebooks/james-stephens/the-demi-gods",
+        "published_year": null,
+        "word_count": null,
+        "description": null,
+        "reading_time_minutes": null,
+        "est_v_level": 8
+      },
+      "appeal": "세 천사가 아일랜드 땜장이 부녀와 함께 길을 떠난다 — 엉뚱하고 시적인 우화.",
+      "cautions": [],
+      "known_for": [],
+      "catalog": {
+        "age_band": "14+",
+        "genre_norm": "환상 소설",
+        "popularity_signal": "se_rank",
+        "audience_fit": {
+          "teen": 0.4,
+          "adult": 0.5,
+          "child": 0.1
+        },
+        "rights_decided": true,
+        "grouped": true
+      }
+    },
+    {
+      "key": "things near far|machen",
+      "title": "Things near & far",
+      "author": "Machen, Arthur",
+      "author_birth_year": 1863,
+      "author_death_year": 1947,
+      "translators": [],
+      "subjects": [
+        "Authors, English -- 20th century -- Biography",
+        "Authors, Welsh -- 20th century -- Biography",
+        "Autobiography",
+        "Fantasy fiction -- Authorship",
+        "Horror tales -- Authorship",
+        "Machen, Arthur, 1863-1947",
+        "fantasy"
+      ],
+      "genre": "Authors, English",
+      "text_edition": {
+        "source": "gutenberg",
+        "source_id": "78106",
+        "title": "Things near & far",
+        "author": "Machen, Arthur",
+        "source_url": "https://www.gutenberg.org/ebooks/78106",
+        "cover_url": "https://www.gutenberg.org/cache/epub/78106/pg78106.cover.medium.jpg",
+        "popularity_raw": 24505,
+        "pop": 0.288
+      },
+      "other_editions": [],
+      "audio_pair": null,
+      "pop": 0.288,
+      "fit": 0.725,
+      "score": 0.419,
+      "fit_notes": [],
+      "rights": {
+        "attribution": null,
+        "licenseClass": "pd",
+        "us": "free",
+        "kr": "free",
+        "commercial": true,
+        "derivatives": true,
+        "verdict": "pass",
+        "reasons": []
+      },
+      "license": "Public domain in the USA.",
+      "seed_row": {
+        "source": "gutenberg",
+        "source_id": "78106",
+        "title": "Things near & far",
+        "author": "Machen, Arthur",
+        "author_birth_year": 1863,
+        "author_death_year": 1947,
+        "language": "en",
+        "genre": "Authors, English",
+        "subjects": [
+          "Authors, English -- 20th century -- Biography",
+          "Authors, Welsh -- 20th century -- Biography",
+          "Autobiography",
+          "Fantasy fiction -- Authorship",
+          "Horror tales -- Authorship",
+          "Machen, Arthur, 1863-1947"
+        ],
+        "popularity_rank": 24505,
+        "cover_url": "https://www.gutenberg.org/cache/epub/78106/pg78106.cover.medium.jpg",
+        "source_url": "https://www.gutenberg.org/ebooks/78106",
+        "published_year": null,
+        "word_count": null,
+        "description": null,
+        "reading_time_minutes": null,
+        "est_v_level": null
+      },
+      "appeal": null,
+      "cautions": [],
+      "known_for": [],
+      "catalog": {
+        "age_band": null,
+        "genre_norm": null,
+        "popularity_signal": "pg_downloads",
+        "audience_fit": null,
+        "rights_decided": true,
+        "grouped": true
+      }
+    },
+    {
+      "key": "works of edgar allan poe|poe",
+      "title": "The Works of Edgar Allan Poe — Volume 1",
+      "author": "Poe, Edgar Allan",
+      "author_birth_year": 1809,
+      "author_death_year": 1849,
+      "translators": [],
+      "subjects": [
+        "American fiction -- 19th century",
+        "Fantasy fiction",
+        "Horror tales, American",
+        "Poe, Edgar Allan, 1809-1849",
+        "fantasy"
+      ],
+      "genre": "Category: American Literature",
+      "text_edition": {
+        "source": "gutenberg",
+        "source_id": "2147",
+        "title": "The Works of Edgar Allan Poe — Volume 1",
+        "author": "Poe, Edgar Allan",
+        "source_url": "https://www.gutenberg.org/ebooks/2147",
+        "cover_url": "https://www.gutenberg.org/cache/epub/2147/pg2147.cover.medium.jpg",
+        "popularity_raw": 24243,
+        "pop": 0.254
+      },
+      "other_editions": [],
+      "audio_pair": null,
+      "pop": 0.254,
+      "fit": 0.725,
+      "score": 0.395,
+      "fit_notes": [],
+      "rights": {
+        "attribution": null,
+        "licenseClass": "pd",
+        "us": "free",
+        "kr": "free",
+        "commercial": true,
+        "derivatives": true,
+        "verdict": "pass",
+        "reasons": []
+      },
+      "license": "Public domain in the USA.",
+      "seed_row": {
+        "source": "gutenberg",
+        "source_id": "2147",
+        "title": "The Works of Edgar Allan Poe — Volume 1",
+        "author": "Poe, Edgar Allan",
+        "author_birth_year": 1809,
+        "author_death_year": 1849,
+        "language": "en",
+        "genre": "Category: American Literature",
+        "subjects": [
+          "American fiction -- 19th century",
+          "Fantasy fiction",
+          "Horror tales, American",
+          "Poe, Edgar Allan, 1809-1849"
+        ],
+        "popularity_rank": 24243,
+        "cover_url": "https://www.gutenberg.org/cache/epub/2147/pg2147.cover.medium.jpg",
+        "source_url": "https://www.gutenberg.org/ebooks/2147",
+        "published_year": null,
+        "word_count": null,
+        "description": null,
+        "reading_time_minutes": null,
+        "est_v_level": null
+      },
+      "appeal": null,
+      "cautions": [],
+      "known_for": [],
+      "catalog": {
+        "age_band": null,
+        "genre_norm": null,
+        "popularity_signal": "pg_downloads",
+        "audience_fit": null,
+        "rights_decided": true,
+        "grouped": true
+      }
+    },
+    {
+      "key": "little white bird|barrie",
+      "title": "The Little White Bird",
+      "author": "J. M. Barrie",
+      "author_birth_year": null,
+      "author_death_year": 1937,
+      "translators": [],
+      "subjects": [
+        "fantasy"
+      ],
+      "genre": null,
+      "text_edition": {
+        "source": "standard_ebooks",
+        "source_id": "j-m-barrie/the-little-white-bird",
+        "title": "The Little White Bird",
+        "author": "J. M. Barrie",
+        "source_url": "https://standardebooks.org/ebooks/j-m-barrie/the-little-white-bird",
+        "cover_url": "https://standardebooks.org/images/covers/j-m-barrie_the-little-white-bird/b5ad0f92b59dcd8810dc9592218d45f7922a1bdb/cover@2x.jpg",
+        "popularity_raw": 1055,
+        "pop": 0.32
+      },
+      "other_editions": [],
+      "audio_pair": null,
+      "pop": 0.32,
+      "fit": 0.516,
+      "score": 0.379,
+      "fit_notes": [
+        "audience_fit.teen=0.4"
+      ],
+      "rights": {
+        "attribution": null,
+        "licenseClass": "pd",
+        "us": "free",
+        "kr": "free",
+        "commercial": true,
+        "derivatives": true,
+        "verdict": "pass",
+        "reasons": []
+      },
+      "license": "PD-US",
+      "seed_row": {
+        "source": "standard_ebooks",
+        "source_id": "j-m-barrie/the-little-white-bird",
+        "title": "The Little White Bird",
+        "author": "J. M. Barrie",
+        "author_birth_year": null,
+        "author_death_year": 1937,
+        "language": "en",
+        "genre": null,
+        "subjects": [
+          "fantasy"
+        ],
+        "popularity_rank": 1055,
+        "cover_url": "https://standardebooks.org/images/covers/j-m-barrie_the-little-white-bird/b5ad0f92b59dcd8810dc9592218d45f7922a1bdb/cover@2x.jpg",
+        "source_url": "https://standardebooks.org/ebooks/j-m-barrie/the-little-white-bird",
+        "published_year": null,
+        "word_count": null,
+        "description": null,
+        "reading_time_minutes": null,
+        "est_v_level": 7
+      },
+      "appeal": "런던 켄싱턴 공원에서 밤마다 벌어지는 요정들의 세계, 그리고 그곳에 사는 아기 피터 팬. 피터 팬이 처음 세상에 나온 이야기다.",
+      "cautions": [
+        "낡은 표현"
+      ],
+      "known_for": [],
+      "catalog": {
+        "age_band": "13+",
+        "genre_norm": "환상 소설",
+        "popularity_signal": "se_rank",
+        "audience_fit": {
+          "teen": 0.4,
+          "adult": 0.5,
+          "child": 0.4
+        },
+        "rights_decided": true,
+        "grouped": true
+      }
+    },
+    {
+      "key": "darby o gill and the good people|kavanagh",
+      "title": "Darby O’Gill and the Good People",
+      "author": "Herminie Templeton Kavanagh",
+      "author_birth_year": null,
+      "author_death_year": 1933,
+      "translators": [],
+      "subjects": [
+        "childrens",
+        "fantasy",
+        "shorts"
+      ],
+      "genre": null,
+      "text_edition": {
+        "source": "standard_ebooks",
+        "source_id": "herminie-templeton-kavanagh/darby-ogill-and-the-good-people",
+        "title": "Darby O’Gill and the Good People",
+        "author": "Herminie Templeton Kavanagh",
+        "source_url": "https://standardebooks.org/ebooks/herminie-templeton-kavanagh/darby-ogill-and-the-good-people",
+        "cover_url": "https://standardebooks.org/images/covers/herminie-templeton-kavanagh_darby-ogill-and-the-good-people/0608f3eae81c98bbf6d46dc0cc6be5f7d03e7d1d/cover@2x.jpg",
+        "popularity_raw": 1136,
+        "pop": 0.267
+      },
+      "other_editions": [],
+      "audio_pair": null,
+      "pop": 0.267,
+      "fit": 0.616,
+      "score": 0.372,
+      "fit_notes": [
+        "청소년/아동 표지",
+        "audience_fit.teen=0.4"
+      ],
+      "rights": {
+        "attribution": null,
+        "licenseClass": "pd",
+        "us": "free",
+        "kr": "free",
+        "commercial": true,
+        "derivatives": true,
+        "verdict": "pass",
+        "reasons": []
+      },
+      "license": "PD-US",
+      "seed_row": {
+        "source": "standard_ebooks",
+        "source_id": "herminie-templeton-kavanagh/darby-ogill-and-the-good-people",
+        "title": "Darby O’Gill and the Good People",
+        "author": "Herminie Templeton Kavanagh",
+        "author_birth_year": null,
+        "author_death_year": 1933,
+        "language": "en",
+        "genre": null,
+        "subjects": [
+          "childrens",
+          "fantasy",
+          "shorts"
+        ],
+        "popularity_rank": 1136,
+        "cover_url": "https://standardebooks.org/images/covers/herminie-templeton-kavanagh_darby-ogill-and-the-good-people/0608f3eae81c98bbf6d46dc0cc6be5f7d03e7d1d/cover@2x.jpg",
+        "source_url": "https://standardebooks.org/ebooks/herminie-templeton-kavanagh/darby-ogill-and-the-good-people",
+        "published_year": null,
+        "word_count": null,
+        "description": null,
+        "reading_time_minutes": null,
+        "est_v_level": 7
+      },
+      "appeal": "요정들과 어울리는 아일랜드 농부 다비 오길이 요정 왕과 지혜를 겨룬다.",
+      "cautions": [
+        "방언·고어 문체"
+      ],
+      "known_for": [],
+      "catalog": {
+        "age_band": "12+",
+        "genre_norm": "아일랜드 환상",
+        "popularity_signal": "se_rank",
+        "audience_fit": {
+          "teen": 0.4,
+          "adult": 0.35,
+          "child": 0.5
+        },
+        "rights_decided": true,
+        "grouped": true
+      }
+    },
+    {
+      "key": "strange manuscript found in a copper cylinder|mille",
+      "title": "A Strange Manuscript Found in a Copper Cylinder",
+      "author": "James De Mille",
+      "author_birth_year": null,
+      "author_death_year": 1880,
+      "translators": [],
+      "subjects": [
+        "science-fiction",
+        "fantasy"
+      ],
+      "genre": null,
+      "text_edition": {
+        "source": "standard_ebooks",
+        "source_id": "james-de-mille/a-strange-manuscript-found-in-a-copper-cylinder",
+        "title": "A Strange Manuscript Found in a Copper Cylinder",
+        "author": "James De Mille",
+        "source_url": "https://standardebooks.org/ebooks/james-de-mille/a-strange-manuscript-found-in-a-copper-cylinder",
+        "cover_url": "https://standardebooks.org/images/covers/james-de-mille_a-strange-manuscript-found-in-a-copper-cylinder/0d8dccf9cb866a6033950d2f05ff73ca69687b87/cover@2x.jpg",
+        "popularity_raw": 1108,
+        "pop": 0.285
+      },
+      "other_editions": [],
+      "audio_pair": null,
+      "pop": 0.285,
+      "fit": 0.536,
+      "score": 0.36,
+      "fit_notes": [
+        "audience_fit.teen=0.5"
+      ],
+      "rights": {
+        "attribution": null,
+        "licenseClass": "pd",
+        "us": "free",
+        "kr": "free",
+        "commercial": true,
+        "derivatives": true,
+        "verdict": "pass",
+        "reasons": []
+      },
+      "license": "PD-US",
+      "seed_row": {
+        "source": "standard_ebooks",
+        "source_id": "james-de-mille/a-strange-manuscript-found-in-a-copper-cylinder",
+        "title": "A Strange Manuscript Found in a Copper Cylinder",
+        "author": "James De Mille",
+        "author_birth_year": null,
+        "author_death_year": 1880,
+        "language": "en",
+        "genre": null,
+        "subjects": [
+          "science-fiction"
+        ],
+        "popularity_rank": 1108,
+        "cover_url": "https://standardebooks.org/images/covers/james-de-mille_a-strange-manuscript-found-in-a-copper-cylinder/0d8dccf9cb866a6033950d2f05ff73ca69687b87/cover@2x.jpg",
+        "source_url": "https://standardebooks.org/ebooks/james-de-mille/a-strange-manuscript-found-in-a-copper-cylinder",
+        "published_year": null,
+        "word_count": null,
+        "description": null,
+        "reading_time_minutes": null,
+        "est_v_level": 8
+      },
+      "appeal": "바다에서 건진 구리 원통 속 수기, 남극 근처 죽음을 사랑하는 기묘한 문명에 대한 기록이다.",
+      "cautions": [
+        "폭력"
+      ],
+      "known_for": [],
+      "catalog": {
+        "age_band": "15+",
+        "genre_norm": "SF/판타지 모험",
+        "popularity_signal": "se_rank",
+        "audience_fit": {
+          "teen": 0.5,
+          "adult": 0.6,
+          "child": 0.1
+        },
+        "rights_decided": true,
+        "grouped": true
+      }
+    },
+    {
+      "key": "gulliver s travels into several remote nations of the world|swift",
+      "title": "Gulliver's Travels into Several Remote Nations of the World",
+      "author": "Swift, Jonathan",
+      "author_birth_year": 1667,
+      "author_death_year": 1745,
+      "translators": [],
+      "subjects": [
+        "Fantasy fiction",
+        "Gulliver, Lemuel (Fictitious character) -- Fiction",
+        "Satire",
+        "Travelers -- Fiction",
+        "Voyages, Imaginary -- Early works to 1800",
+        "fantasy"
+      ],
+      "genre": "Banned Books from Anne Haight's list",
+      "text_edition": {
+        "source": "gutenberg",
+        "source_id": "829",
+        "title": "Gulliver's Travels into Several Remote Nations of the World",
+        "author": "Swift, Jonathan",
+        "source_url": "https://www.gutenberg.org/ebooks/829",
+        "cover_url": "https://www.gutenberg.org/cache/epub/829/pg829.cover.medium.jpg",
+        "popularity_raw": 18824,
+        "pop": 0.169
+      },
+      "other_editions": [],
+      "audio_pair": null,
+      "pop": 0.169,
+      "fit": 0.725,
+      "score": 0.336,
+      "fit_notes": [],
+      "rights": {
+        "attribution": null,
+        "licenseClass": "pd",
+        "us": "free",
+        "kr": "free",
+        "commercial": true,
+        "derivatives": true,
+        "verdict": "pass",
+        "reasons": []
+      },
+      "license": "Public domain in the USA.",
+      "seed_row": {
+        "source": "gutenberg",
+        "source_id": "829",
+        "title": "Gulliver's Travels into Several Remote Nations of the World",
+        "author": "Swift, Jonathan",
+        "author_birth_year": 1667,
+        "author_death_year": 1745,
+        "language": "en",
+        "genre": "Banned Books from Anne Haight's list",
+        "subjects": [
+          "Fantasy fiction",
+          "Gulliver, Lemuel (Fictitious character) -- Fiction",
+          "Satire",
+          "Travelers -- Fiction",
+          "Voyages, Imaginary -- Early works to 1800"
+        ],
+        "popularity_rank": 18824,
+        "cover_url": "https://www.gutenberg.org/cache/epub/829/pg829.cover.medium.jpg",
+        "source_url": "https://www.gutenberg.org/ebooks/829",
+        "published_year": null,
+        "word_count": null,
+        "description": null,
+        "reading_time_minutes": null,
+        "est_v_level": null
+      },
+      "appeal": null,
+      "cautions": [],
+      "known_for": [],
+      "catalog": {
+        "age_band": null,
+        "genre_norm": null,
+        "popularity_signal": "pg_downloads",
+        "audience_fit": null,
+        "rights_decided": true,
+        "grouped": true
+      }
+    },
+    {
+      "key": "blue bird|maeterlinck",
+      "title": "The Blue Bird",
+      "author": "Maurice Maeterlinck",
+      "author_birth_year": null,
+      "author_death_year": 1949,
+      "translators": [
+        {
+          "name": "(번역자 — catalog rights 판정)",
+          "death_year": 1921
+        }
+      ],
+      "subjects": [
+        "childrens",
+        "fiction",
+        "fantasy"
+      ],
+      "genre": null,
+      "text_edition": {
+        "source": "standard_ebooks",
+        "source_id": "maurice-maeterlinck_georgette-leblanc/the-blue-bird/alexander-teixeira-de-mattos",
+        "title": "The Blue Bird",
+        "author": "Maurice Maeterlinck",
+        "source_url": "https://standardebooks.org/ebooks/maurice-maeterlinck_georgette-leblanc/the-blue-bird/alexander-teixeira-de-mattos",
+        "cover_url": "https://standardebooks.org/images/covers/maurice-maeterlinck_georgette-leblanc_the-blue-bird_alexander-teixeira-de-mattos/87dcddf62dce0183352f4ebb5af83f2ed188a0b6/cover@2x.jpg",
+        "popularity_raw": 1234,
+        "pop": 0.204
+      },
+      "other_editions": [],
+      "audio_pair": null,
+      "pop": 0.204,
+      "fit": 0.626,
+      "score": 0.331,
+      "fit_notes": [
+        "청소년/아동 표지",
+        "audience_fit.teen=0.45"
+      ],
+      "rights": {
+        "attribution": null,
+        "licenseClass": "pd",
+        "us": "free",
+        "kr": "free",
+        "commercial": true,
+        "derivatives": true,
+        "verdict": "pass",
+        "reasons": []
+      },
+      "license": "PD-US",
+      "seed_row": {
+        "source": "standard_ebooks",
+        "source_id": "maurice-maeterlinck_georgette-leblanc/the-blue-bird/alexander-teixeira-de-mattos",
+        "title": "The Blue Bird",
+        "author": "Maurice Maeterlinck",
+        "author_birth_year": null,
+        "author_death_year": 1949,
+        "language": "en",
+        "genre": null,
+        "subjects": [
+          "childrens",
+          "fiction"
+        ],
+        "popularity_rank": 1234,
+        "cover_url": "https://standardebooks.org/images/covers/maurice-maeterlinck_georgette-leblanc_the-blue-bird_alexander-teixeira-de-mattos/87dcddf62dce0183352f4ebb5af83f2ed188a0b6/cover@2x.jpg",
+        "source_url": "https://standardebooks.org/ebooks/maurice-maeterlinck_georgette-leblanc/the-blue-bird/alexander-teixeira-de-mattos",
+        "published_year": null,
+        "word_count": null,
+        "description": null,
+        "reading_time_minutes": null,
+        "est_v_level": 7
+      },
+      "appeal": "크리스마스이브, 가난한 남매가 요정의 부탁으로 행복의 파랑새를 찾아 떠난다.",
+      "cautions": [],
+      "known_for": [],
+      "catalog": {
+        "age_band": "10+",
+        "genre_norm": "환상 희곡",
+        "popularity_signal": "se_rank",
+        "audience_fit": {
+          "teen": 0.45,
+          "adult": 0.4,
+          "child": 0.6
+        },
+        "rights_decided": true,
+        "grouped": true
+      }
+    },
+    {
+      "key": "house of arden|nesbit",
+      "title": "The House of Arden",
+      "author": "E. Nesbit",
+      "author_birth_year": null,
+      "author_death_year": 1924,
+      "translators": [],
+      "subjects": [
+        "childrens",
+        "fantasy"
+      ],
+      "genre": null,
+      "text_edition": {
+        "source": "standard_ebooks",
+        "source_id": "e-nesbit/the-house-of-arden",
+        "title": "The House of Arden",
+        "author": "E. Nesbit",
+        "source_url": "https://standardebooks.org/ebooks/e-nesbit/the-house-of-arden",
+        "cover_url": "https://standardebooks.org/images/covers/e-nesbit_the-house-of-arden/19f20f1340d5e0d81e7516a66841fb0a32c4db7f/cover@2x.jpg",
+        "popularity_raw": 1255,
+        "pop": 0.19
+      },
+      "other_editions": [],
+      "audio_pair": null,
+      "pop": 0.19,
+      "fit": 0.616,
+      "score": 0.318,
+      "fit_notes": [
+        "청소년/아동 표지",
+        "audience_fit.teen=0.4"
+      ],
+      "rights": {
+        "attribution": null,
+        "licenseClass": "pd",
+        "us": "free",
+        "kr": "free",
+        "commercial": true,
+        "derivatives": true,
+        "verdict": "pass",
+        "reasons": []
+      },
+      "license": "PD-US",
+      "seed_row": {
+        "source": "standard_ebooks",
+        "source_id": "e-nesbit/the-house-of-arden",
+        "title": "The House of Arden",
+        "author": "E. Nesbit",
+        "author_birth_year": null,
+        "author_death_year": 1924,
+        "language": "en",
+        "genre": null,
+        "subjects": [
+          "childrens",
+          "fantasy"
+        ],
+        "popularity_rank": 1255,
+        "cover_url": "https://standardebooks.org/images/covers/e-nesbit_the-house-of-arden/19f20f1340d5e0d81e7516a66841fb0a32c4db7f/cover@2x.jpg",
+        "source_url": "https://standardebooks.org/ebooks/e-nesbit/the-house-of-arden",
+        "published_year": null,
+        "word_count": null,
+        "description": null,
+        "reading_time_minutes": null,
+        "est_v_level": 6
+      },
+      "appeal": "주문으로 과거로 건너간 남매가 잃어버린 가문의 보물을 찾는다.",
+      "cautions": [
+        "낡은 표현"
+      ],
+      "known_for": [],
+      "catalog": {
+        "age_band": "10+",
+        "genre_norm": "환상 소설",
+        "popularity_signal": "se_rank",
+        "audience_fit": {
+          "teen": 0.4,
+          "adult": 0.3,
+          "child": 0.7
+        },
+        "rights_decided": true,
+        "grouped": true
+      }
+    },
+    {
+      "key": "lost continent|hyne",
+      "title": "The Lost Continent",
+      "author": "C. J. Cutcliffe Hyne",
+      "author_birth_year": null,
+      "author_death_year": 1944,
+      "translators": [],
+      "subjects": [
+        "fantasy"
+      ],
+      "genre": null,
+      "text_edition": {
+        "source": "standard_ebooks",
+        "source_id": "c-j-cutcliffe-hyne/the-lost-continent",
+        "title": "The Lost Continent",
+        "author": "C. J. Cutcliffe Hyne",
+        "source_url": "https://standardebooks.org/ebooks/c-j-cutcliffe-hyne/the-lost-continent",
+        "cover_url": "https://standardebooks.org/images/covers/c-j-cutcliffe-hyne_the-lost-continent/67815514b0375906388de653586d3b66c191cdbc/cover@2x.jpg",
+        "popularity_raw": 1226,
+        "pop": 0.209
+      },
+      "other_editions": [],
+      "audio_pair": null,
+      "pop": 0.209,
+      "fit": 0.556,
+      "score": 0.313,
+      "fit_notes": [
+        "audience_fit.teen=0.6"
+      ],
+      "rights": {
+        "attribution": null,
+        "licenseClass": "pd",
+        "us": "free",
+        "kr": "free",
+        "commercial": true,
+        "derivatives": true,
+        "verdict": "pass",
+        "reasons": []
+      },
+      "license": "PD-US",
+      "seed_row": {
+        "source": "standard_ebooks",
+        "source_id": "c-j-cutcliffe-hyne/the-lost-continent",
+        "title": "The Lost Continent",
+        "author": "C. J. Cutcliffe Hyne",
+        "author_birth_year": null,
+        "author_death_year": 1944,
+        "language": "en",
+        "genre": null,
+        "subjects": [
+          "fantasy"
+        ],
+        "popularity_rank": 1226,
+        "cover_url": "https://standardebooks.org/images/covers/c-j-cutcliffe-hyne_the-lost-continent/67815514b0375906388de653586d3b66c191cdbc/cover@2x.jpg",
+        "source_url": "https://standardebooks.org/ebooks/c-j-cutcliffe-hyne/the-lost-continent",
+        "published_year": null,
+        "word_count": null,
+        "description": null,
+        "reading_time_minutes": null,
+        "est_v_level": 7
+      },
+      "appeal": "멸망을 앞둔 아틀란티스, 마지막 제사장이 여왕의 폭정과 맞선다.",
+      "cautions": [
+        "폭력"
+      ],
+      "known_for": [],
+      "catalog": {
+        "age_band": "14+",
+        "genre_norm": "모험 SF",
+        "popularity_signal": "se_rank",
+        "audience_fit": {
+          "teen": 0.6,
+          "adult": 0.5,
+          "child": 0
+        },
+        "rights_decided": true,
+        "grouped": true
+      }
+    },
+    {
+      "key": "khaled|crawford",
+      "title": "Khaled",
+      "author": "F. Marion Crawford",
+      "author_birth_year": null,
+      "author_death_year": 1909,
+      "translators": [],
+      "subjects": [
+        "fantasy"
+      ],
+      "genre": null,
+      "text_edition": {
+        "source": "standard_ebooks",
+        "source_id": "f-marion-crawford/khaled",
+        "title": "Khaled",
+        "author": "F. Marion Crawford",
+        "source_url": "https://standardebooks.org/ebooks/f-marion-crawford/khaled",
+        "cover_url": "https://standardebooks.org/images/covers/f-marion-crawford_khaled/6899bb3e075a3c631793715ac08f4095fcbc1763/cover@2x.jpg",
+        "popularity_raw": 1406,
+        "pop": 0.093
+      },
+      "other_editions": [],
+      "audio_pair": null,
+      "pop": 0.093,
+      "fit": 0.516,
+      "score": 0.22,
+      "fit_notes": [
+        "audience_fit.teen=0.4"
+      ],
+      "rights": {
+        "attribution": null,
+        "licenseClass": "pd",
+        "us": "free",
+        "kr": "free",
+        "commercial": true,
+        "derivatives": true,
+        "verdict": "pass",
+        "reasons": []
+      },
+      "license": "PD-US",
+      "seed_row": {
+        "source": "standard_ebooks",
+        "source_id": "f-marion-crawford/khaled",
+        "title": "Khaled",
+        "author": "F. Marion Crawford",
+        "author_birth_year": null,
+        "author_death_year": 1909,
+        "language": "en",
+        "genre": null,
+        "subjects": [
+          "fantasy"
+        ],
+        "popularity_rank": 1406,
+        "cover_url": "https://standardebooks.org/images/covers/f-marion-crawford_khaled/6899bb3e075a3c631793715ac08f4095fcbc1763/cover@2x.jpg",
+        "source_url": "https://standardebooks.org/ebooks/f-marion-crawford/khaled",
+        "published_year": null,
+        "word_count": null,
+        "description": null,
+        "reading_time_minutes": null,
+        "est_v_level": 8
+      },
+      "appeal": "영혼을 얻으려면 한 여인의 사랑을 받아야 하는 정령 — 아라비아 사막을 무대로 한 환상 로맨스.",
+      "cautions": [
+        "인종·민족 고정관념"
+      ],
+      "known_for": [],
+      "catalog": {
+        "age_band": "15+",
+        "genre_norm": "환상 로맨스",
+        "popularity_signal": "se_rank",
+        "audience_fit": {
+          "teen": 0.4,
+          "adult": 0.45,
+          "child": 0.05
+        },
+        "rights_decided": true,
+        "grouped": true
+      }
+    },
+    {
+      "key": "master flea|hoffmann",
+      "title": "Master Flea",
+      "author": "E. T. A. Hoffmann",
+      "author_birth_year": null,
+      "author_death_year": 1822,
+      "translators": [
+        {
+          "name": "(번역자 — catalog rights 판정)",
+          "death_year": 1860
+        }
+      ],
+      "subjects": [
+        "fantasy"
+      ],
+      "genre": null,
+      "text_edition": {
+        "source": "standard_ebooks",
+        "source_id": "e-t-a-hoffmann/master-flea/george-soane",
+        "title": "Master Flea",
+        "author": "E. T. A. Hoffmann",
+        "source_url": "https://standardebooks.org/ebooks/e-t-a-hoffmann/master-flea/george-soane",
+        "cover_url": "https://standardebooks.org/images/covers/e-t-a-hoffmann_master-flea_george-soane/ce271e22e862abf3d10fb6c9ecc657c1d7d5755f/cover@2x.jpg",
+        "popularity_raw": 1427,
+        "pop": 0.079
+      },
+      "other_editions": [],
+      "audio_pair": null,
+      "pop": 0.079,
+      "fit": 0.516,
+      "score": 0.21,
+      "fit_notes": [
+        "audience_fit.teen=0.4"
+      ],
+      "rights": {
+        "attribution": null,
+        "licenseClass": "pd",
+        "us": "free",
+        "kr": "free",
+        "commercial": true,
+        "derivatives": true,
+        "verdict": "pass",
+        "reasons": []
+      },
+      "license": "PD-US",
+      "seed_row": {
+        "source": "standard_ebooks",
+        "source_id": "e-t-a-hoffmann/master-flea/george-soane",
+        "title": "Master Flea",
+        "author": "E. T. A. Hoffmann",
+        "author_birth_year": null,
+        "author_death_year": 1822,
+        "language": "en",
+        "genre": null,
+        "subjects": [
+          "fantasy"
+        ],
+        "popularity_rank": 1427,
+        "cover_url": "https://standardebooks.org/images/covers/e-t-a-hoffmann_master-flea_george-soane/ce271e22e862abf3d10fb6c9ecc657c1d7d5755f/cover@2x.jpg",
+        "source_url": "https://standardebooks.org/ebooks/e-t-a-hoffmann/master-flea/george-soane",
+        "published_year": null,
+        "word_count": null,
+        "description": null,
+        "reading_time_minutes": null,
+        "est_v_level": 8
+      },
+      "appeal": "사람 말을 하는 벼룩 임금이 순진한 청년 페레그리누스의 집에 숨어들며 기묘한 사건이 이어진다.",
+      "cautions": [],
+      "known_for": [],
+      "catalog": {
+        "age_band": "15+",
+        "genre_norm": "환상 소설",
+        "popularity_signal": "se_rank",
+        "audience_fit": {
+          "teen": 0.4,
+          "adult": 0.5,
+          "child": 0.1
+        },
+        "rights_decided": true,
+        "grouped": true
+      }
+    },
+    {
+      "key": "reluctant dragon|grahame",
+      "title": "Reluctant Dragon",
+      "author": "Kenneth Grahame",
+      "author_birth_year": 1859,
+      "author_death_year": 1932,
+      "translators": [],
+      "subjects": [
+        "fantasy"
+      ],
+      "genre": null,
+      "text_edition": {
+        "source": "librivox",
+        "source_id": "242",
+        "title": "Reluctant Dragon",
+        "author": "Kenneth Grahame",
+        "source_url": "https://www.gutenberg.org/etext/270",
+        "cover_url": null,
+        "popularity_raw": null,
+        "pop": null
+      },
+      "other_editions": [],
+      "audio_pair": null,
+      "pop": null,
+      "fit": 0.536,
+      "score": 0.161,
+      "fit_notes": [
+        "audience_fit.teen=0.5",
+        "인기 신호 없음(value.popularity 미채움) — 인기 성분 0"
+      ],
+      "rights": {
+        "attribution": null,
+        "licenseClass": "pd",
+        "us": "free",
+        "kr": "free",
+        "commercial": true,
+        "derivatives": true,
+        "verdict": "pass",
+        "reasons": []
+      },
+      "license": "PD-US",
+      "seed_row": {
+        "source": "librivox",
+        "source_id": "242",
+        "title": "Reluctant Dragon",
+        "author": "Kenneth Grahame",
+        "author_birth_year": 1859,
+        "author_death_year": 1932,
+        "language": "English",
+        "genre": null,
+        "subjects": [],
+        "popularity_rank": null,
+        "cover_url": null,
+        "source_url": "https://www.gutenberg.org/etext/270",
+        "published_year": null,
+        "word_count": null,
+        "description": "What would you do if you discovered a dragon living in a cave on a hill above your home? Make friends, read poetry together? It turns out that not all dragons are intent on pillaging the countryside. Some might actually enjoy peace, quiet, and the occasional banquet. The Boy of this story knows how to handle dragons, and life is good… until a knight in shining armor arrives in town to exterminate his friend! It doesn’t matter that it’s a “good” dragon — rules are rules, you know! (Summary by Mark)",
+        "reading_time_minutes": 57,
+        "est_v_level": 6
+      },
+      "appeal": "언덕 동굴에 사는 용이 싸우기 싫어 시를 쓴다면 — 용 퇴치자가 오자 꾸민 가짜 결투.",
+      "cautions": [],
+      "known_for": [
+        {
+          "url": "https://en.wikipedia.org/wiki/The_Reluctant_Dragon_(1941_film)",
+          "text": "디즈니 애니메이션"
+        }
+      ],
+      "catalog": {
+        "age_band": "7+",
+        "genre_norm": "어린이/환상",
+        "popularity_signal": null,
+        "audience_fit": {
+          "teen": 0.5,
+          "adult": 0.4,
+          "child": 0.8
+        },
+        "rights_decided": true,
+        "grouped": true
+      }
+    },
+    {
+      "key": "emerald city of oz|baum",
+      "title": "Emerald City of Oz",
+      "author": "L. Frank Baum",
+      "author_birth_year": 1856,
+      "author_death_year": 1919,
+      "translators": [],
+      "subjects": [
+        "fantasy"
+      ],
+      "genre": null,
+      "text_edition": {
+        "source": "librivox",
+        "source_id": "337",
+        "title": "Emerald City of Oz",
+        "author": "L. Frank Baum",
+        "source_url": "https://www.gutenberg.org/etext/517",
+        "cover_url": null,
+        "popularity_raw": null,
+        "pop": null
+      },
+      "other_editions": [],
+      "audio_pair": null,
+      "pop": null,
+      "fit": 0.516,
+      "score": 0.155,
+      "fit_notes": [
+        "audience_fit.teen=0.4",
+        "인기 신호 없음(value.popularity 미채움) — 인기 성분 0"
+      ],
+      "rights": {
+        "attribution": null,
+        "licenseClass": "pd",
+        "us": "free",
+        "kr": "free",
+        "commercial": true,
+        "derivatives": true,
+        "verdict": "pass",
+        "reasons": []
+      },
+      "license": "PD-US",
+      "seed_row": {
+        "source": "librivox",
+        "source_id": "337",
+        "title": "Emerald City of Oz",
+        "author": "L. Frank Baum",
+        "author_birth_year": 1856,
+        "author_death_year": 1919,
+        "language": "English",
+        "genre": null,
+        "subjects": [],
+        "popularity_rank": null,
+        "cover_url": null,
+        "source_url": "https://www.gutenberg.org/etext/517",
+        "published_year": null,
+        "word_count": null,
+        "description": "The Emerald City of Oz (1910) was the sixth Oz book written by L. Frank Baum, a title he hoped would be the last. In this book, Dorothy and her impoverished Uncle Henry and Aunt Em are on the brink of losing their Kansas farm. Consequently, Ozma invites them all to live in the Emerald City. They then explore the countryside, visiting a series of strange beings including the Cuttenclips, the Fuddles, the Rigmaroles, the Flutterbudgets, and the residents of Utensia, Bunbury and Bunnybury. Aunt Em and Uncle Henry also meet old friends like the Wizard, the Cowardly Lion and the Hungry Tiger, the Scarecrow, the Tin Woodman, Jack Pumpkinhead and H. M. Wogglebug T. E. The travelers’ idyll is brought short by the plot of an old enemy, the Nome King. Seeking revenge for the loss of his magic belt, the Nome King has an underground tunnel built so he can invade and plunder Oz and enslave its peoples. Our friends manage to defeat the Nome King and his allies, but sobered by this threat, Glinda and Ozma decide to cut off Oz from the outside world forever. Happily for Oz fans, forever lasted only three years. Baum invented a way to reopen communications with Oz and eight more Oz books were published between 1913-1920. (Summary by Judy Bieber)",
+        "reading_time_minutes": 327,
+        "est_v_level": 6
+      },
+      "appeal": "삼촌 부부가 농장을 잃게 되자 도로시는 가족을 오즈로 데려온다. 그 사이 땅속 노움 왕은 에메랄드 시티 침공을 준비한다.",
+      "cautions": [
+        "낡은 표현"
+      ],
+      "known_for": [],
+      "catalog": {
+        "age_band": "8+",
+        "genre_norm": "환상 동화",
+        "popularity_signal": null,
+        "audience_fit": {
+          "teen": 0.4,
+          "adult": 0.2,
+          "child": 0.8
+        },
+        "rights_decided": true,
+        "grouped": true
+      }
+    },
+    {
+      "key": "enchanted island of yew|baum",
+      "title": "Enchanted Island of Yew",
+      "author": "L. Frank Baum",
+      "author_birth_year": 1856,
+      "author_death_year": 1919,
+      "translators": [],
+      "subjects": [
+        "fantasy"
+      ],
+      "genre": null,
+      "text_edition": {
+        "source": "librivox",
+        "source_id": "340",
+        "title": "Enchanted Island of Yew",
+        "author": "L. Frank Baum",
+        "source_url": "https://www.gutenberg.org/ebooks/518",
+        "cover_url": null,
+        "popularity_raw": null,
+        "pop": null
+      },
+      "other_editions": [],
+      "audio_pair": null,
+      "pop": null,
+      "fit": 0.516,
+      "score": 0.155,
+      "fit_notes": [
+        "audience_fit.teen=0.4",
+        "인기 신호 없음(value.popularity 미채움) — 인기 성분 0"
+      ],
+      "rights": {
+        "attribution": null,
+        "licenseClass": "pd",
+        "us": "free",
+        "kr": "free",
+        "commercial": true,
+        "derivatives": true,
+        "verdict": "pass",
+        "reasons": []
+      },
+      "license": "PD-US",
+      "seed_row": {
+        "source": "librivox",
+        "source_id": "340",
+        "title": "Enchanted Island of Yew",
+        "author": "L. Frank Baum",
+        "author_birth_year": 1856,
+        "author_death_year": 1919,
+        "language": "English",
+        "genre": null,
+        "subjects": [],
+        "popularity_rank": null,
+        "cover_url": null,
+        "source_url": "https://www.gutenberg.org/ebooks/518",
+        "published_year": null,
+        "word_count": null,
+        "description": "A fairy has become bored with her life, and convinces some young girls to transform her into a human boy so she can go on adventures. The adventures come fast and furious, as the newly-named Prince Marvel explores the surrounding kingdoms. A masochistic squire accompanies Marvel, helping him with assorted kings, knights, dragons, and other medieval menaces along the way. (Summary by Ted Delorme)",
+        "reading_time_minutes": 282,
+        "est_v_level": 6
+      },
+      "appeal": "마법의 섬 유에서 요정이 소년 왕자로 변해 모험을 떠난다.",
+      "cautions": [],
+      "known_for": [],
+      "catalog": {
+        "age_band": "8+",
+        "genre_norm": "환상 동화",
+        "popularity_signal": null,
+        "audience_fit": {
+          "teen": 0.4,
+          "adult": 0.3,
+          "child": 0.7
+        },
+        "rights_decided": true,
+        "grouped": true
+      }
+    },
+    {
+      "key": "sky island|baum",
+      "title": "Sky Island",
+      "author": "L. Frank Baum",
+      "author_birth_year": 1856,
+      "author_death_year": 1919,
+      "translators": [],
+      "subjects": [
+        "fantasy"
+      ],
+      "genre": null,
+      "text_edition": {
+        "source": "librivox",
+        "source_id": "301",
+        "title": "Sky Island",
+        "author": "L. Frank Baum",
+        "source_url": "https://www.gutenberg.org/etext/4356",
+        "cover_url": null,
+        "popularity_raw": null,
+        "pop": null
+      },
+      "other_editions": [],
+      "audio_pair": null,
+      "pop": null,
+      "fit": 0.516,
+      "score": 0.155,
+      "fit_notes": [
+        "audience_fit.teen=0.4",
+        "인기 신호 없음(value.popularity 미채움) — 인기 성분 0"
+      ],
+      "rights": {
+        "attribution": null,
+        "licenseClass": "pd",
+        "us": "free",
+        "kr": "free",
+        "commercial": true,
+        "derivatives": true,
+        "verdict": "pass",
+        "reasons": []
+      },
+      "license": "PD-US",
+      "seed_row": {
+        "source": "librivox",
+        "source_id": "301",
+        "title": "Sky Island",
+        "author": "L. Frank Baum",
+        "author_birth_year": 1856,
+        "author_death_year": 1919,
+        "language": "English",
+        "genre": null,
+        "subjects": [],
+        "popularity_rank": null,
+        "cover_url": null,
+        "source_url": "https://www.gutenberg.org/etext/4356",
+        "published_year": null,
+        "word_count": null,
+        "description": "Sky Island (1912) was the second of three titles written by Baum featuring a spunky girl from California, Trot, and her companion, the old sailorman, Cap’n Bill. Baum had hoped to end the Oz series in 1910 and the following year he introduced Trot and Cap’n Bill in The Sea Fairies. In Sky Island, they journey to an island in the sky by means of an enchanted umbrella belonging to Button Bright, a character who first appeared in The Road to Oz (1909). The trio is then captured by the Boolaroo of the Blues, a monarch who is both comical and dangerous, escape to the country of the “Pinks”, and eventually regain the magic umbrella and return back to earth. This is one of Baum’s best fantasy books and contains enough not-so-veiled commentary on race and politics to interest adults as well. However, it (and The Sea Fairies) did not sell as well as the Oz books and Baum resumed writing them in 1913. He subsequently brought Trot and Cap’n Bill to Oz in 1915 in The Scarecrow of Oz. (Summary by Judy Bieber)",
+        "reading_time_minutes": 341,
+        "est_v_level": 6
+      },
+      "appeal": "하늘에 떠 있는 섬에 우산을 타고 날아간 소년 — 그곳의 여왕은 그를 놓아주지 않는다.",
+      "cautions": [],
+      "known_for": [],
+      "catalog": {
+        "age_band": "8+",
+        "genre_norm": "어린이/환상",
+        "popularity_signal": null,
+        "audience_fit": {
+          "teen": 0.4,
+          "adult": 0.2,
+          "child": 0.7
+        },
+        "rights_decided": true,
+        "grouped": true
+      }
+    }
+  ],
+  "held": [
+    {
+      "key": "wolf leader|dumas",
+      "title": "The Wolf-Leader",
+      "author": "Alexandre Dumas",
+      "author_birth_year": null,
+      "author_death_year": 1870,
+      "translators": [
+        {
+          "name": "Alfred Allinson",
+          "death_year": null
+        }
+      ],
+      "subjects": [
+        "fiction",
+        "horror",
+        "fantasy"
+      ],
+      "genre": null,
+      "text_edition": {
+        "source": "standard_ebooks",
+        "source_id": "alexandre-dumas/the-wolf-leader/alfred-allinson",
+        "title": "The Wolf-Leader",
+        "author": "Alexandre Dumas",
+        "source_url": "https://standardebooks.org/ebooks/alexandre-dumas/the-wolf-leader/alfred-allinson",
+        "cover_url": "https://standardebooks.org/images/covers/alexandre-dumas_the-wolf-leader_alfred-allinson/b4fe0bf0a62b42c8c7ab4fbbcfd750d5f77b9f26/cover@2x.jpg",
+        "popularity_raw": 348,
+        "pop": 0.776
+      },
+      "other_editions": [],
+      "audio_pair": null,
+      "pop": 0.776,
+      "fit": 0.556,
+      "score": 0.71,
+      "fit_notes": [
+        "audience_fit.teen=0.6"
+      ],
+      "rights": {
+        "attribution": null,
+        "licenseClass": "pd",
+        "us": "free",
+        "kr": "unknown",
+        "commercial": true,
+        "derivatives": true,
+        "verdict": "hold",
+        "reasons": [
+          "한국: 번역자(Alfred Allinson) 사망연도 모름"
+        ]
+      },
+      "license": "PD-US",
+      "seed_row": {
+        "source": "standard_ebooks",
+        "source_id": "alexandre-dumas/the-wolf-leader/alfred-allinson",
+        "title": "The Wolf-Leader",
+        "author": "Alexandre Dumas",
+        "author_birth_year": null,
+        "author_death_year": 1870,
+        "language": "en",
+        "genre": null,
+        "subjects": [
+          "fiction",
+          "horror"
+        ],
+        "popularity_rank": 348,
+        "cover_url": "https://standardebooks.org/images/covers/alexandre-dumas_the-wolf-leader_alfred-allinson/b4fe0bf0a62b42c8c7ab4fbbcfd750d5f77b9f26/cover@2x.jpg",
+        "source_url": "https://standardebooks.org/ebooks/alexandre-dumas/the-wolf-leader/alfred-allinson",
+        "published_year": null,
+        "word_count": null,
+        "description": null,
+        "reading_time_minutes": null,
+        "est_v_level": 8
+      },
+      "appeal": "소원을 들어주는 검은 늑대와 계약한 나무꾼, 소원 하나마다 그의 머리카락이 악마의 것으로 바뀌어 간다.",
+      "cautions": [],
+      "known_for": [],
+      "catalog": {
+        "age_band": "15+",
+        "genre_norm": "환상 소설",
+        "popularity_signal": "se_rank",
+        "audience_fit": {
+          "teen": 0.6,
+          "adult": 0.6,
+          "child": 0.1
+        },
+        "rights_decided": true,
+        "grouped": true
+      }
+    },
+    {
+      "key": "russian folktales|afanasyev",
+      "title": "Russian Folktales",
+      "author": "A. N. Afanasyev",
+      "author_birth_year": null,
+      "author_death_year": null,
+      "translators": [
+        {
+          "name": "(번역자 — catalog rights 판정)",
+          "death_year": 1924
+        }
+      ],
+      "subjects": [
+        "fantasy",
+        "shorts"
+      ],
+      "genre": null,
+      "text_edition": {
+        "source": "standard_ebooks",
+        "source_id": "a-n-afanasyev/russian-folktales/leonard-a-magnus",
+        "title": "Russian Folktales",
+        "author": "A. N. Afanasyev",
+        "source_url": "https://standardebooks.org/ebooks/a-n-afanasyev/russian-folktales/leonard-a-magnus",
+        "cover_url": "https://standardebooks.org/images/covers/a-n-afanasyev_russian-folktales_leonard-a-magnus/4b75567b4445579fbda63ceac6b775ce86ee9221/cover@2x.jpg",
+        "popularity_raw": 340,
+        "pop": 0.781
+      },
+      "other_editions": [],
+      "audio_pair": null,
+      "pop": 0.781,
+      "fit": 0.536,
+      "score": 0.708,
+      "fit_notes": [
+        "audience_fit.teen=0.5"
+      ],
+      "rights": {
+        "attribution": null,
+        "licenseClass": "pd",
+        "us": "free",
+        "kr": "unknown",
+        "commercial": true,
+        "derivatives": true,
+        "verdict": "hold",
+        "reasons": [
+          "한국: 저자(A. N. Afanasyev) 사망연도 모름"
+        ]
+      },
+      "license": "PD-US",
+      "seed_row": {
+        "source": "standard_ebooks",
+        "source_id": "a-n-afanasyev/russian-folktales/leonard-a-magnus",
+        "title": "Russian Folktales",
+        "author": "A. N. Afanasyev",
+        "author_birth_year": null,
+        "author_death_year": null,
+        "language": "en",
+        "genre": null,
+        "subjects": [
+          "fantasy",
+          "shorts"
+        ],
+        "popularity_rank": 340,
+        "cover_url": "https://standardebooks.org/images/covers/a-n-afanasyev_russian-folktales_leonard-a-magnus/4b75567b4445579fbda63ceac6b775ce86ee9221/cover@2x.jpg",
+        "source_url": "https://standardebooks.org/ebooks/a-n-afanasyev/russian-folktales/leonard-a-magnus",
+        "published_year": null,
+        "word_count": null,
+        "description": null,
+        "reading_time_minutes": null,
+        "est_v_level": 7
+      },
+      "appeal": "바바 야가, 불사신 코셰이, 바보 이반 — 러시아 민담 속 마녀와 영웅들.",
+      "cautions": [
+        "폭력"
+      ],
+      "known_for": [],
+      "catalog": {
+        "age_band": "10+",
+        "genre_norm": "설화집",
+        "popularity_signal": "se_rank",
+        "audience_fit": {
+          "teen": 0.5,
+          "adult": 0.45,
+          "child": 0.5
+        },
+        "rights_decided": true,
+        "grouped": true
+      }
+    }
+  ],
+  "already_owned": [
+    {
+      "key": "alice s adventures in wonderland|carroll",
+      "title": "Alice’s Adventures in Wonderland",
+      "author": "Lewis Carroll",
+      "owned_as": "library_books:082c6916-c69d-4c80-bdd0-8e4015018799"
+    },
+    {
+      "key": "ozma of oz|baum",
+      "title": "Ozma of Oz",
+      "author": "L. Frank Baum",
+      "owned_as": "library_books:8e299351-da9c-47ab-827d-9badd9084fd4"
+    },
+    {
+      "key": "harding s luck|nesbit",
+      "title": "Harding’s Luck",
+      "author": "E. Nesbit",
+      "owned_as": "library_books:1dbb3093-dc4d-4e09-a85a-2eef0cf7fc78"
+    },
+    {
+      "key": "princess and the goblin|macdonald",
+      "title": "The Princess and the Goblin",
+      "author": "George MacDonald",
+      "owned_as": "library_books:3714c827-0cef-48c7-b503-88cf9f409b60"
+    },
+    {
+      "key": "peter and wendy|barrie",
+      "title": "Peter and Wendy",
+      "author": "J. M. Barrie",
+      "owned_as": "library_books:79dd722e-ed1b-4b8b-a977-cbb4ecc058ee"
+    },
+    {
+      "key": "adventures of pinocchio|collodi",
+      "title": "The Adventures of Pinocchio",
+      "author": "Carlo Collodi",
+      "owned_as": "library_books:e29ca9b8-f15c-423c-8161-cd15798b66cf"
+    },
+    {
+      "key": "five children and it|nesbit",
+      "title": "Five Children and It",
+      "author": "E. Nesbit",
+      "owned_as": "library_books:23262506-f2a5-4614-b598-ff5e4b0faa6e"
+    },
+    {
+      "key": "lost world|doyle",
+      "title": "The Lost World",
+      "author": "Arthur Conan Doyle",
+      "owned_as": "library_books:cc9722c5-e56c-45f5-8391-0df1eaabcf65"
+    },
+    {
+      "key": "princess of mars|burroughs",
+      "title": "A Princess of Mars",
+      "author": "Edgar Rice Burroughs",
+      "owned_as": "library_books:44f43a01-0e53-4200-baa6-c5f694f336c6"
+    },
+    {
+      "key": "magic city|nesbit",
+      "title": "The Magic City",
+      "author": "E. Nesbit",
+      "owned_as": "library_books:b2069d6f-a058-42ad-898a-f194841d219c"
+    },
+    {
+      "key": "enchanted castle|nesbit",
+      "title": "The Enchanted Castle",
+      "author": "E. Nesbit",
+      "owned_as": "library_books:180e6369-a980-46a1-b579-a9df3a08ba54"
+    },
+    {
+      "key": "house without windows|follett",
+      "title": "The House Without Windows",
+      "author": "Barbara Newhall Follett",
+      "owned_as": "library_books:f773d077-c29e-4a36-9d4e-315654115ad7"
+    },
+    {
+      "key": "necklace of princess fiorimonde|morgan",
+      "title": "The Necklace of Princess Fiorimonde",
+      "author": "Mary De Morgan",
+      "owned_as": "library_books:d6d55054-511a-44b6-b98d-21a5502dfdba"
+    },
+    {
+      "key": "wood beyond the world|morris",
+      "title": "The Wood Beyond the World",
+      "author": "William Morris",
+      "owned_as": "library_books:7a154ba3-57f1-45c6-b09a-d456bb5de9d1"
+    },
+    {
+      "key": "connecticut yankee in king arthur s court|twain",
+      "title": "A Connecticut Yankee in King Arthur’s Court",
+      "author": "Mark Twain",
+      "owned_as": "library_books:7d104710-ec65-437c-972a-8261c7a63144"
+    },
+    {
+      "key": "water of the wondrous isles|morris",
+      "title": "The Water of the Wondrous Isles",
+      "author": "William Morris",
+      "owned_as": "library_books:0681fde8-f0b8-4986-94c1-6073f5e55078"
+    },
+    {
+      "key": "wonderful adventures of nils|lagerlof",
+      "title": "The Wonderful Adventures of Nils",
+      "author": "Selma Lagerlöf",
+      "owned_as": "library_books:67e71a54-7fd0-4b59-af09-36f12b6adbb6"
+    },
+    {
+      "key": "beyond thirty|burroughs",
+      "title": "Beyond Thirty",
+      "author": "Edgar Rice Burroughs",
+      "owned_as": "library_books:903960f7-da99-4cf0-85da-fd20d9a6c5c7"
+    },
+    {
+      "key": "wet magic|nesbit",
+      "title": "Wet Magic",
+      "author": "E. Nesbit",
+      "owned_as": "library_books:ffda164c-b3ce-464e-a3e6-fddaca1ccd39"
+    },
+    {
+      "key": "through the looking glass|carroll",
+      "title": "Through the Looking-Glass",
+      "author": "Lewis Carroll",
+      "owned_as": "library_books:fa65783d-83f2-4707-a36a-3fca73e7c00f"
+    },
+    {
+      "key": "dorothy and the wizard in oz|baum",
+      "title": "Dorothy and the Wizard in Oz",
+      "author": "L. Frank Baum",
+      "owned_as": "library_books:79aeeabb-87ee-4f60-ab69-157904bbdefb"
+    },
+    {
+      "key": "story of the amulet|nesbit",
+      "title": "The Story of the Amulet",
+      "author": "E. Nesbit",
+      "owned_as": "library_books:80fc7615-80c6-472c-bd02-bce5a25b1091"
+    },
+    {
+      "key": "marvelous land of oz|baum",
+      "title": "The Marvelous Land of Oz",
+      "author": "L. Frank Baum",
+      "owned_as": "library_books:e8851c50-e8cc-4294-a1a8-82f9d26d1511"
+    },
+    {
+      "key": "wonderful wizard of oz|baum",
+      "title": "The Wonderful Wizard of Oz",
+      "author": "L. Frank Baum",
+      "owned_as": "library_books:daac06f6-8050-4b7c-876c-b9e779ba7d48"
+    }
+  ],
+  "rejected": {
+    "total": 7,
+    "by_reason": {
+      "한국: 저자 사망 YYYY": 7
+    },
+    "top": [
+      {
+        "title": "Short Fiction",
+        "author": "Fritz Leiber",
+        "reasons": [
+          "한국: 저자 사망 1992 — 사후 70년 미경과"
+        ]
+      },
+      {
+        "title": "Lady Into Fox",
+        "author": "David Garnett",
+        "reasons": [
+          "한국: 저자 사망 1981 — 사후 70년 미경과"
+        ]
+      },
+      {
+        "title": "The Magician",
+        "author": "W. Somerset Maugham",
+        "reasons": [
+          "한국: 저자 사망 1965 — 사후 70년 미경과"
+        ]
+      },
+      {
+        "title": "Short Fiction",
+        "author": "E. M. Forster",
+        "reasons": [
+          "한국: 저자 사망 1970 — 사후 70년 미경과"
+        ]
+      },
+      {
+        "title": "Short Fiction",
+        "author": "R. A. Lafferty",
+        "reasons": [
+          "한국: 저자 사망 2002 — 사후 70년 미경과"
+        ]
+      },
+      {
+        "title": "Lud-in-the-Mist",
+        "author": "Hope Mirrlees",
+        "reasons": [
+          "한국: 저자 사망 1978 — 사후 70년 미경과"
+        ]
+      },
+      {
+        "title": "Short Fiction",
+        "author": "Manly Wade Wellman",
+        "reasons": [
+          "한국: 저자 사망 1986 — 사후 70년 미경과"
+        ]
+      }
+    ]
+  },
+  "catalog": {
+    "scanned": 4515,
+    "matched": 48,
+    "shallow": false,
+    "advice": null,
+    "excluded": {
+      "영어 아님": 37,
+      "대표 판본 아님(work.primary=false)": 14,
+      "대상 밖(audience_fit·age_band)": 28
+    }
+  }
+}

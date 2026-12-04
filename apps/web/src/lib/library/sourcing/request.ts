@@ -81,6 +81,16 @@ function intOrNull(v: unknown, field: string, errors: string[]): number | null {
   return null
 }
 
+/**
+ * after 를 비웠을 때 주문 말로 정한다(next2 §B) — 「큐레이션해줘/가져와/넣어줘」→ enqueue,
+ * 「추천해줘/뭐가 있어/골라줘」→ candidates_only(목록만 보여 주고 끝). 둘 다 있으면 적재 쪽, 둘 다 없으면 enqueue.
+ */
+export function defaultAfter(utterance: string): SourcingAfter {
+  if (/큐레이션|가져와|가져다|넣어|적재/.test(utterance)) return 'enqueue'
+  if (/추천|뭐가 있|뭐 있|골라|찾아\s*봐|목록/.test(utterance)) return 'candidates_only'
+  return 'enqueue'
+}
+
 /** 입력을 기본값으로 채운 완전한 요청으로. 오류가 하나라도 있으면 ok=false. */
 export function normalizeSourcingRequest(
   input: Input,
@@ -147,7 +157,7 @@ export function normalizeSourcingRequest(
       authors: input.exclude?.authors ?? [],
       titles: input.exclude?.titles ?? [],
     },
-    after: oneOf(SOURCING_AFTER, input.after, 'after', errors, 'enqueue'),
+    after: oneOf(SOURCING_AFTER, input.after, 'after', errors, defaultAfter(utterance)),
   }
   return errors.length ? { ok: false, errors } : { ok: true, request }
 }

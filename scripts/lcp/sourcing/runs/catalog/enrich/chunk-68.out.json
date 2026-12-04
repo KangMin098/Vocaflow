@@ -1,0 +1,644 @@
+{
+ "items": [
+  {
+   "id": "cbb15c7e-0a3e-4f1a-b374-bfe4425747a6",
+   "appeal": "배고픈 개구리가 벌레를 하나도 못 잡자 번뜩이는 꾀를 낸다 — 과연 그 꾀는 통할까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "cbc98de2-12c7-46e2-87a6-0fd78f91942c",
+   "appeal": "비 오는 날 밖에서 놀던 우르마와 우르겐이 생각해 낸 새 놀이는 엄청 지저분하다! 어떤 놀이일까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "cbd22940-ef98-4fa0-a944-204d99c450d9",
+   "appeal": "정체불명의 바다 괴물을 쫓던 교수가 잠수함 노틸러스호에 갇힌다. 수수께끼의 네모 선장은 왜 바다 밑에 숨었을까?",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.8,
+    "adult": 0.7
+   },
+   "cautions": [
+    "매우 긴 분량"
+   ],
+   "known_for": [
+    {
+     "text": "여러 차례 영화화된 과학 모험 소설",
+     "url": "https://en.wikipedia.org/wiki/Twenty_Thousand_Leagues_Under_the_Seas"
+    }
+   ]
+  },
+  {
+   "id": "cbda7930-682b-4725-93ec-cf67462ee154",
+   "appeal": "떠나는 배를 기다리는 예언자에게 사람들이 사랑·결혼·일·죽음을 묻는다. 짧은 산문시 한 편마다 삶의 질문 하나.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.6,
+    "adult": 0.8
+   },
+   "cautions": [],
+   "known_for": [
+    {
+     "text": "전 세계에서 널리 번역된 산문시집",
+     "url": "https://en.wikipedia.org/wiki/The_Prophet_(book)"
+    }
+   ]
+  },
+  {
+   "id": "cbeab819-5e0b-4636-a610-5a0c65be3688",
+   "appeal": "누구나 가끔 아프다. 배가 아플 때, 열이 날 때 — 몸은 어떤 신호를 보낼까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "cbeef13a-e308-4315-9de7-c4daf7d624d2",
+   "appeal": "쉿! 아기가 자고 있는데 왜 다들 이렇게 시끄러운 걸까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "cbfd255a-6562-4cb3-a363-b8e24141a627",
+   "appeal": "내 은하에 구멍이 났다고? 우주를 무대로 한 수수께끼 같은 그림책.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "cc0f9056-5bae-445f-9c8d-0e6e679572db",
+   "appeal": "윌리엄과 메리가 왕위에 오른 뒤, 혁명 이후의 잉글랜드를 어떻게 다스릴지가 시험대에 오른다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": [
+    "방언·고어 문체"
+   ]
+  },
+  {
+   "id": "cc12b793-9905-4d41-8d39-7b01e332b654",
+   "appeal": "형과 싸운 디라. 그런데 형이 나무에 갇혀 위험에 빠지자 디라는 어떻게 할까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "cc3397ee-acb1-4361-975a-b798ca1eaa33",
+   "appeal": "조애나에게는 할머니가 두 분 있다. 너무 다르지만 똑같이 조애나를 사랑한다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "cc56db72-c735-44cc-b5de-5daa991b8e97",
+   "appeal": "동그랗고 통통한 뿌리는 왜 기름 속에서 부풀어 오를까? 부엌 속 과학 이야기.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "cc700a4c-4f06-48cc-847a-f095f5418086",
+   "appeal": "오즈의 두 번째 이야기. 소년 팁은 마녀에게서 달아나 허수아비와 함께 빼앗긴 에메랄드 시를 되찾으러 나선다.",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.5,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "cc942425-6ec9-40f2-ae2b-6b223494fea4",
+   "appeal": "달 아래 홀로 술잔을 든 시인이 달과 그림자를 벗 삼아 셋이 된다 — 외로움을 놀이로 바꾸는 짧은 당시.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.5,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "cca29d05-bcb2-4597-8946-148bc93577ab",
+   "appeal": "같은 생각도 어떻게 쓰면 더 쉽게 읽힐까? 독자의 주의력을 아끼는 문장의 원리를 따지는 문체론.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "ccaff555-cc83-42b5-8fad-90df19303409",
+   "appeal": "말없이 눈물로 헤어진 연인을 몇 해 뒤 떠올리며 — 숨겨야 했던 이별의 아픔을 담은 짧은 시.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.6,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "ccbfaf49-8e7f-4254-9eee-561153d0093a",
+   "appeal": "고아원에서 같은 이름을 받은 두 소년. 이름이 같다는 사실이 훗날 상속과 살인 음모로 번진다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.6,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "cce8b20c-bf1c-423a-a835-3c19d51d2e79",
+   "appeal": "빨간 무당벌레들 사이에서 혼자 노란 라라. 남들과 같아지고 싶은 라라는 어떻게 될까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "cce9b862-b95d-4707-b5dc-c528dc2a96e7",
+   "appeal": "산 밑에 사는 고블린들이 공주를 노린다. 광부 소년 커디는 땅속에서 무엇을 엿듣게 될까?",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.5,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "ccf18683-9822-46c0-bcd7-1e3c0dec3dc6",
+   "appeal": "음식이 가득한 집, 금이 가득한 집, 그리고 마지막 집에는 무엇이 가득할까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "ccf9f083-303b-4222-be07-10d70a05635c",
+   "appeal": "생일 상에 무엇을 올릴까? 메뉴를 정하는 즐거운 고민.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "cd3c9c35-a079-41e8-b300-2e86e76f4428",
+   "appeal": "『젠다 성의 포로』 5년 뒤, 왕비의 편지 한 통이 악당 루퍼트의 손에 들어가며 왕국이 다시 흔들린다.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.7,
+    "adult": 0.6
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "cd4957cc-463c-4c15-9632-2cd961e5b902",
+   "appeal": "집에 가고 싶은 그리나는 오히려 점점 멀어진다. 무사히 돌아갈 수 있을까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "cd4eea0e-c641-4f82-8139-052c508a42ee",
+   "appeal": "애벌레는 우리 정원이 좋은데 엄마는 하나도 안 좋다. 왜일까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "cd6467b5-d4b9-4fb2-bfb1-30e01914dae5",
+   "appeal": "어린 독수리가 처음으로 혼자 날아오른다. 날개는 그를 어디로 데려갈까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "cd6abe9b-6b56-4dd8-a4d8-fa810252f0c8",
+   "appeal": "예수를 만났던 친구·적·이웃 수십 명이 저마다 기억하는 그를 증언한다. 한 사람을 여러 목소리로 그린 산문.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.4,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "cd8ccecb-079b-41aa-9591-85bd0efef3f0",
+   "appeal": "크다, 작다는 무엇과 비교하느냐에 달렸다. 크기를 재는 재미있는 방법들.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "cd8f862a-70ae-4aef-a228-7fa3557e7a7f",
+   "appeal": "강아지 룰루는 공원을 엉망으로 만드는 줄 몰랐다 — 수다쟁이 친구를 만나기 전까지는.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "cda1c762-4dfe-4538-b0e2-fb401b21c0a4",
+   "appeal": "늘 곁에 있던 누나가 아파서 함께 갈 수 없게 되자 다라는 무서워진다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "cdb8b7ae-1c7c-457e-97d0-97242be9d67c",
+   "appeal": "섬의 동식물을 돌보는 스레이 톡 앞에 낯선 일이 닥친다. 섬을 지킬 수 있을까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "cdcf50f3-4b60-4daa-a9b5-662d00efeb38",
+   "appeal": "아비가 제일 아끼는 인형이 사라졌다! 아비는 어떻게 찾을까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "cde14763-c557-4ac1-8fce-667ded9e7166",
+   "appeal": "배고픈 사자가 강아지를 잡았는데 너무 말랐다. 살찌울 때까지 기다리기로 하는데…",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "cde8ec0a-f9ee-45a1-afdc-4bd7ea265e04",
+   "appeal": "노래하는 음유시인을 동경하던 상인의 아들 프란치스코가 모든 것을 버리고 가난한 성자가 되기까지.",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.5,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "cdfcb11a-6ceb-4c72-af1d-a88fd7a12e4b",
+   "appeal": "라니가 아끼는 조개 목걸이에 무슨 일이 생길까? 학교와 친구 이야기.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "ce07a160-d96b-4f90-a70d-e106938fcf06",
+   "appeal": "라호르 거리의 고아 소년 킴이 티베트 라마와 길을 떠나는 동시에 영국 첩보전의 심부름꾼이 된다.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.6,
+    "adult": 0.7
+   },
+   "cautions": [
+    "낡은 표현",
+    "인종·민족 고정관념"
+   ],
+   "known_for": [
+    {
+     "text": "키플링의 대표 장편",
+     "url": "https://en.wikipedia.org/wiki/Kim_(novel)"
+    }
+   ]
+  },
+  {
+   "id": "ce1f4d5d-363e-42d5-b28e-c3720cdbae57",
+   "appeal": "넓은 초원을 탐험하길 좋아하는 아기 코뿔소 칸차. 너무 멀리 가면 어떻게 될까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "ce2b7271-c058-45f4-ad09-8079dd220a17",
+   "appeal": "할아버지가 '쥐돌이'라고 부르는 게 싫은 소년. 열두 띠 동물 이야기를 듣고 생각이 바뀔까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "ce6bcf80-4efd-452f-8312-db67fc7c1e53",
+   "appeal": "지도에 빈칸이던 콜로라도 강 협곡을 작은 나무배로 처음 내려간 탐험가의 기록 — 급류와 굶주림의 연속.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.6,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "ceba29b0-046e-4935-85c0-9b96b331242a",
+   "appeal": "사전 편찬자 새뮤얼 존슨의 말버릇과 재치를 곁에서 받아 적은 친구의 기록, 전기 문학의 출발점.",
+   "audience_fit": {
+    "child": 0.02,
+    "teen": 0.2,
+    "adult": 0.6
+   },
+   "cautions": [
+    "매우 긴 분량",
+    "방언·고어 문체"
+   ]
+  },
+  {
+   "id": "cee94a76-dc2a-4e2f-a5f6-24d350e1c704",
+   "appeal": "멀다는 건 얼마나 먼 걸까? 거리를 상상해 보는 그림책.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "cf09d6c8-9b0b-4559-8f8a-8eee53c1cac2",
+   "appeal": "아기 코끼리가 집에 뛰어들어 오자 엄마 아빠가 돌봐 준다. 그런데 보톰은 질투가 난다!",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "cf19e7e1-223f-4b83-80e8-fa18022ddce4",
+   "appeal": "라지아가 수영을 배운다. 물이 무서운 마음을 어떻게 이겨 낼까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "cf36ad04-19ac-4c1f-a97b-941efa0530b9",
+   "appeal": "돼지 농장집 아들 링욕에게는 다른 꿈이 있다. 그 꿈을 이룰 수 있을까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "cf37ba07-0bd7-421d-8885-60538ffceedf",
+   "appeal": "시골 할머니 댁에 가는 두 아이. 설레는 방학이 시작된다!",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "cf423dfb-c2df-4a12-92b3-f239adb2a68e",
+   "appeal": "원탁의 기사 에렉·클리제스·란슬롯·이뱅의 사랑과 모험 — 아서 왕 전설을 처음 소설로 꾸민 12세기 로맨스.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": [
+    "방언·고어 문체"
+   ]
+  },
+  {
+   "id": "cf66b82d-124a-4931-8f03-ad578cfa107d",
+   "appeal": "하늘은 왜 파랗다가 주황색이 되고 회색이 될까? 하늘 색깔의 비밀.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "cf716624-65c1-442b-b518-663cf626ae1f",
+   "appeal": "에트르타 해안의 '속 빈 바늘'에 숨은 보물을 두고 괴도 뤼팽과 소년 탐정 보트를레가 두뇌 싸움을 벌인다.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.8,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "cf7c0758-df66-4e33-b74d-b5cb33a36534",
+   "appeal": "숲을 날던 작은 반딧불이는 다른 동물들이 부럽다. 그런데 반딧불이에게만 있는 건 뭘까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "cf8900f3-07c1-4c8a-a7cf-0261b4b2c974",
+   "appeal": "물을 나눠 주는 스파우트 씨! 사람들은 매일 그 물을 어디에 쓸까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "cf8fb121-6dc1-4f3c-b47d-37d95240b554",
+   "appeal": "가난한 부부가 크리스마스 선물을 사려고 각자 가장 아끼는 것을 판다 — 그리고 마지막 반전.",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.8,
+    "adult": 0.8
+   },
+   "cautions": [],
+   "known_for": [
+    {
+     "text": "오 헨리의 대표 단편",
+     "url": "https://en.wikipedia.org/wiki/The_Gift_of_the_Magi"
+    }
+   ]
+  },
+  {
+   "id": "cf90c81c-54da-4ef9-ba16-2d5322587592",
+   "appeal": "유언장에는 무엇이 적혀 있을까? 수수께끼를 푸는 그림책.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "cf968f3e-0339-4a6c-9479-7d0e97a74079",
+   "appeal": "큰 명절 음식 준비로 바쁜 부엌에서 양지와 럭키가 놀다가 생긴 일.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "cfa00a61-edc7-4129-979f-0b2406c336e8",
+   "appeal": "생일에 우주 산책을 한다면? 굴의 특별한 우주 생일 이야기.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "cfd8fe24-53bc-47fd-871e-23e912d3b83b",
+   "appeal": "우리 몸은 늘 무언가를 말하고 있다. 내 몸의 소리에 귀 기울여 볼까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "cfe27dc0-9f28-4623-91d2-143cc09ac6ab",
+   "appeal": "전쟁에서 함께 쓰러진 아버지와 아들의 장례 행렬을 달빛 아래 지켜보는 휘트먼의 애가.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "cffb70e3-af7e-4050-bd9d-3f2453ceb54e",
+   "appeal": "저주로 몸무게를 잃은 공주는 둥둥 떠다니고, 아무것도 진지하게 여기지 못한다. 공주가 다시 땅에 닿으려면?",
+   "audience_fit": {
+    "child": 0.7,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "d003de8f-9cba-4296-8321-10b1850ae059",
+   "appeal": "봄이 오면 무엇이 달라질까? 계절의 변화를 살펴보는 그림책.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "d00baa46-25e8-4524-a74a-386314c8bdb8",
+   "appeal": "까만 깃털이 싫은 까마귀 코리아는 다른 새들처럼 알록달록해지고 싶다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "d036b1b3-fee9-41f6-8af2-61492779ae14",
+   "appeal": "나무 도둑들이 숲을 망가뜨린다. 루 아유 마닉과 친구들은 숲을 지킬 수 있을까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "d04dce88-c5c8-44ab-9ffd-d2fe376e6da4",
+   "appeal": "밤마다 쿵쿵쿵 소리를 내는 건 누구일까? 시끌벅적한 잠자리 이야기.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "d0586c2b-00f9-4154-9551-0f29143ca054",
+   "appeal": "짹짹, 똑똑 — 아기가 듣는 신기한 소리들, 너도 들리니?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  }
+ ]
+}

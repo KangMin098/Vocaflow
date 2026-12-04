@@ -1,0 +1,28 @@
+{
+  "picks": [
+    {
+      "key": "adventures of sherlock holmes|doyle",
+      "why": "홈스 단편 12편(1892) — 「빨간 머리 연맹」「얼룩 끈」 등 한 편이 한 사건으로 끝나 청소년 추리 입문에 가장 널리 쓰인다. 카탈로그 추리 인기 1위.",
+      "rights_basis": { "author": "Arthur Conan Doyle", "author_death_year": 1930, "death_year_source_url": "https://www.wikidata.org/wiki/Q35610", "license": "PD-US", "source_url": "https://standardebooks.org/ebooks/arthur-conan-doyle/the-adventures-of-sherlock-holmes", "translator": null },
+      "cautions": ["일부 편에 아편·폭력 묘사"]
+    },
+    {
+      "key": "short fiction|poe",
+      "why": "「모르그가의 살인」「도둑맞은 편지」 등 탐정소설의 원조가 담긴 포 단편집 — 짧고 긴장감이 높다.",
+      "rights_basis": { "author": "Edgar Allan Poe", "author_death_year": 1849, "death_year_source_url": "https://www.wikidata.org/wiki/Q16867", "license": "PD-US", "source_url": "https://standardebooks.org/ebooks/edgar-allan-poe/short-fiction", "translator": null },
+      "cautions": ["공포·잔혹 묘사가 있는 편이 섞여 있다", "19세기 어휘가 어렵다"]
+    },
+    {
+      "key": "memoirs of sherlock holmes|doyle",
+      "why": "홈스 단편 두 번째 모음(1894) — 「실버 블레이즈」「마지막 사건」 등, 첫 권에 이어 읽기 좋은 단편 사건집.",
+      "rights_basis": { "author": "Arthur Conan Doyle", "author_death_year": 1930, "death_year_source_url": "https://www.wikidata.org/wiki/Q35610", "license": "PD-US", "source_url": "https://standardebooks.org/ebooks/arthur-conan-doyle/the-memoirs-of-sherlock-holmes", "translator": null },
+      "cautions": ["「마지막 사건」에서 주인공의 죽음이 그려진다"]
+    }
+  ],
+  "runners_up": [
+    { "key": "hound of the baskervilles|doyle", "title": "The Hound of the Baskervilles", "reason": "장편 — 이번 주문은 단편" },
+    { "key": "return of sherlock holmes|doyle", "title": "The Return of Sherlock Holmes", "reason": "앞 두 단편집 뒤에 읽는 편이 낫다" }
+  ],
+  "overrode_rank": true,
+  "override_reason": "3위 「바스커빌가의 개」는 장편이라 단편 주문에서 뺐다"
+}

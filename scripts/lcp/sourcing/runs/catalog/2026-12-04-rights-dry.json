@@ -1,0 +1,63 @@
+{
+  "at": "2026-12-04T03:14:10.646Z",
+  "commit": false,
+  "rows": 1870,
+  "changed": 1870,
+  "written": 0,
+  "total": {
+    "pass": 255,
+    "hold": 1601,
+    "reject": 14
+  },
+  "by_source": {
+    "standard_ebooks": {
+      "pass": 0,
+      "hold": 1450,
+      "reject": 0
+    },
+    "librivox": {
+      "pass": 229,
+      "hold": 107,
+      "reject": 14
+    },
+    "gutenberg": {
+      "pass": 4,
+      "hold": 30,
+      "reject": 0
+    },
+    "pressbooks": {
+      "pass": 0,
+      "hold": 4,
+      "reject": 0
+    },
+    "storyweaver": {
+      "pass": 22,
+      "hold": 0,
+      "reject": 0
+    },
+    "wikibooks": {
+      "pass": 0,
+      "hold": 8,
+      "reject": 0
+    },
+    "simple_wikipedia": {
+      "pass": 0,
+      "hold": 1,
+      "reject": 0
+    },
+    "lit2go": {
+      "pass": 0,
+      "hold": 1,
+      "reject": 0
+    }
+  },
+  "reasons": {
+    "hold: 한국: 저자… 사망연도 모름": 1553,
+    "hold: 한국: 번역자… 사망연도 모름": 294,
+    "hold: 번역서인데 번역자 불명": 51,
+    "reject: 한국: 저자 사망 … — 사후 70년 미경과": 14,
+    "hold: 소스… 라이선스가 책마다 다름 — 개별 확인 전 판정 보류": 4,
+    "hold: CC BY-SA — 동일조건 전파…": 9,
+    "hold: 한국: 저자…) 사망연도 모름": 8
+  }
+}

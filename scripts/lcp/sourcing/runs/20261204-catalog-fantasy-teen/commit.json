@@ -1,0 +1,37 @@
+{
+  "committed_at": "2026-12-04T04:56:19.918Z",
+  "seed": [
+    {
+      "source": "standard_ebooks",
+      "inserted": 0,
+      "skipped": 3,
+      "insertedIds": []
+    }
+  ],
+  "books": [
+    {
+      "key": "gods of mars|burroughs",
+      "title": "The Gods of Mars",
+      "source": "standard_ebooks",
+      "source_id": "edgar-rice-burroughs/the-gods-of-mars",
+      "book_id": "d104b853-f1ea-4538-ae42-843bf766e75d",
+      "state": "신규"
+    },
+    {
+      "key": "princess and curdie|macdonald",
+      "title": "The Princess and Curdie",
+      "source": "standard_ebooks",
+      "source_id": "george-macdonald/the-princess-and-curdie",
+      "book_id": "2e7d6d4f-20ca-4af3-a553-510dc4a475f1",
+      "state": "신규"
+    },
+    {
+      "key": "short fiction|macdonald",
+      "title": "Short Fiction",
+      "source": "standard_ebooks",
+      "source_id": "george-macdonald/short-fiction",
+      "book_id": "4f9de355-ad20-4558-8d2d-f00662950545",
+      "state": "신규"
+    }
+  ]
+}

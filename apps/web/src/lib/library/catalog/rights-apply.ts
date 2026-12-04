@@ -1,0 +1,138 @@
+// apps/web/src/lib/library/catalog/rights-apply.ts
+//
+// catalog rights — library_seed_catalog 행마다 rightsVerdict 를 미리 돌려 curation_meta.rights 를 만든다.
+// 순수 함수(DB·네트워크·시계 없음 — now 주입). 실행기: scripts/lcp/sourcing/catalog/rights.mjs
+//
+// 입력 근거:
+//   - 라이선스: curation_meta.license(행 표기) → 없으면 소스 정책 SOURCE_LICENSE. 책마다 다른 소스(pressbooks 등)
+//     인데 행 표기도 없으면 reject 가 아니라 hold(개별 확인 대기).
+//   - 저자 사망연도: author_death_year 열(사망연도 드레인 scripts/lcp/death-year --table seed_catalog 가 채운다).
+//   - 번역자: curation_meta.death_year_evidence.translators(드레인 근거) → 없으면 SE 경로 기여자 조각(사망연도 미상).
+//   - 번역 여부: classifyTranslationRights(packages/library-pipeline) — 번역 신호가 있으면 번역자 규칙 적용.
+// 카탈로그 사전 판정의 기준 요청은 가장 엄격한 기본값(KR·US 시장, 상업·변경 이용, BY-SA 불허)이다.
+
+import { classifyTranslationRights } from '@vocaflow/library-pipeline/translation-rights'
+import { SOURCE_LICENSE, seTranslators } from '../sourcing/plan'
+import type { AnySeedSource } from '../seed-fetchers/types'
+import type { SourcingRights } from '../sourcing/request'
+import { rightsVerdict } from '../sourcing/rights'
+import { sameJson, withMetaKey, type CatalogCurationMeta, type CatalogRights } from './contract'
+
+export const CATALOG_RIGHTS_BASIS: SourcingRights = {
+  market: ['KR', 'US'],
+  commercial: true,
+  derivatives: true,
+  allowShareAlike: false,
+}
+
+export const DEATH_YEAR_EVIDENCE_KEY = 'death_year_evidence'
+
+export interface CatalogRightsRow {
+  source: string
+  source_id: string | null
+  author: string | null
+  author_death_year: number | null
+  published_year: number | null
+  source_url: string | null
+  curation_meta: CatalogCurationMeta | null
+}
+
+interface EvidencePerson {
+  name?: string
+  death_year?: number | null
+  evidence?: string[]
+}
+interface DeathYearEvidence {
+  author?: { evidence?: string[]; persons?: EvidencePerson[] }
+  translators?: EvidencePerson[]
+  translator_death_year?: number | null
+}
+
+function readEvidence(meta: CatalogCurationMeta | null): DeathYearEvidence | null {
+  const ev = meta?.[DEATH_YEAR_EVIDENCE_KEY]
+  return ev && typeof ev === 'object' ? (ev as DeathYearEvidence) : null
+}
+
+function rowLicense(row: CatalogRightsRow): string | null {
+  const own = row.curation_meta?.['license']
+  if (typeof own === 'string' && own.trim()) return own
+  return (SOURCE_LICENSE as Record<string, string | null | undefined>)[row.source] ?? null
+}
+
+/** 행 하나의 사전 권리 판정. decided_at 은 now. */
+export function computeCatalogRights(row: CatalogRightsRow, now: Date): CatalogRights {
+  const ev = readEvidence(row.curation_meta)
+  const evidenceUrls = new Set<string>()
+  if (row.source_url) evidenceUrls.add(row.source_url)
+  for (const p of ev?.author?.persons ?? []) for (const u of p.evidence ?? []) evidenceUrls.add(u)
+  for (const t of ev?.translators ?? []) for (const u of t.evidence ?? []) evidenceUrls.add(u)
+
+  const license = rowLicense(row)
+  if (license == null) {
+    return {
+      us: 'unknown',
+      kr: 'unknown',
+      commercial: null,
+      derivatives: null,
+      verdict: 'hold',
+      reasons: [`소스(${row.source}) 라이선스가 책마다 다름 — 개별 확인 전 판정 보류`],
+      evidence_urls: [...evidenceUrls],
+      author_death_year: row.author_death_year,
+      decided_at: now.toISOString(),
+    }
+  }
+
+  const translators = ev?.translators?.length
+    ? ev.translators.map((t) => ({ name: t.name ?? 'unknown', death_year: t.death_year ?? null }))
+    : seTranslators({ source: row.source as AnySeedSource, source_id: row.source_id ?? '' })
+  const translated =
+    classifyTranslationRights(
+      {
+        source: row.source,
+        source_id: row.source_id,
+        author: row.author,
+        translators: translators.map((t) => t.name),
+        curation_metadata: row.curation_meta,
+      },
+      now.getUTCFullYear(),
+    ).status !== 'original'
+
+  const v = rightsVerdict(
+    {
+      license,
+      author: row.author ? { name: row.author, deathYear: row.author_death_year } : null,
+      translated,
+      translators: translators.map((t) => ({ name: t.name, deathYear: t.death_year })),
+      publishedYear: row.published_year,
+    },
+    CATALOG_RIGHTS_BASIS,
+    now,
+  )
+  const known = translators.filter((t) => t.death_year != null)
+  const out: CatalogRights = {
+    us: v.us,
+    kr: v.kr,
+    commercial: v.commercial,
+    derivatives: v.derivatives,
+    verdict: v.verdict,
+    reasons: v.reasons,
+    evidence_urls: [...evidenceUrls],
+    author_death_year: row.author_death_year,
+    decided_at: now.toISOString(),
+  }
+  if (translated) {
+    out.translator_death_year =
+      translators.length > 0 && known.length === translators.length ? Math.max(...known.map((t) => t.death_year as number)) : null
+  }
+  return out
+}
+
+/**
+ * 재실행 판정 — 바뀐 게 없으면 null(쓰지 않는다). decided_at 만 다르면 같은 것으로 보고 옛 값을 유지한다.
+ * 바뀌었으면 rights 키 하나만 바꾼 새 curation_meta.
+ */
+export function applyCatalogRights(meta: CatalogCurationMeta | null, next: CatalogRights): CatalogCurationMeta | null {
+  const prev = meta?.rights
+  if (prev && sameJson({ ...prev, decided_at: '' }, { ...next, decided_at: '' })) return null
+  return withMetaKey(meta, 'rights', next)
+}

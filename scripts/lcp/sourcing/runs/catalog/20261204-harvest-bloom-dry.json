@@ -1,0 +1,27 @@
+{
+  "at": "2026-12-04T03:25:17.328Z",
+  "commit": false,
+  "argv": [
+    "--source",
+    "bloom"
+  ],
+  "summary": [
+    {
+      "source": "bloom",
+      "fetched": 0,
+      "kept": 0,
+      "filtered": {},
+      "nonBookSamples": [],
+      "scopes": {},
+      "errors": [
+        "bloom:all: BLOOM_API_KEY 미설정 — Bloom 대량 카탈로그는 OPDS 키 필요(admin@bloomlibrary.org)"
+      ],
+      "inserted": 0,
+      "updated": 0,
+      "same": 0,
+      "changedCols": {},
+      "dead": true,
+      "mode": ""
+    }
+  ]
+}
