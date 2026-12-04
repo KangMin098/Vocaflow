@@ -2435,6 +2435,49 @@
           "imagePosition": "center"
         }
       ]
+    },
+    {
+      "chapter": 53,
+      "sourceHash": "84c245bc921c00dfd71e9c71f3dfa608400723215de10c1da2394779e1647af6",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 1,
+          "start": 141,
+          "end": 3686,
+          "clue": "advanced some steps into the room",
+          "alt": "병상에서 호소하는 밀라디를 향해 펠턴이 다가온다.",
+          "imageBase": "/reading-illustrations/the-three-musketeers-film-2023/ch53-p01",
+          "imagePosition": "center"
+        },
+        {
+          "number": 2,
+          "start": 3688,
+          "end": 7242,
+          "clue": "pointing to the manual with her finger but without touching it",
+          "alt": "밀라디가 책에 손을 대지 않은 채 가리킨다.",
+          "imageBase": "/reading-illustrations/the-three-musketeers-film-2023/ch53-p02",
+          "imagePosition": "center"
+        },
+        {
+          "number": 3,
+          "start": 7244,
+          "end": 10783,
+          "clue": "Felton made a sign that she should not be disturbed",
+          "alt": "기도하는 밀라디를 방해하지 말라는 펠턴.",
+          "imageBase": "/reading-illustrations/the-three-musketeers-film-2023/ch53-p03",
+          "imagePosition": "center"
+        },
+        {
+          "number": 4,
+          "start": 10785,
+          "end": 14232,
+          "clue": "He opened the door quickly",
+          "alt": "노랫소리를 듣고 문을 연 펠턴이 밀라디를 바라본다.",
+          "imageBase": "/reading-illustrations/the-three-musketeers-film-2023/ch53-p04",
+          "imagePosition": "center"
+        }
+      ]
     }
   ]
 }
