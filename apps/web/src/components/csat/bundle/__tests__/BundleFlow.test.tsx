@@ -372,6 +372,9 @@ describe('원문 곁판', () => {
     await until('bundle-item-0')
     expect(q('judge-paper-pick')).not.toBeNull()
     expect(q('judge-sentence-0')).toBeNull()
+    // 원문이 주 영역(먼저 · 넓은 쪽), 답 · 확신이 곁
+    expect(q('bundle-with-paper')!.dataset.layout).toBe('paper-main')
+    expect(q('bundle-with-paper')!.firstElementChild!.getAttribute('data-testid')).toBe('bundle-paper')
   })
 })
 

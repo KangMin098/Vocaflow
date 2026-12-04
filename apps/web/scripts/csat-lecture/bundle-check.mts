@@ -29,11 +29,11 @@ const LECTURE = path.resolve(`src/lib/csat/bundles/${BUNDLE}.lecture.json`)
 const BUNDLE_JSON = path.resolve(`src/lib/csat/bundles/${BUNDLE}.json`)
 const ATLAS = path.resolve('src/lib/csat/trap-atlas.json')
 
-type Short = { r: LectureRole; t: string; p?: number; s: (string | { en: string })[] }
+type Short = { r: LectureRole; t: string; p?: number; s: (string | { en: string } | { to: string })[]; tip?: boolean }
 type Pause = { after: string; ask: 'pick-sentence' | 'pick-option'; prompt: string; options?: string[]; accept: number | number[] }
-type Frag = { cues: Short[]; pauses?: Pause[] }
+type Frag = { cues: Short[]; pauses?: Pause[]; punch?: string }
 type ItemFrags = { open?: Frag; transform?: Frag; lures?: Record<string, { long?: Frag; short?: Frag }> }
-type LectureFile = { bundle: string; spec: string; items: Record<string, ItemFrags>; contrast?: Frag }
+type LectureFile = { bundle: string; spec: string; refrain?: string; items: Record<string, ItemFrags>; contrast?: Frag }
 type ChunkItem = {
   id: string
   answer: number | null
@@ -68,7 +68,7 @@ const lec = JSON.parse(fs.readFileSync(LECTURE, 'utf8')) as LectureFile
 const chunk = JSON.parse(fs.readFileSync(CHUNK, 'utf8')) as { items: ChunkItem[] }
 const byId = new Map(chunk.items.map((i) => [i.id, i]))
 const clean = (s: string | null | undefined) => (s ?? '').trim()
-const ignored = (code: string) => IGNORED.has(code) || (lec.spec === 'v2' && IGNORED_V2.has(code))
+const ignored = (code: string) => IGNORED.has(code) || ((lec.spec === 'v2' || lec.spec === 'v2.1' || lec.spec === 'v2.2') && IGNORED_V2.has(code)) || (lec.spec === 'v2.2' && (code === 'cue-long' || code === 'sentence-long'))
 
 // ── 함정 이름 고정 어휘 ─────────────────────────────────────────────────────
 const CORE_TRAPS = ['어휘 함정', '반대 진술', '무관', '부분 사실', '지문 밖 상식', '주체 역전', '범위 과대', '범위 과소', '인과 역전']
@@ -106,27 +106,137 @@ function trapVocabIssues(ko: string, analysisLabel: string | undefined): string[
   return out
 }
 
+const splitBreaks = (s: string) => s.split('//').map((x) => x.trim()).filter(Boolean)
+const BREAK_SEC = 0.5
+const breaksOf = (f: Frag) => f.cues.reduce((n, c) => n + c.s.reduce((m, x) => m + (typeof x === 'string' ? x.split('//').length - 1 : 0), 0), 0)
+
+// ── 규격 v2.1 전달 층 검사(SPEC_V2 §5) ─────────────────────────────────
+const V21 = lec.spec === 'v2.1'
+/** 문장 목록 — 한국어는 . ? ! 로 끊고(쉼 // 도 끊음), 영어 조각은 그 자리의 한 덩어리 */
+function sentencesOf(f: Frag): string[] {
+  const out: string[] = []
+  for (const c of f.cues)
+    for (const x of c.s) {
+      if (typeof x !== 'string') {
+        if ('en' in x) out.push(x.en)
+        continue
+      }
+      for (const part of splitBreaks(x)) out.push(...(part.match(/[^.?!]+[.?!]*/g) ?? []).map((s) => s.trim()).filter(Boolean))
+    }
+  return out
+}
+/** 음절 — 한글 음절 · 숫자 한 자씩, 영어 낱말은 두 음절로 친다 */
+const syllables = (s: string) => (s.match(/[가-힣0-9]/g)?.length ?? 0) + 2 * (s.match(/[A-Za-z]+(?:'[a-z]+)?/g)?.length ?? 0)
+const BELITTLE = [/이걸\s*틀려/, /이것도\s*몰라/, /쉬운\s*문제/, /당연히\s*맞혀야/, /틀리면\s*안\s*돼/]
+const flatS = (s: string) => s.replace(/\s+/g, '')
+function v21Issues(label: string, kind: string, f: Frag, refrainHere: boolean): string[] {
+  const out: string[] = []
+  const sents = sentencesOf(f)
+  const refrain = lec.refrain ? sentencesOf({ cues: [{ r: 'wrapup', t: 'procedure', s: [lec.refrain] }] }) : []
+  let body = sents
+  if (refrainHere) {
+    if (!refrain.length) out.push('후렴(refrain)이 정해지지 않았다')
+    else if (flatS(sents.slice(-refrain.length).join(' ')) !== flatS(refrain.join(' '))) out.push('후렴이 조각 끝에 글자 그대로 없다')
+    else body = sents.slice(0, -refrain.length)
+  }
+  if (!f.punch) out.push('한 방(punch)이 없다')
+  else {
+    if (flatS(body.at(-1) ?? '') !== flatS(f.punch)) out.push(`마지막 문장(「${body.at(-1) ?? ''}」)이 한 방이 아니다`)
+    const n = syllables(f.punch)
+    if (n > 16) out.push(`한 방 ${n}음절 — 12음절 안팎`)
+  }
+  const ko = sents.filter((s) => /[가-힣]/.test(s))
+  const avg = ko.length ? ko.reduce((a, s) => a + syllables(s), 0) / ko.length : 0
+  if (avg > 15) out.push(`평균 문장 ${avg.toFixed(1)}음절 — 15 이하`)
+  const asks = sents.filter((s) => s.endsWith('?')).length
+  if (asks > 2) out.push(`되묻기 ${asks}회 — 조각당 2회까지`)
+  f.cues.forEach((c, i) => {
+    if (!c.tip) return
+    const here = [c, f.cues[i + 1]].filter(Boolean).some((x) => x!.s.some((y) => typeof y === 'string' && y.includes('단,')))
+    if (!here) out.push(`c${i + 1} 요령 문장 뒤에 「단,」이 없다`)
+  })
+  if (kind === 'contrast' && !sents.some((s) => s.includes('단,'))) out.push('대조 조각에 요령의 조건(「단,」)이 없다')
+  const all = sents.join(' ')
+  for (const re of BELITTLE) if (re.test(all)) out.push(`깎아내리는 말(${re.source})`)
+  return out.map((m) => `${label}: v2.1 ${m}`)
+}
+
+// ── 규격 v2.2 전달 층 검사(SPEC_V2 §5 · 지시문 4B §5) ─────────────────
+const V22 = lec.spec === 'v2.2'
+/** v2.2 길이(4B §3) — 쉼 포함 초 */
+const RANGE_V22: Record<string, [number, number]> = {
+  open: [30, 45], transform: [50, 75], 'lure-long': [40, 60], 'lure-short': [12, 20], contrast: [60, 90],
+}
+const CUE_SEC_V22 = 35
+const SENT_V22 = 45
+/** 요령 뒤 조건 문장 표지 */
+const CONDITION = /단,|근데|다만|그게 항상|항상 되느냐|경우에는|그럴 땐|그럴 때/
+/** 금지 낱말 — 실존 강사 · 채널 · 구호 · 단정 예측 · 수치 과장 */
+const BANNED_V22 = [/김지영/, /영어는\s*V/, /V\s*김/, /무조건/, /\d+\s*%/, /퍼센트/, /프로\s*(?:나와|맞)/]
+function v22Issues(label: string, kind: string, f: Frag, refrainHere: boolean): string[] {
+  const out: string[] = []
+  const sents = sentencesOf(f)
+  if (refrainHere) {
+    const refrain = lec.refrain ? sentencesOf({ cues: [{ r: 'wrapup', t: 'procedure', s: [lec.refrain] }] }) : []
+    if (!refrain.length) out.push('후렴(refrain)이 정해지지 않았다')
+    else if (flatS(sents.slice(-refrain.length).join(' ')) !== flatS(refrain.join(' '))) out.push('후렴이 조각 끝에 글자 그대로 없다')
+  }
+  const asks = sents.filter((s) => s.endsWith('?')).length
+  const [lo, hi] = kind === 'lure-short' ? [1, 3] : [3, 5]
+  if (asks < lo || asks > hi) out.push(`되묻기 ${asks}회 — ${lo}~${hi}`)
+  const all = sents.join(' ')
+  if (kind === 'lure-long') {
+    if (!/「[^」]+」/.test(all)) out.push('속말 인용(「 」)이 없다')
+    if (!all.includes('출제자')) out.push('출제자 호명이 없다')
+  }
+  const plead = (all.match(/제발|진짜/g) ?? []).length
+  if (plead > 1) out.push(`「제발」「진짜」 ${plead}회 — 조각당 1회까지`)
+  f.cues.forEach((c, i) => {
+    if (!c.tip) return
+    const here = [c, f.cues[i + 1]].filter(Boolean).some((x) => x!.s.some((y) => typeof y === 'string' && CONDITION.test(y)))
+    if (!here) out.push(`c${i + 1} 요령 뒤 조건 문장이 없다`)
+  })
+  if (kind === 'contrast' && !CONDITION.test(all)) out.push('대조 조각에 요령의 조건 문장이 없다')
+  for (const s of sents) if (/[가-힣]/.test(s) && syllables(s) > SENT_V22) out.push(`한 문장 ${syllables(s)}음절 — ${SENT_V22} 초과`)
+  for (const re of [...BELITTLE, ...BANNED_V22]) if (re.test(all)) out.push(`금지 낱말(${re.source})`)
+  return out.map((m) => `${label}: v2.2 ${m}`)
+}
+
 const problems: string[] = []
 const lines: string[] = []
 let anyKoAddress = false
 
 function expand(id: string, f: Frag, sentenceCount: number) {
   const raw: string[] = []
-  const cues: LectureCue[] = f.cues.map((c, i) => {
-    const segs: LectureSegment[] = c.s.map((x) => (typeof x === 'string' ? { lang: 'ko-KR' as const, text: x } : { lang: 'en-US' as const, text: x.en }))
-    for (const g of segs) if (g.lang === 'ko-KR') for (const m of rawNumeralIssues(g.text)) raw.push(`c${i + 1} raw-numeral ${m}`)
-    return {
-      id: `c${i + 1}`,
-      order: i + 1,
-      role: c.r,
-      target: c.t.startsWith('sentence:') ? { kind: 'anchor', id: c.t } : { kind: 'analysis', id: c.t },
-      segments: speakSegments(segs),
-      est_sec: 0,
-      pause_after_ms: c.p ?? DEFAULT_PAUSE[c.r] ?? 500,
+  // 큐 안 시점 표시({ to }) 자리에서 나눈다 — load.ts splitAtMarks 와 같은 규칙
+  const cues: LectureCue[] = []
+  const rawOf: number[] = []
+  f.cues.forEach((c, i) => {
+    const pieces: { t: string; segs: LectureSegment[] }[] = [{ t: c.t, segs: [] }]
+    for (const x of c.s) {
+      if (typeof x === 'string') pieces.at(-1)!.segs.push(...splitBreaks(x).map((text) => ({ lang: 'ko-KR' as const, text })))
+      else if ('en' in x) pieces.at(-1)!.segs.push({ lang: 'en-US', text: x.en })
+      else if (pieces.at(-1)!.segs.length) pieces.push({ t: x.to, segs: [] })
+      else pieces.at(-1)!.t = x.to
     }
+    const ps = pieces.filter((p) => p.segs.length)
+    ps.forEach((p, j) => {
+      for (const g of p.segs) if (g.lang === 'ko-KR') for (const m of rawNumeralIssues(g.text)) raw.push(`c${i + 1} raw-numeral ${m}`)
+      const n = cues.length + 1
+      cues.push({
+        id: `c${n}`,
+        order: n,
+        role: c.r,
+        target: p.t.startsWith('sentence:') ? { kind: 'anchor', id: p.t } : { kind: 'analysis', id: p.t },
+        segments: speakSegments(p.segs),
+        est_sec: 0,
+        pause_after_ms: j < ps.length - 1 ? 0 : c.p ?? DEFAULT_PAUSE[c.r] ?? 500,
+      })
+      rawOf.push(i)
+    })
   })
   const lecture: Lecture = withComputedTimes({ item_id: id, version: 1, total_sec_est: 0, generated_by: 'bundle-check', rubric_score: 0, cues: withFocus(cues, sentenceCount) })
-  return { lecture, raw }
+  return { lecture, raw, rawOf }
 }
 
 function ctxFor(it: ChunkItem) {
@@ -163,15 +273,25 @@ function check(label: string, kind: string, f: Frag | undefined, ctxItems: Chunk
     ctx.analysisTexts.push(...e.analysisTexts)
     ctx.sourceTexts.push(...e.sourceTexts)
   }
-  const { lecture, raw } = expand(base.id, f, base.targets.useMap ? base.targets.anchor.length : 0)
+  const { lecture, raw, rawOf } = expand(base.id, f, base.targets.useMap ? base.targets.anchor.length : 0)
   const v = validateLecture(lecture, ctx)
   for (const r of raw) problems.push(`${label}: ${r}`)
-  for (const i of v.issues) if (!ignored(i.code)) problems.push(`${label}: ${i.code}${i.cue ? ` ${i.cue}` : ''} — ${i.msg}`)
+  // 큐 안 시점 표시로 나뉜 앞 조각은 쉼 0 이 정상이다(load.ts 와 같다)
+  const splitIds = new Set(lecture.cues.filter((c, k) => rawOf[k] === rawOf[k + 1]).map((c) => c.id))
+  for (const i of v.issues) if (!ignored(i.code) && !(i.code === 'pause' && i.cue && splitIds.has(i.cue))) problems.push(`${label}: ${i.code}${i.cue ? ` ${i.cue}` : ''} — ${i.msg}`)
   for (const c of f.cues) if (!ROLE_OF[kind].includes(c.r)) problems.push(`${label}: 역할 ${c.r} 은 ${kind} 조각에 맞지 않는다`)
   if (kind === 'contrast') for (const c of f.cues) if (c.t !== 'procedure') problems.push(`${label}: contrast 타깃은 procedure 여야 한다 (${c.t})`)
   const ko = lecture.cues.flatMap((c) => c.segments.filter((g) => g.lang === 'ko-KR').map((g) => g.text)).join(' ')
   if (ko.includes('여러분')) anyKoAddress = true
   if (kind.startsWith('lure')) for (const m of trapVocabIssues(ko, trapLabel)) problems.push(`${label}: ${m}`)
+  if (V21) problems.push(...v21Issues(label, kind, f, kind === 'contrast' || kind === 'transform'))
+  if (V22) {
+    problems.push(...v22Issues(label, kind, f, kind === 'contrast' || kind === 'transform'))
+    // 원 큐 하나 35초까지(나뉜 큐 합)
+    const per = new Map<number, number>()
+    lecture.cues.forEach((c, k) => per.set(rawOf[k], (per.get(rawOf[k]) ?? 0) + estimateSec(c.segments)))
+    for (const [i, s] of per) if (s > CUE_SEC_V22) problems.push(`${label}: v2.2 c${i + 1} ${s.toFixed(1)}초 — ${CUE_SEC_V22}초 초과`)
+  }
   if (kind === 'contrast' && /번째\s*문장|첫\s*문장/.test(ko)) problems.push(`${label}: contrast 에 문장 번호(문항 사실)가 있다`)
   if (kind === 'open') {
     if (/정답/.test(ko)) problems.push(`${label}: 여는 말이 「정답」을 말한다`)
@@ -182,10 +302,10 @@ function check(label: string, kind: string, f: Frag | undefined, ctxItems: Chunk
   const pauses = f.pauses ?? []
   if (pauses.length && kind !== 'open' && kind !== 'transform') problems.push(`${label}: 멈춤은 open · transform 에만`)
   if (pauses.length > 1) problems.push(`${label}: 멈춤 ${pauses.length}개 — 하나까지`)
-  const ids = new Set(lecture.cues.map((c) => c.id))
+  const ids = new Set(f.cues.map((_, i) => `c${i + 1}`))
   const n = base.source.sentences.length
   for (const p of pauses) {
-    if (!ids.has(p.after) || p.after === lecture.cues.at(-1)?.id) problems.push(`${label}: 멈춤 after ${p.after} 가 큐 사이가 아니다`)
+    if (!ids.has(p.after) || p.after === `c${f.cues.length}`) problems.push(`${label}: 멈춤 after ${p.after} 가 큐 사이가 아니다`)
     if (p.ask === 'pick-sentence') {
       const acc = Array.isArray(p.accept) ? p.accept : [p.accept]
       if (!acc.length || acc.some((k) => !Number.isInteger(k) || k < 0 || k >= n)) problems.push(`${label}: pick-sentence accept 범위 밖 (0~${n - 1})`)
@@ -195,8 +315,8 @@ function check(label: string, kind: string, f: Frag | undefined, ctxItems: Chunk
     } else problems.push(`${label}: 모르는 멈춤 ${String((p as { ask: string }).ask)}`)
   }
   // 길이 — 쉼 포함
-  const sec = Math.round((lecture.cues.reduce((a, c) => a + estimateSec(c.segments), 0) + lecture.cues.reduce((a, c) => a + c.pause_after_ms, 0) / 1000) * 10) / 10
-  const [lo, hi] = RANGE[kind]
+  const sec = Math.round((lecture.cues.reduce((a, c) => a + estimateSec(c.segments), 0) + lecture.cues.reduce((a, c) => a + c.pause_after_ms, 0) / 1000 + breaksOf(f) * BREAK_SEC) * 10) / 10
+  const [lo, hi] = (V22 ? RANGE_V22 : RANGE)[kind]
   if (sec < lo || sec > hi) problems.push(`${label}: ${sec}초 — ${lo}~${hi} 밖`)
   lines.push(`${label.padEnd(28)} ${String(sec).padStart(5)}초 · 큐 ${f.cues.length}`)
 }

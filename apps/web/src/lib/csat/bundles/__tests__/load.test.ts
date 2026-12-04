@@ -82,3 +82,28 @@ describe('과제 판정 · 강의 조각 공개 범위', () => {
     expect(parts[1].pause).toBeNull()
   })
 })
+
+describe('큐 안 시점 표시(규격 v2.2)', () => {
+  const f = {
+    cues: [
+      { r: 'evidence' as const, t: 'sentence:1', s: ['앞부분 배경이죠? // 배경.', { to: 'sentence:6' }, '여기 여섯 번째 문장.', { en: 'Therefore' }] },
+      { r: 'evidence' as const, t: 'sentence:6', s: ['그래서 이 번.'] },
+    ],
+    pauses: [{ after: 'c1', ask: 'pick-sentence' as const, prompt: '어디?', accept: 6 }],
+  }
+  const parts = fragmentParts(f, true)
+  const cues = parts.flatMap((p) => p.cues)
+
+  it('표시 자리에서 큐가 나뉘고 타깃이 바뀐다(나뉜 사이 쉼 0)', () => {
+    expect(cues.map((c) => c.target.id)).toEqual(['sentence:1', 'sentence:6', 'sentence:6'])
+    expect(cues[0].pause_after_ms).toBe(0)
+    expect(cues[1].pause_after_ms).toBeGreaterThan(0)
+  })
+  it('멈춤 after 는 원 큐의 마지막 조각 뒤에 걸린다', () => {
+    expect(parts[0].cues).toHaveLength(2)
+    expect(parts[0].pause?.after).toBe('c1')
+  })
+  it('쉼 // 은 토막으로 나뉜다', () => {
+    expect(cues[0].segments.filter((s) => s.lang === 'ko-KR').length).toBeGreaterThanOrEqual(2)
+  })
+})

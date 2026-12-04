@@ -24,11 +24,17 @@ import purpose01Lecture from './purpose-01.lecture.json'
 
 // ── 강의 조각 원본(규격 v2 §4) ───────────────────────────────────────
 
-export interface ShortCue { r: LectureRole; t: string; p?: number; s: (string | { en: string })[] }
-export interface RawFragment { cues: ShortCue[]; pauses?: FragmentPause[] }
+/** 약식 큐 — 한국어 문자열 안의 ` // ` 는 짧은 쉼(약 500ms, TTS 에서는 SSML break). tip = 요령 문장(규격 v2.1 ⑧ — 이 큐나 다음 큐에 「단,」) */
+/** `{ to: 'sentence:k' }` = 큐 안 시점 표시(규격 v2.2 §3) — 그 자리부터 화면 타깃이 바뀐다(엔진에는 쉼 0 의 큐로 나뉘어 간다) */
+export type CueSeg = string | { en: string } | { to: string }
+export interface ShortCue { r: LectureRole; t: string; p?: number; s: CueSeg[]; tip?: boolean }
+/** punch = 조각의 한 방(규격 v2.1 ① — 조각 마지막 문장, 후렴이 붙는 조각은 후렴 바로 앞 문장) */
+export interface RawFragment { cues: ShortCue[]; pauses?: FragmentPause[]; punch?: string }
 export interface BundleLectureData {
   bundle: string
   spec: string
+  /** 묶음 후렴(규격 v2.1 ⑦) — 공부 문항 transform 끝 · contrast 끝에 글자 그대로 */
+  refrain?: string
   items: Record<string, { open?: RawFragment; transform?: RawFragment; lures?: Record<string, { long?: RawFragment; short?: RawFragment }> }>
   contrast?: RawFragment
 }
@@ -133,21 +139,45 @@ export async function hasAnswerExposure(db: SupabaseClient, userId: string, item
 
 // ── 강의 조각 ────────────────────────────────────────────────────────
 
+/** ` // ` 쉼 표시 — 화면 음성(브라우저)은 토막을 나눠 읽는다(토막 사이 짧은 틈). 서버 TTS 는 같은 자리에 SSML break */
+export function splitBreaks(text: string): string[] {
+  return text.split('//').map((x) => x.trim()).filter(Boolean)
+}
+
 const DEFAULT_PAUSE: Partial<Record<LectureRole, number>> = { intro: 500, evidence: 800, eliminate: 400, trap: 600, wrapup: 900 }
 
 /** 약식 큐 → 엔진 큐(id c1…) · 멈춤 자리에서 토막을 나눈다. reveal=false 면 멈춤의 accept 를 지운다 */
+/** 큐 하나를 시점 표시 자리에서 나눈다 — [타깃, 토막들][] (표시가 없으면 한 덩어리) */
+export function splitAtMarks(c: ShortCue): { t: string; segs: LectureSegment[] }[] {
+  const out: { t: string; segs: LectureSegment[] }[] = [{ t: c.t, segs: [] }]
+  for (const x of c.s) {
+    if (typeof x === 'string') out.at(-1)!.segs.push(...splitBreaks(x).map((text) => ({ lang: 'ko-KR' as const, text })))
+    else if ('en' in x) out.at(-1)!.segs.push({ lang: 'en-US', text: x.en })
+    else if (out.at(-1)!.segs.length) out.push({ t: x.to, segs: [] })
+    else out.at(-1)!.t = x.to
+  }
+  return out.filter((p) => p.segs.length)
+}
+
 export function fragmentParts(f: RawFragment, reveal: boolean, idPrefix = ''): FragmentPart[] {
-  const cues: LectureCue[] = f.cues.map((c, i) => {
-    const segs: LectureSegment[] = c.s.map((x) => (typeof x === 'string' ? { lang: 'ko-KR' as const, text: x } : { lang: 'en-US' as const, text: x.en }))
-    return {
-      id: `${idPrefix}c${i + 1}`,
-      order: i + 1,
-      role: c.r,
-      target: c.t.startsWith('sentence:') ? { kind: 'anchor' as const, id: c.t } : { kind: 'analysis' as const, id: c.t },
-      segments: speakSegments(segs),
-      est_sec: 0,
-      pause_after_ms: c.p ?? DEFAULT_PAUSE[c.r] ?? 500,
-    }
+  /** 원 큐 번호(c1…) → 나뉜 마지막 엔진 큐 번호 — 멈춤 after 는 원 큐 번호로 적는다 */
+  const lastOf = new Map<string, number>()
+  const cues: LectureCue[] = []
+  f.cues.forEach((c, i) => {
+    const pieces = splitAtMarks(c)
+    pieces.forEach((p, j) => {
+      const n = cues.length + 1
+      cues.push({
+        id: `${idPrefix}c${n}`,
+        order: n,
+        role: c.r,
+        target: p.t.startsWith('sentence:') ? { kind: 'anchor' as const, id: p.t } : { kind: 'analysis' as const, id: p.t },
+        segments: speakSegments(p.segs),
+        est_sec: 0,
+        pause_after_ms: j < pieces.length - 1 ? 0 : c.p ?? DEFAULT_PAUSE[c.r] ?? 500,
+      })
+    })
+    lastOf.set(`c${i + 1}`, cues.length)
   })
   const timed = withComputedTimes({ item_id: 'bundle', version: 1, total_sec_est: 0, generated_by: 'bundle-v2', rubric_score: 0, cues }).cues
   const pauses = (f.pauses ?? []).map((p) => (reveal ? { ...p } : { after: p.after, ask: p.ask, prompt: p.prompt, ...(p.options ? { options: [...p.options] } : {}) }))
@@ -155,7 +185,7 @@ export function fragmentParts(f: RawFragment, reveal: boolean, idPrefix = ''): F
   let buf: LectureCue[] = []
   timed.forEach((c, i) => {
     buf.push(c)
-    const pause = pauses.find((p) => p.after === `c${i + 1}`) ?? null
+    const pause = pauses.find((p) => lastOf.get(p.after) === i + 1) ?? null
     if (pause) {
       parts.push({ cues: buf, pause })
       buf = []
