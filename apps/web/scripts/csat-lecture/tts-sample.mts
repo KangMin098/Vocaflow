@@ -56,7 +56,9 @@ export function fragmentSsml(f: Frag): string {
     }
     if (ci < f.cues.length - 1) parts.push(`<break time="${c.p ?? 500}ms"/>`)
   })
-  return `<speak>${parts.join(' ')}</speak>`
+  // 속말 인용 「…」 = 어조 전환(4B §6) — 조금 높고 빠르게
+  const body = parts.join(' ').replace(/「([^」]*)」/g, '<prosody pitch="+2st" rate="110%">$1</prosody>')
+  return `<speak>${body}</speak>`
 }
 
 async function main() {
