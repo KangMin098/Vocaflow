@@ -2713,6 +2713,58 @@
           "imagePosition": "center"
         }
       ]
+    },
+    {
+      "chapter": 58,
+      "sourceHash": "55babe59432cfd33b484c8ba747cc239019a5d02f2370caaae0bda8d067b5bcd",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 1,
+          "start": 122,
+          "end": 3606,
+          "clue": "had had a plank nailed over the grating",
+          "alt": "덧댄 판자로 막힌 문틈을 바라보는 밀라디.",
+          "imageBase": "/reading-illustrations/the-three-musketeers-film-2023/ch58-p01",
+          "imagePosition": "center"
+        },
+        {
+          "number": 2,
+          "start": 3608,
+          "end": 6931,
+          "clue": "She ran to the window and opened it.",
+          "alt": "폭풍 속 창밖에 나타난 펠턴.",
+          "imageBase": "/reading-illustrations/the-three-musketeers-film-2023/ch58-p02",
+          "imagePosition": "center"
+        },
+        {
+          "number": 3,
+          "start": 6933,
+          "end": 10450,
+          "clue": "placing a bag full of louis in Felton's hands",
+          "alt": "창가에서 펠턴에게 돈주머니를 건네는 밀라디.",
+          "imageBase": "/reading-illustrations/the-three-musketeers-film-2023/ch58-p03",
+          "imagePosition": "center"
+        },
+        {
+          "number": 4,
+          "start": 10452,
+          "end": 14015,
+          "clue": "Milady breathed a sigh, and opened her eyes.",
+          "alt": "밤바다의 보트에서 정신을 차린 밀라디.",
+          "imageBase": "/reading-illustrations/the-three-musketeers-film-2023/ch58-p04",
+          "imagePosition": "center"
+        },
+        {
+          "number": 5,
+          "start": 14017,
+          "end": 15215,
+          "clue": "During this passage, Felton related everything to Milady",
+          "alt": "작은 배 갑판에서 이야기를 나누는 두 사람.",
+          "imageBase": "/reading-illustrations/the-three-musketeers-film-2023/ch58-p05",
+          "imagePosition": "center"
+        }
+      ]
     }
   ]
 }
