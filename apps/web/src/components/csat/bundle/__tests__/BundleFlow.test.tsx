@@ -34,6 +34,8 @@ import { track } from '@/lib/analytics/client'
 import type { TtsAdapter } from '@/lib/csat/lecture/tts'
 import type { PublicBundle } from '@/lib/csat/bundles/model'
 import { BundleFlow } from '../BundleFlow'
+import { TransferItem } from '../BundleSteps'
+import { solidEvidence } from '../bundle-api'
 
 ;(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true
 
@@ -52,7 +54,7 @@ const BUNDLE: PublicBundle = {
 const LABELS = { background: '배경', support: '뒷받침', speech_act: '용건', closing: '맺음' }
 const NOTES: Record<string, object> = {
   '2026#18': { itemId: '2026#18', roles: ['background', 'background', 'background', 'background', 'background', 'speech_act', 'support', 'closing', 'closing'], roleLabels: LABELS, evidence: [5, 6], lureSpots: { '1': [1], '3': [5], '4': [3, 4], '5': [2, 4] }, lureHow: { '4': '주체를 뒤집었다' }, frame: '요청', cue: '학교의 결정은 배경이다' },
-  'M2609#18': { itemId: 'M2609#18', roles: ['background', 'background', 'support', 'support', 'speech_act', 'support', 'closing', 'closing', 'closing'], roleLabels: LABELS, evidence: [4, 5], lureSpots: { '1': [1, 2], '3': [0, 2], '4': [0], '5': [3, 4] }, lureHow: { '4': '강사를 섭외 대상으로 주체를 뒤집었다', '5': '옮긴다는 결정을 취소로 뒤집었다' }, frame: '통보', cue: '좌석 부족은 원인이다' },
+  'M2609#18': { itemId: 'M2609#18', roles: ['background', 'background', 'support', 'support', 'speech_act', 'support', 'closing', 'closing', 'closing'], roleLabels: LABELS, evidence: [4, 5], lureSpots: { '1': [1, 2], '3': [0, 2], '4': [0], '5': [3, 4] }, lureHow: { '4': '강사를 섭외 대상으로 주체를 뒤집었다', '5': '옮긴다는 결정을 취소로 뒤집었다' }, frame: '통보', cue: '좌석 부족은 원인이다', pairs: { answer: [{ from: 'we have decided to', to: '알리려고', k: '서술어' }, { from: 'move the location', to: '장소 변경', k: '목적어' }], lures: { '4': [{ keep: '강사', from: '강사가 보낸다', to: '강사를 섭외한다', k: '주체', kind: '주체 뒤집힘' }], '5': [{ keep: '결정', from: '장소를 옮긴다', to: '프로그램 취소', k: '방향', kind: '방향 뒤집힘' }] } } },
   'M2706#18': { itemId: 'M2706#18', roles: ['background', 'background', 'background', 'speech_act', 'support', 'support', 'closing', 'closing'], roleLabels: LABELS, evidence: [3], lureSpots: {}, lureHow: {}, frame: '요청', cue: '뒷절에 요청이 붙어 있다' },
 }
 const cue = (id: string, text: string, t = 'head') => ({ id, order: 1, target: t.startsWith('sentence:') ? { kind: 'anchor', id: t } : { kind: 'analysis', id: t }, role: 'intro', segments: [{ lang: 'ko-KR', text }], est_sec: 0, pause_after_ms: 0 })
@@ -71,9 +73,9 @@ const CONTRAST = {
     { itemId: 'M2609#18', roles: (NOTES['M2609#18'] as { roles: string[] }).roles, evidence: [4, 5] },
   ],
 }
-const reveal = (answer: number) => ({ gate: { answer, evidence: [], selection: null, transform_note: null }, blocks: [{ key: 'analysis:reject:4', kind: 'reject', title: '', chips: [{ text: '오답', tone: 'warn' }, { text: '주체 역전' }], body: [], quote: null }] })
+const reveal = (answer: number, evidence: number[] = []) => ({ gate: { answer, evidence, selection: null, transform_note: null }, blocks: [{ key: 'analysis:reject:4', kind: 'reject', title: '', chips: [{ text: '오답', tone: 'warn' }, { text: '주체 역전' }], body: [], quote: null }] })
 
-type Judged = { isCorrect: boolean; answer: number }
+type Judged = { isCorrect: boolean; answer: number; gate?: number[] }
 let answers: Record<string, Judged>
 let calls: { url: string; method: string; body: Record<string, unknown> | null }[]
 const ok = (b: object) => new Response(JSON.stringify({ ok: true, ...b }), { status: 200, headers: { 'content-type': 'application/json' } })
@@ -89,7 +91,7 @@ function server(url: string, init?: RequestInit): Response {
   if (item && item[2] === 'judgment') return ok({ reveal: reveal(2) })
   if (item && item[2] === 'answer') {
     const a = answers[item[1]]
-    return ok({ stored: true, isCorrect: a.isCorrect, choice: body?.choice, evidenceSentence: body?.evidenceSentence, evidenceMatch: a.isCorrect, reveal: reveal(a.answer) })
+    return ok({ stored: true, isCorrect: a.isCorrect, choice: body?.choice, evidenceSentence: body?.evidenceSentence, evidenceMatch: a.gate ? a.gate.includes(Number(body?.evidenceSentence)) : a.isCorrect, reveal: reveal(a.answer, a.gate) })
   }
   if (u.pathname.endsWith('/reveal') && u.searchParams.get('part') === 'contrast') return ok({ contrast: CONTRAST })
   if (u.pathname.endsWith('/reveal')) {
@@ -213,6 +215,12 @@ describe('기출 묶음 — 키보드만으로 완주', () => {
     expect(q('bundle-contrast-reveal')!.dataset.hit).toBe('true')
     expect(q('bundle-lure-how')!.textContent).toContain('주체를 뒤집었다')
     expect(q('bundle-trap-name')!.textContent).toBe('주체 역전')
+    // 고른 오답(④)은 크게 · 나머지(⑤)는 눌렀을 때 작게
+    expect(q('bundle-lure-scene-4')!.dataset.size).toBe('big')
+    expect(q('bundle-lure-scene-5')).toBeNull()
+    await press('bundle-lure-other-5')
+    expect(q('bundle-lure-scene-5')!.dataset.size).toBe('small')
+    expect(q('bundle-transform')!.dataset.total).toBe('2')
     expect(q('bundle-contrast-map-tag-4')!.textContent).toContain('용건')
     await press('bundle-next')
 
@@ -317,5 +325,28 @@ describe('원문 곁판', () => {
     await press('judge-submit')
     await until('bundle-fast')
     expect(calls.find((c) => c.url === '/api/csat/item/2026-18/answer')?.body).toMatchObject({ choice: 2, evidenceSentence: 5 })
+  })
+})
+
+describe('전이 결과 — 실선은 서버가 판정한 근거', () => {
+  it('묶음 메모 근거와 서버 근거가 다르면 서버 근거(gate.evidence)로 그린다 — 글과 그림이 맞는다', async () => {
+    answers = { 'M2706-18': { isCorrect: true, answer: 2, gate: [4] } }
+    host = document.createElement('div')
+    document.body.appendChild(host)
+    root = createRoot(host)
+    act(() => root!.render(<TransferItem bundleId="purpose-01" item={BUNDLE.items[2]} onDone={() => {}} />))
+    await press('judge-choice-2')
+    await press('judge-sentence-3')
+    await press('judge-submit')
+    await until('bundle-transfer-result')
+    // 메모 근거는 [3], 서버 근거는 [4] — 고른 3 은 실선이 아니고, 글도 「달랐어요」
+    expect(q('bundle-transfer')!.dataset.outcome).toBe('answer_only')
+    expect(q('bundle-transfer-map-s4')!.dataset.evidence).toBe('true')
+    expect(q('bundle-transfer-map-s3')!.dataset.evidence).toBe('false')
+    expect(q('bundle-transfer-map-s3')!.dataset.picked).toBe('true')
+  })
+  it('서버 근거가 비었을 때만 묶음 근거로', () => {
+    expect(solidEvidence({ gateEvidence: [] }, [3])).toEqual([3])
+    expect(solidEvidence({ gateEvidence: [4] }, [3])).toEqual([4])
   })
 })

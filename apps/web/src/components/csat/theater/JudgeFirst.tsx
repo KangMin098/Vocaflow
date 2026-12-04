@@ -67,8 +67,11 @@ export function JudgeFirst({
   paperStatus = null,
   selectedSentence,
   typeId,
+  paperSide = 'left',
 }: {
   typeId?: string | null
+  /** 원문(문제지) 열이 놓인 쪽 — 안내 문구만 바뀐다(문항 화면은 왼쪽 · 기출 묶음은 오른쪽 곁판) */
+  paperSide?: 'left' | 'right'
   /** 2차 ③ — 문제지 상태(v2 에서만 씀). ready 면 문장은 문제지 위에서 고르고 막대를 내보이지 않는다 · loading 이면 기다림 표시 */
   paperStatus?: 'loading' | 'missing' | 'unreadable' | 'ready' | null
   /** 문제지 위에서 고른 문장(0부터) — 화면이 내려 준다. undefined 면 이 칸이 스스로 들고 있다 */
@@ -193,7 +196,7 @@ export function JudgeFirst({
           </div>
           {/* 막대에는 번호와 길이뿐이다 — 어느 문장인지 알 길을 한 줄로 알린다(트랙 B 화면 확인 2026-11-14) */}
           <p className={`${styles.judgeHint} break-keep`} data-testid="judge-hint" data-paper={paperReady}>
-            {v2 ? '문제지를 열면 문장을 직접 고를 수 있어요.' : paperReady ? '번호를 누르면 왼쪽 원문에서 그 문장이 표시돼요.' : '번호는 지문의 문장 순서예요. 왼쪽에 문제지가 열리면 누른 문장이 원문에 표시돼요.'}
+            {v2 ? '문제지를 열면 문장을 직접 고를 수 있어요.' : paperReady ? `번호를 누르면 ${paperSide === 'right' ? '오른쪽' : '왼쪽'} 원문에서 그 문장이 표시돼요.` : `번호는 지문의 문장 순서예요. ${paperSide === 'right' ? '오른쪽' : '왼쪽'}에 문제지가 열리면 누른 문장이 원문에 표시돼요.`}
           </p>
           {givenFirst ? (
             <p className={`${styles.judgeHint} break-keep`} data-testid="judge-given-first">

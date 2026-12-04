@@ -22,6 +22,13 @@ export interface JudgedOutcome {
   answer: number | null
   /** 오답 번호 → 함정 계열 이름(공개 자료의 오답 블록 칩) */
   traps: Record<string, string>
+  /** 서버가 근거 일치(evidenceMatch)를 판정한 근거 문장(공개 자료 gate.evidence · 0부터) — 그림도 이것으로 그려야 글과 맞는다 */
+  gateEvidence: number[]
+}
+
+/** 실선 근거 막대 — 서버 판정 근거가 정본, 비었을 때만 묶음 메모 근거 */
+export function solidEvidence(outcome: Pick<JudgedOutcome, 'gateEvidence'>, bundleEvidence: readonly number[]): number[] {
+  return outcome.gateEvidence.length ? [...outcome.gateEvidence] : [...bundleEvidence]
 }
 
 export class BundleCallError extends Error {
@@ -60,6 +67,7 @@ const outcomeOf = (b: AnswerBody): JudgedOutcome => ({
   evidenceMatch: b.evidenceMatch ?? null,
   answer: b.reveal?.gate.answer ?? null,
   traps: trapsOf(b.reveal),
+  gateEvidence: Array.isArray(b.reveal?.gate.evidence) ? b.reveal.gate.evidence : [],
 })
 
 export async function submitJudge(o: { slug: string; analysisVersion: number | null; sessionId: string; mutationId: string; commit: JudgeCommit; phase: 'practice' | 'transfer'; src: string | null }): Promise<JudgedOutcome> {
@@ -98,7 +106,7 @@ export async function skipToReveal(o: { slug: string; analysisVersion: number | 
     headers: json,
     body: JSON.stringify({ analysisVersion: o.analysisVersion, clientExposureId: newId(), source: 'judgment_scene' }),
   })
-  return { isCorrect: null, choice: null, evidenceSentence: null, evidenceMatch: null, answer: body.reveal?.gate.answer ?? null, traps: trapsOf(body.reveal) }
+  return { isCorrect: null, choice: null, evidenceSentence: null, evidenceMatch: null, answer: body.reveal?.gate.answer ?? null, traps: trapsOf(body.reveal), gateEvidence: Array.isArray(body.reveal?.gate.evidence) ? body.reveal.gate.evidence : [] }
 }
 
 export async function gradeTaskPick(bundleId: string, pick: number): Promise<TaskGrade> {

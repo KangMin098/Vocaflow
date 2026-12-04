@@ -12,6 +12,9 @@ import { test, expect, type Page } from '@playwright/test'
 import { freshAccount, type FreshAccount } from './utils/fresh-account'
 
 const SAMPLES = path.resolve(__dirname, '../../../../docs/csat-learner/samples')
+/** 다시 찍을 때 이전 장을 남기려면 접두어(예: SHOT_PREFIX=after-) — 장면 움직임이 끝날 때까지 기다린다 */
+const PREFIX = process.env.SHOT_PREFIX ?? ''
+const SETTLE = PREFIX ? 3_200 : 800
 
 type Walk = {
   id: string
@@ -54,7 +57,7 @@ for (const w of WALKS) {
       papers[name] = (await p.count()) ? await p.first().getAttribute('data-source') : null
       const drop = await page.getByTestId('bundle-paper').count()
       if (drop && papers[name] == null) papers[name] = 'no-pdf'
-      await page.screenshot({ path: path.join(SAMPLES, w.dir, `${name}.png`), fullPage: true })
+      await page.screenshot({ path: path.join(SAMPLES, w.dir, `${PREFIX}${name}.png`), fullPage: true })
     }
 
     await page.goto(`/csat/bundle/${w.id}`)
@@ -86,14 +89,23 @@ for (const w of WALKS) {
     await expect(page.getByTestId('bundle-contrast-ask')).toBeVisible({ timeout: 30_000 })
     await press(page, `bundle-contrast-map-s${w.wrong.tap}`)
     await expect(page.getByTestId('bundle-contrast-reveal')).toBeVisible()
-    await page.waitForTimeout(800)
+    await page.waitForTimeout(SETTLE)
     await shot('03-contrast-reveal')
+    const other = page.locator('[data-testid^="bundle-lure-other-"]').first()
+    if (PREFIX && (await other.count())) {
+      await other.focus()
+      await page.keyboard.press('Enter')
+      await page.waitForTimeout(SETTLE)
+      await shot('03b-lure-other')
+    }
     await press(page, 'bundle-next')
 
-    // 대조 장
+    // 대조 장 — 나란히(겹치기 전)도 한 장
+    await expect(page.getByTestId('bundle-overlay-go')).toBeVisible({ timeout: 30_000 })
+    if (PREFIX) await shot('05a-contrast-apart')
     await press(page, 'bundle-overlay-go', 30_000)
     await expect(page.getByTestId('bundle-criterion')).toBeVisible()
-    await page.waitForTimeout(800)
+    await page.waitForTimeout(SETTLE)
     await shot('05-contrast-page')
     await press(page, 'bundle-criterion-save')
     await press(page, 'bundle-to-transfer')
@@ -103,7 +115,7 @@ for (const w of WALKS) {
     await press(page, `judge-sentence-${w.transfer.sentence}`)
     await press(page, 'judge-submit')
     await expect(page.getByTestId('bundle-transfer-result')).toBeVisible({ timeout: 30_000 })
-    await page.waitForTimeout(800)
+    await page.waitForTimeout(SETTLE)
     await shot('06-transfer-result')
     const outcome = await page.getByTestId('bundle-transfer').getAttribute('data-outcome')
     await press(page, 'bundle-finish-go')

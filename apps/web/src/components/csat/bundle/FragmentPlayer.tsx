@@ -12,7 +12,7 @@ import { useEffect, useRef, useState } from 'react'
 import { LecturePlayer, type PlayerState } from '@/lib/csat/lecture/player'
 import { loadVoices, pickVoice, SilentAdapter, WebSpeechAdapter, type TtsAdapter } from '@/lib/csat/lecture/tts'
 import type { Lecture } from '@/lib/csat/lecture/types'
-import { pauseAccepts, pauseHit, type FragmentPart, type FragmentPayload, type FragmentPause } from '@/lib/csat/bundles/model'
+import { pauseAccepts, pauseHit, type FragmentKind, type FragmentPart, type FragmentPayload, type FragmentPause } from '@/lib/csat/bundles/model'
 
 import { fetchFragment } from './bundle-api'
 import { SentenceMap } from './SentenceMap'
@@ -46,7 +46,13 @@ export function FragmentPlayer({
   testId = 'bundle-lecture',
   onAsk,
   externalPick,
+  onCue,
+  quiet = false,
 }: {
+  /** 큐가 바뀔 때 — 조각 종류 · 그 조각 안 큐 순번(토막을 이어 센다) · 그 조각의 큐 수. 장면을 음성과 맞춰 움직인다 */
+  onCue?: (kind: FragmentKind, index: number, total: number) => void
+  /** 시작 단추를 조용한 단추로(화면의 주 행동이 따로 있을 때) */
+  quiet?: boolean
   /** 문장 짚기 멈춤이 열리고 닫힐 때 — 곁판(원문)에서도 짚을 수 있게 */
   onAsk?: (asking: boolean) => void
   /** 곁판에서 짚은 문장(seq 가 바뀔 때마다 한 번) */
@@ -64,6 +70,8 @@ export function FragmentPlayer({
   testId?: string
 }) {
   const [parts, setParts] = useState<FragmentPart[] | null>(null)
+  // 토막마다 어느 조각의 몇 번째 큐부터인지(장면 동기화)
+  const meta = useRef<{ kind: FragmentKind; offset: number; total: number }[]>([])
   const [at, setAt] = useState(0)
   const [state, setState] = useState<PlayerState | null>(null)
   const [mode, setMode] = useState<'idle' | 'loading' | 'playing' | 'asking' | 'answered' | 'done' | 'error'>('idle')
@@ -94,6 +102,8 @@ export function FragmentPlayer({
     const p = new LecturePlayer(lectureOf(list[i]), adapter, (s) => {
       if (!alive.current) return
       setState({ ...s })
+      const m = meta.current[i]
+      if (m && s.status !== 'ended') onCue?.(m.kind, m.offset + s.index, m.total)
       const t = s.target
       onTarget?.(t?.kind === 'anchor' ? sentenceOfTarget(t.id) : null, t?.kind === 'analysis' ? t.id : null)
       if (s.status === 'ended') afterPart(list, i)
@@ -111,6 +121,15 @@ export function FragmentPlayer({
       const fetched: FragmentPayload[] = []
       for (const u of urls) fetched.push(await fetchFragment(u))
       const list = fetched.flatMap((f) => f.parts)
+      meta.current = fetched.flatMap((f) => {
+        const total = f.parts.reduce((n, p) => n + p.cues.length, 0)
+        let offset = 0
+        return f.parts.map((p) => {
+          const m = { kind: f.kind, offset, total }
+          offset += p.cues.length
+          return m
+        })
+      })
       if (!alive.current) return
       setParts(list)
       void playPart(list, 0)
@@ -150,7 +169,7 @@ export function FragmentPlayer({
     <section className={styles.lecture} aria-label={title} data-testid={testId} data-mode={mode}>
       {mode === 'idle' || mode === 'error' ? (
         <div className={styles.actions}>
-          <button type="button" className={styles.primary} onClick={() => void start()} data-testid={`${testId}-start`}>
+          <button type="button" className={quiet ? styles.quiet : styles.primary} onClick={() => void start()} data-testid={`${testId}-start`}>
             {startLabel}
           </button>
           {mode === 'error' ? <p className={`${styles.hint} break-keep`} role="status">강의 조각을 불러오지 못했어요. 다시 눌러 주세요.</p> : null}

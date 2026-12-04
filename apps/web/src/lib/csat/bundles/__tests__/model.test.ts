@@ -4,7 +4,7 @@
 import { describe, expect, it } from 'vitest'
 
 import def from '../purpose-01.json'
-import { criterionIssues, ITEM_FACT, lureTapHit, pathOf, pauseHit, transferOutcome, type BundleDef } from '../model'
+import { criterionIssues, ITEM_FACT, lureTapHit, overlaySpine, pathOf, pauseHit, roleRuns, transferOutcome, type BundleDef } from '../model'
 
 const bundle = def as BundleDef
 
@@ -66,5 +66,26 @@ describe('짚기 · 멈춤 · 전이 결과', () => {
     expect(transferOutcome(true, null)).toBe('held')
     expect(transferOutcome(true, false)).toBe('answer_only')
     expect(transferOutcome(false, true)).toBe('missed')
+  })
+})
+
+describe('겹침 — 같은 역할은 한 줄로, 다른 것은 갈라져', () => {
+  it('역할 덩어리로 접는다', () => {
+    expect(roleRuns(['b', 'b', 's', 'c'])).toEqual([{ role: 'b', at: [0, 1] }, { role: 's', at: [2] }, { role: 'c', at: [3] }])
+  })
+  it('묶음 1 — 배경 · 용건 · 뒷받침 · 맺음은 합쳐지고, 용건 앞 뒷받침은 한쪽에만 남는다', () => {
+    const a = bundle.itemNotes['2026#18'].roles!
+    const b = bundle.itemNotes['M2609#18'].roles!
+    const rows = overlaySpine(a, b)
+    expect(rows.map((r) => [r.role, r.a != null, r.b != null])).toEqual([
+      ['background', true, true],
+      ['support', false, true],
+      ['speech_act', true, true],
+      ['support', true, true],
+      ['closing', true, true],
+    ])
+    // 모든 문장이 한 번씩 들어간다
+    expect(rows.flatMap((r) => r.a ?? []).sort((x, y) => x - y)).toEqual(a.map((_, i) => i))
+    expect(rows.flatMap((r) => r.b ?? []).sort((x, y) => x - y)).toEqual(b.map((_, i) => i))
   })
 })

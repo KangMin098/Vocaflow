@@ -11,9 +11,9 @@
   "task": {
     "prompt": "이 유형이 재는 관계는 무엇일까요?",
     "options": [
-      "주어진 문장과 낱말이 가장 많이 겹치는 문장 바로 뒤에 넣는다",
-      "주어진 문장이 앞 문장에서 받는 말과, 뒤 문장이 주어진 문장에서 받는 말이 함께 이어지는 자리를 찾는다",
-      "글의 마지막 자리에 넣고 요약문인지 확인한다"
+      "주어진 문장과 낱말이 가장 많이 겹치는 문장 뒤에 넣는다",
+      "앞에서 받는 말과 뒤가 받아 갈 말이 함께 맞는 자리를 찾는다",
+      "글의 맨 끝 자리에 넣고 요약하는 문장인지 확인해 본다"
     ],
     "accept": 1,
     "why": "삽입은 한 자리의 앞과 뒤를 동시에 맞추는 일입니다. 앞 문장과만 어울리는 자리는 여럿이지만, 뒤 문장까지 이어지는 자리는 하나입니다."
@@ -39,7 +39,19 @@
         "4": "뒤 문장의 the university 가 앞 문장의 a particular university 를 받아, 한 사례의 두 문장 사이를 끊었다"
       },
       "frame": "지시어 these + 뒤 사례 표지",
-      "cue": "these 가 앞에서 실제로 만들어진 서사를 받고, 주어진 문장이 세운 정체성이 뒤 For example 사례의 일반 진술이 된다"
+      "cue": "these 가 앞에서 실제로 만들어진 서사를 받고, 주어진 문장이 세운 정체성이 뒤 For example 사례의 일반 진술이 된다",
+      "pairs": {
+        "answer": [
+          {"from": "these internal narratives we form", "to": "부정적 서사를 만든다", "k": "앞 고리", "hook": "back"},
+          {"from": "For example … who you are", "to": "정체성에 뿌리내린다", "k": "뒤 고리", "hook": "fwd"}
+        ],
+        "lures": {
+          "1": [{"from": "우리가 만든 서사", "to": "아직 안 나옴", "k": "앞 고리", "kind": "받을 말 없음", "keep": "these"}],
+          "2": [{"from": "주장 → 작동 방식", "to": "사슬이 끊김", "k": "뒤 고리", "kind": "이어진 두 문장 끊음", "keep": "서사를 만든다"}],
+          "3": [{"from": "진술 → 그 예시", "to": "사슬이 끊김", "k": "뒤 고리", "kind": "이어진 두 문장 끊음", "keep": "일반 진술"}],
+          "4": [{"from": "a particular university", "to": "받을 말 끊김", "k": "뒤 고리", "kind": "정관사 고리 끊음", "keep": "the university"}]
+        }
+      }
     },
     "M2706#39": {
       "roles": ["given", "claim", "claim", "support", "claim", "claim", "example", "example"],
@@ -52,7 +64,19 @@
         "5": "certain languages 와 other languages 로 묶인 한 쌍의 예시 사이를 갈랐다"
       },
       "frame": "추가 표지 also + 뒤 정관사",
-      "cue": "also 와 they 가 앞의 분열문을 받고, 주어진 문장이 처음 들여온 색채어를 뒤 문장의 the lexicon 이 받는다"
+      "cue": "also 와 they 가 앞의 분열문을 받고, 주어진 문장이 처음 들여온 색채어를 뒤 문장의 the lexicon 이 받는다",
+      "pairs": {
+        "answer": [
+          {"from": "It was also … they", "to": "It was with red", "k": "앞 고리", "hook": "back"},
+          {"from": "Here the lexicon", "to": "가장 오래된 색채어", "k": "뒤 고리", "hook": "fwd"}
+        ],
+        "lures": {
+          "1": [{"from": "빨강 이외의 색", "to": "사람들", "k": "앞 고리", "kind": "대명사 엇갈림", "keep": "they"}],
+          "2": [{"from": "첫 실험 뒤에 also", "to": "첫 실험 앞에 also", "k": "순서", "kind": "순서 뒤집힘", "keep": "It was … that"}],
+          "4": [{"from": "색채어가 나온 뒤", "to": "색채어보다 앞", "k": "순서", "kind": "첫 등장 뒤집힘", "keep": "the lexicon"}],
+          "5": [{"from": "한 쌍의 예시", "to": "쌍이 갈라짐", "k": "뒤 고리", "kind": "열거 끊음", "keep": "certain · other"}]
+        }
+      }
     },
     "M2706#38": {
       "roles": ["given", "background", "background", "mechanism", "mechanism", "mechanism", "list", "list", "list"],
@@ -65,7 +89,19 @@
         "5": "대책 두 문장이 목표 없이 먼저 나오고, 모서리를 다루는 같은 층위 대책 사이에 목표가 끼게 된다"
       },
       "frame": "표지 없는 단계 경계",
-      "cue": "지시어 · 연결어 없이, 위험 서술이 끝나고 대책 목록이 시작되는 경계에 목표 진술이 들어간다"
+      "cue": "지시어 · 연결어 없이, 위험 서술이 끝나고 대책 목록이 시작되는 경계에 목표 진술이 들어간다",
+      "pairs": {
+        "answer": [
+          {"from": "To minimize vortex shedding", "to": "스스로 커지는 위험", "k": "앞 고리", "hook": "back"},
+          {"from": "can help", "to": "회오리 줄이기", "k": "뒤 고리", "hook": "fwd"}
+        ],
+        "lures": {
+          "1": [{"from": "분리 → 압력 차", "to": "과정 중간에 대책", "k": "앞 고리", "kind": "과정 끊음", "keep": "회오리"}],
+          "2": [{"from": "앞 문장의 vortices", "to": "받을 말 끊김", "k": "뒤 고리", "kind": "정관사 고리 끊음", "keep": "The vortices"}],
+          "4": [{"from": "목표 뒤 대책", "to": "목표 앞 대책", "k": "순서", "kind": "순서 뒤집힘", "keep": "can help"}],
+          "5": [{"from": "같은 층위 한 쌍", "to": "사이에 목표 끼임", "k": "뒤 고리", "kind": "열거 끊음", "keep": "모서리 대책 둘"}]
+        }
+      }
     }
   },
   "contrast": {
@@ -78,6 +114,10 @@
       "한 지문은 these 로 앞의 서사를 받고, 뒤의 For example 이 받을 일반 진술(정체성)을 세웠다",
       "다른 지문은 also 와 they 로 앞의 분열문을 받고, 뒤 문장의 the lexicon 이 받을 색채어를 처음 들여왔다",
       "한 지문의 함정은 낱말이 거의 같은 문장 바로 뒤였고, 다른 지문의 함정은 문장 구조가 같은 문장 바로 앞이었다"
+    ],
+    "marks": [
+      {"item": "2026#38", "at":3,"note": "낱말이 거의 같은 문장"},
+      {"item": "M2706#39", "at":3,"note": "구조가 같은 분열문"}
     ]
   },
   "criterion": {

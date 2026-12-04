@@ -106,7 +106,7 @@ export function gradeTask(def: BundleDef, pick: number): TaskGrade {
 export function itemRevealOf(def: BundleDef, itemId: string): ItemReveal | null {
   const n = def.itemNotes[itemId]
   if (!n) return null
-  return { itemId, roles: n.roles ?? [], roleLabels: def.roleLabels, evidence: n.evidence, lureSpots: n.lureSpots ?? {}, lureHow: n.lureHow ?? {}, frame: n.frame ?? n.speechAct ?? null, cue: n.cue ?? '' }
+  return { itemId, roles: n.roles ?? [], roleLabels: def.roleLabels, evidence: n.evidence, lureSpots: n.lureSpots ?? {}, lureHow: n.lureHow ?? {}, frame: n.frame ?? n.speechAct ?? null, cue: n.cue ?? '', pairs: { answer: n.pairs?.answer ?? [], lures: n.pairs?.lures ?? {} } }
 }
 
 export function studyItemIds(def: BundleDef): string[] {
@@ -118,7 +118,7 @@ export function contrastRevealOf(def: BundleDef): ContrastReveal {
     contrast: def.contrast,
     criterion: def.criterion,
     roleLabels: def.roleLabels,
-    maps: studyItemIds(def).map((id) => ({ itemId: id, roles: def.itemNotes[id]?.roles ?? [], evidence: def.itemNotes[id]?.evidence ?? [] })),
+    maps: studyItemIds(def).map((id) => ({ itemId: id, roles: def.itemNotes[id]?.roles ?? [], evidence: def.itemNotes[id]?.evidence ?? [], frame: def.itemNotes[id]?.frame ?? def.itemNotes[id]?.speechAct ?? null })),
   }
 }
 
