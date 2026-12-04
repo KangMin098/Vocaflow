@@ -68,7 +68,13 @@ export function JudgeFirst({
   selectedSentence,
   typeId,
   paperSide = 'left',
+  paperPick = false,
+  barsHint,
 }: {
+  /** 기출 묶음 — v2 화면 꾸밈 없이 「문제지가 열려 있으면 문제지에서 고른다」 만 켠다(paperStatus 를 따른다) */
+  paperPick?: boolean
+  /** 막대 아래 안내를 바꾼다(묶음의 「시험지 없이」 · 종이 시험지 번호로 짚기) */
+  barsHint?: string
   typeId?: string | null
   /** 원문(문제지) 열이 놓인 쪽 — 안내 문구만 바뀐다(문항 화면은 왼쪽 · 기출 묶음은 오른쪽 곁판) */
   paperSide?: 'left' | 'right'
@@ -111,7 +117,7 @@ export function JudgeFirst({
   const fromExam = examChoice != null
   const picked = fromExam ? examChoice : choice
   const max = Math.max(1, ...sentences)
-  const mode = judgePickMode(v2, paperStatus)
+  const mode = judgePickMode(v2 || paperPick, paperStatus)
   // 문제지 위에서 고른 문장을 이 칸의 값으로 받는다(제출에 실린다)
   useEffect(() => {
     if (selectedSentence !== undefined) setSentence(selectedSentence)
@@ -196,7 +202,7 @@ export function JudgeFirst({
           </div>
           {/* 막대에는 번호와 길이뿐이다 — 어느 문장인지 알 길을 한 줄로 알린다(트랙 B 화면 확인 2026-11-14) */}
           <p className={`${styles.judgeHint} break-keep`} data-testid="judge-hint" data-paper={paperReady}>
-            {v2 ? '문제지를 열면 문장을 직접 고를 수 있어요.' : paperReady ? `번호를 누르면 ${paperSide === 'right' ? '오른쪽' : '왼쪽'} 원문에서 그 문장이 표시돼요.` : `번호는 지문의 문장 순서예요. ${paperSide === 'right' ? '오른쪽' : '왼쪽'}에 문제지가 열리면 누른 문장이 원문에 표시돼요.`}
+            {barsHint ?? (v2 ? '문제지를 열면 문장을 직접 고를 수 있어요.' : paperReady ? `번호를 누르면 ${paperSide === 'right' ? '오른쪽' : '왼쪽'} 원문에서 그 문장이 표시돼요.` : `번호는 지문의 문장 순서예요. ${paperSide === 'right' ? '오른쪽' : '왼쪽'}에 문제지가 열리면 누른 문장이 원문에 표시돼요.`)}
           </p>
           {givenFirst ? (
             <p className={`${styles.judgeHint} break-keep`} data-testid="judge-given-first">

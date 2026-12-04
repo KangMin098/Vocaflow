@@ -19,9 +19,12 @@ vi.mock('@/lib/csat/session/store', () => ({
 }))
 
 // 기기 문제지 — 읽힌 원문을 알리고, 문장 범위를 고르는 단추 하나
+const paperMissing = new Set<string>()
 vi.mock('@/components/csat/theater/ItemPaper', async () => {
   const { useEffect } = await import('react')
   return {
+    // 묶음 시작의 시험지 준비 — 회차별로 준비됨/필요를 테스트가 정한다
+    warmExamPaper: async (_c: unknown, examId: string) => !paperMissing.has(examId),
     ItemPaper: ({ examId, no, onPassageChange, onSentenceSelect }: { examId: string; no: number; onPassageChange?: (p: unknown) => void; onSentenceSelect?: (r: { start: number; end: number }) => void }) => {
       useEffect(() => { onPassageChange?.({ itemId: `${examId}#${no}`, passage: 'PASSAGE', status: 'ready' }) }, [examId, no])
       return onSentenceSelect ? <button type="button" data-testid="paper-pick" onClick={() => onSentenceSelect({ start: 10, end: 20 })}>짚기</button> : null
@@ -215,13 +218,18 @@ describe('기출 묶음 — 키보드만으로 완주', () => {
     expect(q('bundle-contrast-reveal')!.dataset.hit).toBe('true')
     expect(q('bundle-lure-how')!.textContent).toContain('주체를 뒤집었다')
     expect(q('bundle-trap-name')!.textContent).toBe('주체 역전')
-    // 고른 오답(④)은 크게 · 나머지(⑤)는 눌렀을 때 작게
+    // 한 번에 한 장면: 고른 오답(④) 어긋남만 크게 — 근거 · 정답 · 다른 오답은 아직 없다
     expect(q('bundle-lure-scene-4')!.dataset.size).toBe('big')
-    expect(q('bundle-lure-scene-5')).toBeNull()
-    await press('bundle-lure-other-5')
-    expect(q('bundle-lure-scene-5')!.dataset.size).toBe('small')
+    expect(q('bundle-transform')).toBeNull()
+    expect(q('bundle-lure-other-5')).toBeNull()
+    await press('bundle-scene-answer')
+    expect(q('bundle-lure-scene-4')).toBeNull()
     expect(q('bundle-transform')!.dataset.total).toBe('2')
     expect(q('bundle-contrast-map-tag-4')!.textContent).toContain('용건')
+    // 나머지 오답은 요청 시 — 눌렀을 때 작게
+    await press('bundle-scene-others')
+    await press('bundle-lure-other-5')
+    expect(q('bundle-lure-scene-5')!.dataset.size).toBe('small')
     await press('bundle-next')
 
     // 대조 장 — 겹쳐 보기 → 같았던 것 · 달랐던 것 · 기준 → 내 기준에 넣기
@@ -287,6 +295,8 @@ describe('세 갈래가 실제로 다르게 열린다', () => {
     expect(q('bundle-contrast-reveal')!.dataset.hit).toBe('false')
     expect(q('bundle-contrast-reveal')!.textContent).toContain('점선')
     expect(q('bundle-contrast-map-s3')!.dataset.lure).toBe('true')
+    expect(q('bundle-transform')).toBeNull()
+    await press('bundle-scene-answer')
     expect(q('bundle-transform')).not.toBeNull()
   })
 
@@ -325,6 +335,43 @@ describe('원문 곁판', () => {
     await press('judge-submit')
     await until('bundle-fast')
     expect(calls.find((c) => c.url === '/api/csat/item/2026-18/answer')?.body).toMatchObject({ choice: 2, evidenceSentence: 5 })
+  })
+
+  it('준비 안 된 회차가 있으면 「시험지 없이 진행」을 골라야 시작되고, 그 문항은 곁판 없이 번호 막대로 짚는다', async () => {
+    answers = { '2026-18': { isCorrect: true, answer: 2 } }
+    paperMissing.add('2026')
+    try {
+      mount({ items: [], exams: [], papers: {} })
+      await until('bundle-paper-2026')
+      await act(async () => { await new Promise((r) => setTimeout(r, 0)) })
+      expect(q('bundle-paper-2026')!.dataset.state).toBe('need')
+      expect(q('bundle-paper-M2609')!.dataset.state).toBe('ready')
+      await press('bundle-task-1')
+      expect((q('bundle-start') as HTMLButtonElement).disabled).toBe(true)
+      await press('bundle-no-paper-go')
+      expect(q('bundle-no-paper')).not.toBeNull()
+      await press('bundle-start')
+      await until('bundle-item-0')
+      expect(q('bundle-paper')).toBeNull()
+      expect(q('judge-hint')!.textContent).toContain('시험지 없이')
+      await press('judge-sentence-5')
+      await press('judge-choice-2')
+      await press('judge-confidence-sure')
+      await press('judge-submit')
+      await until('bundle-fast')
+      expect(calls.find((c) => c.url === '/api/csat/item/2026-18/answer')?.body).toMatchObject({ choice: 2, evidenceSentence: 5 })
+    } finally {
+      paperMissing.clear()
+    }
+  })
+
+  it('시험지가 열린 문항은 막대 대신 문제지에서 고른다(열리는 동안은 기다림 표시)', async () => {
+    mount({ items: [], exams: [] })
+    await press('bundle-task-1')
+    await press('bundle-start')
+    await until('bundle-item-0')
+    expect(q('judge-paper-pick')).not.toBeNull()
+    expect(q('judge-sentence-0')).toBeNull()
   })
 })
 

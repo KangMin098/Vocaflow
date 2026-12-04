@@ -5,7 +5,7 @@
 // 묶음의 장면들 — 공부 문항(먼저 판단 → 갈래 길) · 대조 장 · 전이 문항.
 // 정답 자료는 판단(또는 해설 보기) 뒤 서버에서 받는다(`bundle-api.ts`). 갈래 판정은 순수 함수(`pathOf`).
 
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react'
 
 import { JudgeFirst, type JudgeCommit, type JudgeConfidence } from '@/components/csat/theater/JudgeFirst'
 import { track } from '@/lib/analytics/client'
@@ -58,18 +58,34 @@ function CaseLine({ reveal }: { reveal: ItemReveal }) {
 
 export interface PaperCfg {
   onPick?: (sentence: number) => void
+  onStatus?: (status: PaperStatus) => void
   evidence?: readonly number[]
   lure?: readonly number[]
   mine?: number | null
 }
 
-/** 주 판 + (카탈로그가 있으면) 원문 곁판 */
+export type PaperStatus = 'loading' | 'missing' | 'unreadable' | 'ready'
+
+/**
+ * 묶음 시작에서 준비된 회차(null = 준비 단계 없음 · 곁판을 늘 띄운다). 준비 안 된 회차는 「시험지 없이」 진행 —
+ * 곁판을 띄우지 않고, 막대에 번호를 크게 두어 종이 시험지와 번호로 맞춘다(원문 조각은 막대에 싣지 않는다).
+ */
+export const PaperReadyContext = createContext<ReadonlySet<string> | null>(null)
+export const NO_PAPER_HINT = '시험지 없이 진행 중이에요. 종이 시험지를 옆에 두고, 그 답을 정한 문장의 번호를 고르세요. 번호는 지문의 문장 순서예요.'
+
+export function usePaperOpen(catalog: LearnerCatalog | null | undefined, item: PublicBundleItem): boolean {
+  const ready = useContext(PaperReadyContext)
+  return Boolean(catalog) && (ready == null || ready.has(item.id.split('#')[0]))
+}
+
+/** 주 판 + (카탈로그가 있고 그 회차 시험지가 준비됐으면) 원문 곁판 */
 function WithPaper({ catalog, item, cfg, children }: { catalog?: LearnerCatalog | null; item: PublicBundleItem; cfg: PaperCfg; children: ReactNode }) {
-  if (!catalog) return <>{children}</>
+  const open = usePaperOpen(catalog, item)
+  if (!catalog || !open) return <>{children}</>
   return (
     <div className={styles.withPaper}>
       {children}
-      <BundlePaper catalog={catalog} itemId={item.id} label={item.label} sentences={item.sentences} onPick={cfg.onPick} evidence={cfg.evidence} lure={cfg.lure} mine={cfg.mine} />
+      <BundlePaper catalog={catalog} itemId={item.id} label={item.label} sentences={item.sentences} onPick={cfg.onPick} onStatus={cfg.onStatus} evidence={cfg.evidence} lure={cfg.lure} mine={cfg.mine} />
     </div>
   )
 }
@@ -93,6 +109,8 @@ export function StudyItem({ bundleId, item, index, firstOfType, makeAdapter, pap
   // 판단 중 문제지에서 짚은 근거 문장 — JudgeFirst 의 selectedSentence 로 내려 제출에 실린다
   const [picked, setPicked] = useState<number | null>(null)
   const [pathPaper, setPathPaper] = useState<PaperCfg>({})
+  const paperOn = usePaperOpen(paperCatalog, item)
+  const [paperStatus, setPaperStatus] = useState<PaperStatus>('loading')
 
   const open = async (o: JudgedOutcome, confidence: JudgeConfidence | null, skipped: boolean) => {
     const r = await fetchItemReveal(bundleId, item.slug)
@@ -136,7 +154,7 @@ export function StudyItem({ bundleId, item, index, firstOfType, makeAdapter, pap
 
   if (phase === 'judge') {
     return (
-      <WithPaper catalog={paperCatalog} item={item} cfg={{ onPick: pending ? undefined : (k) => setPicked((p) => (p === k ? null : k)), mine: picked }}>
+      <WithPaper catalog={paperCatalog} item={item} cfg={{ onPick: pending ? undefined : (k) => setPicked((p) => (p === k ? null : k)), onStatus: setPaperStatus, mine: picked }}>
       <div className={styles.panel} data-testid={`bundle-item-${index}`} data-phase="judge">
         {firstOfType ? (
           <div className={styles.recommend} data-testid="bundle-recommend">
@@ -151,8 +169,8 @@ export function StudyItem({ bundleId, item, index, firstOfType, makeAdapter, pap
             <span aria-hidden="true">1</span> 답 번호부터 고르세요
           </p>
         )}
-        <div className={styles.judgeWrap} data-first={!firstOfType}>
-          <JudgeFirst sentences={item.sentences} phase="practice" pending={pending} error={error} selectedSentence={picked} onSentence={setPicked} onSubmit={(c) => void submit(c)} onSkip={() => void skip()} paperSide="right" />
+        <div className={styles.judgeWrap} data-first={!firstOfType} data-nopaper={paperCatalog != null && !paperOn}>
+          <JudgeFirst sentences={item.sentences} phase="practice" pending={pending} error={error} selectedSentence={picked} onSentence={setPicked} onSubmit={(c) => void submit(c)} onSkip={() => void skip()} paperSide="right" paperPick={paperOn} paperStatus={paperOn ? paperStatus : null} barsHint={paperCatalog != null && !paperOn ? NO_PAPER_HINT : undefined} />
         </div>
       </div>
       </WithPaper>
@@ -205,6 +223,8 @@ function ContrastPath({ bundleId, item, reveal, outcome, index, makeAdapter, pap
   const [active, setActive] = useState<number | null>(null)
   const { beat, onCue } = useTransformBeat(reveal)
   const opened = target === 'none' || tapped != null
+  // 공개 뒤에는 한 번에 한 장면(3차 §4): 내 오답 어긋남 → 근거 → 정답 → (요청 시) 나머지 오답
+  const [scene, setScene] = useState<'mine' | 'answer' | 'others'>(wrong != null ? 'mine' : 'answer')
   const lurePairs = wrong != null ? reveal.pairs?.lures?.[String(wrong)] : undefined
   const hit = tapped == null ? null : target === 'lure' ? lureTapHit(spots, tapped) : reveal.evidence.includes(tapped)
   const tap = (i: number) => {
@@ -214,9 +234,9 @@ function ContrastPath({ bundleId, item, reveal, outcome, index, makeAdapter, pap
   }
   // 곁판: 짚기 전에는 문제지 위에서도 짚을 수 있고, 공개 뒤에는 근거(실선) · 비튼 자리(점선)를 그린다
   useEffect(() => {
-    paper(opened ? { evidence: reveal.evidence, lure: spots ?? [], mine: tapped } : { onPick: tap })
+    paper(!opened ? { onPick: tap } : scene === 'mine' ? { lure: spots ?? [], mine: tapped } : { evidence: reveal.evidence, mine: tapped })
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [opened, tapped])
+  }, [opened, tapped, scene])
   const urls = [
     ...(wrong != null ? [fragmentUrl(bundleId, { kind: 'lure', slug: item.slug, choice: wrong, size: 'long' })] : []),
     fragmentUrl(bundleId, { kind: 'transform', slug: item.slug }),
@@ -230,27 +250,30 @@ function ContrastPath({ bundleId, item, reveal, outcome, index, makeAdapter, pap
             ? '답은 맞았어요. 헷갈렸다면 그 답을 정한 문장을 다시 짚어 보세요.'
             : `내가 고른 ${circled(wrong)}가 어디서 어긋났는지 봐요.`}
       </h3>
+      {scene !== 'others' || !opened ? (
       <SentenceMap
         sentences={item.sentences}
-        label={opened ? '근거와 비튼 자리' : '짚을 문장'}
+        label={!opened ? '짚을 문장' : scene === 'mine' ? '비튼 자리' : '근거 자리'}
         picked={tapped}
-        evidence={opened ? reveal.evidence : []}
-        lure={opened && spots ? spots : []}
+        evidence={opened && scene === 'answer' ? reveal.evidence : []}
+        support={opened && scene === 'answer' ? reveal.support : []}
+        lure={opened && scene === 'mine' && spots ? spots : []}
         roles={opened ? reveal.roles : null}
         roleLabels={opened ? reveal.roleLabels : null}
         active={active}
         onTap={opened ? undefined : tap}
         testId="bundle-contrast-map"
       />
-      {opened ? (
-        <div className={styles.reveal} data-testid="bundle-contrast-reveal" data-hit={hit == null ? 'na' : String(hit)}>
+      ) : null}
+      {opened && scene === 'mine' ? (
+        <div className={styles.reveal} data-testid="bundle-contrast-reveal" data-scene="mine" data-hit={hit == null ? 'na' : String(hit)}>
           {hit != null ? (
             <small className="break-keep" role="status">
               {hit ? '그 자리예요.' : target === 'lure' ? '비튼 자리는 점선으로 비켜난 막대예요.' : '정답 근거는 실선 막대예요.'}
             </small>
           ) : null}
           {lurePairs?.length ? (
-            <LureSet reveal={reveal} chosen={wrong} traps={outcome.traps} />
+            <LureSet reveal={reveal} chosen={wrong} traps={outcome.traps} withOthers={false} />
           ) : (
             <>
               {wrong != null && reveal.lureHow[String(wrong)] ? (
@@ -259,20 +282,44 @@ function ContrastPath({ bundleId, item, reveal, outcome, index, makeAdapter, pap
                 </span>
               ) : null}
               {wrong != null && outcome.traps[String(wrong)] ? <span className={styles.trapName} data-testid="bundle-trap-name">{outcome.traps[String(wrong)]}</span> : null}
-              {wrong == null ? <LureSet reveal={reveal} chosen={null} traps={outcome.traps} /> : null}
             </>
           )}
         </div>
       ) : null}
-      {opened ? (
-        <>
+      {opened && scene === 'answer' ? (
+        <div className={styles.reveal} data-testid="bundle-contrast-answer" data-scene="answer" data-hit={wrong == null && hit != null ? String(hit) : 'na'}>
+          {wrong == null && hit != null ? (
+            <small className="break-keep" role="status">{hit ? '그 자리예요.' : '정답 근거는 실선 막대예요.'}</small>
+          ) : null}
           <AnswerScene reveal={reveal} answer={outcome.answer} beat={beat} />
           <CaseLine reveal={reveal} />
+        </div>
+      ) : null}
+      {opened && scene === 'others' ? (
+        <div className={styles.reveal} data-testid="bundle-contrast-others" data-scene="others">
+          <LureSet reveal={reveal} chosen={null} traps={outcome.traps} />
+        </div>
+      ) : null}
+      {opened ? (
+        <>
           <FragmentPlayer urls={urls} title="공개 순간 강의" startLabel="이 순간 설명 듣기" sentences={item.sentences} makeAdapter={makeAdapter} onTarget={(s) => setActive(s)} onCue={onCue} quiet />
           <div className={styles.actions}>
-            <button type="button" className={styles.primary} onClick={onNext} data-testid="bundle-next">
-              다음
-            </button>
+            {scene === 'mine' ? (
+              <button type="button" className={styles.primary} onClick={() => setScene('answer')} data-testid="bundle-scene-answer">
+                근거 → 정답 보기
+              </button>
+            ) : (
+              <>
+                <button type="button" className={styles.primary} onClick={onNext} data-testid="bundle-next">
+                  다음
+                </button>
+                {Object.keys(reveal.pairs?.lures ?? {}).some((n) => Number(n) !== wrong) ? (
+                  <button type="button" className={styles.quiet} aria-pressed={scene === 'others'} onClick={() => setScene((s) => (s === 'others' ? 'answer' : 'others'))} data-testid="bundle-scene-others">
+                    {scene === 'others' ? '근거 → 정답으로' : '다른 오답도 보기'}
+                  </button>
+                ) : null}
+              </>
+            )}
           </div>
         </>
       ) : null}
@@ -490,6 +537,8 @@ export function TransferItem({ bundleId, item, paperCatalog, onDone }: { bundleI
   const session = useRef(newId())
   const mutation = useRef<{ key: string; id: string } | null>(null)
   const [picked, setPicked] = useState<number | null>(null)
+  const paperOn = usePaperOpen(paperCatalog, item)
+  const [paperStatus, setPaperStatus] = useState<PaperStatus>('loading')
   const run = async (fn: () => Promise<JudgedOutcome>, skipped: boolean) => {
     if (pending) return
     setPending(true)
@@ -515,13 +564,13 @@ export function TransferItem({ bundleId, item, paperCatalog, onDone }: { bundleI
 
   if (!result) {
     return (
-      <WithPaper catalog={paperCatalog} item={item} cfg={{ onPick: pending ? undefined : (k) => setPicked((p) => (p === k ? null : k)), mine: picked }}>
+      <WithPaper catalog={paperCatalog} item={item} cfg={{ onPick: pending ? undefined : (k) => setPicked((p) => (p === k ? null : k)), onStatus: setPaperStatus, mine: picked }}>
       <div className={styles.panel} data-testid="bundle-transfer" data-phase="judge">
         <p className={`${styles.firstStep} break-keep`}>
           <span aria-hidden="true">1</span> 설명 없이 혼자 — 답 번호부터 고르세요
         </p>
-        <div className={styles.judgeWrap} data-first="true">
-          <JudgeFirst sentences={item.sentences} phase="transfer" pending={pending} error={error} selectedSentence={picked} onSentence={setPicked} onSubmit={submit} onSkip={skip} paperSide="right" />
+        <div className={styles.judgeWrap} data-first="true" data-nopaper={paperCatalog != null && !paperOn}>
+          <JudgeFirst sentences={item.sentences} phase="transfer" pending={pending} error={error} selectedSentence={picked} onSentence={setPicked} onSubmit={submit} onSkip={skip} paperSide="right" paperPick={paperOn} paperStatus={paperOn ? paperStatus : null} barsHint={paperCatalog != null && !paperOn ? NO_PAPER_HINT : undefined} />
         </div>
       </div>
       </WithPaper>

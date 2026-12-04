@@ -71,6 +71,45 @@ async function devPaper(catalog: LearnerCatalog, examId: string): Promise<Cached
   return r.paper
 }
 
+/**
+ * 회차마다 한 번만 뽑는다(이 탭) — 문항 · 단계가 바뀔 때마다 ItemPaper 가 다시 서면서 같은 PDF 를 통째로
+ * 다시 받아 읽던 것이 「문제지를 여는 중…」 첫 열기 지연의 원인이었다(샘플 3차 §1). 실패는 담지 않는다.
+ */
+const devPaperMemo = new Map<string, Promise<CachedPaper | null>>()
+function devPaperOnce(catalog: LearnerCatalog, examId: string): Promise<CachedPaper | null> {
+  let p = devPaperMemo.get(examId)
+  if (!p) {
+    p = devPaper(catalog, examId).catch(() => null)
+    devPaperMemo.set(examId, p)
+    void p.then((x) => {
+      if (!x) devPaperMemo.delete(examId)
+    })
+  }
+  return p
+}
+
+/** 기기 추출본으로 이 문항들을 바로 열 수 있나(원본 크롭이 필요한 문항은 이 탭에 크롭이 있어야) */
+function cachedCovers(cached: CachedPaper | null, examId: string, nos: readonly number[]): boolean {
+  if (!cached) return false
+  return nos.every((no) => {
+    const it = cached.items.find((i) => i.no === no)
+    if (!it || (it.ok && !it.needsOriginal)) return true
+    const image = cropEntryOf(examId, no)
+    return Boolean(image && image.sha === cached.sha256)
+  })
+}
+
+/**
+ * 회차 문제지를 미리 연다 — 묶음 시작 화면이 필요한 회차를 한 번에 준비한다. 기기에 있으면 그대로,
+ * 개발 서버면 로컬 문제지를 한 번 뽑는다. 열 수 있으면 true(문항 화면 동작은 바뀌지 않는다 — 같은 길을 먼저 탈 뿐).
+ */
+export async function warmExamPaper(catalog: LearnerCatalog, examId: string, nos: readonly number[]): Promise<boolean> {
+  const cached = await loadPaper(examId, REFLOW_VERSION)
+  if (cachedCovers(cached, examId, nos)) return true
+  if (!DEV) return false
+  return (await devPaperOnce(catalog, examId)) != null
+}
+
 export interface PaperPassage {
   itemId: string
   passage: string | null
@@ -141,7 +180,7 @@ export function ItemPaper({ catalog, examId, no, onPassageChange, highlight = nu
         if (alive) setPaper(cached ?? 'missing')
         return
       }
-      const local = await devPaper(catalog, examId).catch(() => null)
+      const local = await devPaperOnce(catalog, examId)
       if (!alive) return
       setFromDev(local != null)
       setPaper(local ?? cached ?? 'missing')

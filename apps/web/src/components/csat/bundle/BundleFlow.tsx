@@ -7,13 +7,14 @@
 // 숙달은 전이 문항의 독립 첫 시도만 — 기존 판단 기록(/answer · phase transfer)이 그대로 그 일을 한다. 여기서 따로 세지 않는다.
 
 import Link from 'next/link'
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 
 import type { BundleCriterion, PublicBundle } from '@/lib/csat/bundles/model'
 import type { LearnerCatalog } from '@/lib/csat/session/catalog'
 
 import { gradeTaskPick } from './bundle-api'
-import { ContrastStage, StudyItem, TransferItem, trackStep, type StudyResult } from './BundleSteps'
+import { ContrastStage, PaperReadyContext, StudyItem, TransferItem, trackStep, type StudyResult } from './BundleSteps'
+import { PaperPrep, type PaperPrepState } from './PaperPrep'
 import type { AdapterFactory } from './FragmentPlayer'
 import styles from './bundle.module.css'
 
@@ -38,6 +39,11 @@ export function BundleFlow({ bundle, signedIn, makeAdapter, paperCatalog = null 
   const transfer = bundle.items.find((x) => x.role === 'transfer') ?? null
   const labels = Object.fromEntries(bundle.items.map((x) => [x.id, x.label]))
   const blocked = bundle.items.filter((x) => !x.judgeable)
+  const [prep, setPrep] = useState<Record<string, PaperPrepState>>({})
+  const [noPaper, setNoPaper] = useState(false)
+  const onPrep = useCallback((s: Record<string, PaperPrepState>) => setPrep(s), [])
+  // 준비된 회차만 곁판을 띄운다 — 카탈로그가 없으면 준비 단계도 없다(null = 기존 동작)
+  const ready = useMemo(() => (paperCatalog ? new Set(Object.keys(prep).filter((k) => prep[k] === 'ready')) : null), [paperCatalog, prep])
 
   useEffect(() => {
     trackStep('start')
@@ -88,8 +94,17 @@ export function BundleFlow({ bundle, signedIn, makeAdapter, paperCatalog = null 
           </div>
         </div>
       ) : (
-        <>
-          {stage === 'start' ? <StartStage bundle={bundle} onStart={() => go('item0')} /> : null}
+        <PaperReadyContext.Provider value={ready}>
+          {stage === 'start' ? (
+            <StartStage
+              bundle={bundle}
+              prep={paperCatalog ? <PaperPrep catalog={paperCatalog} items={bundle.items} onChange={onPrep} /> : null}
+              paperGate={paperCatalog ? gateOf(prep, noPaper) : 'open'}
+              noPaper={noPaper}
+              onNoPaper={() => setNoPaper(true)}
+              onStart={() => go('item0')}
+            />
+          ) : null}
           {stage === 'item0' && study[0] ? (
             <StudyItem
               key="i0"
@@ -135,14 +150,23 @@ export function BundleFlow({ bundle, signedIn, makeAdapter, paperCatalog = null 
             />
           ) : null}
           {stage === 'finish' ? <FinishStage criterion={criterion} /> : null}
-        </>
+        </PaperReadyContext.Provider>
       )}
     </div>
   )
 }
 
-/** 묶음 시작 — 세 걸음 그림 + ① 과제 특정(보기 하나 고르기 → 서버 판정) */
-function StartStage({ bundle, onStart }: { bundle: PublicBundle; onStart: () => void }) {
+type PaperGate = 'open' | 'checking' | 'need'
+/** 시작 단추 — 모두 준비됐거나 「시험지 없이」를 골랐으면 열림 · 확인 중이면 기다림 · 아니면 고르게 한다 */
+export function gateOf(prep: Record<string, PaperPrepState>, noPaper: boolean): PaperGate {
+  const v = Object.values(prep)
+  if (v.includes('checking') || v.length === 0) return noPaper ? 'open' : 'checking'
+  if (v.includes('need') && !noPaper) return 'need'
+  return 'open'
+}
+
+/** 묶음 시작 — 시험지 준비 + 세 걸음 그림 + ① 과제 특정(보기 하나 고르기 → 서버 판정) */
+function StartStage({ bundle, prep, paperGate, noPaper, onNoPaper, onStart }: { bundle: PublicBundle; prep: React.ReactNode; paperGate: PaperGate; noPaper: boolean; onNoPaper: () => void; onStart: () => void }) {
   const [pick, setPick] = useState<number | null>(null)
   const [graded, setGraded] = useState<{ accept: number; why: string; correct: boolean } | null>(null)
   const [pending, setPending] = useState(false)
@@ -164,6 +188,7 @@ function StartStage({ bundle, onStart }: { bundle: PublicBundle; onStart: () => 
   }
   return (
     <>
+      {prep}
       <ol className={styles.route} aria-label="이 묶음에서 할 일" data-testid="bundle-route">
         <li>
           <span className={styles.routeGlyph} aria-hidden="true"><span style={{ height: 14 }} data-on="true" /><span style={{ height: 22 }} /><span style={{ height: 10 }} /></span>
@@ -207,10 +232,20 @@ function StartStage({ bundle, onStart }: { bundle: PublicBundle; onStart: () => 
             {graded.why}
           </p>
         ) : null}
+        {noPaper ? (
+          <p className={`${styles.hint} break-keep`} role="status" data-testid="bundle-no-paper">
+            시험지 없이 진행해요. 준비 안 된 회차 문항은 종이 시험지를 옆에 두고 문장 번호로 짚어요.
+          </p>
+        ) : null}
         <div className={styles.actions}>
-          <button type="button" className={styles.primary} disabled={!graded} onClick={onStart} data-testid="bundle-start">
-            첫 문항 열기
+          <button type="button" className={styles.primary} disabled={!graded || paperGate !== 'open'} onClick={onStart} data-testid="bundle-start" aria-busy={paperGate === 'checking'}>
+            {paperGate === 'checking' ? '시험지 확인 중…' : '첫 문항 열기'}
           </button>
+          {paperGate === 'need' ? (
+            <button type="button" className={styles.quiet} onClick={onNoPaper} data-testid="bundle-no-paper-go">
+              시험지 없이 진행
+            </button>
+          ) : null}
         </div>
       </div>
     </>

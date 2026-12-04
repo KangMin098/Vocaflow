@@ -51,6 +51,7 @@
 /* 문장 막대 — 칸마다 테두리 상자를 두지 않는다(누른 것만 테두리) */
 .judgeWrap button[data-testid^='judge-sentence-'] { border-color: transparent; background: transparent; }
 .judgeWrap button[data-testid^='judge-sentence-']:hover, .judgeWrap button[data-testid^='judge-sentence-'][aria-pressed='true'] { border-color: var(--t1); }
+.judgeWrap[data-nopaper='true'] button[data-testid^='judge-sentence-'] > span:first-child { font-size: 1.25rem; font-weight: 700; min-width: 2ch; }
 .inlineLink { display: inline-flex; align-items: center; min-height: 44px; padding: 0 2px; font-size: 13px; color: var(--t1); text-decoration: underline; text-underline-offset: 3px; justify-self: start; }
 .breaksAll { display: block; color: var(--t2); }
 
@@ -117,3 +118,11 @@ button.bar:hover { border-color: var(--bd); }
 .withPaper { display: grid; gap: 16px; align-items: start; }
 @media (min-width: 1100px) { .withPaper { grid-template-columns: minmax(0, 1fr) minmax(320px, 420px); } }
 .paper { position: sticky; top: 16px; display: grid; gap: 8px; max-height: calc(100vh - 32px); overflow: auto; padding: 12px; border: 1px solid var(--bd); border-radius: 12px; background: var(--bg); }
+
+/* 시험지 준비(3차 §1) — 꾸밈 없이 구조만(시안 전) */
+.paperPrep { display: grid; gap: 8px; padding-bottom: 16px; border-bottom: 1px solid var(--bd); }
+.paperList { display: grid; gap: 4px; list-style: none; margin: 0; padding: 0; }
+.paperList li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; min-height: 44px; }
+.paperState { font-weight: 700; }
+.paperList li[data-state='ready'] .paperState { color: var(--t1); }
+.paperList li[data-state='need'] .paperState, .paperList li[data-state='checking'] .paperState { color: var(--t2); }
