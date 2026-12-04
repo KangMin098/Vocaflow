@@ -78,14 +78,18 @@ export function usePaperOpen(catalog: LearnerCatalog | null | undefined, item: P
   return Boolean(catalog) && (ready == null || ready.has(item.id.split('#')[0]))
 }
 
-/** 주 판 + (카탈로그가 있고 그 회차 시험지가 준비됐으면) 원문 곁판 */
-function WithPaper({ catalog, item, cfg, children }: { catalog?: LearnerCatalog | null; item: PublicBundleItem; cfg: PaperCfg; children: ReactNode }) {
+/**
+ * 주 판 + (카탈로그가 있고 그 회차 시험지가 준비됐으면) 원문 곁판.
+ * 판단 단계(`paperMain`)에서는 원문이 주 영역(넓은 쪽 · 먼저)이고 답 · 확신 입력이 곁이다(4차 §5 — 배치만, 꾸밈은 시안 뒤).
+ */
+function WithPaper({ catalog, item, cfg, paperMain = false, children }: { catalog?: LearnerCatalog | null; item: PublicBundleItem; cfg: PaperCfg; paperMain?: boolean; children: ReactNode }) {
   const open = usePaperOpen(catalog, item)
   if (!catalog || !open) return <>{children}</>
+  const paper = <BundlePaper catalog={catalog} itemId={item.id} label={item.label} sentences={item.sentences} onPick={cfg.onPick} onStatus={cfg.onStatus} evidence={cfg.evidence} lure={cfg.lure} mine={cfg.mine} />
   return (
-    <div className={styles.withPaper}>
-      {children}
-      <BundlePaper catalog={catalog} itemId={item.id} label={item.label} sentences={item.sentences} onPick={cfg.onPick} onStatus={cfg.onStatus} evidence={cfg.evidence} lure={cfg.lure} mine={cfg.mine} />
+    <div className={styles.withPaper} data-layout={paperMain ? 'paper-main' : 'side'} data-testid="bundle-with-paper">
+      {paperMain ? paper : children}
+      {paperMain ? children : paper}
     </div>
   )
 }
@@ -154,7 +158,7 @@ export function StudyItem({ bundleId, item, index, firstOfType, makeAdapter, pap
 
   if (phase === 'judge') {
     return (
-      <WithPaper catalog={paperCatalog} item={item} cfg={{ onPick: pending ? undefined : (k) => setPicked((p) => (p === k ? null : k)), onStatus: setPaperStatus, mine: picked }}>
+      <WithPaper catalog={paperCatalog} item={item} paperMain={paperStatus === 'ready'} cfg={{ onPick: pending ? undefined : (k) => setPicked((p) => (p === k ? null : k)), onStatus: setPaperStatus, mine: picked }}>
       <div className={styles.panel} data-testid={`bundle-item-${index}`} data-phase="judge">
         {firstOfType ? (
           <div className={styles.recommend} data-testid="bundle-recommend">
@@ -564,7 +568,7 @@ export function TransferItem({ bundleId, item, paperCatalog, onDone }: { bundleI
 
   if (!result) {
     return (
-      <WithPaper catalog={paperCatalog} item={item} cfg={{ onPick: pending ? undefined : (k) => setPicked((p) => (p === k ? null : k)), onStatus: setPaperStatus, mine: picked }}>
+      <WithPaper catalog={paperCatalog} item={item} paperMain={paperStatus === 'ready'} cfg={{ onPick: pending ? undefined : (k) => setPicked((p) => (p === k ? null : k)), onStatus: setPaperStatus, mine: picked }}>
       <div className={styles.panel} data-testid="bundle-transfer" data-phase="judge">
         <p className={`${styles.firstStep} break-keep`}>
           <span aria-hidden="true">1</span> 설명 없이 혼자 — 답 번호부터 고르세요

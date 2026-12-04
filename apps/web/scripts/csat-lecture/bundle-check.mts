@@ -29,11 +29,11 @@ const LECTURE = path.resolve(`src/lib/csat/bundles/${BUNDLE}.lecture.json`)
 const BUNDLE_JSON = path.resolve(`src/lib/csat/bundles/${BUNDLE}.json`)
 const ATLAS = path.resolve('src/lib/csat/trap-atlas.json')
 
-type Short = { r: LectureRole; t: string; p?: number; s: (string | { en: string })[] }
+type Short = { r: LectureRole; t: string; p?: number; s: (string | { en: string })[]; tip?: boolean }
 type Pause = { after: string; ask: 'pick-sentence' | 'pick-option'; prompt: string; options?: string[]; accept: number | number[] }
-type Frag = { cues: Short[]; pauses?: Pause[] }
+type Frag = { cues: Short[]; pauses?: Pause[]; punch?: string }
 type ItemFrags = { open?: Frag; transform?: Frag; lures?: Record<string, { long?: Frag; short?: Frag }> }
-type LectureFile = { bundle: string; spec: string; items: Record<string, ItemFrags>; contrast?: Frag }
+type LectureFile = { bundle: string; spec: string; refrain?: string; items: Record<string, ItemFrags>; contrast?: Frag }
 type ChunkItem = {
   id: string
   answer: number | null
@@ -106,6 +106,61 @@ function trapVocabIssues(ko: string, analysisLabel: string | undefined): string[
   return out
 }
 
+const splitBreaks = (s: string) => s.split('//').map((x) => x.trim()).filter(Boolean)
+const BREAK_SEC = 0.5
+const breaksOf = (f: Frag) => f.cues.reduce((n, c) => n + c.s.reduce((m, x) => m + (typeof x === 'string' ? x.split('//').length - 1 : 0), 0), 0)
+
+// ── 규격 v2.1 전달 층 검사(SPEC_V2 §5) ─────────────────────────────────
+const V21 = lec.spec === 'v2.1'
+/** 문장 목록 — 한국어는 . ? ! 로 끊고(쉼 // 도 끊음), 영어 조각은 그 자리의 한 덩어리 */
+function sentencesOf(f: Frag): string[] {
+  const out: string[] = []
+  for (const c of f.cues)
+    for (const x of c.s) {
+      if (typeof x !== 'string') {
+        out.push(x.en)
+        continue
+      }
+      for (const part of splitBreaks(x)) out.push(...(part.match(/[^.?!]+[.?!]*/g) ?? []).map((s) => s.trim()).filter(Boolean))
+    }
+  return out
+}
+/** 음절 — 한글 음절 · 숫자 한 자씩, 영어 낱말은 두 음절로 친다 */
+const syllables = (s: string) => (s.match(/[가-힣0-9]/g)?.length ?? 0) + 2 * (s.match(/[A-Za-z]+(?:'[a-z]+)?/g)?.length ?? 0)
+const BELITTLE = [/이걸\s*틀려/, /이것도\s*몰라/, /쉬운\s*문제/, /당연히\s*맞혀야/, /틀리면\s*안\s*돼/]
+const flatS = (s: string) => s.replace(/\s+/g, '')
+function v21Issues(label: string, kind: string, f: Frag, refrainHere: boolean): string[] {
+  const out: string[] = []
+  const sents = sentencesOf(f)
+  const refrain = lec.refrain ? sentencesOf({ cues: [{ r: 'wrapup', t: 'procedure', s: [lec.refrain] }] }) : []
+  let body = sents
+  if (refrainHere) {
+    if (!refrain.length) out.push('후렴(refrain)이 정해지지 않았다')
+    else if (flatS(sents.slice(-refrain.length).join(' ')) !== flatS(refrain.join(' '))) out.push('후렴이 조각 끝에 글자 그대로 없다')
+    else body = sents.slice(0, -refrain.length)
+  }
+  if (!f.punch) out.push('한 방(punch)이 없다')
+  else {
+    if (flatS(body.at(-1) ?? '') !== flatS(f.punch)) out.push(`마지막 문장(「${body.at(-1) ?? ''}」)이 한 방이 아니다`)
+    const n = syllables(f.punch)
+    if (n > 16) out.push(`한 방 ${n}음절 — 12음절 안팎`)
+  }
+  const ko = sents.filter((s) => /[가-힣]/.test(s))
+  const avg = ko.length ? ko.reduce((a, s) => a + syllables(s), 0) / ko.length : 0
+  if (avg > 15) out.push(`평균 문장 ${avg.toFixed(1)}음절 — 15 이하`)
+  const asks = sents.filter((s) => s.endsWith('?')).length
+  if (asks > 2) out.push(`되묻기 ${asks}회 — 조각당 2회까지`)
+  f.cues.forEach((c, i) => {
+    if (!c.tip) return
+    const here = [c, f.cues[i + 1]].filter(Boolean).some((x) => x!.s.some((y) => typeof y === 'string' && y.includes('단,')))
+    if (!here) out.push(`c${i + 1} 요령 문장 뒤에 「단,」이 없다`)
+  })
+  if (kind === 'contrast' && !sents.some((s) => s.includes('단,'))) out.push('대조 조각에 요령의 조건(「단,」)이 없다')
+  const all = sents.join(' ')
+  for (const re of BELITTLE) if (re.test(all)) out.push(`깎아내리는 말(${re.source})`)
+  return out.map((m) => `${label}: v2.1 ${m}`)
+}
+
 const problems: string[] = []
 const lines: string[] = []
 let anyKoAddress = false
@@ -113,7 +168,7 @@ let anyKoAddress = false
 function expand(id: string, f: Frag, sentenceCount: number) {
   const raw: string[] = []
   const cues: LectureCue[] = f.cues.map((c, i) => {
-    const segs: LectureSegment[] = c.s.map((x) => (typeof x === 'string' ? { lang: 'ko-KR' as const, text: x } : { lang: 'en-US' as const, text: x.en }))
+    const segs: LectureSegment[] = c.s.flatMap((x) => (typeof x === 'string' ? splitBreaks(x).map((text) => ({ lang: 'ko-KR' as const, text })) : [{ lang: 'en-US' as const, text: x.en }]))
     for (const g of segs) if (g.lang === 'ko-KR') for (const m of rawNumeralIssues(g.text)) raw.push(`c${i + 1} raw-numeral ${m}`)
     return {
       id: `c${i + 1}`,
@@ -172,6 +227,7 @@ function check(label: string, kind: string, f: Frag | undefined, ctxItems: Chunk
   const ko = lecture.cues.flatMap((c) => c.segments.filter((g) => g.lang === 'ko-KR').map((g) => g.text)).join(' ')
   if (ko.includes('여러분')) anyKoAddress = true
   if (kind.startsWith('lure')) for (const m of trapVocabIssues(ko, trapLabel)) problems.push(`${label}: ${m}`)
+  if (V21) problems.push(...v21Issues(label, kind, f, kind === 'contrast' || kind === 'transform'))
   if (kind === 'contrast' && /번째\s*문장|첫\s*문장/.test(ko)) problems.push(`${label}: contrast 에 문장 번호(문항 사실)가 있다`)
   if (kind === 'open') {
     if (/정답/.test(ko)) problems.push(`${label}: 여는 말이 「정답」을 말한다`)
@@ -195,7 +251,7 @@ function check(label: string, kind: string, f: Frag | undefined, ctxItems: Chunk
     } else problems.push(`${label}: 모르는 멈춤 ${String((p as { ask: string }).ask)}`)
   }
   // 길이 — 쉼 포함
-  const sec = Math.round((lecture.cues.reduce((a, c) => a + estimateSec(c.segments), 0) + lecture.cues.reduce((a, c) => a + c.pause_after_ms, 0) / 1000) * 10) / 10
+  const sec = Math.round((lecture.cues.reduce((a, c) => a + estimateSec(c.segments), 0) + lecture.cues.reduce((a, c) => a + c.pause_after_ms, 0) / 1000 + breaksOf(f) * BREAK_SEC) * 10) / 10
   const [lo, hi] = RANGE[kind]
   if (sec < lo || sec > hi) problems.push(`${label}: ${sec}초 — ${lo}~${hi} 밖`)
   lines.push(`${label.padEnd(28)} ${String(sec).padStart(5)}초 · 큐 ${f.cues.length}`)

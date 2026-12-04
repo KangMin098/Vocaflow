@@ -24,11 +24,15 @@ import purpose01Lecture from './purpose-01.lecture.json'
 
 // ── 강의 조각 원본(규격 v2 §4) ───────────────────────────────────────
 
-export interface ShortCue { r: LectureRole; t: string; p?: number; s: (string | { en: string })[] }
-export interface RawFragment { cues: ShortCue[]; pauses?: FragmentPause[] }
+/** 약식 큐 — 한국어 문자열 안의 ` // ` 는 짧은 쉼(약 500ms, TTS 에서는 SSML break). tip = 요령 문장(규격 v2.1 ⑧ — 이 큐나 다음 큐에 「단,」) */
+export interface ShortCue { r: LectureRole; t: string; p?: number; s: (string | { en: string })[]; tip?: boolean }
+/** punch = 조각의 한 방(규격 v2.1 ① — 조각 마지막 문장, 후렴이 붙는 조각은 후렴 바로 앞 문장) */
+export interface RawFragment { cues: ShortCue[]; pauses?: FragmentPause[]; punch?: string }
 export interface BundleLectureData {
   bundle: string
   spec: string
+  /** 묶음 후렴(규격 v2.1 ⑦) — 공부 문항 transform 끝 · contrast 끝에 글자 그대로 */
+  refrain?: string
   items: Record<string, { open?: RawFragment; transform?: RawFragment; lures?: Record<string, { long?: RawFragment; short?: RawFragment }> }>
   contrast?: RawFragment
 }
@@ -133,12 +137,17 @@ export async function hasAnswerExposure(db: SupabaseClient, userId: string, item
 
 // ── 강의 조각 ────────────────────────────────────────────────────────
 
+/** ` // ` 쉼 표시 — 화면 음성(브라우저)은 토막을 나눠 읽는다(토막 사이 짧은 틈). 서버 TTS 는 같은 자리에 SSML break */
+export function splitBreaks(text: string): string[] {
+  return text.split('//').map((x) => x.trim()).filter(Boolean)
+}
+
 const DEFAULT_PAUSE: Partial<Record<LectureRole, number>> = { intro: 500, evidence: 800, eliminate: 400, trap: 600, wrapup: 900 }
 
 /** 약식 큐 → 엔진 큐(id c1…) · 멈춤 자리에서 토막을 나눈다. reveal=false 면 멈춤의 accept 를 지운다 */
 export function fragmentParts(f: RawFragment, reveal: boolean, idPrefix = ''): FragmentPart[] {
   const cues: LectureCue[] = f.cues.map((c, i) => {
-    const segs: LectureSegment[] = c.s.map((x) => (typeof x === 'string' ? { lang: 'ko-KR' as const, text: x } : { lang: 'en-US' as const, text: x.en }))
+    const segs: LectureSegment[] = c.s.flatMap((x) => (typeof x === 'string' ? splitBreaks(x).map((text) => ({ lang: 'ko-KR' as const, text })) : [{ lang: 'en-US' as const, text: x.en }]))
     return {
       id: `${idPrefix}c${i + 1}`,
       order: i + 1,

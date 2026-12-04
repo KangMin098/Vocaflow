@@ -116,7 +116,12 @@ button.bar:hover { border-color: var(--bd); }
 /* 원문 곁판 — 넓은 화면에서 오른쪽 고정 열, 좁으면 아래로. 주 행동은 왼쪽 판에만 */
 .flow[data-paper='true'] { max-width: 1180px; }
 .withPaper { display: grid; gap: 16px; align-items: start; }
-@media (min-width: 1100px) { .withPaper { grid-template-columns: minmax(0, 1fr) minmax(320px, 420px); } }
+@media (min-width: 1100px) {
+  .withPaper { grid-template-columns: minmax(0, 1fr) minmax(320px, 420px); }
+  /* 판단 단계 · 시험지 열림 — 원문이 넓은 주 영역, 답 · 확신이 곁 */
+  .withPaper[data-layout='paper-main'] { grid-template-columns: minmax(0, 1fr) minmax(300px, 380px); }
+  .withPaper[data-layout='paper-main'] > .paper { position: static; max-height: none; }
+}
 .paper { position: sticky; top: 16px; display: grid; gap: 8px; max-height: calc(100vh - 32px); overflow: auto; padding: 12px; border: 1px solid var(--bd); border-radius: 12px; background: var(--bg); }
 
 /* 시험지 준비(3차 §1) — 꾸밈 없이 구조만(시안 전) */
