@@ -44,7 +44,17 @@ pnpm dlx tsx scripts/lcp/sourcing/request.mjs commit --dir <dir> --commit   # �
 pnpm dlx tsx scripts/lcp/sourcing/request.mjs process --dir <dir>   # LCP_INTERNAL_TOKEN + 로컬 3000 서버가 있을 때
 pnpm dlx tsx scripts/lcp/reprocess-book.mjs <book_id> --commit      # 없으면 같은 엔진을 CLI 로
 ```
-dev 경로는 `ready`(관리자 검수 대기)에서 멈춘다. 발행은 운영 `auto_curate_book` 또는 관리자 검수. `fetch failed` 는 네트워크 일시 오류 — 같은 명령을 다시 돌린다(교체 적재라 재실행 안전).
+dev 경로는 `ready`(관리자 검수 대기)에서 멈춘다. `fetch failed` 는 네트워크 일시 오류 — 같은 명령을 다시 돌린다(교체 적재라 재실행 안전).
+
+### S7b dev 에서 발행까지
+
+```
+pnpm dlx tsx scripts/lcp/sourcing/request.mjs publish --dir <dir>            # dry-run — 게이트·표지만 확인
+pnpm dlx tsx scripts/lcp/sourcing/request.mjs publish --dir <dir> --commit   # ready → published
+```
+관리자 force-publish 와 같은 게이트(`copyright_safe_in_kr` · 번역 권리 · `content_gate_publishable`)를 다시 확인하고 `status='ready'` 행만 올린다. 챕터 단어장은 `trg_lb_publish_word_sets` 트리거가 발행한다. SE 표지는 결정 규칙 URL 을 HEAD 로 확인한 뒤 빈 칸만 채운다. 결과(단어장 발행 수·학습자 노출 = `publish-gate.ts` 도서 조건)는 `publish.json` 에 남는다. 재실행 안전 — 이미 발행된 책은 검증만 한다. 운영은 `/admin/curation` 검수 화면.
+- `source_fetched_at … 없음` 오류 — 계보 트리거 차단. `reprocess-book.mjs <id> --commit` 로 다시 처리하면 채워진다(2026-12-04 이전 이 스크립트는 값을 안 썼다).
+- `statement timeout` — 챕터가 많은 책은 트리거가 REST 시간 한도(약 8초)를 넘는다. 게이트가 통과한 책만 SQL 로 올린다: `set statement_timeout='300s'; update library_books set status='published', published_at=now() where id='<id>' and status='ready' and copyright_safe_in_kr and content_gate_publishable('book',id);` 그다음 `publish --commit` 을 다시 돌려 검증 결과를 남긴다.
 
 ## S8 보고
 

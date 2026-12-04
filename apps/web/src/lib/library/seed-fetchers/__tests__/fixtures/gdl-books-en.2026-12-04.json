@@ -1,0 +1,220 @@
+{
+  "_recorded": "2026-12-04 GET https://content.digitallibrary.io/wp-json/content-api/v1/books/en — 1313권 중 라이선스별 표본 6권, 필드 축약",
+  "books": [
+    {
+      "postId": 45239,
+      "title": "I Love My Mom",
+      "description": "The girl in this story learns from her mother every day. Now she knows many things. Which of these can YOU do?\n",
+      "post_name": "i-love-my-mom-3",
+      "postLink": "https://content.digitallibrary.io/en/book/i-love-my-mom-3/",
+      "lastChanged": "2026-03-23 12:24:31",
+      "epubUrl": "https://content.digitallibrary.io/wp-json/epub-generator/v1/book/17974",
+      "publisher": "StoryWeaver",
+      "topic": [],
+      "language": [
+        {
+          "name": "English",
+          "slug": "en"
+        }
+      ],
+      "license": [
+        {
+          "name": "CC-BY-4.0",
+          "slug": "cc-by-4-0"
+        }
+      ],
+      "h5pFiles": [
+        "https://content.digitallibrary.io/wp-content/uploads/h5p/content/17974/images/coverImage.jpg"
+      ]
+    },
+    {
+      "postId": 36183,
+      "title": "Buibere the Hero",
+      "description": "Asika, a young determined girl, learns about a Timorese hero.  What do you think it takes to be a hero?",
+      "post_name": "buibere-the-hero",
+      "postLink": "https://content.digitallibrary.io/en/book/buibere-the-hero/",
+      "lastChanged": "2024-09-16 14:18:59",
+      "epubUrl": "https://content.digitallibrary.io/wp-json/epub-generator/v1/book/14315",
+      "publisher": "",
+      "topic": [
+        {
+          "name": "Level 4",
+          "slug": "level-4"
+        },
+        {
+          "name": "Library Books",
+          "slug": "library-books"
+        }
+      ],
+      "language": [
+        {
+          "name": "English",
+          "slug": "en"
+        }
+      ],
+      "license": [
+        {
+          "name": "CC-BY-NC-4.0",
+          "slug": "cc-by-nc-4-0"
+        }
+      ],
+      "h5pFiles": [
+        "https://content.digitallibrary.io/wp-content/uploads/h5p/content/14315/images/coverImage.jpeg"
+      ]
+    },
+    {
+      "postId": 2464,
+      "title": "We are not Alone",
+      "description": "We are not Alone",
+      "post_name": "we-are-not-alone",
+      "postLink": "https://content.digitallibrary.io/en/book/we-are-not-alone/",
+      "lastChanged": "2022-08-15 11:14:05",
+      "epubUrl": "https://content.digitallibrary.io/wp-content/uploads/2020/10/16877-7c82e3c3967af7cd0fc0bc6c6c18d468.epub",
+      "publisher": "3asafeer",
+      "topic": [
+        {
+          "name": "Collections",
+          "slug": "collections"
+        },
+        {
+          "name": "Level 1",
+          "slug": "level-1"
+        },
+        {
+          "name": "Library Books",
+          "slug": "library-books"
+        },
+        {
+          "name": "Read Aloud",
+          "slug": "read-aloud"
+        },
+        {
+          "name": "Science",
+          "slug": "science"
+        }
+      ],
+      "language": [
+        {
+          "name": "English",
+          "slug": "en"
+        }
+      ],
+      "license": [
+        {
+          "name": "cc-by-nc-sa-4-0",
+          "slug": "cc-by-nc-sa-4-0"
+        }
+      ],
+      "h5pFiles": [
+        "https://content.digitallibrary.io/wp-content/uploads/h5p/content/598/images/coverImage.jpg"
+      ]
+    },
+    {
+      "postId": 38728,
+      "title": "The ocean dream (Arrow &amp; comprehension in book)",
+      "description": "",
+      "post_name": "the-ocean-dream-arrow-comprehension-in-book",
+      "postLink": "https://content.digitallibrary.io/en/book/the-ocean-dream-arrow-comprehension-in-book/",
+      "lastChanged": "2023-12-05 10:16:36",
+      "epubUrl": "",
+      "publisher": "",
+      "topic": [
+        {
+          "name": "Test",
+          "slug": "test"
+        }
+      ],
+      "language": [
+        {
+          "name": "English",
+          "slug": "en"
+        },
+        {
+          "name": "Makassar",
+          "slug": "mak"
+        },
+        {
+          "name": "Melayu Manado",
+          "slug": "xmm"
+        }
+      ],
+      "license": [
+        {
+          "name": "CC-BY-SA 4.0",
+          "slug": "cc-by-sa-4-0"
+        }
+      ],
+      "h5pFiles": [
+        "https://content.digitallibrary.io/wp-content/uploads/h5p/content/15280/images/coverImage-64cff4e0c6770.png"
+      ]
+    },
+    {
+      "postId": 37775,
+      "title": "Big Buck Bunny",
+      "description": "",
+      "post_name": "big-buck-bunny",
+      "postLink": "https://content.digitallibrary.io/en/book/big-buck-bunny/",
+      "lastChanged": "2024-01-17 12:29:39",
+      "epubUrl": "",
+      "publisher": "",
+      "topic": [
+        {
+          "name": "Our planet",
+          "slug": "our-planet"
+        }
+      ],
+      "language": [
+        {
+          "name": "English",
+          "slug": "en"
+        }
+      ],
+      "license": [
+        {
+          "name": "CC-BY-3.0",
+          "slug": "cc-by-3-0"
+        }
+      ],
+      "h5pFiles": []
+    },
+    {
+      "postId": 1738,
+      "title": "Graca's Dream",
+      "description": "The inspiring story of Graça Machel, and her dream to instill a love for reading and learning in the children of Mozambique and the rest of Africa.",
+      "post_name": "gracas-dream",
+      "postLink": "https://content.digitallibrary.io/en/book/gracas-dream/",
+      "lastChanged": "2023-08-07 13:14:53",
+      "epubUrl": "https://content.digitallibrary.io/wp-content/uploads/2020/10/15055-7c82e3c3967af7cd0fc0bc6c6c18d468.epub",
+      "publisher": "BookDash",
+      "topic": [
+        {
+          "name": "Level 2",
+          "slug": "level-2"
+        },
+        {
+          "name": "Library Books",
+          "slug": "library-books"
+        },
+        {
+          "name": "Read Aloud",
+          "slug": "read-aloud"
+        }
+      ],
+      "language": [
+        {
+          "name": "English",
+          "slug": "en"
+        }
+      ],
+      "license": [
+        {
+          "name": "CC-BY-4.0",
+          "slug": "cc-by-4-0"
+        }
+      ],
+      "h5pFiles": [
+        "https://content.digitallibrary.io/wp-content/uploads/h5p/content/235/images/coverImage.jpg"
+      ]
+    }
+  ]
+}

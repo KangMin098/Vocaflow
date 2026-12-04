@@ -19,13 +19,15 @@ const query = (href: string) => new URL(href, 'https://internal.invalid').search
 
 describe('작업 라인 — 원본 도서 ↔ 이야기 판본', () => {
   it('라벨은 도움말 탭 키와 같은 문자열이다', () => {
-    expect(CURATION_LINES.map((line) => line.label)).toEqual(['원본 도서', '이야기 판본'])
+    expect(CURATION_LINES.map((line) => line.label)).toEqual(['원본 도서', '이야기 판본', '소싱 요청'])
   })
 
   it('없거나 모르는 line 은 원본 라인이다', () => {
     expect(curationLine(new URLSearchParams(''))).toBe('original')
     expect(curationLine(new URLSearchParams('line=unknown'))).toBe('original')
     expect(curationLine(new URLSearchParams('line=story'))).toBe('story')
+    expect(curationLine(new URLSearchParams('line=sourcing'))).toBe('sourcing')
+    expect(curationLineHref(new URLSearchParams('view=review'), 'sourcing')).toBe('/admin/curation?view=review&line=sourcing')
   })
 
   it('이야기 라인으로 갔다가 돌아오면 원본 URL 이 정확히 되살아난다', () => {

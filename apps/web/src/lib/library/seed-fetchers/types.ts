@@ -17,6 +17,11 @@ export type SeedSource =
   | 'storyweaver'
   | 'pressbooks'
 
+/** 소싱 plan(후보 탐색)에서만 쓰는 소스 — DB source CHECK 제약에 아직 없어 적재 불가.
+ *  제약 초안: docs/proposals/lcp-sourcing-p2-new-sources.sql · 적재 차단: sourcing/committable.ts */
+export type PlanOnlySeedSource = 'gdl' | 'book_dash' | 'bloom'
+export type AnySeedSource = SeedSource | PlanOnlySeedSource
+
 export interface FetchBatchParams {
   // ── 공통 ─────────────────────────────────
   sort?: string              // 'popular' | 'recent' | 'alpha' | 'ascending' | 'descending' | ...
@@ -68,7 +73,7 @@ export interface FetchBatchParams {
 }
 
 export interface SeedRow {
-  source: SeedSource
+  source: AnySeedSource
   source_id: string
   title: string
   author: string | null
@@ -91,10 +96,12 @@ export interface SeedRow {
   est_v_level?: number | null
   /** Gutendex 만 — 번역자(권리 판정용). library_seed_catalog 열이 아니므로 upsert 전 제거된다. */
   translators?: Array<{ name: string; death_year: number | null }>
+  /** 책마다 라이선스가 다른 소스(GDL·Bloom)만 — plan 의 권리 판정이 SOURCE_LICENSE 대신 쓴다. upsert 전 제거. */
+  license?: string | null
 }
 
 export interface FetchBatchResult {
-  source: SeedSource
+  source: AnySeedSource
   total_available: number | null
   fetched: SeedRow[]
   next_offset: number | null

@@ -39,6 +39,7 @@ import type { WikisourcePreview } from '@/components/admin/curation/WikisourceId
 import type { OpenStaxPreview } from '@/components/admin/curation/OpenStaxIdTab'
 import type { StoryWeaverPreview } from '@/components/admin/curation/StoryWeaverIdTab'
 import { StoryCurationClient } from './StoryCurationClient'
+import { SourcingRunsPanel } from './SourcingRunsPanel'
 
 interface AdminCurationClientProps {
   catalogs: SourceCatalog[]
@@ -112,6 +113,17 @@ export function AdminCurationClient({ catalogs, books, stats }: AdminCurationCli
 
   const storyLabel = CURATION_LINES.find((item) => item.key === 'story')!.label
 
+  if (line === 'sourcing') {
+    const sourcingLabel = CURATION_LINES.find((item) => item.key === 'sourcing')!.label
+    return (
+      <div className="flex flex-col gap-6" data-curation-ready={ready || undefined} data-curation-line="sourcing">
+        <LineSwitch line={line} onChange={setLine} />
+        {/* 소싱 요청 라인의 도움말 — 키는 CURATION_LINES 의 라벨 문자열이다. */}
+        <AdminScreenHelp screen="curation" tab={sourcingLabel} className="-mb-2" />
+        <SourcingRunsPanel />
+      </div>
+    )
+  }
   if (line === 'story') {
     return (
       <div className="flex flex-col gap-6" data-curation-ready={ready || undefined} data-curation-line="story">

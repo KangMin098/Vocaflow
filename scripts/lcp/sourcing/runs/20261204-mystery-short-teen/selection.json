@@ -1,0 +1,51 @@
+{
+  "picks": [
+    {
+      "key": "adventures of sherlock holmes|doyle",
+      "why": "홈스 단편집 1권(1892, 12편) — 「보헤미아 스캔들」「빨간 머리 연맹」처럼 한 편 30분 안팎의 완결형 추리라 고등학생이 한 번에 한 편씩 읽기 좋다. SE 추리 인기 1위·단편 표지.",
+      "rights_basis": {
+        "author": "Arthur Conan Doyle",
+        "author_death_year": 1930,
+        "death_year_source_url": "https://www.wikidata.org/wiki/Q35610",
+        "license": "PD-US",
+        "source_url": "https://standardebooks.org/ebooks/arthur-conan-doyle/the-adventures-of-sherlock-holmes",
+        "translator": null
+      },
+      "cautions": ["빅토리아 시대 어휘·문체 — B2 이상"]
+    },
+    {
+      "key": "short fiction|poe",
+      "why": "추리 소설의 원형 「모르그가의 살인」「도둑맞은 편지」「황금벌레」가 들어 있는 포 단편집 — 장르의 출발점을 원전으로. 단편 표지·인기 상위.",
+      "rights_basis": {
+        "author": "Edgar Allan Poe",
+        "author_death_year": 1849,
+        "death_year_source_url": "https://www.wikidata.org/wiki/Q16867",
+        "license": "PD-US",
+        "source_url": "https://standardebooks.org/ebooks/edgar-allan-poe/short-fiction",
+        "translator": null
+      },
+      "cautions": ["공포 단편(「어셔가의 몰락」 등)이 섞여 있다 — 추리 단편만 발췌해 쓰는 편이 맞다", "19세기 전반 문체 — 어려움"]
+    },
+    {
+      "key": "memoirs of sherlock holmes|doyle",
+      "why": "홈스 단편집 2권(1894) — 「실버 블레이즈」「마지막 사건」 등. 1권과 이어 읽을 수 있고, 점수가 조금 높은 Casebook(1927)보다 문장이 단순하고 유명 단편이 많다.",
+      "rights_basis": {
+        "author": "Arthur Conan Doyle",
+        "author_death_year": 1930,
+        "death_year_source_url": "https://www.wikidata.org/wiki/Q35610",
+        "license": "PD-US",
+        "source_url": "https://standardebooks.org/ebooks/arthur-conan-doyle/the-memoirs-of-sherlock-holmes",
+        "translator": null
+      },
+      "cautions": ["「마지막 사건」의 결말(홈스의 죽음)은 다음 권 읽기 동기로 쓸 수 있다"]
+    }
+  ],
+  "runners_up": [
+    { "key": "gold bag|wells", "title": "The Gold Bag", "reason": "인기 2위지만 장편 — 단편 주문에 맞지 않음" },
+    { "key": "green mummy|hume", "title": "The Green Mummy", "reason": "장편" },
+    { "key": "hound of the baskervilles|doyle", "title": "The Hound of the Baskervilles", "reason": "홈스 장편" },
+    { "key": "casebook of sherlock holmes|doyle", "title": "The Casebook of Sherlock Holmes", "reason": "단편집이지만 후기작(1927)으로 문체가 더 무겁고 성인 주제가 섞임 — Memoirs 로 교체" }
+  ],
+  "overrode_rank": true,
+  "override_reason": "통과(pass) 후보가 0이라(SE 는 사망연도를 주지 않아 전부 보류) 점수 상위 비교 대상이 없지만, 보류 상위에서 장편(2–5·7위)을 건너뛰고 단편집만 골랐다. 셋째는 점수가 약간 높은 Casebook 대신 Memoirs."
+}

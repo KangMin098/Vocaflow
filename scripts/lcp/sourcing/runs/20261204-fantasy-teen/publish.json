@@ -1,0 +1,41 @@
+{
+  "published_at": "2026-12-04T02:31:30.071Z",
+  "books": [
+    {
+      "book_id": "44f43a01-0e53-4200-baa6-c5f694f336c6",
+      "title": "A Princess of Mars",
+      "before": "published",
+      "result": "already_published",
+      "cover": "present",
+      "word_sets": {
+        "total": 28,
+        "published": 28
+      },
+      "learner_visible": true
+    },
+    {
+      "book_id": "cc9722c5-e56c-45f5-8391-0df1eaabcf65",
+      "title": "The Lost World",
+      "before": "published",
+      "result": "already_published",
+      "cover": "present",
+      "word_sets": {
+        "total": 16,
+        "published": 16
+      },
+      "learner_visible": true
+    },
+    {
+      "book_id": "23262506-f2a5-4614-b598-ff5e4b0faa6e",
+      "title": "Five Children and It",
+      "before": "published",
+      "result": "already_published",
+      "cover": "present",
+      "word_sets": {
+        "total": 11,
+        "published": 11
+      },
+      "learner_visible": true
+    }
+  ]
+}

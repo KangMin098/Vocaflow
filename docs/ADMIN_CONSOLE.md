@@ -309,6 +309,12 @@ manifest(파일) · `storage.objects` · `funnel_events` 셋으로 전부 답한
 
 URL: view=library|collect|review, method=sources|bulk|seed|id|wikibooks|wikisource|openstax|storyweaver. 목록의 q/source/level/status/page/selected도 URL에서 복원한다. 25행씩 표시하고 전체 선택은 현재 페이지만 대상으로 한다. 명시적으로 고른 다른 페이지의 항목은 일괄 선택 수에 남는다. 필터 변경 시 페이지를 초기화하고, 큐 추가 성공 후에는 검색 조건을 해제한 전체 목록으로 돌아간다.
 
+### 작업 라인 — 소싱 요청 (2026-12-04)
+
+「작업 라인」의 세 번째 항목 **소싱 요청**(`line=sourcing`)은 말로 주문한 도서 소싱(`/book-source`) 실행 기록을 읽기 전용으로 보여 준다. 파일 기반 · 새 테이블 없음.
+`GET /api/admin/library/sourcing-runs`(`requireAdminApi`)가 서버에서 `scripts/lcp/sourcing/runs/<실행>/` 의 request · candidates · selection · commit · status JSON 과 report.md 를 읽는다(최신 30개 · 디렉터리 이름은 슬러그만 허용 · 고정 파일 이름만 읽어 경로 이탈 차단 · 없는/깨진 파일은 「없는 파일」로 표시).
+실행마다 요청 해석 · 소스 조회 결과 · 후보 점수와 판정 사유 · 권리 배지(미국/한국/라이선스/근거 링크) · 선정 근거 · 차점작 · 순위 뒤집기 사유 · 커밋 도서의 LCP 상태(status.json 스냅숏 + 관리자 세션으로 읽은 현재 `library_books`)를 보인다. 정규화: `lib/admin/sourcing-runs.ts`. 도움말 키 「소싱 요청」.
+
 ### 작업 라인 — 원본 도서 / 이야기 판본 (LCP Story S4 · T-0174 코드 독립 수용 완료)
 
 화면 맨 위 「작업 라인」에서 **원본 도서**(위의 도서 목록 · 수집 · 검토 대기 그대로)와 **이야기 판본**을 고른다. 라인 전환은 URL 의 `line` 하나만 넣거나 뺀다(`line=story`, 없거나 모르는 값은 원본) —

@@ -27,11 +27,15 @@ export function extractBody(rawContent: string): string {
     }
   }
 
+  // 본문 시작 뒤에서 가장 먼저 나오는 끝 표지 — 구형 텍스트는 "End of the Project Gutenberg EBook …" 줄이
+  // "*** END OF THIS …" 보다 앞에 있어, 첫 정규식에서 멈추면 그 줄이 본문 끝에 새어 들어갔다(2026-12-04 회귀).
   for (const re of END_MARKERS) {
-    const m = rawContent.match(re)
-    if (m && m.index !== undefined) {
-      endIdx = m.index
-      break
+    const g = new RegExp(re.source, re.flags.includes('g') ? re.flags : re.flags + 'g')
+    for (const m of rawContent.matchAll(g)) {
+      if (m.index >= startIdx) {
+        endIdx = Math.min(endIdx, m.index)
+        break
+      }
     }
   }
 

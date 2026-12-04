@@ -94,12 +94,14 @@ export function curationPage<T>(rows: readonly T[], requested: string | null, pa
 export const CURATION_LINES = [
   { key: 'original', label: '원본 도서' },
   { key: 'story', label: '이야기 판본' },
+  { key: 'sourcing', label: '소싱 요청' },
 ] as const
 export type CurationLine = (typeof CURATION_LINES)[number]['key']
 
 /** 없거나 모르는 값은 원본 라인이다(기존 URL 은 전부 원본 라인으로 읽힌다). */
 export function curationLine(params: Pick<URLSearchParams, 'get'>): CurationLine {
-  return params.get('line') === 'story' ? 'story' : 'original'
+  const value = params.get('line')
+  return value === 'story' || value === 'sourcing' ? value : 'original'
 }
 
 function curationQueryHref(next: URLSearchParams) {
@@ -109,7 +111,7 @@ function curationQueryHref(next: URLSearchParams) {
 
 export function curationLineHref(params: { toString(): string }, line: CurationLine) {
   const next = new URLSearchParams(params.toString())
-  if (line === 'story') next.set('line', 'story')
+  if (line !== 'original') next.set('line', line)
   else next.delete('line')
   return curationQueryHref(next)
 }

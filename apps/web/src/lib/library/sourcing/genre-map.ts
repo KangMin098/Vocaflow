@@ -7,13 +7,13 @@
 //   - Standard Ebooks: subjectSlug → /subjects/<slug>?sort=popularity (2026-12-04 fetcher 확장)
 // 설계: docs/proposals/lcp-sourcing-request.md §5.1
 
-import type { FetchBatchParams, SeedSource } from '../seed-fetchers/types'
-import type { SourcingGenre } from './request'
+import type { AnySeedSource, FetchBatchParams } from '../seed-fetchers/types'
+import type { SourcingAudience, SourcingGenre, SourcingKind } from './request'
 
 type GenreParams = Partial<FetchBatchParams>
 type SourceMap = Partial<Record<SourcingGenre, GenreParams>>
 
-export const GENRE_MAP: Partial<Record<SeedSource, SourceMap>> = {
+export const GENRE_MAP: Partial<Record<AnySeedSource, SourceMap>> = {
   gutenberg: {
     fantasy: { genre: 'fantasy', sort: 'popular' },
     adventure: { genre: 'adventure', sort: 'popular' },
@@ -66,7 +66,7 @@ export const GENRE_MAP: Partial<Record<SeedSource, SourceMap>> = {
 }
 
 /** 이 요청에서 소스가 받을 파라미터 목록(장르마다 한 번). 매핑이 하나도 없으면 null. */
-export function paramsForSource(source: SeedSource, genres: SourcingGenre[]): GenreParams[] | null {
+export function paramsForSource(source: AnySeedSource, genres: SourcingGenre[]): GenreParams[] | null {
   const map = GENRE_MAP[source]
   if (!map) return null
   const out: GenreParams[] = []
@@ -75,6 +75,48 @@ export function paramsForSource(source: SeedSource, genres: SourcingGenre[]): Ge
     if (p) out.push(p)
   }
   return out.length ? out : null
+}
+
+/** 그림책 소스 — kind=picture_book 일 때만 탐색하고, 다른 kind 에서는 건너뛴다(장편 요청에 그림책이 섞이지 않게). */
+export const PICTURE_BOOK_SOURCES = new Set<AnySeedSource>(['storyweaver', 'gdl', 'book_dash', 'bloom'])
+
+/** 그림책 소스의 기본 파라미터 — 장르 대신 대상(나이)으로 고른다. StoryWeaver genre=레벨(1–4). */
+function pictureBookParams(source: AnySeedSource, audience: SourcingAudience): GenreParams[] {
+  if (source === 'storyweaver') {
+    // 초등(child) = 레벨 1·2(한두 줄 · 쉬움), 그 밖 = 레벨 3·4
+    return audience === 'child' ? [{ genre: '1' }, { genre: '2' }] : [{ genre: '3' }, { genre: '4' }]
+  }
+  return [{}]
+}
+
+export interface SourceRoute {
+  params: GenreParams[] | null
+  /** params=null 일 때 보고서에 적는 사유 */
+  reason: string | null
+}
+
+/**
+ * 요청(kind·장르·대상)에 맞는 소스별 파라미터.
+ *   - picture_book: 그림책 소스만. 장르가 비었거나 매핑이 없으면 대상 기반 기본값.
+ *   - 그 밖: 그림책 소스는 건너뛰고 장르 매핑(paramsForSource)을 쓴다.
+ */
+export function routeSource(
+  source: AnySeedSource,
+  req: { kind: SourcingKind; genres: SourcingGenre[]; audience: SourcingAudience },
+): SourceRoute {
+  const picture = PICTURE_BOOK_SOURCES.has(source)
+  if (req.kind === 'picture_book') {
+    if (!picture) return { params: null, reason: '그림책 요청 — 그림책 소스가 아님' }
+    return { params: paramsForSource(source, req.genres) ?? pictureBookParams(source, req.audience), reason: null }
+  }
+  if (picture) return { params: null, reason: `그림책 소스 — kind=${req.kind} 요청에서 제외` }
+  if (req.genres.length === 0) return { params: null, reason: '장르 없음(그림책 외 요청은 장르 필요)' }
+  const params = paramsForSource(source, req.genres)
+  if (!params) return { params: null, reason: `장르 매핑 없음(${req.genres.join(',')})` }
+  // 단편 요청 — SE 는 단편(집)을 'shorts' 주제로 묶는다. 장르 목록과 같이 받아 겹치는 책에 단편 표지를 붙인다
+  // (SE 목록은 낱말 수·주제를 주지 않아 이것 없이는 단편과 장편이 같은 점수였다 — 2026-12-04 추리 단편 주문).
+  if (req.kind === 'short_story' && source === 'standard_ebooks') params.push({ subjectSlug: 'shorts', sort: 'popularity' })
+  return { params, reason: null }
 }
 
 /** 장르 일치 강도 판정용 — 후보 subjects/genre 에서 찾을 낱말 */

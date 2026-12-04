@@ -35,6 +35,8 @@ export interface FitSignals {
 
 /** 성인 전용 주제 표지 — teen·child 요청에서 탈락 */
 export const ADULT_ONLY = /erotic|sexual|sex instruction|pornograph|prostitut/i
+/** 단편(집) 표지 — 제목·주제 */
+export const SHORT_STORY = /short stor|short fiction|\bshorts\b|\bstories\b|\btales\b|novella/i
 const YOUTH = /juvenile|children|young adult|boys|girls|school stories/i
 
 export function fitScore(c: FitSignals, req: SourcingRequest): { fit: number; notes: string[] } {
@@ -47,8 +49,9 @@ export function fitScore(c: FitSignals, req: SourcingRequest): { fit: number; no
     const re = new RegExp(GENRE_KEYWORDS[g].source, 'gi')
     genreHits = Math.max(genreHits, (text.match(re) ?? []).length)
   }
-  const genre = genreHits >= 2 ? 1 : genreHits === 1 ? 0.6 : 0.2
-  if (genreHits === 0) notes.push('장르 표지 약함(검색 결과로만 걸림)')
+  // 장르 없는 요청(그림책 등)은 장르 축을 중립(0.6)으로 — 없는 조건으로 감점하지 않는다
+  const genre = req.genres.length === 0 ? 0.6 : genreHits >= 2 ? 1 : genreHits === 1 ? 0.6 : 0.2
+  if (req.genres.length > 0 && genreHits === 0) notes.push('장르 표지 약함(검색 결과로만 걸림)')
 
   // 대상 신호
   let audience = 0.5
@@ -72,7 +75,19 @@ export function fitScore(c: FitSignals, req: SourcingRequest): { fit: number; no
     range = Math.min(range === 0.5 ? 1 : range, ok ? 1 : 0)
   }
 
-  const fit = 0.5 * genre + 0.3 * audience + 0.2 * range
+  // 형태(kind) 신호 — 단편은 제목·주제의 단편 표지나 짧은 분량, 아동 그림책은 가장 쉬운 레벨
+  let kind = 0.5
+  if (req.kind === 'short_story') {
+    if (SHORT_STORY.test([c.title, ...c.subjects].join(' | '))) {
+      kind = 1
+      notes.push('단편(집) 표지')
+    } else if (c.wordCount != null) kind = c.wordCount <= 25_000 ? 1 : 0.2
+    else kind = 0.3
+  } else if (req.kind === 'picture_book' && req.audience === 'child' && c.estVLevel != null) {
+    kind = c.estVLevel <= 2 ? 1 : c.estVLevel <= 3 ? 0.7 : 0.3
+  }
+
+  const fit = 0.45 * genre + 0.25 * audience + 0.15 * range + 0.15 * kind
   return { fit: Math.round(fit * 1000) / 1000, notes }
 }
 

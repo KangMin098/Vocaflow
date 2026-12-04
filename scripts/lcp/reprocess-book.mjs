@@ -130,6 +130,8 @@ const { error: upErr } = await db
     word_count: result.word_count,
     chapter_count: result.chapter_count,
     reading_minutes: result.reading_minutes,
+    // 계보 전방 기록(C1-01) — 없으면 발행 트리거가 막는다(dev-process·reprocess-all-se 와 같은 값).
+    source_fetched_at: pipeline.bookSourceFetchedAt(raw),
     status: 'ready',
     status_message: null,
   })

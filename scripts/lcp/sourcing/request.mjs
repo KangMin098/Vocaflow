@@ -12,6 +12,8 @@
 //       기본 dry-run. --commit 일 때만 쓴다. 같은 선정 재실행은 신규 0(멱등).
 //   pnpm dlx tsx scripts/lcp/sourcing/request.mjs process --dir <dir>
 //       queued 책을 로컬 dev 서버 /api/lcp/dev-process 로 처리(X-LCP-Token). 서버·토큰 없으면 안내만.
+//   pnpm dlx tsx scripts/lcp/sourcing/request.mjs publish --dir <dir> [--commit]
+//       S7(dev). ready → published(관리자 발행과 같은 게이트) · SE 표지 · 챕터 단어장·학습자 노출 확인. 재실행 안전.
 //   pnpm dlx tsx scripts/lcp/sourcing/request.mjs status --dir <dir>
 //       넣은 책의 LCP 상태(published/ready/failed + 사유).
 //
@@ -35,6 +37,7 @@ const { upsertSeedRows } = await import('../../../apps/web/src/lib/library/seed-
 const { normalizeSourcingRequest } = await import('../../../apps/web/src/lib/library/sourcing/request.ts')
 const { runPlan } = await import('../../../apps/web/src/lib/library/sourcing/plan.ts')
 const { workKey } = await import('../../../apps/web/src/lib/library/sourcing/work-key.ts')
+const { krFreeByDeath } = await import('../../../apps/web/src/lib/library/sourcing/rights.ts')
 const { validateSelection } = await import('../../../apps/web/src/lib/library/sourcing/selection.ts')
 
 const DEV_PROJECT_REF = 'jajenrevcbmrpaliomxv'
@@ -102,16 +105,28 @@ async function loadOwned(client) {
   return owned
 }
 
+function olNote(w) {
+  const o = w.open_library
+  if (o === undefined) return ''
+  if (o === null) return '  OL:—'
+  if (o.error) return '  OL:오류'
+  return `  OL:★${o.ratings_count ?? 0} want${o.want_to_read ?? 0}${o.author_death_year ? ` d.${o.author_death_year}` : ''}`
+}
+
 function short(w) {
   const r = w.rights
-  return `${w.score.toFixed(3)}  pop=${w.pop == null ? '—' : w.pop.toFixed(2)} fit=${w.fit.toFixed(2)}  ${w.title} — ${w.author ?? '?'} (d.${w.author_death_year ?? '?'})  [${w.text_edition.source}/${w.text_edition.source_id}${w.audio_pair ? ' +audio' : ''}] KR:${r.kr} US:${r.us}${r.reasons.length ? ' · ' + r.reasons.join('; ') : ''}`
+  return `${w.score.toFixed(3)}  pop=${w.pop == null ? '—' : w.pop.toFixed(2)} fit=${w.fit.toFixed(2)}  ${w.title} — ${w.author ?? '?'} (d.${w.author_death_year ?? '?'})  [${w.text_edition.source}/${w.text_edition.source_id}${w.audio_pair ? ' +audio' : ''}] KR:${r.kr} US:${r.us}${olNote(w)}${r.reasons.length ? ' · ' + r.reasons.join('; ') : ''}`
 }
 
 async function cmdPlan() {
   const reqArg = arg('--request')
   if (!reqArg) throw new Error('--request <file|-> 필요')
   const raw = reqArg === '-' ? fs.readFileSync(0, 'utf8') : fs.readFileSync(reqArg, 'utf8')
-  const norm = normalizeSourcingRequest(JSON.parse(raw), Object.keys(FETCHERS))
+  // plan 은 신규 소스(GDL·Book Dash·Bloom)까지 탐색 — 적재 가능 여부는 commit 이 committableSources 로 가른다
+  const { PLAN_ONLY_FETCHERS } = await import('../../../apps/web/src/lib/library/seed-fetchers/index.ts')
+  const { lookupOpenLibrary } = await import('../../../apps/web/src/lib/library/sourcing/open-library.ts')
+  const planFetchers = { ...FETCHERS, ...PLAN_ONLY_FETCHERS }
+  const norm = normalizeSourcingRequest(JSON.parse(raw), Object.keys(planFetchers))
   if (!norm.ok) {
     console.error('요청 명세 오류:\n  ' + norm.errors.join('\n  '))
     process.exit(2)
@@ -135,7 +150,12 @@ async function cmdPlan() {
   const { client } = db()
   const owned = await loadOwned(client)
   console.log(`\n기존 보유 작품 키 ${owned.size}개 대조`)
-  const result = await runPlan(req, { fetchers: FETCHERS, owned, now })
+  const result = await runPlan(req, {
+    fetchers: planFetchers,
+    owned,
+    now,
+    openLibrary: flag('--no-open-library') ? undefined : (title, author) => lookupOpenLibrary(title, author),
+  })
   writeJson(candPath, result)
   printPlan(result, dir)
 }
@@ -143,6 +163,7 @@ async function cmdPlan() {
 function printPlan(result, dir) {
   console.log('\n── S1 소스 ──')
   for (const s of result.sources) console.log(`  ${s.status.padEnd(7)} ${s.source.padEnd(17)} ${s.fetched}건${s.reason ? ' · ' + s.reason : ''}`)
+  for (const g of result.signals ?? []) console.log(`  meta    ${g.name.padEnd(17)} 조회 ${g.looked_up} · 찾음 ${g.found} · 실패 ${g.failed}`)
   console.log(`\n── S2 권리 탈락 ${result.rejected.total}건 ──`)
   for (const [k, n] of Object.entries(result.rejected.by_reason).sort((a, b) => b[1] - a[1])) console.log(`  ${n}  ${k}`)
   console.log(`\n── S3 이미 보유 ${result.already_owned.length}작품 · 보류(hold) ${result.held.length}작품 · 통과 ${result.ranked.length}작품`)
@@ -167,6 +188,13 @@ async function cmdCommit() {
   if (!v.ok) {
     console.error('selection.json 검증 실패:\n  ' + v.errors.join('\n  '))
     process.exit(2)
+  }
+  // DB source CHECK 제약에 없는 소스(gdl·book_dash·bloom — 마이그레이션 초안 미적용)는 plan 까지만.
+  const { committableSources } = await import('../../../apps/web/src/lib/library/sourcing/committable.ts')
+  const cs = committableSources([...new Set(v.picks.map((p) => p.work.text_edition.source))])
+  if (cs.refused.length) {
+    console.error('적재 불가 소스:\n  ' + cs.refused.map((r) => `${r.source}: ${r.reason}`).join('\n  '))
+    process.exit(4)
   }
   if (cand.request.after === 'candidates_only') {
     console.log('after=candidates_only — 적재하지 않음')
@@ -218,6 +246,8 @@ async function cmdCommit() {
           author_death_year: p.selection.rights_basis.author_death_year,
           license: p.work.license,
           status: 'queued',
+          // S6 판정 근거를 남긴다 — 발행·권리 게이트·관리자 화면이 같은 근거를 읽는다(2차 지시 4).
+          curation_metadata: { rights: rightsRecord(p, cand.request) },
         })
         .select('id')
         .single()
@@ -236,6 +266,100 @@ async function cmdCommit() {
   }
   console.log(`\n신규 적재 ${created}권${doCommit ? '' : ' (dry-run 예정)'}`)
   if (doCommit) writeJson(path.join(dir, 'commit.json'), out)
+}
+
+/** curation_metadata.rights — 소싱 시점의 us/kr 판정과 근거. */
+function rightsRecord(p, request) {
+  const rb = p.selection.rights_basis ?? {}
+  const v = p.work.rights ?? null
+  const now = new Date()
+  // 후보 단계 kr 은 사망연도 미상이면 unknown — S5 에서 확인한 사망연도로 다시 판정한다.
+  const kr = krFreeByDeath(rb.author_death_year ?? p.work.author_death_year ?? null, now)
+  return {
+    decided_at: now.toISOString(),
+    by: 'lcp-sourcing-request',
+    regions: request?.rights?.regions ?? null,
+    us: v?.us ?? null,
+    kr: rb.translator ? (kr === 'free' ? 'unknown' : kr) : kr,
+    candidate_verdict: v ? { verdict: v.verdict, reasons: v.reasons } : null,
+    license: rb.license ?? p.work.license ?? null,
+    author: rb.author ?? null,
+    author_death_year: rb.author_death_year ?? null,
+    death_year_source_url: rb.death_year_source_url ?? null,
+    translator: rb.translator ?? null,
+    source_url: rb.source_url ?? null,
+  }
+}
+
+const seCoverUrl = (sourceId) => `https://standardebooks.org/ebooks/${sourceId.replace(/^\/+|\/+$/g, '')}/downloads/cover.jpg`
+
+/**
+ * S7 dev 발행 — ready 책을 관리자 발행 경로와 같은 게이트로 published 로 올린다.
+ * force-publish-book 라우트·publish-ready-books.mjs 와 같은 조건: copyright_safe_in_kr ·
+ * 번역 권리(classifyTranslationRights) · content_gate_publishable 재확인 → .eq('status','ready') UPDATE.
+ * 챕터 단어장은 trg_lb_publish_word_sets 트리거가 만든다. 표지는 SE 결정 규칙(HEAD 확인)으로만 채운다.
+ * 재실행 안전 — 이미 published 면 검증만 한다. 기본 dry-run, --commit 일 때만 쓴다. 개발 DB 전용.
+ */
+async function cmdPublish() {
+  const dir = path.resolve(arg('--dir') ?? '')
+  const doCommit = flag('--commit')
+  const commit = readJson(path.join(dir, 'commit.json'))
+  const { client, url } = db()
+  if (!url.includes(DEV_PROJECT_REF)) {
+    console.error(`개발 DB(${DEV_PROJECT_REF})가 아니면 발행하지 않는다 — 운영은 /admin/curation 검수 화면`)
+    process.exit(3)
+  }
+  const { classifyTranslationRights } = await import('../../../packages/library-pipeline/src/rights/translation-rights.ts')
+  console.log(doCommit ? '[COMMIT]' : '[DRY-RUN] --commit 을 줘야 쓴다')
+  const nowYear = new Date().getUTCFullYear()
+  const out = []
+  for (const b of commit.books) {
+    if (!b.book_id) continue
+    const { data: book, error } = await client
+      .from('library_books')
+      .select('id, title, status, copyright_safe_in_kr, published_at, cover_image_url, source, source_id, author, language, curation_metadata')
+      .eq('id', b.book_id)
+      .single()
+    if (error) throw new Error(error.message)
+    const r = { book_id: book.id, title: book.title, before: book.status, result: null, cover: null, word_sets: null, learner_visible: null }
+    if (book.status === 'ready') {
+      const tr = classifyTranslationRights(book, nowYear)
+      const { data: gate, error: gErr } = await client.rpc('content_gate_publishable', { p_scope: 'book', p_id: book.id })
+      if (book.copyright_safe_in_kr !== true) r.result = 'blocked:copyright_safe_in_kr'
+      else if (tr.status === 'translation_unverified') r.result = `blocked:translation(${tr.signals.join(',')})`
+      else if (gErr) r.result = `error:gate(${gErr.message})`
+      else if (gate !== true) r.result = 'blocked:content_gate'
+      else if (!doCommit) r.result = 'would_publish'
+      else {
+        const { data: upd, error: uErr } = await client
+          .from('library_books')
+          .update({ status: 'published', published_at: new Date().toISOString() })
+          .eq('id', book.id)
+          .eq('status', 'ready')
+          .select('id')
+        r.result = uErr ? `error:${uErr.message}` : upd?.length ? 'published' : 'skipped:not_ready'
+      }
+    } else r.result = book.status === 'published' ? 'already_published' : `skipped:${book.status}`
+
+    if (!book.cover_image_url && book.source === 'standard_ebooks' && book.source_id) {
+      const cu = seCoverUrl(book.source_id)
+      const res = await fetch(cu, { method: 'HEAD', headers: { 'User-Agent': 'Vocaflow/1.0 (educational use)' }, signal: AbortSignal.timeout(15_000) }).catch(() => null)
+      const ok = !!res?.ok && (res.headers.get('content-type') ?? '').startsWith('image/')
+      if (ok && doCommit) {
+        const { error: cErr } = await client.from('library_books').update({ cover_image_url: cu }).eq('id', book.id).is('cover_image_url', null)
+        r.cover = cErr ? `error:${cErr.message}` : 'set'
+      } else r.cover = ok ? 'would_set' : `unavailable(${res?.status ?? 'net'})`
+    } else r.cover = book.cover_image_url ? 'present' : 'none(no rule)'
+
+    const { data: after } = await client.from('library_books').select('status, copyright_safe_in_kr, published_at').eq('id', book.id).single()
+    const { data: sets } = await client.from('shared_word_sets').select('id, is_published').eq('category', 'library_book').eq('curation_query->>book_id', book.id)
+    r.word_sets = { total: sets?.length ?? 0, published: (sets ?? []).filter((s) => s.is_published === true).length }
+    // 학습자 노출 = publish-gate.ts 의 도서 조건(status·copyright_safe_in_kr·published_at).
+    r.learner_visible = after.status === 'published' && after.copyright_safe_in_kr === true && !!after.published_at
+    out.push(r)
+    console.log(`  ${r.result.padEnd(18)} ${book.title}  cover=${r.cover} sets=${r.word_sets.published}/${r.word_sets.total} visible=${r.learner_visible}`)
+  }
+  if (doCommit) writeJson(path.join(dir, 'publish.json'), { published_at: new Date().toISOString(), books: out })
 }
 
 async function cmdProcess() {
@@ -287,7 +411,7 @@ async function cmdStatus() {
 }
 
 const cmd = process.argv[2]
-const run = { plan: cmdPlan, commit: cmdCommit, process: cmdProcess, status: cmdStatus }[cmd]
+const run = { plan: cmdPlan, commit: cmdCommit, process: cmdProcess, publish: cmdPublish, status: cmdStatus }[cmd]
 if (!run) {
   console.error('usage: request.mjs plan|commit|process|status …  (파일 머리 주석 참조)')
   process.exit(1)

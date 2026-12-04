@@ -1,0 +1,33 @@
+{
+  "search_lost_world_doyle": {
+    "numFound": 30,
+    "start": 0,
+    "numFoundExact": true,
+    "num_found": 30,
+    "documentation_url": "https://openlibrary.org/dev/docs/api/search",
+    "q": "",
+    "offset": null,
+    "docs": [
+      {
+        "author_key": [
+          "OL161167A"
+        ],
+        "author_name": [
+          "Arthur Conan Doyle"
+        ],
+        "key": "/works/OL262460W",
+        "title": "The Lost World",
+        "ratings_average": 4.0208335,
+        "ratings_count": 48,
+        "want_to_read_count": 584,
+        "already_read_count": 90
+      }
+    ]
+  },
+  "author_OL161167A": {
+    "key": "/authors/OL161167A",
+    "name": "Arthur Conan Doyle",
+    "birth_date": "1859-05-22",
+    "death_date": "1930-07-07"
+  }
+}

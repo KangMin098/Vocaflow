@@ -1,0 +1,115 @@
+[
+  {
+    "id": 54874,
+    "date": "2026-10-15T09:36:34",
+    "slug": "lets-go-looking",
+    "link": "https://bookdash.org/books/lets-go-looking/",
+    "title": {
+      "rendered": "Let&#8217;s Go Looking"
+    },
+    "excerpt": {
+      "rendered": "<p>It’s playtime! Tumi and her friends set off to see what they can find. What will you find when you go looking?</p>\n",
+      "protected": false
+    },
+    "class_list": [
+      "post-54874",
+      "books",
+      "type-books",
+      "status-publish",
+      "has-post-thumbnail",
+      "hentry",
+      "tag-animal",
+      "tag-event-bd25-johannesburg-19-september-2025",
+      "tag-friends",
+      "tag-play",
+      "tag-senses",
+      "tag-title-lets-go-looking",
+      "languages-eng",
+      "bd_themes-abi",
+      "bd_themes-lp",
+      "bd_themes-mbidr"
+    ],
+    "_embedded": {
+      "wp:featuredmedia": [
+        {
+          "source_url": "https://bookdash.org/wp-content/uploads/2026/10/lets-go-looking_en_cover.jpg"
+        }
+      ]
+    }
+  },
+  {
+    "id": 54839,
+    "date": "2026-10-14T19:07:46",
+    "slug": "khumos-big-trip",
+    "link": "https://bookdash.org/books/khumos-big-trip/",
+    "title": {
+      "rendered": "Khumo&#8217;s Big Trip"
+    },
+    "excerpt": {
+      "rendered": "<p>Khumo, Mum and Dad are driving to Kimberley. What will they discover?</p>\n",
+      "protected": false
+    },
+    "class_list": [
+      "post-54839",
+      "books",
+      "type-books",
+      "status-publish",
+      "has-post-thumbnail",
+      "hentry",
+      "tag-adventure",
+      "tag-diamonds",
+      "tag-event-bd25-johannesburg-19-september-2025",
+      "tag-hole",
+      "tag-mining",
+      "tag-title-khumos-big-trip",
+      "languages-eng",
+      "bd_themes-hdi",
+      "bd_themes-lga"
+    ],
+    "_embedded": {
+      "wp:featuredmedia": [
+        {
+          "source_url": "https://bookdash.org/wp-content/uploads/2026/10/khumos-big-trip_en_cover.jpg"
+        }
+      ]
+    }
+  },
+  {
+    "id": 54822,
+    "date": "2026-10-14T18:37:35",
+    "slug": "i-can-do-it",
+    "link": "https://bookdash.org/books/i-can-do-it/",
+    "title": {
+      "rendered": "I can do it!"
+    },
+    "excerpt": {
+      "rendered": "<p>Livhu is always thankful when people help her to do things in her wheelchair. But sometimes she just wants to do things herself.</p>\n",
+      "protected": false
+    },
+    "class_list": [
+      "post-54822",
+      "books",
+      "type-books",
+      "status-publish",
+      "has-post-thumbnail",
+      "hentry",
+      "tag-diversity",
+      "tag-event-bd25-johannesburg-19-september-2025",
+      "tag-garden",
+      "tag-inclusion",
+      "tag-title-i-can-do-it",
+      "tag-wheelchair",
+      "languages-eng",
+      "bd_themes-els",
+      "bd_themes-hdi",
+      "bd_themes-pfc"
+    ],
+    "_embedded": {
+      "wp:featuredmedia": [
+        {
+          "source_url": "https://bookdash.org/wp-content/uploads/2026/10/i-can-do-it_en_cover.jpg"
+        }
+      ]
+    }
+  }
+]

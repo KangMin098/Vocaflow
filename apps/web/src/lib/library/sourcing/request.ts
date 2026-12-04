@@ -3,7 +3,7 @@
 // 비운 칸은 기본값으로 채우고, 닫힌 목록 밖의 값은 오류로 돌려준다(조용히 버리지 않는다).
 // 설계: docs/proposals/lcp-sourcing-request.md §3
 
-import type { SeedSource } from '../seed-fetchers/types'
+import type { AnySeedSource } from '../seed-fetchers/types'
 
 export const SOURCING_GENRES = [
   'fantasy',
@@ -52,7 +52,7 @@ export interface SourcingRequest {
   length: { minWords: number | null; maxWords: number | null }
   rank: SourcingRank
   count: number
-  sources: 'auto' | SeedSource[]
+  sources: 'auto' | AnySeedSource[]
   rights: SourcingRights
   exclude: { alreadyInLibrary: boolean; authors: string[]; titles: string[] }
   after: SourcingAfter
@@ -95,7 +95,9 @@ export function normalizeSourcingRequest(
     if ((SOURCING_GENRES as readonly string[]).includes(g)) genres.push(g as SourcingGenre)
     else errors.push(`genres: '${String(g)}' 는 닫힌 장르 목록 밖`)
   }
-  if (genres.length === 0) errors.push('genres: 장르를 하나 이상 지정')
+  // 그림책은 장르 없이 대상(나이)·길이로만 주문하는 경우가 많다(「초등학생용 짧은 그림책」) — 빈 장르 = 장르 무관
+  const kindIn = input.kind ?? 'book'
+  if (genres.length === 0 && kindIn !== 'picture_book') errors.push('genres: 장르를 하나 이상 지정(그림책은 생략 가능)')
 
   const count = input.count ?? 3
   if (!Number.isInteger(count) || count < 1 || count > MAX_COUNT) errors.push(`count: 1~${MAX_COUNT}`)
