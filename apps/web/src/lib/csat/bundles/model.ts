@@ -20,17 +20,19 @@ export interface BundleItemRef {
 }
 
 export interface BundleItemNote {
-  /** 문장별 역할 키(0부터) — roleLabels 로 이름을 붙인다 */
-  roles: string[]
+  /** 문장별 역할 키(0부터) — 묶음의 roleLabels 로 이름을 붙인다(유형마다 키가 다르다) */
+  roles?: string[]
   /** 근거 문장(0부터) */
   evidence: number[]
   /** 오답 번호 → 그 오답이 비튼 자리(문장, 0부터) */
-  lureSpots: Record<string, number[]>
+  lureSpots?: Record<string, number[]>
   /** 오답 번호 → 어떻게 비틀었나 */
-  lureHow: Record<string, string>
+  lureHow?: Record<string, string>
+  /** 이 문항의 틀 — 유형마다 쓰는 말(예: 목적의 화행 · 빈칸의 글 구조). 옛 이름 speechAct 도 읽는다 */
+  frame?: string
   speechAct?: string
   /** 이 문항 고유 단서 — 유형 관계의 「이번 사례」 */
-  cue: string
+  cue?: string
 }
 
 export interface BundleCriterion {
@@ -95,7 +97,8 @@ export interface ItemReveal {
   evidence: number[]
   lureSpots: Record<string, number[]>
   lureHow: Record<string, string>
-  speechAct: string | null
+  /** 이 문항의 틀(유형 중립 · 없으면 null) */
+  frame: string | null
   cue: string
 }
 
@@ -207,11 +210,6 @@ export function criterionIssues(c: BundleCriterion): string[] {
 /** 정답 근거 이름표 — 역할 키를 사람 말로(없으면 빈 문자열) */
 export function roleLabelOf(labels: Record<string, string>, key: string | undefined): string {
   return key ? labels[key] ?? '' : ''
-}
-
-/** 두 지도에서 역할이 같은 자리(겹쳐 보기의 「같았던 것」) — 용건 문장끼리 줄을 맞춘다 */
-export function speechActIndex(roles: readonly string[]): number {
-  return roles.indexOf('speech_act')
 }
 
 export const CIRCLED_N = ['', '①', '②', '③', '④', '⑤'] as const

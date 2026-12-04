@@ -83,7 +83,7 @@ button.bar:hover { border-color: var(--bd); }
 .overlayRow small { font-size: 12px; color: var(--t2); }
 .strip { display: flex; gap: 3px; align-items: center; height: 30px; }
 .cell { flex: 1; display: grid; place-items: center; height: 30px; border-radius: 4px; background: var(--bg3, var(--bd)); font-size: 11px; color: var(--t2); overflow: hidden; white-space: nowrap; }
-.cell[data-role='speech_act'] { background: var(--t1); color: var(--bg); font-weight: 600; }
+.cell[data-key='true'] { background: var(--t1); color: var(--bg); font-weight: 600; }
 .cell[data-role='background'] { background: transparent; border: 1px solid var(--t3); }
 .cell[data-role='support'] { background: var(--bg3, var(--bd)); }
 .cell[data-role='closing'] { background: transparent; border: 1px dotted var(--t3); }

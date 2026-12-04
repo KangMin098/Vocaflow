@@ -1,0 +1,43 @@
+{
+  "grader": "independent-subagent",
+  "gradedAt": "2026-12-04T00:00:00+09:00",
+  "grades": {
+    "2026#34": {
+      "relation": 13,
+      "transform": 18,
+      "lure": 18,
+      "instance": 9,
+      "factual_error": false,
+      "total_with_bundle_criterion": 72,
+      "notes": "문장 번호(k+1)가 모두 맞다: 빈칸 문장=일곱 번째(k6), Ideally 문장=여섯 번째(k5), 첫 문장(k0)의 guarantee of freedom, 두 번째(k1) legal frameworks, 네 번째(k3) 본성, 다섯 번째(k4) a nation of devils. 일곱 번째 문장은 「조건절」「~막는다면」으로 If 조건을 유지했고, Ideally·all rational beings·every citizen equally 한정어도 살아 있다. strong defender=칸트, 법=방어 대상이라는 주체 관계가 정확하다. 각 오답 설명이 선지 문구(reasonably confining / strong defender of the justice system / enforced effectively to suppress / accepted within ideal legal frameworks)와 맞는다. 여는 말은 법·자유 관계와 「빈칸 문장의 틀」을 가리키지만 부정 방향·정답·근거 번호는 말하지 않는다.",
+      "fixes": [
+        { "cue": "transform c4(answer)", "what": "「부정을 거치면 자유의 보장과 같은 뜻이 되죠」는 cannot be understood as a restraint(구속으로 볼 수 없다)를 guarantee(보장)와 동일시해 약간 강하다. 「첫 문장의 자유의 보장과 같은 방향이 되죠」로 고치면 안전하다(사실 오류로 보지는 않음)." },
+        { "cue": "lure 4 long c1", "what": "「다툼 잘하는 본성」에 violent(폭력적)를 살려 「폭력적이고 다툼 잘하는 본성」으로 하면 선지의 evil nature 대응이 더 분명하다." }
+      ]
+    },
+    "M2506#34": {
+      "relation": 13,
+      "transform": 19,
+      "lure": 18,
+      "instance": 9,
+      "factual_error": false,
+      "total_with_bundle_criterion": 73,
+      "notes": "네 번째 문장(k3)의 While this may be true · relatively consistent across listeners(I believe 포함), 여섯 번째(k5)의 complete uniformity 부정과 may·occasional(「가끔 이견이 있을 수 있다」) 한정, 세 번째(k2)의 a large part of(「상당 부분」), 첫 문장의 in a general way(「일반적인 방식으로」)가 모두 보존됐다. 두 번째 문장(k1)의 문화·역사 환경을 even if 가정으로 설명한 것도 정확하다. 정답 변환(consistent across listeners → commonalities between us, 차이 잔존 → far outweigh)이 낱말 단위로 짝지어졌다. 여는 말은 「음악 지각이 청자마다 어떤지」로 화제만 말하고 양보·반전 방향이나 근거 자리를 누설하지 않는다.",
+      "fixes": [
+        { "cue": "lure 3 short c1", "what": "「지각이 청자마다 다르다」는 훈련 수준에 따른 차이(varies greatly between listeners of different levels of training)를 줄였다. 범위가 크게 바뀌지 않아 오류는 아니나 「훈련 수준에 따라 지각이 크게 다르다」로 맞추면 long 판과 일치한다." },
+        { "cue": "lure 5 long c2", "what": "「빈칸 문장은 그 한정을 다시 되돌리죠」는 다소 모호하다. 「But 으로 다시 공통 쪽으로 돌아가죠」처럼 방향을 구체화하면 결정 근거가 분명해진다." }
+      ]
+    },
+    "bundle": {
+      "criterion": 14,
+      "instance": 9,
+      "factual_error": false,
+      "transfer_leak": false,
+      "notes": "같았던 것 → 달랐던 것 → 조건 → 단축 → 깨지는 경우 → 돌아갈 원리 순서를 갖췄다. 기준 큐(c3~c5)에는 문장 번호·소재 같은 문항 사실이 없고, cannot be·While/But 같은 문항 단서는 「달랐던 것」 큐에만 사례로 나온다. 전이 문항 M2509#32(There is no guarantee 부정 틀, 정답 ②)의 문장·소재·정답 위치는 어디에도 언급되지 않는다. 조건의 「방향을 바꾸는 장치」는 일반 진술이라 누설로 보지 않는다.",
+      "fixes": [
+        { "cue": "contrast c4", "what": "깨지는 경우 네 개가 한 큐에 몰려 있다. 둘씩 나누거나 각 경우에 짧은 판단 행동을 붙이면 낭독 부담이 준다(사실 오류 아님)." }
+      ]
+    }
+  },
+  "verdict": "PASS"
+}

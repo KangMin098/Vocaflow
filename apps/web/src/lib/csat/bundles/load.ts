@@ -15,6 +15,8 @@ import type { LectureCue, LectureRole, LectureSegment } from '@/lib/csat/lecture
 import { withComputedTimes } from '@/lib/csat/lecture/validate'
 
 import type { BundleDef, ContrastReveal, FragmentKind, FragmentPart, FragmentPause, FragmentPayload, ItemReveal, PublicBundle, PublicBundleItem, TaskGrade } from './model'
+import blank01 from './blank-01.json'
+import blank01Lecture from './blank-01.lecture.json'
 import purpose01 from './purpose-01.json'
 import purpose01Lecture from './purpose-01.lecture.json'
 
@@ -29,9 +31,21 @@ export interface BundleLectureData {
   contrast?: RawFragment
 }
 
-const BUNDLES: Record<string, { def: BundleDef; lecture: BundleLectureData | null }> = {
-  'purpose-01': { def: purpose01 as BundleDef, lecture: purpose01Lecture as unknown as BundleLectureData },
+/** 강의 자료가 규격 모양인지(작성 중인 자료는 null — 화면은 강의 없이 판단 · 대조로 간다) */
+function lectureOf(raw: unknown): BundleLectureData | null {
+  const r = raw as Partial<BundleLectureData> | null
+  return r && typeof r === 'object' && r.items && typeof r.items === 'object' ? (r as BundleLectureData) : null
 }
+
+/** 묶음 등록부 — id → 정의 · 강의. 새 묶음은 여기 한 줄 */
+const BUNDLES: Record<string, { def: BundleDef; lecture: BundleLectureData | null }> = Object.fromEntries(
+  [
+    { def: purpose01 as BundleDef, lecture: lectureOf(purpose01Lecture) },
+    { def: blank01 as BundleDef, lecture: lectureOf(blank01Lecture) },
+  ].map((b) => [b.def.id, b]),
+)
+
+export const BUNDLE_IDS = Object.keys(BUNDLES)
 
 export const BUNDLE_ID = /^[a-z]+-\d{2}$/
 
@@ -63,7 +77,7 @@ export interface ItemServerInfo {
 export function publicBundleOf(def: BundleDef, info: Record<string, ItemServerInfo>, relationLabel: string): PublicBundle {
   const items: PublicBundleItem[] = def.items.map((ref) => {
     const i = info[ref.id]
-    const roleCount = def.itemNotes[ref.id]?.roles.length ?? 0
+    const roleCount = def.itemNotes[ref.id]?.roles?.length ?? 0
     return {
       id: ref.id,
       slug: toItemSlug(ref.id),
@@ -89,7 +103,7 @@ export function gradeTask(def: BundleDef, pick: number): TaskGrade {
 export function itemRevealOf(def: BundleDef, itemId: string): ItemReveal | null {
   const n = def.itemNotes[itemId]
   if (!n) return null
-  return { itemId, roles: n.roles, roleLabels: def.roleLabels, evidence: n.evidence, lureSpots: n.lureSpots, lureHow: n.lureHow, speechAct: n.speechAct ?? null, cue: n.cue }
+  return { itemId, roles: n.roles ?? [], roleLabels: def.roleLabels, evidence: n.evidence, lureSpots: n.lureSpots ?? {}, lureHow: n.lureHow ?? {}, frame: n.frame ?? n.speechAct ?? null, cue: n.cue ?? '' }
 }
 
 export function studyItemIds(def: BundleDef): string[] {

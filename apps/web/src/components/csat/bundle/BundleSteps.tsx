@@ -40,7 +40,7 @@ function EvidenceToAnswer({ reveal, answer }: { reveal: ItemReveal; answer: numb
   return (
     <div className={styles.transform} data-testid="bundle-transform">
       <span className={`${styles.hint} break-keep`}>
-        <b>{label}</b> 문장의 동사 · 목적어가
+        <b>{label}</b> 문장을 옮겨 적은 선지가
       </span>
       <span className={styles.transformLine} aria-hidden="true" />
       <span className={styles.answerChip} data-testid="bundle-answer">
@@ -391,8 +391,8 @@ export function ContrastStage({ bundleId, labels, typeId, studyIds, makeAdapter,
             <small className="break-keep">{labels[m.itemId] ?? m.itemId}</small>
             <div className={styles.strip} role="img" aria-label={`${labels[m.itemId] ?? m.itemId} 문장 역할: ${m.roles.map((r) => data.roleLabels[r] ?? r).join(', ')}`}>
               {m.roles.map((r, i) => (
-                <span key={i} className={styles.cell} data-role={r}>
-                  {r === 'speech_act' ? data.roleLabels[r] : ''}
+                <span key={i} className={styles.cell} data-role={r} data-key={m.evidence.includes(i) || undefined}>
+                  {m.evidence.includes(i) ? data.roleLabels[r] ?? '' : ''}
                 </span>
               ))}
             </div>
@@ -507,8 +507,8 @@ export function TransferItem({ bundleId, item, paperCatalog, onDone }: { bundleI
   const kind = skipped || outcome.isCorrect == null ? 'skipped' : transferOutcome(outcome.isCorrect, outcome.evidenceMatch)
   const text = {
     held: '기준이 이 문항에서도 통했어요. 짚은 근거와 고른 답이 같은 자리에서 이어졌어요.',
-    answer_only: '답은 이어졌어요. 근거로 짚은 문장은 실선 막대와 달랐어요 — 실선이 용건 문장이에요.',
-    missed: '이 문항에서는 판단이 다른 자리로 갔어요. 실선 막대가 용건 문장이고, 그 문장을 옮긴 선지가 정답이에요.',
+    answer_only: '답은 이어졌어요. 근거로 짚은 문장은 실선 막대와 달랐어요 — 실선이 근거 문장이에요.',
+    missed: '이 문항에서는 판단이 다른 자리로 갔어요. 실선 막대가 근거 문장이고, 그 문장을 옮긴 선지가 정답이에요.',
     skipped: '판단 없이 열었어요. 이번 문항은 혼자 한 기록으로 세지 않아요.',
   }[kind]
   return (

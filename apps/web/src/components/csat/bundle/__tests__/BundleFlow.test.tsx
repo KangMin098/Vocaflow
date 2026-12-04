@@ -51,9 +51,9 @@ const BUNDLE: PublicBundle = {
 }
 const LABELS = { background: '배경', support: '뒷받침', speech_act: '용건', closing: '맺음' }
 const NOTES: Record<string, object> = {
-  '2026#18': { itemId: '2026#18', roles: ['background', 'background', 'background', 'background', 'background', 'speech_act', 'support', 'closing', 'closing'], roleLabels: LABELS, evidence: [5, 6], lureSpots: { '1': [1], '3': [5], '4': [3, 4], '5': [2, 4] }, lureHow: { '4': '주체를 뒤집었다' }, speechAct: '요청', cue: '학교의 결정은 배경이다' },
-  'M2609#18': { itemId: 'M2609#18', roles: ['background', 'background', 'support', 'support', 'speech_act', 'support', 'closing', 'closing', 'closing'], roleLabels: LABELS, evidence: [4, 5], lureSpots: { '1': [1, 2], '3': [0, 2], '4': [0], '5': [3, 4] }, lureHow: { '4': '강사를 섭외 대상으로 주체를 뒤집었다', '5': '옮긴다는 결정을 취소로 뒤집었다' }, speechAct: '통보', cue: '좌석 부족은 원인이다' },
-  'M2706#18': { itemId: 'M2706#18', roles: ['background', 'background', 'background', 'speech_act', 'support', 'support', 'closing', 'closing'], roleLabels: LABELS, evidence: [3], lureSpots: {}, lureHow: {}, speechAct: '요청', cue: '뒷절에 요청이 붙어 있다' },
+  '2026#18': { itemId: '2026#18', roles: ['background', 'background', 'background', 'background', 'background', 'speech_act', 'support', 'closing', 'closing'], roleLabels: LABELS, evidence: [5, 6], lureSpots: { '1': [1], '3': [5], '4': [3, 4], '5': [2, 4] }, lureHow: { '4': '주체를 뒤집었다' }, frame: '요청', cue: '학교의 결정은 배경이다' },
+  'M2609#18': { itemId: 'M2609#18', roles: ['background', 'background', 'support', 'support', 'speech_act', 'support', 'closing', 'closing', 'closing'], roleLabels: LABELS, evidence: [4, 5], lureSpots: { '1': [1, 2], '3': [0, 2], '4': [0], '5': [3, 4] }, lureHow: { '4': '강사를 섭외 대상으로 주체를 뒤집었다', '5': '옮긴다는 결정을 취소로 뒤집었다' }, frame: '통보', cue: '좌석 부족은 원인이다' },
+  'M2706#18': { itemId: 'M2706#18', roles: ['background', 'background', 'background', 'speech_act', 'support', 'support', 'closing', 'closing'], roleLabels: LABELS, evidence: [3], lureSpots: {}, lureHow: {}, frame: '요청', cue: '뒷절에 요청이 붙어 있다' },
 }
 const cue = (id: string, text: string, t = 'head') => ({ id, order: 1, target: t.startsWith('sentence:') ? { kind: 'anchor', id: t } : { kind: 'analysis', id: t }, role: 'intro', segments: [{ lang: 'ko-KR', text }], est_sec: 0, pause_after_ms: 0 })
 const FRAG: Record<string, object> = {

@@ -34,8 +34,8 @@ describe('publicBundleOf — 판단 전 응답', () => {
     expect(text).not.toContain(bundle.criterion.rule)
     expect(text).not.toContain(bundle.contrast.same[0])
     for (const n of Object.values(bundle.itemNotes)) {
-      for (const how of Object.values(n.lureHow)) expect(text).not.toContain(how)
-      expect(text).not.toContain(n.cue)
+      for (const how of Object.values(n.lureHow ?? {})) expect(text).not.toContain(how)
+      if (n.cue) expect(text).not.toContain(n.cue)
     }
   })
   it('지도는 길이만 — 없으면 문장 수만큼 같은 폭 · 과제 보기는 글만', () => {
