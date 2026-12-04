@@ -17,6 +17,8 @@ import { withComputedTimes } from '@/lib/csat/lecture/validate'
 import type { BundleDef, ContrastReveal, FragmentKind, FragmentPart, FragmentPause, FragmentPayload, ItemReveal, PublicBundle, PublicBundleItem, TaskGrade } from './model'
 import blank01 from './blank-01.json'
 import blank01Lecture from './blank-01.lecture.json'
+import insert01 from './insert-01.json'
+import insert01Lecture from './insert-01.lecture.json'
 import purpose01 from './purpose-01.json'
 import purpose01Lecture from './purpose-01.lecture.json'
 
@@ -42,6 +44,7 @@ const BUNDLES: Record<string, { def: BundleDef; lecture: BundleLectureData | nul
   [
     { def: purpose01 as BundleDef, lecture: lectureOf(purpose01Lecture) },
     { def: blank01 as BundleDef, lecture: lectureOf(blank01Lecture) },
+    { def: insert01 as BundleDef, lecture: lectureOf(insert01Lecture) },
   ].map((b) => [b.def.id, b]),
 )
 

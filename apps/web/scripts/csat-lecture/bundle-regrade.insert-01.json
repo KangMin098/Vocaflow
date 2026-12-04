@@ -1,0 +1,68 @@
+{
+  "grader": "independent-subagent (fresh regrade)",
+  "gradedAt": "2026-12-05T00:00:00+09:00",
+  "grades": {
+    "2026#38": {
+      "relation": 13,
+      "transform": 18,
+      "lure": 17,
+      "criterion": 12,
+      "instance": 8,
+      "total": 68,
+      "factual_error": false,
+      "notes": "Position mapping checked: ① before k3, ② before k4, ③ before k5, ④ before k6, ⑤ before k7. Every lit sentence's spoken number (k+1) and content match the source: sentence:5 = sixth (university graduates, 'may create' → 「만들 수도」), sentence:7 = eighth (For example, gun control/climate change, 'most likely' kept as 「가능성이 가장 높다」), sentence:2/3/4/6 in lures correct. 'these' → narratives formed in k5–k6; 'who you are' → identity: correct. Lure reasons match why each position fails (① 'we form' first appears in k3; ② k3–k4 claim→mechanism chain; ③ k5 example is of k4; ④ 'the university' → 'a particular university'). Open fragment does not leak the answer, the position or the frame.",
+      "fixes": [
+        {
+          "cue": "transform c1",
+          "what": "「these internal narratives we form로 시작하니」: the given sentence starts with 'Sometimes'. Say 「Sometimes 다음의 these internal narratives we form은…」 and keep 'Sometimes' (scope qualifier). Not a scope claim, so recorded as a wording fix, not a factual error."
+        },
+        {
+          "cue": "lure 3 long c2",
+          "what": "The trap name 「사례와 일반 진술 사이를 끊는 절단 함정」 differs from the analysis label (지시어 선행사 절단). The content is accurate; align with a named family or leave it as is."
+        },
+        {
+          "cue": "lure 1/2 long c2",
+          "what": "The eliminate cues say the trap name before the reason it tempts. Order is still twist (c1) → name, so this is acceptable; moving the name to the end would match §2 more closely."
+        }
+      ]
+    },
+    "M2706#39": {
+      "relation": 13,
+      "transform": 18,
+      "lure": 15,
+      "criterion": 12,
+      "instance": 8,
+      "total": 66,
+      "factual_error": true,
+      "notes": "Positions: ① before k3, ② before k4, ③ before k5, ④ before k6, ⑤ before k7. The transform is correct: 'also'/'they' → k4 (humans' first color experiments), 'early on' kept, 'the oldest known color terms' introduces the color terms, 'the lexicon' at k5 has no antecedent before ③. The pause accepts [4], which is correct. Lures ①, ② and ④ are correct in sentence numbers, referents and failure reasons. Lure ⑤ misattributes content between the certain/other pair (see fix).",
+      "fixes": [
+        {
+          "cue": "lure 5 long c2 (reject:5)",
+          "what": "FACTUAL ERROR. 「어떤 언어들에서 빨강과 아름다움이 뿌리를 나눈다는 말」: the shared root of red and beautiful is stated in k7 'In OTHER languages', not in the 'certain languages' sentence (k6 = red/'colored', coloratus/colorado). This is a certain/other scope swap, made at exactly the pair the cue teaches. Fix: 「다른 언어들에서는 빨강과 아름다움이 어원을 나눈다는 여덟 번째 문장이 다양화와 닿아 보여 끌리죠.」"
+        }
+      ]
+    },
+    "bundle": {
+      "criterion": 12,
+      "instance": 8,
+      "factual_error": false,
+      "transfer_leak": true,
+      "notes": "Order is same → different → condition → shortcut → breaking cases → principle. Item facts (these/also/they, narratives, color terms) appear only in the 「달랐던 것」 cue; the criterion cues (c3–c5) have no sentence numbers or topics. However, the principle cue c5 (「글을 단계로 나눠 경계를 찾고, 주어진 문장이 앞 단계를 맺는지 다음 단계를 여는지 … 뒤 문장이 주어진 문장 없이 비어 버리는 자리」) is a near-direct description of M2706#38: a pointer-less given sentence that opens the solution stage at the problem→solution boundary, after which k7 'can help' is left without an object. Also, the condition (c3) covers only cases where a marker exists, so the breaking cases do not include the case with no marker at all; the principle fills that gap with M2706#38's exact shape.",
+      "fixes": [
+        {
+          "cue": "contrast c5",
+          "what": "Make the principle general rather than shape-specific, e.g. 「각 자리에 넣어 앞 문장→주어진 문장→뒤 문장이 끊김 없이 이어지는지, 넣지 않으면 어느 문장이 받을 말을 잃는지 확인합니다」. Drop 「단계로 나눠 경계」 and 「다음 단계를 여는지」."
+        },
+        {
+          "cue": "contrast c3/c4",
+          "what": "Add the case where neither the given sentence nor the sentence after the position has a marker to the breaking cases, worded neutrally without the problem/solution frame."
+        }
+      ]
+    }
+  },
+  "verdict": {
+    "2026#38": "PASS (0 factual errors, 68/80)",
+    "M2706#39": "FAIL (1 factual error, 66/80)",
+    "bundle": "FAIL (M2706#39 factual error; transfer_leak in contrast c5)"
+  }
+}
