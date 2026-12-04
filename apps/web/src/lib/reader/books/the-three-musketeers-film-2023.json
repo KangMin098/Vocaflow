@@ -2392,6 +2392,49 @@
           "imagePosition": "center"
         }
       ]
+    },
+    {
+      "chapter": 52,
+      "sourceHash": "7f2fbb2f09e19f73bf0ac08f675dbae474077a0053e8332e8753251879d38f28",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 1,
+          "start": 140,
+          "end": 3796,
+          "clue": "she remained folded within herself",
+          "alt": "홀로 앉아 감정을 가라앉히는 밀라디.",
+          "imageBase": "/reading-illustrations/the-three-musketeers-film-2023/ch52-p01",
+          "imagePosition": "center"
+        },
+        {
+          "number": 2,
+          "start": 3798,
+          "end": 7673,
+          "clue": "gazing into the glass",
+          "alt": "거울 앞에서 머리와 표정을 가다듬는 밀라디.",
+          "imageBase": "/reading-illustrations/the-three-musketeers-film-2023/ch52-p02",
+          "imagePosition": "center"
+        },
+        {
+          "number": 3,
+          "start": 7675,
+          "end": 11096,
+          "clue": "passed his arm through that of Felton",
+          "alt": "윈터 경이 펠턴의 팔을 끼고 문으로 향한다.",
+          "imageBase": "/reading-illustrations/the-three-musketeers-film-2023/ch52-p03",
+          "imagePosition": "center"
+        },
+        {
+          "number": 4,
+          "start": 11098,
+          "end": 14438,
+          "clue": "Milady sat down to table, ate from several dishes",
+          "alt": "식탁에서 조금씩 기운을 되찾는 밀라디.",
+          "imageBase": "/reading-illustrations/the-three-musketeers-film-2023/ch52-p04",
+          "imagePosition": "center"
+        }
+      ]
     }
   ]
 }
