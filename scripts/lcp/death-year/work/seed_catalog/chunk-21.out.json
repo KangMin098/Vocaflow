@@ -1,6 +1,6 @@
 {
   "chunk": 21,
-  "resolved_at": "2026-12-04T04:26:46.681Z",
+  "resolved_at": "2026-12-04T06:10:19.756Z",
   "groups": [
     {
       "author": "Lyonesse",
@@ -929,7 +929,7 @@
       "author_result": {
         "name": "Seneca",
         "death_year": 65,
-        "birth_year": null,
+        "birth_year": -4,
         "method": "wikidata_p570",
         "match": "writer:Roman Stoic philosopher, statesman and dramatist (c. 4 BCE–65 CE)",
         "qid": "Q2054",

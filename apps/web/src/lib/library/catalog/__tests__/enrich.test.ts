@@ -1,6 +1,6 @@
 // apps/web/src/lib/library/catalog/__tests__/enrich.test.ts
 import { describe, expect, it } from 'vitest'
-import { computePopularity, mergeDrain, mergePopularity, needsDrain, pickSignal, validateDrain } from '../enrich'
+import { computePopularity, mergeDrain, mergeOpenLibrary, mergePopularity, needsDrain, pickOlDoc, pickSignal, validateDrain } from '../enrich'
 
 const row = (id: string, source: string, rank: number | null, meta: Record<string, unknown> | null = null) => ({
   id,
@@ -33,6 +33,20 @@ describe('computePopularity', () => {
     expect(m.get('a')?.pct).toBe(1)
     expect(m.get('b')?.pct).toBe(0)
     expect(m.get('c')).toMatchObject({ pct: 1, raw: 5, signal: 'pg_downloads' })
+  })
+  it('SE 대표 행은 같은 작품 PG 판본의 다운로드 수를 넘겨 쓴다(PG 와 한 척도)', () => {
+    const work = (primary: boolean, alternates: Array<{ source: string; source_id: string }>) => ({ key: 'k|a', primary, alternates, owned_book_id: null })
+    const m = computePopularity(
+      [
+        { ...row('se', 'standard_ebooks', 3, { work: work(true, [{ source: 'gutenberg', source_id: '11' }]) }), source_id: 'a/b' },
+        { ...row('pg', 'gutenberg', null, { harvest: { signals: { downloads: 900 } }, work: work(false, [{ source: 'standard_ebooks', source_id: 'a/b' }]) }), source_id: '11' },
+        { ...row('pg2', 'gutenberg', null, { harvest: { signals: { downloads: 10 } } }), source_id: '12' },
+      ],
+      '2026-12-04',
+    )
+    expect(m.get('se')).toMatchObject({ raw: 900, signal: 'pg_downloads' })
+    expect(m.get('se')!.pct).toBe(m.get('pg')!.pct)
+    expect(m.get('pg2')!.pct).toBeLessThan(m.get('se')!.pct)
   })
 })
 
@@ -87,5 +101,30 @@ describe('mergeDrain', () => {
     expect(once?.value?.drained_at).toBe('2026-12-04T00:00:00Z')
     expect(needsDrain(once)).toBe(false)
     expect(mergeDrain(once, r.value, '2026-12-05T00:00:00Z')).toBeNull()
+  })
+})
+
+describe('Open Library 신호', () => {
+  const docs = [
+    { key: '/works/OL1W', title: 'Treasure Island', author_name: ['Robert Louis Stevenson'], ratings_count: 120, want_to_read_count: 900 },
+    { key: '/works/OL2W', title: 'Treasure Island Retold', author_name: ['Someone Else'], ratings_count: 5 },
+  ]
+  it('제목 정규화 일치 + 저자 성 포함만 매칭(느슨한 포함은 안 함)', () => {
+    expect(pickOlDoc(docs, 'Treasure Island', 'Robert Louis Stevenson')?.key).toBe('/works/OL1W')
+    expect(pickOlDoc(docs, 'Treasure', 'Robert Louis Stevenson')).toBeNull()
+    expect(pickOlDoc(docs, 'Treasure Island', 'Jane Austen')).toBeNull()
+  })
+  it('as_of 만 다르면 변경 0 · 다른 키 보존', () => {
+    const ol = { work: '/works/OL1W', ratings_count: 120, want_to_read: 900, as_of: '2026-12-01' }
+    const meta = { value: { appeal: '훅' }, openlibrary: ol } as never
+    expect(mergeOpenLibrary(meta, { ...ol, as_of: '2026-12-04' })).toBeNull()
+    expect(mergeOpenLibrary({ value: { appeal: '훅' } } as never, ol)).toMatchObject({ value: { appeal: '훅' }, openlibrary: ol })
+  })
+  it('하베스트 신호가 없을 때만 want-to-read → 소스 구분 없이 한 묶음 백분위', () => {
+    const ol = (n: number) => ({ openlibrary: { work: '/works/X', ratings_count: null, want_to_read: n, as_of: '2026-12-04' } })
+    expect(pickSignal(row('a', 'librivox', null, ol(50)))).toMatchObject({ signal: 'ol_want_to_read', raw: 50 })
+    expect(pickSignal(row('b', 'gutenberg', null, { harvest: { signals: { downloads: 7 } }, ...ol(50) }))?.signal).toBe('pg_downloads')
+    const m = computePopularity([row('l', 'librivox', null, ol(10)), row('s', 'standard_ebooks', null, ol(900))], '2026-12-04')
+    expect(m.get('s')!.pct).toBeGreaterThan(m.get('l')!.pct)
   })
 })

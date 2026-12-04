@@ -59,6 +59,13 @@ function rowLicense(row: CatalogRightsRow): string | null {
   return (SOURCE_LICENSE as Record<string, string | null | undefined>)[row.source] ?? null
 }
 
+/** 출판사·법인 이름(사람이 아님) — 「Chapman And Hall」「Ward Lock Co」「P. F. Collier And Son」「The Modern Library」 */
+export function isCorporateName(name: string): boolean {
+  return /\b(compan(y|ies)|co|sons?|ltd|inc|press|publishers?|library|society|paper|brentanos|chapman and hall|ward lock|vizetelly|routledge|unwin|lippincott|macmillan|scribners?|osgood|collier|dunne|neely|lauriat|rivington|parke)\b/i.test(
+    name.replace(/&/g, ' and '),
+  )
+}
+
 /** 행 하나의 사전 권리 판정. decided_at 은 now. */
 export function computeCatalogRights(row: CatalogRightsRow, now: Date): CatalogRights {
   const ev = readEvidence(row.curation_meta)
@@ -82,9 +89,15 @@ export function computeCatalogRights(row: CatalogRightsRow, now: Date): CatalogR
     }
   }
 
-  const translators = ev?.translators?.length
+  const rawTranslators = ev?.translators?.length
     ? ev.translators.map((t) => ({ name: t.name ?? 'unknown', death_year: t.death_year ?? null }))
     : seTranslators({ source: row.source as AnySeedSource, source_id: row.source_id ?? '' })
+  // SE 기여자 조각에 출판사(법인)가 번역자로 잡히는 경우 — 법인 저작물은 「공표 후 70년」이라 사망연도 자리에
+  // 공표연도를 쓴다. SE 는 미국에서 1930년 이전 공표된 판만 싣으므로 공표연도가 없으면 1930(상한)을 쓴다.
+  const pubBound = row.published_year ?? (row.source === 'standard_ebooks' ? 1930 : null)
+  const translators = rawTranslators.map((t) =>
+    t.death_year == null && isCorporateName(t.name) && pubBound != null ? { ...t, death_year: pubBound } : t,
+  )
   const translated =
     classifyTranslationRights(
       {

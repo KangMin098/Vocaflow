@@ -1,6 +1,6 @@
 {
   "chunk": 12,
-  "resolved_at": "2026-12-04T03:22:48.787Z",
+  "resolved_at": "2026-12-04T06:10:17.354Z",
   "groups": [
     {
       "author": "Maria Bochkareva",
@@ -90,8 +90,15 @@
       "author": "Marie de France",
       "author_result": {
         "name": "Marie de France",
-        "death_year": null,
-        "reason": "wikidata_no_p570+openlibrary_no_death_date"
+        "death_year": 1399,
+        "birth_year": 1200,
+        "method": "wikidata_p570",
+        "match": "p800:Lais of Marie de France",
+        "qid": "Q5617",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q5617"
+        ],
+        "namesakes": 5
       },
       "books": [
         {

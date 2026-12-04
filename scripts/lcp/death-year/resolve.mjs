@@ -25,9 +25,17 @@ const force = process.argv.includes('--force')
 
 function yearOf(claim) {
   const v = claim?.mainsnak?.datavalue?.value
-  if (!v?.time || (v.precision ?? 0) < 9) return null
+  if (!v?.time) return null
   const m = v.time.match(/^([+-])(\d+)-/)
-  return m ? (m[1] === '-' ? -Number(m[2]) : Number(m[2])) : null
+  if (!m) return null
+  const y = m[1] === '-' ? -Number(m[2]) : Number(m[2])
+  const p = v.precision ?? 0
+  if (p >= 9) return y
+  // 연 단위가 아닌 정밀도(10년=8 · 100년=7 · 1000년=6)는 1800년 이전일 때만 받고, 범위의 가장 늦은 해로 잡는다
+  // (고대·중세 저자 — 「사후 70년」 판정이 어느 쪽으로도 바뀌지 않는 범위). 근대 저자는 여전히 연 단위만.
+  if (p < 6 || y >= 1800) return null
+  const span = p === 8 ? 9 : p === 7 ? 99 : 999
+  return y < 0 ? y : y + span
 }
 
 function claimYears(claims) {

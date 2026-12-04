@@ -1,6 +1,6 @@
 {
   "chunk": 2,
-  "resolved_at": "2026-12-04T03:10:31.643Z",
+  "resolved_at": "2026-12-04T06:10:14.995Z",
   "groups": [
     {
       "author": "Anna Katharine Green",
@@ -751,7 +751,7 @@
       "author_result": {
         "name": "Apuleius",
         "death_year": 170,
-        "birth_year": 125,
+        "birth_year": null,
         "method": "wikidata_p570",
         "match": "p800:The Golden Ass",
         "qid": "Q170512",

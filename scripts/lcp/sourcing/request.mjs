@@ -362,7 +362,9 @@ async function cmdPublish() {
     if (error) throw new Error(error.message)
     const r = { book_id: book.id, title: book.title, before: book.status, result: null, cover: null, word_sets: null, learner_visible: null }
     if (book.status === 'ready') {
-      const tr = classifyTranslationRights(book, nowYear)
+      // S5 가 Wikidata 등 근거 URL 과 함께 확인한 번역자 사망연도(rights_basis.translator) — 사람 기록이 아니라 사망연도 경로로만 판정한다
+      const rtr = book.curation_metadata?.rights?.translator
+      const tr = classifyTranslationRights({ ...book, translators: rtr?.name ? [rtr.name] : [], translator_death_year: rtr?.death_year_source_url ? rtr.death_year ?? null : null }, nowYear)
       const { data: gate, error: gErr } = await client.rpc('content_gate_publishable', { p_scope: 'book', p_id: book.id })
       if (book.copyright_safe_in_kr !== true) r.result = 'blocked:copyright_safe_in_kr'
       else if (tr.status === 'translation_unverified') r.result = `blocked:translation(${tr.signals.join(',')})`

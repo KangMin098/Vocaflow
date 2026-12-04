@@ -1,24 +1,88 @@
 {
-  "at": "2026-12-04T04:50:29.730Z",
+  "at": "2026-12-04T06:56:36.308Z",
   "commit": true,
-  "rows": 1313,
+  "rows": 4536,
   "changed": 0,
   "written": 0,
   "total": {
-    "pass": 917,
-    "hold": 27,
-    "reject": 369
+    "pass": 3419,
+    "hold": 468,
+    "reject": 649
   },
   "by_source": {
     "gdl": {
       "pass": 917,
       "hold": 27,
       "reject": 369
+    },
+    "standard_ebooks": {
+      "pass": 1184,
+      "hold": 158,
+      "reject": 218
+    },
+    "storyweaver": {
+      "pass": 288,
+      "hold": 0,
+      "reject": 0
+    },
+    "book_dash": {
+      "pass": 214,
+      "hold": 0,
+      "reject": 0
+    },
+    "librivox": {
+      "pass": 749,
+      "hold": 257,
+      "reject": 60
+    },
+    "gutenberg": {
+      "pass": 67,
+      "hold": 12,
+      "reject": 2
+    },
+    "pressbooks": {
+      "pass": 0,
+      "hold": 4,
+      "reject": 0
+    },
+    "wikibooks": {
+      "pass": 0,
+      "hold": 8,
+      "reject": 0
+    },
+    "simple_wikipedia": {
+      "pass": 0,
+      "hold": 1,
+      "reject": 0
+    },
+    "lit2go": {
+      "pass": 0,
+      "hold": 1,
+      "reject": 0
     }
   },
   "reasons": {
     "reject: CC NC — 상업 이용 불가": 369,
-    "hold: 소스… 라이선스가 책마다 다름 — 개별 확인 전 판정 보류": 7,
-    "hold: CC BY-SA — 동일조건 전파…": 20
+    "reject: 한국: 저자 사망 … — 사후 70년 미경과": 264,
+    "hold: 한국: 저자… 사망연도 모름": 245,
+    "hold: 소스… 라이선스가 책마다 다름 — 개별 확인 전 판정 보류": 11,
+    "hold: 번역서인데 번역자 불명": 100,
+    "hold: 한국: 번역자… 사망연도 모름": 86,
+    "reject: 한국: 번역자 Basil Creighton 사망 … — 사후 70년 미경과": 2,
+    "hold: CC BY-SA — 동일조건 전파…": 29,
+    "reject: 한국: 번역자 Emilie Jackson 사망 … — 사후 70년 미경과": 1,
+    "reject: 한국: 번역자 Bernard Guilbert Guerney 사망 … — 사후 70년 미경과": 1,
+    "hold: 한국: 저자…) 사망연도 모름": 14,
+    "reject: 한국: 번역자 John Cournos 사망 … — 사후 70년 미경과": 2,
+    "reject: 한국: 번역자 H. T. Lowe Porter 사망 … — 사후 70년 미경과": 2,
+    "reject: 한국: 번역자… 사망연도 모름": 3,
+    "reject: 한국: 번역자 Paul Selver 사망 … — 사후 70년 미경과": 1,
+    "reject: 한국: 번역자 Talcott Parsons 사망 … — 사후 70년 미경과": 1,
+    "reject: 한국: 번역자 Richard M. Gummere 사망 … — 사후 70년 미경과": 1,
+    "reject: 한국: 번역자 Charles Wharton Stork 사망 … — 사후 70년 미경과": 1,
+    "reject: 한국: 번역자 Elisabeth P. Stork 사망 … — 사후 70년 미경과": 2,
+    "reject: 한국: 번역자 Willa Muir 사망 … — 사후 70년 미경과": 1,
+    "reject: 한국: 번역자 Pedro Pineda 사망 … — 사후 70년 미경과": 1,
+    "reject: 한국: 번역자 Pauline Bancroft Flach 사망 … — 사후 70년 미경과": 1
   }
 }

@@ -105,6 +105,31 @@ describe('computeWorks', () => {
     expect(byId['a']!.alternates).toEqual([{ source: 'standard_ebooks', source_id: 'lewis-carroll/alices-adventures-in-wonderland' }])
     expect(byId['c']!.owned_book_id).toBe('book-1')
   })
+  it('SE 우선 — 긴 원제·다른 표제의 PG 판본도 SE 묶음의 alternates 로(모음 표제는 안 묶는다)', () => {
+    const r = computeWorks(
+      [
+        { id: 'g1', source: 'gutenberg', source_id: '829', title: "Gulliver's Travels into Several Remote Nations of the World", author: 'Swift, Jonathan', imported_book_id: null },
+        { id: 's1', source: 'standard_ebooks', source_id: 'jonathan-swift/gullivers-travels', title: 'Gulliver’s Travels', author: 'Jonathan Swift', imported_book_id: null },
+        { id: 'g2', source: 'gutenberg', source_id: '16', title: 'Peter Pan : $b [Peter and Wendy]', author: 'Barrie, J. M.', imported_book_id: null },
+        { id: 's2', source: 'standard_ebooks', source_id: 'j-m-barrie/peter-and-wendy', title: 'Peter and Wendy', author: 'J. M. Barrie', imported_book_id: null },
+        { id: 'g3', source: 'gutenberg', source_id: '2147', title: 'The Works of Edgar Allan Poe — Volume 1', author: 'Poe, Edgar Allan', imported_book_id: null },
+        { id: 's3', source: 'standard_ebooks', source_id: 'edgar-allan-poe/short-fiction', title: 'Short Fiction', author: 'Edgar Allan Poe', imported_book_id: null },
+        { id: 'g4', source: 'gutenberg', source_id: '1184', title: 'The Count of Monte Cristo', author: 'Alexandre Dumas and Auguste Maquet', imported_book_id: null },
+        { id: 's4', source: 'standard_ebooks', source_id: 'alexandre-dumas/the-count-of-monte-cristo/chapman-and-hall', title: 'The Count of Monte Cristo', author: 'Alexandre Dumas', imported_book_id: null },
+      ],
+      [],
+    )
+    const w = Object.fromEntries(r.patches.map((p) => [p.id, p.work]))
+    expect(w['s1']!.primary).toBe(true)
+    expect(w['g1']!.primary).toBe(false)
+    expect(w['g1']!.key).toBe(w['s1']!.key)
+    expect(w['s2']!.primary).toBe(true)
+    expect(w['g2']!.key).toBe(w['s2']!.key)
+    expect(w['g3']!.key).not.toBe(w['s3']!.key)
+    expect(w['g3']!.primary).toBe(true)
+    expect(w['g4']!.key).toBe(w['s4']!.key)
+    expect(w['g4']!.primary).toBe(false)
+  })
   it('rerun with stored works yields zero patches', () => {
     const first = computeWorks(rows, [])
     const stored = rows.map((r) => ({ ...r, work: first.patches.find((p) => p.id === r.id)!.work }))

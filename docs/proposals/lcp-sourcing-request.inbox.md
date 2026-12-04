@@ -31,8 +31,24 @@
 - 세 주문(판타지 teen 3 · 그림책 child 5 · 추리 단편 teen 3)을 최종 구조로 다시 돌려 발행까지 확인하고, 「추천해줘」 주문 하나가 아무것도 적재하지 않는지 확인한다.
 - 최종 보고: 최종 목표 1–5 항목별 결과(실측 수치) · 카탈로그 현황표 · 권리 표지를 단 책 수 · 사람만 할 수 있어 남긴 일.
 
+### ④ 남은 것 조치 + SE 우선 규칙 (2026-12-04 14:51 사용자 지시)
+①–③은 끝났다(진행 기록 참조). 아래를 순서대로 끝까지 진행하고 커밋·진행 기록을 남긴다. 책을 내리거나 발행 상태를 바꾸는 일은 여전히 하지 않는다.
+
+1. **Project Gutenberg 와 Standard Ebooks 가 겹치면 소스는 SE 로 한다(사용자 규칙).**
+   - 카탈로그: 작품 묶기(`curation_meta.work`)에서 같은 작품에 SE·PG 판본이 함께 있으면 대표 판본(`primary`)은 항상 SE, PG 는 `alternates`. 지금 그렇게 돼 있는지 전량 확인하고(겹치는 작품 수·SE 가 대표가 아닌 건수 실측), 아닌 것은 고친다. 주문(`plan`·`commit`)이 PG 판본을 고르더라도 SE 판본이 있으면 SE 로 바꿔 받는지 테스트로 고정한다(제목 표기가 달라 키가 어긋나는 경우 — 부제·관사·「The Works of…」 — 를 표본으로 눈으로 확인하고 정규화를 보강).
+   - PG 수확 시 SE 에 같은 작품이 있으면 PG 행은 `alternates` 로만 붙고 후보에 따로 나오지 않게 한다. PG 다운로드 수는 SE 대표 행의 인기 신호로 넘겨 쓴다(인기 채움률을 올리는 길이기도 하다).
+   - 기존 `library_books`: source 가 gutenberg 인데 SE 판본이 있는 책을 실측해 목록으로 낸다. **발행 전(queued·ready·curating·failed)인 것만** 기존 SE 전환 경로(`/api/admin/library/convert-to-se` 와 같은 로직)로 SE 로 바꾼다. **published 인 것은 바꾸지 않는다** — 본문·챕터가 바뀌면 딸린 삽화·단어장·퀴즈 연결이 깨질 수 있다(같은 창에서 Codex 가 챕터별 삽화를 연결하는 중이다). 발행본은 목록과 전환 시 영향(딸린 데이터 수)만 보고에 남긴다.
+   - RUNBOOK·설계안·LIBRARY_PIPELINE·도움말에 이 규칙을 한 줄로 적는다.
+2. **Project Gutenberg 목록 재수확** — gutenberg.org·Gutendex 가 살아났는지 확인하고 `catalog harvest --source gutenberg`(장르 서가별 인기 상위, 합계 2,000권 안팎)를 돌린다. 아직 503 이면 간격을 두고 몇 번 더 시도한 뒤(짧은 대기, 무한 재시도 금지) 그래도 안 되면 다른 공식 경로(Gutenberg 의 주간 카탈로그 CSV/RDF 피드 `pg_catalog.csv` — 본문이 아니라 목록 파일)로 목록과 메타데이터를 받아 수확기에 연결한다. 다운로드 수가 그 경로에 없으면 인기 신호는 비워 두고 사유를 남긴다. Lit2Go 도 같은 식으로 재시도한다.
+3. **인기 채움률 올리기** — 지금 36.1%. PG 다운로드 수(위 1·2), Open Library ratings·want-to-read(메타데이터 조회만), LibriVox·GDL·Book Dash 가 주는 신호를 붙여 소스별 채움률을 실측 보고한다. 신호가 없는 소스는 없다고 적는다(지어내지 않는다).
+4. **보류 499행 줄이기** — 사망연도·번역자 미확인 행을 백필 드레인으로 한 번 더 돌린다(Wikidata → Open Library → 판본 페이지 순). 확인된 만큼 pass/reject 로 바꾸고, 끝내 못 찾은 것은 사유별로 집계한다.
+5. **막혔던 그림책 소스** — Bloom 은 `BLOOM_API_KEY` 가 없어 못 받는다: 키 없이 되는 공식 경로가 있는지만 확인하고, 없으면 건너뛴다(키 발급은 사용자 몫으로 보고). GDL 은 후보 단계에서 라이선스가 비어 빠졌다 → 목록 API·책 상세에서 라이선스를 채워 CC BY·CC0 인 행이 주문 후보에 나오게 한다. StoryWeaver 책 페이지 401 은 원인(인증 필요 여부·경로 변경)을 확인해 고치거나 사유를 남긴다.
+6. 새로 들어온 행에 enrich·rights·dedupe 를 돌리고 재실행 변경 0 을 확인한 뒤, 주문 하나(「고등학생이 좋아할 모험 소설 인기순 3권 큐레이션해줘」)로 SE 우선 규칙이 실제로 적용되는지 발행까지 실증한다.
+7. lint·typecheck·test, 문서 갱신, 로컬 main 커밋(push 금지), 진행 기록 한 줄, 최종 보고(카탈로그 현황표 · SE/PG 겹침 수치 · 전환한 책·전환하지 않은 발행본 목록 · 인기·보류 전후 수치).
+
 ## 진행 기록
 
 - 2026-12-04 ① 2단 공정: `catalog.mjs harvest|enrich|rights|dedupe|report` + 카탈로그 질의 `plan`(외부 호출 0 실측). 카탈로그 4,515행(SE 1,560 · GDL 1,313 · LibriVox 1,066 · StoryWeaver 288 · Book Dash 214 · PG 60 · 기타 14). 권리 pass 3,367 · hold 499 · reject 649 · 미판정 0. 매력 98.9% · 인기 36.1%. 작품 묶음 3,929(보유 538행). harvest·enrich(popularity·import)·rights·dedupe 재실행 변경 0. Lit2Go 500·Gutendex 503 은 죽은 소스로 기록.
 - 2026-12-04 ② 권리: 발행본 34권에 `rights_review` 표지(hide_before_public_launch 12 · keep_takedown_on_request 22), 상태·`copyright_safe_in_kr` 불변. 수동 19권 조사(보호 4 · 만료 14 · 미해결 1). 권리 게이트 SQL 은 새 책 전용 초안 문서로만(미적용). 신규 소스 CHECK 마이그레이션 적용(`20261204130000`, 체크포인트 앞뒤). GDL·Book Dash·Bloom ingester. `takedown` 명령·RUNBOOK(실행 안 함).
 - 2026-12-04 ③ 주문: 판타지 teen 3(Gods of Mars · Princess and Curdie · MacDonald 단편) · 그림책 child 5(Book Dash: Fifi and Teddy · Hugs in the City · Sleepy Mr Sloth · Let's have an inside day! · Walking Together) · 추리 단편 teen 3(Adventures/Memoirs of Sherlock Holmes · Poe 단편) 전부 카탈로그 → 적재 → LCP → 발행(11권 visible · 세트 전부 발행). 「추천해줘」 주문은 candidates_only 로 받기·적재 0(외부 호출 0). Book Dash 폴더명 변형(`/ebook`·`en-`) 보정. 소싱 적재본 14권 `cefr_level` 공란 → `cefr_band` 로 채우고 reprocess 가 빈 값을 채우게 고침.
+- 2026-12-04 ④ SE 우선: SE/PG 겹침 34작품(PG 대표 0) + 접두 원제·별칭(걸리버·피터 팬·몬테크리스토) 병합, PG 다운로드를 SE 대표 인기로 이전. `library_books` gutenberg 3권 전환 0(발행 1 · 장면 작업 중 ready 1 · archived 1 — SE 판 발행 중). PG 재수확 +21(Gutendex 대부분 503/시간초과 · pg_catalog.csv 503×3 · Lit2Go 500×2). Open Library 312/696 매칭 → 인기 36.1→40.8%. 보류 499→468(법인 번역자·사망연도 정밀도). Bloom 키 필요·StoryWeaver /read 401(인증 세션 요구)·GDL 라이선스 소스 기본값. enrich·rights·dedupe 재실행 0. 모험 teen 3(80일간의 세계 일주 · 지구 속 여행 · 납치 — 전부 SE) 발행.

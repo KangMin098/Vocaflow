@@ -224,6 +224,12 @@ export const LCP_HELP: HelpRegistry = {
                 'pnpm dlx tsx scripts/lcp/sourcing/catalog.mjs enrich popularity --commit 이 소스 안 인기 백분위를 스크립트로 넣는다. 이어 enrich export 가 appeal·audience_fit·cautions 가 빈 행을 scripts/lcp/sourcing/runs/catalog/enrich/chunk-NN.json(60행)으로 내고, catalog-appeal-filler 서브에이전트가 chunk-NN.out.json 을 채우면 enrich import --commit 이 curation_meta.value 키만 고쳐 넣는다(popularity·다른 키 보존). import 는 빈 값·짧은 값·영어 appeal·범위 밖 수치를 **넣지 않고 사유별 건너뛴 수를 출력**하고, URL 없는 known_for 는 버린다. 세 단계 모두 **다시 돌려도 안전하다**(같으면 변경 0). ⚠️ export 는 이미 청크에 든 행을 다시 내지 않으므로 채우는 중에 재실행해도 청크가 바뀌지 않는다 — 새 청크만 이어 번호로 생긴다.',
               done: 'import 를 한 번 더 돌리면 「변경 0 · 동일 N」이 나온다.',
             },
+            {
+              title: '인기 신호 보강 · SE 우선 (openlibrary · dedupe)',
+              detail:
+                'SE 우선(사용자 규칙): 같은 작품에 Standard Ebooks 판본이 있으면 dedupe 가 대표 판본을 항상 SE 로 두고 Project Gutenberg 는 alternates 로만 붙인다 — PG 행은 후보에 따로 나오지 않고, PG 다운로드 수가 SE 대표 행의 인기 신호로 넘어간다(enrich popularity). 인기 신호가 없는 글 도서는 enrich openlibrary --commit 으로 Open Library 의 want-to-read·평점 수를 붙인다(메타데이터 조회만 · 1초 1건 · 응답 캐시라 재실행은 네트워크 0 · 못 찾은 행은 work:null 로 기록돼 다시 묻지 않는다). 그림책 소스(gdl·book_dash·storyweaver)는 Open Library 에 없어 묻지 않는다. 순서: dedupe → openlibrary → popularity.',
+              done: 'dedupe·openlibrary·popularity 를 한 번 더 돌리면 각각 변경 0.',
+            },
           ],
           verify: [
             '드레인 큐 배너를 새로고침 — 해당 잡이 완료로 바뀐다. 진행 중 건이 하나도 없어야 배너에 닫기 버튼이 생긴다.',

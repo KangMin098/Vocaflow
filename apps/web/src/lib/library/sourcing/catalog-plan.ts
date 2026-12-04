@@ -235,7 +235,9 @@ export function planFromCatalog(req: SourcingRequest, rows: CatalogRow[], deps: 
       skip('요청에서 제외한 제목')
       continue
     }
-    const license = SOURCE_LICENSE[row.source] ?? ''
+    // 책마다 라이선스가 다른 소스(gdl·bloom)는 수확이 남긴 행 표기(curation_meta.license)를 쓴다.
+    const rowLicense = (row.curation_meta as { license?: unknown } | null)?.license
+    const license = SOURCE_LICENSE[row.source] ?? (typeof rowLicense === 'string' ? rowLicense : '')
     const { rights, decided } = toRights(row, license)
     if (rights.verdict === 'reject') {
       rejected += 1

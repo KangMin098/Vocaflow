@@ -4,6 +4,9 @@
 //   enrich popularity [--commit]  소스 안 백분위(스크립트). harvest.signals 우선, 없으면 popularity_rank(순위형).
 //   enrich export                 appeal·audience_fit·cautions 가 빈 행 → runs/catalog/enrich/chunk-NN.json (60행)
 //   enrich import [--commit]      chunk-NN.out.json 검증 → value 키만 read-modify-write
+//   enrich openlibrary [--commit] [--limit N]  인기 신호가 없는 글 도서 → Open Library search.json(메타데이터만)
+//                                 ratings_count·want_to_read_count → curation_meta.openlibrary. 응답 캐시(death-year/work/cache)로
+//                                 재실행은 네트워크 0 · 못 찾은 행도 work:null 로 기록(다시 묻지 않음). 1 req/s.
 // 모두 재실행 안전: 이미 채운 행은 export 하지 않고, 같은 값이면 쓰지 않는다(sameJson).
 // 드레인 채움 지시: .claude/agents/catalog-appeal-filler.md
 
@@ -11,6 +14,9 @@ import fs from 'node:fs'
 import path from 'node:path'
 import {
   computePopularity,
+  mergeOpenLibrary,
+  pickOlDoc,
+  pickSignal,
   mergeDrain,
   mergePopularity,
   needsDrain,
@@ -51,7 +57,7 @@ async function writeBatch(client, updates) {
 }
 
 async function popularity(argv, ctx) {
-  const rows = await loadAll(ctx.client, 'id, source, popularity_rank, curation_meta')
+  const rows = await loadAll(ctx.client, 'id, source, source_id, popularity_rank, curation_meta')
   const asOf = ctx.now.toISOString().slice(0, 10)
   const pops = computePopularity(rows, asOf)
   const stats = {}
@@ -161,10 +167,50 @@ async function importChunks(argv, ctx) {
   if (ctx.commit && updates.length) console.log(`썼음 ${await writeBatch(ctx.client, updates)}행`)
 }
 
+const PICTURE_SOURCES = new Set(['gdl', 'book_dash', 'storyweaver', 'bloom'])
+
+async function openLibrary(argv, ctx) {
+  const { cachedJson } = await import('../../death-year/common.mjs')
+  const li = argv.indexOf('--limit')
+  const limit = li >= 0 ? Number(argv[li + 1]) : Infinity
+  const rows = await loadAll(ctx.client, 'id, source, source_id, title, author, popularity_rank, curation_meta')
+  const asOf = ctx.now.toISOString().slice(0, 10)
+  const targets = rows.filter(
+    (r) => !PICTURE_SOURCES.has(r.source) && r.author && r.curation_meta?.work?.primary !== false && !r.curation_meta?.openlibrary && !pickSignal(r),
+  )
+  console.log(`대상 ${targets.length}행(인기 신호 없음 · 그림책 소스 제외 · 미조회)${Number.isFinite(limit) ? ` — 이번 ${limit}` : ''}`)
+  const updates = []
+  const stats = { matched: 0, not_found: 0, error: 0 }
+  for (const r of targets.slice(0, limit)) {
+    const surname = String(r.author).split(/[,(]/)[0].trim().split(/s+/).pop()
+    const url = `https://openlibrary.org/search.json?title=${encodeURIComponent(r.title)}&author=${encodeURIComponent(surname)}&fields=key,title,author_name,ratings_count,want_to_read_count&limit=5`
+    let body
+    try {
+      body = await cachedJson(url, { minGapMs: 1000 })
+    } catch (e) {
+      stats.error++
+      continue
+    }
+    const d = pickOlDoc(body?.docs ?? [], r.title, r.author)
+    if (d) stats.matched++
+    else stats.not_found++
+    const next = mergeOpenLibrary(r.curation_meta, {
+      work: d?.key ?? null,
+      ratings_count: d?.ratings_count ?? null,
+      want_to_read: d?.want_to_read_count ?? null,
+      as_of: asOf,
+    })
+    if (next) updates.push({ id: r.id, meta: next })
+  }
+  console.log(`매칭 ${stats.matched} · 못 찾음 ${stats.not_found} · 오류 ${stats.error} · 변경 ${updates.length}행`)
+  if (ctx.commit && updates.length) console.log(`썼음 ${await writeBatch(ctx.client, updates)}행 — 이어서 enrich popularity --commit`)
+}
+
 export async function run(argv, ctx) {
   const sub = argv.find((a) => !a.startsWith('--')) ?? 'popularity'
   if (sub === 'popularity') return popularity(argv, ctx)
   if (sub === 'export') return exportChunks(argv, ctx)
   if (sub === 'import') return importChunks(argv, ctx)
-  throw new Error(`enrich popularity|export|import — 알 수 없음: ${sub}`)
+  if (sub === 'openlibrary') return openLibrary(argv, ctx)
+  throw new Error(`enrich popularity|export|import|openlibrary — 알 수 없음: ${sub}`)
 }

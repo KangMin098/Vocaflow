@@ -1,0 +1,29 @@
+{
+  "picks": [
+    {
+      "key": "around the world in eighty days|verne",
+      "why": "80일 세계 일주에 2만 파운드를 건 포그 — 마감 시한이 장마다 긴장을 만드는 모험 고전. 카탈로그 모험 인기 상위(SE 대표 판본)이고 한 권으로 끝나 고등학생이 완독하기 좋다.",
+      "rights_basis": { "author": "Jules Verne", "author_death_year": 1905, "death_year_source_url": "https://www.wikidata.org/wiki/Q33977", "license": "PD-US", "source_url": "https://standardebooks.org/ebooks/jules-verne/around-the-world-in-eighty-days/george-makepeace-towle", "translator": { "name": "George Makepeace Towle", "death_year": 1893, "death_year_source_url": "https://www.wikidata.org/wiki/Q5542067" } },
+      "cautions": ["인종·민족 고정관념 표현"]
+    },
+    {
+      "key": "journey to the center of the earth|verne",
+      "why": "아이슬란드 분화구 아래 지하 바다와 거대 생물 — 과학 상상과 탐험이 섞인 모험으로 고등학생 과학 흥미와 맞물린다. 인기 상위·SE 대표 판본.",
+      "rights_basis": { "author": "Jules Verne", "author_death_year": 1905, "death_year_source_url": "https://www.wikidata.org/wiki/Q33977", "license": "PD-US", "source_url": "https://standardebooks.org/ebooks/jules-verne/journey-to-the-center-of-the-earth/f-a-malleson", "translator": { "name": "F. A. Malleson", "death_year": 1897, "death_year_source_url": "https://www.wikidata.org/wiki/Q18911696" } },
+      "cautions": []
+    },
+    {
+      "key": "kidnapped|stevenson",
+      "why": "유산을 빼앗기고 노예선에 팔린 소년 데이비드의 스코틀랜드 고원 도주 — 또래 주인공이라 청소년 적합도가 후보 중 가장 높다(teen 0.7).",
+      "rights_basis": { "author": "Robert Louis Stevenson", "author_death_year": 1894, "death_year_source_url": "https://www.wikidata.org/wiki/Q1512", "license": "PD-US", "source_url": "https://standardebooks.org/ebooks/robert-louis-stevenson/kidnapped", "translator": null },
+      "cautions": ["스코틀랜드 방언 대사", "폭력"]
+    }
+  ],
+  "runners_up": [
+    { "key": "cave girl|burroughs", "title": "The Cave Girl", "reason": "인기 1위지만 원시 부족 묘사의 낡은 표현이 많다" },
+    { "key": "fighting man of mars|burroughs", "title": "A Fighting Man of Mars", "reason": "바숨 시리즈 7권 — 앞 권 없이 들어가기 어렵다" },
+    { "key": "robur the conqueror|verne", "title": "Robur the Conqueror", "reason": "같은 저자 두 권이 이미 들어가 다양성을 위해 차점" }
+  ],
+  "overrode_rank": true,
+  "override_reason": "1·2위 버로스는 낡은 표현·시리즈 중간 권 — 단권 완결 고전과 또래 주인공 작품을 우선했다"
+}

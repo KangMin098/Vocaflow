@@ -78,6 +78,8 @@ pnpm dlx tsx scripts/lcp/sourcing/catalog.mjs dedupe  [--commit]                
 pnpm dlx tsx scripts/lcp/sourcing/catalog.mjs report                                                       # 소스별 행 수·채움률·권리 분포
 ```
 - 순서: harvest → enrich popularity → enrich export/드레인/import → rights → dedupe → report. 소스별 범위는 `scripts/lcp/sourcing/catalog/harvest.mjs` 머리 주석.
+
+- **SE 우선(사용자 규칙 2026-12-04)**: 같은 작품에 Standard Ebooks 판본이 있으면 대표 판본은 항상 SE, Project Gutenberg 는 `work.alternates` 로만 붙고 후보에 따로 나오지 않는다(긴 원제·다른 표제도 `work-key.ts` 의 접두·별칭 규칙으로 묶는다). PG 다운로드 수는 SE 대표 행의 인기 신호로 넘겨 쓴다. 발행본(`published`)은 PG→SE 로 바꾸지 않는다(삽화·단어장·퀴즈 연결 보존). Open Library 신호: `enrich openlibrary --commit`(인기 신호 없는 글 도서만 · 메타데이터 조회만) 뒤 `enrich popularity --commit`.
 - 기본 dry-run, `--commit` 일 때만 쓴다(개발 DB). 모든 단계 재실행 안전 — 같은 입력이면 변경 0.
 - 말 → 인자: 소스 이름(구텐베르크 `gutenberg` · SE `standard_ebooks` · StoryWeaver `storyweaver` …) · 장르 → `--scope` · 「N권」→ `--limit N`. 끝나면 `report` 결과를 보고한다.
 

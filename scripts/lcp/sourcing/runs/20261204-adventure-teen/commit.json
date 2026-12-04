@@ -1,0 +1,37 @@
+{
+  "committed_at": "2026-12-04T06:51:38.649Z",
+  "seed": [
+    {
+      "source": "standard_ebooks",
+      "inserted": 0,
+      "skipped": 3,
+      "insertedIds": []
+    }
+  ],
+  "books": [
+    {
+      "key": "around the world in eighty days|verne",
+      "title": "Around the World in Eighty Days",
+      "source": "standard_ebooks",
+      "source_id": "jules-verne/around-the-world-in-eighty-days/george-makepeace-towle",
+      "book_id": "00fadc0a-c94b-4bea-b126-5d2fccae60b5",
+      "state": "신규"
+    },
+    {
+      "key": "journey to the center of the earth|verne",
+      "title": "Journey to the Center of the Earth",
+      "source": "standard_ebooks",
+      "source_id": "jules-verne/journey-to-the-center-of-the-earth/f-a-malleson",
+      "book_id": "d5d57776-310d-4071-a2f2-ca09e04e0512",
+      "state": "신규"
+    },
+    {
+      "key": "kidnapped|stevenson",
+      "title": "Kidnapped",
+      "source": "standard_ebooks",
+      "source_id": "robert-louis-stevenson/kidnapped",
+      "book_id": "f21ebe05-92cd-4ad8-821b-a1691521bc9f",
+      "state": "신규"
+    }
+  ]
+}

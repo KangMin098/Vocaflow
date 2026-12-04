@@ -1,6 +1,6 @@
 {
   "chunk": 16,
-  "resolved_at": "2026-12-04T03:27:25.122Z",
+  "resolved_at": "2026-12-04T06:10:18.432Z",
   "groups": [
     {
       "author": "Thea von Harbou",
@@ -185,7 +185,7 @@
       "author_result": {
         "name": "Thomas à Kempis",
         "death_year": 1471,
-        "birth_year": null,
+        "birth_year": 1389,
         "method": "wikidata_p570",
         "match": "p800:The Imitation of Christ",
         "qid": "Q220976",
@@ -825,7 +825,7 @@
       "author_result": {
         "name": "Thucydides",
         "death_year": -395,
-        "birth_year": null,
+        "birth_year": -460,
         "method": "wikidata_p570",
         "match": "p800:History of the Peloponnesian War",
         "qid": "Q41683",
@@ -869,7 +869,7 @@
       "author_result": {
         "name": "Thucydides",
         "death_year": -395,
-        "birth_year": null,
+        "birth_year": -460,
         "method": "wikidata_p570",
         "match": "p800:History of the Peloponnesian War",
         "qid": "Q41683",

@@ -1,13 +1,20 @@
 {
   "chunk": 11,
-  "resolved_at": "2026-12-04T03:21:31.147Z",
+  "resolved_at": "2026-12-04T06:10:17.054Z",
   "groups": [
     {
       "author": "Lao Tzu",
       "author_result": {
         "name": "Lao Tzu",
-        "death_year": null,
-        "reason": "wikidata_no_p570+openlibrary_no_death_date"
+        "death_year": -500,
+        "birth_year": -579,
+        "method": "wikidata_p570",
+        "match": "writer:6th-century BC semi-legendary Chinese philosopher, founder of Taoism",
+        "qid": "Q9333",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q9333"
+        ],
+        "namesakes": 1
       },
       "books": [
         {
@@ -28,8 +35,15 @@
       "author": "Laozi",
       "author_result": {
         "name": "Laozi",
-        "death_year": null,
-        "reason": "wikidata_no_p570+openlibrary_no_title_match"
+        "death_year": -500,
+        "birth_year": -579,
+        "method": "wikidata_p570",
+        "match": "p800:Tao Te Ching",
+        "qid": "Q9333",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q9333"
+        ],
+        "namesakes": 1
       },
       "books": [
         {

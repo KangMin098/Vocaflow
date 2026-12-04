@@ -166,6 +166,16 @@ describe('planFromCatalog — 카탈로그 질의(S1)', () => {
     expect(r.ranked.map((w) => w.text_edition.source)).toEqual(['storyweaver'])
   })
 
+  it('책마다 라이선스가 다른 소스(gdl)는 curation_meta.license 가 후보 라이선스가 된다', () => {
+    const r = planFromCatalog(
+      req({ kind: 'picture_book', genres: [], audience: 'child' }),
+      [row('g1', { source: 'gdl' as never, subjects: [] }, { rights: passRights(), license: 'CC BY 4.0' } as CatalogCurationMeta)],
+      { owned: new Map(), now: NOW },
+    )
+    expect(r.ranked[0]!.license).toBe('CC BY 4.0')
+    expect(r.ranked[0]!.rights.licenseClass).toBe('cc_by')
+  })
+
   it('후보는 commit 이 쓰는 seed_row 와 selection 검증을 그대로 통과', () => {
     const r = planFromCatalog(req(), [row('9', {}, { rights: passRights(1900) })], { owned: new Map(), now: NOW })
     const w = r.ranked[0]!

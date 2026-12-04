@@ -1,6 +1,6 @@
 {
   "chunk": 20,
-  "resolved_at": "2026-12-04T04:26:02.945Z",
+  "resolved_at": "2026-12-04T06:10:19.495Z",
   "groups": [
     {
       "author": "Franz Kafka",
@@ -668,8 +668,15 @@
       "author": "Homer",
       "author_result": {
         "name": "Homer",
-        "death_year": null,
-        "reason": "wikidata_no_p570+openlibrary_no_death_date"
+        "death_year": -800,
+        "birth_year": -900,
+        "method": "wikidata_p570",
+        "match": "p800:Iliad",
+        "qid": "Q6691",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q6691"
+        ],
+        "namesakes": 2
       },
       "books": [
         {

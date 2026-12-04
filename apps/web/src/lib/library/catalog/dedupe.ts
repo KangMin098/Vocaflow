@@ -4,7 +4,7 @@
 // 대표 판본: 본문 판본 우선순위(SE > PG > Wikisource > Lit2Go) → 그 밖 소스 → 이미 적재된 행 → source·source_id 순(안정).
 // 보유: 묶음 안 아무 행의 imported_book_id, 없으면 library_books 작품 키 일치.
 
-import { EDITION_PRIORITY, normalizeWorkTitle, workKey } from '../sourcing/work-key'
+import { EDITION_PRIORITY, isTitlePrefixWork, normalizeWorkTitle, workKey } from '../sourcing/work-key'
 import { sameJson, type CatalogWork } from './contract'
 
 export interface DedupeRow {
@@ -53,6 +53,15 @@ export function computeWorks(rows: DedupeRow[], books: OwnedBook[]): DedupeResul
     const g = groups.get(k)
     if (g) g.push(r)
     else groups.set(k, [r])
+  }
+  // SE 우선(사용자 규칙): SE 가 없는 묶음이 같은 저자 SE 묶음의 긴 원제면 그 SE 묶음에 붙인다.
+  const seKeys = [...groups.entries()].filter(([, g]) => g.some((r) => r.source === 'standard_ebooks')).map(([k]) => k)
+  for (const [k, g] of [...groups.entries()]) {
+    if (g.some((r) => r.source === 'standard_ebooks')) continue
+    const target = seKeys.filter((sk) => isTitlePrefixWork(sk, k)).sort((a, b) => b.length - a.length)[0]
+    if (!target) continue
+    groups.get(target)!.push(...g)
+    groups.delete(k)
   }
   const patches: DedupeResult['patches'] = []
   let multi = 0

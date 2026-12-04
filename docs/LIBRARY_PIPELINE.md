@@ -91,6 +91,8 @@ VOA ingestion은 관측된 댓글 안내 문단 제거 후 최소 길이를 검�
 
 **소싱 2단 공정(2026-12-04, next2)** — ① 목록 확보(`/book-catalog` · Codex `book-catalog` → `scripts/lcp/sourcing/catalog.mjs harvest|enrich|rights|dedupe|report`): 소스 목록·인기 백분위·매력/대상/주의·권리 사전 판정·대표 판본을 `library_seed_catalog.curation_meta`(`value`·`rights`·`work`, 계약 `apps/web/src/lib/library/catalog/contract.ts`)에 미리 쌓는다. ② 주문 처리(`/book-source`): `plan` 기본 경로가 카탈로그만 SELECT 해 후보를 낸다(외부 호출 0, `catalog-plan.ts`) — 조건 일치가 `count×3` 미만이면 harvest 권장을 보고하고, 「추천해줘」 주문은 `candidates_only` 로 목록만 보여 주고 끝난다. 확정된 책만 적재한다. 옛 실시간 수집은 `plan --live`.
 
+**SE 우선(사용자 규칙 2026-12-04)**: 같은 작품에 Standard Ebooks 판본이 있으면 대표 판본은 항상 SE, Project Gutenberg 는 `work.alternates` 로만 붙고 후보에 따로 나오지 않는다(긴 원제·다른 표제도 `work-key.ts` 의 접두·별칭 규칙으로 묶는다). PG 다운로드 수는 SE 대표 행의 인기 신호로 넘겨 쓴다. 발행본(`published`)은 PG→SE 로 바꾸지 않는다(삽화·단어장·퀴즈 연결 보존).
+
 **소싱 요청(2026-12-04, P1)** — 관리자가 말로 주문하면(`/book-source` · Codex `book-source`) 요청 명세 → 후보(기본 카탈로그 질의 · `--live` 는 소스 팬아웃, 죽은 소스는 건너뛰고 보고) → 권리 판정(KR 사망 ≤1962/사후 70년 · US 95년 · CC NC/ND/SA 구분 · 번역자) → 작품 키 묶기·기존 보유 제외 → 인기·적합 점수 → 에이전트 선정(근거 URL 필수) → seed catalog·`library_books` queued 적재(개발 DB, 멱등). 런북 [scripts/lcp/sourcing/RUNBOOK.md](../scripts/lcp/sourcing/RUNBOOK.md) · 코드 `apps/web/src/lib/library/sourcing/` · 설계 [proposals/lcp-sourcing-request](./proposals/lcp-sourcing-request.md). DB 권리 게이트 보강(P2)은 측정·SQL 초안만 있고 미적용이다.
 
 **추가 라인 — LCP Story(2026-10-25, 원본 라인은 그대로).** 검증된 원천에서 읽고 싶은 이야기 · 읽을 수 있는 판본(Story Edition ·

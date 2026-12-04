@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-04T03:28:27.823Z",
+  "at": "2026-12-04T06:06:14.581Z",
   "commit": true,
   "argv": [
     "--source",
@@ -10,16 +10,17 @@
     {
       "source": "gutenberg",
       "fetched": 32,
-      "kept": 30,
+      "kept": 22,
       "filtered": {
+        "not_text": 8,
         "non_book": 2
       },
       "nonBookSamples": [
-        "Weird Tales, Volume 1, Number 1, March 1923: The unique magazine",
-        "Weird Tales, Volume 1, Number 4, June, 1923: The unique magazine"
+        "The Devil's Dictionary",
+        "The Jargon File, Version 4.2.2, 20 Aug 2000"
       ],
       "scopes": {
-        "fantasy": 30,
+        "fantasy": 0,
         "adventure": 0,
         "mystery": 0,
         "detective": 0,
@@ -27,18 +28,18 @@
         "children": 0,
         "fairy tales": 0,
         "short stories": 0,
-        "humor": 0,
+        "humor": 22,
         "horror": 0,
         "animals": 0,
         "fiction": 0
       },
       "errors": [
-        "gutenberg:fantasy: gutenberg HTTP 503",
-        "gutenberg:adventure: gutenberg HTTP 503",
-        "gutenberg:mystery: gutenberg HTTP 503",
-        "gutenberg:detective: gutenberg HTTP 503",
+        "gutenberg:fantasy: fetch failed",
+        "gutenberg:adventure: fetch failed",
+        "gutenberg:mystery: fetch failed",
+        "gutenberg:detective: fetch failed",
         "gutenberg:science fiction: gutenberg HTTP 503",
-        "gutenberg:children: gutenberg HTTP 503",
+        "gutenberg:children: fetch failed",
         "gutenberg:fairy tales: gutenberg HTTP 503",
         "gutenberg:short stories: gutenberg HTTP 503",
         "gutenberg:humor: gutenberg HTTP 503",
@@ -46,19 +47,17 @@
         "gutenberg:animals: gutenberg HTTP 503",
         "gutenberg:fiction: gutenberg HTTP 503"
       ],
-      "inserted": 26,
-      "updated": 4,
+      "inserted": 21,
+      "updated": 1,
       "same": 0,
       "changedCols": {
-        "title": 1,
-        "author": 4,
-        "author_birth_year": 4,
-        "author_death_year": 4,
-        "genre": 4,
-        "subjects": 4,
-        "popularity_rank": 4,
-        "cover_url": 4,
-        "curation_meta.harvest": 4
+        "author": 1,
+        "author_birth_year": 1,
+        "genre": 1,
+        "subjects": 1,
+        "popularity_rank": 1,
+        "cover_url": 1,
+        "curation_meta.harvest": 1
       },
       "dead": false,
       "mode": "commit"

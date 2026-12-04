@@ -88,6 +88,8 @@ S8 보고      고른 책·근거·권리 표지·탈락 상위 사유·다음�
 
 **2단 공정(2026-12-04 개정, next2 §B)**: 목록 확보(`catalog.mjs harvest → enrich → rights → dedupe`, 비정기)가 S2 권리·S3 묶기·인기 신호를 미리 `curation_meta.value/rights/work` 에 채우고, 주문의 S1–S4 는 그것을 읽어 거르기·점수만 한다(`catalog-plan.ts`). 권리 `reject` 는 후보에 없고, `hold`·미판정은 보류로 표시돼 S5 에서 확인 후 풀 수 있다. 일치가 `count×3` 미만이면 harvest 권장을 보고한다(자동 수확 없음). `after` 를 비우면 주문 말로 정한다 — 「큐레이션해줘/가져와」 `enqueue` · 「추천해줘/뭐가 있어/골라줘」 `candidates_only`(목록만, 받기·적재 없음). S6 은 확정된 책만 적재한다.
 
+**SE 우선(사용자 규칙 2026-12-04)**: 같은 작품에 Standard Ebooks 판본이 있으면 대표 판본은 항상 SE, Project Gutenberg 는 `work.alternates` 로만 붙고 후보에 따로 나오지 않는다(긴 원제·다른 표제도 `work-key.ts` 의 접두·별칭 규칙으로 묶는다). PG 다운로드 수는 SE 대표 행의 인기 신호로 넘겨 쓴다. 발행본(`published`)은 PG→SE 로 바꾸지 않는다(삽화·단어장·퀴즈 연결 보존).
+
 S1–S4 는 스크립트(결정적), S0·S5 는 에이전트 판단, S6 은 스크립트. AGENTS.md 의 3단 드레인(export → 에이전트 → import)과 같은 꼴이다.
 
 작업 폴더: `scripts/lcp/sourcing/<YYYYMMDD-HHmm>-<slug>/` 에 `request.json` · `candidates.json` · `selection.json` · `report.md`. 재실행하면 같은 폴더를 읽어 이미 끝난 단계를 건너뛴다.

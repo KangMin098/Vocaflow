@@ -27,6 +27,17 @@ describe('computeCatalogRights', () => {
     expect(r.decided_at).toBe(NOW_2026.toISOString())
   })
 
+  it('번역자 자리의 출판사(법인)는 공표연도로 판정 — SE 는 1930 상한, 사람 번역자는 그대로 hold', () => {
+    const tr = (name: string) => ({
+      death_year_evidence: { version: 1, author: { name: 'Anton Chekhov', death_year: 1904, persons: [] }, translators: [{ name, death_year: null, evidence: [] }] },
+    })
+    const corp = computeCatalogRights(row({ author: 'Anton Chekhov', author_death_year: 1904, source_id: 'anton-chekhov/x/chapman-and-hall', curation_meta: tr('Chapman And Hall') as never }), NOW_2026)
+    expect(corp.verdict).toBe('pass')
+    expect(corp.translator_death_year).toBe(1930)
+    const person = computeCatalogRights(row({ author: 'Anton Chekhov', author_death_year: 1904, source_id: 'anton-chekhov/x/john-smith', curation_meta: tr('John Smith') as never }), NOW_2026)
+    expect(person.verdict).toBe('hold')
+  })
+
   it('사망연도 모름 → hold(사유 포함)', () => {
     const r = computeCatalogRights(row({ author_death_year: null }), NOW_2026)
     expect(r.verdict).toBe('hold')

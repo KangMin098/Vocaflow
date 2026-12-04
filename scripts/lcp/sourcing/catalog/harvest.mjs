@@ -4,6 +4,7 @@
 //   --source <s|all> [--scope a,b] [--limit N] [--commit]
 // 소스별 기본 범위:
 //   gutenberg        인기순 · 장르 서가(topic) 12개 · 합계 상한 --limit(기본 2000)
+//                    --from-csv <pg_catalog.csv> : Gutendex 가 죽었을 때 PG 공식 주간 목록 파일로(다운로드 수 없음 → 인기 비움)
 //   standard_ebooks  scope all(전량, 인기순 순위) + subjects(주제별 인기 순위) — 기본 둘 다
 //   storyweaver      레벨 1–4 · 기본 정렬(reads/likes 신호) · 레벨당 --limit(기본 250)
 //   librivox         영어 전체 · 상한 --limit(기본 1000)
@@ -80,7 +81,15 @@ async function harvestSource(source, argv, stats) {
   const c = makeCollector(stats)
   const scopeErr = (scope, e) => stats.errors.push(`${scope}: ${e instanceof Error ? e.message : String(e)}`.slice(0, 300))
 
-  if (source === 'gutenberg') {
+  if (source === 'gutenberg' && arg(argv, '--from-csv')) {
+    // Gutendex·gutenberg.org 검색이 죽었을 때 — PG 공식 주간 목록 파일(pg_catalog.csv, 본문 아님)
+    const { parseCsv, pickPgCatalogRows } = await import('../../../../apps/web/src/lib/library/catalog/pg-catalog-csv.ts')
+    const text = fs.readFileSync(arg(argv, '--from-csv'), 'utf8')
+    const picks = pickPgCatalogRows(parseCsv(text), scopes ?? PG_TOPICS, Number(limitArg ?? 2000))
+    for (const p of picks) for (const s of p.scopes) c.add(p.row, s, {})
+    stats.scopes['pg_catalog.csv'] = picks.length
+    stats.notes = [...(stats.notes ?? []), 'pg_catalog.csv — 다운로드 수 없음: 인기 신호 비움(Open Library 로 보강)']
+  } else if (source === 'gutenberg') {
     const topics = scopes ?? PG_TOPICS
     const total = Number(limitArg ?? 2000)
     const perTopic = Math.ceil(total / topics.length)

@@ -1,6 +1,6 @@
 {
   "chunk": 13,
-  "resolved_at": "2026-12-04T03:23:49.817Z",
+  "resolved_at": "2026-12-04T06:10:17.632Z",
   "groups": [
     {
       "author": "Noah Brooks",
@@ -1482,8 +1482,15 @@
       "author": "Plato",
       "author_result": {
         "name": "Plato",
-        "death_year": null,
-        "reason": "wikidata_no_p570+openlibrary_no_title_match"
+        "death_year": -348,
+        "birth_year": -428,
+        "method": "wikidata_p570",
+        "match": "writer:4th-century BCE Greek philosopher",
+        "qid": "Q859",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q859"
+        ],
+        "namesakes": 2
       },
       "books": [
         {
@@ -1569,15 +1576,11 @@
       "author": "Procopius",
       "author_result": {
         "name": "Procopius",
-        "death_year": 565,
-        "birth_year": 500,
-        "method": "wikidata_p570",
-        "match": "p800:Secret History",
-        "qid": "Q186153",
-        "evidence": [
-          "https://www.wikidata.org/wiki/Q186153"
-        ],
-        "namesakes": 5
+        "death_year": null,
+        "reason": "conflicting_p570",
+        "candidates": [
+          "Q186153:565/657"
+        ]
       },
       "books": [
         {

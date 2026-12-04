@@ -1,0 +1,41 @@
+{
+  "published_at": "2026-12-04T06:56:31.621Z",
+  "books": [
+    {
+      "book_id": "00fadc0a-c94b-4bea-b126-5d2fccae60b5",
+      "title": "Around the World in Eighty Days",
+      "before": "published",
+      "result": "already_published",
+      "cover": "present",
+      "word_sets": {
+        "total": 37,
+        "published": 37
+      },
+      "learner_visible": true
+    },
+    {
+      "book_id": "d5d57776-310d-4071-a2f2-ca09e04e0512",
+      "title": "Journey to the Center of the Earth",
+      "before": "published",
+      "result": "already_published",
+      "cover": "present",
+      "word_sets": {
+        "total": 45,
+        "published": 45
+      },
+      "learner_visible": true
+    },
+    {
+      "book_id": "f21ebe05-92cd-4ad8-821b-a1691521bc9f",
+      "title": "Kidnapped",
+      "before": "published",
+      "result": "already_published",
+      "cover": "present",
+      "word_sets": {
+        "total": 30,
+        "published": 30
+      },
+      "learner_visible": true
+    }
+  ]
+}
