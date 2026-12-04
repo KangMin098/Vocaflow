@@ -2478,6 +2478,58 @@
           "imagePosition": "center"
         }
       ]
+    },
+    {
+      "chapter": 54,
+      "sourceHash": "f2995c050eccd9b4ddcc5c2905b17320b995e7168a24d90f0f0e90552320509c",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 1,
+          "start": 140,
+          "end": 3502,
+          "clue": "Milady was looking out at the window",
+          "alt": "바다를 바라보는 밀라디의 뒤로 윈터 경이 들어온다.",
+          "imageBase": "/reading-illustrations/the-three-musketeers-film-2023/ch54-p01",
+          "imagePosition": "center"
+        },
+        {
+          "number": 2,
+          "start": 3504,
+          "end": 7042,
+          "clue": "do not disturb yourself on my account",
+          "alt": "기도를 방해하지 않겠다고 말하는 펠턴과 밀라디.",
+          "imageBase": "/reading-illustrations/the-three-musketeers-film-2023/ch54-p02",
+          "imagePosition": "center"
+        },
+        {
+          "number": 3,
+          "start": 7044,
+          "end": 10659,
+          "clue": "Do you know him, then?",
+          "alt": "펠턴이 밀라디에게 질문을 던진다.",
+          "imageBase": "/reading-illustrations/the-three-musketeers-film-2023/ch54-p03",
+          "imagePosition": "center"
+        },
+        {
+          "number": 4,
+          "start": 10661,
+          "end": 14499,
+          "clue": "he unfolded it slowly.",
+          "alt": "윈터 경이 접힌 문서를 펼쳐 보인다.",
+          "imageBase": "/reading-illustrations/the-three-musketeers-film-2023/ch54-p04",
+          "imagePosition": "center"
+        },
+        {
+          "number": 5,
+          "start": 14501,
+          "end": 17505,
+          "clue": "the door remained shut.",
+          "alt": "밀라디가 닫힌 방문을 향해 노래한다.",
+          "imageBase": "/reading-illustrations/the-three-musketeers-film-2023/ch54-p05",
+          "imagePosition": "center"
+        }
+      ]
     }
   ]
 }
