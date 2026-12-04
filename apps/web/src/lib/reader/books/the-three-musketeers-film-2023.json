@@ -2670,6 +2670,49 @@
           "imagePosition": "center"
         }
       ]
+    },
+    {
+      "chapter": 57,
+      "sourceHash": "35f89728ec8e0918619cafc1ef9e18e580d924719f0b2a355ff22a35d4f4839b",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 1,
+          "start": 143,
+          "end": 3636,
+          "clue": "Milady continued her recital.",
+          "alt": "밀라디가 펠턴을 살피고 이야기를 다시 잇는다.",
+          "imageBase": "/reading-illustrations/the-three-musketeers-film-2023/ch57-p01",
+          "imagePosition": "center"
+        },
+        {
+          "number": 2,
+          "start": 3638,
+          "end": 7211,
+          "clue": "Milady concealed her face in her hands",
+          "alt": "이름을 들은 펠턴 앞에서 밀라디가 얼굴을 가린다.",
+          "imageBase": "/reading-illustrations/the-three-musketeers-film-2023/ch57-p02",
+          "imagePosition": "center"
+        },
+        {
+          "number": 3,
+          "start": 7213,
+          "end": 10819,
+          "clue": "He found himself face to face with a sergeant",
+          "alt": "문을 연 펠턴이 경비 하사관과 마주한다.",
+          "imageBase": "/reading-illustrations/the-three-musketeers-film-2023/ch57-p03",
+          "imagePosition": "center"
+        },
+        {
+          "number": 4,
+          "start": 10821,
+          "end": 12722,
+          "clue": "he immediately sent off a mounted man to find a physician.",
+          "alt": "성문을 나서는 기마 전령.",
+          "imageBase": "/reading-illustrations/the-three-musketeers-film-2023/ch57-p04",
+          "imagePosition": "center"
+        }
+      ]
     }
   ]
 }
