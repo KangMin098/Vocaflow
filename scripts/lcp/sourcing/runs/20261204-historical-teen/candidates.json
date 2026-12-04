@@ -1,0 +1,1720 @@
+{
+  "mode": "catalog",
+  "generated_at": "2026-12-04T12:22:20.384Z",
+  "request": {
+    "utterance": "고등학생용 역사 소설 인기순으로 2권 큐레이션해줘",
+    "kind": "book",
+    "genres": [
+      "historical"
+    ],
+    "audience": "teen",
+    "level": {
+      "vLevelMin": null,
+      "vLevelMax": null
+    },
+    "length": {
+      "minWords": null,
+      "maxWords": null
+    },
+    "rank": "popularity",
+    "count": 2,
+    "sources": "auto",
+    "rights": {
+      "market": [
+        "KR",
+        "US"
+      ],
+      "commercial": true,
+      "derivatives": true,
+      "allowShareAlike": false
+    },
+    "exclude": {
+      "alreadyInLibrary": true,
+      "authors": [],
+      "titles": []
+    },
+    "after": "enqueue"
+  },
+  "sources": [
+    {
+      "source": "standard_ebooks",
+      "status": "ok",
+      "fetched": 19,
+      "reason": "catalog"
+    }
+  ],
+  "ranked": [
+    {
+      "key": "tale of two cities|dickens",
+      "title": "A Tale of Two Cities",
+      "author": "Charles Dickens",
+      "author_birth_year": null,
+      "author_death_year": 1870,
+      "translators": [],
+      "subjects": [
+        "fiction",
+        "historical fiction"
+      ],
+      "genre": null,
+      "text_edition": {
+        "source": "standard_ebooks",
+        "source_id": "charles-dickens/a-tale-of-two-cities",
+        "title": "A Tale of Two Cities",
+        "author": "Charles Dickens",
+        "source_url": "https://standardebooks.org/ebooks/charles-dickens/a-tale-of-two-cities",
+        "cover_url": "https://standardebooks.org/images/covers/charles-dickens_a-tale-of-two-cities/8052b8e19157f995c2fe4aa4e6b0ae93bb31d75f/cover@2x.jpg",
+        "popularity_raw": 41,
+        "pop": 0.983
+      },
+      "other_editions": [],
+      "audio_pair": null,
+      "pop": 0.983,
+      "fit": 0.536,
+      "score": 0.849,
+      "fit_notes": [
+        "audience_fit.teen=0.5"
+      ],
+      "rights": {
+        "attribution": null,
+        "licenseClass": "pd",
+        "us": "free",
+        "kr": "free",
+        "commercial": true,
+        "derivatives": true,
+        "verdict": "pass",
+        "reasons": []
+      },
+      "license": "PD-US",
+      "seed_row": {
+        "source": "standard_ebooks",
+        "source_id": "charles-dickens/a-tale-of-two-cities",
+        "title": "A Tale of Two Cities",
+        "author": "Charles Dickens",
+        "author_birth_year": null,
+        "author_death_year": 1870,
+        "language": "en",
+        "genre": null,
+        "subjects": [
+          "fiction"
+        ],
+        "popularity_rank": 41,
+        "cover_url": "https://standardebooks.org/images/covers/charles-dickens_a-tale-of-two-cities/8052b8e19157f995c2fe4aa4e6b0ae93bb31d75f/cover@2x.jpg",
+        "source_url": "https://standardebooks.org/ebooks/charles-dickens/a-tale-of-two-cities",
+        "published_year": null,
+        "word_count": null,
+        "description": null,
+        "reading_time_minutes": null,
+        "est_v_level": 8
+      },
+      "appeal": "\"최고의 시절이자 최악의 시절\" — 혁명 파리의 단두대 앞에서 한 남자가 사랑을 위해 대신 선다.",
+      "cautions": [
+        "폭력",
+        "매우 긴 분량"
+      ],
+      "known_for": [
+        {
+          "url": "https://en.wikipedia.org/wiki/A_Tale_of_Two_Cities",
+          "text": "역대 가장 많이 팔린 소설 중 하나"
+        }
+      ],
+      "catalog": {
+        "age_band": "14+",
+        "genre_norm": "역사 소설",
+        "popularity_signal": "se_rank",
+        "audience_fit": {
+          "teen": 0.5,
+          "adult": 0.6,
+          "child": 0
+        },
+        "rights_decided": true,
+        "grouped": true
+      }
+    },
+    {
+      "key": "prince and the pauper|twain",
+      "title": "The Prince and the Pauper",
+      "author": "Mark Twain",
+      "author_birth_year": null,
+      "author_death_year": 1910,
+      "translators": [],
+      "subjects": [
+        "childrens",
+        "fiction",
+        "historical fiction"
+      ],
+      "genre": null,
+      "text_edition": {
+        "source": "standard_ebooks",
+        "source_id": "mark-twain/the-prince-and-the-pauper",
+        "title": "The Prince and the Pauper",
+        "author": "Mark Twain",
+        "source_url": "https://standardebooks.org/ebooks/mark-twain/the-prince-and-the-pauper",
+        "cover_url": "https://standardebooks.org/images/covers/mark-twain_the-prince-and-the-pauper/87c0ff7cbfabac6d60bf75807f5ffeda08df5052/cover@2x.jpg",
+        "popularity_raw": 208,
+        "pop": 0.884
+      },
+      "other_editions": [],
+      "audio_pair": null,
+      "pop": 0.884,
+      "fit": 0.686,
+      "score": 0.825,
+      "fit_notes": [
+        "청소년/아동 표지",
+        "audience_fit.teen=0.75"
+      ],
+      "rights": {
+        "attribution": null,
+        "licenseClass": "pd",
+        "us": "free",
+        "kr": "free",
+        "commercial": true,
+        "derivatives": true,
+        "verdict": "pass",
+        "reasons": []
+      },
+      "license": "PD-US",
+      "seed_row": {
+        "source": "standard_ebooks",
+        "source_id": "mark-twain/the-prince-and-the-pauper",
+        "title": "The Prince and the Pauper",
+        "author": "Mark Twain",
+        "author_birth_year": null,
+        "author_death_year": 1910,
+        "language": "en",
+        "genre": null,
+        "subjects": [
+          "childrens",
+          "fiction"
+        ],
+        "popularity_rank": 208,
+        "cover_url": "https://standardebooks.org/images/covers/mark-twain_the-prince-and-the-pauper/87c0ff7cbfabac6d60bf75807f5ffeda08df5052/cover@2x.jpg",
+        "source_url": "https://standardebooks.org/ebooks/mark-twain/the-prince-and-the-pauper",
+        "published_year": null,
+        "word_count": null,
+        "description": null,
+        "reading_time_minutes": null,
+        "est_v_level": 7
+      },
+      "appeal": "얼굴이 똑같은 왕자와 거지 소년이 옷을 바꿔 입은 순간, 둘 다 돌아갈 길을 잃는다.",
+      "cautions": [
+        "낡은 표현"
+      ],
+      "known_for": [
+        {
+          "url": "https://en.wikipedia.org/wiki/The_Prince_and_the_Pauper",
+          "text": "여러 차례 영화화"
+        }
+      ],
+      "catalog": {
+        "age_band": "12+",
+        "genre_norm": "역사 소설",
+        "popularity_signal": "se_rank",
+        "audience_fit": {
+          "teen": 0.75,
+          "adult": 0.5,
+          "child": 0.6
+        },
+        "rights_decided": true,
+        "grouped": true
+      }
+    },
+    {
+      "key": "ivanhoe|scott",
+      "title": "Ivanhoe",
+      "author": "Walter Scott",
+      "author_birth_year": null,
+      "author_death_year": 1832,
+      "translators": [],
+      "subjects": [
+        "adventure",
+        "fiction",
+        "historical fiction"
+      ],
+      "genre": null,
+      "text_edition": {
+        "source": "standard_ebooks",
+        "source_id": "walter-scott/ivanhoe",
+        "title": "Ivanhoe",
+        "author": "Walter Scott",
+        "source_url": "https://standardebooks.org/ebooks/walter-scott/ivanhoe",
+        "cover_url": "https://standardebooks.org/images/covers/walter-scott_ivanhoe/f40f9610bec38f749b90feb1862f5ed86ca109c4/cover@2x.jpg",
+        "popularity_raw": 278,
+        "pop": 0.841
+      },
+      "other_editions": [],
+      "audio_pair": null,
+      "pop": 0.841,
+      "fit": 0.536,
+      "score": 0.749,
+      "fit_notes": [
+        "audience_fit.teen=0.5"
+      ],
+      "rights": {
+        "attribution": null,
+        "licenseClass": "pd",
+        "us": "free",
+        "kr": "free",
+        "commercial": true,
+        "derivatives": true,
+        "verdict": "pass",
+        "reasons": []
+      },
+      "license": "PD-US",
+      "seed_row": {
+        "source": "standard_ebooks",
+        "source_id": "walter-scott/ivanhoe",
+        "title": "Ivanhoe",
+        "author": "Walter Scott",
+        "author_birth_year": null,
+        "author_death_year": 1832,
+        "language": "en",
+        "genre": null,
+        "subjects": [
+          "adventure",
+          "fiction"
+        ],
+        "popularity_rank": 278,
+        "cover_url": "https://standardebooks.org/images/covers/walter-scott_ivanhoe/f40f9610bec38f749b90feb1862f5ed86ca109c4/cover@2x.jpg",
+        "source_url": "https://standardebooks.org/ebooks/walter-scott/ivanhoe",
+        "published_year": null,
+        "word_count": null,
+        "description": null,
+        "reading_time_minutes": null,
+        "est_v_level": 9
+      },
+      "appeal": "사자왕 리처드가 없는 잉글랜드, 상속권을 잃은 기사가 정체를 숨긴 채 마상 시합에 나선다.",
+      "cautions": [
+        "반유대 고정관념(묘사)",
+        "고어 문체",
+        "폭력"
+      ],
+      "known_for": [],
+      "catalog": {
+        "age_band": "14+",
+        "genre_norm": "역사 로맨스",
+        "popularity_signal": "se_rank",
+        "audience_fit": {
+          "teen": 0.5,
+          "adult": 0.6,
+          "child": 0.1
+        },
+        "rights_decided": true,
+        "grouped": true
+      }
+    },
+    {
+      "key": "hadji murad|tolstoy",
+      "title": "Hadji Murád",
+      "author": "Leo Tolstoy",
+      "author_birth_year": null,
+      "author_death_year": 1910,
+      "translators": [
+        {
+          "name": "(번역자 — catalog rights 판정)",
+          "death_year": 1938
+        }
+      ],
+      "subjects": [
+        "fiction",
+        "historical fiction"
+      ],
+      "genre": null,
+      "text_edition": {
+        "source": "standard_ebooks",
+        "source_id": "leo-tolstoy/hadji-murad/aylmer-maude",
+        "title": "Hadji Murád",
+        "author": "Leo Tolstoy",
+        "source_url": "https://standardebooks.org/ebooks/leo-tolstoy/hadji-murad/aylmer-maude",
+        "cover_url": "https://standardebooks.org/images/covers/leo-tolstoy_hadji-murad_aylmer-maude/939aeb69e767ff13edcec5b054d840c71e2427fa/cover@2x.jpg",
+        "popularity_raw": 508,
+        "pop": 0.692
+      },
+      "other_editions": [],
+      "audio_pair": null,
+      "pop": 0.692,
+      "fit": 0.516,
+      "score": 0.639,
+      "fit_notes": [
+        "audience_fit.teen=0.4"
+      ],
+      "rights": {
+        "attribution": null,
+        "licenseClass": "pd",
+        "us": "free",
+        "kr": "free",
+        "commercial": true,
+        "derivatives": true,
+        "verdict": "pass",
+        "reasons": []
+      },
+      "license": "PD-US",
+      "seed_row": {
+        "source": "standard_ebooks",
+        "source_id": "leo-tolstoy/hadji-murad/aylmer-maude",
+        "title": "Hadji Murád",
+        "author": "Leo Tolstoy",
+        "author_birth_year": null,
+        "author_death_year": 1910,
+        "language": "en",
+        "genre": null,
+        "subjects": [
+          "fiction"
+        ],
+        "popularity_rank": 508,
+        "cover_url": "https://standardebooks.org/images/covers/leo-tolstoy_hadji-murad_aylmer-maude/939aeb69e767ff13edcec5b054d840c71e2427fa/cover@2x.jpg",
+        "source_url": "https://standardebooks.org/ebooks/leo-tolstoy/hadji-murad/aylmer-maude",
+        "published_year": null,
+        "word_count": null,
+        "description": null,
+        "reading_time_minutes": null,
+        "est_v_level": 8
+      },
+      "appeal": "러시아에 투항한 캅카스의 전사 하지 무라트, 두 제국 사이에서 가족을 구하려는 마지막 싸움.",
+      "cautions": [
+        "폭력"
+      ],
+      "known_for": [],
+      "catalog": {
+        "age_band": "15+",
+        "genre_norm": "역사 소설",
+        "popularity_signal": "se_rank",
+        "audience_fit": {
+          "teen": 0.4,
+          "adult": 0.7,
+          "child": 0
+        },
+        "rights_decided": true,
+        "grouped": true
+      }
+    },
+    {
+      "key": "black tulip|dumas",
+      "title": "The Black Tulip",
+      "author": "Alexandre Dumas",
+      "author_birth_year": null,
+      "author_death_year": 1870,
+      "translators": [
+        {
+          "name": "(번역자 — catalog rights 판정)",
+          "death_year": 1930
+        }
+      ],
+      "subjects": [
+        "fiction",
+        "historical fiction"
+      ],
+      "genre": null,
+      "text_edition": {
+        "source": "standard_ebooks",
+        "source_id": "alexandre-dumas/the-black-tulip/p-f-collier-and-son",
+        "title": "The Black Tulip",
+        "author": "Alexandre Dumas",
+        "source_url": "https://standardebooks.org/ebooks/alexandre-dumas/the-black-tulip/p-f-collier-and-son",
+        "cover_url": "https://standardebooks.org/images/covers/alexandre-dumas_the-black-tulip_p-f-collier-and-son/a1ceb1fa4fc0e9a780c025633dd0582ea4c7d1a2/cover@2x.jpg",
+        "popularity_raw": 573,
+        "pop": 0.649
+      },
+      "other_editions": [],
+      "audio_pair": null,
+      "pop": 0.649,
+      "fit": 0.556,
+      "score": 0.621,
+      "fit_notes": [
+        "audience_fit.teen=0.6"
+      ],
+      "rights": {
+        "attribution": null,
+        "licenseClass": "pd",
+        "us": "free",
+        "kr": "free",
+        "commercial": true,
+        "derivatives": true,
+        "verdict": "pass",
+        "reasons": []
+      },
+      "license": "PD-US",
+      "seed_row": {
+        "source": "standard_ebooks",
+        "source_id": "alexandre-dumas/the-black-tulip/p-f-collier-and-son",
+        "title": "The Black Tulip",
+        "author": "Alexandre Dumas",
+        "author_birth_year": null,
+        "author_death_year": 1870,
+        "language": "en",
+        "genre": null,
+        "subjects": [
+          "fiction"
+        ],
+        "popularity_rank": 573,
+        "cover_url": "https://standardebooks.org/images/covers/alexandre-dumas_the-black-tulip_p-f-collier-and-son/a1ceb1fa4fc0e9a780c025633dd0582ea4c7d1a2/cover@2x.jpg",
+        "source_url": "https://standardebooks.org/ebooks/alexandre-dumas/the-black-tulip/p-f-collier-and-son",
+        "published_year": null,
+        "word_count": null,
+        "description": null,
+        "reading_time_minutes": null,
+        "est_v_level": 8
+      },
+      "appeal": "검은 튤립을 피우면 거액의 상금. 순박한 원예가가 정치 음모에 휘말려 감옥에 갇히고, 간수의 딸이 그를 돕는다.",
+      "cautions": [],
+      "known_for": [],
+      "catalog": {
+        "age_band": "14+",
+        "genre_norm": "역사 소설",
+        "popularity_signal": "se_rank",
+        "audience_fit": {
+          "teen": 0.6,
+          "adult": 0.55,
+          "child": 0.2
+        },
+        "rights_decided": true,
+        "grouped": true
+      }
+    },
+    {
+      "key": "ben hur|wallace",
+      "title": "Ben Hur",
+      "author": "Lew Wallace",
+      "author_birth_year": null,
+      "author_death_year": 1905,
+      "translators": [],
+      "subjects": [
+        "fiction",
+        "historical fiction"
+      ],
+      "genre": null,
+      "text_edition": {
+        "source": "standard_ebooks",
+        "source_id": "lew-wallace/ben-hur",
+        "title": "Ben Hur",
+        "author": "Lew Wallace",
+        "source_url": "https://standardebooks.org/ebooks/lew-wallace/ben-hur",
+        "cover_url": "https://standardebooks.org/images/covers/lew-wallace_ben-hur/aa4a6b9821def6473acd194343b56928c6e37fc3/cover@2x.jpg",
+        "popularity_raw": 730,
+        "pop": 0.545
+      },
+      "other_editions": [],
+      "audio_pair": null,
+      "pop": 0.545,
+      "fit": 0.556,
+      "score": 0.548,
+      "fit_notes": [
+        "audience_fit.teen=0.6"
+      ],
+      "rights": {
+        "attribution": null,
+        "licenseClass": "pd",
+        "us": "free",
+        "kr": "free",
+        "commercial": true,
+        "derivatives": true,
+        "verdict": "pass",
+        "reasons": []
+      },
+      "license": "PD-US",
+      "seed_row": {
+        "source": "standard_ebooks",
+        "source_id": "lew-wallace/ben-hur",
+        "title": "Ben Hur",
+        "author": "Lew Wallace",
+        "author_birth_year": null,
+        "author_death_year": 1905,
+        "language": "en",
+        "genre": null,
+        "subjects": [
+          "fiction"
+        ],
+        "popularity_rank": 730,
+        "cover_url": "https://standardebooks.org/images/covers/lew-wallace_ben-hur/aa4a6b9821def6473acd194343b56928c6e37fc3/cover@2x.jpg",
+        "source_url": "https://standardebooks.org/ebooks/lew-wallace/ben-hur",
+        "published_year": null,
+        "word_count": null,
+        "description": null,
+        "reading_time_minutes": null,
+        "est_v_level": 8
+      },
+      "appeal": "친구의 배신으로 노예가 된 유다 벤허는 전차 경주장에서 복수를 노린다. 그의 길은 예수의 길과 교차한다.",
+      "cautions": [
+        "매우 긴 분량",
+        "폭력"
+      ],
+      "known_for": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Ben-Hur:_A_Tale_of_the_Christ",
+          "text": "1959년 영화 아카데미 11관왕"
+        }
+      ],
+      "catalog": {
+        "age_band": "13+",
+        "genre_norm": "역사 소설",
+        "popularity_signal": "se_rank",
+        "audience_fit": {
+          "teen": 0.6,
+          "adult": 0.6,
+          "child": 0.1
+        },
+        "rights_decided": true,
+        "grouped": true
+      }
+    },
+    {
+      "key": "lorna doone|blackmore",
+      "title": "Lorna Doone",
+      "author": "R. D. Blackmore",
+      "author_birth_year": null,
+      "author_death_year": 1900,
+      "translators": [],
+      "subjects": [
+        "adventure",
+        "fiction",
+        "historical fiction"
+      ],
+      "genre": null,
+      "text_edition": {
+        "source": "standard_ebooks",
+        "source_id": "r-d-blackmore/lorna-doone",
+        "title": "Lorna Doone",
+        "author": "R. D. Blackmore",
+        "source_url": "https://standardebooks.org/ebooks/r-d-blackmore/lorna-doone",
+        "cover_url": "https://standardebooks.org/images/covers/r-d-blackmore_lorna-doone/17b684a5df3c3930f1490c450795ffd7149dfeb7/cover@2x.jpg",
+        "popularity_raw": 1038,
+        "pop": 0.341
+      },
+      "other_editions": [],
+      "audio_pair": null,
+      "pop": 0.341,
+      "fit": 0.536,
+      "score": 0.399,
+      "fit_notes": [
+        "audience_fit.teen=0.5"
+      ],
+      "rights": {
+        "attribution": null,
+        "licenseClass": "pd",
+        "us": "free",
+        "kr": "free",
+        "commercial": true,
+        "derivatives": true,
+        "verdict": "pass",
+        "reasons": []
+      },
+      "license": "PD-US",
+      "seed_row": {
+        "source": "standard_ebooks",
+        "source_id": "r-d-blackmore/lorna-doone",
+        "title": "Lorna Doone",
+        "author": "R. D. Blackmore",
+        "author_birth_year": null,
+        "author_death_year": 1900,
+        "language": "en",
+        "genre": null,
+        "subjects": [
+          "adventure",
+          "fiction"
+        ],
+        "popularity_rank": 1038,
+        "cover_url": "https://standardebooks.org/images/covers/r-d-blackmore_lorna-doone/17b684a5df3c3930f1490c450795ffd7149dfeb7/cover@2x.jpg",
+        "source_url": "https://standardebooks.org/ebooks/r-d-blackmore/lorna-doone",
+        "published_year": null,
+        "word_count": null,
+        "description": null,
+        "reading_time_minutes": null,
+        "est_v_level": 9
+      },
+      "appeal": "아버지를 죽인 무법자 가문의 딸을 사랑하게 된 농부 청년 — 복수와 사랑 중 무엇을 고를 것인가.",
+      "cautions": [
+        "방언·고어 문체",
+        "폭력",
+        "매우 긴 분량"
+      ],
+      "known_for": [],
+      "catalog": {
+        "age_band": "14+",
+        "genre_norm": "역사 로맨스",
+        "popularity_signal": "se_rank",
+        "audience_fit": {
+          "teen": 0.5,
+          "adult": 0.7,
+          "child": 0.1
+        },
+        "rights_decided": true,
+        "grouped": true
+      }
+    },
+    {
+      "key": "lord tony s wife|orczy",
+      "title": "Lord Tony’s Wife",
+      "author": "Baroness Orczy",
+      "author_birth_year": null,
+      "author_death_year": 1947,
+      "translators": [],
+      "subjects": [
+        "adventure",
+        "fiction",
+        "historical fiction"
+      ],
+      "genre": null,
+      "text_edition": {
+        "source": "standard_ebooks",
+        "source_id": "baroness-orczy/lord-tonys-wife",
+        "title": "Lord Tony’s Wife",
+        "author": "Baroness Orczy",
+        "source_url": "https://standardebooks.org/ebooks/baroness-orczy/lord-tonys-wife",
+        "cover_url": "https://standardebooks.org/images/covers/baroness-orczy_lord-tonys-wife/22f497c9077b5a69c4e4199d267cd94b6e318733/cover@2x.jpg",
+        "popularity_raw": 1200,
+        "pop": 0.233
+      },
+      "other_editions": [],
+      "audio_pair": null,
+      "pop": 0.233,
+      "fit": 0.556,
+      "score": 0.33,
+      "fit_notes": [
+        "audience_fit.teen=0.6"
+      ],
+      "rights": {
+        "attribution": null,
+        "licenseClass": "pd",
+        "us": "free",
+        "kr": "free",
+        "commercial": true,
+        "derivatives": true,
+        "verdict": "pass",
+        "reasons": []
+      },
+      "license": "PD-US",
+      "seed_row": {
+        "source": "standard_ebooks",
+        "source_id": "baroness-orczy/lord-tonys-wife",
+        "title": "Lord Tony’s Wife",
+        "author": "Baroness Orczy",
+        "author_birth_year": null,
+        "author_death_year": 1947,
+        "language": "en",
+        "genre": null,
+        "subjects": [
+          "adventure",
+          "fiction"
+        ],
+        "popularity_rank": 1200,
+        "cover_url": "https://standardebooks.org/images/covers/baroness-orczy_lord-tonys-wife/22f497c9077b5a69c4e4199d267cd94b6e318733/cover@2x.jpg",
+        "source_url": "https://standardebooks.org/ebooks/baroness-orczy/lord-tonys-wife",
+        "published_year": null,
+        "word_count": null,
+        "description": null,
+        "reading_time_minutes": null,
+        "est_v_level": 7
+      },
+      "appeal": "핌퍼넬의 도움으로 혁명을 피한 귀족, 그러나 그의 아내가 납치된다.",
+      "cautions": [
+        "폭력"
+      ],
+      "known_for": [],
+      "catalog": {
+        "age_band": "14+",
+        "genre_norm": "역사 로맨스",
+        "popularity_signal": "se_rank",
+        "audience_fit": {
+          "teen": 0.6,
+          "adult": 0.5,
+          "child": 0.1
+        },
+        "rights_decided": true,
+        "grouped": true
+      }
+    },
+    {
+      "key": "trafalgar|galdos",
+      "title": "Trafalgar",
+      "author": "Benito Pérez Galdós",
+      "author_birth_year": null,
+      "author_death_year": 1920,
+      "translators": [
+        {
+          "name": "(번역자 — catalog rights 판정)",
+          "death_year": 1927
+        }
+      ],
+      "subjects": [
+        "fiction",
+        "historical fiction"
+      ],
+      "genre": null,
+      "text_edition": {
+        "source": "standard_ebooks",
+        "source_id": "benito-perez-galdos/trafalgar/clara-bell",
+        "title": "Trafalgar",
+        "author": "Benito Pérez Galdós",
+        "source_url": "https://standardebooks.org/ebooks/benito-perez-galdos/trafalgar/clara-bell",
+        "cover_url": "https://standardebooks.org/images/covers/benito-perez-galdos_trafalgar_clara-bell/71237cc7e25288ca2032d63a0db821de66f02701/cover@2x.jpg",
+        "popularity_raw": 1229,
+        "pop": 0.214
+      },
+      "other_editions": [],
+      "audio_pair": null,
+      "pop": 0.214,
+      "fit": 0.556,
+      "score": 0.317,
+      "fit_notes": [
+        "audience_fit.teen=0.6"
+      ],
+      "rights": {
+        "attribution": null,
+        "licenseClass": "pd",
+        "us": "free",
+        "kr": "free",
+        "commercial": true,
+        "derivatives": true,
+        "verdict": "pass",
+        "reasons": []
+      },
+      "license": "PD-US",
+      "seed_row": {
+        "source": "standard_ebooks",
+        "source_id": "benito-perez-galdos/trafalgar/clara-bell",
+        "title": "Trafalgar",
+        "author": "Benito Pérez Galdós",
+        "author_birth_year": null,
+        "author_death_year": 1920,
+        "language": "en",
+        "genre": null,
+        "subjects": [
+          "fiction"
+        ],
+        "popularity_rank": 1229,
+        "cover_url": "https://standardebooks.org/images/covers/benito-perez-galdos_trafalgar_clara-bell/71237cc7e25288ca2032d63a0db821de66f02701/cover@2x.jpg",
+        "source_url": "https://standardebooks.org/ebooks/benito-perez-galdos/trafalgar/clara-bell",
+        "published_year": null,
+        "word_count": null,
+        "description": null,
+        "reading_time_minutes": null,
+        "est_v_level": 8
+      },
+      "appeal": "가난한 소년 가브리엘이 군함에 올라 1805년 트라팔가르 해전을 눈앞에서 겪는다.",
+      "cautions": [
+        "폭력",
+        "무거운 주제(죽음·자살·전쟁 등)"
+      ],
+      "known_for": [],
+      "catalog": {
+        "age_band": "15+",
+        "genre_norm": "역사 소설",
+        "popularity_signal": "se_rank",
+        "audience_fit": {
+          "teen": 0.6,
+          "adult": 0.5,
+          "child": 0.2
+        },
+        "rights_decided": true,
+        "grouped": true
+      }
+    },
+    {
+      "key": "with fire and sword|sienkiewicz",
+      "title": "With Fire and Sword",
+      "author": "Henryk Sienkiewicz",
+      "author_birth_year": null,
+      "author_death_year": 1916,
+      "translators": [
+        {
+          "name": "(번역자 — catalog rights 판정)",
+          "death_year": 1906
+        }
+      ],
+      "subjects": [
+        "fiction",
+        "historical fiction"
+      ],
+      "genre": null,
+      "text_edition": {
+        "source": "standard_ebooks",
+        "source_id": "henryk-sienkiewicz/with-fire-and-sword/jeremiah-curtin",
+        "title": "With Fire and Sword",
+        "author": "Henryk Sienkiewicz",
+        "source_url": "https://standardebooks.org/ebooks/henryk-sienkiewicz/with-fire-and-sword/jeremiah-curtin",
+        "cover_url": "https://standardebooks.org/images/covers/henryk-sienkiewicz_with-fire-and-sword_jeremiah-curtin/7f12a814d4dcc3655aff1cf70a263549cd2af26d/cover@2x.jpg",
+        "popularity_raw": 1225,
+        "pop": 0.216
+      },
+      "other_editions": [],
+      "audio_pair": null,
+      "pop": 0.216,
+      "fit": 0.516,
+      "score": 0.306,
+      "fit_notes": [
+        "audience_fit.teen=0.4"
+      ],
+      "rights": {
+        "attribution": null,
+        "licenseClass": "pd",
+        "us": "free",
+        "kr": "free",
+        "commercial": true,
+        "derivatives": true,
+        "verdict": "pass",
+        "reasons": []
+      },
+      "license": "PD-US",
+      "seed_row": {
+        "source": "standard_ebooks",
+        "source_id": "henryk-sienkiewicz/with-fire-and-sword/jeremiah-curtin",
+        "title": "With Fire and Sword",
+        "author": "Henryk Sienkiewicz",
+        "author_birth_year": null,
+        "author_death_year": 1916,
+        "language": "en",
+        "genre": null,
+        "subjects": [
+          "fiction"
+        ],
+        "popularity_rank": 1225,
+        "cover_url": "https://standardebooks.org/images/covers/henryk-sienkiewicz_with-fire-and-sword_jeremiah-curtin/7f12a814d4dcc3655aff1cf70a263549cd2af26d/cover@2x.jpg",
+        "source_url": "https://standardebooks.org/ebooks/henryk-sienkiewicz/with-fire-and-sword/jeremiah-curtin",
+        "published_year": null,
+        "word_count": null,
+        "description": null,
+        "reading_time_minutes": null,
+        "est_v_level": 9
+      },
+      "appeal": "17세기 우크라이나 코사크 봉기 한가운데서 기사와 반란군 지도자가 한 여인을 두고 맞선다.",
+      "cautions": [
+        "폭력",
+        "매우 긴 분량"
+      ],
+      "known_for": [],
+      "catalog": {
+        "age_band": "15+",
+        "genre_norm": "역사 소설",
+        "popularity_signal": "se_rank",
+        "audience_fit": {
+          "teen": 0.4,
+          "adult": 0.55,
+          "child": 0
+        },
+        "rights_decided": true,
+        "grouped": true
+      }
+    },
+    {
+      "key": "laughing cavalier|orczy",
+      "title": "The Laughing Cavalier",
+      "author": "Baroness Orczy",
+      "author_birth_year": null,
+      "author_death_year": 1947,
+      "translators": [],
+      "subjects": [
+        "adventure",
+        "fiction",
+        "historical fiction"
+      ],
+      "genre": null,
+      "text_edition": {
+        "source": "standard_ebooks",
+        "source_id": "baroness-orczy/the-laughing-cavalier",
+        "title": "The Laughing Cavalier",
+        "author": "Baroness Orczy",
+        "source_url": "https://standardebooks.org/ebooks/baroness-orczy/the-laughing-cavalier",
+        "cover_url": "https://standardebooks.org/images/covers/baroness-orczy_the-laughing-cavalier/dedaff68a91ca3928607e7f996599aa4dfaabd56/cover@2x.jpg",
+        "popularity_raw": 1254,
+        "pop": 0.197
+      },
+      "other_editions": [],
+      "audio_pair": null,
+      "pop": 0.197,
+      "fit": 0.526,
+      "score": 0.296,
+      "fit_notes": [
+        "audience_fit.teen=0.45"
+      ],
+      "rights": {
+        "attribution": null,
+        "licenseClass": "pd",
+        "us": "free",
+        "kr": "free",
+        "commercial": true,
+        "derivatives": true,
+        "verdict": "pass",
+        "reasons": []
+      },
+      "license": "PD-US",
+      "seed_row": {
+        "source": "standard_ebooks",
+        "source_id": "baroness-orczy/the-laughing-cavalier",
+        "title": "The Laughing Cavalier",
+        "author": "Baroness Orczy",
+        "author_birth_year": null,
+        "author_death_year": 1947,
+        "language": "en",
+        "genre": null,
+        "subjects": [
+          "adventure",
+          "fiction"
+        ],
+        "popularity_rank": 1254,
+        "cover_url": "https://standardebooks.org/images/covers/baroness-orczy_the-laughing-cavalier/dedaff68a91ca3928607e7f996599aa4dfaabd56/cover@2x.jpg",
+        "source_url": "https://standardebooks.org/ebooks/baroness-orczy/the-laughing-cavalier",
+        "published_year": null,
+        "word_count": null,
+        "description": null,
+        "reading_time_minutes": null,
+        "est_v_level": 7
+      },
+      "appeal": "17세기 네덜란드의 떠돌이 기사가 하룻밤 소란에 휘말려 정치 음모 한복판에 선다.",
+      "cautions": [],
+      "known_for": [],
+      "catalog": {
+        "age_band": "14+",
+        "genre_norm": "역사 로맨스",
+        "popularity_signal": "se_rank",
+        "audience_fit": {
+          "teen": 0.45,
+          "adult": 0.45,
+          "child": 0
+        },
+        "rights_decided": true,
+        "grouped": true
+      }
+    },
+    {
+      "key": "elusive pimpernel|orczy",
+      "title": "The Elusive Pimpernel",
+      "author": "Baroness Orczy",
+      "author_birth_year": null,
+      "author_death_year": 1947,
+      "translators": [],
+      "subjects": [
+        "adventure",
+        "fiction",
+        "historical fiction"
+      ],
+      "genre": null,
+      "text_edition": {
+        "source": "standard_ebooks",
+        "source_id": "baroness-orczy/the-elusive-pimpernel",
+        "title": "The Elusive Pimpernel",
+        "author": "Baroness Orczy",
+        "source_url": "https://standardebooks.org/ebooks/baroness-orczy/the-elusive-pimpernel",
+        "cover_url": "https://standardebooks.org/images/covers/baroness-orczy_the-elusive-pimpernel/44861f85eab4a5ce4fdb7bcab2da074503da0700/cover@2x.jpg",
+        "popularity_raw": 1298,
+        "pop": 0.168
+      },
+      "other_editions": [],
+      "audio_pair": null,
+      "pop": 0.168,
+      "fit": 0.546,
+      "score": 0.281,
+      "fit_notes": [
+        "audience_fit.teen=0.55"
+      ],
+      "rights": {
+        "attribution": null,
+        "licenseClass": "pd",
+        "us": "free",
+        "kr": "free",
+        "commercial": true,
+        "derivatives": true,
+        "verdict": "pass",
+        "reasons": []
+      },
+      "license": "PD-US",
+      "seed_row": {
+        "source": "standard_ebooks",
+        "source_id": "baroness-orczy/the-elusive-pimpernel",
+        "title": "The Elusive Pimpernel",
+        "author": "Baroness Orczy",
+        "author_birth_year": null,
+        "author_death_year": 1947,
+        "language": "en",
+        "genre": null,
+        "subjects": [
+          "adventure",
+          "fiction"
+        ],
+        "popularity_rank": 1298,
+        "cover_url": "https://standardebooks.org/images/covers/baroness-orczy_the-elusive-pimpernel/44861f85eab4a5ce4fdb7bcab2da074503da0700/cover@2x.jpg",
+        "source_url": "https://standardebooks.org/ebooks/baroness-orczy/the-elusive-pimpernel",
+        "published_year": null,
+        "word_count": null,
+        "description": null,
+        "reading_time_minutes": null,
+        "est_v_level": 7
+      },
+      "appeal": "붉은별꽃의 정체를 알아낸 쇼블랭이 그의 아내를 미끼로 함정을 판다.",
+      "cautions": [],
+      "known_for": [],
+      "catalog": {
+        "age_band": "14+",
+        "genre_norm": "역사 로맨스",
+        "popularity_signal": "se_rank",
+        "audience_fit": {
+          "teen": 0.55,
+          "adult": 0.5,
+          "child": 0.1
+        },
+        "rights_decided": true,
+        "grouped": true
+      }
+    },
+    {
+      "key": "pimpernel and rosemary|orczy",
+      "title": "Pimpernel and Rosemary",
+      "author": "Baroness Orczy",
+      "author_birth_year": null,
+      "author_death_year": 1947,
+      "translators": [],
+      "subjects": [
+        "adventure",
+        "fiction",
+        "historical fiction"
+      ],
+      "genre": null,
+      "text_edition": {
+        "source": "standard_ebooks",
+        "source_id": "baroness-orczy/pimpernel-and-rosemary",
+        "title": "Pimpernel and Rosemary",
+        "author": "Baroness Orczy",
+        "source_url": "https://standardebooks.org/ebooks/baroness-orczy/pimpernel-and-rosemary",
+        "cover_url": "https://standardebooks.org/images/covers/baroness-orczy_pimpernel-and-rosemary/9912707a8abcfd19454cd9f4f7f24fa4c5c0f13e/cover@2x.jpg",
+        "popularity_raw": 1307,
+        "pop": 0.162
+      },
+      "other_editions": [],
+      "audio_pair": null,
+      "pop": 0.162,
+      "fit": 0.536,
+      "score": 0.274,
+      "fit_notes": [
+        "audience_fit.teen=0.5"
+      ],
+      "rights": {
+        "attribution": null,
+        "licenseClass": "pd",
+        "us": "free",
+        "kr": "free",
+        "commercial": true,
+        "derivatives": true,
+        "verdict": "pass",
+        "reasons": []
+      },
+      "license": "PD-US",
+      "seed_row": {
+        "source": "standard_ebooks",
+        "source_id": "baroness-orczy/pimpernel-and-rosemary",
+        "title": "Pimpernel and Rosemary",
+        "author": "Baroness Orczy",
+        "author_birth_year": null,
+        "author_death_year": 1947,
+        "language": "en",
+        "genre": null,
+        "subjects": [
+          "adventure",
+          "fiction"
+        ],
+        "popularity_rank": 1307,
+        "cover_url": "https://standardebooks.org/images/covers/baroness-orczy_pimpernel-and-rosemary/9912707a8abcfd19454cd9f4f7f24fa4c5c0f13e/cover@2x.jpg",
+        "source_url": "https://standardebooks.org/ebooks/baroness-orczy/pimpernel-and-rosemary",
+        "published_year": null,
+        "word_count": null,
+        "description": null,
+        "reading_time_minutes": null,
+        "est_v_level": 7
+      },
+      "appeal": "핌퍼넬의 후손이 다른 시대에서 다시 위험한 구출과 사랑에 휘말린다.",
+      "cautions": [
+        "폭력"
+      ],
+      "known_for": [],
+      "catalog": {
+        "age_band": "14+",
+        "genre_norm": "역사 로맨스",
+        "popularity_signal": "se_rank",
+        "audience_fit": {
+          "teen": 0.5,
+          "adult": 0.5,
+          "child": 0
+        },
+        "rights_decided": true,
+        "grouped": true
+      }
+    },
+    {
+      "key": "first sir percy|orczy",
+      "title": "The First Sir Percy",
+      "author": "Baroness Orczy",
+      "author_birth_year": null,
+      "author_death_year": 1947,
+      "translators": [],
+      "subjects": [
+        "adventure",
+        "fiction",
+        "historical fiction"
+      ],
+      "genre": null,
+      "text_edition": {
+        "source": "standard_ebooks",
+        "source_id": "baroness-orczy/the-first-sir-percy",
+        "title": "The First Sir Percy",
+        "author": "Baroness Orczy",
+        "source_url": "https://standardebooks.org/ebooks/baroness-orczy/the-first-sir-percy",
+        "cover_url": "https://standardebooks.org/images/covers/baroness-orczy_the-first-sir-percy/947f855321bb2e844d2e4d65e63149ed2bc78fa4/cover@2x.jpg",
+        "popularity_raw": 1387,
+        "pop": 0.108
+      },
+      "other_editions": [],
+      "audio_pair": null,
+      "pop": 0.108,
+      "fit": 0.536,
+      "score": 0.236,
+      "fit_notes": [
+        "audience_fit.teen=0.5"
+      ],
+      "rights": {
+        "attribution": null,
+        "licenseClass": "pd",
+        "us": "free",
+        "kr": "free",
+        "commercial": true,
+        "derivatives": true,
+        "verdict": "pass",
+        "reasons": []
+      },
+      "license": "PD-US",
+      "seed_row": {
+        "source": "standard_ebooks",
+        "source_id": "baroness-orczy/the-first-sir-percy",
+        "title": "The First Sir Percy",
+        "author": "Baroness Orczy",
+        "author_birth_year": null,
+        "author_death_year": 1947,
+        "language": "en",
+        "genre": null,
+        "subjects": [
+          "adventure",
+          "fiction"
+        ],
+        "popularity_rank": 1387,
+        "cover_url": "https://standardebooks.org/images/covers/baroness-orczy_the-first-sir-percy/947f855321bb2e844d2e4d65e63149ed2bc78fa4/cover@2x.jpg",
+        "source_url": "https://standardebooks.org/ebooks/baroness-orczy/the-first-sir-percy",
+        "published_year": null,
+        "word_count": null,
+        "description": null,
+        "reading_time_minutes": null,
+        "est_v_level": 7
+      },
+      "appeal": "핌퍼넬 이전에도 퍼시 경이 있었다 — 17세기 플랑드르에서 벌이는 조상의 모험.",
+      "cautions": [],
+      "known_for": [],
+      "catalog": {
+        "age_band": "14+",
+        "genre_norm": "역사 로맨스",
+        "popularity_signal": "se_rank",
+        "audience_fit": {
+          "teen": 0.5,
+          "adult": 0.4,
+          "child": 0
+        },
+        "rights_decided": true,
+        "grouped": true
+      }
+    },
+    {
+      "key": "triumph of the scarlet pimpernel|orczy",
+      "title": "The Triumph of the Scarlet Pimpernel",
+      "author": "Baroness Orczy",
+      "author_birth_year": null,
+      "author_death_year": 1947,
+      "translators": [],
+      "subjects": [
+        "adventure",
+        "fiction",
+        "historical fiction"
+      ],
+      "genre": null,
+      "text_edition": {
+        "source": "standard_ebooks",
+        "source_id": "baroness-orczy/the-triumph-of-the-scarlet-pimpernel",
+        "title": "The Triumph of the Scarlet Pimpernel",
+        "author": "Baroness Orczy",
+        "source_url": "https://standardebooks.org/ebooks/baroness-orczy/the-triumph-of-the-scarlet-pimpernel",
+        "cover_url": "https://standardebooks.org/images/covers/baroness-orczy_the-triumph-of-the-scarlet-pimpernel/e29b3f19c29eb67d2064d38fe87042a02b8e02ad/cover@2x.jpg",
+        "popularity_raw": 1403,
+        "pop": 0.098
+      },
+      "other_editions": [],
+      "audio_pair": null,
+      "pop": 0.098,
+      "fit": 0.556,
+      "score": 0.235,
+      "fit_notes": [
+        "audience_fit.teen=0.6"
+      ],
+      "rights": {
+        "attribution": null,
+        "licenseClass": "pd",
+        "us": "free",
+        "kr": "free",
+        "commercial": true,
+        "derivatives": true,
+        "verdict": "pass",
+        "reasons": []
+      },
+      "license": "PD-US",
+      "seed_row": {
+        "source": "standard_ebooks",
+        "source_id": "baroness-orczy/the-triumph-of-the-scarlet-pimpernel",
+        "title": "The Triumph of the Scarlet Pimpernel",
+        "author": "Baroness Orczy",
+        "author_birth_year": null,
+        "author_death_year": 1947,
+        "language": "en",
+        "genre": null,
+        "subjects": [
+          "adventure",
+          "fiction"
+        ],
+        "popularity_rank": 1403,
+        "cover_url": "https://standardebooks.org/images/covers/baroness-orczy_the-triumph-of-the-scarlet-pimpernel/e29b3f19c29eb67d2064d38fe87042a02b8e02ad/cover@2x.jpg",
+        "source_url": "https://standardebooks.org/ebooks/baroness-orczy/the-triumph-of-the-scarlet-pimpernel",
+        "published_year": null,
+        "word_count": null,
+        "description": null,
+        "reading_time_minutes": null,
+        "est_v_level": 7
+      },
+      "appeal": "혁명 프랑스에 붙잡힌 핌퍼넬 — 이번엔 구출하는 자가 아닌 갇힌 자다.",
+      "cautions": [
+        "폭력"
+      ],
+      "known_for": [],
+      "catalog": {
+        "age_band": "14+",
+        "genre_norm": "역사 로맨스",
+        "popularity_signal": "se_rank",
+        "audience_fit": {
+          "teen": 0.6,
+          "adult": 0.5,
+          "child": 0.1
+        },
+        "rights_decided": true,
+        "grouped": true
+      }
+    },
+    {
+      "key": "i will repay|orczy",
+      "title": "I Will Repay",
+      "author": "Baroness Orczy",
+      "author_birth_year": null,
+      "author_death_year": 1947,
+      "translators": [],
+      "subjects": [
+        "adventure",
+        "fiction",
+        "historical fiction"
+      ],
+      "genre": null,
+      "text_edition": {
+        "source": "standard_ebooks",
+        "source_id": "baroness-orczy/i-will-repay",
+        "title": "I Will Repay",
+        "author": "Baroness Orczy",
+        "source_url": "https://standardebooks.org/ebooks/baroness-orczy/i-will-repay",
+        "cover_url": "https://standardebooks.org/images/covers/baroness-orczy_i-will-repay/e7f39d2470ac1e0c595463579f7f374cee6bd7ba/cover@2x.jpg",
+        "popularity_raw": 1388,
+        "pop": 0.108
+      },
+      "other_editions": [],
+      "audio_pair": null,
+      "pop": 0.108,
+      "fit": 0.516,
+      "score": 0.23,
+      "fit_notes": [
+        "audience_fit.teen=0.4"
+      ],
+      "rights": {
+        "attribution": null,
+        "licenseClass": "pd",
+        "us": "free",
+        "kr": "free",
+        "commercial": true,
+        "derivatives": true,
+        "verdict": "pass",
+        "reasons": []
+      },
+      "license": "PD-US",
+      "seed_row": {
+        "source": "standard_ebooks",
+        "source_id": "baroness-orczy/i-will-repay",
+        "title": "I Will Repay",
+        "author": "Baroness Orczy",
+        "author_birth_year": null,
+        "author_death_year": 1947,
+        "language": "en",
+        "genre": null,
+        "subjects": [
+          "adventure",
+          "fiction"
+        ],
+        "popularity_rank": 1388,
+        "cover_url": "https://standardebooks.org/images/covers/baroness-orczy_i-will-repay/e7f39d2470ac1e0c595463579f7f374cee6bd7ba/cover@2x.jpg",
+        "source_url": "https://standardebooks.org/ebooks/baroness-orczy/i-will-repay",
+        "published_year": null,
+        "word_count": null,
+        "description": null,
+        "reading_time_minutes": null,
+        "est_v_level": 7
+      },
+      "appeal": "아버지의 복수를 맹세한 프랑스 처녀가 하필 그 원수를 사랑하게 된다 — 혁명기 파리의 비극.",
+      "cautions": [
+        "폭력"
+      ],
+      "known_for": [],
+      "catalog": {
+        "age_band": "14+",
+        "genre_norm": "역사 로맨스",
+        "popularity_signal": "se_rank",
+        "audience_fit": {
+          "teen": 0.4,
+          "adult": 0.5,
+          "child": 0
+        },
+        "rights_decided": true,
+        "grouped": true
+      }
+    },
+    {
+      "key": "sir percy hits back|orczy",
+      "title": "Sir Percy Hits Back",
+      "author": "Baroness Orczy",
+      "author_birth_year": null,
+      "author_death_year": 1947,
+      "translators": [],
+      "subjects": [
+        "adventure",
+        "fiction",
+        "historical fiction"
+      ],
+      "genre": null,
+      "text_edition": {
+        "source": "standard_ebooks",
+        "source_id": "baroness-orczy/sir-percy-hits-back",
+        "title": "Sir Percy Hits Back",
+        "author": "Baroness Orczy",
+        "source_url": "https://standardebooks.org/ebooks/baroness-orczy/sir-percy-hits-back",
+        "cover_url": "https://standardebooks.org/images/covers/baroness-orczy_sir-percy-hits-back/41773d403b49222cbf1a4be3ac28ff1eeedca6e1/cover@2x.jpg",
+        "popularity_raw": 1423,
+        "pop": 0.084
+      },
+      "other_editions": [],
+      "audio_pair": null,
+      "pop": 0.084,
+      "fit": 0.536,
+      "score": 0.22,
+      "fit_notes": [
+        "audience_fit.teen=0.5"
+      ],
+      "rights": {
+        "attribution": null,
+        "licenseClass": "pd",
+        "us": "free",
+        "kr": "free",
+        "commercial": true,
+        "derivatives": true,
+        "verdict": "pass",
+        "reasons": []
+      },
+      "license": "PD-US",
+      "seed_row": {
+        "source": "standard_ebooks",
+        "source_id": "baroness-orczy/sir-percy-hits-back",
+        "title": "Sir Percy Hits Back",
+        "author": "Baroness Orczy",
+        "author_birth_year": null,
+        "author_death_year": 1947,
+        "language": "en",
+        "genre": null,
+        "subjects": [
+          "adventure",
+          "fiction"
+        ],
+        "popularity_rank": 1423,
+        "cover_url": "https://standardebooks.org/images/covers/baroness-orczy_sir-percy-hits-back/41773d403b49222cbf1a4be3ac28ff1eeedca6e1/cover@2x.jpg",
+        "source_url": "https://standardebooks.org/ebooks/baroness-orczy/sir-percy-hits-back",
+        "published_year": null,
+        "word_count": null,
+        "description": null,
+        "reading_time_minutes": null,
+        "est_v_level": 7
+      },
+      "appeal": "은퇴할 나이의 핌퍼넬이 다시 혁명 파리로 뛰어든다.",
+      "cautions": [
+        "폭력"
+      ],
+      "known_for": [],
+      "catalog": {
+        "age_band": "14+",
+        "genre_norm": "역사 로맨스",
+        "popularity_signal": "se_rank",
+        "audience_fit": {
+          "teen": 0.5,
+          "adult": 0.5,
+          "child": 0
+        },
+        "rights_decided": true,
+        "grouped": true
+      }
+    },
+    {
+      "key": "when charles the first was king|fletcher",
+      "title": "When Charles the First Was King",
+      "author": "J. S. Fletcher",
+      "author_birth_year": null,
+      "author_death_year": 1935,
+      "translators": [],
+      "subjects": [
+        "fiction",
+        "historical fiction"
+      ],
+      "genre": null,
+      "text_edition": {
+        "source": "standard_ebooks",
+        "source_id": "j-s-fletcher/when-charles-the-first-was-king",
+        "title": "When Charles the First Was King",
+        "author": "J. S. Fletcher",
+        "source_url": "https://standardebooks.org/ebooks/j-s-fletcher/when-charles-the-first-was-king",
+        "cover_url": "https://standardebooks.org/images/covers/j-s-fletcher_when-charles-the-first-was-king/7c35564beb896cf042e36fff3739d4bcc5804909/cover@2x.jpg",
+        "popularity_raw": 1469,
+        "pop": 0.054
+      },
+      "other_editions": [],
+      "audio_pair": null,
+      "pop": 0.054,
+      "fit": 0.516,
+      "score": 0.193,
+      "fit_notes": [
+        "audience_fit.teen=0.4"
+      ],
+      "rights": {
+        "attribution": null,
+        "licenseClass": "pd",
+        "us": "free",
+        "kr": "free",
+        "commercial": true,
+        "derivatives": true,
+        "verdict": "pass",
+        "reasons": []
+      },
+      "license": "PD-US",
+      "seed_row": {
+        "source": "standard_ebooks",
+        "source_id": "j-s-fletcher/when-charles-the-first-was-king",
+        "title": "When Charles the First Was King",
+        "author": "J. S. Fletcher",
+        "author_birth_year": null,
+        "author_death_year": 1935,
+        "language": "en",
+        "genre": null,
+        "subjects": [
+          "fiction"
+        ],
+        "popularity_rank": 1469,
+        "cover_url": "https://standardebooks.org/images/covers/j-s-fletcher_when-charles-the-first-was-king/7c35564beb896cf042e36fff3739d4bcc5804909/cover@2x.jpg",
+        "source_url": "https://standardebooks.org/ebooks/j-s-fletcher/when-charles-the-first-was-king",
+        "published_year": null,
+        "word_count": null,
+        "description": null,
+        "reading_time_minutes": null,
+        "est_v_level": 8
+      },
+      "appeal": "왕당파와 의회파가 맞선 영국 내전, 사랑과 충성이 엇갈린다.",
+      "cautions": [
+        "폭력"
+      ],
+      "known_for": [],
+      "catalog": {
+        "age_band": "15+",
+        "genre_norm": "역사 소설",
+        "popularity_signal": "se_rank",
+        "audience_fit": {
+          "teen": 0.4,
+          "adult": 0.4,
+          "child": 0
+        },
+        "rights_decided": true,
+        "grouped": true
+      }
+    },
+    {
+      "key": "pan michael|sienkiewicz",
+      "title": "Pan Michael",
+      "author": "Henryk Sienkiewicz",
+      "author_birth_year": null,
+      "author_death_year": 1916,
+      "translators": [
+        {
+          "name": "(번역자 — catalog rights 판정)",
+          "death_year": 1906
+        }
+      ],
+      "subjects": [
+        "fiction",
+        "historical fiction"
+      ],
+      "genre": null,
+      "text_edition": {
+        "source": "standard_ebooks",
+        "source_id": "henryk-sienkiewicz/pan-michael/jeremiah-curtin",
+        "title": "Pan Michael",
+        "author": "Henryk Sienkiewicz",
+        "source_url": "https://standardebooks.org/ebooks/henryk-sienkiewicz/pan-michael/jeremiah-curtin",
+        "cover_url": "https://standardebooks.org/images/covers/henryk-sienkiewicz_pan-michael_jeremiah-curtin/4bcda0b91254814a755ea29e08fc980dccd6c9f2/cover@2x.jpg",
+        "popularity_raw": 1490,
+        "pop": 0.04
+      },
+      "other_editions": [],
+      "audio_pair": null,
+      "pop": 0.04,
+      "fit": 0.516,
+      "score": 0.183,
+      "fit_notes": [
+        "audience_fit.teen=0.4"
+      ],
+      "rights": {
+        "attribution": null,
+        "licenseClass": "pd",
+        "us": "free",
+        "kr": "free",
+        "commercial": true,
+        "derivatives": true,
+        "verdict": "pass",
+        "reasons": []
+      },
+      "license": "PD-US",
+      "seed_row": {
+        "source": "standard_ebooks",
+        "source_id": "henryk-sienkiewicz/pan-michael/jeremiah-curtin",
+        "title": "Pan Michael",
+        "author": "Henryk Sienkiewicz",
+        "author_birth_year": null,
+        "author_death_year": 1916,
+        "language": "en",
+        "genre": null,
+        "subjects": [
+          "fiction"
+        ],
+        "popularity_rank": 1490,
+        "cover_url": "https://standardebooks.org/images/covers/henryk-sienkiewicz_pan-michael_jeremiah-curtin/4bcda0b91254814a755ea29e08fc980dccd6c9f2/cover@2x.jpg",
+        "source_url": "https://standardebooks.org/ebooks/henryk-sienkiewicz/pan-michael/jeremiah-curtin",
+        "published_year": null,
+        "word_count": null,
+        "description": null,
+        "reading_time_minutes": null,
+        "est_v_level": 9
+      },
+      "appeal": "폴란드의 영웅 기사 미하우가 오스만 군대에 맞서 마지막 요새를 지킨다. 삼부작의 장대한 결말.",
+      "cautions": [
+        "폭력",
+        "매우 긴 분량"
+      ],
+      "known_for": [],
+      "catalog": {
+        "age_band": "15+",
+        "genre_norm": "역사 소설",
+        "popularity_signal": "se_rank",
+        "audience_fit": {
+          "teen": 0.4,
+          "adult": 0.6,
+          "child": 0
+        },
+        "rights_decided": true,
+        "grouped": true
+      }
+    }
+  ],
+  "held": [],
+  "already_owned": [
+    {
+      "key": "scarlet pimpernel|orczy",
+      "title": "The Scarlet Pimpernel",
+      "author": "Baroness Orczy",
+      "owned_as": "library_books:4d44ae41-d846-432e-a819-6e727db51f6a"
+    },
+    {
+      "key": "quo vadis|sienkiewicz",
+      "title": "Quo Vadis",
+      "author": "Henryk Sienkiewicz",
+      "owned_as": "library_books:2d00d34f-b0a0-4d37-9daf-59f5954719c1"
+    },
+    {
+      "key": "personal recollections of joan of arc|twain",
+      "title": "Personal Recollections of Joan of Arc",
+      "author": "Mark Twain",
+      "owned_as": "library_books:343f0cdf-16be-47f3-a77c-cfe56a3e786a"
+    },
+    {
+      "key": "notre dame de paris|hugo",
+      "title": "Notre-Dame de Paris",
+      "author": "Victor Hugo",
+      "owned_as": "library_books:9a7ed1d2-c7b4-40ff-b0b7-79123ef77fa8"
+    }
+  ],
+  "rejected": {
+    "total": 6,
+    "by_reason": {
+      "한국: 저자 사망 YYYY": 6
+    },
+    "top": [
+      {
+        "title": "The Black Moth",
+        "author": "Georgette Heyer",
+        "reasons": [
+          "한국: 저자 사망 1974 — 사후 70년 미경과"
+        ]
+      },
+      {
+        "title": "The Transformation of Philip Jettan",
+        "author": "Georgette Heyer",
+        "reasons": [
+          "한국: 저자 사망 1974 — 사후 70년 미경과"
+        ]
+      },
+      {
+        "title": "These Old Shades",
+        "author": "Georgette Heyer",
+        "reasons": [
+          "한국: 저자 사망 1974 — 사후 70년 미경과"
+        ]
+      },
+      {
+        "title": "Beauvallet",
+        "author": "Georgette Heyer",
+        "reasons": [
+          "한국: 저자 사망 1974 — 사후 70년 미경과"
+        ]
+      },
+      {
+        "title": "The Masqueraders",
+        "author": "Georgette Heyer",
+        "reasons": [
+          "한국: 저자 사망 1974 — 사후 70년 미경과"
+        ]
+      },
+      {
+        "title": "Simon the Coldheart",
+        "author": "Georgette Heyer",
+        "reasons": [
+          "한국: 저자 사망 1974 — 사후 70년 미경과"
+        ]
+      }
+    ]
+  },
+  "catalog": {
+    "scanned": 4535,
+    "matched": 19,
+    "shallow": false,
+    "advice": null,
+    "excluded": {
+      "영어 아님": 37,
+      "대상 밖(audience_fit·age_band)": 12,
+      "대표 판본 아님(work.primary=false)": 1
+    }
+  }
+}

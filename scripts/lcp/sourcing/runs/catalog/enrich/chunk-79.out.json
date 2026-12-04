@@ -1,0 +1,339 @@
+{
+ "items": [
+  {
+   "id": "0e038125-a4a1-4087-b5db-50a9e5585203",
+   "appeal": "아이슬란드 분화구 속으로 내려간 교수와 조카 — 지하 바다와 거대 생물이 기다린다.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.8,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "126ccffd-113c-49a0-9a4f-223169ef59be",
+   "appeal": "남미 고원 위에 아직 공룡이 산다? 괴짜 챌린저 교수의 탐험대가 「잃어버린 세계」에 갇힌다.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.85,
+    "adult": 0.7
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "189027f6-045e-4c5d-80ac-4077b1d4a970",
+   "appeal": "먹고 마시고 웃어 젖히는 거인 부자 — 르네상스 프랑스의 거침없는 풍자 대작.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.75
+   },
+   "cautions": [
+    "외설적 표현",
+    "매우 긴 분량"
+   ]
+  },
+  {
+   "id": "1ba715d7-b5ee-4820-af92-9a626bd890f1",
+   "appeal": "무엇이든 찍어 내는 신기한 카메라 — 발명이 일상을 뒤집는 짧은 SF.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "2502e91a-f0dc-4ba8-9fe3-339a95ade84c",
+   "appeal": "영화가 미래를 미리 보여 준다면? 스크린 속 장면이 현실이 되는 짧은 SF.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.55,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "28f8b83f-fd4d-4304-9ed9-d667693aefa3",
+   "appeal": "외딴 섬의 과학자가 동물을 사람으로 바꾼다 — 실험의 윤리를 묻는 공포 SF.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.8
+   },
+   "cautions": [
+    "동물 학대 묘사",
+    "폭력"
+   ]
+  },
+  {
+   "id": "3d806b0f-c98f-418b-8706-6accc3940f13",
+   "appeal": "무너져 가는 저택과 병든 남매 — 포의 가장 음산한 고딕 단편.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.8
+   },
+   "cautions": [
+    "죽음·생매장"
+   ]
+  },
+  {
+   "id": "46ff7f3f-ac5d-4c5c-90ab-7d2e4b9e2b62",
+   "appeal": "꿈속에서 요정 나라로 떠난 소녀의 모험 — 19세기 미국 동화.",
+   "audience_fit": {
+    "child": 0.75,
+    "teen": 0.3,
+    "adult": 0.2
+   },
+   "cautions": [
+    "낡은 문체"
+   ]
+  },
+  {
+   "id": "5082b6e5-5b4a-45a0-9950-4579b7693ed4",
+   "appeal": "칼리스토의 하얀 비가 화성 기지를 덮친다 — 짧은 우주 개척 SF.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.55,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "62b54404-a28d-4b3a-bbd7-d2f50bfe3c2f",
+   "appeal": "거대한 대포로 달을 향해 쏘아 올린 세 남자 — 우주여행을 상상한 최초의 소설 중 하나.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.75,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "70b0a8c9-ff3e-490c-8054-b22816dbd76f",
+   "appeal": "편지와 일기로 엮인 트란실바니아 백작의 공포 — 드라큘라의 원전.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.7,
+    "adult": 0.85
+   },
+   "cautions": [
+    "폭력",
+    "공포"
+   ]
+  },
+  {
+   "id": "77c47c81-797b-416c-b897-ab94f838342f",
+   "appeal": "혜성에 실려 우주로 날아간 사람들 — 태양계를 한 바퀴 도는 베른의 기상천외한 여행.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.65,
+    "adult": 0.55
+   },
+   "cautions": [
+    "민족 고정관념"
+   ]
+  },
+  {
+   "id": "8941eef4-700b-4d44-9f7b-48c86c9b36ab",
+   "appeal": "잠수함이 표류해 닿은 섬, 공룡과 원시인이 사는 땅에서 살아남기.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.75,
+    "adult": 0.55
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "8f0680b6-b3ea-4a17-9a2c-34079c13f6a3",
+   "appeal": "토끼굴로 떨어진 앨리스 — 말장난과 논리 퍼즐로 가득한 이상한 나라.",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.7,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "96b694c2-d8b0-4f15-a094-f89fab1ef762",
+   "appeal": "과두 지배 체제에 맞선 지하 저항 — 잭 런던이 그린 디스토피아의 선구.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.8
+   },
+   "cautions": [
+    "폭력",
+    "정치적 주제"
+   ]
+  },
+  {
+   "id": "96e7a9f2-7f2a-409e-8c2b-b879db53cfc5",
+   "appeal": "화성의 공주 타라가 표류해 닿은 곳, 살아 있는 체스 경기가 벌어진다.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.7,
+    "adult": 0.6
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "9b5f913d-e314-43b4-9535-7177997fdc15",
+   "appeal": "기구를 타고 탈출한 다섯 사람이 무인도에 떨어진다 — 과학 지식으로 섬을 일군다.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.8,
+    "adult": 0.7
+   },
+   "cautions": [
+    "인종 고정관념"
+   ]
+  },
+  {
+   "id": "b33f9a1d-451b-4b22-a9ca-e933d47b35df",
+   "appeal": "드라큘라보다 먼저 태어난 흡혈귀 — 바이런 시대의 짧은 고딕 공포.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.55,
+    "adult": 0.75
+   },
+   "cautions": [
+    "공포"
+   ]
+  },
+  {
+   "id": "b3823d2c-90f1-4ef2-bfcf-e54fa94955c2",
+   "appeal": "점잖은 의사가 약을 마시면 다른 사람이 된다 — 인간의 두 얼굴을 묻는 짧은 공포 소설.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.8,
+    "adult": 0.85
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "b476a190-679e-4069-a657-5bebbc1bb79b",
+   "appeal": "납치된 데자 토리스를 쫓아 화성 북극까지 — 존 카터 3부작의 결말.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.7,
+    "adult": 0.6
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "ba5c0cbf-9178-4ee2-ad40-4635319333f0",
+   "appeal": "마을 사람들이 무서워하는 마지막 용, 사실은 친구가 필요했다.",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.4,
+    "adult": 0.2
+   },
+   "cautions": []
+  },
+  {
+   "id": "be6396ef-f7c7-4a09-bdf7-fc87cd5b1093",
+   "appeal": "외계인이 지구 신화의 주인공이었다? 신들의 정체를 파헤치는 성인 SF.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.6
+   },
+   "cautions": [
+    "성적 주제"
+   ]
+  },
+  {
+   "id": "c536cac5-4a17-48f0-a088-6864344dfded",
+   "appeal": "회오리바람에 날아간 도로시, 허수아비·양철 나무꾼·사자와 에메랄드 시로 간다.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "cab913a2-b5b5-4648-bdd6-89bc2ca24932",
+   "appeal": "존 카터가 화성의 금지된 계곡에서 신들의 정체를 밝히는 탈출 모험.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.7,
+    "adult": 0.6
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "db8d2ba1-d106-4d3b-8e2b-ad938b4795dc",
+   "appeal": "외딴 마을 던위치에서 보이지 않는 무언가가 자란다 — 러브크래프트 코즈믹 호러.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.55,
+    "adult": 0.8
+   },
+   "cautions": [
+    "공포",
+    "폭력"
+   ]
+  },
+  {
+   "id": "df6a43a7-be49-4e26-8b87-0dcf8892d568",
+   "appeal": "목숨을 건 TV 퀴즈쇼 — 오락이 극단으로 간 미래를 비꼬는 짧은 SF.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.65
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "f4b8380d-bd96-49b7-b267-761a8853817f",
+   "appeal": "나일강 무덤에서 깨어난 미녀 — 이집트학자와 뉴욕을 잇는 로맨스 미스터리.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.65
+   },
+   "cautions": [
+    "민족 고정관념"
+   ]
+  },
+  {
+   "id": "f5c8b5b5-2c03-45dc-9bf1-4b3640a221be",
+   "appeal": "전쟁 후 끊긴 대서양, 2137년 탐험대가 야만으로 돌아간 영국에 닿는다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "f802a863-2c3c-48bf-a419-701225864613",
+   "appeal": "산에서 낮잠을 잤더니 20년이 지났다 — 혁명 뒤 마을에 돌아온 립의 이야기.",
+   "audience_fit": {
+    "child": 0.6,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": []
+  }
+ ]
+}

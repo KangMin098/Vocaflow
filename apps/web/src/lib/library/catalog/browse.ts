@@ -12,6 +12,9 @@ export const CATALOG_BROWSE_SOURCES = [
   'simple_wikipedia',
   'storyweaver',
   'pressbooks',
+  'gdl',
+  'book_dash',
+  'bloom',
 ] as const
 export type CatalogBrowseSource = (typeof CATALOG_BROWSE_SOURCES)[number]
 

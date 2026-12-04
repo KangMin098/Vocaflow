@@ -99,11 +99,48 @@ VOA ingestion은 관측된 댓글 안내 문단 제거 후 최소 길이를 검�
 3. 단일 통합 담당자가 영수증의 도서 ID와 SHA를 실제 판본·원문·승인 범위에 대조한다. 해당 키만 기존 JSONB에 병합하는 정확한 SQL과 원복 SQL을 승인받아 적용하고, 실제 Reader에서 480·720 제공, 장면 위치와 원문을 확인한다.
 4. 원본과 채택된 제공 파일을 별도 보존한 뒤, 실제 전환 확인을 받은 제작 세션이 자기 경로의 중복 이미지 파일만 정리한다. 공유 main의 정적 이미지 삭제는 단일 통합 담당자가 모든 사용처와 롤백 경로를 확인하고 처리한다. 장면 모션 데모나 인물 소개 등 정적 URL을 사용 중인 자산은 해당 사용처 전환도 확인해야 한다. 표지와 미검수 원본은 이 절차의 대상에서 제외한다.
 
-**소싱 2단 공정(2026-12-04, next2)** — ① 목록 확보(`/book-catalog` · Codex `book-catalog` → `scripts/lcp/sourcing/catalog.mjs harvest|enrich|rights|dedupe|report`): 소스 목록·인기 백분위·매력/대상/주의·권리 사전 판정·대표 판본을 `library_seed_catalog.curation_meta`(`value`·`rights`·`work`, 계약 `apps/web/src/lib/library/catalog/contract.ts`)에 미리 쌓는다. ② 주문 처리(`/book-source`): `plan` 기본 경로가 카탈로그만 SELECT 해 후보를 낸다(외부 호출 0, `catalog-plan.ts`) — 조건 일치가 `count×3` 미만이면 harvest 권장을 보고하고, 「추천해줘」 주문은 `candidates_only` 로 목록만 보여 주고 끝난다. 확정된 책만 적재한다. 옛 실시간 수집은 `plan --live`.
+### LCP 도서 소싱 (정본)
 
-**SE 우선(사용자 규칙 2026-12-04)**: 같은 작품에 Standard Ebooks 판본이 있으면 대표 판본은 항상 SE, Project Gutenberg 는 `work.alternates` 로만 붙고 후보에 따로 나오지 않는다(긴 원제·다른 표제도 `work-key.ts` 의 접두·별칭 규칙으로 묶는다). PG 다운로드 수는 SE 대표 행의 인기 신호로 넘겨 쓴다. 발행본(`published`)은 PG→SE 로 바꾸지 않는다(삽화·단어장·퀴즈 연결 보존).
+2026-12-04 사용자 지시 ①–⑦로 완성한 구조다. 설계 근거는 [proposals/lcp-sourcing-request](./proposals/lcp-sourcing-request.md)에, 지시 원문은 `proposals/archive/`에 있다. 절차는 [RUNBOOK](../scripts/lcp/sourcing/RUNBOOK.md)을 따르고, 코드는 `apps/web/src/lib/library/{catalog,sourcing}/`에 있다.
 
-**소싱 요청(2026-12-04, P1)** — 관리자가 말로 주문하면(`/book-source` · Codex `book-source`) 요청 명세 → 후보(기본 카탈로그 질의 · `--live` 는 소스 팬아웃, 죽은 소스는 건너뛰고 보고) → 권리 판정(KR 사망 ≤1962/사후 70년 · US 95년 · CC NC/ND/SA 구분 · 번역자) → 작품 키 묶기·기존 보유 제외 → 인기·적합 점수 → 에이전트 선정(근거 URL 필수) → seed catalog·`library_books` queued 적재(개발 DB, 멱등). 런북 [scripts/lcp/sourcing/RUNBOOK.md](../scripts/lcp/sourcing/RUNBOOK.md) · 코드 `apps/web/src/lib/library/sourcing/` · 설계 [proposals/lcp-sourcing-request](./proposals/lcp-sourcing-request.md). DB 권리 게이트 보강(P2)은 측정·SQL 초안만 있고 미적용이다.
+**흐름 — 목록 확보 → 주문 → 확정분만 소스 get → 발행**
+1. **목록 확보**(비정기 — `/book-catalog` · Codex `book-catalog` → `catalog.mjs harvest|enrich|rights|dedupe|report`)
+   - 본문 없이 소스 목록·인기 백분위·매력/대상/주의·권리 사전 판정·대표 판본을 `library_seed_catalog.curation_meta`에 쌓는다.
+   - 계약은 `catalog/contract.ts`. 단계마다 자기 키만 읽고 고쳐 쓰고, 재실행하면 변경 0이다.
+2. **주문**(`/book-source`): `plan`은 카탈로그만 SELECT 한다(외부 호출 0 · `catalog-plan.ts`).
+   - 「추천해줘/뭐가 있어」 → `candidates_only`. 목록만 보여 주고 받기·적재는 0이다.
+   - 「큐레이션해줘/가져와」 → 에이전트가 `selection.json`(근거 URL 필수)을 쓰고 `commit`이 확정분만 `library_books` queued로 적재한다.
+3. **처리·발행**: `reprocess-book.mjs`(LCP) → `publish`.
+   - 권리·번역·콘텐츠 게이트를 다시 확인한다. 번역서는 S5에서 근거 URL과 함께 확인한 번역자 사망연도로 판정한다.
+   - 장이 많은 책은 RUNBOOK의 SQL 폴백으로 올린다.
+
+**SE 우선**
+- 같은 작품에 Standard Ebooks 판본이 있으면 대표 판본은 항상 SE다. Project Gutenberg는 `work.alternates`로만 붙는다.
+- 긴 원제·다른 표제·공저 표기는 `work-key.ts`의 접두·별칭 규칙으로 묶는다.
+- PG 다운로드 수는 SE 대표 행의 인기 신호로 쓴다. Open Library want_to_read·ratings는 신호가 없는 행만 보강한다.
+- 발행본은 PG→SE로 바꾸지 않는다.
+
+**권리는 분리해서 처리한다**
+- 카탈로그 사전 판정(`rights`)은 KR(사망 ≤1962/사후 70년)·US·CC(NC/ND/SA)·번역자를 본다. 법인 번역자는 공표연도로 본다.
+- 발행본의 권리 재검토는 `rights_review` 표지로만 남긴다. 상태와 `copyright_safe_in_kr`는 바꾸지 않는다.
+- DB 권리 게이트 보강은 SQL 초안만 있고 적용하지 않았다.
+- **본문 접근이 막힌 소스**는 권리가 통과여도 `hold`로 두어 후보에서 뺀다(`SOURCE_ACCESS_HOLD`). 키나 공개 경로가 생기면 `catalog rights`를 다시 돌린다.
+
+**소스별 현재 상태(2026-12-04 `catalog report` 실측)**
+
+| 소스 | 행 | pass / hold / reject | 상태 |
+|---|---:|---|---|
+| standard_ebooks | 1,560 | 1,184 / 158 / 218 | 사용 가능 — 기본 본문 판본 |
+| gdl | 1,313 | 917 / 27 / 369 | 사용 가능 — 책별 라이선스(목록 API `license`) · CC BY·CC0만 통과 |
+| librivox | 1,066 | 749 / 257 / 60 | 사용 가능 — 오디오 짝 |
+| storyweaver | 288 | 0 / 288 / 0 | **보류** — 본문 `/read` 401(인증 세션 요구) |
+| book_dash | 214 | 214 / 0 / 0 | 사용 가능 |
+| gutenberg | 110 | 85 / 17 / 8 | 사용 가능(SE 없는 작품만 대표) — gutenberg.org 503이 잦다. 복구 후 `/book-catalog 구텐베르크 인기 목록 갱신해줘` |
+| wikibooks · pressbooks · simple_wikipedia | 13 | 0 / 13 / 0 | 보류 — 책별 라이선스 확인 필요 |
+| bloom | 0 | — | **보류** — `BLOOM_API_KEY` 없음(키 없이 받을 경로 없음) |
+| lit2go | — | — | **제거**(사이트 500 지속, `20261204180000_lcp_remove_lit2go_source`) |
+
+### LCP Story 라인
 
 **추가 라인 — LCP Story(2026-10-25, 원본 라인은 그대로).** 검증된 원천에서 읽고 싶은 이야기 · 읽을 수 있는 판본(Story Edition ·
 Easy Reader) · 선택적 의미 탐구(Original Bridge · Deep Reading)를 만드는 이야기 중심 판본 라인이다. 원본 도서를 복제하지 않고,

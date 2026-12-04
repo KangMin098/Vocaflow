@@ -1,6 +1,6 @@
 // scripts/lcp/sourcing/catalog.mjs
 //
-// LCP 카탈로그 — A. 목록 확보(비정기). 본문은 받지 않는다. 설계: docs/proposals/lcp-sourcing-request.next2.md
+// LCP 카탈로그 — A. 목록 확보(비정기). 본문은 받지 않는다. 정본: docs/LIBRARY_PIPELINE.md §LCP 도서 소싱(원 설계 docs/proposals/archive/lcp-sourcing-request.next2.md)
 // 키 계약: apps/web/src/lib/library/catalog/contract.ts (curation_meta.value · rights · work)
 //
 //   pnpm dlx tsx scripts/lcp/sourcing/catalog.mjs harvest --source <s> [--scope …] [--limit N] [--commit]

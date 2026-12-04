@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-04T06:06:14.581Z",
+  "at": "2026-12-04T12:15:31.543Z",
   "commit": true,
   "argv": [
     "--source",
@@ -9,37 +9,38 @@
   "summary": [
     {
       "source": "gutenberg",
-      "fetched": 32,
-      "kept": 22,
+      "fetched": 96,
+      "kept": 63,
       "filtered": {
-        "not_text": 8,
-        "non_book": 2
+        "non_book": 2,
+        "copyrighted": 2,
+        "not_text": 6
       },
       "nonBookSamples": [
-        "The Devil's Dictionary",
-        "The Jargon File, Version 4.2.2, 20 Aug 2000"
+        "Weird Tales, Volume 1, Number 1, March 1923: The unique magazine",
+        "Weird Tales, Volume 1, Number 4, June, 1923: The unique magazine"
       ],
       "scopes": {
-        "fantasy": 0,
+        "fantasy": 57,
         "adventure": 0,
         "mystery": 0,
         "detective": 0,
-        "science fiction": 0,
+        "science fiction": 6,
         "children": 0,
         "fairy tales": 0,
         "short stories": 0,
-        "humor": 22,
+        "humor": 0,
         "horror": 0,
         "animals": 0,
         "fiction": 0
       },
       "errors": [
-        "gutenberg:fantasy: fetch failed",
-        "gutenberg:adventure: fetch failed",
-        "gutenberg:mystery: fetch failed",
-        "gutenberg:detective: fetch failed",
+        "gutenberg:fantasy: gutenberg HTTP 503",
+        "gutenberg:adventure: gutenberg HTTP 503",
+        "gutenberg:mystery: gutenberg HTTP 503",
+        "gutenberg:detective: gutenberg HTTP 503",
         "gutenberg:science fiction: gutenberg HTTP 503",
-        "gutenberg:children: fetch failed",
+        "gutenberg:children: gutenberg HTTP 503",
         "gutenberg:fairy tales: gutenberg HTTP 503",
         "gutenberg:short stories: gutenberg HTTP 503",
         "gutenberg:humor: gutenberg HTTP 503",
@@ -47,17 +48,17 @@
         "gutenberg:animals: gutenberg HTTP 503",
         "gutenberg:fiction: gutenberg HTTP 503"
       ],
-      "inserted": 21,
-      "updated": 1,
-      "same": 0,
+      "inserted": 29,
+      "updated": 15,
+      "same": 19,
       "changedCols": {
+        "curation_meta.harvest": 15,
         "author": 1,
         "author_birth_year": 1,
         "genre": 1,
         "subjects": 1,
         "popularity_rank": 1,
-        "cover_url": 1,
-        "curation_meta.harvest": 1
+        "cover_url": 1
       },
       "dead": false,
       "mode": "commit"

@@ -1,0 +1,29 @@
+{
+  "committed_at": "2026-12-04T12:22:44.798Z",
+  "seed": [
+    {
+      "source": "standard_ebooks",
+      "inserted": 0,
+      "skipped": 2,
+      "insertedIds": []
+    }
+  ],
+  "books": [
+    {
+      "key": "tale of two cities|dickens",
+      "title": "A Tale of Two Cities",
+      "source": "standard_ebooks",
+      "source_id": "charles-dickens/a-tale-of-two-cities",
+      "book_id": "72b309bd-1bda-490e-95d6-a9efe081cb91",
+      "state": "신규"
+    },
+    {
+      "key": "prince and the pauper|twain",
+      "title": "The Prince and the Pauper",
+      "source": "standard_ebooks",
+      "source_id": "mark-twain/the-prince-and-the-pauper",
+      "book_id": "0fe40f3f-9d90-4e4a-8a2a-b2dfc20f36b7",
+      "state": "신규"
+    }
+  ]
+}

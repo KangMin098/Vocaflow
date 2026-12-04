@@ -20,6 +20,14 @@ function row(p: Partial<CatalogRightsRow>): CatalogRightsRow {
 }
 
 describe('computeCatalogRights', () => {
+  it('본문 접근이 막힌 소스(StoryWeaver·Bloom) — CC BY 여도 hold, 접근 보류를 비우면 pass', () => {
+    const sw = row({ source: 'storyweaver', source_id: '123', author: 'Pratham Books', author_death_year: null, curation_meta: { license: 'CC-BY-4.0' } })
+    const held = computeCatalogRights(sw, NOW_2026)
+    expect(held.verdict).toBe('hold')
+    expect(held.reasons.join(' ')).toContain('인증')
+    expect(computeCatalogRights(sw, NOW_2026, {}).verdict).toBe('pass')
+    expect(computeCatalogRights(row({}), NOW_2026).verdict).toBe('pass')
+  })
   it('PD 원작 · 저자 1962 이전 사망 → pass', () => {
     const r = computeCatalogRights(row({}), NOW_2026)
     expect(r).toMatchObject({ us: 'free', kr: 'free', verdict: 'pass', author_death_year: 1817 })
@@ -80,7 +88,7 @@ describe('computeCatalogRights', () => {
 
   it('CC BY-SA 소스는 hold, CC BY 는 pass, 책마다 다른 소스는 hold', () => {
     expect(computeCatalogRights(row({ source: 'wikibooks', author_death_year: null }), NOW_2026).verdict).toBe('hold')
-    expect(computeCatalogRights(row({ source: 'storyweaver', author_death_year: null }), NOW_2026).verdict).toBe('pass')
+    expect(computeCatalogRights(row({ source: 'storyweaver', author_death_year: null }), NOW_2026, {}).verdict).toBe('pass')
     const pb = computeCatalogRights(row({ source: 'pressbooks' }), NOW_2026)
     expect(pb.verdict).toBe('hold')
     expect(computeCatalogRights(row({ source: 'pressbooks', curation_meta: { license: 'CC BY-NC 4.0' } }), NOW_2026).verdict).toBe('reject')

@@ -11,7 +11,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 
-import { applyCatalogRights, computeCatalogRights } from '../../../../apps/web/src/lib/library/catalog/rights-apply.ts'
+import { SOURCE_ACCESS_HOLD, applyCatalogRights, computeCatalogRights } from '../../../../apps/web/src/lib/library/catalog/rights-apply.ts'
 
 const COLS = 'id,source,source_id,author,author_death_year,published_year,source_url,curation_meta'
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
@@ -33,9 +33,12 @@ export async function run(argv, ctx) {
 
   const dist = {} // source → {pass,hold,reject}
   const reasons = {}
+  // 키가 들어오면 Bloom 은 접근 보류에서 뺀다(StoryWeaver 는 공개 경로가 생길 때 코드에서 뺀다)
+  const accessHold = { ...SOURCE_ACCESS_HOLD }
+  if (process.env.BLOOM_API_KEY) delete accessHold.bloom
   const changed = []
   for (const r of rows) {
-    const next = computeCatalogRights(r, now)
+    const next = computeCatalogRights(r, now, accessHold)
     const d = (dist[r.source] ??= { pass: 0, hold: 0, reject: 0 })
     d[next.verdict]++
     if (next.verdict !== 'pass') {

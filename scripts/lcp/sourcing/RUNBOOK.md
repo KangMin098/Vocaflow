@@ -3,7 +3,7 @@
 **2단 공정(2026-12-04, next2 §B)**: ① 목록 확보(비정기 · `/book-catalog` · [카탈로그 갱신](#카탈로그-갱신)) — 소스 목록·인기·매력·권리·판본 묶음을 `library_seed_catalog` 에 미리 쌓는다. ② 주문 처리(`/book-source`) — 그 카탈로그만 질의해 후보를 내고, **확정된 책만** 본문을 받아 적재한다. 주문 중에는 외부 소스를 부르지 않는다.
 
 Claude Code `/book-source`·`/book-catalog` 와 Codex `book-source`·`book-catalog` 스킬이 이 파일 하나를 따른다(규칙을 두 번 쓰지 않는다).
-설계·근거: [docs/proposals/lcp-sourcing-request.md](../../../docs/proposals/lcp-sourcing-request.md). 코드: `apps/web/src/lib/library/sourcing/`.
+정본: [LIBRARY_PIPELINE §LCP 도서 소싱](../../../docs/LIBRARY_PIPELINE.md#lcp-도서-소싱-정본) · 설계·근거: [docs/proposals/lcp-sourcing-request.md](../../../docs/proposals/lcp-sourcing-request.md). 코드: `apps/web/src/lib/library/sourcing/`.
 
 사용자에게 되묻지 않는다. 해석 결과를 출력하고 권고안으로 진행한다.
 

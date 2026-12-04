@@ -1,0 +1,29 @@
+{
+  "published_at": "2026-12-04T12:35:36.431Z",
+  "books": [
+    {
+      "book_id": "72b309bd-1bda-490e-95d6-a9efe081cb91",
+      "title": "A Tale of Two Cities",
+      "before": "published",
+      "result": "already_published",
+      "cover": "present",
+      "word_sets": {
+        "total": 45,
+        "published": 45
+      },
+      "learner_visible": true
+    },
+    {
+      "book_id": "0fe40f3f-9d90-4e4a-8a2a-b2dfc20f36b7",
+      "title": "The Prince and the Pauper",
+      "before": "published",
+      "result": "already_published",
+      "cover": "present",
+      "word_sets": {
+        "total": 33,
+        "published": 33
+      },
+      "learner_visible": true
+    }
+  ]
+}

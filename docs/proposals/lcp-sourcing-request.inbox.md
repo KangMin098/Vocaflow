@@ -59,6 +59,18 @@ Lit2Go 를 도서 파이프라인에서 완전히 뺀다. 실측(검수 세션, 
 2. `docs/LIBRARY_PIPELINE.md` 와 `AGENTS.md` 에 lit2go 언급이 한 줄씩 남아 있다 — 현재 소스 목록·개수 설명이면 고치고, 과거 변경 기록이면 그대로 둔다. 도움말·ADMIN_CONSOLE·DB_SCHEMA·CHANGELOG 갱신 여부도 확인해 같은 커밋에 넣는다.
 3. lint·typecheck·관련 테스트를 한 번 돌려 통과를 확인하고, 진행 기록에 커밋 해시와 함께 한 줄 남긴다.
 
+### ⑦ 잔여 정리 — 마지막 지시 (2026-12-04 21:13 사용자 지시)
+①–⑥은 끝났다. 남은 것을 순서대로 끝까지 처리한다. 외부 사정으로 안 되는 것은 붙들고 있지 말고 사유를 적고 넘어간다. 책을 내리거나 발행 상태를 바꾸지 않는다. push 금지.
+
+1. **Project Gutenberg 목록** — 지금 gutenberg.org·Gutendex·`pg_catalog.csv` 가 살아 있는지 확인한다. 살아 있으면 장르 서가별 인기 상위 합계 2,000권 안팎을 수확하고(SE 겹침은 SE 대표·PG 는 대체 판본, 다운로드 수는 SE 대표 인기로 이전) enrich·rights·dedupe 까지 돌린다. 여전히 죽어 있으면 한 번만 시도하고 「복구 후 `/book-catalog 구텐베르크 인기 목록 갱신해줘`」 를 남은 일로 적는다.
+2. **Global Digital Library 라이선스** — 지금 1,313행이 소스 기본값이다. 책 상세 API 로 책별 라이선스를 받아 채우고(CC BY·CC0 만 pass, NC·ND·불명은 reject/hold) 권리 판정을 다시 돌린다. 책별 라이선스를 받을 수 없으면 GDL 행을 전부 `hold`(사유: 책별 라이선스 미확인)로 바꿔 주문 후보에 나오지 않게 한다 — 기본값으로 통과시키지 않는다.
+3. **StoryWeaver** — 본문 `/read` 가 401 이다. 카탈로그의 StoryWeaver 288행이 주문 후보에 나와 적재 단계에서 실패하지 않도록, 본문을 받을 수 없는 동안은 후보에서 빼거나(`hold`, 사유: 본문 접근 인증 필요) 공개 경로(공식 다운로드·epub 등 인증 없이 열리는 경로)가 있으면 그쪽으로 고친다. 인증 우회는 하지 않는다. Bloom 도 같은 원칙(키 없으면 후보에서 제외).
+4. **에이전트 설정 검사** — `node agents/scripts/check.mjs` 실패 2건 중 `catalog-appeal-filler` 서브에이전트의 Codex 짝이 없는 것은 이번 작업이 만든 것이니 `agents/` 출처 규칙대로 짝을 만들고 `sync.mjs` 로 생성한다. 11월 마이그레이션 번호 겹침은 이번 범위 밖 — 건드리지 말고 보고에만 적는다.
+5. **타입 오류** — `tsc web 8(기존, 타 파일)` 이 이번 작업 파일과 무관한지 파일 목록으로 확인해 진행 기록에 적는다. 이번 작업이 만든 것이 하나라도 있으면 고친다.
+6. **문서 정리** — 설계·지시 파일이 흩어져 있다. `docs/LIBRARY_PIPELINE.md` 의 LCP 절에 최종 구조(목록 확보 → 주문 → 확정분만 소스 get → 발행, SE 우선, 권리 분리 처리, 소스별 현재 상태표: 사용 가능/보류/제거)를 정본으로 정리하고, `docs/proposals/lcp-sourcing-request.md` 는 상단에 「구현 완료 — 정본은 LIBRARY_PIPELINE」 한 줄을 단다. `kickoff.md`·`next.md`·`next2.md` 는 `docs/proposals/archive/` 로 옮긴다(삭제 아님). `inbox.md` 와 `.claude/commands/lcp-next.md` 는 남긴다. 관리자 도움말(`help/curation.ts`)이 최종 화면·명령과 맞는지 한 번 대조한다.
+7. **최종 실증** — 주문 두 개를 처음부터 끝까지 한 번씩: 「추천해줘」류 하나(받기·적재 0 확인)와 「큐레이션해줘」류 하나(그림책이 아닌 장르, 발행까지). 관리자 `/admin/curation` 의 카탈로그·소싱 요청 화면이 뜨는지 e2e 스모크 또는 로컬 서버로 확인한다.
+8. lint·typecheck·test, 로컬 main 커밋, 진행 기록 한 줄, **최종 보고**: 최종 목표 1–5 항목별 상태 · 소스별 상태표(행 수·pass/hold/reject·주문 가능 여부) · 사람만 할 수 있어 남은 일(Bloom 키 · StoryWeaver 접근 · push/운영 배포 · 공개 전 숨김 12권 · 권리 게이트 적용 · 11월 마이그레이션 번호 겹침).
+
 ## 진행 기록
 
 - 2026-12-04 ① 2단 공정: `catalog.mjs harvest|enrich|rights|dedupe|report` + 카탈로그 질의 `plan`(외부 호출 0 실측). 카탈로그 4,515행(SE 1,560 · GDL 1,313 · LibriVox 1,066 · StoryWeaver 288 · Book Dash 214 · PG 60 · 기타 14). 권리 pass 3,367 · hold 499 · reject 649 · 미판정 0. 매력 98.9% · 인기 36.1%. 작품 묶음 3,929(보유 538행). harvest·enrich(popularity·import)·rights·dedupe 재실행 변경 0. Lit2Go 500·Gutendex 503 은 죽은 소스로 기록.
@@ -67,3 +79,4 @@ Lit2Go 를 도서 파이프라인에서 완전히 뺀다. 실측(검수 세션, 
 - 2026-12-04 ④ SE 우선: SE/PG 겹침 34작품(PG 대표 0) + 접두 원제·별칭(걸리버·피터 팬·몬테크리스토) 병합, PG 다운로드를 SE 대표 인기로 이전. `library_books` gutenberg 3권 전환 0(발행 1 · 장면 작업 중 ready 1 · archived 1 — SE 판 발행 중). PG 재수확 +21(Gutendex 대부분 503/시간초과 · pg_catalog.csv 503×3 · Lit2Go 500×2). Open Library 312/696 매칭 → 인기 36.1→40.8%. 보류 499→468(법인 번역자·사망연도 정밀도). Bloom 키 필요·StoryWeaver /read 401(인증 세션 요구)·GDL 라이선스 소스 기본값. enrich·rights·dedupe 재실행 0. 모험 teen 3(80일간의 세계 일주 · 지구 속 여행 · 납치 — 전부 SE) 발행.
 - 2026-12-04 ⑤ Lit2Go 제거: 시작 전 실측 books 0 · articles 0 · source_catalogs 0 · seed 1행 삭제(`c4d6643c-94e8-4ac3-baf7-fa6992180c0e` · `lit2go:21` · The Adventures of Huckleberry Finn · 저자 없음 · 미적재). 마이그레이션 `20261204180000_lcp_remove_lit2go_source`(sha256 4fa0570a…41df4a, 체크포인트 앞뒤 — diff 는 회전 표본뿐) 적용 후 CHECK 에 lit2go 0. 코드·패키지·스크립트 grep 0건(빌드 캐시 제외), 헬퍼 2개는 다른 소스 사용처 없어 삭제.
 - 2026-12-04 ⑥ ⑤ 커밋 `0d34cd2e2`(42파일 · 마이그레이션·lit2go 파일 2개 삭제 포함, push 안 함). 남은 git 잠금 없음. AGENTS·LIBRARY_PIPELINE 의 lit2go 한 줄은 「2026-12-04 제거」 이력 표기라 유지. 관련 테스트 121 통과 · lint 0 · tsc web 8(기존, 타 파일)·library-pipeline 0.
+- 2026-12-04 ⑦ 잔여 정리: PG Gutendex 일부 응답·gutenberg.org 503 → 1회 수확 +29(81→110, 판타지·SF 서가만) · 매력 드레인·rights·dedupe 재실행 0 — 남은 일 「복구 후 `/book-catalog 구텐베르크 인기 목록 갱신해줘`」. GDL 은 이미 책별 라이선스(목록 API `license`)로 판정 중(917/27/369) — 변경 없음. StoryWeaver 288행·Bloom 은 `SOURCE_ACCESS_HOLD` 로 hold(본문 접근 인증·키). `catalog-appeal-filler` Codex 짝(D9 통과, D10 11월 번호 겹침은 범위 밖). tsc web 10건 전부 타 파일(story-view · public-route.test · csat goal v2 ×2 · genre-shortfall.test · completed-cut-books.test ×3 · illustration-storage.test ×2 — 마지막 2건은 이번 세션 중 타 작업으로 새로 생김). 정본 LIBRARY_PIPELINE §LCP 도서 소싱(소스 상태표), 지시 3파일 archive. 주문 실증: 「추천해줘」 미스터리 5권 → candidates_only 적재 0 · 「큐레이션해줘」 역사 소설 teen 2권(A Tale of Two Cities · The Prince and the Pauper, SE) 발행·visible. 관리자 스모크 `lcp-catalog-admin.live` 통과(카탈로그 4,491건 목록 · GDL 필터 추가 · 소싱 요청 라인).

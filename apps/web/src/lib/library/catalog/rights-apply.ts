@@ -66,8 +66,28 @@ export function isCorporateName(name: string): boolean {
   )
 }
 
-/** 행 하나의 사전 권리 판정. decided_at 은 now. */
-export function computeCatalogRights(row: CatalogRightsRow, now: Date): CatalogRights {
+/**
+ * 본문을 지금 받을 수 없는 소스 — 권리가 pass 여도 hold 로 내려 주문 후보에서 뺀다(적재 단계 실패 방지).
+ * 인증 우회는 하지 않는다. 공개 경로가 생기거나 키가 들어오면 여기서 뺀다.
+ */
+export const SOURCE_ACCESS_HOLD: Readonly<Record<string, string>> = {
+  storyweaver: '본문 접근 인증 필요(StoryWeaver /read 401) — 공개 경로 확보 전 후보 제외',
+  bloom: 'Bloom API 키 필요(BLOOM_API_KEY) — 키 없이는 후보 제외',
+}
+
+/** 행 하나의 사전 권리 판정. decided_at 은 now. accessHold: 본문 접근이 막힌 소스 → 사유(기본 SOURCE_ACCESS_HOLD). */
+export function computeCatalogRights(
+  row: CatalogRightsRow,
+  now: Date,
+  accessHold: Readonly<Record<string, string>> = SOURCE_ACCESS_HOLD,
+): CatalogRights {
+  const base = computeLicenseRights(row, now)
+  const blocked = accessHold[row.source]
+  if (blocked && base.verdict === 'pass') return { ...base, verdict: 'hold', reasons: [...base.reasons, blocked] }
+  return base
+}
+
+function computeLicenseRights(row: CatalogRightsRow, now: Date): CatalogRights {
   const ev = readEvidence(row.curation_meta)
   const evidenceUrls = new Set<string>()
   if (row.source_url) evidenceUrls.add(row.source_url)

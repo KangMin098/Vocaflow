@@ -1,0 +1,34 @@
+{
+  "utterance": "중학생한테 괜찮은 미스터리 소설 뭐가 있어? 5권 추천해줘",
+  "kind": "book",
+  "genres": [
+    "mystery"
+  ],
+  "audience": "teen",
+  "level": {
+    "vLevelMin": null,
+    "vLevelMax": null
+  },
+  "length": {
+    "minWords": null,
+    "maxWords": null
+  },
+  "rank": "popularity",
+  "count": 5,
+  "sources": "auto",
+  "rights": {
+    "market": [
+      "KR",
+      "US"
+    ],
+    "commercial": true,
+    "derivatives": true,
+    "allowShareAlike": false
+  },
+  "exclude": {
+    "alreadyInLibrary": true,
+    "authors": [],
+    "titles": []
+  },
+  "after": "candidates_only"
+}

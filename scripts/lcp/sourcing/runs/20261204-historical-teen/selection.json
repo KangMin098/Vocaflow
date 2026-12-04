@@ -1,0 +1,21 @@
+{
+  "picks": [
+    {
+      "key": "tale of two cities|dickens",
+      "why": "혁명 파리와 런던을 오가며 「최고의 시절이자 최악의 시절」을 그린 역사 소설 — 카탈로그 역사 장르 인기 1위(SE 대표 판본). 프랑스 혁명이라는 고등학교 세계사 배경과 바로 이어진다.",
+      "rights_basis": { "author": "Charles Dickens", "author_death_year": 1870, "death_year_source_url": "https://www.wikidata.org/wiki/Q5686", "license": "PD-US", "source_url": "https://standardebooks.org/ebooks/charles-dickens/a-tale-of-two-cities", "translator": null },
+      "cautions": ["단두대·폭력 묘사", "긴 분량·19세기 문체"]
+    },
+    {
+      "key": "prince and the pauper|twain",
+      "why": "튜더 왕조 런던에서 옷을 바꿔 입은 왕자와 거지 — 청소년 적합도가 후보 중 가장 높고(fit 0.69) 인기 2위다. 신분 사회를 또래 주인공의 눈으로 본다.",
+      "rights_basis": { "author": "Mark Twain", "author_death_year": 1910, "death_year_source_url": "https://www.wikidata.org/wiki/Q7245", "license": "PD-US", "source_url": "https://standardebooks.org/ebooks/mark-twain/the-prince-and-the-pauper", "translator": null },
+      "cautions": ["고어체 대사"]
+    }
+  ],
+  "runners_up": [
+    { "key": "ivanhoe|scott", "title": "Ivanhoe", "reason": "반유대 고정관념 묘사·고어 문체" },
+    { "key": "hadji murad|tolstoy", "title": "Hadji Murád", "reason": "인기·청소년 적합도 모두 낮다" }
+  ],
+  "overrode_rank": false
+}

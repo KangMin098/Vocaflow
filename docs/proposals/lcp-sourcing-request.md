@@ -1,11 +1,13 @@
 # LCP 소싱 요청 — 말로 주문하는 도서 소스 확보 (설계 보완안)
 
+> **구현 완료 — 정본은 [LIBRARY_PIPELINE §LCP 도서 소싱](../LIBRARY_PIPELINE.md#lcp-도서-소싱-정본).** 이 문서는 설계 근거로만 남는다(지시 원문은 `archive/`).
+
 > 상태: **P1 구현·실증 완료 · P2 측정·SQL 초안(미적용)** (2026-12-04). 구현 세션이 §2 를 코드·DB 로 다시 확인해 §2.1 에 보정을 적었다.
 > P1 결과 [runs/20261204-fantasy-teen/report.md](../../scripts/lcp/sourcing/runs/20261204-fantasy-teen/report.md) · P2 [영향 측정](./lcp-sourcing-p2-impact.md) · [SQL 초안](./lcp-sourcing-p2-rights-gate.sql).
 > 정본 파이프라인 문서는 [LIBRARY_PIPELINE](../LIBRARY_PIPELINE.md) — 이 안이 구현되면 그 문서의 LCP 절에 합친다.
 > 기준 저장소는 `D:\workspace\Vocaflow-main-serving`(main)이다. 「현재 상태」는 2026-12-04 이 저장소의 파일을 읽은 결과다(수집기 8종·`fetch-seed-batch`·`seed-enqueue.ts`·권리 게이트 마이그레이션 확인). DB 수치와 라우트 `curation-jobs`·`story`·`illustration-style`, `book-cover-drain.mjs` 의 내용은 읽지 않았다 — 구현 전에 확인한다.
 
-> **공정 개정(2026-12-04 사용자 결정)**: 주문 때마다 소스를 뒤지지 않는다. **A 목록 확보(비정기 — 목록·가치 정보·권리 판정만 카탈로그에)** 와 **B 주문 처리(카탈로그에서 대상 확정 → 확정분만 소스 get → LCP)** 의 2단으로 바꾼다. 상세 [lcp-sourcing-request.next2.md](./lcp-sourcing-request.next2.md). 아래 §4·§7 의 실시간 탐색(S1)은 `--live` 예외 경로로만 남는다.
+> **공정 개정(2026-12-04 사용자 결정)**: 주문 때마다 소스를 뒤지지 않는다. **A 목록 확보(비정기 — 목록·가치 정보·권리 판정만 카탈로그에)** 와 **B 주문 처리(카탈로그에서 대상 확정 → 확정분만 소스 get → LCP)** 의 2단으로 바꾼다. 상세 [archive/lcp-sourcing-request.next2.md](./archive/lcp-sourcing-request.next2.md). 아래 §4·§7 의 실시간 탐색(S1)은 `--live` 예외 경로로만 남는다.
 
 ## 1. 목적
 
