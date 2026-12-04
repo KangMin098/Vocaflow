@@ -3485,6 +3485,173 @@
           "imageBase": "/reading-illustrations/twenty-years-after-film-1989/ch84-p05"
         }
       ]
+    },
+    {
+      "chapter": 85,
+      "sourceHash": "00b8c45a23ab3acef143f1d515f958f4d0907abc0fba14eef4724496a470c409",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 1,
+          "start": 0,
+          "end": 3621,
+          "clue": "the steps of a winding staircase",
+          "alt": "달타냥과 포르토스가 옮겨진 화분 옆으로 드러난 나선 계단 입구를 들여다본다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/twenty-years-after-film-1989/ch85-p01",
+          "castVersion": 79,
+          "castIds": [
+            "d-artagnan",
+            "porthos"
+          ]
+        },
+        {
+          "number": 2,
+          "start": 3625,
+          "end": 7537,
+          "clue": "D'Artagnan picked it up; by good luck it had not been extinguished.",
+          "alt": "등불을 주워 든 달타냥과 포르토스가 놀란 마자랭을 맞닥뜨린다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/twenty-years-after-film-1989/ch85-p02",
+          "castVersion": 79,
+          "castIds": [
+            "d-artagnan",
+            "porthos",
+            "mazarin"
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 86,
+      "sourceHash": "16601e4b7f7ed9ecde1ba211b3444a6706cf6ce6b8e03671ee3941117f71b27b",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 1,
+          "start": 0,
+          "end": 3677,
+          "clue": "Mazarin turned the lock of a double door",
+          "alt": "변장한 달타냥과 포르토스가 아토스와 재회하고 마자랭이 곁에 서 있다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/twenty-years-after-film-1989/ch86-p01",
+          "castVersion": 79,
+          "castIds": [
+            "athos",
+            "d-artagnan",
+            "porthos",
+            "mazarin"
+          ]
+        },
+        {
+          "number": 2,
+          "start": 3681,
+          "end": 7225,
+          "clue": "will lend his, which is of no use to him,\r\nto the Comte de la Fère.",
+          "alt": "마자랭이 자신의 검을 검집째 아토스에게 빌려준다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/twenty-years-after-film-1989/ch86-p02",
+          "castVersion": 79,
+          "castIds": [
+            "athos",
+            "mazarin"
+          ]
+        },
+        {
+          "number": 3,
+          "start": 7229,
+          "end": 10124,
+          "clue": "it was Monsieur Aramis who posted\r\nme here to take care of the horses.",
+          "alt": "말을 지키던 그리모를 달타냥이 알아본다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/twenty-years-after-film-1989/ch86-p03",
+          "castVersion": 79,
+          "castIds": [
+            "d-artagnan",
+            "grimaud"
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 87,
+      "sourceHash": "1e28e51a4d971415f67494ebbc114c3b562b55d29c04b2d4ae8f6558e514dc5e",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 1,
+          "start": 0,
+          "end": 3643,
+          "clue": "a glorious prize!",
+          "alt": "달타냥이 아라미스에게 붙잡은 마자랭을 보여준다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/twenty-years-after-film-1989/ch87-p01",
+          "castVersion": 79,
+          "castIds": [
+            "d-artagnan",
+            "aramis",
+            "mazarin"
+          ]
+        },
+        {
+          "number": 2,
+          "start": 3647,
+          "end": 7484,
+          "clue": "he threw\r\nhimself on his father's neck.",
+          "alt": "라울이 아토스의 목을 끌어안으며 반갑게 맞는다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/twenty-years-after-film-1989/ch87-p02",
+          "castVersion": 79,
+          "castIds": [
+            "athos",
+            "raoul"
+          ]
+        },
+        {
+          "number": 3,
+          "start": 7488,
+          "end": 11482,
+          "clue": "the very programme of\r\nthe conditions",
+          "alt": "낮의 성 안에서 아라미스가 탁자 위 조건서를 가리키며 마자랭과 의논한다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/twenty-years-after-film-1989/ch87-p03",
+          "castVersion": 79,
+          "castIds": [
+            "aramis",
+            "mazarin",
+            "athos"
+          ]
+        },
+        {
+          "number": 4,
+          "start": 11486,
+          "end": 15317,
+          "clue": "erect my estate into a barony",
+          "alt": "포르토스가 가슴에 손을 대며 마자랭에게 바라는 조건을 말한다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/twenty-years-after-film-1989/ch87-p04",
+          "castVersion": 79,
+          "castIds": [
+            "d-artagnan",
+            "porthos",
+            "mazarin"
+          ]
+        },
+        {
+          "number": 5,
+          "start": 15321,
+          "end": 15889,
+          "clue": "signed the treaty.",
+          "alt": "마자랭이 조약에 서명하고 아토스가 벽난로 곁에 서 있다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/twenty-years-after-film-1989/ch87-p05",
+          "castVersion": 79,
+          "castIds": [
+            "athos",
+            "mazarin"
+          ]
+        }
+      ]
     }
   ]
 }
