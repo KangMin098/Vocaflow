@@ -104,7 +104,9 @@
           "closing": "맺음"
         },
         "evidence": [
-          5,
+          5
+        ],
+        "support": [
           6
         ],
         "lureSpots": {
@@ -689,7 +691,9 @@
           "closing": "맺음"
         },
         "evidence": [
-          4,
+          4
+        ],
+        "support": [
           5
         ],
         "lureSpots": {
@@ -1268,6 +1272,7 @@
         "evidence": [
           3
         ],
+        "support": [],
         "lureSpots": {
           "1": [
             2
@@ -1406,8 +1411,7 @@
           "closing"
         ],
         "evidence": [
-          5,
-          6
+          5
         ],
         "frame": "요청"
       },
@@ -1425,8 +1429,7 @@
           "closing"
         ],
         "evidence": [
-          4,
-          5
+          4
         ],
         "frame": "통보"
       }

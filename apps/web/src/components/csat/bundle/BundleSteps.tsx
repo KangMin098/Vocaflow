@@ -181,7 +181,7 @@ function FastPath({ bundleId, item, reveal, outcome, makeAdapter, paper, onNext 
   return (
     <>
       <h3 className={`${styles.panelTitle} break-keep`} data-testid="bundle-fast">맞혔고 확실했어요. 근거가 정답으로 옮겨진 자리만 확인해요.</h3>
-      <SentenceMap sentences={item.sentences} label="근거 자리" evidence={reveal.evidence} roles={reveal.roles} roleLabels={reveal.roleLabels} active={active} />
+      <SentenceMap sentences={item.sentences} label="근거 자리" evidence={reveal.evidence} support={reveal.support} roles={reveal.roles} roleLabels={reveal.roleLabels} active={active} />
       <AnswerScene reveal={reveal} answer={outcome.answer} beat={beat} />
       <LureSet reveal={reveal} chosen={null} traps={outcome.traps} />
       <CaseLine reveal={reveal} />
