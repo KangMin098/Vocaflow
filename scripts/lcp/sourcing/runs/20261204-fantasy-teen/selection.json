@@ -1,0 +1,51 @@
+{
+  "picks": [
+    {
+      "key": "princess of mars|burroughs",
+      "why": "화성 모험 판타지 「바숨」 시리즈 1권(1912) — 검과 행성 모험의 원조로 청소년 장르 독자에게 진입이 쉽고, SE 판타지 인기 3위·67k 낱말·읽기 쉬움 59.",
+      "rights_basis": {
+        "author": "Edgar Rice Burroughs",
+        "author_death_year": 1950,
+        "death_year_source_url": "https://www.wikidata.org/wiki/Q148234",
+        "license": "PD-US",
+        "source_url": "https://standardebooks.org/ebooks/edgar-rice-burroughs/a-princess-of-mars",
+        "translator": null
+      },
+      "cautions": ["원주민·인종 묘사와 폭력 장면에 시대적 표현이 있다 — 각색·발췌 시 확인"]
+    },
+    {
+      "key": "lost world|doyle",
+      "why": "공룡이 사는 고원 탐험(1912) — 셜록 홈스 작가의 모험 판타지로 청소년 인지도가 높고, SE 판타지 인기 2위·읽기 쉬움 70(쉬운 편).",
+      "rights_basis": {
+        "author": "Arthur Conan Doyle",
+        "author_death_year": 1930,
+        "death_year_source_url": "https://www.wikidata.org/wiki/Q35610",
+        "license": "PD-US",
+        "source_url": "https://standardebooks.org/ebooks/arthur-conan-doyle/the-lost-world",
+        "translator": null
+      },
+      "cautions": ["원주민·'유인원 인간' 묘사에 식민지 시대 표현이 있다"]
+    },
+    {
+      "key": "five children and it|nesbit",
+      "why": "소원을 들어주는 모래 요정 판타지(1902) — 후속작 The Story of the Amulet 이 이미 발행돼 시리즈 1권을 채우고, 읽기 쉬움 81(후보 중 가장 쉬움)로 학습자 진입에 맞다.",
+      "rights_basis": {
+        "author": "E. Nesbit",
+        "author_death_year": 1924,
+        "death_year_source_url": "https://www.wikidata.org/wiki/Q231708",
+        "license": "PD-US",
+        "source_url": "https://standardebooks.org/ebooks/e-nesbit/five-children-and-it",
+        "translator": null
+      },
+      "cautions": ["1권 일부 장(아메리카 원주민 장면)에 시대적 고정관념 표현이 있다"]
+    }
+  ],
+  "runners_up": [
+    { "key": "fighting man of mars|burroughs", "title": "A Fighting Man of Mars", "reason": "점수 1위지만 바숨 시리즈 7권 — 1권(A Princess of Mars)부터 넣는다" },
+    { "key": "of one blood|hopkins", "title": "Of One Blood", "reason": "인기 4위지만 근친·인종 폭력 주제가 무거워 청소년 일반 대상 첫 묶음에서 제외" },
+    { "key": "short fiction|forster", "title": "Short Fiction (E. M. Forster)", "reason": "저자 1970 사망 — 한국 사후 70년 미경과(2041 자유)" },
+    { "key": "king of elfland s daughter|dunsany", "title": "The King of Elfland’s Daughter", "reason": "순수 판타지지만 의고체 산문이 학습자에게 어렵다 — 다음 묶음 후보" }
+  ],
+  "overrode_rank": true,
+  "override_reason": "점수 상위 3(Fighting Man of Mars·Lost World·Princess of Mars) 중 시리즈 7권을 빼고 1권을 넣었으며, 4–8위(Of One Blood·Forster·Dunsany·MacDonald 단편·러시아 민담 번역)를 주제·권리·난도·번역자 불명으로 건너뛰고 9위 Five Children and It 을 골랐다."
+}

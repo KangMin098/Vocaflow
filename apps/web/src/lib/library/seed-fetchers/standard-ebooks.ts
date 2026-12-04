@@ -11,6 +11,8 @@ import type {
 } from './types'
 
 const LIST_URL = 'https://standardebooks.org/ebooks'
+// 주제(subject) 목록 — /subjects/<slug> (fantasy · adventure · childrens …). sort=popularity 지원.
+const SUBJECT_URL = 'https://standardebooks.org/subjects'
 const PAGE_SIZE = 48 // SE 페이지 max
 
 function decodeHtml(s: string): string {
@@ -105,11 +107,16 @@ export const standardEbooksFetcher: SourceFetcher = {
       'title-alpha': 'title-alpha',
       'reading-ease': 'reading-ease',
       length: 'length',
+      popular: 'popularity',
+      popularity: 'popularity',
     }
     url.searchParams.set('sort', sortMap[params.sort ?? 'newest'] ?? 'newest')
-    // collection 우선 subjectSlug, 그 다음 genre
-    const col = params.subjectSlug || params.genre
-    if (col) url.searchParams.set('collection', col)
+    // subjectSlug → /subjects/<slug> 목록(주제 필터). 없으면 genre 를 collection 으로.
+    if (params.subjectSlug) {
+      url.pathname = new URL(`${SUBJECT_URL}/${encodeURIComponent(params.subjectSlug)}`).pathname
+    } else if (params.genre) {
+      url.searchParams.set('collection', params.genre)
+    }
     // 키워드 검색
     if (params.search) url.searchParams.set('query', params.search)
 
@@ -128,7 +135,15 @@ export const standardEbooksFetcher: SourceFetcher = {
       )
     }
     const html = await res.text()
-    const rows = parsePage(html)
+    const sortKey = url.searchParams.get('sort')
+    const rows = parsePage(html).map((r, i) => ({
+      ...r,
+      // 주제 목록이면 그 주제를 subject 로 남긴다(장르 일치 판정용)
+      genre: params.subjectSlug ?? r.genre,
+      subjects: params.subjectSlug ? [params.subjectSlug] : r.subjects,
+      // 인기순일 때만 순위(1=가장 인기 — 작을수록 인기, StoryWeaver 와 같은 의미)
+      popularity_rank: sortKey === 'popularity' ? offset + i + 1 : r.popularity_rank,
+    }))
     // 다음 페이지 여부 — pagination 링크 존재 확인
     const hasNext = /rel="next"|class="next"/.test(html) || rows.length === PAGE_SIZE
 
@@ -147,6 +162,7 @@ export const standardEbooksFetcher: SourceFetcher = {
         { value: 'title-alpha', label: '제목 알파벳' },
         { value: 'reading-ease', label: '읽기 난이도' },
         { value: 'length', label: '분량순' },
+        { value: 'popularity', label: '인기순' },
       ],
       genres: GENRES,
       advanced: ['search', 'subjectSlug'],

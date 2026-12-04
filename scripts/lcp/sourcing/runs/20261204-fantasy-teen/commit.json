@@ -1,0 +1,37 @@
+{
+  "committed_at": "2026-12-03T22:55:38.683Z",
+  "seed": [
+    {
+      "source": "standard_ebooks",
+      "inserted": 0,
+      "skipped": 3,
+      "insertedIds": []
+    }
+  ],
+  "books": [
+    {
+      "key": "princess of mars|burroughs",
+      "title": "A Princess of Mars",
+      "source": "standard_ebooks",
+      "source_id": "edgar-rice-burroughs/a-princess-of-mars",
+      "book_id": "44f43a01-0e53-4200-baa6-c5f694f336c6",
+      "state": "기존(queued)"
+    },
+    {
+      "key": "lost world|doyle",
+      "title": "The Lost World",
+      "source": "standard_ebooks",
+      "source_id": "arthur-conan-doyle/the-lost-world",
+      "book_id": "cc9722c5-e56c-45f5-8391-0df1eaabcf65",
+      "state": "기존(queued)"
+    },
+    {
+      "key": "five children and it|nesbit",
+      "title": "Five Children and It",
+      "source": "standard_ebooks",
+      "source_id": "e-nesbit/five-children-and-it",
+      "book_id": "23262506-f2a5-4614-b598-ff5e4b0faa6e",
+      "state": "기존(queued)"
+    }
+  ]
+}

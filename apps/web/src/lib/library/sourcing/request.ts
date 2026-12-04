@@ -1,0 +1,151 @@
+// apps/web/src/lib/library/sourcing/request.ts
+// LCP 소싱 요청 명세(SourcingRequest) — 에이전트가 사용자 말을 옮긴 결과.
+// 비운 칸은 기본값으로 채우고, 닫힌 목록 밖의 값은 오류로 돌려준다(조용히 버리지 않는다).
+// 설계: docs/proposals/lcp-sourcing-request.md §3
+
+import type { SeedSource } from '../seed-fetchers/types'
+
+export const SOURCING_GENRES = [
+  'fantasy',
+  'adventure',
+  'mystery',
+  'sci_fi',
+  'horror',
+  'romance',
+  'humor',
+  'fairy_tale',
+  'myth_folklore',
+  'school_family',
+  'animal',
+  'historical',
+  'biography',
+  'science',
+  'history',
+  'philosophy',
+] as const
+export type SourcingGenre = (typeof SOURCING_GENRES)[number]
+
+export const SOURCING_KINDS = ['book', 'picture_book', 'short_story', 'nonfiction', 'audiobook'] as const
+export const SOURCING_AUDIENCES = ['child', 'teen', 'adult', 'any'] as const
+export const SOURCING_RANKS = ['popularity', 'fit', 'recent', 'balanced'] as const
+export const SOURCING_AFTER = ['candidates_only', 'seed', 'enqueue'] as const
+
+export type SourcingKind = (typeof SOURCING_KINDS)[number]
+export type SourcingAudience = (typeof SOURCING_AUDIENCES)[number]
+export type SourcingRank = (typeof SOURCING_RANKS)[number]
+export type SourcingAfter = (typeof SOURCING_AFTER)[number]
+
+export interface SourcingRights {
+  market: Array<'KR' | 'US'>
+  commercial: boolean
+  derivatives: boolean
+  /** CC BY-SA(동일조건 전파)를 pass 로 볼지 — 기본 false(hold) */
+  allowShareAlike: boolean
+}
+
+export interface SourcingRequest {
+  utterance: string
+  kind: SourcingKind
+  genres: SourcingGenre[]
+  audience: SourcingAudience
+  level: { vLevelMin: number | null; vLevelMax: number | null }
+  length: { minWords: number | null; maxWords: number | null }
+  rank: SourcingRank
+  count: number
+  sources: 'auto' | SeedSource[]
+  rights: SourcingRights
+  exclude: { alreadyInLibrary: boolean; authors: string[]; titles: string[] }
+  after: SourcingAfter
+}
+
+export const MAX_COUNT = 20
+
+type Input = Partial<Omit<SourcingRequest, 'rights' | 'exclude' | 'level' | 'length'>> & {
+  rights?: Partial<SourcingRights>
+  exclude?: Partial<SourcingRequest['exclude']>
+  level?: Partial<SourcingRequest['level']>
+  length?: Partial<SourcingRequest['length']>
+}
+
+function oneOf<T extends string>(list: readonly T[], v: unknown, field: string, errors: string[], fallback: T): T {
+  if (v === undefined || v === null) return fallback
+  if (typeof v === 'string' && (list as readonly string[]).includes(v)) return v as T
+  errors.push(`${field}: '${String(v)}' 는 허용 목록(${list.join('|')}) 밖`)
+  return fallback
+}
+
+function intOrNull(v: unknown, field: string, errors: string[]): number | null {
+  if (v === undefined || v === null) return null
+  if (typeof v === 'number' && Number.isInteger(v) && v >= 0) return v
+  errors.push(`${field}: 0 이상 정수여야 함`)
+  return null
+}
+
+/** 입력을 기본값으로 채운 완전한 요청으로. 오류가 하나라도 있으면 ok=false. */
+export function normalizeSourcingRequest(
+  input: Input,
+  knownSources: readonly string[],
+): { ok: true; request: SourcingRequest } | { ok: false; errors: string[] } {
+  const errors: string[] = []
+  const utterance = typeof input.utterance === 'string' ? input.utterance.trim() : ''
+  if (!utterance) errors.push('utterance: 원문 주문이 비었음')
+
+  const genres: SourcingGenre[] = []
+  for (const g of input.genres ?? []) {
+    if ((SOURCING_GENRES as readonly string[]).includes(g)) genres.push(g as SourcingGenre)
+    else errors.push(`genres: '${String(g)}' 는 닫힌 장르 목록 밖`)
+  }
+  if (genres.length === 0) errors.push('genres: 장르를 하나 이상 지정')
+
+  const count = input.count ?? 3
+  if (!Number.isInteger(count) || count < 1 || count > MAX_COUNT) errors.push(`count: 1~${MAX_COUNT}`)
+
+  let sources: SourcingRequest['sources'] = 'auto'
+  if (Array.isArray(input.sources)) {
+    const bad = input.sources.filter((s) => !knownSources.includes(s))
+    if (bad.length) errors.push(`sources: 모르는 소스 ${bad.join(',')}`)
+    if (input.sources.length === 0) errors.push('sources: 빈 목록')
+    sources = input.sources
+  } else if (input.sources !== undefined && input.sources !== 'auto') {
+    errors.push("sources: 'auto' 또는 소스 배열")
+  }
+
+  const market = input.rights?.market ?? ['KR', 'US']
+  if (!Array.isArray(market) || market.length === 0 || market.some((m) => m !== 'KR' && m !== 'US')) {
+    errors.push('rights.market: KR/US 중 하나 이상')
+  }
+
+  const level = {
+    vLevelMin: intOrNull(input.level?.vLevelMin, 'level.vLevelMin', errors),
+    vLevelMax: intOrNull(input.level?.vLevelMax, 'level.vLevelMax', errors),
+  }
+  const length = {
+    minWords: intOrNull(input.length?.minWords, 'length.minWords', errors),
+    maxWords: intOrNull(input.length?.maxWords, 'length.maxWords', errors),
+  }
+
+  const request: SourcingRequest = {
+    utterance,
+    kind: oneOf(SOURCING_KINDS, input.kind, 'kind', errors, 'book'),
+    genres,
+    audience: oneOf(SOURCING_AUDIENCES, input.audience, 'audience', errors, 'teen'),
+    level,
+    length,
+    rank: oneOf(SOURCING_RANKS, input.rank, 'rank', errors, 'popularity'),
+    count,
+    sources,
+    rights: {
+      market,
+      commercial: input.rights?.commercial ?? true,
+      derivatives: input.rights?.derivatives ?? true,
+      allowShareAlike: input.rights?.allowShareAlike ?? false,
+    },
+    exclude: {
+      alreadyInLibrary: input.exclude?.alreadyInLibrary ?? true,
+      authors: input.exclude?.authors ?? [],
+      titles: input.exclude?.titles ?? [],
+    },
+    after: oneOf(SOURCING_AFTER, input.after, 'after', errors, 'enqueue'),
+  }
+  return errors.length ? { ok: false, errors } : { ok: true, request }
+}

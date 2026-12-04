@@ -1,0 +1,44 @@
+{
+  "checked_at": "2026-12-03T23:57:37.073Z",
+  "books": [
+    {
+      "id": "44f43a01-0e53-4200-baa6-c5f694f336c6",
+      "title": "A Princess of Mars",
+      "status": "ready",
+      "status_message": "auto-assigned · spot-check needed (10%)",
+      "copyright_safe_in_kr": true,
+      "chapter_count": 28,
+      "word_count": 66095,
+      "cefr_level": null,
+      "cefr_confidence": null,
+      "book_v_level": 8,
+      "published_at": null
+    },
+    {
+      "id": "cc9722c5-e56c-45f5-8391-0df1eaabcf65",
+      "title": "The Lost World",
+      "status": "ready",
+      "status_message": "auto-assigned · spot-check needed (10%)",
+      "copyright_safe_in_kr": true,
+      "chapter_count": 16,
+      "word_count": 75989,
+      "cefr_level": null,
+      "cefr_confidence": null,
+      "book_v_level": 8,
+      "published_at": null
+    },
+    {
+      "id": "23262506-f2a5-4614-b598-ff5e4b0faa6e",
+      "title": "Five Children and It",
+      "status": "ready",
+      "status_message": "auto-assigned · spot-check needed (10%)",
+      "copyright_safe_in_kr": true,
+      "chapter_count": 11,
+      "word_count": 53111,
+      "cefr_level": null,
+      "cefr_confidence": null,
+      "book_v_level": 7,
+      "published_at": null
+    }
+  ]
+}

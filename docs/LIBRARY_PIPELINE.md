@@ -89,6 +89,8 @@ VOA ingestion은 관측된 댓글 안내 문단 제거 후 최소 길이를 검�
 
 ## LCP — Library Curation Pipeline v2.0
 
+**소싱 요청(2026-12-04, P1)** — 관리자가 말로 주문하면(`/book-source` · Codex `book-source`) 요청 명세 → 소스 팬아웃(죽은 소스는 건너뛰고 보고) → 권리 판정(KR 사망 ≤1962/사후 70년 · US 95년 · CC NC/ND/SA 구분 · 번역자) → 작품 키 묶기·기존 보유 제외 → 인기·적합 점수 → 에이전트 선정(근거 URL 필수) → seed catalog·`library_books` queued 적재(개발 DB, 멱등). 런북 [scripts/lcp/sourcing/RUNBOOK.md](../scripts/lcp/sourcing/RUNBOOK.md) · 코드 `apps/web/src/lib/library/sourcing/` · 설계 [proposals/lcp-sourcing-request](./proposals/lcp-sourcing-request.md). DB 권리 게이트 보강(P2)은 측정·SQL 초안만 있고 미적용이다.
+
 **추가 라인 — LCP Story(2026-10-25, 원본 라인은 그대로).** 검증된 원천에서 읽고 싶은 이야기 · 읽을 수 있는 판본(Story Edition ·
 Easy Reader) · 선택적 의미 탐구(Original Bridge · Deep Reading)를 만드는 이야기 중심 판본 라인이다. 원본 도서를 복제하지 않고,
 본문 해시 · 문단/문자 구간 · 정확 인용으로 원문에 결속하며, 판본 · 검수 · 발행 키는 **원천 판본 정체 해시**(본문이 같아도 다른 원천 판본 ·

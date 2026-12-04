@@ -27,7 +27,7 @@ interface GutendexBook {
   id: number
   title: string
   authors: Array<{ name: string; birth_year: number | null; death_year: number | null }>
-  translators: Array<{ name: string }>
+  translators: Array<{ name: string; birth_year?: number | null; death_year?: number | null }>
   subjects: string[]
   bookshelves: string[]
   languages: string[]
@@ -163,6 +163,7 @@ async function fetchFromGutendex(params: FetchBatchParams): Promise<FetchBatchRe
         source_url: `https://www.gutenberg.org/ebooks/${b.id}`,
         published_year: null, // Gutendex 에 published 없음 — 저자 사망 연도로 대체 가능
         word_count: null,
+        translators: (b.translators ?? []).map((t) => ({ name: t.name, death_year: t.death_year ?? null })),
       }
     })
 

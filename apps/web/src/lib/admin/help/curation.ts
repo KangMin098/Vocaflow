@@ -159,6 +159,12 @@ export const LCP_HELP: HelpRegistry = {
           ],
           procedure: [
             {
+              title: '말로 주문하는 소싱 요청(새 책 확보)',
+              detail:
+                '/book-source <주문>(Codex 는 book-source 스킬) — 런북 scripts/lcp/sourcing/RUNBOOK.md. 에이전트가 주문을 요청 명세로 옮겨 출력한 뒤 pnpm dlx tsx scripts/lcp/sourcing/request.mjs plan(외부 GET·DB 읽기만, candidates.json 이 있으면 건너뜀 — 재실행 안전) → 에이전트가 상위 후보를 읽고 selection.json(이유·저자 사망연도 근거 URL·차점작·순위 뒤집기 사유) → commit(기본 dry-run, --commit 일 때만 seed catalog·library_books queued 적재, 같은 선정 재실행은 신규 0) → process 또는 reprocess-book.mjs 로 처리 → status. 적재는 개발 DB 에서만 된다.',
+              done: 'status 에서 넣은 책이 ready/published 인지, 실패면 status_message 를 본다. 고른 책·권리 근거·탈락 사유는 작업 폴더 report.md 에 남는다.',
+            },
+            {
               title: '책별로 읽고 싶어지는 표지 제작',
               detail: 'node scripts/lcp/book-cover-drain.mjs export → status → next [book_id]. 발행 도서 전량과 검토·처리 중 도서를 읽어 개별 요청을 만든다(DB 쓰기 없음). 장르·유형·줄거리·연령에 맞는 호기심을 설계하고 내장 image_gen으로 권당 2:3 표지를 생성한다. 고전의 내용은 보존하되 고전 제본·회화풍을 반복하지 않고 사진·그래픽·콜라주·3D·일러스트와 구도·색감·타이포를 다르게 선택한다. 매체 이름만 바꾸고 그림이 비슷한 경우도 다시 설계한다.',
               done: '원본과 160px 썸네일에서 내용 일치·현대성·선택 매력·다른 책과의 구별·제목/저자 정확성을 직접 확인한다. 생성이나 검수가 안 된 책은 대기로 남긴다.',

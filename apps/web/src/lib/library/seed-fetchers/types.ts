@@ -89,6 +89,8 @@ export interface SeedRow {
   /** 소스가 신뢰 가능한 난이도 신호를 fetch 시점에 제공할 때만 (StoryWeaver 레벨 등).
    *  대부분 소스는 미설정 → 큐레이션/analyze 단계에서 채움 (coverage 가 SSoT). */
   est_v_level?: number | null
+  /** Gutendex 만 — 번역자(권리 판정용). library_seed_catalog 열이 아니므로 upsert 전 제거된다. */
+  translators?: Array<{ name: string; death_year: number | null }>
 }
 
 export interface FetchBatchResult {
