@@ -1,0 +1,1121 @@
+{
+  "chunk": 5,
+  "exported_at": "2026-12-04T02:24:12.520Z",
+  "groups": [
+    {
+      "author": "Miguel de Cervantes Saavedra",
+      "books": [
+        {
+          "id": "a099f749-0bab-4f76-a6fe-da98dae9044f",
+          "title": "Don Quixote",
+          "status": "published",
+          "source": "standard_ebooks",
+          "source_id": "miguel-de-cervantes-saavedra/don-quixote/john-ormsby",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug",
+            "known_non_english_author"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "john-ormsby",
+              "name": "John Ormsby"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "Niccolò Machiavelli",
+      "books": [
+        {
+          "id": "7471d3e4-e64d-4b79-82f6-d0c5b92516a4",
+          "title": "Discourses on Livy",
+          "status": "ready",
+          "source": "standard_ebooks",
+          "source_id": "niccolo-machiavelli/discourses-on-livy/ninian-hill-thomson",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug",
+            "known_non_english_author"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "ninian-hill-thomson",
+              "name": "Ninian Hill Thomson"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "Nikolai Gogol",
+      "books": [
+        {
+          "id": "04fda0cd-99b3-40ed-993c-704fdc023565",
+          "title": "Dead Souls",
+          "status": "published",
+          "source": "standard_ebooks",
+          "source_id": "nikolai-gogol/dead-souls/c-j-hogarth",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug",
+            "known_non_english_author"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "c-j-hogarth",
+              "name": "C. J. Hogarth"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "Noah Brooks",
+      "books": [
+        {
+          "id": "cb94fae5-c12c-481b-905b-5ec09330274b",
+          "title": "Our Baseball Club and How It Won the Championship",
+          "status": "published",
+          "source": "standard_ebooks",
+          "source_id": "noah-brooks/our-baseball-club-and-how-it-won-the-championship",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Norbert Jacques",
+      "books": [
+        {
+          "id": "ed25f0d5-9fe1-4b6a-b043-9567416dbfe3",
+          "title": "Dr. Mabuse, the Gambler",
+          "status": "ready",
+          "source": "standard_ebooks",
+          "source_id": "norbert-jacques/dr-mabuse-the-gambler/lilian-a-clare",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "lilian-a-clare",
+              "name": "Lilian A. Clare"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "O. Henry",
+      "books": [
+        {
+          "id": "35fba768-22df-4bb2-8595-17c72974dedd",
+          "title": "Short Fiction",
+          "status": "ready",
+          "source": "standard_ebooks",
+          "source_id": "o-henry/short-fiction",
+          "license": "U.S. Public Domain",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Okakura Kakuzō",
+      "books": [
+        {
+          "id": "5bc9cfa1-3618-433a-a0b7-060b2cd33ba3",
+          "title": "The Book of Tea",
+          "status": "published",
+          "source": "standard_ebooks",
+          "source_id": "okakura-kakuzo/the-book-of-tea",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Oscar Wilde",
+      "books": [
+        {
+          "id": "282428c2-d520-41a1-b558-ad6d92128ffe",
+          "title": "An Ideal Husband",
+          "status": "published",
+          "source": "standard_ebooks",
+          "source_id": "oscar-wilde/an-ideal-husband",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "368b7861-48b9-478d-b15e-7e8236e364b2",
+          "title": "Children’s Stories",
+          "status": "published",
+          "source": "standard_ebooks",
+          "source_id": "oscar-wilde/childrens-stories",
+          "license": "U.S. Public Domain",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "638b6926-5703-44c2-b937-a939665211fa",
+          "title": "A Woman of No Importance",
+          "status": "published",
+          "source": "standard_ebooks",
+          "source_id": "oscar-wilde/a-woman-of-no-importance",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "9d9fd5f3-3589-4664-8f0f-5b33fbe26ec3",
+          "title": "Lord Arthur Savile’s Crime and Other Stories",
+          "status": "published",
+          "source": "standard_ebooks",
+          "source_id": "oscar-wilde/lord-arthur-saviles-crime-and-other-stories",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Ovid",
+      "books": [
+        {
+          "id": "fa1bdfa3-dd9d-4bcb-ab1f-4f3e8db15483",
+          "title": "Metamorphoses",
+          "status": "ready",
+          "source": "standard_ebooks",
+          "source_id": "ovid/metamorphoses/various-translators",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug",
+            "known_non_english_author"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "various-translators",
+              "name": "Various Translators"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "P. G. Wodehouse",
+      "books": [
+        {
+          "id": "0b84a368-4ab4-418a-b959-a399e6c9108c",
+          "title": "Mike",
+          "status": "published",
+          "source": "standard_ebooks",
+          "source_id": "p-g-wodehouse/mike",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "2c764be0-0e74-45ed-9614-72877b439051",
+          "title": "School Stories",
+          "status": "ready",
+          "source": "standard_ebooks",
+          "source_id": "p-g-wodehouse/school-stories",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "30b2ed2b-3987-4b31-8502-fc3ecd5348a1",
+          "title": "The Head of Kay’s",
+          "status": "published",
+          "source": "standard_ebooks",
+          "source_id": "p-g-wodehouse/the-head-of-kays",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "4bd27f9a-b4c5-417b-8cff-50decb629cba",
+          "title": "The White Feather",
+          "status": "published",
+          "source": "standard_ebooks",
+          "source_id": "p-g-wodehouse/the-white-feather",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "54aa54a8-2715-4ca3-879a-f75e9ba062c1",
+          "title": "The Pothunters",
+          "status": "published",
+          "source": "standard_ebooks",
+          "source_id": "p-g-wodehouse/the-pothunters",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "b6a31b69-49e4-4aed-8d67-1f4964863279",
+          "title": "Piccadilly Jim",
+          "status": "published",
+          "source": "standard_ebooks",
+          "source_id": "p-g-wodehouse/piccadilly-jim",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "bf25b906-a1d6-4d9f-830a-ce7277f83562",
+          "title": "Psmith in the City",
+          "status": "published",
+          "source": "standard_ebooks",
+          "source_id": "p-g-wodehouse/psmith-in-the-city",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "f097eefd-5679-41a8-91e4-a5c175c181aa",
+          "title": "The Gold Bat",
+          "status": "archived",
+          "source": "standard_ebooks",
+          "source_id": "p-g-wodehouse/the-gold-bat",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Pedro Carolino",
+      "books": [
+        {
+          "id": "e39f9284-589f-4db7-b40f-afcb76170889",
+          "title": "English as She Is Spoke",
+          "status": "published",
+          "source": "standard_ebooks",
+          "source_id": "pedro-carolino_jose-da-fonseca/english-as-she-is-spoke",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Philip Francis Nowlan",
+      "books": [
+        {
+          "id": "9250d905-d9da-4d3d-8e9f-1d51ae29a911",
+          "title": "Armageddon 2419 A.D.",
+          "status": "published",
+          "source": "standard_ebooks",
+          "source_id": "philip-francis-nowlan/armageddon-2419-a-d",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Philip James Bailey",
+      "books": [
+        {
+          "id": "efd37d46-e1a8-43d3-82c3-e7334cba4abf",
+          "title": "Festus",
+          "status": "published",
+          "source": "standard_ebooks",
+          "source_id": "philip-james-bailey/festus",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Philip K. Dick",
+      "books": [
+        {
+          "id": "ffa757c8-237c-4284-9380-ea744a301f11",
+          "title": "Short Fiction",
+          "status": "published",
+          "source": "standard_ebooks",
+          "source_id": "philip-k-dick/short-fiction",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Pierre Choderlos de Laclos",
+      "books": [
+        {
+          "id": "73dbddad-7df3-4cb5-a82d-79cc12ff41f8",
+          "title": "Dangerous Liaisons",
+          "status": "archived",
+          "source": "standard_ebooks",
+          "source_id": "pierre-choderlos-de-laclos/dangerous-liaisons/thomas-moore",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "thomas-moore",
+              "name": "Thomas Moore"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "Plato",
+      "books": [
+        {
+          "id": "352a5808-8ec3-4011-aa86-fffacfe20e0d",
+          "title": "Dialogues",
+          "status": "published",
+          "source": "standard_ebooks",
+          "source_id": "plato/dialogues/benjamin-jowett",
+          "license": "U.S. Public Domain",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug",
+            "known_non_english_author"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "benjamin-jowett",
+              "name": "Benjamin Jowett"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "R. H. Tawney",
+      "books": [
+        {
+          "id": "2eb33b1f-2af0-47d8-9c7d-c12d73a6c636",
+          "title": "Religion and the Rise of Capitalism",
+          "status": "published",
+          "source": "standard_ebooks",
+          "source_id": "r-h-tawney/religion-and-the-rise-of-capitalism",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Radclyffe Hall",
+      "books": [
+        {
+          "id": "88b6fa4e-e7aa-4886-8557-c55da9a8843b",
+          "title": "Adam’s Breed",
+          "status": "ready",
+          "source": "standard_ebooks",
+          "source_id": "radclyffe-hall/adams-breed",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Rafael Sabatini",
+      "books": [
+        {
+          "id": "1423cf00-8b2b-4799-a705-482cb42ed163",
+          "title": "Captain Blood",
+          "status": "ready",
+          "source": "standard_ebooks",
+          "source_id": "rafael-sabatini/captain-blood",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "5b915212-5529-45f7-913c-361bb286d736",
+          "title": "Bellarion the Fortunate",
+          "status": "archived",
+          "source": "standard_ebooks",
+          "source_id": "rafael-sabatini/bellarion-the-fortunate",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "René Descartes",
+      "books": [
+        {
+          "id": "123508b4-b804-452d-8c70-7d54e263a528",
+          "title": "Philosophical Works",
+          "status": "published",
+          "source": "standard_ebooks",
+          "source_id": "rene-descartes/philosophical-works/john-veitch",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "john-veitch",
+              "name": "John Veitch"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "Richard Henry Dana Jr.",
+      "books": [
+        {
+          "id": "7ba3b85d-2721-4c85-9a36-566e3118940c",
+          "title": "Two Years Before the Mast",
+          "status": "ready",
+          "source": "standard_ebooks",
+          "source_id": "richard-henry-dana-jr/two-years-before-the-mast",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Richard Jefferies",
+      "books": [
+        {
+          "id": "1502254d-d3f8-4710-bd3a-bcf20125f9e4",
+          "title": "Greene Ferne Farm",
+          "status": "archived",
+          "source": "standard_ebooks",
+          "source_id": "richard-jefferies/greene-ferne-farm",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "43b45f45-b92b-408c-8ade-821911167584",
+          "title": "Amaryllis at the Fair",
+          "status": "published",
+          "source": "standard_ebooks",
+          "source_id": "richard-jefferies/amaryllis-at-the-fair",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "481d2587-f8f3-46b2-b2da-0eef39d1cd7c",
+          "title": "After London",
+          "status": "published",
+          "source": "standard_ebooks",
+          "source_id": "richard-jefferies/after-london",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Richmal Crompton",
+      "books": [
+        {
+          "id": "00b85deb-58bf-4081-a421-d9ea062deadc",
+          "title": "Just William",
+          "status": "archived",
+          "source": "standard_ebooks",
+          "source_id": "richmal-crompton/just-william",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Robert Derby Holmes",
+      "books": [
+        {
+          "id": "2e5a72b8-c681-4ceb-882a-f9915bf04e19",
+          "title": "A Yankee in the Trenches",
+          "status": "published",
+          "source": "standard_ebooks",
+          "source_id": "robert-derby-holmes/a-yankee-in-the-trenches",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Robert Louis Stevenson",
+      "books": [
+        {
+          "id": "a545d48b-7ce5-49c1-8ea1-f1f61e33595e",
+          "title": "Treasure Island",
+          "status": "published",
+          "source": "standard_ebooks",
+          "source_id": "robert-louis-stevenson/treasure-island",
+          "license": "U.S. Public Domain",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Robert Sheckley",
+      "books": [
+        {
+          "id": "14be9f44-5c00-4396-bd9a-9f7b107e67e5",
+          "title": "Short Fiction",
+          "status": "published",
+          "source": "standard_ebooks",
+          "source_id": "robert-sheckley/short-fiction",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Romain Rolland",
+      "books": [
+        {
+          "id": "9ac61d48-d8f1-40fd-b558-78c67de7ab47",
+          "title": "Clerambault",
+          "status": "archived",
+          "source": "standard_ebooks",
+          "source_id": "romain-rolland/clerambault/katherine-miller",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "katherine-miller",
+              "name": "Katherine Miller"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "Ronald A. Knox",
+      "books": [
+        {
+          "id": "67855030-79a4-48e3-93d5-5bacbd4cd96f",
+          "title": "The Viaduct Murder",
+          "status": "published",
+          "source": "standard_ebooks",
+          "source_id": "ronald-a-knox/the-viaduct-murder",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Roswitha of Gandersheim",
+      "books": [
+        {
+          "id": "224b291c-3c6f-4e8d-8892-25d822d92cc8",
+          "title": "Plays",
+          "status": "ready",
+          "source": "standard_ebooks",
+          "source_id": "roswitha-of-gandersheim/plays/christopher-st-john",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "christopher-st-john",
+              "name": "Christopher St John"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "Rudyard Kipling",
+      "books": [
+        {
+          "id": "c2e53cc1-95fa-431e-a61f-96410d7e0490",
+          "title": "Just So Stories",
+          "status": "published",
+          "source": "standard_ebooks",
+          "source_id": "rudyard-kipling/just-so-stories",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "c6a06f99-8ebb-46f4-8896-528faa37d7f2",
+          "title": "The Jungle Book",
+          "status": "published",
+          "source": "standard_ebooks",
+          "source_id": "rudyard-kipling/the-jungle-book",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Samuel Butler",
+      "books": [
+        {
+          "id": "7a00e2a6-0e13-4234-b020-a9ee74ab2eb7",
+          "title": "The Way of All Flesh",
+          "status": "published",
+          "source": "standard_ebooks",
+          "source_id": "samuel-butler/the-way-of-all-flesh",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "8c7da9a0-91fd-437e-b987-c4a9360ff006",
+          "title": "Erewhon",
+          "status": "published",
+          "source": "standard_ebooks",
+          "source_id": "samuel-butler/erewhon",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "c2d8520c-e24c-4ec1-a154-190dfda04bc2",
+          "title": "Erewhon Revisited",
+          "status": "archived",
+          "source": "standard_ebooks",
+          "source_id": "samuel-butler/erewhon-revisited",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "ccffa80f-3ba9-427d-9b75-54d400c8be27",
+          "title": "Hudibras",
+          "status": "published",
+          "source": "standard_ebooks",
+          "source_id": "samuel-butler-1612-1680/hudibras",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Samuel Pepys",
+      "books": [
+        {
+          "id": "847e4032-e075-4dd1-8762-b7df17e8fb9d",
+          "title": "The Diary",
+          "status": "ready",
+          "source": "standard_ebooks",
+          "source_id": "samuel-pepys/the-diary",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Samuel Richardson",
+      "books": [
+        {
+          "id": "dfa8b6a3-59f1-46ea-b268-dd8ab1ec1cf0",
+          "title": "Clarissa",
+          "status": "ready",
+          "source": "standard_ebooks",
+          "source_id": "samuel-richardson/clarissa",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Selma Lagerlöf",
+      "books": [
+        {
+          "id": "67e71a54-7fd0-4b59-af09-36f12b6adbb6",
+          "title": "The Wonderful Adventures of Nils",
+          "status": "published",
+          "source": "standard_ebooks",
+          "source_id": "selma-lagerlof/the-wonderful-adventures-of-nils/velma-swanston-howard",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug",
+            "known_non_english_author"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "velma-swanston-howard",
+              "name": "Velma Swanston Howard"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "Seneca",
+      "books": [
+        {
+          "id": "ba3267f4-744c-49d5-9dec-2fdb7522190a",
+          "title": "Dialogues",
+          "status": "ready",
+          "source": "standard_ebooks",
+          "source_id": "seneca/dialogues/aubrey-stewart",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "aubrey-stewart",
+              "name": "Aubrey Stewart"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "Sinclair Lewis",
+      "books": [
+        {
+          "id": "6d2ea265-0f67-4947-b3bb-4d24c7771ead",
+          "title": "Babbitt",
+          "status": "archived",
+          "source": "standard_ebooks",
+          "source_id": "sinclair-lewis/babbitt",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "ed7b654e-c023-445e-8c61-f33c9933a1a8",
+          "title": "Arrowsmith",
+          "status": "published",
+          "source": "standard_ebooks",
+          "source_id": "sinclair-lewis/arrowsmith",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Sophocles",
+      "books": [
+        {
+          "id": "15629fdd-bef9-4105-b98b-6ef5ef3e6823",
+          "title": "Antigone",
+          "status": "ready",
+          "source": "standard_ebooks",
+          "source_id": "sophocles/antigone/francis-storr",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug",
+            "known_non_english_author"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "francis-storr",
+              "name": "Francis Storr"
+            }
+          ]
+        },
+        {
+          "id": "a486f651-3b67-40a9-80ae-de1eded4b4aa",
+          "title": "Electra",
+          "status": "ready",
+          "source": "standard_ebooks",
+          "source_id": "sophocles/electra/francis-storr",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug",
+            "known_non_english_author"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "francis-storr",
+              "name": "Francis Storr"
+            }
+          ]
+        },
+        {
+          "id": "b3050408-baff-4ef9-bfcd-071ff2b54302",
+          "title": "Philoctetes",
+          "status": "ready",
+          "source": "standard_ebooks",
+          "source_id": "sophocles/philoctetes/francis-storr",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug",
+            "known_non_english_author"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "francis-storr",
+              "name": "Francis Storr"
+            }
+          ]
+        },
+        {
+          "id": "eed0511e-2a28-416a-b7d9-9149fc904716",
+          "title": "Ajax",
+          "status": "ready",
+          "source": "standard_ebooks",
+          "source_id": "sophocles/ajax/francis-storr",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug",
+            "known_non_english_author"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "francis-storr",
+              "name": "Francis Storr"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "Stephen Crane",
+      "books": [
+        {
+          "id": "cf378fd3-0106-4767-b53a-eb982c8e96d9",
+          "title": "The Red Badge of Courage",
+          "status": "published",
+          "source": "standard_ebooks",
+          "source_id": "stephen-crane/the-red-badge-of-courage",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "T. S. Eliot",
+      "books": [
+        {
+          "id": "c3635bba-4705-4791-a046-e017696fbbfc",
+          "title": "Poetry",
+          "status": "published",
+          "source": "standard_ebooks",
+          "source_id": "t-s-eliot/poetry",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Theodore Dreiser",
+      "books": [
+        {
+          "id": "46ee6f53-c4a4-44e4-aa3e-1a4c31d35b16",
+          "title": "An American Tragedy",
+          "status": "ready",
+          "source": "standard_ebooks",
+          "source_id": "theodore-dreiser/an-american-tragedy",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    }
+  ]
+}

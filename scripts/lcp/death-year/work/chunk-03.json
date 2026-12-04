@@ -1,0 +1,1136 @@
+{
+  "chunk": 3,
+  "exported_at": "2026-12-04T02:24:12.518Z",
+  "groups": [
+    {
+      "author": "Fyodor Dostoevsky",
+      "books": [
+        {
+          "id": "1983fc74-31cb-4fb9-a997-ec3fdd2a8477",
+          "title": "The Gambler",
+          "status": "published",
+          "source": "standard_ebooks",
+          "source_id": "fyodor-dostoevsky/the-gambler/c-j-hogarth",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug",
+            "known_non_english_author"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "c-j-hogarth",
+              "name": "C. J. Hogarth"
+            }
+          ]
+        },
+        {
+          "id": "78d8ad7d-90c1-4179-821c-dddcf19eea14",
+          "title": "Crime and Punishment",
+          "status": "archived",
+          "source": "standard_ebooks",
+          "source_id": "fyodor-dostoevsky/crime-and-punishment/constance-garnett",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug",
+            "known_non_english_author"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "constance-garnett",
+              "name": "Constance Garnett"
+            }
+          ]
+        },
+        {
+          "id": "aed79ac7-8f2f-4a52-affe-ed1d8b99a670",
+          "title": "Notes from Underground",
+          "status": "archived",
+          "source": "standard_ebooks",
+          "source_id": "fyodor-dostoevsky/notes-from-underground/constance-garnett",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug",
+            "known_non_english_author"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "constance-garnett",
+              "name": "Constance Garnett"
+            }
+          ]
+        },
+        {
+          "id": "eabd6960-4729-47f3-a667-24661a868aa1",
+          "title": "Demons",
+          "status": "archived",
+          "source": "standard_ebooks",
+          "source_id": "fyodor-dostoevsky/demons/constance-garnett",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug",
+            "known_non_english_author"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "constance-garnett",
+              "name": "Constance Garnett"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "G. A. Henty",
+      "books": [
+        {
+          "id": "3da7cd6f-aede-4015-a72f-c42f7653747a",
+          "title": "Beric the Briton",
+          "status": "archived",
+          "source": "standard_ebooks",
+          "source_id": "g-a-henty/beric-the-briton",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "G. D. H. Cole",
+      "books": [
+        {
+          "id": "4d72907f-5713-4428-90f3-3ae8b0fa2fb3",
+          "title": "The Brooklyn Murders",
+          "status": "published",
+          "source": "standard_ebooks",
+          "source_id": "g-d-h-cole/the-brooklyn-murders",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "G. E. Moore",
+      "books": [
+        {
+          "id": "feeb01ca-993a-4729-a8d1-de92b150f714",
+          "title": "Principia Ethica",
+          "status": "published",
+          "source": "standard_ebooks",
+          "source_id": "g-e-moore/principia-ethica",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "G. K. Chesterton",
+      "books": [
+        {
+          "id": "392772de-139e-41de-bd8d-aaac0b5a4304",
+          "title": "The Wisdom of Father Brown",
+          "status": "published",
+          "source": "standard_ebooks",
+          "source_id": "g-k-chesterton/the-wisdom-of-father-brown",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Geoffrey Chaucer",
+      "books": [
+        {
+          "id": "aadec52d-4f7f-4bea-ab94-65271a00c161",
+          "title": "The Canterbury Tales",
+          "status": "published",
+          "source": "standard_ebooks",
+          "source_id": "geoffrey-chaucer/the-canterbury-tales",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "George Bernard Shaw",
+      "books": [
+        {
+          "id": "60aa68d7-f3ff-4f94-b73a-dc4e5e776b16",
+          "title": "Pygmalion",
+          "status": "archived",
+          "source": "standard_ebooks",
+          "source_id": "george-bernard-shaw/pygmalion",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "George Eliot",
+      "books": [
+        {
+          "id": "7ba57084-6168-4119-8444-b390c2d0df3b",
+          "title": "Daniel Deronda",
+          "status": "archived",
+          "source": "standard_ebooks",
+          "source_id": "george-eliot/daniel-deronda",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "ddde97fa-6653-479d-b0c7-44f6f5730444",
+          "title": "The Mill on the Floss",
+          "status": "published",
+          "source": "standard_ebooks",
+          "source_id": "george-eliot/the-mill-on-the-floss",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "George MacDonald",
+      "books": [
+        {
+          "id": "28d8bbb3-b5e8-4c31-921c-f94f50712322",
+          "title": "Unspoken Sermons",
+          "status": "published",
+          "source": "standard_ebooks",
+          "source_id": "george-macdonald/unspoken-sermons",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "3714c827-0cef-48c7-b503-88cf9f409b60",
+          "title": "The Princess and the Goblin",
+          "status": "published",
+          "source": "standard_ebooks",
+          "source_id": "george-macdonald/the-princess-and-the-goblin",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "377e188e-c8e7-4c55-9ce8-5eb31ec124dd",
+          "title": "Lilith",
+          "status": "published",
+          "source": "standard_ebooks",
+          "source_id": "george-macdonald/lilith",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "f06aaf4e-0fd4-4623-986a-5bdc525253e6",
+          "title": "At the Back of the North Wind",
+          "status": "archived",
+          "source": "standard_ebooks",
+          "source_id": "george-macdonald/at-the-back-of-the-north-wind",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "George Schuyler",
+      "books": [
+        {
+          "id": "e757ae82-afa1-48f9-83e2-f7598370d53e",
+          "title": "Black No More",
+          "status": "published",
+          "source": "standard_ebooks",
+          "source_id": "george-schuyler/black-no-more",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Georgette Heyer",
+      "books": [
+        {
+          "id": "20dbade1-57e1-484b-8c0f-637fc269446d",
+          "title": "Beauvallet",
+          "status": "archived",
+          "source": "standard_ebooks",
+          "source_id": "georgette-heyer/beauvallet",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Giovanni Boccaccio",
+      "books": [
+        {
+          "id": "1374500f-cc2f-4459-a6cb-ff270e6c97cb",
+          "title": "The Decameron",
+          "status": "published",
+          "source": "standard_ebooks",
+          "source_id": "giovanni-boccaccio/the-decameron/john-payne",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug",
+            "known_non_english_author"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "john-payne",
+              "name": "John Payne"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "Grazia Deledda",
+      "books": [
+        {
+          "id": "e478cc59-6ee8-4fdf-af0a-470faeaf3350",
+          "title": "After the Divorce",
+          "status": "ready",
+          "source": "standard_ebooks",
+          "source_id": "grazia-deledda/after-the-divorce/maria-hornor-lansdale",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "maria-hornor-lansdale",
+              "name": "Maria Hornor Lansdale"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "Guy de Maupassant",
+      "books": [
+        {
+          "id": "763aef11-556c-4fb8-9037-007f2a91fe28",
+          "title": "Bel Ami",
+          "status": "archived",
+          "source": "standard_ebooks",
+          "source_id": "guy-de-maupassant/bel-ami/vizetelly-and-company",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug",
+            "known_non_english_author"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "vizetelly-and-company",
+              "name": "Vizetelly And Company"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "H. Beam Piper",
+      "books": [
+        {
+          "id": "72197c33-419b-4594-83d9-ea3b5bd1a831",
+          "title": "Four-Day Planet",
+          "status": "published",
+          "source": "standard_ebooks",
+          "source_id": "h-beam-piper/four-day-planet",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "87f1e42e-dc83-4b15-87a4-6d21095a62f4",
+          "title": "Little Fuzzy",
+          "status": "published",
+          "source": "standard_ebooks",
+          "source_id": "h-beam-piper/little-fuzzy",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "H. C. Bailey",
+      "books": [
+        {
+          "id": "6fc4e150-db3c-48f3-b223-dba51975e6b8",
+          "title": "Call Mr. Fortune",
+          "status": "published",
+          "source": "standard_ebooks",
+          "source_id": "h-c-bailey/call-mr-fortune",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "H. G. Wells",
+      "books": [
+        {
+          "id": "3c6ba094-65ec-42e1-993a-f9bcd33e1bae",
+          "title": "The Island of Doctor Moreau",
+          "status": "published",
+          "source": "standard_ebooks",
+          "source_id": "h-g-wells/the-island-of-doctor-moreau",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "a769194b-9d7e-4e47-bb6a-083d71e05c0f",
+          "title": "Tono-Bungay",
+          "status": "published",
+          "source": "standard_ebooks",
+          "source_id": "h-g-wells/tono-bungay",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "H. M. Tomlinson",
+      "books": [
+        {
+          "id": "e6f13cae-af14-4906-b57f-47cd39fb681d",
+          "title": "Gallions Reach",
+          "status": "published",
+          "source": "standard_ebooks",
+          "source_id": "h-m-tomlinson/gallions-reach",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "H. P. Lovecraft",
+      "books": [
+        {
+          "id": "71666904-c082-4a62-9a67-b8824044fff7",
+          "title": "At the Mountains of Madness",
+          "status": "ready",
+          "source": "standard_ebooks",
+          "source_id": "h-p-lovecraft/at-the-mountains-of-madness",
+          "license": "U.S. Public Domain",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "H. Rider Haggard",
+      "books": [
+        {
+          "id": "28179095-5a2e-4284-a8c1-22eecca9f96e",
+          "title": "Allan Quatermain Stories",
+          "status": "published",
+          "source": "standard_ebooks",
+          "source_id": "h-rider-haggard/allan-quatermain-stories",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "f8e61712-8647-4ef6-bf59-cf25ec3d20b6",
+          "title": "Allan Quatermain",
+          "status": "published",
+          "source": "standard_ebooks",
+          "source_id": "h-rider-haggard/allan-quatermain",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Hans Jakob Christoffel von Grimmelshausen",
+      "books": [
+        {
+          "id": "e9b6c98d-93ea-4333-8fd3-c1299ec8b5db",
+          "title": "The Adventurous Simplicissimus",
+          "status": "ready",
+          "source": "standard_ebooks",
+          "source_id": "hans-jakob-christoffel-von-grimmelshausen/the-adventurous-simplicissimus/alfred-thomas-scrope-goodrick",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "alfred-thomas-scrope-goodrick",
+              "name": "Alfred Thomas Scrope Goodrick"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "Henrik Ibsen",
+      "books": [
+        {
+          "id": "6793b6b7-3382-4a58-b97f-dce06fa661d0",
+          "title": "Ghosts",
+          "status": "archived",
+          "source": "standard_ebooks",
+          "source_id": "henrik-ibsen/ghosts/william-archer",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug",
+            "known_non_english_author"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "william-archer",
+              "name": "William Archer"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "Henry Blake Fuller",
+      "books": [
+        {
+          "id": "028bc1d8-2efa-4e12-b4ea-d643e226391f",
+          "title": "Bertram Cope’s Year",
+          "status": "archived",
+          "source": "standard_ebooks",
+          "source_id": "henry-blake-fuller/bertram-copes-year",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Henry David Thoreau",
+      "books": [
+        {
+          "id": "97df0d13-a99f-463b-b613-75b2c241b3a2",
+          "title": "A Week on the Concord and Merrimack Rivers",
+          "status": "published",
+          "source": "standard_ebooks",
+          "source_id": "henry-david-thoreau/a-week-on-the-concord-and-merrimack-rivers",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Henry George",
+      "books": [
+        {
+          "id": "6fa18224-5493-40c3-8769-64f11f95dd59",
+          "title": "Progress and Poverty",
+          "status": "published",
+          "source": "standard_ebooks",
+          "source_id": "henry-george/progress-and-poverty",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Henry James",
+      "books": [
+        {
+          "id": "b57f77d1-2c8c-4f16-b159-15c4aaebbbf7",
+          "title": "The Ambassadors",
+          "status": "archived",
+          "source": "standard_ebooks",
+          "source_id": "henry-james/the-ambassadors",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "e361a0ba-dde7-4016-afc8-2e616f7da7a4",
+          "title": "The Golden Bowl",
+          "status": "published",
+          "source": "standard_ebooks",
+          "source_id": "henry-james/the-golden-bowl",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "f7a454d4-7332-45e5-8345-82d3ae74e8b3",
+          "title": "The Wings of the Dove",
+          "status": "archived",
+          "source": "standard_ebooks",
+          "source_id": "henry-james/the-wings-of-the-dove",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Henryk Sienkiewicz",
+      "books": [
+        {
+          "id": "2d00d34f-b0a0-4d37-9daf-59f5954719c1",
+          "title": "Quo Vadis",
+          "status": "published",
+          "source": "standard_ebooks",
+          "source_id": "henryk-sienkiewicz/quo-vadis/jeremiah-curtin",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug",
+            "known_non_english_author"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "jeremiah-curtin",
+              "name": "Jeremiah Curtin"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "Homer",
+      "books": [
+        {
+          "id": "081c63b7-c6f4-4c77-bf4f-fd55b08a734e",
+          "title": "The Odyssey",
+          "status": "published",
+          "source": "standard_ebooks",
+          "source_id": "homer/the-odyssey/william-cullen-bryant",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug",
+            "known_non_english_author"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "william-cullen-bryant",
+              "name": "William Cullen Bryant"
+            }
+          ]
+        },
+        {
+          "id": "8d3e7921-9ab0-4547-bc80-35132ca72ed4",
+          "title": "The Iliad",
+          "status": "archived",
+          "source": "standard_ebooks",
+          "source_id": "homer/the-iliad/william-cullen-bryant",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug",
+            "known_non_english_author"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "william-cullen-bryant",
+              "name": "William Cullen Bryant"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "Honoré de Balzac",
+      "books": [
+        {
+          "id": "1caae460-89ae-428a-a53f-20a1f4b50e79",
+          "title": "Lost Illusions",
+          "status": "published",
+          "source": "standard_ebooks",
+          "source_id": "honore-de-balzac/lost-illusions/ellen-marriage",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug",
+            "known_non_english_author"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "ellen-marriage",
+              "name": "Ellen Marriage"
+            }
+          ]
+        },
+        {
+          "id": "80280c3d-0c4c-4ca1-a5a9-bb2a774d7a88",
+          "title": "Béatrix",
+          "status": "archived",
+          "source": "standard_ebooks",
+          "source_id": "honore-de-balzac/beatrix/james-waring",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug",
+            "known_non_english_author"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "james-waring",
+              "name": "James Waring"
+            }
+          ]
+        },
+        {
+          "id": "982c2302-6d0f-430b-b4e8-625e3f54f5e4",
+          "title": "Albert Savarus",
+          "status": "published",
+          "source": "standard_ebooks",
+          "source_id": "honore-de-balzac/albert-savarus/ellen-marriage",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug",
+            "known_non_english_author"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "ellen-marriage",
+              "name": "Ellen Marriage"
+            }
+          ]
+        },
+        {
+          "id": "f876ceb6-a9cf-4826-98f2-86674122a3c9",
+          "title": "A Woman of Thirty",
+          "status": "published",
+          "source": "standard_ebooks",
+          "source_id": "honore-de-balzac/a-woman-of-thirty/ellen-marriage",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug",
+            "known_non_english_author"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "ellen-marriage",
+              "name": "Ellen Marriage"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "Hope Mirrlees",
+      "books": [
+        {
+          "id": "49009238-de3b-4e43-98fe-4c4e45efda47",
+          "title": "Lud-in-the-Mist",
+          "status": "published",
+          "source": "standard_ebooks",
+          "source_id": "hope-mirrlees/lud-in-the-mist",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Horatio Alger Jr.",
+      "books": [
+        {
+          "id": "4f9493fa-5ad2-4b9f-a76d-33aa02c3f71b",
+          "title": "Ragged Dick",
+          "status": "published",
+          "source": "standard_ebooks",
+          "source_id": "horatio-alger-jr/ragged-dick",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Hugh Lofting",
+      "books": [
+        {
+          "id": "0a98bd58-97e0-415a-914a-efc11f30779c",
+          "title": "The Voyages of Doctor Dolittle",
+          "status": "ready",
+          "source": "standard_ebooks",
+          "source_id": "hugh-lofting/the-voyages-of-doctor-dolittle",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "da5e98f7-cf63-4b62-b35c-cf892293d08d",
+          "title": "The Story of Doctor Dolittle",
+          "status": "published",
+          "source": "standard_ebooks",
+          "source_id": "hugh-lofting/the-story-of-doctor-dolittle",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Ivan Bunin",
+      "books": [
+        {
+          "id": "af9a93ce-928c-41bb-ab64-9f0ab22473a3",
+          "title": "Short Fiction",
+          "status": "ready",
+          "source": "standard_ebooks",
+          "source_id": "ivan-bunin/short-fiction/various-translators",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "various-translators",
+              "name": "Various Translators"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "Ivan Turgenev",
+      "books": [
+        {
+          "id": "27de7a35-f911-462f-ac94-2961918a1750",
+          "title": "Fathers and Children",
+          "status": "ready",
+          "source": "standard_ebooks",
+          "source_id": "ivan-turgenev/fathers-and-children/constance-garnett",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug",
+            "known_non_english_author"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "constance-garnett",
+              "name": "Constance Garnett"
+            }
+          ]
+        },
+        {
+          "id": "c1506062-318d-44e7-a192-69ff913d441c",
+          "title": "A House of Gentlefolk",
+          "status": "published",
+          "source": "standard_ebooks",
+          "source_id": "ivan-turgenev/a-house-of-gentlefolk/constance-garnett",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug",
+            "known_non_english_author"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "constance-garnett",
+              "name": "Constance Garnett"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "J. J. Connington",
+      "books": [
+        {
+          "id": "0fcce610-bb26-4889-bbf5-3a7c407c6ca0",
+          "title": "Nordenholt’s Million",
+          "status": "archived",
+          "source": "standard_ebooks",
+          "source_id": "j-j-connington/nordenholts-million",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "J. M. Barrie",
+      "books": [
+        {
+          "id": "79dd722e-ed1b-4b8b-a977-cbb4ecc058ee",
+          "title": "Peter and Wendy",
+          "status": "published",
+          "source": "standard_ebooks",
+          "source_id": "j-m-barrie/peter-and-wendy",
+          "license": "U.S. Public Domain",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "J. P. Jacobsen",
+      "books": [
+        {
+          "id": "14c6bc9b-c415-45b1-91a6-dd878320e5ec",
+          "title": "Niels Lyhne",
+          "status": "published",
+          "source": "standard_ebooks",
+          "source_id": "j-p-jacobsen/niels-lyhne/hanna-astrup-larsen",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "hanna-astrup-larsen",
+              "name": "Hanna Astrup Larsen"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "J. Storer Clouston",
+      "books": [
+        {
+          "id": "6f98cfb7-8a8b-40e9-ab3f-803f67b66e15",
+          "title": "The Spy in Black",
+          "status": "published",
+          "source": "standard_ebooks",
+          "source_id": "j-storer-clouston/the-spy-in-black",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "c101c00e-65b4-4806-9104-b3ff9b9d2c1b",
+          "title": "Simon",
+          "status": "published",
+          "source": "standard_ebooks",
+          "source_id": "j-storer-clouston/simon",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "J.-K. Huysmans",
+      "books": [
+        {
+          "id": "150df447-93bd-4725-8dcf-9e75a1684b0b",
+          "title": "Against the Grain",
+          "status": "ready",
+          "source": "standard_ebooks",
+          "source_id": "j-k-huysmans/against-the-grain/groves-michaux",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "groves-michaux",
+              "name": "Groves Michaux"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "Jack London",
+      "books": [
+        {
+          "id": "af66b677-f83c-4b73-b0f0-5bdd79a60e58",
+          "title": "Before Adam",
+          "status": "archived",
+          "source": "standard_ebooks",
+          "source_id": "jack-london/before-adam",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    }
+  ]
+}

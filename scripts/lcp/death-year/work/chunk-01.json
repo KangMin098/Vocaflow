@@ -1,0 +1,1190 @@
+{
+  "chunk": 1,
+  "exported_at": "2026-12-04T02:24:12.512Z",
+  "groups": [
+    {
+      "author": "(null)",
+      "books": [
+        {
+          "id": "0f971e09-d2ca-464a-aadb-ad2a32ba2eda",
+          "title": "Gudrun",
+          "status": "archived",
+          "source": "standard_ebooks",
+          "source_id": "anonymous/gudrun/mary-pickering-nichols",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "mary-pickering-nichols",
+              "name": "Mary Pickering Nichols"
+            }
+          ]
+        },
+        {
+          "id": "9b5ac884-380f-42dd-916d-6505c5865899",
+          "title": "Beowulf",
+          "status": "archived",
+          "source": "standard_ebooks",
+          "source_id": "anonymous/beowulf/john-lesslie-hall",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "john-lesslie-hall",
+              "name": "John Lesslie Hall"
+            }
+          ]
+        },
+        {
+          "id": "a81fc0a5-7c5d-4bab-85cf-f8f3bc91704c",
+          "title": "Barlaam and Ioasaph",
+          "status": "ready",
+          "source": "standard_ebooks",
+          "source_id": "anonymous/barlaam-and-ioasaph/george-ratcliffe-woodward_harold-mattingly",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "george-ratcliffe-woodward",
+              "name": "George Ratcliffe Woodward"
+            },
+            {
+              "slug": "harold-mattingly",
+              "name": "Harold Mattingly"
+            }
+          ]
+        },
+        {
+          "id": "f837c8d9-96a8-4e38-9a20-3351ccf638f9",
+          "title": "Sir Gawain and the Green Knight",
+          "status": "archived",
+          "source": "standard_ebooks",
+          "source_id": "anonymous/sir-gawain-and-the-green-knight/s-o-andrew",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "s-o-andrew",
+              "name": "S. O. Andrew"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "A. A. Milne",
+      "books": [
+        {
+          "id": "03d906d3-b71f-4198-95c2-2eb98514addd",
+          "title": "The Red House Mystery",
+          "status": "published",
+          "source": "standard_ebooks",
+          "source_id": "a-a-milne/the-red-house-mystery",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "bad53629-1808-4159-a5d2-17fbac336cd2",
+          "title": "The House at Pooh Corner",
+          "status": "published",
+          "source": "standard_ebooks",
+          "source_id": "a-a-milne/the-house-at-pooh-corner",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "fff11297-96b0-46ad-8e4d-7c036ec12ceb",
+          "title": "Winnie-the-Pooh",
+          "status": "published",
+          "source": "standard_ebooks",
+          "source_id": "a-a-milne/winnie-the-pooh",
+          "license": "U.S. Public Domain",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "A. E. W. Mason",
+      "books": [
+        {
+          "id": "2ae449e5-c272-4e54-8aff-a12bf81168b2",
+          "title": "At the Villa Rose",
+          "status": "archived",
+          "source": "standard_ebooks",
+          "source_id": "a-e-w-mason/at-the-villa-rose",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "8a967cc0-9a15-4181-8600-8424042d1fa6",
+          "title": "The Four Feathers",
+          "status": "ready",
+          "source": "standard_ebooks",
+          "source_id": "a-e-w-mason/the-four-feathers",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "A. P. Herbert",
+      "books": [
+        {
+          "id": "b261b36d-d0e1-481d-aa61-a133d568fb4f",
+          "title": "The House by the River",
+          "status": "ready",
+          "source": "standard_ebooks",
+          "source_id": "a-p-herbert/the-house-by-the-river",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Adam Mickiewicz",
+      "books": [
+        {
+          "id": "3d588592-a18a-494d-94fe-67a07dfe066b",
+          "title": "Pan Tadeusz",
+          "status": "ready",
+          "source": "standard_ebooks",
+          "source_id": "adam-mickiewicz/pan-tadeusz/maude-ashurst-biggs",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "maude-ashurst-biggs",
+              "name": "Maude Ashurst Biggs"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "Adam Smith",
+      "books": [
+        {
+          "id": "6636d829-0120-483d-b7ae-8aea25c10afb",
+          "title": "The Wealth of Nations",
+          "status": "ready",
+          "source": "standard_ebooks",
+          "source_id": "adam-smith/the-wealth-of-nations",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Aeschylus",
+      "books": [
+        {
+          "id": "fa287a15-071a-422e-b306-78d1a4740833",
+          "title": "Agamemnon",
+          "status": "ready",
+          "source": "standard_ebooks",
+          "source_id": "aeschylus/agamemnon/gilbert-murray",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug",
+            "known_non_english_author"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "gilbert-murray",
+              "name": "Gilbert Murray"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "Aesop",
+      "books": [
+        {
+          "id": "350250ca-2e05-4e2e-96d4-051032abf78b",
+          "title": "Fables",
+          "status": "ready",
+          "source": "standard_ebooks",
+          "source_id": "aesop/fables/v-s-vernon-jones",
+          "license": "U.S. Public Domain",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug",
+            "known_non_english_author"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "v-s-vernon-jones",
+              "name": "V. S. Vernon Jones"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "Agatha Christie",
+      "books": [
+        {
+          "id": "21b873b6-9eee-4fab-943a-a5e95c5f2a3d",
+          "title": "Poirot Investigates",
+          "status": "ready",
+          "source": "standard_ebooks",
+          "source_id": "agatha-christie/poirot-investigates",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "42060b08-a304-4338-acfa-e852ffd53a1d",
+          "title": "The Murder on the Links",
+          "status": "published",
+          "source": "standard_ebooks",
+          "source_id": "agatha-christie/the-murder-on-the-links",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "5541c102-abb5-4846-9f75-c62b11ea211a",
+          "title": "The Man in the Brown Suit",
+          "status": "ready",
+          "source": "standard_ebooks",
+          "source_id": "agatha-christie/the-man-in-the-brown-suit",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "5f8128d5-bb8b-40fa-8374-8931720850a9",
+          "title": "The Mystery of the Blue Train",
+          "status": "ready",
+          "source": "standard_ebooks",
+          "source_id": "agatha-christie/the-mystery-of-the-blue-train",
+          "license": "U.S. Public Domain",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "70292708-97e5-4910-ae9f-3f952d4b188e",
+          "title": "Giant’s Bread",
+          "status": "archived",
+          "source": "standard_ebooks",
+          "source_id": "agatha-christie/giants-bread",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "71b74fb7-a02c-47b3-88b7-26e68505d4bd",
+          "title": "The Secret Adversary",
+          "status": "archived",
+          "source": "standard_ebooks",
+          "source_id": "agatha-christie/the-secret-adversary",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "72f4ffaf-20ec-46e9-bb5a-2a1d6451be5f",
+          "title": "The Mysterious Affair at Styles",
+          "status": "published",
+          "source": "standard_ebooks",
+          "source_id": "agatha-christie/the-mysterious-affair-at-styles",
+          "license": "U.S. Public Domain",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "798ff6a2-3159-49e8-9ef1-44c920c0779f",
+          "title": "The Murder of Roger Ackroyd",
+          "status": "published",
+          "source": "standard_ebooks",
+          "source_id": "agatha-christie/the-murder-of-roger-ackroyd",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "8526b93b-124b-4408-b056-3d65f2615469",
+          "title": "The Big Four",
+          "status": "published",
+          "source": "standard_ebooks",
+          "source_id": "agatha-christie/the-big-four",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "ea28a120-bda0-4853-8db7-be9429d0ad33",
+          "title": "The Seven Dials Mystery",
+          "status": "archived",
+          "source": "standard_ebooks",
+          "source_id": "agatha-christie/the-seven-dials-mystery",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Alain-René Lesage",
+      "books": [
+        {
+          "id": "4dda5bab-4cc6-4348-b87c-cdbfbc20484e",
+          "title": "Gil Blas",
+          "status": "ready",
+          "source": "standard_ebooks",
+          "source_id": "alain-rene-lesage/gil-blas/tobias-smollett",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "tobias-smollett",
+              "name": "Tobias Smollett"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "Alexander Hamilton",
+      "books": [
+        {
+          "id": "7f29429c-7e55-40d0-afb2-c8abdff3ee93",
+          "title": "The Federalist Papers",
+          "status": "ready",
+          "source": "standard_ebooks",
+          "source_id": "alexander-hamilton_john-jay_james-madison/the-federalist-papers",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Alexandre Dumas",
+      "books": [
+        {
+          "id": "52d5d08a-dc1f-4fb5-b486-780d3a2d80d9",
+          "title": "The Vicomte de Bragelonne",
+          "status": "archived",
+          "source": "standard_ebooks",
+          "source_id": "alexandre-dumas/the-vicomte-de-bragelonne/george-routledge-and-co",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug",
+            "known_non_english_author"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "george-routledge-and-co",
+              "name": "George Routledge And Co"
+            }
+          ]
+        },
+        {
+          "id": "84a04c2d-d9aa-411c-af6f-a627fc94c20f",
+          "title": "The Three Musketeers",
+          "status": "published",
+          "source": "standard_ebooks",
+          "source_id": "alexandre-dumas/the-three-musketeers/william-robson",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug",
+            "known_non_english_author"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "william-robson",
+              "name": "William Robson"
+            }
+          ]
+        },
+        {
+          "id": "9124af41-6254-4b6e-b921-3c7a74cc4b97",
+          "title": "Twenty Years After",
+          "status": "ready",
+          "source": "gutenberg",
+          "source_id": "1259",
+          "license": "Public domain in the USA.",
+          "original_publish_year": null,
+          "author_death_year": 1870,
+          "need_author": false,
+          "translation_signals": [
+            "known_non_english_author"
+          ],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Ambrose Bierce",
+      "books": [
+        {
+          "id": "d7c4e83c-d0e9-40c5-8efb-b2811f388900",
+          "title": "In the Midst of Life",
+          "status": "published",
+          "source": "standard_ebooks",
+          "source_id": "ambrose-bierce/in-the-midst-of-life",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Andre Norton",
+      "books": [
+        {
+          "id": "058b9d94-3039-42cd-9720-f7770a40df94",
+          "title": "Ralestone Luck",
+          "status": "published",
+          "source": "standard_ebooks",
+          "source_id": "andre-norton/ralestone-luck",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "b64217ce-6652-4a91-b4a6-316de0de8e5f",
+          "title": "Star Hunter",
+          "status": "archived",
+          "source": "standard_ebooks",
+          "source_id": "andre-norton/star-hunter",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "cfbdc0cd-7354-41e9-9af8-a3ee14d84c9e",
+          "title": "Star Born",
+          "status": "published",
+          "source": "standard_ebooks",
+          "source_id": "andre-norton/star-born",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Anita Loos",
+      "books": [
+        {
+          "id": "9d4e462c-4401-44f3-ba30-4ee40809f44f",
+          "title": "Gentlemen Prefer Blondes",
+          "status": "published",
+          "source": "standard_ebooks",
+          "source_id": "anita-loos/gentlemen-prefer-blondes",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Ann Radcliffe",
+      "books": [
+        {
+          "id": "3b012996-1b33-4f7d-92b9-0c4bd7586790",
+          "title": "A Sicilian Romance",
+          "status": "published",
+          "source": "standard_ebooks",
+          "source_id": "ann-radcliffe/a-sicilian-romance",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "a49221b1-e1c4-472e-b248-cd8347697ba5",
+          "title": "The Mysteries of Udolpho",
+          "status": "published",
+          "source": "standard_ebooks",
+          "source_id": "ann-radcliffe/the-mysteries-of-udolpho",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Anna Julia Cooper",
+      "books": [
+        {
+          "id": "f7a7d76c-5627-46dc-a1d8-8e0d149e63c2",
+          "title": "A Voice from the South",
+          "status": "published",
+          "source": "standard_ebooks",
+          "source_id": "anna-julia-cooper/a-voice-from-the-south",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Anne Brontë",
+      "books": [
+        {
+          "id": "6d455da3-8699-41dc-b913-f4d613cdb636",
+          "title": "Agnes Grey",
+          "status": "published",
+          "source": "standard_ebooks",
+          "source_id": "anne-bronte/agnes-grey",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "b3c08463-4114-4dce-8bbc-cb5d6572ea9b",
+          "title": "The Tenant of Wildfell Hall",
+          "status": "published",
+          "source": "standard_ebooks",
+          "source_id": "anne-bronte/the-tenant-of-wildfell-hall",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Anthony Berkeley",
+      "books": [
+        {
+          "id": "deddbc74-9d2b-4293-b4bd-67e3a1920c4a",
+          "title": "The Poisoned Chocolates Case",
+          "status": "published",
+          "source": "standard_ebooks",
+          "source_id": "anthony-berkeley/the-poisoned-chocolates-case",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Anthony Trollope",
+      "books": [
+        {
+          "id": "f7d41515-501c-4b0d-b301-d8ed7d5affcc",
+          "title": "Barchester Towers",
+          "status": "archived",
+          "source": "standard_ebooks",
+          "source_id": "anthony-trollope/barchester-towers",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Anton Chekhov",
+      "books": [
+        {
+          "id": "44a74f66-c2e2-4522-83e6-e6715a7184ad",
+          "title": "The Proposal",
+          "status": "published",
+          "source": "manual",
+          "source_id": "reviewed-local:the-proposal-west:c3c51ea271b3434ee84148d1a9b203e0dc88833728329f5a34c694ab910aab95",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": 1904,
+          "need_author": false,
+          "translation_signals": [
+            "known_non_english_author"
+          ],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Apuleius",
+      "books": [
+        {
+          "id": "931cbe31-471e-43a4-8f2f-4c68caf3984d",
+          "title": "The Golden Ass",
+          "status": "published",
+          "source": "standard_ebooks",
+          "source_id": "apuleius/the-golden-ass/william-adlington",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "william-adlington",
+              "name": "William Adlington"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "Arnold Bennett",
+      "books": [
+        {
+          "id": "6c575c0e-2cd8-4b3e-a7af-ef8f04a32108",
+          "title": "Anna of the Five Towns",
+          "status": "published",
+          "source": "standard_ebooks",
+          "source_id": "arnold-bennett/anna-of-the-five-towns",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Arthur Conan Doyle",
+      "books": [
+        {
+          "id": "b7706416-107f-4758-9402-f90603c7310c",
+          "title": "A Study in Scarlet",
+          "status": "published",
+          "source": "standard_ebooks",
+          "source_id": "arthur-conan-doyle/a-study-in-scarlet",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Arthur Machen",
+      "books": [
+        {
+          "id": "4eebbd83-d7d9-4dbf-8930-08cba1a6bf86",
+          "title": "The Hill of Dreams",
+          "status": "archived",
+          "source": "standard_ebooks",
+          "source_id": "arthur-machen/the-hill-of-dreams",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Augustine of Hippo",
+      "books": [
+        {
+          "id": "ced89633-2295-47b5-97b5-5a7b400395f7",
+          "title": "The City of God",
+          "status": "archived",
+          "source": "standard_ebooks",
+          "source_id": "augustine-of-hippo/the-city-of-god/marcus-dods_george-wilson_j-j-smith",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "marcus-dods",
+              "name": "Marcus Dods"
+            },
+            {
+              "slug": "george-wilson",
+              "name": "George Wilson"
+            },
+            {
+              "slug": "j-j-smith",
+              "name": "J. J. Smith"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "Barbara Newhall Follett",
+      "books": [
+        {
+          "id": "f773d077-c29e-4a36-9d4e-315654115ad7",
+          "title": "The House Without Windows",
+          "status": "archived",
+          "source": "standard_ebooks",
+          "source_id": "barbara-newhall-follett/the-house-without-windows",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Baroness Orczy",
+      "books": [
+        {
+          "id": "4d44ae41-d846-432e-a819-6e727db51f6a",
+          "title": "The Scarlet Pimpernel",
+          "status": "published",
+          "source": "standard_ebooks",
+          "source_id": "baroness-orczy/the-scarlet-pimpernel",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "621d31ef-89d1-4cbd-a3fa-f15d9f6fdd4f",
+          "title": "El Dorado",
+          "status": "published",
+          "source": "standard_ebooks",
+          "source_id": "baroness-orczy/el-dorado",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Beatrix Potter",
+      "books": [
+        {
+          "id": "93a19edd-4e05-4e53-9afa-1fe88ad2d23b",
+          "title": "Short Fiction",
+          "status": "published",
+          "source": "standard_ebooks",
+          "source_id": "beatrix-potter/short-fiction",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Ben Jonson",
+      "books": [
+        {
+          "id": "23157792-78dc-4a2b-b265-42a12abd862a",
+          "title": "The Alchemist",
+          "status": "archived",
+          "source": "standard_ebooks",
+          "source_id": "ben-jonson/the-alchemist",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Booth Tarkington",
+      "books": [
+        {
+          "id": "b08c9e9d-3b0f-4878-ac7a-19a32ee0ba83",
+          "title": "Alice Adams",
+          "status": "published",
+          "source": "standard_ebooks",
+          "source_id": "booth-tarkington/alice-adams",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Carlo Collodi",
+      "books": [
+        {
+          "id": "e29ca9b8-f15c-423c-8161-cd15798b66cf",
+          "title": "The Adventures of Pinocchio",
+          "status": "ready",
+          "source": "standard_ebooks",
+          "source_id": "carlo-collodi/the-adventures-of-pinocchio",
+          "license": "U.S. Public Domain",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "known_non_english_author"
+          ],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Carolyn Keene",
+      "books": [
+        {
+          "id": "515a9585-efdf-48d7-ac86-a2c8c71ba493",
+          "title": "The Bungalow Mystery",
+          "status": "published",
+          "source": "standard_ebooks",
+          "source_id": "carolyn-keene/the-bungalow-mystery",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Charles Dickens",
+      "books": [
+        {
+          "id": "1fb12722-2677-4bdf-ab5d-004f6e4005ea",
+          "title": "Bleak House",
+          "status": "ready",
+          "source": "standard_ebooks",
+          "source_id": "charles-dickens/bleak-house",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "4e5376a7-16e6-4591-ab7f-763b70b862ad",
+          "title": "Great Expectations",
+          "status": "published",
+          "source": "standard_ebooks",
+          "source_id": "charles-dickens/great-expectations",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "85a18df2-dc97-4d8e-8420-d4aaaa124ea3",
+          "title": "Dombey and Son",
+          "status": "ready",
+          "source": "standard_ebooks",
+          "source_id": "charles-dickens/dombey-and-son",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "95afbd4b-93fa-476e-8e7f-d2f5d3844901",
+          "title": "Martin Chuzzlewit",
+          "status": "archived",
+          "source": "standard_ebooks",
+          "source_id": "charles-dickens/martin-chuzzlewit",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "ea688331-f61f-4638-b525-d59ecbebeb16",
+          "title": "Barnaby Rudge",
+          "status": "archived",
+          "source": "standard_ebooks",
+          "source_id": "charles-dickens/barnaby-rudge",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Charles W. Chesnutt",
+      "books": [
+        {
+          "id": "a324b6bc-0389-4aff-ae3d-96911ed6ae6c",
+          "title": "The Conjure Woman",
+          "status": "published",
+          "source": "standard_ebooks",
+          "source_id": "charles-w-chesnutt/the-conjure-woman",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Charlotte Brontë",
+      "books": [
+        {
+          "id": "d079751b-e8d9-4ea5-89e5-f8e2993049fe",
+          "title": "Shirley",
+          "status": "ready",
+          "source": "standard_ebooks",
+          "source_id": "charlotte-bronte/shirley",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Christopher Marlowe",
+      "books": [
+        {
+          "id": "bd612eca-2f47-4cef-9bc8-eabf60941014",
+          "title": "Edward II",
+          "status": "published",
+          "source": "standard_ebooks",
+          "source_id": "christopher-marlowe/edward-ii",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Christopher Morley",
+      "books": [
+        {
+          "id": "6a79bac3-a999-4c5a-8e04-f04f5b0f0d4a",
+          "title": "The Haunted Bookshop",
+          "status": "published",
+          "source": "standard_ebooks",
+          "source_id": "christopher-morley/the-haunted-bookshop",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "a2194eee-ba81-408b-99a8-6e250b0f6dbf",
+          "title": "Parnassus on Wheels",
+          "status": "published",
+          "source": "standard_ebooks",
+          "source_id": "christopher-morley/parnassus-on-wheels",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Cicero",
+      "books": [
+        {
+          "id": "a38204f0-5978-42a6-a657-0e98f7c3e241",
+          "title": "Tusculan Disputations",
+          "status": "published",
+          "source": "standard_ebooks",
+          "source_id": "cicero/tusculan-disputations/c-d-yonge",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "c-d-yonge",
+              "name": "C. D. Yonge"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "Claude McKay",
+      "books": [
+        {
+          "id": "22836b35-b0ac-41fb-bf70-02dd913dec90",
+          "title": "Banjo",
+          "status": "archived",
+          "source": "standard_ebooks",
+          "source_id": "claude-mckay/banjo",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    }
+  ]
+}

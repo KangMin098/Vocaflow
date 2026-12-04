@@ -8,7 +8,7 @@
 - 현재 `lb_compute_kr_safe`: license 가 `%public domain%` · `PD%` · `CC%` 이면 true (NC/ND·사망연도 무관).
 - 제안: CC0/CC BY → free · CC BY-SA → hold · NC/ND → restricted · PD → 사망연도 ≤1962 또는 사망+70 < 올해(now())면 free, 연도 없음 → unknown, 그 밖 → restricted · 라이선스 없음 → restricted.
 
-## 결과 (상태 × 분류, 현재 값 → 제안)
+## 결과 — 백필 전 (상태 × 분류, 현재 값 → 제안)
 
 | status | 분류 | n | 현재 | 제안 |
 |---|---|---:|---|---|
@@ -27,7 +27,29 @@
 - false→true: **3**(curating — Little Women, Japanese Fairy Tales, The Worm Ouroboros. 현재 false 인 이유는 license 문구가 PD 로 시작하지 않는 자유 서술이라서. 제안 규칙의 `%public domain%` 도 같은 문구를 잡는다).
 - 근본 원인: `standard_ebooks` 373행 중 371행이 `author_death_year` 미입력. **게이트를 바꾸기 전에 사망연도 백필이 먼저다.**
 
-## 발행본 뒤집힘 목록 (published 218권)
+## 백필 뒤 재측정 (2026-12-04, 사망연도 드레인 `scripts/lcp/death-year` 적용 후)
+
+> 드레인: Wikidata P570 → Open Library 저자 기록, 동명이인은 대표작(P800)·작가 직업·위키 문서 수로 구분. 대상 373행 → **344행 채움**, 15행은 근거(번역자 등)만 기록, 27행 미확정. 근거 URL 은 각 행 `curation_metadata.death_year_evidence`.
+> 미확정 사유(행): 동명이인 미해소 9 · 필명 5 · 익명/저자 없음 4 · Wikidata 인물 불일치 3 · P570 없음 3 · 검색 결과 없음 2 · 사망연도 상충 1.
+
+| status | 분류 | 백필 전 | 백필 후 | 제안 규칙 결과 |
+|---|---|---:|---:|---|
+| published | CC BY/CC0 | 25 | 25 | free |
+| published | PD + 사망 ≤1962 또는 만료 | 12 | **185** | free |
+| published | **PD + 사망 1963 이후(KR 보호기간 내)** | 0 | **30** | **restricted** → [목록](./lcp-sourcing-p2-kr-restricted.md) |
+| published | PD + 사망연도 없음 | 215 | **15** | unknown |
+| published | CC BY-SA | 3 | 3 | hold |
+| ready | PD 만료 / 보호기간 내 / 없음 | 4 / 0 / 73 | 58 / **9** / 7 | free / restricted / unknown |
+| curating | PD 만료 · CC BY-SA | 4 · 1 | 4 · 1 | free · hold |
+| archived | PD 만료 / 보호기간 내 / 없음 | 1 / 0 / 82 | 66 / 12 / 5 | |
+| failed | PD 만료 / 없음 | 0 / 1 | 1 / 0 | |
+
+- 측정 사이 ready 3권이 published 로 올라갔다(P2 1번 예시 3권 발행, 다른 작업) — published 255→258, ready 77→74.
+- published true→false(제안 규칙 적용 시): **48** = 보호기간 내 30 · 사망연도 없음 15 · SA 3 (백필 전 218).
+- 번역자: SE 경로 기여자로 확인된 발행본 24권은 번역자 사망연도 최댓값 1961 — 번역자 때문에 보호기간 내인 발행본은 **0**. 번역자 미확정 발행본 4권(The Golden Ass — William Adlington P570 없음 · The Three Musketeers — William Robson 동명이인 · The Decameron — John Payne 동명이인 · The Proposal — 번역자 정보 없음). SE 가 아닌 소스의 번역서는 번역자 메타가 없어 이 드레인이 잡지 못한다.
+- 사망연도 없음 발행본 15권: Carolyn Keene(1)·Franklin W. Dixon(3) 필명 · Samuel Butler(3, 동명이인) · Maurice Leblanc(2, 동명이인) · Homer · Plato(고대, P570 없음) · J. P. Jacobsen · Ethel Voynich · Ronald A. Knox(Wikidata 라벨 불일치) · Robert Derby Holmes(검색 없음). 측정자 일반 지식상 필명 둘(Stratemeyer Syndicate 대필자 일부는 1963 이후 사망) 외에는 만료로 보이나 DB 근거가 아니므로 수동 확인 대상.
+
+## (백필 전) 발행본 뒤집힘 목록 (published 218권)
 
 **CC BY-SA → hold (3)**: Do Not Feed The Troll! (Ryan P. Cartwright) · SCP-1730 — What Happened to Site-13? (djkaktus) · There Is No Antimemetics Division (qntm).
 
@@ -48,7 +70,7 @@
 
 ## 권고 순서
 
-1. `author_death_year` 백필(Wikidata/Open Library, §6) — 371행.
+1. ~~`author_death_year` 백필~~ — 2026-12-04 완료(344/373, 위 재측정).
 2. 백필 뒤 이 측정을 다시 돌려 restricted 로 바뀌는 발행본(⚠ 약 31권+필명)을 사용자 판단 목록으로 올린다.
 3. 그다음 SQL 초안 적용(기존 published 는 내리지 않고 `library_books_rights_review` 뷰로 검토, 새 발행 전이만 차단). 적용 직후에는 ready 74권 중 73권이 사망연도 없이는 발행 불가가 된다 — 1번이 선행 조건인 이유.
 

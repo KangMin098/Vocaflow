@@ -1,0 +1,1348 @@
+{
+  "chunk": 2,
+  "resolved_at": "2026-12-04T02:47:56.834Z",
+  "groups": [
+    {
+      "author": "D. H. Lawrence",
+      "author_result": {
+        "name": "D. H. Lawrence",
+        "death_year": 1930,
+        "birth_year": 1885,
+        "method": "wikidata_p570",
+        "match": "p800:Women in Love",
+        "qid": "Q34970",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q34970"
+        ],
+        "namesakes": 1
+      },
+      "books": [
+        {
+          "id": "5ca02862-92e0-47be-9af4-10b035ea4690",
+          "title": "Women in Love",
+          "status": "published",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Daisy Ashford",
+      "author_result": {
+        "name": "Daisy Ashford",
+        "death_year": 1972,
+        "birth_year": 1881,
+        "method": "wikidata_p570",
+        "match": "writer:English writer (1881–1972)",
+        "qid": "Q3496447",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q3496447"
+        ],
+        "namesakes": 1
+      },
+      "books": [
+        {
+          "id": "2a513071-ca9c-4117-b63d-50a2ea69eb4f",
+          "title": "The Young Visiters",
+          "status": "archived",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Daniel Defoe",
+      "author_result": {
+        "name": "Daniel Defoe",
+        "death_year": 1731,
+        "birth_year": 1660,
+        "method": "wikidata_p570",
+        "match": "p800:Moll Flanders",
+        "qid": "Q40946",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q40946"
+        ],
+        "namesakes": 1
+      },
+      "books": [
+        {
+          "id": "770e721d-24cf-4e84-814d-45252e1a547a",
+          "title": "Moll Flanders",
+          "status": "ready",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Dante Alighieri",
+      "author_result": {
+        "name": "Dante Alighieri",
+        "death_year": 1321,
+        "birth_year": 1265,
+        "method": "wikidata_p570",
+        "match": "p800:The Divine Comedy",
+        "qid": "Q1067",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q1067"
+        ],
+        "namesakes": 1
+      },
+      "books": [
+        {
+          "id": "3a27b0e4-45a5-42f4-9d73-c2efcc441362",
+          "title": "The Divine Comedy",
+          "status": "ready",
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug",
+            "known_non_english_author"
+          ],
+          "translators": [
+            {
+              "slug": "henry-wadsworth-longfellow",
+              "role": "translator",
+              "name": "Henry Wadsworth Longfellow",
+              "death_year": 1882,
+              "birth_year": 1807,
+              "method": "wikidata_p570",
+              "match": "occupation:translator",
+              "qid": "Q152513",
+              "evidence": [
+                "https://www.wikidata.org/wiki/Q152513"
+              ],
+              "namesakes": 1
+            }
+          ],
+          "translator_death_year": 1882,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "David Hume",
+      "author_result": {
+        "name": "David Hume",
+        "death_year": 1776,
+        "birth_year": 1711,
+        "method": "wikidata_p570",
+        "match": "notability:sitelinks 159 vs 2 (Scottish philosopher, economist, and historian (1711-1776))",
+        "qid": "Q37160",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q37160"
+        ],
+        "namesakes": 7
+      },
+      "books": [
+        {
+          "id": "fb476368-7e5c-4d63-b5f5-ee92c107dbe8",
+          "title": "An Enquiry Concerning Human Understanding",
+          "status": "published",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "David Lindsay",
+      "author_result": {
+        "name": "David Lindsay",
+        "death_year": 1945,
+        "birth_year": 1876,
+        "method": "wikidata_p570",
+        "match": "p800:A Voyage to Arcturus",
+        "qid": "Q1175275",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q1175275"
+        ],
+        "namesakes": 8
+      },
+      "books": [
+        {
+          "id": "07dce428-ef57-4e34-9849-8d5c28cdae14",
+          "title": "A Voyage to Arcturus",
+          "status": "published",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Dorothy Canfield Fisher",
+      "author_result": {
+        "name": "Dorothy Canfield Fisher",
+        "death_year": 1958,
+        "birth_year": 1879,
+        "method": "wikidata_p570",
+        "match": "writer:American author and social activist (1879–1958)",
+        "qid": "Q5298346",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q5298346"
+        ],
+        "namesakes": 1
+      },
+      "books": [
+        {
+          "id": "bd538ca7-d690-4e87-89ef-7c8d5964d3bb",
+          "title": "Understood Betsy",
+          "status": "published",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Dorothy L. Sayers",
+      "author_result": {
+        "name": "Dorothy L. Sayers",
+        "death_year": 1957,
+        "birth_year": 1893,
+        "method": "wikidata_p570",
+        "match": "p800:Whose Body?",
+        "qid": "Q106740",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q106740"
+        ],
+        "namesakes": 1
+      },
+      "books": [
+        {
+          "id": "988a4241-cd1f-4c92-a848-8151e7dee9a0",
+          "title": "Whose Body?",
+          "status": "archived",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Dorothy M. Richardson",
+      "author_result": {
+        "name": "Dorothy M. Richardson",
+        "death_year": 1957,
+        "birth_year": 1873,
+        "method": "wikidata_p570",
+        "match": "writer:British writer (1873–1957)",
+        "qid": "Q447268",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q447268"
+        ],
+        "namesakes": 1
+      },
+      "books": [
+        {
+          "id": "01e7be33-f2ef-47f5-bd32-34d06c33acef",
+          "title": "Backwater",
+          "status": "published",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "c7fcf725-aa3e-4291-9897-fb59c25a3a85",
+          "title": "Honeycomb",
+          "status": "published",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "E. E. Smith",
+      "author_result": {
+        "name": "E. E. Smith",
+        "death_year": 1965,
+        "birth_year": 1890,
+        "method": "wikidata_p570",
+        "match": "writer:food engineer and author (1890-1965)",
+        "qid": "Q144090",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q144090"
+        ],
+        "namesakes": 2
+      },
+      "books": [
+        {
+          "id": "b7c5d372-d188-4871-b39c-1dddb5c25cad",
+          "title": "Triplanetary",
+          "status": "published",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "E. M. Forster",
+      "author_result": {
+        "name": "E. M. Forster",
+        "death_year": 1970,
+        "birth_year": 1879,
+        "method": "wikidata_p570",
+        "match": "p800:Howards End",
+        "qid": "Q189119",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q189119"
+        ],
+        "namesakes": 1
+      },
+      "books": [
+        {
+          "id": "99e91ee4-0ec1-4899-b56c-9df78814f881",
+          "title": "Howards End",
+          "status": "archived",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "E. Nesbit",
+      "author_result": {
+        "name": "E. Nesbit",
+        "death_year": 1924,
+        "birth_year": 1858,
+        "method": "wikidata_p570",
+        "match": "p800:The Railway Children",
+        "qid": "Q231708",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q231708"
+        ],
+        "namesakes": 1
+      },
+      "books": [
+        {
+          "id": "180e6369-a980-46a1-b579-a9df3a08ba54",
+          "title": "The Enchanted Castle",
+          "status": "ready",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "1dbb3093-dc4d-4e09-a85a-2eef0cf7fc78",
+          "title": "Harding’s Luck",
+          "status": "published",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "80fc7615-80c6-472c-bd02-bce5a25b1091",
+          "title": "The Story of the Amulet",
+          "status": "published",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "f03b0c2e-55b4-4f06-8042-0817dda5080b",
+          "title": "The Railway Children",
+          "status": "published",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "ffda164c-b3ce-464e-a3e6-fddaca1ccd39",
+          "title": "Wet Magic",
+          "status": "archived",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Earl Derr Biggers",
+      "author_result": {
+        "name": "Earl Derr Biggers",
+        "death_year": 1933,
+        "birth_year": 1884,
+        "method": "wikidata_p570",
+        "match": "writer:American novelist and playwright (1884–1933)",
+        "qid": "Q983421",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q983421"
+        ],
+        "namesakes": 1
+      },
+      "books": [
+        {
+          "id": "81af8b52-0cf6-40a4-8180-444551aa5ba5",
+          "title": "Behind That Curtain",
+          "status": "archived",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Edgar Rice Burroughs",
+      "author_result": {
+        "name": "Edgar Rice Burroughs",
+        "death_year": 1950,
+        "birth_year": 1875,
+        "method": "wikidata_p570",
+        "match": "writer:American writer (1875–1950)",
+        "qid": "Q148234",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q148234"
+        ],
+        "namesakes": 1
+      },
+      "books": [
+        {
+          "id": "903960f7-da99-4cf0-85da-fd20d9a6c5c7",
+          "title": "Beyond Thirty",
+          "status": "published",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "94004966-efff-412e-a57a-b082be26dbb4",
+          "title": "At the Earth’s Core",
+          "status": "published",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Edgar Wallace",
+      "author_result": {
+        "name": "Edgar Wallace",
+        "death_year": 1932,
+        "birth_year": 1875,
+        "method": "wikidata_p570",
+        "match": "writer:British crime writer, journalist and playwright (1875–1932)",
+        "qid": "Q271824",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q271824"
+        ],
+        "namesakes": 2
+      },
+      "books": [
+        {
+          "id": "6419c181-bfe3-4db2-8edd-e1d8fa6f6fc2",
+          "title": "Blue Hand",
+          "status": "published",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Edith Wharton",
+      "author_result": {
+        "name": "Edith Wharton",
+        "death_year": 1937,
+        "birth_year": 1862,
+        "method": "wikidata_p570",
+        "match": "p800:The Age of Innocence",
+        "qid": "Q276032",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q276032"
+        ],
+        "namesakes": 1
+      },
+      "books": [
+        {
+          "id": "2276c143-fde4-4089-bfd4-c6b449fab370",
+          "title": "The Age of Innocence",
+          "status": "published",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "7b097f6d-1657-4ee8-a734-ddea26912c2d",
+          "title": "Ethan Frome",
+          "status": "archived",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "9e75984c-60aa-4bb3-8b21-5b8456404126",
+          "title": "The House of Mirth",
+          "status": "published",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Edmund Spenser",
+      "author_result": {
+        "name": "Edmund Spenser",
+        "death_year": 1599,
+        "birth_year": 1552,
+        "method": "wikidata_p570",
+        "match": "p800:The Faerie Queene",
+        "qid": "Q4352055",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q4352055"
+        ],
+        "namesakes": 1
+      },
+      "books": [
+        {
+          "id": "2e89ddd2-59b7-4782-8063-31e9f055e7e0",
+          "title": "The Faerie Queene",
+          "status": "failed",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Edward Gibbon",
+      "author_result": {
+        "name": "Edward Gibbon",
+        "death_year": 1794,
+        "birth_year": 1737,
+        "method": "wikidata_p570",
+        "match": "p800:The History of the Decline and Fall of the Roman Empire",
+        "qid": "Q161841",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q161841"
+        ],
+        "namesakes": 7
+      },
+      "books": [
+        {
+          "id": "236e78ab-cb2c-477b-9efd-3b81faced48e",
+          "title": "The History of the Decline and Fall of the Roman Empire",
+          "status": "published",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Edward Lear",
+      "author_result": {
+        "name": "Edward Lear",
+        "death_year": 1888,
+        "birth_year": 1812,
+        "method": "wikidata_p570",
+        "match": "writer:British artist, illustrator, author and poet (1812-1888)",
+        "qid": "Q309759",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q309759"
+        ],
+        "namesakes": 1
+      },
+      "books": [
+        {
+          "id": "33513f83-a573-431c-8f67-90afdf55a0a1",
+          "title": "Nonsense Books",
+          "status": "published",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Edward Payson Roe",
+      "author_result": {
+        "name": "Edward Payson Roe",
+        "death_year": 1888,
+        "birth_year": 1838,
+        "method": "wikidata_p570",
+        "match": "writer:American writer (1838-1888)",
+        "qid": "Q5344791",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q5344791"
+        ],
+        "namesakes": 1
+      },
+      "books": [
+        {
+          "id": "f04be9fa-cfb3-4bc1-94ee-a89c7d29c63a",
+          "title": "Driven Back to Eden",
+          "status": "published",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Eleanor H. Porter",
+      "author_result": {
+        "name": "Eleanor H. Porter",
+        "death_year": 1920,
+        "birth_year": 1868,
+        "method": "wikidata_p570",
+        "match": "p800:Pollyanna",
+        "qid": "Q235368",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q235368"
+        ],
+        "namesakes": 1
+      },
+      "books": [
+        {
+          "id": "6e9fc49a-f8de-49e5-8b22-5d197afa329a",
+          "title": "Pollyanna Grows Up",
+          "status": "published",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Elizabeth Barrett Browning",
+      "author_result": {
+        "name": "Elizabeth Barrett Browning",
+        "death_year": 1861,
+        "birth_year": 1806,
+        "method": "wikidata_p570",
+        "match": "p800:Sonnets from the Portuguese",
+        "qid": "Q228494",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q228494"
+        ],
+        "namesakes": 1
+      },
+      "books": [
+        {
+          "id": "bd27ce90-a1f5-4cd7-92d9-66bc0a9a362f",
+          "title": "Sonnets from the Portuguese",
+          "status": "published",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Elizabeth Gaskell",
+      "author_result": {
+        "name": "Elizabeth Gaskell",
+        "death_year": 1865,
+        "birth_year": 1810,
+        "method": "wikidata_p570",
+        "match": "p800:Cranford",
+        "qid": "Q229226",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q229226"
+        ],
+        "namesakes": 4
+      },
+      "books": [
+        {
+          "id": "cc1086b0-6a2d-425b-8e73-bb2706484e97",
+          "title": "Cranford",
+          "status": "published",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Émile Zola",
+      "author_result": {
+        "name": "Émile Zola",
+        "death_year": 1902,
+        "birth_year": 1840,
+        "method": "wikidata_p570",
+        "match": "writer:French novelist, journalist, playwright, and poet (1840–1902)",
+        "qid": "Q504",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q504"
+        ],
+        "namesakes": 1
+      },
+      "books": [
+        {
+          "id": "a1c269d1-5690-4755-9ec8-9e5306a9c22d",
+          "title": "Germinal",
+          "status": "published",
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug",
+            "known_non_english_author"
+          ],
+          "translators": [
+            {
+              "slug": "havelock-ellis",
+              "role": "translator",
+              "name": "Havelock Ellis",
+              "death_year": 1939,
+              "birth_year": 1859,
+              "method": "wikidata_p570",
+              "match": "writer:British physician, writer, and social reformer (1859-1939)",
+              "qid": "Q552983",
+              "evidence": [
+                "https://www.wikidata.org/wiki/Q552983"
+              ],
+              "namesakes": 1
+            }
+          ],
+          "translator_death_year": 1939,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Epictetus",
+      "author_result": {
+        "name": "Epictetus",
+        "death_year": null,
+        "reason": "conflicting_p570",
+        "candidates": [
+          "Q183144:138/125"
+        ]
+      },
+      "books": [
+        {
+          "id": "80ba554c-5586-4f7d-98a4-083a47f47de9",
+          "title": "Discourses",
+          "status": "ready",
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug"
+          ],
+          "translators": [
+            {
+              "slug": "george-long",
+              "role": "translator",
+              "name": "George Long",
+              "death_year": 1879,
+              "birth_year": 1800,
+              "method": "wikidata_p570",
+              "match": "occupation:translator",
+              "qid": "Q1507776",
+              "evidence": [
+                "https://www.wikidata.org/wiki/Q1507776"
+              ],
+              "namesakes": 8
+            }
+          ],
+          "translator_death_year": 1879,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Erich Maria Remarque",
+      "author_result": {
+        "name": "Erich Maria Remarque",
+        "death_year": 1970,
+        "birth_year": 1898,
+        "method": "wikidata_p570",
+        "match": "p800:All Quiet on the Western Front",
+        "qid": "Q47293",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q47293"
+        ],
+        "namesakes": 1
+      },
+      "books": [
+        {
+          "id": "50da709f-65b6-4efb-891c-95cb01aab491",
+          "title": "All Quiet on the Western Front",
+          "status": "ready",
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug"
+          ],
+          "translators": [
+            {
+              "slug": "a-w-wheen",
+              "role": "contributor_role_unverified",
+              "name": "A. W. Wheen",
+              "death_year": null,
+              "reason": "wikidata_no_hit+openlibrary_no_title_match"
+            }
+          ],
+          "translator_death_year": null,
+          "translator_reason": "translator_unresolved"
+        }
+      ]
+    },
+    {
+      "author": "Ernest Bramah",
+      "author_result": {
+        "name": "Ernest Bramah",
+        "death_year": 1942,
+        "birth_year": 1868,
+        "method": "wikidata_p570",
+        "match": "writer:English author (1868–1942)",
+        "qid": "Q1356259",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q1356259"
+        ],
+        "namesakes": 1
+      },
+      "books": [
+        {
+          "id": "b0972cb1-17f9-49ea-971c-67dd2e44feb3",
+          "title": "Kai Lung’s Golden Hours",
+          "status": "published",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Ernest Hemingway",
+      "author_result": {
+        "name": "Ernest Hemingway",
+        "death_year": 1961,
+        "birth_year": 1899,
+        "method": "wikidata_p570",
+        "match": "p800:A Farewell to Arms",
+        "qid": "Q23434",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q23434"
+        ],
+        "namesakes": 1
+      },
+      "books": [
+        {
+          "id": "18915768-3e05-4902-8296-aadd236f0f73",
+          "title": "Short Fiction",
+          "status": "archived",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "e8a4f67c-f6f2-4c43-b3b8-24b3fdb5aa49",
+          "title": "A Farewell to Arms",
+          "status": "archived",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Ernest Thompson Seton",
+      "author_result": {
+        "name": "Ernest Thompson Seton",
+        "death_year": 1946,
+        "birth_year": 1860,
+        "method": "wikidata_p570",
+        "match": "writer:British/American author, artist and naturalist, and one of the founders of the scouting movement (1860–1946)",
+        "qid": "Q505017",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q505017"
+        ],
+        "namesakes": 1
+      },
+      "books": [
+        {
+          "id": "ab2c80d7-8dee-440f-9022-7d610968f981",
+          "title": "Wild Animals I Have Known",
+          "status": "ready",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Ethel Voynich",
+      "author_result": {
+        "name": "Ethel Voynich",
+        "death_year": null,
+        "reason": "wikidata_no_human_match+openlibrary_no_death_date"
+      },
+      "books": [
+        {
+          "id": "ad6c3273-b60a-4f1b-9bf5-a7db0b016778",
+          "title": "The Gadfly",
+          "status": "published",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Evelyn Underhill",
+      "author_result": {
+        "name": "Evelyn Underhill",
+        "death_year": 1941,
+        "birth_year": 1875,
+        "method": "wikidata_p570",
+        "match": "p800:Practical Mysticism",
+        "qid": "Q454734",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q454734"
+        ],
+        "namesakes": 1
+      },
+      "books": [
+        {
+          "id": "082505a8-67f8-46dd-b5a5-735e12b34549",
+          "title": "Practical Mysticism",
+          "status": "published",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "F. Scott Fitzgerald",
+      "author_result": {
+        "name": "F. Scott Fitzgerald",
+        "death_year": 1940,
+        "birth_year": 1896,
+        "method": "wikidata_p570",
+        "match": "p800:The Great Gatsby",
+        "qid": "Q93354",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q93354"
+        ],
+        "namesakes": 1
+      },
+      "books": [
+        {
+          "id": "2ce1b58a-1418-475c-90a8-ff33193781b9",
+          "title": "The Great Gatsby",
+          "status": "archived",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Felix Salten",
+      "author_result": {
+        "name": "Felix Salten",
+        "death_year": 1945,
+        "birth_year": 1869,
+        "method": "wikidata_p570",
+        "match": "p800:Bambi, A Life in the Woods",
+        "qid": "Q163747",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q163747"
+        ],
+        "namesakes": 1
+      },
+      "books": [
+        {
+          "id": "56e47f9a-6cef-4e60-987c-df8a9852ce3a",
+          "title": "Bambi",
+          "status": "published",
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug"
+          ],
+          "translators": [
+            {
+              "slug": "whittaker-chambers",
+              "role": "translator",
+              "name": "Whittaker Chambers",
+              "death_year": 1961,
+              "birth_year": 1901,
+              "method": "wikidata_p570",
+              "match": "occupation:translator",
+              "qid": "Q1204764",
+              "evidence": [
+                "https://www.wikidata.org/wiki/Q1204764"
+              ],
+              "namesakes": 1
+            }
+          ],
+          "translator_death_year": 1961,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Fernando Pessoa",
+      "author_result": {
+        "name": "Fernando Pessoa",
+        "death_year": 1935,
+        "birth_year": 1888,
+        "method": "wikidata_p570",
+        "match": "writer:Portuguese poet, writer, and philosopher (1888–1935); creator of the heteronymic system including Alberto Caeiro, Ricardo Reis, Álvaro de Campos, and Bernardo Soares",
+        "qid": "Q173481",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q173481"
+        ],
+        "namesakes": 2
+      },
+      "books": [
+        {
+          "id": "05ca9187-2fe3-46d3-b151-45a2fe983fe9",
+          "title": "Poetry",
+          "status": "published",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Ford Madox Ford",
+      "author_result": {
+        "name": "Ford Madox Ford",
+        "death_year": 1939,
+        "birth_year": 1873,
+        "method": "wikidata_p570",
+        "match": "writer:English writer and publisher (1873-1939)",
+        "qid": "Q537112",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q537112"
+        ],
+        "namesakes": 1
+      },
+      "books": [
+        {
+          "id": "6d14e1a3-a03c-4385-ac9f-3dffe2abaf5a",
+          "title": "Some Do Not …",
+          "status": "published",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "b32820bf-868a-4edb-8171-64d665cfc350",
+          "title": "No More Parades",
+          "status": "published",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Frances Hodgson Burnett",
+      "author_result": {
+        "name": "Frances Hodgson Burnett",
+        "death_year": 1924,
+        "birth_year": 1849,
+        "method": "wikidata_p570",
+        "match": "p800:Little Lord Fauntleroy",
+        "qid": "Q276028",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q276028"
+        ],
+        "namesakes": 1
+      },
+      "books": [
+        {
+          "id": "aca32645-39d2-4643-a20f-5c24cba1c857",
+          "title": "Little Lord Fauntleroy",
+          "status": "archived",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "b6864c3c-eb1e-4847-8803-177f07ec4b8f",
+          "title": "A Little Princess",
+          "status": "published",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Frank Belknap Long",
+      "author_result": {
+        "name": "Frank Belknap Long",
+        "death_year": 1994,
+        "birth_year": 1901,
+        "method": "wikidata_p570",
+        "match": "writer:American novelist, short story writer, poet (1901–1994)",
+        "qid": "Q975994",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q975994"
+        ],
+        "namesakes": 1
+      },
+      "books": [
+        {
+          "id": "d84b07db-a821-461a-9169-9bd18f81ed2b",
+          "title": "Short Fiction",
+          "status": "published",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Franklin W. Dixon",
+      "author_result": {
+        "name": "Franklin W. Dixon",
+        "death_year": null,
+        "reason": "pseudonym",
+        "candidates": [
+          "Q1293795:1930",
+          "Q3040664:1982"
+        ]
+      },
+      "books": [
+        {
+          "id": "0085b9ef-6a70-4865-b7e4-787bd175ef79",
+          "title": "The Mystery of Cabin Island",
+          "status": "published",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "1ecdfc96-496c-4b4a-b70a-11c28e1d0951",
+          "title": "Hunting for Hidden Gold",
+          "status": "published",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "46915963-7455-495d-822c-64c3c42ef193",
+          "title": "The Secret of the Old Mill",
+          "status": "published",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "e832b567-62cf-44dc-8fdd-e7d1870e3e3d",
+          "title": "The House on the Cliff",
+          "status": "ready",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Friedrich Nietzsche",
+      "author_result": {
+        "name": "Friedrich Nietzsche",
+        "death_year": 1900,
+        "birth_year": 1844,
+        "method": "wikidata_p570",
+        "match": "notability:sitelinks 257 vs 0 (German philosopher (1844-1900))",
+        "qid": "Q9358",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q9358"
+        ],
+        "namesakes": 2
+      },
+      "books": [
+        {
+          "id": "8ac2ce0e-3762-4cf6-9b50-ff1eaaff0611",
+          "title": "Thus Spake Zarathustra",
+          "status": "published",
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug",
+            "known_non_english_author"
+          ],
+          "translators": [
+            {
+              "slug": "thomas-common",
+              "role": "translator",
+              "name": "Thomas Common",
+              "death_year": 1919,
+              "birth_year": 1850,
+              "method": "wikidata_p570",
+              "match": "occupation:translator",
+              "qid": "Q5611223",
+              "evidence": [
+                "https://www.wikidata.org/wiki/Q5611223"
+              ],
+              "namesakes": 1
+            }
+          ],
+          "translator_death_year": 1919,
+          "translator_reason": null
+        },
+        {
+          "id": "a55f616f-0205-49d7-bfea-a73e19347da5",
+          "title": "The Genealogy of Morals",
+          "status": "ready",
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug",
+            "known_non_english_author"
+          ],
+          "translators": [
+            {
+              "slug": "horace-b-samuel",
+              "role": "translator",
+              "name": "Horace B. Samuel",
+              "death_year": 1950,
+              "birth_year": 1883,
+              "method": "wikidata_p570",
+              "match": "occupation:translator",
+              "qid": "Q12406492",
+              "evidence": [
+                "https://www.wikidata.org/wiki/Q12406492"
+              ],
+              "namesakes": 1
+            }
+          ],
+          "translator_death_year": 1950,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Fritz Leiber",
+      "author_result": {
+        "name": "Fritz Leiber",
+        "death_year": 1992,
+        "birth_year": 1910,
+        "method": "wikidata_p570",
+        "match": "writer:American writer of fantasy, horror, and science fiction (1910–1992)",
+        "qid": "Q313185",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q313185"
+        ],
+        "namesakes": 2
+      },
+      "books": [
+        {
+          "id": "abb524fd-aced-4dab-b5a0-40bc704936fb",
+          "title": "Short Fiction",
+          "status": "ready",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "b5127a4d-f9a6-441b-beba-4f0213f6e104",
+          "title": "The Big Time",
+          "status": "published",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    }
+  ]
+}

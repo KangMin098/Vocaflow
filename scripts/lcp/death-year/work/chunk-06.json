@@ -1,0 +1,1051 @@
+{
+  "chunk": 6,
+  "exported_at": "2026-12-04T02:24:12.521Z",
+  "groups": [
+    {
+      "author": "Theodore Roosevelt",
+      "books": [
+        {
+          "id": "d8225f41-eed5-4521-a21c-09928f5414d1",
+          "title": "An Autobiography",
+          "status": "ready",
+          "source": "standard_ebooks",
+          "source_id": "theodore-roosevelt/an-autobiography",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Thomas De Quincey",
+      "books": [
+        {
+          "id": "2affdbd9-1b41-4116-a0ab-29b8cabdc532",
+          "title": "Suspiria de Profundis",
+          "status": "archived",
+          "source": "standard_ebooks",
+          "source_id": "thomas-de-quincey/suspiria-de-profundis",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "5375aef2-b4b5-4ecb-9aa6-67e7ed8c304d",
+          "title": "Confessions of an English Opium-Eater",
+          "status": "archived",
+          "source": "standard_ebooks",
+          "source_id": "thomas-de-quincey/confessions-of-an-english-opium-eater",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Thomas Gray",
+      "books": [
+        {
+          "id": "d801be1f-2861-4ddd-88e1-ddfbf499dba5",
+          "title": "Poetry",
+          "status": "archived",
+          "source": "standard_ebooks",
+          "source_id": "thomas-gray/poetry",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Thomas Hardy",
+      "books": [
+        {
+          "id": "7c71827c-1063-4e7c-b967-e5aaff6021b0",
+          "title": "Tess of the d’Urbervilles",
+          "status": "published",
+          "source": "standard_ebooks",
+          "source_id": "thomas-hardy/tess-of-the-durbervilles",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "a1400815-1c2a-4fae-a966-cf449f0fd043",
+          "title": "Far from the Madding Crowd",
+          "status": "published",
+          "source": "standard_ebooks",
+          "source_id": "thomas-hardy/far-from-the-madding-crowd",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "ae33fa57-2221-4c07-ace8-de18d452275e",
+          "title": "Jude the Obscure",
+          "status": "published",
+          "source": "standard_ebooks",
+          "source_id": "thomas-hardy/jude-the-obscure",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Thomas Hobbes",
+      "books": [
+        {
+          "id": "40b74f64-c3bc-4a95-9e52-3b19c9d77ee9",
+          "title": "Leviathan",
+          "status": "published",
+          "source": "standard_ebooks",
+          "source_id": "thomas-hobbes/leviathan",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Thomas Malory",
+      "books": [
+        {
+          "id": "a4855268-c637-4f0a-94bd-910ebd775153",
+          "title": "Le Morte d’Arthur",
+          "status": "published",
+          "source": "standard_ebooks",
+          "source_id": "thomas-malory/le-morte-darthur",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Thomas Mann",
+      "books": [
+        {
+          "id": "e65656a2-38a1-4e58-814e-7372f0acac69",
+          "title": "Buddenbrooks",
+          "status": "ready",
+          "source": "standard_ebooks",
+          "source_id": "thomas-mann/buddenbrooks/h-t-lowe-porter",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug",
+            "known_non_english_author"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "h-t-lowe-porter",
+              "name": "H. T. Lowe Porter"
+            }
+          ]
+        },
+        {
+          "id": "ecddb75f-512d-4b74-8376-e3ed03510cf8",
+          "title": "Bashan and I",
+          "status": "archived",
+          "source": "standard_ebooks",
+          "source_id": "thomas-mann/bashan-and-i/herman-george-scheffauer",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug",
+            "known_non_english_author"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "herman-george-scheffauer",
+              "name": "Herman George Scheffauer"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "Thornton W. Burgess",
+      "books": [
+        {
+          "id": "2966167a-5a7d-40f0-a6e2-88e66ba65125",
+          "title": "Green Forest Stories",
+          "status": "published",
+          "source": "standard_ebooks",
+          "source_id": "thornton-w-burgess/green-forest-stories",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "e3a6e434-c56b-463e-9238-f7f5216d5f20",
+          "title": "Green Meadow Stories",
+          "status": "published",
+          "source": "standard_ebooks",
+          "source_id": "thornton-w-burgess/green-meadow-stories",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Tom Godwin",
+      "books": [
+        {
+          "id": "ffcbd107-2e56-4e11-8702-c20daf1cfe31",
+          "title": "The Survivors",
+          "status": "published",
+          "source": "standard_ebooks",
+          "source_id": "tom-godwin/the-survivors",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Tom Taylor",
+      "books": [
+        {
+          "id": "67e8878f-3c9d-4e2b-8d2c-0e7225a5b868",
+          "title": "Our American Cousin",
+          "status": "archived",
+          "source": "standard_ebooks",
+          "source_id": "tom-taylor/our-american-cousin",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Victor Hugo",
+      "books": [
+        {
+          "id": "2ee87d41-2fd1-4017-9156-d5c861d17b1b",
+          "title": "Les Misérables",
+          "status": "published",
+          "source": "standard_ebooks",
+          "source_id": "victor-hugo/les-miserables/isabel-f-hapgood",
+          "license": "U.S. Public Domain",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug",
+            "known_non_english_author"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "isabel-f-hapgood",
+              "name": "Isabel F. Hapgood"
+            }
+          ]
+        },
+        {
+          "id": "9a7ed1d2-c7b4-40ff-b0b7-79123ef77fa8",
+          "title": "Notre-Dame de Paris",
+          "status": "published",
+          "source": "standard_ebooks",
+          "source_id": "victor-hugo/notre-dame-de-paris/isabel-f-hapgood",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug",
+            "known_non_english_author"
+          ],
+          "contributor_candidates": [
+            {
+              "slug": "isabel-f-hapgood",
+              "name": "Isabel F. Hapgood"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "author": "Virginia Woolf",
+      "books": [
+        {
+          "id": "303e85d5-9e60-4dde-b3c4-be65b15882ce",
+          "title": "Night and Day",
+          "status": "published",
+          "source": "standard_ebooks",
+          "source_id": "virginia-woolf/night-and-day",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "808f346b-35cd-439e-a0a6-c3b3203ddee8",
+          "title": "The Voyage Out",
+          "status": "published",
+          "source": "standard_ebooks",
+          "source_id": "virginia-woolf/the-voyage-out",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "fb1da33f-4165-4ad6-b244-aeac3ec3ac96",
+          "title": "Mrs. Dalloway",
+          "status": "published",
+          "source": "standard_ebooks",
+          "source_id": "virginia-woolf/mrs-dalloway",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "W. E. B. Du Bois",
+      "books": [
+        {
+          "id": "3afbdab5-4ec3-462b-97fd-fab00b521f2f",
+          "title": "Darkwater",
+          "status": "published",
+          "source": "standard_ebooks",
+          "source_id": "w-e-b-du-bois/darkwater",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "W. R. Burnett",
+      "books": [
+        {
+          "id": "9828e18e-cb0b-48c2-9671-fc8e9419a03a",
+          "title": "Little Caesar",
+          "status": "archived",
+          "source": "standard_ebooks",
+          "source_id": "w-r-burnett/little-caesar",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "W. Somerset Maugham",
+      "books": [
+        {
+          "id": "6804dcca-f79f-47bf-a0b9-12cfd1bb4a3f",
+          "title": "Ashenden",
+          "status": "ready",
+          "source": "standard_ebooks",
+          "source_id": "w-somerset-maugham/ashenden",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Walter Noble Burns",
+      "books": [
+        {
+          "id": "f4c2effc-b7df-4427-9a21-c0e69b0a61ec",
+          "title": "Tombstone",
+          "status": "published",
+          "source": "standard_ebooks",
+          "source_id": "walter-noble-burns/tombstone",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Walter Pater",
+      "books": [
+        {
+          "id": "6b1323f7-fc8f-4a40-a7db-7e8b3ada9e67",
+          "title": "Marius the Epicurean",
+          "status": "published",
+          "source": "standard_ebooks",
+          "source_id": "walter-pater/marius-the-epicurean",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Wilfred Owen",
+      "books": [
+        {
+          "id": "d1703d70-0c78-46ce-9a3d-a6c2a65b7e32",
+          "title": "Poetry",
+          "status": "published",
+          "source": "standard_ebooks",
+          "source_id": "wilfred-owen/poetry",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Will James",
+      "books": [
+        {
+          "id": "f34f36d4-d4b7-4d5b-9ce5-9a749304e5c5",
+          "title": "Smoky the Cowhorse",
+          "status": "published",
+          "source": "standard_ebooks",
+          "source_id": "will-james/smoky-the-cowhorse",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Willa Cather",
+      "books": [
+        {
+          "id": "619f05cb-5229-4633-8c53-e5558144d671",
+          "title": "Death Comes for the Archbishop",
+          "status": "published",
+          "source": "standard_ebooks",
+          "source_id": "willa-cather/death-comes-for-the-archbishop",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "William Carlos Williams",
+      "books": [
+        {
+          "id": "58dd73b2-49f6-4344-8f58-7ebf8e584b11",
+          "title": "Poetry",
+          "status": "ready",
+          "source": "standard_ebooks",
+          "source_id": "william-carlos-williams/poetry",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "William Congreve",
+      "books": [
+        {
+          "id": "5cd30c72-2c74-43d6-a03f-a9fdc3090765",
+          "title": "The Way of the World",
+          "status": "published",
+          "source": "standard_ebooks",
+          "source_id": "william-congreve/the-way-of-the-world",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "William Faulkner",
+      "books": [
+        {
+          "id": "ecbd9e6e-0166-41a9-adce-70f25d8d3260",
+          "title": "As I Lay Dying",
+          "status": "archived",
+          "source": "standard_ebooks",
+          "source_id": "william-faulkner/as-i-lay-dying",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "William Gerhardie",
+      "books": [
+        {
+          "id": "ee08a079-c3fe-403e-82cd-32855b6bb4f5",
+          "title": "Futility",
+          "status": "published",
+          "source": "standard_ebooks",
+          "source_id": "william-gerhardie/futility",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "William James",
+      "books": [
+        {
+          "id": "166773ba-56e7-469c-87ed-901aa9dd42cc",
+          "title": "The Varieties of Religious Experience",
+          "status": "ready",
+          "source": "standard_ebooks",
+          "source_id": "william-james/the-varieties-of-religious-experience",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "c750f4c7-edf6-407d-9e08-8f9fd73ba4a7",
+          "title": "Pragmatism",
+          "status": "published",
+          "source": "standard_ebooks",
+          "source_id": "william-james/pragmatism",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "William Makepeace Thackeray",
+      "books": [
+        {
+          "id": "9b31ec25-00d9-44eb-b619-41838b9bdd4c",
+          "title": "The History of Henry Esmond",
+          "status": "archived",
+          "source": "standard_ebooks",
+          "source_id": "william-makepeace-thackeray/the-history-of-henry-esmond",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "William Morris",
+      "books": [
+        {
+          "id": "0681fde8-f0b8-4986-94c1-6073f5e55078",
+          "title": "The Water of the Wondrous Isles",
+          "status": "archived",
+          "source": "standard_ebooks",
+          "source_id": "william-morris/the-water-of-the-wondrous-isles",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "William Shakespeare",
+      "books": [
+        {
+          "id": "076e6424-2f35-4b42-b148-809d2ebf5b19",
+          "title": "Love’s Labour’s Lost",
+          "status": "ready",
+          "source": "standard_ebooks",
+          "source_id": "william-shakespeare/loves-labours-lost",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "0a5fc83a-2588-4158-898b-376ba101d8b4",
+          "title": "Coriolanus",
+          "status": "published",
+          "source": "standard_ebooks",
+          "source_id": "william-shakespeare/coriolanus",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "0d41159f-00fc-4634-9512-297fbbfb39a7",
+          "title": "All’s Well That Ends Well",
+          "status": "published",
+          "source": "standard_ebooks",
+          "source_id": "william-shakespeare/alls-well-that-ends-well",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "2073fd09-30ff-45b3-915f-eebecbdcfbc7",
+          "title": "Pericles",
+          "status": "published",
+          "source": "standard_ebooks",
+          "source_id": "william-shakespeare/pericles",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "228264ab-509f-4ea3-9667-96a239275300",
+          "title": "Henry VI, Part III",
+          "status": "published",
+          "source": "standard_ebooks",
+          "source_id": "william-shakespeare/henry-vi-part-iii",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "261e53e1-2e6b-4c1d-aa43-b4e1ca0f7718",
+          "title": "The Comedy of Errors",
+          "status": "published",
+          "source": "standard_ebooks",
+          "source_id": "william-shakespeare/the-comedy-of-errors",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "29f37272-6c65-46b0-9e43-85b31324358d",
+          "title": "Richard III",
+          "status": "published",
+          "source": "standard_ebooks",
+          "source_id": "william-shakespeare/richard-iii",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "2a0ebb17-91c0-4da2-9e23-646e92c40bdb",
+          "title": "Edward III",
+          "status": "published",
+          "source": "standard_ebooks",
+          "source_id": "william-shakespeare/edward-iii",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "2b48a4b8-0b1e-4981-b346-932b47c00400",
+          "title": "Poetry",
+          "status": "published",
+          "source": "standard_ebooks",
+          "source_id": "william-shakespeare/poetry",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "2c955d30-f613-4e2d-a4e5-42b4f41cbf59",
+          "title": "Julius Caesar",
+          "status": "archived",
+          "source": "standard_ebooks",
+          "source_id": "william-shakespeare/julius-caesar",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "2db5c18d-5594-45cd-94d5-29e7db339e77",
+          "title": "Henry V",
+          "status": "published",
+          "source": "standard_ebooks",
+          "source_id": "william-shakespeare/henry-v",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "37e67ddb-9b24-4121-a85b-9bdf4e357cf2",
+          "title": "Macbeth",
+          "status": "published",
+          "source": "standard_ebooks",
+          "source_id": "william-shakespeare/macbeth",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "3c7c8674-3f7e-4910-a91c-bfea9889f550",
+          "title": "Measure for Measure",
+          "status": "published",
+          "source": "standard_ebooks",
+          "source_id": "william-shakespeare/measure-for-measure",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "42f3bce4-5cae-4cda-ae40-f1da16d8ad99",
+          "title": "Hamlet",
+          "status": "published",
+          "source": "standard_ebooks",
+          "source_id": "william-shakespeare/hamlet",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "4d0e9f55-64ce-4c09-819f-37f1d94f274b",
+          "title": "Henry VI, Part II",
+          "status": "published",
+          "source": "standard_ebooks",
+          "source_id": "william-shakespeare/henry-vi-part-ii",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "58fe9c13-cbfc-4c00-a910-48cb63f5fefe",
+          "title": "Henry IV, Part II",
+          "status": "published",
+          "source": "standard_ebooks",
+          "source_id": "william-shakespeare/henry-iv-part-ii",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "608f08b7-7aeb-4411-9c10-35576122d97a",
+          "title": "Antony and Cleopatra",
+          "status": "published",
+          "source": "standard_ebooks",
+          "source_id": "william-shakespeare/antony-and-cleopatra",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "6c426583-5fb3-415d-a13a-904bd134d53c",
+          "title": "Cymbeline",
+          "status": "published",
+          "source": "standard_ebooks",
+          "source_id": "william-shakespeare/cymbeline",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "7342926e-3e0c-445c-856e-3ae505d3466f",
+          "title": "King Lear",
+          "status": "published",
+          "source": "standard_ebooks",
+          "source_id": "william-shakespeare/king-lear",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "7fae2c65-a2d8-4596-a9fa-a3c99ed84a73",
+          "title": "Much Ado About Nothing",
+          "status": "published",
+          "source": "standard_ebooks",
+          "source_id": "william-shakespeare/much-ado-about-nothing",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "8b081b58-c0aa-4451-88b3-04768226ee04",
+          "title": "Romeo and Juliet",
+          "status": "archived",
+          "source": "standard_ebooks",
+          "source_id": "william-shakespeare/romeo-and-juliet",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "964122d5-0377-49d7-9081-24e6994ba928",
+          "title": "Henry VI, Part I",
+          "status": "archived",
+          "source": "standard_ebooks",
+          "source_id": "william-shakespeare/henry-vi-part-i",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "aadc1e2c-16d4-4872-bef5-5ace00b9910a",
+          "title": "As You Like It",
+          "status": "published",
+          "source": "standard_ebooks",
+          "source_id": "william-shakespeare/as-you-like-it",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "aed07125-e66e-48fd-8e89-3d576ffda13e",
+          "title": "Othello",
+          "status": "archived",
+          "source": "standard_ebooks",
+          "source_id": "william-shakespeare/othello",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "eea11072-33b1-413d-a266-85c080563355",
+          "title": "The Winter’s Tale",
+          "status": "archived",
+          "source": "standard_ebooks",
+          "source_id": "william-shakespeare/the-winters-tale",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "fd327956-9998-45ff-91bd-66d7fd96025a",
+          "title": "The Merry Wives of Windsor",
+          "status": "published",
+          "source": "standard_ebooks",
+          "source_id": "william-shakespeare/the-merry-wives-of-windsor",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "William Wells Brown",
+      "books": [
+        {
+          "id": "55ff4c9d-c6b1-4279-b962-1ae0c6756766",
+          "title": "Clotel",
+          "status": "published",
+          "source": "standard_ebooks",
+          "source_id": "william-wells-brown/clotel",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Woodrow Wilson",
+      "books": [
+        {
+          "id": "344f6c16-84bf-4d68-a302-1747eede48c2",
+          "title": "The New Freedom",
+          "status": "published",
+          "source": "standard_ebooks",
+          "source_id": "woodrow-wilson/the-new-freedom",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    },
+    {
+      "author": "Zitkála-Šá",
+      "books": [
+        {
+          "id": "39035bf2-1fbf-4d1c-a859-5830e8a11a82",
+          "title": "American Indian Stories",
+          "status": "published",
+          "source": "standard_ebooks",
+          "source_id": "zitkala-sa/american-indian-stories",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        },
+        {
+          "id": "c5c2c907-b33f-47be-84e0-ec044d23ed13",
+          "title": "Old Indian Legends",
+          "status": "published",
+          "source": "standard_ebooks",
+          "source_id": "zitkala-sa/old-indian-legends",
+          "license": "PD-US",
+          "original_publish_year": null,
+          "author_death_year": null,
+          "need_author": true,
+          "translation_signals": [],
+          "contributor_candidates": []
+        }
+      ]
+    }
+  ]
+}

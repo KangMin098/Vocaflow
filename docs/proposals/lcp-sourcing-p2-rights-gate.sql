@@ -1,6 +1,6 @@
 -- docs/proposals/lcp-sourcing-p2-rights-gate.sql
 -- LCP 소싱 P2 — 권리 게이트 보강 SQL 초안 (적용 금지: 사용자 대화 승인 후 apply_migration)
--- 설계: lcp-sourcing-request.md §5.2 · 영향: lcp-sourcing-p2-impact.md (2026-12-04 측정)
+-- 설계: lcp-sourcing-request.md §5.2 · 영향: lcp-sourcing-p2-impact.md (2026-12-04 측정 · 사망연도 백필 후 재측정)
 --
 -- 선택한 방식: 「권리 열 추가 + 발행 전이 게이트」.
 --   * 기존 copyright_safe_in_kr / lb_compute_kr_safe 는 그대로 둔다 → 이미 발행된 책이 조용히 내려가지 않는다.
@@ -105,7 +105,12 @@ commit;
 
 -- 검증(적용 후 SELECT):
 --   select rights_reason, rights_kr, status, count(*) from library_books group by 1,2,3 order by 3,1;
---   기대(2026-12-04 측정): published pd_death_year_null 215 · cc_sa_hold 3 · pd_kr_expired 12 · cc_by_or_cc0 25.
+--   기대(2026-12-04 사망연도 백필 후 재측정): published pd_kr_expired 185 · pd_kr_within_70y 30 · pd_death_year_null 15
+--     · cc_sa_hold 3 · cc_by_or_cc0 25 (합 258). ready: free 58 · restricted 9 · unknown 7.
+--   → library_books_rights_review 48행(보호기간 내 30 = lcp-sourcing-p2-kr-restricted.md 목록).
+--   적용 직후 ready 16권(restricted 9 · unknown 7)은 새 발행이 막힌다.
+--   번역자: 이 함수는 저자만 본다. curation_metadata.death_year_evidence.translator_death_year(백필 기록)가 있으면
+--   함께 보도록 아래 is_pd 분기를 확장하는 안은 사용자 결정(현재 발행본 중 번역자 때문에 restricted 가 되는 책 0권).
 
 -- ── 롤백 SQL (승인 후 필요 시) ───────────────────────────────────
 -- begin;

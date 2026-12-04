@@ -165,6 +165,12 @@ export const LCP_HELP: HelpRegistry = {
               done: 'status 에서 넣은 책이 ready/published 인지, 실패면 status_message 를 본다. 고른 책·권리 근거·탈락 사유는 작업 폴더 report.md 에 남는다.',
             },
             {
+              title: '저자·번역자 사망연도 백필(권리 게이트 근거)',
+              detail:
+                '/db-checkpoint before 를 건 뒤 node scripts/lcp/death-year/export.mjs(DB 읽기만, author_death_year 빈 행과 번역 신호 행을 저자별로 work/chunk-NN.json 에 — resolve 가 끝난 청크의 저자는 다시 내지 않아 재실행 안전) → resolve.mjs(Wikidata P570 → Open Library 저자 기록. 동명이인은 대표작·작가 직업·생몰연도로 가리고, 필명·공저·익명·미해소는 비우고 사유를 남긴다. 응답은 work/cache 에 저장돼 재실행은 네트워크를 다시 부르지 않는다) → 출력 표본을 눈으로 확인 → import.mjs(기본 dry-run) → import.mjs --commit. import 는 author_death_year 가 아직 null 인 행만 채우고 curation_metadata 에는 death_year_evidence 키 하나만 더한다(다른 키 보존). 빈 값은 쓰지 않고 사유별 건너뜀 수를 출력하며, 같은 근거가 이미 있으면 건너뛰므로 몇 번을 다시 돌려도 안전하다. 끝나면 /db-checkpoint after.',
+              done: 'import 출력의 「사망연도 채움」과 「건너뜀(사유별)」을 보고, docs/proposals/lcp-sourcing-p2-impact.md 의 측정 질의를 다시 돌려 pd_death_null 이 줄었는지 확인한다. 1963 이후 사망(KR 보호기간 내) 발행본은 lcp-sourcing-p2-kr-restricted.md 목록으로 사용자 판단에 올린다 — 이 드레인은 발행 상태를 바꾸지 않는다.',
+            },
+            {
               title: '책별로 읽고 싶어지는 표지 제작',
               detail: 'node scripts/lcp/book-cover-drain.mjs export → status → next [book_id]. 발행 도서 전량과 검토·처리 중 도서를 읽어 개별 요청을 만든다(DB 쓰기 없음). 장르·유형·줄거리·연령에 맞는 호기심을 설계하고 내장 image_gen으로 권당 2:3 표지를 생성한다. 고전의 내용은 보존하되 고전 제본·회화풍을 반복하지 않고 사진·그래픽·콜라주·3D·일러스트와 구도·색감·타이포를 다르게 선택한다. 매체 이름만 바꾸고 그림이 비슷한 경우도 다시 설계한다.',
               done: '원본과 160px 썸네일에서 내용 일치·현대성·선택 매력·다른 책과의 구별·제목/저자 정확성을 직접 확인한다. 생성이나 검수가 안 된 책은 대기로 남긴다.',
@@ -622,6 +628,17 @@ LCP_HELP.curation.tabs!['검토 대기'] = {
 LCP_HELP.curation.tabs!['수집'] = {
   summary: '수집 방식에서 소스 카탈로그·추천·대량·소스별 ID를 선택합니다. 가져온 결과는 같은 도서 목록에 모입니다. 큐 추가가 끝나면 이전 검색·상태 조건을 해제하고 전체 목록으로 돌아갑니다.',
   when: '새 도서를 가져올 때. 검토와 발행은 목록에서 이어갑니다.',
+}
+// 소싱 요청 라인 — 키는 CURATION_LINES 의 sourcing 라벨. 화면: app/admin/curation/SourcingRunsPanel.tsx.
+LCP_HELP.curation.tabs!['소싱 요청'] = {
+  summary:
+    '말로 주문한 도서 소싱(/book-source) 실행 기록을 읽기 전용으로 봅니다. 실행마다 요청 해석 · 소스 조회 결과 · 후보 점수와 권리 판정(미국/한국/라이선스/근거 링크) · 선정 근거와 순위 뒤집기 사유 · 커밋된 도서의 LCP 상태(파일 스냅숏과 현재 library_books 값)를 보여 줍니다.',
+  when: '소싱 요청 실행이 끝난 뒤 무엇을 왜 골랐는지 확인할 때, 적재한 도서가 LCP 에서 어디까지 왔는지 볼 때.',
+  cautions: [
+    '이 화면은 파일(scripts/lcp/sourcing/runs/<실행>/)만 읽고 아무것도 쓰지 않습니다 — 검수·발행은 원본 도서 라인의 도서 목록에서 합니다.',
+    'commit.json · status.json 이 없는 실행은 아직 적재 전이거나 상태 확인 전입니다. 스냅숏은 확인 시각 값이라 「현재」 열과 다를 수 있습니다.',
+    '권리 「보류」는 탈락이 아닙니다 — 사망연도 같은 근거가 비어 있다는 뜻이며 선정 단계에서 근거 링크로 확인합니다.',
+  ],
 }
 
 // 이야기 판본 라인(LCP Story S4) — 키는 CURATION_LINES 의 story 라벨 그대로다(lib/admin/curation-view.ts).

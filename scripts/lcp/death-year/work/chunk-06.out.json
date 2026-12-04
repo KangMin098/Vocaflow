@@ -1,0 +1,1265 @@
+{
+  "chunk": 6,
+  "resolved_at": "2026-12-04T02:53:20.579Z",
+  "groups": [
+    {
+      "author": "Theodore Roosevelt",
+      "author_result": {
+        "name": "Theodore Roosevelt",
+        "death_year": 1919,
+        "birth_year": 1858,
+        "method": "wikidata_p570",
+        "match": "writer:26th President of the United States from 1901 to 1909 (1858–1919)",
+        "qid": "Q33866",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q33866"
+        ],
+        "namesakes": 2
+      },
+      "books": [
+        {
+          "id": "d8225f41-eed5-4521-a21c-09928f5414d1",
+          "title": "An Autobiography",
+          "status": "ready",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Thomas De Quincey",
+      "author_result": {
+        "name": "Thomas De Quincey",
+        "death_year": 1859,
+        "birth_year": 1785,
+        "method": "wikidata_p570",
+        "match": "writer:British author (1785–1859)",
+        "qid": "Q317160",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q317160"
+        ],
+        "namesakes": 2
+      },
+      "books": [
+        {
+          "id": "2affdbd9-1b41-4116-a0ab-29b8cabdc532",
+          "title": "Suspiria de Profundis",
+          "status": "archived",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "5375aef2-b4b5-4ecb-9aa6-67e7ed8c304d",
+          "title": "Confessions of an English Opium-Eater",
+          "status": "archived",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Thomas Gray",
+      "author_result": {
+        "name": "Thomas Gray",
+        "death_year": 1771,
+        "birth_year": 1716,
+        "method": "wikidata_p570",
+        "match": "notability:sitelinks 55 vs 0 (English poet and classical scholar (1716–1771))",
+        "qid": "Q315516",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q315516"
+        ],
+        "namesakes": 8
+      },
+      "books": [
+        {
+          "id": "d801be1f-2861-4ddd-88e1-ddfbf499dba5",
+          "title": "Poetry",
+          "status": "archived",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Thomas Hardy",
+      "author_result": {
+        "name": "Thomas Hardy",
+        "death_year": 1928,
+        "birth_year": 1840,
+        "method": "wikidata_p570",
+        "match": "p800:Tess of the d'Urbervilles",
+        "qid": "Q132805",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q132805"
+        ],
+        "namesakes": 8
+      },
+      "books": [
+        {
+          "id": "7c71827c-1063-4e7c-b967-e5aaff6021b0",
+          "title": "Tess of the d’Urbervilles",
+          "status": "published",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "a1400815-1c2a-4fae-a966-cf449f0fd043",
+          "title": "Far from the Madding Crowd",
+          "status": "published",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "ae33fa57-2221-4c07-ace8-de18d452275e",
+          "title": "Jude the Obscure",
+          "status": "published",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Thomas Hobbes",
+      "author_result": {
+        "name": "Thomas Hobbes",
+        "death_year": 1679,
+        "birth_year": 1588,
+        "method": "wikidata_p570",
+        "match": "p800:Leviathan",
+        "qid": "Q37621",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q37621"
+        ],
+        "namesakes": 2
+      },
+      "books": [
+        {
+          "id": "40b74f64-c3bc-4a95-9e52-3b19c9d77ee9",
+          "title": "Leviathan",
+          "status": "published",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Thomas Malory",
+      "author_result": {
+        "name": "Thomas Malory",
+        "death_year": 1471,
+        "birth_year": 1405,
+        "method": "wikidata_p570",
+        "match": "p800:Le Morte d'Arthur",
+        "qid": "Q309907",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q309907"
+        ],
+        "namesakes": 2
+      },
+      "books": [
+        {
+          "id": "a4855268-c637-4f0a-94bd-910ebd775153",
+          "title": "Le Morte d’Arthur",
+          "status": "published",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Thomas Mann",
+      "author_result": {
+        "name": "Thomas Mann",
+        "death_year": 1955,
+        "birth_year": 1875,
+        "method": "wikidata_p570",
+        "match": "p800:Buddenbrooks",
+        "qid": "Q37030",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q37030"
+        ],
+        "namesakes": 7
+      },
+      "books": [
+        {
+          "id": "e65656a2-38a1-4e58-814e-7372f0acac69",
+          "title": "Buddenbrooks",
+          "status": "ready",
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug",
+            "known_non_english_author"
+          ],
+          "translators": [
+            {
+              "slug": "h-t-lowe-porter",
+              "role": "translator",
+              "name": "H. T. Lowe Porter",
+              "death_year": 1963,
+              "birth_year": 1876,
+              "method": "wikidata_p570",
+              "match": "occupation:translator",
+              "qid": "Q5628593",
+              "evidence": [
+                "https://www.wikidata.org/wiki/Q5628593"
+              ],
+              "namesakes": 1
+            }
+          ],
+          "translator_death_year": 1963,
+          "translator_reason": null
+        },
+        {
+          "id": "ecddb75f-512d-4b74-8376-e3ed03510cf8",
+          "title": "Bashan and I",
+          "status": "archived",
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug",
+            "known_non_english_author"
+          ],
+          "translators": [
+            {
+              "slug": "herman-george-scheffauer",
+              "role": "translator",
+              "name": "Herman George Scheffauer",
+              "death_year": 1927,
+              "birth_year": 1878,
+              "method": "wikidata_p570",
+              "match": "occupation:translator",
+              "qid": "Q1611198",
+              "evidence": [
+                "https://www.wikidata.org/wiki/Q1611198"
+              ],
+              "namesakes": 1
+            }
+          ],
+          "translator_death_year": 1927,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Thornton W. Burgess",
+      "author_result": {
+        "name": "Thornton W. Burgess",
+        "death_year": 1965,
+        "birth_year": 1874,
+        "method": "wikidata_p570",
+        "match": "writer:American writer and conservationist (1874–1965)",
+        "qid": "Q7796519",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q7796519"
+        ],
+        "namesakes": 1
+      },
+      "books": [
+        {
+          "id": "2966167a-5a7d-40f0-a6e2-88e66ba65125",
+          "title": "Green Forest Stories",
+          "status": "published",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "e3a6e434-c56b-463e-9238-f7f5216d5f20",
+          "title": "Green Meadow Stories",
+          "status": "published",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Tom Godwin",
+      "author_result": {
+        "name": "Tom Godwin",
+        "death_year": 1980,
+        "birth_year": 1915,
+        "method": "wikidata_p570",
+        "match": "writer:American writer (1915–1980)",
+        "qid": "Q1171128",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q1171128"
+        ],
+        "namesakes": 2
+      },
+      "books": [
+        {
+          "id": "ffcbd107-2e56-4e11-8702-c20daf1cfe31",
+          "title": "The Survivors",
+          "status": "published",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Tom Taylor",
+      "author_result": {
+        "name": "Tom Taylor",
+        "death_year": 1880,
+        "birth_year": 1817,
+        "method": "wikidata_p570",
+        "match": "p800:Our American Cousin",
+        "qid": "Q2329794",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q2329794"
+        ],
+        "namesakes": 8
+      },
+      "books": [
+        {
+          "id": "67e8878f-3c9d-4e2b-8d2c-0e7225a5b868",
+          "title": "Our American Cousin",
+          "status": "archived",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Victor Hugo",
+      "author_result": {
+        "name": "Victor Hugo",
+        "death_year": 1885,
+        "birth_year": 1802,
+        "method": "wikidata_p570",
+        "match": "p800:Les Misérables",
+        "qid": "Q535",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q535"
+        ],
+        "namesakes": 4
+      },
+      "books": [
+        {
+          "id": "2ee87d41-2fd1-4017-9156-d5c861d17b1b",
+          "title": "Les Misérables",
+          "status": "published",
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug",
+            "known_non_english_author"
+          ],
+          "translators": [
+            {
+              "slug": "isabel-f-hapgood",
+              "role": "translator",
+              "name": "Isabel F. Hapgood",
+              "death_year": 1928,
+              "birth_year": 1851,
+              "method": "wikidata_p570",
+              "match": "occupation:translator",
+              "qid": "Q6077616",
+              "evidence": [
+                "https://www.wikidata.org/wiki/Q6077616"
+              ],
+              "namesakes": 1
+            }
+          ],
+          "translator_death_year": 1928,
+          "translator_reason": null
+        },
+        {
+          "id": "9a7ed1d2-c7b4-40ff-b0b7-79123ef77fa8",
+          "title": "Notre-Dame de Paris",
+          "status": "published",
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug",
+            "known_non_english_author"
+          ],
+          "translators": [
+            {
+              "slug": "isabel-f-hapgood",
+              "role": "translator",
+              "name": "Isabel F. Hapgood",
+              "death_year": 1928,
+              "birth_year": 1851,
+              "method": "wikidata_p570",
+              "match": "occupation:translator",
+              "qid": "Q6077616",
+              "evidence": [
+                "https://www.wikidata.org/wiki/Q6077616"
+              ],
+              "namesakes": 1
+            }
+          ],
+          "translator_death_year": 1928,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Virginia Woolf",
+      "author_result": {
+        "name": "Virginia Woolf",
+        "death_year": 1941,
+        "birth_year": 1882,
+        "method": "wikidata_p570",
+        "match": "p800:Mrs Dalloway",
+        "qid": "Q40909",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q40909"
+        ],
+        "namesakes": 1
+      },
+      "books": [
+        {
+          "id": "303e85d5-9e60-4dde-b3c4-be65b15882ce",
+          "title": "Night and Day",
+          "status": "published",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "808f346b-35cd-439e-a0a6-c3b3203ddee8",
+          "title": "The Voyage Out",
+          "status": "published",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "fb1da33f-4165-4ad6-b244-aeac3ec3ac96",
+          "title": "Mrs. Dalloway",
+          "status": "published",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "W. E. B. Du Bois",
+      "author_result": {
+        "name": "W. E. B. Du Bois",
+        "death_year": 1963,
+        "birth_year": 1868,
+        "method": "wikidata_p570",
+        "match": "writer:American sociologist and activist (1868–1963)",
+        "qid": "Q158060",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q158060"
+        ],
+        "namesakes": 1
+      },
+      "books": [
+        {
+          "id": "3afbdab5-4ec3-462b-97fd-fab00b521f2f",
+          "title": "Darkwater",
+          "status": "published",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "W. R. Burnett",
+      "author_result": {
+        "name": "W. R. Burnett",
+        "death_year": 1982,
+        "birth_year": 1899,
+        "method": "wikidata_p570",
+        "match": "writer:novelist, screenwriter (1899-1982)",
+        "qid": "Q1287768",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q1287768"
+        ],
+        "namesakes": 1
+      },
+      "books": [
+        {
+          "id": "9828e18e-cb0b-48c2-9671-fc8e9419a03a",
+          "title": "Little Caesar",
+          "status": "archived",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "W. Somerset Maugham",
+      "author_result": {
+        "name": "W. Somerset Maugham",
+        "death_year": 1965,
+        "birth_year": 1874,
+        "method": "wikidata_p570",
+        "match": "writer:English playwright and author (1874–1965)",
+        "qid": "Q134942",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q134942"
+        ],
+        "namesakes": 1
+      },
+      "books": [
+        {
+          "id": "6804dcca-f79f-47bf-a0b9-12cfd1bb4a3f",
+          "title": "Ashenden",
+          "status": "ready",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Walter Noble Burns",
+      "author_result": {
+        "name": "Walter Noble Burns",
+        "death_year": 1932,
+        "birth_year": 1866,
+        "method": "wikidata_p570",
+        "match": "writer:American writer (1866–1932)",
+        "qid": "Q26179513",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q26179513"
+        ],
+        "namesakes": 1
+      },
+      "books": [
+        {
+          "id": "f4c2effc-b7df-4427-9a21-c0e69b0a61ec",
+          "title": "Tombstone",
+          "status": "published",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Walter Pater",
+      "author_result": {
+        "name": "Walter Pater",
+        "death_year": 1894,
+        "birth_year": 1839,
+        "method": "wikidata_p570",
+        "match": "p800:Marius the Epicurean",
+        "qid": "Q352528",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q352528"
+        ],
+        "namesakes": 1
+      },
+      "books": [
+        {
+          "id": "6b1323f7-fc8f-4a40-a7db-7e8b3ada9e67",
+          "title": "Marius the Epicurean",
+          "status": "published",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Wilfred Owen",
+      "author_result": {
+        "name": "Wilfred Owen",
+        "death_year": 1918,
+        "birth_year": 1893,
+        "method": "wikidata_p570",
+        "match": "notability:sitelinks 55 vs 0 (English Skateboarder 1893-1918))",
+        "qid": "Q212719",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q212719"
+        ],
+        "namesakes": 2
+      },
+      "books": [
+        {
+          "id": "d1703d70-0c78-46ce-9a3d-a6c2a65b7e32",
+          "title": "Poetry",
+          "status": "published",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Will James",
+      "author_result": {
+        "name": "Will James",
+        "death_year": 1942,
+        "birth_year": 1892,
+        "method": "wikidata_p570",
+        "match": "p800:Smoky, the Cowhorse",
+        "qid": "Q3568291",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q3568291"
+        ],
+        "namesakes": 7
+      },
+      "books": [
+        {
+          "id": "f34f36d4-d4b7-4d5b-9ce5-9a749304e5c5",
+          "title": "Smoky the Cowhorse",
+          "status": "published",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Willa Cather",
+      "author_result": {
+        "name": "Willa Cather",
+        "death_year": 1947,
+        "birth_year": 1873,
+        "method": "wikidata_p570",
+        "match": "p800:Death Comes for the Archbishop",
+        "qid": "Q229480",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q229480"
+        ],
+        "namesakes": 1
+      },
+      "books": [
+        {
+          "id": "619f05cb-5229-4633-8c53-e5558144d671",
+          "title": "Death Comes for the Archbishop",
+          "status": "published",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "William Carlos Williams",
+      "author_result": {
+        "name": "William Carlos Williams",
+        "death_year": 1963,
+        "birth_year": 1883,
+        "method": "wikidata_p570",
+        "match": "writer:American poet (1883-1963)",
+        "qid": "Q178106",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q178106"
+        ],
+        "namesakes": 1
+      },
+      "books": [
+        {
+          "id": "58dd73b2-49f6-4344-8f58-7ebf8e584b11",
+          "title": "Poetry",
+          "status": "ready",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "William Congreve",
+      "author_result": {
+        "name": "William Congreve",
+        "death_year": 1729,
+        "birth_year": 1670,
+        "method": "wikidata_p570",
+        "match": "writer:British writer (1670-1729)",
+        "qid": "Q366805",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q366805"
+        ],
+        "namesakes": 3
+      },
+      "books": [
+        {
+          "id": "5cd30c72-2c74-43d6-a03f-a9fdc3090765",
+          "title": "The Way of the World",
+          "status": "published",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "William Faulkner",
+      "author_result": {
+        "name": "William Faulkner",
+        "death_year": 1962,
+        "birth_year": 1897,
+        "method": "wikidata_p570",
+        "match": "p800:As I Lay Dying",
+        "qid": "Q38392",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q38392"
+        ],
+        "namesakes": 6
+      },
+      "books": [
+        {
+          "id": "ecbd9e6e-0166-41a9-adce-70f25d8d3260",
+          "title": "As I Lay Dying",
+          "status": "archived",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "William Gerhardie",
+      "author_result": {
+        "name": "William Gerhardie",
+        "death_year": 1977,
+        "birth_year": 1895,
+        "method": "wikidata_p570",
+        "match": "writer:British writer (1895–1977)",
+        "qid": "Q1769189",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q1769189"
+        ],
+        "namesakes": 1
+      },
+      "books": [
+        {
+          "id": "ee08a079-c3fe-403e-82cd-32855b6bb4f5",
+          "title": "Futility",
+          "status": "published",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "William James",
+      "author_result": {
+        "name": "William James",
+        "death_year": 1910,
+        "birth_year": 1842,
+        "method": "wikidata_p570",
+        "match": "p800:The Varieties of Religious Experience",
+        "qid": "Q125249",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q125249"
+        ],
+        "namesakes": 5
+      },
+      "books": [
+        {
+          "id": "166773ba-56e7-469c-87ed-901aa9dd42cc",
+          "title": "The Varieties of Religious Experience",
+          "status": "ready",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "c750f4c7-edf6-407d-9e08-8f9fd73ba4a7",
+          "title": "Pragmatism",
+          "status": "published",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "William Makepeace Thackeray",
+      "author_result": {
+        "name": "William Makepeace Thackeray",
+        "death_year": 1863,
+        "birth_year": 1811,
+        "method": "wikidata_p570",
+        "match": "writer:British novelist (1811–1863)",
+        "qid": "Q167768",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q167768"
+        ],
+        "namesakes": 2
+      },
+      "books": [
+        {
+          "id": "9b31ec25-00d9-44eb-b619-41838b9bdd4c",
+          "title": "The History of Henry Esmond",
+          "status": "archived",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "William Morris",
+      "author_result": {
+        "name": "William Morris",
+        "death_year": 1896,
+        "birth_year": 1834,
+        "method": "wikidata_p570",
+        "match": "notability:sitelinks 78 vs 1 (textile designer, artist, writer, printer (1834–1896))",
+        "qid": "Q182589",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q182589"
+        ],
+        "namesakes": 7
+      },
+      "books": [
+        {
+          "id": "0681fde8-f0b8-4986-94c1-6073f5e55078",
+          "title": "The Water of the Wondrous Isles",
+          "status": "archived",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "William Shakespeare",
+      "author_result": {
+        "name": "William Shakespeare",
+        "death_year": 1616,
+        "birth_year": 1564,
+        "method": "wikidata_p570",
+        "match": "p800:Hamlet",
+        "qid": "Q692",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q692"
+        ],
+        "namesakes": 7
+      },
+      "books": [
+        {
+          "id": "076e6424-2f35-4b42-b148-809d2ebf5b19",
+          "title": "Love’s Labour’s Lost",
+          "status": "ready",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "0a5fc83a-2588-4158-898b-376ba101d8b4",
+          "title": "Coriolanus",
+          "status": "published",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "0d41159f-00fc-4634-9512-297fbbfb39a7",
+          "title": "All’s Well That Ends Well",
+          "status": "published",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "2073fd09-30ff-45b3-915f-eebecbdcfbc7",
+          "title": "Pericles",
+          "status": "published",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "228264ab-509f-4ea3-9667-96a239275300",
+          "title": "Henry VI, Part III",
+          "status": "published",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "261e53e1-2e6b-4c1d-aa43-b4e1ca0f7718",
+          "title": "The Comedy of Errors",
+          "status": "published",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "29f37272-6c65-46b0-9e43-85b31324358d",
+          "title": "Richard III",
+          "status": "published",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "2a0ebb17-91c0-4da2-9e23-646e92c40bdb",
+          "title": "Edward III",
+          "status": "published",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "2b48a4b8-0b1e-4981-b346-932b47c00400",
+          "title": "Poetry",
+          "status": "published",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "2c955d30-f613-4e2d-a4e5-42b4f41cbf59",
+          "title": "Julius Caesar",
+          "status": "archived",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "2db5c18d-5594-45cd-94d5-29e7db339e77",
+          "title": "Henry V",
+          "status": "published",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "37e67ddb-9b24-4121-a85b-9bdf4e357cf2",
+          "title": "Macbeth",
+          "status": "published",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "3c7c8674-3f7e-4910-a91c-bfea9889f550",
+          "title": "Measure for Measure",
+          "status": "published",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "42f3bce4-5cae-4cda-ae40-f1da16d8ad99",
+          "title": "Hamlet",
+          "status": "published",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "4d0e9f55-64ce-4c09-819f-37f1d94f274b",
+          "title": "Henry VI, Part II",
+          "status": "published",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "58fe9c13-cbfc-4c00-a910-48cb63f5fefe",
+          "title": "Henry IV, Part II",
+          "status": "published",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "608f08b7-7aeb-4411-9c10-35576122d97a",
+          "title": "Antony and Cleopatra",
+          "status": "published",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "6c426583-5fb3-415d-a13a-904bd134d53c",
+          "title": "Cymbeline",
+          "status": "published",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "7342926e-3e0c-445c-856e-3ae505d3466f",
+          "title": "King Lear",
+          "status": "published",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "7fae2c65-a2d8-4596-a9fa-a3c99ed84a73",
+          "title": "Much Ado About Nothing",
+          "status": "published",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "8b081b58-c0aa-4451-88b3-04768226ee04",
+          "title": "Romeo and Juliet",
+          "status": "archived",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "964122d5-0377-49d7-9081-24e6994ba928",
+          "title": "Henry VI, Part I",
+          "status": "archived",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "aadc1e2c-16d4-4872-bef5-5ace00b9910a",
+          "title": "As You Like It",
+          "status": "published",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "aed07125-e66e-48fd-8e89-3d576ffda13e",
+          "title": "Othello",
+          "status": "archived",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "eea11072-33b1-413d-a266-85c080563355",
+          "title": "The Winter’s Tale",
+          "status": "archived",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "fd327956-9998-45ff-91bd-66d7fd96025a",
+          "title": "The Merry Wives of Windsor",
+          "status": "published",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "William Wells Brown",
+      "author_result": {
+        "name": "William Wells Brown",
+        "death_year": 1884,
+        "birth_year": 1814,
+        "method": "wikidata_p570",
+        "match": "writer:American abolitionist lecturer, novelist, playwright, and historian (1814–1884)",
+        "qid": "Q961244",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q961244"
+        ],
+        "namesakes": 1
+      },
+      "books": [
+        {
+          "id": "55ff4c9d-c6b1-4279-b962-1ae0c6756766",
+          "title": "Clotel",
+          "status": "published",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Woodrow Wilson",
+      "author_result": {
+        "name": "Woodrow Wilson",
+        "death_year": 1924,
+        "birth_year": 1856,
+        "method": "wikidata_p570",
+        "match": "writer:28th President of the United States (1913–1921)",
+        "qid": "Q34296",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q34296"
+        ],
+        "namesakes": 2
+      },
+      "books": [
+        {
+          "id": "344f6c16-84bf-4d68-a302-1747eede48c2",
+          "title": "The New Freedom",
+          "status": "published",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Zitkála-Šá",
+      "author_result": {
+        "name": "Zitkála-Šá",
+        "death_year": 1938,
+        "birth_year": 1876,
+        "method": "wikidata_p570",
+        "match": "writer:Yankton Dakota writer (1876-1938)",
+        "qid": "Q2668090",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q2668090"
+        ],
+        "namesakes": 1
+      },
+      "books": [
+        {
+          "id": "39035bf2-1fbf-4d1c-a859-5830e8a11a82",
+          "title": "American Indian Stories",
+          "status": "published",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "c5c2c907-b33f-47be-84e0-ec044d23ed13",
+          "title": "Old Indian Legends",
+          "status": "published",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    }
+  ]
+}

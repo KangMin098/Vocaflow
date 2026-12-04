@@ -1,0 +1,24 @@
+◇ injected env (5) from apps\web\.env.local // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+........................................
+D:\workspace\Vocaflow-main-serving\scripts\lcp\death-year\work\chunk-01.out.json · 저자 40
+........................................
+D:\workspace\Vocaflow-main-serving\scripts\lcp\death-year\work\chunk-02.out.json · 저자 40
+........................................
+D:\workspace\Vocaflow-main-serving\scripts\lcp\death-year\work\chunk-03.out.json · 저자 40
+........................................
+D:\workspace\Vocaflow-main-serving\scripts\lcp\death-year\work\chunk-04.out.json · 저자 40
+........................................
+D:\workspace\Vocaflow-main-serving\scripts\lcp\death-year\work\chunk-05.out.json · 저자 40
+...............................
+D:\workspace\Vocaflow-main-serving\scripts\lcp\death-year\work\chunk-06.out.json · 저자 31
+저자 결과(사유별): {
+  anonymous_or_no_author: 1,
+  filled: 218,
+  pseudonym: 2,
+  conflicting_p570: 1,
+  'wikidata_no_human_match+openlibrary_no_death_date': 3,
+  'wikidata_no_p570+openlibrary_no_death_date': 1,
+  ambiguous_namesake: 2,
+  'wikidata_no_p570+openlibrary_no_title_match': 1,
+  'wikidata_no_hit+openlibrary_no_death_date': 2
+}
