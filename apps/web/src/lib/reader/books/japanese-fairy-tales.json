@@ -1,12 +1,12 @@
 {
   "bookId": "a050fbbd-8d81-41c9-8b3c-fdfa066b071d",
   "productionCoverage": {
-    "complete": false,
-    "acceptedCuts": 113,
+    "complete": true,
+    "acceptedCuts": 118,
     "plannedStoryPages": 118,
     "frontmatterPages": 1,
     "sourceUnits": 23,
-    "completedStoryChapters": 21,
+    "completedStoryChapters": 22,
     "totalStories": 22,
     "registeredStatus": "curating",
     "copyrightSafeInKr": false,
@@ -1175,6 +1175,58 @@
           "alt": "두 볼에 혹이 생긴 노인이 양손으로 얼굴을 만지며 놀란다.",
           "imagePosition": "center",
           "imageBase": "/reading-illustrations/japanese-fairy-tales/t21-p04"
+        }
+      ]
+    },
+    {
+      "chapter": 23,
+      "sourceHash": "ac9c3505e53a9030d9f34ebcb684c0da4037f42048e2b5edfb7c21ba091fb4ad",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 1,
+          "start": 0,
+          "end": 3364,
+          "clue": "Hako was made commander of the left wing of the front army, and Eiko of the right.",
+          "alt": "거대한 여왕 조카가 궁정에서 서로 다른 갑옷을 입은 하코와 에이코에게 군대를 지휘하도록 명한다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/japanese-fairy-tales/t22-p01"
+        },
+        {
+          "number": 2,
+          "start": 3366,
+          "end": 6734,
+          "clue": "As soon as his feet touched the flood it divided, and a good road appeared,",
+          "alt": "흰 수염의 노인이 물에 발을 디디자 홍수가 갈라지고 두 장수가 드러난 길에서 그를 바라본다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/japanese-fairy-tales/t22-p02"
+        },
+        {
+          "number": 3,
+          "start": 6736,
+          "end": 10091,
+          "clue": "as soon as the ashes mingled with the water a stiff mud was formed,",
+          "alt": "불의 왕이 지켜보는 가운데 병사들이 재를 물에 뿌려 단단한 진흙이 생기게 한다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/japanese-fairy-tales/t22-p03"
+        },
+        {
+          "number": 4,
+          "start": 10093,
+          "end": 13470,
+          "clue": "she mounted them, and rode heavenwards, carrying in her hands the vase containing the paste",
+          "alt": "조카 여왕이 항아리를 두 손으로 받쳐 들고 구름을 타고 갈라진 하늘을 향해 올라간다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/japanese-fairy-tales/t22-p04"
+        },
+        {
+          "number": 5,
+          "start": 13472,
+          "end": 16388,
+          "clue": "They set out in good spirits, riding above the clouds,",
+          "alt": "서로 다른 옷을 입은 두 사자가 각자의 수레를 타고 구름 위를 날아간다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/japanese-fairy-tales/t22-p05"
         }
       ]
     }
