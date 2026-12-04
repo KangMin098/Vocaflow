@@ -1,0 +1,197 @@
+// apps/web/src/lib/csat/bundles/load.ts
+//
+// **서버 전용 — 기출 묶음 자료의 정답 보호 경계.** 묶음 정의(`<id>.json`)와 강의 조각(`<id>.lecture.json`)을 읽어
+//   ① 첫 응답용 `PublicBundle`(정답 · 근거 · 함정 · 역할 · 대조 · 기준 · 과제 accept 없음)
+//   ② 노출 원장(learning_exposures · answer_direct) 확인 뒤의 공개 자료(문항 메모 · 대조 장 · 강의 조각)
+// 로 나눈다. 클라이언트 컴포넌트는 이 파일을 import 하지 않는다(정답이 번들에 들어간다).
+
+import 'server-only'
+
+import type { SupabaseClient } from '@supabase/supabase-js'
+
+import { toItemSlug } from '@/lib/csat/item-slug'
+import { speakSegments } from '@/lib/csat/lecture/speakable'
+import type { LectureCue, LectureRole, LectureSegment } from '@/lib/csat/lecture/types'
+import { withComputedTimes } from '@/lib/csat/lecture/validate'
+
+import type { BundleDef, ContrastReveal, FragmentKind, FragmentPart, FragmentPause, FragmentPayload, ItemReveal, PublicBundle, PublicBundleItem, TaskGrade } from './model'
+import blank01 from './blank-01.json'
+import blank01Lecture from './blank-01.lecture.json'
+import insert01 from './insert-01.json'
+import insert01Lecture from './insert-01.lecture.json'
+import purpose01 from './purpose-01.json'
+import purpose01Lecture from './purpose-01.lecture.json'
+
+// ── 강의 조각 원본(규격 v2 §4) ───────────────────────────────────────
+
+export interface ShortCue { r: LectureRole; t: string; p?: number; s: (string | { en: string })[] }
+export interface RawFragment { cues: ShortCue[]; pauses?: FragmentPause[] }
+export interface BundleLectureData {
+  bundle: string
+  spec: string
+  items: Record<string, { open?: RawFragment; transform?: RawFragment; lures?: Record<string, { long?: RawFragment; short?: RawFragment }> }>
+  contrast?: RawFragment
+}
+
+/** 강의 자료가 규격 모양인지(작성 중인 자료는 null — 화면은 강의 없이 판단 · 대조로 간다) */
+function lectureOf(raw: unknown): BundleLectureData | null {
+  const r = raw as Partial<BundleLectureData> | null
+  return r && typeof r === 'object' && r.items && typeof r.items === 'object' ? (r as BundleLectureData) : null
+}
+
+/** 묶음 등록부 — id → 정의 · 강의. 새 묶음은 여기 한 줄 */
+const BUNDLES: Record<string, { def: BundleDef; lecture: BundleLectureData | null }> = Object.fromEntries(
+  [
+    { def: purpose01 as BundleDef, lecture: lectureOf(purpose01Lecture) },
+    { def: blank01 as BundleDef, lecture: lectureOf(blank01Lecture) },
+    { def: insert01 as BundleDef, lecture: lectureOf(insert01Lecture) },
+  ].map((b) => [b.def.id, b]),
+)
+
+export const BUNDLE_IDS = Object.keys(BUNDLES)
+
+export const BUNDLE_ID = /^[a-z]+-\d{2}$/
+
+/** 기능 스위치 — 꺼져 있으면 화면 · 라우트 모두 404 */
+export const bundlesEnabled = () => process.env.CSAT_BUNDLE_SAMPLES === '1'
+
+export function getBundle(id: string): BundleDef | null {
+  return BUNDLE_ID.test(id) ? BUNDLES[id]?.def ?? null : null
+}
+export function getBundleLecture(id: string): BundleLectureData | null {
+  return BUNDLE_ID.test(id) ? BUNDLES[id]?.lecture ?? null : null
+}
+
+/** 묶음 안 문항인가 — slug 를 받아 id 로 */
+export function bundleItemOf(def: BundleDef, slug: string): BundleDef['items'][number] | null {
+  return def.items.find((x) => toItemSlug(x.id) === slug) ?? null
+}
+
+// ── ① 첫 응답 ────────────────────────────────────────────────────────
+
+export interface ItemServerInfo {
+  label: string
+  analysisVersion: number | null
+  sentences: number[] | null
+  judgeable: boolean
+}
+
+/** 정답을 담은 칸을 하나도 옮기지 않는다 — 명시한 칸만 새 객체로 만든다(전개 연산자 금지) */
+export function publicBundleOf(def: BundleDef, info: Record<string, ItemServerInfo>, relationLabel: string): PublicBundle {
+  const items: PublicBundleItem[] = def.items.map((ref) => {
+    const i = info[ref.id]
+    const roleCount = def.itemNotes[ref.id]?.roles?.length ?? 0
+    return {
+      id: ref.id,
+      slug: toItemSlug(ref.id),
+      role: ref.role,
+      label: i?.label ?? ref.id,
+      analysisVersion: i?.analysisVersion ?? null,
+      // 지도 문장 길이가 없으면 문장 수만큼 같은 폭 — 문장 수는 정답이 아니다
+      sentences: i?.sentences?.length ? i.sentences : Array.from({ length: roleCount }, () => 1),
+      // 묶음 메모는 특정 분석 판본의 문장 번호에 묶여 있다 — 판본이 바뀌었으면 받지 않는다(fail-closed)
+      judgeable: Boolean(i?.judgeable && i.analysisVersion === ref.analysisVersion),
+      srcSlug: ref.src ? toItemSlug(ref.src) : null,
+    }
+  })
+  return { id: def.id, title: def.title, typeId: def.typeId, relationLabel, task: { prompt: def.task.prompt, options: [...def.task.options] }, items }
+}
+
+export function gradeTask(def: BundleDef, pick: number): TaskGrade {
+  return { correct: pick === def.task.accept, accept: def.task.accept, why: def.task.why }
+}
+
+// ── ② 공개 뒤 ────────────────────────────────────────────────────────
+
+export function itemRevealOf(def: BundleDef, itemId: string): ItemReveal | null {
+  const n = def.itemNotes[itemId]
+  if (!n) return null
+  return { itemId, roles: n.roles ?? [], roleLabels: def.roleLabels, evidence: n.evidence, lureSpots: n.lureSpots ?? {}, lureHow: n.lureHow ?? {}, frame: n.frame ?? n.speechAct ?? null, cue: n.cue ?? '' }
+}
+
+export function studyItemIds(def: BundleDef): string[] {
+  return def.items.filter((x) => x.role === 'study').map((x) => x.id)
+}
+
+export function contrastRevealOf(def: BundleDef): ContrastReveal {
+  return {
+    contrast: def.contrast,
+    criterion: def.criterion,
+    roleLabels: def.roleLabels,
+    maps: studyItemIds(def).map((id) => ({ itemId: id, roles: def.itemNotes[id]?.roles ?? [], evidence: def.itemNotes[id]?.evidence ?? [] })),
+  }
+}
+
+/** 이 학습자가 이 문항들 모두에 정답 노출(answer_direct)을 원장에 남겼나 — 조회 실패는 「없음」(fail-closed) */
+export async function hasAnswerExposure(db: SupabaseClient, userId: string, itemIds: readonly string[]): Promise<boolean> {
+  for (const id of itemIds) {
+    const { data, error } = await db.from('learning_exposures').select('id').eq('user_id', userId).eq('item_ref', id).eq('kind', 'answer_direct').limit(1)
+    if (error || !Array.isArray(data) || data.length === 0) return false
+  }
+  return true
+}
+
+// ── 강의 조각 ────────────────────────────────────────────────────────
+
+const DEFAULT_PAUSE: Partial<Record<LectureRole, number>> = { intro: 500, evidence: 800, eliminate: 400, trap: 600, wrapup: 900 }
+
+/** 약식 큐 → 엔진 큐(id c1…) · 멈춤 자리에서 토막을 나눈다. reveal=false 면 멈춤의 accept 를 지운다 */
+export function fragmentParts(f: RawFragment, reveal: boolean, idPrefix = ''): FragmentPart[] {
+  const cues: LectureCue[] = f.cues.map((c, i) => {
+    const segs: LectureSegment[] = c.s.map((x) => (typeof x === 'string' ? { lang: 'ko-KR' as const, text: x } : { lang: 'en-US' as const, text: x.en }))
+    return {
+      id: `${idPrefix}c${i + 1}`,
+      order: i + 1,
+      role: c.r,
+      target: c.t.startsWith('sentence:') ? { kind: 'anchor' as const, id: c.t } : { kind: 'analysis' as const, id: c.t },
+      segments: speakSegments(segs),
+      est_sec: 0,
+      pause_after_ms: c.p ?? DEFAULT_PAUSE[c.r] ?? 500,
+    }
+  })
+  const timed = withComputedTimes({ item_id: 'bundle', version: 1, total_sec_est: 0, generated_by: 'bundle-v2', rubric_score: 0, cues }).cues
+  const pauses = (f.pauses ?? []).map((p) => (reveal ? { ...p } : { after: p.after, ask: p.ask, prompt: p.prompt, ...(p.options ? { options: [...p.options] } : {}) }))
+  const parts: FragmentPart[] = []
+  let buf: LectureCue[] = []
+  timed.forEach((c, i) => {
+    buf.push(c)
+    const pause = pauses.find((p) => p.after === `c${i + 1}`) ?? null
+    if (pause) {
+      parts.push({ cues: buf, pause })
+      buf = []
+    }
+  })
+  if (buf.length) parts.push({ cues: buf, pause: null })
+  return parts
+}
+
+/**
+ * 조각 하나를 고른다. 열 수 없거나 없으면 null.
+ *   open      — 언제든(멈춤 accept 는 reveal 일 때만)
+ *   transform — 공개 뒤
+ *   lure      — 공개 뒤 · choice 가 있으면 그 선지의 size 판, 없으면 모든 선지의 짧은 판
+ *   contrast  — 두 공부 문항 공개 뒤
+ * 노출 판단은 호출부(라우트)가 한다 — 여기는 `reveal` 만 받는다.
+ */
+export function pickFragment(lec: BundleLectureData, o: { kind: FragmentKind; itemId: string | null; choice: number | null; size: 'long' | 'short' | null; reveal: boolean }): FragmentPayload | null {
+  if (o.kind === 'contrast') {
+    if (!o.reveal || !lec.contrast) return null
+    return { kind: 'contrast', choice: null, size: null, parts: fragmentParts(lec.contrast, true) }
+  }
+  const it = o.itemId ? lec.items[o.itemId] : null
+  if (!it) return null
+  if (o.kind === 'open') return it.open ? { kind: 'open', choice: null, size: null, parts: fragmentParts(it.open, o.reveal) } : null
+  if (!o.reveal) return null
+  if (o.kind === 'transform') return it.transform ? { kind: 'transform', choice: null, size: null, parts: fragmentParts(it.transform, true) } : null
+  const lures = it.lures ?? {}
+  if (o.choice != null) {
+    const size = o.size ?? 'long'
+    const f = lures[String(o.choice)]?.[size]
+    return f ? { kind: 'lure', choice: o.choice, size, parts: fragmentParts(f, true) } : null
+  }
+  const shorts = Object.keys(lures).sort().flatMap((n) => {
+    const f = lures[n]?.short
+    return f ? fragmentParts(f, true, `l${n}-`) : []
+  })
+  return shorts.length ? { kind: 'lure', choice: null, size: 'short', parts: shorts } : null
+}

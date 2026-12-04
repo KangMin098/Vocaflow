@@ -1,0 +1,60 @@
+'use client'
+
+// apps/web/src/components/csat/bundle/BundlePaper.tsx
+//
+// 묶음의 원문 곁판 — 문항 화면(AnalysisTheater)과 같은 기기 문제지(`ItemPaper`)를 옆에 띄운다. 시험지와 막대를 오가며 번호를 세지 않게.
+//   · 원문 글자는 서버에서 오지 않는다(D15) — 학습자 기기에 읽힌 문제지만. 없으면 ItemPaper 안의 PaperDrop 안내가 뜨고, 문장 막대가 그대로 주 경로다.
+//   · 짚기(onPick)가 있으면 문제지 위 문장을 눌러 고른다 — 누른 범위를 골격 문장 번호로(`skeletonSentenceForRange`).
+//   · 공개 뒤에는 근거(실선) · 비튼 자리(점선)를 문제지 위에도 그린다(ItemPaper tones).
+// 곁판일 뿐 두 번째 과제가 아니다 — 단추 · 주 행동이 없다.
+
+import { useState } from 'react'
+
+import { paperSentenceRanges } from '@/lib/csat/attempts/paper-ranges'
+import type { LearnerCatalog } from '@/lib/csat/session/catalog'
+import { ItemPaper, type PaperPassage, type PaperTones } from '@/components/csat/theater/ItemPaper'
+import { skeletonSentenceForRange } from '@/components/csat/theater/judge-paper-pick'
+
+import styles from './bundle.module.css'
+
+export function BundlePaper({ catalog, itemId, label, sentences, onPick, evidence = [], lure = [], mine = null }: {
+  catalog: LearnerCatalog
+  itemId: string
+  label: string
+  /** 골격 문장 길이 — 문제지 범위 ↔ 문장 번호 */
+  sentences: number[]
+  onPick?: (sentence: number) => void
+  evidence?: readonly number[]
+  lure?: readonly number[]
+  mine?: number | null
+}) {
+  const [passage, setPassage] = useState<PaperPassage | null>(null)
+  const [examId, noRaw] = itemId.split('#')
+  const text = passage?.itemId === itemId ? passage.passage : null
+  const ranges = (xs: readonly number[]) => paperSentenceRanges(text, sentences, xs)
+  const tones: PaperTones | null = evidence.length || lure.length || mine != null ? { answer: ranges(evidence), lure: ranges(lure), mine: mine != null ? ranges([mine]) : [], flash: [], flashKey: 0 } : null
+  return (
+    <aside className={styles.paper} aria-label={`기출문제 원본 · ${label}`} data-testid="bundle-paper" data-status={passage?.itemId === itemId ? passage.status ?? 'ready' : 'loading'}>
+      <p className={`${styles.hint} break-keep`}>
+        <b>원문</b> · {label}
+        {onPick && text ? ' — 문장을 눌러 고를 수 있어요' : ''}
+      </p>
+      <ItemPaper
+        key={itemId}
+        catalog={catalog}
+        examId={examId}
+        no={Number(noRaw)}
+        onPassageChange={setPassage}
+        tones={tones}
+        onSentenceSelect={
+          onPick && text
+            ? (r) => {
+                const k = skeletonSentenceForRange(text, sentences, r)
+                if (k != null) onPick(k)
+              }
+            : undefined
+        }
+      />
+    </aside>
+  )
+}

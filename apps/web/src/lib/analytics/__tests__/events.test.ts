@@ -166,6 +166,8 @@ describe('허용 이벤트 목록', () => {
     // 2026-11-14 — 판단 먼저 3종(DB 허용 목록 20261114190000_funnel_events_judge_first_events)
     'csat_judge_submitted',
     'csat_judge_skipped',
+    // 2026-12-04 — 기출 묶음 샘플(스위치 뒤). DB 허용 목록(funnel_events_event_check) 추가는 승인 대기 — 그 전에는 서버 insert 가 경고만 남긴다
+    'csat_bundle_step',
     'csat_contrast_viewed',
     'csat_path_chosen',
     'csat_item_back',

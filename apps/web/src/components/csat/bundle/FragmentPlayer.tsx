@@ -1,0 +1,213 @@
+'use client'
+
+// apps/web/src/components/csat/bundle/FragmentPlayer.tsx
+//
+// 강의 조각(규격 v2) 재생 — 조각은 누른 뒤에야 서버(`/api/csat/bundle/[id]/lecture`)에서 받는다(화면 HTML 에 큐 글 없음).
+// 토막(part)을 기존 엔진(`LecturePlayer`)으로 읽고, 토막 끝에 멈춤이 있으면 사전 구축 선택 · 짚기를 묻는다.
+//   멈춤의 답은 맞든 틀리든 그 자리에서 정답을 켜고 이어 간다(벌주는 말 없음) · 숙달로 세지 않는다(기록하지 않음).
+// 음성이 없는 기기는 소리 없이 시간만 흐르는 어댑터로 자막만 진행한다. 「이 토막 넘기기」 로 언제든 건너뛸 수 있다.
+
+import { useEffect, useRef, useState } from 'react'
+
+import { LecturePlayer, type PlayerState } from '@/lib/csat/lecture/player'
+import { loadVoices, pickVoice, SilentAdapter, WebSpeechAdapter, type TtsAdapter } from '@/lib/csat/lecture/tts'
+import type { Lecture } from '@/lib/csat/lecture/types'
+import { pauseAccepts, pauseHit, type FragmentPart, type FragmentPayload, type FragmentPause } from '@/lib/csat/bundles/model'
+
+import { fetchFragment } from './bundle-api'
+import { SentenceMap } from './SentenceMap'
+import styles from './bundle.module.css'
+
+export type AdapterFactory = () => Promise<TtsAdapter>
+
+export const defaultAdapter: AdapterFactory = async () => {
+  const voices = await loadVoices()
+  const ko = pickVoice(voices, 'ko-KR')
+  return ko ? new WebSpeechAdapter({ ko, en: pickVoice(voices, 'en-US') }) : new SilentAdapter()
+}
+
+const lectureOf = (part: FragmentPart): Lecture => ({ item_id: 'bundle', version: 1, total_sec_est: 0, generated_by: 'bundle-v2', rubric_score: 0, cues: part.cues })
+
+/** 큐의 가리킬 곳 → 문장 번호(0부터) */
+export const sentenceOfTarget = (id: string | undefined | null): number | null => {
+  const m = /^sentence:(\d+)$/.exec(id ?? '')
+  return m ? Number(m[1]) : null
+}
+
+export function FragmentPlayer({
+  urls,
+  title,
+  sentences,
+  startLabel = '강의 듣기',
+  onTarget,
+  onPause,
+  onDone,
+  makeAdapter = defaultAdapter,
+  testId = 'bundle-lecture',
+  onAsk,
+  externalPick,
+}: {
+  /** 문장 짚기 멈춤이 열리고 닫힐 때 — 곁판(원문)에서도 짚을 수 있게 */
+  onAsk?: (asking: boolean) => void
+  /** 곁판에서 짚은 문장(seq 가 바뀔 때마다 한 번) */
+  externalPick?: { n: number; seq: number } | null
+  /** 차례로 이어 읽을 조각 주소(예: 고른 오답 긴 판 → 근거 변환) */
+  urls: string[]
+  title: string
+  sentences: number[]
+  startLabel?: string
+  onTarget?: (sentence: number | null, analysis: string | null) => void
+  /** 멈춤 지점에 닿았다(분석 이벤트용) */
+  onPause?: (hit: boolean | null) => void
+  onDone?: () => void
+  makeAdapter?: AdapterFactory
+  testId?: string
+}) {
+  const [parts, setParts] = useState<FragmentPart[] | null>(null)
+  const [at, setAt] = useState(0)
+  const [state, setState] = useState<PlayerState | null>(null)
+  const [mode, setMode] = useState<'idle' | 'loading' | 'playing' | 'asking' | 'answered' | 'done' | 'error'>('idle')
+  const [answer, setAnswer] = useState<number | null>(null)
+  const player = useRef<LecturePlayer | null>(null)
+  const alive = useRef(true)
+  useEffect(() => {
+    alive.current = true
+    return () => {
+      alive.current = false
+      player.current?.destroy()
+    }
+  }, [])
+
+  const playPart = async (list: FragmentPart[], i: number) => {
+    player.current?.destroy()
+    if (i >= list.length) {
+      setMode('done')
+      onTarget?.(null, null)
+      onDone?.()
+      return
+    }
+    setAt(i)
+    setAnswer(null)
+    setMode('playing')
+    const adapter = await makeAdapter()
+    if (!alive.current) return
+    const p = new LecturePlayer(lectureOf(list[i]), adapter, (s) => {
+      if (!alive.current) return
+      setState({ ...s })
+      const t = s.target
+      onTarget?.(t?.kind === 'anchor' ? sentenceOfTarget(t.id) : null, t?.kind === 'analysis' ? t.id : null)
+      if (s.status === 'ended') afterPart(list, i)
+    })
+    player.current = p
+    void p.play(0)
+  }
+  const afterPart = (list: FragmentPart[], i: number) => {
+    if (list[i].pause) setMode('asking')
+    else void playPart(list, i + 1)
+  }
+  const start = async () => {
+    setMode('loading')
+    try {
+      const fetched: FragmentPayload[] = []
+      for (const u of urls) fetched.push(await fetchFragment(u))
+      const list = fetched.flatMap((f) => f.parts)
+      if (!alive.current) return
+      setParts(list)
+      void playPart(list, 0)
+    } catch {
+      if (alive.current) setMode('error')
+    }
+  }
+  const skipPart = () => {
+    if (!parts) return
+    player.current?.destroy()
+    afterPart(parts, at)
+  }
+  const respond = (n: number, pause: FragmentPause) => {
+    if (mode !== 'asking') return
+    setAnswer(n)
+    setMode('answered')
+    onPause?.(pauseHit(pause, n))
+  }
+
+  const askingSentence = mode === 'asking' && parts?.[at]?.pause?.ask === 'pick-sentence'
+  useEffect(() => {
+    onAsk?.(askingSentence)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [askingSentence])
+  useEffect(() => {
+    const p = parts?.[at]?.pause
+    if (externalPick && askingSentence && p) respond(externalPick.n, p)
+    // 곁판에서 새로 짚었을 때만
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [externalPick?.seq])
+
+  const cue = parts && state ? parts[at]?.cues[state.index] : null
+  const pause = parts?.[at]?.pause ?? null
+  const accepts = pause ? pauseAccepts(pause) : []
+
+  return (
+    <section className={styles.lecture} aria-label={title} data-testid={testId} data-mode={mode}>
+      {mode === 'idle' || mode === 'error' ? (
+        <div className={styles.actions}>
+          <button type="button" className={styles.primary} onClick={() => void start()} data-testid={`${testId}-start`}>
+            {startLabel}
+          </button>
+          {mode === 'error' ? <p className={`${styles.hint} break-keep`} role="status">강의 조각을 불러오지 못했어요. 다시 눌러 주세요.</p> : null}
+        </div>
+      ) : null}
+      {mode === 'loading' ? <p className={styles.hint} role="status">강의를 여는 중이에요…</p> : null}
+      {mode === 'playing' || mode === 'asking' || mode === 'answered' ? (
+        <p className={`${styles.caption} break-keep`} aria-live="polite" data-testid={`${testId}-caption`}>
+          {cue ? cue.segments.map((g, k) => (g.lang === 'en-US' ? <em key={k} lang="en">{` ${g.text} `}</em> : <span key={k}>{g.text} </span>)) : null}
+        </p>
+      ) : null}
+      {mode === 'playing' ? (
+        <div className={styles.actions}>
+          <button type="button" className={styles.quiet} onClick={() => player.current?.toggle()} data-testid={`${testId}-toggle`}>
+            {state?.status === 'paused' ? '이어 듣기' : '잠깐 멈춤'}
+          </button>
+          <button type="button" className={styles.link} onClick={skipPart} data-testid={`${testId}-skip`}>
+            이 토막 넘기기
+          </button>
+        </div>
+      ) : null}
+      {(mode === 'asking' || mode === 'answered') && pause ? (
+        <div className={styles.ask} data-testid={`${testId}-pause`} data-ask={pause.ask}>
+          <p className={`${styles.panelTitle} break-keep`}>{pause.prompt}</p>
+          {pause.ask === 'pick-sentence' ? (
+            <SentenceMap
+              sentences={sentences}
+              label="짚을 문장"
+              picked={answer}
+              evidence={mode === 'answered' ? accepts : []}
+              onTap={mode === 'asking' ? (n) => respond(n, pause) : undefined}
+              testId={`${testId}-pause-map`}
+            />
+          ) : (
+            <div className={styles.options} role="group" aria-label={pause.prompt}>
+              {(pause.options ?? []).map((o, k) => (
+                <button key={k} type="button" className={`${styles.option} break-keep`} aria-pressed={answer === k} data-accept={mode === 'answered' && accepts.includes(k)} disabled={mode === 'answered'} onClick={() => respond(k, pause)} data-testid={`${testId}-pause-opt-${k}`}>
+                  {o}
+                </button>
+              ))}
+            </div>
+          )}
+          {mode === 'answered' ? (
+            <>
+              <p className={`${styles.hint} break-keep`} role="status" data-testid={`${testId}-pause-feedback`}>
+                {answer != null && accepts.includes(answer) ? '그 자리예요. 이어서 들어요.' : accepts.length ? '표시한 자리가 이 질문의 답이에요. 이어서 들으면서 확인해요.' : '이어서 들어요.'}
+              </p>
+              <div className={styles.actions}>
+                <button type="button" className={styles.primary} onClick={() => parts && void playPart(parts, at + 1)} data-testid={`${testId}-continue`}>
+                  이어 듣기
+                </button>
+              </div>
+            </>
+          ) : null}
+        </div>
+      ) : null}
+      {mode === 'done' ? <p className={`${styles.hint} break-keep`} data-testid={`${testId}-done`}>{title} — 끝까지 들었어요.</p> : null}
+    </section>
+  )
+}

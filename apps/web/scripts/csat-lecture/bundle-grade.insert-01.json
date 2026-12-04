@@ -1,0 +1,62 @@
+{
+  "grader": "independent-subagent",
+  "gradedAt": "2026-12-04T00:00:00+09:00",
+  "bundle": "insert-01",
+  "grades": {
+    "2026#38": {
+      "relation": 13,
+      "transform": 17,
+      "lure": 18,
+      "instance": 9,
+      "total_with_bundle_criterion": 71,
+      "factual_error": true,
+      "notes": "문장·자리 번호는 모두 지문과 맞는다(k5=여섯 번째 For example 대학 사례, k6=일곱 번째 the university, k7=여덟 번째 For example 정치 성향, ①~④ 자리와 lure 큐 대응 정확). just a few·may·most likely 는 보존됐다. 오답 네 개 모두 자리→방식→이름 순서이고 결정 근거가 lureHow 와 일치한다. 여는 말은 관계만 말하고 정답·자리·틀을 누설하지 않는다. 그러나 transform c3 가 k7의 범위 한정어(around gun control or climate change)를 빼고 「서사가 정치 성향과 관련됐을 가능성이 가장 높다」고 일반화해 한정어 삭제(범위 변경) 사실 오류다.",
+      "factual_errors": [
+        {
+          "cue": "transform c3 (sentence:7)",
+          "error": "the narratives you have formed around gun control or climate change → 「서사가」로 범위가 모든 서사로 넓어졌다(한정어 삭제).",
+          "fix": "「For example 로, 총기 규제나 기후 변화를 두고 만든 서사가 정치 성향, 곧 개인이 누구인지와 관련됐을 가능성이 가장 높다고 하죠.」"
+        }
+      ],
+      "fixes": [
+        {
+          "cue": "transform c2 (sentence:5)",
+          "what": "여섯 번째 문장을 켜 둔 채 일곱 번째 문장(k6) 내용 「단 몇 번의 경험으로 그 대학 사람 모두를 판단」을 말하고, Suddenly 를 「그러면」(인과)으로 바꿨다. 이 문장은 k6 큐로 옮기거나 「그리고 일곱 번째 문장에서는 갑자기 …」로 타깃을 맞춘다. 사례 서사는 may(만들 수도) 그대로 유지."
+        }
+      ]
+    },
+    "M2706#39": {
+      "relation": 14,
+      "transform": 19,
+      "lure": 18,
+      "instance": 9,
+      "total_with_bundle_criterion": 74,
+      "factual_error": false,
+      "notes": "k4=다섯 번째 분열문(첫 색 실험), k5=여섯 번째 Here the lexicon, ③ 정답, also·they(=humans)가 k4를 받고 the oldest known color terms 를 the lexicon 이 받는다는 양방향 짝이 정확하다. early on·oldest known 보존. 오답 ①(they=all others 와 사람 they 엇갈림)·②(also 가 first 보다 앞섬)·④(the lexicon 이 색채어 공급보다 앞)·⑤(certain/other 짝 절단) 모두 실제 실패 이유와 일치한다. 여는 말은 누설 없음.",
+      "fixes": [
+        {
+          "cue": "lure 5 long c2",
+          "what": "「빨강과 아름다움이 뿌리를 나눈다는 말」은 In other languages 에 한정된 진술이므로 「어떤 언어들에서 빨강과 아름다움이 뿌리를 나눈다는 말」로 한정을 살리면 안전하다(문장 소개 맥락이라 오류로 보지 않음)."
+        }
+      ]
+    },
+    "bundle": {
+      "criterion": 14,
+      "instance": 9,
+      "factual_error": false,
+      "transfer_leak": false,
+      "notes": "같았던 것/달랐던 것 → 조건 → 단축 → 깨지는 경우 → 원리 순서가 갖춰졌고, 기준 문장(c3~c5)에 문항 사실(문장 번호·소재)이 없다(these·also 등은 달랐던 것 큐에만). 대조와 기준은 M2706#38 의 소재·정답 자리·위험→대책 경계를 말하지 않는다. 다만 원리 큐의 「단계 경계 · 뒤 문장이 주어진 문장 없이 비어 버리는 자리」는 전이 문항의 해법 모양(표지 없는 단계 경계, can help 의 빈 목적어)과 일반 수준에서 겹친다. 이는 전이를 위한 일반 원리이고 문제·해결 같은 구체 틀을 명명하지 않아 누설로 보지 않는다.",
+      "fixes": [
+        {
+          "cue": "c5",
+          "what": "번들 정의의 fallback 예시(주장과 증거, 총론과 각론)를 살려 단계 경계를 일반 예로 말하면 전이 문항 모양에 대한 암시가 더 중립화된다(선택)."
+        }
+      ]
+    }
+  },
+  "verdict": {
+    "2026#38": "FAIL (사실 오류 1 · 71/80)",
+    "M2706#39": "PASS (사실 오류 0 · 74/80)",
+    "bundle": "FAIL until 2026#38 transform c3 is fixed"
+  }
+}

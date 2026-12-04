@@ -308,6 +308,20 @@ export type PublicEvent =
       name: 'csat_judge_submitted'
       props: { phase: 'practice' | 'transfer' | 'delayed'; origin: 'app' | 'exam'; correct: boolean; evidence_picked: boolean; stored: boolean; sec: number }
     }
+  /**
+   * 기출 묶음(`/csat/bundle/[id]` · CSAT_BUNDLE_SAMPLES 스위치 뒤) — 장면 · 행동 하나. 진입 자체는 `screen_viewed`(csat-bundle)가 센다.
+   * step: 과제 특정(task) · 판단(judge) · 건너뜀(skip) · 갈래(path) · 비튼 자리 짚기(lure_tap) · 멈춤 응답(pause) · 겹쳐 보기(overlay) ·
+   * 기준 저장(criterion_saved) · 전이 판단(transfer) · 마침(finish). item: 0 · 1 공부 문항, 2 전이, -1 문항 밖. hit: 맞음 여부(없으면 null)
+   */
+  | {
+      name: 'csat_bundle_step'
+      props: {
+        step: 'start' | 'task' | 'judge' | 'skip' | 'path' | 'lure_tap' | 'pause' | 'overlay' | 'criterion_saved' | 'transfer' | 'finish'
+        path: 'fast' | 'contrast' | 'guided' | 'none'
+        item: number
+        hit: boolean | null
+      }
+    }
   /** 판단 먼저 — 판단 없이 해설을 열었다(바로 해설 보기 단추 · 판단 중 한눈에 분석 · 강의 경로 선택) */
   | {
       name: 'csat_judge_skipped'
@@ -738,6 +752,7 @@ const EVENT_REGISTRY: Record<PublicEventName, true> = {
   csat_transfer_submitted: true,
   csat_judge_submitted: true,
   csat_judge_skipped: true,
+  csat_bundle_step: true,
   csat_contrast_viewed: true,
   csat_path_chosen: true,
   csat_item_back: true,

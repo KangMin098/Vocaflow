@@ -1,0 +1,42 @@
+{
+  "grader": "independent-subagent",
+  "gradedAt": "2026-12-04T00:00:00+09:00",
+  "grades": {
+    "2026#34": {
+      "relation": 13,
+      "transform": 18,
+      "lure": 17,
+      "instance": 9,
+      "factual_error": true,
+      "notes": "Sentence numbers match the source: the blank sentence is 7 (k6), Ideally is 6 (k5) and strong defender is 1 (k0). Answer 3 and the cannot-be negation logic are correct. Option descriptions for 1, 2, 4 and 5 match the choices. The open fragment does not reveal the answer, the evidence location or the frame direction. Factual error: lure 4 long c2 says sentence 5 (k4) lets a nation of devils live in harmony under any law ('법 아래라면'). The source limits this to 'a legal system that binds every citizen equally', so the qualifier is dropped and the scope is widened. Minor: lure 4 long c1 renders 'violent and conflict-prone' only as '다툼 잘하는'.",
+      "fixes": [
+        { "cue": "lures.4.long c2", "what": "Change '법 아래라면 악마들의 나라도 어울려 살 수 있다고 해요' to '모든 시민을 평등하게 묶는 법 체계 안에서라면 악마들의 나라도 어울려 살 수 있다고 해요'." },
+        { "cue": "lures.4.long c1", "what": "Optional: change '다툼 잘하는 본성' to '폭력적이고 다툼을 잘 일으키는 본성'." }
+      ]
+    },
+    "M2506#34": {
+      "relation": 13,
+      "transform": 18,
+      "lure": 17,
+      "instance": 9,
+      "factual_error": true,
+      "notes": "Sentence numbers are correct: Surely is 3 (k2), While this may be true is 4 (k3) and complete uniformity is 6 (k5). Answer 4 is correct. Choice descriptions for 1, 2, 3 and 5 match the source. The concession-then-reversal mapping is accurate, and the open fragment leaks nothing. Factual error: transform c3 says '가끔 이견이 있다'. The source says 'there MAY be occasional disagreements, even among experts', so the hedge 'may' is dropped and a possibility becomes an assertion. Minor: transform c2 shortens 'fairly basic aspects of perception — particularly meter and key' to '박자와 조성', which is acceptable.",
+      "fixes": [
+        { "cue": "transform c3", "what": "Change '완전히 같지는 않고 가끔 이견이 있다고' to '완전히 같지는 않아서 전문가 사이에도 가끔 이견이 있을 수 있다고'." }
+      ]
+    },
+    "bundle": {
+      "criterion": 14,
+      "instance": 9,
+      "factual_error": false,
+      "transfer_leak": false,
+      "notes": "The contrast follows the order same, different, condition, shortcut, breaks, principle. The criterion cues c3 to c5 contain no item facts such as sentence numbers or topics. The 'different' cue describes only the two study items, cannot-be negation and While/But reversal. The negation frame overlaps with the frame type of the transfer item M2509#32, but the cue never mentions its markers (no guarantee, rather than), its evidence location or its option shape, so it is not a leak. Cue c4 packs four break cases into one sentence, which is a heavy listening load.",
+      "fixes": [
+        { "cue": "contrast c4", "what": "Not a factual error: split the four break cases into two cues, or give each case a short action to take." }
+      ]
+    }
+  },
+  "totals": { "2026#34": 71, "M2506#34": 71 },
+  "verdict": "FAIL",
+  "verdict_reason": "Both items score 71/80, above the 64 threshold, but each has one factual error (a dropped qualifier or hedge). Pass requires zero factual errors."
+}

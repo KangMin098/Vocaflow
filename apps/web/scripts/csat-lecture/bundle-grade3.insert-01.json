@@ -1,0 +1,42 @@
+{
+  "grader": "independent-subagent",
+  "gradedAt": "2026-12-05T00:00:00+09:00",
+  "grades": {
+    "2026#38": {
+      "relation": 13,
+      "transform": 18,
+      "lure": 17,
+      "instance": 9,
+      "factual_error": false,
+      "total_with_bundle_criterion": 70,
+      "notes": "Positions check out: ① k2|k3, ② k3|k4, ③ k4|k5, ④ k5|k6, ⑤ k6|k7, and the answer is ⑤. Every cue's spoken number equals k+1 and lights the right sentence. may is kept as may (만들 수도), most likely is kept as 가능성이 가장 높다, and a particular university / the university is right. The open fragment does not leak the answer, the position or the frame. Lures 1, 3 and 4 give the real reason each position fails. Lure 2's deciding reason is weak: '끊으면 뒤 문장이 받을 주장이 사라지죠' is vague. The real failure is that k4 does not take up identity, which the given sentence introduces, and k4 still explains k3's mechanism.",
+      "fixes": [
+        { "cue": "transform c1", "what": "The cue says the sentence 'starts with' these internal narratives we form, but the sentence starts with Sometimes. Change it to '「Sometimes these internal narratives we form」로 시작하니 …', or say 'these 가 있으니', and keep 'Sometimes' in the wording that introduces identity (때로는 정체성에까지). This is minor and does not change scope." },
+        { "cue": "lure 2 long c2", "what": "Replace '끊으면 뒤 문장이 받을 주장이 사라지죠' with '넣으면 주어진 문장이 들여온 정체성을 뒤 다섯 번째 문장이 받지 않아요'." }
+      ]
+    },
+    "M2706#39": {
+      "relation": 13,
+      "transform": 19,
+      "lure": 18,
+      "instance": 9,
+      "factual_error": false,
+      "total_with_bundle_criterion": 72,
+      "notes": "Positions: ① k2|k3, ② k3|k4, ③ k4|k5 (the answer), ④ k5|k6, ⑤ k6|k7. also/they → k4 (humans, first experiments) is correct, the lexicon → the given sentence's color terms is correct, and the pause accepting [4] is correct. In lure 1, they in k3 → all others (colors) is correct, against human they. Lure 4's first-mention violation is correct. In lure 5, certain (k6, 7th) and other (k7, 8th) are in the right order, not swapped. The open fragment has no leak. A small nit: lure 1 calls the they in k3 '첫머리', but k3 opens with 'Not that they', so it is near the start, not first. This is acceptable. Lure 5's '다양화와 닿아 보여' is a plausible reason for the pull.",
+      "fixes": [
+        { "cue": "lure 1 long c1", "what": "Optional: '첫머리 they' → '첫 절의 they'." }
+      ]
+    },
+    "bundle": {
+      "criterion": 13,
+      "instance": 9,
+      "factual_error": false,
+      "transfer_leak": false,
+      "notes": "The criterion cues follow the order condition → shortcut → breaks → fallback. No sentence numbers or topics appear in c3–c5. Item facts appear only in the 'different' cue (c2), which is allowed. On transfer leak: nothing describes a given sentence with no marker, a problem→solution boundary or a can help with no object. The condition lists only marked cases, and the fallback (insert, read through, check which sentence loses its referent) is a general principle, so there is no leak. Points off: the breaks entry '사례 표지가 두 번 나올 때' is a lightly generalized 2026#38 fact. Also, the condition covers only marked sentences and has no line for what to do when no marker exists. The fallback partly covers that case.",
+      "fixes": [
+        { "cue": "c4", "what": "Make '사례 표지가 두 번 나올 때' general, for example '같은 종류의 표지가 여러 자리에 있을 때'." }
+      ]
+    }
+  },
+  "verdict": "PASS"
+}

@@ -1,0 +1,51 @@
+{
+  "grader": "independent-subagent-regrade",
+  "gradedAt": "2026-12-04T00:00:00+09:00",
+  "grades": {
+    "2026#34": {
+      "relation": 13,
+      "transform": 18,
+      "lure": 17,
+      "instance": 9,
+      "factual_error": true,
+      "total_with_criterion": 71,
+      "notes": "문장 번호(빈칸=일곱 번째 k6, Ideally 문장=여섯 번째 k5, 첫 문장 k0, 악마 문장=다섯 번째 k4)는 모두 맞고 정답 3(a restraint on their freedom)과 부정 틀(cannot be) 설명도 맞다. 오답 2(strong defender=칸트, 법은 방어 대상)와 5(Ideally+legal frameworks) 설명은 선지와 일치한다. 그러나 transform c2가 6번째 문장의 한정어 Ideally(및 all)를 빼고 법을 단정적으로 원칙의 구현이라 말하고, lure 1 long c2가 7번째 문장의 조건절(If ...)을 단정 진술 「~만 막아요」로 바꿨다. 여는 말은 정답·근거 위치를 누설하지 않는다(「빈칸 문장의 틀도 함께 보세요」는 방향을 말하지 않음).",
+      "errors": [
+        { "cue": "transform c2", "what": "한정어 삭제: k5는 'Ideally, the law is the embodiment of ... principles that all rational beings would freely choose'인데 큐는 「법은 이성적 존재가 would freely choose 원칙의 구현이라고 하죠」로 Ideally·all을 뺐다.", "fix": "「이상적으로는, 법은 모든 이성적 존재가 would freely choose 원칙의 구현이라고 하죠.」" },
+        { "cue": "lure 1 long c2", "what": "조건 삭제·과장: k6은 'If such laws forbid them to do something that they would not rationally choose to do anyway'라는 조건절인데 큐는 「일곱 번째 문장은 이성적으로 어차피 안 할 일만 막아요. 제한 자체가 없다는 말이죠」로 단정했다.", "fix": "「일곱 번째 문장은, 법이 이성적으로 어차피 고르지 않을 일을 막는다면 그 법을 자유의 구속으로 볼 수 없다고 하죠.」" }
+      ],
+      "fixes": [
+        { "cue": "lure 4 long c1", "what": "「사 번은 본성을 억누른다는 말을 가져왔어요」 — k3에는 suppress에 해당하는 말이 없고 '본성 때문에 법적 틀이 필요하다'만 있다. 「네 번째 문장의 악한 본성 이야기를 억누른다(suppress)는 말로 바꿨어요」로 고치면 정확하다(사실 오류로는 세지 않음)." },
+        { "cue": "lure 4 long c2", "what": "다섯 번째 문장 요약에 'binds every citizen equally'를 살려 「모두를 똑같이 묶는 법 체계 안에서」라고 하면 더 정확하다." }
+      ]
+    },
+    "M2506#34": {
+      "relation": 12,
+      "transform": 18,
+      "lure": 18,
+      "instance": 9,
+      "factual_error": true,
+      "total_with_criterion": 71,
+      "notes": "k3(While this may be true / relatively consistent across listeners)=네 번째, k5(complete uniformity)=여섯 번째, k2(a large part of music education is devoted)=세 번째, k1(a particular culture and historical environment)=두 번째 모두 맞다. relatively·a large part of·complete 같은 한정어는 보존됐다. 정답 4(commonalities ... far outweigh the differences)와 오답 1·2·3·5의 비튼 자리 설명은 선지 문구와 일치한다. 분량에 관한 주장은 하지 않는다. 다만 transform c1이 k0의 'in a general way'를 빠뜨렸다. 여는 말 c2의 「어느 생각이 필자 자신의 것일까요?」는 양보-반전 틀의 존재를 약하게 암시한다(누설로 보지는 않으나 relation 감점).",
+      "errors": [
+        { "cue": "transform c1", "what": "한정어 삭제: k0은 'Any attempt to model musical behavior or perception in a general way is filled with difficulties'인데 큐는 「지각을 모델로 만들기 어렵고」로 '일반적으로(in a general way)'를 뺐다.", "fix": "「음악 지각을 일반적인 방식으로 모델화하기는 어렵고, 훈련 수준에 따라 지각이 크게 다르다는 말이죠.」" }
+      ],
+      "fixes": [
+        { "cue": "open c2", "what": "「어느 생각이 필자 자신의 것일까요?」는 지문에 필자 아닌 견해가 있다는 틀을 미리 알린다. 「필자는 이 주제에 대해 무엇을 참이라고 할까요?」로 중립화를 권한다." },
+        { "cue": "transform c4", "what": "「남긴 차이는 차이보다 훨씬 크다는 견주는 말로 들어갔죠」는 문장이 꼬여 있다. 「남겨 둔 차이는, 공통이 차이보다 훨씬 크다는 견줌으로 들어갔죠」로." }
+      ]
+    },
+    "bundle": {
+      "criterion": 14,
+      "instance": 9,
+      "factual_error": false,
+      "transfer_leak": false,
+      "notes": "같았던 것 → 달랐던 것 → 조건 → 단축 → 깨지는 경우 → 원리 순서를 갖췄고, 기준 큐(c3~c5)에 문장 번호·소재 같은 문항 사실이 없다. 대조 c2의 부정 틀/양보-반전 틀 설명은 두 학습 문항과 맞는다. M2509#32 고유 단서(There is no guarantee, community demand, 정답이 빈칸에서 먼 마지막 문장)는 어디에도 없다. 부정 틀 일반 진술은 2026#34의 사실이며 전이 문항 모양을 특정하지 않는다.",
+      "fixes": [
+        { "cue": "c4", "what": "깨지는 경우 네 개가 두 문장에 몰려 있다. 각 경우에 짧은 대응 행동을 붙이면 기준이 더 쓸모 있다(사실 오류 아님)." }
+      ]
+    }
+  },
+  "totals": { "2026#34": 71, "M2506#34": 71 },
+  "verdict": "FAIL — 점수는 두 문항 모두 64/80 이상이나 사실 오류 3건(2026#34 2건, M2506#34 1건)"
+}
