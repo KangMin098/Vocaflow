@@ -3063,6 +3063,55 @@
       ]
     },
     {
+      "chapter": 57,
+      "sourceHash": "fda250147f6276330f15e31095fd7e95baaa312035e728edc2453abe7c546708",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 1,
+          "start": 0,
+          "end": 3659,
+          "clue": "take better care of them myself",
+          "alt": "포로를 직접 지키겠다며 모르던트에게 예의 바르게 선을 긋는 다르타냥",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/twenty-years-after-film-1989/ch57-p01",
+          "castVersion": 75,
+          "castIds": [
+            "d-artagnan",
+            "porthos",
+            "young-augustine"
+          ]
+        },
+        {
+          "number": 2,
+          "start": 3663,
+          "end": 7335,
+          "clue": "are you contented with me?",
+          "alt": "모르던트가 자신의 공로를 내세워 보상을 요구하려 하자 놀라는 크롬웰",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/twenty-years-after-film-1989/ch57-p02",
+          "castVersion": 77,
+          "castIds": [
+            "oliver-cromwell",
+            "young-augustine"
+          ]
+        },
+        {
+          "number": 3,
+          "start": 7339,
+          "end": 8905,
+          "clue": "I have none!",
+          "alt": "모르던트가 떠난 뒤 혼자 남아 친구 없는 승리를 곱씹는 크롬웰",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/twenty-years-after-film-1989/ch57-p03",
+          "castVersion": 77,
+          "castIds": [
+            "oliver-cromwell"
+          ]
+        }
+      ]
+    },
+    {
       "chapter": 58,
       "sourceHash": "154df71413d73a65bb7a37c440776ff166dffe7f208d1b70315039602769533d",
       "basis": "typeset",
