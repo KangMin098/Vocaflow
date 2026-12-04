@@ -25,7 +25,7 @@ export async function GET(_request: Request, { params }: { params: { bookId: str
     const content = liveContent ?? publicBookSample(params.bookId)
     const edition = liveContent ? 'library' : content ? 'public-sample' : 'unavailable'
     const pages = content ? resolveReviewedBookIllustrations(params.bookId, 1, content.content,
-      createHash('sha256').update(content.content).digest('hex'), buildParagraphsFromContent(content.content, content.paragraph_offsets)) : []
+      createHash('sha256').update(content.content).digest('hex'), buildParagraphsFromContent(content.content, content.paragraph_offsets), 'base', book.curation_metadata) : []
     const attribution = bookAttributionFromMetadata(book.curation_metadata)
     return NextResponse.json({ chapters, content, pages, edition, ...(attribution ? { attribution } : {}) }, { headers })
   } catch {

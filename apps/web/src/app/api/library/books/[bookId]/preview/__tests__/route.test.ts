@@ -1,5 +1,5 @@
 // apps/web/src/app/api/library/books/[bookId]/preview/__tests__/route.test.ts
-import { beforeEach, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import scarlet from '@/lib/reader/__fixtures__/scarlet-ch1.json'
@@ -30,6 +30,21 @@ beforeEach(() => {
   mocks.createClient.mockResolvedValue(client)
   mocks.listChapters.mockResolvedValue([{ chapter_idx: 1 }, { chapter_idx: 2 }])
   mocks.getChapterContent.mockResolvedValue({ ...scarlet, chapter_idx: 1 })
+})
+afterEach(() => {
+  vi.unstubAllEnvs()
+})
+
+it('uses the verified CDN image only for the matching scene without exposing storage metadata', async () => {
+  vi.stubEnv('READER_ILLUSTRATION_CDN_ORIGIN', 'https://images.example.test')
+  const digest = 'b'.repeat(64)
+  result.data!.curation_metadata = { reader_illustration_assets: { '/reading-illustrations/scarlet/p16-v2': digest } }
+  const data = await (await request()).json()
+  expect(data.pages.find((page: { number: number }) => page.number === 16).imageBase)
+    .toBe(`https://images.example.test/reader-illustrations/${digest}`)
+  expect(data.pages.find((page: { number: number }) => page.number === 17).imageBase)
+    .toBe('/reading-illustrations/scarlet/p17-v2')
+  expect(data).not.toHaveProperty('reader_illustration_assets')
 })
 it('uses the caller client and published/copyright gates, returning only chapter one and hash-bound pages', async () => {
   const response = await request(), data = await response.json()

@@ -508,9 +508,10 @@ export default async function TextWorkspaceLayout({ children, params }: LayoutPr
       totalPages: 1,
     };
     const paragraphs = buildParagraphsFromContent(content, paragraphOffsets, chapterWords);
-    const style = illustrationStyle(bookContext?.book.curation_metadata);
+    const curationMetadata = bookContext?.book.curation_metadata;
+    const style = illustrationStyle(curationMetadata);
     const illustratedPages = text.library_book_id
-      ? resolveReviewedBookIllustrations(text.library_book_id, text.chapter_idx ?? 0, content, createHash('sha256').update(content, 'utf8').digest('hex'), paragraphs, style)
+      ? resolveReviewedBookIllustrations(text.library_book_id, text.chapter_idx ?? 0, content, createHash('sha256').update(content, 'utf8').digest('hex'), paragraphs, style, curationMetadata)
       : undefined;
 
     return {

@@ -1,3 +1,4 @@
+- 본문 삽화: 검증된 WebP를 해시 주소의 R2 CDN으로 제공할 수 있게 하고, 도서 DB의 경로 연결과 미이전 정적 이미지 경로를 지원.
 - Lit2Go 소스 제거(사이트 500 지속, 사용자 결정): 수집기·ingester·관리자 필터·소싱/카탈로그 분기 삭제, source CHECK 에서 lit2go 제거(`20261204180000_lcp_remove_lit2go_source`).
 - LCP 카탈로그 SE 우선: PG 판본은 SE 대표의 alternates·인기 신호로, 접두 원제·작품 별칭 병합, Open Library 인기 보강(`enrich openlibrary`), `harvest --from-csv` PG 목록 경로, 법인 번역자 권리 판정. 모험 주문 3권(SE) 발행.
 - LCP 소싱 2단 공정: 도서 카탈로그(목록·인기·매력·권리·작품 묶음) 4,515행과 `/book-catalog`, 카탈로그 전용 주문·「추천해줘」 무적재, 그림책 소스 GDL·Book Dash·Bloom(source CHECK 마이그레이션 `20261204130000`), 발행본 권리 표지·takedown 명령(미실행), 관리자 카탈로그 화면. 세 주문 11권 발행.

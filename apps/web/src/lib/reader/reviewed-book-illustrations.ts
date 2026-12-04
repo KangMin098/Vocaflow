@@ -48,6 +48,7 @@ import odysseyFilm from './books/the-odyssey-film-2026.json'
 import prideAndPrejudiceFilm from './books/pride-and-prejudice-film-2019.json'
 import twentyYearsAfterFilm from './books/twenty-years-after-film-1989.json'
 import type { IllustrationStyle } from './illustration-preference'
+import { illustrationAssetBase } from './illustration-storage'
 import { summarizeBookIllustrations, type IllustrationChapterEvidence } from '@/lib/library/book-illustration-status'
 
 interface ReviewedBook {
@@ -81,12 +82,12 @@ export function reviewedBookIllustrationStatus(bookId: string, chapterCount: num
 }
 
 /** Lightweight discovery artwork from published book IDs; chapter text and hashes stay on the server. */
-export function reviewedBookShowcase(bookIds: readonly string[]): BookShowcaseImage[] {
+export function reviewedBookShowcase(bookIds: readonly string[], metadataByBook?: ReadonlyMap<string, unknown>): BookShowcaseImage[] {
   const published = new Set(bookIds)
   return books.filter(book => published.has(book.bookId)).slice(0, 12).flatMap(book =>
     book.chapters.slice(0, 2).flatMap(chapter => chapter.pages.filter(page => page.imageBase !== null).slice(0, 1).map(page => ({
       bookId: book.bookId,
-      src: `${page.imageBase}-720.webp`,
+      src: `${illustrationAssetBase(page.imageBase, metadataByBook?.get(book.bookId))}-720.webp`,
       position: page.imagePosition,
     }))),
   )
@@ -111,9 +112,12 @@ export function reviewedIllustratedChapterEdges(bookId: string, style: Illustrat
   }) ?? []
 }
 
-export function resolveReviewedBookIllustrations(bookId: string, chapterIndex: number, content: string, sourceHash: string, paragraphs: TextParagraph[], style: IllustrationStyle = 'base') {
-  if (bookId === SCARLET_BOOK_ID) return resolveScarletIllustratedPages(content, sourceHash, paragraphs)
-  const book = findBook(bookId, style)
-  const chapter = book?.chapters.find(item => item.chapter === chapterIndex && item.sourceHash === sourceHash)
-  return chapter ? resolveIllustratedPageDefinitions(content, chapter.pages, paragraphs, chapter.textOnlyPageNumbers) : []
+export function resolveReviewedBookIllustrations(bookId: string, chapterIndex: number, content: string, sourceHash: string, paragraphs: TextParagraph[], style: IllustrationStyle = 'base', metadata?: unknown) {
+  const chapter = findBook(bookId, style)?.chapters.find(item => item.chapter === chapterIndex && item.sourceHash === sourceHash)
+  const pages = bookId === SCARLET_BOOK_ID
+    ? resolveScarletIllustratedPages(content, sourceHash, paragraphs)
+    : chapter
+      ? resolveIllustratedPageDefinitions(content, chapter.pages, paragraphs, chapter.textOnlyPageNumbers)
+      : []
+  return pages.map(page => ({ ...page, imageBase: illustrationAssetBase(page.imageBase, metadata) }))
 }

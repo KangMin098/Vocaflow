@@ -45,6 +45,7 @@ export default async function LibraryBooksPage({
   //   새로 잃는 캐시가 없다.
   const showAll = searchParams?.show === "all";
   const client = (await createClient()) as unknown as SupabaseClient;
+  const illustrationMetadataByBook = new Map<string, unknown>();
 
   // 학습자 V레벨 — i+1 적합도 판정용 (미진단 시 0 → 배지 미표시)
   let userVLevel = 0;
@@ -244,6 +245,7 @@ export default async function LibraryBooksPage({
       const { curation_metadata, ...rest } = b as PublishedBook & {
         curation_metadata?: Record<string, unknown> | null;
       };
+      if (curation_metadata?.reader_illustration_assets) illustrationMetadataByBook.set(b.id, curation_metadata);
       const c = curationByBook.get(b.id);
       // 큐레이션 메타: library_books.curation_metadata(공개 RLS) 우선,
       // 없으면 library_seed_catalog(admin/curator 전용 RLS) fallback.
@@ -454,7 +456,7 @@ export default async function LibraryBooksPage({
         ) : (
           <BooksExplorer
             books={books}
-            showcase={reviewedBookShowcase(books.map(book => book.id))}
+            showcase={reviewedBookShowcase(books.map(book => book.id), illustrationMetadataByBook)}
             userVLevel={userVLevel}
             userMastery={userMastery}
             showAll={showAll}

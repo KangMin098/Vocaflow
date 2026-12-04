@@ -72,7 +72,7 @@ export function BookSpotlight({ books, recommended, artwork, onOpen }: Props) {
             {[0, 1].map(copy => <div className="book-spotlight__mural-group" key={copy}>
               {Array.from({ length: Math.min(6, images.length) }, (_, column) => images[(row * 6 + column) % images.length]).map((image, column) => (
                 <div className="book-spotlight__mural-tile" key={`${image.src}-${column}`}>
-                  <Image src={image.src} alt="" fill priority={copy === 0 && row === 1} loading={copy === 0 && row === 1 ? undefined : 'eager'} sizes="(max-width: 700px) 180px, 280px" style={{ objectPosition: image.position }} />
+                  <Image src={image.src} alt="" fill unoptimized={image.src.startsWith('https://')} priority={copy === 0 && row === 1} loading={copy === 0 && row === 1 ? undefined : 'eager'} sizes="(max-width: 700px) 180px, 280px" style={{ objectPosition: image.position }} />
                 </div>
               ))}
             </div>)}
