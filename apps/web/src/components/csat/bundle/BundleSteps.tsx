@@ -18,8 +18,9 @@ import { persistPrinciple } from '@/lib/csat/principle-save'
 import { updateDissectionRecord } from '@/lib/csat/session/store'
 import { CIRCLED_N, lureTapHit, pathOf, transferOutcome, type BundlePath, type ContrastReveal, type ItemReveal, type PublicBundleItem } from '@/lib/csat/bundles/model'
 
-import { fetchContrast, fetchItemReveal, fragmentUrl, newId, skipToReveal, submitJudge, type JudgedOutcome } from './bundle-api'
+import { fetchContrast, fetchItemReveal, fragmentUrl, newId, skipToReveal, solidEvidence, submitJudge, type JudgedOutcome } from './bundle-api'
 import { FragmentPlayer, type AdapterFactory } from './FragmentPlayer'
+import { AnswerScene, beatOfCue, ContrastOverlay, LureSet } from './Scenes'
 import { BundlePaper } from './BundlePaper'
 import { SentenceMap } from './SentenceMap'
 import styles from './bundle.module.css'
@@ -35,19 +36,14 @@ const circled = (n: number | null | undefined) => (n != null ? CIRCLED_N[n] ?? S
 
 // ── 근거 → 정답(핵심 장면 ①) ─────────────────────────────────────────
 
-function EvidenceToAnswer({ reveal, answer }: { reveal: ItemReveal; answer: number | null }) {
-  const label = reveal.evidence.length ? reveal.roleLabels[reveal.roles[reveal.evidence[0]]] ?? '근거' : '근거'
-  return (
-    <div className={styles.transform} data-testid="bundle-transform">
-      <span className={`${styles.hint} break-keep`}>
-        <b>{label}</b> 문장을 옮겨 적은 선지가
-      </span>
-      <span className={styles.transformLine} aria-hidden="true" />
-      <span className={styles.answerChip} data-testid="bundle-answer">
-        정답 {circled(answer)}
-      </span>
-    </div>
-  )
+/** 강의의 변환 조각 큐 → 장면 박자(음성이 없으면 장면이 스스로 한 박자씩) */
+function useTransformBeat(reveal: ItemReveal) {
+  const [beat, setBeat] = useState<number | null>(null)
+  const n = reveal.pairs?.answer.length ?? 0
+  const onCue = (kind: string, index: number, total: number) => {
+    if (kind === 'transform') setBeat(beatOfCue(index, total, n))
+  }
+  return { beat, onCue }
 }
 
 function CaseLine({ reveal }: { reveal: ItemReveal }) {
@@ -144,13 +140,20 @@ export function StudyItem({ bundleId, item, index, firstOfType, makeAdapter, pap
       <div className={styles.panel} data-testid={`bundle-item-${index}`} data-phase="judge">
         {firstOfType ? (
           <div className={styles.recommend} data-testid="bundle-recommend">
-            <span className="break-keep">처음 만나는 유형이에요. 첫 문항은 강의와 같이 가 보길 권해요. 혼자 판단해도 돼요.</span>
-            <button type="button" className={styles.quiet} disabled={pending} onClick={() => void skip()} data-testid="bundle-recommend-guided">
+            <button type="button" className={styles.primaryBig} disabled={pending} onClick={() => void skip()} data-testid="bundle-recommend-guided">
               강의와 같이 풀기
+              <span aria-hidden="true">→</span>
             </button>
+            <span className={`${styles.hint} break-keep`}>처음 만나는 유형이라 권해요. 혼자 해 보려면 아래에서 답부터 고르세요.</span>
           </div>
-        ) : null}
-        <JudgeFirst sentences={item.sentences} phase="practice" pending={pending} error={error} selectedSentence={picked} onSentence={setPicked} onSubmit={(c) => void submit(c)} onSkip={() => void skip()} />
+        ) : (
+          <p className={`${styles.firstStep} break-keep`} data-testid="bundle-first-step">
+            <span aria-hidden="true">1</span> 답 번호부터 고르세요
+          </p>
+        )}
+        <div className={styles.judgeWrap} data-first={!firstOfType}>
+          <JudgeFirst sentences={item.sentences} phase="practice" pending={pending} error={error} selectedSentence={picked} onSentence={setPicked} onSubmit={(c) => void submit(c)} onSkip={() => void skip()} paperSide="right" />
+        </div>
       </div>
       </WithPaper>
     )
@@ -173,14 +176,16 @@ type PathProps = { bundleId: string; item: PublicBundleItem; reveal: ItemReveal;
 /** 빠른 길 — 근거 → 정답 변환을 한 번 확인하고 다음으로 */
 function FastPath({ bundleId, item, reveal, outcome, makeAdapter, paper, onNext }: PathProps) {
   const [active, setActive] = useState<number | null>(null)
+  const { beat, onCue } = useTransformBeat(reveal)
   useEffect(() => paper({ evidence: reveal.evidence, mine: outcome.evidenceSentence }), [paper, reveal, outcome])
   return (
     <>
       <h3 className={`${styles.panelTitle} break-keep`} data-testid="bundle-fast">맞혔고 확실했어요. 근거가 정답으로 옮겨진 자리만 확인해요.</h3>
       <SentenceMap sentences={item.sentences} label="근거 자리" evidence={reveal.evidence} roles={reveal.roles} roleLabels={reveal.roleLabels} active={active} />
-      <EvidenceToAnswer reveal={reveal} answer={outcome.answer} />
+      <AnswerScene reveal={reveal} answer={outcome.answer} beat={beat} />
+      <LureSet reveal={reveal} chosen={null} traps={outcome.traps} />
       <CaseLine reveal={reveal} />
-      <FragmentPlayer urls={[fragmentUrl(bundleId, { kind: 'transform', slug: item.slug })]} title="근거 → 정답 설명" startLabel="설명 듣기(선택)" sentences={item.sentences} makeAdapter={makeAdapter} onTarget={(s) => setActive(s)} />
+      <FragmentPlayer urls={[fragmentUrl(bundleId, { kind: 'transform', slug: item.slug })]} title="근거 → 정답 설명" startLabel="설명 듣기(선택)" sentences={item.sentences} makeAdapter={makeAdapter} onTarget={(s) => setActive(s)} onCue={onCue} quiet />
       <div className={styles.actions}>
         <button type="button" className={styles.primary} onClick={onNext} data-testid="bundle-next">
           다음
@@ -198,7 +203,9 @@ function ContrastPath({ bundleId, item, reveal, outcome, index, makeAdapter, pap
   const target: 'lure' | 'evidence' | 'none' = wrong != null ? (spots?.length ? 'lure' : 'none') : 'evidence'
   const [tapped, setTapped] = useState<number | null>(null)
   const [active, setActive] = useState<number | null>(null)
+  const { beat, onCue } = useTransformBeat(reveal)
   const opened = target === 'none' || tapped != null
+  const lurePairs = wrong != null ? reveal.pairs?.lures?.[String(wrong)] : undefined
   const hit = tapped == null ? null : target === 'lure' ? lureTapHit(spots, tapped) : reveal.evidence.includes(tapped)
   const tap = (i: number) => {
     if (tapped != null) return
@@ -242,19 +249,26 @@ function ContrastPath({ bundleId, item, reveal, outcome, index, makeAdapter, pap
               {hit ? '그 자리예요.' : target === 'lure' ? '비튼 자리는 점선으로 비켜난 막대예요.' : '정답 근거는 실선 막대예요.'}
             </small>
           ) : null}
-          {wrong != null && reveal.lureHow[String(wrong)] ? (
-            <span className="break-keep" data-testid="bundle-lure-how">
-              {circled(wrong)}는 {reveal.lureHow[String(wrong)]}.
-            </span>
-          ) : null}
-          {wrong != null && outcome.traps[String(wrong)] ? <span className={styles.trapName} data-testid="bundle-trap-name">{outcome.traps[String(wrong)]}</span> : null}
+          {lurePairs?.length ? (
+            <LureSet reveal={reveal} chosen={wrong} traps={outcome.traps} />
+          ) : (
+            <>
+              {wrong != null && reveal.lureHow[String(wrong)] ? (
+                <span className="break-keep" data-testid="bundle-lure-how">
+                  {circled(wrong)}는 {reveal.lureHow[String(wrong)]}.
+                </span>
+              ) : null}
+              {wrong != null && outcome.traps[String(wrong)] ? <span className={styles.trapName} data-testid="bundle-trap-name">{outcome.traps[String(wrong)]}</span> : null}
+              {wrong == null ? <LureSet reveal={reveal} chosen={null} traps={outcome.traps} /> : null}
+            </>
+          )}
         </div>
       ) : null}
       {opened ? (
         <>
-          <EvidenceToAnswer reveal={reveal} answer={outcome.answer} />
+          <AnswerScene reveal={reveal} answer={outcome.answer} beat={beat} />
           <CaseLine reveal={reveal} />
-          <FragmentPlayer urls={urls} title="공개 순간 강의" startLabel="이 순간 설명 듣기" sentences={item.sentences} makeAdapter={makeAdapter} onTarget={(s) => setActive(s)} />
+          <FragmentPlayer urls={urls} title="공개 순간 강의" startLabel="이 순간 설명 듣기" sentences={item.sentences} makeAdapter={makeAdapter} onTarget={(s) => setActive(s)} onCue={onCue} quiet />
           <div className={styles.actions}>
             <button type="button" className={styles.primary} onClick={onNext} data-testid="bundle-next">
               다음
@@ -272,6 +286,7 @@ function GuidedPath({ bundleId, item, reveal, outcome, index, makeAdapter, paper
   const [heard, setHeard] = useState(false)
   const [asking, setAsking] = useState(false)
   const [ext, setExt] = useState<{ n: number; seq: number } | null>(null)
+  const { beat, onCue } = useTransformBeat(reveal)
   // 곁판: 문장 짚기 멈춤 동안에는 문제지 위에서 짚고, 강의를 다 들은 뒤에는 근거를 그린다
   useEffect(() => {
     paper(heard ? { evidence: reveal.evidence } : asking ? { onPick: (n) => setExt((e) => ({ n, seq: (e?.seq ?? 0) + 1 })) } : {})
@@ -304,10 +319,12 @@ function GuidedPath({ bundleId, item, reveal, outcome, index, makeAdapter, paper
         onDone={() => setHeard(true)}
         onAsk={setAsking}
         externalPick={ext}
+        onCue={onCue}
       />
       {heard ? (
         <>
-          <EvidenceToAnswer reveal={reveal} answer={outcome.answer} />
+          <AnswerScene reveal={reveal} answer={outcome.answer} beat={beat} />
+          <LureSet reveal={reveal} chosen={null} traps={outcome.traps} />
           <CaseLine reveal={reveal} />
         </>
       ) : null}
@@ -339,6 +356,8 @@ export function ContrastStage({ bundleId, labels, typeId, studyIds, makeAdapter,
   const [overlaid, setOverlaid] = useState(false)
   const [saved, setSaved] = useState(false)
   const [saveFailed, setSaveFailed] = useState(false)
+  const [moreBreaks, setMoreBreaks] = useState(false)
+  const [words, setWords] = useState(false)
   const saving = useRef(false)
   useEffect(() => {
     let alive = true
@@ -384,21 +403,8 @@ export function ContrastStage({ bundleId, labels, typeId, studyIds, makeAdapter,
   const c = data.criterion
   return (
     <div className={styles.panel} data-testid="bundle-contrast-stage">
-      <h3 className={`${styles.panelTitle} break-keep`}>두 문항을 겹쳐 보면, 무엇이 같고 무엇이 달랐을까요?</h3>
-      <div className={styles.overlay} data-overlaid={overlaid} data-testid="bundle-overlay">
-        {data.maps.map((m) => (
-          <div key={m.itemId} className={styles.overlayRow}>
-            <small className="break-keep">{labels[m.itemId] ?? m.itemId}</small>
-            <div className={styles.strip} role="img" aria-label={`${labels[m.itemId] ?? m.itemId} 문장 역할: ${m.roles.map((r) => data.roleLabels[r] ?? r).join(', ')}`}>
-              {m.roles.map((r, i) => (
-                <span key={i} className={styles.cell} data-role={r} data-key={m.evidence.includes(i) || undefined}>
-                  {m.evidence.includes(i) ? data.roleLabels[r] ?? '' : ''}
-                </span>
-              ))}
-            </div>
-          </div>
-        ))}
-      </div>
+      <h3 className={`${styles.panelTitle} break-keep`}>{overlaid ? '겹치니 같은 역할은 한 줄로 합쳐지고, 다른 것만 갈라져 남았어요.' : '두 문항의 문장 역할을 나란히 놓았어요. 겹쳐 보세요.'}</h3>
+      <ContrastOverlay data={data} labels={labels} overlaid={overlaid} />
       {!overlaid ? (
         <div className={styles.actions}>
           <button
@@ -415,26 +421,40 @@ export function ContrastStage({ bundleId, labels, typeId, studyIds, makeAdapter,
         </div>
       ) : (
         <>
-          <div className={styles.twoCols} data-testid="bundle-same-different">
-            <section>
-              <h3>같았던 것 — 가져갈 기준</h3>
-              <ul className="break-keep">{data.contrast.same.map((s, i) => <li key={i}>{s}</li>)}</ul>
-            </section>
-            <section>
-              <h3>달랐던 것 — 문항마다의 단서</h3>
-              <ul className="break-keep">{data.contrast.different.map((s, i) => <li key={i}>{s}</li>)}</ul>
-            </section>
-          </div>
           <div className={styles.criterion} data-testid="bundle-criterion" data-lecture-target="procedure">
             <p className={`${styles.rule} break-keep`}>{c.rule}</p>
             <ol className={styles.chain}>
               <li data-k="condition"><b>통하는 조건</b><span className="break-keep">{c.condition}</span></li>
               <li data-k="shortcut"><b>빨리 보는 법</b><span className="break-keep">{c.shortcut}</span></li>
-              <li data-k="breaks"><b>깨지는 경우</b><span className="break-keep">{c.breaks}</span></li>
+              <li data-k="breaks">
+                <b>깨지는 경우</b>
+                <span className="break-keep">
+                  {data.contrast.marks?.length ? '지도 위 ↯ 자리가 이번 두 문항에서 본 경우예요. ' : null}
+                  <button type="button" className={styles.inlineLink} aria-expanded={moreBreaks} onClick={() => setMoreBreaks((v) => !v)} data-testid="bundle-breaks-more">
+                    {moreBreaks ? '접기' : '다른 경우도 보기'}
+                  </button>
+                  {moreBreaks ? <span className={styles.breaksAll} data-testid="bundle-breaks-all">{c.breaks}</span> : null}
+                </span>
+              </li>
               <li data-k="fallback"><b>깨지면 돌아갈 원리</b><span className="break-keep">{c.fallback}</span></li>
             </ol>
           </div>
-          <FragmentPlayer urls={[fragmentUrl(bundleId, { kind: 'contrast' })]} title="묶음 대조 강의" startLabel="대조 설명 듣기(선택)" sentences={[]} makeAdapter={makeAdapter} />
+          <button type="button" className={styles.inlineLink} aria-expanded={words} onClick={() => setWords((v) => !v)} data-testid="bundle-same-different-toggle">
+            {words ? '글로 보기 접기' : '같았던 것 · 달랐던 것 글로 보기'}
+          </button>
+          {words ? (
+            <div className={styles.twoCols} data-testid="bundle-same-different">
+              <section>
+                <h3>같았던 것 — 가져갈 기준</h3>
+                <ul className="break-keep">{data.contrast.same.map((x, i) => <li key={i}>{x}</li>)}</ul>
+              </section>
+              <section>
+                <h3>달랐던 것 — 문항마다의 단서</h3>
+                <ul className="break-keep">{data.contrast.different.map((x, i) => <li key={i}>{x}</li>)}</ul>
+              </section>
+            </div>
+          ) : null}
+          <FragmentPlayer urls={[fragmentUrl(bundleId, { kind: 'contrast' })]} title="묶음 대조 강의" startLabel="대조 설명 듣기(선택)" sentences={[]} makeAdapter={makeAdapter} quiet />
           {saveFailed ? <p className={`${styles.hint} break-keep`} role="alert">이 기기에 저장하지 못했어요. 다시 눌러 주세요.</p> : null}
           <div className={styles.actions}>
             {saved ? (
@@ -497,13 +517,18 @@ export function TransferItem({ bundleId, item, paperCatalog, onDone }: { bundleI
     return (
       <WithPaper catalog={paperCatalog} item={item} cfg={{ onPick: pending ? undefined : (k) => setPicked((p) => (p === k ? null : k)), mine: picked }}>
       <div className={styles.panel} data-testid="bundle-transfer" data-phase="judge">
-        <p className={`${styles.hint} break-keep`}>이번에는 설명 없이 혼자 판단해요. 방금 넣은 기준을 이 문항에 써 보세요.</p>
-        <JudgeFirst sentences={item.sentences} phase="transfer" pending={pending} error={error} selectedSentence={picked} onSentence={setPicked} onSubmit={submit} onSkip={skip} />
+        <p className={`${styles.firstStep} break-keep`}>
+          <span aria-hidden="true">1</span> 설명 없이 혼자 — 답 번호부터 고르세요
+        </p>
+        <div className={styles.judgeWrap} data-first="true">
+          <JudgeFirst sentences={item.sentences} phase="transfer" pending={pending} error={error} selectedSentence={picked} onSentence={setPicked} onSubmit={submit} onSkip={skip} paperSide="right" />
+        </div>
       </div>
       </WithPaper>
     )
   }
   const { outcome, reveal, skipped } = result
+  const solid = solidEvidence(outcome, reveal.evidence)
   const kind = skipped || outcome.isCorrect == null ? 'skipped' : transferOutcome(outcome.isCorrect, outcome.evidenceMatch)
   const text = {
     held: '기준이 이 문항에서도 통했어요. 짚은 근거와 고른 답이 같은 자리에서 이어졌어요.',
@@ -512,12 +537,13 @@ export function TransferItem({ bundleId, item, paperCatalog, onDone }: { bundleI
     skipped: '판단 없이 열었어요. 이번 문항은 혼자 한 기록으로 세지 않아요.',
   }[kind]
   return (
-    <WithPaper catalog={paperCatalog} item={item} cfg={{ evidence: reveal.evidence, mine: outcome.evidenceSentence }}>
+    <WithPaper catalog={paperCatalog} item={item} cfg={{ evidence: solid, mine: outcome.evidenceSentence }}>
     <div className={styles.panel} data-testid="bundle-transfer" data-phase="result" data-outcome={kind}>
       <div className={styles.result}>
         <p className={`${styles.panelTitle} break-keep`} role="status" data-testid="bundle-transfer-result">{text}</p>
-        <SentenceMap sentences={item.sentences} label="근거 자리" evidence={reveal.evidence} picked={outcome.evidenceSentence} roles={reveal.roles} roleLabels={reveal.roleLabels} testId="bundle-transfer-map" />
-        <EvidenceToAnswer reveal={reveal} answer={outcome.answer} />
+        <SentenceMap sentences={item.sentences} label="근거 자리" evidence={solid} picked={outcome.evidenceSentence} roles={reveal.roles} roleLabels={reveal.roleLabels} testId="bundle-transfer-map" />
+        <AnswerScene reveal={reveal} answer={outcome.answer} />
+        <LureSet reveal={reveal} chosen={outcome.choice != null && outcome.answer != null && outcome.choice !== outcome.answer ? outcome.choice : null} traps={outcome.traps} />
         <CaseLine reveal={reveal} />
       </div>
       <div className={styles.actions}>

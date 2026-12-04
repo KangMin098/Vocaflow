@@ -3,6 +3,8 @@
 // **묶음 강의 조각(v2) 검사.** `docs/csat-lecture/SPEC_V2.md` 의 조각을 v1 검사기(validateLecture)로
 // 조각마다 돌린다. 조각에 맞지 않는 통강의 조건(큐 수 · 총 길이 · 필수 역할 · 역할 순서 · 오답 전부 덮기 ·
 // 「여러분」)만 빼고, 조각 길이(§2) · 여는 말 정답 누설 · 멈춤 accept 범위를 더한다.
+// v2 는 「큐마다 지시어」를 요구하지 않는다(지시어는 화면 자리를 실제로 가리킬 때만) — 「여기 N번째 문장」 ↔ 타깃
+// 일치(pointing)는 그대로 검사한다. 오답 조각의 함정 이름은 trap-atlas.json 계열 이름(공통 + 그 유형 고유)만 허용한다.
 //
 //   npx tsx scripts/csat-lecture/bundle-check.mts [--bundle purpose-01] [--chunk <청크 json 경로>]
 //
@@ -24,6 +26,8 @@ function arg(name: string, fallback: string): string {
 const BUNDLE = arg('bundle', 'purpose-01')
 const CHUNK = arg('chunk', 'D:/workspace/Vocaflow-main-serving/scripts/csat/lecture-drain/chunk-bundle-purpose.json')
 const LECTURE = path.resolve(`src/lib/csat/bundles/${BUNDLE}.lecture.json`)
+const BUNDLE_JSON = path.resolve(`src/lib/csat/bundles/${BUNDLE}.json`)
+const ATLAS = path.resolve('src/lib/csat/trap-atlas.json')
 
 type Short = { r: LectureRole; t: string; p?: number; s: (string | { en: string })[] }
 type Pause = { after: string; ask: 'pick-sentence' | 'pick-option'; prompt: string; options?: string[]; accept: number | number[] }
@@ -38,7 +42,7 @@ type ChunkItem = {
     measured_ability: string | null
     design_intent: string | null
     evidence_reasoning: string | null
-    choices: { n: number; verdict?: string; why_tempting?: string | null; how_to_reject?: string | null; why_correct?: string | null }[]
+    choices: { n: number; verdict?: string; trap?: string; why_tempting?: string | null; how_to_reject?: string | null; why_correct?: string | null }[]
     procedure: { step: string; on_fail?: string }[]
   }
   source: { stem: string | null; sentences: { k: number; text: string }[]; choices: unknown }
@@ -49,6 +53,8 @@ const DEFAULT_PAUSE: Record<LectureRole, number> = {
 }
 /** 조각에 해당하지 않는 통강의 조건 */
 const IGNORED = new Set(['cue-count', 'total', 'missing-role', 'role-order', 'eliminate-missing', 'address'])
+/** v2 에서 뺀 v1 규칙 — 큐마다 지시어(SPEC_V2 §2) */
+const IGNORED_V2 = new Set(['directive'])
 /** SPEC_V2 §2 — 쉼 포함 초 */
 const RANGE: Record<string, [number, number]> = {
   open: [15, 30], transform: [30, 60], 'lure-long': [25, 45], 'lure-short': [8, 18], contrast: [45, 90],
@@ -62,6 +68,43 @@ const lec = JSON.parse(fs.readFileSync(LECTURE, 'utf8')) as LectureFile
 const chunk = JSON.parse(fs.readFileSync(CHUNK, 'utf8')) as { items: ChunkItem[] }
 const byId = new Map(chunk.items.map((i) => [i.id, i]))
 const clean = (s: string | null | undefined) => (s ?? '').trim()
+const ignored = (code: string) => IGNORED.has(code) || (lec.spec === 'v2' && IGNORED_V2.has(code))
+
+// ── 함정 이름 고정 어휘 ─────────────────────────────────────────────────────
+const CORE_TRAPS = ['어휘 함정', '반대 진술', '무관', '부분 사실', '지문 밖 상식', '주체 역전', '범위 과대', '범위 과소', '인과 역전']
+const typeId = (JSON.parse(fs.readFileSync(BUNDLE_JSON, 'utf8')) as { typeId: string }).typeId
+const atlas = JSON.parse(fs.readFileSync(ATLAS, 'utf8')) as { traps: { key: string; by_type?: Record<string, number> }[] }
+const atlasKeys = new Set(atlas.traps.map((t) => t.key))
+/** 어법은 atlas 계열 대신 어법 포인트 고정 어휘를 쓴다(SPEC_V2 §2) — 분석 자료 이름은 문항마다 달라 대조하지 않는다 */
+const GRAMMAR_POINTS = ['관계사 선택', '수 일치', '분사 · 준동사', '형용사 · 부사 자리', '대명사 지시 · 수 · 격', '능동 · 수동', '병렬', '동사 자리', '시제 · 조동사']
+const IS_GRAMMAR = typeId === 'R-GRAMMAR'
+const TRAP_NAMES = IS_GRAMMAR
+  ? [...GRAMMAR_POINTS]
+  : [...new Set([...CORE_TRAPS, ...atlas.traps.filter((t) => t.by_type?.[typeId]).map((t) => t.key)])]
+  .sort((a, b) => b.length - a.length)
+const norm = (s: string) => s.replace(/[\s]+/g, '')
+/** 조각 글에서 함정 이름을 검사한다 — 「…함정」 앞은 어휘 안의 이름이어야 하고, 분석 자료 이름이 어휘에 있으면 그 이름을 말해야 한다. */
+function trapVocabIssues(ko: string, analysisLabel: string | undefined): string[] {
+  const out: string[] = []
+  const flat = norm(ko)
+  if (IS_GRAMMAR) {
+    const said = GRAMMAR_POINTS.filter((n) => flat.includes(norm(n)))
+    if (said.length !== 1) out.push(`어법 포인트 이름이 ${said.length}개다(고정 어휘에서 정확히 하나)`)
+    if (flat.includes('함정')) out.push('어법 오답에 「함정」 이름을 쓰지 않는다(어법 포인트 어휘만)')
+    return out
+  }
+  const names = TRAP_NAMES.map(norm)
+  for (let i = flat.indexOf('함정'); i >= 0; i = flat.indexOf('함정', i + 2)) {
+    const upto = flat.slice(0, i + 2) // 「어휘 함정」은 이름 자체가 「함정」으로 끝난다
+    const before = flat.slice(0, i)
+    if (!names.some((n) => upto.endsWith(n) || before.endsWith(n))) out.push(`함정 이름이 어휘 밖이다 (「…${flat.slice(Math.max(0, i - 10), i + 2)}」)`)
+  }
+  const said = TRAP_NAMES.filter((n) => flat.includes(norm(n)))
+  if (!said.length) out.push('함정 계열 이름이 없다(어휘 안 이름을 말해야 한다)')
+  if (analysisLabel && atlasKeys.has(analysisLabel) && TRAP_NAMES.includes(analysisLabel) && !flat.includes(norm(analysisLabel)))
+    out.push(`분석 자료의 함정 이름 「${analysisLabel}」을 쓰지 않는다`)
+  return out
+}
 
 const problems: string[] = []
 const lines: string[] = []
@@ -106,7 +149,7 @@ function ctxFor(it: ChunkItem) {
   }
 }
 
-function check(label: string, kind: string, f: Frag | undefined, ctxItems: ChunkItem[]) {
+function check(label: string, kind: string, f: Frag | undefined, ctxItems: ChunkItem[], trapLabel?: string) {
   if (!f?.cues?.length) {
     problems.push(`${label}: 조각이 없다`)
     return
@@ -123,11 +166,12 @@ function check(label: string, kind: string, f: Frag | undefined, ctxItems: Chunk
   const { lecture, raw } = expand(base.id, f, base.targets.useMap ? base.targets.anchor.length : 0)
   const v = validateLecture(lecture, ctx)
   for (const r of raw) problems.push(`${label}: ${r}`)
-  for (const i of v.issues) if (!IGNORED.has(i.code)) problems.push(`${label}: ${i.code}${i.cue ? ` ${i.cue}` : ''} — ${i.msg}`)
+  for (const i of v.issues) if (!ignored(i.code)) problems.push(`${label}: ${i.code}${i.cue ? ` ${i.cue}` : ''} — ${i.msg}`)
   for (const c of f.cues) if (!ROLE_OF[kind].includes(c.r)) problems.push(`${label}: 역할 ${c.r} 은 ${kind} 조각에 맞지 않는다`)
   if (kind === 'contrast') for (const c of f.cues) if (c.t !== 'procedure') problems.push(`${label}: contrast 타깃은 procedure 여야 한다 (${c.t})`)
   const ko = lecture.cues.flatMap((c) => c.segments.filter((g) => g.lang === 'ko-KR').map((g) => g.text)).join(' ')
   if (ko.includes('여러분')) anyKoAddress = true
+  if (kind.startsWith('lure')) for (const m of trapVocabIssues(ko, trapLabel)) problems.push(`${label}: ${m}`)
   if (kind === 'contrast' && /번째\s*문장|첫\s*문장/.test(ko)) problems.push(`${label}: contrast 에 문장 번호(문항 사실)가 있다`)
   if (kind === 'open') {
     if (/정답/.test(ko)) problems.push(`${label}: 여는 말이 「정답」을 말한다`)
@@ -167,13 +211,14 @@ for (const id of studyIds) {
   const fr = lec.items[id]
   check(`${id} open`, 'open', fr.open, [it])
   check(`${id} transform`, 'transform', fr.transform, [it])
-  const wrong = (it.analysis.choices ?? []).filter((c) => c.verdict === 'distractor').map((c) => String(c.n))
-  for (const n of wrong) {
-    check(`${id} lure ${n} long`, 'lure-long', fr.lures?.[n]?.long, [it])
-    check(`${id} lure ${n} short`, 'lure-short', fr.lures?.[n]?.short, [it])
+  const distractors = (it.analysis.choices ?? []).filter((c) => c.verdict === 'distractor')
+  const wrong = distractors.map((c) => String(c.n))
+  for (const c of distractors) {
+    const n = String(c.n)
+    check(`${id} lure ${n} long`, 'lure-long', fr.lures?.[n]?.long, [it], c.trap)
+    check(`${id} lure ${n} short`, 'lure-short', fr.lures?.[n]?.short, [it], c.trap)
   }
   for (const n of Object.keys(fr.lures ?? {})) if (!wrong.includes(n)) problems.push(`${id}: ${n}번은 오답이 아니다`)
-  for (const [kind, f] of [['lure', fr.lures], ['open', fr.open], ['transform', fr.transform]] as const) void kind, void f
 }
 check('contrast', 'contrast', lec.contrast, studyIds.map((id) => byId.get(id)!).filter(Boolean))
 if (!anyKoAddress) problems.push('전체: 학습자를 「여러분」으로 부르지 않는다')

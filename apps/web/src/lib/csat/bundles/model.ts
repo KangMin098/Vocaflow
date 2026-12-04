@@ -33,6 +33,42 @@ export interface BundleItemNote {
   speechAct?: string
   /** 이 문항 고유 단서 — 유형 관계의 「이번 사례」 */
   cue?: string
+  /** 무엇이 무엇으로 옮겨졌나 — 공개 뒤에만 내려간다(원문 문장 없음 · 한국어 뜻 조각 또는 6낱말 이하 영어 조각) */
+  pairs?: BundlePairs
+}
+
+/**
+ * 근거 → 정답 짝 하나. from = 지문 쪽 조각, to = 선지 쪽 조각, k = 그 조각의 자리(서술어 · 목적어 · 틀 · 고리).
+ *   lid  — 빈칸: from 조각에 씌워지는 틀(cannot be · But). 씌워지면 from 의 방향이 뒤집혀 to 와 나란해진다
+ *   hook — 삽입: back = 주어진 문장(from)이 앞 문장(to)에서 받는 고리 · fwd = 뒤 문장(from)이 주어진 문장(to)에서 받는 고리
+ */
+export interface BundlePair {
+  from: string
+  to: string
+  k: string
+  lid?: string
+  hook?: 'back' | 'fwd'
+}
+
+/** 오답이 근거에서 어긋나는 짝 — keep 은 그대로 따라간 부분, from → to 는 갈라져 바뀐 부분, kind 는 무엇이 바뀌었나 */
+export interface LurePair {
+  from: string
+  to: string
+  k: string
+  kind: string
+  keep?: string
+}
+
+export interface BundlePairs {
+  answer: BundlePair[]
+  lures?: Record<string, LurePair[]>
+}
+
+/** 대조 장 지도 위에 찍는 「깨지는 경우」 — 두 문항에서 실제로 본 자리만(문장 0부터) */
+export interface ContrastMark {
+  item: string
+  at: number
+  note: string
 }
 
 export interface BundleCriterion {
@@ -46,6 +82,8 @@ export interface BundleCriterion {
 export interface BundleContrast {
   same: string[]
   different: string[]
+  /** 지도 위 그 자리에 표시하는 깨지는 경우(1~2가지) — 나머지는 기준의 breaks 를 눌러서 본다 */
+  marks?: ContrastMark[]
 }
 
 export interface BundleDef {
@@ -100,6 +138,8 @@ export interface ItemReveal {
   /** 이 문항의 틀(유형 중립 · 없으면 null) */
   frame: string | null
   cue: string
+  /** 근거 → 정답 · 오답 어긋남 짝(없으면 빈 목록) */
+  pairs: BundlePairs
 }
 
 export interface ContrastReveal {
@@ -107,7 +147,7 @@ export interface ContrastReveal {
   criterion: BundleCriterion
   roleLabels: Record<string, string>
   /** 두 공부 문항의 역할 지도 — 겹쳐 보기 */
-  maps: { itemId: string; roles: string[]; evidence: number[] }[]
+  maps: { itemId: string; roles: string[]; evidence: number[]; frame: string | null }[]
 }
 
 export interface TaskGrade {
@@ -203,6 +243,54 @@ export function criterionIssues(c: BundleCriterion): string[] {
     else if (ITEM_FACT.test(c[k])) out.push(`${k} 에 문항 사실`)
   }
   return out
+}
+
+// ── 대조 장 겹침 ─────────────────────────────────────────────────────
+
+/** 역할 줄을 같은 역할 덩어리로 접는다 — [배경, 배경, 용건] → [{배경, [0,1]}, {용건, [2]}] */
+export function roleRuns(roles: readonly string[]): { role: string; at: number[] }[] {
+  const out: { role: string; at: number[] }[] = []
+  roles.forEach((r, i) => {
+    const last = out[out.length - 1]
+    if (last && last.role === r) last.at.push(i)
+    else out.push({ role: r, at: [i] })
+  })
+  return out
+}
+
+export interface SpineRow {
+  role: string
+  /** 그 문항에서 이 덩어리의 문장들(없으면 null — 한쪽에만 있는 덩어리) */
+  a: number[] | null
+  b: number[] | null
+}
+
+/**
+ * 두 문항의 역할 덩어리를 겹친다(최장 공통 부분열). 양쪽에 같은 순서로 있는 역할은 한 줄로 합쳐지고,
+ * 한쪽에만 있는 덩어리는 그 자리에 갈라진 채 남는다 — 「같은 역할은 하나로, 다른 것은 갈라져」.
+ */
+export function overlaySpine(ra: readonly string[], rb: readonly string[]): SpineRow[] {
+  const A = roleRuns(ra)
+  const B = roleRuns(rb)
+  const L: number[][] = Array.from({ length: A.length + 1 }, () => Array<number>(B.length + 1).fill(0))
+  for (let i = A.length - 1; i >= 0; i--) for (let j = B.length - 1; j >= 0; j--) L[i][j] = A[i].role === B[j].role ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1])
+  const rows: SpineRow[] = []
+  let i = 0
+  let j = 0
+  while (i < A.length || j < B.length) {
+    if (i < A.length && j < B.length && A[i].role === B[j].role) {
+      rows.push({ role: A[i].role, a: A[i].at, b: B[j].at })
+      i++
+      j++
+    } else if (j >= B.length || (i < A.length && L[i + 1][j] >= L[i][j + 1])) {
+      rows.push({ role: A[i].role, a: A[i].at, b: null })
+      i++
+    } else {
+      rows.push({ role: B[j].role, a: null, b: B[j].at })
+      j++
+    }
+  }
+  return rows
 }
 
 // ── 화면 도움 ────────────────────────────────────────────────────────

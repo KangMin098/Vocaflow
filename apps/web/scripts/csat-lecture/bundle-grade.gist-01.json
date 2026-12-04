@@ -1,0 +1,40 @@
+{
+  "grader": "independent-subagent",
+  "gradedAt": "2026-12-05T00:00:00.000Z",
+  "grades": {
+    "2026#22": {
+      "relation": 14,
+      "transform": 19,
+      "lure": 19,
+      "instance": 9,
+      "factual_error": false,
+      "total_with_bundle_criterion": 74,
+      "notes": "All cue ordinals match k (sentence:5/8/3/6/2/7). Qualifiers kept: 'may be required' -> 수도 있다, 'might be better' -> 나을 수도, 'potentially compete' -> 경쟁할 수도, 'Often' -> 흔히, 'may need to share' -> 나눠야 할 수도. Answer cue correctly states the option hardens 'may' into 요구된다. Open asks the question before stating the relation (pause after c1). Pause accept [8,9] matches the two restating sentences. Trap names all in fixed vocabulary and match source analysis. Lure order spot -> twist -> name holds; long versions have tempt and decision basis. All pairs entries verified against k.",
+      "fixes": [
+        { "cue": "lures.3.long c1", "what": "Optional: 'will try to be more competitive' is closer to 경쟁 쪽으로 기울려 한다; current wording acceptable." }
+      ]
+    },
+    "M2609#22": {
+      "relation": 13,
+      "transform": 18,
+      "lure": 18,
+      "instance": 9,
+      "factual_error": false,
+      "total_with_bundle_criterion": 71,
+      "notes": "Cue ordinals correct (sentence:1/7/2/6). Open asks learner to recall the relation, does not tell it; ability cue adds only a task framing (slightly thin). 'successfully engage' -> 잘 참여하면 fine. Definition paraphrase omits mutuality/understanding but changes no qualifier. Pairs verified. Lure 4 eliminate leans on 인적 vs 사회적 자본 rather than restating the reversed-arrow basis; still accurate. Trap names valid.",
+      "fixes": [
+        { "cue": "lures.4.long c3", "what": "Lead the decision basis with the direction (참여 -> 자본 증가, not 자본 -> 활동 전제) before the 인적/사회적 point." },
+        { "cue": "open c2", "what": "Ability cue could name what the learner should check (whether a quote/definition supports or is the proposition) more concretely." }
+      ]
+    },
+    "bundle": {
+      "criterion": 13,
+      "transfer_leak": false,
+      "notes": "Contrast fragment names exactly two break cases seen in the study items (opening sentence is intro; tendency diagnosis right before conclusion). Criterion JSON breaks adds a third case (conclusion marker explaining the prior sentence) not observed in either study item, minor. No description of M2706 specifics (quote-sandwiched writer statements, last-sentence quote, sales report); quotes are mentioned only generically as support, which is also true of M2609. Shortcut 'last sentence' would not trivially solve M2706, so no giveaway.",
+      "fixes": [
+        { "cue": "criterion.breaks", "what": "Drop or mark as unobserved the 'conclusion marker as mere paraphrase' case, or align with the two cases in the contrast fragment." }
+      ]
+    }
+  },
+  "verdict": "PASS"
+}

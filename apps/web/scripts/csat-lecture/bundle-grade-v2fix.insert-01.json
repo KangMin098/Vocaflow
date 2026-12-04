@@ -1,0 +1,44 @@
+{
+  "bundle": "insert-01",
+  "grader": "fresh-v2fix",
+  "items": {
+    "2026#38": {
+      "scores": { "relation": 14, "transform": 18, "lure": 18, "criterion": 13, "instance": 9 },
+      "total": 72,
+      "factual_errors": [],
+      "notes": [
+        "All sentence numbers match k+1 (3rd=k2 stories clash, 4th=k3 we routinely form narratives, 6th=k5 university example, 7th=k6 the university, 8th=k7 political ideology).",
+        "transform sentence:7 '관련됐을 가능성이 가장 높다' renders 'most likely related' slightly literally; acceptable, '관련됐을 가능성이 높다' would be safer.",
+        "Lure names match analysis labels: 1 첫 등장 위반, 2 어휘 반복 유인, 3/4 지시어 선행사 절단.",
+        "transform answer cue names 'who you are' as re-taking identity, consistent with source."
+      ]
+    },
+    "M2706#39": {
+      "scores": { "relation": 14, "transform": 18, "lure": 18, "criterion": 13, "instance": 9 },
+      "total": 72,
+      "factual_errors": [],
+      "notes": [
+        "Sentence numbers correct (4th=k3 Not that they..., 5th=k4 cleft first experiments, 6th=k5 Here the lexicon, 7th/8th=k6/k7 certain/other languages).",
+        "transform sentence:4 summarizes k4 as only 'first color experiments', dropping 'first successes ... chromatic universe'; not wrong for the also-link but compressed.",
+        "lure 1 long '첫머리 they' — k3 begins 'Not that they...'; they is near-initial, acceptable.",
+        "lure 5 long '빨강과 아름다움이 뿌리를 나눈다' — '나누다' is ambiguous (share vs split); suggest '어원을 공유한다'.",
+        "lure 2 uses atlas '시간·인과 순서 역전'; analysis label '시간·순서 역전' is not in atlas, so atlas name is correct. Lecture writes names with spaced middot ('시간 · 인과 순서 역전', '열거 · 병렬 절단') vs atlas keys without spaces — cosmetic only."
+      ]
+    }
+  },
+  "trap_vocab": {
+    "ok": true,
+    "issues": [
+      "Spaced middots in '시간 · 인과 순서 역전' and '열거 · 병렬 절단' differ typographically from atlas keys '시간·인과 순서 역전' / '열거·병렬 절단' (string match would fail if checked literally)."
+    ]
+  },
+  "transfer_leak": {
+    "leak": false,
+    "why": "No fragment mentions vortices, buildings, goal statements, can help/likewise, or a markerless stage boundary; criterion condition lists markers only."
+  },
+  "open_leaks": [],
+  "pause_leaks": [],
+  "filler": [],
+  "contrast_breaks": "OK — names two breaks both actually seen (2026#38 ②: near-identical wording right before; 2026#38 ③/⑤: For example at two positions). Minor: cue 2 opens '달랐던 것도' without terminal punctuation.",
+  "pass": true
+}

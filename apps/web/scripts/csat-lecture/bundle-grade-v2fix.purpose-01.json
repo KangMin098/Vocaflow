@@ -1,0 +1,44 @@
+{
+  "bundle": "purpose-01",
+  "grader": "fresh-v2fix",
+  "items": {
+    "2026#18": {
+      "scores": { "relation": 14, "transform": 18, "lure": 18, "criterion": 13, "instance": 9 },
+      "total": 72,
+      "factual_errors": [],
+      "notes": [
+        "All sentence numbers check out against k+1 (2nd=k1 requests, 3rd=k2 extracurricular, 5th=k4 examples/students make clubs, 6th=k5 encouraging, 7th=k6 deadline).",
+        "lures.3.long c2 has the dangling fragment '목적어까지' (reads as a cut-off sentence); merge it into the next sentence: '목적어까지 읽으면, 지문이 내라는 것은 ...'.",
+        "transform sentence:6 starts '여기 일곱 번째 문장도' and continues in the next string; grammatical but choppy.",
+        "lure 3 skips the analysis's secondary pull (extracurricular -> 체험 활동); this is optional, not an error."
+      ]
+    },
+    "M2609#18": {
+      "scores": { "relation": 13, "transform": 18, "lure": 18, "criterion": 13, "instance": 9 },
+      "total": 71,
+      "factual_errors": [],
+      "notes": [
+        "Sentence numbers check out (2nd=k1 enthusiasm, 3rd=k2 enrolled more, 4th=k3 Therefore seating, 5th=k4 decided to move, 6th=k5 502->103, 8th=k7 looking forward).",
+        "transform sentence:5 '여기 여섯 번째 문장을' is an object fragment with no verb; change to '여기 여섯 번째 문장은'.",
+        "open c2 asks the learner to find where background and the new event split, which works; the '자, 여기서 질문.' lead-in is slightly redundant."
+      ]
+    }
+  },
+  "trap_vocab": {
+    "ok": true,
+    "issues": []
+  },
+  "transfer_leak": {
+    "leak": false,
+    "why": "No fragment mentions the homerun competition, joining, a video or refunds. The contrast says only that the remaining break cases are on the criterion card and does not name them, so the transfer item's 'no connector, request in a later clause' shape is not revealed."
+  },
+  "open_leaks": [],
+  "pause_leaks": [],
+  "filler": [],
+  "contrast_breaks": {
+    "ok": true,
+    "named": ["결론 연결어가 원인 문장에도 붙음 (M2609 k3 Therefore)", "decided가 배경에도 쓰임 (2026 k2)"],
+    "note": "Both cases were actually seen in the two study items."
+  },
+  "pass": true
+}

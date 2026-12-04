@@ -41,7 +41,18 @@
 .quiet { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--bd); background: var(--bg); font-size: 13px; color: var(--t2); }
 .link { display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; font-size: 13px; color: var(--t2); text-decoration: underline; text-underline-offset: 3px; }
 
-.recommend { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 16px; border: 1px dashed var(--t2); border-radius: 12px; background: var(--bg2); font-size: 13.5px; line-height: 1.5; }
+/* 판단 화면 — 첫 행동이 1초 안에 보이게: 권하는 길은 큰 단추 하나, 혼자 갈 때는 「1 답 번호」 가 눈에 먼저 걸린다 */
+.recommend { display: grid; justify-items: start; gap: 8px; padding-bottom: 14px; border-bottom: 1px solid var(--bd); }
+.primaryBig { display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 22px; border-radius: 12px; background: var(--t1); color: var(--bg); font-size: 16px; font-weight: 600; }
+.primaryBig:disabled { opacity: .4; }
+.firstStep { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 15px; font-weight: 600; }
+.firstStep > span { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--t1); color: var(--bg); font-size: 12.5px; }
+.judgeWrap[data-first='true'] fieldset:first-of-type button[aria-pressed] { border: 1.5px solid var(--t1); color: var(--t1); }
+/* 문장 막대 — 칸마다 테두리 상자를 두지 않는다(누른 것만 테두리) */
+.judgeWrap button[data-testid^='judge-sentence-'] { border-color: transparent; background: transparent; }
+.judgeWrap button[data-testid^='judge-sentence-']:hover, .judgeWrap button[data-testid^='judge-sentence-'][aria-pressed='true'] { border-color: var(--t1); }
+.inlineLink { display: inline-flex; align-items: center; min-height: 44px; padding: 0 2px; font-size: 13px; color: var(--t1); text-decoration: underline; text-underline-offset: 3px; justify-self: start; }
+.breaksAll { display: block; color: var(--t2); }
 
 /* 문장 지도 — 막대 = 문장 길이. 번호를 세지 않도록 공개 뒤 역할 이름표가 붙는다 */
 .map { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
@@ -49,7 +60,7 @@
 button.bar:hover { border-color: var(--bd); }
 .barNo { font-size: 12px; color: var(--t3); text-align: right; font-variant-numeric: tabular-nums; }
 .barTrack { position: relative; height: 14px; }
-.barFill { position: absolute; inset: 0 auto 0 0; border-radius: 4px; background: var(--bg3, var(--bd)); transition: transform var(--dur-3, 320ms) var(--ease, ease), background-color var(--dur-2, 200ms) var(--ease, ease), opacity var(--dur-2, 200ms); }
+.barFill { position: absolute; inset: 0 auto 0 0; border-radius: 4px; background: var(--bg3, var(--bd)); transition: transform var(--dur-slow) var(--ease), background-color var(--dur-normal) var(--ease), opacity var(--dur-normal); }
 .barTag { font-size: 12px; color: var(--t2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .bar[data-picked='true'] { border-color: var(--t2); }
 .bar[data-picked='true'] .barFill { background: var(--t2); }
@@ -60,41 +71,25 @@ button.bar:hover { border-color: var(--bd); }
 .bar[data-active='true'] { background: var(--bg2); border-color: var(--t1); }
 .bar[data-dim='true'] .barFill { opacity: .45; }
 
-/* 근거 → 정답 — 근거 막대에서 정답 칩으로 선이 그어진다 */
-.transform { display: grid; grid-template-columns: minmax(0, 1fr) 56px auto; align-items: center; gap: 8px; }
-.transformLine { height: 2px; background: var(--t1); transform-origin: left center; animation: draw var(--dur-4, 480ms) var(--ease, ease) both; }
-.answerChip { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px; border: 1.5px solid var(--t1); border-radius: 999px; font-size: 14px; font-weight: 600; animation: arrive var(--dur-4, 480ms) var(--ease, ease) both; animation-delay: 180ms; }
-@keyframes draw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @keyframes arrive { from { opacity: 0; transform: translateX(-10px); } to { opacity: 1; transform: none; } }
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 
-.reveal { display: grid; gap: 8px; padding: 14px 16px; border-left: 3px solid var(--t1); background: var(--bg2); border-radius: 0 10px 10px 0; font-size: 14px; line-height: 1.6; animation: arrive var(--dur-3, 320ms) var(--ease, ease) both; }
+.reveal { display: grid; gap: 12px; font-size: 14px; line-height: 1.6; animation: arrive var(--dur-slow) var(--ease) both; }
 .reveal small { font-size: 12px; color: var(--t2); }
 .trapName { display: inline-flex; width: fit-content; padding: 2px 10px; border: 1px solid var(--t2); border-radius: 999px; font-size: 12.5px; }
 
 /* 강의 조각 */
-.lecture { display: grid; gap: 10px; padding: 14px 16px; border: 1px solid var(--bd); border-radius: 12px; background: var(--bg); }
+.lecture { display: grid; gap: 10px; padding-top: 12px; border-top: 1px solid var(--bd); }
 .caption { margin: 0; min-height: 3.2em; font-size: 14px; line-height: 1.65; }
 .caption em { font-style: normal; font-family: var(--font-en, inherit); }
 .ask { display: grid; gap: 10px; padding: 14px 16px; border: 1.5px solid var(--t1); border-radius: 12px; background: var(--bg2); }
-
-/* 대조 장 — 두 지도가 겹쳐지며 같은 자리(용건)는 맞물리고 다른 자리는 어긋난다 */
-.overlay { position: relative; display: grid; gap: 10px; }
-.overlayRow { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 10px; align-items: center; transition: transform var(--dur-4, 480ms) var(--ease, ease), opacity var(--dur-3, 320ms); }
-.overlayRow small { font-size: 12px; color: var(--t2); }
-.strip { display: flex; gap: 3px; align-items: center; height: 30px; }
-.cell { flex: 1; display: grid; place-items: center; height: 30px; border-radius: 4px; background: var(--bg3, var(--bd)); font-size: 11px; color: var(--t2); overflow: hidden; white-space: nowrap; }
-.cell[data-key='true'] { background: var(--t1); color: var(--bg); font-weight: 600; }
-.cell[data-role='background'] { background: transparent; border: 1px solid var(--t3); }
-.cell[data-role='support'] { background: var(--bg3, var(--bd)); }
-.cell[data-role='closing'] { background: transparent; border: 1px dotted var(--t3); }
-.overlay[data-overlaid='true'] .overlayRow:nth-child(2) { transform: translateY(-20px); opacity: .85; }
 
 .twoCols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .twoCols h3 { margin: 0 0 6px; font-size: 13px; font-weight: 600; }
 .twoCols ul { display: grid; gap: 6px; margin: 0; padding-left: 18px; font-size: 13.5px; line-height: 1.6; }
 
 /* 기준 — 규칙 한 줄 아래 네 칸이 사슬로 이어진다 */
-.criterion { display: grid; gap: 10px; }
+.criterion { display: grid; gap: 10px; animation: rise var(--dur-slower) var(--ease-out) both; animation-delay: var(--dur-slower); }
 .rule { margin: 0; font-size: 16px; font-weight: 600; line-height: 1.6; }
 .chain { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }
 .chain li { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 10px; padding: 10px 0; border-top: 1px solid var(--bd); font-size: 13.5px; line-height: 1.6; }
@@ -113,9 +108,7 @@ button.bar:hover { border-color: var(--bd); }
 /* 낮추기(끄기 아님) — 이동 · 늘이기는 없애고 페이드는 남긴다 */
 @media (prefers-reduced-motion: reduce) {
   .bar[data-lure='true'] .barFill { transform: none; }
-  .overlay[data-overlaid='true'] .overlayRow:nth-child(2) { transform: none; }
-  .transformLine { animation: fade var(--dur-3, 320ms) ease both; }
-  .answerChip, .reveal { animation: fade var(--dur-3, 320ms) ease both; }
+  .reveal, .criterion { animation: fade var(--dur-slow) ease both; }
   @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
 }
 

@@ -1,0 +1,40 @@
+{
+  "grader": "independent-subagent",
+  "gradedAt": "2026-12-05T00:00:00Z",
+  "grades": {
+    "M2609#29": {
+      "relation": 13,
+      "transform": 17,
+      "lure": 15,
+      "instance": 9,
+      "factual_error": false,
+      "total_with_bundle_criterion": 67,
+      "notes": "All sentence/underline numbers verified (k2..k6 -> 세~일곱 번째, 1/2/3/4/5). Open poses the question in c1 and answers only in c2 after the pause: OK. Transform walks which -> detach clause -> count slots -> in which; pause answer (no missing element) correct. Imprecision: transform c2 calls 'are blended together' the verb; 'together' is an adverb (the pair entry has the same issue) — not a false grammar claim but sloppy. Lures follow spot -> tempting -> why correct -> name; long versions give why-tempting and decision basis. Label 어휘 함정 is misleading for grammar lures (they are structure/form traps, not word-meaning traps); writer softens it with '겉모양에 끌리는' but the label still mis-signals. bundle lureHow 4 ('바로 왼쪽 낱말만 보면 수가 헷갈리지만') is vague: retailers is itself plural; the lecture's version (grouping as one collective) matches the source better.",
+      "fixes": [
+        { "cue": "transform c2", "what": "Say the verb is 'are blended' (together = adverb); mirror in pairs.answer[1]" },
+        { "cue": "itemNotes.lureHow.4", "what": "Align with lecture: temptation is reading producers and retailers as one group -> singular feels" },
+        { "cue": "lures.* eliminate", "what": "Consider relabeling; 어휘 함정 misrepresents structural form traps (if vocabulary is fixed, add explicit gloss 'form looks wrong')" }
+      ]
+    },
+    "M2509#29": {
+      "relation": 13,
+      "transform": 18,
+      "lure": 15,
+      "instance": 9,
+      "factual_error": false,
+      "total_with_bundle_criterion": 68,
+      "notes": "Numbers verified (k1..k5 -> 두~여섯 번째; underlines 1-5). Open asks learner to recall the prior criterion before ability cue: OK. Transform: whose -> 'result from' is a verb phrase -> subject missing -> which/that; pause (noun vs verb) well chosen. 'Possessive takes a noun and the clause must be complete' slightly compresses the criterion wording ('그 명사를 포함한 절') but is still correct. Lures 1-4 correct against source (employed post-modifier, evenly modifies distributed, sections plural + passive, provided/inspired parallel). Same 어휘 함정 label concern; for lure 3 the trap is proximity agreement, for lure 2 adj/adv slot — neither is lexical.",
+      "fixes": [
+        { "cue": "transform c3", "what": "Optionally say '소유격 whose 는 뒤 명사와 함께 완전한 절을 이뤄야' to keep the qualifier" },
+        { "cue": "lures.* eliminate", "what": "Same label concern as M2609#29" }
+      ]
+    },
+    "bundle": {
+      "criterion": 13,
+      "transfer_leak": false,
+      "notes": "Criterion rule/condition/shortcut/fallback are correct and generic (count missing slots after relative). Breaks name exactly the two study-item cases (comma-which smooth Korean gloss; noun-looking verb). Contrast same/different are accurate. No mention of what vs. antecedent or of the transfer's specific fix, so no leak; though the criterion does not cover the 'antecedent present?' dimension, which the transfer needs — acceptable for transfer but a minor coverage gap. 'Nothing missing -> 전치사+관계사/관계부사' is fine within relative-clause scope.",
+      "fixes": []
+    }
+  },
+  "verdict": "PASS"
+}

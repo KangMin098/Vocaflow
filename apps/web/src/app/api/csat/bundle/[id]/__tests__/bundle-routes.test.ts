@@ -61,12 +61,16 @@ describe('묶음 라우트 — 정답 보호', () => {
     const b1 = await r1.json()
     expect(b1.reveal).toBeUndefined()
     expect(JSON.stringify(b1)).not.toContain('lureSpots')
+    expect(JSON.stringify(b1)).not.toContain('pairs')
     ledger.exposed.add('2026#18')
     const r2 = await reveal('item=2026-18')
     expect(r2.status).toBe(200)
     const b2 = await r2.json()
     expect(b2.reveal).toMatchObject({ itemId: '2026#18', evidence: [5, 6] })
     expect(b2.reveal.lureSpots['4']).toEqual([3, 4])
+    // 변환 짝 · 오답 어긋남 짝은 노출 뒤에만
+    expect(b2.reveal.pairs.answer.length).toBeGreaterThanOrEqual(2)
+    expect(b2.reveal.pairs.lures['4'][0]).toMatchObject({ kind: '주체 뒤집힘' })
   })
 
   it('조회가 실패하면 없다고 본다(403)', async () => {
@@ -81,13 +85,16 @@ describe('묶음 라우트 — 정답 보호', () => {
 
   it('대조 장 — 두 공부 문항 모두 노출이어야 200', async () => {
     ledger.exposed.add('2026#18')
-    expect((await reveal('part=contrast')).status).toBe(403)
+    const r0 = await reveal('part=contrast')
+    expect(r0.status).toBe(403)
+    expect(JSON.stringify(await r0.json())).not.toContain('marks')
     ledger.exposed.add('M2609#18')
     const r = await reveal('part=contrast')
     expect(r.status).toBe(200)
     const b = await r.json()
     expect(b.contrast.criterion).toHaveProperty('fallback')
     expect(b.contrast.maps).toHaveLength(2)
+    expect(b.contrast.contrast.marks.length).toBeGreaterThan(0)
   })
 
   it('강의 조각 — open 은 노출 전에도 오지만 멈춤 정답이 없다', async () => {

@@ -1,0 +1,45 @@
+{
+  "bundle": "blank-01",
+  "grader": "fresh-v2fix",
+  "items": {
+    "2026#34": {
+      "scores": { "relation": 14, "transform": 18, "lure": 18, "criterion": 13, "instance": 9 },
+      "total": 72,
+      "factual_errors": [],
+      "notes": [
+        "Sentence numbers (k+1) all correct: 1st=k0 guarantee of freedom, 6th=k5 Ideally, 7th=k6 blank, 4th=k3 conflict-prone nature, 5th=k4 nation of devils, 2nd=k1 legal frameworks.",
+        "Qualifiers kept: 이상적으로는 (Ideally), 이성적 존재가 자유롭게 고를 (rational beings would freely choose), 이성적으로 어차피 고르지 않을 (would not rationally choose ... anyway).",
+        "transform c2 '첫 문장도 법치를 자유의 보장이라 불렀어요' compresses 'Kant was a strong defender of the rule of law as the ultimate guarantee ... of freedom'. Calling it Kant's view would be tighter, but it is not wrong.",
+        "lure 4 long: '모든 시민을 평등하게 묶는 법 체계라면 악마들도 어울려 살 수 있다' matches k4 'even a nation of devils can live in harmony in a legal system that binds every citizen equally'.",
+        "Pauses use 1-based cue indexing (c1 = first cue), which item 2's transform pause confirms. Under that reading, the open and transform pauses come before the cues that answer them.",
+        "Minor style: open c2 '빈칸 문장의 틀도 함께 살피세요.' is a soft directive, but it carries content (look at the frame), so it is not counted as filler."
+      ]
+    },
+    "M2506#34": {
+      "scores": { "relation": 14, "transform": 18, "lure": 18, "criterion": 13, "instance": 9 },
+      "total": 72,
+      "factual_errors": [],
+      "notes": [
+        "Hedges kept: 'While this may be true', 'which I believe are relatively consistent' (믿는다고 하죠 + relatively in English), sentence 6 '있을 수 있다' (may).",
+        "transform c2 drops 'even among experts' from k5. This is a minor omission and does not distort the meaning.",
+        "lure 2: '범위를 좁혀 보자는 가정' correctly reflects 'even if we confine ourselves to'.",
+        "lure 5: '빈칸 바로 앞에 같은 낱말' is correct, because uniformity is in k5, directly before the blank sentence k6.",
+        "The open asks the learner to recall item 1 ('떠올려 보세요') without restating it, so this is OK."
+      ]
+    }
+  },
+  "trap_vocab": {
+    "ok": true,
+    "issues": [],
+    "detail": "All the names used (반대 진술, 주체 역전, 어휘 함정, 지문 밖 상식, 부분 사실) are atlas common keys and match the chunk analysis labels for each choice."
+  },
+  "transfer_leak": {
+    "leak": false,
+    "why": "No fragment mentions communication investment, fibre-optic cable, 'no guarantee', majority of people, or the answer. The contrast's negation frame comes from 2026#34 (cannot be) and is the bundle's own criterion, not the transfer's content."
+  },
+  "open_leaks": [],
+  "pause_leaks": [],
+  "filler": [],
+  "contrast_check": "It names exactly one break case ('선지 안에 이미 한정어가 든 경우'). That case actually appears in 2026#34 ①, where 'reasonably' must be read through 'cannot be'. The fragment '달랐던 것도' is a truncated phrase (style only).",
+  "pass": true
+}
