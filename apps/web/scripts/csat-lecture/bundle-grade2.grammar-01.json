@@ -1,0 +1,39 @@
+{
+  "grader": "independent-subagent",
+  "gradedAt": "2026-12-05T00:00:00Z",
+  "grades": {
+    "M2609#29": {
+      "relation": 14,
+      "transform": 18,
+      "lure": 16,
+      "instance": 9,
+      "factual_error": false,
+      "total_with_bundle_criterion": 70,
+      "notes": "Open asks before stating (pause after c1, answer in c2). All ordinals match k+1 (2->3rd, 3->4th, 4->5th, 5->6th, 6->7th) with correct underline numbers. Transform correctly shows the which-clause is complete (subject + are blended + adverb) -> in which. Lure points fit (1 participle, 3 adj/adv slot, 4 agreement, 5 pronoun). Weak spots: lure 1 why-tempting ('능동형이 맞아 보여') gives no reason why the active looks right; lure 5 trap frames the non-underlined 'have' as something to fix; '산지' slightly narrows 'sources'.",
+      "fixes": [
+        { "cue": "M2609#29.lures.1.long.c2", "what": "Give the actual temptation: Also + -ed opening reads like a verb-first sentence, so active 'referring' seems right (per analysis)." },
+        { "cue": "M2609#29.lures.5.long.c2", "what": "Only 'its' is underlined; say the temptation is to change its to their, not '소유격이나 동사'." },
+        { "cue": "M2609#29.transform.c2", "what": "'여러 산지의 꿀들' -> '여러 출처의 꿀들' to match 'sources'." }
+      ]
+    },
+    "M2509#29": {
+      "relation": 13,
+      "transform": 18,
+      "lure": 17,
+      "instance": 9,
+      "factual_error": false,
+      "total_with_bundle_criterion": 70,
+      "notes": "Open asks learner to recall prior judgment. Ordinals correct (1->2nd ... 5->6th). Transform: result from is a verb phrase, subject missing, whose -> which/that; correct. Lures: employed (participle, passive sense), evenly modifying distributed, sections plural + passive, provided/inspired parallel with same subject/tense; points all fit. Lure 1 scene paraphrase drops 'first nation' framing but is not contradictory. Lure 3 could arguably also cite 능동·수동 but 수 일치 is the primary point.",
+      "fixes": [
+        { "cue": "M2509#29.lures.1.long.c1", "what": "Optional: '산업 종사자가 농업 종사자보다 많은 첫 나라가 됐다' to keep the 'first nation' qualifier." }
+      ]
+    },
+    "bundle": {
+      "criterion": 13,
+      "transfer_leak": false,
+      "notes": "Criterion (count the gap after the relative; complete clause -> prep+relative/relative adverb; whose needs noun + complete clause) is correct and generic. Contrast names exactly two breaks seen in study items (comma-which natural Korean gloss; noun-looking verb). Neither criterion nor contrast mentions what vs. antecedent, so no transfer leak. Rule omits the antecedent-presence check (what vs which), a small completeness gap rather than an error.",
+      "fixes": []
+    }
+  },
+  "verdict": "PASS"
+}

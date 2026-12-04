@@ -1,0 +1,41 @@
+{
+  "grader": "independent-subagent",
+  "gradedAt": "2026-12-05T00:00:00Z",
+  "grades": {
+    "2026#35": {
+      "relation": 14,
+      "transform": 18,
+      "lure": 18,
+      "instance": 9,
+      "factual_error": false,
+      "total_with_bundle_criterion": 72,
+      "notes": "Open asks the question before stating the relation (pause after c1). Sentence/choice ordinals all match k+1 and k-1 mapping. Qualifiers kept: often (lure 1), occasionally (lure 2), may/수도 (transform c1, pairs). Transform shows the pair and criterion shift, then a deletion check. Lure long versions run spot, then why tempting, then decision basis, then name. All trap names come from the atlas. Lure 1's name 시간·인과 순서 역전 fits only loosely: the twist is a cause-to-result link, not a reversed order. Lure 3 says 마감 appears for the first time, but deadlines are already mentioned in sentence 3. The cue's second line calls this out, so it is not an error.",
+      "fixes": [
+        { "cue": "lures.3.long sentence:4", "what": "Say '보조금 마감이라는 구체 사례' instead of implying the deadline is entirely new." },
+        { "cue": "lures.1.long reject:1 eliminate", "what": "Optionally say why the cause-result order makes it tempting, so the trap name fits better." }
+      ]
+    },
+    "M2609#35": {
+      "relation": 14,
+      "transform": 18,
+      "lure": 18,
+      "instance": 9,
+      "factual_error": false,
+      "total_with_bundle_criterion": 72,
+      "notes": "Open asks the learner to recall the earlier criterion. Ordinals are correct. 'perhaps' is kept as 어쩌면 (lure 3). 'typically' is kept as 흔히 (transform, pairs). The beneficiary shift (employers) and the effect-to-reputation shift match the source. The pause accepts [3,4], which matches the two sentences that fill the pairs. Lure 5's link of 'informed' back to the first sentence's information is a fair reading. The transform does not point out the employers/employees spelling trap that the analysis flags.",
+      "fixes": [
+        { "cue": "transform sentence:5", "what": "Add one line pointing out employers vs employees (근로자 아님), so the beneficiary shift can be seen in the English." }
+      ]
+    },
+    "bundle": {
+      "criterion": 13,
+      "transfer_leak": false,
+      "notes": "The contrast fragment covers what is the same, what differs, the condition, the shortcut and the fallback. It names two break cases, both seen in the study items. The criterion JSON 'breaks' field lists three cases; this is acceptable because all three were seen. The criterion mentions a cause-to-result chain only as a generic chain type. It does not describe the transfer item's body-mass/BMI shape. No leak."
+      ,
+      "fixes": [
+        { "cue": "criterion.breaks", "what": "Optionally trim to the two cases spoken in the contrast fragment so the JSON and the lecture match." }
+      ]
+    }
+  },
+  "verdict": "PASS"
+}

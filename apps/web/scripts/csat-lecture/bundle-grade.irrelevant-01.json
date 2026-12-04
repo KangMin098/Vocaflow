@@ -1,0 +1,41 @@
+{
+  "grader": "independent-subagent",
+  "gradedAt": "2026-12-05T00:00:00Z",
+  "grades": {
+    "2026#35": {
+      "relation": 14,
+      "transform": 19,
+      "lure": 18,
+      "instance": 9,
+      "factual_error": false,
+      "total_with_bundle_criterion": 73,
+      "notes": "All sentence/choice ordinals match k (k4=③, k5=④, k6=⑤, k2=①, k3=②). Qualifiers kept: 'may' -> 클 수도, 'often' -> 흔히, 'occasionally' -> 가끔. Open asks the pause question before stating the relation (c1 question, c2 answer). Transform builds short/long pair, isolates ④'s pair+criterion swap, deletion test. Lure fragments follow spot -> twist -> name; trap names all in R-IRRELEVANT vocabulary. pairs entries verified against source. Minor: lure 3 short version omits that the woodworking class is an instance of hobbies.",
+      "fixes": [
+        { "cue": "lures.3.short", "what": "Optionally add that 목공 수업 is an example of 첫 문장의 취미, matching lureHow." }
+      ]
+    },
+    "M2609#35": {
+      "relation": 14,
+      "transform": 16,
+      "lure": 18,
+      "instance": 9,
+      "factual_error": true,
+      "total_with_bundle_criterion": 70,
+      "notes": "FACTUAL ERROR: sentence k5 (④) says mentoring has been 'typically' required and praised; transform cue sentence:5 says '요구되고 칭송되어 왔다' with the qualifier dropped (same omission in itemNotes cue and pairs.answer[2] '요구 · 칭송되어 왔다'). Otherwise ordinals correct (k2=①, k3=②, k4=③, k5=④, k6=⑤), 'perhaps even' kept as 어쩌면, open asks learner to recall. pairs.lures.1 cites k:3 but the dominant-side fill is k4; minor imprecision, not contradicting.",
+      "fixes": [
+        { "cue": "transform.c3 (t=sentence:5)", "what": "Say '흔히 요구되고 칭송되어 왔다' (restore 'typically')." },
+        { "cue": "itemNotes.M2609#35.cue / pairs.answer[2].to", "what": "Restore the qualifier: '흔히 요구 · 칭송되어 왔다'." },
+        { "cue": "itemNotes.M2609#35.pairs.lures.1", "what": "Point to both k3 and k4 or split into two entries." }
+      ]
+    },
+    "bundle": {
+      "criterion": 15,
+      "transfer_leak": false,
+      "notes": "Contrast names two breaks actually seen (answer reuses topic word in both; chain sentence opening with new concrete noun = 2026 ③). Condition/shortcut/fallback are general and procedural. criterion.breaks JSON also mentions '대상 전환' and the preview sentence; '대상 전환' fits the transfer's ② lure more than either study item, but it is generic and does not reveal the transfer answer, so no leak.",
+      "fixes": [
+        { "cue": "criterion.breaks", "what": "Consider dropping '대상 전환' (not clearly seen in study items; closest to transfer ② shape)." }
+      ]
+    }
+  },
+  "verdict": "FAIL"
+}
