@@ -3141,6 +3141,85 @@
       ]
     },
     {
+      "chapter": 56,
+      "sourceHash": "712977736623072ce576ab7a03af2c58b109eb1237b7c519384cb841bc3834ad",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 1,
+          "start": 0,
+          "end": 3536,
+          "clue": "Athos knelt down",
+          "alt": "찰스 1세가 무릎 꿇은 아토스에게 가터 훈장을 수여하는 순간",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/twenty-years-after-film-1989/ch56-p01",
+          "castVersion": 77,
+          "castIds": [
+            "charles-i",
+            "athos"
+          ]
+        },
+        {
+          "number": 2,
+          "start": 3540,
+          "end": 7136,
+          "clue": "divide our",
+          "alt": "두 개 기병대로 탈출할 길을 정하며 윈터에게 강 쪽을 가리키는 아토스",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/twenty-years-after-film-1989/ch56-p02",
+          "castVersion": 75,
+          "castIds": [
+            "athos",
+            "lord-de-winter"
+          ]
+        },
+        {
+          "number": 3,
+          "start": 7140,
+          "end": 10787,
+          "clue": "he allowed his sword to",
+          "alt": "검을 내린 채 굳어 버린 윈터와 검은 말을 타고 다가오는 모르던트",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/twenty-years-after-film-1989/ch56-p03",
+          "castVersion": 75,
+          "castIds": [
+            "lord-de-winter",
+            "young-augustine"
+          ]
+        },
+        {
+          "number": 4,
+          "start": 10791,
+          "end": 14615,
+          "clue": "seized his prisoner's hand",
+          "alt": "포로로 잡은 척하며 아토스의 손을 힘주어 쥐는 다르타냥",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/twenty-years-after-film-1989/ch56-p04",
+          "castVersion": 75,
+          "castIds": [
+            "d-artagnan",
+            "athos"
+          ]
+        },
+        {
+          "number": 5,
+          "start": 14619,
+          "end": 16039,
+          "clue": "that you recognize this man",
+          "alt": "서로 아는 티를 내지 말라는 다르타냥의 경고를 듣는 네 친구",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/twenty-years-after-film-1989/ch56-p05",
+          "castVersion": 75,
+          "castIds": [
+            "d-artagnan",
+            "athos",
+            "aramis",
+            "porthos"
+          ]
+        }
+      ]
+    },
+    {
       "chapter": 57,
       "sourceHash": "fda250147f6276330f15e31095fd7e95baaa312035e728edc2453abe7c546708",
       "basis": "typeset",
