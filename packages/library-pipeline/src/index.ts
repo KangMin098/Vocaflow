@@ -18,7 +18,6 @@ export { ingestFromWikisource } from './ingest/wikisource'
 export { ingestFromLibriVox } from './ingest/librivox'
 export { ingestFromOpenStax } from './ingest/openstax'
 export { ingestFromSimpleWikipedia } from './ingest/simple-wikipedia'
-export { ingestFromLit2Go } from './ingest/lit2go'
 export { ingestFromStoryWeaver } from './ingest/storyweaver'
 // LCP T-2 (α) — Pressbooks OA book (OBP 동결 해제 retarget · CC-BY 서버렌더 HTML)
 export { ingestFromPressbooks } from './ingest/pressbooks'

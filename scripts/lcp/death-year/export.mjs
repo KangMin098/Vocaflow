@@ -38,7 +38,7 @@ import { EVIDENCE_KEY, IS_CATALOG, TARGET, WORK_DIR, chunkFiles, ensureDirs, rea
 const CHUNK = 40
 // 카탈로그에는 license 열이 없다 — 사망연도가 판정에 쓰이는 PD 소스만(정본 SOURCE_LICENSE: apps/web/src/lib/library/sourcing/plan.ts).
 // plan.ts 는 확장자 없는 import 라 node 로 직접 못 읽어 PD 소스 목록만 둔다. CC·개별 확인 소스는 사망연도와 무관.
-const PD_CATALOG_SOURCES = new Set(['gutenberg', 'standard_ebooks', 'lit2go', 'librivox'])
+const PD_CATALOG_SOURCES = new Set(['gutenberg', 'standard_ebooks', 'librivox'])
 const fresh = process.argv.includes('--fresh')
 const nowYear = new Date().getUTCFullYear()
 

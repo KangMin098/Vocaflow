@@ -47,7 +47,7 @@ export async function POST(request: Request): Promise<NextResponse> {
   })
 
   // 소스를 gutenberg/SE 로 제한하지 않는다 — 시드가 표지를 갖고 있으면 어느 소스든 채울 수 있다.
-  // (제한하던 동안 pressbooks·lit2go 등은 백필 대상에서 아예 빠져 있었다.)
+  // (제한하던 동안 pressbooks 등은 백필 대상에서 아예 빠져 있었다.)
   let query = client
     .from('library_books')
     .select('id, title, source, source_id')

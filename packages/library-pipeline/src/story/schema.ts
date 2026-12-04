@@ -38,7 +38,6 @@ export const LIBRARY_BOOK_SOURCES = [
   'hathitrust',
   'voa_learning',
   'librivox',
-  'lit2go',
   'storyweaver',
   'pressbooks',
   'manual',

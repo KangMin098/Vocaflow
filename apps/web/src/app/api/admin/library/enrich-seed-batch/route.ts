@@ -26,7 +26,6 @@ import { requireAdminApi } from '@/lib/auth/require-admin-api'
 import {
   fetchGutenbergDetail,
   fetchStandardEbooksDetail,
-  fetchLit2GoDetail,
   type DetailFields,
 } from '@/lib/library/seed-fetchers/detail-fetchers'
 
@@ -38,7 +37,6 @@ export const dynamic = 'force-dynamic'
 const FETCHERS: Record<string, (sourceId: string) => Promise<DetailFields>> = {
   gutenberg: fetchGutenbergDetail,
   standard_ebooks: fetchStandardEbooksDetail,
-  lit2go: fetchLit2GoDetail,
 }
 
 const MAX_LIMIT = 25

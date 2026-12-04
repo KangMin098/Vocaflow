@@ -9,7 +9,6 @@ export type LibrarySource =
   | 'librivox'
   | 'openstax'
   | 'simple_wikipedia'
-  | 'lit2go'
   | 'storyweaver'
   | 'pressbooks'
   | 'manual'

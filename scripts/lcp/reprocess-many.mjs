@@ -55,7 +55,6 @@ const INGESTERS = {
   librivox: pipeline.ingestFromLibriVox,
   openstax: pipeline.ingestFromOpenStax,
   simple_wikipedia: pipeline.ingestFromSimpleWikipedia,
-  lit2go: pipeline.ingestFromLit2Go,
   storyweaver: pipeline.ingestFromStoryWeaver,
 }
 

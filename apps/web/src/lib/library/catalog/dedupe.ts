@@ -1,7 +1,7 @@
 // apps/web/src/lib/library/catalog/dedupe.ts
 //
 // catalog dedupe — 작품 키(sourcing/work-key)로 판본을 묶어 대표 판본·대체 판본·보유 여부를 curation_meta.work 에 적는다.
-// 대표 판본: 본문 판본 우선순위(SE > PG > Wikisource > Lit2Go) → 그 밖 소스 → 이미 적재된 행 → source·source_id 순(안정).
+// 대표 판본: 본문 판본 우선순위(SE > PG > Wikisource) → 그 밖 소스 → 이미 적재된 행 → source·source_id 순(안정).
 // 보유: 묶음 안 아무 행의 imported_book_id, 없으면 library_books 작품 키 일치.
 
 import { EDITION_PRIORITY, isTitlePrefixWork, normalizeWorkTitle, workKey } from '../sourcing/work-key'

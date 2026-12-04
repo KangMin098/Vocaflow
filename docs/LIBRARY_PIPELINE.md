@@ -80,7 +80,7 @@ VOA ingestion은 관측된 댓글 안내 문단 제거 후 최소 길이를 검�
 
 | 파이프라인 | 약어 | 입력 | 출력 | 주요 테이블 |
 |---|---|---|---|---|
-| **Library Curation Pipeline** | **LCP** | 9 외부 소스 → 도서 | `library_books` + `chapters_master` + `chapter_word_sets` (자동 발행) | `library_*` |
+| **Library Curation Pipeline** | **LCP** | 외부 소스(Lit2Go 2026-12-04 제거) → 도서 | `library_books` + `chapters_master` + `chapter_word_sets` (자동 발행) | `library_*` |
 | **Article Curation Pipeline** | **ACP** | **15 소스 · 38 피드** (실측 2026-08-21) | `library_articles` + `shared_word_sets`(library_article, 발행 시 자동) | `library_articles` |
 | **Vocabulary Curation Build** | **VCB** | seed 단어 list | `shared_words` enriched | `vocab_*` |
 | **Vocabulary Reading Level** | **VRL** | 사전 → 분류 | `shared_dictionary.v_level` 4축 (level/track/domain/skill) | `vocaflow_*` + `vrl_*` |
@@ -203,7 +203,7 @@ best-effort 라 실패하면 조용히 표지 없는 책이 발행됐다. 7/27 �
   시드에 값이 있으면 네트워크를 아예 타지 않는다. 승격 2곳 + 백필이 모두 이것을 쓴다.
 - 표지를 못 구하면 **`warn` 으로 남긴다** — 무표지 발행은 카탈로그에서 바로 보인다.
 - 백필 `POST /api/admin/library/backfill-covers`(재실행 안전) — 소스 제한을 없앴다(예전엔
-  gutenberg/SE 만 봐서 pressbooks·lit2go 는 대상에서 빠져 있었다). 응답에 `via` 를 실어
+  gutenberg/SE 만 봐서 pressbooks 등은 대상에서 빠져 있었다). 응답에 `via` 를 실어
   "시드가 비어 있는 소스가 어디인가" 를 한 번에 알 수 있다. **실행 결과 무표지 8 → 1권**
   (남은 1권 pressbooks 는 시드에도 원본이 없다).
 - Gutenberg 는 `.large` 를 먼저 시도하고 없으면 `.medium` 으로 내려간다(HEAD 확인).

@@ -808,7 +808,6 @@ export interface SeedCatalogRow {
     | 'wikibooks'
     | 'librivox'
     | 'simple_wikipedia'
-    | 'lit2go'
     | 'storyweaver'
     | 'pressbooks'
   source_id: string
@@ -972,7 +971,6 @@ const CATALOG_SOURCES = [
   'wikibooks',
   'librivox',
   'simple_wikipedia',
-  'lit2go',
   'storyweaver',
   'pressbooks',
 ] as const

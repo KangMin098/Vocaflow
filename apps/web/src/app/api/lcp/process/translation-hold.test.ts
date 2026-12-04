@@ -38,7 +38,6 @@ vi.mock('@vocaflow/library-pipeline', () => {
     ingestFromLibriVox: ingest,
     ingestFromOpenStax: ingest,
     ingestFromSimpleWikipedia: ingest,
-    ingestFromLit2Go: ingest,
     ingestFromStoryWeaver: ingest,
     normalizeBook: (r: unknown) => r,
     segmentBook: () => [{ index: 0, text: 'x' }],

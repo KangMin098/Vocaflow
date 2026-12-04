@@ -19,7 +19,6 @@ import { EDITION_PRIORITY, TEXT_EDITION_SOURCES, normalizeWorkTitle, workKey } f
 export const SOURCE_LICENSE: Record<AnySeedSource, string | null> = {
   gutenberg: 'Public domain in the USA.',
   standard_ebooks: 'PD-US',
-  lit2go: 'PD-US',
   librivox: 'PD-US',
   storyweaver: 'CC BY 4.0',
   wikibooks: 'CC BY-SA 3.0',

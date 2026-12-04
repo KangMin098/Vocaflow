@@ -150,7 +150,7 @@ const fetcherOf = (rows: SeedRow[]): SourceFetcher => ({
   getOptions: () => ({ sorts: [], genres: [], advanced: [], maxBatch: 50 }),
 })
 const req = (): SourcingRequest => {
-  const n = normalizeSourcingRequest({ utterance: 'x', genres: ['fantasy'] }, ['standard_ebooks', 'gutenberg', 'lit2go'])
+  const n = normalizeSourcingRequest({ utterance: 'x', genres: ['fantasy'] }, ['standard_ebooks', 'gutenberg', 'pressbooks'])
   if (!n.ok) throw new Error('req')
   return n.request
 }
@@ -165,7 +165,7 @@ describe('runPlan', () => {
       timeoutMs: 20,
     })
     expect(r.sources.find((s) => s.source === 'gutenberg')).toMatchObject({ status: 'error' })
-    expect(r.sources.find((s) => s.source === 'lit2go')).toBeUndefined()
+    expect(r.sources.find((s) => s.source === 'pressbooks')).toBeUndefined()
     expect(r.ranked.map((w) => w.title)).toEqual(['Book One'])
   })
   it('판본 묶기(SE 우선)·기존 보유 제외·권리 탈락 집계', async () => {

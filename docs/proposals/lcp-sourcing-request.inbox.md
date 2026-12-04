@@ -46,9 +46,23 @@
 6. 새로 들어온 행에 enrich·rights·dedupe 를 돌리고 재실행 변경 0 을 확인한 뒤, 주문 하나(「고등학생이 좋아할 모험 소설 인기순 3권 큐레이션해줘」)로 SE 우선 규칙이 실제로 적용되는지 발행까지 실증한다.
 7. lint·typecheck·test, 문서 갱신, 로컬 main 커밋(push 금지), 진행 기록 한 줄, 최종 보고(카탈로그 현황표 · SE/PG 겹침 수치 · 전환한 책·전환하지 않은 발행본 목록 · 인기·보류 전후 수치).
 
+### ⑤ Lit2Go 완전 제거 (2026-12-04 17:16 사용자 지시)
+Lit2Go 를 도서 파이프라인에서 완전히 뺀다. 실측(검수 세션, 개발 DB): `library_books` source=lit2go 0권 · `library_articles` 0행 · `library_seed_catalog` 1행(미적재). 시작 전에 다시 확인하고, 책이 한 권이라도 있으면 그 책은 건드리지 말고 보고한다.
+
+1. **코드**: `seed-fetchers/lit2go.ts` · `packages/library-pipeline/src/ingest/lit2go.ts` 삭제, `SeedSource`·`FETCHERS`·`SOURCE_LABELS`·`FetchBatchParams`(lit2goGradeBand·lit2goAudioOnly)·`AdvancedFieldKey`·`detail-fetchers`·`source-urls`·`admin-queries`·`process`/`dev-process` 분기·`backfill-covers`·`enrich-seed-batch`·관리자 화면(AdvancedFetchPanel·BulkFetchTab·MyLibraryTab)·소싱/카탈로그 모듈(genre-map·plan·rights·work-key·committable·browse·dedupe·harvest-filter·harvest.mjs)·`reprocess-book/many.mjs`·`death-year/export.mjs`·패키지 타입(`types.ts`·`types-article.ts`·`story/schema.ts`·`index.ts`)에서 lit2go 를 모두 걷어낸다. `lit2goGradeToEstVLevel`·`lit2goInferMaturity` 를 다른 소스가 쓰고 있으면 이름을 바꿔 공용 모듈로 옮기고(동작 유지), 아니면 지운다. 테스트도 같이 고친다. 끝나면 `grep -ri lit2go apps packages scripts/lcp/*.mjs scripts/lcp/sourcing/*.mjs scripts/lcp/sourcing/catalog` 가 0건이어야 한다(과거 마이그레이션 파일·과거 runs 기록·CHANGELOG 과거 항목은 그대로 둔다).
+2. **DB(개발)**: `/db-checkpoint` 뒤 `library_seed_catalog` 의 lit2go 행 삭제(1행 — 삭제 전 내용을 진행 기록에 남긴다) → `library_books`·`library_seed_catalog` 의 source CHECK 제약에서 lit2go 를 빼는 마이그레이션을 `supabase/migrations/` 에 겹치지 않는 번호로 만들어 적용한다(적용 전 해당 값 0행 확인). `library_source_catalogs` 등 소스 등록 테이블에 lit2go 행이 있으면 같이 뺀다. DB_SCHEMA 갱신.
+3. **문서·도움말**: LIBRARY_PIPELINE 소스 표·AGENTS.md 의 소스 개수·ADMIN_CONSOLE·`help/curation.ts`·RUNBOOK·설계안에서 Lit2Go 를 빼고, CHANGELOG 에 「Lit2Go 소스 제거(사이트 500 지속, 사용자 결정)」 한 줄.
+4. lint·typecheck·test 통과 확인, `catalog report` 로 소스 목록에서 빠졌는지 확인, 로컬 main 커밋(push 금지), 진행 기록 한 줄.
+
+### ⑥ ⑤ 마무리 커밋 (2026-12-04 21:04 — 사용자가 D 드라이브를 비움)
+1. `df`/`git status` 로 공간과 작업 트리를 확인하고, ⑤(Lit2Go 제거)의 미커밋 변경을 자기 파일만 골라 로컬 main 에 커밋한다(마이그레이션 `20261204180000_lcp_remove_lit2go_source`, 삭제한 lit2go 파일 2개 포함. push 금지). 실패했던 git 잠금 파일이 남아 있으면 정리한다.
+2. `docs/LIBRARY_PIPELINE.md` 와 `AGENTS.md` 에 lit2go 언급이 한 줄씩 남아 있다 — 현재 소스 목록·개수 설명이면 고치고, 과거 변경 기록이면 그대로 둔다. 도움말·ADMIN_CONSOLE·DB_SCHEMA·CHANGELOG 갱신 여부도 확인해 같은 커밋에 넣는다.
+3. lint·typecheck·관련 테스트를 한 번 돌려 통과를 확인하고, 진행 기록에 커밋 해시와 함께 한 줄 남긴다.
+
 ## 진행 기록
 
 - 2026-12-04 ① 2단 공정: `catalog.mjs harvest|enrich|rights|dedupe|report` + 카탈로그 질의 `plan`(외부 호출 0 실측). 카탈로그 4,515행(SE 1,560 · GDL 1,313 · LibriVox 1,066 · StoryWeaver 288 · Book Dash 214 · PG 60 · 기타 14). 권리 pass 3,367 · hold 499 · reject 649 · 미판정 0. 매력 98.9% · 인기 36.1%. 작품 묶음 3,929(보유 538행). harvest·enrich(popularity·import)·rights·dedupe 재실행 변경 0. Lit2Go 500·Gutendex 503 은 죽은 소스로 기록.
 - 2026-12-04 ② 권리: 발행본 34권에 `rights_review` 표지(hide_before_public_launch 12 · keep_takedown_on_request 22), 상태·`copyright_safe_in_kr` 불변. 수동 19권 조사(보호 4 · 만료 14 · 미해결 1). 권리 게이트 SQL 은 새 책 전용 초안 문서로만(미적용). 신규 소스 CHECK 마이그레이션 적용(`20261204130000`, 체크포인트 앞뒤). GDL·Book Dash·Bloom ingester. `takedown` 명령·RUNBOOK(실행 안 함).
 - 2026-12-04 ③ 주문: 판타지 teen 3(Gods of Mars · Princess and Curdie · MacDonald 단편) · 그림책 child 5(Book Dash: Fifi and Teddy · Hugs in the City · Sleepy Mr Sloth · Let's have an inside day! · Walking Together) · 추리 단편 teen 3(Adventures/Memoirs of Sherlock Holmes · Poe 단편) 전부 카탈로그 → 적재 → LCP → 발행(11권 visible · 세트 전부 발행). 「추천해줘」 주문은 candidates_only 로 받기·적재 0(외부 호출 0). Book Dash 폴더명 변형(`/ebook`·`en-`) 보정. 소싱 적재본 14권 `cefr_level` 공란 → `cefr_band` 로 채우고 reprocess 가 빈 값을 채우게 고침.
 - 2026-12-04 ④ SE 우선: SE/PG 겹침 34작품(PG 대표 0) + 접두 원제·별칭(걸리버·피터 팬·몬테크리스토) 병합, PG 다운로드를 SE 대표 인기로 이전. `library_books` gutenberg 3권 전환 0(발행 1 · 장면 작업 중 ready 1 · archived 1 — SE 판 발행 중). PG 재수확 +21(Gutendex 대부분 503/시간초과 · pg_catalog.csv 503×3 · Lit2Go 500×2). Open Library 312/696 매칭 → 인기 36.1→40.8%. 보류 499→468(법인 번역자·사망연도 정밀도). Bloom 키 필요·StoryWeaver /read 401(인증 세션 요구)·GDL 라이선스 소스 기본값. enrich·rights·dedupe 재실행 0. 모험 teen 3(80일간의 세계 일주 · 지구 속 여행 · 납치 — 전부 SE) 발행.
+- 2026-12-04 ⑤ Lit2Go 제거: 시작 전 실측 books 0 · articles 0 · source_catalogs 0 · seed 1행 삭제(`c4d6643c-94e8-4ac3-baf7-fa6992180c0e` · `lit2go:21` · The Adventures of Huckleberry Finn · 저자 없음 · 미적재). 마이그레이션 `20261204180000_lcp_remove_lit2go_source`(sha256 4fa0570a…41df4a, 체크포인트 앞뒤 — diff 는 회전 표본뿐) 적용 후 CHECK 에 lit2go 0. 코드·패키지·스크립트 grep 0건(빌드 캐시 제외), 헬퍼 2개는 다른 소스 사용처 없어 삭제.

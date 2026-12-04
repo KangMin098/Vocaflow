@@ -49,7 +49,7 @@ export interface FilterVerdict {
 }
 
 /** 문학 전용 큐레이션 소스 — 제목 규칙을 쓰지 않는다(「The Devil's Dictionary」「A Journal of the Plague Year」 같은 작품명 오탐). */
-export const LITERARY_SOURCES = new Set(['standard_ebooks', 'storyweaver', 'lit2go', 'gdl', 'book_dash', 'bloom'])
+export const LITERARY_SOURCES = new Set(['standard_ebooks', 'storyweaver', 'gdl', 'book_dash', 'bloom'])
 
 /** 수확 적합성 — 영어 · 권리상 쓸 가능성 · 도서/이야기/그림책/단편. NC·ND 라이선스는 통과(판정 단계가 막는다). */
 export function harvestFilter(row: SeedRow): FilterVerdict {

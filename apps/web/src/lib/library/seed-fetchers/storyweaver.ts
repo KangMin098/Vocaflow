@@ -3,7 +3,7 @@
 // StoryWeaver (Pratham Books) seed fetcher — CC BY 4.0 다국어 그림책.
 //   books-search JSON API (서버 fetch, UA 필수). 레벨 1-4 필터 + 키워드 검색.
 //   목록엔 저자 미포함 → ingest(read API) 에서 채움. 레벨은 genre/subjects 로 보존.
-//   est_v_level 은 분석(coverage) 이 SSoT — fetch 단계 미설정 (lit2go 와 동일 정책).
+//   est_v_level 은 분석(coverage) 이 SSoT — fetch 단계 미설정.
 
 import type {
   FetchBatchParams,

@@ -8,7 +8,6 @@
 //   standard_ebooks  scope all(전량, 인기순 순위) + subjects(주제별 인기 순위) — 기본 둘 다
 //   storyweaver      레벨 1–4 · 기본 정렬(reads/likes 신호) · 레벨당 --limit(기본 250)
 //   librivox         영어 전체 · 상한 --limit(기본 1000)
-//   lit2go           전체 목록
 //   gdl·book_dash·bloom  DB source CHECK 밖 → runs/catalog/<source>.jsonl 만(dry-run 파일)
 // 재실행 안전: 기존 행은 바뀐 열·harvest 신호만 갱신(같은 수확이면 변경 0). 소스가 죽으면 기록하고 건너뛴다.
 // curation_meta 는 harvest 키만 쓴다 — 쓰기 직전에 다시 읽어 병합(다른 단계 키 보존).
@@ -23,7 +22,7 @@ const { harvestFilter, combineHarvested, planMerge, HARVEST_COLUMNS } = await im
 const { committableSources } = await import(`${W}/sourcing/committable.ts`)
 
 const PG_TOPICS = ['fantasy', 'adventure', 'mystery', 'detective', 'science fiction', 'children', 'fairy tales', 'short stories', 'humor', 'horror', 'animals', 'fiction']
-const ALL_SOURCES = ['standard_ebooks', 'gutenberg', 'storyweaver', 'librivox', 'lit2go', 'gdl', 'book_dash', 'bloom']
+const ALL_SOURCES = ['standard_ebooks', 'gutenberg', 'storyweaver', 'librivox', 'gdl', 'book_dash', 'bloom']
 const WRITE_BATCH = 200
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
 

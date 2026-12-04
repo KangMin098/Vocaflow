@@ -18,7 +18,6 @@ import {
   ingestFromLibriVox,
   ingestFromOpenStax,
   ingestFromSimpleWikipedia,
-  ingestFromLit2Go,
   ingestFromStoryWeaver,
   ingestFromPressbooks,
   ingestFromGdl,
@@ -122,8 +121,6 @@ export async function POST(request: Request): Promise<NextResponse> {
       raw = await ingestFromOpenStax(book.source_id as string)
     } else if (book.source === 'simple_wikipedia') {
       raw = await ingestFromSimpleWikipedia(book.source_id as string)
-    } else if (book.source === 'lit2go') {
-      raw = await ingestFromLit2Go(book.source_id as string)
     } else if (book.source === 'storyweaver') {
       raw = await ingestFromStoryWeaver(book.source_id as string)
     } else if (book.source === 'pressbooks') {

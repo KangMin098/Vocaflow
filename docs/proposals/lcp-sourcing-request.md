@@ -22,7 +22,7 @@
 
 | 있는 것 | 위치 |
 |---|---|
-| 시드 수집기 8종 (gutenberg·standard_ebooks·wikibooks·librivox·simple_wikipedia·lit2go·storyweaver·pressbooks), 공통 `FetchBatchParams`(sort·genre·search·authorYear…) | `apps/web/src/lib/library/seed-fetchers/` |
+| 시드 수집기 7종 (gutenberg·standard_ebooks·wikibooks·librivox·simple_wikipedia·storyweaver·pressbooks — Lit2Go 는 2026-12-04 제거), 공통 `FetchBatchParams`(sort·genre·search·authorYear…) | `apps/web/src/lib/library/seed-fetchers/` |
 | 수집 → `library_seed_catalog` upsert | `POST /api/admin/library/fetch-seed-batch` (관리자 브라우저 세션 필요) |
 | 고정 목록 enqueue | `scripts/lcp/seed-enqueue.ts` (`curated-seed.json` 만) |
 | 드레인 런북 | `scripts/lcp/drain.mjs` |
@@ -98,9 +98,9 @@ S1–S4 는 스크립트(결정적), S0·S5 는 에이전트 판단, S6 은 스�
 
 ### 5.1 장르·대상 매핑
 
-닫힌 장르 목록 하나(`fantasy` `adventure` `mystery` `sci_fi` `horror` `romance` `humor` `fairy_tale` `myth_folklore` `school_family` `animal` `historical` `biography` `science` `history` `philosophy`)를 두고 소스별 키로 옮긴다 — Gutendex `topic`/bookshelf, SE subject slug, LibriVox `genre_id`, StoryWeaver category, Lit2Go genre. 표는 코드 한 곳(`sourcing/genre-map.ts`)에 두고 fetcher 가 읽는다. 매핑이 없는 소스는 그 요청에서 건너뛰고 보고에 적는다.
+닫힌 장르 목록 하나(`fantasy` `adventure` `mystery` `sci_fi` `horror` `romance` `humor` `fairy_tale` `myth_folklore` `school_family` `animal` `historical` `biography` `science` `history` `philosophy`)를 두고 소스별 키로 옮긴다 — Gutendex `topic`/bookshelf, SE subject slug, LibriVox `genre_id`, StoryWeaver category. 표는 코드 한 곳(`sourcing/genre-map.ts`)에 두고 fetcher 가 읽는다. 매핑이 없는 소스는 그 요청에서 건너뛰고 보고에 적는다.
 
-`audience` 신호: PG bookshelf/subject 의 `Children`·`Juvenile`, Lit2Go 학년대, StoryWeaver 레벨, `est_v_level`, 길이. **성인 전용 주제 표지가 있으면 teen·child 요청에서 탈락**(기존 `lit2goInferMaturity` 재사용 검토).
+`audience` 신호: PG bookshelf/subject 의 `Children`·`Juvenile`, StoryWeaver 레벨, `est_v_level`, 길이. **성인 전용 주제 표지가 있으면 teen·child 요청에서 탈락**(기존 `lit2goInferMaturity` 재사용 검토).
 
 ### 5.2 권리 판정 `rightsVerdict(candidate, request.rights)`
 
@@ -108,7 +108,7 @@ S1–S4 는 스크립트(결정적), S0·S5 는 에이전트 판단, S6 은 스�
 
 | 경우 | 판정 |
 |---|---|
-| 공유저작물(PG·SE·Wikisource·LibriVox·Lit2Go) + 저자 사망 ≤ 1962 | KR free · US free → pass |
+| 공유저작물(PG·SE·Wikisource·LibriVox) + 저자 사망 ≤ 1962 | KR free · US free → pass |
 | 공유저작물 + 저자 사망 1963 이후 | KR restricted(사후 70년 미경과) → reject (market 에 KR 포함 시) |
 | 공유저작물 + 사망연도 모름 | hold — 에이전트가 S5 에서 확인(Wikidata/Open Library 저자 레코드), 못 찾으면 탈락 |
 | 번역서(원작 비영어) | **번역자** 사망연도도 같은 규칙. 번역자 불명 → hold |
@@ -127,7 +127,7 @@ Project Gutenberg 본문은 PG 상표·라이선스 머리말/꼬리말을 떼�
 
 ### 5.3 작품 묶기·중복
 
-작품 키 = 정규화한 `제목 + 저자 성`(부제·관사·판 표기 제거). 같은 키의 판본 중 **SE > Gutenberg > Wikisource > Lit2Go** 순으로 본문 판본을 고르고, LibriVox 는 오디오 짝으로 붙인다(기존 `librivox-automap`). 기존 `library_books`(archived 포함)·`library_seed_catalog` 의 enqueue 된 행과 키가 겹치면 제외하고 「이미 보유」로 보고한다. 인기 신호는 판본 간 **합치지 않고 최댓값**을 쓴다.
+작품 키 = 정규화한 `제목 + 저자 성`(부제·관사·판 표기 제거). 같은 키의 판본 중 **SE > Gutenberg > Wikisource** 순으로 본문 판본을 고르고, LibriVox 는 오디오 짝으로 붙인다(기존 `librivox-automap`). 기존 `library_books`(archived 포함)·`library_seed_catalog` 의 enqueue 된 행과 키가 겹치면 제외하고 「이미 보유」로 보고한다. 인기 신호는 판본 간 **합치지 않고 최댓값**을 쓴다.
 
 ### 5.4 점수
 

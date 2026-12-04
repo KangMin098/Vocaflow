@@ -1,5 +1,5 @@
 // apps/web/src/lib/library/sourcing/work-key.ts
-// 작품 키 = 정규화 제목 + 저자 성. 같은 작품의 판본(PG·SE·Lit2Go…)을 묶고 기존 보유와 대조한다.
+// 작품 키 = 정규화 제목 + 저자 성. 같은 작품의 판본(PG·SE·LibriVox…)을 묶고 기존 보유와 대조한다.
 // 설계 §5.3
 
 const EDITION_NOISE =
@@ -51,11 +51,10 @@ export function isTitlePrefixWork(shortKey: string, longKey: string): boolean {
   return lt.startsWith(st + ' ')
 }
 
-/** 본문 판본 우선순위(작을수록 우선) — SE > Gutenberg > Wikisource > Lit2Go */
+/** 본문 판본 우선순위(작을수록 우선) — SE > Gutenberg > Wikisource */
 export const EDITION_PRIORITY: Record<string, number> = {
   standard_ebooks: 0,
   gutenberg: 1,
   wikisource: 2,
-  lit2go: 3,
 }
 export const TEXT_EDITION_SOURCES = new Set(Object.keys(EDITION_PRIORITY))

@@ -10,7 +10,6 @@ export const CATALOG_BROWSE_SOURCES = [
   'wikibooks',
   'librivox',
   'simple_wikipedia',
-  'lit2go',
   'storyweaver',
   'pressbooks',
 ] as const

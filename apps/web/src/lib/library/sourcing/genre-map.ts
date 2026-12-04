@@ -2,7 +2,6 @@
 // 닫힌 장르 목록 → 소스별 fetcher 파라미터. 매핑이 없는 소스는 null(그 요청에서 건너뛰고 보고).
 // 실제 fetcher 가 받는 키만 쓴다(seed-fetchers/*.ts 의 getOptions 와 대조, 2026-12-04):
 //   - Gutendex: topic(자유 문자열 — bookshelf·subject 부분 일치)
-//   - Lit2Go: '<id>/<slug>' 장르 키
 //   - LibriVox: 장르 라벨(판타지 없음), StoryWeaver: genre=레벨(장르 아님) → 판타지 매핑 없음
 //   - Standard Ebooks: subjectSlug → /subjects/<slug>?sort=popularity (2026-12-04 fetcher 확장)
 // 설계: docs/proposals/lcp-sourcing-request.md §5.1
@@ -42,21 +41,6 @@ export const GENRE_MAP: Partial<Record<AnySeedSource, SourceMap>> = {
     humor: { subjectSlug: 'comedy', sort: 'popularity' },
     biography: { subjectSlug: 'biography', sort: 'popularity' },
     philosophy: { subjectSlug: 'philosophy', sort: 'popularity' },
-  },
-  lit2go: {
-    fantasy: { genre: '1/fantasy' },
-    adventure: { genre: '2/adventure' },
-    mystery: { genre: '8/mystery' },
-    sci_fi: { genre: '6/science-fiction' },
-    horror: { genre: '7/horror' },
-    romance: { genre: '9/romance' },
-    humor: { genre: '28/satire' },
-    fairy_tale: { genre: '13/fairy-talefolk-tale' },
-    myth_folklore: { genre: '13/fairy-talefolk-tale' },
-    historical: { genre: '11/historical-fiction' },
-    history: { genre: '14/history' },
-    philosophy: { genre: '5/philosophy' },
-    biography: { genre: '17/memoir' },
   },
   librivox: {
     adventure: { genre: 'Action & Adventure Fiction' },

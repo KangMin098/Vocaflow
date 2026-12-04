@@ -27,7 +27,7 @@ import {
 import { SeedDetailModal } from './SeedDetailModal'
 import { FETCHERS } from '@/lib/library/seed-fetchers'
 
-type SourceKey = 'gutenberg' | 'standard_ebooks' | 'wikibooks' | 'librivox' | 'simple_wikipedia' | 'lit2go' | 'storyweaver' | 'pressbooks'
+type SourceKey = 'gutenberg' | 'standard_ebooks' | 'wikibooks' | 'librivox' | 'simple_wikipedia' | 'storyweaver' | 'pressbooks'
 
 const SOURCE_OPTIONS: Array<{ value: SourceKey; label: string; color: string }> = [
   { value: 'simple_wikipedia', label: 'Simple English Wikipedia', color: 'var(--learn-known)' },
@@ -35,8 +35,6 @@ const SOURCE_OPTIONS: Array<{ value: SourceKey; label: string; color: string }> 
   { value: 'gutenberg', label: 'Project Gutenberg', color: 'var(--p)' },
   { value: 'wikibooks', label: 'Wikibooks', color: 'var(--info)' },
   { value: 'librivox', label: 'LibriVox', color: 'var(--active)' },
-  // v06.43 — Lit2Go (USF) 추가. US grade 는 보정 참조용, V-Level 은 coverage 모델 (SSoT)
-  { value: 'lit2go', label: 'Lit2Go (USF)', color: 'var(--memory-shaky)' },
   // v06.56 — StoryWeaver (Pratham Books) 그림책. 삽화+낭독, CC BY 4.0.
   { value: 'storyweaver', label: 'StoryWeaver (그림책)', color: 'var(--learn-review)' },
   // v06.163 — Pressbooks OA 교재 (CC-BY · 정적 큐레이션 리스트)
@@ -45,7 +43,7 @@ const SOURCE_OPTIONS: Array<{ value: SourceKey; label: string; color: string }> 
 
 // v06.34 — fetcher.getOptions() 가 단일 진실 소스. UI 는 도출만.
 const SOURCE_OPTS = Object.fromEntries(
-  (['simple_wikipedia', 'standard_ebooks', 'gutenberg', 'wikibooks', 'librivox', 'lit2go', 'storyweaver', 'pressbooks'] as SourceKey[]).map((k) => [
+  (['simple_wikipedia', 'standard_ebooks', 'gutenberg', 'wikibooks', 'librivox', 'storyweaver', 'pressbooks'] as SourceKey[]).map((k) => [
     k,
     FETCHERS[k].getOptions(),
   ]),
@@ -581,7 +579,7 @@ export function BulkFetchTab() {
       <section className="flex flex-wrap items-center gap-2 rounded-[var(--r-sm)] border border-[var(--bd)] bg-[var(--bg2)] p-3">
         <Info size={13} className="text-[var(--t2)]" aria-hidden />
         <span className="font-body text-[11px] text-[var(--t2)]">
-          소스 원문 메타(줄거리·주제·분량·읽기 시간) 보강 — Gutenberg · Standard Ebooks · Lit2Go
+          소스 원문 메타(줄거리·주제·분량·읽기 시간) 보강 — Gutenberg · Standard Ebooks
         </span>
         <button
           type="button"
