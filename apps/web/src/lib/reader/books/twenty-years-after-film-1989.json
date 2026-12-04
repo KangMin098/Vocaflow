@@ -3063,6 +3063,84 @@
       ]
     },
     {
+      "chapter": 55,
+      "sourceHash": "f5e9f2f02ae19d06e0d8f3f9ce2e2036473bdb3a1ff4cbb20158fadec9975c41",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 1,
+          "start": 0,
+          "end": 3567,
+          "clue": "a hand upon his shoulder",
+          "alt": "불안하게 달을 보던 윈터의 어깨에 손을 얹는 아토스와 곁의 아라미스",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/twenty-years-after-film-1989/ch55-p01",
+          "castVersion": 72,
+          "castIds": [
+            "athos",
+            "aramis",
+            "lord-de-winter"
+          ]
+        },
+        {
+          "number": 2,
+          "start": 3571,
+          "end": 7245,
+          "clue": "raising himself on his elbow",
+          "alt": "잠에서 깬 찰스 1세가 팔꿈치를 짚고 아토스의 소식을 기다리는 순간",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/twenty-years-after-film-1989/ch55-p02",
+          "castVersion": 77,
+          "castIds": [
+            "charles-i",
+            "athos"
+          ]
+        },
+        {
+          "number": 3,
+          "start": 7249,
+          "end": 10846,
+          "clue": "caressing it with his hand",
+          "alt": "사람들의 배신 뒤 충직한 말 아서를 쓰다듬는 찰스 1세",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/twenty-years-after-film-1989/ch55-p03",
+          "castVersion": 77,
+          "castIds": [
+            "charles-i"
+          ]
+        },
+        {
+          "number": 4,
+          "start": 10850,
+          "end": 14738,
+          "clue": "more opaque than the fog",
+          "alt": "안개처럼 보이던 강가의 검은 선에서 적군의 금속빛을 알아보는 아토스",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/twenty-years-after-film-1989/ch55-p04",
+          "castVersion": 72,
+          "castIds": [
+            "athos",
+            "lord-de-winter"
+          ]
+        },
+        {
+          "number": 5,
+          "start": 14742,
+          "end": 15970,
+          "clue": "returned at full gallop",
+          "alt": "왕을 구해 말에 올라 함께 왕의 천막으로 달리는 아토스와 아라미스",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/twenty-years-after-film-1989/ch55-p05",
+          "castVersion": 77,
+          "castIds": [
+            "athos",
+            "aramis",
+            "charles-i"
+          ]
+        }
+      ]
+    },
+    {
       "chapter": 57,
       "sourceHash": "fda250147f6276330f15e31095fd7e95baaa312035e728edc2453abe7c546708",
       "basis": "typeset",
