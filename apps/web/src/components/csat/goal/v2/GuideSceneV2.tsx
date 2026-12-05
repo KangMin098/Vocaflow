@@ -245,10 +245,12 @@ export function GuideSceneV2({ view, goal, bank, sheets, onBook, onSelect }: {
           const first = t.pending[0], lastBox = t.pending[t.pending.length - 1]
           const end = t.label ? t.label.x + textWidthOf(t.label.text) : lastBox.x + lastBox.w
           const h = 44, y = first.y + first.h / 2 - h / 2
+          // 걸음(교재 꼭지)은 다 찼는데 확인(시험)이 아직인 자리 — 빈 네모가 한 번 가볍게 흔들린다(05 S7 · 줄이기에서는 움직임 없이 테두리만)
+          const waiting = t.dots.length > 0 && t.dots.every((d) => d.filled)
           return (
-            <button key={`next-${id}`} type="button" className={s.pendingHit} style={{ left: first.x - 4, top: y, width: Math.max(44, end - first.x + 8), height: h }}
-              onClick={() => openSheetInput()} data-testid="scene-next-sheet">
-              <span className={s.sr}>{rows.find((c) => c.id === id)?.name} · 다음 시험 결과 넣기</span>
+            <button key={`next-${id}`} type="button" className={waiting ? `${s.pendingHit} ${s.waiting}` : s.pendingHit} style={{ left: first.x - 4, top: y, width: Math.max(44, end - first.x + 8), height: h }}
+              onClick={() => openSheetInput()} data-testid="scene-next-sheet" data-waiting={waiting ? 'true' : undefined}>
+              <span className={s.sr}>{rows.find((c) => c.id === id)?.name}{waiting ? ' · 걸음은 다 걸었어요, 다음 시험에서 확인해요' : ''} · 다음 시험 결과 넣기</span>
             </button>
           )
         })}

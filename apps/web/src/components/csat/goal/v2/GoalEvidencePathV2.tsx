@@ -17,6 +17,7 @@ import { lectureL3, lectureL7 } from '@/lib/csat/lecture/guide-scripts'
 import { openSheetInput } from './sheetEntry'
 import { PastRoundButtons, pastSays, usePastRoad } from './PastRoads'
 import { reachSays } from './reach-says'
+import { GradeTurn } from './seen'
 import { GoalFlow } from '../flow/GoalFlow'
 import { useNavV3 } from '../../nav/CsatNav'
 import { goalFlowDataOf } from '../flow/flow-data'
@@ -63,7 +64,7 @@ export function GoalEvidencePathV2({view,goal,bank,sheets=[],onBook}:{view:GoalR
   const pastView=pastRoad.past?.view??null
   const headCur=pastView?pastView.current:view.current
   const headDim=pastView!==null&&headCur.score===null
-  const head=<header className={s.header} data-past={pastView?'1':undefined}><div><h2 id="evidence-path-h" style={headDim?{opacity:0.55}:undefined} data-testid="evidence-head">{headDim?'지난 길을 보는 중':headCur.score===null?'시험 점수 확인 전':`${headCur.score}점 · ${headCur.grade??'등급 확인 전'}${headCur.grade===null?'':'등급'}`} <span aria-hidden="true">→</span> {goal?.targetGrade?`목표 ${goal.targetGrade}등급`:'목표를 정해요'}</h2></div><p>{goal?.targetDate?`목표일 ${goal.targetDate}`:'목표 기간을 입력해요'} · {BASIS_SHORT[view.basis]} · 시험 결과 {view.map.window.records}회</p></header>
+  const head=<header className={s.header} data-past={pastView?'1':undefined}><div><h2 id="evidence-path-h" style={headDim?{opacity:0.55}:undefined} data-testid="evidence-head">{headDim?'지난 길을 보는 중':headCur.score===null?'시험 점수 확인 전':<>{headCur.score}점 · <GradeTurn grade={headCur.grade} off={pastView!==null}/></>} <span aria-hidden="true">→</span> {goal?.targetGrade?`목표 ${goal.targetGrade}등급`:'목표를 정해요'}</h2></div><p>{goal?.targetDate?`목표일 ${goal.targetDate}`:'목표 기간을 입력해요'} · {BASIS_SHORT[view.basis]} · 시험 결과 {view.map.window.records}회</p></header>
   // 길 탭 — 머리 한 줄 · 다음 한 걸음(자막 + 채운 단추 하나) · 길 · 목적지 표식(06 묶음 3 · 04 §4-2 (나)). 분석 3열 · 바닥 결정은 자리 카드와 점검 탭으로 옮겼다
   if(ready&&m.matches){
     const step=todayStepOf(view,bank?.week??null,m.road.firstCell,(c)=>{const pc=parseCell(c as CellId);return pc?taskOf(pc.task).name:c})

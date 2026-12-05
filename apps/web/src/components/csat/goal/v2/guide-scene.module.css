@@ -42,6 +42,10 @@
 .pendingHit{position:absolute;background:transparent;border:0;border-radius:6px;cursor:pointer;z-index:2}
 .pendingHit:hover{background:rgba(21,20,18,.05)}
 .pendingHit:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+/* 걸음은 찼는데 확인이 아직인 자리 — 한 번 가볍게 흔들림(05 S7). 줄이기에서는 움직임 없이 점선 테두리만 */
+.waiting{animation:waitingWobble .6s ease-in-out .4s 1;outline:1.5px dashed var(--ink);outline-offset:-2px}
+@keyframes waitingWobble{0%,100%{transform:translateX(0)}25%{transform:translateX(-3px)}50%{transform:translateX(3px)}75%{transform:translateX(-2px)}}
+@media (prefers-reduced-motion: reduce){.waiting{animation:none}}
 .groupText{pointer-events:none;color:var(--soft);background:#fff;padding:4px 4px 0;align-self:flex-start;min-height:0;z-index:1}
 /* ② 까닭 — 열린 줄 안. 응답 표시 위를 덮는다 */
 .reasonBox{position:absolute;left:0;right:0;background:#fff;overflow:auto;padding:0 4px}
