@@ -442,7 +442,10 @@ const fillYeoreobun2 = (items: Record<string, ItemEntry>) => {
   for (const [id, it] of Object.entries(items)) {
     if (!it.lecture) continue
     const ss = sentencesOf(it.lecture.open).filter((x) => /[가-힣]/.test(x))
-    if (ss[1] && /^여러분/.test(ss[1].replace(/^[s/]+/, ''))) YEOREOBUN2.add(id)
+    const head = (x?: string) => !!x && /^여러분/.test(x.replace(/^[\s/]+/, ''))
+    // 둘째 문장 머리 또는 둘째 cue 첫 문장 머리(M2309 심사 7 — 심사는 cue 단위로 본다)
+    const c2 = it.lecture.open.cues[1] ? sentencesOf({ cues: [it.lecture.open.cues[1]] } as Frag).find((x) => /[가-힣]/.test(x)) : undefined
+    if (head(ss[1]) || head(c2)) YEOREOBUN2.add(id)
   }
 }
 const turnBacks = (f: Frag, it?: ItemEntry) => {
