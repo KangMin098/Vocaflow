@@ -19,6 +19,7 @@
 //   - 미국 정부 저작물 표기 → hold(한국 내 지위 미확정).
 // 이 함수는 후보 거르기 용이다. 새 발행 차단은 DB 게이트(lb_publish_rights_gate)가 맡는다.
 
+import { isHousePseudonym } from './author-name'
 import type { SourcingRights } from './request'
 
 export type RightsAxis = 'free' | 'restricted' | 'unknown'
@@ -194,7 +195,12 @@ export function rightsVerdict(input: RightsInput, rights: SourcingRights, now: D
         `한국: 본국(미국) 보호 만료 — 저작권법 제3조 제4항(저자 사망 ${input.author?.deathYear ?? '미상'}) · 법률 확인 필요`,
       )
     } else {
-      if (byDeath === 'unknown') reasons.push(`한국: 저자(${input.author?.name ?? '미상'}) 사망연도 모름`)
+      if (byDeath === 'unknown') {
+        // 보류 사유 구분(⑩): 필명·공동 저자는 개인 사망연도가 없고, 그 밖은 조회 실패(확인 불가)
+        const name = input.author?.name ?? null
+        const kind = isHousePseudonym(name) ? '필명·공동 저자' : /(association|society|committee|department|board|council)/i.test(name ?? '') ? '단체 저자' : '확인 불가'
+        reasons.push(`한국: 저자(${name ?? '미상'}) 사망연도 모름 — ${kind}`)
+      }
       if (byDeath === 'restricted') reasons.push(`한국: 저자 사망 ${input.author?.deathYear} — 사후 70년 미경과`)
     }
 

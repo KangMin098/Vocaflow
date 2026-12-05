@@ -52,6 +52,15 @@ describe('computeCatalogRights', () => {
     expect(r.reasons.join()).toContain('사망연도 모름')
   })
 
+  it('사망연도 모름 보류는 필명·공동 / 단체 / 확인 불가로 사유를 나눈다(⑩)', () => {
+    const house = computeCatalogRights(row({ author: 'Carolyn Keene', author_death_year: null }), NOW_2026)
+    expect(house.reasons.join()).toContain('사망연도 모름 — 필명·공동 저자')
+    const org = computeCatalogRights(row({ author: 'The Spanish Child Welfare Association', author_death_year: null }), NOW_2026)
+    expect(org.reasons.join()).toContain('— 단체 저자')
+    const plain = computeCatalogRights(row({ author: 'Molly Thynne', author_death_year: null }), NOW_2026)
+    expect(plain.reasons.join()).toContain('— 확인 불가')
+  })
+
   it('한국 경계 — 1963 사망은 2034 부터 자유 · 1962 이전 사망은 연장 비소급', () => {
     const d1963 = row({ author: 'X', source_id: 'x/y', author_death_year: 1963 })
     expect(computeCatalogRights(d1963, new Date('2033-12-31T00:00:00Z')).kr).toBe('restricted')
