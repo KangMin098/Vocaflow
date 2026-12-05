@@ -49,6 +49,15 @@ const HEADING: Record<JudgePhase, string> = {
   delayed: '며칠 지난 지금, 다시 판단해 보세요',
 }
 
+/** 입력 순서 번호 — 글자로도 읽히는 순서(1 → 4) */
+function StepNo({ n, invert = false }: { n: number; invert?: boolean }) {
+  return (
+    <span className={styles.stepNo} data-invert={invert} aria-hidden="true">
+      {n}
+    </span>
+  )
+}
+
 export function JudgeFirst({
   sentences,
   examChoice = null,
@@ -71,7 +80,10 @@ export function JudgeFirst({
   paperPick = false,
   barsHint,
   underlines,
+  steps = false,
 }: {
+  /** 기출 묶음 — 입력 칸에 번호(1 답 → 2 문장 → 3 확신 → 4 확정)를 붙인다(지시문 6 §1-8). 문항 화면은 그대로 */
+  steps?: boolean
   /** 어법(기출 묶음) — 밑줄 ①~⑤ 가 놓인 문장(0부터). 있으면 근거를 문장 막대 대신 밑줄 다섯에서 고르고, 그 밑줄의 문장으로 제출한다 */
   underlines?: number[] | null
   /** 기출 묶음 — v2 화면 꾸밈 없이 「문제지가 열려 있으면 문제지에서 고른다」 만 켠다(paperStatus 를 따른다) */
@@ -143,7 +155,7 @@ export function JudgeFirst({
       {v2 ? <TypeClue typeId={typeId} /> : null}
 
       <fieldset className={styles.gateField}>
-        <legend>{fromExam ? '시험에서 고른 답' : '답'}</legend>
+        <legend>{steps ? <StepNo n={1} /> : null}{fromExam ? '시험에서 고른 답' : '답'}</legend>
         <div className={styles.gateRow}>
           {[1, 2, 3, 4, 5].map((n) => (
             <button
@@ -168,7 +180,7 @@ export function JudgeFirst({
 
       {underlines?.length ? (
         <fieldset className={styles.gateField} data-testid="judge-underline-pick">
-          <legend className="break-keep">그 답을 가른 밑줄 하나{sentence != null && underlines.includes(sentence) ? ` · ${CIRCLED[underlines.indexOf(sentence) + 1]}` : ''}</legend>
+          <legend className="break-keep">{steps ? <StepNo n={2} /> : null}그 답을 가른 밑줄 하나{sentence != null && underlines.includes(sentence) ? ` · ${CIRCLED[underlines.indexOf(sentence) + 1]}` : ''}</legend>
           <div className={styles.gateRow}>
             {underlines.map((s, i) => (
               <button key={i} type="button" aria-pressed={sentence === s && underlines.indexOf(s) === i} disabled={pending} onClick={() => pickSentence(s)} aria-label={`근거 밑줄 ${i + 1}번(${s + 1}번째 문장)`} data-testid={`judge-underline-${i + 1}`}>
@@ -182,7 +194,7 @@ export function JudgeFirst({
         </fieldset>
       ) : sentences.length && mode === 'paper' ? (
         <fieldset className={styles.gateField} data-testid="judge-paper-pick">
-          <legend className="break-keep">그 답을 정한 문장 하나</legend>
+          <legend className="break-keep">{steps ? <StepNo n={2} /> : null}그 답을 정한 문장 하나</legend>
           <p className={`${styles.judgeHint} break-keep`} role="status" data-testid="judge-paper-picked" data-picked={sentence ?? ''}>
             {sentence != null ? `${sentence + 1}번째 문장을 골랐어요. 다른 문장을 누르면 바뀌어요.` : '문제지에서 그 문장을 눌러 고르세요.'}
           </p>
@@ -201,14 +213,14 @@ export function JudgeFirst({
         </fieldset>
       ) : sentences.length && mode === 'loading' ? (
         <fieldset className={styles.gateField} data-testid="judge-paper-loading" aria-busy="true">
-          <legend className="break-keep">그 답을 정한 문장 하나</legend>
+          <legend className="break-keep">{steps ? <StepNo n={2} /> : null}그 답을 정한 문장 하나</legend>
           <p className={`${styles.judgeHint} break-keep`} role="status">
             문제지를 여는 중이에요. 열리면 지문에서 문장을 직접 눌러 고를 수 있어요.
           </p>
         </fieldset>
       ) : sentences.length ? (
         <fieldset className={styles.gateField}>
-          <legend className="break-keep">그 답을 정한 문장 하나{sentence != null ? ` · ${sentence + 1}번째 문장` : ''}</legend>
+          <legend className="break-keep">{steps ? <StepNo n={2} /> : null}그 답을 정한 문장 하나{sentence != null ? ` · ${sentence + 1}번째 문장` : ''}</legend>
           <div className={styles.gateSentences}>
             {sentences.map((chars, i) => (
               <button key={i} type="button" aria-pressed={sentence === i} disabled={pending} onClick={() => pickSentence(i)} aria-label={givenFirst && i === 0 ? '근거 1번째 문장(주어진 문장)' : `근거 ${i + 1}번째 문장`} data-testid={`judge-sentence-${i}`}>
@@ -229,7 +241,7 @@ export function JudgeFirst({
         </fieldset>
       ) : sentencesFailed ? (
         <fieldset className={styles.gateField} data-testid="judge-sentences-failed">
-          <legend className="break-keep">그 답을 정한 문장 하나</legend>
+          <legend className="break-keep">{steps ? <StepNo n={2} /> : null}그 답을 정한 문장 하나</legend>
           <p className={`${styles.judgeHint} break-keep`} role="status">
             문장 목록을 지금 불러오지 못했어요. 이대로 확정하면 근거 문장 없이 답만 저장돼요.
           </p>
@@ -253,7 +265,7 @@ export function JudgeFirst({
 
       {!fromExam && phase === 'practice' ? (
         <fieldset className={styles.gateField}>
-          <legend className="break-keep">이 답에 얼마나 확신하나요 (고르지 않아도 돼요)</legend>
+          <legend className="break-keep">{steps ? <StepNo n={3} /> : null}이 답에 얼마나 확신하나요 (고르지 않아도 돼요)</legend>
           <div className={styles.gateRow}>
             {CONFIDENCE.map((c) => (
               <button key={c.value} type="button" className={styles.gateWord} aria-pressed={confidence === c.value} disabled={pending} onClick={() => setConfidence(confidence === c.value ? null : c.value)} data-testid={`judge-confidence-${c.value}`}>
@@ -272,6 +284,7 @@ export function JudgeFirst({
 
       <div className={styles.gateActions}>
         <button type="button" className={v2 ? `${styles.gatePrimary} ${styles.gatePrimaryBig}` : styles.gatePrimary} disabled={picked == null || pending} onClick={submit} data-testid="judge-submit">
+          {steps && !pending ? <StepNo n={4} invert /> : null}
           {pending ? '채점하는 중…' : '확정하고 대조'}
         </button>
         {v2 ? null : (

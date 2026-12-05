@@ -2,26 +2,30 @@
 
 // apps/web/src/components/csat/bundle/Scenes.tsx
 //
-// 묶음의 핵심 장면 셋 — 글을 읽지 않아도 「무엇이 무엇으로 옮겨졌나」가 보이게.
-//   (가) AnswerScene   근거 조각이 떠올라 정답 선지 쪽 자리에 한 박자씩 맞물린다.
-//                      빈칸은 틀(cannot be · But)이 선지 위에 씌워져 방향이 뒤집히고, 삽입은 앞 고리 · 뒤 고리가 차례로 걸린다.
-//   (나) LureScene     지문 조각이 선지로 가다가 바뀌는 부분만 갈라져 다른 말이 된다 — 그대로인 부분은 실선, 바뀐 부분은 점선.
-//                      함정 이름표는 움직임이 끝난 뒤에 붙는다.
-//   (다) ContrastOverlay 두 문항의 역할 지도를 나란히 두었다가 겹친다 — 같은 역할은 한 줄로 합쳐지고 다른 것은 갈라져 남는다.
-// 박자는 강의 큐(onCue)가 오면 그 순간에, 없으면 스스로 한 박자씩 — 번호(1 · 2 · 3)가 순서를 글 없이 알린다.
-// 모션 줄이기: 처음부터 모든 박자가 놓인 정지 그림(조각이 제자리에서 선으로 이어진다). 색만으로 전달하지 않는다(실선 · 점선 · 화살 방향 · 글).
+// 묶음의 핵심 장면 — 시각 시안(docs/csat-learner/samples/bundle-scene-prototype.html)의 언어(지시문 6 §1).
+//   · 말 조각이 실제로 건너간다: 지문 쪽 조각이 선지 쪽 자리로 날아가 꽂히고, 출발 자리엔 테두리만 남은 조각이 남는다.
+//   · 색의 뜻은 셋뿐: ask(남색) = 근거 · past(회색) = 이미 놓인 말 · twist(주황) = 바뀐 곳. 정오 색은 없다.
+//     이름은 묶음의 관계 낱말(reveal.scene)로만 바뀐다 — 빈칸이면 틀 / 누적된 말 / 뒤집힌 방향.
+//   · 공개되면 지문이 재배열된다: 배경 문장은 얇게 접히고 근거 문장만 크게 열려 조각을 내놓는다.
+//   · 한 장면에 한 가지. 장면 아래 검은 띠에 지금 일어나는 한 문장만 — 화면 읽기 프로그램도 같은 문장을 듣는다.
+//   · 정답 번호는 조각이 다 꽂힌 뒤에야 잠긴다. 오답은 그대로 간 말(테두리 조각)과 바뀐 말(취소선 + 주황 조각)을 가른다.
+//   · 겹침은 근거 칸을 기준으로 두 줄을 밀어 맞춘 뒤 붙인다 — 같았던 것은 띠가 겹치고, 달랐던 것만 이름표로 남는다.
+// 박자는 강의 큐(onCue)가 오면 그 순간에, 없으면 스스로. 모션 줄이기면 처음부터 끝 상태. 「다시 보기」 는 키보드로 된다.
 
-import { useEffect, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 
-import { CIRCLED_N, overlaySpine, type BundlePair, type ContrastReveal, type ItemReveal, type LurePair } from '@/lib/csat/bundles/model'
+import { CIRCLED_N, DEFAULT_SCENE_WORDS, type BundlePair, type ContrastReveal, type ItemReveal, type LurePair, type SceneWords } from '@/lib/csat/bundles/model'
 
 import styles from './scenes.module.css'
 
-const BEAT_MS = 900
+const BEAT_MS = 1400
+const SETTLE_MS = 700
 const circled = (n: number | null | undefined) => (n != null ? CIRCLED_N[n] ?? String(n) : '')
+const isEn = (s: string) => /[a-z]/i.test(s) && !/[가-힣]/.test(s)
 
+/** 모션 줄이기 — matchMedia 가 없는 환경(정적 렌더 · 시험)도 끝 상태를 바로 보인다 */
 export function useReducedMotion(): boolean {
-  const [reduced, setReduced] = useState(false)
+  const [reduced, setReduced] = useState(() => typeof window === 'undefined' || typeof window.matchMedia !== 'function' || window.matchMedia('(prefers-reduced-motion: reduce)').matches)
   useEffect(() => {
     const mq = typeof window !== 'undefined' && typeof window.matchMedia === 'function' ? window.matchMedia('(prefers-reduced-motion: reduce)') : null
     if (!mq) return
@@ -33,13 +37,18 @@ export function useReducedMotion(): boolean {
   return reduced
 }
 
-/** 지금 몇 박자까지 놓였나 — 외부 박자(강의 큐)가 있으면 그것, 없으면 스스로 한 박자씩. 모션 줄이기면 전부 */
-export function useBeats(n: number, external?: number | null): number {
+/**
+ * 지금 몇 박자까지 놓였나 — 외부 박자(강의 큐)가 있으면 그것, 없으면 스스로 한 박자씩. 모션 줄이기면 전부.
+ * replay 가 바뀌면 스스로 처음부터 다시 간다(그동안은 외부 박자를 따르지 않는다).
+ */
+export function useBeats(n: number, external?: number | null, replay = 0): number {
   const reduced = useReducedMotion()
   const [own, setOwn] = useState(0)
+  const [ownMode, setOwnMode] = useState(false)
   useEffect(() => {
     if (reduced || n === 0) return
     setOwn(0)
+    setOwnMode(replay > 0)
     let k = 0
     let t: ReturnType<typeof setTimeout>
     const next = () => {
@@ -47,289 +56,447 @@ export function useBeats(n: number, external?: number | null): number {
       setOwn(k)
       if (k < n) t = setTimeout(next, BEAT_MS)
     }
-    t = setTimeout(next, 350)
+    t = setTimeout(next, 600)
     return () => clearTimeout(t)
-  }, [n, reduced])
+  }, [n, reduced, replay])
+  useEffect(() => {
+    if (external != null) setOwnMode(false)
+  }, [external])
   if (reduced) return n
-  return external != null ? Math.min(n, Math.max(external, 0)) : own
+  return external != null && !ownMode ? Math.min(n, Math.max(external, 0)) : own
 }
 
-/** 강의 큐 → 박자: 변환 조각의 큐를 짝 수만큼 고르게 나눈다(첫 큐에서 첫 박자) */
-export function beatOfCue(index: number, total: number, pairs: number): number {
-  if (pairs <= 0 || total <= 0) return 0
-  return Math.min(pairs, Math.floor((index * pairs) / total) + 1)
+/** 강의 큐 → 박자: 조각의 큐를 박자 수만큼 고르게 나눈다(첫 큐에서 첫 박자) */
+export function beatOfCue(index: number, total: number, beats: number): number {
+  if (beats <= 0 || total <= 0) return 0
+  return Math.min(beats, Math.floor((index * beats) / total) + 1)
 }
 
-// ── (가) 근거 → 정답 ─────────────────────────────────────────────────
+/** 조각이 자리를 옮기면 옛 자리에서 새 자리로 미끄러진다(FLIP) — 모션 줄이기면 그냥 놓인다 */
+function useFlight(deps: unknown) {
+  const reduced = useReducedMotion()
+  const box = useRef<HTMLDivElement | null>(null)
+  const last = useRef(new Map<string, { x: number; y: number; at: string }>())
+  useLayoutEffect(() => {
+    const root = box.current
+    if (!root) return
+    const next = new Map<string, { x: number; y: number; at: string }>()
+    root.querySelectorAll<HTMLElement>('[data-fly]').forEach((el) => {
+      const r = el.getBoundingClientRect()
+      const id = el.dataset.fly!
+      const at = el.dataset.at ?? ''
+      next.set(id, { x: r.left, y: r.top, at })
+      const prev = last.current.get(id)
+      if (!reduced && prev && prev.at !== at && typeof el.animate === 'function') {
+        el.animate([{ transform: `translate(${prev.x - r.left}px, ${prev.y - r.top}px) scale(1.06)` }, { transform: 'none' }], { duration: 850, easing: 'cubic-bezier(.2,.8,.2,1)' })
+      }
+    })
+    last.current = next
+  }, [deps, reduced])
+  return box
+}
 
-function Beat({ n, on }: { n: number; on: boolean }) {
+/** 늦게 따라오는 박자 — 조각이 꽂히고 한 숨 뒤에 글자가 바뀐다 */
+function useSettled(shown: number): number {
+  const reduced = useReducedMotion()
+  const [settled, setSettled] = useState(shown)
+  useEffect(() => {
+    if (reduced || shown < settled) {
+      setSettled(shown)
+      return
+    }
+    const t = setTimeout(() => setSettled(shown), SETTLE_MS)
+    return () => clearTimeout(t)
+  }, [shown, reduced, settled])
+  return reduced ? shown : settled
+}
+
+// ── 공통 틀: 무대 + 자막 띠 ───────────────────────────────────────────
+
+/** 자막 속 「 」 = 학생의 속말 — 색을 달리한다 */
+export function captionNodes(line: string): ReactNode[] {
+  return line.split(/(「[^」]*」)/).map((p, i) => (p.startsWith('「') ? <q key={i} className={styles.inner}>{p.slice(1, -1)}</q> : <span key={i}>{p}</span>))
+}
+
+function Stage({ testId, data, caption, onReplay, children, size = 'big', label }: { testId?: string; data?: Record<string, string | number | boolean>; caption: string; onReplay?: () => void; children: ReactNode; size?: 'big' | 'small'; label: string }) {
+  const attrs = Object.fromEntries(Object.entries(data ?? {}).map(([k, v]) => [`data-${k}`, String(v)]))
   return (
-    <span className={styles.beat} data-on={on} aria-hidden="true">
-      {n}
+    <figure className={styles.scene} data-size={size} data-testid={testId} aria-label={label} {...attrs}>
+      <div className={styles.stage}>{children}</div>
+      {size === 'big' ? (
+        <figcaption className={styles.cap}>
+          <span className={styles.who} aria-hidden="true">
+            장면
+            <br />
+            자막
+          </span>
+          <span className={`${styles.say} break-keep`} aria-live="polite">
+            {captionNodes(caption)}
+          </span>
+          {onReplay ? (
+            <button type="button" className={styles.replay} onClick={onReplay}>
+              다시 보기
+            </button>
+          ) : null}
+        </figcaption>
+      ) : null}
+    </figure>
+  )
+}
+
+/** 지문 줄 — 막대 길이는 글자 수 비례. 접힌 배경 · 열린 근거 · 흐려진 나머지 */
+function Rows({ lengths, open, past, pastLabel, askLabel, folded, children }: { lengths: number[]; open: number; past: (k: number) => boolean; pastLabel: string; askLabel: string; folded: boolean; children: ReactNode }) {
+  const max = Math.max(1, ...lengths)
+  const pastIdx = lengths.map((_, k) => k).filter((k) => past(k))
+  const tagAt = pastIdx[Math.floor(pastIdx.length / 2)]
+  return (
+    <ol className={styles.rows} aria-label="지문 문장">
+      {lengths.map((len, k) => {
+        const state = k === open ? 'ask' : past(k) ? 'past' : 'after'
+        return (
+          <li key={k} className={styles.row} data-state={state} data-folded={folded} aria-label={`${k + 1}번째 문장${state === 'ask' ? ` — ${askLabel}` : state === 'past' && folded ? ` — ${pastLabel}` : ''}`}>
+            <i aria-hidden="true">{k + 1}</i>
+            {state === 'ask' && folded ? (
+              <div className={styles.askBox}>
+                <p className={styles.askLabel}>{askLabel}</p>
+                {children}
+              </div>
+            ) : (
+              <span className={styles.bar} style={{ width: `${Math.max(18, Math.round((len / max) * 88))}%` }} aria-hidden="true" />
+            )}
+            {k === tagAt && folded ? <span className={`${styles.tag} break-keep`}>{pastLabel}</span> : null}
+          </li>
+        )
+      })}
+    </ol>
+  )
+}
+
+function Token({ id, at, kind, children, en }: { id: string; at: string; kind: 'ask' | 'ink' | 'keep' | 'was' | 'new' | 'ghost' | 'lid'; children: ReactNode; en?: boolean }) {
+  return (
+    <span className={`${styles.tok} break-keep`} data-kind={kind} data-fly={kind === 'ghost' ? undefined : id} data-at={at} lang={en ? 'en' : undefined}>
+      {children}
     </span>
   )
 }
 
-/** 지문 조각이 떠올라 선지 쪽 자리에 맞물린다 */
-function MoveRow({ pair, n, on }: { pair: BundlePair; n: number; on: boolean }) {
-  return (
-    <li className={styles.move} data-on={on} aria-label={`${n}. ${pair.k}: 지문의 「${pair.from}」 → 선지의 「${pair.to}」`}>
-      <Beat n={n} on={on} />
-      <span className={styles.src}>
-        <span className={styles.srcBar} aria-hidden="true" />
-        <span className={`${styles.frag} break-keep`} lang={/[a-z]/i.test(pair.from) && !/[가-힣]/.test(pair.from) ? 'en' : undefined}>
-          {pair.from}
-        </span>
-      </span>
-      <span className={styles.track} aria-hidden="true">
-        <span className={styles.trackLine} />
-        {on ? <span className={styles.ghost}>{pair.from}</span> : null}
-      </span>
-      <span className={styles.socket}>
-        <small className={styles.slotName}>{pair.k}</small>
-        <span className={`${styles.frag} ${styles.to} break-keep`}>{pair.to}</span>
-      </span>
-    </li>
-  )
-}
+const slotName = (k: BundlePair['k'] | number, words: SceneWords) => (typeof k === 'number' ? `${words.ask} · ${k + 1}번 문장` : String(k))
+const fallbackLengths = (n: number) => Array.from({ length: Math.max(n, 1) }, (_, k) => 60 + ((k * 37) % 40))
 
-/** 빈칸 — 틀이 선지 조각 위에 씌워지면 화살이 뒤집혀 지문 쪽 화살과 나란해진다 */
-function FlipRow({ pair, n, on }: { pair: BundlePair; n: number; on: boolean }) {
-  return (
-    <li className={styles.flip} data-on={on} aria-label={`${n}. 「${pair.to}」 위에 ${pair.lid} 이(가) 씌워지면 방향이 뒤집혀 「${pair.from}」 과 같은 쪽을 향한다`}>
-      <Beat n={n} on={on} />
-      <span className={styles.flipLanes}>
-        <span className={styles.flipLane} data-lane="fixed">
-          <span className={styles.arrow} aria-hidden="true">→</span>
-          <span className={`${styles.frag} break-keep`}>{pair.from}</span>
-        </span>
-        <span className={styles.flipLane} data-lane="lid">
-          <span className={styles.lid} lang="en">{pair.lid}</span>
-          <span className={styles.arrow} data-flip={on} aria-hidden="true">←</span>
-          <span className={`${styles.frag} ${styles.to} break-keep`}>{pair.to}</span>
-        </span>
-      </span>
-      <span className={styles.flipMatch} aria-hidden="true">{on ? '⇉' : '⇄'}</span>
-    </li>
-  )
-}
+// ── (가) 근거 → 정답 ─────────────────────────────────────────────────
 
-/** 삽입 — 주어진 문장이 앞을 받는 고리와 뒤가 받아 가는 고리, 두 방향이 각각 걸린다 */
-function HookRow({ back, fwd, beatBack, beatFwd, shown }: { back?: BundlePair; fwd?: BundlePair; beatBack: number; beatFwd: number; shown: number }) {
-  const onB = shown >= beatBack
-  const onF = shown >= beatFwd
-  return (
-    <li className={styles.hooks}>
-      {back ? (
-        <>
-          <span className={styles.hookBlock} data-at="prev">
-            <small>앞 문장</small>
-            <span className={`${styles.frag} break-keep`}>{back.to}</span>
-          </span>
-          <span className={styles.hook} data-on={onB} data-dir="back" aria-label={`${beatBack}. 앞 고리: 주어진 문장의 「${back.from}」 이 앞 문장의 「${back.to}」 를 받는다`}>
-            <Beat n={beatBack} on={onB} />
-            <svg viewBox="0 0 64 28" aria-hidden="true"><path d="M60 14 H12 q-8 0 -8 8" /><circle cx="4" cy="24" r="3" /></svg>
-          </span>
-        </>
-      ) : null}
-      <span className={styles.hookBlock} data-at="given">
-        <small>주어진 문장</small>
-        {back ? <span className={`${styles.frag} break-keep`} data-end="back">{back.from}</span> : null}
-        {fwd ? <span className={`${styles.frag} ${styles.to} break-keep`} data-end="fwd">{fwd.to}</span> : null}
-      </span>
-      {fwd ? (
-        <>
-          <span className={styles.hook} data-on={onF} data-dir="fwd" aria-label={`${beatFwd}. 뒤 고리: 뒤 문장의 「${fwd.from}」 이 주어진 문장의 「${fwd.to}」 를 받는다`}>
-            <Beat n={beatFwd} on={onF} />
-            <svg viewBox="0 0 64 28" aria-hidden="true"><path d="M4 14 H52 q8 0 8 8" /><circle cx="60" cy="24" r="3" /></svg>
-          </span>
-          <span className={styles.hookBlock} data-at="next">
-            <small>뒤 문장</small>
-            <span className={`${styles.frag} break-keep`}>{fwd.from}</span>
-          </span>
-        </>
-      ) : null}
-    </li>
-  )
-}
-
-export function AnswerScene({ reveal, answer, beat = null }: { reveal: ItemReveal; answer: number | null; beat?: number | null }) {
+export function AnswerScene({ reveal, answer, beat = null, sentences }: { reveal: ItemReveal; answer: number | null; beat?: number | null; sentences?: number[] }) {
+  const words = reveal.scene ?? DEFAULT_SCENE_WORDS
   const pairs = reveal.pairs?.answer ?? []
-  const back = pairs.find((p) => p.hook === 'back')
-  const fwd = pairs.find((p) => p.hook === 'fwd')
-  const lids = pairs.filter((p) => p.lid && !p.hook)
-  const rest = pairs.filter((p) => !p.lid && !p.hook)
-  const hookBeats = (back ? 1 : 0) + (fwd ? 1 : 0)
-  const total = hookBeats + lids.length + rest.length
-  const shown = useBeats(total, beat)
-  const label = reveal.evidence.length ? reveal.roleLabels[reveal.roles[reveal.evidence[0]]] ?? '근거' : '근거'
-  let n = hookBeats
+  const total = pairs.length
+  const [replay, setReplay] = useState(0)
+  // 박자 0 = 지문 재배열(접기) · 1..n = 조각 하나씩 건너감
+  const shown = useBeats(total + 1, beat == null ? null : beat + (beat > 0 ? 1 : 0), replay)
+  const settled = useSettled(shown)
+  const box = useFlight(shown)
+  const lengths = sentences?.length ? sentences : fallbackLengths(reveal.roles.length)
+  const open = reveal.evidence[0] ?? -1
+  const folded = shown >= 1
+  const landed = Math.max(0, shown - 1)
+  // 건너갈 조각이 없으면 기다릴 것도 없다 — 바로 잠긴다
+  const lock = total === 0 || settled >= total + 1
+  const cur = pairs[landed - 1]
+  const caption = !folded
+    ? `${words.past}은 접고, ${words.ask}만 엽니다.`
+    : landed === 0
+      ? `${open + 1}번째 문장 — 여기가 ${words.ask}. 이 조각들이 선지로 건너갑니다.`
+      : lock
+        ? `${total}개 자리가 다 맞물렸다 — 정답 ${circled(answer)}.`
+        : cur
+          ? `「${cur.from}」가 ${slotName(cur.k, words)} 자리 「${cur.to}」로 옮겨졌다.${cur.lid ? ` ${cur.lid} 이 씌워져 방향이 뒤집힌다.` : ''}`
+          : ''
+  const hookIcon = (p: BundlePair) => (p.hook === 'back' ? '↶' : p.hook === 'fwd' ? '↷' : null)
   return (
-    <figure className={styles.scene} data-testid="bundle-transform" data-beat={shown} data-total={total}>
-      <figcaption className={styles.sceneHead}>
-        <span className={`${styles.headSide} break-keep`}>
-          <span className={styles.srcBar} aria-hidden="true" />
-          지문 · {label}
-        </span>
-        <span className={styles.headArrow} aria-hidden="true" />
-        <span className={styles.answerChip} data-testid="bundle-answer" data-lock={total > 0 && shown >= total}>
-          정답 {circled(answer)}
-        </span>
-      </figcaption>
-      {total > 0 ? (
-        <ol className={styles.rows} aria-label="근거가 정답으로 옮겨진 순서">
-          {back || fwd ? <HookRow back={back} fwd={fwd} beatBack={1} beatFwd={back ? 2 : 1} shown={shown} /> : null}
-          {lids.map((p) => {
-            n++
-            return <FlipRow key={`l${n}`} pair={p} n={n} on={shown >= n} />
-          })}
-          {rest.map((p) => {
-            n++
-            return <MoveRow key={`m${n}`} pair={p} n={n} on={shown >= n} />
-          })}
-        </ol>
-      ) : null}
-    </figure>
-  )
-}
-
-// ── (나) 오답이 근거에서 어긋나는 순간 ───────────────────────────────
-
-function LureRow({ pair }: { pair: LurePair }) {
-  return (
-    <li className={styles.lureRow} aria-label={`${pair.keep ? `「${pair.keep}」 은 그대로, ` : ''}「${pair.from}」 이 「${pair.to}」 로 바뀌었다 — ${pair.kind}`}>
-      <span className={styles.lureSide} data-side="passage">
-        {pair.keep ? <span className={`${styles.frag} ${styles.keep} break-keep`}>{pair.keep}</span> : null}
-        <span className={`${styles.frag} break-keep`} data-part="from">{pair.from}</span>
-      </span>
-      <span className={styles.lureTrack} aria-hidden="true">
-        <span className={styles.stay} />
-        <span className={styles.split} />
-        <span className={styles.lureGhost} data-part="keep" />
-        <span className={styles.lureGhost} data-part="from" />
-      </span>
-      <span className={styles.lureSide} data-side="choice">
-        {pair.keep ? <span className={`${styles.frag} ${styles.keep} break-keep`}>{pair.keep}</span> : null}
-        <span className={`${styles.frag} ${styles.changed} break-keep`} data-part="to">{pair.to}</span>
-      </span>
-    </li>
-  )
-}
-
-export function LureScene({ choice, pairs, trap, how, size }: { choice: number; pairs: LurePair[]; trap?: string; how?: string; size: 'big' | 'small' }) {
-  return (
-    <figure className={styles.lure} data-size={size} data-testid={`bundle-lure-scene-${choice}`}>
-      <div className={styles.lureHead}>
-        <span className={styles.lureSideName}>지문</span>
-        <span className={styles.lureChoice}>선지 {circled(choice)}</span>
+    <Stage testId="bundle-transform" data={{ beat: Math.max(0, shown - 1), total, lock }} caption={caption} onReplay={() => setReplay((r) => r + 1)} label="근거가 정답이 되는 장면">
+      <div className={styles.duo} ref={box}>
+        <div>
+          <p className={styles.colh}>지문</p>
+          <Rows lengths={lengths} open={open} past={(k) => k < open && !reveal.evidence.includes(k)} pastLabel={words.past} askLabel={words.ask} folded={folded}>
+            <div className={styles.toks}>
+              {pairs.map((p, i) =>
+                i < landed ? (
+                  <Token key={`g${i}`} id={`a${i}`} at="ghost" kind="ghost" en={isEn(p.from)}>
+                    {p.from}
+                  </Token>
+                ) : (
+                  <Token key={`t${i}`} id={`a${i}`} at="src" kind="ask" en={isEn(p.from)}>
+                    {p.from}
+                  </Token>
+                ),
+              )}
+            </div>
+          </Rows>
+        </div>
+        <div className={styles.gap} aria-hidden="true" />
+        <div>
+          <p className={styles.colh}>선지</p>
+          <div className={styles.choice}>
+            <h4 className={styles.choiceHead}>
+              <span className={styles.num} data-lock={lock} data-testid="bundle-answer" aria-label={lock ? `정답 ${circled(answer)}` : '정답은 조각이 다 꽂힌 뒤에'}>
+                {lock ? circled(answer) : '?'}
+              </span>
+              정답 선지의 뼈대
+            </h4>
+            {pairs.map((p, i) => (
+              <div key={i} className={styles.slot} data-hook={p.hook ?? undefined}>
+                <span className="break-keep">
+                  {hookIcon(p) ? <b aria-hidden="true">{hookIcon(p)} </b> : null}
+                  {slotName(p.k, words)}
+                </span>
+                <div className={styles.dock}>
+                  {i < landed ? (
+                    <>
+                      {p.lid ? (
+                        <span className={styles.lid} data-on={settled > i + 1} lang="en">
+                          {p.lid}
+                        </span>
+                      ) : null}
+                      <Token id={`a${i}`} at="dock" kind={settled > i + 1 ? 'ink' : 'ask'} en={settled > i + 1 ? false : isEn(p.from)}>
+                        {settled > i + 1 ? p.to : p.from}
+                      </Token>
+                      {p.lid && settled > i + 1 ? (
+                        <span className={`${styles.flipNote} break-keep`}>
+                          <span aria-hidden="true">⟲</span> {words.twist}
+                        </span>
+                      ) : null}
+                    </>
+                  ) : null}
+                </div>
+              </div>
+            ))}
+            <div className={styles.lock} data-on={lock} aria-hidden={!lock}>
+              <span className={styles.ring}>{lock ? circled(answer) : ''}</span>
+              <span className="break-keep">{total}개 자리, 모두 맞물렸다</span>
+            </div>
+          </div>
+        </div>
       </div>
-      <ol className={styles.rows}>
-        {pairs.map((p, i) => (
-          <LureRow key={i} pair={p} />
-        ))}
-      </ol>
-      <figcaption className={styles.lureTags}>
-        {[...new Set(pairs.map((p) => p.kind))].map((k) => (
-          <span key={k} className={`${styles.kindTag} break-keep`}>
-            {k}
-          </span>
-        ))}
-        {trap ? (
-          <span className={styles.trapTag} data-testid={size === 'big' ? 'bundle-trap-name' : undefined}>
-            {trap}
-          </span>
-        ) : null}
-        {how ? (
-          <span className={`${styles.how} break-keep`} data-testid={size === 'big' ? 'bundle-lure-how' : undefined}>
-            {circled(choice)}는 {how}.
-          </span>
-        ) : null}
-      </figcaption>
-    </figure>
+    </Stage>
   )
 }
 
-/** 고른 오답은 크게, 나머지 오답은 눌렀을 때 작게 */
-export function LureSet({ reveal, chosen, traps, withOthers = true }: { reveal: ItemReveal; chosen: number | null; traps: Record<string, string>; withOthers?: boolean }) {
+// ── (나) 내 오답이 어긋난 곳 ─────────────────────────────────────────
+
+type LureStep = { pair: number; part: 'keep' | 'from' }
+
+export function LureScene({ reveal, choice, pairs, trap, how, size, beat = null, sentences }: { reveal?: ItemReveal; choice: number; pairs: LurePair[]; trap?: string; how?: string; size: 'big' | 'small'; beat?: number | null; sentences?: number[] }) {
+  const words = reveal?.scene ?? DEFAULT_SCENE_WORDS
+  const steps: LureStep[] = pairs.flatMap((p, i) => [...(p.keep ? [{ pair: i, part: 'keep' as const }] : []), { pair: i, part: 'from' as const }])
+  const total = steps.length + 1 // 마지막 박자 = 함정 이름 도장
+  const [replay, setReplay] = useState(0)
+  const own = useBeats(total, beat, replay)
+  const shown = size === 'small' ? total : own
+  const settled = useSettled(shown)
+  const box = useFlight(shown)
+  const spot = reveal?.lureSpots[String(choice)]?.[0] ?? reveal?.evidence[0] ?? 0
+  const lengths = sentences?.length ? sentences : fallbackLengths(reveal?.roles.length ?? spot + 3)
+  const landedAt = (pi: number, part: 'keep' | 'from') => steps.findIndex((s) => s.pair === pi && s.part === part) + 1
+  const stamped = shown >= total
+  const last = steps[Math.min(shown, steps.length) - 1]
+  const lp = last ? pairs[last.pair] : null
+  const caption = shown === 0
+    ? `선지 ${circled(choice)}가 지문에서 무엇을 가져왔는지 봅니다.`
+    : stamped
+      ? `${trap ?? words.twist} — ${how ?? '바뀐 말이 지문에 없다'}.`
+      : lp && last.part === 'keep'
+        ? `「${lp.keep}」는 그대로 건너갔다.`
+        : lp
+          ? `「${lp.from}」가 선지에선 「${lp.to}」로 바뀌었다 — ${lp.kind}.`
+          : ''
+  const body = (
+    <div className={styles.duo} ref={box} data-compact={size === 'small'}>
+      {size === 'big' ? (
+        <>
+          <div>
+            <p className={styles.colh}>지문</p>
+            <Rows lengths={lengths} open={spot} past={(k) => k < spot} pastLabel={words.past} askLabel={words.ask} folded>
+              <div className={styles.toks}>
+                {pairs.flatMap((p, i) => [
+                  ...(p.keep ? [shown >= landedAt(i, 'keep') ? <Token key={`gk${i}`} id={`k${i}`} at="ghost" kind="ghost">{p.keep}</Token> : <Token key={`k${i}`} id={`k${i}`} at="src" kind="keep">{p.keep}</Token>] : []),
+                  shown >= landedAt(i, 'from') ? <Token key={`gf${i}`} id={`f${i}`} at="ghost" kind="ghost" en={isEn(p.from)}>{p.from}</Token> : <Token key={`f${i}`} id={`f${i}`} at="src" kind="ask" en={isEn(p.from)}>{p.from}</Token>,
+                ])}
+              </div>
+            </Rows>
+          </div>
+          <div className={styles.gap} aria-hidden="true" />
+        </>
+      ) : null}
+      <div>
+        {size === 'big' ? <p className={styles.colh}>내가 고른 선지</p> : null}
+        <div className={styles.choice}>
+          <h4 className={styles.choiceHead}>
+            <span className={styles.num} data-lock="true">{circled(choice)}</span>
+            {size === 'big' ? '이 선지가 지문에서 가져온 것' : '어긋난 곳'}
+          </h4>
+          {pairs.map((p, i) => (
+            <div key={i} className={styles.slot}>
+              <span className="break-keep">{typeof p.k === 'number' ? `${p.k + 1}번 문장` : p.k}</span>
+              <div className={styles.dock}>
+                {p.keep && shown >= landedAt(i, 'keep') ? (
+                  <Token id={`k${i}`} at="dock" kind="keep">
+                    {p.keep}
+                  </Token>
+                ) : null}
+                {shown >= landedAt(i, 'from') ? (
+                  <>
+                    <Token id={`f${i}`} at="dock" kind={settled >= landedAt(i, 'from') && p.from !== p.to ? 'was' : 'keep'} en={isEn(p.from)}>
+                      {p.from}
+                    </Token>
+                    {settled >= landedAt(i, 'from') && p.from !== p.to ? (
+                      <span className={`${styles.tok} break-keep`} data-kind="new" aria-label={`${words.twist}: ${p.to}`}>
+                        {p.to}
+                      </span>
+                    ) : null}
+                  </>
+                ) : null}
+              </div>
+            </div>
+          ))}
+          <div className={styles.stamp} data-on={stamped}>
+            {trap ? (
+              <span className={styles.trapTag} data-testid={size === 'big' ? 'bundle-trap-name' : undefined}>
+                {trap}
+              </span>
+            ) : null}
+            {[...new Set(pairs.map((p) => p.kind))].map((k) => (
+              <span key={k} className={`${styles.kindTag} break-keep`}>
+                {k}
+              </span>
+            ))}
+            {how ? (
+              <small className="break-keep" data-testid={size === 'big' ? 'bundle-lure-how' : undefined}>
+                {circled(choice)}는 {how}.
+              </small>
+            ) : null}
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+  return (
+    <Stage testId={`bundle-lure-scene-${choice}`} data={{ size, beat: shown, total }} caption={caption} onReplay={size === 'big' ? () => setReplay((r) => r + 1) : undefined} size={size} label={`선지 ${circled(choice)}가 어긋난 장면`}>
+      {body}
+    </Stage>
+  )
+}
+
+/** 고른 오답은 크게, 나머지 오답은 눌렀을 때 작게 — 같은 조각 · 세 색 언어의 끝 상태 */
+export function LureSet({ reveal, chosen, traps, withOthers = true, beat = null, sentences }: { reveal: ItemReveal; chosen: number | null; traps: Record<string, string>; withOthers?: boolean; beat?: number | null; sentences?: number[] }) {
   const lures = reveal.pairs?.lures ?? {}
-  const others = !withOthers ? [] : Object.keys(lures)
-    .map(Number)
-    .filter((n) => n !== chosen && lures[String(n)]?.length)
-    .sort((a, b) => a - b)
+  const others = !withOthers
+    ? []
+    : Object.keys(lures)
+        .map(Number)
+        .filter((n) => n !== chosen && lures[String(n)]?.length)
+        .sort((a, b) => a - b)
   const [open, setOpen] = useState<number | null>(null)
   const big = chosen != null && lures[String(chosen)]?.length ? chosen : null
   return (
     <div className={styles.lureSet}>
-      {big != null ? <LureScene choice={big} pairs={lures[String(big)]} trap={traps[String(big)]} how={reveal.lureHow[String(big)]} size="big" /> : null}
+      {big != null ? <LureScene reveal={reveal} choice={big} pairs={lures[String(big)]} trap={traps[String(big)]} how={reveal.lureHow[String(big)]} size="big" beat={beat} sentences={sentences} /> : null}
       {others.length ? (
         <div className={styles.otherLures} role="group" aria-label="다른 오답이 어긋난 자리">
           {others.map((n) => (
             <button key={n} type="button" className={styles.otherBtn} aria-expanded={open === n} onClick={() => setOpen((o) => (o === n ? null : n))} data-testid={`bundle-lure-other-${n}`}>
-              {circled(n)}
-              <span className="break-keep">어긋난 곳</span>
+              <span className={styles.num} data-lock="true" aria-hidden="true">
+                {circled(n)}
+              </span>
+              <span className="break-keep">{n}번이 어긋난 곳</span>
             </button>
           ))}
         </div>
       ) : null}
-      {open != null && lures[String(open)] ? <LureScene key={open} choice={open} pairs={lures[String(open)]} trap={traps[String(open)]} size="small" /> : null}
+      {open != null && lures[String(open)] ? <LureScene key={open} reveal={reveal} choice={open} pairs={lures[String(open)]} trap={traps[String(open)]} how={reveal.lureHow[String(open)]} size="small" /> : null}
     </div>
   )
 }
 
-// ── (다) 두 문항이 겹치는 순간 ───────────────────────────────────────
+// ── (다) 두 문항 겹쳐 보기 ───────────────────────────────────────────
 
+type CellKind = 'past' | 'ask' | 'after'
+
+function cellsOf(m: ContrastReveal['maps'][number]): CellKind[] {
+  const first = m.evidence.length ? Math.min(...m.evidence) : m.roles.length
+  return m.roles.map((_, k) => (m.evidence.includes(k) ? 'ask' : k < first ? 'past' : 'after'))
+}
+
+/**
+ * 두 줄을 근거 칸 기준으로 밀어 맞추고(1) 붙인다(2) — 달랐던 것만 이름표(3) · 깨지는 자리 표시(4).
+ * overlaid 가 false 면 나란히 칠해진 두 줄만.
+ */
 export function ContrastOverlay({ data, labels, overlaid }: { data: ContrastReveal; labels: Record<string, string>; overlaid: boolean }) {
   const [A, B] = data.maps
+  const words = data.scene ?? DEFAULT_SCENE_WORDS
+  const [replay, setReplay] = useState(0)
+  const steps = useBeats(overlaid ? 4 : 0, null, replay)
+  const shown = overlaid ? steps : 0
   if (!A || !B) return null
-  const rows = overlaySpine(A.roles, B.roles)
+  const ca = cellsOf(A)
+  const cb = cellsOf(B)
+  const askA = ca.indexOf('ask')
+  const askB = cb.indexOf('ask')
+  const shift = shown >= 1 && askA >= 0 && askB >= 0 ? askA - askB : 0
+  const left = Math.max(0, -shift)
   const marks = data.contrast.marks ?? []
-  const evidenceRole = A.roles[A.evidence[0]] ?? B.roles[B.evidence[0]]
-  const nameOf = (r: string) => data.roleLabels[r] ?? r
+  const frameDiffer = A.frame && B.frame && A.frame !== B.frame
   const nameA = labels[A.itemId] ?? A.itemId
   const nameB = labels[B.itemId] ?? B.itemId
-  const markAt = (item: string, at: number[] | null) => (at ? marks.filter((m) => m.item === item && at.includes(m.at)) : [])
-  const cell = (side: 'a' | 'b', at: number[] | null, map: typeof A, row: (typeof rows)[number]) => {
-    if (!at) return <span className={styles.cell} data-side={side} data-empty="true" aria-hidden="true" />
-    const key = at.some((i) => map.evidence.includes(i))
-    const pins = markAt(map.itemId, at)
-    return (
-      <span className={styles.cell} data-side={side} data-key={key} data-role={row.role}>
-        <span className={`${styles.cellName} break-keep`}>{nameOf(row.role)}</span>
-        <span className={styles.ticks} aria-hidden="true">
-          {at.map((i) => (
-            <span key={i} data-key={map.evidence.includes(i)} />
-          ))}
-        </span>
-        {key && row.role === evidenceRole && map.frame ? <span className={`${styles.frame} break-keep`}>{map.frame}</span> : null}
-        {pins.map((m) => (
-          <span key={`${m.item}-${m.at}`} className={`${styles.pin} break-keep`} data-testid="bundle-break-mark">
-            <span aria-hidden="true">↯</span> {m.note}
-          </span>
-        ))}
-      </span>
-    )
-  }
-  return (
-    <figure className={styles.overlay} data-overlaid={overlaid} data-testid="bundle-overlay" aria-label={`${nameA} 과 ${nameB} 의 문장 역할 겹치기`}>
-      <div className={styles.overlayHead}>
-        <span className="break-keep">{nameA}</span>
-        <span aria-hidden="true" />
-        <span className="break-keep">{nameB}</span>
-      </div>
-      <ol className={styles.spine}>
-        {rows.map((r, i) => {
-          const both = r.a != null && r.b != null
-          const frameSplit = both && r.role === evidenceRole && A.frame && B.frame && A.frame !== B.frame
-          const state = !both ? 'split' : frameSplit ? 'differ' : 'merge'
+  const caption = shown === 0
+    ? `${nameA}, ${nameB}. 두 줄을 나란히 칠했다 — 회색은 ${words.past}, 남색은 ${words.ask}.`
+    : shown === 1
+      ? `${words.ask}을 기준으로 맞춰 본다.`
+      : shown === 2
+        ? `겹치니 뼈대가 같다 — 앞은 ${words.past}, 한 자리가 ${words.ask}.`
+        : shown === 3
+          ? frameDiffer
+            ? `달랐던 것: ${A.frame} 대 ${B.frame}.`
+            : '달랐던 것은 이름표로만 남는다.'
+          : marks.length
+            ? `깨지는 자리: ${marks.map((m) => m.note).join(' · ')}.`
+            : `${data.refrain ?? data.criterion.rule}`
+  const strip = (m: typeof A, cells: CellKind[], side: 'a' | 'b', offset: number) => (
+    <div className={styles.strip} data-side={side}>
+      <div className={`${styles.nm} break-keep`}>{side === 'a' ? nameA : nameB}</div>
+      <div className={styles.cells} style={{ '--shift': offset } as CSSProperties}>
+        {cells.map((c, k) => {
+          const pins = shown >= 4 ? marks.filter((x) => x.item === m.itemId && x.at === k) : []
           return (
-            <li key={i} className={styles.spineRow} data-state={state} aria-label={both ? (frameSplit ? `${nameOf(r.role)} — 두 문항 모두, 다만 ${A.frame} 대 ${B.frame}` : `${nameOf(r.role)} — 두 문항 같음`) : `${nameOf(r.role)} — ${r.a ? nameA : nameB} 에만`}>
-              {cell('a', r.a, A, r)}
-              <span className={styles.seam} aria-hidden="true">{overlaid ? (state === 'merge' ? '' : state === 'differ' ? '≠' : '') : ''}</span>
-              {cell('b', r.b, B, r)}
-            </li>
+            <span key={k} className={styles.cell} data-c={c} data-mark={pins.length > 0} aria-label={`${k + 1}번째 문장 — ${c === 'ask' ? words.ask : c === 'past' ? words.past : '그 뒤'}`}>
+              {/* 틀 이름표와 깨지는 자리가 한 칸에 겹치면 한 이름표로(시안: 「decided 여기선 용건」) */}
+              {c === 'ask' && shown >= 3 && m.frame && !pins.length ? (
+                <span className={`${styles.frameTag} break-keep`} data-pos={side === 'a' ? 'up' : 'down'} data-differ={!!frameDiffer}>
+                  {m.frame}
+                </span>
+              ) : null}
+              {pins.map((x) => (
+                <span key={x.at} className={`${styles.pin} break-keep`} data-pos={side === 'a' ? 'up' : 'down'} data-testid="bundle-break-mark">
+                  <span aria-hidden="true">↯</span> {c === 'ask' && m.frame ? `${m.frame} · ` : ''}
+                  {x.note}
+                </span>
+              ))}
+            </span>
           )
         })}
-      </ol>
-    </figure>
+      </div>
+    </div>
+  )
+  return (
+    <Stage testId="bundle-overlay" data={{ overlaid, beat: shown }} caption={caption} onReplay={overlaid ? () => setReplay((r) => r + 1) : undefined} label={`${nameA} 과 ${nameB} 의 문장 역할 겹치기`}>
+      <div className={styles.ov} data-merged={shown >= 2}>
+        {strip(A, ca, 'a', left)}
+        <div className={styles.mid} aria-hidden="true" />
+        {strip(B, cb, 'b', left + shift)}
+      </div>
+      <div className={styles.legend} aria-hidden="true">
+        <span data-c="past">{words.past}</span>
+        <span data-c="ask">{words.ask}</span>
+        <span data-c="after">그 뒤</span>
+      </div>
+    </Stage>
   )
 }

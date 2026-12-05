@@ -88,6 +88,18 @@ export interface BundleContrast {
   marks?: ContrastMark[]
 }
 
+/**
+ * 장면의 세 색 이름(지시문 6 §1-2) — 뜻은 셋뿐: ask = 근거(남색) · past = 이미 놓인 말(회색) · twist = 바뀐 곳(주황).
+ * 유형마다 관계 낱말로 이름만 바뀐다(빈칸: 틀 / 누적된 말 / 뒤집힌 방향). 정오 색이 아니다.
+ */
+export interface SceneWords {
+  ask: string
+  past: string
+  twist: string
+}
+
+export const DEFAULT_SCENE_WORDS: SceneWords = { ask: '근거', past: '이미 놓인 말', twist: '바뀐 곳' }
+
 export interface BundleDef {
   id: string
   version: number
@@ -106,6 +118,8 @@ export interface BundleDef {
    * 분석본 앵커가 좁은 유형(삽입의 앞 고리 등)을 DB 를 건드리지 않고 묶음 안에서만 넓힌다(지시문 5 §3). 문항 화면 채점은 그대로다.
    */
   acceptEvidence?: Record<string, number[]>
+  /** 장면의 세 색 이름 */
+  scene?: SceneWords
 }
 
 // ── 첫 응답(정답 없음) ───────────────────────────────────────────────
@@ -152,6 +166,8 @@ export interface ItemReveal {
   cue: string
   /** 근거 → 정답 · 오답 어긋남 짝(없으면 빈 목록) */
   pairs: BundlePairs
+  /** 장면의 세 색 이름 */
+  scene: SceneWords
 }
 
 export interface ContrastReveal {
@@ -160,6 +176,9 @@ export interface ContrastReveal {
   roleLabels: Record<string, string>
   /** 두 공부 문항의 역할 지도 — 겹쳐 보기 */
   maps: { itemId: string; roles: string[]; evidence: number[]; frame: string | null }[]
+  scene: SceneWords
+  /** 강의 후렴 — 겹친 뒤 크게 뜬다(없으면 기준 문장) */
+  refrain: string | null
 }
 
 export interface TaskGrade {

@@ -1096,3 +1096,7 @@
 .loopStageButton[aria-pressed='true'] { outline:1px solid var(--bd); outline-offset:-1px; }
 .loopRail li[data-state='skipped'] .loopDot { border-style:dashed; background:transparent; color:var(--t2); }
 .loopRail li[data-state='unavailable'] .loopDot { border-style:dotted; background:transparent; color:var(--t2); }
+
+/* 기출 묶음 판단 — 입력 순서 번호(지시문 6 §1-8) */
+.stepNo { display: inline-grid; place-items: center; width: 22px; height: 22px; margin-right: 6px; border-radius: 50%; background: #16161d; color: #fff; font-size: 12px; font-weight: 700; vertical-align: 1px; }
+.stepNo[data-invert='true'] { background: #fff; color: #16161d; }
