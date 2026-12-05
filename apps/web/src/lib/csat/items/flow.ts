@@ -23,6 +23,11 @@ export interface ItemV1 {
   analysis_version: number
   passage_sha: string
   source_bundle?: string
+  /**
+   * 함정 이름 도장 없음(묶음 BundleDef.noStamp 와 같은 뜻). 분석본 오답에 함정 이름이 없는 문항에만 켠다 —
+   * 화면은 함정 이름을 찍지 않고(stampedTraps), item-check 는 오답 조각의 함정 이름 · 「함정」을 금지한다.
+   */
+  noStamp?: boolean
   note: BundleItemNote & { accept_evidence?: number[] }
   case_line?: { cue: string; evidence: number[]; quotes: string[] }
   lecture?: { spec: string; open?: RawFragment; transform?: RawFragment; lures?: Record<string, { long?: RawFragment; short?: RawFragment }> }
@@ -73,6 +78,7 @@ export function itemFlowDef(flowId: string): BundleDef | null {
     contrast: { same: [], different: [] },
     criterion: { rule: '', condition: '', shortcut: '', breaks: '', fallback: '' },
     acceptEvidence: accept?.length ? { [id]: [...accept] } : undefined,
+    ...(it.noStamp ? { noStamp: true } : {}),
   }
 }
 

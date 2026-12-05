@@ -26,6 +26,8 @@ type Frag = { cues: Short[]; pauses?: { accept: number | number[] }[] }
 type Pair = { from: string; to: string; k: string; kind?: string; keep?: string }
 type ItemEntry = {
   type_id: string
+  /** 함정 이름 도장 없음 — 오답 조각에 함정 이름을 요구하지 않고 금지한다(SCENE_DATA_SPEC §2) */
+  noStamp?: boolean
   analysis_version: number
   passage_sha: string
   note: {
@@ -152,7 +154,16 @@ function analysisEvidence(src: Source): Set<number> {
   return ev
 }
 
-function trapIssues(ko: string, label: string | undefined, typeId: string): string[] {
+function trapIssues(ko: string, label: string | undefined, typeId: string, noStamp = false): string[] {
+  if (noStamp) {
+    // 도장 없는 문항: 분석본에 오답 함정 이름이 없다 — 어떤 함정 이름도, 「함정」이라는 말도 쓰지 않는다
+    const f = flat(ko)
+    const said = [...new Set([...CORE_TRAPS, ...ATLAS.traps.map((t) => t.key)])].filter((n) => f.includes(flat(n)))
+    const out: string[] = []
+    if (said.length) out.push(`도장 없는 문항인데 함정 이름을 말한다: ${said.join(' · ')}`)
+    if (f.includes('함정')) out.push('도장 없는 문항 오답 조각에 「함정」을 쓰지 않는다')
+    return out
+  }
   if (typeId === 'R-GRAMMAR') return flat(ko).includes('함정') ? ['어법 오답에 「함정」 이름을 쓰지 않는다'] : []
   const names = [...new Set([...CORE_TRAPS, ...ATLAS.traps.filter((t) => t.by_type?.[typeId]).map((t) => t.key)])]
   const f = flat(ko)
@@ -320,7 +331,7 @@ for (const [id, it] of Object.entries(file.items)) {
         continue
       }
       const label = (src.choice_analysis ?? []).find((c) => String(c.n) === n)?.trap
-      for (const [kind, f] of [['long', l.long], ['short', l.short]] as const) for (const m of trapIssues(stringsOf(f).join(' '), label, it.type_id)) p.push(`오답 ${n} ${kind}: ${m}`)
+      for (const [kind, f] of [['long', l.long], ['short', l.short]] as const) for (const m of trapIssues(stringsOf(f).join(' '), label, it.type_id, it.noStamp === true)) p.push(`오답 ${n} ${kind}: ${m}`)
     }
     // 6d 길이 · 문장 · 금지 낱말
     const frags: [string, string, Frag][] = [
