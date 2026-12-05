@@ -7,7 +7,7 @@
 | # | 목표 | 결과 | 근거 |
 |---|---|---|---|
 | 1 | 칸 = 「할 수 있는 것」 이름 + 한국 기준선 | **달성** — 진단 결과·레벨 안내·`/curriculum` 단계 카드가 `capability_name_ko` 와 기본·영어유치원 경로를 보인다. V0~V5 경로는 「잠정」. 교과서 기준선(`kr_public_line`)은 학습자 화면에 내지 않는다. | `DiagnosticClient.tsx` · `lib/curriculum/load.ts` · [V_LEVEL_KR_BASELINES](../V_LEVEL_KR_BASELINES.md) |
-| 2 | 읽히는 칸(95%) 하나의 자 | **부분** — 정의 한 곳(`lib/library/readable-level.ts`). 도서 337권 · 글 1,034편(발행 250 + ready 784) · 단어장 15,768세트(배울 칸 P50) 칸 있음. 만화는 대사 텍스트가 없어 계산 불가. 글 약 9.4만 편은 낱말 행이 없어 미계산. | §2 표 |
+| 2 | 읽히는 칸(95%) 하나의 자 | **부분** — 정의 한 곳(`lib/library/readable-level.ts`). 도서 355권(readable_from_v 있음, 2막 판정 정정) · 글 1,034편(발행 250 + ready 784) · 단어장 15,768세트(배울 칸 P50) 칸 있음. 만화는 대사 텍스트가 없어 계산 불가. 글 약 9.4만 편은 낱말 행이 없어 미계산. | §2 표 |
 | 3 | 구간(`audience_band`)·상한 없음·V0 승급 | **달성** — `lib/learner/audience.ts`(+테스트 11) · 진단 판정 `user_v_level_is_diagnosed`(V0 도 진단됨이면 승급·추천) · 구간은 시작 칸과 화면만 정한다. 공개 화면은 「보통 V1~V3」처럼 흔히 서는 칸만 보인다. | `lib/learner/v-level-diagnosed.ts` |
 | 4 | 메뉴·지도 | **달성** — 방문자 막대 다섯 구간 · 학습자 막대 오늘·과정·서재·연습·기록 + 칸 사다리 띠 · `/curriculum`(칸별 실측·준비 상태·글 토막) · `/for/*` 다섯 · `/standards`. | 캡처 §3 |
 | 5 | 어드민 커리큘럼·계정 | **달성** — `/admin/curriculum`(공급 지도·단계 정의·연령 적합성·기준) · `/admin/users`(계정·보호자·동의·학급) · 도서·글·단어장 목록 `?band=` · 학습자 기록 열람 `audit_logs`. | [ADMIN_CONSOLE](../ADMIN_CONSOLE.md) |
