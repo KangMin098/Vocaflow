@@ -27,7 +27,8 @@ function screenOf(basis: Exclude<Basis, 'kice3'>): string {
 describe.each(['g1', 'g2'] as const)('%s 기준 · V2', (basis) => {
   const html = screenOf(basis)
   it('머리 · 지도 · 주 카드가 그려진다', () => {
-    expect(html).toContain('data-testid="goal-hero"')
+    // 기준이 있으면 머리는 길 보드(GoalEvidencePathV2)다 — GoalHeroV2 는 기준 전 · 도달 뒤에만(2026-11-22 머리 교체)
+    expect(html).toContain('data-testid="goal-evidence-path"')
     expect(html).toMatch(/data-testid="map-v2-cell"/)
     expect(html).toContain('data-testid="plan-v2-cards"')
     expect(html).toMatch(/data-testid="plan-v2-card" data-cell=/)

@@ -101,7 +101,7 @@ export function GoalBookDialogV2({
               </span>
               <div>
                 <h2 id={`${id}-title`}>{goalCellName(cell)}</h2>
-                <small>내 약점에서 고르는 교재</small>
+                <small>이 자리를 연습할 교재</small>
               </div>
             </div>
             <div className={s.tabs} role="tablist" aria-label="교재 상세">

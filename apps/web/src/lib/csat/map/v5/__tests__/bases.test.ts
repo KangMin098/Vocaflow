@@ -204,4 +204,18 @@ describe('화면의 한계 표기 · 금지 표현(완료 기준 ④ ⑤)', () =
     const added = [screen, fs.readFileSync(path.resolve(__dirname, '../basis.ts'), 'utf8')].join('\n').replace(/\/\/.*$/gm, '').replace(/\/\*[\s\S]*?\*\//g, '')
     expect(added).not.toMatch(/진단 결과|판정|수준 미달|실력이 (낮|부족)|당신의 등급|확정했|못해요|약점/)
   })
+  it('새 화면 부품(v2 · scene · flow)에도 사람을 평가하는 말 · 지시문 낱말이 없다', () => {
+    // 「판정」은 v2 가 「실력 판정이 아니에요」 같은 부정 고지로 쓰므로 여기서는 보지 않는다
+    const root = path.resolve(__dirname, '../../../../../components/csat/goal')
+    const hits: string[] = []
+    for (const dir of ['v2', 'scene', 'flow']) {
+      for (const f of fs.readdirSync(path.join(root, dir))) {
+        if (!/\.tsx?$/.test(f)) continue
+        const src = fs.readFileSync(path.join(root, dir, f), 'utf8').replace(/\/\/.*$/gm, '').replace(/\/\*[\s\S]*?\*\//g, '').replace(/\{\/\*[\s\S]*?\*\/\}/g, '')
+        const m = src.match(/진단 결과|수준 미달|실력이 (낮|부족)|당신의 등급|확정했|약점|엔진이|필수 자리|여유 판/g)
+        if (m) hits.push(`${dir}/${f}: ${m.join(', ')}`)
+      }
+    }
+    expect(hits).toEqual([])
+  })
 })

@@ -23,7 +23,7 @@ export function GoalJourneyV2({ view }: { view: GoalReachView }) {
   const current = view.stage !== 'ready' ? 0 : view.checkpoints.length || view.reached.cellsMet ? 3 : view.planFrozen ? 2 : 1
   return (
     <ol className={s.journey} aria-label="학습지도 흐름" data-testid="goal-journey">
-      {['목표·시험 결과', '내 오답과 약점', '교재·꼭지 풀이', '지도 복귀·재점검'].map((label, i) => (
+      {['목표·시험 결과', '내 오답과 남은 자리', '교재·꼭지 풀이', '지도 복귀·재점검'].map((label, i) => (
         <li key={label} aria-current={i === current ? 'step' : undefined}>
           <span>{i < current ? <Check size={12} aria-hidden="true" /> : i + 1}</span>
           {label}
