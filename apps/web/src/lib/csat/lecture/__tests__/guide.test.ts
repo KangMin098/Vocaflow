@@ -1,0 +1,91 @@
+// apps/web/src/lib/csat/lecture/__tests__/guide.test.ts
+//
+// 길 강의(학습지도) — 화면에 없는 대상이면 거부 · 문장마다 경계(예상 점수 · 원인 확정 · 효과 우열) · 학습자 값이 없을 때 04 의 대체 문장.
+import { describe, expect, it } from 'vitest'
+
+import { koSentences } from '../speakable'
+import { guideTargetKeys, lectureL3, type L3Values } from '../guide-scripts'
+import { isValidTarget } from '../targets'
+import { GUIDE_BOUNDARY, GUIDE_WORDS, validateGuideLecture } from '../validate'
+import type { GuideLecture } from '../types'
+
+const BASE: L3Values = { stable: 6, missing: 13, cellId: 'blank-3', cellName: '빈칸 · 함축 추론 · 난도 3', sheets: 3, n: 5, correct: 0, short: false, points: 4, recentCorrect: null }
+const PRESENT = (v: L3Values) => ['goal:path', 'goal:rows', `goal:cell:${v.cellId}`, 'goal:points', 'goal:next']
+
+/** 모든 대체 문장 갈래 */
+export const L3_VARIANTS: L3Values[] = [
+  BASE,
+  { ...BASE, missing: 1 },
+  { ...BASE, sheets: 1 },
+  { ...BASE, short: true, n: 2, correct: 2 },
+  { ...BASE, points: null },
+  { ...BASE, recentCorrect: 2 },
+]
+
+export const sentencesOf = (lec: GuideLecture) => lec.cues.flatMap((c) => c.segments.flatMap((g) => koSentences(g.text)))
+
+describe('길 강의 대상 — 기존 해설 대상과 섞이지 않는다', () => {
+  it('guide 키가 있어야만 통과 · 해설 대상 검사는 그대로', () => {
+    const set = { analysis: ['head'], anchor: [], useMap: false, guide: ['goal:path'] }
+    expect(isValidTarget(set, { kind: 'goal', id: 'path' })).toBe(true)
+    expect(isValidTarget(set, { kind: 'goal', id: 'next' })).toBe(false)
+    expect(isValidTarget({ analysis: ['head'], anchor: [], useMap: false }, { kind: 'goal', id: 'path' })).toBe(false)
+    expect(isValidTarget(set, { kind: 'analysis', id: 'head' })).toBe(true)
+  })
+})
+
+describe('L3 — 왜 이 자리가 먼저인가', () => {
+  it('모든 갈래가 검사를 통과 · 100초 안(읽는 속도 어림은 초당 4음절 — 04 의 52초는 5~6음절 어림)', () => {
+    for (const v of L3_VARIANTS) {
+      const r = validateGuideLecture(lectureL3(v), PRESENT(v))
+      expect(r.issues).toEqual([])
+      expect(r.totalSec).toBeLessThanOrEqual(100)
+    }
+  })
+  it('화면에 없는 대상을 가리키면 거부된다(강의 단추를 그리지 않는다)', () => {
+    const v = BASE
+    for (const drop of PRESENT(v)) {
+      const r = validateGuideLecture(lectureL3(v), PRESENT(v).filter((k) => k !== drop))
+      expect(r.ok).toBe(false)
+      expect(r.issues.some((i) => i.code === 'target')).toBe(true)
+    }
+  })
+  it('세 단계를 차례로 가리키고(응답 → 까닭 → 꼭지) 다음 한 걸음에서 끝난다', () => {
+    const keys = lectureL3(BASE).cues.map((c) => `${c.target.kind}:${c.target.id}`)
+    expect(keys).toEqual(['goal:path', 'goal:path', 'goal:cell:blank-3', 'goal:rows', 'goal:points', 'goal:next'])
+    expect(guideTargetKeys(lectureL3(BASE))).toHaveLength(5)
+  })
+  it('채운 · 남은 자리 수는 넘긴 수 그대로(길 그림의 수)', () => {
+    expect(lectureL3(BASE).cues[0].segments[0].text).toBe('길 나왔죠. 채운 자리 6개, 남은 자리 13개.')
+  })
+  it('대체 문장 — 04 §5-3 그대로', () => {
+    const t = (v: L3Values, i: number) => lectureL3(v).cues[i].segments[0].text
+    expect(t({ ...BASE, missing: 1 }, 1)).toContain('한 자리 남았어요.')
+    expect(t({ ...BASE, sheets: 1 }, 3)).toContain('지난 시험에서 이 자리 문제가 5개 나왔는데 0개 맞혔어요.')
+    expect(t({ ...BASE, short: true, n: 2 }, 3)).toContain('아직 문제를 2개밖에 못 봤어요')
+    expect(t({ ...BASE, points: null }, 4)).toContain('시험에서 차지하는 몫이 제일 커')
+    expect(lectureL3({ ...BASE, recentCorrect: 2 }).cues[4].segments[0].text).toContain('최근에는 2개 맞혔어.')
+  })
+})
+
+describe('경계 검사 자체 — 단정 꼴은 잡고 부정 꼴은 놓아준다', () => {
+  const hit = (s: string) => GUIDE_BOUNDARY.filter((b) => b.re.test(s)).map((b) => b.code)
+  it('잡는다', () => {
+    expect(hit('이걸 하면 점수가 오를 거예요.')).toContain('score-promise')
+    expect(hit('등급이 올라요.')).toContain('score-promise')
+    expect(hit('이 선지 때문에 틀렸어요.')).toContain('cause-claim')
+    expect(hit('이 방법이 더 좋아요.')).toContain('effect-rank')
+    expect(hit('이 교재가 효과가 더 커요.')).toContain('effect-rank')
+  })
+  it('놓아준다', () => {
+    expect(hit('4점 오른다는 얘기가 아니에요.')).toEqual([])
+    expect(hit('점수가 오른다는 얘기가 아니에요.')).toEqual([])
+    expect(hit('뭐가 더 좋다고 내가 정해 줄 수 없어요.')).toEqual([])
+  })
+  it('화면 낱말 — 「얘들아」 · 「칸」 · 지시문 낱말', () => {
+    for (const w of ['얘들아', '칸', '엔진', '여유 판', '필수', '묶음']) expect(GUIDE_WORDS.test(`여기 ${w} 봐요`)).toBe(true)
+    const bad = lectureL3(BASE)
+    bad.cues[0].segments[0].text = '근데 얘들아, 길 나왔죠.'
+    expect(validateGuideLecture(bad, PRESENT(BASE)).issues.map((i) => i.code)).toContain('words')
+  })
+})

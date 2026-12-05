@@ -33,7 +33,11 @@ export interface TargetSet {
   useMap: boolean
   /** schema3 — 탐구 데이터 v3 의 실제 항목 id(`v3Targets`). legacy 강의는 쓰지 않는다 */
   v3?: string[]
+  /** 길 강의 — 학습지도 화면에 실제로 그려지는 요소 키(`goal:path` 처럼 kind:id). 해설 강의는 쓰지 않는다 */
+  guide?: string[]
 }
+
+const GUIDE_KINDS = new Set(['goal', 'film', 'sheet', 'lesson', 'check'])
 
 export function lectureTargets(t: TargetInput): TargetSet {
   const answerKnown = t.answer != null && !t.answer_unknown
@@ -60,6 +64,7 @@ export function isValidTarget(set: TargetSet, target: { kind: string; id: string
   if (target.kind === 'analysis') return set.analysis.includes(target.id)
   if (target.kind === 'anchor') return set.anchor.includes(target.id)
   if (target.kind === 'v3') return (set.v3 ?? []).includes(target.id)
+  if (GUIDE_KINDS.has(target.kind)) return (set.guide ?? []).includes(targetKey(target))
   return false
 }
 

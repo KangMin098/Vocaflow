@@ -103,6 +103,43 @@ export interface LectureStep {
   focus?: number[]
 }
 
+// ── 길 강의(학습지도 새 화면) — 문항 해설 강의와 따로다 ─────────────────────────────────────────────
+// 학습지도 화면(길 · 처음 화면 · 응답지 입력 · 꼭지 · 점검 · 필름)의 요소를 가리키는 짧은 강의(L0~L7).
+// 문항 해설 강의의 큐 수 · 길이 · 「여러분」 규칙은 맞지 않으므로 검사도 따로 한다(validate.validateGuideLecture).
+// 역할은 기존 8종 중 넷만 쓴다(06 묶음 6-1).
+
+export type GuideTargetKind = 'goal' | 'film' | 'sheet' | 'lesson' | 'check'
+/** id 예: goal:path · goal:cell:<자리> · goal:rows · goal:points · goal:next · film:scene:3 · sheet:guess · lesson:done · check:options */
+export interface GuideTarget {
+  kind: GuideTargetKind
+  id: string
+}
+export type GuideRole = 'intro' | 'strategy' | 'evidence' | 'wrapup'
+export const GUIDE_ROLES: readonly GuideRole[] = ['intro', 'strategy', 'evidence', 'wrapup']
+
+export interface GuideCue {
+  id: string
+  order: number
+  target: GuideTarget
+  role: GuideRole
+  segments: LectureSegment[]
+  est_sec: number
+  pause_after_ms: number
+}
+
+export interface GuideLecture {
+  /** L0 · L1 … · 유형 강의는 `L5:<유형>` */
+  id: string
+  /** 강의 단추 글(글자 링크) */
+  title: string
+  /** 후렴 — 편마다 같은 줄 */
+  refrain: string
+  /** 끝 행동의 이름 — 마지막 큐가 가리키는 곳의 단추 */
+  action: string
+  cues: GuideCue[]
+  total_sec_est: number
+}
+
 // ── schema3 — v3 일곱 장면 강의(docs/csat-learner/v3/CSAT_REASONING_DATA_V3.md §6) ─────────────────────────────
 // 기존 `Lecture`(schemaVersion 없음 = legacy schema1)는 그대로다 — ROLE_ORDER · 8~14큐 · 역할 타깃 규칙을 전역 교체하지 않는다.
 // schema3 은 장면(scene) 순서가 뼈대다: 장면은 아래 순서로 단조 증가하고(데이터 없는 장면은 생략), 장면 안 역할은 표대로만.

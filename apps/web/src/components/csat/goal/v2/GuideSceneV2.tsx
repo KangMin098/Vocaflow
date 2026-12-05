@@ -17,6 +17,7 @@ import { guideSceneDataOf, sceneRowsOf, SCENE_ROWS } from '../scene/scene-data'
 import type { GuideSceneData, SceneCell } from '../scene/types'
 import { textWidth } from '../scene/layout'
 import { openSheetInput } from './sheetEntry'
+import type { L3Values } from '@/lib/csat/lecture/guide-scripts'
 import s from './guide-scene.module.css'
 
 const textWidthOf = (t: string) => textWidth(t, 13)
@@ -104,6 +105,27 @@ export function GuideSceneV2({ view, goal, bank, sheets, onBook, onSelect }: {
     setStage(st)
     void to(st, st === 2 ? DUR.book : DUR.back)
   }
+  // 길 강의(L3)가 자리 카드의 세 단계를 차례로 가리킨다 — 강의 큐에 맞춰 카드를 연다(누른 것과 같은 동작 · 화면은 굴리지 않는다)
+  const pendingStep = useRef<CardStep | null>(null)
+  const lectureRef = useRef<(key: string) => void>(() => {})
+  lectureRef.current = (key: string) => {
+    const first = data.missing[0]?.id
+    if (!first) return
+    const want: CardStep | null = key === 'goal:rows' ? 1 : key === 'goal:points' ? 2 : key === 'goal:next' ? 3 : null
+    if (key === 'goal:path' && selected) { choose(selected); return }
+    if (want === null) return
+    if (want === 3 && selected !== first) return
+    if (selected !== first) { choose(first); if (want > 1) pendingStep.current = want; return }
+    if (step !== want) go(want)
+  }
+  useEffect(() => {
+    if (pendingStep.current && selected) { const n = pendingStep.current; pendingStep.current = null; go(n) }
+  }, [selected]) // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => {
+    const on = (e: Event) => lectureRef.current((e as CustomEvent<string>).detail)
+    window.addEventListener(GUIDE_CUE_EVENT, on)
+    return () => window.removeEventListener(GUIDE_CUE_EVENT, on)
+  }, [])
   const onKey = (e: KeyboardEvent<HTMLElement>) => {
     if (e.key !== 'Escape' || !selected) return
     e.preventDefault()
@@ -153,7 +175,7 @@ export function GuideSceneV2({ view, goal, bank, sheets, onBook, onSelect }: {
           {shownStep === 3 && sel.book && <button type="button" className={s.secondary} onClick={() => onBook(sel.id as CellId)} data-testid="scene-book-open">교재 · 꼭지 보기</button>}
         </div>
       )}
-      <div ref={wrap} className={s.canvas}>
+      <div ref={wrap} className={s.canvas} data-lecture-target="goal:path goal:rows">
         <GuideScene data={shownData} width={width} selected={selected} p={p} title={label} />
         {stableSpan && stable.length > 0 && (
           <button type="button" className={s.groupLabel} style={{ left: stableSpan.x, top: roadBottom }} aria-expanded={stableOpen}
@@ -164,7 +186,7 @@ export function GuideSceneV2({ view, goal, bank, sheets, onBook, onSelect }: {
         )}
         {/* ② 까닭 — 열린 자리의 줄 안(① 응답이 있던 자리)에 놓는다. 길은 움직이지 않는다(검수 묶음3 ④) */}
         {sel && shownStep === 2 && layout.frame && (
-          <div className={s.reasonBox} style={{ top: layout.frame.y + 56, height: Math.max(0, layout.frame.h - 60) }} data-testid="scene-reason-box">
+          <div className={s.reasonBox} data-lecture-target="goal:points" style={{ top: layout.frame.y + 56, height: Math.max(0, layout.frame.h - 60) }} data-testid="scene-reason-box">
             <ul className={s.bars} data-testid="scene-reason" aria-label="같은 등급 단계 자리의 회당 배점">
               {reasonShown.shown.map((r) => {
                 const max = Math.max(1, ...reasonShown.shown.map((x) => x.points))
@@ -187,7 +209,7 @@ export function GuideSceneV2({ view, goal, bank, sheets, onBook, onSelect }: {
           const isOpen = selected === h.id
           const rank = data.missing.indexOf(c)
           return (
-            <button key={h.id} id={`scene-cell-${h.id}`} type="button" className={s.hit} aria-expanded={isOpen}
+            <button key={h.id} id={`scene-cell-${h.id}`} type="button" className={s.hit} aria-expanded={isOpen} data-lecture-target={`goal:cell:${h.id}`}
               style={{ left: h.box.x, top: h.box.y, width: h.box.w, height: h.box.h }}
               onClick={() => choose(h.id)}>
               {rank < SCENE_ROWS && !isOpen && <span className={s.rank} aria-hidden="true" data-testid="scene-rank">{rank + 1}</span>}
@@ -236,6 +258,32 @@ export function GuideSceneV2({ view, goal, bank, sheets, onBook, onSelect }: {
     </section>
   )
 }
+
+/**
+ * 길 강의 L3 의 학습자 값 · 이 화면에 그려지는 대상 키 — 길 그림과 같은 자료(guideSceneDataOf)에서 읽는다.
+ * 강의가 틀린 말을 하게 되는 경우는 null(강의를 내지 않는다): 남은 자리가 없음 · 오늘 걸음의 자리와 길의 1번이 다름 ·
+ * 1번 자리가 같은 단계의 정할 수 있는 자리 중 배점이 가장 큰 자리가 아님(「제일 커」가 거짓이 된다).
+ */
+export function l3Of(view: GoalReachView, goal: GoalView | null, bank: BankView | null, sheets: EvidenceSheet[], todayCell: string | null): { values: L3Values; present: string[] } | null {
+  const data = guideSceneDataOf(view, goal, bank, sheets)
+  const c = data.missing[0]
+  if (!c || (todayCell && todayCell !== c.id)) return null
+  const bars = reasonBarsOf(view, c.id, data.missing)
+  const own = bars.find((b) => b.cell === c.id)
+  const top = bars.filter((b) => b.short === 0)[0]
+  if (!own || own.short !== 0 || !top || top.points !== own.points) return null
+  const marks = c.sheets.map((x) => ({ k: x.marks.filter(Boolean).length, n: x.marks.length }))
+  const [p, q] = marks.slice(-2)
+  const recent = marks.length >= 2 && p.n && q.n && q.k / q.n > p.k / p.n ? q.k : null
+  const stable = goalEvidenceOf(view, goal, bank, sheets).stable.length
+  return {
+    values: { stable, missing: data.missing.length, cellId: c.id, cellName: c.name, sheets: c.sheets.length, n: c.n, correct: c.correct, short: c.short !== undefined && c.short !== 0, points: own.points || null, recentCorrect: recent },
+    present: ['goal:path', 'goal:rows', `goal:cell:${c.id}`, 'goal:points', 'goal:next'],
+  }
+}
+
+/** 길 강의 큐 알림 — detail = 대상 키(`goal:rows` …). 재생기 쪽(GoalEvidencePathV2)이 보낸다 */
+export const GUIDE_CUE_EVENT = 'vf:guide-cue'
 
 export interface ReasonBar { cell: string; name: string; points: number; short: number | 'none' }
 

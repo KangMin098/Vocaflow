@@ -11,7 +11,9 @@ import { parseCell, taskOf } from '@/lib/csat/map/v5/definition'
 import { statusOf } from '@/lib/csat/map/v5/cells'
 import { goalEvidenceOf, type EvidenceSheet } from '@/lib/csat/map/v5/goal-evidence'
 import { GoalEvidenceGraph } from './GoalEvidenceGraph'
-import { GuideSceneV2 } from './GuideSceneV2'
+import { GUIDE_CUE_EVENT, GuideSceneV2, l3Of } from './GuideSceneV2'
+import { GuideLecturePlayer } from '../../lecture/GuideLecturePlayer'
+import { lectureL3 } from '@/lib/csat/lecture/guide-scripts'
 import { GoalFlow } from '../flow/GoalFlow'
 import { useNavV3 } from '../../nav/CsatNav'
 import { goalFlowDataOf } from '../flow/flow-data'
@@ -43,9 +45,12 @@ export function GoalEvidencePathV2({view,goal,bank,sheets=[],onBook}:{view:GoalR
   // 길 탭 — 머리 한 줄 · 다음 한 걸음(자막 + 채운 단추 하나) · 길 · 목적지 표식(06 묶음 3 · 04 §4-2 (나)). 분석 3열 · 바닥 결정은 자리 카드와 점검 탭으로 옮겼다
   if(ready&&m.matches){
     const step=todayStepOf(view,bank?.week??null,m.road.firstCell,(c)=>{const pc=parseCell(c as CellId);return pc?taskOf(pc.task).name:c})
+    // 길 강의 L3 — 다음 한 걸음 옆 글자 단추(새 화면 · 메뉴 v3 의 길 그림일 때만). 값이 강의를 틀리게 만들면 내지 않는다
+    const l3v=navV3?l3Of(view,goal,bank,sheets,m.road.firstCell):null
+    const l3=l3v?{lecture:lectureL3(l3v.values),present:l3v.present}:null
     return <section className={s.board} data-testid="goal-evidence-path" data-route={m.route} data-layout="today" aria-labelledby="evidence-path-h">
       {head}
-      <div className={s.todayStep} data-testid="today-step" data-key={step.key}><p>{plainText(step.says)}</p><a className={s.primary} href={step.href} data-testid="today-step-go">{step.cta}</a></div>
+      <div className={s.todayStep} data-testid="today-step" data-key={step.key} data-lecture-target="goal:next"><p>{plainText(step.says)}</p><span className="inline-flex flex-wrap items-center gap-3">{l3&&<GuideLecturePlayer lecture={l3.lecture} present={l3.present} onCue={(c)=>window.dispatchEvent(new CustomEvent(GUIDE_CUE_EVENT,{detail:`${c.target.kind}:${c.target.id}`}))} testid="lecture-l3"/>}<a className={s.primary} href={step.href} data-testid="today-step-go">{step.cta}</a></span></div>
       {flow&&!navV3?<GoalFlow data={flow} evidenceOpen={why} onEvidence={()=>setWhy(v=>!v)} onOpenLesson={flow.book?()=>onBook(flow.cells[flow.first].id as CellId):undefined}/>:<GuideSceneV2 view={view} goal={goal} bank={bank} sheets={sheets} onBook={onBook} onSelect={setSelected}/>}
       {m.road.gate.total?<p className={s.boundary} data-testid="evidence-destination">{goal?.targetGrade?`${goal.targetGrade}등급 `:''}도달 조건 · <span title="도달을 확인할 때 꼭 보는 자리예요" aria-label="도달을 확인할 때 꼭 보는 자리">◆</span> 자리 <span data-testid="evidence-gate">{m.road.gate.stable}/{m.road.gate.total}</span> · 시험 등급 {view.reached.scoreMet===true?'충족':'아직'}</p>:<p className={s.boundary} data-testid="evidence-gate-none">도달 조건은 목표 등급을 정하면 보여요.</p>}
     </section>
