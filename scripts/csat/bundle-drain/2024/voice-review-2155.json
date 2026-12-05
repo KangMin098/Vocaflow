@@ -1,0 +1,14 @@
+{
+  "reviewed_sha": "e5bcdb875",
+  "sampled": ["2024#19", "2024#22", "2024#29", "2024#33", "2024#38", "2024#44"],
+  "scores": {"2024#19": 15, "2024#22": 13, "2024#29": 15, "2024#33": 10, "2024#38": 10, "2024#44": 15},
+  "mean": 13.0,
+  "min": 10,
+  "causes": {
+    "c1": 51,
+    "c2": 0,
+    "c3": 13
+  },
+  "pass": false,
+  "problems": "c1: 51 of 112 lure 'short' fragments end on a '<trap name>. <one line>' frame (e.g. #18 '주체 역전. …' '어휘 함정. …' '무관. …' '범위 과소. …'); heuristic count. c2: no open puts 「여러분,」 at the head of sentence 2, but 28/28 opens still contain 여러분 in the open hook (position varies), so it is a near-uniform exam-wide habit. c3: opens/open pauses name the evidence marker, spot or answer direction in about 13 items: #18 (동사 뒤 목적어), #20 (「아직 절반」 / pause 'must 가 붙은 문장'), #22 (아쉬운 말투 자리), #23 (두 이득을 견주는 문장), #24 (중간 질문), #31 (빈칸 다음 문장), #32 (pause While…in fact → 이로운 쪽), #33 (very mixed + 'What is' 다음 문장), #34 (she 한 사람 + 글 끝 문장), #36 (these), #37 (them 여럿), #38 (Yes 인정 뒤엔 반박), #43 ((B)는 목적지에 닿은 뒤). #33 and #38 are capped at 10 for open leaks. Fact checks against input.json were not run in depth; scores rest on the delivery bars and the leak scan."
+}
