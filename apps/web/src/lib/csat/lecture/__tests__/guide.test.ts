@@ -4,7 +4,7 @@
 import { describe, expect, it } from 'vitest'
 
 import { koSentences } from '../speakable'
-import { guideTargetKeys, lectureL1, lectureL2, lectureL3, lectureL4, lectureL5, lectureL7, type L3Values } from '../guide-scripts'
+import { guideTargetKeys, lectureL1, lectureL2, lectureL3, lectureL0, lectureL4, lectureL5, lectureL7, type L3Values } from '../guide-scripts'
 import { judgmentRoute } from '@/components/csat/goal/v2/judgment-routes'
 import { isValidTarget } from '../targets'
 import { GUIDE_BOUNDARY, GUIDE_WORDS, validateGuideLecture } from '../validate'
@@ -106,6 +106,15 @@ describe('L4 — 풀었는데 왜 그대로인가', () => {
   })
   it('확인 줄이 없으면(자리를 못 찾음) 거부', () => {
     expect(validateGuideLecture(lectureL4(null), P.filter((k) => k !== 'goal:cell-checks')).ok).toBe(false)
+  })
+})
+
+describe('L0 — 필름 내레이션 자막 큐', () => {
+  it('8장면 · 통과 · 얘들아 없음 · 장면이 하나라도 없으면 거부', () => {
+    const P = [1, 2, 3, 4, 5, 6, 7, 8].map((n) => `film:scene:${n}`)
+    expect(validateGuideLecture(lectureL0(), P).issues).toEqual([])
+    expect(lectureL0().cues).toHaveLength(8)
+    expect(validateGuideLecture(lectureL0(), P.slice(1)).ok).toBe(false)
   })
 })
 
