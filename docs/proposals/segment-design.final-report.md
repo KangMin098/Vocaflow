@@ -43,9 +43,9 @@ DB(검수 세션 적용 · `schema_migrations` 미등록): `20261205220000` · `
 ## 3. 화면 캡처
 
 - 4차 반영 후(1440 · 375, `/curriculum`·`/for/*` 다섯·`/`, 14장, 가로 넘침 0 · 「초안」 0 · 「범위 밖」 0):
-  `C:\Users\kille\AppData\Local\Temp\claude\409945cbfe235030\71ea5eef-6302-4a97-9d43-f3c7318987ac\scratchpad\shots2\`
+  `docs/proposals/segment-shots/act1-final/`
 - 단계 카드 토막(5차): V5~V10 각 46~58낱말 · 커버리지 94~96% · 새 낱말 밑줄 2개 — 같은 폴더 `curriculum-V6-card-desk.png`.
-- 첫 구현 캡처: 같은 상위의 `shots\`.
+- 첫 구현 캡처: `docs/proposals/segment-shots/act1-first/`.
 
 (스크래치 경로는 세션 임시 폴더다 — 보존이 필요하면 옮긴다.)
 
