@@ -1,8 +1,8 @@
 // apps/web/src/lib/learner/__tests__/placementBank.test.ts
-import { describe, expect, it } from 'vitest'
+import { regularStems, describe, expect, it } from 'vitest'
 
 import type { PlacementItem } from '../placement'
-import {
+import { regularStems,
   UNSUITABLE_ALL,
   UNSUITABLE_MINOR,
   filterPlacementItems,
@@ -83,5 +83,16 @@ describe('문항 거르기', () => {
     // relation 가족이 둘(relationship · relation)이고 다른 가족 하나 — 가운데 끼워 넣는다
     expect(fam(v4[0]!)).not.toBe(fam(v4[1]!))
     expect(fam(v4[1]!)).not.toBe(fam(v4[2]!))
+  })
+})
+
+describe('regularStems — 세 글자 -ed 낱말', () => {
+  it('bed · red 는 be · re 의 굴절로 보지 않는다(8막 점검)', () => {
+    expect(regularStems('bed')).toEqual([])
+    expect(regularStems('red')).toEqual([])
+  })
+  it('네 글자 이상 -ed 는 여전히 뿌리를 낸다', () => {
+    expect(regularStems('used')).toContain('use')
+    expect(regularStems('canned')).toContain('can')
   })
 })

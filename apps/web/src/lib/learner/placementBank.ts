@@ -61,7 +61,8 @@ export function regularStems(word: string): string[] {
   if (w.endsWith('es')) push(w.slice(0, -2))
   if (w.endsWith('s') && !w.endsWith('ss') && !w.endsWith('us') && !w.endsWith('is')) push(w.slice(0, -1))
   if (w.endsWith('ied')) push(w.slice(0, -3) + 'y')
-  if (w.endsWith('ed')) {
+  // 세 글자 낱말(bed · red · fed)은 -ed 굴절로 보지 않는다 — 뿌리가 한 글자라 be·re 로 잘못 묶였다(8막 점검).
+  if (w.endsWith('ed') && w.length >= 4) {
     const s = w.slice(0, -2)
     push(s)
     push(s + 'e')
