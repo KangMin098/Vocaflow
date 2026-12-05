@@ -1,13 +1,21 @@
 -- supabase/migrations/20261205210000_curriculum_rungs_can_do_readiness.sql
--- 지시함 ①-9 — curriculum_rungs 9행(V0~V8)의 can_do 를 영역별(듣기·말하기·읽기·쓰기·어휘) 3줄로,
+-- 지시함 ①-9 — curriculum_rungs 9행(V0~V8)에 영역별(듣기·말하기·읽기·쓰기·어휘) 3줄을 새 컬럼 can_do_by_area 로 더하고,
+-- (2차 판정: can_do 는 배열 CHECK 제약이 있어 그대로 둔다 — 추가형)
 -- readiness_thresholds 에 준비 상태 초안값을 더한다. is_draft 는 true 유지.
--- 영향: curriculum_rungs 9행 UPDATE(이 표를 읽는 화면·함수 0개 — 2026-12-05). 스키마 변경 없음.
+-- 영향: 컬럼 1개 추가 + curriculum_rungs 9행 UPDATE(이 표를 읽는 화면·함수 0개 — 2026-12-05). 스키마 변경 없음.
 -- readiness: 읽히는 도서 10권 · 발행 글 30편 · 단어장 5개 이상 = 열림, 일부 = 부분 열림, 0 = 준비 중.
 --            기존 키 known_words_min 은 보존(jsonb || 로 키만 더한다).
--- 복구: 아래 「복구」 — 이전 can_do 는 칸마다 두 줄 배열이었다(값은 20261205130003 마이그레이션 원문).
+-- 복구: 파일 끝.
+
+alter table public.curriculum_rungs add column if not exists can_do_by_area jsonb;
+alter table public.curriculum_rungs drop constraint if exists curriculum_rungs_can_do_by_area_shape;
+alter table public.curriculum_rungs add constraint curriculum_rungs_can_do_by_area_shape
+  check (can_do_by_area is null or (jsonb_typeof(can_do_by_area) = 'object'
+    and can_do_by_area ?& array['listening','speaking','reading','writing','vocabulary']));
+comment on column public.curriculum_rungs.can_do_by_area is '영역별 할 수 있는 것 {listening,speaking,reading,writing,vocabulary: text[]} — 초안. can_do(배열 요약)와 나란히';
 
 update public.curriculum_rungs r set
-  can_do = x.can_do,
+  can_do_by_area = x.can_do,
   readiness_thresholds = coalesce(r.readiness_thresholds, '{}'::jsonb)
     || '{"readable_books_min":10,"published_articles_min":30,"word_sets_min":5,"rule":"all_min=open, any>0=partial, none=preparing"}'::jsonb,
   draft_note = coalesce(r.draft_note || ' / ', '') || '2026-12-05 영역별 can_do 초안(검수 전)'
@@ -69,7 +77,7 @@ from (values
 ) as x(level, can_do)
 where r.level = x.level;
 
--- 복구(can_do 를 이전 두 줄 배열로 · readiness 새 키 제거):
+-- 복구(새 컬럼·readiness 새 키 제거 · can_do 는 바뀌지 않았다):
+-- alter table public.curriculum_rungs drop constraint if exists curriculum_rungs_can_do_by_area_shape, drop column if exists can_do_by_area;
 -- update public.curriculum_rungs set readiness_thresholds = readiness_thresholds
 --   - 'readable_books_min' - 'published_articles_min' - 'word_sets_min' - 'rule';
--- can_do 이전 값은 20261205130003_s6_d3_curriculum_rungs_level_events.sql 의 INSERT 값으로 되돌린다.

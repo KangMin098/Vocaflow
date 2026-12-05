@@ -96,6 +96,16 @@ lint·typecheck·건드린 파일 테스트, 문서(`docs/DB_SCHEMA.md`·`ROUTES
 
 이번에 하지 않는 것: 입장·배치 진단(`/start`), 보호자·동의 화면과 가입 흐름, 구간별 과정 화면 본체, 설명 영상 7편, 대량 판정(연령대·소싱 추정 본 작업).
 
+## §0-2 2차 판정 (검수 세션 · 2026-12-05 12:45) — 아래 세 가지를 지금 하던 항목 다음에 먼저 처리
+
+사용자가 12:37 에 두 SQL 적용을 승인했고, 검수 세션이 개발 DB 에 직접 실행했다.
+
+1. **`20261205220000_segment_supply_age_band_audit.sql` — 적용됨**(검수 세션이 `execute_sql` 로 원문 그대로 실행, `schema_migrations` 에는 등록 안 됨). 다시 적용하지 않는다. 등록만 필요하면 본문 재실행 없이 버전 행만 맞춘다. 실측: 단어장 16,046 중 15,768 에 칸 채움 · `dictionary_exam_frequency` 33,001행(표제어 12,262 · 출현 578,476) · `curriculum_supply()` 동작 확인.
+2. **`20261205210000_curriculum_rungs_can_do_readiness.sql` — 실패, 미적용.** `curriculum_rungs_can_do_array` 체크 제약(can_do 는 배열) 위반. 고친다: `can_do`(배열)는 그대로 두고 영역별 내용은 새 컬럼 `can_do_by_area jsonb`(객체, 키 listening·speaking·reading·writing·vocabulary)로 옮긴다 — 추가형 원칙. `readiness_thresholds` 키 추가와 `draft_note` 는 그대로. SQL 을 고쳐 다시 올리고 진행 기록에 「승인 대기」로 적는다(검수 세션이 확인 후 적용).
+3. **단어장 칸 자(P75)가 쓸 수 없는 분포를 낸다.** `set_v_level` 분포: V1 6 · V2 21 · V3 6 · V4 16 · V5 28 · V6 71 · V7 338 · V8 883 · **V9 9,449 · V10 4,447** · V11 503 · 없음 278. 도서 라벨(P75)이 책을 실제보다 높게 찍던 것과 같은 문제다. 지시 ②에서 학습자 화면·추천·공급 지도에 쓰는 칸은 P75 가 아니라 **「배울 칸」= 묶음 단어의 가운데값(P50)** 으로 하고, 함께 **학습자 칸 기준 새 단어 비율**(내 칸보다 높은 단어 %)을 보여 준다. `set_v_level` 은 지우지 않고 새 컬럼 `set_learn_v`(P50)를 더해 `curriculum_supply()` 의 단어장 줄과 서가·추천이 이것을 쓰게 한다. 두 자의 분포를 나란히 재서 진행 기록에 남긴다. P50 도 V9 이상에 80% 넘게 몰리면 멈추지 말고 원인(shared_words.v_level 자체가 높게 매겨짐 등)을 표로 적고 다음 항목으로 간다.
+
+1차 판정(§0)의 「auto_promote 가 V0 를 막는다」는 낡은 내용이었다(①-1 기록대로 D2 에서 이미 교체) — 확인함.
+
 ## 진행 기록
 
 - 2026-12-05 1차(검수 판정 위 §0): DB 기초 적용, 커밋 「feat(db): 학습자 구간 기초 — 읽히는 칸·구간 필드·커리큘럼 표·레벨 이름」.
@@ -110,3 +120,8 @@ lint·typecheck·건드린 파일 테스트, 문서(`docs/DB_SCHEMA.md`·`ROUTES
 - 2026-12-05 ②-1·2·③-1·6·7·④-1·2·⑦-4 DB: SQL `20261205220000_segment_supply_age_band_audit.sql` 작성(새 컬럼·표·함수만, 기출 토큰 61.4만 · 고유 22,496 중 18,120 표제어 환원 확인) — **적용은 승인 대기**.
 - 2026-12-05 ④-4: `lib/dict/card-fields.ts` + 테스트 4개, 커밋 e8ff627af.
 - 2026-12-05 ④-5: `docs/proposals/v0-fill.report.md` — 빈도 상위 V1 은 기능어라 부적합, 그림 주제 102어 중 V1~V2 84어를 V0 후보로. 영향 상한 shared_words 1,974행·단어장 59·도서 360·글 1,034.
+- 2026-12-05 ⑤: 커밋 f73f32305 — 학습자 다섯 칸·구간별 stages·미취학 세 칸·/play·/phonics·/reading-lab·/track 「준비 중」·LadderRibbon·방문자 구간 띠·MobileTabBar·ROUTES. 「다음 칸까지 남은 것」은 근거 데이터가 없어 생략. `link-graph-ratchet` 은 /curriculum·/for/* 가 들어올 때까지 실패(⑥ 진행 중).
+- 2026-12-05 ⑦-2: 커밋 ce144aabc — /admin/users 계정 목록(?band=·검색) + guardians·consents·classes 읽기 전용, 도움말.
+- 2026-12-05 ①-10: 커밋 cab29460e — packages/types 재생성(관리 API · 표 154→340), tsc 오류 수 전후 동일.
+- 2026-12-05 §0-2-2: `20261205210000` 수정 — can_do 는 그대로, 새 컬럼 `can_do_by_area`(객체 · 다섯 키 CHECK). sha256 29347bcde25cffcdaca2ae26f64a1d8c863b9696bf7c156864077e46b4710242. **승인 대기**(검수 세션 적용).
+- 2026-12-05 §0-2-3: 새 SQL `20261205230000_word_set_learn_v.sql` — set_learn_v(P50)·set_v_hist(칸별 수)·트리거·curriculum_supply 단어장 줄 교체. sha256 16c6a432adb589460247abe0bde42a8b0296c5ef1d5d639786fcb1fef151988f. **승인 대기**. 두 자 분포(읽기 실측, 백필 CTE 와 일치): P75 V1 6·V2 21·V3 6·V4 16·V5 28·V6 71·V7 338·V8 883·V9 9,449·V10 4,447·V11 503·없음 278 / P50 V1 25·V2 18·V3 18·V4 14·V5 103·V6 401·V7 1,993·V8 4,119·V9 8,648·V10 375·V11 54. P50 의 V9+ 57.6%(<80%) → 원인표 생략. 서가·추천 코드는 적용 뒤 set_learn_v 로 옮긴다.
