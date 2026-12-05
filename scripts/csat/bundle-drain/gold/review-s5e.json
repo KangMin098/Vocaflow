@@ -1,0 +1,12 @@
+{
+  "2026#24": {"fact_errors": [], "leaks": [], "content": 70, "delivery": 17, "verdict": "pass",
+    "notes": "However 문장(risks, 한정 유지)·저울 문장(potential financial gain) 위치 맞음. 함정 4개 모두 지문 문장과 대응 정확(4번 인과 순서: 사회 변화→새 문화→새 체험 정확). 1번 선지의 Unexpected(지문에 없음) 근거는 다루지 않아 감점. 단일 지문이라 누설 해당 없음."},
+  "2026#42": {"fact_errors": [], "leaks": [], "content": 72, "delivery": 17, "verdict": "pass",
+    "notes": "Without 조건→likely 귀결 정확, 근거 문장 7·8 위치 맞음. (a) 이유(실물 증거 단절), (b) frozen 대조, (c) some modern writers 주체, (d) 앞 문장 자료 목록 모두 정확. 1번 trap의 '실물 옷은 긴 시간 동안 끊겨 있대요'는 '증거가 끊김 없이 이어지지 않는다'의 다소 느슨한 바꿔 말하기이나 오류 수준 아님."},
+  "2026#43": {"fact_errors": [], "leaks": [], "content": 72, "delivery": 17, "verdict": "pass",
+    "notes": "(A)-(D)-(C)-(B) 고리 셋(promised to talk / can I choose the first book·Yes / the book Mia had chosen) 정확. 함정 1~4가 각 선지 배열과 정확히 대응. 'After some persuasion', '이미 고른 책' 언급은 자기 순서 판정에 필요한 공유 사건 인용이라 기준상 누설 아님. 44의 사서 지시나 45의 '처음부터 환영' 결론은 말하지 않음."},
+  "2026#44": {"fact_errors": [], "leaks": [], "content": 73, "delivery": 18, "verdict": "pass",
+    "notes": "(c) her = 사서, 근거 문장 23·24 정확. (a) Sam 발화 속 she=Mia, (b) his daughter=Mia, (d) No, Dad 화자 Mia, (e) 앞 문장 reluctantly agreed 주어 Mia 모두 정확. 5번 함정에서 Mia reluctantly agreed 인용은 (e) 주어 연속 판정에 필요한 공유 문장이라 누설 아님(45 정답 결론 '처음부터 환영 아님'은 말하지 않음)."},
+  "2026#45": {"fact_errors": [], "leaks": [], "content": 70, "delivery": 16, "verdict": "pass",
+    "notes": "⑤ 근거 immediately shook her head(25)·reluctantly agreed(31) 정확, '처음부터' 시점 성분 바뀜 판정 맞음. ①~④ 근거 문장(Julia was concerned, the book Mia had chosen, nearly an hour, I like mysteries / Julia의 mystery는 감상) 모두 정확. 1번 함정의 'Sam도 딸이 멀어진다고 말한다'와 2번의 '사서가 책을 건넸다'는 자기 선지 판정에 필요한 공유 사건이며 44 정답(사서 지시) 결론은 말하지 않음. 2번 short가 4줄로 같은 말을 되풀이해 전달 감점."}
+}
