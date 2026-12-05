@@ -12,7 +12,21 @@ const line = (exam, id) => {
   const t = src(exam).items.find((i) => i.id === id).takeaway
   return `${t.core} ${t.method}`
 }
-function emit(exam, items) {
+// 화법 하한(item-check ①~⑥) — 문항마다 손으로 쓴 말을 붙인다: open 앞 · transform 끝 cue 의 유형 한 줄 앞 · 오답 긴 판 하나의 끝 cue
+function applyVoice(items, voice = require('./voice.cjs')) {
+  for (const [id, v] of Object.entries(voice)) {
+    if (!items[id]) continue
+    const L = items[id].lecture
+    L.open.cues[0].s.splice(0, 1, ...v.open) // 첫 속말 문장을 화법 하한 말로 바꾼다
+    const last = L.transform.cues[L.transform.cues.length - 1].s
+    last.splice(last.length - 1, 0, ...v.tr)
+    const [n, ...extra] = v.lure
+    const lc = L.lures[n].long.cues
+    lc[lc.length - 1].s.push(...extra)
+  }
+}
+function emit(exam, items, voice) {
+  applyVoice(items, voice)
   const bind = Object.fromEntries(src(exam).items.map((i) => [i.id, i]))
   const out = { exam, spec: 'item-v1', items: {} }
   for (const [id, it] of Object.entries(items)) {

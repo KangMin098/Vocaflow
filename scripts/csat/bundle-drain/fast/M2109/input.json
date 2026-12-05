@@ -1,0 +1,496 @@
+{
+  "name": "../bundle-drain/fast/M2109",
+  "items": [
+    {
+      "id": "M2109#25",
+      "type_id": "R-CHART",
+      "gold": true,
+      "bind": {
+        "analysis_id": "52fdafe1-1438-4519-b6a3-b38eee974465",
+        "version": 4,
+        "passage_sha": "c9795d50259f"
+      },
+      "takeaway": {
+        "core": "선지는 도표 값을 비교 · 순위로 말한다.",
+        "method": "범주와 단위를 확인하고 직접 계산한다."
+      },
+      "stem": "다음 표의 내용과 일치하지 않는 것은?",
+      "sentences": [
+        {
+          "k": 0,
+          "text": "Top 7 Asia-Pacific Destinations (2018) International Average Overnight Spend Rank Destination Arrivals per Day (million) (USD) 1 Bangkok 22.8 $184 2 Singapore 14.7 $272 3 Kuala Lumpur 13.8 $142 4 Tokyo 12.9 $196 5 Seoul 11.3 $155 6 Osaka 10.1 $223 7 Phuket 9.9 $247 The table above shows the top seven destination cities in the Asia-Pacific region in 2018 by international overnight arrivals, with additional information on the average spend per day in those cities."
+        },
+        {
+          "k": 1,
+          "text": "① Bangkok was the top destination in the Asia-Pacific region with 22.8 million international overnight arrivals, immediately followed by Singapore with 14.7 million international overnight arrivals."
+        },
+        {
+          "k": 2,
+          "text": "② Kuala Lumpur was ranked in third place based on the number of international overnight arrivals, and the average spend per day in this city was more than $150."
+        },
+        {
+          "k": 3,
+          "text": "③ Tokyo was ranked in fourth place for the number of international overnight arrivals, and the average spend per day in this city was $196."
+        },
+        {
+          "k": 4,
+          "text": "④ The number of international overnight arrivals in Seoul was larger than that of Osaka."
+        },
+        {
+          "k": 5,
+          "text": "⑤ Phuket was the only city where the number of international overnight arrivals was less than 10 million, and the average spend per day in this city was $247."
+        }
+      ],
+      "choices": [
+        "Bangkok was the top destination in the Asia-Pacific region with 22.8 million international overnight arrivals, immediately followed by Singapore with 14.7 million international overnight arrivals.",
+        "Kuala Lumpur was ranked in third place based on the number of international overnight arrivals, and the average spend per day in this city was more than $150.",
+        "Tokyo was ranked in fourth place for the number of international overnight arrivals, and the average spend per day in this city was $196.",
+        "The number of international overnight arrivals in Seoul was larger than that of Osaka.",
+        "Phuket was the only city where the number of international overnight arrivals was less than 10 million, and the average spend per day in this city was $247."
+      ],
+      "answer": 2,
+      "locus": {
+        "sentence_index": [
+          1,
+          3
+        ],
+        "quote": "3 Kuala Lumpur 13.8 $142",
+        "reasoning": "표의 Kuala Lumpur 행은 순위 3, 도착자 13.8(million), 평균 지출 $142 다. [3] 의 'more than $150' 은 이 행의 $142 와 비교해야 하는데 142 < 150 이므로 뒤쪽 주장이 거짓이다."
+      },
+      "design_intent": "Kuala Lumpur 행은 순위 3위 · 13.8 은 맞지만 Average Spend per Day 가 $142 로 $150 에 못 미친다. 출제자는 [3] 앞부분에 참인 순위 주장을 두고 뒤에 금액 경계 주장을 붙여, 앞 절만 확인하고 넘어가는지를 가른다. 바로 아래 Seoul 이 $155 로 $150 을 넘어 이웃 행 값과 섞으면 참으로 보인다.",
+      "choice_analysis": [
+        {
+          "n": 2,
+          "verdict": "correct",
+          "why_correct": "'Kuala Lumpur was ranked in third place' 는 표의 Rank 3 와 맞지만, 'the average spend per day in this city was more than $150' 은 같은 행의 '$142' 와 어긋난다. 142 는 150 보다 8 작으므로 more than 이 아니라 less than 이다.",
+          "confirmed_at": {
+            "note": "원본 표 확인 — 202109_영어영역_문제지.pdf 4쪽, 읽은 값(도착 million / USD): Bangkok 22.8/$184, Singapore 14.7/$272, Kuala Lumpur 13.8/$142, Tokyo 12.9/$196, Seoul 11.3/$155, Osaka 10.1/$223, Phuket 9.9/$247",
+            "sentence_index": [
+              1,
+              3
+            ]
+          }
+        },
+        {
+          "n": 1,
+          "verdict": "distractor",
+          "how_to_reject": "[2] 는 1위 Bangkok 22.8 과 바로 다음 2위 Singapore 14.7 을 말한다. 표의 1 · 2 행 도착자 수와 순서가 그대로 맞는 진술이다."
+        },
+        {
+          "n": 3,
+          "verdict": "distractor",
+          "how_to_reject": "[4] 는 Tokyo 행(Rank 4, 12.9, $196)과 대응한다. fourth place 와 $196 둘 다 표와 같아 맞는 진술이다."
+        },
+        {
+          "n": 4,
+          "verdict": "distractor",
+          "how_to_reject": "[5] 는 Seoul 11.3 과 Osaka 10.1 의 도착자 수 비교다. 11.3 > 10.1 이므로 larger 가 맞다. 평균 지출은 Osaka($223)가 더 크지만 이 선지는 도착자 수만 묻는다."
+        },
+        {
+          "n": 5,
+          "verdict": "distractor",
+          "how_to_reject": "[6] 의 the only city 는 도착자 수 열 일곱 값 중 10 미만이 하나뿐인지 묻는다. Osaka 10.1 은 10 이상이고 Phuket 9.9 만 10 미만이며, Phuket 의 지출 $247 도 표와 같아 맞는 진술이다."
+        }
+      ]
+    },
+    {
+      "id": "M2109#26",
+      "type_id": "R-FACT",
+      "gold": true,
+      "bind": {
+        "analysis_id": "9c90ee56-9ae4-4ffd-ab05-f65cd554d93e",
+        "version": 4,
+        "passage_sha": "ccb77ec4ea25"
+      },
+      "takeaway": {
+        "core": "선지는 지문 진술의 한 성분을 바꾼다.",
+        "method": "주체 · 대상 · 행동 · 때를 하나씩 맞댄다."
+      },
+      "stem": "Marc Isambard Brunel에 관한 다음 글의 내용과 일치하지 않는 것은?",
+      "sentences": [
+        {
+          "k": 0,
+          "text": "Marc Isambard Brunel (1769—1849) is best known for the design and construction of the Thames Tunnel."
+        },
+        {
+          "k": 1,
+          "text": "Originally born in France, Brunel escaped to the United States during the French Revolution."
+        },
+        {
+          "k": 2,
+          "text": "He later moved to London."
+        },
+        {
+          "k": 3,
+          "text": "When the Napoleonic Wars were at their height, he invented machines for making boots."
+        },
+        {
+          "k": 4,
+          "text": "During the Napoleonic Wars, Brunel’s factory supplied British troops with boots."
+        },
+        {
+          "k": 5,
+          "text": "After the Wars ended, however, the government stopped buying his boots and he went out of business."
+        },
+        {
+          "k": 6,
+          "text": "A few years later, Brunel was imprisoned for several months because of his debt."
+        },
+        {
+          "k": 7,
+          "text": "At that time, London was very much divided by the River Thames and needed more ways for people and goods to move across it."
+        },
+        {
+          "k": 8,
+          "text": "In 1825, Brunel designed a tunnel under the river."
+        },
+        {
+          "k": 9,
+          "text": "The Thames Tunnel officially opened on 25 March 1843, and Brunel, despite being in ill health, attended the opening ceremony."
+        }
+      ],
+      "choices": [
+        "프랑스 혁명 중에 미국으로 달아났다.",
+        "부츠를 만드는 기계를 발명하였다.",
+        "그의 공장은 영국 군대에 부츠를 공급한 적이 있다.",
+        "빚 때문에 감옥에 수감되었다.",
+        "Thames Tunnel 개통식에 아파서 참석하지 못했다."
+      ],
+      "answer": 5,
+      "locus": {
+        "sentence_index": [
+          10
+        ],
+        "quote": "The Thames Tunnel officially opened on 25 March 1843, and Brunel, despite being in ill health, attended the opening ceremony.",
+        "reasoning": "[10]은 despite 로 병중이었음에도 개통식에 참석했다(attended)고 쓴다. 선지는 아파서 참석하지 못했다고 하므로 주절 술어가 반대다."
+      },
+      "design_intent": "[10]의 ill health 는 선지에 「아파서」로 살리고, 양보(despite)를 이유로 바꿔 주절 attended 의 극성을 「참석하지 못했다」로 뒤집었다. 아팠다는 사실이 맞으니 결과도 맞다고 넘기는지 가르는 설계다.",
+      "choice_analysis": [
+        {
+          "n": 1,
+          "verdict": "distractor",
+          "confirmed_at": {
+            "sentence_index": [
+              2
+            ]
+          },
+          "how_to_reject": "[2] 'escaped to the United States during the French Revolution' 이 '프랑스 혁명 중에 미국으로 달아났다' 와 시점·장소까지 대응한다. 맞는 진술이라 답이 아니다."
+        },
+        {
+          "n": 2,
+          "verdict": "distractor",
+          "confirmed_at": {
+            "sentence_index": [
+              4
+            ]
+          },
+          "how_to_reject": "[4] 'he invented machines for making boots' 가 '부츠를 만드는 기계를 발명하였다' 와 대응한다. 일치하므로 답이 아니다."
+        },
+        {
+          "n": 3,
+          "verdict": "distractor",
+          "confirmed_at": {
+            "sentence_index": [
+              5,
+              6
+            ]
+          },
+          "how_to_reject": "[5] 'Brunel’s factory supplied British troops with boots' 가 '그의 공장은 영국 군대에 부츠를 공급한 적이 있다' 와 대응한다. [6]의 공급 중단은 전쟁 뒤의 일이라 '공급한 적이 있다' 를 부정하지 않는다. 맞아서 답이 아니다."
+        },
+        {
+          "n": 4,
+          "verdict": "distractor",
+          "confirmed_at": {
+            "sentence_index": [
+              7
+            ]
+          },
+          "how_to_reject": "[7] 'Brunel was imprisoned for several months because of his debt' 가 '빚 때문에 감옥에 수감되었다' 와 원인까지 대응한다. 맞는 진술이라 답이 아니다."
+        },
+        {
+          "n": 5,
+          "verdict": "correct",
+          "why_correct": "[10]의 'despite being in ill health' 는 선지의 '아파서' 와 사실은 같지만, 주절 'attended the opening ceremony' 는 선지의 '개통식에 … 참석하지 못했다' 와 반대다. 양보 관계가 이유 관계로 바뀌며 술어 극성이 뒤집혔다.",
+          "confirmed_at": {
+            "note": "[10] 한 문장에서 바뀐 성분이 확정된다",
+            "sentence_index": [
+              10
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "M2109#27",
+      "type_id": "R-NOTICE",
+      "gold": true,
+      "bind": {
+        "analysis_id": "34efcb08-a28c-4ef0-82de-14d8ab1524b1",
+        "version": 4,
+        "passage_sha": "f71d294af8d0"
+      },
+      "takeaway": {
+        "core": "안내문은 대상 · 조건 · 숫자로 이뤄진다.",
+        "method": "선지 항목을 안내문 항목에 하나씩 맞댄다."
+      },
+      "stem": "Springfield Science Invention Contest에 관한 다음 안내문의 내용과 일치하지 않는 것은?",
+      "sentences": [
+        {
+          "k": 0,
+          "text": "Springfield Science Invention Contest Springfield High School invites all students to participate in the Springfield Science Invention Contest."
+        },
+        {
+          "k": 1,
+          "text": "In this annual contest, you have the opportunity to invent a useful object and show your creativity!"
+        },
+        {
+          "k": 2,
+          "text": "Details ∙ Judging criteria are creativity and usefulness of the invention. ∙ Participants must enter in teams of four and can only join one team. ∙ Submission is limited to one invention per team."
+        },
+        {
+          "k": 3,
+          "text": "Prizes ∙ 1st Place ― $50 gift certificate ∙ 2nd Place ― $30 gift certificate ∙ 3rd Place ― $10 gift certificate Note ∙ Inventions must be submitted to the science lab by October 1, 2020."
+        },
+        {
+          "k": 4,
+          "text": "For more information, visit www.hsspringfield.edu."
+        }
+      ],
+      "choices": [
+        "매년 개최되는 대회이다.",
+        "심사 기준은 발명품의 창의성과 유용성이다.",
+        "발명품은 한 팀당 두 개까지 제출할 수 있다.",
+        "1등은 50달러 상품권을 받는다.",
+        "발명품은 과학 실험실로 제출해야 한다."
+      ],
+      "answer": 3,
+      "locus": {
+        "sentence_index": [
+          3
+        ],
+        "quote": "Submission is limited to one invention per team.",
+        "reasoning": "limited to one 이 팀당 제출 수를 하나로 제한한다. 선지 ③의 「두 개까지」는 상한이 다르다."
+      },
+      "design_intent": "Details 셋째 항목 Submission is limited to one invention per team 에서 「한 팀당」「제출」은 선지에 그대로 두고 수량만 one→두 개로 바꿨다. 바로 앞 항목의 teams of four 숫자가 수량 대조를 흐리게 놓여 있다.",
+      "choice_analysis": [
+        {
+          "n": 1,
+          "verdict": "distractor",
+          "how_to_reject": "2번 문장 In this annual contest 의 annual 이 「매년 개최되는」과 대응한다. 맞는 진술이다."
+        },
+        {
+          "n": 2,
+          "verdict": "distractor",
+          "how_to_reject": "3번 문장 Judging criteria are creativity and usefulness of the invention 이 심사 기준 두 가지를 선지와 같이 준다."
+        },
+        {
+          "n": 3,
+          "verdict": "correct",
+          "why_correct": "근거의 'limited to one invention' 이 선지 「두 개까지」와 수량이 다르고, 'per team' 은 「한 팀당」과, 'Submission' 은 「제출할 수 있다」와 대응한다. 바뀐 성분은 상한 수량 하나다.",
+          "confirmed_at": {
+            "note": "3번 문장 Details 셋째 항목. 둘째 항목의 four 는 팀 인원이라 제출 수와 무관하다.",
+            "sentence_index": [
+              3
+            ]
+          }
+        },
+        {
+          "n": 4,
+          "verdict": "distractor",
+          "how_to_reject": "4번 문장 Prizes 1st Place ― $50 gift certificate 가 「1등은 50달러 상품권」과 일치한다."
+        },
+        {
+          "n": 5,
+          "verdict": "distractor",
+          "how_to_reject": "4번 문장 Note Inventions must be submitted to the science lab 의 science lab 이 제출 장소 「과학 실험실」과 대응한다. 날짜(by October 1, 2020)는 선지가 묻지 않는다."
+        }
+      ]
+    },
+    {
+      "id": "M2109#45",
+      "type_id": "X-FACT",
+      "gold": true,
+      "bind": {
+        "analysis_id": "596c17c8-2011-4761-b0a7-525ccd345d9c",
+        "version": 4,
+        "passage_sha": "2df5d5ff4478"
+      },
+      "takeaway": {
+        "core": "선지는 지문 진술의 한 성분을 바꾼다.",
+        "method": "주체 · 대상 · 행동 · 때를 하나씩 맞댄다."
+      },
+      "stem": "윗글에 관한 내용으로 적절하지 않은 것은?",
+      "sentences": [
+        {
+          "k": 0,
+          "text": "(A) The children arrived at sunrise at their grandmother’s house."
+        },
+        {
+          "k": 1,
+          "text": "They always gathered at this time of year to assist with her corn harvest."
+        },
+        {
+          "k": 2,
+          "text": "In return, their grandmother would reward them with a present and by cooking a delicious feast."
+        },
+        {
+          "k": 3,
+          "text": "The children were all in great spirits."
+        },
+        {
+          "k": 4,
+          "text": "But not Sally."
+        },
+        {
+          "k": 5,
+          "text": "She disliked working in the corn field as she hated the heat and the dust."
+        },
+        {
+          "k": 6,
+          "text": "(a) She sat silently as the others took a sack each and then sang their way to the field."
+        },
+        {
+          "k": 7,
+          "text": "(B) Sally just wanted to get her present and leave the field because she was starting to get hot and feel irritated."
+        },
+        {
+          "k": 8,
+          "text": "(b) She had only filled her sack twice, but the others were now taking their third sacks to the granary."
+        },
+        {
+          "k": 9,
+          "text": "Sally sighed heavily."
+        },
+        {
+          "k": 10,
+          "text": "Then an idea struck her."
+        },
+        {
+          "k": 11,
+          "text": "To make the sack lighter and speed things up, she quickly filled her last sack with corn stalks."
+        },
+        {
+          "k": 12,
+          "text": "Sally reached the granary first, and her grandmother asked (c) her to put aside the final load and write her name on it."
+        },
+        {
+          "k": 13,
+          "text": "(C) They reached the field and started to work happily."
+        },
+        {
+          "k": 14,
+          "text": "Soon after, Sally joined them with her sack."
+        },
+        {
+          "k": 15,
+          "text": "Around mid-morning, their grandmother came with ice-cold lemonade and peach pie."
+        },
+        {
+          "k": 16,
+          "text": "After finishing, the children continued working until the sun was high and their sacks were bursting."
+        },
+        {
+          "k": 17,
+          "text": "Each child had to make three trips to the granary."
+        },
+        {
+          "k": 18,
+          "text": "Grandmother was impressed by their efforts and (d) she wanted to give them presents accordingly."
+        },
+        {
+          "k": 19,
+          "text": "(D) Grandmother asked the other children to do the same thing."
+        },
+        {
+          "k": 20,
+          "text": "Then, all of the children enjoyed their grandmother’s delicious lunch."
+        },
+        {
+          "k": 21,
+          "text": "“I am so pleased with your work,” she told them after lunch."
+        },
+        {
+          "k": 22,
+          "text": "“This year, you can all take home your final load as a present!”"
+        },
+        {
+          "k": 23,
+          "text": "The children cheered for joy, gladly thanked her, and lifted their sacks to take home."
+        },
+        {
+          "k": 24,
+          "text": "Sally was terribly disappointed."
+        },
+        {
+          "k": 25,
+          "text": "There was nothing but useless corn stalks in (e) her sack."
+        },
+        {
+          "k": 26,
+          "text": "She then made the long walk home, pretending that she was carrying a heavy load."
+        }
+      ],
+      "choices": [
+        "아이들은 할머니의 옥수수 수확을 돕기 위해 모였다.",
+        "Sally는 덥고 짜증나서 옥수수 밭을 떠나고 싶었다.",
+        "아이들은 각자 세 번씩 옥수수가 담긴 자루를 곡물창고로 날라야 했다.",
+        "할머니는 아이들에게 맛있는 점심을 제공했다.",
+        "Sally는 옥수수가 담긴 무거운 자루를 가지고 집으로 갔다."
+      ],
+      "answer": 5,
+      "locus": {
+        "sentence_index": [
+          12,
+          26,
+          27
+        ],
+        "quote": "She then made the long walk home, pretending that she was carrying a heavy load.",
+        "reasoning": "[12]에서 Sally는 마지막 자루를 corn stalks 로 채웠고, [26]에서 그 자루에는 쓸모없는 옥수숫대뿐이었다. [27]의 pretending 은 무거운 짐을 든 「척」이므로 실제로는 무겁지 않았다. 집에 가져간 것은 옥수수가 든 무거운 자루가 아니다."
+      },
+      "design_intent": "선지 ⑤는 [26]~[27]에서 두 성분을 바꿨다. 자루 안은 corn 이 아니라 useless corn stalks 였고, 무거움은 실제가 아니라 pretending(무거운 척)이었다. [24]에서 다른 아이들이 옥수수 자루를 들고 가고 [27]에 heavy load 라는 표현이 그대로 나와, pretending 과 [12]의 corn stalks 를 놓치면 참으로 읽히도록 짜였다.",
+      "choice_analysis": [
+        {
+          "n": 1,
+          "trap": "",
+          "verdict": "distractor",
+          "why_tempting": "",
+          "how_to_reject": "(A) 단락 [2] 'They always gathered at this time of year to assist with her corn harvest.' 와 대응한다. gathered → 모였다, assist with her corn harvest → 할머니의 옥수수 수확을 돕기 위해로 참 진술이다."
+        },
+        {
+          "n": 2,
+          "trap": "",
+          "verdict": "distractor",
+          "why_tempting": "",
+          "how_to_reject": "(B) 단락 [8] 'Sally just wanted to get her present and leave the field because she was starting to get hot and feel irritated.' 와 대응한다. hot and ... irritated → 덥고 짜증나서, leave the field → 밭을 떠나고 싶었다로 참 진술이다."
+        },
+        {
+          "n": 3,
+          "trap": "",
+          "verdict": "distractor",
+          "why_tempting": "",
+          "how_to_reject": "(C) 단락 [18] 'Each child had to make three trips to the granary.' 와 대응한다. Each child → 각자, three trips → 세 번씩, granary → 곡물창고로 참 진술이다."
+        },
+        {
+          "n": 4,
+          "trap": "",
+          "verdict": "distractor",
+          "why_tempting": "",
+          "how_to_reject": "(D) 단락 [21] 'all of the children enjoyed their grandmother’s delicious lunch' 와 대응한다. 할머니가 차린 delicious lunch 를 아이들이 먹었으므로 맛있는 점심을 제공했다는 참 진술이다."
+        },
+        {
+          "n": 5,
+          "verdict": "correct",
+          "why_correct": "근거 [27]의 'pretending that she was carrying a heavy load' 는 선지의 「무거운 자루를 가지고 집으로 갔다」와 대응하지만, pretending(척)이 선지에서 실제 무게로 바뀌었고, [26] 'nothing but useless corn stalks' 의 자루 내용이 선지에서 「옥수수가 담긴」으로 바뀌었다.",
+          "confirmed_at": {
+            "note": "원장 결함 해소: ①~④에 붙어 있던 어휘 함정·부분 사실 등 trap 라벨을 모두 지우고 대응 위치로 참임을 서술했다.",
+            "sentence_index": [
+              12,
+              26,
+              27
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

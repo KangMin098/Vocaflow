@@ -1,0 +1,285 @@
+{
+  "name": "../bundle-drain/fast/M2309",
+  "items": [
+    {
+      "id": "M2309#26",
+      "type_id": "R-FACT",
+      "gold": true,
+      "bind": {
+        "analysis_id": "1db20ef8-94bd-458c-80ff-aa184f33f697",
+        "version": 4,
+        "passage_sha": "62e1fd7371f5"
+      },
+      "takeaway": {
+        "core": "선지는 지문 진술의 한 성분을 바꾼다.",
+        "method": "주체 · 대상 · 행동 · 때를 하나씩 맞댄다."
+      },
+      "stem": "Leon Festinger에 관한 다음 글의 내용과 일치하지 않는 것은?",
+      "sentences": [
+        {
+          "k": 0,
+          "text": "Leon Festinger was an American social psychologist."
+        },
+        {
+          "k": 1,
+          "text": "He was born in New York City in 1919 to a Russian immigrant family."
+        },
+        {
+          "k": 2,
+          "text": "As a graduate student at the University of Iowa, Festinger was influenced by Kurt Lewin, a leading social psychologist."
+        },
+        {
+          "k": 3,
+          "text": "After graduating from there, he became a professor at the Massachusetts Institute of Technology in 1945."
+        },
+        {
+          "k": 4,
+          "text": "He later moved to Stanford University, where he continued his work in social psychology."
+        },
+        {
+          "k": 5,
+          "text": "His theory of social comparison earned him a good reputation."
+        },
+        {
+          "k": 6,
+          "text": "Festinger actively participated in international scholarly cooperation."
+        },
+        {
+          "k": 7,
+          "text": "In the late 1970s, he turned his interest to the field of history."
+        },
+        {
+          "k": 8,
+          "text": "He was one of the most cited psychologists of the twentieth century."
+        },
+        {
+          "k": 9,
+          "text": "Festinger’s theories still play an important role in psychology today."
+        }
+      ],
+      "choices": [
+        "러시아인 이민자 가정에서 태어났다.",
+        "사회 심리학자 Kurt Lewin에게 영향을 받았다.",
+        "Stanford University에서 사회 심리학 연구를 중단했다.",
+        "국제 학술 협력에 활발하게 참여했다.",
+        "1970년대 후반에 역사 분야로 관심을 돌렸다."
+      ],
+      "answer": 3,
+      "locus": {
+        "sentence_index": [
+          5
+        ],
+        "quote": "He later moved to Stanford University, where he continued his work in social psychology.",
+        "reasoning": "관계절 where he continued his work in social psychology 가 스탠퍼드에서 연구를 이어 갔다고 적는다. 중단했다는 진술은 이 동사와 정반대다."
+      },
+      "design_intent": "5번 문장 He later moved to Stanford University, where he continued his work in social psychology 에서 지속 동사를 관계절 안에 두었다. 선지 ③은 장소와 분야는 글자 그대로 옮기고 동사만 '중단'으로 바꿨다. 기관 이름과 분야만 짝짓는 학생이 걸린다.",
+      "choice_analysis": [
+        {
+          "n": 1,
+          "verdict": "distractor",
+          "how_to_reject": "2번 문장 He was born in New York City in 1919 to a Russian immigrant family 가 '러시아인 이민자 가정에서 태어났다'와 대응한다. 맞는 진술이므로 답이 아니다."
+        },
+        {
+          "n": 2,
+          "verdict": "distractor",
+          "how_to_reject": "3번 문장 Festinger was influenced by Kurt Lewin, a leading social psychologist 가 수동태로 Lewin 에게서 영향을 받았다고 적어 선지와 방향까지 맞는다. 일치 진술이라 답에서 빠진다."
+        },
+        {
+          "n": 3,
+          "verdict": "correct",
+          "why_correct": "선지 ③의 '중단했다' 가 5번 문장 관계절의 'continued' 를 뒤집은 성분이다. Stanford University 와 social psychology ↔ 사회 심리학은 그대로다.",
+          "confirmed_at": {
+            "note": "where 가 Stanford University 를 받아 관계절의 장소를 정한다",
+            "sentence_index": [
+              5
+            ]
+          }
+        },
+        {
+          "n": 4,
+          "verdict": "distractor",
+          "how_to_reject": "7번 문장 Festinger actively participated in international scholarly cooperation 이 '국제 학술 협력에 활발하게 참여했다'와 그대로 대응한다. 사실과 맞으므로 답이 아니다."
+        },
+        {
+          "n": 5,
+          "verdict": "distractor",
+          "how_to_reject": "8번 문장 In the late 1970s, he turned his interest to the field of history 가 시기와 분야를 선지와 같게 적었다. 맞는 진술이므로 답이 아니다."
+        }
+      ]
+    },
+    {
+      "id": "M2309#27",
+      "type_id": "R-NOTICE",
+      "gold": true,
+      "bind": {
+        "analysis_id": "fc37b60a-e7d7-4c24-a2a1-ebe3ee41b643",
+        "version": 4,
+        "passage_sha": "1d9e9ae99c2c"
+      },
+      "takeaway": {
+        "core": "안내문은 대상 · 조건 · 숫자로 이뤄진다.",
+        "method": "선지 항목을 안내문 항목에 하나씩 맞댄다."
+      },
+      "stem": "2022 K-Tea Culture Program에 관한 다음 안내문의 내용과 일치하지 않는 것은?",
+      "sentences": [
+        {
+          "k": 0,
+          "text": "2022 K-Tea Culture Program Evergreen Tea Society invites you to the second annual K-Tea Culture Program!"
+        },
+        {
+          "k": 1,
+          "text": "Come and enjoy a refreshing cup of tea and learn about traditional Korean tea culture."
+        },
+        {
+          "k": 2,
+          "text": "Program Includes: 1) Watching a short video about the history of Korean tea culture 2) Observing a demonstration of a traditional Korean tea-ceremony (dado) 3) Participating in the ceremony yourself 4) Tasting a selection of teas along with cookies When: Saturday, September 24, 3:00 p.m.—5:00 p.m."
+        },
+        {
+          "k": 3,
+          "text": "Where: Evergreen Culture Center Participation Fee: $20 per person (traditional teacup included) Reservations should be made online (www.egtsociety.or.kr) at least one day before your visit."
+        }
+      ],
+      "choices": [
+        "한국의 차 문화 역사에 관한 영상을 시청한다.",
+        "한국 전통 다도 시연을 본다.",
+        "쿠키와 함께 차를 맛본다.",
+        "참가비에는 전통 찻잔이 포함되어 있다.",
+        "예약은 방문 일주일 전까지 해야 한다."
+      ],
+      "answer": 5,
+      "locus": {
+        "sentence_index": [
+          4
+        ],
+        "quote": "Reservations should be made online (www.egtsociety.or.kr) at least one day before your visit.",
+        "reasoning": "[4]가 예약 기한을 방문 최소 하루 전으로 정하므로 일주일 전까지라는 진술은 기간에서 어긋난다."
+      },
+      "design_intent": "마지막 줄의 예약 기한 'at least one day before your visit'을 선지 ⑤가 「방문 일주일 전까지」로 기간만 바꿨다. 예약·방문 전이라는 틀은 그대로라 기간 단위(day/week)를 확인해야 걸러진다. 프로그램 구성 1)~4)와 참가비 괄호는 ①~④에 그대로 옮겨 참으로 두었다.",
+      "choice_analysis": [
+        {
+          "n": 1,
+          "verdict": "distractor",
+          "how_to_reject": "[3] 'Watching a short video about the history of Korean tea culture'가 '한국의 차 문화 역사에 관한 영상을 시청'과 대응해 참이므로 답이 아니다."
+        },
+        {
+          "n": 2,
+          "verdict": "distractor",
+          "how_to_reject": "[3] 'Observing a demonstration of a traditional Korean tea-ceremony (dado)'가 '한국 전통 다도 시연을 본다'와 대응해 참이므로 답이 아니다."
+        },
+        {
+          "n": 3,
+          "verdict": "distractor",
+          "how_to_reject": "[3] 'Tasting a selection of teas along with cookies'가 '쿠키와 함께 차를 맛본다'와 대응해 참이므로 답이 아니다."
+        },
+        {
+          "n": 4,
+          "verdict": "distractor",
+          "how_to_reject": "[4] 'Participation Fee: $20 per person (traditional teacup included)'의 괄호가 '참가비에는 전통 찻잔이 포함'과 대응해 참이므로 답이 아니다."
+        },
+        {
+          "n": 5,
+          "verdict": "correct",
+          "why_correct": "선지 ⑤의 '예약은 방문 … 전까지'는 'Reservations … before your visit'와 같지만 '일주일'이 'one day'와 다르다 — 바뀐 성분은 기한의 길이다.",
+          "confirmed_at": {
+            "note": "마지막 줄(4번 문장)에서 확정.",
+            "sentence_index": [
+              4
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "M2309#30",
+      "type_id": "R-VOCAB",
+      "gold": true,
+      "bind": {
+        "analysis_id": "6086cac5-0f9a-46e4-a13a-b2d2287695ff",
+        "version": 4,
+        "passage_sha": "ae85b1bb3a79"
+      },
+      "takeaway": {
+        "core": "문맥이 낱말이 가야 할 방향을 정한다.",
+        "method": "밑줄 낱말을 반대말로 바꿔 읽어 본다."
+      },
+      "stem": "다음 글의 밑줄 친 부분 중, 문맥상 낱말의 쓰임이 적절하지 않은 것은?",
+      "sentences": [
+        {
+          "k": 0,
+          "text": "Although the wonders of modern technology have provided people with opportunities beyond the wildest dreams of our ancestors, the good, as usual, is weakened by a downside."
+        },
+        {
+          "k": 1,
+          "text": "One of those downsides is that anyone who so chooses can pick up the virtual megaphone that is the Internet and put in their two cents on any of an infinite number of topics, regardless of their ① qualifications."
+        },
+        {
+          "k": 2,
+          "text": "After all, on the Internet, there are no regulations ② preventing a kindergarten teacher from offering medical advice or a physician from suggesting ways to safely make structural changes to your home."
+        },
+        {
+          "k": 3,
+          "text": "As a result, misinformation gets disseminated as information, and it is not always easy to ③ differentiate the two."
+        },
+        {
+          "k": 4,
+          "text": "This can be particularly frustrating for scientists, who spend their lives learning how to understand the intricacies of the world around them, only to have their work summarily ④ challenged by people whose experience with the topic can be measured in minutes."
+        },
+        {
+          "k": 5,
+          "text": "This frustration is then ⑤ diminished by the fact that, to the general public, both the scientist and the challenger are awarded equal credibility."
+        }
+      ],
+      "choices": [
+        "qualifications. After all, on the Internet, there are no regulations",
+        "preventing a kindergarten teacher from offering medical advice or a physician from suggesting ways to safely make structural changes to your home. As a result, misinformation gets disseminated as information, and it is not always easy to",
+        "differentiate the two. This can be particularly frustrating for scientists, who spend their lives learning how to understand the intricacies of the world around them, only to have their work summarily",
+        "challenged by people whose experience with the topic can be measured in minutes. This frustration is then",
+        "diminished by the fact that, to the general public, both the scientist and the challenger are awarded equal credibility. * put in one’s two cents: 의견을 말하다 ** disseminate: 퍼뜨리다 *** intricacy: 복잡성 5"
+      ],
+      "answer": 5,
+      "locus": {
+        "sentence_index": [
+          5,
+          6
+        ],
+        "quote": "to the general public, both the scientist and the challenger are awarded equal credibility",
+        "reasoning": "5번 문장은 평생 연구한 과학자의 작업이 몇 분 경험한 사람에게 도전받는 좌절을 말한다. 6번의 by the fact that 뒤 사실은 대중이 그 둘을 같은 신뢰도로 대한다는 것이므로, 전문성이 인정받지 못하는 상황이 더해져 좌절은 커져야(heightened) 한다."
+      },
+      "design_intent": "1~4번이 인터넷에서 자격과 무관하게 누구나 의견을 내 오정보가 퍼진다고 하고, 5번이 과학자의 좌절로 좁힌다. 6번은 then 으로 좌절이 한 단계 더해지는 장면인데 diminished 를 넣었다. 과학자 입장에서 비전문가와 같은 신뢰를 받는 것은 좌절을 키우는(heightened) 사실이다.",
+      "choice_analysis": [
+        {
+          "n": 1,
+          "verdict": "distractor",
+          "how_to_reject": "2번 문장의 anyone who so chooses 와 regardless of 는 「누구든 자격과 상관없이」라는 뜻을 만든다. 3번의 유치원 교사가 의료 조언을 하는 예도 자격(qualifications)을 따지지 않는 상황이라 맞다."
+        },
+        {
+          "n": 2,
+          "verdict": "distractor",
+          "how_to_reject": "3번 문장은 After all 로 2번을 뒷받침한다. 누구나 의견을 낼 수 있는 이유가 그것을 막는(preventing) 규제가 없기 때문이라 맞다."
+        },
+        {
+          "n": 3,
+          "verdict": "distractor",
+          "how_to_reject": "4번 문장은 As a result 로 오정보가 정보처럼 퍼진다고 하고, not always easy to 로 그 둘(the two)을 구별하기(differentiate) 어렵다고 잇는다. 정보와 오정보가 섞인 결과라 맞다."
+        },
+        {
+          "n": 4,
+          "verdict": "distractor",
+          "how_to_reject": "5번 문장의 only to 는 「결국 ~당하고 만다」는 실망스러운 결과를 이끈다. 평생 연구한 작업이 경험이 몇 분인 사람에게 도전받는(challenged) 것이 그 좌절의 내용이라 맞다."
+        },
+        {
+          "n": 5,
+          "verdict": "correct",
+          "why_correct": "정답 근거의 both the scientist and the challenger are awarded equal credibility 가 ⑤ 문장의 by the fact that 뒤 내용이다. 과학자에게는 전문성을 무시당하는 사실이므로 This frustration 은 diminished(줄어든다)가 아니라 heightened(커진다)여야 한다.",
+          "confirmed_at": {
+            "note": "6번 문장의 then 이 5번 좌절에 한 단계 더한다는 흐름을 보탠다. 내부 기록: 저장된 선지 문자열이 밑줄 낱말이 아니라 다음 밑줄까지의 지문 구간이며 끝에 각주·쪽번호가 섞여 있다. 선지 판정은 지문 속 원문자 밑줄 낱말 기준으로 했다.",
+            "sentence_index": [
+              5,
+              6
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
