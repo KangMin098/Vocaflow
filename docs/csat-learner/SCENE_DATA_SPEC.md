@@ -1,0 +1,78 @@
+# 문항 자료 규격 (item-v1) — 지시 10 · P1
+
+> 이 규격은 문항 하나를 단독으로 열 때 필요한 자료(장면 · 「이번 문항」 · 강의)를 정한다. 묶음(`bundles/*.json`)은 이 자료를 가져다 쓰고, 대조 · 기준 네 칸만 더 갖는다.
+> 형식은 `apps/web/src/lib/csat/bundles/model.ts` 의 `BundleItemNote` 를 그대로 따른다. 새 필드는 아래에 표시한 것뿐이다.
+> 검사기: `apps/web/scripts/csat-lecture/item-check.mts`. DB 에는 쓰지 않는다. 자료는 저장소에 커밋되는 JSON 이다.
+
+## 1. 저장 위치와 결속
+
+- 파일: `apps/web/src/lib/csat/items/<회차>.json`. 회차는 문항 id 의 `#` 앞이다(`2026` · `M2609` …). 한 파일이 한 회차의 독해 문항을 모두 담는다.
+- 작업 중 인계: `scripts/csat/bundle-drain/<회차>/`. export 하면 `input.json`(원천), 작성조는 `items.out.json`, 심사조는 `review.json` 을 둔다. 검사를 통과한 것만 위 파일로 옮긴다.
+- 원천(`--source`)은 `case-line-export.mts` 형식이다(읽기 전용 DB export): 결속 · 지문 문장(0부터 k) · 선지 · 정답 · locus · choice_analysis.
+
+```jsonc
+{ "exam": "2026", "spec": "item-v1",
+  "items": { "2026#18": {
+    "type_id": "R-PURPOSE",
+    "analysis_version": 4,          // 결속 — 최신 발행 분석 판본과 다르면 적재 거부
+    "passage_sha": "1a2b3c4d5e6f",  // 결속 — sha256(passage) 앞 12자, 다르면 적재 거부
+    "source_bundle": "purpose-01",  // 선택 — 묶음에서 옮겨 온 자료면 그 묶음
+    "note": { /* §2 */ },
+    "case_line": { "cue": "…", "evidence": [5], "quotes": [] },
+    "lecture": { "spec": "v2.2", "open": {…}, "transform": {…}, "lures": { "1": { "long": {…}, "short": {…} } } }
+  } } }
+```
+
+## 2. 장면 자료 `note` — 모든 유형 공통
+
+| 필드 | 뜻 | 규칙 |
+|---|---|---|
+| `evidence` | 근거 단위 — 정답을 정하는 지문 문장 번호(0부터) | 분석 근거(locus 인용이 든 문장) 안. 벗어나면 `accept_evidence` 에 넣고 사유를 `lureHow` 가 아닌 리뷰에 적는다 |
+| `accept_evidence` | (새 필드 · 선택) 분석 근거 밖이지만 근거로 받는 문장 | 심사조가 지문에 대고 승인한 것만 |
+| `support` | 근거를 돕는 문장 | 선택 |
+| `roles` | 문장마다 역할 낱말 | 장면이 문장 역할을 그리는 유형만 필수(§3) |
+| `pairs.answer` | 변환 짝(정답) — `from`(지문, 영어면 6낱말 이하) → `to`(선지 말) · `k`(성분) | 1개 이상 |
+| `pairs.lures[n]` | 오답 짝 — `from` · `to` · `k` · `kind`(바뀐 종류) · `keep`(그대로 간 말) | 오답마다 1개 이상, `kind` · `keep` 필수 |
+| `lureSpots[n]` | 오답이 기대는 지문 문장 | 오답마다 |
+| `lureHow[n]` | 오답이 어떻게 바뀌었는지 한 문장 | 오답마다. 함정 이름은 쓰지 않는다(이름은 분석에서만 온다) |
+| `typeScene` | 유형 장면 추가 자료(model.ts `TypeScene`) | §3 표대로 |
+| `gate` | 빈칸 관문(model.ts `BlankGate`) | 빈칸군만 |
+
+**「이번 문항」 문장 `case_line`** — `cue` 한 문장 25~80자, 반말 서술 종결 · 감탄 없음, 정답 번호 · 정답 선지 문구(6자) 없음. `evidence` 는 0부터 센 지문 문장 번호. 줄 안의 영어는 전부 `quotes` 에 있고, 각 6낱말 이하이며 evidence 문장 안에 있다. 유형 한 줄(core/method)을 그대로 옮기지 않는다. 판단 뒤에만 보인다.
+
+**함정 이름**은 문항 분석 `choice_analysis[n].trap` 에서만 온다. 자료에 따로 적지 않는다. **유형 한 줄**은 `takeaway.ts` 에서만 온다.
+
+## 3. 유형군별 필수 필드
+
+| 유형군 | 유형 | 장면 | 필수(공통 외) |
+|---|---|---|---|
+| 용건 | R-PURPOSE | 변환 장면 | `speechAct` |
+| 판단 · 요지 | R-CLAIM · R-GIST · R-TOPIC · R-TITLE · X-TITLE | 변환(요지 뼈대) | `roles` · (주장) `typeScene{kind:'claim'}` |
+| 함축 | R-IMPLY | 변환 | `frame` |
+| 빈칸 | R-BLANK · X-BLANK · R-BLANK2 · X-BLANK2 | 빈칸 관문 | `gate` (두 칸은 칸마다 조건 — P5 장면) |
+| 흐름 | R-IRRELEVANT · R-ORDER · R-INSERT · X-ORDER | 고리 장면 | `roles` · `pairs.answer[].hook`/`link` |
+| 요약 | R-SUMMARY | 변환 | `pairs.answer` 칸마다(A · B) |
+| 어법 | R-GRAMMAR | 변환 | `lureHow` 에 어법 포인트(고정 어휘) |
+| 어휘 | R-VOCAB · X-VOCAB | 유형 장면 | `typeScene{kind:'vocab'}` |
+| 일치 | R-FACT · X-FACT · R-NOTICE | 유형 장면 | `typeScene{kind:'fact'}` |
+| 심경 · 지칭 · 도표 | R-MOOD · R-REFER · X-REFER · R-CHART | P5 새 장면 | P5 에서 `typeScene` 종류를 더하며 확정. 도표는 원본 도표 미확인 시 값 없이 방법만 |
+
+## 4. 단독 문항 강의 규격 (`lecture`)
+
+- 화법은 `docs/csat-lecture/SPEC_V2.md` v2.2. 묶음 강의에서 **대조 조각을 뺀 꼴**이다: `open`(여는 말) · `transform`(근거 → 정답) · `lures[n].long` / `.short`(오답마다 긴 판 · 짧은 판).
+- 길이(쉼 포함 초): open 30~45 · transform 50~75 · lure-long 40~60 · lure-short 12~20. 한 문장 45음절 이하.
+- `transform` 의 끝 문장은 `takeaway.ts` 의 그 유형 `line` 과 글자 그대로 같다.
+- 여는 말에 「여러분」(WRITER). 여는 말은 판단 전에 들리므로 정답 번호 · 정답 선지 문구를 말하지 않는다.
+- 오답 조각은 분석의 함정 이름을 정확히 말하고, 다른 함정 이름은 말하지 않는다. 어법은 「함정」 대신 어법 포인트.
+- 영어 인용은 6낱말 이하, 지문과 8낱말 연속 일치 0. 실존 강사 이름 · 구호 · 금지 낱말 없음.
+
+## 5. 검사기
+
+```
+cd apps/web
+npx tsx scripts/csat-lecture/item-check.mts --file src/lib/csat/items/<회차>.json --source <export input.json> [--id <문항>]
+```
+
+검사 항목: 결속(판본 · 지문 해시 · 유형) · 근거 ⊆ 분석 근거(+accept_evidence) · 짝(정답 · 오답마다 kind/keep · lureHow) · 인용 6낱말 이하 · 지문에 있음 · 지문 8낱말 연속 일치 0 · case_line 규칙 · 끝 문장 = takeaway 한 줄 · 판단 전 누설 · 오답 긴/짧은 판과 함정 이름 일치 · 길이 · 금지 낱말 · 「여러분」. 하나라도 걸리면 그 문항은 탈락이고, exit 1.
+
+시범(2026-12-05): purpose-01 의 3문항을 이 규격으로 옮겼다(`items/2026.json` · `M2609.json` · `M2706.json`). 2026#18 통과. M2609#18 은 여는 말에 「여러분」이 없어 탈락(묶음에서는 첫 문항만 불렀다). M2706#18 은 묶음의 전이 문항이라 강의 조각이 없어 탈락. 둘 다 단독 문항 규격으로 새로 써야 한다.
