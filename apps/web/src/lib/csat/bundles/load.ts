@@ -42,6 +42,30 @@ import fact01 from './fact-01.json'
 import fact01Lecture from './fact-01.lecture.json'
 import claim01 from './claim-01.json'
 import claim01Lecture from './claim-01.lecture.json'
+import topic01 from './topic-01.json'
+import topic01Lecture from './topic-01.lecture.json'
+import title01 from './title-01.json'
+import title01Lecture from './title-01.lecture.json'
+import xtitle01 from './xtitle-01.json'
+import xtitle01Lecture from './xtitle-01.lecture.json'
+import mood01 from './mood-01.json'
+import mood01Lecture from './mood-01.lecture.json'
+import xblank01 from './xblank-01.json'
+import xblank01Lecture from './xblank-01.lecture.json'
+import blank201 from './blank2-01.json'
+import blank201Lecture from './blank2-01.lecture.json'
+import xvocab01 from './xvocab-01.json'
+import xvocab01Lecture from './xvocab-01.lecture.json'
+import refer01 from './refer-01.json'
+import refer01Lecture from './refer-01.lecture.json'
+import xrefer01 from './xrefer-01.json'
+import xrefer01Lecture from './xrefer-01.lecture.json'
+import xorder01 from './xorder-01.json'
+import xorder01Lecture from './xorder-01.lecture.json'
+import notice01 from './notice-01.json'
+import notice01Lecture from './notice-01.lecture.json'
+import xfact01 from './xfact-01.json'
+import xfact01Lecture from './xfact-01.lecture.json'
 import { ITEM_FLOW_ID, itemFlowDef, itemFlowId, itemFlowLecture, itemV1Of } from '@/lib/csat/items/flow'
 
 // ── 강의 조각 원본(규격 v2 §4) ───────────────────────────────────────
@@ -82,6 +106,18 @@ const BUNDLES: Record<string, { def: BundleDef; lecture: BundleLectureData | nul
     { def: vocab01 as unknown as BundleDef, lecture: lectureOf(vocab01Lecture) },
     { def: fact01 as unknown as BundleDef, lecture: lectureOf(fact01Lecture) },
     { def: claim01 as unknown as BundleDef, lecture: lectureOf(claim01Lecture) },
+    { def: topic01 as unknown as BundleDef, lecture: lectureOf(topic01Lecture) },
+    { def: title01 as unknown as BundleDef, lecture: lectureOf(title01Lecture) },
+    { def: xtitle01 as unknown as BundleDef, lecture: lectureOf(xtitle01Lecture) },
+    { def: mood01 as unknown as BundleDef, lecture: lectureOf(mood01Lecture) },
+    { def: xblank01 as unknown as BundleDef, lecture: lectureOf(xblank01Lecture) },
+    { def: blank201 as unknown as BundleDef, lecture: lectureOf(blank201Lecture) },
+    { def: xvocab01 as unknown as BundleDef, lecture: lectureOf(xvocab01Lecture) },
+    { def: refer01 as unknown as BundleDef, lecture: lectureOf(refer01Lecture) },
+    { def: xrefer01 as unknown as BundleDef, lecture: lectureOf(xrefer01Lecture) },
+    { def: xorder01 as unknown as BundleDef, lecture: lectureOf(xorder01Lecture) },
+    { def: notice01 as unknown as BundleDef, lecture: lectureOf(notice01Lecture) },
+    { def: xfact01 as unknown as BundleDef, lecture: lectureOf(xfact01Lecture) },
   ].map((b) => [b.def.id, b]),
 )
 
