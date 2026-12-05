@@ -15,6 +15,7 @@ import { NextResponse } from 'next/server'
 import { createClient } from '@supabase/supabase-js'
 
 import { requireAdminApi } from '@/lib/auth/require-admin-api'
+import { ageBandPublishBlock } from '@/lib/library/age-band-gate'
 import { translationHoldDecision } from '@/lib/library/translation-rights-gate'
 
 export const runtime = 'nodejs'
@@ -56,7 +57,7 @@ export async function POST(request: Request): Promise<NextResponse> {
   //   - admin_force_publish_book 의 가드는 requireAdminApi 으로 이미 통과한 상태.
   const { data: book, error: fetchErr } = await client
     .from('library_books')
-    .select('id, copyright_safe_in_kr, status, source, source_id, author, language, curation_metadata')
+    .select('id, copyright_safe_in_kr, status, source, source_id, author, language, curation_metadata, age_band')
     .eq('id', body.book_id)
     .maybeSingle()
 
@@ -75,6 +76,7 @@ export async function POST(request: Request): Promise<NextResponse> {
     author: string | null
     language: string | null
     curation_metadata: unknown
+    age_band: string | null
   }
   if (!b.copyright_safe_in_kr) {
     return NextResponse.json(
@@ -104,6 +106,9 @@ export async function POST(request: Request): Promise<NextResponse> {
   if (b.status === 'published') {
     return NextResponse.json({ ok: true, already_published: true })
   }
+  // 「연령대 없으면 발행 불가」 — 설정값(기본 꺼짐) lib/library/age-band-gate.ts
+  const ageBlock = ageBandPublishBlock(b.age_band)
+  if (ageBlock) return NextResponse.json(ageBlock, { status: 400 })
 
   const { error: updErr } = await client
     .from('library_books')
