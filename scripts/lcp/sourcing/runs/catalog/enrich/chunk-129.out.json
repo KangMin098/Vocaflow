@@ -1,0 +1,677 @@
+{
+ "items": [
+  {
+   "id": "a2f30e87-c7bc-4de8-a2ee-58e36dc5ddb5",
+   "appeal": "'국보'로 불린 축구 황제 펠레가 82세로 세상을 떠났다.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "a301c337-9967-4866-88be-8aceea653e0e",
+   "appeal": "AI는 이미 세상을 크게 바꾸고 있다. 연구·투자·성능 데이터를 탐색한다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "a30dd82a-0fe7-4203-b1e3-4edb3e0c6f4d",
+   "appeal": "대학생들에게 국가 인프라를 위한 항공 아이디어를 묻는 NASA 공모.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "a317ac5a-4e78-4ce6-bdb0-a6b3a49d075f",
+   "appeal": "재단 직원들의 평범한 하루. 괴물 대신 일상을 그린 SCP 이야기.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "a31e2485-50eb-4025-b44b-82e84b21eda4",
+   "appeal": "모습을 바꾸는 여우 요괴. 사람으로 변해 다가오는 SCP-953.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": [
+    "폭력",
+    "공포"
+   ]
+  },
+  {
+   "id": "a3296c97-d65f-40f2-a877-3f2a1dde3ab1",
+   "appeal": "'가장 위대한 건설적 업적을 이룬 사람'. 버컨이 본 율리우스 카이사르.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "a33186ef-9b2c-4e90-b22d-2267958545b1",
+   "appeal": "화석연료 보조금은 1조 달러일까 7조 달러일까? 추정치가 이렇게 다른 이유.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "a33559e8-b698-46e4-8d79-cda49ec3762c",
+   "appeal": "2026년에 세상을 떠난 사람들의 목록 문서.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.3
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "a3355adc-1f14-4261-955a-66c007c3bb89",
+   "appeal": "가사 상태로 잠든 마지막 달 종족. 1930년대 펄프 SF.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.4
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "a34a4cf2-4e81-4903-8706-8958822e484b",
+   "appeal": "'asteroid'는 어떻게 발음할까? 과학 단어 발음 수업.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "a357b103-28ee-405e-855e-37beed3096dc",
+   "appeal": "어근을 알면 낯선 단어도 풀린다. 어휘를 늘리는 어근 학습법.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.8,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "a361d825-9fe0-4ad2-9874-3b207cee31fc",
+   "appeal": "원수가 된 두 가문, 피로 끝날 듯한 서부의 반목.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "a3854ec5-82e9-4b4f-8e78-3fbe21750267",
+   "appeal": "이란 최대 항구에서 대폭발이 일어나 수십 명이 숨지고 수천 명이 다쳤다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "a3900af0-a9b0-4ce7-b898-cad9eff00a09",
+   "appeal": "인간은 왜 말하기 시작했을까? 말과 관련된 유전자를 찾은 연구.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.7,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "a39045f1-5ad0-44a7-9018-3f1f72c081ee",
+   "appeal": "가면무도회의 끝. 숨겨 온 것들이 드러나는 SCP 이야기.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "a3a1662e-26c8-4e50-8a56-e2002745d5a5",
+   "appeal": "시간 여행으로 세계를 거래한다. 1930년대 SF 단편.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.4
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "a3a295e4-f11b-41ad-ac2e-c91e9f746717",
+   "appeal": "성인용 애니메이션 시트콤 「릴 케브」를 소개하는 문서.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "a3a7d90c-fb47-49d3-b0b3-0282c744c3b9",
+   "appeal": "알래스카 교사로 간 캐럴 코번. 골짜기의 등불이 되려는 그녀 앞의 시련.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "a3e100ff-86ab-4967-a632-7fce1eede963",
+   "appeal": "패배와 승리 사이, 1942년 전쟁의 운명이 갈린 순간. 처칠이 직접 쓴 2차대전사 4권.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.6
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)",
+    "매우 긴 분량"
+   ],
+   "known_for": [
+    {
+     "text": "노벨문학상 수상 작가의 회고록",
+     "url": "https://en.wikipedia.org/wiki/The_Second_World_War_(book)"
+    }
+   ]
+  },
+  {
+   "id": "a3f18495-5a78-4d41-b952-978dfea303c9",
+   "appeal": "볼리우드 영화 전문 TV 채널 B4U 무비스.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "a3f649a3-9534-43c0-a878-1cd641a515a7",
+   "appeal": "AI가 행정에 깊이 들어올 때 시민의 신뢰는 어떻게 지킬까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "a3f6fe31-5f80-4662-a12b-b010cb4b93f6",
+   "appeal": "'붉은 난쟁이'는 만년필 상표. 이 펜이 사건의 단서가 된다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "a40293ac-f0ae-440a-a868-8657587d96f2",
+   "appeal": "게으른 소년 방에 몰래 들어온 외로운 개구리. 둘 사이에 무슨 일이 생길까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "a4050771-f788-4fcf-bc60-5a0efa644cbc",
+   "appeal": "개인의 자유와 헌법은 어떻게 연결될까? 정치학 교과서 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "a4054dc3-c54e-4efc-937f-a7a58124e6be",
+   "appeal": "햄릿은 인물인가 시인가? 루이스가 비평의 초점을 뒤집은 셰익스피어 강연.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "a40b6de9-79c6-46a6-a599-5abe22202892",
+   "appeal": "서커스 소년 지미의 모험이 계속된다. 갈리아노 서커스 2권.",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.3,
+    "adult": 0.1
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "a40b6fe6-309c-4b09-86d6-40e53275f23b",
+   "appeal": "무엇이든 원하는 음료를 주는 커피 자판기. 정말 '무엇이든'?",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.8,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "a40f842a-4d9d-466e-8ca7-ae856e9ef972",
+   "appeal": "쓰는 일은 노동이다. 인기 작가 라인하트가 들려주는 글쓰기의 현실.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "a44a1072-7904-4aff-b501-5794f462e34c",
+   "appeal": "광산 깊은 곳에서 사라진 멕시코인 후안 로메로. 러브크래프트의 짧은 초기작.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": [
+    "공포",
+    "인종·민족 고정관념"
+   ]
+  },
+  {
+   "id": "a46afd52-9f94-4f09-aa4a-d32e965fecaf",
+   "appeal": "자동차 도시 슈투트가르트를 쉬운 영어로 소개한다.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.5,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "a47f512b-9d85-486b-b189-a13e8054388c",
+   "appeal": "덴마크 기업 몬타가 발표한 2025 전기차 충전기 순위.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "a487a6ae-e017-47e6-9b85-13da8535c391",
+   "appeal": "영국군에 맞서 칼을 든 잔시의 왕비 락슈미바이.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": [
+    "전쟁"
+   ]
+  },
+  {
+   "id": "a4ae0171-49c8-4742-838b-7a5e11c8e26e",
+   "appeal": "시편 속 분노와 저주를 어떻게 읽어야 할까? 루이스의 시편 묵상.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "a4b54d5a-e262-46da-8bb9-87dbfd5cd9b1",
+   "appeal": "디지털 제품 엔지니어링 기업 글로벌로직을 소개하는 문서.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "a4d7de05-c052-4c64-b73a-918e5139bf16",
+   "appeal": "캘리포니아의 평화로운 골짜기 '하늘의 목장', 그런데 한 가족이 이사 오면 일이 꼬인다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.7
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "a4d909fb-85b2-4048-b678-2806e645bf6d",
+   "appeal": "1차대전을 실시간으로 기록한 버컨의 전쟁사 9권.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.4
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "a4d963ba-addd-4474-a699-8270c662f630",
+   "appeal": "잔인한 남편과 왕세자의 연인. 18세기 여배우 퍼디타 로빈슨의 이야기.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "a4fcac02-8f7c-441b-afac-7df21ffdc451",
+   "appeal": "읽기에도 종류가 있다. 대학에서 효과적으로 읽는 법.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.7,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "a50acef6-f4a4-43ac-b84a-f11421373eea",
+   "appeal": "미국 성우 샘 마린에 관한 짧은 문서.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "a51bad92-02fc-4cbb-90cf-99a6cb525f4b",
+   "appeal": "캐나다에서 백인 정착지는 어떻게 넓어졌나? 이니스의 경제사 연구.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.4
+   },
+   "cautions": [
+    "인종·민족 고정관념"
+   ]
+  },
+  {
+   "id": "a51e138c-487f-4c80-9459-5582d48da7e2",
+   "appeal": "늪지 오지에서 반란의 소문이 돈다. 하워드의 남부 공포 단편.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.4
+   },
+   "cautions": [
+    "인종·민족 고정관념",
+    "폭력"
+   ]
+  },
+  {
+   "id": "a520d8bb-7ffa-4b58-bf33-6fcdb063cc09",
+   "appeal": "병원체는 어떻게 병을 일으킬까? 감염병의 특징을 다룬 미생물학 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "a522b34f-d3d5-40e1-b0d1-d07f49910057",
+   "appeal": "웨일스의 국민 시인 케이리오그 시 선집. 웨일스어 원문.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0,
+    "adult": 0.2
+   },
+   "cautions": [
+    "웨일스어 원문"
+   ]
+  },
+  {
+   "id": "a529c5de-6aa5-4307-9e1c-311f253728e8",
+   "appeal": "폭력이 거세지자 국경없는의사회가 아이티 병원을 닫았다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "a5519bf2-7ba4-4f8e-9d55-2e9a0c50df3e",
+   "appeal": "스스로 살아 있는 총. 쏘면 무엇이 나갈까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "a55d2753-28f6-4144-b177-9535f46e277f",
+   "appeal": "토요타와 스바루가 함께 만든 스포츠카 사이언 FR-S.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.6,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "a55d6a62-0f56-41a8-8207-4cb2d16ac057",
+   "appeal": "메스칼린을 먹은 헉슬리가 본 세계. 인식의 문이 열리면 무엇이 보일까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.7
+   },
+   "cautions": [
+    "약물"
+   ],
+   "known_for": [
+    {
+     "text": "밴드 도어스 이름의 유래",
+     "url": "https://en.wikipedia.org/wiki/The_Doors_of_Perception"
+    }
+   ]
+  },
+  {
+   "id": "a5688a2c-1982-4e69-8aa9-21abd94df3cd",
+   "appeal": "인물 소개글은 어떻게 쓸까? 프로필 쓰기 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "a585d88b-fe4d-4c35-b06a-fdc41c3b5313",
+   "appeal": "리버풀 튜브룩에서 총격이 벌어져 한 남성이 병원에 실려 갔다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.4
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "a58c6241-025b-460f-83d4-f23f56e3c1f5",
+   "appeal": "우루과이 언어아카데미가 카바니 징계를 '문화적 무지'라고 반박했다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "a58fc508-11e9-446b-82b3-f9b1d091f8d3",
+   "appeal": "인도가 남아공을 52점 차로 꺾고 2025 여자 크리켓 월드컵 정상에 올랐다.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "a592bb47-b5d3-4d08-93e5-62955363e360",
+   "appeal": "'nice', 'world', 'conscience' 같은 낱말은 의미가 어떻게 변해 왔나? 루이스의 케임브리지 강의.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "a5bfc622-f2fc-4e80-8174-4ea4cf01dbf6",
+   "appeal": "체스터턴의 성탄 시 한 편.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.3,
+    "adult": 0.4
+   },
+   "cautions": [
+    "방언·고어 문체"
+   ]
+  },
+  {
+   "id": "a5d08bfa-1ee3-4e4f-a91d-a0d4fa257525",
+   "appeal": "주크박스 사업을 둘러싼 갱단 비리. 거친 하드보일드 소설.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "a5e21425-4503-4cef-9057-a26085398dad",
+   "appeal": "마녀의 저주로 아이들이 돌이 된 마을. 마법 거울이 해답이 될까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "a5e82430-898e-4b9e-81ec-4c548b7e7363",
+   "appeal": "여름 숲의 생명들을 그린 몽고메리의 수필.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "a5f6a205-53f7-4af5-b6f6-59f117cfbc17",
+   "appeal": "세상이 나아지고 있다고 믿는 사람은 드물다. 그러나 데이터는 무엇을 말할까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "a6099f58-74fa-4101-8e32-267a42974d99",
+   "appeal": "누더기 소년과 섬 위 수상한 일. 바니 미스터리 6권.",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.4,
+    "adult": 0.1
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "a624ce34-6cac-4f3f-b035-3fc4abb219e2",
+   "appeal": "젊고 아름다운 미시 콜팩스의 기묘한 결혼과 그 뒤의 삶.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "a634ceb7-dc49-41fc-bd44-c8438ba039a7",
+   "appeal": "10대에 월드컵을 들어 올린 프랑스 공격수 음바페.",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.7,
+    "adult": 0.4
+   },
+   "cautions": []
+  }
+ ]
+}

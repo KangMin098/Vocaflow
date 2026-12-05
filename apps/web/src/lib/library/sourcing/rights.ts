@@ -7,14 +7,23 @@
 //   - 미국: 발표 후 95년 — 매년 1월 1일 한 해씩 전진. nowYear-96 이하 발표작이 PD(2026 → 1930 이하).
 //           공유저작물 소스(PG·SE·LibriVox)는 미국 PD 만 싣는다 — 발표연도가 있으면 재확인.
 //   - 번역서는 번역자 사망연도도 같은 규칙. 번역자 불명 → hold.
-//   - CC BY/CC0 pass(표기 필수) · BY-SA 기본 hold · NC 는 상업 요청 시 reject · ND 는 변경 요청 시 reject.
+//   - CC BY/CC0 pass(표기 필수) · NC 는 상업 요청 시 reject · ND 는 변경 요청 시 reject.
 //   - 라이선스 표기 없음 → reject.
-// 이 함수는 후보 거르기 용이다. 발행 차단은 DB 게이트(lb_compute_kr_safe)가 맡는다.
+// (⑧ 2026-12-05) 2축 판정 — kr_status·us_status(pd|protected|licensed|unknown)·basis·territory:
+//   - 한국 PD 인데 미국 보호 중(또는 미국 미상) → rights.allowKrOnly 이면 pass + territory=kr_only.
+//   - 본국 만료(저작권법 제3조 제4항): 본국=미국 + 미국 PD(경계 이전 발행, 또는 PG 가 갱신 누락으로 판정)
+//     → 사망연도와 무관하게 kr pd · basis=origin_expired_us · needs_legal_check=true.
+//     본국이 불확실하면(originCountry 가 'US' 아님) 쓰지 않는다. 번역서에는 쓰지 않는다(번역자 규칙 유지).
+//   - PG 갱신 누락 근거 → takedown_on_request=true.
+//   - CC BY-SA → rights.allowShareAlike 이면 pass + share_alike=true (아니면 hold).
+//   - 미국 정부 저작물 표기 → hold(한국 내 지위 미확정).
+// 이 함수는 후보 거르기 용이다. 새 발행 차단은 DB 게이트(lb_publish_rights_gate)가 맡는다.
 
 import type { SourcingRights } from './request'
 
 export type RightsAxis = 'free' | 'restricted' | 'unknown'
 export type LicenseClass = 'pd' | 'cc0' | 'cc_by' | 'cc_by_sa' | 'cc_nc' | 'cc_nd' | 'none'
+export type TerritoryStatus = 'pd' | 'protected' | 'licensed' | 'unknown'
 
 export interface RightsPerson {
   name: string
@@ -31,6 +40,10 @@ export interface RightsInput {
   useIllustrations?: boolean
   illustrators?: RightsPerson[]
   publishedYear: number | null
+  /** 저작물의 본국(최초 발행국) — 'US' 일 때만 본국 만료 규칙을 쓴다. 불확실하면 null */
+  originCountry?: string | null
+  /** Project Gutenberg 가 「미국 저작권 갱신 없음」으로 통과시킨 책(머리말 문구 근거) */
+  usNotRenewed?: boolean
 }
 
 export interface RightsVerdict {
@@ -42,6 +55,15 @@ export interface RightsVerdict {
   licenseClass: LicenseClass
   verdict: 'pass' | 'hold' | 'reject'
   reasons: string[]
+  kr_status: TerritoryStatus
+  us_status: TerritoryStatus
+  /** 판정 근거 — kr_death_rule · origin_expired_us · license_cc · us_government_work · none */
+  basis: string
+  /** reject 면 null */
+  territory: 'global' | 'kr_only' | null
+  needs_legal_check: boolean
+  share_alike: boolean
+  takedown_on_request: boolean
 }
 
 export const KR_PRE_EXTENSION_LAST_DEATH_YEAR = 1962
@@ -60,7 +82,13 @@ export function classifyLicense(license: string | null): LicenseClass {
     return 'cc_by'
   }
   if (/public domain|^PD\b|^PD-/i.test(s)) return 'pd'
+  if (isUsGovernmentWork(s)) return 'pd'
   return 'none'
+}
+
+/** 미국 정부 저작물 표기 — 미국 안에서는 PD 지만 해외 지위가 불확실하다 */
+export function isUsGovernmentWork(license: string | null): boolean {
+  return /\b(US|U\.S\.|United States)\s+(federal\s+)?gov(ernment)?\b|\bPD-USGov/i.test(license ?? '')
 }
 
 /** 한국 보호기간 — 그 사람의 저작이 now 기준 자유 이용인지 */
@@ -81,6 +109,9 @@ function worst(a: RightsAxis, b: RightsAxis): RightsAxis {
   return 'free'
 }
 
+const toStatus = (ax: RightsAxis, licensed: boolean): TerritoryStatus =>
+  ax === 'restricted' ? 'protected' : ax === 'unknown' ? 'unknown' : licensed ? 'licensed' : 'pd'
+
 export function rightsVerdict(input: RightsInput, rights: SourcingRights, now: Date): RightsVerdict {
   const reasons: string[] = []
   const cls = classifyLicense(input.license)
@@ -91,30 +122,78 @@ export function rightsVerdict(input: RightsInput, rights: SourcingRights, now: D
   let attribution: string | null = null
   let hold = false
   let reject = false
+  let basis = 'none'
+  let needsLegal = false
+  let shareAlike = false
+  let takedown = false
+  const licensed = cls !== 'pd'
+  const done = (verdict: 'pass' | 'hold' | 'reject', territory: 'global' | 'kr_only' = 'global'): RightsVerdict => ({
+    us,
+    kr,
+    commercial,
+    derivatives,
+    attribution,
+    licenseClass: cls,
+    verdict,
+    reasons,
+    kr_status: toStatus(kr, licensed),
+    us_status: toStatus(us, licensed),
+    basis,
+    territory: verdict === 'reject' ? null : territory,
+    needs_legal_check: needsLegal,
+    share_alike: shareAlike,
+    takedown_on_request: takedown,
+  })
 
   if (cls === 'none') {
     reasons.push('라이선스 표기 없음')
-    return { us, kr, commercial, derivatives, attribution, licenseClass: cls, verdict: 'reject', reasons }
+    return done('reject')
+  }
+
+  if (cls === 'pd' && isUsGovernmentWork(input.license)) {
+    us = 'free'
+    basis = 'us_government_work'
+    reasons.push('미국 정부 저작물 — 한국 내 지위 미확정')
+    return done('hold')
   }
 
   if (cls === 'pd') {
-    // 미국 — 소스가 PD 로 표기. 발표연도가 있으면 경계 확인.
+    // 미국 — 경계 이전 발행이거나 PG 갱신 누락 판정이면 PD
     const last = usLastPdPublicationYear(now)
     if (input.publishedYear != null && input.publishedYear > last) {
-      us = 'restricted'
-      reasons.push(`미국: ${input.publishedYear} 발표 > ${last} 경계`)
+      if (input.usNotRenewed) {
+        us = 'free'
+        takedown = true
+        reasons.push(`미국: ${input.publishedYear} 발표 — PG 갱신 누락 판정(권리자 요청 시 내림)`)
+      } else {
+        us = 'restricted'
+        reasons.push(`미국: ${input.publishedYear} 발표 > ${last} 경계`)
+      }
     } else {
       us = 'free'
     }
     commercial = true
     derivatives = true
 
-    // 한국 — 저자(·번역자) 사망연도
-    let krAxis = krFreeByDeath(input.author?.deathYear ?? null, now)
-    if (krAxis === 'unknown') reasons.push(`한국: 저자(${input.author?.name ?? '미상'}) 사망연도 모름`)
-    if (krAxis === 'restricted') reasons.push(`한국: 저자 사망 ${input.author?.deathYear} — 사후 70년 미경과`)
+    // 한국 — 저자(·번역자) 사망연도, 또는 본국(미국) 만료
+    const byDeath = krFreeByDeath(input.author?.deathYear ?? null, now)
+    let krAxis = byDeath
+    basis = 'kr_death_rule'
+    const translated = input.translated === true
+    const originUs = (input.originCountry ?? '').trim().toUpperCase() === 'US'
+    if (byDeath !== 'free' && originUs && us === 'free' && !translated) {
+      krAxis = 'free'
+      basis = 'origin_expired_us'
+      needsLegal = true
+      reasons.push(
+        `한국: 본국(미국) 보호 만료 — 저작권법 제3조 제4항(저자 사망 ${input.author?.deathYear ?? '미상'}) · 법률 확인 필요`,
+      )
+    } else {
+      if (byDeath === 'unknown') reasons.push(`한국: 저자(${input.author?.name ?? '미상'}) 사망연도 모름`)
+      if (byDeath === 'restricted') reasons.push(`한국: 저자 사망 ${input.author?.deathYear} — 사후 70년 미경과`)
+    }
 
-    if (input.translated === true) {
+    if (translated) {
       if (input.translators.length === 0) {
         krAxis = worst(krAxis, 'unknown')
         us = worst(us, 'unknown')
@@ -139,6 +218,7 @@ export function rightsVerdict(input: RightsInput, rights: SourcingRights, now: D
     // CC 계열 — 국가 무관하게 라이선스가 결정
     us = 'free'
     kr = 'free'
+    basis = 'license_cc'
     attribution = `${input.author?.name ?? 'Unknown'} · ${input.license}`
     commercial = cls !== 'cc_nc'
     derivatives = cls !== 'cc_nd'
@@ -150,18 +230,30 @@ export function rightsVerdict(input: RightsInput, rights: SourcingRights, now: D
       reject = true
       reasons.push('CC ND — 변경(수준 조절·발췌·번역) 불가')
     }
-    if (cls === 'cc_by_sa' && !rights.allowShareAlike) {
-      hold = true
-      reasons.push('CC BY-SA — 동일조건 전파(요청에서 허용 시 pass)')
+    if (cls === 'cc_by_sa') {
+      shareAlike = true
+      if (rights.allowShareAlike) {
+        reasons.push('CC BY-SA — 개작본도 같은 라이선스로 표시')
+      } else {
+        hold = true
+        reasons.push('CC BY-SA — 동일조건 전파(요청에서 허용 시 pass)')
+      }
     }
   }
 
+  // 시장별 — 미국만 막히고 한국이 자유면 kr_only 로 통과(허용 시)
+  let territory: 'global' | 'kr_only' = 'global'
   for (const m of rights.market) {
     const ax = m === 'KR' ? kr : us
+    if (ax === 'free') continue
+    if (m === 'US' && rights.allowKrOnly && kr === 'free') {
+      territory = 'kr_only'
+      continue
+    }
     if (ax === 'restricted') reject = true
-    if (ax === 'unknown') hold = true
+    else hold = true
   }
+  if (territory === 'kr_only' && !reject && !hold) reasons.push('미국 보호 중·미상 — 한국 전용(kr_only)')
 
-  const verdict = reject ? 'reject' : hold ? 'hold' : 'pass'
-  return { us, kr, commercial, derivatives, attribution, licenseClass: cls, verdict, reasons }
+  return done(reject ? 'reject' : hold ? 'hold' : 'pass', territory)
 }

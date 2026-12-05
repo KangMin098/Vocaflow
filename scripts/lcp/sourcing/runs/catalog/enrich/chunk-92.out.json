@@ -1,0 +1,670 @@
+{
+ "items": [
+  {
+   "id": "280ccc3a-675d-4d8f-b09f-dccc591cb553",
+   "appeal": "여름이 와서 염소 아가씨는 너무 덥다. 시원한 곳은 어디에 있을까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "283a59d3-9b13-4130-a332-6860203e9ed4",
+   "appeal": "기후변화를 막기엔 너무 늦었을까? 쿠르츠게자그트와 함께 만든 영상의 데이터 배경.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.6,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "283e5435-3083-414e-9798-d4b6012f122d",
+   "appeal": "「주여, 나 가까이」 — 소리로 퍼지는 6000번대 SCP의 기묘한 찬송.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "284c3e65-57ac-4f4e-b40a-1d46e223122a",
+   "appeal": "저택 옆 숲에서 놀던 비밀 7인방이 도둑질 현장을 목격한다 — 두 번째 사건.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.25,
+    "adult": 0.05
+   },
+   "cautions": [
+    "인종·민족 고정관념",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "2867c601-22a9-4e9b-957a-78c16b4ed9b6",
+   "appeal": "댐 버스터 작전을 이끈 조종사 가이 깁슨이 직접 쓴 2차 대전 폭격기 비행기.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)",
+    "폭력"
+   ],
+   "known_for": [
+    {
+     "text": "Enemy Coast Ahead",
+     "url": "https://en.wikipedia.org/wiki/Enemy_Coast_Ahead"
+    }
+   ]
+  },
+  {
+   "id": "287ef463-9754-47db-9287-7fdb69e810fa",
+   "appeal": "열심히 공부한 팁티다에게 엄마가 깜짝 선물을 약속한다. 무엇일까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "2892cb97-865e-49a0-80c4-ba0ca9c11cfc",
+   "appeal": "이슬람의 탄생과 아랍의 정복 — 새로운 문명이 세계로 퍼진 과정을 다루는 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "28991849-0d30-4dbf-a34a-f4ea353bb830",
+   "appeal": "바다 밑부터 재면 에베레스트보다 높은 하와이 마우나케아 화산 — 천문대가 모인 이유는?",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.55,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "289c17dd-7776-4874-b92d-e11da2d9051c",
+   "appeal": "선반 위 설탕 덩어리를 노리는 생쥐 두 마리 — 이번엔 성공할까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "28a16458-f259-4fca-b4e0-05f8725ea44f",
+   "appeal": "폴 앵카의 딸이자 배우인 아만다 앵카에 대한 짧은 항목.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.25
+   },
+   "cautions": []
+  },
+  {
+   "id": "28a5ba69-1116-4db4-809e-4d4a7c30710c",
+   "appeal": "닌텐도 스위치 2 출시 날, 뉴욕 매장 앞에 팬들이 줄을 섰다.",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.6,
+    "adult": 0.35
+   },
+   "cautions": []
+  },
+  {
+   "id": "28b1024e-3460-4cf2-89ff-7309d1e07dbf",
+   "appeal": "두 예술가의 세계 — 그림과 소리로 이어지는 3000번대 SCP.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "28b4d495-29b9-4eff-9a6e-1f8cb0c2fa44",
+   "appeal": "불평등과 빈곤 지표를 한곳에 — 출처마다 다른 수치를 비교하는 데이터 모음.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.15,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "28b53bdc-71ca-44f0-a3b8-2213ca57d223",
+   "appeal": "욕조에서 안경만 쓴 낯선 시체가 발견됐다. 귀족 탐정 피터 윔지의 첫 사건.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.65
+   },
+   "cautions": [
+    "인종·민족 고정관념",
+    "낡은 표현"
+   ],
+   "known_for": [
+    {
+     "text": "Whose Body?",
+     "url": "https://en.wikipedia.org/wiki/Whose_Body%3F"
+    }
+   ]
+  },
+  {
+   "id": "28bb5dc3-7caa-44b6-be47-5b4c90edf031",
+   "appeal": "피와 무너지는 마음 — 재단 이사가 직접 나서는 djkaktus의 거대한 SCP 서사.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력",
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "28d07619-d05f-4d92-ac42-6fb890b8cc75",
+   "appeal": "비행기는 세계 이산화탄소의 2.5%를 내뿜는다. 그런데 온난화 기여는 왜 더 클까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "28d54a69-439c-4749-83ab-50d62d8816f6",
+   "appeal": "태풍 하이옌 생존자들이 석유 대기업을 상대로 역사적인 소송을 냈다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "28d71d0e-d54f-4c0b-9274-e3d3df2468c6",
+   "appeal": "서부에서 가장 위험한 사나이 짐 댄서 — 전과 있는 보안관, 그를 노리는 총잡이들.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.45
+   },
+   "cautions": [
+    "폭력",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "28e43ef6-4d05-4493-9526-a09445ba42ab",
+   "appeal": "파란 고슴도치 소닉 — 1991년 세가가 만든 가장 빠른 게임 캐릭터.",
+   "audience_fit": {
+    "child": 0.7,
+    "teen": 0.5,
+    "adult": 0.25
+   },
+   "cautions": []
+  },
+  {
+   "id": "28fee518-c856-49f7-bf69-59505b9e7601",
+   "appeal": "연인들의 착각에 관한 밤샘 이야기 — 데카메론처럼 이어지는 독일어 소설.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.05,
+    "adult": 0.35
+   },
+   "cautions": [
+    "성적 내용"
+   ]
+  },
+  {
+   "id": "2910f66e-2290-4ff6-a1b4-89c56160293e",
+   "appeal": "유령이 나온다는 오솔길 — 1920년대 소년소녀를 위한 모험 이야기.",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.3,
+    "adult": 0.1
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "291beafc-9d4d-49cf-a96b-d543da1c7e1f",
+   "appeal": "우주선의 궤도를 설계하고 최적화하는 NASA 프로그램 「코페르니쿠스」 소개.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.35
+   },
+   "cautions": []
+  },
+  {
+   "id": "2921a7d9-e796-48e2-92c8-6100596e514b",
+   "appeal": "2025년 OWID에서 가장 많이 본 그래프와 글은 무엇이었을까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "29308bc3-36eb-4967-ab68-2c8e4c128c83",
+   "appeal": "「artificial intelligence」 강세를 들어 보고 따라 하는 발음 수업.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "29373f03-63ae-4124-8431-e3b43309457a",
+   "appeal": "스위스 다보스 근처 결핵 요양원 — 환자들이 서로 기대고 부딪치는 안쪽 삶.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.15,
+    "adult": 0.45
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "29421bef-3553-4975-a6dc-06e46bd22e8d",
+   "appeal": "beach, coast, shore는 어떻게 다를까? 비슷한 바닷가 단어 구별하기.",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "294d3c6f-831e-4fa0-ba81-b59b2119b48f",
+   "appeal": "말로가 부자 노인을 지키고, 실종자를 찾는다 — 챈들러 하드보일드 단편 네 편.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.65
+   },
+   "cautions": [
+    "폭력",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "294f2257-4a76-45b8-9094-9a4b55e7ee0f",
+   "appeal": "사소한 다툼 직후 단짝 이디스가 세상을 떠났다. 앤은 화해할 기회를 잃은 걸까?",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.45,
+    "adult": 0.35
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "2963768e-7093-4a79-8072-80686273622b",
+   "appeal": "서리의 한 호텔에서 옛 범죄자들이 우연히 마주친다 — 문장(紋章)에 얽힌 살인.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "29688ecd-a7d1-4171-9f94-8b0c5687487d",
+   "appeal": "이집트 성소수자들에게 온라인 괴롭힘과 오프라인 폭력은 한 몸이다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.55
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "296ab52c-828a-4eec-acdb-88726d88847c",
+   "appeal": "사랑하는 왕비를 위해 지은 무덤, 타지마할 — 하얀 대리석 건물에 담긴 이야기.",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.55,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "296dc31a-d4aa-4e02-b12b-eb91fdbe2d62",
+   "appeal": "사회학은 세상을 이해할 뿐 아니라 바꾸려 한다 — 무료 사회학 입문 교재.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "296f820b-36a0-4955-9b96-8b40f92caba7",
+   "appeal": "시드니 롱 리프 해변에서 상어에게 서퍼가 목숨을 잃었다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.4
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "2972bdd6-7eff-440d-a37a-4254db23e090",
+   "appeal": "세기말 글래스고, 젊은 여성이 첫사랑과 자기만의 삶을 찾아 문을 연다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.25,
+    "adult": 0.5
+   },
+   "cautions": [
+    "성적 내용",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "297f6c6f-c88a-403f-98bd-eed19c2c4884",
+   "appeal": "비만은 언제부터 늘었고, 나라마다 얼마나 다를까? 건강에는 어떤 영향을 줄까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "299b0251-120a-4717-aa47-5945d8a09ff0",
+   "appeal": "파키스탄 산맥에 생기지 말았어야 할 호수들 — 녹는 빙하가 만든 위험.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "29a81614-04d7-4739-8bbe-686de412e5c2",
+   "appeal": "두 이름을 가진 남자 — 추리와 스릴러, 모험이 섞인 1940년 소설.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.45
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "29a9720b-2b8c-4b80-a17f-e056b91f0fbc",
+   "appeal": "아르헨티나 출신 감독 마우리시오 포체티노 — 토트넘과 첼시를 이끈 축구 감독.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.5,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "29ba196c-424e-4627-a38d-22febfb05410",
+   "appeal": "호주 보수 연합이 갈라선 지 일주일 만에 다시 합쳤다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "29c60673-4f8b-40a7-b071-c1efd5a9d72a",
+   "appeal": "톨스토이 등의 비판에 맞서 셰익스피어를 변호한 1907년 비평.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.35
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "29cf3b0f-e749-4a83-830f-fa4edb738996",
+   "appeal": "할리 가 진료실에서 숨진 채 발견된 명의 — 사고일까 살인일까? 프리스틀리 박사의 추리.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "29d55c01-9230-418c-b241-9bd54a6f4e92",
+   "appeal": "배에 갇힌 타잔과 표류자들 — 중편 하나와 단편 둘을 묶은 타잔 모험.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.5,
+    "adult": 0.35
+   },
+   "cautions": [
+    "인종·민족 고정관념",
+    "폭력",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "29de60e8-957a-422d-b84d-9dfc118418cf",
+   "appeal": "차 없는 거리가 돌아왔다 — 맨해튼을 가로지르는 「서머 스트리트」.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.45,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "29e49283-f5fb-4db2-9a13-052b4b8001f0",
+   "appeal": "끝없이 올라가는 탑 — 다른 차원으로 이어진 건물 SCP-3333.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "29eb47e7-a959-46c0-b6d7-f4aade36bcde",
+   "appeal": "캐나다 서부 소나무 개울 목장 — 농사의 고생과 사랑, 그리고 한 여성의 집념.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.4
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "2a01fe39-06e1-48b8-ae46-6998cdbb1c20",
+   "appeal": "화성은 왜 붉을까? 과학자들이 그 색을 만드는 광물을 찾아냈을지 모른다.",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.65,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "2a0308cc-13f9-4f2b-8634-0c2482bf57f1",
+   "appeal": "학교 첫날, 닌은 교복을 입고 싶은데 모두가 너무 바쁘다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "2a0a32df-e86f-4810-adb6-16d7c6c5df10",
+   "appeal": "감자가 끝없이 나오는 마법 가방 — 모험 게임을 비튼 코미디 SCP.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.6,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "2a584373-10b9-4625-8d43-fdccbdb5db3b",
+   "appeal": "은퇴한 탐정 닉과 부유한 아내 노라가 칵테일을 들고 사라진 발명가의 행방을 쫓는다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.7
+   },
+   "cautions": [
+    "폭력",
+    "낡은 표현"
+   ],
+   "known_for": [
+    {
+     "text": "The Thin Man",
+     "url": "https://en.wikipedia.org/wiki/The_Thin_Man"
+    }
+   ]
+  },
+  {
+   "id": "2a7aa40c-9787-4715-a0db-9920d8879caf",
+   "appeal": "경제 위기 속 라닐 위크레메싱게가 스리랑카 대통령에 취임했다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.25,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "2a817c8f-5130-4f9b-91ea-8fad2ec128c2",
+   "appeal": "벨기에 출신 액션 배우 장클로드 반담 — 다리 찢기로 유명한 「근육질 브뤼셀인」.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "2a82eaae-73d9-4aa0-be17-863bd6225d01",
+   "appeal": "꽃과 나비가 가득한 정원에서 하루를 보내는 소녀.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "2a9287c8-260d-4677-8cf2-4424dfea0ac7",
+   "appeal": "19세기 초 스코틀랜드, 비밀 결사 「자유 어부단」과 함께 음모를 쫓는 젊은 교수.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "2a9fba09-9ef3-4bd1-b8a5-7a81e40b179a",
+   "appeal": "2차 대전 말 인도네시아 니아스섬에 잠깐 세워졌던 「자유 공화국」 — 무슨 일이 있었을까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.4
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "2ac8ccdd-6ad3-4064-b30b-9c69b5d7421f",
+   "appeal": "아들이 엄마가 바라던 여자와 결혼하지 않았다 — 늙은 배리 부인이 맛보는 쓴잔.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.4,
+    "adult": 0.4
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "2ad87aa8-514f-4a36-b3dd-1c7074116e44",
+   "appeal": "애국과 도덕을 노래한 1911년 운문 이야기 모음.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.05,
+    "adult": 0.25
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "2adf89e3-cdc9-42f0-a840-35cc0f19a436",
+   "appeal": "권력이란 무엇이고 어떻게 잴까? 국제 정치의 행위자들을 다루는 정치학 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "2af72cc9-7da2-464d-8354-bb1a401932f9",
+   "appeal": "「스팽코 박사」라 불리는 동물 — 이름부터 엉뚱한 SCP 문서.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.35
+   },
+   "cautions": []
+  },
+  {
+   "id": "2afea7ab-6f30-4895-a2b9-fe131f316b9d",
+   "appeal": "러시아에서 트랜스젠더로 산다는 것 — 혐오를 피해 달아난 소녀 이자벨의 생존기.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.6
+   },
+   "cautions": []
+  }
+ ]
+}

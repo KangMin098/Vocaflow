@@ -4,7 +4,7 @@
 //   마이그레이션 20261204130000_lcp_new_sources_check.sql 이 두 제약에 더한다(commit 전에 적용돼 있어야 한다).
 //   이 목록과 DB 제약이 어긋나면 commit 이 DB 에서 CHECK 위반으로 실패한다 — 바꿀 때는 마이그레이션과 함께.
 
-/** library_seed_catalog_source_check (2026-12-04 + 20261204130000) */
+/** library_seed_catalog_source_check (2026-12-04 + 20261204130000 + 20261205120000) */
 export const SEED_CATALOG_SOURCES = [
   'gutenberg',
   'standard_ebooks',
@@ -17,9 +17,18 @@ export const SEED_CATALOG_SOURCES = [
   'gdl',
   'book_dash',
   'bloom',
+  'faded_page',
+  'scp_wiki',
+  'wikinews',
+  'global_voices',
+  'owid',
+  'open_textbook_library',
+  'nasa',
+  'room_to_read',
+  'voa_learning',
 ] as const
 
-/** library_books_source_check (2026-12-04 + 20261204130000) */
+/** library_books_source_check (2026-12-04 + 20261204130000 + 20261205120000) */
 export const LIBRARY_BOOKS_SOURCES = [
   'gutenberg',
   'standard_ebooks',
@@ -37,6 +46,14 @@ export const LIBRARY_BOOKS_SOURCES = [
   'gdl',
   'book_dash',
   'bloom',
+  'faded_page',
+  'scp_wiki',
+  'wikinews',
+  'global_voices',
+  'owid',
+  'open_textbook_library',
+  'nasa',
+  'room_to_read',
 ] as const
 
 export interface CommittableSplit {

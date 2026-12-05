@@ -1,0 +1,717 @@
+{
+ "items": [
+  {
+   "id": "a941b836-1bc2-44ce-92ff-d94edd3507d9",
+   "appeal": "스코틀랜드계 캐나다인의 시를 살핀 1907년 잡지 글.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.4
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "a943cc63-d314-4485-8dad-946a439d8e09",
+   "appeal": "시골 낚시 호텔에서 판사가 살해된다. 말렛 경감 시리즈 2권.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "a94621ae-5eda-4448-81fa-5d4625b24b74",
+   "appeal": "연방파 대 민주공화파. 신생 미국을 두고 벌어진 두 비전의 경쟁.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "a946ddcf-627c-445e-8c83-dbf1dbc787af",
+   "appeal": "이스라엘 최장수 총리 베냐민 네타냐후의 정치 경력.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "a94fad1b-da7f-49d7-896e-a1a1bcd7c1ca",
+   "appeal": "사촌 조니가 찾아온다. 가족처럼 굴지만 누구도 기억하지 못하는 존재.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": [
+    "공포"
+   ]
+  },
+  {
+   "id": "a9503bb4-e6b2-49da-ac84-182d63c19517",
+   "appeal": "'티미'라 불리는 것. 이름은 귀엽지만 정체는 그렇지 않은 SCP.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": [
+    "공포"
+   ]
+  },
+  {
+   "id": "a967f5d1-2394-4dde-8e65-469230950682",
+   "appeal": "재단 직원의 데이트 날. 일상과 기이함이 섞인 짧은 이야기.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "a96ef221-0df1-498d-8eb2-17c7d527c666",
+   "appeal": "인공위성은 몇 개나 떠 있을까? 우주 탐사와 위성 데이터.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "a9933d91-bd1c-4d28-9b4a-b2c8a2b04b88",
+   "appeal": "플로리다 서점에서 한 남자가 손님을 찔러 숨지게 하고 '이유 없다'고 말했다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.4
+   },
+   "cautions": [
+    "폭력",
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "a994d28f-e8a0-42f7-9862-b3c2b9c28403",
+   "appeal": "과수원에서 노래하는 말 못하는 소녀 킬메니. 그녀에게 반한 에릭은 그녀의 비밀을 알게 된다.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "a99dd2e0-ee26-4a24-a07b-7e8b957f27be",
+   "appeal": "격리실 안에서 일어난 죽음. 재단은 어떻게 조사할까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "a9c2b462-fb0f-4966-9ce1-0f2f2e6fdd0c",
+   "appeal": "지구 포유류 생물량의 95%가 인간과 가축이다. 야생 포유류는 얼마나 남았을까?",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.6,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "a9d7e6a2-5fc6-45ce-91f7-1f5212fa29aa",
+   "appeal": "매일 1만5천 명의 아이가 죽는다. 2030년 목표까지 얼마나 남았나?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.7
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "a9e06e7c-2e26-4287-9f3a-b36a92f54a15",
+   "appeal": "무운시로 쓴 네 편의 시극. 캠벨의 운문 비극.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0,
+    "adult": 0.3
+   },
+   "cautions": [
+    "방언·고어 문체"
+   ]
+  },
+  {
+   "id": "a9fd48b9-5ffc-4504-9030-5154dd10e8c5",
+   "appeal": "온타리오·휴런·슈피리어. 캐나다 오대호 지역의 시와 그림, 이야기.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.4
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "aa118171-b05f-4bc9-8de5-6716717fbfec",
+   "appeal": "덴버 포스트를 쥐고 흔든 두 괴짜 신문 경영자 본필스와 태먼.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "aa1a0c2a-619d-43d7-8c4a-0540e964eccb",
+   "appeal": "법정의 한마디에서 시작된 밈이 정치 운동이 되었다. 인도의 '바퀴벌레 정당'.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "aa39c45f-a01e-46d6-9c00-5b030a49f58a",
+   "appeal": "새로운 세계가 지구로 다가온다. 커밍스 SF의 무삭제판.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.4
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "aa5e45e5-8693-40e3-8af2-5ccd6a2e9775",
+   "appeal": "살인 혐의를 받고 사라진 아버지. 아들은 북쪽 땅에서 진실을 찾는다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "aa7679be-0608-42ad-9799-733b8b3cda0a",
+   "appeal": "폭우와 산사태로 스리랑카에서 200명 넘게 숨졌다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.4
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "aa7de940-44b9-4b39-9ad3-b749c02f13a0",
+   "appeal": "인도에서 동쪽으로 여행하는 비벌리와 친구들. 1930년대 소녀 모험물.",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.5,
+    "adult": 0.1
+   },
+   "cautions": [
+    "낡은 표현",
+    "인종·민족 고정관념"
+   ]
+  },
+  {
+   "id": "aa7e4953-d435-4153-b5b2-4d8829ca3736",
+   "appeal": "태어날 때부터 딕 삼촌과 살아온 버사. 그녀를 데려가려는 사람이 나타난다.",
+   "audience_fit": {
+    "child": 0.6,
+    "teen": 0.4,
+    "adult": 0.3
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "aa83a2eb-9b44-47e4-b368-5b46adac99ed",
+   "appeal": "카메룬 청년들은 스크롤 이전에 댄스 플로어에서 만났다. 휴가철 축제 문화.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "aa83de1b-66e5-4e1d-bcd0-72a949971e07",
+   "appeal": "왜 변해야 하지? 짧은 SCP 이야기.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "aa90400a-05e0-47e1-8930-44cf79d8e163",
+   "appeal": "1899년 캐나다 엄마들이 말한 아이 키우기. 몽고메리가 정리한 인터뷰.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "aa98f40b-7633-4a5a-9ac3-8ec2f5458b94",
+   "appeal": "플렘 스놉스는 마침내 저택의 주인이 되었다. 그리고 복수가 다가온다. 3부작 완결편.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.7
+   },
+   "cautions": [
+    "폭력",
+    "방언·고어 문체"
+   ]
+  },
+  {
+   "id": "aaa510f4-864f-44a0-adbf-26d5206aec81",
+   "appeal": "영국의 강경 통제는 어떻게 식민지 저항을 키웠나? 미국 독립 직전을 다룬 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "aaabd616-4ec0-4ccb-b36d-e06bbce7723b",
+   "appeal": "쌍둥이 마녀가 여왕의 자리를 빼앗는다. 코난이 십자가에 매달리는 장면으로 유명한 이야기.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": [
+    "폭력",
+    "성적 내용"
+   ]
+  },
+  {
+   "id": "aac4a4df-0627-4d88-869e-5282e3455878",
+   "appeal": "마조리 테일러 그린 의원 타운홀에서 시위자가 테이저건에 맞고 체포되었다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "aac6106f-d862-43ac-9e93-c363ec5441d9",
+   "appeal": "호텔을 '예술 작품'처럼 짓고 싶은 남자. 싱클레어 루이스의 3대 가족 소설.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.6
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "aac720db-59c9-4962-aae9-ee4487752846",
+   "appeal": "정원의 소녀 우나. 『과수원의 킬메니』로 다시 태어난 원형 이야기.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "aac894ea-f6d0-4881-9000-5c981350dac1",
+   "appeal": "아프리카에서 미국까지 이어진 다이아몬드 밀수 경로. 본드가 잠입한다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.7
+   },
+   "cautions": [
+    "폭력"
+   ],
+   "known_for": [
+    {
+     "text": "1971년 영화화",
+     "url": "https://en.wikipedia.org/wiki/Diamonds_Are_Forever_(novel)"
+    }
+   ]
+  },
+  {
+   "id": "aade2bf8-c70f-4cb6-af22-c662930f8374",
+   "appeal": "다양한 친구를 찾아 함께 노는 즐거움. 추누와 무누의 짧은 동시.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "aae48026-24d0-4449-a6be-5aedf13e7964",
+   "appeal": "남자아이를 원했는데 빨강머리 수다쟁이 소녀가 왔다. 앤은 초록 지붕 집에 남을 수 있을까?",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.8,
+    "adult": 0.7
+   },
+   "cautions": [
+    "낡은 표현"
+   ],
+   "known_for": [
+    {
+     "text": "세계적 고전 소설",
+     "url": "https://en.wikipedia.org/wiki/Anne_of_Green_Gables"
+    }
+   ]
+  },
+  {
+   "id": "ab0577d7-2aa6-48a3-af7b-10337f719728",
+   "appeal": "모두가 알고 있다. 그런데 무엇을? 짧은 SCP 이야기.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "ab1770d3-3728-4464-b18f-db02ce13fdc6",
+   "appeal": "주석 달린 참고문헌은 어떻게 만들까? 자료를 모아 쓰는 법.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "ab1ec9b7-ab9c-4c9c-af52-ecf833ef0d44",
+   "appeal": "가난했지만 행복했던 1920년대 파리. 헤밍웨이가 말년에 돌아본 젊은 날.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.8
+   },
+   "cautions": [
+    "음주"
+   ],
+   "known_for": [
+    {
+     "text": "헤밍웨이 사후 출간 회고록",
+     "url": "https://en.wikipedia.org/wiki/A_Moveable_Feast"
+    }
+   ]
+  },
+  {
+   "id": "ab222b14-5177-4678-b427-f74f8509aab3",
+   "appeal": "들판의 진흙 덩어리들이 지루해서 모험을 떠난다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "ab2a6427-a569-44ec-ae43-ab986bbf8dfa",
+   "appeal": "해변에서 하루 만에 영웅이 된 필포츠. 그는 정말 영웅일까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "ab2a7f79-8882-4c89-93e3-73c9122d61ee",
+   "appeal": "부자 나라가 해외로 보낸 플라스틱은 바다 오염에 얼마나 기여할까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "ab45163b-afae-443d-a8ce-7a273012b6d7",
+   "appeal": "어디로도 이어지지 않는 문. 들어가면 어떻게 될까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": [
+    "공포"
+   ]
+  },
+  {
+   "id": "ab59d6f0-2a95-4317-85f8-427873223069",
+   "appeal": "1930년대 미시시피, 쌍둥이 형제가 연 술집에 무언가가 찾아온다. 2025년 공포 영화.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": [
+    "폭력",
+    "공포"
+   ]
+  },
+  {
+   "id": "ab5b0e28-91c6-44fe-a2e1-28dccfff04ed",
+   "appeal": "모험을 좋아하는 용감한 검은 개미.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "ab64b977-bffd-4e25-bdda-516a67788daf",
+   "appeal": "정식 토론을 요구하는 SCP. 대화 자체가 격리 절차다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "ab684fa1-d399-4f0f-a49d-517c877fec83",
+   "appeal": "세계 전기차 판매와 보급 데이터를 추적한다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "abc1af52-0a4d-4b96-a661-e4651d87a686",
+   "appeal": "사고를 몰고 다니는 떠돌이 벤이 일자리에서도 사건을 만난다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "abcdfde3-83ce-470d-9c7a-9b68410879cd",
+   "appeal": "일곱 여왕에게 청혼한 남자들의 이야기 일곱 편.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "abe349d7-571a-4380-9cd8-286281525e94",
+   "appeal": "화학 평형과 르샤틀리에 원리. 반응은 왜 한쪽으로 기울까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "abe9839d-d696-4c5f-9462-24fb6d20a0a3",
+   "appeal": "화성 바숨의 공주 라나가 펼치는 네 편의 모험. 화성 시리즈 10권.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.6,
+    "adult": 0.4
+   },
+   "cautions": [
+    "폭력",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "abff57fe-64d3-4e21-847c-834813fac8ef",
+   "appeal": "초콜릿으로 마을 하나를 세운 남자, 밀턴 허시.",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.7,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "ac06362a-99a6-4a37-9b2a-beecbb41bc4d",
+   "appeal": "90여 개국의 건강 데이터를 모아 온 조사가 미국 원조 삭감으로 끊길 위기에 있다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "ac0d158f-e182-41e6-9de1-66de0a1ab34c",
+   "appeal": "20세기 초 캐나다 작가들의 단편을 모은 선집.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "ac1c6879-6e03-4673-aa35-74675d868607",
+   "appeal": "샌프란시스코의 역사와 추억을 작가가 자기 방식으로 쓴 도시 전기.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "ac1d801b-dbc4-472d-8917-560621e97328",
+   "appeal": "옛 토론토를 무대로 한 여성 시점의 사랑 이야기 모음.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "ac314f5c-25ca-4f1e-b45d-864a477042d2",
+   "appeal": "HPV 백신으로 자궁경부암을 없앨 수 있을까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "ac3b1111-1ae3-4b50-b583-012473df237a",
+   "appeal": "'regimen'은 무슨 뜻일까? 학습자 질문에 답하는 단어 수업.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "ac46a52b-dfaf-4082-ad55-1c18b15c5852",
+   "appeal": "웃는 여왕 클레오파트라. 로마 권력자들 사이를 헤쳐 나간 여왕의 이야기.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "ac6aaa16-abce-4870-8c42-3c46be74af46",
+   "appeal": "전쟁에서 상처 입은 제이크와 브렛, 그리고 팜플로나의 투우 축제. 길 잃은 세대의 여름.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.8
+   },
+   "cautions": [
+    "음주",
+    "인종·민족 고정관념"
+   ],
+   "known_for": [
+    {
+     "text": "헤밍웨이 첫 장편",
+     "url": "https://en.wikipedia.org/wiki/The_Sun_Also_Rises"
+    }
+   ]
+  },
+  {
+   "id": "ac6feaf7-3c99-40b7-b0fb-94e40a96474d",
+   "appeal": "하룻밤 사이에 무너진 키르기스스탄 권력 2인조. 무슨 일이 있었나?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "ac8923a3-86b3-4dfe-a313-15b6b50acb32",
+   "appeal": "강 건너 초록 불빛만 바라보는 수수께끼의 부자 개츠비. 그가 연 파티의 진짜 목적은?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.7,
+    "adult": 0.9
+   },
+   "cautions": [
+    "음주",
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ],
+   "known_for": [
+    {
+     "text": "미국 소설 대표작",
+     "url": "https://en.wikipedia.org/wiki/The_Great_Gatsby"
+    }
+   ]
+  }
+ ]
+}

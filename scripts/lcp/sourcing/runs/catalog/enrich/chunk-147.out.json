@@ -1,0 +1,666 @@
+{
+ "items": [
+  {
+   "id": "dc245f4c-218d-466d-81cd-fb8cabff7c6c",
+   "appeal": "배 속에 작은 행성이 자라는 남자. 그 행성에는 바다와 구름까지 있다. 기묘하고 짧은 SCP 고전.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.7,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "dc258d94-6d51-4a09-8ad7-0c0c30b1fad1",
+   "appeal": "재단 최고 사령부 O5-13은 누구였나? 기억에서 지워진 인물을 둘러싼 SCP-001 제안서.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.65,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "dc355a63-7f20-41f8-8d81-ea08727f555f",
+   "appeal": "정직한 어부 해리 모건이 대공황 속 밀수에 끌려 들어간다. 헤밍웨이의 거친 생존 이야기.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.65
+   },
+   "cautions": [
+    "폭력",
+    "인종·민족 고정관념",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "dc52718e-b322-4b55-b93c-62863b6f7634",
+   "appeal": "시각장애인과 저시력 참가자를 위한 아르테미스 웨비나. NASA가 달 탐사를 어떻게 '들려주는지' 알린다.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.4,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "dc52de3d-8444-47c8-a4c6-938bebceeaba",
+   "appeal": "개기월식이 달을 붉게 물들인다. 언제, 왜 그런지 쉬운 영어로 설명하는 VOA 기사.",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.7,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "dc57ba1b-c04e-44ae-a72c-d210b387a8e0",
+   "appeal": "농업 종사자 비율을 수백 년치로 어떻게 잴까? 데이터 출처와 정의를 따져 본다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "dc5aa24b-7847-4090-878f-01631fa2ef6d",
+   "appeal": "더블린의 하루를 실험적 문체로 쫓는 조이스의 대작. 독자를 시험하는 소설.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.05,
+    "adult": 0.4
+   },
+   "cautions": [
+    "매우 긴 분량",
+    "성적 내용",
+    "방언·고어 문체"
+   ]
+  },
+  {
+   "id": "dc618206-943b-47c3-9e42-e7eb9c61d331",
+   "appeal": "빨간 머리 소녀들이 샬레 스쿨에 몰려온다. 알프스 기숙학교 시리즈 52편.",
+   "audience_fit": {
+    "child": 0.6,
+    "teen": 0.35,
+    "adult": 0.1
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "dc66d87d-e89e-46a3-92ac-f12ba3d9f5e1",
+   "appeal": "세금과 복지는 소득 불평등을 얼마나 줄일까? 나라별 재분배 효과를 비교한다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "dc7595e0-0f3f-4a68-ab6e-a6a15303fd3e",
+   "appeal": "두 방향으로 움직이는 물체는 어떻게 계산할까? 벡터의 덧셈과 뺄셈을 다룬 물리 교과서 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "dc7f5f6e-45c1-4278-9da9-4cc888f26316",
+   "appeal": "우주비행사가 되려면 어떤 전공이 좋을까? NASA가 지원자 질문에 직접 답한다.",
+   "audience_fit": {
+    "child": 0.45,
+    "teen": 0.75,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "dc85d35d-1072-4a56-aa52-a9accb4326e2",
+   "appeal": "운동만큼 '회복'이 중요하다? 미국 피트니스 업계의 새 흐름을 다룬 쉬운 영어 기사.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.55,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "dc8d722e-dfbc-45f6-bfa5-e803abba4f0e",
+   "appeal": "외딴 섬 카롤린에서 아이들이 자라 섬의 미래를 짊어진다. 『푸른 산호초』 3부.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현",
+    "인종·민족 고정관념",
+    "폭력"
+   ]
+  },
+  {
+   "id": "dca7a3c5-6ef6-461f-bfe9-934def6d3c56",
+   "appeal": "빅테크가 권위주의 정부에 어떻게 협력하는가. 글로벌 보이스 기획을 소개하는 공지.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "dcb13758-b2b5-4fb0-b77d-4fbfdce1bfaa",
+   "appeal": "모두가 행복하도록 설계된 사회, 그 대가는 무엇일까? 헉슬리의 디스토피아 고전.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.8
+   },
+   "cautions": [
+    "성적 내용",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "dcb18d73-1fa9-4d24-83f4-6691d84685ce",
+   "appeal": "병을 앓고 제네바로 보내진 소녀가 앞으로 다닐 샬레 스쿨을 기다린다. 시리즈 47편.",
+   "audience_fit": {
+    "child": 0.6,
+    "teen": 0.3,
+    "adult": 0.1
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "dcc39b6e-03b9-4ac1-b942-580dc420f2d0",
+   "appeal": "어린 시절 만난 아브릴을 잊지 못하는 시인 폴. 몽고메리의 짧은 사랑 이야기.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "dcce8621-d04c-4bdb-926e-348c66e5e9a9",
+   "appeal": "『빨간 머리 앤』 작가는 어떻게 작가가 됐을까? 몽고메리가 직접 쓴 등단기.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.55,
+    "adult": 0.6
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "dcd3e070-b13a-4bac-b4ae-94c7f1d4654e",
+   "appeal": "가족 세우기 치료로 알려진 독일 심리치료사 헬링거, 그리고 그를 둘러싼 논란.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.25,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "dcfd2830-ef27-4686-a39d-c5618516f60e",
+   "appeal": "달 기지에서 굴러갈 바퀴는 어떤 모양이어야 할까? NASA 바퀴 설계 대회.",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.65,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "dd082812-4fb6-4d73-87e5-6d475cc606f9",
+   "appeal": "세계의 곡창 우크라이나와 러시아가 전쟁을 하면 식탁은 어떻게 될까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.7
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "dd15108c-d7f7-4614-957d-c41feeea8f60",
+   "appeal": "스피기 홀스의 바닷가 집에서 아이들이 납치된 왕자를 숨긴다. 시크릿 시리즈 2편.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.3,
+    "adult": 0.1
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "dd1db507-410d-4838-893a-b473a6a7bc57",
+   "appeal": "매켄지·셀커크·심프슨은 캐나다 서부를 어떻게 열었나. 탐험가와 개척자 평전.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.45
+   },
+   "cautions": [
+    "낡은 표현",
+    "인종·민족 고정관념"
+   ]
+  },
+  {
+   "id": "dd217cb7-fecb-414c-9328-551a29fedee7",
+   "appeal": "남에게는 거침없으면서 자기 비판은 못 견디는 사람을 뭐라 할까? 1분 영어 표현.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.75,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "dd2a1fc1-1aeb-4f24-9ef7-a4fd37e1a350",
+   "appeal": "『메인 스트리트』 작가의 단편 13편. 미국 소도시 사람들의 허영과 꿈.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.6
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "dd2cc6d2-9c5e-4ff4-a20d-71388de5d564",
+   "appeal": "비가 오지 않는데 왜 홍수가 날까? 카메룬 부에아를 덮치는 화산 이류의 정체.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "dd499883-d9ea-43f4-b87c-5ea6119c5879",
+   "appeal": "84일 동안 한 마리도 못 잡은 노어부가 거대한 청새치와 사흘을 싸운다.",
+   "audience_fit": {
+    "child": 0.25,
+    "teen": 0.75,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "dd5567d3-b657-4ffc-a83d-26fd7f99dd06",
+   "appeal": "조카를 상대로 세상 이야기를 늘어놓는 괴짜 삼촌. 웰스의 첫 문학 책인 풍자 대화.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.25,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "dd58f5ef-bdf0-473b-8f93-2a3827155c9e",
+   "appeal": "빅풋은 실재한다. 다만 인류보다 먼저 이 땅의 주인이었다면? 유명한 SCP-1000.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.7,
+    "adult": 0.65
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "dd5dc875-b3e2-4a4a-ad55-a06b344f441a",
+   "appeal": "세상의 상태를 이해하는 데 꼭 필요한 지표 12개는 무엇일까?",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.6,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "dd6f2db2-3aa5-435c-9466-edc2f2ed09ee",
+   "appeal": "'인간 수명의 한계'라는 예측은 왜 번번이 깨졌을까? 최고 기대수명의 상승을 본다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.55,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "dd87f968-2f02-416a-b2d1-0adf25692975",
+   "appeal": "대서양을 잇던 커나드 여객선의 역사. 바다 위 사교와 문화의 시대.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.25,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "dd9a57d9-1ada-4110-b6f8-94ec2af8c8f8",
+   "appeal": "폭염과 건조함이 겹친 텍사스에 산불 위험이 높아졌다는 기상 기사.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.4,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "dd9ae5df-29f2-4aa5-8051-5bb4608b24a5",
+   "appeal": "1915년, 열두 명의 캐나다 여성은 전쟁이 끝나면 무엇이 바뀌길 바랐을까.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.25,
+    "adult": 0.5
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "ddae8171-21e0-4882-9bbd-5f579d52bad2",
+   "appeal": "어둠 속 성에서 홀로 자란 '나'가 처음 바깥으로 나온다. 러브크래프트의 짧은 공포.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.65
+   },
+   "cautions": [
+    "방언·고어 문체"
+   ]
+  },
+  {
+   "id": "ddc03b71-72b9-4c81-b8f0-dfe2c503bd92",
+   "appeal": "아소카 왕 시대 인도, 알리바이를 둘러싼 음모. 탤벗 먼디의 판타지 단편.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.45
+   },
+   "cautions": [
+    "낡은 표현",
+    "인종·민족 고정관념"
+   ]
+  },
+  {
+   "id": "ddd0b9a8-6203-4aaf-b58c-4fa49c40b844",
+   "appeal": "후쿠시마 앞바다에서 규모 7.3 지진이 일어났다. 피해와 대응을 전한 기사.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.5,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "dde68473-d9e5-452a-9e61-bcd893e52620",
+   "appeal": "캐나다 역사학자 코크런을 동료 이니스가 기리는 짧은 추도문.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.35
+   },
+   "cautions": []
+  },
+  {
+   "id": "de0760b0-06ea-4b40-9b15-21fe1f00d357",
+   "appeal": "새는 살아남은 유일한 공룡이다. 깃털부터 비행까지 새의 모든 것을 쉬운 영어로.",
+   "audience_fit": {
+    "child": 0.65,
+    "teen": 0.6,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "de0bb369-908d-4a69-b475-84636aeecc3d",
+   "appeal": "민간 달 탐사선들이 성공과 실패를 오간다. 왜 달 착륙은 여전히 어려울까?",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.65,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "de1e64d3-92d4-4aeb-a510-8c9fad933fe7",
+   "appeal": "게임으로 배우면 더 재밌을까? 수업에 게임을 쓰는 교사들을 다룬 기사.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.65,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "de315a65-683c-46d3-bba3-bd4238a24add",
+   "appeal": "헤밍웨이가 스페인 투우를 직접 보고 쓴 논픽션. 죽음과 용기에 대한 집착.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.15,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력",
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "de3ea42d-9ceb-4375-8244-cb5e470cef5c",
+   "appeal": "형이 된 네오, 엄마의 관심이 동생에게 쏠리자 서운하다. 가족 그림책.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "de442ccf-14b6-4c95-be3c-a1045cb56d34",
+   "appeal": "안개 속 절벽 위 높은 집에는 누가 살까? 러브크래프트의 몽환적 단편.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": [
+    "방언·고어 문체"
+   ]
+  },
+  {
+   "id": "de624f1c-43ce-4caa-82c7-e4ec11455567",
+   "appeal": "학술 영어 문장 패턴 4편. 논문다운 문장은 어떻게 짜일까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "de62b61b-887c-44e5-a7fc-03b6cbb3459d",
+   "appeal": "나라 크기를 인구에 맞게 다시 그리면 세계지도는 어떻게 보일까?",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.65,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "de63be92-b3a4-462e-bcea-712a8868c920",
+   "appeal": "오른손 손가락이 없는 테오는 그래도 그림을 그리고 싶다. 꿈을 향한 그림책.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "de6c8d12-3120-4d6a-8468-d1d23c90b7f8",
+   "appeal": "얕은 바다에서 헤엄치던 아기 물고기 플렉 플록에게 어떤 행운이 찾아올까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "de76fbe3-af27-4400-8a6c-645125c09779",
+   "appeal": "이 문서를 읽는 순간 당신도 이야기의 일부가 된다. 메타픽션 케테르 SCP.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.7,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "deaac5dc-6885-42a1-9893-8f7240ebb923",
+   "appeal": "알바니아 팩트체크 매체가 조직적 공격을 받았다. 글로벌 보이스의 연대 성명.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "deb22614-78ba-4631-9af2-de09d70804e1",
+   "appeal": "젊은 아내의 죄를 대신 감옥에 간 애덤 멜포트. 이후 그는 자기 삶을 어떻게 다시 쓸까. 버컨의 소설.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.55
+   },
+   "cautions": [
+    "낡은 표현",
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "debd7068-2893-4b91-8926-dcce4584290b",
+   "appeal": "세계의 거대한 문제를 이해하기 쉽게 써 줄 작가를 찾는다. Our World in Data의 채용 공고.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "debf1b7d-861d-4cff-95da-ada8a4a8ad3a",
+   "appeal": "경매에 나온 파베르제 달걀 뒤에 소련 첩자가 숨어 있다. 제임스 본드 단편.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "ded951ba-8e60-4695-9ed9-782249cd1075",
+   "appeal": "여섯 살이 되었다! 푸와 크리스토퍼 로빈이 나오는 밀른의 동시 35편.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.3,
+    "adult": 0.35
+   },
+   "cautions": []
+  },
+  {
+   "id": "dee3276c-a8de-457a-91a3-19b8664f356b",
+   "appeal": "세상의 큰 문제를 걱정한다면 왜 진보부터 알아야 할까? 데이터 사이트 창립자의 답.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "df03ccce-43e6-4df6-bbdf-7f3a7d1969f8",
+   "appeal": "사막 도시 잠불라의 여관에서 손님들이 사라진다. 코난이 그 비밀과 맞선다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.55
+   },
+   "cautions": [
+    "폭력",
+    "인종·민족 고정관념",
+    "성적 내용"
+   ]
+  },
+  {
+   "id": "df044bd1-eef0-4fed-95b7-2b66815dc6ac",
+   "appeal": "엘리자베스 시대 귀족 청년이 수백 년을 살다 어느 날 여자가 된다. 울프의 환상 전기.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.65
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "df07ef16-e708-49df-9c7d-d6ec99c6679f",
+   "appeal": "노벨평화상을 받고도 감옥에 있던 류샤오보가 61세로 숨졌다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.6
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "df197132-1c63-40ef-8771-74b730b72e6e",
+   "appeal": "2030년까지 모두에게 깨끗한 물을 — 그 약속은 얼마나 지켜지고 있을까?",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.5,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "df1d93ec-f274-477b-9461-bcf44eb7c837",
+   "appeal": "불꽃 같은 눈을 한 유령 개 블랙 셕. 그것을 본 사람에게는 어떤 일이 생길까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.7,
+    "adult": 0.55
+   },
+   "cautions": []
+  }
+ ]
+}

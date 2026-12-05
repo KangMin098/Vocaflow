@@ -1,0 +1,652 @@
+{
+ "items": [
+  {
+   "id": "d904df5d-25e6-4b9a-aaef-60e6c0fd28b6",
+   "appeal": "호주 선샤인코스트 럭비 리그가 9월 18일 결승을 향해 간다. 지역 스포츠 시즌 일정을 전한 짧은 기사.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.45,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "d90bef26-6656-47bd-9c51-e63627f59d30",
+   "appeal": "아무도 운영하지 않는 라디오 방송국이 끝없이 숫자를 읽는다. 그 숫자는 무엇을 세고 있을까?",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.7,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "d90ecea8-750f-4ac0-9610-e4bf0a6586bf",
+   "appeal": "운에 기대지 말라 — 언론 재벌 비버브룩이 성공하는 사람의 태도를 직접 조언한다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "d91a32b5-d59e-40ba-9795-9cb468c64ce1",
+   "appeal": "스스로 공간을 늘려 가는 다면체 구조물 '건축가'. 그 안에 들어간 탐사대는 무엇을 봤나.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.7,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "d930232c-3cf8-4cbe-bbb1-bdb09568a737",
+   "appeal": "열 때마다 원하는 피자가 나오는 상자. 직원들이 탐내는 귀엽고 평화로운 SCP.",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.75,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "d934e51e-25ee-4624-97ca-0afc4a15355a",
+   "appeal": "산책하던 고양이 루비가 빈 미용실에 들어가 새 모습에 도전한다. 결과는?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "d94663f5-c26a-40e6-b064-8d97c5b00109",
+   "appeal": "「다크 나이트」의 조커로 오스카를 받은 히스 레저의 짧은 생애를 쉬운 영어로.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.65,
+    "adult": 0.6
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "d9555611-40fe-4c78-a321-972147390874",
+   "appeal": "다중우주 신입생 오리엔테이션에 온 것을 환영합니다. 엉뚱한 세계관 소개 코미디 단편.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.7,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "d964b91a-a071-4847-a002-c230d5fccf89",
+   "appeal": "케네디 가문의 아들, 환경 변호사에서 백신 논쟁의 중심인물이 된 RFK 주니어를 다룬 백과 문서.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "d972990c-89ff-41a2-a827-557d0ed0d22c",
+   "appeal": "지도에 없는 도시 데일포트에 들어선 사람들은 왜 그곳을 떠나고 싶어 하지 않을까?",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.65,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "d97c662b-d76a-411a-b05b-e90d7f15b7f4",
+   "appeal": "대공황의 늪에서 루스벨트는 뉴딜로 무엇을 바꿨나. 미국사 교과서 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "d99218ed-cbe0-4fca-a990-5205bbd12c04",
+   "appeal": "호주식 풋볼 명문 브리즈번 라이언스의 역사와 기록을 쉬운 영어로 정리했다.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.45,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "d9aa88a6-0f0a-4da3-88fb-00c9308e0bf6",
+   "appeal": "아이오와 목사관의 발랄한 진저가 우편 당국과 말썽을 빚는다. 1920년대 가족 코미디.",
+   "audience_fit": {
+    "child": 0.25,
+    "teen": 0.5,
+    "adult": 0.45
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "d9b81d05-dc51-4224-b8a3-9f937d8f1666",
+   "appeal": "미래를 예고하는 시계. 시곗바늘이 가리키는 일은 반드시 일어날까?",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.7,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "d9b90f9e-e06a-4c6c-8303-8f33b1021326",
+   "appeal": "재소자 가족에게 터키 교도소의 실상은 왜 보이지 않나. 이를 기록하는 디지털 매체를 소개한다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "d9c24fc4-b05d-45c7-93d4-d101e18a9dd0",
+   "appeal": "울리면 어디선가 집사가 나타나는 종. 단, 이 집사는 자기 규칙이 있다.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.7,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "d9dccf8e-a2e8-4f86-a746-7f3cdaa9386b",
+   "appeal": "바다에서 사라졌던 영국 군함의 승무원들이 피로 된 몸으로 돌아왔다. 케테르급 해양 공포.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.65,
+    "adult": 0.6
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "d9deaf21-1fb7-4bf0-8409-6770fa345050",
+   "appeal": "산불을 막으려고 전력회사가 북부 캘리포니아의 전기를 끊는다. 계획 정전 첫날의 기사.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.5,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "d9e5322e-abfe-4d7e-8337-009a8f06b394",
+   "appeal": "필리핀에서 아동 학대 영상을 만든 호주인 범죄자를 다룬 백과 문서.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0,
+    "adult": 0.3
+   },
+   "cautions": [
+    "성적 내용",
+    "폭력",
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "d9f2c3c7-5c12-4e95-87e1-93ac099c0ae9",
+   "appeal": "삼촌의 손아귀와 수상한 '사고'를 피해 달아난 청년 제러미. 형사 재스퍼 쉬리그가 뒤를 쫓는다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.55,
+    "adult": 0.6
+   },
+   "cautions": [
+    "낡은 표현",
+    "방언·고어 문체"
+   ]
+  },
+  {
+   "id": "d9fc7d53-09c1-4cf1-b661-0ca860f2fd97",
+   "appeal": "보전이라는 이름으로 땅을 빼앗긴다면? 탄자니아 마사이족의 '녹색 수탈' 싸움.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "da0157e9-ee74-4ed6-9cff-6440c7d065df",
+   "appeal": "모피·밀·철도는 캐나다 경제를 어떻게 만들었나. 이니스의 경제사 논문 모음.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.15,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "da0c16b9-3905-4bf3-9961-eeea9b50a323",
+   "appeal": "가족에게 꼭두각시 같던 아카디아의 미녀 비온드가 스스로 선택을 시작한다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.5,
+    "adult": 0.55
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "da15f7e8-1546-40c6-9a27-aac21d708616",
+   "appeal": "서인도, 러시아, 미국을 배경으로 한 긴 단편 여덟 편. 끝나지 않는 꿈 같은 사랑의 이야기.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.55
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "da232e92-1383-4016-8410-dd0356171e62",
+   "appeal": "DNA는 어떻게 발견됐고 어떻게 생겼을까? 미생물학으로 생명의 비밀을 푼 과정을 다룬 교과서 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "da2c1695-bf41-4ba6-b4a9-aaacfab5a359",
+   "appeal": "에티오피아의 인기 틱토커가 스스로 목숨을 끊었다. 플랫폼은 그 죽음에 책임이 없는가.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.65
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "da3472ae-9703-4696-888d-20ae8cc5cb19",
+   "appeal": "문화란 무엇이며 고급·대중·하위·반문화는 어떻게 다른가. 사회학 교과서 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "da4aa856-bfbb-4cba-99e5-f423c3fdf7fa",
+   "appeal": "왜 생물은 굳이 성으로 번식할까? 감수분열과 그 변이를 다룬 생물 교과서 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.55,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "da4c3132-115e-4b00-82d9-58d9e9fad9dd",
+   "appeal": "영국 시골 집을 떠나 화려한 세계로 들어선 샬럿. 그녀를 기다린 건 사기일까 사랑일까.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.55
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "da633e35-8ce5-46c6-8741-938d2a87d3ca",
+   "appeal": "창의성은 어떻게 혁신과 발명이 되는가. 창업가를 위한 아이디어 도구를 다룬 교과서 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.55,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "da6815f6-e587-4258-9a94-4ed221b9863c",
+   "appeal": "할머니 집 콩밭에서 놀던 남이 마을 콩 축제를 맞는다. 무슨 일이 벌어질까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "da85bae1-4cd1-4614-8e45-6ccd6c475adf",
+   "appeal": "어떤 나라 사람은 다른 나라보다 에너지를 수십 배 쓴다. 세계 에너지 소비 격차를 비교한다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.55,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "da8aa5b5-935f-49c3-baae-bac2a5790450",
+   "appeal": "가을 숲의 빛과 소리를 몽고메리가 풍부한 언어로 그린 짧은 에세이.",
+   "audience_fit": {
+    "child": 0.25,
+    "teen": 0.45,
+    "adult": 0.55
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "da8f777f-f084-4925-ab3e-4fd2bdfc9602",
+   "appeal": "셰익스피어 무대에서 「스타트렉」 피카드 선장까지, 배우 패트릭 스튜어트의 생애.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "dab5b9f0-089f-48c6-9896-63d389f49e8e",
+   "appeal": "그들이 원하는 건 피뿐이다. 클레프 박사가 등장하는 음울한 공포 단편.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.55
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "dab8f6fb-07c5-4c2e-b731-04c8324c83fa",
+   "appeal": "반장이 된 대럴의 말로리 타워스 마지막 학기. 친구들과의 작별은 어떻게 올까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.4,
+    "adult": 0.15
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "dabe05f5-fd08-421f-a09a-edfdf9125388",
+   "appeal": "거침없는 농담으로 뜬 코미디언 맷 라이프의 경력을 정리한 백과 문서.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "dac833ea-be19-4a09-8d31-f1507d2963c7",
+   "appeal": "공공정책은 누가 어떻게 만드는가. 정책 유형과 영역을 다룬 미국 정부 교과서 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "daca35b6-201e-47cc-9160-ffcc02b54c9f",
+   "appeal": "교황은 누구이고 어떻게 뽑힐까? 가톨릭 수장의 역할과 역사를 쉬운 영어로.",
+   "audience_fit": {
+    "child": 0.35,
+    "teen": 0.6,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "dad454a8-8301-41a0-8f02-7d8799f3a276",
+   "appeal": "1813년, 나폴레옹의 침공 위협 속 영국. 첩자들의 집에서 칼과 망토의 로맨스가 펼쳐진다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.55,
+    "adult": 0.55
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "dae8ac30-e7b3-4744-bbc2-8a0ee22c33e5",
+   "appeal": "모든 수학 계산에 끼어드는 '사라진 숫자'. 이것을 알게 된 사람에게 무슨 일이 생길까?",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.75,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "daef5b5d-7a19-434c-8399-d45a4f26ddee",
+   "appeal": "EU 규제에 맞춰 인증 코코아를 키우는 카메룬 농부들. 그래도 공정한 값은 언제 받나.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "db0c5b2a-5f7b-4d84-ae2b-d28522cb618a",
+   "appeal": "열여섯 살 앤이 에이번리 학교 선생님이 된다. 엉뚱한 쌍둥이와 이웃 사이 앤의 다음 장.",
+   "audience_fit": {
+    "child": 0.6,
+    "teen": 0.75,
+    "adult": 0.6
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "db2b9810-d473-49ea-8027-b525fcfd1bcd",
+   "appeal": "전기·교통·토지 이용 중 어디서 온실가스가 가장 많이 나올까? 부문별 배출을 쪼개 본다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.55,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "db3d6931-eee5-45fc-a7d2-f27e104e1b2e",
+   "appeal": "바나나 등가 선량을 강제로 준다고? 방사능 바나나에 관한 우스꽝스러운 SCP.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.75,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "db4fc5d8-8e3c-43ae-9b65-e010443292b5",
+   "appeal": "놀란의 「배트맨 비긴즈」: 브루스 웨인은 어떻게 배트맨이 되었나. 영화를 쉬운 영어로 소개.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.7,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "db716b6e-f329-4ca6-bf23-529112c15035",
+   "appeal": "1920년대의 새로운 성적 자유를 다룬 앤더슨의 소설. 공장을 떠난 남자가 찾는 삶.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.15,
+    "adult": 0.5
+   },
+   "cautions": [
+    "성적 내용",
+    "인종·민족 고정관념",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "db78b314-e6f3-4320-8672-cadd85ced21b",
+   "appeal": "길 잃은 꿀벌을 코끼리가 도와준다. 벌집일까, 동굴일까? 집 찾기 그림책.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "dbbc2674-1391-4a0f-ba74-5bd1add2ec96",
+   "appeal": "NASA+ 영상을 메릴랜드 영화관 큰 화면에서 본다. 첫 극장 상영 소식.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.45,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "dbc079ad-6dd3-4087-8b14-b7e5f67b52f9",
+   "appeal": "20대에 백악관 대변인이 된 캐롤라인 레빗의 경력을 정리한 백과 문서.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "dbcde361-2e02-4361-80ab-e9ef6e7b4951",
+   "appeal": "우주의 암흑물질을 찾을 유클리드 망원경이 플로리다에서 발사됐다.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.65,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "dbd398c9-e87f-4b35-b31f-b396525f7877",
+   "appeal": "가방이 없어졌는데 아무도 가져갔다고 하지 않는다. 마을 어른은 범인을 어떻게 찾을까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "dbd59252-4166-41fa-b708-8124a013c07a",
+   "appeal": "북한 김일성의 동생 김영주가 101세로 사망했다. 그의 정치 경력을 전한 기사.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "dbd63985-cc1c-4916-b76f-4d0202a479db",
+   "appeal": "남자들이란! 영국 상류층의 슬픔과 새 출발을 풍자로 그린 서켈의 풍속 소설.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.25,
+    "adult": 0.55
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "dbd6dcdf-fa61-4f0e-a503-4c4d56bd31a6",
+   "appeal": "다시 돌아가도 그렇게 하겠다. 템스 강변 '좋았던 옛날'을 회고하는 소설.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.25,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "dbda96b0-6246-47a1-8f58-1ed5c7b343ce",
+   "appeal": "전기와 인터넷이 끊기는 곳에서 AI 경쟁은 어떤 의미일까. 사하라 이남 아프리카의 현실.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "dbdab558-77da-46fa-81f9-a58ee0eb93b0",
+   "appeal": "히틀러를 죽이러 시간여행을 반복한 연구원이 결국 금지당했다. 블랙 코미디 단편.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.7,
+    "adult": 0.6
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "dbe21ea5-17c7-4abd-98ab-b7b720cd51ec",
+   "appeal": "베네수엘라 성스러운 산의 마리아 리온사 신앙. 퀴어 영매들이 성별의 경계를 다시 쓴다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "dbeb4d28-d4a4-41a8-bc1c-d6eb6c4f25ac",
+   "appeal": "밴시 탑에서 울음소리가 들린다는 소문. 다섯 명의 탐정단이 마지막 사건에 나선다.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.35,
+    "adult": 0.15
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "dbfc2d2e-c96c-41ee-8588-8ba2325b9799",
+   "appeal": "1707년 노르망디, 감옥에서 갓 나온 로제는 조용히 살고 싶지만 음모가 그를 놓아주지 않는다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.55,
+    "adult": 0.55
+   },
+   "cautions": [
+    "낡은 표현",
+    "폭력"
+   ]
+  }
+ ]
+}

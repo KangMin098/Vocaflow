@@ -67,3 +67,16 @@
 ## 같은 기준의 비발행 행 (참고)
 
 ready 9권 · archived 12권도 보호기간 내다. 권리 게이트 SQL 은 **적용하지 않는다**(사용자 결정 2026-12-04) — 초안은 새 발행에만 적용되는 형태의 문서로만 남겼다.
+
+## ⑧ 재판정 — 한국 기준 + 본국 기준 2축 (2026-12-05)
+
+새 규칙(본국 만료 — 저작권법 제3조 제4항)으로 위 34권을 **재판정만** 했다. 상태·노출·`copyright_safe_in_kr`는 그대로이고, 결과는 각 책 `curation_metadata.rights_review.rejudge_20261205`에만 덧붙였다.
+본국이 미국이 확실하지 않으면(영국 저자·런던 초판 등) 이 규칙을 쓰지 않고 사망연도 규칙으로만 본다.
+
+| 재판정 | 권수 | 책 |
+|---|---:|---|
+| 본국 미국 + 미국 PD → 한국 `pd`(`origin_expired_us`, **법률 확인 필요**) | 20 | A Voice from the South · Black No More · Darkwater · Four-Day Planet · Little Fuzzy · Gentlemen Prefer Blondes · Green Forest Stories · Green Meadow Stories · Hardy Boys 3권(Hunting for Hidden Gold · The Mystery of Cabin Island · The Secret of the Old Mill) · Ralestone Luck · Star Born · Short Fiction 3권(Frank Belknap Long · Philip K. Dick · Robert Sheckley) · The Big Time · The Bungalow Mystery · The Survivors · Triplanetary |
+| 본국 미국 아님·불확실 → 한국 `protected` 유지 | 14 | Wodehouse 7권 · Christie 4권 · Futility(Gerhardie) · Lud-in-the-Mist(Mirrlees) · The Poisoned Chocolates Case(Berkeley) · Poetry(T. S. Eliot — 미국 출생·영국 귀화, 런던 초판) |
+
+- Hardy Boys·Nancy Drew 4권은 Stratemeyer Syndicate(미국)의 업무상 저작으로 보았다. 실제 집필자(Leslie McFarlane은 캐나다인)를 저작자로 볼지는 전문가 확인 항목이다.
+- `origin_expired_us` 20권은 공개 전에 제3조 제4항 적용을 전문가가 확인해야 한다. 확인 전에는 기존 표지(`hide_before_public_launch`·`keep_takedown_on_request`)를 그대로 따른다.

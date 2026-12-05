@@ -1,0 +1,651 @@
+{
+ "items": [
+  {
+   "id": "e640664b-94a0-4ae9-87fd-14581a732643",
+   "appeal": "SCP-001의 정체는 '원형'이라 불리는 존재다? 닥터 기어스가 제안한 초기 001 이야기.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "e649c82e-25ce-438b-89b9-826ce3090e52",
+   "appeal": "브라더스 선샤인코스트가 시니어 럭비 첫 승을 거뒀다. 지역 스포츠 기사.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.35,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "e64f9f7f-a4e8-4c32-8f1e-57ea8fdc332f",
+   "appeal": "마하티르 전 총리의 아들이자 사업가인 미르잔 마하티르를 다룬 문서.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.25,
+    "adult": 0.35
+   },
+   "cautions": []
+  },
+  {
+   "id": "e674ac10-4a58-4dcb-9efd-3156667ccf11",
+   "appeal": "1940~42년 중동, 공군력은 전쟁을 어떻게 바꿨나. 동시대에 쓰인 공중전 기록.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.45
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "e6807cfb-ed32-49b7-a32b-8db05602bd0e",
+   "appeal": "열다섯 살 로라가 시골 학교 교사가 되고, 앨먼조와의 사랑이 시작된다. 초원의 집 마지막 권.",
+   "audience_fit": {
+    "child": 0.7,
+    "teen": 0.55,
+    "adult": 0.4
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "e687696f-281b-44fe-8959-68739fa2163a",
+   "appeal": "온 세상 아이들을 위한 그림을 그리는데 노란 물감이 사라졌다. 노랑은 어디 갔을까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "e6941742-7c63-474d-981b-1cd78db2269f",
+   "appeal": "법원은 어떻게 움직이고 어떤 법이 있을까. 사법부를 다룬 정치학 교과서 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "e6a7147e-569e-4f4d-88a3-c3c0f995a893",
+   "appeal": "러시아 시민들은 어떻게 시위로 환경 재앙을 막아 냈을까. 시민 저항의 기록.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "e6c93ec2-8384-41a6-97f1-37a416a1c42c",
+   "appeal": "말라카 술탄국과 인도양 교역망. 1400년 이후 아시아의 연결을 다룬 세계사 교과서 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "e6d39df9-398d-4397-baa6-1b51992ade03",
+   "appeal": "불타는 알렉산드리아 도서관, 그리고 문명 이후의 세계. 재단 세계관의 묵시록 단편.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.55,
+    "adult": 0.6
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "e6dd8a3d-1039-400b-9bc0-6800c3309b91",
+   "appeal": "1793년 공포정치의 파리, 변호사 바스티앵 앞에 스칼릿 핌퍼넬이 나타난다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.55,
+    "adult": 0.55
+   },
+   "cautions": [
+    "낡은 표현",
+    "폭력"
+   ]
+  },
+  {
+   "id": "e6e5eebc-b313-4f6a-822c-1ca2fab1a296",
+   "appeal": "네 식구 가족의 일상과 소동을 담은 블라이튼의 어린이 소설.",
+   "audience_fit": {
+    "child": 0.75,
+    "teen": 0.15,
+    "adult": 0.05
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "e6e6f2ba-24dc-4f7e-8bc3-fead449f5fc7",
+   "appeal": "베네수엘라에 쌍둥이 지진이 덮쳤다. 시민들이 직접 구조와 구호에 나선 현장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.6
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "e70455b7-9f18-43f9-828f-b0711e932ed0",
+   "appeal": "다섯 명이 다시 모였는데 성홍열 소동으로 계획이 꼬인다. 페이머스 파이브 21편.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.35,
+    "adult": 0.15
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "e719bc85-3d00-4f47-bce2-9a1f2f9c9ac3",
+   "appeal": "러시아 일자리라더니 전선이었다. 방글라데시 남성들이 빠진 모집 함정을 추적한다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.65
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "e71c7f5b-e5b3-4546-90e4-31e73d7fe3b8",
+   "appeal": "AI로 만든 가짜 뉴스 사이트 70곳이 콩고 분쟁 기사를 쏟아냈다. 현지 기자들은 몰랐다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "e72f92fe-7b41-4a93-b95b-4a7e5af5977b",
+   "appeal": "두 길로만 닿는 에식스 갯벌 마을 솔티. 캠피언이 마을의 오래된 비밀을 캔다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.55
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "e7343eed-84d8-4b28-a79a-d3e0fff65ad4",
+   "appeal": "흙이 다 해 60번의 수확만 남았다? 널리 퍼진 주장을 데이터로 검증한다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.6,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "e73b8b93-918a-4a54-bad4-a85a2d397d15",
+   "appeal": "기체의 압력·부피·온도는 어떻게 엮여 있을까. 기체 법칙을 다룬 화학 교과서 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "e75559a4-c42f-4ea2-95ea-513f213792d7",
+   "appeal": "기후변화로 식량 생산이 흔들린다. 그래도 농부들이 할 수 있는 적응책은 있다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.55,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "e76e0b99-7280-45a0-9c82-513c18d0cbe2",
+   "appeal": "캐나다 북부 황야로 들어가 산 신혼부부, 아내가 쓴 자서전.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.55
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "e77c9a2a-020d-4575-b5ee-1d319f1860eb",
+   "appeal": "일과 에너지는 어떻게 연결될까? 일·일률·에너지 보존을 다룬 물리 교과서 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "e79468ce-6f5f-4ee7-a4da-4bf696f11ac0",
+   "appeal": "브라더스 클럽이 선샤인코스트 A그레이드 럭비에 합류한다. 클럽 회장 인터뷰.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.3,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "e79b679b-1c2b-4790-b97a-dbcf61bdb63f",
+   "appeal": "감기부터 결핵까지, 호흡기 감염은 어떻게 생길까. 미생물학 교과서 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "e7ae4eac-0cda-4046-a295-50221a0b4249",
+   "appeal": "반 LGBTQ+ 운동은 왜 '서구 수입품을 막는다'는 명분을 내세우나. 아프리카 담론 분석.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "e7baae67-dbfa-4286-bbd0-ce5d2ee2b7ef",
+   "appeal": "미국 대법관 존 폴 스티븐스가 99세로 별세했다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "e7cb7f1e-29ad-4bd9-942d-1f0bca9bf61a",
+   "appeal": "NASA가 버지니아주와 에너지 안보 협력을 시작한다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "e7d03b15-d819-4164-90cf-d59fbba8f54f",
+   "appeal": "두 형제가 낚시를 간다. 양동이에는 무엇이 담길까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "e7d8d08c-f116-457e-ad51-9c203216e349",
+   "appeal": "금성 바닷속 해저 도시, 그 문명은 지구를 지배할 수 있었을까. 1940년대 SF.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.55
+   },
+   "cautions": [
+    "폭력",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "e7e64a3f-089b-4614-8aa3-80cfa1f88dfa",
+   "appeal": "19세기 미국의 종교 부흥과 공동체 실험. 미국사 교과서 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "e7f41fe3-ac4e-4bdf-a87e-27b48cf60aa4",
+   "appeal": "존슨 우주센터의 멘토가 학생 인턴을 NASA 인재로 키우는 과정.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.5,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "e7fee7c6-5b6f-4a32-9daf-560629d1c28b",
+   "appeal": "미국이 베네수엘라 대통령 마두로를 체포했다. 충격적 사건을 전한 기사.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.55,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "e825b64d-9b63-4458-a065-7096b237f61a",
+   "appeal": "악마 헥터와 공포의 티타니아. 카인과 아벨까지 얽힌 거대한 SCP-6666.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "e82d278c-0dda-4019-9de4-f1cd2d3fd67e",
+   "appeal": "NASA 직원이 참석 가능한 대규모 행사 판정 목록. 행정 공지.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.05,
+    "adult": 0.2
+   },
+   "cautions": []
+  },
+  {
+   "id": "e84d2fc0-7496-4167-8d0e-5cd077e04a95",
+   "appeal": "1920년대 젊은 물리학자가 천재 과학자 집에 들어가 그 아내에게 빠진다. 헉슬리의 소설.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.25,
+    "adult": 0.6
+   },
+   "cautions": [
+    "성적 내용"
+   ]
+  },
+  {
+   "id": "e8589a68-8508-4ec5-bea3-eb664beed541",
+   "appeal": "달 기지에서 달릴 유인·무인 로버는 어디까지 왔을까. NASA 진행 보고.",
+   "audience_fit": {
+    "child": 0.25,
+    "teen": 0.55,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "e8778f5a-6f21-497a-9d41-5752109171f6",
+   "appeal": "물은 왜 끓고 얼까? 분자 사이 힘과 상변화를 다룬 화학 교과서 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "e8a8f0cc-7e1d-47a6-b0ca-49ecd5c5ff99",
+   "appeal": "시위할 권리는 있지만 대가가 따른다. 유럽 인권 체계 속 시위의 현실.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "e8ae5cf0-bf0b-4751-a6e3-af964caf902f",
+   "appeal": "이것이 당신의 마지막 SCP입니다! 재단 세계관을 비튼 코미디 단편.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "e8b4d110-d9af-4210-9227-5e4d6009935f",
+   "appeal": "F1 일곱 번 챔피언 루이스 해밀턴의 경력을 쉬운 영어로.",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.65,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "e8f68499-2b4f-428c-9a34-4679c27afee4",
+   "appeal": "철도 공사장 근처 실버 호숫가로 이사한 잉걸스 가족. 초원의 집 5편.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.45,
+    "adult": 0.35
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "e8fb8254-2234-4f57-a6d7-68d546c94e9d",
+   "appeal": "뉴햄프셔 고속도로를 역주행한 남자가 체포됐다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.45,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "e911a46e-d73f-43d0-9750-a680153d30a0",
+   "appeal": "경제학이 어렵게 느껴지는 학생을 위해 쓴 거시경제학 입문 교과서.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.6
+   },
+   "cautions": [
+    "매우 긴 분량"
+   ]
+  },
+  {
+   "id": "e9155caa-d6e5-41d5-8c57-cf65e36a109c",
+   "appeal": "백악관 공식 계정이 교황 차림의 트럼프 AI 이미지를 올렸다. 논란을 전한 기사.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.55,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "e91da15c-25c9-49bc-a284-1d1e33bad0ff",
+   "appeal": "아사드 정권이 무너져도 시리아 트랜스 여성들은 숨어 살아야 한다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "e93aa5be-a5e8-4537-8edd-526077c996c5",
+   "appeal": "혁명 이전 식민지에서 미국 정치 전통은 어떻게 자랐나. 미국 정부 교과서 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "e967e787-38af-4132-9fad-7ec8af03bfbf",
+   "appeal": "1차대전을 동시대에 기록한 버컨의 전쟁사 14권.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.4
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "e9729c4f-a424-4466-b4b9-4ba9cbd4fb72",
+   "appeal": "국가는 거부하고 거리는 요구한다. 일본 LGBTQ+ 운동의 전환점.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "e97da839-a01e-46de-9f56-6490bc227ca4",
+   "appeal": "share는 문장에서 어떻게 쓰일까? 일상 문법 영상 강의.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.65,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "e9a00173-9252-4b44-ab27-903f28a6a8b4",
+   "appeal": "유령 부부가 옛집을 찾는다, 그리고 동류를 사랑한다던 남자. 울프의 단편 두 편.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "e9b597c7-926e-4e43-8a33-0d21fff888a7",
+   "appeal": "새로 온 에스더 선생님이 말썽꾸러기 둘 때문에 애를 먹는다. 크로퍼 씨의 마음은 왜 바뀌었을까.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.45,
+    "adult": 0.4
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "e9c5cdef-0385-4f20-af79-fbc52d575190",
+   "appeal": "저작권은 어떻게 시작됐고 무엇을 보호할까. 지식재산 교과서 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "e9e738c8-c9f1-411e-a7ed-731fe559f63d",
+   "appeal": "엄마 염소가 새끼 둘을 낳았다. 새끼 염소들은 무엇을 하며 놀까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "e9f268e4-292d-4a48-a193-4cea2afbdd27",
+   "appeal": "가로등 불빛 속에 무언가가 산다. 램피터 도시를 배경으로 한 SCP-5005.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "ea0a181f-534a-45d6-bbd1-3b6c8f8742fe",
+   "appeal": "시민 공간이 줄어드는 홍콩에서 LGBTQ+ 공동체는 어떻게 버티고 있나.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "ea1587a5-f7d6-4d6b-a052-7d3f7905171a",
+   "appeal": "침략자와 원주민, 서로 다른 문화가 부딪치는 순간들. 브리튼 침략사를 그린 단편집.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.5,
+    "adult": 0.4
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "ea178751-e473-4122-b120-c42577aff86a",
+   "appeal": "클럽 매니저가 살해됐는데 아무도 신경 쓰지 않는다. 말로만 빼고. 챈들러의 하드보일드.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.7
+   },
+   "cautions": [
+    "폭력",
+    "인종·민족 고정관념",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "ea1ccb7a-ac62-47a4-9135-2b1a562c977c",
+   "appeal": "꿈속에서 거대한 뱀이 다가온다. 하워드의 초기 공포 단편.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.45
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "ea21985a-a3c8-4a70-844c-775b795c1d5f",
+   "appeal": "물질의 무게를 다 더하면 자원 문제를 알 수 있을까? 물질 발자국 지표의 한계.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "ea2f8542-5ada-41e6-9a39-233459c872cf",
+   "appeal": "대법원 판결 초안 유출 뒤 미국 전역에서 낙태권 시위가 열렸다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.55
+   },
+   "cautions": []
+  }
+ ]
+}

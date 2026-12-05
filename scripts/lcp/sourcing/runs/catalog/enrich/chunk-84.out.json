@@ -1,0 +1,662 @@
+{
+ "items": [
+  {
+   "id": "0d432b66-1658-4cfd-b9a6-68fd7e194d57",
+   "appeal": "열두 살 메리 이매큘릿이 숲에서 베리를 따다 사라졌다 — 뉴펀들랜드 바닷가 마을의 운명을 바꾼 하루.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.55
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "0d464cce-d5ad-41b7-867e-5f3428c42d32",
+   "appeal": "2028년 달 착륙을 위해 NASA와 기업들이 착륙선 개발에 속도를 낸다. 무엇이 남았을까?",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.5,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "0d47262b-2cf4-44bf-8803-1215ca94d9cc",
+   "appeal": "1차 대전, 앨런비 장군과 함께 팔레스타인 전선을 누비는 젊은 영국 병사의 모험.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.45,
+    "adult": 0.3
+   },
+   "cautions": [
+    "폭력",
+    "인종·민족 고정관념",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "0d560fa4-4aa3-470e-b8ea-41ea90efedf1",
+   "appeal": "두 수학자가 도박 문제로 주고받은 편지에서 시작된 확률론 — 대학 입문 교재.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "0d6c9d95-8c2c-4c30-b5be-1ed816a8c14f",
+   "appeal": "코소보의 로마어 라디오가 온라인으로 간다 — 비싼 장비 없이 작은 언어를 지키는 법.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "0d728e7e-fb7a-4eef-959e-9cab9480df7d",
+   "appeal": "헉슬리가 여러 시인의 시를 주제별로 골라 자기 해설을 붙인 시 선집.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.15,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "0d7e24f9-5b5a-448e-8797-9ab463bfa296",
+   "appeal": "나라마다 군대는 얼마나 크고 국방비는 얼마나 쓸까? 데이터로 비교한다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "0d91b253-802d-45d2-8090-208cabac393e",
+   "appeal": "수백 년이 흐른 나니아로 다시 불려 간 페벤시 남매 — 왕위를 빼앗긴 캐스피언 왕자를 도와야 한다.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.55,
+    "adult": 0.35
+   },
+   "cautions": [
+    "폭력"
+   ],
+   "known_for": [
+    {
+     "text": "Prince Caspian",
+     "url": "https://en.wikipedia.org/wiki/Prince_Caspian"
+    }
+   ]
+  },
+  {
+   "id": "0d9eb3f6-9452-488f-bb53-572d37fef41a",
+   "appeal": "해면동물부터 해파리, 편형동물까지 — 등뼈 없는 동물의 다양함을 다룬 생물 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.35
+   },
+   "cautions": []
+  },
+  {
+   "id": "0db68032-ae60-486b-b9fc-802577f4c24b",
+   "appeal": "플루트 연주자와 더블베이스 연주자가 오랜만에 다시 무대에 섰다 — 뉴욕 즉흥음악 공연 소식.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "0dcedde1-78e3-47bf-9fd2-23f2f4dc4709",
+   "appeal": "우주에서 위성을 고치고 조립하고 만드는 기술 — NASA가 정리한 업계 현황.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "0de99575-2f2b-4214-ac39-5870b7df9638",
+   "appeal": "「rustic」은 어떤 분위기를 담은 말일까? 뉴스 속 단어 하나를 짧게 익힌다.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "0df1ffe2-02a4-4b65-ad52-75fc10e404c7",
+   "appeal": "원하는 것을 아는 아가씨와 그렇지 못한 연인 — 짧은 연애 단편.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.4
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "0e0adaf1-2f3d-40e9-9f06-7c9ad8dfe9cd",
+   "appeal": "말로리 타워스 3학년이 된 대럴과 친구들 — 새 전학생은 또 어떤 소동을 부를까?",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.35,
+    "adult": 0.1
+   },
+   "cautions": [
+    "낡은 표현"
+   ],
+   "known_for": [
+    {
+     "text": "Malory Towers",
+     "url": "https://en.wikipedia.org/wiki/Malory_Towers"
+    }
+   ]
+  },
+  {
+   "id": "0e0e8058-0449-470c-9dc7-2df76d7faf1b",
+   "appeal": "브라질 전 대통령의 맏아들 플라비우 보우소나루를 둘러싼 횡령 의혹과 연루자들.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "0e23c0aa-9979-4658-b2ad-1f013e3f5b62",
+   "appeal": "무국적으로 태어난 사람에게 여행은 공포다 — 잘못된 정보와 무지 속을 지나는 한 여행자의 기록.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "0e3917f4-4ac9-4445-ac08-bf910298955d",
+   "appeal": "오크니 제도를 달리는 기수들 — 사람과 말이 뒤섞인 정체불명의 존재를 다룬 SCP 문서.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.45
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "0e467279-8545-4712-871c-4172aca30503",
+   "appeal": "노르웨이 통신사 텔레노르가 미얀마 군부에 이용자 정보를 넘겨 소송을 당했다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "0e4cb316-e249-49f9-9bee-faedc00c33b3",
+   "appeal": "중세 아프리카는 어떤 사회였을까? 사하라 이남 왕국과 교역을 다루는 세계사 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "0e6797cf-d8fc-46c8-b30c-d81575c675f9",
+   "appeal": "오디션에서 이름을 알린 웨일스 가수 제이미 밀러에 대한 짧은 항목.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.45,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "0e9042aa-fa5f-4140-b966-12247926ed55",
+   "appeal": "쉬지 않고 귀찮게 구는 로봇 — 적대적인 AI SCP-1370의 정체는?",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.6,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "0ea8d2a6-c93f-47dd-b76c-871dbecd8a5d",
+   "appeal": "포플러 포인트에서 열린 결혼식 — 『바람 부는 포플러의 앤』 15·16장이 된 몽고메리 단편.",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.45,
+    "adult": 0.35
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "0eaabdb3-f543-4638-b786-ccffb3b2bb49",
+   "appeal": "빈방 없음 — 재단 직원만 묵을 수 있는 수상한 건물을 다룬 공포 SCP 문서.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.45
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "0eb8b5f8-148e-4f80-ae0e-a074616dc80e",
+   "appeal": "아파트에서 낯선 남자가 살해됐다. 누명을 쓴 해니는 스코틀랜드 황야로 달아나며 「39계단」의 비밀을 쫓는다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.65,
+    "adult": 0.7
+   },
+   "cautions": [
+    "낡은 표현"
+   ],
+   "known_for": [
+    {
+     "text": "The Thirty-Nine Steps",
+     "url": "https://en.wikipedia.org/wiki/The_Thirty-Nine_Steps"
+    }
+   ]
+  },
+  {
+   "id": "0ec409c0-a80a-4118-8bf3-33e730d44044",
+   "appeal": "원자력은 위험할까 안전할까? 발전량과 사고·사망 데이터를 다른 에너지와 비교한다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "0ec46068-f2e0-4079-b4fd-c167216b5b6d",
+   "appeal": "『아이반호』의 작가 월터 스콧의 삶과 작품을 같은 스코틀랜드 작가 버컨이 풀어 쓴 평전.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.15,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "0ee25da5-7800-4f02-b07d-3fcb2d6b435c",
+   "appeal": "가난에서 출세한 보석상에게 공작부인이 진주를 판다. 그런데 진주는 진짜일까? 울프의 단편.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "0ee7f81c-9f9f-425f-9533-28347ed3c2a1",
+   "appeal": "미국이 이란 핵시설 포르도·나탄즈·이스파한을 밤사이 공습했다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.55
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "0eeb0fa0-846a-4c4f-8253-cbf8c89e907b",
+   "appeal": "1830년대 쿠르드 소란 공국과 오스만 제국이 맞붙은 전쟁 — 미르 무함마드의 반란.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.4
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "0f0bdc43-df8c-47e2-82bf-6fc262cf70f5",
+   "appeal": "생물은 에너지를 어떻게 쓸까? 대사, 효소, 열역학 법칙을 다루는 생물 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.35
+   },
+   "cautions": []
+  },
+  {
+   "id": "0f3ceccc-0810-46a2-82a1-a044b20ab22e",
+   "appeal": "해외 원조 예산의 상당 부분이 실제로는 자기 나라 안에서 쓰인다면?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "0f481655-eedd-4aee-8016-8f4884637125",
+   "appeal": "상상 속 친구와 노는 작은 소녀 메리골드 — 어린 시절의 마법 같은 순간들.",
+   "audience_fit": {
+    "child": 0.6,
+    "teen": 0.4,
+    "adult": 0.35
+   },
+   "cautions": [
+    "낡은 표현"
+   ],
+   "known_for": [
+    {
+     "text": "Magic for Marigold",
+     "url": "https://en.wikipedia.org/wiki/Magic_for_Marigold"
+    }
+   ]
+  },
+  {
+   "id": "0f537c90-6dac-42c5-bcc5-ef3825dee934",
+   "appeal": "한때 세계에서 가장 길었던 현수교 금문교 — 어떻게 안개 낀 해협을 건넜을까?",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "0f65281a-6bc9-4297-ba2d-015210c3ca16",
+   "appeal": "다른 차원의 궁정 알라가다에서 온 유물 — 가면과 연회 뒤에 숨은 공포.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.45
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "0f694117-ac39-404a-8da3-7ea3bc67f14c",
+   "appeal": "비료를 너무 많이 뿌리면 오염이 된다. 어느 나라가 가장 많이 남용할까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "0f836e12-c1c1-45a9-a9d4-f36dc203436e",
+   "appeal": "살아 있는 식당 「멕의 다이너」 — 손님을 정말 잘 대접하는 건물의 웃긴 기록.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.6,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "0f87c2ad-854a-4df4-b06c-d61726588ce2",
+   "appeal": "캐나다 문학자가 남긴 회고와 생각을 모은 수필집.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.35
+   },
+   "cautions": []
+  },
+  {
+   "id": "0f94f8da-c83a-4987-a535-f9b7df19a4c4",
+   "appeal": "프란치스코 교황이 88세로 선종했다 — 첫 남미 출신 교황의 생애를 짚는 부고.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "0f985e23-4be7-4d63-afb4-e28675a793bb",
+   "appeal": "혁신이라 홍보하는 미국 국경의 AI 감시가 인종 차별을 더 깊게 만든다는 비판.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "0fa29dc7-6d22-488c-9392-3f2316adbed9",
+   "appeal": "깜빡이 트위들 씨가 또 사고를 친다 — 웃음이 터지는 짧은 이야기들.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "0fb8c8fe-348e-4cfe-b9fa-d16e6cf52d42",
+   "appeal": "시카고 교외 고등학생을 태운 버스와 SUV가 충돌했다 — 사고 소식.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "0fc18183-5332-4618-9c0e-72c4cd2e9a10",
+   "appeal": "영국 제국 시대에 세워진 해외연맹의 역사 — 제국 시선이 짙은 기록.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.05,
+    "adult": 0.3
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "0fc8f419-0d33-4614-9b10-2263f652235e",
+   "appeal": "니마는 생일이 너무 안 와서 엄마 아빠가 장난치는 줄 안다. 생일은 언제 올까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "0fe31ce5-afcb-4a79-aac4-5339f847ed3d",
+   "appeal": "부자 나라는 열대 숲을 베어 만든 음식을 수입한다. 그 숲 파괴는 누구 책임일까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "0fea9e2e-fe26-43b3-b2f1-236fa0225166",
+   "appeal": "새 신발, 새 가방, 새 펜까지 준비했는데 니마는 아직 겁이 난다 — 학교 첫날.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "0febf7e1-ebdb-4466-9b2e-fdcf8fc04c86",
+   "appeal": "국제자금세탁방지기구가 아랍에미리트를 「회색 명단」에 올렸다. 무엇이 문제였을까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.25,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "0ff86f7a-45e3-4d25-9b2b-af340d98e21e",
+   "appeal": "죽은 자의 세계까지 쫓아가는 작전 — SCP 재단의 추격 모험 단편.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.55,
+    "adult": 0.45
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "1006e14d-b5f9-49fc-877f-f05cff2883a1",
+   "appeal": "쇠공을 던져 작은 나무공에 가깝게 붙이는 프랑스 놀이 페탕크 — 규칙은 간단하다.",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.5,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "100e2cf0-4ddc-4d9b-9212-154386ac0018",
+   "appeal": "호수 캠프와 하키 마스크 살인마 제이슨 — 「13일의 금요일」 시리즈의 모든 것.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.45
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "103d8cba-0ba1-447f-a9ac-78412c961a4e",
+   "appeal": "오스트리아 린츠의 축구팀 LASK — 1908년에 생긴 클럽에 대한 짧은 항목.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.35,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "1040fb6c-daf8-495c-819a-8ab79f4b5f9a",
+   "appeal": "남편이 어린 아내를 베네치아로 보냈는데 아내는 팔레르모로 달아난다. 그것은 실수였을까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.45
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "104db318-c6b4-434d-add8-1958071fda74",
+   "appeal": "런던 경찰이 코미디언 러셀 브랜드를 성폭행 등 혐의로 기소했다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.25,
+    "adult": 0.5
+   },
+   "cautions": [
+    "성적 내용"
+   ]
+  },
+  {
+   "id": "105200f3-0ecc-4709-9bc0-e5ea1b6e27ac",
+   "appeal": "해마다 다섯 살 미만 아이 500만 명이 죽는다. 무엇 때문일까 — 원인을 알아야 줄일 수 있다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.65
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "1053b289-94af-4be8-bba3-782265473143",
+   "appeal": "전기와 연료를 같이 쓰는 하이브리드 제트 엔진 — NASA 프로젝트 첫 단계 성과.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.45,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "1071e4c6-9ed0-452a-bb25-18f5a2e43fb8",
+   "appeal": "기자 비벌리 그레이가 휴가를 떠난다 — 하지만 그녀의 휴가가 평범할 리 없다.",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.4,
+    "adult": 0.15
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "1079025a-3743-4796-9879-6f595b0e5ae2",
+   "appeal": "추리 작가 세이어즈가 글쓰기 경험으로 삼위일체를 설명한다 — 창작은 무엇을 닮았나.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "1093e041-0b44-4709-818e-c90618d4b051",
+   "appeal": "동성애 처벌법은 사라졌지만 싱가포르 성소수자들은 여전히 차별과 마주한다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "10a1a459-b1ef-4bf6-8034-08e5a6726e16",
+   "appeal": "칭기즈 칸은 어떻게 세계 최대 제국을 세웠을까? 송나라와 몽골을 다루는 세계사 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.55,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "10a39846-76d6-4bb9-b1b7-c72b0bf3da8a",
+   "appeal": "인생을 다시 살 수 있다면 정말 다르게 살까? 존 윈덤(존 베이넌)의 SF 단편.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.55,
+    "adult": 0.55
+   },
+   "cautions": []
+  }
+ ]
+}

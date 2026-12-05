@@ -1,0 +1,671 @@
+{
+ "items": [
+  {
+   "id": "1811c817-24cc-44c9-b29d-191b7f6ea93f",
+   "appeal": "『멋진 신세계』를 쓴 지 27년, 헉슬리가 묻는다 — 내 예언은 생각보다 빨리 현실이 되고 있지 않은가?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.7
+   },
+   "cautions": [],
+   "known_for": [
+    {
+     "text": "Brave New World Revisited",
+     "url": "https://en.wikipedia.org/wiki/Brave_New_World_Revisited"
+    }
+   ]
+  },
+  {
+   "id": "18130e5b-549b-4c8b-ae06-e2549cd13cf6",
+   "appeal": "우리가 먹는 음식은 지구에 얼마나 부담을 줄까? 소고기부터 콩까지 환경 영향을 비교한다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.55,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "18371a90-47db-4126-b584-8737c7cc2ec8",
+   "appeal": "친구가 멋진 장난감 배를 자랑하자 보도 자기 보물을 찾으러 달려간다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "18383056-8fb9-4a94-8511-96670ec5972b",
+   "appeal": "엄마를 잃어버린 아기 새 — 엄마를 찾아 이리저리 헤맨다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "186065e6-7081-43fe-8bd6-d133ee2163cc",
+   "appeal": "의회는 무슨 일을 할까? 의원내각제와 대통령제는 무엇이 다를까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "1864a7c0-ae74-4353-9afe-0ff3bb2949b3",
+   "appeal": "콜럼버스 이전의 아메리카, 변화 직전의 유럽, 서아프리카와 노예제 — 세 대륙이 만나기 전.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.55,
+    "adult": 0.5
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "1865e8e5-d913-4447-af65-67e6cd1395e6",
+   "appeal": "앤과 길버트가 결혼해 바닷가 「꿈의 집」에 산다. 새 이웃들과 기쁨, 그리고 첫 슬픔.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.65,
+    "adult": 0.6
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ],
+   "known_for": [
+    {
+     "text": "Anne's House of Dreams",
+     "url": "https://en.wikipedia.org/wiki/Anne%27s_House_of_Dreams"
+    }
+   ]
+  },
+  {
+   "id": "18668f56-9579-4835-b445-8cac5a2ba054",
+   "appeal": "말과 글로 세상을 바꾸는 법 — 팟캐스트와 연설로 하는 행동주의 글쓰기 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.55,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "186c4ee6-fe7a-4f8c-b423-4a53f0e6af77",
+   "appeal": "코소보 온라인에서 여성 정치인을 겨냥한 혐오 발언은 어떤 역할을 할까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "1891612b-3760-49e0-b0dc-cd889ba90686",
+   "appeal": "「헝거 게임」의 캣니스, 아카데미상 수상 배우 제니퍼 로런스의 이야기.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.6,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "189dffa3-b3a8-4eba-b15e-f17ff1d3856b",
+   "appeal": "남자 셋, 여자 셋이 하늘 위 왕국에 닿는다 — 1930년대 기묘한 SF 모험.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.35
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "18a0fbec-62bc-49e3-a1bc-860112832397",
+   "appeal": "대부분 사람들은 극빈층이 늘고 있다고 믿는다. 데이터는 정반대를 말한다 — 우리는 왜 틀릴까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "18a1f8dd-3b1f-476c-9082-2ac5e5729601",
+   "appeal": "AI의 다음 걸림돌은 전기라고? 저커버그와 빅테크가 걱정하는 에너지 문제.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.55,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "18aa1085-6433-4ae1-8dc4-0e66dd9c4ca3",
+   "appeal": "학교 문이 닫혀도 공부를 멈추지 않겠다 — 교육을 빼앗긴 아프가니스탄 소녀들.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.55,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "18b195ee-cb46-441c-9bd2-35c4ccaf1acd",
+   "appeal": "죽은 마법사의 무덤 앞에서 벌어지는 소름 끼치는 장례 — 하워드의 공포 단편.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.45
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "18b9685c-17d6-45bc-9f02-9ca83f0c1c59",
+   "appeal": "미국 위스콘신의 살인범 에드 게인 — 여러 공포 영화의 모티브가 된 인물.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.25,
+    "adult": 0.4
+   },
+   "cautions": [
+    "폭력",
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "18c700a1-f565-4510-9a96-1cbbd1263bf6",
+   "appeal": "#매사트루세츠 — 「매사추세츠는 없다」는 음모론이 사실이라면? 역사 속 장소 SCP.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "18dc3ed4-43f1-4add-995c-c59af5dff630",
+   "appeal": "성배를 둘러싸고 벌어지는 보헤미안 젊은이들의 기묘한 여름 — 메리 버츠의 모더니즘 소설.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.45
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "18e13da1-4136-4819-8164-826ef8346b44",
+   "appeal": "논쟁적인 성직자 잉이 쓴 영국사 — 강한 주장과 편견이 함께 담겼다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.05,
+    "adult": 0.35
+   },
+   "cautions": [
+    "낡은 표현",
+    "인종·민족 고정관념"
+   ]
+  },
+  {
+   "id": "1904d2a3-9d66-4923-88b7-27b45afa63dc",
+   "appeal": "일본의 인기 음식 라멘 이야기로 일상 문법을 짚는 짧은 영상 수업.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "190eb04d-976e-4a27-80d0-ad14928a1d8a",
+   "appeal": "60년 만에 출산율이 반으로 줄었다. 왜일까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "193eaa62-9ebc-4780-a41b-e84350dcb9c6",
+   "appeal": "위키백과를 운영하는 비영리 재단 위키미디어 — 누가, 어떻게 돈을 대고 운영할까?",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.45,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "193f40da-70f0-4df0-b6ad-f38bb8214652",
+   "appeal": "「대체 저게 뭐야」 — 정체를 알 수 없는 생물을 다룬 욕설 섞인 SCP 농담 문서.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.4
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "19498c7b-d816-4f9a-8561-14bd4f667b55",
+   "appeal": "호주 사우스 깁스랜드 지방의회 후보 인터뷰 — 작은 지역 선거의 쟁점들.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.15,
+    "adult": 0.35
+   },
+   "cautions": []
+  },
+  {
+   "id": "1949dfcc-eeec-444d-b211-d4d144ffdf05",
+   "appeal": "달에 원자로를 세운다 — NASA가 첫 달 원자로를 설계할 기업을 찾는다.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.55,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "194f3fdf-63ba-43de-9ed8-7851d3fcef51",
+   "appeal": "배고픈 라니와 발라 — 받은 음식이 맘에 안 들면 어떻게 할까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "195eec8e-6d64-4ba3-b2d9-59944ea467a9",
+   "appeal": "4등급 허리케인 피오나가 카리브해 곳곳을 덮쳤다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.35,
+    "adult": 0.4
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "196b9839-a065-4de5-bd48-e0057fafa949",
+   "appeal": "다리와 도로만으로는 부족하다 — 사회를 굴러가게 하는 또 하나의 기반 「정의」.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.25,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "1979473d-e7f8-4046-9ddf-ea05b8793420",
+   "appeal": "1차 대전에 자원한 청년 잭 윈체스터 — 전쟁을 미화하지 않는 성장 이야기.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.5
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "1992f728-fca9-465b-8508-ef8cdf5c36d8",
+   "appeal": "인간 수준 AI는 언제 올까? AI 전문가들의 예측을 모아 본다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "199e0038-c828-40a1-82e5-bdec3cc1f2dc",
+   "appeal": "보잘것없는 소년이 세계 최대 제국을 세운다 — 칭기즈 칸의 일생.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.55
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "19b09a47-4133-4cf8-a029-e7f7c334a9c7",
+   "appeal": "코로나의 진짜 피해는 「초과 사망」으로 본다. 나라끼리 비교할 때 무엇을 조심해야 할까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.25,
+    "adult": 0.55
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "19bcfb51-e6ff-4a41-a0b0-5228af8d69cb",
+   "appeal": "등대를 지켜야 할 잭이 경마장으로 가 버렸다 — 그날 밤 무슨 일이 생길까?",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.45,
+    "adult": 0.35
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "19c7b904-27eb-44d9-8675-c0811f4ac5c5",
+   "appeal": "대부분의 나라가 대규모 강제 노동을 끝낸 건 생각보다 최근이다 — 노예제 종식의 긴 데이터.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.6
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "19cc02a2-bc92-4ff1-ace1-f774cf4fb1ae",
+   "appeal": "절벽 위 성에 숨은 비밀 — 블라이턴이 가명으로 쓴 아이들의 모험.",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.25,
+    "adult": 0.05
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "19d71c75-7a84-49ab-b38f-d31c3dfc3e99",
+   "appeal": "박테리아 하나를 없애려고 동원한 과잉 대응 — 끝없이 커지는 농담 SCP 절차.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "19d7b543-3db3-4525-a68d-17a1dee03fc2",
+   "appeal": "상대성 이론으로 시간과 공간에 대한 생각을 바꾼 아인슈타인의 삶.",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.7,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "19e2a159-c3d4-4ccb-932c-37ee4a205c28",
+   "appeal": "블라이턴의 거의 알려지지 않은 서커스 이야기 — 아이들이 보는 서커스의 하루.",
+   "audience_fit": {
+    "child": 0.75,
+    "teen": 0.15,
+    "adult": 0.05
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "19eba0eb-b43e-4678-b490-a0bc14397bab",
+   "appeal": "언덕 위 낡은 성에 밤마다 불빛이 — 네 아이와 앵무새 키키의 두 번째 모험.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.35,
+    "adult": 0.1
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "1a06afe5-6017-40e1-a229-a3bcd2b4db31",
+   "appeal": "과자와 샴푸에 들어가는 팜유 — 열대 숲을 지키려면 팜유를 끊어야 할까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "1a151499-8592-45f4-bc99-2db3d8d7daa2",
+   "appeal": "영국 신나치 세 명이 여러 테러 혐의로 유죄 판결을 받았다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.45
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "1a17b048-97be-42e2-964c-2110fd1add05",
+   "appeal": "끝이 없는 이케아 매장에 갇혔다. 밤이 되면 직원들이 변한다 — 생존 SCP.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.7,
+    "adult": 0.55
+   },
+   "cautions": [
+    "폭력"
+   ],
+   "known_for": [
+    {
+     "text": "SCP-3008",
+     "url": "https://en.wikipedia.org/wiki/SCP_Foundation"
+    }
+   ]
+  },
+  {
+   "id": "1a1a081c-317a-43dd-9aa2-c5fbf8b6773a",
+   "appeal": "우주정거장의 NASA 우주인이 뉴햄프셔 학생들의 질문에 답한다.",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.45,
+    "adult": 0.25
+   },
+   "cautions": []
+  },
+  {
+   "id": "1a403500-ec8f-4596-a448-42fc9139ec22",
+   "appeal": "코미디언이자 어린이 책 작가 데이비드 월리엄스 — 『할머니는 도둑』의 작가.",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.5,
+    "adult": 0.35
+   },
+   "cautions": []
+  },
+  {
+   "id": "1a463c1e-580c-4d05-ac9d-16dbf110493d",
+   "appeal": "시장에서 혼자만 초록색인 사과 — 다른 과일처럼 빨개지고 싶다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "1a52ca22-0f05-43fc-9e5d-5d1190929d59",
+   "appeal": "부패한 광산 도시 「포이즌빌」에 온 탐정이 갱단들을 서로 싸우게 만든다 — 하드보일드의 원형.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.75
+   },
+   "cautions": [
+    "폭력",
+    "낡은 표현"
+   ],
+   "known_for": [
+    {
+     "text": "Red Harvest",
+     "url": "https://en.wikipedia.org/wiki/Red_Harvest"
+    }
+   ]
+  },
+  {
+   "id": "1a61f99e-bec4-4878-9254-c0363e8d572c",
+   "appeal": "캘리포니아에서 노를 저어 태평양을 건너던 사람을 호주 해군이 구조했다.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.55,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "1a7ed613-12de-4272-9548-95776938717d",
+   "appeal": "재해 사망자는 크게 줄었다. 더 줄이려면 어디에 투자해야 할까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "1a8183e4-8fcc-4569-b6fb-0704c0db6be3",
+   "appeal": "중세 사람들은 우주를 어떻게 그렸을까? 루이스가 들려주는 중세의 세계상.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.15,
+    "adult": 0.6
+   },
+   "cautions": [],
+   "known_for": [
+    {
+     "text": "The Discarded Image",
+     "url": "https://en.wikipedia.org/wiki/The_Discarded_Image"
+    }
+   ]
+  },
+  {
+   "id": "1a866ebb-c35d-4e23-b3d3-0b128bebe847",
+   "appeal": "호주 브레와리나의 돌 물고기 덫 — 세상에서 가장 오래된 인간의 건축물일지 모른다.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.55,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "1a88b4c4-f84e-4e96-a1ec-17bc9cf7492a",
+   "appeal": "넷플릭스 일본 드라마 「글래스 하트」 — 밴드를 둘러싼 음악과 사랑 이야기.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.55,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "1a8a4c9d-2693-45f8-8477-ba9baaa34069",
+   "appeal": "인간이 결코 이길 수 없던 괴물들 — 눈에 보이지 않는 적과의 싸움을 그린 SF 단편.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "1a8e11ac-72d7-4bf9-82ea-fc968096dd64",
+   "appeal": "영화는 어떻게 이야기를 전할까? 영화라는 예술의 기본을 쉬운 영어로.",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.55,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "1a983940-56f0-442b-9dbf-419458cab2b4",
+   "appeal": "생각한다는 건 무엇일까? 창의적·분석적·비판적 사고를 나눠 보는 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "1aad8b43-2b54-4393-9edd-42a0cc056d5a",
+   "appeal": "광고는 어떻게 사람을 움직일까? 실시간으로 보는 광고·홍보 교재.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "1ad79332-0a73-43eb-8cc5-ae426ce17ce0",
+   "appeal": "갈라진 1960~70년대 미국 — 베트남 전쟁과 정체성 정치를 다루는 미국사 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "1aed3e8e-b251-4a6d-a959-4271e058b512",
+   "appeal": "안전한 화장실은 생명을 살린다 — 세계 위생 시설 현황을 데이터로 본다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "1b03e4eb-5ece-41be-ac57-e8ae5179ed2c",
+   "appeal": "미생물을 어떻게 막을까? 열·방사선·소독제로 세균을 줄이는 방법.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "1b1bb574-af3f-4f8e-b0e5-767405f3960b",
+   "appeal": "진홍왕 — 오래된 신을 다루는 학술 문서 형식의 SCP-001 제안.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력"
+   ]
+  }
+ ]
+}

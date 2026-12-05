@@ -1,0 +1,653 @@
+{
+ "items": [
+  {
+   "id": "bf79dcca-3dd3-4331-9804-2bed96eea79b",
+   "appeal": "미국은 왜 바다 건너 제국이 되려 했을까 — 미국-스페인 전쟁과 제국주의를 다룬 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "bf8814f0-6698-4e5a-96a7-92d7af18a808",
+   "appeal": "식민지 인도를 배경으로 한 에설 델의 로맨스 — 부탁으로 시작된 페기의 사랑.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.25,
+    "adult": 0.45
+   },
+   "cautions": [
+    "낡은 표현",
+    "인종·민족 고정관념"
+   ]
+  },
+  {
+   "id": "bf9e796b-0888-4dee-ad95-d7bfb08d4ea8",
+   "appeal": "생물다양성이 풍부한 쿠바 — 사라져 가는 종들을 누가 지키고 있나.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.45,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "bf9ef391-6169-49b9-8523-71ef8f20d90c",
+   "appeal": "범죄 대응을 위한 비상사태 선포는 카리브해 개발에 도움이 될까, 해가 될까.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.25,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "bf9f435f-51ff-44d3-997a-779be63c5c55",
+   "appeal": "세계는 매년 500만 헥타르의 숲을 잃는다 — 무엇이 숲을 베어 내는가.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.55,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "bfbdd900-f6a7-47a6-b231-700c521caaac",
+   "appeal": "몽고메리 단편 — 집사의 '진통제'를 둘러싼 이야기(줄거리 정보 없음).",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.35,
+    "adult": 0.35
+   },
+   "cautions": []
+  },
+  {
+   "id": "bfc25fa4-366f-426b-b27e-582c180f820e",
+   "appeal": "'당신 눈에만' 보이는 문서 — 반(反)밈 부서가 얽힌 SCP.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.55,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "bfc8ce96-d35b-4626-b167-bebb715d8c1a",
+   "appeal": "링컨이 백악관을 벗어나 머물던 시골집 — 대통령의 숨은 휴식처 이야기.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.5,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "bfe0d018-d7ae-4166-8591-4b6b6dad98cf",
+   "appeal": "장례식은 즐겁다? — 블랙 코미디로 쓴 부조리 SCP 이야기.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "bff7af97-69dd-442e-8433-eca0242a023c",
+   "appeal": "결혼 중개소를 무대로 한 캐럴린 웰스의 가벼운 로맨스.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.45
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "c00d7051-7fdb-4c52-9b03-3b720d7e559d",
+   "appeal": "나라마다 사람들은 무엇으로 죽는가 — 40여 년 사인 데이터를 탐색한다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "c0158701-5751-4b08-ae6d-a9f6f93ff038",
+   "appeal": "'진정한 제국'이 존재하는 대체 역사 — 6000번대 SCP.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.55
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "c01fe90b-94a4-4667-8bd0-828c39a22254",
+   "appeal": "전임 교황 베네딕토 16세가 95세로 선종했다 — 스스로 물러난 교황의 생애.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "c03f100f-4148-4459-97db-596e9ee83084",
+   "appeal": "나는 무엇인가, 우주는 왜 있나 — 실체·자아·신의 존재를 다룬 형이상학 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "c04946a7-95a3-40f4-b672-5407c846a613",
+   "appeal": "50년 가까이 오만을 다스린 술탄 카부스가 세상을 떠났다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "c0640cc4-a125-4671-9d63-9e92a2786f28",
+   "appeal": "컨트리 음악 작곡가 브렛 제임스가 비행기 추락으로 숨졌다는 뉴스.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.4
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "c07c19f9-74dd-452f-811c-9efefc2d37ee",
+   "appeal": "옥스퍼드 동창회에 간 해리엇 베인 — 대학을 뒤흔드는 익명 편지와 장난의 범인을 찾는다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.65
+   },
+   "cautions": [
+    "매우 긴 분량"
+   ],
+   "known_for": [
+    {
+     "text": "『화려한 밤』",
+     "url": "https://en.wikipedia.org/wiki/Gaudy_Night"
+    }
+   ]
+  },
+  {
+   "id": "c0bcf9b0-ae00-42ee-b21d-c31e529c7fa5",
+   "appeal": "부딪친 두 물체의 운동은 어떻게 바뀔까? 운동량과 충격량을 다룬 물리 장.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.6,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "c0c0793c-8813-4327-be2a-c9f2347d1736",
+   "appeal": "금장신구를 너무 사랑하게 된 차멜리 — 반짝이는 것보다 소중한 것은?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.1,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "c0d46cb0-fbfe-4a16-be3a-016ffcaf7fe7",
+   "appeal": "나를 표현하는 글쓰기 — 문해력 서사의 예와 쓰는 법.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "c0df2b8c-2280-444b-97ea-972524c3bc94",
+   "appeal": "19세기 페르시아 카자르 왕조와 쿠르드 소란 공국의 전쟁 — 짧은 역사 문서.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.4
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "c0e08ce4-011e-4e08-8055-9ef07f60d3e8",
+   "appeal": "포르투갈의 항해와 스페인의 정복 — 유럽인이 아메리카에 도착한 뒤 벌어진 일.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "c0ef30e7-baba-4f9a-8d71-6f1a1a536488",
+   "appeal": "런던에서 열린 제78회 영국 아카데미 영화상 — 수상 결과 뉴스.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.45,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "c0f1b398-6bcf-4542-8896-294a57d2a4bc",
+   "appeal": "진짜 카우보이였던 앤디 애덤스가 쓴 비버강 목장 이야기.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.4,
+    "adult": 0.4
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "c10b25ed-ae9d-45e9-84f3-724d2305c3cd",
+   "appeal": "원격 에너지 무기 '텔레포스' — 테슬라의 전설을 연상시키는 컴퓨터 SCP.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.55,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "c1211f20-8ab1-4061-bdd6-ec4a6b1d0e34",
+   "appeal": "케네디의 약속과 존슨의 '위대한 사회' — 1960년대 미국을 다룬 교재 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "c124cbb8-d47c-4e08-ae5b-57fb2c97da82",
+   "appeal": "병과 치유는 문화마다 어떻게 다를까 — 의료 인류학의 기초.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "c13063f5-9d2b-41d3-a9b8-0769b8ed3f7c",
+   "appeal": "텍사스 주지사가 어떤 기관도 백신 접종을 강제하지 못하게 했다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "c1526749-664c-44e2-ba8a-ad5c8a41b0b2",
+   "appeal": "1910년대 아이들의 읽기를 위해 만든 교과서 3권 — 짧은 이야기와 시 모음.",
+   "audience_fit": {
+    "child": 0.55,
+    "teen": 0.15,
+    "adult": 0.15
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "c15432fa-3562-4f7e-96c1-582f58ba5840",
+   "appeal": "저주받은 어셔 가의 무너지는 저택 — 포의 공포 단편 2부를 쉬운 영어로.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.65,
+    "adult": 0.5
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "c15a8b73-8094-4d04-92f3-5892fac9801c",
+   "appeal": "1차 대전에서 돌아온 군인들은 사회에 어떻게 돌아가야 하나 — 이니스의 석사 논문.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.05,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "c16b9aa4-60e2-4eb6-b9fa-9c5192de40aa",
+   "appeal": "1930년대 남부 방직 공장 파업과 노동자들 — 셔우드 앤더슨의 사회 소설.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.25,
+    "adult": 0.5
+   },
+   "cautions": [
+    "성적 내용",
+    "폭력"
+   ]
+  },
+  {
+   "id": "c188c3e2-08d7-44e3-9c0e-87230a6263b5",
+   "appeal": "10명이 싸운 프레스턴, 코번트리와 1-1 무승부 — 축구 경기 기사.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.35,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "c1a59bec-7974-450f-a5e6-081788041de4",
+   "appeal": "코코 고프가 사발렌카를 꺾고 US 오픈 첫 우승을 차지했다.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.6,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "c1ba3a05-cd9d-4645-af2a-fd878e9f611f",
+   "appeal": "호주 피비 비숍 살해 사건과 관련해 세 번째 피의자가 기소됐다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.4
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "c1bdbead-bcfb-4f62-8837-30247df2820f",
+   "appeal": "지하 세계에서 온 메모 — 사후 세계와 가전제품이 얽힌 기묘한 SCP.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "c1cacb39-8c9c-4e34-a7db-a2265a121d72",
+   "appeal": "Our World in Data의 재무·운영 관리자 채용 공고.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.05,
+    "adult": 0.2
+   },
+   "cautions": []
+  },
+  {
+   "id": "c1d17f0f-e120-4f06-bd7d-60f0fe80f091",
+   "appeal": "죽지 않는 도마뱀을 다룬 SCP 역사를 돌아보는 4000번대 예술 문서.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.5,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "c1d4ff1b-362f-4042-a0a8-c0a940024c4b",
+   "appeal": "고층 빌딩은 미국에서 태어났다 — 시카고와 뉴욕의 마천루 이야기.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.55,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "c1d849af-7ca6-4653-ab75-8e14d0223669",
+   "appeal": "호수 위에 세운 아즈텍의 수도 테노치티틀란 — 오늘의 멕시코시티.",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.6,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "c1dd02de-b95a-48d3-8754-be1b6e58d476",
+   "appeal": "새를 잡아 가두는 아버지, 새를 좋아하는 바운티 — 노래하는 새들의 자유.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "c1de2533-4de7-487e-a74a-4dfb37bbdec2",
+   "appeal": "밀수꾼 놀이를 하던 아이들 앞에 진짜 밀수꾼이 나타났다 — 소년 모험 소설.",
+   "audience_fit": {
+    "child": 0.65,
+    "teen": 0.3,
+    "adult": 0.1
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "c1dfec6f-b017-4953-b3ea-f6c223786fd1",
+   "appeal": "소행성 샘플을 지구로 가져온 오시리스-렉스 캡슐이 휴스턴에 도착했다.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.55,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "c1e7b995-54a1-44ca-afc6-c0cc0b15c3df",
+   "appeal": "아르테미스 II 사령관 리드 와이즈먼이 NASA JPL 부소장이 됐다는 인사 소식.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.15,
+    "adult": 0.25
+   },
+   "cautions": []
+  },
+  {
+   "id": "c1fb6fdd-142e-4750-8db0-2c3805a628c9",
+   "appeal": "9·11 자리에 다시 세운 원 월드 트레이드 센터 — 미국에서 가장 높은 빌딩.",
+   "audience_fit": {
+    "child": 0.35,
+    "teen": 0.55,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "c205c700-0779-4a51-bed3-b880998d1cf1",
+   "appeal": "SLS 로켓에 초저온 연료가 흐를 때 — 아르테미스를 만드는 사람 앨리슨 묘엔 인터뷰.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.4,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "c217fc8b-c407-4530-8130-5a797485de46",
+   "appeal": "그리스도교는 무엇을 믿는가 — 루이스가 라디오 강연으로 풀어 쓴 신앙 변증.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": [],
+   "known_for": [
+    {
+     "text": "『순전한 기독교』",
+     "url": "https://en.wikipedia.org/wiki/Mere_Christianity"
+    }
+   ]
+  },
+  {
+   "id": "c21d3b80-4507-451a-81e4-7777923ec86f",
+   "appeal": "은행 계좌 없이 휴대폰으로 돈을 보낸다 — 모바일 머니 5억 계좌의 의미.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.55,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "c22b79b6-6990-48c9-9c27-5e6361d1141e",
+   "appeal": "인도 총리 나렌드라 모디 — 차 파는 소년에서 정상까지의 생애.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.45,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "c23e6dc9-639e-4ba6-8f46-3ba5b0f85800",
+   "appeal": "캐나다 신문용지 산업은 왜 딜레마에 빠졌나 — 1929년 경제 분석.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.05,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "c2421f68-bae1-438c-82f3-69c73e10e121",
+   "appeal": "장 크리스토프 대하소설 9권 『불타는 덤불』 — 프랑스어 원문.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.05,
+    "adult": 0.3
+   },
+   "cautions": [
+    "매우 긴 분량"
+   ]
+  },
+  {
+   "id": "c244fe44-4569-4914-b328-ec1ad9f12756",
+   "appeal": "온라인 친구가 너무 많이 알고 있다 — 정보와 컴퓨터가 얽힌 SCP.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "c24fd666-d2ad-485a-b22b-44f6ac602ce3",
+   "appeal": "우주에서 위성 가까이 다가가 점검하는 기술 — NASA SSPICY 임무.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.4,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "c252e73c-5bf8-4e32-8495-e4eb81bdec54",
+   "appeal": "상상으로 그림 그리는 라자니, 그런데 엄마는 늘... — 달콤한 사과 그림책.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "c2537351-3a7a-400e-925f-476a0ffa0b6f",
+   "appeal": "저항의 노래 — 네팔 원주민 공동체가 음악 유산을 지키는 방법.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "c25c0696-bb73-438c-8ee3-c32f56f6a8cc",
+   "appeal": "사교계 풍속극에서 국경 모험으로 — 마음을 반만 쓰던 남자가 시험받는 버컨 초기작.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.45
+   },
+   "cautions": [
+    "인종·민족 고정관념",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "c26b4b7f-24c3-47dd-bd44-1cdcf87aa79a",
+   "appeal": "결핵과의 싸움은 끝나지 않았다 — 제대로 하면 매년 120만 명을 살릴 수 있다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "c26cd684-fd3d-4e8f-8b39-2ee0d9e93a7b",
+   "appeal": "우리가 먹는 음식은 어디서 와서 어디로 갈까 — 세계 식량 교역 탐색 도구.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.5,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "c28075bf-9186-4155-b483-64e3b54e5cdd",
+   "appeal": "예쁜 옷을 차려입은 제니 앞에 두 겹의 깜짝 선물이 기다린다.",
+   "audience_fit": {
+    "child": 0.6,
+    "teen": 0.35,
+    "adult": 0.15
+   },
+   "cautions": []
+  },
+  {
+   "id": "c29038e9-8d5d-4536-94e4-ac29fd169778",
+   "appeal": "지하철에서 남성을 목졸라 숨지게 한 대니얼 페니 — 배심원 교착 끝에 과실치사 혐의 기각.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.55
+   },
+   "cautions": [
+    "폭력"
+   ]
+  }
+ ]
+}

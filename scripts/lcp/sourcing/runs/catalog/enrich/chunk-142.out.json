@@ -1,0 +1,637 @@
+{
+ "items": [
+  {
+   "id": "cbba3254-75f9-4462-b5f6-e6c9c7cbbcca",
+   "appeal": "'역겹다'는 한 단어로 시작하는 우주적 공포 — 죽지 않는 도마뱀이 얽힌 SCP 이야기.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "cbc1a573-ffe6-4af8-93e9-b9f2081e86d5",
+   "appeal": "132명을 태운 중국동방항공 여객기가 광시 산악지대에 추락했다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.45
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "cbd8f7f9-bbba-486e-8603-d8a4ed728392",
+   "appeal": "18세기 영국의 고아 딕 배니스터가 보물섬 '버드 케이'로 떠난다 — 해적 모험.",
+   "audience_fit": {
+    "child": 0.35,
+    "teen": 0.55,
+    "adult": 0.35
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "cbdf82ce-3ce9-4470-9c70-811ff909e8f8",
+   "appeal": "맨 박사의 SCP-001 제안 '나선의 길' — 비밀스러운 기원 이야기.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "cbe8b3e3-5e8a-4f78-9e1d-87e46265e724",
+   "appeal": "뉴욕 MoMA PS1 전시에서 공연한 실험 퍼포먼스 그룹 소식.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.15,
+    "adult": 0.35
+   },
+   "cautions": [
+    "성적 내용"
+   ]
+  },
+  {
+   "id": "cbf2054d-fa15-4f5f-acee-ef890e5cc1f4",
+   "appeal": "존슨앤드존슨 상속녀 케이시 존슨의 짧은 생애.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.25,
+    "adult": 0.35
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "cbf63384-45ba-4b7f-8843-b6b9385dd91b",
+   "appeal": "피터 윔지와 외판원 몬터규 에그가 등장하는 단편 추리 열두 편.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "cbfd6850-1d89-4ff8-bb7d-fef406b604c1",
+   "appeal": "좋은 정부란 무엇인가 — 정치철학의 역사적 관점과 정부 형태.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "cc165b00-204a-4533-87e0-470616add0ea",
+   "appeal": "자유주의·보수주의는 어디서 왔을까 — 서구 정치 이념의 고전적 기원.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "cc19b9e3-e2ff-45cf-9822-662b4ce95466",
+   "appeal": "침대가 무너진 밤, 집안이 발칵 뒤집힌다 — 서버의 웃긴 어린 시절 회고.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "cc25730d-38c1-4d11-a822-d15d36193c29",
+   "appeal": "한 여성이 자신이 여성을 사랑한다는 걸 깨달아 가는 1930년대 자전적 소설.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.55
+   },
+   "cautions": [
+    "성적 내용"
+   ]
+  },
+  {
+   "id": "cc2a381b-e640-4405-8fe8-9565ff907dc8",
+   "appeal": "탄소가 적은 고기는 더 많은 동물을 죽인다 — 동물복지와 환경의 상충.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "cc40d3e6-62c6-4e04-96d4-f1da12144b4d",
+   "appeal": "같은 땅에서 더 많이 수확하기 — 작물 수확량 데이터와 식량 안보.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "cc55e17b-5fb9-47a8-9e5f-e46ac56e8d46",
+   "appeal": "두 사건이 독립이란 무슨 뜻일까 — 확률의 기초 용어와 규칙.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "cc74e961-b943-408c-afab-3ef05d6833f2",
+   "appeal": "세계 배출량의 30%에 탄소 가격이 붙어 있다 — 사람들은 얼마를 내고 있나.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "cc914e7f-e6f3-488d-b8cf-0163f648be1f",
+   "appeal": "양치기 개를 훈련하는 소녀로 시작하는 글렌개리 이야기 — 랄프 코너의 소설.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.4,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "cca90712-361e-46f2-a12d-d54c543c4746",
+   "appeal": "6000번대 공동 집필 SCP — 피할 수 없는 운명과 알라가다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "ccb600cf-ad37-46aa-bb95-35de99234d18",
+   "appeal": "경제는 성장하는데 배출은 준다 — 생산 이전을 감안해도 가능한 '탈동조화'.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "ccd27ff1-1b44-4d67-95c6-38b102c0f430",
+   "appeal": "웃는 물가 곁에서 — 커닝엄의 캐나다 소설(줄거리 정보 없음).",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.25,
+    "adult": 0.35
+   },
+   "cautions": []
+  },
+  {
+   "id": "ccdfc269-4162-418c-8240-2358817bc117",
+   "appeal": "래퍼 릴 다키의 짧은 프로필.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.25
+   },
+   "cautions": []
+  },
+  {
+   "id": "ccf81caa-d62b-431e-895e-fbccbf08c11c",
+   "appeal": "대학 다니면서 왜 벌써 진로를 고민해야 할까 — 경력 준비 교재 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "ccf9aad5-29cf-4c5f-953c-b4fdc07f8423",
+   "appeal": "멘델은 완두콩으로 무엇을 알아냈을까 — 유전 법칙의 기초.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.6,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "cd090c6d-707b-47e5-8730-68d6545c6f77",
+   "appeal": "처벌법은 없지만 숨어 살아야 하는 모잠비크 성소수자들의 이야기.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "cd1fe5fe-043b-4c88-bb3a-ae017249d6bf",
+   "appeal": "처형된 시리아 오픈소스 활동가 바셀 카르타빌을 기리는 펠로십이 생겼다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.5
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "cd6e6f6f-73c8-49ef-9bd9-b91ad0500706",
+   "appeal": "오사카에서 한 남성이 초등학생 일곱 명에게 차를 몰고 돌진했다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.4
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "cd8d50b2-e4f9-41db-839e-153c07220b7e",
+   "appeal": "소화기관에 사는 미생물과 장 감염병 — 미생물학 교재 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "cd8e8e52-7690-46a0-9701-204e0eb27ae2",
+   "appeal": "중국의 저출산 위기는 근대화 성공의 증거다 — 외동딸 세대의 선택.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "cd90a499-26de-41a6-b148-4faf72471212",
+   "appeal": "빛의 축제 디왈리 — 인도 최대 명절의 의미와 풍습.",
+   "audience_fit": {
+    "child": 0.45,
+    "teen": 0.5,
+    "adult": 0.35
+   },
+   "cautions": []
+  },
+  {
+   "id": "cd9ac650-5f0b-4138-90c8-962046132a72",
+   "appeal": "유엔의 인구 예측은 50년 동안 얼마나 맞았을까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "cd9bf05d-6084-44e7-9c82-05b8324adb8c",
+   "appeal": "소화기 건강과 영양 — 간호사를 위한 영양 평가 교재 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.15,
+    "adult": 0.35
+   },
+   "cautions": []
+  },
+  {
+   "id": "cda9b47b-94d8-4041-8194-fb506f6754ba",
+   "appeal": "잉글랜드 축구 대표팀 주장 해리 케인의 프로필.",
+   "audience_fit": {
+    "child": 0.45,
+    "teen": 0.6,
+    "adult": 0.35
+   },
+   "cautions": []
+  },
+  {
+   "id": "cdb5a3b8-6024-4b17-b9f1-b73c9f0ce02e",
+   "appeal": "스웨덴 출신 인물 샬롯 린드스트룀의 짧은 프로필.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.25
+   },
+   "cautions": []
+  },
+  {
+   "id": "cdb8f20f-0be0-4eef-823f-2bb75ab23d4d",
+   "appeal": "'파워 커플'이 되려면 무엇이 필요할까? 관계를 표현하는 영어 표현들.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.55,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "cdd103fa-0e34-491c-972f-6ed482ff52a7",
+   "appeal": "크리족 추장 파예포트와 그의 부족 — 원주민 손자가 쓴 이야기.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.25,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "cddf68b2-6d5c-42f3-9438-d5e173e818f5",
+   "appeal": "피 한 방울로 모든 검사? 거짓말로 무너진 스타트업 테라노스.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "cdee04af-433a-41c7-9210-4a5cdac2359d",
+   "appeal": "과학의 힘은 자유와 평화를 지킬 수 있을까 — 원폭 직후 헉슬리의 에세이.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.25,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "cdef1e47-44cb-44c8-a664-a96d94bb0fa7",
+   "appeal": "영양이란 무엇이고 의료팀에서 영양은 어떻게 다뤄지나 — 간호 영양학 첫 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "cdfbe6e1-691b-472e-a7ad-18c30e26855d",
+   "appeal": "미국인이 열광하는 '빅 게임' 슈퍼볼은 무엇일까?",
+   "audience_fit": {
+    "child": 0.35,
+    "teen": 0.6,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "ce0fc6bd-20a7-4606-8ab6-81d0f1914bb5",
+   "appeal": "캐나다 무역 발전의 드라마 — 이니스의 짧은 경제사 강연.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.05,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "ce10fa52-623d-4a94-a5e1-51374c82b8fa",
+   "appeal": "잉글랜드 북부 탄광 노동자의 삶을 직접 보고 쓴 오웰의 르포와 사회주의 논쟁.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.65
+   },
+   "cautions": [],
+   "known_for": [
+    {
+     "text": "『위건 부두로 가는 길』",
+     "url": "https://en.wikipedia.org/wiki/The_Road_to_Wigan_Pier"
+    }
+   ]
+  },
+  {
+   "id": "ce14e983-f385-4f60-956b-729baf37c591",
+   "appeal": "울프의 단편 전집 『유령의 집』 — 기억과 의식이 흐르는 짧은 이야기들.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.25,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "ce27504f-4723-405a-bb14-1dd8b7bc19a6",
+   "appeal": "배 위에서 살던 방글라데시 베데족 — 고정 주소 제도 앞에서 길을 잃다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "ce2d7da5-df57-4c3e-ac58-4c53a996c0ce",
+   "appeal": "개 쇼의 슈퍼볼, 웨스트민스터 도그 쇼 — 어떤 개가 최고가 될까?",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.55,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "ce38cfb8-d428-4ccd-aa4b-a9ba3d031932",
+   "appeal": "대학 생활에 성공하려면 — 공부법·시간 관리·목표를 다룬 교재.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.45
+   },
+   "cautions": [
+    "매우 긴 분량"
+   ]
+  },
+  {
+   "id": "ce41d885-3064-4abc-b7ee-34a512a0058e",
+   "appeal": "아무리 해도 '충분하지 않다' — 소리와 강박이 얽힌 SCP.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "ce664aa9-fbaf-43e8-b647-bd7878b51925",
+   "appeal": "우리가 마시는 공기 — 실내·실외 대기오염의 피해와 변화.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.45,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "ce6b83e3-861e-4e56-9b0a-b19c1014e2ec",
+   "appeal": "생물다양성은 왜 중요하고 무엇이 위협하나 — 생물 교재 장.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.55,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "ce6ecd49-4597-4b1f-b371-abf08911c859",
+   "appeal": "베드퍼드존스의 모험 소설 — 많이 잃고 더 얻다(줄거리 정보 없음).",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.35,
+    "adult": 0.35
+   },
+   "cautions": []
+  },
+  {
+   "id": "ce73b9eb-7400-415e-b306-06c9b95a209f",
+   "appeal": "뼈·근육·피부 건강과 영양 — 간호 영양학 교재 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.15,
+    "adult": 0.35
+   },
+   "cautions": []
+  },
+  {
+   "id": "ce814933-7cad-4f24-beb3-d5b1fae0b509",
+   "appeal": "감각과 지각은 어떻게 다를까 — 눈과 귀가 세상을 받아들이는 방식.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.6,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "ce8e6044-edd9-4c11-8902-95083338122a",
+   "appeal": "너무 뚱뚱해 마당 문을 못 지나는 마트코 — 있는 그대로의 나를 사랑하기.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "ce935a2a-cf8d-40f9-b20d-fef0f57d0f47",
+   "appeal": "세계는 팬데믹에 빠르게 대응할 수 있다 — 팬데믹 데이터 총정리.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "ce966b59-8cfb-4efc-82e6-d896a5ee1c14",
+   "appeal": "실비아 톰슨의 소설 『헬레나』(줄거리 정보 없음).",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.35
+   },
+   "cautions": []
+  },
+  {
+   "id": "ce9b8cd7-b235-41b2-ad11-98fa88645dd9",
+   "appeal": "이모 댁에서 방학을 보내는 세 사촌 형제의 떠들썩한 장난.",
+   "audience_fit": {
+    "child": 0.55,
+    "teen": 0.35,
+    "adult": 0.15
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "cec8318a-74a2-4d14-85b5-a3802bd02224",
+   "appeal": "홍수 뒤 네팔에는 정확한 원조 숫자와 재건 계획이 필요하다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.25,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "cec9a754-6f30-492e-b950-f28b5e31cd21",
+   "appeal": "베네수엘라 지진이 드러낸 재난 대비 없는 아동 보호 체계.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "ced5ca4c-f6af-46fc-901a-2d31ffea8d37",
+   "appeal": "캐나다 북부 황야의 기마경찰 다우니 상병 — 무지개 끝을 쫓는 모험 3권.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.45,
+    "adult": 0.4
+   },
+   "cautions": [
+    "폭력",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "ced85907-78c2-432c-bfeb-933fd87c1028",
+   "appeal": "인도 잠무 카슈미르 정부가 사설 학원을 90일간 닫으라고 명령했다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.45,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "cee5794d-f6e6-4633-9e31-43e28c31d74f",
+   "appeal": "600년 넘게 세 대륙에 걸쳤던 오스만 제국 — 쉬운 영어 역사.",
+   "audience_fit": {
+    "child": 0.25,
+    "teen": 0.55,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "ceed0f9f-2eef-4abe-9b25-9c1b880acb4a",
+   "appeal": "조용한 광기가 만든 것 — 소리와 건물이 얽힌 djkaktus의 SCP.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": []
+  }
+ ]
+}

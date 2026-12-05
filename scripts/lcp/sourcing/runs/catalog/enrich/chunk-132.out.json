@@ -1,0 +1,657 @@
+{
+ "items": [
+  {
+   "id": "ac89b00c-350a-432c-8f9e-569bf2ac694f",
+   "appeal": "한 나라가 다른 나라와 어떻게 거래하고 압박하고 협력하는가 — 외교정책의 도구와 결정 주체를 미국 정부 구조 속에서 따라간다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "ac89cc3e-a4d5-43b1-abf3-c099c38b5702",
+   "appeal": "같은 일을 해도 왜 여성의 임금은 낮을까? 임금·일자리·재산의 성별 격차를 데이터로 확인하고 원인을 따져 본다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.6,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "aca39b76-d070-41b3-a1f6-4cfcade7f715",
+   "appeal": "싱가포르 집권당이 또 한 번 압승한 총선 — 결과와 숫자로 한 나라의 정치 지형을 짧게 읽는다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "acb07095-ad5f-48bb-a31b-78947ecb4d85",
+   "appeal": "호주 원주민 청소년이 사법 체계 안에서 어떤 대우를 받는지, 현장의 목소리로 드러나는 불편한 현실.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.5,
+    "adult": 0.7
+   },
+   "cautions": [
+    "무거운 주제(차별·구금)"
+   ]
+  },
+  {
+   "id": "acbe5d91-79b5-4992-83b3-5b023f37b82a",
+   "appeal": "전구는 왜 직렬로 연결하면 어두워질까? 옴의 법칙에서 직렬·병렬 회로와 전력까지 계산으로 풀어 본다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "acccc7fc-8c68-4320-a569-5c6b66646e20",
+   "appeal": "머피의 법칙이 형사물 장르를 통째로 집어삼킨 듯한 SCP 문서 — 과장된 탐정물 패러디를 따라가는 재미.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "acd48885-752c-43ed-a2bf-daadd26e6c7b",
+   "appeal": "재단의 무시무시한 격리 문서 형식에 '제프'라는 평범한 존재를 끼워 넣은 농담 SCP 문서.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "ad083081-03c3-40c3-a4d4-06f16334fe15",
+   "appeal": "C. S. 루이스가 친구 찰스 윌리엄스를 기리는 책에 붙인 서문 — 잉클링스 모임의 우정이 엿보인다.",
+   "audience_fit": {
+    "child": 0.02,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "ad0a7cd7-241f-48ef-935d-25e4d42cf95d",
+   "appeal": "가난한 잠수부 키노가 거대한 진주를 건지는 순간 행운은 저주로 바뀐다. 욕망이 한 가족을 어디까지 몰고 가는가.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.75,
+    "adult": 0.75
+   },
+   "cautions": [
+    "폭력",
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ],
+   "known_for": [
+    {
+     "text": "소설 『진주』",
+     "url": "https://en.wikipedia.org/wiki/The_Pearl_(novella)"
+    }
+   ]
+  },
+  {
+   "id": "ad1631e7-b65a-49e4-9b4d-2fd4cfbcf13e",
+   "appeal": "블록 하나로 세상을 짓는 게임 마인크래프트 — 어떻게 역사상 가장 많이 팔린 게임이 되었는지 쉬운 영어로.",
+   "audience_fit": {
+    "child": 0.7,
+    "teen": 0.6,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "ad1bd788-6a3c-418b-87e1-59ee8c12ad39",
+   "appeal": "캄차카 화산의 용암이 덩굴처럼 퍼지는 모습을 위성이 시간 경과 영상으로 포착했다. 우주에서 본 분화.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "ad1fa1df-4fa6-4dbd-bcfa-71e2423fd6aa",
+   "appeal": "낯선 마을로 이사한 사람의 무거운 발걸음 — 새 자리에 적응하는 어려움을 그린 짧은 이야기.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "ad2e303b-58d4-4e94-b4f2-fbe9326e7779",
+   "appeal": "교사가 되려던 캣 벌루가 무법자가 되기까지 — 영화로도 만들어진 거칠고 유쾌한 서부극.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": [
+    "폭력",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "ad3c2013-a6f7-467e-94f5-98520d08ca7c",
+   "appeal": "배관 속 무언가에 쫓기는 공포와 추격 — SCP 세계관의 짧은 호러 이야기.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "ad4c841b-32f6-438d-912a-1e46ddfd1fc2",
+   "appeal": "프랑스 혁명 속 단두대에서 생을 마친 마지막 왕비 마리 앙투아네트의 삶을 쉬운 영어로 따라간다.",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.6,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "ad558abb-c2cb-4d84-8cf6-bed3c3c54e97",
+   "appeal": "지구의 땅은 대부분 무엇에 쓰이고 있을까? 농지·목초지 데이터로 토지 이용을 줄일 방법을 묻는다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.55,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "ad6a5623-1bb1-4f02-848d-736ecae54ff3",
+   "appeal": "냉방 장치에 의존해 사는 기이한 의사 — 서늘한 방의 비밀이 드러나는 러브크래프트의 짧은 공포.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.6,
+    "adult": 0.65
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "ad7b0526-dfd2-44b1-b58b-128e4777b721",
+   "appeal": "군사·미스터리가 뒤섞인 SCP 세계관 호러 — 한 젊은 남자에게 무슨 일이 있었는가.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.55,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "ad8092dd-67bb-4b4f-b7f1-af635564c0df",
+   "appeal": "처칠이 조상 말버러 공작의 생애를 쓴 대작의 마지막 권 — 전쟁과 정치의 정점과 몰락.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.45
+   },
+   "cautions": [
+    "매우 긴 분량",
+    "방언·고어 문체"
+   ]
+  },
+  {
+   "id": "ad834844-5df6-4db4-820e-9f2b30352be8",
+   "appeal": "극작가 맥스웰 앤더슨이 본 브로드웨이 밖의 연극 세계 — 무대에 대한 열 편의 에세이.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "ad85e97d-1f7d-47ac-9541-2f07467bf38f",
+   "appeal": "인도 전역이 이틀간 멈춘 총파업 — 노동자들이 무엇을 요구했는지 짧은 뉴스로.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.45,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "ad95d95f-e464-4f31-8140-230ddaeda536",
+   "appeal": "'레벨스'의 DJ 아비치가 28세에 세상을 떠났다는 소식 — 전자음악 스타의 갑작스러운 죽음.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.6,
+    "adult": 0.55
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "ad97f7b3-e95a-4b56-aa13-a5e038d605f6",
+   "appeal": "\"에릭?\"이라고 묻는 실뭉치 같은 존재 — 귀엽게 시작해 섬뜩해지는 SCP 문서.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.65,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "ada895d2-1ed2-4ce8-9032-abbee5150da1",
+   "appeal": "10년의 법정 싸움 끝에 트리니다드토바고의 동성애 처벌법이 위헌 판단을 받기까지.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.65
+   },
+   "cautions": [
+    "성적 내용"
+   ]
+  },
+  {
+   "id": "adb190fe-48c0-42c0-899d-f7b9987418ec",
+   "appeal": "자기가 어디에 있는지도 모른 채 다리를 건너는 남자 — 그 다리 끝에는 무엇이 있을까.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.45,
+    "adult": 0.6
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "adbd59f3-360f-4cdc-a910-f455fa5e21a2",
+   "appeal": "몬순 폭우로 백 명 넘게 숨지고 수천 명이 대피한 인도 서부 — 재난 현장을 전하는 뉴스.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.45,
+    "adult": 0.55
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "adc2bf04-1fe0-466d-94a8-c88085afee6c",
+   "appeal": "계관시인 메이스필드의 이야기 시와 극 장면 모음 — 노부인 미니 메일로가 들려주는 이야기들.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.3,
+    "adult": 0.45
+   },
+   "cautions": [
+    "방언·고어 문체"
+   ]
+  },
+  {
+   "id": "adce67c0-d878-4ae5-9285-6299ed9176e8",
+   "appeal": "해발 높은 케냐의 한 마을은 어떻게 챔피언 마라토너를 길러 낼까? 고지대 훈련 마을 이야기.",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.65,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "add1aa1b-fc34-4e86-9f54-bb2ef7d71251",
+   "appeal": "좋은 단편은 어떻게 짜이는가 — 플롯·인물·장면을 엮는 법을 다룬 1930년대 작법서.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "ade9a8ff-9148-4252-a0e7-da69ea7c1c2a",
+   "appeal": "우리는 매년 500억 톤의 온실가스를 내뿜는다. 그중 어느 부문이 얼마나? 한 장의 그림으로 정리한다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.6,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "adf4455f-8a85-4f40-bb45-a486e580ae5d",
+   "appeal": "배고픈 동물들, 농부는 아직 안 왔다 — 돼지가 앞장서서 해결에 나서는 그림책.",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.1,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "adf6fc6c-8089-4c90-a05a-6c605498903d",
+   "appeal": "플로리다 가정집 지붕을 뚫은 물체가 국제우주정거장에서 떨어진 것이었다 — 실화 뉴스.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "adf9c753-1b74-4f48-a67a-5bde3ebb1b60",
+   "appeal": "국제우주정거장 임무를 마친 Crew-12의 귀환 — 우주에서 무슨 연구를 했는지 정리한 기사.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "ae093b81-d882-40da-8b22-812a856b15d5",
+   "appeal": "말썽을 몰고 다니는 블루 피트가 또다시 무법자들과 맞붙는 캐나다 서부극 시리즈 6권.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.5,
+    "adult": 0.4
+   },
+   "cautions": [
+    "폭력",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "ae120d81-a944-45db-86b6-0e8653eb5e3c",
+   "appeal": "동물이란 정확히 무엇일까? 세포·분류부터 쉽게 짚는 기초 영어 백과 문서.",
+   "audience_fit": {
+    "child": 0.6,
+    "teen": 0.4,
+    "adult": 0.2
+   },
+   "cautions": []
+  },
+  {
+   "id": "ae13788f-1c0d-4c30-8267-c4265e4ce056",
+   "appeal": "리얼리티 쇼로 알려진 방송인·사업가 나오미 올린도의 짧은 프로필.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.35,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "ae1823aa-b399-4cab-bf53-e4063bcf1d67",
+   "appeal": "마이크·벨린다·앤이 거대한 여객선을 타고 미국으로 간다 — 블라이튼의 가족 모험.",
+   "audience_fit": {
+    "child": 0.7,
+    "teen": 0.3,
+    "adult": 0.1
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "ae28d92b-5028-407c-b746-20121c099b45",
+   "appeal": "카드 한 벌로 할 수 있는 마술·퍼즐·혼자 놀이 — 따라 하며 읽는 실용서.",
+   "audience_fit": {
+    "child": 0.45,
+    "teen": 0.5,
+    "adult": 0.35
+   },
+   "cautions": []
+  },
+  {
+   "id": "ae35296a-b125-4829-90f4-5b74753e5206",
+   "appeal": "007의 작가 이언 플레밍이 파고든 실제 다이아몬드 밀수 조직 — 소설보다 생생한 논픽션.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "ae4ba6e7-1b0f-4933-9f08-2b4de7206563",
+   "appeal": "뼈와 관절, 근육은 어떻게 함께 움직일까? 골격계와 근육 수축의 원리를 다룬 생물 교재.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.6,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "ae4c625e-a063-41de-81ca-f32a7c52b0dc",
+   "appeal": "원자핵은 왜 붕괴할까? 핵의 안정성·방사성 붕괴·핵반응을 다룬 화학 교재 장.",
+   "audience_fit": {
+    "child": 0.02,
+    "teen": 0.55,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "ae73a955-4fac-4f9d-a0e9-cd8254677518",
+   "appeal": "허리케인 뒤 푸에르토리코 전력 복구 계약이 왜 취소됐나 — 작은 회사와 3억 달러의 의혹.",
+   "audience_fit": {
+    "child": 0.02,
+    "teen": 0.4,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "ae80047b-d9aa-427d-a72d-0df44cd4f82f",
+   "appeal": "그레이트풀 데드의 작사가 로버트 헌터가 78세로 세상을 떠났다는 부고 기사.",
+   "audience_fit": {
+    "child": 0.02,
+    "teen": 0.35,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "ae825cc3-678c-499a-82ec-855e158c19ba",
+   "appeal": "정치범 아들을 찾아 싸우던 어머니의 죽음이 베네수엘라 탄압의 상처를 다시 연다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.65
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "ae8cb9ed-6e58-449d-af7a-1f38651e28e7",
+   "appeal": "어린 나이에 왕관을 쓴 리처드 2세 — 영광과 몰락을 그린 역사 로맨스.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "ae91d288-4df1-47b6-840b-d1c7533dbbe8",
+   "appeal": "캐나다 무대를 위해 쓴 짧은 희곡 다섯 편 — 소리 내어 읽기 좋은 대화극.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.35,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "ae9aa35b-d182-4081-a04b-21e777afff05",
+   "appeal": "거친 사내들과 그 곁의 개들이 엮어 가는 아홉 편의 연작 단편 — 전쟁과 바다의 유머.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "aeb79496-6e11-4380-b9a9-7905704cb6cc",
+   "appeal": "이름조차 지워진 SCP 문서 — 공장과 이차원 공간을 둘러싼 4000 시리즈 수수께끼.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.55,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "aece388b-9553-46e6-adc0-8c6185d44556",
+   "appeal": "왜 우리는 잠을 자야 할까? 의식·수면 단계·수면 장애를 다룬 심리학 교재 장.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.65,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "aed35ef8-0022-4c1b-be6e-0a7c839d73a6",
+   "appeal": "1차 세계대전 첫해, 영국 정부 안에서 벌어진 결정들을 당시 장관 로이드 조지가 직접 회고한다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.15,
+    "adult": 0.5
+   },
+   "cautions": [
+    "매우 긴 분량",
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "aedb032f-4cb8-4548-8efb-590de43f0d04",
+   "appeal": "'맥기' 러셀 버팔리노 — 영화 『아이리시맨』에도 나온 마피아 보스의 생애.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "aee32abd-c914-4308-8e63-2943b16d4916",
+   "appeal": "\"글을 어떻게 지우나요?\" — 하지 말아야 할 것의 표본을 보여 주는 SCP 코미디 문서.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.55,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "aef9444f-2200-4cec-a484-2c3588bcc981",
+   "appeal": "왕과 전쟁이 아니라 보통 사람들의 삶으로 쓴 영국사 — 초서부터 빅토리아 시대까지.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.55
+   },
+   "cautions": [
+    "매우 긴 분량"
+   ]
+  },
+  {
+   "id": "aefc6aaa-0b9d-4011-9fe3-3ca1a13a64e9",
+   "appeal": "소행성 충돌 실험 뒤를 확인하러 떠난 유럽 우주선 헤라 — 쉬운 영어 과학 문서.",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.55,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "af04ff70-ea6d-42f8-b32b-baec7896796c",
+   "appeal": "파이브 파인드아우터스와 개 시리즈 12권 — 탤리호 코티지에서 사라진 그림의 수수께끼.",
+   "audience_fit": {
+    "child": 0.7,
+    "teen": 0.35,
+    "adult": 0.1
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "af0cc2c9-3322-4242-9737-bee42b458e18",
+   "appeal": "우간다 활동가들은 왜 여성이 환경 보호의 중심이 되어야 한다고 말할까? 에코페미니즘 논쟁.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "af10fd7d-bc44-41c9-ba61-5708e27a988e",
+   "appeal": "\"멈춰라, 범죄자!\"를 외치는 이상한 영상 장치 — 게임 밈을 비튼 SCP 문서.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "af236464-8d45-4a10-8efe-f5634051fd35",
+   "appeal": "NASA가 아르테미스 계획을 앞당겨 다시 달에 가겠다고 밝힌 계획 — 무엇이 바뀌나.",
+   "audience_fit": {
+    "child": 0.25,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "af347073-c53a-47c1-88b1-8d133902dbe6",
+   "appeal": "방글라데시 노동자가 말레이시아로 일하러 가는 데 드는 비용 — 개혁 뒤에도 남은 질문들.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "af470bfb-5ed9-43ea-b2a7-bb7b2c487d3f",
+   "appeal": "『오즈의 마법사』 주디 갈런드의 루비 구두가 경매에서 2,800만 달러에 팔리기까지 — 도둑맞았던 사연까지.",
+   "audience_fit": {
+    "child": 0.25,
+    "teen": 0.6,
+    "adult": 0.55
+   },
+   "cautions": []
+  }
+ ]
+}

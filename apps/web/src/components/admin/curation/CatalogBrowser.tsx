@@ -14,6 +14,10 @@ import {
   CATALOG_BROWSE_SOURCES,
   CATALOG_PAGE_SIZE,
   CATALOG_PAGE_SIZES,
+  CONTENT_TYPE_LABEL,
+  CONTENT_TYPES,
+  RIGHTS_FLAG_LABEL,
+  RIGHTS_FLAGS,
   VERDICT_LABEL,
   VERDICTS,
   catalogFilterQuery,
@@ -31,6 +35,8 @@ const DEFAULT_FILTER: CatalogBrowseFilter = {
   verdict: null,
   popMin: null,
   owned: 'all',
+  flag: null,
+  contentType: null,
   search: null,
   sort: 'popularity',
   offset: 0,
@@ -146,6 +152,18 @@ export function CatalogBrowser() {
           <option value="not_owned">미보유</option>
           <option value="owned">보유</option>
         </select>
+        <select aria-label="권리 표지" className={CONTROL} value={filter.flag ?? ''} onChange={(e) => update({ flag: (e.target.value || null) as CatalogBrowseFilter['flag'] })}>
+          <option value="">표지 전체</option>
+          {RIGHTS_FLAGS.map((fl) => (
+            <option key={fl} value={fl}>{RIGHTS_FLAG_LABEL[fl]}</option>
+          ))}
+        </select>
+        <select aria-label="형태" className={CONTROL} value={filter.contentType ?? ''} onChange={(e) => update({ contentType: (e.target.value || null) as CatalogBrowseFilter['contentType'] })}>
+          <option value="">형태 전체</option>
+          {CONTENT_TYPES.map((t) => (
+            <option key={t} value={t}>{CONTENT_TYPE_LABEL[t]}</option>
+          ))}
+        </select>
         <select aria-label="대상" className={CONTROL} value={filter.audience ?? ''} onChange={(e) => update({ audience: (e.target.value || null) as CatalogBrowseFilter['audience'] })}>
           <option value="">대상 전체</option>
           {AUDIENCES.map((a) => (
@@ -224,7 +242,7 @@ function Funnel({
 }) {
   if (error) return <p className="text-[12px] text-[var(--learn-error)]">요약 실패: {error}</p>
   if (!summary) return <p className="text-[12px] text-[var(--t3)]">요약 집계 중…</p>
-  const ALL = { source: null, verdict: null, owned: 'all' } as const
+  const ALL = { source: null, verdict: null, owned: 'all', flag: null } as const
   const steps: Array<{ label: string; value: number; sub?: string; p: Partial<CatalogBrowseFilter> | null }> = [
     { label: '목록', value: summary.total, p: ALL },
     { label: '작품', value: summary.works, sub: `판본 묶음 ${pct(summary.works, summary.total)}`, p: null },
@@ -233,6 +251,7 @@ function Funnel({
     { label: '주문 후보', value: summary.passNotOwned, sub: '통과 · 미보유', p: { ...ALL, verdict: 'pass', owned: 'not_owned' } },
   ]
   return (
+    <div className="flex flex-col gap-1">
     <ol aria-label="카탈로그 깔때기" className="grid grid-cols-2 gap-1.5 sm:grid-cols-5">
       {steps.map((s, i) => {
         const body = (
@@ -261,6 +280,24 @@ function Funnel({
         )
       })}
     </ol>
+    <ul aria-label="권리 표지" className="flex flex-wrap gap-1.5">
+      {RIGHTS_FLAGS.map((fl) => {
+        const p = { ...ALL, flag: fl }
+        return (
+          <li key={fl}>
+            <button
+              type="button"
+              aria-pressed={isActive(p)}
+              onClick={() => apply(p)}
+              className={`min-h-[44px] rounded-[var(--r-full)] border px-3 text-[12px] ${FOCUS} ${isActive(p) ? 'border-[var(--p)] bg-[var(--bg2)]' : 'border-[var(--bd)] hover:bg-[var(--bg2)]'}`}
+            >
+              {RIGHTS_FLAG_LABEL[fl]} <span className="tabular-nums font-[700]">{n(summary.flags?.[fl] ?? 0)}</span>
+            </button>
+          </li>
+        )
+      })}
+    </ul>
+    </div>
   )
 }
 
@@ -391,12 +428,20 @@ function CatalogRow({ row, open, toggle }: { row: CatalogBrowseRow; open: boolea
           </button>
         </td>
         <td className="whitespace-nowrap px-2 font-mono text-[11px] text-[var(--t2)]">{row.source}</td>
-        <td className="max-w-[8rem] truncate px-2 font-mono text-[11px] text-[var(--t2)]">{row.genre ?? '–'}</td>
+        <td className="max-w-[8rem] truncate px-2 font-mono text-[11px] text-[var(--t2)]">
+          {row.contentType !== 'book' ? `${CONTENT_TYPE_LABEL[row.contentType]} · ` : ''}
+          {row.genre ?? '–'}
+        </td>
         <td className="whitespace-nowrap px-2 text-right tabular-nums">
           {row.popularityPct == null ? <span className="text-[var(--t3)]">–</span> : `${Math.round(row.popularityPct * 100)}%`}
         </td>
         <td className="whitespace-nowrap px-2 text-[11px] text-[var(--t2)]">{fits.length ? fits.map((a) => AUDIENCE_LABEL[a]).join('·') : '–'}</td>
-        <td className={`whitespace-nowrap px-2 font-[700] ${VERDICT_TEXT[verdict]}`}>{VERDICT_LABEL[verdict]}</td>
+        <td className="whitespace-nowrap px-2">
+          <span className={`font-[700] ${VERDICT_TEXT[verdict]}`}>{VERDICT_LABEL[verdict]}</span>
+          {row.flags.map((fl) => (
+            <span key={fl} className="ml-1 rounded-[var(--r-full)] border border-[var(--bd)] px-1.5 font-mono text-[10px] text-[var(--t2)]">{RIGHTS_FLAG_LABEL[fl]}</span>
+          ))}
+        </td>
         <td className="whitespace-nowrap px-2 text-[11px] text-[var(--t2)]">
           {row.owned ? '보유' : '–'}
           {row.primary === false ? ' · 대체판' : row.alternates > 0 ? ` · +${row.alternates}판` : ''}
@@ -412,6 +457,7 @@ function CatalogRow({ row, open, toggle }: { row: CatalogBrowseRow; open: boolea
                 <p className="text-[var(--t3)]">매력 설명 없음(enrich 드레인 전)</p>
               )}
               {row.cautions.length > 0 && <p className="break-keep text-[var(--learn-review)]">주의: {row.cautions.join(' · ')}</p>}
+              {row.attribution && <p className="break-keep text-[11px] text-[var(--t2)]">출처 표시: {row.attribution}</p>}
               <p className="font-mono text-[10px] text-[var(--t2)]">
                 {row.source}:{row.sourceId}
                 {row.ageBand ? ` · ${row.ageBand}` : ''}

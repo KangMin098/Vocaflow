@@ -6,7 +6,7 @@
 
 import type { CatalogCurationMeta } from '../catalog/contract'
 import type { AnySeedSource, SeedRow } from '../seed-fetchers/types'
-import { GENRE_KEYWORDS, PICTURE_BOOK_SOURCES } from './genre-map'
+import { ARTICLE_CONTENT_TYPES, GENRE_KEYWORDS, PICTURE_BOOK_SOURCES, SHORT_STORY_ARTICLE_SOURCES } from './genre-map'
 import { SOURCE_LICENSE, seTranslators, type PlanResult, type SourceReport, type WorkCandidate } from './plan'
 import type { SourcingGenre, SourcingRequest } from './request'
 import { classifyLicense, type RightsVerdict } from './rights'
@@ -58,6 +58,7 @@ export const GENRE_KEYWORDS_KO: Record<SourcingGenre, RegExp> = {
   science: /과학(?! ?소설)/,
   history: /역사(?! ?소설| 로맨스)/,
   philosophy: /철학/,
+  current_affairs: /시사|뉴스|사회/,
 }
 
 /** fitScore 가 읽는 영어 표지 — 한국어 라벨로만 걸린 장르를 점수에 반영 */
@@ -78,6 +79,7 @@ const GENRE_TAG: Record<SourcingGenre, string> = {
   science: 'science',
   history: 'history',
   philosophy: 'philosophy',
+  current_affairs: 'news',
 }
 
 /** 대상별 age_band 상한(「13+」의 13 이 이보다 크면 대상 밖) */
@@ -144,17 +146,52 @@ function rangeOk(row: CatalogRow, req: SourcingRequest): boolean {
   return true
 }
 
+const UNDECIDED_AXES = {
+  kr_status: 'unknown',
+  us_status: 'unknown',
+  basis: 'none',
+  territory: null,
+  needs_legal_check: false,
+  share_alike: false,
+  takedown_on_request: false,
+} as const
+
 function toRights(row: CatalogRow, license: string): { rights: RightsVerdict; decided: boolean } {
   const r = row.curation_meta?.rights
   const base = { attribution: null, licenseClass: classifyLicense(license || null) }
   if (!r || (r.verdict !== 'pass' && r.verdict !== 'hold' && r.verdict !== 'reject')) {
     return {
-      rights: { ...base, us: 'unknown', kr: 'unknown', commercial: null, derivatives: null, verdict: 'hold', reasons: ['권리 미판정(catalog rights 미실행) — 선정 시 확인'] },
+      rights: {
+        ...base,
+        ...UNDECIDED_AXES,
+        us: 'unknown',
+        kr: 'unknown',
+        commercial: null,
+        derivatives: null,
+        verdict: 'hold',
+        reasons: ['권리 미판정(catalog rights 미실행) — 선정 시 확인'],
+      },
       decided: false,
     }
   }
   return {
-    rights: { ...base, us: r.us, kr: r.kr, commercial: r.commercial, derivatives: r.derivatives, verdict: r.verdict, reasons: r.reasons ?? [] },
+    rights: {
+      ...base,
+      us: r.us,
+      kr: r.kr,
+      commercial: r.commercial,
+      derivatives: r.derivatives,
+      verdict: r.verdict,
+      reasons: r.reasons ?? [],
+      // ⑧ 2축 — 재판정 전 행은 옛 값에서 유도(미국 보호 → 통과였던 적 없음 = global)
+      kr_status: r.kr_status ?? UNDECIDED_AXES.kr_status,
+      us_status: r.us_status ?? UNDECIDED_AXES.us_status,
+      basis: r.basis ?? 'none',
+      territory: r.territory ?? (r.verdict === 'reject' ? null : 'global'),
+      needs_legal_check: r.needs_legal_check === true,
+      share_alike: r.share_alike === true,
+      takedown_on_request: r.takedown_on_request === true,
+    },
     decided: true,
   }
 }
@@ -208,6 +245,9 @@ export function planFromCatalog(req: SourcingRequest, rows: CatalogRow[], deps: 
     const picture = PICTURE_BOOK_SOURCES.has(row.source)
     if (req.sources !== 'auto' && !req.sources.includes(row.source)) continue
     if (req.kind === 'picture_book' ? !picture : picture) continue
+    const ct = row.curation_meta?.['content_type']
+    const articleLike = typeof ct === 'string' && ARTICLE_CONTENT_TYPES.has(ct)
+    if (req.kind === 'article' ? !articleLike : articleLike && !(req.kind === 'short_story' && SHORT_STORY_ARTICLE_SOURCES.has(row.source))) continue
     if (row.language && !/^(en|eng|english)$/i.test(row.language.trim())) {
       skip('영어 아님')
       continue

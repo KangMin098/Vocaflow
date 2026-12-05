@@ -1,0 +1,695 @@
+{
+ "items": [
+  {
+   "id": "389700ad-6f57-4687-872f-5a3364543be4",
+   "appeal": "기대수명이 늘어난 건 아기 사망이 줄었기 때문만일까? 모든 연령대에서 수명이 늘었음을 데이터로 보여준다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "38b2f6a4-7c6d-4738-8fdf-5028e3512ecf",
+   "appeal": "한 장군의 독단으로 핵폭격기가 소련으로 날아간다, 되돌릴 시간은 얼마 남았을까? 핵전쟁 스릴러.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.7
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ],
+   "known_for": [
+    {
+     "text": "영화 「닥터 스트레인지러브」의 원작 소설",
+     "url": "https://en.wikipedia.org/wiki/Red_Alert_(novel)"
+    }
+   ]
+  },
+  {
+   "id": "38c887df-f7a9-4320-97e4-a521e99c5284",
+   "appeal": "초록은 봄의 색이지만 질투와 미숙함의 색이기도 하다? 「green」이 들어간 영어 표현 이야기.",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.7,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "38d40e2d-727b-4487-804c-eb5e0b3d8782",
+   "appeal": "파키스탄에는 알비니즘을 가진 사람의 통계조차 없다. 세어지지 않는 사람들을 위한 활동가들의 싸움.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "38d85f42-200d-48b8-a04f-b5435a7db1f2",
+   "appeal": "음악과 미술은 한 사회에 대해 무엇을 말해 줄까? 예술을 인류학의 눈으로 보는 교재 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "38e414a5-050f-43f3-ab9c-065fa287e0f1",
+   "appeal": "1915년 오스만 제국의 학살을 피해 산으로 오른 아르메니아 마을 사람들, 40일을 버틸 수 있을까? 실화 기반 대작.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.7
+   },
+   "cautions": [
+    "폭력",
+    "무거운 주제(죽음·자살·전쟁 등)",
+    "매우 긴 분량"
+   ],
+   "known_for": [
+    {
+     "text": "아르메니아 학살을 다룬 베르펠의 대표작",
+     "url": "https://en.wikipedia.org/wiki/The_Forty_Days_of_Musa_Dagh"
+    }
+   ]
+  },
+  {
+   "id": "38e4391a-d543-468b-9b73-fe724c0b685a",
+   "appeal": "동물원에 다녀온 무나와 밀란, 이번엔 동물 흉내 놀이를 한다! 아주 쉬운 그림책.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0
+   },
+   "cautions": []
+  },
+  {
+   "id": "39071d62-978b-4726-b22d-6a4d4579f9eb",
+   "appeal": "1812년 전쟁 속 어퍼캐나다의 스코틀랜드 개척민 가족, 사랑과 고난을 견딘다. 역사 소설.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "39099b89-654c-488c-8e6f-267f0ac6267a",
+   "appeal": "우리는 어떻게 맛보고, 냄새 맡고, 균형을 잡을까? 감각 기관의 작동을 다룬 생물학 장.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "391bc6c1-b54f-42a0-bd0e-8ea6f06c03e9",
+   "appeal": "선샤인코스트 럭비 4라운드, 칼라운드라가 윈넘을 45대 24로 꺾었다. 지역 스포츠 기사.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "391e4770-601b-4d8e-a84a-744e7e6e3a46",
+   "appeal": "2025년 캐나다 총선에서 자유당이 다시 집권했다. 결과와 배경을 정리한 뉴스.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "394676c2-3604-4c55-845f-e08ea3b28e78",
+   "appeal": "새로운 색을 볼 때마다 사랑에 빠지는 흰 곰, 그가 가장 좋아하게 될 색은? 그림책.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0
+   },
+   "cautions": []
+  },
+  {
+   "id": "39468e6c-01e2-4d09-91c9-f6c4602a09af",
+   "appeal": "2차대전 중 격추된 미국 조종사가 깨어난 곳은 끝없는 전쟁 중인 먼 행성이었다. 버로스의 SF.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "394e1d09-b36f-45c2-bd64-8f8863b10407",
+   "appeal": "생일을 영어로 어떻게 생생하게 묘사할까? 일상 문법으로 배우는 표현 연습.",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.6,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "395508ba-588b-4a68-8f0c-a03d2201455d",
+   "appeal": "개구리가 말벌을 잡았다. 「이제 잡았다!」 그런데 말벌이 무언가를 본다. 아주 짧은 그림책.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0
+   },
+   "cautions": []
+  },
+  {
+   "id": "39797797-ca52-4628-be56-a1d336b3c3d2",
+   "appeal": "매일 맛있는 간식을 굽는 호랑이, 그런데 아무도 먹으러 오지 않는다. 왜일까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0
+   },
+   "cautions": []
+  },
+  {
+   "id": "397d1f28-2639-4903-b8dc-138cdcd641f8",
+   "appeal": "무엇을 먹느냐는 문화와 정체성을 어떻게 드러낼까? 음식을 인류학으로 보는 교재 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "3985ef07-558e-49fb-a8a2-ae870a2b38d3",
+   "appeal": "배우이자 변호사인 마이클 로크의 경력을 짧게 정리한 쉬운 영어 문서.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "399209ec-7b19-4846-8991-d09ba3b4ce48",
+   "appeal": "극빈층은 크게 줄었지만 아직 많은 사람이 남아 있다. 우리는 얼마나 왔고 얼마나 남았을까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "3998049c-c58d-4e01-8a8d-bfd93426123c",
+   "appeal": "두 친구와 그중 한 명의 약혼자, 패트리샤가 쓴 편지 한 통이 모든 것을 흔든다. 몽고메리 단편.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.5,
+    "adult": 0.4
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "39a01e65-60db-4de6-8bdf-c72ea9e84532",
+   "appeal": "법적 지원이 줄어드는 시대, 무국적자를 돕는 지원망은 어떻게 만들어야 할까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "39b5e29e-45db-4989-bf15-a6e98761f698",
+   "appeal": "배신자를 죽이러 국경을 넘은 잭 해들리, 그런데 계획이 꼬인다. 리오그란데 너머의 서부극.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "39babdf9-d317-4e9d-b6d4-e9c4a29aa057",
+   "appeal": "장미전쟁 끝, 요크가의 엘리자베스는 튜더 왕조의 시작이 된다. 왕관의 그림자 시리즈 넷째 권.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "39d3a840-4da4-4ddc-847a-b81cb57f1edf",
+   "appeal": "초등학생에게 시를 어떻게 가르칠까? 1910년대 교사용 시 교육 안내서.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.4
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "39e226d0-b943-4d1b-8505-1403f48da866",
+   "appeal": "노란 깃털이 남긴 단서를 따라 하디 형제가 위험한 음모 속으로 들어간다. 시리즈 33권.",
+   "audience_fit": {
+    "child": 0.7,
+    "teen": 0.5,
+    "adult": 0.1
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "39f39d76-b264-4d2a-8ab9-6d0667d62db7",
+   "appeal": "열 살에 오디션 프로그램에서 우승한 스웨덴 가수 자라 라르손, 어떻게 세계 무대에 섰을까?",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.6,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "39ffe740-0ba1-48fa-8ef9-3d0d069fa6c5",
+   "appeal": "그리스와 다른 로마인의 정신은 무엇이었을까? 로마 작가들을 통해 고대 로마를 읽는 해밀턴의 고전 입문.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "3a08c12a-6c99-41de-90a2-76c84e6f8f0e",
+   "appeal": "브리티시컬럼비아 목재 산업은 태평양 무역과 어떻게 얽혀 있었을까? 1920년대 경제사 조사.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "3a0bc159-be0a-49d7-a481-8042b870be03",
+   "appeal": "녹은 것이 다시 가라앉는 침전, 루이스 산과 염기란? 화학 평형을 심화하는 화학 교재 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "3a172b72-06bf-45b6-9bac-e93a5ed3a621",
+   "appeal": "진의 생일 파티에 무슨 일이 벌어질까? 몽고메리가 쓴 짧은 어린이 이야기.",
+   "audience_fit": {
+    "child": 0.6,
+    "teen": 0.3,
+    "adult": 0.2
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "3a225b88-b4c0-4a63-93b4-8d6a077963d5",
+   "appeal": "유럽 열강이 책상 위에서 아프리카를 나눠 가진 베를린 회의, 그 결과는 무엇이었을까?",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "3a5be802-cc1e-479f-a36c-f0b8670d4e37",
+   "appeal": "국가가 모든 권력을 쥐고 개인을 억누르는 파시즘, 어떻게 생겨나고 퍼졌을까? 쉬운 영어 문서.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "3a624a3e-4d3e-4e80-b946-8c499ada3696",
+   "appeal": "에너지 데이터가 유료 장벽 뒤에 갇혀 있다면 기후 대응은 어떻게 될까? 개방 데이터를 요구하는 글.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "3a6a80be-6572-48e3-a6ab-309c84db87b5",
+   "appeal": "40년 넘게 글을 써 온 네팔 시인 비플롭 프라티크, 언어와 문학에 대한 인터뷰.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "3a6c1ffa-8e25-4384-aca2-4bda2081b633",
+   "appeal": "공기 오염은 해마다 수백만 명의 목숨을 앗아간다. 그 오염 물질은 어디서 올까?",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "3a7c31d1-a94f-498d-bc19-e96b70b63996",
+   "appeal": "필요한 물건은 그냥 있는 게 아니라 만들어져야 한다. 경제 성장이 왜 중요한지 쉽게 설명한다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "3a89640e-509e-4dc9-a426-f63a8809ced4",
+   "appeal": "암 진단 사실을 알린 바이든 전 대통령이 처음으로 공개 발언을 했다. 건강 뉴스.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.4
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "3a9c5795-4e39-47b1-8b01-2a2647701c9c",
+   "appeal": "아들의 결혼에 마음이 굳어 버린 갬블 부인, 그 마음은 어떻게 풀릴까? 몽고메리 단편.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "3aa0e518-195a-4bb3-ab84-969c5103c35b",
+   "appeal": "농약은 어디서 얼마나 쓰이고, 사람과 환경에 어떤 영향을 줄까? 농약 데이터 페이지.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "3aab417b-3561-4eb3-b497-55a61d480305",
+   "appeal": "불확실성을 어떻게 관리하고 보험은 어떻게 위험을 나눌까? 기업과 개인의 위험 관리 교재.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.5
+   },
+   "cautions": [
+    "매우 긴 분량"
+   ]
+  },
+  {
+   "id": "3aaf0e47-1f8e-451a-b2d3-68349709ef24",
+   "appeal": "개인의 이야기에서 사회 문제를 추적하는 글쓰기, 사례 연구는 어떻게 쓰나? 글쓰기 교재 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "3ab8eed6-df98-4340-8111-6e1a6ed422d3",
+   "appeal": "1차대전이 끝나고 얼굴에 상처를 입은 채 고향으로 돌아오는 병사. 포크너의 첫 장편 소설.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.6
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)",
+    "낡은 표현",
+    "성적 내용"
+   ],
+   "known_for": [
+    {
+     "text": "윌리엄 포크너의 첫 장편 소설",
+     "url": "https://en.wikipedia.org/wiki/Soldiers%27_Pay"
+    }
+   ]
+  },
+  {
+   "id": "3ae5af17-0eed-4e9e-bda4-40e9bd141d3a",
+   "appeal": "의뢰는 한 여자를 미행하라는 것뿐, 그런데 해변 휴양 도시에서 시체가 나타난다. 챈들러의 마지막 말로 시리즈.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.7
+   },
+   "cautions": [
+    "폭력",
+    "성적 내용"
+   ],
+   "known_for": [
+    {
+     "text": "챈들러가 완성한 마지막 필립 말로 장편",
+     "url": "https://en.wikipedia.org/wiki/Playback_(novel)"
+    }
+   ]
+  },
+  {
+   "id": "3af82f56-79f9-41d3-bcf1-dbd5ab492fe2",
+   "appeal": "앤의 아이들과 목사관의 말썽꾸러기 아이들이 무지개 골짜기에서 어울린다. 『빨간 머리 앤』 시리즈 일곱째 권.",
+   "audience_fit": {
+    "child": 0.7,
+    "teen": 0.5,
+    "adult": 0.4
+   },
+   "cautions": [
+    "낡은 표현"
+   ],
+   "known_for": [
+    {
+     "text": "『빨간 머리 앤』 시리즈 제7권",
+     "url": "https://en.wikipedia.org/wiki/Rainbow_Valley"
+    }
+   ]
+  },
+  {
+   "id": "3b0a6dfb-8a10-4108-83b3-f3416fc6f3bd",
+   "appeal": "엘비의 목걸이가 사라졌다, 그 행방은? 몽고메리의 짧은 어린이 이야기.",
+   "audience_fit": {
+    "child": 0.6,
+    "teen": 0.3,
+    "adult": 0.1
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "3b0b049e-9535-4536-8536-6a3a47ed46d3",
+   "appeal": "부모가 여행을 떠나고 동생들을 맡은 페이스, 그런데 깐깐한 커티스 양이 찾아온다. 몽고메리 단편.",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.5,
+    "adult": 0.4
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "3b1591f2-dd58-4ef6-9dd2-d00a7029ef2b",
+   "appeal": "정부란 무엇이고, 실제로 누가 다스리는가? 미국 정부 교재의 첫 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "3b1d840e-a3f1-4880-b6bd-d1ad658a3639",
+   "appeal": "밤에 우편 비행기를 날려야 하는 조종사와 그를 기다리는 지휘관. 생텍쥐페리의 프랑스어 원작 소설.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.5
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ],
+   "known_for": [
+    {
+     "text": "페미나상 수상작 『야간 비행』",
+     "url": "https://en.wikipedia.org/wiki/Night_Flight_(novel)"
+    }
+   ]
+  },
+  {
+   "id": "3b1dfb4c-f386-4328-8b5d-6aadb6d9d0ba",
+   "appeal": "불평등은 어떻게 측정하고, 데이터는 무엇을 말할까? 경제 불평등 주제 페이지.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "3b25b4cc-ba2c-4716-abca-72cfde5f2ee5",
+   "appeal": "휴대폰 신호가 닿지 않는 곳에서 다섯 명을 구한 기술, NASA가 개발에 참여한 조난 구조 장치.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "3b36bffb-46d6-46e1-a8c2-6f708789ea96",
+   "appeal": "2025년 2월 25일 하루, 세계 곳곳에서 찍힌 뉴스 사진들을 모았다. 사진 설명 중심의 짧은 글.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.4,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "3b46a71d-55bb-462a-b30e-a9c4de0ea59b",
+   "appeal": "의료비는 누가 대고, 얼마를 쓰며, 무엇을 얻을까? 보건 지출 데이터 페이지.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "3b5e3d23-c9bc-4712-addc-ab754c8ffa39",
+   "appeal": "캐나다 시인 진 블루엣의 시 모음집, 일상과 자연을 노래한 1920년대 서정시.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.4
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "3b70260a-9641-42ff-8f33-d3b3aa227a52",
+   "appeal": "정보는 보지만 목소리는 없던 우크라이나 청년들, 디지털 민주주의에서 어떻게 말하기 시작했을까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "3b73cd4d-51c6-495e-9911-069eaba22fd6",
+   "appeal": "『벵골 창기병의 삶』의 저자가 다시 인도와 세계를 누빈 회고. 군인의 시선이 담긴 논픽션.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.4
+   },
+   "cautions": [
+    "낡은 표현",
+    "인종·민족 고정관념"
+   ]
+  },
+  {
+   "id": "3b7642d6-cc50-413b-96c0-f349dd1732e2",
+   "appeal": "집에 돌아온 종군기자, 아내가 다른 남자의 품에 있다. 에덴에 침입한 이들의 로맨스.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.4
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "3b7c9bad-7001-43f1-a534-696d7fda5478",
+   "appeal": "법으로는 자유롭게 말할 수 있다, 그런데 대가는? 모잠비크 청년들의 표현의 자유.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "3b8816f1-d058-4704-b5fc-ee8c3983a485",
+   "appeal": "커스터드 크림과 초콜릿을 얹은 보스턴 크림 도넛은 어디서 왔을까? 쉬운 영어 음식 문서.",
+   "audience_fit": {
+    "child": 0.6,
+    "teen": 0.5,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "3b93257b-d0df-49f3-832c-327d0bb28fbd",
+   "appeal": "일자리와 존엄을 요구하는 시위가 튀니지 전역으로 번진다. 변화는 올까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "3ba41dd5-eb2c-4e08-9c73-20f21943a70c",
+   "appeal": "영양 상태를 평가해 빈혈 같은 혈액 질환을 관리하는 법. 간호 영양학 교재 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.5
+   },
+   "cautions": []
+  }
+ ]
+}

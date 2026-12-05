@@ -1,0 +1,1210 @@
+{
+ "chunk": 111,
+ "count": 60,
+ "items": [
+  {
+   "id": "65e32b94-9b38-4d88-86b1-ebc8801849ef",
+   "source": "owid",
+   "title": "Smoking",
+   "author": "Hannah Ritchie; Max Roser",
+   "year": 2023,
+   "genre": "Data journalism / explainer",
+   "subjects": [
+    "data",
+    "global-development",
+    "linear-topic-page"
+   ],
+   "description": "Tobacco smoking is one of the world’s largest health problems today.",
+   "synopsis_ko": null,
+   "themes": null,
+   "age_band": null,
+   "genre_norm": null,
+   "est_cefr": null
+  },
+  {
+   "id": "65e93a23-b9c0-46d9-82bf-7911c7d19582",
+   "source": "room_to_read",
+   "title": "Bear Goes Fishing!",
+   "author": "Gouri Srinidhi",
+   "year": 2019,
+   "genre": "Picture book",
+   "subjects": [
+    "picture-book",
+    "children",
+    "storyweaver-level-2"
+   ],
+   "description": "Bear would like to have a fishbowl full of fish in his house. He decides to go fishing at the pond. But, the clever fish do not want to be caught. Bear gets so frustrated that he dives in to teach the fish a lesson. Will it be Bear who gets a lesson in the end?",
+   "synopsis_ko": null,
+   "themes": null,
+   "age_band": null,
+   "genre_norm": null,
+   "est_cefr": null
+  },
+  {
+   "id": "65ef8e37-1964-4553-9572-8224beb50ef0",
+   "source": "faded_page",
+   "title": "The English Press in the Nineteenth Century: An Economic Approach",
+   "author": "Harold Adams Innis",
+   "year": 1945,
+   "genre": "History",
+   "subjects": [
+    "economics",
+    "England",
+    "history",
+    "non-fiction",
+    "newspapers"
+   ],
+   "description": "This article discusses the transition from the rationalism of eighteenth century English literature to the irrationalism of the ninetheenth century.",
+   "synopsis_ko": null,
+   "themes": null,
+   "age_band": null,
+   "genre_norm": null,
+   "est_cefr": null
+  },
+  {
+   "id": "660478eb-04d7-4bfd-b9f0-400b8f73ed15",
+   "source": "simple_wikipedia",
+   "title": "Dolly Parton",
+   "author": "Simple English Wikipedia contributors",
+   "year": null,
+   "genre": "people",
+   "subjects": [
+    "people",
+    "1946 births",
+    "2026 deaths",
+    "Actors from Tennessee",
+    "American Emmy Award winners",
+    "American Grammy Award winners",
+    "American country singers",
+    "American environmentalists"
+   ],
+   "description": "Dolly Rebecca Parton Dean (née Parton; January 19, 1946 – August 25, 2026) was an American country singer-songwriter, composer, author and actress.  \nParton became one of the most successful female country artists in history, with 25 number-one singles (a record for a female country artist) and 41 top-10 country albums (a record for any country artist).",
+   "synopsis_ko": null,
+   "themes": null,
+   "age_band": null,
+   "genre_norm": null,
+   "est_cefr": null
+  },
+  {
+   "id": "660a1108-cee8-41e7-ac29-0447dd3762c0",
+   "source": "faded_page",
+   "title": "The Wheel of Fortune—A Study of Astrology, Graphology, Numerolgy, Dreams and Omens, and Palmistry",
+   "author": "Sepharial",
+   "year": 1932,
+   "genre": null,
+   "subjects": [
+    "astronomy",
+    "mathematics",
+    "non-fiction",
+    "dreams",
+    "occult",
+    "palmistry"
+   ],
+   "description": "The Wheel of Fortune is a comprehensive study of various divinatory practices such as astrology, graphology, numerology, dreams, omens, and palmistry. Written by Sepharial, a renowned British astrologer and occultist, this book provides a detailed account of these ancient practices and their relevance in modern times.",
+   "synopsis_ko": null,
+   "themes": null,
+   "age_band": null,
+   "genre_norm": null,
+   "est_cefr": null
+  },
+  {
+   "id": "661e8381-d2f0-4f6e-bd72-cc7709c69052",
+   "source": "faded_page",
+   "title": "The Shadow Out of Time",
+   "author": "Howard Phillips Lovecraft",
+   "year": 1936,
+   "genre": "Fantasy",
+   "subjects": [
+    "fantasy",
+    "fiction",
+    "short story"
+   ],
+   "description": null,
+   "synopsis_ko": null,
+   "themes": null,
+   "age_band": null,
+   "genre_norm": null,
+   "est_cefr": null
+  },
+  {
+   "id": "6631efc5-32bb-47bb-a099-ce9bece77675",
+   "source": "simple_wikipedia",
+   "title": "Brenda Ann Spencer",
+   "author": "Simple English Wikipedia contributors",
+   "year": null,
+   "genre": "people",
+   "subjects": [
+    "people",
+    "1962 births",
+    "American murderers",
+    "American prisoners",
+    "Criminals from California",
+    "Living people",
+    "People from San Diego"
+   ],
+   "description": "Brenda Ann Spencer (born in San Diego, California on April 3, 1962) is a convicted American murderer who performed a deadly shooting spree, during which she killed two people at the Cleveland Elementary School in San Diego on January 29, 1979. The two people whom she killed were Burton Wragg, the school principal, and Mike Suchar, the school custodian.",
+   "synopsis_ko": null,
+   "themes": null,
+   "age_band": null,
+   "genre_norm": null,
+   "est_cefr": null
+  },
+  {
+   "id": "6634030c-fb8d-4fca-827b-bb674147a1ad",
+   "source": "scp_wiki",
+   "title": "ROUNDERHOUSE's Gold Proposal: AMONI-RAM",
+   "author": "Rounderhouse",
+   "year": 2021,
+   "genre": "SCP article",
+   "subjects": [
+    "001-proposal",
+    "amoni-ram",
+    "archaeological",
+    "biological",
+    "blackwood",
+    "broken-god",
+    "city",
+    "daevite"
+   ],
+   "description": null,
+   "synopsis_ko": null,
+   "themes": null,
+   "age_band": null,
+   "genre_norm": null,
+   "est_cefr": null
+  },
+  {
+   "id": "663838ad-a8c4-4fda-901b-9b978dc33a68",
+   "source": "faded_page",
+   "title": "Biggles—Air Detective (Biggles #43)",
+   "author": "W. E. (William Earl) Johns",
+   "year": 1950,
+   "genre": "Mystery",
+   "subjects": [
+    "detective",
+    "fiction",
+    "flying",
+    "short stories",
+    "Biggles (Fictional character)"
+   ],
+   "description": "Biggles–Air Detective contains seven short stories. They are all Air Police stories.",
+   "synopsis_ko": null,
+   "themes": null,
+   "age_band": null,
+   "genre_norm": null,
+   "est_cefr": null
+  },
+  {
+   "id": "66483cca-8184-4565-94b8-95f84b9f7fba",
+   "source": "openstax",
+   "title": "Psychology 2e — Chapter 15",
+   "author": "Rose M. Spielman; William J. Jenkins; Marilyn D. Lovett",
+   "year": 2020,
+   "genre": "Textbook chapter",
+   "subjects": [
+    "textbook",
+    "Social Sciences"
+   ],
+   "description": "Sections: What Are Psychological Disorders; Diagnosing and Classifying Psychological Disorders; Perspectives on Psychological Disorders; Anxiety Disorders; Obsessive Compulsive and Related Disorders; Trauma and Stressor Related Disorders; Depressive Bipolar and Related Disorders; Schizophrenia; Dissociative Disorders; Disorders in Childhood; Personality Disorders",
+   "synopsis_ko": null,
+   "themes": null,
+   "age_band": null,
+   "genre_norm": null,
+   "est_cefr": null
+  },
+  {
+   "id": "66564a1c-d2f1-4ea9-8436-5338b95fd330",
+   "source": "nasa",
+   "title": "NASA’s Perseverance Rover Watches Earth Vanish Behind Martian Moon",
+   "author": "NASA",
+   "year": 2026,
+   "genre": "Science news",
+   "subjects": [
+    "space",
+    "science",
+    "Earth",
+    "Jet Propulsion Laboratory",
+    "Mars",
+    "Perseverance (Rover)",
+    "Phobos",
+    "Planetary Science"
+   ],
+   "description": "Earth and the Martian moon Phobos dance together in a series of images recently acquired by NASA’s Perseverance Mars rover. Earth appears as a point of light in the Martian sky, disappearing behind the crescent of Phobos, the larger of Mars’ two moons. This is the first time humanity has captured from the surface of…",
+   "synopsis_ko": null,
+   "themes": null,
+   "age_band": null,
+   "genre_norm": null,
+   "est_cefr": null
+  },
+  {
+   "id": "665bc555-7f60-40d7-8171-449833a7dfe4",
+   "source": "faded_page",
+   "title": "What’s Past Is Prologue",
+   "author": "Vincent Massey",
+   "year": 1963,
+   "genre": null,
+   "subjects": [
+    "autobiography",
+    "Canada",
+    "non-fiction",
+    "World War II",
+    "diplomacy",
+    "government"
+   ],
+   "description": "Autobiography of Vincent Massey, Canadian Governor-General (1952-1959).",
+   "synopsis_ko": null,
+   "themes": null,
+   "age_band": null,
+   "genre_norm": null,
+   "est_cefr": null
+  },
+  {
+   "id": "665e0b1c-ffd2-43d9-a5af-b740ee70493b",
+   "source": "voa_learning",
+   "title": "How to Pronounce: Difficult terms - Artificial General Intelligence",
+   "author": "VOA Learning English",
+   "year": 2025,
+   "genre": "How to Pronounce",
+   "subjects": [
+    "learning-english",
+    "How to Pronounce"
+   ],
+   "description": null,
+   "synopsis_ko": null,
+   "themes": null,
+   "age_band": null,
+   "genre_norm": null,
+   "est_cefr": null
+  },
+  {
+   "id": "6667aa12-b730-483b-889f-13df22325071",
+   "source": "faded_page",
+   "title": "Star in a Mist",
+   "author": "Arthur Stringer",
+   "year": 1943,
+   "genre": "Fiction",
+   "subjects": [
+    "fiction"
+   ],
+   "description": null,
+   "synopsis_ko": null,
+   "themes": null,
+   "age_band": null,
+   "genre_norm": null,
+   "est_cefr": null
+  },
+  {
+   "id": "667488ab-a9f4-4b20-8186-468d66919b5a",
+   "source": "openstax",
+   "title": "Introduction to Computer Science — Chapter 13",
+   "author": "Dr. Jean-Claude Franchitti",
+   "year": 2024,
+   "genre": "Textbook chapter",
+   "subjects": [
+    "textbook",
+    "Computer Science"
+   ],
+   "description": "Sections: Hybrid Multicloud Solutions and Cloud Mashups; Big Cloud Iaas Mainstream Capabilities; Big Cloud Paas Mainstream Capabilities; Towards Intelligent Autonomous Networked Super Systems",
+   "synopsis_ko": null,
+   "themes": null,
+   "age_band": null,
+   "genre_norm": null,
+   "est_cefr": null
+  },
+  {
+   "id": "668b4b0b-ed86-41d2-8ef5-84653ceae84c",
+   "source": "faded_page",
+   "title": "The Planet of Peril",
+   "author": "Otis Adelbert Kline",
+   "year": 1929,
+   "genre": "Fantasy",
+   "subjects": [
+    "fantasy",
+    "fiction",
+    "short story"
+   ],
+   "description": "A mystery to men of Earth was the cloud-wrapped neighbor world of Venus—till Robert Grandon found himself transported to the dangerous and astounding adventures of life on that weird planet.",
+   "synopsis_ko": null,
+   "themes": null,
+   "age_band": null,
+   "genre_norm": null,
+   "est_cefr": null
+  },
+  {
+   "id": "66a00660-168d-472a-9dba-8f6e87032327",
+   "source": "global_voices",
+   "title": "Climate success stories: A pleasant surprise",
+   "author": "Ameya Nagarajan",
+   "year": 2026,
+   "genre": "News / citizen media",
+   "subjects": [
+    "Bolivia",
+    "Brazil",
+    "Central Asia & Caucasus",
+    "East Asia",
+    "Environment",
+    "Feature",
+    "Good News",
+    "India"
+   ],
+   "description": "We have experiences, inherited knowledge, and approaches that escape the comprehension of the global north, and the more we hear each other’s stories, the better chances we have of surviving the climate crisis.",
+   "synopsis_ko": null,
+   "themes": null,
+   "age_band": null,
+   "genre_norm": null,
+   "est_cefr": null
+  },
+  {
+   "id": "66add618-dfc5-4fbe-affe-c8302f748f5d",
+   "source": "owid",
+   "title": "Polio",
+   "author": "Saloni Dattani; Fiona Spooner; Sophie Ochmann; Max Roser",
+   "year": 2022,
+   "genre": "Data journalism / explainer",
+   "subjects": [
+    "data",
+    "global-development",
+    "linear-topic-page"
+   ],
+   "description": "The world has made great progress against polio and two out of three types of wild poliovirus have been eradicated. This page presents global data and research on polio and the remaining challenges in eradicating the disease.",
+   "synopsis_ko": null,
+   "themes": null,
+   "age_band": null,
+   "genre_norm": null,
+   "est_cefr": null
+  },
+  {
+   "id": "66aeba7f-1017-4260-920f-90299ca1d083",
+   "source": "faded_page",
+   "title": "Fifth Formers at St. Clare's (St. Clare's #6)",
+   "author": "Enid Blyton",
+   "year": 1945,
+   "genre": "Children",
+   "subjects": [
+    "fiction",
+    "juvenile",
+    "school stories"
+   ],
+   "description": "Being in the fifth form has lots of changes like having their own study instead of common room, Mirabel as sports captain and new girls. They face challenges related to stealing and it ends with twins as Head girls for next term.",
+   "synopsis_ko": null,
+   "themes": null,
+   "age_band": null,
+   "genre_norm": null,
+   "est_cefr": null
+  },
+  {
+   "id": "66af5c3d-53d4-45d4-9715-c3b580df95a5",
+   "source": "global_voices",
+   "title": "Technology-facilitated trafficking: How Bangladeshi migrants become victims of recruitment in Cambodia",
+   "author": "Zulker Naeen",
+   "year": 2026,
+   "genre": "News / citizen media",
+   "subjects": [
+    "Bangladesh",
+    "Cambodia",
+    "Citizen Media",
+    "Digital Activism",
+    "Feature",
+    "Governance",
+    "Human Rights",
+    "International Relations"
+   ],
+   "description": "Thousands of Bangladeshis travelled to Cambodia for promised jobs, only to encounter Technology-facilitated trafficking and cyber-scamming networks, with 98 percent reportedly failing to receive the work they were promised.",
+   "synopsis_ko": null,
+   "themes": null,
+   "age_band": null,
+   "genre_norm": null,
+   "est_cefr": null
+  },
+  {
+   "id": "66b061d3-f97f-4dd6-890c-b52356cc71c6",
+   "source": "simple_wikipedia",
+   "title": "Mark Alcala",
+   "author": "Simple English Wikipedia contributors",
+   "year": null,
+   "genre": "people",
+   "subjects": [
+    "people",
+    "1996 births",
+    "Filipino basketball players",
+    "Filipino mayors",
+    "Filipino people",
+    "Filipino politicians",
+    "Living people"
+   ],
+   "description": "Mark Don Victor Benitez Alcala is a Filipino politician, influencer, entrepreneur, and basketball player. He is the 11th and current mayor of Lucena City.",
+   "synopsis_ko": null,
+   "themes": null,
+   "age_band": null,
+   "genre_norm": null,
+   "est_cefr": null
+  },
+  {
+   "id": "66b4fea5-84d4-406a-b7a1-4a967ced9485",
+   "source": "faded_page",
+   "title": "A Servant of Reality",
+   "author": "Phyllis Bottome",
+   "year": 1918,
+   "genre": "Fiction",
+   "subjects": [
+    "fiction"
+   ],
+   "description": "A Servant of Reality is a thought-provoking and engaging novel that explores themes of identity, creativity, and the struggle to find one's place in the world.—Amazon",
+   "synopsis_ko": null,
+   "themes": null,
+   "age_band": null,
+   "genre_norm": null,
+   "est_cefr": null
+  },
+  {
+   "id": "66b5d3e3-eb7f-4ee2-ab50-c5b7004f7397",
+   "source": "owid",
+   "title": "How much CO2 can the world emit while keeping warming below 1.5°C and 2°C?",
+   "author": "Hannah Ritchie",
+   "year": 2023,
+   "genre": "Data journalism / explainer",
+   "subjects": [
+    "data",
+    "global-development",
+    "article"
+   ],
+   "description": "The budget to keep temperatures below 1.5°C is less than a decade of current emissions. For 2°C, it’s less than three decades.",
+   "synopsis_ko": null,
+   "themes": null,
+   "age_band": null,
+   "genre_norm": null,
+   "est_cefr": null
+  },
+  {
+   "id": "66c23798-ac7c-4c4c-b8b9-27f4de4d24c8",
+   "source": "voa_learning",
+   "title": "Learn Prefixes, Suffixes to Expand Your Vocabulary",
+   "author": "VOA Learning English",
+   "year": 2025,
+   "genre": "Education",
+   "subjects": [
+    "learning-english",
+    "Education"
+   ],
+   "description": "Learning common prefixes and suffixes can help you expand your English vocabulary.",
+   "synopsis_ko": null,
+   "themes": null,
+   "age_band": null,
+   "genre_norm": null,
+   "est_cefr": null
+  },
+  {
+   "id": "66dc8d65-81fe-438a-818b-85e3fe9221bd",
+   "source": "faded_page",
+   "title": "Peggy and the Brotherhood (Camp Keema #2)",
+   "author": "Elsie J. Oxenham",
+   "year": 1936,
+   "genre": "Children",
+   "subjects": [
+    "fiction",
+    "juvenile",
+    "school stories"
+   ],
+   "description": null,
+   "synopsis_ko": null,
+   "themes": null,
+   "age_band": null,
+   "genre_norm": null,
+   "est_cefr": null
+  },
+  {
+   "id": "66df968c-cd55-43ca-9069-03593caba1ee",
+   "source": "faded_page",
+   "title": "Some English-Canadian University Problems",
+   "author": "Harold Adams Innis",
+   "year": 1943,
+   "genre": "History",
+   "subjects": [
+    "Canada",
+    "Canadiana",
+    "economics",
+    "history",
+    "World War II"
+   ],
+   "description": "A discussion of the shifting priorities for Canadian Universities since the entry of the USA in World War II.",
+   "synopsis_ko": null,
+   "themes": null,
+   "age_band": null,
+   "genre_norm": null,
+   "est_cefr": null
+  },
+  {
+   "id": "67012845-8d43-4324-b856-b96d5b4e34b2",
+   "source": "open_textbook_library",
+   "title": "College Algebra",
+   "author": "Carl Stitz; Jeff Zeager",
+   "year": 2013,
+   "genre": "Textbook",
+   "subjects": [
+    "textbook",
+    "Algebra",
+    "Pure",
+    "Mathematics"
+   ],
+   "description": "College Algebra is an introductory text for a college algebra survey course. The material is presented at a level intended to prepare students for Calculus while also giving them relevant mathematical skills that can be used in other classes. The authors describe their approach as \"Functions First,\" believing introducing functions first will help students understand new concepts more completely. E",
+   "synopsis_ko": null,
+   "themes": null,
+   "age_band": null,
+   "genre_norm": null,
+   "est_cefr": null
+  },
+  {
+   "id": "67122ff2-16b8-4f1b-8bd9-33a16c1f3b6c",
+   "source": "nasa",
+   "title": "The View from Above: The Gemini Visual Acuity Experiments",
+   "author": "NASA",
+   "year": 2026,
+   "genre": "Science news",
+   "subjects": [
+    "space",
+    "science",
+    "Gemini",
+    "NASA History",
+    "Project Mercury"
+   ],
+   "description": "NASA astronaut L. Gordon Cooper, Jr. took 29 color photographs of the Earth with a 70mm camera as he orbited our planet during the Mercury-Atlas 9 mission in May 1963. Cooper’s view from the window of his Faith 7 spacecraft was spectacular, and he reported that he could see vehicles motoring on dirt roads, smoke-belching&nbsp;trains,…",
+   "synopsis_ko": null,
+   "themes": null,
+   "age_band": null,
+   "genre_norm": null,
+   "est_cefr": null
+  },
+  {
+   "id": "6742ad14-1ea3-417d-93d2-b70445a939b5",
+   "source": "faded_page",
+   "title": "The Poet and the Lunatics—Episodes in the Life of Gabriel Gale",
+   "author": "G. K. (Gilbert Keith) Chesterton",
+   "year": 1929,
+   "genre": "Mystery",
+   "subjects": [
+    "fiction",
+    "mystery",
+    "short stories"
+   ],
+   "description": "A collection of eight short stories featuring Gabriel Gale, an eccentric poet and portrait-painter. Gale’s madness is the madness of insight and he uses this gift to solve or prevent crimes committed by madmen.",
+   "synopsis_ko": null,
+   "themes": null,
+   "age_band": null,
+   "genre_norm": null,
+   "est_cefr": null
+  },
+  {
+   "id": "676160b8-fa97-48cc-a417-e00aea2f49dd",
+   "source": "room_to_read",
+   "title": "Xay Goes Fishing",
+   "author": "Brian Kavanagh",
+   "year": 2019,
+   "genre": "Picture book",
+   "subjects": [
+    "picture-book",
+    "children",
+    "storyweaver-level-2"
+   ],
+   "description": "Xay is going fishing and all his pets want to go with him. But they are too heavy for the little boat! Will he able to take anyone?",
+   "synopsis_ko": null,
+   "themes": null,
+   "age_band": null,
+   "genre_norm": null,
+   "est_cefr": null
+  },
+  {
+   "id": "677b5662-4f55-45d8-a6b6-d1a969ffb54e",
+   "source": "faded_page",
+   "title": "The Eternal Savage",
+   "author": "Edgar Rice Burroughs",
+   "year": 1914,
+   "genre": "Adventure",
+   "subjects": [
+    "adventure",
+    "Africa",
+    "fantasy",
+    "fiction",
+    "Tarzan (Fictional character)"
+   ],
+   "description": "An American girl goes to Africa to visit Tarzan in his jungle home, and while there she is thrust into the most astonishing fantastic adventure on record. Through a flaw in the structure of Time itself, a handsome warrior from the Stone Age appears in modern days . . . then is drawn back to his own time, bringing the girl into a world of cave people, saber-tooth tigers and prehistoric jungle.—Back",
+   "synopsis_ko": null,
+   "themes": null,
+   "age_band": null,
+   "genre_norm": null,
+   "est_cefr": null
+  },
+  {
+   "id": "6791b429-0631-4d7b-acd4-5c7cce1e5fc3",
+   "source": "wikinews",
+   "title": "Netumbo Nandi-Ndaitwah sworn in as Namibia's first female president",
+   "author": "Wikinews contributors",
+   "year": 2025,
+   "genre": "Politics and conflicts",
+   "subjects": [
+    "Africa",
+    "Namibia",
+    "Politics and conflicts"
+   ],
+   "description": "Netumbo Nandi-Ndaitwah, 72, former vice president of Namibia, was sworn in as Namibia's first female president on Friday. She won the presidential election in November 2024 as the candidate of the ruling South West Africa People's Organisation (SWAPO).",
+   "synopsis_ko": null,
+   "themes": null,
+   "age_band": null,
+   "genre_norm": null,
+   "est_cefr": null
+  },
+  {
+   "id": "67b111ef-3401-47b7-97b6-74a40d0a62b3",
+   "source": "faded_page",
+   "title": "Adrienne and the Chalet School (Chalet School #53)",
+   "author": "Elinor Mary Brent-Dyer",
+   "year": 1965,
+   "genre": "Children",
+   "subjects": [
+    "fiction",
+    "juvenile",
+    "school stories"
+   ],
+   "description": "Who is Adrienne Demoines? She seems to have no relations at all when Soeur Marie-Cecile rescues her from her tragic circumstances and enrols her at the Chalet School. It is not until a nearly fatal accident occurs that the mystery of her identity is solved.—Goodreads",
+   "synopsis_ko": null,
+   "themes": null,
+   "age_band": null,
+   "genre_norm": null,
+   "est_cefr": null
+  },
+  {
+   "id": "67df149f-3208-4b68-ba47-97b4cc6b06ba",
+   "source": "nasa",
+   "title": "NASA Volunteers Tracked Artemis II, Could Help Future Missions",
+   "author": "NASA",
+   "year": 2026,
+   "genre": "Science news",
+   "subjects": [
+    "space",
+    "science",
+    "Artemis",
+    "Artemis 2",
+    "Communicating and Navigating with Missions",
+    "Goddard Space Flight Center",
+    "Research and Technology Mission Directorate",
+    "Space Communications Technology"
+   ],
+   "description": "As NASA prepares for future Artemis missions and a sustained human presence on the Moon, the agency is evaluating new ways to expand the capabilities that keep spacecraft connected to Earth. An analysis of data collected during the Artemis II volunteer tracking campaign shows organizations around the world can successfully track crewed spacecraft traveling beyond…",
+   "synopsis_ko": null,
+   "themes": null,
+   "age_band": null,
+   "genre_norm": null,
+   "est_cefr": null
+  },
+  {
+   "id": "67e656a5-94af-403a-9f58-b08f6dc9ae49",
+   "source": "faded_page",
+   "title": "Barbara",
+   "author": "Alice Askew",
+   "year": 1913,
+   "genre": "Romance",
+   "subjects": [
+    "fiction",
+    "historical",
+    "romance"
+   ],
+   "description": "This is a captivating romance set against the backdrop of early 20th-century England. This novel intricately weaves a tale of love, societal expectations, and familial bonds. The story follows Barbara, as she navigates the complexities of her relationships and strives to find her place in a rapidly changing world. With vivid descriptions and compelling characters, \"Barbara\" offers a rich and engag",
+   "synopsis_ko": null,
+   "themes": null,
+   "age_band": null,
+   "genre_norm": null,
+   "est_cefr": null
+  },
+  {
+   "id": "67f13b97-68ca-4a33-84b3-2ec2d6b6b2ce",
+   "source": "faded_page",
+   "title": "Skin o’ my Tooth—His Memoirs, by his Confidential Clerk",
+   "author": "Baroness Emmuska Orczy",
+   "year": 1928,
+   "genre": "Mystery",
+   "subjects": [
+    "fiction",
+    "mystery",
+    "short stories"
+   ],
+   "description": "Skin O’ My tooth, aka Patrick Mulligan, was created by Baroness Emmuska Orczy and appeared in twelve mystery short stories, here collected in Skin o’ my Tooth—His Memoirs, By his Confidential Clerk. Mulligan is represented as an ugly, portly, but particularly sharp Irish lawyer who goes to great lengths (even unscrupulous ones) to get his clients off. Usually this involves him solving the crimes h",
+   "synopsis_ko": null,
+   "themes": null,
+   "age_band": null,
+   "genre_norm": null,
+   "est_cefr": null
+  },
+  {
+   "id": "67f37d79-f144-4a56-87ad-49aabe3b8cd4",
+   "source": "faded_page",
+   "title": "The Gallants—Following According to their Wont the Ladies!",
+   "author": "E. Barrington",
+   "year": 1924,
+   "genre": "Biography",
+   "subjects": [
+    "biography",
+    "Britain",
+    "Henry II",
+    "non-fiction",
+    "Elizabeth I"
+   ],
+   "description": "Tales of gentlemen (gallants) pursuing women, known for its charm, witty style, and depiction of historical romance and societal interactions from a bygone era. Includes King George IV, Henry II, Sir John Harington, Queen Elizabeth, William of Orange, Mr. Thrale, Horatio Nelson, George Brummell, and Mr. W. Farren as Sir Peter Teazle.",
+   "synopsis_ko": null,
+   "themes": null,
+   "age_band": null,
+   "genre_norm": null,
+   "est_cefr": null
+  },
+  {
+   "id": "680bd923-7190-4f54-b54e-8032ff9f7332",
+   "source": "faded_page",
+   "title": "Ellen Adair",
+   "author": "Frederick Niven",
+   "year": 1925,
+   "genre": "Fiction",
+   "subjects": [
+    "fiction",
+    "Scotland"
+   ],
+   "description": "“Ellen Adair” is a poignant work of social realism by Frederick Niven that explores the complexities of class, vanity, and moral decline in early 20th-century Edinburgh. The novel centers on the eponymous Ellen Adair, a young woman whose beauty and longing for a more glamorous life lead her away from her modest, lower-middle-class upbringing. Unlike her industrious and grounded sister, Ellen is ca",
+   "synopsis_ko": null,
+   "themes": null,
+   "age_band": null,
+   "genre_norm": null,
+   "est_cefr": null
+  },
+  {
+   "id": "680d33e4-4b4e-4078-af6e-115111b3c0cf",
+   "source": "faded_page",
+   "title": "The Chalet School Reunion (Chalet School #50)",
+   "author": "Elinor Mary Brent-Dyer",
+   "year": 1963,
+   "genre": "Children",
+   "subjects": [
+    "fiction",
+    "juvenile",
+    "school stories"
+   ],
+   "description": "Grizel Cochrane, one of the original Chalet School pupils, leaves her unhappy home in Australia and comes back to England to sort out various business affairs. She stays with Joey in Switzerland and, to cheer her old friend up, Joey organizes a reunion of Chalet School girls.—Goodreads",
+   "synopsis_ko": null,
+   "themes": null,
+   "age_band": null,
+   "genre_norm": null,
+   "est_cefr": null
+  },
+  {
+   "id": "681e23f1-7a4c-49eb-bcc2-e1f10f27eb1f",
+   "source": "faded_page",
+   "title": "The Man Who Forgot",
+   "author": "L. M. (Lucy Maud) Montgomery",
+   "year": 1932,
+   "genre": "Romance",
+   "subjects": [
+    "Canadiana",
+    "fiction",
+    "romance",
+    "short story"
+   ],
+   "description": "Gertrude had two suitors, Anthony and Gordon, who had always hated each other. Gertrude's father, Old Doc, had made her promise she wouldn't marry Anthony as he really wanted her to marry Gordon. Gertrude kept to that promise even after Old Doc died. Then Gordon lost his memory completely, including Old Doc's last words to him before he died...",
+   "synopsis_ko": null,
+   "themes": null,
+   "age_band": null,
+   "genre_norm": null,
+   "est_cefr": null
+  },
+  {
+   "id": "6820c8ef-f96b-40ba-b861-d417df10cbfa",
+   "source": "openstax",
+   "title": "Biology 2e — Chapter 22",
+   "author": "Mary Ann Clark; Matthew Douglas; Jung Choi",
+   "year": 2018,
+   "genre": "Textbook chapter",
+   "subjects": [
+    "textbook",
+    "Science"
+   ],
+   "description": "Sections: Prokaryotic Diversity; Structure of Prokaryotes Bacteria and Archaea; Prokaryotic Metabolism; Bacterial Diseases in Humans; Beneficial Prokaryotes",
+   "synopsis_ko": null,
+   "themes": null,
+   "age_band": null,
+   "genre_norm": null,
+   "est_cefr": null
+  },
+  {
+   "id": "683f732d-0d7a-4b07-ba47-5687144d5d7e",
+   "source": "global_voices",
+   "title": "The human cost of the data center push in Latin America",
+   "author": "Daria Dergacheva",
+   "year": 2026,
+   "genre": "News / citizen media",
+   "subjects": [
+    "Brazil",
+    "Chile",
+    "Economics & Business",
+    "Feature",
+    "Governance",
+    "International Relations",
+    "Latin America",
+    "Portuguese"
+   ],
+   "description": "In this cross-border article, Global Voices is sharing stories from several countries in Latin America where communities are pushing back against AI-driven data center development.",
+   "synopsis_ko": null,
+   "themes": null,
+   "age_band": null,
+   "genre_norm": null,
+   "est_cefr": null
+  },
+  {
+   "id": "685ff834-6f8e-452c-bbe4-df6bae50d3de",
+   "source": "simple_wikipedia",
+   "title": "Artificial intelligence",
+   "author": "Simple English Wikipedia contributors",
+   "year": null,
+   "genre": "science",
+   "subjects": [
+    "science",
+    "Artificial intelligence",
+    "Formal sciences",
+    "Future"
+   ],
+   "description": "Artificial intelligence (AI or A.I.) is a computer program or a machine that is able to learn and mimic human thinking. Sometimes the word AI is used to talk about neural networks or deep learning.",
+   "synopsis_ko": null,
+   "themes": null,
+   "age_band": null,
+   "genre_norm": null,
+   "est_cefr": null
+  },
+  {
+   "id": "68638579-77c0-4320-8da7-06d56ad8c116",
+   "source": "faded_page",
+   "title": "Nelson's History of the War Volume XVI (Nelson's History of the War #16)",
+   "author": "John Buchan",
+   "year": 1916,
+   "genre": "History",
+   "subjects": [
+    "history",
+    "non-fiction",
+    "war",
+    "World War I"
+   ],
+   "description": "A history of World War I in 24 parts, related from the perspective of the allies. Volume XVI contains: The Battle of the Somme.",
+   "synopsis_ko": null,
+   "themes": null,
+   "age_band": null,
+   "genre_norm": null,
+   "est_cefr": null
+  },
+  {
+   "id": "687590b8-8d1d-4ec5-8ef1-bfbceaf62a9f",
+   "source": "simple_wikipedia",
+   "title": "Jirō (Asanuma's dog)",
+   "author": "Simple English Wikipedia contributors",
+   "year": null,
+   "genre": "people",
+   "subjects": [
+    "people",
+    "1960 deaths",
+    "History of Tokyo",
+    "Individual dogs"
+   ],
+   "description": "Jirō (次郎 Jirō, c. 1960– late 1960) was an Akita dog owned by Japanese politician Inejirō Asanuma.",
+   "synopsis_ko": null,
+   "themes": null,
+   "age_band": null,
+   "genre_norm": null,
+   "est_cefr": null
+  },
+  {
+   "id": "6893575b-85b1-4228-8c6c-af61ac63da33",
+   "source": "simple_wikipedia",
+   "title": "Eiffel Tower",
+   "author": "Simple English Wikipedia contributors",
+   "year": null,
+   "genre": "history",
+   "subjects": [
+    "history",
+    "Buildings and structures completed in the 19th century",
+    "Buildings and structures in Paris",
+    "Towers in Europe"
+   ],
+   "description": "The Eiffel Tower (French: La Tour Eiffel, [tuʁ ɛfɛl], IPA pronunciation: \"EYE-full\" English; \"Eiffel\" French) is a wrought-iron landmark in Paris. It was built between 1887 and 1889 for the Exposition Universelle (World Fair).",
+   "synopsis_ko": null,
+   "themes": null,
+   "age_band": null,
+   "genre_norm": null,
+   "est_cefr": null
+  },
+  {
+   "id": "68a1d0e4-8b5e-438c-963e-4cc78935c714",
+   "source": "voa_learning",
+   "title": "James Madison, Father of America’s Constitution",
+   "author": "VOA Learning English",
+   "year": 2025,
+   "genre": "As It Is",
+   "subjects": [
+    "learning-english",
+    "As It Is"
+   ],
+   "description": null,
+   "synopsis_ko": null,
+   "themes": null,
+   "age_band": null,
+   "genre_norm": null,
+   "est_cefr": null
+  },
+  {
+   "id": "68b7ee43-d767-4906-b20a-e05f7cd565ab",
+   "source": "scp_wiki",
+   "title": "SCP-420-J: The Best ████ in the World",
+   "author": "Quikngruvn",
+   "year": 2009,
+   "genre": "SCP article",
+   "subjects": [
+    "alive",
+    "fred",
+    "half-cat-josie",
+    "joke",
+    "mind-affecting",
+    "plant",
+    "refining-clockworks",
+    "safe"
+   ],
+   "description": null,
+   "synopsis_ko": null,
+   "themes": null,
+   "age_band": null,
+   "genre_norm": null,
+   "est_cefr": null
+  },
+  {
+   "id": "68d51c54-8c45-4c8e-9d39-70af1fb2796f",
+   "source": "wikinews",
+   "title": "Poet, lyricist, and digital activist John Perry Barlow dies, aged 70",
+   "author": "Wikinews contributors",
+   "year": 2018,
+   "genre": "Obituaries",
+   "subjects": [
+    "Electronic Frontier Foundation",
+    "Free speech",
+    "Grateful Dead",
+    "Internet",
+    "Libertarianism",
+    "Music",
+    "North America",
+    "Obituaries"
+   ],
+   "description": "On Wednesday morning, US poet, lyricist, and digital rights activist John Perry Barlow died in his sleep at his San Francisco home. The announcement of his death specified no cause, but reportedly Barlow had recently experienced debilitating health problems.",
+   "synopsis_ko": null,
+   "themes": null,
+   "age_band": null,
+   "genre_norm": null,
+   "est_cefr": null
+  },
+  {
+   "id": "68deebbe-ff2a-4825-9777-6d893835865c",
+   "source": "openstax",
+   "title": "Concepts of Biology — Chapter 14",
+   "author": "Samantha Fowler; Rebecca Roush; James Wise",
+   "year": 2013,
+   "genre": "Textbook chapter",
+   "subjects": [
+    "textbook",
+    "Science"
+   ],
+   "description": "Sections: The Plant Kingdom; Seedless Plants; Seed Plants Gymnosperms; Seed Plants Angiosperms",
+   "synopsis_ko": null,
+   "themes": null,
+   "age_band": null,
+   "genre_norm": null,
+   "est_cefr": null
+  },
+  {
+   "id": "68f2f91c-2fe8-4bb7-bfe5-45cb42418390",
+   "source": "wikinews",
+   "title": "Local South Carolinian police places male suspect of three injuries into custody after manhunt",
+   "author": "Wikinews contributors",
+   "year": 2025,
+   "genre": "Crime and law",
+   "subjects": [
+    "Crime and law",
+    "North America",
+    "South Carolina",
+    "United States"
+   ],
+   "description": "A large-scale manhunt search took place in Sullivan's Island, South Carolina after a driver struck two children and an adult outside Sunrise Presbyterian Church shortly before 1:00 p.m. EDT (1700 UTC) on May 1, 2025.",
+   "synopsis_ko": null,
+   "themes": null,
+   "age_band": null,
+   "genre_norm": null,
+   "est_cefr": null
+  },
+  {
+   "id": "68f5d50c-ae41-49f6-9ca9-a4a654553234",
+   "source": "faded_page",
+   "title": "Where There is a Will There is a Way",
+   "author": "L. M. (Lucy Maud) Montgomery",
+   "year": 1934,
+   "genre": "Fiction",
+   "subjects": [
+    "Canadiana",
+    "fiction",
+    "short story"
+   ],
+   "description": "Gordon ended up locked in a little box-room the very night he was hoping to speak in a school debate. Worse than that, he was in his underwear with no way of getting his clothes. He rummaged around and found a duster and a dress. Not exactly what he had hoped to wear! He climbed out of a window and reached the ground by way of a vine. Then off he went over a field and a broken bridge. Would he get",
+   "synopsis_ko": null,
+   "themes": null,
+   "age_band": null,
+   "genre_norm": null,
+   "est_cefr": null
+  },
+  {
+   "id": "690cb161-3d52-4586-af01-e12371c635ef",
+   "source": "voa_learning",
+   "title": "Methods for Protecting Earth against an Asteroid Strike",
+   "author": "VOA Learning English",
+   "year": 2025,
+   "genre": "Science & Technology",
+   "subjects": [
+    "learning-english",
+    "Science & Technology"
+   ],
+   "description": "This image provided by NASA shows the asteroid Dimorphos, captured by NASA’s DART mission just two seconds before the spacecraft struck its surface, on Sept. 26, 2022. (NASA/Johns Hopkins APL via AP)",
+   "synopsis_ko": null,
+   "themes": null,
+   "age_band": null,
+   "genre_norm": null,
+   "est_cefr": null
+  },
+  {
+   "id": "6921d391-63c5-4ce0-9cd4-08eee1f24bef",
+   "source": "faded_page",
+   "title": "The Ears of Johnny Bear",
+   "author": "John Steinbeck",
+   "year": 1937,
+   "genre": "Fiction",
+   "subjects": [
+    "fiction",
+    "short story"
+   ],
+   "description": "If you went out with a girl in the village of Loma, it was a good idea to take a dog along--intro.",
+   "synopsis_ko": null,
+   "themes": null,
+   "age_band": null,
+   "genre_norm": null,
+   "est_cefr": null
+  },
+  {
+   "id": "69266ef3-1357-43f0-967d-09278ac6068b",
+   "source": "voa_learning",
+   "title": "How Did a Man’s Brain Turn to Glass 2000 Years Ago?",
+   "author": "VOA Learning English",
+   "year": 2025,
+   "genre": "Science & Technology",
+   "subjects": [
+    "learning-english",
+    "Science & Technology"
+   ],
+   "description": null,
+   "synopsis_ko": null,
+   "themes": null,
+   "age_band": null,
+   "genre_norm": null,
+   "est_cefr": null
+  },
+  {
+   "id": "692770c0-a716-4e33-a54c-05cd777eb849",
+   "source": "simple_wikipedia",
+   "title": "Sami Sheen",
+   "author": "Simple English Wikipedia contributors",
+   "year": null,
+   "genre": "people",
+   "subjects": [
+    "people",
+    "2004 births",
+    "Living people"
+   ],
+   "description": "Sam J. Estevez, known colloquially as Sam J. Sheen (born March 9, 2004) is an American media personality. She is known for her appearances on reality television, including on E!'s Denise Richards: It's Complicated and Bravo's The Real Housewives of Beverly Hills.",
+   "synopsis_ko": null,
+   "themes": null,
+   "age_band": null,
+   "genre_norm": null,
+   "est_cefr": null
+  },
+  {
+   "id": "6931b661-7505-4efc-8bfa-7e13529f243a",
+   "source": "faded_page",
+   "title": "Huntingtower (Dickson McCunn #1)",
+   "author": "John Buchan",
+   "year": 1922,
+   "genre": "Mystery",
+   "subjects": [
+    "fiction",
+    "mystery"
+   ],
+   "description": "Huntingtower is a 1922 novel by the Scottish author John Buchan, initially serialised in Popular Magazine between August and September 1921. It is the first of his three Dickson McCunn books, the action taking place in the district of Carrick in Galloway, Scotland. Having sold his Glasgow grocery-store business, 55-year-old Dickson McCunn decides to start his retirement with a walking holiday in t",
+   "synopsis_ko": null,
+   "themes": null,
+   "age_band": null,
+   "genre_norm": null,
+   "est_cefr": null
+  },
+  {
+   "id": "693e0e8a-fe7a-449e-b708-69296540cc5b",
+   "source": "global_voices",
+   "title": "Support the Global Voices Spotlight: Gender diversity",
+   "author": "Global Voices Announcements",
+   "year": 2026,
+   "genre": "News / citizen media",
+   "subjects": [
+    "Announcements",
+    "Weblog",
+    "Women & Gender"
+   ],
+   "description": "Every month, Global Voices will be choosing an urgent theme to explore in depth across all our regions. In June we’re exploring how gender diversity is experienced and opposed all over the world.",
+   "synopsis_ko": null,
+   "themes": null,
+   "age_band": null,
+   "genre_norm": null,
+   "est_cefr": null
+  },
+  {
+   "id": "69458080-8c92-4973-a5b0-c5300ca316c8",
+   "source": "room_to_read",
+   "title": "A Dress for Porcupine",
+   "author": "Alisha Berger",
+   "year": 2019,
+   "genre": "Picture book",
+   "subjects": [
+    "picture-book",
+    "children",
+    "storyweaver-level-2"
+   ],
+   "description": "Kooru the porcupine asks her friend Gethum the spider to make a beautiful new year's dress for her. Gethum tries, but how can she dress an animal with such sharp spikes?",
+   "synopsis_ko": null,
+   "themes": null,
+   "age_band": null,
+   "genre_norm": null,
+   "est_cefr": null
+  },
+  {
+   "id": "694959fb-840f-456c-884c-755f2688ff8a",
+   "source": "wikinews",
+   "title": "Resident doctors in England begin five-day strike during flu surge",
+   "author": "Wikinews contributors",
+   "year": 2025,
+   "genre": "Health",
+   "subjects": [
+    "England",
+    "Europe",
+    "Health",
+    "Labor",
+    "United Kingdom"
+   ],
+   "description": "Resident doctors in England have begun a five-day strike after negotiations over pay and working conditions allegedly worsened. The British Medical Association (BMA) was organizing the strike, which started at 07:00 GMT on Wednesday.",
+   "synopsis_ko": null,
+   "themes": null,
+   "age_band": null,
+   "genre_norm": null,
+   "est_cefr": null
+  }
+ ]
+}

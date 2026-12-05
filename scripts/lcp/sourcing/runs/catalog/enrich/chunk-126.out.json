@@ -1,0 +1,709 @@
+{
+ "items": [
+  {
+   "id": "9a394833-1d05-4b0c-a7ec-519654c9b4ae",
+   "appeal": "소녀 시절의 작은 모험들을 그리움 섞어 돌아보는 1910년대 이야기.",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.4,
+    "adult": 0.3
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "9a40301c-8f34-4352-8d70-d6b57aeac5f7",
+   "appeal": "핼리팩스 총독 관저는 어떻게 지어지고 누가 살았을까? 건물에 얽힌 역사.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.4
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "9a4e7a53-5c07-4d4a-8108-1d0e445aa650",
+   "appeal": "코트디부아르가 아르테미스 협정에 새로 서명했다. 달 탐사 국제 규칙에 동참하는 나라들.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.4,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "9a5e93c0-6a72-4b4a-a20d-61565c58444c",
+   "appeal": "래드클리프 졸업 이후 25년, 헬렌 켈러가 직접 쓴 강연·사회운동·우정의 기록.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.6,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "9a665af4-5862-4e6a-b6d2-f976f117ef40",
+   "appeal": "캐나다 시골 소년이 영국 신문왕 비버브룩 경이 되기까지. 본인이 쓴 젊은 날의 기록.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "9a7239db-ed97-4466-a7fa-89b19d0551fa",
+   "appeal": "말라 버린 아랄해 가운데 북아랄해는 되살아났다. 카자흐스탄은 무엇을 했을까?",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.6,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "9a745c3d-6722-46fb-820d-261623f494b9",
+   "appeal": "19세기 캐나다 언론을 일군 네 기자의 이야기.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.4
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "9a8f5451-c8cf-4fbe-a1e2-8982b4ee6776",
+   "appeal": "탄화수소·알코올·알데하이드. 유기화학의 기초를 다룬 화학 교과서 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "9af3e6a1-0ca4-4ca1-a702-7bd5542e88f8",
+   "appeal": "1791년 부아 카이만 의식이 연 아이티 노예 해방 투쟁. 235주년이 오늘에 갖는 의미.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "9b082d0d-33b6-42d5-bc7a-4ea74241761a",
+   "appeal": "심우주 통신망에 새 안테나가 추가됐다. 먼 탐사선의 신호는 어떻게 받을까?",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "9b098027-ffa4-4929-ad7c-b6a3ce8b4e52",
+   "appeal": "서로 다른 지평을 꿈꾸는 사람들의 사교계 소설.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "9b188563-8737-45a1-9a81-58c541fb0e3a",
+   "appeal": "화가 픽맨의 그림은 왜 그렇게 생생했을까? 친구가 화실에서 본 사진 한 장의 공포.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.7,
+    "adult": 0.7
+   },
+   "cautions": [
+    "공포"
+   ],
+   "known_for": [
+    {
+     "text": "러브크래프트 단편",
+     "url": "https://en.wikipedia.org/wiki/Pickman's_Model"
+    }
+   ]
+  },
+  {
+   "id": "9b1a972e-d681-41a9-a9bb-7319182647cf",
+   "appeal": "죽음이 사라진 미래, 아이 하나가 태어나려면 누군가 죽어야 한다. 보니것의 짧고 날카로운 풍자.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.7,
+    "adult": 0.8
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)",
+    "자살"
+   ],
+   "known_for": [
+    {
+     "text": "보니것 단편",
+     "url": "https://en.wikipedia.org/wiki/2_B_R_0_2_B"
+    }
+   ]
+  },
+  {
+   "id": "9b1ffedf-1caf-4eea-ac26-af5ff390011f",
+   "appeal": "금성에 떨어진 카슨 네이피어. 낯선 왕국과 독재자 사이의 모험 3권.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "9b362f8b-de47-48ab-97da-ae32129eb029",
+   "appeal": "눈 덮인 낡은 저택, 한밤중 문을 두드리는 소리. 바니 미스터리 5권.",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.4,
+    "adult": 0.1
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "9b3f1b59-194d-45ba-80fc-ff559fcef62d",
+   "appeal": "세계 인구의 나이 구조는 어떻게 바뀌고 있을까? 늙어 가는 지구.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "9b3f4a00-54b0-4de2-8068-9d727f0fbce5",
+   "appeal": "권위주의 국가들이 디지털 감시 기술을 사고파는 국제 시장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "9b3ff2a7-be21-4a75-925b-27cafefe2474",
+   "appeal": "지구 관측 위성은 미래를 어떻게 내다볼까? NASA 지구과학 연구자 소개.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "9b461103-cb29-4569-b000-31bf330de177",
+   "appeal": "깨질까 봐 겁에 질린 돼지 저금통. 친구 나가 숨겨 줄 수 있을까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "9b564134-5e66-4c2b-abb8-3b000172f90b",
+   "appeal": "선천 면역과 적응 면역. 우리 몸은 침입자를 어떻게 막을까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "9b5bfd57-ade9-4cff-9189-62f19863936f",
+   "appeal": "수백만 명이 외계인 증거를 찾으러 51구역을 '습격'한다고 했지만, 실제로는?",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.7,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "9b6f3091-ca12-4d93-9404-21db026edd6f",
+   "appeal": "기억할 수 없는 옛날. qntm이 쓴 SCP 세계관의 장대한 이야기.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "9b7020ce-5f29-43eb-8aef-a159de6030d1",
+   "appeal": "조지가 사라졌다. 다섯 친구는 섬으로 달아나고 납치범과 마주친다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.4,
+    "adult": 0.1
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "9b7245e8-4d8d-42ac-a380-d176582e413f",
+   "appeal": "미국 항공사는 사고 없이 2.4광년을 날았다. 때로 가장 중요한 뉴스는 '아무 일도 없음'이다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.6,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "9b7568e9-ed29-4362-946b-a862b6f72597",
+   "appeal": "전 세계를 멈춰 세운 코로나19 팬데믹의 흐름을 쉬운 영어로.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.7,
+    "adult": 0.6
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "9b76138e-ab4f-442c-8348-466892555a31",
+   "appeal": "칼라운드라가 2026 호주컵 예선 다음 라운드에 진출했다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.4,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "9b775cea-af40-4956-b5d6-d76a03cd6a95",
+   "appeal": "캘리포니아에서 노를 저어 태평양을 건너던 리투아니아인, 호주 해군이 구조했다.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.7,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "9b87a1b4-81ca-46ee-9cd5-cff8707944f0",
+   "appeal": "되찾은 땅 위에서 새로운 미래를 짓는 케냐의 한 공동체.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "9b9abc6b-abdc-4745-9799-2756ddd60e56",
+   "appeal": "멸종 위기에서 돌아온 흰머리수리가 공식 국조가 되었다.",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.7,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "9ba98052-a08f-4db1-871d-11cbce7b471a",
+   "appeal": "터키에서 열기구가 추락해 조종사가 숨지고 관광객들이 다쳤다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "9bb5ffa2-d43e-45aa-b6b1-bd6b9d7e2560",
+   "appeal": "가장 안전하고 깨끗한 에너지원은 무엇일까? 사망률과 배출량으로 비교한다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "9bbf222a-32b8-4447-8d1a-053f4be247d2",
+   "appeal": "1920년대 잡지에 실린 홀딩의 단편 44편. 서스펜스의 여왕의 초기작.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": [
+    "낡은 표현",
+    "매우 긴 분량"
+   ]
+  },
+  {
+   "id": "9bce5fe9-08bb-4c5f-9842-94abbdd93a3b",
+   "appeal": "아이를 가진 채 아버지를 찾아 걷는 리나와, 자기 정체를 모르는 조 크리스마스. 두 삶이 엇갈린다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.7
+   },
+   "cautions": [
+    "인종·민족 고정관념",
+    "폭력",
+    "방언·고어 문체"
+   ],
+   "known_for": [
+    {
+     "text": "포크너 대표작",
+     "url": "https://en.wikipedia.org/wiki/Light_in_August"
+    }
+   ]
+  },
+  {
+   "id": "9bda6955-2631-423e-b652-798b83812e5e",
+   "appeal": "줄기잎 그림부터 막대그래프까지. 데이터를 그림으로 보여 주는 법.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "9bf8947a-444b-4a92-8e7a-efc6bd0f24da",
+   "appeal": "군 씨의 조카 언과 함께, 숨겨진 집의 비밀을 캐는 파인드아웃 6권.",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.4,
+    "adult": 0.1
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "9bfb7a69-9f92-4063-8e75-5bb7858287c2",
+   "appeal": "새 학년, NASA와 함께 우주를 배우는 방법들.",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.5,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "9bfc370d-e8b0-4f1e-a2ae-17ba309e9f39",
+   "appeal": "브라질 여성 농민들이 생물다양성을 지키며 건강한 먹거리를 공정한 값에 파는 이야기.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "9c01a553-46cc-4157-9374-63cb2ac950e0",
+   "appeal": "윈스턴 처칠의 경구와 성찰을 모은 책. 짧은 말 속의 정치가.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "9c0cccfd-0018-48e9-b375-d71e795c5d10",
+   "appeal": "큐리오시티가 찍은 화성의 새벽 파노라마. 다른 행성의 해 뜨는 풍경.",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.7,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "9c1615b3-51f0-469f-94e5-5be19b6f5dd4",
+   "appeal": "로켓을 거대한 '젓가락'으로 붙잡아 착륙시킨다고? 스페이스X의 새로운 회수 방식.",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.7,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "9c1a4fad-472d-4c4e-b9a0-965b7ea7a0bb",
+   "appeal": "뉴욕 레드훅 빈민가에 깃든 의식과 공포. 러브크래프트가 쓴 어두운 형사 이야기.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": [
+    "인종·민족 고정관념",
+    "공포"
+   ]
+  },
+  {
+   "id": "9c1e56ad-d621-48ae-a8db-53c866426fb7",
+   "appeal": "베를린 장벽 너머의 저격수. 본드는 탈출하는 요원을 지키려 방아쇠에 손을 얹는다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.7
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "9c20c16a-baab-42c2-ab9f-dd593bd69c0b",
+   "appeal": "SCP-001 제안 '착한 아이'. 개의 시선이 이야기의 열쇠다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "9c3c0c7b-3955-4f1d-b4bf-34bc2d211e3e",
+   "appeal": "달에서 온 소녀와 수 세대에 걸친 침략과 저항. 버로스의 서사 SF.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "9c5f918b-37b1-4260-813c-2ff681d7d887",
+   "appeal": "캐나다 총독 시절 버컨이 남긴 연설과 글 모음.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.4
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "9c614ca8-a83f-430b-add9-ef03d5590eaa",
+   "appeal": "친구와 헤어질 때 영어로 편하게 인사하는 법. 짧은 영상 문법.",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.7,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "9c6f1b09-2b48-4031-86cc-a8a8b48da47c",
+   "appeal": "맥스 브랜드(파우스트)의 2차대전 첩보 모험 소설.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "9c7dc2e6-687d-4528-b111-2ed013d4fc6c",
+   "appeal": "링컨이 살던 집 이야기 등 쉬운 영어로 듣는 팟캐스트.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "9c7eeb3b-8a36-4db2-8c5a-962f352dfe0d",
+   "appeal": "학교 가는 첫날, 떠오르는 해 아래 작은 소녀의 마음.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "9c846a04-6a8c-4a94-b7bb-ddb91f5b2cf9",
+   "appeal": "세상은 폭발이 아니라 장난 글로 끝난다. 제목부터 거친 SCP 농담 문서.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.4
+   },
+   "cautions": [
+    "거친 언어"
+   ]
+  },
+  {
+   "id": "9c852753-dccf-49bc-a5fa-34c06f21de89",
+   "appeal": "겁 많은 신문 재벌이 스코틀랜드 성에 갇히고, 은퇴한 식료품상 맥쿤이 다시 나선다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "9ca4eea1-2759-4ebc-aafa-e03b991d2c11",
+   "appeal": "국제우주정거장의 X선 망원경 NICER가 과학 운영을 마쳤다. 그간의 상태 기록.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "9ca65164-41d4-4aee-8426-1256ae0f46ed",
+   "appeal": "존경받는 의사가 어쩌다 그런 상황에 처했을까? 몽고메리의 유쾌한 단편.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "9cc01f20-8718-4933-961d-6d89bfe654b9",
+   "appeal": "기억을 잃은 타잔이 표범인간 비밀결사와 맞선다. 시리즈 18권.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.5,
+    "adult": 0.4
+   },
+   "cautions": [
+    "인종·민족 고정관념",
+    "폭력"
+   ]
+  },
+  {
+   "id": "9ccf38e6-3e4c-4785-89b3-8f438f160d28",
+   "appeal": "독일 소도시를 박차고 나간 젊은 음악가 장크리스토프의 반항. 노벨상 작가 롤랑의 대하소설 4권.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": [
+    "낡은 표현",
+    "매우 긴 분량"
+   ]
+  },
+  {
+   "id": "9ce87df3-ff00-4b70-936e-87b78380a50f",
+   "appeal": "몬터레이 언덕의 파이사노 친구들. 집 한 채를 얻은 대니와 친구들의 유쾌하고 슬픈 이야기.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.7
+   },
+   "cautions": [
+    "음주",
+    "인종·민족 고정관념"
+   ],
+   "known_for": [
+    {
+     "text": "스타인벡 첫 성공작",
+     "url": "https://en.wikipedia.org/wiki/Tortilla_Flat"
+    }
+   ]
+  },
+  {
+   "id": "9ce99792-3bc8-4cbc-9c52-7e4700496d34",
+   "appeal": "여기가 내가 죽은 곳이다. SCP-6000 공모전에 나온 서사.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)",
+    "폭력"
+   ]
+  },
+  {
+   "id": "9cea34f8-2c31-4cb0-8279-37b2e41e8673",
+   "appeal": "샬레 학교 학생 다섯이 꾀를 써서 한판 승부를 벌인다.",
+   "audience_fit": {
+    "child": 0.7,
+    "teen": 0.4,
+    "adult": 0.1
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "9cef9dd9-424d-44c7-a8ab-c610e7f7378e",
+   "appeal": "농장 동물들이 인간을 몰아냈다. 그런데 '모든 동물은 평등하다'는 계명이 조금씩 바뀐다.",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.9,
+    "adult": 0.8
+   },
+   "cautions": [
+    "폭력"
+   ],
+   "known_for": [
+    {
+     "text": "20세기 대표 우화",
+     "url": "https://en.wikipedia.org/wiki/Animal_Farm"
+    }
+   ]
+  },
+  {
+   "id": "9cf041e4-5757-4baf-a46d-cd5860c47cbd",
+   "appeal": "연극 「목매단 왕의 비극」을 올리면 무대 밖에서 일이 벌어진다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": [
+    "공포",
+    "폭력"
+   ]
+  }
+ ]
+}

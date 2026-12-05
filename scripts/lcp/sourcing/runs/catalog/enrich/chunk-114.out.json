@@ -1,0 +1,667 @@
+{
+ "items": [
+  {
+   "id": "705d203a-2052-4e0d-be0f-cd24de9f55c9",
+   "appeal": "투자자에서 미국 재무장관이 된 스콧 베선트. 그의 경력을 쉬운 영어로 소개하는 문서.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "70720ac4-b8b1-4ecb-becf-9087b0db25dd",
+   "appeal": "런던 대공습 한가운데 이스트엔드 가족의 아이들. 폭탄 아래서도 이어지는 일상과 용기.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.45,
+    "adult": 0.5
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "7088c725-3dae-46f9-b193-5498755779a0",
+   "appeal": "희귀한 삼나무 숲을 찾는 아빠를 따라 밥시 쌍둥이가 조랑말을 타고 산길을 오른다.",
+   "audience_fit": {
+    "child": 0.75,
+    "teen": 0.2,
+    "adult": 0.05
+   },
+   "cautions": [
+    "낡은 표현",
+    "인종·민족 고정관념"
+   ]
+  },
+  {
+   "id": "70909935-6668-4c91-a663-157d156ab209",
+   "appeal": "원조가 끊기자 로힝야 난민 소녀들의 조혼이 21% 늘었다. 갈 곳 없는 아이들의 현실을 전한다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.55
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "70a3d0eb-f64d-4b16-b739-38afc6c9b946",
+   "appeal": "지구 속 세계 펠루시다에서 날아온 구조 요청. 타잔이 비행선을 타고 지구 중심으로 간다.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.55,
+    "adult": 0.35
+   },
+   "cautions": [
+    "폭력",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "70a7752b-2d94-4aca-b611-7f688ffafcc4",
+   "appeal": "특허는 왜 생겼고 초기 제도는 왜 약했을까. 지식재산의 기초를 다루는 교과서 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "70d97324-c8ff-4362-8200-ae7d13bca00b",
+   "appeal": "2100년엔 세계 인구 열 명 중 여덟 명 넘게 아시아나 아프리카에 산다. 인구 지도가 어떻게 바뀌는지 본다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.5,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "70ead317-cb32-4504-b4bb-836b6a58d179",
+   "appeal": "비뇨생식기에는 어떤 미생물이 살고 어떤 감염이 생길까. 미생물학 교과서 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.4
+   },
+   "cautions": [
+    "성적 내용"
+   ]
+  },
+  {
+   "id": "70f1d6d8-839f-43eb-bd62-7b5b69bc78cb",
+   "appeal": "코로나로 묶였던 영국 공공부문 임금 동결이 내년에 끝난다. 재무장관 발표 기사.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.25,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "710860b7-f4fb-463c-a185-964eacbb94e2",
+   "appeal": "토론토 대학 정치경제학자 어윅의 부고. 동료 이니스가 그의 삶과 학문을 기린다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.05,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "7128661b-2fd9-4da7-8bd7-1d39bf7b8ead",
+   "appeal": "투툴은 친구 생일에 초콜릿을 주고 싶다. 그런데 가족 중 아무도 도와주지 않는다. 어떻게 할까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "7133174e-3559-4867-8c79-622b6ec77b37",
+   "appeal": "네팔에서 이야기와 학교 수업으로 야생동물 보호와 기후 대응을 가르치는 아닐 아디카리 인터뷰.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.45,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "713d609d-bf22-419a-b7e6-933c4008333a",
+   "appeal": "게이 램버트의 조카 재신스가 언니와 함께 샬레 스쿨에 온다. 새 학생이 리더로 자라 가는 이야기.",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.4,
+    "adult": 0.15
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "714e24c5-bf78-48e6-9110-9bb8a43c6c6f",
+   "appeal": "미국 첫 흑인 대통령 버락 오바마. 하와이에서 태어나 백악관에 가기까지를 쉬운 영어로.",
+   "audience_fit": {
+    "child": 0.35,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "7152314c-0dd0-473b-ab56-3d7a24fa24e3",
+   "appeal": "리얼리티 쇼 「서던 참」 출연자 셉 로즈를 쉬운 영어로 소개하는 짧은 문서.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.25,
+    "adult": 0.2
+   },
+   "cautions": []
+  },
+  {
+   "id": "715f7674-30ba-4c86-ac69-78d5e28f0f39",
+   "appeal": "세계 인구는 최근 몇 세기 동안 폭발적으로 늘었다. 그런데 이제 그 속도가 느려지고 있다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.5,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "7174ffa3-ca73-43b1-a307-640c116904a5",
+   "appeal": "생태학의 범위부터 사막·숲·바다의 생물군계까지. 지구 생태계 지도를 그리는 생물 교과서 장.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.55,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "71a9feb1-adc6-4904-852d-cf47c62e3878",
+   "appeal": "평범한 소녀 다이앤이 실은 원자 속 세계의 공주였다. 아주 작은 우주로 들어가는 펄프 SF.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.5,
+    "adult": 0.35
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "71c64fb4-4788-4b30-a19f-85cbe3f87ec7",
+   "appeal": "불평등은 어떻게 만들어지고 겹쳐지는가. 계층·인종·젠더를 다루는 인류학 교과서 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "71ca2a90-a2dc-4768-b31b-92bf353fb35b",
+   "appeal": "카자흐스탄에서 수도가 끊기면 물을 나르는 건 여성이다. 그들이 지는 짐을 숫자로 증명하려는 이야기.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "71d7c227-32c2-4455-99f8-e42e546d0a13",
+   "appeal": "뉴질랜드 해군 함정 마나우누이가 사모아 해안 근처에서 좌초해 전복됐다. 사고 기사.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.35,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "71ede058-006a-4525-90a3-0ed1ff2a56cd",
+   "appeal": "청취자가 보낸 생일 메시지를 다시 꺼내 문법을 함께 고쳐 본다. 실제 문장으로 배우는 수업.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.55,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "71ee5e8e-495e-4e1d-b770-c591826bee49",
+   "appeal": "어떤 동물이 빠르고 어떤 동물이 느릴까? 빠르다·느리다를 비교해 보는 첫 단계 그림책.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.05,
+    "adult": 0
+   },
+   "cautions": []
+  },
+  {
+   "id": "71f0f8fd-495a-483a-a7c7-47a82f0a0ee2",
+   "appeal": "나라 사이와 나라 안의 전쟁은 얼마나 흔할까, 그리고 줄고 있을까. 전쟁과 평화를 데이터로 본다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.6
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "71f77dbe-5d87-47ee-b0ae-80a43dbcbc4f",
+   "appeal": "세인트루이스의 게이트웨이 아치. 미국 서부 개척의 관문을 쉬운 영어로 찾아간다.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.55,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "720e22f7-0cb7-48d0-af1c-4bec4b66b6e9",
+   "appeal": "지구 궤도의 미세한 변화가 빙하기를 부른다. 빙하와 심해 자료로 그 주기를 밝힌 연구.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.6,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "7240875e-8b04-4fb4-a084-41851b3a5b65",
+   "appeal": "울타리 친 정원에서 국화를 키우는 엘리사. 떠돌이 땜장이가 그녀의 꽃에 관심을 보이는데. 스타인벡의 단편.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.65
+   },
+   "cautions": [],
+   "known_for": [
+    {
+     "text": "Wikipedia: The Chrysanthemums",
+     "url": "https://en.wikipedia.org/wiki/The_Chrysanthemums"
+    }
+   ]
+  },
+  {
+   "id": "724bb6ae-e277-4807-9ab1-27659fdb0692",
+   "appeal": "핀니스턴 농장에서 지내던 다섯 친구가 오래된 성의 지하 비밀을 찾아 나선다. 페이머스 파이브 18편.",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.4,
+    "adult": 0.1
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "7259d15a-215e-4090-950b-82737b60e21c",
+   "appeal": "『푸른 산호초』의 작가 스택풀이 들려주는 인생 일화 두 번째 모음.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.15,
+    "adult": 0.4
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "7268fec6-36ec-479c-869b-7377a7a3fb1b",
+   "appeal": "범죄 조직 스펙터가 원자폭탄 두 개를 훔쳐 세계를 협박한다. 본드가 바하마 바다로 향한다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": [
+    "폭력",
+    "성적 내용",
+    "낡은 표현"
+   ],
+   "known_for": [
+    {
+     "text": "Wikipedia: Thunderball (novel)",
+     "url": "https://en.wikipedia.org/wiki/Thunderball_(novel)"
+    }
+   ]
+  },
+  {
+   "id": "72898adf-2e07-4285-acae-489bbc15f9dd",
+   "appeal": "야생동물 개체군이 평균 73% 줄었다? 살아있는 지구 지수가 실제로 무엇을 뜻하는지 바로 읽는 법.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "72b65e97-de5f-4c59-98ac-fb22aaee0c7e",
+   "appeal": "위성 사진을 보정하던 NASA 알고리즘이 이제 고대의 그림을 되살린다. 기술이 시대를 건너간 이야기.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.55,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "72b95f7b-4a10-47dd-a12e-6c662615ba5a",
+   "appeal": "가난한 프랑스계 소년 시리악이 조랑말이 걸린 학교 상을 받으려 애쓴다. 몽고메리의 학교 이야기.",
+   "audience_fit": {
+    "child": 0.6,
+    "teen": 0.35,
+    "adult": 0.2
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "72c44b08-9b7c-4612-b166-b44335a0c1e7",
+   "appeal": "왕위 계승 음모로 버려진 어린 왕자가 아프리카에서 사자와 함께 자란다. 버로스의 모험.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.5,
+    "adult": 0.3
+   },
+   "cautions": [
+    "폭력",
+    "인종·민족 고정관념",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "72d0f93d-852e-4421-b0b3-220d03e34daf",
+   "appeal": "재난으로 몇 명이 죽고 피해는 어떻게 변해 왔을까. 자연재해를 데이터로 본다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.5,
+    "adult": 0.55
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "72ed5fe9-86df-4f61-9413-540296657e51",
+   "appeal": "남북전쟁 뒤 미국 정치의 부패와 엽관제. 금박 시대의 정치를 다루는 미국사 교과서 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "72edb6df-b215-4ea4-b37a-54a01547daa2",
+   "appeal": "금성에 표류한 카슨 내피어가 일곱 문의 방에서 탈출을 꾀한다. 버로스의 금성 시리즈 2편.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.5,
+    "adult": 0.35
+   },
+   "cautions": [
+    "폭력",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "72f92456-2fe0-4640-b880-f05c4a58619c",
+   "appeal": "암울한 꼬리표가 붙은 앤더슨 로보틱스 관련 SCP-1360. 31번째 기계에 얽힌 문서.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "734f9530-789b-4039-a7f4-646125a7cd61",
+   "appeal": "아동 사망은 여전히 세계 최대의 문제 가운데 하나다. 무엇이 가능한지 데이터가 알려 준다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.55
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "735c71de-8938-4eeb-b41a-c72cd380c181",
+   "appeal": "브라질 카칭가 지역의 '씨앗 지킴이'. 조상의 기억과 함께 토종 씨앗을 지키는 한 농부.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "7368fa02-f471-4466-95ff-ef34139904d4",
+   "appeal": "가축에게 항생제를 너무 많이 쓰면 내성균이 생긴다. 사용을 줄인 나라들의 사례를 데이터로 본다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "73697caa-a43c-4bb9-bde1-acd987907be9",
+   "appeal": "농장 소년 조디가 붉은 조랑말을 선물받는다. 그러나 자연은 소년에게 생명과 죽음을 가르친다. 스타인벡의 연작 중편.",
+   "audience_fit": {
+    "child": 0.25,
+    "teen": 0.6,
+    "adult": 0.55
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ],
+   "known_for": [
+    {
+     "text": "Wikipedia: The Red Pony",
+     "url": "https://en.wikipedia.org/wiki/The_Red_Pony"
+    }
+   ]
+  },
+  {
+   "id": "736e2401-3224-46fd-a14f-484d23281d5b",
+   "appeal": "생일 선물로 팥 씨앗 세 알과 원예책을 받은 트라. 씨앗은 정말 자랄까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "73777bfa-5ac7-4294-aa57-8bed53ea6264",
+   "appeal": "여름 내내 장난감만 가지고 놀던 우니가 결국 심심해진다. 그때 무슨 일이 생길까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "7393b464-7c83-4fec-a7e8-6211e82c455a",
+   "appeal": "남플로리다 고속도로 근처에 소형 비행기가 추락해 탑승자 전원이 숨졌다. 사고 기사.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.4
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "739e501f-88d0-47b7-b1be-8d94566b362f",
+   "appeal": "제한된 어휘와 느린 속도로 읽는 VOA 학습 영어 팟캐스트 한 회. 듣기 연습용 대본.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.55,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "73a1cd5b-97ec-4924-bf7f-95dbf900b7de",
+   "appeal": "캐나다 총리를 지낸 아서 미언의 토론 연설 모음. '고치지도 후회하지도 않는다'는 당당한 말들.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.35
+   },
+   "cautions": []
+  },
+  {
+   "id": "73a96c95-2b22-479a-95b5-e8e7d917d666",
+   "appeal": "'appeal'은 매력일까 항소일까. 청취자 질문에 답하며 한 단어의 여러 뜻을 짚는다.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "73ab2e51-0e75-47f9-bf22-7958b89a5b88",
+   "appeal": "내 경험만으로 세상을 알 수 있을까. 개인 경험의 한계와 통계의 가치를 설명하는 글.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "73ae5994-37bd-4ab6-938f-8840933ccdfa",
+   "appeal": "미국 국방부가 알리바바를 중국 군 관련 기업으로 분류하자 알리바바가 소송을 냈다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "73b85029-5e68-48a0-860c-0f16bfc706ca",
+   "appeal": "모잠비크 공동체들은 쓰레기를 기후 해법으로 바꾼다. 쓰레기를 자원으로 만드는 현장.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.45,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "73bc3aed-c4c0-4025-8cb0-9bb95acf9458",
+   "appeal": "'엉덩이 유령'이라니. 그림까지 곁들인 SCP 농담 문서.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.5,
+    "adult": 0.25
+   },
+   "cautions": []
+  },
+  {
+   "id": "73c801f4-d4e3-45f4-bc3c-b99254173649",
+   "appeal": "1년 늦게 무관중으로 열린 도쿄 올림픽 개막식. 코로나 시대의 올림픽을 전한 기사.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.5,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "73cc03de-9e03-4784-9d5f-7a14f584920d",
+   "appeal": "텍사스 오스틴의 사우스 바이 사우스웨스트 영화제가 막을 내렸다. 수상작과 화제를 정리한 기사.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "73d85913-14b8-45ba-bbd5-8e68603d9138",
+   "appeal": "마이크로소프트가 스페인 클라우드 게임사와 10년 계약을 맺었다. 액티비전 인수와 얽힌 게임 업계 기사.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.5,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "73fd430f-087d-4bff-9d07-6552aa632816",
+   "appeal": "만우절 장난으로 태어난 가상 가수 카사네 테토. 그녀가 실제 인기 캐릭터가 된 사연을 쉬운 영어로.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.6,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "743b003b-f79b-4aa7-a054-2153e526b154",
+   "appeal": "코로나19 확진자는 세계에서 어떻게 늘고 줄었나. 나라별 감염 자료를 탐색한다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "745c29c0-04b8-4ccb-a36b-b031814534d3",
+   "appeal": "남부 대저택의 여주인 빅토리아 그랜돌렛. 『레베카』를 떠올리게 하는 남부 고딕 소설.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "74888a14-dc2c-4adc-870e-64c68123527c",
+   "appeal": "왜? 재단이 인류를 공격하기로 한 세계. SCP-5000 경연 우승작으로 꼽히는 액션 문서.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.55
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "74a5481b-c29b-41fe-892e-8f54d5a6a0a3",
+   "appeal": "세계가 채식으로 바꾸면 농지를 40억 헥타르에서 10억으로 줄일 수 있다. 식단과 땅의 계산.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.55,
+    "adult": 0.6
+   },
+   "cautions": []
+  }
+ ]
+}

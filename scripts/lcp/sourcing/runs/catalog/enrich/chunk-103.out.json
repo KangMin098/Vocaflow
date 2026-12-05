@@ -1,0 +1,668 @@
+{
+ "items": [
+  {
+   "id": "4b3da598-4694-4cd0-921b-891aa291993e",
+   "appeal": "녹색당이 맨체스터 보궐선거에서 큰 승리를 거뒀다. 영국 정치 지형의 변화를 알리는 뉴스.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "4b490f0b-4942-46f4-8bd4-a2d346ee3d41",
+   "appeal": "따뜻한 텍사스에 겨울 폭풍이 몰아쳐 정전과 사망자가 발생했다. 현장 취재 기사.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.4
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "4b833fec-e741-4cc0-ae25-37f3483b4ae5",
+   "appeal": "LA 출신 배우 인데 나바레트의 출연작과 경력을 정리한 문서.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "4b8aa907-32de-4bea-9493-9081910e5268",
+   "appeal": "콩고민주공화국에서 물을 길어 나르는 사람들 등, 2025년 2월 11일의 세계 뉴스 사진 모음.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.4,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "4b9547df-43a0-4e11-948b-3a55b46d1efa",
+   "appeal": "극작가 맥스웰 앤더슨이 아내에게 남긴 시와 스케치, 「꿈에 관한 메모」.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "4ba9bb67-a38c-405c-a152-6a2bafe85084",
+   "appeal": "유나이티드헬스케어 CEO 살해 혐의의 루이지 맨지오니가 연방 법정에서 무죄를 주장했다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.4
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "4baa8a38-dbd9-45ec-bf32-e75a5e2dd9b0",
+   "appeal": "영국 DJ이자 프로듀서 실바 범파의 음악 경력을 짧게 소개한다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "4bb53145-6645-4efa-8e17-77a7b4a1438e",
+   "appeal": "런던 외곽 쇠락한 동네의 극장 지배인과 괴짜들, 커시의 블랙 코미디 소설.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.5
+   },
+   "cautions": [
+    "방언·고어 문체"
+   ]
+  },
+  {
+   "id": "4bcd0f35-34ed-4fa8-9216-2e3d21c8ac85",
+   "appeal": "마을에 야생 코끼리가 나타났다. 모두 겁먹었지만 기리샤는 다르다! 그림책.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0
+   },
+   "cautions": []
+  },
+  {
+   "id": "4bd6c339-c904-4798-8b18-5b5d157dfdad",
+   "appeal": "어려서부터 의사와 결혼하길 꿈꾼 마기, 간호사가 된 그녀의 사랑은? 캐나다 로맨스.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.4
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "4bd7cda6-8a7f-4700-a90c-fad9cfbd7580",
+   "appeal": "두 가지 방식으로 추진하는 큐브샛, 연료 없이도 작은 위성이 움직일 수 있을까? 발사 전 시험 소식.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "4bef0ab8-d5bf-4a03-85c0-1a98cde0a01f",
+   "appeal": "찍으면 그 사람의 「욕망」을 보여주는 카메라. 사진마다 숨은 마음이 드러나는 SCP 문서.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.7,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "4c01a351-cec3-4c0c-99ab-078f9f92eddb",
+   "appeal": "세상을 돕는 방법은 많지만 비용 대비 효과는 천차만별이다. 데이터로 아이 생명을 구하는 법.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "4c0575af-6989-4327-b80e-3e737c7e56d0",
+   "appeal": "오래 잃어버린 그레일링 가문의 보물, 아이들이 단서를 따라 보물찾기에 나선다. 블라이턴 모험.",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.3,
+    "adult": 0.1
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "4c0ddd08-b767-4ef6-a03a-9d508f7261ce",
+   "appeal": "적은 자원으로도 발전해 온 AI, 이제 투자가 폭증했다. 앞으로 무엇을 예상해야 할까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "4c156a1a-7b80-4468-829d-be7bd9260024",
+   "appeal": "통계의 「기간」 지표와 「코호트」 지표는 무엇이 다를까? 기대수명 예로 설명한다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "4c1ff591-6e4f-4c51-b640-374bf35efa04",
+   "appeal": "우리의 전기는 어디서 오고, 그 구성은 어떻게 바뀌고 있을까? 전력 구성 데이터 페이지.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "4c20b9d4-83b1-40d5-8092-2322afa4d668",
+   "appeal": "가난은 소득만의 문제가 아니다. 다차원 빈곤 지수는 무엇을 측정할까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "4c278e5a-ff4f-4571-8978-2749f2affec9",
+   "appeal": "200년 전엔 누구도 민주적 권리가 없었다. 지금은 몇 명이 그 권리를 누릴까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "4c3753eb-f1b8-4fbd-82ce-d73d20fcbf47",
+   "appeal": "20년 동안 청혼을 기다린 헤스터, 마침내 그 순간이 왔는데 그녀는 미룬다. 몽고메리 단편.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "4c37c3a6-3d11-41c5-ac3d-6bda32f32690",
+   "appeal": "호주 대형마트가 일회용 비닐봉지 금지 날짜를 6월 20일로 앞당겼다. 환경 뉴스.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "4c429dd3-037d-4e6f-ba98-0b67cb4c2365",
+   "appeal": "사라진 터널의 비밀, 하디 형제가 남부로 향하는 어려운 임무를 맡는다. 시리즈 29권.",
+   "audience_fit": {
+    "child": 0.7,
+    "teen": 0.5,
+    "adult": 0.1
+   },
+   "cautions": [
+    "낡은 표현",
+    "인종·민족 고정관념"
+   ]
+  },
+  {
+   "id": "4c4420f2-6d10-4ffe-aa5c-842c13d9d193",
+   "appeal": "보지도 듣지도 못한 헬렌 켈러가 행복과 믿음, 삶의 문을 여는 법을 말한다. 짧은 글 모음.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "4c52c5b3-0fec-4ed4-aefc-860a8648659f",
+   "appeal": "올해 정원에 심어 볼 새로운 과일과 채소는? 비영리단체가 꼽은 신품종 소개.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "4c61189a-02d7-48ac-9f4f-373511a4ef75",
+   "appeal": "허드슨만의 고립된 교역소, 두 남자를 몇 년씩 가두면 무슨 일이 생길까? 캐나다 북방 단편집.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현",
+    "인종·민족 고정관념"
+   ]
+  },
+  {
+   "id": "4c668ed1-aa33-45c5-85cf-b1d132c5862b",
+   "appeal": "테러는 얼마나 자주 일어나고, 나라마다 어떻게 다를까? 테러 데이터 페이지.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": [
+    "폭력",
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "4c862b07-fb95-486a-8fdd-a94223b0238c",
+   "appeal": "뇌는 추론 기계 — 인지 편향을 어떻게 넘어서 비판적으로 생각할까? 철학 교재 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.7,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "4cb02f3b-413d-4170-8170-c31b1c6f8624",
+   "appeal": "총리가 된 로이드 조지, 1916~17년 전쟁 지도부의 결정들을 회고한다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.4
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)",
+    "매우 긴 분량"
+   ]
+  },
+  {
+   "id": "4cb2be9e-c7f8-4ae7-bc22-a2f7480b3504",
+   "appeal": "남아공 설교 중 무장 괴한이 미국인 목사를 납치했다. 사건 보도.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.4
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "4cc54f06-5cbe-46a7-9a14-fdf4cce18218",
+   "appeal": "권투 선수 키드 볼런이 들려주는 형제 이야기, 링 위의 형제애와 배신. 해밋 단편.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "4cd9d959-c709-4faa-8e43-f3e016e50709",
+   "appeal": "성도 집도 없는 런던 부랑자 벤, 어쩌다 탐정이 되다. 파전의 유머 추리 시리즈.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현",
+    "방언·고어 문체"
+   ]
+  },
+  {
+   "id": "4ce02d07-102a-4226-9fee-ec7a6fab7d27",
+   "appeal": "저녁 식탁에서 늘 NASA 이야기를 듣던 아이, 이제 NASA 예산 분석가가 되었다.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.5,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "4cea322e-2eef-49f2-8205-498cae27b1ba",
+   "appeal": "다리 위에 놓인 시체, 어떻게 거기 갔을까? 1920년대 살인 추리 소설.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "4d199260-618c-4f39-a1aa-0be5fffb70fb",
+   "appeal": "하키 마스크의 살인마 제이슨 부히스, 「13일의 금요일」 시리즈의 캐릭터를 소개한다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.4
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "4d29d613-ba44-4045-b6ce-26e1c9ba7efb",
+   "appeal": "바다 괴물을 그린 이미지, 그걸 본 사람은 바다에 대한 기억이 바뀐다. 인식 재해 SCP 문서.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "4d2a6ea5-4729-482c-921d-4bfc819ba7b0",
+   "appeal": "인터넷 아카이브가 해킹과 디도스 공격으로 멈췄다. 3,100만 계정 정보 유출 뉴스.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "4d51b396-9dc1-4416-ac6a-316e49b224ef",
+   "appeal": "할리우드 「빅 파이브」 영화사는 어디이고 어떻게 생겨났을까? 쉬운 영어 문서.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.5,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "4d733bc6-8bd6-4b3a-94a0-51cf5c53341f",
+   "appeal": "침략군에 점령당한 작은 마을, 주민들은 조용히 저항을 시작한다. 스타인벡의 전시 소설.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.7
+   },
+   "cautions": [
+    "폭력",
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ],
+   "known_for": [
+    {
+     "text": "나치 점령지 레지스탕스 사이에 퍼진 스타인벡 소설",
+     "url": "https://en.wikipedia.org/wiki/The_Moon_Is_Down"
+    }
+   ]
+  },
+  {
+   "id": "4d8494b9-f8fa-4b88-a300-b802ab160283",
+   "appeal": "배터리 가격이 30년 만에 99% 떨어졌다. 전기차 시대는 이렇게 왔다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "4d96a867-de62-4d62-b8cd-04c14176cc04",
+   "appeal": "LA 북부에서 가스가 새어 주민들이 몇 시간 동안 집 안에 머물렀다. 사고 뉴스.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "4da26b76-3cfc-4900-b350-874264781a7d",
+   "appeal": "토론처럼 엇갈리는 런던 지식인들의 대위법, 헉슬리의 풍자 소설.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.6
+   },
+   "cautions": [
+    "성적 내용",
+    "매우 긴 분량"
+   ],
+   "known_for": [
+    {
+     "text": "모던 라이브러리 선정 20세기 영문 소설 100선",
+     "url": "https://en.wikipedia.org/wiki/Point_Counter_Point"
+    }
+   ]
+  },
+  {
+   "id": "4db1bcc5-3f51-424e-a5fc-5851a3db22b9",
+   "appeal": "남편을 잃은 엄마가 다섯 아이를 배에 태우고 브리티시컬럼비아 해안을 누빈다. 여름 항해 회고록.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "4db3fa54-150f-4249-a741-4053a549feb5",
+   "appeal": "시한부 선고를 받은 스물아홉 노처녀 발랜시, 남은 생을 처음으로 자기 뜻대로 살기로 한다. 몽고메리의 성인 소설.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.7
+   },
+   "cautions": [],
+   "known_for": [
+    {
+     "text": "몽고메리의 대표 성인 소설",
+     "url": "https://en.wikipedia.org/wiki/The_Blue_Castle"
+    }
+   ]
+  },
+  {
+   "id": "4dc0b56f-bc79-4a4b-a086-dc881b2b0c2d",
+   "appeal": "착륙 엔진이 달 표면 먼지를 날리면 무슨 일이 생길까? 아르테미스 착륙 시험 소식.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "4dd1a57f-258b-4792-97b6-66fcc288a6a6",
+   "appeal": "세계적으로 소득 불평등은 커지고 있을까? 답은 어디를, 언제, 무엇을 보느냐에 따라 다르다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "4ddc66df-f8f9-4430-8901-f76c2b6bd4fe",
+   "appeal": "1905~1906년 몽고메리가 잡지에 발표한 단편을 모았다. 섬 마을 사람들의 소박한 이야기들.",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.4,
+    "adult": 0.4
+   },
+   "cautions": [
+    "낡은 표현",
+    "매우 긴 분량"
+   ]
+  },
+  {
+   "id": "4deae2b1-7a0d-408c-92ff-d6716b555d2b",
+   "appeal": "바닷물은 왜, 어떻게 흐를까? 해류·파도·조석의 물리를 다루는 대학 해양학 교재.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.4
+   },
+   "cautions": [
+    "매우 긴 분량"
+   ]
+  },
+  {
+   "id": "4df0585d-3e8d-4b5e-ba86-9d29ec2025ad",
+   "appeal": "글을 제대로 이해하려면 단어를 얼마나 알아야 할까? 어휘력을 높이는 학습 팁.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.7,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "4df268a1-aec9-44c2-9d69-e220c1e17ed3",
+   "appeal": "끝없이 이어지는 터널 미끄럼틀, 타고 내려가면 어디로 나올까? 차원 고리 SCP 문서.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.7,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "4dfa95c1-0912-472d-bb3f-c5fbea858972",
+   "appeal": "수천 명이 모인 NASA 첫 항공우주 박람회 「맥스 파워」, 미래를 어떻게 보여 줬을까?",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.4,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "4e0f1b16-e0fa-411e-abd7-fa4432f23733",
+   "appeal": "치료법이 있는데도 수백만 명이 앓는 「소외 열대 질환」, 왜 그럴까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "4e1ac287-b730-476c-a62b-3337317eea94",
+   "appeal": "수백 년 전 사라진 비버가 영국으로 돌아온다. 쉬운 영어 과학 기사.",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.7,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "4e1d39ab-decd-4912-a707-93633cff5223",
+   "appeal": "미국의 해외 원조는 해마다 수백만 명을 살렸다. 그 성과를 데이터로 정리한다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "4e2868fd-bc40-4837-b877-188652bb5b5a",
+   "appeal": "케이지 프리로 바꾸면 닭의 삶은 정말 나아질까? 연구 결과를 살핀다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "4e36381d-3be8-4a40-b62b-e95cdb67df39",
+   "appeal": "래퍼 릴 나스 엑스가 경찰관 폭행 혐의에 무죄를 주장했다. 연예 사건 뉴스.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "4e688d7e-67bd-48d6-8eb4-f3430ec26aba",
+   "appeal": "아기는 어떻게 자라 어른이 될까? 전 생애 발달의 단계와 이론을 다룬 심리학 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "4e8e960a-99eb-4466-88e5-91b6d161c51c",
+   "appeal": "대부분 사람은 공장식 축산을 받아들이지 않는다. 그런데 왜 식품 체계는 그대로일까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "4ebdecc6-5a23-48fa-96cd-10bc0bc9e3b9",
+   "appeal": "두루마리처럼 펼쳐지는 새 태양광 패널이 우주정거장 전력을 끌어올린다.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "4ec3438b-0007-42e7-9b9b-01533366f819",
+   "appeal": "얼었다 녹은 하이드라진 연료는 써도 될까? NASA 엔지니어링 안전 공지.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "4ec642a6-6179-4a77-b557-87d4ceaa6993",
+   "appeal": "마시면 젊어지는 샘, 그런데 대가는 무엇일까? 고전 SCP 문서.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  }
+ ]
+}

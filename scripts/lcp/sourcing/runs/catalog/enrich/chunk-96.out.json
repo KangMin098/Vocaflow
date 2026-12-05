@@ -1,0 +1,670 @@
+{
+ "items": [
+  {
+   "id": "35213647-23e4-42ad-a7d6-ae59edd91135",
+   "appeal": "1995년생 인도 정치인 바룬 초우드하리는 어떻게 젊은 나이에 정치 무대에 섰을까? 쉬운 영어 인물 문서.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "3523ae2d-8c27-435b-9974-792d2d164a42",
+   "appeal": "아파치 전사로 자란 백인 「샤-틀라」, 제로니모의 시대에 두 세계 사이에서 싸운다. 버로스의 서부극 후속편.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": [
+    "인종·민족 고정관념",
+    "폭력",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "35247b3d-58f6-4dd2-98fe-7c3084613eda",
+   "appeal": "젊은 시인이 도움을 청하자 버지니아 울프는 무엇이라 답했을까? 시 쓰기에 관한 편지 형식 에세이.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "352b1688-62df-42a3-8a9c-0b9fe4e3bfdd",
+   "appeal": "술을 법으로 금지해야 할까? 캐나다 여성 운동가가 금주법을 주장한 1910년대 논설.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "35558ee3-dba6-45e7-bf6e-56fdcce010e1",
+   "appeal": "「어제」 — 요원 라멘트와 스트렐니코프의 숨 가쁜 작전 하루. 액션 중심의 SCP 이야기.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "35766088-f0ac-42bd-b198-b97e24a9549d",
+   "appeal": "이탈리아 돌로미티 산맥에서 눈사태로 독일인 등반객 다섯 명이 숨졌다. 사고 보도.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.4
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "357e9b13-5de7-4bfa-8897-c9e680d9c051",
+   "appeal": "퀘벡 길가에 버려진 십자가 하나, 그 아래 잊힌 사연은 무엇일까? 캐나다 시골 소설.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "3583bdd9-aa22-417e-b5c7-fde4b221f872",
+   "appeal": "러시아 여행가가 아프가니스탄 등 근동을 누빈 원정을 크림반도 강연에서 회고했다. 위키뉴스 기사.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "3599b7b2-67a8-4017-a460-162716af91d4",
+   "appeal": "페니실린 발견에서 내성균까지, 항생제는 어떻게 세균과 싸울까? 미생물학 교재의 항균제 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "359db0c4-316e-4593-8c2d-9dcc00cfb964",
+   "appeal": "가을밤 아카디아 작은 마을에 아름다운 낯선 이가 나타난다. 달빛 아래 캐나다 로맨스.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "35a34e83-0d23-4c8f-9f12-0165fc0fa703",
+   "appeal": "아일랜드 피 한 방울만 있어도 누구나 「귀향」을 꿈꾼다. 스타인벡이 그 여행을 유머로 비튼 기행 에세이.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "35a9f5bc-0f2c-46f2-a82a-6eeb6d3da7f4",
+   "appeal": "갓 태어난 병아리를 위한 파티를 열고 싶은 암탉, 도와줄 친구가 필요하다. 그림책.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0
+   },
+   "cautions": []
+  },
+  {
+   "id": "35becb40-34b4-4f6a-b994-aa2b67c40e3f",
+   "appeal": "「신념으로 서인도인」이었던 시인 이언 맥도널드, 카리브해가 그를 떠나보내는 추모 기사.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "35ec8e9a-d7f7-4f56-9e04-18d22a29addf",
+   "appeal": "전쟁 중 시골로 피난 온 아이들이 스코틀랜드 마을에서 수상한 일을 발견한다. 블라이턴 필명의 모험 소설.",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.4,
+    "adult": 0.1
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "35ee4563-5b33-4c2a-a734-39c917114efe",
+   "appeal": "「~이다」와 「~해야 한다」는 어떻게 다를까? 사실과 가치, 메타윤리를 다룬 철학 교재 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "36028ca0-a10e-4312-aefc-8a1cd37442b9",
+   "appeal": "해외 원조로 무엇을 셀까? 공적개발원조(ODA) 측정 방식의 복잡함을 풀어 준다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "36042847-1992-4645-89c1-31b69c972bcb",
+   "appeal": "예순이 넘어도 「나는 아직 엄숙해지지 않았다」 — 서버의 풍자와 유머가 담긴 짧은 글 모음.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "36053903-35c4-4a87-80eb-bd939dcc8a0c",
+   "appeal": "달 착륙선 통신, 대학생이라면 어떤 아이디어를 낼까? NASA의 2027 착륙선 공모 소식.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "36098c18-0f26-4ceb-80ac-69af85d52c14",
+   "appeal": "아일랜드 봉기의 소용돌이 속에 휘말린 프랑스 청년 페르디낭. 프랑스어로 쓰인 브누아의 소설.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.4
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "361eb67a-8e82-476d-a910-25d13df64f68",
+   "appeal": "생쥐 삼형제가 축제에 간다! 범퍼카, 회전목마, 신나는 하루를 담은 그림책.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0
+   },
+   "cautions": []
+  },
+  {
+   "id": "3636883f-1358-4a60-acd7-a7826e3d1a2c",
+   "appeal": "신부를 위한 집을 찾아 헤매던 짐, 마침내 꿈의 집을 만나는데… 몽고메리의 짧은 로맨스.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.5,
+    "adult": 0.4
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "3657acc9-aaac-46ca-8b6b-f746a0c02214",
+   "appeal": "열여덟 살 인도 소년 구케시가 딩리런을 꺾고 역대 최연소 세계 체스 챔피언이 됐다. 스포츠 뉴스.",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.7,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "3678ef5e-2955-4ba8-a5b7-0a063bf147bd",
+   "appeal": "오늘날 웹 애플리케이션은 어떤 구조로 만들어질까? 반응형 웹 구축 예제를 담은 컴퓨터과학 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "36849ac4-a9cb-4004-b2aa-dd07d2d1844a",
+   "appeal": "「비밀 7인」이 진짜 쓸모 있어지고 싶다면? 피터와 제인이 새 수수께끼를 맡는다. 시리즈 9권.",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.3,
+    "adult": 0.1
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "3687b4ff-ed64-4b23-acf4-448a763ccff3",
+   "appeal": "죽음이 끝나 버린 세상, 파괴할 수 없는 파충류는 어떻게 될까? SCP-682 세계관 이야기.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "36a3fd74-c8ca-4bf7-beaa-795762992182",
+   "appeal": "뉴올리언스 최대의 축제 마디 그라, 퍼레이드와 구슬 목걸이에 담긴 전통은? 쉬운 영어 문화 기사.",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.7,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "36a9fa47-3016-413a-a6df-7348abcd406f",
+   "appeal": "경제 성장은 왜 일어나고, 세계는 얼마나 부유해졌을까? 경제 성장 데이터를 모은 주제 페이지.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "36b9ea0b-5067-46e1-829e-0073e2b1ac6c",
+   "appeal": "호주 라트로브시에 7개월 만에 코로나 확진자가 나왔다. 지역 보건 뉴스.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "36bf48e4-ff9b-44d9-8fe9-7aaffb7c0b55",
+   "appeal": "의원내각제와 대통령제, 무엇이 다를까? 민주주의 정부 형태를 비교하는 정치학 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "36c63d50-5193-4ac3-babb-dcdeb46ade67",
+   "appeal": "울타르 마을에서는 절대 고양이를 죽여선 안 된다, 그 이유는? 러브크래프트의 짧은 복수 괴담.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "36e4249e-1638-4edb-a3bf-ca3ad6529f28",
+   "appeal": "이탈리아 저택에 모인 지식인들의 공허한 대화, 헉슬리는 아무도 봐주지 않는다. 풍자 소설.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.6
+   },
+   "cautions": [
+    "성적 내용"
+   ]
+  },
+  {
+   "id": "36f108d6-3a6c-4f78-aea1-ecc8844b0454",
+   "appeal": "#EndSARS 시위 이후, 나이지리아 젊은이들은 정치와 이민 사이에서 무엇을 택했을까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "37310264-6f43-4866-9771-28b0991f6258",
+   "appeal": "푸 오두막에 티거가 찾아오고, 숲속 친구들은 크리스토퍼 로빈과의 이별을 준비한다. 곰돌이 푸 둘째 책.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": [],
+   "known_for": [
+    {
+     "text": "『곰돌이 푸』 연작의 두 번째 책",
+     "url": "https://en.wikipedia.org/wiki/The_House_at_Pooh_Corner"
+    }
+   ]
+  },
+  {
+   "id": "37359409-2d10-4d9c-b707-d4f02a6b0040",
+   "appeal": "「어둠의 심장」이라 불리는 소 심장 모양의 존재, 그 목소리를 듣는 순간 공포가 시작된다. 고전 SCP 문서.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "373d88b6-e2ca-4736-b2d8-e09c74a48da1",
+   "appeal": "「13일의 금요일」의 크리스털 호수가 드라마로 돌아온다. 공포 시리즈 정보를 정리한 문서.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.4
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "373eaa2e-a781-4ceb-a944-7561302c67c6",
+   "appeal": "제임스 본드의 작가 이언 플레밍이 사랑한 자동차들 이야기. 짧은 잡지 에세이.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "3744b613-2c8b-409c-8932-b187181d236d",
+   "appeal": "일차방정식부터 벡터공간·고유값까지, 증명을 연습하며 배우는 대학 선형대수 교재.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.5
+   },
+   "cautions": [
+    "매우 긴 분량"
+   ]
+  },
+  {
+   "id": "37492da5-d435-4a82-a09a-b1f7c557b20f",
+   "appeal": "한 자녀 정책 아래 「모든 것」이 되도록 길러진 딸들, 그 기대의 무게는 어떤 것이었을까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "3751a40c-ea51-4484-8ce0-aa4cb89178cb",
+   "appeal": "1963년 한 여성이 시작한 화장품 회사가 어떻게 세계적 기업이 됐을까? 메리 케이 이야기.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "375d16de-3e1a-4848-9bf7-9a56eac6debb",
+   "appeal": "자경단의 습격을 기다리는 두 노동 조직가, 두려움 속에서 무엇을 지킬 것인가? 스타인벡 단편.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "377ec83c-8405-4a02-906c-f5d005eabaae",
+   "appeal": "재단 윤리위원회 신입 안내 자료, 그런데 윤리는 어디까지 지켜질까? SCP 이야기.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "3780bf29-2773-45e7-845a-e39bf5ec6a2b",
+   "appeal": "아프리카 한가운데 호수 옆 마을, 그 비밀을 쥔 지배자를 만난 앨런 쿼터메인. 해거드 모험 시리즈.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.5,
+    "adult": 0.4
+   },
+   "cautions": [
+    "낡은 표현",
+    "인종·민족 고정관념",
+    "폭력"
+   ]
+  },
+  {
+   "id": "378b051c-7e35-46bb-bd0b-2841bc85adfc",
+   "appeal": "성별과 젠더는 문화마다 어떻게 다르게 이해될까? 인류학 교재의 성·젠더 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "379fb403-6d51-4b43-835b-2d189712b820",
+   "appeal": "카오스 반란이 얽힌 7000번대 문서, 숫자 7에 대한 공포는 무엇을 뜻할까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "37a7608e-78b6-41fe-a152-63b629bfd576",
+   "appeal": "세포가 반으로 줄어들며 다양성을 만드는 감수분열, 왜 유성생식이 유리할까? 생물학 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "37c8c0c4-79fb-4375-a24a-deeeadd54d82",
+   "appeal": "미노타우로스의 이야기를 듣는 순간 미로에 들어선다? 정보 재해를 다룬 SCP 문서.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "37ebf1f6-b8fa-40f9-b667-610ad7f5572d",
+   "appeal": "태평양 긴장이 높아지는 지금, 일본 젊은이들은 평화운동을 어떻게 새로 하고 있을까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "37fa6167-2df5-4bb9-a073-319ffe79b4df",
+   "appeal": "호주 북부 준주의 보궐선거 무소속 후보 인터뷰, 지역 현안은 무엇일까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "37faafa0-d06d-4a99-b267-337050f2fba3",
+   "appeal": "단 2분짜리 연설이 어떻게 미국 역사상 가장 유명한 연설이 됐을까? 링컨의 게티즈버그 연설 소개.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.7,
+    "adult": 0.6
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "3815f409-5bbb-43f8-8373-3d0f24d391bd",
+   "appeal": "물고기 떼의 임무 — 우리 집 바다에서 쓰레기를 치워라! 함께 힘을 모으는 그림책.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0
+   },
+   "cautions": []
+  },
+  {
+   "id": "3817427e-61b3-44b9-93c4-be36b9419fec",
+   "appeal": "어디서 자료를 찾고 어떻게 믿을 만한지 판단할까? 연구 과정과 자료 조사 방법을 다루는 글쓰기 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "3827706c-2397-4f7e-b70a-53cd7a5c12c7",
+   "appeal": "2세기 동안의 급격한 인구 증가는 곧 끝난다. 그 이유와 앞으로의 모습을 데이터로.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "382ef67f-af31-4647-8b61-aa593cd32704",
+   "appeal": "지구에는 몇 종의 생물이 살고, 우리는 그중 얼마나 알고 있을까? 종 수 추정의 어려움.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "3830e300-9b6a-40fd-886d-838b3cb8d853",
+   "appeal": "매년 사육·도축되는 동물은 얼마나 될까? 동물 복지 데이터를 모은 주제 페이지.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "383d8481-28ca-4f83-9b87-9633210a767e",
+   "appeal": "해변 마을 루바덥에서의 여름방학, 바니와 친구들이 수상한 사건을 쫓는다. 블라이턴 시리즈 4권.",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.4,
+    "adult": 0.1
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "383edf66-8bf1-410f-b584-b39c7310c911",
+   "appeal": "초원의 작은 마을에서 자라나는 로라, 교사가 되기 위한 꿈과 첫 설렘. 「초원의 집」 일곱째 권.",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.5,
+    "adult": 0.4
+   },
+   "cautions": [
+    "인종·민족 고정관념"
+   ],
+   "known_for": [
+    {
+     "text": "뉴베리 아너 수상작, 「초원의 집」 시리즈",
+     "url": "https://en.wikipedia.org/wiki/Little_Town_on_the_Prairie"
+    }
+   ]
+  },
+  {
+   "id": "3857622b-3168-4116-832d-ed245edbca35",
+   "appeal": "네팔 문학을 세계가 읽게 하고 싶은 한 사람의 꿈, 책 축제 설립자를 만난다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "385ec5e4-1f35-4306-a069-545d80a07489",
+   "appeal": "파업 두 달째, 할리우드 작가 노조와 제작자들이 만났지만 합의는 없었다. AI도 쟁점이다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "386c23eb-28b7-4a93-b76e-101e0f0ab78e",
+   "appeal": "1차대전 이후 뉴욕 사교계, 젊은 남자의 사랑은 어디로 향할까? 체임버스의 로맨스.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.4
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "38807696-722f-43b4-8430-74f5cecb4562",
+   "appeal": "토론토의 상징 CN 타워는 얼마나 높고, 왜 세워졌을까? 쉬운 영어 문서.",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.5,
+    "adult": 0.4
+   },
+   "cautions": []
+  }
+ ]
+}

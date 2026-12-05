@@ -1,0 +1,670 @@
+{
+ "items": [
+  {
+   "id": "10c1f851-14c8-4688-afda-a771e374f347",
+   "appeal": "K팝 방식으로 미국에서 만든 글로벌 걸그룹 캣츠아이 — 여섯 멤버는 어떻게 뽑혔을까?",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.75,
+    "adult": 0.35
+   },
+   "cautions": []
+  },
+  {
+   "id": "10ca6d77-685f-4359-b77c-491edda4f487",
+   "appeal": "스페인 지부에서 온 외계 전자기 존재 — 번역된 SCP 문서의 기묘한 설정.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "10e63918-95c0-4abc-859b-4b5fb399ed11",
+   "appeal": "열한 살 생일 밤, 총기 금고에 압수된 닌텐도 스위치를 꺼내려던 소년이 아버지를 쐈다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력",
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "10ecec37-0daa-44f7-9c49-d1ba5b814e6d",
+   "appeal": "가볍게 감쇠되는 구조물에서 두 진동 모드가 얽히는 현상 — NASA 엔지니어링 기술 회보.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.05,
+    "adult": 0.25
+   },
+   "cautions": []
+  },
+  {
+   "id": "10fda9f1-55f9-4442-be8e-115696082ea3",
+   "appeal": "소녀 베스가 홀로 캐나다를 여행하며 나라 곳곳을 배우는 옛 지리 읽기책.",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.25,
+    "adult": 0.15
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "11166e36-6f15-410e-9bca-60376d48a25b",
+   "appeal": "저탄소 에너지 비중이 늘고 있다. 그런데 그 속도로 충분할까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "112a4518-7f75-4902-a8ab-a5b99379d6c0",
+   "appeal": "「확보, 격리, 보호」 — 수많은 사람이 함께 쓴 인터넷 괴담 세계 SCP 재단을 쉽게 소개한다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.7,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "113cb0ea-6ed8-4d83-9720-f9d23be05d89",
+   "appeal": "순진한 아가씨를 노련한 연상의 남자가 쫓는다 — 1920년대 통속 로맨스.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.25,
+    "adult": 0.4
+   },
+   "cautions": [
+    "낡은 표현",
+    "성적 내용"
+   ]
+  },
+  {
+   "id": "114212c8-0bb6-4226-968f-843be68f42d0",
+   "appeal": "칼립소의 왕 마이티 스패로가 91세로 세상을 떠났다 — 카리브 음악을 바꾼 그를 기억한다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "1149c1c8-6d86-4750-b0ac-366d247d0387",
+   "appeal": "Our World in Data가 홍보·편집 담당자를 뽑는다는 채용 공고.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.25
+   },
+   "cautions": []
+  },
+  {
+   "id": "114e9d55-90a2-4bb6-845a-6dfaec4b6c73",
+   "appeal": "노르웨이 골잡이 엘링 홀란 — 골을 넣는 기계라 불리는 이유.",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.7,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "115c0b56-9b88-4d99-a3ab-64112e4445a0",
+   "appeal": "배고픈 송아지가 엄마 소를 기다린다. 그런데 누군가 젖을 먼저 가져갔다면?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.1,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "1166135c-74a2-4618-b47e-9b72f06a00dd",
+   "appeal": "많은 나라의 인구가 이미 정점을 지나 줄고 있다. 다른 나라는 언제 그렇게 될까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "1180e4b0-808a-4b12-9ce3-e68eee6f787f",
+   "appeal": "이탈리아 중부 수력발전소 바르지 발전소에서 폭발이 일어났다 — 사고 소식.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.4
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "11a7c864-dc24-485a-b2a4-b8502c2418db",
+   "appeal": "말 도둑이 판치는 트윈 리버 — 호펄롱 캐시디가 직접 패를 쥐고 나선다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.45,
+    "adult": 0.45
+   },
+   "cautions": [
+    "폭력",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "11b5e84f-d832-4238-80ca-d4930d89d0cb",
+   "appeal": "세르비아 대통령 부치치가 미국 방문 중 몸이 아파 일찍 귀국했다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.35
+   },
+   "cautions": []
+  },
+  {
+   "id": "11cea7ed-7cdb-432c-8d72-1fb687565a6b",
+   "appeal": "안개 낀 해협을 잇는 금문교 — 한때 세계에서 가장 길었던 현수교 이야기.",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "11f44212-5aa2-4ae9-be78-7f37f985cadd",
+   "appeal": "버컨이 전쟁 중에 쓴 1차 세계대전사 17권 — 당시 연합국이 본 전황.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.35
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)",
+    "폭력"
+   ]
+  },
+  {
+   "id": "1217b5ca-4ba9-41c1-8c63-d65f8c6dee53",
+   "appeal": "생명은 원자에서 시작된다 — 물과 탄소가 왜 특별한지 다루는 생물 교과서 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.55,
+    "adult": 0.35
+   },
+   "cautions": []
+  },
+  {
+   "id": "121d475c-294f-45c8-bcd6-e02beea0abb6",
+   "appeal": "미국 부동산 TV 쇼로 알려진 방송인 알렉시아 우만스키에 대한 짧은 항목.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.25
+   },
+   "cautions": []
+  },
+  {
+   "id": "12431893-242a-4edc-8687-f679918f4aa7",
+   "appeal": "조지아 정부가 러시아 얼굴 인식 기술로 시위대를 감시한다 — 보이는 순간 침묵당한다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "12477325-7ec4-42d5-9832-fd7d2308f1ab",
+   "appeal": "G20 재무장관들이 우크라이나 침공에 대한 공동성명에 합의하지 못했다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.25,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "124fcc0f-f3d1-4f55-89da-c2455dc5a1f9",
+   "appeal": "자살은 막을 수 있다 — 나라·연령별 데이터와 위험을 줄이는 방법.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.6
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "1251ddc3-ddf1-4f4c-bab3-8a50e1fc0694",
+   "appeal": "소문으로만 듣던 카부루족을 쫓아 타잔이 정글 깊숙이 들어간다. 영원한 젊음의 비밀은?",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.5,
+    "adult": 0.4
+   },
+   "cautions": [
+    "인종·민족 고정관념",
+    "폭력",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "1252b1a8-6314-418b-a2fe-7f30e5b2fc76",
+   "appeal": "다이얼을 돌릴 때마다 다른 것이 나오는 금고 — 원하는 걸 꺼낼 수 있을까?",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.6,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "1256eba8-bf9d-4281-82b2-791859232e12",
+   "appeal": "추누와 무누가 아빠를 도와 옥수수를 키운다. 맛도 볼 수 있을까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "125f15a9-3ada-4dfc-bbb4-72d84d84f277",
+   "appeal": "빚에 몰린 사람들이 목숨을 건 어린이 놀이를 한다 — 넷플릭스 「오징어 게임」을 쉬운 영어로.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "127ed552-999c-47b2-9dfc-62b8b2bb7aa9",
+   "appeal": "어디서든 뻗어 나오는 파이프 — 저절로 자라는 배관 SCP-015의 악몽.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.45
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "12a57e58-df12-4881-92f6-5d6d56f9526d",
+   "appeal": "하늘을 나는 마법 자동차 치티치티뱅뱅과 포츠 가족 — 바닷가에서 갇힌 뒤의 두 번째 모험.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.35,
+    "adult": 0.15
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "12b44139-639c-4133-af35-ad2dca0faaad",
+   "appeal": "해적 여왕 벨리트와 콘안이 검은 해안의 저주받은 정글로 간다 — 하워드의 대표 코난 단편.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.45
+   },
+   "cautions": [
+    "폭력",
+    "성적 내용",
+    "인종·민족 고정관념"
+   ],
+   "known_for": [
+    {
+     "text": "Queen of the Black Coast",
+     "url": "https://en.wikipedia.org/wiki/Queen_of_the_Black_Coast"
+    }
+   ]
+  },
+  {
+   "id": "12c3ba42-fcad-4186-9d9a-330d476c8714",
+   "appeal": "AI가 공공 의료를 혁신한다는 엘살바도르 정부의 주장 — 그 말은 얼마나 사실일까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "12c616b4-273f-4ac7-aca6-c19c83941187",
+   "appeal": "고아원에서 자신을 데려와 키운 로즈 고모 — 졸업을 앞둔 아이다가 고모를 위해 하는 선택.",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.5,
+    "adult": 0.3
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "12d1cea4-f5a6-40c8-a135-d2f144b46760",
+   "appeal": "OWID 그래프를 웹사이트에 넣는 새 방법 소개 — 짧은 기능 안내.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.25
+   },
+   "cautions": []
+  },
+  {
+   "id": "12db160a-f627-4ef1-96f8-3f31ecf7d92e",
+   "appeal": "콜로라도강을 가둔 후버 댐 — 물을 다스리고 전기를 만드는 거대한 벽.",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "13022c96-2955-4229-8bb0-642f6d1087d2",
+   "appeal": "작가 필리스 보텀이 자신의 어린 시절과 마음의 성장을 돌아본 자서전.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "13213fad-7337-4a64-8166-7cf69ccc99fa",
+   "appeal": "갱단 전쟁 한복판의 사랑 — 1920년대 뉴욕 지하 세계를 그린 패커드의 범죄 소설.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "1325b9f7-73b8-405c-bf93-c5138e013914",
+   "appeal": "뉴욕 허드슨강에 관광 헬기가 추락해 일가족 등 여섯 명이 숨졌다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.4
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "1329ee60-bf5b-4e77-9662-8c6923b79b57",
+   "appeal": "위건 출신 영국 가수 루시 토머스 — 어린 나이에 이름을 알린 가수의 짧은 항목.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.4,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "13387f36-10f1-4a84-b998-c408ece4ca5a",
+   "appeal": "사람들은 왜 종교를 믿고, 종교는 사회에서 무엇을 할까? 사회학으로 보는 종교.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "13829916-eac4-474d-85b8-26dd5f9dece0",
+   "appeal": "바이올린이 갖고 싶은 잠자리 — 친구 나비가 함께 만드는 방법을 찾아 준다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "1382f0c4-741a-402c-85f5-64c9abc32f67",
+   "appeal": "타임스스퀘어에 볼이 내려오며 2026년이 시작됐다 — 뉴욕의 새해 전야.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.45,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "13896865-e9c2-4cf0-8473-1a553e333586",
+   "appeal": "타임머신과 투명인간의 작가 웰스의 초기 단편 모음 — 일상에 스며드는 기묘한 사건들.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "1389eb36-3219-43e1-9c48-f065b2d224e3",
+   "appeal": "가난은 얼마나 줄었고, 어디에 남아 있을까? 세계 빈곤을 데이터로 읽는다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "1395da4a-cb9d-469e-ad48-aa23fd001353",
+   "appeal": "떠돌이 설교자가 마을에 오자 목사의 아이들이 「바로잡기단」을 만든다 — 그런데 남의 일에 참견해도 될까?",
+   "audience_fit": {
+    "child": 0.75,
+    "teen": 0.3,
+    "adult": 0.1
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "13a07681-5c57-4691-9bf6-1b8aaa6c4bde",
+   "appeal": "엡스타인 사건에서 아무도 묻지 않은 질문 — 피해자 가운데 무국적 아이가 있었다면?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.55
+   },
+   "cautions": [
+    "성적 내용"
+   ]
+  },
+  {
+   "id": "13a46c4d-c575-4624-ac8a-7ca36f3d5ac7",
+   "appeal": "선샤인 코스트 럭비 3라운드, 칼런드라가 마루치도어를 이겼다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.3,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "13aaf433-9bfe-4a7c-8cf4-e1a584c34ac3",
+   "appeal": "중세 수도원 몽생미셸에서 펼쳐지는 현대극 — 밀려드는 조수처럼 몰아치는 인간사.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.45
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "13bd21a9-59a5-4ea5-889b-324d3d7c4ff6",
+   "appeal": "샴페인 병에 맞아 죽은 문제아 상속자 — 거미줄 성의 범인은 누구일까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.55
+   },
+   "cautions": [
+    "폭력",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "13c3d721-b905-42c2-b587-e8d1fa73181b",
+   "appeal": "메소포타미아, 이집트, 인더스 — 최초의 문명은 어떻게 생겨났을까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "13fb5460-9f70-49b4-b496-3cf594ed3818",
+   "appeal": "제목부터 깨진 SCP 농담 문서 — 「대상은 자신이 관찰당한다는 걸 안다」.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.35
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "140885a4-a84f-49bc-87fa-23caf512ad8e",
+   "appeal": "가족이 옥수수를 심는 동안 봉기도 자기만의 씨앗을 심는다. 무엇이 자랄까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "14089646-49d9-49e4-929a-a9c7c187df84",
+   "appeal": "정치에서 우리는 무엇을 추구해야 할까? 사람들이 정치적 선택을 하는 이유를 묻는 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "140ccbde-2913-4ec0-a06b-356902ebeb87",
+   "appeal": "눈을 떼면 자세를 바꿔 서 있는 조각상 — 무섭지만 해치지는 않는 SCP-650.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.6,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "14148b75-bb8a-41c6-812c-743b18121818",
+   "appeal": "사이트-5는 없다 — 그 이름을 아는 순간부터 문제가 된다. 인지 위험을 다룬 SCP.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.55,
+    "adult": 0.5
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "14242149-25a7-4d64-b569-a3d2dc084672",
+   "appeal": "신문 글자를 오려 붙인 협박 편지가 굼 경관에게 날아든다 — 다섯 탐정단의 열네 번째 사건.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.3,
+    "adult": 0.1
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "143405b4-e53c-4036-80a4-c2965a122417",
+   "appeal": "정중한 신사처럼 구는 거북이 — 차를 마시고 예의를 지키는 SCP-1867.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.6,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "143c047c-2df8-4b94-a8fd-540aad248106",
+   "appeal": "남아공 경찰이 총격전 끝에 납치된 미국인 목사를 구출했고, 용의자 여럿이 숨졌다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.4
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "1457360b-fca4-45f9-a9d2-14f2deb21d69",
+   "appeal": "미국 R&B 가수이자 걸그룹 캣츠아이 멤버 라라 라즈에 대한 짧은 항목.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.6,
+    "adult": 0.25
+   },
+   "cautions": []
+  },
+  {
+   "id": "1462ebfe-cca3-4763-a3e7-cecdec196f15",
+   "appeal": "유명 의사를 흉내 낸 AI 딥페이크가 방글라데시에서 승인 안 된 약을 판다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "1495ebaf-793c-4b03-a315-62476e08714d",
+   "appeal": "여성 참정권 시대, 맥클렁이 남성들의 반대 논리를 재치 있게 받아친 글.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  }
+ ]
+}

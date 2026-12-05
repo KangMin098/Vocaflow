@@ -1,0 +1,652 @@
+{
+ "items": [
+  {
+   "id": "3198e547-7fa5-4e93-a2f2-2335bdc30e91",
+   "appeal": "밀턴의 『실낙원』을 왜 오늘날 독자는 어렵게 느낄까? C. S. 루이스가 서사시 읽는 법을 다시 가르치는 비평서.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "31a188a8-cfd5-4af9-a09f-9ae70e18252a",
+   "appeal": "붉은 군대 소령 알렉세이 벨리트로프, 그런데 그는 사람이 아니라 절지동물이다? 기묘하고 웃긴 SCP 문서.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "31bc9295-b612-4b27-9783-d405798652e8",
+   "appeal": "꽁꽁 언 아침, 추누와 무누는 따뜻한 옷을 찾을 수 없다! 아주 쉬운 문장의 그림책.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0
+   },
+   "cautions": []
+  },
+  {
+   "id": "31d30042-6d47-4c52-a812-706cc86701af",
+   "appeal": "부패한 정치 보스의 오른팔 네드 보몬트, 살인 혐의를 받는 보스를 위해 진실을 캔다. 해밋의 하드보일드 걸작.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.7
+   },
+   "cautions": [
+    "폭력"
+   ],
+   "known_for": [
+    {
+     "text": "1942년 앨런 래드 주연 영화화된 해밋의 장편",
+     "url": "https://en.wikipedia.org/wiki/The_Glass_Key"
+    }
+   ]
+  },
+  {
+   "id": "31d58489-b4f0-469b-bd36-14c05a5c6376",
+   "appeal": "시드니 도심 한복판에서 레지오넬라병이 집단 발생했다. 감염원 추적과 보건 경보 소식.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "31ec60d8-1710-4290-bf13-9e4f59157511",
+   "appeal": "영국 정부가 우정장관에게 이상한 권한을 줬다면? 벨록이 정치를 비꼰 풍자 소설.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "31fd88cd-0a3f-4c98-912a-fc79e4528cb6",
+   "appeal": "도형 가족이 등불 대회에 나가는데, 뭔가 빠진 것이 있다. 누가 이길까? 짧은 그림책.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0
+   },
+   "cautions": []
+  },
+  {
+   "id": "3205d334-0f5b-4f85-95e9-18b99b897fae",
+   "appeal": "제1차 세계대전을 동시대에 기록한 연합국 시각의 전쟁사, 그 넷째 권. 존 버컨이 썼다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.4
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)",
+    "매우 긴 분량"
+   ]
+  },
+  {
+   "id": "3211545a-0251-4542-ab3e-67dd54d9ca98",
+   "appeal": "과수원 노동자 파업을 조직하러 간 두 활동가, 정의를 위한 싸움은 어디까지 정당한가? 스타인벡의 노동 소설.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.7
+   },
+   "cautions": [
+    "폭력",
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "322d3a87-0ca9-452d-b115-873ecbc438f6",
+   "appeal": "17세기 스코틀랜드, 젊은 존 버넷이 사랑과 가문의 운명을 걸고 떠나는 모험. 버컨의 첫 장편 로맨스.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현",
+    "방언·고어 문체"
+   ]
+  },
+  {
+   "id": "323517de-6580-4b0c-ac78-5ecb73e92af9",
+   "appeal": "시위는 지정된 「자유 공원」에서만 하라 — 캄보디아의 이 법은 집회의 자유를 어떻게 묶었을까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "326b68c0-bb4f-4f44-910c-2809bfe87b39",
+   "appeal": "누가 세금을 얼마나 내고, 정부는 그 돈을 어디에 쓸까? 세계 각국의 조세를 데이터로 보는 주제 페이지.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "326bba77-4982-4a1a-99f8-04d0a7a59447",
+   "appeal": "펀디만 해안에 나타나는 불타는 배의 표식, 그 뒤엔 무엇이 숨어 있을까? 해양 모험 로맨스.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "328ac41c-0ffc-4010-9e32-d3c003f51d46",
+   "appeal": "기독교 이전 잉글랜드 사람들은 어떤 신을 믿었을까? 앵글로색슨 신화를 쉬운 영어로 소개한다.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "329d5562-127c-4ff0-ab06-368cc8c520a7",
+   "appeal": "원자 몇 개인지 어떻게 셀까? 몰 개념과 화학식 결정법을 다루는 화학 교재 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "329ea15d-9d62-4457-bc6b-d57d8633ff25",
+   "appeal": "우크라이나 전쟁 뒤 인도 철강 대기업 타타 스틸이 러시아와 거래를 끊었다. 기업의 선택을 다룬 뉴스.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "32a60ae5-69c6-418f-a079-e8119b06e354",
+   "appeal": "사이버 공격에서 조직을 지키려면 어떤 틀이 필요할까? 사이버 보안 관리와 거버넌스를 다룬 교재 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "32ba035d-181b-4026-9f90-6c12a08e9380",
+   "appeal": "영국 국채가 2007년 이후 가장 높은 금리에 팔렸다 — 이것이 경제에 뜻하는 바는? 금융 뉴스.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "32d0a878-547e-463f-bcc8-426d9acb9771",
+   "appeal": "한때 밤의 불빛은 어디서나 비쌌다. 지금도 빛 없이 사는 사람들은 얼마나 될까? 전기·조명 데이터 페이지.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "32d13b14-bdc6-409b-aeea-07f647f7d6bc",
+   "appeal": "인류 최초로 우주 유영을 한 우주비행사 알렉세이 레오노프가 85세로 세상을 떠났다. 부고 기사.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "33042915-e190-4963-b7b8-b88c56a5cfb2",
+   "appeal": "왜 유럽 기사들은 예루살렘으로 떠났을까? 십자군 전쟁을 이야기처럼 풀어낸 역사서.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력",
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "33119e8f-e885-49a7-95e0-70d92f79f2cd",
+   "appeal": "엘니뇨가 찾아온 해, 허리케인은 어떻게 달라질까? 미국·유럽 위성이 바다를 지켜보는 방법.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "3315e3eb-8692-42d6-bc01-05f09b742907",
+   "appeal": "5000번대 대회 출품작, 「신성불가침」이라 불리는 소리의 존재. 부서진 신 세계관의 SCP 문서.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "33162eb1-3db7-4fe1-983b-4db5b2f09628",
+   "appeal": "바비 쌍둥이가 크리스마스 장난감 가게 일을 돕다 수수께끼를 만난다. 시리즈 41권.",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.3,
+    "adult": 0.1
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "331ad61e-99fe-4a70-9919-2e5b0d88dc3d",
+   "appeal": "법정에 서기도 전에 권리를 잃는 니제르 여성들, 가족과 관습의 장벽은 무엇일까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "332dada0-6378-45f7-a3f0-fc516a41298c",
+   "appeal": "런던행 기차에서 미스 실버는 겁에 질린 젊은 여자를 만난다. 남편이 그녀를 노리는 걸까? 실버 시리즈 4권.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "335ac5cb-b9ce-42ab-aaa0-feff55b49acf",
+   "appeal": "세계 인구는 언제 정점을 찍을까? 2024년 UN 인구 전망의 핵심 결과를 정리한 글.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "3363cdf1-c525-4eb0-9ddb-6f708da35e15",
+   "appeal": "빛은 파동인가 입자인가? 플랑크와 아인슈타인이 연 양자 물리의 첫 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "338c76af-8a4d-464e-bb7b-29827586cf73",
+   "appeal": "로켓 연소를 계산하는 NASA의 오래된 화학 평형 코드가 새로 바뀌었다. 전문 기술 공지.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "3391f42e-9f8c-4524-a975-ebadc3522a9c",
+   "appeal": "AI 감시 기술이 아프리카 독재를 어떻게 강화하고 있을까? 2026년 연구를 바탕으로 한 분석.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "339b573e-57f5-4d1e-ac8d-a902dd6e4ed3",
+   "appeal": "제국의 흥망 뒤에 서 있던 비밀 기계, 세 번째 진동기. 1930년대 펄프 SF 단편.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "33a6c2d8-53a5-4bbb-a03a-37f86fd6ac7b",
+   "appeal": "런던 만찬 클럽에서 회원들이 돌아가며 들려주는 기묘한 열두 이야기. 버컨의 단편집.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "33ae84cf-6e04-49bf-b49d-e803c99c021d",
+   "appeal": "그레이트풀 데드의 베이시스트 필 레시가 84세로 세상을 떠났다. 록 역사의 한 장을 닫는 부고.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "33c90e2a-b672-493f-97ac-f716b7b5bdb4",
+   "appeal": "신흥국들은 부자가 되기도 전에 공장을 잃고 있는가? 「조기 탈산업화」를 데이터로 따진다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "33d132e6-01bf-4fab-b6c5-9349e1d3161c",
+   "appeal": "가난을 크게 줄이려면 세계 경제가 얼마나 성장해야 할까? 최소 필요 성장률을 계산해 본다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "33d40ab0-f8d7-4c0d-b8cd-398096f4082e",
+   "appeal": "개기월식이 오면 달이 붉은빛으로 변한다 — 왜 그럴까? 쉬운 영어 과학 기사.",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.7,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "33d4b2c9-7048-4253-8534-458a7c4675c3",
+   "appeal": "울프가 옛 영국 문학과 삶의 구석구석을 거니는 에세이집, 평범한 독자로서 읽는 즐거움.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "33ed28a0-59eb-4d3b-927e-6cbce002d78c",
+   "appeal": "도로 파손을 앱으로 신고하면 정부가 곧바로 처리한다? 코소보의 시민 참여 앱 이야기.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "33ed886b-7861-449a-9233-b29f983fd59d",
+   "appeal": "1950년 이후 주행거리당 사망률이 22분의 1로 줄었다. 영국은 어떻게 세계에서 가장 안전한 도로를 만들었나?",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "33fc1f91-e95e-4248-aba5-f2a91596b72e",
+   "appeal": "라틴아메리카는 사회 안전망보다 빨리 늙어 가고 있다. 고령화에 준비가 되어 있을까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "340aca6c-f897-4cea-9144-65693c213479",
+   "appeal": "인구가 늘면 굶주림도 늘까? 인구 증가와 기근의 관계를 데이터로 반박한다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "34154df3-6373-46a4-905e-c4cc0e290128",
+   "appeal": "선구적 데스메탈 밴드의 전 기타리스트가 경찰과 총격전 끝에 숨졌다. 사건 보도.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.4
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "345ccadf-013b-468a-aec6-e2374c96b26c",
+   "appeal": "호주 사우스 깁스랜드 녹색당 후보가 민주주의·교통·숲 문제를 말하는 인터뷰.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "34764c15-5882-4cf4-896f-658000006663",
+   "appeal": "불평등은 어떻게 측정하고, 데이터는 무엇을 말할까? 경제 불평등 주제 페이지.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "347a1242-16af-4851-9a59-384940a096bf",
+   "appeal": "신발 끈은 묶을 만큼 컸지만 아빠를 돕기엔 너무 어려. 나는 어린 걸까, 큰 걸까? 쉬운 그림책.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0
+   },
+   "cautions": []
+  },
+  {
+   "id": "3485d699-98a2-4a79-b747-8950b8fad9c6",
+   "appeal": "일탈은 누가 정하고, 사회는 범죄를 어떻게 통제할까? 사회학 교재의 일탈·범죄 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "34908e83-3e98-40c9-9c9f-8dd9bb5e7f13",
+   "appeal": "영국 최고의 상속녀 자넷이 찾는 미지수, 그것은 행복이다. 1920년대 로맨스.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "3490ced0-de48-4509-a958-daa54203af7f",
+   "appeal": "「국가 기밀」 규정이 위구르 지역의 정보를 더 깊이 가둔다. 인권 우려를 다룬 기사.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "34a309f7-bd6b-4c90-b69d-c05eb8be9179",
+   "appeal": "넓은 초원에 사는 꼬마 코뿔소 칸차, 탐험을 좋아하는 그에게 무슨 일이? 그림책.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0
+   },
+   "cautions": []
+  },
+  {
+   "id": "34a699f1-4a21-4888-b8db-ad3430d16ab1",
+   "appeal": "가짜 저작권 신고로 방글라데시 기록 보관자들의 페이지가 사라졌다. 플랫폼 검열 문제.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "34b1b3b2-b47e-4e69-84f6-c4145cb5da80",
+   "appeal": "부자 나라 기준으로 보면 세계의 가난은 어떻게 보일까? 빈곤선을 다시 생각하게 하는 글.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "34baadd9-bf7a-4bcc-b527-0f8965015572",
+   "appeal": "수상한 이정표를 따라간 하디 형제, 파괴범 빌노프와 사라진 경주마를 쫓는다. 시리즈 15권.",
+   "audience_fit": {
+    "child": 0.7,
+    "teen": 0.5,
+    "adult": 0.1
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "34cada2b-9de7-4045-96f0-336e991629e6",
+   "appeal": "스코틀랜드 보궐선거에서 노동당이 이겼다. 결과와 의미를 정리한 짧은 뉴스.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "34cb9d6c-698f-4d10-be7e-bf2fc1eaad99",
+   "appeal": "예술은 왜 행동주의에 필요할까? 감정을 움직이는 예술이 변화를 이끄는 방식.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "34cd2572-bc67-4da5-bfb6-2a5a3c4dce22",
+   "appeal": "마을을 괴롭히는 뱀을 잡는 자에게 왕관을 주겠다! 음콜로콜로 왕의 제안에 누가 나설까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0
+   },
+   "cautions": []
+  },
+  {
+   "id": "34e74e05-5d43-4112-a940-8e93fcc371e1",
+   "appeal": "마을에 전봇대 다섯 개가 세워지자 무엇이 달라졌을까? 전기를 처음 맞는 마을 이야기.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "350a1710-3bb1-4f29-840f-c51d39897441",
+   "appeal": "멕시코 애니메이터 「Sr Pelo」, 인터넷에서 어떻게 유명해졌을까? 쉬운 영어 인물 문서.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.5,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "350bb555-149e-42b0-9717-af3ab608398b",
+   "appeal": "주말 이사회 뒤 보석회사 회계사가 죽고 금고가 털렸다. 프렌치 경감의 꼼꼼한 추적.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "351adcec-bdc6-4627-a33f-0fd30f6e2e8f",
+   "appeal": "코로나19 백신마다 예방 효과는 얼마나 다를까? 미국 연구 결과를 전하는 보건 기사.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "351d4a8e-9035-4065-9615-11cecc37203c",
+   "appeal": "호주 지역 의회 후보 수 플라우라이트가 환경·교육을 말하는 인터뷰.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.4
+   },
+   "cautions": []
+  }
+ ]
+}

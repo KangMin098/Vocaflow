@@ -10,11 +10,20 @@ Claude Code `/book-source`·`/book-catalog` 와 Codex `book-source`·`book-catal
 ## S0 해석 — 말 → 요청 명세
 
 주문을 `SourcingRequest`(설계 §3)로 옮겨 작업 폴더 밖 임시 파일에 쓰고 **그대로 출력**한다.
-- 장르는 닫힌 목록에서만: fantasy adventure mystery sci_fi horror romance humor fairy_tale myth_folklore school_family animal historical biography science history philosophy
+- 장르는 닫힌 목록에서만: fantasy adventure mystery sci_fi horror romance humor fairy_tale myth_folklore school_family animal historical biography science history philosophy current_affairs
+- 형태(`kind`): book · picture_book · short_story · nonfiction · audiobook · **article**(기사·짧은 글 — ⑧).
+- 새 소스로 잇는 말(⑧ 2026-12-05):
+  - 「현대」「요즘」「20세기」 → 고전 SE 외에 Faded Page(20세기 중반, 대부분 `territory=kr_only`)·PG 갱신 누락분이 후보에 들도록 장르만 정하고 `sources: "auto"`.
+  - 「SF 단편」「현대 SF 단편」 → `kind: "short_story"`, `genres: ["sci_fi"]` — PG 갱신 누락 단편(1931–63 미국 잡지)과 SCP 위키 글이 함께 나온다.
+  - 「괴담」「무서운 이야기」 → `kind: "short_story"`, `genres: ["horror"]`(SCP 포함).
+  - 「시사」「뉴스」 → `kind: "article"`, `genres: ["current_affairs"]`(Wikinews·Global Voices).
+  - 「과학 기사」「과학 글」 → `kind: "article"`, `genres: ["science"]`(Our World in Data·Simple Wikipedia·Wikinews 과학).
+  - `kind: "article"` 은 **후보 제시까지만**(commit 이 적재하지 않는다 — 발행 자리 없음, `docs/proposals/lcp-sourcing-p3-articles.md`).
+- 확인 단계 경고: 후보에 `rights.territory=kr_only`(미국 보호 중 — 한국 전용) · `needs_legal_check`(본국 만료 규칙만으로 통과) · `share_alike`(개작본도 같은 라이선스 표시) · `takedown_on_request`(PG 갱신 누락)가 있으면 후보 목록에 한 줄 경고를 붙인다.
 - 「학생」→ `audience: "teen"` · 「인기순위」→ `rank: "popularity"` · 「N개」→ `count: N`
 - `after` 를 비우면 주문 말로 정해진다(`defaultAfter`): 「큐레이션해줘/가져와/넣어줘」→ `enqueue` · 「추천해줘/뭐가 있어/골라줘」→ `candidates_only`(목록만 보여 주고 끝 — 받기·적재 없음). 확정은 사용자 말(「1, 3번으로 진행」 → `after: "enqueue"` 로 다시 plan) 또는 `enqueue` 주문일 때 에이전트 선정.
 - 「없으면 찾아와」가 있을 때만 plan 에 `--live`(옛 실시간 수집)를 붙인다.
-- 권리 기본값은 가장 엄격(KR·US 자유, 상업·변경 가능). 느슨하게는 주문에 명시가 있을 때만.
+- 권리 기본값: KR·US 시장, 상업·변경 가능. ⑧부터 한국 PD·미국 보호는 `kr_only` 로 통과(`allowKrOnly` 기본 true), CC BY-SA 는 조건부 통과(`allowShareAlike` 기본 true). 막으려면 주문에 명시(「미국에서도 쓸 수 있는 것만」 → `allowKrOnly:false`).
 
 ## S1–S4 plan (재실행 안전)
 

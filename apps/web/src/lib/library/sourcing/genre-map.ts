@@ -62,6 +62,11 @@ export function paramsForSource(source: AnySeedSource, genres: SourcingGenre[]):
 }
 
 /** 그림책 소스 — kind=picture_book 일 때만 탐색하고, 다른 kind 에서는 건너뛴다(장편 요청에 그림책이 섞이지 않게). */
+/** 기사·짧은 글 형태(curation_meta.content_type) — kind=article 일 때만, 다른 kind 에는 섞지 않는다(⑧) */
+export const ARTICLE_CONTENT_TYPES = new Set(['article', 'chapter'])
+/** 단편 요청(kind=short_story)에 함께 내는 기사형 소스 — SCP 위키 글은 단편 소설처럼 읽힌다 */
+export const SHORT_STORY_ARTICLE_SOURCES = new Set<string>(['scp_wiki'])
+
 export const PICTURE_BOOK_SOURCES = new Set<AnySeedSource>(['storyweaver', 'gdl', 'book_dash', 'bloom'])
 
 /** 그림책 소스의 기본 파라미터 — 장르 대신 대상(나이)으로 고른다. StoryWeaver genre=레벨(1–4). */
@@ -108,8 +113,8 @@ export const GENRE_KEYWORDS: Record<SourcingGenre, RegExp> = {
   fantasy: /fantas|magic|fairy|wizard|dragon|enchant/i,
   adventure: /adventure/i,
   mystery: /myster|detective/i,
-  sci_fi: /science fiction|scientific romance/i,
-  horror: /horror|ghost|gothic/i,
+  sci_fi: /science fiction|scientific romance|SCP/i,
+  horror: /horror|ghost|gothic|SCP|^Tale$/i,
   romance: /romance|love stor/i,
   humor: /humor|humour|satire|comic/i,
   fairy_tale: /fairy tale|folk/i,
@@ -118,7 +123,8 @@ export const GENRE_KEYWORDS: Record<SourcingGenre, RegExp> = {
   animal: /animal|dogs|horses|cats/i,
   historical: /historical fiction/i,
   biography: /biograph|memoir|autobiograph/i,
-  science: /science/i,
+  science: /science|data journalism/i,
   history: /history/i,
   philosophy: /philosoph/i,
+  current_affairs: /news|politic|econom|crime|disaster|sports|health|citizen media|wikinews/i,
 }

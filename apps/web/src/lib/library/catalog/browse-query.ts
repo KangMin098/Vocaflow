@@ -38,6 +38,12 @@ export async function browseSeedCatalog(
   } else if (f.owned === 'not_owned') {
     q = q.eq('imported_to_books', false).is('curation_meta->work->>owned_book_id', null)
   }
+  if (f.flag === 'kr_only') q = q.eq('curation_meta->rights->>territory', 'kr_only')
+  else if (f.flag === 'legal') q = q.eq('curation_meta->rights->>needs_legal_check', 'true')
+  else if (f.flag === 'share_alike') q = q.eq('curation_meta->rights->>share_alike', 'true')
+  else if (f.flag === 'takedown') q = q.eq('curation_meta->rights->>takedown_on_request', 'true')
+  if (f.contentType === 'book') q = q.or('curation_meta->>content_type.is.null,curation_meta->>content_type.eq.book')
+  else if (f.contentType) q = q.eq('curation_meta->>content_type', f.contentType)
   if (f.search) q = q.or(`title.ilike.%${f.search}%,author.ilike.%${f.search}%`)
 
   if (f.sort === 'title') q = q.order('title', { ascending: true })
@@ -57,7 +63,7 @@ export async function browseSeedCatalog(
 }
 
 const SUMMARY_COLUMNS =
-  'source, imported_to_books, verdict:curation_meta->rights->>verdict, owned_book_id:curation_meta->work->>owned_book_id, work_key:curation_meta->work->>key, pop:curation_meta->value->popularity->>pct'
+  'source, imported_to_books, verdict:curation_meta->rights->>verdict, owned_book_id:curation_meta->work->>owned_book_id, work_key:curation_meta->work->>key, pop:curation_meta->value->popularity->>pct, territory:curation_meta->rights->>territory, legal:curation_meta->rights->>needs_legal_check, sa:curation_meta->rights->>share_alike, takedown:curation_meta->rights->>takedown_on_request'
 const SUMMARY_PAGE = 1000
 
 /** 깔때기·행렬 요약 — 필터와 무관한 전체 그림. 평평한 열만 1,000행씩 읽어 집계한다. */

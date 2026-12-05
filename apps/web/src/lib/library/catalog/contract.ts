@@ -5,7 +5,7 @@
 // 각 단계는 자기 키 하나만 read-modify-write 한다 — 기존 키(themes·age_band·genre_norm·synopsis_ko·
 // est_cefr·est_basis·learning_value)와 다른 단계의 키를 덮지 않는다.
 
-import type { RightsAxis } from '../sourcing/rights'
+import type { RightsAxis, TerritoryStatus } from '../sourcing/rights'
 
 /** catalog enrich — 인기 수치(스크립트) + 매력·대상·주의(에이전트 드레인) */
 export interface CatalogValue {
@@ -39,6 +39,21 @@ export interface CatalogRights {
   author_death_year: number | null
   translator_death_year?: number | null
   decided_at: string
+  // ── ⑧ 2축(2026-12-05) — 없으면 옛 판정(재실행 전) ──
+  kr_status?: TerritoryStatus
+  us_status?: TerritoryStatus
+  /** kr_death_rule · origin_expired_us · license_cc · us_government_work · none */
+  basis?: string
+  /** global · kr_only(한국 PD·미국 보호/미상) — reject 면 null */
+  territory?: 'global' | 'kr_only' | null
+  /** 본국 만료 규칙(제3조 제4항)만으로 통과 — 공개 전 전문가 확인 */
+  needs_legal_check?: boolean
+  /** CC BY-SA — 개작본도 같은 라이선스 표시 */
+  share_alike?: boolean
+  /** PG 갱신 누락 근거 — 권리자 요청 시 내림 */
+  takedown_on_request?: boolean
+  /** 삽화가 사망 ≥1963·미상 → 본문만 */
+  illustrations_excluded?: boolean
 }
 
 /** catalog dedupe — 작품 키 묶음 */

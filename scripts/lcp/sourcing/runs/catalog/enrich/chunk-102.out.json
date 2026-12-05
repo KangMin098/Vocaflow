@@ -1,0 +1,690 @@
+{
+ "items": [
+  {
+   "id": "485545de-56e2-4a05-b88e-2144f6dfeb88",
+   "appeal": "침대 발치에서 자면 안 된다 — 그 아래 무언가가 잠든 사람을 끌어당긴다. 짧고 오싹한 SCP 문서.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "485b7e26-e6ca-4483-8dcc-7fd81bff31b4",
+   "appeal": "다이아몬드 도난을 조사하던 컨티넨털 옵, 저주받은 가문의 연쇄 죽음에 휘말린다. 해밋의 장편.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": [
+    "폭력",
+    "성적 내용"
+   ],
+   "known_for": [
+    {
+     "text": "대실 해밋의 장편, 1978년 미니시리즈화",
+     "url": "https://en.wikipedia.org/wiki/The_Dain_Curse"
+    }
+   ]
+  },
+  {
+   "id": "48660aaa-da33-4278-b8ab-e918be8301a2",
+   "appeal": "밤바다를 스쳐 지나가는 배들, 그 배엔 누가 타고 있을까? 세계 오컬트 연합이 얽힌 SCP 문서.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "487190fb-ad30-4ab4-a798-8e0e72466090",
+   "appeal": "무엇이든 적으면 그대로 「사실」이 되는 물건? 낙서와 그림으로 채워진 코미디 SCP 문서.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.7,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "48769d26-797d-4e07-8480-6b31353887f4",
+   "appeal": "공 하나와 두 골대로 세계를 사로잡은 축구, 규칙과 역사를 쉬운 영어로 소개한다.",
+   "audience_fit": {
+    "child": 0.6,
+    "teen": 0.6,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "487b69b6-7ca0-414b-a81d-73f88643d3c5",
+   "appeal": "기차 맞은편의 낯선 여자, 화자는 그녀의 인생을 상상으로 써 내려간다. 울프 단편 「쓰이지 않은 소설」.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "488209b1-67fb-4660-8010-fcdfe6832c8b",
+   "appeal": "산과 염기는 무엇이고 pH는 어떻게 계산할까? 화학 교재의 산·염기 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "4887554a-96a2-4f5f-8921-7ccd1157d4fd",
+   "appeal": "나이지리아 전통 격투기 담베가 상업화되고 있다. 그 공동체는 함께 갈 수 있을까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "489a5aa8-93ee-456d-a0cc-df68aee86cca",
+   "appeal": "인도 공무원 키트 로스, 티베트를 오가며 「이집트의 영광」을 둘러싼 로맨스와 모험에 빠진다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.4
+   },
+   "cautions": [
+    "낡은 표현",
+    "인종·민족 고정관념"
+   ]
+  },
+  {
+   "id": "48b24b0b-5917-4c36-85f5-05a07378684d",
+   "appeal": "학생들이 학교 텃밭을 가꿔 식량을 기른다 — 카메룬의 재생 농업 실험은 성공할까?",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "48b88a5d-a817-41df-8d14-cd35120bf748",
+   "appeal": "대공황기 몬터레이의 통조림 공장 거리, 떠돌이들이 은인 「닥」을 위해 파티를 준비한다. 스타인벡의 따뜻한 소설.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.7
+   },
+   "cautions": [
+    "성적 내용"
+   ],
+   "known_for": [
+    {
+     "text": "1982년 영화화된 스타인벡 소설",
+     "url": "https://en.wikipedia.org/wiki/Cannery_Row_(novel)"
+    }
+   ]
+  },
+  {
+   "id": "48c18517-40da-4fe4-91f1-63d8a3f241a1",
+   "appeal": "카자흐스탄 유기동물 제도 개편, 공공 안전과 동물 보호 사이 논쟁이 다시 불붙었다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "48d959c2-5a39-484e-9724-fb0f3b5d711f",
+   "appeal": "세포는 어떻게 연구하고, 원핵·진핵 세포는 무엇이 다를까? 생물학 교재 세포 장.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "48e1d8e6-483d-4964-b33a-8a0405fb2272",
+   "appeal": "기술을 만든 인간이 그 기술에 휘둘린다. 편안한 답보다 질문이 더 필요하다는 에세이.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "48eedf09-09f7-4f5a-8e05-e7ac02a8c4d7",
+   "appeal": "버려진 도시 과루르의 보석을 노리는 코난, 그러나 그곳엔 다른 자들도 있다. 하워드의 영웅 판타지.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력",
+    "낡은 표현",
+    "인종·민족 고정관념"
+   ]
+  },
+  {
+   "id": "48f96ae9-ea5c-42ab-b91a-9fe79d05a51f",
+   "appeal": "달에서 온 「광인」, 공중에 퍼지는 변칙 현상. 외계 기원의 SCP 문서.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "49108a3d-73d7-4b2e-8f2a-fa34f1c7970a",
+   "appeal": "날개 달린 소원 의자를 타고 남매가 마법의 나라로 날아간다. 블라이턴 판타지 시리즈 첫 권.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.3,
+    "adult": 0.1
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "491bd9b4-54a3-4fcb-8d10-05b1c21f8205",
+   "appeal": "「역병」을 고친다며 사람을 만지는 역병 의사, 그의 치료는 무엇인가? 가장 유명한 SCP 문서 중 하나.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.7,
+    "adult": 0.6
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "491ffd86-ee18-43e0-871b-116f24c01970",
+   "appeal": "세상의 끝에 닿은 고고학 탐사, 블랙우드 경의 기록과 함께하는 8000번대 대형 SCP 문서.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": [
+    "매우 긴 분량"
+   ]
+  },
+  {
+   "id": "494af0d9-601d-4c3a-8995-82cd1fee2099",
+   "appeal": "19세기 아라비아 사막을 낙타로 누빈 영국인 여행기의 발췌판. 독특한 고어체로 유명하다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.4
+   },
+   "cautions": [
+    "방언·고어 문체",
+    "인종·민족 고정관념"
+   ]
+  },
+  {
+   "id": "494eb77b-d1cd-4e95-9c0b-97ae18054e18",
+   "appeal": "2차 산업혁명은 왜 제국주의로 이어졌을까? 세계사 교재의 산업과 제국 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "496ee495-a3ec-4d54-856d-63a9c5342b1a",
+   "appeal": "탄자니아에서 쿠두를 쫓는 헤밍웨이의 사냥 여행 기록, 사냥과 글쓰기에 대한 생각.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.5
+   },
+   "cautions": [
+    "인종·민족 고정관념",
+    "폭력"
+   ]
+  },
+  {
+   "id": "4974f9ec-6d2c-4907-bb56-d886a5897766",
+   "appeal": "환율과 국제 수지, 왜 통화 가치는 오르내릴까? 국제금융 이론과 정책 교재.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.4
+   },
+   "cautions": [
+    "매우 긴 분량"
+   ]
+  },
+  {
+   "id": "497ceb26-9de2-4852-921a-9d0809244486",
+   "appeal": "비판하면 위험해지는 탄자니아, 목소리 없는 사람들을 위해 누가 말할까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "49ab528c-71ef-48d5-9a17-d211b2ee8791",
+   "appeal": "여성 외부 생식기의 구조와 기능을 설명하는 해부학 문서.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.4
+   },
+   "cautions": [
+    "성적 내용"
+   ]
+  },
+  {
+   "id": "49b446ba-5600-457c-8b68-7daf71a4c334",
+   "appeal": "화가이자 비평가 로저 프라이, 친구 울프가 쓴 그의 생애. 울프가 생전에 펴낸 마지막 책.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "49cb6732-5b48-4ae7-ad0b-6edb82f55059",
+   "appeal": "뜻밖의 유산을 받은 실리아와 이모, 그 돈을 어떻게 쓸까? 기독교 로맨스 단편.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.4,
+    "adult": 0.4
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "49f8ecc8-c15a-49a4-bfda-8805b5b7e833",
+   "appeal": "전기와 깨끗한 연료를 쓰지 못하는 사람은 아직 얼마나 될까? 에너지 접근 데이터 페이지.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "49fc94ab-aecc-46fb-adcb-5a667a4f8bcd",
+   "appeal": "코끼리 신 가네샤의 탄생을 기리는 10일 축제, 가네시 차투르티를 쉬운 영어로.",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.6,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "4a0afa78-00bc-487d-b15a-84048235b11e",
+   "appeal": "리버풀 FC 우승 퍼레이드에 차량이 돌진했다. 사건 보도.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.4
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "4a109acc-f05b-4e48-af1a-8ad151938019",
+   "appeal": "브래독 장군의 비운의 행군에 함께한 대니얼 모건, 등에 남은 채찍 자국의 사연. 전쟁 단편.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.4
+   },
+   "cautions": [
+    "폭력",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "4a16583a-12e6-40b1-bcdb-6d183eed8eb1",
+   "appeal": "세계 인구의 절반은 화학 비료 없이는 먹고살 수 없다? 비료와 식량의 관계를 짚는다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "4a1e9ae5-704f-462d-b23a-1b5f54c58dc6",
+   "appeal": "재단 최고 지휘부 O5 평의회 신입 안내, 그런데 정체는 여전히 수수께끼다. 1인칭 SCP 이야기.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "4a2c24ee-b3a8-4a3f-98fb-edb98baec2d0",
+   "appeal": "망치로 두드려 구조물을 시험하는 입력을 측정한 NASA 기술 공지. 전문가용 짧은 글.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "4a3121d6-89ad-4208-a6c1-e477d7e3c93c",
+   "appeal": "결혼 소식 없는 로빈과 엇갈린 사랑, 소박한 「허브 정찬」이 답이 될까? 몽고메리 단편.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "4a3286dd-9332-47ac-9156-874162d6e440",
+   "appeal": "쉬운 단어와 느린 속도로 읽어 주는 영어 뉴스, 학습자를 위한 VOA 팟캐스트 소개.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "4a3423fd-334f-4592-8c60-5e90df8e1c07",
+   "appeal": "「웃음은 즐거워」, 비틀린 광대 웃음이 전 세계 화면을 점령한다. 공포 SCP 문서.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": [
+    "폭력",
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "4a36e4a9-2394-4c9c-a62c-04869ccad21a",
+   "appeal": "「라라랜드」로 아카데미를 받은 엠마 스톤, 배우의 길을 쉬운 영어로 따라간다.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.6,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "4a5adc2b-7de8-4f4b-a1b3-5122fa68e4e5",
+   "appeal": "우간다 군 헬기가 모가디슈 공항에서 추락했다. 소말리아 분쟁 지역의 사고 보도.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.4
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "4a698000-d8de-4a4c-96b5-c1f95c76ef53",
+   "appeal": "인류학자는 어떻게 현장에서 연구할까? 고고학·민족지 연구 방법을 다룬 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "4a7cc27e-ee53-468e-9e86-e1548444fbfa",
+   "appeal": "죄의 도시, 지옥과 사후 세계가 얽힌 거대 SCP 문서. 악마가 다스리는 곳은 어떤 모습일까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "4a85f6c7-b3de-4f0e-a578-d580a87688b8",
+   "appeal": "8개월 만에 SNS 접속이 복구된 가봉, 그러나 그 대가는 무엇이었나?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "4a89852e-60c2-4663-b81c-9cc6bc6b6e7d",
+   "appeal": "세계 개발자가 쓰는 Git을 오래 관리해 온 일본 엔지니어 하마노 주니오를 소개하는 문서.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "4a9561bf-a886-4ac8-bcf0-8ee69ae695ad",
+   "appeal": "출산율과 수명을 바꾸면 21세기 인구는 어떻게 달라질까? 직접 조작해 보는 시뮬레이션 도구.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "4a95eb05-7795-410e-8147-ca4ad59de6dd",
+   "appeal": "바닷가 정원에서 놀던 여섯 아이가 평생에 걸쳐 들려주는 내면의 독백. 울프의 가장 실험적인 소설.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.5
+   },
+   "cautions": [],
+   "known_for": [
+    {
+     "text": "버지니아 울프의 대표 실험 소설",
+     "url": "https://en.wikipedia.org/wiki/The_Waves"
+    }
+   ]
+  },
+  {
+   "id": "4a97de33-4774-48b0-8a50-0cf7930c8bf9",
+   "appeal": "제1차 세계대전의 결정적 전투와 사건들을 존 버컨이 장면별로 그려 낸 역사서.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.5
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "4aa4cb32-736f-4ef9-a5e6-14f16f81a186",
+   "appeal": "아이들에게만 보이는 TV 속 광대 보블, 그는 정말 친절한 걸까? 섬뜩한 SCP 문서.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력",
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "4aacd4c1-e33c-4c3e-bc7e-4ba1ecaffc36",
+   "appeal": "미국 독립혁명기, 말괄량이 메히터블 자매가 스파이와 사랑을 만난다. 역사 로맨스.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.5,
+    "adult": 0.4
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "4ab61722-119e-47cf-ba81-8e9aa4bf63b5",
+   "appeal": "난파 후 작은 보트에 실린 네 남자, 파도 앞에서 살아남을 수 있을까? 크레인 단편을 쉬운 영어로 각색한 첫 회.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.7,
+    "adult": 0.6
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "4abbc8c0-ef0d-443b-a229-4f4b24e88686",
+   "appeal": "영국인의 시선으로 쓴 인도 대륙의 역사 파노라마. 1940년대 식민지 시대 관점이 짙다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.4
+   },
+   "cautions": [
+    "인종·민족 고정관념",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "4ac5b473-b359-4ed2-9ccd-9ce6da608ee0",
+   "appeal": "길 잃고 다친 아기 오리를 도우려는 타룰, 집에 데려왔지만… 아주 쉬운 그림책.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0
+   },
+   "cautions": []
+  },
+  {
+   "id": "4acf197c-411d-4252-9c29-03a060a6da77",
+   "appeal": "엄격한 이모와 천사 같은 쌍둥이, 그리고 피할 수 없는 「워털루」. 몽고메리의 유쾌한 단편.",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.4,
+    "adult": 0.3
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "4ad99db2-5a85-4eec-a995-bf18f1b9f154",
+   "appeal": "원인과 결과를 확인하려면 왜 무작위 대조 실험이 필요할까? 연구 방법을 쉽게 설명한다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "4ae32605-5f95-4892-a5fe-bb2903ae0fa2",
+   "appeal": "「록키」와 「람보」의 실베스터 스탤론, 무명에서 스타가 되기까지. 쉬운 영어 문서.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "4af1d58c-d0e6-44ab-9a02-2708a9d6b9b2",
+   "appeal": "유연 휘발유를 없애자 납 중독이 크게 줄었다. 많은 나라의 성공 사례를 데이터로.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "4b0eb2f9-8b5c-411c-a340-1bbb072ca350",
+   "appeal": "「미드소마」·「작은 아씨들」의 플로렌스 퓨, 그녀는 어떻게 주목받는 배우가 되었을까?",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.6,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "4b15418d-dcf7-4ac5-a7ba-3fa13539a6bc",
+   "appeal": "열일곱 살에 사랑했던 모리스가 돌아왔다. 베어는 꿈을 위해 무엇을 택할까? 몽고메리 단편.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "4b1e8227-30f9-4a96-b5b9-5ba5109b5032",
+   "appeal": "형과 싸운 디라, 그런데 형이 나무에 갇혔다! 형제의 화해를 그린 그림책.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0
+   },
+   "cautions": []
+  },
+  {
+   "id": "4b20c5ba-8788-4a84-b5fb-1246909c99b1",
+   "appeal": "플로리의 희생, 작은 소녀가 소중한 것을 내려놓는 이유는? 몽고메리 단편.",
+   "audience_fit": {
+    "child": 0.6,
+    "teen": 0.3,
+    "adult": 0.2
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "4b3125df-4c81-484f-b757-d0be80875772",
+   "appeal": "우리 몸은 음식에서 에너지를 어떻게 뽑아낼까? 해당과정과 세포 호흡을 다룬 생물학 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": []
+  }
+ ]
+}

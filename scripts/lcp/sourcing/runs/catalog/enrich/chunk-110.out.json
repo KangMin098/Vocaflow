@@ -1,0 +1,655 @@
+{
+ "items": [
+  {
+   "id": "626a943d-f979-40e4-9232-2a2529390a07",
+   "appeal": "파키스탄의 트랜스젠더 남성이 모두를 위한 모스크를 지었다. 신앙과 소속은 누구에게 허락되는가를 묻는 기사.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "626f759e-d7b2-40e6-bc3b-65b7a3b66cee",
+   "appeal": "루비콘강을 건너 로마를 바꾼 카이사르. 역사소설가 앨프리드 더건이 쓴 짧은 전기.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "629a96d2-aa6e-4100-a38e-45cffc4c2d77",
+   "appeal": "먹는 것이 뇌와 신경에 어떤 영향을 줄까. 생애 단계별 영양과 신경 건강을 다루는 간호 교과서 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.25,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "629c4b95-6fa4-4d57-9b27-ccb7c543d4e5",
+   "appeal": "146세라고 주장한 인도네시아 남성 음바 고토. 세계 최고령 논란의 주인공을 쉬운 영어로 소개.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.5,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "629e32a0-d51c-469f-88b6-19bd9a189d43",
+   "appeal": "톰과 두 누이, 어부 소년 앤디가 다시 뭉쳤다. 전쟁 중 해안에서 수상한 무언가를 발견한다.",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.4,
+    "adult": 0.1
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "62abd795-2091-44b1-9604-62605e7663ae",
+   "appeal": "유럽의 새 이민·망명 협약이 성소수자 난민의 길을 더 좁힐 수 있다. '안전한 제3국' 목록의 문제를 짚는다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "62b5cfa4-6489-4172-acbd-010ffd6e8641",
+   "appeal": "식민지 버마의 작은 마을, 영국인 클럽 안의 위선과 인종 차별. 오웰이 경찰로 일한 경험에서 나온 첫 소설.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.65
+   },
+   "cautions": [
+    "인종·민족 고정관념",
+    "낡은 표현",
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ],
+   "known_for": [
+    {
+     "text": "Wikipedia: Burmese Days",
+     "url": "https://en.wikipedia.org/wiki/Burmese_Days"
+    }
+   ]
+  },
+  {
+   "id": "62b9d294-811a-4a28-a483-a73c0e0c56ad",
+   "appeal": "음악가 장크리스토프의 일생을 그린 노벨상 작가 롤랑의 대하소설 7권, 프랑스어 원문. 파리에서 만난 우정과 안식.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.05,
+    "adult": 0.25
+   },
+   "cautions": [
+    "매우 긴 분량"
+   ]
+  },
+  {
+   "id": "62c05f9e-53ee-4a8c-930e-802228d4572f",
+   "appeal": "『39계단』의 작가가 에든버러 대학 총장 취임식에서 한 연설. 교육과 배움에 대한 그의 생각.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.15,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "62c6eac6-859f-4dc6-bbf9-825aa2fb66de",
+   "appeal": "1929년 주가 폭락이 대공황을 불렀다. 후버 대통령은 어떻게 대응했나. 미국사 교과서 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.55,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "62d324c2-06cc-474f-9994-95ae9c6d1480",
+   "appeal": "아이가 꿈속에서 영웅이 된다. 그림책 같은 문서가 꿈을 현실로 바꾸는 SCP 이야기.",
+   "audience_fit": {
+    "child": 0.25,
+    "teen": 0.6,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "62f8ac87-57ee-4d89-b41e-218f88a2b0f4",
+   "appeal": "살인자는 시간이 넘쳤고 단서를 너무 많이 남겼다. 동요 제목을 단 미스터리 소설.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.45
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "62fc60fd-7f63-4b36-96f9-c726b557a39e",
+   "appeal": "순수와 경험 사이의 이야기들. 필리스 보텀의 단편 모음으로, 개별 내용은 정보가 많지 않다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "62fd35dd-4efa-49bc-bc1f-f8fc143acebd",
+   "appeal": "꽃은 왜 피고 벌은 왜 필요할까. 식물의 생식과 수분을 다루는 생물 교과서 장.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.55,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "62fe9204-9b8f-4033-a9f8-24bef5c764b0",
+   "appeal": "『성역』 20년 뒤, 템플 드레이크가 아이를 잃은 비극 앞에 다시 선다. 소설과 희곡이 교차하는 포크너의 작품.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.15,
+    "adult": 0.5
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)",
+    "폭력",
+    "방언·고어 문체"
+   ]
+  },
+  {
+   "id": "62feff76-9aa0-4591-8e64-a56c8a3b58c8",
+   "appeal": "목사의 딸 도로시가 기억을 잃고 런던 거리에서 깨어난다. 홉 따기부터 교사까지, 오웰이 그린 밑바닥 영국.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.6
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "6306da2e-07b5-4fe4-9ad8-ff85155a68c3",
+   "appeal": "혼자서 무법자를 쫓는 사나이. 맥스 브랜드의 서부 단편 여러 편을 묶었다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.45,
+    "adult": 0.45
+   },
+   "cautions": [
+    "폭력",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "630d9a6d-0f66-40ed-88cf-b3b9094a4e0a",
+   "appeal": "니카라과 정부가 비판자의 국적을 빼앗는다. 시민권을 무기로 쓰는 권위주의 서사를 분석한다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "63229fe8-4b50-4f91-b451-56f41cb64be7",
+   "appeal": "E. J. 프랫 등 캐나다 작가와 시인을 다룬 문학 비평서. 캐나다 문학의 얼굴을 훑는다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.35
+   },
+   "cautions": []
+  },
+  {
+   "id": "6331c054-3ef2-4690-b05a-2cffb351f1d2",
+   "appeal": "루스벨트는 좋아했지만 재무장관은 충격받은 비밀 무기 계획. 스타인벡의 짧은 풍자.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "6349013e-7413-4895-9afe-17c632fa9535",
+   "appeal": "영화 「당갈」의 아역 배우였던 수하니 바트나가르. 열아홉에 세상을 떠난 그녀를 쉬운 영어로 소개.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.4,
+    "adult": 0.35
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "634c6fd3-474b-423e-8e9c-a92c768c3bb2",
+   "appeal": "'다정한 이웃 케테르'라니? 재단 최고 위험 등급인데 친근하다는 역설의 SCP 문서.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "63539a65-f4a7-44ff-9340-fcfb1ee27c3e",
+   "appeal": "사람들은 어떻게 이동하며 그게 기후에 어떤 영향을 줄까. 교통 데이터 주제 페이지.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.5,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "635ad49a-c340-4fec-8964-b095f0390789",
+   "appeal": "엔트로피가 낮았던 동안은 좋았다. 다른 차원의 빛과 외계가 얽힌 SCP 문서.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "6360cfd9-8a1f-4dfc-bfc4-aaf9c50b89ed",
+   "appeal": "미완성 악보를 본 사람은 자기 피로 그것을 완성하려 한다. 초기 SCP의 대표적 인지 위해 문서.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "6372405c-2de8-4f97-9f21-b0e5be1887f6",
+   "appeal": "생물 집단은 어떻게 변할까. 진화의 원리와 증거를 다루는 생물 교과서 장.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "6392ea09-f8f7-4fde-8b7f-681a97ca2083",
+   "appeal": "1976년 졸업반에게 무슨 일이 있었나. 학교를 배경으로 한 SCP 공포 이야기.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.45
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "639603a5-ec6b-4fa9-8d11-6fee5d6c686a",
+   "appeal": "망명한 미얀마 기자는 왜 계속 보도하는가. 시민의 목소리를 전하는 언론인의 이야기.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "63ae95fa-f0c2-4e47-993b-3a19e6ade132",
+   "appeal": "의도대로 작동 중. 하지만 그 의도가 무엇이었는지가 문제다. 건물과 세계 종말이 얽힌 SCP 공포.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.55,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "63c4f005-6ea7-4213-be79-7c9e3ecf4894",
+   "appeal": "독자들이 보낸 영어 글을 첨삭하며 자주 틀리는 문법을 짚어 주는 짧은 영상 수업.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.55,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "63dead56-6374-4ea4-a908-614b960e5b0c",
+   "appeal": "바다 모험을 원한 소녀가 소년으로 변장하고 배에 오른다. 탐험가 이베르빌을 사랑한 그녀의 이야기.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.5,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "63e4bbb7-05c9-41e3-8824-e297b36a2ff8",
+   "appeal": "무희에서 비잔티움 황후가 된 테오도라. 유스티니아누스의 아내를 그린 역사 모험 소설.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.55
+   },
+   "cautions": [
+    "성적 내용",
+    "폭력"
+   ]
+  },
+  {
+   "id": "64152fb8-86b6-403b-80f2-20a611f359d7",
+   "appeal": "과거를 바꾸는 원환 모양의 인공물. 대체 역사를 다루는 SCP 문서.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.55,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "643b2143-2772-42a8-ab9a-a56bf090e213",
+   "appeal": "국제정치경제는 어떻게 시작됐을까. 자유주의 경제 질서의 등장을 다루는 정치학 교과서 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "644ee5ae-d209-4ee6-b0fc-136c7133fc02",
+   "appeal": "부동산 리얼리티 쇼로 알려진 파라 브리타니를 쉬운 영어로 소개하는 짧은 문서.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.3,
+    "adult": 0.25
+   },
+   "cautions": []
+  },
+  {
+   "id": "64569d7f-b327-4f4e-9cb6-61c04a17da50",
+   "appeal": "'여기엔 남자애가 없어!' 옆집에 숨어 지내는 소년의 비밀을 아이들이 알게 된다. 블라이턴의 모험.",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.25,
+    "adult": 0.05
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "6457552f-9d1d-4469-bd02-80fa53c6158a",
+   "appeal": "반전을 외치는 후보를 지지하려던 러시아 틱톡커들. 푸틴의 선거는 그 길을 막았다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "6461369b-e25a-4e18-9f33-2007fec07800",
+   "appeal": "브라질 좌파는 메타를 길들일 수 있을까. 빅테크 책임을 요구하는 운동을 분석한다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "6463d594-f5b5-4e39-9b54-5305bbb80d33",
+   "appeal": "느린 속도와 제한된 어휘로 읽는 VOA 학습 영어 팟캐스트 한 회. 듣기 연습용 대본이다.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.55,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "646da408-b1a8-4b6e-8617-611cafc16f5f",
+   "appeal": "중국 부모들이 성인 자녀를 '인터넷 중독' 시설에 가둔다. 통제는 어디까지 허용되는가.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "647d0229-6f23-4b25-aad0-7dfda1d9623c",
+   "appeal": "동전을 넣으면 다른 차원에서 무엇이든 나오는 자판기. 무엇을 누를지 고민하게 되는 SCP 문서.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.65,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "64824717-ee09-40b7-85a4-5112499089ac",
+   "appeal": "한 학기를 돌아보며 성찰하는 글 쓰기. 글쓰기 교과서의 마지막 성찰 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "648e757c-e736-43b5-83ea-7cc6b4f2b666",
+   "appeal": "민주주의와 철학, 올림픽을 낳은 고대 그리스를 쉬운 영어로 훑는다.",
+   "audience_fit": {
+    "child": 0.35,
+    "teen": 0.55,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "649b93d9-636d-4757-a2c0-340708d230d2",
+   "appeal": "AI 챗봇은 당신의 권리를 설명해 준다. 하지만 실제로 정의를 찾아 줄 수 있을까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "64aaadb4-b97e-4fb6-be41-05407fe0c37d",
+   "appeal": "수줍은 청년 폴이 사랑을 고백하지 못한다. 『황금 길』에 고쳐 실린 몽고메리의 단편 원형.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.4,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "64f43c6a-e1a2-4cbf-abf6-7c363e1a316c",
+   "appeal": "열은 어떻게 재고 반응의 에너지는 어떻게 따질까. 열역학 기초와 엔탈피를 다루는 화학 교과서 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "650399a1-1546-458b-8b69-6a53abc7ce7f",
+   "appeal": "베이비붐은 가족과 인구를 어떻게 바꿨나. 일곱 개 차트로 읽는 출산의 역사.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "65087125-c369-4904-9ce7-b54f5f4d92f1",
+   "appeal": "2022년 유엔 세계 인구 전망의 핵심 다섯 가지. 인구는 언제 정점을 찍을까.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "650fb0e9-5297-4e61-be03-0954d8a648e4",
+   "appeal": "네팔 라나 타루 여성들이 일상 속에서 공동체를 지키는 방식. 드러나지 않는 역할을 짚는다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "651300c0-beee-4e16-8de1-5b7dcd851d00",
+   "appeal": "영화 「러스트」 촬영장에서 알렉 볼드윈이 쏜 소품 총에 촬영감독이 숨졌다. 사건 기사.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력",
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "652d6da0-e614-4125-aabe-d4e493d3c65b",
+   "appeal": "외로운 노모가 아들에게 편지를 보내지만 아들은 너무 바쁘다. 가족을 돌아보게 하는 몽고메리 단편.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "65454803-580e-4918-8435-be2cb1c5ae86",
+   "appeal": "걸프 국가의 이주 노동자들은 도시를 지으러 왔지, 거기 묻히러 온 게 아니다. 전쟁 속 노동자의 목소리.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.55
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "654be7d7-2c6c-4899-99fe-e627f4de32a5",
+   "appeal": "역대급 강풍에 베이징이 수백만 명에게 실내에 머물라고 권고했다. 기상 기사.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.35,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "654debae-8ac3-4cf8-b9e0-f97f5afbb8f3",
+   "appeal": "급류를 다루는 잘생긴 나무꾼과 캐나다 숲속의 사랑. 1920년대 북쪽 숲 모험 로맨스.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.4,
+    "adult": 0.4
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "65653cb3-c4d8-4277-930b-a55aebdf4f2c",
+   "appeal": "최초의 고정익 비행기를 만든 라이트 형제 이야기를 느린 영어 팟캐스트로 듣는다.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.6,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "657a5c2d-0900-41a2-9265-7e9afa1d50b9",
+   "appeal": "실버벤드를 배경으로 한 그린스테드의 짧은 이야기. 내용 정보는 적지만 서부 변경의 전설풍 단편으로 보인다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.3,
+    "adult": 0.35
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "657bec85-c963-4672-9e1f-fa91ce3591a0",
+   "appeal": "우리 사회는 어떻게 늙어 가며 노인은 어떤 도전을 맞는가. 노화를 다루는 사회학 교과서 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "657c8579-4376-49d9-8a65-0cade245c682",
+   "appeal": "젊은 시인이 베를린과 파리의 밤을 떠돈다. 클라우스 만의 바이마르 시대 소설, 독일어 원문.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.05,
+    "adult": 0.25
+   },
+   "cautions": [
+    "성적 내용"
+   ]
+  },
+  {
+   "id": "658193bd-9979-464f-83f9-f73d1da74e56",
+   "appeal": "뉴욕 양키스 선수들이 이제 수염을 기를 수 있다. 오랜 규칙이 바뀐 이야기를 쉬운 영어로.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "65a8d9c3-0490-4ab4-b3fb-01dda166d274",
+   "appeal": "브라질 전 영부인 미셸 보우소나루는 기독교 보수주의로 극우의 젠더 모순을 드러낸다. 정치 분석 기사.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.25,
+    "adult": 0.5
+   },
+   "cautions": []
+  }
+ ]
+}

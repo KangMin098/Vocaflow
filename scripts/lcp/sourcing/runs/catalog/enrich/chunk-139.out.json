@@ -1,0 +1,643 @@
+{
+ "items": [
+  {
+   "id": "c2994627-6864-4cfb-b26d-faec5eae5b3e",
+   "appeal": "해면부터 편형동물까지 — 동물계는 어떤 특징으로 나뉠까?",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.55,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "c2999604-acee-46b7-be3f-4787a1be1dee",
+   "appeal": "룩셈부르크 총리가 코로나로 입원했다는 짧은 뉴스.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.25,
+    "adult": 0.35
+   },
+   "cautions": []
+  },
+  {
+   "id": "c2aaa7eb-b0b6-470c-87d5-ffc3b58dd969",
+   "appeal": "사하라 이남 아프리카의 농업 생산성이 이번 세기 가장 중요한 문제인 이유.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "c2addfe6-75ae-4055-ac67-8d184b7a3e5f",
+   "appeal": "빈곤 감소는 시장 덕분만이 아니다 — 공공 지출과 제도의 역할.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "c2b592fc-2148-4502-a44a-b24c0d962c75",
+   "appeal": "글로벌 보이스가 1월에 조명하는 독립 언론 — 기획 소개와 후원 안내.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.15,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "c2e87f7d-d0bb-4b1d-9648-d83315d624ed",
+   "appeal": "7000번대 대표 SCP — 모든 것을 잃은 '패배자'의 이야기.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.55
+   },
+   "cautions": [
+    "폭력",
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "c2fffb89-df42-46d8-ba6d-71cbbb602b13",
+   "appeal": "어떤 나라는 부유해지고 어떤 나라는 가난에 머문다 — 경제 성장은 왜 중요할까.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "c314b5cb-c699-48fc-a2ae-0a22944f4744",
+   "appeal": "싱가포르에서 평화 시위는 왜 허가제일까 — 표현의 자유를 둘러싼 질문.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "c323ba78-72e5-479b-83de-24b8ab7a38c6",
+   "appeal": "세 번 지워진 사람들 — 아시리아 원주민 여성과 잊힌 학살.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.55
+   },
+   "cautions": [
+    "폭력",
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "c3286550-6ee7-44a6-ad0a-c474822a0e70",
+   "appeal": "16세 소년이 렉서스를 훔친 혐의로 체포됐다 — 영국 지역 사건 뉴스.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.35,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "c33a1815-dba5-4216-b238-608142baf7b5",
+   "appeal": "천재 음악가 장 크리스토프의 대하소설 영어판 — 사랑과 우정 편.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.15,
+    "adult": 0.4
+   },
+   "cautions": [
+    "매우 긴 분량"
+   ]
+  },
+  {
+   "id": "c35c238d-7a51-4175-9228-3beec469e9d2",
+   "appeal": "다큐 제작자에서 30대 상원의원이 된 존 오소프의 짧은 프로필.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.25,
+    "adult": 0.35
+   },
+   "cautions": []
+  },
+  {
+   "id": "c37a14d3-fd58-42dc-8c3f-9c11478b265c",
+   "appeal": "모든 동물이 인정 도장을 찍어 준다? 8000번대 SCP '승인의 물개'.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.55,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "c38539b9-ea04-4a42-9921-d3d8dd6da31a",
+   "appeal": "지각한 학생을 매질한 교장과 교사가 체포됐다 — 나이지리아 학교 체벌 사건.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.45
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "c3857980-5795-4fad-9048-5899dee6045b",
+   "appeal": "달빛 아래 섬의 그림자 — 하워드의 코난 판타지 단편.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.55,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력",
+    "성적 내용"
+   ]
+  },
+  {
+   "id": "c39ff66d-1192-4d8d-8042-0a22f8ba62d7",
+   "appeal": "아버지 농장으로 향하는 선상 의사 앞에 금 해골 살인이 이어진다 — 아시아 배경 미스터리.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력",
+    "인종·민족 고정관념"
+   ]
+  },
+  {
+   "id": "c3a1ee32-da54-473b-aaba-0a3c4cfd2208",
+   "appeal": "캐나다 개척민의 아들 도널드의 서툰 구혼 — 몽고메리의 짧은 로맨스.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.4,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "c3a682f4-6acb-4664-a71e-a096b2ebd9c3",
+   "appeal": "진짜 생쥐와 컴퓨터 마우스가 만났다 — 그때 고양이가 나타난다!",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "c3ab5751-f876-44c3-aaea-c1932cb1df68",
+   "appeal": "파리 식당 접시닦이와 런던 부랑자 생활 — 오웰이 직접 겪은 가난의 밑바닥.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.75
+   },
+   "cautions": [
+    "낡은 표현",
+    "인종·민족 고정관념"
+   ],
+   "known_for": [
+    {
+     "text": "『파리와 런던의 밑바닥 생활』",
+     "url": "https://en.wikipedia.org/wiki/Down_and_Out_in_Paris_and_London"
+    }
+   ]
+  },
+  {
+   "id": "c3c1dbc1-1100-44f7-97fe-3ca43889863e",
+   "appeal": "컴퓨터는 어떻게 입력을 받아 처리하고 저장할까 — 쉬운 영어 기초 문서.",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.45,
+    "adult": 0.25
+   },
+   "cautions": []
+  },
+  {
+   "id": "c3ca15f1-44fc-47dc-ad3b-736dcd290de5",
+   "appeal": "강에 사람의 권리를 줄 수 있을까? 인도 대법원이 갠지스·야무나강의 법인격을 뒤집었다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "c3e89ec1-89da-4131-83ef-f4be479caaea",
+   "appeal": "의식(儀式)이 살아 있는 동물과 건물에 얽힌 SCP — djkaktus의 문서.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "c3eb339b-5336-4c5b-874e-7f923e159f72",
+   "appeal": "책은 얼마나 많이 쓰이고 읽혔을까? 수 세기의 책 생산을 데이터로.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.55,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "c3fbed25-456f-47c8-b46a-af852ebc2d33",
+   "appeal": "민주적 권리는 늘었지만 나라마다 크게 다르다 — 민주주의 데이터 분석.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "c40d4761-6dc0-42d6-9652-3e91a20b6576",
+   "appeal": "증명은 어떻게 쓰는가 — 계산을 넘어 정리를 증명하는 법을 가르치는 수학 교재.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.45
+   },
+   "cautions": [
+    "매우 긴 분량"
+   ]
+  },
+  {
+   "id": "c41259f6-a001-4de0-8760-63349ea408bb",
+   "appeal": "우주정거장으로 떠나는 Crew-13 임무 — 알아야 할 것 정리.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.45,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "c42d76eb-8aaf-4183-b927-ed43507ee587",
+   "appeal": "독초 정원을 기르는 라파치니 박사와 그의 아름다운 딸 — 호손 단편 1부를 쉬운 영어로.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.65,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "c4408d61-30e0-49cc-b779-7ddc26323734",
+   "appeal": "꿈에서 본 살인이 현실이 된다? 피터 윔지 경의 단편 추리.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "c484f649-5ea8-4270-b070-4eee72f21733",
+   "appeal": "아름다운 새들은 왕관이 있다 — 그걸 본 소년은 무엇을 할까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "c48bf774-6c9a-4e09-8b43-237451e8c3ea",
+   "appeal": "에어컨은 온실가스의 3%를 낸다 — 2050년 수요가 세 배가 되면?",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "c48e4f16-20b7-4aa2-988c-3c93b21b85ed",
+   "appeal": "베네수엘라 지진 뒤 아이들이 겪는 트라우마·피란·굶주림.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.55
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "c4a76339-51a4-4fc8-beb3-2946722737e6",
+   "appeal": "djkaktus의 SCP-001 세 번째 제안 — 액션과 거대한 서사.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "c4a83f7e-3fb0-4afb-8862-aae917142b0a",
+   "appeal": "장 크리스토프 대하소설 3권 『청년기』 — 프랑스어 원문.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.3
+   },
+   "cautions": [
+    "매우 긴 분량"
+   ]
+  },
+  {
+   "id": "c4c4bcdb-6c74-4f18-8d4d-44dd9d98a5cd",
+   "appeal": "매년 5월 28일이면 예약되는 테이블 — 존 윈덤의 짧은 사랑 이야기.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "c4c6e8f6-3f3e-43da-a929-3acebc976b7a",
+   "appeal": "레이 커밍스의 짧은 미스터리 단편(줄거리 정보 없음).",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.35
+   },
+   "cautions": []
+  },
+  {
+   "id": "c4db854c-d6d7-48aa-8bd7-3f682eec0f19",
+   "appeal": "외출하고 싶은 꼬마 사니, 예뻐 보이려면 어떻게 해야 할까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "c4e6e86f-b98c-4dea-9840-61e1e009c948",
+   "appeal": "컴퓨터 과학은 무엇을 하는 학문이고 어디에 쓰일까 — 입문 첫 장.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.55,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "c4f36bb7-7073-446d-ac2c-e2bcf3fe7027",
+   "appeal": "표본으로 모평균을 얼마나 믿을 수 있을까 — 신뢰구간을 다룬 통계 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "c4fb8c21-d053-47ac-99e1-d5c29225baf2",
+   "appeal": "기대수명 70세는 모두 70세에 죽는다는 뜻일까? 기대수명의 진짜 의미.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.6,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "c5119bae-045c-4aaf-8a7b-a6b53de74194",
+   "appeal": "중년의 윈슬로 부부가 맞이한 삶의 전환점 — 일관성이라는 보석.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "c54a8eb2-fc18-4707-9e51-9b7cd4492aaa",
+   "appeal": "뉴스에 자주 나오는 단어 'unanimous' — 짧은 어휘 레슨.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.55,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "c57e4cfa-05c7-4299-a45f-1c52d2031123",
+   "appeal": "트럼프 측이 대법원에 틱톡 금지를 멈춰 달라고 요청했다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.5,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "c59b8749-04e1-4b03-96d7-1fabf536cfb4",
+   "appeal": "『성난 화성』의 후속 — 붉은 행성으로 다시 떠나는 아이들의 SF.",
+   "audience_fit": {
+    "child": 0.45,
+    "teen": 0.5,
+    "adult": 0.25
+   },
+   "cautions": []
+  },
+  {
+   "id": "c5b01476-fdcc-4ebb-8a53-0729d9e5bffb",
+   "appeal": "원어민처럼 말하려면? 끊어 읽기와 소리 연결을 연습하는 발음 레슨.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.6,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "c5b984a1-eb64-44f7-96f7-1b838f981ba9",
+   "appeal": "바로니아 왕자 폴의 아버지가 빌린 성 — 달의 성에 숨은 비밀, 시크릿 시리즈 5권.",
+   "audience_fit": {
+    "child": 0.7,
+    "teen": 0.35,
+    "adult": 0.1
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "c5bb569f-7d4b-4c78-a719-f43feb1b1450",
+   "appeal": "스코틀랜드 신학자 마커스 도즈의 설교 모음.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.05,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "c5c7897d-4c71-4e6c-8673-873baeb6eb8b",
+   "appeal": "매사추세츠 공항에서 개인 제트기에 항의한 환경 시위대 20여 명이 체포됐다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "c5dd81e4-e66c-45e7-a7bd-74dd6b8221db",
+   "appeal": "Our World in Data의 데이터를 내려받고 재사용하기 쉬워진 새 기능 안내.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.15,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "c5ddb86d-c593-431a-8d5d-23ee4294b5d8",
+   "appeal": "왜 표본 평균은 정규분포를 따를까 — 중심극한정리를 다룬 통계 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "c5eee243-76a5-47ef-881b-94c627640ce0",
+   "appeal": "사업가에서 대통령으로 — 도널드 트럼프의 생애를 쉬운 영어로.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.45,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "c5f1985a-4fe5-4808-bee1-411a3f885c46",
+   "appeal": "계약직에서 NASA 공무원이 된 크리스티 포스터의 이야기.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "c5f7a9a3-ea85-4107-984c-69a072daffa2",
+   "appeal": "뉴스에 자주 나오는 단어 'illusion' — 짧은 어휘 레슨.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.55,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "c5ffaf55-127a-4d95-82fd-2ab429d8665f",
+   "appeal": "9·11 이후 테러와의 전쟁, 그리고 새 세기의 오래된 문제들.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "c60801dc-0d72-4c7d-939b-9fa027801162",
+   "appeal": "처음으로 비행기를 띄운 형제 이야기를 담은 영어 학습 팟캐스트 대본.",
+   "audience_fit": {
+    "child": 0.25,
+    "teen": 0.55,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "c6106215-ecb0-4b6a-80c3-93b366a48be1",
+   "appeal": "세계 몇 명이 기본적인 손 씻을 곳조차 없을까? 위생 데이터.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.5,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "c614a227-9608-4a47-b54b-8586f8ea8c02",
+   "appeal": "크고 작은 모든 생물 — 동물과 소리가 얽힌 6000번대 SCP.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "c6270911-5520-4bd5-83cf-779597ae5aa5",
+   "appeal": "여름 내내 행복할 줄 알았던 리넷 — 그녀를 기다린 '푸른 파멸'.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "c639814d-2b48-4a7b-8bf8-d962dfb6ec27",
+   "appeal": "인간은 동물과 어떻게 살아왔나 — 사냥·목축·상징을 다룬 인류학 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "c65fadb4-cf0d-438f-b1dd-fe8f2396ea50",
+   "appeal": "가는 곳마다 둥지를 지을 수 없는 새 — 특별한 둥지를 찾아서.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "c675ea98-cf9d-4d26-987a-277a9985e4db",
+   "appeal": "평범한 하루의 의미를 묻는 20세기 초 종교 에세이 모음.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.05,
+    "adult": 0.35
+   },
+   "cautions": []
+  }
+ ]
+}

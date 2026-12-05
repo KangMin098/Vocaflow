@@ -1,0 +1,662 @@
+{
+ "items": [
+  {
+   "id": "ed6ff15d-fcd7-4cf7-a82b-ab0d138cefcd",
+   "appeal": "연방과 주는 권력을 어떻게 나눌까. 미국 연방주의를 다룬 정부 교과서 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "ed83b417-8ea2-4a53-9789-b4a8482dd83d",
+   "appeal": "작가를 꿈꾸는 에밀리가 학교에 가려면 소설 쓰기를 포기하라는 조건을 받는다. 에밀리 2편.",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.65,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "ed93e1bc-bfc8-4cca-9648-5743cf7faf60",
+   "appeal": "NASA 글렌 연구소는 기류와 소리를 어떤 장비로 잴까. 계측 장비 소개.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.35,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "ed95ae29-49e6-4798-8cc4-b61e35bbc6db",
+   "appeal": "비밀경호국 지미와 애리조나 레인저 지미, 두 지미가 총으로 악당을 막는다. 펄프 웨스턴.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.45,
+    "adult": 0.35
+   },
+   "cautions": [
+    "폭력",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "edaaaecf-aeb7-4376-9c53-3d1f428178a2",
+   "appeal": "G7 재무 수장들이 공급망 다변화를 연말까지 실행하겠다고 약속했다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "edb23372-dc6b-4336-98fd-1dcf4776ab02",
+   "appeal": "중국 허난성 홍수로 25명이 숨졌다. 재해 현장을 전한 기사.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "edc3941a-9610-438e-815a-fbb79b20e0e6",
+   "appeal": "『빨간 머리 앤』 작가가 쓴 10대 소녀에 대한 에세이. 몽고메리가 본 사춘기.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.55,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "eddc1eb4-23c2-43a8-bba9-a8609e2bf9d8",
+   "appeal": "계절마다 물이 움직이면 지구의 무게중심도 움직인다. NASA가 그걸 잰 방법.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.6,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "eded63d1-53c1-4aca-947d-338b63e38e04",
+   "appeal": "영양은 심혈관 건강에 어떤 영향을 줄까. 간호사를 위한 영양 교과서 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "ededd582-4a18-4f57-b747-25ab7a239dff",
+   "appeal": "1만 2천 년 전 사람들은 어떻게 모여 살았나. 괴베클리테페 전시가 베를린에서 열렸다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.5,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "ee156c7e-dbab-4465-ba70-1038121b4ad0",
+   "appeal": "부유한 나라의 아동 사망은 몇십 년 새 절반 넘게 줄었다. 왜 이 진보는 잘 들리지 않을까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "ee2d6cd8-66e8-481e-9e20-0792e960107e",
+   "appeal": "세계 절반이 온라인이지만 인터넷은 아직 젊다. 인터넷 보급을 데이터로 본다.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.65,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "ee40cd44-cc5f-4ed3-bc7f-e9d1f2754c7f",
+   "appeal": "캐나다 유머 작가 리콕의 잡문 모음. 일상을 비트는 짧은 웃음들.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.55
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "ee4aca30-e784-45ed-a27f-0fc7700a1f31",
+   "appeal": "세포는 어떻게 나뉘고 암은 왜 생기나. 세포 주기를 다룬 생물 교과서 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.55,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "ee5134fe-cb98-49cb-9437-283ace121fa6",
+   "appeal": "어머니가 살던 집에서 딸이 찾는 기억. 몽고메리 단편.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.45,
+    "adult": 0.45
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "ee62dd98-41a0-4ff5-948d-7c1ba58fba9c",
+   "appeal": "별자리가 보내는 신호를 해독하면 안 된다. 다섯 번째 교회와 얽힌 인지 위해 SCP.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "ee904c87-35ae-4b4b-8389-724a834e404b",
+   "appeal": "곡예비행사 롭 홀랜드가 실험 항공기 추락으로 숨졌다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.4,
+    "adult": 0.45
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "ee9111f4-b46d-4c7d-83df-39c565c4b270",
+   "appeal": "예방 가능한 병으로 날마다 1,320명의 아이가 죽는다. 말라리아와 그 진전, 그리고 기여 방법.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.65
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "ee990c38-285d-4d38-9b91-f1a760520f9f",
+   "appeal": "가족 단체 사진을 찍으려는데 빠진 한 사람이 마음에 걸린다. 몽고메리 단편.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.45,
+    "adult": 0.45
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "eeab4e49-7587-47eb-9408-d04149b82e67",
+   "appeal": "이미 세상을 떠난 여인이 남은 사람들을 여전히 움직인다. 톰슨의 소설.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.25,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "eeb68d94-3c9a-411a-931e-d0405e327cc7",
+   "appeal": "뉴런은 어떻게 신호를 주고받을까. 신경계를 다룬 생물 교과서 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.55,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "eecf6324-0214-4cd7-83c9-3853fbfc7152",
+   "appeal": "인도 인구 증가는 멈출 것이다. 아이 수는 이미 정점을 지났다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "eed3871b-dea4-4e2e-8942-eed4ca98ecef",
+   "appeal": "땅속 트롤에게 먹이를 줘야 하는 재단. SCP-8999.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "eee68eae-0390-4f49-b5f1-3620305d264c",
+   "appeal": "사업 기회는 어떻게 알아보고 조사할까. 창업 교과서 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "eee8d62e-b604-49d7-b9e1-036c081ed32c",
+   "appeal": "1929년 작 실비아 톰슨의 소설. 전차 바퀴처럼 굴러가는 인물들의 삶.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.4
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "eeeb282e-8f78-4265-9157-8e56d84b46ee",
+   "appeal": "건강하게 나이 들려면 운동 계획부터. 쉬운 영어 건강 기사.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.45,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "eef9c13a-afb2-4721-bec2-54cd989ed4a4",
+   "appeal": "캐나다 서부를 일군 스코틀랜드 이주민의 역사.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.35
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "eefdb437-c062-4b3d-b200-a494e6914d95",
+   "appeal": "대부분의 나라에서 민주주의는 최근 일이다. 독재는 먼 기억이 아니다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "ef03ff05-162d-448e-ab81-eaaa2c933d1f",
+   "appeal": "인도 힌디어 로맨스 드라마 「카이세 무제 툼 밀 가예」를 소개하는 문서.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.3,
+    "adult": 0.35
+   },
+   "cautions": []
+  },
+  {
+   "id": "ef3d5991-c5bb-4660-a002-32c644db03fc",
+   "appeal": "소년들이 자기 잘못을 휠러 삼촌에게 떠넘긴다. 몽고메리의 교훈 단편.",
+   "audience_fit": {
+    "child": 0.35,
+    "teen": 0.35,
+    "adult": 0.3
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "ef425e54-2095-4538-b613-4d995e45159f",
+   "appeal": "단세포 기생충, 기생충, 균류 — 몸속 불청객들. 미생물학 교과서 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "ef5d7f0b-b124-4c8a-a55b-20295f9f0016",
+   "appeal": "가스등 불빛 속에서만 보이는 칼. 빅토리아풍 클리셰를 비튼 메타 SCP.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.55,
+    "adult": 0.55
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "ef5eae94-334c-4f0b-812c-5e47629790a6",
+   "appeal": "도구와 뇌, 호모속은 어떻게 등장했나. 인류의 진화를 다룬 인류학 교과서 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "ef8467c0-cc6a-47e1-86eb-8c9adfb0c2a9",
+   "appeal": "청교도 솔로몬 케인이 별 아래 해골들의 정체를 쫓는다. 하워드의 단편.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.45
+   },
+   "cautions": [
+    "폭력",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "ef88e72c-4840-4554-9799-059593defa3e",
+   "appeal": "코로나 봉쇄 강도 지수는 어떻게 계산할까. 아홉 지표 해설.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "ef942cf0-1790-432c-a521-b0aff71d4352",
+   "appeal": "날마다 수억 마리 동물이 고기가 된다. 숫자로 보는 도축.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.6
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "efa977cd-8896-42dc-a459-28a3fad7ebeb",
+   "appeal": "비글스는 어린 시절 인도에서 어떤 모험을 했을까. 단편 열세 편.",
+   "audience_fit": {
+    "child": 0.6,
+    "teen": 0.45,
+    "adult": 0.25
+   },
+   "cautions": [
+    "낡은 표현",
+    "인종·민족 고정관념"
+   ]
+  },
+  {
+   "id": "efadeeb8-11c2-4d67-b00b-c014d7e46b50",
+   "appeal": "천국에서 만들어졌다는 그것. 음울한 '부서진 신' 세계관의 SCP-5555.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.55
+   },
+   "cautions": [
+    "폭력",
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "efae84e8-96ce-4ecf-9407-d94387d5326b",
+   "appeal": "브라질 선거에서 빅테크의 투명성 정책은 '거버넌스 세탁'이라는 전문가의 지적.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "efb782fa-b10e-4476-a535-6df4f9d58b9e",
+   "appeal": "재무 세계 속 회계, 학부·MBA 수준의 재무회계 교과서.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.55
+   },
+   "cautions": [
+    "매우 긴 분량"
+   ]
+  },
+  {
+   "id": "efbd27fe-3c1e-4dc2-874c-07c1d16befb3",
+   "appeal": "다섯 친구가 캠핑을 갔다가 밤마다 나타나는 '유령 기차'의 소문을 쫓는다. 페이머스 파이브 7편.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.35,
+    "adult": 0.15
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "efbe1eb8-039b-4cbc-8e3e-ab4a4fbd8b13",
+   "appeal": "화석연료는 번영을 가져왔지만 기후를 바꿨다. 그 사용 역사를 데이터로.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.55,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "efcf6abe-373f-4421-af28-7cd85e47ce2e",
+   "appeal": "원주민 권리에 대한 미디어 서사, 누구의 이야기가 들리는가. 온라인 행사 안내.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "efd51f26-05f5-4d02-97f5-9299b448fbee",
+   "appeal": "배우에서 대통령으로, 냉전 말 미국을 이끈 로널드 레이건.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.6,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "efde3ea8-0d4d-4bae-b9d3-17134814ff8c",
+   "appeal": "공포의 카니발, 음악을 들은 사람은 그 안으로 끌려간다. 클레프 박사의 SCP.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.65,
+    "adult": 0.55
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "efe823aa-c491-45b2-9ebf-f270cbe0a8bc",
+   "appeal": "돼지 탈을 쓴 살인마 HOGSLICE. 공포 영화 클리셰를 그대로 옮긴 SCP.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "efedeca6-761a-4b73-b766-f8561f60e501",
+   "appeal": "\"활력이 넘친다\" — 크리스 힙킨스가 아던의 뒤를 이어 뉴질랜드 총리가 됐다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.45,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "eff33b41-7176-4df0-8d1b-17d007257c39",
+   "appeal": "죽음의 ABC 연작 중 'Æ'. 하늘의 차량과 공간이 얽힌 SCP.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "eff50fae-aff9-4db1-ab62-e35cbaecffd5",
+   "appeal": "20세기 초 미국 진보주의 운동은 무엇을 바꾸려 했나. 미국사 교과서 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "effcda96-3697-4877-a54d-b772832874a6",
+   "appeal": "숲은 어디에 얼마나 있고 얼마나 사라지고 있을까.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.55,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "effd9814-1a20-440b-95a9-9c70a931c247",
+   "appeal": "버몬트 산속에서 오는 편지, 별에서 온 존재들의 속삭임. 러브크래프트 중편.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": [
+    "방언·고어 문체"
+   ]
+  },
+  {
+   "id": "f00a9202-b23f-4dc1-a158-184276f07aa2",
+   "appeal": "부모님이 없는 사이 다섯 친구 집에 도둑이 든다. 페이머스 파이브 9편.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.35,
+    "adult": 0.15
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "f03d441f-d23b-48a0-9caf-e588944dc158",
+   "appeal": "고대 그리스와 헬레니즘 세계. 지중해 사람들을 다룬 세계사 교과서 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.55,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "f03e3938-d002-4c13-960e-9495c62ed982",
+   "appeal": "미국과 이란이 오만에서 핵 협상 첫 회담을 열었다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "f05a0d9f-0fba-4d17-a8bd-b59320e1ba55",
+   "appeal": "다운증후군 아이들이 게임으로 인터넷 안전을 배운다. 보스니아의 시도.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.4,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "f05eb2af-e575-427c-bcea-7bbd14423d4b",
+   "appeal": "아이티 대표팀 '그레나디어'가 2026 월드컵에서 위기의 나라에 기쁨을 안긴다.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.55,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "f0752b7a-27e5-4fb7-b8d9-58a0b8820e85",
+   "appeal": "부패는 나라마다 얼마나 다르고 줄고 있을까. 데이터로 본다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "f078f681-0c5f-48bc-8dbc-c77db4ecda86",
+   "appeal": "백만장자의 청혼, 대타 기자 등 1907~08년 몽고메리 단편 모음.",
+   "audience_fit": {
+    "child": 0.25,
+    "teen": 0.5,
+    "adult": 0.45
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "f084d631-4e1a-4f19-a87d-0b55e46c3c01",
+   "appeal": "태양을 쏘는 발사기라고? 말도 안 되는 농담 SCP.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.6,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "f0887172-8d08-4456-a31c-112fdf0ebf4c",
+   "appeal": "보브시 쌍둥이가 스프루스 호수 캠프에서 여름 마지막 방학을 보낸다.",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.2,
+    "adult": 0.05
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  }
+ ]
+}

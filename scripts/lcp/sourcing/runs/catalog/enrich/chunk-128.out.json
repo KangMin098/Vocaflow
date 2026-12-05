@@ -1,0 +1,670 @@
+{
+ "items": [
+  {
+   "id": "a07dfa24-b1e1-450f-a765-bb6de37d0a0c",
+   "appeal": "영양 상태를 어떻게 평가하고 분석할까? 간호사를 위한 영양학 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "a07fef08-dd41-446f-be30-f63ebbf763cd",
+   "appeal": "방글라데시에서 힌두교도가 린치당한 뒤 뉴델리에서 시위가 일어났다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력",
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "a09bf282-632d-4853-a28e-de0d2cad25a1",
+   "appeal": "집 안을 떠도는 유령 부부, 그리고 현악 사중주. 울프의 실험적 단편들.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "a09e7337-ecd4-4ffa-a9cc-9eb74cc643a1",
+   "appeal": "스타워즈에 빠졌던 웨스트버지니아 소년이 고향에서 NASA 엔지니어가 되었다.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "a0a4942f-d957-4850-9adf-508d90bddcae",
+   "appeal": "런던에서 고향 도싯으로 돌아온 울프 솔런트. 내면의 신비한 세계와 현실이 부딪친다. 1권.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.5
+   },
+   "cautions": [
+    "매우 긴 분량",
+    "성적 내용"
+   ]
+  },
+  {
+   "id": "a0a60659-39ad-4652-9939-8502973d94b7",
+   "appeal": "작은 체구의 아르헨티나 소년이 세계 최고의 축구 선수가 되기까지. 메시의 경력.",
+   "audience_fit": {
+    "child": 0.6,
+    "teen": 0.8,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "a0bf6686-4c4f-450d-9114-d09040a39f24",
+   "appeal": "런던에서의 마지막 날, 대프니는 무엇을 바라보며 무엇을 생각했을까? 1900년대 초 소설.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "a0c71870-08cc-4824-baa7-e65f1a408194",
+   "appeal": "베일에 싸인 북한 지도자 김정은을 쉬운 영어로 정리한 문서.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "a0d3c62a-55ae-4444-9f08-bb085f521d5c",
+   "appeal": "호주 선샤인코스트 럭비 5라운드, 마루치도어가 시즌 첫 승을 거뒀다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.4,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "a0de9355-55c2-48c7-93aa-27f312bf650a",
+   "appeal": "가게 주인이 거스름돈을 더 줬다는 걸 안 레바. 아이스크림 앞에서 어떤 선택을 할까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "a0e75f41-6a67-4a9b-ab47-bc84f5dcf2eb",
+   "appeal": "월드컵 4회 우승의 이탈리아 축구 대표팀.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "a0ec53b2-2ca3-430d-ba7b-5c7c2bc84fa4",
+   "appeal": "시를 읽을 때 시인의 인격을 읽는가, 시를 읽는가? 틸야드와 루이스의 지상 논쟁.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "a0f3d1ee-6093-448e-a115-038fb7708434",
+   "appeal": "42년 만에 뉴저지 철도 기관사들이 주 전역 파업에 나섰다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "a100d007-ab53-4c91-9c94-1831528e01ca",
+   "appeal": "팝의 황제 마이클 잭슨의 갑작스러운 죽음과 그 뒤의 수사.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)",
+    "약물"
+   ]
+  },
+  {
+   "id": "a1077ac1-c63d-4987-9d51-c6d51987468c",
+   "appeal": "러시아와 서로 이해하는 일은 왜 어려운가? 냉전 초입 이니스의 강연.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "a110c98a-2926-4bf7-a3d3-55f86f235eb0",
+   "appeal": "재단에 갓 들어온 신입이 받는 오리엔테이션. 무엇을 듣게 될까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "a110d777-a65b-4846-9dca-fdadbf944aba",
+   "appeal": "의회는 어떻게 설계되었고 실제로 어떻게 움직일까? 미국 정부 교과서 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "a1140788-d1de-4de4-9e37-088fd0b63683",
+   "appeal": "로켓 과학자이자 외과의. 무엇이든 '고쳐' 주는 기계 SCP.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "a115bd24-7bab-4f3e-adf8-acb7ba0b9270",
+   "appeal": "뉴델리에서 코로나19 확진자가 급증했다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "a11feb86-fb04-4e49-bf7c-c71413350df0",
+   "appeal": "매달 한 주제를 정해 집중 조명하는 글로벌 보이스. 이번 주제는 무국적.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "a12dc6ee-cfb3-40ab-a3a4-85ebd532a34d",
+   "appeal": "무엇으로도 죽지 않는 파충류. 재단이 가장 두려워하는 SCP-682.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.8,
+    "adult": 0.6
+   },
+   "cautions": [
+    "폭력"
+   ],
+   "known_for": [
+    {
+     "text": "SCP 대표 개체",
+     "url": "https://en.wikipedia.org/wiki/SCP_Foundation"
+    }
+   ]
+  },
+  {
+   "id": "a143dd90-2e92-4ac4-a017-726cf65fd9cf",
+   "appeal": "수학은 무엇을 연구할까? 수와 모양과 패턴의 학문을 쉬운 영어로.",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "a1540256-c749-4845-a8e9-5612bd2ff307",
+   "appeal": "조용한 휴가를 원했지만 산속 비밀 기지와 날개 달린 사람들이 기다린다.",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.4,
+    "adult": 0.1
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "a166be21-9129-4973-a5c2-89829156b405",
+   "appeal": "멜라네시아 나라들이 해양보호구역을 잇고 넓히기로 약속했다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "a16f60ed-c838-4eec-8e2c-cca48c61c169",
+   "appeal": "누가 술을 가장 많이 마실까? 시대별 음주량 변화를 데이터로.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": [
+    "음주"
+   ]
+  },
+  {
+   "id": "a17007e6-721c-4767-bdc9-b03295286406",
+   "appeal": "아시아의 데이터센터 붐 뒤에 숨은 환경 비용.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "a17709f9-66af-41c0-a5bf-ba8b12336c4d",
+   "appeal": "방글라데시 다카 도로를 감시하는 AI 카메라. 열흘 만에 1천 건 넘게 적발됐다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "a17cf40c-51eb-4718-93fd-abdeceb3d4fb",
+   "appeal": "인터프리터를 만들며 프로그래밍 언어를 배운다. 크리슈나무르티의 PL 교재.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "a191a979-ef38-4769-a84d-11d50214f4c5",
+   "appeal": "죽은 동식물을 먹고 사는 동물, 분해자 이야기.",
+   "audience_fit": {
+    "child": 0.6,
+    "teen": 0.6,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "a19bcefc-95c7-4325-88fa-80147fdcc3e9",
+   "appeal": "바다 위 범죄를 다룬 네 편의 짧은 장편. 상하이 짐의 이야기.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력",
+    "인종·민족 고정관념"
+   ]
+  },
+  {
+   "id": "a1a240f9-4c36-460f-93d7-a5840725cde0",
+   "appeal": "교장이 된 앤이 윈디 포플러스에서 길버트에게 편지를 쓴다. 까다로운 마을 사람들과의 3년.",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.7,
+    "adult": 0.6
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "a1a9f6d8-5ddd-4520-aff2-8b21de7f0089",
+   "appeal": "콜롬비아가 라틴아메리카 최초로 여성 할례를 금지했다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "a1b1e58f-d192-4a34-a5f2-269e5da9dafd",
+   "appeal": "2차대전 크로아티아 우스타샤가 쓴 살상 도구 '스르보섹'. 학살의 역사를 담은 문서.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.4
+   },
+   "cautions": [
+    "폭력",
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "a1e5dcd5-0558-4afb-ab05-398fbacd7291",
+   "appeal": "캐나다에서 교회는 어떤 자리였을까? 이니스의 비판적 에세이.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "a1edb038-1569-4f57-af3d-278ed416bc34",
+   "appeal": "코리 부커 의원이 25시간 넘는 연설로 상원 기록을 깼다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "a1ffb3a7-cf99-4662-b17c-404ae9be5f04",
+   "appeal": "관광 상품이 된 마야 문화. 정체성은 팔 수 있는 것일까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "a20729e7-c6c2-4439-9d45-7b9ff293c526",
+   "appeal": "오늘 우주정거장의 연구가 내일의 달·화성을 어떻게 돕는가.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "a20b5c59-0386-4c71-9997-aab703444ab2",
+   "appeal": "백상아리가 사라진 바다에 '살아 있는 화석'이 들어왔다.",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.7,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "a2144a3a-45ed-469d-88d4-88dbdebdf5f4",
+   "appeal": "캐나다 서부 개척지의 어려움을 그린 빈들로스의 소설.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "a21c36a9-839e-472e-86c2-942ed7a1ed66",
+   "appeal": "'appeal'의 여러 뜻을 짧게 익히는 단어 수업.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "a21f78a0-8267-4421-91ce-c50a40aeb890",
+   "appeal": "대공황기 미국 중서부의 한 가족. 부모와 자식이 각자 품은 실망과 애정.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "a21fbe33-a013-4d03-b8cf-54accf1679ab",
+   "appeal": "지구 생명을 어떻게 분류할까? 계통수와 진화 관계를 다룬 생물학 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "a22073bd-0f74-4c16-9ce1-7fe48f1ee872",
+   "appeal": "세포는 어떻게 나뉘고, 언제 멈출까? 세포 분열과 암의 관계.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "a22ce699-b1ea-423f-b605-567583e115f8",
+   "appeal": "울프 솔런트의 사랑과 혼란이 이어지는 2권.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.5
+   },
+   "cautions": [
+    "매우 긴 분량",
+    "성적 내용"
+   ]
+  },
+  {
+   "id": "a22fd5cc-464c-43e0-acf4-6072404afc80",
+   "appeal": "폭풍이 지나간 뒤. 재단 요원의 조용한 후일담.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "a2331663-1c1b-48b1-9d96-e31acc908c73",
+   "appeal": "캘리포니아 대학 교수 둘이 사라졌다. 숲속 '마녀의 집'에 무엇이 있을까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "a23b61a0-8925-4918-a6bf-72a166bc6ef0",
+   "appeal": "겸손한 신부가 사람의 마음을 꿰뚫어 범죄를 푼다. 브라운 신부 두 번째 단편집.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.6,
+    "adult": 0.7
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "a23cbd78-5127-4172-8c17-6e194e8452b0",
+   "appeal": "찰스 1세를 위해 싸운 몬트로즈 후작. 충성과 몰락을 그린 역사소설.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": [
+    "전쟁",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "a243b9e1-115b-4c58-9506-5d0f52db0b0f",
+   "appeal": "20억 명이 안전한 식수를 못 마신다. 그건 실제로 어떤 삶을 뜻할까?",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.6,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "a248cbf8-60a1-4ecf-b172-b264e3c64a9f",
+   "appeal": "하루 1.90달러에서 2.15달러로. 국제 빈곤선이 바뀐 이유.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "a24b9cb5-49ad-46ee-886c-2f387bc5d611",
+   "appeal": "2025년 잉글랜드 지방선거 결과를 전하는 기사.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "a25f7b81-1cff-468e-9ec2-984da2ed6af9",
+   "appeal": "신시내티 레즈가 볼티모어를 이겼다. 야구 경기 기사.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.5,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "a260099b-ec18-4e23-9693-68028f790fab",
+   "appeal": "카사블랑카의 음악 신은 커 가지만 음악가들은 생계에 허덕인다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "a263c4b8-47d7-4adb-8e71-75c00798f0f9",
+   "appeal": "직접 게임을 만들고 노는 로블록스. 어떻게 수억 명의 놀이터가 되었을까?",
+   "audience_fit": {
+    "child": 0.6,
+    "teen": 0.7,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "a27900e3-5e8e-4f23-875a-d6094ebdc787",
+   "appeal": "자연 이야기, 모험 이야기, 만들기까지 그림과 함께 담은 블라이턴의 선물 책.",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "a28515b1-cefe-4421-a93e-b991c94f6358",
+   "appeal": "한 가지에 사로잡힌 남자 데이비드 노블의 인생 역정.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "a291a87e-d8b5-4ff1-bd2c-a7ad8a1322f1",
+   "appeal": "도시화와 대이동. 19세기 말 미국 도시와 흑인 사회를 다룬 미국사 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": [
+    "인종·민족 고정관념"
+   ]
+  },
+  {
+   "id": "a29e3b14-4667-452a-a9b8-bc0e91896282",
+   "appeal": "NASA 글렌에서 개발하는 소프트웨어 연구를 소개하는 페이지.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "a2a201ab-db74-4d9d-8184-a12d65750ded",
+   "appeal": "1812년 전쟁 중 미군의 기습 계획을 알리려 숲을 걸었던 로라 시코드.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "a2ac8624-558d-40c9-8929-4e495003a709",
+   "appeal": "모든 것을 감시하는 빅 브라더, 과거를 고쳐 쓰는 당. 윈스턴은 일기장을 펴는 순간 반역자가 된다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.8,
+    "adult": 0.9
+   },
+   "cautions": [
+    "폭력",
+    "성적 내용"
+   ],
+   "known_for": [
+    {
+     "text": "20세기 대표 디스토피아",
+     "url": "https://en.wikipedia.org/wiki/Nineteen_Eighty-Four"
+    }
+   ]
+  }
+ ]
+}

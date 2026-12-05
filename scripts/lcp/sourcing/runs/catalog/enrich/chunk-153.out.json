@@ -1,0 +1,653 @@
+{
+ "items": [
+  {
+   "id": "f09b1364-780f-4e7e-b78f-f085376fc5d6",
+   "appeal": "'인터넷의 첫 페이지' 레딧은 어떻게 움직이나. 쉬운 영어 백과 문서.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "f0b1c990-13a6-4de2-9fdf-65f72422b40c",
+   "appeal": "민주주의 국가 사람들이 더 건강한 건 우연일까, 인과일까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "f0b87e20-2c8b-45f4-8ae1-a9eaaf706067",
+   "appeal": "정의를 위해 싸우는 유령 영웅이 재단 현실로 튀어나온다. 범죄 소설 패러디 SCP.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.65,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "f0dc483b-d9a3-497d-9baa-d22fd189401a",
+   "appeal": "엘니뇨의 켈빈파가 캘리포니아 해안에 닿는 순간을 NASA 위성이 포착했다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "f0eb3600-56d9-42d3-b2ff-675d1118c510",
+   "appeal": "코르시카 출신 장교가 프랑스 황제가 되기까지. 나폴레옹을 쉬운 영어로.",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.7,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "f0f50c35-a6eb-4628-a486-8d00b2e80caa",
+   "appeal": "조상들은 왜 수천 년간 가난에 갇혀 있었을까? 팬데믹으로 이해하는 맬서스 함정.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "f0f82def-fa98-4fa2-ab8b-5eafa8ff2ee3",
+   "appeal": "토렌트 색인 사이트 파이러트 베이와 그 법정 다툼.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "f1174714-827b-4962-b906-6fd38f7cf064",
+   "appeal": "캐나다 온타리오 주총리 올리버 모와트 전기 2권.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.05,
+    "adult": 0.3
+   },
+   "cautions": [
+    "낡은 표현",
+    "매우 긴 분량"
+   ]
+  },
+  {
+   "id": "f123a56f-68a6-4268-88b1-feeb473b204a",
+   "appeal": "세포는 어떻게 신호를 주고받을까. 세포 통신을 다룬 생물 교과서 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "f1307964-7ed5-413a-8461-549798409555",
+   "appeal": "열은 어디로 흐르고 에너지는 어떻게 보존될까. 열역학을 다룬 물리 교과서 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "f137f622-b8f5-4322-a7d7-43dfe3fcb771",
+   "appeal": "성질 급한 대럴이 바닷가 기숙학교 말로리 타워스에 들어선다. 시리즈 1편.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.4,
+    "adult": 0.15
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "f1514359-7957-4213-b132-aa2809a02a94",
+   "appeal": "결혼과 가족이란 무엇이고 어떻게 달라져 왔을까. 사회학 교과서 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.55,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "f15da2a6-e79b-4578-956a-9eaa3a5cf584",
+   "appeal": "「다이버전트」의 포로 알려진 배우 테오 제임스의 경력.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.5,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "f16bf193-d041-46d2-bd27-46a37f4d994c",
+   "appeal": "우리는 왜 배우는 법을 잃었나? 세이어즈가 중세식 교육의 도구를 되살리자고 말한다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "f1783a55-0af2-404a-aec8-96282b626743",
+   "appeal": "에덴으로 가는 항공우편. 한 여성이 편지로 시작된 사랑을 따라간다. 로맨스 소설.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.45
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "f1801bc5-5deb-46c2-817c-08d3c904e58c",
+   "appeal": "눈을 떠 보니 세상 사람 대부분이 눈이 멀었고, 걸어 다니는 식물 트리피드가 사냥을 시작했다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.75,
+    "adult": 0.75
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "f18567a2-5094-45d3-ac90-b9a3455bf4cd",
+   "appeal": "동네 개가 무서운 아기 고양이 셋. 그런데 개는 친구가 되고 싶었을 뿐?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "f19558a6-d44a-4e2b-be8a-8f537a16a30f",
+   "appeal": "독감은 해마다 수십만 명을 죽인다. 인플루엔자를 데이터로 본다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "f1995140-facf-4e9d-829f-8a7c45a63194",
+   "appeal": "트랜스 여성 샤키라는 박해를 피해 미국에 왔지만 망명은 쉽지 않다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "f199c441-b751-4b1b-8cf7-41b5daa9178f",
+   "appeal": "sew와 knit는 어떻게 다를까? 독자 질문에 답하는 영어 교실.",
+   "audience_fit": {
+    "child": 0.25,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "f1b9f66a-cddc-4e90-96a3-b401cd7fb5de",
+   "appeal": "기술 변화는 세상을 얼마나 빨리 바꿨을까. 데이터로 보는 기술의 역사.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.6,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "f1c637f7-ea5d-4ff5-a12b-348311a2aecf",
+   "appeal": "사건이 없자 비밀 7인단이 직접 수수께끼를 찾아 나선다. 시크릿 세븐 5편.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.25,
+    "adult": 0.1
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "f1c6a292-3209-441c-8c83-814f0edd8bd3",
+   "appeal": "허리케인 움베르토가 3등급으로 커지며 버뮤다로 다가온다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.4,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "f1d1b2fa-ffa8-4a05-8b8d-78880d764927",
+   "appeal": "오하이 계곡에서 신과 과학이 충돌한다. qntm의 우주적 공포 단편.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.55,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "f1f3d5a9-3496-405b-a8ba-77ad1fd673f7",
+   "appeal": "사람을 졸졸 따라다니는 눈 달린 작은 물방울 두 마리. 귀여운 SCP-131.",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.65,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "f20d634e-58fd-4871-86fc-114c0c489bc1",
+   "appeal": "늘 엉뚱한 실수를 하는 트위들 씨. 블라이튼의 유머 동화 1편.",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "f21fb4b7-a51e-4397-ab00-238310524fb0",
+   "appeal": "지금의 벨리즈, 영국령 온두라스의 역사를 쉬운 영어로.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "f223595e-d03f-46be-95e6-b1acd9427d94",
+   "appeal": "코난이 살던 하이보리아 시대는 어떤 세계였나. 하워드가 쓴 가상의 역사서.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.5
+   },
+   "cautions": [
+    "인종·민족 고정관념",
+    "폭력"
+   ]
+  },
+  {
+   "id": "f247c2a7-553b-4e57-ae6a-57f0180d2b75",
+   "appeal": "왕이 될 생각이 없던 둘째 아들이 왕관을 쓰게 된다. 조지 6세의 동시대 전기.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "f24866f1-454d-4dfc-8cd8-b833ec5af7ff",
+   "appeal": "확진 85명으로 호주 빅토리아주 봉쇄가 일주일 연장됐다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "f255613f-2c51-48f8-930e-a9261da06267",
+   "appeal": "베네수엘라 지진은 왜 그렇게 치명적이었나. 지질, 부패, 방치의 합.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.6
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "f2620810-c3ef-458e-9e24-c1af37dc6c55",
+   "appeal": "배고픈 개구리가 벌레를 못 잡자 기막힌 생각을 해낸다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "f27897a1-8c96-4651-b5c4-a3efc16ef2e5",
+   "appeal": "헤밍웨이를 처음 알린 단편집. 군더더기 없는 문장으로 전쟁과 청춘을 비춘다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.7
+   },
+   "cautions": [
+    "폭력",
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "f27b4e43-451c-4025-90a8-63e1e4c8bc50",
+   "appeal": "워싱턴 공항 근처에서 여객기와 군 헬기가 공중 충돌했다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.5
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "f2847dd2-745d-400c-9bdd-e7763d8c24b2",
+   "appeal": "미룸병에 걸리게 하는 SCP... 보고서도 아직 덜 썼다. 농담 SCP.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.65,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "f289a8c3-269e-4fcf-a6a7-fdca805bc2c4",
+   "appeal": "코카콜라 제조법처럼 공개 안 하는 지식은 어떻게 보호될까. 영업비밀 교과서 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "f290bfd7-903c-4094-923f-5d2e2037eed6",
+   "appeal": "오스만과 몽골, 맘루크와 명나라. 1500년 무렵 세계 패권을 다룬 세계사 교과서 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "f29c45de-c9ce-4be6-ac07-59b920678868",
+   "appeal": "여성이 소설을 쓰려면 돈과 자기만의 방이 필요하다. 울프의 대표 에세이.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "f2b25cf2-8d79-4cd4-965b-60c9be9fc813",
+   "appeal": "청교도 솔로몬 케인이 살인마 르 루를 아프리카까지 쫓는다. 하워드의 첫 케인 이야기.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.45
+   },
+   "cautions": [
+    "폭력",
+    "인종·민족 고정관념"
+   ]
+  },
+  {
+   "id": "f2c54846-c7bd-49aa-9b14-f83209814ca1",
+   "appeal": "곰 조련사 삼촌 집에 맡겨진 페넬라가 서커스 생활을 시작한다.",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.2,
+    "adult": 0.05
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "f2ced524-66b0-4d95-96f9-b031cb9780e1",
+   "appeal": "관리자는 정보 기술을 어떻게 쓸까. 경영 정보 시스템 교과서.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.25,
+    "adult": 0.55
+   },
+   "cautions": [
+    "매우 긴 분량"
+   ]
+  },
+  {
+   "id": "f2d905da-d802-4ec8-b65d-8724a3a67a6f",
+   "appeal": "숲속에 늑대인간이 있다? 언덕의 법칙을 따르는 판타지.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.4,
+    "adult": 0.4
+   },
+   "cautions": [
+    "낡은 표현",
+    "폭력"
+   ]
+  },
+  {
+   "id": "f2e51a54-7b73-46b2-b6c9-df6cbf271f94",
+   "appeal": "인도가 남아공을 꺾고 T20 크리켓 월드컵 정상에 올랐다.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.45,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "f2f0bc89-0b80-42bc-9688-ba17871224bb",
+   "appeal": "FBI 레미 코션이 파리에서 도난된 국무부 문서를 쫓는다. 하드보일드 스파이물.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.45
+   },
+   "cautions": [
+    "폭력",
+    "낡은 표현",
+    "방언·고어 문체"
+   ]
+  },
+  {
+   "id": "f2fc216b-192e-41e8-96b1-3f5fdd592ddf",
+   "appeal": "뉴질랜드 중앙은행이 두 달 연속 금리를 올렸다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "f301e956-d456-4ef4-aa97-2de23f252aeb",
+   "appeal": "크리스토프의 만년, 새 세대와 새 새벽. 『장 크리스토프』 영역판 마지막 10권.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.15,
+    "adult": 0.45
+   },
+   "cautions": [
+    "매우 긴 분량",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "f30528af-0487-4f01-a13d-744d833719d6",
+   "appeal": "직장에서 '아니요'라고 말하면 건강에 좋다? 쉬운 영어 건강 기사.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "f30d7156-a9ac-4ac7-bc39-247087757a34",
+   "appeal": "부유한 나라들은 어떻게 '탈산업화'됐을까. 경제 구조 변화를 본다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "f3164975-ea23-4408-9c58-0718451c41f5",
+   "appeal": "누가 악어 머리에 신발을 던졌지? 범인 찾기 그림책.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "f316ceaa-fb16-4cd4-ab7d-b668d40c509e",
+   "appeal": "세계 경제 불평등은 언제부터 이렇게 벌어졌나. 역사 속 소득 격차.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "f31e456e-03a0-4dd0-a301-ff7dbbf2b6ca",
+   "appeal": "남호주 보궐선거 녹색당 후보 앤드리아 와일딘의 인터뷰.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.35
+   },
+   "cautions": []
+  },
+  {
+   "id": "f326969a-ed5e-4e06-a8b6-a0c89cd757e2",
+   "appeal": "피는 어떻게 온몸을 돌까. 순환계를 다룬 생물 교과서 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.55,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "f32bf9ac-7914-4ef1-b96c-1ae354313e3a",
+   "appeal": "운영체제란 무엇이고 프로세스는 어떻게 관리될까. 컴퓨터 과학 교과서 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "f32e69d9-d27c-4186-8a97-99985f6f4853",
+   "appeal": "1차대전을 동시대에 기록한 버컨의 전쟁사 2권.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.4
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "f331bf10-e530-43d6-8448-e6c021abe48d",
+   "appeal": "캐나다 역사 속 인물·장소·사건을 정리한 색인 사전.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.05,
+    "adult": 0.25
+   },
+   "cautions": []
+  },
+  {
+   "id": "f33e4186-53b2-487f-927d-4a0258714c93",
+   "appeal": "좋다, 싫다? 리뷰는 어떻게 쓰나. 서평 쓰기를 다룬 작문 교재 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "f347cf09-de38-4ed4-84df-52e785c78f51",
+   "appeal": "알바니아가 대규모 사이버 공격의 배후로 이란을 지목했다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "f372404b-0add-4865-8004-c6ca45ac21d4",
+   "appeal": "한여름 밤의 로맨스, 그 안에 숨은 우의적 갈등. 톰슨의 소설.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.25,
+    "adult": 0.45
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "f374e82d-e7b0-4578-809b-44ab189a8585",
+   "appeal": "전지는 어떻게 전기를 만들까. 전기화학을 다룬 화학 교과서 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "f37988d7-b8c8-4cab-b6c5-fce23606d571",
+   "appeal": "미생물은 어떻게 에너지를 얻을까. 대사를 다룬 미생물학 교과서 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.45
+   },
+   "cautions": []
+  }
+ ]
+}

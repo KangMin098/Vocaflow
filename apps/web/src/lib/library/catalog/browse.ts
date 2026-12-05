@@ -15,6 +15,16 @@ export const CATALOG_BROWSE_SOURCES = [
   'gdl',
   'book_dash',
   'bloom',
+  'faded_page',
+  'scp_wiki',
+  'wikinews',
+  'global_voices',
+  'owid',
+  'openstax',
+  'open_textbook_library',
+  'nasa',
+  'voa_learning',
+  'room_to_read',
 ] as const
 export type CatalogBrowseSource = (typeof CATALOG_BROWSE_SOURCES)[number]
 
@@ -27,6 +37,25 @@ export type VerdictFilter = (typeof VERDICTS)[number]
 
 export const OWNED_FILTERS = ['all', 'owned', 'not_owned'] as const
 export type OwnedFilter = (typeof OWNED_FILTERS)[number]
+
+/** 권리 표지(⑧) — kr_only=한국 전용 · legal=법률 확인 필요 · share_alike=동일조건 · takedown=요청 시 내림 */
+export const RIGHTS_FLAGS = ['kr_only', 'legal', 'share_alike', 'takedown'] as const
+export type RightsFlag = (typeof RIGHTS_FLAGS)[number]
+export const RIGHTS_FLAG_LABEL: Record<RightsFlag, string> = {
+  kr_only: '한국 전용',
+  legal: '법률 확인',
+  share_alike: '동일조건',
+  takedown: '요청 시 내림',
+}
+/** 형태(curation_meta.content_type) — 없으면 book 으로 본다 */
+export const CONTENT_TYPES = ['book', 'short_story', 'article', 'chapter'] as const
+export type ContentType = (typeof CONTENT_TYPES)[number]
+export const CONTENT_TYPE_LABEL: Record<ContentType, string> = {
+  book: '책',
+  short_story: '단편',
+  article: '기사·글',
+  chapter: '교과서 장',
+}
 
 export const CATALOG_SORTS = ['popularity', 'title', 'recent'] as const
 export type CatalogSort = (typeof CATALOG_SORTS)[number]
@@ -47,6 +76,9 @@ export interface CatalogBrowseFilter {
   /** 인기 백분위 하한 0–1 */
   popMin: number | null
   owned: OwnedFilter
+  /** 권리 표지 하나로 거르기 */
+  flag?: RightsFlag | null
+  contentType?: ContentType | null
   search: string | null
   sort: CatalogSort
   offset: number
@@ -75,6 +107,8 @@ export function parseCatalogFilter(params: Pick<URLSearchParams, 'get'>): Catalo
     verdict: pick(VERDICTS, params.get('verdict')),
     popMin,
     owned: pick(OWNED_FILTERS, params.get('owned')) ?? 'all',
+    flag: pick(RIGHTS_FLAGS, params.get('flag')),
+    contentType: pick(CONTENT_TYPES, params.get('ct')),
     search: searchRaw || null,
     sort: pick(CATALOG_SORTS, params.get('sort')) ?? 'popularity',
     offset,
@@ -93,6 +127,8 @@ export function catalogFilterQuery(f: CatalogBrowseFilter): string {
   if (f.verdict) p.set('verdict', f.verdict)
   if (f.popMin != null) p.set('pop', String(f.popMin))
   if (f.owned !== 'all') p.set('owned', f.owned)
+  if (f.flag) p.set('flag', f.flag)
+  if (f.contentType) p.set('ct', f.contentType)
   if (f.search) p.set('q', f.search)
   if (f.sort !== 'popularity') p.set('sort', f.sort)
   if (f.offset > 0) p.set('offset', String(f.offset))
@@ -123,6 +159,10 @@ export interface CatalogBrowseRow {
   ownedBookId: string | null
   primary: boolean | null
   alternates: number
+  /** ⑧ 권리 표지 */
+  flags: RightsFlag[]
+  contentType: ContentType
+  attribution: string | null
 }
 
 type Obj = Record<string, unknown>
@@ -195,6 +235,17 @@ export function normalizeCatalogRow(raw: unknown): CatalogBrowseRow | null {
     ownedBookId,
     primary: typeof work.primary === 'boolean' ? work.primary : null,
     alternates: Array.isArray(work.alternates) ? work.alternates.length : 0,
+    flags: RIGHTS_FLAGS.filter((fl) =>
+      fl === 'kr_only'
+        ? rights.territory === 'kr_only'
+        : fl === 'legal'
+          ? rights.needs_legal_check === true
+          : fl === 'share_alike'
+            ? rights.share_alike === true
+            : rights.takedown_on_request === true,
+    ),
+    contentType: pick(CONTENT_TYPES, str(meta.content_type)) ?? 'book',
+    attribution: str(meta.attribution_text),
   }
 }
 
@@ -224,6 +275,7 @@ export interface CatalogSummaryInput {
   owned: boolean
   workKey: string | null
   hasPopularity: boolean
+  flags?: RightsFlag[]
 }
 
 export interface CatalogSourceSummary {
@@ -246,6 +298,8 @@ export interface CatalogSummary {
   /** 권리 통과 중 아직 보유하지 않은 행 = 다음 주문 후보 */
   passNotOwned: number
   owned: number
+  /** 권리 표지별 행 수(⑧) */
+  flags: Record<RightsFlag, number>
   sources: CatalogSourceSummary[]
 }
 
@@ -259,6 +313,15 @@ export function toSummaryInput(raw: unknown): CatalogSummaryInput | null {
     owned: raw.imported_to_books === true || str(raw.owned_book_id) !== null,
     workKey: str(raw.work_key),
     hasPopularity: raw.pop != null && raw.pop !== '',
+    flags: RIGHTS_FLAGS.filter((fl) =>
+      fl === 'kr_only'
+        ? raw.territory === 'kr_only'
+        : fl === 'legal'
+          ? raw.legal === 'true' || raw.legal === true
+          : fl === 'share_alike'
+            ? raw.sa === 'true' || raw.sa === true
+            : raw.takedown === 'true' || raw.takedown === true,
+    ),
   }
 }
 
@@ -268,7 +331,9 @@ export function summarizeCatalog(rows: readonly CatalogSummaryInput[]): CatalogS
   let pass = 0
   let passNotOwned = 0
   let owned = 0
+  const flags: Record<RightsFlag, number> = { kr_only: 0, legal: 0, share_alike: 0, takedown: 0 }
   rows.forEach((r, i) => {
+    for (const fl of r.flags ?? []) flags[fl] += 1
     const key = r.source ?? 'unknown'
     let s = by.get(key)
     if (!s) {
@@ -289,5 +354,5 @@ export function summarizeCatalog(rows: readonly CatalogSummaryInput[]): CatalogS
     works.add(r.workKey ?? `row:${i}`)
   })
   const sources = [...by.values()].sort((a, b) => b.total - a.total || a.source.localeCompare(b.source))
-  return { total: rows.length, works: works.size, pass, passNotOwned, owned, sources }
+  return { total: rows.length, works: works.size, pass, passNotOwned, owned, flags, sources }
 }

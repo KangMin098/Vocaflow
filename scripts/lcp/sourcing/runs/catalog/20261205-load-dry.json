@@ -1,0 +1,94 @@
+{
+  "at": "2026-12-05T00:46:26.164Z",
+  "commit": false,
+  "summary": [
+    {
+      "file": "global_voices.jsonl",
+      "rows": 400,
+      "inserted": 0,
+      "updated": 0,
+      "same": 400,
+      "skipped": {}
+    },
+    {
+      "file": "nasa.jsonl",
+      "rows": 157,
+      "inserted": 0,
+      "updated": 0,
+      "same": 157,
+      "skipped": {}
+    },
+    {
+      "file": "open_textbook_library.jsonl",
+      "rows": 30,
+      "inserted": 0,
+      "updated": 0,
+      "same": 30,
+      "skipped": {}
+    },
+    {
+      "file": "openstax.jsonl",
+      "rows": 403,
+      "inserted": 0,
+      "updated": 0,
+      "same": 403,
+      "skipped": {}
+    },
+    {
+      "file": "owid.jsonl",
+      "rows": 450,
+      "inserted": 0,
+      "updated": 0,
+      "same": 450,
+      "skipped": {}
+    },
+    {
+      "file": "room_to_read.jsonl",
+      "rows": 192,
+      "inserted": 0,
+      "updated": 0,
+      "same": 192,
+      "skipped": {}
+    },
+    {
+      "file": "scp_wiki.jsonl",
+      "rows": 480,
+      "inserted": 0,
+      "updated": 0,
+      "same": 480,
+      "skipped": {}
+    },
+    {
+      "file": "simple_wikipedia.jsonl",
+      "rows": 413,
+      "inserted": 0,
+      "updated": 0,
+      "same": 413,
+      "skipped": {}
+    },
+    {
+      "file": "voa_learning.jsonl",
+      "rows": 200,
+      "inserted": 0,
+      "updated": 0,
+      "same": 200,
+      "skipped": {}
+    },
+    {
+      "file": "wikinews.jsonl",
+      "rows": 450,
+      "inserted": 0,
+      "updated": 0,
+      "same": 450,
+      "skipped": {}
+    },
+    {
+      "file": "gutenberg_not_renewed.jsonl",
+      "rows": 2,
+      "inserted": 0,
+      "updated": 0,
+      "same": 2,
+      "skipped": {}
+    }
+  ]
+}

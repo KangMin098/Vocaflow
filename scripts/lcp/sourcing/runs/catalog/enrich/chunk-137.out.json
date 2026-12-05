@@ -1,0 +1,657 @@
+{
+ "items": [
+  {
+   "id": "bc29ad16-d7c7-431e-b527-a1ef0f02d6ce",
+   "appeal": "'nation'과 'country'는 어떻게 다를까? 영어 선생님이 답해 주는 짧은 문답.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "bc2a447d-f997-43f1-ab94-7b735e10b383",
+   "appeal": "원더테인먼트 박사표 장난감 '드래곤 달팽이' — 작지만 불을 뿜는다.",
+   "audience_fit": {
+    "child": 0.45,
+    "teen": 0.6,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "bc2a7e8a-9ce7-4a9a-ab47-8a170af994b8",
+   "appeal": "사람이 죽으면 사인은 어떻게 기록될까? 나라마다 다른 사망 등록 제도.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "bc406eb8-2dca-4923-8a4f-2ef351a267ee",
+   "appeal": "피자를 좋아하는 닌자 거북이 넷 — 만화에서 시작된 인기 시리즈 소개.",
+   "audience_fit": {
+    "child": 0.6,
+    "teen": 0.55,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "bc42c518-5b92-400a-8599-5e60d7270541",
+   "appeal": "프시케의 못생긴 언니 오루알이 신들을 고발한다 — 루이스가 다시 쓴 큐피드와 프시케 신화.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.7
+   },
+   "cautions": [],
+   "known_for": [
+    {
+     "text": "『우리가 얼굴을 찾을 때까지』",
+     "url": "https://en.wikipedia.org/wiki/Till_We_Have_Faces"
+    }
+   ]
+  },
+  {
+   "id": "bc4fa1b9-3af2-4e9f-a6d5-9484b4c47d15",
+   "appeal": "나는 누구인가에서 글쓰기가 시작된다 — 정체성과 문해력 서사를 다룬 작문 교재 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "bc65a1f9-acf0-4b0a-81bd-e53ab3de0c19",
+   "appeal": "병·신문지·헌책으로 자동차를 만든 네 아이 — 누가 제일 빨리 달릴까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "bc66c0a3-7b52-4d52-82cf-96971ce87bf6",
+   "appeal": "클레프와 드미트리가 길을 떠난다 — 재단 요원들의 엉망진창 로드 트립.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.55,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "bc87e253-e8bf-41d6-a085-a92550302b9e",
+   "appeal": "생물은 어떻게 분류되고, 누가 누구와 가까운 친척일까? 계통수를 다룬 장.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.55,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "bc9af75a-889a-4a9c-9ae4-82835677d6f1",
+   "appeal": "가문을 자랑하는 고집 센 노인과 다른 길을 원하는 아들 — 세대 차이를 그린 단편.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "bca86694-ec75-4eb9-8b16-a67ad904c0a3",
+   "appeal": "완벽하지 않아도 일단 시작하라 — 린 스타트업과 '빠른 실패'의 가치.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "bcb814a3-99de-45e6-8614-830c09a3040f",
+   "appeal": "『아이반호』의 작가 월터 스콧의 생애 — 같은 스코틀랜드 작가 버컨이 쓴 전기.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.4
+   },
+   "cautions": [
+    "매우 긴 분량"
+   ]
+  },
+  {
+   "id": "bcbe7f4d-545f-4b09-9eb4-e0f850f37fd3",
+   "appeal": "로켓은 우주로 오를 때 심하게 흔들린다 — NASA가 진동 분석을 어떻게 개선했나.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.45,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "bcbeae5c-4e50-40a7-a503-fc94a40b6b57",
+   "appeal": "바다 없는 중부 유럽의 나라 헝가리 — 역사와 지리를 쉬운 영어로.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.5,
+    "adult": 0.35
+   },
+   "cautions": []
+  },
+  {
+   "id": "bcd0b5d0-0582-4b8a-8708-5a046faf0700",
+   "appeal": "1차 대전 중 동방의 예언자 '그린맨틀'을 둘러싼 음모 — 리처드 해니가 적진으로 간다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.5,
+    "adult": 0.55
+   },
+   "cautions": [
+    "폭력",
+    "인종·민족 고정관념",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "bcd7237a-3d62-4c60-b3fe-d48922fcdd87",
+   "appeal": "\"아들을 찾기 전엔 여기를 떠나지 않겠다\" — 베네수엘라 지진 한 달 뒤의 가족들.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.6
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "bce149aa-3ed8-4798-8da5-2567802df1b8",
+   "appeal": "루르드 동굴에서 성모를 보았다는 소녀 베르나데트 — 믿음과 의심이 부딪치는 역사소설.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.6
+   },
+   "cautions": [
+    "매우 긴 분량"
+   ],
+   "known_for": [
+    {
+     "text": "『베르나데트의 노래』",
+     "url": "https://en.wikipedia.org/wiki/The_Song_of_Bernadette_(novel)"
+    }
+   ]
+  },
+  {
+   "id": "bce42c0b-8a89-48b5-8ebf-00b7b828fba8",
+   "appeal": "1890년대 시카고에서 자란 한 여성의 반생 — 1931년 퓰리처상 수상 소설.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.25,
+    "adult": 0.55
+   },
+   "cautions": [
+    "매우 긴 분량"
+   ]
+  },
+  {
+   "id": "bcf396ff-46ea-447d-8c5d-8eb18215dc1f",
+   "appeal": "3만 년 된 '빌렌도르프의 비너스'는 이탈리아에서 온 돌이었다 — 과학이 밝힌 여정.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.55,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "bcfd83fb-0e4e-4c4c-a8ac-2d3324c235f7",
+   "appeal": "미국 최대 도시 뉴욕 — 그 역사와 구역들을 쉬운 영어로.",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.55,
+    "adult": 0.35
+   },
+   "cautions": []
+  },
+  {
+   "id": "bd14c67e-eace-4eb2-a34f-777130e033b4",
+   "appeal": "누군가 나를 지켜보고 있다 — 샬럿 암스트롱의 서스펜스 단편집.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "bd2fac2d-78fd-4cd0-a821-c853d94b2e6d",
+   "appeal": "여름 들판과 바닷가에서 볼 수 있는 것들 — 블라이튼의 계절 자연 안내서.",
+   "audience_fit": {
+    "child": 0.7,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "bd4ee2df-fe32-4ce4-a922-9f010d8ed278",
+   "appeal": "의족을 단 채 나치 점령지에서 첩보 활동을 한 미국 스파이 버지니아 홀.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.6,
+    "adult": 0.55
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "bd60e10e-f70c-458a-a891-b7ecf23d0e82",
+   "appeal": "민간 착륙선이 NASA 실험 장비를 싣고 달에 내렸다 — 쉬운 영어 과학 뉴스.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.55,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "bd710474-a714-4e7b-adba-0e247d453561",
+   "appeal": "아프리카를 떠돈 러시아 여행가의 책 출간 행사 — 크림반도 수도에서 열린 소개 기사.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.15,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "bd75db81-c395-46c5-9442-eee9f16c2cad",
+   "appeal": "조지아의 독립 언론이 포위당했다 — 무너지는 언론 자유를 추적한 기사.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "bda3fcbe-518e-4ad5-bebc-0484dc9c1d9f",
+   "appeal": "5000번대 핵심 SCP — 재단이 인류에게 등을 돌린 세계의 거대한 분노.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.55
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "bdcfcbaf-c33b-49cf-b5a2-d2d94b35727a",
+   "appeal": "덴마크에서 스톤헨지를 닮은 나무 기둥 원형 유적이 발견됐다.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.55,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "bde01a26-3006-41b9-86b0-3795862203c7",
+   "appeal": "『하워즈 엔드』 작가 포스터의 에세이 모음 — 문학·역사·여행을 넘나드는 짧은 글들.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.15,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "bdebc1e7-4cff-4a74-a73f-1bac1edd02a4",
+   "appeal": "원고료 1센트에 매달리던 펄프 작가 시절 — 그루버의 생생한 작가 회고록.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.25,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "be06e8ea-b13e-47de-8969-7f56abd36f74",
+   "appeal": "글루텐을 먹지 않는 식단 — 누구에게 필요하고 무엇을 피해야 할까.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.45,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "be1494ed-795c-4001-b9db-b342b2d79568",
+   "appeal": "값을 매길 수 없는 성경이 오랜 보금자리 스위스로 돌아왔다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.4,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "be50f74a-3db4-46f5-b522-4165c1443ced",
+   "appeal": "타잔과 독일 청년이 정글 속에 남은 고대 로마 제국의 후예를 발견한다.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.5,
+    "adult": 0.4
+   },
+   "cautions": [
+    "폭력",
+    "인종·민족 고정관념",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "be526e46-a3b5-4c45-acf1-fae886834d42",
+   "appeal": "튜더 왕조 영국을 배경으로 한 역사 로맨스 — 여왕의 은총에 운명을 건 이야기.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.45
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "be75eb8b-58f5-40a7-8cd8-f2111f9b214f",
+   "appeal": "태양광·원자력·석탄 — 어떤 전기가 땅을 가장 많이 차지할까?",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "be8a6b4f-42d4-408e-8b5d-26c19d338cbb",
+   "appeal": "복숭아·체리·망고의 공통점은? 씨가 단단한 핵과 열매 이야기.",
+   "audience_fit": {
+    "child": 0.55,
+    "teen": 0.45,
+    "adult": 0.25
+   },
+   "cautions": []
+  },
+  {
+   "id": "be8ff99a-1d59-4b68-82a5-3de26aa9b37d",
+   "appeal": "1인당·국가 전체·누적 — 어떤 기준으로 보느냐에 따라 기후 책임 순위가 달라진다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.55,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "be9239be-980b-408d-aea4-122e86ad1674",
+   "appeal": "얼굴을 본 사람은 반드시 죽는다 — 가장 유명한 SCP 중 하나 '수줍은 남자'.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.75,
+    "adult": 0.55
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "be9c3ed6-12c5-4513-959f-8e9a01ccd0d0",
+   "appeal": "소설가는 실제로 어떻게 쓰는가 — 패멀라 프랭코의 작가 노트.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "bea4dda0-ad17-4073-a294-71e6a42f6b0c",
+   "appeal": "GSK가 유니레버의 인수 제안을 세 번 거절했다 — \"가치를 너무 낮게 봤다\".",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.25,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "beae69ea-c617-4e89-b660-5e4904e513fc",
+   "appeal": "인도 마하라슈트라주 비닐 금지 시행 — 어기면 벌금.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.4,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "beb1908a-22b8-4c47-88cc-0c0b8adec85f",
+   "appeal": "죽은 뒤 반쯤만 넘어간 세계 — '반(半)사후세계'를 다룬 SCP.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.55,
+    "adult": 0.55
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "bebd66cf-3421-42e3-adb3-f5af1e3d15bb",
+   "appeal": "글·이미지·소리를 섞어 쓰는 멀티모달 글쓰기 — 장르를 넘나드는 작문 교재 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "bedde3c9-b3bf-422d-94b2-ca1785aded82",
+   "appeal": "탈옥수와 숨겨진 보물 — 유명한 다섯이 함께 떠난 하이킹 모험 10권.",
+   "audience_fit": {
+    "child": 0.75,
+    "teen": 0.35,
+    "adult": 0.1
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "beed6ec0-a582-4e9d-bcb3-3581a6b64537",
+   "appeal": "일렉트로팝 듀오 라 루의 보컬 엘리 잭슨의 짧은 프로필.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.4,
+    "adult": 0.35
+   },
+   "cautions": []
+  },
+  {
+   "id": "beed8224-170c-4c11-859a-98dd07938669",
+   "appeal": "웃음이 최고의 약 — 크로아티아 자그레브의 '하하하우스' 박물관.",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.55,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "bef34281-ccd9-472a-982f-9a1f4584d3ce",
+   "appeal": "달의 돌과 데이터를 모두와 나눈다 — 아르테미스 협정과 열린 과학.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.45,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "bf01d65d-1b26-4929-9683-3dcf91fc9159",
+   "appeal": "뉴욕 로체스터의 가정 신고 현장에서 경찰관 세 명이 총에 맞았다는 뉴스.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.45
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "bf09d115-af64-4017-8874-fd23ff48f4bb",
+   "appeal": "이긴 자에게 아무것도 없다 — 헤밍웨이의 짧고 쓸쓸한 단편 모음.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.65
+   },
+   "cautions": [
+    "폭력",
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "bf1001b3-5fc8-4fe0-9c53-f5801a24a416",
+   "appeal": "우주선은 어떻게 달에 내렸을까 — 달 착륙의 짧은 역사.",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.6,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "bf1f96df-2447-4506-a3a4-163623eda2db",
+   "appeal": "재단 안의 '이상 부서'를 다룬 건물형 SCP — 공동 작가의 미스터리.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.55,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "bf2d4386-9b51-47a1-a0e5-6b9222702fea",
+   "appeal": "아무도 기억하지 못하는 아주 거대한 존재들 — qntm의 반(反)밈 SCP.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "bf3d1f05-7d2b-449a-9a3b-58ed66ed8e38",
+   "appeal": "조세핀은 죽은 오빠를 위해 반드시 기념비를 세우려 한다 — 그 고집이 부른 일.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.4,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "bf3f1b43-43e4-4050-93a8-300031ed6eae",
+   "appeal": "덴마크 마르그레테 2세 여왕이 신년 연설에서 퇴위를 발표했다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.45,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "bf5972ac-167d-4b64-9443-cf4e39149a7e",
+   "appeal": "도시 여성이 캐나다 오두막에서 한동안 살아 본 기록 — 낯선 삶에 도전하는 회고 에세이.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "bf5ae0b2-2d0e-46bb-a26d-0633f3754dfe",
+   "appeal": "화가 시커트를 두고 나눈 대화 — 울프가 그림과 글쓰기의 관계를 논한 에세이.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.15,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "bf5d27c8-598b-4c1a-90f6-15f536685748",
+   "appeal": "사코·반제티 사건의 그림자 — 아버지의 억울한 죽음을 파헤치는 아들의 운문 비극.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.55
+   },
+   "cautions": [
+    "폭력",
+    "무거운 주제(죽음·자살·전쟁 등)",
+    "방언·고어 문체"
+   ]
+  },
+  {
+   "id": "bf5dbe6a-cc5a-4290-9b15-54a6d75d2f37",
+   "appeal": "세계 각국은 코로나 백신을 얼마나 맞았나 — 데이터 탐색 페이지.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "bf5e69d9-6c7d-4423-be5d-ae1b9d9fa860",
+   "appeal": "하와이 출신 걸그룹 멤버 메건의 짧은 프로필.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.4,
+    "adult": 0.2
+   },
+   "cautions": []
+  },
+  {
+   "id": "bf72da1d-470c-4dc1-a45e-cf3176b20089",
+   "appeal": "인류가 완전히 없앤 단 하나의 전염병, 천연두 — 어떻게 가능했을까?",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.6,
+    "adult": 0.65
+   },
+   "cautions": []
+  }
+ ]
+}

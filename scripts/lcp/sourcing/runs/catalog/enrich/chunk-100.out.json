@@ -1,0 +1,705 @@
+{
+ "items": [
+  {
+   "id": "422a3d97-b0cd-4680-8d27-2d906f668a36",
+   "appeal": "섭정 시대 영국, 형사 재스퍼 슈리그가 밤의 계곡에 감춰진 음모를 쫓는다. 파놀의 시대 추리 모험.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현",
+    "방언·고어 문체"
+   ]
+  },
+  {
+   "id": "423713ea-1898-4ac0-9515-a4e4619a13ca",
+   "appeal": "보수적인 작은 마을이 술렁인다. 빅토리아 그레이슨이 무언가에 사로잡혔다? 기독교적 가족 소설.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.4,
+    "adult": 0.4
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "423a6dc6-3c27-4647-b71c-b962c4ccc0c4",
+   "appeal": "엘리자베스 1세와 에섹스 백작, 왕관과 사랑 중 무엇을 택할까? 무운시로 쓴 역사극.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ],
+   "known_for": [
+    {
+     "text": "1939년 영화 「엘리자베스와 에섹스의 사생활」 원작 희곡",
+     "url": "https://en.wikipedia.org/wiki/Elizabeth_the_Queen"
+    }
+   ]
+  },
+  {
+   "id": "424a6715-08c0-4587-aeff-187511f7cf24",
+   "appeal": "1차대전 중 리처드 해니가 평화주의자로 위장해 독일 첩자를 쫓는다. 『39계단』 후속 첩보 모험.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": [
+    "낡은 표현",
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ],
+   "known_for": [
+    {
+     "text": "리처드 해니 시리즈 제3권",
+     "url": "https://en.wikipedia.org/wiki/Mr_Standfast"
+    }
+   ]
+  },
+  {
+   "id": "425c16d5-0957-420f-8d79-18f95190fa0a",
+   "appeal": "출산휴가가 120일로 늘었지만 방글라데시 의류 노동자들은 아이를 맡길 곳이 없다. 제도와 현실의 간극.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "4268e64c-5e1a-4500-a16b-f0727fa9e1d9",
+   "appeal": "EU가 2030년까지 탄소 배출을 1990년 대비 55% 줄이기로 했다. 기후 정책 뉴스.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "427bff3d-1566-4eed-8ec1-3a55593751ba",
+   "appeal": "표준시를 만든 사람, 철도 기술자 샌드퍼드 플레밍은 어떻게 캐나다를 하나로 이었을까? 전기.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.4,
+    "adult": 0.4
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "428d4dc6-d5b4-44bd-bb93-7e65228ea1fc",
+   "appeal": "평범한 검은 깃털이 싫은 까마귀 코리아, 알록달록해지고 싶다! 나다움을 찾는 그림책.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0
+   },
+   "cautions": []
+  },
+  {
+   "id": "42913bca-3a43-4673-838c-4ecf93f13d62",
+   "appeal": "가을 학기 시작, 세인트 힐다 학생들에게 끔찍한 충격이 기다린다. 샬레 스쿨 시리즈 48권.",
+   "audience_fit": {
+    "child": 0.6,
+    "teen": 0.4,
+    "adult": 0.1
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "42927e97-305e-4c22-a091-37b915a349cd",
+   "appeal": "이집트 독립언론 마다 마스르의 편집장이 유죄 판결을 받았다. 언론 탄압 소식.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "42a7d3b6-2393-4ab8-b6c5-e66a55f31b2e",
+   "appeal": "영국 여학생들이 캠프파이어 걸스 활동에 뛰어든다. 1910년대 학교 이야기.",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.3,
+    "adult": 0.1
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "42a7e184-df4e-4e4f-88b4-b328acdf80b8",
+   "appeal": "방과 후 학교에 남겨진 아이들, 그 교실에서 무슨 일이 벌어질까? 오싹한 SCP 문서.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "42b4f40e-8591-44d9-a7ef-c496c938a5b1",
+   "appeal": "트럼프 전 대통령 암살 미수범이 기소됐다. 2024년 미국 대선 정국의 사건 보도.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "42b7a09a-b881-49cf-b980-e87c6b446233",
+   "appeal": "20세기에 아이들의 발육부진이 크게 줄었다. 일본의 경험은 오늘날 나라들에 무엇을 알려 줄까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "42ca015d-4fbc-4e5b-ac98-791ace45725b",
+   "appeal": "해변 바위 위의 시체, 밀물이 단서를 지워 간다. 해리엇 베인과 피터 윔지 경이 함께 푸는 세이어즈 추리.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.7
+   },
+   "cautions": [
+    "폭력",
+    "매우 긴 분량"
+   ],
+   "known_for": [
+    {
+     "text": "도로시 L. 세이어즈의 피터 윔지 경 장편",
+     "url": "https://en.wikipedia.org/wiki/Have_His_Carcase"
+    }
+   ]
+  },
+  {
+   "id": "42dc82fa-d552-4079-9d4d-e92e9ceb3f8a",
+   "appeal": "2026 월드컵 아시아 예선, 일본이 인도네시아를 6대 0으로 꺾었다. 축구 뉴스.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.4,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "42ddddf8-e082-4da3-8f44-264d06035753",
+   "appeal": "오래된 사과나무 한 그루와 그 나무를 사랑한 사람들. 몽고메리의 5월 로맨스 단편.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.4,
+    "adult": 0.4
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "42f42f19-c0a5-4f36-8ea2-8dcb8167d47e",
+   "appeal": "등대지기 짐 아저씨의 인생 일기, 그 안에 담긴 바다 이야기. 『앤의 꿈의 집』의 원형이 된 단편.",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.5,
+    "adult": 0.4
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "42f7278f-2763-4028-8a4a-73a9bd0f4bca",
+   "appeal": "애틀랜타 시장을 지낸 키샤 랜스 보텀스의 정치 경력을 정리한 문서.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "42fc5a38-9c8c-4ef6-a68f-b76294952bd1",
+   "appeal": "크리스마스 자정, 아이슬란드 갈림길의 흰 마법. 민담풍 성탄 이야기.",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.4,
+    "adult": 0.4
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "42fcf8fb-1b80-435c-812d-5546edcf5b1c",
+   "appeal": "유목 생활을 포기하고 물탑을 지키게 된 티베트인들, 그 「생태 보호」의 대가는 무엇일까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "4316d282-6f18-4803-b69f-e815a1b16567",
+   "appeal": "경매에서 팔린 지 열흘 만에 애틀랜타 거리에서 죽은 채 발견된 말 「플래시」. 동물 학대 논란.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.4
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "43176721-60d9-4f1c-9451-19aa1e91a9cc",
+   "appeal": "「대지의 한숨」 — 베네수엘라 지진 뒤 잊힌 마을들의 사진과 증언.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "431a65ef-2939-4849-a647-96fce4324a20",
+   "appeal": "200년 빈곤 감소 추정에 어떤 자료와 방법을 썼을까? 데이터 부록 성격의 기술적인 글.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "43351558-99bc-4707-a3a2-0ec8f27230b2",
+   "appeal": "사랑스러운 여덟 살 소녀 로다, 그런데 그 아이 주변에서 사람이 죽는다. 섬뜩한 희곡.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.7
+   },
+   "cautions": [
+    "폭력",
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ],
+   "known_for": [
+    {
+     "text": "1956년 영화화된 브로드웨이 희곡",
+     "url": "https://en.wikipedia.org/wiki/The_Bad_Seed_(play)"
+    }
+   ]
+  },
+  {
+   "id": "433633dd-e0b9-4ee4-a35c-56aca5fb3799",
+   "appeal": "스무 살에 세계 헤비급 챔피언이 된 마이크 타이슨, 영광과 추락의 인생. 쉬운 영어 문서.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "433fc6bb-5c67-44a6-a13e-4e9575f4436e",
+   "appeal": "원을 그리며 도는 물체에는 어떤 힘이 작용할까? 회전 운동과 만유인력 물리 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "43584f23-5f95-431c-83ab-ab150e848538",
+   "appeal": "공주와 마법사, 로빈 후드 등 아이들이 직접 공연할 수 있는 블라이턴의 짧은 희곡 여섯 편.",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "438c2cef-7aaa-4819-a614-e2cc58ab0ddc",
+   "appeal": "늘 같은 사고뭉치 트로들스 씨, 이번엔 어떤 소동일까? 1910년대 유머 소설.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.4
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "438f5c55-08fd-40a0-95a4-b108ca73f38b",
+   "appeal": "파혼한 두 사람이 나란히 5시 30분 기차를 놓쳤다. 몽고메리의 짧은 로맨스.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.5,
+    "adult": 0.4
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "4390af1f-44a7-4189-9cbc-1c8a2e3aea64",
+   "appeal": "주정부는 어떤 권한을 갖고 주지사는 무엇을 할까? 미국 정부 교재의 주정부 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "43b15215-bacf-4e89-a16e-0af7e711961d",
+   "appeal": "유전자와 뉴런, 뇌의 구조는 행동을 어떻게 만들까? 심리학 교재의 생물학적 기초 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "43c8049b-8cc8-4de0-9003-3c0d5b496b1a",
+   "appeal": "인간의 몸은 정말 가장 효율적인 형태일까? 「완벽한 생물」을 만든 실험의 결말. 존 윈덤 초기 SF 단편.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "43d4185e-a560-4c98-bef9-64c10e62aa73",
+   "appeal": "불안한 평화가 2차대전으로 무너진다. 전선과 후방을 함께 다루는 세계사 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "43ee9963-bf6f-4f35-96a6-95f66676bfe7",
+   "appeal": "과학은 자연 세계를 알아내기 위해 우리가 하는 일 — 기본 단어로 쓴 짧은 「과학」 소개.",
+   "audience_fit": {
+    "child": 0.6,
+    "teen": 0.4,
+    "adult": 0.2
+   },
+   "cautions": []
+  },
+  {
+   "id": "44145ebf-402f-4087-8b4e-7519366fdc44",
+   "appeal": "위조범을 취재하러 간 기자 타이거 릴리, 네 번째 단검이 나타난다. 캐나다 배경의 추리 소설.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.4
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "44161fe8-53b6-4b39-8b56-8a8a986f3bab",
+   "appeal": "다른 사람 앞에서 우리는 왜 달라질까? 태도·설득·동조를 다루는 사회심리학 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.7,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "4418e9db-3d3f-408a-97ec-83805bc0c935",
+   "appeal": "오래전 크리스마스, 가난한 집에 찾아온 작은 기적. 몽고메리의 성탄 단편.",
+   "audience_fit": {
+    "child": 0.6,
+    "teen": 0.4,
+    "adult": 0.3
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "442e2f3f-550e-430f-ae2f-3a8e2d71a969",
+   "appeal": "프린스턴의 야심 찬 청년 에이머리, 사랑과 실패 속에서 자신을 찾는다. 피츠제럴드의 데뷔작.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": [
+    "낡은 표현"
+   ],
+   "known_for": [
+    {
+     "text": "F. 스콧 피츠제럴드의 데뷔 장편",
+     "url": "https://en.wikipedia.org/wiki/This_Side_of_Paradise"
+    }
+   ]
+  },
+  {
+   "id": "443210a5-bb44-489e-a73d-8a07185d6158",
+   "appeal": "인류가 이길 수 없는 적과 싸워야 한다면? qntm의 암울한 우주적 공포 이야기.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.7
+   },
+   "cautions": [
+    "폭력",
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "4434fa95-49f4-427a-91a5-96a62ba863c8",
+   "appeal": "기후 변화가 바베이도스 어업을 어떻게 바꾸고 있을까? 젊은 어류생물학도의 시선.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "443a7191-cc0a-46db-b40d-8a4fd0c2b0af",
+   "appeal": "코네티컷 언덕 위 주말 농장, 서평가 개닛이 흙과 계절에서 얻은 즐거움을 적은 에세이.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "444b3846-a83e-4f79-a27a-1df7d79e6fe5",
+   "appeal": "친구 에밀리의 가보 보석이 사라지고, 낸시 드루가 라일락 여관의 수수께끼를 푼다. 시리즈 4권.",
+   "audience_fit": {
+    "child": 0.7,
+    "teen": 0.5,
+    "adult": 0.1
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "4464d922-f0f3-43bb-97d4-ee9642096448",
+   "appeal": "초원에서 태어난 시인이 노래한 캐나다 서부의 땅과 사람. 로버트 스테드 시집.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.4
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "44690408-17e3-4290-9670-8f8e44ea9944",
+   "appeal": "레딜레의 빨간 풍선이 강 건너로 날아갔다! 어떻게 되찾을까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0
+   },
+   "cautions": []
+  },
+  {
+   "id": "446e4b35-8312-4ede-91d5-0b918a8e130c",
+   "appeal": "「정사(正史)는 없다」 — SCP 세계관의 원칙 자체를 변칙으로 만든 메타 문서.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "446ecc62-f926-432d-b648-6222e38faebc",
+   "appeal": "1~5만 년 전 거대 포유류 수백 종이 사라졌다. 범인은 인간이었을까?",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "447a8a22-8d62-4c2f-b852-4277097cdb47",
+   "appeal": "추락한 중국동방항공 5735편의 두 번째 비행기록장치가 발견됐다. 사고 조사 뉴스.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.4
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "447da58c-ea70-436f-9116-4d85c83b0899",
+   "appeal": "모든 것이 「완벽하게 합법적」인 수상한 건물, 그 계약서 속엔 무엇이 숨어 있을까? SCP 문서.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "44bcfe67-18ae-4562-8745-46ba4667455f",
+   "appeal": "쉬운 단어와 느린 속도로 읽어 주는 영어 뉴스, 학습자를 위한 VOA 팟캐스트 소개.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "44cfba6e-f394-486d-8c44-37fe90701173",
+   "appeal": "재단이 보관한 변칙 물품 목록 1권, 한 줄 설명만으로 상상력을 자극하는 짧은 기록 모음.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "44d0788b-f79a-4df4-9b51-3e88601c2c4a",
+   "appeal": "현실을 마음대로 바꾸는 자를 만나면 어떻게 살아남을까? 클레프 박사의 독설 섞인 강의 녹취.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "44de02d1-e686-4472-87fa-95f9d4aa5852",
+   "appeal": "디즈니 채널 스타에서 에미상 수상 배우로, 젠데이아의 경력을 쉬운 영어로 소개한다.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.7,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "44de5c53-110b-4f2b-90d3-3260843946c3",
+   "appeal": "바이러스는 살아 있는 걸까? 바이러스의 구조와 생활사를 다루는 미생물학 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "44e5a7ea-e365-46fb-a42d-53c69b51be89",
+   "appeal": "읽는 당신을 낚아채는 「낚싯바늘」, 독자 참여형 SCP-001 제안.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "450d2c5c-281a-4db6-8fa8-ede674eca893",
+   "appeal": "아이슬란드 이민자들이 매니토바에 뿌리내리는 고된 세월. 캐나다 서부 개척 소설.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "451393b3-610c-4489-ae42-93ef4d4f4d6c",
+   "appeal": "조각천으로 기운 곰 인형이 스스로 움직여 다친 인형들을 고친다. 따뜻한 SCP 문서.",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.7,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "451b097c-7a43-4b93-9f40-606a2e2943ac",
+   "appeal": "1939년 여름 영국 시골 저택, 마을 야외극이 열리는 하루. 울프의 마지막 소설.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.5
+   },
+   "cautions": [],
+   "known_for": [
+    {
+     "text": "버지니아 울프의 유작 장편",
+     "url": "https://en.wikipedia.org/wiki/Between_the_Acts"
+    }
+   ]
+  },
+  {
+   "id": "4530bcb0-ab6a-435c-b67f-3c956f295e77",
+   "appeal": "벨라루스 보안당국이 벨라루스어 위키백과 관리자를 체포했다. 인터넷 자유 관련 뉴스.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "4547791e-531a-4803-b3e1-c89273715fa1",
+   "appeal": "멸종 위기 동물들이 보전 노력 덕분에 돌아오고 있다. 지역 공동체가 이끈 성공 사례들.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": []
+  }
+ ]
+}

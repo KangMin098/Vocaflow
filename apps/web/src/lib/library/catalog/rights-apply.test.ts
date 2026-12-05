@@ -62,8 +62,9 @@ describe('computeCatalogRights', () => {
 
   it('미국 발표 경계 — 2026 은 1930 까지, 2027 은 1931 까지', () => {
     const r = row({ published_year: 1931 })
-    expect(computeCatalogRights(r, NOW_2026).verdict).toBe('reject')
-    expect(computeCatalogRights(r, NOW_2027).us).toBe('free')
+    // ⑧: 미국 보호 중이어도 한국 PD 면 kr_only 로 통과
+    expect(computeCatalogRights(r, NOW_2026)).toMatchObject({ verdict: 'pass', us: 'restricted', territory: 'kr_only' })
+    expect(computeCatalogRights(r, NOW_2027)).toMatchObject({ us: 'free', territory: 'global' })
   })
 
   it('SE 번역서 — 근거 없는 번역자는 hold, 근거의 사망연도로 pass', () => {
@@ -86,8 +87,8 @@ describe('computeCatalogRights', () => {
     expect(ok.evidence_urls).toContain('https://www.wikidata.org/wiki/Q123')
   })
 
-  it('CC BY-SA 소스는 hold, CC BY 는 pass, 책마다 다른 소스는 hold', () => {
-    expect(computeCatalogRights(row({ source: 'wikibooks', author_death_year: null }), NOW_2026).verdict).toBe('hold')
+  it('CC BY-SA 소스는 조건부 pass(⑧), CC BY 는 pass, 책마다 다른 소스는 hold', () => {
+    expect(computeCatalogRights(row({ source: 'wikibooks', author_death_year: null }), NOW_2026)).toMatchObject({ verdict: 'pass', share_alike: true })
     expect(computeCatalogRights(row({ source: 'storyweaver', author_death_year: null }), NOW_2026, {}).verdict).toBe('pass')
     const pb = computeCatalogRights(row({ source: 'pressbooks' }), NOW_2026)
     expect(pb.verdict).toBe('hold')
@@ -104,5 +105,75 @@ describe('applyCatalogRights', () => {
     const changed = applyCatalogRights(meta, computeCatalogRights(row({ author_death_year: null }), NOW_2027))!
     expect(changed.themes).toEqual(['love'])
     expect(changed.rights?.verdict).toBe('hold')
+  })
+})
+
+describe('⑧ 2축 판정(한국 + 본국)', () => {
+  const NOW = new Date('2026-12-05T00:00:00Z')
+  const fp = (over: Partial<CatalogRightsRow>) =>
+    computeCatalogRights(
+      {
+        source: 'faded_page',
+        source_id: 'x',
+        author: 'George Orwell',
+        author_death_year: 1950,
+        published_year: 1945,
+        source_url: 'https://www.fadedpage.com/showbook.php?pid=1',
+        curation_meta: { license: 'Public Domain in Canada', origin_country: 'GB' },
+        ...over,
+      },
+      NOW,
+    )
+
+  it('한국 PD·미국 보호 → kr_only 로 통과', () => {
+    const r = fp({})
+    expect(r).toMatchObject({ verdict: 'pass', territory: 'kr_only', kr_status: 'pd', us_status: 'protected', basis: 'kr_death_rule', needs_legal_check: false })
+  })
+
+  it('사망 ≥1963 은 reject (본국이 미국 아니면 본국 규칙 없음)', () => {
+    const r = fp({ author: 'C. S. Lewis', author_death_year: 1963, published_year: 1950 })
+    expect(r.verdict).toBe('reject')
+    expect(r.territory).toBeNull()
+  })
+
+  it('본국 미국 + PG 갱신 누락 → 사망연도 무관 pass · 법률 확인 · 요청 시 내림', () => {
+    const r = computeCatalogRights(
+      {
+        source: 'gutenberg',
+        source_id: '1',
+        author: 'Robert Sheckley',
+        author_death_year: 2005,
+        published_year: 1956,
+        source_url: null,
+        curation_meta: {
+          origin_country: 'US',
+          pg_copyright_note: 'Extensive research did not uncover any evidence that the U.S. copyright on this publication was renewed.',
+        },
+      },
+      NOW,
+    )
+    expect(r).toMatchObject({ verdict: 'pass', territory: 'global', kr_status: 'pd', us_status: 'pd', basis: 'origin_expired_us', needs_legal_check: true, takedown_on_request: true })
+  })
+
+  it('갱신 누락 문구가 없으면 1956 미국 작품은 막힌다', () => {
+    const r = computeCatalogRights(
+      { source: 'gutenberg', source_id: '2', author: 'X', author_death_year: 2005, published_year: 1956, source_url: null, curation_meta: { origin_country: 'US' } },
+      NOW,
+    )
+    expect(r.verdict).toBe('reject')
+  })
+
+  it('CC BY-SA → pass + share_alike · NC/ND reject · 미국 정부물 hold · 항목 라이선스 없음 hold', () => {
+    const base = { source: 'scp_wiki', source_id: 's', author: 'a', author_death_year: null, published_year: 2015, source_url: null }
+    expect(computeCatalogRights({ ...base, curation_meta: { license: 'CC BY-SA 3.0' } }, NOW)).toMatchObject({ verdict: 'pass', share_alike: true, kr_status: 'licensed' })
+    expect(computeCatalogRights({ ...base, curation_meta: { license: 'CC BY-ND 4.0' } }, NOW).verdict).toBe('reject')
+    expect(computeCatalogRights({ ...base, curation_meta: { license: 'US Government work' } }, NOW)).toMatchObject({ verdict: 'hold', basis: 'us_government_work' })
+    expect(computeCatalogRights({ ...base, curation_meta: {} }, NOW).verdict).toBe('hold')
+  })
+
+  it('삽화가 사망 ≥1963 → illustrations_excluded (본문은 통과)', () => {
+    const r = fp({ curation_meta: { license: 'Public Domain in Canada', illustrators: [{ name: 'E. H. Shepard', death_year: 1976 }] } })
+    expect(r.verdict).toBe('pass')
+    expect(r.illustrations_excluded).toBe(true)
   })
 })

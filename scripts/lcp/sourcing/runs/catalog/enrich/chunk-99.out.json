@@ -1,0 +1,667 @@
+{
+ "items": [
+  {
+   "id": "3f03ae15-6ff1-4f6f-b6dd-ba88786f3406",
+   "appeal": "「금고들. 그냥 금고 몇 개.」 무엇이 변칙인지조차 애매한 SCP-SAFE 농담 문서, 형식 자체가 웃음 포인트다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "3f058dab-f5bf-4b08-a6f0-a26c8a81706b",
+   "appeal": "「한 명도 더는 안 된다」 — 시우다드 후아레스의 시 한 줄이 어떻게 라틴아메리카 여성 운동이 됐을까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": [
+    "폭력",
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "3f13c155-065a-4bae-81ff-4822aea4b804",
+   "appeal": "사슴처럼 보이지만 사슴이 아니다. 숲에서 마주치면 안 되는 형체 없는 존재의 SCP 문서.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "3f253329-30be-4d6d-a834-e8ee4cd1feb3",
+   "appeal": "참가자의 목숨이 걸린 퀴즈쇼, 정답을 맞히면 살아남을까? 고전 SCP 문서.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "3f30c194-ae8c-4d83-92be-888b20fc1f34",
+   "appeal": "설치하면 사진 속에 낯선 형체가 나타나는 앱 「MalO」, 그는 무엇을 원할까? 인기 SCP 문서.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "3f429bba-9132-4599-abcc-5766adae4292",
+   "appeal": "좋은 코드를 위한 다섯 원칙 SOLID, 각 글자는 무엇을 뜻할까? 프로그래밍 개념을 쉬운 영어로.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "3f432d2e-53a6-48d1-967d-d62b548eb56c",
+   "appeal": "최근 수십 년 세계 삼림 파괴의 최대 원인은 브라질 소고기 생산이다. 그런데 대부분 국내 소비용이라면?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "3f5d67a8-5109-4729-81e4-b0e27399ea58",
+   "appeal": "인도의 「바퀴벌레」 시위는 디지털 권위주의에 대해 무엇을 드러낼까? 시민 미디어 분석.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "3f6ad943-3cee-43ee-abe5-cb9fbe22bc66",
+   "appeal": "연구 근거를 어떻게 찾고 주장에 녹여낼까? 논증형 연구 글쓰기를 다루는 교재 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "3f6d2829-9df3-41ee-81cb-687c79fb01b4",
+   "appeal": "스놉스 일가가 미시시피 작은 마을을 한 칸씩 집어삼킨다. 포크너 「스놉스 3부작」 둘째 권.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.5
+   },
+   "cautions": [
+    "방언·고어 문체",
+    "성적 내용",
+    "매우 긴 분량"
+   ]
+  },
+  {
+   "id": "3f7fe69e-326a-4dcb-8d75-2352cfff79dc",
+   "appeal": "호르무즈 해협 파병 논의에 한국 시민사회가 반대의 목소리를 낸다. 2026년 반전 여론 기사.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "3f92055d-dcb9-46ed-bea1-c15a86fa129d",
+   "appeal": "인도 북부와 동부에서 홍수·산사태로 50명이 숨졌다. 기후 재해 보도.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.4
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "3f984927-a704-41d3-93a3-3976e14dbbc4",
+   "appeal": "마법의 나무 꼭대기에는 날마다 다른 나라가 찾아온다. 사촌 딕과 함께 오르는 블라이턴 판타지.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.3,
+    "adult": 0.2
+   },
+   "cautions": [
+    "낡은 표현"
+   ],
+   "known_for": [
+    {
+     "text": "블라이턴 「머나먼 나무」 시리즈의 대표작",
+     "url": "https://en.wikipedia.org/wiki/The_Magic_Faraway_Tree"
+    }
+   ]
+  },
+  {
+   "id": "3f9a6d76-882e-4d07-9c7e-f06ef97da0e6",
+   "appeal": "호주 원주민이 수천 년 전 만든 장어 양식 시스템, 버지 빔은 어떻게 작동했을까?",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "3fa19cbf-0294-4a4f-a1bd-aa4910639dc8",
+   "appeal": "세계 경제가 하나로 묶이고 환경 논쟁과 기술이 폭발한 현대, 세계사 교재의 마지막 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "3fb02c27-e0ce-4e02-b5df-c6aff134620f",
+   "appeal": "꽃 농장에서 데이터센터로, 케냐의 새 산업은 같은 대가를 되풀이할까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "3fb52efa-cbd8-40a4-8d60-c69f2c3fb347",
+   "appeal": "화이트섬 화산 참사의 운영사 유죄 판결이 뒤집혔다. 뉴질랜드 법정 뉴스.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.4
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "3fcfa0ce-610b-48bb-94e2-4ae57012bc61",
+   "appeal": "바이킹의 나라에서 행복 지수 높은 복지국가로, 덴마크를 쉬운 영어로 소개한다.",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "3fd929b5-2d7b-4ce7-ab92-06e327438ba5",
+   "appeal": "남중국해의 절박한 항해, 진주와 함께 살인이 배를 덮친다. 1930년대 모험 단편.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현",
+    "폭력",
+    "인종·민족 고정관념"
+   ]
+  },
+  {
+   "id": "3fe4719c-ba65-4dcb-b3f4-dc4562017f61",
+   "appeal": "새 시즌 첫 경기를 시작하는 게임, 그런데 그 게임은 플레이어를 놓아주지 않는다. 공포 SCP 문서.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "3fed1cc0-e276-4049-8658-0fc0639c902e",
+   "appeal": "인도 시킴주 나투라 고개에서 눈사태로 일곱 명이 숨졌다. 사고 보도.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.3
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "3ff676aa-0c08-41b8-aa10-0bcca4a2447b",
+   "appeal": "신장 질환 환자의 영양 관리는 어떻게 해야 할까? 간호 영양학 교재의 신장 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "400bb569-b088-4633-b01f-cbed8f85c558",
+   "appeal": "기차 객실의 평범한 노부인 「브라운 부인」, 소설은 그녀를 어떻게 그려야 할까? 울프의 모더니즘 선언.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "40121c1f-4146-4d8d-9a06-9c09c60681e2",
+   "appeal": "캐나다 총독문학상을 받은 아서 부리노의 시집, 해 아래 일상을 노래한다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "4015c9b7-ba42-4179-b67f-bc7dc3227a68",
+   "appeal": "곧 발사될 낸시 그레이스 로먼 우주망원경, NASA 에임스는 무엇을 보탰을까?",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "40201162-f15b-4541-9a5d-bee1b5387910",
+   "appeal": "크리족과 블랙풋족 사이를 오간 선교사 라콤 신부, 그는 어떤 다리를 놓았을까? 짧은 전기.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.4
+   },
+   "cautions": [
+    "낡은 표현",
+    "인종·민족 고정관념"
+   ]
+  },
+  {
+   "id": "40400383-42b6-40e5-9352-697db2ccecf6",
+   "appeal": "「마이클 잭슨은 살아 있다」는 음모론은 어디서 시작됐을까? 쉬운 영어 문서.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.6,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "40432c32-11df-4fb3-8451-db858280fbf7",
+   "appeal": "이란과 미국의 두 번째 협상, 다음 단계로 기술 전문가 회의를 잡았다. 외교 뉴스.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "406c6aad-d5f1-4cbe-806d-9ad96e7928cd",
+   "appeal": "재봉(sewing)과 뜨개질(knitting)은 영어로 어떻게 구분할까? 청취자 질문에 답하는 학습 팟캐스트.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "409903f7-5eae-4725-8bcf-374a99f8a1f1",
+   "appeal": "왜 어떤 반응은 빠르고 어떤 반응은 느릴까? 반응 속도와 속도 법칙을 다루는 화학 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "40a4a8aa-c560-4e41-be90-1a597825b42b",
+   "appeal": "전쟁을 막으려면 개인은 무엇을 해야 할까? 헉슬리의 평화주의 팸플릿.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "40ab6a16-3f5d-468e-a057-fbec82ea6ad2",
+   "appeal": "한때 세계 절반에 흔했던 말라리아, 많은 지역에서 어떻게 사라졌을까? 지도와 데이터로.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "40c41ab6-77f3-4565-bce9-e98b68c75d85",
+   "appeal": "경찰을 매번 따돌리는 은행 강도, 그런데 이번엔 조금 너무 빨랐다? 1920년대 판타지 단편.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.5,
+    "adult": 0.4
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "40e68a05-39f4-4332-9d4d-f1eed2f7d046",
+   "appeal": "쿠바 해변에 모여든 낙오자들, 낙원에도 문제는 있다. 1950년대 소설.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.4
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "40e75df7-ee0a-4c3c-817f-979c60f23dd9",
+   "appeal": "인도의 대규모 개발 계획 앞에서 그레이트니코바르섬의 숲과 원주민은 살아남을까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "40eaeb4d-f4b7-4e29-b674-cb6bd8877b7e",
+   "appeal": "2025년 2월 18일, 세계 곳곳에서 찍힌 뉴스 사진들을 모았다. 사진 설명 중심의 짧은 글.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.4,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "40ef7839-4f9e-4c85-81f7-eb6efebb2044",
+   "appeal": "젊은 헤밍웨이가 셔우드 앤더슨의 문체를 대놓고 패러디했다. 우스꽝스러운 풍자 소설.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현",
+    "인종·민족 고정관념"
+   ]
+  },
+  {
+   "id": "40f4824c-1473-4906-b552-16f4dae98333",
+   "appeal": "알바니아 청년 시위, 거리 밖 화면에서는 가짜 주장들이 국경을 넘어 퍼졌다. 팩트체크 기사.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "40f697d2-9758-48c0-b3ce-242f9ccaa755",
+   "appeal": "원자는 어떻게 손을 잡아 분자를 만들까? 원자가 결합 이론과 혼성 오비탈 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "410d184d-ea19-4ee8-a3d0-e3c969f3c5a0",
+   "appeal": "전쟁이 끝난 미국, 교외와 TV 그리고 냉전의 공포. 1945~60년 미국사 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "4127804e-b60b-4aa0-9ed5-888a8279df89",
+   "appeal": "「흑인」이라는 말은 어떤 사람들을 가리키고, 그 역사는 어떠했을까? 쉬운 영어 문서.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "412d9ec5-9d7b-4e8e-81a8-549b97d41628",
+   "appeal": "메릴랜드 남성이 카메룬과 관련된 국제 공모 혐의로 기소됐다. 법정 뉴스.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "412e0a8c-cb9e-4adc-bf0d-173d07cafe03",
+   "appeal": "해변에서 주운 유리 조각에 빠져 인생이 바뀐 남자. 울프의 기묘한 단편 「단단한 물건들」.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "413d91ed-3d31-4a4a-a09d-92eaa8222e03",
+   "appeal": "정치란 결국 「누가 무엇을 언제 어떻게 갖는가」다. 정치학 입문 첫 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "414c615d-804a-4952-892b-58d2e24414b2",
+   "appeal": "세상이 끝난 뒤의 반밈 부서, 무덤 앞에서 유령처럼 남은 자. qntm의 짧은 이야기.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "4155423c-2b87-48dc-8376-9b045eb13675",
+   "appeal": "사람들은 더 오래 살지만 나라마다 큰 차이가 남아 있다. 기대수명 데이터 페이지.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "417b4b1c-4766-4f73-ae17-f3acc106a423",
+   "appeal": "1913년 11월, 오대호를 휩쓴 폭풍이 배와 선원들을 삼켰다. 그날 무슨 일이 있었나?",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "418fa378-acf0-4c95-8dc8-09f51a704f30",
+   "appeal": "죽은 아내의 일기를 읽는 남편, 그녀의 유산은 무엇이었나. 울프의 단편 「유산」.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "41a7d8bc-fd18-47eb-af64-2e07e4b5f8a7",
+   "appeal": "태엽 장치로 시간을 다루던 옛 시대, 톱니바퀴가 멈추면 무엇이 남을까? 역사 판타지 SCP 이야기.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "41a804d3-6ccf-4059-b726-b67543881ea5",
+   "appeal": "제1차 세계대전을 동시대에 기록한 연합국 시각의 전쟁사, 그 여덟째 권.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.3
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)",
+    "매우 긴 분량"
+   ]
+  },
+  {
+   "id": "41ab5825-fe11-434f-87f8-db308a6af7a4",
+   "appeal": "미래 우주 산업 인력을 어떻게 키울까? NASA가 시작한 주별 기술 인력 허브 소식.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "41b18651-a728-4dad-a603-37ccd1d17748",
+   "appeal": "음악 천재 장크리스토프의 청년기, 첫사랑과 반항이 시작된다. 노벨상 작가 롤랑의 대하소설.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": [
+    "매우 긴 분량"
+   ]
+  },
+  {
+   "id": "41b76548-02b8-4e33-aca3-603e81b1b809",
+   "appeal": "놀런 감독의 배트맨 세 편, 「다크 나이트 3부작」은 어떤 이야기일까? 쉬운 영어 영화 문서.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.7,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "41c06a0d-59ae-479f-9572-e9b0224f467f",
+   "appeal": "캐나다를 충격에 빠뜨린 살인범 루카 마그노타의 사건 기록. 매우 끔찍한 내용을 포함한다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.3
+   },
+   "cautions": [
+    "폭력",
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "41ca516e-d35d-44dd-8455-e79afd0a6b26",
+   "appeal": "소리는 얼마나 빠르고, 데시벨은 무엇을 재는 걸까? 음파와 소리 세기를 다루는 물리 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "41d0a4e1-b5d0-47b9-a069-634a4f7c9141",
+   "appeal": "처음엔 사업가가 될 생각이 없었던 레베타, 지역 제품만 고집해 성공하기까지. 아이티 창업 이야기.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "41f3c4a3-439c-4d52-a762-dd20cedeb01a",
+   "appeal": "사람들은 도시·마을·시골에 어떻게 흩어져 살까? 새로 연 도시화 주제 페이지 소개.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "41fd8a9f-8da2-433a-bf89-fa830896f7ed",
+   "appeal": "변칙 사건을 다루는 FBI 부서 UIU, 그 사무실은 피자 가게 위에 있다? 1인칭 신입 안내 이야기.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "420cf59b-1af1-4498-96c3-d35b0265f120",
+   "appeal": "나이 구조가 다른 나라들의 질병률을 공정하게 비교하려면? 연령 표준화 방법을 설명한다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "4217cc2e-171f-47e8-a95c-b14a544193de",
+   "appeal": "그림 그리기를 좋아하는 리다, 아빠가 채소를 잔뜩 사 오자 고양이를 그리기 시작한다!",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0
+   },
+   "cautions": []
+  }
+ ]
+}

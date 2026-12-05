@@ -1,0 +1,664 @@
+{
+ "items": [
+  {
+   "id": "21a83e42-dd44-47db-8895-c684d5403e29",
+   "appeal": "스무 살 패트는 구혼자보다 집 「실버 부시」가 더 소중하다. 그런데 집을 잃게 된다면?",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.5,
+    "adult": 0.45
+   },
+   "cautions": [
+    "낡은 표현"
+   ],
+   "known_for": [
+    {
+     "text": "Mistress Pat",
+     "url": "https://en.wikipedia.org/wiki/Mistress_Pat"
+    }
+   ]
+  },
+  {
+   "id": "21aa0f32-3fe0-4290-b8af-012661167cac",
+   "appeal": "영화를 보면서 뜨개질을? 극장에서 뜨개질하는 모임이 인기를 끈다.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.55,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "21ae3038-cf2e-45b9-a921-d9347151ac2f",
+   "appeal": "캐나다 출신 SF 작가 그랜트 앨런의 삶을 친구가 기록한 회고록.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.35
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "21df7f18-1c8d-4f52-a4d0-075e4a9b6abb",
+   "appeal": "「왕은 없다」 — 샌디에이고도 미국 전역 반트럼프 시위에 합류했다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "21e06297-90b0-4fa8-bd33-0677a85605e4",
+   "appeal": "데이터는 왜 이렇게 읽기 어렵게 공개될까? OWID가 더 나은 데이터 팀을 꾸리는 이유.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.15,
+    "adult": 0.35
+   },
+   "cautions": []
+  },
+  {
+   "id": "21e22a5c-9cc9-4802-ac12-f2c9cfce33d1",
+   "appeal": "순진한 선장이 마약 밀수선을 몬다 — 넷플릭스 성인 애니메이션 「캡틴 폴」.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.45
+   },
+   "cautions": [
+    "성적 내용",
+    "폭력"
+   ]
+  },
+  {
+   "id": "21e91c9a-64a9-4632-a39f-e817be5a0e11",
+   "appeal": "1년 뒤 신문을 슬쩍 본 다섯 남자 — 미래를 안다면 운명을 바꿀 수 있을까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": [
+    "낡은 표현"
+   ],
+   "known_for": [
+    {
+     "text": "The Gap in the Curtain",
+     "url": "https://en.wikipedia.org/wiki/The_Gap_in_the_Curtain"
+    }
+   ]
+  },
+  {
+   "id": "22138106-cb93-47b4-9021-ea275bde2f3c",
+   "appeal": "파괴 불가 도마뱀이 새 일자리를 얻는다? SCP 위키의 따뜻한 단편.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "221709e5-19eb-4788-bbe8-f1710b50ced9",
+   "appeal": "소행성 아스페루스로 추방된 사람들 — 존 윈덤이 초기 필명으로 쓴 이색 행성 SF.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "221947f3-b2ea-4f61-9ec2-9a34fdd70dff",
+   "appeal": "보지도 듣지도 못하는 헬렌 켈러가 사회 문제와 장애, 노동에 대해 쓴 글 모음.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "2219e5aa-d69e-44d3-985d-e1e6bf10f9e2",
+   "appeal": "기온은 얼마나 올랐고, 해수면과 빙하는 어떻게 변했을까? 기후변화 데이터 총정리.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.6,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "22222121-f63e-4d4d-a57b-aa51ca4f09e7",
+   "appeal": "속도가 변한다는 것 — 가속도를 식과 그래프로 읽는 물리 교과서 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.55,
+    "adult": 0.35
+   },
+   "cautions": []
+  },
+  {
+   "id": "2234e027-8daa-406f-b04a-ecc5f4b78f3d",
+   "appeal": "아놀드 부부가 아프리카 비행 중 실종됐다 — 아이들이 비밀의 산으로 구조에 나선다.",
+   "audience_fit": {
+    "child": 0.75,
+    "teen": 0.25,
+    "adult": 0.05
+   },
+   "cautions": [
+    "인종·민족 고정관념",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "2235ce7f-8498-4f3b-a245-ce76c7e3a486",
+   "appeal": "채소는 삶을까, 찔까, 구울까? 영양을 가장 잘 지키는 조리법.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.6,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "2244d665-c3e4-4014-9dd7-774a966510d9",
+   "appeal": "바다 밑에 섬만 한 생물이 있다면? 리바이어선 SCP-169.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.65,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "22626bbb-d038-4f27-b805-46e0d7077219",
+   "appeal": "맞으면 「너프」되는 총 — 게이머 문화를 비튼 SCP 유머.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.6,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "22748107-04c0-4923-8b0c-aaec1c090da8",
+   "appeal": "캐나다 축산·낙농업과 미국 무역의 얽힌 문제를 다룬 1930년대 경제 분석.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.05,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "229f55e0-e95f-4e7f-a6a3-4a75f35b8715",
+   "appeal": "존스홉킨스대가 코로나 통계 발표를 멈춘다 — OWID는 이제 WHO 자료를 쓴다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.15,
+    "adult": 0.35
+   },
+   "cautions": []
+  },
+  {
+   "id": "22ad6960-8b82-4be9-a892-a45480661cbb",
+   "appeal": "동물도 식물도 아닌 원생생물 — 진핵생물의 기원을 다루는 생물 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.35
+   },
+   "cautions": []
+  },
+  {
+   "id": "22b4c244-7af4-4777-88fe-6d38de7000d8",
+   "appeal": "범죄 도시를 마음대로 누비는 게임 GTA — 왜 그렇게 인기 있고 논란이 많을까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.55,
+    "adult": 0.45
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "22ba9bce-035d-4dac-a671-496f585d8ad8",
+   "appeal": "「국가 안보」를 해쳤다는 이유로 국적을 빼앗을 수 있는 캄보디아 법.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "22d3b29b-1356-405c-a317-c3f2e3416384",
+   "appeal": "셸리, 드라이든, 엘리엇에서 교육까지 — 루이스의 초기 문학·교육 에세이 아홉 편.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "22da1e51-2971-4164-8f9d-09919f96976a",
+   "appeal": "기억을 지우는 약 「기억소거제」 — 재단이 새로 낸 사용 안내서.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.55,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "22ec6da4-a4c2-4d9b-a6f5-86c6059ce132",
+   "appeal": "셀레나 고메즈가 프로듀서 베니 블랑코와의 약혼을 발표했다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.5,
+    "adult": 0.35
+   },
+   "cautions": []
+  },
+  {
+   "id": "22f2b01c-2ea2-4ba8-ac3d-8f0d59a136fa",
+   "appeal": "마리아나 해구에서 건져 올린 기록 — 1인칭으로 쓰인 우주적 공포 SCP 단편.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "23067288-89a7-40c5-9cf8-6299bd55b616",
+   "appeal": "사람을 놀래키려 애쓰는데 하나도 안 무서운 존재 — 「너무 무서워」 SCP-2006.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.65,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "231d708d-1ad0-45b3-bcf2-d0b07da0581d",
+   "appeal": "금주법 시대 시카고 갱 두목 토니 페렐리 — 냉혹한 갱단 세계의 이야기.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "232e41b6-d7b0-4c90-9691-95fe61916c62",
+   "appeal": "시위할 나이는 되는데 출마는 이르다? 서아프리카 청년과 미완의 민주주의.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.55,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "232e6af1-43d3-4e2a-b43e-b789f9771e28",
+   "appeal": "「telescope」는 어디에 강세가 올까? 과학 단어 발음 수업.",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.6,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "235391da-b679-4417-8727-c5dab4dd4fb6",
+   "appeal": "풍선으로 세계를 일주하고 기록을 깬 모험가 스티브 포셋 이야기.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.6,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "2363a083-e561-44da-ab6f-74ba1f333b81",
+   "appeal": "세상 모든 나라에서 사람들이 예전보다 오래 산다 — 기대수명의 역사.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.55,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "23645172-c255-4ffe-a584-51d15e0382c6",
+   "appeal": "화상 입은 아이를 옮기던 멕시코 해군 의료기가 텍사스 앞바다에 추락했다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.4
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "236629a5-1063-4730-a084-528e04720b68",
+   "appeal": "공연 도중 관객 위를 날던 「하늘을 나는 차」 소품이 고장 나 비욘세가 무대를 멈췄다.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.55,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "23740704-1c47-48b4-9f0a-e998e2e388b5",
+   "appeal": "유엔에서 성소수자와 재생산 권리를 공격하려는 국제 연합이 꾸려지고 있다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "238ac177-3a88-4c44-8833-eefdae33a64f",
+   "appeal": "디고리와 폴리가 마법 반지로 세상 밖으로 나간다 — 나니아가 처음 태어나는 순간.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.55,
+    "adult": 0.4
+   },
+   "cautions": [],
+   "known_for": [
+    {
+     "text": "The Magician's Nephew",
+     "url": "https://en.wikipedia.org/wiki/The_Magician%27s_Nephew"
+    }
+   ]
+  },
+  {
+   "id": "2390bf5c-1e37-4574-a3aa-40340d787fd5",
+   "appeal": "입장을 정하고 설득하는 글 — 주장문 쓰기를 다루는 글쓰기 교과서 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.55,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "2393626f-67ce-4fb6-ac46-dc3ff625cc26",
+   "appeal": "대기 오염으로 해마다 몇 명이 죽을까? 연구마다 다른 추정치를 비교한다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.55
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "23958c87-b10b-4023-9e95-982b0a341440",
+   "appeal": "공개를 앞둔 인도 힌디어 액션 스릴러 「하이완(야수)」에 대한 짧은 항목.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.3
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "23960d4e-a4b2-49e9-b3e5-371451bb4726",
+   "appeal": "「백 투 더 퓨처」의 마이클 J. 폭스 — 파킨슨병과 싸우며 재단을 세운 배우.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.6,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "2399bf20-7fa0-4c3d-baa7-add9b169d83e",
+   "appeal": "1871년 위스콘신 큰 숲 속 통나무집, 네 살 로라의 한 해 — 사냥, 버터 만들기, 겨울밤 바이올린.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.4,
+    "adult": 0.35
+   },
+   "cautions": [
+    "낡은 표현"
+   ],
+   "known_for": [
+    {
+     "text": "Little House in the Big Woods",
+     "url": "https://en.wikipedia.org/wiki/Little_House_in_the_Big_Woods"
+    }
+   ]
+  },
+  {
+   "id": "23a03bfc-bd87-43d2-9965-888796f2f44e",
+   "appeal": "코르테스의 통역사가 된 원주민 여인 마리나 — 아즈텍 정복의 한가운데 선 사랑.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.25,
+    "adult": 0.45
+   },
+   "cautions": [
+    "폭력",
+    "인종·민족 고정관념",
+    "성적 내용"
+   ]
+  },
+  {
+   "id": "23bb61b7-f6b7-4ffd-ba51-1c4ceec7fd26",
+   "appeal": "동물을 돌보고 싶은 아이들 — 그린 메도스에서 새와 짐승을 키우는 이야기.",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.15,
+    "adult": 0.05
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "23d873cd-e9d4-4320-a943-81b30a40d26b",
+   "appeal": "갈리시아 문학은 땅에 뿌리를 둔다 — 수상 작가가 말하는 언어와 정체성.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "23e8d627-93b9-477d-b9b0-a167a618246f",
+   "appeal": "한국 인구는 줄어들 것이다. 멈추려면 출산율·수명·이민이 얼마나 바뀌어야 할까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "2407c283-7ca4-4122-bbd4-ca2172c4b42c",
+   "appeal": "뉴욕 톰킨스 광장의 핼러윈 개 퍼레이드 — 35번째 행사와 차량 사고 소식.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.45,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "24215e9a-c8fc-4fd9-9f35-b543652ee290",
+   "appeal": "런던을 조금, 영국 시골길을 많이 — 발길 닿는 대로 걷는 여행기.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.15,
+    "adult": 0.4
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "2427dce1-9fa1-4f44-8c32-f1436823b249",
+   "appeal": "그림이 가득한 블라이턴의 자연 책 — 새·나무·꽃을 아이 눈높이로 소개한다.",
+   "audience_fit": {
+    "child": 0.75,
+    "teen": 0.1,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "242ec73a-26cf-4eec-a776-65930c47a684",
+   "appeal": "곰에게 쑥대밭이 된 마을 — 욕설 섞인 제목만큼 황당한 SCP 블랙코미디.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.4
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "24346725-3a97-4123-96ed-a448ce25ff1d",
+   "appeal": "독감으로 아직도 해마다 수십만 명이 죽는다. 위험은 얼마나 줄었을까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "2448c43e-3641-4bca-84de-e1d0b40af7db",
+   "appeal": "눈에 안 보이는 세계를 어떻게 볼까? 빛의 성질과 현미경을 다루는 미생물학 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.35
+   },
+   "cautions": []
+  },
+  {
+   "id": "2467ddae-d7b0-4bd1-b4f7-5ddb1b746419",
+   "appeal": "인도의 터번 — 지역마다 다른 모양과 뜻을 소개하는 정보 그림책.",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "2477c343-53c5-40aa-9476-9f3b6fa11040",
+   "appeal": "미국 마이애미 가든스 운하에서 발견된 시신의 신원을 경찰이 확인했다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.35
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "247e459b-0fdb-4c8e-992c-b38a3980e4cb",
+   "appeal": "인도양의 바닷길과 동서 교류 — 중세 초기 세계를 잇는 무역을 다루는 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "2480946a-94fb-483e-8f89-0f47d5eef306",
+   "appeal": "이스라엘 참가에 반발해 네 나라가 유로비전 2026에서 빠졌다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "24817cd3-1a94-4362-827b-e19dab3c6102",
+   "appeal": "미네소타 주 상원의원이 주거 침입으로 유죄 평결을 받았다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.25,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "2485c6f3-6fb1-4062-8e97-18361588fa9f",
+   "appeal": "6월의 아름다운 결혼식 — 그런데 신부가 죽은 채 발견된다. 범인은 누구일까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "2486f1a0-b9d2-4f80-8ab6-8de6bbb0ecde",
+   "appeal": "왕을 우주의 황제로 만들어 줄 황금 새가 있다 — 그 새를 찾아 떠나는 이야기.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.15,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "24b5dae7-721d-4558-bf14-f7dbeb80d50e",
+   "appeal": "전쟁 책은 아니지만 전쟁의 그늘이 드리운 캐나다 단편들.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.45
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "24b5fca8-f331-4a34-9a06-0b2d0b5536e8",
+   "appeal": "포크너가 쓴 고향 미시시피 — 에세이이면서 소설 같은 고백.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.55
+   },
+   "cautions": [
+    "인종·민족 고정관념",
+    "낡은 표현"
+   ]
+  }
+ ]
+}

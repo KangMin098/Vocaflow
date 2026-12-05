@@ -22,6 +22,11 @@ export const HARVEST_SIGNALS: SignalDef[] = [
   { key: 'rank', signal: 'se_rank', rank: true },
   { key: 'ratings_count', signal: 'ol_ratings', rank: false },
   { key: 'want_to_read', signal: 'ol_want_to_read', rank: false },
+  // ⑧ 새 소스(2026-12-05) — 소스 안 백분위로만 쓴다(소스끼리 비교하지 않는다)
+  { key: 'faded_page_downloads', signal: 'faded_page_downloads', rank: false },
+  { key: 'pg_downloads_30d', signal: 'pg_downloads_30d', rank: false },
+  { key: 'rating', signal: 'scp_rating', rank: false },
+  { key: 'pageviews', signal: 'wiki_pageviews', rank: false },
 ]
 
 export interface PopularityInput {

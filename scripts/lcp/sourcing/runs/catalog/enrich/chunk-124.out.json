@@ -1,0 +1,673 @@
+{
+ "items": [
+  {
+   "id": "9300bec1-2fb0-4301-8ca8-11fd589a5a0e",
+   "appeal": "대학을 그만두고 마이크로소프트를 세운 빌 게이츠. 컴퓨터 혁명과 자선 사업까지 한눈에.",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.7,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "933b5a4b-064b-4f0f-a75a-1d5f6f8e921c",
+   "appeal": "폭우와 홍수로 남아공에서 최소 300명이 숨졌다. 재난 현장을 전하는 기사.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "93677609-9176-4ebe-934e-8866bc7fe751",
+   "appeal": "새 규정이 도입된 2026년 F1 시즌. 어떤 팀과 드라이버가 경쟁할까?",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "93680a70-e1a7-467f-bd1b-a185f4b262af",
+   "appeal": "붉은 칼 하나에 얽힌 SCP 문서. 무엇을 베고, 왜 위험한가?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "936e25fe-5abd-4217-9a42-5e0100dcc4e7",
+   "appeal": "NASA가 미국 12개 기관에 연구비를 지원한다. 미래 우주 인력을 어떻게 키울까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "9377c5aa-b8fc-4087-8dfe-9dbcc6e23371",
+   "appeal": "소화기 건강과 영양의 관계를 다룬 간호사용 영양학 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "9380a178-a1ee-482e-acd6-74eb1cf77565",
+   "appeal": "캐나다 하일랜드 협회의 옛 회의록을 찾아낸 작가가 스코틀랜드 이민사를 들려준다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.4
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "9385a2dd-541d-4362-ac28-88d4ed422175",
+   "appeal": "방학에 시골 할머니 댁에 간 음보자와 수탉의 모험. 그림책.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "938783e9-1653-4c3c-8b0e-3d7e14a15b62",
+   "appeal": "방송 진행자에서 미국 국방장관이 된 피트 헤그세스의 경력.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "9389f44f-17f9-400f-98ad-7259fcfc119a",
+   "appeal": "호주 빅토리아주가 아스트라제네카 백신 접종 대상을 넓혔다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "939ccd42-6034-4bda-95d0-531f93b99f4e",
+   "appeal": "권투 링에 출몰하는 유령. 하워드의 짧은 초자연 미스터리.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력",
+    "공포"
+   ]
+  },
+  {
+   "id": "93bb5386-1cd4-48dd-9dff-fa7ab6f80efa",
+   "appeal": "얼굴에 쓰면 그 사람을 지배하는 가면. SCP-035는 끊임없이 말을 걸어온다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.7,
+    "adult": 0.6
+   },
+   "cautions": [
+    "공포",
+    "폭력"
+   ]
+  },
+  {
+   "id": "94016221-4f9c-4f3c-9cf5-f15465b3243b",
+   "appeal": "혼자 땅을 개척하는 여성 리나 애슐리. 거친 땅에서 자기 자리를 만들어 간다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "940484f1-fd08-4c0e-ae15-2cb0418f728c",
+   "appeal": "골동품 체스 컴퓨터가 체스를 둔다. 그런데 지면 무슨 일이 생길까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "942375a6-6f4b-418d-be2d-6515cea5c515",
+   "appeal": "볼리비아 산불에 맞선 몽코스 원주민 여성들. 공동체가 불을 막아 낸 방법.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "9437d5e4-b130-4023-8cff-fdfb97147a4b",
+   "appeal": "작은 나라 산마리노가 아르테미스 협정에 서명했다. 달 탐사 협정은 무엇일까?",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "943e46fa-bb59-4a4e-98d1-3236112a6e07",
+   "appeal": "원자 속 세계를 탐험하는 『무한 속으로』의 속편. 거대한 세계로 간 1920년대 SF.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.4
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "94401735-8c95-4c39-ae79-74f954f81ed0",
+   "appeal": "사촌에게 짓궂은 장난을 시키길 좋아한 조시. 이번 내기는 어떻게 끝날까?",
+   "audience_fit": {
+    "child": 0.6,
+    "teen": 0.4,
+    "adult": 0.3
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "9441908a-e463-4871-94c5-075dbd63c9cf",
+   "appeal": "도시는 계획가가 아니라 사람이 만든다. 제인 제이콥스의 생각을 쉬운 영어로.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "94853853-ab34-42e0-a067-aad3d963b1a6",
+   "appeal": "끝없이 커지는 화물선. 안에는 무엇이 있을까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": [
+    "공포"
+   ]
+  },
+  {
+   "id": "949ebc08-b02b-49de-9923-e937fed02d69",
+   "appeal": "레이디 가가를 발굴한 것으로 알려진 음악 프로듀서 웬디 스탈랜드.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "94b74877-b211-4c22-8fc1-05de6ea46330",
+   "appeal": "그물, 낚싯대, 맨손까지. 우리 마을 사람들은 어떻게 물고기를 잡을까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "94bbd810-818e-4251-90fe-76a5c4b8d9d0",
+   "appeal": "나비처럼 날고 싶은 돼지. 꿈을 위해 어떤 방법을 시도할까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "94be7082-8c53-42cf-a834-0a3acae544f5",
+   "appeal": "끔찍하게 일그러진 자와 죽음의 검은 개. 하워드의 남부 고딕 공포.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력",
+    "공포",
+    "인종·민족 고정관념"
+   ]
+  },
+  {
+   "id": "94cda1df-6cfb-4195-8a1b-2ef8fc07d66c",
+   "appeal": "멕시코 맥주 도스 에키스와 유명한 광고 캠페인.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.4
+   },
+   "cautions": [
+    "음주"
+   ]
+  },
+  {
+   "id": "94dfa9dd-f4da-4ea5-a905-e4a67d80417d",
+   "appeal": "캐나다 시인 덩컨 캠벨 스콧의 서정시와 발라드 모음.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현",
+    "인종·민족 고정관념"
+   ]
+  },
+  {
+   "id": "94e32d57-c96a-425d-b81f-9914679796ba",
+   "appeal": "엠폭스 확진과 사망 데이터를 탐색하는 자료 페이지.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "94e76239-10bf-4da6-a561-c4d2488e7ecb",
+   "appeal": "헌법 초안을 다듬은 제임스 매디슨. 왜 그를 미국 헌법의 아버지라 부를까?",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "94edf417-bba8-4653-9648-697ee7367374",
+   "appeal": "세상은 에너지가 너무 적고 너무 더럽다. 두 문제를 동시에 풀려면?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "9506b548-44ab-47c5-bbe9-793b355ea0f7",
+   "appeal": "ADHD 진단을 받는 어른이 늘고 있다. 정말 늘어난 걸까, 더 잘 찾는 걸까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "9506eb91-09a5-45ec-ad55-623e97af2e5c",
+   "appeal": "인도 재벌가의 며느리가 된 라디카 머천트.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "951581b2-e486-4baf-bc53-8b85f7a4cd23",
+   "appeal": "바다 한가운데 솟아오른 땅, 그리고 거대한 존재. 러브크래프트 초기 단편.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": [
+    "공포",
+    "약물"
+   ],
+   "known_for": [
+    {
+     "text": "러브크래프트 초기작",
+     "url": "https://en.wikipedia.org/wiki/Dagon_(short_story)"
+    }
+   ]
+  },
+  {
+   "id": "952071b2-6472-477a-ba61-f538c1ecd9ed",
+   "appeal": "인간은 어떻게 도덕적으로 사는가? 가톨릭 신학자의 윤리 에세이.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "95209004-7a63-4ace-8846-7624a1d1ed93",
+   "appeal": "이야기꾼 카이룽이 매트를 펴면 이야기가 시작된다. 장식적 문체의 액자식 이야기.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": [
+    "방언·고어 문체",
+    "인종·민족 고정관념"
+   ]
+  },
+  {
+   "id": "953bbc91-5e38-40d6-ba1b-cf4c2bc182d3",
+   "appeal": "장편 하나, 발췌 셋, 단편 스물셋. 헤밍웨이를 한 권으로 맛보는 선집.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.7
+   },
+   "cautions": [
+    "폭력",
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "9560f719-7071-4723-889b-211147adaad8",
+   "appeal": "용들은 어디로 갔을까? 아이의 상자 속에서 시작되는 따뜻하고 슬픈 SCP 이야기.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.7,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "958a80e3-1cc1-4f66-9eb9-e66d9a0f080d",
+   "appeal": "으스스하게 늘어진 유령 표지판. 제목부터 장난인 SCP 농담 문서.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.6,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "958acdfc-063e-49c7-b5e8-84745704cf93",
+   "appeal": "지금 미국 이민은 역사적으로 많은 편일까? 장기 인구조사 데이터로 본다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "95994a29-6901-4579-8e49-d8a611bf9234",
+   "appeal": "2026년 프랑스 전쟁 영화 「빛과 그림자」를 소개하는 짧은 문서.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.4
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "95bae969-7297-4447-a026-624890f039f2",
+   "appeal": "공부는 잘 못하지만 아는 것이 있는 카도구. 그의 삶은 어떻게 바뀌었을까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "95c3f899-155b-4729-a3ea-12883fc0dd15",
+   "appeal": "노래를 잃어버린 뻐꾸기가 목소리를 되찾으러 나선다. 그림책.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "95d1af56-555c-49fd-b0a3-5640c933a1e2",
+   "appeal": "NASA 글렌 연구센터가 수십 년 비행 연구로 이룬 항공 혁신.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "95d5d1a5-d765-47e9-a8b1-ab6d6c0e1050",
+   "appeal": "대기오염은 소득이 오를수록 나빠지다 결국 좋아질까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "95d98bbb-1d25-4504-bc22-839ba2b0d6df",
+   "appeal": "NASA가 텍사스 농지 위를 저공비행한다. 무엇을 측정하려는 걸까?",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.5,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "95f7e20d-b9b4-4d5c-aa16-9ca48d0127fa",
+   "appeal": "유령은 아니지만 유령 같은 무언가. 윈덤의 짧은 이야기.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "961f934d-5d5a-484d-9e89-dde6e19a62e9",
+   "appeal": "『39계단』의 작가이자 캐나다 총독 버컨이 세상을 떠나기 직전에 쓴 회고록.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.6
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "965fd015-88bf-41fd-bbc2-1a43a8cfb33f",
+   "appeal": "자신을 구하느라 한 의사가 목숨을 잃었음을 안 방탕한 청년. 그는 비밀스러운 선행을 시작한다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": [
+    "낡은 표현"
+   ],
+   "known_for": [
+    {
+     "text": "여러 차례 영화화",
+     "url": "https://en.wikipedia.org/wiki/Magnificent_Obsession_(novel)"
+    }
+   ]
+  },
+  {
+   "id": "966c4bf3-969a-4925-8b6f-c70e43e7e132",
+   "appeal": "가짜 영상과 지어낸 전쟁. 신두르 작전 중 인도 주류 언론은 어떻게 실패했나?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "967de7fc-0db2-4f75-bff9-32666c5bd613",
+   "appeal": "극빈곤선이 하루 3달러로 바뀌었다. 무엇이 달라졌고 왜일까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "9691aa5b-5b79-41d1-8db4-7ced3fa1be8b",
+   "appeal": "남북전쟁 전후 미국 변경의 무법자들. 잔혹했던 프런티어 역사.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "96953f29-2e43-4ed8-ac60-73d4276fe732",
+   "appeal": "시골역에서 기차에 오른 여자와 오빠, 약혼자. 어두운 막간이 시작된다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "969edef4-3ccc-43f2-ab1d-619687ea67a5",
+   "appeal": "더 적은 땅에서 더 많은 식량을. 농업 생산성이 굶주림과 야생동물 모두에 왜 중요할까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "96a62e92-6c88-4f07-b3bb-d874b15209f7",
+   "appeal": "장난꾸러기 원숭이와 물고기의 우정. 서로 다른 둘이 친구가 될 수 있을까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "96a72c06-bbc2-4fd1-a259-2271387b9517",
+   "appeal": "2020년 호주 보궐선거 후보에게 묻는 위키뉴스 인터뷰.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "96cbca54-fe98-4a41-80d3-64e0d9d1d10a",
+   "appeal": "벌집을 건드린 두 아이, 쏟아져 나오는 벌떼. 그림책.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "96cf505c-bbf8-4fd0-9bf3-f0a266a1ad18",
+   "appeal": "여왕개미를 밀수하려던 네 남자가 케냐 법원에서 벌금형을 받았다.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "96cfaacb-411a-4f3a-baa1-11b4e36c15fb",
+   "appeal": "사고를 몰고 다니는 떠돌이 벤이 19번지에서 또 사건에 휘말린다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "96d4995a-06f5-4d24-84eb-0252233acb36",
+   "appeal": "더들리가 자기를 더 봐 주길 바란 글렌. 몽고메리의 짧은 로맨스.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "96d63d51-9005-447f-a9fb-1649ae3d785f",
+   "appeal": "알고리즘이 결정하기 전에. 나이지리아 퀴어 이야기꾼들의 저항.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "96d796ae-5770-4ed2-bd21-189c9e1aa691",
+   "appeal": "연쇄살인범 에드먼드 켐퍼에 관한 문서.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.4
+   },
+   "cautions": [
+    "폭력",
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  }
+ ]
+}

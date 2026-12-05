@@ -1,0 +1,658 @@
+{
+ "items": [
+  {
+   "id": "9d0e29dd-beb9-4bdc-9118-b1a343295418",
+   "appeal": "세계 출산율은 어떻게 떨어져 왔을까? 나라별 출생 패턴의 변화.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "9d22d56c-e8e9-4e4c-b837-1a9364c6a96f",
+   "appeal": "사람이 살 수 있는 땅의 절반이 농업에 쓰인다. 그 대부분은 가축을 위한 땅이다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "9d23f607-5e9a-44c5-8c20-c3d2d140a752",
+   "appeal": "캐나다인다움은 어디서 올까? 총독 빈센트 매시의 정체성 에세이.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "9d4559ac-c363-4f92-b5f4-479c92289096",
+   "appeal": "아기가 가장 안전하게 태어나는 나라는 어디일까? 비교가 어려운 이유까지.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "9d57752b-3426-4a90-ad93-1c555a92862b",
+   "appeal": "미국 운동선수 크리스티나 커크먼에 관한 짧은 문서.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "9d5dcfdd-e986-4d01-8ecb-2542cdfa29de",
+   "appeal": "금을 사랑한 거물 골드핑거. 카드 사기에서 포트녹스 습격 계획까지 본드가 쫓는다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.7
+   },
+   "cautions": [
+    "폭력",
+    "성적 내용",
+    "인종·민족 고정관념"
+   ],
+   "known_for": [
+    {
+     "text": "1964년 영화화",
+     "url": "https://en.wikipedia.org/wiki/Goldfinger_(novel)"
+    }
+   ]
+  },
+  {
+   "id": "9d8a1dd4-c055-47d4-89ec-9f2db3ac0331",
+   "appeal": "죽은 자들이 머무는 곳 '아라 오룬'. qntm이 쓴 사후 세계 SCP.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.7
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "9d8aac21-789a-4ae5-a829-bceea1761144",
+   "appeal": "글래스 박사의 정기 심리 평가 기록. 연구원들의 속내가 드러난다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "9d98745e-9651-4cdb-bdb1-f68942890bf6",
+   "appeal": "집과 변화를 무엇보다 싫어하는 소녀 팻. 사랑하는 실버 부시가 바뀌어 간다.",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "9d9d65bd-bd80-40f4-8a57-cfb9ecd69ba6",
+   "appeal": "헬기 추락의 원인은 객실에 묶어 두지 않은 펭귄? 남아공 항공당국의 조사 결과.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.7,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "9da25577-c8df-4774-9bc7-e1232bcb7450",
+   "appeal": "유럽 교통경찰이 음주운전 단속 캠페인을 시작했다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "9db07e3a-9951-41cf-a773-af1606783786",
+   "appeal": "미국 경제는 민주당과 공화당 대통령 중 누구 때 더 좋았을까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "9dbdbd09-7ed8-4272-b6f1-dc87cc6cb648",
+   "appeal": "이주 데이터는 어디서 오고, 어떻게 정의될까? 자료의 출처 설명.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "9dc3fcf4-6ddb-475d-a9bd-7635cd48e915",
+   "appeal": "가끔 나는 나를 불쌍히 여겨 밖으로 나간다. 시적인 제목의 SCP 문서.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "9dc4542b-a8b3-4565-b134-bc4800625977",
+   "appeal": "가난한 시골 학교 선생님 마거릿과 그녀의 책. 몽고메리 단편.",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.5,
+    "adult": 0.4
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "9dc79a7e-4f4c-485e-af54-ddb4c131c165",
+   "appeal": "수십억 명이 쓰는 하루 전기는 에어컨 4분어치. 에너지 불평등을 체감하게 하는 글.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "9def2b5e-fa54-47d5-9a66-8e5770ee1bb3",
+   "appeal": "일본 스피드 스케이터 등 그날의 사진으로 본 세계.",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.5,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "9e150ccb-001a-4a9a-80df-24ec3a38aa94",
+   "appeal": "70년 만에 아르헨티나 법원이 '학살 작전'을 반인도 범죄로 판결했다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": [
+    "폭력",
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "9e3a10b6-47f5-4823-b4c8-e16f1ad7bfd7",
+   "appeal": "부모가 십대 자녀의 SNS를 지도해야 한다는 미국심리학회 권고.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.7,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "9e3b80cf-c654-49b9-b897-ba197934a7c5",
+   "appeal": "태풍 판폰이 필리핀 중부를 강타했다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "9e57a172-c766-4595-abef-4cd9bf629a48",
+   "appeal": "세계 인구 85%가 하루 30달러 미만으로 산다. 빈곤을 줄이려면 왜 성장이 필요할까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "9e68f42e-f078-4cf0-a9c8-30eeea5b2a45",
+   "appeal": "COP31은 실패였다. 기후 위기의 최전선에 선 작은 섬나라들은 이제 어디로 가야 할까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "9e6a8260-b48c-4ab1-8538-b1704c8f1f22",
+   "appeal": "OWID 사이트 검색 기능 개선을 알리는 공지.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "9e7ed55c-15ac-4d3e-9b3d-fe004d6f6407",
+   "appeal": "평화로운 캠핑이 딕의 납치로 바뀐다. 페이머스 파이브 8권.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.4,
+    "adult": 0.1
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "9e81d0e3-bfac-481f-b56e-bbc564cc922d",
+   "appeal": "초록 도마뱀과 도마뱀붙이가 친구가 되면서 서로 배우는 것들.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "9e867f26-e9c5-4ca6-983e-40715380cde5",
+   "appeal": "냉전 이후 분쟁으로 수백만 명이 죽었고 그 대부분은 아프리카 내전이었다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "9e873d65-6778-4355-963c-9b612a46f109",
+   "appeal": "로블록스 부정행위를 밝혀낸 플레이어가 기네스 기록에 올랐다.",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.7,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "9eb951b5-ae5c-4fed-aca1-2c55fb183390",
+   "appeal": "값싼 쓰레기 관리가 플라스틱 오염을 막는 열쇠가 되는 이유.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "9ec2907d-eb28-4508-8f32-8055cf666538",
+   "appeal": "OWID 인터랙티브 지도 기능 개선 소개.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "9ec55c4e-00f8-4977-9eb5-7fc9f3141153",
+   "appeal": "과장해서 발음하면 더 잘 들린다? 재미있는 발음 연습.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.7,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "9edd40ef-5ff4-447f-9e68-b42a514bc555",
+   "appeal": "코로나 확진자 1명에 호주 뉴사우스웨일스 4개 지역이 봉쇄되었다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "9eecb98e-1340-44ee-97f6-83e9886a1502",
+   "appeal": "개미만 한 사람들이 사는 나라 미누니에 들어간 타잔. 시리즈 10권.",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.6,
+    "adult": 0.4
+   },
+   "cautions": [
+    "인종·민족 고정관념",
+    "폭력"
+   ]
+  },
+  {
+   "id": "9efd3689-6341-4649-be64-678b2f7dfa7e",
+   "appeal": "강풍을 동반한 거대한 기상 시스템이 텍사스를 휩쓸었다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "9f14dff6-245b-4c91-ad6d-be0fddcb1641",
+   "appeal": "타잔과 원숭이 은키마가 오파르의 보물을 노리는 공산주의 음모와 맞선다. 시리즈 14권.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.5,
+    "adult": 0.4
+   },
+   "cautions": [
+    "인종·민족 고정관념",
+    "폭력"
+   ]
+  },
+  {
+   "id": "9f179ab3-b13d-4bff-909e-4c315d0bc69c",
+   "appeal": "수지의 새 모형 비행기를 둘러싼 세븐의 사건. 시크릿 세븐 8권.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.3,
+    "adult": 0.1
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "9f1de6fb-d556-4e1f-92e6-d2d4b61dafb8",
+   "appeal": "노섬벌랜드 절벽 위 외딴집, 그리고 땅 밑의 미스터리.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "9f5e8ec5-0df2-4403-bd82-99326ce0bcde",
+   "appeal": "국경을 넘는 연대는 어떻게 아프리카 시민 공간을 지킬 수 있을까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "9f686dcc-d958-461f-b997-44ba2d0d3ed6",
+   "appeal": "스스로 생각하는 계산기. 숫자 대신 대화를 원한다면?",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "9f6b2d7d-181c-4117-a985-2368876335ad",
+   "appeal": "인간이 없는 세상으로 가는 문. 그 너머는 어떤 모습일까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "9f78246f-2885-428b-8ea3-fd40c7e83ee1",
+   "appeal": "인도네시아 상어 지느러미 등 그날의 사진으로 본 세계.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.5,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "9f824aa5-8250-48cf-bd19-dabdb594a683",
+   "appeal": "현대 국가와 정치경제. 이니스의 경제사 논문 모음.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "9f915b4e-69ff-4aab-9c90-db15a96ee796",
+   "appeal": "코먼웰스 단편상의 AI 사용 의혹은 카리브 문학에 무엇을 묻는가?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "9f94d3d7-58e6-4249-84b1-4ac3da52bcc0",
+   "appeal": "굿이어 비행선은 100년째 미국 하늘을 날고 있다.",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.7,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "9fc22f06-7e38-4b3f-a01e-539d48a65ace",
+   "appeal": "보트를 타고 떠도는 행상 가족의 여름 이야기.",
+   "audience_fit": {
+    "child": 0.6,
+    "teen": 0.5,
+    "adult": 0.3
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "9fca617d-b3f7-4b7c-905a-543f280662ab",
+   "appeal": "핵전쟁 뒤의 세상, 바퀴가 금기가 된 마을. 윈덤의 짧은 SF.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.7,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "9fcbf99e-61fc-4cdb-8aad-f9d3aa85277d",
+   "appeal": "파키스탄 배우 두레피샨 살림에 관한 짧은 문서.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "9fd8bbf4-c636-4208-b60a-3a08b1ad2732",
+   "appeal": "죽음이 재단 기지에 들어왔다. 「오, 죽음」은 반복되는 하루를 그린다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.7
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "9fe10043-5729-4bef-9e8f-6ff630781a73",
+   "appeal": "이 문서 읽기를 멈추지 마시오. 읽는 행위가 곧 장치가 되는 SCP.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.7,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "9fe53daa-6855-46a4-828a-fcf3890d34d7",
+   "appeal": "브랭섬 장군의 집에서 이상한 일이 벌어진다. 시크릿 세븐 14권.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.3,
+    "adult": 0.1
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "9ffb3996-b819-477f-9649-6158cbff545d",
+   "appeal": "고대와 르네상스를 노래한 에레디아의 소네트 영역본.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.4
+   },
+   "cautions": [
+    "방언·고어 문체"
+   ]
+  },
+  {
+   "id": "a0043533-63d4-46e0-befd-ae32253805db",
+   "appeal": "기후 변화로 터전을 잃은 사람들이 무국적자가 될 수 있다는 경고.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "a0082ac4-17db-45e4-8bc5-0ee4df26f158",
+   "appeal": "익명 DM이 데이터가 되어 변화를 만든다. 북마케도니아 학생 플랫폼.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "a0186899-f589-48df-a4c6-5733a3b9fef5",
+   "appeal": "코로나 기간 '초과 사망'은 얼마나 됐을까? 데이터 탐색.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "a036574a-9365-4369-84f2-6f6f07c18ffd",
+   "appeal": "정략결혼에 내몰린 공주 조피아 도로테아와 쾨니히스마르크 백작. 실화 바탕의 궁정 비극.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": [
+    "낡은 표현",
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "a052d145-6926-456f-99d5-d730e27a10ae",
+   "appeal": "지부티가 아르테미스 협정에 72번째로 서명했다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.4,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "a062e0cf-07ea-4b1f-b084-16b2f33f294c",
+   "appeal": "제9 변전소에서 무슨 일이 있었나. The Great Hippo의 SCP 이야기.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "a0635e3f-ef41-4326-9245-c0402857b6ba",
+   "appeal": "가나 사람 상당수가 전통 약초에 의존한다. 서양 약 대신 토착 식물이 주는 대안.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "a06b2fb6-e99e-4136-9d72-b8bffdfac736",
+   "appeal": "고아 사촌 스너비와 친구 바니가 록킹다운 저택의 비밀 지하실에 들어간다.",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.4,
+    "adult": 0.1
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "a06c1019-8e64-44ca-8553-68509b1388bc",
+   "appeal": "이민자는 어디서 태어나 어디서 살까? 인터랙티브 도구로 보는 이주.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "a07209de-06fa-455d-83a5-a2241b6b3d42",
+   "appeal": "별거 중이지만 이혼은 안 한 조세핀 부부. 몽고메리의 짧은 로맨스.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  }
+ ]
+}

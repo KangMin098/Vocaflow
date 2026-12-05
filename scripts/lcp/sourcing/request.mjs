@@ -183,6 +183,17 @@ async function planCatalog(client, req, owned, now) {
   return planFromCatalog(req, rows, { owned, now })
 }
 
+/** ⑧ 확인 단계 한 줄 경고 — 한국 전용·법률 확인·동일조건·요청 시 내림 */
+export function rightsWarnings(r) {
+  if (!r) return ''
+  const out = []
+  if (r.territory === 'kr_only') out.push('한국 전용(kr_only — 미국 보호 중, 해외 공개 전 지역 제한 필요)')
+  if (r.needs_legal_check) out.push('법률 확인 필요(본국 만료 — 저작권법 제3조 제4항만으로 통과)')
+  if (r.share_alike) out.push('동일조건(CC BY-SA — 개작본도 같은 라이선스 표시)')
+  if (r.takedown_on_request) out.push('PG 갱신 누락 — 권리자 요청 시 내림')
+  return out.join(' · ')
+}
+
 function printPlan(result, dir) {
   if (result.mode === 'catalog') {
     const c = result.catalog
@@ -202,6 +213,8 @@ function printPlan(result, dir) {
     console.log(`  ${String(i + 1).padStart(2)}. ${short(w)}`)
     if (w.appeal) console.log(`      매력: ${w.appeal}`)
     if (w.cautions?.length) console.log(`      주의: ${w.cautions.join('; ')}`)
+    const warn = rightsWarnings(w.rights)
+    if (warn) console.log(`      ⚠ 권리: ${warn}`)
   })
   if (result.held.length) {
     // 통과가 모자라면 보류 후보까지 합쳐 상위 n 을 채운다 — 사망연도 확인(S5) 뒤에만 선정 가능
@@ -224,6 +237,11 @@ async function cmdCommit() {
   const cand = readJson(path.join(dir, 'candidates.json'))
   if (cand.request.after === 'candidates_only') {
     console.log('after=candidates_only — 적재하지 않음(확정하려면 request.json 의 after 를 enqueue 로 바꾼 뒤 다시 plan)')
+    return
+  }
+  if (cand.request.kind === 'article') {
+    // ⑧: 기사형은 발행할 자리(스키마·화면)가 아직 없다 — docs/proposals/lcp-sourcing-p3-articles.md
+    console.log('kind=article — 기사형 적재 경로 미정(p3-articles 제안). 후보 제시까지만 하고 적재하지 않는다.')
     return
   }
   const sel = readJson(path.join(dir, 'selection.json'))
@@ -286,7 +304,8 @@ async function cmdCommit() {
           license: p.work.license,
           status: 'queued',
           // S6 판정 근거를 남긴다 — 발행·권리 게이트·관리자 화면이 같은 근거를 읽는다(2차 지시 4).
-          curation_metadata: { rights: rightsRecord(p, cand.request) },
+          // ⑧: territory(global|kr_only)를 맨 위에도 남긴다 — 지역 제한이 생기면 이 키로 거른다.
+          curation_metadata: bookMeta(p, cand.request),
         })
         .select('id')
         .single()
@@ -307,14 +326,44 @@ async function cmdCommit() {
   if (doCommit) writeJson(path.join(dir, 'commit.json'), out)
 }
 
+/** 새 책 curation_metadata — rights + territory + (동일조건·출처 표시 의무) attribution. */
+function bookMeta(p, request) {
+  const rights = rightsRecord(p, request)
+  const meta = { rights, territory: rights.territory ?? 'global' }
+  const v = p.work.rights ?? {}
+  if (v.share_alike || /CC[ -]?BY/i.test(rights.license ?? '')) {
+    const license = rights.license ?? null
+    meta.attribution = {
+      source_url: rights.source_url ?? null,
+      author: rights.author ?? p.work.text_edition?.author ?? null,
+      license,
+      license_url: p.work.license_url ?? null,
+      // 수준별 개작·요약 등 본문을 고친 결과물에 붙는 표시 — 동일조건이면 같은 라이선스
+      modified: true,
+      derived_license: v.share_alike ? license : null,
+      share_alike: v.share_alike === true,
+    }
+  }
+  return meta
+}
+
 /** curation_metadata.rights — 소싱 시점의 us/kr 판정과 근거. */
 function rightsRecord(p, request) {
   const rb = p.selection.rights_basis ?? {}
   const v = p.work.rights ?? null
   const now = new Date()
   // 후보 단계 kr 은 사망연도 미상이면 unknown — S5 에서 확인한 사망연도로 다시 판정한다.
-  const kr = krFreeByDeath(rb.author_death_year ?? p.work.author_death_year ?? null, now)
+  // 본국 만료(origin_expired_us)·CC 라이선스로 통과한 책은 사망연도가 아니라 그 근거로 kr 이 정해진다.
+  const byDeath = krFreeByDeath(rb.author_death_year ?? p.work.author_death_year ?? null, now)
+  const kr = v?.basis === 'origin_expired_us' || v?.basis === 'license_cc' ? v.kr : byDeath
   return {
+    basis: v?.basis ?? null,
+    territory: v?.territory ?? null,
+    kr_status: v?.kr_status ?? null,
+    us_status: v?.us_status ?? null,
+    needs_legal_check: v?.needs_legal_check === true,
+    share_alike: v?.share_alike === true,
+    takedown_on_request: v?.takedown_on_request === true,
     decided_at: now.toISOString(),
     by: 'lcp-sourcing-request',
     regions: request?.rights?.regions ?? null,

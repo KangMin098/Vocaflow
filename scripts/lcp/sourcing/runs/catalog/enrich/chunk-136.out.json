@@ -1,0 +1,671 @@
+{
+ "items": [
+  {
+   "id": "b921c35c-bb61-414f-befa-081ed68c74f5",
+   "appeal": "바하마에서 생긴 열대 저압부가 플로리다로 다가오다 흩어졌다 — 짧은 기상 뉴스.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.35,
+    "adult": 0.35
+   },
+   "cautions": []
+  },
+  {
+   "id": "b92517b2-73dd-4c93-96fa-ccf126faa151",
+   "appeal": "아프리카 정부들은 시위 때마다 인터넷을 끊는다 — 법원은 왜 따라가지 못하나.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "b925aa9e-0fec-4e36-90e4-c00f14468551",
+   "appeal": "호주 남동부를 덮친 홍수를 몰고 온 열대 수분이 마침내 물러갔다는 뉴스.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.3,
+    "adult": 0.35
+   },
+   "cautions": []
+  },
+  {
+   "id": "b9391b3d-8493-4552-9485-e68d8e56a570",
+   "appeal": "국가가 나를 시민으로 인정하지 않을 때, 정체성에는 무엇이 남는가.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "b94742ca-6092-4825-bbe3-12203375f978",
+   "appeal": "샌프란시스코 사업가의 딸이 납치됐다 — 해밋의 콘티넨털 탐정이 몸값 사건을 푼다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "b94c0525-baa3-4dc6-952c-28c406b9e2e2",
+   "appeal": "항해자의 아들이 젊은 아내와 친구의 마음을 물로 시험한다 — 짧은 모험 단편.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.4,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "b95004cc-69f4-4df4-b12d-aa834001912f",
+   "appeal": "가격·수요·시장·정부 — 경제학 두 학기 과정을 아우르는 기본 교과서.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.55
+   },
+   "cautions": [
+    "매우 긴 분량"
+   ]
+  },
+  {
+   "id": "b952504d-d7fc-4efa-886e-d2d83c7f1fe1",
+   "appeal": "예산이 끊겨도 축제는 연다 — 영국 작은 마을의 프라이드 행사 이야기.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "b952a4c4-770a-4025-8b93-cd0eda673f1f",
+   "appeal": "피터 윔지 경의 단편 추리 모음 — 거울 속 상, 기묘한 사랑의 도피 등 짧은 사건들.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.65
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "b95ed54a-f08f-4446-92f4-dbebb6224589",
+   "appeal": "몸이 반만 있는 고양이 조시 — 그래도 그냥 고양이처럼 사는, 귀여운 SCP.",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.6,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "b961da39-b0e0-4ef6-8cb8-1ae733f497c1",
+   "appeal": "영원한 알렉산드리아 도서관 — 사라진 지식의 보고를 둘러싼 4000번대 SCP.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "b9637789-fdff-4ec3-be3e-09f2421e1407",
+   "appeal": "올해 네 명의 인간이 달을 돌았다 — 국제 달 관측의 밤을 NASA와 함께.",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.5,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "b96eee0e-d607-4ff2-be2c-31f1222d9a07",
+   "appeal": "세계적 이슈가 내 동네에서는 어떻게 나타날까 — 글로벌 보이스 기획 소개 글.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.25,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "b96f965d-a45d-47b6-8b38-1fe9afa92d2b",
+   "appeal": "정원사들이 올해 심어 볼 만한 새 꽃 품종 소개.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "b97ba943-4d34-4188-9140-c81161023478",
+   "appeal": "우주에서 쓸 원자로 SR-1 프리덤의 임무 설계가 확정됐다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.4,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "b97c2c42-3bc4-4c02-8678-f7e2b0f485f4",
+   "appeal": "선발대 요원으로 위장한 첩보원의 2차 대전 미스터리 스릴러.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "b995eede-e1b8-4a85-b861-ecb827062406",
+   "appeal": "요정 여왕 티타니아를 가둔 감옥 — 고고학과 밤의 아이들이 얽힌 SCP.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.55,
+    "adult": 0.55
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "b9b7b253-7731-4094-a7f0-d7ee8efa4ac7",
+   "appeal": "콜레라·가뭄·전쟁이 한꺼번에 — 예멘 사람들은 겹친 위기에 어떻게 버티나.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "b9ce2541-b44b-4d19-95c9-1b39baa92196",
+   "appeal": "세뇌에서 풀려난 본드가 황금총을 쓰는 살인청부업자 스카라망가를 쫓는다 — 007 13권.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": [
+    "폭력",
+    "인종·민족 고정관념",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "b9dd6c2c-ebe2-43a4-a59a-fc65bf60c8f5",
+   "appeal": "북마케도니아 독립 기념에 전범을 영웅으로 세워도 되는가 — 역사 기억을 둘러싼 논쟁.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "b9e03f69-0bd9-4c76-8446-b6ee2cf9cd21",
+   "appeal": "모두가 미친 살인자라 말하는 남자를 젊은 이디만은 믿었다 — 탑방에 숨은 진실.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.55,
+    "adult": 0.6
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "b9eb02a5-9b21-4911-9b2a-31f3ed43b1c6",
+   "appeal": "스포츠카를 몰고 나타난 트레이시 — 본드가 블로펠드를 쫓다 사랑에 빠지는 007 11권.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.65
+   },
+   "cautions": [
+    "폭력",
+    "낡은 표현"
+   ],
+   "known_for": [
+    {
+     "text": "『여왕 폐하의 007』",
+     "url": "https://en.wikipedia.org/wiki/On_Her_Majesty%27s_Secret_Service_(novel)"
+    }
+   ]
+  },
+  {
+   "id": "b9ff1419-7ab8-49d6-93aa-a4d66b94f0cc",
+   "appeal": "유기농은 정말 환경에 더 좋을까? 땅 단위와 생산량 단위로 비교하면 답이 달라진다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.6,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "ba05e46b-0bfd-4f0b-885c-c3c4afcf0c40",
+   "appeal": "벌로 가득 찬 컴퓨터 프로그램 — 'bzzip.exe'를 실행하면 생기는 일.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "ba1f6545-3549-4acc-8551-ef3f2a4fa87d",
+   "appeal": "캐나다 숲속 황금 호수의 전설을 찾아 나선 소년 — 버컨이 마지막으로 쓴 청소년 모험.",
+   "audience_fit": {
+    "child": 0.45,
+    "teen": 0.45,
+    "adult": 0.25
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "ba3f6334-147d-4eb8-90f3-413f16366ae9",
+   "appeal": "사자 가죽을 팔기 전에 사자부터 잡아라 — 복수를 꿈꾸는 청년의 사바티니 모험 소설.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.5,
+    "adult": 0.55
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "ba42849c-8c9f-43e0-b87c-6a97058b107a",
+   "appeal": "꿈의 드레스를 입으려던 진 — 그런데 어머니는 줄리아나 이모의 웨딩드레스를 입으라 한다.",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.45,
+    "adult": 0.35
+   },
+   "cautions": []
+  },
+  {
+   "id": "ba4f51cd-ef52-440c-bf7b-4f17959dffb7",
+   "appeal": "유대인의 나라를 세우자는 운동, 시오니즘 — 그 역사와 논쟁을 쉬운 영어로.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "ba4fe997-e8c1-4cfa-8c27-0acf0c255cfa",
+   "appeal": "버지니아 울프의 단편 — 피아노 레슨 중 한 소녀가 문득 깨닫는 '존재의 순간'.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.25,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "ba5102a2-6522-4e83-b178-8707e892e258",
+   "appeal": "윌리엄과 무법자들이 또 사고를 친다 — 웃음이 끊이지 않는 『저스트 윌리엄』 10권.",
+   "audience_fit": {
+    "child": 0.65,
+    "teen": 0.5,
+    "adult": 0.3
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "ba686de9-079a-45cb-8626-8d7e87583f42",
+   "appeal": "조국 베네수엘라가 불타는데 멕시코시티에서 지켜볼 수밖에 없는 망명자의 글.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "ba6cbbb8-8ce3-49a0-8bb2-0c1564a62921",
+   "appeal": "프랑스 혁명의 광풍 속, 귀족과 평민 사이에 피어난 사랑 — 사바티니 초기 역사 로맨스.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "ba80c7af-5253-483c-a110-7a1028178228",
+   "appeal": "결혼은 어떻게 변하고 있을까? 결혼율·이혼율의 변화를 데이터로 따라간다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "baafcab8-162c-4d8b-b02a-4c1ca194d554",
+   "appeal": "도축장은 어떻게 운영되고 왜 논란이 될까 — 쉬운 영어로 쓴 문서.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.45,
+    "adult": 0.4
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "bab0c2f0-9fd0-4f72-a6f1-02093956731a",
+   "appeal": "캐나다 서부를 일군 사람들을 노래한 20세기 초 애국 시집.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.15,
+    "adult": 0.3
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "baba1078-e0cd-4132-b5d2-aa68fd7a7b78",
+   "appeal": "지워지지 않는 표식과 땅을 시들게 하는 남자 '카인' — 성경을 비튼 대표 SCP.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.65,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "bac63140-9520-4e48-be68-233611379292",
+   "appeal": "가족과 친척은 어떻게 정해질까 — 문화마다 다른 친족 체계를 다룬 인류학 교재 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "badd7b57-cec0-40f5-bcb8-9c0697bcd7be",
+   "appeal": "놀런 감독의 2026년 서사 영화 『오디세이』 — 쉬운 영어 영화 소개.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "baf9b9ab-dbdb-4fa3-9141-dbbfdba1c48b",
+   "appeal": "17세기 프랑스 수녀원의 '악마 들림'과 신부 화형 — 헉슬리가 파헤친 실제 사건.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.25,
+    "adult": 0.6
+   },
+   "cautions": [
+    "성적 내용",
+    "폭력"
+   ],
+   "known_for": [
+    {
+     "text": "『루됭의 악마들』",
+     "url": "https://en.wikipedia.org/wiki/The_Devils_of_Loudun"
+    }
+   ]
+  },
+  {
+   "id": "bafd73f4-9ca2-4288-81f1-4fcaf7ab97f7",
+   "appeal": "NASA의 연구·사업 아이디어 공모전 ORBIT 챌린지 안내.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.35
+   },
+   "cautions": []
+  },
+  {
+   "id": "bb0bdbca-e615-44ee-baa8-90dd73a7c31a",
+   "appeal": "역도 선수 하이딜린 디아스가 필리핀 사상 첫 올림픽 금메달을 따냈다.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.55,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "bb1500e2-94fb-463e-b675-85c00f5cf3d7",
+   "appeal": "21세기 숲은 무엇 때문에 사라졌을까? 농업, 그리고 달라지는 흐름.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.55,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "bb5ac346-69d4-4f3b-bd5d-c2cb4e0cca9d",
+   "appeal": "서방의 제재 속에서도 러시아는 우크라이나 공격을 이어 갔다 — 침공 초기 뉴스.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력",
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "bb6bf9f6-826f-43fc-bb04-4c599353d292",
+   "appeal": "세계사를 '지구적 관점'으로 본다는 것 — 사료와 인과를 읽는 법을 다룬 첫 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "bb83fa56-3ea7-4077-bf88-ae76f8f855af",
+   "appeal": "갱단이 수도를 장악한 아이티 — 도망치는 것만으로는 살 수 없는 사람들.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.6
+   },
+   "cautions": [
+    "폭력",
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "bb8554bd-7a74-42ec-a944-9c3754cc34c4",
+   "appeal": "데이터센터와 AI는 전기를 얼마나 쓸까? 숫자로 본 과장과 실제.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.65,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "bb895399-a23b-4fa7-a8ff-40f35e010d32",
+   "appeal": "꿈속에서 사람을 죽이는 악몽의 살인마 프레디 크루거 — 공포 영화 캐릭터 소개.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.4
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "bba2717c-1868-4d2b-a2ff-67d550c646fe",
+   "appeal": "가짜 카자흐스탄 기자가 미국을 누비는 풍자 코미디 『보랏』 소개.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.45
+   },
+   "cautions": [
+    "인종·민족 고정관념",
+    "성적 내용"
+   ]
+  },
+  {
+   "id": "bba6da4d-1dd0-451f-ba8f-538d2a5f1ea4",
+   "appeal": "먹지 않으면 계속 불어나는 케이크 — 맛있는 재앙을 다룬 케테르급 SCP.",
+   "audience_fit": {
+    "child": 0.35,
+    "teen": 0.65,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "bba9770b-2759-4aae-9e91-69a5ca4eec10",
+   "appeal": "스무 살 새 목사의 심방 한 번이 갈라진 가족을 다시 하나로 묶는다.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.35,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "bbac23b4-471d-4491-9c15-3c73d7f07013",
+   "appeal": "거대한 순록 떼에 갇힌 바위 꼭대기 — 기마경찰과 살인자가 단둘이 남았다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.5,
+    "adult": 0.45
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "bbb34581-3255-4516-965c-3b0aa6cc0ece",
+   "appeal": "NASA 에임스 연구소의 이달의 연구자 소개.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.25
+   },
+   "cautions": []
+  },
+  {
+   "id": "bbbaa6ae-e73f-40c5-a60d-b9109c2a307c",
+   "appeal": "아이를 낳다 목숨을 잃는 어머니들 — 모성 사망은 얼마나, 어떻게 줄었나.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.6
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "bbc2dbee-ef21-4176-a8b4-8e8dee3cd8cb",
+   "appeal": "카카오 콩은 어떻게 초콜릿이 될까? 쉬운 영어로 읽는 초콜릿 이야기.",
+   "audience_fit": {
+    "child": 0.65,
+    "teen": 0.5,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "bbc63d18-3dc2-421a-9006-0a24fbce277c",
+   "appeal": "밀수꾼들의 소굴 '스머글러스 톱'에서 보내는 부활절 방학 — 유명한 다섯 4권.",
+   "audience_fit": {
+    "child": 0.75,
+    "teen": 0.35,
+    "adult": 0.1
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "bbc7b6b7-7622-460c-8dc2-6647edee314a",
+   "appeal": "점령지에서 시험된 감시 기술이 세계로 팔린다 — 팔레스타인과 빅테크 권위주의.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "bbcb9635-be2a-4ae3-aef8-7fb6e677a238",
+   "appeal": "텍사스 민주당 정치인 지나 이노호사의 짧은 프로필.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "bbcc74c4-10b3-4406-94f4-cb550e48cbb5",
+   "appeal": "라이트 형제는 조용히 하늘을 나는 기계를 만들었다 — 첫 비행기의 탄생.",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.6,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "bbd4cfc2-7599-4607-9992-4592442d6ab0",
+   "appeal": "클레프 박사가 이끄는 '캠프 그라나다' 작전 — 액션 중심의 SCP 이야기.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.55,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "bc20df2b-3d17-4b48-99dc-60508a035130",
+   "appeal": "여성은 정치에서 큰 진전을 이뤘지만 여전히 멀었다 — 투표권부터 의석까지 데이터로.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.55,
+    "adult": 0.6
+   },
+   "cautions": []
+  }
+ ]
+}

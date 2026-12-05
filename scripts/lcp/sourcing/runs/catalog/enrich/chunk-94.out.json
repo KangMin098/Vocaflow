@@ -1,0 +1,661 @@
+{
+ "items": [
+  {
+   "id": "2e9292e2-be2d-45a2-a1cc-17eb34a1dba9",
+   "appeal": "2022년 사하라에서 발견된 장밋빛 운석, 알고 보니 화성에서 온 가장 오래된 암석 중 하나였다. 그 돌이 들려주는 화성의 과거.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "2eb41b4a-9182-499d-a94e-dc2edd1144f1",
+   "appeal": "우리 몸과 흙 속에 사는 세균들은 어떤 무리로 나뉠까? 원핵생물의 서식지와 분류를 다루는 미생물학 교재 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "2eb882cf-e261-410d-8f2c-88daffbec19d",
+   "appeal": "SCP-001 제안 중 하나, 「죽은 자들」 — 재단의 가장 깊은 비밀이 죽음과 연결돼 있다면? ",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "2eda643a-918f-4f91-8861-2bfa110f1dfa",
+   "appeal": "검색·소셜·이메일 시대에 마케팅은 어떻게 달라졌을까? 디지털 마케팅의 기본기를 실무 사례로 정리한 교재.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": [
+    "매우 긴 분량"
+   ]
+  },
+  {
+   "id": "2eeb6235-bf7c-4a27-91fa-63d63f7571d0",
+   "appeal": "회의, 이메일, 발표 — 직장에서 말과 글로 일을 해내는 법을 체계적으로 다루는 비즈니스 커뮤니케이션 교재.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": [
+    "매우 긴 분량"
+   ]
+  },
+  {
+   "id": "2ef0f1b8-83f7-4015-a491-04cbc5b43603",
+   "appeal": "냉전의 두 장막 사이에 선 캐나다는 어떤 선택을 해야 했을까? 경제사학자 이니스의 비평 에세이집.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "2eff75f4-a1c8-4351-80b3-28c32fbfe473",
+   "appeal": "얼어붙은 캐나다 황야를 가로지르는 긴 여정, 살아남을 수 있을까? 모피 교역 시대를 배경으로 한 역사 모험 소설.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.5,
+    "adult": 0.4
+   },
+   "cautions": [
+    "낡은 표현",
+    "인종·민족 고정관념"
+   ]
+  },
+  {
+   "id": "2eff922e-cc8d-4b0e-a760-9dfe8e252aa9",
+   "appeal": "화성에서 이산화탄소를 붙잡으려던 기술이 맥주 양조장의 거품을 만든다? NASA 기술의 뜻밖의 쓰임새.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "2f0f9d54-9dff-4ab0-bdad-2f234d6b56f5",
+   "appeal": "화석 연료의 진짜 비용은 누가 치르고 있을까? 탄소에 가격을 매겨야 하는 이유를 논증하는 글.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "2f12ecff-d797-4c25-9a3a-b1e5187ff6a3",
+   "appeal": "잘 알려지지 않은 재단 직군의 신입 연수 자료 발췌, 꿈속 근무도 있다? 웃기는 직무 소개 형식의 SCP 이야기.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "2f169833-6880-4f43-8401-8589f3ec70be",
+   "appeal": "네팔의 공동체 숲을 지키는 여성들, 기후 위기에 어떻게 맞서고 있을까? 잎 하나하나에서 찾는 해법.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "2f1ccc6b-dd12-454b-ac2b-46263ed28b63",
+   "appeal": "아이를 간절히 바라는 늙은 남자, 그를 위해 아내가 내린 위험한 선택. 스타인벡의 짧은 도덕극 같은 소설.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": [
+    "성적 내용"
+   ]
+  },
+  {
+   "id": "2f1e07ba-c620-42d4-8e62-f425b99894c0",
+   "appeal": "오설리번 쌍둥이의 세인트클레어 여름 학기, 새 친구와 장난이 기다린다. 블라이턴 기숙학교 시리즈 셋째 권.",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.4,
+    "adult": 0.1
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "2f2b9a30-d9c0-4262-bff8-edfe38ef9feb",
+   "appeal": "선교사의 딸로 중국에서 자란 펄 벅은 그 경험을 어떻게 노벨상 소설로 바꿨을까? 쉬운 영어 인물 기사.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "2f4e3533-820b-4e71-a6b9-70ddbee3ecbc",
+   "appeal": "누가 위에 있고 누가 아래에 있는가, 그리고 그 자리는 바뀔 수 있을까? 사회 계층화와 이동성을 다룬 사회학 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "2f5ccebb-5258-4cfb-a12d-e48a9220695e",
+   "appeal": "찰스 2세의 여동생 미네트, 영국과 프랑스 왕실 사이에서 외교의 패를 쥐다. 역사 인물을 그린 소설.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "2f6152f2-e488-48a3-9974-c3dcd8d4c124",
+   "appeal": "인도 최대 재벌가의 안주인이자 크리켓 구단주, 니타 암바니는 누구일까? 쉬운 영어 인물 문서.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "2f67bee7-2ffa-4be8-8ab4-580274e8d8b9",
+   "appeal": "DNA는 어떻게 복제되고 RNA로 옮겨 적힐까? 유전 물질의 기능을 단계별로 설명하는 미생물학 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "2f68c659-683e-42fb-a349-e0987ee3dcaa",
+   "appeal": "강을 탐험하던 코랄이 무지개 물고기를 구해 주자 바다의 꿈이 시작된다. 짧은 그림책.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "2f6d80d7-53b2-483f-a92c-2188b5e1e33c",
+   "appeal": "NASA가 작은 기업에 씨앗 자금을 주는 이유는? 우주 기술 문제를 푸는 소기업 지원 소식.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "2f82a60c-9dfe-4762-a72e-6bef2546a867",
+   "appeal": "번호 대신 「정수」라는 이름이 붙은 SCP 문서, 그 자체가 장난인가 변칙인가? 형식을 비트는 메타 유머.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "2f88e97e-ebd2-4537-b07d-12c2bd9bd572",
+   "appeal": "산 정상을 차지한 자가 왕이다 — 그 자리를 노리게 만드는 인식 재해. 기묘한 인간형 SCP 문서.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "2f9b8943-8cbc-4432-bda2-2a27b8720a2e",
+   "appeal": "영국 재무부가 「디지털 파운드」를 고민한다, 현금은 사라질까? 중앙은행 디지털 화폐 소식.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "2fa076af-2522-41d0-97b0-0f73a2c05dcc",
+   "appeal": "「이글 아이즈」, 독수리 눈을 가진 사람은 무엇을 놓치지 않을까? 영어 관용 표현 이야기.",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.7,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "2fa2d260-236f-49d9-84d0-cf0676f21a80",
+   "appeal": "피지 섬에서 빈털터리가 된 밥 스탠턴, 「회색 신」상을 둘러싼 모험에 뛰어든다. 남태평양 모험 단편.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.5,
+    "adult": 0.4
+   },
+   "cautions": [
+    "낡은 표현",
+    "인종·민족 고정관념",
+    "폭력"
+   ]
+  },
+  {
+   "id": "2fafa8d9-3d95-48c4-8ead-753c40b8ed7f",
+   "appeal": "작은 물고기 푸투, 이빨 큰 물고기 구투가 다가온다! 아주 쉬운 문장의 그림책.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0
+   },
+   "cautions": []
+  },
+  {
+   "id": "2fb56674-a599-4888-8575-b4859f2593d7",
+   "appeal": "미국의 젊은 검사이자 정치인 스콧 콜럼의 경력을 쉬운 영어로 정리한 인물 문서.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "2feac436-60c4-4a0a-9d07-f372657c395e",
+   "appeal": "매달 수백만 명이 「Our World in Data」를 찾는다, 누가 무엇을 위해? 독자 설문 결과를 정리한 글.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "2febbb51-c229-4965-93da-b40ad727f8a2",
+   "appeal": "과거를 돌아보며 현재를 이해하는 글, 회고록은 어떻게 쓰는가? 글쓰기 교재의 회고록 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "2fff72f7-a43a-412f-b776-580aedd6283d",
+   "appeal": "부활절 휴가, 뚱보가 실종된 남자를 찾는 수수께끼에 아이들이 뛰어든다. 블라이턴 「다섯 탐정」 13권.",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.4,
+    "adult": 0.1
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "300d2642-ca10-4fd6-bffa-e3cb323d42b5",
+   "appeal": "영국 MI6 새 수장이 첫 연설에서 경고한 「회색지대 전쟁」이란 무엇일까? 안보 뉴스.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "300d2cdd-12be-4b90-8d66-fbdfd978a31d",
+   "appeal": "민주주의를 어떻게 측정할까? 「세계의 체제」 분류가 나라를 네 유형으로 나누는 방법.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "3028f267-3a14-48c8-810a-7d438eb7b67d",
+   "appeal": "어셔가의 마지막 밤, 친구는 그 저택의 끔찍한 결말을 목격한다. 포의 공포 단편을 쉬운 영어로 각색한 마지막 회.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.7,
+    "adult": 0.6
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "302d3584-628d-4e8c-9f9f-def428ddd8f3",
+   "appeal": "아이들이 고른 강아지 스캠프는 장난꾸러기 그 자체! 소동이 끊이지 않는 개 이야기.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "30359c5c-3df5-4196-8718-259f278fde63",
+   "appeal": "거대 IT 기업과 권위주의 국가가 만나면? 벨라루스의 검열·플랫폼 문제를 다룬 팟캐스트 정리.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "304296e6-89e2-4e01-8225-b0928b9ebf73",
+   "appeal": "인도 태생 도시계획가가 LA 시의원이 되기까지, 니티야 라만을 소개하는 쉬운 영어 문서.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "30434e6d-5b30-48bf-b787-12a6443669c1",
+   "appeal": "영어로는 하나뿐인 「사랑」, 그러나 애정·우정·에로스·자비는 정말 같을까? C. S. 루이스의 사랑론.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "30463888-e681-42d1-8d2d-7bf24df22fb3",
+   "appeal": "화자 1만 명도 안 남은 나이지리아 캄어, 지역 주민들은 어떻게 언어를 살리고 있을까?",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "306889b2-b17f-4d2e-b003-a2d053be3af3",
+   "appeal": "거침없는 입담으로 유명했던 라디오 진행자 돈 아이머스가 79세로 세상을 떠났다. 부고 기사.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "30691d77-0a94-4bd6-98ca-a4bb938f4bac",
+   "appeal": "이유 없이 배들이 가라앉고, 깊은 바다에서 무언가가 깨어난다. 인류가 바다 밑 침략자와 맞서는 윈덤의 SF.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.7
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ],
+   "known_for": [
+    {
+     "text": "존 윈덤의 대표 재난 SF 소설",
+     "url": "https://en.wikipedia.org/wiki/The_Kraken_Wakes"
+    }
+   ]
+  },
+  {
+   "id": "3079cc3d-6137-463b-90cf-abb789553ae6",
+   "appeal": "심해 채굴이 시작되면 자메이카 어민들의 바다는 어떻게 될까? 개발과 생계 사이의 긴장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "30801a23-163e-4079-8576-015984884043",
+   "appeal": "일본의 한 타이어 공장에서 칼과 화학물질을 쓴 공격이 일어났다. 사건 보도.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.4
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "309a7179-8cdd-4187-b2b7-e3a491dd230d",
+   "appeal": "캐나다 록 밴드의 키보디스트였던 테리 왓킨슨의 생애를 짧게 소개하는 문서.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "309f9e45-b5c7-44fb-a954-44e476c5ee69",
+   "appeal": "재단 친구들과 그냥 느긋하게 노는 하루, 비밀이 다 드러난 세계라면? 일상물 코미디 SCP 이야기.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "30a3055e-cc16-4a49-b2a5-f52723a1c8b5",
+   "appeal": "생태계에서 에너지는 어떻게 흐르고, 탄소와 물은 어떻게 순환할까? 생물학 교재의 생태계 장.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "30bda090-6fb4-40c5-8fd1-fb6fc7cae9e4",
+   "appeal": "「로켓 발사를 보며 내가 저 부품을 만졌다고 말하고 싶다」 — 달 귀환 계획의 빈틈을 찾는 엔지니어 인터뷰.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "30c66c18-c2e5-4609-9263-3adf944861d4",
+   "appeal": "샬레 스쿨이 스물한 번째 생일을 맞았다. 축하 행사 속 학생들의 이야기, 시리즈 39권.",
+   "audience_fit": {
+    "child": 0.6,
+    "teen": 0.4,
+    "adult": 0.1
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "30c722a6-1050-4097-9555-384fce5ba51f",
+   "appeal": "물고기는 줄고 해변엔 타르 덩어리, 죽은 돌고래까지 — 카메룬 해상 석유 플랫폼의 숨은 대가.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "30d3f784-a43b-46d9-ae0f-cc61a792f93c",
+   "appeal": "호주 총리가 UAE에 조기경보기와 미사일을 보냈다. 2026년 중동 전쟁 속 동맹 외교 뉴스.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "30e13957-59cb-4bdc-8b7d-1bb1c025c1cc",
+   "appeal": "베트남이 78번째 아르테미스 협정 서명국이 됐다. 달 탐사 국제 규칙 확대 소식.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "30eb6146-84fd-4637-b837-4049dc5448c8",
+   "appeal": "미국에서 사형을 선고받은 여성 크리스타 파이크, 그 사건과 재판을 정리한 문서.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.4
+   },
+   "cautions": [
+    "폭력",
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "310c9b1a-cba7-403a-8f3d-f6b22d672382",
+   "appeal": "약한 인맥 하나가 일자리와 소득을 바꾼다? 사적 관계가 경제적 결과에 주는 영향을 데이터로.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "312c7be5-a7cd-412b-917d-6c83ecc1c869",
+   "appeal": "지금 이산화탄소를 가장 많이 내뿜는 나라는 어디일까? 국가별 배출량을 차트로 비교한다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "31332126-3848-4b3f-86e3-48da44cd7deb",
+   "appeal": "금성에 내려선 랜섬, 막 창조된 낙원의 이브 앞에서 유혹자와 대결한다. C. S. 루이스 우주 3부작 둘째 권.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.7
+   },
+   "cautions": [],
+   "known_for": [
+    {
+     "text": "C. S. 루이스 「우주 3부작」 제2권",
+     "url": "https://en.wikipedia.org/wiki/Perelandra"
+    }
+   ]
+  },
+  {
+   "id": "314de286-b9c2-4cef-93f5-91317be7d8ca",
+   "appeal": "손은 팔 끝에 있는 몸의 일부 — 기본 단어 「hand」를 쉬운 영어로 풀어쓴 짧은 문서.",
+   "audience_fit": {
+    "child": 0.7,
+    "teen": 0.3,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "315baab1-d8c0-4b18-a807-bed3663f69f2",
+   "appeal": "살면서 정신건강 문제를 겪을 확률은 절반쯤이라면? 우울·불안 위험을 데이터로 따져 보는 글.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.7
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "3177926a-8549-40eb-b68d-84911343c6f3",
+   "appeal": "파인애플 무늬 앞치마 하나가 어떤 소동을 부를까? 몽고메리의 짧은 소녀 이야기.",
+   "audience_fit": {
+    "child": 0.6,
+    "teen": 0.4,
+    "adult": 0.2
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "3181c954-f07a-4f8d-b7e9-836b0a14c7e5",
+   "appeal": "글루텐을 피하는 소비자가 늘자 아프리카 토종 곡물 테프가 새 시장을 연다. 변화하는 식탁 이야기.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "318cc0ac-8d53-465d-a39e-7a8fdfc4ef96",
+   "appeal": "국경 마을 호텔에서 쉬던 루 웰던에게 총잡이들의 그림자가 다가온다. 맥스 브랜드의 서부극.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현",
+    "폭력"
+   ]
+  },
+  {
+   "id": "319393e6-5637-4e37-ac12-54d1d553265f",
+   "appeal": "국적이 없는 사람들, 세상은 그들의 삶에서 무엇을 놓치고 있을까? 무국적 문제를 다룬 기획 기사.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  }
+ ]
+}

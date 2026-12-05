@@ -22,10 +22,13 @@ export const SOURCING_GENRES = [
   'science',
   'history',
   'philosophy',
+  /** 시사 — Wikinews·Global Voices (⑧) */
+  'current_affairs',
 ] as const
 export type SourcingGenre = (typeof SOURCING_GENRES)[number]
 
-export const SOURCING_KINDS = ['book', 'picture_book', 'short_story', 'nonfiction', 'audiobook'] as const
+/** article = 기사·짧은 글(content_type article·chapter — 위키·뉴스·교과서 장) ⑧ */
+export const SOURCING_KINDS = ['book', 'picture_book', 'short_story', 'nonfiction', 'audiobook', 'article'] as const
 export const SOURCING_AUDIENCES = ['child', 'teen', 'adult', 'any'] as const
 export const SOURCING_RANKS = ['popularity', 'fit', 'recent', 'balanced'] as const
 export const SOURCING_AFTER = ['candidates_only', 'seed', 'enqueue'] as const
@@ -39,8 +42,10 @@ export interface SourcingRights {
   market: Array<'KR' | 'US'>
   commercial: boolean
   derivatives: boolean
-  /** CC BY-SA(동일조건 전파)를 pass 로 볼지 — 기본 false(hold) */
+  /** CC BY-SA(동일조건 전파)를 pass 로 볼지 — 기본 true(⑧ 2026-12-05: 조건부 pass + share_alike 표지) */
   allowShareAlike: boolean
+  /** 한국 PD·미국 보호(미상)인 책을 territory=kr_only 로 통과시킬지 — 기본 true(⑧) */
+  allowKrOnly?: boolean
 }
 
 export interface SourcingRequest {
@@ -150,7 +155,8 @@ export function normalizeSourcingRequest(
       market,
       commercial: input.rights?.commercial ?? true,
       derivatives: input.rights?.derivatives ?? true,
-      allowShareAlike: input.rights?.allowShareAlike ?? false,
+      allowShareAlike: input.rights?.allowShareAlike ?? true,
+      allowKrOnly: input.rights?.allowKrOnly ?? true,
     },
     exclude: {
       alreadyInLibrary: input.exclude?.alreadyInLibrary ?? true,

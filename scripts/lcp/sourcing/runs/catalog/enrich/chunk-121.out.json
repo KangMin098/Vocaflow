@@ -1,0 +1,666 @@
+{
+ "items": [
+  {
+   "id": "8889d984-74e1-49c0-887e-f534dc4a1395",
+   "appeal": "찰리 챈을 만든 비거스의 단편 열 편. 반전이 숨은 짧은 이야기들을 하나씩 열어 본다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "88ef9347-4bd1-4be9-9501-b28783d4b983",
+   "appeal": "잠·운동·마음 건강까지, 대학생활에서 몸을 돌보는 법을 다룬 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "88fd5909-1b58-4e64-ad8b-096641df8ea5",
+   "appeal": "모래폭풍이 시야를 막자 고속도로에서 수십 대가 연쇄 충돌했다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "890fe27c-4a7c-44e5-a7ae-04556289558d",
+   "appeal": "엄마가 된 앤과 잉글사이드의 여섯 아이. 시끌벅적한 집안에서 벌어지는 크고 작은 사건들.",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "891de05f-b9bf-4b09-86ff-51f01d2bb06a",
+   "appeal": "달 남극을 걷는 우주인 몸에 정전기가 쌓인다면? 이를 해결할 아이디어를 찾는 NASA 공모.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.7,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "8930c3bf-540c-41e8-b67a-790725aef5d3",
+   "appeal": "기후 위기를 비관이 아닌 해법으로 보자는 해나 리치의 새 책 소개.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "89399f1b-665c-478b-a118-040afcd45962",
+   "appeal": "난파 뒤 작은 보트 하나에 의지한 네 남자. 파도는 끝없이 밀려온다. 크레인 단편 2부.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.7,
+    "adult": 0.6
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "8940f8a7-bbca-4a9b-909c-c3713937455a",
+   "appeal": "도시의 그늘에 휘말려 드는 청년 리처드 라치. 1900년대 초 캐나다 작가의 소설.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "8982c0fd-74a9-4964-b208-e87d50c04df1",
+   "appeal": "벌로 샬레 학교에 보내진 리첸다. 반항심 가득한 소녀가 마음을 열게 될까?",
+   "audience_fit": {
+    "child": 0.7,
+    "teen": 0.5,
+    "adult": 0.1
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "8994f778-5516-4bdf-b9e2-e08d330564b9",
+   "appeal": "『빨강머리 앤』 이전, 젊은 몽고메리가 잡지에 쓴 단편들을 모은 책.",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "89a15912-4c8e-4a80-b7fd-9c408bca0c38",
+   "appeal": "5세 미만 아이들의 가장 큰 사망 원인, 폐렴. 막을 수 있는 죽음을 데이터로 살핀다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.7
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "89a25859-7b30-4c12-b86c-19839fae5546",
+   "appeal": "미군 기지에서 총격을 저지른 군의관 니달 하산 사건을 정리한 문서.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력",
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "89affc81-5b54-4130-bc22-0127959a07be",
+   "appeal": "찰스 2세의 왕정복고와 명예혁명은 아메리카 식민지를 어떻게 바꿨나? 미국사 교과서 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "89b67a55-a6b4-4d32-a8ec-a45fbacd11b3",
+   "appeal": "재원을 다양화하면 시민단체가 안전해질 줄 알았다. 195개 단체 조사가 말하는 현실.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "89bef2dc-d1c1-47b7-b75c-1d803c699679",
+   "appeal": "댄스홀 음악은 한 곡을 모두가 함께 쓰는 리듬으로 본다. 저작권 개념과 부딪히는 카리브 음악 문화.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "89c76d8c-06bf-4fb5-b155-35b83868daec",
+   "appeal": "뉴욕 퀸스 영화제의 조찬 모임과 감독 워링턴 허들린 헌정식 현장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "89c77d0a-5c6c-4f2b-be11-2e0e425cc835",
+   "appeal": "소프트웨어는 어떻게 '설계'되는가? 소프트웨어 공학의 기초 과정을 다룬 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "89ca08d7-01d0-48e8-be9e-212be33541c4",
+   "appeal": "외로운 화성 기지 근무를 위해 '말 못하는' 화성인 아내를 산 남자. 윈덤의 서늘한 SF 단편.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.7
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "89d51d01-94f2-48b8-a8a1-64f64ea026d0",
+   "appeal": "보기만 해도 감염되는 개념. 재단이 이 언어적 재앙과 싸우는 qntm의 이야기.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "89daac23-cd55-4b8f-8ef2-adba8fd63371",
+   "appeal": "특허를 가졌다면 언제, 어떻게 행사할까? 특허 집행 전략을 다룬 지식재산 교과서 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "89efdb0a-3c93-47d0-8ef0-f3e0a247e86d",
+   "appeal": "초청받아 쓴 강연과 글 열두 편. 문학과 신앙을 넘나드는 C. S. 루이스의 마지막 생전 선집.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "8a09a9c8-09cb-44e7-8e7b-356a361e48f6",
+   "appeal": "찰스 1세의 조카 라인의 루퍼트 왕자. 내전 속 영국으로 건너온 낯선 왕자의 이야기.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": [
+    "전쟁"
+   ]
+  },
+  {
+   "id": "8a131315-21d7-4a6c-87f6-8fbe97684e4e",
+   "appeal": "교리는 지루하다고? 세이어스는 기독교 이야기를 '가장 극적인 드라마'라고 주장한다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "8a18531b-d328-42bd-ac77-0d81fc26185c",
+   "appeal": "뉴욕의 한 서기가 텍사스의 벌금 집행을 거부했다. 주 법이 충돌하는 낙태 의료 분쟁.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "8a2ef7f9-4095-457c-9701-92cd3e60e0e1",
+   "appeal": "1972년 북아일랜드에서 시위대에게 총을 쏜 영국군. 피의 일요일을 쉬운 영어로.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": [
+    "폭력",
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "8a424ddb-5f74-4cbd-ab13-15933ab4c684",
+   "appeal": "마데이라 섬 소년이 세계 최고의 축구 선수가 되기까지. 호날두의 경력 정리.",
+   "audience_fit": {
+    "child": 0.6,
+    "teen": 0.8,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "8a49207b-9945-446e-92de-70bebbef283b",
+   "appeal": "인간을 '반박'하는 존재. 재단 문서 가운데 가장 불쾌한 생물 중 하나.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": [
+    "공포",
+    "폭력"
+   ]
+  },
+  {
+   "id": "8a51e1e4-fbf1-4933-9248-1e9244f8a42f",
+   "appeal": "개발 원조의 약 5분의 1이 기후에 쓰인다. 그 돈은 실제로 어디로 갈까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "8a686b5a-b304-4d3c-bf88-96511683e768",
+   "appeal": "구름에 가려진 아프리카 고원의 숨은 왕국으로 들어간 타잔. 시리즈 15권.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.6,
+    "adult": 0.4
+   },
+   "cautions": [
+    "인종·민족 고정관념",
+    "폭력"
+   ]
+  },
+  {
+   "id": "8a68e4ca-3e13-443a-8deb-7b3c01c6e66d",
+   "appeal": "크리스마스 방학, 키리 오두막에 무서운 가정교사가 오고 오래된 비밀 지도가 나타난다.",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.4,
+    "adult": 0.1
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "8a6f0ebb-7fcd-44d6-9bae-f44bbd5971ba",
+   "appeal": "러시아 태생으로 카자흐스탄 대표가 되어 윔블던을 제패한 리바키나.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "8a74fdb1-533c-4990-a0b0-7b96197a53ee",
+   "appeal": "관중의 함성이 들리면 이성을 잃는 권투 선수. 하워드의 거친 스포츠 단편.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "8a7d6c3a-2f17-4eff-8060-1a95f926752d",
+   "appeal": "텔레파시를 막는 합금. 마음을 가두는 금속이 재단에 주는 가능성과 위험.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "8a99585a-dabe-4628-8d49-0ba1d099b4e8",
+   "appeal": "자기 발음을 스스로 점검하고 고치는 법. 짧은 발음 수업.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.7,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "8a9e194f-f450-4b41-a493-db7546420d10",
+   "appeal": "우주에서 사람 곁에서 일할 로봇. 존슨 우주센터 로봇 팀은 무엇을 만들고 있을까?",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.7,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "8aaad5e7-7715-4237-b524-2bfbaa9baf79",
+   "appeal": "넬슨 제독이 나폴레옹의 함대와 맞붙은 트라팔가르 해전. 그 하루를 따라가는 해설서.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": [
+    "전쟁"
+   ]
+  },
+  {
+   "id": "8ab20ebe-962a-4aa7-b5e7-255d9c38482a",
+   "appeal": "부유한 나라에서도 노숙은 얼마나 흔할까? 빈곤과의 관계를 데이터로 본다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "8ab41695-96ac-4c47-b05e-78496408d0c1",
+   "appeal": "에어쇼 비행사들과 그들을 좇는 기자. 포크너의 속도와 위험의 소설.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.6
+   },
+   "cautions": [
+    "방언·고어 문체",
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "8ad19600-4037-46dd-93f2-f54de344671a",
+   "appeal": "같은 말을 반복하면 다수 의견처럼 보인다. 레바논 정치 갈등 속 온라인 여론의 착시.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "8ae3c26f-f4aa-487d-a60e-98c5ef9cae1b",
+   "appeal": "봄 숲과 들판의 동식물을 어린이에게 소개하는 블라이턴의 계절 책.",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "8ae5fdf3-e57e-4060-ae98-6bc8e8b5ffd0",
+   "appeal": "바닷물에서 분해되는 폴리우레탄 대체물. 플라스틱 문제의 실마리가 될까?",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "8af0645e-aa6f-4cf2-be30-9152fd4d8f0d",
+   "appeal": "갑판 아래 무언가가 기어 다닌다. 배 위를 무대로 한 짧은 SCP 이야기.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": [
+    "공포"
+   ]
+  },
+  {
+   "id": "8b0b6e70-94f9-4be4-8739-f71eb884642d",
+   "appeal": "'잔디 자라는 걸 지켜보기'는 왜 지루함의 대명사가 되었을까? 영어 표현 이야기.",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.7,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "8b11c95a-f44f-45ab-a4cd-ea546ad06d76",
+   "appeal": "어퍼캐나다 반란에 연루되어 호주로 유배된 엘리야 우드먼. 돌아오지 못한 남자의 기록.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "8b14f39e-2130-48d2-ac8c-77bea2758cf3",
+   "appeal": "독립전쟁에서 영국 편에 선 모호크 지도자 조지프 브랜트의 생애.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": [
+    "인종·민족 고정관념",
+    "전쟁"
+   ]
+  },
+  {
+   "id": "8b2cb6c1-a023-4c37-9048-04f0fb28a424",
+   "appeal": "성간 탐사선, 달 드론, 화성 헬리콥터. JPL이 그리는 다음 90년의 탐사.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.7,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "8b2fde04-b418-4937-bf12-c36b9dc1c4ea",
+   "appeal": "아내이자 미망인이자 정부였던 엘리너 노턴. 그녀는 살인자일까? 법정 추리극.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.7
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "8b4b29d9-8d72-478e-9ca9-e84f8f22cdef",
+   "appeal": "기차를 놓친 남자가 사라 모드 덕분에 뜻밖의 만남을 갖게 된다. 몽고메리의 짧은 로맨스.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "8b600fda-d129-450e-a16c-e7f50d6d1fb9",
+   "appeal": "그리스 섬 크루즈에서 아이들이 보물 지도를 손에 넣는다. 조용한 여행은 끝났다.",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.4,
+    "adult": 0.1
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "8b657ab3-d8b7-4aa3-a2e8-e4b19679b9ae",
+   "appeal": "다른 나비들처럼 학교에 가고 싶은 하얀 나비. 바람은 이루어질까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "8b67f5ba-77ad-48dc-bde8-4af0da41de7c",
+   "appeal": "마다가스카르가 해양보호구역을 늘려 생물다양성을 지키겠다고 약속했다.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "8b715ced-996b-4c55-9602-26e630694fef",
+   "appeal": "미국에서 추방된 에콰도르 전 장관 호세 세라노가 체포되었다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "8b7b3a1d-00b0-4ef5-a35f-e09d5215a337",
+   "appeal": "지식을 위해 동물을 죽이는 건 괜찮았지만, 그걸 구경거리로 삼는 건 달랐다. 스타인벡의 기묘한 단편.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.7
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "8b8f68dc-beb7-4549-871d-fc4fd543eca5",
+   "appeal": "삼촌 농장에서 지내던 여섯 사촌이 새 집으로 옮기며 겪는 일. 『여섯 사촌』 2권.",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.3,
+    "adult": 0.1
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "8ba3f49d-3fe8-4fa9-8f29-3625f1230375",
+   "appeal": "'really', 'a bit' 같은 강조·완화 부사는 대화의 온도를 어떻게 바꿀까?",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.7,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "8bc5a98a-547d-45e1-bf5f-58a9a60851fe",
+   "appeal": "한때 세계에서 가장 긴 현수교였던 브루클린 다리. 건설 이야기를 쉬운 영어로.",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.7,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "8bc91b55-4e07-4d39-b8a3-2f5937416923",
+   "appeal": "프랑코의 3부작 마지막 권. 전쟁 뒤 한 가족의 삶을 마무리 짓는다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "8bf7b447-8abf-48af-8522-9e704e190bd2",
+   "appeal": "루스의 귀환, 메이들린의 성장, 그리고 비디의 비밀. 애비 걸스 시리즈 21권.",
+   "audience_fit": {
+    "child": 0.6,
+    "teen": 0.5,
+    "adult": 0.2
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "8c2254b5-ea6f-4c39-ae9a-bdfa91ec164a",
+   "appeal": "영국 NHS 대기자 명단이 두 달 연속 역대 최고. 의료 체계에 무슨 일이 있었나?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "8c2bea88-fef2-44fc-a9bb-e56482a6f012",
+   "appeal": "나무와 짚에서 석탄·석유를 거쳐 재생에너지로. 두 세기 동안 에너지원은 어떻게 바뀌었나?",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.6,
+    "adult": 0.7
+   },
+   "cautions": []
+  }
+ ]
+}

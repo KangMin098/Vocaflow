@@ -1,0 +1,651 @@
+{
+ "items": [
+  {
+   "id": "c689ef17-4725-408f-8511-617e38e548ce",
+   "appeal": "매켄지 박사의 SCP-001 제안 '유산' — 재단 최초의 비밀을 다룬 문서.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "c693de00-9f46-488c-9e4a-8ac0a9783a63",
+   "appeal": "처음으로 비행기를 만든 형제 이야기를 담은 영어 학습 팟캐스트 대본.",
+   "audience_fit": {
+    "child": 0.25,
+    "teen": 0.55,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "c6ab6811-0a3f-490c-a901-6600de4bcab6",
+   "appeal": "필리핀 수사국이 전 의원 잘디 코에 대해 인터폴 적색수배를 요청했다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.25,
+    "adult": 0.35
+   },
+   "cautions": []
+  },
+  {
+   "id": "c6b1308d-1092-4687-930e-a36042b4197f",
+   "appeal": "추락한 중국동방항공 5735편의 비행기록장치가 발견됐다 — 원인은 밝혀질까.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.45
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "c6b76b22-f9f4-44f6-b40e-8e2b018c4c90",
+   "appeal": "내 생일을 영어로 어떻게 말할까? 날짜·시제를 연습하는 짧은 문법 레슨.",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.55,
+    "adult": 0.35
+   },
+   "cautions": []
+  },
+  {
+   "id": "c6bf9939-4c04-4d63-bb69-9b5dbd3bfe15",
+   "appeal": "이름부터 되풀이되는 '봉투 물류 지주회사' — 관료주의를 비튼 개념형 SCP.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "c6c04735-3b9f-405b-b225-317c0dfb2902",
+   "appeal": "몸은 물과 염분의 균형을 어떻게 맞출까 — 콩팥과 삼투 조절을 다룬 생물 장.",
+   "audience_fit": {
+    "child": 0.02,
+    "teen": 0.55,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "c6c47503-dcdf-4ab0-8b8a-71b956b0d5c3",
+   "appeal": "핵전쟁의 위험을 줄이는 일이 우리 세대의 핵심 과제여야 하는 이유.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.65
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "c6d28eab-94c5-44d7-8df6-2a50b1d76657",
+   "appeal": "욕설 제목의 농담 SCP — 삐약삐약 병아리가 재앙이 된다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.4
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "c6d4d5c0-bc37-4371-9b01-c655ee620dd8",
+   "appeal": "여왕의 해적이자 세계 일주 항해자 프랜시스 드레이크 — 흔한 영웅상 너머의 전기.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.25,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "c6e51d4b-99db-4fc4-8f5e-58274ea64a63",
+   "appeal": "봄이면 이웃 스티븐의 정원을 찾는 실비아 — 몽고메리의 짧은 로맨스.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.4,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "c6e9ecca-798f-460e-ad05-4ec06cb084b1",
+   "appeal": "조이스가 언어를 해체해 쓴 꿈의 책 — 영어로 쓰였지만 거의 해독해야 하는 실험 소설.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.05,
+    "adult": 0.25
+   },
+   "cautions": [
+    "방언·고어 문체",
+    "매우 긴 분량",
+    "성적 내용"
+   ],
+   "known_for": [
+    {
+     "text": "『피네간의 경야』",
+     "url": "https://en.wikipedia.org/wiki/Finnegans_Wake"
+    }
+   ]
+  },
+  {
+   "id": "c6f25f0a-7a5f-4a81-b737-af76bd8505d6",
+   "appeal": "대화에서는 부사 대신 형용사를 쓰기도 한다 — 실제 회화 문법 레슨.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.55,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "c6f633d9-6cf0-4d80-a7bc-28fc6d67cf15",
+   "appeal": "값을 매길 수 없는 진주와 줄타기 — 아노 경감 시리즈 5권.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "c6fa32a3-5706-4e43-a3ab-dd0d24a0ce74",
+   "appeal": "남미 가상 국가에서 독재에 맞서는 샌디 아버스넛 — 버컨의 모험 소설.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.45
+   },
+   "cautions": [
+    "폭력",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "c6fa4afa-b347-4551-a82b-d463094fa2a5",
+   "appeal": "알이 깨기를 기다리는 엄마 닭 — 얼마나 더 기다려야 할까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "c70f19b2-7fe6-494f-9d2a-a731c1850f71",
+   "appeal": "미생물로 유전자를 다루는 법 — 유전공학의 도구와 응용.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "c7155dd2-75ff-4809-80b3-a4ca922cc84d",
+   "appeal": "멕시코의 제왕나비가 10년 만에 최고치 — 이유는 아직 모른다.",
+   "audience_fit": {
+    "child": 0.25,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "c7178c21-cf78-42ca-9a20-26a0513cd591",
+   "appeal": "사라진 오빠를 찾아 달라는 시골 아가씨 — 말로가 할리우드의 어둠 속으로 들어간다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.65
+   },
+   "cautions": [
+    "폭력"
+   ],
+   "known_for": [
+    {
+     "text": "『리틀 시스터』",
+     "url": "https://en.wikipedia.org/wiki/The_Little_Sister_(novel)"
+    }
+   ]
+  },
+  {
+   "id": "c722579b-ed21-466c-8277-34c2241b8ceb",
+   "appeal": "헬렌 로즈 헐의 중편 『여름의 눈』(줄거리 정보 없음).",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.25,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "c723a253-7145-44ef-b979-1f00cf964523",
+   "appeal": "아주 작은 세계에서는 상식이 통하지 않는다 — 양자역학을 쉬운 영어로.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.55,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "c724fc11-e0a3-40da-946f-5f5f9d40cc05",
+   "appeal": "당신을 죽이는 그것 — 죽음이 끝난 세계를 다룬 SCP.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.55,
+    "adult": 0.55
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "c7407598-a988-4615-b27e-b9bfd5a91074",
+   "appeal": "불을 끄고 나면 더러워지는 소방차 빌리 — 그래도 또 출동할까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "c74ebb17-5578-47a5-aa52-508b433e4e79",
+   "appeal": "잉글랜드·스코틀랜드·웨일스·북아일랜드가 한 나라? 영국을 쉬운 영어로.",
+   "audience_fit": {
+    "child": 0.35,
+    "teen": 0.55,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "c751a027-3419-4ac6-90f4-e03984a890bc",
+   "appeal": "신과 관료제가 얽힌 SCP-001 제안 '기록'.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "c75bcf79-ca7a-4b44-acee-4e08f6c604a2",
+   "appeal": "총기범이 병원 중환자실에 들어가 경찰을 숨지게 했다는 뉴스.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.25,
+    "adult": 0.4
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "c771e20f-4235-464b-96e8-d88058483111",
+   "appeal": "100만 명이 피란한 아이티 — 그래도 축구는 희망을 준다.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.5,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "c7744680-4567-4e5b-8234-6352fec9d056",
+   "appeal": "바이러스는 어떻게 침입하고 몸은 어떻게 막아 낼까 — 면역 체계의 기초.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "c780fcd6-10ba-4312-9925-827ca03c53eb",
+   "appeal": "코로나19의 치명률은 어떻게 계산하고 해석해야 하나 — 데이터 탐색.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "c786ac26-2dd2-4049-b376-485482e7ebe9",
+   "appeal": "금성에 떨어진 카슨 내피어의 모험 5권 — 마법사와 마주친다.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.5,
+    "adult": 0.35
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "c79f7147-35a0-4d84-9261-b5e233bdffe7",
+   "appeal": "하녀를 죽인 범인은 깔끔하지 못했다 — 친절한 노신사가 얽힌 1930년대 살인 미스터리.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "c7a3f678-bd3c-49ec-a0db-30a0318ff5ad",
+   "appeal": "독초 정원의 딸 베아트리체 — 호손의 단편 1부를 쉬운 영어로.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.65,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "c7a7ac5b-5d78-4aa9-bbe7-ce6a1bb726ac",
+   "appeal": "흑사병·스페인 독감·코로나 — 역사 속 팬데믹은 몇 명을 앗아 갔나.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.55,
+    "adult": 0.6
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "c7b64003-5478-41f3-afd1-0fa5cbc4b1cb",
+   "appeal": "108세 일본 이발사가 기네스 세계 기록에 올랐다.",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.55,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "c7bcbc0e-f32d-4669-a48a-9eecee548cc0",
+   "appeal": "아이슬란드가 유로비전 2026 불참을 선언 — 다섯 번째 이탈국.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.5,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "c7d2a62f-db0c-4d74-8e2d-267721078760",
+   "appeal": "몰디브 아두시가 한케데 다리를 개통했다 — 짧은 지역 뉴스.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.2,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "c7e945b1-6b28-42c8-b911-614d496cec9e",
+   "appeal": "폭우로 상파울루주에 치명적인 홍수가 났다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.35,
+    "adult": 0.4
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "c7ee7c07-0667-436c-9458-75bfd5d1a6ce",
+   "appeal": "1930년대 노바스코샤를 여행하며 그린 초상 — 사람·바다·역사.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.15,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "c7ee9659-9a20-4667-9285-19182179d44a",
+   "appeal": "76년 졸업반의 현장 학습 사진 — 보면 안 되는 인지 위해 SCP.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.55
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "c7f4f21e-0017-4be7-aee6-47447a17c3ef",
+   "appeal": "작물 수확량은 크게 늘었지만 기후변화가 없었다면 옥수수는 더 늘었을 것이다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "c7fe78f9-7387-4eeb-964c-cf986f85a2fa",
+   "appeal": "동생 펠리시티가 입학한 학기 — 대럴의 말로리 타워스 기숙학교 4권.",
+   "audience_fit": {
+    "child": 0.75,
+    "teen": 0.4,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "c800b66f-f46c-4b03-9605-a92b6171cc89",
+   "appeal": "인기 없을 의견들 — 세이어스의 날카로운 정치·사회 에세이 모음.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.15,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "c816f6da-a4ab-46e9-a5fc-b58f9f4faa17",
+   "appeal": "라이트 형제는 어떻게 처음 하늘을 날았을까 — 쉬운 영어 과학 이야기.",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.6,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "c818d36e-3c8b-42e4-bb53-d4b7f68c5291",
+   "appeal": "이집트 성소수자에게 인터넷은 생명줄이자 함정이다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "c82db900-2ee2-405b-8443-638371310928",
+   "appeal": "멕시코의 베네수엘라 이민자들이 몇 시간 만에 지진 구호망을 만들었다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "c82fdb05-4d94-4a26-ae1b-6f5f403eff14",
+   "appeal": "자살 통계는 왜 출처마다 다를까 — 예방을 위해 숫자를 제대로 읽는 법.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.55
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "c84c32dd-765d-4bab-9c74-1a344d7677ec",
+   "appeal": "해충을 끌어모으는 '해충의 신' — 초기 SCP 문서.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "c84fb34c-be58-4a84-b004-fd768fd7307e",
+   "appeal": "큐 가든 꽃밭을 스쳐 가는 사람들의 대화 — 울프의 인상주의 단편.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.25,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "c84fd01a-91d4-46af-b590-eb106d45460a",
+   "appeal": "로버트 패틴슨 주연의 성장 로맨스 영화 『리멤버 미』 소개.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.4
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "c8541b34-11d9-4795-a29e-45819c128040",
+   "appeal": "이끼에서 노화를 늦추는 물질을 찾아낸 여성 과학자 — 영생은 누구 손에 들어갈까.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "c85ce78a-f5a7-4ff3-941c-46b742afbfcd",
+   "appeal": "고대 아테네 피리 연주자의 거리에서 피어난 사랑 — 스택풀의 역사 로맨스.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.25,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "c8723124-6b97-45c2-9da5-60279bd9a421",
+   "appeal": "40년간 서류도 국적도 없던 여성 — 브라질 법원 판결이 드러낸 이야기.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "c8777098-8830-45f0-b9bb-049b2b8fdf6a",
+   "appeal": "백악관에서 5km 떨어진 링컨의 시골집 — 대통령의 숨은 휴식처.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.5,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "c896c5d0-129d-4df4-9e00-7a600abacc8e",
+   "appeal": "『쇼 보트』 작가 에드나 퍼버가 돌아본 20세기와 자신의 삶.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.15,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "c89b2cc4-f08d-4858-a3da-a2056447ee93",
+   "appeal": "세계 CO₂ 배출 데이터는 어떻게 만들어지나 — 출처와 방법 설명.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.15,
+    "adult": 0.35
+   },
+   "cautions": []
+  },
+  {
+   "id": "c8af1b12-392b-4c30-8e3a-19ef3d9e3d34",
+   "appeal": "백신은 어떻게 수백만 명을 살렸을까 — 백신 접종 데이터 총정리.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.5,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "c8b43770-14dd-47f2-bace-a2de4e3bcfd9",
+   "appeal": "세계 사람들은 하루를 어떻게 쓸까? 일·잠·여가의 시간 데이터.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.55,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "c8b9bce2-f2f0-4c0e-9bbd-813c35df225c",
+   "appeal": "매니토바 미네도사 근처를 배경으로 한 20세기 초 연애 소설.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.35
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "c8bf9548-4177-40a0-b28f-2bcf11446db7",
+   "appeal": "노숙인 야영지를 쫓아낸 것은 불법이었다 — 호주 퀸즐랜드 대법원 판결.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "c8d32812-9ae7-45a2-927a-194528ffc989",
+   "appeal": "어디서도 오지 않은 노인 — 죽음의 형제들이 얽힌 SCP.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": []
+  }
+ ]
+}

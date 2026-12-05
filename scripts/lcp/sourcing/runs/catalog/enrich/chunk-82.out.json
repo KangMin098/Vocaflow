@@ -1,0 +1,654 @@
+{
+ "items": [
+  {
+   "id": "06777807-1358-475d-83c9-ba95864e820e",
+   "appeal": "레오 14세 교황이 알제리를 시작으로 아프리카 네 나라를 돈다. 그는 어디서 무엇을 말했을까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "0686f470-4337-4870-b17d-f52d8861c6d3",
+   "appeal": "정부가 인터넷을 끊으면 기자는 어떻게 취재할까? 차단을 뚫는 언론인들의 우회로.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.55,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "06af0830-7c42-400f-b7a3-ab118e05ca83",
+   "appeal": "어디까지가 슬픔이고 어디부터가 병일까? 정신 질환을 정의하는 기준을 따져 본다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "06b48370-999d-42e2-a855-16c7e562a98f",
+   "appeal": "고아 딕이 서커스단 개들을 돌보는 일을 얻었다. 하지만 서커스에는 늘 말썽이 따른다.",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.3,
+    "adult": 0.1
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "06b7d237-05bc-4696-b965-343cc474357d",
+   "appeal": "희생적인 결혼을 견딘 어머니를 아들 벤슨이 회고한다 — 빅토리아 시대 성직자 가정의 속사정.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.15,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "06bb0157-3d2f-4682-ad17-16a8d39cac44",
+   "appeal": "행렬과 벡터를 증명부터 차근차근 — 대학 2학년을 위한 무료 선형대수 입문 교재.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "06bfc4b7-4c49-4929-bdd4-7acb322e8bd1",
+   "appeal": "「케테르 등급」을 숨기려 할수록 더 드러난다 — 말장난으로 가득한 SCP 농담 문서.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "06c42ef5-9741-4fce-b31d-4b2a3ddb19ff",
+   "appeal": "언론은 「외로움 전염병」이라는데 정말 우리는 더 외로워졌을까? 데이터로 따져 본다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.55,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "06cbbab4-8f4f-4114-a311-c907ee23c48d",
+   "appeal": "항레트로바이러스 치료는 에이즈로부터 수백만 명을 살렸다. 아직 못 받는 사람은 왜 있을까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.6
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "06cf9e35-0844-4137-8a33-4ca660f2d992",
+   "appeal": "달과 화성 탐사 뒤에서 일하는 사람들 — NASA 아르테미스 계획의 한 엔지니어 이야기.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "06db3d77-f03f-4029-82b9-d03f87154102",
+   "appeal": "share는 명사일까 동사일까? 두 쓰임을 짧은 영상으로 구별해 본다.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "06dfdd1e-8034-4558-bc5a-a6555990bccd",
+   "appeal": "부서진 의자 조각이 스스로 움직인다 — 이 의자는 왜 산산조각 났을까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.55,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "06e66858-2ee9-4a32-8623-61c617748997",
+   "appeal": "34층 빌딩 꼭대기에서 송골매 둥지를 생중계 — 호주 시민들이 새끼 매의 성장을 지켜본다.",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.55,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "06e67bde-3b62-45ce-8b79-75235447787c",
+   "appeal": "밤마다 퓨마 울음이 들리는 외딴 오두막 — 목장 울타리를 둘러싼 서부의 싸움.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "06ef1ee6-93a8-4153-879e-40c44662ab63",
+   "appeal": "1930년 무렵 캐나다는 무엇을 팔고 무엇을 샀을까 — 당시 대외무역 개관.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.05,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "06f6a4c8-cf20-4e93-b341-3b9467127aeb",
+   "appeal": "「Hold your horses」는 말을 붙잡으라는 뜻이 아니다? 1분짜리 관용구 수업.",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "06fd7f1d-8ade-4080-bb04-63091d3bf3ed",
+   "appeal": "관료제는 왜 느리고 또 왜 필요할까? 미국 행정부의 구조를 다루는 교과서 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "070ddb0d-8b17-4991-9f5c-a2a4a43428bd",
+   "appeal": "숲을 나는 작은 반딧불이는 다른 동물들이 부럽기만 하다. 그런데 반딧불이에게만 있는 건 뭘까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "07184511-a3ba-4878-8594-5436510ebac8",
+   "appeal": "보브시 쌍둥이가 남부 목화 농장으로 떠난다. 길 위에서 벌어지는 소동과 수수께끼.",
+   "audience_fit": {
+    "child": 0.6,
+    "teen": 0.15,
+    "adult": 0.05
+   },
+   "cautions": [
+    "인종·민족 고정관념",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "0730550f-eb4c-489b-8459-0468d086aaae",
+   "appeal": "바하티는 뭔가를 열심히 찾는다. 그런데 무엇을 찾는지 기억이 안 난다!",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "073207a0-6aca-42d5-8ad9-f8eabf98b045",
+   "appeal": "방정식과 그래프의 기초를 처음부터 다지는 무료 기초 대수 교재.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.45,
+    "adult": 0.35
+   },
+   "cautions": []
+  },
+  {
+   "id": "0738e6f0-a85f-4bb9-8ba3-3817f20d7474",
+   "appeal": "장터에서 만난 집시 여인과 사라진 물건 — 비밀 7인방의 새 수수께끼.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.25,
+    "adult": 0.05
+   },
+   "cautions": [
+    "인종·민족 고정관념",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "073d90a1-285f-465e-94eb-adc5d90314d7",
+   "appeal": "하루아침에 국적을 빼앗길 수 있다면? 눈에 잘 띄지 않는 무국적 위기를 짚는다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "074231fe-9304-4e9b-8350-ad027a6697cf",
+   "appeal": "우크라이나 보안국이 러시아 비행장 네 곳에 드론 공격을 감행했다고 밝혔다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.5
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "07509be9-7041-4e9c-9c18-6111e06ac87d",
+   "appeal": "오리, 오리, 또 오리 — 이상한 오리들만 기록한 SCP 재단의 부조리 코미디 일지.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.55,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "0754a220-7d78-439e-ac46-1a88428bc85d",
+   "appeal": "캐나다 출신 가수 폴 앵카 — 10대에 「Diana」로 스타가 되고 「My Way」 가사를 쓴 사람.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "0758fd49-dde8-46d4-9aee-1aef487932bf",
+   "appeal": "미국 불평등이 커졌다는 건 잘 알려졌다. 다른 나라들은 지난 100년 동안 어땠을까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "076432a1-0c2d-40fd-be32-f9604ef2c001",
+   "appeal": "빛보다 빨리 갈 수 없다면 시간은 어떻게 될까? 특수상대성이론의 가정과 결과.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.55,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "0765a46b-1e84-4652-b154-af26eb441958",
+   "appeal": "『뉴요커』 편집장 해럴드 로스와 함께한 세월 — 괴짜 편집장을 그린 서버의 회고.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.25,
+    "adult": 0.65
+   },
+   "cautions": [],
+   "known_for": [
+    {
+     "text": "The Years with Ross",
+     "url": "https://en.wikipedia.org/wiki/The_Years_with_Ross"
+    }
+   ]
+  },
+  {
+   "id": "0776835f-0ddb-45b2-a413-488a30246c62",
+   "appeal": "「dish up」은 음식을 담을 때만 쓸까? 단어와 표현의 유래를 들려주는 짧은 영어 이야기.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "07770025-e4f3-4059-9f65-34c501624e78",
+   "appeal": "어느 나라가 석탄 발전을 언제 끊겠다고 약속했을까? 나라별 약속을 한눈에.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "0780d405-b535-4a1e-9e37-4da7c739dac1",
+   "appeal": "원주민 문화가 상품이 되면 이익은 누구에게 갈까? 과테말라의 전통 직물에서 시작하는 질문.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "078fc65b-37e6-4da6-bbc9-8e7b5add9b0b",
+   "appeal": "호주 빅토리아주가 코로나 봉쇄를 풀었다. 언제 무엇이 다시 허용될까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "079bb66c-9fa7-4ca3-8d2c-db3be67a09f5",
+   "appeal": "방문판매원이 아버지 서류함 열쇠를 훔쳐 갔다. 하디 형제가 엇갈린 그림자를 쫓는다.",
+   "audience_fit": {
+    "child": 0.6,
+    "teen": 0.45,
+    "adult": 0.15
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "07a6b866-e34e-402f-b955-5dce2d66fe11",
+   "appeal": "라인 공 루퍼트의 누이 루이즈 공주와 스코틀랜드 장군 몬트로즈의 비극적 사랑을 그린 역사 소설.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "07b374c4-4deb-45fa-99e8-037b916cdaf2",
+   "appeal": "1960년대 포경이 정점에 달해 고래가 멸종 직전까지 갔다. 그 뒤 무엇이 바뀌었을까?",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.55,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "07fe3d9b-d4ec-4052-9ba2-adcff05dce30",
+   "appeal": "1960년대 밴드 데이브 클라크 파이브의 기타리스트 레니 데이비슨에 대한 짧은 항목.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "082522e9-1ec6-441a-9158-1cd152caf7a1",
+   "appeal": "연합국 시각에서 실시간으로 쓴 1차 세계대전사 10권 — 전쟁 한복판의 기록.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.35
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)",
+    "폭력"
+   ]
+  },
+  {
+   "id": "083219f6-a011-4d48-8303-5a4ba7853877",
+   "appeal": "읽을 때마다 스스로 늘어나는 연대기 — 피를 먹고 사라진 제국을 되살리는 SCP-140.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.55,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "0833e2a5-47cc-4b99-b4f0-80f903c61866",
+   "appeal": "버컨이 전쟁 중에 쓴 1차 세계대전사 6권 — 당시 연합국이 본 전황.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.35
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)",
+    "폭력"
+   ]
+  },
+  {
+   "id": "0856bafd-1f94-43d6-97e0-be411dc8b91d",
+   "appeal": "우주비행 중 감압병과 혈전 위험은 얼마나 될까? NASA 의료진의 검토 결과.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.25,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "0859a878-0ff5-433d-94ba-5de02246a80b",
+   "appeal": "수십억 명이 빈혈을 앓는다. 그런데 싸고 쉬운 해결책이 있다면?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "085ae08a-c6c1-4a77-a242-1988c73f65f7",
+   "appeal": "디즈니월드의 자치구가 플로리다주 손에 넘어갔다 — 주지사와 디즈니의 충돌.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "085c64ea-d2bf-4bf5-8c86-ce83c5123f63",
+   "appeal": "일하는 것 자체가 두려워지는 현상 — 관료제 속에서 무너지는 사람들을 그린 어두운 SCP 문서.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.55
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "086ed56a-f660-4fa5-8a79-7d8b29292c82",
+   "appeal": "재단 이사들에게 별점을 매긴다면? 수십 명이 함께 쓴 SCP 위키의 풍자 리뷰 모음.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "087ae06f-09d8-4835-bf01-1d9e4c2d51e0",
+   "appeal": "바닷가 낡은 학교 「헤이븐」이 문을 닫을 위기 — 주니어 반장 힐데가드의 선택.",
+   "audience_fit": {
+    "child": 0.6,
+    "teen": 0.35,
+    "adult": 0.1
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "087b0119-d8c2-4dd4-9f6d-23860758ebbc",
+   "appeal": "사람은 어디까지 동물일까? 분류학과 영장류로 보는 생물 인류학 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "087fbbe0-f87c-45b1-bc29-5c12704e60e1",
+   "appeal": "2016년 데뷔해 세계 무대를 휩쓴 K팝 걸그룹 블랙핑크 — 쉬운 영어로 읽는 익숙한 이름.",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.75,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "08a73309-7daa-4460-b43e-a026a4914b8d",
+   "appeal": "조상 대대로 내려온 의식과 납치된 여자, 정체불명의 괴물 — 하워드의 거친 공포 활극.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.4
+   },
+   "cautions": [
+    "폭력",
+    "인종·민족 고정관념"
+   ]
+  },
+  {
+   "id": "08b47044-4be4-4b0e-95a5-24a672c0e349",
+   "appeal": "인간 등장 이후 야생 포유류가 85% 줄었다. 그래도 다시 늘어나는 미래가 가능할까?",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.55,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "08b7fb10-846b-41cb-9e33-a0933b8d5a30",
+   "appeal": "가장 건강한 나라 수준으로 낮추면 해마다 엄마 27만5천 명을 살릴 수 있다 — 출산 사망 데이터.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.65
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "08ccc6ee-8917-4efd-9c00-2f8cf7467b5c",
+   "appeal": "사라진 왕자 릴리언을 찾아 유스터스와 질이 지하 세계로 내려간다. 은 의자에 묶인 기사는 누구인가?",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.6,
+    "adult": 0.4
+   },
+   "cautions": [],
+   "known_for": [
+    {
+     "text": "The Silver Chair",
+     "url": "https://en.wikipedia.org/wiki/The_Silver_Chair"
+    }
+   ]
+  },
+  {
+   "id": "08cd2822-4ae5-483e-82f1-39172681cb9b",
+   "appeal": "논리적으로 생각하고 쓰는 법 — 주장을 세우고 근거를 잇는 글쓰기 교과서 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "08d9e7b8-d540-4dc3-a1f1-54eadc916ef5",
+   "appeal": "지구는 완전한 공이 아니라 살짝 눌린 모양이다. 왜 그렇게 됐을까?",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.55,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "08dc1e17-27bd-4791-bf1b-c1916ed6866a",
+   "appeal": "크리스마스 풍습의 유래를 이야기로 들려주는 블라이턴의 크리스마스 책.",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "08e282ea-8186-4ec5-a6c2-5f6e2470671f",
+   "appeal": "우주선을 조종하는 느낌을 그대로 주는 거대한 시뮬레이터 — NASA가 이를 새로 고쳤다.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.5,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "08ed100e-39d1-4f21-a1a9-61d9e5a25965",
+   "appeal": "미스 마리에타의 소가 사라졌다 — 『에이번리의 앤』 2장으로 다시 쓰인 몽고메리 단편.",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.4,
+    "adult": 0.3
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "08f9d99f-d175-4a63-9c28-8d1d885b4170",
+   "appeal": "연극 무대에 삶을 건 브룸 가문 200년 — 배우 집안 여러 세대를 잇는 대하 소설.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.15,
+    "adult": 0.5
+   },
+   "cautions": [
+    "매우 긴 분량",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "090263b5-4ebd-4e0b-be03-735432970bad",
+   "appeal": "결혼 열흘 만에 남편을 잃은 여자는 그 뒤의 세월을 어떻게 살아갈까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.45
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)",
+    "낡은 표현"
+   ]
+  }
+ ]
+}

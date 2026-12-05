@@ -9,20 +9,33 @@
 //   - 저자 사망연도: author_death_year 열(사망연도 드레인 scripts/lcp/death-year --table seed_catalog 가 채운다).
 //   - 번역자: curation_meta.death_year_evidence.translators(드레인 근거) → 없으면 SE 경로 기여자 조각(사망연도 미상).
 //   - 번역 여부: classifyTranslationRights(packages/library-pipeline) — 번역 신호가 있으면 번역자 규칙 적용.
-// 카탈로그 사전 판정의 기준 요청은 가장 엄격한 기본값(KR·US 시장, 상업·변경 이용, BY-SA 불허)이다.
+// 카탈로그 사전 판정의 기준: KR·US 시장, 상업·변경 이용. ⑧(2026-12-05)부터 BY-SA 는 조건부 pass(share_alike),
+// 한국 PD·미국 보호(미상)는 territory=kr_only 로 pass. 본국(curation_meta.origin_country)·PG 갱신 누락 문구
+// (curation_meta.pg_copyright_note)·삽화가(curation_meta.illustrators)를 2축 판정에 넘긴다.
 
 import { classifyTranslationRights } from '@vocaflow/library-pipeline/translation-rights'
 import { SOURCE_LICENSE, seTranslators } from '../sourcing/plan'
 import type { AnySeedSource } from '../seed-fetchers/types'
 import type { SourcingRights } from '../sourcing/request'
-import { rightsVerdict } from '../sourcing/rights'
+import { krFreeByDeath, rightsVerdict } from '../sourcing/rights'
 import { sameJson, withMetaKey, type CatalogCurationMeta, type CatalogRights } from './contract'
 
 export const CATALOG_RIGHTS_BASIS: SourcingRights = {
   market: ['KR', 'US'],
   commercial: true,
   derivatives: true,
-  allowShareAlike: false,
+  allowShareAlike: true,
+  allowKrOnly: true,
+}
+
+/** PG 머리말·책 페이지의 「미국 저작권 갱신 없음」 문구 */
+export function isPgNotRenewedNote(note: unknown): boolean {
+  return typeof note === 'string' && /(not|no evidence[^.]{0,80})\s*renewed|renewal[^.]{0,40}not|did not uncover any evidence/i.test(note)
+}
+
+interface IllustratorMeta {
+  name?: string
+  death_year?: number | null
 }
 
 export const DEATH_YEAR_EVIDENCE_KEY = 'death_year_evidence'
@@ -82,12 +95,19 @@ export function computeCatalogRights(
   accessHold: Readonly<Record<string, string>> = SOURCE_ACCESS_HOLD,
 ): CatalogRights {
   const base = computeLicenseRights(row, now)
+  // 제휴 매체 전재 글(Global Voices partner_republish) — 사이트 라이선스가 그 글에 미치는지 불확실
+  if (base.verdict === 'pass' && row.curation_meta?.['partner_republish'] === true) {
+    return { ...base, verdict: 'hold', reasons: [...base.reasons, '제휴 매체 전재 글 — 원 매체 라이선스 확인 전 보류'] }
+  }
   const blocked = accessHold[row.source]
   if (blocked && base.verdict === 'pass') return { ...base, verdict: 'hold', reasons: [...base.reasons, blocked] }
   return base
 }
 
+const numOrNull = (v: unknown): number | null => (typeof v === 'number' && Number.isFinite(v) ? v : null)
+
 function computeLicenseRights(row: CatalogRightsRow, now: Date): CatalogRights {
+  const meta = row.curation_meta
   const ev = readEvidence(row.curation_meta)
   const evidenceUrls = new Set<string>()
   if (row.source_url) evidenceUrls.add(row.source_url)
@@ -102,10 +122,17 @@ function computeLicenseRights(row: CatalogRightsRow, now: Date): CatalogRights {
       commercial: null,
       derivatives: null,
       verdict: 'hold',
-      reasons: [`소스(${row.source}) 라이선스가 책마다 다름 — 개별 확인 전 판정 보류`],
+      reasons: [`소스(${row.source}) 항목별 라이선스 없음 — 개별 확인 전 판정 보류`],
       evidence_urls: [...evidenceUrls],
       author_death_year: row.author_death_year,
       decided_at: now.toISOString(),
+      kr_status: 'unknown',
+      us_status: 'unknown',
+      basis: 'none',
+      territory: null,
+      needs_legal_check: false,
+      share_alike: false,
+      takedown_on_request: false,
     }
   }
 
@@ -136,11 +163,15 @@ function computeLicenseRights(row: CatalogRightsRow, now: Date): CatalogRights {
       author: row.author ? { name: row.author, deathYear: row.author_death_year } : null,
       translated,
       translators: translators.map((t) => ({ name: t.name, deathYear: t.death_year })),
-      publishedYear: row.published_year,
+      publishedYear: row.published_year ?? numOrNull(meta?.['first_published_year']),
+      originCountry: typeof meta?.['origin_country'] === 'string' ? (meta['origin_country'] as string) : null,
+      usNotRenewed: isPgNotRenewedNote(meta?.['pg_copyright_note']),
     },
     CATALOG_RIGHTS_BASIS,
     now,
   )
+  const illustrators = Array.isArray(meta?.['illustrators']) ? (meta['illustrators'] as IllustratorMeta[]) : []
+  const illustrationsExcluded = illustrators.some((p) => krFreeByDeath(p?.death_year ?? null, now) !== 'free')
   const known = translators.filter((t) => t.death_year != null)
   const out: CatalogRights = {
     us: v.us,
@@ -152,7 +183,15 @@ function computeLicenseRights(row: CatalogRightsRow, now: Date): CatalogRights {
     evidence_urls: [...evidenceUrls],
     author_death_year: row.author_death_year,
     decided_at: now.toISOString(),
+    kr_status: v.kr_status,
+    us_status: v.us_status,
+    basis: v.basis,
+    territory: v.territory,
+    needs_legal_check: v.needs_legal_check,
+    share_alike: v.share_alike,
+    takedown_on_request: v.takedown_on_request,
   }
+  if (illustrationsExcluded) out.illustrations_excluded = true
   if (translated) {
     out.translator_death_year =
       translators.length > 0 && known.length === translators.length ? Math.max(...known.map((t) => t.death_year as number)) : null
