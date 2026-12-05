@@ -56,6 +56,8 @@ export interface SaveSceneModel {
   stableBefore: number
   stableAfter: number
   laid: string[]
+  /** 저장 전에는 누워 있었는데 이번에 다시 선 자리 — 숨기지 않는다 */
+  restood: string[]
   firstName: string | null
   firstSheet: boolean
   /** 마지막 단계(그림이 있는 마지막 단계) — 길을 다시 읽지 못했으면 1(채점)에서 끝 */
@@ -64,6 +66,34 @@ export interface SaveSceneModel {
 }
 
 export const cellNameOf = (id: string) => { const pc = parseCell(id as CellId); return pc ? `${taskOf(pc.task).name} · 난도 ${pc.level}` : id }
+
+/** 끝 글자에 받침이 있으면 a(이) · 없으면 b(가). 숫자는 읽는 소리로 */
+export function josa(word: string, a: string, b: string): string {
+  const ch = word.trim().slice(-1)
+  if (/[0-9]/.test(ch)) return '013678'.includes(ch) ? a : b
+  const code = ch.charCodeAt(0) - 0xac00
+  if (code < 0 || code > 11171) return a
+  return code % 28 ? a : b
+}
+
+/** 이름 목록 — 셋을 넘으면 둘 + 「외 N자리」 */
+function namesOf(names: string[]): string {
+  if (names.length > 3) return `${names.slice(0, 2).map((n) => `「${n}」`).join(' · ')} 외 ${names.length - 2}자리`
+  return names.map((n) => `「${n}」`).join(' · ')
+}
+function subjectOf(names: string[]): string {
+  const s = namesOf(names)
+  const last = names.length > 3 ? `외 ${names.length - 2}자리` : names[names.length - 1]
+  return `${s}${josa(last, '이', '가')}`
+}
+
+/** 둘째 응답지부터의 눕기 단계 자막 — 실제로 바뀐 자리 이름으로. 바뀐 게 없으면 그 사실을 그대로 · 다시 선 자리도 숨기지 않는다 */
+export function changeSays(before: number, after: number, laid: string[], restood: string[]): string {
+  const head = before === after ? `채운 자리는 그대로 ${after}.` : `채운 자리 ${before} → ${after}.`
+  const lay = laid.length ? ` ${subjectOf(laid)} 누웠어요.` : ' 이번엔 누운 자리가 없어요.'
+  const up = restood.length ? ` ${subjectOf(restood)} 다시 섰어요.` : ''
+  return `${head}${lay}${up}`
+}
 
 export function saveSceneOf(i: SaveSceneInput): SaveSceneModel {
   const wrong = i.wrong ? new Set(i.wrong) : null
@@ -86,16 +116,14 @@ export function saveSceneOf(i: SaveSceneInput): SaveSceneModel {
   })
   const stableBefore = wasStable.size
   const stableAfter = columns.filter((c) => c.stable).length
+  // 저장 전 · 후 길을 견준다(엔진이 준 두 결과만 · 새 계산 없음): 새로 누운 자리 / 다시 선 자리 / 그대로인 자리
   const laid = columns.filter((c) => c.stable && !c.wasStable).map((c) => c.name)
+  const restood = columns.filter((c) => !c.stable && c.wasStable).map((c) => c.name)
   const firstName = i.after?.firstId ? (missing.get(i.after.firstId)?.name ?? cellNameOf(i.after.firstId)) : null
-  const lieSays = firstSheet || !i.before
-    ? `채운 자리 ${stableAfter}`
-    : stableAfter !== stableBefore || laid.length > 0
-      ? `채운 자리 ${stableBefore} → ${stableAfter}.${laid.length ? ` ${laid.map((n) => `「${n}」`).join(' · ')} 자리가 누웠어요.` : ''}`
-      : `채운 자리는 그대로 ${stableAfter}.${firstName ? ` 다음 자리는 「${firstName}」.` : ''}`
+  const lieSays = firstSheet || !i.before ? `채운 자리 ${stableAfter}` : changeSays(stableBefore, stableAfter, laid, restood)
   const endSays = firstSheet ? FIRST_SHEET_SAYS : firstName ? `오늘은 여기 — 「${firstName}」` : '오늘은 여기'
   return {
-    dots, right, wrongN, columns, stableBefore, stableAfter, laid, firstName, firstSheet,
+    dots, right, wrongN, columns, stableBefore, stableAfter, laid, restood, firstName, firstSheet,
     last: i.after ? LAST_STEP : wrong ? 1 : 0,
     captions: { 0: `답 ${dots.length}개`, 1: `맞은 것 ${right}, 틀린 것 ${wrongN}`, 2: '자리별로 모았어요', 3: lieSays, 4: endSays },
   }
@@ -139,10 +167,12 @@ export function SheetSaveScene({ input, onOpen, onDone }: { input: SaveSceneInpu
       {grouped && (
         <ol className={s.columns} aria-label="자리별 이번 응답지" data-testid="sheet-save-columns">
           {model.columns.map((c) => {
-            const lying = c.wasStable || (shown >= 3 && c.stable)
+            // 이전 길에서 시작해 바뀐 자리만 움직인다 — 눕기 단계 전에는 저장 전 상태, 그 뒤에는 저장 뒤 상태
+            const lying = shown >= 3 ? c.stable : c.wasStable
+            const change = c.stable && !c.wasStable ? 'laid' : !c.stable && c.wasStable ? 'restood' : undefined
             const dim = shown >= 4 && !c.first
             return (
-              <motion.li key={c.cell} className={s.col} data-cell={c.cell} data-lying={lying ? 'true' : undefined} data-first={shown >= 4 && c.first ? 'true' : undefined}
+              <motion.li key={c.cell} className={s.col} data-cell={c.cell} data-lying={lying ? 'true' : undefined} data-change={change} data-first={shown >= 4 && c.first ? 'true' : undefined}
                 data-faded={c.short ? 'true' : undefined} animate={{ opacity: dim ? 0.3 : c.short ? 0.55 : 1 }} transition={{ duration: reduce ? 0 : 0.24 }}>
                 {shown >= 4 && c.first && <span className={s.firstTag} data-testid="sheet-save-first">먼저</span>}
                 <span className={s.stack}>
@@ -153,7 +183,7 @@ export function SheetSaveScene({ input, onOpen, onDone }: { input: SaveSceneInpu
                   {c.prior > 0 && <span className={s.prior} aria-hidden="true" style={{ height: Math.min(40, c.prior * 4) }} />}
                 </span>
                 <motion.span className={s.base} aria-hidden="true" animate={lying ? { width: 40, height: 14 } : { width: 20, height: 4 }} transition={{ duration: reduce ? 0 : 0.24 }} />
-                <span className={s.sr}>{c.name} · 이번 {c.marks.filter(Boolean).length}/{c.marks.length}{lying ? ' · 채운 자리' : c.short ? ' · 아직 정하지 못함' : ''}{shown >= 4 && c.first ? ' · 먼저' : ''}</span>
+                <span className={s.sr}>{c.name} · 이번 {c.marks.filter(Boolean).length}/{c.marks.length}{lying ? ' · 채운 자리' : c.short ? ' · 아직 정하지 못함' : ''}{shown >= 3 && change === 'laid' ? ' · 이번에 누움' : shown >= 3 && change === 'restood' ? ' · 다시 섬' : ''}{shown >= 4 && c.first ? ' · 먼저' : ''}</span>
               </motion.li>
             )
           })}

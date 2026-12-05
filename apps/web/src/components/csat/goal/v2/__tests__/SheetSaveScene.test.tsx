@@ -67,15 +67,42 @@ describe('둘째 응답지부터 — 이전 길 위에서', () => {
     const m = saveSceneOf({ nos, wrong: [], before, after, sheets: [prev, thisSheet], seen: [] })
     expect(m.firstSheet).toBe(false)
     expect(m.laid).toHaveLength(1)
-    expect(m.captions[3]).toBe(`채운 자리 4 → 5. 「${m.laid[0]}」 자리가 누웠어요.`)
+    expect(m.laid[0]).toBe('지시 추적 · 난도 1')
+    expect(m.captions[3]).toBe('채운 자리 4 → 5. 「지시 추적 · 난도 1」이 누웠어요.')
     expect(m.captions[4]).toBe('오늘은 여기 — 「빈칸 · 함축 추론 · 난도 3」')
     expect(m.columns.find((c) => c.cell === 'R3-D2')!.prior).toBe(2)
     expect(m.columns.find((c) => c.cell === 'A')!.wasStable).toBe(true)
   })
-  it('바뀐 것이 없으면 「채운 자리는 그대로 4. 다음 자리는 …」', () => {
+  it('바뀐 것이 없으면 그 사실을 그대로 — 「이번엔 누운 자리가 없어요.」', () => {
     const b = road(['A', 'B', 'C', 'D'], [cell('R3-D2', { name: '중심 의미 · 난도 1' })], 'R3-D2')
     const m = saveSceneOf({ nos, wrong: [1], before: b, after: b, sheets: [prev, thisSheet], seen: [] })
-    expect(m.captions[3]).toBe('채운 자리는 그대로 4. 다음 자리는 「중심 의미 · 난도 1」.')
+    expect(m.captions[3]).toBe('채운 자리는 그대로 4. 이번엔 누운 자리가 없어요.')
+  })
+  it('다시 선 자리는 숨기지 않는다 · 누운 자리가 셋을 넘으면 이름 둘 + 「외 N자리」', () => {
+    const before = road(['A', 'B'], [cell('C'), cell('D'), cell('E'), cell('F')], 'C')
+    const after = road(['C', 'D', 'E', 'F', 'B'], [cell('A')], 'A')
+    const m = saveSceneOf({ nos, wrong: [], before, after, sheets: [prev, thisSheet], seen: [] })
+    expect(m.laid).toHaveLength(4)
+    expect(m.restood).toHaveLength(1)
+    expect(m.captions[3]).toBe('채운 자리 2 → 5. 「C」 · 「D」 외 2자리가 누웠어요. 「A 이름」이 다시 섰어요.')
+  })
+  it('바뀐 자리만 움직인다 — 눕기 단계 전에는 저장 전 상태로 그린다', () => {
+    const before = road(['A', 'B'], [cell('C')], 'C')
+    const after = road(['B', 'C'], [cell('A')], 'A')
+    const html = renderToStaticMarkup(<SheetSaveScene input={{ nos, wrong: [], before, after, sheets: [prev, thisSheet], seen: [] }} onOpen={() => {}} />)
+    expect(html).toBeTruthy()
+    const m = saveSceneOf({ nos, wrong: [], before, after, sheets: [prev, thisSheet], seen: [] })
+    expect(m.columns.map((c) => [c.cell, c.wasStable, c.stable])).toEqual([['B', true, true], ['C', false, true], ['A', true, false]])
+  })
+})
+
+describe('자리 이름 뒤 조사', () => {
+  it('받침 · 숫자', async () => {
+    const { josa, changeSays } = await import('../SheetSaveScene')
+    expect(josa('난도 3', '이', '가')).toBe('이')
+    expect(josa('난도 2', '이', '가')).toBe('가')
+    expect(josa('중심 의미', '이', '가')).toBe('가')
+    expect(changeSays(4, 4, [], ['빈칸 · 난도 1'])).toBe('채운 자리는 그대로 4. 이번엔 누운 자리가 없어요. 「빈칸 · 난도 1」이 다시 섰어요.')
   })
 })
 
