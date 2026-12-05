@@ -14,7 +14,7 @@
 
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 
-import { CIRCLED_N, DEFAULT_SCENE_WORDS, type BundlePair, type ContrastReveal, type ItemReveal, type LurePair, type SceneWords } from '@/lib/csat/bundles/model'
+import { CIRCLED_N, DEFAULT_SCENE_WORDS, type BlankGate, type BundlePair, type GatePass, type ContrastReveal, type ItemReveal, type LurePair, type SceneWords } from '@/lib/csat/bundles/model'
 
 import styles from './scenes.module.css'
 
@@ -69,7 +69,8 @@ export function useBeats(n: number, external?: number | null, replay = 0): numbe
 /** 강의 큐 → 박자: 조각의 큐를 박자 수만큼 고르게 나눈다(첫 큐에서 첫 박자) */
 export function beatOfCue(index: number, total: number, beats: number): number {
   if (beats <= 0 || total <= 0) return 0
-  return Math.min(beats, Math.floor((index * beats) / total) + 1)
+  // 마지막 큐에서는 반드시 마지막 박자에 닿는다 — floor+1 은 큐 2개 · 박자 3개일 때 2에서 멈춰 도장 · 잠금이 영영 안 나왔다(2026-12-05 검수 세션 수정)
+  return Math.min(beats, Math.max(1, Math.ceil(((index + 1) * beats) / total)))
 }
 
 /** 조각이 자리를 옮기면 옛 자리에서 새 자리로 미끄러진다(FLIP) — 모션 줄이기면 그냥 놓인다 */
@@ -118,11 +119,20 @@ export function captionNodes(line: string): ReactNode[] {
   return line.split(/(「[^」]*」)/).map((p, i) => (p.startsWith('「') ? <q key={i} className={styles.inner}>{p.slice(1, -1)}</q> : <span key={i}>{p}</span>))
 }
 
-export function Stage({ testId, data, caption, onReplay, children, size = 'big', label }: { testId?: string; data?: Record<string, string | number | boolean>; caption: string; onReplay?: () => void; children: ReactNode; size?: 'big' | 'small'; label: string }) {
+/**
+ * 장면 틀 — 아래 검은 띠는 **강의 자막 하나**(지시문 7 §2): 강의 조각의 그 시점 문장만 싣고, 조각이 없으면 비워 둔다.
+ * 기계가 만든 문장은 띠에 싣지 않는다 — 화면 읽기 프로그램용 이동 알림(`announce`)만 보이지 않게 읽힌다.
+ */
+export function Stage({ testId, data, caption = null, announce, onReplay, children, size = 'big', label }: { testId?: string; data?: Record<string, string | number | boolean>; caption?: ReactNode | null; announce?: string; onReplay?: () => void; children: ReactNode; size?: 'big' | 'small'; label: string }) {
   const attrs = Object.fromEntries(Object.entries(data ?? {}).map(([k, v]) => [`data-${k}`, String(v)]))
   return (
     <figure className={styles.scene} data-size={size} data-testid={testId} aria-label={label} {...attrs}>
       <div className={styles.stage}>{children}</div>
+      {announce ? (
+        <span className="sr-only" aria-live="polite" data-testid="bundle-scene-announce">
+          {announce}
+        </span>
+      ) : null}
       {size === 'big' ? (
         <figcaption className={styles.cap}>
           <span className={styles.who} aria-hidden="true">
@@ -130,8 +140,8 @@ export function Stage({ testId, data, caption, onReplay, children, size = 'big',
             <br />
             자막
           </span>
-          <span className={`${styles.say} break-keep`} aria-live="polite">
-            {captionNodes(caption)}
+          <span className={`${styles.say} break-keep`} aria-live="polite" data-testid="bundle-scene-caption" data-empty={caption == null}>
+            {typeof caption === 'string' ? captionNodes(caption) : caption}
           </span>
           {onReplay ? (
             <button type="button" className={styles.replay} onClick={onReplay}>
@@ -185,7 +195,74 @@ const fallbackLengths = (n: number) => Array.from({ length: Math.max(n, 1) }, (_
 
 // ── (가) 근거 → 정답 ─────────────────────────────────────────────────
 
-export function AnswerScene({ reveal, answer, beat = null, sentences }: { reveal: ItemReveal; answer: number | null; beat?: number | null; sentences?: number[] }) {
+// ── 빈칸 — 쌓인 방향 → 틀 → 조각 통과(지시문 7 §3) ─────────────────────
+// 박자 0 = 앞 문장들이 한 방향으로 쌓인다 · 1 = 빈칸 문장이 열리고 틀이 선다(남색) · 2 = 조각이 틀을 지난다 · 3 = 결과(맞물려 잠김 | 튕겨 도장)
+/** 틀 통과 장면의 박자 — 0 쌓인 방향 · 1 틀 · 2 통과 · 3 결과 */
+export const GATE_BEATS = 3
+
+export function GateScene({ gate, pass, choice, answer, beat = null, caption = null, size = 'big' }: { gate: BlankGate; pass: GatePass; choice: number | null; answer: number | null; beat?: number | null; caption?: ReactNode | null; size?: 'big' | 'small' }) {
+  const [replay, setReplay] = useState(0)
+  const own = useBeats(GATE_BEATS, beat, replay)
+  const shown = size === 'small' ? GATE_BEATS : own
+  const settled = useSettled(shown)
+  const isAnswer = pass.agree
+  const done = settled >= GATE_BEATS || (size === 'small' && shown >= GATE_BEATS)
+  const announce = shown === 0
+    ? `앞 문장들이 쌓은 방향 — ${gate.stack}.`
+    : shown === 1
+      ? `빈칸 문장이 열리고 틀 「${gate.frame}」이 선다.${gate.flips ? ' 이 틀은 들어간 말을 뒤집는다.' : ''}`
+      : shown === 2
+        ? `「${pass.piece}」가 틀을 지난다 — ${pass.through}.`
+        : isAnswer
+          ? `쌓인 방향과 맞물렸다 — 정답 ${circled(answer)}.`
+          : `쌓인 방향과 반대로 나왔다 — ${pass.kind ?? '반대 진술'}.`
+  const testId = isAnswer ? 'bundle-transform' : `bundle-lure-scene-${choice}`
+  const data: Record<string, string | number | boolean> = isAnswer ? { beat: shown, total: GATE_BEATS, lock: done, gate: true } : { size, beat: shown, total: GATE_BEATS, gate: true }
+  return (
+    <Stage testId={testId} data={data} caption={caption} announce={announce} onReplay={size === 'big' ? () => setReplay((r) => r + 1) : undefined} size={size} label={isAnswer ? '선지 조각이 빈칸의 틀을 지나는 장면' : `선지 ${circled(choice)}가 틀에서 튕기는 장면`}>
+      <div className={styles.gate} data-flips={gate.flips} data-agree={isAnswer}>
+        <div className={styles.gateStack} data-on={shown >= 0}>
+          <span className={styles.gateArrow} aria-hidden="true">→</span>
+          <span className="break-keep">{gate.stack}</span>
+          <small className="break-keep">앞 문장들이 쌓은 방향</small>
+        </div>
+        <div className={styles.gateRow}>
+          <div className={styles.gateFrame} data-on={shown >= 1} data-flips={gate.flips}>
+            <span lang="en" className={styles.gateFrameWord}>{gate.frame}</span>
+            {gate.flips ? <span className={styles.gateFlip} aria-hidden="true">⟲</span> : null}
+            <small className="break-keep">{gate.note}</small>
+          </div>
+          <div className={styles.gatePiece} data-on={shown >= 2} data-at={shown >= 3 ? (isAnswer ? 'lock' : 'bounce') : shown >= 2 ? 'through' : 'wait'} data-vocab={!!pass.vocab}>
+            <span className="break-keep">{choice != null ? `${circled(choice)} ` : ''}{pass.piece}</span>
+          </div>
+        </div>
+        <div className={styles.gateOut} data-on={shown >= 2}>
+          <span className={styles.gateArrow} aria-hidden="true">{shown >= 3 && !isAnswer ? '←' : '→'}</span>
+          <span className="break-keep">{pass.through}</span>
+        </div>
+        {isAnswer ? (
+          <div className={styles.lock} data-on={done} aria-hidden={!done}>
+            <span className={styles.ring} data-testid="bundle-answer">{done ? circled(answer) : ''}</span>
+            <span className="break-keep">쌓인 방향과 같은 쪽 — 맞물렸다</span>
+          </div>
+        ) : (
+          <div className={styles.stamp} data-on={shown >= 3}>
+            <span className={styles.trapTag}>{pass.kind ?? '반대 진술'}</span>
+            {pass.vocab ? <span className="break-keep">지문과 같은 낱말 — 방향만 반대</span> : null}
+          </div>
+        )}
+      </div>
+    </Stage>
+  )
+}
+
+export function AnswerScene(props: { reveal: ItemReveal; answer: number | null; beat?: number | null; sentences?: number[]; caption?: ReactNode | null }) {
+  const g = props.reveal.gate
+  if (g) return <GateScene gate={g} pass={g.answer} choice={props.answer} answer={props.answer} beat={props.beat} caption={props.caption} />
+  return <PairAnswerScene {...props} />
+}
+
+function PairAnswerScene({ reveal, answer, beat = null, sentences, caption = null }: { reveal: ItemReveal; answer: number | null; beat?: number | null; sentences?: number[]; caption?: ReactNode | null }) {
   const words = reveal.scene ?? DEFAULT_SCENE_WORDS
   const pairs = reveal.pairs?.answer ?? []
   const total = pairs.length
@@ -201,7 +278,7 @@ export function AnswerScene({ reveal, answer, beat = null, sentences }: { reveal
   // 건너갈 조각이 없으면 기다릴 것도 없다 — 바로 잠긴다
   const lock = total === 0 || settled >= total + 1
   const cur = pairs[landed - 1]
-  const caption = !folded
+  const announce = !folded
     ? `${words.past}은 접고, ${words.ask}만 엽니다.`
     : landed === 0
       ? `${open + 1}번째 문장 — 여기가 ${words.ask}. 이 조각들이 선지로 건너갑니다.`
@@ -212,7 +289,7 @@ export function AnswerScene({ reveal, answer, beat = null, sentences }: { reveal
           : ''
   const hookIcon = (p: BundlePair) => (p.hook === 'back' ? '↶' : p.hook === 'fwd' ? '↷' : null)
   return (
-    <Stage testId="bundle-transform" data={{ beat: Math.max(0, shown - 1), total, lock }} caption={caption} onReplay={() => setReplay((r) => r + 1)} label="근거가 정답이 되는 장면">
+    <Stage testId="bundle-transform" data={{ beat: Math.max(0, shown - 1), total, lock }} caption={caption} announce={announce} onReplay={() => setReplay((r) => r + 1)} label="근거가 정답이 되는 장면">
       <div className={styles.duo} ref={box}>
         <div>
           <p className={styles.colh}>지문</p>
@@ -238,7 +315,7 @@ export function AnswerScene({ reveal, answer, beat = null, sentences }: { reveal
           <div className={styles.choice}>
             <h4 className={styles.choiceHead}>
               <span className={styles.num} data-lock={lock} data-testid="bundle-answer" aria-label={lock ? `정답 ${circled(answer)}` : '정답은 조각이 다 꽂힌 뒤에'}>
-                {lock ? circled(answer) : '?'}
+                {lock ? circled(answer) : ''}
               </span>
               정답 선지의 뼈대
             </h4>
@@ -259,11 +336,6 @@ export function AnswerScene({ reveal, answer, beat = null, sentences }: { reveal
                       <Token id={`a${i}`} at="dock" kind={settled > i + 1 ? 'ink' : 'ask'} en={settled > i + 1 ? false : isEn(p.from)}>
                         {settled > i + 1 ? p.to : p.from}
                       </Token>
-                      {p.lid && settled > i + 1 ? (
-                        <span className={`${styles.flipNote} break-keep`}>
-                          <span aria-hidden="true">⟲</span> {words.twist}
-                        </span>
-                      ) : null}
                     </>
                   ) : null}
                 </div>
@@ -284,7 +356,14 @@ export function AnswerScene({ reveal, answer, beat = null, sentences }: { reveal
 
 type LureStep = { pair: number; part: 'keep' | 'from' }
 
-export function LureScene({ reveal, choice, pairs, trap, how, size, beat = null, sentences }: { reveal?: ItemReveal; choice: number; pairs: LurePair[]; trap?: string; how?: string; size: 'big' | 'small'; beat?: number | null; sentences?: number[] }) {
+export function LureScene(props: { reveal?: ItemReveal; choice: number; pairs: LurePair[]; trap?: string; how?: string; size: 'big' | 'small'; beat?: number | null; sentences?: number[]; caption?: ReactNode | null }) {
+  const g = props.reveal?.gate
+  const pass = g?.lures?.[String(props.choice)]
+  if (g && pass) return <GateScene gate={g} pass={pass} choice={props.choice} answer={null} beat={props.beat} caption={props.caption} size={props.size} />
+  return <PairLureScene {...props} />
+}
+
+function PairLureScene({ reveal, choice, pairs, trap, how, size, beat = null, sentences, caption = null }: { reveal?: ItemReveal; choice: number; pairs: LurePair[]; trap?: string; how?: string; size: 'big' | 'small'; beat?: number | null; sentences?: number[]; caption?: ReactNode | null }) {
   const words = reveal?.scene ?? DEFAULT_SCENE_WORDS
   const steps: LureStep[] = pairs.flatMap((p, i) => [...(p.keep ? [{ pair: i, part: 'keep' as const }] : []), { pair: i, part: 'from' as const }])
   const total = steps.length + 1 // 마지막 박자 = 함정 이름 도장
@@ -299,7 +378,7 @@ export function LureScene({ reveal, choice, pairs, trap, how, size, beat = null,
   const stamped = shown >= total
   const last = steps[Math.min(shown, steps.length) - 1]
   const lp = last ? pairs[last.pair] : null
-  const caption = shown === 0
+  const announce = shown === 0
     ? `선지 ${circled(choice)}가 지문에서 무엇을 가져왔는지 봅니다.`
     : stamped
       ? `${trap ?? words.twist} — ${how ?? '바뀐 말이 지문에 없다'}.`
@@ -379,14 +458,14 @@ export function LureScene({ reveal, choice, pairs, trap, how, size, beat = null,
     </div>
   )
   return (
-    <Stage testId={`bundle-lure-scene-${choice}`} data={{ size, beat: shown, total }} caption={caption} onReplay={size === 'big' ? () => setReplay((r) => r + 1) : undefined} size={size} label={`선지 ${circled(choice)}가 어긋난 장면`}>
+    <Stage testId={`bundle-lure-scene-${choice}`} data={{ size, beat: shown, total }} caption={caption} announce={announce} onReplay={size === 'big' ? () => setReplay((r) => r + 1) : undefined} size={size} label={`선지 ${circled(choice)}가 어긋난 장면`}>
       {body}
     </Stage>
   )
 }
 
 /** 고른 오답은 크게, 나머지 오답은 눌렀을 때 작게 — 같은 조각 · 세 색 언어의 끝 상태 */
-export function LureSet({ reveal, chosen, traps, withOthers = true, beat = null, sentences }: { reveal: ItemReveal; chosen: number | null; traps: Record<string, string>; withOthers?: boolean; beat?: number | null; sentences?: number[] }) {
+export function LureSet({ reveal, chosen, traps, withOthers = true, beat = null, sentences, caption = null }: { reveal: ItemReveal; chosen: number | null; traps: Record<string, string>; withOthers?: boolean; beat?: number | null; sentences?: number[]; caption?: ReactNode | null }) {
   const lures = reveal.pairs?.lures ?? {}
   const others = !withOthers
     ? []
@@ -398,7 +477,7 @@ export function LureSet({ reveal, chosen, traps, withOthers = true, beat = null,
   const big = chosen != null && lures[String(chosen)]?.length ? chosen : null
   return (
     <div className={styles.lureSet}>
-      {big != null ? <LureScene reveal={reveal} choice={big} pairs={lures[String(big)]} trap={traps[String(big)]} how={reveal.lureHow[String(big)]} size="big" beat={beat} sentences={sentences} /> : null}
+      {big != null ? <LureScene reveal={reveal} choice={big} pairs={lures[String(big)]} trap={traps[String(big)]} how={reveal.lureHow[String(big)]} size="big" beat={beat} sentences={sentences} caption={caption} /> : null}
       {others.length ? (
         <div className={styles.otherLures} role="group" aria-label="다른 오답이 어긋난 자리">
           {others.map((n) => (
@@ -429,11 +508,11 @@ function cellsOf(m: ContrastReveal['maps'][number]): CellKind[] {
  * 두 줄을 근거 칸 기준으로 밀어 맞추고(1) 붙인다(2) — 달랐던 것만 이름표(3) · 깨지는 자리 표시(4).
  * overlaid 가 false 면 나란히 칠해진 두 줄만.
  */
-export function ContrastOverlay({ data, labels, overlaid }: { data: ContrastReveal; labels: Record<string, string>; overlaid: boolean }) {
+export function ContrastOverlay({ data, labels, overlaid, beat = null, caption = null }: { data: ContrastReveal; labels: Record<string, string>; overlaid: boolean; beat?: number | null; caption?: ReactNode | null }) {
   const [A, B] = data.maps
   const words = data.scene ?? DEFAULT_SCENE_WORDS
   const [replay, setReplay] = useState(0)
-  const steps = useBeats(overlaid ? 4 : 0, null, replay)
+  const steps = useBeats(overlaid ? 4 : 0, beat, replay)
   const shown = overlaid ? steps : 0
   if (!A || !B) return null
   const ca = cellsOf(A)
@@ -442,11 +521,15 @@ export function ContrastOverlay({ data, labels, overlaid }: { data: ContrastReve
   const askB = cb.indexOf('ask')
   const shift = shown >= 1 && askA >= 0 && askB >= 0 ? askA - askB : 0
   const left = Math.max(0, -shift)
+  // 맞춘 뒤 가장 긴 줄의 칸 수 — 칸 너비를 이 수에 맞춰 줄여 마지막 칸이 잘리지 않게(지시문 7 §4)
+  const fullShift = askA >= 0 && askB >= 0 ? askA - askB : 0
+  const fullLeft = Math.max(0, -fullShift)
+  const span = Math.max(ca.length + fullLeft, cb.length + fullLeft + fullShift)
   const marks = data.contrast.marks ?? []
   const frameDiffer = A.frame && B.frame && A.frame !== B.frame
   const nameA = labels[A.itemId] ?? A.itemId
   const nameB = labels[B.itemId] ?? B.itemId
-  const caption = shown === 0
+  const announce = shown === 0
     ? `${nameA}, ${nameB}. 두 줄을 나란히 칠했다 — 회색은 ${words.past}, 남색은 ${words.ask}.`
     : shown === 1
       ? `${words.ask}을 기준으로 맞춰 본다.`
@@ -486,8 +569,8 @@ export function ContrastOverlay({ data, labels, overlaid }: { data: ContrastReve
     </div>
   )
   return (
-    <Stage testId="bundle-overlay" data={{ overlaid, beat: shown }} caption={caption} onReplay={overlaid ? () => setReplay((r) => r + 1) : undefined} label={`${nameA} 과 ${nameB} 의 문장 역할 겹치기`}>
-      <div className={styles.ov} data-merged={shown >= 2}>
+    <Stage testId="bundle-overlay" data={{ overlaid, beat: shown }} caption={caption} announce={announce} onReplay={overlaid ? () => setReplay((r) => r + 1) : undefined} label={`${nameA} 과 ${nameB} 의 문장 역할 겹치기`}>
+      <div className={styles.ov} data-merged={shown >= 2} style={{ '--n': span } as CSSProperties}>
         {strip(A, ca, 'a', left)}
         <div className={styles.mid} aria-hidden="true" />
         {strip(B, cb, 'b', left + shift)}

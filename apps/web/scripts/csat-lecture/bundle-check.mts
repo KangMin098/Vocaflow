@@ -343,9 +343,13 @@ for (const id of studyIds) {
 }
 check('contrast', 'contrast', lec.contrast, studyIds.map((id) => byId.get(id)!).filter(Boolean))
 if (V22) {
-  // 지시문 5 §1-4 · §1-2 — 후렴 길이 · 「~를 아니까」 묶음당 두 번까지
-  const rs = syllables(lec.refrain ?? '')
-  if (rs > 24) problems.push(`전체: v2.2 후렴 ${rs}음절 — 20 안팎(두 마디까지)`)
+  // 지시문 7 §1 — 후렴 = 가져갈 한 줄: 두 마디(본질 · 방법), 마디마다 16음절 안팎 · 「~를 아니까」 묶음당 두 번까지(5 §1-2)
+  const parts = (lec.refrain ?? '').split(/(?<=[.。])\s+/).filter(Boolean)
+  if (parts.length !== 2) problems.push(`전체: 후렴 ${parts.length}마디 — 본질 · 방법 두 마디`)
+  for (const [k, part] of parts.entries()) {
+    const rs = syllables(part)
+    if (rs > 20) problems.push(`전체: 후렴 ${k + 1}마디 ${rs}음절 — 16 안팎`)
+  }
   const knows = (JSON.stringify(lec).match(/(?:을|를|걸|건)\s*아니까/g) ?? []).length
   if (knows > 2) problems.push(`전체: v2.2 「~를 아니까」 ${knows}회 — 묶음당 두 번까지`)
 }

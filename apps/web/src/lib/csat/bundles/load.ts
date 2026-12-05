@@ -136,7 +136,7 @@ export function gradeTask(def: BundleDef, pick: number): TaskGrade {
 export function itemRevealOf(def: BundleDef, itemId: string): ItemReveal | null {
   const n = def.itemNotes[itemId]
   if (!n) return null
-  return { itemId, roles: n.roles ?? [], roleLabels: def.roleLabels, evidence: n.evidence, support: n.support ?? [], lureSpots: n.lureSpots ?? {}, lureHow: n.lureHow ?? {}, frame: n.frame ?? n.speechAct ?? null, cue: n.cue ?? '', pairs: { answer: n.pairs?.answer ?? [], lures: n.pairs?.lures ?? {} }, scene: def.scene ?? DEFAULT_SCENE_WORDS }
+  return { itemId, roles: n.roles ?? [], roleLabels: def.roleLabels, evidence: n.evidence, support: n.support ?? [], lureSpots: n.lureSpots ?? {}, lureHow: n.lureHow ?? {}, frame: n.frame ?? n.speechAct ?? null, cue: n.cue ?? '', pairs: { answer: n.pairs?.answer ?? [], lures: n.pairs?.lures ?? {} }, gate: n.gate ?? null, scene: def.scene ?? DEFAULT_SCENE_WORDS }
 }
 
 export function studyItemIds(def: BundleDef): string[] {

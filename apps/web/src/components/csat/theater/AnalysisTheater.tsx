@@ -112,6 +112,7 @@ import { withRecheckResult, type RecheckFlow as RecheckFlowData } from '@/lib/cs
 import { focusLoopHead, LoopEmpty, LoopNextBar, type LoopStep } from './LoopNextBar'
 import nextBarStyles from './loop-next-bar.module.css'
 import { criteriaForItem, keepCriterion, type CriterionView } from '@/lib/csat/criteria/my-criteria'
+import { isTakeawayLine } from '@/lib/csat/takeaway'
 import { judgePaperStatus, skeletonSentenceForRange } from './judge-paper-pick'
 import { ApplyCriterionCard, ApplyOutcomeNote } from './ApplyCriterion'
 import { JudgeFirst, type ExamMark, type JudgeCommit, type JudgePhase } from './JudgeFirst'
@@ -2033,10 +2034,17 @@ export function AnalysisTheater({
               <CauseProbe probe={probing.probe} wrongChoice={probing.choice} fromExam={judge?.dx != null} send={sendProbe} onFinish={how => void finishProbe(how.skipped)} finishing={probeFinishing} finishError={probeFinishError} onSentence={setJudgeSentence} />
             </div>
           ) : null}
-          {judging && recheckCriteria.length ? (
+          {judging && recheckCriteria.some((c) => !isTakeawayLine(c.text)) ? (
             <aside className={`${styles.recheckCriteria} break-keep`} aria-label="이 문항에 쓸 내 기준" data-testid="recheck-criteria">
               <b>먼저 내 기준을 떠올려 보세요</b>
-              <ul>{recheckCriteria.map((c) => <li key={c.tag}>{c.text}</li>)}</ul>
+              <ul>{recheckCriteria.filter((c) => !isTakeawayLine(c.text)).map((c) => <li key={c.tag}>{c.text}</li>)}</ul>
+            </aside>
+          ) : null}
+          {/* 묶음에서 가져간 한 줄은 판단을 끝낸 뒤에만(지시문 7 §5) — 한 줄을 보고 고르는 재확인이 되지 않게 */}
+          {!judging && judged && judge?.phase === 'delayed' && recheckCriteria.some((c) => isTakeawayLine(c.text)) ? (
+            <aside className={`${styles.recheckCriteria} break-keep`} aria-label="묶음에서 가져간 한 줄" data-testid="recheck-takeaway">
+              <b>방금 판단에 쓴 한 줄</b>
+              <ul>{recheckCriteria.filter((c) => isTakeawayLine(c.text)).map((c) => <li key={c.tag}>{c.text}</li>)}</ul>
             </aside>
           ) : null}
           {judging && applyCriterion ? <ApplyCriterionCard criterion={applyCriterion} srcLabel={judge?.src ? `${fromItemSlug(judge.src).replace('#', ' ')}번` : null} /> : null}

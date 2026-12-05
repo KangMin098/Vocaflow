@@ -21,7 +21,7 @@ import { CIRCLED_N, lureTapHit, pathOf, transferOutcome, type BundlePath, type C
 
 import { fetchContrast, fetchItemReveal, fragmentUrl, newId, skipToReveal, solidEvidence, submitJudge, type JudgedOutcome } from './bundle-api'
 import { FragmentPlayer, type AdapterFactory } from './FragmentPlayer'
-import { AnswerScene, beatOfCue, ContrastOverlay, LureSet } from './Scenes'
+import { AnswerScene, beatOfCue, GATE_BEATS, ContrastOverlay, LureSet } from './Scenes'
 import { BundlePaper } from './BundlePaper'
 import { SentenceMap } from './SentenceMap'
 import { TakeawayScene } from './Takeaway'
@@ -38,18 +38,35 @@ const circled = (n: number | null | undefined) => (n != null ? CIRCLED_N[n] ?? S
 
 // ── 근거 → 정답(핵심 장면 ①) ─────────────────────────────────────────
 
-/** 강의 조각 큐 → 장면 박자(음성이 없으면 장면이 스스로 한 박자씩) — 근거→정답 · 내 오답 장면 둘 다 */
-function useTransformBeat(reveal: ItemReveal, wrong: number | null = null) {
-  const [beat, setBeat] = useState<number | null>(null)
-  const [lureBeat, setLureBeat] = useState<number | null>(null)
-  const n = reveal.pairs?.answer.length ?? 0
+/**
+ * 강의 조각 큐 → 장면 박자 — 근거→정답 · 내 오답 장면 둘 다.
+ * `driven`(지시문 7 §2): 강의가 장면과 함께 시작하므로 첫 큐 전까지 박자 0에서 기다린다. 조각을 못 받으면 `fail` 로 장면이 스스로 간다.
+ * 장면 띠의 자막(`caption`)도 여기서 받는다 — 강의 문장만, 없으면 빈 띠.
+ */
+function useTransformBeat(reveal: ItemReveal, wrong: number | null = null, driven = false) {
+  const [beat, setBeat] = useState<number | null>(driven ? 0 : null)
+  const [lureBeat, setLureBeat] = useState<number | null>(driven ? 0 : null)
+  const [caption, setCaption] = useState<ReactNode | null>(null)
+  // 빈칸 틀 통과 장면은 박자 셋(틀 → 통과 → 결과) — 큐를 그 셋에 나눈다
+  const gate = reveal.gate
+  const n = gate ? GATE_BEATS : reveal.pairs?.answer.length ?? 0
   const lp = wrong != null ? reveal.pairs?.lures?.[String(wrong)] ?? [] : []
-  const ln = lp.reduce((s, p) => s + (p.keep ? 2 : 1), 0) + 1
+  const gateLure = gate != null && wrong != null && gate.lures?.[String(wrong)] != null
+  const ln = gateLure ? GATE_BEATS : lp.reduce((s, p) => s + (p.keep ? 2 : 1), 0) + 1
   const onCue = (kind: string, index: number, total: number) => {
     if (kind === 'transform') setBeat(beatOfCue(index, total, n))
-    if (kind === 'lure' && lp.length) setLureBeat(beatOfCue(index, total, ln))
+    if (kind === 'lure' && (lp.length || gateLure)) setLureBeat(beatOfCue(index, total, ln))
   }
-  return { beat, lureBeat, onCue }
+  const fail = () => {
+    setBeat(null)
+    setLureBeat(null)
+  }
+  // 강의가 끝나면 장면도 끝 박자에 선다(되묻기 · 쉼으로 마지막 큐가 박자를 다 채우지 못해도)
+  const finish = () => {
+    setBeat((b) => (b == null ? b : n))
+    setLureBeat((b) => (b == null ? b : ln))
+  }
+  return { beat, lureBeat, onCue, caption, setCaption, fail, finish }
 }
 
 function CaseLine({ reveal }: { reveal: ItemReveal }) {
@@ -221,16 +238,16 @@ type PathProps = { bundleId: string; item: PublicBundleItem; reveal: ItemReveal;
 /** 빠른 길 — 근거 → 정답 변환을 한 번 확인하고 다음으로 */
 function FastPath({ bundleId, item, reveal, outcome, makeAdapter, paper, onNext }: PathProps) {
   const [active, setActive] = useState<number | null>(null)
-  const { beat, onCue } = useTransformBeat(reveal)
+  const { beat, onCue, caption, setCaption, fail, finish } = useTransformBeat(reveal, null, true)
   useEffect(() => paper({ evidence: reveal.evidence, mine: outcome.evidenceSentence }), [paper, reveal, outcome])
   return (
     <>
       <h3 className={`${styles.panelTitle} break-keep`} data-testid="bundle-fast">맞혔고 확실했어요. 근거가 정답으로 옮겨진 자리만 확인해요.</h3>
       <SentenceMap sentences={item.sentences} label="근거 자리" evidence={reveal.evidence} support={reveal.support} roles={reveal.roles} roleLabels={reveal.roleLabels} active={active} />
-      <AnswerScene reveal={reveal} answer={outcome.answer} beat={beat} sentences={item.sentences} />
+      <AnswerScene reveal={reveal} answer={outcome.answer} beat={beat} sentences={item.sentences} caption={caption} />
+      <FragmentPlayer auto urls={[fragmentUrl(bundleId, { kind: 'transform', slug: item.slug })]} title="근거 → 정답 설명" sentences={item.sentences} makeAdapter={makeAdapter} onTarget={(s) => setActive(s)} onCue={onCue} onCaption={setCaption} onFail={fail} onDone={finish} quiet />
       <LureSet reveal={reveal} chosen={null} traps={outcome.traps} sentences={item.sentences} />
       <CaseLine reveal={reveal} />
-      <FragmentPlayer urls={[fragmentUrl(bundleId, { kind: 'transform', slug: item.slug })]} title="근거 → 정답 설명" startLabel="설명 듣기(선택)" sentences={item.sentences} makeAdapter={makeAdapter} onTarget={(s) => setActive(s)} onCue={onCue} quiet />
       <div className={styles.actions}>
         <button type="button" className={styles.primary} onClick={onNext} data-testid="bundle-next">
           다음
@@ -248,7 +265,7 @@ function ContrastPath({ bundleId, item, reveal, outcome, index, makeAdapter, pap
   const target: 'lure' | 'evidence' | 'none' = wrong != null ? (spots?.length ? 'lure' : 'none') : 'evidence'
   const [tapped, setTapped] = useState<number | null>(null)
   const [active, setActive] = useState<number | null>(null)
-  const { beat, lureBeat, onCue } = useTransformBeat(reveal, wrong)
+  const { beat, lureBeat, onCue, caption, setCaption, fail, finish } = useTransformBeat(reveal, wrong, true)
   const opened = target === 'none' || tapped != null
   // 공개 뒤에는 한 번에 한 장면(3차 §4): 내 오답 어긋남 → 근거 → 정답 → (요청 시) 나머지 오답
   const [scene, setScene] = useState<'mine' | 'answer' | 'others'>(wrong != null ? 'mine' : 'answer')
@@ -264,10 +281,12 @@ function ContrastPath({ bundleId, item, reveal, outcome, index, makeAdapter, pap
     paper(!opened ? { onPick: tap } : scene === 'mine' ? { lure: spots ?? [], mine: tapped } : { evidence: reveal.evidence, mine: tapped })
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [opened, tapped, scene])
-  const urls = [
-    ...(wrong != null ? [fragmentUrl(bundleId, { kind: 'lure', slug: item.slug, choice: wrong, size: 'long' })] : []),
-    fragmentUrl(bundleId, { kind: 'transform', slug: item.slug }),
-  ]
+  // 장면마다 그 장면의 강의 조각 하나 — 내 오답 장면은 고른 오답 긴 판, 근거 → 정답 장면은 변환 조각
+  const sceneUrls = scene === 'mine' && wrong != null ? [fragmentUrl(bundleId, { kind: 'lure', slug: item.slug, choice: wrong, size: 'long' })] : [fragmentUrl(bundleId, { kind: 'transform', slug: item.slug })]
+  const toScene = (s: 'mine' | 'answer' | 'others') => {
+    if (s !== 'others') setCaption(null)
+    setScene(s)
+  }
   return (
     <>
       <h3 className={`${styles.panelTitle} break-keep`} data-testid="bundle-contrast-ask">
@@ -300,7 +319,7 @@ function ContrastPath({ bundleId, item, reveal, outcome, index, makeAdapter, pap
             </small>
           ) : null}
           {lurePairs?.length ? (
-            <LureSet reveal={reveal} chosen={wrong} traps={outcome.traps} withOthers={false} beat={lureBeat} sentences={item.sentences} />
+            <LureSet reveal={reveal} chosen={wrong} traps={outcome.traps} withOthers={false} beat={lureBeat} sentences={item.sentences} caption={caption} />
           ) : (
             <>
               {wrong != null && reveal.lureHow[String(wrong)] ? (
@@ -318,7 +337,7 @@ function ContrastPath({ bundleId, item, reveal, outcome, index, makeAdapter, pap
           {wrong == null && hit != null ? (
             <small className="break-keep" role="status">{hit ? '그 자리예요.' : '정답 근거는 실선 막대예요.'}</small>
           ) : null}
-          <AnswerScene reveal={reveal} answer={outcome.answer} beat={beat} sentences={item.sentences} />
+          <AnswerScene reveal={reveal} answer={outcome.answer} beat={beat} sentences={item.sentences} caption={caption} />
           <CaseLine reveal={reveal} />
         </div>
       ) : null}
@@ -329,10 +348,25 @@ function ContrastPath({ bundleId, item, reveal, outcome, index, makeAdapter, pap
       ) : null}
       {opened ? (
         <>
-          <FragmentPlayer urls={urls} title="공개 순간 강의" startLabel="이 순간 설명 듣기" sentences={item.sentences} makeAdapter={makeAdapter} onTarget={(s) => setActive(s)} onCue={onCue} quiet />
+          {scene !== 'others' ? (
+            <FragmentPlayer
+              key={scene}
+              auto
+              urls={sceneUrls}
+              title="공개 순간 강의"
+              sentences={item.sentences}
+              makeAdapter={makeAdapter}
+              onTarget={(s) => setActive(s)}
+              onCue={onCue}
+              onCaption={scene === 'answer' || lurePairs?.length ? setCaption : undefined}
+              onFail={fail}
+              onDone={finish}
+              quiet
+            />
+          ) : null}
           <div className={styles.actions}>
             {scene === 'mine' ? (
-              <button type="button" className={styles.primary} onClick={() => setScene('answer')} data-testid="bundle-scene-answer">
+              <button type="button" className={styles.primary} onClick={() => toScene('answer')} data-testid="bundle-scene-answer">
                 근거 → 정답 보기
               </button>
             ) : (
@@ -341,7 +375,7 @@ function ContrastPath({ bundleId, item, reveal, outcome, index, makeAdapter, pap
                   다음
                 </button>
                 {Object.keys(reveal.pairs?.lures ?? {}).some((n) => Number(n) !== wrong) ? (
-                  <button type="button" className={styles.quiet} aria-pressed={scene === 'others'} onClick={() => setScene((s) => (s === 'others' ? 'answer' : 'others'))} data-testid="bundle-scene-others">
+                  <button type="button" className={styles.quiet} aria-pressed={scene === 'others'} onClick={() => toScene(scene === 'others' ? 'answer' : 'others')} data-testid="bundle-scene-others">
                     {scene === 'others' ? '근거 → 정답으로' : '다른 오답도 보기'}
                   </button>
                 ) : null}
@@ -439,6 +473,9 @@ export function ContrastStage({ bundleId, labels, typeId, studyIds, makeAdapter,
   const [moreBreaks, setMoreBreaks] = useState(false)
   const [words, setWords] = useState(false)
   const saving = useRef(false)
+  // 겹치기 장면은 대조 강의의 큐로 움직이고, 띠에는 그 강의 문장만(지시문 7 §2)
+  const [overBeat, setOverBeat] = useState<number | null>(0)
+  const [overCap, setOverCap] = useState<ReactNode | null>(null)
   useEffect(() => {
     let alive = true
     fetchContrast(bundleId).then(
@@ -484,7 +521,7 @@ export function ContrastStage({ bundleId, labels, typeId, studyIds, makeAdapter,
   return (
     <div className={styles.panel} data-testid="bundle-contrast-stage">
       <h3 className={`${styles.panelTitle} break-keep`}>{overlaid ? '겹치니 같은 역할은 한 줄로 합쳐지고, 다른 것만 갈라져 남았어요.' : '두 문항의 문장 역할을 나란히 놓았어요. 겹쳐 보세요.'}</h3>
-      <ContrastOverlay data={data} labels={labels} overlaid={overlaid} />
+      <ContrastOverlay data={data} labels={labels} overlaid={overlaid} beat={overBeat} caption={overCap} />
       {!overlaid ? (
         <div className={styles.actions}>
           <button
@@ -540,7 +577,17 @@ export function ContrastStage({ bundleId, labels, typeId, studyIds, makeAdapter,
               </section>
             </div>
           ) : null}
-          <FragmentPlayer urls={[fragmentUrl(bundleId, { kind: 'contrast' })]} title="묶음 대조 강의" startLabel="대조 설명 듣기(선택)" sentences={[]} makeAdapter={makeAdapter} quiet />
+          <FragmentPlayer
+            auto
+            urls={[fragmentUrl(bundleId, { kind: 'contrast' })]}
+            title="묶음 대조 강의"
+            sentences={[]}
+            makeAdapter={makeAdapter}
+            onCue={(kind, index, total) => kind === 'contrast' && setOverBeat(beatOfCue(index, total, 4))}
+            onCaption={setOverCap}
+            onFail={() => setOverBeat(null)}
+            quiet
+          />
           {saveFailed ? <p className={`${styles.hint} break-keep`} role="alert">이 기기에 저장하지 못했어요. 다시 눌러 주세요.</p> : null}
           <div className={styles.actions}>
             {saved ? (

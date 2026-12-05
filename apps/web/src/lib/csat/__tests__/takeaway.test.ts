@@ -38,7 +38,12 @@ describe('가져갈 한 줄 — 정본', () => {
     for (const [id, t] of Object.entries(TAKEAWAYS)) {
       expect(t.line.trim(), id).not.toBe('')
       expect(t.but.trim(), id).not.toBe('')
-      expect(t.line.length, id).toBeLessThanOrEqual(40)
+      // 두 마디(지시문 7 §1): 본질 + 방법, 마디마다 16음절 안팎 · 틀 낱말(기준 · 누적)로 채운 마디 금지
+      expect(t.line, id).toBe(`${t.core} ${t.method}`)
+      for (const part of [t.core, t.method]) {
+        expect(part.replace(/[^가-힣]/g, '').length, `${id} ${part}`).toBeLessThanOrEqual(20)
+        expect(part, id).not.toMatch(/기준|누적/)
+      }
     }
     expect(takeawayOf('NOPE')).toBeNull()
   })
@@ -57,6 +62,9 @@ describe('가져갈 한 줄 — 정본', () => {
       for (const h of t.fill.holes) {
         expect(t.line.split(h).length - 1, `${id} ${h}`).toBe(1)
       }
+      // 채울 낱말은 본질 마디에서 하나, 방법 마디에서 하나
+      expect(t.core, id).toContain(t.fill.holes[0])
+      expect(t.method, id).toContain(t.fill.holes[1])
       expect(t.fill.decoys.length, id).toBeGreaterThanOrEqual(2)
       for (const d of t.fill.decoys) {
         expect(t.fill.holes, id).not.toContain(d.text)
@@ -70,7 +78,7 @@ describe('가져갈 한 줄 — 정본', () => {
   it('한 줄 조각 — 비운 곳만 빈칸, 이어 붙이면 원래 한 줄', () => {
     const t = takeawayOf('R-PURPOSE')!
     const both = lineParts(t.line, t.fill!.holes)
-    expect(both.filter((p) => p.kind === 'hole').map((p) => p.text)).toEqual(['배경', '시키는 일'])
+    expect(both.filter((p) => p.kind === 'hole').map((p) => p.text)).toEqual(['시키는 일', '목적어'])
     expect(both.map((p) => p.text).join('')).toBe(t.line)
     const one = lineParts(t.line, t.fill!.holes, [0])
     expect(one.filter((p) => p.kind === 'hole')).toHaveLength(1)
@@ -80,15 +88,15 @@ describe('가져갈 한 줄 — 정본', () => {
   it('낱말 조각 — 비운 곳의 정답 조각과 틀린 조각이 섞여 있고, 떠올리기는 한 곳의 정답만 싣는다', () => {
     const t = takeawayOf('R-PURPOSE')!
     const full = bankOf(t, [0, 1])
-    expect(full).toEqual(expect.arrayContaining(['배경', '시키는 일', '많이 나온 말']))
-    expect(full[0]).not.toBe('배경')
+    expect(full).toEqual(expect.arrayContaining(['시키는 일', '목적어', '많이 나온 일']))
+    expect(full[0]).not.toBe('시키는 일')
     const recall = bankOf(t, [0])
-    expect(recall).toContain('배경')
-    expect(recall).not.toContain('시키는 일')
+    expect(recall).toContain('시키는 일')
+    expect(recall).not.toContain('목적어')
   })
 
   it('내 기준 노트 — 한 줄 + 그 한 줄을 만난 문항 목록이 사례 문장과 함께', () => {
-    const v = criterionViewOf({ tag: 't', text: '끝난 일은 배경, 시키는 일이 기준.', type: 'R-PURPOSE', sources: ['2026#18', 'M2609#18'], from: 'theater', cases: { '2026#18': '학교의 결정은 배경' } })
+    const v = criterionViewOf({ tag: 't', text: '이미 일어난 일은 배경, 시키는 일이 목적. 선지에서는 동사 하나, 목적어 하나.', type: 'R-PURPOSE', sources: ['2026#18', 'M2609#18'], from: 'theater', cases: { '2026#18': '학교의 결정은 배경' } })
     expect(v.sources[0]).toMatchObject({ itemId: '2026#18', case: '학교의 결정은 배경' })
     expect(v.sources[1].case).toBeUndefined()
   })
