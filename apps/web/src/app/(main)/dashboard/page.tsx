@@ -33,7 +33,7 @@
 // 이 화면은 "얼마나 오래 가나"(backward)를 맡는다.
 
 import Image from 'next/image'
-import { ChartNoAxesCombined, History, Hourglass, PanelsTopLeft, type LucideIcon } from 'lucide-react'
+import { ChartNoAxesCombined, History, Hourglass, PanelsTopLeft, Signpost, type LucideIcon } from 'lucide-react'
 
 import { Screen } from '@/components/ui/ios'
 import { ActivityTrace } from '@/components/dashboard/ActivityTrace'
@@ -42,10 +42,12 @@ import { LexicalReach } from '@/components/dashboard/LexicalReach'
 import { ManageSection } from '@/components/dashboard/ManageSection'
 import { RecentActivity } from '@/components/dashboard/RecentActivity'
 import { RescuedWords } from '@/components/dashboard/RescuedWords'
+import { RecordLadder } from '@/components/dashboard/RecordLadder'
 import { ManageReadRetry } from '@/components/dashboard/ManageReadRetry'
 import { fetchManageOverviewResult } from '@/lib/learner/manage-overview'
 import { fetchMemoryHorizon } from '@/lib/learner/memory-horizon'
 import { fetchRecentActivity } from '@/lib/learner/recent-activity-query'
+import { fetchRecordLadder } from '@/lib/learner/record-ladder-query'
 
 export const metadata = {
   title: 'Growth',
@@ -109,6 +111,8 @@ export default async function DashboardPage() {
   }
 
   const overview = overviewResult.overview
+  // 4막 M — 사다리 기록. 신원이 확인된 뒤에만 조회한다(T-0413: 신원 실패 시 다른 조회 0회). 실패하면 이 구획만 사라진다(null)
+  const record = await fetchRecordLadder()
   // 로그인이 확인됐는데 회고가 비었다(null)면 그 조회의 신원 확인이 실패한 것이다 — 「기록 없음」이 아니다
   const horizonFailed = horizonResult === 'failed' || horizonResult === null
   const horizon = horizonFailed ? null : horizonResult
@@ -152,6 +156,14 @@ export default async function DashboardPage() {
           <div role="status" data-testid="dashboard-horizon-failed" className="mt-12 flex flex-col items-start gap-3 font-body text-[14px] text-[var(--t2)]">
             <p className="break-keep">기억 기록을 지금 불러오지 못했어요. 기록이 없어진 게 아니에요.</p>
             <ManageReadRetry />
+          </div>
+        )}
+
+        {/* 4막 M — 열두 칸 사다리 위 지나온 칸 · 읽은 책·글 수 */}
+        {record && (
+          <div className="dashboard-reference__ladder">
+            <SectionTitle icon={Signpost}>지나온 칸</SectionTitle>
+            <RecordLadder data={record} />
           </div>
         )}
 
