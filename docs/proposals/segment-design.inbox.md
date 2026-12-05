@@ -105,3 +105,8 @@ lint·typecheck·건드린 파일 테스트, 문서(`docs/DB_SCHEMA.md`·`ROUTES
 - 2026-12-05 ①-3: 도서 17권 커버리지 계산. 분포 V3 1 · V4 1 · V5 2 · V6 5 · V7 15 · V8 31 · V9 247 · V10 53 · 칸 없음 5 · 커버리지 없음 80(단어 행 없음).
 - 2026-12-05 ①-7: `lib/learner/audience.ts` + 테스트 11개 통과, 커밋 771b509cb.
 - 2026-12-05 ①-8: `docs/V_LEVEL_KR_BASELINES.md` + 재현 `scripts/curriculum/exam-coverage*.mjs`. 측정(자 A) = `kr_exam_line` 과 일치 → 컬럼 변경 없음. 학년 가정 17행(어긋남 #1·3·7·16·17 기록, 교재 상수는 지시대로 불변).
+- 2026-12-05 ①-1·4·5·6(코드): 커밋 「feat(learner): 읽히는 칸으로 서가·추천 판정 · V0 진단 학습자 구분」 48파일. 남김: `useUserVLevel` 숫자 계약(0=미진단, 테스트 고정) · `source-map.ts`·`ArticleCard` 는 아직 칸 차이 판정 · `NetflixDetailSheet` 의 `userVLevel>=1`. `progress-read-unavailable.test.tsx:87` 실패는 이 변경 전부터(그 줄은 diff 밖).
+- 2026-12-05 ①-9: SQL `20261205210000_curriculum_rungs_can_do_readiness.sql` 작성 — **적용은 사용자 승인 대기**(DB 쓰기).
+- 2026-12-05 ②-1·2·③-1·6·7·④-1·2·⑦-4 DB: SQL `20261205220000_segment_supply_age_band_audit.sql` 작성(새 컬럼·표·함수만, 기출 토큰 61.4만 · 고유 22,496 중 18,120 표제어 환원 확인) — **적용은 승인 대기**.
+- 2026-12-05 ④-4: `lib/dict/card-fields.ts` + 테스트 4개, 커밋 e8ff627af.
+- 2026-12-05 ④-5: `docs/proposals/v0-fill.report.md` — 빈도 상위 V1 은 기능어라 부적합, 그림 주제 102어 중 V1~V2 84어를 V0 후보로. 영향 상한 shared_words 1,974행·단어장 59·도서 360·글 1,034.
