@@ -1,0 +1,517 @@
+{
+ "generated": "2026-12-05",
+ "definition": "coverage = tokens with computed v (live article_coverage_from_words, one word at a time) <= 3 or in kid-core independent list / resolved tokens; coverage_strict counts unresolved tokens (names) as unknown; pronoun inflections excluded. Gate: both >= 95, 200-300 words.",
+ "texts": [
+  {
+   "series": "v3-across-the-road",
+   "episode": 1,
+   "title": "A New Dog on the Street",
+   "rung": 3,
+   "measured_at_v": 3,
+   "body": "Kit lived in a small blue house at the end of a long street. Her room had a window that looked out over the whole street, and she liked to sit there after school.\n\nOne afternoon a big truck stopped at the house across the road. Two men carried boxes inside. Then a girl got out of a car. She was holding a dog by a red rope. The dog was small and white, with black spots on its back.\n\nKit ran down the stairs and out the front door. She stopped at the edge of the road.\n\n\"Hi,\" she said. \"Is that your dog?\"\n\n\"Yes,\" said the girl. \"His name is Dot. I am May. We just moved here.\"\n\nDot pulled on the rope. He wanted to cross the road. May held on tight.\n\n\"Can I say hello to him?\" Kit asked.\n\nMay looked both ways and walked over with Dot. The little dog put his nose on Kit's shoe. Then he licked her hand. His tongue was warm and wet.\n\nKit laughed. \"He likes me.\"\n\n\"He likes everyone,\" said May. \"But he also likes to run away. In our old house he ran away three times.\"\n\nJust then a cat jumped down from a wall. Dot saw it. He jumped so hard that the rope came out of May's hand.\n\n\"Dot!\" May shouted.\n\nThe dog was already halfway down the street.",
+   "word_count": 233,
+   "coverage": 96.4,
+   "coverage_strict": 96.4,
+   "unknown_words": {
+    "edge": "V4",
+    "dot": "V6",
+    "licked": "V6",
+    "tongue": "V4"
+   },
+   "pass": true
+  },
+  {
+   "series": "v3-across-the-road",
+   "episode": 2,
+   "title": "Down the Street After Dot",
+   "rung": 3,
+   "measured_at_v": 3,
+   "body": "Kit and May ran after Dot. The little white dog was fast. His red rope flew behind him like a tail.\n\nThe cat ran past the bread shop and under a parked car. Dot ran to the car and pushed his head under it. He would not stop.\n\n\"Get him now!\" said Kit.\n\nMay reached for the rope, but Dot moved. He ran around the car and into the open door of a shop. It was a flower shop. Buckets of flowers stood on the floor, red and yellow and pink.\n\nA tall man came out from the back of the shop. He had gray hair and glasses on his nose.\n\n\"Hello there,\" he said to the dog. \"Are you buying flowers today?\"\n\nDot stopped. He sat down next to a bucket of yellow flowers and looked up at the man. His tail moved from side to side.\n\nMay ran in, out of breath. \"I am so sorry,\" she said. \"He got away from me.\"\n\n\"No harm done,\" said the man. He bent down and picked up the red rope. He gave it to May. \"My name is Uncle Oak. I have lived on this street for forty years. I know every dog here. But I do not know this one.\"\n\n\"He is Dot,\" said Kit. \"And this is May. She just moved in.\"\n\nUncle Oak smiled. He took one yellow flower from the bucket and gave it to May.\n\n\"Welcome to the street,\" he said.",
+   "word_count": 246,
+   "coverage": 97.9,
+   "coverage_strict": 97.9,
+   "unknown_words": {
+    "dot": "V6"
+   },
+   "pass": true
+  },
+  {
+   "series": "v3-across-the-road",
+   "episode": 3,
+   "title": "The Hole Under the Fence",
+   "rung": 3,
+   "measured_at_v": 3,
+   "body": "On Saturday morning Kit went across the road to May's house. May was in the back yard. She was on her knees next to the fence.\n\n\"Look at this,\" May said.\n\nThere was a hole under the fence. It was not very big, but it was big enough for a small dog.\n\n\"Did Dot make that?\" Kit asked.\n\n\"I think so. Last night he was gone for an hour. Mom found him in the yard next door. He was eating out of their trash.\"\n\nDot sat on the grass and looked at them. There was dirt on his nose and on his front feet.\n\n\"We have to fill it,\" said Kit.\n\nThe two girls looked around the yard. They found some big stones near the back wall. They carried them one at a time. The stones were heavy, and Kit almost dropped one on her foot.\n\nThey put the stones in the hole. Then they put dirt on top and pushed it down with their hands. When they were done, their hands were black.\n\n\"There,\" said May. \"Now he can't get out.\"\n\nThey went inside to wash. May's mom gave them glasses of cold milk and a plate of cookies.\n\nWhen they came back out, Dot was not on the grass.\n\nThe girls looked at each other. Then they looked at the fence. The stones were still there. The hole was still full.\n\n\"Where is he?\" said May.\n\nFrom the other side of the fence, a dog barked.",
+   "word_count": 248,
+   "coverage": 97.9,
+   "coverage_strict": 97.9,
+   "unknown_words": {
+    "dot": "V6",
+    "trash": "V4",
+    "barked": "V5"
+   },
+   "pass": true
+  },
+  {
+   "series": "v3-across-the-road",
+   "episode": 4,
+   "title": "The Other Way Out",
+   "rung": 3,
+   "measured_at_v": 3,
+   "body": "Kit climbed up on a box and looked over the fence. Dot was in the next yard. He was standing in a garden full of tall green plants, and he looked very happy.\n\n\"How did he get there?\" Kit asked.\n\nMay walked slowly along the fence. At the very back, behind a bush, she stopped.\n\n\"Here,\" she said. \"A second hole.\"\n\nThis one was older. Grass grew around the edges. Dot had not made it. Something else had.\n\nThe back door of the next house opened. An old woman came out with a basket. She wore a big straw hat and green boots.\n\n\"Well,\" she said. \"Who is this in my beans?\"\n\n\"That is my dog,\" said May. \"I am very sorry. He came under the fence.\"\n\nThe woman looked at Dot. Dot looked at her. Then he rolled on his back in the dirt.\n\nThe woman laughed. \"That hole has been there for years,\" she said. \"A fox used it. Then a rabbit. Now a dog. It is a busy little door.\"\n\n\"We can fill it,\" said Kit.\n\n\"You can,\" said the woman, \"or you can leave it. I am Mrs. Bell. I could use some help in this garden. My back is not what it was. And your dog seems to like it here.\"\n\nMay looked at Kit. Kit looked at May.\n\n\"What do you need help with?\" May asked.\n\nMrs. Bell held up her basket. \"Beans,\" she said. \"Lots and lots of beans.\"",
+   "word_count": 246,
+   "coverage": 97.5,
+   "coverage_strict": 97.5,
+   "unknown_words": {
+    "dot": "V6",
+    "edges": "V4",
+    "straw": "V5"
+   },
+   "pass": true
+  },
+  {
+   "series": "v3-across-the-road",
+   "episode": 5,
+   "title": "Beans in the Basket",
+   "rung": 3,
+   "measured_at_v": 3,
+   "body": "The next day after school, Kit and May went to Mrs. Bell's garden. They did not use the gate. They used the little door under the fence, on their hands and knees, just like Dot.\n\nMrs. Bell was waiting with two baskets.\n\n\"Pick only the long ones,\" she said. \"Leave the small ones. They will grow.\"\n\nThe bean plants were taller than Kit. They climbed up wooden sticks and made a green wall. The girls walked between the plants and looked for long beans. Some were easy to see. Others were hiding under the leaves.\n\nDot ran up and down the rows. He found a bean on the ground and tried to eat it. Then he dropped it and made a face.\n\n\"He does not like beans,\" said May.\n\n\"Most dogs don't,\" said Mrs. Bell. \"Most children don't either.\"\n\n\"I do,\" said Kit.\n\n\"Good. Then you can take some home.\"\n\nThe girls picked for a long time. The sun was low and orange when they stopped. Their baskets were full.\n\nMrs. Bell sat on a bench and looked at the baskets. \"That is more than I picked all last week,\" she said.\n\nShe went into her house and came back with three paper bags. She put beans into each bag. One for Kit. One for May. And a small one with a bone inside.\n\n\"For Dot,\" she said. \"Because he showed you the door.\"\n\nDot took the bag in his mouth and carried it all the way home.",
+   "word_count": 248,
+   "coverage": 98.4,
+   "coverage_strict": 98.4,
+   "unknown_words": {
+    "dot": "V6"
+   },
+   "pass": true
+  },
+  {
+   "series": "v3-across-the-road",
+   "episode": 6,
+   "title": "The Rainy Day",
+   "rung": 3,
+   "measured_at_v": 3,
+   "body": "On Wednesday it rained all day. It rained in the morning when Kit walked to school. It rained at lunch. It was still raining when school was over.\n\nKit and May stood at the window in Kit's room. The street was gray and wet. Water ran along the sides of the road.\n\n\"We can't go to the garden,\" said May.\n\n\"No,\" said Kit. \"And Dot can't go out.\"\n\nDot was lying on Kit's bed. He did not look sad. He was asleep, with his head on her pillow.\n\n\"What do you want to do?\" Kit asked.\n\nMay thought. \"Can we make something?\"\n\nKit found a large box in the closet. It had held her winter boots. She also found paper, tape, and some colored pens.\n\n\"Let's make a house,\" she said. \"A house for Dot.\"\n\nThey cut a door in the side of the box. They cut two round windows. May drew flowers on the walls, red and yellow like the flowers in Uncle Oak's shop. Kit drew a bean plant climbing up the corner.\n\nOn top, they wrote DOT in big letters.\n\nWhen they were done, they put an old towel inside. They put the box on the floor next to the bed.\n\nDot woke up. He looked at the box. He walked around it two times. Then he went inside, turned in a circle, and lay down.\n\nOnly his nose stuck out of the door.\n\nOutside, the rain kept falling.",
+   "word_count": 242,
+   "coverage": 97.1,
+   "coverage_strict": 96.7,
+   "unknown_words": {
+    "dot": "V6",
+    "lying": "unresolved",
+    "closet": "V5",
+    "lay": "V4"
+   },
+   "pass": true
+  },
+  {
+   "series": "v3-across-the-road",
+   "episode": 7,
+   "title": "Uncle Oak Is Not at the Shop",
+   "rung": 3,
+   "measured_at_v": 3,
+   "body": "On Friday, Kit and May walked Dot to the flower shop. They wanted to show Uncle Oak a photo of the dog house.\n\nBut the shop door was closed. The lights were off. There were no buckets of flowers on the floor.\n\n\"That is strange,\" said Kit. \"The shop is always open.\"\n\nA woman from the bread shop next door came out. She had flour on her apron.\n\n\"Are you looking for Uncle Oak?\" she asked. \"He is not well. He hurt his leg on Tuesday. He has to stay home this week.\"\n\n\"Oh no,\" said May.\n\n\"His flowers will die,\" said Kit. \"Nobody is giving them water.\"\n\nThe bread shop woman shook her head. \"I have the key,\" she said. \"But I have no time. I have bread in the oven all day.\"\n\nKit looked at May. May looked at Kit. Dot sat down on the sidewalk and looked at both of them.\n\n\"We could do it,\" said Kit. \"After school. We could give the flowers water.\"\n\nThe woman thought for a moment. Then she went inside and came back with a small key on a string.\n\n\"Only water,\" she said. \"Nothing else. And bring the key back to me every day.\"\n\n\"We will,\" said the girls.\n\nInside, the shop was dark and quiet. The flowers stood in their buckets in the back room. Some of them were already bending down.\n\nMay found a tap and a big watering can. Kit opened the back window to let in some air.\n\nDot went straight to the corner and lay down, as if he had worked there for years.",
+   "word_count": 268,
+   "coverage": 98.1,
+   "coverage_strict": 98.1,
+   "unknown_words": {
+    "dot": "V6",
+    "sidewalk": "V5",
+    "lay": "V4"
+   },
+   "pass": true
+  },
+  {
+   "series": "v3-across-the-road",
+   "episode": 8,
+   "title": "A Card for Uncle Oak",
+   "rung": 3,
+   "measured_at_v": 3,
+   "body": "Every day that week, Kit and May went to the flower shop after school. They used the watering can again and again. They took out the dead flowers and put them in a bag. Dot slept in his corner.\n\nBy Thursday the flowers looked strong again. The red ones stood up straight. The yellow ones were open wide.\n\n\"We should tell Uncle Oak,\" said May. \"He is worried, I think.\"\n\n\"Let's make him a card,\" said Kit.\n\nThey sat on the floor of the shop with paper and pens. May drew the shop with all its flowers. Kit drew Dot in the corner. Then they wrote: Your flowers are fine. We give them water every day. Get well soon. From Kit, May, and Dot.\n\nDot's part was a dirty foot print. Kit held his foot and put it on the paper. He did not like it very much.\n\nThe bread shop woman told them where Uncle Oak lived. It was a small white house two streets away, with a green door.\n\nThe girls knocked. After a long time, the door opened. Uncle Oak stood there with a stick under one arm.\n\n\"Well,\" he said. \"The new girl, the old girl, and the dog.\"\n\nMay gave him the card. He opened it and read it slowly. He looked at the picture of his shop for a long time.\n\nThen he looked at Dot's foot print, and he laughed so hard he had to hold the door.",
+   "word_count": 245,
+   "coverage": 97.9,
+   "coverage_strict": 97.9,
+   "unknown_words": {
+    "dot": "V6"
+   },
+   "pass": true
+  },
+  {
+   "series": "v3-across-the-road",
+   "episode": 9,
+   "title": "Mrs. Bell's Birthday",
+   "rung": 3,
+   "measured_at_v": 3,
+   "body": "\"Mrs. Bell is turning eighty,\" said May. \"Her daughter told my mom. It is on Sunday.\"\n\nKit sat up. \"We should do something.\"\n\n\"What does she like?\"\n\nThey thought about it. Mrs. Bell liked her garden. She liked beans. She liked Dot, even when he dug in her beans.\n\n\"Flowers,\" said Kit. \"She does not grow any flowers. Only food.\"\n\nOn Saturday they went to see Uncle Oak. His leg was better now, and he was back in his shop.\n\n\"We need flowers for a birthday,\" said Kit. \"But we only have a little money.\"\n\nUncle Oak looked at the coins in Kit's hand. Then he looked at his buckets.\n\n\"You girls saved my flowers,\" he said. \"So you can choose any flowers you want. No money.\"\n\nThey took a long time to choose. In the end they took yellow ones, because they were the same color as Mrs. Bell's kitchen.\n\nUncle Oak put them in paper and tied them with string. He also gave them a small plant in a pot. \"For her garden,\" he said. \"It will come back every year.\"\n\nOn Sunday morning the girls went through the little door under the fence. Kit carried the flowers. May carried the plant. Dot carried nothing, but he went first.\n\nMrs. Bell was sitting on her bench. When she saw them, she put her hand on her heart.\n\n\"Nobody has brought me flowers in a very long time,\" she said quietly.",
+   "word_count": 242,
+   "coverage": 99.1,
+   "coverage_strict": 99.1,
+   "unknown_words": {
+    "dot": "V6"
+   },
+   "pass": true
+  },
+  {
+   "series": "v3-across-the-road",
+   "episode": 10,
+   "title": "A Party on the Street",
+   "rung": 3,
+   "measured_at_v": 3,
+   "body": "Mrs. Bell's daughter had an idea. \"Let's have a party,\" she said. \"Not inside. Out on the street. Everyone can come.\"\n\nSo on the last Saturday of the month, people brought tables out of their houses. They put them in a long line down the middle of the street. Cars could not drive there that day.\n\nThe bread shop woman brought bread, still warm. Uncle Oak brought flowers for every table. May's mom made a big pot of soup with Mrs. Bell's beans. Kit's dad brought chairs, more chairs than anyone could need.\n\nKit and May hung paper lights from the trees. When the sun went down, the lights came on, one by one.\n\nPeople sat and ate and talked. Some of them had lived on the street for years but had never spoken before. A boy from the corner house played a song on his guitar. A baby fell asleep on her grandfather's shoulder.\n\nDot went from table to table. Everyone gave him a little something. By the end of the night he could hardly walk.\n\nMrs. Bell sat at the head of the long table. She wore her straw hat. Uncle Oak sat next to her, and they talked about the street forty years ago.\n\nLate at night, Kit and May sat on the edge of the road with Dot between them.\n\n\"When I moved here,\" said May, \"I did not know anyone.\"\n\nKit looked down the long line of tables and lights.\n\nDot put his head on her knee and closed his eyes.",
+   "word_count": 256,
+   "coverage": 98,
+   "coverage_strict": 98,
+   "unknown_words": {
+    "dot": "V6",
+    "straw": "V5",
+    "edge": "V4"
+   },
+   "pass": true
+  },
+  {
+   "series": "v3-tree-house",
+   "episode": 1,
+   "title": "The Old Tree",
+   "rung": 3,
+   "measured_at_v": 3,
+   "body": "Behind Bill's house there was a small wood. It was not big, but to Bill and his little sister Bee it felt like a forest. There were tall trees, a narrow path, and a stream so small you could jump over it.\n\nOne Sunday, Bill and Bee walked further than ever before. The path ended at a very old tree. Its trunk was so wide that they could not reach around it, even holding hands.\n\n\"Look up,\" said Bee.\n\nHigh in the tree, between two thick branches, there were some old boards. They were gray and covered in green.\n\n\"Someone made a tree house,\" said Bill. \"A long time ago.\"\n\nOn the side of the tree, there were pieces of wood nailed on like steps. Some were missing. Some looked weak.\n\n\"Can we go up?\" Bee asked.\n\nBill put his foot on the first step. It held. He put his foot on the second. It moved a little, but it held.\n\n\"Stay down here,\" he said. \"I will look first.\"\n\nHe climbed slowly. At the top, he pulled himself onto the boards and sat up.\n\nFrom up there he could see over the wood. He could see the roof of their house and the smoke from the chimney. He could see a bird's nest in the next tree, with three blue eggs inside.\n\n\"What is it like?\" Bee called from below.\n\nBill looked around at the old boards, the broken wall, the leaves everywhere.\n\n\"It needs work,\" he said. \"A lot of work.\"",
+   "word_count": 253,
+   "coverage": 98,
+   "coverage_strict": 98,
+   "unknown_words": {
+    "narrow": "V4",
+    "stream": "V5",
+    "trunk": "V6",
+    "nailed": "V5",
+    "chimney": "V8"
+   },
+   "pass": true
+  },
+  {
+   "series": "v3-tree-house",
+   "episode": 2,
+   "title": "Asking Dad",
+   "rung": 3,
+   "measured_at_v": 3,
+   "body": "At dinner, Bill and Bee could not stop talking about the tree house.\n\n\"It is really high,\" said Bee.\n\n\"It has a floor but only one wall,\" said Bill.\n\n\"And you can see our house from there!\"\n\nDad put down his fork. \"Wait. Did you climb up?\"\n\nBill looked at his plate. \"Only me. Bee stayed down.\"\n\nDad was quiet for a moment. Mom looked at Dad. Then Dad said, \"Show me tomorrow.\"\n\nThe next day after work, Dad walked with them through the wood. He wore his old work boots and carried a bag of tools.\n\nWhen he saw the tree, he stopped. He put his hand on the trunk.\n\n\"I know this tree,\" he said. \"I know this tree house.\"\n\n\"How?\" asked Bee.\n\n\"Because I built it. With my brother. When I was ten.\"\n\nBill and Bee looked at him with their mouths open.\n\nDad tested every step. He took off the weak ones and put them in a pile. From his bag he took out new pieces of wood and a box of nails. He hammered the new steps onto the trunk, one by one, all the way up.\n\nThen he climbed to the top and sat on the old boards. He was too big for it now. His knees came up near his chin.\n\nHe looked down at Bill and Bee and smiled a smile they had never seen before.\n\n\"Okay,\" he said. \"We can fix it. But we do it together.\"",
+   "word_count": 246,
+   "coverage": 97.8,
+   "coverage_strict": 97.8,
+   "unknown_words": {
+    "trunk": "V6",
+    "nails": "V5",
+    "hammered": "V4",
+    "okay": "V4"
+   },
+   "pass": true
+  },
+  {
+   "series": "v3-tree-house",
+   "episode": 3,
+   "title": "Wood from the Garage",
+   "rung": 3,
+   "measured_at_v": 3,
+   "body": "On Saturday, the whole family went into the garage. It was full of things. There were old bikes, boxes of toys, paint cans, and a broken chair.\n\n\"There should be some wood back here,\" said Dad.\n\nBill and Bee moved boxes. Mom found a lamp she had lost two years ago. Bee found a ball she did not remember.\n\nAt the very back, against the wall, there was a stack of long boards. They were dusty but strong.\n\n\"Perfect,\" said Dad.\n\nThey carried the boards out one by one. They were heavy. Bill and Dad carried the long ones. Bee and Mom carried the short ones. They put them in the old red wagon and pulled the wagon along the path into the wood.\n\nThe wagon hit a root and almost fell over. Bee caught one end of the board just in time.\n\nAt the old tree, Dad tied a rope to the first board. He climbed up and pulled it to the top. Then he did the next one, and the next.\n\nBill climbed up too. Dad showed him how to hold the hammer near the end, not near the head. Bill hit his thumb once and wanted to cry, but he did not. He hit the nail again, and this time it went in straight.\n\nBee was not allowed up yet. She sat on a rock and gave orders.\n\n\"Put that one there,\" she said. \"No, there. Now it looks like a real floor.\"\n\nBy the end of the day, the floor was finished. It was new and yellow and smelled like a fresh tree.",
+   "word_count": 267,
+   "coverage": 97,
+   "coverage_strict": 97,
+   "unknown_words": {
+    "stack": "V6",
+    "dusty": "V5",
+    "wagon": "V8",
+    "hammer": "V4",
+    "thumb": "V5",
+    "nail": "V5"
+   },
+   "pass": true
+  },
+  {
+   "series": "v3-tree-house",
+   "episode": 4,
+   "title": "The Cat in the Tree House",
+   "rung": 3,
+   "measured_at_v": 3,
+   "body": "On Monday after school, Bill ran into the wood to look at the new floor. Bee ran behind him.\n\nWhen they got to the old tree, Bill stopped. He put his finger on his lips.\n\n\"Listen,\" he said.\n\nThere was a small sound from above. It was soft and thin, like a door that needs oil.\n\nBill climbed up quietly. He put his head over the side of the floor.\n\nIn the corner of the tree house, on a pile of old leaves, there was a gray cat. Next to her, there were four tiny gray babies. Their eyes were closed. They were close together in a warm little ball.\n\nThe mother cat looked at Bill. She did not run. She just looked.\n\nBill did not move. Then he slowly went back down.\n\n\"What is it?\" Bee asked softly.\n\n\"A cat,\" he said, very softly. \"And babies. Four of them.\"\n\nBee's eyes went very wide. \"Can I see?\"\n\n\"Not now. We have to be quiet. We have to leave them alone.\"\n\n\"But the tree house…\"\n\n\"I know.\"\n\nThey walked home slowly. At dinner, they told Mom and Dad.\n\n\"Then the work stops,\" said Dad. \"For a few weeks. Until the babies can walk.\"\n\nBee was sad, but she understood. That night in bed, she asked Bill, \"What should we call the mother cat?\"\n\nBill thought about the gray coat and the quiet eyes.\n\n\"Ash,\" he said.",
+   "word_count": 236,
+   "coverage": 99.6,
+   "coverage_strict": 99.6,
+   "unknown_words": {
+    "ash": "V5"
+   },
+   "pass": true
+  },
+  {
+   "series": "v3-tree-house",
+   "episode": 5,
+   "title": "Food for Ash",
+   "rung": 3,
+   "measured_at_v": 3,
+   "body": "Every morning before school, Bill and Bee walked to the old tree. They did not climb up. They put a small dish of cat food at the bottom of the trunk and a bowl of clean water next to it. Then they stood back and waited.\n\nThe first two days, Ash did not come down. When they came back after school, the food was gone, but they never saw her eat it.\n\nOn the third day, she came down while they were still there. She moved slowly, one step at a time, down the side of the tree. At the bottom she stopped and looked at them for a long time.\n\nThen she ate. She ate fast, as if she had not eaten in days.\n\n\"She is very thin,\" said Bee.\n\n\"She has to feed four babies,\" said Bill. \"That is a lot of work.\"\n\nAfter that, Ash came down every morning. She was not afraid of them now. One day she walked over and pushed her head against Bee's leg.\n\nBee did not breathe. She looked at Bill. Then, very slowly, she put out her hand and touched the cat's back.\n\nAsh closed her eyes and made a deep, low sound, like a small motor.\n\n\"She likes it,\" said Bee, very quietly.\n\nFrom up in the tree, there was a small cry. Then another. Ash opened her eyes, turned, and ran back up the steps.\n\nBee looked at her hand as if it had something special on it.\n\n\"I touched her,\" she said, all the way home.",
+   "word_count": 258,
+   "coverage": 97.6,
+   "coverage_strict": 97.6,
+   "unknown_words": {
+    "trunk": "V6",
+    "ash": "V5",
+    "motor": "V5"
+   },
+   "pass": true
+  },
+  {
+   "series": "v3-tree-house",
+   "episode": 6,
+   "title": "Eyes Open",
+   "rung": 3,
+   "measured_at_v": 3,
+   "body": "Two weeks later, Dad said they could take a short look. Only one person at a time. Only for one minute.\n\nBee went first, because Bill said she could.\n\nDad climbed behind her and held her coat. She went up step by step. Her hands were shaking a little. At the top, she lifted her head over the side of the floor.\n\nThe babies had grown. They were no longer a tiny ball. Now they were four small cats, with big heads and short legs. And their eyes were open. All four of them were blue.\n\nOne baby was playing with a leaf. One was trying to climb on its mother. One was asleep. And one, the smallest, was looking straight at Bee.\n\nIt walked toward her on shaky legs. It fell over once. It got up. It came right up to her face and touched her nose with its nose.\n\nBee forgot to breathe.\n\n\"Time,\" said Dad softly.\n\nShe came down with her face red and her eyes shining.\n\n\"One of them came to me,\" she told Bill. \"The little one. It touched my nose.\"\n\nThen Bill went up. The smallest baby was asleep now, but another one, with a white spot on its chest, was chewing on the end of an old rope. It looked up at Bill and made a tiny angry sound.\n\nBill laughed out loud. Ash looked at him as if to say, \"Your minute is over.\"",
+   "word_count": 242,
+   "coverage": 98.7,
+   "coverage_strict": 98.7,
+   "unknown_words": {
+    "shaky": "V7",
+    "loud": "V4",
+    "ash": "V5"
+   },
+   "pass": true
+  },
+  {
+   "series": "v3-tree-house",
+   "episode": 7,
+   "title": "Where Will They Go?",
+   "rung": 3,
+   "measured_at_v": 3,
+   "body": "The babies grew fast. Soon they were climbing down the tree house steps by themselves. They played in the leaves at the bottom of the trunk. They ran after bugs and fell over their own feet.\n\nOne evening, Mom sat down with Bill and Bee on the back step.\n\n\"We need to talk about the babies,\" she said. \"They can't live in the wood forever. Winter is coming. It will be very cold.\"\n\n\"Can we keep them?\" Bee asked at once.\n\n\"Not all of them,\" said Mom. \"Five cats is too many for one house.\"\n\nBill looked at the ground. He had known this was coming.\n\n\"We can keep two,\" said Mom. \"Ash and one baby. The other three need new homes.\"\n\nBee's eyes were full of tears. \"But which one?\"\n\n\"You two can choose,\" said Mom.\n\nThat night, Bill and Bee lay in their beds and talked in the dark.\n\n\"The little one,\" said Bee. \"The one who touched my nose.\"\n\n\"I like the one with the white spot,\" said Bill. \"The angry one.\"\n\nThey were quiet for a long time.\n\n\"What if we find good homes,\" said Bill slowly, \"close by? Then we can still see them.\"\n\nBee sat up. \"Like with Grandma!\"\n\n\"And Rob from school. His family wants a cat.\"\n\n\"And the woman at the corner shop. She always talks about cats.\"\n\nThey made a list on the back of a school paper, using the light from the window. Three names. Three homes. All close.\n\nThen they slept.",
+   "word_count": 252,
+   "coverage": 98.4,
+   "coverage_strict": 98.4,
+   "unknown_words": {
+    "trunk": "V6",
+    "forever": "V5",
+    "ash": "V5",
+    "lay": "V4"
+   },
+   "pass": true
+  },
+  {
+   "series": "v3-tree-house",
+   "episode": 8,
+   "title": "Bringing Them Home",
+   "rung": 3,
+   "measured_at_v": 3,
+   "body": "On a cold Saturday morning, the whole family went to the old tree with a large basket. Mom had put a soft blanket inside.\n\nAsh came down the steps first. She looked at the basket. She looked at Mom. Then she looked at Bee.\n\nBee sat down on the ground and held out her hand. Ash came over and pushed her head against it, the way she always did.\n\n\"It's okay,\" Bee said. \"You can come with us.\"\n\nDad climbed up and handed the babies down, one by one. Bill held each one for a moment before he put it in the basket. They were warm and light and full of movement.\n\nThe last one was the smallest. It cried when Dad picked it up. Ash stood on her back legs and looked up.\n\n\"Here,\" said Dad. He gave the baby to Bee.\n\nBee held it close to her chest. It stopped crying.\n\nThey walked home slowly through the wood, with the basket between Bill and Dad. Ash walked beside them the whole way. She did not run. She did not go back. Now and then she looked up at the basket, and then she kept walking.\n\nAt home, Mom put the basket next to the kitchen heater. Ash climbed in with her babies and lay down.\n\nBee sat on the floor next to them with the smallest baby in her lap.\n\n\"What is her name?\" Bill asked.\n\nBee thought for a long time. Then she looked out the window, toward the trees.\n\n\"Leaf,\" she said.",
+   "word_count": 256,
+   "coverage": 95.9,
+   "coverage_strict": 95.9,
+   "unknown_words": {
+    "ash": "V5",
+    "okay": "V4",
+    "movement": "V4",
+    "heater": "V4",
+    "lay": "V4",
+    "lap": "V7"
+   },
+   "pass": true
+  },
+  {
+   "series": "v3-tree-house",
+   "episode": 9,
+   "title": "The Roof",
+   "rung": 3,
+   "measured_at_v": 3,
+   "body": "With the babies gone, the tree house was empty again. It was time to finish it.\n\nDad brought more wood. Bill and Bee helped carry it. This time Bee was allowed to climb up. She was proud and a little scared, and she held on very tight.\n\nThey built three new walls. They left a space in one wall for a window. From the window you could see the stream.\n\nThe hardest part was the roof. Dad wanted it to slope, so the rain would run off. He cut the boards on an angle. Bill held them in place while Dad hammered. Bee handed up the nails one at a time.\n\nIt took three weekends. On the last day it started to rain, just as Dad put on the final board.\n\n\"Quick,\" said Dad. \"Inside.\"\n\nThe three of them sat in the tree house and listened. The rain hit the roof, loud and fast, like a thousand small fingers. But not one drop came in.\n\n\"It works,\" said Bill.\n\nBee put her hand out the window and caught some rain. \"It really works.\"\n\nDad leaned back against the new wall. He looked tired and happy.\n\n\"My brother and I never finished it,\" he said. \"We built the floor and one wall. Then he moved far away for work, and I stopped coming here.\"\n\n\"You should tell him,\" said Bee. \"Tell him it's finished now.\"\n\nDad looked at her for a moment.\n\n\"Yes,\" he said. \"I think I will.\"",
+   "word_count": 248,
+   "coverage": 96.7,
+   "coverage_strict": 96.7,
+   "unknown_words": {
+    "proud": "V4",
+    "stream": "V5",
+    "slope": "V5",
+    "angle": "V5",
+    "hammered": "V4",
+    "nails": "V5",
+    "loud": "V4",
+    "leaned": "V5"
+   },
+   "pass": true
+  },
+  {
+   "series": "v3-tree-house",
+   "episode": 10,
+   "title": "A Visitor",
+   "rung": 3,
+   "measured_at_v": 3,
+   "body": "In the spring, a car stopped in front of the house. A man got out. He was tall like Dad and had the same nose and the same laugh.\n\n\"This is your Uncle Will,\" said Dad.\n\nUncle Will shook Bill's hand. He bent down and shook Bee's hand too. \"I hear you two finished my tree house,\" he said.\n\n\"Our tree house,\" said Bee.\n\nUncle Will laughed. \"Fair enough.\"\n\nAfter lunch, they all walked into the wood. Ash came with them. She was a house cat now, but she still liked the wood. Leaf ran behind her, chasing everything.\n\nAt the old tree, Uncle Will stopped and looked up. He did not say anything for a long time.\n\nThen he climbed the steps, slowly, like Dad had done that first day. At the top, he went inside and sat down on the floor.\n\nBill and Bee climbed up after him. Dad came last. It was very full with four people.\n\nUncle Will ran his hand along the new wall. He looked out the window at the stream. Then he looked up at the roof.\n\n\"It does not leak?\" he asked.\n\n\"Not one drop,\" said Bill.\n\nUncle Will turned to Dad. \"We said we would put on a roof one day. Do you remember?\"\n\n\"I remember,\" said Dad.\n\nBelow them, Leaf tried to climb the first step and fell into the leaves. Ash sat at the bottom of the tree and watched, as patient as always.\n\nBee looked around at all of them, close together under the roof, and said nothing at all.",
+   "word_count": 262,
+   "coverage": 98,
+   "coverage_strict": 98,
+   "unknown_words": {
+    "ash": "V5",
+    "chasing": "V4",
+    "stream": "V5",
+    "leak": "V6"
+   },
+   "pass": true
+  },
+  {
+   "series": "v3-grandma-farm",
+   "episode": 1,
+   "title": "The Long Drive",
+   "rung": 3,
+   "measured_at_v": 3,
+   "body": "Joy had never been to the farm before. Grandma lived very far away, in a place with more cows than people. This summer, Joy was going to stay there for a whole month. Alone. Without Mom and Dad.\n\nThe drive took all day. Joy watched the city turn into small towns, and the small towns turn into fields. The fields were green, then yellow, then green again.\n\n\"What if she does not like me?\" Joy asked.\n\nDad looked at her in the mirror. \"She is your grandma. She already likes you.\"\n\n\"But she has only seen me two times.\"\n\n\"Then this is a good chance,\" said Mom.\n\nIn the late afternoon, the car turned onto a dirt road. It went up a hill, past a red cow house, and stopped in front of a white house with a big front step.\n\nA small woman stood on the front step. She had short gray hair and wore a blue shirt with the arms rolled up. Her hands were brown from the sun.\n\n\"You made it,\" she said.\n\nJoy got out of the car slowly. She held her bag in front of her like a wall.\n\nGrandma came down the steps. She did not hug Joy. She just looked at her for a moment, the way you look at a new plant.\n\nThen something came running around the side of the house. It was white, with short legs and a little white beard.\n\nIt ran straight at Joy and bit her bag.\n\n\"That,\" said Grandma, \"is Cookie. She is a goat. And she is very rude.\"",
+   "word_count": 264,
+   "coverage": 99.2,
+   "coverage_strict": 99.2,
+   "unknown_words": {
+    "beard": "V5",
+    "goat": "V4"
+   },
+   "pass": true
+  },
+  {
+   "series": "v3-grandma-farm",
+   "episode": 2,
+   "title": "Up Before the Sun",
+   "rung": 3,
+   "measured_at_v": 3,
+   "body": "On the first morning, someone knocked on Joy's door. It was still dark outside.\n\n\"Time to get up,\" said Grandma. \"The animals are hungry.\"\n\nJoy looked at the clock. It was five in the morning. At home, she never got up before seven.\n\nShe put on her clothes and went down to the kitchen. Grandma gave her a cup of warm milk and a piece of bread with butter.\n\n\"Eat fast,\" she said. \"We have a lot to do.\"\n\nOutside, the air was cool and wet. The sky was turning from black to gray to pink. A bird was singing somewhere, and then another, and then a hundred.\n\nFirst they fed the chickens. Grandma showed Joy how to throw the corn so it went far and wide. The chickens ran in every direction and made a lot of noise.\n\nThen they went to the cow house. There were two cows inside, big and brown and calm. Grandma put dry grass in front of them. The cows ate it slowly, looking at Joy with their large dark eyes.\n\nLast was Cookie. The goat was standing on top of an old box, as if she was the queen of the farm. When she saw Joy, she jumped down and ran to her.\n\nThis time, Joy was ready. She held out a handful of dry grass.\n\nCookie looked at the dry grass. She looked at Joy. Then she ate the dry grass and tried to eat Joy's shirt too.\n\nThe sun came up over the hill. Grandma looked at the sky and smiled.\n\n\"Not bad,\" she said. \"For a city girl.\"",
+   "word_count": 268,
+   "coverage": 99.2,
+   "coverage_strict": 99.2,
+   "unknown_words": {
+    "calm": "V4",
+    "goat": "V4"
+   },
+   "pass": true
+  },
+  {
+   "series": "v3-grandma-farm",
+   "episode": 3,
+   "title": "Eggs",
+   "rung": 3,
+   "measured_at_v": 3,
+   "body": "\"Today you get the eggs,\" said Grandma. She gave Joy a basket. \"Look everywhere. Chickens are not very good at hiding things, but they try.\"\n\nJoy went into the chicken house. It was dark and warm and smelled of dry grass. There were boxes along one wall, full of dry grass. In some of the boxes, there were eggs. Brown ones, white ones, and one that was almost green.\n\nShe picked them up carefully and put them in the basket. They were still warm.\n\nIn the last box, a chicken was sitting. She was big and red, and she did not look happy.\n\n\"Excuse me,\" said Joy. \"I need your egg.\"\n\nThe chicken did not move.\n\nJoy put out her hand slowly. The chicken made an angry sound and hit her hand with her hard mouth. It did not hurt much, but Joy jumped back so fast that she almost dropped the basket.\n\nShe went outside. Grandma was in the garden.\n\n\"There is one chicken who will not move,\" said Joy.\n\n\"That is Big Red,\" said Grandma. \"She thinks every egg is hers. Even the ones that are not.\"\n\n\"What do I do?\"\n\nGrandma pulled a carrot out of the ground and shook off the dirt. \"What do you think?\"\n\nJoy thought about it. Then she went back inside. She found a little corn on the floor and put it on the ground, outside the box.\n\nBig Red looked at the corn. She looked at Joy. Then she got up and went to eat it.\n\nUnder her, there were three eggs.\n\nJoy took them, very quickly, and ran.",
+   "word_count": 268,
+   "coverage": 100,
+   "coverage_strict": 100,
+   "unknown_words": {},
+   "pass": true
+  },
+  {
+   "series": "v3-grandma-farm",
+   "episode": 4,
+   "title": "The Gate Was Open",
+   "rung": 3,
+   "measured_at_v": 3,
+   "body": "One afternoon, Joy came back from the stream with wet feet. She looked at the field next to the cow house, and her heart stopped.\n\nThe gate was open. And the field was empty.\n\n\"Grandma!\" she shouted. \"The cows are gone!\"\n\nGrandma came out of the house fast. She looked at the gate. She looked at Joy.\n\n\"Did you close it this morning?\"\n\nJoy thought hard. She had gone into the field to see the cows. She had given them some grass. Then she had heard a bird and gone to look. And then…\n\n\"I don't know,\" she said. Her face felt hot.\n\nGrandma did not shout. She just took her hat off the hook and put it on.\n\n\"Then we go find them,\" she said.\n\nThey walked along the road. There were no cows. They walked along the stream. There were no cows. Joy wanted to cry, but she kept walking.\n\nThen they heard something. It was Cookie. The goat was standing on a hill, looking down at the other side, and making a loud noise.\n\nThey climbed the hill. At the bottom, in a small green field full of flowers, were the two cows. They were eating. They looked very happy.\n\nGrandma laughed. \"Well, they have good taste,\" she said. \"This is the best grass on the farm.\"\n\nJoy and Grandma walked the cows back slowly. Cookie walked in front, as if it was all her idea.\n\nWhen they got to the gate, Joy closed it. Then she checked it. Then she checked it again.",
+   "word_count": 257,
+   "coverage": 98,
+   "coverage_strict": 98,
+   "unknown_words": {
+    "stream": "V5",
+    "hook": "V5",
+    "goat": "V4",
+    "loud": "V4"
+   },
+   "pass": true
+  },
+  {
+   "series": "v3-grandma-farm",
+   "episode": 5,
+   "title": "A Storm Comes",
+   "rung": 3,
+   "measured_at_v": 3,
+   "body": "In the middle of the second week, the sky turned a strange dark yellow.\n\nGrandma stood on the front step and looked at it for a long time. \"Storm,\" she said. \"A big one. We have work to do.\"\n\nThey moved fast. They brought the cows into the cow house and closed the big doors. They carried the chairs off the front step. They put the chickens in the chicken house and shut the little door.\n\nBut Cookie was not anywhere.\n\n\"She does this,\" said Grandma. \"Every storm, she finds somewhere to hide.\"\n\nThe wind started. It was strong and warm and pushed against them. The first drops of rain hit the ground, big and heavy.\n\n\"Inside,\" said Grandma. \"Now.\"\n\n\"But Cookie…\"\n\n\"Cookie is a goat. She knows what to do.\"\n\nThey went inside. The rain came down so hard that Joy could not see the cow house. There was a flash of light, and then a sound so loud that the windows shook.\n\nJoy sat in the kitchen and held her knees. Grandma made tea and put a cup in front of her.\n\n\"Are you scared?\" Grandma asked.\n\n\"A little.\"\n\n\"Me too, a little. Every time.\" Grandma sat down next to her. \"Your mother was scared of storms too. When she was your age, she sat in that same chair.\"\n\nJoy looked at the chair. She had not known that.\n\nThey sat together and listened to the storm. After a long time, the rain got softer. The wind stopped.\n\nThen they heard a small sound at the back door.",
+   "word_count": 260,
+   "coverage": 98.8,
+   "coverage_strict": 98.8,
+   "unknown_words": {
+    "goat": "V4",
+    "flash": "V5",
+    "loud": "V4"
+   },
+   "pass": true
+  },
+  {
+   "series": "v3-grandma-farm",
+   "episode": 6,
+   "title": "Where Cookie Was",
+   "rung": 3,
+   "measured_at_v": 3,
+   "body": "Joy opened the back door. Cookie was standing on the step, very wet and very proud of herself. There was a leaf on her head.\n\n\"Where were you?\" Joy asked.\n\nCookie walked straight past her into the kitchen and shook herself. Water went all over the floor, the table, and Grandma.\n\nGrandma did not say anything for a moment. Then she started to laugh. She laughed so hard she had to sit down.\n\nJoy had never heard her laugh like that before. It made Joy laugh too.\n\nThey dried Cookie with an old towel. She did not like it. She tried to eat the towel.\n\nThe next morning, the sky was clean and blue. Joy went outside to see what the storm had done. There were branches on the ground and water in the road. Part of the fence near the stream was broken.\n\nThen she noticed Cookie's feet. They were covered in dark wet dirt, the kind you only found in one place.\n\nJoy followed the stream to the old stone bridge. Under the bridge there was a dry space, high above the water, where you could not see in from the road.\n\nThere was a bed of grass there, flat and old. Someone had slept there many times.\n\nJoy smiled. She did not tell anyone. Some secrets belong to goats.\n\nWhen she came back, Grandma looked at her dirty shoes.\n\n\"Find anything?\" she asked.\n\n\"No,\" said Joy. \"Nothing.\"\n\nGrandma smiled a little, as if she knew exactly where Joy had been.",
+   "word_count": 253,
+   "coverage": 98.4,
+   "coverage_strict": 98.4,
+   "unknown_words": {
+    "proud": "V4",
+    "stream": "V5",
+    "goats": "V4"
+   },
+   "pass": true
+  },
+  {
+   "series": "v3-grandma-farm",
+   "episode": 7,
+   "title": "Fixing the Fence",
+   "rung": 3,
+   "measured_at_v": 3,
+   "body": "\"We need to fix the fence by the stream,\" said Grandma. \"Before the cows find the hole.\"\n\nShe put tools in the back of an old truck. There was a hammer, a box of nails, and two long pieces of wood. Joy sat in the front seat. Cookie jumped in the back with the tools. Nobody had asked her.\n\nGrandma drove slowly along a narrow dirt road. The truck went up and down. Joy held on to the door.\n\nAt the stream, the fence was down on the ground. A big branch had fallen on it in the storm.\n\n\"First we move the branch,\" said Grandma.\n\nThe branch was very heavy. Joy pulled one end. Grandma pulled the other. They pulled and pulled. Slowly, it moved.\n\nThen they lifted the fence. Grandma put in a new piece of wood where the old one was broken. She showed Joy how to hold it straight while she hit the nails.\n\n\"Now you,\" she said, and gave Joy the hammer.\n\nThe hammer was heavy. Joy hit the nail. It went in a little and bent.\n\n\"Again,\" said Grandma. She pulled the bent nail out and gave Joy a new one.\n\nJoy hit it again. This time it went in straight, all the way.\n\nWhen they were done, the fence stood tall. Joy pushed it with both hands. It did not move.\n\nGrandma looked at the fence. Then she looked at Joy.\n\n\"Your mother never learned to use a hammer,\" she said. \"She always hit her fingers.\"\n\nJoy held the hammer a little tighter.",
+   "word_count": 260,
+   "coverage": 95.3,
+   "coverage_strict": 95.3,
+   "unknown_words": {
+    "stream": "V5",
+    "hammer": "V4",
+    "nails": "V5",
+    "narrow": "V4",
+    "nail": "V5"
+   },
+   "pass": true
+  },
+  {
+   "series": "v3-grandma-farm",
+   "episode": 8,
+   "title": "The Market",
+   "rung": 3,
+   "measured_at_v": 3,
+   "body": "On Saturday, Grandma woke Joy up even earlier than usual. \"Market day,\" she said.\n\nThey put boxes in the truck. There were eggs, carrots, beans, and glasses of red jam that Grandma made from the fruit behind the house. Cookie tried to get in the truck again. This time Grandma closed the door.\n\nThe market was in the town square. There were tables everywhere, with fruit and bread and cheese and flowers. People talked and laughed. A man played music on an old piano that stood right in the street.\n\nGrandma set up her table under a tree. Joy put the eggs in neat lines. She put the jam glasses in a little tower.\n\nAt first, Joy just watched. Grandma talked to everyone. She knew all their names. She asked about their children, their dogs, and their gardens.\n\nThen a woman came to the table and asked Joy, \"How much for the eggs?\"\n\nJoy looked at Grandma. Grandma did not help. She was busy talking to a man about rain.\n\nJoy took a deep breath. \"Three dollars for a box,\" she said.\n\nThe woman gave her three dollars. Joy gave her the eggs.\n\nAfter that, it was easy. Joy sold eggs and carrots and two glasses of jam. She counted the money carefully and put it in the box.\n\nAt the end of the day, Grandma looked in the box. Then she took out five dollars and gave it to Joy.\n\n\"You worked,\" she said. \"You get paid.\"\n\nJoy held the money in her hand all the way home.",
+   "word_count": 259,
+   "coverage": 99.6,
+   "coverage_strict": 99.6,
+   "unknown_words": {
+    "neat": "V4"
+   },
+   "pass": true
+  },
+  {
+   "series": "v3-grandma-farm",
+   "episode": 9,
+   "title": "Stars",
+   "rung": 3,
+   "measured_at_v": 3,
+   "body": "On one of the last nights, Grandma said, \"Get your coat. I want to show you something.\"\n\nThey walked up the hill behind the cow house. It was dark, but Grandma did not need a light. She knew every stone on the path. Cookie came behind them, quiet for once.\n\nAt the top, Grandma put an old blanket on the grass. They lay down on their backs.\n\nJoy looked up, and she could not speak.\n\nThere were more stars than she had ever seen. In the city, she could see ten, maybe twenty. Here there were thousands. They covered the whole sky, from one side to the other. Some were bright and some were very small. Across the middle there was a long white cloud of stars, like milk spilled on a dark table.\n\n\"Your grandpa used to bring me up here,\" said Grandma. \"Every summer. He knew the names of all of them.\"\n\n\"Do you know them?\"\n\n\"Some.\" Grandma pointed. \"That one, the bright one. He called it the Farm Star, because it was always over the cow house.\"\n\nJoy looked at the star for a long time.\n\nThen a light moved fast across the sky and was gone.\n\n\"Did you see that?\" Joy sat up.\n\n\"I saw it.\"\n\n\"What was it?\"\n\n\"A falling star. You can make a wish.\"\n\nJoy lay back down. She closed her eyes and made a wish. She did not say it out loud.\n\nNext to her, Cookie lay down on the edge of the blanket and went to sleep.",
+   "word_count": 256,
+   "coverage": 98,
+   "coverage_strict": 98,
+   "unknown_words": {
+    "lay": "V4",
+    "loud": "V4",
+    "edge": "V4"
+   },
+   "pass": true
+  },
+  {
+   "series": "v3-grandma-farm",
+   "episode": 10,
+   "title": "Next Summer",
+   "rung": 3,
+   "measured_at_v": 3,
+   "body": "On the last morning, Joy got up before the knock on her door. She went outside alone in the gray light.\n\nShe fed the chickens. She threw the corn far and wide, the way Grandma had shown her. She took the eggs from the boxes. Big Red looked at her, but did not try to hit her hand. Maybe she had gotten used to Joy.\n\nShe gave dry grass to the cows. She checked the gate twice.\n\nThen she sat on the front step with Cookie. The goat put her head on Joy's knees and chewed on the end of her shirt.\n\n\"I will miss you,\" said Joy. \"Even though you are rude.\"\n\nThe car came up the hill after breakfast. Mom got out first and ran to Joy and held her tight.\n\n\"You look different,\" said Mom. \"You look taller. And brown.\"\n\nDad put Joy's bag in the car. Joy stood by the door. She did not want to get in.\n\nGrandma came down the steps. This time she hugged Joy. It was a short, strong hug, and her shirt smelled of dry grass and sun.\n\n\"The chickens will be lonely,\" she said. \"And Cookie. And me.\"\n\nJoy did not know what to say. So she said the thing she was thinking.\n\n\"Can I come back next summer?\"\n\nGrandma looked at Mom. Mom smiled.\n\n\"The gate will be open,\" said Grandma. \"But not the cow gate.\"\n\nAs the car went down the hill, Joy looked back. Grandma stood on the front step with one hand up. Cookie stood on the old box beside her, watching the car until it was gone.",
+   "word_count": 272,
+   "coverage": 99.6,
+   "coverage_strict": 99.6,
+   "unknown_words": {
+    "goat": "V4"
+   },
+   "pass": true
+  }
+ ]
+}

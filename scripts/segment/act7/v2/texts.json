@@ -1,0 +1,532 @@
+{
+ "generated": "2026-12-05",
+ "definition": "coverage = tokens with DB ruler computed rung (article_coverage_from_words per word, incl. inflection base) <= 2 or in kid-core independent list / resolved tokens; coverage_strict counts unresolved tokens (names) as unknown. Pronoun inflections excluded. Gate: both >= 95 and 120-200 words.",
+ "texts": [
+  {
+   "series": "v2-lily-button",
+   "episode": 1,
+   "title": "Button Wants to Go Out",
+   "rung": 2,
+   "measured_at_v": 2,
+   "review_applied": true,
+   "body": "It was a cold morning. Lily was still in bed when she heard a sound at the door. It was Button, Grandpa's old brown dog. He was sitting by the door with his long ears down.\n\"Button wants to go out,\" said Grandpa from the kitchen. \"Can you take him, Lily?\"\nLily jumped out of bed. She put on her warm coat, her red hat and her boots. She took the dog's lead from the wall.\nOutside, the street was quiet. The little shop was not open yet. A man was walking to the bus. Button went slowly. He stopped at every tree and every door. He smelled everything.\n\"Come on, Button,\" said Lily. \"It is cold!\"\nBut Button did not want to go home. He pulled to the end of the street, where the river was. He looked at the water and his tail went up.\nLily looked too. On the water, there was a big white bird. It was looking right at them.",
+   "word_count": 165,
+   "coverage": 99.4,
+   "coverage_strict": 99.4,
+   "unknown_words": {
+    "tail": "V3"
+   },
+   "pass": true
+  },
+  {
+   "series": "v2-lily-button",
+   "episode": 2,
+   "title": "The White Bird",
+   "rung": 2,
+   "measured_at_v": 2,
+   "review_applied": true,
+   "body": "The next morning, Lily and Button went to the river again. The big white bird was there, standing on one long leg near the water.\n\"Grandpa says it is a bird that eats fish,\" Lily told Button. \"Do not run at it.\"\nButton sat down. He did not bark. He only looked.\nThe bird put its head down very fast. When it came up, there was a small fish in its mouth. Then the fish was gone.\n\"Wow,\" said Lily.\nA boy with a green bag came down the path. He stopped next to them.\n\"I see that bird every day,\" he said. \"I call it Sir.\"\n\"Why Sir?\" asked Lily.\n\"Because it stands so tall, like a king,\" said the boy. He laughed. \"I am Will. I live in the blue house.\"\n\"I am Lily. This is Button. We live with my Grandpa, next to the shop.\"\nButton put his nose on Will's hand. Will smiled. Then the white bird opened its wings and flew away over the water.",
+   "word_count": 170,
+   "coverage": 98.2,
+   "coverage_strict": 98.2,
+   "unknown_words": {
+    "bark": "V5",
+    "wow": "V3",
+    "path": "V3"
+   },
+   "pass": true
+  },
+  {
+   "series": "v2-lily-button",
+   "episode": 3,
+   "title": "Rain on the Street",
+   "rung": 2,
+   "measured_at_v": 2,
+   "review_applied": true,
+   "body": "On Saturday, it rained all morning. Lily sat by the window with her face on the glass. The street was grey and wet. Button was asleep on the floor.\n\"Can we go to the river?\" asked Lily.\n\"Not in this rain,\" said Grandpa. \"Let us make something.\"\nThey got out paper, paint and an old box. Grandpa cut a door in the box. Lily painted it blue, like Will's house. Then she painted a white bird on the side.\n\"What is it?\" asked Grandpa.\n\"It is a house for Button,\" said Lily.\nButton opened one eye. He looked at the box. Then he closed his eye again.\nAfter lunch, the rain stopped. The sun came out. There was water everywhere on the street. Lily put on her boots and ran out. She jumped in the biggest puddle. Water went up all over her legs.\nButton came out too. He did not jump. He walked around the puddle, very slowly, and looked at her as if she was a little bit silly.",
+   "word_count": 171,
+   "coverage": 98.8,
+   "coverage_strict": 98.8,
+   "unknown_words": {
+    "puddle": "V8"
+   },
+   "pass": true
+  },
+  {
+   "series": "v2-lily-button",
+   "episode": 4,
+   "title": "At the Little Shop",
+   "rung": 2,
+   "measured_at_v": 2,
+   "review_applied": true,
+   "body": "Grandpa needed milk and bread, so Lily went to the little shop with him. Button came too, but dogs could not go in. He sat outside under the window.\nThe shop was small and full of things. There were apples in a box, bread on a table, and a big jar of sweets. Mrs Park was at the front. She had a yellow cat that slept on the shelf.\n\"Good morning, Lily,\" said Mrs Park. \"How is Button today?\"\n\"He is outside,\" said Lily. \"He is a good dog. He waits.\"\nGrandpa got the milk. Lily got the bread. Mrs Park gave Lily one sweet from the jar.\nWhen they came out, Button was not under the window.\n\"Button?\" called Lily. Her heart went fast.\nThen she saw him. He was next to the shop door, with his nose on the glass. On the other side of the glass, the yellow cat was looking at him. Its tail went from side to side.\nButton did not move. The cat did not move. They just looked at each other.",
+   "word_count": 178,
+   "coverage": 98.3,
+   "coverage_strict": 98.3,
+   "unknown_words": {
+    "jar": "V5",
+    "tail": "V3"
+   },
+   "pass": true
+  },
+  {
+   "series": "v2-lily-button",
+   "episode": 5,
+   "title": "The Lost Ball",
+   "rung": 2,
+   "measured_at_v": 2,
+   "review_applied": true,
+   "body": "Will came over after school with a ball.\n\"Can Button play?\" he asked.\n\"He is old,\" said Lily. \"But he likes balls.\"\nThey went to the grass by the river. Will threw the ball, and Button ran after it. He was slow, but he brought it back every time. His tail did not stop.\nThen Lily threw the ball very hard. It went over the grass, over the path, and into the tall plants by the water.\n\"Oh no,\" said Lily.\nThey looked and looked. The plants were tall and green and wet. They could not find the ball.\nButton put his nose down. He walked into the plants. They could not see him, only the plants moving.\n\"Button, come back!\" called Lily.\nFor a long time, nothing happened. Then Button came out. He did not have the ball. He had a very old shoe in his mouth. It was black with mud.\nWill laughed so much that he sat down on the grass. Lily laughed too. Button looked very happy with his shoe.",
+   "word_count": 174,
+   "coverage": 95.9,
+   "coverage_strict": 95.9,
+   "unknown_words": {
+    "tail": "V3",
+    "path": "V3",
+    "plants": "V3",
+    "mud": "V4"
+   },
+   "pass": true
+  },
+  {
+   "series": "v2-lily-button",
+   "episode": 6,
+   "title": "Grandpa Is Sick",
+   "rung": 2,
+   "measured_at_v": 2,
+   "review_applied": true,
+   "body": "One morning, Grandpa did not get up. He was in bed with a hot face and a red nose.\n\"I am all right,\" he said. \"I just need to sleep. Can you give Button his breakfast?\"\nLily put food in Button's bowl. She gave him fresh water. Then she made toast for Grandpa. It was a little bit black on one side, but he ate it all.\n\"Very good toast,\" he said.\nLily could not take Button to the river by herself. Grandpa said no. So she took Button into the small garden at the back. They walked around and around the garden. Button smelled the flowers. Lily counted the birds on the wall. There were five.\nIn the afternoon, Mrs Park came with soup. Will came with a picture he had made. It was a picture of Grandpa, Lily, Button and the white bird, all standing by the river.\nGrandpa put the picture next to his bed.\nAt night, Button did not sleep in his own bed. He went into Grandpa's room and lay down on the floor next to him.",
+   "word_count": 182,
+   "coverage": 98.3,
+   "coverage_strict": 98.3,
+   "unknown_words": {
+    "toast": "V3",
+    "lay": "V4"
+   },
+   "pass": true
+  },
+  {
+   "series": "v2-lily-button",
+   "episode": 7,
+   "title": "The Bridge",
+   "rung": 2,
+   "measured_at_v": 2,
+   "review_applied": true,
+   "body": "After three days, Grandpa was well again.\n\"Let us go for a long walk,\" he said. \"Across the bridge.\"\nLily had never been across the bridge. It was old and made of stone. On the other side, there were trees and a hill.\nThey walked to the river. Will was there with his green bag, so he came too. Button went first. On the bridge, he stopped and looked down at the water. It was moving fast under them.\n\"Look,\" said Will. \"There is Sir.\"\nThe white bird was standing on a rock in the middle of the river.\nOn the other side of the bridge, there was a path up the hill. It was hard work. Grandpa walked slowly, and Button walked slowly with him. At the top, they sat on the grass and looked back.\nThey could see the river, the bridge, the little shop, Will's blue house and their own red door. Everything looked very small.\n\"That is our street,\" said Lily. \"It looks like a toy.\"",
+   "word_count": 170,
+   "coverage": 98.8,
+   "coverage_strict": 98.8,
+   "unknown_words": {
+    "rock": "V3",
+    "path": "V3"
+   },
+   "pass": true
+  },
+  {
+   "series": "v2-lily-button",
+   "episode": 8,
+   "title": "Snow Day",
+   "rung": 2,
+   "measured_at_v": 2,
+   "review_applied": true,
+   "body": "When Lily opened her eyes, the room was very white and very quiet. She ran to the window. Snow! The street, the shop and the trees were all white.\n\"Grandpa! Button! Snow!\"\nButton did not know what snow was. When Lily opened the door, he put one foot out. He took it back fast. Then he put his nose in the snow. He sneezed.\nLily laughed and ran out. Button came after her. Soon he was running in circles, with snow on his nose and his back.\nWill came out of his blue house in a big coat. \"Let us make a snowman!\" he said.\nThey made a big ball for the body and a small ball for the head. Mrs Park gave them a carrot for the nose. Grandpa gave them his old hat.\n\"It needs a friend,\" said Will.\nSo they made a small snow dog next to the snowman. It had long ears like Button.\nButton walked up to the snow dog. He smelled it. Then he sat down next to it, as if it was his friend.",
+   "word_count": 181,
+   "coverage": 98.8,
+   "coverage_strict": 98.8,
+   "unknown_words": {
+    "sneezed": "V7",
+    "carrot": "V3"
+   },
+   "pass": true
+  },
+  {
+   "series": "v2-lily-button",
+   "episode": 9,
+   "title": "A Box at the Door",
+   "rung": 2,
+   "measured_at_v": 2,
+   "review_applied": true,
+   "body": "On Sunday, there was a box at the red door. It was not a big box. There was a small hole in the top, and something inside was moving.\n\"Grandpa,\" said Lily, \"there is something in this box.\"\nGrandpa opened it slowly. Inside, on an old towel, there was a very small grey baby cat. It was crying.\n\"Oh, poor thing,\" said Grandpa. \"Who left you here?\"\nLily held the baby cat. It was as small as her two hands. Its fur was soft. It stopped crying.\nThey asked Mrs Park. They asked Will's mum. Nobody knew about the baby cat.\n\"Can we keep it?\" asked Lily.\nGrandpa looked at Button. \"We need to ask Button,\" he said.\nLily put the baby cat on the floor. Button walked over. He was very big next to it. He put his nose down. The baby cat was not afraid. It put its small paw on Button's nose.\nButton lay down. The baby cat climbed onto his back and went to sleep.\n\"I think that is a yes,\" said Grandpa.",
+   "word_count": 177,
+   "coverage": 97.7,
+   "coverage_strict": 97.7,
+   "unknown_words": {
+    "fur": "V5",
+    "soft": "V3",
+    "paw": "V8",
+    "lay": "V4"
+   },
+   "pass": true
+  },
+  {
+   "series": "v2-lily-button",
+   "episode": 10,
+   "title": "A Name for the Baby Cat",
+   "rung": 2,
+   "measured_at_v": 2,
+   "review_applied": true,
+   "body": "The baby cat needed a name. Everyone had an idea.\n\"Smoke,\" said Grandpa, \"because she is grey.\"\n\"Little Sir,\" said Will, \"like the white bird.\"\n\"Little One,\" said Mrs Park, \"because she is so small.\"\nLily did not know. She took the baby cat and Button to the river to think. Will came too. The baby cat sat inside Lily's coat with only her head out.\nThe white bird was standing on its rock. The baby cat looked at it with very big eyes. Then the bird opened its wings and flew up, high over the bridge. The baby cat tried to jump out of Lily's coat after it.\n\"She wants to fly,\" said Will.\n\"Then her name is Wing,\" said Lily.\nThey walked home along the street. They passed the little shop, where the yellow cat was asleep on the shelf. They passed Will's blue house. Then they came to the red door, where Grandpa was waiting.\n\"Her name is Wing,\" said Lily.\nButton barked once. Wing put her head on Button's ear. Grandpa smiled.",
+   "word_count": 176,
+   "coverage": 98.8,
+   "coverage_strict": 98.8,
+   "unknown_words": {
+    "rock": "V3",
+    "barked": "V5"
+   },
+   "pass": true
+  },
+  {
+   "series": "v2-tree-house",
+   "episode": 1,
+   "title": "The Big Tree",
+   "rung": 2,
+   "measured_at_v": 2,
+   "review_applied": true,
+   "body": "At the back of the garden, there was a very big tree. It had long, strong arms and many green leaves. Art was nine, and Bear was six. They looked up at the tree every day.\n\"We need a house up there,\" said Art.\n\"A tree house!\" said Bear. \"With a door and a window!\"\nThey went to find Dad. He was in the garage, looking for something.\n\"Dad, can we make a tree house?\"\nDad looked at the tree. He looked at the boys. Then he looked at the old wood next to the garage.\n\"We can try,\" he said. \"But you have to help. All weekend.\"\n\"Yes!\" said both boys.\nSpot, their black cat, was sitting on the wall. She did not say anything. But when the boys ran to get the wood, she jumped down from the wall, walked to the tree, and climbed up very fast. She sat on the biggest arm of the tree and looked down at them.\n\"Spot is the first one up,\" said Bear.",
+   "word_count": 172,
+   "coverage": 98.8,
+   "coverage_strict": 98.8,
+   "unknown_words": {
+    "garage": "V3"
+   },
+   "pass": true
+  },
+  {
+   "series": "v2-tree-house",
+   "episode": 2,
+   "title": "Wood and Nails",
+   "rung": 2,
+   "measured_at_v": 2,
+   "review_applied": true,
+   "body": "On Saturday morning, Dad put long wooden steps on the tree. Art and Bear carried the wood from the garage. Some of it was heavy, so they carried it together.\nFirst, Dad made a floor. He put the wood across two big arms of the tree. Art held the nails. Bear held the hammer for Dad, with both hands.\nBang, bang, bang.\nSpot did not like the noise. She went up higher into the tree and watched from there.\nBy lunch, there was a floor in the tree. It was flat and strong. Dad stood on it and jumped a little.\n\"Good,\" he said.\nAfter lunch, they made three walls. Art cut a window in one wall. It was a square window, a bit too big on one side.\n\"It is a good window,\" said Bear.\nWhen the sun went down, there was a floor and three walls, but no top.\n\"Tomorrow we make the top,\" said Dad.\nThat night, Bear looked out of his bedroom window. The tree house was dark in the tree. Two yellow eyes looked back at him. It was Spot.",
+   "word_count": 185,
+   "coverage": 96.7,
+   "coverage_strict": 96.7,
+   "unknown_words": {
+    "garage": "V3",
+    "nails": "V5",
+    "hammer": "V4",
+    "bang": "V4"
+   },
+   "pass": true
+  },
+  {
+   "series": "v2-tree-house",
+   "episode": 3,
+   "title": "A Roof and a Flag",
+   "rung": 2,
+   "measured_at_v": 2,
+   "review_applied": true,
+   "body": "On Sunday, they made the top of the tree house. Dad used a big green sheet of plastic and some wood. It was not very pretty, but the rain could not come in.\n\"Now it needs a door,\" said Bear.\nThey made a door with an old piece of wood. Art painted it red. Bear painted a yellow sun on it.\nThen Art had an idea. He found a stick and an old blue shirt.\n\"A flag!\" he said.\nHe tied the shirt to the stick. Bear climbed up the steps and put the flag at the top of the tree house. It moved in the wind.\nAt last, the boys sat inside. It was small. Their heads almost touched the top. They could see the garden, the garage, the wall and the house through the window.\n\"This is the best house in the world,\" said Bear.\nMum came out with two cups of milk and some cookies. She could not climb up, so Art let down a bucket on a rope. Mum put the milk and cookies in the bucket. The boys pulled it up very slowly.",
+   "word_count": 188,
+   "coverage": 97.9,
+   "coverage_strict": 97.9,
+   "unknown_words": {
+    "sheet": "V3",
+    "tied": "V3",
+    "garage": "V3",
+    "rope": "V3"
+   },
+   "pass": true
+  },
+  {
+   "series": "v2-tree-house",
+   "episode": 4,
+   "title": "Who Can Come In?",
+   "rung": 2,
+   "measured_at_v": 2,
+   "review_applied": true,
+   "body": "\"We need rules,\" said Art. \"Every club has rules.\"\n\"What is a club?\" asked Bear.\n\"A group of friends. We are the Tree Club.\"\nArt got a piece of paper and a pencil. He wrote at the top: TREE CLUB RULES.\n\"Rule one,\" he said. \"No big people.\"\n\"What about Mum? She gives us cookies.\"\n\"Mum can come to the steps. Not in.\"\n\"Rule two,\" said Bear. \"Spot can come in.\"\n\"Yes. Rule three: you have to say the word before you come in.\"\n\"What word?\"\nArt thought. \"Banana,\" he said.\nBear laughed so much that he almost fell over.\nJust then, someone was at the bottom of the steps. It was June from next door. She had a red bag and her hair was in two long tails.\n\"Can I come up?\" she asked.\nArt looked at Bear. Bear looked at Art.\n\"You have to say the word,\" said Bear.\n\"What word?\"\n\"We cannot tell you!\"\nJune thought for a long time. Then she smiled. \"Is it banana?\"",
+   "word_count": 169,
+   "coverage": 99.4,
+   "coverage_strict": 99.4,
+   "unknown_words": {
+    "tails": "V3"
+   },
+   "pass": true
+  },
+  {
+   "series": "v2-tree-house",
+   "episode": 5,
+   "title": "The Night in the Tree",
+   "rung": 2,
+   "measured_at_v": 2,
+   "review_applied": true,
+   "body": "\"Can we sleep in the tree house?\" asked Art. \"Just one night?\"\nMum and Dad looked at each other.\n\"Only if Dad sleeps in the tent under the tree,\" said Mum.\nSo on Friday night, the boys carried two sleeping bags, a light and a bag of apples up the steps. Dad put his tent on the grass below. Spot came up too.\nAt first it was fun. They ate apples and told jokes. Then the light went off, and it was very dark.\nThe tree made sounds. The leaves moved. Something made a sound in the next tree.\n\"Art,\" said Bear, very quietly. \"What is that?\"\n\"It is a bird. It is fine.\"\nThen something walked across the top of the tree house. Step, step, step.\nBear held Art's arm. Art held Bear's arm.\n\"Dad?\" called Art.\n\"Yes?\" said Dad from the tent.\n\"What is on the top?\"\nDad turned on a light and looked up. Then he laughed.\n\"It is only Spot,\" he said. \"Go to sleep, you two.\"",
+   "word_count": 171,
+   "coverage": 98.2,
+   "coverage_strict": 98.2,
+   "unknown_words": {
+    "tent": "V3"
+   },
+   "pass": true
+  },
+  {
+   "series": "v2-tree-house",
+   "episode": 6,
+   "title": "A Letter in the Bucket",
+   "rung": 2,
+   "measured_at_v": 2,
+   "review_applied": true,
+   "body": "One morning, Bear went up the steps first. The bucket was on the floor of the tree house. There was something in it — a piece of paper, folded in two.\n\"Art! Come here! A letter!\"\nArt came up fast. He opened the paper. In big green letters, it said:\nDEAR TREE CLUB,\nLOOK UNDER THE RED STONE.\nFROM A FRIEND.\n\"Who is it from?\" asked Bear.\n\"I do not know,\" said Art. \"But there is a red stone by the gate.\"\nThey climbed down and ran across the garden. There was a big round stone by the gate, painted red. The boys turned it over together.\nUnder the stone, there was a small tin box. Inside the box, there were three sweets and another letter.\nGOOD WORK. NEXT TIME, LOOK IN THE GARAGE.\nBear looked at Art with big eyes. \"There is going to be a next time!\"\nOver the wall, in the garden next door, someone was laughing very quietly. It was a girl with two long tails in her hair.",
+   "word_count": 173,
+   "coverage": 97.7,
+   "coverage_strict": 97.7,
+   "unknown_words": {
+    "folded": "V5",
+    "tin": "V5",
+    "garage": "V3",
+    "tails": "V3"
+   },
+   "pass": true
+  },
+  {
+   "series": "v2-tree-house",
+   "episode": 7,
+   "title": "The Storm",
+   "rung": 2,
+   "measured_at_v": 2,
+   "review_applied": true,
+   "body": "In the night, a big storm came. The wind was loud. The rain hit the windows. Bear could not sleep. He went to Art's bed.\n\"What about the tree house?\" he asked.\n\"It is strong,\" said Art. But he did not look sure.\nIn the morning, the storm was gone. The boys ran out into the wet garden in their night clothes.\nThe tree was still there. The tree house was still there. But the blue flag was gone. The green top was half off. One wall was falling down. There were leaves and small sticks everywhere.\nBear's face went red. His eyes were wet.\n\"Our house,\" he said.\nSpot walked out from under the garage. She was dry. She looked at the tree house and then at the boys.\nThen June put her head over the wall. \"Oh no,\" she said. \"Your house!\"\nDad came out with his cup of tea. He looked for a long time.\n\"Well,\" he said at last. \"The floor is still good. And now we know where it needs to be stronger.\"",
+   "word_count": 178,
+   "coverage": 97.7,
+   "coverage_strict": 97.7,
+   "unknown_words": {
+    "storm": "V3",
+    "loud": "V4",
+    "garage": "V3"
+   },
+   "pass": true
+  },
+  {
+   "series": "v2-tree-house",
+   "episode": 8,
+   "title": "Three Builders",
+   "rung": 2,
+   "measured_at_v": 2,
+   "review_applied": true,
+   "body": "This time, there were three builders. June came over the wall with her own hammer.\n\"My grandma gave it to me,\" she said. \"I know how to use it.\"\nShe did know. She was very good with nails. Dad watched her and nodded.\nThey took off the broken wall. They put up a new one with better wood. Art held it. June put in the nails. Bear carried more wood and gave everyone water.\nThen Dad put a new top on the house. This time, it was made of wood, not plastic. It was much stronger.\n\"Now we need a new flag,\" said Bear.\nJune opened her red bag. Inside, there was a flag. It was yellow, with a black cat on it.\n\"I made it last night,\" she said. \"It is Spot.\"\nBear put it at the top of the tree house. It moved in the wind, and it looked very good.\nArt looked at June. Then he looked at Bear.\n\"I think,\" he said, \"we need a new rule. The Tree Club is three people now.\"\nJune smiled. Spot climbed up and sat under the flag.",
+   "word_count": 188,
+   "coverage": 97.3,
+   "coverage_strict": 97.3,
+   "unknown_words": {
+    "builders": "V3",
+    "hammer": "V4",
+    "nails": "V5",
+    "nodded": "V5"
+   },
+   "pass": true
+  },
+  {
+   "series": "v2-tree-house",
+   "episode": 9,
+   "title": "The Bird Nest",
+   "rung": 2,
+   "measured_at_v": 2,
+   "review_applied": true,
+   "body": "In spring, June saw it first.\n\"Look,\" she said very quietly. \"Under the top, by the window.\"\nThere was a small nest. It was made of grass and little sticks. A brown bird sat in it. When the children came close, the bird flew away. In the nest, there were four small blue eggs.\n\"We cannot use the tree house now,\" said Art. \"The bird will not come back.\"\n\"But it is our house!\" said Bear.\n\"It is her house too,\" said June.\nSo they made a plan. They did not go into the tree house for a while. They watched from Art's bedroom window. Spot was the big problem. She wanted to go up the tree every day.\n\"Spot, no!\" said Bear, and carried her back into the house again and again.\nOne day, they heard small sounds from the tree. The eggs were open. Four baby birds were in the nest, with their mouths open wide. The mother bird flew in and out all day with food.\n\"Now we have a bird club,\" said Bear.",
+   "word_count": 177,
+   "coverage": 100,
+   "coverage_strict": 100,
+   "unknown_words": {},
+   "pass": true
+  },
+  {
+   "series": "v2-tree-house",
+   "episode": 10,
+   "title": "The Last Day of Summer",
+   "rung": 2,
+   "measured_at_v": 2,
+   "review_applied": true,
+   "body": "The baby birds were big now. One by one, they flew out of the nest. One went to the wall. One went to the garage. Two went over the garden next door. Then the nest was empty.\n\"They are gone,\" said Bear.\n\"So the tree house is ours again,\" said Art.\nIt was the last day of summer. The next day was school. The three children climbed up the steps with Spot. They took the old nest out very carefully and put it in a box. June wanted to keep it.\nMum let down a bucket with three cups of lemon water and a plate of cookies. Dad put his head up the steps.\n\"Can I come in?\" he asked.\n\"You have to say the word,\" said Bear.\n\"Banana?\" said Dad.\nThe children looked at each other. Then they laughed.\n\"You can come in,\" said Art. \"Just for today.\"\nDad was too big. Only his head and arms came in. They sat like that, eating cookies, until the sun went down over the garage.",
+   "word_count": 174,
+   "coverage": 97.1,
+   "coverage_strict": 97.1,
+   "unknown_words": {
+    "garage": "V3",
+    "empty": "V3",
+    "lemon": "V3",
+    "plate": "V3"
+   },
+   "pass": true
+  },
+  {
+   "series": "v2-farm-summer",
+   "episode": 1,
+   "title": "The Long Road",
+   "rung": 2,
+   "measured_at_v": 2,
+   "review_applied": true,
+   "body": "May sat in the back of the car for a long time. First, there were big buildings. Then there were small houses. Then there were only fields, green and yellow, as far as she could see.\n\"Is it far?\" she asked.\n\"Almost there,\" said Mum.\nAt last, the car turned onto a small road with trees on both sides. At the end, there was an old white house with a red cow house next to it. A woman in big boots was standing at the gate. She had grey hair and a wide smile.\n\"Aunt Rose!\" said Mum.\nMay was going to stay with Aunt Rose all summer. Mum had to work in the city. May did not know Aunt Rose very well. She held Mum's hand very tight.\nAunt Rose did not ask May any questions. She just said, \"Come and see the chickens.\"\nBehind the house, there were ten brown chickens. And there was one very small white chicken, with a funny bit of hair on her head, walking after the others.\n\"That one is Snow,\" said Aunt Rose.",
+   "word_count": 181,
+   "coverage": 100,
+   "coverage_strict": 100,
+   "unknown_words": {},
+   "pass": true
+  },
+  {
+   "series": "v2-farm-summer",
+   "episode": 2,
+   "title": "Eggs for Breakfast",
+   "rung": 2,
+   "measured_at_v": 2,
+   "review_applied": true,
+   "body": "The next morning, Aunt Rose woke May very early. The sky was still pink.\n\"Breakfast,\" she said. \"But first we need eggs.\"\nThey walked to the chicken house with a basket. The chickens were making a lot of noise. Aunt Rose showed May what to do. You put your hand in very slowly, under the warm chicken, and you take the egg.\nMay tried. The first chicken looked at her and made an angry sound. May took her hand back fast.\n\"Try again,\" said Aunt Rose. \"Slowly.\"\nMay tried again. This time, she found an egg. It was warm and brown. She held it very carefully.\nIn the corner, Snow was sitting on her own. May put her hand under her. There was a small white egg, smaller than all the others.\n\"Snow made this one,\" said May.\nThey took nine eggs back to the kitchen. Aunt Rose cooked them in a big black pan. May ate two. Snow's small white egg was the last one in the basket.\n\"That one is for you tomorrow,\" said Aunt Rose.",
+   "word_count": 178,
+   "coverage": 98.2,
+   "coverage_strict": 98.2,
+   "unknown_words": {
+    "basket": "V3",
+    "pan": "V3"
+   },
+   "pass": true
+  },
+  {
+   "series": "v2-farm-summer",
+   "episode": 3,
+   "title": "The Cow Called Moon",
+   "rung": 2,
+   "measured_at_v": 2,
+   "review_applied": true,
+   "body": "In the field behind the cow house, there were three cows. Two were brown. One was black with a big white circle on her side.\n\"That is Moon,\" said Aunt Rose.\nMay stood far from the fence. The cows were very big. They had big heads and big feet.\nMoon walked over to the fence. She put her head over it. She looked at May with her big dark eyes. May took one step back.\n\"She wants to say hello,\" said Aunt Rose. \"Give her this.\"\nShe gave May a handful of green grass. May held out her hand, as far as she could. Moon's long tongue came out and took the grass. It was wet and a little bit rough. May laughed.\n\"Again!\" she said.\nShe got more grass. Moon ate it all. Then Moon put her big nose on May's arm and breathed out, a long warm breath.\n\"She likes you,\" said Aunt Rose.\nSnow came walking along the fence. She stopped next to May's feet. Moon looked down at her. Snow looked up at Moon. Then Snow walked under the fence and stood between Moon's feet.",
+   "word_count": 189,
+   "coverage": 95.6,
+   "coverage_strict": 95.6,
+   "unknown_words": {
+    "fence": "V3",
+    "tongue": "V4",
+    "rough": "V5",
+    "breathed": "V3",
+    "breath": "V3"
+   },
+   "pass": true
+  },
+  {
+   "series": "v2-farm-summer",
+   "episode": 4,
+   "title": "Snow Is Missing",
+   "rung": 2,
+   "measured_at_v": 2,
+   "review_applied": true,
+   "body": "One afternoon, May went to the chicken house to say good night to Snow. There were ten brown chickens. There was no small white chicken.\n\"Aunt Rose! Snow is not here!\"\nThey looked in the chicken house. They looked behind the cow house. They looked under the old tractor. No Snow.\n\"She could be very far away now,\" said Aunt Rose. Her face was worried.\nMay ran into the field. \"Snow! Snow!\" she called. The cows looked up. Moon walked over, slowly, and then walked away again, to the far corner of the field.\nMay went after Moon. In the corner, by the trees, there was a lot of tall grass. Moon stopped there. She put her head down.\nMay looked. In the tall grass, there was a small white shape. It was Snow. She was sitting very still. She did not want to move.\nMay picked her up. Under Snow, there were four small white eggs.\n\"So this is your house now,\" said May.\nAunt Rose came running. She looked at the eggs and laughed. \"Clever Moon,\" she said.",
+   "word_count": 180,
+   "coverage": 99.4,
+   "coverage_strict": 99.4,
+   "unknown_words": {
+    "tractor": "V8"
+   },
+   "pass": true
+  },
+  {
+   "series": "v2-farm-summer",
+   "episode": 5,
+   "title": "Night in the Cow House",
+   "rung": 2,
+   "measured_at_v": 2,
+   "review_applied": true,
+   "body": "Aunt Rose made a safe box for Snow and her eggs in the cow house. It had soft hay and a little door.\n\"How long until the eggs open?\" asked May.\n\"About three weeks,\" said Aunt Rose.\nEvery day, May went to see Snow. She took her water and some corn. Snow sat on the eggs all the time. She only got up to eat and drink, very fast.\nOne night, May could not sleep. She wanted to see Snow. Aunt Rose got her big lamp and they walked out together.\nThe cow house was dark and smelled of hay. The cows were asleep. A small brown mouse ran across the floor and into a hole. May held Aunt Rose's hand.\nIn her box, Snow was awake. Her small eyes were bright in the light of the lamp. She made a quiet sound, like a little song.\n\"She is talking to her eggs,\" said Aunt Rose.\nMay sat in the hay and listened. Outside, it was very quiet. There were more stars than May had ever seen. She fell asleep there, and Aunt Rose carried her back to bed.",
+   "word_count": 189,
+   "coverage": 96.2,
+   "coverage_strict": 96.2,
+   "unknown_words": {
+    "safe": "V3",
+    "soft": "V3",
+    "hay": "V8",
+    "lamp": "V3"
+   },
+   "pass": true
+  },
+  {
+   "series": "v2-farm-summer",
+   "episode": 6,
+   "title": "Market Day",
+   "rung": 2,
+   "measured_at_v": 2,
+   "review_applied": true,
+   "body": "On Saturday, Aunt Rose and May went to the market in town. They took eggs, apples and two big jars of honey in the back of the truck.\nThe market was busy and loud. There were tables with bread, flowers, cheese and fish. A man was singing with a guitar. A dog was asleep under a table.\nAunt Rose had a table near the front. May helped. She put the eggs in rows. She counted the money in a small tin box.\nA little boy came with his dad. He looked at the eggs for a long time.\n\"Why are some brown and some white?\" he asked.\n\"The white ones are from my chicken, Snow,\" said May. \"She made them before she sat on her eggs. She is small, so her eggs are small.\"\n\"Can I have a white one?\"\nMay looked at Aunt Rose. Aunt Rose nodded.\nMay gave the boy one small white egg. He held it in both hands, like it was a jewel.\nAt the end of the day, all the eggs were gone. Aunt Rose bought May an ice cream. \"You are a good farmer,\" she said.",
+   "word_count": 192,
+   "coverage": 96.8,
+   "coverage_strict": 96.8,
+   "unknown_words": {
+    "jars": "V5",
+    "honey": "V3",
+    "loud": "V4",
+    "tin": "V5",
+    "nodded": "V5",
+    "jewel": "V4"
+   },
+   "pass": true
+  },
+  {
+   "series": "v2-farm-summer",
+   "episode": 7,
+   "title": "The Big Rain",
+   "rung": 2,
+   "measured_at_v": 2,
+   "review_applied": true,
+   "body": "In the third week, it rained for two days. The yard was full of mud. May's boots made a funny sound with every step.\nAunt Rose looked at the sky a lot. \"The river is high,\" she said.\nOn the second night, there was a loud noise from the field. The cows were calling. Aunt Rose put on her coat and her big boots.\n\"Stay here,\" she said.\nBut May did not want to stay. She put on her coat too and went after her.\nIn the field, the water was coming in from the low corner. Moon and the two brown cows were standing at the fence. Their feet were in water.\n\"We need to open the gate,\" said Aunt Rose, \"so they can go up to the top field.\"\nThe gate was heavy and stuck in the mud. Aunt Rose pulled. May pulled too, with all her body.\nAt last, it opened. Moon went first. The other two cows went after her, up the hill to the dry grass.\nAunt Rose and May were wet and covered in mud. Aunt Rose looked at May and laughed. \"You are a real farm girl now.\"",
+   "word_count": 195,
+   "coverage": 97.3,
+   "coverage_strict": 97.3,
+   "unknown_words": {
+    "mud": "V4",
+    "loud": "V4",
+    "fence": "V3"
+   },
+   "pass": true
+  },
+  {
+   "series": "v2-farm-summer",
+   "episode": 8,
+   "title": "Four Baby Chickens",
+   "rung": 2,
+   "measured_at_v": 2,
+   "review_applied": true,
+   "body": "When May woke up, the rain was over. The sky was blue and clean. She ran to the cow house in her night clothes.\nSnow was standing up in her box. She was not sitting on the eggs. Under her wings, something was moving.\nMay got down on her knees. One small yellow head came out from under Snow. Then another. Then two more.\n\"Aunt Rose!\" she called. \"Come quick!\"\nThere were four baby chickens. They were round and soft and yellow, like small balls of sun. They made very small sounds — peep, peep, peep.\nAunt Rose came in. She put her hand on May's back. \"Well done, Snow,\" she said.\n\"Can I hold one?\"\n\"Very gently.\"\nMay held out her two hands. Aunt Rose put one baby chicken in them. It was light, like nothing at all. It was warm. Its small feet moved on her hand.\nSnow watched May very carefully. Then she made a quiet sound, and the baby chicken ran back to her.\n\"I think she wants it back,\" said May.\n\"Mothers always do,\" said Aunt Rose.",
+   "word_count": 182,
+   "coverage": 97.1,
+   "coverage_strict": 97.1,
+   "unknown_words": {
+    "soft": "V3",
+    "peep": "V7",
+    "gently": "V5"
+   },
+   "pass": true
+  },
+  {
+   "series": "v2-farm-summer",
+   "episode": 9,
+   "title": "Names",
+   "rung": 2,
+   "measured_at_v": 2,
+   "review_applied": true,
+   "body": "May sat by Snow's box with a pencil and paper. She needed four names.\nThe first baby chicken was the biggest. It always ate first. \"Big Boy,\" said May.\nThe second baby chicken had a small black spot on its head. \"Spot,\" she said.\nThe third one was always under Snow's wing. It did not come out much. \"Shy,\" said May.\nThe fourth baby chicken was a problem. It ran everywhere. It ran out of the box. It ran under the door. One time, it ran all the way into the kitchen. Aunt Rose found it under the table.\n\"What about Trouble?\" said Aunt Rose.\nMay laughed. \"Yes. Trouble.\"\nShe wrote all the names on the paper and put it on the wall of the cow house.\nIn the afternoon, May took the baby chickens out to the grass with Snow. They followed Snow everywhere, in a line. Big Boy went first. Shy went last, very close to Snow.\nTrouble did not stay in the line. Trouble ran to the fence, where Moon was standing. Moon put her big nose down. Trouble did not run away. Trouble pecked her nose.",
+   "word_count": 190,
+   "coverage": 95.7,
+   "coverage_strict": 95.7,
+   "unknown_words": {
+    "trouble": "V3",
+    "fence": "V3",
+    "pecked": "V8"
+   },
+   "pass": true
+  },
+  {
+   "series": "v2-farm-summer",
+   "episode": 10,
+   "title": "Goodbye for Now",
+   "rung": 2,
+   "measured_at_v": 2,
+   "review_applied": true,
+   "body": "On the last day of summer, Mum's car came down the small road. May heard it from the field. She ran to the gate.\n\"Mum!\"\nMum held her very tight. Then she looked at May. \"You are so brown,\" she said. \"And so tall!\"\nMay showed Mum everything. The chickens. The cow house. Moon, who put her nose on Mum's arm. Mum made a little sound, and May laughed. Then May showed her Snow and the four baby chickens. They were not yellow now. They were white, with small new feathers.\n\"This is Big Boy, Spot, Shy and Trouble,\" said May.\nTrouble ran over Mum's foot.\nWhen it was time to go, Aunt Rose gave May a small box. Inside, there was one white egg, and a picture of Snow that Aunt Rose had made.\n\"For the city,\" she said. \"Come back next summer. Snow will be waiting.\"\nMay sat in the back of the car. She looked out of the window until she could not see the white house, the red cow house, or the small white chicken at the gate.",
+   "word_count": 182,
+   "coverage": 98.3,
+   "coverage_strict": 98.3,
+   "unknown_words": {
+    "feathers": "V3",
+    "trouble": "V3"
+   },
+   "pass": true
+  }
+ ]
+}
