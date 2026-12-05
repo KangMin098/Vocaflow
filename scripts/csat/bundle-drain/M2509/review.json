@@ -1,0 +1,138 @@
+{
+  "M2509#18": {
+    "pass": false,
+    "problems": [
+      "판단 전 누설: open head 둘째 줄 「감사는 인사말이고, 목적은 회사가 내미는 제안에 있어요」가 목적의 결론(제안=판촉)을 먼저 말한다 — 무엇을 볼지만 말해야 함"
+    ]
+  },
+  "M2509#19": {
+    "pass": true,
+    "problems": []
+  },
+  "M2509#20": {
+    "pass": true,
+    "problems": []
+  },
+  "M2509#21": {
+    "pass": false,
+    "problems": [
+      "사실 오류: transform sentence:2 「현지를 잘 아는 서구인 집주인을 찾아 숙소를 구했대요」 — host 는 colonial official·missionary·businessman 같은 현지 서구인 접대자이며 집주인이 아니다(숙소는 그들을 통해 구함). L4 「집주인은 숙소를 얻는 통로」도 같은 오역"
+    ]
+  },
+  "M2509#22": {
+    "pass": false,
+    "problems": [
+      "판단 전 누설: open ability 「언어에 견주는 말, 배운다는 말, 사람 사회라는 말을 모아 봐요」가 정답 ③의 세 성분(문화적 도구·학습·인간 사회에만)을 판단 전에 그대로 나열한다"
+    ]
+  },
+  "M2509#23": {
+    "pass": false,
+    "problems": [
+      "서수 위치: L5 long trap 「unusual phenomena, 첫 문장 표현 그대로네」 — 위치를 서수(첫 문장)로 말함. 인용·내용으로 가리켜야 함"
+    ]
+  },
+  "M2509#24": {
+    "pass": false,
+    "problems": [
+      "서수 위치: open head 「첫 문장은 화제를 꺼냈을 뿐이에요」 — 서수 위치 표현"
+    ]
+  },
+  "M2509#25": {
+    "pass": false,
+    "problems": [
+      "판단 전 누설: open head 「그러면 끝에 붙은 낱말 하나를 놓쳐요」 + ability 「비교가 두 개 묶인 문장이면 둘 다 계산해요」가 끝에 respectively 가 붙은 유일한 선지 ⑤를 직접 가리키는 원리를 판단 전에 준다"
+    ]
+  },
+  "M2509#26": {
+    "pass": false,
+    "problems": [
+      "판단 전 누설: open 「그 숫자가 어느 동작에 붙었는지」 + 「한 문장에 동작이 둘이면 때도 둘일 수 있어요」가 연도가 든 유일한 선지 ②와 그 판정 원리(1937=미국행)를 판단 전에 준다"
+    ]
+  },
+  "M2509#27": {
+    "pass": false,
+    "problems": [
+      "판단 전 누설: open ability 「선지 말이 있다, 없다, 준다, 안 준다로 갈리면 … 긍정과 부정이 뒤집힐 수 있어요」가 「제공되지 않는다」인 선지 ③을 판단 전에 직접 가리킨다"
+    ]
+  },
+  "M2509#28": {
+    "pass": true,
+    "problems": []
+  },
+  "M2509#29": {
+    "pass": true,
+    "problems": []
+  },
+  "M2509#30": {
+    "pass": true,
+    "problems": []
+  },
+  "M2509#31": {
+    "pass": true,
+    "problems": []
+  },
+  "M2509#32": {
+    "pass": true,
+    "problems": []
+  },
+  "M2509#33": {
+    "pass": true,
+    "problems": []
+  },
+  "M2509#34": {
+    "pass": true,
+    "problems": []
+  },
+  "M2509#35": {
+    "pass": true,
+    "problems": []
+  },
+  "M2509#36": {
+    "pass": true,
+    "problems": []
+  },
+  "M2509#37": {
+    "pass": false,
+    "problems": [
+      "판단 전 누설: open head 「『예방이 먼저, 치료가 나중.』 이런 상식 차례로 잇지 마요」가 사전 대처(C)가 사후 대처(B)보다 뒤라는 순서 결론을 판단 전에 흘린다(⑤ 배제·(B)-(C) 고정)"
+    ]
+  },
+  "M2509#38": {
+    "pass": true,
+    "problems": []
+  },
+  "M2509#39": {
+    "pass": true,
+    "problems": []
+  },
+  "M2509#40": {
+    "pass": false,
+    "problems": [
+      "판단 전 누설: open ability 「(B)는 사람이 쓰는 소리의 개수예요」가 (B) 칸이 개수(=finite)라는 판정 결론을 판단 전에 준다 — 선지 (B) 중 개수 뜻은 finite 하나뿐"
+    ]
+  },
+  "M2509#41": {
+    "pass": true,
+    "problems": []
+  },
+  "M2509#42": {
+    "pass": false,
+    "problems": [
+      "판단 전 누설: open ability 「In much the same way 처럼 견주는 틀이면 앞뒤 상태가 같아야 해요」가 (c) 문장에만 있는 직유 틀과 판정 원리를 판단 전에 그대로 준다"
+    ]
+  },
+  "M2509#43": {
+    "pass": true,
+    "problems": []
+  },
+  "M2509#44": {
+    "pass": true,
+    "problems": []
+  },
+  "M2509#45": {
+    "pass": false,
+    "problems": [
+      "판단 전 누설: open head 「특히 누가 한 말을 옮긴 선지는 그 말에 not 이 있었는지 꼭 확인해요」가 not 이 빠진 정답 선지 ⑤를 판단 전에 직접 가리킨다"
+    ]
+  }
+}
