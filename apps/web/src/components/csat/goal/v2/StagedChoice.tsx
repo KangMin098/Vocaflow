@@ -164,25 +164,47 @@ export function linkOf(evidence: readonly EvidenceQuote[], chunk: string, mine: 
   return null
 }
 
-/** 지문의 구절(mark)에서 카드까지 SVG 한 줄 — 300ms 로 그어지고, 움직임 줄이기에서는 선만 바로 */
+/** 선이 지나갈 지문 상자 왼쪽 바깥 여백의 최소 폭(px) — 이보다 좁으면 선 대신 같은 번호표 */
+export const LINK_GUTTER_MIN = 12
+
+/** 꺾은선 경로 — 구절 아래 가운데 → 바로 아래(+4px)에서 왼쪽 바깥 여백(가운데)으로 → 세로로 → 카드 왼쪽 변 가운데.
+ *  글자 줄 위를 가로지르지 않고 여백 안에서만 내려온다. 여백이 좁으면 null(번호표로 대신). */
+export function linkRoute(m: { left: number; width: number; bottom: number }, passageLeft: number, rootLeft: number, c: { left: number; top: number; height: number }): { d: string; end: { x: number; y: number } } | null {
+  const gutter = passageLeft - rootLeft
+  if (gutter < LINK_GUTTER_MIN) return null
+  const x0 = m.left + m.width / 2, y0 = m.bottom, yOut = m.bottom + 4, xg = rootLeft + gutter / 2, yc = c.top + c.height / 2
+  return { d: `M${x0} ${y0} V${yOut} H${xg} V${yc} H${c.left}`, end: { x: c.left, y: yc } }
+}
+
+/** 지문의 구절(mark)에서 카드까지 꺾은선 — 300ms 로 그어지고, 움직임 줄이기에서는 바로. 끝에 지름 6px 점 */
 function EvidenceLine({ box, at, deps }: { box: RefObject<HTMLDivElement>; at: number; deps: unknown }) {
   const reduce = useReducedMotion()
-  const [line, setLine] = useState<{ x1: number; y1: number; x2: number; y2: number; w: number; h: number } | null>(null)
+  const [line, setLine] = useState<{ d: string; end: { x: number; y: number } } | null>(null)
+  const [tagged, setTagged] = useState(false)
   useLayoutEffect(() => {
     const root = box.current
     if (!root) { setLine(null); return }
     const marks = [...root.querySelectorAll<HTMLElement>('[data-testid="staged-quote"]')].filter((m) => Number(m.dataset.start) <= at)
     const mark = marks.sort((a, b) => Number(b.dataset.start) - Number(a.dataset.start))[0]
     const card = root.querySelector<HTMLElement>('[data-testid="staged-link-card"]')
-    if (!mark || !card || typeof mark.getBoundingClientRect !== 'function') { setLine(null); return }
-    const o = root.getBoundingClientRect(), m = mark.getBoundingClientRect(), c = card.getBoundingClientRect()
-    setLine({ x1: m.left - o.left + m.width / 2, y1: m.bottom - o.top, x2: c.left - o.left + Math.min(32, c.width / 2), y2: c.top - o.top, w: o.width, h: o.height })
+    const passage = root.querySelector<HTMLElement>('[data-testid="staged-passage"]')
+    if (!mark || !card || !passage || typeof mark.getBoundingClientRect !== 'function') { setLine(null); return }
+    const o = root.getBoundingClientRect(), m = mark.getBoundingClientRect(), c = card.getBoundingClientRect(), p = passage.getBoundingClientRect()
+    const r = linkRoute({ left: m.left - o.left, width: m.width, bottom: m.bottom - o.top }, p.left - o.left, 0, { left: c.left - o.left, top: c.top - o.top, height: c.height })
+    setLine(r)
+    if (r) { setTagged(false); return }
+    // 여백이 좁다 — 선 없이 구절과 카드에 같은 번호표
+    mark.dataset.linkTag = '①'; card.dataset.linkTag = '①'; setTagged(true)
+    return () => { delete mark.dataset.linkTag; delete card.dataset.linkTag }
   }, [box, at, deps])
   return (
-    <svg aria-hidden="true" className="pointer-events-none absolute inset-0 h-full w-full overflow-visible" data-testid="staged-link" data-at={at} data-drawn={line ? 'true' : 'false'}>
+    <svg aria-hidden="true" className="pointer-events-none absolute inset-0 h-full w-full overflow-visible" data-testid="staged-link" data-at={at} data-drawn={line ? 'true' : 'false'} data-tagged={tagged ? 'true' : 'false'}>
       {line && (reduce
-        ? <line x1={line.x1} y1={line.y1} x2={line.x2} y2={line.y2} stroke="var(--t1)" strokeWidth={1.5} />
-        : <motion.line x1={line.x1} y1={line.y1} x2={line.x2} y2={line.y2} stroke="var(--t1)" strokeWidth={1.5} initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.3, ease: 'easeOut' }} />)}
+        ? <path d={line.d} fill="none" stroke="var(--t1)" strokeWidth={1.5} />
+        : <motion.path d={line.d} fill="none" stroke="var(--t1)" strokeWidth={1.5} initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.3, ease: 'easeOut' }} />)}
+      {line && (reduce
+        ? <circle cx={line.end.x} cy={line.end.y} r={3} fill="var(--t1)" data-testid="staged-link-dot" />
+        : <motion.circle cx={line.end.x} cy={line.end.y} r={3} fill="var(--t1)" data-testid="staged-link-dot" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.1, delay: 0.3 }} />)}
     </svg>
   )
 }
@@ -228,7 +250,7 @@ function StagedWrong({ payload, answer, mine, explanation, evidence = [], titleR
         <X size={16} aria-hidden /> 아쉬워요 — 지문을 그대로 두고 차례로 볼게요.
       </p>
       <p className={s.stem}>{payload.stemKo}</p>
-      <div ref={box} className="relative flex flex-col gap-4" data-testid="staged-link-box">
+      <div ref={box} className={`relative flex flex-col gap-4${link ? ' pl-5' : ''}`} data-testid="staged-link-box">
       <LitPassage payload={payload} lit={quotes} mode="mark" label="지문" />
       {payload.summarySentence && <p className={s.passage}>{payload.summarySentence}</p>}
       {chunks.length > 1 && (

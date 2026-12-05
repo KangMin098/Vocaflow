@@ -26,7 +26,7 @@ const fireEvent = { click: (el: HTMLElement) => act(() => { el.click() }) }
 import { DcpPlayer } from '@/components/practice/DcpPlayer'
 import type { DcpChoicePayload, DcpItem } from '@/lib/learner/dcp'
 import { evidenceQuotesOf, readEvidenceQuotes } from '@/lib/csat/evidence-quotes'
-import { evidenceOf, lessonStage, linkOf } from '../StagedChoice'
+import { evidenceOf, lessonStage, linkOf, linkRoute, LINK_GUTTER_MIN } from '../StagedChoice'
 
 const P = 'People often praise speed. But a river that runs too fast carves no valley. Depth needs time to settle. So we should slow down.'
 const pay: DcpChoicePayload = { passage: P, choices: ['가', '나', '다', '라', '마'], stemKo: '밑줄 친 부분이 의미하는 바는?', underline: 'a river that runs too fast carves no valley', summarySentence: null }
@@ -141,5 +141,17 @@ describe('틀린 뒤 — 구절과 카드를 선 한 줄로', () => {
     expect(r.getByTestId('staged-wrong').getAttribute('data-chunk')).toBe('mine')
     expect(r.queryByTestId('staged-link')).toBeNull()
     r.unmount()
+  })
+})
+
+describe('근거 선 경로 — 꺾은선 · 왼쪽 바깥 여백', () => {
+  it('구절 아래 → 여백 가운데 → 세로 → 카드 왼쪽 변 가운데', () => {
+    const r = linkRoute({ left: 100, width: 40, bottom: 50 }, 20, 0, { left: 20, top: 200, height: 60 })!
+    expect(r.d).toBe('M120 50 V54 H10 V230 H20')
+    expect(r.end).toEqual({ x: 20, y: 230 })
+  })
+  it('여백이 12px 미만이면 선 없음(번호표로 대신)', () => {
+    expect(LINK_GUTTER_MIN).toBe(12)
+    expect(linkRoute({ left: 100, width: 40, bottom: 50 }, 11, 0, { left: 11, top: 200, height: 60 })).toBeNull()
   })
 })

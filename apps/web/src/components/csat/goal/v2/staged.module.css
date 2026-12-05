@@ -26,6 +26,8 @@
 .choiceCard[data-role='answer']{border-color:var(--success)}
 .choiceCard[data-role='mine']{border-color:var(--error);border-style:dashed}
 .choiceCard strong{font-size:12px;color:var(--t2)}
+.mark[data-link-tag]::after{content:attr(data-link-tag);margin-left:2px;font-size:11px;font-weight:700;color:var(--t1)}
+.choiceCard[data-link-tag]::before{content:attr(data-link-tag);font-size:12px;font-weight:700;color:var(--t1)}
 .others{display:flex;flex-wrap:wrap;gap:8px}
 .other{min-height:44px;min-width:44px;padding:0 14px;border:1px solid var(--bd);border-radius:var(--r-md,10px);background:var(--bg);font-size:13px;font-weight:700;cursor:pointer;color:var(--t1)}
 .other[aria-expanded='true']{border-color:var(--t1)}
