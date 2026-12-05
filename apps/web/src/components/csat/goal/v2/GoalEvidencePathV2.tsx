@@ -72,7 +72,9 @@ export function GoalEvidencePathV2({view,goal,bank,sheets=[],older=[],onBook}:{v
     const step=todayStepOf(view,bank?.week??null,m.road.firstCell,(c)=>{const pc=parseCell(c as CellId);return pc?taskOf(pc.task).name:c})
     // 길 강의 L3 — 다음 한 걸음 옆 글자 단추(새 화면 · 메뉴 v3 의 길 그림일 때만). 값이 강의를 틀리게 만들면 내지 않는다
     // 길 강의 L7 — 자리는 다 채웠고 시험 등급(연속 조건)이 아직일 때 목적지 줄에. 이때는 L3 를 내지 않는다
-    const l7=navV3&&m.road.gate.total>0&&view.reached.cellsMet&&view.reached.scoreMet!==true&&view.reached.scoreRule!=='three_in_row'?lectureL7(view.reached.scoreRule==='two_in_row'?'two_in_row':null):null
+    // 세 번 연속 규칙은 목적지 줄의 글(reachSays)을 그대로 읽는다 — 그 글이 없으면 강의를 내지 않는다
+    const destText=reachSays(view,m.road.gate,goal?.targetGrade??null)
+    const l7=navV3&&m.road.gate.total>0&&view.reached.cellsMet&&view.reached.scoreMet!==true&&(view.reached.scoreRule!=='three_in_row'||destText!==null)?lectureL7(view.reached.scoreRule==='two_in_row'?'two_in_row':view.reached.scoreRule==='three_in_row'?'three_in_row':null,destText):null
     const l3v=navV3&&!l7?l3Of(view,goal,bank,sheets,m.road.firstCell):null
     const l3=l3v?{lecture:lectureL3(l3v.values),present:l3v.present}:null
     return <section className={s.board} data-testid="goal-evidence-path" data-route={m.route} data-layout="today" aria-labelledby="evidence-path-h">

@@ -140,6 +140,12 @@ describe('L7 —다 채웠는데 왜 아직인가', () => {
     expect(lectureL7(null).cues[2].segments[0].text).toBe('둘 다 돼야 내 거예요.')
     expect(validateGuideLecture(lectureL7(null), []).ok).toBe(false)
   })
+  it('세 번 연속은 새 문장 없이 목적지 줄의 글을 그대로 읽는다', () => {
+    const dest = '◆ 자리는 다 채웠어요. 남은 건 시험 등급 — 세 번 이어서 2등급 이상이 나와야 해요.'
+    const l = lectureL7('three_in_row', dest)
+    expect(l.cues[2].segments.map((s) => s.text).join('')).toBe(dest)
+    expect(validateGuideLecture(l, ['goal:dest']).issues).toEqual([])
+  })
 })
 
 describe('경계 검사 자체 — 단정 꼴은 잡고 부정 꼴은 놓아준다', () => {

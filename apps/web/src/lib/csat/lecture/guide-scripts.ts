@@ -193,12 +193,16 @@ export function lectureL5(itemType: string, route: { name: string; detail: reado
  * 4번 큐: 04 는 goal:next 를 가리키지만 이 상태에서 「다음 한 걸음」은 꼭지 풀기라 말과 어긋난다 — 목적지 줄 안의
  * 「다음 시험 결과 넣기」 글자 단추(goal:dest 안)를 가리킨다(결과 문서 「정한 것」).
  */
-export function lectureL7(rule: 'two_in_row' | null): GuideLecture {
+/** 세 번 연속 규칙은 새 문장을 짓지 않는다 — 화면 목적지 줄의 글(reachSays)을 그대로 읽는다(destText). 그 글이 없으면 부르는 쪽이 강의를 내지 않는다 */
+export function lectureL7(rule: 'two_in_row' | 'three_in_row' | null, destText: string | null = null): GuideLecture {
   const dest = T.goal('dest')
+  const evidence = rule === 'two_in_row' ? '그리고 한 번으로 안 끝나요. 두 번 이어서 나와야 돼요. 한 번 닿은 거랑 닿아 있는 거는 달라요.'
+    : rule === 'three_in_row' && destText ? destText
+      : '둘 다 돼야 내 거예요.'
   return buildGuide('L7', '다 채웠는데 왜 아직이에요?', '한 번 닿은 거랑 닿아 있는 거는 달라요.', '다음 시험 넣기', [
     [dest, 'intro', '자리 다 채웠어요. 진짜 잘했어요. 근데 여기 아직 「도달」이라고 안 써 있죠. 「다 채웠는데 왜?」'],
     [dest, 'strategy', '조건이 두 개라서 그래요. 자리, 그리고 시험 등급. 자리는 고른 답을 문제별로 본 거고, 등급은 그날 시험 전체를 본 거예요.'],
-    [dest, 'evidence', rule === 'two_in_row' ? '그리고 한 번으로 안 끝나요. 두 번 이어서 나와야 돼요. 한 번 닿은 거랑 닿아 있는 거는 달라요.' : '둘 다 돼야 내 거예요.'],
+    [dest, 'evidence', evidence],
     [dest, 'wrapup', '그러니까 남은 건 하나예요. 다음 시험 보고, 점수랑 응답지 넣어요. 한 번 닿은 거랑 닿아 있는 거는 달라요.'],
   ])
 }
