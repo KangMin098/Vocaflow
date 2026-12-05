@@ -57,13 +57,19 @@ const SOURCE = path.resolve(arg('source'))
 const ONLY = arg('id')
 if (!arg('file') || !arg('source')) throw new Error('--file · --source 필요')
 const file = JSON.parse(fs.readFileSync(FILE, 'utf8')) as ItemFile
-const sources = new Map((JSON.parse(fs.readFileSync(SOURCE, 'utf8')) as { items: Source[] }).items.map((s) => [s.id, s]))
+// --source 는 쉼표로 여러 개를 줄 수 있다(조마다 원천 파일이 따로다)
+const sources = new Map(
+  arg('source')
+    .split(',')
+    .flatMap((p) => (JSON.parse(fs.readFileSync(path.resolve(p.trim()), 'utf8')) as { items: Source[] }).items)
+    .map((s) => [s.id, s]),
+)
 
 // ── 고정 어휘 ──────────────────────────────────────────────────────────
 const CORE_TRAPS = ['어휘 함정', '반대 진술', '무관', '부분 사실', '지문 밖 상식', '주체 역전', '범위 과대', '범위 과소', '인과 역전']
 const ATLAS = JSON.parse(fs.readFileSync(path.resolve('src/lib/csat/trap-atlas.json'), 'utf8')) as { traps: { key: string; by_type?: Record<string, number> }[] }
 const BELITTLE = [/이걸\s*틀려/, /이것도\s*몰라/, /쉬운\s*문제/, /당연히\s*맞혀야/, /틀리면\s*안\s*돼/]
-const BANNED = [/나가요|나가는\s*거|나가지|나가$/, /김지영/, /영어는\s*V/, /V\s*김/, /무조건/, /\d+\s*%/, /퍼센트/, /프로\s*(?:나와|맞)/, /얘들아/]
+const BANNED = [/나가요|나가는\s*거|나가지|나가$/, /김지영/, /영어는\s*V/, /V\s*김/, /무조건/, /\d+\s*%/, /퍼센트/, /프로\s*(?:나와|맞)/] // 「얘들아」는 허용(SPEC_V2 §5 ⑥) — 막는 것은 실존 강사의 고유 호칭 · 구호뿐
 /** 단독 문항 길이(쉼 포함 초) — 대조 조각 없음. 하한은 금표본 심사(2026-12-05) 뒤 낮춤: 채우기 문장을 빼면 오답 긴 판 25~32초 · 짧은 판 6~10초가 실제 내용 길이였다(SCENE_DATA_SPEC §4) */
 const RANGE: Record<string, [number, number]> = { open: [25, 45], transform: [50, 75], 'lure-long': [24, 60], 'lure-short': [5, 20] }
 const SENT_MAX = 45
@@ -73,8 +79,17 @@ const ORDINAL = [
   /\d+\s*번\s*째\s*(?:문장|줄|단락|문단)/,
   /(?:문장|단락|문단)\s*\d+\s*번/,
 ]
-/** 회차 파일 안에서 같은 문장(공백 · 문장부호 제외 15자 이상)이 이 횟수 이상이면 틀 문장 */
-const REPEAT_MAX = 3
+/** 회차 파일 안에서 같은 문장(공백 · 문장부호 제외 10자 이상)이 이 횟수 이상이면 틀 문장 — 2차 심사(2026-12-05)에서 「정확하게 얘기합시다」 같은 짧은 틀이 2회씩 되풀이돼 3→2 · 15→10자로 낮춤 */
+const REPEAT_MAX = 2
+const REPEAT_MIN = 10
+/**
+ * 반말 어미(존댓말 「여러분」 화법이 규격) — 문장 끝만 본다. 「」 안(학습자 속말 인용) · 영어 · 유형 한 줄은 뺀다.
+ * 명사로 끝나는 조각(「단어」 · 「분야」 · 「반대」)이 걸리지 않게 어미를 낱낱이 적는다(2차 심사: 「이랬지」 「누구야?」 「됐지?」).
+ */
+const BANMAL_END =
+  /(?:거야|이야|뭐야|누구야|어디야|아니야|잖아|었어|았어|였어|했어|됐어|봤어|있어|없어|같아|맞아|봐\s*봐|해\s*봐|봐라|보자|하자|가자|이랬지|그랬지|됐지|맞지|있지|없지|했지|거지|이지|볼까|할까|갈까|일까|하니|있니|뭐니|했니|이냐|하냐|거냐|뭐냐|해야지|돼|줘|해라|거든|는데|던데|구나|군|네)$/
+/** 묶음 강의 잔재 — 단독 문항에는 앞 문항 · 묶음이 없다 */
+const BUNDLE_LEFTOVER = /앞\s*문항|앞\s*글|두\s*문항|묶음/
 const repeatKey = (s: string) => s.replace(/[\s.,?!·…'"“”‘’「」()]/g, '')
 const KO_NUM = ['', '일', '이', '삼', '사', '오']
 
@@ -152,13 +167,39 @@ function trapIssues(ko: string, label: string | undefined, typeId: string): stri
 
 // 회차 파일 전체의 강의 문장 수 — 틀 문장(여러 문항에 똑같이 되풀이) 검사용. --id 로 좁혀도 파일 전체를 센다.
 const repeatCount = new Map<string, number>()
+const LINES = new Set(Object.values(TAKEAWAYS).flatMap((t) => [t.line, ...(t.line.match(/[^.?!]+[.?!]*/g) ?? [])].map(repeatKey)))
+/** 틀 문장 검사 대상 — 영어 인용과 유형 한 줄(같은 유형이면 끝 문장이 같아야 한다)은 뺀다. 한 문항 안에서는 한 번만 센다 */
+/** 화법 장치는 되풀이가 규격이다(SPEC_V2 §5 ③④⑧⑨) — 틀 문장 검사에서 뺀다. 막을 것은 내용 없는 채움 문장(「정리해 볼게요」 「다시 맞대 보세요」)이다 */
+const STYLE_DEVICE = /정확하게\s*얘기합시다|출제자가\s*(?:뭘|뭐를|여기)|왜\s*골랐는지\s*알아요|이랬지|됐지|됐어요|봐\s*봐|뭐라고요|뭐다\?|왜\?/
+const repeatable = (s: string) => !isEn(s) && !LINES.has(repeatKey(s)) && !STYLE_DEVICE.test(s) && [...repeatKey(s)].length >= REPEAT_MIN
 for (const it of Object.values(file.items)) {
   if (!it.lecture) continue
   const frags = [it.lecture.open, it.lecture.transform, ...Object.values(it.lecture.lures).flatMap((l) => [l.long, l.short])]
-  for (const s of frags.flatMap(sentencesOf)) {
-    const k = repeatKey(s)
-    if ([...k].length >= 15) repeatCount.set(k, (repeatCount.get(k) ?? 0) + 1)
+  for (const k of new Set(frags.flatMap(sentencesOf).filter(repeatable).map(repeatKey))) repeatCount.set(k, (repeatCount.get(k) ?? 0) + 1)
+}
+/** 한 문항 안 반복 — 한 조각 안, 또는 같은 오답의 긴 판 · 짧은 판 사이에 같은 문장 */
+function innerRepeats(it: ItemEntry): string[] {
+  const out: string[] = []
+  const dup = (label: string, ss: string[]) => {
+    const seen = new Set<string>()
+    for (const s of ss.filter(repeatable)) {
+      const k = repeatKey(s)
+      if (seen.has(k)) out.push(`${label} 같은 문장 반복(「${s.slice(0, 20)}…」)`)
+      seen.add(k)
+    }
   }
+  if (!it.lecture) return out
+  dup('open', sentencesOf(it.lecture.open))
+  dup('transform', sentencesOf(it.lecture.transform))
+  for (const [n, l] of Object.entries(it.lecture.lures)) dup(`lure ${n} 긴 판 · 짧은 판`, [...sentencesOf(l.long), ...sentencesOf(l.short)])
+  return out
+}
+/** 반말 문장 */
+function banmal(f: Frag): string[] {
+  return sentencesOf(f)
+    .filter((s) => /[가-힣]/.test(s) && !LINES.has(repeatKey(s)))
+    .map((s) => s.replace(/「[^」]*」/g, '').replace(/[\s.?!…"'”’]+$/, '').trim())
+    .filter((s) => /[가-힣]$/.test(s) && BANMAL_END.test(s))
 }
 
 const report: Record<string, string[]> = {}
@@ -228,6 +269,12 @@ for (const [id, it] of Object.entries(file.items)) {
     if (/[.?!]\s/.test(cue.replace(/[.?!]$/, ''))) p.push('case_line 한 문장이 아니다')
     if (/[①②③④⑤]|\d번/.test(cue)) p.push('case_line 이 선지 번호를 쓴다')
     for (const e of it.case_line.evidence) if (!ks.has(e)) p.push(`case_line 근거 ${e} 가 지문 밖`)
+    // 인용은 case_line 근거 문장 안에 있어야 한다(2차 심사: 인용이 밑줄 · 주어진 문장 · 다른 문장에 있던 4건)
+    const evText = normEn(src.sentences.filter((s) => it.case_line!.evidence.includes(s.k)).map((s) => s.text).join(' '))
+    for (const q of it.case_line.quotes ?? [])
+      for (const part of q.split(/…|\.\.\./).map((s) => s.trim()).filter((s) => words(s).length))
+        if (!evText.includes(normEn(part))) p.push(`case_line 인용(${words(part).length}낱말)이 case_line 근거 문장 ${it.case_line.evidence.join(',')} 안에 없다`)
+    if (BUNDLE_LEFTOVER.test(cue)) p.push('case_line 에 묶음 잔재 낱말')
     const t = TAKEAWAYS[it.type_id]
     if (t && (cue.includes(t.core.replace(/[.]$/, '')) || cue.includes(t.method.replace(/[.]$/, '')))) p.push('case_line 이 유형 한 줄을 그대로 썼다')
   }
@@ -274,11 +321,15 @@ for (const [id, it] of Object.entries(file.items)) {
         const m = all.match(re)
         if (m) p.push(`${label} 서수로 위치를 말한다(「${m[0]}」) — 인용이나 내용으로 가리킨다`)
       }
-      for (const s of sentencesOf(f)) {
+      for (const s of sentencesOf(f).filter(repeatable)) {
         const n = repeatCount.get(repeatKey(s)) ?? 0
-        if (n >= REPEAT_MAX) p.push(`${label} 틀 문장 — 회차 파일에 ${n}번(「${s.slice(0, 20)}…」)`)
+        if (n >= REPEAT_MAX) p.push(`${label} 틀 문장 — 회차 파일 ${n}문항(「${s.slice(0, 20)}…」)`)
       }
+      // 반말 검사는 뺀다(검수 세션 2026-12-05 17:50): SPEC_V2 §5 ⑥ — 높임과 반말을 오가는 것이 이 강의의 화법이다. 「이랬지」 「누구야?」 「됐지?」 「봐 봐」를 막으면 해설 낭독으로 돌아간다.
+      void banmal
+      if (BUNDLE_LEFTOVER.test(all)) p.push(`${label} 묶음 잔재 낱말(${all.match(BUNDLE_LEFTOVER)![0]})`)
     }
+    p.push(...innerRepeats(it))
     // case_line · lureHow 도 서수 금지
     for (const s of [it.case_line?.cue ?? '', ...Object.values(it.note.lureHow ?? {})]) for (const re of ORDINAL) if (re.test(s)) p.push('case_line · lureHow 가 서수로 위치를 말한다')
     if (!stringsOf(it.lecture.open).join(' ').includes('여러분')) p.push('여는 말에 「여러분」 없음(WRITER)')
