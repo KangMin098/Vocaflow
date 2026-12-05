@@ -6,6 +6,7 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
 
 import { AreaHero } from '@/components/layout/AreaHero'
+import { BandReadingLines } from '@/components/curriculum/BandReadingLines'
 import { MATERIAL_TONE } from '@/lib/design/tone'
 import { LibraryBrowseFrame } from '@/components/library/LibraryBrowseFrame'
 import { createClient } from '@/lib/supabase/server'
@@ -70,6 +71,7 @@ export default async function LibraryScriptsPage({
   //      queued 50,262 가 대기 중이라, 발행이 1,000을 넘는 순간 카탈로그가 조용히 잘린다.
   let loadError = false;
   let articles: PublishedArticle[] = [];
+  let audience: Awaited<ReturnType<typeof readLearnerAudienceBand>> = null;
   try {
     articles = await pagedSelect<PublishedArticle>(
       (from, to) =>
@@ -85,8 +87,8 @@ export default async function LibraryScriptsPage({
       '스크립트 카탈로그',
     );
     // 구간 서가(지시함 ⑩-2) — 이 화면에는 검색이 없으므로 기본 서가에서 빠지는 글(shelf_hidden)도 뺀다.
-    const audience = await readLearnerAudienceBand(client)
-    articles = shelveForBand(audience, articles, (a) => (a as PublishedArticle & { shelf_age?: unknown }).shelf_age).filter((a) => !a.shelf_hidden)
+    audience = await readLearnerAudienceBand(client)
+    articles =shelveForBand(audience, articles, (a) => (a as PublishedArticle & { shelf_age?: unknown }).shelf_age).filter((a) => !a.shelf_hidden)
   } catch {
     // 실패를 빈 목록으로 뭉개지 않는다 — 화면이 「아직 없어요」 대신 「못 불러왔어요」를 말한다.
     loadError = true;
@@ -120,6 +122,9 @@ export default async function LibraryScriptsPage({
               : undefined
           }
         />
+
+        {/* 미취학·초등 학습자 — 이 구간의 「두 가지 읽기」 실측 두 줄 */}
+        <BandReadingLines band={audience} />
 
         {/* 저장한 읽기 목표(R0 C-RD1) — 글 목록 바로 위. 아무것도 막지 않는다(저장 전 · 멈춤 · 비로그인이어도 아래 목록 그대로) */}
         <SavedReadingGoalsEntry viewer={goalViewer} />

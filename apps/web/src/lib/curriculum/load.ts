@@ -269,6 +269,51 @@ export async function loadBandReadAlongCount(
   return rows ? rows.filter((r) => isOnShelf(audience, ageOf(r['age_band']))).length : null
 }
 
+/** 중앙값 — 빈 목록이면 null. 짝수 개면 가운데 둘의 평균을 반올림한다. */
+export function medianOf(values: readonly number[]): number | null {
+  if (values.length === 0) return null
+  const s = [...values].sort((a, b) => a - b)
+  const mid = Math.floor(s.length / 2)
+  return s.length % 2 === 1 ? s[mid]! : Math.round((s[mid - 1]! + s[mid]!) / 2)
+}
+
+export interface ReadAlongStats {
+  /** 함께 읽는 칸이 이 범위이고 이 구간 기본 서가에 오르는 발행 도서 수 */
+  count: number
+  /** 그 책들의 「함께 읽는 칸에서 새 낱말 수」(`new_words_at_read_along`) 중앙값 — 잰 책이 없으면 null */
+  newWordsMedian: number | null
+}
+
+/**
+ * 「함께 읽는 그림책 n · 새 낱말 m개」 — `loadBandReadAlongCount` 와 같은 조건에 새 낱말 수 중앙값을 더한다.
+ * 대표값은 **중앙값**이다(그림책 몇 권의 긴 꼬리가 평균을 끌어올리지 않게). 못 읽으면 null.
+ */
+export async function loadBandReadAlongStats(
+  client: unknown,
+  audience: AudienceBand,
+  min: number,
+  max: number,
+): Promise<ReadAlongStats | null> {
+  const db = asDb(client)
+  const { lo, hi } = clampRange(min, max)
+  const rows = await safe<Record<string, unknown>[]>('library_books 함께 읽는 새 낱말', () =>
+    db
+      .from('library_books')
+      .select('age_band, new_words_at_read_along')
+      .eq('status', 'published')
+      .gte('read_along_from_v', lo)
+      .lte('read_along_from_v', hi)
+      .limit(5000),
+  )
+  if (!rows) return null
+  const onShelf = rows.filter((r) => isOnShelf(audience, ageOf(r['age_band'])))
+  const words = onShelf.flatMap((r) => {
+    const n = num(r['new_words_at_read_along'])
+    return n !== null && n >= 0 ? [n] : []
+  })
+  return { count: onShelf.length, newWordsMedian: medianOf(words) }
+}
+
 /** 사전 표제어 실측 총수(`shared_dictionary`) — 못 읽으면 null */
 export async function loadDictionaryTotal(client: unknown): Promise<number | null> {
   const db = asDb(client)

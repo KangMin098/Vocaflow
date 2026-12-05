@@ -4,6 +4,7 @@
 
 import type { SupabaseClient } from '@supabase/supabase-js';
 
+import { BandReadingLines } from '@/components/curriculum/BandReadingLines';
 import { FlowGate } from '@/components/csat/flows/FlowGate';
 import { Screen } from '@/components/ui/ios';
 import { createClient } from '@/lib/supabase/server';
@@ -448,7 +449,15 @@ export default async function LibraryBooksPage({
       </nav>
     </header>
   );
-  const header = progressNote ? <>{hero}{progressNote}</> : hero;
+  // 미취학·초등 학습자 — 이 구간의 「두 가지 읽기」 실측 두 줄(그 밖의 구간·비로그인은 아무것도 그리지 않는다)
+  const readingLines = <BandReadingLines band={audienceBand} />;
+  const header = (
+    <>
+      {hero}
+      {readingLines}
+      {progressNote}
+    </>
+  );
   const feature = comicHeroes.length > 0 ? <ComicHeroCard items={comicHeroes} /> : null;
   return (
     <Screen width="shelf" background="bg2" padX="md">
