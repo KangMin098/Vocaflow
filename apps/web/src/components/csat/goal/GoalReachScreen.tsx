@@ -43,7 +43,8 @@ import { CheckNoteV2, RoadStripV2 } from './v2/RoadStripV2'
 import { GoalBookDialogV2 } from './v2/GoalBookDialogV2'
 import { GoalAreaV2, GoalInputPartV2, GoalRecordScrollV2, GoalWorkspaceBodyV2, GoalWorkspaceContext, GoalWorkspaceNavV2, tabForAnchor, type GoalTab } from './v2/GoalWorkspaceV2'
 import { GoalFormDialogV2 } from './v2/GoalFormDialogV2'
-import { OPEN_SHEET_EVENT } from './v2/sheetEntry'
+import { OPEN_SHEET_EVENT, openSheetInput } from './v2/sheetEntry'
+import { FirstEntryV2 } from './v2/FirstEntryV2'
 import journey from './v2/goal-journey.module.css'
 import { noBookNext, noExactBook } from './v2/noBook'
 import { InsertTrainingV2 } from './v2/InsertTrainingV2'
@@ -155,6 +156,8 @@ export function focusAfterBank(from: BankRetryFrom, doc: Pick<Document, 'querySe
   return el.tagName === 'H2' ? 'gap-h' : 'next-step-link'
 }
 
+/** 처음 화면의 「응답지 넣기」가 시험 기준을 저장하고 다시 연 뒤 입력 창을 열라는 표식(한 번 쓰고 지운다) */
+const FIRST_OPEN_SHEET = 'csat-goal-first-open-sheet'
 interface ExamOption { id: string; label: string; kind: ExamKind; year: number }
 interface Props {
   evidenceSheets?: EvidenceSheet[]
@@ -208,11 +211,16 @@ export function GoalReachScreen(props: Props) {
   // 저장 뒤 다시 읽어도 초점이 문서 처음으로 가지 않게(B-W19) — 저장한 구역의 제목을 적어 두고 다시 연 뒤 그 제목으로
   // 새 화면: 시험 결과 · 목표를 넣은 뒤에는 바뀐 「목표까지」 머리로 돌아온다(물음 3 · N 15:23) — 넣은 상자가 아니라 결과가 보이게
   const screenV2 = props.screenV2 === true
-  const [activeTab, setActiveTab] = useState<GoalTab>(props.initial.stage === 'ready' ? 'today' : 'inputs')
+  const search = useSearchParams()
+  // 처음 온 학습자의 길 탭(06 묶음 4) — 응답지가 하나도 없을 때. 응답지가 있는 계정의 길은 그대로다.
+  // ?preview=first — 개발 서버에서만 듣는 미리보기(운영 빌드에서는 무시) · 아무것도 저장하지 않는다
+  const previewFirst = screenV2 && process.env.NODE_ENV !== 'production' && search?.get('preview') === 'first'
+  const firstEntry = screenV2 && (previewFirst || props.sessions.length === 0)
+  const [activeTab, setActiveTab] = useState<GoalTab>(firstEntry || props.initial.stage === 'ready' ? 'today' : 'inputs')
   const selectTab = useCallback((tab: GoalTab) => { setActiveTab(tab) }, [])
   // 메뉴 v3 — 위 탭 줄(주소의 ?tab=)이 이 화면의 구역을 고른다. 안의 옛 탭 줄은 그리지 않는다
   const navV3 = useNavV3() && screenV2
-  const v3Tab = useSearchParams()?.get('tab') ?? null
+  const v3Tab = search?.get('tab') ?? null
   useEffect(() => { if (navV3) setActiveTab(V3_TAB[v3Tab ?? ''] ?? 'today') }, [navV3, v3Tab])
   const [bookCell, setBookCell] = useState<CellId | null>(null)
   const [bookPick, setBookPick] = useState<string | null>(null)
@@ -334,6 +342,25 @@ export function GoalReachScreen(props: Props) {
   const sceneCtx = useMemo(() => (screenV2 ? { goal: props.goal, bank, sheets: props.evidenceSheets ?? [] } : undefined), [screenV2, props.goal, bank, props.evidenceSheets])
   const [flowOpen, setFlowOpen] = useState(false)
   const [howOpen, setHowOpen] = useState(false)
+  const firstToday = firstEntry && activeTab === 'today'
+  // 시험 기준을 저장하고 다시 연 뒤 「시험 결과 입력」 창을 연다(처음 화면의 「응답지 넣기」)
+  useEffect(() => {
+    if (!screenV2) return
+    try { if (sessionStorage.getItem(FIRST_OPEN_SHEET) !== '1') return; sessionStorage.removeItem(FIRST_OPEN_SHEET) } catch { return }
+    window.requestAnimationFrame(() => openSheetInput())
+  }, [screenV2])
+  /** 처음 화면의 「응답지 넣기」 — 고른 시험이 지금 기준과 다를 때만 기준을 저장한다(목표 등급은 입력 창 뒤의 목표 칸에서 정한다) */
+  const startFirst = (b: Basis | null) => {
+    const want = b ?? props.basis.current ?? props.basis.suggested ?? 'kice3'
+    if (previewFirst) { if (props.basis.current !== null) openSheetInput(); return }
+    if (props.basis.current !== null && props.basis.chosen && want === props.basis.current) { openSheetInput(); return }
+    void run(async () => {
+      await post({ action: 'basis', clientKey: uuid(), basis: want, ...(props.basis.suggested ? { suggested: props.basis.suggested } : {}) })
+      track({ name: 'csat_goal_basis_chosen', props: { basis: want, first: !props.basis.chosen, from_suggestion: false } })
+      try { sessionStorage.setItem(FIRST_OPEN_SHEET, '1') } catch { /* 못 쓰면 다시 연 뒤 입력 창을 직접 연다 */ }
+      reload('basis-h')
+    })
+  }
   const slimHead =screenV2 && props.basis.current !== null && view.stage === 'ready' && props.sessions.length > 0
   const setupNow = props.screenV2 && props.basis.current !== null ? firstSetupStep({ hasGoal: props.goal?.targetGrade != null, hasDate: Boolean(props.goal?.targetDate && props.goal?.weeklyMinutes), hasSheet: props.sessions.length > 0 }) : null
   return (
@@ -347,8 +374,12 @@ export function GoalReachScreen(props: Props) {
       const tab = tabForAnchor(href.slice(1)); if (tab) setActiveTab(tab)
       for (let node = target?.parentElement; node; node = node.parentElement) if (node instanceof HTMLDetailsElement) node.open = true
     }}>
-      {navV3 && activeTab === 'today' && <FlowGate kind="map" bandless={slimHead} cta={view.stage === 'ready' ? { label: '오늘 꼭지 열기', href: '/csat/goal' } : { label: '목표와 시험 결과 넣기', href: '/csat/goal?tab=inputs' }} />}
-      {slimHead ? (
+      {navV3 && firstToday && <FlowGate key="first" kind="map" bandless cut="first" words="v2" remember={!previewFirst} forceOpen={previewFirst} cta={{ label: '응답지 넣기', href: '#first-h' }} />}
+      {navV3 && activeTab === 'today' && !firstToday && <FlowGate kind="map" bandless={slimHead} words="v2" cta={view.stage === 'ready' ? { label: '오늘 꼭지 열기', href: '/csat/goal' } : { label: '목표와 시험 결과 넣기', href: '/csat/goal?tab=inputs' }} />}
+      {firstToday && (<>
+        <FirstEntryV2 initialBasis={props.basis.current} kice3Only={props.kice3Only === true} busy={busy} preview={previewFirst} onStart={startFirst} onReplay={() => setFlowOpen(true)} />        {flowOpen && <FlowDialog kind="map" words="v2" onClose={() => setFlowOpen(false)} />}
+      </>)}
+      {firstToday ? null : slimHead ? (
         // 응답지가 있으면 머리는 제목 한 줄 — 「다시 보기」 · 「지도를 읽는 방법」은 제목 줄 오른쪽 작은 링크(검수 묶음3 ⑤)
         <header className="mb-3" data-testid="head-slim">
           <div className="flex flex-wrap items-center justify-between gap-2">
@@ -359,7 +390,7 @@ export function GoalReachScreen(props: Props) {
             </div>
           </div>
           {howOpen && <div id="head-how" className="text-sm text-[var(--t2)]"><p>{V2_INTRO}</p><p data-testid="term-cell">{V2_GLOSS_LINE}</p></div>}
-          {flowOpen && <FlowDialog kind="map" onClose={() => setFlowOpen(false)} />}
+          {flowOpen && <FlowDialog kind="map" words="v2" onClose={() => setFlowOpen(false)} />}
         </header>
       ) : <header className="mb-6">
         <h1 className="text-2xl font-semibold">{props.screenV2 ? '내 학습지도' : '목표까지'}</h1>
@@ -373,14 +404,14 @@ export function GoalReachScreen(props: Props) {
       </header>}
       {/* 「다음에 할 것」 한 줄(LONG_B 4단계) — 화면이 길어 다음 일이 아래에 묻히지 않게 맨 위에 하나만 */}
       {/* 흐름 띠(4걸음)는 새 길 탭에서 뺀다 — 응답지 전 단계에서만 남긴다(06 묶음 3) */}
-      {props.screenV2 && view.stage !== 'ready' && <GoalJourneyV2 view={view} />}
+      {props.screenV2 && !firstToday && view.stage !== 'ready' && <GoalJourneyV2 view={view} />}
         {props.trainingUnavailable&&<p role="alert" className={box}>오답과 훈련 자료의 연결을 지금 읽지 못했어요. 기존 지도와 기록은 그대로예요. 목표·시험 기록 또는 교재 목록에서 확인하고 잠시 뒤 다시 열어 주세요.</p>}
       {/* 길 보드는 길(오늘) 탭에만 — 다른 탭은 한 줄 띠(06 묶음 3 · 탭마다 보드를 되풀이하지 않는다) */}
-      {screenV2&&(props.basis.current!==null?(view.stage==='ready'?<><GoalAreaV2 tabs={['today']}><GoalEvidencePathV2 view={view} goal={props.goal} bank={bank} sheets={props.evidenceSheets} onBook={openBook}/></GoalAreaV2><GoalAreaV2 tabs={['inputs','map','plan','review']}><RoadStripV2 view={view} goal={props.goal} bank={bank} sheets={props.evidenceSheets}/></GoalAreaV2></>:<GoalEvidencePathV2 view={view} goal={props.goal} bank={bank} sheets={props.evidenceSheets} onBook={openBook}/>):<GoalHeroV2 view={view} goal={props.goal} busy={busy} next={BASIS_FIRST_STEP}/>)}
-      {screenV2&&props.training&&<GoalAreaV2 tabs={['today']}><details className={box}><summary className="min-h-[44px] cursor-pointer py-3 focus-visible:outline focus-visible:outline-2">문장 삽입 · 내 오답에서 이어서 훈련</summary><InsertTrainingV2 training={props.training} onBook={openBook} summary={{current:view.current.grade,target:props.goal?.targetGrade??null,date:props.goal?.targetDate??null}}/></details></GoalAreaV2>}
+      {screenV2&&!firstToday&&(props.basis.current!==null?(view.stage==='ready'?<><GoalAreaV2 tabs={['today']}><GoalEvidencePathV2 view={view} goal={props.goal} bank={bank} sheets={props.evidenceSheets} onBook={openBook}/></GoalAreaV2><GoalAreaV2 tabs={['inputs','map','plan','review']}><RoadStripV2 view={view} goal={props.goal} bank={bank} sheets={props.evidenceSheets}/></GoalAreaV2></>:<GoalEvidencePathV2 view={view} goal={props.goal} bank={bank} sheets={props.evidenceSheets} onBook={openBook}/>):<GoalHeroV2 view={view} goal={props.goal} busy={busy} next={BASIS_FIRST_STEP}/>)}
+      {screenV2&&!firstToday&&props.training&&<GoalAreaV2 tabs={['today']}><details className={box}><summary className="min-h-[44px] cursor-pointer py-3 focus-visible:outline focus-visible:outline-2">문장 삽입 · 내 오답에서 이어서 훈련</summary><InsertTrainingV2 training={props.training} onBook={openBook} summary={{current:view.current.grade,target:props.goal?.targetGrade??null,date:props.goal?.targetDate??null}}/></details></GoalAreaV2>}
       {screenV2 && !navV3 && <GoalWorkspaceNavV2 view={view}/>}
       <GoalWorkspaceBodyV2>
-      {screenV2 && (props.basis.current === null || view.stage !== 'ready') && <GoalAreaV2 tabs={['today', 'map', 'plan', 'review']}><section className={box} data-testid="workspace-needs-input"><h2 className="text-lg font-semibold">먼저 목표와 시험 결과를 준비해요</h2><p className="mt-2">지도의 기준·목표·시험 결과가 갖춰지면 내 오답, 계획과 점검이 연결돼요. 입력한 내용은 작업면을 옮겨도 그대로예요.</p><a className={`${linkBox} mt-3`} href={props.basis.current === null ? '#basis-first' : props.goal ? '#rec-h' : '#goal-h'}>목표·시험 기록으로 가기</a></section></GoalAreaV2>}
+      {screenV2 && !firstToday && (props.basis.current === null || view.stage !== 'ready') && <GoalAreaV2 tabs={['today', 'map', 'plan', 'review']}><section className={box} data-testid="workspace-needs-input"><h2 className="text-lg font-semibold">먼저 목표와 시험 결과를 준비해요</h2><p className="mt-2">지도의 기준·목표·시험 결과가 갖춰지면 내 오답, 계획과 점검이 연결돼요. 입력한 내용은 작업면을 옮겨도 그대로예요.</p><a className={`${linkBox} mt-3`} href={props.basis.current === null ? '#basis-first' : props.goal ? '#rec-h' : '#goal-h'}>목표·시험 기록으로 가기</a></section></GoalAreaV2>}
       {/* 「내 오답에서 오늘 할 일로」 3줄은 길 위 순서 표시 1 · 2 · 3 으로 옮겼다(06 묶음 3) — 옛 화면에는 원래 없다 */}
       <GoalAreaV2 tabs={['inputs']}>
       {props.screenV2 && props.basis.current !== null && <StartStepsV2 stage={view.stage} hasGoal={props.goal?.targetGrade != null} hasSheet={props.sessions.length > 0} hasDate={Boolean(props.goal?.targetDate && props.goal?.weeklyMinutes)} />}
@@ -438,7 +469,7 @@ export function GoalReachScreen(props: Props) {
           {props.screenV2 && <ProgressToGoalV2 view={view} scoreRecords={props.scoreRecords} sessions={props.sessions} />}</GoalAreaV2>
           <GoalAreaV2 tabs={['map']}>{props.screenV2 ? <DiagnosisMapV2 key={restoredCell ?? 'current-map'} defaultCell={restoredCell ?? undefined} view={view} bank={bank} targetGrade={view.gap?.targetGrade ?? null} onOpenBook={openBook} /> : <MapTable view={view} sessions={props.sessions} exams={props.exams} />}</GoalAreaV2>
           <GoalAreaV2 tabs={['plan']}>{props.screenV2 && <PlanWeeksV2 view={view} bank={bank} busy={busy} onOpenBook={openBook} onPick={(cell, offer) => savePlan(pickChoices(view, cell, offer), (view.alloc?.basicsMinutes ?? 0) > 0)} onChange={(cell) => { const d = document.querySelector<HTMLDetailsElement>('[data-testid="plan-details"]'); if (d) d.open = true; document.querySelector(`[data-testid="plan-material-${cell}"]`)?.scrollIntoView({ block: 'center' }) }} />}</GoalAreaV2>
-          <GoalAreaV2 tabs={['today', 'plan']}>{bank?.failed && <BankFailed retry={bankRetry} onRetry={() => { void reloadBank('box') }} />}</GoalAreaV2>
+          <GoalAreaV2 tabs={['today', 'plan']}>{!firstToday && bank?.failed && <BankFailed retry={bankRetry} onRetry={() => { void reloadBank('box') }} />}</GoalAreaV2>
           <GoalAreaV2 tabs={['map']}>{(() => { const el = <PGapList plainOn={props.screenV2 === true} view={view} bank={bank} checksAvailable={checks.available} busy={busy} onStart={startCheck} onSkip={(cell) => skipCheck(null, cell)} />; return props.screenV2 && view.gap ? <details className={`${box} mt-6`} data-testid="gap-details"><summary className="min-h-[44px] cursor-pointer py-2 font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)]">자리별 자세한 근거 보기</summary>{el}</details> : el })()}</GoalAreaV2>
           <GoalAreaV2 tabs={['map']}>{(['vocab_check', 'speed_check'] as LiveTool[]).map((tool) => (
             <PCheckPanel key={tool} tool={tool} basis={view.basis} available={checks.available} v={tool === 'vocab_check' ? checks.vocab : checks.speed} run={checkRun?.tool === tool ? checkRun : null} busy={busy} basicsImpact={basicsImpact}

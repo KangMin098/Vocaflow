@@ -17,8 +17,12 @@ import s from './flows.module.css'
 export type FlowKind = 'map' | 'kice' | 'library' | 'wordvault' | 'arcade'
 const SRC = { map: MAP, kice: KICE, library: LIBRARY, wordvault: WORDVAULT, arcade: ARCADE } as const
 
-export function RefFlow({ kind, cta, onEnd, onSkip, full = false }: {
+export function RefFlow({ kind, cta, onEnd, onSkip, full = false, cut, words }: {
   kind: FlowKind
+  /** 학습지도 필름만 — 'first' = 첫 진입 8장면(원본 상자의 data-cut). 없으면 전체판 */
+  cut?: 'first'
+  /** 학습지도 필름만 — 'v2' = 새 화면의 낱말(「자리」)과 화면이 해 주는 약속만. 없으면 원본 문구 그대로 */
+  words?: 'v2'
   /** 닫는 장면의 주 행동 하나 */
   cta: { label: string; href: string }
   /** 마지막 장면에 닿았을 때 한 번 */
@@ -38,6 +42,9 @@ export function RefFlow({ kind, cta, onEnd, onSkip, full = false }: {
     const root = el.shadowRoot ?? el.attachShadow({ mode: 'open' })
     const src = SRC[kind]
     root.innerHTML = `<style>${src.CSS}</style>${src.HTML}`
+    // 원본 스크립트가 document.documentElement(= 이 상자)의 data-cut · data-words 를 읽는다 — 학습지도 필름만
+    if (kind === 'map' && cut) el.dataset.cut = cut; else delete el.dataset.cut
+    if (kind === 'map' && words) el.dataset.words = words; else delete el.dataset.words
     el.style.setProperty('--vf-flow-sans', getComputedStyle(el).fontFamily || 'system-ui, sans-serif')
     const family = getComputedStyle(el).fontFamily || 'system-ui, sans-serif'
 
@@ -95,7 +102,7 @@ export function RefFlow({ kind, cta, onEnd, onSkip, full = false }: {
       listeners.forEach(([t, f]) => window.removeEventListener(t, f))
       root.innerHTML = ''
     }
-  }, [kind])
+  }, [kind, cut, words])
 
   return (
     <div className={full ? `${s.flow} ${s.full}` : s.flow} data-testid={`flow-${kind}`}>
