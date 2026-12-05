@@ -11,6 +11,7 @@ import { notFound } from 'next/navigation'
 import { BandDemo } from '@/components/curriculum/BandDemo'
 import { BandLink, CurriculumViewBeacon } from '@/components/curriculum/CurriculumTrack'
 import { LadderMap } from '@/components/curriculum/LadderMap'
+import { ExplainerPlayer } from '@/components/explainer-video/ExplainerPlayer'
 import { WRAP } from '@/components/marketing/sections'
 import { bandBySlug, nearRange, nextBand, shelfRange, typicalLabel, type BandSlug } from '@/lib/curriculum/bands'
 import {
@@ -25,6 +26,7 @@ import {
 } from '@/lib/curriculum/load'
 import { loadMyPosition } from '@/lib/curriculum/my-position'
 import type { RungExcerpt } from '@/lib/curriculum/excerpt'
+import { buildExplainerInput } from '@/lib/explainer-video/input'
 import { createAdminClient } from '@/lib/supabase/admin'
 
 const PROMISE: Record<BandSlug, string> = {
@@ -103,6 +105,9 @@ export async function BandPage({ slug }: { slug: BandSlug }) {
       <section aria-label="이 구간에서 하는 것" className="mt-8">
         <BandDemo slug={def.slug} />
       </section>
+
+      {/* 설명 영상 ③~⑦ 자리 — 등록(components/explainer-video/registry.ts)이 없으면 아무것도 그리지 않는다 */}
+      <ExplainerPlayer videoKey={def.slug} input={buildExplainerInput(data, excerpts)} className="mt-8 max-w-[42rem]" />
 
       <section aria-labelledby="band-map" className={SECTION}>
         <h2 id="band-map" className={H2}>이 구간 근처의 칸</h2>

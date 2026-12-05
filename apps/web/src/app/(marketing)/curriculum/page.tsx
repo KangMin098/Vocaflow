@@ -9,10 +9,12 @@ import Link from 'next/link'
 
 import { BandLink, CurriculumViewBeacon } from '@/components/curriculum/CurriculumTrack'
 import { LadderMap } from '@/components/curriculum/LadderMap'
+import { ExplainerPlayer } from '@/components/explainer-video/ExplainerPlayer'
 import { WRAP } from '@/components/marketing/sections'
 import { BANDS, typicalLabel } from '@/lib/curriculum/bands'
 import { loadCurriculum, loadRungExcerpts } from '@/lib/curriculum/load'
 import { loadMyPosition } from '@/lib/curriculum/my-position'
+import { buildExplainerInput } from '@/lib/explainer-video/input'
 import { createAdminClient } from '@/lib/supabase/admin'
 
 export const metadata: Metadata = {
@@ -38,6 +40,7 @@ export default async function CurriculumPage() {
     loadMyPosition(),
     db ? loadRungExcerpts(db) : Promise.resolve([]),
   ])
+  const explainer = buildExplainerInput(data, excerpts)
 
   return (
     <div className={`${WRAP} py-10 lg:py-14`}>
@@ -59,6 +62,11 @@ export default async function CurriculumPage() {
           </p>
         )}
       </header>
+
+      <section aria-label="설명 영상" className="mt-8 grid gap-6 lg:grid-cols-2">
+        <ExplainerPlayer videoKey="ladder" input={explainer} />
+        <ExplainerPlayer videoKey="readable" input={explainer} />
+      </section>
 
       <nav aria-label="구간별 안내" className="mt-8 flex flex-wrap gap-2">
         {BANDS.map((b) => (
