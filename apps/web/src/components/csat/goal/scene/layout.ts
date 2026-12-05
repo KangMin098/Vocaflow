@@ -42,6 +42,51 @@ export interface SceneLayout {
   sheetRows: { y: number; x: number; size: number; label: string; correct: number; n: number }[]
   number: { x: number; y: number; size: number }
   piece: Box | null
+  /** 길(p0) 줄의 확인 줄 끝 · 걸음 줄 — 고르지 않은 자리만 */
+  trails: Record<string, Trail>
+}
+
+export interface Trail {
+  /** 확인 줄 끝의 점선 빈 네모(다음 시험 1개 · 문항이 모자라면 N개) */
+  pending: Box[]
+  /** 그 뒤 이름표 */
+  label: { x: number; y: number; text: string } | null
+  /** 걸음 줄의 둥근 점 */
+  dots: { x: number; y: number; r: number; filled: boolean }[]
+  /** 문항이 모자라 아직 정해지지 않은 자리 — 반투명 */
+  faded: boolean
+}
+
+/** 글자 너비 어림 — 한글은 글자 크기만큼, 나머지는 0.6 배. SVG 이름표가 겹치지 않게 자리를 잡는 데만 쓴다 */
+export function textWidth(text: string, size: number): number {
+  let w = 0
+  for (const ch of text) w += /[ㄱ-힝◆]/.test(ch) ? size : ch === ' ' ? size * 0.3 : size * 0.6
+  return w
+}
+
+export const NAME_SIZE = 17
+const COUNT_GAP = 16
+export const STEP_R = 5
+const STEP_GAP = 14
+
+/** 줄 머리(이름 + 합계)가 겹치지 않는 최소 폭 */
+export function rowHeadWidth(c: SceneCell): number {
+  return textWidth(`${c.name}${c.gate ? ' ◆' : ''}`, NAME_SIZE) + COUNT_GAP + textWidth(`${c.correct}/${c.n}`, NAME_SIZE)
+}
+
+/** 확인 줄 끝 · 걸음 줄 — 자리 상태(채움 · 안정)는 바꾸지 않는다. 걸음이 다 차도 같은 모양 */
+export function trailOf(c: SceneCell, box: Box): Trail {
+  const marks = c.sheets.reduce((n, s) => n + s.marks.length, 0)
+  const end = box.x + marks * (MARK + GAP) + Math.max(0, c.sheets.length - 1) * 10
+  const y = box.y + 48
+  const short = c.short ?? 0
+  const count = short === 'none' ? 0 : short > 0 ? short : 1
+  const pending = Array.from({ length: count }, (_, i) => ({ x: end + i * (MARK + GAP), y, w: MARK, h: MARK }))
+  const lx = end + count * (MARK + GAP) + 4
+  const text = short === 'none' ? '아직 본 문제가 없어요' : short > 0 ? `${short}문제 더 보면 정해져요` : '다음 시험'
+  const label = { x: short === 'none' ? end : lx, y: y + MARK * 0.68, text }
+  const dots = c.steps ? Array.from({ length: c.steps.total }, (_, i) => ({ x: box.x + STEP_R + i * STEP_GAP, y: box.y + 92, r: STEP_R, filled: i < c.steps!.done })) : []
+  return { pending, label, dots, faded: short !== 0 }
 }
 
 function markRowWidth(c: SceneCell, size: number) {
@@ -87,7 +132,9 @@ export function sceneLayout(data: GuideSceneData, width: number, selected: strin
   const roadIndex: Record<string, number> = {}
   data.road.forEach((r, i) => { roadIndex[r.id] = i })
   const firstMissing = Math.min(...data.missing.map((c) => roadIndex[c.id] ?? n))
-  const contentRight = Math.min(width, (road[firstMissing]?.x ?? width) - 14)
+  // 줄은 「먼저」 칸 왼쪽에 서지만, 이름과 합계가 겹칠 만큼 좁아지지는 않는다(길이 19자리가 되며 1440 폭에서 겹쳤다)
+  const headW = Math.max(0, ...data.missing.map(rowHeadWidth))
+  const contentRight = Math.min(width, Math.max((road[firstMissing]?.x ?? width) - 14, headW))
   const rowsTop = ROAD_Y + cs.h + 46
   const a = clamp01(p)
   const b = clamp01(p - 1)
@@ -149,7 +196,9 @@ export function sceneLayout(data: GuideSceneData, width: number, selected: strin
     const bg = bookGeom(sel)
     piece = { x: 12, y: rowsTop + bg.pieceTop, w: width - 24, h: 52 * b }
   }
-  return { width, height: sceneHeight(data, width), cell: { w: cw, h: cs.h, gap: cs.gap }, roadY: ROAD_Y, road, roadIndex, rowsTop, contentRight, rows, frame, marks, sheetRows, number, piece }
+  const trails: Record<string, Trail> = {}
+  for (const c of data.missing) if (c.id !== sel?.id) trails[c.id] = trailOf(c, rows[c.id])
+  return { width, height: sceneHeight(data, width), cell: { w: cw, h: cs.h, gap: cs.gap }, roadY: ROAD_Y, road, roadIndex, rowsTop, contentRight, rows, frame, marks, sheetRows, number, piece, trails }
 }
 
 /** 누를 수 있는 자리(화면 단추 덮개용). 고른 칸은 틀의 머리줄. */

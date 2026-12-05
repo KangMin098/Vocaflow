@@ -2,7 +2,7 @@
 // 응답 — 내가 푼 문항 하나가 표시 하나. 고른 칸에서는 1차 · 2차 줄로 갈라지고 채움 막대의 길이로 변화가 보인다.
 // 같은 표시가 길 → 응답 → 교재 위 흔적까지 이어진다(사라졌다 새로 나타나지 않음).
 import type { GuideSceneData } from './types'
-import { INK, MISS, OK, RULE, SOFT, clamp01, lerp, type MarkPos, type SceneLayout } from './layout'
+import { INK, MISS, OK, RULE, SOFT, clamp01, lerp, type MarkPos, type SceneLayout, type Trail } from './layout'
 
 export function Mark({ m }: { m: MarkPos }) {
   const s = m.size
@@ -36,7 +36,7 @@ export function ResponseMarks({ data, layout: l, selected, p }: { data: GuideSce
         const nameSize = isSel ? lerp(17, 22, a) - 4 * b : 17
         const x = isSel ? lerp(0, 12, a) : box.x
         return (
-          <g key={c.id}>
+          <g key={c.id} opacity={!isSel && l.trails[c.id]?.faded ? FADED : 1}>
             <text x={x} y={box.y + (isSel ? lerp(18, 30, a) : 18)} fontSize={nameSize} fontWeight={700} fill={INK}>{c.name}{c.gate ? " ◆" : ""}</text>
             {/* 합계는 줄 끝 — 고르면 큰 숫자에 자리를 내준다 */}
             <text x={box.x + (isSel ? l.contentRight : box.w)} y={box.y + 18} fontSize={17} fontWeight={600} fill={SOFT} textAnchor="end" opacity={isSel ? 1 - a : 1} style={{ fontVariantNumeric: 'tabular-nums' }}>{c.correct}/{c.n}</text>
@@ -60,7 +60,24 @@ export function ResponseMarks({ data, layout: l, selected, p }: { data: GuideSce
           </g>
         )
       })}
-      {l.marks.map((m) => <Mark key={`${m.cell}-${m.sheet}-${m.index}`} m={m} />)}
+      {l.marks.map((m) => <g key={`${m.cell}-${m.sheet}-${m.index}`} opacity={l.trails[m.cell]?.faded ? FADED : 1}><Mark m={m} /></g>)}
+      {Object.entries(l.trails).map(([id, t]) => <TrailMarks key={id} id={id} t={t} />)}
+    </g>
+  )
+}
+
+/** 문항이 모자란 자리의 투명도 — 정해지지 않은 자리임을 모양으로(빈 네모 · 말과 함께) */
+export const FADED = 0.5
+
+/** 확인 줄 끝(점선 빈 네모 · 「다음 시험」)과 걸음 줄(둥근 점). 걸음 점은 확인 네모와 모양이 다르다 */
+export function TrailMarks({ id, t }: { id: string; t: Trail }) {
+  return (
+    <g data-trail={id} data-faded={t.faded ? 'true' : undefined}>
+      <g opacity={t.faded ? FADED : 1}>
+        {t.pending.map((b, i) => <rect key={i} data-pending="true" x={b.x + 1} y={b.y + 1} width={b.w - 2} height={b.h - 2} rx={b.w * 0.18} fill="#fff" stroke={INK} strokeWidth={1.5} strokeDasharray="3 3" />)}
+      </g>
+      {t.label && <text x={t.label.x} y={t.label.y} fontSize={13} fontWeight={600} fill={SOFT}>{t.label.text}</text>}
+      {t.dots.map((d, i) => <circle key={i} data-step={d.filled ? 'done' : 'left'} cx={d.x} cy={d.y} r={d.r} fill={d.filled ? INK : '#fff'} stroke={INK} strokeWidth={1.5} />)}
     </g>
   )
 }

@@ -47,6 +47,8 @@ export function RoadPath({ data, layout: l, selected, p, hasBook }: { data: Guid
         const opacity = selected ? 1 - a : 1
         if (opacity <= 0) return null
         const my = box.y + 18
+        // 줄이 그 칸보다 오른쪽까지 넓어졌으면(이름이 길 때) 줄 머리 위에서 멈춘다 — 글자 위로 끈이 지나가지 않게
+        if (box.x + box.w + 6 >= cx) return <path key={c.id} d={`M${cx} ${top} V${box.y - 6}`} stroke={SOFT} strokeWidth={1.5} fill="none" opacity={opacity} />
         return <path key={c.id} d={`M${cx} ${top} V${my} H${box.x + box.w + 6}`} stroke={SOFT} strokeWidth={1.5} fill="none" opacity={opacity} />
       })}
       <line x1={0} x2={l.width} y1={l.rowsTop - 18} y2={l.rowsTop - 18} stroke={RULE} strokeWidth={1} />

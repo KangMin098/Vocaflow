@@ -45,6 +45,7 @@ export function DcpPlayer({
   grade = gradeDcpItem,
   recordCause = recordDcpErrorCause,
   doneCopy,
+  doneSlot,
   onGraded,
   onBack,
   backFresh = false,
@@ -79,6 +80,8 @@ export function DcpPlayer({
    * 완료 문구 교체 — 기본 격려(「꾸준함이 실력이 돼요」)가 향상 근거처럼 읽히면 안 되는 화면(공장 안내 연습 · 1D)이 넣는다.
    */
   doneCopy?: (s: { total: number; correct: number }) => { title: string; body: string }
+  /** 완료 화면 전체를 바꿔 끼운다(opt-in · 학습지도 새 화면의 꼭지 완료 장면). 없으면 기본 완료 요약 */
+  doneSlot?: ReactNode
   /** 채점 성공 직후(계측용) — 실패는 부르지 않는다 */
   onGraded?: (item: DcpItem, result: DcpGradeOk) => void
   /** 완료 화면의 돌아가기를 눌렀다(계측용) */
@@ -347,6 +350,7 @@ export function DcpPlayer({
     const custom = doneCopy?.({ total, correct: correctCount })
     const revisit = revisitable(seen, items)
     const open = reviewAt !== null ? revisit[reviewAt] : undefined
+    if (doneSlot && !open) return <>{doneSlot}</>
     if (open) {
       return (
         <DcpRevisitView entry={open} items={items} headRef={reviewHeadRef} onBack={() => setReviewAt(null)} blankContextCompare={blankContextCompare} extra={revisitExtra ? <div key={`revisit-extra-${reviewAt}-${open.item.id}`}>{revisitExtra}</div> : null} />

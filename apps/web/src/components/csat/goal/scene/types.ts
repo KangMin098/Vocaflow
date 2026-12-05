@@ -28,6 +28,10 @@ export interface SceneCell {
   book: SceneBook | null
   /** 도달을 확인할 때 꼭 보는 자리(필수) — 길 위 표식 */
   gate?: boolean
+  /** 걸음 — 이 자리에 놓인 교재의 마친 꼭지 / 꼭지 수. 교재가 없으면 null(걸음 줄을 그리지 않는다). 자리 상태와 무관 */
+  steps?: { done: number; total: number } | null
+  /** 문항이 모자라 아직 정해지지 않은 자리 — 다 맞았지만 안정 문항 수 전이면 더 볼 문항 수(N). 0/0 은 'none'. 아니면 0 */
+  short?: number | 'none'
 }
 
 export interface GuideSceneData {

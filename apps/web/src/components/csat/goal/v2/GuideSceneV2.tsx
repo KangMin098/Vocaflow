@@ -13,7 +13,7 @@ import { goalEvidenceOf, type EvidenceSheet } from '@/lib/csat/map/v5/goal-evide
 import { track } from '@/lib/analytics/client'
 import { GuideScene, hitBoxes, sceneLayout } from '../scene'
 import { guideSceneDataOf } from '../scene/scene-data'
-import type { GuideSceneData } from '../scene/types'
+import type { GuideSceneData, SceneCell } from '../scene/types'
 import s from './guide-scene.module.css'
 
 const EASE = [0.22, 1, 0.36, 1] as const
@@ -31,6 +31,13 @@ export function sentenceOf(data: GuideSceneData, selected: string | null, stage:
   }
   if (!c.book) return '이 자리에 맞는 교재가 아직 없어요'
   return c.book.kind === 'neighbor' ? '비슷한 교재로 먼저 해요' : c.book.kind === 'done' ? '이 교재의 꼭지를 모두 마쳤어요' : '오늘은 이 꼭지 하나만 해요'
+}
+
+/** 화면 낭독용 — 그림의 확인 줄 끝 · 걸음 줄을 말로 */
+export function trailSays(c: SceneCell): string {
+  const short = c.short ?? 0
+  const check = short === 'none' ? ' · 아직 본 문제가 없어요' : short > 0 ? ` · ${short}문제 더 보면 정해져요` : ''
+  return `${check}${c.steps ? ` · 걸음 ${c.steps.done}/${c.steps.total}` : ''}`
 }
 
 export function GuideSceneV2({ view, goal, bank, sheets, onBook, onSelect }: {
@@ -113,7 +120,7 @@ export function GuideSceneV2({ view, goal, bank, sheets, onBook, onSelect }: {
             <button key={h.id} id={`scene-cell-${h.id}`} type="button" className={s.hit} aria-expanded={isOpen}
               style={{ left: h.box.x, top: h.box.y, width: h.box.w, height: h.box.h }}
               onClick={() => choose(h.id)}>
-              <span className={s.sr}>{c.name}{c.gate ? ' · 도달을 확인할 때 꼭 보는 자리' : ''} {c.correct}/{c.n}{isOpen ? ' 접기' : ' 응답 보기'}</span>
+              <span className={s.sr}>{c.name}{c.gate ? ' · 도달을 확인할 때 꼭 보는 자리' : ''} {c.correct}/{c.n}{trailSays(c)}{isOpen ? ' 접기' : ' 응답 보기'}</span>
             </button>
           )
         })}
