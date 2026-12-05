@@ -1,0 +1,69 @@
+{
+  "head_sha": "e421d25ecdf4f8b2ee77330c1323753a8db4a231",
+  "reviewer": "independent AI delivery reviewer (ai_review, Claude Opus 5.5) — not a producer of these bundles",
+  "bar": "INBOX 21:55 item 1/5: mean >= 16.0, min >= 14, common causes 1-3 = 0; bars gist-01.lecture.json, 2024#21, 2024#32",
+  "sampled": ["gist-02", "title-02", "purpose-02", "order-03", "insert-02", "blank-05", "summary-02", "grammar-02"],
+  "scores": {
+    "gist-02": 14.5,
+    "title-02": 14.0,
+    "purpose-02": 14.5,
+    "order-03": 10,
+    "insert-02": 14.5,
+    "blank-05": 10,
+    "summary-02": 12,
+    "grammar-02": 10
+  },
+  "mean": 12.44,
+  "min": 10,
+  "overall_pass": false,
+  "fact_check": "Answers and pause evidence indices match items/<exam>.json note (answer = option absent from lureSpots; evidence index) for all 16 sampled study items: M2606#22=4/ev5, 2025#22=1/ev1, 2026#24=2/ev4, 2025#24=5/ev5, M2606#18=1, 2025#18=1, M2606#37=3, M2609#37=2, 2026#39=3, 2025#39=4, M2706#33=2, M2706#34=1, 2025#40=1, M2609#40=4, 2026#29=2, 2025#29=2. No fact change found; caps below are open leaks.",
+  "causes": {
+    "open_leak": "order-03 (M2606#37 ability '하는 일과 그 결과, 어느 쪽이 먼저야? // 하는 일이 먼저' gives the order; M2609#37 ability '간추려 말하는 표지는 무엇이 있어야 써?' points at the Put simply evidence marker and '물음 뒤엔 그 물음을 받는 말' gives the chain), blank-05 (M2706#33 open spells out the blank frame/direction '더할수록 더, 비례 틀 … 늘지 줄지'; M2706#34 open '거는 건 물건이야, 믿음이야? // 믿음이에요' + '판단에 더해 그가 굳게 믿는 내용' = answer direction), grammar-02 (2025#29 open '동사가 수를 맞추는 상대는 바로 앞 낱말이야, 핵심 주어야?' names the answer spot type; 2026#29 ability '주어가 길면 술어까지 멀어지거든' points at the missing finite verb). Milder direction hints, not capped: title-02 2026#24 '이익만 말할까요?', gist-02 2025#22 '무엇을 돕는다고 할까요?', summary-02 M2609#40 '조건이 다른 두 경우'.",
+    "lure_ends_on_trap_name": "summary-02: 7 long lure pieces end on '… 함정이에요.' (2025#40 [3][4][5], M2609#40 [1][2][3][5]). Other sampled bundles put the trap name mid-piece, but see repeated frame below.",
+    "fixed_yeoreobun_slot": "Every sampled bundle puts 「여러분,」 in the same slot in both study opens and again at the head of the contrast: crew1 (gist/title/purpose) = first word of the open, crew2/3 (order-03/insert-02/blank-05/summary-02/grammar-02) = head of the 2nd sentence right after the 「속말」. Contrast opens with '여러분,' in 24/24 bundles.",
+    "repeated_lure_frame": "Every long lure = 3 beats [trap spot → 「속말」 + '이렇게 골랐죠/이랬죠' → '출제자는 … X 함정이에요(or analysis label)' + closing question]. '출제자는' 192× across 24 bundles (every long lure); '지문에 있어요? // 없어요' 28× in 5 crew1 bundles (gist-02 8/16 pieces, title-02 9/16); 'N 번 고른/걸린 친구들, 이랬죠' 32× in 4 bundles (summary-02, grammar-02 every lure) — this is the 이름표 frame the guide bans (rule 2, '회차 안에서 두 번 이상 쓰지 않는다').",
+    "analysis_jargon_read": "crew2 order/insert read an analysis label in every lure (지시어 선행사 절단 · 연결사 방향 충돌 · 예고–응답 분리 · 조건-귀결 절단 · 총론-각론 역전 · 열거·병렬 절단 · 마무리 문장 위치 오판) against guide rule 13; grammar-02 closes each lure with '<category>, 맞게 쓰였어요.'",
+    "takeaway_mismatch": "purpose-02 M2606#18 is an inquiry letter (문의) with no instruction, yet the transform answer closes with the gold line '시키는 일이 목적' unadapted — exactly the guide rule 3 example."
+  },
+  "per_bundle_pass": {
+    "gist-02": false,
+    "title-02": false,
+    "purpose-02": false,
+    "order-03": false,
+    "insert-02": false,
+    "blank-05": false,
+    "summary-02": false,
+    "grammar-02": false
+  },
+  "per_bundle_notes": {
+    "gist-02": "14.5 — clean facts, open has 속말 and a question answered in passage words; fails on fixed 여러분 slot and the uniform 출제자/함정/지문에 있어요 lure beat (8/16).",
+    "title-02": "14.0 — same crew1 lure beat (9/16 '지문에 있어요? // 없어요'); 2026#24 open hints the turn; fixed 여러분.",
+    "purpose-02": "14.5 — most varied lures in sample; unadapted gold takeaway on an inquiry letter; fixed 여러분.",
+    "order-03": "10 (cap) — open leaks order direction and the Put simply marker; jargon labels in every lure.",
+    "insert-02": "14.5 — open stays on method; every lure reads an analysis label; fixed 여러분 after 속말.",
+    "blank-05": "10 (cap) — open gives blank frame/direction and 'belief' answer direction (guide 12).",
+    "summary-02": "12 — 7 lures end on trap name; '번 고른 친구들, 이랬죠' in all 8 lures.",
+    "grammar-02": "10 (cap) — 2025#29 open names the agreement-with-interposed-noun spot; '친구들, 이랬죠' + '<category>, 맞게 쓰였어요' in every lure."
+  },
+  "cross_bundle_frames_all24": {
+    "contrast_head_여러분": "24/24",
+    "contrast_요령_하나_빨라요": "요령 하나 24/24, 빨라요 23/24",
+    "contrast_겹쳐_봐요": "9/24",
+    "contrast_달랐던_건": "9/24",
+    "contrast_근데_그게_항상_되느냐": "5/24",
+    "contrast_깨지는_경우는": "4/24",
+    "lure_출제자는": "192 occurrences, 24/24 bundles",
+    "lure_함정이에요": "104 occurrences, 14/24 bundles",
+    "lure_친구들_이랬죠": "32 occurrences, 4/24 bundles",
+    "lure_지문에_있어요_없어요": "28 occurrences, 5/24 bundles (crew1)"
+  },
+  "problems": [
+    "Open leaks (cap 10): order-03, blank-05, grammar-02 — rewrite open/ability to misconception + criterion only (guide 8, 12).",
+    "summary-02: 7 lure pieces end on '… 함정이에요.' (cause 1).",
+    "Fixed 「여러분,」 slot per crew in every sampled bundle + contrast head 24/24 (cause 2).",
+    "Contrast piece is one template across all 24 bundles ('여러분, 두 글 …' → '달랐던 건' → '요령 하나. … 빨라요. 근데/단 …' → refrain).",
+    "Every long lure uses the '출제자는 … 함정' beat (192×); crew1 adds '지문에 있어요? // 없어요', crew3 adds 'N 번 고른 친구들, 이랬죠'.",
+    "Analysis labels read aloud in crew2 order/insert lures (guide 13).",
+    "purpose-02 M2606#18 gold takeaway '시키는 일이 목적' not adapted to an inquiry letter (guide 3)."
+  ]
+}
