@@ -1,0 +1,19 @@
+{
+  "reviewed_sha": "62e99ab220466201e4339d8290ce1c1867f7c509",
+  "sampled": ["M2006#18", "M2006#21", "M2006#26", "M2006#34", "M2006#39", "M2006#43"],
+  "scores": {"M2006#18": 17, "M2006#21": 15, "M2006#26": 14, "M2006#34": 11, "M2006#39": 10, "M2006#43": 10},
+  "mean": 12.83,
+  "min": 10,
+  "causes": {"c1": 0, "c2": 0, "c3": 6},
+  "c3_items": ["M2006#22", "M2006#33", "M2006#34", "M2006#36", "M2006#39", "M2006#43"],
+  "pass": false,
+  "problems": [
+    "c3 open leaks (6): #22 '필자가 중간에 그 답을 직접 해요'(locates answer); #33 '무엇이 무엇처럼 군다' + hardware 예외 아님(answer direction); #34 '둘이 함께 가진 점을 끝까지'(blank direction); #36 '그 이상이 뭔지가 와야죠'(order direction); #39 '그 지점을 이미 아는 말처럼 써요'(evidence marker); #43 '허락이 어디서 청해지고 다시 물어지는지'(evidence marker)",
+    "c2 replaced by a new exam-wide frame: about 20/28 opens end with a last sentence starting '여러분,' (#20,#21,#24,#26-31,#33,#35-41,#43-45)",
+    "Exam-wide tacked-on slogan tags after opens: '짐작은 금물이에요' '겹침은 미끼예요' '단호함/생생함은 단서가 아니에요' '대충은 안 돼요' '행동이 먼저예요. 이름은 나중' '한 낱말이 갈라요' '방향부터 갈라요' — mechanical, not inner voice",
+    "Analysis jargon read aloud in lures: '지시어 선행사 부재/절단/앞당김', '대조 짝 절단', '시간·인과 순서 역전', '어휘 반복 유인' (#39, #43)",
+    "Every lure uses the same '출제자는/출제자가 ...' sentence; #26 repeats 'N 번 고른 친구들, 이랬죠' in all four lures",
+    "Transform answer cues end in rule-register lines ('선지는 지문 진술의 한 성분을 바꾼다. 주체·대상·행동·때를 하나씩 맞댄다.') breaking casual/polite rhythm",
+    "Facts checked vs M2006/input.json answers (#21=5, #26=2, #34=4, #43=5): no fact change found; failures are leaks and voice"
+  ]
+}
