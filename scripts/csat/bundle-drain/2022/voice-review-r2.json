@@ -1,0 +1,17 @@
+{
+  "reviewed_sha": "529e75afe12f103d35911049686497cf9465bad6",
+  "sampled": ["2022#20", "2022#25", "2022#29", "2022#31", "2022#37", "2022#44"],
+  "scores": { "2022#20": 17, "2022#25": 15, "2022#29": 17, "2022#31": 17, "2022#37": 15, "2022#44": 17 },
+  "mean": 16.33,
+  "min": 15,
+  "causes": {
+    "2022#20": "Facts match input (s1 begins not with/but with, answer 5). The lure voices are natural and the evidence chain is tight.",
+    "2022#25": "Facts match input (answer 4, the 9->7 change). The MENA 6->6 / SSA 4->4 values in the transform answer are not in input.json (graph values), so they cannot be checked here. The answer cue repeats the 'stays the same' contrast a little too much.",
+    "2022#29": "Grammar logic is correct (complete clause -> That, the matures parallel, the each-absolute phrase). Lure 2 long has 4 lines and repeats itself slightly.",
+    "2022#31": "Facts match input (accurate, the real/fictional axis, the spaghetti correction). Lure endings land on passage words, not trap labels.",
+    "2022#37": "The C-B-A chain (a human mind -> the mind, another consciousness -> The author) matches input. Labels such as '조건-귀결 절단', '지시어 선행사 절단' and '첫 등장 위반' are bolted on like jargon and read stiffly.",
+    "2022#44": "Referent logic is correct (c = Cora, the rest = Anna). The '최근접 명사 이끌림' and '주어 교대 이끌림' labels are a little heavy, but each one is grounded in the sentence."
+  },
+  "pass": true,
+  "problems": "① Whole-file scan: no lure ends on a trap-name sentence. Every short ending puts the trap name first and then closes on a passage-grounded sentence. ② '여러분' appears once per item in the open head across 27 of the 28 items, but the wording is different every time. There is no dominant identical frame. Watch: a trailing ', 여러분.' vocative tag recurs in 7 items (#19 #21 #25 #32 #39 #42 #44). ③ Whole-file open scan: no evidence marker, answer number or answer direction leaks into open. The open quotes voice lure thoughts only. Minor: the #25 graph values cannot be checked against input."
+}
