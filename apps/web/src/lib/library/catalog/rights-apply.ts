@@ -13,6 +13,7 @@
 // 한국 PD·미국 보호(미상)는 territory=kr_only 로 pass. 본국(curation_meta.origin_country)·PG 갱신 누락 문구
 // (curation_meta.pg_copyright_note)·삽화가(curation_meta.illustrators)를 2축 판정에 넘긴다.
 
+import { nonEnglishHoldReason } from './language'
 import { classifyTranslationRights } from '@vocaflow/library-pipeline/translation-rights'
 import { SOURCE_LICENSE, seTranslators } from '../sourcing/plan'
 import type { AnySeedSource } from '../seed-fetchers/types'
@@ -48,6 +49,8 @@ export interface CatalogRightsRow {
   published_year: number | null
   source_url: string | null
   curation_meta: CatalogCurationMeta | null
+  /** 원문 언어 — 'en' 이 아니면 hold(영어 학습 서가 후보 제외) */
+  language?: string | null
 }
 
 interface EvidencePerson {
@@ -99,6 +102,8 @@ export function computeCatalogRights(
   if (base.verdict === 'pass' && row.curation_meta?.['partner_republish'] === true) {
     return { ...base, verdict: 'hold', reasons: [...base.reasons, '제휴 매체 전재 글 — 원 매체 라이선스 확인 전 보류'] }
   }
+  const notEnglish = nonEnglishHoldReason(row.language)
+  if (notEnglish && base.verdict === 'pass') return { ...base, verdict: 'hold', reasons: [...base.reasons, notEnglish] }
   const blocked = accessHold[row.source]
   if (blocked && base.verdict === 'pass') return { ...base, verdict: 'hold', reasons: [...base.reasons, blocked] }
   return base
