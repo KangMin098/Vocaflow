@@ -16,6 +16,7 @@ import { parseCell, taskOf, type CellId } from '@/lib/csat/map/v5/definition'
 import { LESSONS_PER_WEEK, type PlanChoice, type WeekSlot } from '@/lib/csat/map/v5/plan'
 
 import { noBookNext } from './noBook'
+import { stepsOf } from '../scene/scene-data'
 import { insertBookReason } from '@/lib/csat/map/v5/reading-training'
 import type { LessonRow } from '@/lib/csat/map/v5/bank'
 
@@ -47,6 +48,14 @@ export function pickChoices(view: GoalReachView, cell: CellId, offer: Pick<CellO
 export function nextLessonOf(bank: BankView | null, productId: string): { href: string; label: string } | null {
   const r = (bank?.lessons[productId] ?? []).find((x) => !x.done && !x.closed)
   return r ? { href: `/csat/goal/lesson/${productId}/${r.lessonId}`, label: `${r.unitNo}단원 ${r.lessonNo}꼭지 풀기` } : null
+}
+
+/**
+ * 교재 한 권의 「전체 꼭지」 — 길의 걸음 수(scene-data stepsOf)와 같은 목록(bank.lessons = 실제 차례)에서 센다.
+ * 카탈로그 값(units × lessonsPerUnit)은 판에 실제 놓인 꼭지와 다를 수 있어, 차례를 읽었으면 차례가 이긴다(결과 문서 18 §3). 못 읽었으면 카탈로그 값.
+ */
+export function bookLessonTotal(bank: BankView | null, offer: Pick<CellOffer, 'id' | 'units' | 'lessonsPerUnit'>): number {
+  return stepsOf(bank?.lessons[offer.id] ?? [])?.total ?? lessonsOf(offer)
 }
 
 /** 주 하나의 숫자 셋 — 자리 수 · 교재 꼭지 수(교재를 놓은 줄의 주당 꼭지) · 분 */
@@ -105,13 +114,13 @@ export function PlanWeeksV2({ view, bank, busy = false, onChange, onPick, onOpen
           return (
             <li key={cell} className="rounded-md border border-[var(--bd)] p-3" data-testid="plan-v2-card" data-cell={cell}>
               <h3 className="font-semibold break-keep">{cellName(cell)}</h3>
-              <p className="mt-1 break-keep" data-testid="plan-v2-book">{pick ? `교재 「${bookTitle(offer?.title ?? pick.title)}」 · 이번 주 ${pick.lessonsPerWeek}꼭지${offer ? ` (전체 ${lessonsOf(offer)}꼭지)` : ''}` : nb ? nb.says : `앱 밖에서 기출로 · 주 ${line?.itemsPerWeek ?? 0}문항`}</p>
+              <p className="mt-1 break-keep" data-testid="plan-v2-book">{pick ? `교재 「${bookTitle(offer?.title ?? pick.title)}」 · 이번 주 ${pick.lessonsPerWeek}꼭지${offer ? ` (전체 ${bookLessonTotal(bank, offer)}꼭지)` : ''}` : nb ? nb.says : `앱 밖에서 기출로 · 주 ${line?.itemsPerWeek ?? 0}문항`}</p>
               <p className="mt-1 break-keep text-[var(--t2)]" data-testid="plan-v2-reason">{reasonOf(view, cell, offer, pick ? bank?.lessons[pick.id]?.find(l=>!l.done&&!l.closed) : undefined)}</p>
               {onOpenBook && <button type="button" className={`${btn} mt-2 mr-2`} onClick={() => onOpenBook(cell)}>교재·판단 순서 보기</button>}
               {pick && (() => { const n = nextLessonOf(bank, pick.id); return n ? <Link href={n.href} className={`${btnMain} mt-2`} data-testid="plan-v2-lesson-open" aria-label={`${cellName(cell)} ${n.label}`}>풀기</Link> : null })()}
               {first && onPick && (
                 <div className="mt-2 border-t border-[var(--bd)] pt-2" data-testid="plan-v2-offer" data-product={first.id}>
-                  <p className="break-keep">{first.tier === 'neighbor' ? '비슷한 교재' : '앱에서 풀 수 있는 교재'}: 「{bookTitle(first.title)}」 · {lessonsOf(first)}꼭지</p>
+                  <p className="break-keep">{first.tier === 'neighbor' ? '비슷한 교재' : '앱에서 풀 수 있는 교재'}: 「{bookTitle(first.title)}」 · {bookLessonTotal(bank, first)}꼭지</p>
                   <button type="button" className={`${btnMain} mt-2`} disabled={busy} onClick={() => onPick(cell, first)} aria-label={`${cellName(cell)}에 교재 「${bookTitle(first.title)}」 넣기`} data-testid={`plan-v2-add-${cell}`}>이 교재 넣기</button>
                   {others.length > 0 && (
                     <div className="mt-2 flex flex-wrap items-center gap-2" data-testid="plan-v2-other-books">

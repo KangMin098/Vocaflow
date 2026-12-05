@@ -2,10 +2,24 @@
 import { renderToString } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
 
-import { nextLessonOf, pickChoices, PlanWeeksV2, weekCounts } from '../PlanWeeksV2'
+import { bookLessonTotal, nextLessonOf, pickChoices, PlanWeeksV2, weekCounts } from '../PlanWeeksV2'
+import { stepsOf } from '../../scene/scene-data'
 import { viewOf } from './fixture'
 
 const bank = { offers: { 'R3-D2': [{ id: 'p1', title: '빈칸 연습 1', units: 2, lessonsPerUnit: 4 }] }, week: null, lessons: {} } as never
+
+describe('전체 꼭지 ↔ 길의 걸음 수', () => {
+  const offer = { id: 'p1', units: 2, lessonsPerUnit: 4 }
+  it('차례를 읽었으면 길과 같은 목록(stepsOf)의 수', () => {
+    const rows = [{ done: true }, { done: false }, { done: false }]
+    expect(bookLessonTotal({ lessons: { p1: rows } } as never, offer)).toBe(stepsOf(rows)!.total)
+    expect(bookLessonTotal({ lessons: { p1: rows } } as never, offer)).toBe(3)
+  })
+  it('차례가 없으면 카탈로그 값', () => {
+    expect(bookLessonTotal({ lessons: {} } as never, offer)).toBe(8)
+    expect(bookLessonTotal(null, offer)).toBe(8)
+  })
+})
 
 describe('PlanWeeksV2', () => {
   it('계획 없으면 한 줄', () => {
