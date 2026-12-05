@@ -101,7 +101,7 @@ VOA ingestion은 관측된 댓글 안내 문단 제거 후 최소 길이를 검�
 
 ### LCP 도서 소싱 (정본)
 
-2026-12-04 사용자 지시 ①–⑦로 완성한 구조다. 설계 근거는 [proposals/lcp-sourcing-request](./proposals/lcp-sourcing-request.md)에, 지시 원문은 `proposals/archive/`에 있다. 절차는 [RUNBOOK](../scripts/lcp/sourcing/RUNBOOK.md)을 따르고, 코드는 `apps/web/src/lib/library/{catalog,sourcing}/`에 있다.
+2026-12-04 사용자 지시 ①–⑦로 완성하고 2026-12-05 ⑧–⑩(2축 권리·새 소스·기사형)으로 넓힌 구조다. 설계 근거는 [proposals/lcp-sourcing-request](./proposals/lcp-sourcing-request.md)에, 지시 원문은 `proposals/archive/`에 있다. 절차는 [RUNBOOK](../scripts/lcp/sourcing/RUNBOOK.md)을 따르고, 코드는 `apps/web/src/lib/library/{catalog,sourcing}/`에 있다.
 
 **흐름 — 목록 확보 → 주문 → 확정분만 소스 get → 발행**
 1. **목록 확보**(비정기 — `/book-catalog` · Codex `book-catalog` → `catalog.mjs harvest|enrich|rights|dedupe|report`)
@@ -120,25 +120,40 @@ VOA ingestion은 관측된 댓글 안내 문단 제거 후 최소 길이를 검�
 - PG 다운로드 수는 SE 대표 행의 인기 신호로 쓴다. Open Library want_to_read·ratings는 신호가 없는 행만 보강한다.
 - 발행본은 PG→SE로 바꾸지 않는다.
 
-**권리는 분리해서 처리한다**
-- 카탈로그 사전 판정(`rights`)은 KR(사망 ≤1962/사후 70년)·US·CC(NC/ND/SA)·번역자를 본다. 법인 번역자는 공표연도로 본다.
-- 발행본의 권리 재검토는 `rights_review` 표지로만 남긴다. 상태와 `copyright_safe_in_kr`는 바꾸지 않는다.
-- DB 권리 게이트 보강은 SQL 초안만 있고 적용하지 않았다.
-- **본문 접근이 막힌 소스**는 권리가 통과여도 `hold`로 두어 후보에서 뺀다(`SOURCE_ACCESS_HOLD`). 키나 공개 경로가 생기면 `catalog rights`를 다시 돌린다.
+**권리 — 2축 판정(⑧ 2026-12-05)**
+- 카탈로그 사전 판정(`rights`)은 한국·미국을 따로 본다: `kr_status`·`us_status`(pd|protected|licensed|unknown)·`basis`(kr_death_rule · origin_expired_us · license_cc · us_government_work)·`territory`(global|kr_only).
+  - 한국 PD(사망 ≤1962 또는 사후 70년 경과) + 미국 보호 → 통과 + `territory=kr_only`(해외 공개 전 지역 제한 필요).
+  - 본국 미국 + 미국 PD(1930 이전 발행, 또는 PG 「갱신 누락」 판정) → 사망연도와 무관하게 통과 + `basis=origin_expired_us` · `needs_legal_check`(저작권법 제3조 제4항). PG 갱신 누락 근거는 `takedown_on_request`.
+  - CC BY-SA → 통과 + `share_alike`(개작본도 같은 라이선스 표시). NC·ND → 거절. 미국 정부 저작물 → 보류.
+  - 미국 보호 + 한국 미상(사망연도 모름) → 거절이 아니라 보류. 사유 첫 줄은 한국 기준이다.
+- 사망연도 조회는 저자 이름 정규화(`sourcing/author-name.ts`: 괄호 본명·경칭·이니셜 변형)를 거치고, 공동 필명(Carolyn Keene 등)은 조회하지 않고 보류한다.
+- 새 발행은 DB 게이트 `lb_publish_rights_gate`(새로 published 로 바뀔 때만 · `20261205120000`)가 막는다. 발행본의 권리 재검토는 `rights_review` 표지로만 남긴다.
+- **본문 접근이 막힌 소스**는 권리가 통과여도 `hold`(`SOURCE_ACCESS_HOLD`).
+- 작품이 아닌 행(공지·명단)은 `curation_meta.value.not_a_work` 로 표시해 내보내기·주문 후보에서 뺀다(행은 남긴다).
 
-**소스별 현재 상태(2026-12-04 `catalog report` 실측)**
+**기사형(⑨)** — `content_type` article·chapter 행은 도서가 아니라 `library_articles` 로 간다(`kind=article` 주문 → `article-commit.ts`). 출처 표시는 `library_articles.attribution`(마이그레이션 `20261205150000`)에 두고 공개 짧은 글 상세 하단 `ArticleAttributionBlock` 이 출력한다. SCP 는 teen 이상 주문만.
 
-| 소스 | 행 | pass / hold / reject | 상태 |
-|---|---:|---|---|
-| standard_ebooks | 1,560 | 1,184 / 158 / 218 | 사용 가능 — 기본 본문 판본 |
-| gdl | 1,313 | 917 / 27 / 369 | 사용 가능 — 책별 라이선스(목록 API `license`) · CC BY·CC0만 통과 |
-| librivox | 1,066 | 749 / 257 / 60 | 사용 가능 — 오디오 짝 |
-| storyweaver | 288 | 0 / 288 / 0 | **보류** — 본문 `/read` 401(인증 세션 요구) |
-| book_dash | 214 | 214 / 0 / 0 | 사용 가능 |
-| gutenberg | 110 | 85 / 17 / 8 | 사용 가능(SE 없는 작품만 대표) — gutenberg.org 503이 잦다. 복구 후 `/book-catalog 구텐베르크 인기 목록 갱신해줘` |
-| wikibooks · pressbooks · simple_wikipedia | 13 | 0 / 13 / 0 | 보류 — 책별 라이선스 확인 필요 |
-| bloom | 0 | — | **보류** — `BLOOM_API_KEY` 없음(키 없이 받을 경로 없음) |
-| lit2go | — | — | **제거**(사이트 500 지속, `20261204180000_lcp_remove_lit2go_source`) |
+**소스별 현재 상태(2026-12-05 `catalog report` 실측 · 9,485행)**
+
+| 소스 | 행 | pass / hold / reject | 표지(pass 중) | 상태 |
+|---|---:|---|---|---|
+| standard_ebooks | 1,560 | 1,185 / 157 / 218 | — | 사용 가능 — 기본 본문 판본 |
+| faded_page | 1,500 | 912 / 56 / 532 | kr_only 451 | 목록만 — 본문 다운로드는 도구 권한 거부(사용자 승인 필요) |
+| gdl | 1,313 | 937 / 7 / 369 | SA 20 | 사용 가능 — 책별 라이선스 |
+| librivox | 1,066 | 749 / 257 / 60 | — | 사용 가능 — 오디오 짝 |
+| openstax | 518 | 41 / 0 / 477 | — | 장 단위 — 대부분 CC BY-NC-SA(정당한 거절), CC BY 3권만 |
+| scp_wiki | 480 | 480 / 0 / 0 | SA 480 | 기사형 — teen 이상 |
+| owid · wikinews | 450 · 450 | 전부 pass | — | 기사형 |
+| simple_wikipedia | 414 | 414 / 0 / 0 | SA 414 | 기사형 |
+| global_voices | 400 | 307 / 93 / 0 | — | 기사형 · 제휴 전재 93 보류 · 본문 수집기 없음 |
+| storyweaver | 288 | 0 / 288 / 0 | — | **보류** — 본문 `/read` 401 |
+| gutenberg | 241 | 203 / 16 / 22 | 법률 확인 101 | 사용 가능 — SE 없는 작품 + PG 갱신 누락 1931–1963 |
+| book_dash | 214 | 214 / 0 / 0 | — | 사용 가능 |
+| voa_learning · nasa · room_to_read | 200 · 157 · 192 | 전부 hold | — | 보류 — 미국 정부물·라이선스 확인 필요 |
+| open_textbook_library | 30 | 2 / 0 / 28 | — | 책별 라이선스(BY-NC-SA·ND·GFDL 거절) |
+| wikibooks · pressbooks | 12 | 8 / 4 / 0 | SA 8 | 소량 |
+| bloom | 0 | — | — | **보류** — `BLOOM_API_KEY` 없음 |
+| lit2go | — | — | — | **제거**(`20261204180000`) |
 
 ### LCP Story 라인
 
