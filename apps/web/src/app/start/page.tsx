@@ -9,6 +9,7 @@ import { RUNG_LEVELS } from '@/lib/curriculum/bands'
 import { pickExcerpt, tokenize, type RungExcerpt } from '@/lib/curriculum/excerpt'
 import { loadCurriculum, loadRungExcerpts } from '@/lib/curriculum/load'
 import { ASSET_LABEL, SUPPLY_ASSETS } from '@/lib/curriculum/readiness'
+import { openForRungs } from '@/lib/curriculum/start-open'
 import type { PlacementItem } from '@/lib/learner/placement'
 import { filterPlacementItems, regularStems, type DictInfo } from '@/lib/learner/placementBank'
 import { createAdminClient } from '@/lib/supabase/admin'
@@ -159,16 +160,18 @@ export default async function StartPage() {
     ? { minor: filterPlacementItems(rawItems, dict, 'middle'), general: filterPlacementItems(rawItems, dict, 'general') }
     : { minor: [], general: [] }
 
+  // 그 칸에서 지금 열린 것 — 발행 수 실측이 있는 자산만, 많은 순 세 가지.
+  //   그 칸이 0이면 바로 위 첫 공급 칸을 「V1 글」처럼 칸을 밝혀 보인다(start-open.ts).
+  const openBy = openForRungs(
+    (curriculum?.rungs ?? []).map((r) => ({
+      level: r.level,
+      items: r.supply ? SUPPLY_ASSETS.map((a) => ({ label: ASSET_LABEL[a], count: r.supply![a].published })) : null,
+    })),
+  )
   const rungs: StartRung[] = (curriculum?.rungs ?? []).map((r) => ({
     level: r.level,
     name: r.cardName ?? r.capability,
-    // 그 칸에서 지금 열린 것 — 발행 수 실측이 있는 자산만, 많은 순 세 가지
-    open: r.supply
-      ? SUPPLY_ASSETS.map((a) => ({ label: ASSET_LABEL[a], count: r.supply![a].published }))
-          .filter((x) => x.count > 0)
-          .sort((a, b) => b.count - a.count)
-          .slice(0, 3)
-      : null,
+    open: openBy.get(r.level) ?? null,
   }))
 
   return (

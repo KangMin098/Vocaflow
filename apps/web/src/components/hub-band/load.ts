@@ -23,6 +23,8 @@ import {
 import { fetchShellBand } from '@/lib/learner/shell-band-query'
 import { createClient } from '@/lib/supabase/server'
 
+import { loadLineText } from './line-text'
+
 export interface HubBook {
   id: string
   title: string
@@ -86,7 +88,12 @@ export async function loadHubBand(): Promise<HubBandData> {
       band,
       diagnosed,
       vLevel,
-      kidsBookHref: band === 'preschool' && book ? `/library/books/${book.id}` : null,
+      kidsBookHref:
+        band !== 'preschool'
+          ? null
+          : book
+            ? `/library/books/${book.id}`
+            : ((await loadLineText(db, 'preschool'))?.href ?? null),
     })
 
     let ladder: HubBandData['ladder'] = null

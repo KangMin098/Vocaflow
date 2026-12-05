@@ -6,6 +6,7 @@
 
 import type { SupabaseClient } from '@supabase/supabase-js'
 
+import { bandById } from '@/lib/curriculum/bands'
 import { AUDIENCE_BANDS, type AudienceBand } from '@/lib/learner/audience'
 import { isOnShelf, type AgeBand } from '@/lib/learner/band-shelf'
 
@@ -41,13 +42,36 @@ export function shelveForBand<T>(
   audience: AudienceBand | null,
   items: readonly T[],
   ageOf: (item: T) => unknown,
+  levelOf?: (item: T) => unknown,
 ): Array<T & { shelf_hidden?: boolean }> {
   if (!audience) return items.slice() as Array<T & { shelf_hidden?: boolean }>
+  const ceiling = levelOf ? childLevelCeiling(audience) : null
   const out: Array<T & { shelf_hidden?: boolean }> = []
   for (const item of items) {
     const age = asAgeBand(ageOf(item))
     if (!isOnShelf(audience, age, 'search')) continue
-    out.push(isOnShelf(audience, age, 'default') ? (item as T & { shelf_hidden?: boolean }) : { ...item, shelf_hidden: true })
+    const tooHard = ceiling !== null && levelOf !== undefined && isAboveCeiling(levelOf(item), ceiling)
+    out.push(
+      isOnShelf(audience, age, 'default') && !tooHard
+        ? (item as T & { shelf_hidden?: boolean })
+        : { ...item, shelf_hidden: true },
+    )
   }
   return out
+}
+
+/**
+ * 어린이 구간(미취학·초등)의 기본 서가 칸 상한 — 구간 범위의 위 끝(`bands.ts`).
+ * 연령대가 all 이어도 V8 희곡 같은 자료는 미취학 서가에 맞지 않는다(6막 1차 결함 #3).
+ * 다른 구간은 칸으로 거르지 않는다(null).
+ */
+export function childLevelCeiling(audience: AudienceBand): number | null {
+  if (audience !== 'preschool' && audience !== 'elementary') return null
+  return bandById(audience)?.max ?? null
+}
+
+/** 칸을 모르는 자료(null)는 어린이 기본 서가에 올리지 않는다 — 미판정 연령대와 같은 규칙. */
+function isAboveCeiling(level: unknown, ceiling: number): boolean {
+  const n = typeof level === 'string' ? Number(level) : level
+  return !(typeof n === 'number' && Number.isFinite(n)) || n > ceiling
 }

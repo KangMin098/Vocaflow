@@ -79,7 +79,7 @@ export default async function LibraryScriptsPage({
           client
             .from('library_articles')
             .select(
-              'id, title, author, source, source_url, cefr_level, word_count, reading_minutes, category_tags, published_at, article_v_level, register, audio_url, adapted_from_id, shelf_age:age_band',
+              'id, title, author, source, source_url, cefr_level, word_count, reading_minutes, category_tags, published_at, article_v_level, register, audio_url, adapted_from_id, readable_from_v, shelf_age:age_band',
             ),
         )
           .order('published_at', { ascending: false, nullsFirst: false })
@@ -88,7 +88,12 @@ export default async function LibraryScriptsPage({
     );
     // 구간 서가(지시함 ⑩-2) — 이 화면에는 검색이 없으므로 기본 서가에서 빠지는 글(shelf_hidden)도 뺀다.
     audience = await readLearnerAudienceBand(client)
-    articles =shelveForBand(audience, articles, (a) => (a as PublishedArticle & { shelf_age?: unknown }).shelf_age).filter((a) => !a.shelf_hidden)
+    articles = shelveForBand(
+      audience,
+      articles,
+      (a) => (a as PublishedArticle & { shelf_age?: unknown }).shelf_age,
+      (a) => (a as PublishedArticle & { readable_from_v?: unknown }).readable_from_v,
+    ).filter((a) => !a.shelf_hidden)
   } catch {
     // 실패를 빈 목록으로 뭉개지 않는다 — 화면이 「아직 없어요」 대신 「못 불러왔어요」를 말한다.
     loadError = true;

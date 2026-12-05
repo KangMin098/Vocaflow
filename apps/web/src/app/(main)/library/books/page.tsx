@@ -124,7 +124,8 @@ export default async function LibraryBooksPage({
       '도서 카탈로그',
     );
     // 구간 서가 — 검색에서도 안 열릴 책은 빼고, 기본 목록에서만 빠질 책(고등·일반의 kids)은 shelf_hidden 으로 넘긴다.
-    books = shelveForBand(audienceBand, books, (b) => b.shelf_age);
+    // 어린이 구간은 칸 상한도 건다 — 연령대 all 인 V8 희곡이 미취학 서가에 오르지 않게(6막 1차 결함 #3).
+    books = shelveForBand(audienceBand, books, (b) => b.shelf_age, (b) => b.readable_from_v);
   } catch {
     // 실패를 빈 목록으로 뭉개지 않는다 — 화면이 「아직 없어요」 대신 「못 불러왔어요」를 말한다.
     catalogFailed = true;
@@ -336,7 +337,14 @@ export default async function LibraryBooksPage({
   //   히어로 route 분기: 등록 → /text/[textId]/comic · 미등록 → 도서 상세(등록 흐름)
   //   커버는 실제로 그려지는 히어로 N개만 (커버 1장 = 전권 payload — lib/comic/catalog.ts 주석 참조)
   const comicCatalog = await fetchComicCatalog(client, { coverLimit: HERO_N });
-  const comicHeroes: ComicHeroItem[] = comicCatalog.slice(0, HERO_N).map((c) => {
+  // 히어로도 구간 서가를 따른다 — 서가에서 빠진(또는 기본 목록에서 숨긴) 책은 히어로에 올리지 않는다.
+  const heroAllowed = audienceBand
+    ? new Set(books.filter((b) => !(b as { shelf_hidden?: boolean }).shelf_hidden).map((b) => b.id))
+    : null;
+  const comicHeroes: ComicHeroItem[] = comicCatalog
+    .filter((c) => heroAllowed === null || heroAllowed.has(c.bookId))
+    .slice(0, HERO_N)
+    .map((c) => {
     const e = enrollmentByBook.get(c.bookId);
     return {
       bookId: c.bookId,
@@ -477,7 +485,7 @@ export default async function LibraryBooksPage({
         ) : (
           <BooksExplorer
             books={books}
-            showcase={reviewedBookShowcase(books.map(book => book.id), illustrationMetadataByBook)}
+            showcase={reviewedBookShowcase(books.filter(book => !(book as { shelf_hidden?: boolean }).shelf_hidden).map(book => book.id), illustrationMetadataByBook)}
             userVLevel={userVLevel}
             userDiagnosed={userDiagnosed}
             userMastery={userMastery}
