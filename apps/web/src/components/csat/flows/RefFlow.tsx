@@ -27,8 +27,8 @@ export function RefFlow({ kind, cta, onEnd, onSkip, full = false, cut, words, bo
   cta: { label: string; href: string }
   /** 마지막 장면에 닿았을 때 한 번 */
   onEnd?: () => void
-  /** 「건너뛰기」 — 없으면 단추를 그리지 않는다 */
-  onSkip?: () => void
+  /** 「건너뛰기」 — 없으면 단추를 그리지 않는다. 인자는 누른 때의 장면 번호(자막 「n / N」의 n · 못 읽었으면 0) — 받지 않는 호출은 그대로 */
+  onSkip?: (scene: number) => void
   full?: boolean
   /** 본문 폭 · 위 탭 줄 아래 상자 안에 가둔다(원본 #wrap 의 fixed 가 화면 전체를 덮지 않게) — 학습지도 첫 진입 필름 */
   boxed?: boolean
@@ -49,6 +49,8 @@ export function RefFlow({ kind, cta, onEnd, onSkip, full = false, cut, words, bo
   const [ended, setEnded] = useState(false)
   const endRef = useRef(onEnd)
   endRef.current = onEnd
+  /** 지금 장면 번호 — 자막이 바뀔 때 읽는다(건너뛰기에 넘김) */
+  const sceneRef = useRef(0)
 
   useEffect(() => {
     const el = host.current
@@ -102,6 +104,7 @@ export function RefFlow({ kind, cta, onEnd, onSkip, full = false, cut, words, bo
     const mo = new MutationObserver(() => {
       const m = /(\d+)\s*\/\s*(\d+)/.exec(cap?.textContent ?? '')
       const last = !!m && m[1] === m[2]
+      sceneRef.current = m ? Number(m[1]) || 0 : sceneRef.current
       setEnded(last)
       if (last) endRef.current?.()
     })
@@ -123,7 +126,7 @@ export function RefFlow({ kind, cta, onEnd, onSkip, full = false, cut, words, bo
       <div ref={host} className={s.host} tabIndex={-1} />
       <span className={s.example}>예시로 보여 드려요</span>
       <div className={s.acts}>
-        {onSkip && !ended ? <button type="button" className={s.skip} onClick={onSkip} data-testid={`flow-${kind}-skip`}>건너뛰기</button> : null}
+        {onSkip && !ended ? <button type="button" className={s.skip} onClick={() => onSkip(sceneRef.current)} data-testid={`flow-${kind}-skip`}>건너뛰기</button> : null}
         {ended ? <Link href={cta.href} className={s.cta} data-testid={`flow-${kind}-cta`}>{cta.label}</Link> : null}
       </div>
     </div>

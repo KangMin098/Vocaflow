@@ -73,8 +73,8 @@ export function FlowGate({ kind, cta, bandless = false, cut, words, remember = t
   useEffect(() => () => { if (timer.current !== null) window.clearTimeout(timer.current) }, [])
   const keep = () => { if (remember) fold(kind) }
   if (state === 'band') return bandless ? null : <FlowBand kind={kind} words={words} />
-  // 학습지도 새 화면의 첫 진입 영상만 잰다 — 장면 번호는 RefFlow 가 넘기지 않아 끝까지 = 마지막 · 건너뜀 = 0
-  const film = (how: 'ended' | 'skipped') => { if (kind === 'map' && words === 'v2') track({ name: 'csat_guide_film', props: { how, scene: how === 'ended' ? 8 : 0 } }) }
+  // 학습지도 새 화면의 첫 진입 영상만 잰다 — 끝까지 = 8 · 건너뜀 = 누른 때의 장면 번호(RefFlow onSkip 인자 · 못 읽었으면 0)
+  const film = (how: 'ended' | 'skipped', at = 0) => { if (kind === 'map' && words === 'v2') track({ name: 'csat_guide_film', props: { how, scene: how === 'ended' ? 8 : Math.max(0, Math.min(99, Math.round(at))) } }) }
   const onEnd = () => {
     film('ended')
     keep()
@@ -83,7 +83,7 @@ export function FlowGate({ kind, cta, bandless = false, cut, words, remember = t
   }
   return (
     <div style={{ marginBottom: 16 }}>
-      <RefFlow kind={kind} cut={cut} boxed={cut === 'first'} words={words} cta={cta ?? FLOW_CTA[kind]} onEnd={onEnd} onSkip={() => { film('skipped'); keep(); setState('band') }} />
+      <RefFlow kind={kind} cut={cut} boxed={cut === 'first'} words={words} cta={cta ?? FLOW_CTA[kind]} onEnd={onEnd} onSkip={(at) => { film('skipped', at); keep(); setState('band') }} />
     </div>
   )
 }
