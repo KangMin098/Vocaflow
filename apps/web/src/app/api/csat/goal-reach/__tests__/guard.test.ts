@@ -31,6 +31,7 @@ vi.mock('@/lib/csat/map/v5/check-server', () => ({
   startCheck: spy('startCheck', {}), submitCheck: spy('submitCheck', {}), skipCheck: spy('skipCheck', {}),
 }))
 
+const get = (q = '') => new Request(`http://localhost/api/csat/goal-reach${q}`)
 const post = (body: unknown) => new Request('http://localhost/api/csat/goal-reach', { method: 'POST', body: JSON.stringify(body) })
 const SWITCH = 'CSAT_MAP_ENGINE'
 
@@ -44,7 +45,7 @@ describe('goal-reach API 의 문', () => {
     deps.ctx = { db: {}, userId: 'u-1' } // 로그인한 학습자여도 같다
     for (const value of [undefined, 'v4', 'V5', '1']) {
       if (value === undefined) delete process.env[SWITCH]; else process.env[SWITCH] = value
-      for (const res of [await GET(), await POST(post({ action: 'plan' })), await POST(post({ action: 'check_start', tool: 'vocab_check' }))]) {
+      for (const res of [await GET(get()),await POST(post({ action: 'plan' })), await POST(post({ action: 'check_start', tool: 'vocab_check' }))]) {
         expect(res.status, String(value)).toBe(404)
         expect(await res.json()).toEqual({ error: '지금은 쓸 수 없는 화면이에요' })
       }
@@ -58,7 +59,8 @@ describe('goal-reach API 의 문', () => {
     const { GET, POST } = await import('../route')
     for (const status of [401, 503]) {
       deps.ctx = NextResponse.json({ error: 'x' }, { status })
-      expect((await GET()).status).toBe(status)
+      expect((await GET(get())).status).toBe(status)
+      expect((await GET(get('?asOf=2026-06-04T00:00:00Z'))).status).toBe(status)
       expect((await POST(post({ action: 'plan', userId: 'someone-else' }))).status).toBe(status)
       expect((await POST(post({ action: 'check_submit' }))).status).toBe(status)
     }
@@ -69,7 +71,7 @@ describe('goal-reach API 의 문', () => {
     process.env[SWITCH] = 'v5'
     const { GET, POST } = await import('../route')
     deps.ctx = { db: {}, userId: 'session-user' }
-    expect((await GET()).status).toBe(200)
+    expect((await GET(get())).status).toBe(200)
     expect((await POST(post({ action: 'plan', userId: 'someone-else', user_id: 'someone-else' }))).status).toBe(200)
     expect((await POST(post({ action: 'keep_plan', userId: 'someone-else' }))).status).toBe(200)
     expect(deps.reads.length).toBeGreaterThanOrEqual(4)

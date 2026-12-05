@@ -15,6 +15,8 @@ import { GUIDE_CUE_EVENT, GuideSceneV2, l3Of } from './GuideSceneV2'
 import { GuideLecturePlayer } from '../../lecture/GuideLecturePlayer'
 import { lectureL3, lectureL7 } from '@/lib/csat/lecture/guide-scripts'
 import { openSheetInput } from './sheetEntry'
+import { PastRoundButtons, pastSays, usePastRoad } from './PastRoads'
+import { reachSays } from './reach-says'
 import { GoalFlow } from '../flow/GoalFlow'
 import { useNavV3 } from '../../nav/CsatNav'
 import { goalFlowDataOf } from '../flow/flow-data'
@@ -34,6 +36,8 @@ export function GoalEvidencePathV2({view,goal,bank,sheets=[],onBook}:{view:GoalR
   const m=goalEvidenceOf(view,goal,bank,sheets,selected)
   const flow=useMemo(()=>goalFlowDataOf(view,goal,bank,sheets),[view,goal,bank,sheets])
   const [why,setWhy]=useState(false)
+  // 지나온 길 — 회차 단추로 그 회차까지의 길(서버가 같은 계산을 그 시각으로 다시 부른 값)
+  const pastRoad=usePastRoad()
   const inputHref=view.stage==='need_goal'?'#goal-h':'#rec-h'
   const target=m.targetCell
   const open=()=>{if(target){if(m.route==='next')setSelected(target);onBook(target)}}
@@ -53,11 +57,14 @@ export function GoalEvidencePathV2({view,goal,bank,sheets=[],onBook}:{view:GoalR
     const l3=l3v?{lecture:lectureL3(l3v.values),present:l3v.present}:null
     return <section className={s.board} data-testid="goal-evidence-path" data-route={m.route} data-layout="today" aria-labelledby="evidence-path-h">
       {head}
+      {navV3&&<PastRoundButtons sheets={sheets} past={pastRoad.past} loading={pastRoad.loading} failed={pastRoad.failed} onPick={(at,i)=>{void pastRoad.pick(at,i)}}/>}
       <div className={s.todayStep} data-testid="today-step" data-key={step.key} data-lecture-target="goal:next"><p>{plainText(step.says)}</p><a className={s.primary} href={step.href} data-testid="today-step-go">{step.cta}</a></div>
       {/* L3 링크는 길 상자 오른쪽 위 — 길의 「먼저」 표시 가까이(검수 묶음6 ⑤). 계획 문장 옆에 두면 무엇을 묻는지 흐려진다 */}
       {l3&&<div className="flex justify-end -mb-2" data-testid="lecture-l3-corner"><GuideLecturePlayer lecture={l3.lecture} present={l3.present} onCue={(c)=>window.dispatchEvent(new CustomEvent(GUIDE_CUE_EVENT,{detail:`${c.target.kind}:${c.target.id}`}))} testid="lecture-l3"/></div>}
-      {flow&&!navV3?<GoalFlow data={flow} evidenceOpen={why} onEvidence={()=>setWhy(v=>!v)} onOpenLesson={flow.book?()=>onBook(flow.cells[flow.first].id as CellId):undefined}/>:<GuideSceneV2 view={view} goal={goal} bank={bank} sheets={sheets} onBook={onBook} onSelect={setSelected}/>}
-      {m.road.gate.total?<p className={s.boundary} data-testid="evidence-destination" data-lecture-target={l7?'goal:dest':undefined}>{goal?.targetGrade?`${goal.targetGrade}등급 `:''}도달 조건 · <span title="도달을 확인할 때 꼭 보는 자리예요" aria-label="도달을 확인할 때 꼭 보는 자리">◆</span> 자리 <span data-testid="evidence-gate">{m.road.gate.stable}/{m.road.gate.total}</span> · 시험 등급 {view.reached.scoreMet===true?'충족':'아직'}{l7&&<> · <button type="button" className="min-h-[44px] underline underline-offset-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)]" onClick={()=>openSheetInput()} data-testid="dest-next-sheet">다음 시험 결과 넣기</button> <GuideLecturePlayer lecture={l7} present={['goal:dest']} testid="lecture-l7"/></>}</p>:<p className={s.boundary} data-testid="evidence-gate-none">도달 조건은 목표 등급을 정하면 보여요.</p>}
+      {flow&&!navV3?<GoalFlow data={flow} evidenceOpen={why} onEvidence={()=>setWhy(v=>!v)} onOpenLesson={flow.book?()=>onBook(flow.cells[flow.first].id as CellId):undefined}/>
+        :pastRoad.past?<div data-testid="past-road" data-at={pastRoad.past.at}><p className="m-0 text-[13px] text-[var(--t2)] break-keep" aria-live="polite">{pastSays(pastRoad.past,sheets)}</p><GuideSceneV2 key={pastRoad.past.at} view={pastRoad.past.view} goal={goal} bank={null} sheets={pastRoad.past.sheets} onBook={()=>{}} onSelect={()=>{}}/></div>
+        :<GuideSceneV2 view={view} goal={goal} bank={bank} sheets={sheets} onBook={onBook} onSelect={setSelected}/>}
+      {m.road.gate.total?<p className={s.boundary} data-testid="evidence-destination" data-lecture-target={l7?'goal:dest':undefined}>{goal?.targetGrade?`${goal.targetGrade}등급 `:''}도달 조건 · <span title="도달을 확인할 때 꼭 보는 자리예요" aria-label="도달을 확인할 때 꼭 보는 자리">◆</span> 자리 <span data-testid="evidence-gate">{m.road.gate.stable}/{m.road.gate.total}</span> · 시험 등급 {view.reached.scoreMet===true?'충족':'아직'}{(()=>{const rs=reachSays(view,m.road.gate,goal?.targetGrade??null);return rs?<span className="block break-keep" data-testid="reach-says">{rs}</span>:null})()}{l7&&<> · <button type="button" className="min-h-[44px] underline underline-offset-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)]" onClick={()=>openSheetInput()} data-testid="dest-next-sheet">다음 시험 결과 넣기</button> <GuideLecturePlayer lecture={l7} present={['goal:dest']} testid="lecture-l7"/></>}</p>:<p className={s.boundary} data-testid="evidence-gate-none">도달 조건은 목표 등급을 정하면 보여요.</p>}
     </section>
   }
   return <section className={s.board} data-testid="goal-evidence-path" data-route={m.route} aria-labelledby="evidence-path-h">

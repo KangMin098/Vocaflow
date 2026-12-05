@@ -3,6 +3,7 @@
 // 목표 도달 관리(v5) — 학습자 본인의 화면 한 벌과 쓰기. 엔진 스위치(CSAT_MAP_ENGINE=v5)가 켜져 있을 때만 연다(아니면 404).
 // **학습지도는 결과 입력만 받는다(설계서 §0-보)** — 문항을 내는 동작은 없다.
 //   GET  → { view }
+//   GET ?asOf=<내 응답지의 본 시각> → { view, sheets } 그 시각의 길(같은 계산을 그 시각으로 · 읽기만)
 //   POST { action: 'record_meta', sessionId, scope?: full|reading, takenTime?, reportRawScore?, reportGrade?, solvedThrough?, marksAsked, seenBefore?: number[] }
 //   POST { action: 'score_record', clientKey, examLabel, takenAt, takenTime?, total?, listening?, reading?, grade? }
 //   POST { action: 'plan', clientKey, choices: [{ cell, method?, itemsPerWeek?, included?, priority? }], dailyBasics }
@@ -50,8 +51,28 @@ const needSession = async () => { const db = await bankClient(); if (!db) throw 
 
 const off = () => NextResponse.json({ error: '지금은 쓸 수 없는 화면이에요' }, { status: 404 })
 
-export async function GET() {
+/**
+ * 지나온 길(?asOf=<그 응답지의 본 시각>) — 같은 화면 한 벌 계산(loadGoalReachView)을 그 시각으로 부른 것뿐이다(새 계산 없음 · 읽기만).
+ * 그 시각에 있던 응답지의 시각만 받는다. 목표 · 계획은 지금 것 그대로라 길(자리 · 안정 · 「먼저」)만 화면에 쓴다.
+ */
+async function pastView(asOfRaw: string) {
+  const ctx = await learnerContext()
+  if (ctx instanceof NextResponse) return ctx
+  const t = Date.parse(asOfRaw)
+  const now = goalNow()
+  if (!Number.isFinite(t) || t > now.getTime()) return NextResponse.json({ error: '시각이 맞지 않아요' }, { status: 400 })
+  const { view, data } = await loadGoalReachView(ctx.db, ctx.userId, new Date(t))
+  const own = (data.records ?? []).some((r) => r.kind === 'exam' && Date.parse(r.takenAt) === t)
+  if (!own) return NextResponse.json({ error: '내 응답지의 시각이 아니에요' }, { status: 400 })
+  let sheets: ReturnType<typeof evidenceSheetsOf> = []
+  try { sheets = evidenceSheetsOf(data.records ?? [], view) } catch { /* 길만 그린다 */ }
+  return NextResponse.json({ view, sheets }, { headers: { 'cache-control': 'no-store' } })
+}
+
+export async function GET(req: Request) {
   if (!isV5()) return off()
+  const asOf = new URL(req.url).searchParams.get('asOf')
+  if (asOf) { try { return await pastView(asOf) } catch (e) { return failure(e) } }
   const ctx = await learnerContext()
   if (ctx instanceof NextResponse) return ctx
   try {
