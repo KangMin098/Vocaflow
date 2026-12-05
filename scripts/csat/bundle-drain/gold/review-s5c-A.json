@@ -1,0 +1,230 @@
+{
+  "2015#34": {
+    "fact_errors": [],
+    "leaks": [],
+    "missing_devices": [],
+    "content": 70,
+    "delivery": 17,
+    "verdict": "PASS",
+    "notes": "두 칸 조건을 따로 세우고 sentence:2·4 인용이 정확. 후렴은 answer 끝 takeaway 로 대체."
+  },
+  "2017#42": {
+    "fact_errors": [],
+    "leaks": [],
+    "missing_devices": [],
+    "content": 72,
+    "delivery": 17,
+    "verdict": "PASS",
+    "notes": "(A) usually 한정어를 살림. 수치(5초→4초)로 (B) 판정 정확. 오답 다섯 조각 모두 속말→출제자→이름 순서."
+  },
+  "2018#42": {
+    "fact_errors": [],
+    "leaks": [],
+    "missing_devices": [],
+    "content": 66,
+    "delivery": 16,
+    "verdict": "PASS",
+    "notes": "lures.2.long 「가까우면 곧바로 아는 직관이죠. 직관은 문제 쪽이야」는 지문에 없는 추론을 단정한다(사실 오류까지는 아님, 감점). 정답 근거 objectivity 대응은 정확."
+  },
+  "2026#18": {
+    "fact_errors": [],
+    "leaks": [],
+    "missing_devices": [],
+    "content": 74,
+    "delivery": 18,
+    "verdict": "PASS",
+    "notes": "이미 한 일/시키는 일 기준이 선명. 누적·정확하게 얘기합시다·출제자·제발 1회 모두 규격 안."
+  },
+  "2026#42": {
+    "fact_errors": [],
+    "leaks": [],
+    "missing_devices": [
+      "lures.1~4.long 되묻기 부족(긴 판 3~5회 기준)",
+      "출제자 부르기가 trap 조각 밖 별도 조각에만 있음"
+    ],
+    "content": 68,
+    "delivery": 15,
+    "verdict": "PASS",
+    "notes": "사실은 정확. 오답 긴 판(1~4)의 trap 조각 되묻기가 0~1회라 3~5회에 못 미치고, 출제자 부르기가 끝의 덧붙인 조각에만 있다."
+  },
+  "2026#44": {
+    "fact_errors": [],
+    "leaks": [],
+    "missing_devices": [],
+    "content": 72,
+    "delivery": 17,
+    "verdict": "PASS",
+    "notes": "행동의 주인 기준이 일관. sentence:23/24·7·16·25·32 인용 위치 정확. 같은 지문 43·45 정답 누설 없음."
+  },
+  "2026#43": {
+    "fact_errors": [],
+    "leaks": [],
+    "missing_devices": [],
+    "content": 72,
+    "delivery": 17,
+    "verdict": "PASS",
+    "notes": "(A) 약속→(D)→(C)→(B) 고리 셋이 sentence:9·33·11로 정확. '끝맺는 단락은 대개 맨 뒤' 한정어 유지. 44 정답(사서) 누설 없음."
+  },
+  "2026#28": {
+    "fact_errors": [],
+    "leaks": [],
+    "missing_devices": [],
+    "content": 70,
+    "delivery": 17,
+    "verdict": "PASS",
+    "notes": "표 항목 맞대기 정확(실버 50%, 골드 4판·무료, not transferable). transform 이 오답 판정을 미리 일부 말하지만 정답 칸 근거 누설은 아님."
+  },
+  "2026#45": {
+    "fact_errors": [],
+    "leaks": [],
+    "missing_devices": [],
+    "content": 72,
+    "delivery": 17,
+    "verdict": "PASS",
+    "notes": "'처음부터' 성분 하나를 immediately/reluctantly 로 정확히 가름. open 의 '선지는 사건 순서로 나오기도' 는 43번 배열 정답을 말하지 않아 전이 누설로 보지 않음."
+  },
+  "2026#23": {
+    "fact_errors": [],
+    "leaks": [],
+    "missing_devices": [],
+    "content": 70,
+    "delivery": 17,
+    "verdict": "PASS",
+    "notes": "transform 은 it seems·Unless 조건을 살림. lures.1.long 끝 '필자는 속도보다 빈도를 먼저 봐야 한다고 판단할 뿐'은 시간표 조건을 생략한 요약(감점, 오류 판정까지는 아님)."
+  },
+  "2026#24": {
+    "fact_errors": [],
+    "leaks": [],
+    "missing_devices": [],
+    "content": 70,
+    "delivery": 16,
+    "verdict": "PASS",
+    "notes": "'잃을 수 있다'·'생길 수도 있는 이익' 한정어 유지. open 이 'However 가 나오며 방향이 틀어져요'로 전환 위치를 미리 짚어 근거 탐색을 일부 대신함(경미, 누설로는 보지 않음)."
+  },
+  "2026#41": {
+    "fact_errors": [],
+    "leaks": [],
+    "missing_devices": [],
+    "content": 70,
+    "delivery": 17,
+    "verdict": "PASS",
+    "notes": "끊긴 증거↔시각 자료 두 축 정확. 42번 정답(e) 누설 없음. lures.4 '17세기 무렵' 표현은 무해."
+  },
+  "2026#19": {
+    "fact_errors": [],
+    "leaks": [],
+    "missing_devices": [],
+    "content": 70,
+    "delivery": 17,
+    "verdict": "PASS",
+    "notes": "Suddenly 전환점 앞뒤 감정 모으기 정확. 오답마다 자리(앞/뒤) 기준으로 끊음."
+  },
+  "2026#34": {
+    "fact_errors": [],
+    "leaks": [],
+    "missing_devices": [],
+    "content": 68,
+    "delivery": 16,
+    "verdict": "PASS",
+    "notes": "부정 cannot be 처리와 sentence 인용 정확. open 예시 '안 좋았다곤 못 하겠다 = 좋았다'는 논리상 부정확한 일상 비유(감점), '틀을 먼저 볼지는 선택' 은 채움에 가까움."
+  },
+  "2026#20": {
+    "fact_errors": [
+      "transform evidence/sentence:1: 'largely been ignored' 의 한정어 largely 탈락 — '작사가는 무시당했대요'로 단정"
+    ],
+    "leaks": [],
+    "missing_devices": [],
+    "content": 66,
+    "delivery": 16,
+    "verdict": "FAIL",
+    "notes": "transform sentence:1 '작사가는 무시당했대요'가 지문 'largely been ignored'의 한정어 largely 를 뺌. 나머지 판정은 정확."
+  },
+  "2026#22": {
+    "fact_errors": [],
+    "leaks": [],
+    "missing_devices": [],
+    "content": 74,
+    "delivery": 18,
+    "verdict": "PASS",
+    "notes": "'요구될 수도 있다 vs 선지 단정'까지 짚는 등 한정어 관리 우수. 누적(균형 하나·둘·셋)·제발 1회 규격 안."
+  },
+  "2026#21": {
+    "fact_errors": [],
+    "leaks": [],
+    "missing_devices": [],
+    "content": 72,
+    "delivery": 17,
+    "verdict": "PASS",
+    "notes": "'늘렸다가 아니라 규모와 단위를 바꿨다', '완화가 아니라 안 지킨다' 로 한정어 살림. 비유 걷기 기준 명확."
+  },
+  "2026#38": {
+    "fact_errors": [],
+    "leaks": [],
+    "missing_devices": [],
+    "content": 72,
+    "delivery": 17,
+    "verdict": "PASS",
+    "notes": "앞 고리(대학 사례 서사)·뒤 고리(정체성) 정확, most likely→'가능성' 유지. 오답 자리(①~④) 위치 서술 모두 맞음."
+  },
+  "2026#35": {
+    "fact_errors": [
+      "lures.5.long trap/sentence:6: 화면 타깃 ⑤(But…)인 채 '이 문장의 단기 양보'라고 함 — 단기 양보는 ③(In the short term) 문장, 인용 위치 오류"
+    ],
+    "leaks": [],
+    "missing_devices": [],
+    "content": 70,
+    "delivery": 17,
+    "verdict": "FAIL",
+    "notes": "판정 자체는 정확하나 lures.5.long trap(sentence:6, 화면은 ⑤)에서 '이 문장의 단기 양보'라 해 ③의 내용을 ⑤를 가리키며 말함(to 표시 없음)."
+  },
+  "2026#40": {
+    "fact_errors": [],
+    "leaks": [],
+    "missing_devices": [],
+    "content": 72,
+    "delivery": 17,
+    "verdict": "PASS",
+    "notes": "However 뒤집기·'엄청난 규모는 아니어도 많은 관객' 한정어 유지. (A)(B) 칸별 방향 맞대기 정확."
+  },
+  "M1809#30": {
+    "fact_errors": [],
+    "leaks": [],
+    "missing_devices": [],
+    "content": 70,
+    "delivery": 17,
+    "verdict": "PASS",
+    "notes": "밑줄 범위(① 명사구, ④ 소유격 한 낱말) 처리 정확. 가정법 조건절 주어로 ⑤=Louise 확정."
+  },
+  "M2609#29": {
+    "fact_errors": [],
+    "leaks": [],
+    "missing_devices": [
+      "answer 에서 고친 형태(in which) 미제시"
+    ],
+    "content": 68,
+    "delivery": 16,
+    "verdict": "PASS",
+    "notes": "빈자리 세기 기준 정확. answer 조각 '전치사를 앞세운 관계사 / 가 맞죠'가 문자열 경계에서 조사가 떨어져 들리고 in which 형태를 끝내 말하지 않음(전달 감점)."
+  },
+  "M2609#36": {
+    "fact_errors": [],
+    "leaks": [],
+    "missing_devices": [
+      "open 학습자 1인칭 속말 「」 없음",
+      "open 오해 깨기 약함"
+    ],
+    "content": 68,
+    "delivery": 16,
+    "verdict": "PASS",
+    "notes": "(C)-(A)-(B) 고리·인용 정확. open 이 질문만 하고 「」 속말과 오해 깨기가 약함('눈은 잘 갔어요')."
+  },
+  "M2609#30": {
+    "fact_errors": [],
+    "leaks": [],
+    "missing_devices": [],
+    "content": 68,
+    "delivery": 16,
+    "verdict": "PASS",
+    "notes": "사다리·대조 값 판정 정확, presumed→'추정' 유지. lures.1.long '근데 이 글도 그럴까? 근데 이 글의 사다리에서도…' 같은 말 반복은 채움. '흙길'·'함부로 손대지 않죠'는 지문 밖 덧붙임(경미)."
+  }
+}
