@@ -27,6 +27,12 @@ import { redirect } from 'next/navigation'
 import { IdentityUnavailable } from '@/components/csat/diagnosis/IdentityUnavailable'
 import type { NeedId } from '@/components/csat/home/CsatRail'
 import { HomeLanding } from '@/components/csat/home/HomeLanding'
+import type { GoalTodayStep } from '@/components/csat/home/GoalEntry'
+import { isV5 } from '@/lib/csat/map/v5/engine'
+import { bankClient, loadBankViewSafe } from '@/lib/csat/map/v5/bank-server'
+import { goalNow, loadGoalReachView } from '@/lib/csat/map/v5/server'
+import { nextStepOf } from '@/lib/csat/map/v5/next-step'
+import { plainText } from '@/lib/csat/map/v5/plain-words'
 import { ChangesPanel } from '@/components/csat/home/ChangesPanel'
 import { TodayPanel } from '@/components/csat/home/TodayPanel'
 import { RecheckPanel } from '@/components/csat/home/RecheckPanel'
@@ -168,6 +174,19 @@ async function MapHome({ from, item, restore }: { from?: string; item?: string; 
       console.error('[csat-home entry]', e)
     }
   }
+  // 06 D14 — 새 학습지도 화면(엔진 v5 · 화면 V2)이 켜져 있으면 「오늘」에 학습지도의 다음 한 줄(next-step.ts 그대로). 못 읽으면 줄을 싣지 않는다
+  let goalToday: GoalTodayStep | null = null
+  if (isV5() && process.env.CSAT_MAP_SCREEN_V2 === '1') {
+    try {
+      const bankDb = await bankClient()
+      const { view, data } = await loadGoalReachView(admin, userId, goalNow(), undefined, undefined, bankDb)
+      const bank = view.stage === 'ready' ? await loadBankViewSafe(bankDb, data.basis.current ?? 'kice3', view) : null
+      const step = nextStepOf(view, bank?.week ?? null)
+      goalToday = { key: step.key, says: plainText(step.says), cta: step.cta, href: step.href }
+    } catch (e) {
+      console.error('[csat-home goal today]', e)
+    }
+  }
   const mapSlot = mapData && (map === 'ok' || map === 'withheld') ? <MapScreen data={mapData} view="core" base="/csat/diagnosis" restore={restore} workspaceFirst /> : null
-  return <HomeLanding exams={exams} map={map} mapSlot={mapSlot} focusKind={focusKind} returned={returned} restore={restore} progress={progress} todaySlot={today || recheck || entry ? <>{entry}{recheck}{today ? <><TodayPanel today={today} /><ChangesPanel changes={mapData?.v4?.changes ?? null} reassess={today.status === 'ok' ? today.reassess : null} hasRecord={(mapData?.v4?.sessions.length ?? 0) > 0} /></> : null}</> : null} todayCount={today?.status === 'ok' ? (today.starter ? today.starter.items.length : today.rows.length) : 0} />
+  return <HomeLanding goalToday={goalToday} exams={exams} map={map} mapSlot={mapSlot} focusKind={focusKind} returned={returned} restore={restore} progress={progress} todaySlot={today || recheck || entry ? <>{entry}{recheck}{today ? <><TodayPanel today={today} /><ChangesPanel changes={mapData?.v4?.changes ?? null} reassess={today.status === 'ok' ? today.reassess : null} hasRecord={(mapData?.v4?.sessions.length ?? 0) > 0} /></> : null}</> : null} todayCount={today?.status === 'ok' ? (today.starter ? today.starter.items.length : today.rows.length) : 0} />
 }

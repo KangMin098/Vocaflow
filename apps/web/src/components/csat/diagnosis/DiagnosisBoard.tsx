@@ -16,7 +16,7 @@ import { itemDxHref } from '@/lib/csat/diagnosis/item-link'
 import s from './board.module.css'
 import { Bars, Donut, Radar, Sparkline, seriesColor } from './charts'
 import { RecordsList } from './RecordsList'
-import { GoalEntryMapNote } from '@/components/csat/home/GoalEntry'
+import { GoalEntryMapNote, PracticeName } from '@/components/csat/home/GoalEntry'
 
 export type BoardTab = 'overview' | 'records' | 'map'
 /** 화면 기능 — 학습 지도는 학습자 화면에만 있다(Admin 학습자 보기에는 없다) */
@@ -80,7 +80,7 @@ export function BoardFrame({
           {TABS.filter(({ key }) => key !== 'map' || features.map).map(({ key, label, Icon }) => (
             <Link key={key} href={key === 'overview' ? base : `${base}?tab=${key}`} className={s.tab} aria-current={tab === key ? 'page' : undefined}>
               <Icon size={15} strokeWidth={1.8} aria-hidden="true" />
-              {label}
+              {key === 'map' ? <PracticeName fallback={label} /> : label}
               {counts?.[key] ? <span className={s.tabCount}>{counts[key]}</span> : null}
             </Link>
           ))}

@@ -25,7 +25,7 @@ import { mapReturnQuery, type MapReturnCtx } from '@/lib/csat/map-return'
 import { MapPreparing } from '../diagnosis/map/MapPreparing'
 import styles from '../space/space.module.css'
 import { ContinueCard } from './ContinueCard'
-import { GoalEntryMapNote } from './GoalEntry'
+import { GoalEntryMapNote, GoalEntryToday, usePracticeName, type GoalTodayStep } from './GoalEntry'
 import { CsatRail } from './CsatRail'
 import home from './home.module.css'
 import l from './home-landing.module.css'
@@ -48,7 +48,10 @@ export function HomeLanding({
   returned,
   restore = null,
   progress = null,
+  goalToday = null,
 }: {
+  /** 학습지도(목표까지)의 다음 한 줄 — 스위치가 켜졌을 때만 서버가 넘긴다(06 D14) */
+  goalToday?: GoalTodayStep | null
   exams: { exam_id: string; label: string; items: number }[]
   map: MapLoadState
   /** Compatibility for older render fixtures; raw map inputs are never serialized here. */
@@ -67,6 +70,7 @@ export function HomeLanding({
   progress?: MapProgress | null
 }) {
   const router = useRouter()
+  const mapName = usePracticeName('학습 지도')
   const returnTask = restore?.task ?? null
   const rec = useCsatRecord()
   // T-0456 — 서버 사본을 못 읽었다(reason=server_unavailable). 기기 기록이 비어 있어도 「기록 없음 · 처음 시작」이 아니라 「못 읽음」이다.
@@ -276,10 +280,12 @@ export function HomeLanding({
           </section>
 
           <div id={!todaySlot ? 'csat-today' : undefined}><ExploreEntry /></div>
+          {/* 오늘 — 학습지도의 다음 한 줄(스위치가 켜졌을 때만) */}
+          <GoalEntryToday step={goalToday} />
           {todaySlot}
 
-          {/* ② 핵심 학습 지도 */}
-          <section className={l.map} aria-label="학습 지도" data-testid="home-map" data-map={map}>
+          {/* ② 핵심 학습 지도(새 학습지도 화면이 켜지면 「연습 기록」) */}
+          <section className={l.map} aria-label={mapName} data-testid="home-map" data-map={map}>
             {/* 두 지도를 둘 다 둔다(SWITCH_PLAN §5 #2 ㉠) — 스위치가 켜졌을 때만 어느 지도가 무엇인지 한 줄 + 「목표까지」(S45) */}
             <GoalEntryMapNote />
             {(map === 'ok' || map === 'withheld') && mapSlot ? (
