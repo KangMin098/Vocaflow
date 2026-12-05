@@ -198,7 +198,7 @@ function EvidenceLine({ box, at, deps }: { box: RefObject<HTMLDivElement>; at: n
     return () => { delete mark.dataset.linkTag; delete card.dataset.linkTag }
   }, [box, at, deps])
   return (
-    <svg aria-hidden="true" className="pointer-events-none absolute inset-0 h-full w-full overflow-visible" data-testid="staged-link" data-at={at} data-drawn={line ? 'true' : 'false'} data-tagged={tagged ? 'true' : 'false'}>
+    <svg aria-hidden="true" className="pointer-events-none absolute inset-0 z-10 h-full w-full overflow-visible" data-testid="staged-link" data-at={at} data-drawn={line ? 'true' : 'false'} data-tagged={tagged ? 'true' : 'false'}>
       {line && (reduce
         ? <path d={line.d} fill="none" stroke="var(--t1)" strokeWidth={1.5} />
         : <motion.path d={line.d} fill="none" stroke="var(--t1)" strokeWidth={1.5} initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.3, ease: 'easeOut' }} />)}
