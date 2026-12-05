@@ -1,0 +1,337 @@
+{
+  "id": "summary-02",
+  "version": 1,
+  "typeId": "R-SUMMARY",
+  "title": "요약문 — 칸마다 원문 말을 다른 꼴로 옮긴다",
+  "items": [
+    {
+      "id": "2025#40",
+      "role": "study",
+      "analysisVersion": 5
+    },
+    {
+      "id": "M2609#40",
+      "role": "study",
+      "analysisVersion": 5
+    },
+    {
+      "id": "M2509#40",
+      "role": "transfer",
+      "analysisVersion": 5,
+      "src": "M2609#40"
+    }
+  ],
+  "selection": "두 공부 문항 모두 요약문 칸마다 대응하는 원문 말이 있고, 정답은 그 말을 품사나 꼴만 바꿔 옮긴 낱말이다. 2025#40 은 공정을 꾸미는 말을 명사로 바꾼 칸과 통념에 대한 필자의 태도를 동사로 옮긴 칸이고, M2609#40 은 후속작에 다시 나온다는 말과 여러 작가를 거친 큰 변화가 각 칸으로 간다. 앞 글은 한 칸만 맞는 선지가 (B) 쪽 방향을 뒤집었고, 뒤 글은 같은 조건(단일 작가와 여러 작가)을 갈라 읽어야 (B) 가 정해진다. 전이 M2509#40 도 원문의 개수 제한 표현이 형용사 한 낱말로 옮겨지는지 묻는다.",
+  "task": {
+    "prompt": "이 유형이 재는 관계는 무엇일까요?",
+    "options": [
+      "칸마다 대응하는 원문 말을 찾아, 꼴이 바뀌어도 뜻과 방향이 그대로 옮겨진 낱말을 고른다",
+      "지문에 여러 번 나온 낱말이 그대로 들어간 선지를 고른다",
+      "(A) 칸 하나만 원문에 대 보고 맞는 선지를 바로 고른다"
+    ],
+    "accept": 0,
+    "why": "요약문은 원문 말을 그대로 쓰지 않고 품사나 꼴을 바꿔 옮깁니다. 칸마다 대응하는 원문 말을 찾아 뜻과 방향이 같은지 보고, 두 칸이 모두 맞는 짝 하나를 고릅니다."
+  },
+  "scene": {
+    "ask": "칸의 원문 말",
+    "past": "원문 말",
+    "twist": "바뀐 꼴 · 뒤집힌 방향"
+  },
+  "roleLabels": {
+    "claim": "결론",
+    "support": "뒷받침",
+    "concession": "양보",
+    "summary": "요약문",
+    "background": "도입"
+  },
+  "itemNotes": {
+    "2025#40": {
+      "roles": [
+        "claim",
+        "support",
+        "support",
+        "support",
+        "concession",
+        "concession",
+        "summary"
+      ],
+      "evidence": [
+        1
+      ],
+      "support": [
+        0,
+        2
+      ],
+      "lureSpots": {
+        "2": [
+          4
+        ],
+        "3": [
+          0
+        ],
+        "4": [
+          0
+        ],
+        "5": [
+          1
+        ]
+      },
+      "lureHow": {
+        "2": "예측 가능성은 (A) 로 그럴듯하지만, (B) 를 통념을 받쳐 준다로 뒤집었다",
+        "3": "관리 가능성은 (A) 로 그럴듯하지만, (B) 를 통념을 키운다로 뒤집었다",
+        "4": "값싸다는 말은 지문에 없고, (B) 뒤집다는 통념을 완전히 엎는다로 지나치게 셌다",
+        "5": "쉽게 구한다는 성질은 지문에 없는 상식에서 왔다"
+      },
+      "frame": "(A) 합성 공정의 성질 · (B) 통념에 대한 태도",
+      "pairs": {
+        "answer": [
+          {
+            "from": "in a precisely controlled fashion",
+            "to": "controllability",
+            "k": "(A)"
+          },
+          {
+            "from": "this is not always the case",
+            "to": "challenge",
+            "k": "(B)"
+          }
+        ],
+        "lures": {
+          "2": [
+            {
+              "from": "this is not always the case",
+              "to": "support",
+              "k": "(B)",
+              "kind": "방향 뒤집힘",
+              "keep": "predictability"
+            }
+          ],
+          "3": [
+            {
+              "from": "this is not always the case",
+              "to": "intensify",
+              "k": "(B)",
+              "kind": "방향 뒤집힘",
+              "keep": "manageability"
+            }
+          ],
+          "4": [
+            {
+              "from": "this is not always the case",
+              "to": "reverse",
+              "k": "(B)",
+              "kind": "정도 키움",
+              "keep": "통념"
+            }
+          ],
+          "5": [
+            {
+              "from": "precisely controlled",
+              "to": "accessibility",
+              "k": "(A)",
+              "kind": "지문에 없는 성질",
+              "keep": "합성 성분"
+            }
+          ]
+        }
+      },
+      "cue": "합성 성분은 정밀하게 통제된 방식으로 만들어진다고 하니, 공정의 성질은 통제 가능성이다"
+    },
+    "M2609#40": {
+      "frame": "(A) 다시 등장하는가 · (B) 여러 손을 거치면 얼마나 바뀌는가",
+      "roles": [
+        "background",
+        "background",
+        "claim",
+        "support",
+        "support",
+        "claim",
+        "support",
+        "claim",
+        "summary"
+      ],
+      "evidence": [
+        7
+      ],
+      "support": [
+        2
+      ],
+      "lureSpots": {
+        "1": [
+          2
+        ],
+        "2": [
+          5
+        ],
+        "3": [
+          2
+        ],
+        "5": [
+          6
+        ]
+      },
+      "lureHow": {
+        "1": "(A) 다시 나타나다는 맞지만, (B) 단순화는 지문에 없는 한쪽 방향으로 좁혔다",
+        "2": "(B) 퇴화는 나빠진다는 가치 판단인데, 지문은 바뀌는 정도만 말한다",
+        "3": "(A) 희미해지다를 넣으면 문학 소설 인물이 거의 사라지지 않는다가 되어 지문과 거꾸로다",
+        "5": "(A) 사라지다도 방향이 거꾸로고, (B) 화석화는 크게 바뀐다는 말과 반대다"
+      },
+      "pairs": {
+        "answer": [
+          {
+            "from": "reappear in subsequent works",
+            "to": "(A) feature",
+            "k": "A"
+          },
+          {
+            "from": "may change considerably",
+            "to": "(B) transformation",
+            "k": "B"
+          }
+        ],
+        "lures": {
+          "1": [
+            {
+              "from": "may change considerably",
+              "to": "(B) simplification",
+              "k": "B",
+              "kind": "방향 좁힘",
+              "keep": "(A) 다시 등장"
+            }
+          ],
+          "2": [
+            {
+              "from": "change in various ways",
+              "to": "(B) degradation",
+              "k": "B",
+              "kind": "정도 → 가치 판단",
+              "keep": "변화"
+            }
+          ],
+          "3": [
+            {
+              "from": "less common for characters",
+              "to": "(A) fade",
+              "k": "A",
+              "kind": "드묾 → 거의 안 사라짐",
+              "keep": "(B) 변화"
+            }
+          ],
+          "5": [
+            {
+              "from": "core traits may change little",
+              "to": "(B) fossilization",
+              "k": "B",
+              "kind": "크게 바뀜 → 굳음",
+              "keep": "단독 작가"
+            }
+          ]
+        }
+      },
+      "cue": "여러 손을 거쳐 수십 년 이어진 인물은 크게 바뀔 수 있다는 말이 요약문 (B)를 정한다"
+    },
+    "M2509#40": {
+      "roles": [
+        "background",
+        "claim",
+        "support",
+        "support",
+        "support",
+        "claim",
+        "support",
+        "support",
+        "support",
+        "summary"
+      ],
+      "evidence": [
+        5
+      ],
+      "support": [
+        1,
+        6
+      ],
+      "frame": "동물: 소리 하나 = 메시지 하나 / 사람: 정해진 소리 → 무한한 메시지",
+      "cue": "동물은 one call for one message 이고, 사람은 restricted number of sounds 로 끝없는 말을 만든다",
+      "typeScene": {
+        "kind": "blank2",
+        "slots": [
+          {
+            "label": "(A)",
+            "cond": "울음 하나가 메시지 하나를 나타낸다",
+            "keep": [
+              1,
+              2,
+              4
+            ]
+          },
+          {
+            "label": "(B)",
+            "cond": "서른에서 마흔 개, 개수가 정해진 소리",
+            "keep": [
+              1,
+              3
+            ]
+          }
+        ],
+        "pairs": [
+          {
+            "n": 1,
+            "a": "represents",
+            "b": "finite"
+          },
+          {
+            "n": 2,
+            "a": "symbolizes",
+            "b": "universal"
+          },
+          {
+            "n": 3,
+            "a": "distorts",
+            "b": "fixed"
+          },
+          {
+            "n": 4,
+            "a": "expresses",
+            "b": "novel"
+          },
+          {
+            "n": 5,
+            "a": "records",
+            "b": "complex"
+          }
+        ]
+      }
+    }
+  },
+  "contrast": {
+    "same": [
+      "두 글 모두 요약문 칸마다 대응하는 원문 말이 있었고, 정답은 그 말의 뜻을 꼴만 바꿔 옮겼다",
+      "두 글 모두 한 칸만 맞는 선지가 깔려 있어, 남은 칸을 원문에 다시 대야 하나만 남았다",
+      "오답은 한 칸의 방향을 뒤집거나 지문에 없는 성질을 넣었다"
+    ],
+    "different": [
+      "한 글은 공정을 꾸미는 말을 성질 명사로, 필자가 통념을 반박하는 태도를 동사로 옮겼다",
+      "다른 글은 후속작에 다시 나온다는 말이 (A) 로, 여러 작가를 거친 큰 변화가 (B) 로 갔다",
+      "한 글의 덫은 (B) 를 통념을 받쳐 주는 쪽으로 뒤집은 선지였고, 다른 글의 덫은 단일 작가 경우의 「거의 안 바뀜」을 (B) 에 끌어온 선지였다"
+    ],
+    "marks": [
+      {
+        "item": "2025#40",
+        "at": 1,
+        "note": "공정의 성질 — 정밀한 통제"
+      },
+      {
+        "item": "M2609#40",
+        "at": 7,
+        "note": "여러 작가를 거친 큰 변화"
+      }
+    ]
+  },
+  "criterion": {
+    "rule": "요약문 칸마다 대응하는 원문 말을 찾는다. 정답은 그 말을 품사나 꼴만 바꿔 옮기고, 뜻과 방향(늘어남 · 줄어듦, 지지 · 반박)은 그대로 둔다.",
+    "condition": "요약문 칸 앞뒤 말(무엇의 성질인지, 누구에 대한 태도인지)이 칸의 자리를 정하고, 그 자리에 대응하는 원문 말이 지문에 있을 때",
+    "shortcut": "한 칸을 원문에 대어 선지를 좁히고, 남은 칸을 반드시 원문에 다시 대 본다",
+    "breaks": "같은 글 안에 조건이 다른 두 경우(단일 작가 · 여러 작가)가 나와 반대 방향의 말이 함께 있을 때, 필자가 통념을 한 발 물러서 반박해 정도가 다를 때",
+    "fallback": "요약문 칸 앞뒤 말로 칸의 조건을 먼저 적고, 같은 조건을 말하는 원문 문장만 골라 칸과 맞댄다. 조건이 다른 문장의 말은 칸에 넣지 않는다"
+  }
+}
