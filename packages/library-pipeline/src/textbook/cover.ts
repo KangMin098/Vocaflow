@@ -244,7 +244,8 @@ function depthMark(
   const maxH = Math.max(minH + 2, height * 0.127)
   const bars: string[] = []
   for (let i = 0; i < n; i += 1) {
-    const h = minH + ((maxH - minH) * i) / (n - 1)
+    // 한 권짜리 시리즈(n=1)는 0/0 = NaN 이 SVG 에 찍혔다 — 그 한 칸은 가장 높은 막대다.
+    const h = n > 1 ? minH + ((maxH - minH) * i) / (n - 1) : maxH
     const on = !spec.pending && i + 1 === spec.step
     bars.push(
       `<rect x="${(x + i * (barW + gap)).toFixed(1)}" y="${(baseY - h).toFixed(1)}" ` +
