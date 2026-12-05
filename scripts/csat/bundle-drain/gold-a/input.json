@@ -1,0 +1,788 @@
+{
+  "name": "../bundle-drain/gold-a",
+  "items": [
+    {
+      "id": "2026#23",
+      "type_id": "R-TOPIC",
+      "gold": false,
+      "bind": {
+        "analysis_id": "3d94219c-bfdb-4184-9744-609aeb726c97",
+        "version": 5,
+        "passage_sha": "472357902f97"
+      },
+      "takeaway": {
+        "core": "필자가 거듭 돌아오는 말이 주제.",
+        "method": "선지는 대상 · 관점 · 범위를 다 맞댄다."
+      },
+      "stem": "다음 글의 주제로 가장 적절한 것은?",
+      "sentences": [
+        {
+          "k": 0,
+          "text": "Emphasizing speed over frequency can make sense in contexts where everyone is expected to plan around the timetable, including peak-only commute services and very long trips with low demand."
+        },
+        {
+          "k": 1,
+          "text": "In all other contexts, though, it seems to be a common motorist’s error."
+        },
+        {
+          "k": 2,
+          "text": "Roads are there all the time, so their speed is the most important fact that distinguishes them."
+        },
+        {
+          "k": 3,
+          "text": "But transit is only there if it’s coming soon."
+        },
+        {
+          "k": 4,
+          "text": "If you have a car, you can use a road whenever you want and experience its speed."
+        },
+        {
+          "k": 5,
+          "text": "But transit has to exist when you need it (span), and it needs to be coming soon (frequency)."
+        },
+        {
+          "k": 6,
+          "text": "Otherwise, waiting time will wipe out any time savings from a faster service."
+        },
+        {
+          "k": 7,
+          "text": "Unless you’re comfortable planning your life around a particular scheduled trip, speed is worthless without frequency, so a transit map that screams about speed and whispers about frequency may simply be planting confusion."
+        }
+      ],
+      "choices": [
+        "consequences of adjusting frequency of transit",
+        "significance of designing an accurate transit map",
+        "importance of valuing frequency in public transportation",
+        "impact of creating high-speed public transportation systems",
+        "methods to improve speed and frequency of commute services"
+      ],
+      "answer": 3,
+      "locus": {
+        "sentence_index": [
+          2,
+          9
+        ],
+        "quote": "speed is worthless without frequency, so a transit map that screams about speed and whispers about frequency may simply be planting confusion",
+        "reasoning": "worthless without 이 speed 를 frequency 에 종속시켜 우열을 한 방향으로 못박는다. 앞의 In all other contexts, though, it seems to be a common motorist's error 가 speed 우선을 오류로 이미 규정했으므로, 이 문장은 그 오류의 반대편(빈도 중시)을 글의 명제로 확정한다"
+      },
+      "design_intent": "speed 와 frequency 두 낱말이 거의 같은 횟수로 반복되게 지문을 짜 놓고, 마지막 문장에서만 둘의 우열을 못박았다. 낱말 빈도로 주제를 고르는 학습자는 speed 쪽 선지로, 마지막 절의 소재(transit map)를 무겁게 본 학습자는 지도 쪽 선지로 갈리게 설계돼 있다",
+      "choice_analysis": [
+        {
+          "n": 1,
+          "trap": "어휘 함정",
+          "verdict": "distractor",
+          "lure_quote": "it needs to be coming soon (frequency)",
+          "why_tempting": "정답의 핵심어 frequency 가 그대로 들어 있어 낱말만 대조하면 가장 가까워 보인다",
+          "how_to_reject": "빈도를 조정했을 때의 결과를 말하는 문장이 지문에 없다. frequency 가 나오는 자리는 6번째 문장(it needs to be coming soon)과 마지막 문장뿐이고 둘 다 조정이 아니라 가치의 문제다"
+        },
+        {
+          "n": 2,
+          "trap": "범위 과소",
+          "verdict": "distractor",
+          "lure_quote": "a transit map that screams about speed and whispers about frequency",
+          "why_tempting": "마지막 절에 transit map 이 실제로 나오고 planting confusion 이라는 부정 평가까지 붙어 있어 지도 설계가 논점처럼 보인다",
+          "how_to_reject": "지도는 마지막 문장의 so 뒤에 딸린 귀결 예시다. 3~7번째 문장은 지도를 한 번도 언급하지 않고 도로와 대중교통의 이용 방식만 비교한다"
+        },
+        {
+          "n": 3,
+          "verdict": "correct",
+          "why_correct": "근거 문장의 'speed is worthless without frequency' 에서 frequency 가 speed 의 가치를 좌우하는 필수 조건 자리에 서고, 선지의 importance of valuing frequency 가 그 자리를 그대로 옮긴 것이다. 대상어도 4번째 문장 'But transit is only there if' 이하의 transit 이 선지의 public transportation 과 같다. speed 는 2번째 문장에서 a common motorist's error 로 격하돼 주어 자리를 잃으므로 선지 앞머리에 남을 수 없다."
+        },
+        {
+          "n": 4,
+          "trap": "반대 진술",
+          "verdict": "distractor",
+          "why_tempting": "speed 가 지문에서 가장 자주 반복되고 a faster service 라는 표현도 있어 고속화가 소재로 보인다",
+          "how_to_reject": "2번째 문장이 속도 우선을 a common motorist's error 라 부르고 7번째 문장이 waiting time will wipe out any time savings from a faster service 라고 못박는다. 고속화의 효과는 지문이 부정하는 쪽이다"
+        },
+        {
+          "n": 5,
+          "trap": "무관",
+          "verdict": "distractor",
+          "lure_quote": "including peak-only commute services",
+          "why_tempting": "speed 와 frequency 를 둘 다 담아 어느 쪽도 놓치지 않은 것처럼 보이고, commute services 도 1번째 문장에 있다",
+          "how_to_reject": "지문에 방법·수단을 제시하는 문장이 하나도 없다(명령문·should·by -ing 형 처방 없음). commute services 는 1번째 문장에서 speed 우선이 통하는 예외 사례로만 나온다"
+        }
+      ]
+    },
+    {
+      "id": "2026#24",
+      "type_id": "R-TITLE",
+      "gold": false,
+      "bind": {
+        "analysis_id": "a9964383-c037-49f5-bf0b-a198d03b4eb7",
+        "version": 4,
+        "passage_sha": "89d41ece47d5"
+      },
+      "takeaway": {
+        "core": "제목은 필자가 거듭 돌아오는 말을 줄인 것.",
+        "method": "비유 제목은 풀어서 주장과 맞댄다."
+      },
+      "stem": "다음 글의 제목으로 가장 적절한 것은?",
+      "sentences": [
+        {
+          "k": 0,
+          "text": "The economic benefit of culturtainment makes it attractive to politicians and policy makers alike."
+        },
+        {
+          "k": 1,
+          "text": "A potential increase in inbound visitor numbers coupled with their demand for related goods and services (travel, accommodation, retail) is an incentive for those within governments and authorities to work with cultural groups in order to develop celebrations and commemorations into larger and more high-profile events."
+        },
+        {
+          "k": 2,
+          "text": "However, such commercialization risks culturtainment becoming homogeneous and losing its original ‘message’ that could lead to a dilution of audiences."
+        },
+        {
+          "k": 3,
+          "text": "This could also lead to smaller non-commercial independent events being set up that would only serve to divide audiences further."
+        },
+        {
+          "k": 4,
+          "text": "This is something that planners and stakeholders will need to balance against potential financial gain."
+        },
+        {
+          "k": 5,
+          "text": "Changing political, social and religious landscapes will lead to the emergence of new cultures, and with them new culturtainment experiences."
+        },
+        {
+          "k": 6,
+          "text": "Overall this is a healthy growth sector of the entertainment industry, but one that by its very nature is delicate in the face of exploitation."
+        }
+      ],
+      "choices": [
+        "The Commercialization of Culture and Its Unexpected Benefits",
+        "Cash or Soul? When Culture Couples with Entertainment",
+        "Culturtainment: An Ambition of Entertainment to Be a Culture",
+        "New Cultures! The Poisonous Fruit of Culturtainment",
+        "Why Balanced Investments Matter in the Entertainment Industry"
+      ],
+      "answer": 2,
+      "locus": {
+        "sentence_index": [
+          3,
+          5
+        ],
+        "quote": "This is something that planners and stakeholders will need to balance against potential financial gain.",
+        "reasoning": "balance against potential financial gain 이 이 글의 결론 형식을 지정한다 — 이익 서술도 위험 서술도 결론이 아니라 저울의 양쪽이라는 뜻이다. 앞의 However 문장이 저울의 한쪽(원래 메시지의 상실)을, 이 문장이 다른 쪽(재정적 이득)을 이름 붙이므로 제목은 둘을 마주 세운 것이어야 하고 한쪽을 단정한 제목은 이 문장을 설명할 수 없다."
+      },
+      "design_intent": "앞 두 문장은 상업적 이익만, However 이후 세 문장은 위험만 말하도록 갈라 놓고 마지막 문장에서 healthy growth sector 와 delicate 를 다시 붙였다. 어느 한쪽 구간에서 읽기를 멈춘 학습자가 이익 쪽 제목과 해악 쪽 제목으로 갈라지도록 설계돼 있다.",
+      "choice_analysis": [
+        {
+          "n": 1,
+          "trap": "부분 사실",
+          "verdict": "distractor",
+          "why_tempting": "첫 두 문장이 경제적 이익과 방문객 증가만 말하므로 거기서 판단을 끝내면 정확한 요약처럼 보인다.",
+          "how_to_reject": "세 번째 문장 However, such commercialization risks culturtainment becoming homogeneous 부터 방향이 꺾인다. 또 Unexpected(예상 밖)에 해당하는 표현이 지문에 없다 — 이익은 첫 문장부터 예상된 것으로 서술된다."
+        },
+        {
+          "n": 2,
+          "verdict": "correct",
+          "why_correct": "Cash 가 economic benefit·financial gain 에, Soul 이 original 'message' 에 대응하고, or 와 물음표가 balance 라는 결론 형식을 그대로 옮긴다."
+        },
+        {
+          "n": 3,
+          "trap": "주체 역전",
+          "verdict": "distractor",
+          "why_tempting": "culturtainment 라는 낯선 합성어가 반복되어 그 말의 정체를 정의하는 제목처럼 보이고, 오락과 문화라는 두 낱말이 실제로 지문에 다 있다.",
+          "how_to_reject": "첫 문장 The economic benefit of culturtainment makes it attractive to politicians and policy makers 와 두 번째 문장의 governments and authorities 가 움직이는 주체를 정부·정책 담당자로 못 박는다. 오락이 문화가 되려 한다는 서술은 지문에 없다."
+        },
+        {
+          "n": 4,
+          "trap": "인과 역전",
+          "verdict": "distractor",
+          "why_tempting": "뒷부분의 new cultures 와 마지막 문장의 exploitation 을 이으면 culturtainment 가 새 문화를 낳고 그 열매가 해롭다는 그림이 만들어진다.",
+          "how_to_reject": "Changing political, social and religious landscapes will lead to the emergence of new cultures, and with them new culturtainment experiences 는 새 문화가 먼저이고 culturtainment 가 뒤따른다고 말한다. 선지는 이 순서를 뒤집었다."
+        },
+        {
+          "n": 5,
+          "trap": "어휘 함정",
+          "verdict": "distractor",
+          "why_tempting": "정답 근거 문장의 balance 가 선지의 Balanced 로 그대로 옮겨져 있어 낱말만 대조하면 일치한다.",
+          "how_to_reject": "지문의 balance 는 상업화의 위험을 재정적 이득에 견주어 재는 것이고, 목적어가 potential financial gain 이지 investments 가 아니다. 투자·투자 배분을 말하는 문장이 지문에 없다."
+        }
+      ]
+    },
+    {
+      "id": "2026#41",
+      "type_id": "X-TITLE",
+      "gold": false,
+      "bind": {
+        "analysis_id": "ca1fc781-df9c-42cb-8b3d-8afc342f4066",
+        "version": 4,
+        "passage_sha": "1326c1c67648"
+      },
+      "takeaway": {
+        "core": "제목은 필자가 거듭 돌아오는 말을 줄인 것.",
+        "method": "비유 제목은 풀어서 주장과 맞댄다."
+      },
+      "stem": "윗글의 제목으로 가장 적절한 것은?",
+      "sentences": [
+        {
+          "k": 0,
+          "text": "There is an obvious problem with the history of dress in all of its displays and that is, although textiles survive from early periods and cultures of recorded history, actual garments do not provide an uninterrupted flow of evidence across the same long time-span."
+        },
+        {
+          "k": 1,
+          "text": "Therefore, to give the study of dress equal significance to other areas such as architecture, painting, prints, drawings and sculpture, it was (a) inevitable that these other areas would provide much of the source material."
+        },
+        {
+          "k": 2,
+          "text": "The history of surviving dress really only starts in the 17th century, and like all artefacts described as fine or decorative art, is a highly visual subject."
+        },
+        {
+          "k": 3,
+          "text": "However, unlike most of the categories of collection and study that make up those areas, it is fluid rather than static."
+        },
+        {
+          "k": 4,
+          "text": "Garments should be seen in (b) movement on a human body, not frozen on a display figure."
+        },
+        {
+          "k": 5,
+          "text": "This is one of the many difficulties when curating collections of costume and also why some modern writers find costume collections physically and intellectually (c) lifeless."
+        },
+        {
+          "k": 6,
+          "text": "Fortunately, in the period after 1660, when more items of dress survive to enrich our understanding of the history of the subject, there are also many painted, printed, photographed and filmed sources of evidence of people in clothing, caught in movement."
+        },
+        {
+          "k": 7,
+          "text": "Often a variety of different types of illustrative examples will (d) provide evidence about how a garment was worn within the period in which it was made."
+        },
+        {
+          "k": 8,
+          "text": "Without the information contained in art in all of its forms, from drawing to sculpture, it is (e) unlikely that displays of historic dress would be awkward imitations of the intentions of their original makers and owners."
+        }
+      ],
+      "choices": [
+        "Dress as Visual Arts: Record What You Wear Now!",
+        "Visual Sources: Filling in the Gaps of Dress History",
+        "Why Do Collectors Want the Unknown Dresses of History?",
+        "Dress Culture: Searching for the Origin of Human Clothing",
+        "Seeing Is Believing! Importance of Illustration in Dress Design"
+      ],
+      "answer": 2,
+      "locus": {
+        "sentence_index": [
+          1,
+          7
+        ],
+        "quote": "there are also many painted, printed, photographed and filmed sources of evidence of people in clothing, caught in movement",
+        "reasoning": "첫 문장이 actual garments do not provide an uninterrupted flow of evidence 로 '끊긴 자리'를 세우고, 이 문장이 그 끊긴 자리를 무엇이 메우는지(그려지고 인쇄되고 촬영된 자료)를 지목한다. 곧 제목이 담아야 할 두 축은 시각 자료(무엇이)와 결손 보충(무엇을 한다)이다. 두 번째 문장의 these other areas would provide much of the source material 이 같은 말을 앞에서 한 번 더 해 두어, 이 대응이 우연한 예시가 아님을 확인해 준다."
+      },
+      "design_intent": "지문이 문제(의복이 안 남는다) → 해결(그림·판화·사진·영화가 자료가 된다)의 두 마디로만 되어 있는데, 문제 마디를 첫 문장에 길게 놓고 해결 마디를 Therefore 와 Fortunately 두 곳에 나눠 심었다. 앞 두 문장만 읽으면 '남지 않은 옷'이나 '의복의 기원'을 묻는 제목으로 가고, 마지막 문장은 42번이 요구하는 뒤집힌 낱말(unlikely) 때문에 그대로 읽으면 오히려 '미술 자료가 없어도 된다'로 읽히게 만들었다.",
+      "choice_analysis": [
+        {
+          "n": 1,
+          "trap": "무관",
+          "verdict": "distractor",
+          "why_tempting": "Visual 이라는 낱말이 지문의 highly visual subject 와 겹치고, 의복사 자료가 부족하다는 문제 제기 뒤에 '지금 기록해 두라'는 처방이 자연스러운 결론처럼 들린다.",
+          "how_to_reject": "지문 어디에도 독자에게 무엇을 하라고 요구하는 문장이 없다(명령문·2인칭이 한 번도 안 나온다). highly visual subject 는 세 번째 문장에서 복식사가 시각적 주제라는 분류를 말할 뿐 기록 행위를 권하지 않는다."
+        },
+        {
+          "n": 2,
+          "verdict": "correct",
+          "why_correct": "Visual Sources 가 일곱 번째 문장의 painted, printed, photographed and filmed sources 를, Filling in the Gaps 가 첫 문장의 do not provide an uninterrupted flow of evidence 를 각각 바꿔 말한 것이다. 두 축이 모두 지문 문장에 짝을 갖는 유일한 선지다."
+        },
+        {
+          "n": 3,
+          "trap": "지문 밖 상식",
+          "verdict": "distractor",
+          "why_tempting": "'수집가는 알려지지 않은 희귀품을 원한다'는 통념이 익숙하고, 지문에 collection·collections 가 두 번 나와 소재가 맞아 보인다.",
+          "how_to_reject": "collection 이 나오는 여섯 번째 문장은 curating collections of costume 의 어려움과 일부 저자가 그것을 lifeless 로 본다는 이야기이지, 수집가가 무엇을 원하는지에 대한 문장이 아니다. want·desire·seek 계열의 동사가 수집가를 주어로 쓰인 자리가 지문에 없다."
+        },
+        {
+          "n": 4,
+          "trap": "범위 과대",
+          "verdict": "distractor",
+          "why_tempting": "첫 문장이 early periods and cultures of recorded history 로 아주 먼 과거를 언급해, 글이 옷의 기원을 좇는 것처럼 읽힐 수 있다.",
+          "how_to_reject": "세 번째 문장 The history of surviving dress really only starts in the 17th century 와 일곱 번째 문장 in the period after 1660 이 다루는 시간대를 17세기 이후로 못박는다. 인류 의복의 기원을 찾는다는 서술이 들어설 자리가 없다."
+        },
+        {
+          "n": 5,
+          "trap": "어휘 함정",
+          "verdict": "distractor",
+          "why_tempting": "여덟 번째 문장의 illustrative examples 가 선지의 Illustration 과 글자 그대로 겹쳐, 지문 낱말을 가장 많이 담은 선지처럼 보인다.",
+          "how_to_reject": "그 문장은 illustrative examples 가 how a garment was worn 에 대한 evidence 를 준다고 말한다 — 곧 삽화는 '연구·전시의 증거'이지 '디자인의 수단'이 아니다. Design 이라는 낱말도, 옷을 새로 만드는 이야기도 지문에 없다."
+        }
+      ]
+    },
+    {
+      "id": "2026#19",
+      "type_id": "R-MOOD",
+      "gold": false,
+      "bind": {
+        "analysis_id": "827c2f06-ec2f-43f1-92e5-cfe4fbe76dbc",
+        "version": 4,
+        "passage_sha": "a233990548db"
+      },
+      "takeaway": {
+        "core": "사건이 바뀌는 지점에서 감정이 바뀐다.",
+        "method": "앞뒤 감정 표현을 따로 모아 맞댄다."
+      },
+      "stem": "다음 글에 드러난 Sophie의 심경 변화로 가장 적절한 것은?",
+      "sentences": [
+        {
+          "k": 0,
+          "text": "“Where could it be?”"
+        },
+        {
+          "k": 1,
+          "text": "Sophie asked herself."
+        },
+        {
+          "k": 2,
+          "text": "It had been more than ten years since she had last visited the area where she had grown up."
+        },
+        {
+          "k": 3,
+          "text": "The village had changed a lot over time."
+        },
+        {
+          "k": 4,
+          "text": "Uncertain, she awkwardly looked around at her surroundings."
+        },
+        {
+          "k": 5,
+          "text": "She walked the narrow streets of the village, unsure about which way to go."
+        },
+        {
+          "k": 6,
+          "text": "Suddenly, Sophie saw a familiar sight."
+        },
+        {
+          "k": 7,
+          "text": "“Yes, this must be it,” she thought."
+        },
+        {
+          "k": 8,
+          "text": "In front of her was a wall with flowers painted on it."
+        },
+        {
+          "k": 9,
+          "text": "Although the colors were now faded, the familiar shapes on the wall were the same ones she had painted with her father as a child."
+        },
+        {
+          "k": 10,
+          "text": "Sophie nodded, smiled brightly, and walked toward the gate."
+        },
+        {
+          "k": 11,
+          "text": "At last, she had finally found the house she had grown up in."
+        }
+      ],
+      "choices": [
+        "confused → pleased",
+        "confident → embarrassed",
+        "thrilled → anxious",
+        "relieved → nervous",
+        "bored → excited"
+      ],
+      "answer": 1,
+      "locus": {
+        "sentence_index": [
+          10,
+          11
+        ],
+        "quote": "Sophie nodded, smiled brightly, and walked toward the gate. At last, she had finally found the house she had grown up in.",
+        "reasoning": "‘nodded, smiled brightly’ 라는 조용한 긍정 반응과 ‘At last… finally found’ 가 뒤 심경을 pleased 로 확정한다. 앞 심경은 1문장의 물음 ‘Where could it be?’ 와 4~5문장의 ‘Uncertain’·‘unsure about which way to go’ 가 confused 로 고정하므로, 부호쌍은 -→+ 이고 그 안에서 강도가 들뜸(excited)이 아닌 것이 남는다."
+      },
+      "design_intent": "‘Uncertain, she awkwardly looked around’ 의 awkwardly 를 ‘창피함’ 으로, 전환 직후의 ‘Yes, this must be it’ 을 앞 심경의 확신으로 오독하도록 배치해, 심경 어구가 나온 **자리**(전환 앞인가 뒤인가)를 따지게 만든다.",
+      "choice_analysis": [
+        {
+          "n": 1,
+          "verdict": "correct",
+          "why_correct": "선지 ①의 앞 항 'confused' 는 1문장의 물음 '“Where could it be?”' 와 4문장 'Uncertain, she awkwardly looked around', 5문장 'unsure about which way to go' 가 준다. 전환점은 6문장 'Suddenly, Sophie saw a familiar sight' 이고, 뒤 항 'pleased' 는 10문장 'Sophie nodded, smiled brightly' 와 11문장 'At last, she had finally found the house' 가 준다. 'confused → pleased' 의 뒤 항이 excited 가 아니라 pleased 인 근거도 이 조용한 반응(고개 끄덕임·미소)이다."
+        },
+        {
+          "n": 2,
+          "trap": "어휘 함정",
+          "verdict": "distractor",
+          "lure_quote": "Uncertain, she awkwardly looked around at her surroundings",
+          "why_tempting": "7문장 ‘Yes, this must be it’ 의 단정하는 어투를 앞 심경의 확신으로 읽고, 4문장 ‘awkwardly’ 를 남 앞에서 창피한 어색함으로 읽는다.",
+          "how_to_reject": "awkwardly 는 같은 문장 첫머리의 ‘Uncertain’ 이 수식하는 어색함이고, ‘this must be it’ 은 6문장 ‘Suddenly’ 뒤 곧 전환 이후에 나온다. 심경 어구의 자리를 확인하면 둘 다 앞자리 근거가 될 수 없다."
+        },
+        {
+          "n": 3,
+          "trap": "반대 진술",
+          "verdict": "distractor",
+          "lure_quote": "Although the colors were now faded",
+          "why_tempting": "담벼락 그림을 알아본 장면이 인상적이어서 그 흥분을 앞에 놓고, 색이 바랜(faded) 벽을 뒤의 불안으로 읽으면 +→- 가 만들어진다.",
+          "how_to_reject": "1~5문장(‘Where could it be?’·‘Uncertain’·‘unsure’)이 글의 앞이고 10~11문장(‘smiled brightly’·‘At last’)이 끝이다. 순서를 바꾸지 않으면 성립하지 않는다."
+        },
+        {
+          "n": 4,
+          "trap": "부분 사실",
+          "verdict": "distractor",
+          "lure_quote": "At last, she had finally found the house",
+          "why_tempting": "‘At last, she had finally found’ 는 실제로 안도의 서술이라 relieved 라는 낱말 자체가 지문과 맞아떨어진다.",
+          "how_to_reject": "그 안도의 근거는 마지막 문장(11)에 있고 첫 문장은 ‘Where could it be?’ 라는 물음이다. 앞자리에 놓을 수 없으며, 뒤에 nervous 를 놓으면 10문장의 ‘smiled brightly’ 와 충돌한다."
+        },
+        {
+          "n": 5,
+          "trap": "강도 과장",
+          "verdict": "distractor",
+          "why_tempting": "부호쌍(-→+)이 정답과 같아 마지막까지 남고, 10년 만의 귀향이라는 소재가 ‘excited’ 를 그럴듯하게 만든다.",
+          "how_to_reject": "앞 — 5문장에서 그녀는 좁은 길을 돌아다니며 찾고 있어(‘walked the narrow streets… unsure about which way to go’) 지루함이 아니다. 뒤 — 반응이 ‘nodded, smiled brightly’ 로 조용해 들뜸(excited)보다 pleased 가 맞다."
+        }
+      ]
+    },
+    {
+      "id": "2018#42",
+      "type_id": "X-BLANK",
+      "gold": false,
+      "bind": {
+        "analysis_id": "a0af2d1d-517d-48bd-81a3-b9320add1215",
+        "version": 4,
+        "passage_sha": "1a05655e9675"
+      },
+      "takeaway": {
+        "core": "빈칸은 지문에 이미 있는 말을 다시 말한 자리.",
+        "method": "넣어 읽어 그 말과 같은 뜻인지 본다."
+      },
+      "stem": "윗글의 빈칸에 들어갈 말로 가장 적절한 것은?",
+      "sentences": [
+        {
+          "k": 0,
+          "text": "In one sense, every character you create will be yourself."
+        },
+        {
+          "k": 1,
+          "text": "You’ve never murdered, but your murderer’s rage will be drawn from memories of your own extreme anger."
+        },
+        {
+          "k": 2,
+          "text": "Your love scenes will contain hints of your own past kisses and sweet moments."
+        },
+        {
+          "k": 3,
+          "text": "That scene in which your octogenarian feels humiliated will draw on your experience of humiliation in the eighth grade, even though the circumstances are totally different and you’re not even consciously thinking about your middle-school years."
+        },
+        {
+          "k": 4,
+          "text": "Our characters’ emotions, after all, draw on our own emotions."
+        },
+        {
+          "k": 5,
+          "text": "Sometimes, however, you will want to use your life more directly in your fiction, dramatizing actual incidents."
+        },
+        {
+          "k": 6,
+          "text": "Charles Dickens used his desperate experience as a child laborer in Victorian England to write David Copperfield."
+        },
+        {
+          "k": 7,
+          "text": "Should you create a protagonist based directly on yourself?"
+        },
+        {
+          "k": 8,
+          "text": "The problem with this ─ and it is a very large problem ─ is that almost no one can view himself ______ on the page."
+        },
+        {
+          "k": 9,
+          "text": "As the writer, you’re too close to your own complicated makeup."
+        },
+        {
+          "k": 10,
+          "text": "It can thus be easier and more effective to use a situation or incident from your life but make it happen to a character who is not you."
+        },
+        {
+          "k": 11,
+          "text": "In fact, that’s what authors largely have done."
+        },
+        {
+          "k": 12,
+          "text": "You can still, of course, incorporate aspects of yourself: your love of Beethoven, your quick temper, your soccer injuries."
+        },
+        {
+          "k": 13,
+          "text": "But by applying your own experience to a different protagonist, you can take advantage of your insider knowledge of the situation, and yet gain an objectivity and control that the original intense situation, by definition, did not have."
+        }
+      ],
+      "choices": [
+        "objectively",
+        "intuitively",
+        "devotedly",
+        "emotionally",
+        "favorably"
+      ],
+      "answer": 1,
+      "locus": {
+        "sentence_index": [
+          10,
+          14
+        ],
+        "quote": "gain an objectivity and control that the original intense situation, by definition, did not have",
+        "reasoning": "빈칸 문장은 almost no one can view himself ___ 라는 부정문이라, 빈칸에는 작가가 자기 자신에 대해 확보하지 못하는 성질이 들어간다. 바로 다음 문장이 그 이유를 '너무 가깝다'로 대는데, 가깝다는 것만으로는 ④ emotionally 도 살아남는다. 판정을 끝내는 것은 마지막 문장이다 — 자기가 아닌 인물에게 경험을 옮기면 얻는 것이 objectivity 라고 이름을 대므로, 자기 자신에 대해 못 하는 것은 그 objectivity 의 부사형이다."
+      },
+      "design_intent": "잃는 것의 이름을 빈칸 근처에서는 '너무 가깝다'라는 상태로만 말하고, 정작 낱말(objectivity)은 지문 맨 끝 문장에 딱 한 번 놓아 두었다. 감정 소재(rage · anger · emotions · humiliated)가 앞 문단에 두껍게 깔려 있어, 뒤를 안 보고 낱말 겹침만으로 고르면 ④ emotionally 에서 멈추도록 설계돼 있다.",
+      "choice_analysis": [
+        {
+          "n": 1,
+          "verdict": "correct",
+          "why_correct": "마지막 문장의 objectivity 와 어근이 같고, 10문장의 too close(거리 없음)와 정확히 반대 방향이다. 빈칸에 넣으면 '거의 아무도 자기를 객관적으로 볼 수 없다 → 너무 가깝기 때문' 으로 이유절이 그대로 붙는다."
+        },
+        {
+          "n": 2,
+          "trap": "반대 진술",
+          "verdict": "distractor",
+          "lure_quote": "you’re not even consciously thinking about your middle-school years",
+          "why_tempting": "10문장의 '자기 내면에 너무 가깝다'를 '자기를 직관으로 안다'로 읽으면 자연스러워 보인다. 앞 문단이 기억에서 감정을 길어 올리는 과정을 그리므로 직관이 이 글의 편처럼 느껴진다.",
+          "how_to_reject": "빈칸 문장은 can 의 부정문이다. 10문장의 too close 는 직관을 막는 조건이 아니라 오히려 직관을 쉽게 만드는 조건이므로, '직관적으로 볼 수 없다'는 이유절과 앞뒤가 맞지 않는다."
+        },
+        {
+          "n": 3,
+          "trap": "무관",
+          "verdict": "distractor",
+          "why_tempting": "작가가 자기 인물에 애착을 갖는다는 일반적 인상과 맞고, 선지 중 유일하게 태도를 말한다.",
+          "how_to_reject": "헌신·애착을 가리키는 낱말이 지문에 한 번도 없다. 10문장은 '가깝다'를 문제로 말할 뿐 헌신의 많고 적음을 문제 삼지 않으며, 14문장이 얻는다고 말하는 것도 objectivity and control 이지 거리 두기의 반대가 아니다."
+        },
+        {
+          "n": 4,
+          "trap": "어휘 함정",
+          "verdict": "distractor",
+          "why_tempting": "5문장 Our characters' emotions, after all, draw on our own emotions 를 비롯해 rage · anger · humiliated 가 앞 문단에 깔려 있어, 지문에 있는 낱말이라는 이유로 안전해 보인다.",
+          "how_to_reject": "앞 문단의 emotions 는 '인물을 만들 때 쓰는 재료'를 설명하는 자리이지 빈칸이 있는 '자기를 주인공으로 세울 때의 결함'을 설명하는 자리가 아니다. 14문장이 결함의 반대편으로 objectivity and control 을 지목하므로, 빈칸의 결핍은 감정이 아니라 객관성이다."
+        },
+        {
+          "n": 5,
+          "trap": "지문 밖 상식",
+          "verdict": "distractor",
+          "why_tempting": "사람은 자기를 후하게 본다는 통념이 있어, '아무도 자기를 호의적으로 볼 수 없다'가 역설처럼 들리며 그럴듯해진다.",
+          "how_to_reject": "호의·미화를 가리키는 낱말이 지문에 없다. 10문장이 대는 이유는 too close to your own complicated makeup(복잡한 구성에 너무 가깝다)이지 자기를 좋게 본다는 이야기가 아니다."
+        }
+      ]
+    },
+    {
+      "id": "2015#34",
+      "type_id": "R-BLANK2",
+      "gold": false,
+      "bind": {
+        "analysis_id": "9329dbf6-e7df-4d16-89a2-a519d9c48675",
+        "version": 4,
+        "passage_sha": "d264d687cf06"
+      },
+      "takeaway": {
+        "core": "두 빈칸은 각자 다른 조건을 건다.",
+        "method": "두 칸이 다 맞는 쌍만 남긴다."
+      },
+      "stem": "다음 글의 빈칸 (A), (B)에 들어갈 말로 가장 적절한 것은?",
+      "sentences": [
+        {
+          "k": 0,
+          "text": "New media can be defined by four characteristics simultaneously: they are media at the turn of the 20th and 21st centuries which are both integrated and interactive and use digital code and hypertext as technical means."
+        },
+        {
+          "k": 1,
+          "text": "It follows that their most common alternative names are multimedia, interactive media and digital media."
+        },
+        {
+          "k": 2,
+          "text": "By using this definition, it is easy to identify media as old or new. ______(A) , traditional television is integrated as it contains images, sound and text, but it is not interactive or based on digital code."
+        },
+        {
+          "k": 3,
+          "text": "The plain old telephone was interactive, but not integrated as it only transmitted speech and sounds and it did not work with digital code."
+        },
+        {
+          "k": 4,
+          "text": "In contrast, the new medium of interactive television adds interactivity and digital code. ______(B) , the new generations of mobile or fixed telephony are fully digitalized and integrated as they add text, pictures or video and they are connected to the Internet."
+        },
+        {
+          "k": 5,
+          "text": "(A) (B)"
+        }
+      ],
+      "choices": [
+        "For example …… Additionally",
+        "Nevertheless …… In other words",
+        "Therefore …… Additionally",
+        "For example …… In other words",
+        "Nevertheless …… Consequently"
+      ],
+      "answer": 1,
+      "locus": {
+        "sentence_index": [
+          3,
+          6
+        ],
+        "quote": "By using this definition, it is easy to identify media as old or new.",
+        "reasoning": "이 문장의 대상은 media 전체이고 바로 뒤 빈칸 문장의 주어는 traditional television 이라는 개별 매체다. 게다가 그 문장은 새 명제를 세우지 않고 정의의 항목(integrated / interactive / digital code)을 하나씩 대입해 판정만 한다 — 일반 주장을 개별 대입으로 보이는 것이므로 (A)는 사례 표지 For example 이고 귀결 표지 Therefore 나 역접 Nevertheless 가 아니다. (B)는 앞 문장 'In contrast, the new medium of interactive television adds interactivity and digital code.' 의 주어(interactive television)와 빈칸 문장의 주어(the new generations of mobile or fixed telephony)가 다른 매체이고, 빈칸 문장이 앞 문장에 없던 정보(text, pictures or video · connected to the Internet)를 더하므로 추가 표지 Additionally 다."
+      },
+      "design_intent": "네 특성으로 새 매체를 정의한 뒤 그 정의를 실제 매체에 대입해 보이는 구간을 만들어, (A)에서는 일반→사례 전환을, (B)에서는 '새 매체 사례를 하나 더 든다'는 병렬을 표시하게 한다. (B) 앞뒤 주어가 interactive television 과 mobile or fixed telephony 로 서로 다른 매체라는 점이 환언(In other words)을 막는 유일한 장치다.",
+      "choice_analysis": [
+        {
+          "n": 1,
+          "verdict": "correct",
+          "why_correct": "(A)에는 For example 이 들어간다 — 앞 문장 ‘By using this definition, it is easy to identify media as old or new.’ 는 media 전체에 대한 일반 주장인데, 빈칸 문장은 traditional television 이라는 개별 매체에 정의의 세 항목(integrated · interactive · digital code)을 하나씩 대입해 판정만 한다. (B)에는 Additionally 가 들어간다 — 앞 문장 ‘In contrast, the new medium of interactive television adds interactivity and digital code.’ 와 빈칸 문장의 주어(the new generations of mobile or fixed telephony)가 서로 다른 매체이고, 빈칸 문장이 앞에 없던 항목(text, pictures or video · connected to the Internet)을 더한다. 두 칸을 각각 재면 (A)가 For example 인 선지는 둘인데 다른 하나의 (B) In other words 는 앞 문장을 바꿔 말할 때만 쓰여 새 매체를 더하는 이 자리에 못 오므로, For example 과 Additionally 를 함께 갖춘 선지만 두 칸을 다 만족한다."
+        },
+        {
+          "n": 2,
+          "trap": "반대 진술",
+          "verdict": "distractor",
+          "lure_quote": "but it is not interactive or based on digital code",
+          "why_tempting": "(A) 빈칸 뒤 문장 안에 'is integrated ... but it is not interactive' 라는 역접이 들어 있어, 문장 '안'의 대조를 문장 '사이'의 대조로 옮겨 읽으면 Nevertheless 가 자연스러워 보인다.",
+          "how_to_reject": "3번 문장 'By using this definition, it is easy to identify media as old or new.' 와 빈칸 문장은 서로 반대되는 주장이 아니라 주장-대입 관계다. 역접이라면 앞 문장의 '식별이 쉽다'를 뒤집는 서술이 와야 하는데, TV 문장은 오히려 식별이 쉽다는 것을 실행해 보인다."
+        },
+        {
+          "n": 3,
+          "trap": "인과 역전",
+          "verdict": "distractor",
+          "why_tempting": "(A) 앞 문장이 'By using this definition' 으로 시작해 전제처럼 보이므로 TV 판정을 그 전제에서 도출한 결론으로 읽게 된다. (B)는 정답과 같은 Additionally 라 한 칸만 확인한 학습자가 여기서 멈춘다.",
+          "how_to_reject": "빈칸 문장은 정의에서 새 명제를 끌어내지 않고 정의의 세 항목(images/sound/text · interactive · digital code)을 그대로 대입해 확인만 한다. 뒤이어 The plain old telephone · interactive television 으로 같은 대입이 세 번 반복되는데, 반복되는 개별 대입은 귀결이 아니라 사례다."
+        },
+        {
+          "n": 4,
+          "trap": "부분 사실",
+          "verdict": "distractor",
+          "why_tempting": "(A)가 정답과 같은 For example 이라 앞 칸만 맞히고 고르기 쉽다. (B)도 앞 문장과 빈칸 문장이 둘 다 '새 매체'를 말하므로 같은 말의 되풀이(In other words)처럼 보인다.",
+          "how_to_reject": "6번 문장의 주어는 interactive television, 빈칸 문장의 주어는 the new generations of mobile or fixed telephony 로 서로 다른 매체다. 또 빈칸 문장은 앞 문장에 없던 정보(add text, pictures or video · connected to the Internet)를 새로 더하므로 환언이 성립하지 않는다."
+        },
+        {
+          "n": 5,
+          "trap": "무관",
+          "verdict": "distractor",
+          "why_tempting": "(B) 앞 문장이 'In contrast' 로 시작해 판정이 끝난 것처럼 보이므로 그 뒤를 마무리 귀결(Consequently)로 읽게 된다. (A)의 Nevertheless 는 ②와 같은 오독이다.",
+          "how_to_reject": "6번 문장(interactive television 판정)과 7번 문장(telephony 판정)은 각기 다른 매체를 같은 기준으로 판정한 병렬 항목이라 앞이 뒤의 원인이 되지 않는다. telephony 가 디지털화된 것은 interactive television 이 상호작용성을 더한 결과가 아니다."
+        }
+      ]
+    },
+    {
+      "id": "2017#42",
+      "type_id": "X-BLANK2",
+      "gold": false,
+      "bind": {
+        "analysis_id": "aff013fd-1514-457f-99ca-0ccdd2187035",
+        "version": 5,
+        "passage_sha": "2c672893dc92"
+      },
+      "takeaway": {
+        "core": "두 빈칸은 각자 다른 조건을 건다.",
+        "method": "두 칸이 다 맞는 쌍만 남긴다."
+      },
+      "stem": "윗글의 빈칸 (A), (B)에 들어갈 말로 가장 적절한 것은?",
+      "sentences": [
+        {
+          "k": 0,
+          "text": "Duration refers to the time that events last."
+        },
+        {
+          "k": 1,
+          "text": "If we think of tempo as the speed of events, then duration is the speed of the clock itself."
+        },
+        {
+          "k": 2,
+          "text": "For the physicist, the duration of a “second” is precise and unambiguous: it is equal to 9,192,631,770 cycles of the frequency associated with the transition between two energy levels of the isotope cesium-133."
+        },
+        {
+          "k": 3,
+          "text": "In the realm of psychological experience, however, quantifying units of time is a considerably clumsier operation."
+        },
+        {
+          "k": 4,
+          "text": "When people are removed from the cues of “real” time ─ be it the sun, bodily fatigue, or timepieces themselves ─ it doesn’t take long before their time sense breaks down."
+        },
+        {
+          "k": 5,
+          "text": "And it is this usually (A) psychological clock, as opposed to the time on one’s watch, that creates the perception of duration that people experience."
+        },
+        {
+          "k": 6,
+          "text": "Theoretically, a person who mentally stretches the duration of time should experience a slower tempo."
+        },
+        {
+          "k": 7,
+          "text": "Imagine, for example, that baseballs are pitched to two different batters."
+        },
+        {
+          "k": 8,
+          "text": "The balls are thrown every 5 seconds for 50 seconds, so a total of 10 balls are thrown."
+        },
+        {
+          "k": 9,
+          "text": "We now ask both batters how much time has passed."
+        },
+        {
+          "k": 10,
+          "text": "Let’s say that batter number one (who loves hitting) feels the duration to be 40 seconds."
+        },
+        {
+          "k": 11,
+          "text": "Batter number two (bored by baseball) believes it to be 60 seconds."
+        },
+        {
+          "k": 12,
+          "text": "Psychologically, then, the first person has experienced baseballs approaching every four seconds while the second sees it as every six seconds."
+        },
+        {
+          "k": 13,
+          "text": "The perceived tempo, in other words, is (B) for batter number one."
+        }
+      ],
+      "choices": [
+        "delayed …… faster",
+        "internal …… slower",
+        "accurate …… slower",
+        "imprecise …… faster",
+        "mysterious …… slower"
+      ],
+      "answer": 4,
+      "locus": {
+        "sentence_index": [
+          3,
+          4,
+          13,
+          14
+        ],
+        "quote": "In the realm of psychological experience, however, quantifying units of time is a considerably clumsier operation.",
+        "reasoning": "(A)는 대비 구도가 확정한다. 3문장이 물리학자의 second 를 'is precise and unambiguous' 라고 규정하고, 4문장이 however 로 심리적 시간을 'a considerably clumsier operation' 이라 뒤집는다. 빈칸 문장(6문장)이 'as opposed to the time on one's watch' 로 그 대비를 한 번 더 못 박으므로, (A) 자리에는 precise 의 반대 평가어가 들어간다 → imprecise. (B)는 수치가 확정한다. 9문장이 실제 간격을 'The balls are thrown every 5 seconds', 11문장이 1번 타자의 체감 총시간을 'feels the duration to be 40 seconds' 로 주고, 13문장이 그 계산 결과를 'the first person has experienced baseballs approaching every four seconds while the second sees it as every six seconds' 로 명시한다. 2문장의 정의 'tempo as the speed of events' 를 적용하면 체감 간격 4초(<5초)는 곧 더 빠른 tempo 이므로 (B)=faster. 두 근거가 만나는 선지는 하나뿐이다."
+      },
+      "design_intent": "물리학자의 '초'를 precise and unambiguous 로 규정해 두고 however 로 심리적 시간 측정을 clumsier operation 이라 부른 뒤, 빈칸 (A)에 그 평가의 반대 축(정확함의 부재)을 요구한다. (B)는 40초·60초 체감을 4초·6초 간격으로 바꾼 문장을 tempo(사건의 속도) 정의에 대응시켜야 결정되게 두었다. 두 칸의 근거가 서로 다른 자리에 있고, ①은 (B)만, ③·⑤는 (B)·(A) 모두 다른 방식으로 어긋나게 짜서 한 칸만 확인한 학생을 가른다. (B) 앞의 'a person who mentally stretches the duration of time should experience a slower tempo' 는 늘려 잡은 쪽이 2번 타자임을 대응시키지 않으면 1번 타자에 slower 를 붙이게 만드는 문장이다.",
+      "choice_analysis": [
+        {
+          "n": 1,
+          "trap": "부분 사실",
+          "verdict": "distractor",
+          "why_tempting": "(B) faster 는 맞다. (A) delayed 는 'it doesn't take long before their time sense breaks down' 와 'mentally stretches the duration of time' 을 '심리 시계가 늦게 간다'로 읽으면 그럴듯해진다. (B)를 먼저 맞히고 안심한 학생이 (A)를 대충 확인하고 고르는 자리다.",
+          "how_to_reject": "(B) faster 는 맞으므로 (A)에서 지운다. 11·12문장을 나란히 본다 — 1번 타자는 50초를 40초로 줄여 잡고 2번 타자는 60초로 늘려 잡아 오차가 양쪽으로 갈린다. delayed 는 한 방향(늦어짐)만 뜻해 두 방향 오차를 설명하지 못하고, 4문장의 'clumsier operation' 은 방향 없이 부정확함만 말한다."
+        },
+        {
+          "n": 2,
+          "trap": "부분 사실",
+          "verdict": "distractor",
+          "why_tempting": "(A) internal 은 빈칸 뒤 psychological clock 과 'as opposed to the time on one's watch'(손목시계와 대비되는 몸 안의 시계)를 그대로 바꿔 말한 낱말이라 (A) 칸만 보면 어색하지 않다. 게다가 (B) slower 는 7문장 'should experience a slower tempo' 의 낱말을 그대로 가져왔다.",
+          "how_to_reject": "(A) internal 은 사실과 어긋나지 않아 (A) 칸만으로는 확실히 지워지지 않는다. 배제는 (B)에서 한다: 13문장이 1번 타자를 'every four seconds' 로 못 박아 실제 5초(9문장)보다 잦게 느꼈으므로, 2문장의 tempo 정의(사건의 속도)에 따라 tempo 는 faster 이고 slower 는 성립하지 않는다. 덧붙여 6문장의 (A)는 4문장의 precise ↔ clumsier 대비를 받는 평가어 자리인데, internal 은 위치(안/밖)만 말해 그 대비를 담지 못한다."
+        },
+        {
+          "n": 3,
+          "trap": "반대 진술",
+          "verdict": "distractor",
+          "why_tempting": "3문장의 'precise and unambiguous' 와 9,192,631,770 이라는 숫자가 강한 인상을 남겨, 그 평가어를 빈칸에 그대로 옮겨 쓰게 만든다. 앞 문단을 요약하듯 고르면 accurate 에 닿는다.",
+          "how_to_reject": "4문장의 however 가 주어를 바꾼다 — precise 의 주어는 물리학자의 second 이고, 빈칸의 주어는 'psychological clock' 이다. 같은 4문장이 그것을 'clumsier operation' 이라 부르고 5문장이 'their time sense breaks down' 으로 잇는다. accurate 는 이 두 문장과 정면으로 어긋난다."
+        },
+        {
+          "n": 4,
+          "verdict": "correct",
+          "why_correct": "(A)는 대비가 확정한다 — 3번 문장이 물리학자의 초를 'precise and unambiguous' 라 못 박고 4번 문장이 however 로 심리적 시간을 'a considerably clumsier operation' 이라 뒤집으며, 빈칸이 수식하는 명사가 'psychological clock' 이므로 (A)에는 precise 의 반대인 imprecise 가 들어간다. (B)는 수치가 확정한다 — 'The balls are thrown every 5 seconds' 인데 'the first person has experienced baseballs approaching every four seconds' 이고, 2번 문장이 'tempo as the speed of events' 로 정의했으므로 체감 간격 4초는 실제 5초보다 잦다 = faster. 두 근거가 각각 (A)·(B)를 따로 확정하고 그 교차점이 이 선지다.",
+          "confirmed_at": {
+            "note": "(A)는 3·4번의 평가어 대비에서, (B)는 9·13번의 수치와 2번의 tempo 정의에서 나온다. 두 빈칸의 근거가 서로 다른 자리라 한쪽만 풀면 확정되지 않는다 (내부 기록: passage 끝의 '(A) (B) (A) (B)' 는 선지 머리글 잔재로 지문 문장이 아니며 근거로 쓰지 않았다)",
+            "sentence_index": [
+              2,
+              3,
+              4,
+              9,
+              13
+            ]
+          }
+        },
+        {
+          "n": 5,
+          "trap": "지문 밖 상식",
+          "verdict": "distractor",
+          "why_tempting": "'심리적 시간은 신비롭다'는 통념이 (A)에 들어맞아 보이고, cesium-133 같은 물리 서술과 대비되어 문학적으로 어울려 보인다. 지문이 무엇을 말했는지 대신 화제가 무엇인지로 고르면 여기 닿는다.",
+          "how_to_reject": "지문은 심리적 시계를 신비로 두지 않고 수치로 계량한다 — 11·12문장이 40초·60초, 13문장이 4초·6초로 값을 준다. 4문장도 'clumsier operation'(서투른 작업)이라 했지 헤아릴 수 없다고 하지 않았다. (B)도 13문장의 'every four seconds' 에 걸려 slower 가 배제된다."
+        }
+      ]
+    }
+  ]
+}
