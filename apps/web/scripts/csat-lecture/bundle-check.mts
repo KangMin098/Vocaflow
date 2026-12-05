@@ -93,16 +93,24 @@ function trapVocabIssues(ko: string, analysisLabel: string | undefined): string[
     if (flat.includes('함정')) out.push('어법 오답에 「함정」 이름을 쓰지 않는다(어법 포인트 어휘만)')
     return out
   }
-  const names = TRAP_NAMES.map(norm)
+  // 한 선지의 함정 이름은 분석 자료 한 곳에서만 온다(지시문 9 §1) — 장면 도장 · 「내가 걸린 곳」 · 다른 오답 보기가 읽는 그 이름
+  const names = [...TRAP_NAMES, ...(analysisLabel ? [analysisLabel] : [])].map(norm)
   for (let i = flat.indexOf('함정'); i >= 0; i = flat.indexOf('함정', i + 2)) {
     const upto = flat.slice(0, i + 2) // 「어휘 함정」은 이름 자체가 「함정」으로 끝난다
     const before = flat.slice(0, i)
     if (!names.some((n) => upto.endsWith(n) || before.endsWith(n))) out.push(`함정 이름이 어휘 밖이다 (「…${flat.slice(Math.max(0, i - 10), i + 2)}」)`)
   }
   const said = TRAP_NAMES.filter((n) => flat.includes(norm(n)))
-  if (!said.length) out.push('함정 계열 이름이 없다(어휘 안 이름을 말해야 한다)')
-  if (analysisLabel && atlasKeys.has(analysisLabel) && TRAP_NAMES.includes(analysisLabel) && !flat.includes(norm(analysisLabel)))
-    out.push(`분석 자료의 함정 이름 「${analysisLabel}」을 쓰지 않는다`)
+  if (!analysisLabel) {
+    if (!said.length) out.push('함정 계열 이름이 없다(어휘 안 이름을 말해야 한다)')
+    return out
+  }
+  const label = norm(analysisLabel)
+  if (!flat.includes(label)) out.push(`분석 자료의 함정 이름 「${analysisLabel}」을 말하지 않는다(장면 도장과 같은 이름이어야 한다)`)
+  // 다른 계열 이름을 함께 말하면 학습자에게 이름이 둘로 들린다 — 분석 이름 안에 든 말은 빼고 센다
+  const rest = flat.split(label).join('')
+  const other = TRAP_NAMES.filter((n) => !label.includes(norm(n)) && rest.includes(norm(n)))
+  if (other.length) out.push(`분석 자료 이름 「${analysisLabel}」과 다른 함정 이름을 말한다: ${other.join(' · ')}`)
   return out
 }
 

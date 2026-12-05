@@ -27,7 +27,7 @@
     "legacy": "평가"
   },
   "itemNotes": {
-    "2026#26": {
+    "2026#26": {"typeScene": {"kind":"fact","rows":[{"k":"행동","choice":"두 상을 받음","text":"Borden … Morrison Award"},{"k":"때 · 보든 상","choice":"1952년","text":"In 1952"},{"k":"때 · 모리슨 상","choice":"1952년","text":"a year later","off":true}],"content":"모리슨 상의 때가 바뀌어 지문과 어긋난다","pick":"일치하지 않는 것을 찾는다 → 이 선지가 답"}, 
       "roles": ["intro", "career", "career", "career", "work", "work", "legacy", "legacy"],
       "evidence": [4],
       "lureSpots": { "1": [1], "2": [2], "4": [5], "5": [6] },
@@ -53,7 +53,7 @@
         }
       }
     },
-    "M2606#26": {
+    "M2606#26": {"typeScene": {"kind":"fact","rows":[{"k":"때","choice":"1964년","text":"in 1964"},{"k":"학위","choice":"박사 학위","text":"doctorate"},{"k":"분야","choice":"동물학","text":"in science education","off":true}],"content":"박사 학위의 분야가 바뀌어 지문과 어긋난다","pick":"일치하지 않는 것을 찾는다 → 이 선지가 답"}, 
       "roles": ["intro", "career", "career", "career", "work", "work", "work", "work", "legacy", "legacy"],
       "evidence": [3],
       "support": [2],
@@ -80,7 +80,7 @@
         }
       }
     },
-    "M2609#26": {
+    "M2609#26": {"typeScene": {"kind":"fact","rows":[{"k":"때","choice":"1958년","text":"In 1958"},{"k":"기간","choice":"20년 이상","text":"more than 20 years"},{"k":"행동","choice":"퇴임","text":"he became","off":true}],"content":"1958년의 행동이 시작에서 끝으로 바뀌어 지문과 어긋난다","pick":"일치하지 않는 것을 찾는다 → 이 선지가 답"}, 
       "roles": ["intro", "career", "career", "work", "work", "work", "work", "career", "legacy"],
       "evidence": [7],
       "frame": "때가 바뀐 진술",

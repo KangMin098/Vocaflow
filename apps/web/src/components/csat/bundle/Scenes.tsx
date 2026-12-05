@@ -17,10 +17,11 @@ import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type 
 import { CIRCLED_N, DEFAULT_SCENE_WORDS, type BlankGate, type BundlePair, type GatePass, type ContrastReveal, type ItemReveal, type LurePair, type SceneWords } from '@/lib/csat/bundles/model'
 
 import styles from './scenes.module.css'
+import { TypeAnswerScene } from './TypeScenes'
 
 const BEAT_MS = 1400
 const SETTLE_MS = 700
-const circled = (n: number | null | undefined) => (n != null ? CIRCLED_N[n] ?? String(n) : '')
+export const circled = (n: number | null | undefined) => (n != null ? CIRCLED_N[n] ?? String(n) : '')
 const isEn = (s: string) => /[a-z]/i.test(s) && !/[가-힣]/.test(s)
 
 /** 모션 줄이기 — matchMedia 가 없는 환경(정적 렌더 · 시험)도 끝 상태를 바로 보인다 */
@@ -69,8 +70,31 @@ export function useBeats(n: number, external?: number | null, replay = 0): numbe
 /** 강의 큐 → 박자: 조각의 큐를 박자 수만큼 고르게 나눈다(첫 큐에서 첫 박자) */
 export function beatOfCue(index: number, total: number, beats: number): number {
   if (beats <= 0 || total <= 0) return 0
-  // 마지막 큐에서는 반드시 마지막 박자에 닿는다 — floor+1 은 큐 2개 · 박자 3개일 때 2에서 멈춰 도장 · 잠금이 영영 안 나왔다(2026-12-05 검수 세션 수정)
-  return Math.min(beats, Math.max(1, Math.ceil(((index + 1) * beats) / total)))
+  // 마지막 박자(잠금 · 도장)는 마지막 큐가 시작될 때 온다(지시문 9 §3). 앞 큐들은 1 … beats-1 을 고르게 나눈다.
+  // 큐가 박자보다 적어 박자를 건너뛰면 useSteppedBeat 가 건너뛴 박자를 차례로 보인다.
+  if (total === 1 || index >= total - 1) return beats
+  return Math.min(beats - 1, 1 + Math.floor((Math.max(0, index) * (beats - 1)) / (total - 1)))
+}
+
+/** 건너뛴 박자를 한 칸씩(STEP_MS 간격) 보인다 — 조각이 한꺼번에 순간이동하지 않는다. 뒤로 가거나 null 은 바로 따른다. */
+export const STEP_MS = 500
+export function useSteppedBeat(target: number | null): number | null {
+  const [shown, setShown] = useState<number | null>(target)
+  const last = useRef(0)
+  useEffect(() => {
+    if (target == null || shown == null || target < shown) {
+      if (target !== shown) setShown(target)
+      return
+    }
+    if (target === shown) return
+    const wait = Math.max(0, last.current + STEP_MS - Date.now())
+    const t = setTimeout(() => {
+      last.current = Date.now()
+      setShown((s) => (s == null ? target : Math.min(target, s + 1)))
+    }, wait)
+    return () => clearTimeout(t)
+  }, [target, shown])
+  return shown
 }
 
 /** 조각이 자리를 옮기면 옛 자리에서 새 자리로 미끄러진다(FLIP) — 모션 줄이기면 그냥 놓인다 */
@@ -98,7 +122,7 @@ function useFlight(deps: unknown) {
 }
 
 /** 늦게 따라오는 박자 — 조각이 꽂히고 한 숨 뒤에 글자가 바뀐다 */
-function useSettled(shown: number): number {
+export function useSettled(shown: number): number {
   const reduced = useReducedMotion()
   const [settled, setSettled] = useState(shown)
   useEffect(() => {
@@ -200,7 +224,7 @@ const fallbackLengths = (n: number) => Array.from({ length: Math.max(n, 1) }, (_
 /** 틀 통과 장면의 박자 — 0 쌓인 방향 · 1 틀 · 2 통과 · 3 결과 */
 export const GATE_BEATS = 3
 
-export function GateScene({ gate, pass, choice, answer, beat = null, caption = null, size = 'big' }: { gate: BlankGate; pass: GatePass; choice: number | null; answer: number | null; beat?: number | null; caption?: ReactNode | null; size?: 'big' | 'small' }) {
+export function GateScene({ gate, pass, choice, answer, trap, beat = null, caption = null, size = 'big' }: { gate: BlankGate; pass: GatePass; choice: number | null; answer: number | null; trap?: string; beat?: number | null; caption?: ReactNode | null; size?: 'big' | 'small' }) {
   const [replay, setReplay] = useState(0)
   const own = useBeats(GATE_BEATS, beat, replay)
   const shown = size === 'small' ? GATE_BEATS : own
@@ -215,7 +239,7 @@ export function GateScene({ gate, pass, choice, answer, beat = null, caption = n
         ? `「${pass.piece}」가 틀을 지난다 — ${pass.through}.`
         : isAnswer
           ? `쌓인 방향과 맞물렸다 — 정답 ${circled(answer)}.`
-          : `쌓인 방향과 반대로 나왔다 — ${pass.kind ?? '반대 진술'}.`
+          : `쌓인 방향과 반대로 나왔다${trap ? ` — ${trap}` : ''}.`
   const testId = isAnswer ? 'bundle-transform' : `bundle-lure-scene-${choice}`
   const data: Record<string, string | number | boolean> = isAnswer ? { beat: shown, total: GATE_BEATS, lock: done, gate: true } : { size, beat: shown, total: GATE_BEATS, gate: true }
   return (
@@ -247,7 +271,12 @@ export function GateScene({ gate, pass, choice, answer, beat = null, caption = n
           </div>
         ) : (
           <div className={styles.stamp} data-on={shown >= 3}>
-            <span className={styles.trapTag}>{pass.kind ?? '반대 진술'}</span>
+            {/* 함정 이름은 문항 분석 한 곳에서만(지시문 9 §1) — 강의 · 「내가 걸린 곳」 · 다른 오답 보기와 같은 값 */}
+            {trap ? (
+              <span className={styles.trapTag} data-testid={size === 'big' ? 'bundle-trap-name' : undefined}>
+                {trap}
+              </span>
+            ) : null}
             {pass.vocab ? <span className="break-keep">지문과 같은 낱말 — 방향만 반대</span> : null}
           </div>
         )}
@@ -318,6 +347,8 @@ export function ChainScene({ pairs, answer, beat = null, caption = null }: { pai
 }
 
 export function AnswerScene(props: { reveal: ItemReveal; answer: number | null; beat?: number | null; sentences?: number[]; caption?: ReactNode | null }) {
+  const ts = props.reveal.typeScene
+  if (ts) return <TypeAnswerScene scene={ts} answer={props.answer} beat={props.beat} caption={props.caption} />
   const g = props.reveal.gate
   if (g) return <GateScene gate={g} pass={g.answer} choice={props.answer} answer={props.answer} beat={props.beat} caption={props.caption} />
   const chain = props.reveal.pairs?.answer ?? []
@@ -422,7 +453,7 @@ type LureStep = { pair: number; part: 'keep' | 'from' }
 export function LureScene(props: { reveal?: ItemReveal; choice: number; pairs: LurePair[]; trap?: string; how?: string; size: 'big' | 'small'; beat?: number | null; sentences?: number[]; caption?: ReactNode | null }) {
   const g = props.reveal?.gate
   const pass = g?.lures?.[String(props.choice)]
-  if (g && pass) return <GateScene gate={g} pass={pass} choice={props.choice} answer={null} beat={props.beat} caption={props.caption} size={props.size} />
+  if (g && pass) return <GateScene gate={g} pass={pass} choice={props.choice} answer={null} trap={props.trap} beat={props.beat} caption={props.caption} size={props.size} />
   return <PairLureScene {...props} />
 }
 

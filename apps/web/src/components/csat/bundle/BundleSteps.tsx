@@ -17,11 +17,11 @@ import { hashTag } from '@/lib/csat/dissect'
 import { persistPrinciple } from '@/lib/csat/principle-save'
 import { updateDissectionRecord } from '@/lib/csat/session/store'
 import { takeawayOf } from '@/lib/csat/takeaway'
-import { CIRCLED_N, lureTapHit, pathOf, transferOutcome, type BundlePath, type ContrastReveal, type ItemReveal, type PublicBundleItem } from '@/lib/csat/bundles/model'
+import { CIRCLED_N, TYPE_SCENE_BEATS, lureTapHit, pathOf, transferOutcome, type BundlePath, type ContrastReveal, type ItemReveal, type PublicBundleItem } from '@/lib/csat/bundles/model'
 
 import { fetchContrast, fetchItemReveal, fragmentUrl, newId, skipToReveal, solidEvidence, submitJudge, type JudgedOutcome } from './bundle-api'
 import { FragmentPlayer, type AdapterFactory } from './FragmentPlayer'
-import { AnswerScene, beatOfCue, GATE_BEATS, ContrastOverlay, LureSet } from './Scenes'
+import { AnswerScene, beatOfCue, GATE_BEATS, ContrastOverlay, LureSet, useSteppedBeat } from './Scenes'
 import { BundlePaper } from './BundlePaper'
 import { SentenceMap } from './SentenceMap'
 import { TakeawayScene } from './Takeaway'
@@ -49,7 +49,7 @@ function useTransformBeat(reveal: ItemReveal, wrong: number | null = null, drive
   const [caption, setCaption] = useState<ReactNode | null>(null)
   // 빈칸 틀 통과 장면은 박자 셋(틀 → 통과 → 결과) — 큐를 그 셋에 나눈다
   const gate = reveal.gate
-  const n = gate ? GATE_BEATS : reveal.pairs?.answer.length ?? 0
+  const n = gate ? GATE_BEATS : reveal.typeScene ? TYPE_SCENE_BEATS : reveal.pairs?.answer.length ?? 0
   const lp = wrong != null ? reveal.pairs?.lures?.[String(wrong)] ?? [] : []
   const gateLure = gate != null && wrong != null && gate.lures?.[String(wrong)] != null
   const ln = gateLure ? GATE_BEATS : lp.reduce((s, p) => s + (p.keep ? 2 : 1), 0) + 1
@@ -66,7 +66,7 @@ function useTransformBeat(reveal: ItemReveal, wrong: number | null = null, drive
     setBeat((b) => (b == null ? b : n))
     setLureBeat((b) => (b == null ? b : ln))
   }
-  return { beat, lureBeat, onCue, caption, setCaption, fail, finish }
+  return { beat: useSteppedBeat(beat), lureBeat: useSteppedBeat(lureBeat), onCue, caption, setCaption, fail, finish }
 }
 
 function CaseLine({ reveal }: { reveal: ItemReveal }) {
@@ -474,7 +474,8 @@ export function ContrastStage({ bundleId, labels, typeId, studyIds, makeAdapter,
   const [words, setWords] = useState(false)
   const saving = useRef(false)
   // 겹치기 장면은 대조 강의의 큐로 움직이고, 띠에는 그 강의 문장만(지시문 7 §2)
-  const [overBeat, setOverBeat] = useState<number | null>(0)
+  const [overTarget, setOverBeat] = useState<number | null>(0)
+  const overBeat = useSteppedBeat(overTarget)
   const [overCap, setOverCap] = useState<ReactNode | null>(null)
   useEffect(() => {
     let alive = true

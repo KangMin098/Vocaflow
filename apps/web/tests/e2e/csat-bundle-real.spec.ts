@@ -41,6 +41,9 @@ const WALKS: Walk[] = [
   { id: 'order-01', dir: 'order', wrong: { choice: 1, tap: 2 }, transfer: { choice: 4, sentence: 5 } },
   { id: 'imply-01', dir: 'imply', wrong: { choice: 1, tap: 6 }, transfer: { choice: 3, sentence: 9 } },
   { id: 'summary-01', dir: 'summary', wrong: { choice: 1, tap: 2 }, transfer: { choice: 2, sentence: 6 } },
+  { id: 'vocab-01', dir: 'vocab', wrong: { choice: 1, tap: 4 }, transfer: { choice: 5, sentence: 6 } },
+  { id: 'fact-01', dir: 'fact', wrong: { choice: 1, tap: 1 }, transfer: { choice: 5, sentence: 7 } },
+  { id: 'claim-01', dir: 'claim', wrong: { choice: 1, tap: 3 }, transfer: { choice: 2, sentence: 7 } },
 ]
 const ONLY = process.env.BUNDLES?.split(',').filter(Boolean) ?? null
 
