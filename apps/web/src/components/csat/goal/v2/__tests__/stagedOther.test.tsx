@@ -53,7 +53,7 @@ describe('밑줄 고르기 · 순서 · 넣기 — 틀린 뒤 차례', () => {
   const under = { sentences: ['Plants need light.', 'They grow slowly in the dark.'], underlines: [
     { word: 'need', label: '①', sentenceIdx: 0, tokenIdx: null }, { word: 'light', label: '②', sentenceIdx: 0, tokenIdx: null },
     { word: 'grow', label: '③', sentenceIdx: 1, tokenIdx: null }, { word: 'slowly', label: '④', sentenceIdx: 1, tokenIdx: null }, { word: 'dark', label: '⑤', sentenceIdx: 1, tokenIdx: null },
-  ], stemKo: '어색한 것은?' }
+  ], stemKo: '어색한 것은?' } as unknown as Parameters<typeof item>[1]
   it('밑줄 고르기: 지문 남김 · 나란히(내가 고른 ③ grow · 정답 ④ slowly) · 해설은 다음 덩어리', () => {
     const el = lessonStage().wrong!(item('vocab_choice', under), ctx({ position: 4, original: 'quickly', explanation_ko: '정답 ④. 어둠에서는 빨리 자란다. 오답: ③은 맞는 말이다.' }, { choice: 3 }))
     const html = renderToStaticMarkup(<>{el}</>)

@@ -78,7 +78,7 @@ describe('자료 스크립트(evidence-quotes-derive.mjs) — 같은 공용 규�
       { id: 'a', type: 'implication', payload: { passage: P }, answer_key: { answer: 4, rationale_ko: EXP } },
       { id: 'b', type: 'blank', payload: { passage: P }, answer_key: { answer: 1, explanation_ko: '정답 ①. 지문에 근거 없음.', rationale_ko: '"slow down"' } },
       { id: 'c', type: 'blank', payload: { passage: P }, answer_key: { answer: 1 } },
-    ].map(mod.deriveRow)
+    ].map((r) => mod.deriveRow(r))
     expect(rows[0].evidence_quotes).toEqual(evidenceQuotesOf(EXP, P))
     expect(rows[0].split).toBe(true)
     expect(rows[1].evidence_quotes).toEqual([]) // explanation_ko 가 먼저(화면과 같은 순서)
