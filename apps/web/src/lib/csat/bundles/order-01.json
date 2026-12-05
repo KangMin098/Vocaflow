@@ -4,9 +4,22 @@
   "typeId": "R-ORDER",
   "title": "글의 순서 — 앞 단락이 남긴 말을 받는 사슬",
   "items": [
-    { "id": "M2609#36", "role": "study", "analysisVersion": 4 },
-    { "id": "2026#37", "role": "study", "analysisVersion": 4 },
-    { "id": "2026#36", "role": "transfer", "analysisVersion": 4, "src": "M2609#36" }
+    {
+      "id": "M2609#36",
+      "role": "study",
+      "analysisVersion": 4
+    },
+    {
+      "id": "2026#37",
+      "role": "study",
+      "analysisVersion": 4
+    },
+    {
+      "id": "2026#36",
+      "role": "transfer",
+      "analysisVersion": 4,
+      "src": "M2609#36"
+    }
   ],
   "task": {
     "prompt": "이 유형이 재는 관계는 무엇일까요?",
@@ -18,7 +31,11 @@
     "accept": 1,
     "why": "순서는 단락마다 앞에 와야 할 말을 요구하는 사슬입니다. 머리의 지시어 · 연결어, 또는 앞에서 깔아 둔 전제와 요구가 그 받을 말이고, 받을 말이 바로 앞에 있는 차례는 하나뿐입니다."
   },
-  "scene": { "ask": "머리 단서", "past": "앞 단락 끝", "twist": "끊긴 이음매" },
+  "scene": {
+    "ask": "머리 단서",
+    "past": "앞 단락 끝",
+    "twist": "끊긴 이음매"
+  },
   "roleLabels": {
     "given": "주어진 글",
     "A": "(A) 단락",
@@ -27,10 +44,38 @@
   },
   "itemNotes": {
     "M2609#36": {
-      "roles": ["given", "A", "B", "B", "C", "C"],
-      "evidence": [1],
-      "support": [4, 5],
-      "lureSpots": { "1": [1, 4], "2": [2], "3": [2, 4], "5": [2, 3] },
+      "roles": [
+        "given",
+        "A",
+        "B",
+        "B",
+        "C",
+        "C"
+      ],
+      "evidence": [
+        1
+      ],
+      "support": [
+        4,
+        5
+      ],
+      "lureSpots": {
+        "1": [
+          1,
+          4
+        ],
+        "2": [
+          2
+        ],
+        "3": [
+          2,
+          4
+        ],
+        "5": [
+          2,
+          3
+        ]
+      },
       "lureHow": {
         "1": "(A)의 맞세우는 말(on the other hand)이 맞설 한쪽의 성격 규정이 아직 없고, 뒤로 간 (C)의 평가 단계가 피드백 수업 뒤에 붙어 교사가 과정에 없다는 말과 어긋난다",
         "2": "(B)의 In this way 가 가리킬 방식이 주어진 글에 없다 — 주어진 글의 방식은 끊김 없이 쓰기라 오히려 반대다",
@@ -41,23 +86,99 @@
       "cue": "Subsequently 가 주어진 글의 마지막 단계를, on the other hand 가 (C)가 세운 결과 중심 수업을, In this way 가 (A)의 회의와 피드백을 받는다 — 세 이음매가 모두 표지로 잡힌다",
       "pairs": {
         "answer": [
-          { "from": "Subsequently", "to": "끊김 없이 쓰는 단계 다음", "k": "주어진 글 → (C)" },
-          { "from": "on the other hand", "to": "결과 중심 수업과 맞섬", "k": "(C) → (A)" },
-          { "from": "In this way", "to": "회의와 피드백", "k": "(A) → (B)" }
+          {
+            "from": "Subsequently",
+            "to": "끊김 없이 쓰는 단계 다음",
+            "k": "주어진 글 → (C)",
+            "link": "cue"
+          },
+          {
+            "from": "on the other hand",
+            "to": "결과 중심 수업과 맞섬",
+            "k": "(C) → (A)",
+            "link": "cue"
+          },
+          {
+            "from": "In this way",
+            "to": "회의와 피드백",
+            "k": "(A) → (B)",
+            "link": "cue"
+          }
         ],
         "lures": {
-          "1": [{ "from": "결과 중심 수업", "to": "아직 안 나옴", "k": "(A) 머리", "kind": "맞설 상대 없음", "keep": "on the other hand" }],
-          "2": [{ "from": "회의와 피드백", "to": "끊김 없이 쓰기", "k": "(B) 머리", "kind": "가리킬 방식 없음", "keep": "In this way" }],
-          "3": [{ "from": "쓰기 다음 단계", "to": "학습 효과 다음", "k": "(C) 머리", "kind": "앞 단계 끊김", "keep": "Subsequently" }],
-          "5": [{ "from": "처음 소개 뒤", "to": "처음 소개 앞", "k": "(B) 머리", "kind": "첫 등장 뒤집힘", "keep": "Process writing" }]
+          "1": [
+            {
+              "from": "결과 중심 수업",
+              "to": "아직 안 나옴",
+              "k": "(A) 머리",
+              "kind": "맞설 상대 없음",
+              "keep": "on the other hand"
+            }
+          ],
+          "2": [
+            {
+              "from": "회의와 피드백",
+              "to": "끊김 없이 쓰기",
+              "k": "(B) 머리",
+              "kind": "가리킬 방식 없음",
+              "keep": "In this way"
+            }
+          ],
+          "3": [
+            {
+              "from": "쓰기 다음 단계",
+              "to": "학습 효과 다음",
+              "k": "(C) 머리",
+              "kind": "앞 단계 끊김",
+              "keep": "Subsequently"
+            }
+          ],
+          "5": [
+            {
+              "from": "처음 소개 뒤",
+              "to": "처음 소개 앞",
+              "k": "(B) 머리",
+              "kind": "첫 등장 뒤집힘",
+              "keep": "Process writing"
+            }
+          ]
         }
       }
     },
     "2026#37": {
-      "roles": ["given", "given", "A", "B", "B", "C", "C"],
-      "evidence": [4],
-      "support": [5, 6],
-      "lureSpots": { "1": [2], "2": [5, 6], "3": [4, 6], "4": [2, 4] },
+      "roles": [
+        "given",
+        "given",
+        "A",
+        "B",
+        "B",
+        "C",
+        "C"
+      ],
+      "evidence": [
+        4
+      ],
+      "support": [
+        5,
+        6
+      ],
+      "lureSpots": {
+        "1": [
+          2
+        ],
+        "2": [
+          5,
+          6
+        ],
+        "3": [
+          4,
+          6
+        ],
+        "4": [
+          2,
+          4
+        ]
+      },
       "lureHow": {
         "1": "(A)의 This 가 가리킬 요구(보완이 필요하다)가 주어진 글에 없다 — 주어진 글은 철학이 넓은 질문을 던진다고만 한다",
         "2": "(B) → (A) 짝은 맞지만 글이 (C)로 끝나, 철학이 비경험적이라는 전제와 인지과학 소개가 그것을 쓰는 단락들보다 뒤에 처음 나온다",
@@ -68,22 +189,84 @@
       "cue": "주어진 글 → (C), (C) → (B) 는 연결어 없이 내용(서로 다른 영역 → 서로 다른 학문, 비경험적 접근 → 답 대신 질문)이 잇고, (B) → (A) 만 This means 가 잡는다",
       "pairs": {
         "answer": [
-          { "from": "different areas of knowledge", "to": "서로 다른 학문 사이를 잇는다", "k": "주어진 글 → (C)" },
-          { "from": "a non-empirical approach", "to": "답 대신 질문을 던진다", "k": "(C) → (B)" },
-          { "from": "This means", "to": "협업이 필요하다는 요구", "k": "(B) → (A)" }
+          {
+            "from": "different areas of knowledge",
+            "to": "서로 다른 학문 사이를 잇는다",
+            "k": "주어진 글 → (C)",
+            "link": "bare"
+          },
+          {
+            "from": "a non-empirical approach",
+            "to": "답 대신 질문을 던진다",
+            "k": "(C) → (B)",
+            "link": "bare"
+          },
+          {
+            "from": "This means",
+            "to": "협업이 필요하다는 요구",
+            "k": "(B) → (A)",
+            "link": "cue"
+          }
         ],
         "lures": {
-          "1": [{ "from": "보완이 필요하다는 요구", "to": "아직 안 나옴", "k": "(A) 머리", "kind": "가리킬 요구 없음", "keep": "This means" }],
-          "2": [{ "from": "비경험적이라는 전제", "to": "맨 끝에 처음 나옴", "k": "(C) 끝", "kind": "전제가 쓰인 뒤에 처음 나옴", "keep": "(B) → (A)" }],
-          "3": [{ "from": "요구 → 풀이", "to": "사이에 (C) 끼임", "k": "(B) → (A)", "kind": "요구와 풀이 갈라짐", "keep": "비경험 · 경험 짝" }],
-          "4": [{ "from": "요구 뒤 풀이", "to": "풀이 뒤 요구", "k": "글 끝", "kind": "새 요구로 끝남", "keep": "(C) 첫 자리" }]
+          "1": [
+            {
+              "from": "보완이 필요하다는 요구",
+              "to": "아직 안 나옴",
+              "k": "(A) 머리",
+              "kind": "가리킬 요구 없음",
+              "keep": "This means"
+            }
+          ],
+          "2": [
+            {
+              "from": "비경험적이라는 전제",
+              "to": "맨 끝에 처음 나옴",
+              "k": "(C) 끝",
+              "kind": "전제가 쓰인 뒤에 처음 나옴",
+              "keep": "(B) → (A)"
+            }
+          ],
+          "3": [
+            {
+              "from": "요구 → 풀이",
+              "to": "사이에 (C) 끼임",
+              "k": "(B) → (A)",
+              "kind": "요구와 풀이 갈라짐",
+              "keep": "비경험 · 경험 짝"
+            }
+          ],
+          "4": [
+            {
+              "from": "요구 뒤 풀이",
+              "to": "풀이 뒤 요구",
+              "k": "글 끝",
+              "kind": "새 요구로 끝남",
+              "keep": "(C) 첫 자리"
+            }
+          ]
         }
       }
     },
     "2026#36": {
-      "roles": ["given", "given", "A", "A", "A", "B", "B", "C", "C"],
-      "evidence": [5],
-      "support": [3, 4],
+      "roles": [
+        "given",
+        "given",
+        "A",
+        "A",
+        "A",
+        "B",
+        "B",
+        "C",
+        "C"
+      ],
+      "evidence": [
+        5
+      ],
+      "support": [
+        3,
+        4
+      ],
       "frame": "같은 종류를 요구하는 지시 표지",
       "cue": "another 와 like this 가 겉보기와 실제가 다른 앞 사례를 요구하고, 그런 사례는 (A)의 양초뿐이다"
     }
@@ -100,8 +283,16 @@
       "한 글의 함정은 받을 말 없는 지시 표지를 앞세운 차례였고, 다른 글의 함정은 비경험 · 경험 낱말 짝으로 단락을 당겨 붙인 차례였다"
     ],
     "marks": [
-      { "item": "M2609#36", "at": 2, "note": "받을 방식이 아직 없는 In this way" },
-      { "item": "2026#37", "at": 2, "note": "받을 요구가 아직 없는 This means" }
+      {
+        "item": "M2609#36",
+        "at": 2,
+        "note": "받을 방식이 아직 없는 In this way"
+      },
+      {
+        "item": "2026#37",
+        "at": 2,
+        "note": "받을 요구가 아직 없는 This means"
+      }
     ]
   },
   "criterion": {

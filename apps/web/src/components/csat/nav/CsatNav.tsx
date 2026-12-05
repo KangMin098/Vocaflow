@@ -20,6 +20,11 @@ export function NavV3Provider({ on, children }: { on: boolean; children: ReactNo
   return <NavV3Context.Provider value={on}>{children}</NavV3Context.Provider>
 }
 export const useNavV3 = () => useContext(NavV3Context)
+/** 묶음 스위치(CSAT_BUNDLE_SAMPLES) — 서버 레이아웃이 읽어 내려 준다(지시문 8 §3) */
+const BundleNavContext = createContext(false)
+export function BundleNavProvider({ on, children }: { on: boolean; children: ReactNode }) {
+  return <BundleNavContext.Provider value={on}>{children}</BundleNavContext.Provider>
+}
 
 const ICON: Record<MenuId, typeof Sun> = { today: Sun, map: MapIcon, kice: BookOpenCheck, note: NotebookPen }
 const MENU_EVENT = { today: 'map', map: 'map', kice: 'browse', note: 'formulas' } as const
@@ -53,6 +58,7 @@ export function RailMenus({ dueCount }: { dueCount: number | null }) {
 }
 
 function CsatTabsInner() {
+  const bundles = useContext(BundleNavContext)
   const { menu, tab, sub } = usePlace()
   if (!menu.tabs.length) return null
   return (
@@ -65,7 +71,7 @@ function CsatTabsInner() {
       </div>
       {tab?.subs ? (
         <div className={n.subs} data-testid="csat-subtabs">
-          {tab.subs.map((x) => (
+          {tab.subs.filter((x) => !x.flag || bundles).map((x) => (
             <Link key={x.id} href={x.href} className={n.sub} aria-current={sub?.id === x.id ? 'page' : undefined}>{x.label}</Link>
           ))}
         </div>

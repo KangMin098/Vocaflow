@@ -10,6 +10,7 @@ import Link from 'next/link'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 
 import type { BundleCriterion, PublicBundle } from '@/lib/csat/bundles/model'
+import { markBundleProgress, nextBundleAfter, readBundleProgress, type BundleEntry } from '@/lib/csat/bundles/progress'
 import type { LearnerCatalog } from '@/lib/csat/session/catalog'
 
 import { gradeTaskPick } from './bundle-api'
@@ -29,7 +30,7 @@ const STAGE_NAME: Record<Stage, string> = {
   finish: '마침',
 }
 
-export function BundleFlow({ bundle, signedIn, makeAdapter, paperCatalog = null }: { bundle: PublicBundle; signedIn: boolean; makeAdapter?: AdapterFactory; paperCatalog?: LearnerCatalog | null }) {
+export function BundleFlow({ bundle, signedIn, makeAdapter, paperCatalog = null, entries = [] }: { bundle: PublicBundle; signedIn: boolean; makeAdapter?: AdapterFactory; paperCatalog?: LearnerCatalog | null; entries?: BundleEntry[] }) {
   const [stage, setStage] = useState<Stage>('start')
   const [results, setResults] = useState<StudyResult[]>([])
   const [criterion, setCriterion] = useState<BundleCriterion | null>(null)
@@ -47,7 +48,8 @@ export function BundleFlow({ bundle, signedIn, makeAdapter, paperCatalog = null 
 
   useEffect(() => {
     trackStep('start')
-  }, [])
+    markBundleProgress(bundle.id, 'started', Date.now())
+  }, [bundle.id])
   useEffect(() => {
     // 첫 진입은 초점을 빼앗지 않는다 — 장면이 바뀔 때만 제목으로 옮긴다
     if (first.current) {
@@ -148,11 +150,12 @@ export function BundleFlow({ bundle, signedIn, makeAdapter, paperCatalog = null 
               paperCatalog={paperCatalog}
               onDone={() => {
                 trackStep('finish', { item: results.length })
+                markBundleProgress(bundle.id, 'done', Date.now())
                 go('finish')
               }}
             />
           ) : null}
-          {stage === 'finish' ? <FinishStage criterion={criterion} /> : null}
+          {stage === 'finish' ? <FinishStage criterion={criterion} next={nextBundleAfter(entries, readBundleProgress(), bundle.id)} /> : null}
         </PaperReadyContext.Provider>
       )}
     </div>
@@ -255,7 +258,7 @@ function StartStage({ bundle, prep, paperGate, noPaper, onNoPaper, onStart }: { 
   )
 }
 
-function FinishStage({ criterion }: { criterion: BundleCriterion | null }) {
+function FinishStage({ criterion, next }: { criterion: BundleCriterion | null; next: BundleEntry | null }) {
   return (
     <div className={styles.panel} data-testid="bundle-finish">
       <p className={`${styles.hint} break-keep`}>가져가는 것은 답이 아니라 기준 한 줄과, 그 기준이 깨지는 경우예요.</p>
@@ -268,6 +271,14 @@ function FinishStage({ criterion }: { criterion: BundleCriterion | null }) {
             <li data-k="fallback"><b>깨지면 돌아갈 원리</b><span className="break-keep">{criterion.fallback}</span></li>
           </ol>
         </div>
+      ) : null}
+      {next ? (
+        <p className={`${styles.hint} break-keep`} data-testid="bundle-finish-next">
+          다음은 <b>{next.typeLabel}</b> 묶음 —{' '}
+          <Link href={`/csat/bundle/${next.id}`} data-testid="bundle-finish-next-link">
+            이어서 배우기
+          </Link>
+        </p>
       ) : null}
       <div className={styles.actions}>
         <Link className={styles.primary} href="/csat/criteria" data-testid="bundle-finish-criteria">

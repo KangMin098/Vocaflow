@@ -16,6 +16,8 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 
 import { BookOpen } from 'lucide-react'
+import Link from 'next/link'
+import { bundleForItem } from '@/lib/csat/bundles/load'
 
 import { CsatShell } from '@/components/csat/home/CsatShell'
 import { AnalysisTheater, type TheaterMap } from '@/components/csat/theater/AnalysisTheater'
@@ -194,6 +196,7 @@ export default async function CsatItemTheaterPage({
     : null
   const judge = judgeable ? { examChoice, examMark, dx: examChoice != null ? judgeEntry.dx : null, phase: judgeEntry.phase, src: judgeEntry.src, prior, recheckFlow } : null
 
+  const inBundle = bundleForItem(item.id)
   const theater = (
     <AnalysisTheater
       key={`${item.id}@${item.analysis_version ?? 'none'}`}
@@ -315,6 +318,14 @@ export default async function CsatItemTheaterPage({
   }
   const body = principle ? (
     <>
+      {inBundle ? (
+        <p className="break-keep" data-testid="item-in-bundle" style={{ margin: '0 0 12px', fontSize: 14 }}>
+          이 문항은 {inBundle.typeLabel} 묶음에 있어요 —{' '}
+          <Link href={`/csat/bundle/${inBundle.id}`} data-testid="item-in-bundle-link" style={{ fontWeight: 700, textDecoration: 'underline', display: 'inline-block', minHeight: 44, lineHeight: '44px' }}>
+            묶음으로 배우기
+          </Link>
+        </p>
+      ) : null}
       {theater}
       {principle.taskKey === 'option-restate' || principle.taskKey === 'evidence-locate' ? (
         <EvidencePanel slug={toItemSlug(item.id)} principle={principle.principle} why={principle.why} {...(principle.panel as unknown as EvidencePanelProps)} />

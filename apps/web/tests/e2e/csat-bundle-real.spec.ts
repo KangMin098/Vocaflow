@@ -1,7 +1,7 @@
 // apps/web/tests/e2e/csat-bundle-real.spec.ts
 //
 // 기출 묶음 실서버 완주 — page.route 모의 없음. 채점 · 공개 · 강의 조각 · 대조 장 모두 실제 API 가 한다.
-// 묶음 여섯(purpose · blank · insert · gist · irrelevant · grammar)을 키보드만으로 지나며 장면 6장씩을 docs/csat-learner/samples/<유형>/ 에 찍는다.
+// 묶음 아홉(purpose · blank · insert · gist · irrelevant · grammar · order · imply · summary)을 키보드만으로 지나며 장면 6장씩을 docs/csat-learner/samples/<유형>/ 에 찍는다.
 //   문항 1 — 같이 가는 길(「강의와 같이 풀기」 = 판단 없이 열기) → 강의 첫 멈춤에서 찍는다.
 //   문항 2 — 일부러 틀린 선지(비튼 자리 자료가 있는 오답) → 대조 길 → 비튼 자리 짚기 → 공개 순간을 찍는다.
 //   전이 — 정답 + 근거 문장으로 혼자 판단.
@@ -37,6 +37,10 @@ const WALKS: Walk[] = [
   { id: 'irrelevant-01', dir: 'irrelevant', wrong: { choice: 2, tap: 2 }, transfer: { choice: 4, sentence: 5 } },
   // 어법 — 근거를 밑줄로 짚는다(문장 번호는 그 밑줄의 문장)
   { id: 'grammar-01', dir: 'grammar', wrong: { choice: 1, tap: 1 }, transfer: { choice: 2, sentence: 2 } },
+  // 순서 · 함축 · 요약(지시문 8 §2)
+  { id: 'order-01', dir: 'order', wrong: { choice: 1, tap: 2 }, transfer: { choice: 4, sentence: 5 } },
+  { id: 'imply-01', dir: 'imply', wrong: { choice: 1, tap: 6 }, transfer: { choice: 3, sentence: 9 } },
+  { id: 'summary-01', dir: 'summary', wrong: { choice: 1, tap: 2 }, transfer: { choice: 2, sentence: 6 } },
 ]
 const ONLY = process.env.BUNDLES?.split(',').filter(Boolean) ?? null
 

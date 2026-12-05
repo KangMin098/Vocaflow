@@ -97,6 +97,16 @@
 .gatePiece[data-at='lock'] { transform: translateX(-24px); box-shadow: inset 0 0 0 3px var(--sc-ink); }
 .gatePiece[data-at='bounce'] { transform: translateX(18px) rotate(2deg); }
 .gatePiece[data-vocab='true'] { outline: 2px dashed var(--sc-sub); outline-offset: 3px; }
+/* 순서 사슬(지시문 8 §2) — 머리 단서가 앞 꼬리에 걸린다 · 고리 없는 이음매는 점선으로 드러낸다 */
+.chain { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.chainItem { display: grid; gap: 6px; opacity: .25; transition: opacity .4s var(--sc-ease); }
+.chainItem[data-on='true'] { opacity: 1; }
+.chainBlock { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 12px; box-shadow: inset 0 0 0 1.5px var(--sc-sub); }
+.chainName { min-width: 3.2em; font-size: 17px; font-weight: 800; }
+.chainLink { margin-left: 22px; padding-left: 14px; border-left: 3px solid var(--sc-ask); font-size: 14px; color: var(--sc-sub); opacity: 0; transform: translateY(-6px); transition: all .45s var(--sc-pop); }
+.chainLink[data-on='true'] { opacity: 1; transform: none; }
+.chainLink[data-link='bare'] { border-left-style: dashed; border-left-color: var(--sc-sub); }
+.chainLink b { color: var(--sc-ink); }
 .flipNote { display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: 8px; background: var(--sc-twistbg); color: var(--sc-twist); font-size: 13px; font-weight: 800; animation: pop .42s var(--sc-pop) both; }
 .flipNote span { display: inline-block; animation: turn .7s var(--sc-ease) both; }
 
@@ -161,6 +171,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .row, .bar, .cells, .cell, .mid, .lid, .lock, .stamp, .num { transition: opacity .2s ease; }
+  .chainLink { transform: none; }
   .gatePiece, .gateStack, .gateOut, .gateFrame { transform: none !important; }
   .gateFlip { animation: none; }
   .tok, .tag, .flipNote, .flipNote span, .frameTag, .pin { animation: none; }

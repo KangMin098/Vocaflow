@@ -9,12 +9,15 @@ import 'server-only'
 
 import type { SupabaseClient } from '@supabase/supabase-js'
 
+import { examLabelOf } from '@/lib/csat/exam-id'
 import { toItemSlug } from '@/lib/csat/item-slug'
+import { teachingModelOf } from '@/lib/csat/teaching-contract'
 import { speakSegments } from '@/lib/csat/lecture/speakable'
 import type { LectureCue, LectureRole, LectureSegment } from '@/lib/csat/lecture/types'
 import { withComputedTimes } from '@/lib/csat/lecture/validate'
 
 import { DEFAULT_SCENE_WORDS, type BundleDef, type ContrastReveal, type FragmentKind, type FragmentPart, type FragmentPause, type FragmentPayload, type ItemReveal, type PublicBundle, type PublicBundleItem, type TaskGrade } from './model'
+import type { BundleEntry } from './progress'
 import blank01 from './blank-01.json'
 import blank01Lecture from './blank-01.lecture.json'
 import gist01 from './gist-01.json'
@@ -25,8 +28,14 @@ import insert01 from './insert-01.json'
 import insert01Lecture from './insert-01.lecture.json'
 import irrelevant01 from './irrelevant-01.json'
 import irrelevant01Lecture from './irrelevant-01.lecture.json'
+import imply01 from './imply-01.json'
+import imply01Lecture from './imply-01.lecture.json'
+import order01 from './order-01.json'
+import order01Lecture from './order-01.lecture.json'
 import purpose01 from './purpose-01.json'
 import purpose01Lecture from './purpose-01.lecture.json'
+import summary01 from './summary-01.json'
+import summary01Lecture from './summary-01.lecture.json'
 
 // ── 강의 조각 원본(규격 v2 §4) ───────────────────────────────────────
 
@@ -60,6 +69,9 @@ const BUNDLES: Record<string, { def: BundleDef; lecture: BundleLectureData | nul
     { def: gist01 as unknown as BundleDef, lecture: lectureOf(gist01Lecture) },
     { def: irrelevant01 as unknown as BundleDef, lecture: lectureOf(irrelevant01Lecture) },
     { def: grammar01 as unknown as BundleDef, lecture: lectureOf(grammar01Lecture) },
+    { def: order01 as unknown as BundleDef, lecture: lectureOf(order01Lecture) },
+    { def: imply01 as unknown as BundleDef, lecture: lectureOf(imply01Lecture) },
+    { def: summary01 as unknown as BundleDef, lecture: lectureOf(summary01Lecture) },
   ].map((b) => [b.def.id, b]),
 )
 
@@ -85,6 +97,27 @@ export function bundleAcceptEvidence(bundleId: string | null, itemId: string): n
   const def = getBundle(bundleId)
   if (!def || !def.items.some((x) => x.id === itemId)) return []
   return [...(def.acceptEvidence?.[itemId] ?? [])]
+}
+
+/** 묶음 목록(지시문 8 §3) — 유형 이름 · 회차 · 시험지 회차만. 한 줄 · 정답 · 근거는 싣지 않는다 */
+export function bundleEntries(): BundleEntry[] {
+  return Object.values(BUNDLES).map(({ def }) => {
+    const papers: BundleEntry['papers'] = []
+    for (const it of def.items) {
+      const [examId, no] = it.id.split('#')
+      const hit = papers.find((x) => x.examId === examId)
+      if (hit) hit.nos.push(Number(no))
+      else papers.push({ examId, nos: [Number(no)] })
+    }
+    return { id: def.id, typeId: def.typeId, typeLabel: teachingModelOf(def.typeId)?.label ?? def.title, exams: papers.map((p) => examLabelOf(p.examId) ?? p.examId), papers }
+  })
+}
+
+/** 이 문항을 담은 묶음(스위치가 켜졌을 때만) — 서가에서 단독으로 연 문항 머리의 한 줄 */
+export function bundleForItem(itemId: string): { id: string; typeLabel: string } | null {
+  if (!bundlesEnabled()) return null
+  const hit = Object.values(BUNDLES).find(({ def }) => def.items.some((x) => x.id === itemId))
+  return hit ? { id: hit.def.id, typeLabel: teachingModelOf(hit.def.typeId)?.label ?? hit.def.title } : null
 }
 
 export function getBundleLecture(id: string): BundleLectureData | null {
