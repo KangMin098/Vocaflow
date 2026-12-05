@@ -15,10 +15,12 @@ import type { DcpStage } from '@/components/practice/DcpPlayer'
 import { pickExplanationText, type DcpChoicePayload, type DcpItem } from '@/lib/learner/dcp'
 import { isBankChoiceDcpType, isChoiceDcpType } from '@/lib/learner/dcp-types'
 import { judgmentRoute } from './judgment-routes'
+import { isUnderlineChoiceDcpType } from '@/lib/learner/dcp-underline'
+import { otherWrongOf, StagedWrongOther } from './StagedWrongOther'
 import type { GuideLecture } from '@/lib/csat/lecture/types'
 import { GuideLecturePlayer } from '../../lecture/GuideLecturePlayer'
 import { L5_PRESENT } from './JudgmentRouteV2'
-import { circled, evidenceQuotesOf, guideRegionsOf, piecesOf, quoteRanges, readEvidenceQuotes, splitExplanation, type EvidenceQuote, type GuideRegion, type Range } from './stagedRead'
+import { circled, evidenceQuotesOf, guideRegionsOf, referentRanges, piecesOf, quoteRanges, readEvidenceQuotes, splitExplanation, type EvidenceQuote, type GuideRegion, type Range } from './stagedRead'
 import s from './staged.module.css'
 
 /** 이 꼭지 유형의 첫 문항으로 볼 곳을 정할 수 있는가 — 안 되면 BankLessonRunner 가 예전 접힌 판단 순서를 그린다 */
@@ -39,6 +41,10 @@ export function lessonStage(lecture: GuideLecture | null = null): DcpStage {
       return <StagedAnswer key={item.id} payload={payload} regions={regions} steps={route.steps} detail={route.detail} submitting={ctx.submitting} onSubmit={ctx.onSubmit} lecture={lecture} />
     },
     wrong: (item, ctx) => {
+      // 밑줄 고르기 · 순서 · 넣기 — 같은 차례(지문 남김 → 나란히 → 까닭). 그릴 수 없는 자료면 null(기본 화면)
+      if (isUnderlineChoiceDcpType(item.type) || item.type === 'order' || item.type === 'insert') {
+        return otherWrongOf(item, ctx) ? <StagedWrongOther key={`${item.id}-${ctx.result.attemptId ?? ''}`} item={item} ctx={ctx} /> : null
+      }
       if (!(isChoiceDcpType(item.type) || isBankChoiceDcpType(item.type)) || !ctx.result.answerKey) return null
       const key = ctx.result.answerKey
       const answer = Number(isBankChoiceDcpType(item.type) ? key.position : key.answer)
@@ -59,8 +65,10 @@ export function evidenceOf(key: Record<string, unknown>, passage: string): Evide
 
 /** 지문 — lit 가 있으면 그 밖은 흐리게(dim) 또는 그 안을 표시(mark). 밑줄 구절은 늘 밑줄 */
 function LitPassage({ payload, lit, mode, label }: { payload: DcpChoicePayload; lit: Range[] | null; mode: 'dim' | 'mark'; label: string }) {
-  // 지칭 표시((a)~(e))가 있는 지문은 원래 그림 그대로 — 표시를 잃지 않게(밝히기는 하지 않는다)
-  if (payload.marks) return <PassageBody passage={payload.passage} underline={payload.underline} marks={payload.marks} />
+  // 지칭 표시((a)~(e))가 있는 지문 — 표시를 잃지 않고 같은 자리 규칙(referentRanges)으로 밝히기 · 표시. 지칭어를 하나도 못 찾으면 원래 그림 그대로
+  const refs = payload.marks ? referentRanges(payload.passage, payload.marks) : []
+  if (payload.marks && refs.length === 0) return <PassageBody passage={payload.passage} underline={payload.underline} marks={payload.marks} />
+  if (refs.length > 0) return <ReferLitPassage passage={payload.passage} refs={refs} lit={lit} mode={mode} label={label} />
   const at = payload.underline ? payload.passage.indexOf(payload.underline) : -1
   const under: Range | null = at >= 0 && payload.underline ? [at, at + payload.underline.length] : null
   const active = lit && lit.length > 0 ? lit : null
@@ -77,6 +85,30 @@ function LitPassage({ payload, lit, mode, label }: { payload: DcpChoicePayload; 
       })}
     </div>
   )
+}
+
+/** 지칭 지문 — 지칭어마다 「(a) 」 표시와 밑줄은 늘 그대로, 그 위에 밝히기(dim) · 인용 표시(mark) */
+function ReferLitPassage({ passage, refs, lit, mode, label }: { passage: string; refs: { start: number; end: number; label: string }[]; lit: Range[] | null; mode: 'dim' | 'mark'; label: string }) {
+  const active = lit && lit.length > 0 ? lit : null
+  const cuts = new Set<number>([0, passage.length])
+  for (const [a, b] of (mode === 'dim' ? lit : active) ?? []) { cuts.add(a); cuts.add(b) }
+  for (const r of refs) { cuts.add(r.start); cuts.add(r.end) }
+  const pts = [...cuts].filter((x) => x >= 0 && x <= passage.length).sort((a, b) => a - b)
+  const out: ReactNode[] = []
+  for (let i = 0; i + 1 < pts.length; i++) {
+    const [st, en] = [pts[i]!, pts[i + 1]!]
+    if (en <= st) continue
+    const text = passage.slice(st, en)
+    const inLit = (lit ?? []).some(([a, b]) => a <= st && en <= b)
+    const ref = refs.find((r) => r.start <= st && en <= r.end) ?? null
+    const head = ref && ref.start === st ? <strong className="font-[700]">{ref.label} </strong> : null
+    if (mode === 'mark' && active && inLit) out.push(<span key={st}>{head}<mark className={ref ? `${s.mark} ${s.under}` : s.mark} data-testid="staged-quote" data-start={st}>{text}</mark></span>)
+    else {
+      const cls = mode === 'dim' && lit !== null ? (inLit ? s.lit : s.dim) : undefined
+      out.push(<span key={st} className={cls} data-lit={mode === 'dim' && lit !== null ? String(inLit) : undefined} data-ref={ref?.label}>{head}{ref ? <span className={s.under}>{text}</span> : text}</span>)
+    }
+  }
+  return <div className={s.passage} aria-label={label} data-testid="staged-passage" data-refer="true" data-lit={lit ? String(lit.length) : 'none'}>{out}</div>
 }
 
 function StagedAnswer({ payload, regions, steps, detail, submitting, onSubmit, lecture = null }: { payload: DcpChoicePayload; regions: [GuideRegion, GuideRegion, GuideRegion]; steps: readonly string[]; detail: readonly string[]; submitting: boolean; onSubmit: (a: { choice: number }) => void; lecture?: GuideLecture | null }) {
@@ -171,7 +203,7 @@ function StagedWrong({ payload, answer, mine, explanation, evidence = [], titleR
   const whyText = split ? split.answer : explanation ?? ''
   const mineText = split && Number.isInteger(mine) ? split.choices[mine] ?? null : null
   const openText = open !== null && split ? split.choices[open] ?? null : null
-  const link = payload.marks ? null : linkOf(evidence, chunk, mine)
+  const link = linkOf(evidence, chunk, mine)
   const found = chunk === 'why' ? quoteRanges(whyText, payload.passage) : chunk === 'mine' ? quoteRanges(mineText, payload.passage) : chunk === 'others' ? quoteRanges(openText, payload.passage) : []
   const quotes: Range[] = link && !found.some(([a]) => a === link.quote.start) ? [...found, [link.quote.start, link.quote.end] as const].sort((a, b) => a[0] - b[0]) : found
   const linkCard = link && (

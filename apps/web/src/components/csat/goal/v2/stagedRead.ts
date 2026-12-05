@@ -5,6 +5,8 @@
 //   · splitExplanation: 해설 한 문단을 「정답 까닭 / 선지별 까닭」 으로 — 글자를 바꾸지 않고 자르기만 한다. 못 자르면 null.
 //   · quoteRanges: 해설 속 큰따옴표 영어 인용이 지문에 글자 그대로 있으면 그 자리. 없으면 밝히지 않는다.
 import type { DcpChoicePayload } from '@/lib/learner/dcp'
+import { splitByMarks, type ReferentMark } from '@/lib/learner/dcp-referents'
+import { passageParagraphs } from '@/components/practice/DcpItems'
 
 import type { Range } from '@/lib/csat/evidence-quotes'
 export type { Range }
@@ -13,7 +15,7 @@ export type { Range }
 export interface GuideRegion { passage: Range[]; choices: boolean; summary: boolean }
 
 /** 볼 곳을 유형 규칙으로 정할 수 있는 유형 — 나머지는 지금 방식(접힌 판단 순서) 그대로 */
-export const GUIDED_TYPES = ['implication', 'blank', 'summary', 'content_match', 'irrelevant', 'order_choice'] as const
+export const GUIDED_TYPES = ['implication', 'blank', 'summary', 'content_match', 'irrelevant', 'order_choice', 'refer', 'long_reference'] as const
 
 /** 문장 범위 — 마침표 · 물음표 · 느낌표(닫는 따옴표 · 괄호 포함) 뒤 공백에서 나눈다. 앞뒤 공백은 범위에 넣지 않는다 */
 export function sentenceRanges(text: string): Range[] {
@@ -38,7 +40,7 @@ function pushTrimmed(out: Range[], text: string, s: number, e: number) {
 const BLANK = /_{3,}|\(\s*_+\s*\)|\[\s*_+\s*\]/
 
 /** 단계별 볼 곳. 이 문항에서 규칙의 전제(밑줄 · 빈칸 · 번호 문장 · 문단)가 지문에 없으면 null — 그 문항은 지금 방식으로 */
-export function guideRegionsOf(type: string, p: Pick<DcpChoicePayload, 'passage' | 'underline' | 'summarySentence'>): [GuideRegion, GuideRegion, GuideRegion] | null {
+export function guideRegionsOf(type: string, p: Pick<DcpChoicePayload, 'passage' | 'underline' | 'summarySentence'> & { marks?: DcpChoicePayload['marks'] }): [GuideRegion, GuideRegion, GuideRegion] | null {
   const text = p.passage
   const all: Range[] = [[0, text.length]]
   const sents = sentenceRanges(text)
@@ -93,9 +95,47 @@ export function guideRegionsOf(type: string, p: Pick<DcpChoicePayload, 'passage'
       if (!lastOfGiven || heads.length < 3) return null
       return [R([lastOfGiven]), R(heads), R(all)]
     }
+    case 'refer':
+    case 'long_reference': {
+      // 지칭 — (a)~(e) 지칭어가 든 문장 → 그 앞 · 뒤 문장(후보 · 말과 행동) → 지칭어 다섯 + 선지. 표시 (a)~(e) 는 늘 그대로
+      const marks = referentRanges(text, p.marks ?? null)
+      if (marks.length === 0) return null
+      const own = uniq(marks.flatMap((m) => sentenceOf([m.start, m.end])))
+      const ctx = uniq(marks.flatMap((m) => around([m.start, m.end]))).filter((r) => !own.some((o) => o[0] === r[0]))
+      if (own.length === 0 || ctx.length === 0) return null
+      return [R(own), R(ctx), R(marks.map((m) => [m.start, m.end] as const), true)]
+    }
     default:
       return null
   }
+}
+
+function uniq(rs: Range[]): Range[] {
+  const out: Range[] = []
+  for (const r of rs) if (!out.some((o) => o[0] === r[0] && o[1] === r[1])) out.push(r)
+  return out.sort((a, b) => a[0] - b[0])
+}
+
+/** 지칭어 (a)~(e) 의 지문 안 자리 — 화면(PassageBody · splitByMarks)과 같은 차례 규칙: 문단마다 이어서 찾고, 구절 안의 지칭어 자리.
+ *  찾지 못한 표시는 빼고(화면도 그리지 않는다) 찾은 것만 돌려준다 */
+export function referentRanges(passage: string, marks: readonly ReferentMark[] | null): { start: number; end: number; label: string }[] {
+  if (!marks || marks.length === 0) return []
+  const out: { start: number; end: number; label: string }[] = []
+  let k = 0
+  let from = 0
+  for (const para of passageParagraphs(passage)) {
+    const base = passage.indexOf(para.body, from)
+    if (base < 0) continue
+    from = base + para.body.length
+    const { segments, next } = splitByMarks(para.body, marks, k)
+    k = next
+    let at = 0
+    for (const seg of segments) {
+      if (seg.mark) out.push({ start: base + at, end: base + at + seg.text.length, label: seg.mark.label })
+      at += seg.text.length
+    }
+  }
+  return out
 }
 
 /** 빈 줄로 나눈 문단의 범위 */
