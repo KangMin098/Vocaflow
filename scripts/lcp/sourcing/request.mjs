@@ -425,7 +425,8 @@ async function cmdCommitArticle(dir, cand, doCommit) {
     writeJson(path.join(dir, 'commit.json'), out)
     const ids = out.articles.map((a) => a.article_id).filter(Boolean)
     fs.writeFileSync(path.join(dir, 'article-ids.txt'), ids.join('\n') + '\n')
-    console.log(`다음: pnpm dlx tsx scripts/acp/process-queue.mjs --articles "${path.join(dir, 'article-ids.txt')}" --commit --limit ${ids.length || 1}`)
+    console.log(`다음: pnpm dlx tsx scripts/acp/process-queue.mjs --articles "${path.join(dir, 'article-ids.txt')}" --commit --keep-vocab --limit ${ids.length || 1}`)
+    console.log('  (--keep-vocab 필수 — 빠지면 어휘 행이 걷혀 발행이 「추출 0단어」 게이트에 막힌다. 막혔으면 scripts/acp/reprocess.mjs --id <id> --keep-vocab --commit)')
     console.log(`그다음: pnpm dlx tsx scripts/lcp/sourcing/request.mjs publish --dir "${dir}" --commit`)
   }
 }

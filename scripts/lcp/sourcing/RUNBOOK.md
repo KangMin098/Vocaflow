@@ -18,7 +18,7 @@ Claude Code `/book-source`·`/book-catalog` 와 Codex `book-source`·`book-catal
   - 「괴담」「무서운 이야기」 → `kind: "short_story"`, `genres: ["horror"]`(SCP 포함).
   - 「시사」「뉴스」 → `kind: "article"`, `genres: ["current_affairs"]`(Wikinews·Global Voices).
   - 「과학 기사」「과학 글」 → `kind: "article"`, `genres: ["science"]`(Our World in Data·Simple Wikipedia·Wikinews 과학).
-  - `kind: "article"` 은 **후보 제시까지만**(commit 이 적재하지 않는다 — 발행 자리 없음, `docs/proposals/lcp-sourcing-p3-articles.md`).
+  - `kind: "article"` 은 commit 이 `library_articles` 에 적재(출처 `attribution`) → `scripts/acp/process-queue.mjs --articles … --commit --keep-vocab` → publish. `--keep-vocab` 이 빠지면 「추출 0단어」 게이트에 막힌다.
 - 확인 단계 경고: 후보에 `rights.territory=kr_only`(미국 보호 중 — 한국 전용) · `needs_legal_check`(본국 만료 규칙만으로 통과) · `share_alike`(개작본도 같은 라이선스 표시) · `takedown_on_request`(PG 갱신 누락)가 있으면 후보 목록에 한 줄 경고를 붙인다.
 - 「학생」→ `audience: "teen"` · 「인기순위」→ `rank: "popularity"` · 「N개」→ `count: N`
 - `after` 를 비우면 주문 말로 정해진다(`defaultAfter`): 「큐레이션해줘/가져와/넣어줘」→ `enqueue` · 「추천해줘/뭐가 있어/골라줘」→ `candidates_only`(목록만 보여 주고 끝 — 받기·적재 없음). 확정은 사용자 말(「1, 3번으로 진행」 → `after: "enqueue"` 로 다시 plan) 또는 `enqueue` 주문일 때 에이전트 선정.

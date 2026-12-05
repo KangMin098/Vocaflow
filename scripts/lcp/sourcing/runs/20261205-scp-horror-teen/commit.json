@@ -1,0 +1,33 @@
+{
+  "kind": "article",
+  "committed_at": "2026-12-05T07:50:58.526Z",
+  "articles": [
+    {
+      "title": "SCP-173: The Sculpture - The Original",
+      "source": "scp_wiki",
+      "source_id": "scp-173",
+      "article_id": "131de146-5f03-4dd8-8da6-30322b65bec2",
+      "state": "신규",
+      "chars": 1393,
+      "license_class": "cc_by_sa"
+    },
+    {
+      "title": "SCP-087: The Stairwell",
+      "source": "scp_wiki",
+      "source_id": "scp-087",
+      "article_id": "11475284-33d4-4758-a097-7cc568dbdaee",
+      "state": "신규",
+      "chars": 2962,
+      "license_class": "cc_by_sa"
+    },
+    {
+      "title": "SCP-3008: A Perfectly Normal, Regular Old IKEA",
+      "source": "scp_wiki",
+      "source_id": "scp-3008",
+      "article_id": "18f594a5-9bbb-4085-9cd8-bc36296d6090",
+      "state": "신규",
+      "chars": 23397,
+      "license_class": "cc_by_sa"
+    }
+  ]
+}
