@@ -119,3 +119,119 @@ DB 는 **읽기만** 한다.
 - `SERIES_SPINE` 의 기존 7단 · `ITEMS_PER_VOLUME` · 기존 세 시리즈의 이름·색·계단 변경
 - 기존 19권의 라벨·지문 변경, `korean_school` 컬럼 변경, V0 전용 유형 신설(README 3절) — 별도 설계다.
 - 시중 상표를 우리 이름·표지에 쓰는 것(`marketExamples` 는 근거 칸이고 표지에 안 찍힌다)
+
+## 결과
+
+작성 2026-12-05 · 리드 Claude Code(Opus 5.5) · 브랜치 `feat/brand-portfolio-20261205`(worktree `D:\workspace\Vocaflow-brand-portfolio-20261205`) · main 통합 안 함(지시대로)
+팀: 리드(0·1단계 뼈대 · 통합 · 6단계) · A 시장 분모 · B 미취학+초등 · C 중등 · D 고등+수능 · G 색 · H 어드민 화면 · I 학습자 화면 · J 표지 견본(결과 2)
+
+### 더한 것
+
+- 브랜드 **15**(+ 기존 Vocaflow = 16, `brand-catalog.ts`, `coreLevels` 로 기본/선행 계산) · 시리즈 **28** · 권 **76**(미취학 7 · 초등 19 · 중등 19 · 고등 17 · 수능 14).
+- 수준 눈금: `level-scale.ts` + `level-scale.snapshot.json`(`vocaflow_levels` V1~V8 · 2026-12-05 MCP 조회와 일치). DB 대조 스크립트 `scripts/textbook/level-scale-check.mjs`.
+- 새 권은 `audienceRung` 으로 만든다: `step` = 시리즈 안 권 번호, `vLevels` = V 하나, `audience` = 실제/선행, `schoolBand` 자리 = 새 표기(「초4~5 · 선행 초1~2」). 기존 세 시리즈는 손대지 않았다 — `brandFingerprint()` = `8ded9c49` 불변을 회귀로 잠갔다.
+- V8 단을 열었다: 눈금 회귀를 「`vocaflow_levels` V1~V8」 기준으로 고쳤다(옛 시리즈는 계속 `SERIES_SPINE` 과 대조). `SERIES_SPINE` 7단은 그대로.
+- 정한 것 · 이유: 화면 소비처가 많아 `schoolBand` 필드를 지우지 않고 새 권은 새 표기를 담게 했다. 옛 라벨이 새 권에 안 들어가는 것은 회귀가 잠근다.
+
+### 생애 자리 (실측 `textbook_shelf_inventory()` 2026-12-05 · 한 권 = 문항 60 · 해설 60)
+
+| 시리즈 | 생애 | 찍을 수 있는 권 |
+|---|---|---|
+| Dot Phonics | **기획** | 0/1 |
+| Dot Spelling · Sprout Words · Nest Sentence | 생산 | 2/2 · 2/2 · 2/2 |
+| Pebble Reading · Pebble Bridge | 생산 | 5/5 · 1/1 |
+| Kite Grammar · Kite Writing | 생산 | 6/6 · 3/3 |
+| Acorn Voca · Acorn Voca Recall | 생산 | 5/5 · 3/3 |
+| Compass Reading · Compass Prep | 생산 | 3/3 · 3/3 |
+| Keystone Grammar · Keystone Writing | 생산 | 3/3 · 3/3 |
+| Anchor Voca · Anchor Voca Recall | 생산 | 4/4 · 3/3 |
+| Summit Reading · Summit Logic | 생산 | 2/2 · 3/3 |
+| Axis Syntax · Axis Grammar | 생산 | 3/3 · 3/3 |
+| Prime Voca · Prime Voca Recall | 생산 | 3/3 · 3/3 |
+| Apex Reading · Apex Logic | 생산 | 1/1 · 2/2 |
+| Zenith Grammar · Zenith Voca | 생산 | 2/2 · 2/2 |
+| Sprint Mini · Sprint Peak | 생산 | 1/1 · 2/2 |
+
+**27 생산 · 1 기획 · 75/76권.** Dot Phonics 가 기획에 머문 이유: 생성형 3종(rhyme · word_meaning · spell_blank)만 쓰는데 그 유형은 DB 재고 집계에 행이 없어 화면 판정이 0 으로 센다. 생성 가능 수는 word_meaning 808 · rhyme 504 · spell_blank 약 528(팀원 B — `elementary.ts` 빌더 조건을 SQL 로 옮긴 **근사**, 수율 스크립트는 `.env.local` 거부로 못 돌림)로 한 권 몫을 넘는다. 숫자를 상수로 끼워 「생산」으로 올리지 않았다 — 생성형 재고를 판정에 넣는 것은 별도 결정이다.
+
+### 뺀 단·유형 · 재고 차이
+
+- 뺀 단·유형: **없다**. 60 미만 단 없음(가장 얇은 단: Axis Grammar 3 = V8 79 · Dot Spelling 1 = V1 74). 재고 0 유형은 생성형 3종뿐(위).
+- 다시 잰 재고가 `portfolio.json` 과 다른 곳: **없다**(B·C·D 모두 76단 일치).
+
+### 시장 분모 (팀원 A · `market-survey.ts`)
+
+- 코퍼스 실측 22(`MARKET_SERIES_TOTAL` · `MARKET_SERIES_BY_KIND`)는 그대로. 그 옆에 **조사 분모 48**(README 2절 브랜드별 시중 자리 · 2026-12-05)을 이름을 갈라 두고, 화면은 「분모 48 = 시중 조사 (코퍼스 실측은 22)」로 출처를 적는다.
+- 학교급 × 칸: 미취학 vocab 2 · phonics 3 · writing 2 / 초등 reading 3 · vocab 3 · grammar 2 / 중등 reading 2 · vocab 3 · grammar 4 · exam 2 / 고등 reading 4 · vocab 3 · syntax 1 · grammar 3 / 수능 vocab 2 · grammar 1 · exam 8.
+- **못 잰 칸(null)**: integrated 전 학교급, 그 밖에 위에 없는 칸 전부. 화면은 「못 잼」.
+- 회귀: 「정의 ≤ 시장」은 조사 분모 기준. 「marketSeries 합」은 (kind, 학교급) 칸마다 한 번만 세고, null 은 빼고, 같은 칸 시리즈끼리 값이 같은지 본다. 넘친 칸 없음.
+
+### 검수 메모 처리
+
+- **REVIEW-1 A 색** → REVIEW-2 1 로 다시 했다(아래 표).
+- **REVIEW-1 B 열 축** → 카탈로그·발주 격자의 열을 V 수준(열 머리 `levelAudienceLabel`)으로, 권 번호는 칸 안 「n권」. `SERIES_STEPS` 삭제. 키 추적: `render-volume` · `build-volume` · `contents-snapshot` 은 `--band` 를 V 로 받고 `resolveVolumeTarget` 이 `vLevels.includes(band)` 로 권을 찾는다. 조판 기록의 `step` 열에는 `rung.step`(권 번호)이 들어가 `publishedKeys`(`series|step`)가 새 시리즈에서도 같은 뜻으로 맞물린다. 기존 세 시리즈는 키 불변. **어긋났던 곳**: 화면이 내던 명령의 `--band` 가 `v.step` 이었다(새 시리즈에서 남의 권을 찾는다) → `renderCommand` · `contentsCommand` · 카탈로그 「찍는 법」 · 드레인 명령을 V 로 고치고 회귀로 잠갔다. 키가 (series, V)라 「한 시리즈 안 V 중복 없음」 회귀를 더했다.
+- **REVIEW-1 C `schoolBand` 사용처**
+
+  | 사용처 | 쓰임 | 처리 |
+  |---|---|---|
+  | `admin/csat/new/page.tsx` `grades` | 묶음 키(독해만 읽음) | `view.levels`(V 눈금)로 바꿈 · 「page 에 schoolBand 없음」 회귀 |
+  | `lib/csat/series-model.ts` `SERIES_STEPS` | 시리즈 사이 공통 열 | 삭제 → V 열(`levelColumns`) |
+  | `lib/csat/order-view.ts` · `series-view.ts` | 표시 | `levelLabel` · `role` 을 함께 채움 |
+  | `lib/textbook/shelf-stage.ts` `stageOf` · `groupByStage` | 매대 묶음 키 | **결함이었다**: 새 표기가 `null` → 권마다 「모르는 밴드」 매대. 실제 수준 하한으로 매대 판정 · 회귀 |
+  | `lib/textbook/shelf-filter.ts` · `ShelfControls` 학령 칩 · `shelf-search.ts` | 필터·검색 | 권의 값에서 축을 뽑아 빠지지 않음 — 전 카탈로그 권 대상 회귀 2건 |
+  | `lib/csat/factory.ts` · `blueprint` · `press` | `SERIES_SPINE` 전용 | 그대로(독해 사다리만 돈다) |
+  | `MyTextbooks` · `TextbookShelf` · `VolumeDossier` · `LevelChart` · `vocab/*` · `video-factory` | 표시만 | 그대로(새 표기가 보인다) |
+
+- **REVIEW-1 D 기본/선행** → `BrandDef.coreLevels`(portfolio `coreLevels`) + `rungRole(brand, v)`. 카탈로그·발주 칸마다 「n권 · 기본/선행」을 적고 브랜드 머리로 가른다 — V6 의 Acorn Voca 5(선행) · Anchor Voca 3(선행) · Prime Voca 1(기본)이 뭉치지 않는다.
+- **REVIEW-2 1 색** — 15 브랜드 hue 가 전부 다르고 서로 15° 이상, 같은 구간끼리 40° 이상, 기존 세 색과 20° 이상(최소 22.1°), 한 브랜드 두 시리즈는 15° 이하. 회귀는 `series-defs/accents.test.ts`.
+
+| 구간 | 같은 구간 최소 hue 차 | 브랜드 · hue | 시리즈 accent |
+|---|---|---|---|
+| 미취학 | 44° | Dot 12 | dot-phonics #7E5950 · dot-spelling #C51000 |
+| | | Sprout 56 | sprout-words #686400 |
+| | | Nest 322 | nest-sentence #B41489 |
+| 초등 | 42° | Pebble 72 | pebble-reading #546A13 · pebble-bridge #626440 |
+| | | Kite 114 | kite-grammar #007202 · kite-writing #306F25 |
+| | | Acorn 355 | acorn-voca #C11529 · acorn-voca-recall #A04450 |
+| 중등 | 43° | Compass 132 | compass-reading #256F2B · compass-prep #007124 |
+| | | Keystone 175 | keystone-grammar #146C6F · keystone-writing #436869 |
+| | | Anchor 222 | anchor-voca #2F5EBA · anchor-voca-recall #0055E6 |
+| 고등 | 42° | Summit 191 | summit-reading #006C76 · summit-logic #2C6883 |
+| | | Axis 237 | axis-syntax #5A55B7 · axis-grammar #454FDE |
+| | | Prime 279 | prime-voca #745686 · prime-voca-recall #9430BF |
+| 수능 | 44° | Apex 207 | apex-reading #155FBF · apex-logic #11679C |
+| | | Zenith 295 | zenith-grammar #9D359F · zenith-voca #AC09B1 |
+| | | Sprint 339 | sprint-mini #BB2145 · sprint-peak #904D61 |
+
+Vocaflow 153 과 기존 #2E7D5A · #8B5CF6 · #B5803A 는 바꾸지 않았다. `series-ink` 자 실측:
+
+| 범위 | 기준 | 실측 최소 |
+|---|---|---|
+| 같은 매대 · 표지 면 | 24 | 36.2 |
+| 같은 매대 · 모든 깊이 | 16 | 16.1 — 경계에 붙어 있어 색 하나만 바꿔도 깨질 수 있다 |
+| 31색 전체 · 표지 면 | 12 | **12.5**(전 배치 9.8) |
+| 종이 대비 | 4.5:1 | 전부 충족 |
+
+- 정한 것 · 이유: `seriesInk` 는 같은 깊이의 모든 시리즈를 같은 휘도로 맞춘다. 그래서 **31색 전체를 모든 깊이에서 24 넘게 떼는 배치는 없다**(측정 최선 16.0). `series-ink.test.ts` 의 「같은 단 다른 시리즈」 검사는 「같은 매대(같은 학교급 + 전 학령)」로 좁혔고, 기존 세 시리즈끼리는 옛 기준 24 를 유지했다. 한 권짜리 시리즈는 「끝과 끝」 검사를 건너뛴다. 수능의 「짙은 색」도 같은 이유로 hue(차가운 쪽)로만 냈다.
+
+### 0단계 보고 — 지문 길이창
+
+`level-chart.ts` 의 `V_TO_MARKET_BUCKET` 은 바꾸지 않았다. 초등 브랜드의 V5·V6 권(Pebble Reading 4·5 · Kite Grammar 5·6 · Acorn Voca 4·5)은 이 표대로면 「고1·고2 길이창」으로 조판된다. 선행 학습자(초5~중1)에게 고등 길이 지문이 맞는지는 판단이 필요하다. V5·V6 재고 풀은 학교급을 가리지 않고 같으므로, 길이창을 학교급으로 가를지 V 로 둘지는 별도 결정으로 넘긴다.
+
+### 회귀 · 검증
+
+- `pnpm --filter @vocaflow/library-pipeline exec vitest run src/textbook` — 92 파일 · 1,879 통과.
+- web `vitest run src/app/admin/csat src/lib/csat src/lib/textbook src/components/library/textbooks src/lib/video` — 5,243 통과 · 5 실패. 실패 5건(`embargo-gate-coverage` 1 · `exam-id` 3 · `principle-save` 1)은 **손대지 않은 main(`Vocaflow-main-serving`)에서도 같은 5건이 실패**한다 — 이번 변경과 무관.
+- 타입: library-pipeline `tsc --noEmit` 오류 0. web `tsc`(힙 12GB)는 오류 9건인데 전부 이번에 안 바꾼 파일(`curation/story-view.ts` · `reader/__tests__/*` · `scriptquiz/questions.ts` 등)이다. 바꾼 파일은 0건.
+- eslint(바꾼 web 파일) 깨끗.
+- `practice-gate-sql.test.ts`: 보류 SQL(`_pending_textbook_practice_publish_gate.sql`, DB 승인 대상 생성물)이 카탈로그 전체와 같기를 요구한다. SQL 을 다시 생성하면 승인 SHA 가 바뀌므로 재생성하지 않고, 회귀를 그 SQL 이 덮는 Vocaflow 브랜드 세 시리즈로 좁혔다(주석).
+- 커밋: `379bb6659`(본체) · 결과 절과 색 재배치는 이 절과 같은 커밋.
+
+### 남은 일
+
+1. **화면 확인 · 캡처(`shots/`)를 못 했다.** worktree 에 `apps/web/.env.local` 이 없고, 복사는 이 세션의 거부 규칙에 막혔다(우회하지 않음). 그 파일을 worktree 에 두거나 main 통합 뒤 3000 서버에서 `/admin/csat/catalog` · `/new` · `/blueprint` 를 열어 확인해야 한다. 같은 이유로 `level-scale-check.mjs` DB 대조와 생성형 수율 스크립트도 못 돌렸다(DB 값은 MCP 로 대조해 일치).
+2. 보류 SQL `_pending_textbook_practice_publish_gate.sql` 에 28 시리즈 대응 행 넣기 — 재생성은 DB 승인 대상(새 SHA).
+3. Dot Phonics 생애: 생성형 재고를 판정에 넣을지 결정.
+4. 초등 V5·V6 권의 지문 길이창(0단계 보고).
+5. 영상 번들(`apps/web/scripts/video-source.mts`)은 다시 구우면 draft 새 시리즈 영상 스펙이 31개로 는다 — 걸러낼지 결정(팀원 I 보고).
+6. main 로컬 통합 — 검수 세션 지시 뒤.

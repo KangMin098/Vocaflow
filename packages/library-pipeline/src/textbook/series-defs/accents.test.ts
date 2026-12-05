@@ -21,7 +21,6 @@ const BAND: Record<string, string> = {
 /** 시리즈 id 의 앞 토막이 브랜드 id 다(`acorn-voca-recall` → `acorn`). */
 const brandOf = (id: string) => id.split('-')[0]!
 
-const ORDER = ['미취학', '초등', '중등', '고등', '수능']
 const EXISTING_HUE = EXISTING.map(hueOf)
 
 function hueOf(hex: string): number {
@@ -86,10 +85,10 @@ describe('브랜드 · 시리즈 색 표', () => {
     }
   })
 
-  it('31색 전체: 표지 면(t=0) 8 넘게 갈린다 — 구간이 hue 를 번갈아 쓰므로 다른 매대끼리는 약하다', () => {
+  it('31색 전체: 표지 면(t=0) 12 넘게 갈린다', () => {
     for (const [a, b] of pairs()) {
       const d = rgbDistance(a.inks[0]!, b.inks[0]!)
-      expect(d, `${a.id} · ${b.id} ${d.toFixed(1)}`).toBeGreaterThan(8)
+      expect(d, `${a.id} · ${b.id} ${d.toFixed(1)}`).toBeGreaterThan(12)
     }
   })
 
@@ -103,24 +102,22 @@ describe('브랜드 · 시리즈 색 표', () => {
   describe('브랜드 hue', () => {
     const brands = Object.keys(BAND)
 
-    it('같은 구간 브랜드끼리 40° 이상 · 이웃 구간끼리 25° 이상', () => {
+    it('15 브랜드 hue 가 모두 다르고 서로 15° 이상 · 같은 구간끼리 40° 이상', () => {
       for (let i = 0; i < brands.length; i += 1) {
         for (let j = i + 1; j < brands.length; j += 1) {
           const a = brands[i]!
           const b = brands[j]!
-          const gap = Math.abs(ORDER.indexOf(BAND[a]!) - ORDER.indexOf(BAND[b]!))
-          if (gap > 1) continue
           const d = hueGap(BRAND_HUE[a as keyof typeof BRAND_HUE], BRAND_HUE[b as keyof typeof BRAND_HUE])
-          expect(d, `${a}(${BAND[a]}) · ${b}(${BAND[b]}) hue 차 ${d}°`).toBeGreaterThanOrEqual(gap === 0 ? 40 : 25)
+          expect(d, `${a}(${BAND[a]}) · ${b}(${BAND[b]}) hue 차 ${d}°`).toBeGreaterThanOrEqual(BAND[a] === BAND[b] ? 40 : 15)
         }
       }
     })
 
-    it('기존 세 시리즈 hue(전 학령 · 모든 매대)와 40° 이상', () => {
+    it('기존 세 시리즈 hue 와 20° 이상', () => {
       for (const b of brands) {
         for (const h of EXISTING_HUE) {
           const d = hueGap(BRAND_HUE[b as keyof typeof BRAND_HUE], h)
-          expect(d, `${b} · 기존 ${h.toFixed(1)}° 차 ${d.toFixed(1)}°`).toBeGreaterThanOrEqual(40)
+          expect(d, `${b} · 기존 ${h.toFixed(1)}° 차 ${d.toFixed(1)}°`).toBeGreaterThanOrEqual(20)
         }
       }
     })
