@@ -63,7 +63,10 @@ export function DcpPlayer({
   blankContextCompare = false,
   outcomeUnknownNotice = true,
   regionLabel = '구문 연습',
+  stage,
 }: {
+  /** 단계 재생(opt-in) — 학습지도 꼭지 화면만 넣는다. 없으면 예전 화면 그대로 */
+  stage?: DcpStage
   items: DcpItem[]
   /** 화면 읽기에 들리는 영역 이름(opt-in) — 없으면 「구문 연습」. 교재 꼭지처럼 구문 연습이 아닌 자리만 바꾼다 */
   regionLabel?: string
@@ -427,6 +430,21 @@ export function DcpPlayer({
 
   if (!item) return null
 
+  // 단계 재생(opt-in) — 함수가 null 이면 그 문항은 기본 화면
+  const staged = {
+    answer: stage?.answer && (phase === 'answering' || phase === 'grading') ? stage.answer(item, { submitting: phase === 'grading', onSubmit: (a) => void handleSubmit(a) }) : null,
+    wrong: stage?.wrong && phase === 'graded' && result && !result.correct
+      ? stage.wrong(item, {
+          result,
+          submitted,
+          titleRef: feedbackFocus ? feedbackTitleRef : undefined,
+          causes: causeChips ? <CauseChips cause={cause} onCause={handleCause} causeFailed={!!causeFailed && causeFailed.item === item && causeFailed.attemptId === result.attemptId && causeFailed.cause === cause} causeHref={causeHref} causeLabel={causeLabel} /> : null,
+          // 단계 재생 안의 「다음」(덩어리 넘기기)과 헷갈리지 않게 문항 이동은 「다음 문항」
+          next: <NextButton onNext={handleNext} label={isLast ? '마치기' : '다음 문항'} />,
+        })
+      : null,
+  }
+
   return (
     <section aria-label={regionLabel} className="flex flex-col gap-4">
       {/* 진행 */}
@@ -489,7 +507,9 @@ export function DcpPlayer({
         data-testid="dcp-item-start"
         className="rounded-[var(--r-lg)] border border-[var(--bd)] bg-[var(--bg2)] p-4 shadow-[var(--sh-sm)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)]"
       >
-        {phase === 'graded' && result ? (
+        {phase === 'graded' && result && !result.correct && staged.wrong ? (
+          staged.wrong
+        ) : phase === 'graded' && result ? (
           <Feedback item={item} result={result} submitted={submitted} cause={cause} titleRef={feedbackFocus ? feedbackTitleRef : undefined} onCause={handleCause} causeFailed={!!causeFailed && causeFailed.item === item && causeFailed.attemptId === result.attemptId && causeFailed.cause === cause} onNext={handleNext} isLast={isLast} review={!causeChips ? 'noCause' : false} causeHref={causeHref} causeLabel={causeLabel} blankContextCompare={blankContextCompare} pre={preShown ? <PreEvidenceNote key={`pre-${item.id}`} sentence={preShown.sentence} /> : null} extra={afterFeedback ? <div key={`extra-${item.id}`}>{afterFeedback}</div> : null} />
         ) : isUnderlineChoiceDcpType(item.type) ? (
           <DcpUnderlineChoiceItem
@@ -497,6 +517,8 @@ export function DcpPlayer({
             submitting={phase === 'grading'}
             onSubmit={handleSubmit}
           />
+        ) : staged.answer ? (
+          staged.answer
         ) : isChoiceDcpType(item.type) || isBankChoiceDcpType(item.type) ? (
           <DcpChoiceItem
             payload={item.payload as DcpChoicePayload}
@@ -758,46 +780,66 @@ function Feedback({
       {extra}
 
       {/* 오답이면 error_cause 1-tap */}
-      {!correct && review === false && (
-        <div className="flex flex-col gap-2">
-          <p className="font-display text-[12px] font-[700] text-[var(--t2)]">어떤 점이 어려웠나요? (선택)</p>
-          <div className="flex flex-wrap gap-2">
-            {ERROR_CAUSES.map((ec) => (
-              <button
-                key={ec.cause}
-                type="button"
-                onClick={() => onCause(ec.cause)}
-                aria-pressed={cause === ec.cause}
-                className="inline-flex min-h-[44px] items-center rounded-[var(--r-md)] border px-3 font-display text-[12px] font-[700] transition-all duration-[var(--dur-normal)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)]"
-                style={
-                  cause === ec.cause
-                    ? { borderColor: 'var(--p)', background: 'var(--p-light)', color: 'var(--p)' }
-                    : { borderColor: 'var(--bd)', background: 'var(--bg)', color: 'var(--t2)' }
-                }
-              >
-                {ec.label}
-              </button>
-            ))}
-          </div>
-          {causeFailed && (
-            <p role="status" className="break-keep font-body text-[12.5px] leading-relaxed text-[var(--t1)]" data-testid="dcp-cause-failed">
-              원인 기록을 확인하지 못했어요. 고른 칩을 다시 누르면 한 번 더 기록해 볼게요. 답 · 해설 · 다음 이동은 그대로예요.
-            </p>
-          )}
-          {cause && <CauseTip cause={cause} href={causeHref?.[cause]} label={causeLabel?.[cause]} />}
-        </div>
-      )}
+      {!correct && review === false && <CauseChips cause={cause} onCause={onCause} causeFailed={causeFailed} causeHref={causeHref} causeLabel={causeLabel} />}
 
-      <button
-        type="button"
-        onClick={onNext}
-        className="inline-flex min-h-[44px] items-center justify-center gap-2 self-start rounded-[var(--r-md)] bg-[var(--ju)] px-5 font-display text-[14px] font-[700] text-[var(--on-ju)] shadow-[var(--sh-xs)] transition-all duration-[var(--dur-normal)] hover:bg-[var(--ju-ink)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--t1)]"
-      >
-        {review === true ? '요약으로' : isLast ? '마치기' : '다음'}
-        <ArrowRight size={15} strokeWidth={2.25} aria-hidden />
-      </button>
+      <NextButton onNext={onNext} label={review === true ? '요약으로' : isLast ? '마치기' : '다음'} />
     </div>
   )
+}
+
+/** 오답 원인 칩(선택) — 기본 피드백과 단계 재생(stage.wrong)이 같은 것을 쓴다 */
+function CauseChips({ cause, onCause, causeFailed, causeHref, causeLabel }: { cause: DcpErrorCause | null; onCause: (c: DcpErrorCause) => void; causeFailed: boolean; causeHref?: Partial<Record<DcpErrorCause, string>>; causeLabel?: Partial<Record<DcpErrorCause, string>> }) {
+  return (
+    <div className="flex flex-col gap-2">
+      <p className="font-display text-[12px] font-[700] text-[var(--t2)]">어떤 점이 어려웠나요? (선택)</p>
+      <div className="flex flex-wrap gap-2">
+        {ERROR_CAUSES.map((ec) => (
+          <button
+            key={ec.cause}
+            type="button"
+            onClick={() => onCause(ec.cause)}
+            aria-pressed={cause === ec.cause}
+            className="inline-flex min-h-[44px] items-center rounded-[var(--r-md)] border px-3 font-display text-[12px] font-[700] transition-all duration-[var(--dur-normal)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)]"
+            style={
+              cause === ec.cause
+                ? { borderColor: 'var(--p)', background: 'var(--p-light)', color: 'var(--p)' }
+                : { borderColor: 'var(--bd)', background: 'var(--bg)', color: 'var(--t2)' }
+            }
+          >
+            {ec.label}
+          </button>
+        ))}
+      </div>
+      {causeFailed && (
+        <p role="status" className="break-keep font-body text-[12.5px] leading-relaxed text-[var(--t1)]" data-testid="dcp-cause-failed">
+          원인 기록을 확인하지 못했어요. 고른 칩을 다시 누르면 한 번 더 기록해 볼게요. 답 · 해설 · 다음 이동은 그대로예요.
+        </p>
+      )}
+      {cause && <CauseTip cause={cause} href={causeHref?.[cause]} label={causeLabel?.[cause]} />}
+    </div>
+  )
+}
+
+function NextButton({ onNext, label }: { onNext: () => void; label: string }) {
+  return (
+    <button
+      type="button"
+      onClick={onNext}
+      className="inline-flex min-h-[44px] items-center justify-center gap-2 self-start rounded-[var(--r-md)] bg-[var(--ju)] px-5 font-display text-[14px] font-[700] text-[var(--on-ju)] shadow-[var(--sh-xs)] transition-all duration-[var(--dur-normal)] hover:bg-[var(--ju-ink)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--t1)]"
+    >
+      {label}
+      <ArrowRight size={15} strokeWidth={2.25} aria-hidden />
+    </button>
+  )
+}
+
+/**
+ * 단계 재생(opt-in · 학습지도 꼭지 화면만) — 선택지 문항의 풀기 전 화면과 틀린 뒤 화면을 바꿔 그린다.
+ * 함수가 null 을 돌려주면 그 문항은 기본 화면 그대로. 채점 · 원인 기록 · 다음 이동은 플레이어의 것을 그대로 쓴다.
+ */
+export interface DcpStage {
+  answer?: (item: DcpItem, ctx: { submitting: boolean; onSubmit: (answer: { choice: number }) => void }) => ReactNode | null
+  wrong?: (item: DcpItem, ctx: { result: DcpGradeOk; submitted: Record<string, unknown> | null; titleRef?: Ref<HTMLParagraphElement>; causes: ReactNode; next: ReactNode }) => ReactNode | null
 }
 
 /** 제출한 선택지(번호 · 문구) — 의미 선택 유형의 근거 짚기가 되짚는다. 못 읽으면 null */

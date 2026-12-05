@@ -33,7 +33,8 @@ describe('꼭지 주 단추의 초점 테두리', () => {
   const player = read('DcpPlayer.tsx')
   const targets = {
     제출: classNear(items, '\n      제출\n'),
-    '다음 · 마치기': classNear(player, "{review === true ? '요약으로' : isLast ? '마치기' : '다음'}"),
+    // 「다음」/「마치기」/「요약으로」 단추는 NextButton 하나(기본 피드백 · 단계 재생 공용) — 그 안의 {label}
+    '다음 · 마치기': classNear(player.slice(player.indexOf('function NextButton')), '\n      {label}\n'),
     '돌아가기 링크': linkClass(player),
   }
   for (const [name, cls] of Object.entries(targets)) {

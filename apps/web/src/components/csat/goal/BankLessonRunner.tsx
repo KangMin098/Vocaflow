@@ -8,7 +8,7 @@
 'use client'
 
 import Link from 'next/link'
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 
 import { DcpPlayer } from '@/components/practice/DcpPlayer'
 import { track } from '@/lib/analytics/client'
@@ -20,6 +20,7 @@ import { JudgmentRouteV2 } from './v2/JudgmentRouteV2'
 import journey from './v2/goal-journey.module.css'
 import { judgmentRoute } from './v2/judgment-routes'
 import { InsertLessonTraining } from './v2/InsertLessonTraining'
+import { guidedFor, lessonStage } from './v2/StagedChoice'
 import { OUTCOME_COPY, trainingItemHref, trainingMapHref, trainingRecheckHref, type InsertTraining } from '@/lib/csat/map/v5/reading-training'
 import { plainText } from '@/lib/csat/map/v5/plain-words'
 import { plainTree } from './v2/plainTree'
@@ -134,6 +135,9 @@ export function BankLessonRunner({ lesson, items, dropped, productId, all = [], 
 
   const walkEl = useWalk ? <LessonWalkV2 data={walk!} saved={finish === 'saved'} next={next} mapHref={backHref} /> : null
   const isInsertRun = screenV2 && lesson.itemType === 'insert' && items.every((i) => i.type === 'insert')
+  // 단계 재생은 새 화면에서만 — 풀기 전 볼 곳(유형 규칙이 서는 꼭지) · 틀린 뒤 지문을 남긴 차례(선택지 문항 전부)
+  const stage = useMemo(() => (screenV2 ? lessonStage() : undefined), [screenV2])
+  const guided = screenV2 && guidedFor(lesson.itemType, items)
 
   return <>{plainTree((
     <main className={`${screenV2 ? journey.screen + ' ' : ''}mx-auto max-w-3xl break-keep px-6 py-8 text-[var(--t1)]`} data-testid="bank-lesson" data-lesson={lesson.lessonId}>
@@ -149,7 +153,8 @@ export function BankLessonRunner({ lesson, items, dropped, productId, all = [], 
         {lesson.done && !walking && <p className="mt-1 text-[var(--t2)]" data-testid="bank-lesson-again">이미 마친 꼭지예요. 다시 풀면 풀이 기록은 더해지지만 마친 수는 그대로예요.</p>}
         {dropped > 0 && <p className="mt-1 text-[var(--t2)]" data-testid="bank-lesson-dropped">이 꼭지의 문항 {dropped}개는 화면이 그릴 수 없어 뺐어요.</p>}
       </header>
-      {screenV2 && lesson.itemType!=='insert' && finish === 'none' && judgmentRoute(lesson.itemType) && <details className="mb-4 rounded-xl border border-[var(--bd)] p-3"><summary className="min-h-[44px] cursor-pointer py-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)]">{judgmentRoute(lesson.itemType)!.name} — {judgmentRoute(lesson.itemType)!.steps.join(' → ')}</summary><JudgmentRouteV2 itemTypes={[lesson.itemType]} /></details>}
+      {/* 볼 곳을 유형 규칙으로 정할 수 있는 꼭지는 판단 단계를 지문 위에 얹는다(StagedChoice) — 아니면 예전처럼 접힌 한 줄 */}
+      {screenV2 && lesson.itemType!=='insert' && finish === 'none' && judgmentRoute(lesson.itemType) && !guided && <details className="mb-4 rounded-xl border border-[var(--bd)] p-3"><summary className="min-h-[44px] cursor-pointer py-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)]">{judgmentRoute(lesson.itemType)!.name} — {judgmentRoute(lesson.itemType)!.steps.join(' → ')}</summary><JudgmentRouteV2 itemTypes={[lesson.itemType]} /></details>}
       {started === 'starting' && <p role="status" data-testid="bank-lesson-starting">꼭지를 여는 중이에요…</p>}
       {started === 'failed' && (
         <div role="alert" data-testid="bank-lesson-start-failed">
@@ -157,7 +162,7 @@ export function BankLessonRunner({ lesson, items, dropped, productId, all = [], 
           <button type="button" onClick={() => void start()} className="mt-2 min-h-[44px] rounded-md border border-[var(--bd)] px-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)]">다시 시도</button>
         </div>)}
       {started === 'started' && (
-        isInsertRun ? <InsertLessonTraining key={lesson.lessonId} items={items} grade={grade} onGraded={onGraded} onExplanation={()=>{sawExplanation.current=true}} /> : <DcpPlayer regionLabel="교재 꼭지" items={items} grade={grade} onGraded={onGraded} backHref={backHref} backCta="학습지도로 돌아가기" backFresh feedbackFocus doneCopy={doneCopy} doneSlot={walkEl ?? undefined} />
+        isInsertRun ? <InsertLessonTraining key={lesson.lessonId} items={items} grade={grade} onGraded={onGraded} onExplanation={()=>{sawExplanation.current=true}} /> : <DcpPlayer regionLabel="교재 꼭지" items={items} grade={grade} onGraded={onGraded} backHref={backHref} backCta="학습지도로 돌아가기" backFresh feedbackFocus doneCopy={doneCopy} doneSlot={walkEl ?? undefined} stage={stage} />
       )}
       {isInsertRun && finish !== 'none' && finish !== 'failed' && walkEl}
       {finish === 'saving' && <p role="status" className="mt-3" data-testid="bank-lesson-finishing">마친 것으로 저장하는 중이에요…</p>}

@@ -1,0 +1,166 @@
+// apps/web/src/components/csat/goal/v2/StagedChoice.tsx
+'use client'
+//
+// 꼭지 풀이의 단계 재생(학습지도 새 화면 · DcpPlayer stage prop 으로만 들어간다).
+//   · 풀기 전: 판단 단계를 지문 바로 위에 — 누르면 지문에서 볼 곳만 밝아지고 나머지는 흐려진다. 답은 말하지 않는다.
+//     누른 것은 채점 · 판정 · 기록 어디에도 들어가지 않는다(화면 상태뿐).
+//   · 틀린 뒤: 지문을 그대로 두고 한 번에 한 덩어리 — ① 고른 선지와 정답 나란히 ② 정답의 까닭 ③ 고른 선지 설명 ④ 나머지는 누른 것만.
+//     해설은 글자를 바꾸지 않고 자르기만 한다(stagedRead.splitExplanation). 못 자르면 한 덩어리.
+import { useEffect, useRef, useState, type ReactNode, type Ref } from 'react'
+import { Check, X } from 'lucide-react'
+
+import { PassageBody, DcpChoiceItem } from '@/components/practice/DcpItems'
+import type { DcpStage } from '@/components/practice/DcpPlayer'
+import { pickExplanationText, type DcpChoicePayload, type DcpItem } from '@/lib/learner/dcp'
+import { isBankChoiceDcpType, isChoiceDcpType } from '@/lib/learner/dcp-types'
+import { judgmentRoute } from './judgment-routes'
+import { circled, guideRegionsOf, piecesOf, quoteRanges, splitExplanation, type GuideRegion, type Range } from './stagedRead'
+import s from './staged.module.css'
+
+/** 이 꼭지 유형의 첫 문항으로 볼 곳을 정할 수 있는가 — 안 되면 BankLessonRunner 가 예전 접힌 판단 순서를 그린다 */
+export function guidedFor(itemType: string, items: readonly DcpItem[]): boolean {
+  const it = items.find((i) => isChoiceDcpType(i.type) || isBankChoiceDcpType(i.type))
+  return !!judgmentRoute(itemType) && !!it && guideRegionsOf(it.type, it.payload as DcpChoicePayload) !== null
+}
+
+/** 학습지도 꼭지 화면의 단계 재생 — 선택지 문항만. 밑줄 · 순서 · 넣기 문항은 null(기본 화면) */
+export function lessonStage(): DcpStage {
+  return {
+    answer: (item, ctx) => {
+      if (!(isChoiceDcpType(item.type) || isBankChoiceDcpType(item.type))) return null
+      const payload = item.payload as DcpChoicePayload
+      const regions = guideRegionsOf(item.type, payload)
+      const route = judgmentRoute(item.type)
+      if (!regions || !route) return null
+      return <StagedAnswer key={item.id} payload={payload} regions={regions} steps={route.steps} detail={route.detail} submitting={ctx.submitting} onSubmit={ctx.onSubmit} />
+    },
+    wrong: (item, ctx) => {
+      if (!(isChoiceDcpType(item.type) || isBankChoiceDcpType(item.type)) || !ctx.result.answerKey) return null
+      const key = ctx.result.answerKey
+      const answer = Number(isBankChoiceDcpType(item.type) ? key.position : key.answer)
+      if (!Number.isInteger(answer) || answer < 1 || answer > 5) return null
+      return <StagedWrong key={`${item.id}-${ctx.result.attemptId ?? ''}`} payload={item.payload as DcpChoicePayload} answer={answer} mine={Number(ctx.submitted?.choice)} explanation={pickExplanationText(key)} titleRef={ctx.titleRef} causes={ctx.causes} next={ctx.next} />
+    },
+  }
+}
+
+/** 지문 — lit 가 있으면 그 밖은 흐리게(dim) 또는 그 안을 표시(mark). 밑줄 구절은 늘 밑줄 */
+function LitPassage({ payload, lit, mode, label }: { payload: DcpChoicePayload; lit: Range[] | null; mode: 'dim' | 'mark'; label: string }) {
+  // 지칭 표시((a)~(e))가 있는 지문은 원래 그림 그대로 — 표시를 잃지 않게(밝히기는 하지 않는다)
+  if (payload.marks) return <PassageBody passage={payload.passage} underline={payload.underline} marks={payload.marks} />
+  const at = payload.underline ? payload.passage.indexOf(payload.underline) : -1
+  const under: Range | null = at >= 0 && payload.underline ? [at, at + payload.underline.length] : null
+  const active = lit && lit.length > 0 ? lit : null
+  const pieces = piecesOf(payload.passage, mode === 'dim' ? (lit ? lit : null) : active, under)
+  return (
+    <div className={s.passage} aria-label={label} data-testid="staged-passage" data-lit={lit ? String(lit.length) : 'none'}>
+      {pieces.map((p, i) => {
+        const cls = [p.under ? s.under : '', mode === 'dim' ? (lit === null ? '' : p.lit ? s.lit : s.dim) : ''].filter(Boolean).join(' ') || undefined
+        if (mode === 'mark' && active && p.lit) return <mark key={i} className={[s.mark, p.under ? s.under : ''].filter(Boolean).join(' ')} data-testid="staged-quote">{p.text}</mark>
+        return <span key={i} className={cls} data-lit={mode === 'dim' && lit !== null ? String(p.lit) : undefined}>{p.text}</span>
+      })}
+    </div>
+  )
+}
+
+function StagedAnswer({ payload, regions, steps, detail, submitting, onSubmit }: { payload: DcpChoicePayload; regions: [GuideRegion, GuideRegion, GuideRegion]; steps: readonly string[]; detail: readonly string[]; submitting: boolean; onSubmit: (a: { choice: number }) => void }) {
+  const [step, setStep] = useState<number | null>(null)
+  const r = step === null ? null : regions[step]!
+  const guide = (
+    <div className={s.guide} data-testid="staged-guide" data-step={step ?? 'none'}>
+      <ul className={s.steps} aria-label="판단 순서 — 누르면 지문에서 볼 곳이 밝아져요">
+        {steps.map((label, i) => (
+          <li key={label}>
+            <button type="button" className={s.step} aria-pressed={step === i} onClick={() => setStep(step === i ? null : i)} data-testid={`staged-step-${i}`}>
+              <small>판단 {i + 1}</small>{label}
+            </button>
+          </li>
+        ))}
+      </ul>
+      <p className={s.line} aria-live="polite" data-testid="staged-guide-line">{step === null ? '단계를 누르면 지문에서 볼 곳만 밝아져요.' : detail[step]}</p>
+      <p className={s.muted}>눌러 본 것은 풀이 · 실력 확인으로 세지 않아요.</p>
+    </div>
+  )
+  return (
+    <DcpChoiceItem
+      payload={payload}
+      submitting={submitting}
+      onSubmit={(a) => onSubmit(a)}
+      guide={guide}
+      passageView={<LitPassage payload={payload} lit={r ? r.passage : null} mode="dim" label="지문" />}
+      dim={r ? { choices: !r.choices, summary: !r.summary } : null}
+    />
+  )
+}
+
+type Chunk = 'pair' | 'why' | 'mine' | 'others'
+const CHUNK_LABEL: Record<Chunk, string> = { pair: '나란히', why: '정답의 까닭', mine: '내가 고른 선지', others: '나머지 선지' }
+
+/** 틀린 뒤 덩어리 차례 — 자료가 있는 것만(순수 · 테스트용) */
+export function wrongChunksOf(explanation: string | null, answer: number, mine: number): { chunks: Chunk[]; split: ReturnType<typeof splitExplanation>; others: number[] } {
+  const split = splitExplanation(explanation)
+  const chunks: Chunk[] = ['pair']
+  if (explanation) chunks.push('why')
+  const others = split ? [1, 2, 3, 4, 5].filter((n) => n !== answer && n !== mine && split.choices[n] !== undefined) : []
+  if (split && Number.isInteger(mine) && split.choices[mine] !== undefined && mine !== answer) chunks.push('mine')
+  if (others.length > 0) chunks.push('others')
+  return { chunks, split, others }
+}
+
+function StagedWrong({ payload, answer, mine, explanation, titleRef, causes, next }: { payload: DcpChoicePayload; answer: number; mine: number; explanation: string | null; titleRef?: Ref<HTMLParagraphElement>; causes: ReactNode; next: ReactNode }) {
+  const { chunks, split, others } = wrongChunksOf(explanation, answer, mine)
+  const [at, setAt] = useState(0)
+  const [reached, setReached] = useState(0)
+  const [open, setOpen] = useState<number | null>(null)
+  const head = useRef<HTMLHeadingElement | null>(null)
+  const moved = useRef(false)
+  useEffect(() => { if (moved.current) head.current?.focus() }, [at])
+  const go = (i: number) => { moved.current = true; setAt(i); setReached((r) => Math.max(r, i)) }
+  const goTo = (c: Chunk) => { const i = chunks.indexOf(c); if (i >= 0) go(i) }
+  const chunk = chunks[at]!
+  const last = at === chunks.length - 1
+  const whyText = split ? split.answer : explanation ?? ''
+  const mineText = split && Number.isInteger(mine) ? split.choices[mine] ?? null : null
+  const openText = open !== null && split ? split.choices[open] ?? null : null
+  const quotes = chunk === 'why' ? quoteRanges(whyText, payload.passage) : chunk === 'mine' ? quoteRanges(mineText, payload.passage) : chunk === 'others' ? quoteRanges(openText, payload.passage) : []
+  const caption = chunk === 'pair' ? '내가 고른 선지와 정답을 나란히 놓았어요.'
+    : chunk === 'why' ? (quotes.length ? '정답의 까닭이에요. 해설이 인용한 구절을 지문에 표시했어요.' : '정답의 까닭이에요.')
+      : chunk === 'mine' ? (quotes.length ? '이 선지는 지문의 이 부분에 기대요.' : '내가 고른 선지에 대한 설명이에요.')
+        : '나머지 선지는 눌러서 봐요.'
+  const card = (n: number, role: 'mine' | 'answer') => (
+    <button type="button" className={s.choiceCard} data-role={role} onClick={() => goTo(role === 'answer' ? 'why' : 'mine')} disabled={role === 'answer' ? !chunks.includes('why') : !chunks.includes('mine')} data-testid={`staged-pair-${role}`}>
+      <strong>{role === 'mine' ? <><X size={13} aria-hidden /> 내가 고른 선지</> : <><Check size={13} aria-hidden /> 정답</>} {circled(n)}</strong>
+      <span>{payload.choices[n - 1] ?? ''}</span>
+    </button>
+  )
+  return (
+    <div className="flex flex-col gap-4" data-testid="staged-wrong" data-chunk={chunk} data-split={split ? 'yes' : 'no'}>
+      <p ref={titleRef} tabIndex={titleRef ? -1 : undefined} className={s.banner} data-testid={titleRef ? 'dcp-feedback-title' : undefined} aria-live="polite">
+        <X size={16} aria-hidden /> 아쉬워요 — 지문을 그대로 두고 차례로 볼게요.
+      </p>
+      <p className={s.stem}>{payload.stemKo}</p>
+      <LitPassage payload={payload} lit={quotes} mode="mark" label="지문" />
+      {payload.summarySentence && <p className={s.passage}>{payload.summarySentence}</p>}
+      {chunks.length > 1 && (
+        <ol className={s.chunkNav} aria-label="해설 차례">
+          {chunks.map((c, i) => <li key={c}><button type="button" aria-current={i === at ? 'step' : undefined} disabled={i > reached} onClick={() => go(i)}>{i + 1}. {CHUNK_LABEL[c]}</button></li>)}
+        </ol>
+      )}
+      <section className={s.chunk} aria-labelledby="staged-chunk-h" data-testid={`staged-chunk-${chunk}`}>
+        <h3 id="staged-chunk-h" ref={head} tabIndex={-1} className={s.line} aria-live="polite">{caption}</h3>
+        {chunk === 'pair' && <div className={s.pair}>{Number.isInteger(mine) && mine >= 1 && mine <= 5 && card(mine, 'mine')}{card(answer, 'answer')}</div>}
+        {chunk === 'why' && <p className={s.explain} data-testid="staged-why">{whyText}</p>}
+        {chunk === 'mine' && mineText && <p className={s.explain} data-testid="staged-mine">{mineText}</p>}
+        {chunk === 'others' && (
+          <>
+            <div className={s.others}>{others.map((n) => <button key={n} type="button" className={s.other} aria-expanded={open === n} onClick={() => setOpen(open === n ? null : n)} data-testid={`staged-other-${n}`}>{circled(n)} <span className="sr-only">선지 설명 보기</span></button>)}</div>
+            {openText && <p className={s.explain} data-testid="staged-other-text">{openText}</p>}
+          </>
+        )}
+        {!last && <button type="button" className={s.advance} onClick={() => go(at + 1)} data-testid="staged-advance">다음 — {CHUNK_LABEL[chunks[at + 1]!]}</button>}
+      </section>
+      {last && causes}
+      {last && next}
+    </div>
+  )
+}
