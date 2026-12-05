@@ -189,6 +189,28 @@ Lit2Go 를 도서 파이프라인에서 완전히 뺀다. 실측(검수 세션, 
 6. **마무리**: lint·typecheck·test · 로컬 main 커밋(자기 파일만, push 금지) · 진행 기록 ⑩ 한 줄.
 7. **최종 보고**(한국어, 짧게): 소스별 상태표 · 고전/현대 비율(카탈로그 통과 기준, 발행 기준) 전후 · 실증 ①–④ 결과(제목·상태·못 한 이유) · 사람만 할 수 있는 일(제3조 제4항·`kr_only` 전문가 확인 · 해외 공개 전 지역 제한 · push/운영 배포 · Bloom 키·StoryWeaver 접근 · 승인 대기 건).
 
+### ⑪ 사용자 승인 기록 + 최종 목표까지 (2026-12-05 16:35 사용자 지시 「승인. 최종 목표 달성되도록」)
+**사용자 승인(검수 세션 채팅에서 사용자가 직접 승인, 2026-12-05 16:35 KST)** — 아래 세 건은 승인됐다. 다시 묻지 않고 진행한다.
+- **마이그레이션 `20261205150000_lcp_article_sources_attribution`(sha256 393a85d2…8052bf0d) 적용 승인.** 체크포인트 앞뒤로 적용하고 sha 를 진행 기록에 남긴다. 파일 내용이 이 sha 와 다르면 적용하지 말고 사유를 적는다.
+- **Faded Page 본문 다운로드 허용** — 주문으로 확정된 책만, 요청 간격 준수. 판정이 `pass` 인 책만 받는다.
+- **로그인 사용자 화면(`/text/[id]`)에도 출처 표시 블록을 넣는다.**
+도구 승인 창이 그래도 뜨면 그 항목만 「승인 대기」로 적고 나머지를 계속한다(우회 금지).
+
+원칙은 ⑧과 같다: 기존 발행본 상태·노출 불변 · push 금지 · 로컬 main 커밋 · 되묻지 않음.
+
+1. **마이그레이션 적용 → 기사형 실증 발행**: ③ 「중학생용 과학 기사 5개 큐레이션해줘」(OWID·Simple Wikipedia·Wikinews) · ④ 「고등학생이 좋아할 괴담 3편 큐레이션해줘」(SCP). 리더와 `/text/[id]` 양쪽에서 출처 블록(원문 URL · 저자/기여자 · 라이선스 · 변경 표시, SA 는 「개작본도 같은 라이선스」)이 보이는지 e2e 또는 로컬 서버로 확인한다.
+2. **Faded Page 언어 값 교정**: 1,500행 전부 `language=en` 이다. 프랑스어·독일어 원문(Rolland · Hessel · Musil 등)의 언어를 소스 메타·본문 표본으로 판별해 고치고, 영어가 아닌 행은 주문 후보에서 빠지게 한다(`hold`, 사유: 영어 원문 아님). 다른 새 소스에도 같은 점검을 한 번 돌린다.
+3. **실증 ① 발행**: Animal Farm(Faded Page, `kr_only`) — 다운로드 → 적재 → LCP → 발행. 발행 메타에 `territory=kr_only` 가 남는지 확인한다.
+4. **고전 외 첫 묶음 — 실증을 넘어 실제로 서가를 바꾼다.** 지금 발행 277권 중 현대는 36권뿐이다. 아래 주문을 처음부터 발행까지 진행한다(인기·매력 상위, 시리즈는 1권부터, 대상 teen 기준, 무거운 성인 주제는 차점):
+   - 「학생들이 좋아하는 20세기 소설 인기순 8권 큐레이션해줘」 — Faded Page `kr_only` 중심(Nineteen Eighty-Four · The Old Man and the Sea · Little House in the Big Woods · The Big Sleep 등 후보, 선정은 규칙대로).
+   - 「현대 SF·추리 단편 인기순 7편 큐레이션해줘」 — PG 갱신 누락분.
+   - 「중·고등학생용 시사·과학 기사 인기순 20개 큐레이션해줘」 — OWID · Wikinews · Global Voices · Simple Wikipedia 고르게.
+   - 「고등학생이 좋아할 SCP 이야기 7편 큐레이션해줘」.
+   삽화·음성 등 비용이 큰 단계는 기존 기본값을 따른다. 한 주문이 막히면 사유를 적고 다음 주문으로 간다.
+5. **관리자 화면 확인**: `/admin/curation` 카탈로그·소싱 요청에서 새 소스·표지 필터·기사형 주문이 보이는지 스모크로 확인하고, 도움말·RUNBOOK·`LIBRARY_PIPELINE.md` 소스 상태표·CHANGELOG 를 최종 상태로 맞춘다(기사형 「후보 제시까지만」 문구 제거).
+6. **마무리**: lint·typecheck·test · 로컬 main 커밋 · 진행 기록 ⑪ 한 줄.
+7. **최종 보고**(한국어, 짧게): 최종 목표 달성 여부를 항목별로 — 말로 주문 → 목록에서 후보 → 확정분만 받기 → 발행 · 고전 외 확보(소스별 통과 수) · 발행 기준 고전/현대 전후(277권 중 36 → ?) · 이번에 발행한 책·글 제목 목록 · 못 한 것과 이유 · 사람만 할 수 있는 일.
+
 ## 진행 기록
 
 - 2026-12-04 ① 2단 공정: `catalog.mjs harvest|enrich|rights|dedupe|report` + 카탈로그 질의 `plan`(외부 호출 0 실측). 카탈로그 4,515행(SE 1,560 · GDL 1,313 · LibriVox 1,066 · StoryWeaver 288 · Book Dash 214 · PG 60 · 기타 14). 권리 pass 3,367 · hold 499 · reject 649 · 미판정 0. 매력 98.9% · 인기 36.1%. 작품 묶음 3,929(보유 538행). harvest·enrich(popularity·import)·rights·dedupe 재실행 변경 0. Lit2Go 500·Gutendex 503 은 죽은 소스로 기록.
@@ -203,5 +225,6 @@ Lit2Go 를 도서 파이프라인에서 완전히 뺀다. 실측(검수 세션, 
 - 2026-12-05 ⑩ 실증: ② 현대 SF 단편 3편(2 B R 0 2 B · Second Variety · The Game of Rat and Dragon) 발행·visible, 발행 메타에 needs_legal_check·takedown_on_request 확인 — 발행 277. ① Faded Page Animal Farm 본문 다운로드는 자동 모드 분류기 거부 → 사용자 승인 필요. ③④ 기사형은 마이그레이션 승인 대기. 카탈로그 통과 기준 고전(1931 이전)/현대 1,758/2,444(책·단편), 발행 기준 CC·본국 만료 36/277.
 - 2026-12-05 ⑩-5 보류 사유 구분: 「사망연도 모름」 보류에 「필명·공동 저자 / 단체 저자 / 확인 불가」를 붙임(rights.ts, 판정 수 불변). Faded Page 48 = 필명·공동 23 · 단체 1 · 확인 불가 24(나머지 8은 번역자 미상) · LibriVox 171 = 103/0/68 · SE 77 = 21/0/56 · PG 8 = 1/0/7. 이름 정규화 재조회는 ⑨에서 SE·PG·LibriVox 까지 이미 돌림(`--retry-unresolved`).
 - ~~승인 대기: 마이그레이션 `20261205150000`~~ → 2026-12-05 사용자 승인·적용(체크포인트 전후).
-- 승인 대기: Faded Page 본문 다운로드(자동 모드 분류기 거부) — 실증 ① Animal Farm(kr_only) 과 Faded Page 적재 전체.
+- ~~승인 대기: Faded Page 본문 다운로드~~ → 2026-12-05 사용자 승인.
 - 2026-12-05 ⑩ 실증 ③④: 마이그레이션 `20261205150000` 적용 뒤 ③ 과학 기사 5편(Wikinews 토성 일식·제임스 웹 첫 사진 · OWID 가장 위험한 동물·야생 포유류 10종 · Simple Wikipedia Volcano) · ④ SCP 괴담 3편(173 · 087 · 3008, CC BY-SA 3.0) 발행 — 8편 전부 visible·attribution 있음, `/library/scripts/<id>` 출처 블록(「개작본도 같은 라이선스」) 표시 확인. 발견·수정: process-queue 기본 동작이 어휘 행을 걷어 발행이 「추출 0단어」 게이트에 막힘 → 안내 명령에 `--keep-vocab` 추가(③은 reprocess --keep-vocab 로 복구).
+- 2026-12-05 ⑩ 실증 ①: Faded Page 본문 ingester 신설(`packages/library-pipeline/src/ingest/faded-page.ts` — 머리 블록·앞붙이·꼬리 제거, 생몰년·번역자 파싱) · process/dev-process 라우트·reprocess-book 에 연결. Animal Farm(201410E7) 적재→분석(10장 · 29,924어 · V7 · B1)→발행, 챕터 단어장 10/10 · visible · `territory=kr_only` · `basis=kr_death_rule` 유지. 발행 278. 주의: FP 전사본 머리말의 「상업적 이용·수정 시 FP 관리자 확인」 요청이 license 문자열에 남아 있음(검수자 확인 대상) · 해외 공개 전 지역 제한 필요. 실증 ①–④ 전부 완료.

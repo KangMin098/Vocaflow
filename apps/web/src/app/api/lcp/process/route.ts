@@ -7,6 +7,7 @@ import { NextResponse } from 'next/server'
 import { createClient } from '@supabase/supabase-js'
 import {
   ingestFromGutenberg,
+  ingestFromFadedPage,
   ingestFromStandardEbooks,
   ingestFromWikibooks,
   ingestFromWikisource,
@@ -128,6 +129,8 @@ export async function POST(request: Request): Promise<NextResponse> {
       raw = await ingestFromGdl(book.source_id as string)
     } else if (book.source === 'book_dash') {
       raw = await ingestFromBookDash(book.source_id as string)
+    } else if (book.source === 'faded_page') {
+      raw = await ingestFromFadedPage(book.source_id as string)
     } else if (book.source === 'bloom') {
       raw = await ingestFromBloom(book.source_id as string) // BLOOM_API_KEY 없으면 명확한 오류
     } else {

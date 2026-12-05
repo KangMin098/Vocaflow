@@ -1,0 +1,39 @@
+{
+  "utterance": "동물농장 한 권 넣어줘(Faded Page, 한국 기준 공개)",
+  "kind": "book",
+  "genres": [
+    "school_family",
+    "animal",
+    "humor",
+    "fantasy",
+    "historical",
+    "philosophy"
+  ],
+  "audience": "teen",
+  "level": {
+    "vLevelMin": null,
+    "vLevelMax": null
+  },
+  "length": {
+    "minWords": null,
+    "maxWords": null
+  },
+  "rank": "popularity",
+  "count": 1,
+  "sources": "auto",
+  "rights": {
+    "market": [
+      "KR"
+    ],
+    "commercial": true,
+    "derivatives": true,
+    "allowShareAlike": true,
+    "allowKrOnly": true
+  },
+  "exclude": {
+    "alreadyInLibrary": true,
+    "authors": [],
+    "titles": []
+  },
+  "after": "enqueue"
+}

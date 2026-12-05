@@ -52,6 +52,7 @@ const {
   ingestFromGdl,
   ingestFromBookDash,
   ingestFromBloom,
+  ingestFromFadedPage,
   mergeAttributionMetadata,
   normalizeBook,
   segmentBook,
@@ -78,6 +79,7 @@ const INGEST = {
   gdl: ingestFromGdl,
   book_dash: ingestFromBookDash,
   bloom: ingestFromBloom, // BLOOM_API_KEY 없으면 명확한 오류
+  faded_page: ingestFromFadedPage,
 }
 
 const { data: book, error: bErr } = await db

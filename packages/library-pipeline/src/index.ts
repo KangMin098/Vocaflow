@@ -10,6 +10,7 @@ export * from './rights/translation-rights'
 
 // S2 INGEST — Books (LCP)
 export { ingestFromGutenberg } from './ingest/gutenberg'
+export { ingestFromFadedPage, parseFadedPageText } from './ingest/faded-page'
 export { ingestFromStandardEbooks } from './ingest/standard-ebooks'
 export { ingestFromStandardEbooksGit } from './ingest/standard-ebooks-git'
 export { ingestFromStandardEbooksResilient } from './ingest/standard-ebooks-resilient'

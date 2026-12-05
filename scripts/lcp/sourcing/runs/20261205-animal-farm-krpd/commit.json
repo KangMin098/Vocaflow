@@ -1,0 +1,21 @@
+{
+  "committed_at": "2026-12-05T07:56:57.980Z",
+  "seed": [
+    {
+      "source": "faded_page",
+      "inserted": 0,
+      "skipped": 1,
+      "insertedIds": []
+    }
+  ],
+  "books": [
+    {
+      "key": "animal farm|orwell",
+      "title": "Animal Farm",
+      "source": "faded_page",
+      "source_id": "201410E7",
+      "book_id": "5545de07-83c3-4086-ad82-5a17a1524b52",
+      "state": "신규"
+    }
+  ]
+}

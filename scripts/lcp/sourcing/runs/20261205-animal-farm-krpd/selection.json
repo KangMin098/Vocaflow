@@ -1,0 +1,20 @@
+{
+  "picks": [
+    {
+      "key": "animal farm|orwell",
+      "why": "농장 동물들의 혁명이 독재로 변하는 짧은 우화 — 고등학생이 영어로 끝까지 읽을 수 있는 분량이고, 권력·선전을 토론할 거리가 많다",
+      "rights_basis": {
+        "author": "George Orwell",
+        "author_death_year": 1950,
+        "death_year_source_url": "https://www.fadedpage.com/showbook.php?pid=201410E7",
+        "license": "Public domain (KR: author d. 1950, 70 years elapsed; US: protected)",
+        "source_url": "https://www.fadedpage.com/showbook.php?pid=201410E7",
+        "translator": null
+      },
+      "cautions": ["kr_only — 미국 등 해외 노출 금지(지역 제한 필요)", "Faded Page 전사본: 상업적 이용·수정 시 FP 관리자 확인 요청 문구", "동물 도살·처형 장면"]
+    }
+  ],
+  "runners_up": [{ "key": "nineteen eighty four|orwell", "title": "Nineteen Eighty-Four", "reason": "분량이 길고 고문 장면이 있어 첫 kr_only 실증으로는 동물농장이 적합" }],
+  "overrode_rank": true,
+  "override_reason": "지시함 ⑩ 실증 ①이 Animal Farm(Faded Page, kr_only)을 지정"
+}

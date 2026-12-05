@@ -16,6 +16,7 @@ export type LibrarySource =
   | 'gdl'
   | 'book_dash'
   | 'bloom'
+  | 'faded_page'
 
 /** 그림책 페이지(=문단)별 삽화 (링크 방식). idx = 본문 문단 인덱스. */
 export interface BookIllustration {

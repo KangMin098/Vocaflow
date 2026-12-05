@@ -1,0 +1,17 @@
+{
+  "published_at": "2026-12-05T07:57:51.321Z",
+  "books": [
+    {
+      "book_id": "5545de07-83c3-4086-ad82-5a17a1524b52",
+      "title": "Animal Farm",
+      "before": "ready",
+      "result": "published",
+      "cover": "none(no rule)",
+      "word_sets": {
+        "total": 10,
+        "published": 10
+      },
+      "learner_visible": true
+    }
+  ]
+}

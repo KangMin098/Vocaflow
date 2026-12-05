@@ -45,6 +45,8 @@ export const LIBRARY_BOOK_SOURCES = [
   'gdl',
   'book_dash',
   'bloom',
+  // 20261205120000 이전 CHECK 확장에 이미 포함(DB 허용 목록 확인 2026-12-05)
+  'faded_page',
 ] as const satisfies readonly string[]
 const LIBRARY_SOURCES = LIBRARY_BOOK_SOURCES
 
