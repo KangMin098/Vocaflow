@@ -1,0 +1,237 @@
+{
+  "2015#34": {
+    "fact_errors": [],
+    "missing_devices": [
+      "open: 높임·반말 오가기 없음",
+      "transform: 되묻기 0회(// 없음)·반말 없음",
+      "transform: 핵심 구절 글자 그대로 되풀이 없음"
+    ],
+    "content": 70,
+    "delivery": 15,
+    "verdict": "PASS",
+    "notes": "사실 정확(쌍·칸별 조건). 오답 긴 판은 속말→출제자→이름 구조 충실. 전달은 구호형에 가깝고 되묻기·반말이 lures 의 「출제자가 뭘 했어?」에만 몰림."
+  },
+  "2017#42": {
+    "fact_errors": [
+      "lures.2.long 속말 「마음 안쪽이니까 inner 딱이네」 — 선지 ②는 internal. 선지 낱말 오기"
+    ],
+    "missing_devices": [
+      "transform: 되묻기 0회",
+      "transform: 반말 없음",
+      "open: 길게 몰다 짧게 떨어뜨리기 약함"
+    ],
+    "content": 68,
+    "delivery": 15,
+    "verdict": "FAIL",
+    "notes": "그 밖의 사실(precise/clumsier, 5초→4초=빠름, 칸별 판정)은 정확. 「this usually (A) psychological clock」의 usually 는 언급 없음(경미)."
+  },
+  "2018#42": {
+    "fact_errors": [],
+    "missing_devices": [
+      "transform: 되묻기 1회 미만",
+      "transform·open: 반말 없음"
+    ],
+    "content": 72,
+    "delivery": 16,
+    "verdict": "PASS",
+    "notes": "too close → objectivity 변환이 낱말 단위로 정확, 부정문 걷어 내기 설명 좋음. almost no one 한정어 살아 있음."
+  },
+  "2026#18": {
+    "fact_errors": [],
+    "missing_devices": [],
+    "content": 76,
+    "delivery": 18,
+    "verdict": "PASS",
+    "notes": "장치 고루 갖춤(속말·되묻기·누적·정확하게 얘기합시다·제발 1회·출제자). 문장 위치 모두 맞음."
+  },
+  "2026#19": {
+    "fact_errors": [],
+    "missing_devices": [
+      "transform: 되묻기 0회·반말 없음",
+      "lures 전반: 반말은 「출제자가 뭘 했어?」뿐"
+    ],
+    "content": 70,
+    "delivery": 15,
+    "verdict": "PASS",
+    "notes": "감정 앞뒤 수집 정확. lures.4 「불안한 마음은 정말 지문에 있어요」는 nervous 그대로가 아니라 Uncertain/unsure 의 근사(경미, 오류로 보지 않음)."
+  },
+  "2026#20": {
+    "fact_errors": [],
+    "missing_devices": [],
+    "content": 75,
+    "delivery": 18,
+    "verdict": "PASS",
+    "notes": "판단 문장 must be recognized 로 주체·방향 맞대기 정확, 셰익스피어 비교 대상·영어 자체 구분 좋음. 일상 장면(급식) 20초 이내."
+  },
+  "2026#21": {
+    "fact_errors": [],
+    "missing_devices": [],
+    "content": 76,
+    "delivery": 18,
+    "verdict": "PASS",
+    "notes": "less sticky → 장소 끈 끊김 → spatial flexibility 변환 정확. lures.4 의 '완화 아니라 안 지킨다' 한정어 고쳐 잡기 우수."
+  },
+  "2026#22": {
+    "fact_errors": [],
+    "missing_devices": [],
+    "content": 77,
+    "delivery": 18,
+    "verdict": "PASS",
+    "notes": "may be required 와 선지 단정의 차이를 짚음(한정어 살림). 균형 하나·둘·셋 누적과 반복 좋음."
+  },
+  "2026#23": {
+    "fact_errors": [],
+    "missing_devices": [
+      "transform: 되묻기 0회",
+      "transform: 반말 거의 없음(존댓말 일색)",
+      "lures: 반말 거의 없음"
+    ],
+    "content": 70,
+    "delivery": 15,
+    "verdict": "PASS",
+    "notes": "속도/빈도 판정 정확, 첫 문장 조건 살림. 전달이 설명조."
+  },
+  "2026#24": {
+    "fact_errors": [],
+    "missing_devices": [
+      "transform: 되묻기 0회·반말 없음",
+      "lures: 반말 거의 없음"
+    ],
+    "content": 71,
+    "delivery": 15,
+    "verdict": "PASS",
+    "notes": "저울 구조(이익 vs 원래 뜻) 정확. open ability 의 '이익과 그 위험을 어떻게 다루라고' 질문은 정답 방향을 약하게 예고(판단 전 누설 경계선, 감점만)."
+  },
+  "2026#28": {
+    "fact_errors": [],
+    "missing_devices": [
+      "transform: 되묻기 0회·반말 없음"
+    ],
+    "content": 72,
+    "delivery": 16,
+    "verdict": "PASS",
+    "notes": "표 칸 대조 정확(실버 50%·골드 무료·스탠다드 없음·4판·only online·not transferable)."
+  },
+  "2026#34": {
+    "fact_errors": [],
+    "missing_devices": [],
+    "content": 74,
+    "delivery": 18,
+    "verdict": "PASS",
+    "notes": "cannot be + 부정 거치기 설명 정확, Ideally 한정어 살림. 칸트=방어자 주체 정리 정확."
+  },
+  "2026#35": {
+    "fact_errors": [],
+    "missing_devices": [],
+    "content": 76,
+    "delivery": 18,
+    "verdict": "PASS",
+    "notes": "may be greater 양보·often·occasionally 한정어를 '정확하게 얘기합시다'로 살림. 받는 말/넘기는 말 기준 일관."
+  },
+  "2026#38": {
+    "fact_errors": [],
+    "missing_devices": [],
+    "content": 74,
+    "delivery": 17,
+    "verdict": "PASS",
+    "notes": "these/who you are 두 고리, most likely 한정어 살림. lures.3 함정 이름(지시어 선행사 절단)이 지시어 없는 사례에 붙어 다소 어색."
+  },
+  "2026#40": {
+    "fact_errors": [],
+    "missing_devices": [],
+    "content": 74,
+    "delivery": 18,
+    "verdict": "PASS",
+    "notes": "if not massive 한정어 살림, However 뒤집기 정확. 일상 장면(비·경기) 적절."
+  },
+  "2026#41": {
+    "fact_errors": [],
+    "missing_devices": [
+      "transform: 되묻기 0회·반말 없음",
+      "lures: 반말은 「출제자가 뭘 했어?」뿐",
+      "핵심 구절 되풀이 약함"
+    ],
+    "content": 70,
+    "delivery": 15,
+    "verdict": "PASS",
+    "notes": "빈자리(증거 끊김)→시각 자료 메움 정확, 17세기·after 1660 사실 맞음."
+  },
+  "2026#42": {
+    "fact_errors": [],
+    "missing_devices": [
+      "transform: 되묻기 0회·반말 없음"
+    ],
+    "content": 71,
+    "delivery": 15,
+    "verdict": "PASS",
+    "notes": "(e) unlikely→likely 판정 정확, (c)의 some modern writers 주체 구분 좋음."
+  },
+  "2026#43": {
+    "fact_errors": [],
+    "missing_devices": [
+      "transform: 되묻기 0회·반말 없음",
+      "open: 반말 없음"
+    ],
+    "content": 71,
+    "delivery": 15,
+    "verdict": "PASS",
+    "notes": "(D)-(C)-(B) 고리 셋(약속→첫 책 권한→고른 책) 정확. lures.1 '마무리 단락은 대개 맨 뒤' 요령에 조건 약함."
+  },
+  "2026#44": {
+    "fact_errors": [],
+    "missing_devices": [
+      "transform·lures: 반말 거의 없음"
+    ],
+    "content": 70,
+    "delivery": 15,
+    "verdict": "PASS",
+    "notes": "(c)=사서 판정 정확. answer 의 '한 문장 안에서 주어와 목적어는 다른 사람' 은 재귀대명사 예외를 덮는 일반화(경미)."
+  },
+  "2026#45": {
+    "fact_errors": [],
+    "missing_devices": [
+      "transform: 되묻기 1회·반말 없음"
+    ],
+    "content": 71,
+    "delivery": 15,
+    "verdict": "PASS",
+    "notes": "immediately shook → reluctantly agreed 때 성분 대조 정확, nearly an hour 살림. 맞는 선지 ①~④에 '함정' 이름을 붙인 구성은 다소 어색."
+  },
+  "M1809#30": {
+    "fact_errors": [],
+    "missing_devices": [
+      "transform: 되묻기 1회·반말 없음",
+      "lures: 반말 거의 없음"
+    ],
+    "content": 72,
+    "delivery": 15,
+    "verdict": "PASS",
+    "notes": "①=her mother(구 전체)·④=her(소유격) 밑줄 범위 해석이 정답 ⑤와 정합. 가정법 주어 Louise 정확."
+  },
+  "M2609#29": {
+    "fact_errors": [
+      "lures.4.reject '바로 앞 소매상 하나만 보면 단수로 틀려요' — retailers 자체가 복수라 소매상만 봐도 복수. 복수 동사 근거를 '두 명사를 묶어서'로만 설명한 것도 지문과 어긋남"
+    ],
+    "missing_devices": [],
+    "content": 70,
+    "delivery": 17,
+    "verdict": "FAIL",
+    "notes": "정답 ②(which→in which) 구조 설명 정확. 과한 의역 금지 뼈대 낱말 사용."
+  },
+  "M2609#30": {
+    "fact_errors": [],
+    "missing_devices": [],
+    "content": 74,
+    "delivery": 18,
+    "verdict": "PASS",
+    "notes": "개입 사다리·연성 편 값으로 insignificant 판정 정확. 일상 장면(동네 길) 짧음."
+  },
+  "M2609#36": {
+    "fact_errors": [],
+    "missing_devices": [],
+    "content": 75,
+    "delivery": 18,
+    "verdict": "PASS",
+    "notes": "Subsequently→product-oriented→on the other hand→In this way 고리 정확, 오답 판정도 배열과 일치."
+  }
+}

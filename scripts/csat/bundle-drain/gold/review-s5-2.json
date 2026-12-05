@@ -1,0 +1,241 @@
+{
+  "2015#34": {
+    "fact_errors": [],
+    "missing_devices": [
+      "transform 조각 되묻기 0~1회(3~5회 미달)",
+      "핵심 구절 글자 그대로 되풀이 약함"
+    ],
+    "content": 68,
+    "delivery": 16,
+    "verdict": "PASS",
+    "notes": "lure 2 긴 판이 (B) In other words 오류를 언급하지 않음(감점만). 오답 조각은 속말→출제자→이름 순서 충실. 0-기반 문장 번호 일치."
+  },
+  "2017#42": {
+    "fact_errors": [
+      "lure 2 속말 「inner 딱이네」 — 실제 선지 낱말은 internal(선지 내용과 불일치)"
+    ],
+    "missing_devices": [
+      "transform 조각 되묻기 0~1회(3~5회 미달)"
+    ],
+    "content": 66,
+    "delivery": 15,
+    "verdict": "FAIL",
+    "notes": "(A) 문장의 한정어 usually 가 강의에서 빠짐(단언 오류는 아님). 'quantifying units of time' 을 '마음의 시간은 서툴다'로 압축. 나머지 선지·정답 설명은 정확."
+  },
+  "2018#42": {
+    "fact_errors": [],
+    "missing_devices": [
+      "transform 조각 되묻기 0~1회(3~5회 미달)",
+      "반말 오가기 거의 없음(출제자 질문 외 존댓말 일색)"
+    ],
+    "content": 70,
+    "delivery": 16,
+    "verdict": "PASS",
+    "notes": "almost no one 의 '거의' 유지. 이유(too close)→이름(objectivity) 두 단계 근거가 선명. 오답 4개 lureHow와 일치."
+  },
+  "M1809#30": {
+    "fact_errors": [],
+    "missing_devices": [
+      "핵심 구절 글자 그대로 되풀이 약함"
+    ],
+    "content": 70,
+    "delivery": 17,
+    "verdict": "PASS",
+    "notes": "밑줄 범위(① 명사구 전체 · ④ 소유격 하나) 설명 정확. 가정법 주어 승계로 ⑤=Louise 확정. '다음에…' 요령은 조건이 붙어 있음."
+  },
+  "M2609#29": {
+    "fact_errors": [
+      "lure 4 긴 판 「바로 앞 소매상 하나만 보면 단수로 틀려요」 — retailers 는 복수라 최근접 명사만 봐도 단수가 되지 않음(사실 오류)"
+    ],
+    "missing_devices": [],
+    "content": 68,
+    "delivery": 17,
+    "verdict": "FAIL",
+    "notes": "되묻기·반말·속말·출제자 장치는 풍부. 정답 큐 '전치사를 앞세운 관계사 가'는 어색한 비문. 나머지 ①③⑤ 구조 설명 정확."
+  },
+  "M2609#30": {
+    "fact_errors": [],
+    "missing_devices": [],
+    "content": 73,
+    "delivery": 18,
+    "verdict": "PASS",
+    "notes": "사다리(돌아가기→치우기→포장→고속도로) 대조가 선명. lure 2 이름 '비교급 수식 오독'은 설명 내용과 다소 어긋남(감점만). ⑤ 근거 S8·S9 정확."
+  },
+  "M2609#36": {
+    "fact_errors": [],
+    "missing_devices": [],
+    "content": 72,
+    "delivery": 17,
+    "verdict": "PASS",
+    "notes": "(B)=In this way…/Process writing…, (C)=Subsequently…/Such instruction… 배치를 원천과 대조해 정확. 단락명 '에이/비/씨' 발음 표기는 듣기용으로 무방."
+  },
+  "2026#18": {
+    "fact_errors": [],
+    "missing_devices": [],
+    "content": 71,
+    "delivery": 17,
+    "verdict": "PASS",
+    "notes": "lure 1에서 requests 를 '학생들 요청'으로 말함 — 지문은 요청 주체를 밝히지 않음(한정어 보강 필요, 감점). 시키는 일=목적 기준과 동사·목적어 맞대기가 선명."
+  },
+  "2026#19": {
+    "fact_errors": [],
+    "missing_devices": [
+      "transform 조각 되묻기 0~1회(3~5회 미달)",
+      "반말 오가기 거의 없음(출제자 질문 외 존댓말 일색)",
+      "핵심 구절 글자 그대로 되풀이 약함"
+    ],
+    "content": 66,
+    "delivery": 15,
+    "verdict": "PASS",
+    "notes": "open 이 '길을 잘 몰라요'로 앞 감정을 일부 미리 말함(경미한 판단 전 누설). 오답 4개 방향·강도 설명은 정확. 오답 조각에 영어 조각이 적음."
+  },
+  "2026#20": {
+    "fact_errors": [],
+    "missing_devices": [],
+    "content": 72,
+    "delivery": 17,
+    "verdict": "PASS",
+    "notes": "must be recognized 판단 문장 + Their=작사가 주체 확인. 셰익스피어가 발전시킨 것은 영어 자체라는 구분이 정확."
+  },
+  "2026#21": {
+    "fact_errors": [],
+    "missing_devices": [],
+    "content": 68,
+    "delivery": 16,
+    "verdict": "PASS",
+    "notes": "transform 은 '늘렸다가 아니라 규모와 단위를 바꿨다'고 고쳐 잡고는 lure 3 긴 판에서 '넓어졌죠'라고 단정 — 자기 모순에 가까운 과장(감점). lure 4의 '완화가 아니라 미준수' 한정은 좋음."
+  },
+  "2026#22": {
+    "fact_errors": [],
+    "missing_devices": [],
+    "content": 74,
+    "delivery": 18,
+    "verdict": "PASS",
+    "notes": "may be required 를 '요구될 수도'로 살리고 선지가 단정했다는 점까지 짚음. By necessity 가 정보 공유에 붙었다는 lure 5 설명 정확. 균형 하나·둘·셋 누적이 좋은 되풀이."
+  },
+  "2026#23": {
+    "fact_errors": [
+      "lure 4 짧은 판·긴 판 「필자는 속도 중시를 실수라고 해요」 — 지문은 'In all other contexts … it seems to be a common motorist's error'로 맥락 한정과 seems 를 둠(한정어 탈락)",
+      "lure 2 긴 판 「노선도는 혼란을 심는다」 — 지문은 may simply be planting confusion(한정어 may 탈락)",
+      "transform 「빈도가 없으면 속도는 쓸모가 없다」 — Unless you're comfortable planning … 조건절 탈락"
+    ],
+    "missing_devices": [
+      "transform 조각 되묻기 0~1회(3~5회 미달)",
+      "반말 오가기 거의 없음(출제자 질문 외 존댓말 일색)"
+    ],
+    "content": 62,
+    "delivery": 14,
+    "verdict": "FAIL",
+    "notes": "open 은 조건을 살렸으나 본문 조각에서 한정어가 거듭 빠짐. transform 조각에 되묻기·영어 근거가 적음."
+  },
+  "2026#24": {
+    "fact_errors": [],
+    "missing_devices": [
+      "transform 조각 되묻기 0~1회(3~5회 미달)",
+      "반말 오가기 거의 없음(출제자 질문 외 존댓말 일색)"
+    ],
+    "content": 67,
+    "delivery": 15,
+    "verdict": "PASS",
+    "notes": "potential financial gain 의 potential 이 '돈이 되는 이익'으로 약해짐(경미). lure 4의 Poisonous(부정 평가) 왜곡은 짚지 않음. 저울 비유로 두 축 대조는 명확."
+  },
+  "2026#28": {
+    "fact_errors": [],
+    "missing_devices": [
+      "transform 조각 되묻기 0~1회(3~5회 미달)",
+      "핵심 구절 글자 그대로 되풀이 약함"
+    ],
+    "content": 68,
+    "delivery": 16,
+    "verdict": "PASS",
+    "notes": "표 항목 맞대기 정확(모든 지점·스탠다드 할인 없음·골드 4회·온라인만·양도 불가). 오답 조각 '다음에…' 요령이 조건과 함께 제시됨."
+  },
+  "2026#34": {
+    "fact_errors": [],
+    "missing_devices": [],
+    "content": 71,
+    "delivery": 17,
+    "verdict": "PASS",
+    "notes": "부정(cannot be) 거친 뒤 의미를 선지마다 검산. lure 1 'reasonably' 해석은 타당. open 의 이중부정 예시('안 좋았다곤 못 하겠다=좋았다')가 다소 느슨함."
+  },
+  "2026#35": {
+    "fact_errors": [],
+    "missing_devices": [],
+    "content": 74,
+    "delivery": 18,
+    "verdict": "PASS",
+    "notes": "may be greater 를 '클 수도 있다, 양보'로, often·occasionally 를 '흔히·가끔'으로 살림. 단기-장기 짝으로 ④ 배제 근거가 정확."
+  },
+  "2026#38": {
+    "fact_errors": [],
+    "missing_devices": [],
+    "content": 71,
+    "delivery": 17,
+    "verdict": "PASS",
+    "notes": "may·most likely 한정 유지. 주어진 문장 첫머리 Sometimes 는 언급 안 됨(경미). lure 3 함정 이름 '지시어 선행사 절단'이 설명과 어긋나 조정 필요(감점만)."
+  },
+  "2026#40": {
+    "fact_errors": [],
+    "missing_devices": [],
+    "content": 73,
+    "delivery": 18,
+    "verdict": "PASS",
+    "notes": "if not massive 를 '엄청난 규모는 아니어도'로 살림. support 의 주어 바꿔치기(lure 5) 설명 정확."
+  },
+  "2026#41": {
+    "fact_errors": [],
+    "missing_devices": [
+      "transform 조각 되묻기 0~1회(3~5회 미달)",
+      "반말 오가기 거의 없음(출제자 질문 외 존댓말 일색)"
+    ],
+    "content": 65,
+    "delivery": 15,
+    "verdict": "PASS",
+    "notes": "ability 큐가 '남은 옷만으로는 증거가 이어지지 않는다 → 빈자리를 무엇이 메우는지'를 미리 말해 정답 제목(Filling in the Gaps)에 가까운 판단 전 누설. 오답 설명은 정확."
+  },
+  "2026#42": {
+    "fact_errors": [],
+    "missing_devices": [
+      "transform 조각 되묻기 0~1회(3~5회 미달)",
+      "반말 오가기 거의 없음(출제자 질문 외 존댓말 일색)"
+    ],
+    "content": 69,
+    "delivery": 16,
+    "verdict": "PASS",
+    "notes": "Without → likely 반전 논리 정확. (c) lifeless 를 저술가 느낌으로 귀속한 설명 좋음. '자료가 있으면 전시가 살아난다'는 지문보다 한 걸음 나간 해석(경미)."
+  },
+  "2026#43": {
+    "fact_errors": [],
+    "missing_devices": [
+      "transform 조각 되묻기 0~1회(3~5회 미달)",
+      "반말 오가기 거의 없음(출제자 질문 외 존댓말 일색)"
+    ],
+    "content": 69,
+    "delivery": 16,
+    "verdict": "PASS",
+    "notes": "(A)→(D)→(C)→(B) 고리(promised to talk · can I choose · the book Mia had chosen) 정확. 오답 4개 배열 설명이 실제 선지와 일치."
+  },
+  "2026#44": {
+    "fact_errors": [],
+    "missing_devices": [
+      "반말 오가기 거의 없음(출제자 질문 외 존댓말 일색)"
+    ],
+    "content": 70,
+    "delivery": 16,
+    "verdict": "PASS",
+    "notes": "(c) her=사서 판정과 나머지 넷=Mia 설명 정확. 화자·호칭 함정 설명이 선지별로 맞음."
+  },
+  "2026#45": {
+    "fact_errors": [
+      "lure 4 긴 판 「화자가 적히지 않은 쪽을 근거로 잡는 습관」·「화자가 적힌 쪽을 근거로」 — Julia 의 That's such a mystery 도 'Julia was the first to speak' 로 화자가 적혀 있음(지문과 어긋난 설명)"
+    ],
+    "missing_devices": [
+      "transform 조각 되묻기 0~1회(3~5회 미달)",
+      "반말 오가기 거의 없음(출제자 질문 외 존댓말 일색)"
+    ],
+    "content": 66,
+    "delivery": 15,
+    "verdict": "FAIL",
+    "notes": "정답 ⑤(immediately shook her head → 설득 뒤 reluctantly agreed) 설명은 정확. lure 4 요령의 근거 설명만 틀림."
+  }
+}
