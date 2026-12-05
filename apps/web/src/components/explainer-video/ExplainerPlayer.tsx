@@ -126,8 +126,9 @@ function Player({ entry, input, className }: { entry: ExplainerEntry; input: Exp
         tabIndex={-1}
         data-explainer={sb.key}
         data-scene={scene.id}
-        className="relative overflow-hidden rounded-[var(--r-lg)] border border-[var(--bd)] bg-[var(--bg2)] focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[var(--p)]"
-        style={{ aspectRatio: '16 / 10', minHeight: 300 }}
+        // 좁은 화면은 세로가 긴 비율로 높이를 확보한다 — 최소 높이를 고정하면 16:10 비율이 폭을 밀어
+        //   375px 에서 가로 넘침이 났다(5막 재생 검증 2026-12-05).
+        className="relative aspect-[4/5] w-full overflow-hidden rounded-[var(--r-lg)] border border-[var(--bd)] bg-[var(--bg2)] focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[var(--p)] sm:aspect-[16/10]"
       >
         <div
           key={`${index}-${reduced ? 'r' : 'm'}`}
@@ -177,7 +178,7 @@ function Player({ entry, input, className }: { entry: ExplainerEntry; input: Exp
           {sb.scenes.map((s, i) => {
             const fill = !started ? 0 : i < index ? 1 : i === index ? p : 0
             return (
-              <li key={s.id} className="min-w-0" style={{ flexGrow: s.seconds, flexBasis: 0 }}>
+              <li key={s.id} className="min-w-[44px]" style={{ flexGrow: s.seconds, flexBasis: 0 }}>
                 <button
                   type="button"
                   onClick={() => jump(i)}
@@ -193,7 +194,8 @@ function Player({ entry, input, className }: { entry: ExplainerEntry; input: Exp
             )
           })}
         </ol>
-        <span className="shrink-0 font-mono text-[12px] tabular-nums text-[var(--t2)]">
+        {/* 좁은 화면은 장면 단추 44px 자리를 위해 시간 표시를 뺀다(포스터에 길이가 있다) */}
+        <span className="hidden shrink-0 font-mono text-[12px] tabular-nums text-[var(--t2)] sm:inline">
           {mmss(started ? t : 0)} / {mmss(total)}
         </span>
       </div>
