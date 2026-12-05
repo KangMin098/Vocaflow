@@ -19,6 +19,7 @@ import type { WalkData } from './scene/WalkScene'
 import { JudgmentRouteV2 } from './v2/JudgmentRouteV2'
 import journey from './v2/goal-journey.module.css'
 import { judgmentRoute } from './v2/judgment-routes'
+import { lectureL5 } from '@/lib/csat/lecture/guide-scripts'
 import { InsertLessonTraining } from './v2/InsertLessonTraining'
 import { guidedFor, lessonStage } from './v2/StagedChoice'
 import { OUTCOME_COPY, trainingItemHref, trainingMapHref, trainingRecheckHref, type InsertTraining } from '@/lib/csat/map/v5/reading-training'
@@ -62,6 +63,12 @@ export function walkDataOf(all: readonly LessonRow[], lessonId: string, cell: Sc
   if (!pos.total) return null
   const here = all.find((r) => r.lessonId === lessonId && !r.closed)
   return { cell, steps: { done: pos.done, total: pos.total }, fresh: !!here && !here.done }
+}
+
+/** 길 강의 L5 — 같은 유형 꼭지를 아직 하나도 마치지 않았을 때(그 유형의 첫 꼭지) */
+export function l5Of(lesson: LessonRow, all: readonly LessonRow[]) {
+  if (all.some((r) => r.itemType === lesson.itemType && r.done)) return null
+  return lectureL5(lesson.itemType, judgmentRoute(lesson.itemType))
 }
 
 export function BankLessonRunner({ lesson, items, dropped, productId, all = [], screenV2 = false, training, walkCell = null }: { lesson: LessonRow; items: DcpItem[]; dropped: number; productId?: string; all?: LessonRow[]; screenV2?: boolean; training?:InsertTraining|null; walkCell?: SceneCell | null }) {
@@ -138,6 +145,7 @@ export function BankLessonRunner({ lesson, items, dropped, productId, all = [], 
   // 단계 재생은 새 화면에서만 — 풀기 전 볼 곳(유형 규칙이 서는 꼭지) · 틀린 뒤 지문을 남긴 차례(선택지 문항 전부)
   const stage = useMemo(() => (screenV2 ? lessonStage() : undefined), [screenV2])
   const guided = screenV2 && guidedFor(lesson.itemType, items)
+  const l5 = screenV2 ? l5Of(lesson, all) : null
 
   return <>{plainTree((
     <main className={`${screenV2 ? journey.screen + ' ' : ''}mx-auto max-w-3xl break-keep px-6 py-8 text-[var(--t1)]`} data-testid="bank-lesson" data-lesson={lesson.lessonId}>
@@ -154,7 +162,8 @@ export function BankLessonRunner({ lesson, items, dropped, productId, all = [], 
         {dropped > 0 && <p className="mt-1 text-[var(--t2)]" data-testid="bank-lesson-dropped">이 꼭지의 문항 {dropped}개는 화면이 그릴 수 없어 뺐어요.</p>}
       </header>
       {/* 볼 곳을 유형 규칙으로 정할 수 있는 꼭지는 판단 단계를 지문 위에 얹는다(StagedChoice) — 아니면 예전처럼 접힌 한 줄 */}
-      {screenV2 && lesson.itemType!=='insert' && finish === 'none' && judgmentRoute(lesson.itemType) && !guided && <details className="mb-4 rounded-xl border border-[var(--bd)] p-3"><summary className="min-h-[44px] cursor-pointer py-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)]">{judgmentRoute(lesson.itemType)!.name} — {judgmentRoute(lesson.itemType)!.steps.join(' → ')}</summary><JudgmentRouteV2 itemTypes={[lesson.itemType]} /></details>}
+      {/* 길 강의 L5 — 그 유형의 첫 꼭지(마친 같은 유형 꼭지가 없을 때)에서만. 삽입은 이때만 판단 순서를 접어 둔다 */}
+      {screenV2 && (lesson.itemType!=='insert' || l5) && finish === 'none' && judgmentRoute(lesson.itemType) && !guided && <details className="mb-4 rounded-xl border border-[var(--bd)] p-3"><summary className="min-h-[44px] cursor-pointer py-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)]">{judgmentRoute(lesson.itemType)!.name} — {judgmentRoute(lesson.itemType)!.steps.join(' → ')}</summary><JudgmentRouteV2 itemTypes={[lesson.itemType]} lecture={l5} /></details>}
       {started === 'starting' && <p role="status" data-testid="bank-lesson-starting">꼭지를 여는 중이에요…</p>}
       {started === 'failed' && (
         <div role="alert" data-testid="bank-lesson-start-failed">

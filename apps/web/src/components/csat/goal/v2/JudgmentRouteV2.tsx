@@ -2,11 +2,16 @@
 'use client'
 import { ArrowRight, MessageSquare, Users, Link2, ScanLine } from 'lucide-react'
 import { useState } from 'react'
+import type { GuideLecture } from '@/lib/csat/lecture/types'
+import { GuideLecturePlayer } from '../../lecture/GuideLecturePlayer'
 import s from './goal-journey.module.css'
 import { judgmentRoute } from './judgment-routes'
 
+/** 길 강의 L5 가 가리키는 판단 단추 키 */
+export const L5_PRESENT = ['lesson:route:1', 'lesson:route:2', 'lesson:route:3']
+
 /** Navigation and attention guidance only. No answer or achievement is created. */
-export function JudgmentRouteV2({ itemTypes }: { itemTypes: readonly string[] }) {
+export function JudgmentRouteV2({ itemTypes, lecture = null }: { itemTypes: readonly string[]; lecture?: GuideLecture | null }) {
   const [step, setStep] = useState(0)
   const [chosen, setChosen] = useState<string | null>(null)
   const kinds = itemTypes.filter(t => judgmentRoute(t))
@@ -22,6 +27,7 @@ export function JudgmentRouteV2({ itemTypes }: { itemTypes: readonly string[] })
       data-kind={kind}
     >
       {kinds.length > 1 && <div className={s.tabs} aria-label="연습 유형">{kinds.map(t => <button type="button" key={t} aria-pressed={t === kind} onClick={() => { setChosen(t); setStep(0) }}>{judgmentRoute(t)!.name}</button>)}</div>}<h3>{route.name}에서는 이렇게 판단해요</h3>
+      {lecture && <GuideLecturePlayer lecture={lecture} present={L5_PRESENT} testid="lecture-l5" />}
       <div className={s.steps}>
         {route.steps.map((label, i) => (
           <button
@@ -31,6 +37,7 @@ export function JudgmentRouteV2({ itemTypes }: { itemTypes: readonly string[] })
             aria-pressed={step === i}
             onClick={() => setStep(i)}
             data-testid={`judgment-step-${i}`}
+            data-lecture-target={lecture ? `lesson:route:${i + 1}` : undefined}
           >
             <small>판단 {i + 1}</small>
             {label}

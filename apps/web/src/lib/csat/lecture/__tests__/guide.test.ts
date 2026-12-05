@@ -4,7 +4,8 @@
 import { describe, expect, it } from 'vitest'
 
 import { koSentences } from '../speakable'
-import { guideTargetKeys, lectureL1, lectureL2, lectureL3, lectureL4, lectureL7, type L3Values } from '../guide-scripts'
+import { guideTargetKeys, lectureL1, lectureL2, lectureL3, lectureL4, lectureL5, lectureL7, type L3Values } from '../guide-scripts'
+import { judgmentRoute } from '@/components/csat/goal/v2/judgment-routes'
 import { isValidTarget } from '../targets'
 import { GUIDE_BOUNDARY, GUIDE_WORDS, validateGuideLecture } from '../validate'
 import type { GuideLecture } from '../types'
@@ -108,7 +109,23 @@ describe('L4 — 풀었는데 왜 그대로인가', () => {
   })
 })
 
-describe('L7 — 다 채웠는데 왜 아직인가', () => {
+describe('L5 — 유형별 판단 순서', () => {
+  const P = ['lesson:route:1', 'lesson:route:2', 'lesson:route:3']
+  it('삽입은 04 그대로(얘들아 뺌) · 모든 판단 순서 유형이 같은 틀로 통과', () => {
+    const ins = lectureL5('insert', null)!
+    expect(validateGuideLecture(ins, P).issues).toEqual([])
+    expect(ins.cues[1].segments[0].text.startsWith('될 때도 있어요. 근데 어색하다는')).toBe(true)
+    for (const t of ['refer', 'long_reference', 'order', 'blank', 'implication', 'irrelevant', 'purpose', 'mood', 'content_match', 'claim', 'main_point', 'topic', 'title', 'summary', 'vocab_choice', 'grammar_choice']) {
+      const l = lectureL5(t, judgmentRoute(t))!
+      expect(validateGuideLecture(l, P).issues, t).toEqual([])
+      expect(l.cues.map((c) => c.segments[0].text)).toEqual(judgmentRoute(t)!.detail)
+    }
+    expect(lectureL5('x', null)).toBeNull()
+    expect(validateGuideLecture(ins, P.slice(0, 2)).ok).toBe(false)
+  })
+})
+
+describe('L7 —다 채웠는데 왜 아직인가', () => {
   it('연속 두 번 · 연속 조건 없음 모두 통과 · 모두 목적지 줄', () => {
     for (const r of ['two_in_row', null] as const) expect(validateGuideLecture(lectureL7(r), ['goal:dest']).issues).toEqual([])
     expect(lectureL7(null).cues[2].segments[0].text).toBe('둘 다 돼야 네 거야.')

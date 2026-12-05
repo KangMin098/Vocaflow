@@ -141,6 +141,30 @@ export function lectureL6(v: L6Values): GuideLecture {
   ])
 }
 
+// ── L5. 유형별 판단 순서 ─────────────────────────────────────────────────────────────────
+
+/**
+ * 문장 삽입은 04 §5-3 그대로(2번 큐 「얘들아」만 뺐다). 다른 유형은 새 문장을 짓지 않고
+ * judgment-routes.ts 의 detail 세 문장을 판단 1·2·3 단추에 그대로 싣는다(느낌 → 기준 → 기준 안에서 → 검증 중 기준 이후 셋).
+ */
+export function lectureL5(itemType: string, route: { name: string; detail: readonly string[] } | null): GuideLecture | null {
+  const r = (n: number) => T.lesson(`route:${n}`)
+  if (itemType === 'insert') return buildGuide('L5-insert', '삽입은 무슨 순서로 봐요?', '앞도 붙고, 뒤도 붙어야 자리야.', '판단 1 누르기', [
+    [r(1), 'intro', '삽입 문제. 다들 어떻게 풀어요? 본문 쭉 읽다가 어색한 데 찾죠. 혹시 이래요? 「여기 좀 끊기는 것 같은데. 여기다.」'],
+    [r(1), 'intro', '될 때도 있어요. 근데 어색하다는 건 느낌이야. 느낌은 기준이 아니에요. 기준이 어디 있다? 주어진 문장에 있어.'],
+    [r(1), 'strategy', '그래서 본문 읽기 전에 주어진 문장부터 봐요. 뭘 본다? 가리키는 말, 이어 주는 말. 이 문장이 앞에 뭐가 있어야 말이 되는지. 그게 기준이에요.'],
+    [r(2), 'evidence', '그다음 본문 가서 그 기준 안에서만 봐. 후보 자리 앞 문장이 그걸 주고 있어? 주고 있으면 후보예요. 정확히 말할게요. 아직 답 아니야. 후보야.'],
+    [r(3), 'evidence', '왜 아직 아니냐. 출제자가 뭘 해 놨을 것 같아? 앞만 맞는 자리를 하나 만들어 놨어. 그래서 넣고 나서 뒤 문장까지 읽어요. 뒤 문장이 방금 넣은 문장을 받고 있어?'],
+    [r(3), 'wrapup', '앞도 붙고, 뒤도 붙어야 자리야. 첫 문제, 본문 읽지 말고 주어진 문장부터 눌러 봐요. 앞도 붙고, 뒤도 붙어야 자리야.'],
+  ])
+  if (!route || route.detail.length < 3) return null
+  return buildGuide(`L5-${itemType}`, `${route.name}은 무슨 순서로 봐요?`, route.detail[2], '판단 단추 누르기', [
+    [r(1), 'intro', route.detail[0]],
+    [r(2), 'strategy', route.detail[1]],
+    [r(3), 'wrapup', route.detail[2]],
+  ])
+}
+
 // ── L7. 도달은 왜 조건이 여럿인가 ───────────────────────────────────────────────────────
 
 /**
