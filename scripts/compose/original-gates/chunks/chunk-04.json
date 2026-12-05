@@ -1,0 +1,515 @@
+{
+  "chunk": "04",
+  "gates": [
+    "O2",
+    "O6"
+  ],
+  "definition": "docs/curriculum/ORIGINAL_GATES.md",
+  "output": "scripts/compose/original-gates/reviews/chunk-04.review.json",
+  "items": [
+    {
+      "article_id": "bf7966cb-a73b-4a04-9867-40a9e988f23f",
+      "content_hash": "989388d9692963aab8dc4cb0f8fa160df15d0d5624a33f6ca5862141fddaf15e",
+      "title": "Built So a Whisper Could Travel",
+      "track": "csat_korean",
+      "target_v_level": 3,
+      "age_band": "all",
+      "body": "An open-air amphitheatre built for thousands has one hard problem. A single performer must reach the back tier with nothing but breath. Early builders tried the obvious answer and made the acting louder. The players shouted, and a drum marked the beats. Yet a shouted refrain loses its shape, and the tier at the top could not tell one word from another. So the builders changed the amphitheatre instead of the voice.\n\nThey cut rows of limestone seats into a hillside in a wide arena curve. Every tier looked down at the same small arena floor. They left the limestone bare and hard, so sound bounced upward rather than sinking into cloth or earth. The wide mouths carved into each player's face-piece pushed the voice forward. Together these choices let a quiet refrain carry to the last tier, where a listener could still locate the speaker by ear. Later halls abandoned the hillside but kept the acoustic arena curve as a standard."
+    },
+    {
+      "article_id": "bfef16ea-8d20-438f-bc18-390426510686",
+      "content_hash": "7eb9f4f9f8b235443f70ae6528e42e18b5f7645a105a3861dccd53614577e513",
+      "title": "The Bicycle in the Shed",
+      "track": "csat_korean",
+      "target_v_level": 2,
+      "age_band": "all",
+      "body": "Josef moved out of the neighbourhood on a cold grey day in February. Pavel helped him carry two boxes and one old bicycle to the van. They did not say much, because neither of them was good at that. Josef said he would write, and Pavel said he would answer. Then the van took the main route out of town and Josef seemed to disappear. Pavel walked home alone and put his own bicycle behind the house.\n\nThe first letter came in June, and it was mostly about a new school. Pavel read it twice and then began a letter of his own. He wrote about the beginning of summer and about a history lesson he had failed. He did not write that the street felt empty in Josef's absence. Josef's next letter was shorter, and the one after that did not come. Pavel put no blame on him, because he knew how a new place can fill a schedule.\n\nThree years later a boy knocked at Pavel's door in the middle of a Sunday. He had grown in height, and his voice had changed. Pavel did not believe it for a moment, and then he did. Josef said his family had come back for his father's work. They stood in the small space of the doorway and could not think of a thing to say. Then Pavel asked whether he still had the old bicycle.\n\nJosef laughed and said he had kept it in a shed for three winters. They went to collect it that afternoon and he found both tyres flat. Pavel filled them at the garage on the corner while his friend held the frame. The two of them rode safely to the end of the street and back again. It was a distant kind of feeling at first, as if they were out of practice. Neither of them said anything about the letters that had stopped."
+    },
+    {
+      "article_id": "c34dbdc8-5a1a-476e-b61c-ab23b711495c",
+      "content_hash": "86bd6b10c49f88672c3391792f2d318469f7ea24cf8d945f7a11224145fe1985",
+      "title": "The Gate Was Open on Saturday",
+      "track": "csat_korean",
+      "target_v_level": 5,
+      "age_band": "all",
+      "body": "The gate of my old school stood open that Saturday. The playground was smaller than my memory of it, and the railings had worn to a dull grey. Thistle and moss had pushed through a crack in the tarmac where our class once lined up. I crossed to the plinth and found the old mark with my thumb. Nothing moved except a loose hinge and a latch that swung in the wind. My own steps sounded sharp on the gravel. Lichen covered the low wall by the verandah and the flagpole.\n\nThen a whistle blew behind the building, and the hush broke apart. A throng of children came round the corner across the tarmac. A woman in a red coat set two cones on the tarmac and told them to spread out. Within a minute the playground was full of clamour, and the old railings were goals again. One girl kicked the ball to my scuffed shoe. I passed it back with a nod and lingered until the game was over."
+    },
+    {
+      "article_id": "c367d6eb-60d0-49c9-a0fa-539a47e191f1",
+      "content_hash": "03afe8ae466327b1012023ae783dc2996c80ca8a9e3ef4a60a4b0af53632e26a",
+      "title": "The Day Before the Notice",
+      "track": "csat_korean",
+      "target_v_level": 4,
+      "age_band": "all",
+      "body": "Mira came down to the kitchen before anyone woke and stood at the sink in the gloom. She filled the kettle, forgot it, and left bread on the sill. At eight she said she would study, but carried the same book to the pane and back. Her brother asked when the notice would go up, and she said she did not care. She checked her phone, put it flat on the rug, and picked it up a minute later. By midday she had swept the hallway twice, though it was neat.\n\nShe fidgeted with the banister and let go. In the afternoon she watered the plant and lingered at the threshold. A neighbour parked badly at the kerb, backed out, and parked again. A doorknob creaked behind her and made her jump; it was only her mother. Her mother set a plate and a saucer on the mantel, and Mira moved the food from side to side. A drizzle spattered the pane, and a shutter rattled. At ten she said goodnight, but the strip of light under her door stayed on. The hush held past midnight, and a lantern flickered in the hall. Some time after, that light went out."
+    },
+    {
+      "article_id": "c4bad2f4-6f67-4747-84ce-5824ac5c49ef",
+      "content_hash": "62a32b91bc2b533c6859b3de2cc689c627832b5e56f4c2725ac22aa338edb133",
+      "title": "The Empty Bus at Midnight",
+      "track": "csat_korean",
+      "target_v_level": 3,
+      "age_band": "all",
+      "body": "On many town and tram routes the last bus of the night leaves the depot almost empty. Anyone waiting a quarter of an hour before midnight can watch it pass with three riders inside. The morning queue at that kerb stretches down the street. Its times have stayed unchanged for years, and its earnings hardly cover driver, depot and fuel, so the council is periodically asked to end the subsidy. Yet the reason for keeping the subsidy has little to do with the few adults on board. It has everything to do with those who are not there.\n\nA worker or commuter who takes the morning bus must be sure a path home exists if the evening runs further than planned. Without that promise the whole day becomes unclear, and a careful rider turns motorist instead, emptying the crowded morning trams too. So the quiet run is not a weak service; it is what makes the busy ones possible. A council that judges every route by the same standard, counting the ridership each collects, cuts these runs first. Then it is shaken to watch the timetable fall away. Some services are held as an obligation, not sold by the seat."
+    },
+    {
+      "article_id": "c787a62e-015d-4728-9b4e-06bf5e4b3910",
+      "content_hash": "ac7d82bb256e5a7ab8dab828892597beed6108e6ef0bd81a2007fde1826a5a22",
+      "title": "Pale Cloth as a Claim",
+      "track": "csat_korean",
+      "target_v_level": 3,
+      "age_band": "all",
+      "body": "In old paintings the wealthy are often dressed in pale, starched linen, while a labourer appears in brown, grey or dye-dark blue. The choice looks like simple taste, but it was closer to a public claim. Before machines could wash cloth, cleaning was slow. A light garment in the scullery cost dear. The linen itself grew thinner with every round of starch and bleach. A person in bright linen was saying what no title had to say.\n\nSoot could be kept at a distance, and somebody else carried the coal. Dark livery made the opposite promise, since the dye could hide a mark and last through years of hard use. As the laundress trade became cheap, this signal lost its force. The bleached garment spread through every income, and the message moved elsewhere, into cut, into fit, into the cuff and the hem. Clothing never says one fixed thing. It says whatever is still difficult at the time."
+    },
+    {
+      "article_id": "c79a76f8-6649-430c-a2af-8eb6d34daf74",
+      "content_hash": "256cc0d450e3307d05a1aec115edcb56c3a91d066e79d12f34c3c4cb20bb9d60",
+      "title": "Copying, Then One Deliberate Change",
+      "track": "csat_korean",
+      "target_v_level": 3,
+      "age_band": "all",
+      "body": "Learning an art by making a replica an older work is often called the least honest thing a student can do. A perfect replica adds nothing, and the student forms no opinion. Tutors at one conservatory met this when their class could play a hard piece but wrote none. Their first plan asked the pianists to repeat an old recital piece bar for bar. That drill built a steady hand. Yet the pianists still called the melody someone else's.\n\nSo the tutors tried a second way. This one changed a single element on purpose. A student kept the melody but slowed the tempo, or kept the tempo and moved the motif up an octave. Such a small shift forced the room to hear what the original choice had done. The results were quiet rather than grand. Still, the second way left what the first had not: a reason why each bar sat there. Copying with one deliberate change turns a melody into a question. Plain copying answers nothing, but one shift in tempo or cadence can teach a young soloist to choose."
+    },
+    {
+      "article_id": "c7fbf1c0-3c70-48d8-92eb-f02607e697f1",
+      "content_hash": "27ce216366ecbcf180af780ee789fd6b124152eb52b4f278c446a63a383727d2",
+      "title": "Before the First Bus",
+      "track": "csat_korean",
+      "target_v_level": 4,
+      "age_band": "all",
+      "body": "That winter I delivered bread to a small shop under the awning at the kerb end of our street. I was there before five, and the shutter was never locked. The owner mopped the flagstones, wiped the counter, and raised the awning. She showed me how to stack the crates and sacks so the pallet would not bend. She counted each coin into a row and wrote it in a thin ledger. When a man came in for milk, his change was ready on the counter.\n\nLater that month a drizzle got in where a pipe behind the shop had cracked. At four I found her with a pail and cloth on the wet flagstones in the gloom. She did not complain, and opened on time with a warm loaf on the tray. The oven had been on since three, and the dough was proved. The crust came out dark, and the same man stood at the threshold. In the spring I moved away, and a notice appeared on the shutter. Her apron hung by the hearth, and a hush filled the shop. Long afterwards I still woke before five, and saw the mark her mop left on the flagstones."
+    },
+    {
+      "article_id": "c82b4317-5a49-4f1c-b554-e08e7b42c7f0",
+      "content_hash": "517f0c387e325e4f1bee56d389ca5dd47f4e1bf0e56ebea336c9b163311135a6",
+      "title": "The Delay Board and the Cold Tea",
+      "track": "csat_korean",
+      "target_v_level": 5,
+      "age_band": "all",
+      "body": "Corin reached the small station an hour early, unable to sit at home. His sister Neva was due on the last train, and he had not seen her in years. The platform was empty except for a guard keeping a lookout beside the rail timetable. A board above the ticket window showed a delay, but nobody explained it. He bought a cup of bitter tea and let it cool between his hands. Every few minutes he looked down the line, where a signal lamp held its steady red.\n\nBy eight the board had gone blank, and the guard went off duty without a word. Corin walked the platform twice, counting the loose stones beside the rail. A machine in the corner swallowed his coin and gave nothing back. He sat uncomfortably on a bare bench beside an abandoned luggage rack. The waiting room smelled of wet coats and steam, and his mood sank further. He thought of Neva at fourteen, leaning out of a car window.\n\nA little before nine his phone lit up with a message from his sister. Her train had stopped outside a tunnel, and nobody told the passengers why. She wrote that she could see a string of lamps flicker along a distant hillside. Corin answered that he would wait, then wrote it again, uncertain she believed him. He read her older messages while the station clock moved with painful slowness. His tea had gone cold, and a lonely wind pushed a strip of paper beneath his bench.\n\nThe train crawled in near eleven, so quietly that he almost missed it. Its horn gave one short note, and Neva stepped down with a single bag. She looked older, and neither of them said anything for a moment. Then his relief broke, and he took the heavy bag from her hand. They walked past the dark ticket window into a lane of yellow lamps. He noticed that she matched her steps to his, gently, as she had as a child."
+    },
+    {
+      "article_id": "cba57c65-9abf-479e-923b-ac87f4929172",
+      "content_hash": "dabd7d482480369e9637e5795a12db8e7c96003d3c198b5a9e156a37a423a309",
+      "title": "Going Back Over a Mistake",
+      "track": "csat_korean",
+      "target_v_level": 3,
+      "age_band": "all",
+      "body": "People who examine their errors improve faster than people who simply try again. The examination has to be done in a particular way. The wrong way is very common. Going over a mistake while feeling ashamed produces a strong memory of the shame rather than the fault. What is needed is the sequence of decisions, and shame makes that sequence hard to reach. An aviator in the cockpit and a surgeon developed a formal debrief for exactly this reason. A debrief after an incident follows a fixed protocol, names no individual in the logbook, and asks what information was available at each moment.\n\nThe blameless protocol is not politeness. A named person defends rather than remembers. Teams that adopted the debriefing report faults that other teams never hear about. The same logbook protocol works alone. Write what you believed at the moment of the decision, not what hindsight now supplies. The gap between the two is the entire lesson."
+    },
+    {
+      "article_id": "ccbcf170-dc96-4233-b7f3-617bf732f302",
+      "content_hash": "be35d6729b9bbc9a3e74fcb10bfce22ead42f7c7db7ac2ca108d33a21f2add53",
+      "title": "Pushed into the Dark",
+      "track": "csat_korean",
+      "target_v_level": 2,
+      "age_band": "all",
+      "body": "Long before the night became crowded, many small animals fed in daylight like everything else. Then larger hunters spread across the same ground, and the open hours turned dangerous. Little by little, the smaller animals moved their feeding into the dark, where those hunters could not follow easily. That shift changed their bodies as well as their hours. Eyes grew wide to catch the little light that remained, ears turned to face sound, and long hairs on the face began to read the shape of a narrow space by touch.\n\nIn the end the dark became their proper home, and daylight became the thing to avoid. What is striking is what happened after. Some of these animals later returned to the day, once the old danger passed, yet they kept the wide eyes and the sharp hearing they had gained. Those features remain as a record of the time their families spent in the dark, carried now by animals that feed under the sun."
+    },
+    {
+      "article_id": "cef5769b-5191-4382-b986-96e20492cee5",
+      "content_hash": "75c8bece15ea287e18162526853edda7487a4c37fb8fb47bcc8cdb203b1f2dbf",
+      "title": "Still Warm After the Finish",
+      "track": "csat_korean",
+      "target_v_level": 3,
+      "age_band": "all",
+      "body": "The body treats thermal load as something to move rather than store. A muscle burns fuel in the sprint, and most of that fuel turns into warmth instead. An artery carries the extra warmth out to the skin. There perspiration spreads thinly and the moisture lifts away. Consider a runner who finishes a long sprint on a humid afternoon and then stops. Her torso aches, yet her face stays red and the perspiration grows heavier for a while.\n\nWarmth made deep in the torso is still travelling outward, arriving after the effort has ended. Meanwhile the humidity already holds a great deal of moisture, so the perspiration sits on the skin and cools little. That is why she keeps drinking and walking slowly while her pulse settles. Both habits keep blood moving toward each capillary and artery near the surface. Cooling runs behind the sprint itself. The torso settles only after the stored warmth has left each capillary."
+    },
+    {
+      "article_id": "d08c5f77-6c1b-435d-bd61-d0fb4ecac517",
+      "content_hash": "9e2668fb4341c32667edf216a01512563d141313ccfd53dbc4acc6d956811403",
+      "title": "The Line That Read Too Deep",
+      "track": "csat_korean",
+      "target_v_level": 3,
+      "age_band": "all",
+      "body": "For most of the age of sail, a ship could cross the sea while nobody aboard knew what lay below. Near a coast the question was easy. A heavy stone tied to a plumb leadline told a sailor when danger was close. Far from land the same tool failed. The leadline ran out mile after mile and kept running long after the plummet had stopped. The current pushed it off a straight path.\n\nA sailor could repeat the work at one place and get two fathom numbers, so the true fathom stayed unclear. The first repair was to let the weight tell its own story. A plummet heavy enough to sink quickly was tied so that it fell away at the floor, and only the thin leadline came back to the hull. Later, a hull lowered nothing at all. A sonar pulse was sent down instead, and the seconds counted until the sonar echo returned, since the sounder pulse travels through brine at a rate that hardly changes. After that the blank part of the sea chart filled in."
+    },
+    {
+      "article_id": "d9aaf983-ed61-40e8-85ee-f395e9a75041",
+      "content_hash": "ed16cfc8b27e265b48a28d8eecedf3722593469df486a5e9be39508ebe3d705a",
+      "title": "The Line Across the Back",
+      "track": "csat_korean",
+      "target_v_level": 3,
+      "age_band": "all",
+      "body": "Look closely at an old wooden gate and you will find a thin diagonal plank running corner to corner. The same brace appears in a garage and inside a bicycle frame. It appears again under the rafters of a wide roof. Builders add the diagonal brace early, before any weight arrives, and never simply for the look. A four-sided frame can change its angles without breaking a single joint. Push one bracket corner and the square leans while every plank stays whole.\n\nA three-sided truss cannot do that, since its shape is fixed once the three lengths are fixed. The diagonal brace cuts the square into two such trusses and locks the angles. Weight then travels along the struts and gussets as a straight pull or push, which timber carries well. Without that brace the same load twists the lintel joints. Because the trick costs so little, the diagonal spreads far beyond wooden gates. A steel girder tower, a long row of roof rafters, and even a chair repeat the diagonal wherever a square frame must hold."
+    },
+    {
+      "article_id": "dbe42c90-b567-4fc1-bb19-b9306e6e79d3",
+      "content_hash": "cc60a7eceda830d26d34b142cdcb2aa2c59c25b43cc36290b0502fe82175859d",
+      "title": "How Far Away The Picture Stands",
+      "track": "csat_korean",
+      "target_v_level": 3,
+      "age_band": "all",
+      "body": "Every vista places the viewer somewhere, and that vantage is a choice rather than an accident. Distance is the strongest part of the choice. A distant vista turns a person into a silhouette inside a wide panorama. A close vantage fills the whole sheet with a single face. Consider a scene in which a traveller walks across an empty field. Shown from a hilltop vantage, the traveller looks tiny and alone, and the skyline presses in from every side. Shown from a foreground vantage, the same traveller looks tired and worried.\n\nThe panorama disappears, and only the expression remains. Neither viewpoint is more honest than the other. They simply invite different feelings. Height works the same way. Looking down makes a silhouette seem weak, and looking up makes it seem grand. What we call the mood of a picture is often just the vantage from which we were asked to stand."
+    },
+    {
+      "article_id": "dd5bc969-dbc0-46fc-8ecf-6b48242721c1",
+      "content_hash": "036ca3291dac5a767ae31402bba2735972519de6da807f70654b07d6b987d572",
+      "title": "Is Waiting in Line Natural?",
+      "track": "csat_korean",
+      "target_v_level": 3,
+      "age_band": "all",
+      "body": "Most people think a queue is just a line, and that the rule is \"first come, first served.\" In Britain, people are famous for queuing, and anyone who has queued at a checkout knows it. Standing in the queue feels natural. Pushing ahead feels impolite. However, researchers who study queues have found that the rule is neither old nor universal. In many markets, buyers crowd around a seller, and the loudest customer is served first. Even where queuing is common, people follow the rule only when they are confident that others will follow it too.\n\nIn one experiment, a queue-jumper cut into a line at a cashier. The reaction was strange. A few impatient customers complained, but most said nothing and moved closer. The queue held, but only just. Further studies showed that a long, slow queue makes people willing to sell their place for a small payment, even a few pennies. What looks like a rule of fairness is partly a practical agreement. The revised conclusion is this: waiting in a queue is not built into human nature. It is a habit a group keeps because it saves time. It lasts only while most people expect it."
+    },
+    {
+      "article_id": "df2d4e39-2ea9-477a-ba57-c64f086c97ec",
+      "content_hash": "e03191281090ba4a6f33f3b25fb9c49cc91467db12fcd9148edc3a0d74a030f8",
+      "title": "Choosing Where It Gives Way",
+      "track": "csat_korean",
+      "target_v_level": 2,
+      "age_band": "all",
+      "body": "Good design does not only ask how strong a part should be. It asks which part should give way first, because something gives way in the end. If every piece is equally strong, the rupture comes somewhere nobody planned, and the damage spreads. So engineers pick one cheap bracket, make that bracket the weakest, and let it take the blow. A road signpost on a tall strut shows the idea. The strut is joined to its base through a bolt meant to shear, so a car that leaves the road lifts the whole strut and signpost up and over.\n\nThe signpost is ruined and the base must be replaced, yet the people in the car walk away. A pressure cooker holds the same thinking in a smaller form. A soft gasket in the cooker melts and lets steam escape before the cooker can be forced open. A valve does the same work in a boiler. In each case the weak point is not a fault left by accident. It is a decision about where the rupture is allowed to go."
+    },
+    {
+      "article_id": "e00100d9-7cd1-4ca0-971c-d014a69c1d17",
+      "content_hash": "3140dcf161f2d78db87518d56d47a12d3e94bf76090eea14703e176a9c47c6cb",
+      "title": "How a Sunlit Stage Made Night",
+      "track": "csat_korean",
+      "target_v_level": 3,
+      "age_band": "all",
+      "body": "An open-air playhouse of long ago had a hard problem. It played in full daylight, yet many of its best scenes happened at midnight. The sun kept shining on the same bare boards whatever the story said. At first the troupe tried to paint the dark. They hung a backdrop with a night sky on it, and they even lit a lantern in the middle of the afternoon. No groundling was convinced, for the backdrop only looked like cloth.\n\nSo the troupe abandoned that stagecraft and gave the work to the words. An actor would walk in carrying one lantern as a prop and deliver a soliloquy about how black the twilight had grown. The groundlings built that darkness in their own heads. The trick proved far stronger than any painted backdrop. Once a soliloquy could set the scene, rehearsal changed, a troupe needed almost no prop. A play could jump from a forest to a ship between two lines. Playhouses kept the habit long after torchlight and roofs arrived."
+    },
+    {
+      "article_id": "e1ccb8bc-516b-41d2-b276-188b35e4a5a3",
+      "content_hash": "d9472d0e017d76b3c3a262b994c5b57ed83824add155bd13764107d44a1a2414",
+      "title": "How the Rails Stretched the City",
+      "track": "csat_korean",
+      "target_v_level": 3,
+      "age_band": "all",
+      "body": "Before cheap public transport, a city could be no wider than a person was willing to walk. Workers crowded into rooms near the shop or the mill, and the rent for those rooms was high because the land was so heavily used. Then rails were laid along the main streets. The first cars on them were pulled by horses; later ones ran by machine, faster and for a fare of a few coins. A worker could now live a mile or two out and still reach the job on time.\n\nLand at the edge of town, until then cheap farm ground, was measured out and sold as lots for houses. Builders followed the tracks, so the city no longer grew as a circle but stretched along the lines like fingers. Afterwards the center changed its work as well: shops and offices took over the ground the crowded rooms had held. That old pattern still shapes such cities today, and the busiest streets are often the ones where the rails once ran."
+    },
+    {
+      "article_id": "e20b9387-4e28-41ab-adab-57ffb1f7b9e4",
+      "content_hash": "76ae93ecdf62f78013b0c4ae485cb9c649cae332073739f804ec9dec62ac942f",
+      "title": "Fastened by Another Hand",
+      "track": "csat_korean",
+      "target_v_level": 5,
+      "age_band": "all",
+      "body": "In old courts the dress of a wealthy household was built to be hard to put on. Cords ran down the back, where the wearer's own hands could not reach them. A stiff strip at the waist had to be drawn firm and tied by someone else. The arms were fastened one at a time, each hanging loose until other hands closed it. Layer sat upon layer, and every layer carried its own row of iron hooks. None of this was poor design; the delay was the aim.\n\nThe design worked by making the wearer depend on other people's time. Two servants might spend half a morning on a single garment and its cords. That half morning was the true price, and anyone watching could count it. Someone who had to labor at dawn could not spare a morning. The clothing also held the body in a fixed line, so swift motion was impossible. Whoever wore it announced that no urgent task would call him that day.\n\nBecause the mark rested on time rather than cloth, cheap copies could not carry it. A buyer with new wealth could get the same fabric, yet not the empty morning. When such cloth grew common in the market, the old colors lost their force. The claim then moved to fit, since a garment cut to one body showed the tailor's slow craft. Later it moved again, to plain shapes that only a rare craft could hold. Each shift kept the rule while only its marks varied.\n\nThis is why we weigh an old costume by the leisure it demanded, not by its cloth. Clothing can mark a rank only when the claim is hard to fake. Bright color says little once the same color is cheap for all. A cord at the back says more, because it demands a hand that is not your own. Material can be copied within a season, but borrowed hours cannot. What such dress displayed, in the end, was ownership of other people's hours."
+    },
+    {
+      "article_id": "e2f8c535-5e75-4664-b5dc-f4ec92857d78",
+      "content_hash": "a18dea677e82ef71b418077b16609b581d353fbd56236294ce003ffa6ac047f1",
+      "title": "The Bag That Felt Lighter",
+      "track": "csat_korean",
+      "target_v_level": 3,
+      "age_band": "all",
+      "body": "A school rucksack packed with folders can still hurt by the end of a long walk. Hung from one shoulder, its whole weight pulls on one side. The neck muscles must pull the other way for the whole journey. The ache that follows arrives late, in the evening. So the rucksack straps are not often blamed for it. Mina's first try was to carry fewer folders in the rucksack. She abandoned that try within a week. The folders left at home were the folders needed that night.\n\nHer second try changed nothing about the weight. It changed everything about where the weight sat. Two straps replaced one. The heaviest folders were packed against her back. The straps were pulled tight so the rucksack rode high. The rucksack proved far easier although its weight was unchanged, since the large muscles of Mina's legs now carried what the neck had been holding. One flaw is left over. The straps must be set again whenever the folders change, and a rucksack packed loose returns to the old trouble."
+    },
+    {
+      "article_id": "e4b4410f-c68f-4436-bea2-d00a36af1f70",
+      "content_hash": "8a2d958fb64c53ce7afbf34d93a51e8f88a124c88e3868726c8f0c8a4a4f93fb",
+      "title": "The Goat That Followed the Bucket",
+      "track": "csat_korean",
+      "target_v_level": 4,
+      "age_band": "all",
+      "body": "Dev had never fed an animal before the week Miles asked him for help. Miles kept a young goat in a shed behind the empty feed store. He led Dev along the narrow path and handed him a plastic bucket. The goat pushed its flat head against the fence and studied both boys. Miles said he would be away for four days and left the key with him. Dev nodded, though he had no idea what trouble the animal would give him.\n\nThat first evening Dev carried water down the path and found the shed dark. The goat backed into the corner and would not touch the bucket he offered. He tried the trick Miles had shown him, tapping the rim with one finger. The animal only stared, and its thirst seemed weaker than its fear of him. Dev sat on an old board until the light above the fence went out. He left the full bucket inside and walked home with a tight, nervous stomach.\n\nThe next morning the water stood at the same level and the goat looked thinner. Dev remembered that Miles always spoke to the animal before he opened the gate. So he stood outside the fence and talked about nothing for a long while. His own voice sounded strange to him, flat and thin in the cold air. After the third round of talk the goat came over and drank with sudden trust. Dev laughed aloud, and the sudden noise drove the birds off the low roof.\n\nWhen Miles came back on the fifth day he found the shed swept and warm. Dev showed him the mark on the wall where he had counted each bucket. Miles admitted that the goat had refused him too, and Dev felt some comfort. He had never told Dev, because he wanted the younger boy to manage alone. Dev handed back the key and asked, with quiet pride, whether he could return. The goat followed the empty bucket to the fence and watched them both go."
+    },
+    {
+      "article_id": "e4b82947-b848-4ea8-9740-1806c11be140",
+      "content_hash": "e49eaa72c69a547746e5fdfd568623c4adaa4ebd54f4c41f10f36194d6b71ed7",
+      "title": "The Green Door on the Corner",
+      "track": "csat_korean",
+      "target_v_level": 4,
+      "age_band": "all",
+      "body": "On a grey October morning I went back to the alley of my childhood. I walked over wet cobbles to the corner stall with the green door and worn threshold. A notice hung behind the pane, the shelves bare under thick dust. I put my hand on the cold latch, as I had as a child. The chime above the frame was gone, and a crack ran from the padlock to the sill. A grille was pulled across the next window.\n\nBy noon I had walked the cobbles twice, counting the shops still trading. A gutter dripped under the eaves. Later a weary woman came down and set a parcel on the threshold. She murmured that the family had left in spring, and nobody had asked for the keys. We stood on the damp forecourt, and neither of us filled the hush. A lantern flickered in the flat above. At last she went in, and I lingered until dusk moved off the green door. On the way to the station I glimpsed the same pane. I had gone back for bread, and came home with dust on my palm."
+    },
+    {
+      "article_id": "e5f5aa7a-2745-4e9a-bdb7-c2ed705f6794",
+      "content_hash": "70e42171213fce5ce30db6ca6eb1b56837b354eb3892ff3245367b7f4b89e820",
+      "title": "Shapes That Carry Weight",
+      "track": "csat_korean",
+      "target_v_level": 2,
+      "age_band": "all",
+      "body": "A flat sheet of paper cannot hold up a book, and the reason is not the one most people give. The problem is certainly not that paper is weak, because pulling on a sheet of it is surprisingly hard work. The problem is that a flat sheet bends, and once it has begun to bend everything changes at once. All the weight is then carried by a thin line running along the bend, and that line quickly gives way. Builders met exactly the same thing in far bigger work, and their answer was not to look for a stronger material. Their answer was to change the shape instead, which costs nothing and works immediately.\n\nFold the paper into a row of ridges and it will hold the book without any trouble at all. A weight pushing down now has to pull the paper out to the side before it can bend it anywhere. Roll that same paper into a round shape and it will do better still. The rule explains a bone, a bicycle and the roof of a railway station equally well. As much as possible is pushed away from the middle, and as little as possible is left in the centre. Being strong turns out to be mostly a question of where the material has been put."
+    },
+    {
+      "article_id": "e626d080-66f3-494f-b8bf-fbdc27bda1b2",
+      "content_hash": "13286506b908a1a44736142995e95a7d7576f19d6d336862c81a03c5dfe6fb39",
+      "title": "The Ladder of Distances",
+      "track": "csat_korean",
+      "target_v_level": 3,
+      "age_band": "all",
+      "body": "In a squall the lightning comes first, and the thunder rumble follows a few seconds behind. That gap grows longer when the squall sits far off and shrinks as it draws near. Children tally the seconds, and that tally is a fair yardstick. The cause is a simple difference of speed. Lightning crosses the sky at once, while the rumble crawls. The rumble must push the air along its path, and pushing air takes time that lightning never spends.\n\nSo each second of the gap stands for a set length of ground between you and the bolt. The same trick works wherever a signal leaves at a known moment and arrives late. Call across a river, wait for the echo, and half that wait gives the distance to the far bank. A bat does this in the dark, sending a short squeak and reading the soft echo of that squeak that returns. Anything that travels at a steady, known rate can be turned into a yardstick. A wrong rate bends every distance."
+    },
+    {
+      "article_id": "e7d12686-bd18-4708-9e18-2dc0aa281fd2",
+      "content_hash": "409e9da674b79b19f9916b5a0673adf2e5dd398b1b13577cf669c9b96a1458f7",
+      "title": "The Edge That Tells You to Look",
+      "track": "csat_korean",
+      "target_v_level": 3,
+      "age_band": "all",
+      "body": "Every art form has to show where it stops. A painting that ran off its easel forever would give the eye nowhere to rest. A song with no last note, no snare and no cymbal, would never let the listener go. So each art builds an edge. The wooden moulding around a Turner painting is the clearest example. A Turner moulding is often thick and brightly gilt, yet nobody is asked to look at it. Its job is to draw a line and step back.\n\nA sculpture does the same with a plinth on a pedestal. The plinth lifts the sculpture out of the room and says: look here. A caption or plaque beside the sculpture works as a second edge, and a caption never claims to be the art. Even silence can serve as an edge. When a player lifts a drumstick over the cymbal and holds it still, the silence that follows is not empty but marked. Drop the drumstick and the silence ends. A work does not begin where the paint begins. It begins where somebody drew a line, a moulding or a plinth, and asked us to look inside."
+    },
+    {
+      "article_id": "ec148038-cd25-42e1-ac14-875744bb61a2",
+      "content_hash": "10fdf0110c67e5d2548a31d0095f6c295dfe8a18947c047c7975692ab89c9212",
+      "title": "The Delay That Was Not Laziness",
+      "track": "csat_korean",
+      "target_v_level": 2,
+      "age_band": "all",
+      "body": "For a long time, people explained drudgery in the simplest way they could. A student who left a dossier until the last night was called lazy. The cure was thought to be a stricter roster for each day. That view shaped the advice printed in study manuals. Then researchers began to watch the few minutes just before a chore is dropped. They noticed that the delay usually starts with a flinch rather than with a plan.\n\nWhen a chore looks unclear, or when it brings a flinch at the thought of doing it badly, the mind reaches for something that feels better right now. The discomfort falls away for a while. Because the relief arrives at once, the habit to procrastinate grows stronger each time. This finding changed the advice. Instead of blaming the person and adding rules, newer methods make the first step so small that no flinch follows that it carries no threat. Once that step is done, the page is no longer blank."
+    },
+    {
+      "article_id": "f6dcfd50-6dda-4e52-9b48-b42058f59ee4",
+      "content_hash": "9e83394bdaab19714990162bfdf295569d7d9b2b0ab482afeba95a66b004b22c",
+      "title": "Size and How Long a Life Lasts",
+      "track": "csat_korean",
+      "target_v_level": 3,
+      "age_band": "all",
+      "body": "Large animals usually live longer than small ones, and the pattern holds well enough that it looks like a law. A mouse lives about two years, a dog about fifteen, and an elephant about sixty. The explanation that was offered for a long time involved the speed at which each animal burns fuel. Small animals lose heat quickly because they have a great deal of surface for their weight, so they must eat and breathe fast. Fast living was thought to wear the body out sooner, and the idea was neat. Then the exceptions arrived and the neat idea began to break down.\n\nSome bats live thirty years while weighing less than a mouse, and some birds live longer still. What those exceptions share is not slow living but safety, because a creature that can fly is hard to catch. Where an animal is rarely eaten, a body that lasts is worth building, and where it is eaten young, a long lasting body is wasted effort. The size pattern survives because size and safety usually travel together. It is not size itself that sets the length of a life. It is how likely the animal was to reach old age at all."
+    },
+    {
+      "article_id": "f8be6032-c668-4ecd-8f4f-becba5c2cd9d",
+      "content_hash": "48609681c1f124cf0dfe50880b89c44ab6ec04617bc8ad0a308c483f370ee054",
+      "title": "The Body Keeps Its Own Balance",
+      "track": "csat_korean",
+      "target_v_level": 2,
+      "age_band": "all",
+      "body": "Most people believe that health depends on drinking a fixed number of glasses of plain water every day. The rule is easy to repeat and easy to count, which may be why it has spread so far. However, the body does not work from a daily total. Water arrives in food as well as in drinks, and soup, fruit and rice all carry a great deal of it. At the same time, the kidneys hold water back or let it go minute by minute, so the amount a person needs on a cool, still day is not the amount needed after an hour of hard work in the heat.\n\nThat is why a single number cannot fit everyone. Thirst rises when the blood grows slightly salty, and for most healthy people it moves in step with the true need. The fixed count is not dangerous, but it answers the wrong question. A better rule watches the conditions instead: drink when thirst appears, drink more when the day is hot or the work is long, and stop counting glasses."
+    },
+    {
+      "article_id": "fb53043b-8ec2-45c0-8e07-f46a8d88f28e",
+      "content_hash": "07995a4b7e4f1e7e0ad91e6f61eca48af8380af75e77243ba9a884e365201d15",
+      "title": "How the Rain Washes Salt Away",
+      "track": "csat_korean",
+      "target_v_level": 3,
+      "age_band": "all",
+      "body": "Rain that falls on farmland does more than water the crop, and one of its quieter tasks is carrying salt down. All watering water contains some salt, and the plants take up the water while leaving most of that salt behind. Without something to move it, the salt gathers in the top layer of soil until nothing will grow there. Rain in a wet climate does the moving without anyone noticing, which is why the problem is invisible in most of Europe. In a dry climate the rain is not enough, and the salt has to be washed down on purpose. Farmers therefore apply more water than the crop needs, and they must also provide somewhere for it to go.\n\nWhere the drains are missing, the extra water raises the water table instead, and the salt returns from below. Whole regions have been abandoned in exactly this way, and some of them were abandoned four thousand years ago. The answer is not more water but a path for water to leave. Watering without drains is a loan rather than an improvement. The crop is real, and so is the price. It produces good harvests for a generation and then presents the bill, and the bill is usually paid by somebody else."
+    },
+    {
+      "article_id": "fd6ca992-bb7b-49c6-89df-e1db4bc5fa21",
+      "content_hash": "d52d5759a06d794391632a7d6a03b818098e8bdd78a83afe49d338937d8fe87c",
+      "title": "Letting In Light, Keeping Out Heat",
+      "track": "csat_korean",
+      "target_v_level": 3,
+      "age_band": "all",
+      "body": "A window has to do two jobs that pull against each other. It must let in daylight, and it must keep out the infrared that arrives with it. For a long time builders had only one way to manage the second job. Thicker glazing, or several panes in a sash with air trapped between them. Such walls of glazing did slow the heat. They were heavy, expensive, and they made the rooms behind the mullion darker.\n\nThe flaw was obvious, so that approach was abandoned for a stranger idea. Engineers learned to spread a metal oxide over the pane in a layer thinner than a hair. Visible light passes through the oxide almost unchanged. The invisible infrared is reflected back outside, and condensation drops. Low emissivity is the term, and the result is a pane that stays bright and cool. However, the trade is not free. Coated glazing costs more, and a laminate cannot be cut once it leaves the factory. Every measurement must be calibrated to a tolerance before manufacture begins. A mistake on paper is now far more expensive than a mistake at the sill or the sash."
+    },
+    {
+      "article_id": "003946dd-f5e6-4efe-9254-b7a69ca39e61",
+      "content_hash": "33dc4880f42b6b5815b93da059beb2dae640b138371e0cb1992ad46ba6452b0f",
+      "title": "What a Name Does to a Picture",
+      "track": "csat_korean",
+      "target_v_level": 2,
+      "age_band": "all",
+      "body": "Show one painting to two groups, give each group a different title for it, and they will describe two different scenes. One group notices the sky; the other notices the small figure in the corner. This happens because a title tells the eye where to begin. A viewer facing a new image has no order to follow, so the first words attached to it become a kind of route through the frame. Once that route is set, the details along it feel important and the rest fades into background.\n\nThe same is true of a song or a story, since a name at the top decides what counts as the subject. For this reason a title is not a label stuck on after the work is done. It belongs to the work, and choosing it is a real decision. Some artists refuse to name a piece at all, and that refusal is a choice too, because it hands the route back to the viewer."
+    },
+    {
+      "article_id": "00ecb757-41c3-4408-a646-1f73e81c5740",
+      "content_hash": "3b32cfbfe6cc2d2004cd2a5e4037ad42f7c4cef4c947ac1ba92ef6caffea05b8",
+      "title": "What Children Play",
+      "track": "csat_korean",
+      "target_v_level": 3,
+      "age_band": "all",
+      "body": "Games that children play without adults are very stable, and versions of the same few games appear on almost every continent. Chasing games, hiding games, counting songs and games of skill with small objects turn up again and again. For a long time this was explained by borrowing, and travellers were assumed to have carried the games with them. That explanation fits some cases and fails for others, because identical games appear where no contact can be demonstrated. A different account fits the evidence better than borrowing does. The games are not copies of one another; they are the small number of things that work with the equipment children actually possess.\n\nThat equipment is a body, some ground, a few stones and a group of unequal ages. Under those conditions a chasing game is nearly certain, and so is a counting song that decides who chases without an argument. Adults are absent from this account, and their absence matters a great deal. Children's games solve problems that children have, and the largest of those is agreeing on rules with nobody in authority. Seen that way, a counting song is not empty words at all. It is a fair method that everyone present can check."
+    },
+    {
+      "article_id": "0675e982-09a2-4bdc-a959-a1677177e37b",
+      "content_hash": "83dbfdeabfcd5cab8a1cae9a6b9b128e864ddb65c01323bdc67f17e2db9494ed",
+      "title": "What the Bin Cannot Fix",
+      "track": "csat_korean",
+      "target_v_level": 2,
+      "age_band": "all",
+      "body": "Kerbside scrap leaves the street every week, yet a surprising share of it never becomes anything new. The bins are full, the sorter runs, and still the landfill piles grow. Three reasons sit behind that gap. First, many goods are built from a laminate that cannot be pulled apart for less than the value inside. A paper cup with a thin polymer laminate is treated as neither paper nor polymer. Second, one dirty container can spoil a whole bale.\n\nA spoiled bale is cheaper to send to the incinerator than to clean. Third, fresh polymer feedstock is often so cheap that salvage has trouble finding a buyer. Together these reasons point away from the kerbside bin. The choice that decides whether a thing is used again is made much earlier. It is made at the table where the thing is designed and priced. A cup of one polymer, a phone whose battery lifts out, and a bottle a shop will refill all cost more to make and less to salvage."
+    },
+    {
+      "article_id": "07718bf6-ca74-4bce-b956-bf7931fdd6f6",
+      "content_hash": "4844cc41488a3957666baee37932cdd6603b0b45a1c66939d44ca82253768b1d",
+      "title": "The Wider Road That Filled Itself",
+      "track": "csat_korean",
+      "target_v_level": 3,
+      "age_band": "all",
+      "body": "Most people believe that a crowded road can be cured by making it wider. The reasoning sounds safe. If twice as many cars fit, each driver should sit in the queue half as long, and every trip should take less time. However, wide new roads rarely stay quiet. A faster road makes driving cheaper in time, so people who once took a bus, or who used to shop near home, now choose to drive further. Within a few years the new lanes fill, and the queue returns at the same hour it did before.\n\nCareful observation of city traffic has shown this pattern again and again, in places that share almost nothing else. That does not prove roads are useless. It shows that road space alone cannot control how many trips people make, because the space itself invites the trips. Cities that treat traffic as a question of demand, of where people live, where work is located, and what a parking space costs, find the problem more manageable. Where cars still dominate every plan, a wider road simply moves the same queue a little farther out of town."
+    },
+    {
+      "article_id": "0a2de09a-6f7d-475d-89c8-b55dde95b6ec",
+      "content_hash": "bbb190c042c0016e0ac19f9c45fde6fa4382edec9800a75b9757761f46da10c2",
+      "title": "The Roof Made of Straw",
+      "track": "csat_korean",
+      "target_v_level": 2,
+      "age_band": "all",
+      "body": "A roof of straw is usually taken as a sign of poor living. In old pictures the small house under its straw stands next to the tiled house of a richer family, and we read the two roofs as a simple ladder, with straw at the bottom. The truth is not so simple. Cutting, sorting and laying that straw took skill and time, and a good roof of it kept a house warm in winter, held off rain for many years, and cost nothing to bring in, since the straw grew in the field behind the house. Tiles were heavy, and carrying them any distance was expensive until railways made that cheap.\n\nOnly then did straw begin to look poor, and only then were thousands of such roofs abandoned for tile. So the roof was not commonly a mark of a family's standing; it was a mark of what the land nearby could give. Blaming the material is easy and wrong. When we look at old buildings, the first question should not be what the builder could pay for, but what the builder could reach."
+    },
+    {
+      "article_id": "0cd5cce8-509d-47fa-bab8-fb2cdf60fcbd",
+      "content_hash": "93539c375f1f473eee5217f07132b0c910ffdd4e233c53027594050620d8d7a3",
+      "title": "The Moon's Other Half",
+      "track": "csat_korean",
+      "target_v_level": 2,
+      "age_band": "all",
+      "body": "People often speak of the dark side of the moon, and the words sound right. From Earth we only ever see one face of it. The other face is turned away from us, night after night and year after year, so it feels natural to think of that half as a place where sunlight never falls. However, the far side gets just as much sun as the side we know. The moon turns slowly on itself, and it takes almost exactly as long to turn once as it takes to travel once around the Earth. Because those two times match, the same face keeps pointing at us, while the sun still rises and sets over every part of the moon's surface.\n\nWhen the moon looks full to us, the far side lies in shadow. When we can see almost nothing of the moon, the far side is in full day. So that distant half is hidden from us, not dark. It is a useful reminder that we cannot call a place empty only because we have never had a look at it."
+    },
+    {
+      "article_id": "0cf46480-33e0-4c21-9fa9-f93442247407",
+      "content_hash": "25f9864d4fe03f4bcfc667f25c25f5a982f75089e0f187a6622c8502129d2f9b",
+      "title": "The Water Rule That Changed Twice",
+      "track": "csat_korean",
+      "target_v_level": 3,
+      "age_band": "all",
+      "body": "In the early days of racing in Boston, runners were told to drink almost nothing. Boston coaches believed a full stomach made the legs heavy. Many finished with dry lips, cramp, and an aching head. That advice was abandoned, and the opposite became the rule. Trainers concluded that if too little water caused dehydration, more water must always help. Runners were told to drink at every table, thirsty or not.\n\nOn a hot, humid day some took in far more than they lost. A few grew ill from water alone. Doctors then looked again at both hydration rules and found the same mistake in each. Every runner, in every kind of weather, had been handed one fixed order about hydration. Today the advice is older and simpler. Runners drink when they feel thirsty, a little at a time. Thirst is not a perfect guide to hydration. Yet thirst reads heat, breath, and cramp together in a way no fixed rule can. Dehydration and cramp both fall when a runner listens."
+    },
+    {
+      "article_id": "0feed38b-6873-4752-9d40-62cb492621c8",
+      "content_hash": "6d8c9db09621b094f5580b8f96a68869e88a2a8d9a506b8bb6870e5d337cd598",
+      "title": "The Title Does Its Work First",
+      "track": "csat_korean",
+      "target_v_level": 4,
+      "age_band": "all",
+      "body": "A title is usually treated as a label, fixed to a finished work at the end. On that view it names the thing and does nothing else to it. It helps a shelf, a poster, and a catalogue, but it never enters the work. The ideal title would then be short, plain, and honest about the contents. Many readers believe the story would be exactly the same under another name. That belief is comfortable, and it is wrong in a way worth tracing.\n\nGive one story two different titles, and two different stories come back. A title that names a small object makes readers gather around that object. Details that the title ignores scatter, and readers file them as mere background. The same paragraph then feels like a warning under one name and a joke under another. Nothing inside the text has moved, yet attention has been directed. The label, it seems, reaches inside the work after all, and quietly rearranges it.\n\nConsider a title that gives the ending away before the first line. The interest does not collapse; it simply moves from what happens to how. Consider also a work marked only as untitled, which seems to refuse the job. That refusal is itself an instruction, telling the viewer to look without a guide. Even chapter headings, which readers claim to skip, leave a mark on later memory. Such evidence is hard to fit inside the idea of a harmless label.\n\nSo a title is better described as an instruction than as a summary. It arrives before the work and tells the eye where to begin. A summary reports what has been read; an instruction shapes how it is read. The old belief survives because the title sits outside the frame, in smaller print. Yet position on the page is a poor measure of what a word does. The label hangs outside the work, and it acts inside it."
+    },
+    {
+      "article_id": "1384936e-b2ae-41d4-836d-0485f3cdf492",
+      "content_hash": "8e616ff4d83e4405238656d8c8b2d05d0db6608fbee8268bd1230f9e29544c6f",
+      "title": "The Old Yard Before the Bell",
+      "track": "csat_korean",
+      "target_v_level": 4,
+      "age_band": "all",
+      "body": "Nadia reached the school gate before noon, when the playground was empty. The railings had been repainted, but the lacquer was already thin. In the far corner, where a stone plinth once stood, she found bare gravel. The lines of the track had faded, and thistle and moss filled every crack. A notice board by the flagpole held one torn sheet and a dry mark of glue. Faded hopscotch squares showed through the tarmac.\n\nA sapling had come up beside the wall. Nadia stood in the hush with her satchel at her feet. Then a chime rang, short and rude, and the playground changed. Doors opened along the verandah and a throng poured out across the tarmac puddles. A ball rolled loose from the clamour and settled against her scuffed boot. She weighed it once and threw it back over their heads. The throng cheered, and a small boy jumped twice. Nadia stayed by the railings until the chime rang again, still smiling."
+    },
+    {
+      "article_id": "138d6fbe-d818-4e55-a027-0029e93cc6c6",
+      "content_hash": "942f0ee3758c4f2b01c0f88ddc7ddda12029eb8ef22b67ff6dc85a8b28c4f0b2",
+      "title": "Trading Daylight for Room",
+      "track": "csat_korean",
+      "target_v_level": 3,
+      "age_band": "all",
+      "body": "For a small mammal in a dry desert, midday brings two problems at once. The desert heat pulls water from the mammal faster than food can replace it. The desert surface is crowded with predators that hunt by sight. One answer is a burrow. Many desert mammals dig a burrow and rest below the surface until the worst hours pass. The soil above a burrow blocks the heat and holds the mammal at a steady, mild temperature. Yet a burrow alone is not enough, because the safe hours are also when food is easiest to find.\n\nA second answer goes further: the whole feeding day moves into darkness. Nocturnal mammals give up the help of sight, which is weak after dark. They depend instead on smell, on hearing, and on whiskers that read the shape of a narrow burrow. The desert at night is quieter, and it is shared with fewer predators. Yet a nocturnal habit is not a gift. Every step must be checked by whiskers. A nocturnal mammal is in worse trouble when it loses its whiskers than when it loses an eye."
+    },
+    {
+      "article_id": "1430363a-2775-4959-a772-e6cae246d6f8",
+      "content_hash": "a1445d5642f50d721acc0f3d6ab5523247d06b2919e437fc2e1720ce00a219f7",
+      "title": "When Small Things Are Drawn Large",
+      "track": "csat_korean",
+      "target_v_level": 3,
+      "age_band": "all",
+      "body": "A drawing that shows an insect the size of a dinner plate looks like a lie, and readers often treat it as one. In fact the change of scale is usually the only honest way to record what was actually seen. An artist working beside a strong glass must choose a scale, and any scale is a claim about what matters most. Draw the insect at its real size and its legs become threads that carry no information at all. Draw it large and every joint can be measured later by anyone who disagrees with the result. The habit that developed was to make it much bigger and then print the scale in the corner.\n\nThat small number turns a picture into a scientific record rather than a personal impression. A camera did not remove the need, because a camera shows only what happened to be in focus on one particular day. A drawing can quietly combine several animals and leave out the damage that any single one had suffered. This is why hand drawing survives in fields that have had cameras for a hundred years. The picture is not competing with the photograph for accuracy of appearance. It is doing something the photograph cannot, which is to show the usual rather than the actual."
+    },
+    {
+      "article_id": "144decda-8e9c-4ae5-8c8b-405b6e808187",
+      "content_hash": "72ef01847c40d62afd8e6c7d027e6016ebf0928bb2b2b067851f81a356233687",
+      "title": "The Side We Never See",
+      "track": "csat_korean",
+      "target_v_level": 3,
+      "age_band": "all",
+      "body": "People often speak of the dark side of the moon, and the phrase suggests a cold half that sunlight never touches. It is easy to understand why that idea took hold. From Earth we always look at the same face, with the same pale patches in the same places, night after night and year after year. Nothing in that view hints that the moon is turning at all. However, the moon does turn. It turns once for every trip it makes around Earth, so the far side meets the sun just as often as the side we know so well.\n\nWhat we cannot see from the ground is simply hidden from us, not hidden from the light. Machines sent out from Earth flew behind the moon and returned the first pictures of that face, which proved to be brighter in places and far more heavily marked. So the better name is the far side, not the dark side. The change is small in words, but it turns the moon from a half-lit rock into a body that quietly turns in step with us."
+    },
+    {
+      "article_id": "14ce4b5b-ac21-4a65-9ff9-fe04151b5f31",
+      "content_hash": "3d493b04bc54e267faf400eb39e57eb6ab16efbf837f4e7e8ad9a8351cec656f",
+      "title": "The Report That Waited",
+      "track": "csat_korean",
+      "target_v_level": 3,
+      "age_band": "all",
+      "body": "A student who delays a long dossier is usually not lazy. The report has no clear first move, and thinking about it brings a small ache of doubt. Putting the folder away removes that feeling at once, so the delay rewards itself. Two repairs are common. The first is to make the promise louder: a longer list, a firmer deadline, a warning pinned above the notepad. That approach often fails.\n\nIt adds pressure to a task that already feels heavy, and pressure is exactly what the student is escaping. The second repair is smaller. Instead of promising the whole dossier, the student agrees to open the dossier folder and write one ugly sentence in the notepad at a fixed hour. Such a step is too small to be frightening, and once the page is no longer blank the next sentence costs less. The result is not a cure. The delay returns whenever the work turns unclear again, which suggests that we procrastinate to manage mood rather than time."
+    },
+    {
+      "article_id": "1be8960a-79b2-4e6b-bc67-3072267d8a48",
+      "content_hash": "c8d09516fdd38c7261caf09025c3ae05fac0da7ce00a9d9db7af7fef268b2ab2",
+      "title": "Two Sides of One Ridge",
+      "track": "csat_korean",
+      "target_v_level": 3,
+      "age_band": "all",
+      "body": "Mountains do more than stand in the way; they split the weather along one ridge. Wet air moving in from the sea must climb when it meets a windward escarpment. As the air climbs it cools, and condensation drops its moisture as precipitation. By the time that air crosses the crest, most of the precipitation is gone. The leeward side receives dry wind instead. Wind and sun flatten the bare foothills there into scrub and aridity.\n\nThis orographic pattern shows clearly on one warm coast. Its windward side is humid and thick with trees. The land a short way behind the ridge is arid and open. Farmers on the windward side plant twice a year. On the leeward plateau they follow the few rivers fed by snowmelt. The catchment above them is the whole supply. Careful observation over many years shows the two sides receive very different precipitation, although they lie only a few hours apart. Height, not distance, draws the sharpest border across a catchment."
+    },
+    {
+      "article_id": "256135ee-c758-4210-a3f6-f314920aa8a6",
+      "content_hash": "27d99a341d632045cf5bead124296d07e3245f33bebc5600e1ed4d213038dc64",
+      "title": "The Room Above the Garage",
+      "track": "csat_korean",
+      "target_v_level": 4,
+      "age_band": "all",
+      "body": "The bus left Ivo at the edge of a street he had not walked in years. The bakery on the corner had turned into a phone shop with a painted board. He had written to Marek twice that winter and received nothing at all. A woman sweeping her step said that Marek still lived above the old garage. She had seen him that morning, carrying a bucket of tools up the stairs. He wanted to call up to him at once, yet he felt too nervous.\n\nThe next morning Ivo climbed the garage stairs and knocked on the narrow door. Marek opened it with dust on his hands and looked at him for a moment. Then he laughed and pulled him inside without asking about the lost years. The room smelled of oil, and a kettle stood on a shelf by the sink. He made tea while Ivo studied the neat row of tools on the wall. Nothing in the room had changed, though the man pouring the tea plainly had.\n\nLater that week the two of them walked to the field behind the school. Marek said his hands gave him difficulty now and that he no longer fixed engines. Ivo told him about the city, the long hours, and a flat with one window. He listened without interrupting, and then he asked him whether it had been worth it. Ivo had nothing ready, so he watched the grass bend in the warm wind. The question stayed with him longer than anything else that afternoon.\n\nA month later Ivo went back to the city and took up his old routine. A letter came in the spring, written in a hand he knew at once. Marek had taken a small shop near the market and wanted him to see it. He wrote back that he would come in August, and he kept the promise. The bakery never returned, and the phone shop kept its painted board. Still, he found that he no longer minded the change on that particular street."
+    },
+    {
+      "article_id": "25d2ee2f-7bf7-4c19-9fc4-4c8844a28c81",
+      "content_hash": "83460b68ffe2263f49d758d738f12f3002373019aabbff5da12f616a4eefcc0f",
+      "title": "The Tank on the Roof",
+      "track": "csat_korean",
+      "target_v_level": 2,
+      "age_band": "all",
+      "body": "Every design is a trade. A builder who wants one thing must give up another, and the skill lies in choosing which loss to accept. A skyscraper shows this clearly. Water will not climb a skyscraper on its own. A pump has to force it up the conduit, and a pump that answered every nozzle at every moment would be huge and would run all day. Builders get around this by lifting the water once, on a schedule, into a large cistern on the rooftop.\n\nFrom the cistern it falls back down through the plumbing conduit, and the fall itself costs nothing. The cistern is not free. It is heavy, so the girder under the cistern needs extra strength. It takes rooftop space where the view is best. What the cistern buys is that every nozzle behaves in much the same way, low down and high above. That is the shape of most design choices: not a way of escaping a cost, but a way of moving it to where it hurts least."
+    },
+    {
+      "article_id": "2970a7a0-c915-41fb-bd4e-737c679eb44e",
+      "content_hash": "f438efeb457e9d4a0e6959bea9b075c92025ced8b173037aad40a5dd3108fbb2",
+      "title": "What Makes a Desert a Desert",
+      "track": "csat_korean",
+      "target_v_level": 3,
+      "age_band": "all",
+      "body": "Ask most people to picture a desert, and they will describe an ocean of hot sand, a shining sun, and a line of dunes shaped by the wind. That picture is not exactly wrong, but it is only one member of a larger family. However, the scientists who study climate do not define a desert by heat at all. They measure a desert by how little water falls in a year, and by how quickly that water leaves the ground again. Such a definition changes the map completely.\n\nBy this standard the driest region on Earth is not hot but freezing: the great continent in the far south, where snow falls so rarely that some valleys have stayed nearly bare for ages. The little snow that does arrive is blown away or evaporates directly into the extremely dry air. A desert, then, is better understood as a place of missing water than as a place of high temperature. Sand and ice, observed this way, are two answers to a single shortage."
+    },
+    {
+      "article_id": "29b3d551-fb5a-48ad-a3b5-53d0ac316fcc",
+      "content_hash": "dc14b0bf59099738e07385f2513360e6e4f868ea9626df37cb4b36b9194bce5d",
+      "title": "Who Really Sets the Price",
+      "track": "csat_korean",
+      "target_v_level": 2,
+      "age_band": "all",
+      "body": "It is easy to think that a price is a number the seller picks. The shop writes it on a tag, the buyer pays it, and the matter ends there. However, that tag is closer to a question than to an answer. If nobody buys at the number, the price falls within weeks, and a discount appears where the old tag once stood. If the shelf empties every morning instead, the number climbs. Buyers who walk away are speaking as clearly as buyers who pay.\n\nA price, then, is settled in the space between two sides, and the tag only records where that meeting has landed for now. This is why the same coat costs different amounts in two towns, and why a rainy week can lift the price of an umbrella. Nobody chose those numbers alone. They came out of many small decisions, most of them made by people who never met each other."
+    },
+    {
+      "article_id": "2ad82c0f-1228-49f7-a933-4a35b7eb569c",
+      "content_hash": "322b6a03e078c1815205ead4f1823b845c60ae6994165ad42fbb3517bc96cf08",
+      "title": "Why a Soft Room Does Not Stay Quiet",
+      "track": "csat_korean",
+      "target_v_level": 2,
+      "age_band": "all",
+      "body": "When a room is too noisy, the usual answer is something soft. Thick curtains, a carpet, and foam panels are treated as a cure. However, sound arrives in two ways, and soft surfaces deal with only one. High sounds travel through the air and lose their energy in soft foam. That is why a voice stops ringing once the curtains go up. Low bass sounds move the building itself, joist by joist. The floor and the joist bend a little and pass the thud through the drywall to the next room.\n\nA curtain hanging in front of a drywall joist changes nothing. Stopping a bass thud asks for weight, or for two layers of drywall with an air gap. There is a second catch. A room lined with foam has no echo at all, and it feels dead. People in it raise their voices without noticing. Good acoustic design does not remove every echo; it chooses which sounds a room keeps."
+    },
+    {
+      "article_id": "2b11071a-f660-4b74-a85d-d5705d9b560e",
+      "content_hash": "7f7cf3f0802d3ee0872f5e45d8aa465cfa18b9afbe3415033f16e8a4cee2c093",
+      "title": "The Quiet Work of a Pause",
+      "track": "csat_korean",
+      "target_v_level": 3,
+      "age_band": "all",
+      "body": "Anyone who has fought with a hard problem knows the odd relief of walking away. The doze arrives on a slow walk, in the first minutes of a long drive, or near midnight. That pattern is too common to be luck. It points to cortex work along a path we cannot watch. During slumber the cortex is not empty. The cortex runs the day again and files what it met.\n\nSlumber carries most of that work, and its deeper hours move fresh memory into a lasting store. A quiet nap of a quarter of an hour does a smaller version of the same job. This is why a short doze between study hours is worth more than a further hour of rote drill. The same sorting links fresh rote material to older recall. When the pieces are filed near one another in the cortex, a hidden link can seem clear the next morning. A learner who fills every free minute with rote reading leaves the cortex nothing to sort. Slumber is not the prize that follows learning but a part of it."
+    },
+    {
+      "article_id": "2e217275-2103-4dcb-a9e5-373ae41c3522",
+      "content_hash": "21174eafb1c77b3ddacf155e01d77ce06f08cc8378c90db78926ab7cfa804d92",
+      "title": "The Shelf That Had Been Cleared",
+      "track": "csat_korean",
+      "target_v_level": 4,
+      "age_band": "all",
+      "body": "Arno had not climbed the narrow stair above the repair shop for nine years. Peder waited at the bottom, patient, with the shop key in his hand. The two men had built their first radio on a board in that room, and the pride of it never left them. Arno remembered a low ceiling, a table under the window, and a shelf of every broken piece they kept. He asked whether the room was the same, and his voice was not calm. Peder only shrugged, and something in his face made Arno stop on the third step.\n\nThat afternoon Arno pushed the door open with his shoulder. The smell of fresh paint met him instead of dust and warm oil. The wall was a flat white, and the long shelf below it held nothing. Even the table had gone, replaced by a neat desk with a hard, cold surface. He felt the private, unfair anger of a man who had left and expected nothing to move. Peder said the roof had leaked one winter and soaked half of it.\n\nThe next morning Arno came back alone, before the shop opened. In the lowest drawer of the desk he found a wooden box. It was tied shut with a length of grey cord. Inside lay the parts of their first radio, each with a small mark. He sat on the floor with the box on his knees and let his doubt go. The truth was simple: his friend had saved the one thing that could not be replaced.\n\nA week later Arno brought the old table back from a farm outside town. He carried it up the narrow stair himself, and its edge scraped the fresh paint. Peder came home at six and found the table under the window. The radio parts lay on it in order, exactly where they belonged. He stood in the doorway without speaking, his hand gentle on the door handle. Neither mentioned the paint, and neither would ever judge the nine years."
+    },
+    {
+      "article_id": "30e415ff-b486-4323-8830-7ad1707e3468",
+      "content_hash": "7b38f1951cf40808c71fe483da1966f59085f3858a2b133227e1817780090808",
+      "title": "Why a Cold Makes Food Flat",
+      "track": "csat_korean",
+      "target_v_level": 3,
+      "age_band": "all",
+      "body": "A heavy cold makes dinner bland. The cook has changed nothing, yet soup tastes only of salt and a ripe pear only of sugar. Even a pungent cheese turns bland. The tongue has not failed. Its receptors report five plain things: sweet, salty, sour, bitter and umami. That is why salt still works and aroma does not.\n\nEverything past those receptors reaches the brain as aroma through the nasal passage. A little aroma enters at the nostril. Most rises from the back of the palate while we chew, so the olfactory nerve works when we are not sniffing. A cold swells the nasal membrane, mucus coats the palate, congestion shuts that passage, and the aroma signal stops. Sinus swelling does the same. Show the olfactory half at the table.\n\nHold the nostril shut, chew an apple, then let go. The savoury note jumps the moment air moves. Age brings the same anosmia, and with it a lost appetite. Treat the plate, not the tongue: aroma is the missing half."
+    },
+    {
+      "article_id": "3558d696-9721-49ad-ac56-6e05b0eab798",
+      "content_hash": "0e9544277304b8115552bc44dcbe06db12b25c03b93aa4d84553ea1ab13fdbcd",
+      "title": "When Copying Was the Lesson",
+      "track": "csat_korean",
+      "target_v_level": 2,
+      "age_band": "all",
+      "body": "Long before art schools existed, young painters learned mostly by copying. First they sat in front of an older work and repeated every line until the hand knew it without help. At that stage a close copy carried no shame at all; it was proof that a student had studied hard. Later, teachers began to ask for something more. A student had to keep the shape of the old picture but change one part of it — the light, the season, or the face at the edge. Such a change was called a variation, and it turned a finished picture into a fresh question.\n\nThe same habit appeared in music, where a writer would take a simple tune and turn it over many times. After that period, the word copy slowly lost its honor. Today we praise the artist who seems to begin from nothing. Yet the older path still hides inside the newer one, because most artists first repeat what already exists and only then bend it."
+    },
+    {
+      "article_id": "35f8a39b-5be0-4581-a1d2-a42c0f2a69b3",
+      "content_hash": "108eabb08735d40327ff4e157bff87aa22d22ba83ab4260e0db42b5fa7841f9d",
+      "title": "Why Confidence Is Not Proof",
+      "track": "csat_korean",
+      "target_v_level": 5,
+      "age_band": "all",
+      "body": "Most people think of memory as a store where each event is set down and kept. On that view, forgetting is a steady fading that can erase a scene but never alter it. A scene that returns in sharp detail therefore feels like a scene that survived. Confidence passes, in ordinary life, as a plain token of accuracy. A witness is trusted just as far as he is sure. The view is easy to hold, and almost every part of it is false.\n\nRecall does not lift a finished page from a drawer; the mind must cast it again. The building starts from a few firm marks and fills the gap between them. What fills that gap is not the missing detail but the ordinary one. Remember a kitchen, and a table appears, whether or not a table stood there. The gap closes so smoothly that no fault can be felt from the inside. A memory can gather detail across the years instead of losing it.\n\nThe wording of a question can plant a trace that the next building will use. Ask how fast two cars struck, and the remembered speed rises with the sharpness of the verb. Ask about broken glass, and glass may appear in a scene that had none. Each retelling then works from the newest version rather than from the event. The version told most often becomes the version that feels most solid. So the sure witness may be only the witness who has told the tale most.\n\nThe corrected view keeps memory in use without treating it as a record. Confidence measures how often a scene has been rebuilt, not how well it matches. That is why an outside mark, a note or a ticket, beats a keen feeling. It is also why a bare question leaves the scene blank and waits. Memory is a manner of building, and building takes its material from the room. The vivid scene is not proof; it is only a scene built many times."
+    },
+    {
+      "article_id": "3e037e6b-956e-430f-b843-8e5205bf00a2",
+      "content_hash": "72253661a4c9e55be8e1b1be11146e7821ee0bd2f1acf601274e87dde2a404ae",
+      "title": "The Stretch That Comes Too Early",
+      "track": "csat_korean",
+      "target_v_level": 3,
+      "age_band": "all",
+      "body": "Almost every school squad begins a fixture the same way. Players sit on the touchline grass and pull a calf towards them until the hamstring aches. The standard warning on a freezing morning is that a cold hamstring tears. However, careful work with young adults has not proved the warning right. A squad that held long stretches were hurt as often as a squad that held none. The sprain count stayed unchanged.\n\nTheir first sprint steps were mildly slower, as if the hamstring had been left loose when it needed to spring. The flaw is in the order, not in the stretching. A tendon behaves like a rubber band. It must be warm before it is pulled further, and warmth comes from movement, not from holding still. So the better path is a moving warmup of a quarter of an hour. Easy running, high steps and arm swings limber the calf raise the heat and the breathing together, while long still pulls are saved for after the fixture."
+    }
+  ]
+}

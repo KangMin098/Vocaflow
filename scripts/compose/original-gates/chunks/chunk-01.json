@@ -1,0 +1,515 @@
+{
+  "chunk": "01",
+  "gates": [
+    "O2",
+    "O6"
+  ],
+  "definition": "docs/curriculum/ORIGINAL_GATES.md",
+  "output": "scripts/compose/original-gates/reviews/chunk-01.review.json",
+  "items": [
+    {
+      "article_id": "04779ab4-990a-4c73-84b1-9c4a66a958c2",
+      "content_hash": "65260e4824b42a549e439e5bce2b6aae5facf025bd81ad7543a9ecf1d0e64cde",
+      "title": "Two Kinds of Mixing",
+      "track": "csat_korean",
+      "target_v_level": 2,
+      "age_band": "all",
+      "body": "Everyone learns early that blue and yellow make green, and that mixing all the colours together makes a muddy brown. Then the same person meets a screen on which blue and green together make a pale, cold blue instead. On that screen all the colours mixed together make white, which is the opposite of what the paint box taught. It looks as though one of the two rules must simply be wrong, and most people quietly choose the older one. Neither of them is wrong, because paint and light are doing two opposite things to begin with. A paint does not add any colour at all to the light already in the room around it.\n\nIt accepts some of that light and sends the rest of it back towards the eye of whoever is looking. So mixing two paints means that two things are being taken away, and what returns is always less than before. That is exactly why mixing everything together ends in something close to black. A screen has no light coming in for it to take away, so it must make its own light instead. Mixing on a screen therefore means adding, and adding everything ends in white. Before asking what any mixture will look like, ask whether the thing is giving out light or taking it away."
+    },
+    {
+      "article_id": "0661b5ce-4b86-497b-8f77-22a867761578",
+      "content_hash": "7b8c89f80bc51c6c4d4f0ba0d206a1d6ca81cdc29bfba9caa7490af6ac772628",
+      "title": "The Front That Cuts the Water",
+      "track": "csat_korean",
+      "target_v_level": 3,
+      "age_band": "all",
+      "body": "For hundreds of years a freighter carried a wide, round prow. Such a shape was easy to build, and it left plenty of cargo room behind the bulkhead. Yet a round prow pushed the water instead of cutting it, so the hull threw up a tall bow wave ahead of itself. That wave was not free. The engine had to work harder to make it, and the freighter burned more fuel in every hour. Later, builders abandoned the round prow and gave the hull a narrow, pointed prow that sat under the water.\n\nThis streamlined shape sent the water off to the side along a smoother path, and the bow wave grew mild. Trials proved that the same engine could push the same cargo a little faster. After that the narrow prow became the standard on every large freighter. Even so, the new prow is not perfect. It holds less cargo behind the bulkhead, and it takes more careful work to build. A design never removes every flaw; it only chooses which one to live with."
+    },
+    {
+      "article_id": "0c7d280b-8b9e-438f-ad6b-0bedc65df0bc",
+      "content_hash": "72de50d87bf5f744c0ee76e7aa9bfa3efda78d2fa103ed89cb18e04334ef6738",
+      "title": "Two Fixes for a Late Bus",
+      "track": "csat_korean",
+      "target_v_level": 2,
+      "age_band": "all",
+      "body": "A town had one busy bus route, and by the middle of every morning the buses on it were late. Worse, they arrived in twos and threes, with a long empty gap in front of them. The town tried the easy fix first and put more buses on the road. That only made the line of buses longer. The bus in front still had to stop for everyone who was waiting, while the bus behind it caught up and then had nothing left to do. So the town tried a smaller change.\n\nIt took away half of the stops, leaving the rest farther apart, and it asked people to pay before they got on. Each bus now stopped less often, and each stop took less time. The buses spread out again and began to keep to their timetable, and people who had learned to wait a long time started to trust it. In the end the town did not need more buses. It needed to take work away from the buses it already had."
+    },
+    {
+      "article_id": "0d2797f6-8752-4ca5-8fec-625a668a489e",
+      "content_hash": "e6027eae855804e6f4c45efe1d821044c9758ccf38a9c3d14ffb07e2863e7adf",
+      "title": "Islands That Were Never There",
+      "track": "csat_korean",
+      "target_v_level": 3,
+      "age_band": "all",
+      "body": "Early maps of the world were drawn from reports carried home by mariners. A coast that mariners had seen clearly was drawn well, while the land behind it was a guess. Open water was rarely left blank, since blank parchment looked like a failure of knowledge. A cartographer filled the parchment with mountains, rivers and creatures nobody had met. Some errors were stranger, because a copied map could invent an atoll out of nothing. An atoll was reported once, perhaps a bank of cloud on a far edge.\n\nIt was copied for hundreds of years. Later mariners who failed to find that reef thought their own count was wrong. The change came when a ship could fix its place by chronometer and sextant rather than by memory. With a reliable chronometer aboard, a ship could work out its longitude. An atoll that had never been there was struck off, and headlands moved to where they sat. A chart that shows a hole is safer than one that fills it with invented reef."
+    },
+    {
+      "article_id": "12e7cbc5-c8a3-4017-872c-8a6fe3a735d0",
+      "content_hash": "b4325a31bd2603cfe988435f24ce1fb399a03661835c20cf23405d096824b0ce",
+      "title": "Buildings That Handle Heat",
+      "track": "csat_korean",
+      "target_v_level": 2,
+      "age_band": "all",
+      "body": "An old house in a hot country was built to lose heat, and it did that work with its shape alone. Walls were made thick, so that the heat of the day reached the inside of the house only after dark. Windows were small and set high in the wall, where they gave light without letting the sun in. A courtyard in the middle pulled cool air through the rooms, and the rooms themselves faced away from the afternoon. Then cheap cooling machines arrived, and for a while none of this careful work seemed to matter any more. Builders could put up thin walls and wide glass anywhere in the world and simply cool the inside by machine.\n\nFor fifty years that is very largely what happened, in cold cities and hot ones alike. The same building appeared in places that had nothing else in common, and it needed power everywhere it went. Now the cost of running those machines has become the argument that shape once was. Designers are going back to thick walls, small windows and moving air across the rooms. They are not doing this because the old ways are charming, but because those ways are cheap to run. The result is a strange kind of progress, in which the newest buildings in a hot city look like the oldest ones."
+    },
+    {
+      "article_id": "14f3da0e-64ec-4f41-9b05-a09c9440a889",
+      "content_hash": "57b965a674bd17abb69af3f10eb57108ebbac1bafc9f54748f249d3dc7af4f19",
+      "title": "What Grows First, and What Grows Last",
+      "track": "csat_korean",
+      "target_v_level": 3,
+      "age_band": "all",
+      "body": "A body answers change, not effort. The tissues that carry a workload do not grow at one speed, and the slowest tissue sets the limit. So a plan that looks gentle can still end in injury. Take Sam, a builder from Hull who walked little for years and then walked an hour each day. In two weeks his thighs felt strong and his breath came easy. Yet bone and tendon still worked at the old level.\n\nBlood reaches a tendon and its cartilage slowly, so a tendon grows much later than muscle. Muscle strength comes first, as Sam found and deep tendon and cartilage repair comes last. So each step met an old bone, and a dull ache ran along Sam's shin. The shin ache moved from one leg to the other. Looking back, the fault was not the walking but the size of the change. A small rise each week gives bone, tendon, and cartilage time to catch up. Shin ache with a new workload is not a weak body. It names the tissue that is still behind."
+    },
+    {
+      "article_id": "155bba58-2ddc-45c2-9057-292f6b4bbd7c",
+      "content_hash": "78a0244ebb5ba3260b56f2263b37b612e3fb084c936598ca80031320055f301d",
+      "title": "Hiding and Showing",
+      "track": "csat_korean",
+      "target_v_level": 2,
+      "age_band": "all",
+      "body": "Walk through a forest and half of the animals in it are doing their best not to be seen at all. The other half appear to be shouting, in colours that could hardly be louder if they tried. Brown and grey and broken patterns sit a few feet away from frogs the colour of a warning light. Both of these are answers to exactly the same question, which every animal has to answer somehow. What should another animal be allowed to know about me before it has decided what to do? An animal that hides is telling nothing at all, and that works only while it holds perfectly still.\n\nIt fails completely the moment the animal moves, which is why hiding suits some lives and not others. An animal that is bright is telling something quite specific, usually that eating it is going to hurt. That message only works if it is true often enough, because a bird that has been fooled twice stops believing it. So the two ways of living pull in opposite directions, and neither of them can spread everywhere. Where the ground is broken and the light is poor, hiding wins without much of a contest. Where an animal cannot hide anyway, being unforgettable is a good deal safer than being nearly invisible."
+    },
+    {
+      "article_id": "15eb97d9-bbe8-414e-a198-3514c91f7f6d",
+      "content_hash": "f23a2de6b2a7205d278ef71bdd7d81c6bb535574c34a765d5ceeb463547a8d2b",
+      "title": "A Task Without a First Move",
+      "track": "csat_korean",
+      "target_v_level": 2,
+      "age_band": "all",
+      "body": "People often put off work that they really mean to finish. Such waiting is usually blamed on a weak will, yet that account explains very little. A closer look shows that the tasks we avoid share one thing: their first move is unclear. When a job has no obvious door, the mind meets a small cloud of doubt each time it approaches. Consider a student who must hand in a long report by the end of the month. Nothing about the words write the report tells her what to do in the next ten minutes.\n\nSo she cleans her desk instead, and the clean desk gives her a brief feeling of order. The report has not moved, but the discomfort has, and that is exactly what the mind wanted. The next day the same trade repeats itself, now with less time and more fear. What breaks this circle is not a stronger promise to herself. It is a smaller and duller step, such as open the folder and list three headings. Once the first move costs nothing to begin, the rest of the task stops looking like a wall."
+    },
+    {
+      "article_id": "19423bc2-9b84-4299-a425-3b9cdb89b13a",
+      "content_hash": "963b6c858d29a793a35eb65456fbb62c84bdf04b23de5890b6dfb2e700435ea1",
+      "title": "Standing in Line",
+      "track": "csat_korean",
+      "target_v_level": 2,
+      "age_band": "all",
+      "body": "A single line moving to several desks looks slower than a separate line at each desk, and shoppers rarely like it. The problem that it solves, however, is not speed at all but the question of a fair turn. With separate lines, one slow customer stops everyone behind him while the line beside them quietly empties. The person who chose badly then waits twice as long as the neighbour who chose well. Banks tried the easy answer first and asked their staff to work rather faster than before. That changed very little, because the waiting had come from the choice and not from the speed.\n\nThen a single line was tried in place of the several, and the average wait stayed nearly the same. Complaints, on the other hand, fell by half, because people had stopped losing to the person standing beside them. Airports and post offices copied the idea, and within a few years it had spread almost everywhere. The result is a rule that appears in many places once you have noticed it: when a wait cannot be made short, it can still be made even. A queue is not only a way of ordering bodies. It is also a promise about what a person's turn is worth."
+    },
+    {
+      "article_id": "1abb7054-32dc-43d2-a091-df906ffe7a00",
+      "content_hash": "c26ac4a498f6cbaa2cae3a225f67bc0879d522e911b048989e1fb484f3e5d1fb",
+      "title": "The Season Behind the Festival",
+      "track": "csat_korean",
+      "target_v_level": 2,
+      "age_band": "all",
+      "body": "Many people think of a festival as a break from work, a day set aside for food and music. However, if you look at when the old festivals fall, most of them sit at a turn in the working year. One comes when the fields are finally cut and the store rooms are full. Another comes in the coldest weeks, when the food from that harvest has to be shared carefully and nobody can dig or plant. A third comes when the light returns and the ground is soft enough to open again. These dates were not chosen for pleasure.\n\nThey mark the points where the work of a village changed, and the whole village had to change together. The music and the special food came later, as a way of making each date easy to remember. So a festival is better read as a mark on a calendar than as a holiday. Once we see it that way, even a strange old custom starts to make sense."
+    },
+    {
+      "article_id": "1eb76748-ab4b-455f-9813-08a61d7c09d5",
+      "content_hash": "166a997c6f29f43e41fbab836defbe2cdd39a02c128c669002bb7f5742c93ee6",
+      "title": "Hidden Until It Matters",
+      "track": "csat_korean",
+      "target_v_level": 2,
+      "age_band": "all",
+      "body": "Many animals live under two demands that pull against each other. To stay alive, the prey must not be seen by the predator that hunts it. To leave a fawn behind, it must be noticed by others of its kind in courtship. Good camouflage tends to defeat courtship. One answer is to moult with the season, wearing mottled pigment in summer and drab white in the snow. That camouflage hides the prey from the predator, yet says nothing to a partner in courtship.\n\nA second answer keeps the bright pigment and hides it under a drab wing or a speckled flank. The animal stays drab and mottled until it chooses to open. Both answers are common in plumage, and the second has spread widely. Many birds carry a mottled dorsal side yet strong pigment on the flank and underside. A crest may lie flat for a season and rise in one courtship dance. A speckled fawn keeps its camouflage until it can run. A bright underside can also lure a partner across a whole meadow. The signal is not given up; it is put behind a door. What looks like drab plumage is often a bright coat kept closed."
+    },
+    {
+      "article_id": "236dcc15-dfa6-4ce1-bfd2-3d323044a1ab",
+      "content_hash": "369550bbea8f8288cd1dad58e442c2ddb44ba08dd59843a36347f3c162e9a44f",
+      "title": "Why Songs Repeat",
+      "track": "csat_korean",
+      "target_v_level": 2,
+      "age_band": "all",
+      "body": "Before music could be written down, a song had to live entirely in the memory of the person who was singing it. Repeat a line and it becomes far easier to hold, so the songs that survived were the ones that came back to the same words. Then writing arrived, and much later recording arrived as well, and a singer no longer had to carry anything at all. The old reason for repeating a line had quietly gone away. Yet the repeating itself stayed, and in popular music it grew larger rather than smaller. This tells us that the practice was never only about memory in the first place.\n\nA line that returns changes each time it is heard, because by then the listener already knows what is coming. The first time it is simply news, and the second time it has become a kind of promise. By the fourth time it can be a joke, or a weight, or a thing the singer cannot escape. None of that is possible in a line that is heard only once and never again. So the oldest habit in music turned out to have a second use that nobody had planned for it. What began as a way to keep a song alive became a way to make a listener feel time passing inside it."
+    },
+    {
+      "article_id": "249a1542-3380-487f-a670-4e8ed183b7de",
+      "content_hash": "f87be30382ddb3639a6927a38eec613e63539d34a0974f42ff4d6f3593f9fe4e",
+      "title": "The Body Keeps What It Uses",
+      "track": "csat_korean",
+      "target_v_level": 2,
+      "age_band": "all",
+      "body": "The body is not a machine that slowly breaks down with use. It is closer to something that builds itself around the work it is asked to do. Bones show this well. A bone that carries weight every day grows thick and heavy, while a bone that carries nothing does not stay that way for long. Think of an arm that has been broken and held still for weeks. Nothing has hurt the arm during that time, and yet, when it is free again, it looks thin and pale next to the other one.\n\nIt has simply lost what it had stopped using. After some weeks of normal life the arm fills out again, and its strength comes back. This is why doctors want people to move an injured leg as soon as it is safe to do so, and why walking and lifting matter more, not less, as we grow old. The body is always reading what we ask of it."
+    },
+    {
+      "article_id": "28a24896-34b8-44c5-a939-c8f8c858d6a7",
+      "content_hash": "5c90d5cbdc2f81dacc18b41b6812349d2ddaf1ca1ee354495b6b5752b8a16eba",
+      "title": "When Everyone Is Copying Someone Else",
+      "track": "csat_korean",
+      "target_v_level": 2,
+      "age_band": "all",
+      "body": "A person standing between two shops with no way to tell them apart has a real problem. Checking each one takes time, and often the thing worth knowing, such as whether the food is good, cannot be seen from the door. So the first attempt is to test it directly: go in, buy something small, and find out. That method is slow, and it costs something every time. The second attempt is far cheaper. Look at which shop has people in it and join that line.\n\nUsually this works, because a full room is a sign that many people already tested the place. However, the sign fails when nobody in the line tested anything either. If each person joined only because the others were there, the crowd carries no information at all, and a whole street can end up at the wrong door. What remains is a simple rule: follow others when you have reason to believe that somebody checked."
+    },
+    {
+      "article_id": "28fb2bb0-abe5-4719-80b0-b14b975b56ca",
+      "content_hash": "483b4ef5a8f0659dded604e9ad56ae96d3805f0f3d8e8dfd0673159e523fbec4",
+      "title": "Coming Back After the Bell Rings",
+      "track": "csat_korean",
+      "target_v_level": 2,
+      "age_band": "all",
+      "body": "Being stopped in the middle of a task costs a great deal more than the length of the stop itself. Work that was held in the mind has to be put down, and picking it up again is slower than putting it down was. Watch a person writing a report who accepts a phone call that lasts only two minutes. The call takes two minutes, exactly as it promised, and the writing does not truly start again for several more. The first sentences written afterward are often thrown away the next morning by the same person who wrote them. Office studies keep finding the same shape in the numbers, whatever kind of work is being measured.\n\nA short break in the wrong place can cost a quarter of an hour before the day is over. The useful lesson is not that every break is bad, because a pause that has been planned for helps a great deal. It is that the cost sits in the return and not in the stop, which is why a clock cannot see it. This explains a complaint that almost everyone in an office has made at some point. People who are interrupted often say the day disappeared and that they cannot account for any of it. They are right, because the missing time was spent finding their place again, and that leaves nothing behind to point at."
+    },
+    {
+      "article_id": "290e77d9-d82b-4a71-a4c4-ea195ebf3231",
+      "content_hash": "08ab7ee44d4ffbd8f651e5151d175d4994b8c44e6596cd1a91d2bf0131d7118d",
+      "title": "The Hour the Whole Valley Heard",
+      "track": "csat_korean",
+      "target_v_level": 3,
+      "age_band": "all",
+      "body": "Walk into an old town today and you may still hear a bell ring on the hour, and again on the quarter. The tower that holds it dominated the low roofs around it, and it was placed near the middle of the town on purpose. That position was not chosen for beauty. Before small clocks were cheap, almost nobody could tell the time alone, but a heavy bell could be heard across the fields at the edge of town. Its ring told the workers when to begin, when to eat, and when to walk home; a faster, broken ring meant fire, and everyone knew to flee. So the sound was a clock and a warning at once.\n\nBecause all of them heard the same ring, the whole valley observed the same hours without ever agreeing to do so. That habit mattered later. When markets and trains arrived, they needed one shared standard of time, and these towns already had the idea in their ears. The bell that now seems only pretty taught us to live by an hour we all share."
+    },
+    {
+      "article_id": "2f1edc96-fa03-4df8-97cc-c46d4fdce677",
+      "content_hash": "167997f2aa59cba9c85ce945b48223b6ac338783089eb1289955933edc51415f",
+      "title": "A Wall That Must Let Water Through",
+      "track": "csat_korean",
+      "target_v_level": 2,
+      "age_band": "all",
+      "body": "A stream that runs beside a field is useful in summer and dangerous in spring. The first answer people tried was the simple one: build a wall across the water and hold it back. A solid wall does hold, but only until the day it does not. Water that cannot pass rises instead, and when it finally goes over the top, it takes the wall with it. So the second attempt gave the water somewhere to go. A low opening was left near one end, set below the height of the wall, and a gate was fitted so that the opening could be widened when the level rose.\n\nNow the wall holds the ordinary flow and lets the unusual one out. The result is a thing that is never quite finished. Someone must watch the level, clear the branches that block the opening, and open the gate before the rain arrives rather than after it. Holding water and letting it go turned out to be one job, not two."
+    },
+    {
+      "article_id": "3061c5c7-bdf3-4d99-9ab7-37997f29df03",
+      "content_hash": "3ef9d1a7edd8b2091b52485220b6ba821a2809e220ae1b58a451e68498fa7d76",
+      "title": "The Cheapest Piece Should Go First",
+      "track": "csat_korean",
+      "target_v_level": 2,
+      "age_band": "all",
+      "body": "Every machine meets a force one day that is larger than its designer planned. If nothing gives way, the load travels through the whole machine until it finds the weakest part. That part is chosen by accident, and it is often the costliest one to reach and repair. The first answer was to make everything stronger, but the machine then grew heavy and cost too much. It also failed in the same rude way, only at a higher load. The better answer came from turning the question around: which piece do we want to lose?\n\nDesigners began to build one small part on purpose to be the weakest in the line. A soft piece, a thin bar, or a length of wire will break first and carry the load away with it. Because the part is chosen ahead of time, it can be placed where a hand can reach it. It is also made cheap, so losing it costs little rather than much. The result is a machine that fails in a known way, at a known place, at a known price. Nothing was made stronger, and the strength simply moved to where it did the most good."
+    },
+    {
+      "article_id": "31e3b65f-7dc7-49d5-923e-760573b2ed0b",
+      "content_hash": "b70d52803af27e64dfb314fc8099e1b878806a4d92216932098742c3fd915e2a",
+      "title": "The Rows That Had to Climb",
+      "track": "csat_korean",
+      "target_v_level": 2,
+      "age_band": "all",
+      "body": "A hall built for music can sound rich in the front rows and thin at the back. In the worst cases, the people farthest from the stage hear a late copy of every note. The problem is not only distance, for sound loses its way when it has nothing to reflect from. One old answer was to hang a hard board above the players, angled toward the seats. This shell threw the sound out and down, so the far rows received it sooner and clearer. It helped, yet the listeners at the back still faced a wall of heads in front of them.\n\nSo a second change was tried: the floor under the back seats was lifted in steps. Each row sat a little above the one before it, and every listener had a clear line to the stage. Together these two fixes turned a difficult hall into an ordinary one. The cost was space, since a rising floor and a high shell both eat into a building. Halls of this kind therefore hold fewer people than a flat room of the same size. What they offer instead is a seat that is worth its price wherever it is."
+    },
+    {
+      "article_id": "35a0e843-b26f-43a7-8be6-f2880d1e5ba4",
+      "content_hash": "f91736300fef710b20eb9b8084d5463fb72ffb44f47b8b54ceb3138cb905a710",
+      "title": "The Eye That Stays Open",
+      "track": "csat_korean",
+      "target_v_level": 2,
+      "age_band": "all",
+      "body": "On a cold pond, a row of ducks rests on the ice, and the two ends do not look like the middle. The birds in the middle close both eyes, while the bird at each end keeps its outer eye open. This is not an accident. In many birds one half of the brain sleeps while the other half stays awake, and the open eye feeds the waking half. The bird at the end has no neighbour on one side, so it watches the water and raises its head at any move. The birds in the middle have neighbours on both sides, so they can accept the deeper rest.\n\nSuch divided sleep is commonly found in animals that must watch and rest at once. It has a price: the outer bird sleeps lightly, and in the absence of a full night it later moves toward the middle, letting another take the open end. Over a lifetime the work of watching is shared out along the row. The behaviour tells us that sleep is not one thing. It can be cut in half, traded, and passed from bird to bird."
+    },
+    {
+      "article_id": "385a8055-40b8-405b-a3e7-fb8c70a255ea",
+      "content_hash": "191da37e871ff067b3c8c41ac2b25694933b6b8999caaa2c69bd236dbd7782bb",
+      "title": "How Animals Learned Where to Look",
+      "track": "csat_korean",
+      "target_v_level": 2,
+      "age_band": "all",
+      "body": "Before a forest is cut, the animals that eat fruit move along the same paths their parents used before them. The route is long and the fruit is spread thin, so memory has to do the greater part of the work. An animal that remembers which hill carries fruit in February will eat far better than one that searches at random. Then the forest is broken into pieces, and everything that memory was good for begins to change. The old route now crosses open ground, and many of the trees that stood along it have disappeared. The memory that once helped becomes a danger, because it leads an animal into places where it can easily be seen.\n\nSome of the animals starve there, and others begin to behave differently in order to live. They search the edges instead of the middle, and they accept food that they once refused. What follows is not simply a smaller population of the same animals as before. It is a different population, made of those whose habits were loose enough to change in time. Their young learn the new pattern rather than the old one. A forest that grows back therefore never gets its first animals back."
+    },
+    {
+      "article_id": "38ccecae-0cd5-42b9-8646-5a2726e01524",
+      "content_hash": "2a7156933f36f374981f5187028cbf7788b02af869bc96f1f0dbe585d1b5c85b",
+      "title": "The Evening That Was Never Long Enough",
+      "track": "csat_korean",
+      "target_v_level": 3,
+      "age_band": "all",
+      "body": "When we guess how long a job will take, we nearly always guess short. The plan in our head is a clean film: the book is on the shelf, the page opens, and the work runs from start to finish without a stop. Real hours are never that clean, and the difference is where the missing time hides. Think of a student who sets aside one evening for a short report. In the plan that evening looks manageable. In the room itself the first half hour goes on finding the right page, the printer refuses to feed, a friend calls, and the opening line is written three times before it stands.\n\nThe report is done near midnight, and the student concludes, uneasily, that she works too slowly. Yet nothing strange happened; every one of those stops is normal, and a normal week is full of them. The flaw sits in the picture, not in the person. Most of us abandon that lesson at once and trust the clean film again. If you instead observe your own last three tasks and plan from those real hours, tomorrow's evening becomes achievable."
+    },
+    {
+      "article_id": "3a45ce94-84f5-468c-9904-c9802b9b4704",
+      "content_hash": "f3f291a6d5170f360e9f30dc49d51eb16c11faf54b7403698db0e7634b87b74d",
+      "title": "What the Order of a List Leaves Behind",
+      "track": "csat_korean",
+      "target_v_level": 2,
+      "age_band": "all",
+      "body": "Give a person twenty words to hold in mind and then ask for them again a minute later. The words that come back are mostly from the beginning of the list and from the very end of it. The middle of the list comes back thin, and often it does not come back at all. This happens with names, with shopping lists, and with the points of a talk that somebody has just given. Two quite different reasons happen to meet in the middle of any list. The first few words arrived when nothing else was in the way, so there was time to say them over and put them somewhere safe.\n\nThe last few are still close at hand, because nothing has arrived since then to push them out of the way. The words in the middle received neither of these advantages, and so they are the ones that go. Once the shape is understood it can be used rather than simply suffered. A speaker who has one thing genuinely worth saying should not bury it halfway through the talk. A student going over a chapter should not begin at the first page every single time, because that page is already safe. The simplest fix is to change where you start, so that a different part of the material is given the good seat."
+    },
+    {
+      "article_id": "3d63f3df-33db-4fcf-a54b-10e5441d06ae",
+      "content_hash": "85e9cff79fd6b25bb8c0d7d7204342e36a5fa7e616ff67eb7747febcc4e02a45",
+      "title": "When Easy Is the Wrong Signal",
+      "track": "csat_korean",
+      "target_v_level": 3,
+      "age_band": "all",
+      "body": "Most learners are convinced that smooth study is good revision. A page that reads easily feels learned, and a reader who meets no trouble closes the book satisfied. Open it a week before the exam, every line looks familiar, and we conclude too quickly that the material is safe. However, learners are unexpectedly poor judges of their own recall. What the eye can recognize, the hand often cannot recite. The gap appears the moment the book is shut. The confident reader goes blank at the exam desk.\n\nA classmate who studied uneasily and answered uncertainly now writes the page out. The flaw in easy revision is that it can prove only how well we know the look of a sentence, not how well we can rebuild one. Work that feels worse does better: close the book, write the answer from recall, then check periodically what came out incorrectly. Nothing about this retrieval feels perfect at the time, yet its recall is still there weeks later. A page that stays slightly unclear on first reading is often the one best remembered. So the fluency illusion is the wrong standard; a mild, manageable struggle is the right one."
+    },
+    {
+      "article_id": "3dd3f0fc-0585-4e33-81df-b17e82207b80",
+      "content_hash": "eded3c3bc8076ab930017f9dab1a05008b63565dfe42b18873d2e7a4fe2f37af",
+      "title": "A Hand’s Width from the Corner",
+      "track": "csat_korean",
+      "target_v_level": 5,
+      "age_band": "all",
+      "body": "Emlin promised his aunt a cupboard for the corner of her kitchen by autumn. He measured the wall twice and marked the lengths in ink on a strip of paper. The strip stayed in his coat pocket for a week while the timber dried. Corran, who shared the workshop, warned him to copy the marks onto the bench. He ignored the advice because he trusted his memory more than his handwriting. On the morning he began cutting, the pocket was empty.\n\nEmlin searched the shop, the yard, and the pockets of every coat he owned. Corran helped him lift the bench and sweep the shavings into a pile. They found a bent nail, one coin, and a receipt for varnish, but no strip. Corran told him to measure the wall again, but he had no key to the house. Emlin decided to cut from memory, and the numbers felt sharp in his head. By evening the frame stood square, with every joint tight and the grain true.\n\nThe following week they carried the cupboard up three flights to the kitchen. It stopped a full hand's width from the corner and leaned against the pipe. Emlin stared at the gap while Corran ran a palm along the top edge. He told him the work was honest, and he meant more than comfort by it. They took the cupboard down again and set it against the workshop wall. Emlin did not speak on the stairs, and Corran left the pause alone.\n\nThe strip of paper turned up in November, folded inside a book of loose stamps. By then the cupboard held Corran's tools, and its doors had gone smooth and dim. Emlin cut a second one for the kitchen and checked the angle three times. He nailed a small brass hook inside the door of the first, for no reason. His aunt never learned that two cupboards had been built for her wall. Corran kept the strip in a jar above his bench, where he could see it every morning."
+    },
+    {
+      "article_id": "42f6d343-a55b-4ed7-92bd-5c6417921986",
+      "content_hash": "be65c488e31a41b5f80e4c60d64d797f3012e5b411f1d52a6d5d5e95cb2c9b55",
+      "title": "The Handful the Mind Can Hold",
+      "track": "csat_korean",
+      "target_v_level": 2,
+      "age_band": "all",
+      "body": "Read a new phone number once, then look away and try to say it back. Most people manage only a few of the digits before the rest slip away, even though they were reading them a second earlier. This limit shows up everywhere: in an order taken without a note, in directions given at a street corner, in a list of words heard once. The reason is that new material waits in a small, short store before it goes anywhere else. That store holds only a handful of separate items, and it empties fast unless the items are used.\n\nHowever, the size of an item is ours to set. Three digits said as one group count as one item, not three, which is why long numbers are printed in blocks. Because of this, anyone who has to pass on information can help by grouping it first. A teacher who gives three steps, waits, then gives three more is not being slow; the teacher is working with the size of the store."
+    },
+    {
+      "article_id": "44e891c1-cebc-4f9d-ad4b-590d0c7cc3ca",
+      "content_hash": "db135b30fda57b2aed7d52836de8ded9434bbd4160a2a89ef1bc8d8094f0f659",
+      "title": "Wet Grass Without Rain",
+      "track": "csat_korean",
+      "target_v_level": 3,
+      "age_band": "all",
+      "body": "On some mornings the grass is wet although no rain has fallen. Cross a field at first light and your shoes turn dark, while the stone path beside it stays dry. That water does not rise out of the ground. It comes from the air, which always carries water we cannot see, and that amount is its humidity. During the day the sun heats the ground; after dark the ground sends that heat into the open sky, and unless a cloud sends it back, the heat is lost. The ground then grows colder than the air above it, and the thin air over each leaf is cooled with it.\n\nCold air cannot hold what humid, warmer air held easily, so the water comes out onto the grass. That is why a clear, still night leaves the most, while a mild, cloudy night can leave almost none. Gardeners observe the evening sky for this reason, since the night that wets the grass may also push the ground below freezing. In dry country the same quiet work proves useful, for plants and small animals are fed by what the night lays down."
+    },
+    {
+      "article_id": "4b367313-bc7e-4dd8-b3db-d30786217397",
+      "content_hash": "9fcd88cbeff960da6de44dc7015c5e2cc6c8473ec2f1c8bbf93e7cd76c040c2e",
+      "title": "Why Songs Come Back to the Same Line",
+      "track": "csat_korean",
+      "target_v_level": 3,
+      "age_band": "all",
+      "body": "Listen to almost any popular song and you will notice that one short part comes back again and again. This returning part is the chorus, and it usually carries the simplest words in the whole song. The lines around it keep changing, but the chorus stays exactly the same. Why do writers build songs this way? One reason is that music travelled by voice long before anyone wrote it down. A singer had to hold a whole story in memory, and a line that repeated gave the memory a place to rest.\n\nListeners could join in on that line even when they had heard the song only once. For example, work songs and boat songs often kept a short repeated shout so that a crowd could sing together without any practice at all. As a result, the repeated part became the part that people carried home with them. Such a design does more than fill time. It turns a private piece of music into something a group can hold, and that is why the chorus has survived every change in the way music is made."
+    },
+    {
+      "article_id": "4d70041c-2f46-46b6-83b5-013c50dbca23",
+      "content_hash": "5d80930c730fba3107434d50e182cd44884603765f44bc5746893672aba8a95c",
+      "title": "Two Towns at the Same Height",
+      "track": "csat_korean",
+      "target_v_level": 2,
+      "age_band": "all",
+      "body": "Two towns by the sea can sit the same distance from the middle of the planet and still keep very different winters. In one of them the harbor stays open all year and roses grow beside the road in December. In the other the water freezes near the shore and boats are pulled out for months. The difference lies not in the sky above them but in the water beside them. Wide rivers of water move across the ocean, driven by winds and by the turning of the earth.\n\nWater holds heat far longer than air does, so a current that begins in a warm sea carries that heat for thousands of miles before it cools. A town that sits in the path of such a current is warmed all winter by water that left a warmer sea long ago. This is why a coastline cannot be read from its position on a map alone. Two places at the same level on the page may belong to different climates, and if the current shifts even a little, the town in its path feels the change first."
+    },
+    {
+      "article_id": "4daf5001-4c44-420f-9b93-ca65b2b94ef4",
+      "content_hash": "624f907eae0e36b133737123320a6cc4c497802a7cca6d2349c69f0feef6f80f",
+      "title": "How Much Fits at Once",
+      "track": "csat_korean",
+      "target_v_level": 2,
+      "age_band": "all",
+      "body": "For a long time people believed that a mind could hold about seven separate things at any one moment. The number was repeated everywhere, in textbooks and in advice about how many points a talk should carry. Later work made the number a good deal smaller, and four is now much closer to the truth. For some kinds of task the honest answer is three, which is fewer than almost anyone expects. What saved the older number was not a mistake in the counting but a second finding altogether. What counts as one single thing is not fixed, and it changes with what the person already knows.\n\nA row of nine letters is nine things to somebody who does not know the language and three things to a reader. The reader sees whole words where the other person sees only letters standing in a line. So the limit is entirely real, and yet it can be worked around by anybody willing to practise. The way past it is not to try to hold more things, but to make each of those things bigger. A student who cannot follow a long sentence is not short of room in the way it feels. He is holding the sentence as a string of separate words, and practice packs more into each place."
+    },
+    {
+      "article_id": "53b2139e-a524-4c74-af3a-ec314be08687",
+      "content_hash": "d7934ef4de63889e6fff49d4d0fd668e59a0e2d01f9571fd7c289ebe64d99c1e",
+      "title": "Why the Harder Version Sticks",
+      "track": "csat_korean",
+      "target_v_level": 3,
+      "age_band": "all",
+      "body": "Students given a clean set of notes usually score worse than students who had to build the same notes themselves. This result seems unfair, and for years it was treated as a mistake in the experiment. It kept appearing in every repeat, and eventually the explanation arrived from another direction. Difficulty that comes from not understanding is simply damage, and it helps nobody in any subject. Difficulty that comes from doing part of the work yourself is different, because that effort leaves a trace behind. A word printed in a slightly broken shape is read more slowly, and it is also remembered better afterward.\n\nA question asked before the answer is supplied teaches more than the same question asked later. In each case the learner produces something rather than receiving it ready made. Teachers now separate the two kinds of effort and call the useful one desirable difficulty. The rule is uncomfortable for anyone designing a course, because the smoothest lesson is rarely the strongest. Removing every hard step can remove the very thing that made the material stay in memory. What a good teacher chooses is not less difficulty but difficulty of the right kind, placed where the student can still succeed."
+    },
+    {
+      "article_id": "55b44251-7592-4e1b-93a7-e7cce9a2ea1f",
+      "content_hash": "118a69ce1711bbb9e70d7cd7edb36c3d631a953d791cd2c8a31448ed6ab2d12b",
+      "title": "How a Second Word Became a Family Name",
+      "track": "csat_korean",
+      "target_v_level": 2,
+      "age_band": "all",
+      "body": "In a small village long ago a single name was usually enough. Everyone knew who was meant, and when two people shared a name, neighbors simply added a word to tell them apart: a trade, a father, or a corner of the valley. Such an addition was not yet a family name. It described the man standing directly in front of you, and it died with him, so the baker's son might be known instead by his own trade. The change came with paper. As towns grew and rulers wanted lists of who owed rent or service, the officials who kept those lists needed a fixed label that would not change from year to year.\n\nThe second word was written down, and once it was written it began to be copied for the children as well, whatever they did for a living. After several generations the link to the original trade was gone. That is why so many family names today still hold a piece of history: an old trade, an old village, or the low ground beside a stream. The word records a life that ended long ago."
+    },
+    {
+      "article_id": "5bf69be1-39f3-42c5-b6a9-29f27dd37ddb",
+      "content_hash": "60201d19396b2d3d5c2c1b00912ae5b8ae907ae5943be97db45f67c67ffaf611",
+      "title": "How the Road Learned to Talk",
+      "track": "csat_korean",
+      "target_v_level": 2,
+      "age_band": "all",
+      "body": "For most of history a road told a traveller nothing at all about where it was going. It went where it went, and a person had to ask at every village whether this was still the right way. Getting lost was an ordinary part of a journey, and so was arriving somewhere you had never meant to reach. Then roads slowly began to carry marks that spoke for themselves without anyone standing beside them. The Romans set heavy stones at a fixed distance apart along their roads, cut with the number of miles back to the city. For the first time a person could know exactly where he was without having to ask another living soul.\n\nMuch later, when cars made every journey faster, the marks on the road had to change all over again. A driver cannot read a whole sentence at speed, so words were cut down to shapes and colours instead. Those shapes can be understood in a moment and in any language, which is why they crossed borders so easily. The change looks like a small matter of paint and metal, and yet it moved something important. Knowledge that used to live in the heads of local people, and that had to be asked for, was moved out onto the road. It now belongs to everyone who passes, which is a quieter kind of progress than it first appears."
+    },
+    {
+      "article_id": "5c5e452c-dec5-4723-8924-f2346a56ffb2",
+      "content_hash": "5799799a2f0d1d3841f3624b3a98246a6843256e4e78fc85b0a8e9843d6a3a88",
+      "title": "Water Always Finds the Join",
+      "track": "csat_korean",
+      "target_v_level": 2,
+      "age_band": "all",
+      "body": "After heavy rain, the wall that leaks is almost never the one that took the most water. The wet spot appears near a window, a pipe, or the line where two parts of a building meet. This happens because water does not go through a wall; it travels along the joins that builders left behind. A flat wall sheds rain easily, and a thin coat of paint is enough to turn it. A join, on the other hand, offers a narrow gap that pulls water in without any wind behind it. Once inside, the water runs down the back of the wall and comes out far below where it entered.\n\nThat is why chasing the wet line almost never finds the true opening. Builders learned to answer this with shape rather than with stronger walls. They set the pieces one over the next so that every join faces down. They also add a small step that forces a drop to fall clear instead of running back. The lesson reaches past roofs and walls. Keeping water out is mostly the art of deciding where the water will be allowed to go."
+    },
+    {
+      "article_id": "601214df-c6bc-4b40-b151-633c5a2e6f22",
+      "content_hash": "ab737c24037e11a260e2528cafa70846a27e6e57fa589c5bccc928d6f046214b",
+      "title": "The Soil That Walks Away",
+      "track": "csat_korean",
+      "target_v_level": 2,
+      "age_band": "all",
+      "body": "Soil looks like the most settled thing in a field, and yet it is always quietly leaving. Rain knocks the small grains free, water carries them down to the low ground, and the wind takes away the dry ones. In a forest almost none of this can be seen, because roots hold the grains and leaves take the force of the rain. Open that same ground to the sky and the going begins at once, without waiting for anything unusual to happen. Farmers in the middle of America learned this the hard way across ten years that nobody there has forgotten. The grass that had held the ground for thousands of years was turned under to plant a crop that paid better.\n\nA dry season then arrived, and the wind carried whole fields away in clouds that people could see from a hundred miles off. The answers that came afterwards were all the same idea wearing different clothes: keep something growing, and break the wind. Rows were planted across the hill and not down it, so that water had to cross them instead of running with them. Trees were set in long lines at the side of each field, where they took the force out of the wind. None of this was new knowledge, and none of it had to be discovered. It was the way of the forest, borrowed rather late, and it worked because the wind alone had never been the problem."
+    },
+    {
+      "article_id": "61e9319a-d2d0-42b2-8338-4ed0c7117234",
+      "content_hash": "05324ca8bf5b72e59b571475400e8a2b1aed964bdaed25a8d415d648b772b50d",
+      "title": "Rules That Hold a Crowd Together",
+      "track": "csat_korean",
+      "target_v_level": 2,
+      "age_band": "all",
+      "body": "Living in a group solves one problem and creates another. Many eyes spot a hunter early, yet many mouths want the same food and many bodies push for the same warm spot. Animals that stay together must therefore settle who goes first, and they settle it without fighting whenever they can. One common answer is a fixed order. Among some birds, each member knows which neighbour it may push aside and which one it must give way to, so a meal ends in seconds instead of blows. Another answer is spacing.\n\nFish in a school keep an even distance from the bodies beside them, turning when their neighbours turn, and the whole group moves like one shape. Neither rule is written down or taught directly. Both are learned by watching, and both save the energy that open fighting would waste. That saving is the real reason such orders last, because a group with rules feeds more members than a group without them."
+    },
+    {
+      "article_id": "670f976d-e472-4256-8bc2-682cbbce841c",
+      "content_hash": "ae99c5a1c123129472746e9ab5f66c6efc1eae554fa194f8cf574113a53d3d80",
+      "title": "The Room Under the Kitchen Floor",
+      "track": "csat_korean",
+      "target_v_level": 2,
+      "age_band": "all",
+      "body": "Long before any machine made ice, people kept the larder safe through months when nothing grew. Every hamlet worked out its own answer, drawn from the loam the land offered. Some dug pits and cellars into cold loam, where the sod stays chill though the air above turns warm. Others hung thin strips of meat on a rack in a smokehouse, or packed fish in brine. Some let milk ferment in a crock, and some kept eggs under vinegar in a cask. These methods differ, yet all follow one rule.\n\nTake away whatever feeds spoilage, mildew and frost. One common practice was a larder or cellar under the kitchen floor. The larder had a thatch of straw over a flagstone roof, a low door, and no window, only a vent. Inside it, apples, turnips and tubers rested for months on a rack. Barrels of pickled roots and crocks of brine stood on the flagstone slab beside the dairy pans. That larder and its crocks show the whole idea in simple form. Old storage was never about chill and frost alone. It was about damp air, brine, frost and spoilage, the four things that decide whether food lasts."
+    },
+    {
+      "article_id": "6941f522-1361-49ab-8099-362a03f2435e",
+      "content_hash": "0234d9db946600961553b0340267e61edf33881c7f0960be01df061cb8a8dc12",
+      "title": "Why a Border Repeats the Same Shape",
+      "track": "csat_korean",
+      "target_v_level": 2,
+      "age_band": "all",
+      "body": "A pattern that comes back again and again is often taken as a sign of lazy design. If one flower is drawn well, we think, why draw it forty times along one border? An artist who invents something new in every part of the work seems to be working harder. However, the eye tires quickly when nothing can be guessed. A border built from one shape gives the eye a rest and, more than that, sets an expectation. Once such an expectation exists, the smallest break in it becomes easy to see.\n\nCraft workers have used this for centuries. In many old carpets a single figure in the row is turned the wrong way, or one square is left a different color, and the visitor who notices it feels that a message has been left for him alone. That moment is impossible in a design where every part is new, because nothing is regular enough to be broken. So a repeated shape is not the opposite of surprise. It is what surprise has to stand on, and the skill lies in choosing where to break the row."
+    },
+    {
+      "article_id": "6e0ed9df-9b30-458a-a8ac-fa8717525050",
+      "content_hash": "a95d33f8be8c1e6c486b474f761c5aacfb2be4ac7dfc883122a24ab9bedffdbf",
+      "title": "Agreeing on What a Foot Is",
+      "track": "csat_korean",
+      "target_v_level": 2,
+      "age_band": "all",
+      "body": "A town that measured cloth by the length of one man's arm had no problem at all with the arrangement. That held perfectly well for as long as nobody in the town traded with the town next door. As soon as goods began to travel between places, every deal had to begin with a fight about whose foot counted. People buying and people selling each wanted the measure that happened to help them the most. Courts filled up with cases that none of the judges could close, because there was nothing to close them against. The first answer was a metal bar kept safely in a strong room, with copies sent out and checked against it.\n\nThat helped a great deal, and it left exactly one weak spot behind it. If the bar were ever lost or bent by accident, the world would have lost its measure along with it. So the answer changed once again, and this time it changed in a way that cannot be dropped. Units are now written as directions rather than as objects, in terms of things that are the same everywhere. What came out of all this is easy to overlook, because it works so quietly. A number printed on a box now means the same thing in every country, and none of us has to believe the person who wrote it."
+    },
+    {
+      "article_id": "761262a2-992d-470c-b403-bc14b24a7de9",
+      "content_hash": "844f14b38872ed98b05217df0f29543217db42d541b4715acb8ef3853fd25641",
+      "title": "Where the Weight Ends Up",
+      "track": "csat_korean",
+      "target_v_level": 2,
+      "age_band": "all",
+      "body": "Every position the body holds sends weight somewhere, and no position sends it nowhere. A shape that feels easy is often the one that quietly loads a single joint while the muscles rest. Consider a person working at a table in a chair that is a little too high. The feet do not reach the floor, so the weight they would have carried has to go elsewhere. It settles on the underside of the legs and on the lower back, which rest against the seat all afternoon. Within an hour that pressure turns into an ache that seems to have no cause, because nothing sudden happened.\n\nThe person then blames the work, or the light, or the hour. The real problem is not the chair itself but the time spent in it without change. A body handles a bad angle for a minute far better than a fair angle for an afternoon. A low box under the feet returns the weight to where it can be shared. This example points back to the general rule with which we began. Comfort is a poor guide, and the useful question is always where the weight has gone."
+    },
+    {
+      "article_id": "77704065-050a-4872-8b25-cd8b6d1e446c",
+      "content_hash": "249108569c31e5f1e5b779eb49dd85371c8c2ece936df5cd56cddd799ce6664b",
+      "title": "What a Tail Is Really For",
+      "track": "csat_korean",
+      "target_v_level": 3,
+      "age_band": "all",
+      "body": "Most people treat a tail as a spare limb, useful for balance and little else. In a child's drawing the tail is the last line added. However, watch an arctic fox on a freezing night. The arctic fox curls into a ball. It lays its bushy tail across its muzzle. The air the fox breathes is warmed before it reaches the lungs. For the arctic fox, the bushy tail is insulation.\n\nA cat lifts its tail high when it greets a friend and holds it low when it is frightened. For the cat, the tail is a signal. A spider monkey wraps its tail around a branch and hangs there. For the spider monkey, the tail is a fifth limb. A desert jackrabbit pushes blood into the thin skin of its tail and lets the heat escape. For the jackrabbit, the tail is a radiator. Insulation, signal, limb, radiator: the tail is not one tool but many. Evolution rarely designs a fresh organ. It borrows a structure that already exists and hands it new work."
+    },
+    {
+      "article_id": "77c72f0e-bd64-4a11-9a26-20065a2eff2f",
+      "content_hash": "37bdfea3d91c509dc48398a5b60ac77f86bc1a08d8b28547c821db1e22831f22",
+      "title": "Where the Mapmaker Had Never Been",
+      "track": "csat_korean",
+      "target_v_level": 2,
+      "age_band": "all",
+      "body": "Old maps are full of places that do not exist. Some of them show a wide island in the middle of an ocean, or a coast that bends the wrong way. These mistakes were not jokes, and they were not careless. They came from the way a map was made. A sailor came home with a few notes, a quick drawing, and a memory of bad weather. The mapmaker who received those notes had never seen that water, so he had to accept them.\n\nIf one sailor guessed a distance wrong, the error entered the map and stayed there. Later mapmakers copied the older sheets instead of beginning again, and the same island travelled from copy to copy for a hundred years. Such a habit made every map both a record and a story. This is why old maps are still useful. They do not tell us where things are; they tell us what people believed, and how far the news of a single trip could reach."
+    },
+    {
+      "article_id": "784a7e38-5d7a-4587-8f22-0313ec1bcf34",
+      "content_hash": "474b438e29b52e8f91d2d486d9fd60f58d423fea8c76ce3845bd066c647f8617",
+      "title": "What We Do With What Is Left",
+      "track": "csat_korean",
+      "target_v_level": 2,
+      "age_band": "all",
+      "body": "A hundred years ago almost nothing at all was thrown away, and not because people cared about the earth. Things were expensive to make and work was cheap to buy, and that single fact decided everything else. A broken dish was mended, a coat was cut down for a smaller person, and a bottle went back to the shop it came from. Then those two prices slowly changed places with one another over the course of a century. Making became cheap and hands became expensive, so mending a thing began to cost more than buying a new one. What followed was not a change in people at all, whatever anyone said about it at the time.\n\nIt was a change in price, and the habits of a whole country followed that change without being asked. Now the two are moving again, though not at the same speed for every kind of thing. Old metal is collected because it is genuinely worth collecting, and the reason is easy to state. A used can needs only a small part of the power that making a new one from rock would need. Much plastic is not collected, because what comes back is worth less than the work of sorting it. This is why asking people to try harder changes so little, and why the habit follows the price."
+    },
+    {
+      "article_id": "7ef71b3e-394d-4089-8aa5-ffb6b9d5079d",
+      "content_hash": "f740a517a143a24761fd0a43c158ad4a75d7297733619bb380db5b201ac5b1fa",
+      "title": "Where the Eyes Learn to Wait",
+      "track": "csat_korean",
+      "target_v_level": 3,
+      "age_band": "all",
+      "body": "A beginner fielder learning to take a ball keeps both eyes on it the whole way. In that first week the head turns slowly, following the trajectory down the outfield, and the hands arrive late in the outfield. The ball lands as a small shock against the chest when it lands at all. A beginner fielder thinks the answer is more concentration, but the change goes the other way. After some weeks the eyes abandon the ball halfway. They jump ahead along the trajectory to where it will come down, locate that spot, and wait there while the ball catches up with the fielder.\n\nWatch a fielder who has managed this change. The head is still, the hands are open before the ball arrives, and the take looks perfect. The guess has simply moved earlier. Where the trajectory is unclear, as when a ball bounces off a wicket, even a good catcher drops back into the older way. Practice does not make the hands faster. It gives the eyes an earlier place in the outfield to wait."
+    },
+    {
+      "article_id": "7f25b9d7-2a38-470b-9af6-c93ac7308041",
+      "content_hash": "f5182725167472e9a7db20352b66e340961c531324a5999180389adc9a548714",
+      "title": "A Fold Is Stronger Than a Sheet",
+      "track": "csat_korean",
+      "target_v_level": 2,
+      "age_band": "all",
+      "body": "A thin sheet of metal is easy to carry and of little use as a floor. Set it across an open space and it bends at once, because a flat sheet has nothing to stop it from turning down at the edges. Early builders answered that problem with weight, using thicker sheets, more of them, and heavy beams under the floor to hold everything up. Then someone tried folding the sheet instead. Long lines of raised metal run along it, and each raised line forces the sheet to stay away from the middle, where the bending would begin. The same sheet, once folded, carries many times the load it carried flat, and it costs nothing extra to make.\n\nAfter that idea spread, roofs, doors, and boxes were built from thin folded sheets rather than thick flat ones. You can see the same shape almost anywhere: the waves inside a paper box, the lines in a metal roof, even the folds along a green leaf. The metal never changed. Only its shape did, and that was enough."
+    },
+    {
+      "article_id": "800644c6-88db-40d2-9159-c2c43f59f582",
+      "content_hash": "2413857636987465a0a011d695d69a260b0ab66ac2fb7d5f465b9037847403f1",
+      "title": "When a Pound Was Not a Pound",
+      "track": "csat_korean",
+      "target_v_level": 2,
+      "age_band": "all",
+      "body": "For most of history a town set its own weights, and the next town set different ones. The word pound sounded the same in both markets, yet the amount of food behind it was not equal. People who moved between markets had no simple way to compare one price with another. Traders carried weights of their own, and long arguments about whose weight was right filled the day. To settle this, some towns kept a single piece of metal in a public building and called it the true pound. Anyone could bring a weight there and set it against that one piece.\n\nThe weight used in a shop was trusted only because the true one sat where anyone could reach it. Later, larger regions agreed to share a single original, and the old local weights slowly went out of use. That change did much more than end quarrels in the market. It let a price written in one town mean something in another, so goods began to travel further. A shared unit is really a promise that two strangers are talking about the same amount. The metal itself mattered far less than the agreement it stood for."
+    },
+    {
+      "article_id": "819c9cbf-658e-42b6-b014-c41a5369aa75",
+      "content_hash": "cd667e277b66fdef7fe90a3d0325831ee59f9044b3505ddc049755192a64a00d",
+      "title": "Where the Picture Puts You",
+      "track": "csat_korean",
+      "target_v_level": 2,
+      "age_band": "all",
+      "body": "Every picture decides, before anything else at all, where the person looking at it is going to be standing. That choice gets made whether the artist has thought about it or has never considered it once. It does a great deal more work in the finished picture than the subject of the picture does. A view from far above turns a crowd into a pattern, and it makes each person in that crowd small. The very same crowd taken from inside it, at the height of a face, is no longer a pattern at all. Nothing whatever about the crowd itself has changed between the two pictures.\n\nPhotographers of animals learned this earlier than most, because their subjects gave them no other way to work. A picture taken while standing looks down at the animal and quietly makes it a thing to be watched. Lie flat and take that same animal from the level of its own eyes, and it stops being an object. The lesson holds a long way outside art, wherever a picture is being used to persuade anyone. Whenever you find yourself moved or unmoved by a picture, one useful question is simply where you were put. The feeling seems to come from the thing inside the frame, and it was often decided before the shutter opened."
+    },
+    {
+      "article_id": "83f205c9-e2c9-4cfb-96b9-d13c158bcc2d",
+      "content_hash": "9c4c17208da84e4be624a0c6c33baac7836576a7920ae61fd626cf8b194901a4",
+      "title": "A Measure Anyone Could Check",
+      "track": "csat_korean",
+      "target_v_level": 3,
+      "age_band": "all",
+      "body": "Long ago the length of a step or the width of a hand served as a measure, and a cubit was the commonest. A cubit was always at hand, yet no two people carried the same one. A cloth that ran six cubits in one town ran seven in the next. Traders argued at every market, and a guild could not settle it. That constant argument made trade slow and unfair. The first attempt was simple: a ruler picked his own arm as the prototype, and an assay confirmed the copies.\n\nCopies of that length were sent out to the towns. Yet the copies wore down, and the prototype died with the ruler. A later attempt kept one metal bar in a public hall as the artefact. Every local yardstick had to be calibrated to that bar. Calibration worked better, although the artefact could still be lost or bent. A platinum bar lasted longer but was still an artefact in a room. In the end units were defined by a wavelength anyone could standardise again. A shopper can now check a tally against nature rather than against a guild ledger."
+    },
+    {
+      "article_id": "856f21f5-2d62-4fe5-a771-2403fa6bf2e8",
+      "content_hash": "51714d9737b30d1cfdcfa5d57e5983de44e267e840416748d64f7e29036e74aa",
+      "title": "The List That Would Not Stick",
+      "track": "csat_korean",
+      "target_v_level": 2,
+      "age_band": "all",
+      "body": "A student had a list of new words to learn for a test, and none of them would stay in her mind. First she tried the easy way. She read the list from the top to the bottom, again and again, until every word on it looked familiar. That feeling was a trap. On the day of the test she could not remember half of them. So she tried a second way.\n\nShe covered the list with a sheet of paper, said each word from memory, and only then looked to check it. This was slow, and at first she got many of them wrong. But the words she pulled out of her own head came back easily the next day, and the day after that. By the end of the week she could write nearly all of them. The strange part is that the way which felt worse was the way that worked. How smooth a lesson feels is not a good guide to how much of it we are keeping."
+    },
+    {
+      "article_id": "8946e82f-becd-4a1e-868a-9b4cc85ad630",
+      "content_hash": "45ca28d1b48947b7047d0a6155c08a0049ca810dbfa3bb3725c891467ed6e618",
+      "title": "Two High Waters a Day",
+      "track": "csat_korean",
+      "target_v_level": 2,
+      "age_band": "all",
+      "body": "Twice a day, along most coasts, the tidal sea climbs the shoreline and then ebbs back. Keels that floated at dawn sit on the mudflat by afternoon, and a line of wet silt marks how far the tidal water reached. The lunar pull is the cause of this daily rise. Its gravity draws on the ocean, and the water on the side facing the moon is lifted into a low bulge. What surprises people is that a second bulge forms on the far side of the earth. There the lunar pull is weakest and the water is left behind. As the earth turns, a shoreline passes under both bulges.\n\nThat is why two tidal peaks arrive rather than one. Twice a month the tidal range narrows, and sailors call that a neap. This pattern matters to anyone who works the estuary, the jetty and the harbour. A keel can cross the sill of a slipway only while the water is deep. A flat mudflat that is safe at one hour is cut off at the next, and a mooring dries out beside its jetty. Reading the lunar month is the oldest way of reading the shoreline."
+    },
+    {
+      "article_id": "8adde132-9e83-4cba-ba15-7ac1641cd636",
+      "content_hash": "c566c7c4aba2d86ff7413c1bb08888491818fd8e902aecbceb6ee586b1a93adf",
+      "title": "The Work That Happens in the Pause",
+      "track": "csat_korean",
+      "target_v_level": 2,
+      "age_band": "all",
+      "body": "Students who study for three hours without ever stopping often find that the middle hour has left almost nothing behind. The beginning and the end of the session stay with them, and everything between the two is gone. The first answer anyone tries is to study for longer, and that fails, because the empty middle simply grows with it. A second answer was tried instead: break the same three hours into shorter blocks with a short rest between them. Nothing at all was added to the material, and nothing was cut from it. Only the shape of the time itself had been changed.\n\nThe result was clear at once, and it was larger than anyone had expected. More was remembered, and the gain was largest in exactly the parts that used to disappear. Researchers now believe that a quiet pause is not lost time in any sense. During it the brain seems to sort what has just arrived, keeping some of it and letting the rest go. A student who fills every gap with news or a screen never lets that sorting begin at all. The limit is not how much a person can accept in one sitting, but how much of it can be put away afterward."
+    },
+    {
+      "article_id": "8eac69a9-dc56-45aa-8253-ac3c78c12761",
+      "content_hash": "b76be06f21d2f1739928a85c7f1dc57afb622447e96b69d660e7199b23d8bc78",
+      "title": "Water on the Skin, Heat in the Air",
+      "track": "csat_korean",
+      "target_v_level": 2,
+      "age_band": "all",
+      "body": "During hard work, the skin turns wet long before the body feels tired. The face shines, the shirt sticks, and the hands lose their hold on things. Most people think this water is simply lost, but it is doing a job. Muscles use food to move, and much of that food becomes heat rather than movement. If the heat stayed inside, the body would rise past a safe level within minutes. So the blood carries it out to the skin, and small openings there let water onto the outside.\n\nWhen that water leaves the skin as a gas, it takes a large amount of heat away with it. This is why a dry room with moving air cools you faster than still air does, and why heavy clothing holds the very heat it should let go. It also explains why a drink of water matters during long work. Every drop that leaves the skin must come back in, or the cooling slows down and the body loses its best answer to heat."
+    },
+    {
+      "article_id": "93050e8e-fb30-4927-b731-5b5301e78655",
+      "content_hash": "794f91e4ab7ca266994d2c6445951af5e532621b29526ed4c1a085e89a948b67",
+      "title": "Taking the Water Out",
+      "track": "csat_korean",
+      "target_v_level": 2,
+      "age_band": "all",
+      "body": "Long before there was any way at all to keep food cold, people kept it instead by making it dry. Fish were hung up in the wind, fruit was left out in the sun, and meat was rubbed with salt until the water came out of it. All three of these look like quite different practices, and in a cookbook they certainly are. In fact they are one single method wearing three different faces. What spoils food is not time itself, whatever we may feel about it. It is the small living things that grow in the food, and not one of them can grow without water.\n\nTake the water away from them and they simply stop, without ever having been killed at all. Salt works because water moves out of anything that is placed in it, so a salted fish is dried from the inside out. This is why the very same fish can be safe in a hot country and rot in a cool one. The wet air, and not the heat, is what actually decides the matter. Understanding the reason turned a set of local habits into something that could be carried anywhere in the world. A ship could then sail for a year, and a city could accept food grown a thousand miles away."
+    },
+    {
+      "article_id": "933f30c6-204e-46ca-86a9-1f2a6fb2911d",
+      "content_hash": "1a9f7e031b9b2085a83d4cb898f21bee519c861c1faf959b1e1a8924fc0f6809",
+      "title": "The Wheel That Hangs From Above",
+      "track": "csat_korean",
+      "target_v_level": 3,
+      "age_band": "all",
+      "body": "Every design gives something up. A cog made stronger usually grows heavy, and one made light breaks sooner. The person drawing it is not choosing between good and bad. The choice is between two goods, and the art is to find a shape in which one costs less than it should. Look at a bicycle chassis in a garage. Each spoke wire is as thin as a needle, far too thin to hold a rider in the saddle. Put your hand on one and it gives way.\n\nYet no spoke wire is ever asked to push. Each one is pulled tight, and the rim will hang from the wires above the hub while the lower wires go slack for a moment. A quarter turn later that load has moved to the next few. Metal that is weak against a straight push can hold a great pull. It can take the shock of a stone under the tyre tread. Its strength was not bought with thick metal but with a better path for the force, and a better path adds no weight."
+    },
+    {
+      "article_id": "94fc070d-43de-46ca-8bc9-b86e15ac4652",
+      "content_hash": "c5529fe31a3cd3833c9c194a9095b2cee580f995f0e2d18022c5ee805c030700",
+      "title": "A Slow World, Not a Small One",
+      "track": "csat_korean",
+      "target_v_level": 3,
+      "age_band": "all",
+      "body": "It is easy to picture the far past as a still world. People were born, married and buried within a walk of one church, and news arrived by accident. That picture is not invented. Most people did stay near home, and a hard day of travel covered less ground than an hour covers now. However, the wares in their houses tell another story. A kiln-fired pitcher may turn up hundreds of miles from the kiln it was shaped from.\n\nA shard of amber can cross a border its owner never saw. Ordinary words from one language sit inside another, brought in by a hawker who came back each year. A great bazaar drew traders from half a continent, and spice grown in warm country was sold by the ounce in cold ones. A mule caravan of silk bales ran from quay to quay. So the past was slow rather than small. One life might stay inside a single valley, but the shards, the beads and the words passing through it had already crossed a continent."
+    },
+    {
+      "article_id": "979b8bed-2088-4c26-acd9-b5b44dd29baf",
+      "content_hash": "e5853a07369f7009126095b43751655a53153bdc914eea6e7ec6f452c5d6cf08",
+      "title": "Still Body, Busy Eyes",
+      "track": "csat_korean",
+      "target_v_level": 3,
+      "age_band": "all",
+      "body": "A body that looks calm in bed may be far from still inside. During one stage of the night, called REM sleep, the eyes dart behind closed lids while the limbs lie soft and weak. That stillness is not laziness; it is a guard. During REM sleep the brain keeps sending orders for movement. The brainstem blocks those orders before they reach the muscles. Scientists call the result REM paralysis. REM paralysis lets a sleeper race through a vivid dream without turning a shoulder.\n\nSuch a guard matters, because acting out a vivid dream in a dark bedroom would be dangerous. REM paralysis also explains a strange moment that many sleepers notice as they wake. For a second or two the muscles will not answer. The breath is the only motion that repeats as it should. That pause is brief and nothing to fear. A night is not a single block of rest but a series of stages. Each stage asks something different of the sleeper."
+    }
+  ]
+}
