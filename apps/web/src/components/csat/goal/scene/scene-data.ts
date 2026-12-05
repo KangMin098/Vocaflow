@@ -32,6 +32,17 @@ export function walkCellOf(view: GoalReachView, goal: GoalView | null, bank: Ban
   return data.missing.find((c) => c.id === id) ?? null
 }
 
+/** 길에 줄로 크게 서는 자리 수 — 「먼저」 하나와 그다음 둘(06 묶음 3 · 10 §5). 나머지는 작은 기둥 */
+export const SCENE_ROWS = 3
+
+/** 길에 줄로 그릴 자리와 작은 기둥으로 둘 자리. 기둥에서 고른 자리는 줄 맨 아래에 열린다(순서 · 판정은 그대로) */
+export function sceneRowsOf(missing: readonly SceneCell[], selected: string | null): { rows: SceneCell[]; rest: SceneCell[] } {
+  const top = missing.slice(0, SCENE_ROWS)
+  const rest = missing.slice(SCENE_ROWS)
+  const picked = rest.find((c) => c.id === selected)
+  return { rows: picked ? [...top, picked] : top, rest }
+}
+
 export function guideSceneDataOf(view: GoalReachView, goal: GoalView | null, bank: BankView | null, sheets: EvidenceSheet[]): GuideSceneData {
   const base = goalEvidenceOf(view, goal, bank, sheets)
   // 길 순서 · 교재 유무는 roadOf · cellBookOf 하나만 쓴다(다른 화면과 같은 답)

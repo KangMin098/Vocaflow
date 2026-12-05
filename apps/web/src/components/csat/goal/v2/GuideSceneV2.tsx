@@ -8,11 +8,12 @@ import { animate, useMotionValue, useMotionValueEvent, useReducedMotion, type An
 import type { GoalReachView } from '@/lib/csat/map/v5/compose'
 import type { GoalView } from '@/lib/csat/map/v5/load'
 import type { BankView } from '@/lib/csat/map/v5/bank-server'
-import type { CellId } from '@/lib/csat/map/v5/definition'
+import { parseCell, STABLE_MIN_ITEMS, STABLE_RATE, taskOf, type CellId } from '@/lib/csat/map/v5/definition'
+import { statusOf } from '@/lib/csat/map/v5/cells'
 import { goalEvidenceOf, type EvidenceSheet } from '@/lib/csat/map/v5/goal-evidence'
 import { track } from '@/lib/analytics/client'
 import { GuideScene, hitBoxes, sceneLayout } from '../scene'
-import { guideSceneDataOf } from '../scene/scene-data'
+import { guideSceneDataOf, sceneRowsOf, SCENE_ROWS } from '../scene/scene-data'
 import type { GuideSceneData, SceneCell } from '../scene/types'
 import s from './guide-scene.module.css'
 
@@ -20,6 +21,7 @@ const EASE = [0.22, 1, 0.36, 1] as const
 /** 이동 거리가 긴 장면 전환만 300~400ms. 되돌림은 짧게. */
 const DUR = { open: 0.36, book: 0.4, back: 0.24, swap: 0.18 }
 type Stage = 0 | 1 | 2
+type CardStep = 1 | 2 | 3
 
 export function sentenceOf(data: GuideSceneData, selected: string | null, stage: Stage): string {
   const c = data.missing.find((x) => x.id === selected)
@@ -50,6 +52,8 @@ export function GuideSceneV2({ view, goal, bank, sheets, onBook, onSelect }: {
   const [width, setWidth] = useState(358)
   const [selected, setSelected] = useState<string | null>(null)
   const [stage, setStage] = useState<Stage>(0)
+  const [step, setStep] = useState<CardStep>(1)
+  const [stableOpen, setStableOpen] = useState(false)
   const pv = useMotionValue(0)
   const [p, setP] = useState(0)
   useMotionValueEvent(pv, 'change', setP)
@@ -81,71 +85,126 @@ export function GuideSceneV2({ view, goal, bank, sheets, onBook, onSelect }: {
     track({ name: 'csat_path_chosen', props: { axis: 'goal_workspace', need: 'evidence', action: 'go' } })
     onSelect?.(id as CellId)
     setStage(1)
+    setStep(1)
     if (selected && pv.get() > 0) {
       // 열린 칸을 먼저 접고(짧게) 새 칸을 연다 — 그 사이 다른 선택이 오면 마지막 것만 이어 간다
       void to(0, DUR.swap).then(() => { if (t !== token.current) return; setSelected(id); void to(1, DUR.open) })
     } else { setSelected(id); pv.jump(Math.min(pv.get(), 0)); void to(1, DUR.open) }
   }
-  const go = (next: Stage) => {
+  // 카드 단계 ①응답 ②까닭 ③꼭지 — 그림은 ①②가 응답(p1), ③이 교재(p2). ②는 그림 위 배점 막대만 더한다
+  const go = (next: CardStep) => {
     if (!selected) return
     ++token.current
-    setStage(next)
-    void to(next, next === 2 ? DUR.book : DUR.back)
+    setStep(next)
+    const st: Stage = next === 3 ? 2 : 1
+    setStage(st)
+    void to(st, st === 2 ? DUR.book : DUR.back)
   }
   const onKey = (e: KeyboardEvent<HTMLElement>) => {
     if (e.key !== 'Escape' || !selected) return
     e.preventDefault()
-    if (stage === 2) go(1)
+    if (step > 1) go(step === 3 ? 2 : 1)
     else { const id = selected; choose(id); document.getElementById(`scene-cell-${id}`)?.focus() }
   }
 
-  const sel = data.missing.find((c) => c.id === selected) ?? null
+  const { rows, rest } = sceneRowsOf(data.missing, selected)
+  // 길에는 「먼저」와 그다음 둘만 줄로 선다(기둥에서 고른 자리는 그 아래에 열림). 길 칸 줄(채운 자리 포함)은 그대로 전부
+  const shownData: GuideSceneData = { ...data, missing: rows }
+  const sel = rows.find((c) => c.id === selected) ?? null
   const shownStage: Stage = sel ? stage : 0
-  const layout = sceneLayout(data, width, selected, selected ? shownStage : 0)
-  const hits = hitBoxes(layout, data, selected)
+  const shownStep: CardStep = sel ? step : 1
+  const layout = sceneLayout(shownData, width, selected, selected ? shownStage : 0)
+  const hits = hitBoxes(layout, shownData, selected)
   const m = sel ? goalEvidenceOf(view, goal, bank, sheets, sel.id as CellId) : null
+  const reasons = sel ? reasonBarsOf(view, sel.id) : []
+  const stable = goalEvidenceOf(view, goal, bank, sheets).stable
   const label = !sel ? `목표까지 남은 자리 ${data.missing.length}개: ${data.missing.map((c) => `${c.name} ${c.correct}/${c.n}`).join(', ')}`
     : shownStage === 1 ? `${sel.name} 회차별 정답 ${sel.sheets.map((x) => `${x.label} ${x.marks.filter(Boolean).length}/${x.marks.length}`).join(', ')}`
       : sel.book ? `${sel.name} 교재 ${sel.book.label}, 오늘 ${sel.book.lessons.filter((x) => x.today).map((x) => `${x.unitNo}단원 ${x.lessonNo}꼭지`).join('')}` : `${sel.name} 교재 없음`
 
   return (
-    <section className={s.scene} aria-labelledby="scene-h" onKeyDown={onKey} data-testid="guide-scene" data-open={selected ?? 'none'} data-stage={shownStage}>
-      <h3 id="scene-h" className={s.sentence} aria-live="polite">{sentenceOf(data, selected, shownStage)}</h3>
+    <section className={s.scene} aria-labelledby="scene-h" onKeyDown={onKey} data-testid="guide-scene" data-open={selected ?? 'none'} data-stage={shownStage} data-rows={rows.length}>
+      <h3 id="scene-h" className={s.sentence} aria-live="polite">{sel && shownStep === 2 ? reasonSentence : sentenceOf(data, selected, shownStage)}</h3>
+      {stable.length > 0 && (
+        <div data-testid="scene-stable">
+          <button type="button" className={s.fold} aria-expanded={stableOpen} onClick={() => setStableOpen((v) => !v)} data-testid="scene-stable-toggle">채운 자리 {stable.length}</button>
+          {stableOpen && <ul className={s.foldList}>{stable.map((id) => { const pc = parseCell(id)!, st = statusOf(view.map, id); return <li key={id}>{taskOf(pc.task).name} · 난도 {pc.level} · {st.correct}/{st.n}</li> })}</ul>}
+        </div>
+      )}
+      {/* 자리 카드 머리 — 단계 스위치는 바뀌는 그림 바로 위(같은 시야) */}
+      {sel && (
+        <div className={s.head} data-testid="scene-card-head">
+          <nav className={s.steps} aria-label="이 자리의 단계">
+            <button type="button" aria-current={shownStep === 1 ? 'step' : undefined} onClick={() => go(1)}>① 응답</button>
+            <span aria-hidden="true" className={s.stepLine} />
+            <button type="button" aria-current={shownStep === 2 ? 'step' : undefined} onClick={() => go(2)} disabled={reasons.length === 0}>② 까닭</button>
+            <span aria-hidden="true" className={s.stepLine} />
+            <button type="button" aria-current={shownStep === 3 ? 'step' : undefined} onClick={() => go(3)} disabled={sel.sheets.length === 0}>③ 꼭지</button>
+          </nav>
+          {shownStep === 3 && sel.book && <button type="button" className={s.secondary} onClick={() => onBook(sel.id as CellId)} data-testid="scene-book-open">교재 · 꼭지 보기</button>}
+        </div>
+      )}
+      {sel && shownStep === 2 && (
+        <ul className={s.bars} data-testid="scene-reason" aria-label="같은 등급 단계 자리의 회당 배점">
+          {reasons.map((r) => (
+            <li key={r.cell} aria-current={r.cell === sel.id ? true : undefined}>
+              <span>{r.name}</span>
+              <span className={s.bar} aria-hidden="true"><span style={{ width: `${Math.round((r.points / reasons[0].points) * 100)}%` }} /></span>
+              <span>{r.points}점{r.cell === sel.id ? ' · 순서의 근거예요' : ''}</span>
+            </li>
+          ))}
+        </ul>
+      )}
       <div ref={wrap} className={s.canvas}>
-        <GuideScene data={data} width={width} selected={selected} p={p} title={label} />
+        <GuideScene data={shownData} width={width} selected={selected} p={p} title={label} />
         {hits.map((h) => {
-          const c = data.missing.find((x) => x.id === h.id)!
+          const c = rows.find((x) => x.id === h.id)!
           const isOpen = selected === h.id
+          const rank = data.missing.indexOf(c)
           return (
             <button key={h.id} id={`scene-cell-${h.id}`} type="button" className={s.hit} aria-expanded={isOpen}
               style={{ left: h.box.x, top: h.box.y, width: h.box.w, height: h.box.h }}
               onClick={() => choose(h.id)}>
-              <span className={s.sr}>{c.name}{c.gate ? ' · 도달을 확인할 때 꼭 보는 자리' : ''} {c.correct}/{c.n}{trailSays(c)}{isOpen ? ' 접기' : ' 응답 보기'}</span>
+              {rank < SCENE_ROWS && !isOpen && <span className={s.rank} aria-hidden="true" data-testid="scene-rank">{rank + 1}</span>}
+              <span className={s.sr}>{rank < SCENE_ROWS ? `${rank + 1}번째 · ` : ''}{c.name}{c.gate ? ' · 도달을 확인할 때 꼭 보는 자리' : ''} {c.correct}/{c.n}{trailSays(c)}{isOpen ? ' 접기' : ' 응답 보기'}</span>
             </button>
           )
         })}
       </div>
-      {data.missing.some((c) => c.gate) && <p className="mt-1 text-sm text-[var(--t2)]" data-testid="scene-gate-legend"><span aria-hidden="true">◆ </span>도달을 확인할 때 꼭 보는 자리예요.</p>}
-      {sel && (
-        <div className={s.controls}>
-          <nav className={s.steps} aria-label="이 자리의 단계">
-            <button type="button" aria-current={shownStage === 1 ? 'step' : undefined} onClick={() => go(1)}>① 응답</button>
-            <span aria-hidden="true" className={s.stepLine} />
-            <button type="button" aria-current={shownStage === 2 ? 'step' : undefined} onClick={() => go(2)} disabled={sel.sheets.length === 0}>② 교재</button>
-          </nav>
-          {shownStage === 1 && sel.sheets.length > 0 && <button type="button" className={s.primary} onClick={() => go(2)}>교재로 →</button>}
-          {shownStage === 2 && sel.book && <button type="button" className={s.primary} onClick={() => onBook(sel.id as CellId)} data-testid="scene-book-open">이 꼭지 열기</button>}
+      {rest.length > 0 && (
+        <div className={s.rest} data-testid="scene-rest">
+          <span className={s.restLabel}>남은 자리 {rest.length}</span>
+          {rest.map((c) => (
+            <button key={c.id} id={`scene-cell-${c.id}`} type="button" className={s.pillar} data-faded={c.short ? 'true' : undefined} aria-expanded={selected === c.id}
+              style={{ height: 44 + Math.round(16 * (c.n ? 1 - c.correct / c.n : 1)) }} onClick={() => choose(c.id)} data-testid="scene-pillar">
+              <span className={s.sr}>{c.name}{c.gate ? ' · 도달을 확인할 때 꼭 보는 자리' : ''} {c.correct}/{c.n}{trailSays(c)}{selected === c.id ? ' 접기' : ' 자리 열기'}</span>
+            </button>
+          ))}
         </div>
       )}
+      {data.missing.some((c) => c.gate) && <p className="mt-1 text-sm text-[var(--t2)]" data-testid="scene-gate-legend"><span aria-hidden="true">◆ </span>도달을 확인할 때 꼭 보는 자리예요.</p>}
       {sel && m && (
         <details className={s.why}>
           <summary>근거 보기</summary>
           <p>{m.reason}</p>
           {sel.sheets.map((x) => <p key={x.label}>{x.label} · {x.date} · {x.marks.filter(Boolean).length}/{x.marks.length}</p>)}
-          <p>합 {sel.correct}/{sel.n} · 안정 기준에 아직 못 미쳐요.</p>
-          {shownStage === 2 && <><p>{m.action}</p><p>다음 확인 · {m.expectation}</p></>}
+          <p>합 {sel.correct}/{sel.n} · 안정 기준에 아직 못 미쳐요. 안정은 {STABLE_MIN_ITEMS}문항 이상 · 정답 비율 {STABLE_RATE * 100}% 이상이에요. 이미 본 문항은 빼고, 찍음 · 시간 초과는 정답으로 세지 않아요.</p>
+          <p>{view.map.window.from ? `${view.map.window.from.slice(0, 10)}부터 ${view.asOf.slice(0, 10)}까지의 응답지 ${view.map.window.records}회로 봤어요.` : '판정할 응답지가 없어요.'}{view.current.takenAt ? ` 성적 기록 ${view.current.takenAt.slice(0, 10)}.` : ''}</p>
+          <p>등급별로 필요한 자리 표는 가상 학습자의 합성 응답지로 만든 것이에요. 실제 학습자 자료가 아니에요.</p>
+          {shownStep === 3 && <><p>{m.action}</p><p>다음 확인 · {m.expectation}</p><p>어떤 선지 때문에 틀렸는지는 아직 확인 전이에요. 이 행동은 읽기 훈련의 제안이며 오답 원인 확정이 아니에요.</p>{m.offers.length > 1 && <p>동등 후보 {m.offers.length}권 · 교재별 효과의 우열은 확인되지 않았어요.</p>}<p>교재 완료와 설명 열람은 연습 기록이에요. 다음 응답지의 유지와 목표 도달은 따로 확인해요.</p></>}
         </details>
       )}
     </section>
   )
 }
+
+/** 까닭 — 이 자리와 같은 등급 단계의 남은 자리 · 회당 평균 배점(순서의 근거). 계산은 gap 그대로, 그리기만 */
+export function reasonBarsOf(view: GoalReachView, cell: string): { cell: string; name: string; points: number }[] {
+  const order = view.gap?.order ?? []
+  const own = order.find((g) => g.cell === cell)
+  if (!own) return []
+  return order.filter((g) => g.step === own.step).map((g) => { const pc = parseCell(g.cell)!; return { cell: g.cell, name: `${taskOf(pc.task).name} · 난도 ${pc.level}`, points: taskOf(pc.task).pointsPerExam } })
+    .sort((a, b) => b.points - a.points)
+}
+
+const reasonSentence = '남은 자리 중 회당 배점이 큰 순서예요'

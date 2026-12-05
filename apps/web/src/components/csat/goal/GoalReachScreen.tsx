@@ -38,7 +38,8 @@ import { GoalHeroV2 } from './v2/GoalHeroV2'
 import { pickChoices, PlanWeeksV2, WeekStrip } from './v2/PlanWeeksV2'
 import { ProgressToGoalV2 } from './v2/ProgressToGoalV2'
 import { StartStepsV2 } from './v2/StartStepsV2'
-import { GoalFocusV2, GoalJourneyV2 } from './v2/GoalFocusV2'
+import { GoalJourneyV2 } from './v2/GoalFocusV2'
+import { CheckNoteV2, RoadStripV2 } from './v2/RoadStripV2'
 import { GoalBookDialogV2 } from './v2/GoalBookDialogV2'
 import { GoalAreaV2, GoalInputPartV2, GoalRecordScrollV2, GoalWorkspaceBodyV2, GoalWorkspaceContext, GoalWorkspaceNavV2, tabForAnchor, type GoalTab } from './v2/GoalWorkspaceV2'
 import { GoalFormDialogV2 } from './v2/GoalFormDialogV2'
@@ -333,14 +334,16 @@ export function GoalReachScreen(props: Props) {
         </>)}
       </header>
       {/* 「다음에 할 것」 한 줄(LONG_B 4단계) — 화면이 길어 다음 일이 아래에 묻히지 않게 맨 위에 하나만 */}
-      {props.screenV2 && <GoalJourneyV2 view={view} />}
+      {/* 흐름 띠(4걸음)는 새 길 탭에서 뺀다 — 응답지 전 단계에서만 남긴다(06 묶음 3) */}
+      {props.screenV2 && view.stage !== 'ready' && <GoalJourneyV2 view={view} />}
         {props.trainingUnavailable&&<p role="alert" className={box}>오답과 훈련 자료의 연결을 지금 읽지 못했어요. 기존 지도와 기록은 그대로예요. 목표·시험 기록 또는 교재 목록에서 확인하고 잠시 뒤 다시 열어 주세요.</p>}
-      {screenV2&&(props.basis.current!==null?<GoalEvidencePathV2 view={view} goal={props.goal} bank={bank} sheets={props.evidenceSheets} onBook={openBook}/>:<GoalHeroV2 view={view} goal={props.goal} busy={busy} next={BASIS_FIRST_STEP}/>)}
+      {/* 길 보드는 길(오늘) 탭에만 — 다른 탭은 한 줄 띠(06 묶음 3 · 탭마다 보드를 되풀이하지 않는다) */}
+      {screenV2&&(props.basis.current!==null?(view.stage==='ready'?<><GoalAreaV2 tabs={['today']}><GoalEvidencePathV2 view={view} goal={props.goal} bank={bank} sheets={props.evidenceSheets} onBook={openBook}/></GoalAreaV2><GoalAreaV2 tabs={['inputs','map','plan','review']}><RoadStripV2 view={view} goal={props.goal} bank={bank} sheets={props.evidenceSheets}/></GoalAreaV2></>:<GoalEvidencePathV2 view={view} goal={props.goal} bank={bank} sheets={props.evidenceSheets} onBook={openBook}/>):<GoalHeroV2 view={view} goal={props.goal} busy={busy} next={BASIS_FIRST_STEP}/>)}
       {screenV2&&props.training&&<GoalAreaV2 tabs={['today']}><details className={box}><summary className="min-h-[44px] cursor-pointer py-3 focus-visible:outline focus-visible:outline-2">문장 삽입 · 내 오답에서 이어서 훈련</summary><InsertTrainingV2 training={props.training} onBook={openBook} summary={{current:view.current.grade,target:props.goal?.targetGrade??null,date:props.goal?.targetDate??null}}/></details></GoalAreaV2>}
       {screenV2 && !navV3 && <GoalWorkspaceNavV2 view={view}/>}
       <GoalWorkspaceBodyV2>
       {screenV2 && (props.basis.current === null || view.stage !== 'ready') && <GoalAreaV2 tabs={['today', 'map', 'plan', 'review']}><section className={box} data-testid="workspace-needs-input"><h2 className="text-lg font-semibold">먼저 목표와 시험 결과를 준비해요</h2><p className="mt-2">지도의 기준·목표·시험 결과가 갖춰지면 내 오답, 계획과 점검이 연결돼요. 입력한 내용은 작업면을 옮겨도 그대로예요.</p><a className={`${linkBox} mt-3`} href={props.basis.current === null ? '#basis-first' : props.goal ? '#rec-h' : '#goal-h'}>목표·시험 기록으로 가기</a></section></GoalAreaV2>}
-      <GoalAreaV2 tabs={['today']}>{props.screenV2 && props.basis.current !== null && view.stage === 'ready' && <GoalFocusV2 view={view} onOpen={openBook} />}</GoalAreaV2>
+      {/* 「내 오답에서 오늘 할 일로」 3줄은 길 위 순서 표시 1 · 2 · 3 으로 옮겼다(06 묶음 3) — 옛 화면에는 원래 없다 */}
       <GoalAreaV2 tabs={['inputs']}>
       {props.screenV2 && props.basis.current !== null && <StartStepsV2 stage={view.stage} hasGoal={props.goal?.targetGrade != null} hasSheet={props.sessions.length > 0} hasDate={Boolean(props.goal?.targetDate && props.goal?.weeklyMinutes)} />}
       </GoalAreaV2>
@@ -393,10 +396,10 @@ export function GoalReachScreen(props: Props) {
       </GoalAreaV2>
       {view.stage === 'ready' && (
         <>
-          <GoalAreaV2 tabs={['review']}>{props.screenV2 && <section id="chk-h" className={box} data-testid="review-next"><h2 className="text-lg font-semibold">연습과 새 시험 결과를 나눠 확인해요</h2><p className="mt-2">{view.checkDue ? '2주가 지난 자리의 실행과 새 응답지를 아래에서 비교해요.' : view.planFrozen ? '계획의 자리마다 2주 뒤에 점검해요. 그 사이 새로 푼 시험 결과가 필요해요.' : '계획을 저장하면 2주 점검이 시작돼요. 새 응답지를 넣어 실력을 확인해요.'}</p><a className={`${linkBox} mt-3`} href="#rec-h">새 시험 결과 넣기</a></section>}<PCurrent plainOn={props.screenV2 === true} view={view} goal={props.goal} />
+          <GoalAreaV2 tabs={['review']}>{props.screenV2 && <section id="chk-h" className={box} data-testid="review-next"><h2 className="text-lg font-semibold">연습과 새 시험 결과를 나눠 확인해요</h2><p className="mt-2">{view.checkDue ? '2주가 지난 자리의 실행과 새 응답지를 아래에서 비교해요.' : view.planFrozen ? '계획의 자리마다 2주 뒤에 점검해요. 그 사이 새로 푼 시험 결과가 필요해요.' : '계획을 저장하면 2주 점검이 시작돼요. 새 응답지를 넣어 실력을 확인해요.'}</p><CheckNoteV2 view={view} goal={props.goal} bank={bank} sheets={props.evidenceSheets} /><a className={`${linkBox} mt-3`} href="#rec-h">새 시험 결과 넣기</a></section>}<PCurrent plainOn={props.screenV2 === true} view={view} goal={props.goal} />
           {props.screenV2 && <ProgressToGoalV2 view={view} scoreRecords={props.scoreRecords} sessions={props.sessions} />}</GoalAreaV2>
           <GoalAreaV2 tabs={['map']}>{props.screenV2 ? <DiagnosisMapV2 key={restoredCell ?? 'current-map'} defaultCell={restoredCell ?? undefined} view={view} bank={bank} targetGrade={view.gap?.targetGrade ?? null} onOpenBook={openBook} /> : <MapTable view={view} sessions={props.sessions} exams={props.exams} />}</GoalAreaV2>
-          <GoalAreaV2 tabs={['today', 'plan']}>{props.screenV2 && <PlanWeeksV2 view={view} bank={bank} busy={busy} onOpenBook={openBook} onPick={(cell, offer) => savePlan(pickChoices(view, cell, offer), (view.alloc?.basicsMinutes ?? 0) > 0)} onChange={(cell) => { const d = document.querySelector<HTMLDetailsElement>('[data-testid="plan-details"]'); if (d) d.open = true; document.querySelector(`[data-testid="plan-material-${cell}"]`)?.scrollIntoView({ block: 'center' }) }} />}</GoalAreaV2>
+          <GoalAreaV2 tabs={['plan']}>{props.screenV2 && <PlanWeeksV2 view={view} bank={bank} busy={busy} onOpenBook={openBook} onPick={(cell, offer) => savePlan(pickChoices(view, cell, offer), (view.alloc?.basicsMinutes ?? 0) > 0)} onChange={(cell) => { const d = document.querySelector<HTMLDetailsElement>('[data-testid="plan-details"]'); if (d) d.open = true; document.querySelector(`[data-testid="plan-material-${cell}"]`)?.scrollIntoView({ block: 'center' }) }} />}</GoalAreaV2>
           <GoalAreaV2 tabs={['today', 'plan']}>{bank?.failed && <BankFailed retry={bankRetry} onRetry={() => { void reloadBank('box') }} />}</GoalAreaV2>
           <GoalAreaV2 tabs={['map']}>{(() => { const el = <PGapList plainOn={props.screenV2 === true} view={view} bank={bank} checksAvailable={checks.available} busy={busy} onStart={startCheck} onSkip={(cell) => skipCheck(null, cell)} />; return props.screenV2 && view.gap ? <details className={`${box} mt-6`} data-testid="gap-details"><summary className="min-h-[44px] cursor-pointer py-2 font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)]">자리별 자세한 근거 보기</summary>{el}</details> : el })()}</GoalAreaV2>
           <GoalAreaV2 tabs={['map']}>{(['vocab_check', 'speed_check'] as LiveTool[]).map((tool) => (

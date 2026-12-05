@@ -34,7 +34,9 @@ describe('응답지 분석에서 목표 경로까지의 표시 경계',()=>{
     const f=evidenceFixture();expect(f.model.book?.id).toBe('0393ee91-a932-4b88-8290-d7ec7b909a38');expect(f.model.lesson?.lessonId).toBe('c76541b1-d0ac-4571-b7e2-22aaf9904051');expect(f.model.lesson?.items).toBe(2)
     expect(f.model.action).toContain('화제와 관점');expect(f.model.expectation).toContain('처음 보는 적격 문제');expect(f.model.offers.length).toBeGreaterThan(1)
     const html=renderToStaticMarkup(<GoalEvidencePathV2 {...f} onBook={()=>{}} />)
-    expect(html).toContain('원인 확정이 아니에요');expect(html).toContain('동등 후보');expect(html).toContain('data-testid="evidence-gate">11/14<');expect(html).toContain(`남은 자리 ${f.model.missing.length}개`);expect(html).toContain('최근 4/4')
+    // 06 묶음 3: 길 탭은 머리 · 다음 한 걸음 · 길 · 목적지만. 「원인 확정이 아니에요」 · 「동등 후보」 · 회차 정오는 자리 카드(③ 꼭지의 근거 보기 · ① 응답)로 옮겼다
+    expect(html).toContain('data-layout="today"');expect(html).toContain('data-testid="evidence-gate">11/14<');expect(html).toContain('data-testid="today-step"')
+    expect(html).not.toContain('data-testid="evidence-decision"');expect(html).not.toContain('학습자 분석');expect(html).not.toContain('가중 점검 통과를')
   })
   it('새 응답지 없음·0/2·2/2를 기존 실제 점검으로 갈라 가중 통과를 목표 도달로 올리지 않는다',()=>{
     const none=evidenceFixture('none'),miss=evidenceFixture('miss'),pass=evidenceFixture('pass')

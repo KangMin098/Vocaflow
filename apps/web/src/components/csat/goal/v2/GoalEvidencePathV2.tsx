@@ -16,8 +16,10 @@ import { GoalFlow } from '../flow/GoalFlow'
 import { useNavV3 } from '../../nav/CsatNav'
 import { goalFlowDataOf } from '../flow/flow-data'
 import { GoalHeroV2 } from './GoalHeroV2'
-import { nextStepOf } from '@/lib/csat/map/v5/next-step'
+import { nextStepOf, todayStepOf } from '@/lib/csat/map/v5/next-step'
 import s from './goal-evidence.module.css'
+
+const BASIS_SHORT = { kice3: '고3·수능', g2: '고2 학력평가', g1: '고1 학력평가' } as Record<string, string>
 
 export function GoalEvidencePathV2({view,goal,bank,sheets=[],onBook}:{view:GoalReachView;goal:GoalView|null;bank:BankView|null;sheets?:EvidenceSheet[];onBook:(cell:CellId)=>void}){
   // 메뉴 v3 에서는 대문(map.html)이 「길」 맨 위에 있다 — 3차의 GoalFlow 는 v3 가 꺼졌을 때만
@@ -35,6 +37,17 @@ export function GoalEvidencePathV2({view,goal,bank,sheets=[],onBook}:{view:GoalR
   const latest=m.matches?m.focusSheets.at(-1):null
   const previous=m.matches&&m.focusSheets.length>1?m.focusSheets.at(-2):null
   if(view.stage==='ready'&&view.reached.cellsMet&&view.reached.scoreMet===true)return <section className={s.board} data-testid="goal-evidence-path" data-route="reached"><GoalHeroV2 view={view} goal={goal} next={nextStepOf(view,bank?.week??null)}/><p>이번 자료에서 시험 등급과 도달 조건을 충족했어요. 채울 자리를 새로 늘리지 않고, 다음 시험의 응답지로 유지되는지 확인해요.</p>{m.missing.length>0&&<p data-testid="reached-left">남은 {m.missing.length}자리는 더 단단하게 — 길에 그대로 두어요.</p>}<a className={s.primary} href="#rec-h">다음 시험 응답지로 유지 확인</a></section>
+  const head=<header className={s.header}><div><p className={s.eyebrow}>내 목표로 이어지는 학습 경로</p><h2 id="evidence-path-h">{view.current.score===null?'시험 점수 확인 전':`${view.current.score}점 · ${view.current.grade??'등급 확인 전'}${view.current.grade===null?'':'등급'}`} <span aria-hidden="true">→</span> {goal?.targetGrade?`목표 ${goal.targetGrade}등급`:'목표를 정해요'}</h2></div><p>{goal?.targetDate?`목표일 ${goal.targetDate}`:'목표 기간을 입력해요'} · {BASIS_SHORT[view.basis]} · 시험 결과 {view.map.window.records}회</p></header>
+  // 길 탭 — 머리 한 줄 · 다음 한 걸음(자막 + 채운 단추 하나) · 길 · 목적지 표식(06 묶음 3 · 04 §4-2 (나)). 분석 3열 · 바닥 결정은 자리 카드와 점검 탭으로 옮겼다
+  if(ready&&m.matches){
+    const step=todayStepOf(view,bank?.week??null,m.road.firstCell,(c)=>{const pc=parseCell(c as CellId);return pc?taskOf(pc.task).name:c})
+    return <section className={s.board} data-testid="goal-evidence-path" data-route={m.route} data-layout="today" aria-labelledby="evidence-path-h">
+      {head}
+      <div className={s.todayStep} data-testid="today-step" data-key={step.key}><p>{step.says}</p><a className={s.primary} href={step.href} data-testid="today-step-go">{step.cta}</a></div>
+      {flow&&!navV3?<GoalFlow data={flow} evidenceOpen={why} onEvidence={()=>setWhy(v=>!v)} onOpenLesson={flow.book?()=>onBook(flow.cells[flow.first].id as CellId):undefined}/>:<GuideSceneV2 view={view} goal={goal} bank={bank} sheets={sheets} onBook={onBook} onSelect={setSelected}/>}
+      {m.road.gate.total?<p className={s.boundary} data-testid="evidence-destination">{goal?.targetGrade?`${goal.targetGrade}등급 `:''}도달 조건 · <span title="도달을 확인할 때 꼭 보는 자리예요" aria-label="도달을 확인할 때 꼭 보는 자리">◆</span> 자리 <span data-testid="evidence-gate">{m.road.gate.stable}/{m.road.gate.total}</span> · 시험 등급 {view.reached.scoreMet===true?'충족':'아직'}</p>:<p className={s.boundary} data-testid="evidence-gate-none">도달 조건은 목표 등급을 정하면 보여요.</p>}
+    </section>
+  }
   return <section className={s.board} data-testid="goal-evidence-path" data-route={m.route} aria-labelledby="evidence-path-h">
     <header className={s.header}><div><p className={s.eyebrow}>내 목표로 이어지는 학습 경로</p><h2 id="evidence-path-h">{view.current.score===null?'시험 점수 확인 전':`${view.current.score}점 · ${view.current.grade??'등급 확인 전'}${view.current.grade===null?'':'등급'}`} <span aria-hidden="true">→</span> {goal?.targetGrade?`목표 ${goal.targetGrade}등급`:'목표를 정해요'}</h2></div><p>{goal?.targetDate?`목표일 ${goal.targetDate}`:'목표 기간을 입력해요'}</p></header>
     {ready&&m.matches&&flow&&!navV3?<><GoalFlow data={flow} evidenceOpen={why} onEvidence={()=>setWhy(v=>!v)} onOpenLesson={flow.book?()=>onBook(flow.cells[flow.first].id as CellId):undefined}/>
