@@ -1,13 +1,15 @@
 // apps/web/src/app/(main)/guardian/page.tsx
-// 보호자 화면 뼈대(지시함 4막 N) — 기능 깃발 GUARDIAN_VIEW_ENABLED 가 'true' 가 아니면 404.
+// 보호자 화면 뼈대(지시함 4막 N) — 기능 깃발 GUARDIAN_VIEW_ENABLED 가 'true' 가 아니면 「아직 열리지 않음」 + 다음 걸음.
 // 연결 확인은 본인 세션(RLS guardian_links_select_party)으로, 자녀 프로필·활동은 확인된 자녀 id 로만 서비스 클라이언트 조회.
 // 아이마다 열람을 audit_logs 에 남긴다(log_audit RPC · 본인 세션). 동의 수집·연령 확인 흐름은 없다(법률 검토 전).
 
-import { notFound, redirect } from 'next/navigation'
+import Link from 'next/link'
+import { redirect } from 'next/navigation'
 
 import { ChildWeekCard } from '@/components/guardian/ChildWeekCard'
 import { logAudit, type AuditRpcClient } from '@/lib/admin/audit'
 import {
+  GUARDIAN_CLOSED_LINKS,
   activeChildIds,
   isGuardianViewEnabled,
   rungLabel,
@@ -22,8 +24,30 @@ import { createClient } from '@/lib/supabase/server'
 export const dynamic = 'force-dynamic'
 export const metadata = { title: '보호자 — Vocaflow', robots: { index: false } }
 
+function GuardianClosed() {
+  return (
+    <main className="mx-auto max-w-2xl px-4 py-8">
+      <h1 className="break-keep text-2xl font-semibold">보호자 보기는 아직 열리지 않았어요</h1>
+      <p className="mt-2 break-keep text-sm opacity-70">아이 기록을 보호자와 잇는 화면을 준비하고 있어요. 지금은 이쪽으로 갈 수 있어요.</p>
+      <ul className="mt-6 flex flex-wrap gap-3">
+        {GUARDIAN_CLOSED_LINKS.map((l) => (
+          <li key={l.href}>
+            <Link
+              href={l.href}
+              className="inline-flex min-h-[44px] items-center rounded-xl border border-[var(--bd)] px-4 text-sm font-semibold break-keep hover:bg-[var(--bg2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)] focus-visible:ring-offset-2"
+            >
+              {l.label}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </main>
+  )
+}
+
 export default async function GuardianPage() {
-  if (!isGuardianViewEnabled(process.env)) notFound()
+  // 깃발이 꺼져 있어도 404 막다른 길 대신 다음 걸음을 보인다(6막 결함 #1 · #2). 자녀 데이터는 읽지 않는다.
+  if (!isGuardianViewEnabled(process.env)) return <GuardianClosed />
 
   const supabase = await createClient()
   const { data: auth } = await supabase.auth.getUser()

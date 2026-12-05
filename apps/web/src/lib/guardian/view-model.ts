@@ -71,3 +71,12 @@ export function rungLabel(level: number | null | undefined, diagnosedAt: string 
   if (level == null || !diagnosedAt) return '진단 전'
   return `V${level}`
 }
+
+/**
+ * 깃발이 꺼진 동안 /guardian 이 보여 줄 다음 걸음 — 404 막다른 길 대신(6막 결함 #1 · #2).
+ * 둘 다 지금 열려 있는 라우트다: 내 기록(대시보드) · 학급 화면(교사).
+ */
+export const GUARDIAN_CLOSED_LINKS: readonly { href: string; label: string }[] = [
+  { href: '/dashboard', label: '내 기록 보기' },
+  { href: '/teacher', label: '학급 화면(교사)' },
+]

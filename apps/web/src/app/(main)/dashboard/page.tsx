@@ -38,7 +38,7 @@ import { ChartNoAxesCombined, History, Hourglass, PanelsTopLeft, Signpost, type 
 import { Screen } from '@/components/ui/ios'
 import { ActivityTrace } from '@/components/dashboard/ActivityTrace'
 import { DurabilityLadder } from '@/components/dashboard/DurabilityLadder'
-import { LexicalReach } from '@/components/dashboard/LexicalReach'
+import { LexicalReach, hasLexicalReach } from '@/components/dashboard/LexicalReach'
 import { ManageSection } from '@/components/dashboard/ManageSection'
 import { RecentActivity } from '@/components/dashboard/RecentActivity'
 import { RescuedWords } from '@/components/dashboard/RescuedWords'
@@ -191,8 +191,8 @@ export default async function DashboardPage() {
           </div>
         )}
 
-        {/* 5. 어휘의 무게중심 — 순위를 아는 단어가 없으면 스스로 사라진다 */}
-        {horizon && (
+        {/* 5. 어휘의 무게중심 — 순위를 아는 단어가 없으면 제목까지 같이 사라진다 */}
+        {horizon && hasLexicalReach(horizon.reach) && (
           <div className="dashboard-reference__reach">
             <SectionTitle icon={ChartNoAxesCombined}>어휘의 무게중심</SectionTitle>
             <LexicalReach reach={horizon.reach} />

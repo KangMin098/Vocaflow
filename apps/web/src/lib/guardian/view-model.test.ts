@@ -1,7 +1,7 @@
 // apps/web/src/lib/guardian/view-model.test.ts
 import { describe, expect, it } from 'vitest'
 
-import { activeChildIds, isGuardianViewEnabled, rungLabel, summarizeWeek, weekRange } from './view-model'
+import { GUARDIAN_CLOSED_LINKS, activeChildIds, isGuardianViewEnabled, rungLabel, summarizeWeek, weekRange } from './view-model'
 
 describe('isGuardianViewEnabled', () => {
   it('기본 꺼짐 · 정확히 true 만 켜짐', () => {
@@ -60,5 +60,12 @@ describe('rungLabel', () => {
     expect(rungLabel(3, null)).toBe('진단 전')
     expect(rungLabel(null, '2026-12-01')).toBe('진단 전')
     expect(rungLabel(0, '2026-12-01')).toBe('V0')
+  })
+})
+
+describe('GUARDIAN_CLOSED_LINKS — 깃발 꺼짐에도 막다른 길 없음', () => {
+  it('열린 라우트로만 이어진다', () => {
+    expect(GUARDIAN_CLOSED_LINKS.map((l) => l.href)).toEqual(['/dashboard', '/teacher'])
+    for (const l of GUARDIAN_CLOSED_LINKS) expect(l.label.length).toBeGreaterThan(0)
   })
 })

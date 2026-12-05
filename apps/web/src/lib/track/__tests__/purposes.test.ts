@@ -5,6 +5,7 @@ import {
   PURPOSES,
   PURPOSE_DEFS,
   countState,
+  initialPurpose,
   isPurpose,
   purposeReady,
   setMatches,
@@ -84,5 +85,25 @@ describe('정의', () => {
     }
     expect(isPurpose('work')).toBe(true)
     expect(isPurpose('nope')).toBe(false)
+  })
+})
+
+describe('initialPurpose — 고르기 전 빈 화면 없음(6막 #8)', () => {
+  const ps = [
+    { id: 'exam' as const, ready: false },
+    { id: 'work' as const, ready: true },
+    { id: 'travel' as const, ready: true },
+    { id: 'books' as const, ready: true },
+  ]
+  it('주소의 목적이 맞으면 그것', () => {
+    expect(initialPurpose(ps, 'travel')).toBe('travel')
+  })
+  it('없거나 틀리면 열린 첫 목적', () => {
+    expect(initialPurpose(ps)).toBe('work')
+    expect(initialPurpose(ps, 'nope')).toBe('work')
+  })
+  it('열린 목적이 없으면 첫 목적 · 목록이 비면 null', () => {
+    expect(initialPurpose(ps.map((p) => ({ ...p, ready: false })))).toBe('exam')
+    expect(initialPurpose([])).toBeNull()
   })
 })

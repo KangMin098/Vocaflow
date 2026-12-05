@@ -10,7 +10,7 @@ import Link from 'next/link'
 import { useEffect, useState } from 'react'
 
 import { track } from '@/lib/analytics/client'
-import { PURPOSE_DEFS, type CountState, type Purpose } from '@/lib/track/purposes'
+import { PURPOSE_DEFS, initialPurpose, type CountState, type Purpose } from '@/lib/track/purposes'
 
 export interface PickerPurpose {
   id: Purpose
@@ -30,8 +30,20 @@ function shelfText(s: CountState, unit: string): string {
 
 const UNIT: Record<Purpose, string> = { exam: '문항', work: '편', travel: '편', books: '권' }
 
-export function TrackPicker({ purposes, signedIn, rungNote }: { purposes: PickerPurpose[]; signedIn: boolean; rungNote: string }) {
-  const [chosen, setChosen] = useState<Purpose | null>(null)
+export function TrackPicker({
+  purposes,
+  signedIn,
+  rungNote,
+  requested,
+}: {
+  purposes: PickerPurpose[]
+  signedIn: boolean
+  rungNote: string
+  /** 주소의 ?purpose= — 맞지 않으면 열린 첫 목적을 펼친다 */
+  requested?: string
+}) {
+  // 고르기 전 빈 화면을 두지 않는다 — 처음부터 한 목적을 펼쳐 둔다(6막 결함 #8).
+  const [chosen, setChosen] = useState<Purpose | null>(() => initialPurpose(purposes, requested))
   const current = purposes.find((p) => p.id === chosen) ?? null
 
   useEffect(() => {

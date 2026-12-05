@@ -11,13 +11,14 @@ import { loadTrack } from '@/lib/track/load'
 export const metadata: Metadata = { title: '목적 트랙' }
 export const dynamic = 'force-dynamic'
 
-export default async function Page() {
+export default async function Page({ searchParams }: { searchParams?: { purpose?: string | string[] } }) {
   const data = await loadTrack()
+  const requested = typeof searchParams?.purpose === 'string' ? searchParams.purpose : undefined
   const rungNote = data.rungDiagnosed ? `내 칸 V${data.rung}까지` : `V${data.rung}까지 · 단계 점검 전`
   return (
     <div className="mx-auto w-full max-w-3xl px-4 py-8 sm:py-12">
       <h1 className="mb-6 text-2xl font-semibold text-[var(--t1)] break-keep">무엇을 위해 읽나요</h1>
-      <TrackPicker purposes={data.purposes} signedIn={data.signedIn} rungNote={rungNote} />
+      <TrackPicker purposes={data.purposes} signedIn={data.signedIn} rungNote={rungNote} requested={requested} />
     </div>
   )
 }

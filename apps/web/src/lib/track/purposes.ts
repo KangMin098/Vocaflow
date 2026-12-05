@@ -120,3 +120,15 @@ export function purposeReady(shelf: CountState, setCount: number): boolean {
 export function isPurpose(v: unknown): v is Purpose {
   return typeof v === 'string' && (PURPOSES as readonly string[]).includes(v)
 }
+
+/**
+ * 처음 펼칠 목적 — 고르기 전 빈 화면을 두지 않는다(6막 결함 #8).
+ * 주소의 ?purpose= 가 맞으면 그것, 아니면 열린(ready) 첫 목적, 하나도 없으면 첫 목적.
+ */
+export function initialPurpose(
+  purposes: readonly { id: Purpose; ready: boolean }[],
+  requested?: unknown,
+): Purpose | null {
+  if (isPurpose(requested) && purposes.some((p) => p.id === requested)) return requested
+  return (purposes.find((p) => p.ready) ?? purposes[0])?.id ?? null
+}

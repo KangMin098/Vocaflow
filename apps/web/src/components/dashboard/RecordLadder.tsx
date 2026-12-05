@@ -20,9 +20,11 @@ const STATE_KO: Record<RungState, string> = {
   ahead: '아직',
 }
 
-function shortDate(d: string): string {
+// 「12.5」 는 소수(점수·12.5칸)로 읽혔다(6막 round1 #7) — 날짜임이 보이게 「12/5」로 쓰고,
+// 날짜가 하나라도 찍히면 막대 아래에 「막대 위 날짜 = 그 칸에 닿은 날」 범례를 둔다.
+export function shortDate(d: string): string {
   const [, m, day] = d.split('-')
-  return `${Number(m)}.${Number(day)}`
+  return `${Number(m)}/${Number(day)}`
 }
 
 export function RecordLadder({ data }: { data: RecordLadderData }) {
@@ -49,6 +51,11 @@ export function RecordLadder({ data }: { data: RecordLadderData }) {
           </li>
         ))}
       </ol>
+      {data.rungs.some((r) => r.reachedOn) && (
+        <p data-testid="record-ladder-date-legend" className="break-keep font-body text-[12px] text-[var(--t3)]">
+          막대 위 날짜는 그 칸에 닿은 날이에요.
+        </p>
+      )}
       {data.level === null && (
         <p className="break-keep font-body text-[13px] text-[var(--t2)]">진단하면 내 칸이 사다리에 찍혀요.</p>
       )}
