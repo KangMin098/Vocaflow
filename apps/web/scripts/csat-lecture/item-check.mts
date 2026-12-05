@@ -330,10 +330,45 @@ for (const [id, it] of Object.entries(file.items)) {
       if (BUNDLE_LEFTOVER.test(all)) p.push(`${label} 묶음 잔재 낱말(${all.match(BUNDLE_LEFTOVER)![0]})`)
     }
     p.push(...innerRepeats(it))
+    // 6e sentence:k 조각의 영어 인용은 그 k 문장 안에 있어야 한다(3차 심사: 2026#19 인용이 옆 문장에 있었다)
+    // 6f 오답 조각이 강조하는 문장 k 는 그 오답의 lureSpots 안이어야 한다(3차 심사: 2015#34)
+    const fragsK: [string, Frag, string | null][] = [
+      ['open', it.lecture.open, null],
+      ['transform', it.lecture.transform, null],
+      ...Object.entries(it.lecture.lures).flatMap(([n, l]) => [[`lure ${n} long`, l.long, n], [`lure ${n} short`, l.short, n]] as [string, Frag, string | null][]),
+    ]
+    for (const [label, f, n] of fragsK)
+      for (const c of f.cues) {
+        const m = /^sentence:(\d+)$/.exec(c.t)
+        if (!m) continue
+        const k = Number(m[1])
+        const sk = normEn(src.sentences.find((s) => s.k === k)?.text ?? '')
+        const qs: string[] = []
+        for (const x of c.s) {
+          if (typeof x !== 'string') {
+            if ('en' in x) qs.push(x.en)
+            continue
+          }
+          for (const mm of x.matchAll(/[«「]([^»」]*)[»」]/g)) if (isEn(mm[1])) qs.push(mm[1])
+        }
+        for (const q of qs)
+          for (const part of q.split(/…|\.\.\./).map((s) => s.trim()).filter((s) => words(s).length))
+            if (!sk.includes(normEn(part)) && !normEn(choiceTexts(src.choices).join(' ')).includes(normEn(part))) p.push(`${label} sentence:${k} 조각의 인용 「${part.slice(0, 30)}」 이 그 문장에 없다`)
+        if (n && it.note.lureSpots?.[n] && !it.note.lureSpots[n].includes(k)) p.push(`${label} 강조 문장 ${k} 가 오답 ${n} 의 lureSpots(${it.note.lureSpots[n].join(',')}) 밖`)
+      }
     // case_line · lureHow 도 서수 금지
     for (const s of [it.case_line?.cue ?? '', ...Object.values(it.note.lureHow ?? {})]) for (const re of ORDINAL) if (re.test(s)) p.push('case_line · lureHow 가 서수로 위치를 말한다')
     if (!stringsOf(it.lecture.open).join(' ').includes('여러분')) p.push('여는 말에 「여러분」 없음(WRITER)')
   }
+  // 6g 묶음 잔재는 문항 객체의 모든 문자열에서 본다(3차 심사: pauses 의 prompt 「앞 문항에서…」가 빠져나갔다)
+  const walk = (v: unknown, at: string): void => {
+    if (typeof v === 'string') {
+      const m = v.match(BUNDLE_LEFTOVER)
+      if (m && !p.some((x) => x.includes('묶음 잔재'))) p.push(`${at} 묶음 잔재 낱말(${m[0]})`)
+    } else if (Array.isArray(v)) v.forEach((x, i) => walk(x, `${at}[${i}]`))
+    else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) walk(x, at ? `${at}.${k}` : k)
+  }
+  walk(it, '')
   report[id] = p
 }
 
@@ -341,4 +376,19 @@ const ids = Object.keys(report)
 const ok = ids.filter((id) => !report[id].length)
 console.log(`${file.exam}: 통과 ${ok.length}/${ids.length}`)
 for (const id of ids) if (report[id].length) console.log(` · ${id}: ${report[id].join(' / ')}`)
+// 경고(탈락 아님): 짧은 결론 문장(공백 · 문장부호 제외 REPEAT_MIN 자 미만)이 여러 문항에 똑같이 나온다 — 문항 근거로 바꿀 후보(3차 심사: 「지문 밖 상식이에요」)
+const shortCount = new Map<string, { s: string; ids: Set<string> }>()
+for (const [id, it] of Object.entries(file.items)) {
+  if (!it.lecture) continue
+  const frags = [it.lecture.open, it.lecture.transform, ...Object.values(it.lecture.lures).flatMap((l) => [l.long, l.short])]
+  for (const s of frags.flatMap(sentencesOf)) {
+    const k = repeatKey(s)
+    const n = [...k].length
+    if (isEn(s) || LINES.has(k) || STYLE_DEVICE.test(s) || n < 4 || n >= REPEAT_MIN) continue
+    const e = shortCount.get(k) ?? { s, ids: new Set<string>() }
+    e.ids.add(id)
+    shortCount.set(k, e)
+  }
+}
+for (const { s, ids: at } of shortCount.values()) if (at.size >= 2) console.log(` ! 경고 짧은 결론 문장 ${at.size}문항: 「${s}」 (${[...at].join(', ')})`)
 process.exitCode = ok.length === ids.length ? 0 : 1
