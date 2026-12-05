@@ -1,0 +1,15 @@
+{
+  "reviewed_sha": "7ae0a403720aa19cfac2bca08eb531828db03421",
+  "sampled": ["2025#19", "2025#29", "2025#34", "2025#37", "2025#39", "2025#44"],
+  "scores": { "2025#19": 17, "2025#29": 17, "2025#34": 10, "2025#37": 17, "2025#39": 16, "2025#44": 17 },
+  "mean": 15.67,
+  "min": 10,
+  "causes": {
+    "lure_trap_name_ending": "none — all 98 long/short lure endings close on passage content; trap names sit mid-cue as in 2024#32",
+    "yeoreobun_frame": "none dominant — ~28 uses, each phrased differently (most repeated tail '~거든, 여러분.' x2)",
+    "open_leak": "answer direction given in open pauses before reading: 2025#34 (accept '무언가를 만들어 낸다' = blank core verb, answer 5 facilitate/establish), 2025#32 (accept '통제의 반대쪽' = liberation, answer 2 frees), 2025#40 (accept '늘 그렇진 않다고 반박한다' = summary (B) direction). Borderline: 2025#30 pause states '경쟁이 노력을 줄인다', which directly flags 4 stronger. Bars (2026#18, 2024#21, 2024#32) only ask method/role in open pauses.",
+    "fact_check": "sampled items match input.json (29 subject patients→know; 34 s2/s6 True-concession; 37 intro-result-question; 44 he=Sean s15)"
+  },
+  "pass": false,
+  "problems": "Open leak (answer direction in open pick-option pause) in 2025#34, 2025#32, 2025#40 (borderline 2025#30); rewrite those pauses as method/role questions like the bars. 2025#34 scored 10 so mean 15.67 < 16 and min 10 < 14. No ① or ② problems."
+}
