@@ -103,6 +103,24 @@ POST `{ id, action: "revalidate" }`: 원문을 보존하고 한 행의 판정 �
 | `/settings` | `(main)/settings/page.tsx` | 계정·테마·TTS·알림 |
 | `/sitemap` | `(main)/sitemap/page.tsx` | **전체 보기** — 학습자 화면 전체 지도. 목록은 `sidebar-config` 의 `META_ITEMS`·`NAV_GROUPS`·`ASIDE_GROUP`·`FOOTER_ITEMS` 를 그대로 읽는다(사본 금지). WCAG 2.2 §2.4.5 Multiple Ways(AA) 의 두 번째 길 — 계측 2026-09-01 에 학습자 52 측정 중 43 이 내비 외 경로가 없었다. 메타 라우트 `sitemap.ts`(→ `/sitemap.xml`) 와는 다른 라우트다 |
 
+### 학습자 셸 — 구간별 다섯 칸 (2026-12-05 · segment-design ⑤)
+
+상단 막대(`AppHeader`)와 하단 탭(`MobileTabBar`)이 같은 칸을 쓴다 — 정본 `components/layout/sidebar-config.ts` 의 `learnerSlots(band)` · 항목별 보이는 구간 `NavItem.stages`, 배치는 `top-nav-data.ts` 의 `learnerNav(band)`. 구간은 `user_profiles.audience_band`(`lib/learner/shell-band-query.ts`).
+
+- 학교급 이상: 오늘(`/hub`) · 과정 ▾ · 서재 ▾(서가 · 내 책장 · 만화) · 연습 ▾(흐름 번호 ②~⑤ 는 이 패널 안에만) · 기록 ▾(`/dashboard` · 단계 점검 `/diagnostic` · 계획 · 리포트 · 내 지도 `/curriculum`) + 오른쪽 「보호자·교사 ↗」(`/teacher`) · 내 계정 ▾(설정 · 전체 보기).
+- 미취학: 오늘 · 소리 놀이(`/play`) · 그림책(`/library/books`) 세 칸.
+- 구간 없음: 과정 자리에 「커리큘럼」(`/curriculum` — 화면은 별도 작업).
+- 둘째 줄은 12칸 사다리 띠(`LadderRibbon` · 이전 `CompassRibbon` 자리): 구간 범위(미취학 V0~V2 · 초등 V1~V6 · 중등 V2~V7 · 고등 V3~V8 · 일반 전 칸) · 내 칸 점 · 「구간 · V칸 · 할 수 있는 것」 한 줄 → `/curriculum`. 진단 전에는 「내 위치 찾기」 → `/diagnostic`.
+
+| 경로 | 파일 | 비고 |
+|---|---|---|
+| `/play` | `(main)/play/page.tsx` + `components/learner/CourseComing.tsx` | 미취학 과정 「소리 놀이」 — **준비 중** 안내(도착점 한 줄 · 지금 쓸 수 있는 화면 · 다음 구간). 로그인 필요(`/play` 보호 접두사). 아케이드 `/play/<slug>`(`(app)` 그룹)과 다른 라우트 |
+| `/phonics` | `(main)/phonics/page.tsx` | 초등 과정 「파닉스」 — 준비 중 안내 |
+| `/reading-lab` | `(main)/reading-lab/page.tsx` | 중등 과정 「구문독해」 — 준비 중 안내 |
+| `/track` | `(main)/track/page.tsx` | 일반 과정 「목적 트랙」 — 준비 중 안내 |
+
+고등 과정은 기존 Cast(`/csat`)다. 방문자 막대(`SiteHeader`)는 커리큘럼 · [미취학 · 초등 · 중등 · 고등 · 일반](`/for/preschool` · `/for/elementary` · `/for/middle` · `/for/high` · `/for/adult`) · 서재 ▾ · 요금 + 로그인 · 시작하기이고, 1024px 아래에서는 구간 띠만 막대에 남는다(`/curriculum` · `/for/*` 화면은 별도 작업).
+
 ### 스크립트 (TextViewer · L1 Acquire / L2 Comprehend)
 
 | 경로 | 파일 | 비고 |

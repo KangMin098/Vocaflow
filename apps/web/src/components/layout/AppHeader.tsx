@@ -11,7 +11,8 @@
 //
 // ── v08.7 — 「더 보기」를 없앴다 ─────────────────────────────────────────
 // 체계·근거는 `top-nav-data.ts` 머리 주석. 여기서는 **모양**만 맡는다:
-//   · 막대 = 로고 · 가운데 알약 다섯(Today · Library ▾ · Practice ▾ · CSAT · Growth ▾) · 오른쪽 Class
+//   · 막대 = 로고 · 가운데 다섯 칸(오늘 · 과정 ▾ · 서재 ▾ · 연습 ▾ · 기록 ▾ — 미취학은 세 링크)
+//            · 오른쪽 「보호자·교사 ↗」 · 내 계정 ▾(설정 · 전체 보기) · 검색. 칸 구성은 구간(`band`)이 정한다.
 //   · 패널 = 옅은 면 **한 장**(메뉴마다 색이 다르다) 안에 2~3열, 열 사이 얇은 세로선,
 //            첫 열은 큰 블록(제목 + 한 줄 + 그림), 나머지는 선 아이콘 목록(행 사이 얇은 가로선),
 //            맨 아래 텍스트 링크 줄(참조 Resources 의 Events · Podcast … 자리).
@@ -34,18 +35,18 @@ import { ArrowRight, ArrowUpRight, ChevronDown, type LucideIcon } from 'lucide-r
 import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname, useSearchParams } from 'next/navigation'
-import { useCallback, useEffect, useId, useRef, useState } from 'react'
+import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react'
 
 import { LogoMark } from '@/components/marketing/site/LogoMark'
 import { SearchButton } from '@/components/marketing/site/SearchDialog'
 import { isFullScreenRoute } from '@/lib/layout/full-screen-routes'
+import type { AudienceBand } from '@/lib/learner/audience'
 
 import { pickCurrent } from './nav-match'
 import {
-  BAR_ENTRIES,
-  CLASS_ENTRY,
-  TOP_ENTRIES,
   allEntryItems,
+  learnerNav,
+  navEntries,
   type MenuPanel,
   type PanelFeature,
   type PanelRow,
@@ -61,7 +62,12 @@ const EYEBROW = 'font-mono text-[11px] font-[700] uppercase tracking-[0.07em] te
 /** 면 위의 얇은 선 — 열 사이 세로선 · 행 사이 가로선(참조는 면 글자색의 아주 옅은 값) */
 const HAIRLINE = 'color-mix(in srgb, var(--t1) 14%, transparent)'
 
-export function AppHeader() {
+export interface AppHeaderProps {
+  /** 학습자 구간 — 없으면(미입장·비로그인) 과정 자리가 「커리큘럼」이다 */
+  band?: AudienceBand | null
+}
+
+export function AppHeader({ band = null }: AppHeaderProps) {
   const pathname = usePathname() ?? ''
   // `/text?view=` 자식의 활성 판정용 — (main) 세그먼트는 레이아웃이 쿠키를 읽어 전부 동적이라
   // 정적 프리렌더 Suspense 요건에 걸리지 않는다.
@@ -70,6 +76,8 @@ export function AppHeader() {
   const root = useRef<HTMLElement>(null)
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
   const baseId = useId()
+  const nav = useMemo(() => learnerNav(band), [band])
+  const entries = useMemo(() => navEntries(nav), [nav])
 
   const close = useCallback(() => setOpen(null), [])
 
@@ -121,9 +129,10 @@ export function AppHeader() {
   }
 
   /** 현재 위치를 말할 주소 — 막대·패널을 통틀어 하나만 고른다. */
-  const current = pickCurrent(pathname, allEntryItems(), searchParams)
+  const current = pickCurrent(pathname, allEntryItems(entries), searchParams)
   /** 그 주소를 품은 막대 칸(메뉴 포함) */
-  const hereKey = entryHolding(current)
+  const hereKey = entryHolding(entries, current)
+  const role = nav.role
 
   return (
     <header
@@ -145,12 +154,12 @@ export function AppHeader() {
           <span className="font-display text-[22px] font-[500] tracking-[-0.02em] text-[var(--ju)]">vocaflow</span>
         </Link>
 
-        {/* 글자 메뉴 다섯 — 참조 Product ▾ · Solutions ▾ · Customers … 자리. 순서가 곧 화면의 순서다. */}
+        {/* 글자 메뉴 — 오늘 · 과정 · 서재 · 연습 · 기록(미취학은 셋). 순서가 곧 화면의 순서다. */}
         <nav
           aria-label="주요 화면 메뉴"
           className="flex min-w-0 flex-1 items-center gap-1"
         >
-          {BAR_ENTRIES.map((e) => (
+          {nav.bar.map((e) => (
             <BarEntry
               key={e.key}
               entry={e}
@@ -169,18 +178,27 @@ export function AppHeader() {
             가운데 다섯에 끼우지 않는다. */}
         <div className="flex shrink-0 items-center justify-end gap-3">
           <Link
-            href={CLASS_ENTRY.kind === 'link' ? CLASS_ENTRY.item.href : '/teacher'}
-            aria-current={
-              CLASS_ENTRY.kind === 'link' && current === CLASS_ENTRY.item.href ? 'page' : undefined
-            }
-            aria-label={CLASS_ENTRY.kind === 'link' ? CLASS_ENTRY.item.ariaLabel : undefined}
+            href={role.kind === 'link' ? role.item.href : '/teacher'}
+            aria-current={role.kind === 'link' && current === role.item.href ? 'page' : undefined}
+            aria-label={role.kind === 'link' ? role.item.ariaLabel : undefined}
             onMouseEnter={close}
             /* 참조 「BOOK A DEMO」 — 진한 보라 채움 · 모노 대문자 · 넓은 자간 */
-            className={`inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-full bg-[var(--p)] px-5 font-mono text-[13px] font-[700] uppercase tracking-[0.08em] text-[var(--on-p)] transition-colors duration-[var(--dur-quick)] hover:bg-[var(--ju)] ${FOCUS}`}
+            className={`inline-flex min-h-[44px] shrink-0 items-center gap-1.5 break-keep rounded-full bg-[var(--p)] px-5 font-display text-[13.5px] font-[700] text-[var(--on-p)] transition-colors duration-[var(--dur-quick)] hover:bg-[var(--ju)] ${FOCUS}`}
           >
-            {CLASS_ENTRY.label}
+            {role.label}
             <ArrowUpRight size={14} aria-hidden className="shrink-0" />
           </Link>
+          {/* 프로필 메뉴 — 설정 · 전체 보기. 막대 칸이 아니라 계정의 일이다. */}
+          <BarEntry
+            entry={nav.profile}
+            current={current}
+            hereKey={hereKey}
+            open={open}
+            baseId={baseId}
+            onOpen={hoverOpen}
+            onToggle={setOpen}
+            onNavigate={close}
+          />
           {/* 전역 검색 — 참조 헤더 맨 오른쪽 「Open search」 원(tines-ref-recheck 2026-10-18).
               공개 화면과 같은 부품·같은 API(`/api/search`)를 쓴다. 세션 화면은 이 헤더가 통째로
               빠지므로(위 isFullScreenRoute) Ctrl/⌘+K 가 학습 중 단축키를 가로채지 않는다. */}
@@ -190,7 +208,7 @@ export function AppHeader() {
 
       {/* 메가메뉴 — 막대 바로 아래, 화면 위로 뜬다. 닫혀 있어도 DOM 에 남는다(`hidden`):
           링크가 사라지지 않아야 스크린리더가 목록을 잃지 않고, 회귀 테스트도 주소를 셀 수 있다. */}
-      {TOP_ENTRIES.filter((e) => e.kind === 'menu').map((e) =>
+      {entries.filter((e) => e.kind === 'menu').map((e) =>
         e.kind === 'menu' ? (
           <div
             key={e.key}
@@ -215,9 +233,9 @@ export function AppHeader() {
 }
 
 /** 지금 위치를 품은 막대 칸의 key — 메뉴 칸은 **자기 패널 안의 주소까지** 자기 것으로 센다. */
-function entryHolding(current: string | null): string | null {
+function entryHolding(entries: readonly TopEntry[], current: string | null): string | null {
   if (!current) return null
-  for (const e of TOP_ENTRIES) {
+  for (const e of entries) {
     if (e.kind === 'link') {
       if (e.item.href === current) return e.key
       continue
@@ -315,7 +333,9 @@ function Panel({
   return (
     <div
       data-learner-megamenu={menuKey}
-      className={`${panel.tone} mx-auto w-full max-w-[1040px] rounded-[22px] p-5 motion-safe:animate-[vf-dropdown-in_var(--dur-slow)_var(--ease-out-quint)_both]`}
+      className={`${panel.tone} ${
+        menuKey === 'profile' ? 'ml-auto max-w-[320px]' : 'mx-auto max-w-[1040px]'
+      } w-full rounded-[22px] p-5 motion-safe:animate-[vf-dropdown-in_var(--dur-slow)_var(--ease-out-quint)_both]`}
     >
       {/* 참조에는 패널 제목 줄이 없다 — 왼쪽 위 눈썹이 그 일을 한다. 우리도 머리를 따로 두지 않고
           **첫 열의 눈썹 아래**에 그 구역이 하는 일 한 줄을 붙인다(아래 `says`). */}

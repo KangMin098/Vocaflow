@@ -1,6 +1,7 @@
 // apps/web/src/components/layout/MobileTabBar.tsx
 //
-// 모바일 전역 내비 — 최상위 4 표면 하단 탭.
+// 모바일 전역 내비 — 하단 탭. 2026-12-05 부터 데스크톱 막대와 **같은 다섯 칸**
+// (오늘 · 과정 · 서재 · 연습 · 기록, 미취학은 오늘 · 소리 놀이 · 그림책 셋)을 `learnerSlots` 에서 읽는다.
 //
 // 왜 이것이 먼저인가 (docs/VOCAB_FRAMEWORK_PROPOSAL.md §4):
 //   실측 **모바일 전역 내비 링크 0개**. 사이드바가 `hidden md:flex` 라 좁은 화면에서는
@@ -12,30 +13,19 @@
 // 표면이 흡수할 대상(`SURFACES[].absorbs`)은 아직 각자 라우트에 있고, 여기서는 진입점만 준다.
 //
 // 목록을 자체로 갖지 않는다: 탭이 자기 배열을 들면 그게 **10번째 내비 표면**이 되고,
-// 표면이 바뀔 때 갈라진다. `SURFACE_ORDER` + `SURFACES[].href` 가 단일 출처다.
+// 표면이 바뀔 때 갈라진다. `sidebar-config.ts` 의 `learnerSlots(band)` 가 단일 출처다.
 
 'use client'
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { BarChart3, BookOpen, Home, Layers, type LucideIcon } from 'lucide-react'
 
-import { SURFACES, SURFACE_ORDER, type SurfaceId } from '@/lib/framework/axes'
+import { learnerSlots } from '@/components/layout/sidebar-config'
 import { isFullScreenRoute } from '@/lib/layout/full-screen-routes'
+import type { AudienceBand } from '@/lib/learner/audience'
 import type { TodayStatus } from '@/lib/learner/today-status'
 
-/** 표면 → 아이콘. 이름·경로는 레지스트리가 갖고, 그림만 여기서 고른다. */
-const ICON: Record<SurfaceId, LucideIcon> = {
-  today: Home,
-  library: BookOpen,
-  vault: Layers,
-  growth: BarChart3,
-}
-
-// 라벨은 `SURFACES[].name`(축 레지스트리)를 그대로 쓴다 — 별도 목록을 두지 않는다.
-//   v06.141 이전에는 여기에 한국어 라벨('오늘'·'서재'·'내 단어'·'성장')을 따로 들고 있었다.
-//   그래서 데스크톱 사이드바는 Today/Growth 인데 모바일 하단 탭은 오늘/성장이라,
-//   같은 표면이 기기에 따라 다른 이름으로 불렸다. 이 파일이 목록을 갖지 않는 이유와 같은 이유다.
+// 이름·주소·아이콘은 `learnerSlots` 가 갖는다 — 데스크톱 막대와 같은 칸이 같은 이름으로 불린다.
 
 /**
  * 현재 경로가 그 표면에 속하는가.
@@ -54,10 +44,13 @@ function isActive(pathname: string, surface: { href: string; owns?: string[] }):
 export interface MobileTabBarProps {
   /** 오늘 진행 — 실(thread)과 Today 점의 근거. 비로그인이면 null */
   status?: TodayStatus | null
+  /** 학습자 구간 — 칸 구성을 정한다(없으면 과정 자리가 「커리큘럼」) */
+  band?: AudienceBand | null
 }
 
-export function MobileTabBar({ status = null }: MobileTabBarProps) {
+export function MobileTabBar({ status = null, band = null }: MobileTabBarProps) {
   const pathname = usePathname()
+  const slots = learnerSlots(band)
 
   // 학습 세션은 셸을 걷어낸다 — 작업기억 보호(§학습원칙6). 사이드바·StatusRibbon 과 같은 판정.
   if (isFullScreenRoute(pathname)) return null
@@ -95,9 +88,9 @@ export function MobileTabBar({ status = null }: MobileTabBarProps) {
           />
         )}
         <ul className="flex items-stretch gap-1">
-          {SURFACE_ORDER.map((id) => {
-            const surface = SURFACES[id]
-            const Icon = ICON[id]
+          {slots.map((surface) => {
+            const id = surface.key
+            const Icon = surface.icon
             const active = isActive(pathname ?? '', surface)
             return (
               <li key={id} className="flex-1">
@@ -107,11 +100,11 @@ export function MobileTabBar({ status = null }: MobileTabBarProps) {
                   // 점은 aria-hidden 이라, 남은 개수는 이름으로 전한다(색·점만으로 알리지 않는다).
                   aria-label={
                     id === 'today' && hasRemaining
-                      ? `${surface.name} — ${total - (status?.done ?? 0)}개 남음`
+                      ? `${surface.label} — ${total - (status?.done ?? 0)}개 남음`
                       : undefined
                   }
                   // 44px 하한은 프로젝트 절대 규칙 — h-14(56px)로 여유를 둔다.
-                  className={`flex h-14 flex-col items-center justify-center gap-1 rounded-[24px] transition-colors duration-[var(--dur-normal)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ju)] focus-visible:ring-inset ${
+                  className={`flex h-14 flex-col break-keep items-center justify-center gap-1 rounded-[24px] transition-colors duration-[var(--dur-normal)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ju)] focus-visible:ring-inset ${
                     active ? 'bg-[var(--bg)] text-[var(--ju-ink)]' : 'text-[var(--t2)]'
                   }`}
                 >
@@ -128,7 +121,7 @@ export function MobileTabBar({ status = null }: MobileTabBarProps) {
                   <span
                     className={`font-body text-[11px] leading-none ${active ? 'font-[700]' : 'font-[500]'}`}
                   >
-                    {surface.name}
+                    {surface.label}
                   </span>
                 </Link>
               </li>
