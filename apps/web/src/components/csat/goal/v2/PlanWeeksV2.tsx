@@ -24,13 +24,19 @@ const cellName = (cell: CellId) => { const p = parseCell(cell)!; return `${taskO
 const btnMain = 'inline-flex min-h-[44px] items-center rounded-md bg-[var(--t1)] px-4 font-semibold text-[var(--bg)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--p)] disabled:opacity-50'
 const btn = 'inline-flex min-h-[44px] items-center rounded-md border border-[var(--bd)] px-3 text-[var(--t1)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)] disabled:opacity-50'
 
+const MARKS_UNKNOWN = /^찍음 표시를 받지 않은 기록/
+
 /** 까닭 한 줄 — 그 칸 안내의 첫 사실, 없으면 누적 안내 */
 export function reasonOf(view: GoalReachView, cell: CellId, offer?: CellOffer, lesson?: LessonRow): string {
   const training = offer ? insertBookReason(offer,lesson) : null
   if (training) return training
   const g = view.guidance.find((x) => x.cell === cell)
   if (!g) return `${plain('필요 칸')}라서 계획에 넣었어요.`
-  return plainText(g.lacking || g.facts.length === 0 ? `아직 판단할 자료가 부족해요 — ${g.accumulate}` : g.facts[0])
+  // 「찍음 표시를 받지 않은 기록」 사실은 칸마다 같은 말이라 카드마다 되풀이됐다 — 기록 탭 한 곳(record-marks-unknown)에 둔다. 사실 자체는 그대로(guidance 불변)
+  const facts = g.facts.filter((f) => !MARKS_UNKNOWN.test(f))
+  if (g.lacking) return plainText(`아직 판단할 자료가 부족해요 — ${g.accumulate}`)
+  // 그 사실 하나뿐이었으면 자료가 부족하다고 하지 않는다 — 지금 수만
+  return plainText(facts[0] ?? g.accumulate)
 }
 
 /** 카드에서 교재를 넣을 때 저장할 계획 — 지금 열린 줄 그대로 + 그 칸에만 교재(기존 Plan 의 「이 교재 넣기」 와 같은 값) */

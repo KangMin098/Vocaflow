@@ -714,6 +714,8 @@ function Records({ view, sessions, scoreRecords, exams, busy, run, reload, error
             </tr>))}</tbody>
         </table></GoalRecordScrollV2>
       )}
+      {/* 새 화면: 계획 카드마다 되풀이되던 「찍었는지 표시하지 않은 …」을 이 한 곳으로(계획 카드 까닭에서는 뺀다 · PlanWeeksV2 reasonOf) */}
+      {v2 && sessions.some((s) => s.track === view.basis && !s.marksAsked) && <p className="mt-2 break-keep text-[var(--t2)]" data-testid="record-marks-unknown">「찍음 여부 모름」인 시험 결과에는 찍어서 맞힌 문항이 섞였을 수 있어요.</p>}
       <div className="mt-3 flex flex-wrap gap-3">
         <button type="button" className={btn} onClick={() => setMode(mode === 'sheet' ? 'none' : 'sheet')} aria-expanded={mode === 'sheet'} data-testid="open-sheet">응답지 넣기</button>
         {view.basis === 'kice3' && <button type="button" className={btn} onClick={() => setMode(mode === 'score' ? 'none' : 'score')} aria-expanded={mode === 'score'} data-testid="open-score">점수만 넣기</button>}

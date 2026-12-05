@@ -2,7 +2,7 @@
 import { renderToString } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
 
-import { bookLessonTotal, nextLessonOf, pickChoices, PlanWeeksV2, weekCounts } from '../PlanWeeksV2'
+import { bookLessonTotal, reasonOf, nextLessonOf, pickChoices, PlanWeeksV2, weekCounts } from '../PlanWeeksV2'
 import { stepsOf } from '../../scene/scene-data'
 import { viewOf } from './fixture'
 
@@ -18,6 +18,17 @@ describe('전체 꼭지 ↔ 길의 걸음 수', () => {
   it('차례가 없으면 카탈로그 값', () => {
     expect(bookLessonTotal({ lessons: {} } as never, offer)).toBe(8)
     expect(bookLessonTotal(null, offer)).toBe(8)
+  })
+})
+
+describe('까닭 한 줄 — 찍음 여부 모름은 기록 탭에서만', () => {
+  const g = (facts: string[]) => viewOf({ guidance: [{ cell: 'R3-D2', facts, lacking: false, accumulate: '지금 3문항 중 1개 맞힘' }] } as never)
+  it('그 사실은 카드에서 빼고 다음 사실', () => {
+    expect(reasonOf(g(['찍음 표시를 받지 않은 기록이라 찍어서 맞힌 문항이 섞였을 수 있어요', '응답지 2회 가운데 2회에서 이 칸을 틀렸어요']), 'R3-D2' as never)).not.toContain('찍었는지')
+  })
+  it('그 사실 하나뿐이면 지금 수만(자료 부족이라 하지 않음)', () => {
+    const r = reasonOf(g(['찍음 표시를 받지 않은 기록이라 찍어서 맞힌 문항이 섞였을 수 있어요']), 'R3-D2' as never)
+    expect(r).toBe('지금 3문항 중 1개 맞힘')
   })
 })
 
