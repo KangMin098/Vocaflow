@@ -10,13 +10,13 @@ import Link from 'next/link'
 import { useEffect, useState } from 'react'
 
 import { paperOnDevice } from '@/components/csat/theater/ItemPaper'
-import { continueBundle, readBundleProgress, stateOf, type BundleEntry, type BundleProgress, type BundleState } from '@/lib/csat/bundles/progress'
+import { continueBundle, readBundleProgress, stateOf, type BundleEntry, type BundleProgress, type BundleState, type StandaloneEntry } from '@/lib/csat/bundles/progress'
 
 import styles from './bundle.module.css'
 
 const STATE_LABEL: Record<BundleState, string> = { none: '아직', started: '하는 중', done: '끝남' }
 
-export function BundleList({ entries }: { entries: BundleEntry[] }) {
+export function BundleList({ entries, standalone = [] }: { entries: BundleEntry[]; standalone?: StandaloneEntry[] }) {
   const [progress, setProgress] = useState<BundleProgress>({})
   const [papers, setPapers] = useState<Record<string, boolean | null>>({})
   useEffect(() => {
@@ -67,6 +67,22 @@ export function BundleList({ entries }: { entries: BundleEntry[] }) {
           </li>
         ))}
       </ul>
+      {standalone.length ? (
+        <section aria-label="묶음 없이 단독 문항으로 배우기" data-testid="bundle-list-standalone">
+          <h2 className={`${styles.listLead} break-keep`}>묶음이 아직 없는 유형 — 문항 하나로 배워요</h2>
+          <ul className={styles.listRows}>
+            {standalone.map((s) => (
+              <li key={s.id}>
+                <Link href={s.href} className={styles.listRow} data-testid={`bundle-list-item-${s.typeId}`}>
+                  <b className="break-keep">{s.typeLabel}</b>
+                  <span className="break-keep">{s.exam}</span>
+                  <span>단독 문항</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
     </div>
   )
 }

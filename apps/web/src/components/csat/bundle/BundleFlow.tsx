@@ -155,7 +155,7 @@ export function BundleFlow({ bundle, signedIn, makeAdapter, paperCatalog = null,
               }}
             />
           ) : null}
-          {stage === 'finish' ? <FinishStage criterion={criterion} next={nextBundleAfter(entries, readBundleProgress(), bundle.id)} /> : null}
+          {stage === 'finish' ? <FinishStage criterion={criterion} next={nextBundleAfter(entries, readBundleProgress(), bundle.id)} more={bundle.more ?? null} /> : null}
         </PaperReadyContext.Provider>
       )}
     </div>
@@ -258,7 +258,7 @@ function StartStage({ bundle, prep, paperGate, noPaper, onNoPaper, onStart }: { 
   )
 }
 
-function FinishStage({ criterion, next }: { criterion: BundleCriterion | null; next: BundleEntry | null }) {
+function FinishStage({ criterion, next, more }: { criterion: BundleCriterion | null; next: BundleEntry | null; more: { href: string; label: string } | null }) {
   return (
     <div className={styles.panel} data-testid="bundle-finish">
       <p className={`${styles.hint} break-keep`}>가져가는 것은 답이 아니라 기준 한 줄과, 그 기준이 깨지는 경우예요.</p>
@@ -279,6 +279,13 @@ function FinishStage({ criterion, next }: { criterion: BundleCriterion | null; n
             이어서 배우기
           </Link>
         </p>
+      ) : null}
+      {more ? (
+        <div className={styles.actions}>
+          <Link className={styles.quiet} href={more.href} data-testid="bundle-finish-more">
+            {more.label}
+          </Link>
+        </div>
       ) : null}
       <div className={styles.actions}>
         <Link className={styles.primary} href="/csat/criteria" data-testid="bundle-finish-criteria">

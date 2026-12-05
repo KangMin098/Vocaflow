@@ -10,7 +10,7 @@ import { BookOpen } from 'lucide-react'
 
 import { BundleList } from '@/components/csat/bundle/BundleList'
 import { CsatShell } from '@/components/csat/home/CsatShell'
-import { bundleEntries, bundlesEnabled } from '@/lib/csat/bundles/load'
+import { bundleEntries, bundlesEnabled, standaloneEntries } from '@/lib/csat/bundles/load'
 import { railExams } from '@/lib/csat/rail-data'
 
 export const dynamic = 'force-dynamic'
@@ -21,7 +21,7 @@ export default async function CsatBundleListPage() {
   if (!bundlesEnabled()) notFound()
   return (
     <CsatShell place="item" exams={await railExams()} pill={<><BookOpen size={13} aria-hidden="true" />기출 묶음</>}>
-      <BundleList entries={bundleEntries()} />
+      <BundleList entries={bundleEntries()} standalone={standaloneEntries()} />
     </CsatShell>
   )
 }

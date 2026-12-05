@@ -2,6 +2,7 @@
   "id": "blank-01",
   "version": 1,
   "typeId": "R-BLANK",
+  "more": { "item": "2017#42", "label": "장문 빈칸 두 개도 해 보기" },
   "title": "빈칸 추론 — 빈칸 문장의 틀이 방향을 정한다",
   "items": [
     { "id": "2026#34", "role": "study", "analysisVersion": 5 },

@@ -178,6 +178,13 @@ export interface BundleDef {
   acceptEvidence?: Record<string, number[]>
   /** 장면의 세 색 이름 */
   scene?: SceneWords
+  /**
+   * 함정 이름 도장을 찍지 않는 묶음(지시 10 · 도표). 분석본 오답에 함정 이름이 없는 유형에만 켠다 —
+   * 켜면 화면은 함정 이름을 보이지 않고, 검사기는 오답 조각에 함정 이름을 요구하는 대신 금지한다. 다른 묶음은 그대로다.
+   */
+  noStamp?: boolean
+  /** 마침 화면의 이어 하기 — 묶음이 없는 유형의 단독 문항(지시 10 · 장문 빈칸 두 개). 그 문항에 단독 자료가 없으면 내려가지 않는다 */
+  more?: { item: string; label: string }
 }
 
 // ── 첫 응답(정답 없음) ───────────────────────────────────────────────
@@ -207,6 +214,8 @@ export interface PublicBundle {
   relationLabel: string
   task: { prompt: string; options: string[] }
   items: PublicBundleItem[]
+  /** 마침 화면의 단독 문항 이어 하기(정답 없음) */
+  more?: { href: string; label: string }
 }
 
 // ── 공개 뒤 자료(노출 원장 확인 뒤) ──────────────────────────────────
@@ -230,6 +239,13 @@ export interface ItemReveal {
   typeScene?: TypeScene | null
   /** 장면의 세 색 이름 */
   scene: SceneWords
+  /** 함정 이름 도장 없음(묶음 noStamp) */
+  noStamp?: boolean
+}
+
+/** 화면에 찍을 함정 이름 — 도장 없는 묶음이면 비운다 */
+export function stampedTraps(reveal: Pick<ItemReveal, 'noStamp'> | null | undefined, traps: Record<string, string>): Record<string, string> {
+  return reveal?.noStamp ? {} : traps
 }
 
 export interface ContrastReveal {
