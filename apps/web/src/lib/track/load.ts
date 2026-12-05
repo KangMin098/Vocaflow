@@ -8,6 +8,7 @@ import 'server-only'
 import type { SupabaseClient } from '@supabase/supabase-js'
 
 import { loadMyPosition } from '@/lib/curriculum/my-position'
+import { createAdminClient } from '@/lib/supabase/admin'
 import { createClient } from '@/lib/supabase/server'
 
 import {
@@ -47,6 +48,22 @@ async function countOf(run: () => PromiseLike<{ count: number | null; error: unk
   }
 }
 
+/**
+ * 기출 문항 수 — csat_items RLS 는 학습자 세션에 닫혀 있어(qual=false) 세션 클라이언트로는 늘 0 이 된다.
+ * 서버 전용 admin 클라이언트로 개수만(head) 센다. 못 읽으면 null(「집계 준비 중」) — 0 으로 접지 않는다.
+ */
+export async function countCsatItems(
+  makeDb: () => SupabaseClient = () => createAdminClient() as unknown as SupabaseClient,
+): Promise<number | null> {
+  let db: SupabaseClient
+  try {
+    db = makeDb()
+  } catch {
+    return null
+  }
+  return countOf(() => db.from('csat_items').select('id', { count: 'exact', head: true }))
+}
+
 export async function loadTrack(): Promise<TrackData> {
   const me = await loadMyPosition()
   const rungDiagnosed = me?.level != null
@@ -77,11 +94,11 @@ export async function loadTrack(): Promise<TrackData> {
     PURPOSES.map(async (id): Promise<PurposeView> => {
       const spec = PURPOSE_DEFS[id].shelf
       let n: number | null = null
-      if (sb) {
+      if (spec.kind === 'exam_items') {
+        n = await countCsatItems()
+      } else if (sb) {
         const db = sb
-        if (spec.kind === 'exam_items') {
-          n = await countOf(() => db.from('csat_items').select('id', { count: 'exact', head: true }))
-        } else if (spec.kind === 'articles') {
+        if (spec.kind === 'articles') {
           n = await countOf(() =>
             db
               .from('library_articles')

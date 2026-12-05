@@ -34,7 +34,7 @@ export function PhonicsScreen({ table, unit, loadError }: Props) {
 
       {loadError && (
         <p role="alert" className="mt-4 break-keep font-body text-[14px] text-[var(--t1)]">
-          사전 낱말을 읽지 못했습니다. 잠시 뒤 다시 열어 주세요.
+          낱말을 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.
         </p>
       )}
 
@@ -64,7 +64,7 @@ export function PhonicsScreen({ table, unit, loadError }: Props) {
                         >
                           <span className="font-mono text-[15px] font-[700]">{u.label}</span>
                           <span className="break-keep font-body text-[12px] text-[var(--t2)]">
-                            {n > 0 ? `${n}낱말` : '준비 중'}
+                            {loadError ? '—' : n > 0 ? `${n}낱말` : '준비 중'}
                           </span>
                         </Link>
                       </li>
@@ -77,7 +77,11 @@ export function PhonicsScreen({ table, unit, loadError }: Props) {
         </nav>
 
         <div>
-          {current && table.words[current.id].length > 0 ? (
+          {loadError ? (
+            <p className="break-keep rounded-[var(--r-md)] border border-dashed border-[var(--bd)] px-4 py-8 font-body text-[15px] text-[var(--t2)]">
+              낱말을 불러오지 못했어요.
+            </p>
+          ) : current && table.words[current.id].length > 0 ? (
             <PhonicsBoard
               key={current.id}
               unitId={current.id}

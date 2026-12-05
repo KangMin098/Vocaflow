@@ -180,7 +180,8 @@ function Gap({ at, mark, onToggle, word }: { at: number; mark: GapMark; onToggle
       onClick={() => onToggle(at)}
       aria-pressed={on}
       aria-label={`${word} 앞에서 ${on ? '끊기 지우기' : '끊기'}`}
-      className={`relative mx-0.5 inline-flex h-11 min-w-[22px] items-center justify-center rounded-md transition-all duration-[var(--dur-base,200ms)] hover:bg-[var(--p-light)] motion-reduce:transition-none ${FOCUS}`}
+      // 보이는 폭은 22px 그대로, 누르는 영역만 가상 요소로 좌우 11px 씩 넓혀 44×44 를 맞춘다.
+      className={`relative z-[1] mx-0.5 inline-flex h-11 min-w-[22px] after:absolute after:inset-y-0 after:-inset-x-[11px] after:content-[''] after:rounded-md items-center justify-center rounded-md transition-all duration-[var(--dur-base,200ms)] hover:bg-[var(--p-light)] motion-reduce:transition-none ${FOCUS}`}
     >
       <Mark kind={mark} />
     </button>
