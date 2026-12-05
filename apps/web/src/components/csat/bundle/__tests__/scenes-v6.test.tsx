@@ -41,6 +41,7 @@ const reveal: ItemReveal = {
   lureHow: {},
   frame: null,
   cue: '',
+  gate: null,
   pairs: { answer: [{ from: 'encouraging', to: '독려하려고', k: '서술어' }, { from: 'a proposal', to: '제안서', k: '목적어' }] },
   scene: { ask: '시키는 일', past: '이미 일어난 일', twist: '바뀐 곳' },
 }
@@ -50,11 +51,12 @@ describe('장면 — 시안 언어', () => {
     vi.useFakeTimers()
     vi.stubGlobal('matchMedia', () => ({ matches: false, addEventListener: () => {}, removeEventListener: () => {} }))
     const { getByTestId } = render(<AnswerScene reveal={reveal} answer={2} sentences={[40, 50, 30, 60, 20]} />)
-    expect(getByTestId('bundle-answer').textContent).toBe('?')
+    expect(getByTestId('bundle-answer').textContent).toBe('')
     act(() => vi.advanceTimersByTime(600 + 1400))
-    // 접힘 + 첫 조각 — 아직 잠기지 않음, 자막이 이동을 문장으로 말한다
-    expect(getByTestId('bundle-answer').textContent).toBe('?')
-    expect(getByTestId('bundle-transform').textContent).toContain('encouraging가 서술어 자리 독려하려고로 옮겨졌다')
+    // 접힘 + 첫 조각 — 아직 잠기지 않음. 이동은 화면 읽기 프로그램에 문장으로 읽히고, 띠에는 강의 문장만(강의가 없으면 빈 띠 · 지시문 7 §2)
+    expect(getByTestId('bundle-answer').textContent).toBe('')
+    expect(getByTestId('bundle-scene-announce').textContent).toContain('「encouraging」가 서술어 자리 「독려하려고」로 옮겨졌다')
+    expect(getByTestId('bundle-scene-caption').textContent).toBe('')
     for (let i = 0; i < 12; i++) act(() => vi.advanceTimersByTime(500))
     expect(getByTestId('bundle-transform').dataset.lock).toBe('true')
     expect(getByTestId('bundle-answer').textContent).toBe('②')

@@ -6,8 +6,10 @@
 // 토막(part)을 기존 엔진(`LecturePlayer`)으로 읽고, 토막 끝에 멈춤이 있으면 사전 구축 선택 · 짚기를 묻는다.
 //   멈춤의 답은 맞든 틀리든 그 자리에서 정답을 켜고 이어 간다(벌주는 말 없음) · 숙달로 세지 않는다(기록하지 않음).
 // 음성이 없는 기기는 소리 없이 시간만 흐르는 어댑터로 자막만 진행한다. 「이 토막 넘기기」 로 언제든 건너뛸 수 있다.
+// `auto`(지시문 7 §2): 장면이 열리면 소리 없이 바로 시작 — 자막이 조각의 추정 길이대로 넘어가고 장면 움직임도 같은 큐로 간다.
+//   「소리로 듣기」 를 누르면 그 토막부터 음성으로 다시 읽는다. `onCaption` 이 있으면 자막을 장면 띠로 보낸다(띠는 하나).
 
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 
 import { LecturePlayer, type PlayerState } from '@/lib/csat/lecture/player'
 import { loadVoices, pickVoice, SilentAdapter, WebSpeechAdapter, type TtsAdapter } from '@/lib/csat/lecture/tts'
@@ -26,6 +28,8 @@ export const defaultAdapter: AdapterFactory = async () => {
   const ko = pickVoice(voices, 'ko-KR')
   return ko ? new WebSpeechAdapter({ ko, en: pickVoice(voices, 'en-US') }) : new SilentAdapter()
 }
+
+export const silentAdapter: AdapterFactory = async () => new SilentAdapter()
 
 const lectureOf = (part: FragmentPart): Lecture => ({ item_id: 'bundle', version: 1, total_sec_est: 0, generated_by: 'bundle-v2', rubric_score: 0, cues: part.cues })
 
@@ -49,7 +53,16 @@ export function FragmentPlayer({
   externalPick,
   onCue,
   quiet = false,
+  auto = false,
+  onCaption,
+  onFail,
 }: {
+  /** 장면과 함께 소리 없이 바로 시작(「소리로 듣기」 로 음성 전환) */
+  auto?: boolean
+  /** 자막을 장면 띠로 — 있으면 이 플레이어는 자막 줄을 따로 그리지 않는다 */
+  onCaption?: (caption: ReactNode | null) => void
+  /** 조각을 받지 못했다 — 장면은 스스로 박자를 탄다 */
+  onFail?: () => void
   /** 큐가 바뀔 때 — 조각 종류 · 그 조각 안 큐 순번(토막을 이어 센다) · 그 조각의 큐 수. 장면을 음성과 맞춰 움직인다 */
   onCue?: (kind: FragmentKind, index: number, total: number) => void
   /** 시작 단추를 조용한 단추로(화면의 주 행동이 따로 있을 때) */
@@ -79,6 +92,10 @@ export function FragmentPlayer({
   const [answer, setAnswer] = useState<number | null>(null)
   const player = useRef<LecturePlayer | null>(null)
   const alive = useRef(true)
+  // auto 는 소리 없이 시작한다(주입한 어댑터가 있으면 그것 — 시험)
+  const [voice, setVoice] = useState(!auto || makeAdapter !== defaultAdapter)
+  const voiceRef = useRef(voice)
+  voiceRef.current = voice
   useEffect(() => {
     alive.current = true
     return () => {
@@ -98,7 +115,7 @@ export function FragmentPlayer({
     setAt(i)
     setAnswer(null)
     setMode('playing')
-    const adapter = await makeAdapter()
+    const adapter = await (voiceRef.current ? makeAdapter : silentAdapter)()
     if (!alive.current) return
     const p = new LecturePlayer(lectureOf(list[i]), adapter, (s) => {
       if (!alive.current) return
@@ -135,8 +152,21 @@ export function FragmentPlayer({
       setParts(list)
       void playPart(list, 0)
     } catch {
-      if (alive.current) setMode('error')
+      if (alive.current) {
+        setMode('error')
+        onFail?.()
+      }
     }
+  }
+  useEffect(() => {
+    if (auto) void start()
+    // 장면이 열릴 때 한 번
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+  const withVoice = () => {
+    setVoice(true)
+    voiceRef.current = true
+    if (parts && mode === 'playing') void playPart(parts, at)
   }
   const skipPart = () => {
     if (!parts) return
@@ -165,10 +195,16 @@ export function FragmentPlayer({
   const cue = parts && state ? parts[at]?.cues[state.index] : null
   const pause = parts?.[at]?.pause ?? null
   const accepts = pause ? pauseAccepts(pause) : []
+  const captionNode = cue ? cue.segments.map((g, k) => (g.lang === 'en-US' ? <em key={k} lang="en">{` ${g.text} `}</em> : <span key={k}>{captionNodes(g.text)} </span>)) : null
+  // 장면 띠로 — 큐가 바뀔 때마다. 끝나도 마지막 문장(후렴)은 띠에 남긴다
+  useEffect(() => {
+    if (onCaption && captionNode) onCaption(captionNode)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [at, state?.index, onCaption != null])
 
   return (
     <section className={styles.lecture} aria-label={title} data-testid={testId} data-mode={mode}>
-      {mode === 'idle' || mode === 'error' ? (
+      {(mode === 'idle' && !auto) || mode === 'error' ? (
         <div className={styles.actions}>
           <button type="button" className={quiet ? styles.quiet : styles.primary} onClick={() => void start()} data-testid={`${testId}-start`}>
             {startLabel}
@@ -177,13 +213,18 @@ export function FragmentPlayer({
         </div>
       ) : null}
       {mode === 'loading' ? <p className={styles.hint} role="status">강의를 여는 중이에요…</p> : null}
-      {mode === 'playing' || mode === 'asking' || mode === 'answered' ? (
+      {!onCaption && (mode === 'playing' || mode === 'asking' || mode === 'answered') ? (
         <p className={`${styles.caption} break-keep`} aria-live="polite" data-testid={`${testId}-caption`}>
-          {cue ? cue.segments.map((g, k) => (g.lang === 'en-US' ? <em key={k} lang="en">{` ${g.text} `}</em> : <span key={k}>{captionNodes(g.text)} </span>)) : null}
+          {captionNode}
         </p>
       ) : null}
       {mode === 'playing' ? (
         <div className={styles.actions}>
+          {!voice ? (
+            <button type="button" className={styles.quiet} onClick={withVoice} data-testid={`${testId}-voice`}>
+              소리로 듣기
+            </button>
+          ) : null}
           <button type="button" className={styles.quiet} onClick={() => player.current?.toggle()} data-testid={`${testId}-toggle`}>
             {state?.status === 'paused' ? '이어 듣기' : '잠깐 멈춤'}
           </button>

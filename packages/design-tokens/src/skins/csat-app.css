@@ -3,6 +3,13 @@
  * Geometry remains in docs/design/refs/3b/access-map/spec.json; memory/status colors keep their meaning.
  */
 @import './csat-reference.css';
+/* 묶음 장면의 남색 = 물음 · 근거(지시문 7 §4 · 시안 bundle-scene-prototype.html 값 그대로).
+ * 좁은 화면에서도 장면 색은 같아야 해서 폭 조건 밖에 둔다. 회색 = 이미 놓인 말 · 주황 = 바뀐 곳은 장면 CSS 의 몫. */
+:root {
+  --csat-ask: #3a2fc0;
+  --csat-ask-bg: #e9e7ff;
+  --csat-ask-soft: #c9c4ff;
+}
 @media (min-width: 900px) {
   :root[data-skin]:has([data-design-scope="csat"]) {
     --csat-modal-w: 680px;

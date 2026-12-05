@@ -83,7 +83,7 @@ button.bar:hover { border-color: var(--bd); }
 .lecture { display: grid; gap: 10px; padding-top: 12px; border-top: 1px solid var(--bd); }
 .caption { margin: 0; min-height: 3.2em; font-size: 14px; line-height: 1.65; }
 .caption em { font-style: normal; font-family: var(--font-en, inherit); }
-.ask { display: grid; gap: 10px; padding: 14px 16px; border: 0; border-radius: 16px; background: #e9e7ff; box-shadow: inset 0 0 0 2px #3a2fc0; }
+.ask { display: grid; gap: 10px; padding: 14px 16px; border: 0; border-radius: 16px; background: var(--csat-ask-bg); box-shadow: inset 0 0 0 2px var(--csat-ask); }
 
 .twoCols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .twoCols h3 { margin: 0 0 6px; font-size: 13px; font-weight: 600; }
@@ -135,7 +135,7 @@ button.bar:hover { border-color: var(--bd); }
 /* 대조 — 후렴이 크게, 「단,」 은 바로 아래 한 줄(지시문 6 §1-7) */
 .criterion .rule { font-size: clamp(22px, 3.6vw, 34px); font-weight: 800; letter-spacing: -.02em; line-height: 1.25; }
 .but { display: flex; gap: 10px; align-items: baseline; margin: 0; font-size: 15px; line-height: 1.55; }
-.but b { flex: none; font-size: 16px; color: #d9480f; }
+.but b { flex: none; font-size: 16px; color: inherit; }
 
 /* 강의 자막 — 장면 아래 검은 띠 · 속말 「 」 은 색을 달리(지시문 6 §1-4) */
 .caption { padding: 12px 16px; border-radius: 16px; background: #16161d; color: #fff; font-size: 16px; font-weight: 600; line-height: 1.5; }

@@ -37,6 +37,27 @@ export interface BundleItemNote {
   cue?: string
   /** 무엇이 무엇으로 옮겨졌나 — 공개 뒤에만 내려간다(원문 문장 없음 · 한국어 뜻 조각 또는 6낱말 이하 영어 조각) */
   pairs?: BundlePairs
+  /** 빈칸의 틀 통과 장면(지시문 7 §3) — 쌓인 방향 → 틀 → 조각 통과 */
+  gate?: BlankGate
+}
+
+/** 선지 조각 하나가 틀을 지나며 생기는 뜻. agree = 쌓인 방향과 맞물리나 · vocab = 지문과 같은 낱말을 쓴 함정 */
+export interface GatePass {
+  piece: string
+  through: string
+  agree: boolean
+  kind?: string
+  vocab?: boolean
+}
+
+/** stack = 앞 문장들이 쌓은 방향 · frame = 빈칸을 둘러싼 틀(남색) · flips = 틀이 뜻을 뒤집나 */
+export interface BlankGate {
+  stack: string
+  frame: string
+  flips: boolean
+  note: string
+  answer: GatePass
+  lures?: Record<string, GatePass>
 }
 
 /**
@@ -166,6 +187,8 @@ export interface ItemReveal {
   cue: string
   /** 근거 → 정답 · 오답 어긋남 짝(없으면 빈 목록) */
   pairs: BundlePairs
+  /** 빈칸 틀 통과 장면 재료(없으면 null) */
+  gate: BlankGate | null
   /** 장면의 세 색 이름 */
   scene: SceneWords
 }

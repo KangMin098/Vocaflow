@@ -70,6 +70,22 @@ async function fillTake(page: Page, scope: 'bundle-take' | 'bundle-recall', onFi
   await expect(box).toHaveAttribute('data-done', 'true')
 }
 
+/** 장면을 모는 강의가 되묻기에서 멈춰 있으면 한 번 답하고 이어 간다(지시문 7 §2 — 강의가 장면 박자를 몬다) */
+async function answerPauses(page: Page) {
+  const ask = page.locator('section[data-mode="asking"] [data-testid$="-pause"]').first()
+  if (!(await ask.count())) return
+  const pick = ask.locator('button:not([disabled])').first()
+  if (await pick.count()) {
+    await pick.focus()
+    await page.keyboard.press('Enter')
+  }
+  const go = page.locator('section[data-mode="answered"] [data-testid$="-continue"]').first()
+  if (await go.count()) {
+    await go.focus()
+    await page.keyboard.press('Enter')
+  }
+}
+
 /** 근거 문장 고르기 — 문제지가 열려 있으면 원문 문장을(주 경로), 아니면 번호 막대를 누른다 */
 async function pickSentence(page: Page, n: number) {
   // 어법 — 밑줄 단추 중 그 문장에 놓인 첫 밑줄
@@ -131,9 +147,10 @@ for (const w of WALKS.filter((x) => !ONLY || ONLY.includes(x.id))) {
       await page.waitForTimeout(1_900)
       await el.screenshot({ path: path.join(SAMPLES, w.dir, SHOT_DIR, `${name}-mid.png`) })
       await expect(async () => {
+        await answerPauses(page)
         const [b, n] = await el.evaluate((x) => [Number(x.getAttribute('data-beat')), Number(x.getAttribute('data-total'))])
         expect(b).toBeGreaterThanOrEqual(testId === 'bundle-overlay' ? 4 : n)
-      }).toPass({ timeout: 30_000 })
+      }).toPass({ timeout: 120_000 })
       await page.waitForTimeout(1_200)
       await el.screenshot({ path: path.join(SAMPLES, w.dir, SHOT_DIR, `${name}-end.png`) })
     }
