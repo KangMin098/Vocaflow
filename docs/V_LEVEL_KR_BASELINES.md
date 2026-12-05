@@ -91,24 +91,14 @@ V1 893 · V2 2,153 · V3 2,995 · V4 3,984 · V5 6,039 · V6 9,007 · V7 12,995 
 
 못 한 것: apps/web 전체의 「V 숫자 ↔ 학년」 문자열을 전수 훑지 않았다(위 grep 은 `학년 … V숫자` / `V숫자 … 학년` 패턴 한정). pg_proc 본문은 위 4개 + sync_cefr 만 직접 읽었다.
 
-## 그림책의 자 (2026-12-05 검수 판정 A)
+## 함께 읽는 칸 (2026-12-05 검수 판정 「자를 더 구부리지 않는다」 2)
 
-짧은 그림책(25~418낱말)은 낱말 하나가 1~5%p 라 95% 자가 성립하지 않는다. 그래서 그림책은 따로 잰다.
+판정 A 의 「그림책의 자」(명사 제외·5종 허용)는 폐기했다. 원어민 아이용 그림책은 한국 학습자의 낮은 칸 글이 아니며, 95% 자는 그것을 맞게 재고 있었다. 낮은 구간(미취학·초등) 서가는 두 가지 읽기로 나눈다.
 
-- **대상**: 출처·형식이 그림책(`source in (storyweaver, book_dash, gdl)` 또는 `is_picture_book`) **이고** 본문 600낱말 미만. 그 밖의 책·글은 95% 자(`readable_from_cov`) 그대로.
-- **그림책 읽히는 칸** = 다음을 모두 채우는 가장 낮은 칸 g(V0~V11):
-  1. 명사·의성어를 뺀 토큰(기능어·동사·형용사·부사)의 커버리지 ≥ 95% — 문장틀이 읽힌다.
-  2. g 에서 모르는 낱말(사전 v_level > g)의 **종류 수 ≤ 5** 이고 전부 명사·의성어 — 그림이 받쳐 준다.
-- **품사**: `shared_dictionary.primary_pos` — `noun`·`interjection` 을 명사·의성어로 센다. 품사가 없으면 「명사 아님」(보수적).
-- **저장**: `readable_from_v` 같은 열 + `readable_method`('coverage95' | 'picture_book') · `new_words_at_readable`(SQL `20261205260000_readable_method.sql`, 승인 대기). 저장값 갱신은 상식 점검표 통과 뒤.
-- **표기**: 「V2부터 읽혀요 · 그림과 함께 새 낱말 4개」(`readableLabelWithMethod`).
-- **정의 정본**: `apps/web/src/lib/library/readable-level.ts` `isPictureBook` · `pictureBookReadableFromV`. SQL 짝 `compute_book_readable_picture(p_book_id)`.
-- **첫 측정(2026-12-05)**: 상식 점검 **실패** — 막는 낱말이 명사가 아니라 동사·형용사(giggle·jump·shout·yell·hug·glow)다. 책별 막는 낱말은 아래 표.
-
-| 책 | 95% 자 | 그림책 자 | 막는 비명사(V3) |
-|---|---|---|---|
-| When Will Amma Be Back? | V8 | V6 | yell excitedly shout feed |
-| Leela Learns to Ride! | V6 | V5 | rid |
-| Angry Akku | V6 | V7 | sip pinch breathe scream hug jump |
-| Goodnight, Tinku! | V6 | V9 | glow murmur yawn stroll jump hug |
-| Get Down, Rocky! | V9 | V9 | bleat yell beg giggle jump shout |
+- **혼자 읽기** = `readable_from_v`(커버리지 95%) 그대로. 표기 「V2부터 혼자 읽혀요」.
+- **함께 읽기** = 보호자가 읽어 주거나 소리·그림 도움과 읽는 책. 그림책(출처 storyweaver·book_dash·gdl 또는 `is_picture_book` · `word_count` < 600)에 한해
+  - `read_along_from_v` = `lexical_coverage` 가 **85%** 이상이 되는 가장 낮은 칸(V1~V10)
+  - `new_words_at_read_along` = 그 칸에서 모르는 낱말 종류 수(`v_level` > 칸인 표제어)
+  - 표기 「V2부터 함께 읽어요 · 새 낱말 9개」.
+- **85% 는 초안값이다.** 근거 측정 전이며, 이 값으로 학습 효과를 주장하지 않는다. 화면에도 효과 문구를 쓰지 않는다.
+- 정의 정본: `apps/web/src/lib/library/readable-level.ts` `READ_ALONG_THRESHOLD` · `readAlongFromV`. SQL 짝: `compute_book_read_along`(`20261205260000` · 승인 대기). `curriculum_supply()` 자산 `book_read_along`.

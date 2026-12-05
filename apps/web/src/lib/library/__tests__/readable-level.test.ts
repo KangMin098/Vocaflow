@@ -120,54 +120,23 @@ describe('recommend-books — readable_from_v 판정', () => {
   })
 })
 
-describe('그림책의 자', () => {
-  it('isPictureBook — 출처·형식 + 600낱말 미만', async () => {
-    const { isPictureBook } = await import('../readable-level')
-    expect(isPictureBook({ source: 'storyweaver', wordCount: 200 })).toBe(true)
-    expect(isPictureBook({ source: 'gdl', wordCount: 599 })).toBe(true)
-    expect(isPictureBook({ source: 'storyweaver', wordCount: 600 })).toBe(false)
-    expect(isPictureBook({ source: 'standard_ebooks', isPictureBook: true, wordCount: 100 })).toBe(true)
-    expect(isPictureBook({ source: 'standard_ebooks', wordCount: 100 })).toBe(false)
-    expect(isPictureBook({ source: 'book_dash', wordCount: null })).toBe(false)
+describe('함께 읽는 칸', () => {
+  it('readAlongFromV — 85% 에 닿는 가장 낮은 칸', async () => {
+    const { readAlongFromV, readableFromV, READ_ALONG_THRESHOLD } = await import('../readable-level')
+    expect(READ_ALONG_THRESHOLD).toBe(85)
+    const cov = { '1': 70, '2': 86, '3': 90, '4': 96 }
+    expect(readAlongFromV(cov)).toBe(2)
+    expect(readableFromV(cov)).toBe(4)
+    expect(readAlongFromV({ '1': 84.9 })).toBeNull()
+    expect(readAlongFromV(null)).toBeNull()
   })
 
-  it('모르는 낱말이 명사 5종 이하이고 문장틀 95% 이면 그 칸', async () => {
-    const { pictureBookReadableFromV } = await import('../readable-level')
-    const toks = [
-      { lemma: 'the', freq: 20, v_level: 1, isNounOrOnomatopoeia: false },
-      { lemma: 'go', freq: 10, v_level: 1, isNounOrOnomatopoeia: false },
-      { lemma: 'big', freq: 5, v_level: 2, isNounOrOnomatopoeia: false },
-      { lemma: 'squid', freq: 9, v_level: 9, isNounOrOnomatopoeia: true },
-      { lemma: 'tick', freq: 18, v_level: 8, isNounOrOnomatopoeia: true },
-    ]
-    expect(pictureBookReadableFromV(toks)).toEqual({ v: 2, newWordTypes: 2 })
-  })
-
-  it('품사 모름은 명사 아님 — 모르면 그 칸은 안 된다', async () => {
-    const { pictureBookReadableFromV } = await import('../readable-level')
-    const toks = [
-      { lemma: 'the', freq: 30, v_level: 1, isNounOrOnomatopoeia: false },
-      { lemma: 'thud', freq: 1, v_level: 9, isNounOrOnomatopoeia: null },
-    ]
-    expect(pictureBookReadableFromV(toks)).toEqual({ v: 9, newWordTypes: 0 })
-  })
-
-  it('명사가 6종 모르면 칸이 올라간다', async () => {
-    const { pictureBookReadableFromV } = await import('../readable-level')
-    const nouns = ['a', 'b', 'c', 'd', 'e', 'f'].map((l, i) => ({ lemma: l, freq: 1, v_level: 5 + i, isNounOrOnomatopoeia: true }))
-    const toks = [{ lemma: 'is', freq: 10, v_level: 1, isNounOrOnomatopoeia: false }, ...nouns]
-    expect(pictureBookReadableFromV(toks)).toEqual({ v: 5, newWordTypes: 5 })
-  })
-
-  it('V0 — 전부 명사이고 5종 이하면 V0', async () => {
-    const { pictureBookReadableFromV } = await import('../readable-level')
-    expect(pictureBookReadableFromV([{ lemma: 'cat', freq: 3, v_level: 1, isNounOrOnomatopoeia: true }])).toEqual({ v: 0, newWordTypes: 1 })
-    expect(pictureBookReadableFromV([])).toEqual({ v: null, newWordTypes: null })
-  })
-
-  it('표기에 방식이 드러난다', async () => {
-    const { readableLabelWithMethod } = await import('../readable-level')
-    expect(readableLabelWithMethod(2, 'picture_book', 4)).toBe('V2부터 읽혀요 · 그림과 함께 새 낱말 4개')
-    expect(readableLabelWithMethod(6, 'coverage95', 3)).toBe('V6부터 읽혀요')
+  it('표기 — 함께 읽기 · 혼자 읽기', async () => {
+    const { readAlongLabel, readAloneLabel } = await import('../readable-level')
+    expect(readAlongLabel(2, 9)).toBe('V2부터 함께 읽어요 · 새 낱말 9개')
+    expect(readAlongLabel(2, 0)).toBe('V2부터 함께 읽어요')
+    expect(readAlongLabel(null, 3)).toBe('함께 읽는 칸 미측정')
+    expect(readAloneLabel(2)).toBe('V2부터 혼자 읽혀요')
+    expect(readAloneLabel(null)).toBe('혼자 읽는 칸 미측정')
   })
 })

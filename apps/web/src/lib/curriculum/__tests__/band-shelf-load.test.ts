@@ -5,7 +5,7 @@ import { describe, expect, it, vi } from 'vitest'
 
 vi.mock('server-only', () => ({}))
 
-import { loadBandOpenCounts, loadBandShelf } from '../load'
+import { loadBandOpenCounts, loadBandReadAlongCount, loadBandShelf } from '../load'
 
 type Row = Record<string, unknown>
 
@@ -93,5 +93,42 @@ describe('loadBandShelf', () => {
 
   it('못 읽으면 null', async () => {
     expect(await loadBandShelf(fakeClient({ library_books: new Error('x') }), 'high', 3, 8)).toBeNull()
+  })
+})
+
+describe('loadBandReadAlongCount', () => {
+  function rangeClient(rows: Row[] | null, errorMessage?: string) {
+    let lo = -Infinity
+    let hi = Infinity
+    const q = {
+      select: () => q,
+      eq: () => q,
+      gte: (_c: string, v: number) => ((lo = v), q),
+      lte: (_c: string, v: number) => ((hi = v), q),
+      limit: () =>
+        Promise.resolve(
+          errorMessage
+            ? { data: null, error: { code: '42703', message: errorMessage } }
+            : { data: (rows ?? []).filter((r) => (r['read_along_from_v'] as number) >= lo && (r['read_along_from_v'] as number) <= hi), error: null },
+        ),
+    }
+    return { from: () => q }
+  }
+
+  it('함께 읽는 칸이 범위 안이고 서가에 오르는 책만 센다', async () => {
+    const db = rangeClient([
+      { read_along_from_v: 1, age_band: 'kids' },
+      { read_along_from_v: 2, age_band: 'all' },
+      { read_along_from_v: 2, age_band: 'adult' },
+      { read_along_from_v: 7, age_band: 'kids' },
+    ])
+    expect(await loadBandReadAlongCount(db, 'elementary', 0, 3)).toBe(2)
+  })
+
+  it('열이 아직 없으면 null(0 으로 접지 않는다)', async () => {
+    const spy = vi.spyOn(console, 'error').mockImplementation(() => {})
+    const db = rangeClient(null, 'column library_books.read_along_from_v does not exist')
+    expect(await loadBandReadAlongCount(db, 'preschool', 0, 2)).toBeNull()
+    spy.mockRestore()
   })
 })

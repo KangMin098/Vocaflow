@@ -245,6 +245,30 @@ export async function loadBandOpenCounts(
   return { book: count(books), article: count(articles) }
 }
 
+/**
+ * 「함께 읽는 그림책」 수 — 함께 읽는 칸(`read_along_from_v`, 그림책만 채움 · 85% 초안)이 이 칸 범위인
+ * 발행 도서 가운데 이 구간 기본 서가에 오르는 것. 열이 아직 없거나(SQL 승인 대기) 못 읽으면 null.
+ */
+export async function loadBandReadAlongCount(
+  client: unknown,
+  audience: AudienceBand,
+  min: number,
+  max: number,
+): Promise<number | null> {
+  const db = asDb(client)
+  const { lo, hi } = clampRange(min, max)
+  const rows = await safe<Record<string, unknown>[]>('library_books 함께 읽는 수', () =>
+    db
+      .from('library_books')
+      .select('age_band')
+      .eq('status', 'published')
+      .gte('read_along_from_v', lo)
+      .lte('read_along_from_v', hi)
+      .limit(5000),
+  )
+  return rows ? rows.filter((r) => isOnShelf(audience, ageOf(r['age_band']))).length : null
+}
+
 /** 사전 표제어 실측 총수(`shared_dictionary`) — 못 읽으면 null */
 export async function loadDictionaryTotal(client: unknown): Promise<number | null> {
   const db = asDb(client)

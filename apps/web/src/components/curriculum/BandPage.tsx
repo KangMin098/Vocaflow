@@ -15,6 +15,7 @@ import { WRAP } from '@/components/marketing/sections'
 import { bandBySlug, nearRange, nextBand, shelfRange, typicalLabel, type BandSlug } from '@/lib/curriculum/bands'
 import {
   loadBandOpenCounts,
+  loadBandReadAlongCount,
   loadBandShelf,
   loadCurriculum,
   loadPictureBookCandidates,
@@ -67,13 +68,14 @@ export async function BandPage({ slug }: { slug: BandSlug }) {
   }
   const empty: CurriculumData = { rungs: [], supplyAvailable: false, levelsAvailable: false }
   const wantsPictureBooks = slug === 'preschool' || slug === 'elementary'
-  const [data, shelf, my, excerpts, pictureCandidates, shelfCounts] = await Promise.all([
+  const [data, shelf, my, excerpts, pictureCandidates, shelfCounts, readAlong] = await Promise.all([
     db ? loadCurriculum(db) : Promise.resolve(empty),
     db ? loadBandShelf(db, def.band, range.min, range.max, 8) : Promise.resolve<ShelfBook[] | null>(null),
     loadMyPosition(),
     db ? loadRungExcerpts(db) : Promise.resolve<RungExcerpt[]>([]),
     db && wantsPictureBooks ? loadPictureBookCandidates(db) : Promise.resolve<number | null>(null),
     db ? loadBandOpenCounts(db, def.band, range.min, range.max) : Promise.resolve(null),
+    db && wantsPictureBooks ? loadBandReadAlongCount(db, def.band, range.min, range.max) : Promise.resolve<number | null>(null),
   ])
   const next = nextBand(def.band)
   const inRange = data.supplyAvailable ? data.rungs.filter((r) => r.level >= range.min && r.level <= range.max && r.supply) : []
@@ -158,6 +160,30 @@ export async function BandPage({ slug }: { slug: BandSlug }) {
         ) : (
           <p className="mt-4 font-body text-[14px] text-[var(--t2)]">집계 준비 중</p>
         )}
+        {wantsPictureBooks && (
+          <ul aria-label="두 가지 읽기" className="mt-4 space-y-1 break-keep font-body text-[14px] text-[var(--t1)]">
+            <li>
+              혼자 읽는 책{' '}
+              {shelfCounts && shelfCounts.book !== null ? (
+                <>
+                  <b className="font-mono">{fmt(shelfCounts.book)}</b>권
+                </>
+              ) : (
+                <span className="text-[var(--t2)]">집계 준비 중</span>
+              )}
+            </li>
+            <li>
+              함께 읽는 그림책{' '}
+              {readAlong !== null ? (
+                <>
+                  <b className="font-mono">{fmt(readAlong)}</b>권
+                </>
+              ) : (
+                <span className="text-[var(--t2)]">집계 준비 중</span>
+              )}
+            </li>
+          </ul>
+        )}
         {wantsPictureBooks && pictureCandidates !== null && pictureCandidates > 0 && (
           <p className="mt-3 break-keep font-body text-[14px] text-[var(--t1)]">
             그림책 목록 후보 <b className="font-mono">{fmt(pictureCandidates)}</b>권 · 권리 판정 중(아직 읽을 수 없어요)
@@ -167,7 +193,7 @@ export async function BandPage({ slug }: { slug: BandSlug }) {
           <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {shelf.map((b) => (
               <li key={`${b.level}-${b.title}`} className="rounded-[var(--r-md)] border border-[var(--bd)] p-4">
-                <p className="font-mono text-[12px] font-[700] text-[var(--ju)]">V{b.level}부터 읽혀요</p>
+                <p className="font-mono text-[12px] font-[700] text-[var(--ju)]">{wantsPictureBooks ? `V${b.level}부터 혼자 읽혀요` : `V${b.level}부터 읽혀요`}</p>
                 <p className="mt-1 break-keep font-serif text-[16px] text-[var(--t1)]">{b.title}</p>
                 {b.author && <p className="mt-1 font-body text-[13px] text-[var(--t2)]">{b.author}</p>}
               </li>
