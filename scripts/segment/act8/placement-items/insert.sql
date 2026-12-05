@@ -1,0 +1,42 @@
+-- 8막 배치 문항 추가형 채움 — vrl_diagnostic_questions 에 36행 INSERT(기존 행 수정·삭제 없음)
+-- 되돌리기: DELETE FROM public.vrl_diagnostic_questions WHERE test_id='36b70feb-1d5c-4034-ae68-749180d00b73' AND display_order BETWEEN 41 AND 76;
+INSERT INTO public.vrl_diagnostic_questions (test_id, word, target_v_level, target_track_level, difficulty_weight, display_order)
+SELECT v.test_id::uuid, v.word, v.target_v_level, v.target_track_level::int, v.difficulty_weight, v.display_order FROM (VALUES
+  ('36b70feb-1d5c-4034-ae68-749180d00b73', 'cat', 0, NULL, 0, 41),
+  ('36b70feb-1d5c-4034-ae68-749180d00b73', 'bed', 0, NULL, 0, 42),
+  ('36b70feb-1d5c-4034-ae68-749180d00b73', 'egg', 0, NULL, 0, 43),
+  ('36b70feb-1d5c-4034-ae68-749180d00b73', 'red', 0, NULL, 0, 44),
+  ('36b70feb-1d5c-4034-ae68-749180d00b73', 'sun', 0, NULL, 0, 45),
+  ('36b70feb-1d5c-4034-ae68-749180d00b73', 'hand', 0, NULL, 0, 46),
+  ('36b70feb-1d5c-4034-ae68-749180d00b73', 'car', 0, NULL, 0, 47),
+  ('36b70feb-1d5c-4034-ae68-749180d00b73', 'tree', 0, NULL, 0, 48),
+  ('36b70feb-1d5c-4034-ae68-749180d00b73', 'fish', 0, NULL, 0, 49),
+  ('36b70feb-1d5c-4034-ae68-749180d00b73', 'boat', 0, NULL, 0, 50),
+  ('36b70feb-1d5c-4034-ae68-749180d00b73', 'animal', 1, NULL, 0.09, 51),
+  ('36b70feb-1d5c-4034-ae68-749180d00b73', 'desk', 1, NULL, 0.09, 52),
+  ('36b70feb-1d5c-4034-ae68-749180d00b73', 'doctor', 1, NULL, 0.09, 53),
+  ('36b70feb-1d5c-4034-ae68-749180d00b73', 'phone', 1, NULL, 0.09, 54),
+  ('36b70feb-1d5c-4034-ae68-749180d00b73', 'summer', 1, NULL, 0.09, 55),
+  ('36b70feb-1d5c-4034-ae68-749180d00b73', 'beach', 1, NULL, 0.09, 56),
+  ('36b70feb-1d5c-4034-ae68-749180d00b73', 'pencil', 1, NULL, 0.09, 57),
+  ('36b70feb-1d5c-4034-ae68-749180d00b73', 'mountain', 1, NULL, 0.09, 58),
+  ('36b70feb-1d5c-4034-ae68-749180d00b73', 'hospital', 1, NULL, 0.09, 59),
+  ('36b70feb-1d5c-4034-ae68-749180d00b73', 'weekend', 1, NULL, 0.09, 60),
+  ('36b70feb-1d5c-4034-ae68-749180d00b73', 'tiny', 2, NULL, 0.18, 61),
+  ('36b70feb-1d5c-4034-ae68-749180d00b73', 'cheap', 2, NULL, 0.18, 62),
+  ('36b70feb-1d5c-4034-ae68-749180d00b73', 'heavy', 2, NULL, 0.18, 63),
+  ('36b70feb-1d5c-4034-ae68-749180d00b73', 'zoo', 2, NULL, 0.18, 64),
+  ('36b70feb-1d5c-4034-ae68-749180d00b73', 'airport', 2, NULL, 0.18, 65),
+  ('36b70feb-1d5c-4034-ae68-749180d00b73', 'camera', 2, NULL, 0.18, 66),
+  ('36b70feb-1d5c-4034-ae68-749180d00b73', 'knife', 2, NULL, 0.18, 67),
+  ('36b70feb-1d5c-4034-ae68-749180d00b73', 'ancient', 2, NULL, 0.18, 68),
+  ('36b70feb-1d5c-4034-ae68-749180d00b73', 'borrow', 2, NULL, 0.18, 69),
+  ('36b70feb-1d5c-4034-ae68-749180d00b73', 'candle', 2, NULL, 0.18, 70),
+  ('36b70feb-1d5c-4034-ae68-749180d00b73', 'cloudy', 3, NULL, 0.27, 71),
+  ('36b70feb-1d5c-4034-ae68-749180d00b73', 'carrot', 3, NULL, 0.27, 72),
+  ('36b70feb-1d5c-4034-ae68-749180d00b73', 'dentist', 3, NULL, 0.27, 73),
+  ('36b70feb-1d5c-4034-ae68-749180d00b73', 'passport', 3, NULL, 0.27, 74),
+  ('36b70feb-1d5c-4034-ae68-749180d00b73', 'shoulder', 3, NULL, 0.27, 75),
+  ('36b70feb-1d5c-4034-ae68-749180d00b73', 'hungry', 3, NULL, 0.27, 76)
+) AS v(test_id, word, target_v_level, target_track_level, difficulty_weight, display_order)
+WHERE NOT EXISTS (SELECT 1 FROM public.vrl_diagnostic_questions q WHERE q.test_id=v.test_id::uuid AND q.word=v.word);
