@@ -46,6 +46,7 @@ type ItemFile = { exam: string; spec: string; items: Record<string, ItemEntry> }
 type Source = {
   id: string
   type_id: string
+  stem?: string
   bind: { analysis_id: string; version: number; passage_sha: string }
   sentences: { k: number; text: string }[]
   choices: unknown
@@ -231,6 +232,119 @@ function banmal(f: Frag): string[] {
     .filter((s) => /[가-힣]$/.test(s) && BANMAL_END.test(s))
 }
 
+// ── 판단 전 누설 · 사실 대조 ─────────────────────────────────────────────
+const CIRCLED = ['', '①', '②', '③', '④', '⑤']
+const EN_STOP = new Set('the a an of to in on for and or but with by from as at is are was were be been being that this these those it its their they them he she his her we our you your not no can could will would should may might must do does did have has had which who whom what when where how than then so such into about more most less very also only just'.split(' '))
+/** 낱말 토막 — 영어는 4자 이상 비불용어, 한국어는 끝 조사 · 어미를 덜어 낸 2자 이상 어간 */
+function contentWords(s: string): string[] {
+  const en = words(s).filter((w) => w.length >= 4 && !EN_STOP.has(w))
+  const ko = (s.match(/[가-힣]+/g) ?? [])
+    .map((w) => w.replace(/(?:으로|에서|에게|까지|부터|처럼|보다|이라는|라는|이다|하다|한다|했다|된다|되는|하는|하고|이고|에는|으로는|과|와|은|는|이|가|을|를|의|에|도|만|로)$/, ''))
+    .filter((w) => w.length >= 2)
+  return [...en, ...ko]
+}
+const KO_GENERIC = new Set(['필자', '주장', '요지', '주제', '제목', '내용', '문장', '글의', '선지', '정답', '여러분', '이번', '무엇', '가장', '적절한', '것은', '지문', '빈칸', '들어갈', '순서', '위치', '흐름', '관계', '없는', '통해', '위해', '대한', '있는', '것이', '하는', '해야', '않는', '사람들', '자신의'])
+/** 멈춤 질문까지 포함한 판단 전 문자열 */
+function preJudgmentTexts(it: ItemEntry): string[] {
+  if (!it.lecture) return []
+  const out = stringsOf(it.lecture.open)
+  for (const ps of (it.lecture.open.pauses ?? []) as { prompt?: string; options?: string[] }[]) out.push(ps.prompt ?? '', ...(ps.options ?? []))
+  return out
+}
+/** 영어 인용 조각(«» · 「」 · {en}) */
+function enQuotesOf(texts: string[], f?: Frag): string[] {
+  const qs: string[] = []
+  for (const t of texts) {
+    for (const m of t.matchAll(/[«「"“]([^»」"”]*)[»」"”]/g)) if (isEn(m[1])) qs.push(m[1])
+    if (isEn(t)) qs.push(t)
+  }
+  if (f) for (const c of f.cues) for (const x of c.s) if (typeof x !== 'string' && 'en' in x) qs.push(x.en)
+  return qs
+}
+function preJudgmentLeaks(it: ItemEntry, src: Source, ans: number, evidence: Set<number>): string[] {
+  const out: string[] = []
+  const pre = preJudgmentTexts(it)
+  const text = pre.join(' \n ')
+  const choices = choiceTexts(src.choices)
+  // (1) 정답 번호 — 멈춤 질문 · 보기까지(여는 말 본문은 6b 가 본다)
+  const pauseText = pre.slice(stringsOf(it.lecture!.open).length).join(' ')
+  if (new RegExp(`${ans}\\s*번|(?<![가-힣])${KO_NUM[ans]}\\s+번|${CIRCLED[ans]}`).test(pauseText)) out.push('멈춤 질문 · 보기가 정답 번호를 말한다')
+  // (2) 정답 선지 핵심어 — 오답 선지 · 발문에도 있는 말은 핵심어가 아니다. 지문 영어 인용은 뺀다
+  const at = choices[ans - 1]
+  if (at) {
+    const passageNorm = normEn(src.sentences.map((s) => s.text).join(' '))
+    const stripped = text.replace(/[«「"“]([^»」"”]*)[»」"”]/g, (m, q: string) => (isEn(q) && passageNorm.includes(normEn(q)) ? ' ' : m))
+    const other = new Set([...choices.filter((_, i) => i !== ans - 1), src.stem ?? ''].flatMap(contentWords))
+    const core = [...new Set(contentWords(at))].filter((w) => !other.has(w) && !KO_GENERIC.has(w))
+    // 어미 · 조사가 달라도 같은 어간이면 같은 말(「작사가들」 ~ 「작사가」 · 「기여한」 ~ 「기여」)
+    const said = [...new Set(contentWords(stripped))]
+    const hit = core.filter((c) => said.some((w) => w === c || (Math.min(w.length, c.length) >= 2 && (c.startsWith(w) || w.startsWith(c)))))
+    if (hit.length >= 2) out.push(`정답 선지 핵심어 ${hit.length}개를 판단 전에 말한다(${hit.slice(0, 4).join(' · ')})`)
+    if (pre.slice(stringsOf(it.lecture!.open).length).some((s) => sharesRun(s, at))) out.push('멈춤 질문 · 보기가 정답 선지와 6자 이상 겹친다')
+  }
+  // (3) 근거 문장 인용 — 판단 전 영어 인용(3낱말 이상)이 근거 문장 안에 있으면 근거를 먼저 건넨 것이다
+  const ev = new Set([...evidence, ...(it.note.evidence ?? [])])
+  const evNorm = src.sentences.filter((s) => ev.has(s.k)).map((s) => normEn(s.text))
+  for (const q of enQuotesOf(pre, it.lecture!.open))
+    for (const part of q.split(/…|\.\.\./).map((s) => s.trim()))
+      if (words(part).length >= 3 && evNorm.some((e) => e.includes(normEn(part)))) out.push(`근거 문장 인용 「${part.slice(0, 30)}」`)
+  return [...new Set(out)]
+}
+const QTY_UNIT = /(\d+(?:\.\d+)?)\s*(?:%|퍼센트|배|명|개|년|살|세|달러|원|시간|분|km\b|kg\b)/g // 「위(순위)」는 도표 비교 결과라 원천 수가 아니다
+function factMismatches(it: ItemEntry, src: Source, ans: number | null, evidence: Set<number>): string[] {
+  const out: string[] = []
+  if (!it.lecture) return out
+  const ks = new Set(src.sentences.map((s) => s.k))
+  const n2 = (s: string): number | null => {
+    const d = /^\d$/.test(s) ? Number(s) : CIRCLED.indexOf(s) > 0 ? CIRCLED.indexOf(s) : KO_NUM.indexOf(s)
+    return d >= 1 && d <= 5 ? d : null
+  }
+  const NUM = String.raw`([1-5①②③④⑤]|[일이삼사오](?=\s+번))\s*(?:번)?`
+  const frags: [string, Frag, string | null][] = [
+    ['open', it.lecture.open, null],
+    ['transform', it.lecture.transform, null],
+    ...Object.entries(it.lecture.lures).flatMap(([n, l]) => [[`lure ${n} long`, l.long, n], [`lure ${n} short`, l.short, n]] as [string, Frag, string | null][]),
+  ]
+  const nChoices = choiceTexts(src.choices).length || 5
+  for (const [label, f, n] of frags) {
+    const all = stringsOf(f).join(' ').replace(/「[^」]*」/g, ' ')
+    // (a) 「정답은 N번」 — 원천 정답과 같아야 한다
+    if (ans != null)
+      for (const m of all.matchAll(new RegExp(String.raw`(?:정답|답)\s*(?:은|는|이|가)?\s*${NUM}`, 'g'))) {
+        const v = n2(m[1])
+        if (v != null && v !== ans) out.push(`${label} 「${m[0].trim()}」 — 원천 정답 ${ans}번`)
+      }
+    // (b) 「N번 고른/고르면」 — 오답 조각이면 그 오답 번호, 아니면 선지 범위 안
+    for (const m of all.matchAll(new RegExp(String.raw`${NUM}\s*(?:고른|고르|을\s*고|를\s*고|선지)`, 'g'))) {
+      const v = n2(m[1])
+      if (v == null || v > nChoices) out.push(`${label} 「${m[0].trim()}」 — 선지 ${nChoices}개 밖`)
+      else if (n && v !== Number(n) && v !== ans) out.push(`${label} 「${m[0].trim()}」 — 오답 ${n} 조각이 다른 오답 번호를 고른 것으로 말한다`)
+    }
+    // (c) 강조 문장 번호가 지문 안
+    for (const c of f.cues) {
+      const m = /^sentence:(\d+)$/.exec(c.t)
+      if (m && !ks.has(Number(m[1]))) out.push(`${label} 강조 문장 ${m[1]} 이 지문 문장 번호 밖`)
+    }
+  }
+  // (d) 근거 → 정답 조각은 분석 근거 문장 하나는 강조해야 한다(강조가 있을 때)
+  const ev = new Set([...evidence, ...(it.note.evidence ?? []), ...(it.note.accept_evidence ?? []), ...(it.note.support ?? [])])
+  const tk = it.lecture.transform.cues.map((c) => /^sentence:(\d+)$/.exec(c.t)).filter(Boolean).map((m) => Number(m![1]))
+  if (tk.length && !tk.some((k) => ev.has(k))) out.push(`transform 강조 문장(${tk.join(',')})에 근거 문장(${[...ev].sort((a, b) => a - b).join(',')})이 없다`)
+  // case_line.evidence 는 대조하지 않는다 — §1 ⑥ 에 따라 밑줄 · 주어진 문장 · 빈칸 문장도 넣는다
+  // (f) 수량 — 단위 붙은 수는 지문 · 선지 · 발문에 있어야 한다
+  const hay = [...src.sentences.map((s) => s.text), ...choiceTexts(src.choices), src.stem ?? ''].join(' ').replace(/,(?=\d{3})/g, '')
+  const base = (hay.match(/\d+(?:\.\d+)?/g) ?? []).map(Number)
+  // 원천 수에서 한 걸음 계산한 값(「a year later」 → 1953 · 두 값의 차 · 합 · 배)도 원천 수로 친다
+  const nums = new Set<string>()
+  for (const a of base) {
+    for (const d of [0, 1, -1]) nums.add(String(Math.round((a + d) * 100) / 100))
+    for (const b of base) for (const v of [a - b, a + b, b ? a / b : NaN]) if (Number.isFinite(v)) nums.add(String(Math.round(v * 100) / 100))
+  }
+  const say = [...frags.flatMap(([, f]) => stringsOf(f)), it.case_line?.cue ?? '', ...Object.values(it.note.lureHow ?? {})].join(' ').replace(/,(?=\d{3})/g, '')
+  for (const m of say.matchAll(QTY_UNIT)) if (!nums.has(String(Number(m[1])))) out.push(`수 「${m[0]}」 가 지문 · 선지에 없다`)
+  return [...new Set(out)]
+}
+
 const report: Record<string, string[]> = {}
 for (const [id, it] of Object.entries(file.items)) {
   if (ONLY && id !== ONLY) continue
@@ -323,6 +437,10 @@ for (const [id, it] of Object.entries(file.items)) {
       const at = choiceTexts(src.choices)[ans - 1]
       if (at && sharesRun(open, at)) p.push('여는 말이 정답 선지와 6자 이상 겹친다(판단 전 누설)')
     }
+    // 6b' 판단 전 누설 확대(1차 심사 탈락 원인 1위 · INBOX 19:20 ②) — 판단 전에 보이는 것은 여는 말과 그 멈춤(prompt · options)이다
+    if (ans != null) for (const m of preJudgmentLeaks(it, src, ans, allowed)) p.push(`판단 전 누설: ${m}`)
+    // 6b'' 사실 대조(탈락 원인 3위) — 조각이 말하는 선지 번호 · 문장 위치 · 수가 원천과 맞는지
+    for (const m of factMismatches(it, src, ans, allowed)) p.push(`사실 대조: ${m}`)
     // 6c 오답 조각: 오답마다 긴 판 · 짧은 판 + 함정 이름
     for (const n of wrong) {
       const l = it.lecture.lures[n]
