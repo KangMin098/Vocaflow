@@ -108,7 +108,7 @@ export function careOf(v: GoalReachView): { why: 'long_break' | 'checks_waiting'
 export function scoreMetCellsLeftSays(v: GoalReachView, targetGrade: Grade | null): string | null {
   if (v.stage !== 'ready' || targetGrade === null || v.reached.scoreMet !== true || v.reached.cellsMet || !v.gap || v.gap.order.length === 0) return null
   const left = v.gap.order.length
-  return `최근 실제 시험 점수는 목표 등급(${targetGrade}등급)에 닿았어요. 다만 그 등급을 안정적으로 받으려면 채울 칸이 ${left}개 남았어요 — 칸은 다음 응답지로 하나씩 확인해요.`
+  return `최근 실제 시험 점수는 목표 등급(${targetGrade}등급) 조건을 채웠어요. 다만 그 등급을 안정적으로 받으려면 채울 칸이 ${left}개 남았어요 — 칸은 다음 응답지로 하나씩 확인해요.`
 }
 
 /**
