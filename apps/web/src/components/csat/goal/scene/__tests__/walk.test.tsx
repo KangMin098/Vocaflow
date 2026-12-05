@@ -98,6 +98,14 @@ describe('꼭지 완료 장면', () => {
     expect(after).toContain('data-p="after"')
     expect(after).not.toBe(before)
   })
+  it('길 강의 L4 대상 — 걸음 줄 · 확인 줄 표식 · 가리킬 때만 테두리 사각형(움직임 없음)', () => {
+    const plain = renderToStaticMarkup(<WalkScene data={walk} p={1} />)
+    expect(plain).toContain('data-lecture-target="goal:cell-steps"')
+    expect(plain).toContain('data-lecture-target="goal:cell-checks"')
+    expect(plain).not.toContain('data-lit=')
+    expect(renderToStaticMarkup(<WalkScene data={walk} p={1} lit="steps" />)).toContain('data-lit="steps"')
+    expect(renderToStaticMarkup(<WalkScene data={walk} p={1} lit="checks" />)).toContain('data-lit="checks"')
+  })
   it('자리 칸은 걸음이 다 차도 빈 칸(점선) · 확인 줄은 그대로 ✗ 다섯 · 끝에 「다음 시험」', () => {
     const html = renderToStaticMarkup(<WalkScene data={{ ...walk, steps: { done: 8, total: 8 } }} p={1} />)
     expect(html).toMatch(/data-walk-cell="open"[^>]*fill="#fff"[^>]*stroke-dasharray="4 3"/)

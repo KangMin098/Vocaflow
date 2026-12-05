@@ -32,7 +32,7 @@ function pendingOf(c: SceneCell): number {
   return c.short === 'none' ? 0 : (c.short ?? 0) > 0 ? (c.short as number) : 1
 }
 
-export function WalkScene({ data, p, title }: { data: WalkData; p: number; title?: string }) {
+export function WalkScene({ data, p, title, lit = null }: { data: WalkData; p: number; title?: string; lit?: 'steps' | 'checks' | null }) {
   const t = clamp01(p)
   const w = WALK_W
   const h = walkHeight(data)
@@ -73,13 +73,21 @@ export function WalkScene({ data, p, title }: { data: WalkData; p: number; title
           <path d={`M${cx} ${roadY + 40} V${checkY - 12}`} stroke={SOFT} strokeWidth={1.5} fill="none" />
           <text x={left - 14} y={checkY + size * 0.66} fontSize={15} fontWeight={700} fill={SOFT} textAnchor="end">확인</text>
           <text x={left - 14} y={stepY + 5} fontSize={15} fontWeight={700} fill={SOFT} textAnchor="end">걸음</text>
-          <g opacity={faded ? 0.5 : 1}>
+          {/* 길 강의가 이 줄을 가리킬 때 — 테두리만(SVG 묶음에는 outline 이 그려지지 않아 사각형으로) */}
+          {lit === 'checks' && <rect data-lit="checks" x={left - 62} y={checkY - 10} width={Math.min(w - (left - 62) - 4, checkW + 72)} height={size + 20} rx={8} fill="none" stroke="var(--p, #4A2BC2)" strokeWidth={3} />}
+          <g opacity={faded ? 0.5 : 1} data-lecture-target="goal:cell-checks">
             {markPos.map((m) => <Mark key={`${m.sheet}-${m.index}`} m={m} />)}
             {Array.from({ length: pendingN }, (_, i) => <rect key={i} data-pending="true" x={pendX + i * (size + GAP) + 1} y={checkY + 1} width={size - 2} height={size - 2} rx={size * 0.18} fill="#fff" stroke={INK} strokeWidth={1.5} strokeDasharray="5 4" />)}
           </g>
           <text x={pendX + pendingN * (size + GAP) + 6} y={checkY + size * 0.64} fontSize={16} fontWeight={600} fill={SOFT}>{label}</text>
         </g>
       )}
+      {lit === 'steps' && (() => {
+        const x = c ? left - 62 : dotsLeft - WALK_DOT_R - 8
+        const end = dotsLeft + Math.max(0, data.steps.total - 1) * dotGap + WALK_DOT_R + 8
+        return <rect data-lit="steps" x={Math.max(2, x)} y={dotY - WALK_DOT_R - 10} width={Math.min(w - 4, end - Math.max(2, x))} height={2 * WALK_DOT_R + 20} rx={8} fill="none" stroke="var(--p, #4A2BC2)" strokeWidth={3} />
+      })()}
+      <g data-lecture-target="goal:cell-steps">
       {Array.from({ length: data.steps.total }, (_, i) => {
         const x = dotsLeft + i * dotGap
         const r = Math.min(WALK_DOT_R, dotGap / 2 - 2)
@@ -94,6 +102,7 @@ export function WalkScene({ data, p, title }: { data: WalkData; p: number; title
           </g>
         )
       })}
+      </g>
     </svg>
   )
 }

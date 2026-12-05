@@ -4,7 +4,7 @@
 import { describe, expect, it } from 'vitest'
 
 import { koSentences } from '../speakable'
-import { guideTargetKeys, lectureL3, type L3Values } from '../guide-scripts'
+import { guideTargetKeys, lectureL3, lectureL4, type L3Values } from '../guide-scripts'
 import { isValidTarget } from '../targets'
 import { GUIDE_BOUNDARY, GUIDE_WORDS, validateGuideLecture } from '../validate'
 import type { GuideLecture } from '../types'
@@ -65,6 +65,19 @@ describe('L3 — 왜 이 자리가 먼저인가', () => {
     expect(t({ ...BASE, short: true, n: 2 }, 3)).toContain('아직 문제를 2개밖에 못 봤어요')
     expect(t({ ...BASE, points: null }, 4)).toContain('시험에서 차지하는 몫이 제일 커')
     expect(lectureL3({ ...BASE, recentCorrect: 2 }).cues[4].segments[0].text).toContain('최근에는 2개 맞혔어.')
+  })
+})
+
+describe('L4 — 풀었는데 왜 그대로인가', () => {
+  const P = ['lesson:done', 'goal:cell-steps', 'goal:cell-checks', 'goal:next']
+  it('점수 있음 · 없음 모두 통과 · 걸음 줄 → 확인 줄 → 길로', () => {
+    for (const sc of [{ total: 4, correct: 3 }, null]) expect(validateGuideLecture(lectureL4(sc), P).issues).toEqual([])
+    expect(lectureL4(null).cues[0].segments[0].text).toBe('한 꼭지 끝냈어요. 근데 지도 가 보면 그 자리 아직 안 채워져 있을 거야.')
+    expect(lectureL4({ total: 4, correct: 3 }).cues[0].segments[0].text.startsWith('4문제 중에 3개.')).toBe(true)
+    expect(lectureL4(null).cues.map((c) => c.target.id)).toEqual(['done', 'done', 'cell-steps', 'cell-checks', 'cell-checks', 'cell-checks', 'next'])
+  })
+  it('확인 줄이 없으면(자리를 못 찾음) 거부', () => {
+    expect(validateGuideLecture(lectureL4(null), P.filter((k) => k !== 'goal:cell-checks')).ok).toBe(false)
   })
 })
 

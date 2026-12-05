@@ -80,3 +80,21 @@ export function lectureL3(v: L3Values): GuideLecture {
   )
   return buildGuide('L3', '왜 이 자리가 먼저예요?', '필요한 자리만. 큰 것부터. 하나씩.', '꼭지 풀기', lines)
 }
+
+// ── L4. 풀었는데 왜 그대로인가 ────────────────────────────────────────────────────────────
+
+/** 방금 마친 꼭지의 문항 수 · 맞힌 수 — 모르면 null(04 의 대체 문장) */
+export function lectureL4(score: { total: number; correct: number } | null): GuideLecture {
+  const lines: Line[] = [
+    [T.lesson('done'), 'intro', score
+      ? `${score.total}문제 중에 ${score.correct}개. 한 꼭지 끝냈어요. 근데 지도 가 보면 그 자리 아직 안 채워져 있을 거야.`
+      : '한 꼭지 끝냈어요. 근데 지도 가 보면 그 자리 아직 안 채워져 있을 거야.'],
+    [T.lesson('done'), 'intro', '「뭐야, 풀었는데. 이거 왜 해.」 그 생각 들 거예요. 들어야 정상이야.'],
+    [T.goal('cell-steps'), 'strategy', '봐 봐. 여기 점 하나 찼죠. 이게 걸음이에요. 네가 방금 찍은 거야. 꼭지 하나에 점 하나.'],
+    [T.goal('cell-checks'), 'strategy', '그 아래. 이건 확인이에요. 이건 네가 못 찍어. 누가 찍는다? 시험이 찍어.'],
+    [T.goal('cell-checks'), 'evidence', '왜 나눠 놨냐. 꼭지에서는 방금 배운 방법으로, 비슷한 문제를 풀었잖아. 시험에서는 처음 보는 지문을, 혼자, 시간 안에 풀어야 돼. 다른 일이에요.'],
+    [T.goal('cell-checks'), 'evidence', '그래서 여기서 맞힌 걸로 자리를 채워 주면, 그건 지도가 너한테 거짓말하는 거야. 걸음은 내가 찍고, 확인은 시험이 찍어.'],
+    [T.goal('next'), 'wrapup', '다음 시험 언제예요? 그날 응답지 넣으면 이 자리 다시 봐요. 그때까지는 걸음 찍는 거야. 걸음은 내가 찍고, 확인은 시험이 찍어.'],
+  ]
+  return buildGuide('L4', '풀었는데 왜 그대로예요?', '걸음은 내가 찍고, 확인은 시험이 찍어.', '길에서 걸음 확인', lines)
+}

@@ -133,7 +133,7 @@ export function BankLessonRunner({ lesson, items, dropped, productId, all = [], 
     return { title: '이 꼭지를 마쳤어요', body: screenV2 ? plainText(body) : body }
   }, [screenV2])
 
-  const walkEl = useWalk ? <LessonWalkV2 data={walk!} saved={finish === 'saved'} next={next} mapHref={backHref} /> : null
+  const walkEl = useWalk ? <LessonWalkV2 data={walk!} saved={finish === 'saved'} next={next} mapHref={backHref} score={score} /> : null
   const isInsertRun = screenV2 && lesson.itemType === 'insert' && items.every((i) => i.type === 'insert')
   // 단계 재생은 새 화면에서만 — 풀기 전 볼 곳(유형 규칙이 서는 꼭지) · 틀린 뒤 지문을 남긴 차례(선택지 문항 전부)
   const stage = useMemo(() => (screenV2 ? lessonStage() : undefined), [screenV2])
