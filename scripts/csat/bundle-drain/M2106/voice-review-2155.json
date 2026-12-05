@@ -1,0 +1,17 @@
+{
+  "reviewed_sha": "6c0e04f49f6c865fc33f5c1d1a8df6ea0eab4e1f",
+  "sampled": ["M2106#19", "M2106#24", "M2106#29", "M2106#33", "M2106#36", "M2106#45"],
+  "scores": {"M2106#19": 17, "M2106#24": 17, "M2106#29": 15, "M2106#33": 17, "M2106#36": 12, "M2106#45": 14},
+  "mean": 15.33,
+  "min": 12,
+  "causes": {"c1": 0, "c2": 0, "c3": 1},
+  "pass": false,
+  "problems": [
+    "c3 M2106#36 open.ability: '바꿔 말하는 표지는 바로 앞 말을 받아요. 결과는 그 연구가 소개된 뒤에 오고요.' — names the evidence marker (In other words) and the answer direction (C)->(A)->(B) before transform.",
+    "M2106#36 lures read analysis jargon aloud as sentence heads ('첫 등장 위반,', '마무리 문장 위치 오판,', '연결사 방향 충돌,', '시간·인과 순서 역전') and L3 short '연결사 방향 충돌 없이 주어진 글을 받아요' is garbled.",
+    "M2106#45 lure long cues open with trap labels ('어휘 함정,', '단락 순서 교란,', '주체 역전,', '부분 사실,') and short cues apply trap names to correct options ('주체 역전처럼 보여도 선지 그대로', '부분 사실로 보여도 맞는 선지') — label reading, not voice; open also pre-reveals option 4 fact (Stephanie).",
+    "M2106#29 transform sentence:1 has an empty answer turn ('동사는 어디 있어? //' with nothing after //).",
+    "Whole-file scan: c1 (lure fragment ending on trap-name one-liner) 0; c2 ('여러분,' fixed second sentence of open) 0 — 여러분 placement varies.",
+    "Facts vs M2106/input.json: answers 19=2, 24=1, 29=2, 33=5, 36=4, 45=2 all match; no fact changes found."
+  ]
+}
