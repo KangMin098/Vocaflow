@@ -621,6 +621,29 @@ export type PublicEvent =
         target: 'band' | 'next_band' | 'start' | 'course' | 'map'
       }
     }
+  /** `/start` 배치 진입 — 배치 퍼널의 분모. */
+  | { name: 'start_viewed'; props: { signedIn: boolean; resumed: boolean } }
+  /** 배치 한 단계에 들어왔다 — 어느 단계에서 새는가. */
+  | {
+      name: 'start_step'
+      props: {
+        step: 'band' | 'background' | 'check' | 'guardian' | 'excerpt' | 'result'
+        band: 'preschool' | 'elementary' | 'middle' | 'high' | 'general' | 'none'
+      }
+    }
+  /** 배치 결과가 나왔다(저장 전) — 칸 · 가설과의 차 · 벅참 여부. */
+  | {
+      name: 'start_placed'
+      props: {
+        band: 'preschool' | 'elementary' | 'middle' | 'high' | 'general'
+        level: number
+        delta: number
+        hard: boolean
+        asked: number
+      }
+    }
+  /** 「시작」을 눌렀다 — 저장됨 / 로그인으로 감 / 실패. */
+  | { name: 'start_committed'; props: { outcome: 'saved' | 'login' | 'failed' } }
   | {
       name: 'screen_viewed'
       props: {
@@ -835,6 +858,10 @@ const EVENT_REGISTRY: Record<PublicEventName, true> = {
   curriculum_viewed: true,
   curriculum_rung_opened: true,
   curriculum_band_clicked: true,
+  start_viewed: true,
+  start_step: true,
+  start_placed: true,
+  start_committed: true,
   screen_viewed: true,
   video_started: true,
   video_completed: true,
