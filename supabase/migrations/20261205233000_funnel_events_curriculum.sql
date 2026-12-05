@@ -1,7 +1,7 @@
 -- supabase/migrations/20261205233000_funnel_events_curriculum.sql
 -- 구간 설계 ⑥ — 공개 커리큘럼 이벤트 `curriculum_viewed` · `curriculum_rung_opened` · `curriculum_band_clicked` 를 funnel_events 허용 목록에 더한다. 개발 DB 에만.
 -- 방식: 20261114190000_funnel_events_judge_first_events.sql 과 같다(지금 정의를 읽어 OR 절 하나를 덧붙임 · 기존 행 0 변경 · 이름을 더하기만).
--- 실패 닫힘: check 제약이 정확히 1개가 아님 · 원래 NOT VALID · 새 이름이 이미 있음 · 적용 후 VALID 아님 → 전부 되돌림.
+-- 실패 닫힘: 이름 funnel_events_event_check 인 check 제약이 정확히 1개가 아님 · 원래 NOT VALID · 새 이름이 이미 있음 · 적용 후 VALID 아님 → 전부 되돌림.
 --
 -- 복구 SQL(새 이름의 행이 0행일 때만 · 행이 있으면 지우지 말고 멈춘다) — 미적용(사용자 승인 대기):
 --   DO $$ DECLARE v_def text; v_tail constant text := ' OR (event = ANY (ARRAY[''curriculum_viewed''::text, ''curriculum_rung_opened''::text, ''curriculum_band_clicked''::text]))))'; BEGIN
@@ -25,8 +25,10 @@ declare
   v_n integer;
   v_after_valid boolean;
 begin
-  select count(*) into v_n from pg_catalog.pg_constraint c where c.conrelid = 'public.funnel_events'::regclass and c.contype = 'c';
-  if v_n <> 1 then raise exception 'curriculum events: funnel_events check 제약이 정확히 1개가 아니다(%)', v_n; end if;
+  -- check 제약은 2개(event_check · story_discovery_props)다 — 이름으로 event_check 하나만 집는다(3차 판정 §0-3-3)
+  select count(*) into v_n from pg_catalog.pg_constraint c
+   where c.conrelid = 'public.funnel_events'::regclass and c.contype = 'c' and c.conname = 'funnel_events_event_check';
+  if v_n <> 1 then raise exception 'curriculum events: funnel_events_event_check 제약이 정확히 1개가 아니다(%)', v_n; end if;
   select pg_catalog.pg_get_constraintdef(c.oid), c.convalidated, pg_catalog.obj_description(c.oid, 'pg_constraint')
     into strict v_def, v_valid, v_comment
     from pg_catalog.pg_constraint c

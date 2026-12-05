@@ -16,10 +16,10 @@ export default async function VcbCollectionsPage({
 }: {
   searchParams?: Record<string, string | string[] | undefined>
 } = {}) {
-  // 구간 필터(?band=, ⑦-3) — 묶음 난이도 칸(set_v_level)이 구간 범위 안인 것만. 칸을 못 잰 세트는 전체에서만 보인다.
+  // 구간 필터(?band=, ⑦-3) — 배울 칸(set_learn_v · P50)이 구간 범위 안인 것만. 칸을 못 잰 세트는 전체에서만 보인다.
   const band = parseBand(searchParams?.band)
   const all = await fetchVcbCollections()
-  const collections = all.filter((c) => matchesBand(band, c.set_v_level))
+  const collections = all.filter((c) => matchesBand(band, c.set_learn_v))
 
   return (
     <div>

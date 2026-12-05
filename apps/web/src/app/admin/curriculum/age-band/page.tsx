@@ -17,7 +17,7 @@ export const dynamic = 'force-dynamic'
 const TABS = [
   { key: 'book', label: '도서', table: 'library_books', published: (q: Q) => q.eq('status', 'published'), level: 'readable_from_v' },
   { key: 'article', label: '짧은 글', table: 'library_articles', published: (q: Q) => q.eq('status', 'published'), level: 'readable_from_v' },
-  { key: 'word_set', label: '단어장', table: 'shared_word_sets', published: (q: Q) => q.eq('is_published', true), level: 'set_v_level' },
+  { key: 'word_set', label: '단어장', table: 'shared_word_sets', published: (q: Q) => q.eq('is_published', true), level: 'set_learn_v' },
   { key: 'comic', label: '만화', table: 'pd_comic_issues', published: (q: Q) => q.eq('status', 'published'), level: 'readable_from_v' },
 ] as const
 
