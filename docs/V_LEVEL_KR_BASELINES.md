@@ -90,3 +90,25 @@ V1 893 · V2 2,153 · V3 2,995 · V4 3,984 · V5 6,039 · V6 9,007 · V7 12,995 
 | 17 | DB vocaflow_levels 기존 값(korean_name/korean_school/age_range): V5 「고1 모의 / 수능 5-6등급」, V6 「고2 모의 / 수능 3-4등급」, V7 「수능 1-2등급 / 고3 만점」 | 설계 시 정한 라벨 | — | 어긋남(새 줄 V6=고1 · V7=고2~3). 이번 S1 은 바꾸지 않음 — 새 컬럼으로 병기 |
 
 못 한 것: apps/web 전체의 「V 숫자 ↔ 학년」 문자열을 전수 훑지 않았다(위 grep 은 `학년 … V숫자` / `V숫자 … 학년` 패턴 한정). pg_proc 본문은 위 4개 + sync_cefr 만 직접 읽었다.
+
+## 그림책의 자 (2026-12-05 검수 판정 A)
+
+짧은 그림책(25~418낱말)은 낱말 하나가 1~5%p 라 95% 자가 성립하지 않는다. 그래서 그림책은 따로 잰다.
+
+- **대상**: 출처·형식이 그림책(`source in (storyweaver, book_dash, gdl)` 또는 `is_picture_book`) **이고** 본문 600낱말 미만. 그 밖의 책·글은 95% 자(`readable_from_cov`) 그대로.
+- **그림책 읽히는 칸** = 다음을 모두 채우는 가장 낮은 칸 g(V0~V11):
+  1. 명사·의성어를 뺀 토큰(기능어·동사·형용사·부사)의 커버리지 ≥ 95% — 문장틀이 읽힌다.
+  2. g 에서 모르는 낱말(사전 v_level > g)의 **종류 수 ≤ 5** 이고 전부 명사·의성어 — 그림이 받쳐 준다.
+- **품사**: `shared_dictionary.primary_pos` — `noun`·`interjection` 을 명사·의성어로 센다. 품사가 없으면 「명사 아님」(보수적).
+- **저장**: `readable_from_v` 같은 열 + `readable_method`('coverage95' | 'picture_book') · `new_words_at_readable`(SQL `20261205260000_readable_method.sql`, 승인 대기). 저장값 갱신은 상식 점검표 통과 뒤.
+- **표기**: 「V2부터 읽혀요 · 그림과 함께 새 낱말 4개」(`readableLabelWithMethod`).
+- **정의 정본**: `apps/web/src/lib/library/readable-level.ts` `isPictureBook` · `pictureBookReadableFromV`. SQL 짝 `compute_book_readable_picture(p_book_id)`.
+- **첫 측정(2026-12-05)**: 상식 점검 **실패** — 막는 낱말이 명사가 아니라 동사·형용사(giggle·jump·shout·yell·hug·glow)다. 책별 막는 낱말은 아래 표.
+
+| 책 | 95% 자 | 그림책 자 | 막는 비명사(V3) |
+|---|---|---|---|
+| When Will Amma Be Back? | V8 | V6 | yell excitedly shout feed |
+| Leela Learns to Ride! | V6 | V5 | rid |
+| Angry Akku | V6 | V7 | sip pinch breathe scream hug jump |
+| Goodnight, Tinku! | V6 | V9 | glow murmur yawn stroll jump hug |
+| Get Down, Rocky! | V9 | V9 | bleat yell beg giggle jump shout |
