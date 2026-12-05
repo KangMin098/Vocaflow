@@ -58,6 +58,27 @@ async function press(page: Page, testId: string) {
   await el.focus()
   await page.keyboard.press('Enter')
 }
+
+/** 가져갈 한 줄 채우기(지시문 6 §5) — 조각을 차례로 눌러 빈 곳을 다 채운다(틀린 조각은 되돌아온다) */
+async function fillTake(page: Page, scope: 'bundle-take' | 'bundle-recall', onFirstWrong?: () => Promise<void>) {
+  const box = page.getByTestId(scope)
+  await expect(box).toBeVisible({ timeout: 30_000 })
+  const pieces = box.locator('[data-testid^="bundle-take-piece-"]')
+  // 첫 조각은 늘 틀린 조각(bankOf) — 되돌아오는 장면을 한 번 본다
+  await pieces.first().focus()
+  await page.keyboard.press('Enter')
+  if (onFirstWrong) await onFirstWrong()
+  for (let round = 0; round < 4 && (await box.getAttribute('data-done')) !== 'true'; round++) {
+    const n = await pieces.count()
+    for (let k = 0; k < n && (await box.getAttribute('data-done')) !== 'true'; k++) {
+      const b = pieces.nth(k)
+      if (!(await b.isEnabled())) continue
+      await b.focus()
+      await page.keyboard.press('Enter')
+    }
+  }
+  await expect(box).toHaveAttribute('data-done', 'true')
+}
 const shot = (page: Page, name: string) => page.screenshot({ path: path.join(OUT, `${name}.png`), fullPage: true })
 
 let account: FreshAccount['storageState'] | null = null
@@ -94,6 +115,10 @@ test('기출 묶음 — 키보드만으로 완주하고 장면을 찍는다', as
   await press(page, 'bundle-lecture-continue')
   await expect(page.getByTestId('bundle-lecture-done')).toBeVisible({ timeout: 30_000 })
   await press(page, 'bundle-next')
+  await fillTake(page, 'bundle-take')
+  await press(page, 'bundle-take-next')
+  await fillTake(page, 'bundle-recall')
+  await press(page, 'bundle-recall-go')
 
   // 문항 2 — 틀림 → 대조 길
   await press(page, 'judge-choice-4')
@@ -106,6 +131,8 @@ test('기출 묶음 — 키보드만으로 완주하고 장면을 찍는다', as
   await page.waitForTimeout(600)
   await shot(page, '03-contrast-reveal')
   await press(page, 'bundle-next')
+  await fillTake(page, 'bundle-take')
+  await press(page, 'bundle-take-next')
 
   // 대조 장
   await press(page, 'bundle-overlay-go')

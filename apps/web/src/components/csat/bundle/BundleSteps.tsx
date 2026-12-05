@@ -16,6 +16,7 @@ import { keepCriterion } from '@/lib/csat/criteria/my-criteria'
 import { hashTag } from '@/lib/csat/dissect'
 import { persistPrinciple } from '@/lib/csat/principle-save'
 import { updateDissectionRecord } from '@/lib/csat/session/store'
+import { takeawayOf } from '@/lib/csat/takeaway'
 import { CIRCLED_N, lureTapHit, pathOf, transferOutcome, type BundlePath, type ContrastReveal, type ItemReveal, type PublicBundleItem } from '@/lib/csat/bundles/model'
 
 import { fetchContrast, fetchItemReveal, fragmentUrl, newId, skipToReveal, solidEvidence, submitJudge, type JudgedOutcome } from './bundle-api'
@@ -23,9 +24,10 @@ import { FragmentPlayer, type AdapterFactory } from './FragmentPlayer'
 import { AnswerScene, beatOfCue, ContrastOverlay, LureSet } from './Scenes'
 import { BundlePaper } from './BundlePaper'
 import { SentenceMap } from './SentenceMap'
+import { TakeawayScene } from './Takeaway'
 import styles from './bundle.module.css'
 
-export type BundleStepName = 'start' | 'task' | 'judge' | 'skip' | 'path' | 'lure_tap' | 'pause' | 'overlay' | 'criterion_saved' | 'transfer' | 'finish'
+export type BundleStepName = 'start' | 'task' | 'judge' | 'skip' | 'path' | 'lure_tap' | 'pause' | 'take' | 'recall' | 'overlay' | 'criterion_saved' | 'transfer' | 'finish'
 export type BundleTrackPath = BundlePath | 'none'
 
 export function trackStep(step: BundleStepName, o: { path?: BundleTrackPath; item?: number; hit?: boolean | null } = {}) {
@@ -106,8 +108,12 @@ export interface StudyResult {
   outcome: JudgedOutcome
 }
 
-export function StudyItem({ bundleId, item, index, firstOfType, makeAdapter, paperCatalog, onDone }: { bundleId: string; item: PublicBundleItem; index: number; firstOfType: boolean; makeAdapter?: AdapterFactory; paperCatalog?: LearnerCatalog | null; onDone: (r: StudyResult) => void }) {
-  const [phase, setPhase] = useState<'judge' | 'path'>('judge')
+/**
+ * 공부 문항 — (떠올리기) → 먼저 판단 → 갈래 길 → 가져갈 한 줄(지시문 6 §5 · 문항의 마지막 장면).
+ * `recall`: 같은 유형의 앞 문항에서 한 줄을 채웠으면, 판단 전에 한 곳만 비운 같은 채우기로 먼저 떠올린다.
+ */
+export function StudyItem({ bundleId, typeId, item, index, firstOfType, recall = false, makeAdapter, paperCatalog, onDone }: { bundleId: string; typeId: string; item: PublicBundleItem; index: number; firstOfType: boolean; recall?: boolean; makeAdapter?: AdapterFactory; paperCatalog?: LearnerCatalog | null; onDone: (r: StudyResult) => void }) {
+  const [phase, setPhase] = useState<'recall' | 'judge' | 'path' | 'take'>(recall && takeawayOf(typeId)?.fill ? 'recall' : 'judge')
   const [pending, setPending] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [outcome, setOutcome] = useState<JudgedOutcome | null>(null)
@@ -161,6 +167,7 @@ export function StudyItem({ bundleId, item, index, firstOfType, makeAdapter, pap
     }
   }
 
+  if (phase === 'recall') return <TakeawayScene typeId={typeId} mode="recall" onDone={() => setPhase('judge')} onSkip={() => setPhase('judge')} />
   if (phase === 'judge') {
     return (
       <WithPaper catalog={paperCatalog} item={item} paperMain={paperStatus === 'ready'} cfg={{ onPick: pending ? undefined : (k) => setPicked((p) => (p === k ? null : k)), onStatus: setPaperStatus, mine: picked }}>
@@ -186,7 +193,18 @@ export function StudyItem({ bundleId, item, index, firstOfType, makeAdapter, pap
     )
   }
   if (!outcome || !reveal || !path) return null
-  const done = () => onDone({ path, outcome })
+  const finish = () => onDone({ path, outcome })
+  if (phase === 'take') {
+    const wrong = outcome.choice != null && outcome.answer != null && outcome.choice !== outcome.answer ? outcome.choice : null
+    const itemCase = {
+      itemId: item.id,
+      cue: reveal.cue,
+      trap: wrong != null ? { how: reveal.lureHow[String(wrong)] ?? null, name: outcome.traps[String(wrong)] ?? null } : null,
+    }
+    return <TakeawayScene typeId={typeId} mode="full" itemCase={itemCase} onDone={finish} />
+  }
+  // 유형 한 줄이 있으면 공개 장면 바로 다음이 「가져갈 한 줄」 — 없으면 바로 다음 문항
+  const done = () => (takeawayOf(typeId) ? setPhase('take') : finish())
   return (
     <WithPaper catalog={paperCatalog} item={item} cfg={pathPaper}>
     <div className={styles.panel} data-testid={`bundle-item-${index}`} data-phase="path" data-path={path}>

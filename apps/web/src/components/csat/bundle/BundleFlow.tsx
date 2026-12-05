@@ -109,6 +109,7 @@ export function BundleFlow({ bundle, signedIn, makeAdapter, paperCatalog = null 
             <StudyItem
               key="i0"
               bundleId={bundle.id}
+              typeId={bundle.typeId}
               item={study[0]}
               index={0}
               firstOfType
@@ -124,9 +125,11 @@ export function BundleFlow({ bundle, signedIn, makeAdapter, paperCatalog = null 
             <StudyItem
               key="i1"
               bundleId={bundle.id}
+              typeId={bundle.typeId}
               item={study[1]}
               index={1}
               firstOfType={false}
+              recall
               makeAdapter={makeAdapter}
               paperCatalog={paperCatalog}
               onDone={(r) => {

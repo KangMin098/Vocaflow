@@ -38,7 +38,7 @@ export interface CriterionView {
   original: string | null
   conditions: string
   limit: string
-  sources: { itemId: string; slug: string; href: string }[]
+  sources: { itemId: string; slug: string; href: string; case?: string }[]
 }
 
 export interface CriterionGroup {
@@ -55,7 +55,10 @@ export function criterionViewOf(f: Formula): CriterionView {
     original: mine && mine !== f.text ? f.text : null,
     conditions: f.conditions ?? '',
     limit: f.limit ?? '',
-    sources: f.sources.filter((s) => s.includes('#')).map((s) => ({ itemId: s, slug: toItemSlug(s), href: `/csat/item/${toItemSlug(s)}` })),
+    sources: f.sources.filter((s) => s.includes('#')).map((s) => {
+      const c = f.cases?.[s]?.trim()
+      return { itemId: s, slug: toItemSlug(s), href: `/csat/item/${toItemSlug(s)}`, ...(c ? { case: c } : {}) }
+    }),
   }
 }
 

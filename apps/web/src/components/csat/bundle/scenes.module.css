@@ -147,3 +147,30 @@
   .tok, .tag, .flipNote, .flipNote span, .frameTag, .pin { animation: none; }
   .lid, .lock, .stamp { transform: none; }
 }
+
+/* ── 가져갈 한 줄(지시문 6 §5) — 빈 곳 두 곳 · 낱말 조각 · 사례 세 층 ── */
+.take { display: grid; gap: 22px; justify-items: start; padding: clamp(4px, 2vw, 20px) 0; }
+.takeAsk { margin: 0; font-size: 15px; font-weight: 700; color: var(--sc-sub); }
+.takeLine { margin: 0; font-size: clamp(24px, 4.2vw, 42px); font-weight: 800; letter-spacing: -.03em; line-height: 1.38; }
+.scene[data-mode='recall'] .takeLine { font-size: clamp(20px, 3vw, 30px); }
+.hole { display: inline-flex; align-items: center; justify-content: center; vertical-align: middle; min-width: 4.6em; min-height: 1.25em; padding: 0 .2em; border-radius: 14px; background: var(--sc-ground); box-shadow: inset 0 0 0 3px var(--sc-line); color: var(--sc-ask); transition: box-shadow .3s ease, background-color .3s ease; }
+.hole[data-now='true'] { box-shadow: inset 0 0 0 3px var(--sc-ask); }
+.hole[data-filled='true'] { min-width: 0; padding: 0; background: transparent; box-shadow: none; }
+.bank { display: flex; flex-wrap: wrap; gap: 10px; }
+.bank button { min-height: 52px; padding: 0 20px; border: 2px solid var(--sc-ink); border-radius: 14px; background: #fff; color: var(--sc-ink); font-size: 17px; font-weight: 800; cursor: pointer; transition: opacity .3s ease; }
+.bank button:focus-visible { outline: 3px solid var(--sc-ask); outline-offset: 2px; }
+.bank button:disabled { opacity: .3; border-color: var(--sc-line); cursor: default; }
+.bank button[data-no='true'] { animation: nudge .4s ease; }
+@keyframes nudge { 30% { transform: translateX(-7px); } 70% { transform: translateX(7px); } }
+.cases { display: grid; gap: 10px; max-width: 64ch; margin: 0; animation: fadeIn .6s ease both; }
+.cases > div { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 12px; align-items: baseline; font-size: 16px; }
+.cases dt { margin: 0; font-size: 13px; font-weight: 700; color: var(--sc-sub); }
+.cases dd { margin: 0; }
+.cases > div[data-k='but'] dt { color: var(--sc-twist); }
+@media (max-width: 759px) {
+  .cases > div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bank button[data-no='true'] { animation: none; }
+  .cases { animation: fadeIn .2s ease both; }
+}
