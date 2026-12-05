@@ -23,13 +23,13 @@ type Stage = 0 | 1 | 2
 
 export function sentenceOf(data: GuideSceneData, selected: string | null, stage: Stage): string {
   const c = data.missing.find((x) => x.id === selected)
-  if (!c || stage === 0) return `목표까지 빈 칸이 ${data.missing.length}개 남았어요`
+  if (!c || stage === 0) return `목표까지 남은 자리 ${data.missing.length}개`
   if (stage === 1) {
     const [p, q] = c.sheets.slice(-2).map((x) => x.marks.filter(Boolean).length / Math.max(1, x.marks.length))
     if (c.sheets.length < 2) return '회차 줄을 아직 잇지 못했어요'
     return q > p ? '최근 회차가 더 채워졌어요' : q < p ? '최근 회차에서 줄이 줄었어요' : '두 회차가 같은 길이예요'
   }
-  return c.book ? '오늘은 이 꼭지 하나만 해요' : '이 칸에 맞는 교재가 아직 없어요'
+  return c.book ? '오늘은 이 꼭지 하나만 해요' : '이 자리에 맞는 교재가 아직 없어요'
 }
 
 export function GuideSceneV2({ view, goal, bank, sheets, onBook, onSelect }: {
@@ -96,7 +96,7 @@ export function GuideSceneV2({ view, goal, bank, sheets, onBook, onSelect }: {
   const layout = sceneLayout(data, width, selected, selected ? shownStage : 0)
   const hits = hitBoxes(layout, data, selected)
   const m = sel ? goalEvidenceOf(view, goal, bank, sheets, sel.id as CellId) : null
-  const label = !sel ? `필수 능력 ${data.road.length}칸 중 안정 ${data.road.length - data.missing.length}칸, 남은 칸 ${data.missing.map((c) => `${c.name} ${c.correct}/${c.n}`).join(', ')}`
+  const label = !sel ? `목표까지 남은 자리 ${data.missing.length}개: ${data.missing.map((c) => `${c.name} ${c.correct}/${c.n}`).join(', ')}`
     : shownStage === 1 ? `${sel.name} 회차별 정답 ${sel.sheets.map((x) => `${x.label} ${x.marks.filter(Boolean).length}/${x.marks.length}`).join(', ')}`
       : sel.book ? `${sel.name} 교재 ${sel.book.label}, 오늘 ${sel.book.lessons.filter((x) => x.today).map((x) => `${x.unitNo}단원 ${x.lessonNo}꼭지`).join('')}` : `${sel.name} 교재 없음`
 
@@ -119,7 +119,7 @@ export function GuideSceneV2({ view, goal, bank, sheets, onBook, onSelect }: {
       </div>
       {sel && (
         <div className={s.controls}>
-          <nav className={s.steps} aria-label="이 칸의 단계">
+          <nav className={s.steps} aria-label="이 자리의 단계">
             <button type="button" aria-current={shownStage === 1 ? 'step' : undefined} onClick={() => go(1)}>① 응답</button>
             <span aria-hidden="true" className={s.stepLine} />
             <button type="button" aria-current={shownStage === 2 ? 'step' : undefined} onClick={() => go(2)} disabled={sel.sheets.length === 0}>② 교재</button>

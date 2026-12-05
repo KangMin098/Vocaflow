@@ -4,7 +4,7 @@ import type { GoalReachView } from '../../../../lib/csat/map/v5/compose'
 import type { GoalView } from '../../../../lib/csat/map/v5/load'
 import type { BankView } from '../../../../lib/csat/map/v5/bank-server'
 import type { CellId } from '../../../../lib/csat/map/v5/definition'
-import { goalEvidenceOf, type EvidenceSheet } from '../../../../lib/csat/map/v5/goal-evidence'
+import { cellBookOf, goalEvidenceOf, type EvidenceSheet } from '../../../../lib/csat/map/v5/goal-evidence'
 import type { GuideSceneData, SceneCell } from './types'
 
 /** 「고3 · 수능 중심 의미 — 주제 · 요지 2주 · 2권째(원장 토막)」 → 「주제 · 요지 2주 · 2권째」 */
@@ -15,18 +15,17 @@ export function shortBookLabel(title: string): string {
 
 export function guideSceneDataOf(view: GoalReachView, goal: GoalView | null, bank: BankView | null, sheets: EvidenceSheet[]): GuideSceneData {
   const base = goalEvidenceOf(view, goal, bank, sheets)
-  const order = view.gap?.order.map((g) => g.cell) ?? []
-  const rank = (id: CellId) => { const i = order.indexOf(id); return i < 0 ? order.length : i }
-  const missing: SceneCell[] = [...base.missing].sort((a, b) => rank(a.id) - rank(b.id)).map((c) => {
-    const m = goalEvidenceOf(view, goal, bank, sheets, c.id)
+  // 길 순서 · 교재 유무는 roadOf · cellBookOf 하나만 쓴다(다른 화면과 같은 답)
+  const missing: SceneCell[] = base.missing.map((c) => {
+    const m = goalEvidenceOf(view, goal, bank, sheets, c.id as CellId)
     const own = m.focus?.cell === c.id && m.matches
     const rows = own ? m.focusSheets.slice(-2) : []
-    const lessons = m.book && m.targetCell === c.id ? bank?.lessons[m.book.id] ?? [] : []
+    const cb = cellBookOf(view, bank, c.id as CellId)
     return {
       id: c.id, name: c.name, correct: c.status.correct, n: c.status.n,
       sheets: rows.map((r, i) => ({ label: `${i + 1}차`, date: r.date, marks: r.rows })),
-      book: m.book && m.lesson && lessons.length
-        ? { label: shortBookLabel(m.book.title), lessons: lessons.map((x) => ({ unitNo: x.unitNo, lessonNo: x.lessonNo, items: x.items, done: x.done, today: x.lessonId === m.lesson!.lessonId })) }
+      book: cb.book && cb.lessons.length
+        ? { label: shortBookLabel(cb.book.title), lessons: cb.lessons.map((x) => ({ unitNo: x.unitNo, lessonNo: x.lessonNo, items: x.items, done: x.done, today: x.lessonId === cb.lesson?.lessonId })) }
         : null,
     }
   })
@@ -34,6 +33,6 @@ export function guideSceneDataOf(view: GoalReachView, goal: GoalView | null, ban
     score: view.current.score, grade: view.current.grade, targetGrade: goal?.targetGrade ?? null,
     road: [...base.stable.map((id) => ({ id, stable: true })), ...missing.map((c) => ({ id: c.id, stable: false }))],
     missing,
-    firstId: base.priority?.cell ?? null,
+    firstId: base.road.firstCell,
   }
 }

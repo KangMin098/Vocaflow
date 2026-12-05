@@ -5,9 +5,9 @@
 'use client'
 
 import type { GoalReachView } from '@/lib/csat/map/v5/compose'
-import { plain } from '@/lib/csat/map/v5/plain-words'
 import { gradeMetSays, REACHED_NEXT_SAYS, REACHED_SAYS, scorePendingSays } from './GoalHeroV2'
 import { gradeOfScore } from '@/lib/csat/map/v5/definition'
+import { roadOf } from '@/lib/csat/map/v5/goal-evidence'
 import type { ScoreRecordView, SessionView } from '@/lib/csat/map/v5/load'
 
 export interface ResultPoint { key: string; label: string; at: string; grade: number }
@@ -35,7 +35,7 @@ export function leftSays(current: number | null, target: number | null, cellsLef
   // 등급은 목표에 닿았는데 채울 칸이 남았으면 그 사실을 먼저 말한다(엔진의 도달 판정은 그대로 · 칸까지 채워야 도달)
   if (steps !== null && steps <= 0) return gradeMetSays(cellsLeft, scorePending)
   if (!((steps !== null && steps >= 3) || cellsLeft >= MANY_CELLS)) return null
-  return `목표까지 남은 것: ${plain('채울 칸')} ${cellsLeft}개${steps !== null && steps > 0 ? ` · 등급 ${steps}단계` : ''}`
+  return `목표까지 남은 것: 남은 자리 ${cellsLeft}개${steps !== null && steps > 0 ? ` · 등급 ${steps}단계` : ''}`
 }
 
 const W = 560, H = 220, L = 44, R = 16, T = 16, B = 40
@@ -47,7 +47,7 @@ export interface ProgressToGoalV2Props { view: GoalReachView; scoreRecords: read
 export function ProgressToGoalV2({ view, scoreRecords, sessions = [] }: ProgressToGoalV2Props) {
   const points = pointsOf(scoreRecords, sessions)
   const target = view.gap?.targetGrade ?? null
-  const cellsLeft = view.gap?.order.length ?? 0
+  const cellsLeft = roadOf(view, null).missing.length
   const current = points.length ? points[points.length - 1].grade : null
   const reached = view.reached.cellsMet && view.reached.scoreMet === true
   const change = changeSays(points)

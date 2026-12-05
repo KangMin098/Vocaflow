@@ -52,9 +52,9 @@ export function GoalEvidencePathV2({view,goal,bank,sheets=[],onBook}:{view:GoalR
         {!m.matches&&<p className={s.muted}>회차별 정오는 아직 연결하지 못했어요. 합계는 현재 지도 판정값이에요.</p>}
         <details><summary>분석에 사용한 근거</summary><p>{view.map.window.from?`${view.map.window.from.slice(0,10)}부터 ${view.asOf.slice(0,10)}까지, ${view.map.window.rule==='exams'?'회차':'기간'} 기준 창을 사용했어요.`:'판정할 응답지가 없어요.'}</p>{m.focusSheets.map((r,i)=><p key={`${r.at}-${i}`}>{r.date} · {r.correct}/{r.n}</p>)}<p>안정은 {STABLE_MIN_ITEMS}문항 이상·정답 비율 {STABLE_RATE*100}% 이상이에요. 이미 본 문항은 빼고, 찍음·시간 초과는 정답으로 세지 않아요.</p></details>
       </section>
-      <section><h3>나의 분석 결과</h3><p className={s.metric} data-testid="evidence-required">{ready?`필수 능력 안정 ${m.stable.length}/${m.required.length}`:'필수 능력 판정 대기'}</p><p>{ready?m.missing.length?`아직 안정이 아닌 필수 능력 ${m.missing.length}개`:'필수 능력 자료를 확인해요':'점수만으로 부족한 능력을 정하지 않아요. 기준·목표·응답지를 먼저 연결해요.'}</p>
+      <section><h3>나의 분석 결과</h3><p className={s.metric} data-testid="evidence-required">{ready?`남은 자리 ${m.missing.length}개`:'남은 자리 판정 대기'}</p><p>{ready?m.missing.length?`목표 등급에 필요한 자리 ${m.required.length}개 중 안정 ${m.stable.length}개`:'필요한 자리를 모두 채웠어요':'점수만으로 부족한 능력을 정하지 않아요. 기준·목표·응답지를 먼저 연결해요.'}</p>
         {ready&&m.stable.length>0&&<details><summary>안정으로 확인한 능력</summary>{m.stable.map(id=>{const p=parseCell(id)!,st=statusOf(view.map,id);return <p key={id}>{taskOf(p.task).name} · 난도 {p.level} · {st.correct}/{st.n}</p>})}</details>}
-        <p><strong>{m.focus?.cell===m.priority?.cell?'이번에 먼저':'살펴보는 능력'} · {m.name??'입력부터 준비해요'}</strong></p>{m.focus&&<p>{m.focus.step}등급 준비 단계에서 먼저 볼 능력이에요. 같은 단계의 유형 평균 배점 {m.focus.pointsPerExam}점을 순서에 반영했어요.</p>}<details><summary>순서와 배점의 상세 근거</summary><p data-testid="evidence-priority-reason">{m.reason}</p></details>
+        <p><strong>{m.focus?.cell===m.priority?.cell?'이번에 먼저':'살펴보는 자리'} · {m.name??'입력부터 준비해요'}</strong></p>{m.focus&&<p>{m.focus.step}등급 준비 단계에서 먼저 볼 능력이에요. 같은 단계의 유형 평균 배점 {m.focus.pointsPerExam}점을 순서에 반영했어요.</p>}<details><summary>순서와 배점의 상세 근거</summary><p data-testid="evidence-priority-reason">{m.reason}</p></details>
       </section>
       <section><h3>나의 목표 경로</h3>
         <p className={s.metric}>{m.route==='next'?`다음 · ${m.targetName??'필수 능력 확인'}`:m.book?.title??'추가 근거부터 확인해요'}</p>
