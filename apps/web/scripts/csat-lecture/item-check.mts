@@ -292,7 +292,34 @@ function preJudgmentLeaks(it: ItemEntry, src: Source, ans: number, evidence: Set
   for (const q of enQuotesOf(pre, it.lecture!.open))
     for (const part of q.split(/…|\.\.\./).map((s) => s.trim()))
       if (words(part).length >= 3 && evNorm.some((e) => e.includes(normEn(part)))) out.push(`근거 문장 인용 「${part.slice(0, 30)}」`)
+  // (4) 근거 문장 표지 낱말(검수 세션 21:08 ①) — 판단 전에 정답 근거 문장의 접속사 · 부정 · 한정 같은 표지를 말하면 정답 자리를 짚어 준 것이다
+  for (const m of markerLeaks(it, src, pre)) out.push(m)
   return [...new Set(out)]
+}
+/** 근거 문장의 담화 표지 · 절 큐 — 판단 전에 말하면 정답 자리를 가리킨다 */
+const MARKERS = new Set('but however yet not never only although though instead rather unless while whereas because so therefore thus also nevertheless nonetheless despite even still otherwise hence consequently moreover besides except until'.split(' '))
+/** 특정 절 위치를 짚는 한국어 말(「뒤 절」 「앞 절」 「but 뒤」) */
+const CLAUSE_POS = /(?:앞|뒤|뒷)\s*(?:절|구절)|(?<![A-Za-z])([A-Za-z]+)\s*(?:뒤|앞|다음|이후)(?![가-힣]{2})/g
+function markerLeaks(it: ItemEntry, src: Source, pre: string[]): string[] {
+  const out: string[] = []
+  const evK = new Set([...(it.note.evidence ?? []), ...(it.case_line?.evidence ?? [])])
+  const evWords = new Set(src.sentences.filter((s) => evK.has(s.k)).flatMap((s) => words(s.text)))
+  const otherWords = new Set(src.sentences.filter((s) => !evK.has(s.k)).flatMap((s) => words(s.text)))
+  if (!evWords.size) return out
+  const said = new Set(pre.flatMap((t) => (t.match(/[A-Za-z][A-Za-z']*/g) ?? []).map((w) => w.toLowerCase())))
+  // ① 표지 낱말 — 근거 문장에 있는 표지를 판단 전에 영어로 말한다
+  const mk = [...said].filter((w) => MARKERS.has(w) && evWords.has(w))
+  if (mk.length) out.push(`근거 문장 표지 낱말을 말한다(${mk.join(' · ')})`)
+  // ② 근거 문장에만 있는 4자 이상 영어 낱말
+  const only = [...said].filter((w) => w.length >= 4 && !EN_STOP.has(w) && !MARKERS.has(w) && evWords.has(w) && !otherWords.has(w))
+  if (only.length) out.push(`근거 문장에만 있는 낱말을 말한다(${only.slice(0, 4).join(' · ')})`)
+  // ③ 절 위치 짚기
+  for (const t of pre)
+    for (const m of t.matchAll(CLAUSE_POS)) {
+      if (m[1] && !MARKERS.has(m[1].toLowerCase())) continue
+      out.push(`특정 절 위치를 짚는다(「${m[0].trim()}」)`)
+    }
+  return out
 }
 const QTY_UNIT = /(\d+(?:\.\d+)?)\s*(?:%|퍼센트|배|명|개|년|살|세|달러|원|시간|분|km\b|kg\b)/g // 「위(순위)」는 도표 비교 결과라 원천 수가 아니다
 function factMismatches(it: ItemEntry, src: Source, ans: number | null, evidence: Set<number>): string[] {
