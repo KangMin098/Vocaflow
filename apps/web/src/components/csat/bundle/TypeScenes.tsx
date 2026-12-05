@@ -14,6 +14,9 @@ import { type ReactNode, useState } from 'react'
 import type { TypeScene } from '@/lib/csat/bundles/model'
 import { TYPE_SCENE_BEATS } from '@/lib/csat/bundles/model'
 
+import { BlankOrderScene } from './BlankOrderScenes'
+import { CalcTypeScene } from './ChartNoticeScenes'
+import { MoodTypeScene, ReferTypeScene } from './MoodReferScenes'
 import { circled, Stage, useBeats, useSettled } from './Scenes'
 import styles from './scenes.module.css'
 
@@ -21,6 +24,17 @@ const isEn = (s: string) => /[a-z]/i.test(s) && !/[가-힣]/.test(s)
 const Txt = ({ children }: { children: string }) => (isEn(children) ? <em lang="en">{children}</em> : <>{children}</>)
 
 export function TypeAnswerScene({ scene, answer, beat = null, caption = null }: { scene: TypeScene; answer: number | null; beat?: number | null; caption?: ReactNode | null }) {
+  if (scene.kind === 'blank2' || scene.kind === 'chain') return <BlankOrderScene scene={scene} answer={answer} beat={beat} caption={caption} />
+  if (scene.kind === 'calc') return <CalcTypeScene scene={scene} answer={answer} beat={beat} caption={caption} />
+  if (scene.kind === 'mood' || scene.kind === 'refer') return <MoodOrRefer scene={scene} answer={answer} beat={beat} caption={caption} />
+  return <CoreScene scene={scene} answer={answer} beat={beat} caption={caption} />
+}
+
+function MoodOrRefer({ scene, ...p }: { scene: Extract<TypeScene, { kind: 'mood' | 'refer' }>; answer: number | null; beat: number | null; caption: ReactNode | null }) {
+  return scene.kind === 'mood' ? <MoodTypeScene scene={scene} {...p} /> : <ReferTypeScene scene={scene} {...p} />
+}
+
+function CoreScene({ scene, answer, beat, caption }: { scene: Exclude<TypeScene, { kind: 'mood' | 'refer' | 'blank2' | 'chain' | 'calc' }>; answer: number | null; beat: number | null; caption: ReactNode | null }) {
   const [replay, setReplay] = useState(0)
   const total = TYPE_SCENE_BEATS
   const shown = useBeats(total, beat, replay)

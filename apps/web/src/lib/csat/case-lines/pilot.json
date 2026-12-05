@@ -1,0 +1,216 @@
+{
+  "run": "case-line-pilot",
+  "model": "claude-opus-5-5",
+  "drafted_at": "2026-12-05",
+  "lines": {
+    "M2706#34": {
+      "analysis_version": 5,
+      "analysis_id": "3de817ac-615a-4d46-9e31-1b87c39957f2",
+      "passage_sha": "a04ab4fa702c",
+      "cue": "수집가가 the future presence of the work 를 믿는다고 했으니, 빈칸에는 작품이 미술의 앞날에 남으리라는 확신이 든다",
+      "evidence": [
+        2
+      ],
+      "evidence_base": 0,
+      "quotes": [
+        "the future presence of the work"
+      ]
+    },
+    "M2706#33": {
+      "analysis_version": 5,
+      "analysis_id": "4cf418d1-1551-4fe5-adf0-943b6352c830",
+      "passage_sha": "55787f2d6139",
+      "cue": "a small similarity 로도 오인한다고 했으니, 빈칸에는 감정이 클수록 그렇게 보이는 데 필요한 닮음이 줄어든다는 말이 든다",
+      "evidence": [
+        4
+      ],
+      "evidence_base": 0,
+      "quotes": [
+        "a small similarity"
+      ]
+    },
+    "M2706#20": {
+      "analysis_version": 4,
+      "analysis_id": "ba94cfe3-360f-4bd5-92f4-fd8d9e347c3d",
+      "passage_sha": "83672e0f1b35",
+      "cue": "Instructors must raise 로 지도자가 참여자의 인식을 키워야 한다고 못 박고, 활동 원리를 알게 하라는 쪽으로 편다",
+      "evidence": [
+        5
+      ],
+      "evidence_base": 0,
+      "quotes": [
+        "Instructors must raise"
+      ]
+    },
+    "M2509#20": {
+      "analysis_version": 4,
+      "analysis_id": "967b5380-1cd7-4f2d-b5c9-e9f2651a674f",
+      "passage_sha": "e0953f8aae52",
+      "cue": "It is critical that 뒤에서 참여자가 정보의 신뢰성을 지켜야 한다고 판단하고, 그것이 합리적인 공동체를 받친다고 덧붙인다",
+      "evidence": [
+        5
+      ],
+      "evidence_base": 0,
+      "quotes": [
+        "It is critical that"
+      ]
+    },
+    "M2606#22": {
+      "analysis_version": 4,
+      "analysis_id": "4743b851-30f7-4337-8563-869f866baf9b",
+      "passage_sha": "3008db388047",
+      "cue": "정보와 의미는 다르다고 연 글이 Interpretation is at the core 로 해석이 모든 일의 중심이라고 닫는다",
+      "evidence": [
+        5
+      ],
+      "evidence_base": 0,
+      "quotes": [
+        "Interpretation is at the core"
+      ]
+    },
+    "M2509#22": {
+      "analysis_version": 4,
+      "analysis_id": "61f9c992-ab4f-4369-8e89-606ed56ee2aa",
+      "passage_sha": "bc44671ce120",
+      "cue": "They are learnt 로 도덕은 타고나지 않고 배운다고 한 뒤, 인간 사회 안에서만 도덕으로 이해된다고 범위를 좁힌다",
+      "evidence": [
+        4,
+        5
+      ],
+      "evidence_base": 0,
+      "quotes": [
+        "They are learnt"
+      ]
+    },
+    "M2609#21": {
+      "analysis_version": 4,
+      "analysis_id": "a3ba8858-172f-433f-9fc5-7408ee0ae67a",
+      "passage_sha": "7a8d7af70b91",
+      "cue": "Note names repeat 는 주파수가 두 배 · 절반이 되는 지각 현상 때문이고, 집에 돌아온 느낌이 바로 그 현상이다",
+      "evidence": [
+        1
+      ],
+      "evidence_base": 0,
+      "quotes": [
+        "Note names repeat"
+      ]
+    },
+    "M2509#21": {
+      "analysis_version": 4,
+      "analysis_id": "d86417ab-26dd-4ff9-b68f-3df3e0fcfcac",
+      "passage_sha": "0a06275cc95a",
+      "cue": "현지인과 did not spend significant time 이라 했으니, 베란다 관찰은 연구 대상과 거의 안 만났다는 뜻이다",
+      "evidence": [
+        4
+      ],
+      "evidence_base": 0,
+      "quotes": [
+        "did not spend significant time"
+      ]
+    },
+    "M2609#39": {
+      "analysis_version": 4,
+      "analysis_id": "b7a1f79a-59b5-4c76-81e0-579cc9c9e45f",
+      "passage_sha": "b1e69c1239e2",
+      "cue": "artefacts that have survived 뒤에 살아남은 것이 더 중요하진 않다는 주어진 문장이 와야 피라미드로 이어진다",
+      "evidence": [
+        3
+      ],
+      "evidence_base": 0,
+      "quotes": [
+        "artefacts that have survived"
+      ]
+    },
+    "M2609#38": {
+      "analysis_version": 4,
+      "analysis_id": "d2e0ba1e-d753-407c-9b49-7fdecea2fba7",
+      "passage_sha": "b2e98d8ed8a1",
+      "cue": "앞 주어가 나무 하나라 It signals to them 이 받을 복수 명사가 없고, 계절 변화를 감지한다는 주어진 문장이 그 자리를 채운다",
+      "evidence": [
+        5
+      ],
+      "evidence_base": 0,
+      "quotes": [
+        "It signals to them"
+      ]
+    },
+    "M2706#37": {
+      "analysis_version": 4,
+      "analysis_id": "f3628ef5-dee4-4ed7-92ab-c8680dbb220c",
+      "passage_sha": "cf151d537d8a",
+      "cue": "In saying that 이 받을 말은 스펙터클이 문화의 틀 안에서 작동한다는 주어진 글뿐이라 (C)가 그 바로 뒤에 붙는다",
+      "evidence": [
+        5
+      ],
+      "evidence_base": 0,
+      "quotes": [
+        "In saying that"
+      ]
+    },
+    "M2706#36": {
+      "analysis_version": 4,
+      "analysis_id": "344220f8-e547-4690-8cc5-750fb1fdcbe0",
+      "passage_sha": "fd6d2e3a7db7",
+      "cue": "(C) 끝의 Nor are individual plants 가 공격받는 식물도 혼자가 아니라고 예고하고, 화학 신호를 보내는 (B)가 받는다",
+      "evidence": [
+        8
+      ],
+      "evidence_base": 0,
+      "quotes": [
+        "Nor are individual plants"
+      ]
+    },
+    "M2606#18": {
+      "analysis_version": 4,
+      "analysis_id": "019cfcaa-7582-40a9-8c24-f34dd6996915",
+      "passage_sha": "b2536cf64e92",
+      "cue": "전시를 보고 광부 시절이 떠오른 건 배경이고, I’m wondering if there are 로 전시 안내 봉사 자리를 묻는다",
+      "evidence": [
+        3
+      ],
+      "evidence_base": 0,
+      "quotes": [
+        "I’m wondering if there are"
+      ]
+    },
+    "M2509#18": {
+      "analysis_version": 4,
+      "analysis_id": "131206cc-99cd-4c36-97d8-eaf6cb944cfe",
+      "passage_sha": "aa438f0d563c",
+      "cue": "충성에 감사한다는 말은 배경이고, offer you an exclusive promotion 으로 할인과 쿠폰을 묶은 행사를 알린다",
+      "evidence": [
+        1
+      ],
+      "evidence_base": 0,
+      "quotes": [
+        "offer you an exclusive promotion"
+      ]
+    },
+    "M2609#40": {
+      "analysis_version": 5,
+      "analysis_id": "e442b478-5850-4a81-a055-9ead92c78353",
+      "passage_sha": "542f10795961",
+      "cue": "the work of several hands 면 인물이 크게 바뀐다고 했으니, 요약문 둘째 칸에는 크게 바뀐다는 쪽의 말이 든다",
+      "evidence": [
+        7
+      ],
+      "evidence_base": 0,
+      "quotes": [
+        "the work of several hands"
+      ]
+    },
+    "M2509#40": {
+      "analysis_version": 5,
+      "analysis_id": "4580e07f-59e1-483e-b7c2-8c1a2be8c7e9",
+      "passage_sha": "8c924675d7b3",
+      "cue": "사람 말은 a restricted number of sounds 를 엮어 무한한 메시지를 만든다고 했으니, 둘째 칸에는 정해진 수의 소리가 든다",
+      "evidence": [
+        5
+      ],
+      "evidence_base": 0,
+      "quotes": [
+        "a restricted number of sounds"
+      ]
+    }
+  }
+}

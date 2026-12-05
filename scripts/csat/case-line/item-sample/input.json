@@ -1,0 +1,427 @@
+{
+  "name": "item-sample",
+  "items": [
+    {
+      "id": "2026#18",
+      "type_id": "R-PURPOSE",
+      "gold": true,
+      "bind": {
+        "analysis_id": "f2415af3-d1e5-4b27-9787-5adf6d328db1",
+        "version": 4,
+        "passage_sha": "37797dec4adf"
+      },
+      "takeaway": {
+        "core": "이미 일어난 일은 배경, 시키는 일이 목적.",
+        "method": "선지에서는 동사 하나, 목적어 하나."
+      },
+      "stem": "다음 글의 목적으로 가장 적절한 것은?",
+      "sentences": [
+        {
+          "k": 0,
+          "text": "Dear students, I am Amanda Clark, the school club director, and I am writing to you about our school clubs."
+        },
+        {
+          "k": 1,
+          "text": "Over the last few semesters, there have been requests for more diverse school clubs."
+        },
+        {
+          "k": 2,
+          "text": "For this reason, the school decided to expand the number of clubs for extracurricular activities."
+        },
+        {
+          "k": 3,
+          "text": "This provides students with an opportunity to make additional clubs."
+        },
+        {
+          "k": 4,
+          "text": "Students can make any type of club based on their various interests, such as hip-hop, K-pop dancing, or coding."
+        },
+        {
+          "k": 5,
+          "text": "Therefore, I am encouraging you to submit a proposal for a new club that you would like to create."
+        },
+        {
+          "k": 6,
+          "text": "Please turn this in to my office by the end of this week."
+        },
+        {
+          "k": 7,
+          "text": "I look forward to seeing your great ideas."
+        },
+        {
+          "k": 8,
+          "text": "Best regards, Amanda Clark"
+        }
+      ],
+      "choices": [
+        "동아리 활동에 대한 만족도를 조사하려고",
+        "동아리 개설 제안서 제출을 독려하려고",
+        "체험 활동 결과 보고서를 요청하려고",
+        "동아리 신규 회원 모집을 공지하려고",
+        "방과 후 활동 프로그램을 설명하려고"
+      ],
+      "answer": 2,
+      "locus": {
+        "sentence_index": [
+          6,
+          7
+        ],
+        "quote": "Therefore, I am encouraging you to submit a proposal for a new club that you would like to create.",
+        "reasoning": "I am encouraging you to submit 은 수신자(학생)에게 요구하는 유일한 행동이고, 바로 다음 문장 Please turn this in to my office by the end of this week 가 마감까지 붙여 그 요구를 확정한다. 앞의 문장들은 모두 학교가 이미 끝낸 결정이라 학생이 할 일이 없다."
+      },
+      "design_intent": "학교가 이미 한 일(동아리 수 확대)과 학생이 할 일(제안서 제출)을 앞뒤로 붙여 놓았다. 앞의 결정 문장을 목적으로 읽으면 프로그램 설명이나 모집 공지로 새고, Therefore 뒤 문장을 잡아야만 제출 독려로 좁혀진다.",
+      "choice_analysis": [
+        {
+          "n": 1,
+          "trap": "부분 사실",
+          "verdict": "distractor",
+          "why_tempting": "둘째 문장 there have been requests for more diverse school clubs 를 만족도 조사 결과로 읽으면 조사라는 서술어가 붙는다.",
+          "how_to_reject": "requests 는 이미 접수된 배경일 뿐이고, 편지 어디에도 survey·how satisfied 같은 조사 요청이 없다. 학생에게 요구하는 행동은 여섯째 문장의 submit 하나뿐이다."
+        },
+        {
+          "n": 2,
+          "verdict": "correct",
+          "why_correct": "화행 동사 'I am encouraging you to' 가 선지 ②의 '독려하려고' 와, 목적어 'submit a proposal for a new club' 이 '동아리 개설 제안서 제출' 과 그대로 대응한다. 바로 뒤 'Please turn this in to my office by the end of this week' 가 명령형과 마감으로 같은 행동을 되풀이해 이것이 편지의 용건임을 못 박는다.",
+          "confirmed_at": {
+            "note": "앞 문장의 'the school decided to expand the number of clubs' 는 학교가 이미 끝낸 결정이라 학생에게 요구하는 행동이 없다",
+            "sentence_index": [
+              6,
+              7
+            ]
+          }
+        },
+        {
+          "n": 3,
+          "trap": "어휘 함정",
+          "verdict": "distractor",
+          "why_tempting": "제출을 요청한다는 화행이 지문의 submit·turn this in 과 정확히 겹쳐, 제출물 이름만 바꿔 놓아도 맞아 보인다. extracurricular activities 라는 어구도 체험 활동으로 옮겨 읽힌다.",
+          "how_to_reject": "여섯째 문장에서 제출 대상은 a proposal for a new club 이다. 결과 보고서에 해당하는 report·result 가 지문에 없다. 이 선지는 서술어가 아니라 목적어에서 갈린다."
+        },
+        {
+          "n": 4,
+          "trap": "주체 역전",
+          "verdict": "distractor",
+          "why_tempting": "동아리 수를 늘린다는 넷째·다섯째 문장이 신입 회원을 받는 이야기처럼 읽힌다.",
+          "how_to_reject": "다섯째 문장은 Students can make any type of club 로 학생이 동아리를 만드는 쪽이다. 동아리가 회원을 뽑는 방향(join·recruit·member)의 표현이 지문에 없다."
+        },
+        {
+          "n": 5,
+          "trap": "범위 과대",
+          "verdict": "distractor",
+          "why_tempting": "셋째 문장의 extracurricular activities 와 다섯째 문장의 hip-hop, K-pop dancing, or coding 예시가 프로그램 소개문처럼 보인다.",
+          "how_to_reject": "예시는 만들 수 있는 동아리의 종류일 뿐이고, 여섯째·일곱째 문장의 요구와 마감을 설명이라는 서술어로는 덮을 수 없다."
+        }
+      ]
+    },
+    {
+      "id": "M2609#18",
+      "type_id": "R-PURPOSE",
+      "gold": true,
+      "bind": {
+        "analysis_id": "5035d515-1365-4b80-b2a9-4eed53526d5d",
+        "version": 4,
+        "passage_sha": "f1a37491415d"
+      },
+      "takeaway": {
+        "core": "이미 일어난 일은 배경, 시키는 일이 목적.",
+        "method": "선지에서는 동사 하나, 목적어 하나."
+      },
+      "stem": "다음 글의 목적으로 가장 적절한 것은?",
+      "sentences": [
+        {
+          "k": 0,
+          "text": "Dear AI summer program participants, I am your instructor John Phillips."
+        },
+        {
+          "k": 1,
+          "text": "I am excited about your enthusiasm for expanding your familiarity with AI by registering for our AI summer program."
+        },
+        {
+          "k": 2,
+          "text": "Thanks to your interest, more participants enrolled in our program than we expected."
+        },
+        {
+          "k": 3,
+          "text": "Therefore, the original lecture room does not have enough seating for all the participants."
+        },
+        {
+          "k": 4,
+          "text": "So, we have decided to move the location to make space for everyone."
+        },
+        {
+          "k": 5,
+          "text": "The program was supposed to be held in classroom 502 in the Ranark building, but it will be changed to classroom 103 in the Whitewood building."
+        },
+        {
+          "k": 6,
+          "text": "Thank you for your understanding."
+        },
+        {
+          "k": 7,
+          "text": "I am looking forward to meeting you all."
+        },
+        {
+          "k": 8,
+          "text": "Sincerely, John Phillips"
+        }
+      ],
+      "choices": [
+        "여름 프로그램 참여 동기를 조사하려고",
+        "여름 프로그램 장소 변경을 알리려고",
+        "새로운 여름 프로그램을 홍보하려고",
+        "여름 프로그램 강사를 섭외하려고",
+        "여름 프로그램 취소를 통보하려고"
+      ],
+      "answer": 2,
+      "locus": {
+        "sentence_index": [
+          5,
+          6
+        ],
+        "quote": "So, we have decided to move the location to make space for everyone.",
+        "reasoning": "we have decided to + 동사원형이 이 편지의 유일한 결정 통보이고 그 결정 내용이 move the location 이다. 바로 다음 문장이 502호에서 103호로 바뀐다고 구체적으로 적어 이 결정이 프로그램 진행을 전제한 장소 교체임을 못 박는다."
+      },
+      "design_intent": "등록 감사·정원 초과·장소 변경을 인과 사슬로 이어 놓고, 변경 전후 강의실을 구체적으로 병기했다. 사슬의 앞부분(등록·관심)에 눈이 멈추면 모집·홍보로, 변경을 강하게 읽으면 취소로 새게 만든 설계다.",
+      "choice_analysis": [
+        {
+          "n": 1,
+          "trap": "부분 사실",
+          "verdict": "distractor",
+          "why_tempting": "둘째 문장의 your enthusiasm 과 셋째 문장의 Thanks to your interest 가 참여 동기를 화제로 삼은 것처럼 읽힌다.",
+          "how_to_reject": "두 문장 모두 등록이 이미 끝난 뒤의 인사이고, 수신자에게 무엇을 답하라는 요구(tell us·please answer)가 없다. 요구가 나오는 자리는 다섯째 문장의 결정 통보뿐이다."
+        },
+        {
+          "n": 2,
+          "verdict": "correct",
+          "why_correct": "통보 화행 'we have decided to' 의 목적어 'move the location' 이 선지 ②의 '장소 변경' 과 대응하고, 다음 문장 'it will be changed to classroom 103 in the Whitewood building' 이 바뀐 자리를 명시해 '알리려고'(통보)까지 확정한다. 프로그램 자체는 예정대로 열리므로 결정의 대상은 장소 하나뿐이다.",
+          "confirmed_at": {
+            "note": "결정 화행은 5번 문장, 바뀐 장소의 내용은 6번 문장에 나뉘어 있다",
+            "sentence_index": [
+              5,
+              6
+            ]
+          }
+        },
+        {
+          "n": 3,
+          "trap": "무관",
+          "verdict": "distractor",
+          "why_tempting": "AI summer program 이라는 명사가 다섯 선지에 모두 들어 있어 프로그램 소개로 읽으면 홍보가 자연스러워 보인다.",
+          "how_to_reject": "첫 줄 수신자가 AI summer program participants 로 이미 등록을 마친 사람들이고, 셋째 문장은 예상보다 많이 등록됐다고 적는다. 등록을 권하는 표현(sign up·register now)이 지문에 없다."
+        },
+        {
+          "n": 4,
+          "trap": "주체 역전",
+          "verdict": "distractor",
+          "why_tempting": "instructor 라는 낱말이 지문 첫 문장에 그대로 나와 강사 이야기가 용건처럼 보인다.",
+          "how_to_reject": "첫 문장이 I am your instructor John Phillips 이므로 발신자가 이미 강사다. 누군가를 섭외하는 방향의 표현(looking for an instructor)이 지문에 없다."
+        },
+        {
+          "n": 5,
+          "trap": "반대 진술",
+          "verdict": "distractor",
+          "lure_quote": "the original lecture room does not have enough seating",
+          "why_tempting": "정원이 모자란다는 넷째 문장과 we have decided 라는 결정 표현이 겹쳐 나쁜 소식으로 넘겨짚게 된다.",
+          "how_to_reject": "다섯째 문장의 결정 내용이 move the location 이고 여섯째 문장은 새 강의실 번호까지 준다. cancel·call off 가 없고, 여덟째 문장은 만나기를 기다린다고 적어 진행을 전제한다."
+        }
+      ]
+    },
+    {
+      "id": "M2706#18",
+      "type_id": "R-PURPOSE",
+      "gold": true,
+      "bind": {
+        "analysis_id": "e1a0c9ff-51ae-4814-aa96-488aff29c466",
+        "version": 5,
+        "passage_sha": "78fcb71cd02d"
+      },
+      "takeaway": {
+        "core": "이미 일어난 일은 배경, 시키는 일이 목적.",
+        "method": "선지에서는 동사 하나, 목적어 하나."
+      },
+      "stem": "다음 글의 목적으로 가장 적절한 것은?",
+      "sentences": [
+        {
+          "k": 0,
+          "text": "Dear Ben Harper, My name is Reese Johnson, and I work for the Tuscanyville Homerun Derby."
+        },
+        {
+          "k": 1,
+          "text": "We recently saw a video of your baseball team and were especially impressed by your power hitting."
+        },
+        {
+          "k": 2,
+          "text": "Every year, we gather together all of the best baseball hitters from Tuscanyville for a homerun competition."
+        },
+        {
+          "k": 3,
+          "text": "It is a very popular event in our community, and we would like to ask you to join the competition this year."
+        },
+        {
+          "k": 4,
+          "text": "You would be an excellent participant, and we know you would enjoy the experience."
+        },
+        {
+          "k": 5,
+          "text": "Based on the popularity you gained from the video, we have no doubt the crowds here will love you."
+        },
+        {
+          "k": 6,
+          "text": "We are looking forward to your positive response."
+        },
+        {
+          "k": 7,
+          "text": "Sincerely, Reese Johnson"
+        }
+      ],
+      "choices": [
+        "홈런 대회 참가 선수를 발표하려고",
+        "야구 경기 일정 변경을 공지하려고",
+        "홈런 대회 참가를 요청하려고",
+        "경기 녹화에 대한 허가를 구하려고",
+        "야구 경기 관람권 환불 절차를 안내하려고"
+      ],
+      "answer": 3,
+      "locus": {
+        "sentence_index": [
+          4
+        ],
+        "quote": "It is a very popular event in our community, and we would like to ask you to join the competition this year.",
+        "reasoning": "we would like to ask you to + 동사원형은 이 편지에서 유일하게 수신자에게 행동을 요구하는 표현이고, 요구된 행동이 join the competition 이다. 앞뒤 문장(칭찬·기대)은 모두 이 요청을 뒷받침하는 근거일 뿐 별도의 용건을 만들지 않는다."
+      },
+      "design_intent": "지문 앞부분에 영상 시청(2번 문장)·대회 소개(3번 문장)·칭찬을 깔아 두고 용건은 4번 문장의 등위절 뒤쪽(and we would like to ask you to join)에 두었다. 소재 명사(대회·영상·야구)만 훑으면 발표·녹화 허가 쪽으로 새고, ask 의 목적어 join the competition 까지 읽어야 요청 대상이 확정되는 설계다.",
+      "choice_analysis": [
+        {
+          "n": 1,
+          "trap": "부분 사실",
+          "verdict": "distractor",
+          "why_tempting": "선지의 대회·참가 선수라는 명사가 지문의 homerun competition, best baseball hitters 와 그대로 겹쳐서, 3번 문장 we gather together all of the best baseball hitters 를 선수 명단 발표로 읽게 된다.",
+          "how_to_reject": "4번 문장이 we would like to ask you to join 이므로 수신자는 아직 참가자가 아니다. 지문 어디에도 announce·the following players 같은 발표 표현이 없다."
+        },
+        {
+          "n": 2,
+          "trap": "무관",
+          "verdict": "distractor",
+          "why_tempting": "야구·대회라는 소재가 맞고, Every year 와 this year 라는 시간 표현이 있어 일정 이야기로 넘겨짚게 된다.",
+          "how_to_reject": "지문에 날짜·시각이 하나도 없고 change·reschedule·postpone 류의 변경 동사도 없다. Every year 는 3번 문장에서 대회가 해마다 열린다는 연례성을, this year 는 4번 문장에서 참가 요청의 시점을 말할 뿐이다."
+        },
+        {
+          "n": 3,
+          "verdict": "correct",
+          "why_correct": "요청 화행 동사 'we would like to ask you to' 가 선지 ③의 '요청하려고' 와, 그 목적어 'join the competition this year' 가 '홈런 대회 참가' 와 낱말 단위로 맞물린다. 이 편지에서 수신자가 할 행동을 요구하는 문장은 이 하나뿐이고, 나머지는 그 요청을 뒷받침하는 칭찬과 기대다.",
+          "confirmed_at": {
+            "note": "5번 문장 'You would be an excellent participant' 와 6번 문장은 4번 문장 요청의 근거일 뿐 새 용건이 아니다",
+            "sentence_index": [
+              4
+            ]
+          }
+        },
+        {
+          "n": 4,
+          "trap": "어휘 함정",
+          "verdict": "distractor",
+          "why_tempting": "둘째 문장의 We recently saw a video of your baseball team 에 영상이 실제로 나와, 그 영상을 앞으로 찍을 경기 녹화로 옮겨 읽으면 허가를 구한다는 서술이 붙는다.",
+          "how_to_reject": "영상은 2번 문장에서 이미 본 것이고 6번 문장에서도 the popularity you gained from the video 로 과거의 것으로 되받는다. permission·allow·record 에 해당하는 어구가 없고, 4번 문장의 요청 대상은 join the competition 이다."
+        },
+        {
+          "n": 5,
+          "trap": "지문 밖 상식",
+          "verdict": "distractor",
+          "why_tempting": "대회를 여는 주최 측 편지라는 상황에서 관람권·환불 같은 운영 사무를 떠올리기 쉽다.",
+          "how_to_reject": "지문에 ticket·refund·fee 에 해당하는 어구가 한 번도 없다. 돈 이야기 자체가 없으므로 둘째 문장부터 마지막 문장까지 어느 자리도 근거가 되지 않는다."
+        }
+      ]
+    },
+    {
+      "id": "2026#29",
+      "type_id": "R-GRAMMAR",
+      "gold": true,
+      "bind": {
+        "analysis_id": "cbf7a6cc-ff3a-4845-8722-d9b16bf76502",
+        "version": 5,
+        "passage_sha": "f957f6feae57"
+      },
+      "takeaway": {
+        "core": "밑줄 자리가 요구하는 형태를 먼저 정한다.",
+        "method": "뜻이 아니라 구조로 맞댄다."
+      },
+      "stem": "다음 글의 밑줄 친 부분 중, 어법상 틀린 것은?",
+      "sentences": [
+        {
+          "k": 0,
+          "text": "We are exceptionally smart, and this helps us adapt to a wide range of environments."
+        },
+        {
+          "k": 1,
+          "text": "But we are not nearly smart enough as individuals ① to solve the adaptive problems that confronted modern humans as they spread across the globe."
+        },
+        {
+          "k": 2,
+          "text": "The package of tools, foraging techniques, ecological knowledge, and social arrangements used by any group of foragers ② being far too complex for any individual to create."
+        },
+        {
+          "k": 3,
+          "text": "We are able to learn all the things we need to know in each of the many different environments ③ in which we live only because we acquire information from others."
+        },
+        {
+          "k": 4,
+          "text": "We are much better at learning from others than other species are, and we are ④ motivated to learn from others even when we do not understand why our models are doing what they are doing."
+        },
+        {
+          "k": 5,
+          "text": "This psychology allows human populations to accumulate pools of adaptive information that ⑤ greatly exceed the inventive capacities of individuals."
+        }
+      ],
+      "choices": [
+        "to solve the adaptive problems that confronted modern humans as they spread across the globe. The package of tools, foraging techniques, ecological knowledge, and social arrangements used by any group of foragers",
+        "being far too complex for any individual to create. We are able to learn all the things we need to know in each of the many different environments",
+        "in which we live only because we acquire information from others. We are much better at learning from others than other species are, and we are",
+        "motivated to learn from others even when we do not understand why our models are doing what they are doing. This psychology allows human populations to accumulate pools of adaptive information that",
+        "greatly exceed the inventive capacities of individuals. * forage: 구하러 다니다"
+      ],
+      "answer": 2,
+      "locus": {
+        "sentence_index": [
+          3
+        ],
+        "quote": "used by any group of foragers ② being far too complex for any individual to create",
+        "reasoning": "used by any group of foragers는 주어 The package를 뒤에서 꾸미는 과거분사구라 정동사가 아니다. [3]에는 정동사가 하나도 없으므로 being 자리에 정동사가 와야 하고, 주어 The package는 단수이며 앞뒤 [2][4]가 현재시제로 일반 사실을 서술하므로 is가 맞다."
+      },
+      "design_intent": "[3]의 주어 The package of tools ... used by any group of foragers를 길게 늘이고 그 뒤에 being을 두어 정동사가 없는 문장을 만들었다. used가 동사처럼 보여 문장이 이미 동사를 가진 것처럼 착각하게 하는 장치다.",
+      "choice_analysis": [
+        {
+          "n": 1,
+          "verdict": "distractor",
+          "how_to_reject": "① 자리의 to — [2]의 not nearly smart enough as individuals to solve ... 는 '형용사 + enough + to부정사' 구문이라 to부정사가 맞다."
+        },
+        {
+          "n": 2,
+          "trap": "정동사 부재",
+          "verdict": "correct",
+          "why_correct": "인용에서 'used by any group of foragers' 가 수식구라는 점과 그 뒤 'being far too complex' 가 문장의 유일한 술어 자리라는 점이 맞물린다. 주어 The package(단수)에 현재 일반 서술이므로 being → is로 고쳐야 한다.",
+          "confirmed_at": {
+            "note": "입력 choices 필드는 밑줄 낱말이 아니라 다음 밑줄 직전까지의 지문 조각을 담고 있어(각주 잔여 포함) 선지 표시용으로 쓰면 안 된다. 실제 선지는 각 원문자 바로 뒤 밑줄 어구다 — 보고에 기록. 수정형은 is 하나로 통일(이전 locus 의 was/is 병기 해소 — 앞뒤 문장 현재시제 근거).",
+            "sentence_index": [
+              3
+            ]
+          }
+        },
+        {
+          "n": 3,
+          "verdict": "distractor",
+          "how_to_reject": "③ 자리의 in — [4]에서 live는 목적어를 받지 않는 자동사이므로 선행사 environments를 받으려면 전치사가 필요하다. in which we live 뒤는 완전한 절이라 형태가 맞다."
+        },
+        {
+          "n": 4,
+          "verdict": "distractor",
+          "how_to_reject": "④ 자리의 motivated — [5]의 we are motivated to learn에서 우리는 동기를 '부여받는' 쪽이고 motivate는 타동사인데 뒤에 목적어가 없으므로 수동형 과거분사가 맞다."
+        },
+        {
+          "n": 5,
+          "verdict": "distractor",
+          "how_to_reject": "⑤ 자리의 greatly — [6]의 that은 pools of adaptive information(복수 pools)을 받는 주격 관계대명사이므로 exceed가 복수 동사로 맞고, greatly는 동사를 꾸미는 부사다."
+        }
+      ]
+    }
+  ]
+}

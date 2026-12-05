@@ -22,7 +22,7 @@ import { NextResponse } from 'next/server'
 import { existingAttempt, judgeFirstEligible, loadApplyCandidate, loadDxChoice, mainDistractorOf, priorExposure, saveItemAnswer } from '@/lib/csat/attempts/answer-server'
 import { loadItemAnswers, nextReviewAt, type ItemAnswerPhase, type ItemAnswerResponse } from '@/lib/csat/attempts/item-answer'
 import { learnerContext, readJson } from '@/lib/csat/diagnosis/route-helpers'
-import { BUNDLE_ID, bundleAcceptEvidence, bundleHasItem } from '@/lib/csat/bundles/load'
+import { bundleAcceptEvidence, bundleHasItem, isFlowId } from '@/lib/csat/bundles/load'
 import { canRevealItem, revealHeldResponse } from '@/lib/csat/embargo-gate'
 import { fromItemSlug } from '@/lib/csat/item-slug'
 import { loadTheaterAnswer } from '@/lib/csat/judgment-reveal'
@@ -58,7 +58,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ slug: s
   const mutationId = typeof o.clientMutationId === 'string' && UUID.test(o.clientMutationId) ? o.clientMutationId.toLowerCase() : null
   const sessionId = typeof o.sessionId === 'string' && o.sessionId.length >= 8 && o.sessionId.length <= 120 ? o.sessionId : null
   const analysisVersion = typeof o.analysisVersion === 'number' && Number.isInteger(o.analysisVersion) ? o.analysisVersion : o.analysisVersion === null ? null : undefined
-  const bundleId = o.bundle == null ? null : typeof o.bundle === 'string' && BUNDLE_ID.test(o.bundle) ? o.bundle : undefined
+  const bundleId = o.bundle == null ? null : typeof o.bundle === 'string' && isFlowId(o.bundle) ? o.bundle : undefined
   const dx = o.dx == null ? null : typeof o.dx === 'string' && UUID.test(o.dx) ? o.dx.toLowerCase() : undefined
   const choiceIn = typeof o.choice === 'number' && Number.isInteger(o.choice) && o.choice >= 1 && o.choice <= 5 ? (o.choice as ItemAnswerResponse['choice']) : null
   const evidenceSentence = o.evidenceSentence == null ? null : typeof o.evidenceSentence === 'number' && Number.isInteger(o.evidenceSentence) && o.evidenceSentence >= 0 && o.evidenceSentence < 400 ? o.evidenceSentence : undefined

@@ -1,0 +1,228 @@
+{
+  "2015#34": {
+    "fact_errors": [
+      "lures.3.long trap 이 t=sentence:4 인데 내용은 (A)(sentence:2)의 사례/귀결 관계 — 강조 위치 오류(lureSpots 3=[2]와도 불일치)"
+    ],
+    "content": 68,
+    "delivery": 16,
+    "padding": [
+      "lure 5 long: '두 칸 모두 그럴듯한 연결어가 들어 있어요. 연결어만 보면 문장이 이어지는 것 같죠.' — 근거 없는 일반론",
+      "'한 칸만 맞는 부분 사실이에요.' 2017#42와 같은 문장"
+    ],
+    "verdict": "FAIL",
+    "notes": "(A)·(B) 근거와 정답 쌍은 맞다. 오답 3의 trap 조각이 (A)를 설명하면서 sentence:4((B) 문장)를 강조해 위치가 어긋난다."
+  },
+  "2017#42": {
+    "fact_errors": [],
+    "content": 72,
+    "delivery": 17,
+    "padding": [
+      "lure 5 reject: '(B)도 빠른 템포가 아니라 느리다고 했죠' — 선지가 slower라는 뜻이나 주어가 모호"
+    ],
+    "verdict": "PASS",
+    "notes": "clumsier ↔ precise 대비와 4초 간격→faster 근거 정확. 오답 짝 lureHow와 강의 일치."
+  },
+  "2018#42": {
+    "fact_errors": [],
+    "content": 73,
+    "delivery": 18,
+    "padding": [],
+    "verdict": "PASS",
+    "notes": "부정 틀(almost no one can)과 too close·objectivity 근거가 정답을 받친다. 오답 짝 모두 선지와 일치."
+  },
+  "2026#18": {
+    "fact_errors": [],
+    "content": 74,
+    "delivery": 18,
+    "padding": [],
+    "verdict": "PASS",
+    "notes": "배경/요청 구분, encouraging you to submit 근거 정확. 오답 1·3·4·5 lureHow와 강의 일치."
+  },
+  "2026#42": {
+    "fact_errors": [],
+    "content": 72,
+    "delivery": 17,
+    "padding": [
+      "lure 1 long: '일 번 고른 친구들' — 다소 구어체"
+    ],
+    "verdict": "PASS",
+    "notes": "Without 조건 → likely 필요, (e) 정답 정확. 각 오답의 정당화(movement 반복, some modern writers 주체 등) 사실과 맞다."
+  },
+  "2026#44": {
+    "fact_errors": [],
+    "content": 74,
+    "delivery": 18,
+    "padding": [],
+    "verdict": "PASS",
+    "notes": "Mia thanked (c) her → 사서. (a)(b)(d)(e)=Mia 판정과 각 trap 위치 정확."
+  },
+  "2026#43": {
+    "fact_errors": [],
+    "content": 71,
+    "delivery": 17,
+    "padding": [
+      "lure 1 cue3: '마무리로 끝나는 단락은 대개 맨 뒤예요.' — 근거 없는 일반화"
+    ],
+    "verdict": "PASS",
+    "notes": "D-C-B 고리(약속→권한→the book Mia had chosen) 정확. 오답 3의 함정 이름(어휘 반복 유인)이 lureHow(권한 뒤집힘)와 결이 다르다.",
+    "lead_fix_round3": "3차 보정: 분석 이름 「어휘 반복 유인」 그대로. lureHow ③ 을 분석 why_tempting(모임 · 책 낱말 겹침)에 맞춰 고쳤다. 짝 kind 「권한 뒤집힘」은 바뀐 종류라 둔다."
+  },
+  "2026#28": {
+    "fact_errors": [],
+    "content": 70,
+    "delivery": 16,
+    "padding": [
+      "lure별 세 번째 '다음에…' 조각이 앞 조각을 되풀이(예: lure 5 '못 넘긴다는 말은 구매 항목 마지막 줄에 있어요')"
+    ],
+    "verdict": "PASS",
+    "notes": "only online 근거 정확, 표 수치(네 판·스탠다드 할인 없음·모든 지점·양도 불가) 모두 맞다."
+  },
+  "2026#45": {
+    "fact_errors": [],
+    "content": 72,
+    "delivery": 17,
+    "padding": [],
+    "verdict": "PASS",
+    "notes": "첫 반응 거절(immediately shook her head) vs 설득 뒤 동의 대비 정확. 나머지 네 선지가 참이라는 설명도 맞다. note.accept_evidence[31]과 pick-sentence accept 25가 어긋나나 강의 사실 오류는 아님."
+  },
+  "2026#23": {
+    "fact_errors": [],
+    "content": 73,
+    "delivery": 18,
+    "padding": [],
+    "verdict": "PASS",
+    "notes": "speed is worthless without frequency 근거, 대상·관점·범위 대조 정확."
+  },
+  "2026#24": {
+    "fact_errors": [],
+    "content": 71,
+    "delivery": 17,
+    "padding": [
+      "evidence/answer '물음 꼴 제목을 풀면, 둘 중 무엇을 지킬지 묻는 말이 돼요. 글의 결론과 같은 저울이죠.' — 앞 map 조각 되풀이"
+    ],
+    "verdict": "PASS",
+    "notes": "However 문장·balance 문장으로 저울 구도 설명 정확. Soul=원래 메시지 해석은 타당."
+  },
+  "2026#41": {
+    "fact_errors": [],
+    "content": 71,
+    "delivery": 17,
+    "padding": [
+      "'지문 밖 상식이에요.' 다른 문항과 같은 문장"
+    ],
+    "verdict": "PASS",
+    "notes": "끊긴 증거(S0)와 Fortunately 시각 자료(S6) 두 축 정확. 오답 짝 일치."
+  },
+  "2026#19": {
+    "fact_errors": [
+      "transform cue t=sentence:4 에 «unsure about which way to go» 인용 — 실제로는 다음 문장(She walked the narrow streets…)에 있음"
+    ],
+    "content": 66,
+    "delivery": 17,
+    "padding": [
+      "evidence/map이 sentence:10 조각 앞에서 '뒤는 기쁜 마음'을 먼저 말해 근거 제시 전 결론"
+    ],
+    "verdict": "FAIL",
+    "notes": "confused→pleased 판정과 오답 짝은 맞다. 그러나 transform sentence:4 조각이 S5의 'unsure about which way to go'를 인용 — 인용 위치 오류."
+  },
+  "2026#34": {
+    "fact_errors": [],
+    "content": 67,
+    "delivery": 17,
+    "padding": [
+      "lure 5 cue: '다음에 지문 낱말이 둘 이상 모인 선지는 넣고 읽은 뜻부터 확인하세요.' — 경미"
+    ],
+    "verdict": "PASS",
+    "notes": "cannot be 부정 틀과 would freely choose 근거 정확. 오답 1 설명('제한 자체는 있다는 전제가 남는다')은 논리가 약하고, 함정 이름(반대 진술)이 gate의 vocab 표기와 엇갈린다."
+  },
+  "2026#20": {
+    "fact_errors": [],
+    "content": 75,
+    "delivery": 18,
+    "padding": [],
+    "verdict": "PASS",
+    "notes": "failed to recognize ↔ must be recognized 문제-처방, 주체 작사가 정확. 오답 4개 lureHow와 일치."
+  },
+  "2026#22": {
+    "fact_errors": [],
+    "content": 73,
+    "delivery": 17,
+    "padding": [
+      "'부분 사실 함정이에요.' 다른 문항과 같은 짧은 문장"
+    ],
+    "verdict": "PASS",
+    "notes": "This means 처방·균형 근거 정확. 오답 3(진단을 결론으로)·4(한 축 빠짐) 설명 타당."
+  },
+  "2026#21": {
+    "fact_errors": [],
+    "content": 73,
+    "delivery": 17,
+    "padding": [],
+    "verdict": "PASS",
+    "notes": "less sticky → 장소 결속 해제 → 공간 유연성 정확. 오답 4는 '완화가 아니라 미준수' 지적까지 정확."
+  },
+  "2026#38": {
+    "fact_errors": [],
+    "content": 68,
+    "delivery": 17,
+    "padding": [],
+    "verdict": "PASS",
+    "notes": "⑤ 자리와 정체성 예시 고리 정확. 오답 3 함정 이름 '지시어 선행사 절단'은 지시어가 없는 예시 연결이라 이름이 어긋난다.",
+    "lead_fix_round3": "3차 보정: 분석 함정 이름 「지시어 선행사 절단」은 그대로 둔다(이름은 분석에서만). ③ 뒤에 지시어는 없고 For example 이 앞 진술을 받는다 — 강의에 그 사실을 한 문장으로 적었다."
+  },
+  "2026#35": {
+    "fact_errors": [],
+    "content": 72,
+    "delivery": 17,
+    "padding": [],
+    "verdict": "PASS",
+    "notes": "④의 비교 짝·기준 변경, 단기/장기 대조 정확. 오답 1 함정 이름(시간·인과 순서 역전)은 설명과 다소 어긋남.",
+    "lead_fix_round3": "3차 보정: 분석 이름 「시간·인과 순서 역전」 그대로. 실제로는 차례가 뒤집혀 보이게 하는 함정이고 지문 차례는 원인→결과로 바르다는 사실을 강의에 적었다."
+  },
+  "2026#40": {
+    "fact_errors": [],
+    "content": 68,
+    "delivery": 17,
+    "padding": [],
+    "verdict": "PASS",
+    "notes": "unstable→challenges, retain→secure 정확. 오답 5에서 '떠받친다는 이 문장에도 나오는 말'이라 했으나 지문 낱말은 sustain이지 support가 아님(경미). (A) advantages 오류는 언급 없음."
+  },
+  "M1809#30": {
+    "fact_errors": [],
+    "content": 70,
+    "delivery": 17,
+    "padding": [
+      "lure 4 cue3 끝 '그러니 이 밑줄도 위협한 어머니 쪽이에요.' — reject 조각 되풀이"
+    ],
+    "verdict": "PASS",
+    "notes": "⑤만 Louise, 나머지는 어머니라는 판정과 가정법 근거 정확. 밑줄 범위(① 명사구, ④ 소유격) 설명은 원문 밑줄 범위에 의존하며 일관됨."
+  },
+  "M2609#29": {
+    "fact_errors": [],
+    "content": 74,
+    "delivery": 18,
+    "padding": [],
+    "verdict": "PASS",
+    "notes": "which 뒤 완전한 절 → in which 정확. 오답 4개 문법 해설 모두 바름."
+  },
+  "M2609#36": {
+    "fact_errors": [],
+    "content": 73,
+    "delivery": 17,
+    "padding": [],
+    "verdict": "PASS",
+    "notes": "Subsequently → on the other hand → In this way 고리와 C-A-B 정확. 오답 짝 일치."
+  },
+  "M2609#30": {
+    "fact_errors": [
+      "open.pauses prompt가 존재하지 않는 '앞 문항'을 지칭 — 단독 문항 사실 불일치(규격 ⑦ 위반)"
+    ],
+    "content": 68,
+    "delivery": 15,
+    "padding": [
+      "open pause prompt '앞 문항에서 낱말의 방향을 정한 것은 무엇이었나요?' / options '문장이 향하는 목적' — 문항과 무관"
+    ],
+    "verdict": "FAIL",
+    "notes": "insignificant ↔ ecologically important 판정과 오답 해설은 맞다. 그러나 첫 질문 쉼이 '앞 문항'을 가리키는 묶음 잔재로, 단독 문항에서 없는 대상을 지칭한다(규격 ⑦)."
+  }
+}

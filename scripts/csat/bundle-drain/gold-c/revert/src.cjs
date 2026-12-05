@@ -1,0 +1,2 @@
+const fs=require('fs');const id=process.argv[2]
+for(const p of ['scripts/csat/bundle-drain/gold-c/input.json','scripts/csat/bundle-drain/gold-a/input.json','scripts/csat/bundle-drain/gold/input-b.json','scripts/csat/case-line/item-sample/input.json']){const j=JSON.parse(fs.readFileSync(p,'utf8'));const it=(j.items||j).find?.(x=>x.id===id)||(j.items||{})[id];if(it){(it.sentences||[]).forEach(s=>console.log(s.k,s.text));console.log('choices',JSON.stringify(it.choices),'ans',it.answer);break}}

@@ -1,0 +1,85 @@
+// apps/web/src/lib/csat/items/flow.ts
+//
+// **단독 문항 새 과정(지시 10 P5)** — `items/<회차>.json`(item-v1 · docs/csat-learner/SCENE_DATA_SPEC.md)의 문항 하나를
+// 공부 문항 하나짜리 「흐름」으로 만든다. 묶음 화면의 판단 → 장면 → 한 줄 부품과 묶음 라우트(`/api/csat/bundle/[id]/*`)를
+// 그대로 쓰도록 묶음 정의(BundleDef) · 강의(BundleLectureData) 모양으로 바꾼다. 흐름 id = `item-<slug>`(예: item-2026-28).
+//
+// ⚠️ 정답 보호는 묶음과 같다 — 이 정의의 itemNotes · 강의는 노출 원장 확인 뒤 묶음 라우트만 보낸다. 화면 첫 응답은 PublicBundle.
+// ⚠️ 문항 자료는 특정 분석 판본에 묶여 있다(analysis_version) — 판본이 다르면 publicBundleOf 가 판단을 받지 않는다(fail-closed).
+
+import type { BundleDef, BundleItemNote } from '@/lib/csat/bundles/model'
+import type { RawFragment } from '@/lib/csat/bundles/load'
+import { toItemSlug } from '@/lib/csat/item-slug'
+
+import y2015 from './2015.json'
+import y2017 from './2017.json'
+import y2018 from './2018.json'
+import y2026 from './2026.json'
+import m1809 from './M1809.json'
+import m2609 from './M2609.json'
+
+export interface ItemV1 {
+  type_id: string
+  analysis_version: number
+  passage_sha: string
+  source_bundle?: string
+  note: BundleItemNote & { accept_evidence?: number[] }
+  case_line?: { cue: string; evidence: number[]; quotes: string[] }
+  lecture?: { spec: string; open?: RawFragment; transform?: RawFragment; lures?: Record<string, { long?: RawFragment; short?: RawFragment }> }
+}
+interface ItemFile {
+  exam: string
+  spec: string
+  items: Record<string, ItemV1>
+}
+
+const FILES = [y2015, y2017, y2018, y2026, m1809, m2609] as unknown as ItemFile[]
+
+/** 문항 id → item-v1 자료(규격이 item-v1 인 파일만) */
+const ITEMS: Record<string, ItemV1> = Object.fromEntries(FILES.filter((f) => f.spec === 'item-v1').flatMap((f) => Object.entries(f.items)))
+
+export const ITEM_FLOW_ID = /^item-[0-9A-Z]+-\d{1,2}$/
+export const itemFlowId = (itemId: string) => `item-${toItemSlug(itemId)}`
+
+/** 흐름 id → 문항 id(형식이 맞고 자료가 있을 때만) */
+export function itemIdOfFlow(flowId: string): string | null {
+  if (!ITEM_FLOW_ID.test(flowId)) return null
+  const slug = flowId.slice('item-'.length)
+  const id = slug.replace('-', '#')
+  return ITEMS[id] ? id : null
+}
+
+export function itemV1Of(itemId: string): ItemV1 | null {
+  return ITEMS[itemId] ?? null
+}
+
+export const itemFlowIds = () => Object.keys(ITEMS)
+
+/** 단독 문항 → 공부 문항 하나짜리 묶음 정의. 대조 · 과제 · 기준은 없다(흐름이 쓰지 않는다) */
+export function itemFlowDef(flowId: string): BundleDef | null {
+  const id = itemIdOfFlow(flowId)
+  if (!id) return null
+  const it = ITEMS[id]
+  const { accept_evidence: accept, ...note } = it.note
+  return {
+    id: flowId,
+    version: 1,
+    typeId: it.type_id,
+    title: id,
+    items: [{ id, role: 'study', analysisVersion: it.analysis_version }],
+    task: { prompt: '', options: [], accept: -1, why: '' },
+    roleLabels: {},
+    itemNotes: { [id]: note },
+    contrast: { same: [], different: [] },
+    criterion: { rule: '', condition: '', shortcut: '', breaks: '', fallback: '' },
+    acceptEvidence: accept?.length ? { [id]: [...accept] } : undefined,
+  }
+}
+
+/** 단독 문항 강의 — 묶음 강의 모양(items 에 그 문항 하나) */
+export function itemFlowLecture(flowId: string): { bundle: string; spec: string; items: Record<string, { open?: RawFragment; transform?: RawFragment; lures?: Record<string, { long?: RawFragment; short?: RawFragment }> }> } | null {
+  const id = itemIdOfFlow(flowId)
+  const lec = id ? ITEMS[id].lecture : null
+  if (!id || !lec) return null
+  return { bundle: flowId, spec: lec.spec, items: { [id]: { open: lec.open, transform: lec.transform, lures: lec.lures } } }
+}

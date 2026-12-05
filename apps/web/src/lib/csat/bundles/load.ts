@@ -42,6 +42,31 @@ import fact01 from './fact-01.json'
 import fact01Lecture from './fact-01.lecture.json'
 import claim01 from './claim-01.json'
 import claim01Lecture from './claim-01.lecture.json'
+import topic01 from './topic-01.json'
+import topic01Lecture from './topic-01.lecture.json'
+import title01 from './title-01.json'
+import title01Lecture from './title-01.lecture.json'
+import xtitle01 from './xtitle-01.json'
+import xtitle01Lecture from './xtitle-01.lecture.json'
+import mood01 from './mood-01.json'
+import mood01Lecture from './mood-01.lecture.json'
+import xblank01 from './xblank-01.json'
+import xblank01Lecture from './xblank-01.lecture.json'
+import blank201 from './blank2-01.json'
+import blank201Lecture from './blank2-01.lecture.json'
+import xvocab01 from './xvocab-01.json'
+import xvocab01Lecture from './xvocab-01.lecture.json'
+import refer01 from './refer-01.json'
+import refer01Lecture from './refer-01.lecture.json'
+import xrefer01 from './xrefer-01.json'
+import xrefer01Lecture from './xrefer-01.lecture.json'
+import xorder01 from './xorder-01.json'
+import xorder01Lecture from './xorder-01.lecture.json'
+import notice01 from './notice-01.json'
+import notice01Lecture from './notice-01.lecture.json'
+import xfact01 from './xfact-01.json'
+import xfact01Lecture from './xfact-01.lecture.json'
+import { ITEM_FLOW_ID, itemFlowDef, itemFlowId, itemFlowLecture, itemV1Of } from '@/lib/csat/items/flow'
 
 // ── 강의 조각 원본(규격 v2 §4) ───────────────────────────────────────
 
@@ -81,6 +106,18 @@ const BUNDLES: Record<string, { def: BundleDef; lecture: BundleLectureData | nul
     { def: vocab01 as unknown as BundleDef, lecture: lectureOf(vocab01Lecture) },
     { def: fact01 as unknown as BundleDef, lecture: lectureOf(fact01Lecture) },
     { def: claim01 as unknown as BundleDef, lecture: lectureOf(claim01Lecture) },
+    { def: topic01 as unknown as BundleDef, lecture: lectureOf(topic01Lecture) },
+    { def: title01 as unknown as BundleDef, lecture: lectureOf(title01Lecture) },
+    { def: xtitle01 as unknown as BundleDef, lecture: lectureOf(xtitle01Lecture) },
+    { def: mood01 as unknown as BundleDef, lecture: lectureOf(mood01Lecture) },
+    { def: xblank01 as unknown as BundleDef, lecture: lectureOf(xblank01Lecture) },
+    { def: blank201 as unknown as BundleDef, lecture: lectureOf(blank201Lecture) },
+    { def: xvocab01 as unknown as BundleDef, lecture: lectureOf(xvocab01Lecture) },
+    { def: refer01 as unknown as BundleDef, lecture: lectureOf(refer01Lecture) },
+    { def: xrefer01 as unknown as BundleDef, lecture: lectureOf(xrefer01Lecture) },
+    { def: xorder01 as unknown as BundleDef, lecture: lectureOf(xorder01Lecture) },
+    { def: notice01 as unknown as BundleDef, lecture: lectureOf(notice01Lecture) },
+    { def: xfact01 as unknown as BundleDef, lecture: lectureOf(xfact01Lecture) },
   ].map((b) => [b.def.id, b]),
 )
 
@@ -91,7 +128,19 @@ export const BUNDLE_ID = /^[a-z]+-\d{2}$/
 /** 기능 스위치 — 꺼져 있으면 화면 · 라우트 모두 404 */
 export const bundlesEnabled = () => process.env.CSAT_BUNDLE_SAMPLES === '1'
 
+/** 묶음 id 이거나 단독 문항 흐름 id(item-<slug> · items/flow.ts)인가 — 판단 제출의 bundle 값 검사 */
+export const isFlowId = (id: string) => BUNDLE_ID.test(id) || ITEM_FLOW_ID.test(id)
+
+/** 단독 문항 흐름 정의 — 역할 이름은 같은 유형 묶음의 것을 빌린다(없으면 빈 이름 · 화면은 역할 띠 없이 간다) */
+function itemFlowOf(id: string): BundleDef | null {
+  const def = itemFlowDef(id)
+  if (!def) return null
+  const same = Object.values(BUNDLES).find((b) => b.def.typeId === def.typeId)?.def
+  return same ? { ...def, roleLabels: { ...same.roleLabels }, scene: same.scene } : def
+}
+
 export function getBundle(id: string): BundleDef | null {
+  if (ITEM_FLOW_ID.test(id)) return itemFlowOf(id)
   return BUNDLE_ID.test(id) ? BUNDLES[id]?.def ?? null : null
 }
 /** 스위치가 켜져 있고 그 묶음이 이 문항을 담는가 — 묶음 경로 채점 예외의 조건 */
@@ -130,7 +179,13 @@ export function bundleForItem(itemId: string): { id: string; typeLabel: string }
 }
 
 export function getBundleLecture(id: string): BundleLectureData | null {
+  if (ITEM_FLOW_ID.test(id)) return lectureOf(itemFlowLecture(id))
   return BUNDLE_ID.test(id) ? BUNDLES[id]?.lecture ?? null : null
+}
+
+/** 이 문항에 단독 새 과정 자료(item-v1)가 있으면 그 흐름 id(스위치가 켜졌을 때만) */
+export function itemFlowFor(itemId: string): string | null {
+  return bundlesEnabled() && itemV1Of(itemId) ? itemFlowId(itemId) : null
 }
 
 /** 묶음 안 문항인가 — slug 를 받아 id 로 */
