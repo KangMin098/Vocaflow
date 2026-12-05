@@ -224,3 +224,4 @@ DB: `20261205233000`(수정본) 적용됨 · VALID 확인. ②-4 구간별 단�
 - 2026-12-05 최종 보고 완료 — [segment-design.final-report.md](./segment-design.final-report.md).
 - 2026-12-05 2막 ⑨-1 원인(4권 실측): V6+ 「모르는 낱말」은 고유명사가 아니다 — 사전 조인에서 이미 빠진다. 대부분 어린이 낱말이 빈도 칸으로 높게 찍힌 것(bat 6·firefly 8·yawn 6·tummy 8·crow 6·crayon 9·pedal 6·sip 7). Winnie-the-Pooh 는 실제로 어려운 낱말이 많다(paw 25회 V8·gloomily·spinney). → 고칠 곳은 ⑨-3 보정 표. `20261205240000_dictionary_kid_core.sql` 를 올렸다(승인 대기). ⑬-2 보고 숫자 355권으로 정정.
 - 2026-12-05 2막 데이터 쓰기 방침: 「사용자 상시 지시」가 지시함 전달로만 확인돼, 이 세션은 사용자 대화 확인 전까지 DB 쓰기(⑩ age_band·⑪ 초안·표본 재분석)를 보류한다.
+- 2026-12-05 사용자 대화 승인: 2막 데이터 쓰기 방침 확인 · `dictionary_kid_core` 적용(MCP apply_migration, 빈 표). 되돌리기 DROP TABLE public.dictionary_kid_core.
