@@ -13,7 +13,7 @@ import 'server-only'
 import type { SupabaseClient } from '@supabase/supabase-js'
 
 import { MAX_LEVEL, RUNG_LEVELS } from './bands'
-import { cutExcerpt, markExcerpt, tokenize, type RungExcerpt } from './excerpt'
+import { pickExcerpt, tokenize, type RungExcerpt } from './excerpt'
 import {
   DEFAULT_THRESHOLDS,
   parseCanDo,
@@ -210,9 +210,10 @@ export async function loadDictionaryTotal(client: unknown): Promise<number | nul
  * 칸마다 발행 글 한 편의 앞부분 — 낱말에 사전 칸을 붙인다(단계 카드 첫 화면 ①).
  * 그 칸의 발행 글이 없으면 그 칸은 빠진다(다른 칸 글로 채우지 않는다). 못 읽으면 빈 목록.
  */
-export async function loadRungExcerpts(client: unknown, maxWords = 40): Promise<RungExcerpt[]> {
+export async function loadRungExcerpts(client: unknown, perLevel = 4, charsPerDoc = 4000): Promise<RungExcerpt[]> {
   const db = asDb(client)
-  const picked = await Promise.all(
+  // 칸마다 발행 글 몇 편의 앞부분을 읽고, 그 칸 자가 보이는 토막(40~60낱말 · 93~97% · 새 낱말 1~3)을 고른다.
+  const perRung = await Promise.all(
     RUNG_LEVELS.map((level) =>
       safe<Record<string, unknown>[]>(`library_articles V${level} 토막`, () =>
         db
@@ -221,30 +222,39 @@ export async function loadRungExcerpts(client: unknown, maxWords = 40): Promise<
           .eq('status', 'published')
           .eq('readable_from_v', level)
           .order('id')
-          .limit(1),
-      ).then((rows) => {
-        const r = rows?.[0]
-        const title = str(r?.['title'])
-        const body = typeof r?.['content'] === 'string' ? (r['content'] as string) : ''
-        const text = cutExcerpt(body, maxWords)
-        return title && text ? { level, title, tokens: tokenize(text) } : null
-      }),
+          .limit(perLevel),
+      ).then((rows) => ({
+        level,
+        docs: (rows ?? []).flatMap((r) => {
+          const title = str(r['title'])
+          const body = typeof r['content'] === 'string' ? (r['content'] as string).slice(0, charsPerDoc) : ''
+          return title && body.trim() ? [{ title, body }] : []
+        }),
+      })),
     ),
   )
-  const found = picked.filter((p): p is NonNullable<typeof p> => p !== null)
-  if (found.length === 0) return []
-  const keys = [...new Set(found.flatMap((p) => p.tokens.flatMap((t) => (t.key ? [t.key] : []))))]
-  const dictRows = await safe<Record<string, unknown>[]>('shared_dictionary 칸', () =>
-    db.from('shared_dictionary').select('word, v_level').in('word', keys).not('v_level', 'is', null),
-  )
-  if (!dictRows) return []
+  const withDocs = perRung.filter((p) => p.docs.length > 0)
+  if (withDocs.length === 0) return []
+  const keys = [
+    ...new Set(withDocs.flatMap((p) => p.docs.flatMap((d) => tokenize(d.body).flatMap((t) => (t.key ? [t.key] : []))))),
+  ]
   const dict = new Map<string, number>()
-  for (const d of dictRows) {
-    const w = str(d['word'])?.toLowerCase()
-    const v = num(d['v_level'])
-    if (w && v !== null && (!dict.has(w) || v < dict.get(w)!)) dict.set(w, v)
+  for (let i = 0; i < keys.length; i += 300) {
+    const chunk = keys.slice(i, i + 300)
+    const rows = await safe<Record<string, unknown>[]>('shared_dictionary 칸', () =>
+      db.from('shared_dictionary').select('word, v_level').in('word', chunk).not('v_level', 'is', null),
+    )
+    if (!rows) return []
+    for (const d of rows) {
+      const w = str(d['word'])?.toLowerCase()
+      const v = num(d['v_level'])
+      if (w && v !== null && (!dict.has(w) || v < dict.get(w)!)) dict.set(w, v)
+    }
   }
-  return found.map((p) => markExcerpt(p.level, p.title, p.tokens, dict))
+  return withDocs.flatMap((p) => {
+    const ex = pickExcerpt(p.level, p.docs, dict)
+    return ex ? [ex] : []
+  })
 }
 
 /** 그림책 목록 후보(gdl, 본문 없음 · 권리 판정 중) 수 — 못 읽으면 null */

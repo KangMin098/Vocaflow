@@ -1,6 +1,6 @@
 // apps/web/src/lib/curriculum/__tests__/excerpt.test.ts
 import { describe, expect, it } from 'vitest'
-import { cutExcerpt, markExcerpt, tokenize } from '../excerpt'
+import { cutExcerpt, markExcerpt, pickExcerpt, tokenize } from '../excerpt'
 
 describe('cutExcerpt', () => {
   it('문장 끝을 지켜 자른다', () => {
@@ -31,5 +31,27 @@ describe('markExcerpt', () => {
   })
   it('셀 낱말이 없으면 null', () => {
     expect(markExcerpt(3, 't', tokenize('Zork!'), new Map()).knownPct).toBeNull()
+  })
+})
+
+describe('pickExcerpt', () => {
+  const easy = Array.from({ length: 12 }, () => 'the cat sat on a mat.').join(' ')
+  const dict = new Map<string, number>([
+    ['the', 0], ['cat', 1], ['sat', 1], ['on', 0], ['a', 0], ['mat', 1], ['zebra', 9],
+  ])
+  it('새 낱말이 1~3개이고 커버리지가 93~97% 인 창을 고른다', () => {
+    const body = easy + ' The zebra sat on a mat. A zebra sat. ' + easy
+    const r = pickExcerpt(3, [{ title: 'd', body }], dict)!
+    const nNew = r.tokens.filter((t) => t.state === 'new').length
+    expect(nNew).toBe(2)
+    expect(r.knownPct).toBeGreaterThanOrEqual(93)
+    expect(r.knownPct).toBeLessThanOrEqual(97)
+  })
+  it('맞는 창이 없으면 가장 가까운 창을 실제 % 로', () => {
+    const r = pickExcerpt(3, [{ title: 'd', body: easy }], dict)!
+    expect(r.knownPct).toBe(100)
+  })
+  it('문서가 없으면 null', () => {
+    expect(pickExcerpt(3, [], dict)).toBeNull()
   })
 })

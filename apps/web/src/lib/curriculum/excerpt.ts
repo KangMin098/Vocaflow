@@ -81,3 +81,55 @@ export function markExcerpt(
   })
   return { level, title, tokens: marked, knownPct: counted === 0 ? null : Math.round((known / counted) * 100) }
 }
+
+/** 본문을 문장으로 나눈다(공백 정리). */
+export function splitSentences(body: string): string[] {
+  const text = body.replace(/\s+/g, ' ').trim()
+  if (text === '') return []
+  return (text.match(/[^.!?]+[.!?]+["'’”)]*\s*|[^.!?]+$/g) ?? [text]).map((s) => s.trim()).filter(Boolean)
+}
+
+export interface PickOptions {
+  minWords?: number
+  maxWords?: number
+  lo?: number
+  hi?: number
+  maxNew?: number
+}
+
+/**
+ * 그 칸의 자가 보이는 토막 고르기(5차 판정 §0-5-1) — 연속 문장 40~60낱말, 커버리지 93~97%, 새 낱말 1~3개.
+ * 조건에 맞는 창이 없으면 95%·새 낱말 2개에 가장 가까운 창(실제 % 그대로). 창이 하나도 없으면 첫 문서 앞부분.
+ */
+export function pickExcerpt(
+  level: number,
+  docs: readonly { title: string; body: string }[],
+  dict: ReadonlyMap<string, number>,
+  opts: PickOptions = {},
+): RungExcerpt | null {
+  const { minWords = 40, maxWords = 60, lo = 93, hi = 97, maxNew = 3 } = opts
+  let best: { score: number; ex: RungExcerpt } | null = null
+  for (const doc of docs) {
+    const sents = splitSentences(doc.body)
+    for (let a = 0; a < sents.length; a++) {
+      let text = ''
+      let words = 0
+      for (let b = a; b < sents.length; b++) {
+        text = text ? `${text} ${sents[b]}` : sents[b]!
+        words += (sents[b]!.match(WORD) ?? []).length
+        if (words > maxWords) break
+        if (words < minWords) continue
+        const ex = markExcerpt(level, doc.title, tokenize(text), dict)
+        if (ex.knownPct === null) continue
+        const nNew = ex.tokens.filter((t) => t.state === 'new').length
+        const fits = ex.knownPct >= lo && ex.knownPct <= hi && nNew >= 1 && nNew <= maxNew
+        const score = (fits ? 0 : 1000) + Math.abs(ex.knownPct - (lo + hi) / 2) + Math.abs(nNew - 2) * 2
+        if (!best || score < best.score) best = { score, ex }
+      }
+      if (best && best.score < 1000 && best.score <= 2) return best.ex
+    }
+  }
+  if (best) return best.ex
+  const first = docs.find((d) => d.body.trim() !== '')
+  return first ? markExcerpt(level, first.title, tokenize(cutExcerpt(first.body, maxWords)), dict) : null
+}
