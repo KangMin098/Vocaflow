@@ -4,6 +4,11 @@
 // 예상 점수 · 오를 것이라는 말은 하지 않는다.
 import type { GoalReachView } from '@/lib/csat/map/v5/compose'
 
+/** 머리 오른쪽 회수 — 판정에 쓴 응답지 수(records)가 회차 단추 수(all)보다 적으면 「최근 N회로 봐요」(검수 묶음12 ③) */
+export function windowSays(records: number, all: number): string {
+  return all > records ? `최근 ${records}회로 봐요` : `시험 결과 ${records}회`
+}
+
 export function reachSays(view: Pick<GoalReachView, 'reached' | 'current'>, gate: { stable: number; total: number }, targetGrade: number | null): string | null {
   const r = view.reached
   if (gate.total <= 0) return null

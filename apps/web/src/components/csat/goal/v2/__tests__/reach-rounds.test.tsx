@@ -5,7 +5,9 @@ import { describe, expect, it } from 'vitest'
 import type { GoalReachView } from '@/lib/csat/map/v5/compose'
 import type { EvidenceSheet } from '@/lib/csat/map/v5/goal-evidence'
 import { PastRoundButtons, pastSays, roundsOf } from '../PastRoads'
-import { reachSays } from '../reach-says'
+import { reachSays, windowSays } from '../reach-says'
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
 
 const sh = (date: string): EvidenceSheet => ({ date, at: `${date}T00:00:00Z`, cells: {} })
 const three = [sh('2026-06-04'), sh('2026-09-02'), sh('2026-11-13')]
@@ -41,6 +43,18 @@ describe('목적지 글 — 조건 하나만 남았을 때', () => {
   it('둘 다 아직 · 목적지 없음이면 글 없음', () => {
     expect(reachSays({ reached: { cellsMet: false, scoreMet: false }, current: cur(62, 4) }, { stable: 4, total: 14 }, 2)).toBeNull()
     expect(reachSays({ reached: { cellsMet: true, scoreMet: false }, current: cur(62, 4) }, { stable: 0, total: 0 }, 2)).toBeNull()
+  })
+  it('검수 묶음12 ③: 회차 단추 넷 · 판정 3회 → 「최근 3회로 봐요」, 같으면 「시험 결과 N회」', () => {
+    expect(windowSays(3, 4)).toBe('최근 3회로 봐요')
+    expect(windowSays(3, 3)).toBe('시험 결과 3회')
+  })
+  it('검수 묶음12 ②: 목표를 넘긴 시험 등급 + ◆ 남음 → 머리 아래 글(1등급 · 목표 2등급)', () => {
+    const v: V = { reached: { cellsMet: false, scoreMet: true }, current: cur(92, 1) }
+    expect(reachSays(v, { stable: 6, total: 14 }, 2)).toBe('시험 등급은 채웠어요 — 92점 · 1등급. 남은 건 ◆ 자리 8개예요.')
+    const src = readFileSync(join(__dirname, '..', 'GoalEvidencePathV2.tsx'), 'utf8')
+    // 머리({head}) 바로 다음 줄에 놓인다 — 길 그림 아래(스크롤 뒤)가 아니라
+    expect(src.indexOf('reach-says-top')).toBeGreaterThan(src.indexOf('{head}'))
+    expect(src.indexOf('reach-says-top')).toBeLessThan(src.indexOf('<PastRoundButtons'))
   })
   it('예상 점수 · 오른다는 말이 없다', () => {
     const all = [

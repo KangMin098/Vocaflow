@@ -77,6 +77,33 @@ describe('걸음 줄 · 확인 줄 끝(길)', () => {
       expect(countStart - nameEnd).toBeGreaterThanOrEqual(12)
     }
   })
+  it('검수 묶음12 ①: 끈은 지나는 줄 이름 글자의 오른쪽 끝보다 오른쪽에서 내려온다(좁은 폭 · 넓은 폭 · 지난 길)', () => {
+    const first: SceneCell = { ...noBook, id: 'R2-D3', name: '연결 · 흐름 · 난도 3', short: 0 }
+    const second: SceneCell = { ...blank, id: 'R1-D2', name: '빈칸 · 함축 추론 · 난도 2' }
+    const third: SceneCell = { ...few, id: 'V2-D3', name: '문맥 의미 · 난도 3', short: 0 }
+    const cells = [first, second, third]
+    for (const w of [358, 700, 1068]) {
+      const l = sceneLayout(data(cells), w, null, 0)
+      cells.forEach((c, i) => {
+        const sp = l.strings[c.id]
+        expect(sp).toBeTruthy()
+        for (let j = 0; j <= i; j++) {
+          const o = cells[j]
+          const nameEnd = l.rows[o.id].x + textWidth(`${o.name}${o.gate ? ' ◆' : ''}`, j === 0 ? 21 : 17)
+          expect(sp.x).toBeGreaterThan(nameEnd)
+          if (j < i && l.trails[o.id].label) expect(sp.x).toBeGreaterThan(l.trails[o.id].label!.x + textWidth(l.trails[o.id].label!.text, 13))
+        }
+        expect(sp.x).toBeLessThanOrEqual(w)
+      })
+    }
+  })
+  it('검수 묶음12 ①: 길 띠는 상자 폭 전체(마지막 칸 오른쪽 끝 = 폭)', () => {
+    for (const w of [700, 1068]) {
+      const l = sceneLayout(data([blank, noBook]), w, null, 0)
+      const last = l.road[l.road.length - 1]
+      expect(Math.round(last.x + last.w)).toBe(w)
+    }
+  })
   it('확인 줄 끝과 걸음은 자리 상태를 바꾸지 않는다(trailOf 는 그리기만)', () => {
     const before = JSON.stringify(blank)
     trailOf(blank, { x: 0, y: 0, w: 300, h: 104 })

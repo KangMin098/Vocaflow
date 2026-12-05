@@ -52,7 +52,11 @@ export interface SceneLayout {
   piece: Box | null
   /** 길(p0) 줄의 확인 줄 끝 · 걸음 줄 — 고르지 않은 자리만 */
   trails: Record<string, Trail>
+  /** 고르지 않은 자리의 끈 — x 는 세로로 내려오는 자리(줄 글자 오른쪽) */
+  strings: Record<string, StringPath>
 }
+
+export interface StringPath { x: number; points: [number, number][] }
 
 export interface Trail {
   /** 확인 줄 끝의 점선 빈 네모(다음 시험 1개 · 문항이 모자라면 N개) */
@@ -209,7 +213,34 @@ export function sceneLayout(data: GuideSceneData, width: number, selected: strin
   }
   const trails: Record<string, Trail> = {}
   for (const c of data.missing) if (c.id !== sel?.id) trails[c.id] = trailOf(c, rows[c.id])
-  return { width, height: sceneHeight(data, width, selected),cell: { w: cw, h: cs.h, gap: cs.gap }, roadY: ROAD_Y, road, roadIndex, rowsTop, contentRight, rows, frame, marks, sheetRows, number, piece, trails }
+  // 끈 — 길 칸에서 그 줄까지. 세로로 내려오는 x 는 그 줄과 위 줄들의 글자(이름 · 합계 · 확인 줄 끝 이름표) 오른쪽이다(검수 묶음12 ①).
+  // 칸이 그보다 왼쪽이면 줄 위 여백에서 오른쪽으로 비켜 내려온다.
+  const strings: Record<string, StringPath> = {}
+  let detour = 0
+  data.missing.forEach((c, i) => {
+    const cell = road[roadIndex[c.id]]
+    if (!cell || c.id === sel?.id) return
+    const box = rows[c.id]
+    const cx = cell.x + cell.w / 2
+    const top = cell.y + cell.h
+    let clear = box.x + box.w
+    for (let j = 0; j <= i; j++) {
+      const o = data.missing[j]
+      if (o.id === sel?.id) continue
+      clear = Math.max(clear, rows[o.id].x + rows[o.id].w)
+      const t = j < i ? trails[o.id] : null
+      if (t?.label) clear = Math.max(clear, t.label.x + textWidth(t.label.text, 13))
+      else if (t && t.pending.length) clear = Math.max(clear, t.pending[t.pending.length - 1].x + MARK)
+    }
+    const end = box.x + box.w + 6
+    const my = box.y + 18
+    if (cx > clear + 6) { strings[c.id] = { x: cx, points: [[cx, top], [cx, my], [end, my]] }; return }
+    const sx = Math.min(width - 3, clear + 10 + detour * 8)
+    detour++
+    const by = rowsTop - 26
+    strings[c.id] = { x: sx, points: [[cx, top], [cx, by], [sx, by], [sx, my], [end, my]] }
+  })
+  return { width, height: sceneHeight(data, width, selected),cell: { w: cw, h: cs.h, gap: cs.gap }, roadY: ROAD_Y, road, roadIndex, rowsTop, contentRight, rows, frame, marks, sheetRows, number, piece, trails, strings }
 }
 
 /** 누를 수 있는 자리(화면 단추 덮개용). 고른 칸은 틀의 머리줄. */

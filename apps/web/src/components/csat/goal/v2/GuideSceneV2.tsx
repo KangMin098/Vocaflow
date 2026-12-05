@@ -69,11 +69,17 @@ export function GuideSceneV2({ view, goal, bank, sheets, onBook, onSelect }: {
   useEffect(() => {
     const el = wrap.current
     if (!el) return
-    const set = () => setWidth(Math.max(300, Math.round(el.getBoundingClientRect().width)))
+    // 길 띠는 상자 폭 전체(검수 묶음12 ①) — 숨은 채 붙어 폭이 0 이면 처음 값(358)에 머물지 않게, 0 은 건너뛰고
+    // 상자(section)와 창 크기 변화 · 다음 그림 틀에서 다시 잰다
+    const host = el.parentElement ?? el
+    const set = () => { const w = Math.round(el.getBoundingClientRect().width || host.getBoundingClientRect().width); if (w > 0) setWidth(Math.max(300, w)) }
     set()
+    const raf = requestAnimationFrame(set)
     const ro = new ResizeObserver(set)
     ro.observe(el)
-    return () => ro.disconnect()
+    ro.observe(host)
+    window.addEventListener('resize', set)
+    return () => { cancelAnimationFrame(raf); ro.disconnect(); window.removeEventListener('resize', set) }
   }, [])
   useEffect(() => () => run.current?.stop(), [])
   // 「방금 걸은 자리」(05 S6-1) — 꼭지 완료 장면에서 돌아왔으면 그 자리 줄을 화면 안으로, 방금 찬 걸음 점을 한 번 채운다(300ms · 줄이기에서는 없음)
