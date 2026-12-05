@@ -68,6 +68,24 @@ import xfact01 from './xfact-01.json'
 import xfact01Lecture from './xfact-01.lecture.json'
 import chart01 from './chart-01.json'
 import chart01Lecture from './chart-01.lecture.json'
+import purpose02 from './purpose-02.json'
+import purpose02Lecture from './purpose-02.lecture.json'
+import claim02 from './claim-02.json'
+import claim02Lecture from './claim-02.lecture.json'
+import gist02 from './gist-02.json'
+import gist02Lecture from './gist-02.lecture.json'
+import topic02 from './topic-02.json'
+import topic02Lecture from './topic-02.lecture.json'
+import title02 from './title-02.json'
+import title02Lecture from './title-02.lecture.json'
+import summary02 from './summary-02.json'
+import summary02Lecture from './summary-02.lecture.json'
+import grammar02 from './grammar-02.json'
+import grammar02Lecture from './grammar-02.lecture.json'
+import grammar03 from './grammar-03.json'
+import grammar03Lecture from './grammar-03.lecture.json'
+import vocab02 from './vocab-02.json'
+import vocab02Lecture from './vocab-02.lecture.json'
 import { ITEM_FLOW_ID, itemFlowDef, itemFlowId, itemFlowIds, itemFlowLecture, itemV1Of } from '@/lib/csat/items/flow'
 
 // ── 강의 조각 원본(규격 v2 §4) ───────────────────────────────────────
@@ -121,6 +139,15 @@ const BUNDLES: Record<string, { def: BundleDef; lecture: BundleLectureData | nul
     { def: notice01 as unknown as BundleDef, lecture: lectureOf(notice01Lecture) },
     { def: xfact01 as unknown as BundleDef, lecture: lectureOf(xfact01Lecture) },
     { def: chart01 as unknown as BundleDef, lecture: lectureOf(chart01Lecture) },
+    { def: purpose02 as unknown as BundleDef, lecture: lectureOf(purpose02Lecture) },
+    { def: claim02 as unknown as BundleDef, lecture: lectureOf(claim02Lecture) },
+    { def: gist02 as unknown as BundleDef, lecture: lectureOf(gist02Lecture) },
+    { def: topic02 as unknown as BundleDef, lecture: lectureOf(topic02Lecture) },
+    { def: title02 as unknown as BundleDef, lecture: lectureOf(title02Lecture) },
+    { def: summary02 as unknown as BundleDef, lecture: lectureOf(summary02Lecture) },
+    { def: grammar02 as unknown as BundleDef, lecture: lectureOf(grammar02Lecture) },
+    { def: grammar03 as unknown as BundleDef, lecture: lectureOf(grammar03Lecture) },
+    { def: vocab02 as unknown as BundleDef, lecture: lectureOf(vocab02Lecture) },
   ].map((b) => [b.def.id, b]),
 )
 

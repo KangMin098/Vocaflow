@@ -20,13 +20,16 @@ afterEach(() => {
   process.env.CSAT_BUNDLE_SAMPLES = prev
 })
 
+// 도장 없는 문항(noStamp — 2026 · 2025 의 어법 · 어휘 등)만 학습 문항으로 묶은 묶음도 noStamp 를 켠다(P4 grammar-02 · vocab-02)
+const NO_STAMP = new Set(['chart-01', 'grammar-02', 'vocab-02'])
+
 const TRAP_NAMES = ['어휘 함정', '반대 진술', '무관', '부분 사실', '지문 밖 상식', '주체 역전', '범위 과대', '범위 과소', '인과 역전']
 
 describe('noStamp — 도표 묶음에만', () => {
-  it('chart-01 만 noStamp 를 켠다 — 다른 묶음은 함정 도장 규칙 그대로', () => {
+  it('chart-01 과 도장 없는 문항 묶음만 noStamp 를 켠다 — 다른 묶음은 함정 도장 규칙 그대로', () => {
     for (const id of BUNDLE_IDS) {
       const d = getBundle(id)!
-      expect(d.noStamp === true, id).toBe(id === 'chart-01')
+      expect(d.noStamp === true, id).toBe(NO_STAMP.has(id))
     }
   })
 
@@ -37,7 +40,7 @@ describe('noStamp — 도표 묶음에만', () => {
   })
 
   it('다른 묶음의 공개 뒤 자료는 함정 이름을 그대로 찍는다', () => {
-    for (const id of BUNDLE_IDS.filter((x) => x !== 'chart-01')) {
+    for (const id of BUNDLE_IDS.filter((x) => !NO_STAMP.has(x))) {
       const d = getBundle(id)!
       const r = itemRevealOf(d, d.items[0].id)!
       expect(r.noStamp, id).toBeUndefined()

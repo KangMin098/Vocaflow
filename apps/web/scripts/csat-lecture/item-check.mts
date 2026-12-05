@@ -173,6 +173,8 @@ function trapIssues(ko: string, label: string | undefined, typeId: string, noSta
   const names = [...new Set([...CORE_TRAPS, ...ATLAS.traps.filter((t) => t.by_type?.[typeId]).map((t) => t.key)])]
   const f = flat(ko)
   if (!label) return ['분석 자료에 함정 이름이 없다']
+  // 분석 메모의 괄호 꼬리표(「첫 등장 위반 (the upper gates 가 …)」)는 소리 내어 읽지 않는다 — 괄호 앞 이름만 요구(M2309 심사 5)
+  label = label.replace(/\s*[(（].*[)）]\s*/, ' ').trim()
   const out: string[] = []
   if (!f.includes(flat(label))) out.push(`분석 함정 이름 「${label}」을 말하지 않는다`)
   const rest = f.split(flat(label)).join('')
@@ -770,7 +772,7 @@ for (const [id, it] of Object.entries(file.items)) {
       for (const [kind, fr] of [['long', l.long], ['short', l.short]] as [string, Frag | undefined][]) {
         if (!fr) continue
         const last = sentencesOf(fr).filter((x) => /[가-힣]/.test(x)).at(-1) ?? ''
-        if (/함정(이에요|이죠|입니다|이다|이야|예요)?[.!…]*$/.test(last.trim()) || /^S+s*함정[.,]/.test(last.trim())) p.push(`lure ${n} ${kind} 끝이 함정 이름 한 줄(「${last.slice(0, 20)}」) — 21:55 ①`)
+        if (/함정(이에요|이죠|입니다|이다|이야|예요)?[.!…]*$/.test(last.trim()) || /^\S+\s*함정[.,]/.test(last.trim())) p.push(`lure ${n} ${kind} 끝이 함정 이름 한 줄(「${last.slice(0, 20)}」) — 21:55 ①`)
       }
     // 21:55 즉시 ② 「여러분,」을 회차 안에서 늘 둘째 문장 머리에 두지 않는다 — 회차 3문항까지
     if (YEOREOBUN2.has(id) && YEOREOBUN2.size > 3) p.push(`open 둘째 문장 「여러분」 머리 틀 — 회차 ${YEOREOBUN2.size}문항(3까지) · 21:55 ②`)
