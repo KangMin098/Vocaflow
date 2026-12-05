@@ -23,10 +23,11 @@
 //
 // 재실행 안전: ①② 는 읽기 · 파일 쓰기만. ③ 은 이미 같은 evidence_quotes 가 있으면 건너뛴다.
 //
-// 실행(저장소 뿌리에서):
-//   pnpm dlx tsx scripts/textbook/evidence-quotes-derive.mjs --export
-//   pnpm dlx tsx scripts/textbook/evidence-quotes-derive.mjs
-//   pnpm dlx tsx scripts/textbook/evidence-quotes-derive.mjs --apply
+// 실행(저장소 뿌리에서 · 루트 devDependency tsx — 다른 scripts/textbook/*.mjs 와 같은 방식, 내려받기 없음):
+//   pnpm exec tsx scripts/textbook/evidence-quotes-derive.mjs --export
+//   pnpm exec tsx scripts/textbook/evidence-quotes-derive.mjs
+//   pnpm exec tsx scripts/textbook/evidence-quotes-derive.mjs --apply
+//   차례대로 ①② 만: .local/run-evidence-dryrun.cmd(출력 .local/csat-goal-handoff/evidence/dryrun.log)
 //   선택: --in <파일>(기본 input.json) · --out <폴더>(기본 .local/csat-goal-handoff/evidence)
 
 import fs from 'node:fs'
