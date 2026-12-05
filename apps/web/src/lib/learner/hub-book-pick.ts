@@ -39,12 +39,16 @@ const UNKNOWN_DISTANCE = 99
  * `books` 는 최신 발행 순으로 들어온다. 학습자 띠와의 CEFR 거리 오름차순으로 다시 세우고
  * (거리 ≤ 1 이 먼저 오게 된다) 동률은 원래 순서(최신)를 유지해 `limit` 권을 돌려준다.
  */
-export function pickHubBooks<T extends { cefr: string | null }>(
+export function pickHubBooks<T extends { cefr: string | null; readableFromV?: number | null }>(
   books: readonly T[],
   learnerVLevel: number | null | undefined,
   limit = 12,
 ): T[] {
   const own = vLevelToCefrRank(learnerVLevel)
+  // 학습자 칸을 알면 혼자 읽는 칸이 칸 + 1 을 넘는 책은 뺀다 — CEFR 띠가 같아도 V4 학습자에게
+  // 6~32시간짜리 B1 고전만 서던 결함(6막 2차 #14). 칸을 모르는 책은 거를 근거가 없어 남긴다.
+  const lv = typeof learnerVLevel === 'number' && Number.isFinite(learnerVLevel) && learnerVLevel >= 0 ? learnerVLevel : null
+  const pool = lv === null ? books : books.filter((b) => typeof b.readableFromV !== 'number' || b.readableFromV <= lv + 1)
   const [lo, hi] = own === null ? DEFAULT_BAND : [own, own]
   const distance = (b: T): number => {
     const r = cefrRank(b.cefr)
@@ -53,7 +57,7 @@ export function pickHubBooks<T extends { cefr: string | null }>(
     if (r > hi) return r - hi
     return 0
   }
-  return books
+  return pool
     .map((b, i) => ({ b, i, d: distance(b) }))
     .sort((x, y) => x.d - y.d || x.i - y.i)
     .slice(0, limit)

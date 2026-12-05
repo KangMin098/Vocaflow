@@ -13,6 +13,7 @@ import { savePlacement } from '@/app/start/actions'
 import { track } from '@/lib/analytics/client'
 import { loginUrlWithReturn } from '@/lib/auth/redirect'
 import type { RungExcerpt } from '@/lib/curriculum/excerpt'
+import { openHeading, openScopeNote, type OpenItem } from '@/lib/curriculum/start-open'
 import type { AudienceBand, SchoolGrade } from '@/lib/learner/audience'
 import {
   GRADES_BY_BAND,
@@ -42,7 +43,7 @@ export interface StartRung {
   level: number
   name: string | null
   /** 지금 열린 것(발행 실측) — 공급을 못 읽었으면 null */
-  open: { label: string; count: number }[] | null
+  open: OpenItem[] | null
 }
 
 type Step = 'band' | 'path' | 'background' | 'check' | 'guardian' | 'excerpt' | 'result'
@@ -604,7 +605,7 @@ function OpenThings({ rung }: { rung: StartRung | null }) {
   const open = rung?.open ?? null
   return (
     <div className="mt-6">
-      <h2 className="text-[15px] font-[700] text-[var(--t2)] break-keep">이 칸에서 지금 열린 것</h2>
+      <h2 className="text-[15px] font-[700] text-[var(--t2)] break-keep">{openHeading(rung?.level ?? null, open)}</h2>
       {open && open.length > 0 ? (
         <ul className="mt-3 grid grid-cols-3 gap-2">
           {open.map((o) => (
@@ -616,6 +617,9 @@ function OpenThings({ rung }: { rung: StartRung | null }) {
         </ul>
       ) : (
         <p className="mt-3 text-[14px] text-[var(--t3)] break-keep">{open === null ? '집계 준비 중' : '준비 중'}</p>
+      )}
+      {openScopeNote(rung?.level ?? null, open) && (
+        <p data-testid="start-open-scope" className="mt-2 text-[12px] text-[var(--t3)] break-keep">{openScopeNote(rung?.level ?? null, open)}</p>
       )}
     </div>
   )

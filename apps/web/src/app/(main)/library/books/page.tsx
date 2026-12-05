@@ -17,7 +17,8 @@ import { applyBookCatalogGate } from '@/lib/library/publish-gate';
 import { isReadingDoneStatus } from '@/lib/library/reading-lifecycle';
 import { fetchPublishedBookWordSetCounts } from '@/lib/library/word-set-counts';
 import type { PublishedBook } from '@/lib/library/published-book';
-import { asAudienceBand, shelveForBand } from '@/lib/library/band-shelf-catalog';
+import { asAudienceBand, childLevelCeiling, countShelfReadingKinds, shelfEntryLevel, shelveForBand } from '@/lib/library/band-shelf-catalog';
+import { shelfReadingLines } from '@/lib/curriculum/reading-lines';
 import type { AudienceBand } from '@/lib/learner/audience';
 import { reviewedBookShowcase, reviewedBookIllustrationStatus } from '@/lib/reader/reviewed-book-illustrations';
 
@@ -103,6 +104,7 @@ export default async function LibraryBooksPage({
   //   미리보기 0% 로 보인다 — 카탈로그는 그대로 그리고, 진행을 읽지 못했다고 따로 말한다.
   let progressUnavailable = false;
   let books: PublishedBook[] = [];
+  const readAlongByBook = new Map<string, { v: number | null; newWords: number | null }>();
   try {
     books = await pagedSelect<PublishedBook>(
       (from, to) =>
@@ -123,9 +125,30 @@ export default async function LibraryBooksPage({
           .range(from, to),
       '도서 카탈로그',
     );
+    // 함께 읽는 칸(그림책만) — 어린이 구간에서만 따로 읽는다. 열이 없거나 실패해도 카탈로그는 뜬다(빈 맵).
+    if (childLevelCeiling(audienceBand ?? 'general') !== null) {
+      try {
+        const rows = await pagedSelect<{ id: string; read_along_from_v: number | null; new_words_at_read_along: number | null }>(
+          (from, to) =>
+            client
+              .from('library_books')
+              .select('id, read_along_from_v, new_words_at_read_along')
+              .eq('status', 'published')
+              .not('read_along_from_v', 'is', null)
+              .range(from, to),
+          '도서 함께 읽는 칸',
+        );
+        for (const r of rows) readAlongByBook.set(r.id, { v: r.read_along_from_v, newWords: r.new_words_at_read_along });
+      } catch {
+        readAlongByBook.clear();
+      }
+    }
     // 구간 서가 — 검색에서도 안 열릴 책은 빼고, 기본 목록에서만 빠질 책(고등·일반의 kids)은 shelf_hidden 으로 넘긴다.
     // 어린이 구간은 칸 상한도 건다 — 연령대 all 인 V8 희곡이 미취학 서가에 오르지 않게(6막 1차 결함 #3).
-    books = shelveForBand(audienceBand, books, (b) => b.shelf_age, (b) => b.readable_from_v);
+    // 입구 칸은 혼자·함께 읽는 칸 중 낮은 쪽 — 머리의 「함께 읽는 그림책」이 진열에도 오르게(6막 2차 N2).
+    books = shelveForBand(audienceBand, books, (b) => b.shelf_age, (b) =>
+      shelfEntryLevel(b.readable_from_v, readAlongByBook.get(b.id)?.v),
+    );
   } catch {
     // 실패를 빈 목록으로 뭉개지 않는다 — 화면이 「아직 없어요」 대신 「못 불러왔어요」를 말한다.
     catalogFailed = true;
@@ -457,12 +480,27 @@ export default async function LibraryBooksPage({
       </nav>
     </header>
   );
-  // 미취학·초등 학습자 — 이 구간의 「두 가지 읽기」 실측 두 줄(그 밖의 구간·비로그인은 아무것도 그리지 않는다)
-  const readingLines = <BandReadingLines band={audienceBand} />;
+  // 미취학·초등 학습자 — 이 구간의 「두 가지 읽기」 두 줄(그 밖의 구간·비로그인은 아무것도 그리지 않는다).
+  // 숫자는 진열된 책을 센 값이다 — 「전체 도서 n」과 같은 정의(6막 2차 N2). 합 = 전체 도서.
+  const ceiling = audienceBand ? childLevelCeiling(audienceBand) : null;
+  const readingLines =
+    ceiling !== null && !catalogFailed ? (
+      <BandReadingLines
+        band={audienceBand}
+        lines={shelfReadingLines(
+          countShelfReadingKinds(
+            books.filter((b) => !(b as { shelf_hidden?: boolean }).shelf_hidden),
+            ceiling,
+            (b) => b.readable_from_v,
+            (b) => readAlongByBook.get(b.id)?.v,
+            (b) => readAlongByBook.get(b.id)?.newWords,
+          ),
+        )}
+      />
+    ) : null;
   const header = (
     <>
       {hero}
-      {readingLines}
       {progressNote}
     </>
   );
@@ -491,6 +529,7 @@ export default async function LibraryBooksPage({
             userMastery={userMastery}
             showAll={showAll}
             header={header}
+            lead={readingLines}
             feature={feature}
           />
         )}

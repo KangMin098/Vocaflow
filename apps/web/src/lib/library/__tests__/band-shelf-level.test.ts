@@ -1,7 +1,7 @@
 // apps/web/src/lib/library/__tests__/band-shelf-level.test.ts
 import { describe, expect, it } from 'vitest'
 
-import { childLevelCeiling, shelveForBand } from '../band-shelf-catalog'
+import { childLevelCeiling, countShelfReadingKinds, shelfEntryLevel, shelveForBand, withinRung } from '../band-shelf-catalog'
 
 type B = { id: string; age: string | null; v: number | null }
 const age = (b: B) => b.age
@@ -33,5 +33,33 @@ describe('shelveForBand 칸 상한 (6막 결함 #3)', () => {
     expect(childLevelCeiling('preschool')).toBe(2)
     const out = shelveForBand('general', items, age, lvl)
     expect(out.find((b) => b.id === 'proposal')?.shelf_hidden).toBeUndefined()
+  })
+})
+
+describe('6막 2차 N1·N2·#14 — 진열과 머리 숫자, 학습자 칸', () => {
+  it('shelfEntryLevel: 혼자·함께 읽는 칸 중 낮은 쪽, 둘 다 없으면 null', () => {
+    expect(shelfEntryLevel(5, 1)).toBe(1)
+    expect(shelfEntryLevel(1, null)).toBe(1)
+    expect(shelfEntryLevel(null, 2)).toBe(2)
+    expect(shelfEntryLevel(null, undefined)).toBeNull()
+  })
+  it('함께 읽는 그림책은 혼자 칸이 높아도 미취학 서가에 오른다', () => {
+    type P = { id: string; age: string; r: number | null; ra: number | null }
+    const ps: P[] = [
+      { id: 'mango', age: 'kids', r: 1, ra: 0 },
+      { id: 'picture', age: 'kids', r: 5, ra: 1 },
+      { id: 'hard', age: 'kids', r: 5, ra: null },
+    ]
+    const out = shelveForBand('preschool', ps, (p) => p.age, (p) => shelfEntryLevel(p.r, p.ra))
+    const visible = out.filter((b) => !b.shelf_hidden)
+    expect(visible.map((b) => b.id)).toEqual(['mango', 'picture'])
+    const c = countShelfReadingKinds(visible, 2, (p) => p.r, (p) => p.ra, () => 12)
+    expect(c).toEqual({ alone: 1, along: 1, alongNewWordsMedian: 12 })
+    expect(c.alone + c.along).toBe(visible.length)
+  })
+  it('withinRung: 진단 칸 + 1 위는 빼고 칸 모르는 책·미진단은 그대로', () => {
+    const rows = [{ v: 9 }, { v: 4 }, { v: null }, { v: 5 }, { v: 6 }]
+    expect(withinRung(rows, 4, (r) => r.v).map((r) => r.v)).toEqual([4, null, 5])
+    expect(withinRung(rows, null, (r) => r.v)).toHaveLength(5)
   })
 })

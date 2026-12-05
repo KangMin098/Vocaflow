@@ -60,3 +60,16 @@ describe('하단 탭 여백(셸 한 곳)', () => {
     expect(css).toMatch(/--tabbar-h: calc\(86px \+ env\(safe-area-inset-bottom, 0px\)\)/)
   })
 })
+
+describe('6막 2차 N5 — 값 없는 줄 · 제목 중복', () => {
+  it('못 읽은 수는 「—」 대신 그 줄을 빼고, 실측 0 은 0 으로 보인다', () => {
+    const html = text(renderToString(<RecordLadder data={ladder(null)} />))
+    expect(html).not.toContain('문제까지 푼 글')
+    expect(html).not.toContain('—')
+    expect(html).toMatch(/data-testid="record-books">0</)
+  })
+  it('학습 관리 섹션은 자체 제목을 달지 않는다(구획 제목 하나)', () => {
+    const src = readFileSync(resolve(__dirname, '../ManageSection.tsx'), 'utf8')
+    expect(src).not.toMatch(/<h2[^>]*>\s*학습 관리/)
+  })
+})

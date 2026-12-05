@@ -6,7 +6,7 @@ import { describe, expect, it, vi } from 'vitest'
 vi.mock('server-only', () => ({}))
 
 import { loadBandReadAlongStats, medianOf } from '../load'
-import { readingLineText, readingLines, wantsReadingLines } from '../reading-lines'
+import { readingLineText, readingLines, shelfReadingLines, wantsReadingLines } from '../reading-lines'
 
 type Row = Record<string, unknown>
 
@@ -85,5 +85,13 @@ describe('readingLines', () => {
     expect(wantsReadingLines('elementary')).toBe(true)
     expect(wantsReadingLines('high')).toBe(false)
     expect(wantsReadingLines(null)).toBe(false)
+  })
+})
+
+describe('shelfReadingLines (6막 2차 N2)', () => {
+  it('진열 수 그대로 — 책만 센다', () => {
+    const [alone, along] = shelfReadingLines({ alone: 1, along: 1, alongNewWordsMedian: 12 })
+    expect(readingLineText(alone)).toBe('혼자 읽는 책 1')
+    expect(readingLineText(along)).toBe('함께 읽는 그림책 1 · 새 낱말 12개')
   })
 })

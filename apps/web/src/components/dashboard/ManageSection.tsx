@@ -42,10 +42,8 @@ export function ManageSection({ overview }: { overview: ManageOverview }) {
   // 읽지 못한 경우는 미진단이 아니다 — 강조 · 「수준 측정」 유도를 하지 않는다
   const undiagnosed = !failed.level && overview.vLevel == null
   return (
+    // 제목은 /dashboard 의 구획 제목(SectionTitle 「학습 관리」)이 단다 — 여기서 또 달면 같은 글이 두 번 선다(6막 2차 N5)
     <section aria-label="학습 관리" className="flex flex-col gap-3">
-      <h2 className="font-display text-[13px] font-[800] uppercase tracking-[0.06em] text-[var(--t2)]">
-        학습 관리
-      </h2>
       <div className="grid gap-3 sm:grid-cols-3">
         {/* Level — 수준 미측정이면 1순위 강조(alert) */}
         <ManageCard

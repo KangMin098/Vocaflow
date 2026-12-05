@@ -42,6 +42,15 @@ export function readingLines(alone: { book: number | null; article: number | nul
   ]
 }
 
+/**
+ * 학습자 도서 서재(/library/books) 머리 두 줄 — DB 집계가 아니라 **진열된 책**을 센 값으로 만든다
+ * (6막 2차 N2: 「혼자 읽는 글·책 43」 옆에 「전체 도서 1」이 서던 불일치). 글은 이 화면에 없으므로 「책」만.
+ */
+export function shelfReadingLines(c: { alone: number; along: number; alongNewWordsMedian: number | null }): [ReadingLine, ReadingLine] {
+  const [, alongLine] = readingLines({ book: c.alone, article: 0 }, { count: c.along, newWordsMedian: c.alongNewWordsMedian })
+  return [{ label: '혼자 읽는 책', value: fmt(c.alone) }, alongLine]
+}
+
 /** 화면 한 줄 문자열(테스트·aria 용) */
 export function readingLineText(line: ReadingLine): string {
   return `${line.label} ${line.value ?? UNKNOWN}`

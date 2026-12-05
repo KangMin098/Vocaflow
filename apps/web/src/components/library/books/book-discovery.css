@@ -41,6 +41,8 @@ body:has(.books-reference-page) [data-shelf-wide] { background: #fff; }
 .books-reference-page .books-reference { display: block; }
 .books-reference-page .books-reference__body { display: flex; flex-direction: column; gap: 32px; position: relative; width: calc(100vw - 80px); left: calc(50% - 50vw + 40px); background: #fff; box-shadow: -40px 0 #fff, 40px 0 #fff; }
 .books-reference-page .books-reference__hero { order: 1; }
+/* 어린이 구간 「두 가지 읽기」 — 전면 스포트라이트(order 0)보다 먼저, 첫 화면에 보이게(6막 2차 N3) */
+.books-reference-page .books-reference__lead { order: -1; padding: 4px 0 0; }
 .books-reference-page .books-reference__recommendations { order: 2; gap: 38px; }
 .books-reference[data-filtering="true"] .books-reference__hero { padding-top: 24px; }
 .books-reference-page .books-reference__section { margin-top: 0; }

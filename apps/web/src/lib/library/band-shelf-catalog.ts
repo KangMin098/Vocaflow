@@ -70,6 +70,74 @@ export function childLevelCeiling(audience: AudienceBand): number | null {
   return bandById(audience)?.max ?? null
 }
 
+function finiteLevel(v: unknown): number | null {
+  const n = typeof v === 'string' && v.trim() !== '' ? Number(v) : v
+  return typeof n === 'number' && Number.isFinite(n) ? n : null
+}
+
+/**
+ * 서가 입구 칸 — 혼자 읽는 칸(readable_from_v)과 함께 읽는 칸(read_along_from_v, 그림책만) 중 낮은 쪽.
+ * 함께 읽는 그림책은 혼자 읽는 칸이 구간 위여도 어린이 서가에 오른다 — 머리의 「함께 읽는 그림책 n」과
+ * 진열이 같은 정의를 쓰게 한다(6막 2차 N2). 둘 다 모르면 null.
+ */
+export function shelfEntryLevel(readableFromV: unknown, readAlongFromV: unknown): number | null {
+  const a = finiteLevel(readableFromV)
+  const b = finiteLevel(readAlongFromV)
+  if (a === null) return b
+  if (b === null) return a
+  return Math.min(a, b)
+}
+
+/**
+ * 서재 머리 두 줄을 **진열된 책 그대로** 센다(6막 2차 N2) — 혼자 읽는 칸이 상한 안이면 「혼자 읽는 책」,
+ * 아니고 함께 읽는 칸이 상한 안이면 「함께 읽는 그림책」. 둘의 합 = 진열 권수(어린이 서가는 그 밖의 책을 숨긴다).
+ */
+export function countShelfReadingKinds<T>(
+  items: readonly T[],
+  ceiling: number,
+  readableOf: (item: T) => unknown,
+  readAlongOf: (item: T) => unknown,
+  newWordsOf: (item: T) => unknown,
+): { alone: number; along: number; alongNewWordsMedian: number | null } {
+  let alone = 0
+  const alongWords: number[] = []
+  let along = 0
+  for (const item of items) {
+    const r = finiteLevel(readableOf(item))
+    if (r !== null && r <= ceiling) {
+      alone += 1
+      continue
+    }
+    const ra = finiteLevel(readAlongOf(item))
+    if (ra !== null && ra <= ceiling) {
+      along += 1
+      const w = finiteLevel(newWordsOf(item))
+      if (w !== null && w >= 0) alongWords.push(w)
+    }
+  }
+  alongWords.sort((x, y) => x - y)
+  const mid = alongWords.length >> 1
+  const median =
+    alongWords.length === 0
+      ? null
+      : alongWords.length % 2
+        ? alongWords[mid]
+        : Math.round((alongWords[mid - 1] + alongWords[mid]) / 2)
+  return { alone, along, alongNewWordsMedian: median }
+}
+
+/**
+ * 학습자 칸에 맞춘 진열 줄(6막 2차 N1 · #14) — 진단한 학습자에게 칸 + `slack` 보다 높은 자료를 뺀다.
+ * 칸을 모르는 자료는 남긴다(거를 근거가 없다). 미진단(level null)이면 그대로. 순서는 지킨다.
+ */
+export function withinRung<T>(items: readonly T[], learnerLevel: number | null, levelOf: (item: T) => unknown, slack = 1): T[] {
+  if (learnerLevel === null || !Number.isFinite(learnerLevel)) return items.slice()
+  return items.filter((item) => {
+    const lv = finiteLevel(levelOf(item))
+    return lv === null || lv <= learnerLevel + slack
+  })
+}
+
 /** 칸을 모르는 자료(null)는 어린이 기본 서가에 올리지 않는다 — 미판정 연령대와 같은 규칙. */
 function isAboveCeiling(level: unknown, ceiling: number): boolean {
   const n = typeof level === 'string' ? Number(level) : level

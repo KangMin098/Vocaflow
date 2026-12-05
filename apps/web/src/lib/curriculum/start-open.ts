@@ -7,6 +7,20 @@
 export interface OpenItem {
   label: string
   count: number
+  /** 위 칸에서 빌려 온 항목이면 그 칸 — 머리말이 「이 칸」이라고 하지 않게 한다(6막 2차 N4) */
+  fromLevel?: number
+}
+
+/**
+ * 결과 머리말 — 그 칸 자료면 「이 칸에서 지금 열린 것」, 위 칸에서 빌려 왔으면
+ * 「V0에는 아직 없어 — 바로 위 V1에서 열린 것」처럼 다른 칸임을 밝힌다(6막 2차 N4).
+ */
+export function openHeading(level: number | null, items: readonly OpenItem[] | null): string {
+  const borrowed = items?.find((x) => typeof x.fromLevel === 'number')?.fromLevel
+  if (typeof borrowed === 'number' && level !== null && borrowed !== level) {
+    return `V${level}에는 아직 없어요 — 바로 위 V${borrowed}에서 열린 것`
+  }
+  return '이 칸에서 지금 열린 것'
 }
 
 export interface RungOpenInput {
@@ -40,7 +54,7 @@ export function openForRungs(rungs: readonly RungOpenInput[]): Map<number, OpenI
       if (near.length > 0) {
         out.set(
           r.level,
-          near.map((x) => ({ label: `V${up.level} ${x.label}`, count: x.count })),
+          near.map((x) => ({ label: `V${up.level} ${x.label}`, count: x.count, fromLevel: up.level })),
         )
         return
       }
@@ -48,4 +62,15 @@ export function openForRungs(rungs: readonly RungOpenInput[]): Map<number, OpenI
     out.set(r.level, [])
   })
   return out
+}
+
+/**
+ * 숫자의 범위를 밝히는 한 줄(6막 2차 #13) — /start 의 수는 **그 칸 하나**의 발행 수이고,
+ * 구문독해 출처 줄(「V4까지(V1~V4) 읽히는 발행 글」)은 누적이다. 둘이 나란히 보여도 다른 정의임이 보이게 한다.
+ * 보일 항목이 없으면 null.
+ */
+export function openScopeNote(level: number | null, items: readonly OpenItem[] | null): string | null {
+  if (level === null || !items || items.length === 0) return null
+  const from = items.find((x) => typeof x.fromLevel === 'number')?.fromLevel ?? level
+  return `V${from} 칸 하나에서 읽히는 수예요 — 아래 칸 자료는 세지 않았어요`
 }

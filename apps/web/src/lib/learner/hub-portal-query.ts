@@ -28,6 +28,8 @@ export interface PortalBook {
   cover: string
   cefr: string | null
   minutes: number | null
+  /** 혼자 읽는 칸(readable_from_v) — 학습자 칸 거르기용(6막 2차 #14) */
+  readableFromV?: number | null
 }
 
 export interface PortalComic {
@@ -111,7 +113,7 @@ async function loadRecentBooks(db: SupabaseClient): Promise<PortalBook[]> {
   const { data, error } = await applyBookCatalogGate(
     db
       .from('library_books')
-      .select('id, title, author, cover_image_url, cefr_level, reading_minutes'),
+      .select('id, title, author, cover_image_url, cefr_level, reading_minutes, readable_from_v'),
   )
     .not('cover_image_url', 'is', null)
     .order('published_at', { ascending: false, nullsFirst: false })
@@ -120,7 +122,7 @@ async function loadRecentBooks(db: SupabaseClient): Promise<PortalBook[]> {
     console.error('[hub-portal] 새 도서 조회 실패', error.message)
     return []
   }
-  type Row = { id: string; title: string; author: string | null; cover_image_url: string; cefr_level: string | null; reading_minutes: number | null }
+  type Row = { id: string; title: string; author: string | null; cover_image_url: string; cefr_level: string | null; reading_minutes: number | null; readable_from_v: number | null }
   return ((data ?? []) as Row[]).map((r) => ({
     id: r.id,
     title: r.title,
@@ -128,6 +130,7 @@ async function loadRecentBooks(db: SupabaseClient): Promise<PortalBook[]> {
     cover: r.cover_image_url,
     cefr: r.cefr_level,
     minutes: r.reading_minutes,
+    readableFromV: r.readable_from_v,
   }))
 }
 

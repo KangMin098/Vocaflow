@@ -59,6 +59,7 @@ import {
   topRecommended,
   type UserMastery,
 } from '@/lib/library/recommend-books'
+import { withinRung } from '@/lib/library/band-shelf-catalog'
 import type { PublishedBook } from '@/lib/library/published-book'
 import type { BookShowcaseImage } from '@/lib/reader/reviewed-book-illustrations'
 
@@ -151,6 +152,8 @@ interface Props {
   showAll?: boolean
   header?: ReactNode
   feature?: ReactNode
+  /** 히어로보다 먼저 보일 줄(어린이 구간 「두 가지 읽기」 — 6막 2차 N3) */
+  lead?: ReactNode
 }
 
 function nullsLast(a: number | null | undefined, b: number | null | undefined, dir: 1 | -1) {
@@ -168,7 +171,7 @@ function compareIllustratedPopularity(a: PublishedBook, b: PublishedBook) {
   return illustrated || nullsLast(a.popularity_rank, b.popularity_rank, 1)
 }
 
-export function BooksExplorer({ books: catalog, showcase = [], userVLevel, userDiagnosed, userMastery, showAll = false, header, feature }: Props) {
+export function BooksExplorer({ books: catalog, showcase = [], userVLevel, userDiagnosed, userMastery, showAll = false, header, feature, lead }: Props) {
   const router = useRouter()
   const diagnosed = userDiagnosed ?? userVLevel >= 1
   const ctx = useMemo(() => ({ userVLevel, userMastery }), [userVLevel, userMastery])
@@ -312,7 +315,11 @@ export function BooksExplorer({ books: catalog, showcase = [], userVLevel, userD
     [books],
   )
 
-  const illustrated = useMemo(() => rankBooks(books.filter(book => book.illustration), ctx).map(row => row.book).slice(0, RAIL_N), [books, ctx])
+  // 진단한 학습자에게는 칸 + 1 위의 책을 빼고 세운다 — V4 학습자의 첫 줄이 V8·V9 희곡으로 시작하던 결함(6막 2차 N1).
+  const illustrated = useMemo(
+    () => withinRung(rankBooks(books.filter(book => book.illustration), ctx).map(row => row.book), diagnosed ? userVLevel : null, book => book.readable_from_v ?? book.book_v_level).slice(0, RAIL_N),
+    [books, ctx, diagnosed, userVLevel],
+  )
   const shortBooks = useMemo(() => rankBooks(books.filter(book => lengthBucket(book.reading_minutes) === 'short'), ctx).map(row => row.book).slice(0, RAIL_N), [books, ctx])
 
   function browseCategory(patch: Partial<BookFilters>) {
@@ -453,7 +460,7 @@ export function BooksExplorer({ books: catalog, showcase = [], userVLevel, userD
   }
 
   if (books.length === 0) {
-    return <>{header}{feature}<LibraryGrid books={[]} userVLevel={userVLevel} /></>
+    return <>{lead}{header}{feature}<LibraryGrid books={[]} userVLevel={userVLevel} /></>
   }
 
   const filtering = showAll || Object.values(filters).some((value) => value !== null && value !== false && value !== '')
@@ -461,6 +468,7 @@ export function BooksExplorer({ books: catalog, showcase = [], userVLevel, userD
   return (
     <div className="books-reference" data-filtering={filtering}>
       <div className="books-reference__body flex min-w-0 flex-col gap-8 lg:gap-0">
+      {lead && <div className="books-reference__lead">{lead}</div>}
       <div className="books-reference__hero">{header}</div>
       <nav className="book-discovery-categories" aria-label="읽고 싶은 도서 분류">
         <button type="button" aria-pressed={!filtering} onClick={() => { applyFilters(EMPTY_FILTERS); requestAnimationFrame(() => document.querySelector('.books-reference__recommendations')?.scrollIntoView({ behavior: 'instant' })) }}>추천</button>

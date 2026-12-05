@@ -37,7 +37,7 @@ const PROMISE: Record<BandSlug, string> = {
   adult: '목적에 맞는 칸까지, 원문으로 올라갑니다.',
 }
 
-/** 보호자 기능이 필요한 구간 — 아직 없으므로 「준비 중」 한 줄만 */
+/** 보호자 기능이 필요한 구간 — 아직 없으므로 지금 할 수 있는 길을 밝힌 한 줄만(6막 2차 #16) */
 const GUARDIAN_BANDS: readonly BandSlug[] = ['preschool', 'elementary']
 
 export function bandMetadata(slug: BandSlug): Metadata {
@@ -193,11 +193,11 @@ export async function BandPage({ slug }: { slug: BandSlug }) {
               {def.course.label} 열기
             </BandLink>
           ) : (
-            `${def.course.label} 과정 화면 — 준비 중`
+            `${def.course.label} 과정 화면은 아직 없어요 — 아래 칸 자료로 바로 시작할 수 있어요`
           )}
         </p>
         {GUARDIAN_BANDS.includes(def.slug) && (
-          <p className="mt-1 break-keep font-body text-[14px] text-[var(--t2)]">보호자 주간 요약·동의 관리 — 준비 중</p>
+          <p className="mt-1 break-keep font-body text-[14px] text-[var(--t2)]">보호자 주간 요약·동의 관리는 아직 열리지 않았어요 — 지금은 학습자의 「기록」 화면에서 함께 봐요</p>
         )}
       </section>
 

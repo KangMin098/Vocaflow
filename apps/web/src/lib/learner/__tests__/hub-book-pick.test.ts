@@ -60,3 +60,18 @@ describe('pickHubBooks', () => {
     expect(recent).toEqual(copy)
   })
 })
+
+describe('pickHubBooks 학습자 칸 (6막 2차 #14)', () => {
+  const rows = [
+    { id: 'avonlea', cefr: 'B1', readableFromV: 7 },
+    { id: 'tales', cefr: 'B1', readableFromV: 6 },
+    { id: 'short', cefr: 'A2', readableFromV: 4 },
+    { id: 'unknown', cefr: 'B1' },
+  ]
+  it('진단 칸 + 1 을 넘는 책은 빼고, 칸 모르는 책은 남긴다', () => {
+    expect(ids(pickHubBooks(rows, 4))).toEqual(['unknown', 'short'])
+  })
+  it('미진단이면 거르지 않는다', () => {
+    expect(pickHubBooks(rows, null)).toHaveLength(4)
+  })
+})

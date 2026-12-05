@@ -31,7 +31,7 @@ export function SiteFooter() {
                 <ul className="mt-2">
                   {col.links.map((l) => (
                     <li key={l.label}>
-                      <Link href={l.href} className={`inline-flex min-h-[44px] items-center rounded-[var(--r-sm)] font-body text-[14px] text-[var(--ju)] underline-offset-4 hover:underline ${FOCUS}`}>
+                      <Link href={l.href} className={`inline-flex min-h-[44px] min-w-[44px] items-center rounded-[var(--r-sm)] break-keep font-body text-[14px] text-[var(--ju)] underline-offset-4 hover:underline ${FOCUS}`}>
                         {l.label}
                       </Link>
                     </li>
