@@ -13,6 +13,15 @@ export interface BundleEntry {
   papers: { examId: string; nos: number[] }[]
 }
 
+/** 묶음이 없는 유형의 단독 문항 한 줄(지시 10) — 유형 이름 · 회차와 문항 번호 · 단독 화면 주소만 */
+export interface StandaloneEntry {
+  id: string
+  href: string
+  typeId: string
+  typeLabel: string
+  exam: string
+}
+
 export type BundleState = 'none' | 'started' | 'done'
 export type BundleProgress = Record<string, { s: Exclude<BundleState, 'none'>; at: number }>
 

@@ -26,6 +26,8 @@ type Frag = { cues: Short[]; pauses?: { accept: number | number[] }[] }
 type Pair = { from: string; to: string; k: string; kind?: string; keep?: string }
 type ItemEntry = {
   type_id: string
+  /** 함정 이름 도장 없음 — 오답 조각에 함정 이름을 요구하지 않고 금지한다(SCENE_DATA_SPEC §2) */
+  noStamp?: boolean
   analysis_version: number
   passage_sha: string
   note: {
@@ -152,7 +154,16 @@ function analysisEvidence(src: Source): Set<number> {
   return ev
 }
 
-function trapIssues(ko: string, label: string | undefined, typeId: string): string[] {
+function trapIssues(ko: string, label: string | undefined, typeId: string, noStamp = false): string[] {
+  if (noStamp) {
+    // 도장 없는 문항: 분석본에 오답 함정 이름이 없다 — 어떤 함정 이름도, 「함정」이라는 말도 쓰지 않는다
+    const f = flat(ko)
+    const said = [...new Set([...CORE_TRAPS, ...ATLAS.traps.map((t) => t.key)])].filter((n) => f.includes(flat(n)))
+    const out: string[] = []
+    if (said.length) out.push(`도장 없는 문항인데 함정 이름을 말한다: ${said.join(' · ')}`)
+    if (f.includes('함정')) out.push('도장 없는 문항 오답 조각에 「함정」을 쓰지 않는다')
+    return out
+  }
   if (typeId === 'R-GRAMMAR') return flat(ko).includes('함정') ? ['어법 오답에 「함정」 이름을 쓰지 않는다'] : []
   const names = [...new Set([...CORE_TRAPS, ...ATLAS.traps.filter((t) => t.by_type?.[typeId]).map((t) => t.key)])]
   const f = flat(ko)
@@ -170,12 +181,30 @@ const repeatCount = new Map<string, number>()
 const LINES = new Set(Object.values(TAKEAWAYS).flatMap((t) => [t.line, ...(t.line.match(/[^.?!]+[.?!]*/g) ?? [])].map(repeatKey)))
 /** 틀 문장 검사 대상 — 영어 인용과 유형 한 줄(같은 유형이면 끝 문장이 같아야 한다)은 뺀다. 한 문항 안에서는 한 번만 센다 */
 /** 화법 장치는 되풀이가 규격이다(SPEC_V2 §5 ③④⑧⑨) — 틀 문장 검사에서 뺀다. 막을 것은 내용 없는 채움 문장(「정리해 볼게요」 「다시 맞대 보세요」)이다 */
-const STYLE_DEVICE = /정확하게\s*얘기합시다|출제자가\s*(?:뭘|뭐를|여기)|왜\s*골랐는지\s*알아요|이랬지|이랬죠|번\s*고른\s*친구들|뭘\s*맞춘다|됐지|됐어요|봐\s*봐|뭐라고요|뭐다\?|왜\?/
+const STYLE_DEVICE = /출제자가\s*(?:뭘|뭐를|여기)|왜\s*골랐는지\s*알아요|이랬지|이랬죠|번\s*고른\s*친구들|뭘\s*맞춘다|됐지|됐어요|봐\s*봐|뭐라고요|뭐다\?|왜\?/
 const repeatable = (s: string) => !isEn(s) && !LINES.has(repeatKey(s)) && !STYLE_DEVICE.test(s) && [...repeatKey(s)].length >= REPEAT_MIN
 for (const it of Object.values(file.items)) {
   if (!it.lecture) continue
   const frags = [it.lecture.open, it.lecture.transform, ...Object.values(it.lecture.lures).flatMap((l) => [l.long, l.short])]
   for (const k of new Set(frags.flatMap(sentencesOf).filter(repeatable).map(repeatKey))) repeatCount.set(k, (repeatCount.get(k) ?? 0) + 1)
+}
+/**
+ * 세 문항 이상 같은 문장 — 짧은 문장(공백 · 문장부호 제외 5자 이상)까지 본다(3차 재심: 「정확하게 얘기합시다.」가 10자 미만이라 위 검사를 빠져 10문항에 퍼졌다).
+ * 유형 한 줄 · 영어 · 화법 장치 · 함정 이름만 말하는 문장(「주체 역전 함정이에요.」)은 뺀다.
+ */
+const REPEAT3_ITEMS = 3
+const REPEAT3_MIN = 5
+const TRAP_KEYS = new Set([...CORE_TRAPS, ...ATLAS.traps.map((t) => t.key)].map(repeatKey))
+const trapOnly = (k: string) => {
+  const bare = k.replace(/(?:이에요|이죠)$/, '')
+  return TRAP_KEYS.has(bare) || TRAP_KEYS.has(bare.replace(/함정$/, ''))
+}
+const repeatable3 = (s: string) => /[가-힣]/.test(s) && !isEn(s) && !LINES.has(repeatKey(s)) && !STYLE_DEVICE.test(s) && !trapOnly(repeatKey(s)) && [...repeatKey(s)].length >= REPEAT3_MIN
+const repeat3Count = new Map<string, number>()
+for (const it of Object.values(file.items)) {
+  if (!it.lecture) continue
+  const frags = [it.lecture.open, it.lecture.transform, ...Object.values(it.lecture.lures).flatMap((l) => [l.long, l.short])]
+  for (const k of new Set(frags.flatMap(sentencesOf).filter(repeatable3).map(repeatKey))) repeat3Count.set(k, (repeat3Count.get(k) ?? 0) + 1)
 }
 /** 한 문항 안 반복 — 한 조각 안, 또는 같은 오답의 긴 판 · 짧은 판 사이에 같은 문장 */
 function innerRepeats(it: ItemEntry): string[] {
@@ -302,7 +331,7 @@ for (const [id, it] of Object.entries(file.items)) {
         continue
       }
       const label = (src.choice_analysis ?? []).find((c) => String(c.n) === n)?.trap
-      for (const [kind, f] of [['long', l.long], ['short', l.short]] as const) for (const m of trapIssues(stringsOf(f).join(' '), label, it.type_id)) p.push(`오답 ${n} ${kind}: ${m}`)
+      for (const [kind, f] of [['long', l.long], ['short', l.short]] as const) for (const m of trapIssues(stringsOf(f).join(' '), label, it.type_id, it.noStamp === true)) p.push(`오답 ${n} ${kind}: ${m}`)
     }
     // 6d 길이 · 문장 · 금지 낱말
     const frags: [string, string, Frag][] = [
@@ -324,6 +353,10 @@ for (const [id, it] of Object.entries(file.items)) {
       for (const s of sentencesOf(f).filter(repeatable)) {
         const n = repeatCount.get(repeatKey(s)) ?? 0
         if (n >= REPEAT_MAX) p.push(`${label} 틀 문장 — 회차 파일 ${n}문항(「${s.slice(0, 20)}…」)`)
+      }
+      for (const s of new Set(sentencesOf(f).filter((x) => repeatable3(x) && !repeatable(x)))) {
+        const n = repeat3Count.get(repeatKey(s)) ?? 0
+        if (n >= REPEAT3_ITEMS) p.push(`${label} 틀 문장 — 회차 파일 ${n}문항(「${s.slice(0, 20)}…」)`)
       }
       // 반말 검사는 뺀다(검수 세션 2026-12-05 17:50): SPEC_V2 §5 ⑥ — 높임과 반말을 오가는 것이 이 강의의 화법이다. 「이랬지」 「누구야?」 「됐지?」 「봐 봐」를 막으면 해설 낭독으로 돌아간다.
       void banmal

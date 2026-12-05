@@ -72,7 +72,10 @@ const ignored = (code: string) => IGNORED.has(code) || ((lec.spec === 'v2' || le
 
 // ── 함정 이름 고정 어휘 ─────────────────────────────────────────────────────
 const CORE_TRAPS = ['어휘 함정', '반대 진술', '무관', '부분 사실', '지문 밖 상식', '주체 역전', '범위 과대', '범위 과소', '인과 역전']
-const typeId = (JSON.parse(fs.readFileSync(BUNDLE_JSON, 'utf8')) as { typeId: string }).typeId
+const bundleDef = JSON.parse(fs.readFileSync(BUNDLE_JSON, 'utf8')) as { typeId: string; noStamp?: boolean }
+const typeId = bundleDef.typeId
+/** 도장 없는 묶음(model.ts noStamp) — 오답 조각에 함정 이름을 요구하지 않고 오히려 금지한다. 이 묶음에만 적용된다 */
+const NO_STAMP = bundleDef.noStamp === true
 const atlas = JSON.parse(fs.readFileSync(ATLAS, 'utf8')) as { traps: { key: string; by_type?: Record<string, number> }[] }
 const atlasKeys = new Set(atlas.traps.map((t) => t.key))
 /** 어법은 atlas 계열 대신 어법 포인트 고정 어휘를 쓴다(SPEC_V2 §2) — 분석 자료 이름은 문항마다 달라 대조하지 않는다 */
@@ -91,6 +94,12 @@ function trapVocabIssues(ko: string, analysisLabel: string | undefined): string[
     const said = GRAMMAR_POINTS.filter((n) => flat.includes(norm(n)))
     if (said.length !== 1) out.push(`어법 포인트 이름이 ${said.length}개다(고정 어휘에서 정확히 하나)`)
     if (flat.includes('함정')) out.push('어법 오답에 「함정」 이름을 쓰지 않는다(어법 포인트 어휘만)')
+    return out
+  }
+  if (NO_STAMP) {
+    const said = TRAP_NAMES.filter((n) => flat.includes(norm(n)))
+    if (said.length) out.push(`도장 없는 묶음인데 함정 이름을 말한다: ${said.join(' · ')}`)
+    if (flat.includes('함정')) out.push('도장 없는 묶음 오답 조각에 「함정」을 쓰지 않는다')
     return out
   }
   // 한 선지의 함정 이름은 분석 자료 한 곳에서만 온다(지시문 9 §1) — 장면 도장 · 「내가 걸린 곳」 · 다른 오답 보기가 읽는 그 이름

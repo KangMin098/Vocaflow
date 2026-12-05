@@ -1,0 +1,471 @@
+{
+  "name": "../bundle-drain/2026/crew-s",
+  "items": [
+    {
+      "id": "2026#25",
+      "type_id": "R-CHART",
+      "gold": false,
+      "bind": {
+        "analysis_id": "75fabdac-4614-4bfb-b90a-ef328c66c85f",
+        "version": 5,
+        "passage_sha": "2f287bf8378c"
+      },
+      "takeaway": {
+        "core": "선지는 도표 값을 비교 · 순위로 말한다.",
+        "method": "범주와 단위를 확인하고 직접 계산한다."
+      },
+      "stem": "다음 도표의 내용과 일치하지 않는 것은?",
+      "sentences": [
+        {
+          "k": 0,
+          "text": "The graph above shows the percentages of U.S. teenagers who spent time with friends by communication type, based on a survey conducted between 2014 and 2015."
+        },
+        {
+          "k": 1,
+          "text": "① In the category of Every Day, text messaging showed the highest percentage among the four types of communication that teenagers used to spend time with friends."
+        },
+        {
+          "k": 2,
+          "text": "② In the category of Less Often, the percentage of teenagers who spent time with friends through talking on the phone was more than twice that of teenagers who did so through text messaging."
+        },
+        {
+          "k": 3,
+          "text": "③ The percentage of teenagers who spent time with friends through talking on the phone in the category of Every Day was lower than that of teenagers who did so in the category of Less Often."
+        },
+        {
+          "k": 4,
+          "text": "④ In the category of Less Often, emailing was the second highest in percentage among the types of communication listed above."
+        },
+        {
+          "k": 5,
+          "text": "⑤ The percentage of teenagers who spent time with friends through video chatting in the category of Less Often was higher than that of teenagers who did so in the category of Every Day."
+        }
+      ],
+      "choices": [
+        "In the category of Every Day, text messaging showed the highest percentage among the four types of communication that teenagers used to spend time with friends.",
+        "In the category of Less Often, the percentage of teenagers who spent time with friends through talking on the phone was more than twice that of teenagers who did so through text messaging.",
+        "The percentage of teenagers who spent time with friends through talking on the phone in the category of Every Day was lower than that of teenagers who did so in the category of Less Often.",
+        "In the category of Less Often, emailing was the second highest in percentage among the types of communication listed above.",
+        "The percentage of teenagers who spent time with friends through video chatting in the category of Less Often was higher than that of teenagers who did so in the category of Every Day."
+      ],
+      "answer": 4,
+      "locus": {
+        "sentence_index": [
+          5
+        ],
+        "quote": "In the category of Less Often, emailing was the second highest in percentage among the types of communication listed above.",
+        "reasoning": "Less Often 값은 문자 13, 전화 41, 이메일 43, 화상 채팅 37이다. 이메일 43이 최댓값이라 1위이고 2위는 전화 41이므로 「second highest」는 어긋난다."
+      },
+      "design_intent": "Less Often 범주에서 이메일(43)은 실제로 1위인데 진술 ④는 「second highest」라 했다. 이메일의 Every Day 값(6)이 작아 막대 전체가 짧아 보이므로, 범주별 숫자를 따로 읽지 않으면 2위로 착각하기 쉽게 설계됐다. ②는 배수, ③·⑤는 범주 간 비교로 판단 종류를 섞었다.",
+      "choice_analysis": [
+        {
+          "n": 4,
+          "trap": "반대 진술",
+          "verdict": "correct",
+          "why_correct": "진술의 「emailing ... second highest」를 Less Often 숫자 43(이메일) > 41(전화) > 37(화상) > 13(문자)와 맞대면 이메일은 1위다. 순위 한 칸이 바뀐 진술이다.",
+          "confirmed_at": {
+            "note": "원본 도표 확인 — 2026_영어영역_문제지.pdf 4쪽, 읽은 값: Every Day/Less Often — Text Messaging 55/13, Talking on the Phone 19/41, Emailing 6/43, Video Chatting 7/37 (%)",
+            "sentence_index": [
+              5
+            ]
+          }
+        },
+        {
+          "n": 1,
+          "verdict": "distractor",
+          "how_to_reject": "2번째 문장: Every Day 값은 문자 55, 전화 19, 이메일 6, 화상 7이다. 55가 최댓값이므로 문자 메시지 최고는 맞는 진술이고 답이 아니다."
+        },
+        {
+          "n": 2,
+          "verdict": "distractor",
+          "how_to_reject": "3번째 문장: Less Often에서 전화 41, 문자 13이다. 13의 두 배는 26이고 41 > 26이므로 「more than twice」가 성립해 답이 아니다."
+        },
+        {
+          "n": 3,
+          "verdict": "distractor",
+          "how_to_reject": "4번째 문장: 전화는 Every Day 19, Less Often 41이다. 19 < 41이므로 「lower than」이 맞고 답에서 빠진다."
+        },
+        {
+          "n": 5,
+          "verdict": "distractor",
+          "how_to_reject": "6번째 문장: 화상 채팅은 Less Often 37, Every Day 7이다. 37 > 7이므로 「higher than」이 맞아 답이 아니다."
+        }
+      ]
+    },
+    {
+      "id": "2026#26",
+      "type_id": "R-FACT",
+      "gold": false,
+      "bind": {
+        "analysis_id": "2cc3854e-b9eb-41bc-b464-3fee7f1d0ca3",
+        "version": 5,
+        "passage_sha": "19bc44d4fbdc"
+      },
+      "takeaway": {
+        "core": "선지는 지문 진술의 한 성분을 바꾼다.",
+        "method": "주체 · 대상 · 행동 · 때를 하나씩 맞댄다."
+      },
+      "stem": "Max Kleiber에 관한 다음 글의 내용과 일치하지 않는 것은?",
+      "sentences": [
+        {
+          "k": 0,
+          "text": "Max Kleiber, a pioneer in the study of animal biology, was best known for his research on animal nutrition and metabolism."
+        },
+        {
+          "k": 1,
+          "text": "He was born in Zurich, Switzerland in 1893."
+        },
+        {
+          "k": 2,
+          "text": "Kleiber graduated from the Swiss Federal Institute of Technology in 1920 and earned his doctoral degree in 1924."
+        },
+        {
+          "k": 3,
+          "text": "He came to the University of California at Davis (UC Davis) in 1929 to conduct research on energy metabolism in animals."
+        },
+        {
+          "k": 4,
+          "text": "In 1952, Kleiber received the distinguished Borden Award from the American Institute of Nutrition and, a year later, the Morrison Award from the American Society for Animal Production."
+        },
+        {
+          "k": 5,
+          "text": "Kleiber’s book, The Fire of Life, was published in 1961 and subsequently translated into German, Polish, Spanish, and Japanese."
+        },
+        {
+          "k": 6,
+          "text": "Kleiber was an outstanding teacher popular with undergraduates and graduate students alike."
+        },
+        {
+          "k": 7,
+          "text": "Before his death, a new classroom building at UC Davis was named Kleiber Hall in his honor."
+        }
+      ],
+      "choices": [
+        "스위스의 Zurich에서 태어났다.",
+        "1924년에 박사 학위를 받았다.",
+        "1952년에 Borden Award와 Morrison Award를 수상했다.",
+        "그의 저서 The Fire of Life는 여러 언어로 번역되었다.",
+        "대학생과 대학원생에게 인기 있는 뛰어난 선생님이었다."
+      ],
+      "answer": 3,
+      "locus": {
+        "sentence_index": [
+          5
+        ],
+        "quote": "In 1952, Kleiber received the distinguished Borden Award from the American Institute of Nutrition and, a year later, the Morrison Award from the American Society for Animal Production.",
+        "reasoning": "In 1952 가 걸리는 것은 Borden Award 수상까지다. Morrison Award 앞에는 a year later 가 따로 끼어 있어 그 상의 수상 연도는 1953이 된다. 두 상을 같은 해 사건으로 묶은 진술은 이 삽입구와 충돌한다."
+      },
+      "design_intent": "수상 두 건을 and 로 이어 붙이고 앞엣것에만 1952를 적었다. 선지 ③은 두 상 이름과 1952를 모두 [5]번 문장에서 가져와 시점 성분 하나(Morrison Award 의 해)만 바꿨다. 낱말 짝짓기로는 일치해 보이고, a year later 를 읽어 두 상을 다른 해로 가르는 학생만 가려진다.",
+      "choice_analysis": [
+        {
+          "n": 1,
+          "verdict": "distractor",
+          "how_to_reject": "2번 문장 He was born in Zurich, Switzerland in 1893 과 출생지(Zurich, Switzerland)가 그대로 대응해 내용이 맞는다. 맞는 진술이므로 일치하지 않는 것을 묻는 발문의 답이 될 수 없다."
+        },
+        {
+          "n": 2,
+          "verdict": "distractor",
+          "how_to_reject": "3번 문장 뒷부분 earned his doctoral degree in 1924 가 학위 종류와 연도를 함께 적어 선지와 맞는다. 앞부분의 1920은 졸업 연도라 이 선지와 무관하다. 사실과 맞으므로 답이 아니다."
+        },
+        {
+          "n": 3,
+          "verdict": "correct",
+          "why_correct": "선지 ③의 '1952년에 ... Morrison Award를 수상했다' 부분이 5번 문장의 'a year later, the Morrison Award' 와 맞서는 자리다. 바뀐 성분은 Morrison Award 의 수상 시점 하나이고, Borden Award·1952·수상이라는 나머지 성분은 지문과 같다.",
+          "confirmed_at": {
+            "note": "a year later 의 기준은 같은 문장 앞의 In 1952",
+            "sentence_index": [
+              5
+            ]
+          }
+        },
+        {
+          "n": 4,
+          "verdict": "distractor",
+          "how_to_reject": "6번 문장 subsequently translated into German, Polish, Spanish, and Japanese 가 번역 언어 넷을 열거해 '여러 언어로 번역되었다'와 맞는다. 일치 진술이라 답에서 빠진다."
+        },
+        {
+          "n": 5,
+          "verdict": "distractor",
+          "how_to_reject": "7번 문장 an outstanding teacher popular with undergraduates and graduate students alike 가 '뛰어난 선생님'과 '대학생과 대학원생에게 인기'를 모두 받쳐 준다. 맞는 진술이므로 답이 아니다."
+        }
+      ]
+    },
+    {
+      "id": "2026#27",
+      "type_id": "R-NOTICE",
+      "gold": false,
+      "bind": {
+        "analysis_id": "290ab499-8624-4544-a67f-82411fd52621",
+        "version": 5,
+        "passage_sha": "0749d1fa2a3e"
+      },
+      "takeaway": {
+        "core": "안내문은 대상 · 조건 · 숫자로 이뤄진다.",
+        "method": "선지 항목을 안내문 항목에 하나씩 맞댄다."
+      },
+      "stem": "School Bell Sound Contest에 관한 다음 안내문의 내용과 일치하지 않는 것은?",
+      "sentences": [
+        {
+          "k": 0,
+          "text": "School Bell Sound Contest Wakeville High School is holding a school bell sound contest."
+        },
+        {
+          "k": 1,
+          "text": "The theme of this contest is Happy School Life."
+        },
+        {
+          "k": 2,
+          "text": "Deadline: December 12, 2025 Participants: Wakeville High School students of all grades Application Details ∙ Submit entries in MP3 format only. ∙ Upload entries to our school website (file size limit: 1MB). ∙ Include the description of the sound creation process."
+        },
+        {
+          "k": 3,
+          "text": "Selection Method ∙ Three school bell sounds will be selected by student vote, based on creativity and suitability."
+        },
+        {
+          "k": 4,
+          "text": "Awards ∙ The winning school bell sounds will replace our current bell sounds. ∙ The winners of the contest will each get a wireless speaker."
+        }
+      ],
+      "choices": [
+        "주제는 행복한 학교생활이다.",
+        "Wakeville 고등학교 모든 학년의 학생이 참여할 수 있다.",
+        "출품작은 학교 웹사이트에 업로드해야 한다.",
+        "네 개의 학교 종소리가 학생 투표에 의해 선택될 것이다.",
+        "우승자는 무선 스피커를 받을 것이다."
+      ],
+      "answer": 4,
+      "locus": {
+        "sentence_index": [
+          4
+        ],
+        "quote": "Three school bell sounds will be selected by student vote, based on creativity and suitability.",
+        "reasoning": "[4]의 선정 수량이 Three(세 개)로 명시되어 있어, 같은 선정 방식(student vote)을 말하면서 수량을 넷으로 적은 진술은 안내문과 어긋난다."
+      },
+      "design_intent": "선정 방법 줄의 「학생 투표」라는 방식은 그대로 두고 수량 Three 하나만 「네 개」로 바꿨다. 방식이 맞으니 수량을 건너뛰면 참으로 읽히게 만든 설계이고, 나머지 네 선지는 주제·참가 대상·업로드 장소·시상 항목을 그대로 옮겨 참으로 두었다.",
+      "choice_analysis": [
+        {
+          "n": 4,
+          "verdict": "correct",
+          "why_correct": "선지 ④의 '학생 투표에 의해 선택'은 'selected by student vote'와 맞지만 수량 '네 개'가 'Three school bell sounds'의 Three와 다르다 — 바뀐 성분은 수량 하나다.",
+          "confirmed_at": {
+            "note": "선정 방법 줄(4번 문장)에서 확정. 1번 문장은 대회 소개뿐이다.",
+            "sentence_index": [
+              4
+            ]
+          }
+        },
+        {
+          "n": 1,
+          "verdict": "distractor",
+          "how_to_reject": "[2] 'The theme of this contest is Happy School Life.'가 '주제는 행복한 학교생활'과 그대로 대응해 참이므로, 일치하지 않는 것을 묻는 발문의 답이 아니다."
+        },
+        {
+          "n": 2,
+          "verdict": "distractor",
+          "how_to_reject": "[3] 'Participants: Wakeville High School students of all grades'가 '모든 학년의 학생이 참여'와 대응해 참이므로 답이 아니다."
+        },
+        {
+          "n": 3,
+          "verdict": "distractor",
+          "how_to_reject": "[3] 'Upload entries to our school website'가 '학교 웹사이트에 업로드'와 대응해 참이다. 파일 크기 제한(1MB)은 선지가 말하지 않으므로 어긋날 것이 없다."
+        },
+        {
+          "n": 5,
+          "verdict": "distractor",
+          "how_to_reject": "[5] 'The winners of the contest will each get a wireless speaker.'가 '우승자는 무선 스피커를 받을 것'과 대응해 참이므로 답이 아니다."
+        }
+      ]
+    },
+    {
+      "id": "2026#29",
+      "type_id": "R-GRAMMAR",
+      "gold": false,
+      "bind": {
+        "analysis_id": "cbf7a6cc-ff3a-4845-8722-d9b16bf76502",
+        "version": 5,
+        "passage_sha": "f957f6feae57"
+      },
+      "takeaway": {
+        "core": "밑줄 자리가 요구하는 형태를 먼저 정한다.",
+        "method": "뜻이 아니라 구조로 맞댄다."
+      },
+      "stem": "다음 글의 밑줄 친 부분 중, 어법상 틀린 것은?",
+      "sentences": [
+        {
+          "k": 0,
+          "text": "We are exceptionally smart, and this helps us adapt to a wide range of environments."
+        },
+        {
+          "k": 1,
+          "text": "But we are not nearly smart enough as individuals ① to solve the adaptive problems that confronted modern humans as they spread across the globe."
+        },
+        {
+          "k": 2,
+          "text": "The package of tools, foraging techniques, ecological knowledge, and social arrangements used by any group of foragers ② being far too complex for any individual to create."
+        },
+        {
+          "k": 3,
+          "text": "We are able to learn all the things we need to know in each of the many different environments ③ in which we live only because we acquire information from others."
+        },
+        {
+          "k": 4,
+          "text": "We are much better at learning from others than other species are, and we are ④ motivated to learn from others even when we do not understand why our models are doing what they are doing."
+        },
+        {
+          "k": 5,
+          "text": "This psychology allows human populations to accumulate pools of adaptive information that ⑤ greatly exceed the inventive capacities of individuals."
+        }
+      ],
+      "choices": [
+        "to solve the adaptive problems that confronted modern humans as they spread across the globe. The package of tools, foraging techniques, ecological knowledge, and social arrangements used by any group of foragers",
+        "being far too complex for any individual to create. We are able to learn all the things we need to know in each of the many different environments",
+        "in which we live only because we acquire information from others. We are much better at learning from others than other species are, and we are",
+        "motivated to learn from others even when we do not understand why our models are doing what they are doing. This psychology allows human populations to accumulate pools of adaptive information that",
+        "greatly exceed the inventive capacities of individuals. * forage: 구하러 다니다"
+      ],
+      "answer": 2,
+      "locus": {
+        "sentence_index": [
+          3
+        ],
+        "quote": "used by any group of foragers ② being far too complex for any individual to create",
+        "reasoning": "used by any group of foragers는 주어 The package를 뒤에서 꾸미는 과거분사구라 정동사가 아니다. [3]에는 정동사가 하나도 없으므로 being 자리에 정동사가 와야 하고, 주어 The package는 단수이며 앞뒤 [2][4]가 현재시제로 일반 사실을 서술하므로 is가 맞다."
+      },
+      "design_intent": "[3]의 주어 The package of tools ... used by any group of foragers를 길게 늘이고 그 뒤에 being을 두어 정동사가 없는 문장을 만들었다. used가 동사처럼 보여 문장이 이미 동사를 가진 것처럼 착각하게 하는 장치다.",
+      "choice_analysis": [
+        {
+          "n": 1,
+          "verdict": "distractor",
+          "how_to_reject": "① 자리의 to — [2]의 not nearly smart enough as individuals to solve ... 는 '형용사 + enough + to부정사' 구문이라 to부정사가 맞다."
+        },
+        {
+          "n": 2,
+          "trap": "정동사 부재",
+          "verdict": "correct",
+          "why_correct": "인용에서 'used by any group of foragers' 가 수식구라는 점과 그 뒤 'being far too complex' 가 문장의 유일한 술어 자리라는 점이 맞물린다. 주어 The package(단수)에 현재 일반 서술이므로 being → is로 고쳐야 한다.",
+          "confirmed_at": {
+            "note": "입력 choices 필드는 밑줄 낱말이 아니라 다음 밑줄 직전까지의 지문 조각을 담고 있어(각주 잔여 포함) 선지 표시용으로 쓰면 안 된다. 실제 선지는 각 원문자 바로 뒤 밑줄 어구다 — 보고에 기록. 수정형은 is 하나로 통일(이전 locus 의 was/is 병기 해소 — 앞뒤 문장 현재시제 근거).",
+            "sentence_index": [
+              3
+            ]
+          }
+        },
+        {
+          "n": 3,
+          "verdict": "distractor",
+          "how_to_reject": "③ 자리의 in — [4]에서 live는 목적어를 받지 않는 자동사이므로 선행사 environments를 받으려면 전치사가 필요하다. in which we live 뒤는 완전한 절이라 형태가 맞다."
+        },
+        {
+          "n": 4,
+          "verdict": "distractor",
+          "how_to_reject": "④ 자리의 motivated — [5]의 we are motivated to learn에서 우리는 동기를 '부여받는' 쪽이고 motivate는 타동사인데 뒤에 목적어가 없으므로 수동형 과거분사가 맞다."
+        },
+        {
+          "n": 5,
+          "verdict": "distractor",
+          "how_to_reject": "⑤ 자리의 greatly — [6]의 that은 pools of adaptive information(복수 pools)을 받는 주격 관계대명사이므로 exceed가 복수 동사로 맞고, greatly는 동사를 꾸미는 부사다."
+        }
+      ]
+    },
+    {
+      "id": "2026#30",
+      "type_id": "R-VOCAB",
+      "gold": false,
+      "bind": {
+        "analysis_id": "8f35def1-0dc3-40aa-9d9d-b44b45db45a6",
+        "version": 9,
+        "passage_sha": "304f6ef28c1a"
+      },
+      "takeaway": {
+        "core": "문맥이 낱말이 가야 할 방향을 정한다.",
+        "method": "밑줄 낱말을 반대말로 바꿔 읽어 본다."
+      },
+      "stem": "다음 글의 밑줄 친 부분 중, 문맥상 낱말의 쓰임이 적절하지 않은 것은?",
+      "sentences": [
+        {
+          "k": 0,
+          "text": "Situational ethics is an ethical theory that takes into account the context of a situation or an act when judging whether it is ethical."
+        },
+        {
+          "k": 1,
+          "text": "Supporters of this theory willingly permit casting aside ① absolute moral standards."
+        },
+        {
+          "k": 2,
+          "text": "In the absence of a universal standard or law, what matters is the outcome or consequences; so, the end ② justifies the means."
+        },
+        {
+          "k": 3,
+          "text": "Possibly the following contrasting realities can help illustrate the application of situational ethics."
+        },
+        {
+          "k": 4,
+          "text": "In a pickup game of basketball played among friends, everyone is expected to call his or her own fouls or acknowledge knocking the ball out-of-bounds."
+        },
+        {
+          "k": 5,
+          "text": "Caring about one’s friends and maybe getting to ③ keep playing with the group leads to these actions."
+        },
+        {
+          "k": 6,
+          "text": "But, once an organized game is played with officials, most athletes will not admit to the same fouls or violations as the end goal of winning is more important than expressing ④ concern for competitors."
+        },
+        {
+          "k": 7,
+          "text": "Situational ethics has been extended by many athletes and coaches to mean trying to get away with as many actions on the field or court as possible to ⑤ abandon competitive advantages."
+        }
+      ],
+      "choices": [
+        "absolute moral standards. In the absence of a universal standard or law, what matters is the outcome or consequences; so, the end",
+        "justifies the means. Possibly the following contrasting realities can help illustrate the application of situational ethics. In a pickup game of basketball played among friends, everyone is expected to call his or her own fouls or acknowledge knocking the ball out-of-bounds. Caring about one’s friends and maybe getting to",
+        "keep playing with the group leads to these actions. But, once an organized game is played with officials, most athletes will not admit to the same fouls or violations as the end goal of winning is more important than expressing",
+        "concern for competitors. Situational ethics has been extended by many athletes and coaches to mean trying to get away with as many actions on the field or court as possible to",
+        "abandon competitive advantages. 5"
+      ],
+      "answer": 5,
+      "locus": {
+        "sentence_index": [
+          7,
+          8
+        ],
+        "quote": "as the end goal of winning is more important than expressing ④ concern for competitors",
+        "reasoning": "7번 문장이 공식 경기의 선수 행동 원리를 「승리라는 최종 목표」로 정한다. 8번 문장의 trying to get away with as many actions ... as possible 은 그 목표를 위한 행동이므로 뒤의 to 부정사는 경쟁 이점을 얻는 목적이어야 하고, 이점을 버리는(abandon) 것은 승리 목표와 정반대다."
+      },
+      "design_intent": "1~3번이 상황 윤리를 결과 중심 이론으로 정의하고 5~7번이 친선 경기와 공식 경기를 대조한다. 마지막 8번 문장은 승리라는 목적을 위해 반칙을 감추는 행위를 일반화하므로, to 부정사 목적 자리는 이점을 얻는(gain) 쪽이어야 한다. abandon 은 「선수가 무언가를 포기한다」는 윤리적 인상으로 그럴듯하게 놓였다.",
+      "choice_analysis": [
+        {
+          "n": 1,
+          "verdict": "distractor",
+          "how_to_reject": "2번 문장의 casting aside 는 「버린다」는 뜻이고, 3번 문장의 In the absence of a universal standard or law 가 버리는 대상이 보편적 기준임을 다시 말한다. 상황 윤리 지지자가 버리는 것이 절대적(absolute) 도덕 기준이라는 진술이 맞아 답이 아니다."
+        },
+        {
+          "n": 2,
+          "verdict": "distractor",
+          "how_to_reject": "3번 문장은 세미콜론 앞에서 결과(outcome or consequences)가 중요하다고 하고 so 로 결론을 잇는다. 결과가 중요하면 목적이 수단을 정당화한다(justifies)는 결론이 그대로 따라온다."
+        },
+        {
+          "n": 3,
+          "verdict": "distractor",
+          "how_to_reject": "6번 문장은 5번 문장(친선 경기에서 스스로 반칙을 인정하는 행동)의 이유를 these actions 로 받는다. 친구를 아끼고 그 무리와 계속 경기하는(keep playing) 것이 정직한 행동의 동기가 된다는 연결이 자연스럽다."
+        },
+        {
+          "n": 4,
+          "verdict": "distractor",
+          "how_to_reject": "7번 문장은 But 으로 5·6번의 친선 경기와 공식 경기를 대조하고, 승리 목표가 상대에 대한 배려(concern)를 표현하는 것보다 중요하다고 한다. 5번의 반칙 인정이 바로 상대를 배려하는 행동이므로 concern 이 맞다."
+        },
+        {
+          "n": 5,
+          "verdict": "correct",
+          "why_correct": "정답 근거의 the end goal of winning 이 8번 문장의 get away with as many actions ... as possible 의 목적과 같은 축이다. 그 목적어 competitive advantages 를 승리를 원하는 선수가 버린다(abandon)는 것은 모순이므로 얻는다(gain) 쪽으로 바뀌어야 한다.",
+          "confirmed_at": {
+            "note": "내부 기록: 저장된 선지 문자열이 밑줄 낱말이 아니라 다음 밑줄까지의 지문 구간이며 끝에 각주·쪽번호가 섞여 있다. 선지 판정은 지문 속 원문자 밑줄 낱말 기준으로 했다.",
+            "sentence_index": [
+              7,
+              8
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

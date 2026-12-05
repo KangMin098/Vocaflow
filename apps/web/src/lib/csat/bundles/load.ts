@@ -17,7 +17,7 @@ import type { LectureCue, LectureRole, LectureSegment } from '@/lib/csat/lecture
 import { withComputedTimes } from '@/lib/csat/lecture/validate'
 
 import { DEFAULT_SCENE_WORDS, type BundleDef, type ContrastReveal, type FragmentKind, type FragmentPart, type FragmentPause, type FragmentPayload, type ItemReveal, type PublicBundle, type PublicBundleItem, type TaskGrade } from './model'
-import type { BundleEntry } from './progress'
+import type { BundleEntry, StandaloneEntry } from './progress'
 import blank01 from './blank-01.json'
 import blank01Lecture from './blank-01.lecture.json'
 import gist01 from './gist-01.json'
@@ -66,7 +66,9 @@ import notice01 from './notice-01.json'
 import notice01Lecture from './notice-01.lecture.json'
 import xfact01 from './xfact-01.json'
 import xfact01Lecture from './xfact-01.lecture.json'
-import { ITEM_FLOW_ID, itemFlowDef, itemFlowId, itemFlowLecture, itemV1Of } from '@/lib/csat/items/flow'
+import chart01 from './chart-01.json'
+import chart01Lecture from './chart-01.lecture.json'
+import { ITEM_FLOW_ID, itemFlowDef, itemFlowId, itemFlowIds, itemFlowLecture, itemV1Of } from '@/lib/csat/items/flow'
 
 // ── 강의 조각 원본(규격 v2 §4) ───────────────────────────────────────
 
@@ -118,12 +120,14 @@ const BUNDLES: Record<string, { def: BundleDef; lecture: BundleLectureData | nul
     { def: xorder01 as unknown as BundleDef, lecture: lectureOf(xorder01Lecture) },
     { def: notice01 as unknown as BundleDef, lecture: lectureOf(notice01Lecture) },
     { def: xfact01 as unknown as BundleDef, lecture: lectureOf(xfact01Lecture) },
+    { def: chart01 as unknown as BundleDef, lecture: lectureOf(chart01Lecture) },
   ].map((b) => [b.def.id, b]),
 )
 
 export const BUNDLE_IDS = Object.keys(BUNDLES)
 
-export const BUNDLE_ID = /^[a-z]+-\d{2}$/
+/** 묶음 id — 이름에 숫자가 들 수 있다(blank2-01). 단독 흐름 id(item-2017-42)와는 마디 수로 갈린다 */
+export const BUNDLE_ID = /^[a-z][a-z0-9]*-\d{2}$/
 
 /** 기능 스위치 — 꺼져 있으면 화면 · 라우트 모두 404 */
 export const bundlesEnabled = () => process.env.CSAT_BUNDLE_SAMPLES === '1'
@@ -221,7 +225,23 @@ export function publicBundleOf(def: BundleDef, info: Record<string, ItemServerIn
       underlines: def.underlines?.[ref.id] ? [...def.underlines[ref.id]] : null,
     }
   })
-  return { id: def.id, title: def.title, typeId: def.typeId, relationLabel, task: { prompt: def.task.prompt, options: [...def.task.options] }, items }
+  const out: PublicBundle = { id: def.id, title: def.title, typeId: def.typeId, relationLabel, task: { prompt: def.task.prompt, options: [...def.task.options] }, items }
+  const more = def.more && itemV1Of(def.more.item) ? { href: `/csat/item/${toItemSlug(def.more.item)}`, label: def.more.label } : null
+  if (more) out.more = more
+  return out
+}
+
+/** 묶음이 없는 유형의 단독 문항(지시 10) — 목록 화면이 유형 줄 아래에 따로 보인다. 스위치가 꺼지면 빈 배열 */
+export function standaloneEntries(): StandaloneEntry[] {
+  if (!bundlesEnabled()) return []
+  const covered = new Set(Object.values(BUNDLES).map(({ def }) => def.typeId))
+  return itemFlowIds()
+    .filter((id) => !covered.has(itemV1Of(id)!.type_id))
+    .map((id) => {
+      const typeId = itemV1Of(id)!.type_id
+      const [examId, no] = id.split('#')
+      return { id, href: `/csat/item/${toItemSlug(id)}`, typeId, typeLabel: teachingModelOf(typeId)?.label ?? typeId, exam: `${examLabelOf(examId) ?? examId} ${no}번` }
+    })
 }
 
 export function gradeTask(def: BundleDef, pick: number): TaskGrade {
@@ -233,7 +253,7 @@ export function gradeTask(def: BundleDef, pick: number): TaskGrade {
 export function itemRevealOf(def: BundleDef, itemId: string): ItemReveal | null {
   const n = def.itemNotes[itemId]
   if (!n) return null
-  return { itemId, roles: n.roles ?? [], roleLabels: def.roleLabels, evidence: n.evidence, support: n.support ?? [], lureSpots: n.lureSpots ?? {}, lureHow: n.lureHow ?? {}, frame: n.frame ?? n.speechAct ?? null, cue: n.cue ?? '', pairs: { answer: n.pairs?.answer ?? [], lures: n.pairs?.lures ?? {} }, gate: n.gate ?? null, typeScene: n.typeScene ?? null, scene: def.scene ?? DEFAULT_SCENE_WORDS }
+  return { itemId, roles: n.roles ?? [], roleLabels: def.roleLabels, evidence: n.evidence, support: n.support ?? [], lureSpots: n.lureSpots ?? {}, lureHow: n.lureHow ?? {}, frame: n.frame ?? n.speechAct ?? null, cue: n.cue ?? '', pairs: { answer: n.pairs?.answer ?? [], lures: n.pairs?.lures ?? {} }, gate: n.gate ?? null, typeScene: n.typeScene ?? null, scene: def.scene ?? DEFAULT_SCENE_WORDS, ...(def.noStamp ? { noStamp: true } : {}) }
 }
 
 export function studyItemIds(def: BundleDef): string[] {

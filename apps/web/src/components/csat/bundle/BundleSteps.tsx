@@ -17,7 +17,7 @@ import { hashTag } from '@/lib/csat/dissect'
 import { persistPrinciple } from '@/lib/csat/principle-save'
 import { updateDissectionRecord } from '@/lib/csat/session/store'
 import { takeawayOf } from '@/lib/csat/takeaway'
-import { CIRCLED_N, TYPE_SCENE_BEATS, lureTapHit, pathOf, transferOutcome, type BundlePath, type ContrastReveal, type ItemReveal, type PublicBundleItem } from '@/lib/csat/bundles/model'
+import { CIRCLED_N, TYPE_SCENE_BEATS, lureTapHit, pathOf, stampedTraps, transferOutcome, type BundlePath, type ContrastReveal, type ItemReveal, type PublicBundleItem } from '@/lib/csat/bundles/model'
 
 import { fetchContrast, fetchItemReveal, fragmentUrl, newId, skipToReveal, solidEvidence, submitJudge, type JudgedOutcome } from './bundle-api'
 import { FragmentPlayer, type AdapterFactory } from './FragmentPlayer'
@@ -216,7 +216,7 @@ export function StudyItem({ bundleId, typeId, item, index, firstOfType, recall =
     const itemCase = {
       itemId: item.id,
       cue: reveal.cue,
-      trap: wrong != null ? { how: reveal.lureHow[String(wrong)] ?? null, name: outcome.traps[String(wrong)] ?? null } : null,
+      trap: wrong != null ? { how: reveal.lureHow[String(wrong)] ?? null, name: stampedTraps(reveal, outcome.traps)[String(wrong)] ?? null } : null,
     }
     return <TakeawayScene typeId={typeId} mode="full" itemCase={itemCase} onDone={finish} />
   }
@@ -246,7 +246,7 @@ function FastPath({ bundleId, item, reveal, outcome, makeAdapter, paper, onNext 
       <SentenceMap sentences={item.sentences} label="근거 자리" evidence={reveal.evidence} support={reveal.support} roles={reveal.roles} roleLabels={reveal.roleLabels} active={active} />
       <AnswerScene reveal={reveal} answer={outcome.answer} beat={beat} sentences={item.sentences} caption={caption} />
       <FragmentPlayer auto urls={[fragmentUrl(bundleId, { kind: 'transform', slug: item.slug })]} title="근거 → 정답 설명" sentences={item.sentences} makeAdapter={makeAdapter} onTarget={(s) => setActive(s)} onCue={onCue} onCaption={setCaption} onFail={fail} onDone={finish} quiet />
-      <LureSet reveal={reveal} chosen={null} traps={outcome.traps} sentences={item.sentences} />
+      <LureSet reveal={reveal} chosen={null} traps={stampedTraps(reveal, outcome.traps)} sentences={item.sentences} />
       <CaseLine reveal={reveal} />
       <div className={styles.actions}>
         <button type="button" className={styles.primary} onClick={onNext} data-testid="bundle-next">
@@ -319,7 +319,7 @@ function ContrastPath({ bundleId, item, reveal, outcome, index, makeAdapter, pap
             </small>
           ) : null}
           {lurePairs?.length ? (
-            <LureSet reveal={reveal} chosen={wrong} traps={outcome.traps} withOthers={false} beat={lureBeat} sentences={item.sentences} caption={caption} />
+            <LureSet reveal={reveal} chosen={wrong} traps={stampedTraps(reveal, outcome.traps)} withOthers={false} beat={lureBeat} sentences={item.sentences} caption={caption} />
           ) : (
             <>
               {wrong != null && reveal.lureHow[String(wrong)] ? (
@@ -327,7 +327,7 @@ function ContrastPath({ bundleId, item, reveal, outcome, index, makeAdapter, pap
                   {circled(wrong)}는 {reveal.lureHow[String(wrong)]}.
                 </span>
               ) : null}
-              {wrong != null && outcome.traps[String(wrong)] ? <span className={styles.trapName} data-testid="bundle-trap-name">{outcome.traps[String(wrong)]}</span> : null}
+              {wrong != null && stampedTraps(reveal, outcome.traps)[String(wrong)] ? <span className={styles.trapName} data-testid="bundle-trap-name">{stampedTraps(reveal, outcome.traps)[String(wrong)]}</span> : null}
             </>
           )}
         </div>
@@ -343,7 +343,7 @@ function ContrastPath({ bundleId, item, reveal, outcome, index, makeAdapter, pap
       ) : null}
       {opened && scene === 'others' ? (
         <div className={styles.reveal} data-testid="bundle-contrast-others" data-scene="others">
-          <LureSet reveal={reveal} chosen={null} traps={outcome.traps} sentences={item.sentences} />
+          <LureSet reveal={reveal} chosen={null} traps={stampedTraps(reveal, outcome.traps)} sentences={item.sentences} />
         </div>
       ) : null}
       {opened ? (
@@ -432,7 +432,7 @@ function GuidedPath({ bundleId, item, reveal, outcome, index, makeAdapter, paper
       {heard ? (
         <>
           <AnswerScene reveal={reveal} answer={outcome.answer} beat={beat} sentences={item.sentences} />
-          <LureSet reveal={reveal} chosen={null} traps={outcome.traps} sentences={item.sentences} />
+          <LureSet reveal={reveal} chosen={null} traps={stampedTraps(reveal, outcome.traps)} sentences={item.sentences} />
           <CaseLine reveal={reveal} />
         </>
       ) : null}
@@ -679,7 +679,7 @@ export function TransferItem({ bundleId, item, paperCatalog, onDone }: { bundleI
         <p className={`${styles.panelTitle} break-keep`} role="status" data-testid="bundle-transfer-result">{text}</p>
         <SentenceMap sentences={item.sentences} label="근거 자리" evidence={solid} picked={outcome.evidenceSentence} roles={reveal.roles} roleLabels={reveal.roleLabels} testId="bundle-transfer-map" />
         <AnswerScene reveal={reveal} answer={outcome.answer} sentences={item.sentences} />
-        <LureSet reveal={reveal} chosen={outcome.choice != null && outcome.answer != null && outcome.choice !== outcome.answer ? outcome.choice : null} traps={outcome.traps} sentences={item.sentences} />
+        <LureSet reveal={reveal} chosen={outcome.choice != null && outcome.answer != null && outcome.choice !== outcome.answer ? outcome.choice : null} traps={stampedTraps(reveal, outcome.traps)} sentences={item.sentences} />
         <CaseLine reveal={reveal} />
       </div>
       <div className={styles.actions}>

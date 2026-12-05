@@ -1,0 +1,14 @@
+{
+  "2026#31": {"fact_errors": [], "leaks": [], "missing_devices": ["⑦ 일상 장면(「예를 들면」) 없음"], "content": 70, "delivery": 17, "verdict": "pass",
+    "notes": "근거(첫 문장 made it their business · 끝 문장 cover the risks) · 오답 4개 lureHow·함정 이름이 선지와 일치. 여는 말 멈춤 선지는 방법만 묻고 결론을 흘리지 않음. 3번 오답은 「함정」 낱말 없이 「지문 밖 상식」으로만 불러 약간 약함."},
+  "2026#32": {"fact_errors": [], "leaks": [], "missing_devices": ["⑦ 일상 장면(「예를 들면」) 없음"], "content": 72, "delivery": 17, "verdict": "pass",
+    "notes": "may be even more important 의 may 한정어를 살림. 1번(글 쪽만 반응 없음)·3번(많아도 흥미 잃음)·4번(가상 대화·글쓴이 혼자) 모두 지문과 일치. 여는 말 멈춤의 오답 선지가 1번 오답과 비슷하나 판단 방향만 제시해 누설로 보지 않음."},
+  "2026#33": {"fact_errors": [], "leaks": [], "missing_devices": ["⑦ 일상 장면(「예를 들면」) 없음"], "content": 70, "delivery": 17, "verdict": "pass",
+    "notes": "are likely to 한정어 살림. 신뢰 미등장·연수 미등장·perspectives 위치 모두 정확. 여는 말 「사이좋으면 만족하지」 오해 깨기가 3번 오답을 미리 꺾고 「쓸 사람이 끼어드는지 봐요」가 정답 쪽을 가리켜 경계선이나, 결론 단정이 아니라 볼 것 제시로 판단."},
+  "2026#36": {"fact_errors": [], "leaks": ["판단 전 누설: 여는 말 멈춤(pick-option)이 「주어진 글 바로 다음에 와야 할 말」로 「무엇이 시계가 될 수 있는지 넓혀 정의하는 말」(=(C))을 정답으로 받아, 첫 단락이 (C)라는 순서 결론을 판단 전에 확정함(SCENE_DATA_SPEC §4 ④)", "여는 말 오해 깨기 「Indeed 는 … 주어진 글 바로 뒤 → 아니에요」가 (A) 첫 자리를 판단 전에 배제"], "missing_devices": ["⑦ 일상 장면(「예를 들면」) 없음"], "content": 66, "delivery": 16, "verdict": "fail",
+    "notes": "본문·오답 설명 자체는 정확(양초=like this 선행사, another, 각 선지 배열 기술 일치). 탈락 사유는 여는 말 누설뿐 — 멈춤 질문을 단락 머리 판별 방법(무엇을 받는지)으로 바꾸면 통과 가능."},
+  "2026#37": {"fact_errors": [], "leaks": ["판단 전 누설: 여는 말 멈춤이 「큰 그림을 본다는 장점을 이어 받는 말」로 「여러 분야를 잇는 연구에서 특히 중요하다」(=(C) 첫 문장)를 정답으로 받아 첫 단락 (C)를 판단 전에 확정함(§4 ④)"], "missing_devices": ["⑦ 일상 장면(「예를 들면」) 없음"], "content": 66, "delivery": 16, "verdict": "fail",
+    "notes": "오답 1~4 배열 기술과 lureHow 는 실제 선지와 일치. 4번 「(B)가 끝에 오면 This 가 받을 게 없다」는 (C) 비경험성 진술이 앞에 있어 다소 단정적이나 분석 근거(귀결문은 요구문 뒤)와 같은 방향이라 사실 오류로는 보지 않음. 탈락 사유는 여는 말 누설."},
+  "2026#39": {"fact_errors": ["5번 오답 위치 오류: ⑤는 마지막 문장(The entire perceptual system …) 앞 자리인데, 긴 판·짧은 판·lureHow 모두 「글을 닫는 정리 뒤에 새 차이를 붙였다」고 설명함. 실제로는 주어진 문장이 정리 문장 앞, feedback loop 풀이(instead of …) 뒤에 들어가 차이가 이미 풀린 뒤 다시 예고되는 문제(분석 how_to_reject)."], "leaks": [], "missing_devices": ["⑦ 일상 장면(「예를 들면」) 없음"], "content": 60, "delivery": 16, "verdict": "fail",
+    "notes": "정답 근거(As in the real world → The difference is that → extend their perceptual field)와 1·2·4번은 정확. 여는 말 멈춤 「차이 앞엔 같은 점」은 원리 제시라 누설로 보지 않았으나 경계선. 5번 오답 조각 전체(긴 판·짧은 판·lureHow)를 다시 써야 함."}
+}
