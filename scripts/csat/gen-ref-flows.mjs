@@ -2,10 +2,11 @@
 // 정답 대문 두 벌(motion-ref/map · kice -source-nofont.html)을 클라이언트 컴포넌트가 shadow DOM 에 그대로 올릴
 // 자료(CSS · 마크업 · 실행 함수)로 옮긴다. 다시 실행해도 같은 결과(재실행 안전).
 // 사용: node scripts/csat/gen-ref-flows.mjs [motion-ref 폴더]
+// 원본은 저장소 안 apps/web/motion-ref/ 가 기본(묶음 12). 바깥 폴더는 인자나 CSAT_MOTION_REF 로 준다.
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
 import { join } from 'node:path'
 
-const REF = process.argv[2] ?? 'D:/workspace/vocaflow-csat-redesign-20261114/_f/motion-ref'
+const REF = process.argv[2] ?? process.env.CSAT_MOTION_REF ?? 'apps/web/motion-ref'
 const OUT = 'apps/web/src/components/csat/flows/ref'
 mkdirSync(OUT, { recursive: true })
 
