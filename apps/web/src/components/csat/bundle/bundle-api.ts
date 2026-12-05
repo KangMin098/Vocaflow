@@ -70,7 +70,7 @@ const outcomeOf = (b: AnswerBody): JudgedOutcome => ({
   gateEvidence: Array.isArray(b.reveal?.gate.evidence) ? b.reveal.gate.evidence : [],
 })
 
-export async function submitJudge(o: { bundle?: string; slug: string; analysisVersion: number | null; sessionId: string; mutationId: string; commit: JudgeCommit; phase: 'practice' | 'transfer'; src: string | null }): Promise<JudgedOutcome> {
+export async function submitJudge(o: { bundle?: string; slug: string; analysisVersion: number | null; sessionId: string; mutationId: string; commit: JudgeCommit; phase: 'practice' | 'transfer' | 'delayed'; src: string | null }): Promise<JudgedOutcome> {
   const { commit: c } = o
   const body = await call<AnswerBody>(`/api/csat/item/${o.slug}/answer`, {
     method: 'POST',

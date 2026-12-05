@@ -129,7 +129,7 @@ export interface StudyResult {
  * 공부 문항 — (떠올리기) → 먼저 판단 → 갈래 길 → 가져갈 한 줄(지시문 6 §5 · 문항의 마지막 장면).
  * `recall`: 같은 유형의 앞 문항에서 한 줄을 채웠으면, 판단 전에 한 곳만 비운 같은 채우기로 먼저 떠올린다.
  */
-export function StudyItem({ bundleId, typeId, item, index, firstOfType, recall = false, makeAdapter, paperCatalog, onDone }: { bundleId: string; typeId: string; item: PublicBundleItem; index: number; firstOfType: boolean; recall?: boolean; makeAdapter?: AdapterFactory; paperCatalog?: LearnerCatalog | null; onDone: (r: StudyResult) => void }) {
+export function StudyItem({ bundleId, typeId, item, index, firstOfType, recall = false, recheck = null, makeAdapter, paperCatalog, onDone }: { bundleId: string; typeId: string; item: PublicBundleItem; index: number; firstOfType: boolean; recall?: boolean; /** 재확인(phase=delayed) — 원 문항 slug. 한 줄 · 강의 권유 없이 판단부터 받고 delayed 로 기록한다 */ recheck?: { src: string } | null; makeAdapter?: AdapterFactory; paperCatalog?: LearnerCatalog | null; onDone: (r: StudyResult) => void }) {
   const [phase, setPhase] = useState<'recall' | 'judge' | 'path' | 'take'>(recall && takeawayOf(typeId)?.fill ? 'recall' : 'judge')
   const [pending, setPending] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -160,7 +160,7 @@ export function StudyItem({ bundleId, typeId, item, index, firstOfType, recall =
     const key = `${c.choice}|${c.evidenceSentence}|${c.confidence ?? ''}`
     if (mutation.current?.key !== key) mutation.current = { key, id: newId() }
     try {
-      const o = await submitJudge({ bundle: bundleId, slug: item.slug, analysisVersion: item.analysisVersion, sessionId: session.current, mutationId: mutation.current.id, commit: c, phase: 'practice', src: null })
+      const o = await submitJudge({ bundle: bundleId, slug: item.slug, analysisVersion: item.analysisVersion, sessionId: session.current, mutationId: mutation.current.id, commit: c, phase: recheck ? 'delayed' : 'practice', src: recheck?.src ?? null })
       trackStep('judge', { item: index, hit: o.isCorrect })
       await open(o, c.confidence, false)
     } catch {

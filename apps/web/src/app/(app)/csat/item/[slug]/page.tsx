@@ -128,7 +128,7 @@ export default async function CsatItemTheaterPage({
       )
       return (
         <CsatShell place="item" exams={await railExams()} pill={<><BookOpen size={13} aria-hidden="true" />기출 문항</>}>
-          <ItemFlow flow={flow} bundleLink={bundleForItem(item.id)} fullHref={`/csat/item/${encodeURIComponent(slug)}?view=full${carry}`} />
+          <ItemFlow flow={flow} bundleLink={bundleForItem(item.id)} fullHref={`/csat/item/${encodeURIComponent(slug)}?view=full${carry}`} recheck={flowRecheck(first(sp.phase), first(sp.src), slug)} />
         </CsatShell>
       )
     }
@@ -338,16 +338,19 @@ export default async function CsatItemTheaterPage({
       </CsatShell>
     )
   }
+  // 새 과정 자료가 있는 문항의 「전체 분석 보기」는 참고 자료다 — 묶음 길을 함께 보이고, 옛 통재생 강의는 세우지 않는다(지시 10 P5 · 제외 문항에서만 남는다)
+  const hasNewFlow = itemFlowFor(item.id) != null
+  const bundleNote = inBundle ? (
+    <p className="break-keep" data-testid="item-in-bundle" style={{ margin: '0 0 12px', fontSize: 14 }}>
+      이 문항은 {inBundle.typeLabel} 묶음에 있어요 —{' '}
+      <Link href={`/csat/bundle/${inBundle.id}`} data-testid="item-in-bundle-link" style={{ fontWeight: 700, textDecoration: 'underline', display: 'inline-block', minHeight: 44, lineHeight: '44px' }}>
+        묶음으로 배우기
+      </Link>
+    </p>
+  ) : null
   const body = principle ? (
     <>
-      {inBundle ? (
-        <p className="break-keep" data-testid="item-in-bundle" style={{ margin: '0 0 12px', fontSize: 14 }}>
-          이 문항은 {inBundle.typeLabel} 묶음에 있어요 —{' '}
-          <Link href={`/csat/bundle/${inBundle.id}`} data-testid="item-in-bundle-link" style={{ fontWeight: 700, textDecoration: 'underline', display: 'inline-block', minHeight: 44, lineHeight: '44px' }}>
-            묶음으로 배우기
-          </Link>
-        </p>
-      ) : null}
+      {bundleNote}
       {theater}
       {principle.taskKey === 'option-restate' || principle.taskKey === 'evidence-locate' ? (
         <EvidencePanel slug={toItemSlug(item.id)} principle={principle.principle} why={principle.why} {...(principle.panel as unknown as EvidencePanelProps)} />
@@ -368,14 +371,17 @@ export default async function CsatItemTheaterPage({
       )}
     </>
   ) : (
-    theater
+    <>
+      {bundleNote}
+      {theater}
+    </>
   )
 
   // 강의가 없는 문항은 무대를 세우지 않는다 — 분석 블록과 지도는 그대로 읽힌다.
   // 2026-10-10 1440 통합: 해설 극장도 기출분석공간 레일 안에 둔다(일반 앱 셸에서는 이어서 · 서가 · 연습으로 가는 길이 없었다).
   return (
     <CsatShell place="item" exams={await railExams()} pill={<><BookOpen size={13} aria-hidden="true" />{item.exam_label} {item.no}번</>} bare>
-      {meta ? (
+      {meta && !hasNewFlow ? (
         // key = 문항 — 다른 문항으로 옮기면 강의 무대를 새로 세운다(앞 문항의 발화 · 자동 강조가 이어지지 않게 · 기출 찾기 FND3)
         <LectureStage key={item.id} slug={toItemSlug(item.id)} meta={meta} keys={false}>
           {body}
@@ -403,4 +409,10 @@ function ItemHeldNotice({ failed, retryHref }: { failed: boolean; retryHref: str
       )}
     </div>
   )
+}
+
+/** 단독 새 과정의 재확인 진입 — `?phase=delayed&src=<원 문항>` 만 받는다(형식 검증은 parseJudgeEntry). 그 밖은 null */
+function flowRecheck(phase: string | undefined, src: string | undefined, slug: string): { src: string } | null {
+  const e = parseJudgeEntry({ phase: phase ?? null, src: src ?? null }, slug)
+  return e.phase === 'delayed' && e.src ? { src: e.src } : null
 }

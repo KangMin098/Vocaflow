@@ -17,7 +17,7 @@ import { PaperReadyContext, StudyItem, trackStep } from './BundleSteps'
 import type { AdapterFactory } from './FragmentPlayer'
 import styles from './bundle.module.css'
 
-export function ItemFlow({ flow, bundleLink = null, fullHref, makeAdapter, paperCatalog = null }: { flow: PublicBundle; bundleLink?: { id: string; typeLabel: string } | null; fullHref: string; makeAdapter?: AdapterFactory; paperCatalog?: LearnerCatalog | null }) {
+export function ItemFlow({ flow, bundleLink = null, fullHref, recheck = null, makeAdapter, paperCatalog = null }: { flow: PublicBundle; bundleLink?: { id: string; typeLabel: string } | null; fullHref: string; /** 재확인 진입(?phase=delayed&src=) — 한 줄을 가린 채 판단부터 */ recheck?: { src: string } | null; makeAdapter?: AdapterFactory; paperCatalog?: LearnerCatalog | null }) {
   const [done, setDone] = useState(false)
   const heading = useRef<HTMLHeadingElement>(null)
   const item = flow.items[0] ?? null
@@ -33,9 +33,9 @@ export function ItemFlow({ flow, bundleLink = null, fullHref, makeAdapter, paper
 
   if (!item) return null
   return (
-    <div className={styles.flow} data-testid="item-flow" data-stage={done ? 'finish' : 'item0'}>
+    <div className={styles.flow} data-testid="item-flow" data-stage={done ? 'finish' : 'item0'} data-recheck={recheck ? 'true' : undefined}>
       <header>
-        <p className={`${styles.eyebrow} break-keep`}>{flow.relationLabel} · 먼저 판단하고, 근거가 정답이 되는 장면을 봅니다</p>
+        <p className={`${styles.eyebrow} break-keep`}>{recheck ? '다시 확인 · 한 줄은 가려 두었어요. 답과 근거부터 고르세요' : `${flow.relationLabel} · 먼저 판단하고, 근거가 정답이 되는 장면을 봅니다`}</p>
         <h2 ref={heading} tabIndex={-1} className={`${styles.title} break-keep`} data-testid="item-flow-title">
           {done ? '마침' : item.label}
         </h2>
@@ -73,7 +73,8 @@ export function ItemFlow({ flow, bundleLink = null, fullHref, makeAdapter, paper
             typeId={flow.typeId}
             item={item}
             index={0}
-            firstOfType
+            firstOfType={!recheck}
+            recheck={recheck}
             makeAdapter={makeAdapter}
             paperCatalog={paperCatalog}
             onDone={() => {

@@ -129,8 +129,9 @@ export const BUNDLE_IDS = Object.keys(BUNDLES)
 /** 묶음 id — 이름에 숫자가 들 수 있다(blank2-01). 단독 흐름 id(item-2017-42)와는 마디 수로 갈린다 */
 export const BUNDLE_ID = /^[a-z][a-z0-9]*-\d{2}$/
 
-/** 기능 스위치 — 꺼져 있으면 화면 · 라우트 모두 404 */
-export const bundlesEnabled = () => process.env.CSAT_BUNDLE_SAMPLES === '1'
+/** 기능 스위치 — 꺼져 있으면 화면 · 라우트 모두 404. 개발 환경은 기본 켜짐(지시 10 P5), '0' 이면 끈다. 그 밖은 '1' 일 때만 */
+export const bundlesSwitch = (v: string | undefined, nodeEnv: string | undefined) => v === '1' || (v !== '0' && nodeEnv === 'development')
+export const bundlesEnabled = () => bundlesSwitch(process.env.CSAT_BUNDLE_SAMPLES, process.env.NODE_ENV)
 
 /** 묶음 id 이거나 단독 문항 흐름 id(item-<slug> · items/flow.ts)인가 — 판단 제출의 bundle 값 검사 */
 export const isFlowId = (id: string) => BUNDLE_ID.test(id) || ITEM_FLOW_ID.test(id)

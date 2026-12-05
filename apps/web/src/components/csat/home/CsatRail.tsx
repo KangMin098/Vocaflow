@@ -21,7 +21,7 @@ import { useFocusTrap } from '@/lib/ui/use-focus-trap'
 import { useCloseOnBack } from '@/lib/ui/use-close-on-back'
 import { ItemFinderDialog } from '../browse/ItemFinderDialog'
 import { GoalEntryRailLink } from './GoalEntry'
-import { RailMenus, useNavV3 } from '../nav/CsatNav'
+import { RailMenus, useBundlesNav, useNavV3 } from '../nav/CsatNav'
 
 import styles from '../space/space.module.css'
 import system from './system-workspace.module.css'
@@ -65,6 +65,8 @@ export function CsatRail({
 }) {
   const cur = (on: boolean) => (on ? ('page' as const) : undefined)
   const navV3 = useNavV3()
+  // 묶음 스위치가 켜지면 옛 해부 · 「처음 시작하기」는 새 과정(묶음 목록)으로 간다(지시 10 P5)
+  const bundles = useBundlesNav()
   // 모든 CSAT 화면은 같은 펼친 메뉴로 시작하고, 저장한 접힘 선택은 함께 따른다.
   // 왼쪽 위 표지로 전환하고 이 기기에 선택을 남긴다.
   const [collapsed, setCollapsed] = useState(false)
@@ -175,7 +177,7 @@ export function CsatRail({
       <div className={`${styles.railShortcuts} ${system.shortcuts}`}>
         <div className={`${styles.railPersonal} ${system.personal}`} role="group" aria-label="내 자료" data-testid="home-mine">
           <span className={system.sectionLabel}>이어갈 학습과 내 자료</span>
-          {PERSONAL_LINKS.map(item => <Link key={item.place} href={item.href} className={styles.railItem} aria-current={cur(place === item.place)} data-menu={item.place} data-testid={item.place === 'continue' ? 'home-continue' : undefined} onClick={() => track({ name: 'csat_path_chosen', props: { axis: 'menu', need: 'none', menu: item.place } })}>
+          {PERSONAL_LINKS.map(link => (bundles && link.place === 'dissect' ? { ...link, href: '/csat/bundle', label: '묶음으로 배우기' } : link)).map(item => <Link key={item.place} href={item.href} className={styles.railItem} aria-current={cur(place === item.place)} data-menu={item.place} data-testid={item.place === 'continue' ? 'home-continue' : undefined} onClick={() => track({ name: 'csat_path_chosen', props: { axis: 'menu', need: 'none', menu: item.place } })}>
             <item.Icon size={15} aria-hidden="true" />{item.label}
             {item.place === 'continue' && dueCount ? <span className={styles.railCount} title="이어서 · 복습할 것">{n(dueCount)}</span> : null}
           </Link>)}
