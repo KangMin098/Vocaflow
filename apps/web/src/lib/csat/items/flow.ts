@@ -28,6 +28,8 @@ export interface ItemV1 {
    * 화면은 함정 이름을 찍지 않고(stampedTraps), item-check 는 오답 조각의 함정 이름 · 「함정」을 금지한다.
    */
   noStamp?: boolean
+  /** 화법 미완 — 되묻기 딱지를 지운 문항(검수 20:20). 화법조가 다시 쓰면 지운다. */
+  voiceTodo?: boolean
   note: BundleItemNote & { accept_evidence?: number[] }
   case_line?: { cue: string; evidence: number[]; quotes: string[] }
   lecture?: { spec: string; open?: RawFragment; transform?: RawFragment; lures?: Record<string, { long?: RawFragment; short?: RawFragment }> }
