@@ -1,0 +1,19 @@
+{
+  "reviewed_sha": "ef0e096cc532f4bc466822ebbc05a81288a44522",
+  "sampled": ["2018#20", "2018#24", "2018#29", "2018#33", "2018#38", "2018#44"],
+  "scores": {"2018#20": 16, "2018#24": 16, "2018#29": 15, "2018#33": 15, "2018#38": 14, "2018#44": 15},
+  "mean": 15.17,
+  "min": 14,
+  "causes": {
+    "c1": 2,
+    "c2": 0,
+    "c3": 1,
+    "detail": {
+      "c1": ["2018#42 lure4 long ends 「눈에 익은 낱말을 끌어온 어휘 함정이에요.」", "2018#42 lure4 short ends 「빈칸은 객관성이라 어휘 함정이에요.」"],
+      "c2": "「여러분,」 opens the 2nd sentence of an open cue in 2 of 28 items (#33 and one other); 「여러분」 placement is otherwise mixed (3rd sentence, mid-sentence, 「여러분은」), so not counted as a fixed frame",
+      "c3": ["2018#31 open: 「답은 그 축 위에 있어요.」 names the answer direction"]
+    }
+  },
+  "pass": false,
+  "problems": "Mean 15.17 is below 16.0 and causes c1=2 and c3=1 are not zero. No facts changed in the sample: the #20, #33 and #24 statements and answers match input.json. Delivery: analysis jargon is read aloud in the lure fragments, e.g. #38 「총론-각론 역전 함정」 「지시어 선행사 절단 함정」 「열거·병렬 절단」 「어휘 반복 유인」 and #44 「최근접 명사 이끌림」 「소유격 이중 지시」 「단락 순서 오판」. Frames repeat across the exam: 「N 번 고른 친구들, 여기 X 를 봤죠」 and 「출제자는 … 했어요, ○○ 함정이죠」 appear in #18 #20 #33 #38 #44. #29 lure5 「출제자는 이 물음의 낱말을 제자리에 두고 다른 데를 비틀었어요」 does not fit a correct-word option. Fixes: remove the trap-name endings in #42 lure4, remove the answer-direction line in #31 open, and swap the jargon trap names for plain words."
+}
