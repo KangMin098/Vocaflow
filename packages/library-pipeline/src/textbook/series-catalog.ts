@@ -19,7 +19,14 @@
 //   시장 시리즈 수는 코퍼스 리포트에서 왔다. 짐작으로 단을 만들면 화면이 "낼 수 있다" 고
 //   말한 뒤 조판이 빈 권을 낸다 — 이 저장소가 이미 겪은 사고다.
 
+import type { BrandId } from './brand-catalog'
 import { SERIES_BRAND, SERIES_SPINE, type SeriesItemType, type SeriesRung } from './series'
+import type { NewSeriesId } from './series-defs/accents'
+import { CSAT_SERIES } from './series-defs/csat'
+import { ELEMENTARY_SERIES } from './series-defs/elementary'
+import { HIGH_SERIES } from './series-defs/high'
+import { MIDDLE_SERIES } from './series-defs/middle'
+import { PRESCHOOL_SERIES } from './series-defs/preschool'
 // 타입만 가져온다 — `series-lifecycle` 은 이 파일의 `MARKET_SERIES_TOTAL` 을 값으로 쓴다.
 // `import type` 은 컴파일에서 지워지므로 런타임 순환이 생기지 않는다(값으로 바꾸면 생긴다).
 import type { SeriesIntent, SeriesOrigin } from './series-lifecycle'
@@ -27,12 +34,21 @@ import type { SeriesIntent, SeriesOrigin } from './series-lifecycle'
 /** 한 권에 드는 문항 수. 조판 기록 실측(20단원 × 3문항). */
 const ITEMS_PER_VOLUME = 60
 
-export type SeriesId = 'reading' | 'vocab' | 'syntax'
+/** 기존 세 시리즈 + 브랜드 포트폴리오 28 시리즈(2026-12-05, `series-defs/`). */
+export type SeriesId = 'reading' | 'vocab' | 'syntax' | NewSeriesId
 
 export interface SeriesDef {
   id: SeriesId
-  /** 브랜드 이름 — 표지와 판권면이 그대로 쓴다. */
+  /**
+   * **시리즈 이름** — 표지와 판권면이 그대로 쓴다. 필드 이름이 `brand` 인 것은 역사다:
+   * 조판·`brand_fingerprint`·이미 낸 19권이 이 값에 묶여 있어 뜻을 바꾸지 않는다.
+   * 브랜드(층)는 `brandId` → `brand-catalog.ts`.
+   */
   brand: string
+  /** 이 시리즈가 속한 브랜드 — `BRAND_CATALOG`. 시리즈 이름은 브랜드 이름으로 시작한다. */
+  brandId: BrandId
+  /** 표지 짧은 이름(대문자 한 낱말 — 「PHONICS」). 없으면 표지가 시리즈 이름을 쓴다. */
+  short?: string
   /** 이 시리즈가 답하는 학습자의 물음. 카탈로그 카드 부제. */
   question: string
   /**
@@ -87,6 +103,8 @@ function rungFrom(step: number, brand: string, suffix: string, types: SeriesItem
     rationale,
   }
 }
+
+export { audienceRung } from './series-defs/rung'
 
 const VOCAB_BRAND = 'Vocaflow Vocab'
 const SYNTAX_BRAND = 'Vocaflow Syntax'
@@ -163,6 +181,7 @@ export const SERIES_CATALOG: readonly SeriesDef[] = [
   {
     id: 'reading',
     kind: 'reading',
+    brandId: 'vocaflow',
     brand: SERIES_BRAND,
     question: '글 전체의 논지를 잡는가',
     marketSeries: 16,
@@ -181,6 +200,7 @@ export const SERIES_CATALOG: readonly SeriesDef[] = [
   {
     id: 'vocab',
     kind: 'vocab',
+    brandId: 'vocaflow',
     brand: VOCAB_BRAND,
     question: '문맥에서 낱말을 고르고 쓰는가',
     marketSeries: 3,
@@ -199,6 +219,7 @@ export const SERIES_CATALOG: readonly SeriesDef[] = [
   {
     id: 'syntax',
     kind: 'syntax',
+    brandId: 'vocaflow',
     brand: SYNTAX_BRAND,
     question: '문장 구조와 어법을 다루는가',
     marketSeries: 2,
@@ -214,6 +235,12 @@ export const SERIES_CATALOG: readonly SeriesDef[] = [
     },
     retiredWhy: null,
   },
+  // ── 브랜드 포트폴리오 28 시리즈(2026-12-05) — 구간별 파일이 정의하고 여기서 모은다 ──
+  ...PRESCHOOL_SERIES,
+  ...ELEMENTARY_SERIES,
+  ...MIDDLE_SERIES,
+  ...HIGH_SERIES,
+  ...CSAT_SERIES,
 ] as const
 
 /**

@@ -13,6 +13,7 @@
 
 import { describe, expect, it } from 'vitest'
 
+import { audienceLabel, audienceOf, LEVEL_SCALE, LEVEL_SCALE_MAX, LEVEL_SCALE_MIN } from './level-scale'
 import { SERIES_BRAND, SERIES_SPINE, SERIES_TYPE_LABEL_KO } from './series'
 import {
   MARKET_SERIES_TOTAL,
@@ -45,13 +46,36 @@ describe('시리즈 목록', () => {
 })
 
 describe('계단이 정본 눈금을 벗어나지 않는다', () => {
-  it('모든 단이 `series.ts` 의 학령·레벨과 같다', () => {
+  // 눈금 정본은 `vocaflow_levels` V1~V8(`level-scale.ts`)이다 — 2026-12-05 V8 단을 열었다.
+  // 눈금이 둘이 되지 않게 하는 뜻은 그대로: 옛 시리즈는 `SERIES_SPINE` 과, 새 시리즈는
+  // 정본 눈금의 대상 표기와 글자 그대로 같아야 한다.
+  it('모든 단이 정본 눈금(vocaflow_levels V1~V8)과 같다', () => {
     for (const s of SERIES_CATALOG) {
       for (const r of s.rungs) {
-        const base = SERIES_SPINE.find((b) => b.step === r.step)
-        expect(base, `${s.brand} ${r.step}단이 정본에 없다`).toBeTruthy()
-        expect(r.schoolBand, `${s.brand} ${r.step}단 학령이 정본과 다르다`).toBe(base!.schoolBand)
-        expect(r.vLevels, `${s.brand} ${r.step}단 레벨이 정본과 다르다`).toEqual(base!.vLevels)
+        for (const v of r.vLevels) {
+          expect(v >= LEVEL_SCALE_MIN && v <= LEVEL_SCALE_MAX, `${s.brand} ${r.step}권 V${v} 가 눈금 밖`).toBe(true)
+        }
+        if (r.audience) {
+          expect(r.vLevels.length, `${r.volumeTitle} — 새 권은 V 한 단이다`).toBe(1)
+          expect(r.audience, `${r.volumeTitle} 대상이 정본과 다르다`).toEqual(audienceOf(r.vLevels[0]!))
+          expect(r.schoolBand, `${r.volumeTitle} 이 옛 학령 라벨을 쓴다`).toBe(audienceLabel(r.audience))
+        } else {
+          const base = SERIES_SPINE.find((b) => b.step === r.step)
+          expect(base, `${s.brand} ${r.step}단이 정본에 없다`).toBeTruthy()
+          expect(r.schoolBand, `${s.brand} ${r.step}단 학령이 정본과 다르다`).toBe(base!.schoolBand)
+          expect(r.vLevels, `${s.brand} ${r.step}단 레벨이 정본과 다르다`).toEqual(base!.vLevels)
+        }
+      }
+    }
+  })
+
+  it('브랜드 포트폴리오 시리즈는 옛 학령 라벨을 학습자에게 내지 않는다', () => {
+    const old = new Set(LEVEL_SCALE.map((x) => x.koreanSchool))
+    for (const s of SERIES_CATALOG.filter((x) => x.brandId !== 'vocaflow')) {
+      for (const r of s.rungs) {
+        expect(r.audience, `${r.volumeTitle} 에 대상 표기가 없다`).toBeTruthy()
+        expect(old.has(r.schoolBand), `${r.volumeTitle}`).toBe(false)
+        expect(r.volumeTitle).toBe(`${s.brand} ${r.step}`)
       }
     }
   })

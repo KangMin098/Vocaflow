@@ -1,0 +1,1715 @@
+{
+ "version": 2,
+ "measuredOn": "2026-12-05",
+ "source": "textbook_shelf_inventory() + vocaflow_levels.kr_reality_line/kr_advanced_line @ vocaflow-dev",
+ "itemsPerVolume": 60,
+ "brands": [
+  {
+   "band": "미취학",
+   "coreLevels": "V1 (영어유치원 경로 V2)",
+   "brand": "Dot",
+   "ko": "닷",
+   "promise": "소리와 철자 — 파닉스에서 첫 철자까지",
+   "market": [
+    "기적의 파닉스(길벗스쿨)",
+    "Smart Phonics(이퓨쳐)",
+    "Phonics Monster(에이리스트)"
+   ],
+   "series": [
+    {
+     "id": "dot-phonics",
+     "name": "Dot Phonics",
+     "short": "PHONICS",
+     "kind": "phonics",
+     "q": "소리와 철자를 잇는가",
+     "rungs": {
+      "1": [
+       "rhyme",
+       "spell_blank",
+       "word_meaning"
+      ]
+     },
+     "inventory": {
+      "1": {
+       "items": 0,
+       "explained": 0,
+       "generatedTypes": [
+        "rhyme",
+        "spell_blank",
+        "word_meaning"
+       ]
+      }
+     },
+     "audience": {
+      "1": {
+       "reality": "7세~초1",
+       "advanced": "6세"
+      }
+     }
+    },
+    {
+     "id": "dot-spelling",
+     "name": "Dot Spelling",
+     "short": "SPELLING",
+     "kind": "phonics",
+     "q": "들은 낱말을 철자로 써내는가",
+     "rungs": {
+      "1": [
+       "spell_blank",
+       "blank_word"
+      ],
+      "2": [
+       "spell_blank",
+       "blank_word"
+      ]
+     },
+     "inventory": {
+      "1": {
+       "items": 74,
+       "explained": 74,
+       "generatedTypes": [
+        "spell_blank"
+       ]
+      },
+      "2": {
+       "items": 513,
+       "explained": 513,
+       "generatedTypes": [
+        "spell_blank"
+       ]
+      }
+     },
+     "audience": {
+      "1": {
+       "reality": "7세~초1",
+       "advanced": "6세"
+      },
+      "2": {
+       "reality": "초2~3",
+       "advanced": "7세"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "band": "미취학",
+   "coreLevels": "V1 (영어유치원 경로 V2)",
+   "brand": "Sprout",
+   "ko": "스프라우트",
+   "promise": "첫 낱말 — 뜻과 쓰임",
+   "market": [
+    "능률VOCA 초등 기본(NE능률)",
+    "Bricks Vocabulary(브릭스)"
+   ],
+   "series": [
+    {
+     "id": "sprout-words",
+     "name": "Sprout Words",
+     "short": "WORDS",
+     "kind": "vocab",
+     "q": "첫 낱말을 뜻과 문맥으로 아는가",
+     "rungs": {
+      "1": [
+       "word_meaning",
+       "vocab_choice",
+       "unit_vocab"
+      ],
+      "2": [
+       "word_meaning",
+       "vocab_choice",
+       "unit_vocab"
+      ]
+     },
+     "inventory": {
+      "1": {
+       "items": 112,
+       "explained": 112,
+       "generatedTypes": [
+        "word_meaning"
+       ]
+      },
+      "2": {
+       "items": 647,
+       "explained": 647,
+       "generatedTypes": [
+        "word_meaning"
+       ]
+      }
+     },
+     "audience": {
+      "1": {
+       "reality": "7세~초1",
+       "advanced": "6세"
+      },
+      "2": {
+       "reality": "초2~3",
+       "advanced": "7세"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "band": "미취학",
+   "coreLevels": "V1 (영어유치원 경로 V2)",
+   "brand": "Nest",
+   "ko": "네스트",
+   "promise": "첫 문장 — 낱말을 이어 문장으로",
+   "market": [
+    "초등 천일문(쎄듀)",
+    "초등영어 된다 시리즈(NE능률)"
+   ],
+   "series": [
+    {
+     "id": "nest-sentence",
+     "name": "Nest Sentence",
+     "short": "SENTENCE",
+     "kind": "writing",
+     "q": "낱말을 배열해 첫 문장을 만드는가",
+     "rungs": {
+      "1": [
+       "word_order",
+       "grammar_choice"
+      ],
+      "2": [
+       "word_order",
+       "grammar_choice"
+      ]
+     },
+     "inventory": {
+      "1": {
+       "items": 101,
+       "explained": 101,
+       "generatedTypes": []
+      },
+      "2": {
+       "items": 385,
+       "explained": 385,
+       "generatedTypes": []
+      }
+     },
+     "audience": {
+      "1": {
+       "reality": "7세~초1",
+       "advanced": "6세"
+      },
+      "2": {
+       "reality": "초2~3",
+       "advanced": "7세"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "band": "초등",
+   "coreLevels": "V1~V4 (선행 V5~V6)",
+   "brand": "Pebble",
+   "ko": "페블",
+   "promise": "낱말에서 글로 — 초등 리딩",
+   "market": [
+    "Bricks Reading(브릭스)",
+    "리딩튜터 Starter(NE능률)",
+    "달곰한 Literacy Reading(NE능률)"
+   ],
+   "series": [
+    {
+     "id": "pebble-reading",
+     "name": "Pebble Reading",
+     "short": "READING",
+     "kind": "reading",
+     "q": "글의 제목·주제·빈칸을 잡는가",
+     "rungs": {
+      "2": [
+       "title",
+       "topic",
+       "blank",
+       "irrelevant"
+      ],
+      "3": [
+       "title",
+       "topic",
+       "blank",
+       "content_match",
+       "main_point",
+       "claim",
+       "purpose",
+       "summary",
+       "implication",
+       "irrelevant"
+      ],
+      "4": [
+       "title",
+       "topic",
+       "blank",
+       "main_point",
+       "mood",
+       "long_reference",
+       "irrelevant"
+      ],
+      "5": [
+       "title",
+       "topic",
+       "blank",
+       "content_match",
+       "main_point",
+       "claim",
+       "purpose",
+       "mood",
+       "summary",
+       "implication",
+       "long_reference",
+       "irrelevant"
+      ],
+      "6": [
+       "title",
+       "topic",
+       "blank",
+       "content_match",
+       "main_point",
+       "claim",
+       "purpose",
+       "mood",
+       "summary",
+       "implication",
+       "long_reference",
+       "irrelevant"
+      ]
+     },
+     "inventory": {
+      "2": {
+       "items": 310,
+       "explained": 310,
+       "generatedTypes": []
+      },
+      "3": {
+       "items": 383,
+       "explained": 383,
+       "generatedTypes": []
+      },
+      "4": {
+       "items": 634,
+       "explained": 634,
+       "generatedTypes": []
+      },
+      "5": {
+       "items": 3694,
+       "explained": 3694,
+       "generatedTypes": []
+      },
+      "6": {
+       "items": 6726,
+       "explained": 6726,
+       "generatedTypes": []
+      }
+     },
+     "audience": {
+      "2": {
+       "reality": "초2~3",
+       "advanced": "7세"
+      },
+      "3": {
+       "reality": "초4~5",
+       "advanced": "초1~2"
+      },
+      "4": {
+       "reality": "초6~중1",
+       "advanced": "초3~4"
+      },
+      "5": {
+       "reality": "중2~3",
+       "advanced": "초5~6"
+      },
+      "6": {
+       "reality": "고1",
+       "advanced": "초6~중1"
+      }
+     }
+    },
+    {
+     "id": "pebble-bridge",
+     "name": "Pebble Bridge",
+     "short": "BRIDGE",
+     "kind": "integrated",
+     "q": "중학 영어로 건너갈 독해·어휘·문법이 한 권에 섰는가",
+     "rungs": {
+      "4": [
+       "title",
+       "topic",
+       "blank",
+       "unit_vocab",
+       "unit_grammar",
+       "word_order"
+      ]
+     },
+     "inventory": {
+      "4": {
+       "items": 4934,
+       "explained": 4934,
+       "generatedTypes": []
+      }
+     },
+     "audience": {
+      "4": {
+       "reality": "초6~중1",
+       "advanced": "초3~4"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "band": "초등",
+   "coreLevels": "V1~V4 (선행 V5~V6)",
+   "brand": "Kite",
+   "ko": "카이트",
+   "promise": "규칙을 알고 문장을 쓴다 — 초등 문법·쓰기",
+   "market": [
+    "초등 Grammar Inside 1~6(NE능률)",
+    "Bricks ELT Grammar(브릭스)"
+   ],
+   "series": [
+    {
+     "id": "kite-grammar",
+     "name": "Kite Grammar",
+     "short": "GRAMMAR",
+     "kind": "grammar",
+     "q": "문법 규칙을 고르고 고치는가",
+     "rungs": {
+      "1": [
+       "grammar_choice",
+       "unit_grammar",
+       "grammar_fix"
+      ],
+      "2": [
+       "grammar_choice",
+       "unit_grammar",
+       "grammar_fix"
+      ],
+      "3": [
+       "grammar_choice",
+       "unit_grammar",
+       "grammar_fix"
+      ],
+      "4": [
+       "grammar_choice",
+       "unit_grammar",
+       "grammar_fix"
+      ],
+      "5": [
+       "grammar_choice",
+       "unit_grammar",
+       "grammar_fix"
+      ],
+      "6": [
+       "grammar_choice",
+       "unit_grammar",
+       "grammar_fix"
+      ]
+     },
+     "inventory": {
+      "1": {
+       "items": 139,
+       "explained": 139,
+       "generatedTypes": []
+      },
+      "2": {
+       "items": 876,
+       "explained": 876,
+       "generatedTypes": []
+      },
+      "3": {
+       "items": 940,
+       "explained": 940,
+       "generatedTypes": []
+      },
+      "4": {
+       "items": 3947,
+       "explained": 3947,
+       "generatedTypes": []
+      },
+      "5": {
+       "items": 35340,
+       "explained": 34656,
+       "generatedTypes": []
+      },
+      "6": {
+       "items": 62872,
+       "explained": 62872,
+       "generatedTypes": []
+      }
+     },
+     "audience": {
+      "1": {
+       "reality": "7세~초1",
+       "advanced": "6세"
+      },
+      "2": {
+       "reality": "초2~3",
+       "advanced": "7세"
+      },
+      "3": {
+       "reality": "초4~5",
+       "advanced": "초1~2"
+      },
+      "4": {
+       "reality": "초6~중1",
+       "advanced": "초3~4"
+      },
+      "5": {
+       "reality": "중2~3",
+       "advanced": "초5~6"
+      },
+      "6": {
+       "reality": "고1",
+       "advanced": "초6~중1"
+      }
+     }
+    },
+    {
+     "id": "kite-writing",
+     "name": "Kite Writing",
+     "short": "WRITING",
+     "kind": "writing",
+     "q": "배열하고 채워 문장을 쓰는가",
+     "rungs": {
+      "2": [
+       "word_order",
+       "blank_word",
+       "grammar_fix"
+      ],
+      "3": [
+       "word_order",
+       "blank_word",
+       "grammar_fix"
+      ],
+      "4": [
+       "word_order",
+       "blank_word",
+       "grammar_fix"
+      ]
+     },
+     "inventory": {
+      "2": {
+       "items": 1215,
+       "explained": 1215,
+       "generatedTypes": []
+      },
+      "3": {
+       "items": 1413,
+       "explained": 1413,
+       "generatedTypes": []
+      },
+      "4": {
+       "items": 8282,
+       "explained": 8282,
+       "generatedTypes": []
+      }
+     },
+     "audience": {
+      "2": {
+       "reality": "초2~3",
+       "advanced": "7세"
+      },
+      "3": {
+       "reality": "초4~5",
+       "advanced": "초1~2"
+      },
+      "4": {
+       "reality": "초6~중1",
+       "advanced": "초3~4"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "band": "초등",
+   "coreLevels": "V1~V4 (선행 V5~V6)",
+   "brand": "Acorn",
+   "ko": "에이콘",
+   "promise": "낱말을 쌓는다 — 초등 어휘",
+   "market": [
+    "능률VOCA 초등 필수(NE능률)",
+    "Bricks Vocabulary(브릭스)",
+    "워드마스터 초등(이투스북)"
+   ],
+   "series": [
+    {
+     "id": "acorn-voca",
+     "name": "Acorn Voca",
+     "short": "VOCA",
+     "kind": "vocab",
+     "q": "문맥에서 낱말을 고르는가",
+     "rungs": {
+      "2": [
+       "vocab_choice",
+       "unit_vocab"
+      ],
+      "3": [
+       "vocab_choice",
+       "unit_vocab"
+      ],
+      "4": [
+       "vocab_choice",
+       "unit_vocab"
+      ],
+      "5": [
+       "vocab_choice",
+       "unit_vocab"
+      ],
+      "6": [
+       "vocab_choice",
+       "unit_vocab"
+      ]
+     },
+     "inventory": {
+      "2": {
+       "items": 647,
+       "explained": 647,
+       "generatedTypes": []
+      },
+      "3": {
+       "items": 657,
+       "explained": 657,
+       "generatedTypes": []
+      },
+      "4": {
+       "items": 3423,
+       "explained": 3423,
+       "generatedTypes": []
+      },
+      "5": {
+       "items": 36750,
+       "explained": 33632,
+       "generatedTypes": []
+      },
+      "6": {
+       "items": 55750,
+       "explained": 55750,
+       "generatedTypes": []
+      }
+     },
+     "audience": {
+      "2": {
+       "reality": "초2~3",
+       "advanced": "7세"
+      },
+      "3": {
+       "reality": "초4~5",
+       "advanced": "초1~2"
+      },
+      "4": {
+       "reality": "초6~중1",
+       "advanced": "초3~4"
+      },
+      "5": {
+       "reality": "중2~3",
+       "advanced": "초5~6"
+      },
+      "6": {
+       "reality": "고1",
+       "advanced": "초6~중1"
+      }
+     }
+    },
+    {
+     "id": "acorn-voca-recall",
+     "name": "Acorn Voca Recall",
+     "short": "RECALL",
+     "kind": "vocab",
+     "q": "낱말을 보지 않고 써내는가",
+     "rungs": {
+      "2": [
+       "blank_word"
+      ],
+      "3": [
+       "blank_word"
+      ],
+      "4": [
+       "blank_word"
+      ]
+     },
+     "inventory": {
+      "2": {
+       "items": 513,
+       "explained": 513,
+       "generatedTypes": []
+      },
+      "3": {
+       "items": 552,
+       "explained": 552,
+       "generatedTypes": []
+      },
+      "4": {
+       "items": 4358,
+       "explained": 4358,
+       "generatedTypes": []
+      }
+     },
+     "audience": {
+      "2": {
+       "reality": "초2~3",
+       "advanced": "7세"
+      },
+      "3": {
+       "reality": "초4~5",
+       "advanced": "초1~2"
+      },
+      "4": {
+       "reality": "초6~중1",
+       "advanced": "초3~4"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "band": "중등",
+   "coreLevels": "V4~V5 (선행 V6~V7)",
+   "brand": "Compass",
+   "ko": "컴퍼스",
+   "promise": "글의 방향을 읽는다 — 중등 독해와 수능 유형 선행",
+   "market": [
+    "리딩튜터 Junior(NE능률)",
+    "1316 Reading(NE능률)",
+    "미리 수능 영어(쎄듀)",
+    "첫단추(쎄듀)"
+   ],
+   "series": [
+    {
+     "id": "compass-reading",
+     "name": "Compass Reading",
+     "short": "READING",
+     "kind": "reading",
+     "q": "지문의 중심 내용과 논지를 잡는가",
+     "rungs": {
+      "4": [
+       "title",
+       "topic",
+       "blank",
+       "main_point",
+       "mood",
+       "long_reference",
+       "irrelevant"
+      ],
+      "5": [
+       "title",
+       "topic",
+       "blank",
+       "content_match",
+       "main_point",
+       "claim",
+       "purpose",
+       "mood",
+       "summary",
+       "implication",
+       "long_reference",
+       "irrelevant"
+      ],
+      "6": [
+       "title",
+       "topic",
+       "blank",
+       "content_match",
+       "main_point",
+       "claim",
+       "purpose",
+       "mood",
+       "summary",
+       "implication",
+       "long_reference",
+       "irrelevant"
+      ]
+     },
+     "inventory": {
+      "4": {
+       "items": 634,
+       "explained": 634,
+       "generatedTypes": []
+      },
+      "5": {
+       "items": 3694,
+       "explained": 3694,
+       "generatedTypes": []
+      },
+      "6": {
+       "items": 6726,
+       "explained": 6726,
+       "generatedTypes": []
+      }
+     },
+     "audience": {
+      "4": {
+       "reality": "초6~중1",
+       "advanced": "초3~4"
+      },
+      "5": {
+       "reality": "중2~3",
+       "advanced": "초5~6"
+      },
+      "6": {
+       "reality": "고1",
+       "advanced": "초6~중1"
+      }
+     }
+    },
+    {
+     "id": "compass-prep",
+     "name": "Compass Prep",
+     "short": "PREP",
+     "kind": "exam",
+     "q": "학평·수능 유형을 미리 푸는가",
+     "rungs": {
+      "5": [
+       "order",
+       "insert",
+       "irrelevant",
+       "blank",
+       "summary",
+       "implication"
+      ],
+      "6": [
+       "order",
+       "insert",
+       "irrelevant",
+       "blank",
+       "summary",
+       "implication"
+      ],
+      "7": [
+       "order",
+       "insert",
+       "irrelevant",
+       "blank",
+       "summary"
+      ]
+     },
+     "inventory": {
+      "5": {
+       "items": 14068,
+       "explained": 14068,
+       "generatedTypes": []
+      },
+      "6": {
+       "items": 163248,
+       "explained": 163202,
+       "generatedTypes": []
+      },
+      "7": {
+       "items": 46991,
+       "explained": 46975,
+       "generatedTypes": []
+      }
+     },
+     "audience": {
+      "5": {
+       "reality": "중2~3",
+       "advanced": "초5~6"
+      },
+      "6": {
+       "reality": "고1",
+       "advanced": "초6~중1"
+      },
+      "7": {
+       "reality": "고2~3",
+       "advanced": "중2~3"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "band": "중등",
+   "coreLevels": "V4~V5 (선행 V6~V7)",
+   "brand": "Keystone",
+   "ko": "키스톤",
+   "promise": "내신의 쐐기돌 — 중등 문법과 서술형",
+   "market": [
+    "Grammar Inside(NE능률, 2026 개정)",
+    "Grammar Zone 중등(NE능률)",
+    "천일문 중등 GRAMMAR / WRITING(쎄듀)",
+    "마더텅 중학영문법 3800제"
+   ],
+   "series": [
+    {
+     "id": "keystone-grammar",
+     "name": "Keystone Grammar",
+     "short": "GRAMMAR",
+     "kind": "grammar",
+     "q": "문법을 고르고 고쳐 쓰는가",
+     "rungs": {
+      "4": [
+       "grammar_choice",
+       "unit_grammar",
+       "grammar_fix"
+      ],
+      "5": [
+       "grammar_choice",
+       "unit_grammar",
+       "grammar_fix"
+      ],
+      "6": [
+       "grammar_choice",
+       "unit_grammar",
+       "grammar_fix"
+      ]
+     },
+     "inventory": {
+      "4": {
+       "items": 3947,
+       "explained": 3947,
+       "generatedTypes": []
+      },
+      "5": {
+       "items": 35340,
+       "explained": 34656,
+       "generatedTypes": []
+      },
+      "6": {
+       "items": 62872,
+       "explained": 62872,
+       "generatedTypes": []
+      }
+     },
+     "audience": {
+      "4": {
+       "reality": "초6~중1",
+       "advanced": "초3~4"
+      },
+      "5": {
+       "reality": "중2~3",
+       "advanced": "초5~6"
+      },
+      "6": {
+       "reality": "고1",
+       "advanced": "초6~중1"
+      }
+     }
+    },
+    {
+     "id": "keystone-writing",
+     "name": "Keystone Writing",
+     "short": "WRITING",
+     "kind": "writing",
+     "q": "서술형 — 배열하고 채워 문장을 완성하는가",
+     "rungs": {
+      "4": [
+       "word_order",
+       "blank_word",
+       "grammar_fix"
+      ],
+      "5": [
+       "word_order",
+       "blank_word",
+       "grammar_fix"
+      ],
+      "6": [
+       "word_order",
+       "blank_word",
+       "grammar_fix"
+      ]
+     },
+     "inventory": {
+      "4": {
+       "items": 8282,
+       "explained": 8282,
+       "generatedTypes": []
+      },
+      "5": {
+       "items": 78053,
+       "explained": 78053,
+       "generatedTypes": []
+      },
+      "6": {
+       "items": 131434,
+       "explained": 131434,
+       "generatedTypes": []
+      }
+     },
+     "audience": {
+      "4": {
+       "reality": "초6~중1",
+       "advanced": "초3~4"
+      },
+      "5": {
+       "reality": "중2~3",
+       "advanced": "초5~6"
+      },
+      "6": {
+       "reality": "고1",
+       "advanced": "초6~중1"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "band": "중등",
+   "coreLevels": "V4~V5 (선행 V6~V7)",
+   "brand": "Anchor",
+   "ko": "앵커",
+   "promise": "낱말을 붙들어 맨다 — 중등 어휘",
+   "market": [
+    "능률VOCA 중등(NE능률, 2025 개정)",
+    "어휘끝 중학(쎄듀, 2025 개정)",
+    "워드마스터 중등(이투스북)"
+   ],
+   "series": [
+    {
+     "id": "anchor-voca",
+     "name": "Anchor Voca",
+     "short": "VOCA",
+     "kind": "vocab",
+     "q": "문맥에서 낱말을 고르는가",
+     "rungs": {
+      "4": [
+       "vocab_choice",
+       "unit_vocab"
+      ],
+      "5": [
+       "vocab_choice",
+       "unit_vocab"
+      ],
+      "6": [
+       "vocab_choice",
+       "unit_vocab"
+      ],
+      "7": [
+       "vocab_choice",
+       "unit_vocab"
+      ]
+     },
+     "inventory": {
+      "4": {
+       "items": 3423,
+       "explained": 3423,
+       "generatedTypes": []
+      },
+      "5": {
+       "items": 36750,
+       "explained": 33632,
+       "generatedTypes": []
+      },
+      "6": {
+       "items": 55750,
+       "explained": 55750,
+       "generatedTypes": []
+      },
+      "7": {
+       "items": 75772,
+       "explained": 75772,
+       "generatedTypes": []
+      }
+     },
+     "audience": {
+      "4": {
+       "reality": "초6~중1",
+       "advanced": "초3~4"
+      },
+      "5": {
+       "reality": "중2~3",
+       "advanced": "초5~6"
+      },
+      "6": {
+       "reality": "고1",
+       "advanced": "초6~중1"
+      },
+      "7": {
+       "reality": "고2~3",
+       "advanced": "중2~3"
+      }
+     }
+    },
+    {
+     "id": "anchor-voca-recall",
+     "name": "Anchor Voca Recall",
+     "short": "RECALL",
+     "kind": "vocab",
+     "q": "낱말을 보지 않고 써내는가",
+     "rungs": {
+      "4": [
+       "blank_word"
+      ],
+      "5": [
+       "blank_word"
+      ],
+      "6": [
+       "blank_word"
+      ]
+     },
+     "inventory": {
+      "4": {
+       "items": 4358,
+       "explained": 4358,
+       "generatedTypes": []
+      },
+      "5": {
+       "items": 44242,
+       "explained": 44242,
+       "generatedTypes": []
+      },
+      "6": {
+       "items": 72437,
+       "explained": 72437,
+       "generatedTypes": []
+      }
+     },
+     "audience": {
+      "4": {
+       "reality": "초6~중1",
+       "advanced": "초3~4"
+      },
+      "5": {
+       "reality": "중2~3",
+       "advanced": "초5~6"
+      },
+      "6": {
+       "reality": "고1",
+       "advanced": "초6~중1"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "band": "고등",
+   "coreLevels": "V6~V7 (최상위 V8)",
+   "brand": "Summit",
+   "ko": "서밋",
+   "promise": "학평 지문을 오른다 — 고등 유형 독해와 논리 흐름",
+   "market": [
+    "리딩튜터(NE능률)",
+    "빠른독해 바른독해(NE능률)",
+    "올림포스(EBS)",
+    "첫단추 독해유형/독해실전(쎄듀)"
+   ],
+   "series": [
+    {
+     "id": "summit-reading",
+     "name": "Summit Reading",
+     "short": "READING",
+     "kind": "reading",
+     "q": "학평 유형별로 논지를 잡는가",
+     "rungs": {
+      "6": [
+       "title",
+       "topic",
+       "blank",
+       "content_match",
+       "main_point",
+       "claim",
+       "purpose",
+       "mood",
+       "summary",
+       "implication",
+       "long_reference"
+      ],
+      "7": [
+       "title",
+       "topic",
+       "blank",
+       "content_match",
+       "main_point",
+       "claim",
+       "purpose",
+       "summary"
+      ]
+     },
+     "inventory": {
+      "6": {
+       "items": 1362,
+       "explained": 1362,
+       "generatedTypes": []
+      },
+      "7": {
+       "items": 337,
+       "explained": 337,
+       "generatedTypes": []
+      }
+     },
+     "audience": {
+      "6": {
+       "reality": "고1",
+       "advanced": "초6~중1"
+      },
+      "7": {
+       "reality": "고2~3",
+       "advanced": "중2~3"
+      }
+     }
+    },
+    {
+     "id": "summit-logic",
+     "name": "Summit Logic",
+     "short": "LOGIC",
+     "kind": "reading",
+     "q": "순서·삽입·무관 문장을 푸는가",
+     "rungs": {
+      "6": [
+       "order",
+       "insert",
+       "irrelevant"
+      ],
+      "7": [
+       "order",
+       "insert",
+       "irrelevant"
+      ],
+      "8": [
+       "order",
+       "insert",
+       "irrelevant"
+      ]
+     },
+     "inventory": {
+      "6": {
+       "items": 162616,
+       "explained": 162570,
+       "generatedTypes": []
+      },
+      "7": {
+       "items": 46905,
+       "explained": 46889,
+       "generatedTypes": []
+      },
+      "8": {
+       "items": 542,
+       "explained": 542,
+       "generatedTypes": []
+      }
+     },
+     "audience": {
+      "6": {
+       "reality": "고1",
+       "advanced": "초6~중1"
+      },
+      "7": {
+       "reality": "고2~3",
+       "advanced": "중2~3"
+      },
+      "8": {
+       "reality": "고3 상위",
+       "advanced": "고1"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "band": "고등",
+   "coreLevels": "V6~V7 (최상위 V8)",
+   "brand": "Axis",
+   "ko": "액시스",
+   "promise": "문장의 축을 세운다 — 고등 구문과 어법",
+   "market": [
+    "천일문 입문/기본(쎄듀)",
+    "천일문 고등 GRAMMAR(쎄듀)",
+    "Grammar Zone(NE능률)",
+    "RANK 77(쎄듀)"
+   ],
+   "series": [
+    {
+     "id": "axis-syntax",
+     "name": "Axis Syntax",
+     "short": "SYNTAX",
+     "kind": "syntax",
+     "q": "긴 문장을 구조로 읽고 다시 쓰는가",
+     "rungs": {
+      "6": [
+       "word_order",
+       "grammar_fix"
+      ],
+      "7": [
+       "word_order",
+       "grammar_fix"
+      ],
+      "8": [
+       "word_order",
+       "grammar_fix"
+      ]
+     },
+     "inventory": {
+      "6": {
+       "items": 58997,
+       "explained": 58997,
+       "generatedTypes": []
+      },
+      "7": {
+       "items": 74592,
+       "explained": 74592,
+       "generatedTypes": []
+      },
+      "8": {
+       "items": 136,
+       "explained": 136,
+       "generatedTypes": []
+      }
+     },
+     "audience": {
+      "6": {
+       "reality": "고1",
+       "advanced": "초6~중1"
+      },
+      "7": {
+       "reality": "고2~3",
+       "advanced": "중2~3"
+      },
+      "8": {
+       "reality": "고3 상위",
+       "advanced": "고1"
+      }
+     }
+    },
+    {
+     "id": "axis-grammar",
+     "name": "Axis Grammar",
+     "short": "GRAMMAR",
+     "kind": "grammar",
+     "q": "어법 포인트를 가려내는가",
+     "rungs": {
+      "6": [
+       "grammar_choice",
+       "unit_grammar"
+      ],
+      "7": [
+       "grammar_choice",
+       "unit_grammar"
+      ],
+      "8": [
+       "grammar_choice",
+       "unit_grammar"
+      ]
+     },
+     "inventory": {
+      "6": {
+       "items": 18019,
+       "explained": 18019,
+       "generatedTypes": []
+      },
+      "7": {
+       "items": 15442,
+       "explained": 15442,
+       "generatedTypes": []
+      },
+      "8": {
+       "items": 79,
+       "explained": 79,
+       "generatedTypes": []
+      }
+     },
+     "audience": {
+      "6": {
+       "reality": "고1",
+       "advanced": "초6~중1"
+      },
+      "7": {
+       "reality": "고2~3",
+       "advanced": "중2~3"
+      },
+      "8": {
+       "reality": "고3 상위",
+       "advanced": "고1"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "band": "고등",
+   "coreLevels": "V6~V7 (최상위 V8)",
+   "brand": "Prime",
+   "ko": "프라임",
+   "promise": "학평·내신 어휘의 기본기 — 고등 어휘",
+   "market": [
+    "어휘끝 고교기본(쎄듀, 2026 개정)",
+    "능률VOCA 고교필수(NE능률)",
+    "워드마스터 고등 Basic(이투스북)"
+   ],
+   "series": [
+    {
+     "id": "prime-voca",
+     "name": "Prime Voca",
+     "short": "VOCA",
+     "kind": "vocab",
+     "q": "지문 문맥에서 낱말을 고르는가",
+     "rungs": {
+      "6": [
+       "vocab_choice",
+       "unit_vocab"
+      ],
+      "7": [
+       "vocab_choice",
+       "unit_vocab"
+      ],
+      "8": [
+       "vocab_choice",
+       "unit_vocab"
+      ]
+     },
+     "inventory": {
+      "6": {
+       "items": 55750,
+       "explained": 55750,
+       "generatedTypes": []
+      },
+      "7": {
+       "items": 75772,
+       "explained": 75772,
+       "generatedTypes": []
+      },
+      "8": {
+       "items": 181,
+       "explained": 181,
+       "generatedTypes": []
+      }
+     },
+     "audience": {
+      "6": {
+       "reality": "고1",
+       "advanced": "초6~중1"
+      },
+      "7": {
+       "reality": "고2~3",
+       "advanced": "중2~3"
+      },
+      "8": {
+       "reality": "고3 상위",
+       "advanced": "고1"
+      }
+     }
+    },
+    {
+     "id": "prime-voca-recall",
+     "name": "Prime Voca Recall",
+     "short": "RECALL",
+     "kind": "vocab",
+     "q": "낱말을 써서 인출하는가",
+     "rungs": {
+      "6": [
+       "blank_word"
+      ],
+      "7": [
+       "blank_word"
+      ],
+      "8": [
+       "blank_word"
+      ]
+     },
+     "inventory": {
+      "6": {
+       "items": 72437,
+       "explained": 72437,
+       "generatedTypes": []
+      },
+      "7": {
+       "items": 92287,
+       "explained": 92287,
+       "generatedTypes": []
+      },
+      "8": {
+       "items": 117,
+       "explained": 117,
+       "generatedTypes": []
+      }
+     },
+     "audience": {
+      "6": {
+       "reality": "고1",
+       "advanced": "초6~중1"
+      },
+      "7": {
+       "reality": "고2~3",
+       "advanced": "중2~3"
+      },
+      "8": {
+       "reality": "고3 상위",
+       "advanced": "고1"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "band": "수능",
+   "coreLevels": "V7 (1등급 V8)",
+   "brand": "Apex",
+   "ko": "에이펙스",
+   "promise": "수능 유형 정복 — 유형 독해와 간접쓰기",
+   "market": [
+    "자이스토리 영어 독해(수경출판사)",
+    "수능특강 영어(EBS)",
+    "수능 SYNC 기본/실전(NE능률)",
+    "마더텅 수능기출문제집"
+   ],
+   "series": [
+    {
+     "id": "apex-reading",
+     "name": "Apex Reading",
+     "short": "READING",
+     "kind": "exam",
+     "q": "수능 유형별로 정답 근거를 잡는가",
+     "rungs": {
+      "7": [
+       "title",
+       "topic",
+       "blank",
+       "content_match",
+       "main_point",
+       "claim",
+       "purpose",
+       "summary"
+      ]
+     },
+     "inventory": {
+      "7": {
+       "items": 337,
+       "explained": 337,
+       "generatedTypes": []
+      }
+     },
+     "audience": {
+      "7": {
+       "reality": "고2~3",
+       "advanced": "중2~3"
+      }
+     }
+    },
+    {
+     "id": "apex-logic",
+     "name": "Apex Logic",
+     "short": "LOGIC",
+     "kind": "exam",
+     "q": "수능 순서·삽입·무관 문장을 푸는가",
+     "rungs": {
+      "7": [
+       "order",
+       "insert",
+       "irrelevant"
+      ],
+      "8": [
+       "order",
+       "insert",
+       "irrelevant"
+      ]
+     },
+     "inventory": {
+      "7": {
+       "items": 46905,
+       "explained": 46889,
+       "generatedTypes": []
+      },
+      "8": {
+       "items": 542,
+       "explained": 542,
+       "generatedTypes": []
+      }
+     },
+     "audience": {
+      "7": {
+       "reality": "고2~3",
+       "advanced": "중2~3"
+      },
+      "8": {
+       "reality": "고3 상위",
+       "advanced": "고1"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "band": "수능",
+   "coreLevels": "V7 (1등급 V8)",
+   "brand": "Zenith",
+   "ko": "제니스",
+   "promise": "수능 어법·어휘의 끝",
+   "market": [
+    "어법끝(쎄듀)",
+    "어휘끝 수능(쎄듀, 2026 개정)",
+    "워드마스터 수능 2000(이투스북)"
+   ],
+   "series": [
+    {
+     "id": "zenith-grammar",
+     "name": "Zenith Grammar",
+     "short": "GRAMMAR",
+     "kind": "grammar",
+     "q": "수능 어법 문항을 가려내고 고치는가",
+     "rungs": {
+      "7": [
+       "grammar_choice",
+       "unit_grammar",
+       "grammar_fix"
+      ],
+      "8": [
+       "grammar_choice",
+       "unit_grammar",
+       "grammar_fix"
+      ]
+     },
+     "inventory": {
+      "7": {
+       "items": 71438,
+       "explained": 71438,
+       "generatedTypes": []
+      },
+      "8": {
+       "items": 181,
+       "explained": 181,
+       "generatedTypes": []
+      }
+     },
+     "audience": {
+      "7": {
+       "reality": "고2~3",
+       "advanced": "중2~3"
+      },
+      "8": {
+       "reality": "고3 상위",
+       "advanced": "고1"
+      }
+     }
+    },
+    {
+     "id": "zenith-voca",
+     "name": "Zenith Voca",
+     "short": "VOCA",
+     "kind": "vocab",
+     "q": "수능 지문 어휘를 고르고 쓰는가",
+     "rungs": {
+      "7": [
+       "vocab_choice",
+       "unit_vocab",
+       "blank_word"
+      ],
+      "8": [
+       "vocab_choice",
+       "unit_vocab",
+       "blank_word"
+      ]
+     },
+     "inventory": {
+      "7": {
+       "items": 168059,
+       "explained": 168059,
+       "generatedTypes": []
+      },
+      "8": {
+       "items": 298,
+       "explained": 298,
+       "generatedTypes": []
+      }
+     },
+     "audience": {
+      "7": {
+       "reality": "고2~3",
+       "advanced": "중2~3"
+      },
+      "8": {
+       "reality": "고3 상위",
+       "advanced": "고1"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "band": "수능",
+   "coreLevels": "V7 (1등급 V8)",
+   "brand": "Sprint",
+   "ko": "스프린트",
+   "promise": "매일 실전 — 미니 모의와 고난도",
+   "market": [
+    "수능 SYNC MINI(NE능률)",
+    "마더텅 20분 미니모의고사",
+    "자이스토리 고난도 영어 독해(수경출판사)",
+    "수능완성(EBS)"
+   ],
+   "series": [
+    {
+     "id": "sprint-mini",
+     "name": "Sprint Mini",
+     "short": "MINI",
+     "kind": "exam",
+     "q": "매일 전 유형을 섞어 실전 감각을 유지하는가",
+     "rungs": {
+      "7": [
+       "title",
+       "topic",
+       "blank",
+       "content_match",
+       "main_point",
+       "claim",
+       "purpose",
+       "summary",
+       "order",
+       "insert",
+       "irrelevant",
+       "vocab_choice",
+       "grammar_fix",
+       "word_order",
+       "grammar_choice",
+       "blank_word"
+      ]
+     },
+     "inventory": {
+      "7": {
+       "items": 242477,
+       "explained": 242461,
+       "generatedTypes": []
+      }
+     },
+     "audience": {
+      "7": {
+       "reality": "고2~3",
+       "advanced": "중2~3"
+      }
+     }
+    },
+    {
+     "id": "sprint-peak",
+     "name": "Sprint Peak",
+     "short": "PEAK",
+     "kind": "exam",
+     "q": "오답률 높은 빈칸·순서·삽입을 뚫는가",
+     "rungs": {
+      "7": [
+       "blank",
+       "order",
+       "insert",
+       "summary"
+      ],
+      "8": [
+       "order",
+       "insert"
+      ]
+     },
+     "inventory": {
+      "7": {
+       "items": 39947,
+       "explained": 39931,
+       "generatedTypes": []
+      },
+      "8": {
+       "items": 512,
+       "explained": 512,
+       "generatedTypes": []
+      }
+     },
+     "audience": {
+      "7": {
+       "reality": "고2~3",
+       "advanced": "중2~3"
+      },
+      "8": {
+       "reality": "고3 상위",
+       "advanced": "고1"
+      }
+     }
+    }
+   ]
+  }
+ ]
+}
