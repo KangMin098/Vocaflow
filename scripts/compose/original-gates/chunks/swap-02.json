@@ -1,0 +1,119 @@
+{
+  "chunk": "02",
+  "gates": [
+    "O2",
+    "O6"
+  ],
+  "definition": "docs/curriculum/ORIGINAL_GATES.md",
+  "output": "scripts/compose/original-gates/reviews/swap-02.review.json",
+  "items": [
+    {
+      "article_id": "2f1edc96-fa03-4df8-97cc-c46d4fdce677",
+      "content_hash": "ce283526a21d050980c1f8a339908827d8201c7ca5eb071bce3fb5c50f6ac013",
+      "title": "A Wall That Must Let Water Through",
+      "track": "csat_korean",
+      "target_v_level": 2,
+      "age_band": "all",
+      "body": "A small river that runs beside a field is useful in summer and dangerous in spring. The first answer people tried was the simple one: build a wall across the water and hold it back. A strong wall does hold, but only until the day it does not. Water that cannot pass rises instead, and when it finally goes over the top, it takes the wall with it. So the second attempt gave the water somewhere to go. A low opening was left near one end, set below the height of the wall, and a gate was fitted so that the opening could be widened when the level rose.\n\nNow the wall holds the usual water and lets the extra water out. The result is a thing that is never quite finished. Someone must watch the level, clear the branches that block the opening, and open the gate before the rain arrives rather than after it. Holding water and letting it go turned out to be one job, not two."
+    },
+    {
+      "article_id": "3162f98f-e6e8-44d8-96e3-f8c1f59c53d8",
+      "content_hash": "339424625636aa1cff74c23e5654635c198255a96b201253eeb4e6500c619503",
+      "title": "The Cost of a Second Tail",
+      "track": "csat_korean",
+      "target_v_level": 3,
+      "age_band": null,
+      "body": "Many small animals carry a tail that is built to come apart. Before any danger arrives, that tail is a useful part of the body. It stores fat for the cold months, it helps the animal keep its balance on a thin branch, and it makes a small body look bigger than it is. Then a hunter closes in. At that moment the animal will drop the tail, and the piece left behind goes on moving fast by itself. The movement holds the hunter's eye while the owner slips into a hole in the stone.\n\nAfter such an escape, a new tail grows in, but it is never the same tail. The first one had small bones inside it; the second is built around a soft stick instead. It is shorter, it is weaker, and it holds far less fat. Observers report what follows: an animal with a second tail climbs less well and meets the cold season with a smaller store. That difference proves the point. The new tail is not a mistake in the plan; it is the price of the plan."
+    },
+    {
+      "article_id": "35a3afcf-9926-459a-856f-0e7f93875b90",
+      "content_hash": "da885e5e615321d63ded6064682b696eb0e64d1266b7ff7f63ee3873d5ade842",
+      "title": "The Folder That Went to the Basement",
+      "track": "csat_korean",
+      "target_v_level": 5,
+      "age_band": null,
+      "body": "Tova took the night shift at a printing house after the day work dried up. On her third night she brought a folder holding a script she had corrected for weeks. She set it on a rack beside the machine and went for fresh ink. When she returned the rack was bare, and the corridor door was swinging shut. Her chest went tight, because no other copy of that script existed. She knew nobody on that floor, and the corridors were lonely.\n\nShe followed the corridor to a room where a lamp burned behind frosted glass. A man was washing the floor in slow, even strokes and did not look up. He said his name was Renn and that he had cleaned the floor for years. Tova described the folder, and his hands stopped in the middle of a stroke. He told her the paper bins went down to the basement at midnight. She looked at the clock above his head, uncertain how long she had.\n\nMinutes later Renn led her down a steep stair she had never noticed before. The basement was warm and wet, and a row of bins stood against the wall. He lifted each lid gently and set it back, without hurrying. Tova wanted to tip a bin over, and he asked her to be patient. In the fourth bin he uncovered her folder, damp at one corner but whole. Her relief was so sharp that she nearly gave a scream.\n\nAfter that night Tova came in early and watched Renn move through the rooms. He kept a lookout for dead bulbs, a loose screw, and every crack in the floor. He left no job half done, even with minutes left in his shift. A week later she found a chair by her machine, mended with a bright screw. She thanked him, and he only shrugged and pushed his bin towards the stair. Her folder went home with her each morning, but her hands had stopped shaking."
+    },
+    {
+      "article_id": "4acd3e90-1e87-4e3c-b4fa-46d20ec80f08",
+      "content_hash": "8c29189bff39ac91a311788cbc5489976f817c264fde6771cc268ee386af8649",
+      "title": "The Free Space Nobody Could Find",
+      "track": "csat_korean",
+      "target_v_level": 3,
+      "age_band": "all",
+      "body": "When a town hands something out for nothing, it usually pays in another form. Anything free at the moment of use will be used until it is full, and after that the cost returns as waiting rather than money. The parking spaces along one old shopping street showed this. They cost nothing, so they filled early and stayed full, and drivers who came later circled the block again, adding traffic to the street the shops lived on. The town then brought in a small charge for each hour with a two-hour limit, and the shop owners protested, certain that buyers would use the mall instead.\n\nWithin a year, however, the same spaces served far more people, because each driver left as soon as the business was done. The earnings were tiny, and the earnings were never the point. The case shows that a price can work as a message: it tells people when to leave. Where a charge would be wrong, a queue or a time limit does the same work; such limits are now standard, and we may say that a busy location is shared by moving people through it."
+    },
+    {
+      "article_id": "4d70041c-2f46-46b6-83b5-013c50dbca23",
+      "content_hash": "c40650fee1a7d981f5646462b077804ec279d3b1ba008b9fd38412bea45226fe",
+      "title": "Two Towns at the Same Height",
+      "track": "csat_korean",
+      "target_v_level": 2,
+      "age_band": "all",
+      "body": "Two towns by the sea can sit the same distance from the middle of the planet and still keep very different winters. In one of them the water by the town stays open all year and roses grow beside the road in December. In the other the water freezes near the shore and boats are pulled out for months. The difference lies not in the sky above them but in the water beside them. Wide rivers of water move across the ocean, driven by winds and by the turning of the earth.\n\nWater holds heat far longer than air does, so a river of water that begins in a warm sea carries that heat for thousands of miles before it cools. A town that sits in the path of such a river is warmed all winter by water that left a warmer sea long ago. This is why a town by the sea cannot be read from its position on a map alone. Two places at the same level on the page may belong to different climates, and if the river of water shifts even a little, the town in its path feels the change first."
+    },
+    {
+      "article_id": "53f34f7f-497b-405c-a0b1-4e79cd328188",
+      "content_hash": "bf0206e3a91a0b9a05cffb936707ce6762777dc185602f503e1ca8fbbec03b6d",
+      "title": "Seeds That Travel",
+      "track": "csat_korean",
+      "target_v_level": 2,
+      "age_band": "all",
+      "body": "A plant cannot move, and so it has exactly one chance to send its young somewhere away from itself. Everything about a seed is arranged around that single trip, and nothing about a seed is just for looks. Some seeds are built to fly, and are so light that a single breath of wind will lift them off the ground. Some are wrapped inside fruit that an animal will eat and then carry for a day before dropping the hard middle far away. Some catch onto the coat of any animal that happens to brush past them at the right moment. Some are heavy and simply fall, and those belong to trees that can pay to let their young grow in their own shade.\n\nLook carefully at any seed and you can read which one of these plans it is following. A seed with a small wing has not been made pretty at all, because the wing is the whole of the plan. What is easy to miss in all of this is the cost that each plan carries with it. Building fruit takes far more of a plant's food than building a light wing ever does. A plant that pays that price is buying the legs of an animal, and nothing about the deal is free. The shape a seed takes is the record of a price that a plant decided, over a very long time, it could pay."
+    },
+    {
+      "article_id": "55775400-b814-45bd-889b-3caf29b581d0",
+      "content_hash": "1a7e894d28e3f851d7bcde9b5e57d0a13576c057e4b3f902fffe09b396e1a978",
+      "title": "The Hands at the Repair Bench",
+      "track": "csat_korean",
+      "target_v_level": 4,
+      "age_band": null,
+      "body": "The afternoon my bicycle failed, I pushed it to a small workshop behind the market. Inside, a radio hissed, a fan rattled, and two other machines lay open on the dark floor. The repairman glanced at my broken wheel, said nothing, and pointed me toward a low wooden chair. For a long while he worked on somebody else's motor, and metal knocked against metal without any pattern. I watched the clock, then the door, then the clock again. Somebody outside shouted about a delivery, and the fan stopped with a loud complaint.\n\nThen he turned off the radio, wiped his hands on a grey rug, and lifted my bicycle onto the bench. His fingers moved along the wheel slowly, pushing here and there, listening more than looking. He made the metal straight again with two neat blows and tightened something I could not see. The workshop had gone quiet, and I could hear the thin whistle of air leaving the tire. He spun the wheel once, watched it turn, and handed the bicycle back without a word about the fee. I rode home through the evening traffic, and the wheel ran so smoothly that I kept listening."
+    },
+    {
+      "article_id": "5a994efb-8b66-4092-9fa0-5530a3725211",
+      "content_hash": "0c9ad36a09487dba9ea1eb1d987865b09d28a6fab5255f36bb1658be981468f0",
+      "title": "Clearing the Parking Area for Repainting",
+      "track": "csat_korean",
+      "target_v_level": 5,
+      "age_band": null,
+      "body": "Dear Residents of Harbor View Apartments, We would like to inform you that the underground parking area will be repainted next week. The faded lines have caused confusion, and several residents have reported minor collisions near the ramp. To complete the work safely, the contractor must have an empty floor for two full days. Level B1 will be closed on Tuesday and Wednesday, and Level B2 will be closed on Thursday and Friday. On each closed day, you may park in the outdoor lot behind Building D. Please move your vehicle out of the affected level by ten o'clock on the night before it closes.\n\nVehicles that remain inside may be towed at the owner's expense, since the paint cannot be applied around them. Please also remove bicycles, strollers, and any other belongings from the storage cages on those floors. Security guards will watch the outdoor lot throughout the night. We apologize for the temporary inconvenience and appreciate your cooperation. When the work is finished, the brighter lines and new signs will make parking easier for everyone. Sincerely, Harbor View Management Office"
+    },
+    {
+      "article_id": "5c5e452c-dec5-4723-8924-f2346a56ffb2",
+      "content_hash": "c5702b4218bbb9f3502784021f56605ac08323743a8a75b95e3850042847e045",
+      "title": "Water Always Finds the Join",
+      "track": "csat_korean",
+      "target_v_level": 2,
+      "age_band": "all",
+      "body": "After heavy rain, the wall that leaks is almost never the one that took the most water. The wet spot appears near a window, a tube, or the line where two parts of a building meet. This happens because water does not go through a wall; it travels along the joins that builders left behind. A flat wall sheds rain easily, and a thin coat of paint is enough to turn it. A join, on the other hand, offers a thin opening that pulls water in without any wind behind it. Once inside, the water runs down the back of the wall and comes out far below where it entered.\n\nThat is why chasing the wet line almost never finds the true opening. Builders learned to answer this with shape rather than with stronger walls. They set the pieces one over the next so that every join faces down. They also add a small step that forces a drop to fall clear instead of running back. The lesson reaches past roofs and walls. Keeping water out is mostly the art of deciding where the water will be allowed to go."
+    },
+    {
+      "article_id": "5eaba0f9-4579-46e5-ac3e-a7356621f8bc",
+      "content_hash": "0d2000c3fa672207e3dfe7896213a1a370001951f3a6ebf0864cb38a75e44c80",
+      "title": "An Invitation to Our Instrument Donation Day",
+      "track": "csat_korean",
+      "target_v_level": 5,
+      "age_band": null,
+      "body": "Dear Friends of the Harmony Youth Orchestra, We would like to invite you to our first Instrument Donation Day on Saturday, May 18. Many of you have supported our orchestra for years, and your generosity has already changed the lives of hundreds of young musicians. This spring, however, we are facing an unusual shortage. More than forty students have joined our beginner program, but we can provide instruments for only half of them. A violin or a trumpet sitting quietly in a closet could become the most valuable possession of a child who has never owned one. Our volunteer technicians will inspect every donated instrument and repair minor damage before it reaches a student.\n\nEven instruments with broken strings or loose keys are welcome, since most problems can be fixed at a modest cost. Please bring your donation to the community hall between ten in the morning and four in the afternoon. If you cannot attend in person, you may ask us to collect it by replying to this letter before May 10. Each person who gives will receive a receipt that can be used for tax purposes. We hope you will join us and help another generation discover the joy of music. With thanks, Daniel Moreno Program Director"
+    },
+    {
+      "article_id": "61685dcd-5748-4f3f-a21e-b6fca9c60651",
+      "content_hash": "87a1a2d0c2d014a54232621144000a3329184de422add0b6c23c762b80941713",
+      "title": "How the Ground Moves",
+      "track": "csat_korean",
+      "target_v_level": 3,
+      "age_band": "all",
+      "body": "An earthquake is usually pictured as the ground shaking up and down, and that picture explains very little about the damage. What travels out from the source is a set of waves of different kinds. They arrive at different times, and they do different things when they get there. The first to reach a building pushes and pulls it along the line of travel, and it causes the least harm. The second shakes the building from side to side, and buildings support weight far better than they support a push from the side. Slower surface waves arrive last, and they can roll the ground like a wave at sea.\n\nThis order is why an earthquake far away gives a warning of several seconds before the worst shaking arrives. Warning systems do nothing more than detect the first wave and send a message faster than the second one travels. The same idea explains why two similar buildings on one street can end up in very different conditions. Soft ground increases the slower waves, and a building whose own rocking matches the shaking absorbs the most energy. Engineers therefore design for a rhythm rather than for a single force. A building that leans and returns slowly may survive a shaking that flattens a stiffer one beside it."
+    },
+    {
+      "article_id": "6763b962-7d5c-4178-97b0-4c334fda74a4",
+      "content_hash": "93a4d213397f8bacd944ca88c062282d83a0edce27b117c45adb1b0d1b2419e5",
+      "title": "The Glass That Was Never Broken",
+      "track": "csat_korean",
+      "target_v_level": 2,
+      "age_band": null,
+      "body": "Most people believe that memory works like a camera. In this common view, an event is recorded once and then kept safe, so a clear memory must also be a true one. However, careful study points somewhere else. Each time we remember something, we build it again out of pieces, and small parts can come in from other places without our notice. A question alone can add one of those pieces.\n\nIf someone asks how fast two cars were going when they smashed together, the word smashed may quietly enter the memory itself, and later the same person will report broken glass that was never on the road. This is why two honest people can remember one afternoon in two different ways. Neither of them is lying. Memory is better understood as a story we build again than as a picture we keep, and that is why a strong feeling of being right is not, by itself, a sign that we are right."
+    }
+  ]
+}

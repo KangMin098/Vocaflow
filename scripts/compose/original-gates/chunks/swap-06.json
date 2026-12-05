@@ -1,0 +1,110 @@
+{
+  "chunk": "06",
+  "gates": [
+    "O2",
+    "O6"
+  ],
+  "definition": "docs/curriculum/ORIGINAL_GATES.md",
+  "output": "scripts/compose/original-gates/reviews/swap-06.review.json",
+  "items": [
+    {
+      "article_id": "e09ab204-7cb0-4c6e-8cd5-405060ca3e65",
+      "content_hash": "434d34c0a796bdafb34e37beef841ef2254b56cc23f9cb5f15ffa5524328eed1",
+      "title": "Two Tides, Not One",
+      "track": "csat_korean",
+      "target_v_level": 2,
+      "age_band": "all",
+      "body": "Most people believe that the water level is highest when the moon is standing above them. The moon does raise the sea, and that much is true. However, at almost every coast the water arrives hours after the moon has passed. The delay is not the same everywhere, and neighbouring towns do not share one hour of high water. The cause is that the ocean cannot answer the moon at once. Water has to travel, and how deep the sea is decides how fast it moves.\n\nOver a wide, low sea floor it moves slowly, and the rise reaches the coast long after the pull began. The shape of the coast adds a delay of its own, as the water is forced into smaller openings. For this reason a table of high water is written for one place only, and cannot be carried to the next. It is built from years of watching that one coast, not from the position of the moon alone. So the moon sets the time, while the sea floor and the coast decide the hour. Reading a table of high water therefore tells you about the land under the water as much as the sky."
+    },
+    {
+      "article_id": "e17b0225-3f14-4d19-bea6-7ce61b6049eb",
+      "content_hash": "4801fff4b5e98c43c4d983c010fa0a3d00eb5273c5d913c5a5cc73999d34c693",
+      "title": "A Wall That Is Meant to Leak",
+      "track": "csat_korean",
+      "target_v_level": 3,
+      "age_band": null,
+      "body": "It seems obvious that the way to keep rainwater out of a building is to close every cavity. Paint the brickwork, fill the mortar joints, and let nothing pass. Many builders once worked in exactly this way, and the results were poor. A closed wall traps the rainwater it fails to stop. Rainwater finds a hole in the brickwork that nobody can see. The same tight cover that was meant to block the hole now keeps the brickwork from drying. Over a wet season the trapped rainwater swells the timber behind the brickwork, and the damage appears far from the hole that caused it.\n\nModern walls therefore work in layers. The outer brickwork sheds most of the rainwater. A narrow cavity of air sits behind it. Any rainwater that slips through runs down that cavity and out through small openings near the ground. Such a design accepts a little leaking in order to be sure of drying. The better question is not whether rainwater can get in, but whether it can get out again."
+    },
+    {
+      "article_id": "e2f8c535-5e75-4664-b5dc-f4ec92857d78",
+      "content_hash": "cc12ff05e1be6f82f209dd11cc70f58064483eca0e1e0e4feeb592c49f58a36d",
+      "title": "The Bag That Felt Lighter",
+      "track": "csat_korean",
+      "target_v_level": 3,
+      "age_band": "all",
+      "body": "A school rucksack packed with folders can still hurt by the end of a long walk. Hung from one shoulder, its whole weight pulls on one side. The neck muscles must pull the other way for the whole journey. The ache that follows arrives late, in the evening. So the rucksack straps are not often blamed for it. Mina's first try was to carry fewer folders in the rucksack. She gave up that try within a week. The folders left at home were the folders needed that night.\n\nHer second try changed nothing about the weight. It changed everything about where the weight sat. Two straps replaced one. The heaviest folders were packed against her back. The straps were pulled tight so the rucksack rode high. The rucksack proved far easier although its weight was unchanged, since the large muscles of Mina's legs now carried what the neck had been holding. One problem is left over. The straps must be set again whenever the folders change, and a rucksack packed loose returns to the old trouble."
+    },
+    {
+      "article_id": "e626d080-66f3-494f-b8bf-fbdc27bda1b2",
+      "content_hash": "7781722ca87e0042bb8c78cb2887beaa407f2a88e8df9843a2a8f73a65617188",
+      "title": "The Ladder of Distances",
+      "track": "csat_korean",
+      "target_v_level": 3,
+      "age_band": "all",
+      "body": "In a squall the lightning comes first, and the thunder rumble follows a few seconds behind. That gap grows longer when the squall sits far off and shrinks as it draws near. Children tally the seconds, and that tally is a fair yardstick. The cause is a simple difference of speed. Lightning crosses the sky at once, while the rumble crawls. The rumble must push the air along its path, and pushing air takes time that lightning never spends.\n\nSo each second of the gap stands for a set length of ground between you and the bolt. The same trick works wherever a signal leaves at a known moment and arrives late. Call across a river, wait for your voice to come back, and half that wait gives the distance to the far bank. A bat does this in the dark, sending a short squeak and listening for that squeak as it comes back. Anything that travels at a known rate that does not change can be turned into a yardstick. A wrong rate bends every distance."
+    },
+    {
+      "article_id": "eb316362-3065-4626-93db-51193ab53edb",
+      "content_hash": "389ad4e633a066c8b01a3db83bb37b8a262d9e0b5ee5c2d12a626dff7d4b63ed",
+      "title": "A Request to Repair Park Lights",
+      "track": "csat_korean",
+      "target_v_level": 5,
+      "age_band": null,
+      "body": "Dear Parks and Recreation Department, I am writing to report that several streetlights along the walking path in Riverside Park have stopped working. I jog in the park every weekday evening after work, and I first noticed the problem about three weeks ago. At present, at least six lamps between the playground and the east gate remain completely dark. Because the path is narrow and surrounded by trees, it becomes almost invisible after sunset. Last Friday, a cyclist nearly collided with me because neither of us could see the other. Many parents also use this route to walk home with their children, and several have told me that they now feel unsafe. I previously submitted a complaint through your online form, but I have not received any response.\n\nThe matter is urgent. Please send a worker to inspect and repair the lights as soon as possible. If a full repair will take time, temporary lighting would be a sensible step. I would be glad to show your staff the exact locations. Thank you for your prompt attention to this safety problem. Respectfully, Sarah Collins"
+    },
+    {
+      "article_id": "ed0452ad-42a7-4362-a49b-6d208f333d7b",
+      "content_hash": "a7b92998b6d56b1b9f5ec1c6f88f7824b492aada3a8959fe075d08dd162a9c28",
+      "title": "Who Looks After the Common Field",
+      "track": "csat_korean",
+      "target_v_level": 2,
+      "age_band": null,
+      "body": "A field that belongs to everyone will be ruined by everyone, or so the familiar story goes. Each farmer gains by adding one more animal to the grass, while the cost of the thinner grass is shared by all of them. The grass therefore disappears, and the story is used to argue that land must be divided up or handed to the state. However, the villages that actually kept common fields did not behave in the way the story describes. Many of them held exactly the same ground for six hundred years without ruining any of it. They were not saints, and nothing about them was unusual except that they had rules and kept to them.\n\nThe number of animals each family could send was set, and so was the date on which the field opened. Neighbours who could see each other's herds from their own doors reported anyone who quietly cheated. What the simple story leaves out is that the users of the field were able to talk to one another. It also leaves out that they fully expected to meet again the following year, and the year after that. Where those two things hold, a common field is often managed better than one owned by a person far away. The ruin is real enough, but it is not a law of nature; it is what happens when the talking stops."
+    },
+    {
+      "article_id": "ee9a8c6f-4703-4a34-b8c8-492648cd6943",
+      "content_hash": "cb0b967e83a39de0460f6baea60e7354a41d9ecfcfb5d6ef57eab0ebb5a7a712",
+      "title": "Why a Flock Turns as One",
+      "track": "csat_korean",
+      "target_v_level": 2,
+      "age_band": "all",
+      "body": "On an autumn evening, a group of birds can change direction as if it were one body. No bird leads that turn, and no word passes from one end of the group to the other. Watched one at a time, each bird is doing something far simpler than the whole picture suggests. It keeps the same distance from the few neighbours it can see, and matches their speed. When a neighbour leans, it leans at that moment; when a neighbour slows, it slows as well. Because every bird obeys those same rules, a small turn spreads through the group like a wave.\n\nThe rules are cheap, since none of them asks a bird to see the group as a whole. Such local rules explain a great deal more than the evening flights of birds. Fish in a school and insects in a group hold together in much the same way. People leaving a crowded room keep their spacing without anyone counting heads or giving orders. Once this was understood, builders of small machines began to copy it, giving each machine a few simple rules. A group that behaves as one, then, does not need to be led at all."
+    },
+    {
+      "article_id": "f1423f69-388f-4493-9927-3799cfa48be0",
+      "content_hash": "182de37cf2ac247471bf77297c691e95573d88fb28a8d36da104c78fdf6d3741",
+      "title": "The Song That Stopped Changing",
+      "track": "csat_korean",
+      "target_v_level": 3,
+      "age_band": "all",
+      "body": "Before songs were printed, a tune belonged to whoever was singing it. It travelled from one village to the next by ear, and every singer changed something small: a word, a turn of the tune, the ending. Two towns a day's walk apart could hold versions that no longer matched. Then cheap printing arrived, and a song could be sold as a sheet of paper with the notes set in one set order. That sheet did something the older way never could. It told a stranger exactly which version was the right one.\n\nWithin a few years the printed form became the standard, and singers who had learned the song in their own region were told, kindly, that they were singing it wrong. After that, change did not stop, but it moved elsewhere. New songs were still written, yet the old ones stopped drifting, and the small differences that once marked a valley were slowly lost. What we now call the older version is often simply the one that was printed first."
+    },
+    {
+      "article_id": "f6dcfd50-6dda-4e52-9b48-b42058f59ee4",
+      "content_hash": "1ddc2ffeb606fd1a24b637ff7c09bf16fdd0678dd1c6157dd8bf4dd0b3435b96",
+      "title": "Size and How Long a Life Lasts",
+      "track": "csat_korean",
+      "target_v_level": 3,
+      "age_band": "all",
+      "body": "Large animals usually live longer than small ones, and the pattern holds well enough that it looks like a law. A mouse lives about two years, a dog about fifteen, and an elephant about sixty. The explanation that was offered for a long time had to do with the speed at which each animal burns fuel. Small animals lose heat quickly because they have a great deal of surface for their weight, so they must eat and breathe fast. Fast living was thought to wear the body out sooner, and the idea was neat. Then the exceptions arrived and the neat idea began to break down.\n\nSome bats live thirty years while weighing less than a mouse, and some birds live longer still. What those exceptions share is not slow living but safety, because a creature that can fly is hard to catch. Where an animal is hardly ever eaten, a body that lasts is worth building, and where it is eaten young, a body that lasts long is wasted effort. The size pattern survives because size and safety usually travel together. It is not size itself that sets the length of a life. It is how likely the animal was to reach old age at all."
+    },
+    {
+      "article_id": "f6f53e85-ddbc-42d8-9739-c087528e2d3c",
+      "content_hash": "e7321250e2768ce24de287b6feb59060dd15d7cdee47e98afcdccbeb8f501abc",
+      "title": "Please Collect Your Forgotten Umbrella",
+      "track": "csat_korean",
+      "target_v_level": 5,
+      "age_band": null,
+      "body": "Dear Guests of Starlight Cinema, We would like to invite you to collect any umbrella you may have left in our theater this season. During the rainy months, our staff found more than ninety umbrellas under seats and in the hallway. Each one has been given a numbered tag and placed in secure storage behind the ticket counter. Our storage space, however, has a limited capacity, and the collection grows larger every weekend. Therefore, we can keep each forgotten item only until the end of this month. Please visit the counter with a brief description of your umbrella, such as its color, stripes, or wooden handle.\n\nA staff member will examine the tag and return the item to you within a few minutes. You do not need to show a receipt or any other proof of purchase. After the deadline, every unclaimed umbrella will be donated to a local shelter for neighbors without homes who need protection from rain and downpours. If you cannot come in person, a friend may collect the item on your behalf. We hope you will stop by soon and bring your umbrella home. Sincerely, Starlight Cinema Guest Services"
+    },
+    {
+      "article_id": "f8b0be01-5a89-4d90-a4f8-491596421406",
+      "content_hash": "d29022bbd0dbfa43dbe5184fa48d78a9b7a8848e08ddbcb29aca3a990ad7a7a3",
+      "title": "Knowing a Face and Knowing a Name",
+      "track": "csat_korean",
+      "target_v_level": 2,
+      "age_band": "all",
+      "body": "Students who read a chapter three times over usually believe that they have learned what is in it. The words feel easy by then, the ideas seem clear, and nothing left on the page is surprising any more. That comfortable feeling is exactly the trouble, and it is why so much studying returns so little. Being able to accept a sentence while it sits in front of you is not the same as being able to produce it when it is gone. The two draw on different work, and only one of them is what a test or a conversation will ask for. Reading again builds a strong sense that the material now belongs to you, and that sense grows fastest where you understand the least.\n\nThe hardest parts are the ones you slow down and read again, so they end up feeling the most familiar of all. Students who feel the most ready are therefore sometimes the least ready in fact. A simple test breaks the spell at once: close the book and write down what the chapter said. Whatever cannot be written down was never really held in the first place. Teachers call this practice a memory test, and it feels far worse than reading again, which is why so few students choose it. If studying feels easy, it is probably measuring how familiar the page has become and not how much of it you could still use tomorrow."
+    }
+  ]
+}

@@ -75,14 +75,27 @@ export function checkO4(a) {
   return res(O4, 'PASS', `age_band=${a.age_band} — 트랙 ${track} 허용(${allowed.join('/')})`)
 }
 
+/**
+ * O5 — 서가에 내는 칸 = 자가 잰 칸(readable_from_v)인지.
+ *   서가 칸 = retargeted_v_level(있으면) · 없으면 목표 칸(composed_spec.target_v_level)으로 낸다고 본다.
+ *   - 다시 정한 칸이 있고 readable_from_v 와 같으면 PASS(목표와의 차이는 detail).
+ *   - 다시 정한 칸이 readable_from_v 와 다르면 FAIL(서가 칸 ≠ 잰 칸).
+ *   - 다시 정한 칸이 없을 때: 잰 칸 − 목표 ≤ RUNG_TOLERANCE 면 PASS, ≥ 2 면 목표 칸으로 내려는 것이므로 FAIL.
+ */
 export function checkO5(a) {
   const target = Number(a.composed_spec?.target_v_level)
   const rv = a.readable_from_v
   if (!Number.isFinite(target) || a.composed_spec?.target_v_level == null) return notRun(O5, 'composed_spec.target_v_level 없음')
   if (rv == null) return notRun(O5, 'readable_from_v(DB 자) 없음')
   const d = rv - target
-  if (d > RUNG_TOLERANCE) return res(O5, 'FAIL', `DB 읽히는 칸 V${rv} − 목표 V${target} = ${d} > ${RUNG_TOLERANCE}`)
-  return res(O5, 'PASS', `DB 읽히는 칸 V${rv} − 목표 V${target} = ${d} ≤ ${RUNG_TOLERANCE}`)
+  const gap = `목표 V${target} 와 차이 ${d >= 0 ? '+' : ''}${d}`
+  const re = a.retargeted_v_level
+  if (re != null) {
+    if (Number(re) !== rv) return res(O5, 'FAIL', `서가 칸(retargeted) V${re} ≠ DB 읽히는 칸 V${rv} — ${gap}`)
+    return res(O5, 'PASS', `서가 칸(retargeted) V${re} = DB 읽히는 칸 V${rv} — ${gap}`)
+  }
+  if (d > RUNG_TOLERANCE) return res(O5, 'FAIL', `목표 칸 V${target} 로 내려 함 · DB 읽히는 칸 V${rv} (차이 ${d} > ${RUNG_TOLERANCE}) — retargeted_v_level=V${rv} 기록 또는 다시 쓰기`)
+  return res(O5, 'PASS', `서가 칸 = DB 읽히는 칸 V${rv} — ${gap} ≤ ${RUNG_TOLERANCE}`)
 }
 
 /**

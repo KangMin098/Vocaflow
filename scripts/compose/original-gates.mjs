@@ -13,7 +13,7 @@
 //
 // 실행: pnpm dlx tsx scripts/compose/original-gates.mjs
 //         (--ids a,b | --from-plan <json>) [--low-rung] [--out <json>]
-//         [--chunks <n>]   O2·O6 검수 청크를 scripts/compose/original-gates/chunks/ 에 쓴다(DB 쓰기 없음)
+//         [--chunks <n> [--chunk-prefix <이름>]]   O2·O6 검수 청크를 scripts/compose/original-gates/chunks/ 에 쓴다(DB 쓰기 없음)
 //         [--commit]       판정을 article_compose_gates 에 저장(기본 dry-run · DB 쓰기 0)
 
 import fs from 'node:fs'
@@ -36,6 +36,7 @@ const commit = argv.includes('--commit')
 const lowRung = argv.includes('--low-rung')
 const argVal = (k) => { const i = argv.indexOf(k); return i >= 0 ? argv[i + 1] : null }
 const outPath = argVal('--out')
+const chunkPrefix = argVal('--chunk-prefix') ?? 'chunk'
 const nChunks = argVal('--chunks') ? Number(argVal('--chunks')) : 0
 const ids = parseIds(argv, (p) => JSON.parse(fs.readFileSync(path.resolve(p), 'utf8')))
 
@@ -145,11 +146,11 @@ if (nChunks > 0) {
   const chunks = makeReviewChunks(targets, nChunks)
   chunks.forEach((items, i) => {
     const nn = String(i + 1).padStart(2, '0')
-    fs.writeFileSync(path.join(dir, `chunk-${nn}.json`), JSON.stringify({
+    fs.writeFileSync(path.join(dir, `${chunkPrefix}-${nn}.json`), JSON.stringify({
       chunk: nn,
       gates: ['O2', 'O6'],
       definition: 'docs/curriculum/ORIGINAL_GATES.md',
-      output: `scripts/compose/original-gates/reviews/chunk-${nn}.review.json`,
+      output: `scripts/compose/original-gates/reviews/${chunkPrefix}-${nn}.review.json`,
       items,
     }, null, 2))
   })

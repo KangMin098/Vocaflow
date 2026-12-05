@@ -34,10 +34,10 @@ I12~I16 은 취재 소스·사실 원장이 있는 **재저작** 글의 검사�
 | **O2 사실 주장** | 독립 에이전트 검수 파일(아래) | 글의 검증 가능한 사실 주장을 모두 확인했고 근거(`evidence`)를 남김 | 틀린·확인 불가 주장이 있음 / 검수 파일 없음·다른 해시(미실행) | 검증 가능한 사실 주장이 없는 이야기글 — 사유(`reason`) 기록 | `O2 사실 주장` (detail: 검수자/모델 · 사유 · 근거 수) |
 | **O3 유사도** | 본문 + 대조군(발행 글 전부 + ready/published 원작 전부, 자기 제외) | I17 정의(`checkShelfDuplication`)로 겹치는 어절 구간 없음 | 겹침 ≥ `COMPOSE_THRESHOLDS.verbatimHardRunWords` / 대조군 0(미실행) | — | `O3 유사도` (detail: 대조군 수 · 가장 긴 겹침과 상대 글). 짧은 겹침은 `WARN` |
 | **O4 연령 적합성** | `library_articles.age_band`(본문 판정 · [AGE_BAND_CRITERIA](./AGE_BAND_CRITERIA.md)) · `composed_spec.track` | 트랙 허용값 안: `low_rung_reading` → kids·all, `csat_korean` → all·teen | 허용값 밖 / `age_band` 없음(미실행) / 트랙 정의 없음(미실행) | — | `O4 연령 적합성` (detail: age_band · 허용값) |
-| **O5 읽히는 칸 일치** | `readable_from_v`(DB 자) · `composed_spec.target_v_level` | `readable_from_v − target_v_level ≤ 1` | 차이 > 1 / 둘 중 하나 없음(미실행) | — | `O5 읽히는 칸 일치` (detail: 두 값과 차이) |
+| **O5 읽히는 칸 일치** | `readable_from_v`(DB 자) · `retargeted_v_level` · `composed_spec.target_v_level` | 서가 칸 = 잰 칸: `retargeted_v_level` 이 있으면 `= readable_from_v`, 없으면 `readable_from_v − target_v_level ≤ 1` | `retargeted_v_level ≠ readable_from_v` / 다시 정하지 않고 목표 칸으로 냄(차이 ≥ 2) / 자·목표 없음(미실행) | — | `O5 읽히는 칸 일치` (detail: 서가 칸·잰 칸·목표와의 차이) |
 | **O6 문법·자연스러움** | 독립 에이전트 검수 파일 | 문법 오류·부자연스러운 표현 없음(사소한 것은 reason 에) | 고쳐야 할 오류 있음 / 검수 파일 없음·다른 해시(미실행) | 없음(모든 글에 적용) | `O6 문법·자연스러움` (detail: 검수자/모델 · 사유) |
 
-O5 는 목표보다 **쉬운** 쪽(음수 차이)은 막지 않는다. 2칸 이상 높게 나온 글은 자를 고치지 않고 막는 낱말을 뽑아 고쳐 쓴다(판정 「낮은 칸 30편」).
+O5 는 목표보다 **쉬운** 쪽(음수 차이)은 막지 않는다. 2칸 이상 높게 나온 글은 목표를 덮지 않고 `library_articles.retargeted_v_level = readable_from_v` 를 더해 잰 칸 서가로 낸다(PASS · 목표와의 차이는 detail) — 판정 2026-12-05 18:55. 서가·공급 지도·추천은 언제나 `readable_from_v` 로만 내며, 교재 은행 단원 배치(목표 칸)는 이 게이트가 바꾸지 않는다. 막는 낱말 1~3개 글은 낱말 교체로 목표 칸에 맞출 수 있다.
 
 ## O2·O6 독립 검수 — 청크와 검수 파일
 

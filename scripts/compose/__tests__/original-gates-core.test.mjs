@@ -80,6 +80,16 @@ test('O5: DB 칸 − 목표 ≤ 1', () => {
   assert.match(checkO5(art({ composed_spec: { written_by: 'claude_code_drain' } })).detail, /^미실행/)
 })
 
+test('O5: 서가 칸(retargeted_v_level) = 잰 칸이면 PASS, 목표와의 차이는 detail', () => {
+  const ok = checkO5(art({ readable_from_v: 5, retargeted_v_level: 5 }))
+  assert.equal(ok.verdict, 'PASS')
+  assert.match(ok.detail, /목표 V2 와 차이 \+3/)
+  assert.equal(checkO5(art({ readable_from_v: 5, retargeted_v_level: 4 })).verdict, 'FAIL')
+  // 다시 정하지 않고 목표 칸으로 내려 하면(차이 ≥ 2) FAIL
+  assert.match(checkO5(art({ readable_from_v: 5 })).detail, /목표 칸 V2 로 내려 함/)
+  assert.equal(checkO5(art({ readable_from_v: 5, retargeted_v_level: null })).verdict, 'FAIL')
+})
+
 test('해시: 저장값이 본문 sha256 과 다르거나 비면 멈춘다', () => {
   assert.equal(planOriginalGates({ article: art({ content_hash: 'x'.repeat(64) }) }).ok, false)
   assert.equal(planOriginalGates({ article: art({ content_hash: null }) }).ok, false)
