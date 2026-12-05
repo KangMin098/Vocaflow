@@ -36,6 +36,12 @@ import purpose01 from './purpose-01.json'
 import purpose01Lecture from './purpose-01.lecture.json'
 import summary01 from './summary-01.json'
 import summary01Lecture from './summary-01.lecture.json'
+import vocab01 from './vocab-01.json'
+import vocab01Lecture from './vocab-01.lecture.json'
+import fact01 from './fact-01.json'
+import fact01Lecture from './fact-01.lecture.json'
+import claim01 from './claim-01.json'
+import claim01Lecture from './claim-01.lecture.json'
 
 // ── 강의 조각 원본(규격 v2 §4) ───────────────────────────────────────
 
@@ -72,6 +78,9 @@ const BUNDLES: Record<string, { def: BundleDef; lecture: BundleLectureData | nul
     { def: order01 as unknown as BundleDef, lecture: lectureOf(order01Lecture) },
     { def: imply01 as unknown as BundleDef, lecture: lectureOf(imply01Lecture) },
     { def: summary01 as unknown as BundleDef, lecture: lectureOf(summary01Lecture) },
+    { def: vocab01 as unknown as BundleDef, lecture: lectureOf(vocab01Lecture) },
+    { def: fact01 as unknown as BundleDef, lecture: lectureOf(fact01Lecture) },
+    { def: claim01 as unknown as BundleDef, lecture: lectureOf(claim01Lecture) },
   ].map((b) => [b.def.id, b]),
 )
 
@@ -169,7 +178,7 @@ export function gradeTask(def: BundleDef, pick: number): TaskGrade {
 export function itemRevealOf(def: BundleDef, itemId: string): ItemReveal | null {
   const n = def.itemNotes[itemId]
   if (!n) return null
-  return { itemId, roles: n.roles ?? [], roleLabels: def.roleLabels, evidence: n.evidence, support: n.support ?? [], lureSpots: n.lureSpots ?? {}, lureHow: n.lureHow ?? {}, frame: n.frame ?? n.speechAct ?? null, cue: n.cue ?? '', pairs: { answer: n.pairs?.answer ?? [], lures: n.pairs?.lures ?? {} }, gate: n.gate ?? null, scene: def.scene ?? DEFAULT_SCENE_WORDS }
+  return { itemId, roles: n.roles ?? [], roleLabels: def.roleLabels, evidence: n.evidence, support: n.support ?? [], lureSpots: n.lureSpots ?? {}, lureHow: n.lureHow ?? {}, frame: n.frame ?? n.speechAct ?? null, cue: n.cue ?? '', pairs: { answer: n.pairs?.answer ?? [], lures: n.pairs?.lures ?? {} }, gate: n.gate ?? null, typeScene: n.typeScene ?? null, scene: def.scene ?? DEFAULT_SCENE_WORDS }
 }
 
 export function studyItemIds(def: BundleDef): string[] {

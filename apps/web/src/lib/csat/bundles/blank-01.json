@@ -30,7 +30,7 @@
   },
   "itemNotes": {
     "2026#34": {
-      "gate": {"stack":"법 = 자유를 지키는 것","frame":"cannot be","flips":true,"note":"틀이 뒤집는다 — 들어간 조각의 반대가 필자 말","answer":{"piece":"자유에 대한 제약","through":"법은 자유를 가두지 않는다","agree":true},"lures":{"1":{"piece":"합리적으로 가두는 것","through":"법은 합리적으로 가두지 않는다","agree":false,"kind":"반대 진술","vocab":true},"2":{"piece":"정의 체계의 수호자","through":"법은 정의를 지키지 않는다","agree":false,"kind":"반대 진술","vocab":true},"4":{"piece":"악한 본성을 누르는 것","through":"법은 악을 누르지 않는다","agree":false,"kind":"반대 진술"},"5":{"piece":"이상적인 법 체계","through":"법은 이상적 체계가 아니다","agree":false,"kind":"반대 진술","vocab":true}}},
+      "gate": {"stack":"법 = 자유를 지키는 것","frame":"cannot be","flips":true,"note":"틀이 뒤집는다 — 들어간 조각의 반대가 필자 말","answer":{"piece":"자유에 대한 제약","through":"법은 자유를 가두지 않는다","agree":true},"lures":{"1":{"piece":"합리적으로 가두는 것","through":"법은 합리적으로 가두지 않는다","agree":false,"vocab":true},"2":{"piece":"정의 체계의 수호자","through":"법은 정의를 지키지 않는다","agree":false,"vocab":true},"4":{"piece":"악한 본성을 누르는 것","through":"법은 악을 누르지 않는다","agree":false},"5":{"piece":"이상적인 법 체계","through":"법은 이상적 체계가 아니다","agree":false,"vocab":true}}},
       "roles": ["claim", "support", "support", "support", "support", "claim", "blank"],
       "evidence": [5], "support": [0],
       "lureSpots": { "1": [5], "2": [0], "4": [3, 4], "5": [1, 5] },
@@ -57,7 +57,7 @@
       }
     },
     "M2506#34": {
-      "gate": {"stack":"기본 지각은 대체로 같다","frame":"But I believe","flips":false,"note":"But 뒤 = 필자 쪽","answer":{"piece":"공통점이 차이보다 크다","through":"필자는 공통점이 더 크다고 믿는다","agree":true},"lures":{"1":{"piece":"차이를 좁히려는 헌신","through":"필자는 차이 좁히기를 믿는다","agree":false,"kind":"반대 진술","vocab":true},"2":{"piece":"공동체 안에서 자라는 행동","through":"필자는 행동의 진화를 믿는다","agree":false,"kind":"반대 진술"},"3":{"piece":"다른 지각이 경험을 넓힌다","through":"필자는 다른 지각을 믿는다","agree":false,"kind":"반대 진술","vocab":true},"5":{"piece":"같음보다 다름","through":"필자는 다름이 크다고 믿는다","agree":false,"kind":"반대 진술"}}},
+      "gate": {"stack":"기본 지각은 대체로 같다","frame":"But I believe","flips":false,"note":"But 뒤 = 필자 쪽","answer":{"piece":"공통점이 차이보다 크다","through":"필자는 공통점이 더 크다고 믿는다","agree":true},"lures":{"1":{"piece":"차이를 좁히려는 헌신","through":"필자는 차이 좁히기를 믿는다","agree":false,"vocab":true},"2":{"piece":"공동체 안에서 자라는 행동","through":"필자는 행동의 진화를 믿는다","agree":false},"3":{"piece":"다른 지각이 경험을 넓힌다","through":"필자는 다른 지각을 믿는다","agree":false,"vocab":true},"5":{"piece":"같음보다 다름","through":"필자는 다름이 크다고 믿는다","agree":false}}},
       "roles": ["background", "background", "concession", "claim", "support", "qualifier", "blank"],
       "evidence": [3], "support": [5],
       "lureSpots": { "1": [2], "2": [1, 3], "3": [2], "5": [5] },
@@ -83,7 +83,7 @@
       }
     },
     "M2509#32": {
-      "gate": {"stack":"투자는 수요가 아니라 돈을 따라간다","frame":"no guarantee","flips":true,"note":"틀이 뒤집는다 — 보장이 없는 쪽이 필자 말","answer":{"piece":"다수에게 가장 알맞은 것","through":"다수에게 알맞다는 보장은 없다","agree":true},"lures":{"1":{"piece":"비용과 노력이 적은 것","through":"싸다는 보장은 없다","agree":false,"kind":"반대 진술"},"3":{"piece":"지금 표준에 맞는 것","through":"표준에 맞다는 보장은 없다","agree":false,"kind":"반대 진술"},"4":{"piece":"가장 앞선 기술","through":"앞선 기술이라는 보장은 없다","agree":false,"kind":"반대 진술"},"5":{"piece":"기업의 상업적 이익","through":"이익을 낳는다는 보장은 없다 — 지문은 이익을 따른다고 했다","agree":false,"kind":"반대 진술","vocab":true}}},
+      "gate": {"stack":"투자는 수요가 아니라 돈을 따라간다","frame":"no guarantee","flips":true,"note":"틀이 뒤집는다 — 보장이 없는 쪽이 필자 말","answer":{"piece":"다수에게 가장 알맞은 것","through":"다수에게 알맞다는 보장은 없다","agree":true},"lures":{"1":{"piece":"비용과 노력이 적은 것","through":"싸다는 보장은 없다","agree":false},"3":{"piece":"지금 표준에 맞는 것","through":"표준에 맞다는 보장은 없다","agree":false},"4":{"piece":"가장 앞선 기술","through":"앞선 기술이라는 보장은 없다","agree":false},"5":{"piece":"기업의 상업적 이익","through":"이익을 낳는다는 보장은 없다 — 지문은 이익을 따른다고 했다","agree":false,"vocab":true}}},
       "roles": ["background", "blank", "claim", "example", "example", "example", "claim"],
       "evidence": [6], "support": [4],
       "lureSpots": { "1": [4, 5], "3": [3], "4": [3], "5": [2, 6] },

@@ -18,6 +18,7 @@ import { pauseAccepts, pauseHit, type FragmentKind, type FragmentPart, type Frag
 
 import { fetchFragment } from './bundle-api'
 import { captionNodes } from './Scenes'
+import { captionSentences } from './caption-sentences'
 import { SentenceMap } from './SentenceMap'
 import styles from './bundle.module.css'
 
@@ -195,12 +196,23 @@ export function FragmentPlayer({
   const cue = parts && state ? parts[at]?.cues[state.index] : null
   const pause = parts?.[at]?.pause ?? null
   const accepts = pause ? pauseAccepts(pause) : []
-  const captionNode = cue ? cue.segments.map((g, k) => (g.lang === 'en-US' ? <em key={k} lang="en">{` ${g.text} `}</em> : <span key={k}>{captionNodes(g.text)} </span>)) : null
-  // 장면 띠로 — 큐가 바뀔 때마다. 끝나도 마지막 문장(후렴)은 띠에 남긴다
+  // 자막은 한 번에 한 문장(지시문 9 §2) — 큐 길이를 문장 글자 수로 나눠 차례로 넘긴다
+  const sentencesOfCue = cue ? captionSentences(cue.segments, (cue.est_sec * 1000)) : []
+  const [line, setLine] = useState(0)
+  useEffect(() => setLine(0), [at, state?.index])
+  useEffect(() => {
+    if (mode !== 'playing' || line >= sentencesOfCue.length - 1) return
+    const t = setTimeout(() => setLine((k) => k + 1), Math.max(300, sentencesOfCue[line]?.ms ?? 0))
+    return () => clearTimeout(t)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [mode, line, at, state?.index])
+  const shownSegs = sentencesOfCue[Math.min(line, sentencesOfCue.length - 1)]?.segs ?? null
+  const captionNode = shownSegs ? shownSegs.map((g, k) => (g.lang === 'en-US' ? <em key={k} lang="en">{` ${g.text} `}</em> : <span key={k}>{captionNodes(g.text)} </span>)) : null
+  // 장면 띠로 — 문장이 바뀔 때마다. 끝나도 마지막 문장(후렴)은 띠에 남긴다
   useEffect(() => {
     if (onCaption && captionNode) onCaption(captionNode)
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [at, state?.index, onCaption != null])
+  }, [at, state?.index, line, onCaption != null])
 
   return (
     <section className={styles.lecture} aria-label={title} data-testid={testId} data-mode={mode}>

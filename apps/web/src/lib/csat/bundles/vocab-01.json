@@ -27,7 +27,7 @@
   },
   "underlines": { "2026#30": [1, 2, 5, 6, 7], "M2609#30": [4, 5, 6, 7, 8], "M2606#30": [2, 3, 4, 5, 6] },
   "itemNotes": {
-    "2026#30": {
+    "2026#30": {"typeScene": {"kind":"vocab","clues":["the end goal of winning","get away with"],"need":"이득을 얻는 쪽","word":"abandon","says":"이득을 버리는 쪽","swap":"gain"}, 
       "roles": ["frame", "frame", "frame", "case", "case", "case", "case", "point"],
       "evidence": [6],
       "support": [2],
@@ -54,7 +54,7 @@
         }
       }
     },
-    "M2609#30": {
+    "M2609#30": {"typeScene": {"kind":"vocab","clues":["In contrast to hard-path","ecologically important"],"need":"하천 변동은 중요하다","word":"insignificant","says":"하찮다","swap":"significant"}, 
       "roles": ["frame", "frame", "case", "case", "case", "case", "case", "point", "point", "point"],
       "evidence": [8],
       "support": [9],
@@ -81,7 +81,7 @@
         }
       }
     },
-    "M2606#30": {
+    "M2606#30": {"typeScene": {"kind":"vocab","clues":["memorable and distinct"],"need":"오래 남는 인상","word":"temporary","says":"잠깐 남는 인상","swap":"lasting"}, 
       "roles": ["frame", "case", "case", "point", "point", "point", "point"],
       "evidence": [6],
       "support": [1],

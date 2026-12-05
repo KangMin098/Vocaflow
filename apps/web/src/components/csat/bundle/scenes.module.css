@@ -204,3 +204,31 @@
   .bank button[data-no='true'] { animation: none; }
   .cases { animation: fadeIn .2s ease both; }
 }
+
+/* 유형 고유 정답 장면(지시문 9 §4) — 어휘 방향 · 내용 일치 성분 · 주장 판단 */
+.tok[data-kind='past'] { background: var(--sc-pastbg); color: var(--sc-sub); }
+.ts { display: grid; gap: 14px; }
+.tsRow { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 14px; box-shadow: inset 0 0 0 1px var(--sc-line); opacity: .25; transition: opacity .4s var(--sc-ease); }
+.tsRow[data-on='true'] { opacity: 1; }
+.tsRow[data-clash='true'] { box-shadow: inset 0 0 0 2px var(--sc-ink); }
+.tsHead { min-width: 5.5em; font-size: 13px; font-weight: 800; color: var(--sc-sub); }
+.tsToks { display: inline-flex; flex-wrap: wrap; gap: 8px; }
+.tsArrow { display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; font-size: 22px; font-weight: 800; transition: transform .45s var(--sc-pop); }
+.tsArrow[data-dir='need'] { background: var(--sc-askbg); color: var(--sc-ask); }
+.tsArrow[data-dir='against'] { background: #fff; color: var(--sc-ink); box-shadow: inset 0 0 0 2px var(--sc-ink); }
+.tsDir { font-size: 16px; font-weight: 800; }
+.tsNote { margin: 0; font-size: 14px; font-weight: 700; }
+.tsTable { width: 100%; border-collapse: separate; border-spacing: 0 8px; font-size: 15px; }
+.tsTable th { text-align: left; font-size: 13px; color: var(--sc-sub); font-weight: 800; padding: 0 8px; }
+.tsTable td { padding: 0 8px; font-weight: 800; }
+.tsTable tbody tr { opacity: .25; transition: opacity .4s var(--sc-ease); }
+.tsTable tbody tr[data-on='true'] { opacity: 1; }
+.tsTable tbody tr[data-off='true'] td:last-child { color: var(--sc-twist); }
+.tsTwo { display: grid; gap: 4px; font-size: 15px; }
+@media (max-width: 640px) {
+  .tsTable { font-size: 13px; }
+  .tsTable .tok { padding: 4px 8px; min-height: 34px; font-size: 13px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tsRow, .tsTable tbody tr, .tsArrow { transition: opacity .2s linear; }
+}

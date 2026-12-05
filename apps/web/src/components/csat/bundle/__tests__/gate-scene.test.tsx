@@ -42,12 +42,20 @@ describe('빈칸 틀 통과 장면', () => {
     expect(stage.querySelector('[class*=trapTag]')).toBeNull()
   })
 
-  it('오답 장면 끝 — 튕긴 조각 · 「반대 진술」 도장 · 같은 낱말 함정 표시', () => {
+  it('오답 장면 끝 — 튕긴 조각 · 분석 자료의 함정 이름 도장 · 같은 낱말 함정 표시', () => {
     const r = itemRevealOf(def, '2026#34')!
-    const stage = mount(<LureScene reveal={r} choice={1} pairs={r.pairs.lures?.['1'] ?? []} size="big" beat={3} />, 'bundle-lure-scene-1')
+    const stage = mount(<LureScene reveal={r} choice={1} pairs={r.pairs.lures?.['1'] ?? []} trap="반대 진술" size="big" beat={3} />, 'bundle-lure-scene-1')
     expect(stage.querySelector('[data-at=bounce]')).not.toBeNull()
     expect(stage.querySelector('[data-vocab=true]')).not.toBeNull()
-    expect(stage.textContent).toContain('반대 진술')
+    expect(stage.querySelector('[data-testid=bundle-trap-name]')?.textContent).toBe('반대 진술')
+  })
+
+  it('도장 이름은 넘겨받은 분석 이름만 — 묶음 자료에 따로 적은 이름이 없다', () => {
+    const r = itemRevealOf(def, 'M2506#34')!
+    const stage = mount(<LureScene reveal={r} choice={1} pairs={r.pairs.lures?.['1'] ?? []} trap="지문 밖 상식" size="big" beat={3} />, 'bundle-lure-scene-1')
+    expect(stage.querySelector('[data-testid=bundle-trap-name]')?.textContent).toBe('지문 밖 상식')
+    expect(stage.textContent).not.toContain('반대 진술')
+    for (const n of Object.values(def.itemNotes ?? {})) for (const p of Object.values(n.gate?.lures ?? {})) expect('kind' in p).toBe(false)
   })
 })
 

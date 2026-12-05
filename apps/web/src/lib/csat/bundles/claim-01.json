@@ -28,7 +28,7 @@
     "claim": "필자의 판단"
   },
   "itemNotes": {
-    "2026#20": {
+    "2026#20": {"typeScene": {"kind":"claim","problem":"작사가의 기여를 인정하지 못했다","judge":"must be recognized","dir":"작사가의 기여를 인정해야 한다","choice":"가사를 통해 작사가들이 언어와 문학에 기여한 바를 인정해야 한다.","other":{"who":"지금까지의 평가","says":"failed to recognize"}}, 
       "roles": ["problem", "problem", "reason", "reason", "claim"],
       "evidence": [4],
       "support": [0],
@@ -55,7 +55,7 @@
         }
       }
     },
-    "M2609#20": {
+    "M2609#20": {"typeScene": {"kind":"claim","problem":"직원은 몰라서 어긴다","judge":"educate their employees directly","dir":"명확한 규정으로 직원을 교육해야 한다","choice":"기업은 행동 수칙에 대한 명확한 규정을 마련하여 직원을 교육해야 한다.","other":{"who":"반박할 처방","says":"벌주기"}}, 
       "roles": ["problem", "rejected", "rejected", "reason", "reason", "claim", "reason"],
       "evidence": [5],
       "support": [3],
@@ -82,7 +82,7 @@
         }
       }
     },
-    "M2606#20": {
+    "M2606#20": {"typeScene": {"kind":"claim","problem":"일어나지 않을 일을 끝없이 걱정한다","judge":"stop worrying endlessly","dir":"지나친 걱정을 멈춰야 한다","choice":"일어날 것 같지 않은 일에 대해 지나치게 걱정하지 말아야 한다.","other":{"who":"양보한 말","says":"어느 정도의 걱정은 도움"}}, 
       "roles": ["problem", "problem", "problem", "concede", "reason", "reason", "reason", "claim"],
       "evidence": [7],
       "support": [4],

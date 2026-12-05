@@ -39,14 +39,28 @@ export interface BundleItemNote {
   pairs?: BundlePairs
   /** 빈칸의 틀 통과 장면(지시문 7 §3) — 쌓인 방향 → 틀 → 조각 통과 */
   gate?: BlankGate
+  /** 유형 고유 정답 장면(지시문 9 §4) — 어휘 방향 · 내용 일치 성분 맞대기 · 주장 판단 건너가기 */
+  typeScene?: TypeScene
 }
+
+/**
+ * 유형 고유 정답 장면 재료(지시문 9 §4). 박자 셋. 영어 조각은 6낱말 이하, 원문 문장은 싣지 않는다.
+ * - vocab: 문맥 단서(clues)가 요구하는 방향(need) ↔ 밑줄 낱말(word)이 가리키는 방향(says) → 반대말(swap)로 바꾸면 맞는다
+ * - fact: 선지 성분이 지문의 같은 성분 자리에 맞대진다. off 인 성분 하나만 어긋난다. content = 선지 내용의 참 · 거짓, pick = 발문이 찾는 것
+ * - claim: 문제(problem) → 판단 문장(judge)의 방향(dir)이 선지(choice)로 건너간다. other = 필자 쪽이 아닌 말(회색)
+ */
+export type TypeScene =
+  | { kind: 'vocab'; clues: string[]; need: string; word: string; says: string; swap: string }
+  | { kind: 'fact'; rows: { k: string; choice: string; text: string; off?: boolean }[]; content: string; pick: string }
+  | { kind: 'claim'; problem: string; judge: string; dir: string; choice: string; other?: { who: string; says: string } }
+
+export const TYPE_SCENE_BEATS = 3
 
 /** 선지 조각 하나가 틀을 지나며 생기는 뜻. agree = 쌓인 방향과 맞물리나 · vocab = 지문과 같은 낱말을 쓴 함정 */
 export interface GatePass {
   piece: string
   through: string
   agree: boolean
-  kind?: string
   vocab?: boolean
 }
 
@@ -191,6 +205,8 @@ export interface ItemReveal {
   pairs: BundlePairs
   /** 빈칸 틀 통과 장면 재료(없으면 null) */
   gate: BlankGate | null
+  /** 유형 고유 정답 장면(없으면 null) */
+  typeScene?: TypeScene | null
   /** 장면의 세 색 이름 */
   scene: SceneWords
 }
