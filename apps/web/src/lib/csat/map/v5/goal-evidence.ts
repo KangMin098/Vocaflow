@@ -2,7 +2,7 @@
 // Presentation of existing v5 judgments. No new mastery, score, allocation or diagnosis.
 import { recordsForBasis, statusOf, type LearnerRecord } from './cells'
 import type { GoalReachView } from './compose'
-import { exactCells, parseCell, taskOf, type CellId } from './definition'
+import { exactCells, marginCells, parseCell, taskOf, type CellId } from './definition'
 import type { GoalView } from './load'
 import type { BankView } from './bank-server'
 import { methodsForCell } from './plan'
@@ -29,19 +29,22 @@ export function readingAction(type:string|undefined,fallback:string):string {
   return `${fallback}. 답을 고른 뒤 실제 근거와 대조해요.`
 }
 
-/** 학습자에게 보이는 길 하나 — 목표 등급의 필수 자리(도달 판정 cellsMet 과 같은 집합).
- * 남은 자리 수 · 「먼저」 · 길 위 순서는 모든 화면이 이것만 쓴다(묶음 0 A1 · A2 · A5). 판정값은 그대로 읽기만 한다. */
+/** 학습자에게 보이는 길 하나 = 엔진이 실제로 시키는 채울 목록(여유 판 ∪ 필수 · 08 보정).
+ * 남은 자리 수 · 「먼저」 · 길 위 순서는 모든 화면이 이것만 쓴다. 필수 자리(exact)는 도달 관문 — 길 위 표식과 목적지의 진행(gate)으로만.
+ * 판정값은 그대로 읽기만 한다. 1등급처럼 필수에만 있는 자리가 있어 합집합이다. */
 export function roadOf(view:GoalReachView,goal:GoalView|null){
   const target=goal?.targetGrade??view.gap?.targetGrade??null
   const required=target?exactCells(target,view.basis):[]
-  const stable=required.filter(id=>statusOf(view.map,id).state==='stable')
+  const cells=target?[...new Set([...marginCells(target,view.basis),...required])]:[]
   const order=view.gap?.order.map(g=>g.cell)??[]
   const rank=(id:CellId)=>{const i=order.indexOf(id);return i<0?order.length:i}
-  const missing=required.filter(id=>statusOf(view.map,id).state!=='stable').sort((a,b)=>rank(a)-rank(b)||a.localeCompare(b))
-    .map(id=>{const p=parseCell(id)!;return {id,name:`${taskOf(p.task).name} · 난도 ${p.level}`,status:statusOf(view.map,id)}})
-  // 「먼저」 — 길 위 남은 자리 중 기존 순서의 첫 자리. 자료가 없거나 오답이 드러나지 않은 자리는 될 수 없다
+  const isStable=(id:CellId)=>statusOf(view.map,id).state==='stable'
+  const stable=cells.filter(isStable)
+  const missing=cells.filter(id=>!isStable(id)).sort((a,b)=>rank(a)-rank(b)||a.localeCompare(b))
+    .map(id=>{const p=parseCell(id)!;return {id,name:`${taskOf(p.task).name} · 난도 ${p.level}`,status:statusOf(view.map,id),gate:required.includes(id)}})
+  // 「먼저」 — 엔진 순서의 첫 자리 중 자료가 있고 오답이 드러난 자리
   const firstCell=view.stage==='ready'?missing.find(c=>c.status.n>0&&c.status.correct<c.status.n)?.id??null:null
-  return {required,stable,missing,firstCell}
+  return {cells,required,stable,missing,firstCell,gate:{stable:required.filter(isStable).length,total:required.length}}
 }
 export type GoalRoad=ReturnType<typeof roadOf>
 

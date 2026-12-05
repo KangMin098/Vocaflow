@@ -24,8 +24,10 @@ export function guideSceneDataOf(view: GoalReachView, goal: GoalView | null, ban
     return {
       id: c.id, name: c.name, correct: c.status.correct, n: c.status.n,
       sheets: rows.map((r, i) => ({ label: `${i + 1}차`, date: r.date, marks: r.rows })),
-      book: cb.book && cb.lessons.length
-        ? { label: shortBookLabel(cb.book.title), lessons: cb.lessons.map((x) => ({ unitNo: x.unitNo, lessonNo: x.lessonNo, items: x.items, done: x.done, today: x.lessonId === cb.lesson?.lessonId })) }
+      gate: c.gate,
+      // 교재가 있으면(정확 · 비슷한 · 다 마침) 꼭지 목록이 아직 안 읽혔어도 이름은 보인다 — 다른 화면과 같은 답(08 §6)
+      book: cb.book && cb.kind !== 'none'
+        ? { kind: cb.kind, label: `${cb.kind === 'neighbor' ? '비슷한 교재 · ' : ''}${shortBookLabel(cb.book.title)}`, lessons: cb.lessons.map((x) => ({ unitNo: x.unitNo, lessonNo: x.lessonNo, items: x.items, done: x.done, today: x.lessonId === cb.lesson?.lessonId })) }
         : null,
     }
   })

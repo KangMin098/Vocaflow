@@ -224,7 +224,7 @@ export function GoalReachScreen(props: Props) {
     if (!screenV2) return
     const ctx = parseMapReturn(returnQueryOf(Object.fromEntries(new URLSearchParams(window.location.search))))
     if (ctx.mapOrigin !== 'goal' || !ctx.goalCell) return
-    if (!props.initial.map.cells[ctx.goalCell]) { setNotice('돌아온 약점을 지금 기준에서 찾지 못했어요. 현재 지도를 확인해 주세요.'); return }
+    if (!props.initial.map.cells[ctx.goalCell]) { setNotice('돌아온 자리를 지금 기준에서 찾지 못했어요. 현재 지도를 확인해 주세요.'); return }
     setActiveTab('map'); setRestoredCell(ctx.goalCell); setBookCell(ctx.goalCell); setBookPick(ctx.goalBook)
   }, [screenV2, props.initial.map.cells])
   const reload = useCallback((to?: string) => { const at = screenV2 && (to === 'rec-h' || to === 'goal-h' || to === 'basis-h') ? 'goal-hero' : to; if (at) rememberFocus(at); window.location.reload() }, [screenV2])
@@ -325,7 +325,7 @@ export function GoalReachScreen(props: Props) {
       <header className="mb-6">
         <h1 className="text-2xl font-semibold">{props.screenV2 ? '내 학습지도' : '목표까지'}</h1>
         {props.screenV2 ? (<>
-        <p className="mt-2 text-sm text-[var(--t2)]" data-testid="intro-v2">시험 결과에서 약점을 찾고, 오늘 연습할 꼭지로 이어 가요.</p>
+        <p className="mt-2 text-sm text-[var(--t2)]" data-testid="intro-v2">시험 결과에서 채울 자리를 찾고, 오늘 연습할 꼭지로 이어 가요.</p>
         <details className="text-sm text-[var(--t2)]" data-testid="term-cell-more"><summary className="min-h-[44px] cursor-pointer py-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)]">지도를 읽는 방법</summary><p>{V2_INTRO}</p><p data-testid="term-cell">{V2_GLOSS_LINE}</p></details>
         </>) : (<>
         <p className="mt-2 text-[var(--t2)]">여기서는 문제를 풀지 않아요. 밖에서 푼 수능 · 모의평가 · 학력평가의 응답지(내가 고른 답 45개)를 넣으면 지금 채워진 칸을 보여 주고, 목표 등급에 필요한 칸을 채울 계획을 세워요. 무엇을 할지는 내가 정해요.</p>

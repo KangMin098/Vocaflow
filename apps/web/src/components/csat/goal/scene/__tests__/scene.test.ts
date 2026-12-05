@@ -8,7 +8,7 @@ const data: GuideSceneData = {
   score: 62, grade: 4, targetGrade: 2, firstId: 'R3-D2',
   road: [...Array.from({ length: 11 }, (_, i) => ({ id: `S${i}`, stable: true })), { id: 'R3-D2', stable: false }, { id: 'R2-D2', stable: false }, { id: 'V2-D2', stable: false }],
   missing: [
-    { id: 'R3-D2', name: '중심 의미', correct: 5, n: 8, sheets: [{ label: '1차', date: '2026-10-13', marks: [true, false, false, false] }, { label: '2차', date: '2026-10-20', marks: [true, true, true, true] }], book: { label: '주제 · 요지 2주', lessons: [{ unitNo: 1, lessonNo: 1, items: 2, today: true, done: false }, { unitNo: 1, lessonNo: 2, items: 2, today: false, done: false }] } },
+    { id: 'R3-D2', name: '중심 의미', correct: 5, n: 8, sheets: [{ label: '1차', date: '2026-10-13', marks: [true, false, false, false] }, { label: '2차', date: '2026-10-20', marks: [true, true, true, true] }], book: { kind: 'book', label: '주제 · 요지 2주', lessons: [{ unitNo: 1, lessonNo: 1, items: 2, today: true, done: false }, { unitNo: 1, lessonNo: 2, items: 2, today: false, done: false }] } },
     { id: 'R2-D2', name: '연결 · 흐름', correct: 6, n: 9, sheets: [{ label: '1차', date: '2026-10-13', marks: [true, false, false, false] }, { label: '2차', date: '2026-10-20', marks: [true, true, true, true, true] }], book: null },
     { id: 'V2-D2', name: '문맥 의미', correct: 5, n: 9, sheets: [{ label: '1차', date: '2026-10-13', marks: [true, true, true, true, true] }, { label: '2차', date: '2026-10-20', marks: [false, false, false, false] }], book: null },
   ],

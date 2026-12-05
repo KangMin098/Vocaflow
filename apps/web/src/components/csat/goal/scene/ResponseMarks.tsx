@@ -37,7 +37,7 @@ export function ResponseMarks({ data, layout: l, selected, p }: { data: GuideSce
         const x = isSel ? lerp(0, 12, a) : box.x
         return (
           <g key={c.id}>
-            <text x={x} y={box.y + (isSel ? lerp(18, 30, a) : 18)} fontSize={nameSize} fontWeight={700} fill={INK}>{c.name}</text>
+            <text x={x} y={box.y + (isSel ? lerp(18, 30, a) : 18)} fontSize={nameSize} fontWeight={700} fill={INK}>{c.name}{c.gate ? " ◆" : ""}</text>
             {/* 합계는 줄 끝 — 고르면 큰 숫자에 자리를 내준다 */}
             <text x={box.x + (isSel ? l.contentRight : box.w)} y={box.y + 18} fontSize={17} fontWeight={600} fill={SOFT} textAnchor="end" opacity={isSel ? 1 - a : 1} style={{ fontVariantNumeric: 'tabular-nums' }}>{c.correct}/{c.n}</text>
           </g>

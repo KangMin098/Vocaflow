@@ -4,10 +4,10 @@ import { describe, expect, it } from 'vitest'
 
 import type { GoalReachView } from '@/lib/csat/map/v5/compose'
 import { daysLeft, distanceSays, GoalHeroV2 } from '../GoalHeroV2'
-import { exactCells } from '@/lib/csat/map/v5/definition'
+import { exactCells, marginCells } from '@/lib/csat/map/v5/definition'
 
-/** 남은 자리 = 목표 등급 필수 자리 중 안정 전(roadOf). 빈 지도면 필수 자리 전부 */
-const left = (g: 2 | 3) => exactCells(g, 'kice3').length
+/** 남은 자리 = 길(여유 판 ∪ 필수) 중 안정 전(roadOf). 빈 지도면 길 전부 */
+const left = (g: 2 | 3) => new Set([...marginCells(g, 'kice3'), ...exactCells(g, 'kice3')]).size
 
 const view = (over: Partial<GoalReachView> = {}): GoalReachView => ({
   asOf: '2026-11-22T03:00:00Z', basis: 'kice3', map: { cells: {} }, stage: 'ready', current: { grade: 5, score: 55, takenAt: null, source: 'sheet' },

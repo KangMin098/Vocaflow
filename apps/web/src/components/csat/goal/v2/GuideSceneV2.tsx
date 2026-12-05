@@ -29,7 +29,8 @@ export function sentenceOf(data: GuideSceneData, selected: string | null, stage:
     if (c.sheets.length < 2) return '회차 줄을 아직 잇지 못했어요'
     return q > p ? '최근 회차가 더 채워졌어요' : q < p ? '최근 회차에서 줄이 줄었어요' : '두 회차가 같은 길이예요'
   }
-  return c.book ? '오늘은 이 꼭지 하나만 해요' : '이 자리에 맞는 교재가 아직 없어요'
+  if (!c.book) return '이 자리에 맞는 교재가 아직 없어요'
+  return c.book.kind === 'neighbor' ? '비슷한 교재로 먼저 해요' : c.book.kind === 'done' ? '이 교재의 꼭지를 모두 마쳤어요' : '오늘은 이 꼭지 하나만 해요'
 }
 
 export function GuideSceneV2({ view, goal, bank, sheets, onBook, onSelect }: {
@@ -112,11 +113,12 @@ export function GuideSceneV2({ view, goal, bank, sheets, onBook, onSelect }: {
             <button key={h.id} id={`scene-cell-${h.id}`} type="button" className={s.hit} aria-expanded={isOpen}
               style={{ left: h.box.x, top: h.box.y, width: h.box.w, height: h.box.h }}
               onClick={() => choose(h.id)}>
-              <span className={s.sr}>{c.name} {c.correct}/{c.n}{isOpen ? ' 접기' : ' 응답 보기'}</span>
+              <span className={s.sr}>{c.name}{c.gate ? ' · 도달을 확인할 때 꼭 보는 자리' : ''} {c.correct}/{c.n}{isOpen ? ' 접기' : ' 응답 보기'}</span>
             </button>
           )
         })}
       </div>
+      {data.missing.some((c) => c.gate) && <p className="mt-1 text-sm text-[var(--t2)]" data-testid="scene-gate-legend"><span aria-hidden="true">◆ </span>도달을 확인할 때 꼭 보는 자리예요.</p>}
       {sel && (
         <div className={s.controls}>
           <nav className={s.steps} aria-label="이 자리의 단계">

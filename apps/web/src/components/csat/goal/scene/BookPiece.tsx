@@ -20,6 +20,14 @@ export function BookPiece({ cell, layout: l, p }: { cell: SceneCell; layout: Sce
       </g>
     )
   }
+  if (cell.book.lessons.length === 0) {
+    return (
+      <g opacity={b}>
+        <rect x={box.x} y={y} width={box.w} height={h} rx={6} fill="#fff" stroke={INK} strokeWidth={1.5} />
+        <text x={box.x + box.w / 2} y={y + h / 2 + 5} fontSize={15} fontWeight={700} fill={INK} textAnchor="middle">{cell.book.label}</text>
+      </g>
+    )
+  }
   const lessons = [...cell.book.lessons].sort((p1, p2) => p1.unitNo - p2.unitNo || p1.lessonNo - p2.lessonNo)
   const units = [...new Set(lessons.map((x) => x.unitNo))]
   const uGap = 14

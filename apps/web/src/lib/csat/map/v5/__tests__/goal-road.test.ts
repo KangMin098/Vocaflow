@@ -3,7 +3,7 @@
 import { describe, expect, it } from 'vitest'
 
 import type { GoalReachView } from '../compose'
-import { exactCells, type CellId } from '../definition'
+import { exactCells, marginCells, type CellId } from '../definition'
 import { cellBookOf, roadOf } from '../goal-evidence'
 
 const st = (cell: CellId, n: number, correct: number, state: string) => ({ cell, n, correct, state })
@@ -13,13 +13,28 @@ function viewWith(cells: Record<string, unknown>, order: CellId[]): GoalReachVie
 
 describe('roadOf — 길 하나', () => {
   const req = exactCells(2, 'kice3')
-  it('남은 자리는 필수 자리 중 안정 전 — 여유 자리(gap 에만 있는 자리)는 세지 않는다', () => {
-    const marginOnly = 'R6-D4' as CellId
-    expect(req).not.toContain(marginOnly)
+  it('길 = 엔진의 채울 목록(여유 판 ∪ 필수) — 여유 판에만 있는 자리도 길 위에 있다(08 보정)', () => {
+    const margin = marginCells(2, 'kice3')
+    const marginOnly = margin.find((id) => !req.includes(id))!
+    expect(marginOnly).toBeDefined()
     const v = viewWith({ [req[0]]: st(req[0], 6, 6, 'stable') }, [marginOnly, ...req])
     const r = roadOf(v, null)
-    expect(r.missing.length).toBe(req.length - 1)
-    expect(r.missing.map((c) => c.id)).not.toContain(marginOnly)
+    expect(r.missing.map((c) => c.id)).toContain(marginOnly)
+    expect(r.missing.length).toBe(new Set([...margin, ...req]).size - 1)
+    expect(r.missing.find((c) => c.id === marginOnly)!.gate).toBe(false)
+    expect(r.missing.find((c) => c.id === req[1])!.gate).toBe(true)
+    expect(r.gate).toEqual({ stable: 1, total: req.length })
+  })
+  it('엔진 순서 첫 자리(오답 있음)가 「먼저」 — 여유 판 자리여도', () => {
+    const marginOnly = marginCells(2, 'kice3').find((id) => !req.includes(id))!
+    const v = viewWith({ [marginOnly]: st(marginOnly, 5, 0, 'empty'), [req[0]]: st(req[0], 3, 2, 'shaky') }, [marginOnly, req[0]])
+    expect(roadOf(v, null).firstCell).toBe(marginOnly)
+  })
+  it('1등급 목표 — 필수에만 있는 자리도 길에서 빠지지 않는다', () => {
+    const only = exactCells(1, 'kice3').filter((id) => !marginCells(1, 'kice3').includes(id))
+    const v = { ...viewWith({}, []), gap: { targetGrade: 1, order: [] } } as unknown as GoalReachView
+    const ids = roadOf(v, null).missing.map((c) => c.id)
+    for (const id of only) expect(ids).toContain(id)
   })
   it('「먼저」는 길 위에 있고, 자료 없음 · 오답 없는 자리는 「먼저」가 될 수 없다', () => {
     const [a, b, c] = req

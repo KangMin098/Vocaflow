@@ -12,7 +12,7 @@ import type { FlowData, FlowPoint } from './types'
 export function goalFlowDataOf(view: GoalReachView, goal: GoalView | null, bank: BankView | null, sheets: EvidenceSheet[]): FlowData | null {
   if (view.stage !== 'ready') return null
   const base = goalEvidenceOf(view, goal, bank, sheets)
-  const required = base.required as CellId[]
+  const required = base.road.cells
   const firstId = base.road.firstCell
   const first = firstId ? required.indexOf(firstId) : -1
   if (!required.length || first < 0) return null

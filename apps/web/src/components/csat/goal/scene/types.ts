@@ -14,6 +14,8 @@ export interface SceneLesson { unitNo: number; lessonNo: number; items: number; 
 export interface SceneBook {
   /** 짧은 이름표(예: 주제 · 요지 2주) */
   label: string
+  /** 정확히 맞춘 교재 · 비슷한 교재(이웃 난도) · 다 마침 — cellBookOf 그대로 */
+  kind: 'book' | 'neighbor' | 'done'
   lessons: SceneLesson[]
 }
 
@@ -24,6 +26,8 @@ export interface SceneCell {
   n: number
   sheets: SceneSheet[]
   book: SceneBook | null
+  /** 도달을 확인할 때 꼭 보는 자리(필수) — 길 위 표식 */
+  gate?: boolean
 }
 
 export interface GuideSceneData {
