@@ -69,8 +69,29 @@ describe('해설 자르기 — 글자를 바꾸지 않는다', () => {
     expect(splitExplanation('정답 ④. 오답: 나머지는 지문과 다르다.')).toBeNull()
     expect(splitExplanation(null)).toBeNull()
   })
-  it('같은 번호를 두 조각이 다루면 null', () => {
-    expect(splitExplanation('정답 ④. 오답: ①은 틀린다. ①은 또 틀린다.')).toBeNull()
+  it('같은 번호가 이어진 두 조각이면 하나로 · 떨어져 있으면 null', () => {
+    expect(splitExplanation('정답 ④. 오답: ①은 틀린다. ①은 또 틀린다.')!.choices[1]).toBe('①은 틀린다. ①은 또 틀린다.')
+    expect(splitExplanation('정답 ④. 오답: ①은 틀린다. ②는 아니다. ①은 또 틀린다.')).toBeNull()
+  })
+  it('표지 없이 문장 머리의 번호로 — 「①이 정답이다. ②는 … ③은 …」', () => {
+    const t = '"A"이므로 ①이 정답이다. ②는 "B"라 해 맞지 않고, ③은 좁다. 이것도 ③ 이야기다. ④는 글에 없으며, ⑤는 반대다.'
+    const sp = splitExplanation(t)!
+    expect(sp.pieces.join('')).toBe(t)
+    expect(sp.answer).toBe('"A"이므로 ①이 정답이다.')
+    expect(sp.choices[1]).toBeUndefined()
+    expect(sp.choices[2]).toBe('②는 "B"라 해 맞지 않고, ③은 좁다. 이것도 ③ 이야기다.')
+    expect(sp.choices[3]).toBe(sp.choices[2])
+    expect(sp.choices[4]).toBe('④는 글에 없으며, ⑤는 반대다.')
+    expect(sp.choices[5]).toBe(sp.choices[4])
+  })
+  it('정답 번호로 시작하는 문장은 정답 까닭 쪽 · 「2번」 도 번호', () => {
+    const sp = splitExplanation('정답은 ③번이다. ③은 글과 맞다. 2번은 순서가 끊긴다.')!
+    expect(sp.answer).toBe('정답은 ③번이다. ③은 글과 맞다.')
+    expect(sp.choices[2]).toBe('2번은 순서가 끊긴다.')
+  })
+  it('정답 번호를 해설에서 못 읽으면 자르지 않는다 · 문장 가운데 번호는 경계가 아니다', () => {
+    expect(splitExplanation('① 이 문장은 틀렸다. ② 는 맞다.')).toBeNull()
+    expect(splitExplanation('그래서 ①이 정답이고 ②와 다르다.')).toBeNull()
   })
   it('문장 안의 번호(「③과 달리」)는 조각을 나누지 않는다', () => {
     const t = '정답 ④. 오답: ①은 ③과 달리 범위가 넓다. ②는 반대다.'

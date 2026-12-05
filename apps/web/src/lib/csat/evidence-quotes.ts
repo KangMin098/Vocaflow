@@ -22,10 +22,102 @@ export interface SplitExplanation {
 
 const MARKER = /오답\s*[:：]\s*|오답(?=\s*[①②③④⑤])\s*/
 
+const numOf = (c: string) => CIRCLED.indexOf(c as (typeof CIRCLED)[number]) + 1
+
+/** 번호 묶음 글자(「②·③」 「①~③」 「2번」) → 번호들 */
+function numsOf(group: string): number[] {
+  const out: number[] = []
+  const range = /^([①②③④⑤])\s*[~∼]\s*([①②③④⑤])$/.exec(group.trim())
+  if (range) { for (let n = numOf(range[1]!); n <= numOf(range[2]!); n++) out.push(n); return out }
+  for (const x of group.matchAll(/[①②③④⑤]|[1-5](?=\s*번)/g)) {
+    const n = /[1-5]/.test(x[0]) ? Number(x[0]) : numOf(x[0])
+    if (!out.includes(n)) out.push(n)
+  }
+  return out
+}
+
+/** 문장 머리의 선지 번호 — 「②는」 「②·③은」 「①~③은」 「④ 'stronger'는」 「2번」. 뒤가 글자 · 조사 · 빈칸 · 쉼표여야 한다 */
+const LEAD = /^(?:(?:가장\s*(?:매력적인|헷갈리는|그럴듯한)\s*)?(?:오답\s*(?:인\s*)?)?)(?:[①②③④⑤](?:\s*(?:[·,、~∼]|와|과|및)\s*[①②③④⑤])*(?:\s*번)?|[1-5]\s*번)(?=[은는도의이가과와,\s]|$)/
+
+/** 해설 글 안에서 정답 번호를 읽는다 — 「정답 ③」 「정답은 ⑤번」 「③이 정답」 꼴만. 둘 이상이 다르게 읽히면 null */
+export function answerNumberOf(text: string): number | null {
+  const found = new Set<number>()
+  for (const m of text.matchAll(/정답\s*(?:은|는)?\s*[:：]?\s*([①②③④⑤]|[1-5](?=\s*번))/g)) found.add(/[1-5]/.test(m[1]!) ? Number(m[1]) : numOf(m[1]!))
+  // 「③이 정답」 · 「③이 제목으로 알맞다」 · 「⑤가 요지로 적절하다」 · 「②가 가장 알맞다」 (「가장 매력적인 오답」 은 아니다)
+  for (const m of text.matchAll(/([①②③④⑤]|[1-5](?=\s*번))\s*(?:번)?\s*(?:이|가)\s*(?:정답|(?:글의\s*)?(?:제목|주제|요지|주장|목적|심경|의미|뜻)(?:으로|로)?\s*(?:가장\s*)?(?:알맞|적절)|(?:가장\s*)?(?:알맞|적절))/g)) found.add(/[1-5]/.test(m[1]!) ? Number(m[1]) : numOf(m[1]!))
+  // 「③이 주제다」 · 「⑤가 요지이다」 · 「① 이 주장이다」 (문장 끝 — 「…라면」 처럼 이어지는 것은 아니다)
+  for (const m of text.matchAll(/([①②③④⑤])\s*(?:이|가)\s*(?:글의\s*)?(?:제목|주제|요지|주장|목적|심경)(?:이)?다(?=[.\s]|$)/g)) found.add(numOf(m[1]!))
+  // 「따라서 ③.」
+  for (const m of text.matchAll(/따라서\s*([①②③④⑤])\s*[.。]/g)) found.add(numOf(m[1]!))
+  return found.size === 1 ? [...found][0]! : null
+}
+
+/** 조각 안에서 쉼표 · 가운뎃점 뒤에 이어지는 번호(「…없고, ③은」) — 같은 조각이 그 번호도 다룬다 */
+function innerNumsOf(piece: string): number[] {
+  const out: number[] = []
+  for (const m of piece.matchAll(/[,·、]\s*([①②③④⑤])(?=\s*(?:번\s*)?[은는도의이가과와,\s'"‘“])/g)) {
+    const n = numOf(m[1]!)
+    if (!out.includes(n)) out.push(n)
+  }
+  return out
+}
+
+/** 조각 목록(첫 조각 = 정답 까닭) → 번호별 조각. 같은 번호가 떨어진 조각에 나오면 null, 붙어 있으면 이어 붙인다 */
+function choicesOf(text: string, starts: number[], nums: number[][]): Record<number, string> | null {
+  const at = new Map<number, number[]>()
+  nums.forEach((ns, i) => { for (const n of ns) at.set(n, [...(at.get(n) ?? []), i]) })
+  const choices: Record<number, string> = {}
+  for (const [n, idx] of at) {
+    for (let k = 1; k < idx.length; k++) if (idx[k] !== idx[k - 1]! + 1) return null
+    const s = starts[idx[0]!]!, e = idx[idx.length - 1]! + 1 < starts.length ? starts[idx[idx.length - 1]! + 1]! : text.length
+    choices[n] = text.slice(s, e).trim()
+  }
+  return choices
+}
+
+/** 문장 시작 자리(0 과 . ? ! 다음 빈칸 뒤) */
+function sentenceStarts(text: string): number[] {
+  const out = [0]
+  for (const m of text.matchAll(/[.?!。]["”'’)]*\s+/g)) {
+    const at = m.index! + m[0].length
+    if (at < text.length) out.push(at)
+  }
+  return out
+}
+
+/** 표지 없는 해설 — 문장 머리의 선지 번호로 자른다(「…①이 정답이다. ②는 … ③은 …」) */
+function splitBySentence(text: string): SplitExplanation | null {
+  const answerN = answerNumberOf(text)
+  const starts: number[] = []
+  const nums: number[][] = []
+  for (const s of sentenceStarts(text)) {
+    const m = LEAD.exec(text.slice(s))
+    if (!m) continue
+    const lead = numsOf(m[0])
+    if (lead.length === 0) continue
+    if (answerN === null) return null // 정답 번호를 못 읽으면 선지 조각을 정할 수 없다 — 자르지 않는다
+    if (lead.length === 1 && lead[0] === answerN) {
+      if (starts.length) return null // 선지 조각 뒤의 정답 문장 — 정답 까닭 쪽에 붙일 수 없다
+      continue // 정답 번호로 시작하는 문장은 정답 까닭 쪽
+    }
+    starts.push(s)
+    nums.push(lead)
+  }
+  if (starts.length === 0) return null
+  const answer = text.slice(0, starts[0])
+  if (!answer.trim()) return null
+  const pieces = starts.map((s, i) => text.slice(s, i + 1 < starts.length ? starts[i + 1] : text.length))
+  const all = nums.map((ns, i) => [...new Set([...ns, ...innerNumsOf(pieces[i]!)])].filter((n) => n !== answerN))
+  const choices = choicesOf(text, starts, all)
+  if (!choices || Object.keys(choices).length === 0) return null
+  return { answer: answer.trim(), marker: '', choices, pieces: [answer, ...pieces] }
+}
+
 export function splitExplanation(text: string | null | undefined): SplitExplanation | null {
   if (!text) return null
   const mm = MARKER.exec(text)
-  if (!mm || mm.index === 0) return null
+  if (!mm) return splitBySentence(text)
+  if (mm.index === 0) return null
   const answer = text.slice(0, mm.index)
   if (!answer.trim()) return null
   const restAt = mm.index + mm[0].length
@@ -39,17 +131,11 @@ export function splitExplanation(text: string | null | undefined): SplitExplanat
     if (before === '' || /[.。!?;,·)]$/.test(before)) groups.push({ at: m.index, nums: [...m[0].matchAll(/[①②③④⑤]/g)].map((x) => CIRCLED.indexOf(x[0] as (typeof CIRCLED)[number]) + 1) })
   }
   if (groups.length === 0 || groups[0]!.at !== 0) return null
-  const choices: Record<number, string> = {}
   const pieces: string[] = [answer, mm[0]]
-  for (let i = 0; i < groups.length; i++) {
-    const g = groups[i]!
-    const piece = rest.slice(g.at, i + 1 < groups.length ? groups[i + 1]!.at : rest.length)
-    pieces.push(piece)
-    for (const n of g.nums) {
-      if (choices[n] !== undefined) return null // 같은 번호를 두 조각이 다루면 어느 쪽이 그 선지의 까닭인지 정할 수 없다
-      choices[n] = piece.trim()
-    }
-  }
+  for (let i = 0; i < groups.length; i++) pieces.push(rest.slice(groups[i]!.at, i + 1 < groups.length ? groups[i + 1]!.at : rest.length))
+  // 같은 번호가 붙은 조각에 이어 나오면 하나로 · 떨어져 나오면 어느 쪽이 그 선지의 까닭인지 정할 수 없다(null)
+  const choices = choicesOf(rest, groups.map((g) => g.at), groups.map((g) => g.nums))
+  if (!choices) return null
   return { answer: answer.trim(), marker: mm[0], choices, pieces }
 }
 
