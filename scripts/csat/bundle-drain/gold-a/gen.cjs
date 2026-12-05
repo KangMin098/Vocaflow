@@ -125,12 +125,12 @@ items['2026#24'] = {
   lecture: {
     spec: 'v2.2',
     open: frag(
-      cue('intro', 'head', ['여러분, 이 글은 문화 축제가 돈이 된다는 말로 시작해요.', '정치인도 정책 담당자도 반긴다고 하죠.', '그런데 셋째 문장이 However 로 방향을 틀어요.']),
-      cue('intro', 'ability', ['상업화하면 무엇을 잃을 수 있다고 할까요?', '그리고 넷째 문장은 둘을 어떻게 다루라고 할까요?', '제목은 그 결론을 줄인 말이어야 해요.']),
+      cue('intro', 'head', ['여러분, 이 글은 문화 축제가 돈이 된다는 말로 시작해요.', '정치인도 정책 담당자도 반긴다고 하죠.', '그런데 However 가 나오며 방향이 틀어져요.']),
+      cue('intro', 'ability', ['상업화하면 무엇을 잃을 수 있다고 할까요?', '그리고 필자는 이익과 그 위험을 어떻게 다루라고 할까요?', '제목은 그 결론을 줄인 말이어야 해요.']),
     ),
     transform: frag(
-      cue('evidence', 'sentence:2', ['셋째 문장이 한쪽을 세워요.', en('losing its original ‘message’'), '원래 전하던 뜻을 잃을 수 있다는 거죠.'], 700),
-      cue('evidence', 'sentence:4', ['넷째 문장이 저울을 꺼내요.', en('balance against potential financial gain'), '그 위험을 돈이 되는 이익과 맞대어 따져야 한대요.']),
+      cue('evidence', 'sentence:2', ['However 뒤 문장이 한쪽을 세워요.', en('losing its original ‘message’'), '원래 전하던 뜻을 잃을 수 있다는 거죠.'], 700),
+      cue('evidence', 'sentence:4', ['바로 다음 문장이 저울을 꺼내요.', en('balance against potential financial gain'), '그 위험을 돈이 되는 이익과 맞대어 따져야 한대요.']),
       cue('evidence', 'answer', ['돈은 이익 쪽, 영혼은 원래 뜻 쪽이에요.', '물음 꼴 제목을 풀면, 둘 중 무엇을 지킬지 묻는 말이 돼요.', '글의 결론과 같은 저울이죠.', T.TITLE], 900),
     ),
     lures: {
@@ -150,14 +150,14 @@ items['2026#24'] = {
       },
       4: {
         long: frag(
-          cue('trap', 'sentence:5', ['여섯째 문장에 새 문화가 나와서 끌렸을 거예요.', '그런데 그 문장의 순서를 따라가 보세요.', '사회 변화가 새 문화를 낳고, 새 문화가 새 체험을 낳아요.']),
+          cue('trap', 'sentence:5', ['새 문화라는 말이 지문에 나와서 끌렸을 거예요.', '그런데 그 문장의 순서를 따라가 보세요.', '사회 변화가 새 문화를 낳고, 새 문화가 새 체험을 낳아요.']),
           cue('eliminate', 'reject:4', ['선지는 새 문화가 컬처테인먼트의 열매라고 해요.', '낳는 쪽과 나오는 쪽이 바뀌었죠.', '원인과 결과를 맞바꾼 인과 역전이에요.'], 400),
         ),
         short: frag(cue('eliminate', 'reject:4', ['새 문화가 새 체험을 낳아요.', '거꾸로 이은 인과 역전이에요.'], 400)),
       },
       5: {
         long: frag(
-          cue('trap', 'sentence:4', ['균형이라는 말이 넷째 문장에 있죠.', '오락 산업도 마지막 문장에 나와요.', '낱말 둘이 다 보여서 골랐을 거예요.']),
+          cue('trap', 'sentence:4', ['균형이라는 말이 저울 문장에 있죠.', '오락 산업도 마지막 문장에 나와요.', '낱말 둘이 다 보여서 골랐을 거예요.']),
           cue('eliminate', 'reject:5', ['그런데 지문의 균형은 투자를 고르게 나누는 게 아니에요.', '원래 뜻과 돈이 되는 이익 사이의 균형이죠.', '같은 낱말로 다른 것을 말한 어휘 함정이에요.'], 400),
         ),
         short: frag(cue('eliminate', 'reject:5', ['균형이라는 낱말만 같아요.', '투자 이야기로 바꾼 어휘 함정이에요.'], 400)),
@@ -202,7 +202,7 @@ items['2026#41'] = {
     ),
     transform: frag(
       cue('evidence', 'sentence:0', ['첫 문장이 빈자리를 세워요.', en('do not provide an uninterrupted flow'), '실제 옷은 끊김 없이 남아 있지 않다는 거죠.'], 700),
-      cue('evidence', 'sentence:6', ['여섯째 문장이 그 자리를 메워요.', '그리고, 찍고, 인쇄한 자료가 많다고 하죠.', en('caught in movement'), '움직이는 몸 위의 옷이 거기 담겨 있어요.']),
+      cue('evidence', 'sentence:6', ['Fortunately 로 시작하는 문장이 그 자리를 메워요.', '그리고, 찍고, 인쇄한 자료가 많다고 하죠.', en('caught in movement'), '움직이는 몸 위의 옷이 거기 담겨 있어요.']),
       cue('evidence', 'answer', ['빈자리는 옷 역사의 끊긴 증거, 메우는 것은 시각 자료예요.', '두 축을 다 담은 제목이 하나 남아요.', T.TITLE], 900),
     ),
     lures: {
@@ -229,7 +229,7 @@ items['2026#41'] = {
       },
       5: {
         long: frag(
-          cue('trap', 'sentence:7', ['일곱째 문장에 삽화 같은 예가 나와요.', '보는 것이 믿는 것이라는 말도 시각 자료와 닮았죠.', '그런데 무엇을 위한 삽화인지 보세요.']),
+          cue('trap', 'sentence:7', [en('illustrative examples'), '삽화 같은 예가 이렇게 나와요.', '보는 것이 믿는 것이라는 말도 시각 자료와 닮았죠.', '그런데 무엇을 위한 삽화인지 보세요.']),
           cue('eliminate', 'reject:5', ['지문의 그림은 옷을 어떻게 입었는지 보여 주는 증거예요.', '선지는 그걸 옷 디자인에 쓰는 삽화로 바꿨어요.', '같은 낱말로 다른 것을 말한 어휘 함정이에요.'], 400),
         ),
         short: frag(cue('eliminate', 'reject:5', ['그림은 디자인이 아니라 역사의 증거예요.', '어휘 함정이에요.'], 400)),
@@ -273,7 +273,7 @@ items['2026#19'] = {
     ),
     transform: frag(
       cue('evidence', 'sentence:4', ['앞쪽 감정 표현부터 모아요.', en('Uncertain'), '그리고', en('unsure about which way to go'), '어디로 갈지 몰라 헤매는 마음이에요.'], 700),
-      cue('evidence', 'sentence:6', ['여섯째 문장에서 사건이 바뀌어요.', '낯익은 풍경, 어릴 때 아버지와 그린 꽃 벽이 보이죠.']),
+      cue('evidence', 'sentence:6', ['Suddenly 에서 사건이 바뀌어요.', '낯익은 풍경, 어릴 때 아버지와 그린 꽃 벽이 보이죠.']),
       cue('evidence', 'sentence:10', ['뒤쪽 반응을 보세요.', en('smiled brightly'), '고개를 끄덕이고 밝게 웃어요. 마침내 집을 찾았다고 하죠.', '헤매던 마음에서 기쁜 마음으로 가는 짝이 남아요.', T['R-MOOD']], 900),
     ),
     lures: {
@@ -538,7 +538,7 @@ items['2017#42'] = {
       },
       2: {
         long: frag(
-          cue('trap', 'sentence:5', ['마음속 시계라는 말이 (A) 자리에 그럴듯하죠.', '시계가 마음 안쪽에 있으니까요.', '그런데 (B)를 보세요. 느리다고 해요.', '(A)만 보고 멈추면 여기서 걸려요.']),
+          cue('trap', 'sentence:12', ['마음속 시계라는 말이 (A) 자리에 그럴듯하죠.', '시계가 마음 안쪽에 있으니까요.', '그런데 (B)를 보세요. 느리다고 해요.', '(A)만 보고 멈추면 여기서 걸려요.']),
           cue('eliminate', 'reject:2', ['첫 타자는 오 초 간격을 사 초로 느껴요.', '간격이 짧아졌으니 빠른 거죠.', '한 칸만 그럴듯한 부분 사실이에요.'], 400),
         ),
         short: frag(cue('eliminate', 'reject:2', ['사 초 간격은 빠른 거예요.', '(B)가 틀린 부분 사실이에요.'], 400)),
@@ -562,12 +562,6 @@ items['2017#42'] = {
 }
 
 // ── 길이 보강: 근거→정답 정리 · 오답 되짚기(lureHow · lureSpots 에서) · 짧은 판 되돌아가기 ──
-const ORD = ['첫째', '둘째', '셋째', '넷째', '다섯째', '여섯째', '일곱째', '여덟째', '아홉째', '열째', '열한째', '열두째', '열셋째', '열넷째']
-const polite = (s) =>
-  s
-    .split(/\.\s*/)
-    .filter(Boolean)
-    .map((x) => x.replace(/었다$/, '었어요').replace(/았다$/, '았어요').replace(/였다$/, '였어요').replace(/했다$/, '했어요').replace(/뿐이다$/, '뿐이에요').replace(/운다$/, '워요').replace(/한다$/, '해요').replace(/([가-힣])다$/, (m, c) => ((c.charCodeAt(0) - 0xac00) % 28 === 20 ? c + '어요' : m)) + '.')
 const MORE = {
   '2026#23': ['선지 다섯을 대상, 관점, 범위로 하나씩 대 보세요.', '셋이 다 맞는 건 하나뿐이에요.'],
   '2026#24': ['이익만 말한 제목도, 위험만 말한 제목도 이 결론을 다 담지 못해요.', '둘을 마주 세운 제목만 남아요.'],
@@ -577,17 +571,9 @@ const MORE = {
   '2015#34': ['(A)는 일반 진술 뒤의 사례예요.', '(B)는 다른 매체로 넘어가며 더하는 정보예요.'],
   '2017#42': ['(A)만 맞는 쌍도, (B)만 맞는 쌍도 있어요.', '두 칸을 다 대 봐야 하나가 남아요.'],
 }
-const OPEN_MORE = ['먼저 혼자 판단해 보고, 그다음 함께 확인해요.']
 for (const [id, it] of Object.entries(items)) {
   const tr = it.lecture.transform.cues
   tr.splice(tr.length - 1, 0, cue('evidence', 'map', MORE[id], 600))
-  if (['2026#24', '2026#19', '2015#34', '2017#42'].includes(id)) it.lecture.open.cues.push(cue('intro', 'ability', OPEN_MORE, 500))
-  for (const [n, l] of Object.entries(it.lecture.lures)) {
-    const spot = (it.note.lureSpots[n] ?? [])[0]
-    const where = spot != null ? `${ORD[spot]} 문장` : '근거 문장'
-    l.long.cues.push(cue('eliminate', `reject:${n}`, ['정리해 볼게요.', ...polite(it.note.lureHow[n]), '근거 문장과 끝까지 같은 말인지 한 번 더 맞대 보세요.'], 400))
-    l.short.cues[0].s.push(`${where}으로 돌아가 근거와 다시 맞대 보세요.`, '답은 근거와 끝까지 같은 쪽이에요.')
-  }
 }
 
 const out = { exam: 'gold-a', spec: 'item-v1', items: {} }

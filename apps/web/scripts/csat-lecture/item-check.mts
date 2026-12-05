@@ -64,9 +64,18 @@ const CORE_TRAPS = ['어휘 함정', '반대 진술', '무관', '부분 사실',
 const ATLAS = JSON.parse(fs.readFileSync(path.resolve('src/lib/csat/trap-atlas.json'), 'utf8')) as { traps: { key: string; by_type?: Record<string, number> }[] }
 const BELITTLE = [/이걸\s*틀려/, /이것도\s*몰라/, /쉬운\s*문제/, /당연히\s*맞혀야/, /틀리면\s*안\s*돼/]
 const BANNED = [/나가요|나가는\s*거|나가지|나가$/, /김지영/, /영어는\s*V/, /V\s*김/, /무조건/, /\d+\s*%/, /퍼센트/, /프로\s*(?:나와|맞)/, /얘들아/]
-/** SPEC_V2 v2.2 길이(쉼 포함 초) — 대조 조각 없음 */
-const RANGE: Record<string, [number, number]> = { open: [30, 45], transform: [50, 75], 'lure-long': [40, 60], 'lure-short': [12, 20] }
+/** 단독 문항 길이(쉼 포함 초) — 대조 조각 없음. 하한은 금표본 심사(2026-12-05) 뒤 낮춤: 채우기 문장을 빼면 오답 긴 판 25~32초 · 짧은 판 6~10초가 실제 내용 길이였다(SCENE_DATA_SPEC §4) */
+const RANGE: Record<string, [number, number]> = { open: [25, 45], transform: [50, 75], 'lure-long': [24, 60], 'lure-short': [5, 20] }
 const SENT_MAX = 45
+/** 강의 서수 금지 — 화면이 sentence:k 강조로 위치를 보이므로 「넷째 문장」은 쓸모없고 틀리기 쉽다(금표본 심사 2026-12-05: 탈락 4건 중 3건) */
+const ORDINAL = [
+  /(?:첫|둘|두|셋|세|넷|네|다섯|여섯|일곱|여덟|아홉|열|열한|열두|열셋|열세|열넷|열네|열다섯|스물)\s*(?:번)?\s*째\s*(?:문장|줄|단락|문단)/,
+  /\d+\s*번\s*째\s*(?:문장|줄|단락|문단)/,
+  /(?:문장|단락|문단)\s*\d+\s*번/,
+]
+/** 회차 파일 안에서 같은 문장(공백 · 문장부호 제외 15자 이상)이 이 횟수 이상이면 틀 문장 */
+const REPEAT_MAX = 3
+const repeatKey = (s: string) => s.replace(/[\s.,?!·…'"“”‘’「」()]/g, '')
 const KO_NUM = ['', '일', '이', '삼', '사', '오']
 
 const words = (s: string) => s.toLowerCase().replace(/[^a-z0-9' ]/g, ' ').split(/\s+/).filter(Boolean)
@@ -141,6 +150,17 @@ function trapIssues(ko: string, label: string | undefined, typeId: string): stri
   return out
 }
 
+// 회차 파일 전체의 강의 문장 수 — 틀 문장(여러 문항에 똑같이 되풀이) 검사용. --id 로 좁혀도 파일 전체를 센다.
+const repeatCount = new Map<string, number>()
+for (const it of Object.values(file.items)) {
+  if (!it.lecture) continue
+  const frags = [it.lecture.open, it.lecture.transform, ...Object.values(it.lecture.lures).flatMap((l) => [l.long, l.short])]
+  for (const s of frags.flatMap(sentencesOf)) {
+    const k = repeatKey(s)
+    if ([...k].length >= 15) repeatCount.set(k, (repeatCount.get(k) ?? 0) + 1)
+  }
+}
+
 const report: Record<string, string[]> = {}
 for (const [id, it] of Object.entries(file.items)) {
   if (ONLY && id !== ONLY) continue
@@ -184,7 +204,10 @@ for (const [id, it] of Object.entries(file.items)) {
   for (const q of it.case_line?.quotes ?? []) quotes.push(q)
   for (const q of quotes) {
     if (words(q).length > 6) p.push(`인용 ${words(q).length}낱말 — 6 이하`)
-    if (!passageNorm.includes(normEn(q))) p.push(`인용이 지문에 없다(${words(q).length}낱말)`)
+    // 말줄임(… · ...)으로 이은 인용은 조각마다 본다. 선지 문구(빈칸 · 요약 · 어법 · 함축의 선지 말)를 부르는 인용은 선지에 있으면 된다
+    const choiceNorm = normEn(choiceTexts(src.choices).join(' '))
+    const parts = q.split(/…|\.\.\./).map((s) => s.trim()).filter((s) => words(s).length)
+    if (parts.some((s) => !passageNorm.includes(normEn(s)) && !choiceNorm.includes(normEn(s)))) p.push(`인용이 지문 · 선지에 없다(${words(q).length}낱말)`)
   }
 
   // 4 지문 8낱말 연속 일치 0
@@ -220,7 +243,7 @@ for (const [id, it] of Object.entries(file.items)) {
     // 6b 판단 전 누설 — 여는 말에 정답 번호 · 정답 선지 문구
     const open = stringsOf(it.lecture.open).join(' ')
     if (ans != null) {
-      if (new RegExp(`${ans}\\s*번|${KO_NUM[ans]}\\s*번|[①②③④⑤]`).test(open)) p.push('여는 말이 선지 번호를 말한다(판단 전 누설)')
+      if (new RegExp(`${ans}\\s*번|(?<![가-힣])${KO_NUM[ans]}\\s+번|[①②③④⑤]`).test(open)) p.push('여는 말이 선지 번호를 말한다(판단 전 누설)')
       const at = choiceTexts(src.choices)[ans - 1]
       if (at && sharesRun(open, at)) p.push('여는 말이 정답 선지와 6자 이상 겹친다(판단 전 누설)')
     }
@@ -247,7 +270,17 @@ for (const [id, it] of Object.entries(file.items)) {
       for (const s of sentencesOf(f)) if (/[가-힣]/.test(s) && syllables(s) > SENT_MAX) p.push(`${label} 한 문장 ${syllables(s)}음절 — ${SENT_MAX} 초과`)
       const all = stringsOf(f).join(' ')
       for (const re of [...BELITTLE, ...BANNED]) if (re.test(all)) p.push(`${label} 금지 낱말(${re.source})`)
+      for (const re of ORDINAL) {
+        const m = all.match(re)
+        if (m) p.push(`${label} 서수로 위치를 말한다(「${m[0]}」) — 인용이나 내용으로 가리킨다`)
+      }
+      for (const s of sentencesOf(f)) {
+        const n = repeatCount.get(repeatKey(s)) ?? 0
+        if (n >= REPEAT_MAX) p.push(`${label} 틀 문장 — 회차 파일에 ${n}번(「${s.slice(0, 20)}…」)`)
+      }
     }
+    // case_line · lureHow 도 서수 금지
+    for (const s of [it.case_line?.cue ?? '', ...Object.values(it.note.lureHow ?? {})]) for (const re of ORDINAL) if (re.test(s)) p.push('case_line · lureHow 가 서수로 위치를 말한다')
     if (!stringsOf(it.lecture.open).join(' ').includes('여러분')) p.push('여는 말에 「여러분」 없음(WRITER)')
   }
   report[id] = p

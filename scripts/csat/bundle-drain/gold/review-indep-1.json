@@ -1,0 +1,155 @@
+{
+  "2026#23": {
+    "fact_errors": [],
+    "evidence_ok": true,
+    "content": 72,
+    "delivery": 14,
+    "padding": [
+      "lures.*.long 셋째 조각: '정리해 볼게요.' + lureHow 원문 되풀이 + '근거 문장과 끝까지 같은 말인지 한 번 더 맞대 보세요.' (오답 4개 모두 같은 틀)",
+      "lures.*.short 끝 두 줄: '…문장으로 돌아가 근거와 다시 맞대 보세요.' · '답은 근거와 끝까지 같은 쪽이에요.' (상투 반복)"
+    ],
+    "verdict": "pass",
+    "notes": "근거 k7(speed is worthless without frequency)이 정답 ③을 정확히 받친다. 서수 지목(여섯째=k5, 여덟째=k7, 첫째=k0) 모두 일치. 여는 말은 '흔한 운전자의 실수'까지 미리 말하지만 정답 선지 문구·번호는 없다. 누설 없음."
+  },
+  "2026#24": {
+    "fact_errors": [
+      "open 둘째 조각 '넷째 문장은 둘을 어떻게 다루라고 할까요?' — balance 문장은 다섯째 문장(k4). 넷째(k3)는 'smaller non-commercial independent events' 문장",
+      "transform 둘째 조각 '넷째 문장이 저울을 꺼내요' — 같은 오류(t=sentence:4 는 다섯째). lure 5 long '균형이라는 말이 넷째 문장에 있죠'도 같은 오류이며 같은 오답 short 의 '다섯째 문장'과 서로 어긋남"
+    ],
+    "evidence_ok": true,
+    "content": 60,
+    "delivery": 14,
+    "padding": [
+      "open 셋째 조각 '먼저 혼자 판단해 보고, 그다음 함께 확인해요.' — 길이 채움",
+      "lures.*.long 셋째 조각의 lureHow 되풀이 + 상투 맺음, lures.*.short 끝 두 줄 상투 반복"
+    ],
+    "verdict": "fail",
+    "notes": "근거 k4(balance against potential financial gain)와 support k2(losing its original message)는 정답 ② Cash or Soul? 을 잘 받친다. 그러나 근거 문장 위치를 '넷째 문장'이라고 거듭 잘못 짚어 학습자를 엉뚱한 문장으로 보낸다. 누설 없음."
+  },
+  "2026#41": {
+    "fact_errors": [
+      "transform 둘째 조각 '여섯째 문장이 그 자리를 메워요' — Fortunately … caught in movement 문장은 일곱째(k6). 여섯째(k5)는 lifeless 문장",
+      "lure 5 long '일곱째 문장에 삽화 같은 예가 나와요' — illustrative examples 는 여덟째(k7). 같은 오답 short 의 '여덟째 문장'과 어긋남"
+    ],
+    "evidence_ok": true,
+    "content": 62,
+    "delivery": 14,
+    "padding": [
+      "lures.*.long 셋째 조각의 lureHow 되풀이 + 상투 맺음, lures.*.short 끝 두 줄 상투 반복"
+    ],
+    "verdict": "fail",
+    "notes": "근거 k6 + support k0(do not provide an uninterrupted flow)이 정답 ②(Visual Sources: Filling in the Gaps)의 두 축을 정확히 받친다. 다른 오답 서수(셋째=k2, 여섯째=k5)는 맞다. 핵심 근거 문장 서수가 틀려 탈락. 누설 없음."
+  },
+  "2026#19": {
+    "fact_errors": [],
+    "evidence_ok": true,
+    "content": 68,
+    "delivery": 14,
+    "padding": [
+      "open 셋째 조각 '먼저 혼자 판단해 보고, 그다음 함께 확인해요.' — 길이 채움",
+      "lures.*.long 셋째 조각의 lureHow 되풀이 + 상투 맺음, lures.*.short 끝 두 줄 상투 반복"
+    ],
+    "verdict": "pass",
+    "notes": "근거 k10·k11(smiled brightly · At last … found)이 pleased, support k4·k5(Uncertain · unsure)가 confused 를 받쳐 정답 ①과 맞다. 서수 기준이 섞여 있다: transform '여섯째 문장에서 사건이 바뀌어요'는 원문 문장 기준(첫 인용+Sophie asked herself 를 한 문장으로 셈)으로는 맞지만 k 기준(k5)으로는 틀리고, lure short 의 '다섯째(k4)'·'열한째(k10)'는 k 기준이다. 한 문항 안에서 기준을 통일하라. case_line evidence[4]는 note.evidence 밖(앞 감정 근거)이지만 support 안이라 허용 범위. 누설 없음."
+  },
+  "2026#42": {
+    "fact_errors": [],
+    "evidence_ok": true,
+    "content": 76,
+    "delivery": 16,
+    "padding": [],
+    "verdict": "pass",
+    "notes": "근거 k8(Without … unlikely … awkward imitations)과 support k7이 (e)→likely 를 정확히 받친다. 서수(다섯·여섯·일곱·여덟·아홉 번째) 모두 맞다. 오답마다 '다음에 …' 전이 조각이 실질 내용이라 되풀이가 아니다. transform 의 '그럼 전시는 어떻게 돼야 해?'만 반말 의문으로 화법이 튀어 감점. 판단 전 pause 질문도 정답을 흘리지 않는다."
+  },
+  "2026#44": {
+    "fact_errors": [],
+    "evidence_ok": true,
+    "content": 74,
+    "delivery": 17,
+    "padding": [],
+    "verdict": "pass",
+    "notes": "accept_evidence k23·k24(The librarian handed her … / Mia thanked (c) her)가 (c)=사서를 받친다. 나머지 넷이 Mia 라는 설명도 지문과 맞다. 여는 말 '여자가 셋 … 한 사람은 밖에서 만난 사람'은 선지 번호·문구는 없지만 판단 전에 사서를 강하게 가리키는 암시라 내용 점수에서 조금 감점."
+  },
+  "2026#43": {
+    "fact_errors": [],
+    "evidence_ok": true,
+    "content": 74,
+    "delivery": 15,
+    "padding": [
+      "lure 3 short 넷째 줄 '설득이 먼저, 도서관이 다음이에요.' — 바로 앞 줄 '권한을 받은 뒤에 써요.'와 첫 줄을 되풀이"
+    ],
+    "verdict": "pass",
+    "notes": "고리 셋(k9→(D), k33→(C), k11 had chosen←(C))이 (D)-(C)-(B)를 정확히 받친다. 여는 말 '책을 고르려면 먼저 모임에 들어가야 하고, 그 책을 이야기하려면 먼저 골라야'는 선지 번호는 없지만 판단 전에 순서 추론을 거의 다 말해 준다 — 약한 사전 누설로 감점. lure 1의 '가운데 두면'은 (A) 뒤 둘째 자리라는 뜻으로 읽혀 오류는 아님."
+  },
+  "2026#28": {
+    "fact_errors": [],
+    "evidence_ok": true,
+    "content": 73,
+    "delivery": 14,
+    "padding": [
+      "lures.*.short 셋째 줄이 둘째 줄을 되풀이: '모든과 일부를 먼저 봐요.' · '패스 이름 줄에서만 읽어요.' · '숫자는 칸에서 짚어요.'",
+      "lure 5 short '할 수 있다, 없다를 봐요.'(둘째 줄 끝과 같은 말) · '못 넘긴다고 했어요.'(첫 줄 되풀이)",
+      "lure 5 long 셋째 조각 마지막 '못 넘긴다는 말은 구매 항목 마지막 줄에 있어요.' — 앞 조각 되풀이"
+    ],
+    "verdict": "pass",
+    "notes": "근거 k3(purchased only online)이 정답 ④를 받친다. 오답 설명(All branches · no discounts for shoe · Four free games · not transferable) 모두 지문과 맞다. lure 2 '실버와 골드 쪽에 신발 할인'은 골드가 무료 대여라 느슨한 표현이지만 오류로 보지 않음. 누설 없음."
+  },
+  "2026#45": {
+    "fact_errors": [],
+    "evidence_ok": true,
+    "content": 75,
+    "delivery": 16,
+    "padding": [
+      "lure 1 short 넷째 줄 '이 선지는 지문과 맞아요.' · lure 2·4 long 셋째 조각 끝 줄('고른 사람은 끝까지 Mia 예요.' · '미스터리를 좋아한다고 한 사람은 Mia 예요.') — 앞 조각 되풀이"
+    ],
+    "verdict": "pass",
+    "notes": "근거 k25(immediately shook her head) + accept_evidence k31(reluctantly agreed)이 '처음부터 환영' 부정(정답 ⑤)을 정확히 받친다. accept_evidence k31 승인 타당. 나머지 넷의 근거(k3·k11·k18·k22) 서술도 지문과 맞다. 누설 없음."
+  },
+  "2018#42": {
+    "fact_errors": [],
+    "evidence_ok": true,
+    "content": 74,
+    "delivery": 14,
+    "padding": [
+      "lures.*.long 셋째 조각의 lureHow 되풀이 + 상투 맺음, lures.*.short 끝 두 줄 상투 반복"
+    ],
+    "verdict": "pass",
+    "notes": "근거 k13(gain an objectivity and control)과 support k9(too close)가 objectively 를 받친다. 빈칸 관문의 부정 틀(almost no one can) 처리도 정확하다. 서수(다섯·일곱·열째) 모두 맞다. 누설 없음."
+  },
+  "2015#34": {
+    "fact_errors": [],
+    "evidence_ok": true,
+    "content": 71,
+    "delivery": 13,
+    "padding": [
+      "transform map 조각 '(A)는 일반 진술 뒤의 사례예요. (B)는 다른 매체로 넘어가며 더하는 정보예요.' 와 answer 조각 '(A)는 사례, (B)는 추가.' — 앞 두 조각을 두 번 되풀이",
+      "open 셋째 조각 '먼저 혼자 판단해 보고, 그다음 함께 확인해요.' — 길이 채움",
+      "lure 3·4 long 첫 조각 끝 줄 '한 칸이 맞았다고 거기서 멈추면 걸려요.' · '(A)만 보고 멈추면 여기서 걸려요.' — 같은 조각 앞 줄 되풀이",
+      "lures.*.long 셋째 조각의 lureHow 되풀이 + 상투 맺음"
+    ],
+    "verdict": "pass",
+    "notes": "근거 k2(정의 → 텔레비전 대입 = For example)와 support k4(다른 매체의 정보 추가 = Additionally)가 정답 ①을 받친다. 원천 문장 분할에 '(A) (B)' 머리글 잔재(k5)가 있으나 자료에서 근거로 쓰지 않았다. 누설 없음."
+  },
+  "2017#42": {
+    "fact_errors": [],
+    "evidence_ok": true,
+    "content": 75,
+    "delivery": 15,
+    "padding": [
+      "open 셋째 조각 '먼저 혼자 판단해 보고, 그다음 함께 확인해요.' — 길이 채움",
+      "lure 1·2 long 첫 조각 '그래서 한 칸 맞자 바로 골랐을 수 있어요.' · '(A)만 보고 멈추면 여기서 걸려요.' — 상투 문장",
+      "lures.*.long 셋째 조각의 lureHow 되풀이 + 상투 맺음"
+    ],
+    "verdict": "pass",
+    "notes": "근거 k3(clumsier operation, precise 와 대비)이 (A) imprecise, support k12(every four seconds) + k1(tempo 정의)이 (B) faster 를 받친다. 정답 ④와 맞다. 서수(셋·넷·여섯·열셋째) 모두 맞다. 누설 없음."
+  },
+  "M1809#30": {
+    "fact_errors": [],
+    "evidence_ok": true,
+    "content": 74,
+    "delivery": 16,
+    "padding": [],
+    "verdict": "pass",
+    "notes": "근거 k7(If Louise had not learned … she would … today)과 support k1(세미나 수강자 = Louise)이 ⑤=Louise 를 받치고, ①~④=Louise의 어머니 설명도 밑줄 범위 판독과 맞다. 여는 말 '두 여자가 나와요'는 셋째 세대(외할머니)가 한 번 언급되므로 약간 단순화된 표현 — 오류로 보지 않으나 내용 감점. 오답 전이 조각이 실질 내용이라 되풀이 아님. 누설 없음."
+  }
+}
