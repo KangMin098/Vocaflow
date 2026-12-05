@@ -71,6 +71,8 @@ export function BankLessonRunner({ lesson, items, dropped, productId, all = [], 
   const [score, setScore] = useState<{ total: number; correct: number } | null>(null)
   const [started, setStarted] = useState<Started>('starting')
   const [finish, setFinish] = useState<'none' | 'saving' | 'saved' | 'failed'>('none')
+  /** 완료 장면이 서 있는 동안 — 풀이 안내 · 꼭지 띠를 숨긴다 */
+  const walking = useWalk && finish !== 'none'
   const [next, setNext] = useState<NextLesson>(undefined)
   const graded = useRef(new Set<string>())
   const rightIds = useRef(new Set<string>())
@@ -135,14 +137,16 @@ export function BankLessonRunner({ lesson, items, dropped, productId, all = [], 
 
   return <>{plainTree((
     <main className={`${screenV2 ? journey.screen + ' ' : ''}mx-auto max-w-3xl break-keep px-6 py-8 text-[var(--t1)]`} data-testid="bank-lesson" data-lesson={lesson.lessonId}>
-      {screenV2 && all.length > 0 && <PlanPositionBand all={all} lessonId={lesson.lessonId} finished={finish === 'saved'} />}
+      {/* 완료 장면에서는 띠를 숨긴다 — 장면 자막 「걸음 N/M」 이 같은 수를 한 가지 말로 한다(검수 묶음1 ③) */}
+      {screenV2 && all.length > 0 && !walking && <PlanPositionBand all={all} lessonId={lesson.lessonId} finished={finish === 'saved'} />}
       <header className="mb-4">
         {/* 풀다가도 돌아갈 길(작업 F B-W11) — 중간에 나가면 마친 꼭지로 세지 않는다. 다 풀면 마친 화면의 돌아가기 하나만 남긴다(F 18:40 R8) */}
         {finish === 'none' && <Link href={backHref} className="mb-2 inline-flex min-h-[44px] items-center text-[var(--t2)] underline underline-offset-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)]" data-testid="bank-lesson-back">← 학습지도로 돌아가기</Link>}
         <h1 className="text-xl font-semibold"><span className="sr-only">교재 꼭지 — </span>{lesson.unitNo}단원 {lesson.lessonNo}꼭지 — {typeLabel(lesson.itemType)} {items.length}문항</h1>
-        <p className="mt-1 text-[var(--t2)]" data-testid="bank-lesson-note">약 {lesson.estMinutes}분 · {BANK_NOTE}</p>
-        <p className="mt-1 text-[var(--t2)]" data-testid="bank-lesson-how">한 문항씩 답을 고르고 「제출」 해요. 문항을 다 풀어야 마친 꼭지로 세요 — 중간에 나가면 다음에 처음부터 풀어요.</p>
-        {lesson.done && <p className="mt-1 text-[var(--t2)]" data-testid="bank-lesson-again">이미 마친 꼭지예요. 다시 풀면 풀이 기록은 더해지지만 마친 수는 그대로예요.</p>}
+        {/* 풀이 안내는 푸는 동안에만 — 완료 장면에서는 숨긴다(검수 묶음1 ②) */}
+        {!walking && <p className="mt-1 text-[var(--t2)]" data-testid="bank-lesson-note">약 {lesson.estMinutes}분 · {BANK_NOTE}</p>}
+        {!walking && <p className="mt-1 text-[var(--t2)]" data-testid="bank-lesson-how">한 문항씩 답을 고르고 「제출」 해요. 문항을 다 풀어야 마친 꼭지로 세요 — 중간에 나가면 다음에 처음부터 풀어요.</p>}
+        {lesson.done && !walking && <p className="mt-1 text-[var(--t2)]" data-testid="bank-lesson-again">이미 마친 꼭지예요. 다시 풀면 풀이 기록은 더해지지만 마친 수는 그대로예요.</p>}
         {dropped > 0 && <p className="mt-1 text-[var(--t2)]" data-testid="bank-lesson-dropped">이 꼭지의 문항 {dropped}개는 화면이 그릴 수 없어 뺐어요.</p>}
       </header>
       {screenV2 && lesson.itemType!=='insert' && finish === 'none' && judgmentRoute(lesson.itemType) && <details className="mb-4 rounded-xl border border-[var(--bd)] p-3"><summary className="min-h-[44px] cursor-pointer py-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)]">{judgmentRoute(lesson.itemType)!.name} — {judgmentRoute(lesson.itemType)!.steps.join(' → ')}</summary><JudgmentRouteV2 itemTypes={[lesson.itemType]} /></details>}

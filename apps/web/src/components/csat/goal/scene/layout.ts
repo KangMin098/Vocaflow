@@ -13,7 +13,10 @@ export const TODAY = '#1F5FAF'
 export const MARK = 24 // 길 위 표시(최소 20px)
 const GAP = 4
 const ROAD_Y = 50
-const ROW_H = 112
+/** 줄 간격 — 걸음 점 줄(+92) 아래에 다음 자리 이름이 붙지 않게 30px 이상 띄운다(검수 묶음1 ④) */
+export const ROW_H = 132
+/** 걸음 점 줄의 줄 안 높이 */
+export const STEP_ROW_Y = 92
 const SHEET_ROW = 74
 
 export const clamp01 = (v: number) => (v < 0 ? 0 : v > 1 ? 1 : v)
@@ -85,7 +88,7 @@ export function trailOf(c: SceneCell, box: Box): Trail {
   const lx = end + count * (MARK + GAP) + 4
   const text = short === 'none' ? '아직 본 문제가 없어요' : short > 0 ? `${short}문제 더 보면 정해져요` : '다음 시험'
   const label = { x: short === 'none' ? end : lx, y: y + MARK * 0.68, text }
-  const dots = c.steps ? Array.from({ length: c.steps.total }, (_, i) => ({ x: box.x + STEP_R + i * STEP_GAP, y: box.y + 92, r: STEP_R, filled: i < c.steps!.done })) : []
+  const dots = c.steps ? Array.from({ length: c.steps.total }, (_, i) => ({ x: box.x + STEP_R + i * STEP_GAP, y: box.y + STEP_ROW_Y, r: STEP_R, filled: i < c.steps!.done })) : []
   return { pending, label, dots, faded: short !== 0 }
 }
 
