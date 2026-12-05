@@ -143,7 +143,7 @@ function StagedWrong({ payload, answer, mine, explanation, titleRef, causes, nex
       {payload.summarySentence && <p className={s.passage}>{payload.summarySentence}</p>}
       {chunks.length > 1 && (
         <ol className={s.chunkNav} aria-label="해설 차례">
-          {chunks.map((c, i) => <li key={c}><button type="button" aria-current={i === at ? 'step' : undefined} disabled={i > reached} onClick={() => go(i)}>{i + 1}. {CHUNK_LABEL[c]}</button></li>)}
+          {chunks.map((c, i) => <li key={c}><button type="button" aria-current={i === at ? 'step' : undefined} aria-disabled={i > reached ? true : undefined} onClick={() => { if (i <= reached) go(i) }}>{i + 1}. {CHUNK_LABEL[c]}</button></li>)}
         </ol>
       )}
       <section className={s.chunk} aria-labelledby="staged-chunk-h" data-testid={`staged-chunk-${chunk}`}>

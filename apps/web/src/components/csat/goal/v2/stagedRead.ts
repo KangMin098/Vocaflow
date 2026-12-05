@@ -55,7 +55,8 @@ export function guideRegionsOf(type: string, p: Pick<DcpChoicePayload, 'passage'
       const u: Range = [at, at + p.underline.length]
       const ctx = around(u)
       if (ctx.length === 0) return null
-      return [R([u]), R(ctx), R([], true)]
+      // 판단 3은 밑줄을 선지와 견주는 단계 — 밑줄은 또렷하게 둔다
+      return [R([u]), R(ctx), R([u], true)]
     }
     case 'blank': {
       const m = BLANK.exec(text)
@@ -64,7 +65,8 @@ export function guideRegionsOf(type: string, p: Pick<DcpChoicePayload, 'passage'
       const own = sentenceOf(b)
       const ctx = around(b)
       if (own.length === 0 || ctx.length === 0) return null
-      return [R(own), R(ctx), R([], true)]
+      // 판단 3도 빈칸 문장은 또렷하게 — 선지를 그 문장에 넣어 보는 단계
+      return [R(own), R(ctx), R(own, true)]
     }
     case 'summary':
       if (!p.summarySentence) return null
@@ -158,10 +160,14 @@ export function splitExplanation(text: string | null | undefined): SplitExplanat
 export function quoteRanges(explanation: string | null | undefined, passage: string): Range[] {
   if (!explanation) return []
   const out: Range[] = []
-  for (const m of explanation.matchAll(/"([^"]+)"|“([^”]+)”/g)) {
-    const q = (m[1] ?? m[2] ?? '').trim()
-    if (q.length < 3 || !/[A-Za-z]/.test(q)) continue
-    const at = passage.indexOf(q)
+  // 큰따옴표(" " · “ ”)와 작은따옴표(' ' · ‘ ’) — 작은따옴표는 영어 낱말 속 아포스트로피(it's)와 헷갈리지 않게
+  // 여는 따옴표 앞이 글자가 아니고 닫는 따옴표 뒤가 글자가 아닐 때만 인용으로 본다
+  for (const m of explanation.matchAll(/"([^"]+)"|“([^”]+)”|‘([^’]+)’|(?<![A-Za-z0-9])'([^'\n]+?)'(?![A-Za-z0-9])/g)) {
+    const q = (m[1] ?? m[2] ?? m[3] ?? m[4] ?? '').trim()
+    if (q.length < 2 || !/[A-Za-z]/.test(q)) continue
+    // 낱말 중간에 걸린 것은 빼고(‘state’ 가 restating 안에 걸리지 않게) 낱말 경계에서 맞는 첫 자리
+    let at = passage.indexOf(q)
+    while (at >= 0 && (/[A-Za-z]/.test(passage[at - 1] ?? '') || /[A-Za-z]/.test(passage[at + q.length] ?? ''))) at = passage.indexOf(q, at + 1)
     if (at >= 0 && !out.some(([s]) => s === at)) out.push([at, at + q.length])
   }
   return out.sort((a, b) => a[0] - b[0])

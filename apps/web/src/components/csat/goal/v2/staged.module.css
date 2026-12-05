@@ -18,7 +18,8 @@
 .chunkNav{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
 .chunkNav button{min-height:44px;padding:0 12px;border:1px solid var(--bd);border-radius:999px;background:var(--bg);color:var(--t2);font-size:12px;font-weight:700;cursor:pointer}
 .chunkNav button[aria-current='step']{border-color:var(--t1);color:var(--t1)}
-.chunkNav button:disabled{opacity:.4;cursor:default}
+.chunkNav button[aria-disabled='true']{opacity:.4;cursor:default}
+.chunkNav button[aria-disabled='true']:hover{background:var(--bg)}
 .chunk{display:flex;flex-direction:column;gap:10px;padding:12px;border:1px solid var(--bd);border-radius:var(--r-md,10px);background:var(--bg)}
 .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .choiceCard{display:flex;flex-direction:column;gap:6px;min-height:44px;padding:12px;border:2px solid var(--bd);border-radius:var(--r-md,10px);background:var(--bg);text-align:left;cursor:pointer;color:var(--t1);font-size:13px;line-height:1.6}

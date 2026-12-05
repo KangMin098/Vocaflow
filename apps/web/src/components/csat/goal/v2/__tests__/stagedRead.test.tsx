@@ -20,7 +20,8 @@ describe('볼 곳 — 유형 규칙', () => {
     const r = guideRegionsOf('implication', imp)!
     expect(r[0].passage.map(([s, e]) => IMP.slice(s, e))).toEqual([imp.underline])
     expect(r[1].passage.map(([s, e]) => IMP.slice(s, e))).toEqual(['People often praise speed.', 'Depth needs time to settle.'])
-    expect(r[2]).toEqual({ passage: [], choices: true, summary: false })
+    expect(r[2].passage.map(([s, e]) => IMP.slice(s, e))).toEqual([imp.underline])
+    expect(r[2].choices).toBe(true)
   })
   it('밑줄이 지문에 없으면 null(지금 방식)', () => {
     expect(guideRegionsOf('implication', { ...imp, underline: 'not here' })).toBeNull()
@@ -30,6 +31,7 @@ describe('볼 곳 — 유형 규칙', () => {
     const r = guideRegionsOf('blank', { passage: t, underline: null, summarySentence: null })!
     expect(r[0].passage.map(([s, e]) => t.slice(s, e))).toEqual(['We need _____ to grow.'])
     expect(r[1].passage.map(([s, e]) => t.slice(s, e))).toEqual(['A starts.', 'B ends.'])
+    expect(r[2].passage.map(([s, e]) => t.slice(s, e))).toEqual(['We need _____ to grow.'])
     expect(guideRegionsOf('blank', { passage: 'No gap here.', underline: null, summarySentence: null })).toBeNull()
   })
   it('무관한 문장: 도입 → 번호 문장 → 전체', () => {
@@ -82,6 +84,12 @@ describe('인용 밝히기 — 글자 일치만', () => {
     expect(q).toEqual(['praise speed', 'Depth needs time to settle'])
     expect(quoteRanges('"slowly carved" 은 없다', IMP)).toEqual([])
     expect(quoteRanges('"속도" 는 한글', IMP)).toEqual([])
+  })
+  it('작은따옴표 인용도 · 한 낱말도 · 낱말 경계에서만', () => {
+    expect(quoteRanges("'valley'는 비유다. 'praise speed' 참고", IMP).map((r) => IMP.slice(...r))).toEqual(['praise speed', 'valley'])
+    expect(quoteRanges('‘settle’ 은 가라앉다', IMP).map((r) => IMP.slice(...r))).toEqual(['settle'])
+    expect(quoteRanges("'peed' 는 낱말 중간", IMP)).toEqual([])
+    expect(quoteRanges("it's a 'nothing' case", IMP)).toEqual([])
   })
   it('조각: 밝힌 곳 · 밑줄 경계', () => {
     const p = piecesOf('abcdef', [[1, 3]], [2, 4])
