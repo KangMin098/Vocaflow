@@ -548,7 +548,7 @@ function ExcerptStep({
   if (!excerpt) return null
   return (
     <section>
-      {head('이 글, 읽히나요?', excerpt.level !== level ? `V${level} 글은 준비 중이라 V${excerpt.level} 글이에요` : undefined)}
+      {head('이 글, 읽히나요?', excerpt.level !== level ? `V${level} 칸 글이 아직 없어 V${excerpt.level} 글로 확인해요` : undefined)}
       <blockquote lang="en" className="rounded-3xl border border-[var(--bd)] bg-[var(--bg2)] p-5 text-[18px] leading-[1.7]">
         {excerpt.tokens.map((t, i) => (
           <span key={i}>{t.text}</span>

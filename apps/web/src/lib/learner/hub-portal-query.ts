@@ -16,7 +16,7 @@ import type { SupabaseClient } from '@supabase/supabase-js'
 import { cache } from 'react'
 
 import { fetchComicCatalogResult } from '@/lib/comic/catalog'
-import { pickHubBooks, rungOrFilter } from '@/lib/learner/hub-book-pick'
+import { bookShelfCefr, pickHubBooks, rungOrFilter } from '@/lib/learner/hub-book-pick'
 import { applyArticleCatalogGate, applyBookCatalogGate } from '@/lib/library/publish-gate'
 import { listPdComics } from '@/lib/pd-comic/queries'
 import { createClient } from '@/lib/supabase/server'
@@ -116,7 +116,7 @@ async function loadRecentBooks(db: SupabaseClient, vLevel: number | null): Promi
   let q = applyBookCatalogGate(
     db
       .from('library_books')
-      .select('id, title, author, cover_image_url, cefr_level, reading_minutes, readable_from_v, book_v_level'),
+      .select('id, title, author, cover_image_url, cefr_level, cefr_band, reading_minutes, readable_from_v, book_v_level'),
   ).not('cover_image_url', 'is', null)
   const rung = rungOrFilter(vLevel)
   if (rung) q = q.or(rung)
@@ -127,13 +127,13 @@ async function loadRecentBooks(db: SupabaseClient, vLevel: number | null): Promi
     console.error('[hub-portal] 새 도서 조회 실패', error.message)
     return []
   }
-  type Row = { id: string; title: string; author: string | null; cover_image_url: string; cefr_level: string | null; reading_minutes: number | null; readable_from_v: number | null; book_v_level: number | null }
+  type Row = { id: string; title: string; author: string | null; cover_image_url: string; cefr_level: string | null; cefr_band: string | null; reading_minutes: number | null; readable_from_v: number | null; book_v_level: number | null }
   return ((data ?? []) as Row[]).map((r) => ({
     id: r.id,
     title: r.title,
     author: r.author,
     cover: r.cover_image_url,
-    cefr: r.cefr_level,
+    cefr: bookShelfCefr(r),
     minutes: r.reading_minutes,
     readableFromV: r.readable_from_v,
     bookVLevel: r.book_v_level,

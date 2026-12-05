@@ -223,7 +223,16 @@ body:has(.books-reference-page) [data-shelf-wide] { background: #fff; }
   .books-reference-page .books-reference__body { gap: 24px; width: 100%; left: 0; }
   /* 375px 첫 화면이 스포트라이트뿐이던 결함(6막 2차 N3 · 3차 부분) — 높이를 화면 절반 남짓으로 묶어
      「두 가지 읽기」 두 줄과 첫 진열 줄 머리가 첫 화면에 함께 들게 한다. */
-  .book-spotlight { min-height: min(440px, 56svh); }
+  .book-spotlight { min-height: min(360px, 46svh); }
+  /* 중등 375(6막 4차 N3 남음) — 「두 가지 읽기」 줄이 없는 구간은 분류 버튼이 여러 줄로 감겨 첫 진열 줄 머리를
+     첫 화면 밖으로 밀었다. 분류·머리 탭을 한 줄 가로 스크롤로 묶어 첫 진열 줄 머리가 첫 화면에 든다. */
+  .books-reference-page .books-page-heading { gap: 8px; }
+  .books-page-heading h1 { font-size: 26px; }
+  .books-page-heading__nav,
+  .book-discovery-categories { flex-wrap: nowrap; max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+  .books-page-heading__nav a,
+  .book-discovery-categories button { flex: 0 0 auto; white-space: nowrap; }
+  .book-discovery-categories { gap: 4px 14px; padding: 0 0 6px; margin-bottom: 0; }
   .book-spotlight__description { display: none; }
   .book-spotlight__mural { gap: 12px; }
   .book-spotlight__mural-tile { width: 180px; border-radius: 9px; }

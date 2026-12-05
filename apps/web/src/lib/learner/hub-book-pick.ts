@@ -91,3 +91,8 @@ export function rungOrFilter(vLevel: number | null): string | null {
   const cap = Math.floor(vLevel) + 1
   return `readable_from_v.lte.${cap},and(readable_from_v.is.null,book_v_level.lte.${cap})`
 }
+
+/** 서재 카드(BookGridCard·BookSpotlight)와 같은 수준 표기 — cefr_band 우선, 없으면 cefr_level(6막 4차 R4-1). */
+export function bookShelfCefr(r: { cefr_band?: string | null; cefr_level?: string | null }): string | null {
+  return r.cefr_band ?? r.cefr_level ?? null
+}
