@@ -621,6 +621,28 @@ export type PublicEvent =
         target: 'band' | 'next_band' | 'start' | 'course' | 'map'
       }
     }
+  /** `/play` 소리 놀이 진입 — 쓸 수 있는 낱말 수 · 음성 합성 있음. */
+  | { name: 'play_kid_viewed'; props: { words: number; voice: boolean } }
+  /** 소리 놀이 안 행동 — 놀이판 · 동작. 점수·숙달로 쓰지 않는다. */
+  | {
+      name: 'play_kid_action'
+      props: {
+        board: 'hear' | 'pair' | 'line'
+        act: 'listen' | 'right' | 'retry' | 'line_done' | 'board'
+      }
+    }
+  /**
+   * 파닉스(`/phonics`, 초등 V1~V2) — 단원 표 진입. `units` 는 낱말이 한 개 이상인 단원 수(사전 실측).
+   */
+  | { name: 'phonics_viewed'; props: { units: number; unit: string | null } }
+  /**
+   * 파닉스 동작판 행동 — 닫힌 열거형. 숙달 산입이 아니다(클릭은 기록하지 않는다 · 분석용 카운트만).
+   * `unit` 은 `lib/phonics/units.ts` 의 UNIT_IDS(우리가 지은 짧은 슬러그).
+   */
+  | {
+      name: 'phonics_board_action'
+      props: { action: 'built' | 'listen' | 'sentence' | 'next' | 'reset'; unit: string; keyboard: boolean }
+    }
   /** `/start` 배치 진입 — 배치 퍼널의 분모. */
   | { name: 'start_viewed'; props: { signedIn: boolean; resumed: boolean } }
   /** 배치 한 단계에 들어왔다 — 어느 단계에서 새는가. */
@@ -644,6 +666,18 @@ export type PublicEvent =
     }
   /** 「시작」을 눌렀다 — 저장됨 / 로그인으로 감 / 실패. */
   | { name: 'start_committed'; props: { outcome: 'saved' | 'login' | 'failed' } }
+  /** 오늘(/hub) 구간별 구성이 보였다 — 어느 구성이 몇 번 보이는가(3막 G). */
+  | { name: 'hub_band_viewed'; props: { mode: 'preschool' | 'elementary' | 'ladder' | 'track' | 'default'; transition: boolean } }
+  /** 구간 카드·책·트랙 입구를 눌렀다 — 준비 중 카드도 누른 횟수로 센다. */
+  | { name: 'hub_band_card_clicked'; props: { card: 'sound' | 'picture_word' | 'line_book' | 'phonics' | 'word_cards' | 'sound_play' | 'book' | 'track' | 'ladder'; ready: boolean } }
+  /** 「다음 구간 화면으로 바꿀까요」 응답 — 바꿈 / 그대로 / 저장 실패. */
+  | { name: 'hub_band_transition'; props: { from: 'preschool' | 'elementary' | 'middle' | 'high'; to: 'elementary' | 'middle' | 'high' | 'general'; outcome: 'accepted' | 'dismissed' | 'failed' } }
+  /** 구문독해 `/reading-lab` — 끊어 읽기 동작판(지시함 3막 J). 숙달 산입 없음 — 행동 수만. */
+  | { name: 'reading_lab_viewed'; props: { sentences: number } }
+  | { name: 'reading_lab_action'; props: { action: 'slash' | 'unslash' | 'compare' | 'meaning' | 'next'; chunks: number } }
+  /** 목적 트랙 `/track` — 목적 고르기(지시함 3막 K). */
+  | { name: 'track_viewed'; props: { signed_in: boolean } }
+  | { name: 'track_purpose_chosen'; props: { purpose: 'exam' | 'work' | 'travel' | 'books'; ready: boolean } }
   | {
       name: 'screen_viewed'
       props: {
@@ -858,10 +892,21 @@ const EVENT_REGISTRY: Record<PublicEventName, true> = {
   curriculum_viewed: true,
   curriculum_rung_opened: true,
   curriculum_band_clicked: true,
+  play_kid_viewed: true,
+  play_kid_action: true,
+  phonics_viewed: true,
+  phonics_board_action: true,
   start_viewed: true,
   start_step: true,
   start_placed: true,
   start_committed: true,
+  hub_band_viewed: true,
+  hub_band_card_clicked: true,
+  hub_band_transition: true,
+  reading_lab_viewed: true,
+  reading_lab_action: true,
+  track_viewed: true,
+  track_purpose_chosen: true,
   screen_viewed: true,
   video_started: true,
   video_completed: true,

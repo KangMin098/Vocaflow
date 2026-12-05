@@ -96,10 +96,17 @@ describe('허용 이벤트 목록', () => {
     'curriculum_viewed',
     'curriculum_rung_opened',
     'curriculum_band_clicked',
+    'play_kid_viewed',
+    'play_kid_action',
+    'phonics_viewed',
+    'phonics_board_action',
     'start_viewed',
     'start_step',
     'start_placed',
     'start_committed',
+    'hub_band_viewed',
+    'hub_band_card_clicked',
+    'hub_band_transition',
     'fit_viewed',
     'fit_analyzed',
     'fit_shared',
@@ -223,6 +230,11 @@ describe('허용 이벤트 목록', () => {
     // 속성은 종류·규격(닫힌 열거형)과 길이(초)뿐 — 영상 id 는 넣지 않는다(자유 문자열 금지).
     'video_started',
     'video_completed',
+    // 지시함 3막 J·K — 구문독해 동작판 · 목적 트랙 입구. 행동 종류·개수만(문장 원문 없음).
+    'reading_lab_viewed',
+    'reading_lab_action',
+    'track_viewed',
+    'track_purpose_chosen',
   ]
 
   it('정의된 이벤트가 모두 허용 목록에 있다 — 빠지면 조용히 버려진다', () => {

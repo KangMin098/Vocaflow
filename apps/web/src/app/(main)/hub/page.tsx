@@ -41,6 +41,8 @@ import {
   platformTabs,
 } from '@/components/hub/portal/sections'
 import { TitleMarquee } from '@/components/hub/portal/TitleMarquee'
+import { HubBandScreen, HubBandTop } from '@/components/hub-band/HubBandLayer'
+import { loadHubBand } from '@/components/hub-band/load'
 import { fetchCsatTodayHead } from '@/lib/learner/csat-today-query'
 import { fetchHubPortal } from '@/lib/learner/hub-portal-query'
 import { causeLine, csatTodayLine } from '@/lib/learner/today-blocks'
@@ -53,6 +55,15 @@ export const metadata = {
 }
 
 export default async function HubPage() {
+  // 구간별 구성(segment-design 3막 G) — 미취학·초등은 기존 오늘 대신 큰 카드 화면, 나머지는 기존 오늘 위에 띠를 얹는다.
+  const band = await loadHubBand()
+  if (!band.composition.showExisting) {
+    return (
+      <Screen width="full" background="bg" padX="none">
+        <HubBandScreen data={band} />
+      </Screen>
+    )
+  }
   const [portal, wayfinder, csatHead] = await Promise.all([fetchHubPortal(), fetchWayfinder(), fetchCsatTodayHead()])
   const model = wayfinder ? buildWayfinder({ ...wayfinder, pathname: '/hub' }) : null
   const primary = model ? { label: model.now.cta, href: model.now.href } : { label: '5분 진단 시작', href: '/diagnostic' }
@@ -63,6 +74,7 @@ export default async function HubPage() {
       <div className="hub-reference mx-auto flex w-full max-w-[1360px] flex-col gap-24 px-4 pb-24 pt-6 md:gap-[156px] md:pt-10 lg:px-10">
         {/* ── 히어로 + 서명 줄 + 제품 액자 (참조 ThreeBHero 세 칸) ── */}
         <div className="flex flex-col gap-10 md:gap-12">
+          <HubBandTop data={band} />
           <section aria-label="오늘" className="hub-reference__intro">
             {/* 기출 한 줄 — 할 차례인 기출 일(다시 확인 · 대조 · 적용)이 있으면 그 줄, 없으면 기존 「기출 이어서」(멈춘 세트 · 오늘 복습이 있을 때만) */}
             <CsatTodayLine line={csatTodayLine(csatHead)} />
