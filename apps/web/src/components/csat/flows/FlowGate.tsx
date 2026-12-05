@@ -79,7 +79,7 @@ export function FlowGate({ kind, cta, bandless = false, cut, words, remember = t
   }
   return (
     <div style={{ marginBottom: 16 }}>
-      <RefFlow kind={kind} cut={cut} words={words} cta={cta ?? FLOW_CTA[kind]} onEnd={onEnd} onSkip={() => { keep(); setState('band') }} />
+      <RefFlow kind={kind} cut={cut} boxed={cut === 'first'} words={words} cta={cta ?? FLOW_CTA[kind]} onEnd={onEnd} onSkip={() => { keep(); setState('band') }} />
     </div>
   )
 }

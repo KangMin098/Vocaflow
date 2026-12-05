@@ -5,7 +5,7 @@
 // 페이지와 섞이지 않게 하고 떠날 때 모두 멈춘다. 값은 정답의 예시 값이다(실제 자료 연결은 다음 차수 — README).
 // 접근성: 장면 설명 aria-live(정답의 #live) · canvas aria-hidden · 진짜 button · 동작 줄이기면 자동 재생 없이 장면만 바뀐다(정답 그대로).
 import Link from 'next/link'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type CSSProperties } from 'react'
 
 import * as MAP from './ref/map.generated'
 import * as KICE from './ref/kice.generated'
@@ -17,7 +17,7 @@ import s from './flows.module.css'
 export type FlowKind = 'map' | 'kice' | 'library' | 'wordvault' | 'arcade'
 const SRC = { map: MAP, kice: KICE, library: LIBRARY, wordvault: WORDVAULT, arcade: ARCADE } as const
 
-export function RefFlow({ kind, cta, onEnd, onSkip, full = false, cut, words }: {
+export function RefFlow({ kind, cta, onEnd, onSkip, full = false, cut, words, boxed = false }: {
   kind: FlowKind
   /** 학습지도 필름만 — 'first' = 첫 진입 8장면(원본 상자의 data-cut). 없으면 전체판 */
   cut?: 'first'
@@ -30,8 +30,22 @@ export function RefFlow({ kind, cta, onEnd, onSkip, full = false, cut, words }: 
   /** 「건너뛰기」 — 없으면 단추를 그리지 않는다 */
   onSkip?: () => void
   full?: boolean
+  /** 본문 폭 · 위 탭 줄 아래 상자 안에 가둔다(원본 #wrap 의 fixed 가 화면 전체를 덮지 않게) — 학습지도 첫 진입 필름 */
+  boxed?: boolean
 }) {
   const host = useRef<HTMLDivElement>(null)
+  const [tabsH, setTabsH] = useState(0)
+  useEffect(() => {
+    if (!boxed) return
+    const tabs = document.querySelector<HTMLElement>('[data-testid="csat-tabs"]')
+    if (!tabs) return
+    const measure = () => setTabsH(Math.round(tabs.getBoundingClientRect().height))
+    measure()
+    if (typeof ResizeObserver === 'undefined') return
+    const ro = new ResizeObserver(measure)
+    ro.observe(tabs)
+    return () => ro.disconnect()
+  }, [boxed])
   const [ended, setEnded] = useState(false)
   const endRef = useRef(onEnd)
   endRef.current = onEnd
@@ -105,7 +119,7 @@ export function RefFlow({ kind, cta, onEnd, onSkip, full = false, cut, words }: 
   }, [kind, cut, words])
 
   return (
-    <div className={full ? `${s.flow} ${s.full}` : s.flow} data-testid={`flow-${kind}`}>
+    <div className={full ? `${s.flow} ${s.full}` : boxed ? `${s.flow} ${s.boxed}` : s.flow} data-testid={`flow-${kind}`} data-boxed={boxed ? 'true' : undefined} style={boxed && tabsH ? ({ '--vf-tabs-h': `${tabsH}px` } as CSSProperties) : undefined}>
       <div ref={host} className={s.host} tabIndex={-1} />
       <span className={s.example}>예시로 보여 드려요</span>
       <div className={s.acts}>

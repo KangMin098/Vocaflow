@@ -44,7 +44,7 @@ import { GoalBookDialogV2 } from './v2/GoalBookDialogV2'
 import { GoalAreaV2, GoalInputPartV2, GoalRecordScrollV2, GoalWorkspaceBodyV2, GoalWorkspaceContext, GoalWorkspaceNavV2, tabForAnchor, type GoalTab } from './v2/GoalWorkspaceV2'
 import { GoalFormDialogV2 } from './v2/GoalFormDialogV2'
 import { OPEN_SHEET_EVENT, openSheetInput } from './v2/sheetEntry'
-import { FirstEntryV2 } from './v2/FirstEntryV2'
+import { FirstEntryV2, recallFirstGrade } from './v2/FirstEntryV2'
 import journey from './v2/goal-journey.module.css'
 import { noBookNext, noExactBook } from './v2/noBook'
 import { InsertTrainingV2 } from './v2/InsertTrainingV2'
@@ -517,6 +517,8 @@ export function GoalReachScreen(props: Props) {
 
 function GoalForm({ goal, basis, busy, onSave }: { goal: GoalView | null; basis: Basis; busy: boolean; onSave: (g: { grade: Grade; date: string; minutes: number }) => void }) {
   const [grade, setGrade] = useState(String(goal?.targetGrade ?? ''))
+  // 목표가 아직 없으면 처음 화면에서 고른 등급(기기 기억)을 미리 골라 둔다 — 저장은 여기서 「저장」을 눌러야 한다
+  useEffect(() => { if (goal?.targetGrade == null) { const g = recallFirstGrade(); if (g) setGrade((cur) => cur || String(g)) } }, [goal?.targetGrade])
   const [date, setDate] = useState(goal?.targetDate ?? '')
   const [hours, setHours] = useState(goal?.weeklyMinutes != null ? String(Math.round((goal.weeklyMinutes / 60) * 10) / 10) : '')
   const [goalSaving, markGoal] = usePressed(busy)

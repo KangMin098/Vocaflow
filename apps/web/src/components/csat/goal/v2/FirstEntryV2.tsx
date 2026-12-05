@@ -16,8 +16,23 @@ export const FIRST_BASES: readonly Basis[] = ['kice3', 'g2', 'g1']
 const GRADES: readonly Grade[] = [1, 2, 3, 4, 5, 6, 7, 8]
 /** 모양만 그릴 때의 기둥 수 — 화면에 수로 쓰지 않는다 */
 const SHAPE_ONLY = 12
-/** 예시에서 서 있는(남은) 자리 — 모양 구분일 뿐이라 수를 쓰지 않는다 */
-const EXAMPLE_STANDING = 3
+/** 예시에서 서 있는(남은) 자리 — 모양 구분일 뿐이라 수를 쓰지 않는다. 누운 것 : 선 것 ≈ 2 : 1(최소 셋) — 등급마다 모양이
+ *  「거의 다 왔다」 쪽으로 치우치지 않게(검수 묶음4 ④) */
+export function exampleStanding(count: number): number {
+  return Math.min(count, Math.max(3, Math.round(count / 3)))
+}
+
+/** 처음 화면에서 고른 등급 — 기기에만 기억했다가 목표 칸을 열 때 미리 골라 둔다(서버 저장 아님 · 검수 묶음4 결정) */
+export const FIRST_GRADE_KEY = 'csat-goal-first-grade'
+export function rememberFirstGrade(g: Grade): void {
+  try { localStorage.setItem(FIRST_GRADE_KEY, String(g)) } catch { /* 못 쓰면 목표 칸에서 다시 고른다 */ }
+}
+export function recallFirstGrade(): Grade | null {
+  try {
+    const n = Number(localStorage.getItem(FIRST_GRADE_KEY))
+    return Number.isInteger(n) && n >= 1 && n <= 8 ? (n as Grade) : null
+  } catch { return null }
+}
 
 /** 고른 시험 · 등급의 필요 자리 수(목표 판). 읽을 수 없으면 null — 화면은 수를 쓰지 않는다 */
 export function neededCount(basis: Basis | null, grade: Grade | null): number | null {
@@ -42,7 +57,7 @@ export function FirstEntryV2({ initialBasis, kice3Only = false, busy = false, on
   const reduce = useReducedMotion()
   const n = neededCount(basis ?? 'kice3', grade)
   const count = n ?? SHAPE_ONLY
-  const standing = Math.min(EXAMPLE_STANDING, count)
+  const standing = exampleStanding(count)
   const bases = kice3Only ? (['kice3'] as Basis[]) : FIRST_BASES
   const t = { duration: reduce ? 0 : 0.22, ease: [0.2, 0, 0, 1] as const }
   const says = n !== null && grade ? `목표 ${grade}등급까지 필요한 자리 ${n}개 — 채운 · 남은 구분은 예시예요.` : '예시예요. 내 길은 시험 한 번이면 그려져요.'
@@ -99,9 +114,9 @@ export function FirstEntryV2({ initialBasis, kice3Only = false, busy = false, on
         <legend className="mb-2 font-semibold">어디까지 갈 건가요?</legend>
         <div className="flex flex-wrap gap-2">
           {GRADES.map((g) => (
-            <button key={g} type="button" aria-pressed={grade === g} onClick={() => setGrade(g)} data-testid={`first-grade-${g}`}
+            <button key={g} type="button" aria-label={`${g}등급`} aria-pressed={grade === g} onClick={() => { setGrade(g); if (!preview) rememberFirstGrade(g) }} data-testid={`first-grade-${g}`}
               className={'min-h-[44px] min-w-[44px] rounded-md border text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--p)] ' + (grade === g ? 'border-[var(--t1)] bg-[var(--t1)] font-semibold text-white' : 'border-[var(--bd)] text-[var(--t1)]')}>
-              {g}<span className="sr-only">등급</span>
+              {g}
             </button>
           ))}
           <span className="self-center text-sm text-[var(--t2)]" aria-hidden="true">등급</span>

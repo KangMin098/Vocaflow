@@ -13,7 +13,7 @@ import { marginCells } from '@/lib/csat/map/v5/definition'
 import * as MAP from '@/components/csat/flows/ref/map.generated'
 import * as KICE from '@/components/csat/flows/ref/kice.generated'
 
-import { FirstEntryV2, neededCount } from '../FirstEntryV2'
+import { exampleStanding, FIRST_GRADE_KEY, FirstEntryV2, neededCount, recallFirstGrade } from '../FirstEntryV2'
 
 let host: HTMLDivElement
 let root: Root
@@ -70,6 +70,30 @@ describe('FirstEntryV2 — 처음 화면', () => {
     press('first-grade-3')
     press('first-start')
     expect(onStart).toHaveBeenCalledWith('g2', 3)
+  })
+
+  it('등급 단추 이름은 「N등급」 · 고른 등급은 기기에 기억(미리보기는 안 씀)', () => {
+    localStorage.removeItem(FIRST_GRADE_KEY)
+    act(() => root.render(<FirstEntryV2 initialBasis={null} preview onStart={() => {}} onReplay={() => {}} />))
+    expect(q('first-grade-2')!.getAttribute('aria-label')).toBe('2등급')
+    press('first-grade-2')
+    expect(recallFirstGrade()).toBeNull()
+    act(() => root.render(<FirstEntryV2 key="real" initialBasis={null} onStart={() => {}} onReplay={() => {}} />))
+    press('first-grade-4')
+    expect(recallFirstGrade()).toBe(4)
+    localStorage.removeItem(FIRST_GRADE_KEY)
+  })
+
+  it('누운 것 : 선 것 ≈ 2 : 1, 선 것은 최소 셋 — 등급마다 같은 비', () => {
+    for (const n of [8, 12, 19, 27]) {
+      const s = exampleStanding(n)
+      expect(s).toBeGreaterThanOrEqual(3)
+      expect(Math.abs(s / n - 1 / 3)).toBeLessThan(0.15)
+    }
+    act(() => root.render(<FirstEntryV2 initialBasis="kice3" onStart={() => {}} onReplay={() => {}} />))
+    press('first-grade-2')
+    const n2 = marginCells(2, 'kice3').length
+    expect(host.querySelectorAll('[data-state="stand"]').length).toBe(exampleStanding(n2))
   })
 
   it('고3 · 수능 기준만이면 시험 단추 하나', () => {
