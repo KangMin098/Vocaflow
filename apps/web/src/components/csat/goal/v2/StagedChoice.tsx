@@ -6,8 +6,9 @@
 //     누른 것은 채점 · 판정 · 기록 어디에도 들어가지 않는다(화면 상태뿐).
 //   · 틀린 뒤: 지문을 그대로 두고 한 번에 한 덩어리 — ① 고른 선지와 정답 나란히 ② 정답의 까닭 ③ 고른 선지 설명 ④ 나머지는 누른 것만.
 //     해설은 글자를 바꾸지 않고 자르기만 한다(stagedRead.splitExplanation). 못 자르면 한 덩어리.
-import { useEffect, useRef, useState, type ReactNode, type Ref } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode, type Ref, type RefObject } from 'react'
 import { Check, X } from 'lucide-react'
+import { motion, useReducedMotion } from 'motion/react'
 
 import { PassageBody, DcpChoiceItem } from '@/components/practice/DcpItems'
 import type { DcpStage } from '@/components/practice/DcpPlayer'
@@ -17,7 +18,7 @@ import { judgmentRoute } from './judgment-routes'
 import type { GuideLecture } from '@/lib/csat/lecture/types'
 import { GuideLecturePlayer } from '../../lecture/GuideLecturePlayer'
 import { L5_PRESENT } from './JudgmentRouteV2'
-import { circled, guideRegionsOf, piecesOf, quoteRanges, splitExplanation, type GuideRegion, type Range } from './stagedRead'
+import { circled, evidenceQuotesOf, guideRegionsOf, piecesOf, quoteRanges, readEvidenceQuotes, splitExplanation, type EvidenceQuote, type GuideRegion, type Range } from './stagedRead'
 import s from './staged.module.css'
 
 /** 이 꼭지 유형의 첫 문항으로 볼 곳을 정할 수 있는가 — 안 되면 BankLessonRunner 가 예전 접힌 판단 순서를 그린다 */
@@ -42,9 +43,18 @@ export function lessonStage(lecture: GuideLecture | null = null): DcpStage {
       const key = ctx.result.answerKey
       const answer = Number(isBankChoiceDcpType(item.type) ? key.position : key.answer)
       if (!Number.isInteger(answer) || answer < 1 || answer > 5) return null
-      return <StagedWrong key={`${item.id}-${ctx.result.attemptId ?? ''}`} payload={item.payload as DcpChoicePayload} answer={answer} mine={Number(ctx.submitted?.choice)} explanation={pickExplanationText(key)} titleRef={ctx.titleRef} causes={ctx.causes} next={ctx.next} />
+      const payload = item.payload as DcpChoicePayload
+      // 근거 구절 — 틀린 뒤에 서버가 준 정답 키에서만 읽는다(풀기 전 answer 쪽은 이 자료를 받지도 쓰지도 않는다)
+      const evidence = evidenceOf(key, payload.passage)
+      return <StagedWrong key={`${item.id}-${ctx.result.attemptId ?? ''}`} payload={payload} answer={answer} mine={Number(ctx.submitted?.choice)} explanation={pickExplanationText(key)} evidence={evidence} titleRef={ctx.titleRef} causes={ctx.causes} next={ctx.next} />
     },
   }
+}
+
+/** 틀린 뒤 근거 구절 — 저장된 answer_key.evidence_quotes(지문 자리 · 글자를 다시 재서 맞는 줄만)가 있으면 그것,
+ *  없으면 같은 공용 규칙(evidenceQuotesOf)으로 해설에서 바로 뽑는다(같은 함수 · 같은 결과 — 저장은 미리 잰 것일 뿐). 해설이 없으면 [] */
+export function evidenceOf(key: Record<string, unknown>, passage: string): EvidenceQuote[] {
+  return readEvidenceQuotes(key.evidence_quotes, passage) ?? evidenceQuotesOf(pickExplanationText(key), passage)
 }
 
 /** 지문 — lit 가 있으면 그 밖은 흐리게(dim) 또는 그 안을 표시(mark). 밑줄 구절은 늘 밑줄 */
@@ -55,11 +65,14 @@ function LitPassage({ payload, lit, mode, label }: { payload: DcpChoicePayload; 
   const under: Range | null = at >= 0 && payload.underline ? [at, at + payload.underline.length] : null
   const active = lit && lit.length > 0 ? lit : null
   const pieces = piecesOf(payload.passage, mode === 'dim' ? (lit ? lit : null) : active, under)
+  let offset = 0
   return (
     <div className={s.passage} aria-label={label} data-testid="staged-passage" data-lit={lit ? String(lit.length) : 'none'}>
       {pieces.map((p, i) => {
+        const start = offset
+        offset += p.text.length
         const cls = [p.under ? s.under : '', mode === 'dim' ? (lit === null ? '' : p.lit ? s.lit : s.dim) : ''].filter(Boolean).join(' ') || undefined
-        if (mode === 'mark' && active && p.lit) return <mark key={i} className={[s.mark, p.under ? s.under : ''].filter(Boolean).join(' ')} data-testid="staged-quote">{p.text}</mark>
+        if (mode === 'mark' && active && p.lit) return <mark key={i} className={[s.mark, p.under ? s.under : ''].filter(Boolean).join(' ')} data-testid="staged-quote" data-start={start}>{p.text}</mark>
         return <span key={i} className={cls} data-lit={mode === 'dim' && lit !== null ? String(p.lit) : undefined}>{p.text}</span>
       })}
     </div>
@@ -112,7 +125,38 @@ export function wrongChunksOf(explanation: string | null, answer: number, mine: 
   return { chunks, split, others }
 }
 
-function StagedWrong({ payload, answer, mine, explanation, titleRef, causes, next }: { payload: DcpChoicePayload; answer: number; mine: number; explanation: string | null; titleRef?: Ref<HTMLParagraphElement>; causes: ReactNode; next: ReactNode }) {
+/** 지문 구절과 잇는 카드 — 「정답의 까닭」은 정답(choice null 쪽 구절), 「내가 고른 선지」는 그 선지의 구절이 있을 때만. 없으면 null(글자 표시만) */
+export function linkOf(evidence: readonly EvidenceQuote[], chunk: string, mine: number): { quote: EvidenceQuote; role: 'answer' | 'mine' } | null {
+  if (chunk === 'why') { const q = evidence.find((x) => x.choice === null); return q ? { quote: q, role: 'answer' } : null }
+  if (chunk === 'mine') { const q = evidence.find((x) => x.choice === mine); return q ? { quote: q, role: 'mine' } : null }
+  return null
+}
+
+/** 지문의 구절(mark)에서 카드까지 SVG 한 줄 — 300ms 로 그어지고, 움직임 줄이기에서는 선만 바로 */
+function EvidenceLine({ box, at, deps }: { box: RefObject<HTMLDivElement>; at: number; deps: unknown }) {
+  const reduce = useReducedMotion()
+  const [line, setLine] = useState<{ x1: number; y1: number; x2: number; y2: number; w: number; h: number } | null>(null)
+  useLayoutEffect(() => {
+    const root = box.current
+    if (!root) { setLine(null); return }
+    const marks = [...root.querySelectorAll<HTMLElement>('[data-testid="staged-quote"]')].filter((m) => Number(m.dataset.start) <= at)
+    const mark = marks.sort((a, b) => Number(b.dataset.start) - Number(a.dataset.start))[0]
+    const card = root.querySelector<HTMLElement>('[data-testid="staged-link-card"]')
+    if (!mark || !card || typeof mark.getBoundingClientRect !== 'function') { setLine(null); return }
+    const o = root.getBoundingClientRect(), m = mark.getBoundingClientRect(), c = card.getBoundingClientRect()
+    setLine({ x1: m.left - o.left + m.width / 2, y1: m.bottom - o.top, x2: c.left - o.left + Math.min(32, c.width / 2), y2: c.top - o.top, w: o.width, h: o.height })
+  }, [box, at, deps])
+  return (
+    <svg aria-hidden="true" className="pointer-events-none absolute inset-0 h-full w-full overflow-visible" data-testid="staged-link" data-at={at} data-drawn={line ? 'true' : 'false'}>
+      {line && (reduce
+        ? <line x1={line.x1} y1={line.y1} x2={line.x2} y2={line.y2} stroke="var(--t1)" strokeWidth={1.5} />
+        : <motion.line x1={line.x1} y1={line.y1} x2={line.x2} y2={line.y2} stroke="var(--t1)" strokeWidth={1.5} initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.3, ease: 'easeOut' }} />)}
+    </svg>
+  )
+}
+
+function StagedWrong({ payload, answer, mine, explanation, evidence = [], titleRef, causes, next }: { payload: DcpChoicePayload; answer: number; mine: number; explanation: string | null; evidence?: readonly EvidenceQuote[]; titleRef?: Ref<HTMLParagraphElement>; causes: ReactNode; next: ReactNode }) {
+  const box = useRef<HTMLDivElement | null>(null)
   const { chunks, split, others } = wrongChunksOf(explanation, answer, mine)
   const [at, setAt] = useState(0)
   const [reached, setReached] = useState(0)
@@ -127,7 +171,15 @@ function StagedWrong({ payload, answer, mine, explanation, titleRef, causes, nex
   const whyText = split ? split.answer : explanation ?? ''
   const mineText = split && Number.isInteger(mine) ? split.choices[mine] ?? null : null
   const openText = open !== null && split ? split.choices[open] ?? null : null
-  const quotes = chunk === 'why' ? quoteRanges(whyText, payload.passage) : chunk === 'mine' ? quoteRanges(mineText, payload.passage) : chunk === 'others' ? quoteRanges(openText, payload.passage) : []
+  const link = payload.marks ? null : linkOf(evidence, chunk, mine)
+  const found = chunk === 'why' ? quoteRanges(whyText, payload.passage) : chunk === 'mine' ? quoteRanges(mineText, payload.passage) : chunk === 'others' ? quoteRanges(openText, payload.passage) : []
+  const quotes: Range[] = link && !found.some(([a]) => a === link.quote.start) ? [...found, [link.quote.start, link.quote.end] as const].sort((a, b) => a[0] - b[0]) : found
+  const linkCard = link && (
+    <p className={s.choiceCard} data-role={link.role} data-testid="staged-link-card">
+      <strong>{link.role === 'mine' ? <><X size={13} aria-hidden /> 내가 고른 선지</> : <><Check size={13} aria-hidden /> 정답</>} {circled(link.role === 'mine' ? mine : answer)}</strong>
+      <span>{payload.choices[(link.role === 'mine' ? mine : answer) - 1] ?? ''}</span>
+    </p>
+  )
   const caption = chunk === 'pair' ? '내가 고른 선지와 정답을 나란히 놓았어요.'
     : chunk === 'why' ? (quotes.length ? '정답의 까닭이에요. 해설이 인용한 구절을 지문에 표시했어요.' : '정답의 까닭이에요.')
       : chunk === 'mine' ? (quotes.length ? '이 선지는 지문의 이 부분에 기대요.' : '내가 고른 선지에 대한 설명이에요.')
@@ -144,6 +196,7 @@ function StagedWrong({ payload, answer, mine, explanation, titleRef, causes, nex
         <X size={16} aria-hidden /> 아쉬워요 — 지문을 그대로 두고 차례로 볼게요.
       </p>
       <p className={s.stem}>{payload.stemKo}</p>
+      <div ref={box} className="relative flex flex-col gap-4" data-testid="staged-link-box">
       <LitPassage payload={payload} lit={quotes} mode="mark" label="지문" />
       {payload.summarySentence && <p className={s.passage}>{payload.summarySentence}</p>}
       {chunks.length > 1 && (
@@ -154,7 +207,9 @@ function StagedWrong({ payload, answer, mine, explanation, titleRef, causes, nex
       <section className={s.chunk} aria-labelledby="staged-chunk-h" data-testid={`staged-chunk-${chunk}`}>
         <h3 id="staged-chunk-h" ref={head} tabIndex={-1} className={s.line} aria-live="polite">{caption}</h3>
         {chunk === 'pair' && <div className={s.pair}>{Number.isInteger(mine) && mine >= 1 && mine <= 5 && card(mine, 'mine')}{card(answer, 'answer')}</div>}
+        {chunk === 'why' && linkCard}
         {chunk === 'why' && <p className={s.explain} data-testid="staged-why">{whyText}</p>}
+        {chunk === 'mine' && linkCard}
         {chunk === 'mine' && mineText && <p className={s.explain} data-testid="staged-mine">{mineText}</p>}
         {chunk === 'others' && (
           <>
@@ -164,6 +219,8 @@ function StagedWrong({ payload, answer, mine, explanation, titleRef, causes, nex
         )}
         {!last && <button type="button" className={s.advance} onClick={() => go(at + 1)} data-testid="staged-advance">다음 — {CHUNK_LABEL[chunks[at + 1]!]}</button>}
       </section>
+      {link && <EvidenceLine key={`${chunk}-${link.quote.start}`} box={box} at={link.quote.start} deps={chunk} />}
+      </div>
       {last && causes}
       {last && next}
     </div>

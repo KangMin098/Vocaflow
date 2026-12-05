@@ -6,7 +6,8 @@
 //   · quoteRanges: 해설 속 큰따옴표 영어 인용이 지문에 글자 그대로 있으면 그 자리. 없으면 밝히지 않는다.
 import type { DcpChoicePayload } from '@/lib/learner/dcp'
 
-export type Range = readonly [number, number]
+import type { Range } from '@/lib/csat/evidence-quotes'
+export type { Range }
 
 /** 지문 위에서 밝힐 곳 — passage: 지문 안 범위 · choices: 선지 · summary: 요약문 */
 export interface GuideRegion { passage: Range[]; choices: boolean; summary: boolean }
@@ -111,67 +112,8 @@ export function paragraphRanges(text: string): Range[] {
 const CIRCLED = ['①', '②', '③', '④', '⑤'] as const
 export const circled = (n: number) => CIRCLED[n - 1] ?? String(n)
 
-/** 해설을 정답 까닭 · 선지별 까닭으로 — 원문의 조각(substring)만 돌려준다. 이어 붙이면 원문이 된다(마커 「오답:」 포함) */
-export interface SplitExplanation {
-  /** 「오답」 표지 앞 — 정답의 까닭 */
-  answer: string
-  /** 「오답:」 표지 그 글자 그대로 */
-  marker: string
-  /** 선지 번호 → 그 선지를 다룬 조각(여러 번호를 함께 다룬 조각은 그 번호들이 같은 조각을 가리킨다) */
-  choices: Record<number, string>
-  /** 조각 순서대로(원문 재조립 · 테스트용) */
-  pieces: string[]
-}
-
-const MARKER = /오답\s*[:：]\s*|오답(?=\s*[①②③④⑤])\s*/
-
-export function splitExplanation(text: string | null | undefined): SplitExplanation | null {
-  if (!text) return null
-  const mm = MARKER.exec(text)
-  if (!mm || mm.index === 0) return null
-  const answer = text.slice(0, mm.index)
-  if (!answer.trim()) return null
-  const restAt = mm.index + mm[0].length
-  const rest = text.slice(restAt)
-  // 번호 묶음(①·② 처럼 이어진 번호) — 앞이 비었거나 문장 · 구 끝이면 새 조각의 시작
-  const groups: { at: number; nums: number[] }[] = []
-  const re = /[①②③④⑤](?:\s*[·,、와과및]\s*[①②③④⑤])*/g
-  let m: RegExpExecArray | null
-  while ((m = re.exec(rest))) {
-    const before = rest.slice(0, m.index).trimEnd()
-    if (before === '' || /[.。!?;,·)]$/.test(before)) groups.push({ at: m.index, nums: [...m[0].matchAll(/[①②③④⑤]/g)].map((x) => CIRCLED.indexOf(x[0] as (typeof CIRCLED)[number]) + 1) })
-  }
-  if (groups.length === 0 || groups[0]!.at !== 0) return null
-  const choices: Record<number, string> = {}
-  const pieces: string[] = [answer, mm[0]]
-  for (let i = 0; i < groups.length; i++) {
-    const g = groups[i]!
-    const piece = rest.slice(g.at, i + 1 < groups.length ? groups[i + 1]!.at : rest.length)
-    pieces.push(piece)
-    for (const n of g.nums) {
-      if (choices[n] !== undefined) return null // 같은 번호를 두 조각이 다루면 어느 쪽이 그 선지의 까닭인지 정할 수 없다
-      choices[n] = piece.trim()
-    }
-  }
-  return { answer: answer.trim(), marker: mm[0], choices, pieces }
-}
-
-/** 해설 속 큰따옴표 인용 가운데 지문에 글자 그대로 있는 것의 범위(첫 자리). 영어 글자가 없거나 지문에 없으면 뺀다 */
-export function quoteRanges(explanation: string | null | undefined, passage: string): Range[] {
-  if (!explanation) return []
-  const out: Range[] = []
-  // 큰따옴표(" " · “ ”)와 작은따옴표(' ' · ‘ ’) — 작은따옴표는 영어 낱말 속 아포스트로피(it's)와 헷갈리지 않게
-  // 여는 따옴표 앞이 글자가 아니고 닫는 따옴표 뒤가 글자가 아닐 때만 인용으로 본다
-  for (const m of explanation.matchAll(/"([^"]+)"|“([^”]+)”|‘([^’]+)’|(?<![A-Za-z0-9])'([^'\n]+?)'(?![A-Za-z0-9])/g)) {
-    const q = (m[1] ?? m[2] ?? m[3] ?? m[4] ?? '').trim()
-    if (q.length < 2 || !/[A-Za-z]/.test(q)) continue
-    // 낱말 중간에 걸린 것은 빼고(‘state’ 가 restating 안에 걸리지 않게) 낱말 경계에서 맞는 첫 자리
-    let at = passage.indexOf(q)
-    while (at >= 0 && (/[A-Za-z]/.test(passage[at - 1] ?? '') || /[A-Za-z]/.test(passage[at + q.length] ?? ''))) at = passage.indexOf(q, at + 1)
-    if (at >= 0 && !out.some(([s]) => s === at)) out.push([at, at + q.length])
-  }
-  return out.sort((a, b) => a[0] - b[0])
-}
+// 해설 자르기 · 인용 판정은 자료 스크립트(evidence-quotes-derive.mjs)와 같이 쓰는 공용 모듈 하나에 둔다(복사하지 않는다)
+export { splitExplanation, quoteRanges, quoteMatches, evidenceQuotesOf, readEvidenceQuotes, type SplitExplanation, type EvidenceQuote } from '@/lib/csat/evidence-quotes'
 
 /** 지문을 조각으로 — 밝힐 범위(lit) · 밑줄(underline) 경계에서 자른다. lit 가 null 이면 전부 보통(흐림 없음) */
 export interface Piece { text: string; lit: boolean; under: boolean }
