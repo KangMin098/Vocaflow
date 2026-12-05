@@ -16,6 +16,7 @@ import { ArrowRight, Flag } from 'lucide-react'
 
 import styles from '../space/space.module.css'
 import l from './home-landing.module.css'
+import home from './home.module.css'
 
 const GOAL_HREF = '/csat/goal'
 
@@ -27,6 +28,8 @@ export function GoalEntryProvider({ on, children }: { on: boolean; children: Rea
 }
 
 const useGoalEntry = () => useContext(GoalEntryContext)
+/** 새 학습지도 화면이 켜졌는지 — 홈이 옛 카드의 무게를 낮추거나 출처가 다른 목표 줄을 숨길 때 */
+export const useGoalEntryOn = useGoalEntry
 
 /** 레일(기출분석공간 메뉴)의 「목표까지」 줄 — 스위치가 꺼져 있으면 null */
 export function GoalEntryRailLink() {
@@ -72,10 +75,15 @@ export function GoalEntryToday({ step }: { step: GoalTodayStep | null }) {
   // #… 는 목표까지 안의 자리 · 꼭지 주소(목표까지 아래)는 그대로 · 그 밖은 목표까지 머리로
   const tail = step.href.startsWith('#') ? step.href : step.href.startsWith(GOAL_HREF + '/') ? step.href.slice(GOAL_HREF.length) : ''
   return (
-    <section className={`${l.lead} break-keep`} aria-label="오늘 · 목표까지" data-testid="home-goal-today" data-key={step.key}>
-      <p className="m-0">{step.says}{' '}
-        <Link href={`${GOAL_HREF}${tail}`} className={l.inlineLink} data-testid="home-goal-today-go">{step.cta}<ArrowRight size={14} aria-hidden="true" /></Link>
-      </p>
-    </section>
+    // 「지금 이어갈 학습」 맨 위 — 이 자리의 채운 단추는 이것 하나(검수 묶음7 ②)
+    <div className={home.card} aria-label="오늘 · 목표까지" data-testid="home-goal-today" data-key={step.key}>
+      <p className={home.cardBack}><Flag size={13} aria-hidden="true" /> 목표까지 · 다음 한 걸음</p>
+      <div className={home.cardFront}>
+        <p className={`${home.cardLead} break-keep`}>{step.says}</p>
+        <div className={home.cardActions}>
+          <Link href={`${GOAL_HREF}${tail}`} className={home.primary} data-testid="home-goal-today-go">{step.cta}<ArrowRight size={14} aria-hidden="true" /></Link>
+        </div>
+      </div>
+    </div>
   )
 }

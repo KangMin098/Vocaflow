@@ -25,7 +25,7 @@ import { mapReturnQuery, type MapReturnCtx } from '@/lib/csat/map-return'
 import { MapPreparing } from '../diagnosis/map/MapPreparing'
 import styles from '../space/space.module.css'
 import { ContinueCard } from './ContinueCard'
-import { GoalEntryMapNote, GoalEntryToday, usePracticeName, type GoalTodayStep } from './GoalEntry'
+import { GoalEntryMapNote, GoalEntryToday, useGoalEntryOn, usePracticeName, type GoalTodayStep } from './GoalEntry'
 import { CsatRail } from './CsatRail'
 import home from './home.module.css'
 import l from './home-landing.module.css'
@@ -71,6 +71,8 @@ export function HomeLanding({
 }) {
   const router = useRouter()
   const mapName = usePracticeName('학습 지도')
+  // 학습지도 한 줄이 「지금 이어갈 학습」 맨 위에 있으면 채운 단추는 그것 하나 — 옛 계획 카드 단추는 테두리로
+  const goalTodayShown = useGoalEntryOn() && goalToday !== null
   const returnTask = restore?.task ?? null
   const rec = useCsatRecord()
   // T-0456 — 서버 사본을 못 읽었다(reason=server_unavailable). 기기 기록이 비어 있어도 「기록 없음 · 처음 시작」이 아니라 「못 읽음」이다.
@@ -143,6 +145,8 @@ export function HomeLanding({
           <section className={l.suggest} aria-label="먼저 할 일" data-testid="home-suggest" data-kind={suggest}>
             <div className={l.suggestCard}>
             <div className={l.suggestHeading}><Compass size={15} aria-hidden="true" /><span>지금 이어갈 학습</span><span className={l.suggestBadge}>내 학습 공간</span></div>
+            {/* 오늘 — 학습지도의 다음 한 줄을 이 자리 맨 위에(스위치가 켜졌을 때만 · 검수 묶음7 ②) */}
+            <GoalEntryToday step={goalToday} />
             {recordUnavailable && !continueCardShown && (
               <p className={`${home.cardLead} break-keep`} role="status" data-testid="home-record-unavailable">
                 <AlertTriangle size={13} aria-hidden="true" /> 저장된 학습 기록을 지금 불러오지 못했어요. 기록이 없다는 뜻이 아니에요.{' '}
@@ -254,7 +258,7 @@ export function HomeLanding({
                     <span data-testid="home-continue-plan-resume" data-task={progress.plan.task}>이어갈 항목: {progress.plan.resume.name} {progress.plan.resume.planned}{progress.plan.resume.unit} 중 {progress.plan.resume.done}{progress.plan.resume.unit}</span>
                   </p>
                   <div className={home.cardActions}>
-                    <Link className={home.primary} href={`/csat?${mapReturnQuery({ mapTask: progress.plan.task, ws: progress.plan.ws }).slice(1)}`} onClick={() => track({ name: 'csat_resume_clicked', props: { kind: 'map_plan', from: 'home' } })} data-testid="home-continue-plan-go">
+                    <Link className={goalTodayShown ? home.secondary : home.primary} href={`/csat?${mapReturnQuery({ mapTask: progress.plan.task, ws: progress.plan.ws }).slice(1)}`} onClick={() => track({ name: 'csat_resume_clicked', props: { kind: 'map_plan', from: 'home' } })} data-testid="home-continue-plan-go">
                       계획 이어서 보기 <ArrowRight size={14} aria-hidden="true" />
                     </Link>
                   </div>
@@ -280,8 +284,6 @@ export function HomeLanding({
           </section>
 
           <div id={!todaySlot ? 'csat-today' : undefined}><ExploreEntry /></div>
-          {/* 오늘 — 학습지도의 다음 한 줄(스위치가 켜졌을 때만) */}
-          <GoalEntryToday step={goalToday} />
           {todaySlot}
 
           {/* ② 핵심 학습 지도(새 학습지도 화면이 켜지면 「연습 기록」) */}
