@@ -25,6 +25,10 @@ import {
   enqueueReviewJobsAction,
 } from '@/app/admin/curation/actions';
 import { readCurationQueue } from '@/lib/library/curation-queue-client';
+import { BandFilterNav } from '@/components/admin/BandFilterNav';
+import { matchesBand } from '@/lib/admin/band-filter';
+import { parseBand } from '@/lib/admin/users-list-math';
+import type { AudienceBand } from '@/lib/learner/audience';
 import { BookDetailModal } from './BookDetailModal';
 import { DrainQueueBanner } from './DrainQueueBanner';
 
@@ -80,6 +84,8 @@ export function MyLibraryTab({ books, onRefetch, initialStatus }: MyLibraryTabPr
   const [filter, setFilterState] = useState<StatusFilter>(requestedStatus);
   const [sourceFilter, setSourceFilterState] = useState<SourceFilter>(params.get('source') || 'all');
   const [levelFilter, setLevelFilterState] = useState<LevelFilter>(params.get('level') || 'all');
+  // 구간 필터(?band=, ⑦-3) — 주소가 정본이라 상태를 따로 두지 않는다. 읽히는 칸이 없는 책은 전체에서만 보인다.
+  const band = parseBand(params.get('band') ?? undefined);
   const [titleSearch, setTitleSearchState] = useState(params.get('q') || '');
   const [rightsFilter, setRightsFilterState] = useState<RightsReviewFilter>((params.get('rights') as RightsReviewFilter | null) || 'all');
   const [selectedBook, setSelectedBookState] = useState<LibraryBookAdminRow | null>(() => books.find((book) => book.id === selectedId) ?? null);
@@ -90,6 +96,13 @@ export function MyLibraryTab({ books, onRefetch, initialStatus }: MyLibraryTabPr
     if (key === 'status' && value !== 'ready' && url.searchParams.get('view') === 'review') url.searchParams.set('view', 'library');
     updateAdminUrl(url);
   }
+  const bandHref = (b: AudienceBand | null): string => {
+    const sp = new URLSearchParams(params.toString());
+    sp.delete('page');
+    if (b) sp.set('band', b); else sp.delete('band');
+    const qs = sp.toString();
+    return qs ? `?${qs}` : '?';
+  };
   const setFilter = (value: StatusFilter) => { setFilterState(value); setQuery('status', value); };
   const setSourceFilter = (value: SourceFilter) => { setSourceFilterState(value); setQuery('source', value === 'all' ? null : value); };
   const setLevelFilter = (value: LevelFilter) => { setLevelFilterState(value); setQuery('level', value === 'all' ? null : value); };
@@ -206,6 +219,10 @@ export function MyLibraryTab({ books, onRefetch, initialStatus }: MyLibraryTabPr
     if (rightsFilter !== 'all') {
       list = list.filter((b) => matchesRightsReviewFilter(b.rights_review, rightsFilter));
     }
+    // 구간 필터 — 읽히는 칸(readable_from_v)이 구간 범위 안인 책만
+    if (band) {
+      list = list.filter((b) => matchesBand(band, b.readable_from_v));
+    }
     // v06.34 — 제목·저자 검색 필터 (대소문자 무시)
     const q = titleSearch.trim().toLowerCase();
     if (q) {
@@ -221,7 +238,7 @@ export function MyLibraryTab({ books, onRefetch, initialStatus }: MyLibraryTabPr
       return list.filter((b) => b.status !== 'queued' && IN_PROGRESS_STATUSES.includes(b.status));
     }
     return list.filter((b) => b.status === (filter as BookStatus));
-  }, [books, filter, sourceFilter, levelFilter, rightsFilter, titleSearch]);
+  }, [books, filter, sourceFilter, levelFilter, rightsFilter, band, titleSearch]);
 
   const pagination = curationPage(visible, params.get('page'));
   const pageRows = pagination.rows;
@@ -644,6 +661,8 @@ export function MyLibraryTab({ books, onRefetch, initialStatus }: MyLibraryTabPr
             </button>
           )}
         </div>
+
+        <BandFilterNav band={band} hrefFor={bandHref} className="mb-0 w-full" />
 
         <div className="flex flex-wrap items-center gap-2">
           {/* Source filter — sources sorted by count, only shows actual data */}

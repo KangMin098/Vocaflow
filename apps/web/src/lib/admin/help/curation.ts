@@ -133,6 +133,11 @@ export const LCP_HELP: HelpRegistry = {
               'T + 소스 tier(S/A/B/C/M). tier 는 레벨 판정 confidence 계산에 그대로 들어간다 — Std Ebooks·OpenStax 가 S, Gutenberg 가 B.',
           },
           {
+            label: '구간 칩(전체·미취학·초등·중등·고등·일반)',
+            detail:
+              '주소의 ?band= 로 걸린다. 읽히는 칸(readable_from_v)이 그 구간의 겹치는 범위(미취학 V0~V2 · 초등 V1~V6 · 중등 V2~V7 · 고등 V3~V8 · 일반 전체) 안인 책만 남는다. 읽히는 칸을 아직 못 잰 책은 어느 구간에도 안 들어가고 «전체» 에서만 보인다. 다른 필터와 함께 걸린다.',
+          },
+          {
             label: 'V 열의 V값 · 읽힘 값',
             detail:
               '위 숫자는 book_v_level(관리자용 난이도 지수), 아래 「읽힘 Vn」은 readable_from_v — 그 칸에 서면 낱말의 95%를 아는 칸이다. 학습자 서가에는 읽힘 값만 「Vn부터 읽혀요」로 나온다. 둘이 크게 벌어진 책은 레벨 검토 큐 후보로 본다. 비어 있으면(—) 아직 못 잰 것이지 0이 아니다.',

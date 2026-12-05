@@ -10,6 +10,9 @@
 //
 // client/server 양쪽에서 import 한다 — 'server-only' 를 넣지 말 것.
 
+import { parseBand } from '@/lib/admin/users-list-math'
+import type { AudienceBand } from '@/lib/learner/audience'
+
 import type { ArticleStatus, ArticleStatusCounts } from './types'
 import { ARTICLE_IN_PROGRESS_STATUSES } from './types'
 
@@ -57,6 +60,8 @@ export interface ArticleConsoleView {
   status: ArticleStatusFilter
   /** 소스 필터 (library_articles.source). null = 전체. */
   source: string | null
+  /** 구간 필터(?band=, 읽히는 칸이 구간 범위 안인 글만). null = 전체. */
+  band: AudienceBand | null
   /** 0-based 페이지 번호. */
   page: number
 }
@@ -84,7 +89,7 @@ export type ConsoleSearchParams = Record<string, ParamValue> | URLSearchParams
  * `/admin/articles?stage=review` 처럼 **화면은 뜨는데 조건만 사라지는** 링크가 생긴다 —
  * `route-query-params.test.ts` 가 이 상수를 읽어 그 어긋남을 잡는다.
  */
-export const QUERY_KEYS = ['stage', 'status', 'src', 'page'] as const
+export const QUERY_KEYS = ['stage', 'status', 'src', 'band', 'page'] as const
 type QueryKey = (typeof QUERY_KEYS)[number]
 
 function readParam(params: ConsoleSearchParams | undefined, key: QueryKey): string | null {
@@ -115,10 +120,12 @@ export function parseArticleConsoleView(params?: ConsoleSearchParams): ArticleCo
   const rawSource = readParam(params, 'src')
   const source = rawSource && rawSource.trim() ? rawSource.trim() : null
 
+  const band = parseBand(readParam(params, 'band') ?? undefined)
+
   const rawPage = Number.parseInt(readParam(params, 'page') ?? '', 10)
   const page = Number.isFinite(rawPage) && rawPage > 0 ? rawPage : 0
 
-  return { stage, status, source, page }
+  return { stage, status, source, band, page }
 }
 
 /**
@@ -130,6 +137,7 @@ export function articleConsoleQuery(view: ArticleConsoleView): string {
   if (view.stage !== 'coverage') p.set('stage', view.stage)
   if (view.status !== defaultStatusFilter(view.stage)) p.set('status', view.status)
   if (view.source) p.set('src', view.source)
+  if (view.band) p.set('band', view.band)
   if (view.page > 0) p.set('page', String(view.page))
   return p.toString()
 }

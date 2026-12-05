@@ -23,6 +23,8 @@ import { createClient } from '@/lib/supabase/server'
 import { createAdminClient } from '@/lib/supabase/admin'
 import { requireAdmin } from '@/lib/auth/require-admin'
 import { pagedSelect } from '@/lib/supabase/paged-select'
+import { bandRungRange } from '@/lib/admin/band-filter'
+import type { AudienceBand } from '@/lib/learner/audience'
 
 import { CEFR_ORDER, REGISTERS, coverageKey } from './source-guide'
 import { articleRungSupply, type ArticleRungSupply } from './rung-supply'
@@ -71,6 +73,8 @@ interface QueryResult {
 interface Builder extends PromiseLike<QueryResult> {
   eq(column: string, value: unknown): Builder
   in(column: string, values: readonly unknown[]): Builder
+  gte(column: string, value: unknown): Builder
+  lte(column: string, value: unknown): Builder
   order(column: string, opts?: { ascending?: boolean; nullsFirst?: boolean }): Builder
   range(from: number, to: number): Builder
 }
@@ -240,6 +244,8 @@ export interface ListAdminArticlesOptions {
   statuses?: readonly ArticleStatus[]
   /** library_articles.source 필터 (voa · nasa …). */
   source?: string | null
+  /** 구간 필터 — 읽히는 칸(readable_from_v)이 구간 범위 안인 글만. null/없음 = 전체. */
+  band?: AudienceBand | null
   /** 0-based 페이지. */
   page?: number
   /** 한 페이지 행 수 — PostgREST 상한(1,000) 이하만 의미가 있다. */
@@ -254,18 +260,20 @@ export interface ListAdminArticlesOptions {
  * 글에 갈 길이 사라진다.
  */
 export async function countAdminArticles(
-  options: Pick<ListAdminArticlesOptions, 'statuses' | 'source'> = {},
+  options: Pick<ListAdminArticlesOptions, 'statuses' | 'source' | 'band'> = {},
 ): Promise<number | null> {
-  const { statuses, source = null } = options
+  const { statuses, source = null, band = null } = options
+  const range = bandRungRange(band)
   const sb = await db()
   return countRows(
     (b) => {
       let q = b
       if (statuses && statuses.length > 0) q = q.in('status', statuses)
       if (source) q = q.eq('source', source)
+      if (range) q = q.gte('readable_from_v', range.min).lte('readable_from_v', range.max)
       return q
     },
-    `목록(${statuses?.join('/') ?? '전체'}${source ? ` · ${source}` : ''})`,
+    `목록(${statuses?.join('/') ?? '전체'}${source ? ` · ${source}` : ''}${band ? ` · 구간 ${band}` : ''})`,
     sb,
   )
 }
@@ -279,7 +287,8 @@ export async function countAdminArticles(
 export async function listAdminArticles(
   options: ListAdminArticlesOptions = {},
 ): Promise<ArticleAdminRow[]> {
-  const { statuses, source = null } = options
+  const { statuses, source = null, band = null } = options
+  const range = bandRungRange(band)
   const pageSize = Math.max(1, Math.min(options.pageSize ?? 100, 1000))
   const page = Math.max(0, options.page ?? 0)
   const from = page * pageSize
@@ -291,6 +300,7 @@ export async function listAdminArticles(
   let q = sb.from(TABLE).select(LIST_COLUMNS)
   if (statuses && statuses.length > 0) q = q.in('status', statuses)
   if (source) q = q.eq('source', source)
+  if (range) q = q.gte('readable_from_v', range.min).lte('readable_from_v', range.max)
 
   const { data, error } = await q
     .order('updated_at', { ascending: false })

@@ -4,12 +4,22 @@ import Link from 'next/link'
 import { Layers, ExternalLink, ArrowLeft, AlertTriangle, CheckCircle2 } from 'lucide-react'
 import { AdminPageHeader } from '@/components/admin/AdminPageHeader'
 import { AdminScreenHelp } from '@/components/admin/AdminScreenHelp'
+import { BandFilterNav } from '@/components/admin/BandFilterNav'
+import { matchesBand } from '@/lib/admin/band-filter'
+import { parseBand } from '@/lib/admin/users-list-math'
 import { fetchVcbCollections } from '@/lib/vcb/server/runs'
 
 export const dynamic = 'force-dynamic'
 
-export default async function VcbCollectionsPage() {
-  const collections = await fetchVcbCollections()
+export default async function VcbCollectionsPage({
+  searchParams,
+}: {
+  searchParams?: Record<string, string | string[] | undefined>
+} = {}) {
+  // 구간 필터(?band=, ⑦-3) — 묶음 난이도 칸(set_v_level)이 구간 범위 안인 것만. 칸을 못 잰 세트는 전체에서만 보인다.
+  const band = parseBand(searchParams?.band)
+  const all = await fetchVcbCollections()
+  const collections = all.filter((c) => matchesBand(band, c.set_v_level))
 
   return (
     <div>
@@ -31,8 +41,14 @@ export default async function VcbCollectionsPage() {
 
       <AdminScreenHelp screen="vocab-collections" className="mb-6" />
 
+      <BandFilterNav
+        band={band}
+        hrefFor={(b) => (b ? `/admin/vocab/collections?band=${b}` : '/admin/vocab/collections')}
+        className="mt-6"
+      />
+
       {collections.length > 0 ? (
-        <div className="flex flex-col gap-3 mt-8">
+        <div className="flex flex-col gap-3 mt-4">
           {collections.map((c) => {
             const mismatch = c.actual_word_count !== c.word_count
             return (
@@ -143,10 +159,12 @@ export default async function VcbCollectionsPage() {
           style={{ background: 'var(--bg)', borderColor: 'var(--bd)' }}
         >
           <p className="font-display text-base font-semibold m-0 mb-2" style={{ color: 'var(--t1)' }}>
-            아직 발행된 컬렉션이 없습니다
+            {band ? '이 구간에 드는 컬렉션이 없습니다' : '아직 발행된 컬렉션이 없습니다'}
           </p>
           <p className="font-body text-sm m-0" style={{ color: 'var(--t3)' }}>
-            run 을 Publish 단계까지 완료하면 여기에 발행 컬렉션이 표시됩니다.
+            {band
+              ? '묶음 난이도 칸이 구간 범위 밖이거나 아직 못 잰 세트는 「전체」에서만 보입니다.'
+              : 'run 을 Publish 단계까지 완료하면 여기에 발행 컬렉션이 표시됩니다.'}
           </p>
         </div>
       )}

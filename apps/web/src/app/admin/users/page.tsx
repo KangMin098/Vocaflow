@@ -3,7 +3,7 @@
 //
 // 수치는 DB 실측만 쓴다(KPI 는 dashboard-stats, 목록은 user_profiles + auth 이메일).
 // 내부/합성 판정은 lib/admin/account-classification.ts 하나를 쓴다 — 이메일 도메인은 힌트일 뿐이다.
-// 구독·제재는 셀 곳이 없어 0 이 아니라 — 로 둔다. 열람 기록(audit_logs)은 아직 적용 전이라 남기지 않는다.
+// 구독·제재는 셀 곳이 없어 0 이 아니라 — 로 둔다. 열람은 audit_logs(view.user_list)에 남긴다 — 이메일·검색어 원문은 넣지 않는다.
 
 import { Crown, Search, TrendingUp, UserX, Users } from 'lucide-react'
 import Link from 'next/link'
@@ -13,6 +13,7 @@ import { AdminPageHeader } from '@/components/admin/AdminPageHeader'
 import { AdminScreenHelp } from '@/components/admin/AdminScreenHelp'
 import { MockDataBanner } from '@/components/admin/MockDataBanner'
 import { fmt, getAdminDashboardStats } from '@/lib/admin/dashboard-stats'
+import { auditView } from '@/lib/admin/audit'
 import { fetchUsersPage, type UserRow } from '@/lib/admin/users-list'
 import {
   BAND_LABEL,
@@ -61,6 +62,8 @@ export default async function AdminUsersPage({
   const band = parseBand(searchParams?.band)
   const q = cleanSearch(searchParams?.q)
   const page = parsePage(searchParams?.page)
+
+  await auditView('view.user_list', { band: band ?? 'all', has_q: q !== null, page })
 
   const admin = createAdminClient()
   const [stats, list] = await Promise.all([

@@ -1,11 +1,12 @@
 // apps/web/src/app/admin/users/guardians/page.tsx
-// 보호자 연결(guardian_links) — 조회 전용. 열람 기록은 audit_logs 적용 뒤에 붙인다.
+// 보호자 연결(guardian_links) — 조회 전용. 열람은 audit_logs(view.guardians)에 남는다.
 
 import { ShieldCheck } from 'lucide-react'
 
 import { AdminPageHeader } from '@/components/admin/AdminPageHeader'
 import { AdminScreenHelp } from '@/components/admin/AdminScreenHelp'
 import { ReadOnlyTable } from '@/components/admin/ReadOnlyTable'
+import { auditView } from '@/lib/admin/audit'
 import { fetchGuardianLinks } from '@/lib/admin/users-relations'
 import { parsePage } from '@/lib/admin/users-list-math'
 import { requireAdmin } from '@/lib/auth/require-admin'
@@ -24,6 +25,7 @@ export default async function AdminGuardiansPage({
 }) {
   await requireAdmin('/admin/users/guardians')
   const page = parsePage(searchParams?.page)
+  await auditView('view.guardians', { page })
   const res = await fetchGuardianLinks(createAdminClient(), page)
   return (
     <div className="pb-10">

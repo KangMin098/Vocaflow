@@ -373,7 +373,7 @@ export const OPS_HELP: HelpRegistry = {
       ],
       cautions: [
         '조회 전용이다 — 제재·플랜 변경·초대 같은 조치는 이 화면에 없다.',
-        '열람 기록(audit_logs)이 아직 적용되지 않아 누가 이 목록을 봤는지는 남지 않는다. 개인 정보가 들어 있으니 화면 캡처를 공유하지 않는다.',
+        '열람은 audit_logs 에 남는다(view.user_list — 구간·검색 유무·쪽만, 이메일은 안 남긴다). 개인 정보가 들어 있으니 화면 캡처를 공유하지 않는다.',
         '조회가 실패하면 0명이 아니라 «읽지 못했습니다» 로 보인다.',
       ],
       seeAlso: [
@@ -393,7 +393,7 @@ export const OPS_HELP: HelpRegistry = {
       ],
       cautions: [
         '보호자 가입 흐름이 아직 열리지 않아 비어 있을 수 있다 — 비어 있는 것과 조회 실패는 문구가 다르다.',
-        '열람 기록(audit_logs)은 아직 없다.',
+        '열람은 audit_logs 에 남는다(view.guardians).',
       ],
       seeAlso: [{ label: '계정 목록', href: '/admin/users' }],
     },
@@ -406,7 +406,7 @@ export const OPS_HELP: HelpRegistry = {
         { label: '동의한 사람', detail: '만 14세 미만은 보호자가 대신 동의하므로 계정과 다를 수 있다.' },
         { label: '철회 시각', detail: '비어 있으면 «유지 중». 철회돼도 행은 지워지지 않고 이력으로 남는다.' },
       ],
-      cautions: ['동의 화면이 아직 열리지 않아 비어 있을 수 있다.', '열람 기록(audit_logs)은 아직 없다.'],
+      cautions: ['동의 화면이 아직 열리지 않아 비어 있을 수 있다.', '열람은 audit_logs 에 남는다(view.consents).'],
       seeAlso: [{ label: '계정 목록', href: '/admin/users' }],
     },
   },

@@ -1,11 +1,12 @@
 // apps/web/src/app/admin/users/consents/page.tsx
-// 동의 기록(user_consents) — 조회 전용. 열람 기록은 audit_logs 적용 뒤에 붙인다.
+// 동의 기록(user_consents) — 조회 전용. 열람은 audit_logs(view.consents)에 남는다.
 
 import { ClipboardCheck } from 'lucide-react'
 
 import { AdminPageHeader } from '@/components/admin/AdminPageHeader'
 import { AdminScreenHelp } from '@/components/admin/AdminScreenHelp'
 import { ReadOnlyTable } from '@/components/admin/ReadOnlyTable'
+import { auditView } from '@/lib/admin/audit'
 import { fetchConsents } from '@/lib/admin/users-relations'
 import { parsePage } from '@/lib/admin/users-list-math'
 import { requireAdmin } from '@/lib/auth/require-admin'
@@ -21,6 +22,7 @@ export default async function AdminConsentsPage({
 }) {
   await requireAdmin('/admin/users/consents')
   const page = parsePage(searchParams?.page)
+  await auditView('view.consents', { page })
   const res = await fetchConsents(createAdminClient(), page)
   return (
     <div className="pb-10">
