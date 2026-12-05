@@ -5,6 +5,7 @@
 // 폴백 해시는 artPlate 도입 직전 출력(2026-12-05, 전 시리즈 × 대기/완료 × 112·168·240 × 고정/유동 = 2052장)을
 // 도입 전 코드와 나란히 돌려 같음을 확인한 뒤 고정한 값이다. 카탈로그·표지 배치를 의도적으로 바꾸면
 // 이 값도 함께 바뀐다 — 그때는 brandFingerprint · legacy-cover-lock 과 같이 이유를 적고 갱신한다.
+// 갱신 2026-12-05: 한 권짜리 시리즈 사다리 막대 높이 NaN → maxH(cover.ts). 기존 19권 잠금은 그대로다.
 
 import { createHash } from 'node:crypto'
 import { describe, expect, it } from 'vitest'
@@ -13,7 +14,7 @@ import { coverSvg, coverTextZones, type CoverSpec } from './cover'
 import { SERIES_CATALOG } from './series-catalog'
 import { volumeIdentityOf } from './volume-identity'
 
-const FALLBACK_HASH = 'c4c2d55b105f9e6feb4d3282b8bc8835991017674823f6628c89ae4036d8c13b'
+const FALLBACK_HASH = '7b23543a042ccc58af3a3754b57785b1c0ebc5e14659e0251d1f5a01b2885762'
 
 function allSpecs(): CoverSpec[] {
   const out: CoverSpec[] = []
@@ -62,7 +63,11 @@ describe('표지 그림 판', () => {
         for (const w of [112, 168, 240])
           for (const fluid of [false, true]) outs.push(coverSvg({ ...sp, pending }, w, { fluid }))
     expect(outs.length).toBe(2052)
-    expect(createHash('sha256').update(outs.join('\n')).digest('hex')).toBe(FALLBACK_HASH)
+    // 한 권짜리 시리즈의 사다리 막대가 NaN 이던 결함(2026-12-05 화면 확인)이 다시 오지 않게 한다.
+    expect(outs.filter((o) => o.includes('NaN')).length).toBe(0)
+    const got = createHash('sha256').update(outs.join('\n')).digest('hex')
+    if (process.env.PRINT_FALLBACK_HASH) console.log('FALLBACK_HASH=' + got)
+    expect(got).toBe(FALLBACK_HASH)
   })
 
   it('브랜드 권에 그림 판을 깔면 <image> 층이 들어가고 표식은 빠진다 · 신원 글자는 그대로', () => {
