@@ -26,3 +26,19 @@
 
 ## 판독 한계
 113장 중 핵심 단계 위주로 판독(다섯 구간 전부 동일 단계 대조는 다음 회차). 1440 서재·기록 일부와 general 375 는 미판독/미캡처.
+
+## 보충 — 독립 걷기 자동 측정(중등 1440·375 · DOM 탐침)
+
+시험 계정 5개(개발 DB, `.env.seg-walk.local` · gitignore 확인)로 걸었다. 중등만 자동 탐침 수치가 남았고, 나머지 구간은 캡처만(20:02 이후 localhost:3000 이 60초 무응답 → 실행 중단, general-375 미캡처).
+
+| # | 구간 | 단계 | 폭 | 캡처 | 결함 | 의심 소스 |
+|---|---|---|---|---|---|---|
+| 10 | 중등 | 서재 /library/books | 375 | middle-375-10-library.png | 가로 넘침 24px(scrollWidth−innerWidth) · 페이지 16,000px 길이 | apps/web/src/app/(main)/library/books |
+| 11 | 중등 | 서재 → 책 열기 | 1440·375 | middle-*-11-library-item.png | `main` 안에 책 상세/읽기 링크(/library/books/<id>·/text/)가 첫 화면에 없음 — 첫 링크가 자기 목록(/library/books) · 「읽기」 단추 없음 → 읽히는 책을 열지 못함(막다른 길 또는 카드가 링크 아님) | library 목록 카드 컴포넌트 |
+| 12 | 중등 | 과정 /reading-lab | 1440·375 | middle-*-09-course.png | 44px 미만 대상 13개(낱말 사이 「/」 끊기 단추) | apps/web/src/app/(main)/reading-lab |
+| 13 | 중등 | /start 결과 ↔ 과정 | 1440 | middle-1440-06-start-result.png · middle-375-09-course.png | 같은 V4 인데 「짧은 글 21」과 「V4 발행 글 66편」 — 숫자 정의 불일치(같은 칸 수치가 둘) | components/start/StartFlow.tsx OpenThings · reading-lab 로더 |
+| 14 | 중등 | 오늘 /hub | 1440 | middle-1440-08-hub.png | 학습자 오늘 화면 아래에 홍보 섹션(「고전 293권 글 380편」·「학급과 함께, 초대코드」 교사 홍보·「START TODAY」) — 글자 과다·구간 무관 메뉴 · V4 학습자에게 B1·6~18시간 고전이 「새로 들어온 고전」으로 | app/(main)/hub · 대문 섹션 재사용 |
+| 15 | 중등 | 화면 전환 | 1440 | (console) | `Failed to fetch RSC payload` 2회(/reading-lab · /library/books 이동 시) — 서버 과부하 신호 | dev 서버 |
+| 16 | 공통 | 대문 · /for/middle | 1440·375 | middle-*-01-gate.png · -02-for.png | 44px 미만 대상 8~9개 · 대문에 220자 넘는 문단 1 · 「준비 중」 문구 노출 | app/page.tsx · (marketing)/for |
+
+배치(/start)는 중등에서 band→path→grade→낱말 6→토막→시작 까지 끊김 없이 저장, 다음 화면 /hub(V4 표시 확인).
