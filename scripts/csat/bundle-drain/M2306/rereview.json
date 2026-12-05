@@ -1,0 +1,14 @@
+{
+  "exam": "M2306",
+  "reviewer": "independent-rereview",
+  "target_sha": "30ec4a40df0763f1f640f3836b640b37fc5509f1",
+  "source": "apps/web/src/lib/csat/items/M2306.json vs scripts/csat/bundle-drain/M2306/input.json",
+  "scope": "review.json 실패 항목(#29) + 표본 4(#28 #30 #35 #41) · 화법 제외",
+  "items": {
+    "M2306#29": { "pass": true, "problems": [] },
+    "M2306#28": { "pass": true, "problems": [] },
+    "M2306#30": { "pass": true, "problems": [] },
+    "M2306#35": { "pass": true, "problems": [] },
+    "M2306#41": { "pass": false, "problems": ["사실 과장: 오답 ④ long 해설 「무행동으로만 이어져요」·short 「무행동으로 이어질 뿐」 — 지문 sentence:5 는 모두가 강하게 반응하면 경계하게 된다(he is likely to become alert)고 해 주위를 보는 일이 무행동으로만 이어지지 않는다. 「군중이 수동적이면 무행동으로 이어진다」처럼 조건을 붙여야 함"] }
+  }
+}
