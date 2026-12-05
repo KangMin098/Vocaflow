@@ -9,7 +9,7 @@
 import Link from 'next/link'
 import { useSearchParams } from 'next/navigation'
 import { useNavV3 } from '@/components/csat/nav/CsatNav'
-import { FlowGate } from '@/components/csat/flows/FlowGate'
+import { FlowDialog, FlowGate } from '@/components/csat/flows/FlowGate'
 import { useCallback, useContext, useEffect, useMemo, useRef, useState, type FormEvent, type KeyboardEvent, type ReactNode } from 'react'
 
 import { track } from '@/lib/analytics/client'
@@ -310,6 +310,9 @@ export function GoalReachScreen(props: Props) {
   const savePlan = (choices: PlanChoice[], dailyBasics: boolean) => run(async () => { const out = await post({ action: 'plan', clientKey: uuid(), choices, dailyBasics }); setView(out.view as GoalReachView); if ('bank' in out) setBank((out.bank ?? null) as BankView | null)
               for (const c of choices) if (c.product && !view.lines.some((l) => l.cell === c.cell && l.product?.id === c.product!.id)) track({ name: 'csat_goal_bank_product_added', props: { basis: view.basis, lessons_per_week: c.product.lessonsPerWeek } }); planSaved(out.view as GoalReachView, view.planFrozen ? 'edit' : 'first', dailyBasics); setNotice(view.planFrozen ? `고친 계획을 저장했어요. ${planDiffSays(view, out.view as GoalReachView)}` : '계획을 저장했어요. 고른 대로 계획해요.'); if (!bookCell) { if (screenV2) setActiveTab('plan'); window.requestAnimationFrame(() => { const d = document.querySelector<HTMLDetailsElement>('[data-testid="plan-details"]'); if (d) d.open = true; focusSection('plan-h') }) } })
   // 처음 온 학습자(V2) — 지금 걸음 하나만 펼치고 기준 · 다른 입력 · 시험 기록은 접는다(검수 15:45 ②). 다 넣었으면 null(전처럼 모두 펼침)
+  const [flowOpen, setFlowOpen] = useState(false)
+  const [howOpen, setHowOpen] = useState(false)
+  const slimHead =screenV2 && props.basis.current !== null && view.stage === 'ready' && props.sessions.length > 0
   const setupNow = props.screenV2 && props.basis.current !== null ? firstSetupStep({ hasGoal: props.goal?.targetGrade != null, hasDate: Boolean(props.goal?.targetDate && props.goal?.weeklyMinutes), hasSheet: props.sessions.length > 0 }) : null
   return (
     <PlainContext.Provider value={props.screenV2 === true}>
@@ -322,8 +325,21 @@ export function GoalReachScreen(props: Props) {
       const tab = tabForAnchor(href.slice(1)); if (tab) setActiveTab(tab)
       for (let node = target?.parentElement; node; node = node.parentElement) if (node instanceof HTMLDetailsElement) node.open = true
     }}>
-      {navV3 && activeTab === 'today' && <FlowGate kind="map" cta={view.stage === 'ready' ? { label: '오늘 꼭지 열기', href: '/csat/goal' } : { label: '목표와 시험 결과 넣기', href: '/csat/goal?tab=inputs' }} />}
-      <header className="mb-6">
+      {navV3 && activeTab === 'today' && <FlowGate kind="map" bandless={slimHead} cta={view.stage === 'ready' ? { label: '오늘 꼭지 열기', href: '/csat/goal' } : { label: '목표와 시험 결과 넣기', href: '/csat/goal?tab=inputs' }} />}
+      {slimHead ? (
+        // 응답지가 있으면 머리는 제목 한 줄 — 「다시 보기」 · 「지도를 읽는 방법」은 제목 줄 오른쪽 작은 링크(검수 묶음3 ⑤)
+        <header className="mb-3" data-testid="head-slim">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h1 className="text-2xl font-semibold">내 학습지도</h1>
+            <div className="flex items-center gap-4 text-xs text-[var(--t2)]">
+              {navV3 && <button type="button" className="min-h-[44px] underline underline-offset-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)]" aria-haspopup="dialog" onClick={() => setFlowOpen(true)} data-testid="head-flow-again">다시 보기</button>}
+              <button type="button" className="min-h-[44px] underline underline-offset-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)]" aria-expanded={howOpen} aria-controls="head-how" onClick={() => setHowOpen((v) => !v)} data-testid="term-cell-more">지도를 읽는 방법</button>
+            </div>
+          </div>
+          {howOpen && <div id="head-how" className="text-sm text-[var(--t2)]"><p>{V2_INTRO}</p><p data-testid="term-cell">{V2_GLOSS_LINE}</p></div>}
+          {flowOpen && <FlowDialog kind="map" onClose={() => setFlowOpen(false)} />}
+        </header>
+      ) : <header className="mb-6">
         <h1 className="text-2xl font-semibold">{props.screenV2 ? '내 학습지도' : '목표까지'}</h1>
         {props.screenV2 ? (<>
         <p className="mt-2 text-sm text-[var(--t2)]" data-testid="intro-v2">시험 결과에서 채울 자리를 찾고, 오늘 연습할 꼭지로 이어 가요.</p>
@@ -332,7 +348,7 @@ export function GoalReachScreen(props: Props) {
         <p className="mt-2 text-[var(--t2)]">여기서는 문제를 풀지 않아요. 밖에서 푼 수능 · 모의평가 · 학력평가의 응답지(내가 고른 답 45개)를 넣으면 지금 채워진 칸을 보여 주고, 목표 등급에 필요한 칸을 채울 계획을 세워요. 무엇을 할지는 내가 정해요.</p>
         <p className="mt-1 text-[var(--t2)]" data-testid="term-cell">칸은 문제 유형 하나와 난도 한 단계가 만나는 자리예요. 채울 칸은 목표 등급에 필요한데 아직 안정이 아닌 칸이에요.</p>
         </>)}
-      </header>
+      </header>}
       {/* 「다음에 할 것」 한 줄(LONG_B 4단계) — 화면이 길어 다음 일이 아래에 묻히지 않게 맨 위에 하나만 */}
       {/* 흐름 띠(4걸음)는 새 길 탭에서 뺀다 — 응답지 전 단계에서만 남긴다(06 묶음 3) */}
       {props.screenV2 && view.stage !== 'ready' && <GoalJourneyV2 view={view} />}

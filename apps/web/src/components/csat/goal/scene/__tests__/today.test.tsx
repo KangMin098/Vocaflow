@@ -6,7 +6,7 @@ import { describe, expect, it, vi } from 'vitest'
 vi.mock('@/lib/analytics/client', () => ({ track: vi.fn() }))
 import { evidenceFixture } from '../../../../../../../../scripts/design/fixtures/goal-evidence'
 import { GoalEvidencePathV2 } from '../../v2/GoalEvidencePathV2'
-import { GuideSceneV2, reasonBarsOf } from '../../v2/GuideSceneV2'
+import { GuideSceneV2, reasonBarsOf, reasonNoteOf, reasonSentenceOf, reasonShownOf } from '../../v2/GuideSceneV2'
 import { roadStripSays } from '../../v2/RoadStripV2'
 import { WalkScene, WALK_MARK, WALK_DOT_R } from '../WalkScene'
 import { MARK, ROW_H, STEP_R, STEP_ROW_Y, NAME_SIZE } from '../layout'
@@ -79,6 +79,18 @@ describe('자리 카드 ② 까닭 · 다른 탭 띠', () => {
     expect(bars.length).toBe(f.view.gap!.order.filter((g) => g.step === first.step).length)
     expect(bars.map((b) => b.points)).toEqual([...bars.map((b) => b.points)].sort((a, b) => b - a))
     expect(reasonBarsOf(f.view, 'NONE')).toEqual([])
+  })
+  it('검수 묶음3 ③: 막대는 다섯 개까지 · 고른 자리 포함 · 아직 정할 수 없는 자리는 말과 함께', () => {
+    const bars = Array.from({ length: 8 }, (_, i) => ({ cell: `C${i}`, name: `자리 ${i}`, points: 10 - i, short: (i === 0 ? 'none' : i === 1 ? 2 : 0) as number | 'none' }))
+    const a = reasonShownOf(bars, 'C2')
+    expect(a.shown).toHaveLength(5)
+    expect(a.more).toBe(3)
+    expect(reasonShownOf(bars, 'C7').shown.map((b) => b.cell)).toEqual(['C0', 'C1', 'C2', 'C3', 'C7'])
+    expect(reasonSentenceOf(bars, 'C2')).toBe('지금 정할 수 있는 자리 중 가장 큰 자리예요.')
+    expect(reasonSentenceOf(bars, 'C3')).toBe('지금 정할 수 있는 자리 중 배점이 더 큰 자리가 먼저예요.')
+    expect(reasonNoteOf(bars[0])).toBe('아직 본 문제가 없어요')
+    expect(reasonNoteOf(bars[1])).toBe('2문제 더 보면 정해져요')
+    expect(reasonNoteOf(bars[2])).toBe('')
   })
   it('띠: 남은 자리 수와 「먼저」 이름 한 줄', () => {
     const f = evidenceFixture()

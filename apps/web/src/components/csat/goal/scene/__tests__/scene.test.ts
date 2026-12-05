@@ -32,7 +32,10 @@ describe('guide scene layout', () => {
     const l = sceneLayout(data, 358, null, 0)
     const last = l.road[l.road.length - 1]
     expect(last.x + last.w).toBeCloseTo(358, 3)
-    expect(sceneLayout(data, 358, 'R3-D2', 2).height).toBe(sceneHeight(data, 358))
+    expect(sceneLayout(data, 358, 'R3-D2', 2).height).toBe(sceneHeight(data, 358, 'R3-D2'))
+    // 닫힌 상태는 열린 여유를 미리 잡지 않는다(검수 묶음3 ①)
+    expect(l.height).toBeLessThan(sceneLayout(data, 358, 'R3-D2', 2).height)
+    expect(l.height).toBe(sceneHeight(data, 358, null))
   })
   it('hit boxes are at least 44px tall', () => {
     for (const p of [0, 1, 2]) for (const h of hitBoxes(sceneLayout(data, 358, p ? 'R3-D2' : null, p), data, p ? 'R3-D2' : null)) expect(h.box.h).toBeGreaterThanOrEqual(44)

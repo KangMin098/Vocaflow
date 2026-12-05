@@ -12,8 +12,7 @@ export function RoadPath({ data, layout: l, selected, p, hasBook }: { data: Guid
   const first = data.firstId ? l.road[l.roadIndex[data.firstId]] : null
   return (
     <g>
-      <text x={0} y={24} fontSize={24} fontWeight={800} fill={INK}>{data.score === null ? '' : `${data.score}점 · `}{data.grade ?? '—'}등급</text>
-      <text x={l.width} y={24} fontSize={24} fontWeight={800} fill={INK} textAnchor="end">목표 {data.targetGrade ?? '—'}등급</text>
+      {/* 길 양끝의 점수 · 목표 글자는 뺐다 — 머리 「78점 · 3등급 → 목표 2등급」과 겹친다(검수 묶음3 ⑥) */}
       <line x1={0} x2={last ? last.x + last.w : l.width} y1={y} y2={y} stroke={INK} strokeWidth={2} />
       {data.road.map((r, i) => {
         const c = l.road[i]

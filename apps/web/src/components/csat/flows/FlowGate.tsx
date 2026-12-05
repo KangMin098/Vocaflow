@@ -61,11 +61,12 @@ export function FlowBand({ kind }: { kind: FlowKind }) {
 }
 
 /** 각 메뉴 첫 탭의 맨 위 */
-export function FlowGate({ kind, cta }: { kind: FlowKind; cta?: { label: string; href: string } }) {
+/** bandless — 접힌 상태의 한 줄 띠를 그리지 않는다(「다시 보기」를 화면이 제목 줄의 작은 링크로 따로 둘 때) */
+export function FlowGate({ kind, cta, bandless = false }: { kind: FlowKind; cta?: { label: string; href: string }; bandless?: boolean }) {
   // 서버 그림과 같게 — 처음에는 띠로 그리고, 기기 기억을 읽은 뒤 처음 온 사람에게만 펼친다
   const [state, setState] = useState<'band' | 'open'>('band')
   useEffect(() => { if (!read(kind)) setState('open') }, [kind])
-  if (state === 'band') return <FlowBand kind={kind} />
+  if (state === 'band') return bandless ? null : <FlowBand kind={kind} />
   return (
     <div style={{ marginBottom: 16 }}>
       <RefFlow kind={kind} cta={cta ?? FLOW_CTA[kind]} onEnd={() => fold(kind)} onSkip={() => { fold(kind); setState('band') }} />

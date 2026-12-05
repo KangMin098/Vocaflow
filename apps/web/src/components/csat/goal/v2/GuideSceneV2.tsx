@@ -116,7 +116,14 @@ export function GuideSceneV2({ view, goal, bank, sheets, onBook, onSelect }: {
   const layout = sceneLayout(shownData, width, selected, selected ? shownStage : 0)
   const hits = hitBoxes(layout, shownData, selected)
   const m = sel ? goalEvidenceOf(view, goal, bank, sheets, sel.id as CellId) : null
-  const reasons = sel ? reasonBarsOf(view, sel.id) : []
+  const reasons = sel ? reasonBarsOf(view, sel.id, data.missing) : []
+  const reasonShown = sel ? reasonShownOf(reasons, sel.id) : { shown: [], more: 0 }
+  // 길 칸 묶음 — 안정 칸 먼저, 그다음 남은 칸(scene types). 수를 그 묶음 바로 아래에 붙인다(검수 묶음3 ⑥)
+  const stableN = data.road.filter((r) => r.stable).length
+  const roadBottom = layout.roadY + layout.cell.h
+  const groupOf = (from: number, to: number) => (to > from ? { x: layout.road[from].x, end: layout.road[to - 1].x + layout.road[to - 1].w } : null)
+  const stableSpan = groupOf(0, stableN)
+  const missingSpan = groupOf(stableN, data.road.length)
   const stable = goalEvidenceOf(view, goal, bank, sheets).stable
   const label = !sel ? `목표까지 남은 자리 ${data.missing.length}개: ${data.missing.map((c) => `${c.name} ${c.correct}/${c.n}`).join(', ')}`
     : shownStage === 1 ? `${sel.name} 회차별 정답 ${sel.sheets.map((x) => `${x.label} ${x.marks.filter(Boolean).length}/${x.marks.length}`).join(', ')}`
@@ -124,13 +131,8 @@ export function GuideSceneV2({ view, goal, bank, sheets, onBook, onSelect }: {
 
   return (
     <section className={s.scene} aria-labelledby="scene-h" onKeyDown={onKey} data-testid="guide-scene" data-open={selected ?? 'none'} data-stage={shownStage} data-rows={rows.length}>
-      <h3 id="scene-h" className={s.sentence} aria-live="polite">{sel && shownStep === 2 ? reasonSentence : sentenceOf(data, selected, shownStage)}</h3>
-      {stable.length > 0 && (
-        <div data-testid="scene-stable">
-          <button type="button" className={s.fold} aria-expanded={stableOpen} onClick={() => setStableOpen((v) => !v)} data-testid="scene-stable-toggle">채운 자리 {stable.length}</button>
-          {stableOpen && <ul className={s.foldList}>{stable.map((id) => { const pc = parseCell(id)!, st = statusOf(view.map, id); return <li key={id}>{taskOf(pc.task).name} · 난도 {pc.level} · {st.correct}/{st.n}</li> })}</ul>}
-        </div>
-      )}
+      {/* 닫힌 길의 자막(남은 자리 수)은 길 그림의 점선 칸 묶음 아래 이름표가 대신한다 — 낭독에는 남긴다(검수 묶음3 ⑥) */}
+      <h3 id="scene-h" className={sel ? s.sentence : s.sr} aria-live="polite">{sel && shownStep === 2 ? reasonSentenceOf(reasons, sel.id) : sentenceOf(data, selected, shownStage)}</h3>
       {/* 자리 카드 머리 — 단계 스위치는 바뀌는 그림 바로 위(같은 시야) */}
       {sel && (
         <div className={s.head} data-testid="scene-card-head">
@@ -144,19 +146,35 @@ export function GuideSceneV2({ view, goal, bank, sheets, onBook, onSelect }: {
           {shownStep === 3 && sel.book && <button type="button" className={s.secondary} onClick={() => onBook(sel.id as CellId)} data-testid="scene-book-open">교재 · 꼭지 보기</button>}
         </div>
       )}
-      {sel && shownStep === 2 && (
-        <ul className={s.bars} data-testid="scene-reason" aria-label="같은 등급 단계 자리의 회당 배점">
-          {reasons.map((r) => (
-            <li key={r.cell} aria-current={r.cell === sel.id ? true : undefined}>
-              <span>{r.name}</span>
-              <span className={s.bar} aria-hidden="true"><span style={{ width: `${Math.round((r.points / reasons[0].points) * 100)}%` }} /></span>
-              <span>{r.points}점{r.cell === sel.id ? ' · 순서의 근거예요' : ''}</span>
-            </li>
-          ))}
-        </ul>
-      )}
       <div ref={wrap} className={s.canvas}>
         <GuideScene data={shownData} width={width} selected={selected} p={p} title={label} />
+        {stableSpan && stable.length > 0 && (
+          <button type="button" className={s.groupLabel} style={{ left: stableSpan.x, top: roadBottom }} aria-expanded={stableOpen}
+            onClick={() => setStableOpen((v) => !v)} data-testid="scene-stable-toggle">채운 자리 {stable.length}</button>
+        )}
+        {missingSpan && (
+          <span className={s.groupText} style={{ left: missingSpan.x, top: roadBottom }} data-testid="scene-missing-label">남은 자리 {data.missing.length}</span>
+        )}
+        {/* ② 까닭 — 열린 자리의 줄 안(① 응답이 있던 자리)에 놓는다. 길은 움직이지 않는다(검수 묶음3 ④) */}
+        {sel && shownStep === 2 && layout.frame && (
+          <div className={s.reasonBox} style={{ top: layout.frame.y + 56, height: Math.max(0, layout.frame.h - 60) }} data-testid="scene-reason-box">
+            <ul className={s.bars} data-testid="scene-reason" aria-label="같은 등급 단계 자리의 회당 배점">
+              {reasonShown.shown.map((r) => {
+                const max = Math.max(1, ...reasonShown.shown.map((x) => x.points))
+                const mine = r.cell === sel.id
+                const note = reasonNoteOf(r)
+                return (
+                  <li key={r.cell} aria-current={mine ? true : undefined} data-faded={note ? 'true' : undefined}>
+                    <span>{r.name}</span>
+                    <span className={s.bar} aria-hidden="true"><span style={{ width: `${Math.round((r.points / max) * 100)}%` }} /></span>
+                    <span>{mine ? `${r.points}점 · 순서의 근거예요` : note || <span className={s.sr}>{r.points}점</span>}{mine && note ? ` · ${note}` : ''}</span>
+                  </li>
+                )
+              })}
+            </ul>
+            {reasonShown.more > 0 && <p className={s.more} data-testid="scene-reason-more">자리 {reasonShown.more}개 더</p>}
+          </div>
+        )}
         {hits.map((h) => {
           const c = rows.find((x) => x.id === h.id)!
           const isOpen = selected === h.id
@@ -171,9 +189,10 @@ export function GuideSceneV2({ view, goal, bank, sheets, onBook, onSelect }: {
           )
         })}
       </div>
+      {stableOpen && stable.length > 0 && <ul className={s.foldList} data-testid="scene-stable">{stable.map((id) => { const pc = parseCell(id)!, st = statusOf(view.map, id); return <li key={id}>{taskOf(pc.task).name} · 난도 {pc.level} · {st.correct}/{st.n}</li> })}</ul>}
       {rest.length > 0 && (
         <div className={s.rest} data-testid="scene-rest">
-          <span className={s.restLabel}>남은 자리 {rest.length}</span>
+          <span className={s.restLabel}>나머지 {rest.length}</span>
           {rest.map((c) => (
             <button key={c.id} id={`scene-cell-${c.id}`} type="button" className={s.pillar} data-faded={c.short ? 'true' : undefined} aria-expanded={selected === c.id}
               style={{ height: 44 + Math.round(16 * (c.n ? 1 - c.correct / c.n : 1)) }} onClick={() => choose(c.id)} data-testid="scene-pillar">
@@ -198,13 +217,36 @@ export function GuideSceneV2({ view, goal, bank, sheets, onBook, onSelect }: {
   )
 }
 
-/** 까닭 — 이 자리와 같은 등급 단계의 남은 자리 · 회당 평균 배점(순서의 근거). 계산은 gap 그대로, 그리기만 */
-export function reasonBarsOf(view: GoalReachView, cell: string): { cell: string; name: string; points: number }[] {
+export interface ReasonBar { cell: string; name: string; points: number; short: number | 'none' }
+
+/** 까닭 — 이 자리와 같은 등급 단계의 남은 자리 · 회당 평균 배점(순서의 근거). 계산은 gap 그대로, 그리기만.
+ *  short 는 장면 자료(SceneCell.short) 그대로 — 아직 정할 수 없어 순서에서 뒤로 간 자리(그림에서 흐림) */
+export function reasonBarsOf(view: GoalReachView, cell: string, missing: SceneCell[] = []): ReasonBar[] {
   const order = view.gap?.order ?? []
   const own = order.find((g) => g.cell === cell)
   if (!own) return []
-  return order.filter((g) => g.step === own.step).map((g) => { const pc = parseCell(g.cell)!; return { cell: g.cell, name: `${taskOf(pc.task).name} · 난도 ${pc.level}`, points: taskOf(pc.task).pointsPerExam } })
+  return order.filter((g) => g.step === own.step).map((g) => { const pc = parseCell(g.cell)!; return { cell: g.cell, name: `${taskOf(pc.task).name} · 난도 ${pc.level}`, points: taskOf(pc.task).pointsPerExam, short: missing.find((c) => c.id === g.cell)?.short ?? 0 } })
     .sort((a, b) => b.points - a.points)
 }
 
-const reasonSentence = '남은 자리 중 회당 배점이 큰 순서예요'
+export const REASON_TOP = 5
+/** 막대는 위에서 다섯 개까지 — 고른 자리가 그 밖이면 다섯째 자리에 넣는다. 나머지는 「자리 N개 더」 */
+export function reasonShownOf(bars: ReasonBar[], cell: string): { shown: ReasonBar[]; more: number } {
+  let shown = bars.slice(0, REASON_TOP)
+  const own = bars.find((b) => b.cell === cell)
+  if (own && !shown.includes(own)) shown = [...shown.slice(0, REASON_TOP - 1), own]
+  return { shown, more: bars.length - shown.length }
+}
+
+/** ② 까닭 자막 — 그림과 같은 말(검수 묶음3 ③) */
+export function reasonSentenceOf(bars: ReasonBar[], cell: string): string {
+  const ready = bars.filter((b) => b.short === 0)
+  const own = bars.find((b) => b.cell === cell)
+  if (!own) return '같은 단계 자리의 배점이에요.'
+  if (own.short !== 0) return '아직 정할 수 없는 자리라 순서에서 뒤로 갔어요.'
+  return ready[0]?.cell === cell || (ready[0] && ready[0].points === own.points) ? '지금 정할 수 있는 자리 중 가장 큰 자리예요.' : '지금 정할 수 있는 자리 중 배점이 더 큰 자리가 먼저예요.'
+}
+
+export function reasonNoteOf(b: ReasonBar): string {
+  return b.short === 'none' ? '아직 본 문제가 없어요' : b.short > 0 ? `${b.short}문제 더 보면 정해져요` : ''
+}

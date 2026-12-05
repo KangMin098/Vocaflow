@@ -35,4 +35,15 @@
 .bar{height:10px;border-radius:5px;background:#dedbd5;position:relative;overflow:hidden}
 .bar span{position:absolute;inset:0 auto 0 0;background:var(--soft);border-radius:5px}
 .bars li[aria-current=true] .bar span{background:var(--ink)}
+/* 길 칸 묶음 아래 수 — 「채운 자리 N」(검은 칸 · 누르면 목록) · 「남은 자리 N」(점선 칸) */
+.groupLabel,.groupText{position:absolute;min-height:44px;display:flex;align-items:flex-start;padding:4px 0 0;font-size:.82rem;font-weight:700;color:var(--ink);background:none;border:0;white-space:nowrap}
+.groupLabel{cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.groupLabel:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.groupText{pointer-events:none;color:var(--soft)}
+/* ② 까닭 — 열린 줄 안. 응답 표시 위를 덮는다 */
+.reasonBox{position:absolute;left:0;right:0;background:#fff;overflow:auto;padding:0 4px}
+.reasonBox .bars{margin:0;gap:3px;font-size:.8rem}
+.reasonBox .bars li{min-height:20px}
+.bars li[data-faded=true]{opacity:.5}
+.more{margin:4px 0 0;font-size:.8rem;color:var(--soft)}
 @media (prefers-reduced-motion:reduce){.primary{transition:none}.primary:active{transform:none}}

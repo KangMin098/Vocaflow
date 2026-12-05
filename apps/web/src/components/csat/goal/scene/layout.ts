@@ -12,7 +12,7 @@ export const TODAY = '#1F5FAF'
 
 export const MARK = 24 // 길 위 표시(최소 20px)
 const GAP = 4
-const ROAD_Y = 50
+const ROAD_Y = 28
 /** 줄 간격 — 걸음 점 줄(+92) 아래에 다음 자리 이름이 붙지 않게 30px 이상 띄운다(검수 묶음1 ④) */
 export const ROW_H = 132
 /** 걸음 점 줄의 줄 안 높이 */
@@ -110,10 +110,13 @@ function bookGeom(c: SceneCell) {
   return { trail, pieceTop, h: pieceTop + 52 + 66 }
 }
 
-export function sceneHeight(data: GuideSceneData, width: number) {
+/** 장면 높이 — 닫힌 상태에서는 줄만큼만. 자리를 열었을 때 쓸 여유를 미리 잡지 않는다(검수 묶음3 ①).
+ *  selected 를 넘기지 않으면(undefined) 예전처럼 가장 큰 열린 높이 */
+export function sceneHeight(data: GuideSceneData, width: number, selected?: string | null) {
   const top = ROAD_Y + cellSize(width).h + 46
   let max = top + data.missing.length * ROW_H
-  for (const c of data.missing) {
+  const open = selected === undefined ? data.missing : data.missing.filter((c) => c.id === selected)
+  for (const c of open) {
     const others = (data.missing.length - 1) * ROW_H
     max = Math.max(max, top + responseGeom(c, width).h + 20 + others, top + bookGeom(c).h + 20 + others)
   }
@@ -201,7 +204,7 @@ export function sceneLayout(data: GuideSceneData, width: number, selected: strin
   }
   const trails: Record<string, Trail> = {}
   for (const c of data.missing) if (c.id !== sel?.id) trails[c.id] = trailOf(c, rows[c.id])
-  return { width, height: sceneHeight(data, width), cell: { w: cw, h: cs.h, gap: cs.gap }, roadY: ROAD_Y, road, roadIndex, rowsTop, contentRight, rows, frame, marks, sheetRows, number, piece, trails }
+  return { width, height: sceneHeight(data, width, selected),cell: { w: cw, h: cs.h, gap: cs.gap }, roadY: ROAD_Y, road, roadIndex, rowsTop, contentRight, rows, frame, marks, sheetRows, number, piece, trails }
 }
 
 /** 누를 수 있는 자리(화면 단추 덮개용). 고른 칸은 틀의 머리줄. */
