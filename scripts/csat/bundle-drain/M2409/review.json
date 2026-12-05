@@ -1,0 +1,18 @@
+{
+  "exam": "M2409",
+  "reviewer": "independent sample reviewer (Claude Opus 5.5)",
+  "reviewed_sha": "fd3fca87f",
+  "sampled": ["M2409#19", "M2409#26", "M2409#29", "M2409#33", "M2409#38", "M2409#44"],
+  "warnings_items": [],
+  "full": false,
+  "delivery": 15,
+  "delivery_note": "학습자 속말 재현·문답 장치·장면 묘사가 살아 있고 오답마다 그 문항 근거로 반박한다. 감점: 여는 말·정답 조각의 장치 틀(「봐 봐 //」「됐지? //」「그럼 선지에서 뭘 맞춘다?」)이 전 문항 같은 위치에 반복돼 리듬이 기계적이다(§5 장치라 실패 사유는 아님).",
+  "items": {
+    "M2409#19": { "pass": true, "problems": [] },
+    "M2409#26": { "pass": true, "problems": [], "note": "noStamp — 오답 조각에 함정 이름·「함정」 없음 확인. 사실(1927·1951·1971 다음 해·2012) 지문과 일치." },
+    "M2409#29": { "pass": true, "problems": [], "note": "어법 포인트 이름 4개 분석과 일치, 정답 realize 근거(remind 대조) 정확." },
+    "M2409#33": { "pass": true, "problems": [], "note": "정답 were only one step away, 오답 5개 함정 이름·반박 근거 일치." },
+    "M2409#38": { "pass": true, "problems": [], "note": "경미: 함정 이름의 괄호 영어 설명(예: (conversion into numbers ↔ binary information))을 긴·짧은 판에 그대로 읽어 어색함 — 분석 이름 그대로라 규격 위반은 아님." },
+    "M2409#44": { "pass": true, "problems": [], "note": "(c)=Toby, 나머지 Sean — 사실 일치. 화자·청자 근거 정확." }
+  }
+}
