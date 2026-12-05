@@ -1,0 +1,217 @@
+{
+  "name": "../bundle-drain/fast/2016",
+  "items": [
+    {
+      "id": "2016#25",
+      "type_id": "R-FACT",
+      "gold": true,
+      "bind": {
+        "analysis_id": "82f0af65-1236-4346-855f-93335ab2f802",
+        "version": 5,
+        "passage_sha": "0f9962cd667a"
+      },
+      "takeaway": {
+        "core": "선지는 지문 진술의 한 성분을 바꾼다.",
+        "method": "주체 · 대상 · 행동 · 때를 하나씩 맞댄다."
+      },
+      "stem": "Protogenes에 관한 다음 글의 내용과 일치하지 않는 것은?",
+      "sentences": [
+        {
+          "k": 0,
+          "text": "Known for his devotion to each of his paintings, Protogenes was an ancient Greek painter and a rival of Apelles."
+        },
+        {
+          "k": 1,
+          "text": "He was born in Caunus, on the coast of Caria, but lived most of his life in Rhodes."
+        },
+        {
+          "k": 2,
+          "text": "Little else is known of him."
+        },
+        {
+          "k": 3,
+          "text": "But there are some accounts of his paintings."
+        },
+        {
+          "k": 4,
+          "text": "The Ialysus and the Satyr were the most well-known among his works."
+        },
+        {
+          "k": 5,
+          "text": "Protogenes spent approximately seven years painting the Ialysus, a depiction of a local hero of a town in Rhodes."
+        },
+        {
+          "k": 6,
+          "text": "After remaining in Rhodes for at least 200 years, it was carried off to Rome."
+        },
+        {
+          "k": 7,
+          "text": "There later it was destroyed by fire."
+        },
+        {
+          "k": 8,
+          "text": "Protogenes worked on the Satyr during Demetrius Poliorcetes’ attack on Rhodes from 305 to 304 B.C."
+        },
+        {
+          "k": 9,
+          "text": "Interestingly, the garden in which he painted the Satyr was in the middle of the enemy’s camp."
+        },
+        {
+          "k": 10,
+          "text": "Protogenes is said to have been about seventy years of age when the Satyr was completed."
+        }
+      ],
+      "choices": [
+        "고대 그리스 화가였다.",
+        "일생의 대부분을 Rhodes에서 지냈다.",
+        "Ialysus를 그리는 데 대략 7년을 보냈다.",
+        "적진과 멀리 떨어진 곳에서 Satyr를 그렸다.",
+        "Satyr를 완성했을 때는 약 70세였다고 전해진다."
+      ],
+      "answer": 4,
+      "locus": {
+        "sentence_index": [
+          10
+        ],
+        "quote": "Interestingly, the garden in which he painted the Satyr was in the middle of the enemy’s camp.",
+        "reasoning": "[10]은 그가 Satyr 를 그린 정원이 적의 진영 한가운데(in the middle of the enemy’s camp)에 있었다고 쓴다. 선지는 적진과 멀리 떨어진 곳이라 하므로 위치가 반대다."
+      },
+      "design_intent": "[10]의 작품(Satyr)과 그린 행위는 선지에 그대로 두고 위치 in the middle of 를 「멀리 떨어진」으로 뒤집었다. [9]의 공격 상황만 보고 안전한 곳이었으리라 상식으로 채우는지 가르는 설계다.",
+      "choice_analysis": [
+        {
+          "n": 1,
+          "verdict": "distractor",
+          "confirmed_at": {
+            "sentence_index": [
+              1
+            ]
+          },
+          "how_to_reject": "[1] 'Protogenes was an ancient Greek painter' 가 '고대 그리스 화가였다' 와 그대로 대응한다. 맞는 진술이라 답이 아니다."
+        },
+        {
+          "n": 2,
+          "verdict": "distractor",
+          "confirmed_at": {
+            "sentence_index": [
+              2
+            ]
+          },
+          "how_to_reject": "[2] 'lived most of his life in Rhodes' 가 '일생의 대부분을 Rhodes에서 지냈다' 와 대응한다. 출생지 Caunus 는 별개 정보라 충돌하지 않는다. 일치하므로 답이 아니다."
+        },
+        {
+          "n": 3,
+          "verdict": "distractor",
+          "confirmed_at": {
+            "sentence_index": [
+              6
+            ]
+          },
+          "how_to_reject": "[6] 'Protogenes spent approximately seven years painting the Ialysus' 가 'Ialysus를 그리는 데 대략 7년을 보냈다' 와 수치·대상까지 대응한다. 맞아서 답이 아니다."
+        },
+        {
+          "n": 4,
+          "verdict": "correct",
+          "why_correct": "[10]의 'the garden in which he painted the Satyr' 는 선지의 'Satyr를 그렸다' 와 맞지만, 'in the middle of the enemy’s camp' 는 선지의 '적진과 멀리 떨어진 곳에서' 와 반대다. 바뀐 성분은 위치 표현 하나다.",
+          "confirmed_at": {
+            "note": "[10] 한 문장에서 바뀐 성분이 확정된다",
+            "sentence_index": [
+              10
+            ]
+          }
+        },
+        {
+          "n": 5,
+          "verdict": "distractor",
+          "confirmed_at": {
+            "sentence_index": [
+              11
+            ]
+          },
+          "how_to_reject": "[11] 'about seventy years of age when the Satyr was completed' 와 'is said to have been' 이 '완성했을 때는 약 70세였다고 전해진다' 와 대응한다. 맞는 진술이라 답이 아니다."
+        }
+      ]
+    },
+    {
+      "id": "2016#27",
+      "type_id": "R-NOTICE",
+      "gold": true,
+      "bind": {
+        "analysis_id": "6b1238d1-7e56-4f25-b3ac-d0faabe29c7b",
+        "version": 6,
+        "passage_sha": "61f61460e44e"
+      },
+      "takeaway": {
+        "core": "안내문은 대상 · 조건 · 숫자로 이뤄진다.",
+        "method": "선지 항목을 안내문 항목에 하나씩 맞댄다."
+      },
+      "stem": "Virginia Art Show 2015에 관한 다음 안내문의 내용과 일치하지 않는 것은?",
+      "sentences": [
+        {
+          "k": 0,
+          "text": "Virginia Art Show 2015 We invite you to join us at the 20th Virginia Art Show, famed all along the east coast for the variety and quality of its exhibits."
+        },
+        {
+          "k": 1,
+          "text": "Works by famous artists such as Mabel Green, Theresa Peterson, and Ronald McKuen will be displayed."
+        },
+        {
+          "k": 2,
+          "text": "The Virginia Philharmonic will perform on the first day of the show."
+        },
+        {
+          "k": 3,
+          "text": "Come and enjoy the fabulous drawings, sculptures, photographs, digital works, and the great music! ∙ Dates: November 1 － 30 ∙ Hours: 10:00 a.m. － 9:00 p.m. ∙ Place: Westchester Art Center ∙ Entrance Fees: - Adults: $15 one day - Children: $7 one day Free admission for Virginia residents For further information, please visit our website at www.virginiaartshow.org."
+        }
+      ],
+      "choices": [
+        "스무 번째 개최되는 행사이다.",
+        "유명한 예술가의 작품이 전시된다.",
+        "행사 첫날 Virginia Philharmonic의 공연이 있다.",
+        "두 달 동안 열린다.",
+        "Virginia 주민의 무료입장이 가능하다."
+      ],
+      "answer": 4,
+      "locus": {
+        "sentence_index": [
+          4
+        ],
+        "quote": "Dates: November 1 － 30",
+        "reasoning": "시작일과 종료일이 모두 November 안에 있으므로 행사 기간은 한 달(30일) 이내다. '두 달 동안'이라는 기간 성분은 이 범위와 맞지 않는다."
+      },
+      "design_intent": "발문이 「일치하지 않는 것」을 묻는다. 선지 넷은 서두 세 문장(20th · famous artists · first day)과 요금 항목(Free admission)을 한국어로 옮긴 참 진술이고, ④만 'November 1 － 30'이라는 한 달 범위를 '두 달'로 바꿨다. 학습자가 서두의 행사 소개 문장보다 항목 목록(Dates)의 숫자 범위를 직접 환산해야 답이 서도록 설계했다.",
+      "choice_analysis": [
+        {
+          "n": 4,
+          "verdict": "correct",
+          "why_correct": "4번 문장의 'November 1 － 30'은 시작(1일)과 끝(30일)이 같은 달이라 기간이 한 달인데, 선지 ④ '두 달 동안 열린다'는 기간 성분만 '두 달'로 바꿨다. 행사가 열린다는 사실은 참이고 길이만 어긋나므로 이것이 일치하지 않는 선지다.",
+          "confirmed_at": {
+            "note": "Dates 항목 하나로 확정된다",
+            "sentence_index": [
+              4
+            ]
+          }
+        },
+        {
+          "n": 1,
+          "verdict": "distractor",
+          "how_to_reject": "1번 문장의 'the 20th Virginia Art Show'가 '스무 번째 개최되는 행사'와 그대로 대응해 참이다. 내용이 맞으므로 「일치하지 않는 것」의 답이 아니다."
+        },
+        {
+          "n": 2,
+          "verdict": "distractor",
+          "how_to_reject": "2번 문장의 'Works by famous artists such as Mabel Green, Theresa Peterson, and Ronald McKuen will be displayed'가 '유명한 예술가의 작품이 전시된다'와 대응해 참이다. 답이 될 수 없다."
+        },
+        {
+          "n": 3,
+          "verdict": "distractor",
+          "how_to_reject": "3번 문장의 'The Virginia Philharmonic will perform on the first day of the show'에서 공연 주체(Virginia Philharmonic)와 시점(first day)이 선지와 둘 다 같아 참이다. 답이 아니다."
+        },
+        {
+          "n": 5,
+          "verdict": "distractor",
+          "how_to_reject": "4번 문장 요금 항목 끝의 'Free admission for Virginia residents'가 대상(Virginia 주민)과 조건(무료입장) 모두 선지와 같아 참이다. 답이 아니다."
+        }
+      ]
+    }
+  ]
+}
