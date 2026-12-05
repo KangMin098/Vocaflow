@@ -10,6 +10,7 @@
 //       작업 폴더에 request.json·candidates.json. 재실행 안전 — candidates.json 이 있으면 건너뛴다(--refresh).
 //   pnpm dlx tsx scripts/lcp/sourcing/request.mjs commit --dir <dir> [--commit]
 //       S6. selection.json 검증 → library_seed_catalog upsert → library_books queued 적재.
+//       kind=article 은 library_articles queued 삽입(출처 attribution · 기존 행 불변) — cmdCommitArticle.
 //       기본 dry-run. --commit 일 때만 쓴다. 같은 선정 재실행은 신규 0(멱등).
 //   pnpm dlx tsx scripts/lcp/sourcing/request.mjs process --dir <dir>
 //       queued 책을 로컬 dev 서버 /api/lcp/dev-process 로 처리(X-LCP-Token). 서버·토큰 없으면 안내만.
@@ -222,6 +223,9 @@ function printPlan(result, dir) {
     console.log(`\n── 보류 상위 ${m} (사망연도·번역자 확인 후 선정 가능) ──`)
     result.held.slice(0, m).forEach((w) => console.log(`   · ${short(w)}  key=${w.key}`))
   }
+  if (result.request.kind === 'article' && result.ranked.some((w) => w.text_edition.source === 'scp_wiki')) {
+    console.log('\n⚠ 공포 소재 — SCP 위키 후보가 있다(teen 이상 · gore/adult/sexual 태그 제외). 확정 전 내용을 확인할 것.')
+  }
   if (result.request.after === 'candidates_only') {
     console.log(`\n작업 폴더: ${dir}\nafter=candidates_only — 목록만 보여 주고 끝(받기·적재 없음). 확정은 사용자 말(「1, 3번으로 진행」).`)
     if (result.catalog?.advice) console.log(result.catalog.advice)
@@ -239,11 +243,7 @@ async function cmdCommit() {
     console.log('after=candidates_only — 적재하지 않음(확정하려면 request.json 의 after 를 enqueue 로 바꾼 뒤 다시 plan)')
     return
   }
-  if (cand.request.kind === 'article') {
-    // ⑧: 기사형은 발행할 자리(스키마·화면)가 아직 없다 — docs/proposals/lcp-sourcing-p3-articles.md
-    console.log('kind=article — 기사형 적재 경로 미정(p3-articles 제안). 후보 제시까지만 하고 적재하지 않는다.')
-    return
-  }
+  if (cand.request.kind === 'article') return cmdCommitArticle(dir, cand, doCommit)
   const sel = readJson(path.join(dir, 'selection.json'))
   const v = validateSelection(sel, cand, new Date())
   if (!v.ok) {
@@ -326,6 +326,146 @@ async function cmdCommit() {
   if (doCommit) writeJson(path.join(dir, 'commit.json'), out)
 }
 
+/**
+ * ⑨ S6 기사형 — 선정한 카탈로그 기사를 library_articles(queued)에 **삽입만** 한다(p3-articles 권고안).
+ * 규칙은 apps/web/src/lib/library/sourcing/article-commit.ts(테스트 있음): 권리 pass·허용 라이선스·SCP 연령/태그 ·
+ * 출처 표시 jsonb(attribution). 같은 (source, source_id) 가 이미 있으면 건너뛴다 — 기존 ACP 행은 건드리지 않는다.
+ * 본문은 공개 페이지를 1.1초 이상 간격으로 받는다(SCP 는 robots.txt 확인). 기본 dry-run(본문 받기·검사만, 쓰기 0).
+ * 다음 단계: process-queue.mjs --articles <dir>/article-ids.txt → request.mjs publish --dir.
+ * ⚠ 마이그레이션 20261205150000(source CHECK · attribution 열) 적용 전에는 --commit 의 INSERT 가 실패한다.
+ */
+async function cmdCommitArticle(dir, cand, doCommit) {
+  const ac = await import('../../../apps/web/src/lib/library/sourcing/article-commit.ts')
+  const sel = readJson(path.join(dir, 'selection.json'))
+  const v = validateSelection(sel, cand, new Date())
+  if (!v.ok) {
+    console.error('selection.json 검증 실패:\n  ' + v.errors.join('\n  '))
+    process.exit(2)
+  }
+  const { client, url } = db()
+  if (!url.includes(DEV_PROJECT_REF)) {
+    console.error(`개발 DB(${DEV_PROJECT_REF})가 아니면 적재하지 않는다`)
+    process.exit(3)
+  }
+  const items = []
+  for (const p of v.picks) {
+    const e = p.work.text_edition
+    const { data: row, error } = await client
+      .from('library_seed_catalog')
+      .select('source, source_id, title, author, subjects, source_url, curation_meta')
+      .eq('source', e.source)
+      .eq('source_id', e.source_id)
+      .maybeSingle()
+    if (error) throw new Error(`library_seed_catalog 조회 실패: ${error.message}`)
+    items.push(
+      row
+        ? ac.planArticleItem(row, cand.request.audience)
+        : { ok: false, source: e.source, source_id: e.source_id, title: e.title, reason: '카탈로그 행 없음' },
+    )
+  }
+  const refused = items.filter((i) => !i.ok)
+  if (refused.length) {
+    console.error('적재 불가 기사:\n  ' + refused.map((r) => `${r.source}/${r.source_id} ${r.title}: ${r.reason}`).join('\n  '))
+    process.exit(4)
+  }
+  for (const w of ac.articleOrderWarnings(items.map((i) => i.source))) console.log(w)
+  console.log(doCommit ? '[COMMIT]' : '[DRY-RUN] --commit 을 줘야 쓴다(본문 받기·검사만)')
+
+  const { ingestOwidArticle, ingestSimpleWikipediaArticle, ingestWikinewsArticle } = await import('@vocaflow/library-pipeline')
+  const { defaultHttpGet } = await import('../../../apps/web/src/lib/library/seed-fetchers/http.ts')
+  const deps = {
+    get: defaultHttpGet,
+    ingest: { owid: ingestOwidArticle, simple_wikipedia: ingestSimpleWikipediaArticle, wikinews: ingestWikinewsArticle },
+  }
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
+  const out = { kind: 'article', committed_at: doCommit ? new Date().toISOString() : null, articles: [] }
+  let created = 0
+  let fetched = 0
+  for (const it of items) {
+    const tag = `${it.source}/${it.row.source_id}  ${it.row.title}`
+    const { data: existing, error: exErr } = await client
+      .from('library_articles')
+      .select('id, status')
+      .eq('source', it.source)
+      .eq('source_id', it.row.source_id)
+      .maybeSingle()
+    if (exErr) throw new Error(exErr.message)
+    if (existing) {
+      out.articles.push({ title: it.row.title, source: it.source, source_id: it.row.source_id, article_id: existing.id, state: `기존(${existing.status})` })
+      console.log(`  기존(${existing.status}) ${tag} — 건드리지 않음`)
+      continue
+    }
+    if (fetched++ > 0) await sleep(ac.ARTICLE_FETCH_SPACING_MS)
+    let body
+    try {
+      body = await ac.fetchArticleBody(it, deps)
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : String(err)
+      out.articles.push({ title: it.row.title, source: it.source, source_id: it.row.source_id, article_id: null, state: `본문 실패: ${msg}` })
+      console.log(`  본문 실패 ${tag}: ${msg}`)
+      continue
+    }
+    const insert = ac.buildArticleInsert(it, body)
+    let articleId = null
+    if (doCommit) {
+      const { data, error } = await client.from('library_articles').insert(insert).select('id').single()
+      if (error?.code === '23505') {
+        console.log(`  기존(동시 삽입) ${tag} — 건너뜀`)
+        continue
+      }
+      if (error) throw new Error(`library_articles insert 실패(${it.row.title}): ${error.message}`)
+      articleId = data.id
+    }
+    created += 1
+    out.articles.push({ title: it.row.title, source: it.source, source_id: it.row.source_id, article_id: articleId, state: '신규', chars: body.length, license_class: insert.license_class })
+    console.log(`  신규 ${tag}  ${body.length}자 · ${insert.license_class}${it.attribution.share_alike ? ' · 동일조건' : ''}${articleId ? ' → ' + articleId : ''}`)
+  }
+  console.log(`\n신규 기사 ${created}편${doCommit ? '' : ' (dry-run 예정)'}`)
+  if (doCommit) {
+    writeJson(path.join(dir, 'commit.json'), out)
+    const ids = out.articles.map((a) => a.article_id).filter(Boolean)
+    fs.writeFileSync(path.join(dir, 'article-ids.txt'), ids.join('\n') + '\n')
+    console.log(`다음: pnpm dlx tsx scripts/acp/process-queue.mjs --articles "${path.join(dir, 'article-ids.txt')}" --commit --limit ${ids.length || 1}`)
+    console.log(`그다음: pnpm dlx tsx scripts/lcp/sourcing/request.mjs publish --dir "${dir}" --commit`)
+  }
+}
+
+/**
+ * ⑨ S7 기사형 발행 — ready → published. 게이트는 publish-article-seeds.mjs 와 같다(copyright_safe_in_kr=true · .eq('status','ready')).
+ * 재실행 안전. 학습자 노출 = RLS anyone_read_published_safe_articles 조건(published + copyright_safe_in_kr).
+ */
+async function cmdPublishArticles(commit, client, doCommit, dir) {
+  const out = []
+  for (const a of commit.articles) {
+    if (!a.article_id) continue
+    const { data: art, error } = await client
+      .from('library_articles')
+      .select('id, title, status, copyright_safe_in_kr')
+      .eq('id', a.article_id)
+      .single()
+    if (error) throw new Error(error.message)
+    let result
+    if (art.status === 'published') result = 'already_published'
+    else if (art.status !== 'ready') result = `skipped:${art.status}`
+    else if (art.copyright_safe_in_kr !== true) result = 'blocked:copyright_safe_in_kr'
+    else if (!doCommit) result = 'would_publish'
+    else {
+      const { data: upd, error: uErr } = await client
+        .from('library_articles')
+        .update({ status: 'published', published_at: new Date().toISOString() })
+        .eq('id', art.id)
+        .eq('status', 'ready')
+        .select('id')
+      result = uErr ? `error:${uErr.message}` : upd?.length ? 'published' : 'skipped:not_ready'
+    }
+    const { data: after } = await client.from('library_articles').select('status, copyright_safe_in_kr, attribution').eq('id', art.id).single()
+    const visible = after?.status === 'published' && after?.copyright_safe_in_kr === true
+    out.push({ article_id: art.id, title: art.title, result, learner_visible: visible, reader: `/library/scripts/${art.id}`, attribution: !!after?.attribution })
+    console.log(`  ${result.padEnd(18)} ${art.title}  visible=${visible} attribution=${!!after?.attribution}  /library/scripts/${art.id}`)
+  }
+  if (doCommit) writeJson(path.join(dir, 'publish.json'), { published_at: new Date().toISOString(), articles: out })
+}
+
 /** 새 책 curation_metadata — rights + territory + (동일조건·출처 표시 의무) attribution. */
 function bookMeta(p, request) {
   const rights = rightsRecord(p, request)
@@ -396,6 +536,10 @@ async function cmdPublish() {
   if (!url.includes(DEV_PROJECT_REF)) {
     console.error(`개발 DB(${DEV_PROJECT_REF})가 아니면 발행하지 않는다 — 운영은 /admin/curation 검수 화면`)
     process.exit(3)
+  }
+  if (commit.kind === 'article') {
+    console.log(doCommit ? '[COMMIT]' : '[DRY-RUN] --commit 을 줘야 쓴다')
+    return cmdPublishArticles(commit, client, doCommit, dir)
   }
   const { classifyTranslationRights } = await import('../../../packages/library-pipeline/src/rights/translation-rights.ts')
   console.log(doCommit ? '[COMMIT]' : '[DRY-RUN] --commit 을 줘야 쓴다')

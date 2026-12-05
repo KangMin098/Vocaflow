@@ -1,49 +1,25 @@
 {
-  "at": "2026-12-05T00:57:56.751Z",
+  "at": "2026-12-05T02:12:13.758Z",
   "commit": true,
-  "rows": 1500,
-  "changed": 1500,
-  "written": 1500,
+  "rows": 241,
+  "changed": 129,
+  "written": 129,
   "total": {
-    "pass": 349,
-    "hold": 362,
-    "reject": 789
+    "pass": 203,
+    "hold": 16,
+    "reject": 22
   },
   "by_source": {
-    "faded_page": {
-      "pass": 349,
-      "hold": 362,
-      "reject": 789
+    "gutenberg": {
+      "pass": 203,
+      "hold": 16,
+      "reject": 22
     }
   },
   "reasons": {
-    "reject: 미국: … 발표 > … 경계": 754,
-    "reject: 한국: 저자 사망 … — 사후 70년 미경과": 419,
-    "reject: 한국: 저자… 사망연도 모름": 318,
-    "hold: 한국: 저자… 사망연도 모름": 226,
-    "hold: 한국: 저자… Montgomery) 사망연도 모름": 111,
-    "reject: 한국: 저자… Fletcher) 사망연도 모름": 1,
-    "reject: 한국: 저자… Montgomery) 사망연도 모름": 39,
-    "hold: 한국: 저자… Benson) 사망연도 모름": 4,
-    "hold: 한국: 저자… Wells) 사망연도 모름": 5,
-    "hold: 한국: 저자… Fletcher) 사망연도 모름": 1,
-    "hold: 한국: 저자… Edgar Wallace) 사망연도 모름": 2,
-    "reject: 한국: 저자… Benson) 사망연도 모름": 1,
-    "reject: 한국: 저자… Edgar Wallace) 사망연도 모름": 2,
-    "reject: 번역서인데 번역자 불명": 1,
-    "hold: 한국: 저자… London) 사망연도 모름": 1,
-    "hold: 한국: 저자… Fitzgerald) 사망연도 모름": 3,
-    "reject: 한국: 저자… Wells) 사망연도 모름": 1,
-    "hold: 한국: 저자… Le Rossignol) 사망연도 모름": 1,
-    "hold: 한국: 저자… Merritt) 사망연도 모름": 1,
-    "reject: 한국: 저자… Sackville-West) 사망연도 모름": 1,
-    "hold: 한국: 저자… Mason) 사망연도 모름": 1,
-    "reject: 한국: 저자… Fitzgerald) 사망연도 모름": 2,
-    "hold: 번역서인데 번역자 불명": 1,
-    "reject: 한국: 저자… Mason) 사망연도 모름": 4,
-    "hold: 한국: 저자… Biggar) 사망연도 모름": 2,
-    "hold: 한국: 저자… Deeping) 사망연도 모름": 2,
-    "reject: 한국: 저자… Maugham) 사망연도 모름": 1,
-    "hold: 한국: 저자… Doughty, Sir) 사망연도 모름": 1
+    "reject: 한국: 저자 사망 … — 사후 70년 미경과": 22,
+    "hold: 번역서인데 번역자 불명": 10,
+    "reject: 미국: … 발표 — PG 갱신 누락 판정…": 14,
+    "hold: 한국: 저자… 사망연도 모름": 8
   }
 }

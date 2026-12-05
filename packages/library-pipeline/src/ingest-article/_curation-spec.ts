@@ -1396,6 +1396,7 @@ export const SOURCE_REGISTER_DEFAULT: Record<string, string> = {
   ocean_facts: 'expository', // 바다·날씨 현상 설명글
   space_place: 'expository', // 우주 현상 설명글
   storyweaver: 'narrative', // 그림책 이야기 — 이 자리가 비어 있었다
+  scp_wiki: 'narrative', // LCP 소싱 기사형(2026-12-05) — SCP 괴담은 허구 서사다(설명문 기본값이면 학습자에게 설명글로 안내된다)
   // ACP §20 — 재저작 기본은 시사. 발주가 다른 register 를 지정하면 dev-process 가 아니라
   //   composed_spec 이 권위이므로, 이 값은 발주 없이 들어온 경우의 안전 기본값이다.
   original: 'news',

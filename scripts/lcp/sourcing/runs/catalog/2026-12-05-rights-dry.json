@@ -1,162 +1,25 @@
 {
-  "at": "2026-12-05T00:57:21.097Z",
+  "at": "2026-12-05T01:57:36.626Z",
   "commit": false,
-  "rows": 9241,
-  "changed": 1500,
+  "rows": 1066,
+  "changed": 1,
   "written": 0,
   "total": {
-    "pass": 5672,
-    "hold": 1735,
-    "reject": 1834
+    "pass": 749,
+    "hold": 257,
+    "reject": 60
   },
   "by_source": {
-    "gdl": {
-      "pass": 937,
-      "hold": 7,
-      "reject": 369
-    },
-    "owid": {
-      "pass": 450,
-      "hold": 0,
-      "reject": 0
-    },
-    "wikinews": {
-      "pass": 450,
-      "hold": 0,
-      "reject": 0
-    },
-    "standard_ebooks": {
-      "pass": 1184,
-      "hold": 158,
-      "reject": 218
-    },
-    "storyweaver": {
-      "pass": 0,
-      "hold": 288,
-      "reject": 0
-    },
-    "simple_wikipedia": {
-      "pass": 414,
-      "hold": 0,
-      "reject": 0
-    },
-    "book_dash": {
-      "pass": 214,
-      "hold": 0,
-      "reject": 0
-    },
-    "faded_page": {
-      "pass": 349,
-      "hold": 362,
-      "reject": 789
-    },
-    "room_to_read": {
-      "pass": 0,
-      "hold": 192,
-      "reject": 0
-    },
-    "global_voices": {
-      "pass": 307,
-      "hold": 93,
-      "reject": 0
-    },
-    "voa_learning": {
-      "pass": 0,
-      "hold": 200,
-      "reject": 0
-    },
     "librivox": {
       "pass": 749,
       "hold": 257,
       "reject": 60
-    },
-    "openstax": {
-      "pass": 41,
-      "hold": 0,
-      "reject": 362
-    },
-    "scp_wiki": {
-      "pass": 480,
-      "hold": 0,
-      "reject": 0
-    },
-    "nasa": {
-      "pass": 0,
-      "hold": 157,
-      "reject": 0
-    },
-    "gutenberg": {
-      "pass": 87,
-      "hold": 17,
-      "reject": 8
-    },
-    "open_textbook_library": {
-      "pass": 2,
-      "hold": 0,
-      "reject": 28
-    },
-    "pressbooks": {
-      "pass": 0,
-      "hold": 4,
-      "reject": 0
-    },
-    "wikibooks": {
-      "pass": 8,
-      "hold": 0,
-      "reject": 0
     }
   },
   "reasons": {
-    "hold: 본문 접근 인증 필요… — 공개 경로 확보 전 후보 제외": 288,
-    "reject: CC NC — 상업 이용 불가": 756,
-    "reject: 미국: … 발표 > … 경계": 754,
-    "reject: 한국: 저자 사망 … — 사후 70년 미경과": 689,
-    "hold: 소스… 항목별 라이선스 없음 — 개별 확인 전 판정 보류": 203,
-    "reject: 한국: 저자… 사망연도 모름": 318,
-    "hold: 한국: 저자… 사망연도 모름": 471,
-    "hold: 제휴 매체 전재 글 — 원 매체 라이선스 확인 전 보류": 93,
-    "hold: 미국 정부 저작물 — 한국 내 지위 미확정": 357,
-    "hold: 한국: 저자… Montgomery) 사망연도 모름": 111,
-    "hold: 번역서인데 번역자 불명": 105,
-    "reject: 한국: 저자… Fletcher) 사망연도 모름": 1,
-    "hold: 한국: 번역자… 사망연도 모름": 86,
-    "reject: 한국: 번역자 Basil Creighton 사망 … — 사후 70년 미경과": 2,
-    "reject: 한국: 저자… Montgomery) 사망연도 모름": 39,
-    "hold: 한국: 저자… Benson) 사망연도 모름": 4,
-    "reject: 라이선스 표기 없음": 2,
-    "hold: 한국: 저자… Wells) 사망연도 모름": 5,
-    "hold: 한국: 저자… Fletcher) 사망연도 모름": 1,
-    "hold: 한국: 저자… Edgar Wallace) 사망연도 모름": 2,
-    "reject: 한국: 번역자 Emilie Jackson 사망 … — 사후 70년 미경과": 1,
-    "reject: 한국: 번역자 Bernard Guilbert Guerney 사망 … — 사후 70년 미경과": 1,
-    "hold: 한국: 저자…) 사망연도 모름": 14,
-    "reject: 한국: 저자… Benson) 사망연도 모름": 1,
-    "reject: 한국: 저자… Edgar Wallace) 사망연도 모름": 2,
-    "reject: 번역서인데 번역자 불명": 1,
-    "hold: 한국: 저자… London) 사망연도 모름": 1,
-    "hold: 한국: 저자… Fitzgerald) 사망연도 모름": 3,
-    "reject: 한국: 번역자 John Cournos 사망 … — 사후 70년 미경과": 2,
-    "reject: 한국: 번역자 H. T. Lowe Porter 사망 … — 사후 70년 미경과": 2,
-    "reject: 한국: 번역자… 사망연도 모름": 3,
-    "reject: 한국: 저자… Wells) 사망연도 모름": 1,
-    "hold: 한국: 저자… Le Rossignol) 사망연도 모름": 1,
-    "reject: 한국: 번역자 Paul Selver 사망 … — 사후 70년 미경과": 1,
-    "hold: 한국: 저자… Merritt) 사망연도 모름": 1,
-    "reject: 한국: 번역자 Talcott Parsons 사망 … — 사후 70년 미경과": 1,
-    "reject: 한국: 저자… Sackville-West) 사망연도 모름": 1,
-    "hold: 한국: 저자… Mason) 사망연도 모름": 1,
-    "reject: 한국: 저자… Fitzgerald) 사망연도 모름": 2,
-    "reject: 한국: 번역자 Richard M. Gummere 사망 … — 사후 70년 미경과": 1,
-    "reject: 한국: 번역자 Charles Wharton Stork 사망 … — 사후 70년 미경과": 1,
-    "reject: 한국: 저자… Mason) 사망연도 모름": 4,
-    "hold: 한국: 저자… Biggar) 사망연도 모름": 2,
-    "reject: CC ND — 변경… 불가": 1,
-    "reject: 한국: 번역자 Elisabeth P. Stork 사망 … — 사후 70년 미경과": 2,
-    "hold: 한국: 저자… Deeping) 사망연도 모름": 2,
-    "reject: 한국: 번역자 Willa Muir 사망 … — 사후 70년 미경과": 1,
-    "reject: 한국: 저자… Maugham) 사망연도 모름": 1,
-    "reject: 한국: 번역자 Pedro Pineda 사망 … — 사후 70년 미경과": 1,
-    "reject: 한국: 번역자 Pauline Bancroft Flach 사망 … — 사후 70년 미경과": 1,
-    "hold: 한국: 저자… Doughty, Sir) 사망연도 모름": 1
+    "reject: 한국: 저자 사망 … — 사후 70년 미경과": 60,
+    "hold: 번역서인데 번역자 불명": 92,
+    "hold: 한국: 저자… 사망연도 모름": 157,
+    "hold: 한국: 저자…) 사망연도 모름": 14
   }
 }

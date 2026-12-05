@@ -150,6 +150,9 @@ export const SOURCE_LABEL: Record<string, string> = {
   original: '자체 재저작',
   // ── 아직 DB CHECK 가 안 받는 것 — 타입에 있으면 이름도 있어야 한다 ──
   openstax: 'OpenStax',
+  // ── LCP 소싱 기사형(2026-12-05 마이그레이션 20261205150000) ──
+  scp_wiki: 'SCP Foundation Wiki',
+  open_textbook_library: 'Open Textbook Library',
   // ── 초기 ACP 수집기 — 지금 재고 0 이지만 CHECK 가 여전히 받는다 ──
   cdc: 'CDC',
   medlineplus: 'MedlinePlus',
