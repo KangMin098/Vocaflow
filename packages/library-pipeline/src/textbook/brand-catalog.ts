@@ -48,6 +48,11 @@ export interface BrandDef {
    * 값은 `series-defs/accents.ts` 의 측정 표가 정한다(`series-ink` 자).
    */
   hue: number
+  /**
+   * 이 브랜드의 **기본 범위**(V) — 안이면 그 학교급 학습자의 「기본」 권, 밖이면 「선행」 권.
+   * 출처: portfolio.json `coreLevels`(2026-12-05). 영어유치원 경로 V2·최상위 V8 은 선행으로 센다.
+   */
+  coreLevels: readonly number[]
 }
 
 import { BRAND_HUE } from './series-defs/accents'
@@ -61,6 +66,7 @@ export const BRAND_CATALOG: readonly BrandDef[] = [
     promise: '한 사다리로 전 학령을 잇는다 — 독해·어휘·구문',
     marketExamples: ['리딩튜터 주니어', '빠른독해 바른독해', '능률VOCA', '천일문'],
     hue: BRAND_HUE.vocaflow,
+    coreLevels: [1, 2, 3, 4, 5, 6, 7],
   },
   {
     id: 'dot',
@@ -70,6 +76,7 @@ export const BRAND_CATALOG: readonly BrandDef[] = [
     promise: '소리와 철자 — 파닉스에서 첫 철자까지',
     marketExamples: ['기적의 파닉스(길벗스쿨)', 'Smart Phonics(이퓨쳐)', 'Phonics Monster(에이리스트)'],
     hue: BRAND_HUE.dot,
+    coreLevels: [1],
   },
   {
     id: 'sprout',
@@ -79,6 +86,7 @@ export const BRAND_CATALOG: readonly BrandDef[] = [
     promise: '첫 낱말 — 뜻과 쓰임',
     marketExamples: ['능률VOCA 초등 기본(NE능률)', 'Bricks Vocabulary(브릭스)'],
     hue: BRAND_HUE.sprout,
+    coreLevels: [1],
   },
   {
     id: 'nest',
@@ -88,6 +96,7 @@ export const BRAND_CATALOG: readonly BrandDef[] = [
     promise: '첫 문장 — 낱말을 이어 문장으로',
     marketExamples: ['초등 천일문(쎄듀)', '초등영어 된다 시리즈(NE능률)'],
     hue: BRAND_HUE.nest,
+    coreLevels: [1],
   },
   {
     id: 'pebble',
@@ -97,6 +106,7 @@ export const BRAND_CATALOG: readonly BrandDef[] = [
     promise: '낱말에서 글로 — 초등 리딩',
     marketExamples: ['Bricks Reading(브릭스)', '리딩튜터 Starter(NE능률)', '달곰한 Literacy Reading(NE능률)'],
     hue: BRAND_HUE.pebble,
+    coreLevels: [1, 2, 3, 4],
   },
   {
     id: 'kite',
@@ -106,6 +116,7 @@ export const BRAND_CATALOG: readonly BrandDef[] = [
     promise: '규칙을 알고 문장을 쓴다 — 초등 문법·쓰기',
     marketExamples: ['초등 Grammar Inside 1~6(NE능률)', 'Bricks ELT Grammar(브릭스)'],
     hue: BRAND_HUE.kite,
+    coreLevels: [1, 2, 3, 4],
   },
   {
     id: 'acorn',
@@ -115,6 +126,7 @@ export const BRAND_CATALOG: readonly BrandDef[] = [
     promise: '낱말을 쌓는다 — 초등 어휘',
     marketExamples: ['능률VOCA 초등 필수(NE능률)', 'Bricks Vocabulary(브릭스)', '워드마스터 초등(이투스북)'],
     hue: BRAND_HUE.acorn,
+    coreLevels: [1, 2, 3, 4],
   },
   {
     id: 'compass',
@@ -124,6 +136,7 @@ export const BRAND_CATALOG: readonly BrandDef[] = [
     promise: '글의 방향을 읽는다 — 중등 독해와 수능 유형 선행',
     marketExamples: ['리딩튜터 Junior(NE능률)', '1316 Reading(NE능률)', '미리 수능 영어(쎄듀)', '첫단추(쎄듀)'],
     hue: BRAND_HUE.compass,
+    coreLevels: [4, 5],
   },
   {
     id: 'keystone',
@@ -138,6 +151,7 @@ export const BRAND_CATALOG: readonly BrandDef[] = [
       '마더텅 중학영문법 3800제',
     ],
     hue: BRAND_HUE.keystone,
+    coreLevels: [4, 5],
   },
   {
     id: 'anchor',
@@ -147,6 +161,7 @@ export const BRAND_CATALOG: readonly BrandDef[] = [
     promise: '낱말을 붙들어 맨다 — 중등 어휘',
     marketExamples: ['능률VOCA 중등(NE능률, 2025 개정)', '어휘끝 중학(쎄듀, 2025 개정)', '워드마스터 중등(이투스북)'],
     hue: BRAND_HUE.anchor,
+    coreLevels: [4, 5],
   },
   {
     id: 'summit',
@@ -156,6 +171,7 @@ export const BRAND_CATALOG: readonly BrandDef[] = [
     promise: '학평 지문을 오른다 — 고등 유형 독해와 논리 흐름',
     marketExamples: ['리딩튜터(NE능률)', '빠른독해 바른독해(NE능률)', '올림포스(EBS)', '첫단추 독해유형/독해실전(쎄듀)'],
     hue: BRAND_HUE.summit,
+    coreLevels: [6, 7],
   },
   {
     id: 'axis',
@@ -165,6 +181,7 @@ export const BRAND_CATALOG: readonly BrandDef[] = [
     promise: '문장의 축을 세운다 — 고등 구문과 어법',
     marketExamples: ['천일문 입문/기본(쎄듀)', '천일문 고등 GRAMMAR(쎄듀)', 'Grammar Zone(NE능률)', 'RANK 77(쎄듀)'],
     hue: BRAND_HUE.axis,
+    coreLevels: [6, 7],
   },
   {
     id: 'prime',
@@ -174,6 +191,7 @@ export const BRAND_CATALOG: readonly BrandDef[] = [
     promise: '학평·내신 어휘의 기본기 — 고등 어휘',
     marketExamples: ['어휘끝 고교기본(쎄듀, 2026 개정)', '능률VOCA 고교필수(NE능률)', '워드마스터 고등 Basic(이투스북)'],
     hue: BRAND_HUE.prime,
+    coreLevels: [6, 7],
   },
   {
     id: 'apex',
@@ -183,6 +201,7 @@ export const BRAND_CATALOG: readonly BrandDef[] = [
     promise: '수능 유형 정복 — 유형 독해와 간접쓰기',
     marketExamples: ['자이스토리 영어 독해(수경출판사)', '수능특강 영어(EBS)', '수능 SYNC 기본/실전(NE능률)', '마더텅 수능기출문제집'],
     hue: BRAND_HUE.apex,
+    coreLevels: [7],
   },
   {
     id: 'zenith',
@@ -192,6 +211,7 @@ export const BRAND_CATALOG: readonly BrandDef[] = [
     promise: '수능 어법·어휘의 끝',
     marketExamples: ['어법끝(쎄듀)', '어휘끝 수능(쎄듀, 2026 개정)', '워드마스터 수능 2000(이투스북)'],
     hue: BRAND_HUE.zenith,
+    coreLevels: [7],
   },
   {
     id: 'sprint',
@@ -201,6 +221,7 @@ export const BRAND_CATALOG: readonly BrandDef[] = [
     promise: '매일 실전 — 미니 모의와 고난도',
     marketExamples: ['수능 SYNC MINI(NE능률)', '마더텅 20분 미니모의고사', '자이스토리 고난도 영어 독해(수경출판사)', '수능완성(EBS)'],
     hue: BRAND_HUE.sprint,
+    coreLevels: [7],
   },
 ] as const
 
@@ -208,4 +229,9 @@ export function brandById(id: BrandId): BrandDef {
   const b = BRAND_CATALOG.find((x) => x.id === id)
   if (!b) throw new Error(`없는 브랜드: ${id}`)
   return b
+}
+
+/** 이 브랜드에서 V 권이 누구 책인가 — 기본 범위 안이면 「기본」, 밖이면 「선행」. */
+export function rungRole(brand: BrandDef, vLevel: number): '기본' | '선행' {
+  return brand.coreLevels.includes(vLevel) ? '기본' : '선행'
 }

@@ -20,8 +20,8 @@ import { fileURLToPath } from 'node:url'
 import { renderToString } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
 
-import { SERIES_REAL } from '@/lib/csat/__tests__/fixtures'
-import { VOLUME_STATUS_KO, readyToPrint } from '@/lib/csat/series-model'
+import { OLD_BANDS, SERIES_REAL } from '@/lib/csat/__tests__/fixtures'
+import { VOLUME_STATUS_KO, groupByBrand, readyToPrint } from '@/lib/csat/series-model'
 
 import { SeriesShelf } from '../catalog/SeriesShelf'
 
@@ -76,14 +76,51 @@ describe('SeriesShelf', () => {
     }
   })
 
-  it('「단 없음」은 재고 문제가 아니다 — 다른 기호로 그리고 값을 안 적는다', () => {
-    const none = SERIES_REAL.rows.flatMap((r) => r.volumes).filter((v) => v.status === 'noRung')
-    expect(none.length, '표본에 단 없는 칸이 없다').toBeGreaterThan(0)
-    for (const v of none) {
-      expect(v.items).toBeNull()
-      expect(v.title).toBeNull()
+  it('시리즈 사이 공통 열이 없다 — 권은 그 시리즈의 단만 싣는다(새 시리즈의 step 은 권 번호)', () => {
+    for (const r of SERIES_REAL.rows) {
+      expect(r.volumes.every((v) => v.status !== 'noRung'), r.brand).toBe(true)
+      expect(r.volumes.length).toBe(r.rungs)
     }
-    expect(VOLUME_STATUS_KO.noRung.mark).not.toBe(VOLUME_STATUS_KO.needsItems.mark)
+  })
+
+  it('구간 → 브랜드 → 시리즈로 묶는다 — 평평한 31줄은 못 읽는다', () => {
+    const h = html()
+    // 기존 세 시리즈는 브랜드 vocaflow(전 학령) 아래에 선다.
+    expect(h).toContain('aria-label="전 학령"')
+    expect(h).toContain('보카플로')
+    const groups = groupByBrand(
+      [
+        { id: 'a', b: 'compass' },
+        { id: 'b', b: 'dot' },
+        { id: 'c', b: 'vocaflow' },
+        { id: 'd', b: 'compass' },
+        { id: 'e', b: 'no-such-brand' },
+      ],
+      (x) => x.b,
+    )
+    expect(groups.map((g) => g.level)).toEqual(['미취학', '중등', '전 학령'])
+    expect(groups[1]!.brands[0]!.items.map((x) => x.id)).toEqual(['a', 'd'])
+    // 정본에 없는 브랜드도 숨기지 않는다 — 숨으면 잊은 것처럼 읽힌다.
+    expect(groups[2]!.brands.map((b) => b.brand.id)).toEqual(['vocaflow', 'no-such-brand'])
+  })
+
+  it('수준은 V 숫자 + 새 대상 표기로 통일한다 — 옛 학령 라벨을 카탈로그에 섞지 않는다', () => {
+    const h = html()
+    for (const v of SERIES_REAL.rows.flatMap((r) => r.volumes)) {
+      expect(v.levelLabel).toMatch(/^V\d/)
+      // 열 머리 = V 수준 통일 표기, 칸 안 = 권 번호 · 기본/선행(REVIEW-1 B·D).
+      expect(h).toContain(v.levelLabel)
+      expect(h).toContain(`${v.step}권 · ${v.role}`)
+    }
+    // 「고1」「고2」 같은 짧은 라벨은 새 대상 표기(「고1~2」)에도 들어 있어 낱말로는 못 가른다 — 옛 라벨만의 꼴로 잰다.
+    for (const old of OLD_BANDS.filter((b) => b.length > 3)) expect(h, `옛 라벨 「${old}」 이 보인다`).not.toContain(old)
+  })
+
+  it('시장 분모를 못 쟀으면 「못 잼」이라고 적는다 — 0 으로 그리지 않는다', () => {
+    const rows = SERIES_REAL.rows.map((r, i) => (i === 0 ? { ...r, marketSeries: null } : r))
+    const h = text(renderToString(<SeriesShelf {...SERIES_REAL} rows={rows} />))
+    expect(h).toContain('시장 못 잼')
+    expect(h).not.toContain('시장 0')
   })
 
   it('안 만드는 것은 칸이 아니라 **이유**로 적는다 — 회색 칸은 아무 행동도 안 부른다', () => {
@@ -133,7 +170,9 @@ describe('찍는 법이 그 칸의 권을 낸다', () => {
       join(dirname(fileURLToPath(import.meta.url)), '..', 'catalog', 'SeriesShelf.tsx'),
       'utf8',
     )
-    expect(src).toContain('--out {sel.row.id}-v{sel.v.step}.html')
+    expect(src).toMatch(/--out \{sel\.row\.id\}-v\s*\{sel\.v\.vLevels\[0\] \?\? sel\.v\.step\}\.html/)
+    // 조판기 --band 는 V 단이다(resolveVolumeTarget) — 권 번호 step 을 넣으면 새 시리즈에서 남의 권을 찾는다.
+    expect(src).not.toMatch(/--band\{' '\}\s*\{sel\.v\.step\}/)
   })
 })
 
@@ -280,7 +319,7 @@ describe('품목 — 한 권을 냈다고 그 유형이 끝나지 않는다', ()
 
   it('다음 유형의 후보를 시장 분모와 함께 낸다', () => {
     const h = html()
-    for (const g of SERIES_REAL.gaps) expect(h).toContain(`${g.kind} ${g.ours}/${g.market}`)
+    for (const g of SERIES_REAL.gaps) expect(h).toContain(`${g.kind} ${g.ours}/${g.market ?? '못 잼'}`)
   })
 
   it('못 만드는 칸은 지우지 않고 이유와 함께 남는다', () => {

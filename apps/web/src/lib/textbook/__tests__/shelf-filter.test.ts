@@ -11,7 +11,11 @@
 
 import { describe, expect, it } from 'vitest'
 
+import { SERIES_CATALOG } from '@vocaflow/library-pipeline/textbook-series-catalog'
+
 import type { ShelfVolume } from '../shelf'
+import { searchVolumes } from '../shelf-search'
+import { groupByStage, stageOf } from '../shelf-stage'
 import {
   EMPTY_SELECTION,
   buildFacets,
@@ -181,5 +185,37 @@ describe('지문 출처 — 4번째 축', () => {
     expect(filterVolumes(SRC, sel).map((v) => v.step)).toEqual([2])
     const miss = { ...EMPTY_SELECTION, source: ['논문'], school: ['고3'] }
     expect(filterVolumes(SRC, miss)).toEqual([])
+  })
+})
+
+// ── REVIEW-1 C (2026-12-05): 새 대상 표기가 묶음·필터·검색·매대에서 조용히 빠지지 않는다 ──
+// 새 시리즈의 `schoolBand` 는 「초4~5 · 선행 초1~2」 같은 대상 표기다. 학습자 서가의 축 값·검색어·
+// 매대는 **권에서 읽어** 만들므로 옛 라벨 목록이 없다 — 그 사실을 카탈로그 전 권으로 잠근다.
+describe('카탈로그 전 권의 schoolBand 가 서가에서 빠지지 않는다', () => {
+  const rows = SERIES_CATALOG.filter((s) => s.intent !== 'retired').flatMap((s) =>
+    s.rungs.map((r) =>
+      vol({ seriesId: s.id, step: r.step, title: r.volumeTitle, schoolBand: r.schoolBand, vLevels: [...r.vLevels], types: [...r.types] }),
+    ),
+  )
+
+  it('시리즈마다: 학령 축에 모든 schoolBand 가 서고, 그 값으로 거르면 그 권이 남는다', () => {
+    for (const s of SERIES_CATALOG) {
+      const vols = rows.filter((v) => v.seriesId === s.id)
+      const facets = buildFacets(vols)
+      for (const v of vols) {
+        expect(facets.school.map((f) => f.value), `${s.id}/${v.step}`).toContain(v.schoolBand)
+        const kept = filterVolumes(vols, toggleValue(EMPTY_SELECTION, 'school', v.schoolBand))
+        expect(kept.some((k) => k.step === v.step), `${s.id}/${v.step}`).toBe(true)
+        expect(searchVolumes(vols, v.schoolBand).some((k) => k.step === v.step), `${s.id}/${v.step} 검색`).toBe(true)
+      }
+    }
+  })
+
+  it('모든 권이 초등·중등·고등 매대 중 하나에 꽂힌다 — 「모르는 밴드」 매대가 서지 않는다', () => {
+    for (const v of rows) expect(stageOf(v.schoolBand), `${v.seriesId}/${v.step} 「${v.schoolBand}」`).not.toBeNull()
+    for (const s of SERIES_CATALOG) {
+      const groups = groupByStage(rows.filter((v) => v.seriesId === s.id))
+      expect(groups.every((g) => g.stage !== null), s.id).toBe(true)
+    }
   })
 })

@@ -5,6 +5,7 @@
 // 새 브랜드 · 새 시리즈 · 단행본은 화면 버튼으로 끝나지 않는다(시리즈 정의가 코드에 있다). 그렇다고
 // 「코드에 있다」로 끝내면 사용자는 방법을 모른다. 그래서 그 걸음은 **붙여 넣으면 일이 되는 지시문**을
 // 화면이 폼 값으로 만들어 준다. 절차 · 문장은 `lib/csat/make-guide.ts` 가 정본이다.
+// 2026-12-05: 층이 브랜드 → 시리즈 → 권이 됐다 — C · E 폼은 브랜드(있는 것 / 새 것)부터 고른다.
 
 'use client'
 
@@ -12,6 +13,7 @@ import { ArrowRight, Bot, UserRound } from 'lucide-react'
 import { useId, useState } from 'react'
 
 import {
+  EMPTY_BRAND,
   MAKE_CASES,
   TRIGGERS,
   buildPrompt,
@@ -25,6 +27,7 @@ import {
 import { CopyButton } from './OrderWizard'
 
 const EMPTY_SERIES: SeriesForm = {
+  brand: EMPTY_BRAND,
   name: '',
   short: '',
   kind: '',
@@ -79,13 +82,18 @@ function PromptBox({ k, form }: { k: PromptKey; form: SeriesForm | RenameForm })
   )
 }
 
+/** 새 브랜드의 주 구간 — `SCHOOL_LEVEL_ORDER` 와 같은 말. 클라이언트에 정본 모듈을 끌지 않으려고 값만 받는다. */
+const SCHOOL_LEVELS = ['미취학', '초등', '중등', '고등', '수능', '전 학령'] as const
+
 export function MakeGuide({
   grades,
   seriesList,
+  brandList = [],
 }: {
-  // 고를 수 있는 학년 — 학년 계단 정본의 이름.
+  // 고를 수 있는 수준 — V 눈금 정본의 통일 표기(「V3 · 초4~5 · 선행 초1~2」).
   grades: string[]
-  seriesList: { id: string; brand: string; accent: string; kind: string }[]
+  seriesList: { id: string; brand: string; brandId?: string; accent: string; kind: string }[]
+  brandList?: { id: string; name: string; nameKo: string; schoolLevel: string }[]
 }) {
   const [which, setWhich] = useState<CaseKey>('volume')
   const [sf, setSf] = useState<SeriesForm>(EMPTY_SERIES)
@@ -93,6 +101,9 @@ export function MakeGuide({
   const groupId = useId()
   const c = MAKE_CASES.find((x) => x.key === which)!
   const set = (patch: Partial<SeriesForm>) => setSf((f) => ({ ...f, ...patch }))
+  const setBrand = (patch: Partial<SeriesForm['brand']>) => setSf((f) => ({ ...f, brand: { ...f.brand, ...patch } }))
+  const idTaken = sf.brand.mode === 'new' && brandList.some((b) => b.id === sf.brand.id.trim())
+  const inBrand = seriesList.filter((s) => s.brandId === sf.brand.id)
   const clash = seriesList.find(
     (s) => sf.accent && s.accent.toLowerCase() === sf.accent.toLowerCase(),
   )
@@ -137,7 +148,95 @@ export function MakeGuide({
           <legend className="px-1 font-display text-[12.5px] font-[700] text-[var(--t1)]">
             {c.form === 'single' ? '단행본 정보' : '새 시리즈 정보'}
           </legend>
-          <Labeled label="이름 (브랜드)" hint="표지와 판권면에 그대로 찍혀요. 예) Vocaflow Grammar">
+          <fieldset className="flex flex-col gap-2 rounded-[var(--r-sm)] border border-[var(--bd)] p-2.5 sm:col-span-2">
+            <legend className="px-1 font-display text-[12px] font-[700] text-[var(--t1)]">
+              브랜드 — 브랜드 → 시리즈 → 권 의 맨 위
+            </legend>
+            <div role="radiogroup" aria-label="브랜드 종류" className="flex flex-wrap gap-1.5">
+              {(
+                [
+                  ['existing', '있는 브랜드'],
+                  ['new', '새 브랜드'],
+                ] as const
+              ).map(([mode, label]) => (
+                <button
+                  key={mode}
+                  type="button"
+                  role="radio"
+                  aria-checked={sf.brand.mode === mode}
+                  onClick={() => setBrand({ mode, id: '' })}
+                  className={`min-h-[44px] rounded-[var(--r-sm)] border px-3 font-display text-[12.5px] font-[600] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--p)] ${
+                    sf.brand.mode === mode
+                      ? 'border-[var(--p)] bg-[color-mix(in_srgb,var(--p)_10%,transparent)] text-[var(--t1)]'
+                      : 'border-[var(--bd)] text-[var(--t2)] hover:bg-[var(--bg2)]'
+                  }`}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+            {sf.brand.mode === 'existing' ? (
+              <Labeled
+                label="브랜드"
+                hint={
+                  inBrand.length
+                    ? `이 브랜드의 시리즈: ${inBrand.map((s) => s.brand).join(' · ')}`
+                    : '구간별로 묶여 있어요. 새 시리즈 이름은 브랜드 이름으로 시작해요'
+                }
+              >
+                <select className={field} value={sf.brand.id} onChange={(e) => setBrand({ id: e.target.value })}>
+                  <option value="">고르세요</option>
+                  {SCHOOL_LEVELS.map((lv) => {
+                    const list = brandList.filter((b) => b.schoolLevel === lv)
+                    return list.length ? (
+                      <optgroup key={lv} label={lv}>
+                        {list.map((b) => (
+                          <option key={b.id} value={b.id}>
+                            {`${b.name} (${b.nameKo})`}
+                          </option>
+                        ))}
+                      </optgroup>
+                    ) : null
+                  })}
+                </select>
+              </Labeled>
+            ) : (
+              <div className="grid gap-2 sm:grid-cols-2">
+                <Labeled
+                  label="브랜드 id"
+                  hint={idTaken ? '⚠️ 이미 있는 브랜드 id 예요 — 「있는 브랜드」로 고르세요' : '영문 소문자 한 낱말. 예) quill'}
+                >
+                  <input
+                    className={field}
+                    value={sf.brand.id}
+                    onChange={(e) => setBrand({ id: e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, '') })}
+                  />
+                </Labeled>
+                <Labeled label="브랜드 이름" hint="영문 — 시리즈 이름이 이것으로 시작해요. 예) Quill">
+                  <input className={field} value={sf.brand.name} onChange={(e) => setBrand({ name: e.target.value })} />
+                </Labeled>
+                <Labeled label="한국어 이름 (선택)">
+                  <input className={field} value={sf.brand.nameKo} onChange={(e) => setBrand({ nameKo: e.target.value })} />
+                </Labeled>
+                <Labeled label="주 구간" hint="브랜드의 주 대상이지 수준 상한이 아니에요">
+                  <select className={field} value={sf.brand.schoolLevel} onChange={(e) => setBrand({ schoolLevel: e.target.value })}>
+                    <option value="">고르세요</option>
+                    {SCHOOL_LEVELS.map((lv) => (
+                      <option key={lv} value={lv}>
+                        {lv}
+                      </option>
+                    ))}
+                  </select>
+                </Labeled>
+                <div className="sm:col-span-2">
+                  <Labeled label="브랜드 약속 (선택)" hint="학습자에게 하는 약속 한 줄. 예) 문장을 스스로 고친다 — 중등 쓰기">
+                    <input className={field} value={sf.brand.promise} onChange={(e) => setBrand({ promise: e.target.value })} />
+                  </Labeled>
+                </div>
+              </div>
+            )}
+          </fieldset>
+          <Labeled label="시리즈 이름" hint="표지와 판권면에 그대로 찍혀요. 브랜드 이름으로 시작해요. 예) Keystone Writing">
             <input className={field} value={sf.name} onChange={(e) => set({ name: e.target.value })} />
           </Labeled>
           <Labeled label="표지 짧은 이름 (선택)" hint="표지에 크게 찍히는 영문 한 낱말. 예) GRAMMAR">
@@ -187,7 +286,7 @@ export function MakeGuide({
           </div>
           <fieldset className="flex flex-col gap-1.5 sm:col-span-2">
             <legend className="font-display text-[12px] font-[700] text-[var(--t1)]">
-              {c.form === 'single' ? '학년 (하나)' : '넣을 학년 (계단 설계에 쓰여요)'}
+              {c.form === 'single' ? '수준 (하나)' : '넣을 수준 (계단 설계에 쓰여요 — 고른 순서로 1권, 2권…)'}
             </legend>
             <div className="flex flex-wrap gap-1.5">
               {grades.map((g) => {

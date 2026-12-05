@@ -26,29 +26,35 @@ import { seriesHasContents } from '@/lib/textbook/volume-contents'
 const html = () => renderToString(<SeriesTabs current="reading" />)
 
 describe('시리즈 표지판', () => {
-  it('정의된 시리즈마다 자기 서가로 가는 길이 있다 — 있는 것을 못 찾으면 없는 것과 같다', () => {
+  it('낸 권이 있는 시리즈마다 자기 서가로 가는 길이 있다 — 있는 것을 못 찾으면 없는 것과 같다', () => {
     const h = html()
     for (const s of SERIES_CATALOG) {
-      if (s.intent === 'retired') continue
+      if (s.intent === 'retired' || !seriesHasContents(s.id)) continue
       expect(h, `${s.brand} 로 가는 길이 없다`).toContain(`/library/textbooks/${s.id}`)
       expect(h).toContain(s.brand)
     }
   })
 
-  it('「인쇄본 준비 중」은 구워진 목차가 없는 시리즈에만 붙는다', () => {
+  it('낸 권이 없는 시리즈는 표지판에 오르지 않는다 — 「준비 중」이 쏟아지지 않는다', () => {
     const h = html()
-    const printable = SERIES_CATALOG.filter((s) => seriesHasContents(s.id))
-    const pending = SERIES_CATALOG.filter(
-      (s) => s.intent !== 'retired' && !seriesHasContents(s.id),
-    )
-    // 배지 수가 **구워지지 않은 시리즈 수와 같아야** 한다. 상수를 읽던 동안 이 둘이
-    // 갈려 있었고(구워진 시리즈 3 · 배지 2), 아무도 그것을 몰랐다.
-    const badges = h.split('인쇄본 준비 중').length - 1
-    expect(badges).toBe(pending.length)
-    expect(
-      printable.length,
-      '구워진 시리즈가 하나도 없다 — 이 검사가 아무것도 안 지킨다',
-    ).toBeGreaterThan(0)
+    const printable = SERIES_CATALOG.filter((s) => s.intent !== 'retired' && seriesHasContents(s.id))
+    for (const s of SERIES_CATALOG) {
+      if (s.intent === 'retired' || seriesHasContents(s.id) || s.id === 'reading') continue
+      expect(h, `${s.brand} 는 낸 권이 없는데 표지판에 있다`).not.toContain(`href="/library/textbooks/${s.id}"`)
+    }
+    // 독해는 구워져 있으니 현재 코너여도 배지가 없다.
+    expect(h.split('인쇄본 준비 중').length - 1).toBe(0)
+    expect(h.split('aria-label="교재 시리즈"').length - 1).toBe(1)
+    expect(h.match(/href="\/library\/textbooks\//g)?.length).toBe(printable.length)
+    expect(printable.length, '구워진 시리즈가 하나도 없다 — 이 검사가 아무것도 안 지킨다').toBeGreaterThan(0)
+  })
+
+  it('주소로 직접 들어온 미발행 코너는 자기 칸과 「인쇄본 준비 중」을 남긴다', () => {
+    const unbaked = SERIES_CATALOG.find((s) => s.intent !== 'retired' && !seriesHasContents(s.id))
+    if (!unbaked) return
+    const h = renderToString(<SeriesTabs current={unbaked.id} />)
+    expect(h).toContain(`/library/textbooks/${unbaked.id}`)
+    expect(h.split('인쇄본 준비 중').length - 1).toBe(1)
   })
 
   it('카탈로그 상수로 배지를 정하지 않는다 — 그 상수는 찍은 뒤에도 안 바뀐다', () => {

@@ -10,6 +10,7 @@
 import { describe, expect, it } from 'vitest'
 
 import { RUNG_INK } from './cover'
+import { brandById } from './brand-catalog'
 import { SERIES_CATALOG } from './series-catalog'
 import {
   COVER_PAPER,
@@ -23,24 +24,35 @@ import {
 /** `cover.ts` 가 「눈으로 갈린다」고 판정한 기준선 — 기존 램프의 최소 거리 40.0. */
 const MIN_DISTANCE = 24
 
+/** 같은 학교급 매대 안 · 모든 깊이 — 휘도가 고정돼 24 는 물리적으로 못 맞춘다(2026-12-05 측정). */
+const SHELF_MIN_DISTANCE = 16
+
 /** 색면 위 종이색 글자. 권 번호는 크지만 깊이 표시는 작아서 본문 기준(4.5)을 쓴다. */
 const MIN_CONTRAST = 4.5
 
 describe('시리즈 잉크', () => {
-  it('같은 단의 다른 시리즈가 눈으로 갈린다 — 안 갈리면 매대에서 한 시리즈가 된다', () => {
-    const steps = [2, 5, 7]
-    for (const step of steps) {
-      const inks = SERIES_CATALOG.map((s) => ({
-        brand: s.brand,
-        ink: seriesInk(s.accent, step, s.rungs.length),
-      }))
+  // 2026-12-05 시리즈가 3 → 31 로 늘었다. `seriesInk` 는 같은 깊이의 모든 시리즈를 같은 휘도로
+  // 맞추므로 31색 전체를 모든 깊이에서 24 넘게 떼는 배치는 없다(팀원 G 측정 · 최선 16.0).
+  // 그래서 「같은 매대에 서는 색」 — 같은 학교급(전 학령 Vocaflow 는 모든 학교급에 선다) — 으로 잰다.
+  // 기존 세 시리즈끼리는 옛 기준 24 를 그대로 지킨다. 31색 전체 기준은 series-defs/accents.test.ts.
+  it('같은 매대(학교급)의 다른 시리즈가 같은 단에서 눈으로 갈린다', () => {
+    const levelOf = (s: (typeof SERIES_CATALOG)[number]) => brandById(s.brandId).schoolLevel
+    for (const step of [2, 5, 7]) {
+      const inks = SERIES_CATALOG.map((s) => ({ s, ink: seriesInk(s.accent, step, s.rungs.length) }))
       for (let i = 0; i < inks.length; i += 1) {
         for (let j = i + 1; j < inks.length; j += 1) {
-          const d = rgbDistance(inks[i]!.ink, inks[j]!.ink)
+          const a = inks[i]!
+          const b = inks[j]!
+          const la = levelOf(a.s)
+          const lb = levelOf(b.s)
+          const legacy = la === '전 학령' && lb === '전 학령'
+          const shelf = la === lb || la === '전 학령' || lb === '전 학령'
+          if (!shelf) continue
+          const d = rgbDistance(a.ink, b.ink)
           expect(
             d,
-            `${step}단에서 ${inks[i]!.brand}(${inks[i]!.ink}) 와 ${inks[j]!.brand}(${inks[j]!.ink}) 가 ${d.toFixed(1)} 밖에 안 떨어진다`,
-          ).toBeGreaterThan(MIN_DISTANCE)
+            `${step}단에서 ${a.s.brand}(${a.ink}) 와 ${b.s.brand}(${b.ink}) 가 ${d.toFixed(1)} 밖에 안 떨어진다`,
+          ).toBeGreaterThan(legacy ? MIN_DISTANCE : SHELF_MIN_DISTANCE)
         }
       }
     }
@@ -55,7 +67,8 @@ describe('시리즈 잉크', () => {
           `${s.brand} ${i}단과 ${i + 1}단이 너무 가깝다`,
         ).toBeGreaterThan(8)
       }
-      // 끝에서 끝은 확실히 달라야 한다 — 사다리의 깊이가 색으로 읽히는 근거다.
+      // 끝에서 끝은 확실히 달라야 한다 — 사다리의 깊이가 색으로 읽히는 근거다. 한 권짜리는 사다리가 없다.
+      if (ramp.length < 2) continue
       expect(rgbDistance(ramp[0]!, ramp[ramp.length - 1]!)).toBeGreaterThan(MIN_DISTANCE)
     }
   })

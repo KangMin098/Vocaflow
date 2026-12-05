@@ -29,9 +29,11 @@ import {
 import { createAdminClient } from '@/lib/supabase/admin'
 
 import { loadDcpInventory } from './item-count'
+import { brandById, rungRole } from '@vocaflow/library-pipeline/textbook-brand-catalog'
+import { levelAudienceLabel } from '@vocaflow/library-pipeline/textbook-level-scale'
+
 import {
   NOT_MAKING,
-  SERIES_STEPS,
   judgeVolume,
   type SeriesCatalogView,
   type SeriesRow,
@@ -57,7 +59,11 @@ export async function loadSeriesCatalog(): Promise<SeriesCatalogView> {
     brand_fingerprint: string | null
   }[]).filter((r) => r.step != null)
 
-  /** 「그 시리즈의 그 단이 나갔는가」 — 키가 시리즈+단이다. 단만 보면 남의 권을 센다. */
+  /**
+   * 「그 시리즈의 그 권이 나갔는가」 — 키가 시리즈+권 번호(`step` 열)다. 단만 보면 남의 권을 센다.
+   * 키 추적(2026-12-05): render-volume 이 `(series, band=V)` 로 덮어쓰며 `step` 열에 `rung.step`(권 번호)을
+   * 적는다. 그래서 이 키는 rung.step 과 같은 뜻이고, 기존 세 시리즈는 step = V 라 19권의 키가 안 바뀐다.
+   */
   const publishedKeys = new Set<string>(
     renderRows.map((r) => `${r.series ?? 'reading'}|${r.step}`),
   )
@@ -77,20 +83,10 @@ export async function loadSeriesCatalog(): Promise<SeriesCatalogView> {
   }
 
   const rows: SeriesRow[] = SERIES_CATALOG.map((s) => {
-    const volumes: VolumeCell[] = SERIES_STEPS.map(({ step, schoolBand }) => {
-      const rung = s.rungs.find((r) => r.step === step)
-      if (!rung) {
-        return {
-          step,
-          schoolBand,
-          title: null,
-          items: null,
-          explained: null,
-          status: 'noRung' as const,
-          types: [],
-          recipe: null,
-        }
-      }
+    // ⚠️ 권은 **그 시리즈의 단**만 돈다(2026-12-05). 예전에는 공통 열 `SERIES_STEPS` 를 돌며 없는 단을
+    //   `noRung` 칸으로 채웠는데, 새 시리즈는 `step` 이 권 번호(1,2,3…)라 공통 열이 성립하지 않는다.
+    const volumes: VolumeCell[] = s.rungs.map((rung) => {
+      const step = rung.step
       let items: number | null = inv.ok ? 0 : null
       let explained: number | null = inv.ok ? 0 : null
       if (inv.ok) {
@@ -107,7 +103,10 @@ export async function loadSeriesCatalog(): Promise<SeriesCatalogView> {
       const published = publishedKeys.has(`${s.id}|${step}`)
       return {
         step,
-        schoolBand,
+        schoolBand: rung.schoolBand,
+        vLevels: [...rung.vLevels],
+        levelLabel: levelAudienceLabel(rung.vLevels),
+        role: rungRole(brandById(s.brandId), rung.vLevels[0] ?? rung.step),
         title: rung.volumeTitle,
         items,
         explained,
@@ -133,6 +132,8 @@ export async function loadSeriesCatalog(): Promise<SeriesCatalogView> {
     return {
       id: s.id,
       brand: s.brand,
+      brandId: s.brandId,
+      short: s.short,
       question: s.question,
       accent: s.accent,
       lifecycle,
@@ -155,7 +156,7 @@ export async function loadSeriesCatalog(): Promise<SeriesCatalogView> {
 
   return {
     rows,
-    // 분모(시장 22)는 코퍼스 실측이고, 분자는 **조판 기록**이다 — 정의만 해 둔 시리즈를
+    // 분모는 시중 조사 총수(출처 `source`, 코퍼스 실측은 `corpus` 에 따로)이고, 분자는 **조판 기록**이다 — 정의만 해 둔 시리즈를
     // 「판다」로 세면 그 수가 거짓이 된다.
     counts: {
       ...seriesDefined(),

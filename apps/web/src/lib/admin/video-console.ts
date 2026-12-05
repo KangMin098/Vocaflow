@@ -26,13 +26,13 @@ import 'server-only'
 import type { SupabaseClient } from '@supabase/supabase-js'
 
 import { SERIES_CATALOG } from '@vocaflow/library-pipeline/textbook-series-catalog'
-import { SERIES_SPINE } from '@vocaflow/library-pipeline/textbook-series'
 import { volumeVideoId } from '@vocaflow/video-factory/ids'
 
 import { platformComponents, type PlatformComponent } from '@/lib/video/components'
 import { VIDEO_BUILT_AT, type VideoFormat, type VideoKind } from '@/lib/video/catalog'
 import manifestJson from '@/lib/video/manifest.json'
 import { pagedSelect } from '@/lib/supabase/paged-select'
+import { seriesHasContents } from '@/lib/textbook/volume-contents'
 
 // 화면과 함께 쓰는 모양·상수는 `video-console-shape.ts` 에 있다 — 이 파일은 `server-only` 라
 // 화면이 직접 들여오면 빌드가 죽는다. 여기서는 다시 내보내 **서버 쪽 호출부의 import 경로는
@@ -428,8 +428,13 @@ export async function loadPlan(db: AdminClient): Promise<PlanBoard> {
 
   const next: PlanRow[] = []
   const blocked: PlanRow[] = []
+  // ⚠️ 권은 **그 시리즈의 사다리**(`series.rungs`)로 돈다. 공통 `SERIES_SPINE` 으로 돌던 동안
+  //   어휘·구문에 없는 1단이 후보로 섰고, 새 시리즈(step = 시리즈 안 권 번호 · V 한 단)는
+  //   전부 엉뚱한 권 이름·재고를 받았다. 낸 권이 없는 시리즈는 권 영상 후보에 올리지 않는다 —
+  //   판정은 학습자 표지판과 같은 실측(구워진 목차 = 조판 기록)이다(2026-12-05).
   for (const series of SERIES_CATALOG) {
-    for (const rung of SERIES_SPINE) {
+    if (series.intent === 'retired' || !seriesHasContents(series.id)) continue
+    for (const rung of series.rungs) {
       const id = volumeVideoId(series.id, rung.step)
       if (coveredIds.has(id)) continue
       const backing = stockOf(rung.types, rung.vLevels)

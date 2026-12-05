@@ -97,11 +97,29 @@ export interface OrderTypeAsset {
 /** 만들 수 있는 권 하나. */
 export interface OrderVolume {
   seriesId: string
+  /** 시리즈 이름(표지에 찍히는 이름). */
   brand: string
+  /** 브랜드 층 — `BRAND_CATALOG` id. 「한 권 고르기」가 구간 → 브랜드 → 시리즈로 묶는 열쇠다. */
+  brandId: string
+  /** 표지 짧은 이름. 없으면 시리즈 이름의 마지막 낱말. */
+  short?: string
   accent: string
-  /** 시리즈 안의 계단 번호 = 조판기의 `--band`. */
+  /**
+   * 시리즈 안의 권 번호 = 조판기의 `--band`(render/build/contents).
+   * ⚠️ 시리즈 사이 공통 단이 아니다 — 새 시리즈는 1,2,3… 이 V 단과 무관하다. 재고 드레인의 `--band` 는
+   *   V 단이라 `vLevels` 를 쓴다(`judgeGates`).
+   */
   step: number
+  /** 그 시리즈의 권 수 — 표지의 「n / 전체」. */
+  totalSteps: number
+  /** 조판 기록의 학령 라벨. 고르기 화면에는 내지 않는다 — `levelLabel` 을 쓴다. */
   schoolBand: string
+  /** 이 권이 쓰는 V 단. */
+  vLevels: number[]
+  /** 통일 수준 표기 — 「V3 · 초4~5 · 선행 초1~2」. */
+  levelLabel: string
+  /** 이 브랜드에서 이 권이 누구 책인가 — 브랜드 기본 범위 안이면 기본, 밖이면 선행(`rungRole`). */
+  role: '기본' | '선행'
   title: string
   recipe: string
   types: OrderTypeAsset[]
@@ -147,7 +165,11 @@ export interface OrderView {
    */
   unitsRange: { min: number; p25: number; median: number; p75: number; max: number }
   /** 지금 있는 시리즈 — 새 시리즈 지시문이 이름·색 겹침을 미리 알린다. */
-  seriesList: { id: string; brand: string; accent: string; kind: string }[]
+  seriesList: { id: string; brand: string; brandId: string; accent: string; kind: string }[]
+  /** 브랜드 정본 요약 — 새 시리즈 지시문의 「있는 브랜드」 고르기. */
+  brandList: { id: string; name: string; nameKo: string; schoolLevel: string }[]
+  /** 고를 수 있는 수준 — V1~V8 과 통일 표기(`levelAudienceLabel`). 학년 계단 설계 지시문이 쓴다. */
+  levels: { v: number; label: string }[]
   /** 재고를 언제 센 값인가 (ISO). 못 읽었으면 null — 신선도를 주장하지 않는다. */
   inventoryAt: string | null
   loadError: string | null
@@ -175,7 +197,10 @@ export interface Gate {
  * 그 권은 못 찍는다. 그래서 **처음 막힌 관문 하나만** 화면이 펼친다(원칙 6 인지 부하).
  */
 export function judgeGates(v: OrderVolume, itemsPerVolume: number, unitsPerBook: number): Gate[] {
-  const band = v.step
+  // 재고 드레인(store-new-types · write/explain-drain-export)의 `--band` 는 **V 단**이다
+  // (`article_v_level` · `v_level` 로 거른다). 권 번호 `step` 을 넣으면 새 시리즈에서 엉뚱한 V 를
+  // 채운다 — Phonics 3권(V2)에 `--band 3` 이 V3 재고를 만든다. 기존 세 시리즈는 단 = V 라 같은 값이다.
+  const bands = v.vLevels.length ? [...new Set(v.vLevels)] : [v.step]
   const empty = v.types.filter((t) => t.items === 0)
   const unmeasured = v.types.some((t) => t.items == null)
   const noReport = v.types.flatMap((t) => t.csat).filter((c) => !c.report)
@@ -195,10 +220,10 @@ export function judgeGates(v: OrderVolume, itemsPerVolume: number, unitsPerBook:
         v.items != null && v.items >= itemsPerVolume
           ? []
           : [
-              {
+              ...bands.map((band) => ({
                 cmd: `pnpm dlx tsx scripts/textbook/store-new-types.mjs --band ${band} --commit`,
-                why: '그 밴드의 지문에서 문항을 생성해 적재한다 — 재실행 안전(이미 있는 지문은 건너뛴다)',
-              },
+                why: `V${band} 지문에서 문항을 생성해 적재한다 — 재실행 안전(이미 있는 지문은 건너뛴다)`,
+              })),
             ],
     },
     {
@@ -211,13 +236,11 @@ export function judgeGates(v: OrderVolume, itemsPerVolume: number, unitsPerBook:
           ? `${empty.map((t) => t.label).join(' · ')} 가 0개 — 배합을 못 맞춘다`
           : null,
       commands: empty.length
-        ? [
-            {
-              cmd: `pnpm dlx tsx scripts/textbook/write-drain-export.mjs --band ${band} --size 6`,
-              why: `빈 유형(${empty.map((t) => t.type).join(', ')}) 몫을 청크로 뽑는다 — 이어서 Claude Code 가 채우고 import 한다`,
-              claudeCode: true,
-            },
-          ]
+        ? bands.map((band) => ({
+            cmd: `pnpm dlx tsx scripts/textbook/write-drain-export.mjs --band ${band} --size 6`,
+            why: `빈 유형(${empty.map((t) => t.type).join(', ')}) 몫을 V${band} 청크로 뽑는다 — 이어서 Claude Code 가 채우고 import 한다`,
+            claudeCode: true,
+          }))
         : [],
     },
     {
@@ -238,11 +261,11 @@ export function judgeGates(v: OrderVolume, itemsPerVolume: number, unitsPerBook:
                 cmd: 'pnpm dlx tsx scripts/textbook/explain-fill.mjs --commit',
                 why: '규칙으로 채울 수 있는 해설을 먼저 채운다 — 재실행 안전(이미 있는 해설은 안 덮는다)',
               },
-              {
+              ...bands.map((band) => ({
                 cmd: `pnpm dlx tsx scripts/textbook/explain-drain-export.mjs --band ${band} --volume ${unitsPerBook} --size 12`,
-                why: '남은 몫을 청크로 뽑는다 — Claude Code 가 채운 뒤 `explain-drain-import.mjs --commit`',
+                why: `V${band} 의 남은 몫을 청크로 뽑는다 — Claude Code 가 채운 뒤 \`explain-drain-import.mjs --commit\``,
                 claudeCode: true,
-              },
+              })),
             ],
     },
     {
@@ -276,11 +299,24 @@ export function firstBlocked(gates: readonly Gate[]): Gate | null {
  * 이게 이 화면의 산출물이다. 공정 화면들은 `--band 6` 같은 **예시**를 들고 있어서 관리자가
  * 자기 권의 값으로 고쳐 써야 했는데, 고치려면 다시 여덟 화면을 봐야 했다.
  */
+/**
+ * 조판기 `--band` — **V 단**이다(2026-12-05 키 추적).
+ *
+ * render-volume · build-volume · contents-snapshot 셋 다 `--band` 로 V 를 받고
+ * `resolveVolumeTarget` 이 `rungs.find(r => r.vLevels.includes(band))` 로 권을 찾는다. 조판 기록은
+ * `(series, band=V)` 로 덮어쓰고 `step` 열에 권 번호를 따로 적는다. 기존 세 시리즈는 단 = V 라 같은 값이고
+ * 키가 안 바뀐다. 새 시리즈(step = 권 번호)에 `--band ${step}` 을 주면 엉뚱한 V 의 권을 찾거나 거절된다.
+ */
+export function pressBand(v: Pick<OrderVolume, 'vLevels' | 'step'>): number {
+  return v.vLevels[0] ?? v.step
+}
+
 export function renderCommand(v: OrderVolume, unitsPerBook: number): string {
+  const band = pressBand(v)
   return (
     `pnpm dlx tsx scripts/textbook/render-volume.mjs` +
-    ` --series ${v.seriesId} --band ${v.step} --units ${unitsPerBook}` +
-    ` --out volume-${v.seriesId}-v${v.step}.html`
+    ` --series ${v.seriesId} --band ${band} --units ${unitsPerBook}` +
+    ` --out volume-${v.seriesId}-v${band}.html`
   )
 }
 
@@ -294,7 +330,7 @@ export function renderCommand(v: OrderVolume, unitsPerBook: number): string {
 export function contentsCommand(v: OrderVolume, unitsPerBook: number): string {
   return (
     `npx tsx --tsconfig apps/web/tsconfig.json scripts/textbook/contents-snapshot.mjs` +
-    ` --series ${v.seriesId} --bands ${v.step} --units ${unitsPerBook}`
+    ` --series ${v.seriesId} --bands ${pressBand(v)} --units ${unitsPerBook}`
   )
 }
 

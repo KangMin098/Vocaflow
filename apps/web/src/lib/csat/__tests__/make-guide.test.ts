@@ -16,7 +16,8 @@ import { claudeAsk, claudeAskGate, contentsCommand, renderCommand, type OrderVol
 const APP = resolve(__dirname, '..', '..', '..', 'app')
 
 const FULL: SeriesForm = {
-  name: 'Vocaflow Grammar',
+  brand: { mode: 'existing', id: 'keystone', name: '', nameKo: '', schoolLevel: '', promise: '' },
+  name: 'Keystone Grammar',
   short: 'GRAMMAR',
   kind: 'grammar',
   accent: '#2F6FB5',
@@ -24,7 +25,13 @@ const FULL: SeriesForm = {
   trigger: 'competition',
   evidence: '시중 22종 중 문법 4종',
   measuredOn: '2026-09-24',
-  grades: ['고1', '고2'],
+  grades: ['V5 · 중1~2 · 선행 초5~6', 'V6 · 중3 · 선행 중1'],
+}
+
+const NEW_BRAND: SeriesForm = {
+  ...FULL,
+  brand: { mode: 'new', id: 'quill', name: 'Quill', nameKo: '퀼', schoolLevel: '중등', promise: '문장을 스스로 고친다' },
+  name: 'Quill Writing',
 }
 
 describe('걸음이 가리키는 화면', () => {
@@ -36,6 +43,12 @@ describe('걸음이 가리키는 화면', () => {
         expect(existsSync(join(APP, ...path.split('/').filter(Boolean), 'page.tsx')), `${c.letter} ${s.title} → ${path}`).toBe(true)
       }
     }
+  })
+
+  it('D 갈래는 「브랜드는 시리즈의 이름」이라고 말하지 않는다 — 층은 브랜드 → 시리즈 → 권', () => {
+    const d = MAKE_CASES.find((m) => m.key === 'brand')!
+    expect(d.when).not.toContain('브랜드는 시리즈의 이름')
+    expect(d.when).toContain('브랜드 → 시리즈 → 권')
   })
 
   it('다섯 갈래가 모두 있고, 사람이 정하는 걸음이 표시된다', () => {
@@ -67,16 +80,35 @@ describe('Claude Code 지시문', () => {
     expect(p).toContain('git commit --only')
   })
 
-  it('계단 설계 — 재고를 먼저 재고 모자란 학년은 넣지 않는다', () => {
+  it('새 시리즈 — 있는 브랜드면 brandId 를 싣고 brand-catalog 를 확인시킨다', () => {
+    const p = buildPrompt('defineSeries', FULL)
+    expect(p).toContain('브랜드 → 시리즈 → 권')
+    expect(p).toContain('brandId 는 「keystone」')
+    expect(p).toContain('brand-catalog.ts')
+    expect(p).not.toContain('BrandDef 를 더해')
+  })
+
+  it('새 시리즈 — 새 브랜드면 BrandDef 를 먼저 더하라고 시킨다', () => {
+    const p = buildPrompt('defineSeries', NEW_BRAND)
+    expect(p).toContain('**새 브랜드** id quill')
+    expect(p).toContain('BrandDef 를 더해')
+    expect(p.indexOf('BrandDef 를 더해')).toBeLessThan(p.indexOf('SeriesDef 를 더하고'))
+    expect(p).toContain('brandId 는 「quill」')
+  })
+
+  it('계단 설계 — V 단으로 고르고, 재고를 먼저 재고 모자란 수준은 넣지 않는다', () => {
     const p = buildPrompt('designLadder', FULL)
-    expect(p).toContain('고1 · 고2')
+    expect(p).toContain('V5 · 중1~2 · 선행 초5~6 / V6 · 중3 · 선행 중1')
+    expect(p).toContain('step = 시리즈 안 권 번호')
+    expect(p).toContain('옛 학령 라벨')
     expect(p).toContain('**넣기 전에**')
     expect(p).toContain('**넣지 말고**')
   })
 
   it('단행본 — 한 칸 · 몫이 안 되면 등록하지 않는다', () => {
-    const p = buildPrompt('defineSingle', { ...FULL, grades: ['고1'] })
-    expect(p).toContain('학년: 고1')
+    const p = buildPrompt('defineSingle', { ...NEW_BRAND, grades: ['V5 · 중1~2 · 선행 초5~6'] })
+    expect(p).toContain('수준: V5 · 중1~2 · 선행 초5~6')
+    expect(p).toContain('3. packages/library-pipeline/src/textbook/brand-catalog.ts 에 BrandDef 를 더해')
     expect(p).toContain('**등록하지 말고**')
   })
 
@@ -89,15 +121,20 @@ describe('Claude Code 지시문', () => {
   it('칸이 비면 무엇이 비었는지 말한다 — 빈 지시문을 복사하게 두지 않는다', () => {
     const empty = { ...FULL, name: '', evidence: '', measuredOn: '24/09/2026', grades: [] }
     expect(missingFields('defineSeries', empty)).toEqual(['이름', '그때 본 숫자', '잰 날(YYYY-MM-DD)'])
-    expect(missingFields('designLadder', empty)).toContain('넣을 학년')
-    expect(missingFields('defineSingle', FULL)).toContain('학년 하나')
+    expect(missingFields('designLadder', empty)).toContain('넣을 수준')
+    expect(missingFields('defineSingle', FULL)).toContain('수준 하나')
     expect(missingFields('defineSeries', FULL)).toEqual([])
+    expect(missingFields('defineSeries', NEW_BRAND)).toEqual([])
+    expect(missingFields('defineSeries', { ...FULL, brand: { ...FULL.brand, id: '' } })).toEqual(['브랜드'])
+    expect(
+      missingFields('defineSeries', { ...NEW_BRAND, brand: { ...NEW_BRAND.brand, name: '', schoolLevel: '' } }),
+    ).toEqual(['새 브랜드 이름', '새 브랜드 구간'])
     expect(missingFields('renameBrand', { seriesId: '', oldName: '', newName: ' ' })).toEqual(['바꿀 시리즈', '새 이름'])
   })
 })
 
 describe('발주 — 실행 줄과 맡기기', () => {
-  const v = { seriesId: 'vocab', step: 5, title: 'Vocaflow Vocab 5' } as OrderVolume
+  const v = { seriesId: 'vocab', step: 5, vLevels: [5], title: 'Vocaflow Vocab 5' } as OrderVolume
 
   it('묶기와 목차 굽기가 같은 권 · 같은 단원 수를 겨냥한다', () => {
     expect(renderCommand(v, 12)).toContain('--series vocab --band 5 --units 12')

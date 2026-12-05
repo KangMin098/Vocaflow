@@ -20,6 +20,7 @@
 //   말한 뒤 조판이 빈 권을 낸다 — 이 저장소가 이미 겪은 사고다.
 
 import type { BrandId } from './brand-catalog'
+import { MARKET_SURVEY_TOTAL } from './market-survey'
 import { SERIES_BRAND, SERIES_SPINE, type SeriesItemType, type SeriesRung } from './series'
 import type { NewSeriesId } from './series-defs/accents'
 import { CSAT_SERIES } from './series-defs/csat'
@@ -55,7 +56,7 @@ export interface SeriesDef {
    * 이 시리즈가 겨루는 **시장 시리즈 수** — 코퍼스 실측.
    * 분모다: 「우리 1 / 시장 16」처럼 읽는다.
    */
-  marketSeries: number
+  marketSeries: number | null
   /** 시장에서 이 자리를 차지한 브랜드 몇 개. 이름은 근거지 목표가 아니다. */
   marketExamples: readonly string[]
   rungs: readonly SeriesRung[]
@@ -256,7 +257,10 @@ export const SERIES_CATALOG: readonly SeriesDef[] = [
 export const SCHOOL_SERIES_BLOCKED =
   '학교 교과서 본문이 있어야 하는데 그것은 출판사 저작물이다 — 우리 경로는 학습자가 본문을 넣는 BYO 뿐이라 미리 찍어 두는 상품이 아니다'
 
-/** 시장 시리즈 총수 — 코퍼스 실측(기출 제외). 화면이 분모로 쓴다. */
+/**
+ * 시장 시리즈 총수 — **코퍼스 실측**(기출 제외 · 출판사 6곳). 조사 분모(`MARKET_SURVEY_TOTAL`,
+ * `market-survey.ts`)와 다른 수다 — 31 시리즈의 분모는 조사 쪽이 맡는다.
+ */
 export const MARKET_SERIES_TOTAL = 22
 
 /**
@@ -269,9 +273,18 @@ export const MARKET_SERIES_TOTAL = 22
  */
 export function seriesDefined(catalog: readonly SeriesDef[] = SERIES_CATALOG): {
   defined: number
+  /** 분모 — 조사 분모 총수(`MARKET_SURVEY_TOTAL`, README 2026-12-05). */
   market: number
+  /** 분모의 출처. 코퍼스 실측 22 는 `corpus` 칸에 따로 싣는다 — 둘을 섞지 않는다. */
+  source: 'survey'
+  corpus: number
 } {
-  return { defined: catalog.length, market: MARKET_SERIES_TOTAL }
+  return {
+    defined: catalog.length,
+    market: MARKET_SURVEY_TOTAL,
+    source: 'survey',
+    corpus: MARKET_SERIES_TOTAL,
+  }
 }
 
 /** 한 시리즈가 한 권에 필요한 문항 수를 채웠는지 판정할 때 쓰는 분모. */
