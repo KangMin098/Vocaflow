@@ -12,6 +12,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 
+import { track } from '@/lib/analytics/client'
 import { koSentences, estimateSec } from '@/lib/csat/lecture/speakable'
 import { loadVoices, pickVoice } from '@/lib/csat/lecture/tts'
 import type { GuideCue, GuideLecture } from '@/lib/csat/lecture/types'
@@ -22,6 +23,16 @@ import s from './guide-lecture.module.css'
 const HEARD = (id: string) => `csat-guide-lecture:${id}`
 export function guideHeard(id: string): boolean {
   try { return localStorage.getItem(HEARD(id)) === 'heard' } catch { return false }
+}
+type LectureKey = 'l0' | 'l1' | 'l2' | 'l3' | 'l4' | 'l5' | 'l6' | 'l7'
+/** 강의 id(L5-… 포함)를 닫힌 열거형으로 — 맞지 않으면 null(보내지 않음) */
+export function lectureKeyOf(id: string): LectureKey | null {
+  const m = /^L([0-7])(?![0-9])/i.exec(id)
+  return m ? (`l${m[1]}` as LectureKey) : null
+}
+function lectureEvent(id: string, action: 'play' | 'complete' | 'leave' | 'end_action', cue: number) {
+  const lecture = lectureKeyOf(id)
+  if (lecture) track({ name: 'csat_guide_lecture', props: { lecture, action, cue } })
 }
 function markHeard(id: string) {
   try { localStorage.setItem(HEARD(id), 'heard') } catch { /* 못 쓰면 다음에 다시 권할 뿐 */ }
@@ -193,6 +204,11 @@ export function GuideLecturePlayer({ lecture: lectureIn, present: presentIn, onC
     const pick = 'a:not([data-lecture]),button:not([data-lecture])'
     const btn = el?.matches(pick) ? el : el?.querySelector<HTMLElement>(pick)
     btn?.focus({ preventScroll: true })
+    lectureEvent(lecture.id, 'complete', index)
+    // 끝 단추를 실제로 눌렀는지 — 한 번만
+    const onBtn = () => lectureEvent(lecture.id, 'end_action', index)
+    btn?.addEventListener('click', onBtn, { once: true })
+    return () => btn?.removeEventListener('click', onBtn)
   }, [status]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const toggleSound = useCallback(async () => {
@@ -207,6 +223,7 @@ export function GuideLecturePlayer({ lecture: lectureIn, present: presentIn, onC
   }, [sound])
 
   const close = () => {
+    if (lecture && status === 'playing') lectureEvent(lecture.id, 'leave', index)
     setStatus('idle'); setIndex(0); setLine(0); clearMarks()
     try { window.speechSynthesis?.cancel() } catch { /* 없음 */ }
     onClose?.()
@@ -221,7 +238,7 @@ export function GuideLecturePlayer({ lecture: lectureIn, present: presentIn, onC
   return (
     <>
       <button ref={opener} type="button" className={s.link} data-heard={heard ? 'true' : undefined} data-testid={testid} data-lecture={lecture.id}
-        aria-expanded={status !== 'idle'} onClick={() => { if (status === 'idle') { setIndex(0); setLine(0); setStatus('playing') } }}>
+        aria-expanded={status !== 'idle'} onClick={() => { if (status === 'idle') { lectureEvent(lecture.id, 'play', 0); setIndex(0); setLine(0); setStatus('playing') } }}>
         <span aria-hidden="true">▶</span>{lecture.title}<span className="sr-only"> · 강의 {sec}초</span>
       </button>
       {status !== 'idle' && (

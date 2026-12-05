@@ -100,6 +100,7 @@ export function GuideSceneV2({ view, goal, bank, sheets, onBook, onSelect }: {
   const go = (next: CardStep) => {
     if (!selected) return
     ++token.current
+    track({ name: 'csat_guide_card_step', props: { step: next } })
     setStep(next)
     const st: Stage = next === 3 ? 2 : 1
     setStage(st)

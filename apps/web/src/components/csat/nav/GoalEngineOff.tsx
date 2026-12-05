@@ -5,6 +5,7 @@
 // 이제 카드는 지도를 다른 곳에 있다고 말하지 않고, 지금 할 수 있는 행동(연습 문항 하나 풀기)을 가리킨다. 화면 기능은 만들지 않는다.
 import Link from 'next/link'
 
+import { track } from '@/lib/analytics/client'
 import type { RailExam } from '@/lib/csat/rail-data'
 import { FlowGate } from '../flows/FlowGate'
 import home from '../home/home.module.css'
@@ -24,8 +25,8 @@ export function GoalEngineOff({ exams, href }: { exams: RailExam[]; href: string
             <h1 className="text-lg font-semibold">학습지도</h1>
             <p className="m-0 text-[var(--t2)]">지금은 응답지로 길을 그릴 수 없어요. 그동안 할 수 있는 건 문항 하나를 푸는 거예요.</p>
             <div className={home.cardActions}>
-              <Link className={home.primary} href={ENGINE_OFF_NEXT} data-testid="goal-engine-off-next">연습 문항 하나 풀기</Link>
-              {wrong && <Link className={home.secondary} href={href} data-testid="goal-engine-off-wrong">내 오답부터 보기</Link>}
+              <Link className={home.primary} href={ENGINE_OFF_NEXT} data-testid="goal-engine-off-next" onClick={() => track({ name: 'csat_guide_engine_off', props: { to: 'practice' } })}>연습 문항 하나 풀기</Link>
+              {wrong && <Link className={home.secondary} href={href} data-testid="goal-engine-off-wrong" onClick={() => track({ name: 'csat_guide_engine_off', props: { to: 'wrong' } })}>내 오답부터 보기</Link>}
             </div>
           </div>
         </section>

@@ -5,6 +5,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { X } from 'lucide-react'
 
+import { track } from '@/lib/analytics/client'
 import { useCloseOnBack } from '@/lib/ui/use-close-on-back'
 import { useFocusTrap } from '@/lib/ui/use-focus-trap'
 
@@ -72,14 +73,17 @@ export function FlowGate({ kind, cta, bandless = false, cut, words, remember = t
   useEffect(() => () => { if (timer.current !== null) window.clearTimeout(timer.current) }, [])
   const keep = () => { if (remember) fold(kind) }
   if (state === 'band') return bandless ? null : <FlowBand kind={kind} words={words} />
+  // 학습지도 새 화면의 첫 진입 영상만 잰다 — 장면 번호는 RefFlow 가 넘기지 않아 끝까지 = 마지막 · 건너뜀 = 0
+  const film = (how: 'ended' | 'skipped') => { if (kind === 'map' && words === 'v2') track({ name: 'csat_guide_film', props: { how, scene: how === 'ended' ? 8 : 0 } }) }
   const onEnd = () => {
+    film('ended')
     keep()
     // 첫 진입판: 끝 장면(예시 길)을 잠시 보여 준 뒤 접는다 — 같은 길이 바로 아래 첫 화면에 「예시」로 남아 있다
     if (cut === 'first' && timer.current === null) timer.current = window.setTimeout(() => { timer.current = null; setState('band') }, 2600)
   }
   return (
     <div style={{ marginBottom: 16 }}>
-      <RefFlow kind={kind} cut={cut} boxed={cut === 'first'} words={words} cta={cta ?? FLOW_CTA[kind]} onEnd={onEnd} onSkip={() => { keep(); setState('band') }} />
+      <RefFlow kind={kind} cut={cut} boxed={cut === 'first'} words={words} cta={cta ?? FLOW_CTA[kind]} onEnd={onEnd} onSkip={() => { film('skipped'); keep(); setState('band') }} />
     </div>
   )
 }

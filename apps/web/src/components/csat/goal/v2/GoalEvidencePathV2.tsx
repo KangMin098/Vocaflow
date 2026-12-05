@@ -25,7 +25,20 @@ import { nextStepOf, todayStepOf } from '@/lib/csat/map/v5/next-step'
 import { plainText } from '@/lib/csat/map/v5/plain-words'
 import s from './goal-evidence.module.css'
 
-const BASIS_SHORT = { kice3: '고3·수능', g2: '고2 학력평가', g1: '고1 학력평가' } as Record<string, string>
+type GuideStepKey = 'goal' | 'sheet' | 'save_plan' | 'plan_change' | 'checkpoints' | 'lesson' | 'practice'
+const GUIDE_STEP_KEYS: readonly string[] = ['goal', 'sheet', 'save_plan', 'plan_change', 'checkpoints', 'lesson', 'practice']
+let firstActionSent = false
+/** 「다음에 할 것」 누름 — 키는 닫힌 목록만 · 첫 누름까지 걸린 초(화면 연 뒤 · 600초 상한)를 한 번만 */
+function guideStepClicked(raw: string) {
+  if (!GUIDE_STEP_KEYS.includes(raw)) return
+  const key = raw as GuideStepKey
+  track({ name: 'csat_guide_next_step', props: { key } })
+  if (firstActionSent) return
+  firstActionSent = true
+  track({ name: 'csat_guide_first_action', props: { key, seconds: Math.min(600, Math.round(performance.now() / 1000)) } })
+}
+
+const BASIS_SHORT ={ kice3: '고3·수능', g2: '고2 학력평가', g1: '고1 학력평가' } as Record<string, string>
 
 export function GoalEvidencePathV2({view,goal,bank,sheets=[],onBook}:{view:GoalReachView;goal:GoalView|null;bank:BankView|null;sheets?:EvidenceSheet[];onBook:(cell:CellId)=>void}){
   // 메뉴 v3 에서는 대문(map.html)이 「길」 맨 위에 있다 — 3차의 GoalFlow 는 v3 가 꺼졌을 때만
@@ -57,8 +70,8 @@ export function GoalEvidencePathV2({view,goal,bank,sheets=[],onBook}:{view:GoalR
     const l3=l3v?{lecture:lectureL3(l3v.values),present:l3v.present}:null
     return <section className={s.board} data-testid="goal-evidence-path" data-route={m.route} data-layout="today" aria-labelledby="evidence-path-h">
       {head}
-      {navV3&&<PastRoundButtons sheets={sheets} past={pastRoad.past} loading={pastRoad.loading} failed={pastRoad.failed} onPick={(at,i)=>{void pastRoad.pick(at,i)}}/>}
-      <div className={s.todayStep} data-testid="today-step" data-key={step.key} data-lecture-target="goal:next"><p>{plainText(step.says)}</p><a className={s.primary} href={step.href} data-testid="today-step-go">{step.cta}</a></div>
+      {navV3&&<PastRoundButtons sheets={sheets} past={pastRoad.past} loading={pastRoad.loading} failed={pastRoad.failed} onPick={(at,i)=>{track({name:'csat_guide_round',props:{index:i,now:at===null}});void pastRoad.pick(at,i)}}/>}
+      <div className={s.todayStep} data-testid="today-step" data-key={step.key} data-lecture-target="goal:next"><p>{plainText(step.says)}</p><a className={s.primary} href={step.href} data-testid="today-step-go" onClick={()=>guideStepClicked(step.key)}>{step.cta}</a></div>
       {/* L3 링크는 길 상자 오른쪽 위 — 길의 「먼저」 표시 가까이(검수 묶음6 ⑤). 계획 문장 옆에 두면 무엇을 묻는지 흐려진다 */}
       {l3&&<div className="flex justify-end -mb-2" data-testid="lecture-l3-corner"><GuideLecturePlayer lecture={l3.lecture} present={l3.present} onCue={(c)=>window.dispatchEvent(new CustomEvent(GUIDE_CUE_EVENT,{detail:`${c.target.kind}:${c.target.id}`}))} testid="lecture-l3"/></div>}
       {flow&&!navV3?<GoalFlow data={flow} evidenceOpen={why} onEvidence={()=>setWhy(v=>!v)} onOpenLesson={flow.book?()=>onBook(flow.cells[flow.first].id as CellId):undefined}/>

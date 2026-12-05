@@ -6,6 +6,7 @@
 // 건너뛰기 = 마지막 단계로 바로(끝 화면은 같다). 움직임 줄이기 = 같은 단계를 「다음」 단추로.
 import { useEffect, useRef, useState } from 'react'
 import { motion, useReducedMotion } from 'motion/react'
+import { track } from '@/lib/analytics/client'
 import { parseCell, taskOf, type CellId } from '@/lib/csat/map/v5/definition'
 import type { EvidenceSheet } from '@/lib/csat/map/v5/goal-evidence'
 import type { GuideSceneData } from '../scene/types'
@@ -146,6 +147,13 @@ export function SheetSaveScene({ input, onOpen, onDone }: { input: SaveSceneInpu
     return () => window.clearTimeout(t)
   }, [ready, reduce, skip, step, model.last])
   useEffect(() => { if (atEnd) { end.current?.focus(); onDone?.() } }, [atEnd, onDone])
+  // 장면이 끝까지 갔는지 · 건너뛰었는지 — 한 번만(응답 내용은 보내지 않는다)
+  const sent = useRef(false)
+  useEffect(() => {
+    if (!atEnd || sent.current) return
+    sent.current = true
+    track({ name: 'csat_guide_sheet_scene', props: { how: skip ? 'skipped' : 'completed', first_sheet: model.firstSheet } })
+  }, [atEnd, skip, model.firstSheet])
 
   const grouped = shown >= 2
   const placed = new Set(model.columns.flatMap((c) => c.nos))

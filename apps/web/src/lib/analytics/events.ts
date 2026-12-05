@@ -402,6 +402,18 @@ export type PublicEvent =
   | { name: 'csat_goal_short_check_started'; props: { tool: 'vocab_check' | 'speed_check'; repeat: boolean; from_cell: boolean } }
   | { name: 'csat_goal_short_check_ended'; props: { tool: 'vocab_check' | 'speed_check' | 'none'; how: 'submitted' | 'skipped' | 'quit'; repeat: boolean } }
   | { name: 'csat_goal_short_check_method'; props: { tool: 'vocab_check' | 'speed_check'; evidence: 'verified' | 'unverified' } }
+  // 학습지도 새 화면의 전달 측정(06 §5 묶음 7-5) — 장면 · 강의가 실제로 끝까지 가는지, 다음 행동으로 이어지는지만 센다.
+  // 자리 · 정오 · 점수 · 등급 · 회차 · 낱말 · 답 · 강의 문장은 싣지 않는다(csat-guide-events.test.ts 가 고정).
+  // DB 허용 목록은 supabase/migrations/_pending_funnel_events_csat_guide.sql(미적용 — 적용 전에는 서버가 거절해 0건이다).
+  | { name: 'csat_guide_film'; props: { how: 'ended' | 'skipped'; scene: number } }
+  | { name: 'csat_guide_sheet_scene'; props: { how: 'completed' | 'skipped'; first_sheet: boolean } }
+  | { name: 'csat_guide_first_action'; props: { seconds: number; key: 'goal' | 'sheet' | 'save_plan' | 'plan_change' | 'checkpoints' | 'lesson' | 'practice' } }
+  | { name: 'csat_guide_next_step'; props: { key: 'goal' | 'sheet' | 'save_plan' | 'plan_change' | 'checkpoints' | 'lesson' | 'practice' } }
+  | { name: 'csat_guide_card_step'; props: { step: number } }
+  | { name: 'csat_guide_lesson_next'; props: { to: 'next' | 'stop' } }
+  | { name: 'csat_guide_lecture'; props: { lecture: 'l0' | 'l1' | 'l2' | 'l3' | 'l4' | 'l5' | 'l6' | 'l7'; action: 'play' | 'complete' | 'leave' | 'end_action'; cue: number } }
+  | { name: 'csat_guide_round'; props: { index: number; now: boolean } }
+  | { name: 'csat_guide_engine_off'; props: { to: 'practice' | 'wrong' } }
   /**
    * 학습 지도 rev4 「목표까지 필요한 학습」(Workspace 첫 편성) — DB 허용 목록은 이미 있다(20261008160000_learning_sessions_integrated).
    * opened = 대표 Workspace 가 보였다 · suggestion_applied = 그 다음 행동(확인 문항)을 눌렀다. 질문: 제안된 Workspace 에서 실제 확인으로 가는가.
@@ -795,6 +807,15 @@ const EVENT_REGISTRY: Record<PublicEventName, true> = {
   csat_goal_sheet_saved: true,
   csat_goal_plan_saved: true,
   csat_goal_plan_kept: true,
+  csat_guide_film: true,
+  csat_guide_sheet_scene: true,
+  csat_guide_first_action: true,
+  csat_guide_next_step: true,
+  csat_guide_card_step: true,
+  csat_guide_lesson_next: true,
+  csat_guide_lecture: true,
+  csat_guide_round: true,
+  csat_guide_engine_off: true,
   csat_goal_check_resolved: true,
   csat_goal_bank_product_added: true,
   csat_goal_bank_lesson_started: true,

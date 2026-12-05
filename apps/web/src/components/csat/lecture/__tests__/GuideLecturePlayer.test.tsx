@@ -7,6 +7,8 @@ import { act } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
+vi.mock('@/lib/analytics/client', () => ({ track: vi.fn() }))
+
 import { lectureL3, type L3Values } from '@/lib/csat/lecture/guide-scripts'
 import { cueLines, guideHeard, GuideLecturePlayer } from '../GuideLecturePlayer'
 
