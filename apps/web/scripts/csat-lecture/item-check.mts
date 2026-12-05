@@ -4,6 +4,7 @@
 // 묶음 검사기(bundle-check.mts)를 문항 하나로 넓힌 것 — 대조 조각은 보지 않는다. DB 를 읽거나 쓰지 않는다.
 //
 //   npx tsx scripts/csat-lecture/item-check.mts --file src/lib/csat/items/2026.json --source ../../scripts/csat/case-line/item-sample/input.json [--id 2026#18]
+//   npx tsx scripts/csat-lecture/item-check.mts --file src/lib/csat/items/2026.json --voice-only   # 화법 하한(①~⑥)만 — --source 불필요
 //
 // --source 는 case-line-export.mts 형식(문항 · 결속 · 지문 문장 · 선지 · 정답 · locus · choice_analysis)이다.
 // 원문은 검사에만 쓴다 — 출력은 위치와 수만 말한다(지문 8낱말 이상은 찍지 않는다).
@@ -56,14 +57,14 @@ type Source = {
 }
 
 const FILE = path.resolve(arg('file'))
-const SOURCE = path.resolve(arg('source'))
 const ONLY = arg('id')
-if (!arg('file') || !arg('source')) throw new Error('--file · --source 필요')
+if (!arg('file') || (!arg('source') && !process.argv.includes('--voice-only'))) throw new Error('--file · --source 필요(--voice-only 는 --source 없이 된다)')
 const file = JSON.parse(fs.readFileSync(FILE, 'utf8')) as ItemFile
 // --source 는 쉼표로 여러 개를 줄 수 있다(조마다 원천 파일이 따로다)
 const sources = new Map(
   arg('source')
     .split(',')
+    .filter((p) => p.trim())
     .flatMap((p) => (JSON.parse(fs.readFileSync(path.resolve(p.trim()), 'utf8')) as { items: Source[] }).items)
     .map((s) => [s.id, s]),
 )
@@ -345,13 +346,82 @@ function factMismatches(it: ItemEntry, src: Source, ans: number | null, evidence
   return [...new Set(out)]
 }
 
+
+// ── 화법 하한(검수 세션 19:45 KST · INBOX 즉시 1) — 금지가 아니라 「없으면 실패」 ─────────────
+// 금표본 2026#18(목적)의 밀도가 기준이다. 반말 금지 · 「얘들아」 금지 · 장치 문구 틀 검사는 넣지 않는다.
+//   ① open 에 학습자 속말 「 」 1개 이상 + 첫 두 문장 안에 오해를 깨는 말(뒤집기 · 부정: 아니 · 근데 · 틀려 · 착각 …)
+//   ② open · transform 각각 되묻기 3회 이상(`//` 또는 물음으로 끝난 말 조각 바로 뒤 답), 오답 긴 판 가운데 하나 이상에 1회 이상
+//   ③ open + transform 에 반말 말끝(~거든 ~야 ~지 ~어 ~대 ~봐, 끝 문장부호 허용) 문장 3개 이상 + 높임(~요 ~죠 ~니다 ~니까) 1개 이상
+//   ④ 가져갈 구절이 transform 안에서 글자 그대로 2회 이상 — 구절 = 유형 한 줄의 core · method(끝 마침표 뺌 · 앞 「~에서는」 뺀 몸통도) 또는 case_line cue. 셋 중 하나라도 2회면 통과
+//   ⑤ 오답 긴 판 가운데 하나 이상이 출제자를 주어로(「출제자가」 · 「출제자는」)
+//   ⑥ 짧은 문장(한글 포함 · 공백과 문장부호를 뺀 12자 이하, `//` 로도 끊는다)이 open · transform 각각 2개 이상
+// 오답이 없는 문항(②의 오답 부분 · ⑤)은 해당 없음으로 통과시킨다.
+const VOICE_MISCONCEPTION = /아니|않|틀려|틀리|틀린|근데|그런데|하지만|착각|오해|속아|속는|헷갈/
+const VOICE_CASUAL = /(?:거든|야|지|어|대|봐)$/
+const VOICE_POLITE = /(?:요|죠|니다|니까)$/
+const VOICE_SHORT_MAX = 12
+const voiceEnd = (s: string) => s.replace(/「[^」]*」/g, '').replace(/[\s.?!…"'”’,~]+$/, '').trim()
+/** 되묻기 = `//` 한 번 + 물음으로 끝난 말 조각 바로 뒤에 답이 오는 자리(금표본 2026#18 「이게 학생한테 뭘까?」 → 다음 cue 「배경이에요」) */
+const turnBacks = (f: Frag) => {
+  const ss = f.cues.flatMap((c) => c.s.filter((x): x is string => typeof x === 'string'))
+  return ss.reduce((n, s, i) => n + (s.split('//').length - 1) + (/\?\s*$/.test(s) && i + 1 < ss.length && !/\?\s*$/.test(ss[i + 1]) ? 1 : 0), 0)
+}
+const countIn = (hay: string, needle: string) => (needle ? flat(hay).split(flat(needle)).length - 1 : 0)
+const VOICE_RULES = ['①', '②', '③', '④', '⑤', '⑥'] as const
+function voiceFloor(it: ItemEntry): { rule: (typeof VOICE_RULES)[number]; msg: string }[] {
+  const out: { rule: (typeof VOICE_RULES)[number]; msg: string }[] = []
+  if (!it.lecture) return [{ rule: '①', msg: '강의 조각 없음' }]
+  const { open, transform } = it.lecture
+  const longs = Object.values(it.lecture.lures).map((l) => l.long).filter(Boolean)
+  // ①
+  const openText = stringsOf(open).join(' ')
+  if (!/「[^」]+」/.test(openText)) out.push({ rule: '①', msg: 'open 에 학습자 속말 「 」 없음' })
+  const first2 = sentencesOf(open).filter((s) => /[가-힣]/.test(s)).slice(0, 2).join(' ')
+  if (!VOICE_MISCONCEPTION.test(first2)) out.push({ rule: '①', msg: 'open 첫 두 문장에 오해를 깨는 말(아니 · 근데 · 틀려 …) 없음' })
+  // ②
+  for (const [label, f] of [['open', open], ['transform', transform]] as const) {
+    const n = turnBacks(f)
+    if (n < 3) out.push({ rule: '②', msg: `${label} 되묻기 ${n}회 — 3회 이상` })
+  }
+  if (longs.length && !longs.some((f) => turnBacks(f) >= 1)) out.push({ rule: '②', msg: '오답 긴 판 어디에도 되묻기 // 없음' })
+  // ③
+  const ends = [...sentencesOf(open), ...sentencesOf(transform)].filter((s) => /[가-힣]/.test(s) && !LINES.has(repeatKey(s))).map(voiceEnd).filter((s) => /[가-힣]$/.test(s))
+  const casual = ends.filter((s) => VOICE_CASUAL.test(s)).length
+  const polite = ends.filter((s) => VOICE_POLITE.test(s)).length
+  if (casual < 3) out.push({ rule: '③', msg: `반말 말끝 문장 ${casual}개 — 3개 이상` })
+  if (!polite) out.push({ rule: '③', msg: '높임 문장 0개 — 전부 반말' })
+  // ④
+  const tw = TAKEAWAYS[it.type_id]
+  const phrases = [tw?.core, tw?.method, it.case_line?.cue]
+    .filter((x): x is string => !!x)
+    .map((x) => x.trim().replace(/[.]$/, ''))
+    .flatMap((x) => [x, x.replace(/^\S+에서는\s+/, '')]) // 「선지에서는 동사 하나, 목적어 하나」의 몸통 「동사 하나, 목적어 하나」
+  const tText = stringsOf(transform).join(' ')
+  const best = Math.max(0, ...phrases.map((ph) => countIn(tText, ph)))
+  if (best < 2) out.push({ rule: '④', msg: `가져갈 구절(유형 한 줄 core · method 또는 case_line)이 transform 에 ${best}회 — 2회 이상` })
+  // ⑤
+  if (longs.length && !longs.some((f) => /출제자(?:가|는)/.test(stringsOf(f).join(' ')))) out.push({ rule: '⑤', msg: '오답 긴 판에 출제자 주어(「출제자가」 · 「출제자는」) 없음' })
+  // ⑥
+  for (const [label, f] of [['open', open], ['transform', transform]] as const) {
+    const n = sentencesOf(f).filter((s) => /[가-힣]/.test(s) && [...s.replace(/[\s.,?!…·'"“”‘’「」()~]/g, '')].length <= VOICE_SHORT_MAX).length
+    if (n < 2) out.push({ rule: '⑥', msg: `${label} 짧은 문장(${VOICE_SHORT_MAX}자 이하) ${n}개 — 2개 이상` })
+  }
+  return out
+}
+const VOICE_ONLY = process.argv.includes('--voice-only')
+
 const report: Record<string, string[]> = {}
+const voiceReport: Record<string, string[]> = {}
 for (const [id, it] of Object.entries(file.items)) {
   if (ONLY && id !== ONLY) continue
   const p: string[] = []
+  // 화법 하한 — 원천 자료 없이도 본다
+  const vf = voiceFloor(it).map((v) => `화법 하한 ${v.rule}: ${v.msg}`)
+  voiceReport[id] = vf
+  if (VOICE_ONLY) continue
   const src = sources.get(id)
   if (!src) {
-    report[id] = ['원천 자료(--source)에 문항이 없다']
+    report[id] = ['원천 자료(--source)에 문항이 없다', ...vf]
     continue
   }
   // 0 결속
@@ -520,9 +590,17 @@ for (const [id, it] of Object.entries(file.items)) {
     else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) walk(x, at ? `${at}.${k}` : k)
   }
   walk(it, '')
-  report[id] = p
+  report[id] = [...p, ...vf]
 }
 
+if (VOICE_ONLY) {
+  const vids = Object.keys(voiceReport)
+  const vok = vids.filter((id) => !voiceReport[id].length)
+  console.log(`${file.exam}: 화법 하한 통과 ${vok.length}/${vids.length}`)
+  for (const r of VOICE_RULES) console.log(` 규칙 ${r} 실패 ${vids.filter((id) => voiceReport[id].some((m) => m.startsWith(`화법 하한 ${r}`))).length}`)
+  for (const id of vids) if (voiceReport[id].length) console.log(` · ${id}: ${voiceReport[id].join(' / ')}`)
+  process.exit(vok.length === vids.length ? 0 : 1)
+}
 const ids = Object.keys(report)
 const ok = ids.filter((id) => !report[id].length)
 console.log(`${file.exam}: 통과 ${ok.length}/${ids.length}`)
