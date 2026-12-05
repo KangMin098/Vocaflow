@@ -12,7 +12,7 @@ import { lectureKeyOf } from '@/components/csat/lecture/GuideLecturePlayer'
 
 const NAMES = ['csat_guide_film', 'csat_guide_sheet_scene', 'csat_guide_first_action', 'csat_guide_next_step', 'csat_guide_card_step', 'csat_guide_lesson_next', 'csat_guide_lecture', 'csat_guide_round', 'csat_guide_engine_off']
 const WEB = join(__dirname, '..', '..', '..', '..')
-const SQL = readFileSync(join(WEB, '..', '..', 'supabase', 'migrations', '_pending_funnel_events_csat_guide.sql'), 'utf8')
+const SQL = readFileSync(join(WEB, '..', '..', 'supabase', 'migrations', '20261205162000_funnel_events_csat_guide.sql'), 'utf8')
 const FILES = [
   'src/components/csat/flows/FlowGate.tsx', 'src/components/csat/goal/v2/SheetSaveScene.tsx', 'src/components/csat/goal/v2/GoalEvidencePathV2.tsx',
   'src/components/csat/goal/v2/GuideSceneV2.tsx', 'src/components/csat/goal/v2/LessonWalkV2.tsx', 'src/components/csat/lecture/GuideLecturePlayer.tsx', 'src/components/csat/nav/GoalEngineOff.tsx',

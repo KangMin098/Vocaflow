@@ -195,7 +195,7 @@ describe('허용 이벤트 목록', () => {
     'csat_goal_check_resolved', 'csat_goal_short_check_started', 'csat_goal_short_check_ended', 'csat_goal_short_check_method',
     // S25 교재 은행 셋 — DB 허용 목록은 20261118131000_funnel_events_csat_goal_bank.sql(개발 DB 적용 · S41)
     'csat_goal_bank_product_added', 'csat_goal_bank_lesson_started', 'csat_goal_bank_lesson_finished',
-    // 2026-12-05 학습지도 새 화면 전달 측정 9종 — DB 허용 목록은 _pending_funnel_events_csat_guide.sql(미적용 · 승인 대기)
+    // 2026-12-05 학습지도 새 화면 전달 측정 9종 — DB 허용 목록은 20261205162000_funnel_events_csat_guide.sql(개발 DB 적용 · 2026-12-05)
     'csat_guide_film', 'csat_guide_sheet_scene', 'csat_guide_first_action', 'csat_guide_next_step', 'csat_guide_card_step',
     'csat_guide_lesson_next', 'csat_guide_lecture', 'csat_guide_round', 'csat_guide_engine_off',
     // 2026-10-10 — 학습 지도 rev4 Workspace 2종. DB 허용 목록은 20261008160000_learning_sessions_integrated 에 이미 있다

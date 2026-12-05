@@ -404,7 +404,7 @@ export type PublicEvent =
   | { name: 'csat_goal_short_check_method'; props: { tool: 'vocab_check' | 'speed_check'; evidence: 'verified' | 'unverified' } }
   // 학습지도 새 화면의 전달 측정(06 §5 묶음 7-5) — 장면 · 강의가 실제로 끝까지 가는지, 다음 행동으로 이어지는지만 센다.
   // 자리 · 정오 · 점수 · 등급 · 회차 · 낱말 · 답 · 강의 문장은 싣지 않는다(csat-guide-events.test.ts 가 고정).
-  // DB 허용 목록은 supabase/migrations/_pending_funnel_events_csat_guide.sql(미적용 — 적용 전에는 서버가 거절해 0건이다).
+  // DB 허용 목록은 supabase/migrations/20261205162000_funnel_events_csat_guide.sql(개발 DB 적용 · 2026-12-05).
   | { name: 'csat_guide_film'; props: { how: 'ended' | 'skipped'; scene: number } }
   | { name: 'csat_guide_sheet_scene'; props: { how: 'completed' | 'skipped'; first_sheet: boolean } }
   | { name: 'csat_guide_first_action'; props: { seconds: number; key: 'goal' | 'sheet' | 'save_plan' | 'plan_change' | 'checkpoints' | 'lesson' | 'practice' } }
