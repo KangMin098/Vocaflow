@@ -23,6 +23,7 @@
 import { colorsDark, colorsLight, fontFamily } from '@vocaflow/design-tokens'
 
 import { RUNG_INK } from './cover'
+import type { VolumeIdentity } from './volume-identity'
 
 /** 시리즈 이름. 바꾸려면 `series.ts` 의 `SERIES_BRAND` 하나만 고친다. */
 export { SERIES_BRAND } from './series'
@@ -83,6 +84,20 @@ export interface Colophon {
   sourcePolicy: string
   /** 자동 검수 통과 수 / 전체 — 시중 교재의 "감수" 자리에 해당한다. */
   review: string
+  /**
+   * ── 학교급 브랜드 권에만(`rung.audience` 가 있는 권) ──────────────────
+   * 기존 19권에는 이 키들이 **아예 없다** — 조판 기록 `colophon` jsonb 가 예전과 같아야 한다.
+   */
+  /** 「Kite 카이트」 */
+  brand?: string
+  /** 「Kite Grammar」 */
+  series?: string
+  /** 「4권 / 전 6권」 */
+  volume?: string
+  /** 「V4 · 초6~중1 · 선행 초3~4」 */
+  audience?: string
+  /** 「기본」·「선행」 */
+  role?: '기본' | '선행'
 }
 
 export interface ColophonInput {
@@ -93,6 +108,8 @@ export interface ColophonInput {
   issued?: Date
   autoPassed: number
   autoTotal: number
+  /** 학교급 브랜드 권의 신원(`volumeIdentityOf`). 없으면 예전 판권면 그대로. */
+  identity?: VolumeIdentity | null
 }
 
 /**
@@ -101,10 +118,13 @@ export interface ColophonInput {
 export function buildColophon(input: ColophonInput): Colophon {
   const issued = input.issued ?? new Date()
   const iso = issued.toISOString().slice(0, 10)
+  const id = input.identity
   return {
     title: input.title,
-    ladder:
-      input.step != null && input.schoolBand
+    // 새 브랜드 권은 「n단 · 학령」이 아니라 대상 표기로 자리를 말한다 — 학령 라벨은 내지 않는다.
+    ladder: id
+      ? id.audienceLabel
+      : input.step != null && input.schoolBand
         ? `${input.step}단 · ${input.schoolBand}`
         : `V${input.vLevel}`,
     edition: `초판 ${iso.slice(0, 4)}`,
@@ -112,6 +132,15 @@ export function buildColophon(input: ColophonInput): Colophon {
     sourcePolicy:
       '지문은 공개 저작물(퍼블릭 도메인·CC)에서 가져와 학습용으로 편집했고, 각 지문 아래에 출처를 밝힌다.',
     review: `자동 검수 ${input.autoPassed}/${input.autoTotal} 통과`,
+    ...(id
+      ? {
+          brand: `${id.brandName} ${id.brandNameKo}`,
+          series: id.seriesName,
+          volume: `${id.n}권 / 전 ${id.total}권`,
+          audience: id.audienceLabel,
+          role: id.role,
+        }
+      : {}),
   }
 }
 

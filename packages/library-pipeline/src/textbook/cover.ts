@@ -149,6 +149,13 @@ export interface CoverSpec {
    *   되므로(실측 2026-09-06) 액센트를 줘야 매대에서 갈린다.
    */
   accent?: string
+  /**
+   * **브랜드 줄 덮어쓰기** — 학교급 브랜드 권만 준다(「KITE · GRAMMAR」 = 브랜드 → 시리즈).
+   * 없으면 예전처럼 `brand` 를 대문자로 찍는다(기존 19권 출력 불변).
+   */
+  line?: string
+  /** 이 브랜드에서 이 권이 「기본」인가 「선행」인가. 학교급 브랜드 권만 준다. */
+  role?: '기본' | '선행'
 }
 
 /** 사다리 한 칸에서 표지 사양을 만든다. 화면이 계단 정보를 다시 조립하지 않게. */
@@ -247,6 +254,11 @@ export function coverSvg(
   // 권 번호는 표지에서 가장 큰 것이다 — 서가에서 책등처럼 읽힌다.
   const numSize = Math.round(H * 0.30)
   const brandSize = Math.max(6, Math.round(W * 0.072))
+  // 학교급 브랜드 권 — 오른쪽 위에 기본/선행 꼬리표, 브랜드 줄은 남은 폭에 들어가게 줄인다.
+  // ⚠️ `line`·`role` 이 없으면 아래 두 값은 쓰이지 않는다(기존 표지 문자열 불변).
+  const roleSize = Math.max(6, Math.round(W * 0.06))
+  const roleW = spec.role ? Math.round(spec.role.length * roleSize * 1.05 + roleSize * 1.2) : 0
+  const lineText = spec.line != null ? spec.line.toUpperCase() : spec.brand.toUpperCase()
   const bandSize = Math.max(7, Math.round(W * 0.082))
 
   // 계단 색이 표지의 주인공이다 — 권 번호·책등·깊이 표시가 같은 색을 쓴다.
@@ -275,6 +287,11 @@ export function coverSvg(
   //   `clipPath` 를 쓰면 표지가 여럿일 때 id 가 충돌하므로(매대에 일곱 장이 깔린다)
   //   **왼쪽 두 모서리만 둥근 path** 로 직접 그린다 — id 가 없으니 충돌도 없다.
   const spineW = Math.max(3, Math.round(W * 0.044))
+  // 라틴 대문자 ≈0.7em + 자간 0.22em.
+  const lineFont =
+    spec.line != null
+      ? Math.max(5, Math.min(brandSize, (inner - spineW - roleW - 4) / Math.max(1, lineText.length * 0.92)))
+      : brandSize
 
   // ── 한 줄 주제 ──────────────────────────────────────────────────
   //
@@ -346,8 +363,19 @@ export function coverSvg(
     ` fill="${spec.pending ? 'var(--bg3, #ECE6DA)' : rung}"/>`,
     // 시리즈명 — 종이 쪽에 앉는다.
     `<text x="${pad + spineW}" y="${pad + brandSize}" font-family="Lora, Georgia, serif"`,
-    ` font-size="${brandSize}" font-weight="600" letter-spacing="${(brandSize * 0.22).toFixed(2)}"`,
-    ` fill="${spec.pending ? 'var(--t3, #8A8278)' : rung}">${esc(spec.brand.toUpperCase())}</text>`,
+    spec.line != null
+      ? ` font-size="${lineFont.toFixed(1)}" font-weight="600" letter-spacing="${(lineFont * 0.22).toFixed(2)}"`
+      : ` font-size="${brandSize}" font-weight="600" letter-spacing="${(brandSize * 0.22).toFixed(2)}"`,
+    ` fill="${spec.pending ? 'var(--t3, #8A8278)' : rung}">${esc(lineText)}</text>`,
+    spec.role
+      ? `<rect x="${W - pad - roleW}" y="${(pad + brandSize - roleSize * 1.25).toFixed(1)}" width="${roleW}"` +
+        ` height="${(roleSize * 1.6).toFixed(1)}" rx="${(roleSize * 0.8).toFixed(1)}"` +
+        ` fill="${spec.role === '기본' ? (spec.pending ? 'var(--t3, #8A8278)' : rung) : 'none'}"` +
+        ` stroke="${spec.pending ? 'var(--t3, #8A8278)' : rung}"/>` +
+        `<text x="${(W - pad - roleW / 2).toFixed(1)}" y="${(pad + brandSize - roleSize * 0.05).toFixed(1)}"` +
+        ` text-anchor="middle" font-family="'DM Sans', system-ui, sans-serif" font-size="${roleSize}" font-weight="600"` +
+        ` fill="${spec.role === '기본' ? 'var(--bg, #FBFAF6)' : spec.pending ? 'var(--t3, #8A8278)' : rung}">${esc(spec.role)}</text>`
+      : '',
     subject,
     // 학령 — 종이 쪽. 고르는 사람이 가장 먼저 확인하는 값이라 색면 위에 얹지 않는다.
     `<rect x="${pad + spineW}" y="${chipY}" width="${chipW}" height="${chipH}" rx="${(chipH / 2).toFixed(1)}"`,

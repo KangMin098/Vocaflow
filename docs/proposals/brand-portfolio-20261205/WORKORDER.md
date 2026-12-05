@@ -235,3 +235,31 @@ Vocaflow 153 과 기존 #2E7D5A · #8B5CF6 · #B5803A 는 바꾸지 않았다. `
 4. 초등 V5·V6 권의 지문 길이창(0단계 보고).
 5. 영상 번들(`apps/web/scripts/video-source.mts`)은 다시 구우면 draft 새 시리즈 영상 스펙이 31개로 는다 — 걸러낼지 결정(팀원 I 보고).
 6. main 로컬 통합 — 검수 세션 지시 뒤.
+
+## 결과 2 — 표지 견본
+
+팀원 J · 2026-12-05. 견본은 DB 에 쓰지 않는 경로로만 찍었다(`npx tsx scripts/textbook/cover-samples.mjs` → `shots/covers/*.html|png`, 발행·`textbook_volume_renders` 쓰기 없음). G 의 최종 색으로 리드가 다시 찍었다. 한눈에: `shots/covers/shelf.png`.
+
+| 권 | 대상 표기 | 구분 | 사다리 띠 |
+|---|---|---|---|
+| Dot Spelling 2 (2/2권) | V2 · 초2~3 · 선행 7세 | 선행 | 2칸 |
+| Kite Grammar 4 (4/6권) | V4 · 초6~중1 · 선행 초3~4 | 기본 | 6칸 |
+| Keystone Grammar 2 (2/3권) | V5 · 중2~3 · 선행 초5~6 | 기본 | 3칸 |
+| Summit Logic 1 (1/3권) | V6 · 고1 · 선행 초6~중1 | 기본 | 3칸 |
+| Zenith Voca 1 (1/2권) | V7 · 고2~3 · 선행 중2~3 | 기본 | 2칸 |
+
+**고친 것**
+- `volume-identity.ts`(새): 한 권의 신원 — 브랜드 → 시리즈(short) → 권 n/전체 · 대상 표기 · 기본/선행. `rung.audience` 가 없는 권(기존 19권)은 null.
+- `cover.ts`: 표지 브랜드 줄 「KITE · GRAMMAR」 · 기본(채움)/선행(테두리) 꼬리표 · 칩에 대상 표기.
+- `brand.ts` `buildColophon`: 판권면 「n단 · 학령」 → 대상 표기 + 브랜드·시리즈·권·구분 키(새 권만).
+- `volume-document.ts`: 표지 머리 「Kite 카이트 · Kite Grammar · 4권 / 전 6권」, 사다리 띠를 7칸 고정 → 그 시리즈 권 수.
+- `render-volume.mjs` 가 신원을 넘기도록 코드만 고쳤다(실행 안 함).
+- 기존 19권 불변: `brandFingerprint()` = `8ded9c49` 그대로, 기존 세 시리즈의 표지 SVG·판권면·문서 출력을 묶은 지문 `bfb5aa9c` 가 작업 전 HEAD(379bb6659)와 같다(`legacy-cover-lock.test.ts`).
+
+**못 고친 것**
+- 웹 매대 화면의 `coverSpecOf` 호출 쪽에는 새 경로를 잇지 않았다 — 지금은 조판 문서와 견본만 새 표지를 쓴다.
+- 「뒤표지 사다리」는 지금 구조에서 문서 머리의 사다리 띠 하나다. 따로 뒤표지를 만들지 않았다.
+- 견본은 문항 없는 빈 단원 문서다(표지·판권면 확인용).
+- 눈으로 본 것: Keystone 처럼 긴 브랜드 줄은 꼬리표와 바짝 붙는다(글자를 줄여 넘치지는 않는다).
+
+회귀: `src/textbook` 92 파일 · 1,881 통과 · library-pipeline `tsc` 오류 0.

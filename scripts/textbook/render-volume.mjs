@@ -69,6 +69,8 @@ const {
   // 문서 전체를 내는 순수 함수. 이 이름이 배럴에 없으면 조판이 즉사하는데,
   // `barrel-exports.test.ts` 가 이 목록을 읽어 대조하므로 커밋 전에 잡힌다.
   renderVolumeDocument,
+  // 학교급 브랜드 권(rung.audience)의 신원 — 브랜드 → 시리즈 → 권 · 대상 · 기본/선행. 기존 19권은 null.
+  volumeIdentityOf,
   // 적격 판정을 조판 쪽에서도 읽는다 — 「문항 없는 원글」을 판정 통과분과 대기분으로 가른다.
   isComposable,
   // 발행 게이트 — **판정을 집행한다.** 이 셋이 붙기 전에는 검수를 돌려 찍기만 하고
@@ -943,6 +945,7 @@ if (!gate.pass && ALLOW_DEFECTS) {
   console.log('\n⚠️ --allow-defects — 차단을 우회해 조판한다. 조판 기록에 forced 로 남는다.')
 }
 
+const identity = rung ? volumeIdentityOf(seriesDef, rung) : null
 const colophon = buildColophon({
   title: rung?.volumeTitle ?? `${seriesDef.brand} V${BAND}`,
   step: rung?.step ?? null,
@@ -950,6 +953,7 @@ const colophon = buildColophon({
   vLevel: BAND,
   autoPassed: passed,
   autoTotal: card.auto.length,
+  identity,
 })
 // ── 문서 조립 ─────────────────────────────────────────────────────────
 // 여기 있던 170줄짜리 템플릿은 `textbook/volume-document.ts` 로 옮겼다(2026-09-06).
@@ -965,6 +969,7 @@ const html = renderVolumeDocument({
   // 표지가 시리즈를 따른다 — 짧은 이름과 액센트. 안 넘기면 어휘 권도 READING 초록으로 찍힌다.
   coverBrand: seriesDef.brand.split(' ').slice(-1)[0] ?? seriesDef.brand,
   accent: seriesDef.accent,
+  identity,
   unitCount: units.length,
   itemCount: qNo,
   totalMinutes: units.reduce((s, u) => s + u.estimated_minutes, 0),
