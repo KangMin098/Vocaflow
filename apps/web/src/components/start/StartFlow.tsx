@@ -616,7 +616,7 @@ function OpenThings({ rung }: { rung: StartRung | null }) {
           ))}
         </ul>
       ) : (
-        <p className="mt-3 text-[14px] text-[var(--t3)] break-keep">{open === null ? '집계 준비 중' : '준비 중'}</p>
+        <p className="mt-3 text-[14px] text-[var(--t3)] break-keep">{open === null ? '자료 수를 못 읽었어요 — 서재에서 바로 찾아볼 수 있어요' : '이 칸 자료는 아직 없어요 — 서재에서 가까운 칸 글을 골라 읽을 수 있어요'}</p>
       )}
       {openScopeNote(rung?.level ?? null, open) && (
         <p data-testid="start-open-scope" className="mt-2 text-[12px] text-[var(--t3)] break-keep">{openScopeNote(rung?.level ?? null, open)}</p>

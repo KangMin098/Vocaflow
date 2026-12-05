@@ -16,7 +16,7 @@ import type { SupabaseClient } from '@supabase/supabase-js'
 import { cache } from 'react'
 
 import { fetchComicCatalogResult } from '@/lib/comic/catalog'
-import { pickHubBooks } from '@/lib/learner/hub-book-pick'
+import { pickHubBooks, rungOrFilter } from '@/lib/learner/hub-book-pick'
 import { applyArticleCatalogGate, applyBookCatalogGate } from '@/lib/library/publish-gate'
 import { listPdComics } from '@/lib/pd-comic/queries'
 import { createClient } from '@/lib/supabase/server'
@@ -30,6 +30,8 @@ export interface PortalBook {
   minutes: number | null
   /** 혼자 읽는 칸(readable_from_v) — 학습자 칸 거르기용(6막 2차 #14) */
   readableFromV?: number | null
+  /** 난이도 지수(book_v_level) — readable_from_v 가 비었을 때 칸 거르기 대체값(6막 3차 R3-2) */
+  bookVLevel?: number | null
 }
 
 export interface PortalComic {
@@ -105,24 +107,27 @@ async function loadLearnerVLevel(db: SupabaseClient): Promise<number | null> {
 }
 
 async function loadBooks(db: SupabaseClient): Promise<PortalBook[]> {
-  const [vLevel, rows] = await Promise.all([loadLearnerVLevel(db), loadRecentBooks(db)])
+  const vLevel = await loadLearnerVLevel(db)
+  const rows = await loadRecentBooks(db, vLevel)
   return pickHubBooks(rows, vLevel, HUB_BOOK_COUNT)
 }
 
-async function loadRecentBooks(db: SupabaseClient): Promise<PortalBook[]> {
-  const { data, error } = await applyBookCatalogGate(
+async function loadRecentBooks(db: SupabaseClient, vLevel: number | null): Promise<PortalBook[]> {
+  let q = applyBookCatalogGate(
     db
       .from('library_books')
-      .select('id, title, author, cover_image_url, cefr_level, reading_minutes, readable_from_v'),
-  )
-    .not('cover_image_url', 'is', null)
+      .select('id, title, author, cover_image_url, cefr_level, reading_minutes, readable_from_v, book_v_level'),
+  ).not('cover_image_url', 'is', null)
+  const rung = rungOrFilter(vLevel)
+  if (rung) q = q.or(rung)
+  const { data, error } = await q
     .order('published_at', { ascending: false, nullsFirst: false })
     .limit(HUB_BOOK_POOL)
   if (error) {
     console.error('[hub-portal] 새 도서 조회 실패', error.message)
     return []
   }
-  type Row = { id: string; title: string; author: string | null; cover_image_url: string; cefr_level: string | null; reading_minutes: number | null; readable_from_v: number | null }
+  type Row = { id: string; title: string; author: string | null; cover_image_url: string; cefr_level: string | null; reading_minutes: number | null; readable_from_v: number | null; book_v_level: number | null }
   return ((data ?? []) as Row[]).map((r) => ({
     id: r.id,
     title: r.title,
@@ -131,6 +136,7 @@ async function loadRecentBooks(db: SupabaseClient): Promise<PortalBook[]> {
     cefr: r.cefr_level,
     minutes: r.reading_minutes,
     readableFromV: r.readable_from_v,
+    bookVLevel: r.book_v_level,
   }))
 }
 

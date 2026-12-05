@@ -8,5 +8,7 @@
 export function readingLabSourceLine(rung: number, diagnosed: boolean, articleCount: number): string {
   const range = rung <= 1 ? `V${rung}` : `V1~V${rung}`
   const mine = diagnosed ? '내 칸 ' : ''
-  return `${mine}V${rung}까지(${range}) 읽히는 발행 글 ${articleCount.toLocaleString('ko-KR')}편에서 가져온 문장`
+  // 「V1~V4 누적」 — /start 의 「V4 칸 짧은 글 38」(그 칸 하나)과 다른 정의임을 말 자체로(6막 3차 #13)
+  const scope = rung <= 1 ? `V${rung} 칸` : `${range} 누적`
+  return `${mine}${scope} 발행 글 ${articleCount.toLocaleString('ko-KR')}편에서 가져온 문장`
 }

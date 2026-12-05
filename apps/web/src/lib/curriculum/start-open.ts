@@ -43,7 +43,8 @@ export function openForRungs(rungs: readonly RungOpenInput[]): Map<number, OpenI
       out.set(r.level, null)
       return
     }
-    const own = top3(r.items)
+    // 그 칸 하나의 수임을 라벨에 박는다 — 「V4 칸 짧은 글 38」(6막 3차 #13, 구문독해의 「V1~V4 누적」과 구별)
+    const own = top3(r.items).map((x) => ({ ...x, label: `V${r.level} 칸 ${x.label}` }))
     if (own.length > 0) {
       out.set(r.level, own)
       return

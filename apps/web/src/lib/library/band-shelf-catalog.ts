@@ -80,9 +80,11 @@ function finiteLevel(v: unknown): number | null {
  * 함께 읽는 그림책은 혼자 읽는 칸이 구간 위여도 어린이 서가에 오른다 — 머리의 「함께 읽는 그림책 n」과
  * 진열이 같은 정의를 쓰게 한다(6막 2차 N2). 둘 다 모르면 null.
  */
-export function shelfEntryLevel(readableFromV: unknown, readAlongFromV: unknown): number | null {
+export function shelfEntryLevel(readableFromV: unknown, readAlongFromV: unknown, isPictureBook = true): number | null {
   const a = finiteLevel(readableFromV)
-  const b = finiteLevel(readAlongFromV)
+  // 함께 읽는 칸은 그림책에만 뜻이 있다 — 그림책 아닌 V7 책이 read_along 값 하나로 미취학 서가에
+  // 오르던 결함(6막 3차 R3-1 · Fifi and Teddy).
+  const b = isPictureBook === true ? finiteLevel(readAlongFromV) : null
   if (a === null) return b
   if (b === null) return a
   return Math.min(a, b)
@@ -136,6 +138,17 @@ export function withinRung<T>(items: readonly T[], learnerLevel: number | null, 
     const lv = finiteLevel(levelOf(item))
     return lv === null || lv <= learnerLevel + slack
   })
+}
+
+/**
+ * 표지 있는 책을 앞으로(안정 정렬) — 어린이 서가 첫 카드가 표지 없는 책이 되지 않게(6막 3차 R3-1).
+ */
+export function coveredFirst<T>(items: readonly T[], coverOf: (item: T) => unknown): T[] {
+  const has = (it: T) => {
+    const c = coverOf(it)
+    return typeof c === 'string' && c.trim() !== ''
+  }
+  return [...items.filter(has), ...items.filter((it) => !has(it))]
 }
 
 /** 칸을 모르는 자료(null)는 어린이 기본 서가에 올리지 않는다 — 미판정 연령대와 같은 규칙. */

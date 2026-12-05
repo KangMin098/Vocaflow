@@ -1,7 +1,7 @@
 // apps/web/src/lib/library/__tests__/band-shelf-level.test.ts
 import { describe, expect, it } from 'vitest'
 
-import { childLevelCeiling, countShelfReadingKinds, shelfEntryLevel, shelveForBand, withinRung } from '../band-shelf-catalog'
+import { childLevelCeiling, countShelfReadingKinds, coveredFirst, shelfEntryLevel, shelveForBand, withinRung } from '../band-shelf-catalog'
 
 type B = { id: string; age: string | null; v: number | null }
 const age = (b: B) => b.age
@@ -61,5 +61,18 @@ describe('6막 2차 N1·N2·#14 — 진열과 머리 숫자, 학습자 칸', () 
     const rows = [{ v: 9 }, { v: 4 }, { v: null }, { v: 5 }, { v: 6 }]
     expect(withinRung(rows, 4, (r) => r.v).map((r) => r.v)).toEqual([4, null, 5])
     expect(withinRung(rows, null, (r) => r.v)).toHaveLength(5)
+  })
+})
+
+describe('6막 3차 R3-1 — 그림책 아닌 책은 함께 읽는 칸으로 서가에 오르지 않는다', () => {
+  it('Fifi and Teddy(readable 7 · read_along 1 · 그림책 아님)는 V7 로 본다', () => {
+    expect(shelfEntryLevel(7, 1, false)).toBe(7)
+    expect(shelfEntryLevel(7, 1, true)).toBe(1)
+    const out = shelveForBand('preschool', [{ id: 'fifi', age: 'kids', lv: shelfEntryLevel(7, 1, false) }], (b) => b.age, (b) => b.lv)
+    expect(out[0].shelf_hidden).toBe(true)
+  })
+  it('coveredFirst: 표지 있는 책 먼저, 나머지 순서 유지', () => {
+    const rows = [{ id: 'a', c: null }, { id: 'b', c: 'x.png' }, { id: 'c', c: '' }, { id: 'd', c: 'y.png' }]
+    expect(coveredFirst(rows, (r) => r.c).map((r) => r.id)).toEqual(['b', 'd', 'a', 'c'])
   })
 })

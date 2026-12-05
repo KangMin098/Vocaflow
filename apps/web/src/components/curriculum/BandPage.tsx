@@ -162,7 +162,7 @@ export async function BandPage({ slug }: { slug: BandSlug }) {
             ))}
           </dl>
         ) : (
-          <p className="mt-4 font-body text-[14px] text-[var(--t2)]">집계 준비 중</p>
+          <p className="mt-4 break-keep font-body text-[14px] text-[var(--t2)]">자료 수를 못 읽었어요 — 서재에서 바로 찾아볼 수 있어요</p>
         )}
         <BandReadingLines band={def.band} className="mt-4" />
         {wantsPictureBooks && pictureCandidates !== null && pictureCandidates > 0 && (

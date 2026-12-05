@@ -18,9 +18,9 @@ describe('act6 #14 hub 띠', () => {
 
 describe('act6 #13 구문독해 글 수 범위', () => {
   it('칸까지 누적 범위를 밝힌다', () => {
-    expect(readingLabSourceLine(4, false, 66)).toBe('V4까지(V1~V4) 읽히는 발행 글 66편에서 가져온 문장')
-    expect(readingLabSourceLine(4, true, 66)).toContain('내 칸 V4까지')
-    expect(readingLabSourceLine(1, false, 3)).toContain('(V1)')
+    expect(readingLabSourceLine(4, false, 66)).toBe('V1~V4 누적 발행 글 66편에서 가져온 문장')
+    expect(readingLabSourceLine(4, true, 66)).toContain('내 칸 V1~V4 누적')
+    expect(readingLabSourceLine(1, false, 3)).toContain('V1 칸 발행 글')
   })
 })
 

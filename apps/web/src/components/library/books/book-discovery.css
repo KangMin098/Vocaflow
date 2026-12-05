@@ -221,7 +221,10 @@ body:has(.books-reference-page) [data-shelf-wide] { background: #fff; }
 @media (max-width: 700px) {
   .books-reference-page .books-page-heading { flex-direction: column; align-items: flex-start; gap: 16px; }
   .books-reference-page .books-reference__body { gap: 24px; width: 100%; left: 0; }
-  .book-spotlight { min-height: 680px; }
+  /* 375px 첫 화면이 스포트라이트뿐이던 결함(6막 2차 N3 · 3차 부분) — 높이를 화면 절반 남짓으로 묶어
+     「두 가지 읽기」 두 줄과 첫 진열 줄 머리가 첫 화면에 함께 들게 한다. */
+  .book-spotlight { min-height: min(440px, 56svh); }
+  .book-spotlight__description { display: none; }
   .book-spotlight__mural { gap: 12px; }
   .book-spotlight__mural-tile { width: 180px; border-radius: 9px; }
   .book-spotlight__mural-group { gap: 12px; padding-right: 12px; }

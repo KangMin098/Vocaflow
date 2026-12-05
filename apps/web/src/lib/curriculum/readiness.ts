@@ -13,6 +13,19 @@ export const READINESS_LABEL: Record<Readiness, string> = {
   pending: '준비 중',
 }
 
+/**
+ * 공개 화면(대문 · /for/* · /curriculum) 문구 — 「준비 중」 막다른 말 대신 지금 되는 곳을 가리킨다(6막 3차 #16).
+ * 관리자 화면은 위 READINESS_LABEL 을 그대로 쓴다.
+ */
+export const PUBLIC_READINESS_LABEL: Record<Readiness, string> = {
+  open: '열림',
+  partial: '부분 열림',
+  pending: '아직 자료 없음 — 아래 칸부터 읽을 수 있어요',
+}
+
+/** 공급 수를 못 읽었을 때 공개 화면 문구 — 「집계 준비 중」 대신. */
+export const PUBLIC_SUPPLY_UNKNOWN = '자료 수를 못 읽었어요 — 서재에서 바로 찾아볼 수 있어요'
+
 export interface ReadinessThresholds {
   readable_books_min: number
   published_articles_min: number

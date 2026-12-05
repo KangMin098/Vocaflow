@@ -3,7 +3,7 @@
 //        구간 띠가 그 칸이 어느 구간 학습자가 흔히 서는 칸인지 보여 준다.
 //
 // 공개 지도(/curriculum)·구간 페이지(/for/*, compact)·대문 정지 장면(still)·어드민이 같이 쓴다.
-// 수치는 서버 로더(`lib/curriculum/load.ts`)가 준 DB 실측만 그린다. 공급을 못 읽었으면 「집계 준비 중」.
+// 수치는 서버 로더(`lib/curriculum/load.ts`)가 준 DB 실측만 그린다. 공급을 못 읽었으면 「자료 수를 못 읽었어요」(6막 3차 #16).
 // 4차 판정(§0-4): 구간은 상한이 아니다 — 띠는 흔히 서는 칸만 칠하고 띠 밖 칸에는 아무 말도 붙이지 않는다.
 // 「초안」은 공개 화면에서 칸마다 붙이지 않고 지도 아래 한 줄로 모은다(어드민은 칸별 유지).
 // 단계 카드 첫 화면 = 그 칸 글 한 토막(아는 낱말 표시) · 준비된 자료 막대 · 경로 두 줄. 영역별 할 수 있는 것은 단추 뒤.
@@ -17,7 +17,7 @@ import { track } from '@/lib/analytics/client'
 import { BANDS, isTypical, type BandSlug } from '@/lib/curriculum/bands'
 import type { RungExcerpt } from '@/lib/curriculum/excerpt'
 import type { RungView } from '@/lib/curriculum/load'
-import { canDoIsEmpty, READINESS_LABEL, type Readiness } from '@/lib/curriculum/readiness'
+import { canDoIsEmpty, PUBLIC_READINESS_LABEL, PUBLIC_SUPPLY_UNKNOWN, type Readiness } from '@/lib/curriculum/readiness'
 
 const READINESS_MARK: Record<Readiness, string> = { open: '●', partial: '◐', pending: '○' }
 
@@ -76,7 +76,7 @@ export function LadderMap({
           {ordered.map((r) => {
             const mine = my?.level === r.level
             const passed = my?.passed.includes(r.level) ?? false
-            const label = r.capability ?? '이름 준비 중'
+            const label = r.capability ?? `V${r.level} 칸`
             const typicalFor = bands.filter((b) => isTypical(b, r.level))
             const inner = (
               <>
@@ -100,10 +100,10 @@ export function LadderMap({
                     {supplyAvailable ? (
                       <>
                         <span aria-hidden="true">{READINESS_MARK[r.readiness]} </span>
-                        {READINESS_LABEL[r.readiness]}
+                        {PUBLIC_READINESS_LABEL[r.readiness]}
                       </>
                     ) : (
-                      '집계 준비 중'
+                      PUBLIC_SUPPLY_UNKNOWN
                     )}
                     {passed && !mine ? ' · 지나온 칸' : ''}
                   </span>
@@ -210,7 +210,7 @@ function StepCard({
         <div className="min-w-0 flex-1">
           <p className="font-mono text-[12px] font-[700] text-[var(--ju)]">V{rung.level}</p>
           <h3 className="break-keep font-display text-[20px] font-[700] text-[var(--t1)]">
-            {rung.capability ?? '이름 준비 중'}
+            {rung.capability ?? `V${rung.level} 칸`}
             {showDraft && rung.isDraft && <span className="ml-2 align-middle font-display text-[11px] font-[600] text-[var(--t2)]">초안</span>}
           </h3>
         </div>
@@ -258,7 +258,7 @@ function StepCard({
 
       {/* ② 지금 준비된 자료 */}
       <h4 className="mt-5 font-display text-[13px] font-[700] text-[var(--t1)]">
-        지금 준비된 자료 <span className="font-[500] text-[var(--t2)]">· {supplyAvailable ? READINESS_LABEL[rung.readiness] : '집계 준비 중'}</span>
+        지금 준비된 자료 <span className="font-[500] text-[var(--t2)]">· {supplyAvailable ? PUBLIC_READINESS_LABEL[rung.readiness] : PUBLIC_SUPPLY_UNKNOWN}</span>
       </h4>
       {bars ? (
         <ul className="mt-2 space-y-1.5">

@@ -14,8 +14,8 @@ describe('openForRungs (6막 결함 #4)', () => {
       { label: 'V1 낱말 묶음', count: 14, fromLevel: 1 },
     ])
     expect(m.get(1)).toEqual([
-      { label: '글', count: 15 },
-      { label: '낱말 묶음', count: 14 },
+      { label: 'V1 칸 글', count: 15 },
+      { label: 'V1 칸 낱말 묶음', count: 14 },
     ])
   })
   it('머리말 — 위 칸에서 빌려 왔으면 「이 칸」이라 하지 않는다 (6막 2차 N4)', () => {

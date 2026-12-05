@@ -17,7 +17,7 @@ import { applyBookCatalogGate } from '@/lib/library/publish-gate';
 import { isReadingDoneStatus } from '@/lib/library/reading-lifecycle';
 import { fetchPublishedBookWordSetCounts } from '@/lib/library/word-set-counts';
 import type { PublishedBook } from '@/lib/library/published-book';
-import { asAudienceBand, childLevelCeiling, countShelfReadingKinds, shelfEntryLevel, shelveForBand } from '@/lib/library/band-shelf-catalog';
+import { asAudienceBand, childLevelCeiling, countShelfReadingKinds, coveredFirst, shelfEntryLevel, shelveForBand } from '@/lib/library/band-shelf-catalog';
 import { shelfReadingLines } from '@/lib/curriculum/reading-lines';
 import type { AudienceBand } from '@/lib/learner/audience';
 import { reviewedBookShowcase, reviewedBookIllustrationStatus } from '@/lib/reader/reviewed-book-illustrations';
@@ -134,6 +134,7 @@ export default async function LibraryBooksPage({
               .from('library_books')
               .select('id, read_along_from_v, new_words_at_read_along')
               .eq('status', 'published')
+              .eq('is_picture_book', true)
               .not('read_along_from_v', 'is', null)
               .range(from, to),
           '도서 함께 읽는 칸',
@@ -147,8 +148,10 @@ export default async function LibraryBooksPage({
     // 어린이 구간은 칸 상한도 건다 — 연령대 all 인 V8 희곡이 미취학 서가에 오르지 않게(6막 1차 결함 #3).
     // 입구 칸은 혼자·함께 읽는 칸 중 낮은 쪽 — 머리의 「함께 읽는 그림책」이 진열에도 오르게(6막 2차 N2).
     books = shelveForBand(audienceBand, books, (b) => b.shelf_age, (b) =>
-      shelfEntryLevel(b.readable_from_v, readAlongByBook.get(b.id)?.v),
+      shelfEntryLevel(b.readable_from_v, readAlongByBook.get(b.id)?.v, b.is_picture_book === true),
     );
+    // 어린이 서가는 표지 있는 책부터(6막 3차 R3-1).
+    if (childLevelCeiling(audienceBand ?? 'general') !== null) books = coveredFirst(books, (b) => b.cover_image_url);
   } catch {
     // 실패를 빈 목록으로 뭉개지 않는다 — 화면이 「아직 없어요」 대신 「못 불러왔어요」를 말한다.
     catalogFailed = true;
