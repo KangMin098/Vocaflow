@@ -10,6 +10,7 @@ import { useCloseOnBack } from '@/lib/ui/use-close-on-back'
 import { useFocusTrap } from '@/lib/ui/use-focus-trap'
 
 import { RefFlow, type FlowKind } from './RefFlow'
+import { FilmNarration } from './FilmNarration'
 import s from './flows.module.css'
 
 export const FLOW_TITLE: Record<FlowKind, string> = {
@@ -72,6 +73,9 @@ export function FlowGate({ kind, cta, bandless = false, cut, words, remember = t
   const timer = useRef<number | null>(null)
   useEffect(() => () => { if (timer.current !== null) window.clearTimeout(timer.current) }, [])
   const keep = () => { if (remember) fold(kind) }
+  // 학습지도 첫 진입 8장면판만 — 필름이 알린 장면의 내레이션을 필름 아래 자막으로
+  const narrate = kind === 'map' && cut === 'first'
+  const [scene, setScene] = useState(0)
   if (state === 'band') return bandless ? null : <FlowBand kind={kind} words={words} />
   // 학습지도 새 화면의 첫 진입 영상만 잰다 — 끝까지 = 8 · 건너뜀 = 누른 때의 장면 번호(RefFlow onSkip 인자 · 못 읽었으면 0)
   const film = (how: 'ended' | 'skipped', at = 0) => { if (kind === 'map' && words === 'v2') track({ name: 'csat_guide_film', props: { how, scene: how === 'ended' ? 8 : Math.max(0, Math.min(99, Math.round(at))) } }) }
@@ -83,7 +87,8 @@ export function FlowGate({ kind, cta, bandless = false, cut, words, remember = t
   }
   return (
     <div style={{ marginBottom: 16 }}>
-      <RefFlow kind={kind} cut={cut} boxed={cut === 'first'} words={words} cta={cta ?? FLOW_CTA[kind]} onEnd={onEnd} onSkip={(at) => { film('skipped', at); keep(); setState('band') }} />
+      <RefFlow kind={kind} cut={cut} boxed={cut === 'first'} words={words} cta={cta ?? FLOW_CTA[kind]} onEnd={onEnd} onSkip={(at) => { film('skipped', at); keep(); setState('band') }} onScene={narrate ? (n) => setScene(n) : undefined} />
+      {narrate ? <FilmNarration scene={scene} /> : null}
     </div>
   )
 }

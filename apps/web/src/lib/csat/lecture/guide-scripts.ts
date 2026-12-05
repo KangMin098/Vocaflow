@@ -144,8 +144,8 @@ export function lectureL6(v: L6Values): GuideLecture {
 // ── L0. 필름 내레이션(자막 큐 자료만) ─────────────────────────────────────────────────────
 
 /**
- * 04 §5-3 그대로(1번 큐 「얘들아」만 뺐다). 필름 원본이 저장소 밖이라 장면에 붙이는 일은 남겼다 —
- * 붙일 때 필름이 film:scene:1~8 을 그린 것만 present 로 넘긴다.
+ * 04 §5-3 그대로(1번 큐 「얘들아」만 뺐다). 첫 진입 8장면판 필름 아래 자막으로 붙는다(묶음 13 ·
+ * flows/FilmNarration — 필름이 상자에 쏘는 flow-scene 의 n 으로 film:scene:n 큐를 고른다).
  */
 export function lectureL0(): GuideLecture {
   const f = T.film

@@ -709,7 +709,9 @@ function go(i,user){i=clamp(i,0,N-1); if(user)setPlay(false); if(i===step){hold=
   $$('[data-pane]').forEach(e=>e.classList.toggle('on',e.dataset.pane===s.pane));
   cv.classList.toggle('on',!s.pane); cv.classList.toggle('dimc',!!s.hero); $('#lesson').classList.toggle('on',!!s.pane); if(s.pane)setTimeout(()=>countUp($('#lesson .pane.on')||document.body),200);
   btns.forEach((b,k)=>b.classList.toggle('done',k<=step));
-  $('#cap').textContent=(i+1)+' / '+N; $('#live').textContent=s.t.join(' ').replace(/<[^>]+>/g,'')+'. '+s.sub}
+  $('#cap').textContent=(i+1)+' / '+N; $('#live').textContent=s.t.join(' ').replace(/<[^>]+>/g,'')+'. '+s.sub;
+  // 첫 진입 8장면판만 — 장면이 바뀌면 상자(host)에 알린다(바깥 화면이 그 장면의 자막을 단다). 24장면판은 그대로
+  if(CUT==='first'){const H0=document.documentElement; if(H0&&H0.dispatchEvent)H0.dispatchEvent(new CustomEvent('flow-scene',{detail:{n:i+1,total:N}}))}}
 $('#play').onclick=()=>{ if(!playing&&step>=N-1)go(0,false); setPlay(!playing); hold=Math.min(hold,900) };
 stage.onclick=e=>{const r=stage.getBoundingClientRect(); go(step+((e.clientX-r.left)<r.width*0.25?-1:1),true)};
 addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(step+1,true);else if(e.key==='ArrowLeft')go(step-1,true)});

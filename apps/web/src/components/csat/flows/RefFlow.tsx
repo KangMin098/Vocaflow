@@ -17,7 +17,7 @@ import s from './flows.module.css'
 export type FlowKind = 'map' | 'kice' | 'library' | 'wordvault' | 'arcade'
 const SRC = { map: MAP, kice: KICE, library: LIBRARY, wordvault: WORDVAULT, arcade: ARCADE } as const
 
-export function RefFlow({ kind, cta, onEnd, onSkip, full = false, cut, words, boxed = false }: {
+export function RefFlow({ kind, cta, onEnd, onSkip, onScene, full = false, cut, words, boxed = false }: {
   kind: FlowKind
   /** 학습지도 필름만 — 'first' = 첫 진입 8장면(원본 상자의 data-cut). 없으면 전체판 */
   cut?: 'first'
@@ -29,6 +29,8 @@ export function RefFlow({ kind, cta, onEnd, onSkip, full = false, cut, words, bo
   onEnd?: () => void
   /** 「건너뛰기」 — 없으면 단추를 그리지 않는다. 인자는 누른 때의 장면 번호(자막 「n / N」의 n · 못 읽었으면 0) — 받지 않는 호출은 그대로 */
   onSkip?: (scene: number) => void
+  /** 학습지도 첫 진입 8장면판만 — 장면이 바뀔 때(원본이 상자에 쏘는 flow-scene). n 은 1부터 */
+  onScene?: (n: number, total: number) => void
   full?: boolean
   /** 본문 폭 · 위 탭 줄 아래 상자 안에 가둔다(원본 #wrap 의 fixed 가 화면 전체를 덮지 않게) — 학습지도 첫 진입 필름 */
   boxed?: boolean
@@ -51,6 +53,16 @@ export function RefFlow({ kind, cta, onEnd, onSkip, full = false, cut, words, bo
   endRef.current = onEnd
   /** 지금 장면 번호 — 자막이 바뀔 때 읽는다(건너뛰기에 넘김) */
   const sceneRef = useRef(0)
+  const sceneCb = useRef(onScene)
+  sceneCb.current = onScene
+  // 원본 스크립트가 상자에 쏘는 장면 알림 — 스크립트보다 먼저 들어야 첫 장면을 놓치지 않는다
+  useEffect(() => {
+    const el = host.current
+    if (!el) return
+    const on = (e: Event) => { const d = (e as CustomEvent<{ n: number; total: number }>).detail; if (d && typeof d.n === 'number') sceneCb.current?.(d.n, d.total) }
+    el.addEventListener('flow-scene', on)
+    return () => el.removeEventListener('flow-scene', on)
+  }, [])
 
   useEffect(() => {
     const el = host.current
