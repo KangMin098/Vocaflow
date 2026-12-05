@@ -1,0 +1,310 @@
+{
+  "reviewer": "o-review-swap-06",
+  "model": "claude-opus-5-5",
+  "reviewed_at": "2026-12-05T22:00:00+09:00",
+  "chunk": "06",
+  "reviews": [
+    {
+      "article_id": "e09ab204-7cb0-4c6e-8cd5-405060ca3e65",
+      "content_hash": "434d34c0a796bdafb34e37beef841ef2254b56cc23f9cb5f15ffa5524328eed1",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 3개 확인 — 만조는 달의 남중 뒤 지연되고 지연은 장소마다 다르며 수심이 조석파 속도를 정함",
+      "evidence": [
+        {
+          "claim": "만조는 달의 통과 뒤 몇 시간 늦게 오며 장소마다 다름(lunitidal interval)",
+          "source": "Lunitidal interval — NOAA Tides & Currents glossary",
+          "ok": true
+        },
+        {
+          "claim": "물이 얕을수록 장파(조석파) 속도가 느림",
+          "source": "Shallow-water wave speed c=√(gh) — standard oceanography",
+          "ok": true
+        },
+        {
+          "claim": "조석표는 그 지점의 장기 관측(조화 분해)으로 만듦",
+          "source": "Harmonic tidal prediction from station records — NOAA",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "e09ab204-7cb0-4c6e-8cd5-405060ca3e65",
+      "content_hash": "434d34c0a796bdafb34e37beef841ef2254b56cc23f9cb5f15ffa5524328eed1",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류 없음. 'wide, low sea floor'는 '얕은 바다'의 뜻으로 다소 모호하나 이해에 지장 없음"
+    },
+    {
+      "article_id": "e17b0225-3f14-4d19-bea6-7ce61b6049eb",
+      "content_hash": "4801fff4b5e98c43c4d983c010fa0a3d00eb5273c5d913c5a5cc73999d34c693",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 확인 — 밀폐 벽의 수분 갇힘과 레인스크린 공동벽 원리",
+      "evidence": [
+        {
+          "claim": "외벽을 완전 밀폐하면 스며든 물이 마르지 못해 손상 유발",
+          "source": "Building science: wetting vs drying balance (Lstiburek, Building Science Corp.)",
+          "ok": true
+        },
+        {
+          "claim": "공동벽: 외피가 대부분 물을 흘리고 공기층으로 내려가 하부 배수구(weep holes)로 배출",
+          "source": "Cavity wall / rainscreen with weep holes — standard construction practice",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "e17b0225-3f14-4d19-bea6-7ce61b6049eb",
+      "content_hash": "4801fff4b5e98c43c4d983c010fa0a3d00eb5273c5d913c5a5cc73999d34c693",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류 없음"
+    },
+    {
+      "article_id": "e2f8c535-5e75-4664-b5dc-f4ec92857d78",
+      "content_hash": "cc12ff05e1be6f82f209dd11cc70f58064483eca0e1e0e4feeb592c49f58a36d",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "(경고) 한쪽 어깨 메기의 하중 불균형·두 끈과 무거운 짐을 등에 붙여 높이 메는 효과는 맞음. 다만 '다리의 큰 근육이 목이 버티던 무게를 맡는다'는 단순화가 지나침(실제로는 몸통·골반 축으로 하중 분산) — 사람 확인 권장",
+      "evidence": [
+        {
+          "claim": "한쪽 어깨 메기는 비대칭 하중으로 반대쪽 근육 보상 수축",
+          "source": "Backpack ergonomics — AAOS / AOTA guidance",
+          "ok": true
+        },
+        {
+          "claim": "두 끈 사용·무거운 물건을 등 쪽에·높게 조여 메면 부담 감소",
+          "source": "AAOS backpack safety recommendations",
+          "ok": true
+        },
+        {
+          "claim": "다리 근육이 목 대신 무게를 진다",
+          "source": "단순화 — 하중은 척추·골반을 거쳐 다리로 전달되나 '목 대신 다리'는 과장",
+          "ok": false
+        }
+      ]
+    },
+    {
+      "article_id": "e2f8c535-5e75-4664-b5dc-f4ec92857d78",
+      "content_hash": "cc12ff05e1be6f82f209dd11cc70f58064483eca0e1e0e4feeb592c49f58a36d",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "(경고) 큰 오류 없음. 'The rucksack proved far easier'는 'easier to carry'가 빠져 어색함 · 'first try/second try' 반복은 의도적 대조로 허용"
+    },
+    {
+      "article_id": "e626d080-66f3-494f-b8bf-fbdc27bda1b2",
+      "content_hash": "7781722ca87e0042bb8c78cb2887beaa407f2a88e8df9843a2a8f73a65617188",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 확인 — 번개-천둥 시간차, 메아리 왕복의 절반, 박쥐 반향정위",
+      "evidence": [
+        {
+          "claim": "빛은 사실상 즉시, 소리는 약 343m/s로 늦게 도착 → 초 수로 거리 추정",
+          "source": "Speed of sound in air — standard physics; NWS lightning safety",
+          "ok": true
+        },
+        {
+          "claim": "메아리 왕복 시간의 절반으로 거리 계산",
+          "source": "Echo ranging — standard physics",
+          "ok": true
+        },
+        {
+          "claim": "박쥐는 짧은 소리를 내 반향으로 위치 파악",
+          "source": "Echolocation in bats — Griffin (1958)",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "e626d080-66f3-494f-b8bf-fbdc27bda1b2",
+      "content_hash": "7781722ca87e0042bb8c78cb2887beaa407f2a88e8df9843a2a8f73a65617188",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류 없음. 'thunder rumble'·'rumble crawls'는 문체적 선택"
+    },
+    {
+      "article_id": "eb316362-3065-4626-93db-51193ab53edb",
+      "content_hash": "389ad4e633a066c8b01a3db83bb37b8a262d9e0b5ee5c2d12a626dff7d4b63ed",
+      "gate": "O2",
+      "verdict": "NA",
+      "reason": "검증 가능한 사실 주장이 없는 가상 민원 편지(가상 공원·인물)"
+    },
+    {
+      "article_id": "eb316362-3065-4626-93db-51193ab53edb",
+      "content_hash": "389ad4e633a066c8b01a3db83bb37b8a262d9e0b5ee5c2d12a626dff7d4b63ed",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류 없음. 편지 형식·표현 자연스러움"
+    },
+    {
+      "article_id": "ed0452ad-42a7-4362-a49b-6d208f333d7b",
+      "content_hash": "a7b92998b6d56b1b9f5ec1c6f88f7824b492aada3a8959fe075d08dd162a9c28",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 확인 — 공유지의 비극 서사와 오스트롬의 실제 공유지 관리 사례",
+      "evidence": [
+        {
+          "claim": "공유지의 비극: 개인 이득·비용 분산으로 고갈, 사유화/국유화 주장",
+          "source": "Hardin (1968), Science 162",
+          "ok": true
+        },
+        {
+          "claim": "실제 마을 공유지는 수백 년(예: 스위스 Törbel 1224년~) 규칙으로 유지",
+          "source": "Ostrom, Governing the Commons (1990)",
+          "ok": true
+        },
+        {
+          "claim": "방목 두수 할당·개방일·상호 감시·반복 관계·의사소통이 성공 조건",
+          "source": "Ostrom's design principles (1990)",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "ed0452ad-42a7-4362-a49b-6d208f333d7b",
+      "content_hash": "a7b92998b6d56b1b9f5ec1c6f88f7824b492aada3a8959fe075d08dd162a9c28",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류 없음"
+    },
+    {
+      "article_id": "ee9a8c6f-4703-4a34-b8c8-492648cd6943",
+      "content_hash": "cb0b967e83a39de0460f6baea60e7354a41d9ecfcfb5d6ef57eab0ebb5a7a712",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 확인 — 국소 규칙(거리·속도 맞추기)으로 무리 전체 선회가 창발, 군집 로봇에 응용",
+      "evidence": [
+        {
+          "claim": "새 떼는 지도자 없이 가까운 이웃 몇 마리에 반응해 움직임",
+          "source": "Ballerini et al. (2008) PNAS — topological interaction ~6-7 neighbours",
+          "ok": true
+        },
+        {
+          "claim": "분리·정렬·응집 국소 규칙으로 무리 행동 재현",
+          "source": "Reynolds (1987) Boids",
+          "ok": true
+        },
+        {
+          "claim": "물고기 떼·곤충 무리도 유사, 군집 로봇 공학이 이를 모방",
+          "source": "Swarm robotics — Şahin (2005); Couzin et al. collective motion",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "ee9a8c6f-4703-4a34-b8c8-492648cd6943",
+      "content_hash": "cb0b967e83a39de0460f6baea60e7354a41d9ecfcfb5d6ef57eab0ebb5a7a712",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류 없음"
+    },
+    {
+      "article_id": "f1423f69-388f-4493-9927-3799cfa48be0",
+      "content_hash": "182de37cf2ac247471bf77297c691e95573d88fb28a8d36da104c78fdf6d3741",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "일반적 역사 주장 확인 — 구전 민요의 지역 변이와 인쇄(브로드사이드)에 따른 표준화",
+      "evidence": [
+        {
+          "claim": "구전 노래는 전승되며 가사·선율이 지역마다 달라짐",
+          "source": "Child Ballads 변이 — folk song scholarship (Sharp, 1907)",
+          "ok": true
+        },
+        {
+          "claim": "값싼 낱장 인쇄(broadside)가 특정 판본을 고정·유통",
+          "source": "Broadside ballads — Bodleian Broadside Ballads collection",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "f1423f69-388f-4493-9927-3799cfa48be0",
+      "content_hash": "182de37cf2ac247471bf77297c691e95573d88fb28a8d36da104c78fdf6d3741",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "(경고) 오류는 아니나 'with the notes set in one set order'에서 set 반복이 어색함 — 'in one fixed order' 권장"
+    },
+    {
+      "article_id": "f6dcfd50-6dda-4e52-9b48-b42058f59ee4",
+      "content_hash": "1ddc2ffeb606fd1a24b637ff7c09bf16fdd0678dd1c6157dd8bf4dd0b3435b96",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 확인 — 체중-수명 상관, 대사율 가설의 한계, 박쥐·새 예외와 외적 사망률 설명",
+      "evidence": [
+        {
+          "claim": "쥐 약 2년, 개 약 15년, 코끼리 약 60년",
+          "source": "AnAge database (Human Ageing Genomic Resources)",
+          "ok": true
+        },
+        {
+          "claim": "생활속도(rate-of-living) 가설과 표면적-체중 비",
+          "source": "Pearl (1928); Kleiber's law",
+          "ok": true
+        },
+        {
+          "claim": "쥐보다 가벼운 박쥐가 30년 이상(Brandt's bat 41년) 생존",
+          "source": "Podlutsky et al. (2005) J Gerontol",
+          "ok": true
+        },
+        {
+          "claim": "외적 사망률이 낮으면 수명이 길게 진화",
+          "source": "Medawar/Williams evolutionary theory of ageing; Austad & Fischer (1991)",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "f6dcfd50-6dda-4e52-9b48-b42058f59ee4",
+      "content_hash": "1ddc2ffeb606fd1a24b637ff7c09bf16fdd0678dd1c6157dd8bf4dd0b3435b96",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류 없음"
+    },
+    {
+      "article_id": "f6f53e85-ddbc-42d8-9739-c087528e2d3c",
+      "content_hash": "e7321250e2768ce24de287b6feb59060dd15d7cdee47e98afcdccbeb8f501abc",
+      "gate": "O2",
+      "verdict": "NA",
+      "reason": "검증 가능한 사실 주장이 없는 가상 안내문(가상 극장)"
+    },
+    {
+      "article_id": "f6f53e85-ddbc-42d8-9739-c087528e2d3c",
+      "content_hash": "e7321250e2768ce24de287b6feb59060dd15d7cdee47e98afcdccbeb8f501abc",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류 없음. 'rain and downpours'는 약간 중복이나 사소함"
+    },
+    {
+      "article_id": "f8b0be01-5a89-4d90-a4f8-491596421406",
+      "content_hash": "d29022bbd0dbfa43dbe5184fa48d78a9b7a8848e08ddbcb29aca3a990ad7a7a3",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "(경고) 재인/회상 차이·반복 읽기의 유창성 착각·인출 연습의 효과는 맞음. 다만 '익숙함이 가장 덜 이해한 곳에서 가장 빨리 자란다'는 근거가 약한 확장 주장이고, 이 연습의 명칭은 보통 'retrieval practice/self-testing'이지 'memory test'가 아님",
+      "evidence": [
+        {
+          "claim": "반복 읽기는 유창성 착각을 낳고 회상 시험이 장기 기억에 더 효과적",
+          "source": "Karpicke & Roediger (2008) Science; Roediger & Karpicke (2006)",
+          "ok": true
+        },
+        {
+          "claim": "재인과 회상은 다른 과정",
+          "source": "Recognition vs recall — standard cognitive psychology",
+          "ok": true
+        },
+        {
+          "claim": "익숙함은 가장 덜 이해한 부분에서 가장 빨리 자란다",
+          "source": "직접 근거 확인 불가 — 과장된 일반화",
+          "ok": false
+        }
+      ]
+    },
+    {
+      "article_id": "f8b0be01-5a89-4d90-a4f8-491596421406",
+      "content_hash": "d29022bbd0dbfa43dbe5184fa48d78a9b7a8848e08ddbcb29aca3a990ad7a7a3",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류 없음"
+    }
+  ]
+}

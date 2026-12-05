@@ -1,0 +1,317 @@
+{
+  "reviewer": "o-review-swap-02",
+  "model": "claude-opus-5-5",
+  "reviewed_at": "2026-12-05T22:00:00+09:00",
+  "chunk": "02",
+  "reviews": [
+    {
+      "article_id": "2f1edc96-fa03-4df8-97cc-c46d4fdce677",
+      "content_hash": "ce283526a21d050980c1f8a339908827d8201c7ca5eb071bce3fb5c50f6ac013",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "일반적 수리 원리 2개 확인",
+      "evidence": [
+        {
+          "claim": "막힌 물은 수위가 올라 월류하면 둑을 무너뜨림",
+          "source": "Overtopping failure of dams/weirs — standard hydraulic engineering",
+          "ok": true
+        },
+        {
+          "claim": "둑보다 낮은 여수로·수문으로 초과 수량 방류",
+          "source": "Spillway design — standard dam engineering",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "2f1edc96-fa03-4df8-97cc-c46d4fdce677",
+      "content_hash": "ce283526a21d050980c1f8a339908827d8201c7ca5eb071bce3fb5c50f6ac013",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류 없음"
+    },
+    {
+      "article_id": "3162f98f-e6e8-44d8-96e3-f8c1f59c53d8",
+      "content_hash": "339424625636aa1cff74c23e5654635c198255a96b201253eeb4e6500c619503",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 4개 확인",
+      "evidence": [
+        {
+          "claim": "꼬리 자절(autotomy) 후 떨어진 꼬리가 움직여 포식자 주의를 끎",
+          "source": "Caudal autotomy — Clause & Russell 2012, Biol Rev",
+          "ok": true
+        },
+        {
+          "claim": "꼬리에 지방 저장·균형 기능",
+          "source": "Lizard tail functions — Bateman & Fleming 2009, J Zool",
+          "ok": true
+        },
+        {
+          "claim": "재생 꼬리는 척추뼈 대신 연골 막대",
+          "source": "Regenerated tail cartilage rod — Alibardi 2010",
+          "ok": true
+        },
+        {
+          "claim": "재생 꼬리 개체의 운동·저장 불리",
+          "source": "Costs of autotomy — Bateman & Fleming 2009",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "3162f98f-e6e8-44d8-96e3-f8c1f59c53d8",
+      "content_hash": "339424625636aa1cff74c23e5654635c198255a96b201253eeb4e6500c619503",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류 없음"
+    },
+    {
+      "article_id": "35a3afcf-9926-459a-856f-0e7f93875b90",
+      "content_hash": "da885e5e615321d63ded6064682b696eb0e64d1266b7ff7f63ee3873d5ade842",
+      "gate": "O2",
+      "verdict": "NA",
+      "reason": "검증 가능한 사실 주장이 없는 이야기글"
+    },
+    {
+      "article_id": "35a3afcf-9926-459a-856f-0e7f93875b90",
+      "content_hash": "da885e5e615321d63ded6064682b696eb0e64d1266b7ff7f63ee3873d5ade842",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "(경고) \"the corridors were lonely\"는 장소에 쓰기 어색함(deserted/empty가 자연스러움). 마지막 문장 \"…each morning, but her hands had stopped shaking\"의 but 대조 관계가 불분명. 고칠 것 권장이나 이해에는 지장 없음"
+    },
+    {
+      "article_id": "4acd3e90-1e87-4e3c-b4fa-46d20ec80f08",
+      "content_hash": "8c29189bff39ac91a311788cbc5489976f817c264fde6771cc268ee386af8649",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "일반 경제 원리 2개 확인",
+      "evidence": [
+        {
+          "claim": "무료 재화는 대기·혼잡으로 비용이 돌아옴",
+          "source": "Congestion/queuing as non-price rationing — Shoup, The High Cost of Free Parking (2005)",
+          "ok": true
+        },
+        {
+          "claim": "소액 주차 요금·시간 제한이 회전율을 높임",
+          "source": "Parking pricing turnover — Shoup 2005; SFpark evaluation",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "4acd3e90-1e87-4e3c-b4fa-46d20ec80f08",
+      "content_hash": "8c29189bff39ac91a311788cbc5489976f817c264fde6771cc268ee386af8649",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류 없음. \"The earnings…, and the earnings…\" 반복은 의도적 강조로 허용"
+    },
+    {
+      "article_id": "4d70041c-2f46-46b6-83b5-013c50dbca23",
+      "content_hash": "c40650fee1a7d981f5646462b077804ec279d3b1ba008b9fd38412bea45226fe",
+      "gate": "O2",
+      "verdict": "FAIL",
+      "reason": "위도를 \"행성 중심에서 같은 거리\"로 설명한 첫 문장이 틀림 — 해안 도시는 위도와 무관하게 지구 중심에서 거의 같은 거리이므로 위도 개념을 잘못 가르침. 해류 관련 주장은 정확",
+      "evidence": [
+        {
+          "claim": "같은 위도 해안 도시라도 해류로 겨울 기후가 다름",
+          "source": "Gulf Stream/North Atlantic Drift effect — e.g. Norway vs. Labrador, standard climatology",
+          "ok": true
+        },
+        {
+          "claim": "물은 공기보다 열을 오래 보유(비열 큼)",
+          "source": "Specific heat of water vs air — standard physics",
+          "ok": true
+        },
+        {
+          "claim": "해류는 바람과 지구 자전으로 움직임",
+          "source": "Wind-driven circulation and Coriolis effect — standard oceanography",
+          "ok": true
+        },
+        {
+          "claim": "\"same distance from the middle of the planet\" = 같은 위도",
+          "source": "Latitude is angular position, not distance from Earth center — standard geodesy",
+          "ok": false
+        }
+      ]
+    },
+    {
+      "article_id": "4d70041c-2f46-46b6-83b5-013c50dbca23",
+      "content_hash": "c40650fee1a7d981f5646462b077804ec279d3b1ba008b9fd38412bea45226fe",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "(경고) \"rivers of water\"·\"a river of water\" 반복은 어색함(currents가 자연스러움). 문법 오류는 없음"
+    },
+    {
+      "article_id": "53f34f7f-497b-405c-a0b1-4e79cd328188",
+      "content_hash": "bf0206e3a91a0b9a05cffb936707ce6762777dc185602f503e1ca8fbbec03b6d",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "씨앗 산포 방식 4가지와 비용 주장 확인",
+      "evidence": [
+        {
+          "claim": "바람·동물 섭식·부착·중력 산포",
+          "source": "Seed dispersal syndromes — van der Pijl, Principles of Dispersal in Higher Plants",
+          "ok": true
+        },
+        {
+          "claim": "과육 생산은 날개보다 자원 비용이 큼",
+          "source": "Cost of fleshy fruit — Howe & Smallwood 1982, Annu Rev Ecol Syst",
+          "ok": true
+        },
+        {
+          "claim": "무거운 종자는 그늘에서도 자랄 수 있는 큰 종자 전략",
+          "source": "Seed size and shade tolerance — Westoby et al. 1996",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "53f34f7f-497b-405c-a0b1-4e79cd328188",
+      "content_hash": "bf0206e3a91a0b9a05cffb936707ce6762777dc185602f503e1ca8fbbec03b6d",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류 없음. \"a plant decided\"는 비유로 허용"
+    },
+    {
+      "article_id": "55775400-b814-45bd-889b-3caf29b581d0",
+      "content_hash": "1a7e894d28e3f851d7bcde9b5e57d0a13576c057e4b3f902fffe09b396e1a978",
+      "gate": "O2",
+      "verdict": "NA",
+      "reason": "검증 가능한 사실 주장이 없는 이야기글"
+    },
+    {
+      "article_id": "55775400-b814-45bd-889b-3caf29b581d0",
+      "content_hash": "1a7e894d28e3f851d7bcde9b5e57d0a13576c057e4b3f902fffe09b396e1a978",
+      "gate": "O6",
+      "verdict": "FAIL",
+      "reason": "\"wiped his hands on a grey rug\"는 rag(걸레)의 오기 — 바닥 깔개에 손을 닦는 것이 되어 고쳐야 함. 또 수리 후 \"the thin whistle of air leaving the tire\"가 바람 새는 타이어로 읽혀 매끄럽게 달렸다는 결말과 어긋남(WARN 수준)"
+    },
+    {
+      "article_id": "5a994efb-8b66-4092-9fa0-5530a3725211",
+      "content_hash": "0c9ad36a09487dba9ea1eb1d987865b09d28a6fab5255f36bb1658be981468f0",
+      "gate": "O2",
+      "verdict": "NA",
+      "reason": "가상의 안내문으로 검증 가능한 사실 주장 없음"
+    },
+    {
+      "article_id": "5a994efb-8b66-4092-9fa0-5530a3725211",
+      "content_hash": "0c9ad36a09487dba9ea1eb1d987865b09d28a6fab5255f36bb1658be981468f0",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류 없음"
+    },
+    {
+      "article_id": "5c5e452c-dec5-4723-8924-f2346a56ffb2",
+      "content_hash": "c5702b4218bbb9f3502784021f56605ac08323743a8a75b95e3850042847e045",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "건축 방수 원리 3개 확인",
+      "evidence": [
+        {
+          "claim": "누수는 창·관통부·접합부에서 주로 발생",
+          "source": "Building envelope leakage at interfaces — ASHRAE/building science (Lstiburek)",
+          "ok": true
+        },
+        {
+          "claim": "접합부 틈이 모세관 작용으로 물을 끌어들임",
+          "source": "Capillary action in joints — building science",
+          "ok": true
+        },
+        {
+          "claim": "겹침(아래로 향한 이음)과 물끊기(drip edge)",
+          "source": "Shingle lapping and drip edges — standard construction practice",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "5c5e452c-dec5-4723-8924-f2346a56ffb2",
+      "content_hash": "c5702b4218bbb9f3502784021f56605ac08323743a8a75b95e3850042847e045",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류 없음. \"enough to turn it\"(빗물을 막다)은 다소 문어적이나 허용"
+    },
+    {
+      "article_id": "5eaba0f9-4579-46e5-ac3e-a7356621f8bc",
+      "content_hash": "0d2000c3fa672207e3dfe7896213a1a370001951f3a6ebf0864cb38a75e44c80",
+      "gate": "O2",
+      "verdict": "NA",
+      "reason": "가상의 초대 편지로 검증 가능한 사실 주장 없음"
+    },
+    {
+      "article_id": "5eaba0f9-4579-46e5-ac3e-a7356621f8bc",
+      "content_hash": "0d2000c3fa672207e3dfe7896213a1a370001951f3a6ebf0864cb38a75e44c80",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류 없음. 서명 \"Daniel Moreno Program Director\"는 줄바꿈 소실로 보이며 형식 문제"
+    },
+    {
+      "article_id": "61685dcd-5748-4f3f-a21e-b6fca9c60651",
+      "content_hash": "87a1a2d0c2d014a54232621144000a3329184de422add0b6c23c762b80941713",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "지진파 관련 주장 5개 확인",
+      "evidence": [
+        {
+          "claim": "P파가 먼저 도착·진행 방향으로 밀고 당김·피해 적음",
+          "source": "P-waves — USGS Earthquake Hazards Program",
+          "ok": true
+        },
+        {
+          "claim": "S파는 횡진동으로 피해 큼",
+          "source": "S-waves — USGS",
+          "ok": true
+        },
+        {
+          "claim": "표면파가 마지막·지면을 물결처럼 굴림",
+          "source": "Surface (Rayleigh) waves — USGS",
+          "ok": true
+        },
+        {
+          "claim": "조기경보는 P파 감지 후 S파보다 빨리 신호 전송",
+          "source": "ShakeAlert — USGS",
+          "ok": true
+        },
+        {
+          "claim": "연약 지반 증폭·건물 고유주기 공진",
+          "source": "Site amplification and resonance — 1985 Mexico City earthquake studies",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "61685dcd-5748-4f3f-a21e-b6fca9c60651",
+      "content_hash": "87a1a2d0c2d014a54232621144000a3329184de422add0b6c23c762b80941713",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류 없음"
+    },
+    {
+      "article_id": "6763b962-7d5c-4178-97b0-4c334fda74a4",
+      "content_hash": "93a4d213397f8bacd944ca88c062282d83a0edce27b117c45adb1b0d1b2419e5",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 2개 확인",
+      "evidence": [
+        {
+          "claim": "기억은 재구성되며 질문이 기억을 바꿈",
+          "source": "Reconstructive memory — Bartlett 1932; Loftus 2005",
+          "ok": true
+        },
+        {
+          "claim": "smashed 질문 후 없던 깨진 유리 보고",
+          "source": "Loftus & Palmer 1974, J Verbal Learning & Verbal Behavior",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "6763b962-7d5c-4178-97b0-4c334fda74a4",
+      "content_hash": "93a4d213397f8bacd944ca88c062282d83a0edce27b117c45adb1b0d1b2419e5",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류 없음"
+    }
+  ]
+}

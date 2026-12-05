@@ -1,0 +1,351 @@
+{
+  "reviewer": "o-review-swap-01",
+  "model": "claude-opus-5-5",
+  "reviewed_at": "2026-12-05T22:00:00+09:00",
+  "chunk": "01",
+  "reviews": [
+    {
+      "article_id": "003946dd-f5e6-4efe-9254-b7a69ca39e61",
+      "content_hash": "8234c80efce231b86d81e8fe45523865f56274a3c0efedc5c0aab6407416d656",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 1개(제목이 감상 초점을 바꿈) — 일반 지각 연구와 일치",
+      "evidence": [
+        {
+          "claim": "작품 제목이 관람자의 해석·주목 대상을 바꾼다",
+          "source": "Franklin et al. (1993) 'Titles and the interpretation of art'; Leder et al. (2006) titles & art perception",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "003946dd-f5e6-4efe-9254-b7a69ca39e61",
+      "content_hash": "8234c80efce231b86d81e8fe45523865f56274a3c0efedc5c0aab6407416d656",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류 없음. 문장 흐름 자연스러움"
+    },
+    {
+      "article_id": "00bd33d0-e61f-49c1-b202-acbb60e768e9",
+      "content_hash": "93a0bd0b7891a33954409df5e8f3ee0884b8640998f875c32c46c4f66b7d83f4",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "계열 위치 효과(초두·최신) 및 청킹 주장 확인",
+      "evidence": [
+        {
+          "claim": "목록의 처음·끝 항목이 중간보다 잘 회상됨",
+          "source": "Murdock (1962) serial position effect; Glanzer & Cunitz (1966)",
+          "ok": true
+        },
+        {
+          "claim": "처음 항목은 되뇌기 기회가 많아 유리(초두 효과)",
+          "source": "Rundus (1971) rehearsal and primacy",
+          "ok": true
+        },
+        {
+          "claim": "끝 항목은 회상 시 단기기억에 남아 유리(최신 효과)",
+          "source": "Glanzer & Cunitz (1966)",
+          "ok": true
+        },
+        {
+          "claim": "짧은 묶음으로 나누면 중간 손실이 줄어듦",
+          "source": "Miller (1956) chunking; grouping effects in serial recall (Ryan 1969)",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "00bd33d0-e61f-49c1-b202-acbb60e768e9",
+      "content_hash": "93a0bd0b7891a33954409df5e8f3ee0884b8640998f875c32c46c4f66b7d83f4",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "(경고) 오류는 없으나 목록 항목을 'cues'로 반복 지칭해 어색함('the first few cues'); 'words/items'가 자연스러움. 첫 문장 'recite… then say it back'의 주체가 모호"
+    },
+    {
+      "article_id": "031ed31f-b06d-4d8e-b2da-68cf9554863a",
+      "content_hash": "dc4f3a7cbee27d17b81c090c59f04879ff0be03887f85fac8bb2de36b9c61ada",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "(경고) 대체로 사실이나 '보초 역할이 무리 안에서 돌아간다'는 박새류(chickadee)에서 확립된 행동으로 보기 어려움(주로 경계음 공유)",
+      "evidence": [
+        {
+          "claim": "번식기 박새는 쌍으로 영역을 지키고 새벽 노래로 경계를 표시",
+          "source": "Smith, S. M. (1991) The Black-capped Chickadee; Birds of the World",
+          "ok": true
+        },
+        {
+          "claim": "겨울에 영역이 풀리고 혼성/동종 겨울 무리 형성, 봄에 해체",
+          "source": "Birds of the World: Black-capped Chickadee — behavior",
+          "ok": true
+        },
+        {
+          "claim": "경계음 하나로 무리가 함께 반응",
+          "source": "Templeton, Greene & Davis (2005) Science 308:1934",
+          "ok": true
+        },
+        {
+          "claim": "보초 임무가 무리 안에서 교대된다",
+          "source": "확립된 근거 확인 불가(보초 교대는 미어캣·일부 조류 연구에서 보고)",
+          "ok": false
+        }
+      ]
+    },
+    {
+      "article_id": "031ed31f-b06d-4d8e-b2da-68cf9554863a",
+      "content_hash": "dc4f3a7cbee27d17b81c090c59f04879ff0be03887f85fac8bb2de36b9c61ada",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "(경고) 'chickadee' 반복이 지나치고 'one songbird stays lifted as a sentinel'이 어색. 'each forage for sunflower seeds'의 forage 명사 용법도 부자연스러움. 문법 오류는 아님"
+    },
+    {
+      "article_id": "13e95ba4-10af-4ae4-9dd1-1ddc55fc2753",
+      "content_hash": "38ee68186b5fad12efac632baf12c7bd6cc025318d53c3a6aa9a6a78bea4d027",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "(경고) 비닐봉지 부담금 효과 자체는 사실이나 '한두 페니'·'수개월 내 대부분 가져옴' 등 수치가 사례(아일랜드 15센트, 영국 5펜스)와 정확히 맞지 않고 마지막 문단의 일반화(threshold가 금액보다 중요 등)는 근거 불명",
+      "evidence": [
+        {
+          "claim": "소액 봉지 부담금이 사용량을 크게 줄임",
+          "source": "Convery, McDonnell & Ferreira (2007) Ireland plastic bag levy (≈90% 감소)",
+          "ok": true
+        },
+        {
+          "claim": "부담금이 '한두 페니'",
+          "source": "아일랜드 €0.15, 잉글랜드 5p — 수치 불일치",
+          "ok": false
+        }
+      ]
+    },
+    {
+      "article_id": "13e95ba4-10af-4ae4-9dd1-1ddc55fc2753",
+      "content_hash": "38ee68186b5fad12efac632baf12c7bd6cc025318d53c3a6aa9a6a78bea4d027",
+      "gate": "O6",
+      "verdict": "FAIL",
+      "reason": "3문단 논리·어휘가 무너짐: 'the town stops the sack', 'A tariff works the same way at the kerbside', 'A tariff on heat in winter or a seat on the bus is regressive', 'The threshold matters more than the amount'(앞 내용과 모순) — 낱말 교체로 의미가 깨진 문장들. 고쳐 쓰기 필요"
+    },
+    {
+      "article_id": "144decda-8e9c-4ae5-8c8b-405b6e808187",
+      "content_hash": "749d9cf5240375c346f6e2cbf31c8f03ad433bbe45bf568d2a8b2df30bc8c95b",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "달의 동주기 자전·뒷면 햇빛·탐사선 첫 사진 주장 확인",
+      "evidence": [
+        {
+          "claim": "달은 공전 1회에 자전 1회(동주기 자전)라 같은 면만 보임",
+          "source": "NASA Moon facts — tidal locking",
+          "ok": true
+        },
+        {
+          "claim": "뒷면도 앞면만큼 햇빛을 받음",
+          "source": "NASA: 'far side' not 'dark side'",
+          "ok": true
+        },
+        {
+          "claim": "탐사선이 뒷면 첫 사진을 보냄",
+          "source": "Luna 3 (1959), NASA NSSDCA",
+          "ok": true
+        },
+        {
+          "claim": "뒷면은 바다(maria)가 적어 밝은 곳이 많고 크레이터가 훨씬 많음",
+          "source": "NASA/LRO far side observations",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "144decda-8e9c-4ae5-8c8b-405b6e808187",
+      "content_hash": "749d9cf5240375c346f6e2cbf31c8f03ad433bbe45bf568d2a8b2df30bc8c95b",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류 없음. 자연스러운 설명문"
+    },
+    {
+      "article_id": "14ce4b5b-ac21-4a65-9ff9-fe04151b5f31",
+      "content_hash": "f3de332e09692f5b8ce732aef9a2829ff0651058cda5b2958cda38dff78bc31a",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "미루기가 기분 조절 문제라는 주장 확인",
+      "evidence": [
+        {
+          "claim": "미루기는 시간 관리보다 부정적 감정 회피(기분 조절)",
+          "source": "Sirois & Pychyl (2013) Procrastination and the priority of short-term mood regulation",
+          "ok": true
+        },
+        {
+          "claim": "아주 작은 첫 단계가 시작 저항을 낮춤",
+          "source": "Implementation intentions — Gollwitzer (1999)",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "14ce4b5b-ac21-4a65-9ff9-fe04151b5f31",
+      "content_hash": "f3de332e09692f5b8ce732aef9a2829ff0651058cda5b2958cda38dff78bc31a",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "(경고) 'dossier'를 학생 보고서에 쓴 것과 'open the dossier folder… in the notepad'가 어색(교체 낱말 흔적). 문법 오류는 아님"
+    },
+    {
+      "article_id": "1eb76748-ab4b-455f-9813-08a61d7c09d5",
+      "content_hash": "aaf17544a479ca5216b35e545011b188ddf478767cf278e49f9209a73b32d5df",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "(경고) 철 따라 털갈이(뇌조류 여름 얼룩·겨울 흰색)·숨겨진 과시 신호는 사실이나 'Many birds carry a mottled dorsal side yet strong pigment on the flank and underside'는 일반화 근거 약하고, 'A bright underside can also lure a partner across a whole meadow'는 '숨겨 둔다'는 논지와 상충",
+      "evidence": [
+        {
+          "claim": "뇌조류는 여름 얼룩 깃·겨울 흰 깃으로 털갈이",
+          "source": "Birds of the World: Rock/Willow Ptarmigan",
+          "ok": true
+        },
+        {
+          "claim": "위장과 짝짓기 과시의 상충, 숨겼다 드러내는 신호",
+          "source": "Endler (1980) natural selection on color patterns; Stuart-Fox & Moussalli",
+          "ok": true
+        },
+        {
+          "claim": "많은 새가 등은 얼룩, 옆구리·아랫면에 강한 색",
+          "source": "일반화 근거 확인 불가",
+          "ok": false
+        }
+      ]
+    },
+    {
+      "article_id": "1eb76748-ab4b-455f-9813-08a61d7c09d5",
+      "content_hash": "aaf17544a479ca5216b35e545011b188ddf478767cf278e49f9209a73b32d5df",
+      "gate": "O6",
+      "verdict": "FAIL",
+      "reason": "'To leave a fawn behind'(fawn=새끼 사슴을 '자손' 뜻으로 오용), 'drab white in the snow', 'until it chooses to open', 'A speckled fawn keeps its camouflage' 등 교체 낱말로 의미가 어긋남 — 고쳐 쓰기 필요"
+    },
+    {
+      "article_id": "1ebd4ab4-81c1-48d4-8f09-5c7ced4c1b9e",
+      "content_hash": "7f5a1801f2037b606a3b5277f672410b61822597685babff8e53ed34d1039e7f",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "풍매→충매 전환 주장 대체로 확인",
+      "evidence": [
+        {
+          "claim": "꽃 이전 식물(겉씨식물)은 바람으로 꽃가루를 날림",
+          "source": "Raven Biology of Plants — gymnosperm wind pollination",
+          "ok": true
+        },
+        {
+          "claim": "풍매는 꽃가루 대량 생산·동종 밀집 필요",
+          "source": "Ackerly (2000); Friedman & Barrett (2009) wind pollination",
+          "ok": true
+        },
+        {
+          "claim": "꿀 보상으로 곤충 수분, 꽃 색·모양이 신호",
+          "source": "Raven Biology of Plants — angiosperm pollination",
+          "ok": true
+        },
+        {
+          "claim": "많은 나무·풀은 여전히 풍매",
+          "source": "Friedman & Barrett (2009)",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "1ebd4ab4-81c1-48d4-8f09-5c7ced4c1b9e",
+      "content_hash": "7f5a1801f2037b606a3b5277f672410b61822597685babff8e53ed34d1039e7f",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "(경고) 'Before flowers, plants sent their flower dust'는 꽃 이전에 '꽃가루(flower dust)'라는 모순 표현. 제목 'A Seed Learns to Travel'이 본문(꽃가루 이동)과 맞지 않음. 문법 오류는 아님"
+    },
+    {
+      "article_id": "21bef3c5-7711-41e4-9e75-61a5cf874957",
+      "content_hash": "0ecf3ef3656a1462094397a6eeabffac6c833f6a02384281f79035b75cb59a13",
+      "gate": "O2",
+      "verdict": "NA",
+      "reason": "가상 행사 안내문 — 검증할 사실 주장 없음"
+    },
+    {
+      "article_id": "21bef3c5-7711-41e4-9e75-61a5cf874957",
+      "content_hash": "0ecf3ef3656a1462094397a6eeabffac6c833f6a02384281f79035b75cb59a13",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류 없음. 'enroll through'는 'register'가 더 자연스러우나 사소"
+    },
+    {
+      "article_id": "25d2ee2f-7bf7-4c19-9fc4-4c8844a28c81",
+      "content_hash": "97b9440387a2a0ae98a62ea639bab76e5b6fac4a6406b091ec66663994a604f1",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "(경고) 옥상 물탱크·중력 급수 원리는 사실이나 '모든 수도꼭지가 아래·위에서 거의 같게 동작'은 부정확(높이에 따라 수압이 달라 고층은 구역 분할·감압 밸브 사용)",
+      "evidence": [
+        {
+          "claim": "펌프로 물을 옥상 탱크에 올리고 중력으로 공급",
+          "source": "Building water supply — gravity tank systems (e.g. ASPE Plumbing Engineering Design Handbook)",
+          "ok": true
+        },
+        {
+          "claim": "탱크 하중으로 구조 보강 필요",
+          "source": "Structural design for rooftop tanks — standard practice",
+          "ok": true
+        },
+        {
+          "claim": "모든 층 수도꼭지가 거의 같은 수압",
+          "source": "정수압은 높이차에 비례 — 부정확",
+          "ok": false
+        }
+      ]
+    },
+    {
+      "article_id": "25d2ee2f-7bf7-4c19-9fc4-4c8844a28c81",
+      "content_hash": "97b9440387a2a0ae98a62ea639bab76e5b6fac4a6406b091ec66663994a604f1",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류 없음. 'conduit','nozzle' 어휘는 다소 딱딱하나 이해에 지장 없음"
+    },
+    {
+      "article_id": "2970a7a0-c915-41fb-bd4e-737c679eb44e",
+      "content_hash": "b8641bc6c6213dc462412526035c7286931428bfec851ff7ba883f610229e46c",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사막 정의·남극 주장 확인",
+      "evidence": [
+        {
+          "claim": "사막은 기온이 아니라 강수량(및 증발)으로 정의",
+          "source": "USGS 'What is a desert?'; Köppen BW 분류",
+          "ok": true
+        },
+        {
+          "claim": "가장 큰/건조한 사막은 남극",
+          "source": "NASA Earth Observatory; Britannica 'Antarctic Desert'",
+          "ok": true
+        },
+        {
+          "claim": "일부 계곡(맥머도 드라이밸리)은 오랜 기간 거의 강수 없음",
+          "source": "NASA — McMurdo Dry Valleys",
+          "ok": true
+        },
+        {
+          "claim": "적은 눈은 바람에 날리거나 승화",
+          "source": "Britannica — Antarctic sublimation",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "2970a7a0-c915-41fb-bd4e-737c679eb44e",
+      "content_hash": "b8641bc6c6213dc462412526035c7286931428bfec851ff7ba883f610229e46c",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류 없음. 'some valleys have stayed nearly empty for ages'는 다소 모호하나 사소함"
+    },
+    {
+      "article_id": "2c30f965-4a5d-49e5-af38-e3e8793496f6",
+      "content_hash": "924e82120b80f18bb024bcc651f11dd44a3bfa2bcc3cbdd1c1f200619c4a9649",
+      "gate": "O2",
+      "verdict": "NA",
+      "reason": "1인칭 회상 이야기글 — 검증할 사실 주장 없음"
+    },
+    {
+      "article_id": "2c30f965-4a5d-49e5-af38-e3e8793496f6",
+      "content_hash": "924e82120b80f18bb024bcc651f11dd44a3bfa2bcc3cbdd1c1f200619c4a9649",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류 없음. 'the drought forgot nothing', 'wide enough to hide my whole hand'는 문학적 표현으로 허용(사소)"
+    }
+  ]
+}
