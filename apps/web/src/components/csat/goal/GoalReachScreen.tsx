@@ -45,6 +45,7 @@ import { GoalAreaV2, GoalInputPartV2, GoalRecordScrollV2, GoalWorkspaceBodyV2, G
 import { GoalFormDialogV2 } from './v2/GoalFormDialogV2'
 import { OPEN_SHEET_EVENT, openSheetInput } from './v2/sheetEntry'
 import { FirstEntryV2, recallFirstGrade } from './v2/FirstEntryV2'
+import { FIRST_GOAL_NOTICE, FIRST_GOAL_SAVED, firstGoalBody } from './v2/firstGoal'
 import { GuideLecturePlayer } from '../lecture/GuideLecturePlayer'
 import { lectureL2 } from '@/lib/csat/lecture/guide-scripts'
 import journey from './v2/goal-journey.module.css'
@@ -352,13 +353,30 @@ export function GoalReachScreen(props: Props) {
     window.requestAnimationFrame(() => openSheetInput())
   }, [screenV2])
   /** 처음 화면의 「응답지 넣기」 — 고른 시험이 지금 기준과 다를 때만 기준을 저장한다(목표 등급은 입력 창 뒤의 목표 칸에서 정한다) */
-  const startFirst = (b: Basis | null) => {
+  // 처음 화면에서 목표를 저장했으면 다시 연 뒤 한 줄로 알린다
+  useEffect(() => {
+    if (!screenV2) return
+    try { if (sessionStorage.getItem(FIRST_GOAL_SAVED) !== '1') return; sessionStorage.removeItem(FIRST_GOAL_SAVED) } catch { return }
+    setNotice(FIRST_GOAL_NOTICE)
+  }, [screenV2])
+  /** 처음 화면의 「응답지 넣기」 — 고른 시험이 지금 기준과 다를 때 기준을 저장하고, 고3 · 수능 기준에 등급을 골랐으면 목표(등급 · 다음 수능일)도 저장한다.
+   *  주간 시간은 서버 기본값. 고1 · 고2 기준 · 등급 안 고름 · 목록 밖의 해 · 이미 목표가 있음 · 미리보기 → 목표는 저장하지 않는다 */
+  const startFirst = (b: Basis | null, grade: Grade | null = null) => {
     const want = b ?? props.basis.current ?? props.basis.suggested ?? 'kice3'
     if (previewFirst) { if (props.basis.current !== null) openSheetInput(); return }
-    if (props.basis.current !== null && props.basis.chosen && want === props.basis.current) { openSheetInput(); return }
+    const goalBody = props.goal?.targetGrade == null ? firstGoalBody(want, grade, view.asOf) : null
+    const basisSame = props.basis.current !== null && props.basis.chosen && want === props.basis.current
+    if (basisSame && !goalBody) { openSheetInput(); return }
     void run(async () => {
-      await post({ action: 'basis', clientKey: uuid(), basis: want, ...(props.basis.suggested ? { suggested: props.basis.suggested } : {}) })
-      track({ name: 'csat_goal_basis_chosen', props: { basis: want, first: !props.basis.chosen, from_suggestion: false } })
+      if (!basisSame) {
+        await post({ action: 'basis', clientKey: uuid(), basis: want, ...(props.basis.suggested ? { suggested: props.basis.suggested } : {}) })
+        track({ name: 'csat_goal_basis_chosen', props: { basis: want, first: !props.basis.chosen, from_suggestion: false } })
+      }
+      if (goalBody) {
+        await post({ ...goalBody, expectedGoalVersion: props.goal?.versionId ?? null, clientKey: uuid() }, '/api/csat/diagnosis/map/goal', 'PUT')
+        track({ name: 'csat_map_goal_set', props: { goal: goalBody.target } })
+        try { sessionStorage.setItem(FIRST_GOAL_SAVED, '1') } catch { /* 알림 한 줄만 못 보일 뿐 */ }
+      }
       try { sessionStorage.setItem(FIRST_OPEN_SHEET, '1') } catch { /* 못 쓰면 다시 연 뒤 입력 창을 직접 연다 */ }
       reload('basis-h')
     })
