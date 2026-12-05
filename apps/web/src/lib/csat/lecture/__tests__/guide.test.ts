@@ -4,7 +4,7 @@
 import { describe, expect, it } from 'vitest'
 
 import { koSentences } from '../speakable'
-import { guideTargetKeys, lectureL1, lectureL2, lectureL3, lectureL4, type L3Values } from '../guide-scripts'
+import { guideTargetKeys, lectureL1, lectureL2, lectureL3, lectureL4, lectureL7, type L3Values } from '../guide-scripts'
 import { isValidTarget } from '../targets'
 import { GUIDE_BOUNDARY, GUIDE_WORDS, validateGuideLecture } from '../validate'
 import type { GuideLecture } from '../types'
@@ -105,6 +105,14 @@ describe('L4 — 풀었는데 왜 그대로인가', () => {
   })
   it('확인 줄이 없으면(자리를 못 찾음) 거부', () => {
     expect(validateGuideLecture(lectureL4(null), P.filter((k) => k !== 'goal:cell-checks')).ok).toBe(false)
+  })
+})
+
+describe('L7 — 다 채웠는데 왜 아직인가', () => {
+  it('연속 두 번 · 연속 조건 없음 모두 통과 · 모두 목적지 줄', () => {
+    for (const r of ['two_in_row', null] as const) expect(validateGuideLecture(lectureL7(r), ['goal:dest']).issues).toEqual([])
+    expect(lectureL7(null).cues[2].segments[0].text).toBe('둘 다 돼야 네 거야.')
+    expect(validateGuideLecture(lectureL7(null), []).ok).toBe(false)
   })
 })
 

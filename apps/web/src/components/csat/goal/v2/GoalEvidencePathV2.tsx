@@ -13,7 +13,8 @@ import { goalEvidenceOf, type EvidenceSheet } from '@/lib/csat/map/v5/goal-evide
 import { GoalEvidenceGraph } from './GoalEvidenceGraph'
 import { GUIDE_CUE_EVENT, GuideSceneV2, l3Of } from './GuideSceneV2'
 import { GuideLecturePlayer } from '../../lecture/GuideLecturePlayer'
-import { lectureL3 } from '@/lib/csat/lecture/guide-scripts'
+import { lectureL3, lectureL7 } from '@/lib/csat/lecture/guide-scripts'
+import { openSheetInput } from './sheetEntry'
 import { GoalFlow } from '../flow/GoalFlow'
 import { useNavV3 } from '../../nav/CsatNav'
 import { goalFlowDataOf } from '../flow/flow-data'
@@ -46,13 +47,15 @@ export function GoalEvidencePathV2({view,goal,bank,sheets=[],onBook}:{view:GoalR
   if(ready&&m.matches){
     const step=todayStepOf(view,bank?.week??null,m.road.firstCell,(c)=>{const pc=parseCell(c as CellId);return pc?taskOf(pc.task).name:c})
     // 길 강의 L3 — 다음 한 걸음 옆 글자 단추(새 화면 · 메뉴 v3 의 길 그림일 때만). 값이 강의를 틀리게 만들면 내지 않는다
-    const l3v=navV3?l3Of(view,goal,bank,sheets,m.road.firstCell):null
+    // 길 강의 L7 — 자리는 다 채웠고 시험 등급(연속 조건)이 아직일 때 목적지 줄에. 이때는 L3 를 내지 않는다
+    const l7=navV3&&m.road.gate.total>0&&view.reached.cellsMet&&view.reached.scoreMet!==true&&view.reached.scoreRule!=='three_in_row'?lectureL7(view.reached.scoreRule==='two_in_row'?'two_in_row':null):null
+    const l3v=navV3&&!l7?l3Of(view,goal,bank,sheets,m.road.firstCell):null
     const l3=l3v?{lecture:lectureL3(l3v.values),present:l3v.present}:null
     return <section className={s.board} data-testid="goal-evidence-path" data-route={m.route} data-layout="today" aria-labelledby="evidence-path-h">
       {head}
       <div className={s.todayStep} data-testid="today-step" data-key={step.key} data-lecture-target="goal:next"><p>{plainText(step.says)}</p><span className="inline-flex flex-wrap items-center gap-3">{l3&&<GuideLecturePlayer lecture={l3.lecture} present={l3.present} onCue={(c)=>window.dispatchEvent(new CustomEvent(GUIDE_CUE_EVENT,{detail:`${c.target.kind}:${c.target.id}`}))} testid="lecture-l3"/>}<a className={s.primary} href={step.href} data-testid="today-step-go">{step.cta}</a></span></div>
       {flow&&!navV3?<GoalFlow data={flow} evidenceOpen={why} onEvidence={()=>setWhy(v=>!v)} onOpenLesson={flow.book?()=>onBook(flow.cells[flow.first].id as CellId):undefined}/>:<GuideSceneV2 view={view} goal={goal} bank={bank} sheets={sheets} onBook={onBook} onSelect={setSelected}/>}
-      {m.road.gate.total?<p className={s.boundary} data-testid="evidence-destination">{goal?.targetGrade?`${goal.targetGrade}등급 `:''}도달 조건 · <span title="도달을 확인할 때 꼭 보는 자리예요" aria-label="도달을 확인할 때 꼭 보는 자리">◆</span> 자리 <span data-testid="evidence-gate">{m.road.gate.stable}/{m.road.gate.total}</span> · 시험 등급 {view.reached.scoreMet===true?'충족':'아직'}</p>:<p className={s.boundary} data-testid="evidence-gate-none">도달 조건은 목표 등급을 정하면 보여요.</p>}
+      {m.road.gate.total?<p className={s.boundary} data-testid="evidence-destination" data-lecture-target={l7?'goal:dest':undefined}>{goal?.targetGrade?`${goal.targetGrade}등급 `:''}도달 조건 · <span title="도달을 확인할 때 꼭 보는 자리예요" aria-label="도달을 확인할 때 꼭 보는 자리">◆</span> 자리 <span data-testid="evidence-gate">{m.road.gate.stable}/{m.road.gate.total}</span> · 시험 등급 {view.reached.scoreMet===true?'충족':'아직'}{l7&&<> · <button type="button" className="min-h-[44px] underline underline-offset-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)]" onClick={()=>openSheetInput()} data-testid="dest-next-sheet">다음 시험 결과 넣기</button> <GuideLecturePlayer lecture={l7} present={['goal:dest']} testid="lecture-l7"/></>}</p>:<p className={s.boundary} data-testid="evidence-gate-none">도달 조건은 목표 등급을 정하면 보여요.</p>}
     </section>
   }
   return <section className={s.board} data-testid="goal-evidence-path" data-route={m.route} aria-labelledby="evidence-path-h">
