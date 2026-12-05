@@ -15,7 +15,11 @@ import { track } from '@/lib/analytics/client'
 import { GuideScene, hitBoxes, sceneLayout } from '../scene'
 import { guideSceneDataOf, sceneRowsOf, SCENE_ROWS } from '../scene/scene-data'
 import type { GuideSceneData, SceneCell } from '../scene/types'
+import { textWidth } from '../scene/layout'
+import { openSheetInput } from './sheetEntry'
 import s from './guide-scene.module.css'
+
+const textWidthOf = (t: string) => textWidth(t, 13)
 
 const EASE = [0.22, 1, 0.36, 1] as const
 /** 이동 거리가 긴 장면 전환만 300~400ms. 되돌림은 짧게. */
@@ -124,6 +128,9 @@ export function GuideSceneV2({ view, goal, bank, sheets, onBook, onSelect }: {
   const groupOf = (from: number, to: number) => (to > from ? { x: layout.road[from].x, end: layout.road[to - 1].x + layout.road[to - 1].w } : null)
   const stableSpan = groupOf(0, stableN)
   const missingSpan = groupOf(stableN, data.road.length)
+  // 「남은 자리 N」은 길에서 줄로 내려오는 끈들의 오른쪽에 둔다 — 끈이 글자 위로 지나가지 않게(검수 묶음2 ②)
+  const strings = rows.map((c) => layout.road[layout.roadIndex[c.id]]).filter(Boolean).map((r) => r.x + r.w / 2)
+  const missingX = missingSpan ? Math.min(Math.max(missingSpan.x, ...strings.map((x) => x + 8)), Math.max(missingSpan.x, width - 90)) : 0
   const stable = goalEvidenceOf(view, goal, bank, sheets).stable
   const label = !sel ? `목표까지 남은 자리 ${data.missing.length}개: ${data.missing.map((c) => `${c.name} ${c.correct}/${c.n}`).join(', ')}`
     : shownStage === 1 ? `${sel.name} 회차별 정답 ${sel.sheets.map((x) => `${x.label} ${x.marks.filter(Boolean).length}/${x.marks.length}`).join(', ')}`
@@ -153,7 +160,7 @@ export function GuideSceneV2({ view, goal, bank, sheets, onBook, onSelect }: {
             onClick={() => setStableOpen((v) => !v)} data-testid="scene-stable-toggle">채운 자리 {stable.length}</button>
         )}
         {missingSpan && (
-          <span className={s.groupText} style={{ left: missingSpan.x, top: roadBottom }} data-testid="scene-missing-label">남은 자리 {data.missing.length}</span>
+          <span className={s.groupText} style={{ left: missingX, top: roadBottom }} data-testid="scene-missing-label">남은 자리 {data.missing.length}</span>
         )}
         {/* ② 까닭 — 열린 자리의 줄 안(① 응답이 있던 자리)에 놓는다. 길은 움직이지 않는다(검수 묶음3 ④) */}
         {sel && shownStep === 2 && layout.frame && (
@@ -185,6 +192,19 @@ export function GuideSceneV2({ view, goal, bank, sheets, onBook, onSelect }: {
               onClick={() => choose(h.id)}>
               {rank < SCENE_ROWS && !isOpen && <span className={s.rank} aria-hidden="true" data-testid="scene-rank">{rank + 1}</span>}
               <span className={s.sr}>{rank < SCENE_ROWS ? `${rank + 1}번째 · ` : ''}{c.name}{c.gate ? ' · 도달을 확인할 때 꼭 보는 자리' : ''} {c.correct}/{c.n}{trailSays(c)}{isOpen ? ' 접기' : ' 응답 보기'}</span>
+            </button>
+          )
+        })}
+        {/* 확인 줄 끝의 점선 빈 네모 = 다음 시험 결과를 넣는 입구(검수 묶음2 ③) — 새 단추가 아니라 그 네모 자체 */}
+        {Object.entries(layout.trails).map(([id, t]) => {
+          if (t.pending.length === 0) return null
+          const first = t.pending[0], lastBox = t.pending[t.pending.length - 1]
+          const end = t.label ? t.label.x + textWidthOf(t.label.text) : lastBox.x + lastBox.w
+          const h = 44, y = first.y + first.h / 2 - h / 2
+          return (
+            <button key={`next-${id}`} type="button" className={s.pendingHit} style={{ left: first.x - 4, top: y, width: Math.max(44, end - first.x + 8), height: h }}
+              onClick={() => openSheetInput()} data-testid="scene-next-sheet">
+              <span className={s.sr}>{rows.find((c) => c.id === id)?.name} · 다음 시험 결과 넣기</span>
             </button>
           )
         })}

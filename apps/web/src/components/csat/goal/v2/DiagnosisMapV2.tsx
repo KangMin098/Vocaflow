@@ -19,7 +19,7 @@ import { noBookNext } from './noBook'
 
 export type MapTone = 'weak' | 'collecting' | 'stable' | 'none'
 export const TONE: Record<MapTone, { label: string; mark: string; color: string }> = {
-  weak: { label: '약함', mark: '▲', color: '#9C3A30' },
+  weak: { label: '아직 못 채운', mark: '▲', color: '#9C3A30' },
   collecting: { label: plain('모으는 중'), mark: '◐', color: '#B5803A' },
   stable: { label: '안정', mark: '●', color: '#2E7D5A' },
   none: { label: '자료 없음', mark: '○', color: '#8A8278' },

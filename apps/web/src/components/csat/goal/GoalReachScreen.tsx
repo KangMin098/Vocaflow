@@ -43,6 +43,7 @@ import { CheckNoteV2, RoadStripV2 } from './v2/RoadStripV2'
 import { GoalBookDialogV2 } from './v2/GoalBookDialogV2'
 import { GoalAreaV2, GoalInputPartV2, GoalRecordScrollV2, GoalWorkspaceBodyV2, GoalWorkspaceContext, GoalWorkspaceNavV2, tabForAnchor, type GoalTab } from './v2/GoalWorkspaceV2'
 import { GoalFormDialogV2 } from './v2/GoalFormDialogV2'
+import { OPEN_SHEET_EVENT } from './v2/sheetEntry'
 import journey from './v2/goal-journey.module.css'
 import { noBookNext, noExactBook } from './v2/noBook'
 import { InsertTrainingV2 } from './v2/InsertTrainingV2'
@@ -233,8 +234,23 @@ export function GoalReachScreen(props: Props) {
     if (!props.initial.map.cells[ctx.goalCell]) { setNotice('돌아온 자리를 지금 기준에서 찾지 못했어요. 현재 지도를 확인해 주세요.'); return }
     setActiveTab('map'); setRestoredCell(ctx.goalCell); setBookCell(ctx.goalCell); setBookPick(ctx.goalBook)
   }, [screenV2, props.initial.map.cells])
-  const reload = useCallback((to?: string) => { const at = screenV2 && (to === 'rec-h' || to === 'goal-h' || to === 'basis-h') ? 'goal-hero' : to; if (at) rememberFocus(at); window.location.reload() }, [screenV2])
-  useEffect(() => { restoreFocus() }, [])
+  const reload = useCallback((to?: string) => {
+    const at = screenV2 && (to === 'rec-h' || to === 'goal-h' || to === 'basis-h') ? 'goal-hero' : to
+    if (at) rememberFocus(at)
+    // 저장 장면의 「이 자리 보기」 — 길 탭 주소로 다시 연다(?tab=inputs 에 길이 그려지지 않게 · 검수 묶음2 ④)
+    if (screenV2 && to === 'evidence-path-h') {
+      const url = new URL(window.location.href)
+      const hadTab = url.searchParams.has('tab')
+      url.searchParams.delete('tab'); url.hash = ''
+      if (hadTab) { window.location.replace(url.href); return }
+      if (window.location.hash) window.history.replaceState(window.history.state, '', url.href)
+    }
+    window.location.reload()
+  }, [screenV2])
+  useEffect(() => {
+    // 길 머리로 돌아오면 가리킨 자리 줄(「1」 표시)이 화면 안에 오게
+    if (restoreFocus() === 'evidence-path-h') requestAnimationFrame(() => document.querySelector('[data-testid="scene-rank"]')?.closest('button')?.scrollIntoView({ block: 'nearest' }))
+  }, [])
   useEffect(() => {
     if (!screenV2) return
     const reveal = () => {
@@ -613,7 +629,13 @@ function Records({ view, sessions, scoreRecords, exams, busy, run, reload, error
   const [sceneState, setSceneState] = useState<'off' | 'on' | 'saved'>('off')
   const savedRef = useRef(false)
   // 저장된 뒤 창을 닫으면(장면 중 · 끝) 지도를 다시 읽는다 — 「이 자리 보기」와 같은 끝 화면
-  const closeInput = useCallback(() => { setMode('none'); setSceneState('off'); if (savedRef.current) { savedRef.current = false; reload('evidence-path-h') } }, [reload])
+  // 길의 빈 네모에서 열었으면 저장하지 않고 닫을 때 길 탭으로 돌아간다
+  const fromRoad = useRef(false)
+  const closeInput = useCallback(() => {
+    setMode('none'); setSceneState('off')
+    const back = fromRoad.current; fromRoad.current = false
+    if (savedRef.current) { savedRef.current = false; reload('evidence-path-h') } else if (back && workspaceEnabled) selectWorkspace('today')
+  }, [reload, workspaceEnabled, selectWorkspace])
   const sceneLink = useMemo<SheetSceneLink | undefined>(() => (v2 && sceneCtx ? {
     before: sceneDataOrNull(view, sceneCtx.goal, sceneCtx.bank, sceneCtx.sheets),
     afterOf: (json) => { const sheets = Array.isArray(json.sheets) ? (json.sheets as EvidenceSheet[]) : []; return { after: sceneDataOrNull(json.view as GoalReachView, sceneCtx.goal, (json.bank ?? null) as BankView | null, sheets), sheets } },
@@ -627,6 +649,13 @@ function Records({ view, sessions, scoreRecords, exams, busy, run, reload, error
   }, [reload, v2])
   // 넣던 응답지가 이 탭에 남아 있으면(새로 고침) 응답지 칸을 연 채로 시작한다 — 첫 그림 뒤에 본다(서버가 그린 것과 어긋나지 않게)
   useEffect(() => { try { if (readSheetDraft(window.sessionStorage.getItem(SHEET_DRAFT_KEY), view.basis)) { setMode('sheet'); if (workspaceEnabled) selectWorkspace('inputs') } } catch { /* 저장소를 못 쓰는 브라우저 — 되살리지 않을 뿐이다 */ } }, [view.basis, workspaceEnabled, selectWorkspace])
+  // 길의 「다음 시험」 빈 네모를 누르면 이 창이 열린다(새 화면만 · 검수 묶음2 ③)
+  useEffect(() => {
+    if (!v2) return
+    const open = () => { if (workspaceEnabled) { fromRoad.current = true; selectWorkspace('inputs') } setMode('sheet') }
+    window.addEventListener(OPEN_SHEET_EVENT, open)
+    return () => window.removeEventListener(OPEN_SHEET_EVENT, open)
+  }, [v2, workspaceEnabled, selectWorkspace])
   const examLabel = useMemo(() => new Map(exams.map((e) => [e.id, e.label])), [exams])
   const rows = [...sessions.map((s) => ({ key: s.id, takenAt: s.takenAt, enteredAt: s.enteredAt, label: examLabel.get(s.examId) ?? s.examId, kind: 'sheet' as const, s, r: null as ScoreRecordView | null })), ...scoreRecords.map((r) => ({ key: r.id, takenAt: r.takenAt, enteredAt: r.enteredAt, label: r.examLabel, kind: 'score' as const, s: null as SessionView | null, r }))].sort((a, b) => Date.parse(a.takenAt) - Date.parse(b.takenAt))
   const lastSheet = [...sessions].sort((a, b) => Date.parse(b.takenAt) - Date.parse(a.takenAt))[0]

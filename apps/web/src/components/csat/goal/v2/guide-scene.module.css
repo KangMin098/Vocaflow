@@ -39,7 +39,10 @@
 .groupLabel,.groupText{position:absolute;min-height:44px;display:flex;align-items:flex-start;padding:4px 0 0;font-size:.82rem;font-weight:700;color:var(--ink);background:none;border:0;white-space:nowrap}
 .groupLabel{cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .groupLabel:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
-.groupText{pointer-events:none;color:var(--soft)}
+.pendingHit{position:absolute;background:transparent;border:0;border-radius:6px;cursor:pointer;z-index:2}
+.pendingHit:hover{background:rgba(21,20,18,.05)}
+.pendingHit:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.groupText{pointer-events:none;color:var(--soft);background:#fff;padding:4px 4px 0;align-self:flex-start;min-height:0;z-index:1}
 /* ② 까닭 — 열린 줄 안. 응답 표시 위를 덮는다 */
 .reasonBox{position:absolute;left:0;right:0;background:#fff;overflow:auto;padding:0 4px}
 .reasonBox .bars{margin:0;gap:3px;font-size:.8rem}

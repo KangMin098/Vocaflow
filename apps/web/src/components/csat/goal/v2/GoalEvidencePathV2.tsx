@@ -17,6 +17,7 @@ import { useNavV3 } from '../../nav/CsatNav'
 import { goalFlowDataOf } from '../flow/flow-data'
 import { GoalHeroV2 } from './GoalHeroV2'
 import { nextStepOf, todayStepOf } from '@/lib/csat/map/v5/next-step'
+import { plainText } from '@/lib/csat/map/v5/plain-words'
 import s from './goal-evidence.module.css'
 
 const BASIS_SHORT = { kice3: '고3·수능', g2: '고2 학력평가', g1: '고1 학력평가' } as Record<string, string>
@@ -44,7 +45,7 @@ export function GoalEvidencePathV2({view,goal,bank,sheets=[],onBook}:{view:GoalR
     const step=todayStepOf(view,bank?.week??null,m.road.firstCell,(c)=>{const pc=parseCell(c as CellId);return pc?taskOf(pc.task).name:c})
     return <section className={s.board} data-testid="goal-evidence-path" data-route={m.route} data-layout="today" aria-labelledby="evidence-path-h">
       {head}
-      <div className={s.todayStep} data-testid="today-step" data-key={step.key}><p>{step.says}</p><a className={s.primary} href={step.href} data-testid="today-step-go">{step.cta}</a></div>
+      <div className={s.todayStep} data-testid="today-step" data-key={step.key}><p>{plainText(step.says)}</p><a className={s.primary} href={step.href} data-testid="today-step-go">{step.cta}</a></div>
       {flow&&!navV3?<GoalFlow data={flow} evidenceOpen={why} onEvidence={()=>setWhy(v=>!v)} onOpenLesson={flow.book?()=>onBook(flow.cells[flow.first].id as CellId):undefined}/>:<GuideSceneV2 view={view} goal={goal} bank={bank} sheets={sheets} onBook={onBook} onSelect={setSelected}/>}
       {m.road.gate.total?<p className={s.boundary} data-testid="evidence-destination">{goal?.targetGrade?`${goal.targetGrade}등급 `:''}도달 조건 · <span title="도달을 확인할 때 꼭 보는 자리예요" aria-label="도달을 확인할 때 꼭 보는 자리">◆</span> 자리 <span data-testid="evidence-gate">{m.road.gate.stable}/{m.road.gate.total}</span> · 시험 등급 {view.reached.scoreMet===true?'충족':'아직'}</p>:<p className={s.boundary} data-testid="evidence-gate-none">도달 조건은 목표 등급을 정하면 보여요.</p>}
     </section>
