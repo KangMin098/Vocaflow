@@ -46,6 +46,7 @@ import { loadHubBand } from '@/components/hub-band/load'
 import { fetchCsatTodayHead } from '@/lib/learner/csat-today-query'
 import { fetchHubPortal } from '@/lib/learner/hub-portal-query'
 import { causeLine, csatTodayLine } from '@/lib/learner/today-blocks'
+import { hubSections } from '@/lib/learner/hub-sections'
 import { buildWayfinder } from '@/lib/learner/wayfinder'
 import { fetchWayfinder } from '@/lib/learner/wayfinder-query'
 
@@ -67,7 +68,8 @@ export default async function HubPage() {
   const [portal, wayfinder, csatHead] = await Promise.all([fetchHubPortal(), fetchWayfinder(), fetchCsatTodayHead()])
   const model = wayfinder ? buildWayfinder({ ...wayfinder, pathname: '/hub' }) : null
   const primary = model ? { label: model.now.cta, href: model.now.href } : { label: '5분 진단 시작', href: '/diagnostic' }
-  const newest = portal.newBooks[0]
+  const sections = hubSections(band.userId)
+  const newest = sections.newestPromo ? portal.newBooks[0] : undefined
 
   return (
     <Screen width="full" background="bg" padX="none">
@@ -127,6 +129,8 @@ export default async function HubPage() {
           <ProductFrame model={model} books={portal.newBooks} facts={portal.facts} />
         </div>
 
+        {/* 아래 띠는 방문자용 홍보다 — 로그인 학습자에게는 그리지 않는다(act6 #14 · hub-sections.ts). */}
+        {sections.marketing && (<>
         {/* ── 플랫폼 색 탭 (참조 HomeUseCasesSection) ── */}
         <section aria-label="플랫폼">
           <SectionHead
@@ -166,6 +170,7 @@ export default async function HubPage() {
         <section aria-label="시작하기">
           <FinalCta primary={primary} />
         </section>
+        </>)}
       </div>
     </Screen>
   )

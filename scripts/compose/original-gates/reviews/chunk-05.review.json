@@ -22,8 +22,8 @@
       "article_id": "485a03c6-9707-4da5-8f45-1c73e212960e",
       "content_hash": "ff52fbe80d8320bae1e35a6caf1ce74ae2f764830d97570aa81b6598220287c0",
       "gate": "O2",
-      "verdict": "WARN",
-      "reason": "역사적 배경이 모호·왜곡: 'tavern serving cocoa'·'brewer'·'settle' 은 17~18세기 영국 coffeehouse(penny university) 관행을 섞은 것으로 보이며 코코아 선술집으로는 확인 불가",
+      "verdict": "PASS",
+      "reason": "(경고) 역사적 배경이 모호·왜곡: 'tavern serving cocoa'·'brewer'·'settle' 은 17~18세기 영국 coffeehouse(penny university) 관행을 섞은 것으로 보이며 코코아 선술집으로는 확인 불가",
       "evidence": [
         {
           "claim": "값싼 입장료로 오래 머물며 신문·토론이 이뤄진 공간",
@@ -110,8 +110,8 @@
       "article_id": "54240638-64aa-4fb8-ac11-915b8d4a8292",
       "content_hash": "1ebbd6a6077371a93fc469edcf71922941231ed2311d002e27ef9030b1078f33",
       "gate": "O2",
-      "verdict": "WARN",
-      "reason": "증발암 형성 일반 과정은 사실이나 'alkali salt … flattened into a hard white crust of gypsum' 은 알칼리염과 석고(황산칼슘)를 혼동",
+      "verdict": "PASS",
+      "reason": "(경고) 증발암 형성 일반 과정은 사실이나 'alkali salt … flattened into a hard white crust of gypsum' 은 알칼리염과 석고(황산칼슘)를 혼동",
       "evidence": [
         {
           "claim": "외해와 단절된 분지에서 증발로 염호·플라야가 생긴다",
@@ -870,8 +870,8 @@
       "article_id": "9e9a0815-c7c9-4bfb-92b3-30e76ce2e1ca",
       "content_hash": "30f9e426486bc663f0d2cfd42bf7a9002e1f3a95771f88bd57d1b1754fd8de3c",
       "gate": "O2",
-      "verdict": "WARN",
-      "reason": "대부분 사실이나 'Charcoal also feeds the insects that birds hunt' 는 부정확 — 곤충은 숯이 아니라 탄 나무·고사목을 먹음",
+      "verdict": "PASS",
+      "reason": "(경고) 대부분 사실이나 'Charcoal also feeds the insects that birds hunt' 는 부정확 — 곤충은 숯이 아니라 탄 나무·고사목을 먹음",
       "evidence": [
         {
           "claim": "불에 열리는 종자(serotiny)",

@@ -153,7 +153,7 @@ export function LadderMap({
         {!perRungDraft && anyDraft && (
           <p className="mt-1 break-keep font-body text-[12px] text-[var(--t2)]">
             V0~V5 기준선은 거꾸로 셈한 잠정값입니다 —{' '}
-            <Link href="/standards" className="underline underline-offset-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)]">
+            <Link href="/standards" className="inline-flex min-h-[44px] items-center underline underline-offset-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)]">
               기준과 실측
             </Link>
           </p>

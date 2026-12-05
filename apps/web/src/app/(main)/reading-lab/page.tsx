@@ -7,6 +7,7 @@ import type { Metadata } from 'next'
 
 import { CourseComing } from '@/components/learner/CourseComing'
 import { ReadingLabBoard } from '@/components/reading-lab/ReadingLabBoard'
+import { readingLabSourceLine } from '@/lib/reading-lab/label'
 import { loadReadingLab } from '@/lib/reading-lab/load'
 
 export const metadata: Metadata = { title: '구문독해' }
@@ -19,7 +20,7 @@ export default async function Page() {
     <div className="mx-auto w-full max-w-3xl px-4 py-8 sm:py-12">
       <h1 className="text-2xl font-semibold text-[var(--t1)] break-keep">한 문장, 끊어 읽기</h1>
       <p className="mt-2 mb-6 text-sm text-[var(--t2)] break-keep">
-        V{data.rung}{data.diagnosed ? '(내 칸)' : ''}에서 읽히는 발행 글 {data.articleCount}편에서 가져온 문장
+        {readingLabSourceLine(data.rung, data.diagnosed, data.articleCount)}
       </p>
       <ReadingLabBoard
         sentences={data.sentences.map((s) => ({ text: s.text, articleTitle: s.articleTitle, readableFrom: s.readableFrom }))}

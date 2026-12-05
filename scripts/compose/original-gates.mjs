@@ -47,7 +47,7 @@ const db = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.SUPABA
   auth: { persistSession: false },
 })
 
-const COLS = 'id,title,source,status,license,content,content_hash,composed_spec,compose_batch_id,adapted_from_id,age_band,readable_from_v'
+const COLS = 'id,title,source,status,license,content,content_hash,composed_spec,compose_batch_id,adapted_from_id,age_band,readable_from_v,retargeted_v_level'
 
 if (lowRung) {
   const { data, error } = await db.from('library_articles').select('id')

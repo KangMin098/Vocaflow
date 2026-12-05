@@ -236,6 +236,9 @@ body:has(.books-reference-page) [data-shelf-wide] { background: #fff; }
   .book-spotlight__arrows { gap: 2px; }
   .book-spotlight__pagination { left: calc(50% - 22px); }
   .book-shelf-rail__item { width: 200px; }
+  /* 화살표는 선반 밖(±40px)에 걸린다 — 375px 에서 문서가 24px 가로로 넘쳤다(act6 #10).
+     좁은 화면은 손가락으로 밀어 넘기므로 화살표를 숨긴다. */
+  .book-shelf-rail__arrow { display: none; }
   .books-reference-page .book-shelf-rail h2 { font-size: 20px; }
   .books-reference-page .books-reference__catalogue-layout { display: flex; flex-direction: column; }
   .books-reference__catalogue-layout > div > [role="list"] { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 12px; }

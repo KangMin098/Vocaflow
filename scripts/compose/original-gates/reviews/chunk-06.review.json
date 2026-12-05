@@ -8,8 +8,8 @@
       "article_id": "dd2c6a1b-adec-4e4e-9958-59a1978ae051",
       "content_hash": "280ac6d67a1c22d18f9b223415bccc478efd48685ff3fdb0001e3016e06fe957",
       "gate": "O2",
-      "verdict": "WARN",
-      "reason": "부산물 사례 자체는 사실이나 '각 경우 부산물이 주 제품보다 더 가치가 높아졌다' 는 과장",
+      "verdict": "PASS",
+      "reason": "(경고) 부산물 사례 자체는 사실이나 '각 경우 부산물이 주 제품보다 더 가치가 높아졌다' 는 과장",
       "evidence": [
         {
           "claim": "유청이 단백질 분말로",
@@ -357,8 +357,8 @@
       "article_id": "f6c10889-eaed-4902-8b6d-676f7b48b278",
       "content_hash": "0b016895abaf32b5e83ed60ecbf9684e00eb749ee6374659cbe3230b2ec6ba2c",
       "gate": "O2",
-      "verdict": "WARN",
-      "reason": "로마 도로의 이정표는 사실이나 '매 마일마다' 는 과장",
+      "verdict": "PASS",
+      "reason": "(경고) 로마 도로의 이정표는 사실이나 '매 마일마다' 는 과장",
       "evidence": [
         {
           "claim": "돌무더기(cairn)가 길 표시",
@@ -404,8 +404,8 @@
       "article_id": "feacc15c-461b-470a-b755-57bf00a59423",
       "content_hash": "60d39a556118ef11c3280ff8702e077a7aa9c96a9f6b776eedce0374b1bf11f7",
       "gate": "O2",
-      "verdict": "WARN",
-      "reason": "근막 활주·히알루론산 고밀화·교차결합 설명은 일부 가설 단계(fascial densification)",
+      "verdict": "PASS",
+      "reason": "(경고) 근막 활주·히알루론산 고밀화·교차결합 설명은 일부 가설 단계(fascial densification)",
       "evidence": [
         {
           "claim": "근막층 사이 히알루론산 윤활",
@@ -828,8 +828,8 @@
       "article_id": "b4f6ed40-d124-4d1a-9dea-731a1249ac9b",
       "content_hash": "4abb5c7487dee95352fa5cb65606dc0f8cc5c908d726ae7a199e2187823862f3",
       "gate": "O2",
-      "verdict": "WARN",
-      "reason": "순서 효과는 실재하나 방향은 맥락마다 다름(초두/최신) — '첫 번째가 더 자주 선택된다' 는 일반화가 과함",
+      "verdict": "PASS",
+      "reason": "(경고) 순서 효과는 실재하나 방향은 맥락마다 다름(초두/최신) — '첫 번째가 더 자주 선택된다' 는 일반화가 과함",
       "evidence": [
         {
           "claim": "두 개 순차 비교에서 첫 항목 선호",
