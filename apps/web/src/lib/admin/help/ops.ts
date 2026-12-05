@@ -50,6 +50,11 @@ export const OPS_HELP: HelpRegistry = {
       ],
       fields: [
         {
+          label: '맨 위 12칸 준비 상태 띠',
+          detail:
+            'curriculum_supply() 실측으로 계산한 칸별 준비 상태(열림·부분 열림·준비 중)와 문턱 대비 가장 모자란 칸 3개. 문턱은 curriculum_rungs.readiness_thresholds, 키가 없으면 도서 10·글 30·단어장 5. RPC 를 못 읽으면 「집계 준비 중」이고 0 으로 보이지 않는다. 칸을 누르면 커리큘럼 공급 지도로 간다.',
+        },
+        {
           label: 'KPI 4개가 합산하는 것',
           detail:
             '공개 = 도서+글+CCP 만화+PD 만화의 published. 검수 대기 = 도서/글 ready + PD 만화 review. 실패 = 도서·글·PD·드레인 작업·VCB 큐의 failed 합. 오늘 학습자 = daily_activity 의 KST 오늘 행 수.',
@@ -157,6 +162,16 @@ export const OPS_HELP: HelpRegistry = {
           detail: 'verified=false 뿐 아니라 NULL(검증 여부 미기록)도 함께 잡는다.',
         },
         {
+          label: '시험 출현 열·필터',
+          detail:
+            'dictionary_exam_frequency(기출 지문 토큰을 사전 표제어로 환원한 출현 수)의 학년 합계. 열에는 전체와 학평·모평·수능 구분이 보이고, 「?」는 집계를 못 읽은 것이지 0이 아니다. 필터는 있음·없음·학평·모평·수능 중 하나이며 사전 행을 빈도순으로 훑으며 모으므로, 이 필터를 걸면 상단 words 수가 「N+」(지금까지 찾은 수)로 보일 수 있고 뒤쪽 쪽은 느리다.',
+        },
+        {
+          label: '어린이 적합(kid_safe)·그림·음성 열·필터',
+          detail:
+            'kid_safe 는 예 · 아니오 · 미판정(NULL)이다 — 판정 전 단어는 아니오가 아니라 미판정으로 보인다. 그림은 image_url, 음성은 audio_url · audio_url_uk · audio_url_us 중 하나라도 있으면 「있음」이다. 필터는 주소(kidsafe · picture · audio · exam)에 남아 복사해 넘길 수 있다.',
+        },
+        {
           label: 'sanity 열',
           detail:
             '행마다 자동 정합 검사 결과. critical = meaning_ko 빈칸. warning = v_level NULL · CEFR↔V-Level 충돌(A1/A2인데 V5 이상, C1/C2인데 V4 이하) · freq_rank 1000위 안인데 list_tags 빈칸. info = 재분류 흔적(V?→V?) · cefr_confidence NULL · freq_rank NULL(NGSL 31K 밖).',
@@ -168,6 +183,7 @@ export const OPS_HELP: HelpRegistry = {
         },
       ],
       cautions: [
+        '시험 출현 필터를 읽지 못하면 필터 없이 목록이 보이고 위에 안내 문구가 뜬다 — 필터가 적용된 것으로 착각하지 마라. 필터용 집계는 서버에서 5분간 재사용하므로 기출 재계산 직후에는 옛 값이 보일 수 있다.',
         '읽기 전용이다. 뜻·레벨·검증 플래그를 여기서 고칠 수 없다 — 교정은 VCB·VRL 파이프라인이나 scripts/dict-* 로 한다.',
         '조회가 실패해도 오류 없이 "조건에 맞는 단어 없음" 으로만 보인다. 필터를 다 풀었는데 0건이면 검색 실패를 의심하고 새로고침해라.',
         'POS · Source 드롭다운 후보는 dict_categorical_distributions RPC 로 채운다. 이 RPC 가 실패하면 두 드롭다운이 "(전체)" 하나만 남는데, 역시 조용히 그렇게 된다.',

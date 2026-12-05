@@ -25,6 +25,7 @@ import { requireAdmin } from '@/lib/auth/require-admin'
 import { pagedSelect } from '@/lib/supabase/paged-select'
 
 import { CEFR_ORDER, REGISTERS, coverageKey } from './source-guide'
+import { articleRungSupply, type ArticleRungSupply } from './rung-supply'
 import {
   ALL_ARTICLE_STATUSES,
   emptyStatusCounts,
@@ -366,4 +367,21 @@ export async function listSourceFeedHealth(): Promise<SourceFeedHealth[]> {
       avgScore: h.candidates > 0 ? Math.round((scoreSum / h.candidates) * 100) / 100 : 0,
     }))
     .sort((a, b) => (a.source === b.source ? b.candidates - a.candidates : a.source.localeCompare(b.source)))
+}
+
+/**
+ * 짧은 글 「읽히는 칸」별 ready·published — RPC curriculum_supply() 의 article 행.
+ * 못 읽으면 null(0 으로 접지 않는다 — 「글이 없다」와 「못 읽었다」는 다른 화면이어야 한다).
+ */
+export async function getArticleRungSupply(): Promise<ArticleRungSupply | null> {
+  try {
+    const sb = (await createClient()) as unknown as {
+      rpc: (fn: string) => PromiseLike<{ data: unknown; error: { message: string } | null }>
+    }
+    const { data, error } = await sb.rpc('curriculum_supply')
+    if (error) return null
+    return articleRungSupply(data)
+  } catch {
+    return null
+  }
 }

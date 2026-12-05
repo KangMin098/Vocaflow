@@ -5,9 +5,19 @@
 'use client'
 
 import { useCallback, useEffect, useState } from 'react'
+import { sortByRungNeed, type CandidateSortMode } from '@/lib/library/sourcing/score'
 import type { SourcingBookStatus, SourcingCandidate, SourcingRunView } from '@/lib/admin/sourcing-runs'
 
-type Load = { state: 'loading' } | { state: 'error'; message: string } | { state: 'ok'; runs: SourcingRunView[]; liveError: string | null }
+type Load =
+  | { state: 'loading' }
+  | { state: 'error'; message: string }
+  | { state: 'ok'; runs: SourcingRunView[]; liveError: string | null; rungHeld: Record<number, number> | null }
+
+const SORT_LABEL: Record<CandidateSortMode, string> = {
+  'rung-need': '보유가 적은 칸 우선(기본)',
+  original: '기존 순서(점수순)',
+}
+const RUNGS = Array.from({ length: 12 }, (_, i) => i)
 
 const BUCKET_LABEL: Record<SourcingCandidate['bucket'], string> = {
   ranked: '통과',
@@ -20,6 +30,7 @@ const focusRing = 'focus-visible:outline focus-visible:outline-2 focus-visible:o
 
 export function SourcingRunsPanel() {
   const [load, setLoad] = useState<Load>({ state: 'loading' })
+  const [sortMode, setSortMode] = useState<CandidateSortMode>('rung-need')
   const refresh = useCallback(async () => {
     setLoad({ state: 'loading' })
     try {
@@ -29,8 +40,8 @@ export function SourcingRunsPanel() {
         return
       }
       if (!res.ok) throw new Error(String(res.status))
-      const body = (await res.json()) as { runs: SourcingRunView[]; liveError: string | null }
-      setLoad({ state: 'ok', runs: body.runs ?? [], liveError: body.liveError ?? null })
+      const body = (await res.json()) as { runs: SourcingRunView[]; liveError: string | null; rungHeld?: Record<number, number> | null }
+      setLoad({ state: 'ok', runs: body.runs ?? [], liveError: body.liveError ?? null, rungHeld: body.rungHeld ?? null })
     } catch {
       setLoad({ state: 'error', message: '실행 기록을 읽지 못했습니다.' })
     }
@@ -62,12 +73,25 @@ export function SourcingRunsPanel() {
               주의: {load.liveError} — 파일 스냅숏(status.json)만 표시합니다.
             </p>
           )}
+          <RungHeldStrip held={load.rungHeld} />
+          <label className="flex flex-wrap items-center gap-2 text-sm text-[var(--t2)] break-keep">
+            후보 정렬
+            <select
+              value={sortMode}
+              onChange={(e) => setSortMode(e.target.value as CandidateSortMode)}
+              className={`min-h-11 rounded-[var(--r-md)] border border-[var(--bd)] bg-[var(--bg)] px-3 text-sm text-[var(--t1)] ${focusRing}`}
+            >
+              {(Object.keys(SORT_LABEL) as CandidateSortMode[]).map((m) => (
+                <option key={m} value={m}>{SORT_LABEL[m]}</option>
+              ))}
+            </select>
+          </label>
           {load.runs.length === 0 ? (
             <p className="text-sm text-[var(--t2)] break-keep">
               실행 기록이 없습니다. /book-source 로 요청하면 scripts/lcp/sourcing/runs 에 기록이 생깁니다.
             </p>
           ) : (
-            load.runs.map((run, i) => <RunCard key={run.id} run={run} defaultOpen={i === 0} />)
+            load.runs.map((run, i) => <RunCard key={run.id} run={run} defaultOpen={i === 0} held={load.rungHeld} sortMode={sortMode} />)
           )}
         </>
       )}
@@ -75,7 +99,45 @@ export function SourcingRunsPanel() {
   )
 }
 
-function RunCard({ run, defaultOpen }: { run: SourcingRunView; defaultOpen: boolean }) {
+function RungHeldStrip({ held }: { held: Record<number, number> | null }) {
+  if (!held) {
+    return <p className="text-sm text-[var(--t2)] break-keep">칸별 보유 권수를 읽지 못했습니다 — 정렬은 기존 순서로 보입니다.</p>
+  }
+  return (
+    <div className="overflow-x-auto">
+      <table className="text-left text-sm">
+        <caption className="pb-1 text-left text-[var(--t2)] break-keep">읽히는 칸별 발행 도서 수</caption>
+        <thead>
+          <tr className="text-[var(--t2)]">
+            {RUNGS.map((r) => (
+              <th key={r} scope="col" className="px-2 py-1 font-normal">V{r}</th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            {RUNGS.map((r) => (
+              <td key={r} className="px-2 py-1 font-mono">{(held[r] ?? 0).toLocaleString('ko-KR')}</td>
+            ))}
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  )
+}
+
+function RunCard({
+  run,
+  defaultOpen,
+  held,
+  sortMode,
+}: {
+  run: SourcingRunView
+  defaultOpen: boolean
+  held: Record<number, number> | null
+  sortMode: CandidateSortMode
+}) {
+  const rows = sortByRungNeed(run.candidates, (c) => c.readableV, held ?? {}, held ? sortMode : 'original')
   const passed = run.candidates.filter((c) => c.bucket !== 'owned')
   const owned = run.candidates.filter((c) => c.bucket === 'owned')
   return (
@@ -205,17 +267,23 @@ function RunCard({ run, defaultOpen }: { run: SourcingRunView; defaultOpen: bool
               <thead>
                 <tr className="text-[var(--t2)]">
                   <th className="py-1 pr-3 font-normal">후보</th>
+                  <th className="py-1 pr-3 font-normal">읽히는 칸</th>
+                  <th className="py-1 pr-3 font-normal">칸 보유</th>
                   <th className="py-1 pr-3 font-normal">점수</th>
                   <th className="py-1 pr-3 font-normal">판정 · 사유</th>
                   <th className="py-1 font-normal">권리</th>
                 </tr>
               </thead>
               <tbody>
-                {run.candidates.map((c) => (
+                {rows.map((c) => (
                   <tr key={`${c.bucket}:${c.key}`} className="border-t border-[var(--bd)] align-top">
                     <td className="py-2 pr-3 break-keep">
                       {c.title}
                       {c.author && <span className="text-[var(--t2)]"> · {c.author}</span>}
+                    </td>
+                    <td className="py-2 pr-3 font-mono">{c.readableV != null ? `V${c.readableV}` : '—'}</td>
+                    <td className="py-2 pr-3 font-mono">
+                      {c.readableV != null && held ? `${(held[c.readableV] ?? 0).toLocaleString('ko-KR')}권` : '—'}
                     </td>
                     <td className="py-2 pr-3 font-mono">{c.score != null ? c.score.toFixed(3) : '—'}</td>
                     <td className="py-2 pr-3 break-keep">

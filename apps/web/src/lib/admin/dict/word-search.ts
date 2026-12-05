@@ -8,6 +8,16 @@
 
 import type { SupabaseClient } from '@supabase/supabase-js'
 
+import {
+  fetchExamTotals,
+  loadExamTotalsForFilter,
+  matchesExamFilter,
+  type ExamFilter,
+  type ExamTotals,
+  type KidSafeFilter,
+  type PresenceFilter,
+} from './exam-frequency'
+
 // ─────────────────────────────────────────────────────────────
 // 검색 필터 타입
 // ─────────────────────────────────────────────────────────────
@@ -25,6 +35,14 @@ export interface DictSearchFilters {
   source?: string | null
   /** verified true/false */
   verified?: boolean | null
+  /** kid_safe — yes · no · unknown(NULL = 미판정) */
+  kidSafe?: KidSafeFilter | null
+  /** 그림(image_url) 있음/없음 */
+  picture?: PresenceFilter | null
+  /** 음성(audio_url · audio_url_uk · audio_url_us 중 하나) 있음/없음 */
+  audio?: PresenceFilter | null
+  /** 시험 출현 — any · none · hakpyeong · mock · suneung */
+  exam?: ExamFilter | null
   /** 1-based page index */
   page?: number
   /** page size (default 50) */
@@ -50,6 +68,14 @@ export interface DictSearchRow {
   source: string
   list_tags: string[] | null
   classified_by: string | null
+  /** NULL = 미판정 */
+  kid_safe: boolean | null
+  image_url: string | null
+  audio_url: string | null
+  audio_url_uk: string | null
+  audio_url_us: string | null
+  /** 시험 출현 합계 — 보이는 쪽의 단어만 조회해 붙인다. undefined/null = 못 읽음 */
+  exam?: ExamTotals | null
 }
 
 export interface DictSearchResult {
@@ -58,6 +84,10 @@ export interface DictSearchResult {
   page: number
   limit: number
   hasNext: boolean
+  /** 시험 출현 필터는 앞에서부터 훑으며 모으므로 total 이 「지금까지 찾은 수」(하한)일 수 있다. */
+  totalIsLowerBound?: boolean
+  /** 시험 출현 집계를 못 읽어 필터를 적용하지 못했다. */
+  examFilterFailed?: boolean
 }
 
 // ─────────────────────────────────────────────────────────────
@@ -124,6 +154,11 @@ const TABLE_COLS = [
   'source',
   'list_tags',
   'classified_by',
+  'kid_safe',
+  'image_url',
+  'audio_url',
+  'audio_url_uk',
+  'audio_url_us',
 ].join(', ')
 
 const DETAIL_COLS = '*'
@@ -140,56 +175,121 @@ export async function searchDictWords(
   const limit = Math.min(200, Math.max(10, filters.limit ?? 50))
   const offset = (page - 1) * limit
 
+  // 시험 출현 외 조건은 DB 가 거른다. 쿼리 빌더는 한 번 쓰면 못 재사용하므로 매번 새로 만든다.
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  let q: any = client
-    .from('shared_dictionary')
-    .select(TABLE_COLS, { count: 'exact' })
+  const build = (withCount: boolean): any => {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    let q: any = client
+      .from('shared_dictionary')
+      .select(TABLE_COLS, withCount ? { count: 'exact' } : undefined)
 
-  // 텍스트 검색 (q.length >= 2)
-  if (filters.q && filters.q.trim().length >= 2) {
-    const term = filters.q.trim().replace(/[%_]/g, '\\$&')
-    q = q.or(
-      `word.ilike.%${term}%,meaning_ko.ilike.%${term}%,lemma_band.ilike.%${term}%`,
+    // 텍스트 검색 (q.length >= 2)
+    if (filters.q && filters.q.trim().length >= 2) {
+      const term = filters.q.trim().replace(/[%_]/g, '\\$&')
+      q = q.or(
+        `word.ilike.%${term}%,meaning_ko.ilike.%${term}%,lemma_band.ilike.%${term}%`,
+      )
+    }
+
+    // V-Level
+    if (filters.vLevel === 'null') {
+      q = q.is('v_level', null)
+    } else if (typeof filters.vLevel === 'number') {
+      q = q.eq('v_level', filters.vLevel)
+    }
+
+    // CEFR
+    if (filters.cefr) q = q.eq('cefr_level', filters.cefr)
+
+    // primary_pos
+    if (filters.primaryPos) q = q.eq('primary_pos', filters.primaryPos)
+
+    // source
+    if (filters.source) q = q.eq('source', filters.source)
+
+    // verified
+    if (filters.verified === true) q = q.eq('verified', true)
+    else if (filters.verified === false) q = q.or('verified.is.null,verified.eq.false')
+
+    // kid_safe — NULL 은 「아니오」가 아니라 미판정이다
+    if (filters.kidSafe === 'yes') q = q.eq('kid_safe', true)
+    else if (filters.kidSafe === 'no') q = q.eq('kid_safe', false)
+    else if (filters.kidSafe === 'unknown') q = q.is('kid_safe', null)
+
+    // 그림
+    if (filters.picture === 'has') q = q.not('image_url', 'is', null)
+    else if (filters.picture === 'none') q = q.is('image_url', null)
+
+    // 음성 — 대표·영국·미국 중 하나라도 있으면 「있음」
+    if (filters.audio === 'has') {
+      q = q.or('audio_url.not.is.null,audio_url_uk.not.is.null,audio_url_us.not.is.null')
+    } else if (filters.audio === 'none') {
+      q = q.is('audio_url', null).is('audio_url_uk', null).is('audio_url_us', null)
+    }
+
+    // 정렬: frequency_rank ASC NULLS LAST (자주 쓰는 단어 우선)
+    return q.order('frequency_rank', { ascending: true, nullsFirst: false }).order('word')
+  }
+
+  let rows: DictSearchRow[]
+  let total: number
+  let hasNext: boolean
+  let totalIsLowerBound = false
+  let examFilterFailed = false
+
+  const examTotals = filters.exam ? await loadExamTotalsForFilter(client) : null
+  if (filters.exam && examTotals) {
+    // 시험 출현은 다른 표라 DB 에서 한 번에 못 건다 — 사전 행을 빈도순으로 훑으며 모으고,
+    // 이번 쪽과 「다음 쪽이 있나」 한 건까지 모이면 멈춘다.
+    const chunk = 500
+    const want = offset + limit + 1
+    const maxScan = 30_000
+    const matched: DictSearchRow[] = []
+    let from = 0
+    let exhausted = false
+    while (matched.length < want && from < maxScan) {
+      const { data, error } = await build(false).range(from, from + chunk - 1)
+      if (error) {
+        console.error('[searchDictWords] failed:', error.message)
+        return { rows: [], total: 0, page, limit, hasNext: false }
+      }
+      const got = (data ?? []) as DictSearchRow[]
+      for (const r of got) {
+        if (matchesExamFilter(examTotals.get(r.word), filters.exam)) matched.push(r)
+      }
+      from += chunk
+      if (got.length < chunk) {
+        exhausted = true
+        break
+      }
+    }
+    rows = matched.slice(offset, offset + limit)
+    hasNext = matched.length > offset + limit
+    total = matched.length
+    totalIsLowerBound = !exhausted
+    rows = rows.map((r) => ({ ...r, exam: examTotals.get(r.word) ?? { total: 0, hakpyeong: 0, mock: 0, suneung: 0 } }))
+  } else {
+    examFilterFailed = Boolean(filters.exam) && !examTotals
+    const { data, error, count } = await build(true).range(offset, offset + limit - 1)
+    if (error) {
+      console.error('[searchDictWords] failed:', error.message)
+      return { rows: [], total: 0, page, limit, hasNext: false }
+    }
+    rows = (data ?? []) as DictSearchRow[]
+    total = count ?? rows.length
+    hasNext = offset + rows.length < total
+    // 이번 쪽의 단어만 한꺼번에 조회한다(못 읽으면 exam = null → 화면은 「?」).
+    const totals = await fetchExamTotals(
+      client,
+      rows.map((r) => r.word),
     )
+    rows = rows.map((r) => ({
+      ...r,
+      exam: totals ? (totals.get(r.word) ?? { total: 0, hakpyeong: 0, mock: 0, suneung: 0 }) : null,
+    }))
   }
 
-  // V-Level
-  if (filters.vLevel === 'null') {
-    q = q.is('v_level', null)
-  } else if (typeof filters.vLevel === 'number') {
-    q = q.eq('v_level', filters.vLevel)
-  }
-
-  // CEFR
-  if (filters.cefr) q = q.eq('cefr_level', filters.cefr)
-
-  // primary_pos
-  if (filters.primaryPos) q = q.eq('primary_pos', filters.primaryPos)
-
-  // source
-  if (filters.source) q = q.eq('source', filters.source)
-
-  // verified
-  if (filters.verified === true) q = q.eq('verified', true)
-  else if (filters.verified === false) q = q.or('verified.is.null,verified.eq.false')
-
-  // 정렬: frequency_rank ASC NULLS LAST (자주 쓰는 단어 우선)
-  q = q.order('frequency_rank', { ascending: true, nullsFirst: false }).order('word')
-
-  q = q.range(offset, offset + limit - 1)
-
-  const { data, error, count } = await q
-
-  if (error) {
-    console.error('[searchDictWords] failed:', error.message)
-    return { rows: [], total: 0, page, limit, hasNext: false }
-  }
-
-  const rows = (data ?? []) as DictSearchRow[]
-  const total = count ?? rows.length
-  const hasNext = offset + rows.length < total
-
-  return { rows, total, page, limit, hasNext }
+  return { rows, total, page, limit, hasNext, totalIsLowerBound, examFilterFailed }
 }
 
 // ─────────────────────────────────────────────────────────────

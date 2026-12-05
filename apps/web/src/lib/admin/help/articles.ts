@@ -96,6 +96,11 @@ export const ACP_HELP: HelpRegistry = {
         ],
         fields: [
           {
+            label: '읽히는 칸별 공급 표',
+            detail:
+              '칸(V0~V11)마다 ready(검수 통과·발행 전)와 발행 편수, 그리고 칸당 발행 목표 대비 부족 편수. 목표 100편은 초안 값이다(lib/articles/rung-supply.ts 한 곳). 칸은 readable_from_v 기준이라 못 잰 글은 어느 칸에도 들어가지 않는다. 집계를 못 읽으면 0이 아니라 「못 읽었다」로 보인다. 보기 전용이다.',
+          },
+          {
             label: 'GAP(빗금)',
             detail:
               '그 조합의 발행 글이 0건이라는 뜻. 검토 대기·처리 중은 세지 않으므로, 큐에 잔뜩 쌓아 둬도 게시하기 전까지는 GAP 으로 보인다.',

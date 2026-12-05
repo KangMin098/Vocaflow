@@ -8,6 +8,10 @@
 //   pos        — primary_pos
 //   source     — imported/ai-generated/kice-orphan
 //   verified   — true/false
+//   kidsafe    — yes/no/unknown (kid_safe, NULL = 미판정)
+//   picture    — has/none (image_url)
+//   audio      — has/none (audio_url · _uk · _us)
+//   exam       — any/none/hakpyeong/mock/suneung (dictionary_exam_frequency)
 //   page       — 1-based
 //   selected   — 선택된 단어 (detail panel)
 
@@ -24,6 +28,11 @@ import {
   fetchDictWordDetail,
   searchDictWords,
 } from '@/lib/admin/dict/word-search'
+import {
+  parseExamFilter,
+  parseKidSafeFilter,
+  parsePresenceFilter,
+} from '@/lib/admin/dict/exam-frequency'
 
 import { VocabularyBrowserClient } from './VocabularyBrowserClient'
 
@@ -42,6 +51,10 @@ interface PageProps {
     pos?: string
     source?: string
     verified?: string
+    kidsafe?: string
+    picture?: string
+    audio?: string
+    exam?: string
     page?: string
     selected?: string
   }
@@ -82,6 +95,10 @@ async function PageContent({ searchParams: sp }: { searchParams: NonNullable<Pag
   const source = sp.source || undefined
   const verified =
     sp.verified === 'true' ? true : sp.verified === 'false' ? false : undefined
+  const kidSafe = parseKidSafeFilter(sp.kidsafe)
+  const picture = parsePresenceFilter(sp.picture)
+  const audio = parsePresenceFilter(sp.audio)
+  const exam = parseExamFilter(sp.exam)
   const page = sp.page && /^\d+$/.test(sp.page) ? parseInt(sp.page, 10) : 1
   const selected = sp.selected?.trim() || undefined
 
@@ -94,6 +111,10 @@ async function PageContent({ searchParams: sp }: { searchParams: NonNullable<Pag
       primaryPos: pos,
       source,
       verified,
+      kidSafe,
+      picture,
+      audio,
+      exam,
       page,
     }),
     fetchDictSearchFacets(client),
@@ -112,6 +133,10 @@ async function PageContent({ searchParams: sp }: { searchParams: NonNullable<Pag
         pos: pos ?? '',
         source: source ?? '',
         verified: sp.verified ?? '',
+        kidsafe: kidSafe ?? '',
+        picture: picture ?? '',
+        audio: audio ?? '',
+        exam: exam ?? '',
         page,
         selected: selected ?? '',
       }}

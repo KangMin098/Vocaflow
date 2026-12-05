@@ -54,6 +54,8 @@ import type { LearnerLevel } from '@vocaflow/library-pipeline/curation-spec'
 import { AdminScreenHelp } from '@/components/admin/AdminScreenHelp'
 import { GET_TAB_SOURCES, SOURCE_LABEL, type GetTabSource } from '@/lib/articles/source-guide'
 import { CoverageMatrix } from './CoverageMatrix'
+import { RungSupplyTable } from './RungSupplyTable'
+import type { ArticleRungSupply } from '@/lib/articles/rung-supply'
 import { SourceFeedList } from './SourceFeedList'
 import { GetGuidePanel } from './GetGuidePanel'
 import { SourceGetView } from './SourceGetView'
@@ -78,6 +80,8 @@ interface Props {
   stats: ArticleStats
   /** 발행 커버리지 30칸 서버 카운트. */
   coverage: CoverageCounts
+  /** 읽히는 칸별 ready·published(RPC curriculum_supply) — null = 못 읽음. */
+  rungSupply: ArticleRungSupply | null
   feedHealth: SourceFeedHealth[]
 }
 
@@ -132,6 +136,7 @@ export function CurationConsole({
   counts,
   stats,
   coverage,
+  rungSupply,
   feedHealth,
 }: Props) {
   const router = useRouter()
@@ -182,6 +187,7 @@ export function CurationConsole({
           <div className="flex flex-col gap-6">
             <StatsBar stats={stats} />
             <CoverageMatrix coverage={coverage} onCellClick={() => setStage('get')} />
+            <RungSupplyTable supply={rungSupply} />
             <SourceFeedList feedHealth={feedHealth} onPickSource={jumpToGet} />
           </div>
         )}

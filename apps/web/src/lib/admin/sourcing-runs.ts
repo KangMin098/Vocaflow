@@ -28,6 +28,8 @@ export interface SourcingCandidate {
   reasons: string[]
   rights: SourcingRights | null
   ownedAs: string | null
+  /** 읽히는 칸(0~11) — 후보 원천 행의 est_v_level(표본 본문의 95% 도달 칸 추정). null = 아직 못 잰 것 */
+  readableV: number | null
 }
 export interface SourcingPick {
   key: string
@@ -181,6 +183,7 @@ function candidate(raw: unknown, bucket: SourcingCandidate['bucket']): SourcingC
         }
       : null,
     ownedAs: str(c.owned_as),
+    readableV: num(c.readable_from_v) ?? num(obj(c.seed_row)?.est_v_level) ?? num(c.est_v_level),
   }
 }
 
@@ -313,4 +316,17 @@ export function attachLiveStatus(runs: SourcingRunView[], rows: unknown[]): Sour
     if (id && s) byId.set(id, s)
   }
   return runs.map((r) => ({ ...r, books: r.books.map((b) => ({ ...b, live: b.bookId ? byId.get(b.bookId) ?? null : null })) }))
+}
+
+/** RPC curriculum_supply() 행 중 도서(asset='book')의 칸별 발행 수. 모양이 다른 행은 건너뛴다. */
+export function bookHeldByRung(rows: unknown): Record<number, number> {
+  const out: Record<number, number> = {}
+  for (const r of arr(rows)) {
+    const o = obj(r)
+    const level = num(o?.level)
+    const published = typeof o?.published === 'string' ? Number(o.published) : num(o?.published)
+    if (!o || o.asset !== 'book' || level == null || published == null || !Number.isFinite(published)) continue
+    out[level] = (out[level] ?? 0) + published
+  }
+  return out
 }

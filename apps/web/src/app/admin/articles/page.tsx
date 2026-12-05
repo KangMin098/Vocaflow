@@ -16,6 +16,7 @@ import { requireAdmin } from '@/lib/auth/require-admin'
 import {
   countAdminArticles,
   getArticleStatusCounts,
+  getArticleRungSupply,
   getPublishedCoverage,
   listAdminArticles,
   listSourceFeedHealth,
@@ -64,9 +65,10 @@ async function Content({ view }: { view: ArticleConsoleView }) {
     source: view.source,
   }
 
-  const [counts, coverage, feedHealth, articles, listTotal] = await Promise.all([
+  const [counts, coverage, rungSupply, feedHealth, articles, listTotal] = await Promise.all([
     getArticleStatusCounts(),
     getPublishedCoverage(),
+    getArticleRungSupply(),
     listSourceFeedHealth(),
     needsList
       ? listAdminArticles({ ...listFilter, page: view.page, pageSize: ARTICLE_LIST_PAGE_SIZE })
@@ -82,6 +84,7 @@ async function Content({ view }: { view: ArticleConsoleView }) {
       counts={counts}
       stats={statsFromCounts(counts)}
       coverage={coverage}
+      rungSupply={rungSupply}
       feedHealth={feedHealth}
     />
   )
