@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>기출 묶음 시각 시안 — 글의 목적</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@1,6..72,500;1,6..72,600&display=swap">
+<style>
+/* 설계: 지문(왼쪽)에서 말 조각이 실제로 건너가 선지(오른쪽)에 꽂힌다. 색은 뜻 셋뿐 — 남색=시키는 일(근거), 회색=이미 일어난 일, 주황=바뀐 곳. 정오 색 없음. */
+:root{--ink:#16161d;--sub:#5d5d6b;--line:#dcdbe3;--ground:#eeedf2;--panel:#fff;--past:#b9b8c6;--pastbg:#e6e5ee;--ask:#3a2fc0;--askbg:#e9e7ff;--twist:#d9480f;--twistbg:#ffe8db;--lock:#0b7a6e;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--ink);font-family:"Pretendard Variable",Pretendard,system-ui,sans-serif;font-size:16px;line-height:1.55;word-break:keep-all}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--ask);outline-offset:2px}
+.en{font-family:Newsreader,Georgia,serif;font-style:italic;font-weight:500;font-size:1.08em}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{max-width:1120px;margin:0 auto;padding:28px 20px 0}
+.top h1{margin:0;font-size:clamp(22px,3.2vw,30px);font-weight:800;letter-spacing:-.02em;line-height:1.25}
+.top p{margin:8px 0 0;color:var(--sub);max-width:62ch;font-size:15px}
+.tabs{display:flex;gap:6px;margin:22px 0 0;overflow-x:auto;padding-bottom:2px}
+.tabs button{flex:none;min-height:44px;padding:0 16px;border:0;border-radius:999px;background:transparent;color:var(--sub);font-weight:600;font-size:15px}
+.tabs button[aria-selected=true]{background:var(--ink);color:#fff}
+</style>
+<header class="top">
+  <h1>말이 지문에서 선지로 건너가는 것을 본다</h1>
+  <p>글의 목적 묶음(2026학년도 수능 18번, 2026학년도 9월 모의평가 18번)의 네 장면입니다. 시안이라 시험지 원문은 싣지 않았고, 화면에 내려가는 짧은 조각만 썼습니다.</p>
+  <div class="tabs" role="tablist" aria-label="장면">
+    <button role="tab" data-s="judge" aria-selected="true">먼저 판단</button>
+    <button role="tab" data-s="answer" aria-selected="false">근거가 정답이 되는 순간</button>
+    <button role="tab" data-s="lure" aria-selected="false">내 오답이 어긋난 곳</button>
+    <button role="tab" data-s="take" aria-selected="false">가져갈 한 줄</button>
+    <button role="tab" data-s="overlap" aria-selected="false">두 문항 겹쳐 보기</button>
+  </div>
+</header>
+
+<style>
+.wrap{max-width:1120px;margin:14px auto 0;padding:0 20px 40px}
+.stage{background:var(--panel);border-radius:20px;padding:clamp(18px,3vw,32px);min-height:520px;position:relative;overflow:hidden}
+.cap{display:flex;gap:14px;align-items:center;margin-top:12px;background:var(--ink);color:#fff;border-radius:16px;padding:14px 18px;min-height:76px}
+.cap .say{flex:1;font-size:clamp(16px,2.1vw,19px);font-weight:600;line-height:1.45}
+.cap .say q{quotes:"「" "」";color:#ffd9a8;font-weight:500}
+.cap .say b{color:#c9c4ff}
+.cap button{flex:none;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid #ffffff55;background:transparent;color:#fff;font-weight:600}
+.cap .who{flex:none;font-size:12.5px;color:#ffffff99;width:44px;line-height:1.3}
+.duo{display:grid;grid-template-columns:minmax(0,1.15fr) 90px minmax(0,1fr);gap:0;align-items:start}
+.colh{font-size:13px;font-weight:700;color:var(--sub);margin:0 0 12px}
+@media (max-width:760px){.duo{grid-template-columns:1fr}.gap{height:34px}}
+/* 지문 줄 */
+.rows{display:grid;gap:7px}
+.row{display:flex;align-items:center;gap:10px;min-height:34px;transition:all .7s cubic-bezier(.2,.8,.2,1)}
+.row i{font-style:normal;width:18px;font-size:12px;color:var(--past);text-align:right;font-variant-numeric:tabular-nums}
+.row .bar{height:12px;border-radius:6px;background:var(--pastbg);transition:all .7s cubic-bezier(.2,.8,.2,1)}
+.row .tag{font-size:12.5px;font-weight:700;color:var(--sub);opacity:0;transition:opacity .4s}
+.row.past .bar{background:var(--past);height:8px}
+.row.past{min-height:20px}
+.row.past .tag{opacity:1}
+.row.ask{min-height:92px;align-items:flex-start;background:var(--askbg);border-radius:14px;padding:12px 12px 12px 0}
+.row.ask i{color:var(--ask);font-weight:800;padding-top:4px}
+.row.ask .bar{display:none}
+.row.dim{opacity:.35}
+.toks{display:flex;flex-wrap:wrap;gap:8px;min-height:40px}
+.tok{display:inline-flex;align-items:center;min-height:40px;padding:6px 14px;border-radius:10px;background:var(--ask);color:#fff;font-weight:700;font-size:16px;white-space:nowrap;will-change:transform}
+.tok.ko{background:var(--ink)}
+.tok.keep{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.tok.was{background:#fff;color:var(--sub);box-shadow:inset 0 0 0 2px var(--line);text-decoration:line-through;text-decoration-thickness:2px}
+.tok.new{background:var(--twist);color:#fff}
+.asklabel{font-size:13px;font-weight:800;color:var(--ask);margin:0 0 8px}
+/* 선지 쪽 */
+.choice{border-radius:16px;background:var(--ground);padding:16px}
+.choice h3{margin:0 0 12px;font-size:15px;font-weight:800;display:flex;align-items:center;gap:8px}
+.num{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;font-size:15px;font-weight:800}
+.slot{display:grid;grid-template-columns:64px 1fr;align-items:center;gap:10px;min-height:54px;border-top:1.5px dashed var(--line);padding:7px 0}
+.slot>span{font-size:12.5px;font-weight:700;color:var(--sub)}
+.tok.ghost{background:transparent!important;color:var(--ask)!important;box-shadow:inset 0 0 0 2px #3a2fc055!important;text-decoration:none}
+.slot .dock{min-height:40px;border-radius:10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.slot .dock:empty{box-shadow:inset 0 0 0 2px var(--line);background:#fff}
+.lock{margin-top:12px;display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;opacity:0;transform:scale(.9);transition:all .45s cubic-bezier(.2,1.4,.4,1)}
+.lock.on{opacity:1;transform:none}
+.lock .ring{width:38px;height:38px;border-radius:50%;box-shadow:inset 0 0 0 3px var(--lock);display:grid;place-items:center;color:var(--lock);font-size:17px}
+.stamp{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:8px 14px;border-radius:10px;background:var(--twistbg);color:var(--twist);font-weight:800;font-size:15px;opacity:0;transform:translateY(8px) rotate(-2deg);transition:all .4s cubic-bezier(.2,1.4,.4,1)}
+.stamp.on{opacity:1;transform:rotate(-2deg)}
+.stamp small{font-weight:600;color:var(--ink);font-size:13px}
+</style>
+
+<style>
+/* 판단 */
+.judge{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(240px,.8fr);gap:24px}
+@media (max-width:760px){.judge{grid-template-columns:1fr}}
+.paper{border-radius:16px;background:var(--ground);padding:18px}
+.paper h3,.rail h3{margin:0 0 4px;font-size:15px;font-weight:800}
+.paper p.note{margin:0 0 14px;font-size:13px;color:var(--sub)}
+.sent{display:flex;gap:12px;align-items:center;width:100%;min-height:46px;border:0;border-radius:10px;background:transparent;text-align:left;padding:6px 10px}
+.sent:hover{background:#fff}
+.sent i{font-style:normal;width:18px;font-size:13px;color:var(--sub);font-variant-numeric:tabular-nums}
+.sent .ln{flex:1;display:grid;gap:6px}
+.sent .ln u{display:block;height:9px;border-radius:5px;background:#d3d2dc;text-decoration:none}
+.sent[aria-pressed=true]{background:#fff;box-shadow:inset 0 0 0 2.5px var(--ink)}
+.sent[aria-pressed=true] .ln u{background:var(--ink)}
+.rail{display:grid;gap:18px;align-content:start}
+.pick{display:flex;gap:8px;flex-wrap:wrap}
+.pick button{min-width:48px;min-height:48px;border-radius:50%;border:2px solid var(--line);background:#fff;font-weight:800;font-size:17px}
+.pick.wide button{border-radius:999px;padding:0 16px;font-size:15px;font-weight:600}
+.pick button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:#fff}
+.go{min-height:52px;border:0;border-radius:14px;background:var(--ink);color:#fff;font-weight:800;font-size:17px}
+.go:disabled{background:var(--line);color:var(--sub);cursor:not-allowed}
+.step{font-size:13px;font-weight:700;color:var(--sub);margin:0 0 8px}
+.step b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--ink);color:#fff;font-size:12px;margin-right:6px}
+</style>
+
+<style>
+/* 겹침 */
+.ov{display:grid;gap:0;justify-items:start;padding-top:34px}
+.strip{display:flex;align-items:center;gap:12px;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.strip .nm{width:150px;font-size:13.5px;font-weight:700;color:var(--sub);line-height:1.3}
+.cells{display:flex;gap:5px;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.cell{width:clamp(22px,5.2vw,50px);height:56px;border-radius:9px;background:var(--pastbg);position:relative;transition:all .7s cubic-bezier(.2,.8,.2,1)}
+.cell.past{background:var(--past)}
+.cell.ask{background:var(--ask)}
+.cell.after{background:var(--pastbg);box-shadow:inset 0 0 0 2px var(--line)}
+.pin{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:12.5px;font-weight:800;color:var(--twist);opacity:0;transition:opacity .4s}
+.pin.up{bottom:calc(100% + 6px)}.pin.down{top:calc(100% + 6px)}
+.pin.on{opacity:1}
+.cell.mark{box-shadow:0 0 0 3px var(--twist)}
+.frame{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;padding:4px 10px;border-radius:8px;background:#fff;box-shadow:inset 0 0 0 2px var(--ask);color:var(--ask);font-size:13px;font-weight:800;opacity:0;transition:opacity .4s}
+.frame.up{bottom:calc(100% + 6px)}.frame.down{top:calc(100% + 6px)}.frame.on{opacity:1}
+.mid{height:54px;transition:height .9s cubic-bezier(.2,.8,.2,1)}
+.ov.merged .mid{height:6px}
+.legend{display:flex;gap:18px;flex-wrap:wrap;margin:52px 0 0 162px;font-size:13.5px;font-weight:700;opacity:0;transition:opacity .5s}
+.legend.on{opacity:1}
+.legend span::before{content:"";display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:6px;vertical-align:-2px}
+.legend .a::before{background:var(--past)}.legend .b::before{background:var(--ask)}.legend .c::before{box-shadow:inset 0 0 0 2px var(--line)}
+@media (max-width:760px){.strip .nm{width:74px;font-size:12px}.legend{margin-left:0}}
+.rule{margin:30px 0 0;opacity:0;transform:translateY(14px);transition:all .7s cubic-bezier(.2,.8,.2,1)}
+.rule.on{opacity:1;transform:none}
+.rule p{margin:0;font-size:clamp(24px,4.2vw,40px);font-weight:800;letter-spacing:-.03em;line-height:1.22}
+.rule p em{font-style:normal;color:var(--ask)}
+.rule p s{text-decoration:none;color:var(--sub)}
+.but{display:flex;gap:10px;align-items:baseline;margin-top:16px;font-size:15.5px;max-width:60ch;opacity:0;transition:opacity .5s}
+.but.on{opacity:1}
+.but b{flex:none;color:var(--twist);font-size:17px}
+.save{margin-top:18px;min-height:48px;padding:0 20px;border:0;border-radius:12px;background:var(--ink);color:#fff;font-weight:800;opacity:0;transition:opacity .5s}
+.save.on{opacity:1}
+</style>
+
+<style>
+/* 가져갈 한 줄 */
+.take{display:grid;gap:26px;justify-items:start;padding:clamp(8px,3vw,36px) 0}
+.take .ask1{font-size:15px;font-weight:700;color:var(--sub);margin:0}
+.take .line{margin:0;font-size:clamp(26px,4.6vw,46px);font-weight:800;letter-spacing:-.03em;line-height:1.32}
+.take .line s{text-decoration:none;color:var(--sub)}
+.hole{display:inline-flex;vertical-align:middle;min-width:5.2em;min-height:1.25em;border-radius:14px;box-shadow:inset 0 0 0 3px var(--line);background:var(--ground);align-items:center;justify-content:center;padding:0 .2em;transition:all .3s}
+.hole.now{box-shadow:inset 0 0 0 3px var(--ask)}
+.hole.filled{box-shadow:none;background:transparent;color:var(--ask);min-width:0;padding:0}
+.bank{display:flex;gap:10px;flex-wrap:wrap}
+.bank button{min-height:52px;padding:0 20px;border-radius:14px;border:2px solid var(--ink);background:#fff;font-weight:800;font-size:18px;transition:transform .2s,opacity .3s}
+.bank button.no{animation:nudge .4s}
+.bank button:disabled{opacity:.3;border-color:var(--line)}
+@keyframes nudge{30%{transform:translateX(-7px)}70%{transform:translateX(7px)}}
+.case{display:grid;gap:10px;max-width:62ch;opacity:0;transform:translateY(10px);transition:all .6s}
+.case.on{opacity:1;transform:none}
+.case div{display:flex;gap:12px;align-items:baseline;font-size:16px}
+.case div b{flex:none;width:76px;font-size:13px;color:var(--sub)}
+.case div.cond b{color:var(--twist)}
+</style>
+<main class="wrap">
+  <section class="stage" id="stage" aria-live="polite"></section>
+  <div class="cap">
+    <div class="who">강의<br>자막</div>
+    <div class="say" id="say"></div>
+    <button id="replay">다시 보기</button>
+  </div>
+</main>
+
+<script>
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const stage=$('#stage'), say=$('#say');
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let timers=[], cur='judge';
+const at=(ms,fn)=>timers.push(setTimeout(fn,still?0:ms));
+const clear=()=>{timers.forEach(clearTimeout);timers=[]};
+const cap=h=>{say.innerHTML=h};
+function fly(node,slot){const a=node.getBoundingClientRect();const g=node.cloneNode(true);g.removeAttribute('id');g.classList.add('ghost');node.before(g);slot.appendChild(node);const b=node.getBoundingClientRect();
+  if(!still)node.animate([{transform:`translate(${a.left-b.left}px,${a.top-b.top}px) scale(1.06)`},{transform:'none'}],{duration:850,easing:'cubic-bezier(.2,.8,.2,1)'})}
+const rowsHTML=(n,widths)=>widths.map((w,k)=>`<div class="row" data-k="${k}"><i>${k+1}</i><div class="bar" style="width:${w}%"></div><span class="tag"></span></div>`).join('');
+const W1=[78,62,74,50,80,76,44,40,24];
+
+const scenes={
+judge(){
+  stage.innerHTML=`<div class="judge">
+    <div class="paper"><h3>2026학년도 수능 18번 시험지</h3><p class="note">학습자가 기기에 놓은 시험지가 이 자리에 원문으로 보입니다. 문장을 눌러 근거로 고릅니다.</p>
+      ${W1.map((w,k)=>`<button class="sent" aria-pressed="false" data-k="${k}"><i>${k+1}</i><span class="ln"><u style="width:${w+12}%"></u>${w>60?`<u style="width:${w-28}%"></u>`:''}</span></button>`).join('')}</div>
+    <div class="rail">
+      <div><p class="step"><b>1</b>답</p><div class="pick" id="ans">${[1,2,3,4,5].map(n=>`<button aria-pressed="false">${'①②③④⑤'[n-1]}</button>`).join('')}</div></div>
+      <div><p class="step"><b>2</b>그 답을 정한 문장 하나</p><p style="margin:0;font-size:14px;color:var(--sub)" id="pk">왼쪽 시험지에서 누르세요</p></div>
+      <div><p class="step"><b>3</b>얼마나 확신하나요</p><div class="pick wide" id="conf">${['확실해요','헷갈렸어요','찍었어요'].map(t=>`<button aria-pressed="false">${t}</button>`).join('')}</div></div>
+      <button class="go" id="go" disabled>확정하고 대조</button>
+    </div></div>`;
+  cap('해설은 아직 없습니다. 답 하나, 그 답을 정한 문장 하나. 여기서 고른 것이 다음 장면의 주인공이 됩니다.');
+  const st={a:0,s:-1};
+  const upd=()=>{$('#go').disabled=!(st.a&&st.s>=0)};
+  const one=(box,btn)=>{$$('button',box).forEach(b=>b.setAttribute('aria-pressed',b===btn))};
+  $('#ans').onclick=e=>{const b=e.target.closest('button');if(!b)return;one($('#ans'),b);st.a=1;upd()};
+  $('#conf').onclick=e=>{const b=e.target.closest('button');if(b)one($('#conf'),b)};
+  $$('.sent').forEach(b=>b.onclick=()=>{$$('.sent').forEach(x=>x.setAttribute('aria-pressed',x===b));st.s=+b.dataset.k;$('#pk').textContent=(st.s+1)+'번째 문장을 골랐어요';upd()});
+  $('#go').onclick=()=>show('lure');
+},
+answer(){
+  stage.innerHTML=`<div class="duo">
+    <div><p class="colh">지문</p><div class="rows">${rowsHTML(9,W1)}</div></div>
+    <div class="gap"></div>
+    <div><p class="colh">선지</p><div class="choice"><h3><span class="num">②</span>정답 선지의 뼈대</h3>
+      <div class="slot"><span>서술어</span><div class="dock" id="d1"></div></div>
+      <div class="slot"><span>할 일</span><div class="dock" id="d2"></div></div>
+      <div class="slot"><span>목적어</span><div class="dock" id="d3"></div></div>
+      <div class="lock" id="lock"><span class="ring">②</span>동사 하나, 목적어 하나. 둘 다 맞았다</div></div></div></div>`;
+  const R=k=>$(`.row[data-k="${k}"]`);
+  cap('자, 기준 들고 읽어요. 요청이 있었대, 학교가 동아리를 늘렸대, 학생이 만들 수 있대. 이거 누가 한 일이야?');
+  at(1600,()=>{[0,1,2,3,4].forEach((k,n)=>at(n*170,()=>{R(k).classList.add('past')}));
+    at(700,()=>{R(2).querySelector('.tag').textContent='이미 일어난 일';cap('학교가 한 일, 이미 끝난 일. 누적합니다. <b>배경, 배경, 배경.</b>')})});
+  at(4600,()=>{const r=R(5);r.classList.add('ask');r.insertAdjacentHTML('beforeend',`<div><p class="asklabel">시키는 일</p><div class="toks" id="src"><span class="tok" id="t1"><span class="en">I am encouraging you to</span></span><span class="tok" id="t2"><span class="en">submit</span></span><span class="tok" id="t3"><span class="en">a proposal for a new club</span></span></div></div>`);
+    [6,7,8].forEach(k=>R(k).classList.add('dim'));
+    cap('여섯 번째 문장, 여기서 달라져요. 권한대. 누구한테? 학생한테. <b>처음으로 학생이 할 일이 나왔어.</b>')});
+  const land=(id,dock,ko,ms,line)=>at(ms,()=>{const t=$('#'+id);fly(t,$('#'+dock));cap(line);at(700,()=>{t.classList.add('ko');t.textContent=ko})});
+  land('t1','d1','독려하려고',7600,'이제 선지 가서 뭘 맞춘다? 권한다가, <b>독려하려고.</b>');
+  land('t2','d2','제출',9400,'내라가, <b>제출.</b>');
+  land('t3','d3','동아리 개설 제안서',11000,'새 동아리 제안서가, <b>동아리 개설 제안서.</b>');
+  at(13200,()=>{$('#lock').classList.add('on');cap('둘 다 맞는 거, 이 번. <b>이미 일어난 일, 그리고 시키는 일. 동사 하나, 목적어 하나.</b>')});
+},
+lure(){
+  stage.innerHTML=`<div class="duo">
+    <div><p class="colh">지문</p><div class="rows">${rowsHTML(9,W1)}</div></div>
+    <div class="gap"></div>
+    <div><p class="colh">내가 고른 선지</p><div class="choice"><h3><span class="num">③</span>이 선지가 지문에서 가져온 것</h3>
+      <div class="slot"><span>동사</span><div class="dock" id="d1"></div></div>
+      <div class="slot"><span>목적어</span><div class="dock" id="d2"></div></div>
+      <div class="stamp" id="stamp">어휘 함정 <small>동사는 살리고 목적어만 바꿨다</small></div></div></div></div>`;
+  const R=k=>$(`.row[data-k="${k}"]`);
+  [0,1,2,3,4].forEach(k=>R(k).classList.add('past'));[6,7,8].forEach(k=>R(k).classList.add('dim'));
+  R(2).querySelector('.tag').textContent='이미 일어난 일';
+  const r=R(5);r.classList.add('ask');r.insertAdjacentHTML('beforeend',`<div><p class="asklabel">시키는 일</p><div class="toks"><span class="tok keep" id="k1">내 달라는 요청</span><span class="tok" id="k2">새 동아리 제안서</span></div></div>`);
+  cap('삼 번 고른 친구들, 왜 골랐는지 알아요. <q>어, 제출이네? 삼 번에도 제출 있네, 이거네.</q> 이랬지.');
+  at(3200,()=>{fly($('#k1'),$('#d1'));cap('맞아, 제출은 맞아. <b>동사는 그대로 건너갔어요.</b>')});
+  at(5800,()=>cap('근데 얘들아, <b>뭘</b> 제출하래? 다시 봐 봐. 새로 만들고 싶은 동아리 제안서예요.'));
+  at(8200,()=>{const t=$('#k2');fly(t,$('#d2'));at(800,()=>{t.classList.remove('tok');t.className='tok was';t.insertAdjacentHTML('afterend','<span class="tok new" id="nw">결과 보고서</span>');
+      if(!still)$('#nw').animate([{transform:'translateY(-14px) scale(.8)',opacity:0},{transform:'none',opacity:1}],{duration:420,easing:'cubic-bezier(.2,1.4,.4,1)'});
+      cap('삼 번은 뭐라 그랬어? 활동 결과 보고서. 결과 보고서라는 말, 지문 어디에 있어? <b>없어.</b>')})});
+  at(11800,()=>{$('#stamp').classList.add('on');cap('출제자가 내라는 동사는 살려 두고 물건만 바꿨어. 동사에서 멈추는 걸 아니까. 그러니까, <b>목적어까지.</b>')});
+},
+take(){
+  stage.innerHTML=`<div class="take">
+    <p class="ask1">이 문항에서 들고 나갈 것. 빈 곳을 채워 직접 완성하세요.</p>
+    <p class="line"><s>이미 일어난 일,</s> 그리고 <span class="hole now" id="h1"></span><br>동사 하나, <span class="hole" id="h2"></span></p>
+    <div class="bank" id="bank">${['많이 나온 말','목적어 하나','시키는 일.','마지막 문단','낱말 겹침'].map(t=>`<button>${t}</button>`).join('')}</div>
+    <div class="case" id="case">
+      <div><b>이번 문항</b><span>학교가 동아리를 늘린 것은 배경이었고, 학생에게 권한 동사와 그 목적어가 용건이었다.</span></div>
+      <div><b>내가 걸린 곳</b><span>동사만 맞추고 멈췄다. 목적어가 바뀌어 있었다(어휘 함정).</span></div>
+      <div class="cond"><b>단,</b><span>연결어만 믿지 않는다. 새로 일어날 일인지 묻는다.</span></div>
+    </div>
+    <button class="save" id="save">내 기준에 넣기</button></div>`;
+  cap('자, 설명은 끝났어요. 이 문제에서 뭘 들고 나간다? 직접 채워 봐요.');
+  const want=['시키는 일.','목적어 하나'];let n=0;
+  $('#bank').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;
+    if(b.textContent!==want[n]){b.classList.remove('no');void b.offsetWidth;b.classList.add('no');
+      cap(n===0?'그건 눈에 띄는 것이지, 받는 사람한테 새로 일어날 일이 아니에요. 다시.':'낱말이 겹치는 건 출제자가 놓은 자리예요. 선지에서 맞출 건 둘. 다시.');return}
+    const h=$('#h'+(n+1));const a=b.getBoundingClientRect();h.textContent=b.textContent;h.classList.remove('now');h.classList.add('filled');
+    const r=h.getBoundingClientRect();if(!still)h.animate([{transform:`translate(${a.left-r.left}px,${a.top-r.top}px) scale(.6)`},{transform:'none'}],{duration:600,easing:'cubic-bezier(.2,.8,.2,1)'});
+    b.disabled=true;n++;
+    if(n===1){$('#h2').classList.add('now');cap('<b>이미 일어난 일, 그리고 시키는 일.</b> 그럼 선지 가서는 뭘 맞춘다?')}
+    else{$('#bank').style.display='none';cap('<b>이미 일어난 일, 그리고 시키는 일. 동사 하나, 목적어 하나.</b> 이 한 줄이 다음 편지에서도 그대로 갑니다.');
+      at(900,()=>{$('#case').classList.add('on');$('#save').classList.add('on');$('#save').onclick=()=>{$('#save').textContent='내 기준에 넣었어요';$('#save').disabled=true}})}};
+},
+overlap(){
+  const A=['p','p','p','p','p','a','f','f','f'], B=['p','p','p','p','a','f','f','f','f'];
+  const cells=(arr,id)=>arr.map((c,k)=>`<div class="cell" data-c="${c}" data-k="${k}"></div>`).join('');
+  stage.innerHTML=`<div class="ov" id="ov">
+    <div class="strip"><div class="nm">수능 18번<br>동아리 편지</div><div class="cells" id="ca">${cells(A)}</div></div>
+    <div class="mid"></div>
+    <div class="strip"><div class="nm">9월 모의평가 18번<br>강의실 편지</div><div class="cells" id="cb">${cells(B)}</div></div>
+  </div>
+  <div class="legend" id="lg"><span class="a">이미 일어난 일</span><span class="b">시키는 일</span><span class="c">그 뒤</span></div>
+  <div class="rule" id="rule"><p><s>이미 일어난 일,</s> 그리고 <em>시키는 일.</em><br>동사 하나, 목적어 하나.</p></div>
+  <div class="but" id="but"><b>단,</b><span>결론 연결어만 믿으면 걸려요. 두 번째 편지에서는 연결어가 사정에도 붙어 있었습니다. 그럴 땐 묻습니다. 이게 받는 사람에게 새로 일어날 일인가.</span></div>
+  <button class="save" id="save">내 기준에 넣기</button>`;
+  const ca=$('#ca'), cb=$('#cb'), paint=(box)=>$$('.cell',box).forEach((c,n)=>at(n*90,()=>c.classList.add(c.dataset.c==='p'?'past':c.dataset.c==='a'?'ask':'after')));
+  cap('여러분, 두 편지 나란히 봐요. 동아리 편지, 강의실 편지. 달라 보이죠?');
+  at(1800,()=>{paint(ca);at(500,()=>paint(cb));at(900,()=>$('#lg').classList.add('on'));cap('앞쪽은 이미 일어난 일. 그리고 받는 사람한테 새로 일어날 일은 <b>따로 한 문장.</b>')});
+  at(5200,()=>{const w=$('.cell',ca).getBoundingClientRect().width+5;cb.style.transform=`translateX(${w}px)`;cap('시키는 일을 기준으로 맞춰 볼게요.')});
+  at(7200,()=>{$('#ov').classList.add('merged');cap('겹치니까 뼈대가 같아요. <b>앞은 전부 배경, 한 문장이 용건.</b>')});
+  at(9800,()=>{const fa=$('.cell[data-c="a"]',ca), fb=$('.cell[data-c="a"]',cb);
+    fa.insertAdjacentHTML('beforeend','<span class="frame up on">권하는 요청</span>');fb.insertAdjacentHTML('beforeend','<span class="frame down on">정한 일을 알리는 통보</span>');
+    cap('달랐던 것. 하나는 권하는 요청, 하나는 정한 일을 알린 통보. 알아 두라는 것도 시키는 일이야.')});
+  at(13000,()=>{const ma=$('.cell[data-k="2"]',ca), mb=$('.cell[data-c="a"]',cb);ma.classList.add('mark');
+    ma.insertAdjacentHTML('beforeend','<span class="pin up on"><span class="en">decided</span> 여기선 배경</span>');
+    $('.frame',mb).textContent='decided 여기선 용건';$('.frame',mb).style.cssText='box-shadow:inset 0 0 0 2px var(--twist);color:var(--twist)';
+    cap('같은 동사 <b>decided</b>도 한쪽에선 배경, 다른 쪽에선 용건이었어요. 낱말이 기준이 아니에요.')});
+  at(16400,()=>{$('#rule').classList.add('on');cap('<b>이미 일어난 일, 그리고 시키는 일. 동사 하나, 목적어 하나.</b>')});
+  at(18600,()=>{$('#but').classList.add('on');$('#save').classList.add('on')});
+  at(18700,()=>{const b=$('#save');if(b)b.onclick=()=>{b.textContent='내 기준에 넣었어요';b.disabled=true}});
+}};
+function show(name){clear();cur=name;$$('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.s===name));scenes[name]()}
+$$('.tabs button').forEach(b=>b.onclick=()=>show(b.dataset.s));
+$('#replay').onclick=()=>show(cur);
+show('judge');
+</script>
+</body>
+</html>

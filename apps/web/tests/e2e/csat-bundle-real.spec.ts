@@ -15,6 +15,9 @@ const SAMPLES = path.resolve(__dirname, '../../../../docs/csat-learner/samples')
 /** 다시 찍을 때 이전 장을 남기려면 접두어(예: SHOT_PREFIX=after-) — 장면 움직임이 끝날 때까지 기다린다 */
 const PREFIX = process.env.SHOT_PREFIX ?? ''
 const SETTLE = PREFIX ? 3_200 : 800
+/** 시안 비교 캡처(지시문 6 §2) — SHOT_DIR=v6 이면 장면마다 움직임 중간 · 끝 두 장을 samples/<유형>/<SHOT_DIR>/ 에. WIDTH 로 폭(375 등) */
+const SHOT_DIR = process.env.SHOT_DIR ?? ''
+const WIDTH = Number(process.env.WIDTH ?? 1440)
 
 type Walk = {
   id: string
@@ -83,7 +86,7 @@ test.use({ storageState: async ({}, use) => use(account ?? undefined) })
 for (const w of WALKS.filter((x) => !ONLY || ONLY.includes(x.id))) {
   test(`실서버 묶음 ${w.id} — 키보드만으로 완주하고 장면 6장을 찍는다`, async ({ page }) => {
     test.setTimeout(300_000)
-    await page.setViewportSize({ width: 1440, height: 900 })
+    await page.setViewportSize({ width: WIDTH, height: WIDTH < 600 ? 812 : 900 })
     const papers: Record<string, string | null> = {}
     const shot = async (name: string) => {
       // 원문 곁판 상태(dev-local = 로컬 PDF 가 붙음 · device/없음)를 기록한다
@@ -91,7 +94,26 @@ for (const w of WALKS.filter((x) => !ONLY || ONLY.includes(x.id))) {
       papers[name] = (await p.count()) ? await p.first().getAttribute('data-source') : null
       const drop = await page.getByTestId('bundle-paper').count()
       if (drop && papers[name] == null) papers[name] = 'no-pdf'
-      await page.screenshot({ path: path.join(SAMPLES, w.dir, `${PREFIX}${name}.png`), fullPage: true })
+      await page.screenshot({ path: path.join(SAMPLES, w.dir, SHOT_DIR, `${PREFIX}${name}.png`), fullPage: true })
+    }
+    /** 장면 하나 — 움직임 중간 한 장, 끝(박자가 다 놓임) 한 장. 장면 요소만 찍는다 */
+    const sceneShots = async (name: string, testId: string) => {
+      if (!SHOT_DIR) {
+        await page.waitForTimeout(SETTLE)
+        return shot(name)
+      }
+      const el = page.getByTestId(testId).first()
+      if (!(await el.count())) return shot(name) // 이 오답엔 짝 자료가 없다 — 글 공개만
+      await expect(el).toBeVisible()
+      await el.scrollIntoViewIfNeeded()
+      await page.waitForTimeout(1_900)
+      await el.screenshot({ path: path.join(SAMPLES, w.dir, SHOT_DIR, `${name}-mid.png`) })
+      await expect(async () => {
+        const [b, n] = await el.evaluate((x) => [Number(x.getAttribute('data-beat')), Number(x.getAttribute('data-total'))])
+        expect(b).toBeGreaterThanOrEqual(testId === 'bundle-overlay' ? 4 : n)
+      }).toPass({ timeout: 30_000 })
+      await page.waitForTimeout(1_200)
+      await el.screenshot({ path: path.join(SAMPLES, w.dir, SHOT_DIR, `${name}-end.png`) })
     }
 
     await page.goto(`/csat/bundle/${w.id}`)
@@ -102,8 +124,11 @@ for (const w of WALKS.filter((x) => !ONLY || ONLY.includes(x.id))) {
     const prepState = await page.locator('[data-testid^="bundle-paper-"][data-state]').evaluateAll((xs) => xs.map((x) => `${x.getAttribute('data-testid')}=${x.getAttribute('data-state')}`))
     await shot('01-start')
 
-    await press(page, 'bundle-task-1')
-    await expect(page.getByTestId('bundle-task-feedback')).toBeVisible()
+    // 처음 뜬 개발 서버 — 화면 스크립트가 붙기 전 누름은 무시된다. 반응이 올 때까지 다시 누른다
+    await expect(async () => {
+      if (!(await page.getByTestId('bundle-task-feedback').isVisible())) await press(page, 'bundle-task-1')
+      await expect(page.getByTestId('bundle-task-feedback')).toBeVisible({ timeout: 10_000 })
+    }).toPass({ timeout: 120_000 })
     await press(page, 'bundle-start')
 
     // 문항 1 — 같이 가는 길
@@ -137,12 +162,11 @@ for (const w of WALKS.filter((x) => !ONLY || ONLY.includes(x.id))) {
     await expect(page.getByTestId('bundle-contrast-ask')).toBeVisible({ timeout: 30_000 })
     await press(page, `bundle-contrast-map-s${w.wrong.tap}`)
     await expect(page.getByTestId('bundle-contrast-reveal')).toBeVisible()
-    await page.waitForTimeout(SETTLE)
-    await shot('03-contrast-reveal')
+    await sceneShots('03-contrast-reveal', `bundle-lure-scene-${w.wrong.choice}`)
+    if (SHOT_DIR) await shot('03-contrast-reveal-page')
     // 한 장면씩: 내 오답 어긋남 → 근거 → 정답 → (요청 시) 나머지 오답
     await press(page, 'bundle-scene-answer')
-    await page.waitForTimeout(SETTLE)
-    await shot('03a-answer-scene')
+    await sceneShots('03a-answer-scene', 'bundle-transform')
     if (await page.getByTestId('bundle-scene-others').count()) {
       await press(page, 'bundle-scene-others')
       const other = page.locator('[data-testid^="bundle-lure-other-"]').first()
@@ -160,7 +184,7 @@ for (const w of WALKS.filter((x) => !ONLY || ONLY.includes(x.id))) {
     if (PREFIX) await shot('05a-contrast-apart')
     await press(page, 'bundle-overlay-go', 30_000)
     await expect(page.getByTestId('bundle-criterion')).toBeVisible()
-    await page.waitForTimeout(SETTLE)
+    await sceneShots('05-contrast-overlay', 'bundle-overlay')
     await shot('05-contrast-page')
     await press(page, 'bundle-criterion-save')
     await press(page, 'bundle-to-transfer')

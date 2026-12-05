@@ -15,6 +15,7 @@ import type { Lecture } from '@/lib/csat/lecture/types'
 import { pauseAccepts, pauseHit, type FragmentKind, type FragmentPart, type FragmentPayload, type FragmentPause } from '@/lib/csat/bundles/model'
 
 import { fetchFragment } from './bundle-api'
+import { captionNodes } from './Scenes'
 import { SentenceMap } from './SentenceMap'
 import styles from './bundle.module.css'
 
@@ -178,7 +179,7 @@ export function FragmentPlayer({
       {mode === 'loading' ? <p className={styles.hint} role="status">강의를 여는 중이에요…</p> : null}
       {mode === 'playing' || mode === 'asking' || mode === 'answered' ? (
         <p className={`${styles.caption} break-keep`} aria-live="polite" data-testid={`${testId}-caption`}>
-          {cue ? cue.segments.map((g, k) => (g.lang === 'en-US' ? <em key={k} lang="en">{` ${g.text} `}</em> : <span key={k}>{g.text} </span>)) : null}
+          {cue ? cue.segments.map((g, k) => (g.lang === 'en-US' ? <em key={k} lang="en">{` ${g.text} `}</em> : <span key={k}>{captionNodes(g.text)} </span>)) : null}
         </p>
       ) : null}
       {mode === 'playing' ? (

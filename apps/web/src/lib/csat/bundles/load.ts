@@ -14,7 +14,7 @@ import { speakSegments } from '@/lib/csat/lecture/speakable'
 import type { LectureCue, LectureRole, LectureSegment } from '@/lib/csat/lecture/types'
 import { withComputedTimes } from '@/lib/csat/lecture/validate'
 
-import type { BundleDef, ContrastReveal, FragmentKind, FragmentPart, FragmentPause, FragmentPayload, ItemReveal, PublicBundle, PublicBundleItem, TaskGrade } from './model'
+import { DEFAULT_SCENE_WORDS, type BundleDef, type ContrastReveal, type FragmentKind, type FragmentPart, type FragmentPause, type FragmentPayload, type ItemReveal, type PublicBundle, type PublicBundleItem, type TaskGrade } from './model'
 import blank01 from './blank-01.json'
 import blank01Lecture from './blank-01.lecture.json'
 import gist01 from './gist-01.json'
@@ -136,7 +136,7 @@ export function gradeTask(def: BundleDef, pick: number): TaskGrade {
 export function itemRevealOf(def: BundleDef, itemId: string): ItemReveal | null {
   const n = def.itemNotes[itemId]
   if (!n) return null
-  return { itemId, roles: n.roles ?? [], roleLabels: def.roleLabels, evidence: n.evidence, support: n.support ?? [], lureSpots: n.lureSpots ?? {}, lureHow: n.lureHow ?? {}, frame: n.frame ?? n.speechAct ?? null, cue: n.cue ?? '', pairs: { answer: n.pairs?.answer ?? [], lures: n.pairs?.lures ?? {} } }
+  return { itemId, roles: n.roles ?? [], roleLabels: def.roleLabels, evidence: n.evidence, support: n.support ?? [], lureSpots: n.lureSpots ?? {}, lureHow: n.lureHow ?? {}, frame: n.frame ?? n.speechAct ?? null, cue: n.cue ?? '', pairs: { answer: n.pairs?.answer ?? [], lures: n.pairs?.lures ?? {} }, scene: def.scene ?? DEFAULT_SCENE_WORDS }
 }
 
 export function studyItemIds(def: BundleDef): string[] {
@@ -149,6 +149,8 @@ export function contrastRevealOf(def: BundleDef): ContrastReveal {
     criterion: def.criterion,
     roleLabels: def.roleLabels,
     maps: studyItemIds(def).map((id) => ({ itemId: id, roles: def.itemNotes[id]?.roles ?? [], evidence: def.itemNotes[id]?.evidence ?? [], frame: def.itemNotes[id]?.frame ?? def.itemNotes[id]?.speechAct ?? null })),
+    scene: def.scene ?? DEFAULT_SCENE_WORDS,
+    refrain: BUNDLES[def.id]?.lecture?.refrain ?? null,
   }
 }
 

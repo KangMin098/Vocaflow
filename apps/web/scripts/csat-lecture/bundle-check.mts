@@ -350,6 +350,19 @@ if (V22) {
   if (knows > 2) problems.push(`전체: v2.2 「~를 아니까」 ${knows}회 — 묶음당 두 번까지`)
 }
 if (!anyKoAddress) problems.push('전체: 학습자를 「여러분」으로 부르지 않는다')
+// 지시문 6 §3 — 대조 표시(marks)의 자리가 그 낱말이 든 문장인가(메모 속 영어 낱말이 그 문장 원문에 있어야 한다)
+{
+  const marks = (JSON.parse(fs.readFileSync(BUNDLE_JSON, 'utf8')) as { contrast?: { marks?: { item: string; at: number; note: string }[] } }).contrast?.marks ?? []
+  for (const m of marks) {
+    const words = m.note.match(/[A-Za-z][A-Za-z'-]+/g) ?? []
+    const src = byId.get(m.item)?.source.sentences.find((s) => s.k === m.at)?.text
+    if (!src) problems.push(`대조 표시 ${m.item}@${m.at}: 그 문장이 원문에 없다`)
+    else if (words.length && !words.some((w) => new RegExp(`\\b${w}`, 'i').test(src))) {
+      const right = byId.get(m.item)?.source.sentences.filter((s) => words.some((w) => new RegExp(`\\b${w}`, 'i').test(s.text))).map((s) => s.k)
+      problems.push(`대조 표시 ${m.item}@${m.at}: 「${words.join(' ')}」 가 그 문장에 없다(든 문장: ${right?.join(', ') || '없음'})`)
+    }
+  }
+}
 
 console.log(lines.join('\n'))
 if (problems.length) {
