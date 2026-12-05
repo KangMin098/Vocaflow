@@ -14,6 +14,9 @@ import type { DcpStage } from '@/components/practice/DcpPlayer'
 import { pickExplanationText, type DcpChoicePayload, type DcpItem } from '@/lib/learner/dcp'
 import { isBankChoiceDcpType, isChoiceDcpType } from '@/lib/learner/dcp-types'
 import { judgmentRoute } from './judgment-routes'
+import type { GuideLecture } from '@/lib/csat/lecture/types'
+import { GuideLecturePlayer } from '../../lecture/GuideLecturePlayer'
+import { L5_PRESENT } from './JudgmentRouteV2'
 import { circled, guideRegionsOf, piecesOf, quoteRanges, splitExplanation, type GuideRegion, type Range } from './stagedRead'
 import s from './staged.module.css'
 
@@ -24,7 +27,7 @@ export function guidedFor(itemType: string, items: readonly DcpItem[]): boolean 
 }
 
 /** 학습지도 꼭지 화면의 단계 재생 — 선택지 문항만. 밑줄 · 순서 · 넣기 문항은 null(기본 화면) */
-export function lessonStage(): DcpStage {
+export function lessonStage(lecture: GuideLecture | null = null): DcpStage {
   return {
     answer: (item, ctx) => {
       if (!(isChoiceDcpType(item.type) || isBankChoiceDcpType(item.type))) return null
@@ -32,7 +35,7 @@ export function lessonStage(): DcpStage {
       const regions = guideRegionsOf(item.type, payload)
       const route = judgmentRoute(item.type)
       if (!regions || !route) return null
-      return <StagedAnswer key={item.id} payload={payload} regions={regions} steps={route.steps} detail={route.detail} submitting={ctx.submitting} onSubmit={ctx.onSubmit} />
+      return <StagedAnswer key={item.id} payload={payload} regions={regions} steps={route.steps} detail={route.detail} submitting={ctx.submitting} onSubmit={ctx.onSubmit} lecture={lecture} />
     },
     wrong: (item, ctx) => {
       if (!(isChoiceDcpType(item.type) || isBankChoiceDcpType(item.type)) || !ctx.result.answerKey) return null
@@ -63,15 +66,17 @@ function LitPassage({ payload, lit, mode, label }: { payload: DcpChoicePayload; 
   )
 }
 
-function StagedAnswer({ payload, regions, steps, detail, submitting, onSubmit }: { payload: DcpChoicePayload; regions: [GuideRegion, GuideRegion, GuideRegion]; steps: readonly string[]; detail: readonly string[]; submitting: boolean; onSubmit: (a: { choice: number }) => void }) {
+function StagedAnswer({ payload, regions, steps, detail, submitting, onSubmit, lecture = null }: { payload: DcpChoicePayload; regions: [GuideRegion, GuideRegion, GuideRegion]; steps: readonly string[]; detail: readonly string[]; submitting: boolean; onSubmit: (a: { choice: number }) => void; lecture?: GuideLecture | null }) {
   const [step, setStep] = useState<number | null>(null)
   const r = step === null ? null : regions[step]!
   const guide = (
     <div className={s.guide} data-testid="staged-guide" data-step={step ?? 'none'}>
+      {/* 길 강의 L5 — 그 유형의 첫 꼭지일 때만(BankLessonRunner l5Of) 글자 링크 · 판단 단추가 강의의 대상 */}
+      {lecture && <GuideLecturePlayer lecture={lecture} present={L5_PRESENT} testid="lecture-l5" />}
       <ul className={s.steps} aria-label="판단 순서 — 누르면 지문에서 볼 곳이 밝아져요">
         {steps.map((label, i) => (
           <li key={label}>
-            <button type="button" className={s.step} aria-pressed={step === i} onClick={() => setStep(step === i ? null : i)} data-testid={`staged-step-${i}`}>
+            <button type="button" className={s.step} aria-pressed={step === i} onClick={() => setStep(step === i ? null : i)} data-testid={`staged-step-${i}`} data-lecture-target={lecture ? `lesson:route:${i + 1}` : undefined}>
               <small>판단 {i + 1}</small>{label}
             </button>
           </li>

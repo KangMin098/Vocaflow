@@ -143,9 +143,10 @@ export function BankLessonRunner({ lesson, items, dropped, productId, all = [], 
   const walkEl = useWalk ? <LessonWalkV2 data={walk!} saved={finish === 'saved'} next={next} mapHref={backHref} score={score} /> : null
   const isInsertRun = screenV2 && lesson.itemType === 'insert' && items.every((i) => i.type === 'insert')
   // 단계 재생은 새 화면에서만 — 풀기 전 볼 곳(유형 규칙이 서는 꼭지) · 틀린 뒤 지문을 남긴 차례(선택지 문항 전부)
-  const stage = useMemo(() => (screenV2 ? lessonStage() : undefined), [screenV2])
   const guided = screenV2 && guidedFor(lesson.itemType, items)
-  const l5 = screenV2 ? l5Of(lesson, all) : null
+  const l5 = useMemo(() => (screenV2 ? l5Of(lesson, all) : null), [screenV2, lesson, all])
+  // 단계 재생 유형에도 L5 — 판단 단추(lesson:route:N)를 강의가 가리킨다. 그 유형의 첫 꼭지일 때만(l5)
+  const stage = useMemo(() => (screenV2 ? lessonStage(guided ? l5 : null) : undefined), [screenV2, guided, l5])
 
   return <>{plainTree((
     <main className={`${screenV2 ? journey.screen + ' ' : ''}mx-auto max-w-3xl break-keep px-6 py-8 text-[var(--t1)]`} data-testid="bank-lesson" data-lesson={lesson.lessonId}>

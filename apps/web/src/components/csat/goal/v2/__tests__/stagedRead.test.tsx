@@ -7,6 +7,8 @@ import { DcpPlayer } from '@/components/practice/DcpPlayer'
 import type { DcpChoicePayload, DcpItem } from '@/lib/learner/dcp'
 import { guideRegionsOf, piecesOf, quoteRanges, sentenceRanges, splitExplanation } from '../stagedRead'
 import { guidedFor, lessonStage, wrongChunksOf } from '../StagedChoice'
+import { judgmentRoute } from '../judgment-routes'
+import { lectureL5 } from '@/lib/csat/lecture/guide-scripts'
 
 const IMP = 'People often praise speed. But a river that runs too fast carves no valley. Depth needs time to settle. So we should slow down.'
 const imp: DcpChoicePayload = { passage: IMP, choices: ['가', '나', '다', '라', '마'], stemKo: '밑줄 친 부분이 의미하는 바는?', underline: 'a river that runs too fast carves no valley', summarySentence: null }
@@ -120,6 +122,15 @@ describe('화면', () => {
     expect(html).toContain('판단 1')
     expect(html).not.toContain('<details')
     expect(html).not.toContain('data-dim="true"')
+  })
+  it('L5 강의: 넣으면 판단 단추에 lesson:route:N 과 글자 링크 · 안 넣으면 둘 다 없음', () => {
+    const lec = lectureL5('implication', judgmentRoute('implication'))!
+    const on = renderToStaticMarkup(<DcpPlayer items={[item('implication', imp)]} stage={lessonStage(lec)} />)
+    for (const n of [1, 2, 3]) expect(on).toContain(`data-lecture-target="lesson:route:${n}"`)
+    expect(on).toContain('lecture-l5')
+    const off = renderToStaticMarkup(<DcpPlayer items={[item('implication', imp)]} stage={lessonStage()} />)
+    expect(off).not.toContain('lesson:route:')
+    expect(off).not.toContain('lecture-l5')
   })
   it('stage 를 넣지 않은 다른 화면은 그대로(단계 · 지문 교체 없음)', () => {
     const html = renderToStaticMarkup(<DcpPlayer items={[item('implication', imp)]} />)
