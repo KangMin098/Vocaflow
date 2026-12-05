@@ -78,10 +78,13 @@ const BANNED = [/나가요|나가는\s*거|나가지|나가$/, /김지영/, /영
 const RANGE: Record<string, [number, number]> = { open: [25, 45], transform: [50, 75], 'lure-long': [24, 60], 'lure-short': [5, 20] }
 const SENT_MAX = 45
 /** 강의 서수 금지 — 화면이 sentence:k 강조로 위치를 보이므로 「넷째 문장」은 쓸모없고 틀리기 쉽다(금표본 심사 2026-12-05: 탈락 4건 중 3건) */
+const ORDINAL_TARGET = String.raw`(?:문장|줄|단락|문단|밑줄|칸)`
 const ORDINAL = [
-  /(?:첫|둘|두|셋|세|넷|네|다섯|여섯|일곱|여덟|아홉|열|열한|열두|열셋|열세|열넷|열네|열다섯|스물)\s*(?:번)?\s*째\s*(?:문장|줄|단락|문단)/,
-  /\d+\s*번\s*째\s*(?:문장|줄|단락|문단)/,
-  /(?:문장|단락|문단)\s*\d+\s*번/,
+  new RegExp(String.raw`(?:첫|둘|두|셋|세|넷|네|다섯|여섯|일곱|여덟|아홉|열|열한|열두|열셋|열세|열넷|열네|열다섯|스물)\s*(?:번)?\s*째\s*` + ORDINAL_TARGET),
+  new RegExp(String.raw`(?<![가-힣])첫\s*` + ORDINAL_TARGET),
+  new RegExp(String.raw`마지막\s*` + ORDINAL_TARGET),
+  new RegExp(String.raw`\d+\s*번\s*째\s*` + ORDINAL_TARGET),
+  /(?:문장|단락|문단|밑줄|칸)\s*\d+\s*번/,
 ]
 /** 회차 파일 안에서 같은 문장(공백 · 문장부호 제외 10자 이상)이 이 횟수 이상이면 틀 문장 — 2차 심사(2026-12-05)에서 「정확하게 얘기합시다」 같은 짧은 틀이 2회씩 되풀이돼 3→2 · 15→10자로 낮춤 */
 const REPEAT_MAX = 2
@@ -358,9 +361,92 @@ const VOICE_POLITE = /(?:요|죠|니다|니까)$/
 const VOICE_SHORT_MAX = 12
 const voiceEnd = (s: string) => s.replace(/「[^」]*」/g, '').replace(/[\s.?!…"'”’,~]+$/, '').trim()
 /** 되묻기 = `//` 한 번 + 물음으로 끝난 말 조각 바로 뒤에 답이 오는 자리(금표본 2026#18 「이게 학생한테 뭘까?」 → 다음 cue 「배경이에요」) */
-const turnBacks = (f: Frag) => {
+type TurnBack = { q: string; a: string }
+/** 되묻기 자리(물음 · 답) — 위 정의 그대로 자리를 뽑는다. 세는 것은 내용 낱말 판정(딱지 막이 ㉡) 뒤다 */
+function turnBackPairs(f: Frag): TurnBack[] {
   const ss = f.cues.flatMap((c) => c.s.filter((x): x is string => typeof x === 'string'))
-  return ss.reduce((n, s, i) => n + (s.split('//').length - 1) + (/\?\s*$/.test(s) && i + 1 < ss.length && !/\?\s*$/.test(ss[i + 1]) ? 1 : 0), 0)
+  const out: TurnBack[] = []
+  ss.forEach((s, i) => {
+    const parts = s.split('//').map((x) => x.trim())
+    const next = i + 1 < ss.length ? ss[i + 1].split('//')[0].trim() : ''
+    for (let j = 0; j + 1 < parts.length; j++) out.push({ q: parts[j], a: parts[j + 1] || (j + 2 === parts.length ? next : '') })
+    if (/\?\s*$/.test(s) && i + 1 < ss.length && !/\?\s*$/.test(ss[i + 1])) out.push({ q: parts.at(-1) ?? s, a: ss[i + 1].split('//')[0].trim() })
+  })
+  return out
+}
+
+// ── 딱지 막이(검수 세션 20:20 KST · INBOX 즉시 2) — 화법 하한보다 먼저 본다, 실패 ─────────────
+// 하한을 넘기려고 붙인 「// 왜? // 봐 봐. // 됐지?」 꼴을 막는다.
+//   ㉠ 같은 되묻기+답이 회차 파일 2문항 이상 ㉡ 되묻기는 문항 내용 낱말을 담아야 센다(하한 ② 셈에도 적용)
+//   ㉢ 한 cue 의 한 말 조각 안 `//` 3개 이상 잇달아 ㉣ open 첫 문장 틀(「」 속 · 내용 낱말을 지운 꼴)이 다른 문항과 같다
+const TAG_STOP = new Set(['왜', '봐', '봐요', '됐지', '됐죠', '됐어', '됐어요', '그렇지', '그렇죠', '그래', '그래요', '다음', '문장', '문장은', '이거', '이게', '그거', '그게', '뭐', '뭐야', '뭐죠', '뭘까', '맞지', '맞죠', '맞아', '맞아요', '아니', '아니야', '아니죠', '근데', '그럼', '여러분', '이제', '여기', '거기', '어디', '이건', '그건', '정답', '선지', '지문', '번째', '출제자', '학생', '문제', '함정', '근거', '이번', '무엇', '어떻게', '그래서', '그러면', '그렇다면', '하나', '두개', '진짜', '정말', '바로', '다시', '먼저'])
+const KO_TAIL = /(?:으로는|으로|에서|에게|까지|부터|처럼|보다|이라는|라는|이에요|예요|이다|하다|한다|했다|된다|되는|하는|하고|이고|에는|이야|과|와|은|는|이|가|을|를|의|에|도|만|로|요|죠|야|지)$/
+/** 내용 낱말 후보 — 한국어 2자 이상(끝 조사 · 어미를 덜어 냄) · 영어 2자 이상 비불용어 */
+const contentTokens = (s: string): string[] => [
+  ...words(s).filter((w) => w.length >= 2 && !EN_STOP.has(w)),
+  ...(s.match(/[가-힣]+/g) ?? []).map((w) => w.replace(KO_TAIL, '')).filter((w) => w.length >= 2 && !TAG_STOP.has(w)),
+]
+/** 문항 내용 낱말 — 지문 · 선지 · 발문(--source 있을 때) + 분석 글(note 짝 · lureHow · case_line) */
+function itemContentSet(it: ItemEntry, src?: Source): string[] {
+  const texts: string[] = [it.case_line?.cue ?? '', ...(it.case_line?.quotes ?? []), ...Object.values(it.note.lureHow ?? {})]
+  for (const pr of [...(it.note.pairs?.answer ?? []), ...Object.values(it.note.pairs?.lures ?? {}).flat()]) texts.push(pr.from, pr.to, pr.k)
+  if (src) texts.push(...src.sentences.map((x) => x.text), ...choiceTexts(src.choices), src.stem ?? '')
+  // 원천이 없을 때(--voice-only)는 이 문항의 영어 인용 · 오답 조각 · 멈춤 보기가 지문 · 선지 말을 옮긴 자리다(한국어 풀이 허용)
+  if (it.lecture) {
+    for (const l of Object.values(it.lecture.lures)) for (const f of [l.long, l.short]) if (f) texts.push(...stringsOf(f))
+    for (const f of [it.lecture.open, it.lecture.transform]) {
+      for (const c of f.cues) for (const x of c.s) if (typeof x !== 'string') texts.push('en' in x ? x.en : x.to)
+      for (const ps of (f.pauses ?? []) as { prompt?: string; options?: string[] }[]) texts.push(...(ps.options ?? []))
+    }
+  }
+  return [...new Set(texts.filter((x): x is string => typeof x === 'string').flatMap(contentTokens))]
+}
+const tokHit = (w: string, hay: string[]) => hay.some((h) => w === h || (Math.min(w.length, h.length) >= 2 && (h.startsWith(w) || w.startsWith(h))))
+const hasContent = (text: string, hay: string[]) => contentTokens(text).some((w) => tokHit(w, hay))
+const tbKey = (t: TurnBack) => `${repeatKey(t.q)}→${repeatKey(t.a)}`
+let TB_HAY = new Map<ItemEntry, string[]>()
+const turnBacks = (f: Frag, it?: ItemEntry) => {
+  const hay = it ? TB_HAY.get(it) : undefined
+  return turnBackPairs(f).filter((t) => !hay || hasContent(`${t.q} ${t.a}`, hay)).length
+}
+/** open 첫 문장 틀 — 「」 속 · 영어 · 내용 낱말을 지운 꼴(공백 · 문장부호 제외) */
+function openFrame(it: ItemEntry): string {
+  if (!it.lecture) return ''
+  const first = sentencesOf(it.lecture.open).find((x) => /[가-힣]/.test(x)) ?? ''
+  const hay = TB_HAY.get(it) ?? []
+  let f = first.replace(/「[^」]*」/g, '「」').replace(/[«"“][^»"”]*[»"”]/g, '「」').replace(/[A-Za-z']+/g, '')
+  for (const w of (f.match(/[가-힣]+/g) ?? []).map((x) => x.replace(KO_TAIL, '')).filter((x) => x.length >= 2 && tokHit(x, hay))) f = f.split(w).join('')
+  return repeatKey(f)
+}
+function tagStopper(it: ItemEntry, pairCount: Map<string, number>, frameCount: Map<string, number>): string[] {
+  const out: string[] = []
+  if (!it.lecture) return out
+  const hay = TB_HAY.get(it) ?? []
+  const frags: [string, Frag][] = [['open', it.lecture.open], ['transform', it.lecture.transform], ...Object.entries(it.lecture.lures).flatMap(([n, l]) => [[`lure ${n} long`, l.long], [`lure ${n} short`, l.short]] as [string, Frag][])]
+  for (const [label, f] of frags) {
+    for (const t of turnBackPairs(f)) {
+      const n = pairCount.get(tbKey(t)) ?? 0
+      if (n >= 2) out.push(`딱지 ㉠: ${label} 되묻기 「${t.q.slice(0, 12)} → ${t.a.slice(0, 12)}」가 회차 ${n}문항에 글자 그대로`)
+    }
+    for (const c of f.cues) {
+      const n = Math.max(0, ...c.s.map((x) => (typeof x === 'string' ? x.split('//').length - 1 : 0)))
+      if (n >= 3) out.push(`딱지 ㉢: ${label} 한 말 조각에 // ${n}개 잇달아`)
+    }
+  }
+  const empty = [it.lecture.open, it.lecture.transform].flatMap(turnBackPairs).filter((t) => !hasContent(`${t.q} ${t.a}`, hay))
+  if (empty.length && process.env.TAG_DEBUG) console.error(empty.map((t) => `${t.q} → ${t.a}`).join(' ¦ '))
+  // 실패는 내용 없는 되묻기가 한 조각 안에 2개 이상 잇달아 붙은 꼴(「// 왜? // 봐 봐. // 됐지?」) — 한 개는 하한 ② 셈에서 0회로만 친다
+  for (const [label, f] of frags) {
+    const ps = turnBackPairs(f)
+    for (let i = 0; i + 1 < ps.length; i++)
+      if (!hasContent(`${ps[i].q} ${ps[i].a}`, hay) && !hasContent(`${ps[i + 1].q} ${ps[i + 1].a}`, hay)) {
+        out.push(`딱지 ㉡: ${label} 내용 낱말 없는 되묻기 잇달아(「${ps[i].q.slice(0, 10)}」 「${ps[i + 1].q.slice(0, 10)}」 — 하한 ② 셈에서 0회)`)
+        break
+      }
+  }
+  const fr = openFrame(it)
+  if (fr.length >= 4 && (frameCount.get(fr) ?? 0) >= 2) out.push(`딱지 ㉣: open 첫 문장 틀이 회차 ${frameCount.get(fr)}문항과 같다(「${fr.slice(0, 16)}」)`)
+  return [...new Set(out)]
 }
 const countIn = (hay: string, needle: string) => (needle ? flat(hay).split(flat(needle)).length - 1 : 0)
 const VOICE_RULES = ['①', '②', '③', '④', '⑤', '⑥'] as const
@@ -388,9 +474,9 @@ function voiceMetrics(it: ItemEntry): VoiceMetrics {
   const longs = Object.values(it.lecture.lures).map((l) => l.long).filter(Boolean)
   m.openQuote = /「[^」]+」/.test(stringsOf(open).join(' '))
   m.misconceptionAt = sentencesOf(open).filter((s) => /[가-힣]/.test(s)).findIndex((s) => VOICE_MISCONCEPTION.test(s)) + 1
-  m.tbOpen = turnBacks(open)
-  m.tbTransform = turnBacks(transform)
-  if (longs.length) m.tbLureMax = Math.max(...longs.map(turnBacks))
+  m.tbOpen = turnBacks(open, it)
+  m.tbTransform = turnBacks(transform, it)
+  if (longs.length) m.tbLureMax = Math.max(...longs.map((f) => turnBacks(f, it)))
   const ends = [...sentencesOf(open), ...sentencesOf(transform)].filter((s) => /[가-힣]/.test(s) && !LINES.has(repeatKey(s))).map(voiceEnd).filter((s) => /[가-힣]$/.test(s))
   m.casual = ends.filter((s) => VOICE_CASUAL.test(s)).length
   m.polite = ends.filter((s) => VOICE_POLITE.test(s)).length
@@ -455,12 +541,25 @@ const report: Record<string, string[]> = {}
 const voiceReport: Record<string, string[]> = {}
 const voiceWarn: Record<string, string[]> = {}
 const voiceMetricsOut: Record<string, VoiceMetrics> = {}
+const tagReport: Record<string, string[]> = {}
+TB_HAY = new Map(Object.entries(file.items).map(([id, it]) => [it, itemContentSet(it, sources.get(id))]))
+const tbPairCount = new Map<string, number>()
+const frameCount = new Map<string, number>()
+for (const it of Object.values(file.items)) {
+  if (!it.lecture) continue
+  const all = [it.lecture.open, it.lecture.transform, ...Object.values(it.lecture.lures).flatMap((l) => [l.long, l.short])]
+  for (const k of new Set(all.flatMap(turnBackPairs).map(tbKey))) tbPairCount.set(k, (tbPairCount.get(k) ?? 0) + 1)
+  const fr = openFrame(it)
+  if (fr) frameCount.set(fr, (frameCount.get(fr) ?? 0) + 1)
+}
 for (const [id, it] of Object.entries(file.items)) {
   if (ONLY && id !== ONLY) continue
   const p: string[] = []
   // 화법 하한 — 원천 자료 없이도 본다
   const vAll = voiceFloor(it)
-  const vf = vAll.filter((v) => !v.warn).map((v) => `화법 하한 ${v.rule}: ${v.msg}`)
+  const tags = tagStopper(it, tbPairCount, frameCount)
+  tagReport[id] = tags
+  const vf = [...tags, ...vAll.filter((v) => !v.warn).map((v) => `화법 하한 ${v.rule}: ${v.msg}`)]
   voiceReport[id] = vf
   voiceWarn[id] = vAll.filter((v) => v.warn).map((v) => `화법 경고 ${v.rule}: ${v.msg}`)
   voiceMetricsOut[id] = voiceMetrics(it)
@@ -646,7 +745,8 @@ if (VOICE_METRICS) {
 if (VOICE_ONLY) {
   const vids = Object.keys(voiceReport)
   const vok = vids.filter((id) => !voiceReport[id].length)
-  console.log(`${file.exam}: 화법 하한 통과 ${vok.length}/${vids.length}`)
+  console.log(`${file.exam}: 화법 하한 통과 ${vok.length}/${vids.length} · 딱지 막이 실패 ${vids.filter((id) => tagReport[id].length).length}`)
+  for (const r of ['㉠', '㉡', '㉢', '㉣']) console.log(` 딱지 ${r} 실패 ${vids.filter((id) => tagReport[id].some((m) => m.startsWith(`딱지 ${r}`))).length}`)
   for (const r of VOICE_RULES) console.log(` 규칙 ${r} 실패 ${vids.filter((id) => voiceReport[id].some((m) => m.startsWith(`화법 하한 ${r}`))).length}`)
   for (const id of vids) if (voiceReport[id].length) console.log(` · ${id}: ${voiceReport[id].join(' / ')}`)
   for (const id of vids) if (voiceWarn[id].length) console.log(` ! ${id}: ${voiceWarn[id].join(' / ')}`)
