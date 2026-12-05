@@ -30,7 +30,19 @@ const { createClient } = await import('@supabase/supabase-js')
 const db = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY)
 
 const dir = path.join(here, `v${rung}`)
-const reviews = JSON.parse(fs.readFileSync(path.join(dir, 'review.json'), 'utf8'))
+const rawReviews = JSON.parse(fs.readFileSync(path.join(dir, 'review.json'), 'utf8'))
+const reviews = Array.isArray(rawReviews)
+  ? rawReviews
+  : rawReviews.texts ?? rawReviews.episodes ?? rawReviews.items ?? rawReviews.reviews
+if (!Array.isArray(reviews)) throw new Error('review.json 에서 검수 배열(texts·episodes·items·reviews)을 못 찾았다')
+/** 검수자 age_band 표기("kids" · "PASS (kids/all)" · "PASS")를 기준 값 하나로. 「PASS」만 있으면 어린이 이야기 묶음이라 kids. */
+const bandOf = (v) => {
+  const s = String(v ?? '').toLowerCase()
+  // 띠 값은 맨 앞 낱말이거나 「PASS (kids/all)」처럼 괄호 안이 띠 값뿐일 때만 — 설명 문장 속 「adult present」는 띠가 아니다.
+  const m = s.match(/^(kids|teen|all|adult)(?![a-z])/) ?? s.match(/^(?:pass|ok)\s*\((kids|teen|all|adult)(?:\/(?:kids|teen|all|adult))*\)/)
+  if (m) return m[1]
+  return /^(pass|ok)(?![a-z])/.test(s) ? 'kids' : null
+}
 const rawTexts = JSON.parse(fs.readFileSync(path.join(dir, 'texts.json'), 'utf8'))
 const texts = Array.isArray(rawTexts) ? rawTexts : rawTexts.texts
 if (reviews.length !== texts.length) throw new Error(`검수 ${reviews.length}건 ≠ 글 ${texts.length}건`)
@@ -85,11 +97,12 @@ texts.forEach((t, i) => {
   if (fixed && Array.isArray(r.fixes) && r.fixes.length) o6Reason += ` · 수정 제안 ${r.fixes.length}건`
   out.push({ article_id: row.id, content_hash: row.content_hash, gate: 'O6', verdict: 'PASS', reason: fixNote + o6Reason })
   // O4
-  if (r.age_band && row.age_band == null) ages.push({ asset: 'articles', id: row.id, age_band: r.age_band, reason: `7막 V${rung} 검수(act7-v${rung}) 연령 판정 — 어린이 이야기` })
+  const band = bandOf(r.age_band)
+  if (band && row.age_band == null) ages.push({ asset: 'articles', id: row.id, age_band: band, reason: `7막 V${rung} 검수(act7-v${rung}) 연령 판정 「${String(r.age_band)}」 — 어린이 이야기` })
 })
 
 const reviewDoc = {
-  reviewer: `act7-v${rung}-reviewer`,
+  reviewer: typeof rawReviews?.reviewer === 'string' ? rawReviews.reviewer : `act7-v${rung}-reviewer`,
   model: 'claude-opus-5-5',
   reviewed_at: new Date().toISOString(),
   chunk: `act7-v${rung}`,

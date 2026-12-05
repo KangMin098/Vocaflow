@@ -1,0 +1,428 @@
+{
+  "reviewer": "act7-v0-reviewer",
+  "model": "claude-opus-5-5",
+  "reviewed_at": "2026-12-05T11:52:48.833Z",
+  "chunk": "act7-v0",
+  "reviews": [
+    {
+      "article_id": "fe2d7b1f-b8a5-4cb0-bf0e-869f2dd1aa13",
+      "content_hash": "aab379183494dc5f8fbe6bb72b8bc5f0986672a97ada12ab4d1ac19e536f56dd",
+      "gate": "O2",
+      "verdict": "NA",
+      "reason": "이야기 글 — 확인할 사실 주장 없음"
+    },
+    {
+      "article_id": "fe2d7b1f-b8a5-4cb0-bf0e-869f2dd1aa13",
+      "content_hash": "aab379183494dc5f8fbe6bb72b8bc5f0986672a97ada12ab4d1ac19e536f56dd",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법·자연스러움 문제 없음"
+    },
+    {
+      "article_id": "76bcd260-65fa-46cf-bfea-afc043643d2f",
+      "content_hash": "21c23e6e4fb1d3af9377c48353f8572f0fa897834f2865bbb1581fcef8ae1330",
+      "gate": "O2",
+      "verdict": "NA",
+      "reason": "이야기 글 — 확인할 사실 주장 없음"
+    },
+    {
+      "article_id": "76bcd260-65fa-46cf-bfea-afc043643d2f",
+      "content_hash": "21c23e6e4fb1d3af9377c48353f8572f0fa897834f2865bbb1581fcef8ae1330",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "(경고) 'a red top in the grass' is unclear for pre-readers · 수정 제안 1건"
+    },
+    {
+      "article_id": "27e1463f-7dd8-49ea-a25b-e8c0af60a820",
+      "content_hash": "693d4168dfb6a7f2ffffe325177c6bf21fd42a78eb10fce9a502631520ef0252",
+      "gate": "O2",
+      "verdict": "NA",
+      "reason": "이야기 글 — 확인할 사실 주장 없음"
+    },
+    {
+      "article_id": "27e1463f-7dd8-49ea-a25b-e8c0af60a820",
+      "content_hash": "693d4168dfb6a7f2ffffe325177c6bf21fd42a78eb10fce9a502631520ef0252",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "(수정 반영) 검수 지적을 집필자가 고친 본문 · (수정 반영) FAIL: 'a rain day' is ungrammatical; 'on a paper' is unnatural · 수정 제안 4건"
+    },
+    {
+      "article_id": "1c642f51-4389-423e-94d7-a9b099b6478a",
+      "content_hash": "7222cb7830bca5ad152892c6d9a227e7245b8ec1f54f36dd1be1dd10350bd8f2",
+      "gate": "O2",
+      "verdict": "NA",
+      "reason": "이야기 글 — 확인할 사실 주장 없음"
+    },
+    {
+      "article_id": "1c642f51-4389-423e-94d7-a9b099b6478a",
+      "content_hash": "7222cb7830bca5ad152892c6d9a227e7245b8ec1f54f36dd1be1dd10350bd8f2",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "(경고) 'gets the warm water' slightly odd · 수정 제안 2건"
+    },
+    {
+      "article_id": "d602142b-a52e-474b-9dc9-8581495ce977",
+      "content_hash": "06f8d4b4e50d30a732435376ede2025091feefeda01af3f79d442b100225bd72",
+      "gate": "O2",
+      "verdict": "NA",
+      "reason": "이야기 글 — 확인할 사실 주장 없음"
+    },
+    {
+      "article_id": "d602142b-a52e-474b-9dc9-8581495ce977",
+      "content_hash": "06f8d4b4e50d30a732435376ede2025091feefeda01af3f79d442b100225bd72",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법·자연스러움 문제 없음"
+    },
+    {
+      "article_id": "00ad7047-812f-487d-af3b-3512e3d4323f",
+      "content_hash": "de7c4503b4a3d5fe219265294885e4117aa5d88fc863924286ecffd3695c81d5",
+      "gate": "O2",
+      "verdict": "NA",
+      "reason": "이야기 글 — 확인할 사실 주장 없음"
+    },
+    {
+      "article_id": "00ad7047-812f-487d-af3b-3512e3d4323f",
+      "content_hash": "de7c4503b4a3d5fe219265294885e4117aa5d88fc863924286ecffd3695c81d5",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "(수정 반영) 검수 지적을 집필자가 고친 본문 · (수정 반영) FAIL: 'She pulls a little.' has no object; reader cannot tell what she does with the stick · 수정 제안 1건"
+    },
+    {
+      "article_id": "c163b1bf-b02b-4078-8ea6-ee1137fd88f2",
+      "content_hash": "ee44445bc1255a43b266fb775c697d5611a6f43f5c05af3437c0c2ea13fdc732",
+      "gate": "O2",
+      "verdict": "NA",
+      "reason": "이야기 글 — 확인할 사실 주장 없음"
+    },
+    {
+      "article_id": "c163b1bf-b02b-4078-8ea6-ee1137fd88f2",
+      "content_hash": "ee44445bc1255a43b266fb775c697d5611a6f43f5c05af3437c0c2ea13fdc732",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "(수정 반영) 검수 지적을 집필자가 고친 본문 · (수정 반영) FAIL: 'they hear the window. Again and again.' is unnatural (one hears a sound, not a window) · 수정 제안 1건"
+    },
+    {
+      "article_id": "c7af48dc-2f3c-4937-9f4d-d4a76b6a1ca5",
+      "content_hash": "aff8d43f4346b8a744a278f66d78b53855f3d2814b1beaa437c131fc374561ee",
+      "gate": "O2",
+      "verdict": "NA",
+      "reason": "이야기 글 — 확인할 사실 주장 없음"
+    },
+    {
+      "article_id": "c7af48dc-2f3c-4937-9f4d-d4a76b6a1ca5",
+      "content_hash": "aff8d43f4346b8a744a278f66d78b53855f3d2814b1beaa437c131fc374561ee",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법·자연스러움 문제 없음 · 수정 제안 1건"
+    },
+    {
+      "article_id": "ec244e51-5398-4c75-9b5e-ea451f39dee0",
+      "content_hash": "cf407be38adc7974885b6a2b2c72d0e75c2fde958a78aa0cca9c2935325e6da4",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "caution: feeding cake to a dog; acceptable as story but tiny piece"
+    },
+    {
+      "article_id": "ec244e51-5398-4c75-9b5e-ea451f39dee0",
+      "content_hash": "cf407be38adc7974885b6a2b2c72d0e75c2fde958a78aa0cca9c2935325e6da4",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "(수정 반영) 검수 지적을 집필자가 고친 본문 · 문법·자연스러움 문제 없음 · 수정 제안 1건"
+    },
+    {
+      "article_id": "a2c0d88a-8398-495a-8dca-9482567bc229",
+      "content_hash": "9fd8ece6f7d04d8480ad15ae67e92beac7c5eb1182e1e4a2d004e18889824e51",
+      "gate": "O2",
+      "verdict": "NA",
+      "reason": "이야기 글 — 확인할 사실 주장 없음"
+    },
+    {
+      "article_id": "a2c0d88a-8398-495a-8dca-9482567bc229",
+      "content_hash": "9fd8ece6f7d04d8480ad15ae67e92beac7c5eb1182e1e4a2d004e18889824e51",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "(경고) 'in her coat' fine (or 'on her coat')"
+    },
+    {
+      "article_id": "e62ecb5e-2002-4ffe-b5fb-96b264d3b450",
+      "content_hash": "dd2c0dc396e4481b79abd92937f30787647d629d1b440b8ba4a9ea0256755c78",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "ok (pigs pink, ducks swim)"
+    },
+    {
+      "article_id": "e62ecb5e-2002-4ffe-b5fb-96b264d3b450",
+      "content_hash": "dd2c0dc396e4481b79abd92937f30787647d629d1b440b8ba4a9ea0256755c78",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법·자연스러움 문제 없음 · 수정 제안 1건"
+    },
+    {
+      "article_id": "18512094-849a-4d8f-9c76-f108ae00b3de",
+      "content_hash": "df75452293c1431a5371514232b142d510717a0bfdf129cbb6828f256a56910a",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "ok"
+    },
+    {
+      "article_id": "18512094-849a-4d8f-9c76-f108ae00b3de",
+      "content_hash": "df75452293c1431a5371514232b142d510717a0bfdf129cbb6828f256a56910a",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "(수정 반영) 검수 지적을 집필자가 고친 본문 · (수정 반영) FAIL: 'He finds a big tree.' pronoun with no antecedent (episode opens without naming Big Pig) · 수정 제안 1건"
+    },
+    {
+      "article_id": "7f382d0d-ceef-4d64-bbd8-7bdd4e208949",
+      "content_hash": "7af137c373ac79f3ed9629e7e823c3de2a2a65bef7c09784ba59c3a8d2a7ac9f",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "ok (pigs, chickens, cows, ducks eat corn)"
+    },
+    {
+      "article_id": "7f382d0d-ceef-4d64-bbd8-7bdd4e208949",
+      "content_hash": "7af137c373ac79f3ed9629e7e823c3de2a2a65bef7c09784ba59c3a8d2a7ac9f",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법·자연스러움 문제 없음 · 수정 제안 1건"
+    },
+    {
+      "article_id": "5543194e-dda1-4009-b24a-0faa6aecccb7",
+      "content_hash": "56fd40b476b4a4416fde6720649aee8e13c86822de369c54fa644240fd21693d",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "weak: a pig carrying an egg is implausible"
+    },
+    {
+      "article_id": "5543194e-dda1-4009-b24a-0faa6aecccb7",
+      "content_hash": "56fd40b476b4a4416fde6720649aee8e13c86822de369c54fa644240fd21693d",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "(수정 반영) 검수 지적을 집필자가 고친 본문 · (경고) Big Pig absent until last line, then does the action abruptly · 수정 제안 1건"
+    },
+    {
+      "article_id": "18e649ad-ac48-4126-afc8-8ea9b9a3df01",
+      "content_hash": "70ca1095bad130c8d6efed2c2ed2e3a6e5a6db3bcb94efaad2e11faf312d69ad",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "ok"
+    },
+    {
+      "article_id": "18e649ad-ac48-4126-afc8-8ea9b9a3df01",
+      "content_hash": "70ca1095bad130c8d6efed2c2ed2e3a6e5a6db3bcb94efaad2e11faf312d69ad",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법·자연스러움 문제 없음 · 수정 제안 2건"
+    },
+    {
+      "article_id": "f2c1b11e-a990-4117-8323-cd6a06a901b2",
+      "content_hash": "7458b820f6df995f4f23b6fb6d0aedac12e27fe2cdb7087fd02785e9d38a8ed8",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "caution: real pigs can swim; acceptable as one character's fear, consistent with ep1 'likes to watch'"
+    },
+    {
+      "article_id": "f2c1b11e-a990-4117-8323-cd6a06a901b2",
+      "content_hash": "7458b820f6df995f4f23b6fb6d0aedac12e27fe2cdb7087fd02785e9d38a8ed8",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법·자연스러움 문제 없음 · 수정 제안 2건"
+    },
+    {
+      "article_id": "bf7fa2dc-8e0a-4a13-adeb-c8ea76505b5e",
+      "content_hash": "6f13bd5054d2b09a7c9f36dc08eb99e503dfc69dc929b97d346c73d644efdb3c",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "ok"
+    },
+    {
+      "article_id": "bf7fa2dc-8e0a-4a13-adeb-c8ea76505b5e",
+      "content_hash": "6f13bd5054d2b09a7c9f36dc08eb99e503dfc69dc929b97d346c73d644efdb3c",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법·자연스러움 문제 없음 · 수정 제안 1건"
+    },
+    {
+      "article_id": "367abb5d-73c9-4cda-96fa-46b6c36b2239",
+      "content_hash": "8a0c303a1787b0a0279c2af58bb23e70ca85f400ac6327ece9bf780c198b2748",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "ok"
+    },
+    {
+      "article_id": "367abb5d-73c9-4cda-96fa-46b6c36b2239",
+      "content_hash": "8a0c303a1787b0a0279c2af58bb23e70ca85f400ac6327ece9bf780c198b2748",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법·자연스러움 문제 없음"
+    },
+    {
+      "article_id": "d8a3dad8-e015-401e-92e8-d45c8a627f56",
+      "content_hash": "cdd7710d9012de3d777a471677edd0a5af64f3e3220331a1a02e4bf44216a72a",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "ok"
+    },
+    {
+      "article_id": "d8a3dad8-e015-401e-92e8-d45c8a627f56",
+      "content_hash": "cdd7710d9012de3d777a471677edd0a5af64f3e3220331a1a02e4bf44216a72a",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법·자연스러움 문제 없음"
+    },
+    {
+      "article_id": "127b6987-670e-4942-b411-a5dfa5860ce3",
+      "content_hash": "24e8dfc1c8093dd812c735999a5e65f965f27c93b53fba7e69072a303f5c8dcc",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "ok"
+    },
+    {
+      "article_id": "127b6987-670e-4942-b411-a5dfa5860ce3",
+      "content_hash": "24e8dfc1c8093dd812c735999a5e65f965f27c93b53fba7e69072a303f5c8dcc",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법·자연스러움 문제 없음"
+    },
+    {
+      "article_id": "dbf27b49-e59d-4046-9931-911ab2bc78cc",
+      "content_hash": "a32333365b9461c0fd2773d0a419954997685757585e334dfda5429c6c84a17b",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "ok"
+    },
+    {
+      "article_id": "dbf27b49-e59d-4046-9931-911ab2bc78cc",
+      "content_hash": "a32333365b9461c0fd2773d0a419954997685757585e334dfda5429c6c84a17b",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법·자연스러움 문제 없음 · 수정 제안 1건"
+    },
+    {
+      "article_id": "acac3c62-cc2f-48cd-9d4b-5619e2f8fc7b",
+      "content_hash": "c1d38b00824d2fc047d650b2f5168ee444d3ff74960dd29077acb0ad4c7b1447",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "ok"
+    },
+    {
+      "article_id": "acac3c62-cc2f-48cd-9d4b-5619e2f8fc7b",
+      "content_hash": "c1d38b00824d2fc047d650b2f5168ee444d3ff74960dd29077acb0ad4c7b1447",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법·자연스러움 문제 없음"
+    },
+    {
+      "article_id": "5ebb98f7-f85d-42be-babe-c1499b5f77cc",
+      "content_hash": "2b567a85b50d1c2cccf85cf2c866c776a15ae2484f73f84949b875e7a74ba9a4",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "ok (squirrels bury food)"
+    },
+    {
+      "article_id": "5ebb98f7-f85d-42be-babe-c1499b5f77cc",
+      "content_hash": "2b567a85b50d1c2cccf85cf2c866c776a15ae2484f73f84949b875e7a74ba9a4",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "(경고) 'looks in the ground' slightly odd · 수정 제안 1건"
+    },
+    {
+      "article_id": "23fea852-a6d4-40f2-b979-828fa02ac279",
+      "content_hash": "776ca5cc892a65b04aac6b8482e079674d426ac7e06164d8f876578c0733f540",
+      "gate": "O2",
+      "verdict": "NA",
+      "reason": "이야기 글 — 확인할 사실 주장 없음"
+    },
+    {
+      "article_id": "23fea852-a6d4-40f2-b979-828fa02ac279",
+      "content_hash": "776ca5cc892a65b04aac6b8482e079674d426ac7e06164d8f876578c0733f540",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법·자연스러움 문제 없음"
+    },
+    {
+      "article_id": "a8d7c00f-d099-4966-9ecf-7825792806e3",
+      "content_hash": "ad40a2d44a6dc322bb51b56ba45593a57924dd596f78b4323b75d770a95081ae",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "ok (mother bird feeds chicks)"
+    },
+    {
+      "article_id": "a8d7c00f-d099-4966-9ecf-7825792806e3",
+      "content_hash": "ad40a2d44a6dc322bb51b56ba45593a57924dd596f78b4323b75d770a95081ae",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법·자연스러움 문제 없음"
+    },
+    {
+      "article_id": "5ed7098a-e608-4ad5-96ef-85bb236ae4e2",
+      "content_hash": "e304e696e86c3956489045b0077d23d181d3ce4b0abec074880a1dfd527c3292",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "ok"
+    },
+    {
+      "article_id": "5ed7098a-e608-4ad5-96ef-85bb236ae4e2",
+      "content_hash": "e304e696e86c3956489045b0077d23d181d3ce4b0abec074880a1dfd527c3292",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법·자연스러움 문제 없음 · 수정 제안 2건"
+    },
+    {
+      "article_id": "2fdf12bc-3d37-485d-a834-ac124617b932",
+      "content_hash": "012e51db2a609a158d22541fdf48d2c6c95f064ab51aed89e49735e7a9650f3d",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "ok"
+    },
+    {
+      "article_id": "2fdf12bc-3d37-485d-a834-ac124617b932",
+      "content_hash": "012e51db2a609a158d22541fdf48d2c6c95f064ab51aed89e49735e7a9650f3d",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법·자연스러움 문제 없음 · 수정 제안 1건"
+    },
+    {
+      "article_id": "646808c8-36c0-4fe0-837c-0519482ffdd6",
+      "content_hash": "b1f08a56ffdccbff4c02c3c90bf3c45ae2668c50d8684a72f4caeb6a71800557",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "ok"
+    },
+    {
+      "article_id": "646808c8-36c0-4fe0-837c-0519482ffdd6",
+      "content_hash": "b1f08a56ffdccbff4c02c3c90bf3c45ae2668c50d8684a72f4caeb6a71800557",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법·자연스러움 문제 없음"
+    },
+    {
+      "article_id": "64695428-24e9-44f0-886e-e56bd05abe34",
+      "content_hash": "7f72d23281c01d84193d2ae931773b88b9ca58c5289849c2d605fa288fd3e07e",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "caution: milk is not good for cats (common myth)"
+    },
+    {
+      "article_id": "64695428-24e9-44f0-886e-e56bd05abe34",
+      "content_hash": "7f72d23281c01d84193d2ae931773b88b9ca58c5289849c2d605fa288fd3e07e",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법·자연스러움 문제 없음 · 수정 제안 1건"
+    },
+    {
+      "article_id": "15f3f425-afc5-4fb7-b24d-bdd4e7362f64",
+      "content_hash": "44855e0a1a42dae1d44a1d6d097f297dee1dc2d4c321bf9fdeed28abd105dd4b",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "caution: milk for cat (as ep9); ep5 baby birds would have left the nest by next spring"
+    },
+    {
+      "article_id": "15f3f425-afc5-4fb7-b24d-bdd4e7362f64",
+      "content_hash": "44855e0a1a42dae1d44a1d6d097f297dee1dc2d4c321bf9fdeed28abd105dd4b",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법·자연스러움 문제 없음 · 수정 제안 2건"
+    }
+  ]
+}
