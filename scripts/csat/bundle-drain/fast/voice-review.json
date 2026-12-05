@@ -1,0 +1,19 @@
+{
+  "reviewer": "independent delivery reviewer (Claude Opus 5.5) — SPEC_V2 §5, bar = gold 2026#18",
+  "exams": ["2021","2020","2019","2018","2017","2016","2015","2014B","2014A","M1809","M2006","M2106","M2109"],
+  "reviewed_at_sha": "dd2bf418c",
+  "sampled": ["2021#25","2017#26","M2106#42","2015#34","2014B#45","M2006#26"],
+  "scores": {"2021#25": 16, "2017#26": 13, "M2106#42": 12, "2015#34": 14, "2014B#45": 11, "M2006#26": 11},
+  "mean": 12.8,
+  "pass": false,
+  "fails_hard": ["M2006#26","2014B#45","M2106#42","2017#26"],
+  "problems": {
+    "2021#25": ["facts match input (Spain 2019 5.4 etc.)", "open order is right (inner voice → breaker → context → answerable question)", "every lure long opens with the same frame 「N 번 고른 친구들, 이랬죠.」 — repeated frame", "answer cue ends with the takeaway pasted as two flat polite sentences"],
+    "2017#26": ["pre-judgment leak: open inner voice 「작품도 공짜겠지」 and ability line 「입장인지, 간식인지, 작품인지」 point at the answer row (exhibits / for sale) before judgment", "repeated lure frame 「N 번 고른 친구들, 이랬죠.」 in all four lures", "lure shorts are evenly polished polite one-liners, no drive/drop"],
+    "M2106#42": ["pre-judgment leak: open asks 「돈이 되는 한 작물이 흔드는 건? // 물 배분.」 — names the crop of the answer slot (d) before judgment", "lure 2 / lure 3 trap cues have the inner voice then the bare frame 「N 번 고른 친구들, 이랬죠.」 with nothing behind it", "lure 5 reject has no question answerable with passage words"],
+    "2015#34": ["open ability asks two questions with no answer ((A)/(B) 뒤 문장은 어떤 관계일까요?) — not answerable at that point", "open 「이랬죠? // 아니에요.」 is the tagged breaker pattern", "every lure reject opens with the identical 「출제자가 뭘 했어? //」 — repeated frame (5 times)", "pauses missing on open and transform"],
+    "2014B#45": ["pre-judgment leak: open inner voice 「동네가 바뀐 건 아빠만 본 거 아냐?」 and ability 「주어가 둘인 문장은 할아버지가 그 안에 들어 있는지」 state the answer's exact twist (dad and grandpa noticed) before judgment", "the inner voice is the writer's hint, not a real learner misread for the type", "repeated lure frame 「N 번 고른 친구들, 이랬죠.」"],
+    "M2006#26": ["pre-judgment leak: open 「둘을 잇는 말이 뜻을 바꿔」 + ability 「무슨 말로 이었는지까지 봐요」 + open pause 「두 이름이 이어진 말에서 확인할 것은?」 all aim at the answer (or → and) before judgment", "repeated lure frame 「N 번 고른 친구들, 이랬죠.」", "lure rejects close on flat polite rule lines"]
+  },
+  "group_notes": ["fact check vs fast/<exam>/input.json: no fact changes found in the 6 sampled items", "cross-exam: the 「N 번 고른 친구들, 이랬죠.」 lure opener appears in every sampled lure; 「출제자는 … 노렸어요.」 closes most of them — the group has a shared template the gold does not", "the voice crew's leak check did not catch type-hint opens that name the answer's twist (2014B#45, M2006#26, M2106#42, 2017#26) — the 21:08 rule (open stops at the type's misread and the criterion) is broken"]
+}
