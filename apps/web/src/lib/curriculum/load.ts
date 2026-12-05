@@ -1,0 +1,206 @@
+// apps/web/src/lib/curriculum/load.ts
+// 커리큘럼 지도의 서버 로더 — 공개 화면(/curriculum · /for/* · /standards · /)과 어드민(/admin/curriculum*)이 같이 쓴다.
+//
+// 읽는 곳: `vocaflow_levels`(칸 이름·기준선·사전 누적) · `curriculum_rungs`(단계 카드) · RPC `curriculum_supply()`
+// (칸×자산 발행·후보 수) · `library_books`(샘플 제목). 행은 나가지 않고 이름·집계·제목만 나간다.
+//
+// ⚠️ `kr_public_line`(교과서 기준선)은 고르지 않는다 — 학습자 화면에 내지 않는 열이다(지시함 최종 목표 1).
+// ⚠️ 무엇이든 못 읽으면 그 부분만 「모름」(null)이다. 0 으로 접지 않는다 — 공급을 못 읽은 칸은 「집계 준비 중」·「준비 중」.
+//    클라이언트가 이상해도(테스트 픽스처 등) 던지지 않는다.
+
+import 'server-only'
+
+import type { SupabaseClient } from '@supabase/supabase-js'
+
+import { MAX_LEVEL, RUNG_LEVELS } from './bands'
+import {
+  DEFAULT_THRESHOLDS,
+  parseCanDo,
+  parseGraduation,
+  parseThresholds,
+  readinessOf,
+  supplyByLevel,
+  type CanDo,
+  type Graduation,
+  type Readiness,
+  type ReadinessThresholds,
+  type RungSupply,
+  type SupplyAsset,
+} from './readiness'
+
+export interface RungView {
+  level: number
+  /** `capability_name_ko` — 못 읽으면 null */
+  capability: string | null
+  /** 기본 경로 · 영어유치원 경로 · 시험 요구선 */
+  lines: { reality: string | null; advanced: string | null; exam: string | null }
+  /** 단계 카드가 있는 칸인가(curriculum_rungs 는 V0~V8 만) */
+  hasCard: boolean
+  cardName: string | null
+  canDo: CanDo
+  graduation: Graduation
+  thresholds: ReadinessThresholds
+  isDraft: boolean
+  /** 공급 실측 — RPC 를 못 읽으면 null */
+  supply: RungSupply | null
+  readiness: Readiness
+  /** 이 칸에서 읽히는 발행 도서 하나의 제목 */
+  sample: string | null
+  dict: { measured: number | null; defined: number | null }
+  classification: { method: string | null; confidence: number | null }
+}
+
+export interface CurriculumData {
+  rungs: RungView[]
+  supplyAvailable: boolean
+  levelsAvailable: boolean
+}
+
+type Db = SupabaseClient
+
+function asDb(client: unknown): Db {
+  return client as Db
+}
+
+async function safe<T>(label: string, run: () => PromiseLike<{ data: T | null; error: unknown }>): Promise<T | null> {
+  try {
+    const { data, error } = await run()
+    if (error) {
+      const e = error as { code?: string; message?: string }
+      console.error(`[curriculum] ${label} 읽기 실패`, e.code ?? '', e.message ?? '')
+      return null
+    }
+    return data ?? null
+  } catch (err) {
+    console.error(`[curriculum] ${label} 읽기 실패`, err instanceof Error ? err.message : '')
+    return null
+  }
+}
+
+const str = (v: unknown): string | null => (typeof v === 'string' && v.trim() !== '' ? v.trim() : null)
+const num = (v: unknown): number | null => {
+  const n = typeof v === 'string' ? Number(v) : v
+  return typeof n === 'number' && Number.isFinite(n) ? n : null
+}
+
+const LEVEL_COLUMNS =
+  'level, capability_name_ko, kr_reality_line, kr_advanced_line, kr_exam_line, dict_cumulative_count, cumulative_word_count, classification_method, classification_confidence'
+
+export async function loadCurriculum(client: unknown): Promise<CurriculumData> {
+  const db = asDb(client)
+  const [levels, rungs, supplyRows, books] = await Promise.all([
+    safe<Record<string, unknown>[]>('vocaflow_levels', () => db.from('vocaflow_levels').select(LEVEL_COLUMNS).order('level')),
+    // `select('*')` — 아직 적용 전인 열(can_do_by_area)이 있어도 없어도 깨지지 않게.
+    safe<Record<string, unknown>[]>('curriculum_rungs', () => db.from('curriculum_rungs').select('*').order('level')),
+    safe<unknown[]>('curriculum_supply', () => db.rpc('curriculum_supply')),
+    safe<Record<string, unknown>[]>('library_books 샘플', () =>
+      db
+        .from('library_books')
+        .select('title, readable_from_v')
+        .eq('status', 'published')
+        .not('readable_from_v', 'is', null)
+        .order('title')
+        .limit(2000),
+    ),
+  ])
+
+  const levelBy = new Map<number, Record<string, unknown>>()
+  for (const r of levels ?? []) {
+    const l = num(r['level'])
+    if (l !== null) levelBy.set(l, r)
+  }
+  const rungBy = new Map<number, Record<string, unknown>>()
+  for (const r of rungs ?? []) {
+    const l = num(r['level'])
+    if (l !== null) rungBy.set(l, r)
+  }
+  const supply = Array.isArray(supplyRows) ? supplyByLevel(supplyRows) : null
+  const sampleBy = new Map<number, string>()
+  for (const b of books ?? []) {
+    const l = num(b['readable_from_v'])
+    const t = str(b['title'])
+    if (l !== null && t && !sampleBy.has(l)) sampleBy.set(l, t)
+  }
+
+  const out: RungView[] = RUNG_LEVELS.map((level) => {
+    const v = levelBy.get(level)
+    const c = rungBy.get(level)
+    const byArea = c?.['can_do_by_area']
+    const canDo = byArea && typeof byArea === 'object' && !Array.isArray(byArea) ? parseCanDo(byArea) : parseCanDo(c?.['can_do'])
+    const thresholds = c ? parseThresholds(c['readiness_thresholds']) : DEFAULT_THRESHOLDS
+    const s = supply ? (supply.get(level) ?? null) : null
+    // RPC 는 읽었는데 그 칸의 행만 없으면 그 칸은 실제로 0 이다(함수가 12칸을 모두 낸다 — 빠진 칸은 0).
+    const rungSupply = supply ? (s ?? supplyByLevel([{ level, asset: 'book', published: 0, candidates: 0 }]).get(level)!) : null
+    return {
+      level,
+      capability: str(v?.['capability_name_ko']),
+      lines: { reality: str(v?.['kr_reality_line']), advanced: str(v?.['kr_advanced_line']), exam: str(v?.['kr_exam_line']) },
+      hasCard: !!c,
+      cardName: str(c?.['name_ko']),
+      canDo,
+      graduation: parseGraduation(c?.['graduation']),
+      thresholds,
+      isDraft: c?.['is_draft'] === true,
+      supply: rungSupply,
+      readiness: readinessOf(rungSupply, thresholds),
+      sample: sampleBy.get(level) ?? null,
+      dict: { measured: num(v?.['dict_cumulative_count']), defined: num(v?.['cumulative_word_count']) },
+      classification: { method: str(v?.['classification_method']), confidence: num(v?.['classification_confidence']) },
+    }
+  })
+
+  return { rungs: out, supplyAvailable: supply !== null, levelsAvailable: levels !== null }
+}
+
+/** 전 칸 발행 합계 — 공급을 못 읽었으면 null */
+export function supplyTotals(data: CurriculumData): Record<SupplyAsset, number> | null {
+  if (!data.supplyAvailable) return null
+  const t: Record<SupplyAsset, number> = { book: 0, article: 0, word_set: 0, comic: 0, bank_item: 0 }
+  for (const r of data.rungs) {
+    if (!r.supply) continue
+    for (const k of Object.keys(t) as SupplyAsset[]) t[k] += r.supply[k].published
+  }
+  return t
+}
+
+export interface ShelfBook {
+  title: string
+  author: string | null
+  level: number
+}
+
+/** 이 칸 범위에서 읽히는 발행 도서 — 못 읽으면 null, 없으면 빈 목록 */
+export async function loadBandShelf(client: unknown, min: number, max: number, limit = 8): Promise<ShelfBook[] | null> {
+  const db = asDb(client)
+  const lo = Math.max(0, Math.min(MAX_LEVEL, min))
+  const hi = Math.max(lo, Math.min(MAX_LEVEL, max))
+  const rows = await safe<Record<string, unknown>[]>('library_books 서가', () =>
+    db
+      .from('library_books')
+      .select('title, author, readable_from_v')
+      .eq('status', 'published')
+      .gte('readable_from_v', lo)
+      .lte('readable_from_v', hi)
+      .order('readable_from_v')
+      .order('title')
+      .limit(limit),
+  )
+  if (!rows) return null
+  return rows.flatMap((r) => {
+    const title = str(r['title'])
+    const level = num(r['readable_from_v'])
+    return title && level !== null ? [{ title, author: str(r['author']), level }] : []
+  })
+}
+
+/** 사전 표제어 실측 총수(`shared_dictionary`) — 못 읽으면 null */
+export async function loadDictionaryTotal(client: unknown): Promise<number | null> {
+  const db = asDb(client)
+  try {
+    const { count, error } = await db.from('shared_dictionary').select('*', { count: 'exact' }).limit(0)
+    if (error || typeof count !== 'number') return null
+    return count
+  } catch {
+    return null
+  }
+}

@@ -24,6 +24,37 @@ export const ADMIN_SECTIONS: readonly AdminSection[] = [
     "workspaces": []
   },
   {
+    "id": "curriculum",
+    "label": "커리큘럼",
+    "href": "/admin/curriculum",
+    "description": "12칸별 공급과 준비 상태, 단계 정의, 연령 적합성 판정, 공개 화면을 봅니다.",
+    "workspaces": [
+      {
+        "id": "curriculum.supply",
+        "label": "공급 지도",
+        "href": "/admin/curriculum",
+        "paths": [
+          "/admin/curriculum"
+        ]
+      },
+      {
+        "id": "curriculum.rungs",
+        "label": "단계 정의",
+        "href": "/admin/curriculum/rungs"
+      },
+      {
+        "id": "curriculum.age-band",
+        "label": "연령 적합성 판정",
+        "href": "/admin/curriculum/age-band"
+      },
+      {
+        "id": "curriculum.public",
+        "label": "공개 화면 미리보기",
+        "href": "/admin/curriculum/public"
+      }
+    ]
+  },
+  {
     "id": "content",
     "label": "콘텐츠",
     "href": "/admin/curation",
@@ -562,6 +593,7 @@ export const ADMIN_SECTIONS: readonly AdminSection[] = [
 ]
 
 const OWNERS: readonly [string, string][] = [
+  ['/admin/curriculum', 'curriculum'],
   ['/admin/csat/learning-map', 'learners'],
   ['/admin/csat/metrics', 'learners'],
   ['/admin/csat/diagnosis', 'learners'],

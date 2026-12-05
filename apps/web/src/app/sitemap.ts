@@ -41,6 +41,12 @@ const ENTRIES: Entry[] = [
   { path: '/pricing', changeFrequency: 'monthly', priority: 0.8 },
   { path: '/about', changeFrequency: 'monthly', priority: 0.7 },
   { path: '/video', changeFrequency: 'monthly', priority: 0.7 },
+  // 공개 커리큘럼(구간 설계 ⑥) — 지도 · 구간 다섯 · 기준과 실측
+  { path: '/curriculum', changeFrequency: 'weekly', priority: 0.8 },
+  ...(['preschool', 'elementary', 'middle', 'high', 'adult'] as const).map(
+    (slug): Entry => ({ path: `/for/${slug}`, changeFrequency: 'weekly', priority: 0.7 }),
+  ),
+  { path: '/standards', changeFrequency: 'monthly', priority: 0.5 },
   { path: '/library/books', changeFrequency: 'weekly', priority: 0.6 },
   { path: '/library/vocab', changeFrequency: 'weekly', priority: 0.6 },
   // ACP 공개 짧은 글(Dispatches) — 빠져 있었다.

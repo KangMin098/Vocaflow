@@ -24,11 +24,15 @@ function pages(dir: string): string[] {
   )
 }
 describe('관리자 화면 소속과 호환 경로', () => {
-  it('7개 상위와 24개 하위를 유지하며 코퍼스·진단·기준 책임을 분리한다', () => {
-    expect(ADMIN_SECTIONS).toHaveLength(7)
+  it('8개 상위와 28개 하위를 유지하며 코퍼스·진단·기준 책임을 분리한다', () => {
+    expect(ADMIN_SECTIONS).toHaveLength(8)
     // 22 → 23 (2026-10-31 · c82eb8b7c): 학습자 영역에 「학습지도」 작업 공간(learners.learning-map · /admin/csat/learning-map) 추가
     // 23 → 24 (2026-11-22 ⑥): 학습자 영역에 「기출 학습 지표」(learners.csat-metrics · /admin/csat/metrics) 추가
-    expect(ADMIN_SECTIONS.flatMap(section => section.workspaces)).toHaveLength(24)
+    // 24 → 28 (2026-12-05 구간 설계 ⑦-1): 「커리큘럼」 영역(공급 지도·단계 정의·연령 적합성 판정·공개 화면 미리보기) 추가
+    expect(ADMIN_SECTIONS.flatMap(section => section.workspaces)).toHaveLength(28)
+    expect(ADMIN_SECTIONS[1]?.id).toBe('curriculum')
+    expect(getAdminLocation('/admin/curriculum/rungs')?.workspace?.id).toBe('curriculum.rungs')
+    expect(getAdminLocation('/admin/curation')?.section.id).toBe('content')
     expect(getAdminLocation('/admin/csat/learning-map')?.workspace?.id).toBe('learners.learning-map')
     expect(getAdminLocation('/admin/topic-corpus')?.workspace?.id).toBe('words.observations')
     expect(getAdminLocation('/admin/vrl/users')?.workspace?.id).toBe('learners.records')

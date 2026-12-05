@@ -93,6 +93,9 @@ describe('허용 이벤트 목록', () => {
    * `PublicEventName` 으로 타입돼 있어 **오타는 타입 검사가** 잡고, **빠짐은 아래 테스트가** 잡는다.
    */
   const DEFINED: PublicEventName[] = [
+    'curriculum_viewed',
+    'curriculum_rung_opened',
+    'curriculum_band_clicked',
     'fit_viewed',
     'fit_analyzed',
     'fit_shared',

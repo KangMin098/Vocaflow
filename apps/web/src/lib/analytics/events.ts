@@ -586,6 +586,29 @@ export type PublicEvent =
         completed: boolean
       }
     }
+  /**
+   * 공개 커리큘럼 화면 진입(2026-12-05 · 구간 설계 ⑥) — `/curriculum` · `/for/*` · `/standards`.
+   * `band` 는 구간 페이지의 구간(그 밖은 none) · `signedIn` 은 내 점이 겹쳐 보였는지의 분모.
+   */
+  | {
+      name: 'curriculum_viewed'
+      props: {
+        page: 'map' | 'band' | 'standards'
+        band: 'preschool' | 'elementary' | 'middle' | 'high' | 'general' | 'none'
+        signedIn: boolean
+      }
+    }
+  /** 사다리의 칸 하나를 눌러 단계 카드를 열었다 — 어느 칸이 궁금한가. */
+  | { name: 'curriculum_rung_opened'; props: { level: number; from: 'map' | 'band' | 'admin' } }
+  /** 구간 카드·다음 구간·시작하기를 눌렀다 — 지도와 대문이 행동으로 이어지는가. */
+  | {
+      name: 'curriculum_band_clicked'
+      props: {
+        band: 'preschool' | 'elementary' | 'middle' | 'high' | 'general' | 'none'
+        from: 'landing' | 'map' | 'band'
+        target: 'band' | 'next_band' | 'start' | 'course' | 'map'
+      }
+    }
   | {
       name: 'screen_viewed'
       props: {
@@ -788,6 +811,9 @@ const EVENT_REGISTRY: Record<PublicEventName, true> = {
   csat_source_lesson_reflected: true,
   story_catalog_viewed: true,
   story_reader_action: true,
+  curriculum_viewed: true,
+  curriculum_rung_opened: true,
+  curriculum_band_clicked: true,
   screen_viewed: true,
   video_started: true,
   video_completed: true,

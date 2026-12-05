@@ -22,6 +22,7 @@ import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
 
+import { LandingCurriculumIntro } from '@/components/curriculum/LandingCurriculumIntro'
 import { CoverageHero } from '@/components/marketing/CoverageHero'
 import { LandingCta } from '@/components/marketing/LandingCta'
 import { PILL } from '@/components/marketing/pill'
@@ -73,6 +74,10 @@ export default async function LandingPage() {
       <SiteHeader />
 
       <main className="flex-1">
+        {/* ── 커리큘럼 첫 장면(구간 설계 ⑥-4) — 지도 정지 장면 · 「나는 누구인가요」 다섯 카드 · 실측 숫자 띠.
+               기존 섹션은 그대로 아래에 남는다. ── */}
+        <LandingCurriculumIntro />
+
         {/* ── 히어로 — 왼쪽 정렬 · 64px 두 줄 · 세리프 부제 ── */}
         <section className="home-reference mx-auto max-w-[1360px] px-4 pb-10 pt-6 lg:px-10 lg:pt-4">
           <div className="home-reference__hero">
