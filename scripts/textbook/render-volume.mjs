@@ -1194,7 +1194,7 @@ const { data: prior, error: priorErr } = record.units === 0
   ? { data: null, error: null }
   : await db
       .from('textbook_volume_renders')
-      .select('render_count, first_rendered_at')
+      .select('render_count, first_rendered_at, status')
       // 시리즈까지 짚어야 **그 시리즈의** 앞 기록을 읽는다. band 만 보면 남의 권 횟수를 잇는다.
       .eq('series', SERIES)
       .eq('band', BAND)
@@ -1228,6 +1228,10 @@ if (record.units === 0) {
       series: SERIES,
       render_count: renderCount,
       first_rendered_at: prior?.first_rendered_at ?? record.rendered_at,
+      // 새 권은 「찍힘」(rendered)으로만 들어간다 — 매대 노출은 /admin/csat/press 의 발행 승인만
+      // 한다(마이그레이션 20260923060200 의 설계). 이미 있는 권은 지금 상태를 그대로 둔다 —
+      // 다시 찍었다고 발행된 권이 내려가거나 안 낸 권이 올라가면 안 된다.
+      status: prior?.status ?? 'rendered',
     },
     { onConflict: 'series,band' },
   )

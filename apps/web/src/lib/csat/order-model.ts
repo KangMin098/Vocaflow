@@ -116,10 +116,10 @@ export interface OrderVolume {
   schoolBand: string
   /** 이 권이 쓰는 V 단. */
   vLevels: number[]
-  /** 통일 수준 표기 — 「V3 · 초4~5 · 선행 초1~2」. */
+  /** 권 대상 표기 — `volumeAudience().label`. 그 브랜드의 독자를 먼저 적는다. */
   levelLabel: string
-  /** 이 브랜드에서 이 권이 누구 책인가 — 브랜드 기본 범위 안이면 기본, 밖이면 선행(`rungRole`). */
-  role: '기본' | '선행'
+  /** 이 브랜드에서 이 권이 누구 책인가 — 브랜드 기본 · 선행 · 최상위(`rungRole`). */
+  role: '기본' | '선행' | '최상위'
   title: string
   recipe: string
   types: OrderTypeAsset[]

@@ -8,7 +8,9 @@ import { buildColophon, ladderStrip } from './brand'
 import { coverSvg } from './cover'
 import { SERIES_CATALOG } from './series-catalog'
 import { renderVolumeDocument } from './volume-document'
-import { volumeIdentityOf } from './volume-identity'
+import { brandById } from './brand-catalog'
+import { audienceOf } from './level-scale'
+import { volumeAudience, volumeIdentityOf } from './volume-identity'
 
 function pick(seriesName: string, n: number) {
   const s = SERIES_CATALOG.find((x) => x.brand === seriesName)
@@ -64,6 +66,8 @@ describe('volumeIdentityOf', () => {
       total: 6,
       vLevel: 4,
       audienceLabel: 'V4 · 초6~중1 · 선행 초3~4',
+      audiencePrimary: 'V4 · 초6~중1',
+      audienceSecondary: '선행 초3~4',
       role: '기본',
     })
   })
@@ -84,7 +88,9 @@ describe('학교급 브랜드 권의 문서', () => {
   const html = doc('Kite Grammar', 4)
 
   it('표지 브랜드 줄이 브랜드 → 시리즈다(Vocaflow·READING 이 아니다)', () => {
-    expect(html).toContain('KITE · GRAMMAR')
+    // 표지는 브랜드 · 시리즈를 두 줄로 찍는다(REVIEW-3 3).
+    expect(html).toContain('>KITE</text>')
+    expect(html).toContain('>GRAMMAR</text>')
     expect(html).not.toMatch(/>READING</)
     expect(html).not.toContain('Vocaflow')
   })
@@ -106,14 +112,57 @@ describe('학교급 브랜드 권의 문서', () => {
     expect(html).not.toMatch(/\d단 · /)
   })
 
-  it('선행 권은 꼬리표가 「선행」이다', () => {
-    expect(doc('Zenith Voca', 2)).toContain('>선행<')
+  it('선행 권은 꼬리표가 「선행」, 고등·수능 V8 은 「최상위」다', () => {
+    expect(doc('Dot Spelling', 2)).toContain('>선행<')
+    expect(doc('Zenith Voca', 2)).toContain('>최상위<')
+  })
+
+  it('판권면 「대상」 — 선행 권은 선행 대상을 먼저 적는다', () => {
+    expect(doc('Dot Spelling', 2)).toContain('7세 선행 · 제 학년 초2~3 · V2')
   })
 
   it('긴 브랜드 줄도 표지 폭 안에 든다 — 글자를 줄인다', () => {
     const svg = coverSvg({ brand: 'Keystone Grammar', line: 'Keystone · GRAMMAR', step: 2, totalSteps: 3, schoolBand: 'V5 · 중2~3 · 선행 초5~6', role: '기본' })
-    const size = Number(/font-size="([\d.]+)" font-weight="600" letter-spacing/.exec(svg)?.[1])
-    // 112px 표지 · 18자 · 대문자 ≈0.92em → 8px 이하여야 든다
-    expect(size * 18 * 0.92).toBeLessThanOrEqual(112)
+    // 두 줄(KEYSTONE / GRAMMAR) — 각 줄이 표지 글줄 폭(112 − 여백 22 − 책등 5 = 85px) 안에 든다.
+    const lines = [...svg.matchAll(/font-size="([\d.]+)" font-weight="600" letter-spacing="[\d.]+"[^>]*>([A-Z]+)<\/text>/g)]
+    expect(lines.map((m) => m[2])).toEqual(['KEYSTONE', 'GRAMMAR'])
+    for (const m of lines) expect(Number(m[1]) * m[2]!.length * 0.88).toBeLessThanOrEqual(85)
+  })
+})
+
+describe('대상 표기 — 그 브랜드의 독자를 먼저(REVIEW-3 2)', () => {
+  it('Dot Spelling 2(V2) — 「7세 선행」이 주 표기, 초2~3 은 보조', () => {
+    const { s, r } = pick('Dot Spelling', 2)
+    const id = volumeIdentityOf(s, r)!
+    expect(id.role).toBe('선행')
+    expect(id.audiencePrimary).toBe('7세 선행')
+    expect(id.audienceSecondary).toBe('제 학년 초2~3 · V2')
+  })
+
+  it('고등·수능 V8 은 최상위 — 「고3 상위」가 주 표기', () => {
+    const a = volumeAudience(brandById('zenith'), [8])
+    expect(a).toEqual({ role: '최상위', primary: '고3 상위', secondary: '최상위 · V8', label: '고3 상위 · 최상위 · V8' })
+  })
+
+  it('28 시리즈 76권 전부 — 구분별 첫 낱말이 그 독자다', () => {
+    const count: Record<string, number> = {}
+    let series = 0
+    for (const s of SERIES_CATALOG) {
+      if (s.brandId === 'vocaflow') continue
+      series++
+      for (const r of s.rungs) {
+        const id = volumeIdentityOf(s, r)
+        expect(id, `${s.brand} ${r.step}`).not.toBeNull()
+        const v = r.vLevels[0]!
+        const { reality, advanced } = audienceOf(v)
+        const first = id!.audienceLabel.split(' · ')[0]
+        const want = id!.role === '기본' ? `V${v}` : id!.role === '선행' ? `${advanced} 선행` : reality
+        expect(first, `${s.brand} ${r.step}(V${v} ${id!.role})`).toBe(want)
+        expect(id!.audienceLabel).toBe(`${id!.audiencePrimary} · ${id!.audienceSecondary}`)
+        count[id!.role] = (count[id!.role] ?? 0) + 1
+      }
+    }
+    expect(series).toBe(28)
+    expect(count).toEqual({ 기본: 50, 선행: 17, 최상위: 9 })
   })
 })

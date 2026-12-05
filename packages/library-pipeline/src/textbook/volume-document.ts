@@ -18,6 +18,7 @@
 import {
   COVER_BRAND,
   coverSvg,
+  type CoverArtPlate,
 } from './cover'
 import {
   VOLUME_FONTS,
@@ -81,6 +82,11 @@ export interface VolumeDocumentInput {
    * **없으면(기존 19권) 문서가 예전과 한 글자도 다르지 않다.**
    */
   identity?: VolumeIdentity | null
+  /**
+   * 표지 그림 판(`cover_art_applied` 에서 온다). 학교급 브랜드 권(`identity`)에만 얹힌다.
+   * 없으면 문서가 예전과 같다.
+   */
+  artPlate?: CoverArtPlate | null
   /** 스크립트가 조립해 넘기는 단원 HTML. */
   unitsHtml: string
   answers: VolumeAnswer[]
@@ -107,6 +113,7 @@ export function renderVolumeDocument(input: VolumeDocumentInput): string {
     coverBrand,
     accent,
     identity,
+    artPlate,
   } = input
   return `<title>${esc(colophon.title)}</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -227,7 +234,7 @@ h1{font-size:var(--fs-display);margin:.6rem 0 .3rem;letter-spacing:-.01em;text-w
 </style>
 <div class="wrap">
 <header class="cover">
-  ${identity ? identityCoverHead(identity, accent) : `<div class="coverart">${coverSvg({ brand: coverBrand ?? COVER_BRAND, step: step ?? vLevel, totalSteps, schoolBand: schoolBand ?? `V${vLevel}`, accent }, 168)}</div>
+  ${identity ? identityCoverHead(identity, accent, artPlate) : `<div class="coverart">${coverSvg({ brand: coverBrand ?? COVER_BRAND, step: step ?? vLevel, totalSteps, schoolBand: schoolBand ?? `V${vLevel}`, accent }, 168)}</div>
   <p class="brand">${esc(colophon.ladder)}</p>`}
   <h1>${esc(colophon.title)}</h1>
   <p class="meta">${unitCount}단원 · ${itemCount}문항 · 총 ${totalMinutes}분 · 레벨 V${vLevel}</p>
@@ -278,7 +285,11 @@ ${unitsHtml}
 // 표지 머리: 표지 그림 + 브랜드 줄(브랜드 → 시리즈 · 권). 사다리 띠: 그 시리즈의 권 수만큼.
 // 판권면: 「n단 · 학령」 대신 브랜드 · 시리즈 · 권 · 대상 · 구분.
 
-function identityCoverHead(id: VolumeIdentity, accent: string | undefined): string {
+function identityCoverHead(
+  id: VolumeIdentity,
+  accent: string | undefined,
+  artPlate?: CoverArtPlate | null,
+): string {
   const art = coverSvg(
     {
       brand: id.seriesName,
@@ -286,9 +297,11 @@ function identityCoverHead(id: VolumeIdentity, accent: string | undefined): stri
       step: id.n,
       volume: String(id.n),
       totalSteps: id.total,
-      schoolBand: id.audienceLabel,
+      schoolBand: id.audiencePrimary,
       role: id.role,
+      vLevel: id.vLevel,
       accent,
+      ...(artPlate ? { artPlate } : {}),
     },
     168,
   )

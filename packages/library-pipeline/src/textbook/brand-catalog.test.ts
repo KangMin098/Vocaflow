@@ -5,7 +5,7 @@
 
 import { describe, expect, it } from 'vitest'
 
-import { BRAND_CATALOG, SCHOOL_LEVEL_ORDER } from './brand-catalog'
+import { BRAND_CATALOG, SCHOOL_LEVEL_ORDER, brandById, rungRole } from './brand-catalog'
 import { brandFingerprint } from './brand'
 import { LEVEL_SCALE } from './level-scale'
 import snapshot from './level-scale.snapshot.json'
@@ -42,6 +42,25 @@ describe('브랜드 층', () => {
   it('브랜드 층을 더해도 조판 지문이 안 바뀐다 — 바뀌면 이미 낸 권이 전부 「개정」이 된다', () => {
     // 2026-12-05 브랜드 층 도입 직전 main(e7127acf5) 에서 잰 값.
     expect(brandFingerprint()).toBe(FINGERPRINT_BEFORE)
+  })
+})
+
+describe('rungRole — 기본 · 선행 · 최상위', () => {
+  it('기본 범위 안은 기본', () => {
+    expect(rungRole(brandById('kite'), 4)).toBe('기본')
+  })
+  it('위로 벗어났는데 실제 대상이 윗 학교급이면 선행 — Dot V2(초2~3) · Kite V5(중2~3) · Anchor V6(고1)', () => {
+    expect(rungRole(brandById('dot'), 2)).toBe('선행')
+    expect(rungRole(brandById('kite'), 5)).toBe('선행')
+    expect(rungRole(brandById('anchor'), 6)).toBe('선행')
+  })
+  it('고등·수능 V8 은 최상위 — 실제 고3 상위 · 선행 고1 둘 다 고등', () => {
+    for (const id of ['summit', 'axis', 'prime', 'apex', 'zenith', 'sprint'] as const) {
+      expect(rungRole(brandById(id), 8), id).toBe('최상위')
+    }
+  })
+  it('전 학령 브랜드는 최상위를 두지 않는다', () => {
+    expect(rungRole(brandById('vocaflow'), 8)).toBe('선행')
   })
 })
 

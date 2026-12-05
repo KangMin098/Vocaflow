@@ -94,10 +94,10 @@ export interface Colophon {
   series?: string
   /** 「4권 / 전 6권」 */
   volume?: string
-  /** 「V4 · 초6~중1 · 선행 초3~4」 */
+  /** 대상 — `volumeAudience().label`: 기본 「V4 · 초6~중1 · 선행 초3~4」 · 선행 「7세 선행 · 제 학년 초2~3 · V2」. */
   audience?: string
-  /** 「기본」·「선행」 */
-  role?: '기본' | '선행'
+  /** 「기본」·「선행」·「최상위」 */
+  role?: '기본' | '선행' | '최상위'
 }
 
 export interface ColophonInput {

@@ -28,9 +28,9 @@ import {
 
 import { createAdminClient } from '@/lib/supabase/admin'
 
-import { loadDcpInventory } from './item-count'
-import { brandById, rungRole } from '@vocaflow/library-pipeline/textbook-brand-catalog'
-import { levelAudienceLabel } from '@vocaflow/library-pipeline/textbook-level-scale'
+import { loadShelfInventory } from './generated-inventory'
+import { brandById } from '@vocaflow/library-pipeline/textbook-brand-catalog'
+import { volumeAudience } from '@vocaflow/library-pipeline/textbook-volume-identity'
 
 import {
   NOT_MAKING,
@@ -43,11 +43,11 @@ import {
 export async function loadSeriesCatalog(): Promise<SeriesCatalogView> {
   const db = createAdminClient() as unknown as SupabaseClient
   const [inv, renders] = await Promise.all([
-    loadDcpInventory(db),
+    loadShelfInventory(db),
     // 시리즈마다 자기 기록을 갖는다 — 마이그레이션 `textbook_volume_renders_series` 가
     // `(series, band)` 복합 키를 넣기 전에는 `band` 하나로 키를 잡아 어휘 권이 독해 기록을
     // 덮었다(실측 2026-09-06 에 band 5 를 그렇게 잃었다).
-    db.from('textbook_volume_renders').select('series, step, brand_fingerprint'),
+    db.from('textbook_volume_renders').select('series, step, brand_fingerprint, status'),
   ])
 
   // ⚠️ 조판 기록을 **못 읽은 것**과 **한 권도 없는 것**은 다르다. 앞의 것을 0 으로 세면
@@ -57,6 +57,7 @@ export async function loadSeriesCatalog(): Promise<SeriesCatalogView> {
     series: string | null
     step: number | null
     brand_fingerprint: string | null
+    status: string | null
   }[]).filter((r) => r.step != null)
 
   /**
@@ -65,7 +66,8 @@ export async function loadSeriesCatalog(): Promise<SeriesCatalogView> {
    * 적는다. 그래서 이 키는 rung.step 과 같은 뜻이고, 기존 세 시리즈는 step = V 라 19권의 키가 안 바뀐다.
    */
   const publishedKeys = new Set<string>(
-    renderRows.map((r) => `${r.series ?? 'reading'}|${r.step}`),
+    // 「찍힘(rendered)·검토·승인」은 아직 안 낸 권이다 — 매대 노출은 발행 승인(press)만 한다.
+    renderRows.filter((r) => (r.status ?? 'published') === 'published').map((r) => `${r.series ?? 'reading'}|${r.step}`),
   )
 
   // 지금 규격의 지문. 이것과 다른 지문으로 찍힌 권은 **나갔지만 낡은 권**이고,
@@ -105,8 +107,10 @@ export async function loadSeriesCatalog(): Promise<SeriesCatalogView> {
         step,
         schoolBand: rung.schoolBand,
         vLevels: [...rung.vLevels],
-        levelLabel: levelAudienceLabel(rung.vLevels),
-        role: rungRole(brandById(s.brandId), rung.vLevels[0] ?? rung.step),
+        ...(() => {
+          const a = volumeAudience(brandById(s.brandId), rung.vLevels.length ? rung.vLevels : [rung.step])
+          return { levelLabel: a.label, role: a.role }
+        })(),
         title: rung.volumeTitle,
         items,
         explained,

@@ -62,13 +62,13 @@ export interface VolumeCell {
   schoolBand: string
   /** 이 권이 쓰는 V 단. */
   vLevels: number[]
-  /** 카탈로그 통일 수준 표기 — 「V3 · 초4~5 · 선행 초1~2」(`levelAudienceLabel`). */
+  /** 권 대상 표기 — `volumeAudience().label`(기본 「V3 · 초4~5 · 선행 초1~2」 · 선행 「7세 선행 · 제 학년 초2~3 · V2」 · 최상위 「고3 상위 · 최상위 · V8」). */
   levelLabel: string
   /**
-   * 이 브랜드에서 이 권이 누구 책인가 — `rungRole(brand, v)`. 같은 V6 에 Acorn(초등 선행) · Anchor(중등 선행) ·
+   * 이 브랜드에서 이 권이 누구 책인가(기본·선행·최상위) — `rungRole(brand, v)`. 같은 V6 에 Acorn(초등 선행) · Anchor(중등 선행) ·
    * Prime(고등 기본)이 서므로 V 만 적으면 세 권이 한 칸으로 뭉쳐 읽힌다.
    */
-  role: '기본' | '선행'
+  role: '기본' | '선행' | '최상위'
   /** 이 시리즈에 그 단이 있으면 권 이름. 없으면 null. */
   title: string | null
   /** 그 권이 쓰는 유형의 재고 합. 못 쟀으면 null. */

@@ -4,7 +4,8 @@
 
 import { describe, expect, it } from 'vitest'
 
-import { COVER_PAPER, contrastRatio, rgbDistance, seriesInk } from '../series-ink'
+import { COVER_PAPER, contrastRatio, levelInk, rgbDistance, seriesInk } from '../series-ink'
+import { SERIES_CATALOG } from '../series-catalog'
 import { BRAND_HUE, NEW_SERIES_ACCENT, type NewSeriesId } from './accents'
 
 /** 기존 세 시리즈 — 전 학령이라 모든 학교급 매대에 같이 선다. */
@@ -39,16 +40,36 @@ const hueGap = (a: number, b: number) => {
   return Math.min(d, 360 - d)
 }
 
-interface Entry { id: string; band: string | null; inks: string[] }
-const DEPTHS = [1, 3, 5] // seriesInk(a, k, 5) → t = 0 · 0.5 · 1
+/**
+ * 깊이 표본 = **각 시리즈가 실제로 내는 V 들**(REVIEW-3 1 · 깊이가 V 에 묶였다).
+ * 새 시리즈는 `levelInk(accent, V)`, 기존 세 시리즈는 `seriesInk(accent, 단, 단수)` 그대로다.
+ * `inks` 는 V(1~8) → 그 V 의 표지 색면. 그 V 의 권이 없으면 비어 있다.
+ */
+interface Entry { id: string; band: string | null; accent: string; inks: Map<number, string> }
+
+const catalogById = new Map(SERIES_CATALOG.map((s) => [s.id as string, s]))
+const LEGACY_BY_ACCENT = new Map(
+  SERIES_CATALOG.filter((s) => EXISTING.includes(s.accent)).map((s) => [s.accent, s]),
+)
 
 const entries: Entry[] = [
-  ...EXISTING.map((a) => ({ id: a, band: null })),
-  ...(Object.entries(NEW_SERIES_ACCENT) as [NewSeriesId, string][]).map(([id, a]) => ({ id, band: BAND[brandOf(id)]! })),
+  ...EXISTING.map((a) => ({ id: a, band: null as string | null, accent: a })),
+  ...(Object.entries(NEW_SERIES_ACCENT) as [NewSeriesId, string][]).map(([id, a]) => ({ id, band: BAND[brandOf(id)]!, accent: a })),
 ].map((e) => {
-  const accent = e.band === null ? e.id : NEW_SERIES_ACCENT[e.id as NewSeriesId]
-  return { ...e, inks: DEPTHS.map((k) => seriesInk(accent, k, 5)) }
+  const inks = new Map<number, string>()
+  if (e.band === null) {
+    const s = LEGACY_BY_ACCENT.get(e.accent)!
+    s.rungs.forEach((r, i) => inks.set(r.vLevels[0]!, seriesInk(e.accent, i + 1, s.rungs.length)))
+  } else {
+    const s = catalogById.get(e.id)
+    if (!s) throw new Error(`카탈로그에 없는 시리즈: ${e.id}`)
+    for (const r of s.rungs) inks.set(r.vLevels[0]!, levelInk(e.accent, r.vLevels[0]!).fill)
+  }
+  return { ...e, inks }
 })
+
+/** 표지 면 = 그 accent 의 가장 밝은 깊이(V1). 매대에서 브랜드 색으로 읽히는 자리다. */
+const face = (e: Entry) => (e.band === null ? seriesInk(e.accent, 1, 5) : levelInk(e.accent, 1).fill)
 
 const sameShelf = (a: Entry, b: Entry) => a.band === null || b.band === null || a.band === b.band
 
@@ -73,28 +94,30 @@ describe('브랜드 · 시리즈 색 표', () => {
     }
   })
 
-  it('같은 학교급 매대: 표지 면(t=0) 24 넘게 · 모든 깊이 16 넘게 갈린다', () => {
+  it('같은 학교급 매대: 표지 면 24 넘게 · 같은 V 의 실제 권끼리 16 넘게 갈린다', () => {
     for (const [a, b] of pairs()) {
       if (!sameShelf(a, b)) continue
-      const d0 = rgbDistance(a.inks[0]!, b.inks[0]!)
+      const d0 = rgbDistance(face(a), face(b))
       expect(d0, `${a.id} · ${b.id} 표지 면 ${d0.toFixed(1)}`).toBeGreaterThan(24)
-      for (let t = 0; t < DEPTHS.length; t += 1) {
-        const d = rgbDistance(a.inks[t]!, b.inks[t]!)
-        expect(d, `${a.id} · ${b.id} 깊이 ${t} ${d.toFixed(1)}`).toBeGreaterThan(16)
+      for (const [v, ink] of a.inks) {
+        const other = b.inks.get(v)
+        if (!other) continue
+        const d = rgbDistance(ink, other)
+        expect(d, `${a.id} · ${b.id} V${v} ${d.toFixed(1)}`).toBeGreaterThan(16)
       }
     }
   })
 
-  it('31색 전체: 표지 면(t=0) 12 넘게 갈린다', () => {
+  it('31색 전체: 표지 면 12 넘게 갈린다', () => {
     for (const [a, b] of pairs()) {
-      const d = rgbDistance(a.inks[0]!, b.inks[0]!)
+      const d = rgbDistance(face(a), face(b))
       expect(d, `${a.id} · ${b.id} ${d.toFixed(1)}`).toBeGreaterThan(12)
     }
   })
 
   it('모든 깊이에서 종이색 글자가 읽힌다(≥ 4.5:1)', () => {
     for (const e of entries) {
-      for (const ink of e.inks) expect(contrastRatio(ink, COVER_PAPER), `${e.id} ${ink}`).toBeGreaterThanOrEqual(4.5)
+      for (const ink of e.inks.values()) expect(contrastRatio(ink, COVER_PAPER), `${e.id} ${ink}`).toBeGreaterThanOrEqual(4.5)
     }
     for (const a of Object.values(NEW_SERIES_ACCENT)) expect(contrastRatio(a, COVER_PAPER)).toBeGreaterThanOrEqual(4.5)
   })

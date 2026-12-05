@@ -13,7 +13,7 @@
 
 import { describe, expect, it } from 'vitest'
 
-import { COVER_RATIO, RUNG_INK, coverSpecOf, coverSvg, rungInk, volumeMark } from './cover'
+import { COVER_RATIO, RUNG_INK, coverMarkId, coverSpecOf, coverSvg, rungInk, volumeMark } from './cover'
 import { SERIES_SPINE } from './series'
 
 /** WCAG 상대휘도 — 표지 색이 종이 위에서 읽히는지 보는 데만 쓴다. */
@@ -156,5 +156,41 @@ describe('표지가 카드와 같은 말을 한다', () => {
     const tallest = (svg: string): number =>
       Math.max(...[...svg.matchAll(/<rect[^>]*height="([\d.]+)"[^>]*rx="1"/g)].map((m) => Number(m[1])))
     expect(tallest(coverSvg(spec, 290))).toBeGreaterThan(tallest(coverSvg(spec, 112)) * 2)
+  })
+})
+
+describe('학교급 브랜드 표지 — 표식 · 두 줄 이름 · 칩 줄 꼬리표 (REVIEW-3 3)', () => {
+  const base = { brand: 'Keystone Grammar', step: 2, volume: '2', totalSteps: 4, schoolBand: 'V5 · 중1~2 · 선행 초5~6', accent: '#2E6B8A' }
+
+  it('line 의 첫 낱말로 브랜드를 찾아 표식을 그린다(brandId 없이도)', () => {
+    const svg = coverSvg({ ...base, line: 'Keystone · GRAMMAR', role: '선행' }, 240)
+    expect(coverMarkId({ line: 'Keystone · GRAMMAR' })).toBe('keystone')
+    expect(svg).toContain('aria-hidden="true"')
+    // 두 줄: 브랜드와 시리즈 낱말이 따로 찍힌다.
+    expect(svg).toContain('>KEYSTONE</text>')
+    expect(svg).toContain('>GRAMMAR</text>')
+  })
+
+  it('brandId 가 line 보다 우선한다 · 같은 브랜드 두 시리즈는 같은 표식', () => {
+    expect(coverMarkId({ brandId: 'anchor', line: 'Keystone · X' })).toBe('anchor')
+    const g = coverSvg({ ...base, line: 'Keystone · GRAMMAR' }, 240)
+    const w = coverSvg({ ...base, line: 'Keystone · WRITING' }, 240)
+    const markOf = (s: string) => /<g transform[^>]*>.*?<\/g>/.exec(s)?.[0]
+    expect(markOf(g)).toBeTruthy()
+    expect(markOf(g)).toBe(markOf(w))
+  })
+
+  it('꼬리표는 브랜드 줄과 맞붙지 않는다 — 색면 오른쪽 위에 앉는다', () => {
+    const svg = coverSvg({ ...base, line: 'Keystone · GRAMMAR', role: '최상위' }, 240)
+    const roleY = Number(/<rect x="[\d.]+" y="([\d.]+)"[^>]*rx="[\d.]+" fill="none" stroke="var\(--bg/.exec(svg)?.[1])
+    const headY = Number(/y="([\d.]+)" font-family="Lora[^>]*>KEYSTONE/.exec(svg)?.[1])
+    expect(roleY).toBeGreaterThan(headY + 40)
+    expect(svg).toContain('>최상위</text>')
+  })
+
+  it('표식 없는 브랜드(line 이 낯선 이름)는 예전 배치로 떨어진다', () => {
+    expect(coverMarkId({ line: 'Nowhere · X' })).toBeNull()
+    const svg = coverSvg({ ...base, line: 'Nowhere · X' }, 240)
+    expect(svg).not.toContain('aria-hidden="true"')
   })
 })

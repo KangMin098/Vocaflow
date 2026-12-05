@@ -24,7 +24,8 @@ import {
   SERIES_ITEMS_PER_VOLUME,
 } from '@vocaflow/library-pipeline/textbook-series-catalog'
 import { ITEMS_PER_UNIT, MARKET_UNITS_PER_BOOK } from '@vocaflow/library-pipeline'
-import { BRAND_CATALOG, brandById, rungRole } from '@vocaflow/library-pipeline/textbook-brand-catalog'
+import { BRAND_CATALOG, brandById } from '@vocaflow/library-pipeline/textbook-brand-catalog'
+import { volumeAudience } from '@vocaflow/library-pipeline/textbook-volume-identity'
 import {
   LEVEL_SCALE_MAX,
   LEVEL_SCALE_MIN,
@@ -33,7 +34,7 @@ import {
 
 import { createAdminClient } from '@/lib/supabase/admin'
 
-import { loadDcpInventory } from './item-count'
+import { loadShelfInventory } from './generated-inventory'
 import {
   CSAT_BACKING,
   typeLabel,
@@ -101,7 +102,7 @@ function readMarket(): OrderEvidence['market'] {
 export async function loadOrderView(): Promise<OrderView> {
   const db = createAdminClient() as unknown as SupabaseClient
   const [inv, types, reports, itemRows, analyses, reviews, exams, renders] = await Promise.all([
-    loadDcpInventory(db),
+    loadShelfInventory(db),
     db.from('csat_types').select('id, name'),
     db.from('csat_type_reports').select('type_id, status').eq('organizer', 'kice').eq('grade', 0),
     // 유형별 기출 문항 수 — 802행이라 그대로 세어 접는다(집계 RPC 를 새로 만들 이유가 없다).
@@ -193,8 +194,10 @@ export async function loadOrderView(): Promise<OrderView> {
         totalSteps: s.rungs.length,
         schoolBand: rung.schoolBand,
         vLevels: [...rung.vLevels],
-        levelLabel: levelAudienceLabel(rung.vLevels),
-        role: rungRole(brandById(s.brandId), rung.vLevels[0] ?? rung.step),
+        ...(() => {
+          const a = volumeAudience(brandById(s.brandId), rung.vLevels.length ? rung.vLevels : [rung.step])
+          return { levelLabel: a.label, role: a.role }
+        })(),
         title: rung.volumeTitle,
         recipe: rung.rationale,
         types: assets,
