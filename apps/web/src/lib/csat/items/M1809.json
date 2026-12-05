@@ -364,6 +364,42 @@
             }
           }
         }
+      },
+      "typeScene": {
+        "kind": "refer",
+        "marks": [
+          {
+            "n": "①",
+            "word": "her mother",
+            "act": "형제 싸움을 다룬 사람",
+            "owner": "Louise의 어머니"
+          },
+          {
+            "n": "②",
+            "word": "I",
+            "act": "세 머리를 부딪치게 하겠다고 위협",
+            "owner": "Louise의 어머니"
+          },
+          {
+            "n": "③",
+            "word": "she",
+            "act": "그 위협을 실행한 적 없다",
+            "owner": "Louise의 어머니"
+          },
+          {
+            "n": "④",
+            "word": "her",
+            "act": "자기 어머니에게서 위협을 배웠다",
+            "owner": "Louise의 어머니"
+          },
+          {
+            "n": "⑤",
+            "word": "she",
+            "act": "세미나를 안 들었다면 위협을 쓸 사람",
+            "owner": "Louise",
+            "odd": true
+          }
+        ]
       }
     }
   }

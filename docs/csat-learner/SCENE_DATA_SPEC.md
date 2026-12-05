@@ -55,7 +55,7 @@
 | 어법 | R-GRAMMAR | 변환 | `lureHow` 에 어법 포인트(고정 어휘) |
 | 어휘 | R-VOCAB · X-VOCAB | 유형 장면 | `typeScene{kind:'vocab'}` |
 | 일치 | R-FACT · X-FACT · R-NOTICE | 유형 장면 | `typeScene{kind:'fact'}` |
-| 심경 · 지칭 · 도표 | R-MOOD · R-REFER · X-REFER · R-CHART | P5 새 장면 | P5 에서 `typeScene` 종류를 더하며 확정. 도표는 원본 도표 미확인 시 값 없이 방법만 |
+| 심경 · 지칭 · 도표 | R-MOOD · R-REFER · X-REFER · R-CHART | P5 새 장면 | (심경) `typeScene{kind:'mood'}` · (지칭) `typeScene{kind:'refer'}` · 도표는 원본 도표 미확인 시 값 없이 방법만 |
 
 ## 4. 단독 문항 강의 규격 (`lecture`)
 

@@ -53,6 +53,27 @@ export type TypeScene =
   | { kind: 'vocab'; clues: string[]; need: string; word: string; says: string; swap: string }
   | { kind: 'fact'; rows: { k: string; choice: string; text: string; off?: boolean }[]; content: string; pick: string }
   | { kind: 'claim'; problem: string; judge: string; dir: string; choice: string; other?: { who: string; says: string } }
+  | MoodScene
+  | ReferScene
+  | Blank2Scene
+  | ChainScene
+  | CalcScene
+
+/** 심경(지시 10 P5): 전환점(turn) 앞뒤 감정 근거. clues 는 6낱말 이하 영어 조각 또는 한국어 뜻 */
+export type MoodScene = { kind: 'mood'; before: { feel: string; clues: string[] }; turn: string; after: { feel: string; clues: string[] } }
+/** 지칭(지시 10 P5): 밑줄마다 행동(act)과 그 주인(owner). odd = 주인이 다른 하나 */
+export type ReferScene = { kind: 'refer'; marks: { n: string; word: string; act: string; owner: string; odd?: boolean }[] }
+
+/** 빈칸 두 개(지시 10 P5): 칸마다 조건(cond)이 걸려 그 칸 낱말이 맞는 선지(keep)만 남고, 두 칸을 다 지난 한 쌍이 정답. pairs = 선지 번호별 (A) · (B) 낱말 */
+export type Blank2Scene = { kind: 'blank2'; slots: { label: string; cond: string; keep: number[] }[]; pairs: { n: number; a: string; b: string }[] }
+/** 장문 순서(지시 10 P5): 단락 끝(tail)과 다음 단락 머리(head)가 사건 · 인물 · 때(by)로 걸려 사슬이 된다. 영어 조각은 6낱말 이하 */
+export type ChainScene = { kind: 'chain'; links: { from: string; to: string; by: '사건' | '인물' | '때'; tail: string; head: string }[] }
+
+/**
+ * 도표 · 안내문(지시 10 P5): 선지(choice)가 범주(cat)에 가서 단위 · 조건(unit)과 값(value)을 꺼내 계산(how)된다. off = 계산이 어긋난 줄.
+ * 도표 원본을 확인하지 못했으면 value 를 null 로 두고 how 만 쓴다 — 값을 지어내지 않는다.
+ */
+export type CalcScene = { kind: 'calc'; source: 'chart' | 'notice'; rows: { choice: string; cat: string; unit: string; value: string | null; how: string; off?: boolean }[]; content: string; pick: string }
 
 export const TYPE_SCENE_BEATS = 3
 
