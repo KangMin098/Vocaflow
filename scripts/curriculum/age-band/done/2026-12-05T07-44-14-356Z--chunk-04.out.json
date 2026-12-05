@@ -1,0 +1,424 @@
+{
+  "items": [
+    {
+      "asset": "books",
+      "id": "daac06f6-8050-4b7c-876c-b9e779ba7d48",
+      "title": "The Wonderful Wizard of Oz",
+      "age_band": "kids",
+      "reason": "아동 고전 — 어린이 독자를 위해 쓴 동화·동물 이야기"
+    },
+    {
+      "asset": "books",
+      "id": "dbd48718-95ee-41d6-99d6-b7a02bf019df",
+      "title": "Hyacinth Halvey",
+      "age_band": "all",
+      "reason": "짧은 희극 — 일상 갈등, 걸리는 내용 없음"
+    },
+    {
+      "asset": "books",
+      "id": "ddde97fa-6653-479d-b0c7-44f6f5730444",
+      "title": "The Mill on the Floss",
+      "age_band": "teen",
+      "reason": "성인 대상 고전 문학 — 연애·죽음·폭력이 줄거리에 있으나 교과 수준 묘사"
+    },
+    {
+      "asset": "books",
+      "id": "deddbc74-9d2b-4293-b4bd-67e3a1920c4a",
+      "title": "The Poisoned Chocolates Case",
+      "age_band": "teen",
+      "reason": "성인 대상 고전 문학 — 연애·죽음·폭력이 줄거리에 있으나 교과 수준 묘사"
+    },
+    {
+      "asset": "books",
+      "id": "e086d401-26c7-4625-8164-f1b72bde59ba",
+      "title": "The Blue Castle",
+      "age_band": "teen",
+      "reason": "성인 대상 고전 문학 — 연애·죽음·폭력이 줄거리에 있으나 교과 수준 묘사"
+    },
+    {
+      "asset": "books",
+      "id": "e298f9cb-03f5-4cec-b11f-080a00207e40",
+      "title": "Angry Akku",
+      "age_band": "kids",
+      "reason": "그림책 — 처음부터 어린이 독자를 겨냥"
+    },
+    {
+      "asset": "books",
+      "id": "e361a0ba-dde7-4016-afc8-2e616f7da7a4",
+      "title": "The Golden Bowl",
+      "age_band": "teen",
+      "reason": "성인 대상 고전 문학 — 연애·죽음·폭력이 줄거리에 있으나 교과 수준 묘사"
+    },
+    {
+      "asset": "books",
+      "id": "e39f9284-589f-4db7-b40f-afcb76170889",
+      "title": "English as She Is Spoke",
+      "age_band": "all",
+      "reason": "가벼운 학교·유머 이야기 — 걸리는 내용 없음"
+    },
+    {
+      "asset": "books",
+      "id": "e3a6e434-c56b-463e-9238-f7f5216d5f20",
+      "title": "Green Meadow Stories",
+      "age_band": "kids",
+      "reason": "아동 고전 — 어린이 독자를 위해 쓴 동화·동물 이야기"
+    },
+    {
+      "asset": "books",
+      "id": "e4886200-0a88-4863-9324-b004f98238be",
+      "title": "The Mango Tree",
+      "age_band": "kids",
+      "reason": "그림책 — 처음부터 어린이 독자를 겨냥"
+    },
+    {
+      "asset": "books",
+      "id": "e53f5a19-c9aa-4e5c-b18e-5bc8cfefa76e",
+      "title": "The Memoirs of Sherlock Holmes",
+      "age_band": "teen",
+      "reason": "성인 대상 고전 문학 — 연애·죽음·폭력이 줄거리에 있으나 교과 수준 묘사"
+    },
+    {
+      "asset": "books",
+      "id": "e6416198-be0d-4c33-9e28-6e2effc0610e",
+      "title": "813",
+      "age_band": "teen",
+      "reason": "성인 대상 고전 문학 — 연애·죽음·폭력이 줄거리에 있으나 교과 수준 묘사"
+    },
+    {
+      "asset": "books",
+      "id": "e6f13cae-af14-4906-b57f-47cd39fb681d",
+      "title": "Gallions Reach",
+      "age_band": "teen",
+      "reason": "성인 대상 고전 문학 — 연애·죽음·폭력이 줄거리에 있으나 교과 수준 묘사"
+    },
+    {
+      "asset": "books",
+      "id": "e757ae82-afa1-48f9-83e2-f7598370d53e",
+      "title": "Black No More",
+      "age_band": "teen",
+      "reason": "인종차별 풍자, 시대상 차별어"
+    },
+    {
+      "asset": "books",
+      "id": "e8851c50-e8cc-4294-a1a8-82f9d26d1511",
+      "title": "The Marvelous Land of Oz",
+      "age_band": "kids",
+      "reason": "아동 고전 — 어린이 독자를 위해 쓴 동화·동물 이야기"
+    },
+    {
+      "asset": "books",
+      "id": "eb4feef0-0bb3-44d9-b196-e2834430764d",
+      "title": "Who Stole Bhaiya's Smile?",
+      "age_band": "kids",
+      "reason": "그림책 — 처음부터 어린이 독자를 겨냥"
+    },
+    {
+      "asset": "books",
+      "id": "ecf67ca5-42a2-4097-a154-627ef8640738",
+      "title": "Let’s have an inside day!",
+      "age_band": "kids",
+      "reason": "쉬운 아동 이야기책"
+    },
+    {
+      "asset": "books",
+      "id": "ed7b654e-c023-445e-8c61-f33c9933a1a8",
+      "title": "Arrowsmith",
+      "age_band": "teen",
+      "reason": "성인 대상 고전 문학 — 연애·죽음·폭력이 줄거리에 있으나 교과 수준 묘사"
+    },
+    {
+      "asset": "books",
+      "id": "ee08a079-c3fe-403e-82cd-32855b6bb4f5",
+      "title": "Futility",
+      "age_band": "teen",
+      "reason": "성인 대상 고전 문학 — 연애·죽음·폭력이 줄거리에 있으나 교과 수준 묘사"
+    },
+    {
+      "asset": "books",
+      "id": "efd37d46-e1a8-43d3-82c3-e7334cba4abf",
+      "title": "Festus",
+      "age_band": "teen",
+      "reason": "성인 대상 고전 문학 — 연애·죽음·폭력이 줄거리에 있으나 교과 수준 묘사"
+    },
+    {
+      "asset": "books",
+      "id": "f03b0c2e-55b4-4f06-8042-0817dda5080b",
+      "title": "The Railway Children",
+      "age_band": "kids",
+      "reason": "아동 고전 — 어린이 독자를 위해 쓴 동화·동물 이야기"
+    },
+    {
+      "asset": "books",
+      "id": "f04be9fa-cfb3-4bc1-94ee-a89c7d29c63a",
+      "title": "Driven Back to Eden",
+      "age_band": "teen",
+      "reason": "성인 대상 고전 문학 — 연애·죽음·폭력이 줄거리에 있으나 교과 수준 묘사"
+    },
+    {
+      "asset": "books",
+      "id": "f21ebe05-92cd-4ad8-821b-a1691521bc9f",
+      "title": "Kidnapped",
+      "age_band": "all",
+      "reason": "가족·모험 고전 — 아동 전용은 아니나 걸리는 내용 없음"
+    },
+    {
+      "asset": "books",
+      "id": "f34f36d4-d4b7-4d5b-9ce5-9a749304e5c5",
+      "title": "Smoky the Cowhorse",
+      "age_band": "all",
+      "reason": "가족·모험 고전 — 아동 전용은 아니나 걸리는 내용 없음"
+    },
+    {
+      "asset": "books",
+      "id": "f4c2effc-b7df-4427-9a21-c0e69b0a61ec",
+      "title": "Tombstone",
+      "age_band": "teen",
+      "reason": "총격·살인이 줄거리인 서부 실화"
+    },
+    {
+      "asset": "books",
+      "id": "f7a7d76c-5627-46dc-a1d8-8e0d149e63c2",
+      "title": "A Voice from the South",
+      "age_band": "teen",
+      "reason": "인종·성차별 사회 비평"
+    },
+    {
+      "asset": "books",
+      "id": "f876ceb6-a9cf-4826-98f2-86674122a3c9",
+      "title": "A Woman of Thirty",
+      "age_band": "teen",
+      "reason": "성인 대상 고전 문학 — 연애·죽음·폭력이 줄거리에 있으나 교과 수준 묘사"
+    },
+    {
+      "asset": "books",
+      "id": "f8e61712-8647-4ef6-bf59-cf25ec3d20b6",
+      "title": "Allan Quatermain",
+      "age_band": "teen",
+      "reason": "성인 대상 고전 문학 — 연애·죽음·폭력이 줄거리에 있으나 교과 수준 묘사"
+    },
+    {
+      "asset": "books",
+      "id": "fa1f3d50-44b5-4403-bf7c-23116c7a0fe3",
+      "title": "Short Fiction",
+      "age_band": "teen",
+      "reason": "포 단편 — 살인·공포가 주된 분위기"
+    },
+    {
+      "asset": "books",
+      "id": "fb1da33f-4165-4ad6-b244-aeac3ec3ac96",
+      "title": "Mrs. Dalloway",
+      "age_band": "teen",
+      "reason": "성인 대상 고전 문학 — 연애·죽음·폭력이 줄거리에 있으나 교과 수준 묘사"
+    },
+    {
+      "asset": "books",
+      "id": "fb476368-7e5c-4d63-b5f5-ee92c107dbe8",
+      "title": "An Enquiry Concerning Human Understanding",
+      "age_band": "all",
+      "reason": "교양 논픽션·철학·시 — 아동 대상은 아니나 걸리는 내용 없음"
+    },
+    {
+      "asset": "books",
+      "id": "fbb32fc8-6c70-44a6-937b-1d249740b39e",
+      "title": "Hugs in the City",
+      "age_band": "kids",
+      "reason": "쉬운 아동 이야기책"
+    },
+    {
+      "asset": "books",
+      "id": "fd327956-9998-45ff-91bd-66d7fd96025a",
+      "title": "The Merry Wives of Windsor",
+      "age_band": "teen",
+      "reason": "성인 대상 고전 문학 — 연애·죽음·폭력이 줄거리에 있으나 교과 수준 묘사"
+    },
+    {
+      "asset": "books",
+      "id": "feeb01ca-993a-4729-a8d1-de92b150f714",
+      "title": "Principia Ethica",
+      "age_band": "all",
+      "reason": "교양 논픽션·철학·시 — 아동 대상은 아니나 걸리는 내용 없음"
+    },
+    {
+      "asset": "books",
+      "id": "ffa757c8-237c-4284-9380-ea744a301f11",
+      "title": "Short Fiction",
+      "age_band": "teen",
+      "reason": "성인 대상 고전 문학 — 연애·죽음·폭력이 줄거리에 있으나 교과 수준 묘사"
+    },
+    {
+      "asset": "books",
+      "id": "ffcbd107-2e56-4e11-8702-c20daf1cfe31",
+      "title": "The Survivors",
+      "age_band": "teen",
+      "reason": "성인 대상 고전 문학 — 연애·죽음·폭력이 줄거리에 있으나 교과 수준 묘사"
+    },
+    {
+      "asset": "books",
+      "id": "fff11297-96b0-46ad-8e4d-7c036ec12ceb",
+      "title": "Winnie-the-Pooh",
+      "age_band": "kids",
+      "reason": "아동 고전 — 어린이 독자를 위해 쓴 동화·동물 이야기"
+    },
+    {
+      "asset": "articles",
+      "id": "002376bc-544d-4411-bb6d-d84101b1943d",
+      "title": "Luminal epithelial cells integrate variable responses to aging into stereotypical changes that underlie breast cancer susceptibility",
+      "age_band": "all",
+      "reason": "elife 사실 기사 — 아동 대상은 아니나 걸리는 내용 없음"
+    },
+    {
+      "asset": "articles",
+      "id": "0027e4e2-f686-473a-a410-d274b4a66137",
+      "title": "DNA rewrites when Neanderthals bred with modern humans",
+      "age_band": "all",
+      "reason": "futurity 사실 기사 — 아동 대상은 아니나 걸리는 내용 없음"
+    },
+    {
+      "asset": "articles",
+      "id": "002c3f5c-ca9f-448f-9228-1155623210a5",
+      "title": "USGS prepares for Hurricane Ian",
+      "age_band": "all",
+      "reason": "usgs 사실 기사 — 아동 대상은 아니나 걸리는 내용 없음"
+    },
+    {
+      "asset": "articles",
+      "id": "005e7365-77a5-4b69-ab30-89d8ed08fe7f",
+      "title": "Discrimination drives smoking habits and boosts heart disease risks",
+      "age_band": "teen",
+      "reason": "흡연·차별 건강 문제 — 중고생 교과 수준에서 다룸"
+    },
+    {
+      "asset": "articles",
+      "id": "0074a830-e953-41aa-a88f-208e26d15432",
+      "title": "What you should know about 'breakthrough' HIV drug",
+      "age_band": "teen",
+      "reason": "HIV 예방약 — 성 건강 주제 — 중고생 교과 수준에서 다룸"
+    },
+    {
+      "asset": "articles",
+      "id": "00cb71fc-c0d2-4a73-9e22-bb16cde980b7",
+      "title": "USGS Brown Treesnake Research Continues at Guam National Wildlife Refuge",
+      "age_band": "all",
+      "reason": "usgs 사실 기사 — 아동 대상은 아니나 걸리는 내용 없음"
+    },
+    {
+      "asset": "articles",
+      "id": "010b0f22-ac22-4a64-8db9-dbaa7b3b9bfe",
+      "title": "Alaska Earthquake Rattles Florida’s Groundwater Plumbing",
+      "age_band": "all",
+      "reason": "usgs 사실 기사 — 아동 대상은 아니나 걸리는 내용 없음"
+    },
+    {
+      "asset": "articles",
+      "id": "012a2e12-dc86-4778-a3a8-cc757176eaf8",
+      "title": "Is BMI a bogus measure of health?",
+      "age_band": "all",
+      "reason": "futurity 사실 기사 — 아동 대상은 아니나 걸리는 내용 없음"
+    },
+    {
+      "asset": "articles",
+      "id": "0135c953-bb40-4a77-ab8c-bed594043670",
+      "title": "NOAA leaders, experts and climate science take the world stage at COP28 UN Climate Summit",
+      "age_band": "all",
+      "reason": "noaa 사실 기사 — 아동 대상은 아니나 걸리는 내용 없음"
+    },
+    {
+      "asset": "articles",
+      "id": "013ec629-55db-4813-b35a-bdcdb66ae3ab",
+      "title": "How plants push roots through hard soil",
+      "age_band": "all",
+      "reason": "futurity 사실 기사 — 아동 대상은 아니나 걸리는 내용 없음"
+    },
+    {
+      "asset": "articles",
+      "id": "015caee3-9598-42a4-a122-8c28e3c9e166",
+      "title": "Trees don't benefit health for everyone",
+      "age_band": "all",
+      "reason": "futurity 사실 기사 — 아동 대상은 아니나 걸리는 내용 없음"
+    },
+    {
+      "asset": "articles",
+      "id": "017dc0e5-6fe2-4855-9745-4a1fdb2d30d0",
+      "title": "Laser blasts could solve the world's plastic problem",
+      "age_band": "all",
+      "reason": "futurity 사실 기사 — 아동 대상은 아니나 걸리는 내용 없음"
+    },
+    {
+      "asset": "articles",
+      "id": "0204c477-2521-4b1a-889e-a1364434f1b7",
+      "title": "These 5 countries have the highest narcissism levels",
+      "age_band": "all",
+      "reason": "futurity 사실 기사 — 아동 대상은 아니나 걸리는 내용 없음"
+    },
+    {
+      "asset": "articles",
+      "id": "026e7019-cc35-4fe3-87d4-85c8812ce51f",
+      "title": "From Earth to Sky: How Minerals Create the Dazzling Colors of Independence Day Fireworks",
+      "age_band": "all",
+      "reason": "usgs 사실 기사 — 아동 대상은 아니나 걸리는 내용 없음"
+    },
+    {
+      "asset": "articles",
+      "id": "02c19746-e359-4d11-8216-8f16bc09efa2",
+      "title": "Ma Vesta Smith: why this unsung activist matters 50 years after the Soweto uprising",
+      "age_band": "teen",
+      "reason": "소웨토 봉기 — 학생 학살 — 중고생 교과 수준에서 다룸"
+    },
+    {
+      "asset": "articles",
+      "id": "030e4b3c-55f8-4090-a3da-0f2d4d5875a0",
+      "title": "Alpha male baboon stress comes from a surprising source",
+      "age_band": "all",
+      "reason": "futurity 사실 기사 — 아동 대상은 아니나 걸리는 내용 없음"
+    },
+    {
+      "asset": "articles",
+      "id": "03123aee-526f-4a3a-be9f-b39fec4b0adc",
+      "title": "Sourdough starters shed light on microscopic life",
+      "age_band": "all",
+      "reason": "futurity 사실 기사 — 아동 대상은 아니나 걸리는 내용 없음"
+    },
+    {
+      "asset": "articles",
+      "id": "035b1c37-6ede-4bf6-88bb-ef583aaf6994",
+      "title": "EarthView–Argentina Flooding Has Major Impact on Soybean Production",
+      "age_band": "all",
+      "reason": "usgs 사실 기사 — 아동 대상은 아니나 걸리는 내용 없음"
+    },
+    {
+      "asset": "articles",
+      "id": "036b55c6-ed63-48f6-84ce-a3a8255fe9c7",
+      "title": "PUFA stabilizes a conductive state of the selectivity filter in IKs channels",
+      "age_band": "all",
+      "reason": "elife 사실 기사 — 아동 대상은 아니나 걸리는 내용 없음"
+    },
+    {
+      "asset": "articles",
+      "id": "0379c4ac-2b50-4d16-b6df-586a55a28566",
+      "title": "Childfree people are more common in some states than others",
+      "age_band": "all",
+      "reason": "futurity 사실 기사 — 아동 대상은 아니나 걸리는 내용 없음"
+    },
+    {
+      "asset": "articles",
+      "id": "037a8961-f82a-43de-8b93-072c5775b44c",
+      "title": "Team cracks avocado farming origins",
+      "age_band": "all",
+      "reason": "futurity 사실 기사 — 아동 대상은 아니나 걸리는 내용 없음"
+    },
+    {
+      "asset": "articles",
+      "id": "037b263b-6049-4226-bb35-b3bd4e973a83",
+      "title": "Magnitude 6.5 Earthquake Felt in Central Idaho",
+      "age_band": "all",
+      "reason": "usgs 사실 기사 — 아동 대상은 아니나 걸리는 내용 없음"
+    },
+    {
+      "asset": "articles",
+      "id": "038574ad-4c9d-4fe3-b790-5a22f6895815",
+      "title": "Patch could allow you to test for skin cancer at home",
+      "age_band": "all",
+      "reason": "futurity 사실 기사 — 아동 대상은 아니나 걸리는 내용 없음"
+    }
+  ]
+}

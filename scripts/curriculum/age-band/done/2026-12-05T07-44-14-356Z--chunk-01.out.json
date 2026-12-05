@@ -1,0 +1,424 @@
+{
+  "items": [
+    {
+      "asset": "books",
+      "id": "33513f83-a573-431c-8f67-90afdf55a0a1",
+      "title": "Nonsense Books",
+      "age_band": "kids",
+      "reason": "아동 고전 — 어린이 독자를 위해 쓴 동화·동물 이야기"
+    },
+    {
+      "asset": "books",
+      "id": "344f6c16-84bf-4d68-a302-1747eede48c2",
+      "title": "The New Freedom",
+      "age_band": "all",
+      "reason": "교양 논픽션·철학·시 — 아동 대상은 아니나 걸리는 내용 없음"
+    },
+    {
+      "asset": "books",
+      "id": "352a5808-8ec3-4011-aa86-fffacfe20e0d",
+      "title": "Dialogues",
+      "age_band": "all",
+      "reason": "교양 논픽션·철학·시 — 아동 대상은 아니나 걸리는 내용 없음"
+    },
+    {
+      "asset": "books",
+      "id": "368b7861-48b9-478d-b15e-7e8236e364b2",
+      "title": "Children’s Stories",
+      "age_band": "kids",
+      "reason": "아동 고전 — 어린이 독자를 위해 쓴 동화·동물 이야기"
+    },
+    {
+      "asset": "books",
+      "id": "36941bfa-3402-420e-9b28-231f673f885a",
+      "title": "Dear Brutus",
+      "age_band": "teen",
+      "reason": "성인 대상 고전 문학 — 연애·죽음·폭력이 줄거리에 있으나 교과 수준 묘사"
+    },
+    {
+      "asset": "books",
+      "id": "3714c827-0cef-48c7-b503-88cf9f409b60",
+      "title": "The Princess and the Goblin",
+      "age_band": "kids",
+      "reason": "아동 고전 — 어린이 독자를 위해 쓴 동화·동물 이야기"
+    },
+    {
+      "asset": "books",
+      "id": "377e188e-c8e7-4c55-9ce8-5eb31ec124dd",
+      "title": "Lilith",
+      "age_band": "teen",
+      "reason": "죽음·초자연 공포의 우의 소설"
+    },
+    {
+      "asset": "books",
+      "id": "37e67ddb-9b24-4121-a85b-9bdf4e357cf2",
+      "title": "Macbeth",
+      "age_band": "teen",
+      "reason": "성인 대상 고전 문학 — 연애·죽음·폭력이 줄거리에 있으나 교과 수준 묘사"
+    },
+    {
+      "asset": "books",
+      "id": "39035bf2-1fbf-4d1c-a859-5830e8a11a82",
+      "title": "American Indian Stories",
+      "age_band": "teen",
+      "reason": "원주민 차별·식민지배 회고"
+    },
+    {
+      "asset": "books",
+      "id": "392772de-139e-41de-bd8d-aaac0b5a4304",
+      "title": "The Wisdom of Father Brown",
+      "age_band": "teen",
+      "reason": "성인 대상 고전 문학 — 연애·죽음·폭력이 줄거리에 있으나 교과 수준 묘사"
+    },
+    {
+      "asset": "books",
+      "id": "3ad17074-9702-47dc-9271-2c07508a429c",
+      "title": "The Adventures of Tom Sawyer",
+      "age_band": "all",
+      "reason": "가족·모험 고전 — 아동 전용은 아니나 걸리는 내용 없음"
+    },
+    {
+      "asset": "books",
+      "id": "3afbdab5-4ec3-462b-97fd-fab00b521f2f",
+      "title": "Darkwater",
+      "age_band": "teen",
+      "reason": "인종차별사·폭력 고발 논픽션"
+    },
+    {
+      "asset": "books",
+      "id": "3b012996-1b33-4f7d-92b9-0c4bd7586790",
+      "title": "A Sicilian Romance",
+      "age_band": "teen",
+      "reason": "성인 대상 고전 문학 — 연애·죽음·폭력이 줄거리에 있으나 교과 수준 묘사"
+    },
+    {
+      "asset": "books",
+      "id": "3c6ba094-65ec-42e1-993a-f9bcd33e1bae",
+      "title": "The Island of Doctor Moreau",
+      "age_band": "teen",
+      "reason": "생체 실험·괴물 공포"
+    },
+    {
+      "asset": "books",
+      "id": "3c7c8674-3f7e-4910-a91c-bfea9889f550",
+      "title": "Measure for Measure",
+      "age_band": "teen",
+      "reason": "성인 대상 고전 문학 — 연애·죽음·폭력이 줄거리에 있으나 교과 수준 묘사"
+    },
+    {
+      "asset": "books",
+      "id": "404fcb50-cefa-43e8-9da0-74b31f366726",
+      "title": "Poetry",
+      "age_band": "all",
+      "reason": "교양 논픽션·철학·시 — 아동 대상은 아니나 걸리는 내용 없음"
+    },
+    {
+      "asset": "books",
+      "id": "406dbc3e-d723-4e03-b613-73536c5e8dee",
+      "title": "Introduction to Sociology - 2nd Canadian Edition",
+      "age_band": "all",
+      "reason": "교양 논픽션·철학·시 — 아동 대상은 아니나 걸리는 내용 없음"
+    },
+    {
+      "asset": "books",
+      "id": "40b74f64-c3bc-4a95-9e52-3b19c9d77ee9",
+      "title": "Leviathan",
+      "age_band": "all",
+      "reason": "교양 논픽션·철학·시 — 아동 대상은 아니나 걸리는 내용 없음"
+    },
+    {
+      "asset": "books",
+      "id": "42060b08-a304-4338-acfa-e852ffd53a1d",
+      "title": "The Murder on the Links",
+      "age_band": "teen",
+      "reason": "성인 대상 고전 문학 — 연애·죽음·폭력이 줄거리에 있으나 교과 수준 묘사"
+    },
+    {
+      "asset": "books",
+      "id": "42f3bce4-5cae-4cda-ae40-f1da16d8ad99",
+      "title": "Hamlet",
+      "age_band": "teen",
+      "reason": "성인 대상 고전 문학 — 연애·죽음·폭력이 줄거리에 있으나 교과 수준 묘사"
+    },
+    {
+      "asset": "books",
+      "id": "43b45f45-b92b-408c-8ade-821911167584",
+      "title": "Amaryllis at the Fair",
+      "age_band": "teen",
+      "reason": "성인 대상 고전 문학 — 연애·죽음·폭력이 줄거리에 있으나 교과 수준 묘사"
+    },
+    {
+      "asset": "books",
+      "id": "44a74f66-c2e2-4522-83e6-e6715a7184ad",
+      "title": "The Proposal",
+      "age_band": "all",
+      "reason": "짧은 희극 — 일상 갈등, 걸리는 내용 없음"
+    },
+    {
+      "asset": "books",
+      "id": "44f43a01-0e53-4200-baa6-c5f694f336c6",
+      "title": "A Princess of Mars",
+      "age_band": "teen",
+      "reason": "성인 대상 고전 문학 — 연애·죽음·폭력이 줄거리에 있으나 교과 수준 묘사"
+    },
+    {
+      "asset": "books",
+      "id": "46915963-7455-495d-822c-64c3c42ef193",
+      "title": "The Secret of the Old Mill",
+      "age_band": "all",
+      "reason": "청소년 소년소녀 탐정 시리즈 — 묘사 없는 사건, 걸리는 내용 없음"
+    },
+    {
+      "asset": "books",
+      "id": "46c1c1b6-29bf-4771-bc12-d2250acac9d2",
+      "title": "Ammachi's Amazing Machines",
+      "age_band": "kids",
+      "reason": "그림책 — 처음부터 어린이 독자를 겨냥"
+    },
+    {
+      "asset": "books",
+      "id": "481d2587-f8f3-46b2-b2da-0eef39d1cd7c",
+      "title": "After London",
+      "age_band": "teen",
+      "reason": "성인 대상 고전 문학 — 연애·죽음·폭력이 줄거리에 있으나 교과 수준 묘사"
+    },
+    {
+      "asset": "books",
+      "id": "49009238-de3b-4e43-98fe-4c4e45efda47",
+      "title": "Lud-in-the-Mist",
+      "age_band": "teen",
+      "reason": "성인 대상 고전 문학 — 연애·죽음·폭력이 줄거리에 있으나 교과 수준 묘사"
+    },
+    {
+      "asset": "books",
+      "id": "492ba39d-e4ed-4242-847c-8f18416d6a76",
+      "title": "Northanger Abbey",
+      "age_band": "teen",
+      "reason": "성인 대상 고전 문학 — 연애·죽음·폭력이 줄거리에 있으나 교과 수준 묘사"
+    },
+    {
+      "asset": "books",
+      "id": "4a550da2-46ca-46fb-86cc-604219e4258d",
+      "title": "Almayer’s Folly",
+      "age_band": "teen",
+      "reason": "성인 대상 고전 문학 — 연애·죽음·폭력이 줄거리에 있으나 교과 수준 묘사"
+    },
+    {
+      "asset": "books",
+      "id": "4bd27f9a-b4c5-417b-8cff-50decb629cba",
+      "title": "The White Feather",
+      "age_band": "all",
+      "reason": "가벼운 학교·유머 이야기 — 걸리는 내용 없음"
+    },
+    {
+      "asset": "books",
+      "id": "4d0e9f55-64ce-4c09-819f-37f1d94f274b",
+      "title": "Henry VI, Part II",
+      "age_band": "teen",
+      "reason": "성인 대상 고전 문학 — 연애·죽음·폭력이 줄거리에 있으나 교과 수준 묘사"
+    },
+    {
+      "asset": "books",
+      "id": "4d44ae41-d846-432e-a819-6e727db51f6a",
+      "title": "The Scarlet Pimpernel",
+      "age_band": "teen",
+      "reason": "성인 대상 고전 문학 — 연애·죽음·폭력이 줄거리에 있으나 교과 수준 묘사"
+    },
+    {
+      "asset": "books",
+      "id": "4d72907f-5713-4428-90f3-3ae8b0fa2fb3",
+      "title": "The Brooklyn Murders",
+      "age_band": "teen",
+      "reason": "성인 대상 고전 문학 — 연애·죽음·폭력이 줄거리에 있으나 교과 수준 묘사"
+    },
+    {
+      "asset": "books",
+      "id": "4e5376a7-16e6-4591-ab7f-763b70b862ad",
+      "title": "Great Expectations",
+      "age_band": "teen",
+      "reason": "성인 대상 고전 문학 — 연애·죽음·폭력이 줄거리에 있으나 교과 수준 묘사"
+    },
+    {
+      "asset": "books",
+      "id": "4f9493fa-5ad2-4b9f-a76d-33aa02c3f71b",
+      "title": "Ragged Dick",
+      "age_band": "all",
+      "reason": "가족·모험 고전 — 아동 전용은 아니나 걸리는 내용 없음"
+    },
+    {
+      "asset": "books",
+      "id": "4f9de355-ad20-4558-8d2d-f00662950545",
+      "title": "Short Fiction",
+      "age_band": "teen",
+      "reason": "성인 대상 고전 문학 — 연애·죽음·폭력이 줄거리에 있으나 교과 수준 묘사"
+    },
+    {
+      "asset": "books",
+      "id": "515a9585-efdf-48d7-ac86-a2c8c71ba493",
+      "title": "The Bungalow Mystery",
+      "age_band": "all",
+      "reason": "청소년 소년소녀 탐정 시리즈 — 묘사 없는 사건, 걸리는 내용 없음"
+    },
+    {
+      "asset": "books",
+      "id": "52e4a5cb-f0b2-4b8a-a8aa-d75f44c9b8ef",
+      "title": "The Night the Moon Went Missing",
+      "age_band": "kids",
+      "reason": "그림책 — 처음부터 어린이 독자를 겨냥"
+    },
+    {
+      "asset": "books",
+      "id": "542103a0-3523-455c-90cc-2c9e30e8352b",
+      "title": "Tickless Time",
+      "age_band": "all",
+      "reason": "짧은 희극 — 일상 갈등, 걸리는 내용 없음"
+    },
+    {
+      "asset": "books",
+      "id": "54aa54a8-2715-4ca3-879a-f75e9ba062c1",
+      "title": "The Pothunters",
+      "age_band": "all",
+      "reason": "가벼운 학교·유머 이야기 — 걸리는 내용 없음"
+    },
+    {
+      "asset": "books",
+      "id": "550359f7-a278-4c36-b34b-15b5fa35d7c1",
+      "title": "The Adventures of Sherlock Holmes",
+      "age_band": "teen",
+      "reason": "성인 대상 고전 문학 — 연애·죽음·폭력이 줄거리에 있으나 교과 수준 묘사"
+    },
+    {
+      "asset": "books",
+      "id": "55ff4c9d-c6b1-4279-b962-1ae0c6756766",
+      "title": "Clotel",
+      "age_band": "teen",
+      "reason": "노예제·성착취 언급(묘사 절제)"
+    },
+    {
+      "asset": "books",
+      "id": "56e47f9a-6cef-4e60-987c-df8a9852ce3a",
+      "title": "Bambi",
+      "age_band": "all",
+      "reason": "가족·모험 고전 — 아동 전용은 아니나 걸리는 내용 없음"
+    },
+    {
+      "asset": "books",
+      "id": "58fe9c13-cbfc-4c00-a910-48cb63f5fefe",
+      "title": "Henry IV, Part II",
+      "age_band": "teen",
+      "reason": "성인 대상 고전 문학 — 연애·죽음·폭력이 줄거리에 있으나 교과 수준 묘사"
+    },
+    {
+      "asset": "books",
+      "id": "59e51357-18a5-49e1-a6e5-020a5819c2a5",
+      "title": "Fifi and Teddy",
+      "age_band": "kids",
+      "reason": "쉬운 아동 이야기책"
+    },
+    {
+      "asset": "books",
+      "id": "5a487be3-9e43-4535-9898-d63e8ad68a01",
+      "title": "How Many?",
+      "age_band": "kids",
+      "reason": "그림책 — 처음부터 어린이 독자를 겨냥"
+    },
+    {
+      "asset": "books",
+      "id": "5bc9cfa1-3618-433a-a0b7-060b2cd33ba3",
+      "title": "The Book of Tea",
+      "age_band": "all",
+      "reason": "교양 논픽션·철학·시 — 아동 대상은 아니나 걸리는 내용 없음"
+    },
+    {
+      "asset": "books",
+      "id": "5bcb38b8-6eb2-4032-8a89-87140008b36d",
+      "title": "Spreading the News",
+      "age_band": "all",
+      "reason": "짧은 희극 — 일상 갈등, 걸리는 내용 없음"
+    },
+    {
+      "asset": "books",
+      "id": "5c146c63-ae43-4283-a107-d102a0d080e3",
+      "title": "Walking Together",
+      "age_band": "kids",
+      "reason": "쉬운 아동 이야기책"
+    },
+    {
+      "asset": "books",
+      "id": "5ca02862-92e0-47be-9af4-10b035ea4690",
+      "title": "Women in Love",
+      "age_band": "adult",
+      "reason": "성적 묘사·성적 함의가 반복되는 작품 — 학교 자료로 민원 소지"
+    },
+    {
+      "asset": "books",
+      "id": "5cd30c72-2c74-43d6-a03f-a9fdc3090765",
+      "title": "The Way of the World",
+      "age_band": "teen",
+      "reason": "성인 대상 고전 문학 — 연애·죽음·폭력이 줄거리에 있으나 교과 수준 묘사"
+    },
+    {
+      "asset": "books",
+      "id": "5da8a331-3d97-4230-a567-313aa257f382",
+      "title": "When Will Amma Be Back?",
+      "age_band": "kids",
+      "reason": "그림책 — 처음부터 어린이 독자를 겨냥"
+    },
+    {
+      "asset": "books",
+      "id": "5dc12236-88c4-4bae-a8da-5babf31a7350",
+      "title": "The Time Machine",
+      "age_band": "teen",
+      "reason": "성인 대상 고전 문학 — 연애·죽음·폭력이 줄거리에 있으나 교과 수준 묘사"
+    },
+    {
+      "asset": "books",
+      "id": "5e79d187-73cf-425f-a466-dd25ee40f6a8",
+      "title": "Second Variety",
+      "age_band": "teen",
+      "reason": "성인 대상 고전 문학 — 연애·죽음·폭력이 줄거리에 있으나 교과 수준 묘사"
+    },
+    {
+      "asset": "books",
+      "id": "608f08b7-7aeb-4411-9c10-35576122d97a",
+      "title": "Antony and Cleopatra",
+      "age_band": "teen",
+      "reason": "성인 대상 고전 문학 — 연애·죽음·폭력이 줄거리에 있으나 교과 수준 묘사"
+    },
+    {
+      "asset": "books",
+      "id": "616868b0-33c7-41e3-ae0f-41766bcc9cfd",
+      "title": "2 B R 0 2 B",
+      "age_band": "teen",
+      "reason": "성인 대상 고전 문학 — 연애·죽음·폭력이 줄거리에 있으나 교과 수준 묘사"
+    },
+    {
+      "asset": "books",
+      "id": "619f05cb-5229-4633-8c53-e5558144d671",
+      "title": "Death Comes for the Archbishop",
+      "age_band": "teen",
+      "reason": "성인 대상 고전 문학 — 연애·죽음·폭력이 줄거리에 있으나 교과 수준 묘사"
+    },
+    {
+      "asset": "books",
+      "id": "621d31ef-89d1-4cbd-a3fa-f15d9f6fdd4f",
+      "title": "El Dorado",
+      "age_band": "teen",
+      "reason": "성인 대상 고전 문학 — 연애·죽음·폭력이 줄거리에 있으나 교과 수준 묘사"
+    },
+    {
+      "asset": "books",
+      "id": "638b6926-5703-44c2-b937-a939665211fa",
+      "title": "A Woman of No Importance",
+      "age_band": "teen",
+      "reason": "성인 대상 고전 문학 — 연애·죽음·폭력이 줄거리에 있으나 교과 수준 묘사"
+    },
+    {
+      "asset": "books",
+      "id": "6419c181-bfe3-4db2-8edd-e1d8fa6f6fc2",
+      "title": "Blue Hand",
+      "age_band": "teen",
+      "reason": "성인 대상 고전 문학 — 연애·죽음·폭력이 줄거리에 있으나 교과 수준 묘사"
+    }
+  ]
+}
