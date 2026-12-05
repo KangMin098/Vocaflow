@@ -40,19 +40,30 @@ export function titleFromSlug(slug: string): string {
     .join(' ')
 }
 
-/** REX 사이트맵 → 챕터 목록(번호순). 'N-introduction' 이 있는 번호만 챕터로 본다 */
+/**
+ * REX 사이트맵 → 챕터 목록(번호순). 챕터 첫 쪽은 대개 'N-introduction' 이지만 책마다 다르다
+ * (Astronomy 2e 'N-thinking-ahead' · Economics 3e 'N-introduction-to-…'). 'N-introduction' 이 있으면 그것,
+ * 없으면 사이트맵 순서상 그 번호의 첫 비-절 쪽(key-terms·summary 등 장 끝 쪽 제외)을 첫 쪽으로 쓴다.
+ */
+const CHAPTER_END_PAGES = /^(key-terms|key-concepts|summary|key-equations|review-questions|critical-thinking-questions|problems|exercises|additional-problems|challenge-problems|conceptual-questions|test-prep|self-check-questions|for-further-exploration|collaborative-group-activities|figuring-for-yourself|references|suggested-reading|chapter-review|assessments)/
 export function parseRexSitemapChapters(xml: string, slug: string): OpenStaxChapter[] {
   const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]!)
   const prefix = `https://openstax.org/books/${slug}/pages/`
   const chapters = new Map<number, OpenStaxChapter>()
+  const exactIntro = new Set<number>()
   for (const loc of locs) {
     if (!loc.startsWith(prefix)) continue
     const page = loc.slice(prefix.length)
-    const intro = /^(\d+)-introduction$/.exec(page)
+    const intro = /^(\d+)-([a-z][a-z0-9-]*)$/.exec(page)
     if (intro) {
       const n = Number(intro[1])
-      const ch = chapters.get(n) ?? { number: n, introUrl: loc, sections: [] }
-      ch.introUrl = loc
+      const ch = chapters.get(n) ?? { number: n, introUrl: '', sections: [] }
+      if (intro[2] === 'introduction') {
+        ch.introUrl = loc
+        exactIntro.add(n)
+      } else if (!ch.introUrl && !exactIntro.has(n) && !CHAPTER_END_PAGES.test(intro[2]!)) {
+        ch.introUrl = loc
+      }
       chapters.set(n, ch)
       continue
     }

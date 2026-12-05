@@ -25,6 +25,8 @@ export interface CatalogValue {
   cautions?: string[]
   /** 드레인이 채운 시각·주체 */
   drained_at?: string
+  /** 작품이 아닌 행(공지·명단·빈 설명) — 내보내기·주문 후보에서 뺀다. 행은 지우지 않는다(⑨) */
+  not_a_work?: { why: string; at: string }
 }
 
 /** catalog rights — rightsVerdict 사전 판정 */

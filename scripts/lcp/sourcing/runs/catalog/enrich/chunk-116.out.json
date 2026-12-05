@@ -643,6 +643,11 @@
     "adult": 0.5
    },
    "cautions": []
+  },
+  {
+   "id": "7b25bd94-afeb-494a-a26d-3256237744db",
+   "not_a_work": true,
+   "why": "사이트 공지"
   }
  ]
 }

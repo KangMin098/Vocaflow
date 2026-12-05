@@ -55,6 +55,39 @@ describe('openstax', () => {
     expect(ch.map((c) => c.number)).toEqual([1, 2])
     expect(ch[0]!.sections).toEqual(['The Nature of Astronomy', 'The Nature of Science'])
   })
+  it('chapters whose first page is not N-introduction (Astronomy 2e thinking-ahead)', () => {
+    const x = [
+      'https://openstax.org/books/astronomy-2e/pages/1-introduction',
+      'https://openstax.org/books/astronomy-2e/pages/1-1-the-nature-of-astronomy',
+      'https://openstax.org/books/astronomy-2e/pages/2-thinking-ahead',
+      'https://openstax.org/books/astronomy-2e/pages/2-1-the-sky-above',
+      'https://openstax.org/books/astronomy-2e/pages/2-key-terms',
+      'https://openstax.org/books/astronomy-2e/pages/3-key-terms',
+      'https://openstax.org/books/astronomy-2e/pages/3-introduction',
+    ].map((u) => `<url><loc>${u}</loc></url>`).join('')
+    const ch = parseRexSitemapChapters(x, 'astronomy-2e')
+    expect(ch.map((c) => [c.number, c.introUrl.split('/').pop()])).toEqual([
+      [1, '1-introduction'],
+      [2, '2-thinking-ahead'],
+      [3, '3-introduction'],
+    ])
+  })
+  it('each chapter carries its own book licence + URL (NC book stays NC, BY book stays BY)', () => {
+    const ch = parseRexSitemapChapters(xml, 'astronomy-2e')[0]!
+    const base = { id: 1, meta: { slug: 'b' }, title: 'B' }
+    const nc = openStaxChapterToRow(
+      { ...base, license_name: 'Creative Commons Attribution-NonCommercial-ShareAlike License', license_version: '4.0', license_url: 'https://creativecommons.org/licenses/by-nc-sa/4.0/' },
+      ch,
+      { bookRank: 1, chapterCount: 1, now: NOW, scope: 's' },
+    )
+    const by = openStaxChapterToRow(
+      { ...base, license_name: 'Creative Commons Attribution License', license_version: '4.0', license_url: 'https://creativecommons.org/licenses/by/4.0/' },
+      ch,
+      { bookRank: 1, chapterCount: 1, now: NOW, scope: 's' },
+    )
+    expect(nc.curation_meta).toMatchObject({ license: 'CC BY-NC-SA 4.0', license_url: 'https://creativecommons.org/licenses/by-nc-sa/4.0/' })
+    expect(by.curation_meta).toMatchObject({ license: 'CC BY 4.0', license_url: 'https://creativecommons.org/licenses/by/4.0/' })
+  })
   it('license mapping keeps NC/SA', () => {
     expect(openStaxLicense('Creative Commons Attribution-NonCommercial-ShareAlike License', '4.0')).toBe('CC BY-NC-SA 4.0')
     expect(openStaxLicense('Creative Commons Attribution License', '4.0')).toBe('CC BY 4.0')

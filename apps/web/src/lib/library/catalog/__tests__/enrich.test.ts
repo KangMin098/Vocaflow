@@ -1,6 +1,6 @@
 // apps/web/src/lib/library/catalog/__tests__/enrich.test.ts
 import { describe, expect, it } from 'vitest'
-import { computePopularity, mergeDrain, mergeOpenLibrary, mergePopularity, needsDrain, pickOlDoc, pickSignal, validateDrain } from '../enrich'
+import { computePopularity, mergeDrain, mergeOpenLibrary, mergePopularity, needsDrain, pickOlDoc, pickSignal, validateDrain, notAWorkReason, mergeNotAWork } from '../enrich'
 
 const row = (id: string, source: string, rank: number | null, meta: Record<string, unknown> | null = null) => ({
   id,
@@ -126,5 +126,27 @@ describe('Open Library 신호', () => {
     expect(pickSignal(row('b', 'gutenberg', null, { harvest: { signals: { downloads: 7 } }, ...ol(50) }))?.signal).toBe('pg_downloads')
     const m = computePopularity([row('l', 'librivox', null, ol(10)), row('s', 'standard_ebooks', null, ol(900))], '2026-12-04')
     expect(m.get('s')!.pct).toBeGreaterThan(m.get('l')!.pct)
+  })
+})
+
+describe('작품 아님 표시(⑨)', () => {
+  it('not_a_work=true 항목은 사유를 돌려주고 일반 항목은 null', () => {
+    expect(notAWorkReason({ id: 'a', not_a_work: true, why: '사이트 공지' })).toBe('사이트 공지')
+    expect(notAWorkReason({ id: 'a', not_a_work: true })).toBe('작품 아님')
+    expect(notAWorkReason({ id: 'a', appeal: '소개' })).toBeNull()
+    expect(notAWorkReason({ id: '', not_a_work: true })).toBeNull()
+  })
+
+  it('표시는 value 에 더하고 인기 신호를 보존하며, 같은 사유면 변경 없음', () => {
+    const meta = { value: { popularity: { pct: 0.5, raw: 3, signal: 'x', as_of: '2026-12-05' } } }
+    const next = mergeNotAWork(meta, '명단', '2026-12-05T00:00:00Z')
+    expect(next?.value?.not_a_work).toEqual({ why: '명단', at: '2026-12-05T00:00:00Z' })
+    expect(next?.value?.popularity?.pct).toBe(0.5)
+    expect(mergeNotAWork(next, '명단', '2026-12-06T00:00:00Z')).toBeNull()
+    expect(needsDrain(next)).toBe(false)
+  })
+
+  it('소개 자리에 숫자가 들어오면 거부한다', () => {
+    expect(validateDrain({ id: 'a', appeal: 0.7, audience_fit: { child: 0, teen: 0, adult: 0 }, cautions: [] })).toEqual({ ok: false, reason: 'appeal_missing' })
   })
 })

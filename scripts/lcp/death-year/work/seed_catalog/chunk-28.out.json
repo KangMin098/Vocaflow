@@ -1,0 +1,334 @@
+{
+  "chunk": 28,
+  "resolved_at": "2026-12-05T01:54:17.867Z",
+  "groups": [
+    {
+      "author": "W. Somerset (William Somerset) Maugham",
+      "author_result": {
+        "name": "W. Somerset (William Somerset) Maugham",
+        "death_year": 1965,
+        "birth_year": 1874,
+        "method": "wikidata_p570",
+        "match": "writer:English playwright and author (1874–1965)",
+        "qid": "Q134942",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q134942"
+        ],
+        "namesakes": 1,
+        "queried_as": "William Somerset Maugham"
+      },
+      "books": [
+        {
+          "id": "e2136121-b3d6-4690-bbeb-75998afa88d8",
+          "title": "The Vagrant Mood",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Warwick (George) Deeping",
+      "author_result": {
+        "name": "Warwick (George) Deeping",
+        "death_year": 1950,
+        "birth_year": 1877,
+        "method": "wikidata_p570",
+        "match": "writer:English novelist (1877-1950)",
+        "qid": "Q2550081",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q2550081"
+        ],
+        "namesakes": 1,
+        "queried_as": "Warwick Deeping"
+      },
+      "books": [
+        {
+          "id": "dad454a8-8301-41a0-8f02-7d8799f3a276",
+          "title": "The House of Spies",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "f908b2da-fc62-4807-a759-4549e0111709",
+          "title": "The Prophetic Marriage",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "William Craft",
+      "author_result": {
+        "name": "William Craft",
+        "death_year": null,
+        "reason": "ambiguous_namesake",
+        "candidates": [
+          "Q18546924:1808/1811",
+          "Q18534974:1900"
+        ],
+        "tried": [
+          "William Craft"
+        ]
+      },
+      "books": [
+        {
+          "id": "837488b4-1b9a-4bd8-ae34-13284a7138cb",
+          "title": "Running a Thousand Miles for Freedom",
+          "status": "done",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "William Ralph Inge",
+      "author_result": {
+        "name": "William Ralph Inge",
+        "death_year": 1954,
+        "birth_year": 1860,
+        "method": "wikidata_p570",
+        "match": "writer:English author, Anglican dean and professor of divinity (1860–1954)",
+        "qid": "Q5823132",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q5823132"
+        ],
+        "namesakes": 1
+      },
+      "books": [
+        {
+          "id": "18e13da1-4136-4819-8164-826ef8346b44",
+          "title": "England",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Winchester Young Wirt",
+      "author_result": {
+        "name": "Winchester Young Wirt",
+        "death_year": null,
+        "reason": "wikidata_no_hit+openlibrary_no_death_date",
+        "tried": [
+          "Winchester Young Wirt",
+          "Winchester Wirt",
+          "Wirt, Winchester Young",
+          "Wirt, Young"
+        ]
+      },
+      "books": [
+        {
+          "id": "ed95ae29-49e6-4798-8cc4-b61e35bbc6db",
+          "title": "Stopping 'Em With Lead",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Winnifred Eaton Reeve",
+      "author_result": {
+        "name": "Winnifred Eaton Reeve",
+        "death_year": 1954,
+        "birth_year": null,
+        "method": "wikidata_p570",
+        "match": "writer:Canadian writer author",
+        "qid": "Q8025676",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q8025676"
+        ],
+        "namesakes": 1,
+        "queried_as": "Winnifred Reeve"
+      },
+      "books": [
+        {
+          "id": "5a961d50-f897-405c-b369-54d460bba516",
+          "title": "His Royal Nibs",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "World English Bible",
+      "author_result": {
+        "name": "World English Bible",
+        "death_year": null,
+        "reason": "wikidata_no_human_match+openlibrary_no_death_date",
+        "tried": [
+          "World English Bible",
+          "World Bible"
+        ]
+      },
+      "books": [
+        {
+          "id": "053cb9d0-4884-42fd-a64e-a6d5277a5024",
+          "title": "Bible (WEB) NT 01: Matthew",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "0a1aa263-30b6-4913-8905-85f1c201275c",
+          "title": "Bible (WEB) 19: Psalms - Selections",
+          "status": "done",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "0f0d8f27-387f-48cf-8176-16a3e1ea2b74",
+          "title": "Bible (WEB) NT 02: The Good News According to Mark",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "28066912-96de-4b01-ae3b-68d7291fedf4",
+          "title": "Bible (WEB) 32: Jonah",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "496cde80-00db-4c7b-8da2-cfcce713cb52",
+          "title": "Bible (WEB) NT 18: Philemon",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "6c2aa640-6d2e-4514-9348-e7e5405283d3",
+          "title": "Bible (WEB) NT 10: Ephesians",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "a7aa9005-bdbc-42b0-8174-5e0a6058f288",
+          "title": "Bible (WEB) NT 04: John",
+          "status": "done",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "bb0eb124-5dd7-4d36-b96c-a1b453e9771e",
+          "title": "Bible (WEB) NT 20: James",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "ff1b0a3b-a22c-4de3-ba98-e632ba21a6f2",
+          "title": "Bible (WEB) NT 09: Galatians",
+          "status": "done",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Yung Wing",
+      "author_result": {
+        "name": "Yung Wing",
+        "death_year": null,
+        "reason": "wikidata_no_writer_match+openlibrary_no_title_match",
+        "tried": [
+          "Yung Wing"
+        ]
+      },
+      "books": [
+        {
+          "id": "024c1598-1639-49c5-bd9c-e08ede4ad119",
+          "title": "My Life in China and America",
+          "status": "done",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Zane Grey",
+      "author_result": {
+        "name": "Zane Grey",
+        "death_year": 1939,
+        "birth_year": 1872,
+        "method": "wikidata_p570",
+        "match": "writer:American novelist (1872–1939)",
+        "qid": "Q146763",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q146763"
+        ],
+        "namesakes": 2
+      },
+      "books": [
+        {
+          "id": "1d36244c-1bdb-4f47-b970-50b05f978cf9",
+          "title": "Western Union",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    }
+  ]
+}

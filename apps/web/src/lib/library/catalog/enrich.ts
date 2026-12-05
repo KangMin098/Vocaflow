@@ -133,6 +133,7 @@ export function mergePopularity(
 /** 드레인이 아직 안 채운 행인가 */
 export function needsDrain(meta: CatalogCurationMeta | null): boolean {
   const v = meta?.value
+  if (v?.not_a_work) return false
   return !v?.appeal || !v.audience_fit || !Array.isArray(v.cautions)
 }
 
@@ -142,6 +143,23 @@ export interface DrainOut {
   audience_fit?: unknown
   known_for?: unknown
   cautions?: unknown
+  /** 작품이 아니면 true + why — appeal 대신 이 표시만 남긴다 */
+  not_a_work?: unknown
+  why?: unknown
+}
+
+/** 작품이 아님 표시 항목이면 사유, 아니면 null */
+export function notAWorkReason(o: DrainOut): string | null {
+  if (!o || typeof o.id !== 'string' || !o.id || o.not_a_work !== true) return null
+  const why = typeof o.why === 'string' ? o.why.trim() : ''
+  return why || '작품 아님'
+}
+
+/** 작품 아님 표시를 value 에 병합(기존 인기 신호 등 보존). 같으면 null. */
+export function mergeNotAWork(meta: CatalogCurationMeta | null, why: string, at: string): CatalogCurationMeta | null {
+  const prev = meta?.value ?? {}
+  if (prev.not_a_work?.why === why) return null
+  return withMetaKey(meta, 'value', { ...prev, not_a_work: { why, at } })
 }
 
 export type DrainSkip = 'no_id' | 'appeal_missing' | 'appeal_short' | 'appeal_not_korean' | 'appeal_long' | 'audience_fit_invalid' | 'cautions_invalid'

@@ -21,6 +21,8 @@ import {
   mergePopularity,
   needsDrain,
   validateDrain,
+  notAWorkReason,
+  mergeNotAWork,
 } from '../../../../apps/web/src/lib/library/catalog/enrich.ts'
 
 const CHUNK = 60
@@ -134,7 +136,13 @@ async function importChunks(argv, ctx) {
   const skips = {}
   const valid = new Map()
   let knownDropped = 0
+  const notWork = new Map()
   for (const o of items) {
+    const nw = notAWorkReason(o)
+    if (nw) {
+      notWork.set(o.id, nw)
+      continue
+    }
     const v = validateDrain(o)
     if (!v.ok) {
       skips[v.reason] = (skips[v.reason] ?? 0) + 1
@@ -143,7 +151,7 @@ async function importChunks(argv, ctx) {
     knownDropped += v.value.known_for_dropped
     valid.set(o.id, v.value)
   }
-  const ids = [...valid.keys()]
+  const ids = [...valid.keys(), ...notWork.keys()]
   const metas = new Map()
   for (let i = 0; i < ids.length; i += 200) {
     const { data, error } = await ctx.client.from('library_seed_catalog').select('id, curation_meta').in('id', ids.slice(i, i + 200))
@@ -162,6 +170,12 @@ async function importChunks(argv, ctx) {
     if (next) updates.push({ id, meta: next })
     else unchanged++
   }
+  for (const [id, why] of notWork) {
+    if (!metas.has(id)) continue
+    const next = mergeNotAWork(metas.get(id), why, at)
+    if (next) updates.push({ id, meta: next })
+  }
+  console.log(`작품 아님 표시 ${notWork.size}`)
   console.log(`파일 ${outs.length} · 항목 ${items.length} · 유효 ${valid.size} · 변경 ${updates.length} · 동일 ${unchanged} · known_for 버림 ${knownDropped}`)
   console.log(`건너뜀 ${JSON.stringify(skips)}`)
   if (ctx.commit && updates.length) console.log(`썼음 ${await writeBatch(ctx.client, updates)}행`)

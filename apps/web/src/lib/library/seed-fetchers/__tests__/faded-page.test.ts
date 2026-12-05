@@ -94,6 +94,13 @@ describe('helpers', () => {
   it('life years and first publication', () => {
     expect(parseLifeYears('Ernest Hemingway (1899-1961) was an American writer')).toEqual({ birth: 1899, death: 1961 })
     expect(parseLifeYears('Milne is most famous for his two Pooh books')).toEqual({ birth: null, death: null })
+    // 날짜까지 쓴 소개(⑨-2)
+    expect(parseLifeYears('John Buchan, 1st Baron Tweedsmuir GCMG (26 August 1875 – 11 February 1940) was a Scottish novelist')).toEqual({ birth: 1875, death: 1940 })
+    expect(parseLifeYears('Edgar Rice Burroughs (September 1, 1875 – March 19, 1950) was an American writer')).toEqual({ birth: 1875, death: 1950 })
+    expect(parseLifeYears('Adeline Virginia Woolf (née Stephen; 25 January 1882 – 28 March 1941) was an English writer')).toEqual({ birth: 1882, death: 1941 })
+    expect(parseLifeYears('Laura Ingalls Wilder, née Laura Ingalls, (born February 7, 1867, Lake Pepin, Wisconsin, U.S.—died February 10, 1957, Mansfield, Missouri), American author')).toEqual({ birth: 1867, death: 1957 })
+    expect(parseLifeYears('Harold Bindloss (1866 - December 30, 1945) was an English writer')).toEqual({ birth: 1866, death: 1945 })
+    expect(parseLifeYears('She wrote (mostly for magazines) many stories')).toEqual({ birth: null, death: null })
     expect(parseFirstPublished('first published in 1939 by Knopf')).toEqual({ year: 1939, country: null })
   })
   it('ranks by downloads', () => {

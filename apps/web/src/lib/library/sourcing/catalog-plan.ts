@@ -6,6 +6,7 @@
 
 import type { CatalogCurationMeta } from '../catalog/contract'
 import type { AnySeedSource, SeedRow } from '../seed-fetchers/types'
+import { scpAudienceAllowed, scpExcludedReason } from './article-commit'
 import { ARTICLE_CONTENT_TYPES, GENRE_KEYWORDS, PICTURE_BOOK_SOURCES, SHORT_STORY_ARTICLE_SOURCES } from './genre-map'
 import { SOURCE_LICENSE, seTranslators, type PlanResult, type SourceReport, type WorkCandidate } from './plan'
 import type { SourcingGenre, SourcingRequest } from './request'
@@ -245,9 +246,21 @@ export function planFromCatalog(req: SourcingRequest, rows: CatalogRow[], deps: 
     const picture = PICTURE_BOOK_SOURCES.has(row.source)
     if (req.sources !== 'auto' && !req.sources.includes(row.source)) continue
     if (req.kind === 'picture_book' ? !picture : picture) continue
+    if ((row.curation_meta?.['value'] as { not_a_work?: unknown } | undefined)?.not_a_work) continue
     const ct = row.curation_meta?.['content_type']
     const articleLike = typeof ct === 'string' && ARTICLE_CONTENT_TYPES.has(ct)
     if (req.kind === 'article' ? !articleLike : articleLike && !(req.kind === 'short_story' && SHORT_STORY_ARTICLE_SOURCES.has(row.source))) continue
+    // ⑨ SCP(공포 소재) — teen·adult 주문에만, 청소년 부적합 태그는 다시 거른다(article-commit.ts 와 같은 규칙)
+    if ((row.source as string) === 'scp_wiki') {
+      if (!scpAudienceAllowed(req.audience)) {
+        skip('SCP — teen·adult 주문만')
+        continue
+      }
+      if (scpExcludedReason(row.subjects)) {
+        skip('SCP 제외 태그(gore·adult·sexual)')
+        continue
+      }
+    }
     if (row.language && !/^(en|eng|english)$/i.test(row.language.trim())) {
       skip('영어 아님')
       continue

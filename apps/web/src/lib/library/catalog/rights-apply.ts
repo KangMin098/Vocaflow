@@ -106,6 +106,15 @@ export function computeCatalogRights(
 
 const numOrNull = (v: unknown): number | null => (typeof v === 'number' && Number.isFinite(v) ? v : null)
 
+/** Faded Page 상세 기여자 중 번역자(사망연도 드레인 전 — 미상) → 번역서 판정·번역자 규칙에 쓴다 */
+function fadedPageTranslators(meta: CatalogCurationMeta | null): Array<{ name: string; death_year: number | null }> {
+  const list = meta?.['faded_page_contributors']
+  if (!Array.isArray(list)) return []
+  return list
+    .filter((c): c is { role: string; name: string } => !!c && typeof c === 'object' && /translat/i.test(String(c.role ?? '')) && typeof c.name === 'string')
+    .map((c) => ({ name: c.name, death_year: null }))
+}
+
 function computeLicenseRights(row: CatalogRightsRow, now: Date): CatalogRights {
   const meta = row.curation_meta
   const ev = readEvidence(row.curation_meta)
@@ -138,7 +147,9 @@ function computeLicenseRights(row: CatalogRightsRow, now: Date): CatalogRights {
 
   const rawTranslators = ev?.translators?.length
     ? ev.translators.map((t) => ({ name: t.name ?? 'unknown', death_year: t.death_year ?? null }))
-    : seTranslators({ source: row.source as AnySeedSource, source_id: row.source_id ?? '' })
+    : row.source === 'faded_page'
+      ? fadedPageTranslators(meta)
+      : seTranslators({ source: row.source as AnySeedSource, source_id: row.source_id ?? '' })
   // SE 기여자 조각에 출판사(법인)가 번역자로 잡히는 경우 — 법인 저작물은 「공표 후 70년」이라 사망연도 자리에
   // 공표연도를 쓴다. SE 는 미국에서 1930년 이전 공표된 판만 싣으므로 공표연도가 없으면 1930(상한)을 쓴다.
   const pubBound = row.published_year ?? (row.source === 'standard_ebooks' ? 1930 : null)

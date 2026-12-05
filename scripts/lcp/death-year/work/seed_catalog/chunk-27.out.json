@@ -1,0 +1,4257 @@
+{
+  "chunk": 27,
+  "resolved_at": "2026-12-05T01:54:17.812Z",
+  "groups": [
+    {
+      "author": "Ronald A. Knox",
+      "author_result": {
+        "name": "Ronald A. Knox",
+        "death_year": null,
+        "reason": "wikidata_no_human_match+openlibrary_no_death_date",
+        "tried": [
+          "Ronald A. Knox"
+        ]
+      },
+      "books": [
+        {
+          "id": "26487da4-1147-498b-9854-1b97f5c6aeba",
+          "title": "The Three Taps",
+          "status": "done",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "41bca70e-efc0-449f-ba48-fed9b6ad01b8",
+          "title": "The Footsteps at the Lock",
+          "status": "done",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "abaed537-d626-4f8d-aaeb-00f788c3690c",
+          "title": "The Viaduct Murder",
+          "status": "done",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Roswitha of Gandersheim",
+      "author_result": {
+        "name": "Roswitha of Gandersheim",
+        "death_year": null,
+        "reason": "wikidata_no_hit+openlibrary_no_death_date",
+        "tried": [
+          "Roswitha of Gandersheim"
+        ]
+      },
+      "books": [
+        {
+          "id": "9f410a23-df70-44a7-a375-633bccfaffda",
+          "title": "Plays",
+          "status": "done",
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug"
+          ],
+          "translators": [
+            {
+              "slug": "christopher-st-john",
+              "role": "contributor_role_unverified",
+              "name": "Christopher St John",
+              "death_year": 1960,
+              "birth_year": 1871,
+              "method": "wikidata_p570",
+              "match": "writer:English suffragist, playwright, journalist",
+              "qid": "Q5109044",
+              "evidence": [
+                "https://www.wikidata.org/wiki/Q5109044"
+              ],
+              "namesakes": 1
+            }
+          ],
+          "translator_death_year": 1960,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Rufus King",
+      "author_result": {
+        "name": "Rufus King",
+        "death_year": null,
+        "reason": "ambiguous_namesake",
+        "candidates": [
+          "Q7378068:1876",
+          "Q3452800:1966",
+          "Q17626909:1891"
+        ],
+        "tried": [
+          "Rufus King"
+        ]
+      },
+      "books": [
+        {
+          "id": "d78ea51e-2e78-434c-a802-edf570d7325c",
+          "title": "Murder by the Clock",
+          "status": "done",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Ruth Suckow",
+      "author_result": {
+        "name": "Ruth Suckow",
+        "death_year": 1960,
+        "birth_year": 1892,
+        "method": "wikidata_p570",
+        "match": "writer:American writer (1892-1960)",
+        "qid": "Q7383230",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q7383230"
+        ],
+        "namesakes": 1
+      },
+      "books": [
+        {
+          "id": "a21f78a0-8267-4421-91ce-c50a40aeb890",
+          "title": "The Folks",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Saint of Hippo Augustine",
+      "author_result": {
+        "name": "Saint of Hippo Augustine",
+        "death_year": null,
+        "reason": "wikidata_no_hit+openlibrary_no_death_date",
+        "tried": [
+          "Saint of Hippo Augustine"
+        ]
+      },
+      "books": [
+        {
+          "id": "bcdb3af4-0974-473a-b182-cc1656ccc9db",
+          "title": "The City of God, Volume I",
+          "status": "done",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Samuel Butler",
+      "author_result": {
+        "name": "Samuel Butler",
+        "death_year": null,
+        "reason": "ambiguous_namesake",
+        "candidates": [
+          "Q312829:1902",
+          "Q258766:1680",
+          "Q1351792:1839"
+        ],
+        "tried": [
+          "Samuel Butler"
+        ]
+      },
+      "books": [
+        {
+          "id": "1d63bde2-feed-4b47-bd12-10ed027b6478",
+          "title": "The Way of All Flesh",
+          "status": "done",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "3729f374-2363-4f65-8d86-a4eb8d5cc42e",
+          "title": "Erewhon",
+          "status": "done",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "554b1e9a-5782-4a47-884c-87c50d0e252c",
+          "title": "Erewhon Revisited",
+          "status": "done",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "a4975ab8-7483-424b-898a-c1393829c5aa",
+          "title": "Hudibras",
+          "status": "done",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Samuel R. Delany",
+      "author_result": {
+        "name": "Samuel R. Delany",
+        "death_year": null,
+        "reason": "wikidata_no_p570+openlibrary_no_death_date",
+        "tried": [
+          "Samuel R. Delany"
+        ]
+      },
+      "books": [
+        {
+          "id": "5caa74e7-847c-4cac-a50f-2f9a24905adc",
+          "title": "The Jewels of Aptor",
+          "status": "done",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Samuel Shellabarger",
+      "author_result": {
+        "name": "Samuel Shellabarger",
+        "death_year": 1954,
+        "birth_year": 1888,
+        "method": "wikidata_p570",
+        "match": "writer:American educator and author (1888-1954)",
+        "qid": "Q6174593",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q6174593"
+        ],
+        "namesakes": 2
+      },
+      "books": [
+        {
+          "id": "e40a3b30-c14c-407c-bccc-8d785a86b6df",
+          "title": "Tolbecken",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Seven Anderton",
+      "author_result": {
+        "name": "Seven Anderton",
+        "death_year": null,
+        "reason": "wikidata_no_writer_match+openlibrary_no_death_date",
+        "tried": [
+          "Seven Anderton",
+          "Anderton, Albert",
+          "Albert Anderton"
+        ]
+      },
+      "books": [
+        {
+          "id": "e2de44d3-9f83-4aba-8e1f-e758fafcc959",
+          "title": "Viva La Pay Day",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Sewell Peaslee Wright",
+      "author_result": {
+        "name": "Sewell Peaslee Wright",
+        "death_year": 1970,
+        "birth_year": 1897,
+        "method": "wikidata_p570",
+        "match": "writer:American science fiction author (1897-1970)",
+        "qid": "Q47430560",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q47430560"
+        ],
+        "namesakes": 1
+      },
+      "books": [
+        {
+          "id": "b94c0525-baa3-4dc6-952c-28c406b9e2e2",
+          "title": "Trial by Water",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Stamp Act Congress",
+      "author_result": {
+        "name": "Stamp Act Congress",
+        "death_year": null,
+        "reason": "wikidata_no_human_match+openlibrary_no_death_date",
+        "tried": [
+          "Stamp Act Congress",
+          "Stamp Congress"
+        ]
+      },
+      "books": [
+        {
+          "id": "e2018ab1-0a53-465d-a07a-f780e547b049",
+          "title": "Declaration of Rights",
+          "status": "done",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Stendhal",
+      "author_result": {
+        "name": "Stendhal",
+        "death_year": 1842,
+        "birth_year": 1783,
+        "method": "wikidata_p570",
+        "match": "p800:The Charterhouse of Parma",
+        "qid": "Q502",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q502"
+        ],
+        "namesakes": 1
+      },
+      "books": [
+        {
+          "id": "8f236260-fa85-4aef-966b-00a9f0da0ea3",
+          "title": "The Charterhouse of Parma",
+          "status": "pending",
+          "need_author": false,
+          "translation_signals": [
+            "known_non_english_author"
+          ],
+          "translators": [
+            {
+              "slug": "faded_page:Moncrieff, C. K. Scott",
+              "role": "translator",
+              "name": "C. K. Scott Moncrieff",
+              "death_year": null,
+              "reason": "wikidata_no_human_match+openlibrary_no_title_match",
+              "tried": [
+                "C. K. Scott Moncrieff"
+              ]
+            }
+          ],
+          "translator_death_year": null,
+          "translator_reason": "translator_unresolved"
+        }
+      ]
+    },
+    {
+      "author": "Stephen French Whitman",
+      "author_result": {
+        "name": "Stephen French Whitman",
+        "death_year": 1948,
+        "birth_year": 1880,
+        "method": "wikidata_p570",
+        "match": "writer:author",
+        "qid": "Q140214958",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q140214958"
+        ],
+        "namesakes": 1
+      },
+      "books": [
+        {
+          "id": "2cb00aaa-25f4-4de3-af42-48a45a86064b",
+          "title": "Here’s Luck—A Social Footnote",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Suetonius",
+      "author_result": {
+        "name": "Suetonius",
+        "death_year": null,
+        "reason": "conflicting_p570",
+        "candidates": [
+          "Q10133:126/140/150"
+        ],
+        "tried": [
+          "Suetonius"
+        ]
+      },
+      "books": [
+        {
+          "id": "a462f679-b3d6-403b-82be-1eb6c321b904",
+          "title": "The Lives of the Caesars",
+          "status": "done",
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug"
+          ],
+          "translators": [
+            {
+              "slug": "j-c-rolfe",
+              "role": "translator",
+              "name": "J. C. Rolfe",
+              "death_year": 1943,
+              "birth_year": 1859,
+              "method": "wikidata_p570",
+              "match": "occupation:translator",
+              "qid": "Q6225114",
+              "evidence": [
+                "https://www.wikidata.org/wiki/Q6225114"
+              ],
+              "namesakes": 1
+            }
+          ],
+          "translator_death_year": 1943,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Sun Tzu",
+      "author_result": {
+        "name": "Sun Tzu",
+        "death_year": null,
+        "reason": "conflicting_p570",
+        "candidates": [
+          "Q37151:-496/-470"
+        ],
+        "tried": [
+          "Sun Tzu"
+        ]
+      },
+      "books": [
+        {
+          "id": "fd652785-b1e3-451b-affe-2645904ff4f7",
+          "title": "The Art of War",
+          "status": "done",
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug",
+            "known_non_english_author"
+          ],
+          "translators": [
+            {
+              "slug": "lionel-giles",
+              "role": "translator",
+              "name": "Lionel Giles",
+              "death_year": 1958,
+              "birth_year": 1875,
+              "method": "wikidata_p570",
+              "match": "occupation:translator",
+              "qid": "Q59188",
+              "evidence": [
+                "https://www.wikidata.org/wiki/Q59188"
+              ],
+              "namesakes": 1
+            }
+          ],
+          "translator_death_year": 1958,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Sun Tzu 孙武",
+      "author_result": {
+        "name": "Sun Tzu 孙武",
+        "death_year": null,
+        "reason": "wikidata_no_hit+openlibrary_no_death_date",
+        "tried": [
+          "Sun Tzu 孙武",
+          "Sun 孙武"
+        ]
+      },
+      "books": [
+        {
+          "id": "12feefa4-4e68-46bb-a130-09980aee3395",
+          "title": "Art of War",
+          "status": "done",
+          "need_author": true,
+          "translation_signals": [
+            "known_non_english_author"
+          ],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": "translator_unknown"
+        },
+        {
+          "id": "bf19ab59-cc45-4b6a-ace1-0c2a94616b0c",
+          "title": "Art of War (version 2)",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [
+            "known_non_english_author"
+          ],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": "translator_unknown"
+        }
+      ]
+    },
+    {
+      "author": "Suzanne Marny",
+      "author_result": {
+        "name": "Suzanne Marny",
+        "death_year": 1945,
+        "birth_year": 1870,
+        "method": "wikidata_p570",
+        "match": "writer:Canadian writer (1870–1945)",
+        "qid": "Q139580533",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q139580533"
+        ],
+        "namesakes": 1
+      },
+      "books": [
+        {
+          "id": "ac1d801b-dbc4-472d-8917-560621e97328",
+          "title": "Tales of Old Toronto",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Sylvia Thompson",
+      "author_result": {
+        "name": "Sylvia Thompson",
+        "death_year": 1968,
+        "birth_year": 1902,
+        "method": "wikidata_p570",
+        "match": "writer:English novelist (1902–1968)",
+        "qid": "Q1293018",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q1293018"
+        ],
+        "namesakes": 2
+      },
+      "books": [
+        {
+          "id": "090263b5-4ebd-4e0b-be03-735432970bad",
+          "title": "Recapture the Moon",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "2be5a39e-23cc-4d95-a18b-ddff77b15c98",
+          "title": "The Gulls Fly Inland",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "6d7721cc-af69-4063-81ca-78f234558a8a",
+          "title": "Breakfast in Bed",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "6f6fac36-d0fa-4da5-81d2-87f3a72bdcd0",
+          "title": "Portrait by Caroline",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "8d1e7b83-2186-40ec-ad52-b4924a9c33c5",
+          "title": "Third Act in Venice",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "9b098027-ffa4-4929-ad7c-b6a3ce8b4e52",
+          "title": "The Battle of the Horizons",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "ce966b59-8cfb-4efc-82e6-d896a5ee1c14",
+          "title": "Helena",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "eeab4e49-7587-47eb-9408-d04149b82e67",
+          "title": "The Candle’s Glory",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "eee8d62e-b604-49d7-b9e1-036c081ed32c",
+          "title": "Chariot Wheels",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "f372404b-0add-4865-8004-c6ca45ac21d4",
+          "title": "Summers Night",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "T. Smollett",
+      "author_result": {
+        "name": "T. Smollett",
+        "death_year": null,
+        "reason": "wikidata_no_human_match+openlibrary_no_title_match",
+        "tried": [
+          "T. Smollett"
+        ]
+      },
+      "books": [
+        {
+          "id": "8e9f9fb4-0142-4186-a979-d5731f39dc93",
+          "title": "The Adventures of Ferdinand Count Fathom — Complete",
+          "status": "done",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Talbot Mundy",
+      "author_result": {
+        "name": "Talbot Mundy",
+        "death_year": 1940,
+        "birth_year": 1879,
+        "method": "wikidata_p570",
+        "match": "writer:British writer, born William Lancaster Gribbon (1879-1940)",
+        "qid": "Q344080",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q344080"
+        ],
+        "namesakes": 1
+      },
+      "books": [
+        {
+          "id": "ddc03b71-72b9-4c81-b8f0-dfe2c503bd92",
+          "title": "Asoka's Alibi",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Taylor Darbyshire",
+      "author_result": {
+        "name": "Taylor Darbyshire",
+        "death_year": null,
+        "reason": "wikidata_no_writer_match+openlibrary_no_death_date",
+        "tried": [
+          "Taylor Darbyshire",
+          "Darbyshire, Taylor"
+        ]
+      },
+      "books": [
+        {
+          "id": "f247c2a7-553b-4e57-ae6a-57f0180d2b75",
+          "title": "King George VI—An Intimate and Authentic Life",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "The Gawain Poet",
+      "author_result": {
+        "name": "The Gawain Poet",
+        "death_year": null,
+        "reason": "wikidata_no_human_match+openlibrary_no_death_date",
+        "tried": [
+          "The Gawain Poet"
+        ]
+      },
+      "books": [
+        {
+          "id": "24704d60-cd4d-4e51-9c7c-37ad98a152cc",
+          "title": "Gawayne and the Green Knight (Lewis Translation)",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "The Spanish Child Welfare Association",
+      "author_result": {
+        "name": "The Spanish Child Welfare Association",
+        "death_year": null,
+        "reason": "wikidata_no_hit+openlibrary_no_death_date",
+        "tried": [
+          "The Spanish Child Welfare Association"
+        ]
+      },
+      "books": [
+        {
+          "id": "837bfe5e-9baf-4fa2-861e-2683090228fb",
+          "title": "They Still Draw Pictures: A collection of 60 drawings made by Spanish children during the war",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Thiruvalluvar",
+      "author_result": {
+        "name": "Thiruvalluvar",
+        "death_year": null,
+        "reason": "wikidata_no_p570+openlibrary_no_death_date",
+        "tried": [
+          "Thiruvalluvar"
+        ]
+      },
+      "books": [
+        {
+          "id": "23fb7ffb-19c6-4f2c-85a3-2f703ec43d79",
+          "title": "The Kural",
+          "status": "done",
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug"
+          ],
+          "translators": [
+            {
+              "slug": "v-v-s-aiyar",
+              "role": "translator",
+              "name": "V. V. S. Aiyar",
+              "death_year": 1925,
+              "birth_year": 1881,
+              "method": "wikidata_p570",
+              "match": "occupation:translator",
+              "qid": "Q7906289",
+              "evidence": [
+                "https://www.wikidata.org/wiki/Q7906289"
+              ],
+              "namesakes": 1
+            }
+          ],
+          "translator_death_year": 1925,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Thomas Charles Bridges",
+      "author_result": {
+        "name": "Thomas Charles Bridges",
+        "death_year": 1944,
+        "birth_year": 1868,
+        "method": "wikidata_p570",
+        "match": "writer:French-born UK author (1868-1944), in Florida for some years before 1894",
+        "qid": "Q79746056",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q79746056"
+        ],
+        "namesakes": 3
+      },
+      "books": [
+        {
+          "id": "7b360463-d2b3-4848-9cdf-a77656f34889",
+          "title": "Wings of Adventure",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Thomson Burtis",
+      "author_result": {
+        "name": "Thomson Burtis",
+        "death_year": 1971,
+        "birth_year": 1896,
+        "method": "wikidata_p570",
+        "match": "writer:American writer",
+        "qid": "Q19560178",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q19560178"
+        ],
+        "namesakes": 1
+      },
+      "books": [
+        {
+          "id": "f5be6bcd-706b-48c3-b11e-945c6b0d1974",
+          "title": "Wing for Wing",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "United Nations",
+      "author_result": {
+        "name": "United Nations",
+        "death_year": null,
+        "reason": "wikidata_no_human_match+openlibrary_no_death_date",
+        "tried": [
+          "United Nations"
+        ]
+      },
+      "books": [
+        {
+          "id": "311b6274-a59f-423f-9b59-0697b9021c34",
+          "title": "Universal Declaration of Human Rights, Volume 01",
+          "status": "done",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "United States Government",
+      "author_result": {
+        "name": "United States Government",
+        "death_year": null,
+        "reason": "wikidata_no_human_match+openlibrary_no_death_date",
+        "tried": [
+          "United States Government",
+          "United Government"
+        ]
+      },
+      "books": [
+        {
+          "id": "266d0f1a-eef3-47e8-9831-557dde81e06a",
+          "title": "Amendments to the United States Constitution",
+          "status": "done",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "c991945c-94ae-4b15-bbe8-a1f7180c795c",
+          "title": "Constitution of the United States of America, 1787",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "f1e1f8df-44f0-42f1-a5a0-de23244f1d66",
+          "title": "Amendments to the United States Constitution (version 2)",
+          "status": "done",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "United States Rubber Company",
+      "author_result": {
+        "name": "United States Rubber Company",
+        "death_year": null,
+        "reason": "wikidata_no_human_match+openlibrary_no_death_date",
+        "tried": [
+          "United States Rubber Company",
+          "United Company"
+        ]
+      },
+      "books": [
+        {
+          "id": "8a6e7f4a-bb6c-4a30-be52-f77dbfb578e3",
+          "title": "Romance of Rubber",
+          "status": "done",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "United States Supreme Court",
+      "author_result": {
+        "name": "United States Supreme Court",
+        "death_year": null,
+        "reason": "wikidata_no_human_match+openlibrary_no_death_date",
+        "tried": [
+          "United States Supreme Court",
+          "United Court"
+        ]
+      },
+      "books": [
+        {
+          "id": "8e88a475-5251-4a0e-a620-5fdef2aaadbf",
+          "title": "Civil Rights and Equal Protection Cases 1950-1960",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "d724aa47-75dc-4939-9e27-a10993bbbf61",
+          "title": "Civil Rights and Equal Protection Cases 1856-1948",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "United States. Central Intelligence Agency",
+      "author_result": {
+        "name": "United States. Central Intelligence Agency",
+        "death_year": null,
+        "reason": "wikidata_no_hit+openlibrary_no_death_date",
+        "tried": [
+          "United States. Central Intelligence Agency",
+          "United Agency"
+        ]
+      },
+      "books": [
+        {
+          "id": "ee38bb29-bef2-4a2e-98a3-2add6a1423c8",
+          "title": "The 2003 CIA World Factbook",
+          "status": "done",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Unknown",
+      "author_result": {
+        "death_year": null,
+        "reason": "anonymous_or_no_author"
+      },
+      "books": [
+        {
+          "id": "0f4b926d-215d-4b79-8c8e-342fd039fa2b",
+          "title": "Folklore of the Santal Parganas, Vol. 1",
+          "status": "done",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "26b3902d-3740-4758-aa9d-c084e21cc7c7",
+          "title": "Prime Numbers",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "8276aa04-2ddf-4be5-a343-c56539aba595",
+          "title": "Beowulf",
+          "status": "done",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "c343a0f8-af07-4be8-9504-8b56785fa9b8",
+          "title": "Magna Carta",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "e38ef6b2-c297-4acd-a62e-0b0ce231b5b1",
+          "title": "Dhammapada",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Ursula Parrott",
+      "author_result": {
+        "name": "Ursula Parrott",
+        "death_year": 1957,
+        "birth_year": 1900,
+        "method": "wikidata_p570",
+        "match": "p800:Ex-Wife",
+        "qid": "Q7901271",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q7901271"
+        ],
+        "namesakes": 1
+      },
+      "books": [
+        {
+          "id": "cb48cd86-83b8-407a-be80-678a970b36bb",
+          "title": "Ex-Wife",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "da15f7e8-1546-40c6-9a27-aac21d708616",
+          "title": "Dream Without Ending",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "various",
+      "author_result": {
+        "death_year": null,
+        "reason": "anonymous_or_no_author"
+      },
+      "books": [
+        {
+          "id": "dd9ae5df-29f2-4aa5-8051-5bb4608b24a5",
+          "title": "What twelve Canadian women hope to see as the outcome of the war",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Various",
+      "author_result": {
+        "death_year": null,
+        "reason": "anonymous_or_no_author"
+      },
+      "books": [
+        {
+          "id": "04a1e128-5c59-42f2-9690-33a688ea7665",
+          "title": "Short Story Collection Vol. 001",
+          "status": "done",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "06bf5ec8-cdb0-44d9-a07d-0347c86821d2",
+          "title": "Short Poetry Collection 039",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "08bd14b1-9a53-480a-babb-9c984d47565a",
+          "title": "Insomnia Collection Vol. 001",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "0bc62cea-f925-4862-8500-805ab1275c90",
+          "title": "Insomnia Collection Vol. 003",
+          "status": "done",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "12c6e41c-fb58-4b70-84a3-3c2ef1b1f014",
+          "title": "Short Poetry Collection 037",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "16968881-9965-4dec-a13d-8dd757eff199",
+          "title": "Short Story Collection Vol. 016",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "16fd7a0d-8857-4a88-a9bf-b449ad3d1727",
+          "title": "Short Poetry Collection 038",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "198d800f-8736-4440-afcb-fd096c8b2b92",
+          "title": "Short Poetry Collection 034",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "1d912792-8686-461b-85ee-a446099f4f29",
+          "title": "Ghost Story Collection 003",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "217257f3-a882-4029-83bb-cfabfeb89fc8",
+          "title": "Short Poetry Collection 003",
+          "status": "done",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "22b2b0c9-f54a-42c8-8a40-3729e06bb65f",
+          "title": "Short Poetry Collection 030",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "26cf213a-aea1-4e38-bc2e-6cd6cb2dcef8",
+          "title": "Short Poetry Collection 031",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "289cb784-d3da-492b-b637-91c12052cb78",
+          "title": "Long Poems Collection 003",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "2c468beb-27a1-4035-9823-d2176b0cd274",
+          "title": "Short Poetry Collection 033",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "353dbf43-03fe-4dd8-9e7b-9b3bcfdc4e97",
+          "title": "Short Poetry Collection 013",
+          "status": "done",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "380f8ca0-3473-4a0f-9680-f50f6f1ea08a",
+          "title": "Historical Newspaper Articles, Volume 1",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "3b474f8d-3571-4648-ae7c-53afe3a850be",
+          "title": "Short Poetry Collection 022",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "40520c6f-65a4-416b-a368-18a7771ba221",
+          "title": "Short Poetry Collection 006",
+          "status": "done",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "45abf465-4918-4957-b706-a82cc957135d",
+          "title": "Short Poetry Collection 001",
+          "status": "done",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "4754a716-4f3b-4577-8103-020b0adb77ac",
+          "title": "One-Act Play Collection 001",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "48cce8dc-9a32-4394-aa0b-cea85bbb7f20",
+          "title": "Short Poetry Collection 002",
+          "status": "done",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "4bcb75d4-ac87-4cc9-a4ec-a67555b14070",
+          "title": "Long Poems Collection 004",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "4c51c3bf-faf8-490b-875f-e4c9b4c2c06b",
+          "title": "Favourite Chapters Collection 001",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "4e20b7aa-37e2-4c89-91c0-f78c5f39f4e2",
+          "title": "Multilingual Poetry Collection 002",
+          "status": "done",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "4ee1836f-74a3-4cc9-9c56-46dbc7521e1f",
+          "title": "Wedding Poems",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "5117db5d-2395-4465-80ae-50fafd1393b4",
+          "title": "Short Poetry Collection 029",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "54bca3a9-f862-45df-aaa1-2d4a9ad989c3",
+          "title": "Short Poetry Collection 026",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "54d04aa8-5e0f-4036-a431-96c6e2924cfc",
+          "title": "Short Story Collection Vol. 002",
+          "status": "done",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "60500e25-8a04-4756-a135-f2fcfe00afb2",
+          "title": "African-American Collection",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "6318156a-65f0-44cc-9cc2-fb3a1af6dde7",
+          "title": "Christmas Poetry and Hymn Collection",
+          "status": "done",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "63e0094b-f495-495c-8d50-76ee1663e4b7",
+          "title": "唐诗三百首 卷一  Three Hundred Tang Poems, Volume 1",
+          "status": "done",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "689e327b-4cb7-48b2-8af6-04320327487c",
+          "title": "Short Story Collection Vol. 011",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "700d0541-b239-49c2-91ab-fb312c8c45eb",
+          "title": "Short Poetry Collection 007",
+          "status": "done",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "76dcb1d3-cbc5-461f-96ba-fd25fbc9fe66",
+          "title": "Short Poetry Collection 009",
+          "status": "done",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "8170f652-1b45-4109-9e30-a85e796cd1e4",
+          "title": "Short Poetry Collection 032",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "8c3d44a4-45e5-4a37-a169-159cd09fb546",
+          "title": "Short Poetry Collection 043",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "8e1b8967-8412-4db5-a087-0efa57909748",
+          "title": "Short Nonfiction Collection Vol. 002",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "8e6fc214-f7b4-4ce5-8e34-a4bad66c2f28",
+          "title": "Ghost Story Collection 001",
+          "status": "done",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "92c4a95d-53b4-4272-b682-5eb45bf8c653",
+          "title": "Short Poetry Collection 005",
+          "status": "done",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "92ce5d15-617b-4d83-825e-176fd2f2a1b5",
+          "title": "Long Poems Collection 001",
+          "status": "done",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "9881d520-63e4-4900-8266-786c2aab800e",
+          "title": "Bed Time Stories for Aidan Christopher",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "9a4d3998-278b-4f17-b347-8002b22efa9d",
+          "title": "Short Poetry Collection 011",
+          "status": "done",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "a017a88e-bc64-41d9-b224-588ca95342e5",
+          "title": "Christmas Carol Collection 2006",
+          "status": "done",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "a1162ac5-ff97-47ac-b0a2-72a08728359e",
+          "title": "Short Poetry Collection 021",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "a20df64e-b346-4af9-9589-0f10e9139328",
+          "title": "Short Story Collection Vol. 004",
+          "status": "done",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "a218ee3f-d7e6-4dd5-8016-368f0b25cdcd",
+          "title": "Short Poetry Collection 014",
+          "status": "done",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "a6c3c360-cf07-4723-a997-b603bc52961a",
+          "title": "Short Story Collection Vol. 007",
+          "status": "done",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "a6cb9786-caf7-412a-8f47-4622ec40ffa7",
+          "title": "Short Poetry Collection 040",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "a7e7df3d-1535-4169-93bd-40a102196738",
+          "title": "Long Poems Collection 002",
+          "status": "done",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "ab4d47dc-4909-40b6-87fb-4f6065c521b2",
+          "title": "Short Story Collection Vol. 008",
+          "status": "done",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "abf2fd4b-edf4-42d0-a0d3-6215fd81fcda",
+          "title": "Short Poetry Collection 028",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "aeb635e5-b693-4586-ae1b-c522c7a1b93a",
+          "title": "Short Story Collection Vol. 009",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "b01a71cc-cd30-44c0-ac78-b6731f4b675c",
+          "title": "Short Poetry Collection 020",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "b0fa6960-0689-4675-acc8-f59be2b77f5d",
+          "title": "Horror Story Collection 001",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "b50a5842-a377-45a4-aae0-2ba00bfb5e59",
+          "title": "Short Poetry Collection 042",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "b58da930-3d4d-4552-bd56-8cfa326ba12f",
+          "title": "Short Poetry Collection 019",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "b744aed5-38c7-4568-9cc8-1ed124bd3a6e",
+          "title": "Short Poetry Collection 010",
+          "status": "done",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "b8e629d9-f22f-4581-84e5-c6b6e3cfe18f",
+          "title": "Short Poetry Collection 041",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "b9eea7b2-e31d-4805-82a9-1388413bf695",
+          "title": "Short Story Collection Vol. 012",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "bb06d6c9-f343-430a-8383-267be330c35a",
+          "title": "Short Story Collection Vol. 006",
+          "status": "done",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "bd63ab54-75b4-42d4-9782-2c5b8b984b93",
+          "title": "Short Poetry Collection 008",
+          "status": "done",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "bfc64b8e-4c02-4519-993c-a13e28c5a9ac",
+          "title": "Ghost Story Collection 002",
+          "status": "done",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "c14d5160-6631-46a1-9b21-37719be596d4",
+          "title": "Short Poetry Collection 024",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "c19a0377-5dd8-4c8d-ad0d-17eea5089274",
+          "title": "Short Story Collection Vol. 015",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "c9441400-43a3-40a0-a837-cf41dcea3890",
+          "title": "Selection of Australian Poetry and Prose",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "cb2254be-57a4-4c5f-bb37-75f9ee855e23",
+          "title": "Short Story Collection Vol. 014",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "cd979902-3da2-4872-82c1-c8adba16083a",
+          "title": "Short Poetry Collection 004",
+          "status": "done",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "d0c227ff-233b-44d9-aaf6-5d23f3d1cc00",
+          "title": "Short Poetry Collection 016",
+          "status": "done",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "d4aa1801-cfb8-48b7-a898-447d45d6e0d6",
+          "title": "Romantic Poetry Collection 001",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "d4bc1987-9c5e-49d4-80d1-8e0929147c5f",
+          "title": "Short Poetry Collection 036",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "d57e315c-e92b-40e5-960d-ca5703211090",
+          "title": "Short Story Collection Vol. 003",
+          "status": "done",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "d610745b-7585-45f1-ae9a-812931dd1138",
+          "title": "Arthurian Miscellany",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "d882c77c-ca27-4f41-b2f1-6a9507b9320f",
+          "title": "Short Story Collection Vol. 010",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "da5367d3-641e-4959-b80f-811d5263a43d",
+          "title": "Christmas Short Works Collection 2006",
+          "status": "done",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "dafaa50f-a3d8-460d-adcd-571d67b9ff85",
+          "title": "Short Poetry Collection 018",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "dc50adce-bc8e-4b31-848d-3dd556810be9",
+          "title": "Short Poetry Collection 025",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "de72e374-9f90-42af-bb3d-42ed60434452",
+          "title": "Favourite Chapters Collection 002",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "e22b8cb9-8e58-49e5-b7dd-ac32ffd8b502",
+          "title": "Short Poetry Collection 035",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "e75c667b-51fc-4106-b755-33d99b2cb54c",
+          "title": "Short Poetry Collection 015",
+          "status": "done",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "e83a1fdd-ca0d-4e39-a854-e201606ec7ce",
+          "title": "Short Poetry Collection 023",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "e90f37e3-597a-4d9c-ad74-793723e164a5",
+          "title": "Short Nonfiction Collection Vol. 001",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "e9b6da73-706b-4116-b95d-e5f6f1c0f1d0",
+          "title": "Short Poetry Collection 012",
+          "status": "done",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "ea7c7bc9-f399-4fe0-8afe-d07e6c9b5869",
+          "title": "Long Poems Collection 005",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "ef63da83-d9e0-40ad-a833-90412fb221fe",
+          "title": "Folk Ballad Collection 001",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "f047241e-6dda-4990-8c20-5c4c6f41233d",
+          "title": "Short Story Collection Vol. 013",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "f1f04a92-6499-4220-b34e-ad2789a929a9",
+          "title": "United States Historical Documents",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "f6b40ebd-8c45-4258-865f-8764e1999430",
+          "title": "Short Poetry Collection 044",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "f7ef9abc-ff28-457e-9c88-d5f12a0efbbd",
+          "title": "Short Story Collection Vol. 005",
+          "status": "done",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "fdd0e801-f289-40dc-9271-23113e888296",
+          "title": "Short Poetry Collection 027",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "ff2654ab-3efc-45d0-951c-b49af9720436",
+          "title": "Historical Newspaper Articles, Volume 2",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Verne, Jules",
+      "author_result": {
+        "name": "Verne, Jules",
+        "death_year": 1905,
+        "birth_year": 1828,
+        "method": "wikidata_p570",
+        "match": "p800:Twenty Thousand Leagues Under the Sea",
+        "qid": "Q33977",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q33977"
+        ],
+        "namesakes": 1,
+        "queried_as": "Jules Verne"
+      },
+      "books": [
+        {
+          "id": "0e038125-a4a1-4087-b5db-50a9e5585203",
+          "title": "A Journey to the Centre of the Earth",
+          "status": "pending",
+          "need_author": false,
+          "translation_signals": [
+            "known_non_english_author"
+          ],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": "translator_unknown"
+        },
+        {
+          "id": "62b54404-a28d-4b3a-bbd7-d2f50bfe3c2f",
+          "title": "From the Earth to the moon; and, round the moon",
+          "status": "pending",
+          "need_author": false,
+          "translation_signals": [
+            "known_non_english_author"
+          ],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": "translator_unknown"
+        },
+        {
+          "id": "77c47c81-797b-416c-b897-ab94f838342f",
+          "title": "Off on a Comet! a Journey through Planetary Space",
+          "status": "pending",
+          "need_author": false,
+          "translation_signals": [
+            "known_non_english_author"
+          ],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": "translator_unknown"
+        },
+        {
+          "id": "9b5f913d-e314-43b4-9535-7177997fdc15",
+          "title": "The Mysterious Island",
+          "status": "pending",
+          "need_author": false,
+          "translation_signals": [
+            "known_non_english_author"
+          ],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": "translator_unknown"
+        },
+        {
+          "id": "cbd22940-ef98-4fa0-a944-204d99c450d9",
+          "title": "Twenty Thousand Leagues under the Sea",
+          "status": "pending",
+          "need_author": false,
+          "translation_signals": [
+            "known_non_english_author"
+          ],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": "translator_unknown"
+        }
+      ]
+    },
+    {
+      "author": "Victor Appleton",
+      "author_result": {
+        "name": "Victor Appleton",
+        "death_year": null,
+        "reason": "house_pseudonym"
+      },
+      "books": [
+        {
+          "id": "6136446a-0702-4e01-9e71-172534fc090d",
+          "title": "Tom Swift and the Visitor From Planet X",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "6e78e8fc-330d-4aba-9d8f-fae23044a94e",
+          "title": "Tom Swift in the Land of Wonders",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "7f44b579-66b5-448e-87b0-3a1e1b6393c6",
+          "title": "Tom Swift and His Aerial Warship, or, the Naval Terror of the Seas",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Vita (Victoria Mary) Sackville-West",
+      "author_result": {
+        "name": "Vita (Victoria Mary) Sackville-West",
+        "death_year": 1962,
+        "birth_year": 1892,
+        "method": "wikidata_p570",
+        "match": "p800:All Passion Spent",
+        "qid": "Q235505",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q235505"
+        ],
+        "namesakes": 2,
+        "queried_as": "Victoria Mary Sackville-West"
+      },
+      "books": [
+        {
+          "id": "7c99ff89-ba60-4482-99f2-a108622ea1e0",
+          "title": "All Passion Spent",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "VOA Learning English",
+      "author_result": {
+        "name": "VOA Learning English",
+        "death_year": null,
+        "reason": "wikidata_no_hit+openlibrary_no_death_date",
+        "tried": [
+          "VOA Learning English",
+          "VOA English"
+        ]
+      },
+      "books": [
+        {
+          "id": "009da645-dee5-4af0-a7b5-600e5100ae45",
+          "title": "Everyday Grammar Video: 'Population' in Sentences",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "00a893b4-8ac1-41b0-8acb-fb4ed00cb6f9",
+          "title": "Everyday Grammar Video: A Popular Person in Turkey",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "00f4e63f-6b4b-47bb-9bec-9d6691d93913",
+          "title": "WHO Launches New Cancer Drug Plan for Children",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "0529b56a-6f18-481b-ae27-25ac13dc8092",
+          "title": "Learning English Podcast",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "06db3d77-f03f-4029-82b9-d03f87154102",
+          "title": "Everyday Grammar Video: Understanding Share as a Noun and Verb",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "06f6a4c8-cf20-4e93-b341-3b9467127aeb",
+          "title": "English in a Minute: Hold Your Horses",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "0776835f-0ddb-45b2-a413-488a30246c62",
+          "title": "How to 'Dish Up' Something Good",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "097bc647-2fd7-4ed4-bd85-9018abbaebdf",
+          "title": "February 7, 2025",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "0de99575-2f2b-4214-ac39-5870b7df9638",
+          "title": "News Words: Rustic",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "0f537c90-6dac-42c5-bcc5-ef3825dee934",
+          "title": "The Golden Gate Bridge: San Francisco’s Historic Suspension Bridge",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "11cea7ed-7cdb-432c-8d72-1fb687565a6b",
+          "title": "The Golden Gate Bridge: San Francisco’s Historic Suspension Bridge",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "12db160a-f627-4ef1-96f8-3f31ecf7d92e",
+          "title": "Hoover Dam: Controlling Water and Providing Power",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "1560012e-3ffb-46e6-bab1-eb31d47afc99",
+          "title": "Images Can Help You Retain Vocabulary",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "1624fb57-4bf9-4544-bbd4-b00d9b24c0ac",
+          "title": "How to Reduce Risks of Bad Air Quality",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "1640c202-0365-4ae8-aa17-f539f5dbb720",
+          "title": "How to Pronounce: Clapping and Syllable Stress",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "168878df-ebd6-4c3a-a6e5-7b7d01b67993",
+          "title": "Learning English Podcast",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "1904d2a3-9d66-4923-88b7-27b45afa63dc",
+          "title": "Everyday Grammar Video: Ramen, A Popular Food in Japan",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "1a61f99e-bec4-4878-9254-c0363e8d572c",
+          "title": "Australian Navy Rescues Rower Crossing Pacific from California",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "1b72ff29-3b22-459e-9b91-76e99e1a984f",
+          "title": "Study Shows How Earth’s Orbit Affects Ice Ages",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "1c355c9b-0304-4429-aefa-a6968173f21b",
+          "title": "English in a Minute: Pie in the Sky",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "213cf96a-e3ca-496c-9956-dfb9b2b6cfb7",
+          "title": "Researchers: South Korea’s Birth Rate Increase Last Year Unclear",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "21aa0f32-3fe0-4290-b8af-012661167cac",
+          "title": "Knitting While Watching Movies Gains Popularity",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "2235ce7f-8498-4f3b-a245-ce76c7e3a486",
+          "title": "What Is the healthiest way to prepare vegetables?",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "232e6af1-43d3-4e2a-b43e-b789f9771e28",
+          "title": "How to Pronounce: Science and Technology: 'Telescope'",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "235391da-b679-4417-8727-c5dab4dd4fb6",
+          "title": "American Steve Fossett Set Flying and Sailing Records",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "25dd2ec3-94e0-4da6-9555-b5143a25aa32",
+          "title": "New Fruits and Vegetables for Gardeners to Try",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "25f4cd1e-a311-4588-94fa-c41fbb845463",
+          "title": "Skyscrapers, Made in America",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "29308bc3-36eb-4967-ab68-2c8e4c128c83",
+          "title": "How to Pronounce: Stress and listening - Artificial intelligence",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "29421bef-3553-4975-a6dc-06e46bd22e8d",
+          "title": "Beach, Coast, Shore",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "2a01fe39-06e1-48b8-ae46-6998cdbb1c20",
+          "title": "New Discovery Could Explain What Gives Mars its Red Color",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "2e66185f-4cb6-4333-b03d-80825213b3f5",
+          "title": "Learning English with English Clubs",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "2f2b9a30-d9c0-4262-bff8-edfe38ef9feb",
+          "title": "Pearl S. Buck: The First American Woman to Win a Nobel Prize in Literature",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "2fa076af-2522-41d0-97b0-0f73a2c05dcc",
+          "title": "Don't Miss a Thing With 'Eagle Eyes'",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "3028f267-3a14-48c8-810a-7d438eb7b67d",
+          "title": "'The Fall of the House of Usher,' by Edgar Allan Poe, Part Three",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "33d40ab0-f8d7-4c0d-b8cd-398096f4082e",
+          "title": "Total Lunar Eclipse to Turn Moon Red",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "36a3fd74-c8ca-4bf7-beaa-795762992182",
+          "title": "Mardis Gras: The Biggest Party in New Orleans",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "3751a40c-ea51-4484-8ce0-aa4cb89178cb",
+          "title": "Mary Kay: A Leader in the Beauty Product Industry",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "38c887df-f7a9-4320-97e4-a521e99c5284",
+          "title": "Green Means Spring and Other Things",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "394e1d09-b36f-45c2-bd64-8f8863b10407",
+          "title": "Describing Your Birthday",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "3b36bffb-46d6-46e1-a8c2-6f708789ea96",
+          "title": "February 25, 2025",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "3ea452a3-3bb1-4678-82db-e46c18333dee",
+          "title": "Learning English Podcast",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "406c6aad-d5f1-4cbe-806d-9ad96e7928cd",
+          "title": "Learning English Podcast",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "40eaeb4d-f4b7-4e29-b674-cb6bd8877b7e",
+          "title": "February 18, 2025",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "44bcfe67-18ae-4562-8745-46ba4667455f",
+          "title": "Learning English Podcast",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "46a31765-7170-4e1b-af6a-012595181c6f",
+          "title": "February 13, 2025",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "482e649f-1f18-4c55-82ad-c3e4aeb59559",
+          "title": "Study: Electrical Medical Device Helps Improve Muscle Strength",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "4a3286dd-9332-47ac-9156-874162d6e440",
+          "title": "Learning English Podcast",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "4ab61722-119e-47cf-ba81-8e9aa4bf63b5",
+          "title": "'The Open Boat' by Stephen Crane, Part One",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "4b8aa907-32de-4bea-9493-9081910e5268",
+          "title": "February 11, 2025",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "4c52c5b3-0fec-4ed4-aefc-860a8648659f",
+          "title": "New Fruits and Vegetables for Gardeners to Try",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "4df0585d-3e8d-4b5e-ba86-9d29ec2025ad",
+          "title": "Raise Your English Level with More Vocabulary",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "4e1ac287-b730-476c-a62b-3337317eea94",
+          "title": "Beavers to Be Reintroduced in Britain",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "4f32abfb-b4ce-4c0d-8000-f64dc5387e2d",
+          "title": "Learning English Podcast",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "4fbb6688-a7f6-4961-8839-14b398461833",
+          "title": "Learning English Podcast",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "50119c15-d740-447c-9842-a588fac2791b",
+          "title": "Learning English Podcast",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "51d9b1a5-95f1-4b25-af90-c4604ab07bff",
+          "title": "Beach, Coast, Shore",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "54ba462d-0bfc-40ac-a10d-2ac94768b26d",
+          "title": "'Rappaccini’s Daughter' by Nathaniel Hawthorne, Part Two",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "5511acff-9799-47fb-a97d-f34cbc31bf5a",
+          "title": "British House of Lords Votes to Protect the Pint Measurement",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "5543aa16-203d-4f4c-88ca-211348dced18",
+          "title": "Mount Vernon - George Washington’s Virginia Home",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "55a6bc7c-ad2d-473e-ab29-c95bdbce86e6",
+          "title": "Visitors Laugh Away Troubles at the HaHaHouse Museum",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "586ff089-776a-4fd4-82e6-4f7ac56fe127",
+          "title": "Researchers Use New Methods to Date Ancient Skeleton",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "59975165-70ea-47ca-97df-26b3b5a13970",
+          "title": "Buckminster Fuller: Designer and Thinker",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "5af088f9-858f-4c7e-b837-0ba383f12d50",
+          "title": "The Paradox Museum Miami Aims to Trick the Eye",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "5c87576b-6a67-4ef3-89dd-974573534569",
+          "title": "News Words: Embers",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "5edcf2e6-acc3-42ea-be26-7fcde592d15b",
+          "title": "Yosemite: One of America’s Most Famous National Parks",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "60804bb5-a7a5-4ae1-bc21-cae9eb91c20c",
+          "title": "Words Come and Go in English",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "6172bbb6-543b-41b3-9038-1555928230e9",
+          "title": "Everyday Grammar Video: Population",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "63c4f005-6ea7-4213-be79-7c9e3ecf4894",
+          "title": "Everyday Grammar Video: Feedback on Writing Submissions",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "6463d594-f5b5-4e39-9b54-5305bbb80d33",
+          "title": "Learning English Podcast",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "65653cb3-c4d8-4277-930b-a55aebdf4f2c",
+          "title": "Learning English Podcast",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "658193bd-9979-464f-83f9-f73d1da74e56",
+          "title": "New York Yankees Can Now Grow Beards",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "665e0b1c-ffd2-43d9-a5af-b740ee70493b",
+          "title": "How to Pronounce: Difficult terms - Artificial General Intelligence",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "66c23798-ac7c-4c4c-b8b9-27f4de4d24c8",
+          "title": "Learn Prefixes, Suffixes to Expand Your Vocabulary",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "68a1d0e4-8b5e-438c-963e-4cc78935c714",
+          "title": "James Madison, Father of America’s Constitution",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "690cb161-3d52-4586-af01-e12371c635ef",
+          "title": "Methods for Protecting Earth against an Asteroid Strike",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "69266ef3-1357-43f0-967d-09278ac6068b",
+          "title": "How Did a Man’s Brain Turn to Glass 2000 Years Ago?",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "69abdf11-4fd5-447c-a50f-634c74153469",
+          "title": "Reviewing Your Birthday Message",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "69e63535-e7c1-4a7f-ac40-873901b89917",
+          "title": "Grammar Games at Home: Jeopardy",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "6a5a0973-4a1c-4e9d-b435-ecaa6f981d0e",
+          "title": "February 26, 2025",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "6c257284-ca4d-4f11-960c-9873a1ddca14",
+          "title": "A Short History of Spacecraft Landings on the Moon",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "6eee6a3e-4bc3-4f92-b319-e00a073c9ceb",
+          "title": "Containers for Planting Seeds That Cost (Almost) Nothing",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "6ef72923-7e1b-45f3-aacc-b4b8a5d2a134",
+          "title": "The Importance of  Being ‘Dialed In’",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "71ede058-006a-4525-90a3-0ed1ff2a56cd",
+          "title": "Reviewing Your Birthday Message",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "71f77dbe-5d87-47ee-b0ae-80a43dbcbc4f",
+          "title": "The Gateway Arch- Stepping into America’s West",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "720e22f7-0cb7-48d0-af1c-4bec4b66b6e9",
+          "title": "Study Shows How Earth’s Orbit Affects Ice Ages",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "739e501f-88d0-47b7-b1be-8d94566b362f",
+          "title": "Learning English Podcast",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "73a96c95-2b22-479a-95b5-e8e7d917d666",
+          "title": "Appeal",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "74e1bd50-5468-446f-8dbb-42d53f4d059e",
+          "title": "English in a Minute: Strike a Chord",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "75e09a71-0f4a-43b4-ad39-b799e0ab162a",
+          "title": "How to Pronounce: Pronouncing scientific terms - method",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "7603891f-8f33-4512-9491-dd0cc4e15276",
+          "title": "Learning English Podcast",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "76d7e584-31b7-46cc-be4a-179c43910bba",
+          "title": "March 13, 2025",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "7726eb20-80b7-4761-a870-e23266784ade",
+          "title": "Experts Provide Tips for Avoiding Computer-linked Vision Trouble",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "777db46b-1c8b-4772-a1cf-d33a76bb2baf",
+          "title": "Extend, Expand, etc.",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "79814290-b74f-45f6-b7d6-a04d04a78856",
+          "title": "How to 'Dish Up' Something Good",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "7a064a73-3b9a-4d56-bec9-892567d12de9",
+          "title": "Historic Lighthouses Still Protect Ships on the North Carolina Coast",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "7c28ba81-7051-49bf-bffe-c1e767803458",
+          "title": "Martha Washington: America’s First First Lady",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "7dfb5125-98eb-4b7a-b3db-7e06aff6809b",
+          "title": "February 14, 2025",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "7e1f0aaf-fea1-4c13-8845-56dafdbf2c98",
+          "title": "Learning English Podcast",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "823317b4-d2e5-4a26-82fc-ca7c4433dc8c",
+          "title": "English in a Minute: No Brainer",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "82664228-7b79-4b75-846f-4a5ee9354992",
+          "title": "Don't Miss a Thing With 'Eagle Eyes'",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "83973fb9-f436-4e65-9a59-794d111f0678",
+          "title": "How Daylight Saving Time Affects Health",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "8517e111-7843-485b-bde9-7e3131f60832",
+          "title": "Harry Houdini: The Great Escape Artist",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "854b048f-497c-43e5-89c2-17dff34fd0f6",
+          "title": "What Is the healthiest way to prepare vegetables?",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "8631fd66-6582-4253-80ac-1ca5869d0fb9",
+          "title": "Everyday Grammar Video: Goodbye in Formal Conversations",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "89399f1b-665c-478b-a118-040afcd45962",
+          "title": "'The Open Boat' by Stephen Crane, Part Two",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "8a99585a-dabe-4628-8d49-0ba1d099b4e8",
+          "title": "How to Pronounce: Self-monitoring and improvement",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "8b0b6e70-94f9-4be4-8739-f71eb884642d",
+          "title": "'Watching the Grass Grow' Is Not Fun",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "8ba3f49d-3fe8-4fa9-8f29-3625f1230375",
+          "title": "Common Adverbs in Conversation: Amplifiers, Downtoners",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "8e6fbc2b-a209-4f77-86cf-b09e6f1f8a2e",
+          "title": "Still and Unless",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "8ec2947d-0ef2-4b24-9148-80391de4c81d",
+          "title": "February 12, 2025",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "8ec56377-c1d8-4f8c-8198-fa1eb969272d",
+          "title": "Extend, Expand",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "8ed7709f-4e9b-4cf5-a59c-4c994fbcd423",
+          "title": "English in a Minute: On the Ball",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "900b1d4b-5543-4cf9-9c92-80e369af8e9e",
+          "title": "'Watching the Grass Grow' Is Not Fun",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "90a579db-948c-426b-ba91-8e49cd136fd8",
+          "title": "Sew and Knit",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "9441908a-e463-4871-94c5-075dbd63c9cf",
+          "title": "Jane Jacobs: an Influential Thinker about Cities",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "94e76239-10bf-4da6-a561-c4d2488e7ecb",
+          "title": "James Madison, Father of America’s Constitution",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "9506b548-44ab-47c5-bbe9-793b355ea0f7",
+          "title": "Rise in ADHD Cases Raises Questions",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "9707f07c-100c-4656-a89a-aef23df3ba00",
+          "title": "Regarding and Regardless",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "97487283-70a3-4267-8155-0c4d4d9d3630",
+          "title": "How to Pronounce: Possessive Forms in Science and Technology",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "97668aaa-add6-4a8b-ab55-41d391018dac",
+          "title": "American Spy: Virginia Hall",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "99e9306e-fa09-4e3b-9fe6-ca4d497e3741",
+          "title": "February 20, 2025",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "9a25625d-ef1d-445d-8dd5-f86913cca8ae",
+          "title": "The U.S. Bullion Depository at Fort Knox Holds America’s Gold",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "9b775cea-af40-4956-b5d6-d76a03cd6a95",
+          "title": "Australian Navy Rescues Rower Crossing Pacific from California",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "9b9abc6b-abdc-4745-9799-2756ddd60e56",
+          "title": "American Culture: Bald Eagle Officially Named National Bird of U.S.",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "9c614ca8-a83f-430b-add9-ef03d5590eaa",
+          "title": "Everyday Grammar Video: Goodbye In Informal Conversations",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "9c7dc2e6-687d-4528-b111-2ed013d4fc6c",
+          "title": "Learning English Podcast",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "9def2b5e-fa54-47d5-9a66-8e5770ee1bb3",
+          "title": "February 10, 2025",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "9ec55c4e-00f8-4977-9eb5-7fc9f3141153",
+          "title": "How to Pronounce: Fun Practice - Exaggeration Activities",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "9f78246f-2885-428b-8ea3-fd40c7e83ee1",
+          "title": "February 21, 2025",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "9f94d3d7-58e6-4249-84b1-4ac3da52bcc0",
+          "title": "The Goodyear Blimp Has Been Flying Over America for 100 Years",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "a21c36a9-839e-472e-86c2-942ed7a1ed66",
+          "title": "Appeal",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "a34a4cf2-4e81-4903-8706-8958822e484b",
+          "title": "How to Pronounce: Science and Technology: 'Asteroid'",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "a357b103-28ee-405e-855e-37beed3096dc",
+          "title": "Grow Your Vocabulary by Learning Root Words",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "a3900af0-a9b0-4ce7-b898-cad9eff00a09",
+          "title": "Scientists Link Gene to Human Speech",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "abff57fe-64d3-4e21-847c-834813fac8ef",
+          "title": "Milton Hershey, Founder of America’s Most Famous Chocolate",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "ac3b1111-1ae3-4b50-b583-012473df237a",
+          "title": "Regimen",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "adce67c0-d878-4ae5-9285-6299ed9176e8",
+          "title": "In Kenya, High-Altitude Town Serves Champion Runners",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "b1c05861-dc0f-4434-bc01-8545feb6bf4b",
+          "title": "The Brooklyn Bridge: A Symbol of New York City",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "b2618cfa-a6a9-4774-bf6a-0be4162838f6",
+          "title": "Discovery Provides New Details on Early Use of Bone Tools",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "b6ae24aa-5b6a-47f4-8d06-776fb7f6321f",
+          "title": "Knitting While Watching Movies Gains Popularity",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "b7c55f29-1fef-40c0-a79f-033ca324234e",
+          "title": "Learning English Podcast",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "b96f965d-a45d-47b6-8b38-1fe9afa92d2b",
+          "title": "New Flowering Plants for Gardeners to Try",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "bbcc74c4-10b3-4406-94f4-cb550e48cbb5",
+          "title": "Wilbur and Orville Wright: The First Airplane",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "bc29ad16-d7c7-431e-b527-a1ef0f02d6ce",
+          "title": "Nation and Country",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "bd4ee2df-fe32-4ce4-a922-9f010d8ed278",
+          "title": "American Spy: Virginia Hall",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "bd60e10e-f70c-458a-a891-b7ecf23d0e82",
+          "title": "Private Lander Carrying NASA Experiments Lands on the Moon",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "bdcfcbaf-c33b-49cf-b5a2-d2d94b35727a",
+          "title": "Scientists Discover Stonehenge-like Circle in Denmark",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "be1494ed-795c-4001-b9db-b342b2d79568",
+          "title": "A Priceless Bible Returns to Its Longtime Home in Switzerland",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "beed8224-170c-4c11-859a-98dd07938669",
+          "title": "Visitors Laugh Away Troubles at the HaHaHouse Museum",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "bf1001b3-5fc8-4fe0-9c53-f5801a24a416",
+          "title": "A Short History of Spacecraft Landings on the Moon",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "bfc8ce96-d35b-4626-b167-bebb715d8c1a",
+          "title": "Lincoln's Cottage: a Country House for the President",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "c15432fa-3562-4f7e-96c1-582f58ba5840",
+          "title": "'The Fall of the House of Usher,' by Edgar Allan Poe, Part Two",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "c1d4ff1b-362f-4042-a0a8-c0a940024c4b",
+          "title": "Skyscrapers, Made in America",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "c42d76eb-8aaf-4183-b927-ed43507ee587",
+          "title": "Rappaccini’s Daughter by Nathaniel Hawthorne, Part One",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "c54a8eb2-fc18-4707-9e51-9b7cd4492aaa",
+          "title": "News Words: Unanimous",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "c5b01476-fdcc-4ebb-8a53-0729d9e5bffb",
+          "title": "How to Pronounce: Studying pauses and connections",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "c5f7a9a3-ea85-4107-984c-69a072daffa2",
+          "title": "News Words: Illusion",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "c60801dc-0d72-4c7d-939b-9fa027801162",
+          "title": "Learning English Podcast",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "c693de00-9f46-488c-9e4a-8ac0a9783a63",
+          "title": "Learning English Podcast",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "c6b76b22-f9f4-44f6-b40e-8e2b018c4c90",
+          "title": "Describing Your Birthday",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "c6f25f0a-7a5f-4a81-b737-af76bd8505d6",
+          "title": "Adverb and Adjective Choices in Conversation",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "c7a3f678-bd3c-49ec-a0db-30a0318ff5ad",
+          "title": "Rappaccini’s Daughter by Nathaniel Hawthorne, Part One",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "c7b64003-5478-41f3-afd1-0fa5cbc4b1cb",
+          "title": "Japanese Barber, Age 108, Wins Guinness World Record",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "c816f6da-a4ab-46e9-a5fc-b58f9f4faa17",
+          "title": "Wilbur and Orville Wright: The First Airplane",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "c8777098-8830-45f0-b9bb-049b2b8fdf6a",
+          "title": "Lincoln's Cottage: a Country House for the President",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "c965b2bc-a4f9-4cc4-9a40-847c04b30426",
+          "title": "Llama at Children’s Camp Recognized as Oldest in Captivity",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "c9756687-3085-4f4e-921a-c02de7b82011",
+          "title": "February 19, 2025",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "cdb8f20f-0be0-4eef-823f-2bb75ab23d4d",
+          "title": "What Does It Take to Be a 'Power Couple'?",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "cdfbe6e1-691b-472e-a7ad-18c30e26855d",
+          "title": "What is the Super Bowl?",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "ce2d7da5-df57-4c3e-ac58-4c53a996c0ce",
+          "title": "The Westminster Kennel Club Dog Show, the ‘Super Bowl’ of Dog Shows",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "cf9bc395-ac9d-4bdc-a2a5-3f59e3422da1",
+          "title": "How to Pronounce: Pronouncing scientific terms - evidence",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "d1243ead-d652-451a-9d90-1bf95c6801fe",
+          "title": "Researchers: South Korea’s Birth Rate Increase Last Year Unclear",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "d21c1825-02d9-451d-af02-eddd5db43913",
+          "title": "Learning English Podcast",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "dc52de3d-8444-47c8-a4c6-938bebceeaba",
+          "title": "Total Lunar Eclipse to Turn Moon Red",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "dc85d35d-1072-4a56-aa52-a9accb4326e2",
+          "title": "American Fitness Industry Pays More Attention to ‘Recovery’",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "dd217cb7-fecb-414c-9328-551a29fedee7",
+          "title": "English in a Minute: Dish It Out but Can't Take It",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "de0bb369-908d-4a69-b475-84636aeecc3d",
+          "title": "Private Moon Missions Include Hits and Misses",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "de1e64d3-92d4-4aeb-a510-8c9fad933fe7",
+          "title": "Teachers Use Games for More Enjoyable Learning",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "de624f1c-43ce-4caa-82c7-e4ec11455567",
+          "title": "Academic Writing: Common Sentence Patterns, Part Four",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "e29dbd05-e928-4781-81dc-660169d99dab",
+          "title": "What Does It Mean 'To Mushroom'?",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "e2c20445-59e1-4225-b236-d07526f1c43e",
+          "title": "The Most Famous Home in America: The White House",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "e97da839-a01e-46de-9f56-6490bc227ca4",
+          "title": "Everyday Grammar Video: How Does Share Fit into Sentences?",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "ea3f6ad4-47bd-4409-8e8a-39113a06150b",
+          "title": "How to Pronounce: Intonation and Function Words in Science and Technology",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "ed26da5a-f6f0-41b1-8f11-d7355b021d5f",
+          "title": "News Words: Enigma",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "eeeb282e-8f78-4265-9157-8e56d84b46ee",
+          "title": "For Healthy Aging, Plan to Exercise Regularly",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "f199c441-b751-4b1b-8cf7-41b5daa9178f",
+          "title": "Sew and Knit",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "f30528af-0487-4f01-a13d-744d833719d6",
+          "title": "Saying ‘No’ at Work Can Be Good for Your Health",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "f4048b62-a794-4c49-87ac-fda6cf2029c3",
+          "title": "Learning English Podcast",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "f543bfb3-ab3d-4566-a92d-a28c8a5b8644",
+          "title": "The Westminster Kennel Club Dog Show, the ‘Super Bowl’ of Dog Shows",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "f6867134-3f2b-46b3-8f46-31e4972ad3a1",
+          "title": "Mauna Kea: America’s Observatory in Hawaii",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "f7d3ef89-cee6-4d34-a0f8-204bf1e0b512",
+          "title": "How to Reduce Risks of Bad Air Quality",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "f8d6386c-fe6a-458a-80fd-00e2677604dd",
+          "title": "Green Means Spring and Other Things",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "f954d69b-bbd5-4941-a32e-a72e14960900",
+          "title": "How Daylight Saving Time Affects Health",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "f95ab43c-f8ca-48df-98ea-ae30f8bf72eb",
+          "title": "Private Lander Carrying NASA Experiments Lands on the Moon",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "f95d45a9-a7bb-4683-a070-7a648d4a5b05",
+          "title": "Philadelphia: a City Famous for its History",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "fa186571-ee9f-4fa2-bd60-c58e1d018859",
+          "title": "New Flowering Plants for Gardeners to Try",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "fc64a989-5997-40e4-b64b-79d3c2bb4246",
+          "title": "Study: Electrical Medical Device Helps Improve Muscle Strength",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "feca464d-40cc-49c3-9559-419c5e73fb93",
+          "title": "How Physical Therapists Can Prevent Future Health Problems",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "fed75838-e570-43e3-a2b7-e2efd2bbb432",
+          "title": "Barbara McClintock, Geneticist and Nobel Prize Winner",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "fee65ea6-214b-4085-a8d7-c2b8165c8e8d",
+          "title": "The Importance of  Being ‘Dialed In’",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "W. E. Hutchinson",
+      "author_result": {
+        "name": "W. E. Hutchinson",
+        "death_year": null,
+        "reason": "wikidata_no_hit+openlibrary_no_death_date",
+        "tried": [
+          "W. E. Hutchinson"
+        ]
+      },
+      "books": [
+        {
+          "id": "63edbd7b-9a9a-486d-9fae-ab4e07f50f28",
+          "title": "Byways Around San Francisco Bay",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    }
+  ]
+}

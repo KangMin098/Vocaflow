@@ -136,6 +136,27 @@ describe('⑧ 2축 판정(한국 + 본국)', () => {
     expect(r.territory).toBeNull()
   })
 
+  it('Faded Page 번역자 기여자 → 번역서로 보고 번역자 사망연도 미상이면 hold', () => {
+    const r = fp({
+      author: 'Romain Rolland',
+      author_death_year: 1944,
+      published_year: 1913,
+      curation_meta: { license: 'Public Domain in Canada', faded_page_contributors: [{ role: 'Translator', name: 'Cannan, Gilbert' }] },
+    })
+    expect(r.verdict).toBe('hold')
+    expect(r.translator_death_year).toBeNull()
+    expect(r.reasons.join(' ')).toMatch(/번역자\(Cannan, Gilbert\) 사망연도 모름/)
+  })
+
+  it('거절 사유 첫 줄은 한국 기준(사망연도) · 미국 보호 + 한국 미상은 reject 가 아니라 hold', () => {
+    const r = fp({ author: 'Aldous Huxley', author_death_year: 1963, published_year: 1950 })
+    expect(r.reasons[0]).toMatch(/^한국: 저자 사망 1963/)
+    expect(r.reasons.some((x) => x.startsWith('미국:'))).toBe(true)
+    const u = fp({ author: 'Someone', author_death_year: null, published_year: 1950 })
+    expect(u).toMatchObject({ verdict: 'hold', kr_status: 'unknown', us_status: 'protected' })
+    expect(u.reasons[0]).toMatch(/^한국: 저자\(Someone\) 사망연도 모름/)
+  })
+
   it('본국 미국 + PG 갱신 누락 → 사망연도 무관 pass · 법률 확인 · 요청 시 내림', () => {
     const r = computeCatalogRights(
       {

@@ -110,15 +110,30 @@ function toInt(s: string | null): number | null {
   return m ? Number(m[0].replace(/,/g, '')) : null
 }
 
-/** 저자 소개 첫 문장 근처의 (YYYY–YYYY) · (YYYY-YYYY) · (born YYYY …) 는 무시하고 두 연도 꼴만 */
+/**
+ * 저자 소개 첫 문장 근처의 생몰년 괄호 — (YYYY–YYYY) · (26 August 1875 – 11 February 1940) ·
+ * (September 1, 1875 – March 19, 1950) · (née Stephen; 25 January 1882 – 28 March 1941) ·
+ * (born February 7, 1867, Lake Pepin …—died February 10, 1957, …). 첫 괄호 하나만 본다(추정 안 함).
+ */
 export function parseLifeYears(bio: string | null): { birth: number | null; death: number | null } {
   if (!bio) return { birth: null, death: null }
-  const m = /\((?:c\.\s*)?(\d{4})\s*[–—-]\s*(?:c\.\s*)?(\d{4})\)/.exec(bio.slice(0, 600))
-  if (!m) return { birth: null, death: null }
-  const birth = Number(m[1])
-  const death = Number(m[2])
-  if (death < birth || death - birth > 110) return { birth: null, death: null }
-  return { birth, death }
+  const head = bio.slice(0, 600)
+  const none = { birth: null, death: null }
+  const ok = (birth: number, death: number) => (death < birth || death - birth > 110 ? none : { birth, death })
+  const simple = /\((?:c\.\s*)?(\d{4})\s*[–—-]\s*(?:c\.\s*)?(\d{4})\)/.exec(head)
+  if (simple) return ok(Number(simple[1]), Number(simple[2]))
+  const paren = /\(([^()]{8,220})\)/.exec(head)
+  if (!paren) return none
+  const inner = paren[1]!
+  const bd = /\bborn\b[^—–]*?\b(1[5-9]\d{2})\b.*?\bdied\b[^—–]*?\b(1[5-9]\d{2}|20[0-2]\d)\b/i.exec(inner)
+  if (bd) return ok(Number(bd[1]), Number(bd[2]))
+  // 「날짜 – 날짜」 꼴: 대시 앞뒤 각각 마지막/첫 4자리 연도
+  const dash = /^(.*?)\s[–—-]\s(.*)$/.exec(inner)
+  if (!dash) return none
+  const left = [...dash[1]!.matchAll(/\b(1[5-9]\d{2})\b/g)].map((m) => Number(m[1]))
+  const right = /\b(1[5-9]\d{2}|20[0-2]\d)\b/.exec(dash[2]!)
+  if (!left.length || !right) return none
+  return ok(left[left.length - 1]!, Number(right[1]))
 }
 
 const NATIONALITY: Record<string, string> = {

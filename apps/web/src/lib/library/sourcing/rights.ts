@@ -112,6 +112,11 @@ function worst(a: RightsAxis, b: RightsAxis): RightsAxis {
 const toStatus = (ax: RightsAxis, licensed: boolean): TerritoryStatus =>
   ax === 'restricted' ? 'protected' : ax === 'unknown' ? 'unknown' : licensed ? 'licensed' : 'pd'
 
+/** 거절·보류 사유는 한국 기준(「한국:」)을 첫 줄로 — report 에서 「미국: 경계」보다 결정 사유가 먼저 읽히게(⑨-3). 순서 외 불변 */
+function krFirst(reasons: string[]): string[] {
+  return [...reasons.filter((r) => r.startsWith('한국')), ...reasons.filter((r) => !r.startsWith('한국'))]
+}
+
 export function rightsVerdict(input: RightsInput, rights: SourcingRights, now: Date): RightsVerdict {
   const reasons: string[] = []
   const cls = classifyLicense(input.license)
@@ -135,7 +140,7 @@ export function rightsVerdict(input: RightsInput, rights: SourcingRights, now: D
     attribution,
     licenseClass: cls,
     verdict,
-    reasons,
+    reasons: verdict !== 'pass' ? krFirst(reasons) : reasons,
     kr_status: toStatus(kr, licensed),
     us_status: toStatus(us, licensed),
     basis,
@@ -248,6 +253,11 @@ export function rightsVerdict(input: RightsInput, rights: SourcingRights, now: D
     if (ax === 'free') continue
     if (m === 'US' && rights.allowKrOnly && kr === 'free') {
       territory = 'kr_only'
+      continue
+    }
+    // 미국은 막혔지만 한국 판정이 아직 미상(사망연도 모름)이면 kr_only 가능성이 남는다 → reject 가 아니라 hold
+    if (m === 'US' && rights.allowKrOnly && kr === 'unknown') {
+      hold = true
       continue
     }
     if (ax === 'restricted') reject = true

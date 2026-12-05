@@ -1,0 +1,1969 @@
+{
+  "chunk": 24,
+  "resolved_at": "2026-12-05T01:54:17.175Z",
+  "groups": [
+    {
+      "author": "Chrétien, de Troyes, active 12th century",
+      "author_result": {
+        "name": "Chrétien, de Troyes, active 12th century",
+        "death_year": null,
+        "reason": "wikidata_no_hit+openlibrary_no_death_date",
+        "tried": [
+          "Chrétien, de Troyes, active 12th century"
+        ]
+      },
+      "books": [
+        {
+          "id": "cf423dfb-c2df-4a12-92b3-f239adb2a68e",
+          "title": "Four Arthurian Romances",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Clarence E. Mulford",
+      "author_result": {
+        "name": "Clarence E. Mulford",
+        "death_year": 1956,
+        "birth_year": 1883,
+        "method": "wikidata_p570",
+        "match": "writer:American writer (1883–1956)",
+        "qid": "Q1095400",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q1095400"
+        ],
+        "namesakes": 1
+      },
+      "books": [
+        {
+          "id": "11a7c864-dc24-485a-b2a4-b8502c2418db",
+          "title": "Hopalong Cassidy Takes Cards (Hopalong Cassidy #27)",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "8c8cd305-baca-447e-81db-46df40dc01da",
+          "title": "Hopalong Cassidy Serves a Writ (Hopalong Cassidy #28)",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Clarence Edgar Edwords",
+      "author_result": {
+        "name": "Clarence Edgar Edwords",
+        "death_year": null,
+        "reason": "wikidata_no_hit+openlibrary_no_death_date",
+        "tried": [
+          "Clarence Edgar Edwords",
+          "Clarence Edwords"
+        ]
+      },
+      "books": [
+        {
+          "id": "458f69ea-89e6-423b-ab1f-b373638a5912",
+          "title": "Bohemian San Francisco",
+          "status": "done",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Confucius",
+      "author_result": {
+        "name": "Confucius",
+        "death_year": -479,
+        "birth_year": -551,
+        "method": "wikidata_p570",
+        "match": "writer:5th-century BCE Chinese philosopher and politician",
+        "qid": "Q4604",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q4604"
+        ],
+        "namesakes": 1
+      },
+      "books": [
+        {
+          "id": "aa79e2d6-2390-4614-b146-283b12f87f60",
+          "title": "Sayings of Confucius",
+          "status": "done",
+          "need_author": true,
+          "translation_signals": [
+            "known_non_english_author"
+          ],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": "translator_unknown"
+        }
+      ]
+    },
+    {
+      "author": "Dashiell Hammett",
+      "author_result": {
+        "name": "Dashiell Hammett",
+        "death_year": 1961,
+        "birth_year": 1894,
+        "method": "wikidata_p570",
+        "match": "p800:The Maltese Falcon",
+        "qid": "Q186335",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q186335"
+        ],
+        "namesakes": 1
+      },
+      "books": [
+        {
+          "id": "1a52ca22-0f05-43fc-9e5d-5d1190929d59",
+          "title": "Red Harvest",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "2a584373-10b9-4625-8d43-fdccbdb5db3b",
+          "title": "The Thin Man",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "31d30042-6d47-4c52-a812-706cc86701af",
+          "title": "The Glass Key",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "46737abf-74a3-4905-809d-957ec8b41336",
+          "title": "The Adventures of Sam Spade and other stories",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "485b7e26-e6ca-4483-8dcc-7fd81bff31b4",
+          "title": "The Dain Curse",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "4cc54f06-5cbe-46a7-9a14-fdf4cce18218",
+          "title": "His Brother's Keeper",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "55ee0f03-f2c9-4a7e-ab48-fb257dae9dae",
+          "title": "They Can Only Hang You Once",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "6feb4808-6f21-4ccf-b876-7226c4d29a9a",
+          "title": "One Hour",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "87ac511e-db80-4c60-a110-f833231d3bfa",
+          "title": "Woman in the Dark",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "b94742ca-6092-4825-bbe3-12203375f978",
+          "title": "The Gatewood Caper",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "d1d48a6a-796b-4d1e-9484-e6b28510f24e",
+          "title": "The Maltese Falcon",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Diana Frederics",
+      "author_result": {
+        "name": "Diana Frederics",
+        "death_year": 1969,
+        "birth_year": 1907,
+        "method": "wikidata_p570",
+        "match": "writer:educator and columnist (1907–1969)",
+        "qid": "Q61046218",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q61046218"
+        ],
+        "namesakes": 1,
+        "queried_as": "Frances V. Rummell"
+      },
+      "books": [
+        {
+          "id": "cc25730d-38c1-4d11-a822-d15d36193c29",
+          "title": "Diana: A Strange Autobiography",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Diogenes Laërtius",
+      "author_result": {
+        "name": "Diogenes Laërtius",
+        "death_year": null,
+        "reason": "wikidata_no_p570+openlibrary_no_death_date",
+        "tried": [
+          "Diogenes Laërtius"
+        ]
+      },
+      "books": [
+        {
+          "id": "c5c98986-30ed-4d24-b81b-6ab6fdf0f51e",
+          "title": "The Lives and Opinions of Eminent Philosophers",
+          "status": "done",
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug"
+          ],
+          "translators": [
+            {
+              "slug": "c-d-yonge",
+              "role": "translator",
+              "name": "C. D. Yonge",
+              "death_year": 1891,
+              "birth_year": 1812,
+              "method": "wikidata_p570",
+              "match": "occupation:translator",
+              "qid": "Q4205941",
+              "evidence": [
+                "https://www.wikidata.org/wiki/Q4205941"
+              ],
+              "namesakes": 1
+            }
+          ],
+          "translator_death_year": 1891,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Douay-Rheims Version (DRV)",
+      "author_result": {
+        "name": "Douay-Rheims Version (DRV)",
+        "death_year": null,
+        "reason": "wikidata_no_hit+openlibrary_no_death_date",
+        "tried": [
+          "Douay-Rheims Version (DRV)",
+          "DRV",
+          "Douay-Rheims Version",
+          "Douay-Rheims Version DRV",
+          "Douay-Rheims DRV"
+        ]
+      },
+      "books": [
+        {
+          "id": "6b840c22-2883-45ce-8471-aa46e07de532",
+          "title": "Bible (DRV) Apocrypha/Deuterocanon: Judith",
+          "status": "done",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "b4166036-5a65-475f-a7f4-ec77526e96d5",
+          "title": "Bible (DRV) Apocrypha/Deuterocanon: Tobias",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "E. K. Brown",
+      "author_result": {
+        "name": "E. K. Brown",
+        "death_year": 1951,
+        "birth_year": 1905,
+        "method": "wikidata_p570",
+        "match": "writer:Canadian academic (1905–1951)",
+        "qid": "Q5321989",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q5321989"
+        ],
+        "namesakes": 1
+      },
+      "books": [
+        {
+          "id": "79bd7935-17ca-4b45-bb53-26fa6027fad2",
+          "title": "On Canadian Poetry",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "E. M. Forster",
+      "author_result": {
+        "name": "E. M. Forster",
+        "death_year": 1970,
+        "birth_year": 1879,
+        "method": "wikidata_p570",
+        "match": "writer:English novelist (1879-1970)",
+        "qid": "Q189119",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q189119"
+        ],
+        "namesakes": 1
+      },
+      "books": [
+        {
+          "id": "5d5be51d-25ba-4ba5-a49f-9f183648e874",
+          "title": "Marianne Thornton (1797-1887)—A Domestic Biography",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "bde01a26-3006-41b9-86b0-3795862203c7",
+          "title": "Abinger Harvest",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Earl Derr Biggers",
+      "author_result": {
+        "name": "Earl Derr Biggers",
+        "death_year": 1933,
+        "birth_year": 1884,
+        "method": "wikidata_p570",
+        "match": "writer:American novelist and playwright (1884–1933)",
+        "qid": "Q983421",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q983421"
+        ],
+        "namesakes": 1
+      },
+      "books": [
+        {
+          "id": "8889d984-74e1-49c0-887e-f534dc4a1395",
+          "title": "Earl Derr Biggers Tells Ten Stories",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Edison Marshall",
+      "author_result": {
+        "name": "Edison Marshall",
+        "death_year": 1967,
+        "birth_year": 1894,
+        "method": "wikidata_p570",
+        "match": "writer:American writer (1894-1967)",
+        "qid": "Q5338401",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q5338401"
+        ],
+        "namesakes": 1
+      },
+      "books": [
+        {
+          "id": "23a03bfc-bd87-43d2-9965-888796f2f44e",
+          "title": "Cortez and Marina",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "69c196f6-3fa8-470e-9919-3efe3804ee99",
+          "title": "The Land of Forgotten Men",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "6f2c00c3-940c-43ef-864d-b161a0b5bb34",
+          "title": "Gypsy Sixpence",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "82c6a2e1-e7a5-49b0-b4d8-7c97653cc4df",
+          "title": "Seward’s Folly",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "cfa1fa23-fa8b-4364-8722-2c2bcd470240",
+          "title": "Benjamin Blake",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "d6638e24-dffd-4614-8467-0318fb5854d2",
+          "title": "The White Brigand",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Edith Bishop Sherman",
+      "author_result": {
+        "name": "Edith Bishop Sherman",
+        "death_year": 1971,
+        "birth_year": 1890,
+        "method": "wikidata_p570",
+        "match": "writer:American novelist",
+        "qid": "Q123057631",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q123057631"
+        ],
+        "namesakes": 1
+      },
+      "books": [
+        {
+          "id": "4aacd4c1-e33c-4c3e-bc7e-4ba1ecaffc36",
+          "title": "Mistress Madcap Surrenders—A Rebel Heroine in the Revolution",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Edith Elise Cadogan Cowper",
+      "author_result": {
+        "name": "Edith Elise Cadogan Cowper",
+        "death_year": 1933,
+        "birth_year": 1859,
+        "method": "wikidata_p570",
+        "match": "writer:British novelist",
+        "qid": "Q58237011",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q58237011"
+        ],
+        "namesakes": 1
+      },
+      "books": [
+        {
+          "id": "2910f66e-2290-4ff6-a1b4-89c56160293e",
+          "title": "The Haunted Trail",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Edith Hamilton",
+      "author_result": {
+        "name": "Edith Hamilton",
+        "death_year": 1963,
+        "birth_year": 1867,
+        "method": "wikidata_p570",
+        "match": "writer:American teacher and writer (1867–1963)",
+        "qid": "Q77608",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q77608"
+        ],
+        "namesakes": 4
+      },
+      "books": [
+        {
+          "id": "39ffe740-0ba1-48fa-8ef9-3d0d069fa6c5",
+          "title": "The Roman Way",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Edward Harold Begbie",
+      "author_result": {
+        "name": "Edward Harold Begbie",
+        "death_year": 1929,
+        "birth_year": 1871,
+        "method": "wikidata_p570",
+        "match": "writer:British journalist and writer",
+        "qid": "Q5343322",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q5343322"
+        ],
+        "namesakes": 1
+      },
+      "books": [
+        {
+          "id": "d4d27d87-bfa5-4ec0-bdb2-c67014ece317",
+          "title": "The Lady Next Door",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Elinor Mary Brent-Dyer",
+      "author_result": {
+        "name": "Elinor Mary Brent-Dyer",
+        "death_year": 1969,
+        "birth_year": 1894,
+        "method": "wikidata_p570",
+        "match": "writer:English children's author",
+        "qid": "Q5361138",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q5361138"
+        ],
+        "namesakes": 1,
+        "queried_as": "Elinor Brent-Dyer"
+      },
+      "books": [
+        {
+          "id": "022b9d52-9638-4d12-ae81-b70ca7c2d07f",
+          "title": "Two Sams at the Chalet School (Chalet School #56)",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "036f4d6d-7c72-4c66-b722-6dc1067f2f71",
+          "title": "A Quintette in Queensland",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "10fda9f1-55f9-4442-be8e-115696082ea3",
+          "title": "Bess on Her Own in Canada",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "2c4b7427-f947-4124-b0ed-2f12b50e06b4",
+          "title": "Summer Term at the Chalet School (Chalet School #54)",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "30c66c18-c2e5-4609-9263-3adf944861d4",
+          "title": "The Coming-of-Age of the Chalet School (Chalet School #39)",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "42913bca-3a43-4673-838c-4ecf93f13d62",
+          "title": "The Feud in the Chalet School (Chalet School #48)",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "56d05415-a991-4a1f-a5b2-ff07d7b268ba",
+          "title": "Ruey Richardson—Chaletian (Chalet School #44)",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "6099c3a1-1ed6-4d9e-b7a3-d692f318c362",
+          "title": "Prefects of the Chalet School (Chalet School #58)",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "67b111ef-3401-47b7-97b6-74a40d0a62b3",
+          "title": "Adrienne and the Chalet School (Chalet School #53)",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "680d33e4-4b4e-4078-af6e-115111b3c0cf",
+          "title": "The Chalet School Reunion (Chalet School #50)",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "6c9331a7-230a-4b69-9c92-4a18d14f7e83",
+          "title": "Challenge for the Chalet School (Chalet School #55)",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "713d609d-bf22-419a-b7e6-933c4008333a",
+          "title": "A Leader in the Chalet School (Chalet School #45)",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "8982c0fd-74a9-4964-b208-e87d50c04df1",
+          "title": "The Chalet School and Richenda (Chalet School #40)",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "9cea34f8-2c31-4cb0-8279-37b2e41e8673",
+          "title": "The Chalet School Wins the Trick (Chalet School #46)",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "dc618206-943b-47c3-9e42-e7eb9c61d331",
+          "title": "Redheads at the Chalet School (Chalet School #52)",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "dcb18d73-1fa9-4d24-83f4-6691d84685ce",
+          "title": "A Future Chalet School Girl (Chalet School #47)",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "e3e81868-61ef-46eb-bcd3-7d332443cbdf",
+          "title": "The Maids of La Rochelle (La Rochelle #3)",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "ec2a48ce-6f4e-4a40-bf86-1f7d6da0c024",
+          "title": "Althea Joins the Chalet School (Chalet School #57)",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "f9975c3e-185a-459d-8ecf-a78ca6faaf57",
+          "title": "Jane and the Chalet School (Chalet School #51)",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Elisabeth Sanxay Holding",
+      "author_result": {
+        "name": "Elisabeth Sanxay Holding",
+        "death_year": 1955,
+        "birth_year": 1889,
+        "method": "wikidata_p570",
+        "match": "writer:American author",
+        "qid": "Q3051104",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q3051104"
+        ],
+        "namesakes": 1
+      },
+      "books": [
+        {
+          "id": "9bbf222a-32b8-4447-8d1a-053f4be247d2",
+          "title": "The Stories of Elisabeth Sanxay Holding in Munsey’s Mag. 1921-1928",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Ellery Queen",
+      "author_result": {
+        "name": "Ellery Queen",
+        "death_year": null,
+        "reason": "house_pseudonym"
+      },
+      "books": [
+        {
+          "id": "c0eb20c2-57c0-4fc6-87cb-74e2c0b2c1af",
+          "title": "The Roman Hat Mystery",
+          "status": "done",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Elsie J. Oxenham",
+      "author_result": {
+        "name": "Elsie J. Oxenham",
+        "death_year": 1960,
+        "birth_year": 1880,
+        "method": "wikidata_p570",
+        "match": "writer:English writer",
+        "qid": "Q15462715",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q15462715"
+        ],
+        "namesakes": 1
+      },
+      "books": [
+        {
+          "id": "04b5ea11-2e1c-4e34-8086-03bb28086c74",
+          "title": "The Conquest of Christina",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "087ae06f-09d8-4835-bf01-1d9e4c2d51e0",
+          "title": "The Junior Captain (Sussex Set #1)",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "42a7d3b6-2393-4ab8-b6c5-e66a55f31b2e",
+          "title": "A School Camp Fire (Woody Dean #4)",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "66dc8d65-81fe-438a-818b-85e3fe9221bd",
+          "title": "Peggy and the Brotherhood (Camp Keema #2)",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "7d7aaec8-498d-4d49-9107-12a403c31a62",
+          "title": "Rosamund’s Victory (Abbey #22)",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "8bf7b447-8abf-48af-8522-9e704e190bd2",
+          "title": "Biddy’s Secret: A Romance of the Abbey Girls (Abbey #21)",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "8c87c82a-3444-4628-9233-89660ae76f9b",
+          "title": "Expelled From School",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "8d3613f2-0368-4e16-b1fa-2c63ca4f4edb",
+          "title": "The School of Ups and Downs: The Story of a Summer Camp (Woody Dean #1)",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Epictetus",
+      "author_result": {
+        "name": "Epictetus",
+        "death_year": null,
+        "reason": "conflicting_p570",
+        "candidates": [
+          "Q183144:138/125"
+        ],
+        "tried": [
+          "Epictetus"
+        ]
+      },
+      "books": [
+        {
+          "id": "1979b155-95a2-4f55-a51b-d1ea517dfc2f",
+          "title": "Enchiridion of Epictetus",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "9a5e9ae2-7b3c-4739-81f2-43d6d50a8d97",
+          "title": "Discourses",
+          "status": "done",
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug"
+          ],
+          "translators": [
+            {
+              "slug": "george-long",
+              "role": "translator",
+              "name": "George Long",
+              "death_year": 1879,
+              "birth_year": 1800,
+              "method": "wikidata_p570",
+              "match": "occupation:translator",
+              "qid": "Q1507776",
+              "evidence": [
+                "https://www.wikidata.org/wiki/Q1507776"
+              ],
+              "namesakes": 8
+            }
+          ],
+          "translator_death_year": 1879,
+          "translator_reason": null
+        },
+        {
+          "id": "be57af14-f17f-4387-9129-90bf7f73d6bb",
+          "title": "Short Works",
+          "status": "done",
+          "need_author": true,
+          "translation_signals": [
+            "standard_ebooks_contributor_slug"
+          ],
+          "translators": [
+            {
+              "slug": "george-long",
+              "role": "translator",
+              "name": "George Long",
+              "death_year": 1879,
+              "birth_year": 1800,
+              "method": "wikidata_p570",
+              "match": "occupation:translator",
+              "qid": "Q1507776",
+              "evidence": [
+                "https://www.wikidata.org/wiki/Q1507776"
+              ],
+              "namesakes": 8
+            }
+          ],
+          "translator_death_year": 1879,
+          "translator_reason": null
+        },
+        {
+          "id": "db3b7178-3411-4058-a06a-9a4213aadf68",
+          "title": "Golden Sayings of Epictetus",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Ernest Haycox",
+      "author_result": {
+        "name": "Ernest Haycox",
+        "death_year": 1950,
+        "birth_year": 1899,
+        "method": "wikidata_p570",
+        "match": "writer:Novelist, short story writer (1899-1950)",
+        "qid": "Q764591",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q764591"
+        ],
+        "namesakes": 1
+      },
+      "books": [
+        {
+          "id": "5d8f507c-ae55-4d9c-989a-ae1b18c18c4f",
+          "title": "Bugles in the Afternoon",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "75ce769a-a7fb-4bfb-9b79-abe53e6d11eb",
+          "title": "Long Storm",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "a361d825-9fe0-4ad2-9874-3b207cee31fc",
+          "title": "The Feudists",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "c9bca689-bbb6-43e9-a5ae-7f4b8f818e8d",
+          "title": "A Rider of the High Mesa",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "d4b650aa-ffe0-4d63-9a82-4e3f87ac824d",
+          "title": "Chaffee of Roaring Horse",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Ernest Lawton Thurston",
+      "author_result": {
+        "name": "Ernest Lawton Thurston",
+        "death_year": 1933,
+        "birth_year": 1879,
+        "method": "wikidata_p570",
+        "match": "writer:Irish writer (1879-1933)",
+        "qid": "Q5322172",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q5322172"
+        ],
+        "namesakes": 1,
+        "queried_as": "Ernest Thurston"
+      },
+      "books": [
+        {
+          "id": "b172dc68-1c3b-438e-b55b-2ad1e334396b",
+          "title": "The Young Boss of Camp Eighteen",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Ethel Voynich",
+      "author_result": {
+        "name": "Ethel Voynich",
+        "death_year": null,
+        "reason": "wikidata_no_human_match+openlibrary_no_death_date",
+        "tried": [
+          "Ethel Voynich"
+        ]
+      },
+      "books": [
+        {
+          "id": "26ea80a4-7df0-47e1-ac30-6800faa32e83",
+          "title": "The Gadfly",
+          "status": "done",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Eustace Mandeville W. Tillyard",
+      "author_result": {
+        "name": "Eustace Mandeville W. Tillyard",
+        "death_year": null,
+        "reason": "wikidata_no_hit+openlibrary_no_death_date",
+        "tried": [
+          "Eustace Mandeville W. Tillyard",
+          "Tillyard, Eustace Mandeville W.",
+          "Tillyard, W."
+        ]
+      },
+      "books": [
+        {
+          "id": "a0ec53b2-2ca3-430d-ba7b-5c7c2bc84fa4",
+          "title": "The Personal Heresy",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "F. Scott (Francis Scott Key) Fitzgerald",
+      "author_result": {
+        "name": "F. Scott (Francis Scott Key) Fitzgerald",
+        "death_year": 1940,
+        "birth_year": 1896,
+        "method": "wikidata_p570",
+        "match": "p800:The Great Gatsby",
+        "qid": "Q93354",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q93354"
+        ],
+        "namesakes": 1,
+        "queried_as": "Francis Scott Key Fitzgerald"
+      },
+      "books": [
+        {
+          "id": "442e2f3f-550e-430f-ae2f-3a8e2d71a969",
+          "title": "This Side of Paradise",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "5ddfd4e9-778e-4f78-8192-3ffdb6a544fb",
+          "title": "All the Sad Young Men",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "8d96de3b-160b-45c9-9f34-833c5aac97f8",
+          "title": "Echoes of the Jazz Age, from Scribner's Magazine, November 1931, Volume XC, Number 5",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "ac8923a3-86b3-4dfe-a313-15b6b50acb32",
+          "title": "The Great Gatsby",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "ffdd69fb-4ec3-49b8-98a7-23d79c656c72",
+          "title": "Tender is the Night",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Flora Klickmann",
+      "author_result": {
+        "name": "Flora Klickmann",
+        "death_year": 1958,
+        "birth_year": 1867,
+        "method": "wikidata_p570",
+        "match": "writer:British writer, editor",
+        "qid": "Q5460317",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q5460317"
+        ],
+        "namesakes": 1
+      },
+      "books": [
+        {
+          "id": "f451fa59-5727-42b1-8617-219ad46fd4ef",
+          "title": "Delicate Fuss",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Francis Charles Claypon Yeats-Brown",
+      "author_result": {
+        "name": "Francis Charles Claypon Yeats-Brown",
+        "death_year": 1944,
+        "birth_year": 1886,
+        "method": "wikidata_p570",
+        "match": "writer:British army officer and author",
+        "qid": "Q3081745",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q3081745"
+        ],
+        "namesakes": 1,
+        "queried_as": "Francis Yeats-Brown"
+      },
+      "books": [
+        {
+          "id": "3b73cd4d-51c6-495e-9911-069eaba22fd6",
+          "title": "Lancer at Large",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "4abbc8c0-ef0d-443b-a229-4f4b24e88686",
+          "title": "Indian Pageant",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "97850d44-3778-42a1-967c-ddb42468e8d0",
+          "title": "Golden Horn",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Frank Kane",
+      "author_result": {
+        "name": "Frank Kane",
+        "death_year": 1968,
+        "birth_year": 1912,
+        "method": "wikidata_p570",
+        "match": "writer:American writer and screenwriter (1912-1968)",
+        "qid": "Q1443532",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q1443532"
+        ],
+        "namesakes": 5
+      },
+      "books": [
+        {
+          "id": "a5d08bfa-1ee3-4e4f-a91d-a0d4fa257525",
+          "title": "Juke Box King",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Franklin Lawrence Babcock",
+      "author_result": {
+        "name": "Franklin Lawrence Babcock",
+        "death_year": null,
+        "reason": "wikidata_no_hit+openlibrary_no_death_date",
+        "tried": [
+          "Franklin Lawrence Babcock",
+          "Franklin Babcock",
+          "Babcock, Franklin Lawrence",
+          "Babcock, Lawrence"
+        ]
+      },
+      "books": [
+        {
+          "id": "dd87f968-2f02-416a-b2d1-0adf25692975",
+          "title": "Spanning the Atlantic",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Franklin W. Dixon",
+      "author_result": {
+        "name": "Franklin W. Dixon",
+        "death_year": null,
+        "reason": "house_pseudonym"
+      },
+      "books": [
+        {
+          "id": "079bb66c-9fa7-4ca3-8d2c-db3be67a09f5",
+          "title": "The Crisscross Shadow (Hardy Boys #32)",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "137d9224-3b07-49c4-8db8-549ea921439a",
+          "title": "The Mystery of Cabin Island",
+          "status": "done",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "178ddfd4-09c6-40c3-8d80-fb32548bcd6d",
+          "title": "Hunting for Hidden Gold",
+          "status": "done",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "17fd5928-c36a-4fd4-a446-501e0606c039",
+          "title": "The Short-Wave Mystery (Hardy Boys #24)",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "2c793be9-c6e0-4519-8693-bc0360998e5e",
+          "title": "The Tower Treasure",
+          "status": "done",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "34baadd9-bf7a-4bcc-b527-0f8965015572",
+          "title": "The Sinister Sign Post (Hardy Boys #15)",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "39e226d0-b943-4d1b-8505-1403f48da866",
+          "title": "The Yellow Feather Mystery (Hardy Boys #33)",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "4c429dd3-037d-4e6f-ba98-0b67cb4c2365",
+          "title": "The Secret of the Lost Tunnel (Hardy Boys #29)",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "6fe5725a-9a22-4d82-91f7-7245e4d502da",
+          "title": "The Clue in the Embers (Hardy Boys #35)",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "7b941203-23eb-49c7-b5d8-47e71d19f34a",
+          "title": "The Sign of the Crooked Arrow (Hardy Boys #28)",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "7dec7fa2-0e16-47dc-8772-7eb60e9ef59e",
+          "title": "The Secret Panel (Hardy Boys #25)",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "85999f22-dd3b-48f3-9283-336ce045555a",
+          "title": "The Shore Road Mystery",
+          "status": "done",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "85ff9eb8-f4fb-4ed1-82a5-2f7733dbb6a2",
+          "title": "The House on the Cliff",
+          "status": "done",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "a11e7812-a8df-421b-bded-d5b439f1ad86",
+          "title": "The Great Airport Mystery",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "a6bff35e-7457-4799-901e-bef84faa1880",
+          "title": "The Hooded Hawk Mystery (Hardy Boys #34)",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "b7103a62-7df1-483f-9de1-7f48226e5a06",
+          "title": "The Mystery of the Flying Express (Hardy Boys #20)",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "d326dadd-6889-46b1-9242-4926a481610f",
+          "title": "The Flickering Torch Mystery (Hardy Boys #22)",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "de17e6ac-c08c-41fe-89da-abee32351758",
+          "title": "The Secret of the Old Mill",
+          "status": "done",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "e09df685-0716-436b-af84-9d5303738152",
+          "title": "The Ghost at Skeleton Rock (Hardy Boys #37)",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "e24429d2-6cba-49ba-ac91-c54d02d844c1",
+          "title": "The Missing Chums",
+          "status": "done",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "e7bfd96c-8a72-4b5c-9646-17806ba4bd28",
+          "title": "The Secret of the Caves",
+          "status": "done",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Franz Hessel",
+      "author_result": {
+        "name": "Franz Hessel",
+        "death_year": 1941,
+        "birth_year": 1880,
+        "method": "wikidata_p570",
+        "match": "writer:German writer and translator (1880-1941)",
+        "qid": "Q67522",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q67522"
+        ],
+        "namesakes": 3
+      },
+      "books": [
+        {
+          "id": "28fee518-c856-49f7-bf69-59505b9e7601",
+          "title": "Von den Irrtümern der Liebenden. Eine Nachtwache",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "c9f06a6b-4e01-4435-932f-ff2d9293d341",
+          "title": "Laura Wunderl: Münchner Novellen",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Frederick Niven",
+      "author_result": {
+        "name": "Frederick Niven",
+        "death_year": 1944,
+        "birth_year": 1878,
+        "method": "wikidata_p570",
+        "match": "writer:Scottish journalist and novelist",
+        "qid": "Q18911829",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q18911829"
+        ],
+        "namesakes": 1
+      },
+      "books": [
+        {
+          "id": "4f32eb25-d1da-4536-b343-6838bba3401a",
+          "title": "A Lover of the Land and Other Poems",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "680bd923-7190-4f54-b54e-8032ff9f7332",
+          "title": "Ellen Adair",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Frederick Sadleir Brereton",
+      "author_result": {
+        "name": "Frederick Sadleir Brereton",
+        "death_year": 1957,
+        "birth_year": 1872,
+        "method": "wikidata_p570",
+        "match": "writer:British writer, soldier (1872-1957)",
+        "qid": "Q5498690",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q5498690"
+        ],
+        "namesakes": 1
+      },
+      "books": [
+        {
+          "id": "0d47262b-2cf4-44bf-8803-1215ca94d9cc",
+          "title": "With Allenby in Palestine",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "92e0dd7a-e3f2-4cc6-9956-a6ae74b5184e",
+          "title": "A Sturdy Young Canadian",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "b7663904-ef51-4c9b-b24c-a172c6bab21f",
+          "title": "With Roberts to Candahar",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Frederick Schiller Faust",
+      "author_result": {
+        "name": "Frederick Schiller Faust",
+        "death_year": 1944,
+        "birth_year": 1892,
+        "method": "wikidata_p570",
+        "match": "writer:American novelist and short story writer (1892–1944)",
+        "qid": "Q1378188",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q1378188"
+        ],
+        "namesakes": 1
+      },
+      "books": [
+        {
+          "id": "9c6f1b09-2b48-4031-86cc-a8a8b48da47c",
+          "title": "The Fighting Four",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Freeman Wills Crofts",
+      "author_result": {
+        "name": "Freeman Wills Crofts",
+        "death_year": 1957,
+        "birth_year": 1879,
+        "method": "wikidata_p570",
+        "match": "writer:Irish mystery author (1879–1957)",
+        "qid": "Q645074",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q645074"
+        ],
+        "namesakes": 5
+      },
+      "books": [
+        {
+          "id": "350bb555-149e-42b0-9717-af3ab608398b",
+          "title": "Inspector French and the Crime at Guildford (Inspector French #13)",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "George Allen Upward",
+      "author_result": {
+        "name": "George Allen Upward",
+        "death_year": 1926,
+        "birth_year": 1863,
+        "method": "wikidata_p570",
+        "match": "writer:British poet, lawyer, politician and teacher",
+        "qid": "Q4731928",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q4731928"
+        ],
+        "namesakes": 1
+      },
+      "books": [
+        {
+          "id": "5041af61-af86-4397-b485-62fae063f40f",
+          "title": "The Venetian Key",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "George MacDonald",
+      "author_result": {
+        "name": "George MacDonald",
+        "death_year": null,
+        "reason": "ambiguous_namesake",
+        "candidates": [
+          "Q368519:1905",
+          "Q18671315:1967",
+          "Q15994747:1940"
+        ],
+        "tried": [
+          "George MacDonald"
+        ]
+      },
+      "books": [
+        {
+          "id": "3b202d21-7b0a-4d85-99d3-f2e38925c731",
+          "title": "If I Had a Father",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "6417d73a-db7e-412f-b69f-aca9a67d385f",
+          "title": "Within and Without",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "Geronimo",
+      "author_result": {
+        "name": "Geronimo",
+        "death_year": null,
+        "reason": "wikidata_no_p570+openlibrary_no_death_date",
+        "tried": [
+          "Geronimo"
+        ]
+      },
+      "books": [
+        {
+          "id": "018e399c-9f3a-4836-952b-0adbe55eea35",
+          "title": "Geronimo’s Story of His Life",
+          "status": "done",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    },
+    {
+      "author": "H. G. (Herbert George) Wells",
+      "author_result": {
+        "name": "H. G. (Herbert George) Wells",
+        "death_year": 1946,
+        "birth_year": 1866,
+        "method": "wikidata_p570",
+        "match": "writer:English writer (1866–1946)",
+        "qid": "Q42511",
+        "evidence": [
+          "https://www.wikidata.org/wiki/Q42511"
+        ],
+        "namesakes": 1,
+        "queried_as": "Herbert George Wells"
+      },
+      "books": [
+        {
+          "id": "13896865-e9c2-4cf0-8473-1a553e333586",
+          "title": "Tales of Life and Adventure",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "56b6b1cc-45ad-40a5-9687-23078677a3ec",
+          "title": "Experiment in Autobiography; Discoveries and Conclusions of a Very Ordinary Brain (Since 1866)",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "7cfd3385-2804-4aef-9cb8-b48e59ce32d9",
+          "title": "Mr. Blettsworthy on Rampole Island",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "97c10b34-3693-42b0-95f7-cdcf813786be",
+          "title": "The King Who was a King. The Book of a Film",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "dd5567d3-b657-4ffc-a83d-26fd7f99dd06",
+          "title": "Select Conversations with an Uncle",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        },
+        {
+          "id": "f5d33645-836f-4224-8b50-6d0b66dec4c2",
+          "title": "Meanwhile: The Picture of a Lady",
+          "status": "pending",
+          "need_author": true,
+          "translation_signals": [],
+          "translators": [],
+          "translator_death_year": null,
+          "translator_reason": null
+        }
+      ]
+    }
+  ]
+}
