@@ -2,7 +2,7 @@
 'use client'
 // 지나온 길 — 길 탭 머리의 회차 단추(가장 옛 회차 … 지금). 누르면 그 회차까지의 길을 같은 길 그림으로 넘겨 본다.
 // 과거의 길은 서버가 지금과 같은 계산을 그 응답지의 시각으로 다시 부른 결과(GET ?asOf=)를 그대로 그린다 — 화면에서 계산하지 않는다.
-// 회차는 지금 판정에 든 응답지(sheets)만 — 그 밖의 회차는 이 화면이 시각을 모른다(결과 문서 「정한 것」).
+// 회차 = 판정 창 밖의 옛 응답지(서버가 읽기 전용으로 준 본 시각 · past-rounds.ts) + 지금 판정에 든 응답지(sheets) — 부르는 쪽이 이어 붙여 넘긴다.
 import { useCallback, useState } from 'react'
 import type { GoalReachView } from '@/lib/csat/map/v5/compose'
 import type { EvidenceSheet } from '@/lib/csat/map/v5/goal-evidence'

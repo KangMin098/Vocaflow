@@ -20,6 +20,7 @@ import { GoalEngineOff } from '@/components/csat/nav/GoalEngineOff'
 import { navV3On } from '@/lib/csat/nav-v3'
 import { loadInsertTraining } from '@/lib/csat/map/v5/reading-training-server'
 import { evidenceSheetsOf } from '@/lib/csat/map/v5/goal-evidence'
+import { pastRoundTimesOf } from '@/lib/csat/map/v5/past-rounds'
 import { createAdminClient } from '@/lib/supabase/admin'
 import type { SupabaseClient } from '@supabase/supabase-js'
 
@@ -66,7 +67,7 @@ export default async function GoalReachPage() {
         <Link href="/csat" className="inline-flex min-h-[44px] items-center font-semibold text-[var(--t1)] underline underline-offset-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)]">기출 홈</Link>에 그대로 있어요.
       </p></>}
 
-      <GoalReachScreen evidenceSheets={screenV2?evidenceSheetsOf(data.records,view):undefined} trainingUnavailable={trainingUnavailable} training={training} screenV2={screenV2} initial={view} goal={data.goal} sessions={data.sessions} scoreRecords={data.scoreRecords} exams={exams} hasPlan={data.plan !== null} checks={checks} basicsImpact={basicsImpactOf(data, now)} basis={data.basis} held={data.held} bank={bank} kice3Only={kice3Only()} />
+      <GoalReachScreen evidenceSheets={screenV2?evidenceSheetsOf(data.records,view):undefined} pastRounds={screenV2?pastRoundTimesOf(data.records,view):undefined}trainingUnavailable={trainingUnavailable} training={training} screenV2={screenV2} initial={view} goal={data.goal} sessions={data.sessions} scoreRecords={data.scoreRecords} exams={exams} hasPlan={data.plan !== null} checks={checks} basicsImpact={basicsImpactOf(data, now)} basis={data.basis} held={data.held} bank={bank} kice3Only={kice3Only()} />
       {/* 새 화면은 지도가 하나라고 말한다(D14) — 두 지도 안내 줄은 옛 화면에만 */}
     </CsatNavFrame>)
   } catch (e) {
