@@ -1,12 +1,18 @@
 // apps/web/scripts/csat-lecture/tts-sample.mts
 //
-// **강의 조각 하나를 Google Cloud Text-to-Speech 로 뽑아 소리로 확인한다(지시문 4 §4-6).**
-// 규격 v2.1 표기를 SSML 로 옮긴다: 한국어 안의 ` // ` → <break time="500ms"/> · 큐 사이 p → <break> ·
-// 영어 조각 → <lang xml:lang="en-US"> · 한 방(punch) 문장 → <emphasis level="strong">.
-// 키는 실행 환경(.env.local 을 앱과 같은 방식으로 읽음)의 GOOGLE_TTS_API_KEY, 없으면 GOOGLE_API_KEY. 키 값은 출력하지 않는다.
+// **강의 조각 하나를 Gemini-TTS(Cloud Text-to-Speech)로 뽑아 소리로 확인한다(지시문 5 §2).**
+// SSML 대신 **지시문(prompt) + 본문(text)** 두 칸을 만든다. 지시문은 SPEC_V2 §5-6 의 초안 그대로다.
+// 대본 표시 → 본문 표기 변환은 `--markup` 으로 고른다(어떤 대괄호 표기가 한국어에서 먹는지 비교용):
+//   plain   — 표기 없음. `//` 는 「…」 말줄임으로, 속말 「」 · 후렴은 지시문만 믿는다
+//   pause   — `//` → [short pause] · 큐 사이 → [medium pause] · 후렴 앞 [medium pause]
+//   style   — pause + 속말 앞 [mimicking a student, higher pitch] · 후렴 앞 [crisp, forceful]
+//   punct   — 구두점만. `//` → 「, 」 + 줄바꿈 · 속말은 큰따옴표 · 후렴 끝 「!」
+// 인증: GOOGLE_TTS_API_KEY(또는 GOOGLE_API_KEY) API 키, 없으면 GOOGLE_CLOUD_ACCESS_TOKEN + GOOGLE_CLOUD_PROJECT.
+// 실행 환경의 .env.local 을 앱과 같은 방식으로 읽는다. 키 · 토큰 값은 출력하지 않는다.
 //
-//   npx tsx scripts/csat-lecture/tts-sample.mts --bundle purpose-01 --item 2026#18 --kind transform --out ../../docs/csat-lecture/tts-sample
-//   [--voice ko-KR-Chirp3-HD-Charon] [--dry]   (--dry = SSML 만 쓰고 부르지 않는다)
+//   npx tsx scripts/csat-lecture/tts-sample.mts --bundle purpose-01 --item 2026#18 --kind lure --choice 3
+//     [--markup plain|pause|style|punct|all] [--voice Kore|all] [--model gemini-2.5-pro-tts] [--dry]
+//   (--dry = 지시문 · 본문만 쓰고 부르지 않는다)
 
 import fs from 'node:fs'
 import path from 'node:path'
@@ -28,37 +34,72 @@ function loadEnvLocal() {
   }
 }
 
-type Short = { r: string; t: string; p?: number; s: (string | { en: string } | { to: string })[] }
-type Frag = { cues: Short[]; punch?: string }
+/** SPEC_V2 §5-6 지시문 초안 — 특정 인물 흉내 지시는 넣지 않는다 */
+export const LECTURE_PROMPT = [
+  'Read this as a high-energy Korean exam-prep lecturer speaking directly to one high-school student: fast, warm, confident, never mocking.',
+  'Text inside 「 」 (or marked as inner voice) is the student\'s own inner thought: raise the tone and lightly play it back as if imitating the student, then return to the lecturer voice.',
+  'After every question, leave a half-beat pause before answering it.',
+  'The refrain line must be spoken crisply and deliberately, word by word, with force.',
+  'English words and phrases are read in clear American English pronunciation.',
+].join(' ')
 
-const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+/** 바꿔 가며 비교할 목소리 — 여성 둘 · 남성 둘(Gemini-TTS 공용 목소리) */
+export const VOICES = { female: ['Kore', 'Aoede'], male: ['Charon', 'Fenrir'] } as const
+export const MARKUPS = ['plain', 'pause', 'style', 'punct'] as const
+export type Markup = (typeof MARKUPS)[number]
+
+type Short = { r: string; t: string; p?: number; s: (string | { en: string } | { to: string })[] }
+type Frag = { cues: Short[] }
+
 const flat = (s: string) => s.replace(/\s+/g, '')
 
-export function fragmentSsml(f: Frag): string {
-  const parts: string[] = []
-  f.cues.forEach((c, ci) => {
+/** 대본 조각 → 본문 표기. 후렴(refrain)이 든 문장은 따로 표시한다 */
+export function fragmentText(f: Frag, markup: Markup, refrain?: string): string {
+  const cuePieces: string[] = []
+  for (const c of f.cues) {
+    const parts: string[] = []
     for (const x of c.s) {
       if (typeof x !== 'string') {
-        if (!('en' in x)) continue // 큐 안 시점 표시(v2.2) — 소리 없음
-        parts.push(`<lang xml:lang="en-US">${esc(x.en)}</lang>`)
-        continue
+        if ('en' in x) parts.push(x.en)
+        continue // { to } = 화면 시점 표시 — 소리 없음
       }
       x.split('//').forEach((piece, i) => {
-        if (i > 0) parts.push('<break time="500ms"/>')
         const t = piece.trim()
+        if (i > 0) parts.push(markup === 'plain' ? '…' : markup === 'punct' ? ',\n' : '[short pause]')
         if (!t) return
-        // 한 방이 든 문장만 세게
-        if (f.punch && flat(t).includes(flat(f.punch))) {
-          const at = t.indexOf(f.punch)
-          parts.push(at >= 0 ? `${esc(t.slice(0, at))}<emphasis level="strong">${esc(f.punch)}</emphasis>${esc(t.slice(at + f.punch.length))}` : `<emphasis level="strong">${esc(t)}</emphasis>`)
-        } else parts.push(esc(t))
+        parts.push(markRefrain(markInner(t, markup), markup, refrain))
       })
     }
-    if (ci < f.cues.length - 1) parts.push(`<break time="${c.p ?? 500}ms"/>`)
-  })
-  // 속말 인용 「…」 = 어조 전환(4B §6) — 조금 높고 빠르게
-  const body = parts.join(' ').replace(/「([^」]*)」/g, '<prosody pitch="+2st" rate="110%">$1</prosody>')
-  return `<speak>${body}</speak>`
+    cuePieces.push(parts.join(' ').replace(/ ,\n/g, ',\n').replace(/\s+…\s+/g, '… '))
+  }
+  return cuePieces.join(markup === 'pause' || markup === 'style' ? '\n[medium pause]\n' : '\n\n')
+}
+
+function markInner(t: string, m: Markup): string {
+  if (m === 'style') return t.replace(/「([^」]*)」/g, '[mimicking a student, higher pitch] 「$1」 [normal voice]')
+  if (m === 'punct') return t.replace(/「([^」]*)」/g, '"$1"')
+  return t
+}
+
+function markRefrain(t: string, m: Markup, refrain?: string): string {
+  if (!refrain || !flat(t).includes(flat(refrain))) return t
+  if (m === 'pause') return `[medium pause] ${t}`
+  if (m === 'style') return `[medium pause] [crisp, forceful] ${t}`
+  if (m === 'punct') return t.replace(/[.。]?\s*$/, '!')
+  return t
+}
+
+async function authHeaders(): Promise<{ url: string; headers: Record<string, string>; via: string } | null> {
+  const endpoint = 'https://texttospeech.googleapis.com/v1/text:synthesize'
+  const keyName = process.env.GOOGLE_TTS_API_KEY ? 'GOOGLE_TTS_API_KEY' : process.env.GOOGLE_API_KEY ? 'GOOGLE_API_KEY' : null
+  if (keyName) return { url: `${endpoint}?key=${encodeURIComponent(process.env[keyName]!)}`, headers: {}, via: keyName }
+  if (process.env.GOOGLE_CLOUD_ACCESS_TOKEN && process.env.GOOGLE_CLOUD_PROJECT)
+    return {
+      url: endpoint,
+      headers: { Authorization: `Bearer ${process.env.GOOGLE_CLOUD_ACCESS_TOKEN}`, 'x-goog-user-project': process.env.GOOGLE_CLOUD_PROJECT },
+      via: 'GOOGLE_CLOUD_ACCESS_TOKEN',
+    }
+  return null
 }
 
 async function main() {
@@ -66,42 +107,60 @@ async function main() {
   const item = arg('item', '2026#18')
   const kind = arg('kind', 'lure') as 'open' | 'transform' | 'lure'
   const out = path.resolve(arg('out', '../../docs/csat-lecture/tts-sample'))
-  const voice = arg('voice', 'ko-KR-Chirp3-HD-Charon')
+  const model = arg('model', 'gemini-2.5-pro-tts')
   const choice = arg('choice', '3')
   const size = arg('size', 'long') as 'long' | 'short'
-  const lec = JSON.parse(fs.readFileSync(path.resolve(`src/lib/csat/bundles/${bundle}.lecture.json`), 'utf8')) as { spec: string; items: Record<string, { open?: Frag; transform?: Frag; lures?: Record<string, { long?: Frag; short?: Frag }> }> }
+  const markupArg = arg('markup', 'all')
+  const voiceArg = arg('voice', 'Kore')
+  const markups: Markup[] = markupArg === 'all' ? [...MARKUPS] : [markupArg as Markup]
+  const voices: string[] = voiceArg === 'all' ? [...VOICES.female, ...VOICES.male] : [voiceArg]
+
+  const lec = JSON.parse(fs.readFileSync(path.resolve(`src/lib/csat/bundles/${bundle}.lecture.json`), 'utf8')) as {
+    spec: string
+    refrain?: string
+    items: Record<string, { open?: Frag; transform?: Frag; lures?: Record<string, { long?: Frag; short?: Frag }> }>
+  }
   const it = lec.items[item]
   const frag = kind === 'lure' ? it?.lures?.[choice]?.[size] : it?.[kind]
   if (!frag) throw new Error(`조각 없음: ${bundle} ${item} ${kind}`)
-  const ssml = fragmentSsml(frag)
   const base = `${bundle}.${item.replace('#', '-')}.${kind === 'lure' ? `lure${choice}-${size}` : kind}`
   fs.mkdirSync(out, { recursive: true })
-  fs.writeFileSync(path.join(out, `${base}.ssml.xml`), ssml + '\n')
-  const config = { voice: { languageCode: 'ko-KR', name: voice }, audioConfig: { audioEncoding: 'MP3', speakingRate: 1.08, pitch: 0 } }
+  fs.writeFileSync(path.join(out, `${base}.prompt.txt`), LECTURE_PROMPT + '\n')
+  for (const m of markups) fs.writeFileSync(path.join(out, `${base}.${m}.txt`), fragmentText(frag, m, lec.refrain) + '\n')
   if (has('dry')) {
-    console.log('SSML 만 썼다:', path.join(out, `${base}.ssml.xml`))
+    console.log(`지시문 · 본문만 썼다(${markups.join(', ')}):`, out)
     return
   }
   loadEnvLocal()
-  const keyName = process.env.GOOGLE_TTS_API_KEY ? 'GOOGLE_TTS_API_KEY' : process.env.GOOGLE_API_KEY ? 'GOOGLE_API_KEY' : null
-  if (!keyName) {
-    console.log('키 없음 — GOOGLE_TTS_API_KEY 가 필요하다')
+  const auth = await authHeaders()
+  if (!auth) {
+    console.log('인증 없음 — GOOGLE_TTS_API_KEY, 또는 GOOGLE_CLOUD_ACCESS_TOKEN + GOOGLE_CLOUD_PROJECT 가 필요하다')
     process.exit(2)
   }
-  const res = await fetch(`https://texttospeech.googleapis.com/v1/text:synthesize?key=${encodeURIComponent(process.env[keyName]!)}`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ input: { ssml }, ...config }),
-  })
-  const body = (await res.json()) as { audioContent?: string; error?: { code: number; status: string; message: string } }
-  if (!res.ok || !body.audioContent) {
-    // 메시지에 키가 섞일 수 있어 상태 · 코드만 낸다
-    console.log(`실패 ${res.status} ${body.error?.status ?? ''} (키 이름 ${keyName})`)
-    process.exit(3)
-  }
-  fs.writeFileSync(path.join(out, `${base}.${voice}.mp3`), Buffer.from(body.audioContent, 'base64'))
-  fs.writeFileSync(path.join(out, `${base}.${voice}.settings.json`), JSON.stringify({ api: 'texttospeech.googleapis.com/v1/text:synthesize', input: 'ssml', ssml: `${base}.ssml.xml`, ...config, spec: lec.spec, keyName }, null, 2) + '\n')
-  console.log('썼다:', path.join(out, `${base}.${voice}.mp3`))
+  for (const m of markups)
+    for (const v of voices) {
+      const text = fragmentText(frag, m, lec.refrain)
+      const config = { voice: { languageCode: 'ko-KR', name: v, modelName: model }, audioConfig: { audioEncoding: 'MP3' } }
+      const res = await fetch(auth.url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', ...auth.headers },
+        body: JSON.stringify({ input: { prompt: LECTURE_PROMPT, text }, ...config }),
+      })
+      const body = (await res.json()) as { audioContent?: string; error?: { code: number; status: string } }
+      if (!res.ok || !body.audioContent) {
+        // 메시지에 키가 섞일 수 있어 상태 · 코드만 낸다
+        console.log(`실패 ${m}/${v} ${res.status} ${body.error?.status ?? ''} (인증 ${auth.via})`)
+        process.exitCode = 3
+        continue
+      }
+      const name = `${base}.${m}.${v}`
+      fs.writeFileSync(path.join(out, `${name}.mp3`), Buffer.from(body.audioContent, 'base64'))
+      fs.writeFileSync(
+        path.join(out, `${name}.settings.json`),
+        JSON.stringify({ api: 'texttospeech.googleapis.com/v1/text:synthesize', model, markup: m, prompt: `${base}.prompt.txt`, text: `${base}.${m}.txt`, ...config, spec: lec.spec, auth: auth.via }, null, 2) + '\n',
+      )
+      console.log('썼다:', path.join(out, `${name}.mp3`))
+    }
 }
 
 void main()

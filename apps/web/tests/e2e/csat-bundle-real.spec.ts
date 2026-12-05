@@ -1,7 +1,7 @@
 // apps/web/tests/e2e/csat-bundle-real.spec.ts
 //
 // 기출 묶음 실서버 완주 — page.route 모의 없음. 채점 · 공개 · 강의 조각 · 대조 장 모두 실제 API 가 한다.
-// 묶음 셋(purpose-01 · blank-01 · insert-01)을 키보드만으로 지나며 장면 6장씩을 docs/csat-learner/samples/<유형>/ 에 찍는다.
+// 묶음 여섯(purpose · blank · insert · gist · irrelevant · grammar)을 키보드만으로 지나며 장면 6장씩을 docs/csat-learner/samples/<유형>/ 에 찍는다.
 //   문항 1 — 같이 가는 길(「강의와 같이 풀기」 = 판단 없이 열기) → 강의 첫 멈춤에서 찍는다.
 //   문항 2 — 일부러 틀린 선지(비튼 자리 자료가 있는 오답) → 대조 길 → 비튼 자리 짚기 → 공개 순간을 찍는다.
 //   전이 — 정답 + 근거 문장으로 혼자 판단.
@@ -27,9 +27,15 @@ type Walk = {
 // 정답 · 비튼 자리는 묶음 JSON(itemNotes)의 lureSpots 에서 — 공개된 학습 자료가 아니라 시나리오 고정값이다
 const WALKS: Walk[] = [
   { id: 'purpose-01', dir: 'purpose', wrong: { choice: 4, tap: 0 }, transfer: { choice: 3, sentence: 3 } },
-  { id: 'blank-01', dir: 'blank', wrong: { choice: 1, tap: 2 }, transfer: { choice: 2, sentence: 4 } },
+  { id: 'blank-01', dir: 'blank', wrong: { choice: 1, tap: 2 }, transfer: { choice: 2, sentence: 6 } },
+  // 삽입 전이 — 앞 고리 문장(5)을 짚는다: 묶음 허용 근거(acceptEvidence)로 「근거 같음」 이어야 한다(지시문 5 §3)
   { id: 'insert-01', dir: 'insert', wrong: { choice: 1, tap: 2 }, transfer: { choice: 3, sentence: 5 } },
+  { id: 'gist-01', dir: 'gist', wrong: { choice: 2, tap: 2 }, transfer: { choice: 1, sentence: 6 } },
+  { id: 'irrelevant-01', dir: 'irrelevant', wrong: { choice: 2, tap: 2 }, transfer: { choice: 4, sentence: 5 } },
+  // 어법 — 근거를 밑줄로 짚는다(문장 번호는 그 밑줄의 문장)
+  { id: 'grammar-01', dir: 'grammar', wrong: { choice: 1, tap: 1 }, transfer: { choice: 2, sentence: 2 } },
 ]
+const ONLY = process.env.BUNDLES?.split(',').filter(Boolean) ?? null
 
 async function press(page: Page, testId: string, timeout = 20_000) {
   const el = page.getByTestId(testId)
@@ -41,6 +47,17 @@ async function press(page: Page, testId: string, timeout = 20_000) {
 
 /** 근거 문장 고르기 — 문제지가 열려 있으면 원문 문장을(주 경로), 아니면 번호 막대를 누른다 */
 async function pickSentence(page: Page, n: number) {
+  // 어법 — 밑줄 단추 중 그 문장에 놓인 첫 밑줄
+  const under = page.getByTestId('judge-underline-pick')
+  if (await under.count()) {
+    const btn = under.locator('button')
+    const labels = await btn.evaluateAll((xs) => xs.map((x) => x.getAttribute('aria-label') ?? ''))
+    const i = labels.findIndex((l) => l.includes(`(${n + 1}번째 문장)`))
+    expect(i, `밑줄 중 ${n + 1}번째 문장`).toBeGreaterThanOrEqual(0)
+    await btn.nth(i).focus()
+    await page.keyboard.press('Enter')
+    return 'underline'
+  }
   const paperPick = page.getByTestId('judge-paper-pick')
   const bars = page.getByTestId(`judge-sentence-${n}`)
   await expect(paperPick.or(bars).first()).toBeVisible({ timeout: 60_000 })
@@ -63,7 +80,7 @@ test.beforeAll(async ({ browser }) => {
 })
 test.use({ storageState: async ({}, use) => use(account ?? undefined) })
 
-for (const w of WALKS) {
+for (const w of WALKS.filter((x) => !ONLY || ONLY.includes(x.id))) {
   test(`실서버 묶음 ${w.id} — 키보드만으로 완주하고 장면 6장을 찍는다`, async ({ page }) => {
     test.setTimeout(300_000)
     await page.setViewportSize({ width: 1440, height: 900 })
@@ -93,8 +110,18 @@ for (const w of WALKS) {
     await expect(page.getByTestId('judge-first')).toBeVisible()
     await page.waitForTimeout(2_500) // 로컬 문제지 곁판이 뜨는 시간
     await shot('02-judge')
-    await press(page, 'bundle-recommend-guided')
-    await expect(page.getByTestId('bundle-guided')).toBeVisible({ timeout: 30_000 })
+    // 개발 서버가 처음 뜬 직후엔 화면 스크립트가 붙기 전에 단추를 누를 수 있다 — 길이 열릴 때까지 다시 누른다
+    // (첫 컴파일 reveal · judgment 가 30초를 넘기도 한다)
+    await expect(async () => {
+      if (!(await page.getByTestId('bundle-guided').isVisible())) {
+        const btn = page.getByTestId('bundle-recommend-guided')
+        if ((await btn.isVisible()) && (await btn.isEnabled())) {
+          await btn.focus()
+          await page.keyboard.press('Enter')
+        }
+      }
+      await expect(page.getByTestId('bundle-guided')).toBeVisible({ timeout: 20_000 })
+    }).toPass({ timeout: 120_000 })
     await press(page, 'bundle-lecture-start')
     await expect(page.getByTestId('bundle-lecture-pause')).toBeVisible({ timeout: 60_000 })
     await page.waitForTimeout(800)
@@ -146,6 +173,8 @@ for (const w of WALKS) {
     await page.waitForTimeout(SETTLE)
     await shot('06-transfer-result')
     const outcome = await page.getByTestId('bundle-transfer').getAttribute('data-outcome')
+    // 전이는 정답 + 근거 문장으로 판단한다 — 「근거 같음」(held)
+    expect(outcome).toBe('held')
     await press(page, 'bundle-finish-go')
     await expect(page.getByTestId('bundle-finish')).toBeVisible()
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true)

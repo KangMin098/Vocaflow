@@ -27,6 +27,7 @@
     "example": "사례",
     "list": "열거"
   },
+  "acceptEvidence": { "2026#38": [6], "M2706#39": [4], "M2706#38": [5] },
   "itemNotes": {
     "2026#38": {
       "roles": ["given", "claim", "claim", "claim", "mechanism", "example", "example", "example"],

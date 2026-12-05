@@ -72,7 +72,8 @@ export default async function CsatBundlePage({ params }: { params: Promise<{ id:
       label: `${item.exam_label} ${item.no}번`,
       analysisVersion: item.analysis_version ?? null,
       sentences: loaded?.mapSentences?.map((s) => s.chars) ?? null,
-      judgeable: !held && !bound?.item && judgeFirstEligible(item),
+      // 묶음은 판단 도구를 붙이지 않는다 — 도구 유형도 답 · 근거 판단으로 받는다(제출 라우트가 bundle 로 같은 예외를 쓴다)
+      judgeable: !held && judgeFirstEligible(item, { bundle: true }),
     }
   }
   const bundle = publicBundleOf(def, info, teachingModelOf(def.typeId)?.label ?? def.typeId)

@@ -17,8 +17,14 @@ import { withComputedTimes } from '@/lib/csat/lecture/validate'
 import type { BundleDef, ContrastReveal, FragmentKind, FragmentPart, FragmentPause, FragmentPayload, ItemReveal, PublicBundle, PublicBundleItem, TaskGrade } from './model'
 import blank01 from './blank-01.json'
 import blank01Lecture from './blank-01.lecture.json'
+import gist01 from './gist-01.json'
+import gist01Lecture from './gist-01.lecture.json'
+import grammar01 from './grammar-01.json'
+import grammar01Lecture from './grammar-01.lecture.json'
 import insert01 from './insert-01.json'
 import insert01Lecture from './insert-01.lecture.json'
+import irrelevant01 from './irrelevant-01.json'
+import irrelevant01Lecture from './irrelevant-01.lecture.json'
 import purpose01 from './purpose-01.json'
 import purpose01Lecture from './purpose-01.lecture.json'
 
@@ -51,6 +57,9 @@ const BUNDLES: Record<string, { def: BundleDef; lecture: BundleLectureData | nul
     { def: purpose01 as BundleDef, lecture: lectureOf(purpose01Lecture) },
     { def: blank01 as BundleDef, lecture: lectureOf(blank01Lecture) },
     { def: insert01 as BundleDef, lecture: lectureOf(insert01Lecture) },
+    { def: gist01 as unknown as BundleDef, lecture: lectureOf(gist01Lecture) },
+    { def: irrelevant01 as unknown as BundleDef, lecture: lectureOf(irrelevant01Lecture) },
+    { def: grammar01 as unknown as BundleDef, lecture: lectureOf(grammar01Lecture) },
   ].map((b) => [b.def.id, b]),
 )
 
@@ -64,6 +73,20 @@ export const bundlesEnabled = () => process.env.CSAT_BUNDLE_SAMPLES === '1'
 export function getBundle(id: string): BundleDef | null {
   return BUNDLE_ID.test(id) ? BUNDLES[id]?.def ?? null : null
 }
+/** 스위치가 켜져 있고 그 묶음이 이 문항을 담는가 — 묶음 경로 채점 예외의 조건 */
+export function bundleHasItem(bundleId: string | null, itemId: string): boolean {
+  if (!bundleId || !bundlesEnabled()) return false
+  return getBundle(bundleId)?.items.some((x) => x.id === itemId) ?? false
+}
+
+/** 묶음 경로의 추가 허용 근거 — 스위치가 켜져 있고 그 묶음이 이 문항을 담을 때만. 아니면 빈 배열 */
+export function bundleAcceptEvidence(bundleId: string | null, itemId: string): number[] {
+  if (!bundleId || !bundlesEnabled()) return []
+  const def = getBundle(bundleId)
+  if (!def || !def.items.some((x) => x.id === itemId)) return []
+  return [...(def.acceptEvidence?.[itemId] ?? [])]
+}
+
 export function getBundleLecture(id: string): BundleLectureData | null {
   return BUNDLE_ID.test(id) ? BUNDLES[id]?.lecture ?? null : null
 }
@@ -98,6 +121,7 @@ export function publicBundleOf(def: BundleDef, info: Record<string, ItemServerIn
       // 묶음 메모는 특정 분석 판본의 문장 번호에 묶여 있다 — 판본이 바뀌었으면 받지 않는다(fail-closed)
       judgeable: Boolean(i?.judgeable && i.analysisVersion === ref.analysisVersion),
       srcSlug: ref.src ? toItemSlug(ref.src) : null,
+      underlines: def.underlines?.[ref.id] ? [...def.underlines[ref.id]] : null,
     }
   })
   return { id: def.id, title: def.title, typeId: def.typeId, relationLabel, task: { prompt: def.task.prompt, options: [...def.task.options] }, items }

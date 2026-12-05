@@ -79,4 +79,15 @@ describe('문제지 위 문장 단추(F 걷기 data-sentence 0 재현)', () => {
     expect(h).toContain('문제지를 열면 문장을 직접 고를 수 있어요.')
     expect(judgePickMode(true, judgePaperStatus('ready', paperVisible(false, false)))).toBe('paper')
   })
+
+  it('어법(밑줄 근거) — 문제지 · 막대 대신 밑줄 ①~⑤, 버튼은 그 밑줄의 문장으로 짚는다', () => {
+    const h = html({ paperStatus: 'ready', paperPick: true, underlines: [2, 3, 4, 5, 6] })
+    expect(h).toContain('data-testid="judge-underline-pick"')
+    expect(h).not.toContain('judge-paper-pick')
+    expect(h).not.toContain('judge-sentence-')
+    expect(h).toContain('aria-label="근거 밑줄 3번(5번째 문장)"')
+    expect(h).toContain('data-testid="judge-underline-5"')
+    // 고른 문장이 밑줄이면 범례에 그 밑줄 번호
+    expect(html({ underlines: [2, 3, 4, 5, 6], selectedSentence: 4 })).toContain('그 답을 가른 밑줄 하나 · ③')
+  })
 })
