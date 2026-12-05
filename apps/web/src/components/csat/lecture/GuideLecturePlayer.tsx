@@ -71,6 +71,13 @@ export function GuideLecturePlayer({ lecture: lectureIn, present: presentIn, onC
   const opener = useRef<HTMLButtonElement>(null)
 
   useEffect(() => { if (lecture) setHeard(guideHeard(lecture.id)) }, [lecture])
+  // 재생 중 강의가 바뀌면(학습자가 값을 고름 — L1 의 등급) 처음부터
+  const first = useRef(true)
+  useEffect(() => {
+    if (first.current) { first.current = false; return }
+    setIndex(0); setLine(0)
+    setStatus((st) => (st === 'idle' ? st : 'playing'))
+  }, [lecture])
   useEffect(() => () => { clearMarks(); try { window.speechSynthesis?.cancel() } catch { /* 없음 */ } }, [])
 
   const cue = lecture?.cues[index] ?? null
@@ -120,10 +127,10 @@ export function GuideLecturePlayer({ lecture: lectureIn, present: presentIn, onC
   // 끝: 기기에 기억 · 마지막 대상 안의 단추로 초점(굴리지 않음)
   useEffect(() => {
     if (status !== 'ended' || !lecture || !cue) return
-    markHeard(lecture.id)
-    setHeard(true)
+    if (!lecture.partial) { markHeard(lecture.id); setHeard(true) }
     const el = document.querySelector<HTMLElement>(`[data-lecture-target~="${CSS.escape(keyOf(cue))}"]`)
-    const btn = el?.matches('a,button') ? el : el?.querySelector<HTMLElement>('a,button')
+    const pick = 'a:not([data-lecture]),button:not([data-lecture])'
+    const btn = el?.matches(pick) ? el : el?.querySelector<HTMLElement>(pick)
     btn?.focus({ preventScroll: true })
   }, [status]) // eslint-disable-line react-hooks/exhaustive-deps
 

@@ -138,6 +138,8 @@ export interface GuideLecture {
   action: string
   cues: GuideCue[]
   total_sec_est: number
+  /** 학습자 값이 없어 앞부분만 낸 강의(L1 의 「등급부터」) — 끝까지 들어도 「들음」으로 기억하지 않는다 */
+  partial?: boolean
 }
 
 // ── schema3 — v3 일곱 장면 강의(docs/csat-learner/v3/CSAT_REASONING_DATA_V3.md §6) ─────────────────────────────

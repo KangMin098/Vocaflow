@@ -4,7 +4,7 @@
 import { describe, expect, it } from 'vitest'
 
 import { koSentences } from '../speakable'
-import { guideTargetKeys, lectureL3, lectureL4, type L3Values } from '../guide-scripts'
+import { guideTargetKeys, lectureL1, lectureL3, lectureL4, type L3Values } from '../guide-scripts'
 import { isValidTarget } from '../targets'
 import { GUIDE_BOUNDARY, GUIDE_WORDS, validateGuideLecture } from '../validate'
 import type { GuideLecture } from '../types'
@@ -65,6 +65,25 @@ describe('L3 — 왜 이 자리가 먼저인가', () => {
     expect(t({ ...BASE, short: true, n: 2 }, 3)).toContain('아직 문제를 2개밖에 못 봤어요')
     expect(t({ ...BASE, points: null }, 4)).toContain('시험에서 차지하는 몫이 제일 커')
     expect(lectureL3({ ...BASE, recentCorrect: 2 }).cues[4].segments[0].text).toContain('최근에는 2개 맞혔어.')
+  })
+})
+
+describe('L1 — 왜 응답지인가', () => {
+  const P = ['goal:head', 'goal:path', 'goal:next']
+  it('등급 · 필요 자리 수 있음/없음 모두 통과', () => {
+    for (const [g, n] of [[2, 19], [3, null]] as const) expect(validateGuideLecture(lectureL1(g, n), P).issues).toEqual([])
+    expect(lectureL1(2, 19).cues[1].segments[0].text).toContain('2등급에 필요한 자리가 19개예요.')
+    expect(lectureL1(3, null).cues[1].segments[0].text).toBe('이 등급에 필요한 자리가 정해져 있어요. 이 중에 네가 이미 채운 자리가 있어.')
+  })
+  it('등급이 없으면 첫 큐(대체 문장)만 · 「들음」으로 기억하지 않는 앞부분', () => {
+    const l = lectureL1(null, null)
+    expect(l.cues).toHaveLength(1)
+    expect(l.partial).toBe(true)
+    expect(l.cues[0].segments[0].text).toBe('몇 등급까지 갈지, 위에서 먼저 골라 봐요.')
+    expect(validateGuideLecture(l, P).ok).toBe(true)
+  })
+  it('끝 큐는 「응답지 넣기」 줄(goal:next)', () => {
+    expect(lectureL1(2, 19).cues.at(-1)!.target).toEqual({ kind: 'goal', id: 'next' })
   })
 })
 

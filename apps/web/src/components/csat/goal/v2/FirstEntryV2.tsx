@@ -10,6 +10,11 @@ import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { useState } from 'react'
 
 import { BASIS_LABEL, marginCells, type Basis, type Grade } from '@/lib/csat/map/v5/definition'
+import { lectureL1 } from '@/lib/csat/lecture/guide-scripts'
+import { GuideLecturePlayer } from '../../lecture/GuideLecturePlayer'
+
+/** 처음 화면이 그리는 강의 대상 — 목표 등급 줄 · 예시 길 · 「응답지 넣기」 줄 */
+export const L1_PRESENT = ['goal:head', 'goal:path', 'goal:next'] as const
 
 /** 시험 단추 차례 — 고3 · 수능 먼저(04 §4-2 (가)) */
 export const FIRST_BASES: readonly Basis[] = ['kice3', 'g2', 'g1']
@@ -74,7 +79,7 @@ export function FirstEntryV2({ initialBasis, kice3Only = false, busy = false, on
 
       <p className="text-xl font-semibold" data-testid="first-value">「열심히」가 아니라 어디를, 무엇으로.</p>
 
-      <figure className="relative m-0 rounded-xl border border-[var(--bd)] p-4 pt-8" data-testid="first-road" aria-describedby="first-road-says">
+      <figure className="relative m-0 rounded-xl border border-[var(--bd)] p-4 pt-8" data-testid="first-road" data-lecture-target="goal:path" aria-describedby="first-road-says">
         <span className="absolute left-3 top-2 rounded border border-[var(--t2)] px-1.5 text-xs font-semibold text-[var(--t2)]" data-testid="first-example-tag">예시</span>
         <div className="flex items-end gap-3">
           <motion.ol layout className="flex h-20 min-w-0 flex-1 items-end gap-[3px]" aria-hidden="true" transition={t}>
@@ -110,7 +115,7 @@ export function FirstEntryV2({ initialBasis, kice3Only = false, busy = false, on
         </div>
       </fieldset>
 
-      <fieldset className="m-0 border-0 p-0">
+      <fieldset className="m-0 border-0 p-0" data-lecture-target="goal:head">
         <legend className="mb-2 font-semibold">어디까지 갈 건가요?</legend>
         <div className="flex flex-wrap gap-2">
           {GRADES.map((g) => (
@@ -123,7 +128,9 @@ export function FirstEntryV2({ initialBasis, kice3Only = false, busy = false, on
         </div>
       </fieldset>
 
-      <div className="flex justify-end">
+      {/* 강의(L1)는 채운 단추 옆 글자 단추 — 채운 단추는 「응답지 넣기」 하나 */}
+      <div className="flex flex-wrap items-center justify-end gap-4" data-lecture-target="goal:next">
+        <GuideLecturePlayer lecture={lectureL1(grade, n)} present={L1_PRESENT} testid="lecture-l1" />
         <button type="button" disabled={busy} onClick={() => onStart(basis, grade)} data-testid="first-start"
           className="inline-flex min-h-[44px] items-center rounded-md bg-[var(--t1)] px-6 font-semibold text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--p)] disabled:opacity-60">
           {busy ? '여는 중…' : '응답지 넣기'}

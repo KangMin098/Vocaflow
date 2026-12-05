@@ -96,6 +96,14 @@ describe('FirstEntryV2 — 처음 화면', () => {
     expect(host.querySelectorAll('[data-state="stand"]').length).toBe(exampleStanding(n2))
   })
 
+  it('강의 L1 — 채운 단추 옆 글자 단추 · 대상(등급 줄 · 길 · 단추 줄)을 그린다 · 채운 단추는 여전히 하나', () => {
+    act(() => root.render(<FirstEntryV2 initialBasis={null} onStart={() => {}} onReplay={() => {}} />))
+    expect(q('lecture-l1')!.textContent).toContain('왜 응답지예요?')
+    for (const k of ['goal:head', 'goal:path', 'goal:next']) expect(host.querySelector(`[data-lecture-target~="${k}"]`)).not.toBeNull()
+    expect(host.querySelectorAll('[data-testid="first-start"]')).toHaveLength(1)
+    expect(q('lecture-l1')!.className).not.toMatch(/bg-/)
+  })
+
   it('고3 · 수능 기준만이면 시험 단추 하나', () => {
     act(() => root.render(<FirstEntryV2 initialBasis={null} kice3Only onStart={() => {}} onReplay={() => {}} />))
     expect(host.querySelectorAll('[data-testid^="first-basis-"]')).toHaveLength(1)

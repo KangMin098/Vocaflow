@@ -337,7 +337,7 @@ function speechAndLength(
 // 문항 해설 강의와 같은 원칙(화면에 없는 대상 거부 · 낭독 표기 · 문장 길이)을 쓰되, 짧은 강의라 큐 수 · 총 길이 ·
 // 「여러분」 · 지시어 규칙은 쓰지 않는다. 대신 이 화면의 경계를 문장마다 잰다 — 예상 점수 · 원인 확정 · 효과 우열.
 
-export const GUIDE_LIMITS = { cuesMin: 3, cuesMax: 9, cueSecMax: 20, totalSecMax: 100, pauseMin: 300, pauseMax: 900 } as const
+export const GUIDE_LIMITS = { cuesMin: 1, cuesMax: 9, cueSecMax: 20, totalSecMax: 100, pauseMin: 300, pauseMax: 900 } as const
 
 /** 경계 — 걸리면 적재하지 않는다. 부정문(「오른다는 얘기가 아니에요」)은 걸리지 않게 단정 꼴만 잡는다 */
 export const GUIDE_BOUNDARY: { code: string; re: RegExp; why: string }[] = [
@@ -361,7 +361,8 @@ export function validateGuideLecture(lec: GuideLecture, present: readonly string
   const set: TargetSet = { analysis: [], anchor: [], useMap: false, guide: [...present] }
   if (cues.length < GUIDE_LIMITS.cuesMin || cues.length > GUIDE_LIMITS.cuesMax) add('cue-count', `큐 ${cues.length}개 — ${GUIDE_LIMITS.cuesMin}~${GUIDE_LIMITS.cuesMax} 밖`)
   if (cues.length && cues[0].role !== 'intro') add('first-role', '첫 큐는 intro')
-  if (cues.length && cues[cues.length - 1].role !== 'wrapup') add('last-role', '마지막 큐는 wrapup(행동으로 끝난다)')
+  // 한 큐짜리(L1 의 「등급부터 골라 봐요」 — 04 대체 문장)는 그 큐가 곧 행동이다
+  if (cues.length > 1 && cues[cues.length - 1].role !== 'wrapup') add('last-role', '마지막 큐는 wrapup(행동으로 끝난다)')
   const ids = new Set<string>()
   cues.forEach((c, i) => {
     if (ids.has(c.id)) add('dup-id', `큐 id 중복 ${c.id}`, c)

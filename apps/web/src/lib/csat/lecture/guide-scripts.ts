@@ -81,6 +81,27 @@ export function lectureL3(v: L3Values): GuideLecture {
   return buildGuide('L3', '왜 이 자리가 먼저예요?', '필요한 자리만. 큰 것부터. 하나씩.', '꼭지 풀기', lines)
 }
 
+// ── L1. 왜 응답지인가 ──────────────────────────────────────────────────────────────────
+
+/**
+ * grade 가 없으면 04 대로 첫 큐만(「몇 등급까지 갈지, 위에서 먼저 골라 봐요.」) 내고 멈춘다 — 고르면 처음부터(재생기가 강의가
+ * 바뀐 것을 보고 다시 시작한다). needed 가 없으면 2번 큐는 04 의 대체 문장.
+ */
+export function lectureL1(grade: number | null, needed: number | null): GuideLecture {
+  const title = '왜 응답지예요?'
+  const refrain = '어디서 틀렸는지. 그게 길이야.'
+  if (grade === null) return { ...buildGuide('L1', title, refrain, '등급 고르기', [[T.goal('head'), 'intro', '몇 등급까지 갈지, 위에서 먼저 골라 봐요.']]), partial: true }
+  return buildGuide('L1', title, refrain, '응답지 넣기', [
+    [T.goal('head'), 'intro', `${grade}등급 가고 싶다고 했죠. 「점수만 넣으면 안 돼요? 답을 왜 다 넣어요.」 그 생각 들 거예요.`],
+    [T.goal('path'), 'strategy', needed
+      ? `봐 봐. ${grade}등급에 필요한 자리가 ${needed}개예요. 이 중에 네가 이미 채운 자리가 있어. 분명히 있어요.`
+      : '이 등급에 필요한 자리가 정해져 있어요. 이 중에 네가 이미 채운 자리가 있어.'],
+    [T.goal('path'), 'strategy', '그건 할 필요가 없지. 안 채운 자리만 가면 돼. 근데 어느 게 채운 자리야? 지금은 몰라요.'],
+    [T.goal('next'), 'evidence', '점수는 그걸 안 알려 줘. 네 점수가 어디서 깎였는지 점수는 말 안 해. 응답지가 말해요. 어디서 틀렸는지. 그게 길이야.'],
+    [T.goal('next'), 'wrapup', '최근에 본 시험 하나. 고른 답 그대로 넣어요. 어디서 틀렸는지, 그게 길이야.'],
+  ])
+}
+
 // ── L4. 풀었는데 왜 그대로인가 ────────────────────────────────────────────────────────────
 
 /** 방금 마친 꼭지의 문항 수 · 맞힌 수 — 모르면 null(04 의 대체 문장) */
