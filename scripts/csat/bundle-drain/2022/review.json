@@ -1,0 +1,18 @@
+{
+  "exam": "2022",
+  "reviewer": "independent sample reviewer (not writer)",
+  "reviewed_sha": "a538ccd3a",
+  "sampled": ["2022#21", "2022#25", "2022#29", "2022#33", "2022#38", "2022#44"],
+  "warnings_items": [],
+  "full": false,
+  "delivery": 16,
+  "delivery_note": "강의 조각이 학습자 오해 인용·자문자답·「출제자는 왜」 장치로 살아 있음. 선지마다 근거 문장으로 데려가는 동선이 명확. 감점: 「출제자는 왜 ~ // ~ 걸 아니까」 틀이 문항마다 거의 같은 꼴로 반복되고, open 의 세 줄 자문자답이 판정 직전 결론(예: 21번 「지정된 전문가야」, 33번 「마지막 문장」)을 미리 꺼내 긴장이 약간 풀림.",
+  "items": {
+    "2022#21": {"pass": true, "problems": []},
+    "2022#25": {"pass": true, "problems": []},
+    "2022#29": {"pass": true, "problems": []},
+    "2022#33": {"pass": true, "problems": []},
+    "2022#38": {"pass": true, "problems": []},
+    "2022#44": {"pass": true, "problems": []}
+  }
+}
