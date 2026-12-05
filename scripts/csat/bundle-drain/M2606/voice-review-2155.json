@@ -1,0 +1,24 @@
+{
+  "reviewed_sha": "0412f6c0f569a11275c891bb0bafd009280e6f3c",
+  "sampled": ["M2606#20", "M2606#25", "M2606#31", "M2606#36", "M2606#40", "M2606#44"],
+  "scores": {
+    "M2606#20": { "score": 10, "note": "open leaks the evidence markers and answer direction ('// however, 통제를 넘는 걱정에서. 판단은 then 뒤에 나오거든'); every lure ends on a label (무관/범위 과대); transform ends by reading the analysis rule aloud ('선지는 그 판단의 방향까지 맞댄다')" },
+    "M2606#25": { "score": 14, "note": "numbers match input (answer 4, Italy 42/36); real inner voice; but the open uses the exam-wide frame, lure fragments are flat number recitals with no drive, and the transform ends on the read-aloud spec rule ('선지는 도표 값을 비교 · 순위로 말한다. 범주와 단위를 확인하고 직접 계산한다')" },
+    "M2606#31": { "score": 14, "note": "good devices from the passage (seal hunting, assist), fact OK (answer 5); 7/8 lure fragments end on labels (무관. / 지문 밖 상식. / 반대 진술.); open frame; spec rule read aloud at the end" },
+    "M2606#36": { "score": 10, "note": "open names the marker and evidence spot ('표지가 있거든', 'these 같은 지시어가 길잡이', 'beginnings'); every lure ends on a label (시간·열거 순서 역전 / 첫 등장 역전 / 끝맺음 위반 / 예고–응답 분리); jargon read aloud" },
+    "M2606#40": { "score": 15, "note": "best of the sample: the open question (두 갈래, income 그리고 meaning) stays near the answer region but is defensible; lures mostly end on labels (반대 진술. / 무관이에요. / 어휘 함정이에요.); rule read aloud at the end" },
+    "M2606#44": { "score": 10, "note": "open gives away the method marker ('said, told 같은 전달동사. 거기서 화자와 청자를 세워요'); all 8 lure fragments end on analysis labels (최근접 명사 오인 / 직접인용 화자 오인 / 분사구문 주어 오인 / 청자 오인); fact OK (answer 3)" }
+  },
+  "mean": 12.17,
+  "min": 10,
+  "causes": {
+    "c1": 97,
+    "c1_note": "97 of 224 lure fragments (long+short) close their last sentence on a trap-name label, in 23 of 28 items (e.g. '#18 lure 3: 편지에 없는 요청을 지어낸 선지, 무관이에요.', '#44 short: 최근접 명사 오인.')",
+    "c2": 28,
+    "c2_note": "28/28 opens use one fixed frame: '여러분, <scene> 속말이 이래요/이러죠. 「…」 근데…/그러다 틀려…'. 「여러분,」 moved from sentence 2 to sentence 1 of every open, but its position and presence never vary, so this is still the fixed frame the inbox bans",
+    "c3": 5,
+    "c3_note": "open leaks: #20 (however / then 뒤), #36 (표지 / these 지시어 길잡이), #37 (the 로 시작해), #38 (But·역접이 이미 있어), #44 (said, told 전달동사)"
+  },
+  "pass": false,
+  "problems": "Fails all three conditions: mean 12.17 < 16.0, min 10 < 14, and causes c1=97, c2=28, c3=5 are not 0. Fixes needed: end each lure fragment on a line that only works for that option and put the trap name in the middle; vary the open (drop 「여러분,」 from most items and change the shape of the frame); remove marker/spot names from the opens of #20 #36 #37 #38 #44; stop reading the takeaway/spec rule aloud at the end of each transform. Facts in the sample match input.json (answers 2/4/5/4/2/3)."
+}
