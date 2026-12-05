@@ -1,0 +1,38 @@
+{
+  "reviewed_sha": "505c3894b1940ae9d05376a995e0b1f890afe98f",
+  "file": "apps/web/src/lib/csat/items/M2209.json",
+  "sampled": ["M2209#19", "M2209#24", "M2209#29", "M2209#33", "M2209#36", "M2209#44"],
+  "scores": {
+    "M2209#19": 10,
+    "M2209#24": 10,
+    "M2209#29": 15,
+    "M2209#33": 10,
+    "M2209#36": 13,
+    "M2209#44": 13
+  },
+  "mean": 11.83,
+  "min": 10,
+  "facts_checked_against": "scripts/csat/bundle-drain/M2209/input.json — no fact changes found in sampled items",
+  "causes": {
+    "c1": 0,
+    "c2": 0,
+    "c3": 5,
+    "c1_note": "Scanned the last sentence of every lure long/short across the whole file. None ends on a trap-name label; labels sit mid-fragment.",
+    "c2_note": "No open has 「여러분,」 at the start of sentence 2. Placement varies.",
+    "c3_items": {
+      "M2209#19": "open names both evidence spots: '코트에 막 들어선 장면에서요 / 뒤 칸은 경기 중 외침에서'",
+      "M2209#24": "open gives the answer direction: '늘어나는 것과 밀려나는 것' (= supplanted)",
+      "M2209#33": "open names the evidence location: '이유는 빈칸 앞에 이미 적혀 있어'",
+      "M2209#34": "open points to the evidence spot: '해법이 나오는 곳까지 읽어요'",
+      "M2209#40": "open gives the content of both blanks: '정보 다루는 솜씨, 그리고 판단이요'"
+    }
+  },
+  "pass": false,
+  "problems": [
+    "c3 open leaks: 5 in the whole file (#19 #24 #33 #34 #40). Three are sampled items, which caps them at 10.",
+    "Repeated exam-wide open frame: almost every open is 「…」 하고 ~기 쉬워요. + 근데 …. The opening never comes from the item's own content.",
+    "Analysis jargon read aloud in lures: 연쇄 고리 절단 · 첫 등장 뒤집힘 · 지시어 선행사 없음 (#36), 소유격 임자 오인 · 직접화법 인칭 전환 · 최근접 명사 이끌림 · 주어 교대 이끌림 (#44), 인과 역전 · 무관 (#33). The '출제자는 …, <label>.' line repeats in every long fragment.",
+    "Every transform answer ends on the takeaway core and method written in '~한다' textbook tone. The polite summary does not mix with the casual drive.",
+    "Strong parts: #29 grammar walk-through and #44 transform answer the questions in passage words with a real inner voice."
+  ]
+}
