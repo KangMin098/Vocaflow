@@ -1,0 +1,109 @@
+{
+  "picks": [
+    {
+      "key": "hanging stranger|dick",
+      "why": "마을 광장에 매달린 시체를 아무도 이상하게 여기지 않는다 — 딕 특유의 의심과 반전, 짧다",
+      "rights_basis": {
+        "author": "Dick, Philip K.",
+        "author_death_year": 1982,
+        "death_year_source_url": "https://www.gutenberg.org/ebooks/41562",
+        "license": "Public domain in the USA.",
+        "source_url": "https://www.gutenberg.org/ebooks/41562",
+        "translator": null
+      },
+      "cautions": []
+    },
+    {
+      "key": "omnilingual|piper",
+      "why": "화성 유적의 글자를 해독하는 고고학자 — 주기율표가 「로제타석」이 되는 과학 추리",
+      "rights_basis": {
+        "author": "Piper, H. Beam",
+        "author_death_year": 1964,
+        "death_year_source_url": "https://www.gutenberg.org/ebooks/19445",
+        "license": "Public domain in the USA.",
+        "source_url": "https://www.gutenberg.org/ebooks/19445",
+        "translator": null
+      },
+      "cautions": []
+    },
+    {
+      "key": "tunnel under the world|pohl",
+      "why": "매일 6월 15일에 깨어나는 남자 — 광고와 조작을 다룬 반전 SF, 토론거리",
+      "rights_basis": {
+        "author": "Pohl, Frederik",
+        "author_death_year": 2013,
+        "death_year_source_url": "https://www.gutenberg.org/ebooks/31979",
+        "license": "Public domain in the USA.",
+        "source_url": "https://www.gutenberg.org/ebooks/31979",
+        "translator": null
+      },
+      "cautions": []
+    },
+    {
+      "key": "tony and the beetles|dick",
+      "why": "지구 소년과 외계 친구, 전쟁이 둘을 갈라놓는다 — 청소년 주인공",
+      "rights_basis": {
+        "author": "Dick, Philip K.",
+        "author_death_year": 1982,
+        "death_year_source_url": "https://www.gutenberg.org/ebooks/40964",
+        "license": "Public domain in the USA.",
+        "source_url": "https://www.gutenberg.org/ebooks/40964",
+        "translator": null
+      },
+      "cautions": []
+    },
+    {
+      "key": "pictures don t lie|maclean",
+      "why": "외계 우주선 착륙 중계 — 마지막 한 줄 반전으로 유명한 단편",
+      "rights_basis": {
+        "author": "MacLean, Katherine",
+        "author_death_year": 2019,
+        "death_year_source_url": "https://www.gutenberg.org/ebooks/51193",
+        "license": "Public domain in the USA.",
+        "source_url": "https://www.gutenberg.org/ebooks/51193",
+        "translator": null
+      },
+      "cautions": []
+    },
+    {
+      "key": "variable man|dick",
+      "why": "미래로 끌려온 20세기 수리공 한 명이 전쟁 계산을 뒤엎는다 — 액션과 아이디어",
+      "rights_basis": {
+        "author": "Dick, Philip K.",
+        "author_death_year": 1982,
+        "death_year_source_url": "https://www.gutenberg.org/ebooks/32154",
+        "license": "Public domain in the USA.",
+        "source_url": "https://www.gutenberg.org/ebooks/32154",
+        "translator": null
+      },
+      "cautions": []
+    },
+    {
+      "key": "angel s egg|pangborn",
+      "why": "숲에서 주운 알에서 나온 작은 존재와 노인의 교감 — 따뜻한 SF",
+      "rights_basis": {
+        "author": "Pangborn, Edgar",
+        "author_death_year": 1976,
+        "death_year_source_url": "https://www.gutenberg.org/ebooks/51408",
+        "license": "Public domain in the USA.",
+        "source_url": "https://www.gutenberg.org/ebooks/51408",
+        "translator": null
+      },
+      "cautions": []
+    }
+  ],
+  "runners_up": [
+    {
+      "key": "jack of no trades|smith",
+      "title": "Jack of No Trades",
+      "reason": "인기 상위지만 초능력 활극 위주 — 다양성 위해 차점"
+    },
+    {
+      "key": "galaxy primes|smith",
+      "title": "The Galaxy Primes",
+      "reason": "장편급 분량 — 단편 주문이라 차점"
+    }
+  ],
+  "overrode_rank": true,
+  "override_reason": "teen 기준 짧고 반전·아이디어가 선명한 작품 우선 · 갱신 누락분(origin_expired_us)에 추리 장르 후보가 없어 전부 SF"
+}

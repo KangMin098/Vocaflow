@@ -37,26 +37,33 @@ function parseAuthorLine(v: string): { name: string; birth?: number; death?: num
 export function parseFadedPageText(raw: string): FadedPageParsed {
   const text = raw.replace(/^﻿/, '').replace(/\r\n?/g, '\n')
   const field = (k: string): string | undefined =>
-    text.match(new RegExp(`^${k}:[ \\t]*(.+)$`, 'm'))?.[1]?.trim()
+    // 판마다 「Title:」 또는 마크다운 「_Title:_」
+    text.match(new RegExp(`^_?${k}:_?[ \\t]*(.+)$`, 'm'))?.[1]?.trim()
   const title = field('Title')
   if (!title) throw new Error('Faded Page: Title 줄 없음')
   const authorLine = field('Author')
   const a = authorLine ? parseAuthorLine(authorLine) : null
-  const translators = [...text.matchAll(/^Translator:[ \t]*(.+)$/gm)].map((m) => parseAuthorLine(m[1]!).name)
+  const translators = [...text.matchAll(/^_?Translator:_?[ \t]*(.+)$/gm)].map((m) => parseAuthorLine(m[1]!).name)
   const pub = field('Date of first publication')?.match(/\d{4}/)?.[0]
 
-  // 머리 블록 끝 = 「Faded Page ebook#…」 다음의 「produced by」 문단. 없으면 ebook# 줄.
+  // 머리 블록 끝 = 「Faded Page ebook#…」(판마다 「eBook #」) 다음의 「produced by」 문단. 없으면 ebook# 줄.
   const lines = text.split('\n')
-  let start = lines.findIndex((l) => /^Faded Page ebook#/i.test(l))
+  let start = lines.findIndex((l) => /^Faded Page e-?book ?#/i.test(l.trim()))
   if (start < 0) throw new Error('Faded Page: 머리 블록(Faded Page ebook#) 없음')
   const produced = lines.findIndex((l, i) => i > start && i < start + 8 && /produced by/i.test(l))
-  if (produced >= 0) start = produced
+  if (produced >= 0) {
+    // 「produced by」 문단은 여러 줄일 수 있다 — 다음 빈 줄까지 건너뛴다
+    start = produced
+    while (start + 1 < lines.length && lines[start + 1]!.trim() !== '') start++
+  }
   let body = lines.slice(start + 1)
-  // 앞붙이(속표지·판권)를 건너뛴다 — 첫 장 제목이 있으면 거기서 시작
-  const firstHead = body.findIndex((l) => /^(CHAPTER|Chapter|PART|Part|BOOK|Book)\s+([IVXLC]+|\d+|ONE|One)\b/.test(l.trim()))
-  if (firstHead >= 0) body = body.slice(firstHead)
-  // 꼬리 「[End of …]」 이후 제거
-  const end = body.findIndex((l) => /^\[End of /.test(l.trim()))
+  // 앞붙이(속표지·판권·목차)를 건너뛴다 — 첫 장 제목 중 뒤에 본문이 실제로 이어지는 것(목차 줄은 바로 다음 제목이 온다)
+  const HEAD = /^(CHAPTER|Chapter|PART|Part|BOOK|Book)\s+([IVXLC]+|\d+|ONE|One)\b/
+  const heads = body.map((l, i) => (HEAD.test(l.trim()) ? i : -1)).filter((i) => i >= 0)
+  const firstHead = heads.find((h, k) => body.slice(h + 1, heads[k + 1] ?? body.length).join(' ').length > 1500)
+  if (firstHead != null) body = body.slice(firstHead)
+  // 꼬리 「[End of …]」·「[The end of …]」 이후 제거
+  const end = body.findIndex((l) => /^\[(The )?end of /i.test(l.trim()))
   if (end >= 0) body = body.slice(0, end)
   const out = body.join('\n').trim()
   if (out.length < 500) throw new Error(`Faded Page: 본문이 너무 짧다(${out.length}자)`)

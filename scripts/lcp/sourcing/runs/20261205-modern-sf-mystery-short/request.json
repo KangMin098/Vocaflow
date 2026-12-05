@@ -1,0 +1,36 @@
+{
+  "utterance": "현대 SF·추리 단편 인기순 7편 큐레이션해줘",
+  "kind": "short_story",
+  "genres": [
+    "sci_fi",
+    "mystery"
+  ],
+  "audience": "teen",
+  "level": {
+    "vLevelMin": null,
+    "vLevelMax": null
+  },
+  "length": {
+    "minWords": null,
+    "maxWords": null
+  },
+  "rank": "popularity",
+  "count": 7,
+  "sources": "auto",
+  "rights": {
+    "market": [
+      "KR",
+      "US"
+    ],
+    "commercial": true,
+    "derivatives": true,
+    "allowShareAlike": true,
+    "allowKrOnly": true
+  },
+  "exclude": {
+    "alreadyInLibrary": true,
+    "authors": [],
+    "titles": []
+  },
+  "after": "enqueue"
+}

@@ -395,7 +395,7 @@ async function cmdCommitArticle(dir, cand, doCommit) {
       console.log(`  기존(${existing.status}) ${tag} — 건드리지 않음`)
       continue
     }
-    if (fetched++ > 0) await sleep(ac.ARTICLE_FETCH_SPACING_MS)
+    if (fetched++ > 0) await sleep(ac.articleFetchSpacingMs(it.source))
     let body
     try {
       body = await ac.fetchArticleBody(it, deps)

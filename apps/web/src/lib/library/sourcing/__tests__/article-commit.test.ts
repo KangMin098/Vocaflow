@@ -3,7 +3,7 @@
 
 import { describe, expect, it } from 'vitest'
 
-import {
+import { extractWpBody,
   articleLicenseClass,
   articleOrderWarnings,
   buildArticleInsert,
@@ -81,10 +81,10 @@ describe('planArticleItem', () => {
     expect(planArticleItem(scp({ subjects: ['sexual'] }), 'adult').ok).toBe(false)
   })
 
-  it('보류(hold)·NC·수집기 없는 소스(global_voices·openstax)는 거부', () => {
+  it('보류(hold)·NC·수집기 없는 소스(openstax·nasa)는 거부', () => {
     expect(planArticleItem({ ...owid, curation_meta: { ...owid.curation_meta, rights: { verdict: 'hold' } } }, 'teen').ok).toBe(false)
     expect(planArticleItem({ ...owid, curation_meta: { ...owid.curation_meta, license: 'CC BY-NC 4.0' } }, 'teen').ok).toBe(false)
-    expect(planArticleItem({ ...owid, source: 'global_voices' }, 'teen')).toMatchObject({ ok: false, reason: expect.stringContaining('수집기') })
+    expect(planArticleItem({ ...owid, source: 'nasa' }, 'teen')).toMatchObject({ ok: false, reason: expect.stringContaining('수집기') })
     expect(planArticleItem({ ...owid, source: 'openstax' }, 'teen').ok).toBe(false)
   })
 })
@@ -164,5 +164,12 @@ describe('SCP 본문', () => {
     await expect(
       fetchArticleBody(it0, { get, ingest: { owid: async () => ({ content: 'short' }), simple_wikipedia: async () => ({ content: '' }), wikinews: async () => ({ content: '' }) } }),
     ).rejects.toThrow('짧')
+  })
+})
+
+describe('extractWpBody', () => {
+  it('캡션·그림을 떼고 문단만 남긴다', () => {
+    const html = '<div class="wp-caption aligncenter"><img src="x.jpg"><p class="wp-caption-text">Photo by X</p></div><p>First &amp; best.</p>\n<p>Second<br>line.</p><figure><img></figure>'
+    expect(extractWpBody(html)).toBe('First & best.\n\nSecond line.')
   })
 })

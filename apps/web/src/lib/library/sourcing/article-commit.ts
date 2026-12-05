@@ -12,12 +12,17 @@ import { SCP_EXCLUDED_TAGS } from '../seed-fetchers/scp-wiki'
 import type { SourcingRequest } from './request'
 import { classifyLicense } from './rights'
 
-/** 본문 수집기가 있는 기사 소스. 나머지(global_voices·openstax·open_textbook_library·nasa·voa)는 적재 거부(사유 출력). */
-export const ARTICLE_BODY_SOURCES = ['owid', 'simple_wikipedia', 'wikinews', 'scp_wiki'] as const
+/** 본문 수집기가 있는 기사 소스. 나머지(openstax·open_textbook_library·nasa·voa)는 적재 거부(사유 출력). */
+export const ARTICLE_BODY_SOURCES = ['owid', 'simple_wikipedia', 'wikinews', 'scp_wiki', 'global_voices'] as const
 export type ArticleBodySource = (typeof ARTICLE_BODY_SOURCES)[number]
 
 /** 서버 요청 간격(ms) — 공개 페이지라도 소스마다 1.1초 이상 띄운다 */
 export const ARTICLE_FETCH_SPACING_MS = 1100
+
+/** 소스별 요청 간격 — Global Voices robots.txt 는 Crawl-delay: 10 */
+export function articleFetchSpacingMs(source: string): number {
+  return source === 'global_voices' ? 10_000 : ARTICLE_FETCH_SPACING_MS
+}
 
 /** SCP 는 공포 소재 — 대상이 teen·adult 인 주문에만 후보로 낸다(child·any 는 제외). */
 export function scpAudienceAllowed(audience: SourcingRequest['audience']): boolean {
@@ -171,6 +176,23 @@ export function extractScpBody(html: string): string {
     .join('\n\n')
 }
 
+/** WordPress 본문 HTML → 문단 텍스트. 그림·캡션·삽입 위젯 제거. 순수 함수 — 테스트용 export. */
+export function extractWpBody(html: string): string {
+  const s = html
+    .replace(/<(script|style|figure|iframe)[\s\S]*?<\/\1>/gi, '')
+    .replace(/<div[^>]*class="[^"]*wp-caption[^"]*"[\s\S]*?<\/div>/gi, '')
+    .replace(/<p[^>]*class="[^"]*wp-caption-text[^"]*"[\s\S]*?<\/p>/gi, '')
+    .replace(/<img[^>]*>/gi, '')
+    .replace(/<br\s*\/?>/gi, '\n')
+    .replace(/<\/(p|div|li|h[1-6]|blockquote|tr)>/gi, '\n\n')
+    .replace(/<[^>]+>/g, '')
+  return decodeEntities(s.replace(/&nbsp;/gi, ' '))
+    .split(/\n{2,}/)
+    .map((p) => p.replace(/[ \t\r\n]+/g, ' ').trim())
+    .filter((p) => p !== '')
+    .join('\n\n')
+}
+
 /** robots.txt 의 `User-agent: *` 묶음이 path 를 막는가(Disallow 접두 일치만 — 단순 해석). */
 export function robotsDisallows(robots: string, pathName: string): boolean {
   let star = false
@@ -189,7 +211,7 @@ export function robotsDisallows(robots: string, pathName: string): boolean {
 export interface ArticleBodyDeps {
   get: HttpGet
   /** owid·simple_wikipedia·wikinews — library-pipeline 수집기(본문 content 를 돌려준다) */
-  ingest: Record<Exclude<ArticleBodySource, 'scp_wiki'>, (input: string) => Promise<{ content: string }>>
+  ingest: Record<Exclude<ArticleBodySource, 'scp_wiki' | 'global_voices'>, (input: string) => Promise<{ content: string }>>
 }
 
 /** 한 편의 본문. 짧거나 비면 throw(빈 본문을 넣지 않는다). */
@@ -203,6 +225,12 @@ export async function fetchArticleBody(item: Extract<ArticlePlanItem, { ok: true
     const res = await deps.get(url, { accept: 'text/html' })
     if (res.status !== 200) throw new Error(`SCP HTTP ${res.status}`)
     body = extractScpBody(res.text)
+  } else if (item.source === 'global_voices') {
+    // WordPress REST(공개) — 글 번호 = source_id. 사진 캡션·「Originally published」 뒤붙이는 extractWpBody 가 뗀다
+    const res = await deps.get(`https://globalvoices.org/wp-json/wp/v2/posts/${encodeURIComponent(item.row.source_id)}?_fields=id,content`, { accept: 'application/json' })
+    if (res.status !== 200) throw new Error(`Global Voices HTTP ${res.status}`)
+    const json = JSON.parse(res.text) as { content?: { rendered?: string } }
+    body = extractWpBody(json.content?.rendered ?? '')
   } else {
     body = (await deps.ingest[item.source](url)).content
   }

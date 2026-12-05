@@ -1,0 +1,43 @@
+{
+  "utterance": "학생들이 좋아하는 20세기 소설 인기순 8권 큐레이션해줘",
+  "kind": "book",
+  "genres": [
+    "adventure",
+    "mystery",
+    "sci_fi",
+    "fantasy",
+    "school_family",
+    "animal",
+    "historical",
+    "humor",
+    "romance",
+    "horror"
+  ],
+  "audience": "teen",
+  "level": {
+    "vLevelMin": null,
+    "vLevelMax": null
+  },
+  "length": {
+    "minWords": null,
+    "maxWords": null
+  },
+  "rank": "popularity",
+  "count": 8,
+  "sources": "auto",
+  "rights": {
+    "market": [
+      "KR"
+    ],
+    "commercial": true,
+    "derivatives": true,
+    "allowShareAlike": true,
+    "allowKrOnly": true
+  },
+  "exclude": {
+    "alreadyInLibrary": true,
+    "authors": [],
+    "titles": []
+  },
+  "after": "enqueue"
+}
