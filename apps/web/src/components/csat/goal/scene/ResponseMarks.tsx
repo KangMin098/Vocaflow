@@ -41,7 +41,7 @@ export function ResponseMarks({ data, layout: l, selected, p }: { data: GuideSce
         const x = isSel ? lerp(0, 12, a) : box.x
         return (
           <g key={c.id} opacity={!isSel && l.trails[c.id]?.faded ? FADED : 1} data-first={first ? 'true' : undefined}>
-            <text x={x} y={box.y + (isSel ? lerp(baseY, 30, a) : baseY)} fontSize={nameSize} fontWeight={700} fill={INK}>{c.name}{c.gate ? " ◆" : ""}</text>
+            <text x={x} y={box.y + (isSel ? lerp(baseY, 30, a) : baseY)} fontSize={nameSize} fontWeight={700} fill={INK} {...HALO}>{c.name}{c.gate ? <tspan fill={INK} fillOpacity={1} data-gate="true">{' ◆'}</tspan> : null}</text>
             {/* 합계는 줄 끝 — 고르면 큰 숫자에 자리를 내준다 */}
             <text x={box.x + (isSel ? l.contentRight : box.w)} y={box.y + 18} fontSize={17} fontWeight={600} fill={SOFT} textAnchor="end" opacity={isSel ? 1 - a : 1} style={{ fontVariantNumeric: 'tabular-nums' }}>{c.correct}/{c.n}</text>
           </g>
@@ -70,6 +70,9 @@ export function ResponseMarks({ data, layout: l, selected, p }: { data: GuideSce
   )
 }
 
+/** 글자 뒤 흰 테두리 — 길에서 내려오는 끈이 어떤 길(지금 · 지난 회차)에서든 글자 위로 지나가지 않게(검수 묶음8 ①) */
+export const HALO = { stroke: '#fff', strokeWidth: 6, strokeLinejoin: 'round' as const, paintOrder: 'stroke' as const }
+
 /** 문항이 모자란 자리의 투명도 — 정해지지 않은 자리임을 모양으로(빈 네모 · 말과 함께) */
 export const FADED = 0.5
 
@@ -80,7 +83,7 @@ export function TrailMarks({ id, t }: { id: string; t: Trail }) {
       <g opacity={t.faded ? FADED : 1}>
         {t.pending.map((b, i) => <rect key={i} data-pending="true" x={b.x + 1} y={b.y + 1} width={b.w - 2} height={b.h - 2} rx={b.w * 0.18} fill="#fff" stroke={INK} strokeWidth={1.5} strokeDasharray="3 3" />)}
       </g>
-      {t.label && <text x={t.label.x} y={t.label.y} fontSize={13} fontWeight={600} fill={SOFT}>{t.label.text}</text>}
+      {t.label && <text x={t.label.x} y={t.label.y} fontSize={13} fontWeight={600} fill={SOFT} {...HALO} data-halo="true">{t.label.text}</text>}
       {t.dots.map((d, i) => <circle key={i} data-step={d.filled ? 'done' : 'left'} cx={d.x} cy={d.y} r={d.r} fill={d.filled ? INK : '#fff'} stroke={INK} strokeWidth={1.5} />)}
     </g>
   )
