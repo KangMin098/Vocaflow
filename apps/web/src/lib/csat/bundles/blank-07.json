@@ -1,0 +1,469 @@
+{
+  "id": "blank-07",
+  "version": 1,
+  "typeId": "R-BLANK",
+  "title": "빈칸 추론 — 앞 문장의 말을 다른 자리로 옮긴 빈칸",
+  "items": [
+    {
+      "id": "M2606#34",
+      "role": "study",
+      "analysisVersion": 4
+    },
+    {
+      "id": "M2706#31",
+      "role": "study",
+      "analysisVersion": 4
+    },
+    {
+      "id": "M2609#31",
+      "role": "transfer",
+      "analysisVersion": 5,
+      "src": "M2606#34"
+    }
+  ],
+  "selection": "두 공부 문항은 같은 관계(빈칸 앞 문장에 같은 대상을 말하는 말이 이미 있고, 빈칸은 그 말을 다른 낱말로 옮긴다)를 쓰지만 옮기는 방식이 다르다. M2606#34 는 Moving up in scale 로 일상의 spatial circumstances 를 큰 규모로 옮긴다. M2706#31 은 usually for contemplation, research, display 처럼 목적이 붙은 상태를 한 낱말로 접는다. 전이 M2609#31 은 뒤의 크기 순서 배치가 빈칸의 장치를 다시 말하는 글이다. 세 문항 모두 blank-01 에 쓰이지 않았다.",
+  "task": {
+    "prompt": "이 유형이 재는 관계는 무엇일까요?",
+    "options": [
+      "빈칸 문장 안의 낱말과 소리가 비슷한 선지를 고른다",
+      "빈칸 앞에서 같은 대상을 말한 말을 찾고, 그 말을 규모 · 낱말만 바꿔 옮긴 선지를 넣어 읽어 고른다",
+      "빈칸 뒤 사례 하나에만 맞는 선지를 고른다"
+    ],
+    "accept": 1,
+    "why": "빈칸은 앞에서 이미 말한 대상을 다른 자리에서 다시 부르는 말입니다. 규모가 커지거나 한 낱말로 접혀도, 같은 대상을 같은 방향으로 말해야 합니다."
+  },
+  "scene": {
+    "ask": "틀",
+    "past": "누적된 말",
+    "twist": "뒤집힌 방향"
+  },
+  "roleLabels": {
+    "background": "도입",
+    "claim": "주장",
+    "concession": "양보",
+    "support": "뒷받침",
+    "example": "사례",
+    "qualifier": "한정",
+    "blank": "빈칸 문장"
+  },
+  "itemNotes": {
+    "M2606#34": {
+      "gate": {
+        "stack": "가장 단순한 일상에도 공간 상황을 알아야 한다 — 규모를 키워도 마찬가지",
+        "frame": "without some awareness of",
+        "flips": false,
+        "note": "틀은 뒤집지 않는다 — Moving up in scale 은 같은 말을 더 큰 규모에 적용",
+        "answer": {
+          "piece": "현상이 지표에 어떻게 배열되는가",
+          "through": "지표 위 배열을 모르면 사업 · 정책 판단이 어렵다",
+          "agree": true
+        },
+        "lures": {
+          "1": {
+            "piece": "문화 간 갈등이 왜 늘까",
+            "through": "갈등이 왜 늘지 모르면 판단이 어렵다",
+            "agree": false
+          },
+          "3": {
+            "piece": "자원이 언제 바닥날까",
+            "through": "자원 고갈 시기를 모르면 판단이 어렵다",
+            "agree": false
+          },
+          "4": {
+            "piece": "어느 곳이 기후로 피해를 입었나",
+            "through": "피해 지역을 모르면 판단이 어렵다",
+            "agree": false
+          },
+          "5": {
+            "piece": "누가 영토 결정 권한을 가지나",
+            "through": "결정권자를 모르면 판단이 어렵다",
+            "agree": false
+          }
+        }
+      },
+      "roles": [
+        "claim",
+        "support",
+        "support",
+        "support",
+        "support",
+        "blank",
+        "example",
+        "example"
+      ],
+      "evidence": [
+        4
+      ],
+      "support": [
+        3
+      ],
+      "frame": "일상(spatial circumstances) → Moving up in scale 빈칸 — 같은 말의 규모 확대",
+      "lureSpots": {
+        "1": [
+          7
+        ],
+        "3": [
+          5
+        ],
+        "4": [
+          2
+        ],
+        "5": [
+          7
+        ]
+      },
+      "lureHow": {
+        "1": "차별의 공간적 결과라는 목록 한 칸을 문화 간 갈등이 늘어난다는 예측으로 바꿨다",
+        "3": "사업 · 정책 판단이라는 말에서 자원 고갈이라는 지리 통념으로 넘어갔다",
+        "4": "on Earth 라는 겹치는 말로 끌었는데, 어느 곳이냐는 지문이 넘어서야 한다는 where 질문이다",
+        "5": "이주를 이해할 때 고려하는 여러 항목 중 하나인 영토의 정치 조직을 빈칸 전체로 키웠다"
+      },
+      "pairs": {
+        "answer": [
+          {
+            "from": "appreciation of spatial circumstances",
+            "to": "how phenomena are arranged",
+            "k": "근거"
+          },
+          {
+            "from": "Moving up in scale",
+            "to": "같은 말을 큰 규모로",
+            "k": "빈칸 틀",
+            "lid": "without some awareness of"
+          },
+          {
+            "from": "spatial arrangements",
+            "to": "arranged on Earth’s surface",
+            "k": "뒷받침"
+          }
+        ],
+        "lures": {
+          "1": [
+            {
+              "from": "차별의 공간적 결과",
+              "to": "갈등이 늘어난다",
+              "k": "대상",
+              "kind": "목록 한 칸 바꿈",
+              "keep": "discrimination"
+            }
+          ],
+          "3": [
+            {
+              "from": "공간 인식",
+              "to": "자원 고갈 시기",
+              "k": "축",
+              "kind": "상식 끼어듦",
+              "keep": "policy judgments"
+            }
+          ],
+          "4": [
+            {
+              "from": "why there 질문",
+              "to": "어느 곳이냐",
+              "k": "질문",
+              "kind": "질문 되돌림",
+              "keep": "on Earth"
+            }
+          ],
+          "5": [
+            {
+              "from": "고려 항목 하나",
+              "to": "결정 권한",
+              "k": "범위",
+              "kind": "한 칸을 전체로",
+              "keep": "territory"
+            }
+          ]
+        }
+      },
+      "cue": "가장 단순한 일상도 appreciation of spatial circumstances 를 요구하니, 큰 규모에서도 공간 배열을 알아야 한다"
+    },
+    "M2706#31": {
+      "gate": {
+        "stack": "보존은 목적을 위해 지금 상태를 지키는 일",
+        "frame": "prolong a(n) ___ state",
+        "flips": false,
+        "note": "틀은 뒤집지 않는다 — 늘이고 싶은 상태가 무엇인지가 빈칸",
+        "answer": {
+          "piece": "원하는",
+          "through": "변화를 다스려 원하는 상태를 오래 끈다",
+          "agree": true
+        },
+        "lures": {
+          "2": {
+            "piece": "불안정한",
+            "through": "변화를 다스려 불안정한 상태를 오래 끈다",
+            "agree": false
+          },
+          "3": {
+            "piece": "고립된",
+            "through": "변화를 다스려 고립된 상태를 오래 끈다",
+            "agree": false
+          },
+          "4": {
+            "piece": "자연의",
+            "through": "변화를 다스려 자연 상태를 오래 끈다",
+            "agree": false
+          },
+          "5": {
+            "piece": "연약한",
+            "through": "변화를 다스려 연약한 상태를 오래 끈다",
+            "agree": false
+          }
+        }
+      },
+      "roles": [
+        "claim",
+        "support",
+        "example",
+        "blank",
+        "claim",
+        "support",
+        "example"
+      ],
+      "evidence": [
+        1
+      ],
+      "support": [
+        3
+      ],
+      "lureSpots": {
+        "2": [
+          3
+        ],
+        "3": [
+          5
+        ],
+        "4": [
+          2
+        ],
+        "5": [
+          6
+        ]
+      },
+      "lureHow": {
+        "2": "빈칸 바로 앞 변화를 인정한다는 말에 기대 늘일 상태를 흔들리는 상태로 바꿨다",
+        "3": "최소한으로 손댄다는 보존론자 쪽 서술을 복원론자 문장에 끌어왔다",
+        "4": "복원 예시 가운데 생태계 하나만 보고 자연 상태를 떠올리게 했다",
+        "5": "보존론자가 그대로 두려는 낡은 악기의 상태를 복원론자가 늘일 상태로 옮겼다"
+      },
+      "pairs": {
+        "answer": [
+          {
+            "from": "maintain an object or system",
+            "to": "지키려는 상태",
+            "k": "근거"
+          },
+          {
+            "from": "usually for contemplation, research, display",
+            "to": "목적이 붙은 상태 = desired",
+            "k": "근거"
+          },
+          {
+            "from": "prolong",
+            "to": "원하는 상태만 늘인다",
+            "k": "빈칸 틀"
+          }
+        ],
+        "lures": {
+          "2": [
+            {
+              "from": "변화를 다스린다",
+              "to": "불안정한 상태를 늘인다",
+              "k": "방향",
+              "kind": "방향 뒤집힘",
+              "keep": "change"
+            }
+          ],
+          "3": [
+            {
+              "from": "보존론자의 최소 개입",
+              "to": "복원론자의 고립",
+              "k": "주체",
+              "kind": "주체 바뀜",
+              "keep": "minimally"
+            }
+          ],
+          "4": [
+            {
+              "from": "악기 · 그림 · 생태계",
+              "to": "자연 상태",
+              "k": "범위",
+              "kind": "범위 밖",
+              "keep": "ecosystem"
+            }
+          ],
+          "5": [
+            {
+              "from": "보존론자가 두는 낡은 상태",
+              "to": "복원론자가 늘일 상태",
+              "k": "주체",
+              "kind": "주체 바뀜",
+              "keep": "deteriorated"
+            }
+          ]
+        }
+      },
+      "cue": "지키는 상태에 usually for contemplation, research, display 처럼 목적이 붙으니 늘일 상태는 바라는 상태다"
+    },
+    "M2609#31": {
+      "gate": {
+        "stack": "동물은 상대의 지각을 조작한다 — 포식자 앞에서, 그리고 짝짓기에서",
+        "frame": "utilize ___ in the mating domain",
+        "flips": false,
+        "note": "틀은 뒤집지 않는다 — 짝짓기에서 쓰는 장치가 무엇인지가 빈칸",
+        "answer": {
+          "piece": "지각의 치우침",
+          "through": "바우어새는 짝짓기에서 보는 쪽의 지각 치우침을 쓴다",
+          "agree": true
+        },
+        "lures": {
+          "1": {
+            "piece": "유전적 변이",
+            "through": "바우어새는 짝짓기에서 유전 차이를 쓴다",
+            "agree": false,
+            "vocab": true
+          },
+          "3": {
+            "piece": "목소리 매력",
+            "through": "바우어새는 짝짓기에서 노랫소리를 쓴다",
+            "agree": false
+          },
+          "4": {
+            "piece": "장식 솜씨",
+            "through": "바우어새는 짝짓기에서 꾸미는 솜씨를 쓴다",
+            "agree": false
+          },
+          "5": {
+            "piece": "위치의 이점",
+            "through": "바우어새는 짝짓기에서 좋은 자리를 쓴다",
+            "agree": false,
+            "vocab": true
+          }
+        }
+      },
+      "roles": [
+        "claim",
+        "blank",
+        "support",
+        "support",
+        "support",
+        "support",
+        "support",
+        "support",
+        "support"
+      ],
+      "evidence": [
+        6
+      ],
+      "support": [
+        0,
+        7
+      ],
+      "lureSpots": {
+        "1": [
+          0
+        ],
+        "3": [
+          2
+        ],
+        "4": [
+          3
+        ],
+        "5": [
+          5
+        ]
+      },
+      "lureHow": {
+        "1": "진화했다는 말에서 유전을 떠올리게 했지만, 지문의 장치는 물건 배치가 만드는 착시다",
+        "3": "짝짓기 과시에서 노래를 떠올리게 했지만, 장치는 모두 눈에 보이는 것이다",
+        "4": "장식한다는 말이 지문에 그대로 있지만, 장식은 크기 착시를 만드는 수단일 뿐이다",
+        "5": "가깝게 · 멀게 놓는다는 말이 위치처럼 보이지만, 위치는 물건 크기에 따라 정해져 착시를 만든다"
+      },
+      "pairs": {
+        "answer": [
+          {
+            "from": "manipulate the perceptions",
+            "to": "perceptual biases",
+            "k": "빈칸 틀"
+          },
+          {
+            "from": "appears smaller than it actually is",
+            "to": "실제와 어긋난 지각",
+            "k": "근거"
+          }
+        ],
+        "lures": {
+          "1": [
+            {
+              "from": "animals have evolved",
+              "to": "genetic variations",
+              "k": "대상",
+              "kind": "지문 밖 연상",
+              "keep": "진화"
+            }
+          ],
+          "3": [
+            {
+              "from": "males display to females",
+              "to": "vocal attractiveness",
+              "k": "대상",
+              "kind": "시각 → 소리",
+              "keep": "과시"
+            }
+          ],
+          "4": [
+            {
+              "from": "decorate the avenue",
+              "to": "decorating skills",
+              "k": "범위",
+              "kind": "수단만",
+              "keep": "decorate"
+            }
+          ],
+          "5": [
+            {
+              "from": "placed closer to the bower",
+              "to": "locational advantages",
+              "k": "대상",
+              "kind": "배치 → 자리 이점",
+              "keep": "위치"
+            }
+          ]
+        }
+      },
+      "cue": "크기 순서로 물건을 놓아 바우어가 실제보다 작아 보이게 만드는 것이 짝짓기에서 쓰는 장치다"
+    }
+  },
+  "contrast": {
+    "same": [
+      "두 빈칸 모두 앞 문장에 같은 대상을 말한 말(공간 사정, 목적이 붙은 상태)이 이미 있었다",
+      "정답은 그 말을 다른 낱말로 옮겼다 — 현상이 지표면에 어떻게 놓였는가, 바라는 상태",
+      "오답은 화제 낱말(충돌, 자원, 불안정)을 빌려 앞 말과 다른 대상으로 갔다"
+    ],
+    "different": [
+      "지리 글은 Moving up in scale 로 일상의 공간 사정을 큰 규모로 옮겨 같은 말을 다시 했다",
+      "보존 글은 관조 · 연구 · 전시라는 목적이 붙은 상태를 바라는이라는 한 낱말로 접었다",
+      "한 글은 규모를 키웠고, 다른 글은 여러 말을 한 낱말로 줄였다"
+    ],
+    "marks": [
+      {
+        "item": "M2606#34",
+        "at": 4,
+        "note": "spatial — 앞의 같은 말"
+      },
+      {
+        "item": "M2706#31",
+        "at": 1,
+        "note": "display — 목적이 붙은 상태"
+      }
+    ]
+  },
+  "criterion": {
+    "rule": "빈칸 앞에서 같은 대상을 말한 말을 찾고, 빈칸이 그 말을 규모나 낱말만 바꿔 옮긴 것인지 넣어 읽어 본다.",
+    "condition": "빈칸 바로 앞 문장이 같은 대상을 다른 크기 · 다른 말로 이미 말했을 때",
+    "shortcut": "Moving up in scale · usually for 같은 넓히기 · 목적 표지를 찾아 그 앞 말을 적는다",
+    "breaks": "앞 문장이 같은 대상이 아니라 대비되는 대상을 말할 때, 목적이 여럿이라 한 낱말로 안 접힐 때",
+    "fallback": "빈칸 문장의 주어가 무엇을 하려는지 적고, 앞 문장 가운데 같은 주어 · 같은 대상을 말한 문장을 골라 선지를 넣어 읽는다"
+  }
+}

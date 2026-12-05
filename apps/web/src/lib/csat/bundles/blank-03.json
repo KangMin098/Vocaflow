@@ -1,0 +1,468 @@
+{
+  "id": "blank-03",
+  "version": 1,
+  "typeId": "R-BLANK",
+  "title": "빈칸 추론 — 글 머리 빈칸을 뒤가 풀어 주는 글",
+  "items": [
+    {
+      "id": "2025#31",
+      "role": "study",
+      "analysisVersion": 4
+    },
+    {
+      "id": "M2609#34",
+      "role": "study",
+      "analysisVersion": 4
+    },
+    {
+      "id": "M2609#33",
+      "role": "transfer",
+      "analysisVersion": 5,
+      "src": "2025#31"
+    }
+  ],
+  "selection": "두 공부 문항은 같은 관계(빈칸이 첫 문장이고 뒤 문장들이 같은 말을 풀어 준다)를 쓰지만 단서가 다르다. 2025#31 은 inhabit · drawn into · shares 처럼 비슷한 묘사가 쌓여 같은 말을 되풀이한다. M2609#34 는 예시 하나 뒤 hence 결론(추첨이 필요하다)으로 접는다. 전이 M2609#33 은 글 머리 빈칸 뒤에 습지를 숲으로 바꾼 사례가 오는 글이다. 세 문항 모두 blank-01 에 쓰이지 않았다.",
+  "task": {
+    "prompt": "이 유형이 재는 관계는 무엇일까요?",
+    "options": [
+      "글 머리 빈칸이면 첫 문장 낱말만으로 선지를 고른다",
+      "뒤에서 되풀이되는 말이나 예시 뒤 결론을 모아 한 말로 접고, 넣어 읽어 같은 뜻인 선지를 고른다",
+      "뒤 문장에 가장 자주 나온 낱말이 든 선지를 고른다"
+    ],
+    "accept": 1,
+    "why": "글 머리 빈칸은 글 전체가 풀어 주는 자리입니다. 비슷한 묘사가 되풀이되면 그것을 접고, 예시가 오면 예시 뒤 결론 문장까지 가서 접습니다."
+  },
+  "scene": {
+    "ask": "틀",
+    "past": "누적된 말",
+    "twist": "뒤집힌 방향"
+  },
+  "roleLabels": {
+    "background": "도입",
+    "claim": "주장",
+    "concession": "양보",
+    "support": "뒷받침",
+    "example": "사례",
+    "qualifier": "한정",
+    "blank": "빈칸 문장",
+    "contrast": "대비"
+  },
+  "itemNotes": {
+    "2025#31": {
+      "gate": {
+        "stack": "이야기에 빠져들고 인물과 감정을 나눈다 = 독자 자신이 끌려 들어간 상태",
+        "frame": "it fosters in readers",
+        "flips": false,
+        "note": "틀은 뒤집지 않는다 — 문학이 독자 안에 기르는 것이 빈칸",
+        "answer": {
+          "piece": "개인의 관여",
+          "through": "문학은 독자 안에 몸소 빠져드는 마음을 길러 언어 학습을 돕는다",
+          "agree": true
+        },
+        "lures": {
+          "2": {
+            "piece": "다른 관점",
+            "through": "문학은 독자 안에 다른 시각을 길러 언어 학습을 돕는다",
+            "agree": false
+          },
+          "3": {
+            "piece": "문학적 감수성",
+            "through": "문학은 독자 안에 문학 감각을 길러 언어 학습을 돕는다",
+            "agree": false
+          },
+          "4": {
+            "piece": "예술적 상상력",
+            "through": "문학은 독자 안에 예술 상상력을 길러 언어 학습을 돕는다",
+            "agree": false,
+            "vocab": true
+          },
+          "5": {
+            "piece": "언어적 통찰",
+            "through": "문학은 독자 안에 언어 구조를 꿰뚫는 눈을 길러 언어 학습을 돕는다",
+            "agree": false
+          }
+        }
+      },
+      "roles": [
+        "blank",
+        "background",
+        "contrast",
+        "support",
+        "support",
+        "support",
+        "support",
+        "support",
+        "claim"
+      ],
+      "evidence": [
+        7
+      ],
+      "support": [
+        4,
+        8
+      ],
+      "lureSpots": {
+        "2": [
+          3
+        ],
+        "3": [
+          0
+        ],
+        "4": [
+          3
+        ],
+        "5": [
+          6
+        ]
+      },
+      "lureHow": {
+        "2": "주의를 기계적인 면 너머로 옮긴다는 말을 다른 관점을 얻는다로 바꿨지만 지문은 관점을 말하지 않는다",
+        "3": "문학을 읽는다는 소재에서 문학 감각만 남겨, 사람 전체가 빠져든다는 넓이를 좁혔다",
+        "4": "상상하며 참여한다는 낱말을 예술적 상상력으로 옮겼다",
+        "5": "낱말 뜻을 짚는 일이 덜 중요해진다는 말을 언어 통찰이 커진다로 뒤집었다"
+      },
+      "pairs": {
+        "answer": [
+          {
+            "from": "drawn into the book",
+            "to": "빠져듦",
+            "k": "근거"
+          },
+          {
+            "from": "shares their emotional responses",
+            "to": "감정을 나눔",
+            "k": "근거"
+          },
+          {
+            "from": "the whole person",
+            "to": "personal involvement",
+            "k": "뒷받침"
+          }
+        ],
+        "lures": {
+          "2": [
+            {
+              "from": "shift the focus",
+              "to": "다른 관점",
+              "k": "대상",
+              "kind": "지문에 없는 대상",
+              "keep": "focus"
+            }
+          ],
+          "3": [
+            {
+              "from": "the whole person",
+              "to": "문학 감각만",
+              "k": "범위",
+              "kind": "범위 좁힘",
+              "keep": "문학"
+            }
+          ],
+          "4": [
+            {
+              "from": "Engaging imaginatively",
+              "to": "예술적 상상력",
+              "k": "낱말",
+              "kind": "낱말 옮김",
+              "keep": "imagine"
+            }
+          ],
+          "5": [
+            {
+              "from": "becomes less important",
+              "to": "언어 통찰",
+              "k": "방향",
+              "kind": "방향 뒤집힘",
+              "keep": "낱말 뜻"
+            }
+          ]
+        }
+      },
+      "cue": "독자가 인물 곁에 서서 감정을 함께 나눈다고 하니, 문학이 기르는 것은 몸소 빠져드는 관여다"
+    },
+    "M2609#34": {
+      "gate": {
+        "stack": "공정한 집합적 선택에는 추첨이 필요하다",
+        "frame": "certain cases ___ → For example",
+        "flips": false,
+        "note": "빈칸은 예시 앞의 일반 진술 — 예시가 문제와 해법을 둘 다 담는다",
+        "answer": {
+          "piece": "무작위화나 동점 처리 요구",
+          "through": "어떤 경우는 추첨 같은 동점 처리를 요구한다",
+          "agree": true
+        },
+        "lures": {
+          "2": {
+            "piece": "공정한 선택이 무효가 됨을 보임",
+            "through": "어떤 경우는 공정한 선택이 깨짐을 보여 준다",
+            "agree": false
+          },
+          "3": {
+            "piece": "결정론적 체계 필요",
+            "through": "어떤 경우는 결정론적 선발을 요구한다",
+            "agree": false
+          },
+          "4": {
+            "piece": "중립적 행위자에 의존",
+            "through": "어떤 경우는 중립적인 사람에게 기댄다",
+            "agree": false,
+            "vocab": true
+          },
+          "5": {
+            "piece": "민주주의의 예측 불가능성 이해",
+            "through": "어떤 경우는 민주주의의 불확실성 이해를 요구한다",
+            "agree": false
+          }
+        }
+      },
+      "roles": [
+        "blank",
+        "example",
+        "support",
+        "claim",
+        "support",
+        "support"
+      ],
+      "evidence": [
+        3
+      ],
+      "support": [
+        1,
+        4
+      ],
+      "lureSpots": {
+        "2": [
+          1
+        ],
+        "3": [
+          1
+        ],
+        "4": [
+          2
+        ],
+        "5": [
+          5
+        ]
+      },
+      "lureHow": {
+        "2": "예시의 앞 절반(공정성 조건을 어기지 않고는 고를 수 없다)만 빈칸에 올리고 해법(추첨)을 뺐다",
+        "3": "결정론적 방법이 없다는 말을 결정론적 체계가 필요하다는 말로 뒤집었다",
+        "4": "대안에 대한 공평을 뜻하는 중립성을 중립적인 사람으로 바꿨다",
+        "5": "추첨의 역사 사례인 민주주의를 빈칸의 특정 경우 전체로 넓혔다"
+      },
+      "pairs": {
+        "answer": [
+          {
+            "from": "Allowing lotteries",
+            "to": "randomization",
+            "k": "근거"
+          },
+          {
+            "from": "seems like a necessity",
+            "to": "call for",
+            "k": "근거"
+          },
+          {
+            "from": "resolved by drawing a lot",
+            "to": "tiebreaking",
+            "k": "뒷받침"
+          }
+        ],
+        "lures": {
+          "2": [
+            {
+              "from": "without violating one of two",
+              "to": "impartial selection invalidated",
+              "k": "범위",
+              "kind": "예시 앞 절반",
+              "keep": "공정성"
+            }
+          ],
+          "3": [
+            {
+              "from": "there is no deterministic way",
+              "to": "necessitate deterministic systems",
+              "k": "방향",
+              "kind": "없다 → 필요하다",
+              "keep": "deterministic"
+            }
+          ],
+          "4": [
+            {
+              "from": "neutrality requires impartiality",
+              "to": "neutral agents",
+              "k": "대상",
+              "kind": "대안 공평 → 사람",
+              "keep": "neutral"
+            }
+          ],
+          "5": [
+            {
+              "from": "the world’s first democracy",
+              "to": "unpredictability inherent in democracy",
+              "k": "범위",
+              "kind": "사례 → 일반",
+              "keep": "democracy"
+            }
+          ]
+        }
+      },
+      "cue": "예시가 두 사람 선호가 갈리는 경우를 보인 뒤, 그래서 공정한 선택에는 추첨이 필요하다고 맺는다"
+    },
+    "M2609#33": {
+      "gate": {
+        "stack": "숲이 더 다양해도 습지 · 초원에도 고유한 생물이 있다",
+        "frame": "should not necessarily be ___",
+        "flips": true,
+        "note": "틀이 뒤집는다 — 들어간 조각을 해서는 안 된다는 것이 필자 말",
+        "answer": {
+          "piece": "비숲을 숲으로 바꾸는 명분",
+          "through": "숲이 다양하다고 습지를 숲으로 바꿀 명분이 되어선 안 된다",
+          "agree": true
+        },
+        "lures": {
+          "1": {
+            "piece": "숲 확장의 가치 조사 근거",
+            "through": "숲이 다양하다고 숲 확장 가치를 조사할 근거가 되어선 안 된다",
+            "agree": false
+          },
+          "2": {
+            "piece": "생태계 전체로 기관 지원 확대",
+            "through": "숲이 다양하다고 기관 지원을 넓힐 근거가 되어선 안 된다",
+            "agree": false
+          },
+          "3": {
+            "piece": "외래종 도입 이유",
+            "through": "숲이 다양하다고 외래종을 들일 이유가 되어선 안 된다",
+            "agree": false
+          },
+          "4": {
+            "piece": "생태 풍요 증가의 증거",
+            "through": "숲이 다양하다고 풍요가 늘었다는 증거가 되어선 안 된다",
+            "agree": false,
+            "vocab": true
+          }
+        }
+      },
+      "roles": [
+        "blank",
+        "support",
+        "claim",
+        "example",
+        "example",
+        "example"
+      ],
+      "evidence": [
+        3
+      ],
+      "support": [
+        1,
+        2
+      ],
+      "lureSpots": {
+        "1": [
+          4
+        ],
+        "2": [
+          5
+        ],
+        "3": [
+          5
+        ],
+        "4": [
+          1
+        ]
+      },
+      "lureHow": {
+        "1": "숲을 늘리는 일이 바람직하다는 문장을 끌어와 가치 조사로 바꿨다 — 조사를 막을 이유는 지문에 없다",
+        "2": "위원회라는 기관만 빌려 지원을 넓힌다는 지문에 없는 행위를 만들었다",
+        "3": "생태학자들의 세 가지 불만 중 하나인 외래 수종을 빈칸 전체로 올렸다",
+        "4": "숲이 더 풍부하다는 말을 풍요를 늘리는 증거로 바꿨다 — 쟁점은 다른 생태계를 숲으로 바꾸는 일이다"
+      },
+      "pairs": {
+        "answer": [
+          {
+            "from": "turning them into forests",
+            "to": "converting nonforests into forests",
+            "k": "근거"
+          },
+          {
+            "from": "have a unique biota too",
+            "to": "should not … be a justification",
+            "k": "빈칸 틀"
+          }
+        ],
+        "lures": {
+          "1": [
+            {
+              "from": "Increasing the extent of forests",
+              "to": "investigating the value",
+              "k": "행동",
+              "kind": "지문 밖 행위",
+              "keep": "forest expansion"
+            }
+          ],
+          "2": [
+            {
+              "from": "the Forestry Commission",
+              "to": "institutional aid",
+              "k": "행동",
+              "kind": "지문 밖 행위",
+              "keep": "기관"
+            }
+          ],
+          "3": [
+            {
+              "from": "composed of exotic trees",
+              "to": "introducing exotic species",
+              "k": "범위",
+              "kind": "불만 하나",
+              "keep": "exotic"
+            }
+          ],
+          "4": [
+            {
+              "from": "not as rich as",
+              "to": "ecological enrichment",
+              "k": "대상",
+              "kind": "풍부함 → 풍요 증가",
+              "keep": "rich"
+            }
+          ]
+        }
+      },
+      "cue": "숲 관리 기관이 습지를 물 빼고 비료 주고 울타리 쳐서 숲으로 바꾼 일이 문제 된 과정이다"
+    }
+  },
+  "contrast": {
+    "same": [
+      "두 빈칸 모두 글 머리 문장에 있었고, 뒤 문장들이 같은 말을 풀어 주었다",
+      "정답은 뒤에서 풀어 준 말을 한 말로 접었다 — 몸소 빠져드는 관여, 무작위나 다른 결정 수단",
+      "오답은 뒤 낱말 하나(문학, 결정, 투표)를 빌려 접은 말과 다른 쪽으로 갔다"
+    ],
+    "different": [
+      "문학 글은 글 속에 들어가 산다 · 끌려 들어간다 · 감정을 나눈다처럼 비슷한 묘사가 여러 번 쌓였다",
+      "투표 글은 둘이 서로 다른 쪽을 고르는 예시 하나 뒤에, 그래서 추첨이 필요하다는 결론으로 접었다",
+      "한 글은 되풀이를 모아야 했고, 다른 글은 예시 다음 결론 문장까지 가야 했다"
+    ],
+    "marks": [
+      {
+        "item": "2025#31",
+        "at": 4,
+        "note": "inhabit — 되풀이되는 묘사"
+      },
+      {
+        "item": "M2609#34",
+        "at": 3,
+        "note": "lotteries — 예시 뒤 결론"
+      }
+    ]
+  },
+  "criterion": {
+    "rule": "글 머리 빈칸은 뒤가 풀어 준다. 되풀이되는 말을 모아 접거나 예시 뒤 결론 문장을 찾아, 넣어 읽어 같은 뜻인 선지를 고른다.",
+    "condition": "빈칸이 글 머리 문장이고, 뒤에 비슷한 묘사가 되풀이되거나 예시와 결론이 이어질 때",
+    "shortcut": "뒤에서 두 번 이상 되풀이되는 말을 모은다",
+    "breaks": "뒤가 예시 하나뿐일 때, 되풀이되는 말이 화제일 뿐 빈칸 자리 말이 아닐 때",
+    "fallback": "예시가 무엇을 보여 주려고 나왔는지 한 줄로 적고, 그 줄과 같은 뜻인 선지를 넣어 읽는다"
+  }
+}

@@ -1,0 +1,373 @@
+{
+  "id": "insert-03",
+  "version": 1,
+  "typeId": "R-INSERT",
+  "title": "문장 삽입 — 표지 없이 뒤 문장이 깔고 가는 사건",
+  "items": [
+    {
+      "id": "2025#38",
+      "role": "study",
+      "analysisVersion": 5
+    },
+    {
+      "id": "M2609#39",
+      "role": "study",
+      "analysisVersion": 4
+    },
+    {
+      "id": "2024#39",
+      "role": "transfer",
+      "analysisVersion": 5,
+      "src": "2025#38"
+    }
+  ],
+  "selection": "표층 단서가 약한 삽입 문항 묶음(P4 규칙: 통하지 않는 범위). 두 공부 문항은 같은 관계(뒤 문장이 연결어 없이, 주어진 문장만 꺼내는 사건 · 문제를 전제로 깐다)를 쓰지만 단서가 다르다. 2025#38 은 Once the idea is released 가 정보 유출 위험을 전제로 깐다. M2609#39 는 피라미드 문장이 오래감만이 중요함은 아니라고 반박하려면 살아남음의 문제 제기가 먼저 있어야 한다. 전이 2024#39 는 유추가 깨지는 자리를 내용으로 찾는 글이다. 세 문항 모두 insert-01 에 쓰이지 않았다.",
+  "task": {
+    "prompt": "이 유형이 재는 관계는 무엇일까요?",
+    "options": [
+      "연결어가 없으면 글 맨 끝 자리에 넣는다",
+      "뒤 문장이 이미 일어난 일처럼 깔고 가는 사건 · 문제를 찾아, 그것을 처음 꺼내는 주어진 문장을 그 앞에 넣는다",
+      "주어진 문장의 화제 낱말이 처음 나오는 문장 앞에 넣는다"
+    ],
+    "accept": 1,
+    "why": "연결어가 없을 때도 뒤 문장은 앞에 있어야 할 사건이나 문제를 전제로 깝니다. 그 전제를 주어진 문장만 꺼낸다면, 주어진 문장이 바로 그 앞입니다."
+  },
+  "scene": {
+    "ask": "고리",
+    "past": "앞 논의",
+    "twist": "끊긴 곳"
+  },
+  "roleLabels": {
+    "given": "주어진 문장",
+    "background": "앞 논의",
+    "claim": "일반 진술",
+    "mechanism": "과정",
+    "support": "뒷받침",
+    "example": "사례",
+    "list": "열거",
+    "result": "결과",
+    "conclusion": "결론",
+    "analogy": "유추",
+    "break": "유추 깨짐"
+  },
+  "itemNotes": {
+    "2025#38": {
+      "roles": [
+        "given",
+        "claim",
+        "support",
+        "support",
+        "support",
+        "mechanism",
+        "result"
+      ],
+      "evidence": [
+        5
+      ],
+      "support": [
+        6
+      ],
+      "lureSpots": {
+        "1": [
+          2
+        ],
+        "2": [
+          3
+        ],
+        "3": [
+          4
+        ],
+        "5": [
+          6
+        ]
+      },
+      "lureHow": {
+        "1": "비밀을 택한다는 화제가 처음 서는 문장 앞에 위험 이야기를 세웠다",
+        "2": "비밀을 택하는 이유 They 문장 사이에 끼워 지시를 끊었다",
+        "3": "이유가 also 로 이어지는 나열 중간을 끊었다",
+        "5": "Such a predicament 바로 앞, 공개 뒤에 넣어 유출과 공개 차례를 뒤집었다"
+      },
+      "frame": "유출 위험 → 공개 → 그러한 곤경",
+      "pairs": {
+        "answer": [
+          {
+            "from": "however",
+            "to": "이유 나열에서 위험으로 꺾음",
+            "k": "앞 고리",
+            "hook": "back"
+          },
+          {
+            "from": "Once the idea is released",
+            "to": "유출 뒤 공개",
+            "k": "뒤 고리",
+            "hook": "fwd"
+          }
+        ],
+        "lures": {
+          "1": [
+            {
+              "from": "many innovators prefer",
+              "to": "화제 첫 문장 앞",
+              "k": "첫 소개",
+              "kind": "화제 먼저",
+              "keep": "비밀"
+            }
+          ],
+          "2": [
+            {
+              "from": "They may believe",
+              "to": "이유 문장 사이",
+              "k": "지시",
+              "kind": "지시 끊김",
+              "keep": "They"
+            }
+          ],
+          "3": [
+            {
+              "from": "They might also believe",
+              "to": "나열 중간",
+              "k": "열거",
+              "kind": "나열 끊김",
+              "keep": "also"
+            }
+          ],
+          "5": [
+            {
+              "from": "Such a predicament",
+              "to": "곤경 바로 앞",
+              "k": "차례",
+              "kind": "차례 뒤집힘",
+              "keep": "곤경"
+            }
+          ]
+        }
+      },
+      "cue": "Once the idea is released 는 앞에 유출 사건이 있어야 서니, 직원이 정보를 흘릴 위험이 바로 앞에 와야 한다"
+    },
+    "M2609#39": {
+      "frame": "살아남은 사료 열거 → 문제 제기 → but 대비 예시",
+      "roles": [
+        "given",
+        "claim",
+        "support",
+        "support",
+        "example",
+        "example",
+        "claim",
+        "conclusion"
+      ],
+      "evidence": [
+        4
+      ],
+      "support": [
+        3
+      ],
+      "lureSpots": {
+        "1": [
+          3
+        ],
+        "3": [
+          5
+        ],
+        "4": [
+          6
+        ],
+        "5": [
+          7
+        ]
+      },
+      "lureHow": {
+        "1": "앞뒤가 사료 이야기라 어울려 보이지만, 살아남다는 말이 처음 쓰이기도 전에 생존 문제가 나오게 된다",
+        "3": "뒤 문장의 사라진 문화가 주어진 문장과 뜻이 같아 보이지만, These 가 바로 앞 피라미드를 받아야 한다",
+        "4": "사료의 한계라는 논조가 같지만, 피라미드 예시가 그것이 증명할 일반 명제보다 앞서게 된다",
+        "5": "역사가의 문제라는 낱말이 겹치지만, 이미 해석 단계로 넘어간 뒤라 생존 문제로 되돌아가게 된다"
+      },
+      "pairs": {
+        "answer": [
+          {
+            "from": "artefacts that have survived",
+            "to": "주어진 문장이 받는 열거",
+            "k": "고리",
+            "hook": "that have survived",
+            "link": "what has survived"
+          },
+          {
+            "from": "not just a question of durability",
+            "to": "주어진 문장을 받는 대비",
+            "k": "고리",
+            "hook": "may not necessarily be more significant",
+            "link": "but historical significance"
+          }
+        ],
+        "lures": {
+          "1": [
+            {
+              "from": "Our picture of any period",
+              "to": "생존이 처음 쓰이기 전",
+              "k": "고리",
+              "kind": "주제어 먼저 나옴",
+              "keep": "사료"
+            }
+          ],
+          "3": [
+            {
+              "from": "These buildings were part",
+              "to": "These 와 피라미드 사이",
+              "k": "고리",
+              "kind": "지시어를 가름",
+              "keep": "사라진 것"
+            }
+          ],
+          "4": [
+            {
+              "from": "They are historical facts",
+              "to": "예시 뒤 일반 명제",
+              "k": "고리",
+              "kind": "예시가 먼저",
+              "keep": "사료의 한계"
+            }
+          ],
+          "5": [
+            {
+              "from": "Different historians may place",
+              "to": "해석 단계 뒤",
+              "k": "고리",
+              "kind": "논지 되돌아감",
+              "keep": "역사가"
+            }
+          ]
+        }
+      },
+      "cue": "살아남은 것이 꼭 더 중요하진 않다는 문제 제기가 있어야 피라미드 문장의 but 대비가 성립한다"
+    },
+    "2024#39": {
+      "roles": [
+        "given",
+        "claim",
+        "example",
+        "analogy",
+        "analogy",
+        "break",
+        "break"
+      ],
+      "evidence": [
+        4
+      ],
+      "support": [
+        5,
+        6
+      ],
+      "frame": "just as 로 유추 유지 → 짝 없는 생물 서술 → By contrast",
+      "lureSpots": {
+        "1": [
+          1,
+          2
+        ],
+        "2": [
+          2,
+          3
+        ],
+        "3": [
+          3,
+          4
+        ],
+        "5": [
+          5,
+          6
+        ]
+      },
+      "lureHow": {
+        "1": "돌연변이가 아직 나오지 않아 the analogy 가 가리킬 유추가 없다",
+        "2": "유추가 성립한다는 Similarly 바로 앞에 유추가 깨진다를 두었다",
+        "3": "however 가 겹쳐 보이지만, 그 문장은 just as 로 유추를 아직 유지한다",
+        "5": "By contrast 앞에 붙였지만, 그 앞의 생물 서술에 이미 책 쪽 짝이 없다"
+      },
+      "pairs": {
+        "answer": [
+          {
+            "from": "just as an accidental failure",
+            "to": "유추 유지 단계",
+            "k": "앞 고리",
+            "hook": "back"
+          },
+          {
+            "from": "A favorable mutation",
+            "to": "책 짝 없는 첫 서술",
+            "k": "뒤 고리",
+            "hook": "fwd"
+          }
+        ],
+        "lures": {
+          "1": [
+            {
+              "from": "책 이야기뿐",
+              "to": "the analogy",
+              "k": "앞 고리",
+              "kind": "받을 말 없음",
+              "keep": "the analogy"
+            }
+          ],
+          "2": [
+            {
+              "from": "Similarly",
+              "to": "깨진다",
+              "k": "뒤 고리",
+              "kind": "방향 부딪침",
+              "keep": "Similarly"
+            }
+          ],
+          "3": [
+            {
+              "from": "however 겹침",
+              "to": "유추 붕괴",
+              "k": "앞 고리",
+              "kind": "낱말 겹침",
+              "keep": "however"
+            }
+          ],
+          "5": [
+            {
+              "from": "짝 없는 생물 서술",
+              "to": "유지 구간에 남음",
+              "k": "뒤 고리",
+              "kind": "선언 늦음",
+              "keep": "By contrast"
+            }
+          ]
+        }
+      },
+      "cue": "just as 로 돌연변이와 오식을 아직 나란히 놓는 문장까지는 유추가 살아 있으니, 깨짐은 그 뒤다"
+    }
+  },
+  "contrast": {
+    "same": [
+      "두 문항 모두 정답 자리 뒤 문장 머리에 연결어가 없었다",
+      "뒤 문장은 주어진 문장만 꺼내는 사건(유출) · 문제(살아남음의 함정)를 이미 일어난 일처럼 깔고 갔다",
+      "오답 자리는 화제 낱말은 이어져도 뒤 문장의 전제가 비었다"
+    ],
+    "different": [
+      "비밀 글은 앞이 비밀의 이점이고, 주어진 문장이 however 로 그 이점을 위험으로 돌렸다",
+      "역사 글은 앞이 살아남은 사료 이야기이고, 주어진 문장이 그 살아남음을 문제로 세웠다",
+      "비밀 글의 뒤 문장은 사건을 깔았고(풀려나면), 역사 글의 뒤 문장은 반박을 했다(오래감만이 아니다)"
+    ],
+    "marks": [
+      {
+        "item": "2025#38",
+        "at": 5,
+        "note": "released — 깔고 가는 사건"
+      },
+      {
+        "item": "M2609#39",
+        "at": 4,
+        "note": "durability — 앞의 문제 제기를 요구"
+      }
+    ]
+  },
+  "criterion": {
+    "rule": "뒤 문장이 연결어 없이 깔고 가는 사건 · 문제를 찾고, 그것을 처음 꺼내는 주어진 문장을 바로 앞에 넣는다. 앞 문장과의 고리까지 걸리는지 본다.",
+    "condition": "후보 자리 뒤 문장에 연결어가 없고, 그 문장이 앞에 없는 사건 · 문제를 이미 일어난 일처럼 말할 때",
+    "shortcut": "자리마다 뒤 문장이 전제로 깐 사건을 적고, 그 사건이 앞에 이미 있는지 본다. 없는 자리가 후보다",
+    "breaks": "그 사건이 앞쪽 여러 곳에 흩어져 있을 때, 뒤 문장의 전제가 글 첫머리 화제 하나로도 채워질 때",
+    "fallback": "주어진 문장을 넣고 앞 → 주어진 문장 → 뒤를 한 줄로 읽는다. 앞을 받고 뒤로 넘기는 자리만 남긴다"
+  }
+}

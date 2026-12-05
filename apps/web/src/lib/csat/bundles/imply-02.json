@@ -1,0 +1,359 @@
+{
+  "id": "imply-02",
+  "version": 1,
+  "typeId": "R-IMPLY",
+  "title": "함축 의미 — 밑줄 문장 안의 조건이 정하는 뜻",
+  "items": [
+    {
+      "id": "2025#21",
+      "role": "study",
+      "analysisVersion": 4
+    },
+    {
+      "id": "M2609#21",
+      "role": "study",
+      "analysisVersion": 4
+    },
+    {
+      "id": "2024#21",
+      "role": "transfer",
+      "analysisVersion": 4,
+      "src": "2025#21"
+    }
+  ],
+  "selection": "두 공부 문항은 같은 관계(비유를 푸는 말이 밑줄과 같은 문장 안에 있다)를 쓰지만 단서가 다르다. 2025#21 은 while 절이 밑줄의 주어(이론에만 기댄 사람)를 정하고, 앞의 두 축이 빠진 쪽을 정한다. M2609#21 은 each time 조건이 주파수는 달라졌음을 박고, 앞의 Note names repeat 가 돌아오는 것이 이름임을 정한다. 전이 2024#21 은 밑줄 앞 일반 진술과 뒤 조건 문장이 비유를 정하는 글이다. 세 문항 모두 imply-01 에 쓰이지 않았다.",
+  "task": {
+    "prompt": "이 유형이 재는 관계는 무엇일까요?",
+    "options": [
+      "밑줄의 비유 낱말을 그대로 옮긴 선지를 고른다",
+      "밑줄 문장 안의 절 · 조건과 글의 두 축으로 비유를 풀고, 그 뜻과 방향이 같은 선지를 고른다",
+      "글에서 가장 많이 나온 화제가 들어간 선지를 고른다"
+    ],
+    "accept": 1,
+    "why": "밑줄은 글이 하려는 말을 비유로 바꾼 표현입니다. 비유의 주어와 조건은 밑줄 문장 안의 절이 정하고, 무엇이 빠지고 무엇이 남는지는 글이 세운 두 축이 정합니다."
+  },
+  "scene": {
+    "ask": "원래 뜻",
+    "past": "풀이 문장",
+    "twist": "어긋난 뜻"
+  },
+  "roleLabels": {
+    "underline": "밑줄",
+    "gloss": "풀이",
+    "background": "배경",
+    "claim": "주장",
+    "support": "뒷받침",
+    "example": "사례",
+    "result": "결과",
+    "topic": "화제 제시",
+    "problem": "문제"
+  },
+  "itemNotes": {
+    "2025#21": {
+      "roles": [
+        "background",
+        "background",
+        "claim",
+        "underline"
+      ],
+      "evidence": [
+        3
+      ],
+      "support": [
+        2
+      ],
+      "lureSpots": {
+        "1": [
+          2
+        ],
+        "2": [
+          2
+        ],
+        "4": [
+          3
+        ],
+        "5": [
+          2,
+          3
+        ]
+      },
+      "lureHow": {
+        "1": "역사와 교과 목록이 나오는 문장에서 전례를 따른다는 말을 만들었지만 밑줄과 이어지지 않는다",
+        "2": "실무와 이론이라는 두 축을 물질과 예술로 바꿔 놓았다",
+        "4": "이론만 붙든 사람의 잘못을 필요한 과목을 무시하는 사람의 잘못으로 바꿨다",
+        "5": "이론에만 기댄다는 말은 살렸지만, 빠진 실무를 말하지 않고 전통이 강조한 지식으로 흐렸다"
+      },
+      "frame": "밑줄 주어가 while 절 안에 있다 — 이론에만 기댄 사람",
+      "pairs": {
+        "answer": [
+          {
+            "from": "relied only upon theories",
+            "to": "pursuing the ideals",
+            "k": "뜻"
+          },
+          {
+            "from": "both practical and theoretical",
+            "to": "without the practical skills",
+            "k": "빠진 축"
+          }
+        ],
+        "lures": {
+          "1": [
+            {
+              "from": "history",
+              "to": "historical precedents",
+              "k": "대상",
+              "kind": "낱말 옮김",
+              "keep": "역사"
+            }
+          ],
+          "2": [
+            {
+              "from": "practical and theoretical",
+              "to": "material aspects over its artistic",
+              "k": "축",
+              "kind": "축 바뀜",
+              "keep": "건축"
+            }
+          ],
+          "4": [
+            {
+              "from": "relied only upon theories",
+              "to": "discounting the subjects",
+              "k": "주체",
+              "kind": "주체 바뀜",
+              "keep": "과목"
+            }
+          ],
+          "5": [
+            {
+              "from": "theories and scholarship",
+              "to": "abstract knowledge",
+              "k": "뜻",
+              "kind": "빠진 축 지움",
+              "keep": "이론"
+            }
+          ]
+        }
+      },
+      "cue": "이론과 학문에만 기댄 사람이 그림자를 쫓는다고 하니, 실무 없이 이상만 좇는다는 말이다"
+    },
+    "M2609#21": {
+      "frame": "집에 돌아온다 = 이름이 같은 음 · 주파수는 두 배",
+      "roles": [
+        "topic",
+        "gloss",
+        "gloss",
+        "gloss",
+        "support",
+        "example",
+        "example",
+        "underline"
+      ],
+      "evidence": [
+        1
+      ],
+      "support": [
+        2,
+        7
+      ],
+      "lureSpots": {
+        "1": [
+          3
+        ],
+        "2": [
+          7
+        ],
+        "4": [
+          4
+        ],
+        "5": [
+          1
+        ]
+      },
+      "lureHow": {
+        "1": "옥타브는 두 음 사이의 간격인데, 같은 옥타브 안의 차이를 알아낸다는 말로 바꿨다",
+        "2": "돌아온다를 문자 그대로 읽어 같은 주파수의 원래 음으로 바꿨다 — 밑줄 문장은 주파수가 두 배라고 한다",
+        "4": "돌아온다를 감수성 회복으로 바꿨다 — 손상도 회복도 지문에 없다",
+        "5": "이름이 같다는 절반은 맞지만 주파수 패턴을 만든다는 행위를 덧붙였다"
+      },
+      "pairs": {
+        "answer": [
+          {
+            "from": "Note names repeat",
+            "to": "named the same",
+            "k": "같은 것"
+          },
+          {
+            "from": "double a tone’s frequency",
+            "to": "with a different pitch",
+            "k": "다른 것"
+          }
+        ],
+        "lures": {
+          "1": [
+            {
+              "from": "is called the octave",
+              "to": "within the same octave",
+              "k": "대상",
+              "kind": "간격 → 간격 안",
+              "keep": "octave"
+            }
+          ],
+          "2": [
+            {
+              "from": "double a tone’s frequency",
+              "to": "identical frequency",
+              "k": "높이",
+              "kind": "두 배 → 같음",
+              "keep": "돌아옴"
+            }
+          ],
+          "4": [
+            {
+              "from": "the perceptual sense",
+              "to": "restored musical sensitivity",
+              "k": "행동",
+              "kind": "감각 → 감각 회복",
+              "keep": "돌아옴"
+            }
+          ],
+          "5": [
+            {
+              "from": "Note names repeat",
+              "to": "constructed frequency patterns",
+              "k": "행동",
+              "kind": "없는 행위 덧붙임",
+              "keep": "same name"
+            }
+          ]
+        }
+      },
+      "cue": "주파수를 두 배로 하면 높이는 달라져도 이름이 되풀이된다는 말이 밑줄 비유의 뜻을 정한다"
+    },
+    "2024#21": {
+      "roles": [
+        "claim",
+        "problem",
+        "claim",
+        "support",
+        "claim",
+        "support",
+        "underline",
+        "gloss"
+      ],
+      "evidence": [
+        4
+      ],
+      "support": [
+        2,
+        7
+      ],
+      "frame": "밑줄 앞 일반 진술 · 뒤 계란 풀이",
+      "lureSpots": {
+        "1": [
+          7
+        ],
+        "2": [
+          4
+        ],
+        "3": [
+          1
+        ],
+        "5": [
+          2
+        ]
+      },
+      "lureHow": {
+        "1": "붙지 않는다는 비유를 스트레스를 아예 겪지 않는다로 넓혔다",
+        "2": "넓은 시야라는 앞말은 살리고, 지문에 없는 원인 찾기를 목적으로 붙였다",
+        "3": "갇히지 말아야 할 대상을 스트레스 부분에서 긍정적인 면으로 바꿨다",
+        "5": "넓힘이 스트레스를 덜어 준다는 방향을 스트레스가 넓은 시야를 낳는다로 돌렸다"
+      },
+      "pairs": {
+        "answer": [
+          {
+            "from": "a widened focus turns down",
+            "to": "a larger view",
+            "k": "뜻"
+          },
+          {
+            "from": "won’t stick to the pan",
+            "to": "beyond its stressful aspects",
+            "k": "조건"
+          }
+        ],
+        "lures": {
+          "1": [
+            {
+              "from": "계란은 여전히 부친다",
+              "to": "never being confronted",
+              "k": "범위",
+              "kind": "범위 키움",
+              "keep": "stress"
+            }
+          ],
+          "2": [
+            {
+              "from": "스트레스 수준이 내려간다",
+              "to": "identify the cause",
+              "k": "목적",
+              "kind": "목적 덧붙임",
+              "keep": "broader perspective"
+            }
+          ],
+          "3": [
+            {
+              "from": "스트레스 부분에 갇힌다",
+              "to": "positive aspects",
+              "k": "대상",
+              "kind": "대상 뒤집힘",
+              "keep": "confining"
+            }
+          ],
+          "5": [
+            {
+              "from": "넓힘 → 스트레스 감소",
+              "to": "stress → wide view",
+              "k": "인과",
+              "kind": "화살표 뒤집힘",
+              "keep": "wide view"
+            }
+          ]
+        }
+      },
+      "cue": "주의를 넓히면 a broader perspective 에 놓여 스트레스가 덜 붙으니, 팬은 스트레스 너머까지 보는 시야다"
+    }
+  },
+  "contrast": {
+    "same": [
+      "두 글 모두 밑줄은 글 마지막 문장 안에 있었고, 비유를 푸는 말이 같은 문장 안에 함께 있었다",
+      "정답은 앞에서 세운 두 축(실무와 이론, 이름과 높이) 가운데 무엇이 남고 무엇이 달라지는지를 옮겼다",
+      "오답은 지문 낱말을 빌려 한쪽 축만 키우거나, 같은 것이 그대로 돌아온다고 바꿨다"
+    ],
+    "different": [
+      "건축 글은 while 절이 밑줄의 주어를 이론에만 기댄 사람으로 정했다",
+      "음 글은 주파수를 두 배로 할 때마다라는 조건이 붙어, 돌아오는 것이 주파수가 아니라 이름이었다",
+      "건축 글의 축은 한 문장에 나란히 세워졌고, 음 글의 축은 이름이 되풀이된다는 문장과 비슷하게 들린다는 문장에 나뉘어 있었다"
+    ],
+    "marks": [
+      {
+        "item": "2025#21",
+        "at": 2,
+        "note": "practical · theoretical — 두 축"
+      },
+      {
+        "item": "M2609#21",
+        "at": 7,
+        "note": "double — 높이는 달라진다"
+      }
+    ]
+  },
+  "criterion": {
+    "rule": "밑줄 문장 안의 절과 조건이 비유의 주어와 범위를 정한다. 그 주어가 글의 두 축 가운데 어느 쪽에 서는지 보고, 남는 것과 달라지는 것이 같은 선지를 고른다.",
+    "condition": "밑줄이 문장 끝 비유이고, 같은 문장에 while · when · each time 같은 절이 붙어 있을 때",
+    "shortcut": "밑줄 문장 안의 절부터 읽어 비유의 주어와 조건을 적는다",
+    "breaks": "밑줄이 절 없이 짧은 문장에 홀로 있을 때, 조건이 밑줄과 다른 대상을 말할 때",
+    "fallback": "글이 세운 두 축이나 대조를 적고, 밑줄의 비유가 어느 쪽을 가리키는지 사람 말로 풀어 선지와 대 본다"
+  }
+}

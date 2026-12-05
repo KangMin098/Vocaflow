@@ -1,0 +1,481 @@
+{
+  "id": "blank-05",
+  "version": 1,
+  "typeId": "R-BLANK",
+  "title": "빈칸 추론 — 문장 틀이 정하는 방향",
+  "items": [
+    {
+      "id": "M2706#33",
+      "role": "study",
+      "analysisVersion": 5
+    },
+    {
+      "id": "M2706#34",
+      "role": "study",
+      "analysisVersion": 5
+    },
+    {
+      "id": "M2606#33",
+      "role": "transfer",
+      "analysisVersion": 5,
+      "src": "M2706#33"
+    }
+  ],
+  "selection": "두 공부 문항은 같은 관계(빈칸 문장의 구문 틀이 빈칸 말의 방향 · 자리를 정하고, 내용은 지문의 다른 문장이 채운다)를 쓰지만 틀이 다르다. M2706#33 은 The more … 비례 틀이고 뒤 문장 the greater … the more biased 가 방향을 확정한다. M2706#34 는 not only A but B 틀이고 B 자리는 앞의 future presence 믿음이 채운다. 전이 M2606#33 은 For a brief moment … but 틀이 시간 길이로 이득과 손실을 가르는 글이다. 세 문항 모두 blank-01 에 쓰이지 않았다.",
+  "task": {
+    "prompt": "이 유형이 재는 관계는 무엇일까요?",
+    "options": [
+      "틀은 무시하고 지문 낱말이 많이 든 선지를 고른다",
+      "빈칸 문장의 틀(비례 · 짝 · 대비)로 방향과 자리를 정하고, 같은 말을 한 지문 문장으로 내용을 채워 넣어 읽는다",
+      "빈칸 앞 반쪽과 같은 낱말을 되풀이하는 선지를 고른다"
+    ],
+    "accept": 1,
+    "why": "비례 · 짝 · 대비 틀은 빈칸에 올 말의 방향과 자리를 정합니다. 틀은 방향만 주므로, 내용은 같은 말을 한 지문 문장에서 가져와야 합니다."
+  },
+  "scene": {
+    "ask": "틀",
+    "past": "누적된 말",
+    "twist": "뒤집힌 방향"
+  },
+  "roleLabels": {
+    "background": "도입",
+    "claim": "주장",
+    "concession": "양보",
+    "support": "뒷받침",
+    "example": "사례",
+    "qualifier": "한정",
+    "blank": "빈칸 문장"
+  },
+  "itemNotes": {
+    "M2706#33": {
+      "gate": {
+        "stack": "감정이 크면 조금만 닮아도 그것으로 본다",
+        "frame": "The more affected one is, ___",
+        "flips": false,
+        "note": "틀은 비례 — 감정이 커질수록 무엇이 어떻게 변하는지가 빈칸",
+        "answer": {
+          "piece": "필요한 닮음이 줄어든다",
+          "through": "감정에 휩쓸릴수록 그것으로 보이는 데 닮음이 덜 필요하다",
+          "agree": true
+        },
+        "lures": {
+          "1": {
+            "piece": "차이를 찾을 기회",
+            "through": "감정에 휩쓸릴수록 차이를 더 찾는다",
+            "agree": false
+          },
+          "3": {
+            "piece": "닮음이 사라지는 속도",
+            "through": "감정에 휩쓸릴수록 닮음이 빨리 사라진다",
+            "agree": false
+          },
+          "4": {
+            "piece": "세상을 있는 그대로",
+            "through": "감정에 휩쓸릴수록 세상을 있는 그대로 본다",
+            "agree": false
+          },
+          "5": {
+            "piece": "감정이 풀리는 속도",
+            "through": "감정에 휩쓸릴수록 감정이 덜 천천히 풀린다",
+            "agree": false
+          }
+        }
+      },
+      "roles": [
+        "claim",
+        "claim",
+        "example",
+        "example",
+        "support",
+        "example",
+        "blank",
+        "support",
+        "claim"
+      ],
+      "evidence": [
+        4
+      ],
+      "support": [
+        5,
+        8
+      ],
+      "frame": "비례 틀 — 뒤의 the greater … the more biased 가 방향을 확정",
+      "lureSpots": {
+        "1": [
+          7
+        ],
+        "3": [
+          4
+        ],
+        "4": [
+          0,
+          8
+        ],
+        "5": [
+          1,
+          8
+        ]
+      },
+      "lureHow": {
+        "1": "감각 기관이 닮음과 차이를 견준다는 말에서 차이를 가져와, 부정확하게 가린다는 뒤 말과 반대로 놓았다",
+        "3": "얼마나 닮았나라는 양의 축을 시간이 지나며 사라진다는 축으로 바꿨다",
+        "4": "지각이 쉬는 동안 상상이 일한다는 글 앞머리에서 감정이 없으면 정확하다는 대칭을 끌어냈다",
+        "5": "감정이라는 낱말만 얹고 감정이 풀려나는 속도라는 지문에 없는 축을 만들었다"
+      },
+      "pairs": {
+        "answer": [
+          {
+            "from": "a small similarity",
+            "to": "the less similarity",
+            "k": "근거"
+          },
+          {
+            "from": "misidentification … as that thing",
+            "to": "for the thing to appear",
+            "k": "근거"
+          },
+          {
+            "from": "the more biased",
+            "to": "비례 방향",
+            "k": "빈칸 틀"
+          }
+        ],
+        "lures": {
+          "1": [
+            {
+              "from": "부정확하게 가린다",
+              "to": "차이를 더 찾는다",
+              "k": "방향",
+              "kind": "방향 뒤집힘",
+              "keep": "differences"
+            }
+          ],
+          "3": [
+            {
+              "from": "닮음의 양",
+              "to": "닮음이 사라지는 속도",
+              "k": "축",
+              "kind": "축 바뀜",
+              "keep": "similarity"
+            }
+          ],
+          "4": [
+            {
+              "from": "더 치우친다",
+              "to": "있는 그대로 본다",
+              "k": "방향",
+              "kind": "방향 뒤집힘",
+              "keep": "perception"
+            }
+          ],
+          "5": [
+            {
+              "from": "지각이 치우친다",
+              "to": "감정이 풀리는 속도",
+              "k": "축",
+              "kind": "축 바뀜",
+              "keep": "emotions"
+            }
+          ]
+        }
+      },
+      "cue": "기대한 것과 a small similarity 만 있어도 그것으로 잘못 본다니 감정이 클수록 닮음은 덜 필요하다"
+    },
+    "M2706#34": {
+      "gate": {
+        "stack": "수표에 서명하며 작품이 미술 전체에서 앞으로 남을 자리를 믿는다",
+        "frame": "not only … but the conviction that ___",
+        "flips": false,
+        "note": "틀은 뒤집지 않는다 — 미적 판단에 더해 수집가가 믿는 것이 빈칸",
+        "answer": {
+          "piece": "미술이 갈 방향을 내다볼 수 있다",
+          "through": "수집가는 미술이 어디로 갈지 안다고 굳게 믿는다",
+          "agree": true
+        },
+        "lures": {
+          "2": {
+            "piece": "작가가 믿을 만하다",
+            "through": "수집가는 작가가 믿을 만하다고 굳게 믿는다",
+            "agree": false
+          },
+          "3": {
+            "piece": "작품이 그 시대를 말한다",
+            "through": "수집가는 작품이 그 시대를 말한다고 굳게 믿는다",
+            "agree": false
+          },
+          "4": {
+            "piece": "곧 이익이 난다",
+            "through": "수집가는 곧 이익이 난다고 굳게 믿는다",
+            "agree": false,
+            "vocab": true
+          },
+          "5": {
+            "piece": "독창성은 흔들리지 않는다",
+            "through": "수집가는 작품의 독창성이 흔들리지 않는다고 굳게 믿는다",
+            "agree": false
+          }
+        }
+      },
+      "roles": [
+        "claim",
+        "support",
+        "claim",
+        "support",
+        "support",
+        "claim",
+        "blank"
+      ],
+      "evidence": [
+        2
+      ],
+      "support": [
+        3,
+        4
+      ],
+      "frame": "not only A but B — B 가 앞날의 믿음",
+      "lureSpots": {
+        "2": [
+          5
+        ],
+        "3": [
+          1,
+          2
+        ],
+        "4": [
+          0,
+          2
+        ],
+        "5": [
+          4
+        ]
+      },
+      "lureHow": {
+        "2": "작품을 고르는 판단을 수집가 자신의 행위라 했는데 지문에 없는 작가를 끌어들였다",
+        "3": "앞날의 자리를 믿는다는 말을 작품이 지금 시대를 말한다로 시간축을 바꿨다",
+        "4": "시장과 수표라는 낱말을 돈벌이로 읽게 하고 앞날을 당장으로 바꿨다",
+        "5": "지금의 합의는 거의 밀려날 것이라 했는데 가치가 흔들리지 않는다고 거꾸로 놓았다"
+      },
+      "pairs": {
+        "answer": [
+          {
+            "from": "asserts his belief",
+            "to": "he can predict",
+            "k": "근거"
+          },
+          {
+            "from": "the future presence of the work",
+            "to": "where art is going",
+            "k": "근거"
+          },
+          {
+            "from": "but the conviction that",
+            "to": "앞날의 믿음",
+            "k": "빈칸 틀"
+          }
+        ],
+        "lures": {
+          "2": [
+            {
+              "from": "수집가 자신의 행위",
+              "to": "작가에 대한 신뢰",
+              "k": "주체",
+              "kind": "주체 바뀜",
+              "keep": "the work"
+            }
+          ],
+          "3": [
+            {
+              "from": "앞날의 자리",
+              "to": "그 시대의 이야기",
+              "k": "때",
+              "kind": "때 바뀜",
+              "keep": "art history"
+            }
+          ],
+          "4": [
+            {
+              "from": "미술사의 자리",
+              "to": "당장의 이익",
+              "k": "낱말",
+              "kind": "낱말 끌어옴",
+              "keep": "check"
+            }
+          ],
+          "5": [
+            {
+              "from": "합의는 밀려난다",
+              "to": "흔들리지 않는다",
+              "k": "방향",
+              "kind": "방향 뒤집힘",
+              "keep": "consensus"
+            }
+          ]
+        }
+      },
+      "cue": "수표에 서명하는 순간 the future presence of the work 를 믿는다니 그는 미술의 앞날을 안다고 믿는 셈이다"
+    },
+    "M2606#33": {
+      "gate": {
+        "stack": "좁히기는 잠깐은 이득이지만, 너무 오래 좁혀 있으면 사고가 늘고 성과가 떨어진다",
+        "frame": "For a brief moment … but when we",
+        "flips": true,
+        "note": "틀이 뒤집힌다 — but 앞은 잠깐의 이득, 빈칸은 그 반대인 너무 오래",
+        "answer": {
+          "piece": "너무 오래 좁혀 있으면",
+          "through": "잠깐은 괜찮지만 너무 오래 좁혀 있으면 신호를 놓친다",
+          "agree": true
+        },
+        "lures": {
+          "1": {
+            "piece": "너무 많은 것에 흩어지면",
+            "through": "잠깐은 괜찮지만 여러 곳에 흩어지면 신호를 놓친다",
+            "agree": false
+          },
+          "2": {
+            "piece": "기기에 기대면",
+            "through": "잠깐은 괜찮지만 기기에 기대면 신호를 놓친다",
+            "agree": false
+          },
+          "3": {
+            "piece": "일을 마구 오가면",
+            "through": "잠깐은 괜찮지만 일을 오가면 신호를 놓친다",
+            "agree": false
+          },
+          "5": {
+            "piece": "감정을 못 다스리면",
+            "through": "잠깐은 괜찮지만 감정을 못 다스리면 신호를 놓친다",
+            "agree": false
+          }
+        }
+      },
+      "roles": [
+        "claim",
+        "example",
+        "claim",
+        "support",
+        "support",
+        "blank",
+        "support",
+        "support",
+        "support"
+      ],
+      "evidence": [
+        7
+      ],
+      "support": [
+        6
+      ],
+      "frame": "For a brief moment(이득) ↔ but 빈칸(손실) — 시간 길이로 갈린다",
+      "lureSpots": {
+        "1": [
+          3
+        ],
+        "2": [
+          1
+        ],
+        "3": [
+          6
+        ],
+        "5": [
+          4
+        ]
+      },
+      "lureHow": {
+        "1": "좁히기는 방해 요소를 잘라 내는데, 신호를 놓치는 까닭을 너무 많은 자극으로 거꾸로 세웠다",
+        "2": "좁히기를 풀어 보인 와이파이 비유의 기기를 손실의 원인으로 옮겼다",
+        "3": "한 길에 갇혀 못 빠져나오는 상태를, 일을 마구 오가는 정반대 상태로 바꿨다",
+        "5": "좁히기의 이점인 동기 강도를 감정으로 읽게 해, 지문에 없는 감정 조절로 넘어갔다"
+      },
+      "pairs": {
+        "answer": [
+          {
+            "from": "stuck narrowed in for too long",
+            "to": "remain zoomed in for too long",
+            "k": "근거"
+          },
+          {
+            "from": "For a brief moment",
+            "to": "잠깐과 맞서는 너무 오래",
+            "k": "빈칸 틀",
+            "lid": "but when we"
+          },
+          {
+            "from": "get locked in on one path",
+            "to": "좁힌 채 머문다",
+            "k": "뒷받침"
+          }
+        ],
+        "lures": {
+          "1": [
+            {
+              "from": "방해를 잘라 낸다",
+              "to": "너무 많은 자극",
+              "k": "원인",
+              "kind": "원인 뒤집힘",
+              "keep": "distractions"
+            }
+          ],
+          "2": [
+            {
+              "from": "좁히기 비유",
+              "to": "기기 의존",
+              "k": "원인",
+              "kind": "비유를 원인으로",
+              "keep": "phone"
+            }
+          ],
+          "3": [
+            {
+              "from": "한 길에 갇힘",
+              "to": "일을 마구 오감",
+              "k": "상태",
+              "kind": "상태 뒤집힘",
+              "keep": "miss"
+            }
+          ],
+          "5": [
+            {
+              "from": "동기 강도",
+              "to": "감정 조절",
+              "k": "대상",
+              "kind": "화제 바꿈",
+              "keep": "intensity"
+            }
+          ]
+        }
+      },
+      "cue": "잠깐의 이득과 맞서는 자리라서, stuck narrowed in for too long 처럼 너무 오래 좁혀 있을 때가 빈칸이다"
+    }
+  },
+  "contrast": {
+    "same": [
+      "두 빈칸 모두 문장 틀(더할수록 더, A뿐 아니라 B)이 빈칸에 올 말의 방향과 자리를 먼저 정했다",
+      "내용은 지문의 다른 문장이 채웠다 — 작은 닮음만으로도 잘못 본다, 작품의 앞날을 믿는다",
+      "오답은 틀의 방향을 뒤집거나(더 많이 찾는다), 틀은 맞아도 지문에 없는 내용(당장의 이익)을 넣었다"
+    ],
+    "different": [
+      "감정 글은 비례 틀이라, 바로 뒤 문장의 the greater … the more 가 방향을 한 번 더 확정했다",
+      "수집가 글은 not only A but B 틀이라, B 자리는 앞쪽 수표 문장의 앞날 믿음이 채웠다",
+      "한 글은 방향을 빈칸 뒤에서, 다른 글은 내용을 빈칸 앞에서 가져왔다"
+    ],
+    "marks": [
+      {
+        "item": "M2706#33",
+        "at": 8,
+        "note": "greater — 비례의 방향"
+      },
+      {
+        "item": "M2706#34",
+        "at": 2,
+        "note": "future — B 자리를 채우는 말"
+      }
+    ]
+  },
+  "criterion": {
+    "rule": "빈칸 문장의 틀로 빈칸 말의 방향과 자리를 먼저 정하고, 같은 말을 한 지문 문장으로 내용을 채워 넣어 읽는다.",
+    "condition": "빈칸 문장이 The more … the more · not only … but · For a moment … but 같은 짝 틀일 때",
+    "shortcut": "틀의 반대편(빈칸이 아닌 쪽)부터 읽어 방향을 정한다",
+    "breaks": "틀은 방향만 주고 내용은 주지 않을 때, 틀 안에 부정어가 섞여 방향이 한 번 꺾일 때",
+    "fallback": "틀로 정한 방향을 한 줄로 적고, 그 방향과 같은 말을 한 지문 문장을 찾아 선지를 넣어 읽는다"
+  }
+}
