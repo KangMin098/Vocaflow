@@ -307,7 +307,7 @@ export const drafts = [
     We put on our life jackets and get in her small boat.
     We go slowly along the side of the lake.
     Then I hear it. "Peep, peep!"
-    Corn is near some tall grass.
+    Corn is near some long grass.
     And next to Corn, there is a mother duck with four little ones!
     Corn swims to them, and they all swim away together.
     "Corn has a family now," says Grandmother.`),
@@ -336,7 +336,7 @@ export const drafts = [
     "Is Corn OK?" I ask.
     Grandmother takes her coat. "Let's go and look."
     We look out of the door into the rain.
-    Near the tall grass, the ducks are all close together.
+    Near the long grass, the ducks are all close together.
     Corn is in the middle with its new family.`),
   S('v1-lake-boat', 7, 'The Tree After the Wind', `
     In the morning, the sky is blue again.

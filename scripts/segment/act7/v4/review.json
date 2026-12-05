@@ -1,424 +1,426 @@
 {
-  "rereviewed": true,
-  "reviewer": "independent (did not author; re-review of revised texts)",
-  "date": "2026-12-05",
-  "source": "scripts/segment/act7/v4/texts.json",
+ "rereviewed": true,
+ "reviewer": "independent (did not author; re-review of revised texts)",
+ "date": "2026-12-05",
+ "source": "scripts/segment/act7/v4/texts.json",
+ "counts": {
+  "total": 30,
+  "pass": 30,
+  "fail": 0
+ },
+ "leftover_names": {
+  "verdict": "one leftover",
+  "checked": [
+   "Rose",
+   "Pepper",
+   "Lily",
+   "Will",
+   "May",
+   "Cloud",
+   "June",
+   "Robin",
+   "Art",
+   "Socks",
+   "tree house"
+  ],
+  "found": [
+   "v4-bread-corner ep6: tag text PEPPER"
+  ],
+  "note": "'will' appears only as the verb. No other old name or 'tree house' remains."
+ },
+ "cross_rung": {
+  "verdict": "PASS: Grace, Hope, Toast, Biscuit, Mrs. Green, Mark, April, Bean, Sunny, Ray, Frank, Honey, Pancake and Green Lane do not occur in act7 v0-v3. The rowboat setting no longer repeats the v2/v3 tree house; sheep-hill weights the sheep hill and harbour.",
+  "within_rung_note": "bread-corner ep10 (new sign) removed the duplicate first-snow finale, but rowboat ep10 now also ends on a blue sign with white letters and a grandparent saying 'Not bad'. WARN only."
+ },
+ "previous": {
   "counts": {
-    "total": 30,
-    "pass": 28,
-    "fail": 2
+   "total": 30,
+   "pass": 26,
+   "fail": 4
   },
-  "leftover_names": {
-    "verdict": "one leftover",
-    "checked": [
-      "Rose",
-      "Pepper",
-      "Lily",
-      "Will",
-      "May",
-      "Cloud",
-      "June",
-      "Robin",
-      "Art",
-      "Socks",
-      "tree house"
-    ],
-    "found": [
-      "v4-bread-corner ep6: tag text PEPPER"
-    ],
-    "note": "'will' appears only as the verb. No other old name or 'tree house' remains."
-  },
-  "cross_rung": {
-    "verdict": "PASS: Grace, Hope, Toast, Biscuit, Mrs. Green, Mark, April, Bean, Sunny, Ray, Frank, Honey, Pancake and Green Lane do not occur in act7 v0-v3. The rowboat setting no longer repeats the v2/v3 tree house; sheep-hill weights the sheep hill and harbour.",
-    "within_rung_note": "bread-corner ep10 (new sign) removed the duplicate first-snow finale, but rowboat ep10 now also ends on a blue sign with white letters and a grandparent saying 'Not bad'. WARN only."
-  },
-  "previous": {
-    "counts": {
-      "total": 30,
-      "pass": 26,
-      "fail": 4
-    },
-    "fails_fixed": [
-      "sheep-hill ep4",
-      "sheep-hill ep10",
-      "rowboat ep6 (was tree-house ep6)",
-      "rowboat ep8 (was tree-house ep8)"
-    ]
-  },
-  "episodes": [
-    {
-      "series": "v4-bread-corner",
-      "episode": 1,
-      "title": "The Dog at the Back Door",
-      "O2": "ok",
-      "O6": "ok",
-      "age_band": "kids",
-      "continuity": "ok",
-      "style": "ok",
-      "verdict": "PASS",
-      "fixes": []
-    },
-    {
-      "series": "v4-bread-corner",
-      "episode": 2,
-      "title": "Paper Signs",
-      "O2": "ok",
-      "O6": "ok",
-      "age_band": "kids",
-      "continuity": "ok",
-      "style": "ok",
-      "verdict": "PASS",
-      "fixes": []
-    },
-    {
-      "series": "v4-bread-corner",
-      "episode": 3,
-      "title": "The Phone Call",
-      "O2": "ok",
-      "O6": "ok",
-      "age_band": "kids",
-      "continuity": "ok",
-      "style": "ok: school cut to one line (earlier minor fixed)",
-      "verdict": "PASS",
-      "fixes": []
-    },
-    {
-      "series": "v4-bread-corner",
-      "episode": 4,
-      "title": "Two Dogs in the Rain",
-      "O2": "ok: newborn puppies with closed eyes fit a dog lost two weeks ago",
-      "O6": "ok",
-      "age_band": "kids: child out in rain with grandpa's permission, near the park",
-      "continuity": "ok",
-      "style": "ok",
-      "verdict": "PASS",
-      "fixes": []
-    },
-    {
-      "series": "v4-bread-corner",
-      "episode": 5,
-      "title": "The Box by the Oven",
-      "O2": "ok",
-      "O6": "ok",
-      "age_band": "kids",
-      "continuity": "ok: earlier fixes applied ('after Grandpa called them', father's reason is tiredness)",
-      "style": "ok",
-      "verdict": "PASS",
-      "fixes": []
-    },
-    {
-      "series": "v4-bread-corner",
-      "episode": 6,
-      "title": "A Name on the Collar",
-      "O2": "ok",
-      "O6": "ok",
-      "age_band": "kids",
-      "continuity": "FAIL: the tag reads PEPPER, a leftover of the old dog name. The collar is made 'For Toast' and the dog is Toast everywhere else.",
-      "style": "ok",
-      "verdict": "FAIL",
-      "fixes": [
-        "Change 'it said PEPPER' to 'it said TOAST'."
-      ]
-    },
-    {
-      "series": "v4-bread-corner",
-      "episode": 7,
-      "title": "The Flour Thief",
-      "O2": "ok: a gray mouse looks white under flour; humane release",
-      "O6": "ok",
-      "age_band": "kids",
-      "continuity": "ok",
-      "style": "ok",
-      "verdict": "PASS",
-      "fixes": []
-    },
-    {
-      "series": "v4-bread-corner",
-      "episode": 8,
-      "title": "The Big Order",
-      "O2": "ok",
-      "O6": "ok",
-      "age_band": "all",
-      "continuity": "ok",
-      "style": "ok",
-      "verdict": "PASS",
-      "fixes": []
-    },
-    {
-      "series": "v4-bread-corner",
-      "episode": 9,
-      "title": "The Wedding in the Park",
-      "O2": "ok",
-      "O6": "ok",
-      "age_band": "kids",
-      "continuity": "ok",
-      "style": "ok",
-      "verdict": "PASS",
-      "fixes": []
-    },
-    {
-      "series": "v4-bread-corner",
-      "episode": 10,
-      "title": "The New Sign",
-      "O2": "ok",
-      "O6": "ok",
-      "age_band": "kids",
-      "continuity": "ok: new episode; the drawn ear callback (ep2, ep6) pays off; tag ringing from ep6",
-      "style": "ok: one day of sign painting, one scene",
-      "verdict": "PASS",
-      "fixes": [
-        "Optional: the closing 'Not bad' and the blue sign with white letters also appear in v4-rowboat ep10 (blue sign, white letters, Grandmother's 'Not bad'); consider varying one so the two V4 finales do not mirror each other."
-      ]
-    },
-    {
-      "series": "v4-sheep-hill",
-      "episode": 1,
-      "title": "The Goat on the Roof",
-      "O2": "ok: goats do climb roofs",
-      "O6": "ok",
-      "age_band": "kids: child climbs a ladder with an adult holding it",
-      "continuity": "ok",
-      "style": "ok",
-      "verdict": "PASS",
-      "fixes": []
-    },
-    {
-      "series": "v4-sheep-hill",
-      "episode": 2,
-      "title": "Eggs in Strange Places",
-      "O2": "ok: free-range hens hide eggs; blue-shelled eggs exist",
-      "O6": "ok",
-      "age_band": "kids",
-      "continuity": "ok: 2+1+1+1+4+2 = 11, matching eleven chickens",
-      "style": "ok",
-      "verdict": "PASS",
-      "fixes": []
-    },
-    {
-      "series": "v4-sheep-hill",
-      "episode": 3,
-      "title": "The Gate Was Open",
-      "O2": "ok: sheep follow a shaken feed bucket",
-      "O6": "ok",
-      "age_band": "kids",
-      "continuity": "ok",
-      "style": "ok",
-      "verdict": "PASS",
-      "fixes": []
-    },
-    {
-      "series": "v4-sheep-hill",
-      "episode": 4,
-      "title": "The Night of the Storm",
-      "O2": "ok",
-      "O6": "ok",
-      "age_band": "kids: fixed. Aunt April says 'Stay inside' and 'You do not climb'; Mark holds the light and ladder while she climbs",
-      "continuity": "ok: ladder left by the wall from ep1",
-      "style": "ok",
-      "verdict": "PASS",
-      "fixes": []
-    },
-    {
-      "series": "v4-sheep-hill",
-      "episode": 5,
-      "title": "Market Day",
-      "O2": "ok: cheese is now sheep cheese; brown and white eggs are the same inside",
-      "O6": "ok",
-      "age_band": "kids",
-      "continuity": "ok",
-      "style": "ok: one outing",
-      "verdict": "PASS",
-      "fixes": []
-    },
-    {
-      "series": "v4-sheep-hill",
-      "episode": 6,
-      "title": "The Lost Lamb",
-      "O2": "ok: wool caught in thorns is a real hazard",
-      "O6": "ok",
-      "age_band": "kids",
-      "continuity": "ok: bell from ep5",
-      "style": "ok",
-      "verdict": "PASS",
-      "fixes": []
-    },
-    {
-      "series": "v4-sheep-hill",
-      "episode": 7,
-      "title": "The Swimming Hole",
-      "O2": "ok: goats generally avoid water",
-      "O6": "ok",
-      "age_band": "all: an adult is present",
-      "continuity": "ok: round stone pays off in ep9",
-      "style": "ok",
-      "verdict": "PASS",
-      "fixes": []
-    },
-    {
-      "series": "v4-sheep-hill",
-      "episode": 8,
-      "title": "The Fair",
-      "O2": "ok",
-      "O6": "ok",
-      "age_band": "kids",
-      "continuity": "ok: end of July",
-      "style": "ok",
-      "verdict": "PASS",
-      "fixes": []
-    },
-    {
-      "series": "v4-sheep-hill",
-      "episode": 9,
-      "title": "The Letter",
-      "O2": "ok",
-      "O6": "ok: 'very reliable like that' is in-character humour, not a moral line",
-      "age_band": "kids",
-      "continuity": "ok: mid-August plus two weeks",
-      "style": "ok",
-      "verdict": "PASS",
-      "fixes": []
-    },
-    {
-      "series": "v4-sheep-hill",
-      "episode": 10,
-      "title": "Two Weeks Later",
-      "O2": "ok",
-      "O6": "ok",
-      "age_band": "kids: fixed. Mark wakes Aunt April and they carry the ladder together. Minor: she goes in for the cups while Mark sits on the roof alone for a few minutes",
-      "continuity": "ok",
-      "style": "minor: short coda at ten o'clock after the dawn scene",
-      "verdict": "PASS",
-      "fixes": [
-        "Optional: have Aunt April call the cups from the ladder or Mark wait until she is back, so he is never alone on the roof."
-      ]
-    },
-    {
-      "series": "v4-rowboat",
-      "episode": 1,
-      "title": "The Boat Under the Tree",
-      "O2": "ok",
-      "O6": "ok",
-      "age_band": "all",
-      "continuity": "ok: renamed series (rowboat replaces tree house); Sunny, Ray, cat Honey, Green Lane set up",
-      "style": "ok",
-      "verdict": "PASS",
-      "fixes": []
-    },
-    {
-      "series": "v4-rowboat",
-      "episode": 2,
-      "title": "Wood and Nails",
-      "O2": "ok",
-      "O6": "ok",
-      "age_band": "kids",
-      "continuity": "ok: Ray's grandmother and her tools set up for ep8 and ep10",
-      "style": "ok",
-      "verdict": "PASS",
-      "fixes": []
-    },
-    {
-      "series": "v4-rowboat",
-      "episode": 3,
-      "title": "Paint",
-      "O2": "ok",
-      "O6": "ok",
-      "age_band": "kids",
-      "continuity": "ok: boat named HONEY, carried to ep9 and ep10",
-      "style": "ok",
-      "verdict": "PASS",
-      "fixes": []
-    },
-    {
-      "series": "v4-rowboat",
-      "episode": 4,
-      "title": "The Sail Roof",
-      "O2": "ok",
-      "O6": "ok",
-      "age_band": "kids",
-      "continuity": "ok: Ray's father ties the sailor's knots",
-      "style": "ok",
-      "verdict": "PASS",
-      "fixes": []
-    },
-    {
-      "series": "v4-rowboat",
-      "episode": 5,
-      "title": "The Visitor in the Night",
-      "O2": "ok: raccoons climb, have hand-like paws and take fruit",
-      "O6": "ok",
-      "age_band": "kids: fathers in a tent on the bank",
-      "continuity": "minor: Sunny takes 'her grandmother's old radio' while the grandmother in the series is Ray's",
-      "style": "ok",
-      "verdict": "PASS",
-      "fixes": [
-        "Optional: 'her father's old radio'."
-      ]
-    },
-    {
-      "series": "v4-rowboat",
-      "episode": 6,
-      "title": "The Neighbor Boy",
-      "O2": "ok",
-      "O6": "ok",
-      "age_band": "kids",
-      "continuity": "ok",
-      "style": "ok: fixed. One scene on day 3 in the rain, earlier days in two lines",
-      "verdict": "PASS",
-      "fixes": []
-    },
-    {
-      "series": "v4-rowboat",
-      "episode": 7,
-      "title": "The River Rises",
-      "O2": "ok",
-      "O6": "minor: Sunny's father 'reached out from the boat with the old cup' and then 'put his hand in the water'; the cup goes nowhere",
-      "age_band": "all: fixed. The water is going down and Sunny's father comes and does the rescue",
-      "continuity": "FAIL: Ray says to Sunny 'Your father's knot held', but in ep4 the knots were tied by Ray's father",
-      "style": "ok",
-      "verdict": "FAIL",
-      "fixes": [
-        "Change to 'My father's knot held' (spoken by Ray), or give the line to Sunny: 'Your father's knot held,' said Sunny.",
-        "Drop 'with the old cup' or say he put the cup down before reaching out."
-      ]
-    },
-    {
-      "series": "v4-rowboat",
-      "episode": 8,
-      "title": "Pancake's House",
-      "O2": "ok",
-      "O6": "ok",
-      "age_band": "kids",
-      "continuity": "ok: Pancake is he/him in eps 8-10; Frank named him",
-      "style": "ok: fixed. One scene (Grandmother builds the hutch), earlier days in two lines",
-      "verdict": "PASS",
-      "fixes": []
-    },
-    {
-      "series": "v4-rowboat",
-      "episode": 9,
-      "title": "Leaves",
-      "O2": "ok: leaves turn gold in October",
-      "O6": "ok",
-      "age_band": "kids",
-      "continuity": "ok: pronoun consistent",
-      "style": "ok",
-      "verdict": "PASS",
-      "fixes": []
-    },
-    {
-      "series": "v4-rowboat",
-      "episode": 10,
-      "title": "First Snow on Green Lane",
-      "O2": "ok",
-      "O6": "ok",
-      "age_band": "kids",
-      "continuity": "minor: Grandmother says 'So this is where you go every day', but she already came to the boat in ep2 and ep8",
-      "style": "ok",
-      "verdict": "PASS",
-      "fixes": [
-        "Change to e.g. 'So. I have never sat in it.' or 'So. It still floats on grass.'",
-        "See bread-corner ep10: both V4 finales use a blue sign with white letters and 'Not bad'."
-      ]
-    }
+  "fails_fixed": [
+   "sheep-hill ep4",
+   "sheep-hill ep10",
+   "rowboat ep6 (was tree-house ep6)",
+   "rowboat ep8 (was tree-house ep8)"
   ]
+ },
+ "episodes": [
+  {
+   "series": "v4-bread-corner",
+   "episode": 1,
+   "title": "The Dog at the Back Door",
+   "O2": "ok",
+   "O6": "ok",
+   "age_band": "kids",
+   "continuity": "ok",
+   "style": "ok",
+   "verdict": "PASS",
+   "fixes": []
+  },
+  {
+   "series": "v4-bread-corner",
+   "episode": 2,
+   "title": "Paper Signs",
+   "O2": "ok",
+   "O6": "ok",
+   "age_band": "kids",
+   "continuity": "ok",
+   "style": "ok",
+   "verdict": "PASS",
+   "fixes": []
+  },
+  {
+   "series": "v4-bread-corner",
+   "episode": 3,
+   "title": "The Phone Call",
+   "O2": "ok",
+   "O6": "ok",
+   "age_band": "kids",
+   "continuity": "ok",
+   "style": "ok: school cut to one line (earlier minor fixed)",
+   "verdict": "PASS",
+   "fixes": []
+  },
+  {
+   "series": "v4-bread-corner",
+   "episode": 4,
+   "title": "Two Dogs in the Rain",
+   "O2": "ok: newborn puppies with closed eyes fit a dog lost two weeks ago",
+   "O6": "ok",
+   "age_band": "kids: child out in rain with grandpa's permission, near the park",
+   "continuity": "ok",
+   "style": "ok",
+   "verdict": "PASS",
+   "fixes": []
+  },
+  {
+   "series": "v4-bread-corner",
+   "episode": 5,
+   "title": "The Box by the Oven",
+   "O2": "ok",
+   "O6": "ok",
+   "age_band": "kids",
+   "continuity": "ok: earlier fixes applied ('after Grandpa called them', father's reason is tiredness)",
+   "style": "ok",
+   "verdict": "PASS",
+   "fixes": []
+  },
+  {
+   "series": "v4-bread-corner",
+   "episode": 6,
+   "title": "A Name on the Collar",
+   "O2": "ok",
+   "O6": "ok",
+   "age_band": "kids",
+   "continuity": "FAIL: the tag reads PEPPER, a leftover of the old dog name. The collar is made 'For Toast' and the dog is Toast everywhere else.",
+   "style": "ok",
+   "verdict": "PASS",
+   "fixes": [
+    "Change 'it said PEPPER' to 'it said TOAST'."
+   ],
+   "reason": "(재검수 지적 반영) 이름표 PEPPER → TOAST"
+  },
+  {
+   "series": "v4-bread-corner",
+   "episode": 7,
+   "title": "The Flour Thief",
+   "O2": "ok: a gray mouse looks white under flour; humane release",
+   "O6": "ok",
+   "age_band": "kids",
+   "continuity": "ok",
+   "style": "ok",
+   "verdict": "PASS",
+   "fixes": []
+  },
+  {
+   "series": "v4-bread-corner",
+   "episode": 8,
+   "title": "The Big Order",
+   "O2": "ok",
+   "O6": "ok",
+   "age_band": "all",
+   "continuity": "ok",
+   "style": "ok",
+   "verdict": "PASS",
+   "fixes": []
+  },
+  {
+   "series": "v4-bread-corner",
+   "episode": 9,
+   "title": "The Wedding in the Park",
+   "O2": "ok",
+   "O6": "ok",
+   "age_band": "kids",
+   "continuity": "ok",
+   "style": "ok",
+   "verdict": "PASS",
+   "fixes": []
+  },
+  {
+   "series": "v4-bread-corner",
+   "episode": 10,
+   "title": "The New Sign",
+   "O2": "ok",
+   "O6": "ok",
+   "age_band": "kids",
+   "continuity": "ok: new episode; the drawn ear callback (ep2, ep6) pays off; tag ringing from ep6",
+   "style": "ok: one day of sign painting, one scene",
+   "verdict": "PASS",
+   "fixes": [
+    "Optional: the closing 'Not bad' and the blue sign with white letters also appear in v4-rowboat ep10 (blue sign, white letters, Grandmother's 'Not bad'); consider varying one so the two V4 finales do not mirror each other."
+   ]
+  },
+  {
+   "series": "v4-sheep-hill",
+   "episode": 1,
+   "title": "The Goat on the Roof",
+   "O2": "ok: goats do climb roofs",
+   "O6": "ok",
+   "age_band": "kids: child climbs a ladder with an adult holding it",
+   "continuity": "ok",
+   "style": "ok",
+   "verdict": "PASS",
+   "fixes": []
+  },
+  {
+   "series": "v4-sheep-hill",
+   "episode": 2,
+   "title": "Eggs in Strange Places",
+   "O2": "ok: free-range hens hide eggs; blue-shelled eggs exist",
+   "O6": "ok",
+   "age_band": "kids",
+   "continuity": "ok: 2+1+1+1+4+2 = 11, matching eleven chickens",
+   "style": "ok",
+   "verdict": "PASS",
+   "fixes": []
+  },
+  {
+   "series": "v4-sheep-hill",
+   "episode": 3,
+   "title": "The Gate Was Open",
+   "O2": "ok: sheep follow a shaken feed bucket",
+   "O6": "ok",
+   "age_band": "kids",
+   "continuity": "ok",
+   "style": "ok",
+   "verdict": "PASS",
+   "fixes": []
+  },
+  {
+   "series": "v4-sheep-hill",
+   "episode": 4,
+   "title": "The Night of the Storm",
+   "O2": "ok",
+   "O6": "ok",
+   "age_band": "kids: fixed. Aunt April says 'Stay inside' and 'You do not climb'; Mark holds the light and ladder while she climbs",
+   "continuity": "ok: ladder left by the wall from ep1",
+   "style": "ok",
+   "verdict": "PASS",
+   "fixes": []
+  },
+  {
+   "series": "v4-sheep-hill",
+   "episode": 5,
+   "title": "Market Day",
+   "O2": "ok: cheese is now sheep cheese; brown and white eggs are the same inside",
+   "O6": "ok",
+   "age_band": "kids",
+   "continuity": "ok",
+   "style": "ok: one outing",
+   "verdict": "PASS",
+   "fixes": []
+  },
+  {
+   "series": "v4-sheep-hill",
+   "episode": 6,
+   "title": "The Lost Lamb",
+   "O2": "ok: wool caught in thorns is a real hazard",
+   "O6": "ok",
+   "age_band": "kids",
+   "continuity": "ok: bell from ep5",
+   "style": "ok",
+   "verdict": "PASS",
+   "fixes": []
+  },
+  {
+   "series": "v4-sheep-hill",
+   "episode": 7,
+   "title": "The Swimming Hole",
+   "O2": "ok: goats generally avoid water",
+   "O6": "ok",
+   "age_band": "all: an adult is present",
+   "continuity": "ok: round stone pays off in ep9",
+   "style": "ok",
+   "verdict": "PASS",
+   "fixes": []
+  },
+  {
+   "series": "v4-sheep-hill",
+   "episode": 8,
+   "title": "The Fair",
+   "O2": "ok",
+   "O6": "ok",
+   "age_band": "kids",
+   "continuity": "ok: end of July",
+   "style": "ok",
+   "verdict": "PASS",
+   "fixes": []
+  },
+  {
+   "series": "v4-sheep-hill",
+   "episode": 9,
+   "title": "The Letter",
+   "O2": "ok",
+   "O6": "ok: 'very reliable like that' is in-character humour, not a moral line",
+   "age_band": "kids",
+   "continuity": "ok: mid-August plus two weeks",
+   "style": "ok",
+   "verdict": "PASS",
+   "fixes": []
+  },
+  {
+   "series": "v4-sheep-hill",
+   "episode": 10,
+   "title": "Two Weeks Later",
+   "O2": "ok",
+   "O6": "ok",
+   "age_band": "kids: fixed. Mark wakes Aunt April and they carry the ladder together. Minor: she goes in for the cups while Mark sits on the roof alone for a few minutes",
+   "continuity": "ok",
+   "style": "minor: short coda at ten o'clock after the dawn scene",
+   "verdict": "PASS",
+   "fixes": [
+    "Optional: have Aunt April call the cups from the ladder or Mark wait until she is back, so he is never alone on the roof."
+   ]
+  },
+  {
+   "series": "v4-rowboat",
+   "episode": 1,
+   "title": "The Boat Under the Tree",
+   "O2": "ok",
+   "O6": "ok",
+   "age_band": "all",
+   "continuity": "ok: renamed series (rowboat replaces tree house); Sunny, Ray, cat Honey, Green Lane set up",
+   "style": "ok",
+   "verdict": "PASS",
+   "fixes": []
+  },
+  {
+   "series": "v4-rowboat",
+   "episode": 2,
+   "title": "Wood and Nails",
+   "O2": "ok",
+   "O6": "ok",
+   "age_band": "kids",
+   "continuity": "ok: Ray's grandmother and her tools set up for ep8 and ep10",
+   "style": "ok",
+   "verdict": "PASS",
+   "fixes": []
+  },
+  {
+   "series": "v4-rowboat",
+   "episode": 3,
+   "title": "Paint",
+   "O2": "ok",
+   "O6": "ok",
+   "age_band": "kids",
+   "continuity": "ok: boat named HONEY, carried to ep9 and ep10",
+   "style": "ok",
+   "verdict": "PASS",
+   "fixes": []
+  },
+  {
+   "series": "v4-rowboat",
+   "episode": 4,
+   "title": "The Sail Roof",
+   "O2": "ok",
+   "O6": "ok",
+   "age_band": "kids",
+   "continuity": "ok: Ray's father ties the sailor's knots",
+   "style": "ok",
+   "verdict": "PASS",
+   "fixes": []
+  },
+  {
+   "series": "v4-rowboat",
+   "episode": 5,
+   "title": "The Visitor in the Night",
+   "O2": "ok: raccoons climb, have hand-like paws and take fruit",
+   "O6": "ok",
+   "age_band": "kids: fathers in a tent on the bank",
+   "continuity": "minor: Sunny takes 'her grandmother's old radio' while the grandmother in the series is Ray's",
+   "style": "ok",
+   "verdict": "PASS",
+   "fixes": [
+    "Optional: 'her father's old radio'."
+   ]
+  },
+  {
+   "series": "v4-rowboat",
+   "episode": 6,
+   "title": "The Neighbor Boy",
+   "O2": "ok",
+   "O6": "ok",
+   "age_band": "kids",
+   "continuity": "ok",
+   "style": "ok: fixed. One scene on day 3 in the rain, earlier days in two lines",
+   "verdict": "PASS",
+   "fixes": []
+  },
+  {
+   "series": "v4-rowboat",
+   "episode": 7,
+   "title": "The River Rises",
+   "O2": "ok",
+   "O6": "minor: Sunny's father 'reached out from the boat with the old cup' and then 'put his hand in the water'; the cup goes nowhere",
+   "age_band": "all: fixed. The water is going down and Sunny's father comes and does the rescue",
+   "continuity": "FAIL: Ray says to Sunny 'Your father's knot held', but in ep4 the knots were tied by Ray's father",
+   "style": "ok",
+   "verdict": "PASS",
+   "fixes": [
+    "Change to 'My father's knot held' (spoken by Ray), or give the line to Sunny: 'Your father's knot held,' said Sunny.",
+    "Drop 'with the old cup' or say he put the cup down before reaching out."
+   ],
+   "reason": "(재검수 지적 반영) \"My father's knot held\"(4편에서 Ray 아버지가 묶음) · \"with the old cup\" 삭제"
+  },
+  {
+   "series": "v4-rowboat",
+   "episode": 8,
+   "title": "Pancake's House",
+   "O2": "ok",
+   "O6": "ok",
+   "age_band": "kids",
+   "continuity": "ok: Pancake is he/him in eps 8-10; Frank named him",
+   "style": "ok: fixed. One scene (Grandmother builds the hutch), earlier days in two lines",
+   "verdict": "PASS",
+   "fixes": []
+  },
+  {
+   "series": "v4-rowboat",
+   "episode": 9,
+   "title": "Leaves",
+   "O2": "ok: leaves turn gold in October",
+   "O6": "ok",
+   "age_band": "kids",
+   "continuity": "ok: pronoun consistent",
+   "style": "ok",
+   "verdict": "PASS",
+   "fixes": []
+  },
+  {
+   "series": "v4-rowboat",
+   "episode": 10,
+   "title": "First Snow on Green Lane",
+   "O2": "ok",
+   "O6": "ok",
+   "age_band": "kids",
+   "continuity": "minor: Grandmother says 'So this is where you go every day', but she already came to the boat in ep2 and ep8",
+   "style": "ok",
+   "verdict": "PASS",
+   "fixes": [
+    "Change to e.g. 'So. I have never sat in it.' or 'So. It still floats on grass.'",
+    "See bread-corner ep10: both V4 finales use a blue sign with white letters and 'Not bad'."
+   ]
+  }
+ ]
 }

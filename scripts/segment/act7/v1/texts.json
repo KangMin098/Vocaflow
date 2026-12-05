@@ -27,12 +27,13 @@
    "rung": 1,
    "measured_at_v": 1,
    "review_applied": true,
-   "body": "My little dog likes to take things.\nThis morning, Dad cannot find his blue sock.\nHe looks under his bed. It is not there.\nHe looks in the kitchen. It is not there.\n\"Where is it?\" he asks.\nI look at my dog. My dog looks at me.\nThen I go to the dog bed and look under his ball.\nThere it is, and two more of Dad's, a black one and a white one!\nDad laughs. \"So this is where they all go.\"\nHe takes them back.\nMy little dog goes to sleep with his head on his ball.",
+   "body": "My little dog likes to take things.\nThis morning, Dad cannot find his blue sock.\nHe looks under his bed. It is not there.\nHe looks in the kitchen. It is not there.\n\"Where is it?\" he asks.\nI look at my dog. My dog looks at me.\nThen I go to the dog bed and look under his blanket.\nThere it is, and two more of Dad's, a black one and a white one!\nDad laughs. \"So this is where they all go.\"\nHe takes them back.\nMy little dog goes to sleep with his head on his ball.",
    "word_count": 100,
-   "coverage": 98.9,
-   "coverage_strict": 98.9,
+   "coverage": 97.8,
+   "coverage_strict": 97.8,
    "unknown_words": {
-    "sock": "V3"
+    "sock": "V3",
+    "blanket": "V3"
    },
    "pass": true
   },
@@ -76,8 +77,8 @@
    "rung": 1,
    "measured_at_v": 1,
    "review_applied": true,
-   "body": "In the afternoon, it starts to rain.\nIt rains and rains, and the street is all water.\nMy dog does not like the rain.\nHe stands at the door and looks out.\nThen he sees the black cat under a car.\nShe is cold and she does not move.\nPip runs out into the rain!\n\"Come back!\" I call.\nI put on my coat and run after him.\nHe stops near the car and waits.\nThe cat comes out and walks with him to our door.\nNow two animals sit in my kitchen, and there is water on the floor.\nMom gives them a big towel.",
-   "word_count": 106,
+   "body": "In the afternoon, it starts to rain.\nIt rains and rains, and the street is all water.\nMy dog does not like the rain.\nHe stands at the door and looks out.\nThen he sees the black cat under a car.\nShe is cold and she does not move.\nPip runs out into the rain!\n\"Come back!\" I call.\nMom and I put on our coats and run after him.\nHe stops near the car and waits.\nThe cat comes out and walks with him to our door.\nNow two animals sit in my kitchen, and there is water on the floor.\nMom gives them a big towel.",
+   "word_count": 108,
    "coverage": 99,
    "coverage_strict": 99,
    "unknown_words": {
@@ -109,8 +110,8 @@
    "rung": 1,
    "measured_at_v": 1,
    "review_applied": true,
-   "body": "This morning, my dog is not in his bed.\nHe is not in the kitchen or in the garden.\nI call his name again and again.\nHe does not come.\nI run out to the street. Night is on her wall.\nShe looks at me. Then she jumps down and walks away.\nI go after her.\nShe walks down the street to an old house.\nBehind the house, there is a big old tree.\nAnd there is my dog, with his nose in a hole under the tree!\nHe is very dirty, but he looks up at me and jumps.",
-   "word_count": 100,
+   "body": "This evening, my dog is not in his bed.\nHe is not in the kitchen or in the garden.\nI call his name again and again.\nHe does not come.\nI run out to the street. Night is on her wall.\nShe looks at me. Then she jumps down and walks away.\nDad and I go after her.\nShe walks down the street to an old house.\nBehind the house, there is a big old tree.\nAnd there is my dog, with his nose in a hole under the tree!\nHe is very dirty, but he looks up at me and jumps.",
+   "word_count": 102,
    "coverage": 98.9,
    "coverage_strict": 98.9,
    "unknown_words": {
@@ -125,10 +126,10 @@
    "rung": 1,
    "measured_at_v": 1,
    "review_applied": true,
-   "body": "My dog does not want to come home.\nHe looks under the tree and does not move.\nI sit down and look too.\nIt is dark under there. Then I see two little eyes.\nSomething is moving!\nA small brown animal puts its head out.\nIt is a hedgehog!\nThen two very small ones come out after her.\nMy dog wants to play, but they go back in.\n\"Come on, Pip,\" I say. \"This is their home.\"\nWe walk back slowly. Night walks with us.",
-   "word_count": 85,
-   "coverage": 97.5,
-   "coverage_strict": 97.5,
+   "body": "My dog does not want to come home.\nHe looks under the tree and does not move.\nI sit down and look too.\nThe sun is going down, and it is dark under there. Then I see two little eyes.\nSomething is moving!\nA small brown animal puts its head out.\nIt is a mother hedgehog!\nThen two very small ones come out after her.\nMy dog wants to play, but they go back in.\n\"Come on, Pip,\" I say. \"This is their home.\"\nWe walk back slowly. Night walks with us.",
+   "word_count": 92,
+   "coverage": 97.7,
+   "coverage_strict": 97.7,
    "unknown_words": {
     "hedgehog": "V9",
     "pip": "V9"
@@ -193,12 +194,13 @@
    "rung": 1,
    "measured_at_v": 1,
    "review_applied": true,
-   "body": "Every day, two children give our rabbit her food.\nToday it is Ben and me.\nWe get to school early.\nOur class is very quiet.\nThe rabbit stands up and looks at us.\nI give her some water. My friend gives her an apple.\nShe eats the apple very fast.\nThen he gives her another one.\n\"Not too many,\" I say. \"She will be sick.\"\nHe puts the apples back in his bag.\nThe rabbit looks at the bag. Then she looks at him.\nBen laughs and gives her one more, a very small one.",
-   "word_count": 95,
-   "coverage": 100,
-   "coverage_strict": 97.6,
+   "body": "Every day, two children give our rabbit her food.\nToday it is Ben and me.\nWe get to school early.\nOur class is very quiet.\nThe rabbit stands up and looks at us.\nI give her some water. My friend gives her a piece of apple.\nShe eats it very fast.\nThen he gives her another one.\n\"Not too many,\" I say. \"She will be sick.\"\nHe puts the apples back in his bag.\nThe rabbit looks at the bag. Then she looks at him.\nBen laughs and gives her one more, a very small one.",
+   "word_count": 96,
+   "coverage": 98.8,
+   "coverage_strict": 96.4,
    "unknown_words": {
-    "ben": "unresolved"
+    "ben": "unresolved",
+    "piece": "V2"
    },
    "pass": true
   },
@@ -343,12 +345,13 @@
    "rung": 1,
    "measured_at_v": 1,
    "review_applied": true,
-   "body": "In the summer, I go to my grandmother's house.\nHer house is not on a street. It is a boat on a lake!\nIt is a long drive from the city.\nAt last, the car stops near the water.\nGrandmother is on the boat in her big hat.\n\"There is my boy!\" she says.\nI walk on to the boat. It moves a little under my feet.\nInside, there is a kitchen, a table, and a small bed for me.\nFrom my window, I can see only water and trees.\nThat night, the water sings me to sleep.",
-   "word_count": 98,
-   "coverage": 98.9,
-   "coverage_strict": 98.9,
+   "body": "In the summer, I go to my grandmother's house.\nHer house is not on a street. It is a boat on a lake!\nIt is a long drive from the city.\nAt last, the car stops near the water.\nGrandmother is on the boat in her big hat.\n\"There is my boy!\" she says.\nI walk onto the boat. It moves a little under my feet.\nInside, there is a kitchen, a table, and a small bed for me.\nFrom my window, I can see only water and trees.\nThat night, the water sings me to sleep.",
+   "word_count": 97,
+   "coverage": 97.8,
+   "coverage_strict": 97.8,
    "unknown_words": {
-    "lake": "V2"
+    "lake": "V2",
+    "onto": "V2"
    },
    "pass": true
   },
@@ -391,14 +394,14 @@
    "rung": 1,
    "measured_at_v": 1,
    "review_applied": true,
-   "body": "Every morning, Corn is next to the boat.\nBut today, I cannot see the little duck.\nI look on the left of the boat. I look on the right.\n\"Corn!\" I call. No little duck comes.\nGrandmother and I get in her small boat.\nWe go slowly along the side of the lake.\nThen I hear it. \"Peep, peep!\"\nCorn is near some tall grass.\nAnd next to Corn, there is a mother duck with four little ones!\nCorn swims to them, and they all swim away together.\n\"Corn has a family now,\" says Grandmother.",
-   "word_count": 95,
-   "coverage": 95.7,
-   "coverage_strict": 95.7,
+   "body": "Every morning, Corn is next to the boat.\nBut today, I cannot see the little duck.\nI look on the left of the boat. I look on the right.\n\"Corn!\" I call. No little duck comes.\nWe put on our life jackets and get in her small boat.\nWe go slowly along the side of the lake.\nThen I hear it. \"Peep, peep!\"\nCorn is near some long grass.\nAnd next to Corn, there is a mother duck with four little ones!\nCorn swims to them, and they all swim away together.\n\"Corn has a family now,\" says Grandmother.",
+   "word_count": 99,
+   "coverage": 95.8,
+   "coverage_strict": 95.8,
    "unknown_words": {
+    "jackets": "V2",
     "lake": "V2",
-    "peep": "V7",
-    "tall": "V2"
+    "peep": "V7"
    },
    "pass": true
   },
@@ -409,12 +412,13 @@
    "rung": 1,
    "measured_at_v": 1,
    "review_applied": true,
-   "body": "Today, Grandmother and I go fishing in the small boat.\nShe has two long sticks with string.\nWe sit in the boat and wait.\nThe lake is quiet. The sun is warm.\nA bird flies over the water.\nI wait and wait, but nothing happens.\nThen my stick moves!\n\"Pull it up slowly,\" says Grandmother.\nI pull and pull. A big fish comes out of the water.\nIt jumps in the boat, and I fall down.\nGrandmother laughs and takes the fish.\n\"We can cook it for dinner tonight,\" she says.",
-   "word_count": 91,
-   "coverage": 96.7,
-   "coverage_strict": 96.7,
+   "body": "Today, Grandmother and I go fishing in the small boat.\nFirst, we put on our life jackets.\nShe has two long sticks with string.\nWe sit in the boat and wait.\nThe lake is quiet. The sun is warm.\nA bird flies over the water.\nI wait and wait, but nothing happens.\nThen my stick moves!\n\"Pull it up slowly,\" says Grandmother.\nI pull and pull. A big fish comes out of the water.\nIt jumps in the boat, and I fall down.\nGrandmother laughs and takes the fish.\n\"We can cook it for dinner tonight,\" she says.",
+   "word_count": 98,
+   "coverage": 95.8,
+   "coverage_strict": 95.8,
    "unknown_words": {
     "fishing": "V2",
+    "jackets": "V2",
     "string": "V3",
     "lake": "V2"
    },
@@ -427,13 +431,12 @@
    "rung": 1,
    "measured_at_v": 1,
    "review_applied": true,
-   "body": "In the evening, the sky turns black.\nThe wind is very strong.\nThen the rain comes, and the lights go out.\nGrandmother finds a little light.\nWe sit at the kitchen table.\nThe boat moves up and down, up and down.\nOutside, the wind is very loud.\n\"Is Corn OK?\" I ask.\nGrandmother takes her coat. \"Let's go and look.\"\nWe look out of the door into the rain.\nNear the tall grass, the ducks are all close together.\nCorn is in the middle with its new family.",
+   "body": "In the evening, the sky turns black.\nThe wind is very strong.\nThen the rain comes, and the lights go out.\nGrandmother finds a little light.\nWe sit at the kitchen table.\nThe boat moves up and down, up and down.\nOutside, the wind is very loud.\n\"Is Corn OK?\" I ask.\nGrandmother takes her coat. \"Let's go and look.\"\nWe look out of the door into the rain.\nNear the long grass, the ducks are all close together.\nCorn is in the middle with its new family.",
    "word_count": 88,
-   "coverage": 97.7,
-   "coverage_strict": 97.7,
+   "coverage": 98.8,
+   "coverage_strict": 98.8,
    "unknown_words": {
-    "loud": "V4",
-    "tall": "V2"
+    "loud": "V4"
    },
    "pass": true
   },
@@ -461,11 +464,12 @@
    "rung": 1,
    "measured_at_v": 1,
    "review_applied": true,
-   "body": "We keep the box in the kitchen, in a warm place.\nEvery morning, I look at the eggs.\nNothing happens for three days.\nOn the fourth day, I see one egg move.\nThen it opens a little.\nI call Grandmother, and we watch together.\nSlowly, a very small bird comes out. It has no feathers at all.\nIt opens its mouth again and again.\n\"It wants food,\" says Grandmother.\nIn the afternoon, the second bird comes out too.\nWe give the birds food with a little stick.",
+   "body": "We keep the box in the kitchen, under a warm lamp.\nEvery morning, I look at the eggs.\nNothing happens for three days.\nOn the fourth day, I see one egg move.\nThen it opens a little.\nI call Grandmother, and we watch together.\nSlowly, a very small bird comes out. It has no feathers at all.\nIt opens its mouth again and again.\n\"It wants food,\" says Grandmother.\nIn the afternoon, the second bird comes out too.\nWe give the birds food with a little stick.",
    "word_count": 87,
-   "coverage": 98.8,
-   "coverage_strict": 98.8,
+   "coverage": 97.7,
+   "coverage_strict": 97.7,
    "unknown_words": {
+    "lamp": "V3",
     "feathers": "V3"
    },
    "pass": true
