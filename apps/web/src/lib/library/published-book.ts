@@ -15,6 +15,8 @@ export interface PublishedBook {
   cefr_level: string | null
   cefr_band: string | null
   book_v_level: number | null
+  /** 낱말 95%를 아는 칸 — 학습자에게는 이 값만 보인다(book_v_level 은 관리자 전용) */
+  readable_from_v?: number | null
   word_count: number | null
   chapter_count: number | null
   illustration?: BookIllustrationStatus | null

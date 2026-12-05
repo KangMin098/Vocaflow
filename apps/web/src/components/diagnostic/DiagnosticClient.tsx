@@ -193,11 +193,48 @@ const TEST_INFO: Record<string, TestInfoContent> = {
 interface LevelDef {
   level: number
   korean_name: string
+  /** 학습자에게 보이는 이름 — 없으면 korean_name */
+  capability_name_ko: string | null
+  /** 기본 경로 · 영어유치원 경로 · 시험 요구선 (kr_public_line 은 관리자 전용이라 읽지 않는다) */
+  kr_reality_line: string | null
+  kr_advanced_line: string | null
+  kr_exam_line: string | null
   english_name: string | null
   cefr_min: string | null
   cefr_max: string | null
   test_score_hints: string | null
   description_ko: string | null
+}
+
+// 레벨별 한국 학습 경로 — 기본 경로 · 영어유치원 경로 · 시험 요구선. V0~V5 는 잠정값.
+//   kr_public_line(공교육 선)은 관리자 전용이라 학습자 화면에서 읽지도 보이지도 않는다.
+const PROVISIONAL_MAX_V = 5
+function LevelPaths({ def }: { def: LevelDef }) {
+  const rows: { label: string; text: string | null }[] = [
+    { label: '기본 경로', text: def.kr_reality_line },
+    { label: '영어유치원 경로', text: def.kr_advanced_line },
+    { label: '시험 요구선', text: def.kr_exam_line },
+  ]
+  const shown = rows.filter((r) => r.text)
+  if (shown.length === 0) return null
+  const provisional = def.level <= PROVISIONAL_MAX_V
+  return (
+    <dl className="mt-2 flex flex-col gap-1 break-keep">
+      {shown.map((r) => (
+        <div key={r.label} className="font-body text-[12px] leading-snug text-[var(--t2)]">
+          <dt className="inline font-display font-[700] text-[var(--t1)]">
+            {r.label}
+            {provisional && (
+              <span className="ml-1 rounded-[var(--r-full)] bg-[var(--bg3)] px-1.5 py-0.5 font-display text-[10px] font-[700] text-[var(--t2)]">
+                잠정
+              </span>
+            )}
+          </dt>{' '}
+          <dd className="inline">{r.text}</dd>
+        </div>
+      ))}
+    </dl>
+  )
 }
 
 // ══════════════════════════════════════════════════════════════
@@ -331,9 +368,9 @@ export function DiagnosticClient({
     void (async () => {
       const { data } = await supabase
         .from('vocaflow_levels')
-        .select('level, korean_name, english_name, cefr_min, cefr_max, test_score_hints, description_ko')
+        .select('level, korean_name, capability_name_ko, kr_reality_line, kr_advanced_line, kr_exam_line, english_name, cefr_min, cefr_max, test_score_hints, description_ko')
         .order('level', { ascending: true })
-      if (data) setLevels(data as LevelDef[])
+      if (data) setLevels(data as unknown as LevelDef[])
     })()
   }, [supabase])
 
@@ -1301,7 +1338,7 @@ export function DiagnosticClient({
           {levelLabel}
         </p>
         {band && !isTrack && (
-          <p className="mt-2 font-display text-[15px] font-[700]">{band.korean_name}</p>
+          <p className="mt-2 font-display text-[15px] font-[700]">{band.capability_name_ko ?? band.korean_name}</p>
         )}
         {cefrRange && (
           <p className="mt-1 font-body text-[12px] opacity-80">CEFR {cefrRange}</p>
@@ -1325,10 +1362,11 @@ export function DiagnosticClient({
             <>
               <p className="mt-2 font-body text-[13px] leading-relaxed text-[var(--t2)]">
                 <strong className="text-[var(--t1)]">
-                  {levelLabel} · {band.korean_name}
+                  {levelLabel} · {band.capability_name_ko ?? band.korean_name}
                 </strong>
                 {band.description_ko ? ` — ${band.description_ko}` : ''}
               </p>
+              <LevelPaths def={band} />
               {(cefrRange || band.test_score_hints) && (
                 <p className="mt-1 font-body text-[12px] text-[var(--t2)]">
                   {cefrRange && `CEFR ${cefrRange}`}
@@ -1781,7 +1819,7 @@ function LevelGuideModal({
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
                       <span className="font-display text-[13px] font-[700] text-[var(--t1)]">
-                        {b.korean_name}
+                        {b.capability_name_ko ?? b.korean_name}
                       </span>
                       {cefr && (
                         <span className="rounded-[var(--r-full)] bg-[var(--bg3)] px-2 py-1 font-mono text-[10px] text-[var(--t2)]">
@@ -1804,6 +1842,7 @@ function LevelGuideModal({
                         {b.test_score_hints}
                       </p>
                     )}
+                    {!isTrack && <LevelPaths def={b} />}
                   </div>
                 </div>
               )

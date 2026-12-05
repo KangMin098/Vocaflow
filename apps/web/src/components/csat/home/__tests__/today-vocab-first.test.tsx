@@ -31,9 +31,9 @@ describe('「이 지문은 어휘부터」 — 실제 문항 · 수준별 판정
     expect(vocabVerdict(vocabLoadOf(ITEM), 8).state).toBe('ok')
     expect(html(8)).not.toContain('이 지문은 어휘부터')
   })
-  it('미진단(수준 없음 · 0): 표시하지 않는다(QA 계정 상태)', () => {
+  it('미진단(수준 없음): 표시하지 않는다(QA 계정 상태) · V0 진단자는 어휘부터로 판정한다', () => {
     expect(vocabVerdict(vocabLoadOf(ITEM), null)).toEqual({ state: 'unknown', why: 'no_level' })
-    expect(vocabVerdict(vocabLoadOf(ITEM), 0)).toEqual({ state: 'unknown', why: 'no_level' })
+    expect(vocabVerdict(vocabLoadOf(ITEM), 0).state).toBe('vocab_first')
     expect(html(null)).not.toContain('이 지문은 어휘부터')
   })
 })

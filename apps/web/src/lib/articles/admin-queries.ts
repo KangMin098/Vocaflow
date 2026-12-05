@@ -54,7 +54,7 @@ const TABLE = 'library_articles'
 const LIST_COLUMNS =
   'id, source, source_id, source_url, title, author, cefr_level, cefr_confidence, word_count, ' +
   'reading_minutes, status, status_message, license, license_class, register, lexical_noise, ' +
-  'display_only, audio_url, article_v_level, copyright_safe_in_kr, published_at, llm_cost_usd, ' +
+  'display_only, audio_url, article_v_level, readable_from_v, copyright_safe_in_kr, published_at, llm_cost_usd, ' +
   'created_at, updated_at'
 
 // ── PostgREST 빌더의 최소 형태 ──────────────────

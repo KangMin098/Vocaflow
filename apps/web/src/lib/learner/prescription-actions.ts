@@ -9,6 +9,7 @@
 
 'use server'
 
+import { effectiveVLevel } from '@/lib/learner/v-level-diagnosed'
 import type { SupabaseClient } from '@supabase/supabase-js'
 
 import { createClient } from '@/lib/supabase/server'
@@ -109,7 +110,7 @@ export async function fetchTodayPrescription(): Promise<TodayPrescription | null
   const [profileRes, rpcRes, latestTextRes, causeRes] = await Promise.all([
     client
       .from('user_profiles')
-      .select('current_v_level')
+      .select('current_v_level, v_level_diagnosed_at')
       .eq('user_id', user.id)
       .maybeSingle(),
     loose.rpc('prescribe_today', { p_user_id: user.id }),
@@ -135,8 +136,8 @@ export async function fetchTodayPrescription(): Promise<TodayPrescription | null
     ? null
     : repeatedCause((causeRes.data as { error_cause: string | null; responded_at: string }[]).map((r) => ({ cause: r.error_cause, at: r.responded_at })), now)
 
-  const vLevel = (profileRes.data as { current_v_level: number | null } | null)?.current_v_level ?? null
-  const isDiagnosed = vLevel !== null && vLevel > 0
+  const vLevel = effectiveVLevel(profileRes.data as { current_v_level: number | null; v_level_diagnosed_at: string | null } | null)
+  const isDiagnosed = vLevel !== null
   const listeningTextId = (latestTextRes.data as { id: string } | null)?.id ?? null
 
   const p = (rpcRes.data ?? null) as { stage?: string; blocks?: unknown; total_minutes?: number } | null

@@ -27,6 +27,14 @@ export interface VrlTaxonomyData {
     cefrMax: string | null
     testScoreHints: string | null
     cumulativeWordCount: number | null
+    /** shared_dictionary 실측 누적(vocaflow_levels.dict_cumulative_count) */
+    dictCumulativeCount: number | null
+    capabilityNameKo: string | null
+    krRealityLine: string | null
+    krAdvancedLine: string | null
+    krExamLine: string | null
+    /** 관리자 전용 — 학습자 화면에 내보내지 않는다 */
+    krPublicLine: string | null
     newWordsInLevel: number | null
     estimatedStudyHours: number | null
     ageRange: string | null
@@ -64,7 +72,7 @@ export async function fetchVrlTaxonomy(
     client
       .from('vocaflow_levels')
       .select(
-        'level, korean_name, korean_school, english_name, cefr_min, cefr_max, test_score_hints, cumulative_word_count, new_words_in_level, estimated_study_hours, age_range, classification_method, classification_confidence',
+        'level, korean_name, korean_school, english_name, cefr_min, cefr_max, test_score_hints, cumulative_word_count, dict_cumulative_count, capability_name_ko, kr_reality_line, kr_advanced_line, kr_exam_line, kr_public_line, new_words_in_level, estimated_study_hours, age_range, classification_method, classification_confidence',
       )
       .order('level', { ascending: true }),
     client
@@ -99,6 +107,12 @@ export async function fetchVrlTaxonomy(
     cefr_max: string | null
     test_score_hints: string | null
     cumulative_word_count: number | null
+    dict_cumulative_count: number | null
+    capability_name_ko: string | null
+    kr_reality_line: string | null
+    kr_advanced_line: string | null
+    kr_exam_line: string | null
+    kr_public_line: string | null
     new_words_in_level: number | null
     estimated_study_hours: number | null
     age_range: string | null
@@ -136,6 +150,12 @@ export async function fetchVrlTaxonomy(
       cefrMax: l.cefr_max,
       testScoreHints: l.test_score_hints,
       cumulativeWordCount: l.cumulative_word_count,
+      dictCumulativeCount: l.dict_cumulative_count,
+      capabilityNameKo: l.capability_name_ko,
+      krRealityLine: l.kr_reality_line,
+      krAdvancedLine: l.kr_advanced_line,
+      krExamLine: l.kr_exam_line,
+      krPublicLine: l.kr_public_line,
       newWordsInLevel: l.new_words_in_level,
       estimatedStudyHours: l.estimated_study_hours,
       ageRange: l.age_range,

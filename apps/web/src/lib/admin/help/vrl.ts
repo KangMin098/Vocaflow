@@ -378,9 +378,14 @@ export const VRL_HELP: HelpRegistry = {
         summary: '12단계 V-Level 기준표 — 한국 학교 학년 · CEFR · 시험 점수 힌트를 한 행에 묶어 놓은 표.',
         fields: [
           {
-            label: '누적 / 신규 / 시간',
+            label: '누적(정의상) / 누적(사전 실측) / 신규 / 시간',
             detail:
-              'vocaflow_levels 에 저장된 설계값(cumulative_word_count · new_words_in_level · estimated_study_hours)을 그대로 읽는다 — shared_dictionary 를 실시간 집계한 수치가 아니다.',
+              '정의상 누적·신규·시간은 vocaflow_levels 에 저장된 설계값(cumulative_word_count · new_words_in_level · estimated_study_hours)이다. 사전 실측 누적은 vocaflow_levels.dict_cumulative_count 에 저장된 값으로, 두 누적이 벌어지면 설계값과 사전 실제 분포가 어긋난 것이다. 둘 다 이 화면이 shared_dictionary 를 실시간 집계한 수치는 아니다.',
+          },
+          {
+            label: '학습자 표시 / 한국 경로 4선',
+            detail:
+              '한국어 칸 아래 「학습자 표시」는 capability_name_ko(학습자가 보는 레벨 이름)이고, 표 아래 두 번째 표는 기본 경로(kr_reality_line) · 영어유치원 경로(kr_advanced_line) · 시험 요구선(kr_exam_line) · 공교육 선(kr_public_line)이다. 공교육 선은 관리자 전용이라 학습자 진단 화면에는 나오지 않는다. V0~V5 경로는 학습자 화면에서 「잠정」으로 표시된다.',
           },
           {
             label: 'CEFR 열',

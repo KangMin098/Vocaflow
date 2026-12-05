@@ -13,6 +13,7 @@
 
 'use server'
 
+import { effectiveVLevel } from '@/lib/learner/v-level-diagnosed'
 import type { SupabaseClient } from '@supabase/supabase-js'
 
 import { chunkedRpc } from '@/lib/supabase/paged-select'
@@ -173,7 +174,7 @@ export async function analyzeText(
   const surfaces = Object.keys(counts)
 
   const [{ data: profile }, resolved] = await Promise.all([
-    supabase.from('user_profiles').select('current_v_level').eq('user_id', userId).maybeSingle(),
+    supabase.from('user_profiles').select('current_v_level, v_level_diagnosed_at').eq('user_id', userId).maybeSingle(),
     resolveLevels(supabase, surfaces),
   ])
 
@@ -193,9 +194,8 @@ export async function analyzeText(
     loadFsrs(supabase, userId, lemmas),
   ])
 
-  const rawLevel = (profile as { current_v_level: number | null } | null)?.current_v_level ?? null
-  // 0 은 "미진단" 을 뜻하는 센티널이다 — 레벨 1 로 오독하면 모든 단어가 추정 기지어가 된다.
-  const userVLevel = rawLevel !== null && rawLevel > 0 ? rawLevel : null
+  // 미진단은 null — 레벨 1 로 오독하면 모든 단어가 추정 기지어가 된다. V0 진단자는 0(아무것도 모른다고 본다).
+  const userVLevel = effectiveVLevel(profile as { current_v_level: number | null; v_level_diagnosed_at: string | null } | null)
 
   const input: TextFitInput = {
     counts: lemmaCounts,

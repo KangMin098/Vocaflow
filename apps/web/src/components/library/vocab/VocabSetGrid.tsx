@@ -62,13 +62,15 @@ interface Props {
   isLoggedIn: boolean
   /** 학습자 현재 V-level (진단값). 0=미진단 → 추천 대신 진단 유도. */
   userVLevel: number
+  /** 진단 완료 여부 — 미지정이면 userVLevel>=1 로 추정 */
+  userDiagnosed?: boolean
   /** recommend_word_sets_for_user RPC 결과 (진단 엔진 · 티어·사유). 미진단 시 빈 배열. */
   recommended: RecommendedSet[]
   /** 추천(프로필 · RPC) 조회가 **실패**했다 — 빈 추천 · 미진단과 다르게 말한다(진단 유도를 띄우지 않는다). */
   recommendedFailed?: boolean
 }
 
-export function VocabSetGrid({ sets, subscribedIds, importPendingIds = [], isLoggedIn, userVLevel, recommended, recommendedFailed = false }: Props) {
+export function VocabSetGrid({ sets, subscribedIds, importPendingIds = [], isLoggedIn, userVLevel, userDiagnosed, recommended, recommendedFailed = false }: Props) {
 
   // Optimistic subscribed set — 서버 액션 성공 시 즉시 반영. 부분 성공 세트는 구독 중으로 올리지 않는다(아래 importPending 주석)
   const [subscribed, setSubscribed] = useState<Set<string>>(() => {
@@ -355,7 +357,7 @@ export function VocabSetGrid({ sets, subscribedIds, importPendingIds = [], isLog
   const isGrouped = category === 'all' && query.trim() === '' && !mineOnly && sort === 'recommended'
 
   // 개인 맞춤 추천 — recommend_word_sets_for_user RPC 결과를 라이브러리 세트에 매핑(티어·사유 유지).
-  const diagnosed = userVLevel >= 1
+  const diagnosed = userDiagnosed ?? userVLevel >= 1
   const recFeatured = useMemo(() => {
     if (recommended.length === 0) return []
     const byId = new Map(sets.map((s) => [s.id, s]))

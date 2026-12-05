@@ -1022,6 +1022,9 @@ function BookRow({
           <span className="font-display text-[12px] font-[700] tabular-nums text-[var(--t1)]">
             {book.book_v_level != null ? `V${book.book_v_level}` : '—'}
           </span>
+          <span className="font-mono text-[10px] tabular-nums text-[var(--t2)]">
+            읽힘 {book.readable_from_v != null ? `V${book.readable_from_v}` : '—'}
+          </span>
           {book.v_level_centroid_precise && (
             <span className="font-mono text-[10px] tabular-nums text-[var(--t2)]">
               {book.v_level_centroid_precise}

@@ -475,6 +475,9 @@ export function CuratedArticlesTab({
                         {a.article_v_level != null && (
                           <span className="ml-1 text-[var(--t2)]">· V{a.article_v_level}</span>
                         )}
+                        <span className="ml-1 text-[var(--t2)]">
+                          · 읽힘 {a.readable_from_v != null ? `V${a.readable_from_v}` : '—'}
+                        </span>
                       </span>
                     </Td>
                     <Td align="center">

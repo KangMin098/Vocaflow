@@ -74,6 +74,8 @@ export interface LibraryBookAdminRow {
   updated_at: string
   /** 4축 난이도 지수 (CLAUDE.md v06.29 §"라이브러리 도서 난이도 지수") */
   book_v_level: number | null
+  /** 낱말 95%를 아는 칸 — book_v_level 과 나란히 본다 */
+  readable_from_v?: number | null
   /** NUMERIC(4,2) — supabase-js는 string으로 반환. */
   v_level_centroid_precise: string | null
   /** CEFR 6-band (cefr_band generated stored column) */
@@ -193,7 +195,7 @@ export async function listAllAdminBooks(
       'id, source, source_id, title, author, cefr_level, cefr_confidence, ' +
         'word_count, chapter_count, reading_minutes, status, status_message, ' +
         'llm_cost_usd, copyright_safe_in_kr, published_at, created_at, updated_at, ' +
-        'book_v_level, v_level_centroid_precise, cefr_band, cefrj_level, cefrj_confidence, ' +
+        'book_v_level, readable_from_v, v_level_centroid_precise, cefr_band, cefrj_level, cefrj_confidence, ' +
         'flesch_kincaid_grade, flesch_reading_ease, lexical_coverage, ' +
         'rights_review:curation_metadata->rights_review',
     )

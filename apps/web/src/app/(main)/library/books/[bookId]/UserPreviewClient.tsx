@@ -35,6 +35,8 @@ interface Props {
   cefrBand: string | null;
   bookVLevel: number | null;
   vLevelCentroid: string | null;
+  /** 낱말 95%를 아는 칸 — 학습자에게 보이는 난이도 표시(book_v_level 은 관리자 전용) */
+  readableFromV?: number | null;
   cefrjLevel: string | null;
   cefrjConfidence: string | null;
   fleschKincaidGrade: string | null;
@@ -73,8 +75,7 @@ export function UserPreviewClient({
   license,
   cefrLevel,
   cefrBand,
-  bookVLevel,
-  vLevelCentroid,
+  readableFromV,
   cefrjLevel,
   cefrjConfidence,
   fleschKincaidGrade,
@@ -143,8 +144,7 @@ export function UserPreviewClient({
       <DifficultyCard
         cefrBand={cefrBand}
         cefrLevel={cefrLevel}
-        bookVLevel={bookVLevel}
-        vLevelCentroid={vLevelCentroid}
+        readableFromV={readableFromV}
         cefrjLevel={cefrjLevel}
         cefrjConfidence={cefrjConfidence}
         fleschKincaidGrade={fleschKincaidGrade}
@@ -160,7 +160,8 @@ export function UserPreviewClient({
       {chapterSets.length > 0 && (
         <BookDetailClient
           bookId={bookId}
-          bookVLevel={bookVLevel}
+          bookVLevel={null}
+          readableFromV={readableFromV}
           chapterSets={chapterSets}
           composerSets={composerSets}
           subscribedIds={subscribedIds}
@@ -293,8 +294,7 @@ function ResumeReadingAction({ ownerId, textId, rechecking, onRecheck }: {
 function DifficultyCard({
   cefrBand,
   cefrLevel,
-  bookVLevel,
-  vLevelCentroid,
+  readableFromV,
   cefrjLevel,
   cefrjConfidence,
   fleschKincaidGrade,
@@ -303,8 +303,7 @@ function DifficultyCard({
 }: {
   cefrBand: string | null;
   cefrLevel: string | null;
-  bookVLevel: number | null;
-  vLevelCentroid: string | null;
+  readableFromV?: number | null;
   cefrjLevel: string | null;
   cefrjConfidence: string | null;
   fleschKincaidGrade: string | null;
@@ -314,8 +313,7 @@ function DifficultyCard({
   const canonicalCefr = cefrBand ?? cefrLevel;
   const hasAny =
     canonicalCefr ||
-    bookVLevel != null ||
-    vLevelCentroid ||
+    readableFromV != null ||
     cefrjLevel ||
     fleschKincaidGrade;
   if (!hasAny) return null;
@@ -348,9 +346,9 @@ function DifficultyCard({
           }
         />
         <Stat
-          label="V-Level"
-          value={bookVLevel != null ? `V${bookVLevel}` : '—'}
-          sub={vLevelCentroid ? `centroid ${vLevelCentroid}` : 'Vocaflow 자체'}
+          label="읽히는 칸"
+          value={readableFromV != null ? `V${readableFromV}` : '—'}
+          sub={readableFromV != null ? '낱말 95%를 아는 칸' : '읽히는 칸 미측정'}
         />
         <Stat
           label="CEFR-J"

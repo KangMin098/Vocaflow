@@ -24,7 +24,8 @@ describe('cefrRank / vLevelToCefrRank', () => {
     expect(cefrRank('X9')).toBeNull()
     expect(cefrRank(null)).toBeNull()
     expect(vLevelToCefrRank(null)).toBeNull()
-    expect(vLevelToCefrRank(0)).toBeNull()
+    expect(vLevelToCefrRank(-1)).toBeNull()
+    expect(vLevelToCefrRank(0)).toBe(0) // V0 진단자 — A1 띠
     expect(vLevelToCefrRank(1)).toBe(0)
     expect(vLevelToCefrRank(2)).toBe(1)
     expect(vLevelToCefrRank(4)).toBe(2)

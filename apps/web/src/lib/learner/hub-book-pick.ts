@@ -17,10 +17,10 @@ export function cefrRank(cefr: string | null | undefined): number | null {
 
 /**
  * V-Level(0–11) → CEFR 순위. `cefrToVLevel`(A1=1 · A2=2 · B1=4 · B2=6 · C1=8 · C2=10)의 역방향 띠.
- * 0·null·음수는 미진단으로 본다.
+ * null·음수는 미진단으로 본다(0 = V0 진단자 → A1 띠).
  */
 export function vLevelToCefrRank(vLevel: number | null | undefined): number | null {
-  if (typeof vLevel !== 'number' || !Number.isFinite(vLevel) || vLevel <= 0) return null
+  if (typeof vLevel !== 'number' || !Number.isFinite(vLevel) || vLevel < 0) return null
   if (vLevel <= 1) return 0
   if (vLevel <= 3) return 1
   if (vLevel <= 5) return 2

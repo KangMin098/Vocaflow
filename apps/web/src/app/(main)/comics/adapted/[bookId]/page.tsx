@@ -7,6 +7,7 @@
 // 프리뷰는 아트만 보여준다 — 정본 대사/target_vocab 은 리더의 학습 자산이라 프리뷰에 싣지 않는다(§7.2).
 // 조회 실패는 「없음」이 아니다(T-0403): 카탈로그 실패는 404 대신 다시 열기, 내 챕터 · 만화 진행 조회 실패는 미등록 · 0% 대신 위치 미확인.
 
+import { effectiveVLevel } from '@/lib/learner/v-level-diagnosed'
 import { cache } from 'react'
 import type { Metadata } from 'next'
 import Link from 'next/link'
@@ -109,6 +110,7 @@ export default async function ComicDetailPage({ params }: PageProps) {
   const user = userRes.data.user
 
   let userVLevel = 0
+  let userVDiagnosed = false
   let enrolled = false
   let firstTextId: string | null = null
   let resumeTextId: string | null = null
@@ -120,7 +122,7 @@ export default async function ComicDetailPage({ params }: PageProps) {
 
   if (user) {
     const [profileRes, textsRes, progRes] = await Promise.all([
-      client.from('user_profiles').select('current_v_level').eq('user_id', user.id).maybeSingle(),
+      client.from('user_profiles').select('current_v_level, v_level_diagnosed_at').eq('user_id', user.id).maybeSingle(),
       client
         .from('texts')
         .select('id, chapter_idx, status')
@@ -134,7 +136,9 @@ export default async function ComicDetailPage({ params }: PageProps) {
         .maybeSingle(),
     ])
 
-    userVLevel = (profileRes.data as { current_v_level: number | null } | null)?.current_v_level ?? 0
+    const profileV = effectiveVLevel(profileRes.data as { current_v_level: number | null; v_level_diagnosed_at: string | null } | null)
+    userVLevel = profileV ?? 0
+    userVDiagnosed = profileV !== null
     resumeUnknown = !!textsRes.error || !!progRes.error
 
     const rows = (textsRes.data ?? []) as Array<{ id: string; status: string }>
@@ -161,9 +165,9 @@ export default async function ComicDetailPage({ params }: PageProps) {
     }
   }
 
-  const fit = judgeIPlusOne(lexicalCoverage, userVLevel, isPictureBook === true)
+  const fit = judgeIPlusOne(lexicalCoverage, userVLevel, isPictureBook === true, userVDiagnosed)
   const prescription = prescribeFormat({
-    diagnosed: userVLevel >= 1,
+    diagnosed: userVDiagnosed,
     fit: fit?.tier ?? null,
     comicProgressPct,
     comicCompleted,

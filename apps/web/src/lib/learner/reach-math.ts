@@ -44,7 +44,7 @@ export function computeReach(
   total: number,
   vLevel: number | null,
 ): LevelReach {
-  if (vLevel === null || vLevel <= 0) return { vLevel: null, open: 0, unlockNext: 0, total }
+  if (vLevel === null || vLevel < 0) return { vLevel: null, open: 0, unlockNext: 0, total }
   const open = cumulative(byLevel, vLevel + 1)
   const next = cumulative(byLevel, vLevel + 2)
   return { vLevel, open, unlockNext: Math.max(0, next - open), total }

@@ -17,6 +17,7 @@ import { ImageResponse } from 'next/og'
 import { OgCard, OG_SIZE, ogCardText, type OgCardProps } from '@/lib/seo/og-card'
 import { loadKoreanOgFont } from '@/lib/seo/og-font'
 import { ogQueryUrl } from '@/lib/seo/og-queries'
+import { readableLabel } from '@/lib/library/readable-level'
 
 // Edge — Node 에서는 Next 가 번들한 기본 폰트를 못 읽어 이미지가 통째로 500 이 난다
 // (`/fit/s` 구현의 실측 주석 참조).
@@ -30,6 +31,7 @@ interface Row {
   author: string | null
   cefr_level: string | null
   article_v_level: number | null
+  readable_from_v: number | null
   word_count: number | null
   feed_label: string | null
   source: string | null
@@ -66,7 +68,7 @@ export default async function Image({ params }: { params: { bookId: string } }) 
     subtitle: a?.author ?? null,
     badges: [
       a?.cefr_level ?? null,
-      a?.article_v_level != null ? `V${a.article_v_level}` : null,
+      a?.readable_from_v != null ? readableLabel(a.readable_from_v) : null,
       a?.word_count ? `${a.word_count.toLocaleString('en-US')} words` : null,
     ].filter((b): b is string => typeof b === 'string'),
     source: a?.feed_label ?? a?.source ?? null,

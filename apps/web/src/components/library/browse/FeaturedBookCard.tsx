@@ -6,6 +6,7 @@ import Link from 'next/link'
 import { ArrowUpRight, BookOpen } from 'lucide-react'
 
 import type { PublishedBook } from '@/lib/library/published-book'
+import { readableLabel } from '@/lib/library/readable-level'
 import { resolveBookCoverImageUrl } from '@/lib/library/generated-book-covers'
 
 /** Library의 넓은 추천 카드. 실제 표지·제목을 사용하고 기존 상세 시트로 연결한다. */
@@ -26,7 +27,7 @@ export function FeaturedBookCard({ book, onOpen }: { book: PublishedBook; onOpen
       <h3 className="mt-6 break-keep font-display text-[22px] font-[600] leading-[1.2] tracking-[-0.02em]">{book.title}</h3>
       {book.author && <p className="mt-2 font-display text-[14px]">{book.author}</p>}
       {book.synopsis_ko && <p className="mt-4 line-clamp-2 break-keep font-body text-[14px] leading-relaxed">{book.synopsis_ko}</p>}
-      <span className="mt-5 block font-display text-[13px] font-[600]">{book.chapter_count != null ? `${book.chapter_count}개 챕터` : '상세 보기'}{book.book_v_level != null ? ` · V${book.book_v_level}` : ''}</span>
+      <span className="mt-5 block font-display text-[13px] font-[600]">{book.chapter_count != null ? `${book.chapter_count}개 챕터` : '상세 보기'}{book.readable_from_v != null ? ` · ${readableLabel(book.readable_from_v)}` : ''}</span>
     </Link>
   )
 }

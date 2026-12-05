@@ -44,7 +44,7 @@ export type VocabVerdict =
 /** 순수 — 학습자 V-Level(1~11 · 미진단 null)에서 이 지문이 어휘부터인가 */
 export function vocabVerdict(load: VocabLoad | null, vLevel: number | null): VocabVerdict {
   if (!load) return { state: 'unknown', why: 'no_data' }
-  if (vLevel === null || !Number.isInteger(vLevel) || vLevel <= 0) return { state: 'unknown', why: 'no_level' }
+  if (vLevel === null || !Number.isInteger(vLevel) || vLevel < 0) return { state: 'unknown', why: 'no_level' }
   const counted = load.total - load.unresolved
   if (counted < MIN_VOCAB_WORDS) return { state: 'unknown', why: 'too_short' }
   const known = load.byLevel.reduce((s, n, level) => s + (level <= vLevel ? n : 0), 0)

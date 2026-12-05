@@ -144,6 +144,8 @@ interface Props {
   books: PublishedBook[]
   showcase?: BookShowcaseImage[]
   userVLevel: number
+  /** 진단 완료 여부 — 미지정이면 userVLevel>=1 로 추정 */
+  userDiagnosed?: boolean
   userMastery: UserMastery
   /** `?show=all` 로 들어왔는가 — 그러면 전체 탐색 그리드를 처음부터 전량 그린다. */
   showAll?: boolean
@@ -166,9 +168,9 @@ function compareIllustratedPopularity(a: PublishedBook, b: PublishedBook) {
   return illustrated || nullsLast(a.popularity_rank, b.popularity_rank, 1)
 }
 
-export function BooksExplorer({ books, showcase = [], userVLevel, userMastery, showAll = false, header, feature }: Props) {
+export function BooksExplorer({ books, showcase = [], userVLevel, userDiagnosed, userMastery, showAll = false, header, feature }: Props) {
   const router = useRouter()
-  const diagnosed = userVLevel >= 1
+  const diagnosed = userDiagnosed ?? userVLevel >= 1
   const ctx = useMemo(() => ({ userVLevel, userMastery }), [userVLevel, userMastery])
 
   // 고르던 자리는 주소가 기억한다 — 상세로 나갔다 돌아와도, 새로고침해도, 링크를 받아도 같다.

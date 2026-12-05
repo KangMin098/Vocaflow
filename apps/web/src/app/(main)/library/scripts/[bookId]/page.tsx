@@ -36,6 +36,7 @@ import {
   type ArticleVocabPreview,
 } from '@/lib/library/article-vocab'
 import { formatReadingTime } from '@/lib/library/reading-time'
+import { readableLabel } from '@/lib/library/readable-level'
 import { articleJsonLd } from '@/lib/seo/structured-data'
 import { createClient } from '@/lib/supabase/server'
 import { ArticleAttributionBlock } from '@/components/articles/ArticleAttributionBlock'
@@ -58,6 +59,7 @@ interface ArticleRow {
   reading_minutes: number | null
   cefr_level: string | null
   article_v_level: number | null
+  readable_from_v: number | null
   license_class: string | null
   /** LCP 소싱 기사형의 출처 표시(library_articles.attribution) — 없으면 아래 기본 출처 줄 */
   attribution?: ArticleAttribution
@@ -88,7 +90,7 @@ const articleOnce = cache(async (id: string): Promise<ArticleRead> => {
     .from('library_articles')
     .select(
       'id, title, author, content, source, source_url, feed_label, published_at, ' +
-        'word_count, reading_minutes, cefr_level, article_v_level, license_class',
+        'word_count, reading_minutes, cefr_level, article_v_level, readable_from_v, license_class',
     )
     .eq('id', id)
     .eq('status', 'published')
@@ -333,8 +335,8 @@ function ArticlePreview({
           {a.cefr_level && (
             <span className="font-mono text-[11px]">{a.cefr_level}</span>
           )}
-          {a.article_v_level != null && (
-            <span className="font-mono text-[11px]">V{a.article_v_level}</span>
+          {a.readable_from_v != null && (
+            <span className="font-mono text-[11px]">{readableLabel(a.readable_from_v)}</span>
           )}
           {a.word_count != null && a.word_count > 0 && (
             <span className="font-mono text-[11px] tabular-nums">

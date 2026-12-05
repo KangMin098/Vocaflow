@@ -9,6 +9,7 @@
 //      `count ?? 0` 을 쓰지 않는다 — 막힌 표도 오류 없이 null 을 주고, 0 으로 접으면 「0권」 이 걸린다.
 //   ③ 하나가 실패해도 페이지는 선다 — 면마다 따로 비고, 다른 면은 그대로다.
 
+import { effectiveVLevel } from '@/lib/learner/v-level-diagnosed'
 import 'server-only'
 
 import type { SupabaseClient } from '@supabase/supabase-js'
@@ -90,13 +91,12 @@ async function loadLearnerVLevel(db: SupabaseClient): Promise<number | null> {
     const { data: auth } = await db.auth.getUser()
     const uid = auth?.user?.id
     if (!uid) return null
-    const { data, error } = await db.from('user_profiles').select('current_v_level').eq('user_id', uid).maybeSingle()
+    const { data, error } = await db.from('user_profiles').select('current_v_level, v_level_diagnosed_at').eq('user_id', uid).maybeSingle()
     if (error) {
       console.error('[hub-portal] 학습자 레벨 조회 실패', error.message)
       return null
     }
-    const v = (data as { current_v_level?: number | null } | null)?.current_v_level
-    return typeof v === 'number' && v > 0 ? v : null
+    return effectiveVLevel(data as { current_v_level?: number | null; v_level_diagnosed_at?: string | null } | null)
   } catch {
     return null
   }

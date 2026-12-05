@@ -5,19 +5,23 @@
 // 그리드 "왜 추천?" 칩에 사용한다.
 //
 // 학습 과학 정합 (CLAUDE.md §학습 모델):
-//   - 1순위 = i+1 적합도 (Krashen i+1 · Nation 1990). 임계값은 i-plus-one.ts 단일 출처.
+//   - 1순위 = i+1 적합도 (Krashen i+1 · Nation 1990). 읽히는 칸(readable_from_v · readable-level.ts)으로
+//     판정하고, 그 값이 없는 책만 예전 커버리지 임계(i-plus-one.ts)로 되돌아간다.
 //   - 2순위 = V-level 근접 (book_v − user_v = +1 에서 peak 인 gaussian).
 //   - 보조 = 인기 · 길이 fit(cold) · 학습 어포던스(오디오·단어장).
 //   - Calm UI: hard tier 는 감점만(비난색/카운터 없음), completed 는 하향.
 
 import type { PublishedBook } from './published-book'
-import { countReadableChapters, judgeIPlusOne } from './i-plus-one'
+import { countReadableChapters, judgeBookFit } from './i-plus-one'
+import { resolveLevel } from '@/lib/learner/v-level-diagnosed'
 
 export type UserMastery = 'cold' | 'warm' | 'hot'
 
 export interface RecommendContext {
-  /** VRL 진단 V레벨. 0 = 미진단 → i+1/V근접 비활성, 인기·낮은 부담 fallback. */
-  userVLevel: number
+  /** VRL 진단 V레벨. null = 미진단(옛 호출부는 0) → i+1/V근접 비활성, 인기·낮은 부담 fallback. */
+  userVLevel: number | null
+  /** 진단 여부를 아는 호출부만 채운다(V0 진단자 = 0 이면서 true). 비우면 userVLevel >= 1 로 본다. */
+  diagnosed?: boolean
   userMastery: UserMastery
 }
 
@@ -35,6 +39,11 @@ export interface RankedBook {
 
 const SIGMA = 1.5
 
+/** 판정에 쓸 레벨 — 미진단 null. V0 진단자는 0. */
+function levelOf(ctx: RecommendContext): number | null {
+  return resolveLevel(ctx.userVLevel, ctx.diagnosed)
+}
+
 /**
  * 챕터 진입로를 인정하는 최소 개수. 한두 장으로는 "이 책을 시작할 수 있다" 고 말할 수 없다.
  * 실측 2026-08-30 기준 고1(V5)에게 열리는 책 246권의 중앙값이 이보다 훨씬 크다.
@@ -49,11 +58,11 @@ function gaussian(diff: number, sigma: number): number {
 export function scoreBook(book: PublishedBook, ctx: RecommendContext): BookScore {
   let score = 0
   const reasons: string[] = []
-  const diagnosed = ctx.userVLevel >= 1
+  const level = levelOf(ctx)
 
   // 1) i+1 적합도 (최대 비중) — 진단 사용자만.
-  if (diagnosed) {
-    const fit = judgeIPlusOne(book.lexical_coverage, ctx.userVLevel, book.is_picture_book)
+  if (level !== null) {
+    const fit = judgeBookFit(book, level, true)
     if (fit) {
       if (fit.tier === 'ideal') {
         score += 50
@@ -70,7 +79,7 @@ export function scoreBook(book: PublishedBook, ctx: RecommendContext): BookScore
         //   지우지는 않는다(책을 통째로 읽기엔 여전히 어렵다는 판정 자체는 옳다).
         //   비율을 쓰는 이유: 500장짜리에서 20장(4%)이 열린 것을 "진입 가능" 이라 부르면
         //   대작이 전부 앞으로 나온다.
-        const entry = countReadableChapters(book.chapter_v_hist, ctx.userVLevel)
+        const entry = countReadableChapters(book.chapter_v_hist, level, true)
         const ratio =
           entry && entry.count >= MIN_ENTRY_CHAPTERS ? entry.count / entry.total : 0
         score -= 25 * (1 - ratio)
@@ -79,7 +88,7 @@ export function scoreBook(book: PublishedBook, ctx: RecommendContext): BookScore
     }
     // 2) V-level 근접 (peak at +1).
     if (book.book_v_level != null) {
-      const diff = book.book_v_level - ctx.userVLevel - 1
+      const diff = book.book_v_level - level - 1
       score += 18 * gaussian(diff, SIGMA)
     }
   } else {
@@ -141,10 +150,11 @@ export function scoreBook(book: PublishedBook, ctx: RecommendContext): BookScore
  *   log1p 로 개수를 완만하게 반영해 둘을 섞는다.
  */
 export function rankStartHereBooks(books: PublishedBook[], ctx: RecommendContext): PublishedBook[] {
-  if (ctx.userVLevel < 1) return [] // 미진단 — 수준을 모르면 "여기부터" 를 말할 수 없다
+  const level = levelOf(ctx)
+  if (level === null) return [] // 미진단 — 수준을 모르면 "여기부터" 를 말할 수 없다
   return books
-    .filter((b) => judgeIPlusOne(b.lexical_coverage, ctx.userVLevel, b.is_picture_book)?.tier === 'hard')
-    .map((book) => ({ book, entry: countReadableChapters(book.chapter_v_hist, ctx.userVLevel) }))
+    .filter((b) => judgeBookFit(b, level, true)?.tier === 'hard')
+    .map((book) => ({ book, entry: countReadableChapters(book.chapter_v_hist, level, true) }))
     .filter((x) => (x.entry?.count ?? 0) >= MIN_ENTRY_CHAPTERS)
     .map((x) => ({
       book: x.book,

@@ -133,6 +133,11 @@ export const LCP_HELP: HelpRegistry = {
               'T + 소스 tier(S/A/B/C/M). tier 는 레벨 판정 confidence 계산에 그대로 들어간다 — Std Ebooks·OpenStax 가 S, Gutenberg 가 B.',
           },
           {
+            label: 'V 열의 V값 · 읽힘 값',
+            detail:
+              '위 숫자는 book_v_level(관리자용 난이도 지수), 아래 「읽힘 Vn」은 readable_from_v — 그 칸에 서면 낱말의 95%를 아는 칸이다. 학습자 서가에는 읽힘 값만 「Vn부터 읽혀요」로 나온다. 둘이 크게 벌어진 책은 레벨 검토 큐 후보로 본다. 비어 있으면(—) 아직 못 잰 것이지 0이 아니다.',
+          },
+          {
             label: '추출 열',
             detail:
               '어휘 해석률. 배지 옆 숫자는 사전·보조자산 어디로도 해석되지 않은 진짜 공백 수로, 크면 검수 화면에서 사전 등재 큐에 올릴 대상이다.',
