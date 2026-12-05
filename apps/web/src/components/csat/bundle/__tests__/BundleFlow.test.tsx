@@ -207,6 +207,32 @@ describe('기출 묶음 — 키보드만으로 완주', () => {
     expect(q('bundle-answer')!.textContent).toContain('②')
     await press('bundle-next')
 
+    // 문항 1 끝 — 가져갈 한 줄: 보여 주지 않고 채운다. 틀린 조각은 되돌아오고 자막이 왜 아닌지 말한다(정오 색 · 벌점 없음)
+    await until('bundle-take')
+    expect(q('bundle-take-line')!.textContent).not.toContain('배경')
+    expect(q('bundle-take-next')).toBeNull()
+    await press('bundle-take-piece-많이 나온 말')
+    expect(q('bundle-take-scene')!.textContent).toContain('새로 일어날 일이 아니에요')
+    expect(q('bundle-take-piece-많이 나온 말')!.hasAttribute('disabled')).toBe(false)
+    await press('bundle-take-piece-배경')
+    await press('bundle-take-piece-시키는 일')
+    expect(q('bundle-take')!.dataset.done).toBe('true')
+    expect(q('bundle-take-line')!.textContent).toBe('끝난 일은 배경, 시키는 일이 기준.')
+    // 채운 뒤 자막이 한 줄을 글자 그대로 · 세 층(맞힌 길이라 「내가 걸린 곳」 없음) + 「단,」
+    expect(q('bundle-take-scene')!.querySelector('figcaption')!.textContent).toContain('끝난 일은 배경, 시키는 일이 기준.')
+    expect(q('bundle-take-cases')!.textContent).toContain('학교의 결정은 배경이다')
+    expect(q('bundle-take-cases')!.querySelector('[data-k="trap"]')).toBeNull()
+    expect(q('bundle-take-cases')!.querySelector('[data-k="but"]')).not.toBeNull()
+    await press('bundle-take-save')
+    expect(store.formulas[0]).toMatchObject({ text: '끝난 일은 배경, 시키는 일이 기준.', type: 'R-PURPOSE', sources: ['2026#18'], cases: { '2026#18': '학교의 결정은 배경이다' } })
+    await press('bundle-take-next')
+
+    // 문항 2 시작 — 여는 말이 한 줄을 다시 말하지 않고, 한 곳만 비운 같은 채우기로 먼저 떠올린다
+    await until('bundle-recall')
+    expect(q('bundle-take-piece-시키는 일')).toBeNull()
+    await press('bundle-take-piece-배경')
+    await press('bundle-recall-go')
+
     // 문항 2 — ④ 를 헷갈린 채 골랐다 → 대조 길: 비튼 자리를 먼저 짚고 나서 비튼 방식 · 함정 이름
     await until('bundle-item-1')
     expect(q('bundle-recommend')).toBeNull()
@@ -231,6 +257,14 @@ describe('기출 묶음 — 키보드만으로 완주', () => {
     await press('bundle-lure-other-5')
     expect(q('bundle-lure-scene-5')!.dataset.size).toBe('small')
     await press('bundle-next')
+    // 오답을 골랐으니 「내가 걸린 곳」 이 열린다 — 같은 한 줄에 사례만 늘어난다
+    await until('bundle-take')
+    await press('bundle-take-piece-배경')
+    await press('bundle-take-piece-시키는 일')
+    expect(q('bundle-take-cases')!.querySelector('[data-k="trap"]')!.textContent).toContain('주체를 뒤집었다 (주체 역전)')
+    await press('bundle-take-save')
+    expect(store.formulas[0]).toMatchObject({ sources: ['2026#18', 'M2609#18'], cases: { 'M2609#18': '좌석 부족은 원인이다' } })
+    await press('bundle-take-next')
 
     // 대조 장 — 겹쳐 보기 → 같았던 것 · 달랐던 것 · 기준 → 내 기준에 넣기
     await until('bundle-overlay-go')
@@ -240,8 +274,8 @@ describe('기출 묶음 — 키보드만으로 완주', () => {
     expect(q('bundle-criterion')!.textContent).toContain('깨지면 돌아갈 원리')
     await press('bundle-criterion-save')
     expect(q('bundle-criterion-saved')).not.toBeNull()
-    expect(store.formulas).toHaveLength(1)
-    expect(store.formulas[0]).toMatchObject({ text: '용건 문장 하나가 목적을 정한다', conditions: '배경과 용건이 나뉜 편지', sources: ['2026#18', 'M2609#18'] })
+    expect(store.formulas).toHaveLength(2)
+    expect(store.formulas[1]).toMatchObject({ text: '용건 문장 하나가 목적을 정한다', conditions: '배경과 용건이 나뉜 편지', sources: ['2026#18', 'M2609#18'] })
     await press('bundle-to-transfer')
 
     // 전이 — 혼자(강의 없음 · 확신도 칸 없음) → phase transfer + src
@@ -264,7 +298,7 @@ describe('기출 묶음 — 키보드만으로 완주', () => {
     // 장면이 바뀌면 제목에 초점
     expect(document.activeElement).toBe(q('bundle-stage-title'))
     const steps = vi.mocked(track).mock.calls.map((c) => (c[0] as { name: string; props: { step: string } }).props.step)
-    expect(steps).toEqual(expect.arrayContaining(['start', 'task', 'skip', 'path', 'pause', 'judge', 'lure_tap', 'overlay', 'criterion_saved', 'transfer', 'finish']))
+    expect(steps).toEqual(expect.arrayContaining(['start', 'task', 'skip', 'path', 'pause', 'take', 'recall', 'judge', 'lure_tap', 'overlay', 'criterion_saved', 'transfer', 'finish']))
   })
 })
 

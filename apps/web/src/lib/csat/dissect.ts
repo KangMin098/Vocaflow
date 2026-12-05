@@ -55,6 +55,8 @@ export interface Formula {
   from?: 'theater'
   /** 「내 말로 고쳐 쓰기」 한 문장(B3) — 원문(text)과 다를 때만 둔다. 보일 때는 이것을 먼저 */
   mine?: string
+  /** 「가져갈 한 줄」(지시문 6 §5) — 그 한 줄을 만난 문항 → 그 문항에서 한 줄이 나타난 사례 한 문장 */
+  cases?: Record<string, string>
 }
 export interface DissectionRecord {
   drafts?: Record<string, DissectionDraft>

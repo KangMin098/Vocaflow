@@ -67,7 +67,8 @@ export function CriteriaBody({ state, typeNames }: { state: CriteriaState; typeN
             <ul className={styles.list}>
               {g.criteria.map((c) => {
                 const back = c.sources[0]
-                const more = c.original || c.conditions || c.limit || c.sources.length > 1
+                const cased = c.sources.some((s) => s.case)
+                const more = c.original || c.conditions || c.limit || c.sources.length > 1 || cased
                 return (
                   <li key={c.tag} className={styles.item} data-testid="criteria-item">
                     <div className={styles.row}>
@@ -80,7 +81,16 @@ export function CriteriaBody({ state, typeNames }: { state: CriteriaState; typeN
                         {c.original ? <p className={`${styles.orig} break-keep`}>원문: {c.original}</p> : null}
                         {c.conditions ? <p className={`${styles.cond} break-keep`}>통하는 조건: {c.conditions}</p> : null}
                         {c.limit ? <p className={`${styles.cond} break-keep`}>안 통하는 조건: {c.limit}</p> : null}
-                        {c.sources.length > 1 ? (
+                        {cased ? (
+                          <ul className={styles.sources} aria-label="이 한 줄을 만난 문항" data-testid="criteria-cases">
+                            {c.sources.map((s) => (
+                              <li key={s.itemId} className="break-keep">
+                                <Link className={styles.link} href={s.href} data-testid="criteria-source">{s.itemId.replace('#', ' ')}번</Link>
+                                {s.case ? <span> — {s.case}</span> : null}
+                              </li>
+                            ))}
+                          </ul>
+                        ) : c.sources.length > 1 ? (
                           <ul className={styles.sources} aria-label="이 기준을 얻은 다른 문항">
                             {c.sources.slice(1).map((s) => (
                               <li key={s.itemId}>

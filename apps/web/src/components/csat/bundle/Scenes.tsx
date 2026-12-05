@@ -118,7 +118,7 @@ export function captionNodes(line: string): ReactNode[] {
   return line.split(/(「[^」]*」)/).map((p, i) => (p.startsWith('「') ? <q key={i} className={styles.inner}>{p.slice(1, -1)}</q> : <span key={i}>{p}</span>))
 }
 
-function Stage({ testId, data, caption, onReplay, children, size = 'big', label }: { testId?: string; data?: Record<string, string | number | boolean>; caption: string; onReplay?: () => void; children: ReactNode; size?: 'big' | 'small'; label: string }) {
+export function Stage({ testId, data, caption, onReplay, children, size = 'big', label }: { testId?: string; data?: Record<string, string | number | boolean>; caption: string; onReplay?: () => void; children: ReactNode; size?: 'big' | 'small'; label: string }) {
   const attrs = Object.fromEntries(Object.entries(data ?? {}).map(([k, v]) => [`data-${k}`, String(v)]))
   return (
     <figure className={styles.scene} data-size={size} data-testid={testId} aria-label={label} {...attrs}>

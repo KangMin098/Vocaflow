@@ -316,7 +316,7 @@ export type PublicEvent =
   | {
       name: 'csat_bundle_step'
       props: {
-        step: 'start' | 'task' | 'judge' | 'skip' | 'path' | 'lure_tap' | 'pause' | 'overlay' | 'criterion_saved' | 'transfer' | 'finish'
+        step: 'start' | 'task' | 'judge' | 'skip' | 'path' | 'lure_tap' | 'pause' | 'take' | 'recall' | 'overlay' | 'criterion_saved' | 'transfer' | 'finish'
         path: 'fast' | 'contrast' | 'guided' | 'none'
         item: number
         hit: boolean | null

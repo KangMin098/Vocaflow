@@ -48,6 +48,28 @@ async function press(page: Page, testId: string, timeout = 20_000) {
   await page.keyboard.press('Enter')
 }
 
+
+/** 가져갈 한 줄 채우기(지시문 6 §5) — 조각을 차례로 눌러 빈 곳을 다 채운다(틀린 조각은 되돌아온다) */
+async function fillTake(page: Page, scope: 'bundle-take' | 'bundle-recall', onFirstWrong?: () => Promise<void>) {
+  const box = page.getByTestId(scope)
+  await expect(box).toBeVisible({ timeout: 30_000 })
+  const pieces = box.locator('[data-testid^="bundle-take-piece-"]')
+  // 첫 조각은 늘 틀린 조각(bankOf) — 되돌아오는 장면을 한 번 본다
+  await pieces.first().focus()
+  await page.keyboard.press('Enter')
+  if (onFirstWrong) await onFirstWrong()
+  for (let round = 0; round < 4 && (await box.getAttribute('data-done')) !== 'true'; round++) {
+    const n = await pieces.count()
+    for (let k = 0; k < n && (await box.getAttribute('data-done')) !== 'true'; k++) {
+      const b = pieces.nth(k)
+      if (!(await b.isEnabled())) continue
+      await b.focus()
+      await page.keyboard.press('Enter')
+    }
+  }
+  await expect(box).toHaveAttribute('data-done', 'true')
+}
+
 /** 근거 문장 고르기 — 문제지가 열려 있으면 원문 문장을(주 경로), 아니면 번호 막대를 누른다 */
 async function pickSentence(page: Page, n: number) {
   // 어법 — 밑줄 단추 중 그 문장에 놓인 첫 밑줄
@@ -153,6 +175,13 @@ for (const w of WALKS.filter((x) => !ONLY || ONLY.includes(x.id))) {
     await shot('04-guided-pause')
     await press(page, 'bundle-guided-summary')
     await press(page, 'bundle-next')
+    await fillTake(page, 'bundle-take')
+    await press(page, 'bundle-take-next')
+
+    // 문항 2 시작 — 한 줄을 먼저 떠올린다(한 곳만)
+    await fillTake(page, 'bundle-recall')
+    if (SHOT_DIR) await shot('07-recall')
+    await press(page, 'bundle-recall-go')
 
     // 문항 2 — 오답 → 대조 길
     await press(page, `judge-choice-${w.wrong.choice}`)
@@ -178,6 +207,14 @@ for (const w of WALKS.filter((x) => !ONLY || ONLY.includes(x.id))) {
       await shot('03b-lure-other')
     }
     await press(page, 'bundle-next')
+    // 문항 끝 — 가져갈 한 줄: 틀린 조각이 되돌아오는 순간(중간) · 다 채운 뒤 세 층(끝)
+    await fillTake(page, 'bundle-take', async () => {
+      await page.waitForTimeout(500)
+      if (SHOT_DIR) await page.getByTestId('bundle-take').screenshot({ path: path.join(SAMPLES, w.dir, SHOT_DIR, '08-take-mid.png') })
+    })
+    await page.waitForTimeout(900)
+    if (SHOT_DIR) await page.getByTestId('bundle-take').screenshot({ path: path.join(SAMPLES, w.dir, SHOT_DIR, '08-take-end.png') })
+    await press(page, 'bundle-take-next')
 
     // 대조 장 — 나란히(겹치기 전)도 한 장
     await expect(page.getByTestId('bundle-overlay-go')).toBeVisible({ timeout: 30_000 })
