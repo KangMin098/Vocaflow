@@ -86,6 +86,36 @@ import grammar03 from './grammar-03.json'
 import grammar03Lecture from './grammar-03.lecture.json'
 import vocab02 from './vocab-02.json'
 import vocab02Lecture from './vocab-02.lecture.json'
+import imply02 from './imply-02.json'
+import imply02Lecture from './imply-02.lecture.json'
+import irrelevant02 from './irrelevant-02.json'
+import irrelevant02Lecture from './irrelevant-02.lecture.json'
+import order02 from './order-02.json'
+import order02Lecture from './order-02.lecture.json'
+import order03 from './order-03.json'
+import order03Lecture from './order-03.lecture.json'
+import order04 from './order-04.json'
+import order04Lecture from './order-04.lecture.json'
+import insert02 from './insert-02.json'
+import insert02Lecture from './insert-02.lecture.json'
+import insert03 from './insert-03.json'
+import insert03Lecture from './insert-03.lecture.json'
+import insert04 from './insert-04.json'
+import insert04Lecture from './insert-04.lecture.json'
+import blank02 from './blank-02.json'
+import blank02Lecture from './blank-02.lecture.json'
+import blank03 from './blank-03.json'
+import blank03Lecture from './blank-03.lecture.json'
+import blank04 from './blank-04.json'
+import blank04Lecture from './blank-04.lecture.json'
+import blank05 from './blank-05.json'
+import blank05Lecture from './blank-05.lecture.json'
+import blank06 from './blank-06.json'
+import blank06Lecture from './blank-06.lecture.json'
+import blank07 from './blank-07.json'
+import blank07Lecture from './blank-07.lecture.json'
+import blank08 from './blank-08.json'
+import blank08Lecture from './blank-08.lecture.json'
 import { ITEM_FLOW_ID, itemFlowDef, itemFlowId, itemFlowIds, itemFlowLecture, itemV1Of } from '@/lib/csat/items/flow'
 
 // ── 강의 조각 원본(규격 v2 §4) ───────────────────────────────────────
@@ -148,6 +178,21 @@ const BUNDLES: Record<string, { def: BundleDef; lecture: BundleLectureData | nul
     { def: grammar02 as unknown as BundleDef, lecture: lectureOf(grammar02Lecture) },
     { def: grammar03 as unknown as BundleDef, lecture: lectureOf(grammar03Lecture) },
     { def: vocab02 as unknown as BundleDef, lecture: lectureOf(vocab02Lecture) },
+    { def: imply02 as unknown as BundleDef, lecture: lectureOf(imply02Lecture) },
+    { def: irrelevant02 as unknown as BundleDef, lecture: lectureOf(irrelevant02Lecture) },
+    { def: order02 as unknown as BundleDef, lecture: lectureOf(order02Lecture) },
+    { def: order03 as unknown as BundleDef, lecture: lectureOf(order03Lecture) },
+    { def: order04 as unknown as BundleDef, lecture: lectureOf(order04Lecture) },
+    { def: insert02 as unknown as BundleDef, lecture: lectureOf(insert02Lecture) },
+    { def: insert03 as unknown as BundleDef, lecture: lectureOf(insert03Lecture) },
+    { def: insert04 as unknown as BundleDef, lecture: lectureOf(insert04Lecture) },
+    { def: blank02 as unknown as BundleDef, lecture: lectureOf(blank02Lecture) },
+    { def: blank03 as unknown as BundleDef, lecture: lectureOf(blank03Lecture) },
+    { def: blank04 as unknown as BundleDef, lecture: lectureOf(blank04Lecture) },
+    { def: blank05 as unknown as BundleDef, lecture: lectureOf(blank05Lecture) },
+    { def: blank06 as unknown as BundleDef, lecture: lectureOf(blank06Lecture) },
+    { def: blank07 as unknown as BundleDef, lecture: lectureOf(blank07Lecture) },
+    { def: blank08 as unknown as BundleDef, lecture: lectureOf(blank08Lecture) },
   ].map((b) => [b.def.id, b]),
 )
 

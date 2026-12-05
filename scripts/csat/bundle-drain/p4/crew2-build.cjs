@@ -25,6 +25,11 @@ function noteOf(id) {
   const it = item(id)
   const n = { ...it.note }
   if (!n.cue && it.case_line?.cue) n.cue = it.case_line.cue
+  const mv = TO_SUPPORT[id]
+  if (mv) {
+    n.evidence = n.evidence.filter((k) => !mv.includes(k))
+    n.support = [...new Set([...(n.support ?? []), ...mv])].sort((a, b) => a - b)
+  }
   return n
 }
 /** 한국어 문자열 안의 로마자 낱말을 en 조각으로 뺀다(말은 그대로 — 음성 엔진 언어만 가른다) */
@@ -42,7 +47,22 @@ function splitLatin(seg) {
   return out.filter((x) => typeof x !== 'string' || x.trim())
 }
 const fixFrag = (f) => f && { ...f, cues: f.cues.map((cu) => ({ ...cu, s: cu.s.flatMap(splitLatin) })) }
+/** v2.2 묶음 강의 조각 — crew2-lec/<묶음>.cjs 가 문항 id 로 내보낸다. 있으면 item-v1 조각 대신 쓴다 */
+const LEC_DIR = path.join(__dirname, 'crew2-lec')
+const OWN = {}
+if (fs.existsSync(LEC_DIR))
+  for (const f of fs.readdirSync(LEC_DIR).filter((x) => x.endsWith('.cjs'))) Object.assign(OWN, require(path.join(LEC_DIR, f)))
+/** 묶음 메모 근거는 서버 허용 근거(분석본 정답 앵커)의 부분집합이어야 한다 — 넘치는 문장은 뒷받침으로 옮긴다 */
+const TO_SUPPORT = { '2026#32': [5], 'M2706#32': [7] }
+/** 삽입의 앞 고리는 분석본이 좁다 — 묶음 경로에서만 넓힌다(insert-01 과 같은 방식) */
+const ACCEPT = { 'insert-02': { '2026#39': [4] } }
+const ONLY = process.argv.includes('--only') ? process.argv[process.argv.indexOf('--only') + 1] : null
 function lectureOf(id) {
+  if (OWN[id]) {
+    const o = OWN[id]
+    const lures = Object.fromEntries(Object.entries(o.lures).map(([n, v]) => [n, { long: fixFrag(v.long), short: fixFrag(v.short) }]))
+    return { open: fixFrag(o.open), transform: fixFrag(o.transform), lures }
+  }
   const l = item(id).lecture
   if (!l?.transform) throw new Error(`${id} 문항 강의 조각이 없다`)
   const lures = Object.fromEntries(Object.entries(l.lures ?? {}).map(([n, v]) => [n, { long: fixFrag(v.long), short: fixFrag(v.short) }]))
@@ -107,6 +127,7 @@ function build(spec) {
     itemNotes,
     contrast: spec.contrast,
     criterion: spec.criterion,
+    ...(ACCEPT[spec.id] ? { acceptEvidence: ACCEPT[spec.id] } : {}),
   }
   const lecture = {
     bundle: spec.id,
@@ -1064,6 +1085,6 @@ build({
     imports: built.flatMap((b) => [`import ${camel(b.id)} from './${b.id}.json'`, `import ${camel(b.id)}Lecture from './${b.id}.lecture.json'`]),
     entries: built.map((b) => `{ def: ${camel(b.id)} as unknown as BundleDef, lecture: lectureOf(${camel(b.id)}Lecture) },`),
   }
-  fs.writeFileSync(path.join(__dirname, 'crew2-register.json'), JSON.stringify(reg, null, 2) + '\n')
+  if (!ONLY) fs.writeFileSync(path.join(__dirname, 'crew2-register.json'), JSON.stringify(reg, null, 2) + '\n')
   console.log('built', built.map((b) => b.id).join(' '))
 }
