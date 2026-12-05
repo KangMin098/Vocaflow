@@ -67,6 +67,6 @@ export function GoalEvidencePathV2({view,goal,bank,sheets=[],onBook}:{view:GoalR
     <footer className={s.next} data-testid="evidence-decision"><div><strong>{m.nextLabel}</strong><p>{m.check?`가중 응답지 점검 · ${m.fresh.n?`이번 주기 새 문항 ${m.fresh.correct}/${m.fresh.n}`:'새 응답지 없음'} · ${m.check.result.message}`:'다음 응답지가 들어오면 같은 능력을 다시 계산해요.'}</p></div>
       {m.route==='adjust'?<a href="#chk-h">근거부터 짚는 방법으로 계획 검토</a>:m.route==='next'?<a href="#chk-h">가중 점검 결과 확인</a>:<a href="#rec-h" data-testid="evidence-add-sheet">다음 시험 응답지 입력·확인</a>}
     </footer>
-    <p className={s.boundary}>도달 조건 · 필수 자리 <span data-testid="evidence-gate">{m.road.gate.stable}/{m.road.gate.total}</span> <span title="도달을 확인할 때 꼭 보는 자리예요" aria-label="필수 자리: 도달을 확인할 때 꼭 보는 자리예요">◆</span> · 시험 등급 {view.reached.scoreMet===true?'충족':'아직 충족 전'}. 가중 점검 통과를 전체 시험 도달로 바꾸지 않아요.</p>
+    {m.road.gate.total ? <p className={s.boundary}>도달 조건 · 필수 자리 <span data-testid="evidence-gate">{m.road.gate.stable}/{m.road.gate.total}</span> <span title="도달을 확인할 때 꼭 보는 자리예요" aria-label="필수 자리: 도달을 확인할 때 꼭 보는 자리예요">◆</span> · 시험 등급 {view.reached.scoreMet===true?'충족':'아직 충족 전'}. 가중 점검 통과를 전체 시험 도달로 바꾸지 않아요.</p> : <p className={s.boundary} data-testid="evidence-gate-none">도달 조건은 목표 등급을 정하면 보여요.</p>}
   </section>
 }
