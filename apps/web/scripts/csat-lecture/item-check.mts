@@ -170,7 +170,7 @@ const repeatCount = new Map<string, number>()
 const LINES = new Set(Object.values(TAKEAWAYS).flatMap((t) => [t.line, ...(t.line.match(/[^.?!]+[.?!]*/g) ?? [])].map(repeatKey)))
 /** 틀 문장 검사 대상 — 영어 인용과 유형 한 줄(같은 유형이면 끝 문장이 같아야 한다)은 뺀다. 한 문항 안에서는 한 번만 센다 */
 /** 화법 장치는 되풀이가 규격이다(SPEC_V2 §5 ③④⑧⑨) — 틀 문장 검사에서 뺀다. 막을 것은 내용 없는 채움 문장(「정리해 볼게요」 「다시 맞대 보세요」)이다 */
-const STYLE_DEVICE = /정확하게\s*얘기합시다|출제자가\s*(?:뭘|뭐를|여기)|왜\s*골랐는지\s*알아요|이랬지|됐지|됐어요|봐\s*봐|뭐라고요|뭐다\?|왜\?/
+const STYLE_DEVICE = /정확하게\s*얘기합시다|출제자가\s*(?:뭘|뭐를|여기)|왜\s*골랐는지\s*알아요|이랬지|이랬죠|번\s*고른\s*친구들|뭘\s*맞춘다|됐지|됐어요|봐\s*봐|뭐라고요|뭐다\?|왜\?/
 const repeatable = (s: string) => !isEn(s) && !LINES.has(repeatKey(s)) && !STYLE_DEVICE.test(s) && [...repeatKey(s)].length >= REPEAT_MIN
 for (const it of Object.values(file.items)) {
   if (!it.lecture) continue
