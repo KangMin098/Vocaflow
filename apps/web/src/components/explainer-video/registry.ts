@@ -5,18 +5,23 @@
 import { STORYBOARDS } from '@/lib/explainer-video/storyboards'
 import type { ExplainerKey } from '@/lib/explainer-video/types'
 
+import { AdultScene } from './AdultScenes'
+import { ElementaryScene } from './ElementaryScenes'
+import { HighScene } from './HighScenes'
 import { LadderScene } from './LadderScenes'
+import { MiddleScene } from './MiddleScenes'
+import { PreschoolScene } from './PreschoolScenes'
 import { ReadableScene } from './ReadableScenes'
 import type { ExplainerEntry } from './scene-types'
 
 const SCENES: Partial<Record<ExplainerKey, ExplainerEntry['Scene']>> = {
   ladder: LadderScene,
   readable: ReadableScene,
-  // preschool: PreschoolScene,   ③ components/explainer-video/PreschoolScenes.tsx
-  // elementary: ElementaryScene, ④
-  // middle: MiddleScene,         ⑤
-  // high: HighScene,             ⑥
-  // adult: AdultScene,           ⑦
+  preschool: PreschoolScene,
+  elementary: ElementaryScene,
+  middle: MiddleScene,
+  high: HighScene,
+  adult: AdultScene,
 }
 
 export function explainerEntry(key: ExplainerKey): ExplainerEntry | null {

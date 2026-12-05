@@ -44,9 +44,9 @@ describe('ExplainerPlayer SSR', () => {
     expect(html).toMatch(/underline[^"]*"[^>]*>firefly/)
     expect(html).toContain('V3에 서면 이 토막 낱말 2개 중 95%를 알아요')
   })
-  it('토막이 없으면 ② 를 그리지 않는다 · 미등록 구간 편(③~⑦)도 빈칸', () => {
+  it('토막이 없으면 ② 를 그리지 않는다 · 지도가 없으면 구간 편(③~⑦)도 빈칸', () => {
     expect(renderToStaticMarkup(<ExplainerPlayer videoKey="readable" input={{ ...input, excerpt: null }} />)).toBe('')
-    expect(renderToStaticMarkup(<ExplainerPlayer videoKey="preschool" input={input} />)).toBe('')
+    expect(renderToStaticMarkup(<ExplainerPlayer videoKey="preschool" input={{ ...input, rungs: [] }} />)).toBe('')
   })
   it('모든 단추는 44px 이상', () => {
     const html = renderToStaticMarkup(<ExplainerPlayer videoKey="ladder" input={input} />)

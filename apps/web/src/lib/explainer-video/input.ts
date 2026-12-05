@@ -2,10 +2,12 @@
 // 설명 영상 입력 만들기 — 서버 로더(`lib/curriculum/load.ts`)가 이미 읽은 실측만 접는다. 순수 함수 · DB 를 다시 읽지 않는다.
 // ③~⑦ 편이 슬롯을 더할 때는 이 파일의 `slots` 에 키를 더한다(값은 반드시 로더 실측 · 못 읽으면 null).
 
-import { RUNG_LEVELS } from '@/lib/curriculum/bands'
+import { BANDS, RUNG_LEVELS } from '@/lib/curriculum/bands'
 import type { RungExcerpt } from '@/lib/curriculum/excerpt'
 import type { CurriculumData } from '@/lib/curriculum/load'
 import { READABLE_THRESHOLD } from '@/lib/library/readable-level'
+import { UNITS } from '@/lib/phonics/units'
+import { PURPOSES } from '@/lib/track/purposes'
 
 import type { ExplainerInput, ExplainerRung } from './types'
 
@@ -27,6 +29,21 @@ export function pickReadableExcerpt(excerpts: readonly RungExcerpt[]): RungExcer
     }
   }
   return best
+}
+
+/**
+ * ③~⑦ 구간 편의 정의값 슬롯 — 구간이 흔히 서는 칸(`BANDS.typical`) · 파닉스 단원 수 · 목적 트랙 수.
+ * 통계가 아니라 코드의 정의에서 세므로 늘 채워진다(정의가 바뀌면 자막이 따라 바뀐다).
+ * 열쇠: `<slug>From` · `<slug>To`(일반은 흔한 칸이 없어 넣지 않는다) · `phonicsUnits` · `purposes`.
+ */
+export function bandDefinitionSlots(): Record<string, number> {
+  const out: Record<string, number> = { phonicsUnits: UNITS.length, purposes: PURPOSES.length }
+  for (const b of BANDS) {
+    if (!b.typical) continue
+    out[`${b.slug}From`] = b.typical.min
+    out[`${b.slug}To`] = b.typical.max
+  }
+  return out
 }
 
 export function buildExplainerInput(data: CurriculumData, excerpts: readonly RungExcerpt[]): ExplainerInput {
@@ -66,6 +83,7 @@ export function buildExplainerInput(data: CurriculumData, excerpts: readonly Run
       exKnownPct: excerpt ? excerpt.knownPct : null,
       exNewCount: excerpt ? excerpt.tokens.filter((t) => t.state === 'new').length : null,
       exCounted: excerpt ? counted : null,
+      ...bandDefinitionSlots(),
     },
   }
 }
