@@ -5,6 +5,7 @@
 // layout.tsx가 RSC로 실 데이터 fetch + status 자동 변경 + BookContext 띠 주입
 // + TextContentProvider로 본문 데이터 client에 전달 (Phase 11.6).
 
+import { parseArticleAttribution, type ArticleAttribution } from '@/lib/articles/attribution';
 import { classifyPracticeLookup, type ReaderArticlePractice } from '@/lib/learner/reader-article-practice';
 import { BookAttribution } from '@/components/library/reader/BookAttribution';
 import { bookAttributionFromMetadata } from '@/lib/library/book-attribution';
@@ -158,6 +159,7 @@ export default async function TextWorkspaceLayout({ children, params }: LayoutPr
   let articlePracticeHref: string | null = null;
   let articlePractice: ReaderArticlePractice | null = null;
   let articleSourceHref: string | null = null;
+  let articleAttribution: ArticleAttribution | null = null;
   // v06.53 — 그림책 페이지별 삽화 (StoryWeaver 등) — 현재 챕터에 노출
   let illustrations: BookIllustration[] | null = null;
   // 도서 · 형제 챕터 읽기 실패 — 본문은 읽혔으니 그대로 보이고, 도서 정보만 못 불러왔다고 알린다.
@@ -373,7 +375,7 @@ export default async function TextWorkspaceLayout({ children, params }: LayoutPr
     const m = marker.match(/^article:([0-9a-fA-F-]{36})$/);
     if (m) {
       const articleId = m[1];
-      type ArtRow = { audio_url: string | null; title: string | null; source_url: string | null };
+      type ArtRow = { audio_url: string | null; title: string | null; source_url: string | null; attribution?: unknown };
       type SetRow = { id: string; title: string };
       let art: ArtRow | null = null;
       let set: SetRow | null = null;
@@ -381,7 +383,7 @@ export default async function TextWorkspaceLayout({ children, params }: LayoutPr
         const [artRes, setRes, practiceRes] = await Promise.all([
           client
             .from('library_articles')
-            .select('audio_url, title, source_url')
+            .select('audio_url, title, source_url, attribution')
             .eq('id', articleId)
             .maybeSingle(),
           client
@@ -405,6 +407,8 @@ export default async function TextWorkspaceLayout({ children, params }: LayoutPr
       }
       // 원문 출처: 보이스 유무와 무관하게 공개 http(s) 주소만 (내부 마커·javascript: 등은 null)
       articleSourceHref = publicSourceHref(art?.source_url);
+      // LCP 소싱 기사형의 출처 표시 의무(원문·저자·라이선스·변경·동일조건) — 리더와 같은 블록
+      articleAttribution = parseArticleAttribution(art?.attribution);
       // 보이스: 단일 스트림 ChapterAudio (FloatingAudioPlayer '원어민 성우' 소스로 노출)
       if (art?.audio_url && /^https?:\/\//i.test(art.audio_url)) {
         chapterAudio = {
@@ -539,6 +543,7 @@ export default async function TextWorkspaceLayout({ children, params }: LayoutPr
       articlePracticeHref,
       articlePractice,
       articleSourceHref,
+      articleAttribution,
       allChapterWordSets,
       chapterAudio,
       illustrations,
