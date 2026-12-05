@@ -27,6 +27,21 @@ import type {
 
 export * from './model'
 
+/**
+ * 어린이 구간 노출 규칙(지시함 ③-6) — 이 한 곳에서만 정한다.
+ * pd 만화는 전부 스캔 복원본이라 내용 검수 전에는 미취학·초등 구간에 보이지 않는다.
+ * 연령대 판정(pd_comic_issues.age_band)이 kids 또는 all 이면 보인다. 그 밖의 구간은 제한 없음.
+ */
+export const PD_COMIC_KID_BANDS = ['preschool', 'elementary'] as const
+
+export function pdComicVisibleToBand(
+  comic: { age_band?: string | null },
+  band: string | null | undefined,
+): boolean {
+  if (!band || !(PD_COMIC_KID_BANDS as readonly string[]).includes(band)) return true
+  return comic.age_band === 'kids' || comic.age_band === 'all'
+}
+
 const NOT_READY = /relation .* does not exist|function .* does not exist|Could not find the function|PGRST202|42P01/i
 
 function isSchemaMissing(err: unknown): boolean {
