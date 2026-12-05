@@ -1,0 +1,16 @@
+{
+  "reviewed_sha": "4727342b0c6f81362e9fb97f2f1c593658eba3ab",
+  "sampled": ["M2609#19", "M2609#22", "M2609#25", "M2609#33", "M2609#38", "M2609#43"],
+  "scores": {"M2609#19": 17, "M2609#22": 16, "M2609#25": 17, "M2609#33": 16, "M2609#38": 16, "M2609#43": 17},
+  "mean": 16.5,
+  "min": 16,
+  "causes": {
+    "lure_trap_name_ending": "M2609#30 lures 1/2/3/4 long + 2 short and M2609#36 lures 1/2/3/5 long + 1 short end on a bare trap-name sentence (e.g. '비교급 수식 오독.', '연결사 방향 오독 함정이에요.', '첫 등장 역전 함정이에요.'); M2609#29 lures 3/4/5 long end on '…포인트입니다.' label",
+    "yeoreobun_frame": "36 occurrences, all distinct phrasings, scattered across open slots; no dominant fixed frame",
+    "open_leak": "none found; open cues avoid evidence markers and answer number",
+    "fact_check": "#25 clothes 33/25/21 and answer 5 match input.json; sampled others consistent",
+    "sample_notes": "#22/#33/#38 transform last cue packs answer + two generic rule lines (slightly formulaic); #38 short lures name-first '…절단이에요/이죠' acceptable as mid-fragment per 2024#32 bar"
+  },
+  "pass": false,
+  "problems": "① trap-name endings in lures: M2609#30 (L1,L2 long+short,L3,L4) and M2609#36 (L1 long+short,L2,L3,L5); M2609#29 L3/L4/L5 long end on '… 포인트입니다.' label. Sample scores pass (mean 16.5, min 16); ② and ③ clean."
+}
