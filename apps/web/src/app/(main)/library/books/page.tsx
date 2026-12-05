@@ -402,7 +402,8 @@ export default async function LibraryBooksPage({
   }
 
   books = books.map(book => ({ ...book, illustration: reviewedBookIllustrationStatus(book.id, book.chapter_count) }));
-  const totalBooks = books.length;
+  // 서가에 보이는 책만 센다 — shelf_hidden(고등·일반의 kids, 검색으로만 열림)은 빼야 목록 수와 맞는다
+  const totalBooks = books.filter((b) => !(b as { shelf_hidden?: boolean }).shelf_hidden).length;
   const myCount = books.filter(
     (b) =>
       b.enrollment_state === 'enrolled' ||

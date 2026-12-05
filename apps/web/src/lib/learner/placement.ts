@@ -13,6 +13,10 @@ import type { AudienceBand, SchoolGrade } from './audience'
 export const MAX_RUNG = 11
 /** 기존 진단 엔진과 같은 통과 기준(analyze_diagnostic_result) */
 export const PASS_ACCURACY = 0.7
+/** 한 칸을 판정하기 전 최소 문항 수(칸 문항이 더 적으면 그 수) — 낱말 하나로 칸이 갈리지 않게 */
+export const MIN_RUNG_ITEMS = 3
+/** 실패한 칸의 정답률이 이 이상이면 「경계」 — 한 칸만 내리고 멈춘다(더 내려가지 않는다) */
+export const BORDERLINE_ACCURACY = 0.5
 
 export type PlacementPath = 'basic' | 'advanced'
 
@@ -126,14 +130,17 @@ export function itemsByLevel(items: readonly PlacementItem[]): Map<number, Place
 }
 
 /**
- * 한 칸의 판정. 오르는 중(아직 틀린 낱말 없음)에는 두 개를 모두 알면 통과(빠른 오르기).
- * 그 밖에는 그 칸 문항 전체 기준 정답률 0.70 — 남은 문항을 다 알아도 못 닿으면 바로 실패, 이미 닿았으면 바로 통과.
+ * 한 칸의 판정 — 최소 문항 수(MIN_RUNG_ITEMS, 칸 문항이 더 적으면 그 수)를 묻기 전에는 판정하지 않는다.
+ * 오르는 중(아직 틀린 낱말 없음)에는 최소 문항을 모두 알면 통과(빠른 오르기).
+ * 그 밖에는 그 칸 문항 전체 기준 정답률 0.70 — 남은 문항을 다 알아도 못 닿으면 실패, 이미 닿았으면 통과.
  */
 export function rungVerdict(answers: readonly PlacementAnswer[], poolSize: number, climbing: boolean): RungVerdict {
   const known = answers.filter((a) => a.knew).length
   const unknown = answers.length - known
   if (poolSize <= 0) return 'fail'
-  if (climbing && unknown === 0 && known >= Math.min(2, poolSize)) return 'pass'
+  const minAsk = Math.min(MIN_RUNG_ITEMS, poolSize)
+  if (answers.length < minAsk) return 'pending'
+  if (climbing && unknown === 0) return 'pass'
   if (known / poolSize >= PASS_ACCURACY) return 'pass'
   if ((known + (poolSize - answers.length)) / poolSize < PASS_ACCURACY) return 'fail'
   if (answers.length >= poolSize) return known / poolSize >= PASS_ACCURACY ? 'pass' : 'fail'
@@ -147,6 +154,8 @@ export type PlacementStep =
 /**
  * 다음 할 일. 가설 칸에서 출발 — 통과하면 한 칸 위, 실패하면 한 칸 아래.
  * 끝: 통과한 칸 바로 위가 실패했거나 문항이 없으면 그 통과 칸. 가장 낮은 문항 칸도 실패면 그 아래 칸(최소 0).
+ * 내림은 실패한 칸마다 한 칸뿐이다: 실패 칸의 정답률이 BORDERLINE_ACCURACY 이상(섞인 응답)이면 그 바로 아래 칸에서 멈추고,
+ * 바로 아래 칸에 문항이 없어도 그 칸에서 멈춘다(문항 없는 칸을 건너 두 칸 이상 내려가지 않는다).
  * 위로 상한 없음 — 문항 은행이 있는 칸까지 계속 오른다.
  */
 export function nextPlacementStep(
@@ -190,11 +199,22 @@ export function nextPlacementStep(
       cur = up
       continue
     }
-    // fail
-    const down = [...levels].reverse().find((l) => l < cur)
-    if (down === undefined) return { kind: 'done', level: Math.max(0, cur - 1) }
-    if (verdicts.get(down) === 'pass') return { kind: 'done', level: down }
-    cur = down
+    // fail — 한 칸만 내린다
+    const here = answers.filter((x) => x.level === cur)
+    const acc = here.length ? here.filter((x) => x.knew).length / here.length : 0
+    const below = Math.max(0, cur - 1)
+    if (acc < BORDERLINE_ACCURACY) {
+      // 아직 경계에 닿을 수 있으면 그 칸을 더 묻는다 — 섞인 응답 몇 개로 두 칸 이상 미끄러지지 않게
+      const asked = new Set(answers.map((a) => a.id))
+      const left = pool.get(cur)!.filter((it) => !asked.has(it.id))
+      const known = here.filter((x) => x.knew).length
+      if (left.length > 0 && (known + left.length) / (here.length + left.length) >= BORDERLINE_ACCURACY) {
+        return { kind: 'ask', item: left[0]! }
+      }
+    }
+    if (acc >= BORDERLINE_ACCURACY || !pool.has(below) || below === cur) return { kind: 'done', level: below }
+    if (verdicts.get(below) === 'pass') return { kind: 'done', level: below }
+    cur = below
   }
   return { kind: 'done', level: cur }
 }

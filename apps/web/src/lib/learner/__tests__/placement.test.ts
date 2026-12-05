@@ -85,6 +85,57 @@ describe('적응형 낱말 확인 — 위로 상한 없음', () => {
   })
 })
 
+describe('내림 견고성', () => {
+  /** 응답 함수로 끝까지 진행 */
+  function runWith(start: number, knew: (item: PlacementItem, i: number) => boolean) {
+    const answers: PlacementAnswer[] = []
+    for (let i = 0; i < 200; i++) {
+      const s = nextPlacementStep(ITEMS, answers, start)
+      if (s.kind === 'done') return { level: s.level, answers }
+      answers.push({ id: s.item.id, level: s.item.level, knew: knew(s.item, i) })
+    }
+    throw new Error('끝나지 않음')
+  }
+  it('번갈아 답하면(고1 가설 V6) 가설±1, V0 이 아니다', () => {
+    const h = startHypothesis({ band: 'high', grade: 'h1' }, 'basic')
+    for (const first of [true, false]) {
+      const r = runWith(h, (_, i) => (i % 2 === 0) === first)
+      expect(Math.abs(r.level - h)).toBeLessThanOrEqual(1)
+    }
+  })
+  it('첫 낱말 하나 「몰라요」로 칸이 판정되지 않는다', () => {
+    const answers: PlacementAnswer[] = []
+    const s = nextPlacementStep(ITEMS, answers, 1)
+    expect(s.kind).toBe('ask')
+    if (s.kind !== 'ask') return
+    answers.push({ id: s.item.id, level: s.item.level, knew: false })
+    expect(nextPlacementStep(ITEMS, answers, 1).kind).toBe('ask')
+  })
+  it('V1 기능어 하나만 모르고 나머지는 알면 V0 으로 떨어지지 않는다', () => {
+    const r = runWith(1, (it, i) => (i === 0 ? false : it.level <= 4))
+    expect(r.level).toBeGreaterThanOrEqual(3)
+  })
+  it('칸마다 최소 3문항(칸 문항이 더 적으면 그 수)을 물은 뒤에만 판정', () => {
+    const r = runWith(6, (it) => it.level <= 3)
+    const byLevel = new Map<number, number>()
+    for (const a of r.answers) byLevel.set(a.level, (byLevel.get(a.level) ?? 0) + 1)
+    for (const [, n] of byLevel) expect(n).toBeGreaterThanOrEqual(3)
+  })
+  it('실패 한 번에 두 칸 이상 내리지 않는다 — 아래 칸 문항이 없으면 그 칸에서 멈춤', () => {
+    const gap = ITEMS.filter((i) => i.level !== 5)
+    const answers: PlacementAnswer[] = []
+    for (let i = 0; i < 50; i++) {
+      const s = nextPlacementStep(gap, answers, 6)
+      if (s.kind === 'done') {
+        expect(s.level).toBe(5)
+        return
+      }
+      answers.push({ id: s.item.id, level: s.item.level, knew: false })
+    }
+    throw new Error('끝나지 않음')
+  })
+})
+
 describe('미취학 보호자 체크', () => {
   it('미취학만 체크 경로', () => {
     expect(usesGuardianCheck('preschool')).toBe(true)

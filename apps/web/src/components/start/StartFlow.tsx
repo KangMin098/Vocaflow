@@ -36,6 +36,7 @@ import {
   type PlacementPath,
   type PreschoolAge,
 } from '@/lib/learner/placement'
+import { isMinorBand } from '@/lib/learner/placementBank'
 
 export interface StartRung {
   level: number
@@ -77,13 +78,17 @@ function writeDraft(d: PlacementDraft | null) {
 }
 
 export function StartFlow({
-  items,
-  excerpts,
+  items: itemSets,
+  excerpts: allExcerpts,
+  kidExcerpts,
   rungs,
   signedIn,
 }: {
-  items: PlacementItem[]
+  /** 걸러 둔 문항 — 미성년 구간용(민감 낱말 추가 제외)과 일반용 */
+  items: { minor: PlacementItem[]; general: PlacementItem[] }
   excerpts: RungExcerpt[]
+  /** age_band 가 kids·all 인 글에서만 고른 토막(미성년 구간용) */
+  kidExcerpts: RungExcerpt[]
   rungs: StartRung[]
   signedIn: boolean
 }) {
@@ -119,11 +124,27 @@ export function StartFlow({
     // eslint-disable-next-line react-hooks/exhaustive-deps -- 단계가 바뀔 때만
   }, [step])
 
+  const minor = band !== null && isMinorBand(band)
+  const items = minor ? itemSets.minor : itemSets.general
+  const excerpts = minor ? kidExcerpts : allExcerpts
   const excerptLevels = useMemo(() => excerpts.map((e) => e.level), [excerpts])
   const nextAsk = useMemo(
     () => (step === 'check' ? nextPlacementStep(items, answers, hypothesis) : null),
     [step, items, answers, hypothesis],
   )
+
+  // 늘 서 있는 사다리의 불 — 답할 때마다 지금 가설 칸으로 옮겨 간다(글자 없이 움직임으로)
+  const liveRung: number | null = (() => {
+    if (step === 'result' && draft) return draft.final
+    if (step === 'excerpt' && measured !== null) return measured
+    if (step === 'check' && nextAsk) return nextAsk.kind === 'ask' ? nextAsk.item.level : nextAsk.level
+    if (step === 'guardian') return hypothesis
+    if (!band) return null
+    const common = BAND_COMMON_RUNG[band]
+    if (step === 'path') return common
+    // 지금까지 — 영어유치원·학원 답이면 한두 칸 위
+    return band === 'general' ? common : Math.min(MAX_RUNG, common + (path === 'advanced' ? 2 : 0))
+  })()
 
   function finish(level: number, excerptVerdict: 'readable' | 'hard' | null, viaGuardian: boolean) {
     if (!band) return
@@ -198,7 +219,11 @@ export function StartFlow({
 
   const head = (text: string, sub?: ReactNode) => (
     <header className="mb-6">
-      <h1 ref={headRef} tabIndex={-1} className="font-display text-[24px] font-[700] break-keep outline-none sm:text-[28px]">
+      <h1
+        ref={headRef}
+        tabIndex={-1}
+        className="font-display text-[24px] font-[700] break-keep !outline-none focus:!outline-none focus:!shadow-none focus:!ring-0 focus-visible:!outline-none sm:text-[28px]"
+      >
         {text}
       </h1>
       {sub ? <p className="mt-2 text-[15px] text-[var(--t2)] break-keep">{sub}</p> : null}
@@ -206,7 +231,9 @@ export function StartFlow({
   )
 
   return (
-    <div className="mx-auto w-full max-w-[640px] px-4 py-10 sm:px-6">
+    <div className="mx-auto w-full max-w-[720px] px-4 py-10 sm:flex sm:gap-8 sm:px-6">
+      <LiveLadder rung={liveRung} />
+      <div className="min-w-0 flex-1">
       <Rail step={step} />
 
       {step === 'band' && (
@@ -335,6 +362,49 @@ export function StartFlow({
           ) : null}
         </section>
       )}
+      </div>
+    </div>
+  )
+}
+
+/** 구간을 고른 순간 불이 가는 그 구간의 흔한 칸(kr_reality_line 의 가운데 학년) */
+const BAND_COMMON_RUNG: Record<AudienceBand, number> = { preschool: 0, elementary: 2, middle: 5, high: 7, general: 6 }
+
+/**
+ * 늘 서 있는 12칸 사다리 — 넓은 화면은 왼쪽 세로 기둥, 좁은 화면(375px)은 위쪽 가로 띠.
+ * 불(밝은 조각)이 가설 칸으로 미끄러져 옮겨 간다. 동작 줄이기에서는 미끄러지는 조각을 숨기고 칸 색이 페이드로만 바뀐다.
+ * 정보는 진행 표시·결과 화면이 글로 말하므로 장식으로 숨긴다.
+ */
+function LiveLadder({ rung }: { rung: number | null }) {
+  const cells = Array.from({ length: MAX_RUNG + 1 }, (_, i) => i)
+  return (
+    <div
+      aria-hidden
+      className="relative mb-6 h-3 w-full sm:sticky sm:top-10 sm:mb-0 sm:h-[336px] sm:w-5 sm:shrink-0"
+      style={{ ['--r' as string]: rung ?? 0 }}
+    >
+      <ol className="flex h-full w-full sm:flex-col-reverse">
+        {cells.map((l) => (
+          <li key={l} className="flex-1 p-[2px]">
+            <span
+              className={`block h-full w-full rounded-full transition-colors duration-[var(--dur-3,400ms)] ${
+                rung !== null && l === rung
+                  ? 'bg-[var(--p)] motion-safe:bg-[var(--p-light)]'
+                  : rung !== null && l < rung
+                    ? 'bg-[var(--p-light)]'
+                    : 'bg-[var(--bd)]'
+              }`}
+            />
+          </li>
+        ))}
+      </ol>
+      <span
+        className={`pointer-events-none absolute left-0 top-0 h-full w-[calc(100%/12)] p-[1px] transition-[transform,opacity] duration-[var(--dur-3,400ms)] ease-out motion-reduce:hidden [transform:translateX(calc(var(--r)*100%))] sm:bottom-0 sm:top-auto sm:h-[calc(100%/12)] sm:w-full sm:[transform:translateY(calc(var(--r)*-100%))] ${
+          rung === null ? 'opacity-0' : 'opacity-100'
+        }`}
+      >
+        <span className="block h-full w-full rounded-full bg-[var(--p)] shadow-[0_0_10px_var(--p)]" />
+      </span>
     </div>
   )
 }
