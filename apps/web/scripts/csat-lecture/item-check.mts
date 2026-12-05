@@ -58,7 +58,7 @@ type Source = {
 
 const FILE = path.resolve(arg('file'))
 const ONLY = arg('id')
-if (!arg('file') || (!arg('source') && !process.argv.includes('--voice-only'))) throw new Error('--file · --source 필요(--voice-only 는 --source 없이 된다)')
+if (!arg('file') || (!arg('source') && !process.argv.includes('--voice-only') && !process.argv.includes('--voice-metrics'))) throw new Error('--file · --source 필요(--voice-only 는 --source 없이 된다)')
 const file = JSON.parse(fs.readFileSync(FILE, 'utf8')) as ItemFile
 // --source 는 쉼표로 여러 개를 줄 수 있다(조마다 원천 파일이 따로다)
 const sources = new Map(
@@ -349,12 +349,8 @@ function factMismatches(it: ItemEntry, src: Source, ans: number | null, evidence
 
 // ── 화법 하한(검수 세션 19:45 KST · INBOX 즉시 1) — 금지가 아니라 「없으면 실패」 ─────────────
 // 금표본 2026#18(목적)의 밀도가 기준이다. 반말 금지 · 「얘들아」 금지 · 장치 문구 틀 검사는 넣지 않는다.
-//   ① open 에 학습자 속말 「 」 1개 이상 + 첫 두 문장 안에 오해를 깨는 말(뒤집기 · 부정: 아니 · 근데 · 틀려 · 착각 …)
-//   ② open · transform 각각 되묻기 3회 이상(`//` 또는 물음으로 끝난 말 조각 바로 뒤 답), 오답 긴 판 가운데 하나 이상에 1회 이상
-//   ③ open + transform 에 반말 말끝(~거든 ~야 ~지 ~어 ~대 ~봐, 끝 문장부호 허용) 문장 3개 이상 + 높임(~요 ~죠 ~니다 ~니까) 1개 이상
-//   ④ 가져갈 구절이 transform 안에서 글자 그대로 2회 이상 — 구절 = 유형 한 줄의 core · method(끝 마침표 뺌 · 앞 「~에서는」 뺀 몸통도) 또는 case_line cue. 셋 중 하나라도 2회면 통과
-//   ⑤ 오답 긴 판 가운데 하나 이상이 출제자를 주어로(「출제자가」 · 「출제자는」)
-//   ⑥ 짧은 문장(한글 포함 · 공백과 문장부호를 뺀 12자 이하, `//` 로도 끊는다)이 open · transform 각각 2개 이상
+//   규칙 ①~⑥ 의 문턱은 VOICE_MIN(금표본 보정 · 검수 세션 19:58 KST). 원측정값은 --voice-metrics 로 뽑는다.
+//   ①a open 속말 「 」(실패) · ①b open 오해 깨기(경고) · ② 되묻기 · ③ 반말+높임 · ④ 가져갈 구절 + 맺음 · ⑤ 출제자 주어 · ⑥ 12자 이하 짧은 문장
 // 오답이 없는 문항(②의 오답 부분 · ⑤)은 해당 없음으로 통과시킨다.
 const VOICE_MISCONCEPTION = /아니|않|틀려|틀리|틀린|근데|그런데|하지만|착각|오해|속아|속는|헷갈/
 const VOICE_CASUAL = /(?:거든|야|지|어|대|봐)$/
@@ -368,56 +364,106 @@ const turnBacks = (f: Frag) => {
 }
 const countIn = (hay: string, needle: string) => (needle ? flat(hay).split(flat(needle)).length - 1 : 0)
 const VOICE_RULES = ['①', '②', '③', '④', '⑤', '⑥'] as const
-function voiceFloor(it: ItemEntry): { rule: (typeof VOICE_RULES)[number]; msg: string }[] {
-  const out: { rule: (typeof VOICE_RULES)[number]; msg: string }[] = []
-  if (!it.lecture) return [{ rule: '①', msg: '강의 조각 없음' }]
+type VoiceRule = (typeof VOICE_RULES)[number]
+/** 문항 하나의 화법 원측정값 — 문턱은 VOICE_MIN 이 따로 쥔다(금표본 보정 · --voice-metrics 로 원값을 뽑는다) */
+type VoiceMetrics = {
+  hasLecture: boolean
+  openQuote: boolean // ① open 에 속말 「 」
+  misconceptionAt: number // ① 오해를 깨는 말이 처음 나오는 open 문장 번호(1부터, 없으면 0)
+  tbOpen: number // ② open 되묻기
+  tbTransform: number // ② transform 되묻기
+  tbLureMax: number // ② 오답 긴 판 되묻기 최댓값(오답 없으면 -1)
+  casual: number // ③ 반말 말끝 문장
+  polite: number // ③ 높임 문장
+  takeaway: number // ④ 가져갈 구절 transform 안 횟수(최댓값)
+  takeawayClose: boolean // ④ transform 마지막 cue 에 가져갈 구절(맺음)
+  examiner: boolean | null // ⑤ 오답 긴 판 출제자 주어(오답 없으면 null)
+  shortOpen: number // ⑥
+  shortTransform: number // ⑥
+}
+function voiceMetrics(it: ItemEntry): VoiceMetrics {
+  const m: VoiceMetrics = { hasLecture: !!it.lecture, openQuote: false, misconceptionAt: 0, tbOpen: 0, tbTransform: 0, tbLureMax: -1, casual: 0, polite: 0, takeaway: 0, takeawayClose: false, examiner: null, shortOpen: 0, shortTransform: 0 }
+  if (!it.lecture) return m
   const { open, transform } = it.lecture
   const longs = Object.values(it.lecture.lures).map((l) => l.long).filter(Boolean)
-  // ①
-  const openText = stringsOf(open).join(' ')
-  if (!/「[^」]+」/.test(openText)) out.push({ rule: '①', msg: 'open 에 학습자 속말 「 」 없음' })
-  const first2 = sentencesOf(open).filter((s) => /[가-힣]/.test(s)).slice(0, 2).join(' ')
-  if (!VOICE_MISCONCEPTION.test(first2)) out.push({ rule: '①', msg: 'open 첫 두 문장에 오해를 깨는 말(아니 · 근데 · 틀려 …) 없음' })
-  // ②
-  for (const [label, f] of [['open', open], ['transform', transform]] as const) {
-    const n = turnBacks(f)
-    if (n < 3) out.push({ rule: '②', msg: `${label} 되묻기 ${n}회 — 3회 이상` })
-  }
-  if (longs.length && !longs.some((f) => turnBacks(f) >= 1)) out.push({ rule: '②', msg: '오답 긴 판 어디에도 되묻기 // 없음' })
-  // ③
+  m.openQuote = /「[^」]+」/.test(stringsOf(open).join(' '))
+  m.misconceptionAt = sentencesOf(open).filter((s) => /[가-힣]/.test(s)).findIndex((s) => VOICE_MISCONCEPTION.test(s)) + 1
+  m.tbOpen = turnBacks(open)
+  m.tbTransform = turnBacks(transform)
+  if (longs.length) m.tbLureMax = Math.max(...longs.map(turnBacks))
   const ends = [...sentencesOf(open), ...sentencesOf(transform)].filter((s) => /[가-힣]/.test(s) && !LINES.has(repeatKey(s))).map(voiceEnd).filter((s) => /[가-힣]$/.test(s))
-  const casual = ends.filter((s) => VOICE_CASUAL.test(s)).length
-  const polite = ends.filter((s) => VOICE_POLITE.test(s)).length
-  if (casual < 3) out.push({ rule: '③', msg: `반말 말끝 문장 ${casual}개 — 3개 이상` })
-  if (!polite) out.push({ rule: '③', msg: '높임 문장 0개 — 전부 반말' })
-  // ④
+  m.casual = ends.filter((s) => VOICE_CASUAL.test(s)).length
+  m.polite = ends.filter((s) => VOICE_POLITE.test(s)).length
   const tw = TAKEAWAYS[it.type_id]
   const phrases = [tw?.core, tw?.method, it.case_line?.cue]
     .filter((x): x is string => !!x)
     .map((x) => x.trim().replace(/[.]$/, ''))
     .flatMap((x) => [x, x.replace(/^\S+에서는\s+/, '')]) // 「선지에서는 동사 하나, 목적어 하나」의 몸통 「동사 하나, 목적어 하나」
-  const tText = stringsOf(transform).join(' ')
-  const best = Math.max(0, ...phrases.map((ph) => countIn(tText, ph)))
-  if (best < 2) out.push({ rule: '④', msg: `가져갈 구절(유형 한 줄 core · method 또는 case_line)이 transform 에 ${best}회 — 2회 이상` })
-  // ⑤
-  if (longs.length && !longs.some((f) => /출제자(?:가|는)/.test(stringsOf(f).join(' ')))) out.push({ rule: '⑤', msg: '오답 긴 판에 출제자 주어(「출제자가」 · 「출제자는」) 없음' })
-  // ⑥
-  for (const [label, f] of [['open', open], ['transform', transform]] as const) {
-    const n = sentencesOf(f).filter((s) => /[가-힣]/.test(s) && [...s.replace(/[\s.,?!…·'"“”‘’「」()~]/g, '')].length <= VOICE_SHORT_MAX).length
-    if (n < 2) out.push({ rule: '⑥', msg: `${label} 짧은 문장(${VOICE_SHORT_MAX}자 이하) ${n}개 — 2개 이상` })
-  }
+  m.takeaway = Math.max(0, ...phrases.map((ph) => countIn(stringsOf(transform).join(' '), ph)))
+  const last = transform.cues.at(-1)
+  const lastText = last ? last.s.map((x) => (typeof x === 'string' ? x : 'en' in x ? x.en : x.to)).join(' ') : ''
+  m.takeawayClose = phrases.some((ph) => countIn(lastText, ph) > 0)
+  if (longs.length) m.examiner = longs.some((f) => /출제자(?:가|는)/.test(stringsOf(f).join(' ')))
+  const shorts = (f: Frag) => sentencesOf(f).filter((s) => /[가-힣]/.test(s) && [...s.replace(/[\s.,?!…·'"“”‘’「」()~]/g, '')].length <= VOICE_SHORT_MAX).length
+  m.shortOpen = shorts(open)
+  m.shortTransform = shorts(transform)
+  return m
+}
+/**
+ * 문턱 — 금표본(P1 24 · 2026 수능 28, 겹침 빼고 35문항)의 80% 이상이 통과하는 가장 높은 값(검수 세션 19:58 KST).
+ * 보정 표: docs/csat-learner/COMPLETION_BASELINE.md 「화법 하한 금표본 보정」. 보정 뒤에도 금표본 50% 미만이면 경고(WARN)로 내린다.
+ */
+const VOICE_MIN = {
+  misconceptionWithin: 99, // ①b 오해 깨기 — 첫 N 문장 안. 어느 문턱도 금표본 80% 미달(첫 2문장 9% · open 어디든 74%) → open 어디든 + 경고
+  tbOpen: 1, // ② open 되묻기
+  tbTransform: 3, // ② transform 되묻기
+  tbLure: 1, // ② 오답 긴 판 되묻기(가장 많은 판) — 0 이면 보지 않는다
+  casual: 1, // ③ 반말 말끝
+  polite: 1, // ③ 높임
+  takeaway: 1, // ④ 가져갈 구절 transform 안
+  takeawayClose: true, // ④ 맺음 cue 에 구절
+  shortOpen: 2, // ⑥
+  shortTransform: 7, // ⑥
+}
+/** 실패가 아니라 경고로 내린 부분(금표본 50% 미만) */
+const VOICE_WARN = new Set<string>(['①b'])
+type VoiceFinding = { rule: VoiceRule; part: string; msg: string; warn: boolean }
+function voiceFloor(it: ItemEntry): VoiceFinding[] {
+  const out: VoiceFinding[] = []
+  const add = (rule: VoiceRule, part: string, msg: string) => out.push({ rule, part, msg, warn: VOICE_WARN.has(part) })
+  const m = voiceMetrics(it)
+  if (!m.hasLecture) return [{ rule: '①', part: '①a', msg: '강의 조각 없음', warn: false }]
+  const V = VOICE_MIN
+  if (!m.openQuote) add('①', '①a', 'open 에 학습자 속말 「 」 없음')
+  if (!m.misconceptionAt || m.misconceptionAt > V.misconceptionWithin) add('①', '①b', V.misconceptionWithin >= 99 ? 'open 에 오해를 깨는 말(아니 · 근데 · 틀려 …) 없음' : `open 첫 ${V.misconceptionWithin}문장에 오해를 깨는 말(아니 · 근데 · 틀려 …) 없음`)
+  if (m.tbOpen < V.tbOpen) add('②', '②', `open 되묻기 ${m.tbOpen}회 — ${V.tbOpen}회 이상`)
+  if (m.tbTransform < V.tbTransform) add('②', '②', `transform 되묻기 ${m.tbTransform}회 — ${V.tbTransform}회 이상`)
+  if (V.tbLure > 0 && m.tbLureMax >= 0 && m.tbLureMax < V.tbLure) add('②', '②', `오답 긴 판 되묻기 최대 ${m.tbLureMax}회 — ${V.tbLure}회 이상`)
+  if (m.casual < V.casual) add('③', '③', `반말 말끝 문장 ${m.casual}개 — ${V.casual}개 이상`)
+  if (m.polite < V.polite) add('③', '③', `높임 문장 ${m.polite}개 — ${V.polite}개 이상(전부 반말)`)
+  if (m.takeaway < V.takeaway) add('④', '④', `가져갈 구절(유형 한 줄 core · method 또는 case_line)이 transform 에 ${m.takeaway}회 — ${V.takeaway}회 이상`)
+  if (V.takeawayClose && !m.takeawayClose) add('④', '④', 'transform 맺음 cue 에 가져갈 구절 없음')
+  if (m.examiner === false) add('⑤', '⑤', '오답 긴 판에 출제자 주어(「출제자가」 · 「출제자는」) 없음')
+  if (m.shortOpen < V.shortOpen) add('⑥', '⑥', `open 짧은 문장(${VOICE_SHORT_MAX}자 이하) ${m.shortOpen}개 — ${V.shortOpen}개 이상`)
+  if (m.shortTransform < V.shortTransform) add('⑥', '⑥', `transform 짧은 문장(${VOICE_SHORT_MAX}자 이하) ${m.shortTransform}개 — ${V.shortTransform}개 이상`)
   return out
 }
-const VOICE_ONLY = process.argv.includes('--voice-only')
+const VOICE_METRICS = process.argv.includes('--voice-metrics')
+const VOICE_ONLY = VOICE_METRICS || process.argv.includes('--voice-only')
 
 const report: Record<string, string[]> = {}
 const voiceReport: Record<string, string[]> = {}
+const voiceWarn: Record<string, string[]> = {}
+const voiceMetricsOut: Record<string, VoiceMetrics> = {}
 for (const [id, it] of Object.entries(file.items)) {
   if (ONLY && id !== ONLY) continue
   const p: string[] = []
   // 화법 하한 — 원천 자료 없이도 본다
-  const vf = voiceFloor(it).map((v) => `화법 하한 ${v.rule}: ${v.msg}`)
+  const vAll = voiceFloor(it)
+  const vf = vAll.filter((v) => !v.warn).map((v) => `화법 하한 ${v.rule}: ${v.msg}`)
   voiceReport[id] = vf
+  voiceWarn[id] = vAll.filter((v) => v.warn).map((v) => `화법 경고 ${v.rule}: ${v.msg}`)
+  voiceMetricsOut[id] = voiceMetrics(it)
   if (VOICE_ONLY) continue
   const src = sources.get(id)
   if (!src) {
@@ -593,12 +639,17 @@ for (const [id, it] of Object.entries(file.items)) {
   report[id] = [...p, ...vf]
 }
 
+if (VOICE_METRICS) {
+  console.log(JSON.stringify({ exam: file.exam, metrics: voiceMetricsOut }))
+  process.exit(0)
+}
 if (VOICE_ONLY) {
   const vids = Object.keys(voiceReport)
   const vok = vids.filter((id) => !voiceReport[id].length)
   console.log(`${file.exam}: 화법 하한 통과 ${vok.length}/${vids.length}`)
   for (const r of VOICE_RULES) console.log(` 규칙 ${r} 실패 ${vids.filter((id) => voiceReport[id].some((m) => m.startsWith(`화법 하한 ${r}`))).length}`)
   for (const id of vids) if (voiceReport[id].length) console.log(` · ${id}: ${voiceReport[id].join(' / ')}`)
+  for (const id of vids) if (voiceWarn[id].length) console.log(` ! ${id}: ${voiceWarn[id].join(' / ')}`)
   process.exit(vok.length === vids.length ? 0 : 1)
 }
 const ids = Object.keys(report)
