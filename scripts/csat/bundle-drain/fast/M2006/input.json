@@ -1,0 +1,129 @@
+{
+  "name": "../bundle-drain/fast/M2006",
+  "items": [
+    {
+      "id": "M2006#26",
+      "type_id": "R-FACT",
+      "gold": true,
+      "bind": {
+        "analysis_id": "b7787747-5864-4e85-a350-19b5029af9f6",
+        "version": 5,
+        "passage_sha": "de8e4172df02"
+      },
+      "takeaway": {
+        "core": "선지는 지문 진술의 한 성분을 바꾼다.",
+        "method": "주체 · 대상 · 행동 · 때를 하나씩 맞댄다."
+      },
+      "stem": "Great Bear Rainforest에 관한 다음 글의 내용과 일치하지 않는 것은?",
+      "sentences": [
+        {
+          "k": 0,
+          "text": "Along the coast of British Columbia lies a land of forest green and sparkling blue."
+        },
+        {
+          "k": 1,
+          "text": "This land is the Great Bear Rainforest, which measures 6.4 million hectares ― about the size of Ireland or Nova Scotia."
+        },
+        {
+          "k": 2,
+          "text": "It is home to a wide variety of wildlife."
+        },
+        {
+          "k": 3,
+          "text": "One of the unique animals living in the area is the Kermode bear."
+        },
+        {
+          "k": 4,
+          "text": "It is a rare kind of bear known to be the official mammal of British Columbia."
+        },
+        {
+          "k": 5,
+          "text": "Salmon are also found here."
+        },
+        {
+          "k": 6,
+          "text": "They play a vital role in this area’s ecosystem as a wide range of animals, as well as humans, consume them."
+        },
+        {
+          "k": 7,
+          "text": "The Great Bear Rainforest is also home to the Western Red Cedar, a tree that can live for several hundred years."
+        },
+        {
+          "k": 8,
+          "text": "The tree’s wood is lightweight and rot-resistant, so it is used for making buildings and furniture."
+        }
+      ],
+      "choices": [
+        "British Columbia의 해안가를 따라 위치한다.",
+        "Ireland와 Nova Scotia를 합친 크기이다.",
+        "Kermode 곰이 살고 있다.",
+        "연어는 이 지역 생태계에서 중요한 역할을 한다.",
+        "Western Red Cedar의 서식지이다."
+      ],
+      "answer": 2,
+      "locus": {
+        "sentence_index": [
+          2
+        ],
+        "quote": "This land is the Great Bear Rainforest, which measures 6.4 million hectares ― about the size of Ireland or Nova Scotia.",
+        "reasoning": "[2]는 넓이를 Ireland 나 Nova Scotia 각각의 크기 정도(about the size of Ireland or Nova Scotia)라고 비교한다. 선지는 두 지역을 합친 크기라 하므로 비교 기준이 달라진다."
+      },
+      "design_intent": "[2]의 두 지명은 선지에 그대로 두고 or(둘 중 하나와 비슷한)를 「합친」(and 의 합)으로 바꿨다. 지명이 둘 다 맞으니 관계도 맞다고 넘기는지 접속사 한 낱말로 가르는 설계다.",
+      "choice_analysis": [
+        {
+          "n": 1,
+          "verdict": "distractor",
+          "confirmed_at": {
+            "sentence_index": [
+              1,
+              2
+            ]
+          },
+          "how_to_reject": "[1] 'Along the coast of British Columbia lies a land' 가 'British Columbia의 해안가를 따라 위치한다' 와 대응하고, [2]가 그 land 를 This land is the Great Bear Rainforest 로 받는다. 맞아서 답이 아니다."
+        },
+        {
+          "n": 2,
+          "verdict": "correct",
+          "why_correct": "[2]의 'Ireland or Nova Scotia' 는 선지의 'Ireland와 Nova Scotia' 와 지명은 같지만, or 는 둘 중 어느 하나의 크기라는 뜻이어서 선지의 '합친 크기이다' 와 어긋난다. 바뀐 성분은 접속사 or 하나다.",
+          "confirmed_at": {
+            "note": "[2] 한 문장에서 바뀐 성분이 확정된다",
+            "sentence_index": [
+              2
+            ]
+          }
+        },
+        {
+          "n": 3,
+          "verdict": "distractor",
+          "confirmed_at": {
+            "sentence_index": [
+              4
+            ]
+          },
+          "how_to_reject": "[4] 'One of the unique animals living in the area is the Kermode bear' 가 'Kermode 곰이 살고 있다' 와 대응한다. 맞는 진술이라 답이 아니다."
+        },
+        {
+          "n": 4,
+          "verdict": "distractor",
+          "confirmed_at": {
+            "sentence_index": [
+              6,
+              7
+            ]
+          },
+          "how_to_reject": "[7] 'They play a vital role in this area’s ecosystem' 의 They 는 [6]의 Salmon 이고, 선지도 '연어는 … 중요한 역할을 한다' 로 같은 주어를 썼다(vital = 중요한). 일치하므로 답이 아니다."
+        },
+        {
+          "n": 5,
+          "verdict": "distractor",
+          "confirmed_at": {
+            "sentence_index": [
+              8
+            ]
+          },
+          "how_to_reject": "[8] 'The Great Bear Rainforest is also home to the Western Red Cedar' 가 'Western Red Cedar의 서식지이다' 와 대응한다(home to = 서식지). 맞는 진술이라 답이 아니다."
+        }
+      ]
+    }
+  ]
+}

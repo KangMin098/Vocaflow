@@ -1,0 +1,104 @@
+{
+  "name": "../bundle-drain/fast/2014A",
+  "items": [
+    {
+      "id": "2014A#29",
+      "type_id": "R-NOTICE",
+      "gold": true,
+      "bind": {
+        "analysis_id": "7b94f878-74d2-45a7-bd04-edb4eca29ba0",
+        "version": 7,
+        "passage_sha": "a570e5c8c205"
+      },
+      "takeaway": {
+        "core": "안내문은 대상 · 조건 · 숫자로 이뤄진다.",
+        "method": "선지 항목을 안내문 항목에 하나씩 맞댄다."
+      },
+      "stem": "Modern Pottery Museum에 관한 다음 안내문의 내용과 일치하는 것은?",
+      "sentences": [
+        {
+          "k": 0,
+          "text": "Modern Pottery Museum The Modern Pottery Museum exhibits collections of artistic ceramic works."
+        },
+        {
+          "k": 1,
+          "text": "It also offers information about the history and development of modern pottery."
+        },
+        {
+          "k": 2,
+          "text": "Visitors can make their own plates or cups for an additional fee."
+        },
+        {
+          "k": 3,
+          "text": "Hours* Weekdays: 9:00 a.m. － 6:00 p.m."
+        },
+        {
+          "k": 4,
+          "text": "Weekends: 9:00 a.m. － 5:00 p.m. * The museum is closed on the first Monday of every month."
+        },
+        {
+          "k": 5,
+          "text": "Fees General Admission: $5 Children under 12: Free Pottery Experience: $10 Parking A parking discount is available to museum visitors."
+        },
+        {
+          "k": 6,
+          "text": "To receive the discount, visitors must have their parking tickets stamped at the visitor information desk."
+        }
+      ],
+      "choices": [
+        "방문객은 추가 비용 없이 접시나 컵을 만들 수 있다.",
+        "주말은 평일보다 관람 시간이 1시간 더 길다.",
+        "매주 월요일에 휴관한다.",
+        "12세 미만의 어린이는 입장료가 $5이다.",
+        "방문객은 주차 요금을 할인받을 수 있다."
+      ],
+      "answer": 5,
+      "locus": {
+        "sentence_index": [
+          6
+        ],
+        "quote": "A parking discount is available to museum visitors.",
+        "reasoning": "Parking 항목이 방문객에게 주차 할인이 '제공된다(is available)'고 단정한다. 이어지는 'visitors must have their parking tickets stamped' 는 할인을 받는 절차를 덧붙일 뿐 할인 자체를 제한·부정하지 않으므로, '할인받을 수 있다'는 가능 진술이 성분 손실 없이 성립한다."
+      },
+      "design_intent": "'일치하는 것'을 묻는 문항이라 정답 하나만 안내문과 모든 성분이 맞고, 오답 넷 가운데 ①②④는 각각 한 항목의 성분 하나를 바꿨다 — ①은 비용 조건(for an additional fee → 추가 비용 없이, [3]·[6]), ②는 비교 방향(주말이 1시간 짧음 → 더 김, [4]·[5]), ④는 금액이 붙는 대상(Free → $5, [6]). ③(매주 월요일 휴관)은 Hours 별표 각주 'closed on the first Monday of every month'가 지문에 온전히 있어 휴관이 매달 첫째 월요일뿐임을 확인할 수 있는 분명한 오답이다. 정답 ⑤는 Parking 항목 첫 줄([6])을 대상(방문객)·혜택(주차 할인)까지 그대로 옮기고, 뒤 문장([7])의 도장 절차는 조건일 뿐 혜택을 지우지 않는다는 점을 읽는지 본다.",
+      "choice_analysis": [
+        {
+          "n": 1,
+          "verdict": "distractor",
+          "why_tempting": "안내문에 접시나 컵을 직접 만드는 체험이 실제로 소개되어 있고, 박물관 체험은 입장객에게 열려 있는 경우가 흔하다.",
+          "how_to_reject": "[3] 'Visitors can make their own plates or cups for an additional fee.' 가 체험 자체는 맞지만 끝의 for an additional fee 가 추가 비용을 명시하고, [6] Fees 의 'Pottery Experience: $10' 이 그 금액을 다시 적는다 — 비용 조건이 '추가 비용 없이'로 뒤집혀 불일치."
+        },
+        {
+          "n": 2,
+          "verdict": "distractor",
+          "why_tempting": "평일과 주말의 시간표가 안내문에 나란히 적혀 있고, 주말에는 더 오래 연다는 운영 방식이 흔해 자연스럽게 들린다.",
+          "how_to_reject": "[4] 'Weekdays: 9:00 a.m. － 6:00 p.m.' 과 [5] 'Weekends: 9:00 a.m. － 5:00 p.m.' 은 시작이 같고 마감이 주말에 한 시간 이르다 — 차이 1시간은 맞지만 방향이 반대(주말이 짧다)라 불일치."
+        },
+        {
+          "n": 3,
+          "verdict": "distractor",
+          "why_tempting": "안내문에 월요일 휴관 이야기가 실제로 들어 있고, 박물관은 정해진 요일에 쉬는 곳이 많다는 느낌이 든다.",
+          "how_to_reject": "Hours 별표 각주 'closed on the first Monday of every month'는 매달 첫째 월요일만 쉰다는 뜻이다. '매주 월요일'은 휴관 주기를 바꿔 불일치."
+        },
+        {
+          "n": 4,
+          "verdict": "distractor",
+          "why_tempting": "요금표에 $5라는 금액과 어린이 항목이 함께 나와 있어, 두 정보가 이어진 듯 기억에 남기 쉽다.",
+          "how_to_reject": "[6] Fees 의 'Children under 12: Free' 가 12세 미만은 무료라고 적는다. $5 는 바로 윗줄 'General Admission: $5' 에 붙은 금액이다 — 금액이 붙는 대상을 바꿔 불일치."
+        },
+        {
+          "n": 5,
+          "verdict": "correct",
+          "why_correct": "근거의 museum visitors ↔ 선지 '방문객은', a parking discount ↔ '주차 요금을 할인', is available ↔ '받을 수 있다' 로 세 성분이 모두 대응한다. 나머지 넷은 각각 한 성분이 안내문과 어긋나므로 발문 '일치하는 것'을 충족하는 것은 이 선지뿐이다.",
+          "confirmed_at": {
+            "note": "[7](도장 절차)은 할인을 받는 조건이지 할인의 부정이 아니다.",
+            "sentence_index": [
+              6,
+              7
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

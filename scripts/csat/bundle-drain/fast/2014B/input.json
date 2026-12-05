@@ -1,0 +1,194 @@
+{
+  "name": "../bundle-drain/fast/2014B",
+  "items": [
+    {
+      "id": "2014B#45",
+      "type_id": "X-FACT",
+      "gold": true,
+      "bind": {
+        "analysis_id": "606e32e2-57e4-4dde-9bfe-2a77b315adfc",
+        "version": 5,
+        "passage_sha": "297be1241a9e"
+      },
+      "takeaway": {
+        "core": "선지는 지문 진술의 한 성분을 바꾼다.",
+        "method": "주체 · 대상 · 행동 · 때를 하나씩 맞댄다."
+      },
+      "stem": "위 글의 grandpa에 관한 내용과 일치하지 않는 것은?",
+      "sentences": [
+        {
+          "k": 0,
+          "text": "(A) How much space do you need to be happy?"
+        },
+        {
+          "k": 1,
+          "text": "Part of the American story is that bigger is better, and with cheap credit and tax breaks for home buyers, it’s tempting to stretch one’s finances to build or buy a larger house."
+        },
+        {
+          "k": 2,
+          "text": "My grandpa Otto chose a different path."
+        },
+        {
+          "k": 3,
+          "text": "(a) He didn’t want to find himself working longer and longer hours just to pay for more space and the stuff to fill it."
+        },
+        {
+          "k": 4,
+          "text": "He grew up in a farming community and within a very large family, so living simply was integral to his life philosophy."
+        },
+        {
+          "k": 5,
+          "text": "(B) Yet my grandpa loved his little home and was content with what he had."
+        },
+        {
+          "k": 6,
+          "text": "Even though the house was small, it didn’t feel cramped."
+        },
+        {
+          "k": 7,
+          "text": "As my dad said, “Everyone was happy and content."
+        },
+        {
+          "k": 8,
+          "text": "The size of the house didn’t matter.”"
+        },
+        {
+          "k": 9,
+          "text": "My grandpa taught me that living a simple life isn’t about self-deprivation."
+        },
+        {
+          "k": 10,
+          "text": "Instead, it’s about giving yourself the time, freedom, and money to pursue your dreams."
+        },
+        {
+          "k": 11,
+          "text": "In many ways, I’ve modeled my life after that of my grandpa."
+        },
+        {
+          "k": 12,
+          "text": "I learned from (b) him that simplicity isn’t about austerity."
+        },
+        {
+          "k": 13,
+          "text": "It’s a revolution in personal growth."
+        },
+        {
+          "k": 14,
+          "text": "(C) In the 1950s, when my dad was a little boy, my grandpa built a 600-square-foot cottage."
+        },
+        {
+          "k": 15,
+          "text": "(c) He put the twenty-by-thirty-foot structure on a small plot of land in Pleasant Hill."
+        },
+        {
+          "k": 16,
+          "text": "Dad remarked, “Reusing and recycling was a necessity."
+        },
+        {
+          "k": 17,
+          "text": "In essence, (d) he was recycling before it became ‘cool.’”"
+        },
+        {
+          "k": 18,
+          "text": "Grandpa got most of the materials for his little house from the Oakland docks, where he was working."
+        },
+        {
+          "k": 19,
+          "text": "It took four years to build the small cottage, and when they moved in, the roof wasn’t even on!"
+        },
+        {
+          "k": 20,
+          "text": "(D) My dad recalled looking up at the stars in the roofless house as a twelve-year-old kid before falling asleep."
+        },
+        {
+          "k": 21,
+          "text": "Dad didn’t mind living in an unfinished house."
+        },
+        {
+          "k": 22,
+          "text": "(e) He described Pleasant Hill as “open and private."
+        },
+        {
+          "k": 23,
+          "text": "It felt like all the homes were on ten acres.”"
+        },
+        {
+          "k": 24,
+          "text": "Over the years, my dad and grandpa noticed dramatic changes in their community."
+        },
+        {
+          "k": 25,
+          "text": "Each year more farmland was devoured to build strip malls and neighborhoods with larger homes."
+        },
+        {
+          "k": 26,
+          "text": "As real estate prices rose, many of their neighbors sold their homes and lots."
+        },
+        {
+          "k": 27,
+          "text": "Soon my grandpa had the only small house on the block, surrounded by a sea of homes four times the size of his dwelling."
+        }
+      ],
+      "choices": [
+        "농촌 사회의 대가족 속에서 성장했다.",
+        "여러 가지 면에서 필자의 삶의 모델이 되었다.",
+        "1950년대에 600제곱 피트의 집을 지었다.",
+        "집을 짓는 데 필요한 대부분의 자재를 부두에서 구했다.",
+        "지역 사회의 급격한 변화를 알아차리지 못했다."
+      ],
+      "answer": 5,
+      "locus": {
+        "sentence_index": [
+          24
+        ],
+        "quote": "Over the years, my dad and grandpa noticed dramatic changes in their community.",
+        "reasoning": "주어 'my dad and grandpa' 에 grandpa 가 포함되고 술어가 긍정형 noticed 이므로, grandpa 는 지역 사회의 극적인 변화를 알아차렸다. 이어지는 [25]~[27]의 농지 잠식·이웃 매도·홀로 남은 작은 집 묘사는 그가 목격한 변화의 내용이어서 '알아차리지 못했다' 와 양립할 수 없다."
+      },
+      "design_intent": "선지 ⑤는 (D) 단락의 'my dad and grandpa noticed dramatic changes' 에서 사건(지역 사회의 급격한 변화)은 그대로 두고 술어 noticed 의 극성만 '알아차리지 못했다' 로 뒤집었다. 바로 뒤에 개발·이웃 이주가 길게 묘사되어 변화가 있었다는 사실이 강하게 남으므로, 학습자가 '변화' 라는 낱말만 확인하고 술어 극성을 대조하지 않으면 넘어가도록 설계됐다. 나머지 네 선지는 참 진술로, ①은 (A)의 [5], ②는 (B)의 [12], ③은 (C)의 [15], ④는 같은 (C)의 [19]에 대응한다 — (C) 단락에 ③④ 두 선지가 몰려 있고 (D) 단락에는 ⑤만 있다.",
+      "choice_analysis": [
+        {
+          "n": 1,
+          "trap": "",
+          "verdict": "distractor",
+          "why_tempting": "",
+          "how_to_reject": "(A) 단락 [5] 'He grew up in a farming community and within a very large family' 의 He 는 [3]의 grandpa Otto 이다. farming community → 농촌 사회, a very large family → 대가족, grew up → 성장했다로 성분이 모두 일치하는 참 진술이라 '일치하지 않는 것' 이 아니다."
+        },
+        {
+          "n": 2,
+          "trap": "",
+          "verdict": "distractor",
+          "why_tempting": "",
+          "how_to_reject": "(B) 단락 [12] 'In many ways, I’ve modeled my life after that of my grandpa.' 와 대응한다. In many ways → 여러 가지 면에서, modeled my life after → 삶의 모델로 삼았다로 주체(필자)와 대상(grandpa)이 그대로 옮겨진 참 진술이다."
+        },
+        {
+          "n": 3,
+          "trap": "",
+          "verdict": "distractor",
+          "why_tempting": "",
+          "how_to_reject": "(C) 단락 [15] 'In the 1950s, ... my grandpa built a 600-square-foot cottage.' 와 연도(1950년대)·면적(600제곱 피트)·행위(지었다)가 모두 일치한다. [16]의 twenty-by-thirty-foot(=600)도 수치를 뒷받침하므로 참 진술이다."
+        },
+        {
+          "n": 4,
+          "trap": "",
+          "verdict": "distractor",
+          "why_tempting": "",
+          "how_to_reject": "(C) 단락 [19] 'Grandpa got most of the materials for his little house from the Oakland docks' 와 대응한다. most of the materials → 대부분의 자재, the Oakland docks → 부두로 수량 한정어까지 일치하는 참 진술이다."
+        },
+        {
+          "n": 5,
+          "verdict": "correct",
+          "why_correct": "근거 문장의 'noticed dramatic changes in their community' 중 'dramatic changes in their community' 는 선지의 '지역 사회의 급격한 변화' 와 그대로 대응하지만, 술어 'noticed'(알아차렸다)는 선지에서 '알아차리지 못했다' 로 극성이 뒤집혔다. 바뀐 성분은 이 술어 하나뿐이다.",
+          "confirmed_at": {
+            "note": "[24] 의 주어에 grandpa 가 들어 있음이 확정 근거이고, [25]~[27] 은 그가 목격한 변화 내용이다. 원장 결함(선지 번호=단락 위치 요령, ① 유인 근거 약함)을 해소: 오답 선지는 V14에 따라 trap/why_tempting 을 비우고 대응 위치만 적었다.",
+            "sentence_index": [
+              24,
+              25,
+              26,
+              27
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
