@@ -90,3 +90,11 @@ export { ATTESTATION_SCHEMA, ATTESTATION_VALIDATOR, buildValidationAttestation, 
 export type { AttestationBinding, AttestationResult, AttestationStage, ValidationAttestation } from './attest'
 export { measureStoryEdition, storyMeasurementWords } from './measure'
 export type { StoryCoverage, StoryDictionaryRow, StoryMeasurement, StoryWordFrequency } from './measure'
+export {
+  STORY_READABLE_THRESHOLD,
+  checkEditionTargetCoverage,
+  editionSurfaceFrequencies,
+  judgeTargetCoverage,
+  readableFromCoverage,
+} from './coverage-gate'
+export type { CoverageProvider, CumulativeCoverage, SurfaceFrequency, TargetCoverageResult } from './coverage-gate'
