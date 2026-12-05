@@ -1,0 +1,36 @@
+{
+  "utterance": "중·고등학생용 시사·과학 기사 인기순 20개 큐레이션해줘",
+  "kind": "article",
+  "genres": [
+    "current_affairs",
+    "science"
+  ],
+  "audience": "teen",
+  "level": {
+    "vLevelMin": null,
+    "vLevelMax": null
+  },
+  "length": {
+    "minWords": null,
+    "maxWords": null
+  },
+  "rank": "popularity",
+  "count": 20,
+  "sources": "auto",
+  "rights": {
+    "market": [
+      "KR",
+      "US"
+    ],
+    "commercial": true,
+    "derivatives": true,
+    "allowShareAlike": true,
+    "allowKrOnly": true
+  },
+  "exclude": {
+    "alreadyInLibrary": true,
+    "authors": [],
+    "titles": []
+  },
+  "after": "enqueue"
+}

@@ -131,21 +131,25 @@ VOA ingestion은 관측된 댓글 안내 문단 제거 후 최소 길이를 검�
 - **본문 접근이 막힌 소스**는 권리가 통과여도 `hold`(`SOURCE_ACCESS_HOLD`).
 - 작품이 아닌 행(공지·명단)은 `curation_meta.value.not_a_work` 로 표시해 내보내기·주문 후보에서 뺀다(행은 남긴다).
 
-**기사형(⑨)** — `content_type` article·chapter 행은 도서가 아니라 `library_articles` 로 간다(`kind=article` 주문 → `article-commit.ts`). 출처 표시는 `library_articles.attribution`(마이그레이션 `20261205150000`)에 두고 공개 짧은 글 상세 하단 `ArticleAttributionBlock` 이 출력한다. SCP 는 teen 이상 주문만.
+**기사형(⑨)** — `content_type` article·chapter 행은 도서가 아니라 `library_articles` 로 간다(`kind=article` 주문 → `article-commit.ts`). 출처 표시는 `library_articles.attribution`(마이그레이션 `20261205150000` · 2026-12-05 적용)에 두고 공개 짧은 글 상세(`/library/scripts/[id]`)와 로그인 리더(`/text/[id]`, `article:<uuid>` 글) 하단 `ArticleAttributionBlock` 이 출력한다. SCP 는 teen 이상 주문만. 본문 수집: OWID · Simple Wikipedia · Wikinews · SCP · Global Voices(WordPress REST, Crawl-delay 10초). 처리는 `process-queue.mjs --keep-vocab` — 빠지면 어휘 행이 걷혀 발행이 「추출 0단어」 게이트에 막힌다.
+
+**원문 언어** — 소스가 언어를 주지 않는 행(Faded Page 등)은 `tools/detect-language.mjs` 가 제목·소개·출판사 기능어로 다시 판별하고(`curation_meta.language_evidence`), `language≠en`(English·en-* 는 영어)은 `hold`「영어 원문 아님」.
+
+**큰 책 발행** — 장이 많은 책(약 8만 어 이상)은 발행 트리거의 챕터 단어장 생성이 service-role 연결의 문장 시간 제한에 걸린다(`canceling statement due to statement timeout`). 같은 게이트 조건(`status='ready'` · `copyright_safe_in_kr` · `content_gate_publishable`)으로 `statement_timeout` 을 늘린 연결에서 UPDATE 한 뒤 `request.mjs publish` 를 다시 돌려 단어장·노출을 확인한다.
 
 **소스별 현재 상태(2026-12-05 `catalog report` 실측 · 9,485행)**
 
 | 소스 | 행 | pass / hold / reject | 표지(pass 중) | 상태 |
 |---|---:|---|---|---|
 | standard_ebooks | 1,560 | 1,185 / 157 / 218 | — | 사용 가능 — 기본 본문 판본 |
-| faded_page | 1,500 | 912 / 56 / 532 | kr_only 451 | 목록만 — 본문 다운로드는 도구 권한 거부(사용자 승인 필요) |
+| faded_page | 1,500 | 912 / 56 / 532 | kr_only 451 | 본문 ingester(`faded_page`) · 2026-12-05 9권 발행(kr_only) · 비영어 행은 「영어 원문 아님」 보류 |
 | gdl | 1,313 | 937 / 7 / 369 | SA 20 | 사용 가능 — 책별 라이선스 |
 | librivox | 1,066 | 749 / 257 / 60 | — | 사용 가능 — 오디오 짝 |
 | openstax | 518 | 41 / 0 / 477 | — | 장 단위 — 대부분 CC BY-NC-SA(정당한 거절), CC BY 3권만 |
 | scp_wiki | 480 | 480 / 0 / 0 | SA 480 | 기사형 — teen 이상 |
 | owid · wikinews | 450 · 450 | 전부 pass | — | 기사형 |
 | simple_wikipedia | 414 | 414 / 0 / 0 | SA 414 | 기사형 |
-| global_voices | 400 | 307 / 93 / 0 | — | 기사형 · 제휴 전재 93 보류 · 본문 수집기 없음 |
+| global_voices | 400 | 307 / 93 / 0 | — | 기사형 · 제휴 전재 93 보류 · 본문 수집기(WP REST, 10초 간격) · 5편 발행 |
 | storyweaver | 288 | 0 / 288 / 0 | — | **보류** — 본문 `/read` 401 |
 | gutenberg | 241 | 203 / 16 / 22 | 법률 확인 101 | 사용 가능 — SE 없는 작품 + PG 갱신 누락 1931–1963 |
 | book_dash | 214 | 214 / 0 / 0 | — | 사용 가능 |

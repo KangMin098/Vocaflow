@@ -228,3 +228,5 @@ Lit2Go 를 도서 파이프라인에서 완전히 뺀다. 실측(검수 세션, 
 - ~~승인 대기: Faded Page 본문 다운로드~~ → 2026-12-05 사용자 승인.
 - 2026-12-05 ⑩ 실증 ③④: 마이그레이션 `20261205150000` 적용 뒤 ③ 과학 기사 5편(Wikinews 토성 일식·제임스 웹 첫 사진 · OWID 가장 위험한 동물·야생 포유류 10종 · Simple Wikipedia Volcano) · ④ SCP 괴담 3편(173 · 087 · 3008, CC BY-SA 3.0) 발행 — 8편 전부 visible·attribution 있음, `/library/scripts/<id>` 출처 블록(「개작본도 같은 라이선스」) 표시 확인. 발견·수정: process-queue 기본 동작이 어휘 행을 걷어 발행이 「추출 0단어」 게이트에 막힘 → 안내 명령에 `--keep-vocab` 추가(③은 reprocess --keep-vocab 로 복구).
 - 2026-12-05 ⑩ 실증 ①: Faded Page 본문 ingester 신설(`packages/library-pipeline/src/ingest/faded-page.ts` — 머리 블록·앞붙이·꼬리 제거, 생몰년·번역자 파싱) · process/dev-process 라우트·reprocess-book 에 연결. Animal Farm(201410E7) 적재→분석(10장 · 29,924어 · V7 · B1)→발행, 챕터 단어장 10/10 · visible · `territory=kr_only` · `basis=kr_death_rule` 유지. 발행 278. 주의: FP 전사본 머리말의 「상업적 이용·수정 시 FP 관리자 확인」 요청이 license 문자열에 남아 있음(검수자 확인 대상) · 해외 공개 전 지역 제한 필요. 실증 ①–④ 전부 완료.
+
+- 2026-12-05 ⑪ 완료: 데모·/text 출처 블록 · 언어 교정 27행 · Animal Farm · 주문 4건 전량 발행(도서 15 · 기사 27) · Admin 스모크 통과 · 문서 정리. 발행 도서 277→293.
