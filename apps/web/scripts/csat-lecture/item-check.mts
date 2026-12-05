@@ -71,7 +71,10 @@ const sources = new Map(
 
 // ── 고정 어휘 ──────────────────────────────────────────────────────────
 const CORE_TRAPS = ['어휘 함정', '반대 진술', '무관', '부분 사실', '지문 밖 상식', '주체 역전', '범위 과대', '범위 과소', '인과 역전']
+/** 21:55 ① — 오답 조각 끝 문장이 이 이름(+ 이에요 · 예요 · 선지예요)으로 닫히면 이름표 끝 */
+let TRAP_END_NAMES: string[] = [...CORE_TRAPS]
 const ATLAS = JSON.parse(fs.readFileSync(path.resolve('src/lib/csat/trap-atlas.json'), 'utf8')) as { traps: { key: string; by_type?: Record<string, number> }[] }
+TRAP_END_NAMES = [...new Set([...CORE_TRAPS, ...ATLAS.traps.map((t) => t.key)])].filter((n) => n.length >= 2)
 const BELITTLE = [/이걸\s*틀려/, /이것도\s*몰라/, /쉬운\s*문제/, /당연히\s*맞혀야/, /틀리면\s*안\s*돼/]
 const BANNED = [/나가요|나가는\s*거|나가지|나가$/, /김지영/, /영어는\s*V/, /V\s*김/, /무조건/, /\d+\s*%/, /퍼센트/, /프로\s*(?:나와|맞)/] // 「얘들아」는 허용(SPEC_V2 §5 ⑥) — 막는 것은 실존 강사의 고유 호칭 · 구호뿐
 /** 단독 문항 길이(쉼 포함 초) — 대조 조각 없음. 하한은 금표본 심사(2026-12-05) 뒤 낮춤: 채우기 문장을 빼면 오답 긴 판 25~32초 · 짧은 판 6~10초가 실제 내용 길이였다(SCENE_DATA_SPEC §4) */
@@ -445,7 +448,9 @@ const fillYeoreobun2 = (items: Record<string, ItemEntry>) => {
     const head = (x?: string) => !!x && /^여러분/.test(x.replace(/^[\s/]+/, ''))
     // 둘째 문장 머리 또는 둘째 cue 첫 문장 머리(M2309 심사 7 — 심사는 cue 단위로 본다)
     const c2 = it.lecture.open.cues[1] ? sentencesOf({ cues: [it.lecture.open.cues[1]] } as Frag).find((x) => /[가-힣]/.test(x)) : undefined
-    if (head(ss[1]) || head(c2)) YEOREOBUN2.add(id)
+    const first = it.lecture.open.cues[0]?.s.find((x): x is string => typeof x === 'string') ?? ''
+    const afterQuote = /^「[^」]*」\s*여러분/.test(first.trim())
+    if (head(ss[1]) || head(c2) || afterQuote) YEOREOBUN2.add(id)
   }
 }
 const turnBacks = (f: Frag, it?: ItemEntry) => {
@@ -775,7 +780,8 @@ for (const [id, it] of Object.entries(file.items)) {
       for (const [kind, fr] of [['long', l.long], ['short', l.short]] as [string, Frag | undefined][]) {
         if (!fr) continue
         const last = sentencesOf(fr).filter((x) => /[가-힣]/.test(x)).at(-1) ?? ''
-        if (/함정(이에요|이죠|입니다|이다|이야|예요)?[.!…]*$/.test(last.trim()) || /^\S+\s*함정[.,]/.test(last.trim())) p.push(`lure ${n} ${kind} 끝이 함정 이름 한 줄(「${last.slice(0, 20)}」) — 21:55 ①`)
+        const endsOnName = TRAP_END_NAMES.some((nm) => new RegExp(`${nm.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\s*(선지)?(이에요|예요|이죠|죠|입니다|이다|이야|야)?[.!…]*$`).test(last.trim()))
+        if (endsOnName || /함정(이에요|이죠|입니다|이다|이야|예요)?[.!…]*$/.test(last.trim()) || /^\S+\s*함정[.,]/.test(last.trim())) p.push(`lure ${n} ${kind} 끝이 함정 이름 한 줄(「${last.slice(0, 20)}」) — 21:55 ①`)
       }
     // 21:55 즉시 ② 「여러분,」을 회차 안에서 늘 둘째 문장 머리에 두지 않는다 — 회차 3문항까지
     if (YEOREOBUN2.has(id) && YEOREOBUN2.size > 3) p.push(`open 둘째 문장 「여러분」 머리 틀 — 회차 ${YEOREOBUN2.size}문항(3까지) · 21:55 ②`)
