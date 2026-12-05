@@ -1,32 +1,422 @@
 [
- {"series":"Robin and Little Dog","episode":1,"title":"A New Dog","O2":"NA","O6":"ok","age_band":"kids","continuity":"sets Robin (she), Little Dog (he, little, brown)","style":"ok","verdict":"PASS","fixes":[]},
- {"series":"Robin and Little Dog","episode":2,"title":"The Red Shoe","O2":"NA","O6":"'a red top in the grass' is unclear for pre-readers","age_band":"kids","continuity":"ok","style":"ok","verdict":"PASS","fixes":["'Then she sees a red top in the grass.' -> 'Then she sees a little red in the grass.' or 'Then she sees the red shoe in the grass.'"]},
- {"series":"Robin and Little Dog","episode":3,"title":"Rain Day","O2":"NA","O6":"FAIL: 'a rain day' is ungrammatical; 'on a paper' is unnatural","age_band":"kids","continuity":"ok","style":"ok","verdict":"FAIL","fixes":["Title 'Rain Day' -> 'Rain'","'It is a rain day.' -> 'It rains today.'","'Robin draws a sun on a paper.' -> 'Robin draws a sun on paper.'","optional: 'can not' -> 'cannot' (all series)"]},
- {"series":"Robin and Little Dog","episode":4,"title":"Bath for Little Dog","O2":"NA","O6":"'gets the warm water' slightly odd","age_band":"kids","continuity":"'under the bed' reused in ep10 ok","style":"ok","verdict":"PASS","fixes":["'Robin gets the warm water.' -> 'Robin gets some warm water.'","unknown 'wet': 'Now Robin is wet too.' -> 'Now Robin has water on her too.'"]},
- {"series":"Robin and Little Dog","episode":5,"title":"The Big Hill","O2":"NA","O6":"ok","age_band":"kids","continuity":"ok","style":"ok","verdict":"PASS","fixes":[]},
- {"series":"Robin and Little Dog","episode":6,"title":"A Ball in the Tree","O2":"NA","O6":"FAIL: 'She pulls a little.' has no object; reader cannot tell what she does with the stick","age_band":"kids","continuity":"ok","style":"ok","verdict":"FAIL","fixes":["'She pulls a little.' -> 'She hits the tree with the stick.'"]},
- {"series":"Robin and Little Dog","episode":7,"title":"Night Sounds","O2":"NA","O6":"FAIL: 'they hear the window. Again and again.' is unnatural (one hears a sound, not a window)","age_band":"kids","continuity":"ok","style":"ok","verdict":"FAIL","fixes":["'Then they hear the window.\\nAgain and again.' -> 'Then they hear a sound at the window.\\nTap, tap, tap.'"]},
- {"series":"Robin and Little Dog","episode":8,"title":"Snow","O2":"NA","O6":"ok","age_band":"kids","continuity":"coat/hat reused in ep10 ok","style":"ok","verdict":"PASS","fixes":["unknown 'barks': 'He barks at it.' -> '\"Woof!\" he says to it.'"]},
- {"series":"Robin and Little Dog","episode":9,"title":"Birthday Cake","O2":"caution: feeding cake to a dog; acceptable as story but tiny piece","age_band":"kids","continuity":"Mom from ep2 ok","style":"ok","verdict":"FAIL","fixes":["O6: 'She gives a very little cake to Little Dog.' -> 'She gives a little bit of cake to Little Dog.'"]},
- {"series":"Robin and Little Dog","episode":10,"title":"Where Is Little Dog?","O2":"NA","O6":"'in her coat' fine (or 'on her coat')","age_band":"kids","continuity":"bed, garden, coat all consistent","style":"ok","verdict":"PASS","fixes":[]},
- {"series":"Big Pig and Little Duck","episode":1,"title":"Two Friends","O2":"ok (pigs pink, ducks swim)","O6":"ok","age_band":"kids","continuity":"sets Big Pig (he, watches), Little Duck (she, swims)","style":"ok","verdict":"PASS","fixes":["'pink' may stay (picture-supported color word) or -> 'Big Pig is big and round.'"]},
- {"series":"Big Pig and Little Duck","episode":2,"title":"A Hot Day","O2":"ok","O6":"FAIL: 'He finds a big tree.' pronoun with no antecedent (episode opens without naming Big Pig)","age_band":"kids","continuity":"ok","style":"ok","verdict":"FAIL","fixes":["'He finds a big tree.' -> 'Big Pig finds a big tree.'"]},
- {"series":"Big Pig and Little Duck","episode":3,"title":"Corn for Lunch","O2":"ok (pigs, chickens, cows, ducks eat corn)","O6":"ok","age_band":"kids","continuity":"ok","style":"ok","verdict":"PASS","fixes":["unknown 'pushes': 'He pushes some corn to her with his nose.' -> 'He moves some corn to her with his nose.' (or 'He gives some corn to her.')"]},
- {"series":"Big Pig and Little Duck","episode":4,"title":"The Lost Egg","O2":"weak: a pig carrying an egg is implausible","O6":"Big Pig absent until last line, then does the action abruptly","age_band":"kids","continuity":"chicken nest ok","style":"ok","verdict":"FAIL","fixes":["'Big Pig carries it back to her nest.' -> 'Little Duck and Big Pig walk with her back to her nest.' (chicken takes the egg) or 'Little Duck gives the egg to the chicken.'"]},
- {"series":"Big Pig and Little Duck","episode":5,"title":"The Boat","O2":"ok","O6":"ok","age_band":"kids","continuity":"farmer's boy new, fine","style":"ok","verdict":"PASS","fixes":["unknown 'pushes': 'She pushes the boat back with her head.' -> 'She moves the boat back with her head.'","unknown 'shakes': 'Little Duck shakes her wings.' -> 'Little Duck opens her wings.'"]},
- {"series":"Big Pig and Little Duck","episode":6,"title":"Big Pig Can Not Swim","O2":"caution: real pigs can swim; acceptable as one character's fear, consistent with ep1 'likes to watch'","O6":"ok","age_band":"kids","continuity":"ok","style":"ok","verdict":"PASS","fixes":["unknown 'slow': '\"Slow, slow.\"' -> '\"One step, two steps.\"' (echoes earlier line)","optional title: 'Big Pig in the Water' to avoid species-fact reading"]},
- {"series":"Big Pig and Little Duck","episode":7,"title":"The Night Sky","O2":"ok","O6":"ok","age_band":"kids","continuity":"ok","style":"ok","verdict":"PASS","fixes":["unknown 'asleep': 'Soon they are both asleep in the grass.' -> 'Soon they both sleep in the grass.'"]},
- {"series":"Big Pig and Little Duck","episode":8,"title":"A Hat for the Farmer","O2":"ok","O6":"ok","age_band":"kids","continuity":"'pig house' matches ep7 'his house'","style":"ok","verdict":"PASS","fixes":[]},
- {"series":"Big Pig and Little Duck","episode":9,"title":"Little Duck Is Sick","O2":"ok","O6":"ok","age_band":"kids","continuity":"ok","style":"ok","verdict":"PASS","fixes":[]},
- {"series":"Big Pig and Little Duck","episode":10,"title":"Rain on the Farm","O2":"ok","O6":"ok","age_band":"kids","continuity":"cow, sheep, chickens, farmer consistent","style":"ok","verdict":"PASS","fixes":[]},
- {"series":"Kitty and the Squirrel","episode":1,"title":"The Kitty in the Garden","O2":"ok","O6":"ok","age_band":"kids","continuity":"sets white Kitty (she), squirrel (he later), tree, red house","style":"ok","verdict":"PASS","fixes":["unknown 'tall': 'there is a tall tree' -> 'there is a big tree'"]},
- {"series":"Kitty and the Squirrel","episode":2,"title":"Up the Tree","O2":"ok","O6":"ok","age_band":"kids","continuity":"ok","style":"ok","verdict":"PASS","fixes":[]},
- {"series":"Kitty and the Squirrel","episode":3,"title":"The Corn","O2":"ok (squirrels bury food)","O6":"'looks in the ground' slightly odd","age_band":"kids","continuity":"ok","style":"ok","verdict":"PASS","fixes":["optional: 'Kitty looks in the ground.' -> 'Kitty looks under the ground.' is no better; keep or -> 'Kitty goes to the spot.'"]},
- {"series":"Kitty and the Squirrel","episode":4,"title":"The Blue Ball","O2":"NA","O6":"ok","age_band":"kids","continuity":"ok","style":"ok","verdict":"PASS","fixes":[]},
- {"series":"Kitty and the Squirrel","episode":5,"title":"The Bird Nest","O2":"ok (mother bird feeds chicks)","O6":"ok","age_band":"kids","continuity":"nest reappears ep10","style":"ok","verdict":"PASS","fixes":[]},
- {"series":"Kitty and the Squirrel","episode":6,"title":"Kitty Is Wet","O2":"ok","O6":"ok","age_band":"kids","continuity":"introduces the girl; consistent later","style":"ok","verdict":"PASS","fixes":["unknown 'pot': 'fills a big pot with water.\\nShe waters the flowers.' -> 'gets some water.\\nShe gives water to the flowers.'","unknown 'wet': 'She is all wet.' -> 'Water is all over her.'; title -> 'Kitty and the Water'"]},
- {"series":"Kitty and the Squirrel","episode":7,"title":"The Dog Next Door","O2":"ok","O6":"ok","age_band":"kids","continuity":"ok","style":"ok","verdict":"PASS","fixes":["unknown 'barks': 'The dog barks and barks.' -> '\"Woof! Woof!\" says the dog.'"]},
- {"series":"Kitty and the Squirrel","episode":8,"title":"Leaves","O2":"ok","O6":"ok","age_band":"kids","continuity":"ok","style":"ok","verdict":"PASS","fixes":[]},
- {"series":"Kitty and the Squirrel","episode":9,"title":"Snow in the Garden","O2":"caution: milk is not good for cats (common myth)","O6":"ok","age_band":"kids","continuity":"corn store links ep3","style":"ok","verdict":"PASS","fixes":["'She drinks her warm milk.' -> 'She eats her food.'"]},
- {"series":"Kitty and the Squirrel","episode":10,"title":"Friends","O2":"caution: milk for cat (as ep9); ep5 baby birds would have left the nest by next spring","O6":"ok","age_band":"kids","continuity":"minor: 'The little birds sing in the nest' after a full year","style":"ok","verdict":"PASS","fixes":["'with milk for Kitty' -> 'with food for Kitty'","'The little birds sing in the nest.' -> 'The birds sing in the tree.'"]}
+ {
+  "series": "Robin and Little Dog",
+  "episode": 1,
+  "title": "A New Dog",
+  "O2": "NA",
+  "O6": "ok",
+  "age_band": "kids",
+  "continuity": "sets Robin (she), Little Dog (he, little, brown)",
+  "style": "ok",
+  "verdict": "PASS",
+  "fixes": []
+ },
+ {
+  "series": "Robin and Little Dog",
+  "episode": 2,
+  "title": "The Red Shoe",
+  "O2": "NA",
+  "O6": "'a red top in the grass' is unclear for pre-readers",
+  "age_band": "kids",
+  "continuity": "ok",
+  "style": "ok",
+  "verdict": "PASS",
+  "fixes": [
+   "'Then she sees a red top in the grass.' -> 'Then she sees a little red in the grass.' or 'Then she sees the red shoe in the grass.'"
+  ]
+ },
+ {
+  "series": "Robin and Little Dog",
+  "episode": 3,
+  "title": "Rain Day",
+  "O2": "NA",
+  "O6": "FAIL: 'a rain day' is ungrammatical; 'on a paper' is unnatural",
+  "age_band": "kids",
+  "continuity": "ok",
+  "style": "ok",
+  "verdict": "FAIL",
+  "fixes": [
+   "Title 'Rain Day' -> 'Rain'",
+   "'It is a rain day.' -> 'It rains today.'",
+   "'Robin draws a sun on a paper.' -> 'Robin draws a sun on paper.'",
+   "optional: 'can not' -> 'cannot' (all series)"
+  ]
+ },
+ {
+  "series": "Robin and Little Dog",
+  "episode": 4,
+  "title": "Bath for Little Dog",
+  "O2": "NA",
+  "O6": "'gets the warm water' slightly odd",
+  "age_band": "kids",
+  "continuity": "'under the bed' reused in ep10 ok",
+  "style": "ok",
+  "verdict": "PASS",
+  "fixes": [
+   "'Robin gets the warm water.' -> 'Robin gets some warm water.'",
+   "unknown 'wet': 'Now Robin is wet too.' -> 'Now Robin has water on her too.'"
+  ]
+ },
+ {
+  "series": "Robin and Little Dog",
+  "episode": 5,
+  "title": "The Big Hill",
+  "O2": "NA",
+  "O6": "ok",
+  "age_band": "kids",
+  "continuity": "ok",
+  "style": "ok",
+  "verdict": "PASS",
+  "fixes": []
+ },
+ {
+  "series": "Robin and Little Dog",
+  "episode": 6,
+  "title": "A Ball in the Tree",
+  "O2": "NA",
+  "O6": "FAIL: 'She pulls a little.' has no object; reader cannot tell what she does with the stick",
+  "age_band": "kids",
+  "continuity": "ok",
+  "style": "ok",
+  "verdict": "FAIL",
+  "fixes": [
+   "'She pulls a little.' -> 'She hits the tree with the stick.'"
+  ]
+ },
+ {
+  "series": "Robin and Little Dog",
+  "episode": 7,
+  "title": "Night Sounds",
+  "O2": "NA",
+  "O6": "FAIL: 'they hear the window. Again and again.' is unnatural (one hears a sound, not a window)",
+  "age_band": "kids",
+  "continuity": "ok",
+  "style": "ok",
+  "verdict": "FAIL",
+  "fixes": [
+   "'Then they hear the window.\\nAgain and again.' -> 'Then they hear a sound at the window.\\nTap, tap, tap.'"
+  ]
+ },
+ {
+  "series": "Robin and Little Dog",
+  "episode": 8,
+  "title": "Snow",
+  "O2": "NA",
+  "O6": "ok",
+  "age_band": "kids",
+  "continuity": "coat/hat reused in ep10 ok",
+  "style": "ok",
+  "verdict": "PASS",
+  "fixes": [
+   "unknown 'barks': 'He barks at it.' -> '\"Woof!\" he says to it.'"
+  ]
+ },
+ {
+  "series": "Robin and Little Dog",
+  "episode": 9,
+  "title": "Birthday Cake",
+  "O2": "caution: feeding cake to a dog; acceptable as story but tiny piece",
+  "age_band": "kids",
+  "continuity": "Mom from ep2 ok",
+  "style": "ok",
+  "verdict": "FAIL",
+  "fixes": [
+   "O6: 'She gives a very little cake to Little Dog.' -> 'She gives a little bit of cake to Little Dog.'"
+  ]
+ },
+ {
+  "series": "Robin and Little Dog",
+  "episode": 10,
+  "title": "Where Is Little Dog?",
+  "O2": "NA",
+  "O6": "'in her coat' fine (or 'on her coat')",
+  "age_band": "kids",
+  "continuity": "bed, garden, coat all consistent",
+  "style": "ok",
+  "verdict": "PASS",
+  "fixes": []
+ },
+ {
+  "series": "Big Pig and Little Duck",
+  "episode": 1,
+  "title": "Two Friends",
+  "O2": "ok (pigs pink, ducks swim)",
+  "O6": "ok",
+  "age_band": "kids",
+  "continuity": "sets Big Pig (he, watches), Little Duck (she, swims)",
+  "style": "ok",
+  "verdict": "PASS",
+  "fixes": [
+   "'pink' may stay (picture-supported color word) or -> 'Big Pig is big and round.'"
+  ]
+ },
+ {
+  "series": "Big Pig and Little Duck",
+  "episode": 2,
+  "title": "A Hot Day",
+  "O2": "ok",
+  "O6": "FAIL: 'He finds a big tree.' pronoun with no antecedent (episode opens without naming Big Pig)",
+  "age_band": "kids",
+  "continuity": "ok",
+  "style": "ok",
+  "verdict": "FAIL",
+  "fixes": [
+   "'He finds a big tree.' -> 'Big Pig finds a big tree.'"
+  ]
+ },
+ {
+  "series": "Big Pig and Little Duck",
+  "episode": 3,
+  "title": "Corn for Lunch",
+  "O2": "NA — story, no verifiable fact claims",
+  "O6": "PASS — WARN: 'He moves some corn to her with his head' — a pig would use its nose.",
+  "age_band": "kids",
+  "continuity": "PASS",
+  "verdict": "PASS",
+  "fixes": [
+   "He moves some corn to her with his nose."
+  ],
+  "rereviewer": "act7-o5-rereviewer",
+  "rereviewed": "2026-12-05",
+  "rereview_prev": {
+   "O6": "ok",
+   "verdict": "PASS"
+  }
+ },
+ {
+  "series": "Big Pig and Little Duck",
+  "episode": 4,
+  "title": "The Lost Egg",
+  "O2": "weak: a pig carrying an egg is implausible",
+  "O6": "Big Pig absent until last line, then does the action abruptly",
+  "age_band": "kids",
+  "continuity": "chicken nest ok",
+  "style": "ok",
+  "verdict": "FAIL",
+  "fixes": [
+   "'Big Pig carries it back to her nest.' -> 'Little Duck and Big Pig walk with her back to her nest.' (chicken takes the egg) or 'Little Duck gives the egg to the chicken.'"
+  ]
+ },
+ {
+  "series": "Big Pig and Little Duck",
+  "episode": 5,
+  "title": "The Boat",
+  "O2": "ok",
+  "O6": "ok",
+  "age_band": "kids",
+  "continuity": "farmer's boy new, fine",
+  "style": "ok",
+  "verdict": "PASS",
+  "fixes": [
+   "unknown 'pushes': 'She pushes the boat back with her head.' -> 'She moves the boat back with her head.'",
+   "unknown 'shakes': 'Little Duck shakes her wings.' -> 'Little Duck opens her wings.'"
+  ]
+ },
+ {
+  "series": "Big Pig and Little Duck",
+  "episode": 6,
+  "title": "Big Pig Can Not Swim",
+  "O2": "caution: real pigs can swim; acceptable as one character's fear, consistent with ep1 'likes to watch'",
+  "O6": "ok",
+  "age_band": "kids",
+  "continuity": "ok",
+  "style": "ok",
+  "verdict": "PASS",
+  "fixes": [
+   "unknown 'slow': '\"Slow, slow.\"' -> '\"One step, two steps.\"' (echoes earlier line)",
+   "optional title: 'Big Pig in the Water' to avoid species-fact reading"
+  ]
+ },
+ {
+  "series": "Big Pig and Little Duck",
+  "episode": 7,
+  "title": "The Night Sky",
+  "O2": "NA — story, no verifiable fact claims",
+  "O6": "PASS",
+  "age_band": "kids",
+  "continuity": "PASS",
+  "verdict": "PASS",
+  "fixes": [],
+  "rereviewer": "act7-o5-rereviewer",
+  "rereviewed": "2026-12-05",
+  "rereview_prev": {
+   "O6": "ok",
+   "verdict": "PASS"
+  }
+ },
+ {
+  "series": "Big Pig and Little Duck",
+  "episode": 8,
+  "title": "A Hat for the Farmer",
+  "O2": "ok",
+  "O6": "ok",
+  "age_band": "kids",
+  "continuity": "'pig house' matches ep7 'his house'",
+  "style": "ok",
+  "verdict": "PASS",
+  "fixes": []
+ },
+ {
+  "series": "Big Pig and Little Duck",
+  "episode": 9,
+  "title": "Little Duck Is Sick",
+  "O2": "NA — story, no verifiable fact claims",
+  "O6": "PASS — re-checked after fix: 'She goes to the water and swims.'",
+  "age_band": "kids",
+  "continuity": "PASS",
+  "verdict": "PASS",
+  "fixes": [],
+  "rereviewer": "act7-o5-rereviewer",
+  "rereviewed": "2026-12-05",
+  "rereview_prev": {
+   "O6": "ok",
+   "verdict": "PASS"
+  }
+ },
+ {
+  "series": "Big Pig and Little Duck",
+  "episode": 10,
+  "title": "Rain on the Farm",
+  "O2": "ok",
+  "O6": "ok",
+  "age_band": "kids",
+  "continuity": "cow, sheep, chickens, farmer consistent",
+  "style": "ok",
+  "verdict": "PASS",
+  "fixes": []
+ },
+ {
+  "series": "Kitty and the Squirrel",
+  "episode": 1,
+  "title": "The Kitty in the Garden",
+  "O2": "ok",
+  "O6": "ok",
+  "age_band": "kids",
+  "continuity": "sets white Kitty (she), squirrel (he later), tree, red house",
+  "style": "ok",
+  "verdict": "PASS",
+  "fixes": [
+   "unknown 'tall': 'there is a tall tree' -> 'there is a big tree'"
+  ]
+ },
+ {
+  "series": "Kitty and the Squirrel",
+  "episode": 2,
+  "title": "Up the Tree",
+  "O2": "ok",
+  "O6": "ok",
+  "age_band": "kids",
+  "continuity": "ok",
+  "style": "ok",
+  "verdict": "PASS",
+  "fixes": []
+ },
+ {
+  "series": "Kitty and the Squirrel",
+  "episode": 3,
+  "title": "The Corn",
+  "O2": "ok (squirrels bury food)",
+  "O6": "'looks in the ground' slightly odd",
+  "age_band": "kids",
+  "continuity": "ok",
+  "style": "ok",
+  "verdict": "PASS",
+  "fixes": [
+   "optional: 'Kitty looks in the ground.' -> 'Kitty looks under the ground.' is no better; keep or -> 'Kitty goes to the spot.'"
+  ]
+ },
+ {
+  "series": "Kitty and the Squirrel",
+  "episode": 4,
+  "title": "The Blue Ball",
+  "O2": "NA",
+  "O6": "ok",
+  "age_band": "kids",
+  "continuity": "ok",
+  "style": "ok",
+  "verdict": "PASS",
+  "fixes": []
+ },
+ {
+  "series": "Kitty and the Squirrel",
+  "episode": 5,
+  "title": "The Bird Nest",
+  "O2": "ok (mother bird feeds chicks)",
+  "O6": "ok",
+  "age_band": "kids",
+  "continuity": "nest reappears ep10",
+  "style": "ok",
+  "verdict": "PASS",
+  "fixes": []
+ },
+ {
+  "series": "Kitty and the Squirrel",
+  "episode": 6,
+  "title": "Kitty Is Wet",
+  "O2": "ok",
+  "O6": "ok",
+  "age_band": "kids",
+  "continuity": "introduces the girl; consistent later",
+  "style": "ok",
+  "verdict": "PASS",
+  "fixes": [
+   "unknown 'pot': 'fills a big pot with water.\\nShe waters the flowers.' -> 'gets some water.\\nShe gives water to the flowers.'",
+   "unknown 'wet': 'She is all wet.' -> 'Water is all over her.'; title -> 'Kitty and the Water'"
+  ]
+ },
+ {
+  "series": "Kitty and the Squirrel",
+  "episode": 7,
+  "title": "The Dog Next Door",
+  "O2": "ok",
+  "O6": "ok",
+  "age_band": "kids",
+  "continuity": "ok",
+  "style": "ok",
+  "verdict": "PASS",
+  "fixes": [
+   "unknown 'barks': 'The dog barks and barks.' -> '\"Woof! Woof!\" says the dog.'"
+  ]
+ },
+ {
+  "series": "Kitty and the Squirrel",
+  "episode": 8,
+  "title": "Leaves",
+  "O2": "ok",
+  "O6": "ok",
+  "age_band": "kids",
+  "continuity": "ok",
+  "style": "ok",
+  "verdict": "PASS",
+  "fixes": []
+ },
+ {
+  "series": "Kitty and the Squirrel",
+  "episode": 9,
+  "title": "Snow in the Garden",
+  "O2": "caution: milk is not good for cats (common myth)",
+  "O6": "ok",
+  "age_band": "kids",
+  "continuity": "corn store links ep3",
+  "style": "ok",
+  "verdict": "PASS",
+  "fixes": [
+   "'She drinks her warm milk.' -> 'She eats her food.'"
+  ]
+ },
+ {
+  "series": "Kitty and the Squirrel",
+  "episode": 10,
+  "title": "Friends",
+  "O2": "caution: milk for cat (as ep9); ep5 baby birds would have left the nest by next spring",
+  "O6": "ok",
+  "age_band": "kids",
+  "continuity": "minor: 'The little birds sing in the nest' after a full year",
+  "style": "ok",
+  "verdict": "PASS",
+  "fixes": [
+   "'with milk for Kitty' -> 'with food for Kitty'",
+   "'The little birds sing in the nest.' -> 'The birds sing in the tree.'"
+  ]
+ }
 ]

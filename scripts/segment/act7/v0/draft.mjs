@@ -137,7 +137,7 @@ Big Pig comes very fast.
 Little Duck is last.
 There is not much corn now.
 Big Pig looks at Little Duck.
-He moves some corn to her with his nose.
+He moves some corn to her with his head.
 They eat together.`],
   ['The Lost Egg', `Little Duck finds an egg in the grass.
 It is white and small.
@@ -176,8 +176,8 @@ Little Duck is up too.
 They sit on the hill together.
 The sky is black.
 There are many little lights in it.
-"One, two, three," counts Little Duck.
-Big Pig counts too.
+"One, two, three," says Little Duck.
+Big Pig says it too.
 Soon they both sleep in the grass.`],
   ['A Hat for the Farmer', `The wind is strong today.
 It takes the farmer's hat.
@@ -195,11 +195,11 @@ Big Pig waits and waits.
 He walks to her nest.
 Little Duck is in it.
 "I am cold," she says.
-Big Pig gets some dry grass.
+Big Pig gets some grass.
 He puts it all around her.
 He sits by the nest all day.
 In the morning, she is up.
-She swims to the water.`],
+She goes to the water and swims.`],
   ['Rain on the Farm', `The rain comes in the afternoon.
 The cow goes into the house.
 The sheep go into the house.

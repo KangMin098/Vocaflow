@@ -1,33 +1,33 @@
 {
   "reviewer": "independent re-review (seg review agent, did not write texts)",
   "model": "claude-opus-5-5",
-  "reviewed_at": "2026-12-05T12:19:02.679Z",
+  "reviewed_at": "2026-12-05T12:59:19.275Z",
   "chunk": "act7-v3",
   "reviews": [
     {
       "article_id": "4a05b1c5-47e3-4dc9-800d-3896582b71f7",
-      "content_hash": "fbbb25c087a0d3da211356d85e3214e58d4fff6950727aaa7f0478bda86d38a6",
+      "content_hash": "3eb10bad18c11885e1f35e3c346d515a5965ac07ba914e05fba297e043ab0fff",
       "gate": "O2",
-      "verdict": "PASS",
-      "reason": "사실 주장 확인"
+      "verdict": "NA",
+      "reason": "story, no verifiable fact claims"
     },
     {
       "article_id": "4a05b1c5-47e3-4dc9-800d-3896582b71f7",
-      "content_hash": "fbbb25c087a0d3da211356d85e3214e58d4fff6950727aaa7f0478bda86d38a6",
+      "content_hash": "3eb10bad18c11885e1f35e3c346d515a5965ac07ba914e05fba297e043ab0fff",
       "gate": "O6",
       "verdict": "PASS",
       "reason": "문법·자연스러움 문제 없음"
     },
     {
       "article_id": "aecdd672-8261-474d-9a04-716e8d8f5335",
-      "content_hash": "52e53ca2555c9b1b205a6266b3c429486820aeea854a01d7f86debd64868fcbc",
+      "content_hash": "23e852485eb560a5c438eccdbebeb82fad0e6492bc018291ebcfb97ef98f248e",
       "gate": "O2",
-      "verdict": "PASS",
-      "reason": "사실 주장 확인"
+      "verdict": "NA",
+      "reason": "story, no verifiable fact claims"
     },
     {
       "article_id": "aecdd672-8261-474d-9a04-716e8d8f5335",
-      "content_hash": "52e53ca2555c9b1b205a6266b3c429486820aeea854a01d7f86debd64868fcbc",
+      "content_hash": "23e852485eb560a5c438eccdbebeb82fad0e6492bc018291ebcfb97ef98f248e",
       "gate": "O6",
       "verdict": "PASS",
       "reason": "문법·자연스러움 문제 없음"
@@ -48,14 +48,14 @@
     },
     {
       "article_id": "2aa3ecc0-7fc0-4fe1-a705-422f27fe674e",
-      "content_hash": "f294e1bed395a7677ff0dabd8d220b5406a0a8069ec73666e695494d3c0edfb7",
+      "content_hash": "6279ea5bd81313e611af2040fa477b2ceabbe48cbfb919217c3d287b38a04b3c",
       "gate": "O2",
-      "verdict": "PASS",
-      "reason": "사실 주장 확인"
+      "verdict": "NA",
+      "reason": "story, no verifiable fact claims"
     },
     {
       "article_id": "2aa3ecc0-7fc0-4fe1-a705-422f27fe674e",
-      "content_hash": "f294e1bed395a7677ff0dabd8d220b5406a0a8069ec73666e695494d3c0edfb7",
+      "content_hash": "6279ea5bd81313e611af2040fa477b2ceabbe48cbfb919217c3d287b38a04b3c",
       "gate": "O6",
       "verdict": "PASS",
       "reason": "문법·자연스러움 문제 없음"
@@ -76,14 +76,14 @@
     },
     {
       "article_id": "cf93d526-e62f-42f5-8616-2424f2736cc2",
-      "content_hash": "65e6cdfab486bdb295acc49d60cee922b618f15f3b3476750bd670243732945e",
+      "content_hash": "71e5028fae54db2477c988b50b3b6da03879e18a36141157a561e459db788929",
       "gate": "O2",
-      "verdict": "PASS",
-      "reason": "사실 주장 확인"
+      "verdict": "NA",
+      "reason": "story, no verifiable fact claims"
     },
     {
       "article_id": "cf93d526-e62f-42f5-8616-2424f2736cc2",
-      "content_hash": "65e6cdfab486bdb295acc49d60cee922b618f15f3b3476750bd670243732945e",
+      "content_hash": "71e5028fae54db2477c988b50b3b6da03879e18a36141157a561e459db788929",
       "gate": "O6",
       "verdict": "PASS",
       "reason": "문법·자연스러움 문제 없음"
@@ -174,17 +174,17 @@
     },
     {
       "article_id": "09b8dc77-9ee4-4998-bf42-c4eb8f277546",
-      "content_hash": "7df8958af81ef8033220f8167989864f8e1c2b3cdd3b00eeeaa0b7d19b41bea3",
+      "content_hash": "309ee870b552fbc372f28c868518014cdffa2e490dd35736e1ef9559d4c28ce8",
       "gate": "O2",
-      "verdict": "PASS",
-      "reason": "사실 주장 확인"
+      "verdict": "NA",
+      "reason": "story, no verifiable fact claims"
     },
     {
       "article_id": "09b8dc77-9ee4-4998-bf42-c4eb8f277546",
-      "content_hash": "7df8958af81ef8033220f8167989864f8e1c2b3cdd3b00eeeaa0b7d19b41bea3",
+      "content_hash": "309ee870b552fbc372f28c868518014cdffa2e490dd35736e1ef9559d4c28ce8",
       "gate": "O6",
       "verdict": "PASS",
-      "reason": "(재검수 지적 반영: \"smelled like new wood\") · 수정 제안 1건"
+      "reason": "re-checked after fix: floor now 'flat and strong ... smelled like old wood and sun', consistent with old boards."
     },
     {
       "article_id": "a0fa5463-087a-434f-9916-0499b7be5094",
@@ -370,14 +370,14 @@
     },
     {
       "article_id": "40d16ffc-72c3-40b4-b008-167971b8c636",
-      "content_hash": "b4abc61fcb8f02c5e533ad32f94ab39400077228ab2091fda7245d203a3a4bee",
+      "content_hash": "05865dfe2a560f925c28e79cb947c9fcbc0908d44124d417a3d0db9ee07f0a66",
       "gate": "O2",
-      "verdict": "PASS",
-      "reason": "사실 주장 확인"
+      "verdict": "NA",
+      "reason": "story, no verifiable fact claims"
     },
     {
       "article_id": "40d16ffc-72c3-40b4-b008-167971b8c636",
-      "content_hash": "b4abc61fcb8f02c5e533ad32f94ab39400077228ab2091fda7245d203a3a4bee",
+      "content_hash": "05865dfe2a560f925c28e79cb947c9fcbc0908d44124d417a3d0db9ee07f0a66",
       "gate": "O6",
       "verdict": "PASS",
       "reason": "문법·자연스러움 문제 없음"

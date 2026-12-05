@@ -116,7 +116,7 @@ Dad looked at the tree. He looked at the boys. Then he looked at the old wood ne
 Spot, their black cat, was sitting on the wall. She did not say anything. But when the boys ran to get the wood, she jumped down from the wall, walked to the tree, and climbed up very fast. She sat on the biggest arm of the tree and looked down at them.
 "Spot is the first one up," said Bear.` },
   { series: 'v2-tree-house', episode: 2, title: 'Wood and Nails', body: `On Saturday morning, Dad put long wooden steps on the tree. Art and Bear carried the wood from the garage. Some of it was heavy, so they carried it together.
-First, Dad made a floor. He put the wood across two big arms of the tree. Art held the nails. Bear held the hammer for Dad, with both hands.
+First, Dad made a floor. He put the wood across two big arms of the tree. Art held the wood still. Bear held the hammer for Dad, with both hands.
 Bang, bang, bang.
 Spot did not like the noise. She went up higher into the tree and watched from there.
 By lunch, there was a floor in the tree. It was flat and strong. Dad stood on it and jumped a little.
@@ -195,13 +195,13 @@ Dad came out with his cup of tea. He looked for a long time.
 "Well," he said at last. "The floor is still good. And now we know where it needs to be stronger."` },
   { series: 'v2-tree-house', episode: 8, title: 'Three Builders', body: `This time, there were three builders. June came over the wall with her own hammer.
 "My grandma gave it to me," she said. "I know how to use it."
-She did know. She was very good with nails. Dad watched her and nodded.
+She did know. She was very good with nails. Dad watched her and smiled.
 They took off the broken wall. They put up a new one with better wood. Art held it. June put in the nails. Bear carried more wood and gave everyone water.
 Then Dad put a new top on the house. This time, it was made of wood, not plastic. It was much stronger.
 "Now we need a new flag," said Bear.
 June opened her red bag. Inside, there was a flag. It was yellow, with a black cat on it.
 "I made it last night," she said. "It is Spot."
-Bear put it at the top of the tree house. It moved in the wind, and it looked very good.
+Bear put the new flag up high. The wind took it, and it looked very good.
 Art looked at June. Then he looked at Bear.
 "I think," he said, "we need a new rule. The Tree Club is three people now."
 June smiled. Spot climbed up and sat under the flag.` },
@@ -276,8 +276,8 @@ The cow house was dark and smelled of hay. The cows were asleep. A small brown m
 In her box, Snow was awake. Her small eyes were bright in the light of the lamp. She made a quiet sound, like a little song.
 "She is talking to her eggs," said Aunt Rose.
 May sat in the hay and listened. Outside, it was very quiet. There were more stars than May had ever seen. She fell asleep there, and Aunt Rose carried her back to bed.` },
-  { series: 'v2-farm-summer', episode: 6, title: 'Market Day', body: `On Saturday, Aunt Rose and May went to the market in town. They took eggs, apples and two big jars of honey in the back of the truck.
-The market was busy and loud. There were tables with bread, flowers, cheese and fish. A man was singing with a guitar. A dog was asleep under a table.
+  { series: 'v2-farm-summer', episode: 6, title: 'Market Day', body: `On Saturday, Aunt Rose and May went to the market in town. They took eggs, apples and honey in the back of the truck.
+The market was busy. There were tables with bread, flowers, cheese and fish. A man was singing with a guitar. A dog was asleep under a table.
 Aunt Rose had a table near the front. May helped. She put the eggs in rows. She counted the money in a small tin box.
 A little boy came with his dad. He looked at the eggs for a long time.
 "Why are some brown and some white?" he asked.
@@ -286,21 +286,21 @@ A little boy came with his dad. He looked at the eggs for a long time.
 May looked at Aunt Rose. Aunt Rose nodded.
 May gave the boy one small white egg. He held it in both hands, like it was a jewel.
 At the end of the day, all the eggs were gone. Aunt Rose bought May an ice cream. "You are a good farmer," she said.` },
-  { series: 'v2-farm-summer', episode: 7, title: 'The Big Rain', body: `In the third week, it rained for two days. The yard was full of mud. May's boots made a funny sound with every step.
+  { series: 'v2-farm-summer', episode: 7, title: 'The Big Rain', body: `In the third week, it rained for two days. The yard was all wet and brown. May's boots made a funny sound with every step.
 Aunt Rose looked at the sky a lot. "The river is high," she said.
-On the second night, there was a loud noise from the field. The cows were calling. Aunt Rose put on her coat and her big boots.
+On the second night, there was a big noise from the field. The cows were calling. Aunt Rose put on her coat and her big boots.
 "Stay here," she said.
 But May did not want to stay. She put on her coat too and went after her.
 In the field, the water was coming in from the low corner. Moon and the two brown cows were standing at the fence. Their feet were in water.
 "We need to open the gate," said Aunt Rose, "so they can go up to the top field."
-The gate was heavy and stuck in the mud. Aunt Rose pulled. May pulled too, with all her body.
+The gate was heavy and stuck in the wet ground. Aunt Rose pulled. May pulled too, with all her body.
 At last, it opened. Moon went first. The other two cows went after her, up the hill to the dry grass.
-Aunt Rose and May were wet and covered in mud. Aunt Rose looked at May and laughed. "You are a real farm girl now."` },
+Aunt Rose and May were wet and covered in dirt. Aunt Rose looked at May and laughed. "You are a real farm girl now."` },
   { series: 'v2-farm-summer', episode: 8, title: 'Four Baby Chickens', body: `When May woke up, the rain was over. The sky was blue and clean. She ran to the cow house in her night clothes.
 Snow was standing up in her box. She was not sitting on the eggs. Under her wings, something was moving.
 May got down on her knees. One small yellow head came out from under Snow. Then another. Then two more.
 "Aunt Rose!" she called. "Come quick!"
-There were four baby chickens. They were round and soft and yellow, like small balls of sun. They made very small sounds — peep, peep, peep.
+There were four baby chickens. They were round and soft and yellow, like small balls of sun. They made very small sounds.
 Aunt Rose came in. She put her hand on May's back. "Well done, Snow," she said.
 "Can I hold one?"
 "Very gently."
@@ -327,4 +327,15 @@ Trouble ran over Mum's foot.
 When it was time to go, Aunt Rose gave May a small box. Inside, there was one white egg, and a picture of Snow that Aunt Rose had made.
 "For the city," she said. "Come back next summer. Snow will be waiting."
 May sat in the back of the car. She looked out of the window until she could not see the white house, the red cow house, or the small white chicken at the gate.` },
+  // 2026-12-05 추가 편(O5 보류로 30편 미달)
+  { series: 'v2-lily-button', episode: 11, title: "Wing Goes Out", body: `Wing grew fast. After one month, she was not so small any more. She ran up the stairs and down the stairs. She played with Button's tail all day.
+One morning, Grandpa opened the red door to get the milk. Wing ran out between his feet.
+"Wing!" called Lily. "Come back!"
+But Wing ran down the street. Button ran after her, and Lily ran after Button.
+Wing stopped at the little shop. The yellow cat was on the shelf by the window. Wing looked up at it. The yellow cat looked down at her.
+Then Wing tried to climb up the shop wall. She fell down on her back.
+Mrs Park came out of the shop and laughed. "Is this the new baby?" she asked.
+"Yes," said Lily, out of breath. "She wants to see everything."
+Button picked Wing up in his mouth, very gently, and carried her home. Wing did not like it, but she did not fight.
+At the red door, Grandpa was waiting. "I think," he said, "we need to close this door more quickly."` },
 ]

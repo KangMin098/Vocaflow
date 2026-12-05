@@ -27,16 +27,18 @@
    "series": "v1-nina-pip",
    "episode": 2,
    "title": "Dad's Sock",
-   "O2": "NA",
-   "O6": "FAIL — 'look under his ball': a dog's ball cannot hide three socks; the scene's reveal does not make physical sense",
-   "age_band": "PASS",
-   "continuity": "PASS ('my little dog' throughout; Pip named in ep1)",
-   "style": "PASS",
+   "O2": "NA — story, no verifiable fact claims",
+   "O6": "PASS",
+   "age_band": "kids",
+   "continuity": "PASS",
    "verdict": "PASS",
-   "fixes": [
-    "'Then I go to the dog bed and look under his blanket.' (keep the last line 'with his head on his ball')"
-   ],
-   "verdict_reason": "(재검수 지적 반영) \"look under his ball\" → \"look under his blanket\" 로 고침 — V1 재측정 97.8/97.8 통과."
+   "fixes": [],
+   "rereviewer": "act7-o5-rereviewer",
+   "rereviewed": "2026-12-05",
+   "rereview_prev": {
+    "O6": "FAIL — 'look under his ball': a dog's ball cannot hide three socks; the scene's reveal does not make physical sense",
+    "verdict": "PASS"
+   }
   },
   {
    "series": "v1-nina-pip",
@@ -233,13 +235,18 @@
    "series": "v1-lulu-class",
    "episode": 8,
    "title": "Five Little Rabbits",
-   "O2": "PASS (newborn kits hairless, eyes closed; not touching is correct; 'as small as my thumb' is a slight child exaggeration)",
-   "O6": "PASS",
-   "age_band": "PASS",
-   "continuity": "PASS (five)",
-   "style": "PASS",
+   "O2": "NA — story, no verifiable fact claims",
+   "O6": "PASS — WARN: 'no hair' is acceptable at this level ('no fur' is more exact).",
+   "age_band": "kids",
+   "continuity": "PASS",
    "verdict": "PASS",
-   "fixes": []
+   "fixes": [],
+   "rereviewer": "act7-o5-rereviewer",
+   "rereviewed": "2026-12-05",
+   "rereview_prev": {
+    "O6": "PASS",
+    "verdict": "PASS"
+   }
   },
   {
    "series": "v1-lulu-class",
@@ -283,13 +290,18 @@
    "series": "v1-lake-boat",
    "episode": 2,
    "title": "Morning Ducks",
-   "O2": "PASS (corn is a recommended duck food over bread; dabbling head-under is real)",
+   "O2": "NA — story, no verifiable fact claims",
    "O6": "PASS",
-   "age_band": "PASS",
+   "age_band": "kids",
    "continuity": "PASS",
-   "style": "PASS",
    "verdict": "PASS",
-   "fixes": []
+   "fixes": [],
+   "rereviewer": "act7-o5-rereviewer",
+   "rereviewed": "2026-12-05",
+   "rereview_prev": {
+    "O6": "PASS",
+    "verdict": "PASS"
+   }
   },
   {
    "series": "v1-lake-boat",
@@ -361,15 +373,18 @@
    "series": "v1-lake-boat",
    "episode": 8,
    "title": "Two Small Birds",
-   "O2": "WARN — a 'warm place' in a kitchen is a stretch for incubation; 'no feathers' now correct",
+   "O2": "NA — story, no verifiable fact claims",
    "O6": "PASS",
-   "age_band": "PASS",
-   "continuity": "PASS (two eggs -> two birds)",
-   "style": "PASS",
+   "age_band": "kids",
+   "continuity": "PASS",
    "verdict": "PASS",
-   "fixes": [
-    "Optional: 'We keep the box under a warm lamp in the kitchen.'"
-   ]
+   "fixes": [],
+   "rereviewer": "act7-o5-rereviewer",
+   "rereviewed": "2026-12-05",
+   "rereview_prev": {
+    "O6": "PASS",
+    "verdict": "PASS"
+   }
   },
   {
    "series": "v1-lake-boat",
@@ -394,6 +409,86 @@
    "style": "PASS",
    "verdict": "PASS",
    "fixes": []
+  },
+  {
+   "series": "v1-nina-pip",
+   "episode": 11,
+   "title": "Snow on Our Street",
+   "O2": "NA — story, no verifiable fact claims",
+   "O6": "PASS — re-checked after fix: 'snowman'.",
+   "age_band": "kids",
+   "continuity": "PASS",
+   "verdict": "PASS",
+   "fixes": [],
+   "rereviewer": "act7-o5-rereviewer",
+   "rereviewed": "2026-12-05"
+  },
+  {
+   "series": "v1-nina-pip",
+   "episode": 12,
+   "title": "The Lost Ball",
+   "O2": "NA — story, no verifiable fact claims",
+   "O6": "PASS",
+   "age_band": "kids",
+   "continuity": "PASS",
+   "verdict": "PASS",
+   "fixes": [],
+   "rereviewer": "act7-o5-rereviewer",
+   "rereviewed": "2026-12-05"
+  },
+  {
+   "series": "v1-nina-pip",
+   "episode": 13,
+   "title": "Happy Birthday, Pip",
+   "O2": "NA — story, no verifiable fact claims",
+   "O6": "PASS — WARN (remaining, minor): Pip came as a puppy a year ago, so 'one year old' is slightly off; 'Night goes to the dog bed too' fixed the ambiguity.",
+   "age_band": "kids",
+   "continuity": "PASS",
+   "verdict": "PASS",
+   "fixes": [
+    "Today it is one year since my dog came to us."
+   ],
+   "rereviewer": "act7-o5-rereviewer",
+   "rereviewed": "2026-12-05"
+  },
+  {
+   "series": "v1-lulu-class",
+   "episode": 11,
+   "title": "Back to School",
+   "O2": "NA — story, no verifiable fact claims",
+   "O6": "PASS",
+   "age_band": "kids",
+   "continuity": "PASS",
+   "verdict": "PASS",
+   "fixes": [],
+   "rereviewer": "act7-o5-rereviewer",
+   "rereviewed": "2026-12-05"
+  },
+  {
+   "series": "v1-lulu-class",
+   "episode": 12,
+   "title": "A New Boy",
+   "O2": "NA — story, no verifiable fact claims",
+   "O6": "PASS",
+   "age_band": "kids",
+   "continuity": "PASS",
+   "verdict": "PASS",
+   "fixes": [],
+   "rereviewer": "act7-o5-rereviewer",
+   "rereviewed": "2026-12-05"
+  },
+  {
+   "series": "v1-lulu-class",
+   "episode": 13,
+   "title": "Three Friends",
+   "O2": "NA — story, no verifiable fact claims",
+   "O6": "PASS — re-checked after fix: 'look out at it' is natural.",
+   "age_band": "kids",
+   "continuity": "PASS",
+   "verdict": "PASS",
+   "fixes": [],
+   "rereviewer": "act7-o5-rereviewer",
+   "rereviewed": "2026-12-05"
   }
  ],
  "cross_rung": {

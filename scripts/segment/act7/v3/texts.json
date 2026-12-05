@@ -9,7 +9,7 @@
    "rung": 3,
    "measured_at_v": 3,
    "review_applied": true,
-   "body": "Kit lived in a small blue house at the end of a long street. Her room had a window that looked out over the whole street, and she liked to sit there after school.\n\nOne afternoon a big truck stopped at the house across the road. Two men carried boxes inside. Then a girl got out of a car. She was holding a dog by a red rope. The dog was small and white, with black spots on its back.\n\nKit ran down the stairs and out the front door. She stopped at the edge of the road.\n\n\"Hi,\" she said. \"Is that your dog?\"\n\n\"Yes,\" said the girl. \"His name is Dot. I am Penny. We just moved here.\"\n\nDot pulled on the rope. He wanted to cross the road. Penny held on tight.\n\n\"Can I say hello to him?\" Kit asked.\n\nPenny looked both ways and walked over with Dot. The little dog put his nose on Kit's shoe. Then he licked her hand. His tongue was warm and wet.\n\nKit laughed. \"He likes me.\"\n\n\"He likes everyone,\" said Penny. \"But he also likes to run away. In our old house he ran away three times.\"\n\nJust then a cat jumped down from a wall. Dot saw it. He jumped so hard that the rope came out of Penny's hand.\n\n\"Dot!\" Penny shouted.\n\nThe dog was already halfway down the street.",
+   "body": "Kit lived in a small blue house at the end of a long street. Her room had a window that looked out over the whole street, and she liked to sit there after school.\n\nOne afternoon a big truck stopped at the house across the road. Two men carried boxes inside. Then a girl got out of a car. She was holding a dog by a red rope. The dog was small and white, with black spots on its back.\n\nKit ran down the stairs and out the front door. She stopped at the edge of the road.\n\n\"Hi,\" she said. \"Is that your dog?\"\n\n\"Yes,\" said the girl. \"His name is Dot. I am Penny. We just moved here.\"\n\nDot pulled on the rope. He wanted to cross the road. Penny held on tight.\n\n\"Can I say hello to him?\" Kit asked.\n\nPenny looked both ways and walked over with Dot. The little dog put his nose on Kit's shoe. Then he put his warm, wet tongue on her hand.\n\nKit laughed. \"He likes me.\"\n\n\"He likes everyone,\" said Penny. \"But he also likes to run away. In our old house he ran away three times.\"\n\nJust then a cat jumped down from a wall. The dog saw it. He jumped so hard that the rope came out of Penny's hand.\n\n\"Dot!\" Penny shouted.\n\nThe dog was already halfway down the street.",
    "word_count": 233,
    "coverage": 96.4,
    "coverage_strict": 96.4,
@@ -19,7 +19,8 @@
     "licked": "V6",
     "tongue": "V4"
    },
-   "pass": true
+   "pass": true,
+   "o5_fix": true
   },
   {
    "series": "v3-across-the-road",
@@ -28,14 +29,15 @@
    "rung": 3,
    "measured_at_v": 3,
    "review_applied": true,
-   "body": "Kit and Penny ran after Dot. The little white dog was fast. His red rope flew behind him like a tail.\n\nThe cat ran past the bread shop and under a parked car. Dot ran to the car and pushed his head under it. He would not stop.\n\n\"Get him now!\" said Kit.\n\nPenny reached for the rope, but Dot moved. He ran around the car and into the open door of a shop. It was a flower shop. Buckets of flowers stood on the floor, red and yellow and pink.\n\nA tall man came out from the back of the shop. He had gray hair and glasses on his nose.\n\n\"Hello there,\" he said to the dog. \"Are you buying flowers today?\"\n\nDot stopped. He sat down next to a bucket of yellow flowers and looked up at the man. His tail moved from side to side.\n\nPenny ran in, out of breath. \"I am so sorry,\" she said. \"He got away from me.\"\n\n\"No harm done,\" said the man. He bent down and picked up the red rope. He gave it to Penny. \"My name is Uncle Oak. I have lived on this street for forty years. I know every dog here. But I do not know this one.\"\n\n\"He is Dot,\" said Kit. \"And this is Penny. She just moved in.\"\n\nUncle Oak smiled. He took one yellow flower from the bucket and gave it to Penny.\n\n\"Welcome to the street,\" he said.",
-   "word_count": 246,
+   "body": "Kit and Penny ran after the dog. The little white dog was fast. His red rope flew behind him like a tail.\n\nThe cat ran past the bread shop and under a parked car. Dot ran to the car and pushed his head under it. He would not stop.\n\n\"Get him now!\" said Kit.\n\nPenny reached for the rope, but Dot moved. He ran around the car and into the open door of a shop. It was a flower shop. Buckets of flowers stood on the floor, red and yellow and pink.\n\nA tall man came out from the back of the shop. He had gray hair and glasses on his nose.\n\n\"Hello there,\" he said to the dog. \"Are you buying flowers today?\"\n\nDot stopped. He sat down next to a bucket of yellow flowers and looked up at the man. His tail moved from side to side.\n\nPenny ran in, out of breath. \"I am so sorry,\" she said. \"He got away from me.\"\n\n\"No harm done,\" said the man. He bent down and picked up the red rope. He gave it to Penny. \"My name is Uncle Oak. I have lived on this street for forty years. I know every dog here. But I do not know this one.\"\n\n\"He is Dot,\" said Kit. \"And this is Penny. She just moved in.\"\n\nUncle Oak smiled. He took one yellow flower from the bucket and gave it to Penny.\n\n\"Welcome to the street,\" he said.",
+   "word_count": 247,
    "coverage": 97.9,
    "coverage_strict": 97.9,
    "unknown_words": {
     "dot": "V6"
    },
-   "pass": true
+   "pass": true,
+   "o5_fix": true
   },
   {
    "series": "v3-across-the-road",
@@ -62,8 +64,8 @@
    "rung": 3,
    "measured_at_v": 3,
    "review_applied": true,
-   "body": "Kit climbed up on a box and looked over the fence. Dot was in the next yard. He was standing in a garden full of tall green plants, and he looked very happy.\n\n\"How did he get there?\" Kit asked.\n\nPenny walked slowly along the fence. At the very back, behind a bush, she stopped.\n\n\"Here,\" she said. \"A second hole.\"\n\nThis one was older. Grass grew around the edges. Dot had not made it. Something else had.\n\nThe back door of the next house opened. An old woman came out with a basket. She wore a big straw hat and green boots.\n\n\"Well,\" she said. \"Who is this in my beans?\"\n\n\"That is my dog,\" said Penny. \"I am very sorry. He came under the fence.\"\n\nThe woman looked at Dot. Dot looked at her. Then he rolled on his back in the dirt.\n\nThe woman laughed. \"That hole has been there for years,\" she said. \"A fox used it. Then a rabbit. Now a dog. It is a busy little door.\"\n\n\"We can fill it,\" said Kit.\n\n\"You can,\" said the woman, \"or you can leave it. I am Mrs. Hill. I could use some help in this garden. My back is not what it was. And your dog seems to like it here.\"\n\nPenny looked at Kit. Kit looked at Penny.\n\n\"What do you need help with?\" Penny asked.\n\nMrs. Hill held up her basket. \"Beans,\" she said. \"Lots and lots of beans.\"",
-   "word_count": 246,
+   "body": "Kit climbed up on a box and looked over the fence. Dot was in the next yard. He was standing in a garden full of tall green plants, and he looked very happy.\n\n\"How did he get there?\" Kit asked.\n\nPenny walked slowly along the fence. At the very back, behind a bush, she stopped.\n\n\"Here,\" she said. \"A second hole.\"\n\nThis one was older. Grass grew around the edges. Dot had not made it. Something else had.\n\nThe back door of the next house opened. An old woman came out with a basket. She wore a big sun hat and green boots.\n\n\"Well,\" she said. \"Who is this in my beans?\"\n\n\"That is my dog,\" said Penny. \"I am very sorry. He came under the fence.\"\n\nThe woman looked at Dot. The dog looked at her. Then he rolled on his back in the dirt.\n\nThe woman laughed. \"That hole has been there for years,\" she said. \"A fox used it. Then a rabbit. Now a dog. It is a busy little door.\"\n\n\"We can fill it,\" said Kit.\n\n\"You can,\" said the woman, \"or you can leave it. I am Mrs. Hill. I could use some help in this garden. My back is not what it was. And your dog seems to like it here.\"\n\nPenny looked at Kit. Kit looked at Penny.\n\n\"What do you need help with?\" Penny asked.\n\nMrs. Hill held up her basket. \"Beans,\" she said. \"Lots and lots of beans.\"",
+   "word_count": 247,
    "coverage": 97.5,
    "coverage_strict": 97.5,
    "unknown_words": {
@@ -71,7 +73,8 @@
     "edges": "V4",
     "straw": "V5"
    },
-   "pass": true
+   "pass": true,
+   "o5_fix": true
   },
   {
    "series": "v3-across-the-road",
@@ -96,8 +99,8 @@
    "rung": 3,
    "measured_at_v": 3,
    "review_applied": true,
-   "body": "On Wednesday it rained all day. It rained in the morning when Kit walked to school. It rained at lunch. It was still raining when school was over.\n\nKit and Penny stood at the window in Kit's room. The street was gray and wet. Water ran along the sides of the road.\n\n\"We can't go to the garden,\" said Penny.\n\n\"No,\" said Kit. \"And Dot can't go out.\"\n\nDot was lying on Kit's bed. He did not look sad. He was asleep, with his head on her pillow.\n\n\"What do you want to do?\" Kit asked.\n\nPenny thought. \"Can we make something?\"\n\nKit found a large box in the closet. It had held her winter boots. She also found paper, tape, and some colored pens.\n\n\"Let's make a house,\" she said. \"A house for Dot.\"\n\nThey cut a door in the side of the box. They cut two round windows. Penny drew flowers on the walls, red and yellow like the flowers in Uncle Oak's shop. Kit drew a bean plant climbing up the corner.\n\nOn top, they wrote DOT in big letters.\n\nWhen they were done, they put an old towel inside. They put the box on the floor next to the bed.\n\nDot woke up. He looked at the box. He walked around it two times. Then he went inside, turned in a circle, and lay down.\n\nOnly his nose stuck out of the door.\n\nOutside, the rain kept falling.",
-   "word_count": 242,
+   "body": "On Wednesday it rained all day. It rained in the morning when Kit walked to school. It rained at lunch. It was still raining when school was over.\n\nKit and Penny stood at the window in Kit's room. The street was gray and wet. Water ran along the sides of the road.\n\n\"We can't go to the garden,\" said Penny.\n\n\"No,\" said Kit. \"And Dot can't go out.\"\n\nDot was on Kit's bed. He did not look sad. He was asleep, with his head on her pillow.\n\n\"What do you want to do?\" Kit asked.\n\nPenny thought. \"Can we make something?\"\n\nKit found a large box under her bed. It had held her winter boots. She also found paper, tape, and some colored pens.\n\n\"Let's make a house,\" she said. \"A house for Dot.\"\n\nThey cut a door in the side of the box. They cut two round windows. Penny drew flowers on the walls, red and yellow like the flowers in Uncle Oak's shop. Kit drew a bean plant climbing up the corner.\n\nOn top, they wrote DOT in big letters.\n\nWhen they were done, they put an old towel inside. They put the box on the floor next to the bed.\n\nDot woke up. He looked at the box. He walked around it two times. Then he went inside, turned in a circle, and lay down.\n\nOnly his nose stuck out of the door.\n\nOutside, the rain kept falling.",
+   "word_count": 241,
    "coverage": 97.1,
    "coverage_strict": 96.7,
    "unknown_words": {
@@ -106,7 +109,8 @@
     "closet": "V5",
     "lay": "V4"
    },
-   "pass": true
+   "pass": true,
+   "o5_fix": true
   },
   {
    "series": "v3-across-the-road",
@@ -222,8 +226,8 @@
    "rung": 3,
    "measured_at_v": 3,
    "review_applied": true,
-   "body": "On Saturday, the whole family went into the garage. It was full of things. There were old bikes, boxes of toys, paint cans, and a broken chair.\n\n\"There should be some wood back here,\" said Dad.\n\nBill and Bee moved boxes. Mom found a lamp she had lost two years ago. Bee found a ball she did not remember.\n\nAt the very back, against the wall, there was a stack of long boards. They were dusty but strong.\n\n\"Perfect,\" said Dad.\n\nThey carried the boards out one by one. They were heavy. Bill and Dad carried the long ones. Bee and Mom carried the short ones. They put them in the old red wagon and pulled the wagon along the path into the wood.\n\nThe wagon hit a root and almost fell over. Bee caught one end of the board just in time.\n\nAt the old tree, Dad tied a rope to the first board. He climbed up and pulled it to the top. Then he did the next one, and the next.\n\nBill climbed up too. Dad showed him how to hold the hammer near the end, not near the head. Bill hit his thumb once and wanted to cry, but he did not. He hit the nail again, and this time it went in straight.\n\nBee was not allowed up yet. She sat on a rock and gave orders.\n\n\"Put that one there,\" she said. \"No, there. Now it looks like a real floor.\"\n\nBy the end of the day, the floor was finished. It was new and yellow and smelled like new wood.",
-   "word_count": 266,
+   "body": "On Saturday, the whole family went into the garage. It was full of things. There were old bikes, boxes of toys, paint cans, and a broken chair.\n\n\"There should be some wood back here,\" said Dad.\n\nBill and Bee moved boxes. Mom found a lamp she had lost two years ago. Bee found a ball she did not remember.\n\nAt the very back, against the wall, there was a pile of long boards. They were old but strong.\n\n\"Perfect,\" said Dad.\n\nThey carried the boards out one by one. They were heavy. Bill and Dad carried the long ones. Bee and Mom carried the short ones. They carried them along the path into the wood.\n\nBill's foot hit a root and he almost fell over. Bee caught one end of the board just in time.\n\nAt the old tree, Dad tied a rope to the first board. He climbed up and pulled it to the top. Then he did the next one, and the next.\n\nBill climbed up too. Dad showed him how to hold the hammer near the end, not near the head. Bill hit his thumb once and wanted to cry, but he did not. He hit the nail again, and this time it went in straight.\n\nBee was not allowed up yet. She sat on a rock and gave orders.\n\n\"Put that one there,\" she said. \"No, there. Now it looks like a real floor.\"\n\nBy the end of the day, the floor was finished. It was flat and strong, and it smelled like old wood and sun.",
+   "word_count": 261,
    "coverage": 97,
    "coverage_strict": 97,
    "unknown_words": {
@@ -234,7 +238,8 @@
     "thumb": "V5",
     "nail": "V5"
    },
-   "pass": true
+   "pass": true,
+   "o5_fix": true
   },
   {
    "series": "v3-cats-in-the-wood",
@@ -486,7 +491,7 @@
    "rung": 3,
    "measured_at_v": 3,
    "review_applied": true,
-   "body": "\"We need to fix the fence by the stream,\" said Grandma. \"Before the cows find the hole.\"\n\nShe put tools in the back of an old truck. There was a hammer, a box of nails, and two long pieces of wood. Joy sat in the front seat. Cookie jumped in the back with the tools. Nobody had asked her.\n\nGrandma drove slowly along a narrow dirt road. The truck went up and down. Joy held on to the door.\n\nAt the stream, the fence was down on the ground. A big branch had fallen on it in the storm.\n\n\"First we move the branch,\" said Grandma.\n\nThe branch was very heavy. Joy pulled one end. Grandma pulled the other. They pulled and pulled. Slowly, it moved.\n\nThen they lifted the fence. Grandma put in a new piece of wood where the old one was broken. She showed Joy how to hold it straight while she hit the nails.\n\n\"Now you,\" she said, and gave Joy the hammer.\n\nThe hammer was heavy. Joy hit the nail. It went in a little and bent.\n\n\"Again,\" said Grandma. She pulled the bent nail out and gave Joy a new one.\n\nJoy hit it again. This time it went in straight, all the way.\n\nWhen they were done, the fence stood tall. Joy pushed it with both hands. It did not move.\n\nGrandma looked at the fence. Then she looked at Joy.\n\n\"Your mother never learned to use a hammer,\" she said. \"She always hit her fingers.\"\n\nJoy held the hammer a little tighter.",
+   "body": "\"We need to fix the fence by the river,\" said Grandma. \"Before the cows find the hole.\"\n\nShe put tools in the back of an old truck. There was a hammer, a box of nails, and two long pieces of wood. Joy sat in the front seat. Cookie jumped in the back with the tools. Nobody had asked her.\n\nGrandma drove slowly along a narrow dirt road. The truck went up and down. Joy held on to the door.\n\nAt the river, the fence was down on the ground. A big branch had fallen on it in the storm.\n\n\"First we move the branch,\" said Grandma.\n\nThe branch was very heavy. Joy pulled one end. Grandma pulled the other. They pulled and pulled. Slowly, it moved.\n\nThen they lifted the fence. Grandma put in a new piece of wood where the old one was broken. She showed Joy how to hold it straight while she hit the nails.\n\n\"Now you,\" she said, and gave Joy the hammer.\n\nThe hammer was heavy. Joy hit the nail. It went in a little and bent.\n\n\"Again,\" said Grandma. She pulled the bent nail out and gave Joy a new one.\n\nJoy hit it again. This time it went in straight, all the way.\n\nWhen they were done, the fence stood tall. Joy pushed it with both hands. It did not move.\n\nGrandma looked at the fence. Then she looked at Joy.\n\n\"Your mother never learned to use a hammer,\" she said. \"She always hit her fingers.\"\n\nJoy held the hammer a little tighter.",
    "word_count": 260,
    "coverage": 95.3,
    "coverage_strict": 95.3,
@@ -497,7 +502,8 @@
     "narrow": "V4",
     "nail": "V5"
    },
-   "pass": true
+   "pass": true,
+   "o5_fix": true
   },
   {
    "series": "v3-cookie-the-goat",

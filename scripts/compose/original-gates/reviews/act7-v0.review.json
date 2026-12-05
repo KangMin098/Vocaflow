@@ -1,7 +1,7 @@
 {
   "reviewer": "act7-v0-reviewer",
   "model": "claude-opus-5-5",
-  "reviewed_at": "2026-12-05T11:52:48.833Z",
+  "reviewed_at": "2026-12-05T12:59:13.663Z",
   "chunk": "act7-v0",
   "reviews": [
     {
@@ -174,17 +174,17 @@
     },
     {
       "article_id": "7f382d0d-ceef-4d64-bbd8-7bdd4e208949",
-      "content_hash": "7af137c373ac79f3ed9629e7e823c3de2a2a65bef7c09784ba59c3a8d2a7ac9f",
+      "content_hash": "c1048cf2e85673c7d3c1e23b6aafcd48e84a3a47f80c4ff95cb78555feefe9fc",
       "gate": "O2",
-      "verdict": "PASS",
-      "reason": "ok (pigs, chickens, cows, ducks eat corn)"
+      "verdict": "NA",
+      "reason": "story, no verifiable fact claims"
     },
     {
       "article_id": "7f382d0d-ceef-4d64-bbd8-7bdd4e208949",
-      "content_hash": "7af137c373ac79f3ed9629e7e823c3de2a2a65bef7c09784ba59c3a8d2a7ac9f",
+      "content_hash": "c1048cf2e85673c7d3c1e23b6aafcd48e84a3a47f80c4ff95cb78555feefe9fc",
       "gate": "O6",
       "verdict": "PASS",
-      "reason": "문법·자연스러움 문제 없음 · 수정 제안 1건"
+      "reason": "(경고) — WARN: 'He moves some corn to her with his head' — a pig would use its nose. · 수정 제안 1건"
     },
     {
       "article_id": "5543194e-dda1-4009-b24a-0faa6aecccb7",
@@ -230,17 +230,17 @@
     },
     {
       "article_id": "bf7fa2dc-8e0a-4a13-adeb-c8ea76505b5e",
-      "content_hash": "6f13bd5054d2b09a7c9f36dc08eb99e503dfc69dc929b97d346c73d644efdb3c",
+      "content_hash": "375e5005566b5b6563369ae2776b625a1b93967881567f0a910198758bc2ed05",
       "gate": "O2",
-      "verdict": "PASS",
-      "reason": "ok"
+      "verdict": "NA",
+      "reason": "story, no verifiable fact claims"
     },
     {
       "article_id": "bf7fa2dc-8e0a-4a13-adeb-c8ea76505b5e",
-      "content_hash": "6f13bd5054d2b09a7c9f36dc08eb99e503dfc69dc929b97d346c73d644efdb3c",
+      "content_hash": "375e5005566b5b6563369ae2776b625a1b93967881567f0a910198758bc2ed05",
       "gate": "O6",
       "verdict": "PASS",
-      "reason": "문법·자연스러움 문제 없음 · 수정 제안 1건"
+      "reason": "문법·자연스러움 문제 없음"
     },
     {
       "article_id": "367abb5d-73c9-4cda-96fa-46b6c36b2239",
@@ -258,17 +258,17 @@
     },
     {
       "article_id": "d8a3dad8-e015-401e-92e8-d45c8a627f56",
-      "content_hash": "cdd7710d9012de3d777a471677edd0a5af64f3e3220331a1a02e4bf44216a72a",
+      "content_hash": "7265c54a94eebce33a5deacc699ab66743ac018d120bbcf5b90bc580662fc8d4",
       "gate": "O2",
-      "verdict": "PASS",
-      "reason": "ok"
+      "verdict": "NA",
+      "reason": "story, no verifiable fact claims"
     },
     {
       "article_id": "d8a3dad8-e015-401e-92e8-d45c8a627f56",
-      "content_hash": "cdd7710d9012de3d777a471677edd0a5af64f3e3220331a1a02e4bf44216a72a",
+      "content_hash": "7265c54a94eebce33a5deacc699ab66743ac018d120bbcf5b90bc580662fc8d4",
       "gate": "O6",
       "verdict": "PASS",
-      "reason": "문법·자연스러움 문제 없음"
+      "reason": "re-checked after fix: 'She goes to the water and swims.'"
     },
     {
       "article_id": "127b6987-670e-4942-b411-a5dfa5860ce3",

@@ -1,7 +1,7 @@
 {
   "reviewer": "act7-v2-reviewer",
   "model": "claude-opus-5-5",
-  "reviewed_at": "2026-12-05T12:19:01.068Z",
+  "reviewed_at": "2026-12-05T12:59:17.460Z",
   "chunk": "act7-v2",
   "reviews": [
     {
@@ -160,14 +160,14 @@
     },
     {
       "article_id": "f1afde01-832e-4e15-98a0-715627a73428",
-      "content_hash": "3d5b5018f111c0f2487fecf4a48b6565918b1078ea1a2339fb4de118e3cf372f",
+      "content_hash": "1a56a05b25020915a3d68202d739f8da86034db4ea18379b35ab45951d8051a8",
       "gate": "O2",
       "verdict": "NA",
       "reason": "story, no verifiable fact claims"
     },
     {
       "article_id": "f1afde01-832e-4e15-98a0-715627a73428",
-      "content_hash": "3d5b5018f111c0f2487fecf4a48b6565918b1078ea1a2339fb4de118e3cf372f",
+      "content_hash": "1a56a05b25020915a3d68202d739f8da86034db4ea18379b35ab45951d8051a8",
       "gate": "O6",
       "verdict": "PASS",
       "reason": "문법·자연스러움 문제 없음"
@@ -244,14 +244,14 @@
     },
     {
       "article_id": "64b108cf-5cf2-4caf-b251-10d0fc82b61d",
-      "content_hash": "a5a8370c6480157bb8bbbbba25a5d8a86d39afe2750b7ed8863b04e14093ef48",
+      "content_hash": "dcbd09796542675dc502e7cc6e2120b5eb2ae34fc705e66a6a7a338ca5a9baf4",
       "gate": "O2",
       "verdict": "NA",
       "reason": "story, no verifiable fact claims"
     },
     {
       "article_id": "64b108cf-5cf2-4caf-b251-10d0fc82b61d",
-      "content_hash": "a5a8370c6480157bb8bbbbba25a5d8a86d39afe2750b7ed8863b04e14093ef48",
+      "content_hash": "dcbd09796542675dc502e7cc6e2120b5eb2ae34fc705e66a6a7a338ca5a9baf4",
       "gate": "O6",
       "verdict": "PASS",
       "reason": "문법·자연스러움 문제 없음"
@@ -356,45 +356,45 @@
     },
     {
       "article_id": "8027e0b7-459f-496b-ac42-6c4ff88ddf44",
-      "content_hash": "cdfeb1115243b49498a4e0f5c475736879ec7dae17a5764ed5f9f4c57ce08100",
+      "content_hash": "513a5ad25c07b5f98b97dc3fae2ce5adabb66bf18bc6a72fe94445dae0b7bac1",
       "gate": "O2",
       "verdict": "NA",
       "reason": "story, no verifiable fact claims"
     },
     {
       "article_id": "8027e0b7-459f-496b-ac42-6c4ff88ddf44",
-      "content_hash": "cdfeb1115243b49498a4e0f5c475736879ec7dae17a5764ed5f9f4c57ce08100",
+      "content_hash": "513a5ad25c07b5f98b97dc3fae2ce5adabb66bf18bc6a72fe94445dae0b7bac1",
       "gate": "O6",
       "verdict": "PASS",
-      "reason": "(수정 반영) 검수 지적을 집필자가 고친 본문 · 문법·자연스러움 문제 없음 · (경고) FAIL — ep5/ep7-8 have Snow sitting on her four eggs for three weeks (a brooding hen stops laying), yet ep6 market has several of \"my chicken, Snow\"'s white eggs to sell; and the four eggs are Snow's only white eggs · 수정 제안 1건"
+      "reason": "(경고) — WARN: 'She made them' — chickens lay eggs; 'made' reads unnatural. · 수정 제안 1건"
     },
     {
       "article_id": "2f1399a8-52ba-49f5-aaae-e17109cd9ef1",
-      "content_hash": "059115533f95021f6dc3212d28a5c4ba5e94144896e2869cff15e8354e0037ec",
+      "content_hash": "adf56cc3458a4144bebe67cd1e3f2dbccd8774b1c664da600b2bb9caf8cd5ee8",
       "gate": "O2",
       "verdict": "NA",
       "reason": "story, no verifiable fact claims"
     },
     {
       "article_id": "2f1399a8-52ba-49f5-aaae-e17109cd9ef1",
-      "content_hash": "059115533f95021f6dc3212d28a5c4ba5e94144896e2869cff15e8354e0037ec",
+      "content_hash": "adf56cc3458a4144bebe67cd1e3f2dbccd8774b1c664da600b2bb9caf8cd5ee8",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "(경고) — WARN: 'covered in dirt' — after rain, 'mud' is more natural. · 수정 제안 1건"
+    },
+    {
+      "article_id": "d665f318-3caa-454f-bba0-0cace65de4e3",
+      "content_hash": "23708ce3f5e2df9ef44408a5b76d64af799b01ed02278d033a6e736e3a66f489",
+      "gate": "O2",
+      "verdict": "NA",
+      "reason": "story, no verifiable fact claims"
+    },
+    {
+      "article_id": "d665f318-3caa-454f-bba0-0cace65de4e3",
+      "content_hash": "23708ce3f5e2df9ef44408a5b76d64af799b01ed02278d033a6e736e3a66f489",
       "gate": "O6",
       "verdict": "PASS",
       "reason": "문법·자연스러움 문제 없음"
-    },
-    {
-      "article_id": "d665f318-3caa-454f-bba0-0cace65de4e3",
-      "content_hash": "5c01bdad3f7cfb76169d381084f878d28d0480038f17b3f941ed101c5aa35816",
-      "gate": "O2",
-      "verdict": "NA",
-      "reason": "story, no verifiable fact claims"
-    },
-    {
-      "article_id": "d665f318-3caa-454f-bba0-0cace65de4e3",
-      "content_hash": "5c01bdad3f7cfb76169d381084f878d28d0480038f17b3f941ed101c5aa35816",
-      "gate": "O6",
-      "verdict": "PASS",
-      "reason": "문법·자연스러움 문제 없음 · (경고) PASS (WARN: closing line \"Mothers always do\" is a light general statement, not a lesson)"
     },
     {
       "article_id": "d59055f1-6465-4a75-badf-0b77408c13f3",
@@ -420,6 +420,20 @@
     {
       "article_id": "545a8bcc-dc19-4f5d-89ee-33ee85e74cc1",
       "content_hash": "6d86c8b986c0ea01519f247da3c86cabb9422350748ab2c0110cf91897b227de",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법·자연스러움 문제 없음"
+    },
+    {
+      "article_id": "a55dab5d-3614-427d-a7df-e86467782059",
+      "content_hash": "5b586af68f2c8f09b19f50149397fb79c43d2ee0b997221bfbb52792bda276cd",
+      "gate": "O2",
+      "verdict": "NA",
+      "reason": "story, no verifiable fact claims"
+    },
+    {
+      "article_id": "a55dab5d-3614-427d-a7df-e86467782059",
+      "content_hash": "5b586af68f2c8f09b19f50149397fb79c43d2ee0b997221bfbb52792bda276cd",
       "gate": "O6",
       "verdict": "PASS",
       "reason": "문법·자연스러움 문제 없음"

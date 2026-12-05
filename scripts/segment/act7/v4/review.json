@@ -137,13 +137,18 @@
    "series": "v4-bread-corner",
    "episode": 8,
    "title": "The Big Order",
-   "O2": "ok",
-   "O6": "ok",
-   "age_band": "all",
-   "continuity": "ok",
-   "style": "ok",
+   "O2": "NA — story, no verifiable fact claims",
+   "O6": "PASS — WARN: a child staying up until two in the morning is a mild age-band note; fine for a story.",
+   "age_band": "kids",
+   "continuity": "PASS",
    "verdict": "PASS",
-   "fixes": []
+   "fixes": [],
+   "rereviewer": "act7-o5-rereviewer",
+   "rereviewed": "2026-12-05",
+   "rereview_prev": {
+    "O6": "ok",
+    "verdict": "PASS"
+   }
   },
   {
    "series": "v4-bread-corner",
@@ -187,13 +192,18 @@
    "series": "v4-sheep-hill",
    "episode": 2,
    "title": "Eggs in Strange Places",
-   "O2": "ok: free-range hens hide eggs; blue-shelled eggs exist",
-   "O6": "ok",
+   "O2": "NA — story, no verifiable fact claims",
+   "O6": "PASS",
    "age_band": "kids",
-   "continuity": "ok: 2+1+1+1+4+2 = 11, matching eleven chickens",
-   "style": "ok",
+   "continuity": "PASS",
    "verdict": "PASS",
-   "fixes": []
+   "fixes": [],
+   "rereviewer": "act7-o5-rereviewer",
+   "rereviewed": "2026-12-05",
+   "rereview_prev": {
+    "O6": "ok",
+    "verdict": "PASS"
+   }
   },
   {
    "series": "v4-sheep-hill",
@@ -211,13 +221,18 @@
    "series": "v4-sheep-hill",
    "episode": 4,
    "title": "The Night of the Storm",
-   "O2": "ok",
-   "O6": "ok",
-   "age_band": "kids: fixed. Aunt April says 'Stay inside' and 'You do not climb'; Mark holds the light and ladder while she climbs",
-   "continuity": "ok: ladder left by the wall from ep1",
-   "style": "ok",
+   "O2": "NA — story, no verifiable fact claims",
+   "O6": "PASS — WARN: an adult climbing a ladder onto a roof during lightning; acceptable in story (child is told not to climb) but worth noting.",
+   "age_band": "kids",
+   "continuity": "PASS",
    "verdict": "PASS",
-   "fixes": []
+   "fixes": [],
+   "rereviewer": "act7-o5-rereviewer",
+   "rereviewed": "2026-12-05",
+   "rereview_prev": {
+    "O6": "ok",
+    "verdict": "PASS"
+   }
   },
   {
    "series": "v4-sheep-hill",
@@ -283,15 +298,18 @@
    "series": "v4-sheep-hill",
    "episode": 10,
    "title": "Two Weeks Later",
-   "O2": "ok",
-   "O6": "ok",
-   "age_band": "kids: fixed. Mark wakes Aunt April and they carry the ladder together. Minor: she goes in for the cups while Mark sits on the roof alone for a few minutes",
-   "continuity": "ok",
-   "style": "minor: short coda at ten o'clock after the dawn scene",
+   "O2": "NA — story, no verifiable fact claims",
+   "O6": "PASS — re-checked after fix: she puts on coat and boots; two small bottles of hot chocolate carried in coat pockets; sequence consistent.",
+   "age_band": "kids",
+   "continuity": "PASS",
    "verdict": "PASS",
-   "fixes": [
-    "Optional: have Aunt April call the cups from the ladder or Mark wait until she is back, so he is never alone on the roof."
-   ]
+   "fixes": [],
+   "rereviewer": "act7-o5-rereviewer",
+   "rereviewed": "2026-12-05",
+   "rereview_prev": {
+    "O6": "ok",
+    "verdict": "PASS"
+   }
   },
   {
    "series": "v4-rowboat",
@@ -411,16 +429,44 @@
    "series": "v4-rowboat",
    "episode": 10,
    "title": "First Snow on Green Lane",
-   "O2": "ok",
-   "O6": "ok",
+   "O2": "NA — story, no verifiable fact claims",
+   "O6": "PASS — re-checked after fix: five cups for five people.",
    "age_band": "kids",
-   "continuity": "minor: Grandmother says 'So this is where you go every day', but she already came to the boat in ep2 and ep8",
-   "style": "ok",
+   "continuity": "PASS",
    "verdict": "PASS",
-   "fixes": [
-    "Change to e.g. 'So. I have never sat in it.' or 'So. It still floats on grass.'",
-    "See bread-corner ep10: both V4 finales use a blue sign with white letters and 'Not bad'."
-   ]
+   "fixes": [],
+   "rereviewer": "act7-o5-rereviewer",
+   "rereviewed": "2026-12-05",
+   "rereview_prev": {
+    "O6": "ok",
+    "verdict": "PASS"
+   }
+  },
+  {
+   "series": "v4-bread-corner",
+   "episode": 11,
+   "title": "The Rainy Monday",
+   "O2": "NA — story, no verifiable fact claims",
+   "O6": "PASS — re-checked after fix: 'had ever had'.",
+   "age_band": "kids",
+   "continuity": "PASS",
+   "verdict": "PASS",
+   "fixes": [],
+   "rereviewer": "act7-o5-rereviewer",
+   "rereviewed": "2026-12-05"
+  },
+  {
+   "series": "v4-bread-corner",
+   "episode": 12,
+   "title": "Toast Goes to School",
+   "O2": "NA — story, no verifiable fact claims",
+   "O6": "PASS",
+   "age_band": "kids",
+   "continuity": "PASS",
+   "verdict": "PASS",
+   "fixes": [],
+   "rereviewer": "act7-o5-rereviewer",
+   "rereviewed": "2026-12-05"
   }
  ]
 }

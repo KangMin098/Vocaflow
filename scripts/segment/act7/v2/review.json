@@ -138,16 +138,21 @@
   "fixes": []
  },
  {
-  "series": "v2-tomo-kai",
+  "series": "v2-tree-house",
   "episode": 2,
   "title": "Wood and Nails",
   "O2": "NA — story, no verifiable fact claims",
   "O6": "PASS",
   "age_band": "kids",
   "continuity": "PASS",
-  "style": "PASS — single scene/situation, no moral or explanatory lines",
   "verdict": "PASS",
-  "fixes": []
+  "fixes": [],
+  "rereviewer": "act7-o5-rereviewer",
+  "rereviewed": "2026-12-05",
+  "rereview_prev": {
+   "O6": "PASS",
+   "verdict": "PASS"
+  }
  },
  {
   "series": "v2-tomo-kai",
@@ -210,16 +215,21 @@
   "fixes": []
  },
  {
-  "series": "v2-tomo-kai",
+  "series": "v2-tree-house",
   "episode": 8,
   "title": "Three Builders",
   "O2": "NA — story, no verifiable fact claims",
   "O6": "PASS",
   "age_band": "kids",
   "continuity": "PASS",
-  "style": "PASS — single scene/situation, no moral or explanatory lines",
   "verdict": "PASS",
-  "fixes": []
+  "fixes": [],
+  "rereviewer": "act7-o5-rereviewer",
+  "rereviewed": "2026-12-05",
+  "rereview_prev": {
+   "O6": "PASS",
+   "verdict": "PASS"
+  }
  },
  {
   "series": "v2-tomo-kai",
@@ -308,42 +318,59 @@
   "fixes": []
  },
  {
-  "series": "v2-hana-farm",
+  "series": "v2-farm-summer",
   "episode": 6,
   "title": "Market Day",
   "O2": "NA — story, no verifiable fact claims",
-  "O6": "PASS",
+  "O6": "PASS — WARN: 'She made them' — chickens lay eggs; 'made' reads unnatural.",
   "age_band": "kids",
-  "continuity": "FAIL — ep5/ep7-8 have Snow sitting on her four eggs for three weeks (a brooding hen stops laying), yet ep6 market has several of \"my chicken, Snow\"'s white eggs to sell; and the four eggs are Snow's only white eggs",
-  "style": "PASS — single scene/situation, no moral or explanatory lines",
-  "verdict": "FAIL",
+  "continuity": "PASS",
+  "verdict": "PASS",
   "fixes": [
-   "Replace \"\\\"The white ones are from my chicken, Snow,\\\" said May. \\\"She is small, so her eggs are small.\\\"\" with \"\\\"The white ones are from my chicken, Snow,\\\" said May. \\\"She made them before she sat on her eggs. She is small, so her eggs are small.\\\"\" OR make the market eggs all brown and have May give the boy a brown egg (adjust \"Can I have a white one?\" and \"one small white egg\")."
-  ]
+   "She laid them before she sat on her eggs."
+  ],
+  "rereviewer": "act7-o5-rereviewer",
+  "rereviewed": "2026-12-05",
+  "rereview_prev": {
+   "O6": "PASS",
+   "verdict": "FAIL"
+  }
  },
  {
-  "series": "v2-hana-farm",
+  "series": "v2-farm-summer",
   "episode": 7,
   "title": "The Big Rain",
   "O2": "NA — story, no verifiable fact claims",
-  "O6": "PASS",
+  "O6": "PASS — WARN: 'covered in dirt' — after rain, 'mud' is more natural.",
   "age_band": "kids",
   "continuity": "PASS",
-  "style": "PASS — single scene/situation, no moral or explanatory lines",
   "verdict": "PASS",
-  "fixes": []
+  "fixes": [
+   "Aunt Rose and May were wet and covered in mud."
+  ],
+  "rereviewer": "act7-o5-rereviewer",
+  "rereviewed": "2026-12-05",
+  "rereview_prev": {
+   "O6": "PASS",
+   "verdict": "PASS"
+  }
  },
  {
-  "series": "v2-hana-farm",
+  "series": "v2-farm-summer",
   "episode": 8,
   "title": "Four Baby Chickens",
   "O2": "NA — story, no verifiable fact claims",
   "O6": "PASS",
   "age_band": "kids",
   "continuity": "PASS",
-  "style": "PASS (WARN: closing line \"Mothers always do\" is a light general statement, not a lesson)",
   "verdict": "PASS",
-  "fixes": []
+  "fixes": [],
+  "rereviewer": "act7-o5-rereviewer",
+  "rereviewed": "2026-12-05",
+  "rereview_prev": {
+   "O6": "PASS",
+   "verdict": "PASS"
+  }
  },
  {
   "series": "v2-hana-farm",
@@ -368,5 +395,18 @@
   "style": "PASS — single scene/situation, no moral or explanatory lines",
   "verdict": "PASS",
   "fixes": []
+ },
+ {
+  "series": "v2-lily-button",
+  "episode": 11,
+  "title": "Wing Goes Out",
+  "O2": "NA — story, no verifiable fact claims",
+  "O6": "PASS",
+  "age_band": "kids",
+  "continuity": "PASS",
+  "verdict": "PASS",
+  "fixes": [],
+  "rereviewer": "act7-o5-rereviewer",
+  "rereviewed": "2026-12-05"
  }
 ]

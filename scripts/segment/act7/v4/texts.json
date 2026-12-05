@@ -155,8 +155,8 @@
    "rung": 4,
    "measured_at_v": 4,
    "review_applied": true,
-   "body": "On Wednesday Mrs. Green from the flower shop came in with a long list. Her daughter was getting married on Saturday, and the party was going to be in the park.\n\n\"Two hundred rolls,\" she said. \"Four big cakes. And something special for the children.\"\n\nGrandpa read the list twice. He scratched his head and left flour in his hair.\n\n\"That is a lot of baking,\" he said.\n\n\"Can you do it?\" asked Mrs. Green.\n\nGrandpa looked at Grace. Grace nodded so hard that her hair moved.\n\n\"We can do it,\" he said.\n\nOn Friday Grace did not go to bed at her usual time. She stayed in the kitchen in a big apron that went down to her shoes. Grandpa made the dough, and Grace shaped it into balls. They had to be the same size. She used the small kitchen scale for the first twenty, and after that she could feel the right size with her hands.\n\nToast lay by the door. Every hour Grandpa opened the oven, and a wave of hot air and sweet smell filled the room, and Toast lifted his nose.\n\nThe cakes were the hardest. They were big and round and they had to be perfectly flat on top. Grace held her breath every time Grandpa took one out.\n\nFor the children, Grace had her own idea. She made small cookies in the shape of dogs. Each one had a white ear made of sugar and three black dots on the nose. She made thirty of them before her eyes started to close.\n\nAt two in the morning, the last tray came out. Every table in the kitchen was covered with rolls. The cakes stood in a row on the counter like four white hats.\n\nGrandpa sat down on a flour sack. Grace sat down next to him. Neither of them said anything.\n\nToast got up, walked across the room, and lay down on both of their feet at once.",
-   "word_count": 327,
+   "body": "On Wednesday Mrs. Green from the flower shop came in with a long list. Her daughter was getting married on Saturday, and the party was going to be in the park.\n\n\"Two hundred rolls,\" she said. \"Four big cakes. And something special for the children.\"\n\nGrandpa read the list twice. He put a hand on his head and left flour in his hair.\n\n\"That is a lot of baking,\" he said.\n\n\"Can you do it?\" asked Mrs. Green.\n\nGrandpa looked at Grace. Grace nodded so hard that her hair moved.\n\n\"We can do it,\" he said.\n\nOn Friday Grace did not go to bed at her usual time. She stayed in the kitchen in a big apron that went down to her shoes. Grandpa made the dough, and Grace shaped it into balls. They had to be the same size. She used the small kitchen scale for the first twenty, and after that she could feel the right size with her hands.\n\nToast lay by the door. Every hour Grandpa opened the oven, and a wave of hot air and sweet smell filled the room, and Toast lifted his nose.\n\nThe cakes were the hardest. They were big and round and they had to be perfectly flat on top. Grace held her breath every time Grandpa took one out.\n\nFor the children, Grace had her own idea. She made small cookies in the shape of dogs. Each one had a white ear made of sugar and three black dots on the nose. She made thirty of them before her eyes started to close.\n\nAt two in the morning, the last tray came out. Every table in the kitchen was covered with rolls. The cakes stood in a row on the counter like four white hats.\n\nGrandpa sat down on a bag of flour. Grace sat down next to him. Neither of them said anything.\n\nToast got up, walked across the room, and lay down on both of their feet at once.",
+   "word_count": 331,
    "coverage": 97.7,
    "coverage_strict": 97.4,
    "unknown_words": {
@@ -169,7 +169,8 @@
     "counter": "V6",
     "sack": "V8"
    },
-   "pass": true
+   "pass": true,
+   "o5_fix": true
   },
   {
    "series": "v4-bread-corner",
@@ -236,8 +237,8 @@
    "rung": 4,
    "measured_at_v": 4,
    "review_applied": true,
-   "body": "On his second morning, Aunt April gave Mark a basket.\n\n\"The chickens lay their eggs wherever they like,\" she said. \"Find as many as you can. Breakfast depends on you.\"\n\nThe chicken house was a small wooden building behind the barn. Inside there were boxes with straw in them, where good chickens were supposed to lay their eggs. Mark looked in every box. He found two eggs.\n\n\"Two?\" said Aunt April at the kitchen window. \"There are eleven chickens. Keep looking.\"\n\nSo Mark kept looking. He found one egg in the garden, under a large green leaf. He found one in an old boot by the back door. He found one in the middle of the path, as if a chicken had just stopped walking and decided to leave it there.\n\nThe barn was dark and smelled of old hay. A brown chicken was sitting very still on top of a pile of hay in the corner. When Mark came near, she made an angry sound and stood up. Under her there were four eggs.\n\n\"Sorry,\" said Mark. \"Thank you.\"\n\nHe took the eggs. The chicken followed him out of the barn, talking the whole time.\n\nThat was nine. Mark looked under the bench, in the flower pots and behind the water tank. Bean followed him everywhere, eating anything she could reach, including the edge of his shirt.\n\nAt last he sat down on the fence to rest. Bean stood under him and pushed her head against his foot. Then she walked away to the old cart that stood near the gate, and stood next to it, looking back at him.\n\nMark climbed down and looked inside the cart. It was full of old straw. In the straw there were two more eggs, one brown and one almost blue.\n\n\"Eleven!\" he shouted, and ran to the house.\n\nAunt April looked into the basket and counted them with her finger.\n\n\"Very good,\" she said. \"How did you find the last two?\"\n\nMark looked out of the window. Bean was standing on the cart now, eating the top of a small tree.\n\n\"I had help,\" he said.",
-   "word_count": 355,
+   "body": "On his second morning, Aunt April gave Mark a basket.\n\n\"The chickens lay their eggs wherever they like,\" she said. \"Find as many as you can. Breakfast depends on you.\"\n\nThe chicken house was a small wooden building behind the barn. Inside there were boxes with straw in them, where good chickens were supposed to lay their eggs. Mark looked in every box. He found two eggs.\n\n\"Two?\" said Aunt April at the kitchen window. \"There are eleven chickens. Keep looking.\"\n\nSo Mark kept looking. He found one egg in the garden, under a large green leaf. He found one in an old boot by the back door. He found one in the middle of the path, as if a chicken had just stopped walking and decided to leave it there.\n\nThe barn was dark and smelled of old grass. A brown chicken was sitting very still on top of a pile of dry grass in the corner. When Mark came near, she made an angry sound and stood up. Under her there were four eggs.\n\n\"Sorry,\" said Mark. \"Thank you.\"\n\nHe took the eggs. The chicken followed him out of the barn, talking the whole time.\n\nThat was nine. Mark looked under the bench, in the flower pots and behind the water tank. Bean followed him everywhere, eating anything she could reach, including the edge of his shirt.\n\nAt last he sat down on the fence to rest. Bean stood under him and pushed her head against his foot. Then she walked away to the old cart that stood near the gate, and stood next to it, looking back at him.\n\nMark climbed down and looked inside the cart. It was full of old straw. In the straw there were two more eggs, one brown and one almost blue.\n\n\"Eleven!\" he shouted, and ran to the house.\n\nAunt April looked into the basket and counted them with her finger.\n\n\"Very good,\" she said. \"How did you find the last two?\"\n\nMark looked out of the window. Bean was standing on the cart now, eating the top of a small tree.\n\n\"I had help,\" he said.",
+   "word_count": 356,
    "coverage": 96.2,
    "coverage_strict": 96.2,
    "unknown_words": {
@@ -248,7 +249,8 @@
     "tank": "V5",
     "cart": "V7"
    },
-   "pass": true
+   "pass": true,
+   "o5_fix": true
   },
   {
    "series": "v4-sheep-hill",
@@ -274,7 +276,7 @@
    "rung": 4,
    "measured_at_v": 4,
    "review_applied": true,
-   "body": "The storm came in the evening. All day the air had been heavy and hot, and the sheep had stood close together under the big tree. Then the sky in the west went dark, almost purple, and the wind began to move the grass in long waves.\n\n\"Help me bring everyone in,\" said Aunt April.\n\nThey ran. Mark opened the barn doors wide, and Aunt April brought the sheep in from the field. The chickens were already in their house, but one brown chicken was standing in the middle of the yard, looking at the sky as if she did not understand it. Mark picked her up and carried her in under his arm.\n\nThe first big drops of rain hit the roof of the barn like stones. Then the rain came down all at once, so hard that Mark could not see the house from the barn door.\n\n\"Where is Bean?\" he said.\n\nAunt April looked around. The sheep were there. The chickens were there. There was no goat.\n\n\"She was on the fence this afternoon,\" said Aunt April.\n\nMark stood at the barn door with the big light and looked out into the rain. He shouted for Bean, but he could hardly hear his own voice.\n\n\"Stay inside,\" said Aunt April. \"Look from here.\"\n\nHe moved the light slowly. The fence. The old cart. The garden. The water tank.\n\nThen a long white light filled the sky, and for one second he could see everything. And there, on top of the house, next to the chimney, was Bean, very wet and very unhappy.\n\n\"The roof,\" Mark said. \"She is on the roof again.\"\n\nAunt April put on her coat and her hat. \"You hold the light,\" she said. \"And you hold the ladder. You do not climb.\"\n\nThey ran across the yard together. The ladder was still by the wall where they had left it. Mark held it with both hands and kept the light on the roof, while Aunt April climbed slowly up into the rain. When she got near, Bean came to her at once and pushed her whole head into Aunt April's chest. Together they came down, one step at a time.\n\nMark had a towel ready. They brought Bean into the kitchen, and she stood by the stove and shook herself all over the floor.\n\nNobody told her to go to the barn.",
+   "body": "The storm came in the evening. All day the air had been heavy and hot, and the sheep had stood close together under the big tree. Then the sky in the west went dark, almost purple, and the wind began to move the grass in long waves.\n\n\"Help me bring everyone in,\" said Aunt April.\n\nThey ran. Mark opened the barn doors wide, and Aunt April brought the sheep in from the field. The chickens were already in their house, but one brown chicken was standing in the middle of the yard, looking at the sky as if she did not understand it. Mark picked her up and carried her in under his arm.\n\nThe first big drops of rain hit the roof of the barn like stones. Then the rain came down all at once, so hard that Mark could not see the house from the barn door.\n\n\"Where is Bean?\" he said.\n\nAunt April looked around. The sheep were there. The chickens were there. There was no goat.\n\n\"She was on the fence this afternoon,\" said Aunt April.\n\nMark stood at the barn door with the big light and looked out into the rain. He shouted for Bean, but he could hardly hear his own voice.\n\n\"Stay inside,\" said Aunt April. \"Look from here.\"\n\nHe moved the light slowly. The fence. The old tree. The garden. The water tank.\n\nThen a long white light filled the sky, and for one second he could see everything. And there, on top of the house, at the very top, was Bean, very wet and very unhappy.\n\n\"The roof,\" Mark said. \"She is on the roof again.\"\n\nAunt April put on her coat and her hat. \"You hold the light,\" she said. \"And you hold the ladder. You do not climb.\"\n\nThey ran across the yard together. The ladder was still by the wall where they had left it. Mark held it with both hands and kept the light on the roof, while Aunt April climbed slowly up into the rain. When she got near, Bean came to her at once and pushed her whole head into Aunt April's chest. Together they came down, one step at a time.\n\nMark had a towel ready. They brought Bean into the kitchen, and she stood by the stove and shook herself all over the floor.\n\nNobody told her to go to the barn.",
    "word_count": 399,
    "coverage": 97.9,
    "coverage_strict": 97.7,
@@ -285,7 +287,8 @@
     "filled": "unresolved",
     "chimney": "V8"
    },
-   "pass": true
+   "pass": true,
+   "o5_fix": true
   },
   {
    "series": "v4-sheep-hill",
@@ -388,8 +391,8 @@
    "rung": 4,
    "measured_at_v": 4,
    "review_applied": true,
-   "body": "On his last morning, Mark woke up before the sun. The house was quiet. He put on his clothes and his boots and went outside.\n\nThe grass was wet and cold. The sheep were still asleep in a gray pile under the big tree. In the chicken house, the brown chicken opened one eye and closed it again.\n\nBean was not in the field.\n\nMark looked up. There she was, on the roof, next to the chimney, a white shape against the sky that was turning from black to pale blue.\n\nHe did not shout. He went back inside, very quietly, and knocked on Aunt April's door. She opened it with her hair everywhere. She looked out of the window, and then she looked at him, and then she put on her big boots. Together they carried the ladder from the barn. Aunt April held it, and Mark climbed up slowly in the gray light. Bean looked at him as if he had finally learned something.\n\nHe sat down beside her. Together they looked east, over the fields and the hills, toward the sea.\n\nThe sun came up slowly. First there was a line of gold at the edge of the world. Then the sea turned silver, and the fields turned green, and the windows of the town by the harbor began to shine one after another.\n\nBelow them, Aunt April took two cups out of the big pockets of her coat. She had filled them in the kitchen before they came out.\n\nShe climbed up the ladder very carefully, with a cup in each pocket, and sat on Mark's other side. She gave him one cup. It was hot chocolate. She kept the other one for herself.\n\nThe three of them sat on the roof and watched the sun.\n\nAt ten o'clock a car came up the narrow road with Mark's mother in it. Mark put his bag in the back. He hugged Aunt April for a long time. Then he went to the fence.\n\nBean put her nose in his hair and pulled.\n\n\"Next summer,\" said Mark.\n\nAs the car went down the hill, he turned around in his seat. Aunt April was standing at the gate, waving her hat. And on the roof, next to the chimney, a small white goat was watching him go, until the road turned and the farm was gone.",
-   "word_count": 397,
+   "body": "On his last morning, Mark woke up before the sun. The house was quiet. He put on his clothes and his boots and went outside.\n\nThe grass was wet and cold. The sheep were still asleep in a gray pile under the big tree. In the chicken house, the brown chicken opened one eye and closed it again.\n\nBean was not in the field.\n\nMark looked up. There she was, on the roof, next to the chimney, a white shape against the sky that was turning from black to pale blue.\n\nHe did not shout. He went back inside, very quietly, and knocked on Aunt April's door. She opened it with her hair everywhere. She looked out of the window, and then she looked at him, and then she put on her coat and her big boots. Together they put the ladder against the house. Mark went up first in the gray light, while Aunt April kept it still. Bean looked at him as if he had finally learned something.\n\nHe sat down beside her. Together they looked east, over the fields and the hills, toward the sea.\n\nThe sun came up slowly. First there was a line of gold at the edge of the world. Then the sea turned silver, and the fields turned green, and the windows of the town by the harbor began to shine one after another.\n\nBelow them, Aunt April had two small bottles in the big pockets of her coat. She had made hot chocolate in the kitchen before they came out.\n\nShe climbed up the ladder very carefully and sat on Mark's other side. She gave him one bottle. She kept the other one for herself.\n\nThe three of them sat on the roof and watched the sun.\n\nAt ten o'clock a car came up the narrow road with Mark's mother in it. Mark put his bag in the back. He hugged Aunt April for a long time. Then he went to the fence.\n\nBean put her nose in his hair and pulled.\n\n\"Next summer,\" said Mark.\n\nAs the car went down the hill, he turned around in his seat. Aunt April was standing at the gate, waving her hat. And on the roof, next to the chimney, a small white goat was watching him go, until the road turned and the farm was gone.",
+   "word_count": 392,
    "coverage": 98.9,
    "coverage_strict": 98.7,
    "unknown_words": {
@@ -398,7 +401,8 @@
     "harbor": "V6",
     "filled": "unresolved"
    },
-   "pass": true
+   "pass": true,
+   "o5_fix": true
   },
   {
    "series": "v4-rowboat",
@@ -557,8 +561,8 @@
    "rung": 4,
    "measured_at_v": 4,
    "review_applied": true,
-   "body": "The snow came in December, early on a Sunday morning. Sunny saw it from her bedroom window. The whole wood was white and silent, and the old tree stood by the river like a giant with snow on its arms.\n\nShe was dressed and outside in five minutes. Ray was already in her garden, also dressed, also running.\n\nThey ran together through the wood, leaving two lines of footprints in the snow.\n\nThe sail roof was heavy with snow, and it hung low over the boat like a white tent. Under it, the boat was dry and quiet. Honey was there, in a tight ball under the seat. She opened one eye.\n\nPancake's round door had a small hill of snow in front of it. Sunny moved it away with her hands. Inside, in the dry grass, Pancake was warm and asleep.\n\nFrank came running through the snow in his red hat and a coat that was much too big for him. Behind him came Ray's grandmother, walking slowly with her stick, and behind her, Ray's father, carrying something under his arm.\n\nIt was a big basket. Inside there was a bottle of hot chocolate, four cups, and a bag of carrots.\n\nRay's grandmother stood on the bank and looked at the boat in the snow.\n\n\"I have not seen it in winter,\" she said. \"It looks like a little house.\"\n\n\"Do you want to come in?\" asked Sunny.\n\nGrandmother looked at the boat. She looked at the snow. Then she gave her stick to Frank, put one foot in the middle, held the side, kept low, and sat down on the seat between the two girls.\n\nFrank climbed in after her, with the stick. There was not quite room for everybody, but nobody minded. Ray's father passed the cups in under the sail, one by one, and then sat on the roots of the tree with his own.\n\nFrank took a carrot from the bag and held it out at the round door. For a long time nothing happened. Then a brown nose came out, then one ear that stood up and one that fell over. Pancake took the carrot and went back in.\n\nThey sat close together under the white roof, with their hands around the warm cups, and watched the snow come down onto the gray river, slowly, without a sound.",
-   "word_count": 394,
+   "body": "The snow came in December, early on a Sunday morning. Sunny saw it from her bedroom window. The whole wood was white and silent, and the old tree stood by the river like a giant with snow on its arms.\n\nShe was dressed and outside in five minutes. Ray was already in her garden, also dressed, also running.\n\nThey ran together through the wood, leaving two lines of footprints in the snow.\n\nThe sail roof was heavy with snow, and it hung low over the boat like a white tent. Under it, the boat was dry and quiet. Honey was there, in a tight ball under the seat. She opened one eye.\n\nPancake's round door had a small hill of snow in front of it. Sunny moved it away with her hands. Inside, in the dry grass, Pancake was warm and asleep.\n\nFrank came running through the snow in his red hat and a coat that was much too big for him. Behind him came Ray's grandmother, walking slowly with her stick, and behind her, Ray's father, carrying something under his arm.\n\nIt was a big basket. Inside there was a bottle of hot chocolate, five cups, and a bag of carrots.\n\nRay's grandmother stood on the bank and looked at the boat in the snow.\n\n\"I have not seen it in winter,\" she said. \"It looks like a little house.\"\n\n\"Do you want to come in?\" asked Sunny.\n\nGrandmother looked at the boat. She looked at the snow. Then she gave her stick to Frank, put one foot in the middle, held the side, kept low, and sat down on the seat between the two girls.\n\nFrank climbed in after her, with the stick. There was not quite room for everybody, but nobody minded. Ray's father passed the cups in under the sail, one by one, and then sat on the roots of the tree with his own.\n\nFrank took a carrot from the bag and held it out at the round door. For a long time nothing happened. Then a brown nose came out, then one tall ear and one that hung down. Pancake took the carrot and went back in.\n\nThey sat close together under the white roof, with their hands around the warm cups, and watched the snow come down onto the gray river, slowly, without a sound.",
+   "word_count": 392,
    "coverage": 99.2,
    "coverage_strict": 99.2,
    "unknown_words": {
@@ -566,7 +570,33 @@
     "footprints": "V5",
     "minded": "V7"
    },
-   "pass": true
+   "pass": true,
+   "o5_fix": true
+  },
+  {
+   "series": "v4-bread-corner",
+   "episode": 11,
+   "title": "The Rainy Monday",
+   "rung": 4,
+   "measured_at_v": 4,
+   "review_applied": true,
+   "body": "On Monday it rained from morning to night. Nobody walked past the bakery. The bus came and went, and the people at the bus stop stood under their umbrellas and did not look up.\n\nBy lunch time Grandpa had sold only six rolls.\n\n\"Rain is bad for bread,\" he said, and he sat down at the small table by the window with a cup of tea.\n\nGrace did not like to see him sad. She went to the back and looked at the bread. There were too many rolls, and they would not be good tomorrow.\n\nThen she had an idea.\n\nShe put on her coat and her boots. She put the rolls in a big basket and covered it with a clean cloth. Toast stood up at once. He knew the basket meant a walk.\n\n\"Where are you going?\" asked Grandpa.\n\n\"To the people who cannot come out,\" said Grace.\n\nFirst they went to the old man on the corner, who lived alone with a bird in a cage. He opened the door slowly. When he saw the rolls, he smiled for the first time that week.\n\nThen they went to the flower shop. Mrs. Green had no customers either. She took four rolls and gave Grace a small yellow flower for her hair.\n\nThen they went to the bus stop. The people were cold and wet. Grace gave each of them a warm roll. A woman in a gray coat tried to give her money, but Grace shook her head.\n\n\"It is from the bakery,\" she said, and pointed across the street.\n\nWhen the basket was empty, they went home. Grace was wet to her knees. Toast was wet everywhere, and he shook himself in the doorway.\n\nGrandpa was standing behind the counter. There were three people in the shop, and one of them was the woman in the gray coat.\n\n\"She wanted to buy a whole loaf,\" said Grandpa quietly. \"She said the roll was the best she had ever had.\"\n\nHe looked at Grace for a long moment.\n\n\"Not bad,\" he said.",
+   "word_count": 346,
+   "pass": true,
+   "added": "2026-12-05-o5",
+   "o5_fix": true
+  },
+  {
+   "series": "v4-bread-corner",
+   "episode": 12,
+   "title": "Toast Goes to School",
+   "rung": 4,
+   "measured_at_v": 4,
+   "review_applied": true,
+   "body": "On Friday Grace's teacher said that every child could bring something special to class. Some children brought photos. One boy brought a shell from the sea. Grace asked if she could bring Toast.\n\nThe teacher thought about it. \"If he is quiet,\" she said.\n\nGrandpa brushed Toast's coat until it was soft and shiny. He cleaned the tag on his collar. Toast did not understand why, but he stood very still and let it happen.\n\nAt school, twenty children sat on the floor in a circle. Toast walked into the middle and sat down. He looked at them. They looked at him. Nobody moved.\n\n\"This is Toast,\" said Grace. \"He came to our back door in the rain. He had no name and no home. Now he lives at the bakery.\"\n\nShe told them about the paper signs, and the phone call, and the dog that looked just like him. She told them about the big order and the cookies with white ears.\n\n\"Is he the dog on the sign?\" asked a girl in the front.\n\n\"Yes,\" said Grace. \"I painted him.\"\n\nThen the teacher let the children say hello, one at a time. Toast let every child touch his head. When a small boy at the back started to cry because he was afraid, Toast walked over and lay down next to him, very slowly, and put his chin on the floor. After a minute the boy put one finger on Toast's ear. Then his whole hand.\n\nAt the end of the day the children made pictures of Toast. Some had one white ear. Some had two. One had six legs.\n\nGrace took all the pictures home in her bag. Grandpa put them on the wall behind the counter, next to the window, where everyone could see them.\n\nThat night Toast slept longer than usual. Grace thought he looked very happy.",
+   "word_count": 312,
+   "pass": true,
+   "added": "2026-12-05-o5"
   }
  ]
 }

@@ -198,8 +198,8 @@
    "rung": 2,
    "measured_at_v": 2,
    "review_applied": true,
-   "body": "On Saturday morning, Dad put long wooden steps on the tree. Art and Bear carried the wood from the garage. Some of it was heavy, so they carried it together.\nFirst, Dad made a floor. He put the wood across two big arms of the tree. Art held the nails. Bear held the hammer for Dad, with both hands.\nBang, bang, bang.\nSpot did not like the noise. She went up higher into the tree and watched from there.\nBy lunch, there was a floor in the tree. It was flat and strong. Dad stood on it and jumped a little.\n\"Good,\" he said.\nAfter lunch, they made three walls. Art cut a window in one wall. It was a square window, a bit too big on one side.\n\"It is a good window,\" said Bear.\nWhen the sun went down, there was a floor and three walls, but no top.\n\"Tomorrow we make the top,\" said Dad.\nThat night, Bear looked out of his bedroom window. The tree house was dark in the tree. Two yellow eyes looked back at him. It was Spot.",
-   "word_count": 185,
+   "body": "On Saturday morning, Dad put long wooden steps on the tree. Art and Bear carried the wood from the garage. Some of it was heavy, so they carried it together.\nFirst, Dad made a floor. He put the wood across two big arms of the tree. Art held the wood still. Bear held the hammer for Dad, with both hands.\nBang, bang, bang.\nSpot did not like the noise. She went up higher into the tree and watched from there.\nBy lunch, there was a floor in the tree. It was flat and strong. Dad stood on it and jumped a little.\n\"Good,\" he said.\nAfter lunch, they made three walls. Art cut a window in one wall. It was a square window, a bit too big on one side.\n\"It is a good window,\" said Bear.\nWhen the sun went down, there was a floor and three walls, but no top.\n\"Tomorrow we make the top,\" said Dad.\nThat night, Bear looked out of his bedroom window. The tree house was dark in the tree. Two yellow eyes looked back at him. It was Spot.",
+   "word_count": 186,
    "coverage": 96.7,
    "coverage_strict": 96.7,
    "unknown_words": {
@@ -208,7 +208,8 @@
     "hammer": "V4",
     "bang": "V4"
    },
-   "pass": true
+   "pass": true,
+   "o5_fix": true
   },
   {
    "series": "v2-tree-house",
@@ -305,8 +306,8 @@
    "rung": 2,
    "measured_at_v": 2,
    "review_applied": true,
-   "body": "This time, there were three builders. June came over the wall with her own hammer.\n\"My grandma gave it to me,\" she said. \"I know how to use it.\"\nShe did know. She was very good with nails. Dad watched her and nodded.\nThey took off the broken wall. They put up a new one with better wood. Art held it. June put in the nails. Bear carried more wood and gave everyone water.\nThen Dad put a new top on the house. This time, it was made of wood, not plastic. It was much stronger.\n\"Now we need a new flag,\" said Bear.\nJune opened her red bag. Inside, there was a flag. It was yellow, with a black cat on it.\n\"I made it last night,\" she said. \"It is Spot.\"\nBear put it at the top of the tree house. It moved in the wind, and it looked very good.\nArt looked at June. Then he looked at Bear.\n\"I think,\" he said, \"we need a new rule. The Tree Club is three people now.\"\nJune smiled. Spot climbed up and sat under the flag.",
-   "word_count": 188,
+   "body": "This time, there were three builders. June came over the wall with her own hammer.\n\"My grandma gave it to me,\" she said. \"I know how to use it.\"\nShe did know. She was very good with nails. Dad watched her and smiled.\nThey took off the broken wall. They put up a new one with better wood. Art held it. June put in the nails. Bear carried more wood and gave everyone water.\nThen Dad put a new top on the house. This time, it was made of wood, not plastic. It was much stronger.\n\"Now we need a new flag,\" said Bear.\nJune opened her red bag. Inside, there was a flag. It was yellow, with a black cat on it.\n\"I made it last night,\" she said. \"It is Spot.\"\nBear put the new flag up high. The wind took it, and it looked very good.\nArt looked at June. Then he looked at Bear.\n\"I think,\" he said, \"we need a new rule. The Tree Club is three people now.\"\nJune smiled. Spot climbed up and sat under the flag.",
+   "word_count": 184,
    "coverage": 97.3,
    "coverage_strict": 97.3,
    "unknown_words": {
@@ -315,7 +316,8 @@
     "nails": "V5",
     "nodded": "V5"
    },
-   "pass": true
+   "pass": true,
+   "o5_fix": true
   },
   {
    "series": "v2-tree-house",
@@ -443,8 +445,8 @@
    "rung": 2,
    "measured_at_v": 2,
    "review_applied": true,
-   "body": "On Saturday, Aunt Rose and May went to the market in town. They took eggs, apples and two big jars of honey in the back of the truck.\nThe market was busy and loud. There were tables with bread, flowers, cheese and fish. A man was singing with a guitar. A dog was asleep under a table.\nAunt Rose had a table near the front. May helped. She put the eggs in rows. She counted the money in a small tin box.\nA little boy came with his dad. He looked at the eggs for a long time.\n\"Why are some brown and some white?\" he asked.\n\"The white ones are from my chicken, Snow,\" said May. \"She made them before she sat on her eggs. She is small, so her eggs are small.\"\n\"Can I have a white one?\"\nMay looked at Aunt Rose. Aunt Rose nodded.\nMay gave the boy one small white egg. He held it in both hands, like it was a jewel.\nAt the end of the day, all the eggs were gone. Aunt Rose bought May an ice cream. \"You are a good farmer,\" she said.",
-   "word_count": 192,
+   "body": "On Saturday, Aunt Rose and May went to the market in town. They took eggs, apples and honey in the back of the truck.\nThe market was busy. There were tables with bread, flowers, cheese and fish. A man was singing with a guitar. A dog was asleep under a table.\nAunt Rose had a table near the front. May helped. She put the eggs in rows. She counted the money in a small tin box.\nA little boy came with his dad. He looked at the eggs for a long time.\n\"Why are some brown and some white?\" he asked.\n\"The white ones are from my chicken, Snow,\" said May. \"She made them before she sat on her eggs. She is small, so her eggs are small.\"\n\"Can I have a white one?\"\nMay looked at Aunt Rose. Aunt Rose nodded.\nMay gave the boy one small white egg. He held it in both hands, like it was a jewel.\nAt the end of the day, all the eggs were gone. Aunt Rose bought May an ice cream. \"You are a good farmer,\" she said.",
+   "word_count": 186,
    "coverage": 96.8,
    "coverage_strict": 96.8,
    "unknown_words": {
@@ -455,7 +457,8 @@
     "nodded": "V5",
     "jewel": "V4"
    },
-   "pass": true
+   "pass": true,
+   "o5_fix": true
   },
   {
    "series": "v2-farm-summer",
@@ -464,8 +467,8 @@
    "rung": 2,
    "measured_at_v": 2,
    "review_applied": true,
-   "body": "In the third week, it rained for two days. The yard was full of mud. May's boots made a funny sound with every step.\nAunt Rose looked at the sky a lot. \"The river is high,\" she said.\nOn the second night, there was a loud noise from the field. The cows were calling. Aunt Rose put on her coat and her big boots.\n\"Stay here,\" she said.\nBut May did not want to stay. She put on her coat too and went after her.\nIn the field, the water was coming in from the low corner. Moon and the two brown cows were standing at the fence. Their feet were in water.\n\"We need to open the gate,\" said Aunt Rose, \"so they can go up to the top field.\"\nThe gate was heavy and stuck in the mud. Aunt Rose pulled. May pulled too, with all her body.\nAt last, it opened. Moon went first. The other two cows went after her, up the hill to the dry grass.\nAunt Rose and May were wet and covered in mud. Aunt Rose looked at May and laughed. \"You are a real farm girl now.\"",
-   "word_count": 195,
+   "body": "In the third week, it rained for two days. The yard was all wet and brown. May's boots made a funny sound with every step.\nAunt Rose looked at the sky a lot. \"The river is high,\" she said.\nOn the second night, there was a big noise from the field. The cows were calling. Aunt Rose put on her coat and her big boots.\n\"Stay here,\" she said.\nBut May did not want to stay. She put on her coat too and went after her.\nIn the field, the water was coming in from the low corner. Moon and the two brown cows were standing at the fence. Their feet were in water.\n\"We need to open the gate,\" said Aunt Rose, \"so they can go up to the top field.\"\nThe gate was heavy and stuck in the wet ground. Aunt Rose pulled. May pulled too, with all her body.\nAt last, it opened. Moon went first. The other two cows went after her, up the hill to the dry grass.\nAunt Rose and May were wet and covered in dirt. Aunt Rose looked at May and laughed. \"You are a real farm girl now.\"",
+   "word_count": 197,
    "coverage": 97.3,
    "coverage_strict": 97.3,
    "unknown_words": {
@@ -473,7 +476,8 @@
     "loud": "V4",
     "fence": "V3"
    },
-   "pass": true
+   "pass": true,
+   "o5_fix": true
   },
   {
    "series": "v2-farm-summer",
@@ -482,8 +486,8 @@
    "rung": 2,
    "measured_at_v": 2,
    "review_applied": true,
-   "body": "When May woke up, the rain was over. The sky was blue and clean. She ran to the cow house in her night clothes.\nSnow was standing up in her box. She was not sitting on the eggs. Under her wings, something was moving.\nMay got down on her knees. One small yellow head came out from under Snow. Then another. Then two more.\n\"Aunt Rose!\" she called. \"Come quick!\"\nThere were four baby chickens. They were round and soft and yellow, like small balls of sun. They made very small sounds — peep, peep, peep.\nAunt Rose came in. She put her hand on May's back. \"Well done, Snow,\" she said.\n\"Can I hold one?\"\n\"Very gently.\"\nMay held out her two hands. Aunt Rose put one baby chicken in them. It was light, like nothing at all. It was warm. Its small feet moved on her hand.\nSnow watched May very carefully. Then she made a quiet sound, and the baby chicken ran back to her.\n\"I think she wants it back,\" said May.\n\"Mothers always do,\" said Aunt Rose.",
-   "word_count": 182,
+   "body": "When May woke up, the rain was over. The sky was blue and clean. She ran to the cow house in her night clothes.\nSnow was standing up in her box. She was not sitting on the eggs. Under her wings, something was moving.\nMay got down on her knees. One small yellow head came out from under Snow. Then another. Then two more.\n\"Aunt Rose!\" she called. \"Come quick!\"\nThere were four baby chickens. They were round and soft and yellow, like small balls of sun. They made very small sounds.\nAunt Rose came in. She put her hand on May's back. \"Well done, Snow,\" she said.\n\"Can I hold one?\"\n\"Very gently.\"\nMay held out her two hands. Aunt Rose put one baby chicken in them. It was light, like nothing at all. It was warm. Its small feet moved on her hand.\nSnow watched May very carefully. Then she made a quiet sound, and the baby chicken ran back to her.\n\"I think she wants it back,\" said May.\n\"Mothers always do,\" said Aunt Rose.",
+   "word_count": 178,
    "coverage": 97.1,
    "coverage_strict": 97.1,
    "unknown_words": {
@@ -491,7 +495,8 @@
     "peep": "V7",
     "gently": "V5"
    },
-   "pass": true
+   "pass": true,
+   "o5_fix": true
   },
   {
    "series": "v2-farm-summer",
@@ -527,6 +532,18 @@
     "trouble": "V3"
    },
    "pass": true
+  },
+  {
+   "series": "v2-lily-button",
+   "episode": 11,
+   "title": "Wing Goes Out",
+   "rung": 2,
+   "measured_at_v": 2,
+   "review_applied": true,
+   "body": "Wing grew fast. After one month, she was not so small any more. She ran up the stairs and down the stairs. She played with Button's tail all day.\nOne morning, Grandpa opened the red door to get the milk. Wing ran out between his feet.\n\"Wing!\" called Lily. \"Come back!\"\nBut Wing ran down the street. Button ran after her, and Lily ran after Button.\nWing stopped at the little shop. The yellow cat was on the shelf by the window. Wing looked up at it. The yellow cat looked down at her.\nThen Wing tried to climb up the shop wall. She fell down on her back.\nMrs Park came out of the shop and laughed. \"Is this the new baby?\" she asked.\n\"Yes,\" said Lily, out of breath. \"She wants to see everything.\"\nButton picked Wing up in his mouth, very gently, and carried her home. Wing did not like it, but she did not fight.\nAt the red door, Grandpa was waiting. \"I think,\" he said, \"we need to close this door more quickly.\"",
+   "word_count": 178,
+   "pass": true,
+   "added": "2026-12-05-o5"
   }
  ]
 }

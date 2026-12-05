@@ -1,7 +1,7 @@
 {
   "reviewer": "independent agent (claude-opus-5-5), not author; re-review of revised texts",
   "model": "claude-opus-5-5",
-  "reviewed_at": "2026-12-05T12:18:15.300Z",
+  "reviewed_at": "2026-12-05T12:59:15.230Z",
   "chunk": "act7-v1",
   "reviews": [
     {
@@ -20,17 +20,17 @@
     },
     {
       "article_id": "1ee9ad45-2514-4bdc-a089-50f817aa2e28",
-      "content_hash": "b722680325f76d655aef74ef9f1bb3c4fb0b30603b84f6bcd4c9bad584b2fcd0",
+      "content_hash": "5bb6ec956fb2c4635592f53ecccc877f7b1237f109beb2408a7193781026594a",
       "gate": "O2",
       "verdict": "NA",
-      "reason": "이야기 글 — 확인할 사실 주장 없음"
+      "reason": "story, no verifiable fact claims"
     },
     {
       "article_id": "1ee9ad45-2514-4bdc-a089-50f817aa2e28",
-      "content_hash": "b722680325f76d655aef74ef9f1bb3c4fb0b30603b84f6bcd4c9bad584b2fcd0",
+      "content_hash": "5bb6ec956fb2c4635592f53ecccc877f7b1237f109beb2408a7193781026594a",
       "gate": "O6",
       "verdict": "PASS",
-      "reason": "(수정 반영) FAIL — 'look under his ball': a dog's ball cannot hide three socks; the scene's reveal does not make physical sense · 수정 제안 1건"
+      "reason": "문법·자연스러움 문제 없음"
     },
     {
       "article_id": "ef607aa2-1765-46c4-9330-ec8c26603745",
@@ -244,17 +244,17 @@
     },
     {
       "article_id": "0816365b-3b0e-4599-b072-e591b18a49f0",
-      "content_hash": "5019f1c8e0e7f3535232c85fbf98fa639c7b53985f3920d0a8e0c46ec1aabc55",
+      "content_hash": "437d6ffa8cab6916291d92f9da406df031e68c7d57e2c27d9c8ccc69fbf33533",
       "gate": "O2",
-      "verdict": "PASS",
-      "reason": "(newborn kits hairless, eyes closed; not touching is correct; 'as small as my thumb' is a slight child exaggeration)"
+      "verdict": "NA",
+      "reason": "story, no verifiable fact claims"
     },
     {
       "article_id": "0816365b-3b0e-4599-b072-e591b18a49f0",
-      "content_hash": "5019f1c8e0e7f3535232c85fbf98fa639c7b53985f3920d0a8e0c46ec1aabc55",
+      "content_hash": "437d6ffa8cab6916291d92f9da406df031e68c7d57e2c27d9c8ccc69fbf33533",
       "gate": "O6",
       "verdict": "PASS",
-      "reason": "문법·자연스러움 문제 없음"
+      "reason": "(경고) — WARN: 'no hair' is acceptable at this level ('no fur' is more exact)."
     },
     {
       "article_id": "cfa0d84d-a779-4cef-8f4e-692c4f3f7edf",
@@ -300,14 +300,14 @@
     },
     {
       "article_id": "1269f747-5382-4cc9-980c-ef0475666392",
-      "content_hash": "940138ad127bb224b365acb565c0197c4e8860ee65960434dd0b5b0706f42b8a",
+      "content_hash": "0c0745d3f6900aef1af3e28998fbd56b3a52191a37b7eff5cfeabe2ea9945809",
       "gate": "O2",
-      "verdict": "PASS",
-      "reason": "(corn is a recommended duck food over bread; dabbling head-under is real)"
+      "verdict": "NA",
+      "reason": "story, no verifiable fact claims"
     },
     {
       "article_id": "1269f747-5382-4cc9-980c-ef0475666392",
-      "content_hash": "940138ad127bb224b365acb565c0197c4e8860ee65960434dd0b5b0706f42b8a",
+      "content_hash": "0c0745d3f6900aef1af3e28998fbd56b3a52191a37b7eff5cfeabe2ea9945809",
       "gate": "O6",
       "verdict": "PASS",
       "reason": "문법·자연스러움 문제 없음"
@@ -384,17 +384,17 @@
     },
     {
       "article_id": "7fe2bf26-d9d0-41bd-a6a2-60d26348ab7a",
-      "content_hash": "4db8318720eb838ed592a51807e9228000a0fc692154cf65d9425173608f48da",
+      "content_hash": "85dc98f10262ba4f0b3f6ff90d979bd5cc5c7eeef12bc35384f3ea514dfcbad1",
       "gate": "O2",
-      "verdict": "PASS",
-      "reason": "WARN — a 'warm place' in a kitchen is a stretch for incubation; 'no feathers' now correct"
+      "verdict": "NA",
+      "reason": "story, no verifiable fact claims"
     },
     {
       "article_id": "7fe2bf26-d9d0-41bd-a6a2-60d26348ab7a",
-      "content_hash": "4db8318720eb838ed592a51807e9228000a0fc692154cf65d9425173608f48da",
+      "content_hash": "85dc98f10262ba4f0b3f6ff90d979bd5cc5c7eeef12bc35384f3ea514dfcbad1",
       "gate": "O6",
       "verdict": "PASS",
-      "reason": "문법·자연스러움 문제 없음 · 수정 제안 1건"
+      "reason": "문법·자연스러움 문제 없음"
     },
     {
       "article_id": "1cbf2241-43cc-4998-8748-7dee686ed04f",
@@ -423,6 +423,90 @@
       "gate": "O6",
       "verdict": "PASS",
       "reason": "문법·자연스러움 문제 없음"
+    },
+    {
+      "article_id": "11e30f4f-045b-4973-bf5a-79694f9a5773",
+      "content_hash": "2fa40573d19119ce12002fd30f1b2ef3f52793eb0a1ab22dc56a93f641eba58d",
+      "gate": "O2",
+      "verdict": "NA",
+      "reason": "story, no verifiable fact claims"
+    },
+    {
+      "article_id": "11e30f4f-045b-4973-bf5a-79694f9a5773",
+      "content_hash": "2fa40573d19119ce12002fd30f1b2ef3f52793eb0a1ab22dc56a93f641eba58d",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "re-checked after fix: 'snowman'."
+    },
+    {
+      "article_id": "40b33e8f-726f-41e3-92c2-7f1402245889",
+      "content_hash": "a12be2867b096107542b143de18da7a2e9832c6d3bf72d7beabed35eb3c50ef4",
+      "gate": "O2",
+      "verdict": "NA",
+      "reason": "story, no verifiable fact claims"
+    },
+    {
+      "article_id": "40b33e8f-726f-41e3-92c2-7f1402245889",
+      "content_hash": "a12be2867b096107542b143de18da7a2e9832c6d3bf72d7beabed35eb3c50ef4",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법·자연스러움 문제 없음"
+    },
+    {
+      "article_id": "a5970e15-bda5-478c-8db2-423725148bfb",
+      "content_hash": "835016014379116492de617d57d0fe66242e8d2159b70897fec84f46db4d22d8",
+      "gate": "O2",
+      "verdict": "NA",
+      "reason": "story, no verifiable fact claims"
+    },
+    {
+      "article_id": "a5970e15-bda5-478c-8db2-423725148bfb",
+      "content_hash": "835016014379116492de617d57d0fe66242e8d2159b70897fec84f46db4d22d8",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "(경고) — WARN (remaining, minor): Pip came as a puppy a year ago, so 'one year old' is slightly off; 'Night goes to the dog bed too' fixed the ambiguity. · 수정 제안 1건"
+    },
+    {
+      "article_id": "163d152e-69b8-44b5-a55b-a7d6381707e8",
+      "content_hash": "da2695080d54880f429aed331a899f00e82c6aa1af9e468905002f534cf68244",
+      "gate": "O2",
+      "verdict": "NA",
+      "reason": "story, no verifiable fact claims"
+    },
+    {
+      "article_id": "163d152e-69b8-44b5-a55b-a7d6381707e8",
+      "content_hash": "da2695080d54880f429aed331a899f00e82c6aa1af9e468905002f534cf68244",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법·자연스러움 문제 없음"
+    },
+    {
+      "article_id": "e09dfe14-8c59-4fe6-b408-2a852c350f34",
+      "content_hash": "f8f82d4959785a15c582d29e21f749be0e095973d962d20a9366949ce0d19dc7",
+      "gate": "O2",
+      "verdict": "NA",
+      "reason": "story, no verifiable fact claims"
+    },
+    {
+      "article_id": "e09dfe14-8c59-4fe6-b408-2a852c350f34",
+      "content_hash": "f8f82d4959785a15c582d29e21f749be0e095973d962d20a9366949ce0d19dc7",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법·자연스러움 문제 없음"
+    },
+    {
+      "article_id": "feb5b576-c23e-416b-8a05-b2dda5d8acc1",
+      "content_hash": "1dc799b3de4dbc2db6dbf1465c1daa51937b81be659f83d3f857c1b598c4a2eb",
+      "gate": "O2",
+      "verdict": "NA",
+      "reason": "story, no verifiable fact claims"
+    },
+    {
+      "article_id": "feb5b576-c23e-416b-8a05-b2dda5d8acc1",
+      "content_hash": "1dc799b3de4dbc2db6dbf1465c1daa51937b81be659f83d3f857c1b598c4a2eb",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "re-checked after fix: 'look out at it' is natural."
     }
   ]
 }

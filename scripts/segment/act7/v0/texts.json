@@ -181,12 +181,13 @@
    "rung": 0,
    "measured_at_v": 1,
    "review_applied": true,
-   "body": "The farmer comes out with a bag of corn.\nHe puts the corn on the ground.\nThe chickens come.\nThe cow comes.\nBig Pig comes very fast.\nLittle Duck is last.\nThere is not much corn now.\nBig Pig looks at Little Duck.\nHe moves some corn to her with his nose.\nThey eat together.",
+   "body": "The farmer comes out with a bag of corn.\nHe puts the corn on the ground.\nThe chickens come.\nThe cow comes.\nBig Pig comes very fast.\nLittle Duck is last.\nThere is not much corn now.\nBig Pig looks at Little Duck.\nHe moves some corn to her with his head.\nThey eat together.",
    "word_count": 55,
    "coverage": 100,
    "coverage_strict": 100,
    "unknown_words": {},
-   "pass": true
+   "pass": true,
+   "o5_fix": true
   },
   {
    "series": "Big Pig and Little Duck",
@@ -237,12 +238,13 @@
    "rung": 0,
    "measured_at_v": 1,
    "review_applied": true,
-   "body": "It is night on the farm.\nBig Pig can not sleep.\nHe walks out of his house.\nLittle Duck is up too.\nThey sit on the hill together.\nThe sky is black.\nThere are many little lights in it.\n\"One, two, three,\" counts Little Duck.\nBig Pig counts too.\nSoon they both sleep in the grass.",
-   "word_count": 56,
+   "body": "It is night on the farm.\nBig Pig can not sleep.\nHe walks out of his house.\nLittle Duck is up too.\nThey sit on the hill together.\nThe sky is black.\nThere are many little lights in it.\n\"One, two, three,\" says Little Duck.\nBig Pig says it too.\nSoon they both sleep in the grass.",
+   "word_count": 57,
    "coverage": 100,
    "coverage_strict": 100,
    "unknown_words": {},
-   "pass": true
+   "pass": true,
+   "o5_fix": true
   },
   {
    "series": "Big Pig and Little Duck",
@@ -265,12 +267,13 @@
    "rung": 0,
    "measured_at_v": 1,
    "review_applied": true,
-   "body": "Little Duck does not come to the water today.\nBig Pig waits and waits.\nHe walks to her nest.\nLittle Duck is in it.\n\"I am cold,\" she says.\nBig Pig gets some dry grass.\nHe puts it all around her.\nHe sits by the nest all day.\nIn the morning, she is up.\nShe swims to the water.",
-   "word_count": 59,
+   "body": "Little Duck does not come to the water today.\nBig Pig waits and waits.\nHe walks to her nest.\nLittle Duck is in it.\n\"I am cold,\" she says.\nBig Pig gets some grass.\nHe puts it all around her.\nHe sits by the nest all day.\nIn the morning, she is up.\nShe goes to the water and swims.",
+   "word_count": 60,
    "coverage": 100,
    "coverage_strict": 100,
    "unknown_words": {},
-   "pass": true
+   "pass": true,
+   "o5_fix": true
   },
   {
    "series": "Big Pig and Little Duck",

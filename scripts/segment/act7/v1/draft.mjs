@@ -30,7 +30,7 @@ export const drafts = [
     He looks in the kitchen. It is not there.
     "Where is it?" he asks.
     I look at my dog. My dog looks at me.
-    Then I go to the dog bed and look under his blanket.
+    Then I go to the dog bed and look under it.
     There it is, and two more of Dad's, a black one and a white one!
     Dad laughs. "So this is where they all go."
     He takes them back.
@@ -230,8 +230,8 @@ export const drafts = [
     But she is not the only one in the house.
     There are five very small rabbits next to her!
     They have no hair, and their eyes are closed.
-    They are as small as my thumb.
-    "Look," my friend says in a very small voice.
+    Each one is as small as an egg.
+    "Look," my friend says.
     We do not touch them. We just watch.
     Lulu looks at us, and then she looks at her babies.
     When the other children come in, we say, "Be quiet!"
@@ -275,8 +275,7 @@ export const drafts = [
     From my window, I can see only water and trees.
     That night, the water sings me to sleep.`),
   S('v1-lake-boat', 2, 'Morning Ducks', `
-    The next morning, I hear something at the window.
-    "Quack, quack!"
+    The next morning, I hear ducks at the window.
     I look out. There are ten ducks next to the boat!
     Grandmother comes out with some corn.
     "They come every morning," she says. "They know me."
@@ -351,7 +350,7 @@ export const drafts = [
     Grandmother puts the nest in a box with some grass.
     "We need to keep them warm," she says.`),
   S('v1-lake-boat', 8, 'Two Small Birds', `
-    We keep the box in the kitchen, under a warm lamp.
+    We keep the box in the kitchen, in a warm corner.
     Every morning, I look at the eggs.
     Nothing happens for three days.
     On the fourth day, I see one egg move.
@@ -386,4 +385,84 @@ export const drafts = [
     Grandmother gives me a little box. Inside, there is the nest.
     "Come back next summer," she says.
     I look back from the car window. The ducks are still next to the boat.`),
+  // 2026-12-05 추가 편(O5 보류로 30편 미달)
+  S('v1-nina-pip', 11, "Snow on Our Street", `
+One morning, I look out of my window.
+Everything is white! The street, the trees and the cars are all white.
+"Snow!" I say.
+I put on my coat and my hat. My dog runs to the door.
+Outside, the snow is cold and soft.
+My dog jumps in it. Then he cannot find his feet!
+He puts his nose in the snow and runs and runs.
+Night sits on her wall. She does not like the snow.
+She looks at us, and then she goes back in.
+Dad and I make a big snowman.
+My dog sits next to it like a friend.`),
+  // 2026-12-05 추가 편(O5 보류로 30편 미달)
+  S('v1-nina-pip', 12, "The Lost Ball", `
+My dog has one ball. It is red, and he loves it.
+Today, we play with it in the park.
+I throw the ball far. My dog runs after it.
+But the ball goes into the water!
+My dog stops. He looks at the water. He looks at me.
+He does not like water.
+A big black dog comes. It jumps into the water.
+It swims to the ball and brings it back.
+The big dog puts the ball down in front of my dog.
+My dog looks at the big dog for a long time.
+Then he takes his ball and gives it a little push back.
+Now they play together.`),
+  // 2026-12-05 추가 편(O5 보류로 30편 미달)
+  S('v1-nina-pip', 13, "Happy Birthday, Pip", `
+Today my dog is one year old.
+One year ago, he came to our door in a box.
+Mom makes a small cake for him. It has meat in it, not sugar.
+Dad puts a little hat on his head.
+We call the old man from the old house. He brings an old toy bird.
+Night comes down from her wall. She sits under the table.
+"Happy birthday!" we all say.
+My dog eats his cake very fast.
+Then he takes the toy bird to his bed.
+Night goes to the dog bed too.
+They sleep together all afternoon.`),
+  // 2026-12-05 추가 편(O5 보류로 30편 미달)
+  S('v1-lulu-class', 11, "Back to School", `
+Summer is over, and school starts again.
+Ben and I run to our class first.
+Lulu and Little Foot are in their house by the window.
+Little Foot is big now. She is as big as her mother!
+But she still has one black foot.
+"Do you remember us?" Ben asks.
+Little Foot comes to the door of the house.
+She smells my hand. Then she smells Ben's hand.
+Our teacher comes in and smiles.
+"There are new children in class this year," she says.
+"Can you show them how to take care of the rabbits?"
+Ben and I look at each other. "Yes!"`),
+  // 2026-12-05 추가 편(O5 보류로 30편 미달)
+  S('v1-lulu-class', 12, "A New Boy", `
+There is a new boy in our class. His name is Sam.
+He does not talk much. He sits by the window and looks out.
+At lunch, he eats alone.
+One day, I see him at the rabbit house.
+He is looking at Little Foot. Little Foot is looking at him.
+"Do you want to give her some food?" I ask.
+Sam looks at me. Then he says, "Yes."
+I give him a green leaf. He holds it out very slowly.
+Little Foot comes and eats it from his hand.
+Sam smiles for the first time.
+After that, he comes to the rabbit house every day.`),
+  // 2026-12-05 추가 편(O5 보류로 30편 미달)
+  S('v1-lulu-class', 13, "Three Friends", `
+Now there are three of us. Ben, Sam and I take care of the rabbits.
+Ben gives them food in the morning.
+Sam gives them water at lunch.
+I clean their house after school.
+One day, Sam brings a picture to class.
+It is a picture of Lulu and Little Foot. It is very good.
+"Can we put it on the wall?" asks our teacher.
+Sam's face goes red, but he says yes.
+Now the picture is on the wall next to the rabbit house.
+Every morning, Lulu and Little Foot look out at it.
+I think they like it too.`),
 ]

@@ -27,15 +27,16 @@
    "rung": 1,
    "measured_at_v": 1,
    "review_applied": true,
-   "body": "My little dog likes to take things.\nThis morning, Dad cannot find his blue sock.\nHe looks under his bed. It is not there.\nHe looks in the kitchen. It is not there.\n\"Where is it?\" he asks.\nI look at my dog. My dog looks at me.\nThen I go to the dog bed and look under his blanket.\nThere it is, and two more of Dad's, a black one and a white one!\nDad laughs. \"So this is where they all go.\"\nHe takes them back.\nMy little dog goes to sleep with his head on his ball.",
-   "word_count": 100,
+   "body": "My little dog likes to take things.\nThis morning, Dad cannot find his blue sock.\nHe looks under his bed. It is not there.\nHe looks in the kitchen. It is not there.\n\"Where is it?\" he asks.\nI look at my dog. My dog looks at me.\nThen I go to the dog bed and look under it.\nThere it is, and two more of Dad's, a black one and a white one!\nDad laughs. \"So this is where they all go.\"\nHe takes them back.\nMy little dog goes to sleep with his head on his ball.",
+   "word_count": 99,
    "coverage": 97.8,
    "coverage_strict": 97.8,
    "unknown_words": {
     "sock": "V3",
     "blanket": "V3"
    },
-   "pass": true
+   "pass": true,
+   "o5_fix": true
   },
   {
    "series": "v1-nina-pip",
@@ -293,8 +294,8 @@
    "rung": 1,
    "measured_at_v": 1,
    "review_applied": true,
-   "body": "One morning, Ben and I get to school early again.\nWe go to the rabbit house with her food.\nBut she is not the only one in the house.\nThere are five very small rabbits next to her!\nThey have no hair, and their eyes are closed.\nThey are as small as my thumb.\n\"Look,\" my friend says in a very small voice.\nWe do not touch them. We just watch.\nLulu looks at us, and then she looks at her babies.\nWhen the other children come in, we say, \"Be quiet!\"\nThe whole class is quiet all morning.",
-   "word_count": 99,
+   "body": "One morning, Ben and I get to school early again.\nWe go to the rabbit house with her food.\nBut she is not the only one in the house.\nThere are five very small rabbits next to her!\nThey have no hair, and their eyes are closed.\nEach one is as small as an egg.\n\"Look,\" my friend says.\nWe do not touch them. We just watch.\nLulu looks at us, and then she looks at her babies.\nWhen the other children come in, we say, \"Be quiet!\"\nThe whole class is quiet all morning.",
+   "word_count": 95,
    "coverage": 97.8,
    "coverage_strict": 95.6,
    "unknown_words": {
@@ -303,7 +304,8 @@
     "voice": "V3",
     "lulu": "unresolved"
    },
-   "pass": true
+   "pass": true,
+   "o5_fix": true
   },
   {
    "series": "v1-lulu-class",
@@ -362,14 +364,15 @@
    "rung": 1,
    "measured_at_v": 1,
    "review_applied": true,
-   "body": "The next morning, I hear something at the window.\n\"Quack, quack!\"\nI look out. There are ten ducks next to the boat!\nGrandmother comes out with some corn.\n\"They come every morning,\" she says. \"They know me.\"\nShe gives me some corn, and I put it on the water.\nThe ducks eat it very fast.\nOne big brown duck comes very near and looks at me.\nThen she puts her head under the water.\nWhen she comes up, she looks at me again.\nI think she wants more corn.",
-   "word_count": 89,
+   "body": "The next morning, I hear ducks at the window.\nI look out. There are ten ducks next to the boat!\nGrandmother comes out with some corn.\n\"They come every morning,\" she says. \"They know me.\"\nShe gives me some corn, and I put it on the water.\nThe ducks eat it very fast.\nOne big brown duck comes very near and looks at me.\nThen she puts her head under the water.\nWhen she comes up, she looks at me again.\nI think she wants more corn.",
+   "word_count": 87,
    "coverage": 97.6,
    "coverage_strict": 97.6,
    "unknown_words": {
     "quack": "V9"
    },
-   "pass": true
+   "pass": true,
+   "o5_fix": true
   },
   {
    "series": "v1-lake-boat",
@@ -464,7 +467,7 @@
    "rung": 1,
    "measured_at_v": 1,
    "review_applied": true,
-   "body": "We keep the box in the kitchen, under a warm lamp.\nEvery morning, I look at the eggs.\nNothing happens for three days.\nOn the fourth day, I see one egg move.\nThen it opens a little.\nI call Grandmother, and we watch together.\nSlowly, a very small bird comes out. It has no feathers at all.\nIt opens its mouth again and again.\n\"It wants food,\" says Grandmother.\nIn the afternoon, the second bird comes out too.\nWe give the birds food with a little stick.",
+   "body": "We keep the box in the kitchen, in a warm corner.\nEvery morning, I look at the eggs.\nNothing happens for three days.\nOn the fourth day, I see one egg move.\nThen it opens a little.\nI call Grandmother, and we watch together.\nSlowly, a very small bird comes out. It has no feathers at all.\nIt opens its mouth again and again.\n\"It wants food,\" says Grandmother.\nIn the afternoon, the second bird comes out too.\nWe give the birds food with a little stick.",
    "word_count": 87,
    "coverage": 97.7,
    "coverage_strict": 97.7,
@@ -472,7 +475,8 @@
     "lamp": "V3",
     "feathers": "V3"
    },
-   "pass": true
+   "pass": true,
+   "o5_fix": true
   },
   {
    "series": "v1-lake-boat",
@@ -503,6 +507,81 @@
     "peep": "V7"
    },
    "pass": true
+  },
+  {
+   "series": "v1-nina-pip",
+   "episode": 11,
+   "title": "Snow on Our Street",
+   "rung": 1,
+   "measured_at_v": 1,
+   "review_applied": true,
+   "body": "One morning, I look out of my window.\nEverything is white! The street, the trees and the cars are all white.\n\"Snow!\" I say.\nI put on my coat and my hat. My dog runs to the door.\nOutside, the snow is cold and soft.\nMy dog jumps in it. Then he cannot find his feet!\nHe puts his nose in the snow and runs and runs.\nNight sits on her wall. She does not like the snow.\nShe looks at us, and then she goes back in.\nDad and I make a big snowman.\nMy dog sits next to it like a friend.",
+   "word_count": 104,
+   "pass": true,
+   "added": "2026-12-05-o5",
+   "o5_fix": true
+  },
+  {
+   "series": "v1-nina-pip",
+   "episode": 12,
+   "title": "The Lost Ball",
+   "rung": 1,
+   "measured_at_v": 1,
+   "review_applied": true,
+   "body": "My dog has one ball. It is red, and he loves it.\nToday, we play with it in the park.\nI throw the ball far. My dog runs after it.\nBut the ball goes into the water!\nMy dog stops. He looks at the water. He looks at me.\nHe does not like water.\nA big black dog comes. It jumps into the water.\nIt swims to the ball and brings it back.\nThe big dog puts the ball down in front of my dog.\nMy dog looks at the big dog for a long time.\nThen he takes his ball and gives it a little push back.\nNow they play together.",
+   "word_count": 112,
+   "pass": true,
+   "added": "2026-12-05-o5"
+  },
+  {
+   "series": "v1-nina-pip",
+   "episode": 13,
+   "title": "Happy Birthday, Pip",
+   "rung": 1,
+   "measured_at_v": 1,
+   "review_applied": true,
+   "body": "Today my dog is one year old.\nOne year ago, he came to our door in a box.\nMom makes a small cake for him. It has meat in it, not sugar.\nDad puts a little hat on his head.\nWe call the old man from the old house. He brings an old toy bird.\nNight comes down from her wall. She sits under the table.\n\"Happy birthday!\" we all say.\nMy dog eats his cake very fast.\nThen he takes the toy bird to his bed.\nNight goes to the dog bed too.\nThey sleep together all afternoon.",
+   "word_count": 99,
+   "pass": true,
+   "added": "2026-12-05-o5",
+   "o5_fix": true
+  },
+  {
+   "series": "v1-lulu-class",
+   "episode": 11,
+   "title": "Back to School",
+   "rung": 1,
+   "measured_at_v": 1,
+   "review_applied": true,
+   "body": "Summer is over, and school starts again.\nBen and I run to our class first.\nLulu and Little Foot are in their house by the window.\nLittle Foot is big now. She is as big as her mother!\nBut she still has one black foot.\n\"Do you remember us?\" Ben asks.\nLittle Foot comes to the door of the house.\nShe smells my hand. Then she smells Ben's hand.\nOur teacher comes in and smiles.\n\"There are new children in class this year,\" she says.\n\"Can you show them how to take care of the rabbits?\"\nBen and I look at each other. \"Yes!\"",
+   "word_count": 104,
+   "pass": true,
+   "added": "2026-12-05-o5"
+  },
+  {
+   "series": "v1-lulu-class",
+   "episode": 12,
+   "title": "A New Boy",
+   "rung": 1,
+   "measured_at_v": 1,
+   "review_applied": true,
+   "body": "There is a new boy in our class. His name is Sam.\nHe does not talk much. He sits by the window and looks out.\nAt lunch, he eats alone.\nOne day, I see him at the rabbit house.\nHe is looking at Little Foot. Little Foot is looking at him.\n\"Do you want to give her some food?\" I ask.\nSam looks at me. Then he says, \"Yes.\"\nI give him a green leaf. He holds it out very slowly.\nLittle Foot comes and eats it from his hand.\nSam smiles for the first time.\nAfter that, he comes to the rabbit house every day.",
+   "word_count": 106,
+   "pass": true,
+   "added": "2026-12-05-o5"
+  },
+  {
+   "series": "v1-lulu-class",
+   "episode": 13,
+   "title": "Three Friends",
+   "rung": 1,
+   "measured_at_v": 1,
+   "review_applied": true,
+   "body": "Now there are three of us. Ben, Sam and I take care of the rabbits.\nBen gives them food in the morning.\nSam gives them water at lunch.\nI clean their house after school.\nOne day, Sam brings a picture to class.\nIt is a picture of Lulu and Little Foot. It is very good.\n\"Can we put it on the wall?\" asks our teacher.\nSam's face goes red, but he says yes.\nNow the picture is on the wall next to the rabbit house.\nEvery morning, Lulu and Little Foot look out at it.\nI think they like it too.",
+   "word_count": 101,
+   "pass": true,
+   "added": "2026-12-05-o5",
+   "o5_fix": true
   }
  ]
 }
