@@ -1,0 +1,29 @@
+{
+  "exam": "M2406",
+  "reviewer": "independent-ai (claude, 비제작·비재작성 세션)",
+  "basis": "apps/web/src/lib/csat/items/M2406.json @ 9b2d6f7e5 vs bundle-drain/M2406/input.json",
+  "scope": "review.json 실패 16건 + 무작위 4건(#26 #29 #37 #43); 화법 품질 제외",
+  "items": {
+    "M2406#18": {"pass": true, "problems": []},
+    "M2406#19": {"pass": true, "problems": []},
+    "M2406#20": {"pass": true, "problems": []},
+    "M2406#21": {"pass": true, "problems": ["경미(조사): transform「권리의 다발으로」→「다발로」"]},
+    "M2406#22": {"pass": false, "problems": ["서수·위치 지시: open「요지는 처음과 끝, 인터넷 얘기에서 나와요」, transform「처음에 인터넷에선」「처음과 이어지죠」 — 첫/끝 문장 위치로 가리킴(§4 ①, 인용·내용으로 바꿀 것)"]},
+    "M2406#23": {"pass": true, "problems": []},
+    "M2406#24": {"pass": true, "problems": []},
+    "M2406#30": {"pass": true, "problems": []},
+    "M2406#31": {"pass": true, "problems": []},
+    "M2406#33": {"pass": true, "problems": []},
+    "M2406#34": {"pass": true, "problems": []},
+    "M2406#35": {"pass": true, "problems": []},
+    "M2406#36": {"pass": true, "problems": ["화법(별도 라인): 오답 조각이 함정 이름 괄호 설명까지 읽음 — 내용 오류 아님"]},
+    "M2406#39": {"pass": true, "problems": []},
+    "M2406#40": {"pass": true, "problems": []},
+    "M2406#41": {"pass": true, "problems": ["경계: open「그 말 앞에 붙이는 형용사가 제목의 관점을 정해요」— 핵심어(Myth)는 말하지 않아 허용"]},
+    "M2406#44": {"pass": true, "problems": []},
+    "M2406#26": {"pass": true, "problems": []},
+    "M2406#29": {"pass": false, "problems": ["판단 전 누설: open「being 이 있으니 동사 들어간 거 아냐」「주어가 셋이나 길게 늘어져서 동사 자리가 숨어 있어요」가 정답 ③(being, 주어 셋 뒤 정동사 부재)의 위치와 원리를 판단 전에 지목"]},
+    "M2406#37": {"pass": true, "problems": []},
+    "M2406#43": {"pass": true, "problems": []}
+  }
+}
