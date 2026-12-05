@@ -1,0 +1,93 @@
+'use client'
+
+// apps/web/src/components/csat/bundle/ItemFlow.tsx
+//
+// **단독 문항 새 과정(지시 10 P5)** — `/csat/item/[slug]` 에서 item-v1 자료가 있는 문항을 「먼저 판단 → 장면 → 가져갈 한 줄」로 연다.
+// 묶음 화면의 공부 문항 부품(StudyItem)을 그대로 쓰고, 흐름 id(item-<slug>)로 묶음 라우트에서 공개 뒤 자료 · 강의 조각을 받는다.
+// 받는 것은 PublicBundle(정답 없음)뿐이다. 그 문항이 든 묶음이 있으면 마침 화면에서 묶음으로 가는 길을 보인다.
+// 이벤트: 진입은 문항 화면의 screen_viewed 가 세고, 장면 · 행동은 묶음과 같은 csat_bundle_step(item 0)으로 센다(새 이벤트 이름 없음 — DB 허용 목록 그대로).
+
+import Link from 'next/link'
+import { useEffect, useRef, useState } from 'react'
+
+import type { PublicBundle } from '@/lib/csat/bundles/model'
+import type { LearnerCatalog } from '@/lib/csat/session/catalog'
+
+import { PaperReadyContext, StudyItem, trackStep } from './BundleSteps'
+import type { AdapterFactory } from './FragmentPlayer'
+import styles from './bundle.module.css'
+
+export function ItemFlow({ flow, bundleLink = null, fullHref, makeAdapter, paperCatalog = null }: { flow: PublicBundle; bundleLink?: { id: string; typeLabel: string } | null; fullHref: string; makeAdapter?: AdapterFactory; paperCatalog?: LearnerCatalog | null }) {
+  const [done, setDone] = useState(false)
+  const heading = useRef<HTMLHeadingElement>(null)
+  const item = flow.items[0] ?? null
+
+  useEffect(() => {
+    trackStep('start', { item: 0 })
+  }, [flow.id])
+  useEffect(() => {
+    if (!done) return
+    heading.current?.focus()
+    heading.current?.scrollIntoView?.({ block: 'start' })
+  }, [done])
+
+  if (!item) return null
+  return (
+    <div className={styles.flow} data-testid="item-flow" data-stage={done ? 'finish' : 'item0'}>
+      <header>
+        <p className={`${styles.eyebrow} break-keep`}>{flow.relationLabel} · 먼저 판단하고, 근거가 정답이 되는 장면을 봅니다</p>
+        <h2 ref={heading} tabIndex={-1} className={`${styles.title} break-keep`} data-testid="item-flow-title">
+          {done ? '마침' : item.label}
+        </h2>
+      </header>
+      {!item.judgeable ? (
+        <div className={styles.panel} data-testid="item-flow-blocked">
+          <p className={`${styles.hint} break-keep`}>이 문항은 지금 새 과정으로 판단을 받지 못해요. 전체 분석으로 봅니다.</p>
+          <Link className={styles.primary} href={fullHref} data-testid="item-flow-full">
+            전체 분석 보기
+          </Link>
+        </div>
+      ) : done ? (
+        <div className={styles.panel} data-testid="item-flow-finish">
+          {bundleLink ? (
+            <p className={`${styles.hint} break-keep`} data-testid="item-flow-bundle">
+              같은 설계의 문항과 겹쳐 보면 기준이 더 또렷해져요.{' '}
+              <Link href={`/csat/bundle/${bundleLink.id}`} data-testid="item-flow-bundle-link">
+                {bundleLink.typeLabel} 묶음으로
+              </Link>
+            </p>
+          ) : null}
+          <div className={styles.actions}>
+            <Link className={styles.primary} href="/csat/criteria" data-testid="item-flow-criteria">
+              내 기준 노트
+            </Link>
+            <Link className={styles.quiet} href={fullHref} data-testid="item-flow-full">
+              전체 분석 보기
+            </Link>
+          </div>
+        </div>
+      ) : (
+        <PaperReadyContext.Provider value={null}>
+          <StudyItem
+            bundleId={flow.id}
+            typeId={flow.typeId}
+            item={item}
+            index={0}
+            firstOfType
+            makeAdapter={makeAdapter}
+            paperCatalog={paperCatalog}
+            onDone={() => {
+              trackStep('finish', { item: 0 })
+              setDone(true)
+            }}
+          />
+          <div className={styles.actions}>
+            <Link className={styles.quiet} href={fullHref} data-testid="item-flow-full-link">
+              전체 분석 보기
+            </Link>
+          </div>
+        </PaperReadyContext.Provider>
+      )}
+    </div>
+  )
+}

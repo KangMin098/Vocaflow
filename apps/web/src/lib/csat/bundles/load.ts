@@ -42,6 +42,7 @@ import fact01 from './fact-01.json'
 import fact01Lecture from './fact-01.lecture.json'
 import claim01 from './claim-01.json'
 import claim01Lecture from './claim-01.lecture.json'
+import { ITEM_FLOW_ID, itemFlowDef, itemFlowId, itemFlowLecture, itemV1Of } from '@/lib/csat/items/flow'
 
 // ── 강의 조각 원본(규격 v2 §4) ───────────────────────────────────────
 
@@ -91,7 +92,19 @@ export const BUNDLE_ID = /^[a-z]+-\d{2}$/
 /** 기능 스위치 — 꺼져 있으면 화면 · 라우트 모두 404 */
 export const bundlesEnabled = () => process.env.CSAT_BUNDLE_SAMPLES === '1'
 
+/** 묶음 id 이거나 단독 문항 흐름 id(item-<slug> · items/flow.ts)인가 — 판단 제출의 bundle 값 검사 */
+export const isFlowId = (id: string) => BUNDLE_ID.test(id) || ITEM_FLOW_ID.test(id)
+
+/** 단독 문항 흐름 정의 — 역할 이름은 같은 유형 묶음의 것을 빌린다(없으면 빈 이름 · 화면은 역할 띠 없이 간다) */
+function itemFlowOf(id: string): BundleDef | null {
+  const def = itemFlowDef(id)
+  if (!def) return null
+  const same = Object.values(BUNDLES).find((b) => b.def.typeId === def.typeId)?.def
+  return same ? { ...def, roleLabels: { ...same.roleLabels }, scene: same.scene } : def
+}
+
 export function getBundle(id: string): BundleDef | null {
+  if (ITEM_FLOW_ID.test(id)) return itemFlowOf(id)
   return BUNDLE_ID.test(id) ? BUNDLES[id]?.def ?? null : null
 }
 /** 스위치가 켜져 있고 그 묶음이 이 문항을 담는가 — 묶음 경로 채점 예외의 조건 */
@@ -130,7 +143,13 @@ export function bundleForItem(itemId: string): { id: string; typeLabel: string }
 }
 
 export function getBundleLecture(id: string): BundleLectureData | null {
+  if (ITEM_FLOW_ID.test(id)) return lectureOf(itemFlowLecture(id))
   return BUNDLE_ID.test(id) ? BUNDLES[id]?.lecture ?? null : null
+}
+
+/** 이 문항에 단독 새 과정 자료(item-v1)가 있으면 그 흐름 id(스위치가 켜졌을 때만) */
+export function itemFlowFor(itemId: string): string | null {
+  return bundlesEnabled() && itemV1Of(itemId) ? itemFlowId(itemId) : null
 }
 
 /** 묶음 안 문항인가 — slug 를 받아 id 로 */

@@ -17,7 +17,9 @@ import { notFound } from 'next/navigation'
 
 import { BookOpen } from 'lucide-react'
 import Link from 'next/link'
-import { bundleForItem } from '@/lib/csat/bundles/load'
+import { bundleForItem, getBundle, itemFlowFor, publicBundleOf } from '@/lib/csat/bundles/load'
+import { ItemFlow } from '@/components/csat/bundle/ItemFlow'
+import { teachingModelOf } from '@/lib/csat/teaching-contract'
 
 import { CsatShell } from '@/components/csat/home/CsatShell'
 import { AnalysisTheater, type TheaterMap } from '@/components/csat/theater/AnalysisTheater'
@@ -110,6 +112,26 @@ export default async function CsatItemTheaterPage({
         지금은 해설을 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.
       </p>
     )
+  }
+
+  // 단독 문항 새 과정(지시 10 P5) — item-v1 자료가 있고 스위치가 켜져 있으면 먼저 판단 → 장면 → 한 줄로 연다.
+  //   옛 해설 극장은 「전체 분석 보기」(?view=full)로 남는다. 확인 모드 · 지도 복귀 문맥은 옛 화면 그대로 간다(주소 · 기록 계약 유지).
+  const flowId = first(sp.view) === 'full' || checkMode || fromMap ? null : itemFlowFor(item.id)
+  if (flowId) {
+    const flowDef = getBundle(flowId)
+    if (flowDef) {
+      const flowLoaded = await loadTheaterAnswer(item)
+      const flow = publicBundleOf(
+        flowDef,
+        { [item.id]: { label: `${item.exam_label} ${item.no}번`, analysisVersion: item.analysis_version ?? null, sentences: flowLoaded.mapSentences?.map((x) => x.chars) ?? null, judgeable: judgeFirstEligible(item, { bundle: true }) } },
+        teachingModelOf(flowDef.typeId)?.label ?? flowDef.typeId,
+      )
+      return (
+        <CsatShell place="item" exams={await railExams()} pill={<><BookOpen size={13} aria-hidden="true" />기출 문항</>}>
+          <ItemFlow flow={flow} bundleLink={bundleForItem(item.id)} fullHref={`/csat/item/${encodeURIComponent(slug)}?view=full${carry}`} />
+        </CsatShell>
+      )
+    }
   }
 
   // 정답 자료는 서버 로더 한 곳에서 만들고 첫 응답(initial) · 공개 응답(reveal)으로 나눈다(판단 장면 (b) · T-0147).
