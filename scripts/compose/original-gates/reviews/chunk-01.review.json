@@ -1,0 +1,1482 @@
+{
+  "reviewer": "o-review-chunk-01",
+  "model": "claude-opus-5-5",
+  "reviewed_at": "2026-12-05T21:00:00+09:00",
+  "chunk": "01",
+  "reviews": [
+    {
+      "article_id": "04779ab4-990a-4c73-84b1-9c4a66a958c2",
+      "content_hash": "65260e4824b42a549e439e5bce2b6aae5facf025bd81ad7543a9ecf1d0e64cde",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 3개 확인",
+      "evidence": [
+        {
+          "claim": "물감 혼합은 감산(파랑+노랑=초록, 전부 섞으면 어두워짐)",
+          "source": "Subtractive color mixing — standard optics (e.g. Hecht, Optics)",
+          "ok": true
+        },
+        {
+          "claim": "화면 빛은 가산 혼합, 전부 더하면 흰색",
+          "source": "Additive color (RGB) — standard optics",
+          "ok": true
+        },
+        {
+          "claim": "물감은 일부 빛을 흡수하고 나머지를 반사",
+          "source": "Reflectance/absorption of pigments — standard optics",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "04779ab4-990a-4c73-84b1-9c4a66a958c2",
+      "content_hash": "65260e4824b42a549e439e5bce2b6aae5facf025bd81ad7543a9ecf1d0e64cde",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류 없음. \"It accepts some of that light\"는 absorbs가 더 정확하나 이해에 지장 없음"
+    },
+    {
+      "article_id": "0661b5ce-4b86-497b-8f77-22a867761578",
+      "content_hash": "7b8c89f80bc51c6c4d4f0ba0d206a1d6ca81cdc29bfba9caa7490af6ac772628",
+      "gate": "O2",
+      "verdict": "FAIL",
+      "reason": "구상선수(bulbous bow) 서술이 부정확하고 \"every large freighter\" 표준 주장은 과장",
+      "evidence": [
+        {
+          "claim": "둥근 선수가 큰 선수파를 만들어 연료를 더 씀",
+          "source": "Wave-making resistance — naval architecture",
+          "ok": true
+        },
+        {
+          "claim": "수면 아래 \"narrow, pointed prow\"가 선수파를 줄임",
+          "source": "실제 장치는 둥근 구상선수(bulbous bow, Taylor 1910s)로 뾰족하지 않음",
+          "ok": false
+        },
+        {
+          "claim": "그 뒤 좁은 선수가 모든 대형 화물선의 표준이 됨",
+          "source": "구상선수는 흔하지만 모든 대형선 표준 아님(저속선·운항 조건에 따라 제거 사례 있음) — 확인 불가",
+          "ok": false
+        }
+      ]
+    },
+    {
+      "article_id": "0661b5ce-4b86-497b-8f77-22a867761578",
+      "content_hash": "7b8c89f80bc51c6c4d4f0ba0d206a1d6ca81cdc29bfba9caa7490af6ac772628",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류 없음"
+    },
+    {
+      "article_id": "0c7d280b-8b9e-438f-ad6b-0bedc65df0bc",
+      "content_hash": "72de50d87bf5f744c0ee76e7aa9bfa3efda78d2fa103ed89cb18e04334ef6738",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "일반 교통 원리 2개 확인(가상 도시 사례)",
+      "evidence": [
+        {
+          "claim": "버스 증편만으로는 버스 몰림(bunching)이 해소되지 않음",
+          "source": "Bus bunching — Newell & Potts 1964; transit operations literature",
+          "ok": true
+        },
+        {
+          "claim": "정류장 통합·승차 전 요금 결제로 정차 시간 감소",
+          "source": "TCRP Report 165 Transit Capacity and Quality of Service Manual (dwell time); BRT off-board fare collection",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "0c7d280b-8b9e-438f-ad6b-0bedc65df0bc",
+      "content_hash": "72de50d87bf5f744c0ee76e7aa9bfa3efda78d2fa103ed89cb18e04334ef6738",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류 없음"
+    },
+    {
+      "article_id": "0d2797f6-8752-4ca5-8fec-625a668a489e",
+      "content_hash": "e6027eae855804e6f4c45efe1d821044c9758ccf38a9c3d14ffb07e2863e7adf",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 3개 확인",
+      "evidence": [
+        {
+          "claim": "옛 지도의 유령 섬이 복제로 수백 년 유지",
+          "source": "Phantom islands (e.g. Sandy Island, removed 2012) — Nature Geoscience 2013",
+          "ok": true
+        },
+        {
+          "claim": "크로노미터로 경도 결정",
+          "source": "Harrison marine chronometer, 18th c. — Sobel, Longitude",
+          "ok": true
+        },
+        {
+          "claim": "빈 바다를 그림으로 채움",
+          "source": "Cartographic horror vacui — history of cartography",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "0d2797f6-8752-4ca5-8fec-625a668a489e",
+      "content_hash": "e6027eae855804e6f4c45efe1d821044c9758ccf38a9c3d14ffb07e2863e7adf",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류 없음. \"An atoll was reported once, perhaps a bank of cloud on a far edge\"는 압축적이나 허용"
+    },
+    {
+      "article_id": "12e7cbc5-c8a3-4017-872c-8a6fe3a735d0",
+      "content_hash": "b4325a31bd2603cfe988435f24ce1fb399a03661835c20cf23405d096824b0ce",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 3개 확인",
+      "evidence": [
+        {
+          "claim": "두꺼운 벽 열용량이 실내 열 도달을 늦춤",
+          "source": "Thermal mass/time lag — building physics (e.g. Givoni, Climate Considerations in Building)",
+          "ok": true
+        },
+        {
+          "claim": "중정이 통풍을 유도",
+          "source": "Courtyard passive cooling — vernacular architecture literature",
+          "ok": true
+        },
+        {
+          "claim": "값싼 냉방 보급 후 얇은 벽·넓은 유리 건물 확산",
+          "source": "International Style & air conditioning — Banham, The Architecture of the Well-Tempered Environment",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "12e7cbc5-c8a3-4017-872c-8a6fe3a735d0",
+      "content_hash": "b4325a31bd2603cfe988435f24ce1fb399a03661835c20cf23405d096824b0ce",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류 없음"
+    },
+    {
+      "article_id": "14f3da0e-64ec-4f41-9b05-a09c9440a889",
+      "content_hash": "57b965a674bd17abb69af3f10eb57108ebbac1bafc9f54748f249d3dc7af4f19",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 2개 확인",
+      "evidence": [
+        {
+          "claim": "힘줄·연골은 혈류가 적어 근육보다 늦게 적응",
+          "source": "Magnusson et al. 2010 Nat Rev Rheumatol; tendon adaptation slower than muscle",
+          "ok": true
+        },
+        {
+          "claim": "급격한 부하 증가가 정강이 통증(뼈 스트레스)을 부름",
+          "source": "Medial tibial stress syndrome / training load — sports medicine literature",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "14f3da0e-64ec-4f41-9b05-a09c9440a889",
+      "content_hash": "57b965a674bd17abb69af3f10eb57108ebbac1bafc9f54748f249d3dc7af4f19",
+      "gate": "O6",
+      "verdict": "FAIL",
+      "reason": "2문단 \"Muscle strength comes first, as Sam found and deep tendon and cartilage repair comes last.\" 쉼표 누락으로 문장 구조가 깨짐 · \"So each step met an old bone\"은 뜻이 불명확 — 고쳐 쓰기"
+    },
+    {
+      "article_id": "155bba58-2ddc-45c2-9057-292f6b4bbd7c",
+      "content_hash": "78a0244ebb5ba3260b56f2263b37b612e3fb084c936598ca80031320055f301d",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 2개 확인",
+      "evidence": [
+        {
+          "claim": "눈에 띄는 경고색(경계색)은 맛없음/독을 알림",
+          "source": "Aposematism — Ruxton, Sherratt & Speed, Avoiding Attack (2004)",
+          "ok": true
+        },
+        {
+          "claim": "포식자는 학습으로 경고 신호를 믿거나 버림(정직성 필요)",
+          "source": "Batesian mimicry frequency dependence — same source",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "155bba58-2ddc-45c2-9057-292f6b4bbd7c",
+      "content_hash": "78a0244ebb5ba3260b56f2263b37b612e3fb084c936598ca80031320055f301d",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류 없음"
+    },
+    {
+      "article_id": "15eb97d9-bbe8-414e-a198-3514c91f7f6d",
+      "content_hash": "f23a2de6b2a7205d278ef71bdd7d81c6bb535574c34a765d5ceeb463547a8d2b",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "일반 주장 1개 확인",
+      "evidence": [
+        {
+          "claim": "모호하고 시작이 불분명한 과제가 미루기를 부름",
+          "source": "Steel 2007 Psychol Bull (task aversiveness); implementation intentions — Gollwitzer 1999",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "15eb97d9-bbe8-414e-a198-3514c91f7f6d",
+      "content_hash": "f23a2de6b2a7205d278ef71bdd7d81c6bb535574c34a765d5ceeb463547a8d2b",
+      "gate": "O6",
+      "verdict": "FAIL",
+      "reason": "따옴표 누락: \"Nothing about the words write the report tells her…\", \"such as open the folder and list three headings\" — 인용 구절을 따옴표로 묶어야 문장이 읽힘"
+    },
+    {
+      "article_id": "19423bc2-9b84-4299-a425-3b9cdb89b13a",
+      "content_hash": "963b6c858d29a793a35eb65456fbb62c84bdf04b23de5890b6dfb2e700435ea1",
+      "gate": "O2",
+      "verdict": "FAIL",
+      "reason": "단일 대기열 원리는 맞으나 수치 주장 확인 불가",
+      "evidence": [
+        {
+          "claim": "단일 대기열은 평균 대기는 비슷하고 편차·불공정을 줄임",
+          "source": "Queueing theory (M/M/c vs c×M/M/1); Larson 1987 Operations Research \"Perspectives on Queues\"",
+          "ok": true
+        },
+        {
+          "claim": "\"Complaints, on the other hand, fell by half\"",
+          "source": "출처 없는 구체 수치 — 확인 불가",
+          "ok": false
+        },
+        {
+          "claim": "은행이 먼저 직원 속도를 높이는 방법을 시도함",
+          "source": "서술된 역사 순서 확인 불가",
+          "ok": false
+        }
+      ]
+    },
+    {
+      "article_id": "19423bc2-9b84-4299-a425-3b9cdb89b13a",
+      "content_hash": "963b6c858d29a793a35eb65456fbb62c84bdf04b23de5890b6dfb2e700435ea1",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류 없음"
+    },
+    {
+      "article_id": "1abb7054-32dc-43d2-a091-df906ffe7a00",
+      "content_hash": "c26ac4a498f6cbaa2cae3a225f67bc0879d522e911b048989e1fb484f3e5d1fb",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "일반 주장 1개 확인",
+      "evidence": [
+        {
+          "claim": "옛 축제가 수확·동지·파종 등 농사력 전환점에 놓임",
+          "source": "Agricultural calendar festivals — e.g. Hutton, The Stations of the Sun (1996)",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "1abb7054-32dc-43d2-a091-df906ffe7a00",
+      "content_hash": "c26ac4a498f6cbaa2cae3a225f67bc0879d522e911b048989e1fb484f3e5d1fb",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류 없음"
+    },
+    {
+      "article_id": "1eb76748-ab4b-455f-9813-08a61d7c09d5",
+      "content_hash": "166a997c6f29f43e41fbab836defbe2cdd39a02c128c669002bb7f5742c93ee6",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 3개 확인",
+      "evidence": [
+        {
+          "claim": "계절 털갈이로 여름엔 얼룩, 겨울엔 흰색(뇌조 등)",
+          "source": "Seasonal moult, rock ptarmigan — ornithology references",
+          "ok": true
+        },
+        {
+          "claim": "밝은 신호를 날개·옆구리 아래 숨기고 구애 때 드러냄",
+          "source": "Concealed signals/crest display — Hill & McGraw, Bird Coloration (2006)",
+          "ok": true
+        },
+        {
+          "claim": "새끼 사슴은 반점 위장을 유지",
+          "source": "Fawn spotting crypsis — mammalogy references",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "1eb76748-ab4b-455f-9813-08a61d7c09d5",
+      "content_hash": "166a997c6f29f43e41fbab836defbe2cdd39a02c128c669002bb7f5742c93ee6",
+      "gate": "O6",
+      "verdict": "FAIL",
+      "reason": "1문단 \"To leave a fawn behind, it must be noticed by others of its kind\" — fawn(새끼 사슴)을 동물 일반의 자손 뜻으로 오용 · \"drab white in the snow\" 흰색을 drab로 지칭해 모순 — 고쳐 쓰기"
+    },
+    {
+      "article_id": "236dcc15-dfa6-4ce1-bfd2-3d323044a1ab",
+      "content_hash": "369550bbea8f8288cd1dad58e442c2ddb44ba08dd59843a36347f3c162e9a44f",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "일반 주장 1개 확인",
+      "evidence": [
+        {
+          "claim": "문자 이전 구전 노래는 반복이 기억을 도움",
+          "source": "Rubin, Memory in Oral Traditions (1995)",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "236dcc15-dfa6-4ce1-bfd2-3d323044a1ab",
+      "content_hash": "369550bbea8f8288cd1dad58e442c2ddb44ba08dd59843a36347f3c162e9a44f",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류 없음"
+    },
+    {
+      "article_id": "249a1542-3380-487f-a670-4e8ed183b7de",
+      "content_hash": "f87be30382ddb3639a6927a38eec613e63539d34a0974f42ff4d6f3593f9fe4e",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 3개 확인",
+      "evidence": [
+        {
+          "claim": "하중을 받는 뼈는 굵어지고 쓰지 않으면 줄어듦",
+          "source": "Wolff's law; disuse osteoporosis — bone physiology",
+          "ok": true
+        },
+        {
+          "claim": "깁스 후 팔이 가늘어지고 다시 회복",
+          "source": "Disuse muscle atrophy & recovery — rehabilitation literature",
+          "ok": true
+        },
+        {
+          "claim": "안전하면 조기 운동 권장, 노년 근력운동 중요",
+          "source": "Early mobilisation guidelines; WHO physical activity guidelines 2020",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "249a1542-3380-487f-a670-4e8ed183b7de",
+      "content_hash": "f87be30382ddb3639a6927a38eec613e63539d34a0974f42ff4d6f3593f9fe4e",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류 없음"
+    },
+    {
+      "article_id": "28a24896-34b8-44c5-a939-c8f8c858d6a7",
+      "content_hash": "5c90d5cbdc2f81dacc18b41b6812349d2ddaf1ca1ee354495b6b5752b8a16eba",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "일반 주장 1개 확인",
+      "evidence": [
+        {
+          "claim": "남을 따르는 줄은 정보가 없을 때 잘못된 다수(정보 폭포)를 만듦",
+          "source": "Bikhchandani, Hirshleifer & Welch 1992 J Polit Econ (information cascades)",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "28a24896-34b8-44c5-a939-c8f8c858d6a7",
+      "content_hash": "5c90d5cbdc2f81dacc18b41b6812349d2ddaf1ca1ee354495b6b5752b8a16eba",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류 없음"
+    },
+    {
+      "article_id": "28fb2bb0-abe5-4719-80b0-b14b975b56ca",
+      "content_hash": "483b4ef5a8f0659dded604e9ad56ae96d3805f0f3d8e8dfd0673159e523fbec4",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 2개 확인",
+      "evidence": [
+        {
+          "claim": "짧은 중단 뒤 원래 작업 복귀에 시간이 더 걸림",
+          "source": "Mark, Gudith & Klocke 2008 CHI \"The cost of interrupted work\"",
+          "ok": true
+        },
+        {
+          "claim": "계획된 휴식은 도움이 됨",
+          "source": "Micro-break research — Albulescu et al. 2022 PLoS ONE",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "28fb2bb0-abe5-4719-80b0-b14b975b56ca",
+      "content_hash": "483b4ef5a8f0659dded604e9ad56ae96d3805f0f3d8e8dfd0673159e523fbec4",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류 없음"
+    },
+    {
+      "article_id": "290e77d9-d82b-4a71-a4c4-ea195ebf3231",
+      "content_hash": "08ab7ee44d4ffbd8f651e5151d175d4994b8c44e6596cd1a91d2bf0131d7118d",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 3개 확인",
+      "evidence": [
+        {
+          "claim": "시계가 비싸던 시기 종소리로 시간을 알림",
+          "source": "Dohrn-van Rossum, History of the Hour (1996)",
+          "ok": true
+        },
+        {
+          "claim": "빠르고 끊긴 종소리가 화재 경보",
+          "source": "Tocsin/alarm bell — same",
+          "ok": true
+        },
+        {
+          "claim": "철도·시장이 공통 표준시를 필요로 함",
+          "source": "Railway time, 1840s Britain — Bartky, Selling the True Time",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "290e77d9-d82b-4a71-a4c4-ea195ebf3231",
+      "content_hash": "08ab7ee44d4ffbd8f651e5151d175d4994b8c44e6596cd1a91d2bf0131d7118d",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류 없음"
+    },
+    {
+      "article_id": "2f1edc96-fa03-4df8-97cc-c46d4fdce677",
+      "content_hash": "167997f2aa59cba9c85ce945b48223b6ac338783089eb1289955933edc51415f",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 2개 확인",
+      "evidence": [
+        {
+          "claim": "넘쳐흐르면(overtopping) 둑이 무너짐",
+          "source": "Embankment dam failure modes — ICOLD Bulletin 99",
+          "ok": true
+        },
+        {
+          "claim": "방수로·수문으로 큰물을 내보냄",
+          "source": "Spillway/sluice gate design — hydraulic engineering",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "2f1edc96-fa03-4df8-97cc-c46d4fdce677",
+      "content_hash": "167997f2aa59cba9c85ce945b48223b6ac338783089eb1289955933edc51415f",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류 없음"
+    },
+    {
+      "article_id": "3061c5c7-bdf3-4d99-9ab7-37997f29df03",
+      "content_hash": "3ef9d1a7edd8b2091b52485220b6ba821a2809e220ae1b58a451e68498fa7d76",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 1개 확인",
+      "evidence": [
+        {
+          "claim": "의도된 약한 부품(전단핀·퓨즈)이 먼저 끊겨 장비를 보호",
+          "source": "Shear pin / mechanical fuse — machine design (Shigley)",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "3061c5c7-bdf3-4d99-9ab7-37997f29df03",
+      "content_hash": "3ef9d1a7edd8b2091b52485220b6ba821a2809e220ae1b58a451e68498fa7d76",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류 없음"
+    },
+    {
+      "article_id": "31e3b65f-7dc7-49d5-923e-760573b2ed0b",
+      "content_hash": "b70d52803af27e64dfb314fc8099e1b878806a4d92216932098742c3fd915e2a",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 2개 확인",
+      "evidence": [
+        {
+          "claim": "무대 위 반사판(음향 셸)이 뒷줄로 소리를 보냄",
+          "source": "Beranek, Concert Halls and Opera Houses (2004)",
+          "ok": true
+        },
+        {
+          "claim": "계단식 객석이 직접음 시선을 확보",
+          "source": "Raked seating sightlines/acoustics — same",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "31e3b65f-7dc7-49d5-923e-760573b2ed0b",
+      "content_hash": "b70d52803af27e64dfb314fc8099e1b878806a4d92216932098742c3fd915e2a",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류 없음"
+    },
+    {
+      "article_id": "35a0e843-b26f-43a7-8be6-f2880d1e5ba4",
+      "content_hash": "f91736300fef710b20eb9b8084d5463fb72ffb44f47b8b54ceb3138cb905a710",
+      "gate": "O2",
+      "verdict": "FAIL",
+      "reason": "반구 수면은 맞으나 자리 교대 주장 확인 불가",
+      "evidence": [
+        {
+          "claim": "새는 한쪽 뇌만 자고 뜬 눈이 깨어 있는 반구와 연결",
+          "source": "Rattenborg, Lima & Amlaner 1999 Nature \"Half-awake to the risk of predation\"",
+          "ok": true
+        },
+        {
+          "claim": "줄 끝 오리는 바깥쪽 눈을 뜸",
+          "source": "same study",
+          "ok": true
+        },
+        {
+          "claim": "끝의 새가 나중에 가운데로 옮기고 다른 새가 끝을 맡아 평생 감시를 나눔",
+          "source": "해당 연구는 끝의 새가 몸을 돌려 반대 눈을 뜬 것을 보고했을 뿐 자리 교대는 보고하지 않음 — 확인 불가",
+          "ok": false
+        }
+      ]
+    },
+    {
+      "article_id": "35a0e843-b26f-43a7-8be6-f2880d1e5ba4",
+      "content_hash": "f91736300fef710b20eb9b8084d5463fb72ffb44f47b8b54ceb3138cb905a710",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류 없음. \"in the absence of a full night\"는 다소 어색하나 허용"
+    },
+    {
+      "article_id": "385a8055-40b8-405b-a3e7-fb8c70a255ea",
+      "content_hash": "191da37e871ff067b3c8c41ac2b25694933b6b8999caaa2c69bd236dbd7782bb",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "일반 주장 1개 확인",
+      "evidence": [
+        {
+          "claim": "서식지 파편화가 과일 먹는 동물의 이동·먹이 행동을 바꾸고 유연한 개체가 남음",
+          "source": "Fahrig 2003 Annu Rev Ecol Evol Syst (habitat fragmentation)",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "385a8055-40b8-405b-a3e7-fb8c70a255ea",
+      "content_hash": "191da37e871ff067b3c8c41ac2b25694933b6b8999caaa2c69bd236dbd7782bb",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류 없음"
+    },
+    {
+      "article_id": "38ccecae-0cd5-42b9-8646-5a2726e01524",
+      "content_hash": "2a7156933f36f374981f5187028cbf7788b02af869bc96f1f0dbe585d1b5c85b",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "일반 주장 1개 확인",
+      "evidence": [
+        {
+          "claim": "작업 시간을 체계적으로 짧게 예측(계획 오류), 과거 실제 시간 참조가 교정",
+          "source": "Buehler, Griffin & Ross 1994 JPSP; Kahneman & Tversky reference-class forecasting",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "38ccecae-0cd5-42b9-8646-5a2726e01524",
+      "content_hash": "2a7156933f36f374981f5187028cbf7788b02af869bc96f1f0dbe585d1b5c85b",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류 없음"
+    },
+    {
+      "article_id": "3a45ce94-84f5-468c-9904-c9802b9b4704",
+      "content_hash": "f3f291a6d5170f360e9f30dc49d51eb16c11faf54b7403698db0e7634b87b74d",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 2개 확인",
+      "evidence": [
+        {
+          "claim": "목록 앞·끝이 잘 기억되고 중간이 약함",
+          "source": "Serial position effect — Murdock 1962 J Exp Psychol",
+          "ok": true
+        },
+        {
+          "claim": "초두는 시연, 최신은 단기 기억으로 설명",
+          "source": "Glanzer & Cunitz 1966",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "3a45ce94-84f5-468c-9904-c9802b9b4704",
+      "content_hash": "f3f291a6d5170f360e9f30dc49d51eb16c11faf54b7403698db0e7634b87b74d",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류 없음"
+    },
+    {
+      "article_id": "3d63f3df-33db-4fcf-a54b-10e5441d06ae",
+      "content_hash": "85e9cff79fd6b25bb8c0d7d7204342e36a5fa7e616ff67eb7747febcc4e02a45",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 2개 확인",
+      "evidence": [
+        {
+          "claim": "재독의 유창성은 학습 착각을 부름",
+          "source": "Bjork, Dunlosky & Kornell 2013 Annu Rev Psychol",
+          "ok": true
+        },
+        {
+          "claim": "책을 덮고 인출하면 장기 기억이 나음",
+          "source": "Roediger & Karpicke 2006 Psychol Sci",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "3d63f3df-33db-4fcf-a54b-10e5441d06ae",
+      "content_hash": "85e9cff79fd6b25bb8c0d7d7204342e36a5fa7e616ff67eb7747febcc4e02a45",
+      "gate": "O6",
+      "verdict": "FAIL",
+      "reason": "1문단 \"Open it a week before the exam, every line looks familiar, and we conclude…\" — 명령문과 절이 접속사 없이 이어져 비문(\"Open it…, and every line…\") · 2문단 \"check periodically what came out incorrectly\", \"yet its recall is still there\"는 부자연스러움 — 고쳐 쓰기"
+    },
+    {
+      "article_id": "3dd3f0fc-0585-4e33-81df-b17e82207b80",
+      "content_hash": "eded3c3bc8076ab930017f9dab1a05008b63565dfe42b18873d2e7a4fe2f37af",
+      "gate": "O2",
+      "verdict": "NA",
+      "reason": "이야기글(허구 인물·사건) — 검증할 사실 주장 없음"
+    },
+    {
+      "article_id": "3dd3f0fc-0585-4e33-81df-b17e82207b80",
+      "content_hash": "eded3c3bc8076ab930017f9dab1a05008b63565dfe42b18873d2e7a4fe2f37af",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류 없음. 대명사(he/him)가 두 인물 사이에서 다소 모호하나 문맥으로 해소"
+    },
+    {
+      "article_id": "42f6d343-a55b-4ed7-92bd-5c6417921986",
+      "content_hash": "be65c488e31a41b5f80e4c60d64d797f3012e5b411f1d52a6d5d5e95cb2c9b55",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 2개 확인",
+      "evidence": [
+        {
+          "claim": "단기 기억은 소수 항목만 잠깐 유지",
+          "source": "Cowan 2001 Behav Brain Sci",
+          "ok": true
+        },
+        {
+          "claim": "묶기(chunking)로 항목 크기를 키움, 번호를 묶어 인쇄",
+          "source": "Miller 1956 Psychol Rev",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "42f6d343-a55b-4ed7-92bd-5c6417921986",
+      "content_hash": "be65c488e31a41b5f80e4c60d64d797f3012e5b411f1d52a6d5d5e95cb2c9b55",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류 없음"
+    },
+    {
+      "article_id": "44e891c1-cebc-4f9d-ad4b-590d0c7cc3ca",
+      "content_hash": "db135b30fda57b2aed7d52836de8ded9434bbd4160a2a89ef1bc8d8094f0f659",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 3개 확인",
+      "evidence": [
+        {
+          "claim": "맑고 바람 없는 밤 복사냉각으로 이슬이 가장 많음",
+          "source": "Monteith 1957 QJRMS \"Dew\"; meteorology texts",
+          "ok": true
+        },
+        {
+          "claim": "구름은 복사열을 되돌려 이슬을 줄임",
+          "source": "same",
+          "ok": true
+        },
+        {
+          "claim": "건조 지역 생물이 이슬·안개 수분을 이용",
+          "source": "Namib fog/dew use — Seely 1979",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "44e891c1-cebc-4f9d-ad4b-590d0c7cc3ca",
+      "content_hash": "db135b30fda57b2aed7d52836de8ded9434bbd4160a2a89ef1bc8d8094f0f659",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류 없음"
+    },
+    {
+      "article_id": "4b367313-bc7e-4dd8-b3db-d30786217397",
+      "content_hash": "9fcd88cbeff960da6de44dc7015c5e2cc6c8473ec2f1c8bbf93e7cd76c040c2e",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "일반 주장 2개 확인",
+      "evidence": [
+        {
+          "claim": "구전 노래의 반복 후렴이 기억과 합창을 도움",
+          "source": "Rubin, Memory in Oral Traditions (1995)",
+          "ok": true
+        },
+        {
+          "claim": "노동요·뱃노래의 반복 외침(call-and-response)",
+          "source": "Sea shanty tradition — Hugill, Shanties from the Seven Seas",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "4b367313-bc7e-4dd8-b3db-d30786217397",
+      "content_hash": "9fcd88cbeff960da6de44dc7015c5e2cc6c8473ec2f1c8bbf93e7cd76c040c2e",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류 없음"
+    },
+    {
+      "article_id": "4d70041c-2f46-46b6-83b5-013c50dbca23",
+      "content_hash": "5d80930c730fba3107434d50e182cd44884603765f44bc5746893672aba8a95c",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 2개 확인",
+      "evidence": [
+        {
+          "claim": "같은 위도라도 해류(멕시코 만류 등)로 겨울이 크게 다름",
+          "source": "Seager et al. 2002 QJRMS; Gulf Stream & NW Europe climate",
+          "ok": true
+        },
+        {
+          "claim": "물은 공기보다 열을 오래 저장",
+          "source": "Specific heat of water — physics",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "4d70041c-2f46-46b6-83b5-013c50dbca23",
+      "content_hash": "5d80930c730fba3107434d50e182cd44884603765f44bc5746893672aba8a95c",
+      "gate": "O6",
+      "verdict": "FAIL",
+      "reason": "1문단 \"sit the same distance from the middle of the planet\" — 위도를 뜻하려면 \"from the equator\"여야 함(지구 중심까지 거리로 읽혀 오해) — 고쳐 쓰기"
+    },
+    {
+      "article_id": "4daf5001-4c44-420f-9b93-ca65b2b94ef4",
+      "content_hash": "624f907eae0e36b133737123320a6cc4c497802a7cca6d2349c69f0feef6f80f",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 2개 확인",
+      "evidence": [
+        {
+          "claim": "예전 7±2에서 현재 약 4로 수정",
+          "source": "Miller 1956; Cowan 2001 Behav Brain Sci",
+          "ok": true
+        },
+        {
+          "claim": "한 항목의 크기는 지식(chunking)에 따라 달라짐",
+          "source": "Chase & Simon 1973",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "4daf5001-4c44-420f-9b93-ca65b2b94ef4",
+      "content_hash": "624f907eae0e36b133737123320a6cc4c497802a7cca6d2349c69f0feef6f80f",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류 없음. 마지막 \"is not short of room in the way it feels\"는 다소 어색하나 허용"
+    },
+    {
+      "article_id": "53b2139e-a524-4c74-af3a-ec314be08687",
+      "content_hash": "d7934ef4de63889e6fff49d4d0fd668e59a0e2d01f9571fd7c289ebe64d99c1e",
+      "gate": "O2",
+      "verdict": "FAIL",
+      "reason": "바람직한 어려움 개념은 맞으나 비유창 글꼴 효과·\"every repeat\" 주장이 틀림",
+      "evidence": [
+        {
+          "claim": "생성 효과·질문 선행이 기억을 도움",
+          "source": "Slamecka & Graf 1978; Richland et al. 2009 pretesting",
+          "ok": true
+        },
+        {
+          "claim": "\"desirable difficulty\" 용어",
+          "source": "Bjork 1994",
+          "ok": true
+        },
+        {
+          "claim": "살짝 깨진 글꼴 단어가 더 잘 기억되고 결과가 모든 반복에서 재현됨(\"kept appearing in every repeat\")",
+          "source": "Diemand-Yauman 2011 결과는 대규모 재현 실패 — Meyer et al. 2015 J Exp Psychol Gen; Xie et al. 2018 meta-analysis",
+          "ok": false
+        }
+      ]
+    },
+    {
+      "article_id": "53b2139e-a524-4c74-af3a-ec314be08687",
+      "content_hash": "d7934ef4de63889e6fff49d4d0fd668e59a0e2d01f9571fd7c289ebe64d99c1e",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류 없음"
+    },
+    {
+      "article_id": "55b44251-7592-4e1b-93a7-e7cce9a2ea1f",
+      "content_hash": "118a69ce1711bbb9e70d7cd7edb36c3d631a953d791cd2c8a31448ed6ab2d12b",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 2개 확인",
+      "evidence": [
+        {
+          "claim": "성은 직업·부친·지명 등 덧붙인 말에서 시작",
+          "source": "Hanks & Hodges, Dictionary of Surnames (1988)",
+          "ok": true
+        },
+        {
+          "claim": "세금·명부 기록이 성을 고정·세습시킴",
+          "source": "e.g. English poll taxes 1377–81 — Reaney, The Origin of English Surnames",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "55b44251-7592-4e1b-93a7-e7cce9a2ea1f",
+      "content_hash": "118a69ce1711bbb9e70d7cd7edb36c3d631a953d791cd2c8a31448ed6ab2d12b",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류 없음"
+    },
+    {
+      "article_id": "5bf69be1-39f3-42c5-b6a9-29f27dd37ddb",
+      "content_hash": "60201d19396b2d3d5c2c1b00912ae5b8ae907ae5943be97db45f67c67ffaf611",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 2개 확인",
+      "evidence": [
+        {
+          "claim": "로마 도로에 거리 숫자를 새긴 이정표",
+          "source": "Roman milestones (miliaria) — Chevallier, Roman Roads",
+          "ok": true
+        },
+        {
+          "claim": "자동차 시대 그림 표지로 언어 무관화",
+          "source": "1949 Geneva Protocol on Road Signs; 1968 Vienna Convention",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "5bf69be1-39f3-42c5-b6a9-29f27dd37ddb",
+      "content_hash": "60201d19396b2d3d5c2c1b00912ae5b8ae907ae5943be97db45f67c67ffaf611",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류 없음"
+    },
+    {
+      "article_id": "5c5e452c-dec5-4723-8924-f2346a56ffb2",
+      "content_hash": "5799799a2f0d1d3841f3624b3a98246a6843256e4e78fc85b0a8e9843d6a3a88",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 2개 확인",
+      "evidence": [
+        {
+          "claim": "누수는 이음매로 들어와 벽 뒤로 흐름",
+          "source": "Building envelope water management — Lstiburek, Building Science Corp.",
+          "ok": true
+        },
+        {
+          "claim": "겹침(shingle lap)·물끊기(drip edge)로 물길 제어",
+          "source": "same",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "5c5e452c-dec5-4723-8924-f2346a56ffb2",
+      "content_hash": "5799799a2f0d1d3841f3624b3a98246a6843256e4e78fc85b0a8e9843d6a3a88",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류 없음"
+    },
+    {
+      "article_id": "601214df-c6bc-4b40-b151-633c5a2e6f22",
+      "content_hash": "ab737c24037e11a260e2528cafa70846a27e6e57fa589c5bccc928d6f046214b",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 3개 확인",
+      "evidence": [
+        {
+          "claim": "미국 중부 1930년대 약 10년 더스트볼",
+          "source": "Worster, Dust Bowl (1979)",
+          "ok": true
+        },
+        {
+          "claim": "초원을 갈아 밀 재배 후 가뭄에 바람 침식",
+          "source": "same",
+          "ok": true
+        },
+        {
+          "claim": "등고선 경작·방풍림(Shelterbelt) 대응",
+          "source": "USDA Soil Conservation Service, Prairie States Forestry Project 1934",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "601214df-c6bc-4b40-b151-633c5a2e6f22",
+      "content_hash": "ab737c24037e11a260e2528cafa70846a27e6e57fa589c5bccc928d6f046214b",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류 없음"
+    },
+    {
+      "article_id": "61e9319a-d2d0-42b2-8338-4ed0c7117234",
+      "content_hash": "05324ca8bf5b72e59b571475400e8a2b1aed964bdaed25a8d415d648b772b50d",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 2개 확인",
+      "evidence": [
+        {
+          "claim": "닭 등 새의 서열(pecking order)이 싸움을 줄임",
+          "source": "Schjelderup-Ebbe 1922",
+          "ok": true
+        },
+        {
+          "claim": "물고기 떼는 이웃과 간격·방향을 맞춤",
+          "source": "Partridge 1982 Sci Am \"The structure and function of fish schools\"",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "61e9319a-d2d0-42b2-8338-4ed0c7117234",
+      "content_hash": "05324ca8bf5b72e59b571475400e8a2b1aed964bdaed25a8d415d648b772b50d",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류 없음"
+    },
+    {
+      "article_id": "670f976d-e472-4256-8bc2-682cbbce841c",
+      "content_hash": "ae99c5a1c123129472746e9ab5f66c6efc1eae554fa194f8cf574113a53d3d80",
+      "gate": "O2",
+      "verdict": "FAIL",
+      "reason": "구조 서술 모순과 부정확한 보존법",
+      "evidence": [
+        {
+          "claim": "저장고·훈연·염장·발효로 겨울 식량 보존",
+          "source": "Food preservation history — Shephard, Pickled, Potted, and Canned (2000)",
+          "ok": true
+        },
+        {
+          "claim": "부엌 바닥 아래 저장실에 짚 지붕(thatch over a flagstone roof)이 있음",
+          "source": "바닥 아래 공간에 이엉 지붕은 모순 — 확인 불가",
+          "ok": false
+        },
+        {
+          "claim": "달걀을 식초에 보관",
+          "source": "전통 달걀 보존은 석회수·물유리(waterglass); 식초 절임은 삶은 달걀 — 부정확",
+          "ok": false
+        },
+        {
+          "claim": "damp air, brine, frost, spoilage가 음식을 망치는 네 요인",
+          "source": "brine은 보존 수단이지 위협이 아님 — 틀림",
+          "ok": false
+        }
+      ]
+    },
+    {
+      "article_id": "670f976d-e472-4256-8bc2-682cbbce841c",
+      "content_hash": "ae99c5a1c123129472746e9ab5f66c6efc1eae554fa194f8cf574113a53d3d80",
+      "gate": "O6",
+      "verdict": "FAIL",
+      "reason": "\"drawn from the loam the land offered\", \"Take away whatever feeds spoilage, mildew and frost\"(frost를 feed한다는 비논리), 마지막 \"It was about damp air, brine, frost and spoilage, the four things…\"가 의미상 비문 — 고쳐 쓰기"
+    },
+    {
+      "article_id": "6941f522-1361-49ab-8099-362a03f2435e",
+      "content_hash": "0234d9db946600961553b0340267e61edf33881c7f0960be01df061cb8a8dc12",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 1개 확인",
+      "evidence": [
+        {
+          "claim": "옛 카펫에서 한 무늬만 방향·색이 다른 경우가 있음",
+          "source": "Abrash and pattern irregularities in hand-knotted rugs — Eiland, Oriental Rugs: A Complete Guide (의도된 결함 신화는 본문이 단정하지 않음)",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "6941f522-1361-49ab-8099-362a03f2435e",
+      "content_hash": "0234d9db946600961553b0340267e61edf33881c7f0960be01df061cb8a8dc12",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류 없음"
+    },
+    {
+      "article_id": "6e0ed9df-9b30-458a-a8ac-fa8717525050",
+      "content_hash": "a95d33f8be8c1e6c486b474f761c5aacfb2be4ac7dfc883122a24ab9bedffdbf",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 2개 확인",
+      "evidence": [
+        {
+          "claim": "금속 원기와 사본으로 단위 보급",
+          "source": "International Prototype Metre/Kilogram, 1889 — BIPM",
+          "ok": true
+        },
+        {
+          "claim": "현재 단위는 물리 상수로 정의",
+          "source": "2019 SI redefinition — BIPM SI Brochure 9th ed.",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "6e0ed9df-9b30-458a-a8ac-fa8717525050",
+      "content_hash": "a95d33f8be8c1e6c486b474f761c5aacfb2be4ac7dfc883122a24ab9bedffdbf",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류 없음"
+    },
+    {
+      "article_id": "761262a2-992d-470c-b403-bc14b24a7de9",
+      "content_hash": "844f14b38872ed98b05217df0f29543217db42d541b4715acb8ef3853fd25641",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 2개 확인",
+      "evidence": [
+        {
+          "claim": "의자가 높아 발이 뜨면 허벅지 아래·허리에 압력",
+          "source": "Ergonomic seat height guidance — OSHA computer workstations eTool",
+          "ok": true
+        },
+        {
+          "claim": "발받침으로 하중 분산, 자세 변화가 중요",
+          "source": "same; prolonged sitting literature",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "761262a2-992d-470c-b403-bc14b24a7de9",
+      "content_hash": "844f14b38872ed98b05217df0f29543217db42d541b4715acb8ef3853fd25641",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류 없음"
+    },
+    {
+      "article_id": "77704065-050a-4872-8b25-cd8b6d1e446c",
+      "content_hash": "249108569c31e5f1e5b779eb49dd85371c8c2ece936df5cd56cddd799ce6664b",
+      "gate": "O2",
+      "verdict": "FAIL",
+      "reason": "잭래빗 꼬리 방열 주장이 틀림",
+      "evidence": [
+        {
+          "claim": "북극여우가 꼬리로 주둥이를 덮어 보온",
+          "source": "Arctic fox thermoregulation — Prestrud 1991 Arctic",
+          "ok": true
+        },
+        {
+          "claim": "고양이 꼬리 세움은 친화 신호",
+          "source": "Cafazzo & Natoli 2009 Behav Processes",
+          "ok": true
+        },
+        {
+          "claim": "거미원숭이 감는 꼬리",
+          "source": "Prehensile tail, Ateles",
+          "ok": true
+        },
+        {
+          "claim": "사막 잭래빗은 꼬리 피부로 열을 방출",
+          "source": "잭래빗 방열 기관은 큰 귀(꼬리 아님) — Hill & Veghte 1976 Science \"Jackrabbit ears\"",
+          "ok": false
+        }
+      ]
+    },
+    {
+      "article_id": "77704065-050a-4872-8b25-cd8b6d1e446c",
+      "content_hash": "249108569c31e5f1e5b779eb49dd85371c8c2ece936df5cd56cddd799ce6664b",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류 없음"
+    },
+    {
+      "article_id": "77c72f0e-bd64-4a11-9a26-20065a2eff2f",
+      "content_hash": "37bdfea3d91c509dc48398a5b60ac77f86bc1a08d8b28547c821db1e22831f22",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 2개 확인",
+      "evidence": [
+        {
+          "claim": "유령 섬이 지도 복제로 오래 남음",
+          "source": "Phantom islands — Brooke-Hitching, The Phantom Atlas (2016)",
+          "ok": true
+        },
+        {
+          "claim": "지도 제작자는 항해자 보고에 의존",
+          "source": "History of cartography — Harley & Woodward",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "77c72f0e-bd64-4a11-9a26-20065a2eff2f",
+      "content_hash": "37bdfea3d91c509dc48398a5b60ac77f86bc1a08d8b28547c821db1e22831f22",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류 없음"
+    },
+    {
+      "article_id": "784a7e38-5d7a-4587-8f22-0313ec1bcf34",
+      "content_hash": "474b438e29b52e8f91d2d486d9fd60f58d423fea8c76ce3845bd066c647f8617",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 2개 확인",
+      "evidence": [
+        {
+          "claim": "재활용 알루미늄은 신생산 에너지의 작은 일부(약 5%)",
+          "source": "International Aluminium Institute",
+          "ok": true
+        },
+        {
+          "claim": "플라스틱 다수는 회수 가치가 분류비보다 낮아 재활용 저조",
+          "source": "OECD Global Plastics Outlook 2022",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "784a7e38-5d7a-4587-8f22-0313ec1bcf34",
+      "content_hash": "474b438e29b52e8f91d2d486d9fd60f58d423fea8c76ce3845bd066c647f8617",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류 없음"
+    },
+    {
+      "article_id": "7ef71b3e-394d-4089-8aa5-ffb6b9d5079d",
+      "content_hash": "f740a517a143a24761fd0a43c158ad4a75d7297733619bb380db5b201ac5b1fa",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 1개 확인",
+      "evidence": [
+        {
+          "claim": "숙련자는 시선을 공의 낙하 예측 지점으로 먼저 옮김",
+          "source": "Land & McLeod 2000 Nat Neurosci (cricket); Mann et al. 2013",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "7ef71b3e-394d-4089-8aa5-ffb6b9d5079d",
+      "content_hash": "f740a517a143a24761fd0a43c158ad4a75d7297733619bb380db5b201ac5b1fa",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류 없음. \"in the outfield\" 반복은 다소 어색하나 허용"
+    },
+    {
+      "article_id": "7f25b9d7-2a38-470b-9af6-c93ac7308041",
+      "content_hash": "f5182725167472e9a7db20352b66e340961c531324a5999180389adc9a548714",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 1개 확인",
+      "evidence": [
+        {
+          "claim": "같은 판을 주름 지게 하면 휨 강성이 크게 증가",
+          "source": "Corrugated sheet second moment of area — Roark, Formulas for Stress and Strain",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "7f25b9d7-2a38-470b-9af6-c93ac7308041",
+      "content_hash": "f5182725167472e9a7db20352b66e340961c531324a5999180389adc9a548714",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류 없음"
+    },
+    {
+      "article_id": "800644c6-88db-40d2-9159-c2c43f59f582",
+      "content_hash": "2413857636987465a0a011d695d69a260b0ab66ac2fb7d5f465b9037847403f1",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 2개 확인",
+      "evidence": [
+        {
+          "claim": "도시마다 다른 도량형, 공공 건물의 표준 원기와 대조",
+          "source": "Zupko, British Weights and Measures (1977)",
+          "ok": true
+        },
+        {
+          "claim": "지역 통일 표준이 교역을 넓힘",
+          "source": "same; Kula, Measures and Men",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "800644c6-88db-40d2-9159-c2c43f59f582",
+      "content_hash": "2413857636987465a0a011d695d69a260b0ab66ac2fb7d5f465b9037847403f1",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류 없음"
+    },
+    {
+      "article_id": "819c9cbf-658e-42b6-b014-c41a5369aa75",
+      "content_hash": "cd667e277b66fdef7fe90a3d0325831ee59f9044b3505ddc049755192a64a00d",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "일반 주장 1개 확인",
+      "evidence": [
+        {
+          "claim": "시점(카메라 높이)이 대상 인식을 바꿈",
+          "source": "Camera angle & perceived power — Mandell & Shaw 1973; Kraft 1987",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "819c9cbf-658e-42b6-b014-c41a5369aa75",
+      "content_hash": "cd667e277b66fdef7fe90a3d0325831ee59f9044b3505ddc049755192a64a00d",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류 없음"
+    },
+    {
+      "article_id": "83f205c9-e2c9-4cfb-96b9-d13c158bcc2d",
+      "content_hash": "9c4c17208da84e4be624a0c6c33baac7836576a7920ae61fd626cf8b194901a4",
+      "gate": "O2",
+      "verdict": "FAIL",
+      "reason": "최종 정의 서술이 낡음",
+      "evidence": [
+        {
+          "claim": "큐빗 등 신체 단위 사용",
+          "source": "Cubit — history of measurement",
+          "ok": true
+        },
+        {
+          "claim": "백금 원기 막대",
+          "source": "International Prototype Metre 1889",
+          "ok": true
+        },
+        {
+          "claim": "\"In the end units were defined by a wavelength\"(최종 상태로 서술)",
+          "source": "파장 정의(크립톤-86, 1960)는 1983년 빛의 속도 정의로 대체됨 — BIPM",
+          "ok": false
+        }
+      ]
+    },
+    {
+      "article_id": "83f205c9-e2c9-4cfb-96b9-d13c158bcc2d",
+      "content_hash": "9c4c17208da84e4be624a0c6c33baac7836576a7920ae61fd626cf8b194901a4",
+      "gate": "O6",
+      "verdict": "FAIL",
+      "reason": "\"an assay confirmed the copies\" — assay(금속 순도 분석)를 길이 검정에 오용 · \"the prototype died with the ruler\" · \"a wavelength anyone could standardise again\"이 부자연스러움 — 고쳐 쓰기"
+    },
+    {
+      "article_id": "856f21f5-2d62-4fe5-a771-2403fa6bf2e8",
+      "content_hash": "51714d9737b30d1cfdcfa5d57e5983de44e267e840416748d64f7e29036e74aa",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "일반 주장 1개 확인",
+      "evidence": [
+        {
+          "claim": "재독보다 인출 연습이 기억에 유리, 유창성은 잘못된 신호",
+          "source": "Karpicke & Roediger 2008 Science",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "856f21f5-2d62-4fe5-a771-2403fa6bf2e8",
+      "content_hash": "51714d9737b30d1cfdcfa5d57e5983de44e267e840416748d64f7e29036e74aa",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류 없음"
+    },
+    {
+      "article_id": "8946e82f-becd-4a1e-868a-9b4cc85ad630",
+      "content_hash": "45ca28d1b48947b7047d0a6155c08a0049ca810dbfa3bb3725c891467ed6e618",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 3개 확인",
+      "evidence": [
+        {
+          "claim": "대부분 해안에서 하루 두 번 만조",
+          "source": "Semidiurnal tides — NOAA Tides and Currents tutorial",
+          "ok": true
+        },
+        {
+          "claim": "달 반대쪽에도 조석 팽대부",
+          "source": "NOAA tutorial",
+          "ok": true
+        },
+        {
+          "claim": "한 달에 두 번 조차가 작은 소조(neap)",
+          "source": "NOAA tutorial",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "8946e82f-becd-4a1e-868a-9b4cc85ad630",
+      "content_hash": "45ca28d1b48947b7047d0a6155c08a0049ca810dbfa3bb3725c891467ed6e618",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류 없음"
+    },
+    {
+      "article_id": "8adde132-9e83-4cba-ba15-7ac1641cd636",
+      "content_hash": "c566c7c4aba2d86ff7413c1bb08888491818fd8e902aecbceb6ee586b1a93adf",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "일반 주장 2개 확인",
+      "evidence": [
+        {
+          "claim": "같은 시간을 나눠 쉬면 기억이 나음",
+          "source": "Cepeda et al. 2006 Psychol Bull (distributed practice)",
+          "ok": true
+        },
+        {
+          "claim": "휴식 중 기억 공고화",
+          "source": "Dewar et al. 2012 Psychol Sci (wakeful rest)",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "8adde132-9e83-4cba-ba15-7ac1641cd636",
+      "content_hash": "c566c7c4aba2d86ff7413c1bb08888491818fd8e902aecbceb6ee586b1a93adf",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류 없음"
+    },
+    {
+      "article_id": "8eac69a9-dc56-45aa-8253-ac3c78c12761",
+      "content_hash": "b76be06f21d2f1739928a85c7f1dc57afb622447e96b69d660e7199b23d8bc78",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 2개 확인",
+      "evidence": [
+        {
+          "claim": "근육 에너지 대부분이 열이 됨",
+          "source": "Muscle efficiency ~20–25% — exercise physiology",
+          "ok": true
+        },
+        {
+          "claim": "땀 증발이 큰 열을 가져감, 수분 보충 필요",
+          "source": "Latent heat of vaporization; ACSM fluid replacement position stand 2007",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "8eac69a9-dc56-45aa-8253-ac3c78c12761",
+      "content_hash": "b76be06f21d2f1739928a85c7f1dc57afb622447e96b69d660e7199b23d8bc78",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류 없음"
+    },
+    {
+      "article_id": "93050e8e-fb30-4927-b731-5b5301e78655",
+      "content_hash": "794f91e4ab7ca266994d2c6445951af5e532621b29526ed4c1a085e89a948b67",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 2개 확인",
+      "evidence": [
+        {
+          "claim": "미생물은 물 없이 증식 못함(수분 활성도)",
+          "source": "Water activity — Jay, Modern Food Microbiology",
+          "ok": true
+        },
+        {
+          "claim": "소금은 삼투로 물을 빼냄",
+          "source": "same",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "93050e8e-fb30-4927-b731-5b5301e78655",
+      "content_hash": "794f91e4ab7ca266994d2c6445951af5e532621b29526ed4c1a085e89a948b67",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류 없음"
+    },
+    {
+      "article_id": "933f30c6-204e-46ca-86a9-1f2a6fb2911d",
+      "content_hash": "1a9f7e031b9b2085a83d4cb898f21bee519c861c1faf959b1e1a8924fc0f6809",
+      "gate": "O2",
+      "verdict": "FAIL",
+      "reason": "바퀴살 하중 서술이 틀림",
+      "evidence": [
+        {
+          "claim": "얇은 살은 미는 힘엔 약하고 당기는 힘엔 강함",
+          "source": "Brandt, The Bicycle Wheel",
+          "ok": true
+        },
+        {
+          "claim": "\"the rim will hang from the wires above the hub while the lower wires go slack\"",
+          "source": "하중은 허브 아래 살의 장력 감소로 지지되며(허브가 아래 살 위에 \"서 있음\") 아래 살은 정상 사용에서 느슨해지지 않음 — Brandt, The Bicycle Wheel",
+          "ok": false
+        }
+      ]
+    },
+    {
+      "article_id": "933f30c6-204e-46ca-86a9-1f2a6fb2911d",
+      "content_hash": "1a9f7e031b9b2085a83d4cb898f21bee519c861c1faf959b1e1a8924fc0f6809",
+      "gate": "O6",
+      "verdict": "FAIL",
+      "reason": "\"Look at a bicycle chassis in a garage\" — 자전거엔 chassis가 아닌 frame/wheel · \"A cog made stronger\" 문맥 부적합 · \"the rim will hang from the wires above the hub\" 의미 오류 — 고쳐 쓰기"
+    },
+    {
+      "article_id": "94fc070d-43de-46ca-8bc9-b86e15ac4652",
+      "content_hash": "c5529fe31a3cd3833c9c194a9095b2cee580f995f0e2d18022c5ee805c030700",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 2개 확인",
+      "evidence": [
+        {
+          "claim": "호박(amber)·향신료·비단이 먼 거리 교역됨",
+          "source": "Amber Road; Silk Road — Frankopan, The Silk Roads",
+          "ok": true
+        },
+        {
+          "claim": "전근대 대부분 사람은 고향 근처에 머묾",
+          "source": "Historical demography — Laslett, The World We Have Lost",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "94fc070d-43de-46ca-8bc9-b86e15ac4652",
+      "content_hash": "c5529fe31a3cd3833c9c194a9095b2cee580f995f0e2d18022c5ee805c030700",
+      "gate": "O6",
+      "verdict": "FAIL",
+      "reason": "\"A kiln-fired pitcher may turn up hundreds of miles from the kiln it was shaped from\" — 가마에서 빚지 않음(shaped/fired in) · \"A mule caravan of silk bales ran from quay to quay\" — 육상 대상이 부두 간을 달린다는 표현 부자연 — 고쳐 쓰기"
+    },
+    {
+      "article_id": "979b8bed-2088-4c26-acd9-b5b44dd29baf",
+      "content_hash": "e5853a07369f7009126095b43751655a53153bdc914eea6e7ec6f452c5d6cf08",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 2개 확인",
+      "evidence": [
+        {
+          "claim": "렘수면 중 뇌간이 운동 명령을 차단(근 무긴장)",
+          "source": "Peever & Fuller 2017 Curr Biol \"The biology of REM sleep\"",
+          "ok": true
+        },
+        {
+          "claim": "깨어날 때 잠시 움직이지 못함(수면 마비)",
+          "source": "Sharpless & Barber 2011 Sleep Med Rev",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "979b8bed-2088-4c26-acd9-b5b44dd29baf",
+      "content_hash": "e5853a07369f7009126095b43751655a53153bdc914eea6e7ec6f452c5d6cf08",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류 없음"
+    }
+  ]
+}

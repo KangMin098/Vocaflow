@@ -8,7 +8,7 @@
   {
     "slot": "lr2",
     "title": "Bath Time",
-    "content": "It is time for my bath.\nThe water is warm.\nMy yellow duck sits in the water.\nI wash my hands and my feet.\nMom washes my head.\nI put my face in the water.\nNow I am all clean.",
+    "content": "It is time to get clean.\nThe water is warm.\nMy yellow duck sits in the water.\nI wash my hands and my feet.\nMom washes my head.\nI put my head in the water.\nNow I am all clean.",
     "source_id": "original:v0-lr2"
   },
   {
@@ -20,19 +20,19 @@
   {
     "slot": "lr4",
     "title": "Rain Day",
-    "content": "It rains today.\nI put on my coat.\nI put on my red shoes.\nI jump in the water.\nJump, jump, jump!\nMy feet are wet.\nI do not care.\nI like the rain.",
+    "content": "It rains today.\nI put on my coat.\nI put on my red shoes.\nI jump in the water.\nJump, jump, jump!\nMy feet are cold.\nI do not care.\nI like the rain.",
     "source_id": "original:v0-lr4"
   },
   {
     "slot": "lr5",
     "title": "My Big Box",
-    "content": "Dad has a big box.\nI get into the box.\nNow it is a car.\nI drive my car fast.\nThen it is a boat.\nI sail on the sea.\nThen it is my house.",
+    "content": "Dad has a big box.\nI get into the box.\nNow it is a car.\nI drive my car fast.\nThen it is a boat.\nI go on the sea.\nThen it is my house.",
     "source_id": "original:v0-lr5"
   },
   {
     "slot": "lr6",
     "title": "Cake for Mom",
-    "content": "Today is Mom's birthday.\nDad and I make a cake.\nI put in the eggs.\nDad puts in the milk.\nWe wait and wait for the cake.\nWe put on five red candles.\nMom is so happy.",
+    "content": "Today is Mom's birthday.\nDad and I make a cake.\nI put in the eggs.\nDad puts in the milk.\nWe wait and wait for the cake.\nWe put five red flowers on top.\nMom is so happy.",
     "source_id": "original:v0-lr6"
   },
   {
@@ -44,7 +44,7 @@
   {
     "slot": "lr8",
     "title": "Night Night",
-    "content": "The sun is down.\nIt is night now.\nI see the moon in the window.\nMom reads me a story.\nI hold my bear.\nI close my eyes.\nGood night, Mom.",
+    "content": "The sun is down.\nIt is night now.\nI see the night sky in the window.\nMom reads me a story.\nI hold my bear.\nI close my eyes.\nGood night, Mom.",
     "source_id": "original:v0-lr8"
   },
   {
@@ -56,7 +56,7 @@
   {
     "slot": "lr10",
     "title": "Snow",
-    "content": "Look out the window!\nIt is snowing.\nThe ground is all white.\nI put on my hat and coat.\nI run outside.\nI make a big snowman.\nHe has a stick for a nose.",
+    "content": "Look out the window!\nIt is snowing.\nThe ground is all white.\nI put on my hat and coat.\nI run outside.\nI make a big ball of snow.\nThen I play in the snow all day.",
     "source_id": "original:v0-lr10"
   }
 ]

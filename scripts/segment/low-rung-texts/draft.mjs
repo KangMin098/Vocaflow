@@ -10,7 +10,7 @@ export const drafts = [
  {
   "rung": 0,
   "title": "Bath Time",
-  "body": "It is time for my bath.\nThe water is warm.\nMy yellow duck sits in the water.\nI wash my hands and my feet.\nMom washes my head.\nI put my face in the water.\nNow I am all clean.",
+  "body": "It is time to get clean.\nThe water is warm.\nMy yellow duck sits in the water.\nI wash my hands and my feet.\nMom washes my head.\nI put my head in the water.\nNow I am all clean.",
   "review_applied": true
  },
  {
@@ -22,19 +22,19 @@ export const drafts = [
  {
   "rung": 0,
   "title": "Rain Day",
-  "body": "It rains today.\nI put on my coat.\nI put on my red shoes.\nI jump in the water.\nJump, jump, jump!\nMy feet are wet.\nI do not care.\nI like the rain.",
+  "body": "It rains today.\nI put on my coat.\nI put on my red shoes.\nI jump in the water.\nJump, jump, jump!\nMy feet are cold.\nI do not care.\nI like the rain.",
   "review_applied": true
  },
  {
   "rung": 0,
   "title": "My Big Box",
-  "body": "Dad has a big box.\nI get into the box.\nNow it is a car.\nI drive my car fast.\nThen it is a boat.\nI sail on the sea.\nThen it is my house.",
+  "body": "Dad has a big box.\nI get into the box.\nNow it is a car.\nI drive my car fast.\nThen it is a boat.\nI go on the sea.\nThen it is my house.",
   "review_applied": true
  },
  {
   "rung": 0,
   "title": "Cake for Mom",
-  "body": "Today is Mom's birthday.\nDad and I make a cake.\nI put in the eggs.\nDad puts in the milk.\nWe wait and wait for the cake.\nWe put on five red candles.\nMom is so happy.",
+  "body": "Today is Mom's birthday.\nDad and I make a cake.\nI put in the eggs.\nDad puts in the milk.\nWe wait and wait for the cake.\nWe put five red flowers on top.\nMom is so happy.",
   "review_applied": true
  },
  {
@@ -46,7 +46,7 @@ export const drafts = [
  {
   "rung": 0,
   "title": "Night Night",
-  "body": "The sun is down.\nIt is night now.\nI see the moon in the window.\nMom reads me a story.\nI hold my bear.\nI close my eyes.\nGood night, Mom.",
+  "body": "The sun is down.\nIt is night now.\nI see the night sky in the window.\nMom reads me a story.\nI hold my bear.\nI close my eyes.\nGood night, Mom.",
   "review_applied": true
  },
  {
@@ -58,7 +58,7 @@ export const drafts = [
  {
   "rung": 0,
   "title": "Snow",
-  "body": "Look out the window!\nIt is snowing.\nThe ground is all white.\nI put on my hat and coat.\nI run outside.\nI make a big snowman.\nHe has a stick for a nose.",
+  "body": "Look out the window!\nIt is snowing.\nThe ground is all white.\nI put on my hat and coat.\nI run outside.\nI make a big ball of snow.\nThen I play in the snow all day.",
   "review_applied": true
  },
  {
@@ -88,7 +88,7 @@ export const drafts = [
  {
   "rung": 1,
   "title": "Hide and Seek",
-  "body": "We play hide and seek in the house. My sister counts to ten. I have to hide fast.\n\nI run to my room. Can I hide under the bed? No, she will look there. I open the closet. It is dark in there, and there are a lot of coats. I get in and close the door.\n\nI hear my sister. \"Ready or not, here I come!\"\n\nShe looks under the bed. She looks behind the door. Then she walks to the closet. I hold my breath. She opens the door.\n\n\"I see your feet!\" she says. Now it is my turn to count.",
+  "body": "We play a game in the house. My sister closes her eyes and says the numbers one to ten. I have to go fast.\n\nI run to my room. Can I get under the bed? No, she will look there. I open the big clothes box. It is dark in there, and there are a lot of coats. I get in and close the top.\n\nI hear my sister. \"Ready or not, here I come!\"\n\nShe looks under the bed. She looks behind the door. Then she walks to the box. I am very quiet. She opens the top.\n\n\"I see your feet!\" she says. Now it is my turn to look for her.",
   "review_applied": true
  },
  {
@@ -100,7 +100,7 @@ export const drafts = [
  {
   "rung": 1,
   "title": "The Fish Tank",
-  "body": "We have a fish tank in our class. There are four fish in it. Two are orange, one is yellow, and one is black.\n\nThis week it is my job to feed them. Every morning, I get the fish food. I put a little bit in the water. Not too much!\n\nThe fish swim up to the top. They open their mouths and eat the food. The black fish is the fastest. He always gets the most.\n\nToday the yellow fish does not come up. I look for her. She is behind a green plant. Then she swims out and eats too. Good.",
+  "body": "We have a big glass box of fish in our class. There are four fish in it. Two are red, one is yellow, and one is black.\n\nThis week it is my job to give them food. Every morning, I get the fish food. I put a little bit in the water. Not too much!\n\nThe fish swim up to the top. They open their mouths and eat the food. The black fish is the fastest. He always gets the most.\n\nToday the yellow fish does not come up. I look for her. She is at the back of the glass. Then she swims out and eats too. Good.",
   "review_applied": true
  },
  {
@@ -160,7 +160,7 @@ export const drafts = [
  {
   "rung": 2,
   "title": "The New Kitten",
-  "body": "When I come home from school, there is a box on the kitchen floor. Something inside it is making a small sound.\n\nI open the box. There is a kitten inside. She is gray with white feet, and she is very small. She looks up at me with big green eyes.\n\n\"She is ours now,\" Mom says. \"But she is scared. Be quiet and move slowly.\"\n\nI sit on the floor next to the box. I do not touch her. I just wait. After a while, the kitten climbs out of the box. She walks to me and smells my hand. Her nose is cold and wet.\n\nThen she climbs into my lap. She turns around two times and lies down. I can feel her little body go up and down. She starts to make a soft sound, like a little motor.\n\n\"She likes you,\" Mom says. I do not move for a long time. My legs start to hurt, but I stay. I do not want to wake her up.",
+  "body": "When I come home from school, there is a box on the kitchen floor. Something inside it is making a small sound.\n\nI open the box. There is a little cat inside. She is gray with white feet, and she is very small. She looks up at me with big green eyes.\n\n\"She is ours now,\" Mom says. \"But she is scared. Be quiet and move slowly.\"\n\nI sit on the floor next to the box. I do not touch her. I just wait. After a while, the little cat climbs out of the box. She walks to me and smells my hand. Her nose is cold and wet.\n\nThen she climbs onto my legs. She turns around two times and lies down. I can feel her little body go up and down. She starts to make a small, happy sound, like a little car.\n\n\"She likes you,\" Mom says. I do not move for a long time. My legs start to hurt, but I stay. I do not want to wake her up.",
   "review_applied": true
  },
  {

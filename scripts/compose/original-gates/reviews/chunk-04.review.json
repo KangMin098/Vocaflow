@@ -1,0 +1,1368 @@
+{
+  "reviewer": "o-review-chunk-04",
+  "model": "claude-opus-5-5",
+  "reviewed_at": "2026-12-05T21:00:00+09:00",
+  "chunk": "04",
+  "reviews": [
+    {
+      "article_id": "bf7966cb-a73b-4a04-9867-40a9e988f23f",
+      "content_hash": "989388d9692963aab8dc4cb0f8fa160df15d0d5624a33f6ca5862141fddaf15e",
+      "gate": "O2",
+      "verdict": "FAIL",
+      "reason": "확인 불가한 역사 서술",
+      "evidence": [
+        {
+          "claim": "limestone seat rows aid acoustics at Epidaurus",
+          "source": "Declercq & Dekeyser 2007 J Acoust Soc Am",
+          "ok": true
+        },
+        {
+          "claim": "early builders tried shouting and drums first",
+          "source": "근거 없음",
+          "ok": false
+        },
+        {
+          "claim": "masks pushed the voice forward",
+          "source": "학계 논쟁 중 — 확증 없음 (Vovolis 2009)",
+          "ok": false
+        }
+      ]
+    },
+    {
+      "article_id": "bf7966cb-a73b-4a04-9867-40a9e988f23f",
+      "content_hash": "989388d9692963aab8dc4cb0f8fa160df15d0d5624a33f6ca5862141fddaf15e",
+      "gate": "O6",
+      "verdict": "FAIL",
+      "reason": "'in a wide arena curve', 'kept the acoustic arena curve as a standard' — arena 오용, 부자연스러움 — 고쳐 쓰기"
+    },
+    {
+      "article_id": "bfef16ea-8d20-438f-bc18-390426510686",
+      "content_hash": "7eb9f4f9f8b235443f70ae6528e42e18b5f7645a105a3861dccd53614577e513",
+      "gate": "O2",
+      "verdict": "NA",
+      "reason": "이야기글 — 검증할 사실 주장 없음"
+    },
+    {
+      "article_id": "bfef16ea-8d20-438f-bc18-390426510686",
+      "content_hash": "7eb9f4f9f8b235443f70ae6528e42e18b5f7645a105a3861dccd53614577e513",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류 없음(사소: 'rode safely', 'a distant kind of feeling' 다소 어색)"
+    },
+    {
+      "article_id": "c34dbdc8-5a1a-476e-b61c-ab23b711495c",
+      "content_hash": "86bd6b10c49f88672c3391792f2d318469f7ea24cf8d945f7a11224145fe1985",
+      "gate": "O2",
+      "verdict": "NA",
+      "reason": "이야기글 — 검증할 사실 주장 없음"
+    },
+    {
+      "article_id": "c34dbdc8-5a1a-476e-b61c-ab23b711495c",
+      "content_hash": "86bd6b10c49f88672c3391792f2d318469f7ea24cf8d945f7a11224145fe1985",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류 없음(사소: tarmac 반복)"
+    },
+    {
+      "article_id": "c367d6eb-60d0-49c9-a0fa-539a47e191f1",
+      "content_hash": "03afe8ae466327b1012023ae783dc2996c80ca8a9e3ef4a60a4b0af53632e26a",
+      "gate": "O2",
+      "verdict": "NA",
+      "reason": "이야기글 — 검증할 사실 주장 없음"
+    },
+    {
+      "article_id": "c367d6eb-60d0-49c9-a0fa-539a47e191f1",
+      "content_hash": "03afe8ae466327b1012023ae783dc2996c80ca8a9e3ef4a60a4b0af53632e26a",
+      "gate": "O6",
+      "verdict": "FAIL",
+      "reason": "'carried the same book to the pane and back'(pane 오용 — window), 'A doorknob creaked'(손잡이는 삐걱이지 않음) — 고쳐 쓰기"
+    },
+    {
+      "article_id": "c4bad2f4-6f67-4747-84ce-5824ac5c49ef",
+      "content_hash": "62a32b91bc2b533c6859b3de2cc689c627832b5e56f4c2725ac22aa338edb133",
+      "gate": "O2",
+      "verdict": "NA",
+      "reason": "교통 보조금의 개념적 논증 — 검증 가능한 사실 주장 없음"
+    },
+    {
+      "article_id": "c4bad2f4-6f67-4747-84ce-5824ac5c49ef",
+      "content_hash": "62a32b91bc2b533c6859b3de2cc689c627832b5e56f4c2725ac22aa338edb133",
+      "gate": "O6",
+      "verdict": "FAIL",
+      "reason": "bus 와 tram 혼용('On many town and tram routes the last bus', 'emptying the crowded morning trams'), 'Then it is shaken to watch the timetable fall away' 부자연스러움 — 고쳐 쓰기"
+    },
+    {
+      "article_id": "c787a62e-015d-4728-9b4e-06bf5e4b3910",
+      "content_hash": "ac7d82bb256e5a7ab8dab828892597beed6108e6ef0bd81a2007fde1826a5a22",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 2개 확인",
+      "evidence": [
+        {
+          "claim": "white linen signalled status (cleanliness, servants)",
+          "source": "Vigarello, Concepts of Cleanliness 1988",
+          "ok": true
+        },
+        {
+          "claim": "cheap laundering/cotton spread white clothing across classes",
+          "source": "Veblen, Theory of the Leisure Class 1899; Crane 2000",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "c787a62e-015d-4728-9b4e-06bf5e4b3910",
+      "content_hash": "ac7d82bb256e5a7ab8dab828892597beed6108e6ef0bd81a2007fde1826a5a22",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류 없음(사소: 'A light garment in the scullery cost dear' 의미 모호)"
+    },
+    {
+      "article_id": "c79a76f8-6649-430c-a2af-8eb6d34daf74",
+      "content_hash": "256cc0d450e3307d05a1aec115edcb56c3a91d066e79d12f34c3c4cb20bb9d60",
+      "gate": "O2",
+      "verdict": "NA",
+      "reason": "가상 교습 일화 — 검증할 사실 주장 없음"
+    },
+    {
+      "article_id": "c79a76f8-6649-430c-a2af-8eb6d34daf74",
+      "content_hash": "256cc0d450e3307d05a1aec115edcb56c3a91d066e79d12f34c3c4cb20bb9d60",
+      "gate": "O6",
+      "verdict": "FAIL",
+      "reason": "'Learning an art by making a replica an older work' — 'of' 누락 비문; 'could play a hard piece but wrote none' 어색 — 고쳐 쓰기"
+    },
+    {
+      "article_id": "c7fbf1c0-3c70-48d8-92eb-f02607e697f1",
+      "content_hash": "27ce216366ecbcf180af780ee789fd6b124152eb52b4f278c446a63a383727d2",
+      "gate": "O2",
+      "verdict": "NA",
+      "reason": "이야기글 — 검증할 사실 주장 없음"
+    },
+    {
+      "article_id": "c7fbf1c0-3c70-48d8-92eb-f02607e697f1",
+      "content_hash": "27ce216366ecbcf180af780ee789fd6b124152eb52b4f278c446a63a383727d2",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류 없음(사소: 'a drizzle got in where a pipe ... had cracked' 의미 혼선)"
+    },
+    {
+      "article_id": "c82b4317-5a49-4f1c-b554-e08e7b42c7f0",
+      "content_hash": "517f0c387e325e4f1bee56d389ca5dd47f4e1bf0e56ebea336c9b163311135a6",
+      "gate": "O2",
+      "verdict": "NA",
+      "reason": "이야기글 — 검증할 사실 주장 없음"
+    },
+    {
+      "article_id": "c82b4317-5a49-4f1c-b554-e08e7b42c7f0",
+      "content_hash": "517f0c387e325e4f1bee56d389ca5dd47f4e1bf0e56ebea336c9b163311135a6",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법·표현 문제 없음"
+    },
+    {
+      "article_id": "cba57c65-9abf-479e-923b-ac87f4929172",
+      "content_hash": "dabd7d482480369e9637e5795a12db8e7c96003d3c198b5a9e156a37a423a309",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 2개 확인",
+      "evidence": [
+        {
+          "claim": "aviation and surgery use structured, non-punitive debriefs",
+          "source": "NASA ASRS; WHO Surgical Safety; Tannenbaum & Cerasoli 2013 Hum Factors",
+          "ok": true
+        },
+        {
+          "claim": "blame-free reporting increases fault reporting",
+          "source": "Reason 1997 Managing the Risks of Organizational Accidents",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "cba57c65-9abf-479e-923b-ac87f4929172",
+      "content_hash": "dabd7d482480369e9637e5795a12db8e7c96003d3c198b5a9e156a37a423a309",
+      "gate": "O6",
+      "verdict": "FAIL",
+      "reason": "'An aviator in the cockpit and a surgeon developed a formal debrief' — 단수 개인이 제도를 만든 것처럼 부자연스러움(pilots and surgeons) — 고쳐 쓰기"
+    },
+    {
+      "article_id": "ccbcf170-dc96-4233-b7f3-617bf732f302",
+      "content_hash": "be35d6729b9bbc9a3e74fcb10bfce22ead42f7c7db7ac2ca108d33a21f2add53",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 2개 확인",
+      "evidence": [
+        {
+          "claim": "nocturnal bottleneck: early mammals nocturnal under predators",
+          "source": "Gerkema et al. 2013 Proc R Soc B",
+          "ok": true
+        },
+        {
+          "claim": "later diurnal mammals retain nocturnal traits",
+          "source": "Maor et al. 2017 Nat Ecol Evol",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "ccbcf170-dc96-4233-b7f3-617bf732f302",
+      "content_hash": "be35d6729b9bbc9a3e74fcb10bfce22ead42f7c7db7ac2ca108d33a21f2add53",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법·표현 문제 없음"
+    },
+    {
+      "article_id": "cef5769b-5191-4382-b986-96e20492cee5",
+      "content_hash": "75c8bece15ea287e18162526853edda7487a4c37fb8fb47bcc8cdb203b1f2dbf",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 3개 확인",
+      "evidence": [
+        {
+          "claim": "most muscle energy becomes heat (~75–80%)",
+          "source": "Gonzalez-Alonso 2012 Exp Physiol",
+          "ok": true
+        },
+        {
+          "claim": "humidity reduces sweat evaporation",
+          "source": "ACSM 2007 Exertional heat illness",
+          "ok": true
+        },
+        {
+          "claim": "active recovery maintains skin blood flow",
+          "source": "Kenny et al. 2003 J Appl Physiol",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "cef5769b-5191-4382-b986-96e20492cee5",
+      "content_hash": "75c8bece15ea287e18162526853edda7487a4c37fb8fb47bcc8cdb203b1f2dbf",
+      "gate": "O6",
+      "verdict": "FAIL",
+      "reason": "'after the stored warmth has left each capillary', 'keep blood moving toward each capillary and artery' — 어휘 남용으로 부자연스러움 — 고쳐 쓰기"
+    },
+    {
+      "article_id": "d08c5f77-6c1b-435d-bd61-d0fb4ecac517",
+      "content_hash": "9e2668fb4341c32667edf216a01512563d141313ccfd53dbc4acc6d956811403",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 3개 확인",
+      "evidence": [
+        {
+          "claim": "deep line soundings overestimated by current drift",
+          "source": "NOAA Office of Coast Survey history",
+          "ok": true
+        },
+        {
+          "claim": "detachable sinker (Brooke 1854)",
+          "source": "Brooke sounding apparatus — NOAA history",
+          "ok": true
+        },
+        {
+          "claim": "echo sounding with nearly constant sound speed",
+          "source": "NOAA Ocean Service",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "d08c5f77-6c1b-435d-bd61-d0fb4ecac517",
+      "content_hash": "9e2668fb4341c32667edf216a01512563d141313ccfd53dbc4acc6d956811403",
+      "gate": "O6",
+      "verdict": "FAIL",
+      "reason": "'so the true fathom stayed unclear' — fathom(단위)을 수심으로 오용; 'the sounder pulse travels through brine' 부자연스러움 — 고쳐 쓰기"
+    },
+    {
+      "article_id": "d9aaf983-ed61-40e8-85ee-f395e9a75041",
+      "content_hash": "ed16cfc8b27e265b48a28d8eecedf3722593469df486a5e9be39508ebe3d705a",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 2개 확인",
+      "evidence": [
+        {
+          "claim": "triangle is rigid, quadrilateral racks",
+          "source": "Gordon, Structures 1978",
+          "ok": true
+        },
+        {
+          "claim": "diagonal bracing in gates, roofs, bicycle frames, towers",
+          "source": "Gordon 1978",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "d9aaf983-ed61-40e8-85ee-f395e9a75041",
+      "content_hash": "ed16cfc8b27e265b48a28d8eecedf3722593469df486a5e9be39508ebe3d705a",
+      "gate": "O6",
+      "verdict": "FAIL",
+      "reason": "'Push one bracket corner', 'twists the lintel joints'(대문에 lintel 없음), 'A three-sided truss' — 어휘 오용 — 고쳐 쓰기"
+    },
+    {
+      "article_id": "dbe42c90-b567-4fc1-bb19-b9306e6e79d3",
+      "content_hash": "cc60a7eceda830d26d34b142cdcb2aa2c59c25b43cc36290b0502fe82175859d",
+      "gate": "O2",
+      "verdict": "NA",
+      "reason": "구도·시점의 해석적 설명 — 검증할 사실 주장 없음"
+    },
+    {
+      "article_id": "dbe42c90-b567-4fc1-bb19-b9306e6e79d3",
+      "content_hash": "cc60a7eceda830d26d34b142cdcb2aa2c59c25b43cc36290b0502fe82175859d",
+      "gate": "O6",
+      "verdict": "FAIL",
+      "reason": "'Every vista places the viewer somewhere', 'Looking down makes a silhouette seem weak', 'Shown from a foreground vantage' — vista/silhouette/vantage 오용 — 고쳐 쓰기"
+    },
+    {
+      "article_id": "dd5bc969-dbc0-46fc-8ecf-6b48242721c1",
+      "content_hash": "036ca3291dac5a767ae31402bba2735972519de6da807f70654b07d6b987d572",
+      "gate": "O2",
+      "verdict": "FAIL",
+      "reason": "실험 결과 서술 틀림",
+      "evidence": [
+        {
+          "claim": "queue intrusion experiment: many stayed silent",
+          "source": "Milgram et al. 1986 J Pers Soc Psychol",
+          "ok": true
+        },
+        {
+          "claim": "people sell their place in a long queue for a few pennies",
+          "source": "Oberholzer-Gee 2006: 다수가 끼어들기를 허용했지만 대개 돈을 받지 않음 — 서술과 반대",
+          "ok": false
+        }
+      ]
+    },
+    {
+      "article_id": "dd5bc969-dbc0-46fc-8ecf-6b48242721c1",
+      "content_hash": "036ca3291dac5a767ae31402bba2735972519de6da807f70654b07d6b987d572",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법·표현 문제 없음"
+    },
+    {
+      "article_id": "df2d4e39-2ea9-477a-ba57-c64f086c97ec",
+      "content_hash": "e03191281090ba4a6f33f3b25fb9c49cc91467db12fcd9148edc3a0d74a030f8",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 3개 확인",
+      "evidence": [
+        {
+          "claim": "breakaway sign supports with shear/slip bases",
+          "source": "FHWA Roadside Design Guide (AASHTO)",
+          "ok": true
+        },
+        {
+          "claim": "pressure cooker has fusible/gasket release safety",
+          "source": "UL 136 Pressure Cookers",
+          "ok": true
+        },
+        {
+          "claim": "boiler safety valve",
+          "source": "ASME BPVC Section I",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "df2d4e39-2ea9-477a-ba57-c64f086c97ec",
+      "content_hash": "e03191281090ba4a6f33f3b25fb9c49cc91467db12fcd9148edc3a0d74a030f8",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법·표현 문제 없음"
+    },
+    {
+      "article_id": "e00100d9-7cd1-4ca0-971c-d014a69c1d17",
+      "content_hash": "3140dcf161f2d78db87518d56d47a12d3e94bf76090eea14703e176a9c47c6cb",
+      "gate": "O2",
+      "verdict": "FAIL",
+      "reason": "확인 불가한 연극사 서술",
+      "evidence": [
+        {
+          "claim": "Elizabethan open-air plays in daylight evoked night by words and props",
+          "source": "Gurr, The Shakespearean Stage 1574–1642",
+          "ok": true
+        },
+        {
+          "claim": "troupes first tried painted night backdrops then abandoned them",
+          "source": "근거 없음 — 공공극장은 회화 배경을 쓰지 않았음",
+          "ok": false
+        }
+      ]
+    },
+    {
+      "article_id": "e00100d9-7cd1-4ca0-971c-d014a69c1d17",
+      "content_hash": "3140dcf161f2d78db87518d56d47a12d3e94bf76090eea14703e176a9c47c6cb",
+      "gate": "O6",
+      "verdict": "FAIL",
+      "reason": "'Once a soliloquy could set the scene, rehearsal changed, a troupe needed almost no prop.' 쉼표 접속 비문 — 고쳐 쓰기"
+    },
+    {
+      "article_id": "e1ccb8bc-516b-41d2-b276-188b35e4a5a3",
+      "content_hash": "d9472d0e017d76b3c3a262b994c5b57ed83824add155bd13764107d44a1a2414",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 3개 확인",
+      "evidence": [
+        {
+          "claim": "walking city limited size",
+          "source": "Jackson, Crabgrass Frontier 1985",
+          "ok": true
+        },
+        {
+          "claim": "horsecars then electric streetcars",
+          "source": "Warner, Streetcar Suburbs 1962",
+          "ok": true
+        },
+        {
+          "claim": "linear growth along lines",
+          "source": "Warner 1962",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "e1ccb8bc-516b-41d2-b276-188b35e4a5a3",
+      "content_hash": "d9472d0e017d76b3c3a262b994c5b57ed83824add155bd13764107d44a1a2414",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법·표현 문제 없음"
+    },
+    {
+      "article_id": "e20b9387-4e28-41ab-adab-57ffb1f7b9e4",
+      "content_hash": "76ae93ecdf62f78013b0c4ae485cb9c649cae332073739f804ec9dec62ac942f",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 2개 확인",
+      "evidence": [
+        {
+          "claim": "back-laced court dress needed attendants",
+          "source": "Arnold, Patterns of Fashion",
+          "ok": true
+        },
+        {
+          "claim": "conspicuous leisure as status signal",
+          "source": "Veblen 1899",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "e20b9387-4e28-41ab-adab-57ffb1f7b9e4",
+      "content_hash": "76ae93ecdf62f78013b0c4ae485cb9c649cae332073739f804ec9dec62ac942f",
+      "gate": "O6",
+      "verdict": "FAIL",
+      "reason": "'the old colors lost their force' — 앞에서 색을 다룬 적이 없어 맥락 불일치; 'Each shift kept the rule while only its marks varied' 어색 — 고쳐 쓰기"
+    },
+    {
+      "article_id": "e2f8c535-5e75-4664-b5dc-f4ec92857d78",
+      "content_hash": "a18dea677e82ef71b418077b16609b581d353fbd56236294ce003ffa6ac047f1",
+      "gate": "O2",
+      "verdict": "FAIL",
+      "reason": "하중 전달 서술 틀림",
+      "evidence": [
+        {
+          "claim": "one-shoulder carriage loads one side",
+          "source": "Pascoe et al. 1997 Ergonomics",
+          "ok": true
+        },
+        {
+          "claim": "two straps, heavy items close to back",
+          "source": "AAOS backpack guidance",
+          "ok": true
+        },
+        {
+          "claim": "legs now carried what the neck had been holding",
+          "source": "두 어깨끈 착용으로 하중은 양 어깨·몸통으로 분산; 다리가 목 대신 지탱한다는 서술 부정확",
+          "ok": false
+        }
+      ]
+    },
+    {
+      "article_id": "e2f8c535-5e75-4664-b5dc-f4ec92857d78",
+      "content_hash": "a18dea677e82ef71b418077b16609b581d353fbd56236294ce003ffa6ac047f1",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법·표현 문제 없음"
+    },
+    {
+      "article_id": "e4b4410f-c68f-4436-bea2-d00a36af1f70",
+      "content_hash": "8a2d958fb64c53ce7afbf34d93a51e8f88a124c88e3868726c8f0c8a4a4f93fb",
+      "gate": "O2",
+      "verdict": "NA",
+      "reason": "이야기글 — 검증할 사실 주장 없음"
+    },
+    {
+      "article_id": "e4b4410f-c68f-4436-bea2-d00a36af1f70",
+      "content_hash": "8a2d958fb64c53ce7afbf34d93a51e8f88a124c88e3868726c8f0c8a4a4f93fb",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법·표현 문제 없음"
+    },
+    {
+      "article_id": "e4b82947-b848-4ea8-9740-1806c11be140",
+      "content_hash": "e49eaa72c69a547746e5fdfd568623c4adaa4ebd54f4c41f10f36194d6b71ed7",
+      "gate": "O2",
+      "verdict": "NA",
+      "reason": "이야기글 — 검증할 사실 주장 없음"
+    },
+    {
+      "article_id": "e4b82947-b848-4ea8-9740-1806c11be140",
+      "content_hash": "e49eaa72c69a547746e5fdfd568623c4adaa4ebd54f4c41f10f36194d6b71ed7",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류 없음(사소: 'corner stall with the green door' 어색)"
+    },
+    {
+      "article_id": "e5f5aa7a-2745-4e9a-bdb7-c2ed705f6794",
+      "content_hash": "70e42171213fce5ce30db6ca6eb1b56837b354eb3892ff3245367b7f4b89e820",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 3개 확인",
+      "evidence": [
+        {
+          "claim": "thin sheets fail by bending/buckling, strong in tension",
+          "source": "Gordon, Structures 1978",
+          "ok": true
+        },
+        {
+          "claim": "corrugation and tubes increase stiffness",
+          "source": "Gordon 1978",
+          "ok": true
+        },
+        {
+          "claim": "material away from neutral axis (bones, beams)",
+          "source": "Gordon 1978",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "e5f5aa7a-2745-4e9a-bdb7-c2ed705f6794",
+      "content_hash": "70e42171213fce5ce30db6ca6eb1b56837b354eb3892ff3245367b7f4b89e820",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법·표현 문제 없음"
+    },
+    {
+      "article_id": "e626d080-66f3-494f-b8bf-fbdc27bda1b2",
+      "content_hash": "13286506b908a1a44736142995e95a7d7576f19d6d336862c81a03c5dfe6fb39",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 3개 확인(사소: 메아리 거리는 속도×시간/2)",
+      "evidence": [
+        {
+          "claim": "light arrives effectively instantly, sound ~343 m/s",
+          "source": "NOAA NWS lightning safety",
+          "ok": true
+        },
+        {
+          "claim": "echo time gives distance",
+          "source": "Halliday, Fundamentals of Physics",
+          "ok": true
+        },
+        {
+          "claim": "bats echolocate",
+          "source": "Griffin 1958 Listening in the Dark",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "e626d080-66f3-494f-b8bf-fbdc27bda1b2",
+      "content_hash": "13286506b908a1a44736142995e95a7d7576f19d6d336862c81a03c5dfe6fb39",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류 없음"
+    },
+    {
+      "article_id": "e7d12686-bd18-4708-9e18-2dc0aa281fd2",
+      "content_hash": "409e9da674b79b19f9916b5a0673adf2e5dd398b1b13577cf669c9b96a1458f7",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 1개 확인",
+      "evidence": [
+        {
+          "claim": "Turner paintings in thick gilt frames",
+          "source": "Tate collection framing records",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "e7d12686-bd18-4708-9e18-2dc0aa281fd2",
+      "content_hash": "409e9da674b79b19f9916b5a0673adf2e5dd398b1b13577cf669c9b96a1458f7",
+      "gate": "O6",
+      "verdict": "FAIL",
+      "reason": "'A song with no last note, no snare and no cymbal, would never let the listener go' 쉼표 비문; 'a plinth on a pedestal' 중복 — 고쳐 쓰기"
+    },
+    {
+      "article_id": "ec148038-cd25-42e1-ac14-875744bb61a2",
+      "content_hash": "10fdf0110c67e5d2548a31d0095f6c295dfe8a18947c047c7975692ab89c9212",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 1개 확인",
+      "evidence": [
+        {
+          "claim": "procrastination as short-term mood repair",
+          "source": "Sirois & Pychyl 2013 Soc Personal Psychol Compass",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "ec148038-cd25-42e1-ac14-875744bb61a2",
+      "content_hash": "10fdf0110c67e5d2548a31d0095f6c295dfe8a18947c047c7975692ab89c9212",
+      "gate": "O6",
+      "verdict": "FAIL",
+      "reason": "'make the first step so small that no flinch follows that it carries no threat' 비문; 'people explained drudgery' 오용 — 고쳐 쓰기"
+    },
+    {
+      "article_id": "f6dcfd50-6dda-4e52-9b48-b42058f59ee4",
+      "content_hash": "9e83394bdaab19714990162bfdf295569d7d9b2b0ab482afeba95a66b004b22c",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 4개 확인",
+      "evidence": [
+        {
+          "claim": "mouse ~2y, dog ~10–15y, elephant ~60–70y",
+          "source": "AnAge database",
+          "ok": true
+        },
+        {
+          "claim": "rate-of-living theory",
+          "source": "Pearl 1928",
+          "ok": true
+        },
+        {
+          "claim": "small bats live 30–40y",
+          "source": "Wilkinson & South 2002 Aging Cell (Myotis brandtii 41y)",
+          "ok": true
+        },
+        {
+          "claim": "extrinsic mortality explains longevity",
+          "source": "Williams 1957; Healy et al. 2014 Proc R Soc B",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "f6dcfd50-6dda-4e52-9b48-b42058f59ee4",
+      "content_hash": "9e83394bdaab19714990162bfdf295569d7d9b2b0ab482afeba95a66b004b22c",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법·표현 문제 없음"
+    },
+    {
+      "article_id": "f8be6032-c668-4ecd-8f4f-becba5c2cd9d",
+      "content_hash": "48609681c1f124cf0dfe50880b89c44ab6ec04617bc8ad0a308c483f370ee054",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 3개 확인",
+      "evidence": [
+        {
+          "claim": "no evidence for fixed 8 glasses",
+          "source": "Valtin 2002 Am J Physiol",
+          "ok": true
+        },
+        {
+          "claim": "food supplies ~20% of water",
+          "source": "IOM DRI Water 2004",
+          "ok": true
+        },
+        {
+          "claim": "thirst triggered by ~1–2% plasma osmolality rise",
+          "source": "Guyton & Hall",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "f8be6032-c668-4ecd-8f4f-becba5c2cd9d",
+      "content_hash": "48609681c1f124cf0dfe50880b89c44ab6ec04617bc8ad0a308c483f370ee054",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법·표현 문제 없음"
+    },
+    {
+      "article_id": "fb53043b-8ec2-45c0-8e07-f46a8d88f28e",
+      "content_hash": "07995a4b7e4f1e7e0ad91e6f61eca48af8380af75e77243ba9a884e365201d15",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 3개 확인",
+      "evidence": [
+        {
+          "claim": "irrigation leaves salts; leaching fraction",
+          "source": "FAO Irrigation & Drainage Paper 29",
+          "ok": true
+        },
+        {
+          "claim": "no drainage raises water table, salinization",
+          "source": "FAO 29",
+          "ok": true
+        },
+        {
+          "claim": "Mesopotamian salinization ~2000 BCE",
+          "source": "Jacobsen & Adams 1958 Science",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "fb53043b-8ec2-45c0-8e07-f46a8d88f28e",
+      "content_hash": "07995a4b7e4f1e7e0ad91e6f61eca48af8380af75e77243ba9a884e365201d15",
+      "gate": "O6",
+      "verdict": "FAIL",
+      "reason": "'All watering water contains some salt' — 부자연스러움(irrigation water) — 고쳐 쓰기"
+    },
+    {
+      "article_id": "fd6ca992-bb7b-49c6-89df-e1db4bc5fa21",
+      "content_hash": "d52d5759a06d794391632a7d6a03b818098e8bdd78a83afe49d338937d8fe87c",
+      "gate": "O2",
+      "verdict": "FAIL",
+      "reason": "가공 제약 서술 틀림",
+      "evidence": [
+        {
+          "claim": "low-e metal oxide coating reflects IR, passes visible",
+          "source": "US DOE Energy Saver — energy efficient windows",
+          "ok": true
+        },
+        {
+          "claim": "a laminate cannot be cut once it leaves the factory",
+          "source": "접합유리는 절단 가능 — 절단 불가는 강화유리",
+          "ok": false
+        }
+      ]
+    },
+    {
+      "article_id": "fd6ca992-bb7b-49c6-89df-e1db4bc5fa21",
+      "content_hash": "d52d5759a06d794391632a7d6a03b818098e8bdd78a83afe49d338937d8fe87c",
+      "gate": "O6",
+      "verdict": "FAIL",
+      "reason": "'Thicker glazing, or several panes in a sash with air trapped between them.' 문장 조각; 'Such walls of glazing' 어색 — 고쳐 쓰기"
+    },
+    {
+      "article_id": "003946dd-f5e6-4efe-9254-b7a69ca39e61",
+      "content_hash": "33dc4880f42b6b5815b93da059beb2dae640b138371e0cb1992ad46ba6452b0f",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 1개 확인",
+      "evidence": [
+        {
+          "claim": "titles change how viewers interpret/attend to paintings",
+          "source": "Leder et al. 2006 Acta Psychol; Franklin et al. 1993",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "003946dd-f5e6-4efe-9254-b7a69ca39e61",
+      "content_hash": "33dc4880f42b6b5815b93da059beb2dae640b138371e0cb1992ad46ba6452b0f",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법·표현 문제 없음"
+    },
+    {
+      "article_id": "00ecb757-41c3-4408-a646-1f73e81c5740",
+      "content_hash": "3b32cfbfe6cc2d2004cd2a5e4037ad42f7c4cef4c947ac1ba92ef6caffea05b8",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 2개 확인",
+      "evidence": [
+        {
+          "claim": "same children's games across continents",
+          "source": "Opie & Opie, Children's Games in Street and Playground 1969",
+          "ok": true
+        },
+        {
+          "claim": "counting-out rhymes choose \"it\"",
+          "source": "Opie & Opie 1969",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "00ecb757-41c3-4408-a646-1f73e81c5740",
+      "content_hash": "3b32cfbfe6cc2d2004cd2a5e4037ad42f7c4cef4c947ac1ba92ef6caffea05b8",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법·표현 문제 없음"
+    },
+    {
+      "article_id": "0675e982-09a2-4bdc-a959-a1677177e37b",
+      "content_hash": "83dbfdeabfcd5cab8a1cae9a6b9b128e864ddb65c01323bdc67f17e2db9494ed",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 3개 확인",
+      "evidence": [
+        {
+          "claim": "paper cups with PE lining hard to recycle",
+          "source": "UK WRAP; Ellen MacArthur Foundation",
+          "ok": true
+        },
+        {
+          "claim": "contamination spoils bales",
+          "source": "US EPA recycling",
+          "ok": true
+        },
+        {
+          "claim": "virgin plastic cheap undercuts recyclate",
+          "source": "OECD Global Plastics Outlook 2022",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "0675e982-09a2-4bdc-a959-a1677177e37b",
+      "content_hash": "83dbfdeabfcd5cab8a1cae9a6b9b128e864ddb65c01323bdc67f17e2db9494ed",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법·표현 문제 없음"
+    },
+    {
+      "article_id": "07718bf6-ca74-4bce-b956-bf7931fdd6f6",
+      "content_hash": "4844cc41488a3957666baee37932cdd6603b0b45a1c66939d44ca82253768b1d",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 1개 확인",
+      "evidence": [
+        {
+          "claim": "induced demand: VKT rises proportionally with lanes",
+          "source": "Duranton & Turner 2011 Am Econ Rev",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "07718bf6-ca74-4bce-b956-bf7931fdd6f6",
+      "content_hash": "4844cc41488a3957666baee37932cdd6603b0b45a1c66939d44ca82253768b1d",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법·표현 문제 없음"
+    },
+    {
+      "article_id": "0a2de09a-6f7d-475d-89c8-b55dde95b6ec",
+      "content_hash": "bbb190c042c0016e0ac19f9c45fde6fa4382edec9800a75b9757761f46da10c2",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 2개 확인",
+      "evidence": [
+        {
+          "claim": "thatch was local, durable, insulating",
+          "source": "Historic England — Thatch and Thatching",
+          "ok": true
+        },
+        {
+          "claim": "railways made slate/tile cheap and displaced thatch",
+          "source": "Historic England; Brunskill, Vernacular Architecture",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "0a2de09a-6f7d-475d-89c8-b55dde95b6ec",
+      "content_hash": "bbb190c042c0016e0ac19f9c45fde6fa4382edec9800a75b9757761f46da10c2",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법·표현 문제 없음"
+    },
+    {
+      "article_id": "0cd5cce8-509d-47fa-bab8-fb2cdf60fcbd",
+      "content_hash": "93539c375f1f473eee5217f07132b0c910ffdd4e233c53027594050620d8d7a3",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 3개 확인",
+      "evidence": [
+        {
+          "claim": "tidal locking: rotation = orbital period",
+          "source": "NASA Moon facts",
+          "ok": true
+        },
+        {
+          "claim": "far side receives sunlight equally",
+          "source": "NASA \"The far side of the moon\"",
+          "ok": true
+        },
+        {
+          "claim": "at full moon far side is dark, at new moon lit",
+          "source": "NASA",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "0cd5cce8-509d-47fa-bab8-fb2cdf60fcbd",
+      "content_hash": "93539c375f1f473eee5217f07132b0c910ffdd4e233c53027594050620d8d7a3",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법·표현 문제 없음"
+    },
+    {
+      "article_id": "0cf46480-33e0-4c21-9fa9-f93442247407",
+      "content_hash": "25f9864d4fe03f4bcfc667f25c25f5a982f75089e0f187a6622c8502129d2f9b",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 3개 확인",
+      "evidence": [
+        {
+          "claim": "early marathon advice to drink little",
+          "source": "Noakes 2012 Waterlogged",
+          "ok": true
+        },
+        {
+          "claim": "later \"drink as much as possible\" caused hyponatremia at Boston 2002",
+          "source": "Almond et al. 2005 NEJM",
+          "ok": true
+        },
+        {
+          "claim": "current advice: drink to thirst",
+          "source": "Hew-Butler et al. 2015 Clin J Sport Med",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "0cf46480-33e0-4c21-9fa9-f93442247407",
+      "content_hash": "25f9864d4fe03f4bcfc667f25c25f5a982f75089e0f187a6622c8502129d2f9b",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류 없음(사소: 'Today the advice is older and simpler' 의미 모호)"
+    },
+    {
+      "article_id": "0feed38b-6873-4752-9d40-62cb492621c8",
+      "content_hash": "6d8c9db09621b094f5580b8f96a68869e88a2a8d9a506b8bb6870e5d337cd598",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 1개 확인",
+      "evidence": [
+        {
+          "claim": "title before text changes comprehension/memory",
+          "source": "Bransford & Johnson 1972 J Verbal Learn Verbal Behav",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "0feed38b-6873-4752-9d40-62cb492621c8",
+      "content_hash": "6d8c9db09621b094f5580b8f96a68869e88a2a8d9a506b8bb6870e5d337cd598",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법·표현 문제 없음"
+    },
+    {
+      "article_id": "1384936e-b2ae-41d4-836d-0485f3cdf492",
+      "content_hash": "8e616ff4d83e4405238656d8c8b2d05d0db6608fbee8268bd1230f9e29544c6f",
+      "gate": "O2",
+      "verdict": "NA",
+      "reason": "이야기글 — 검증할 사실 주장 없음"
+    },
+    {
+      "article_id": "1384936e-b2ae-41d4-836d-0485f3cdf492",
+      "content_hash": "8e616ff4d83e4405238656d8c8b2d05d0db6608fbee8268bd1230f9e29544c6f",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법·표현 문제 없음"
+    },
+    {
+      "article_id": "138d6fbe-d818-4e55-a027-0029e93cc6c6",
+      "content_hash": "942f0ee3758c4f2b01c0f88ddc7ddda12029eb8ef22b67ff6dc85a8b28c4f0b2",
+      "gate": "O2",
+      "verdict": "FAIL",
+      "reason": "확인 불가한 비교 주장",
+      "evidence": [
+        {
+          "claim": "desert mammals use burrows and nocturnality",
+          "source": "Schmidt-Nielsen, Desert Animals 1964",
+          "ok": true
+        },
+        {
+          "claim": "losing whiskers is worse than losing an eye for nocturnal mammals",
+          "source": "근거 없음",
+          "ok": false
+        }
+      ]
+    },
+    {
+      "article_id": "138d6fbe-d818-4e55-a027-0029e93cc6c6",
+      "content_hash": "942f0ee3758c4f2b01c0f88ddc7ddda12029eb8ef22b67ff6dc85a8b28c4f0b2",
+      "gate": "O6",
+      "verdict": "FAIL",
+      "reason": "'Yet a burrow alone is not enough, because the safe hours are also when food is easiest to find' — 앞 내용(낮이 위험)과 논리 모순 — 고쳐 쓰기"
+    },
+    {
+      "article_id": "1430363a-2775-4959-a772-e6cae246d6f8",
+      "content_hash": "a1445d5642f50d721acc0f3d6ab5523247d06b2919e437fc2e1720ce00a219f7",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 2개 확인",
+      "evidence": [
+        {
+          "claim": "scientific illustration uses scale bars and composite specimens",
+          "source": "Hodges, Guild Handbook of Scientific Illustration 2003",
+          "ok": true
+        },
+        {
+          "claim": "illustration persists in taxonomy despite photography",
+          "source": "Hodges 2003",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "1430363a-2775-4959-a772-e6cae246d6f8",
+      "content_hash": "a1445d5642f50d721acc0f3d6ab5523247d06b2919e437fc2e1720ce00a219f7",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법·표현 문제 없음"
+    },
+    {
+      "article_id": "144decda-8e9c-4ae5-8c8b-405b6e808187",
+      "content_hash": "72ef01847c40d62afd8e6c7d027e6016ebf0928bb2b2b067851f81a356233687",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 2개 확인",
+      "evidence": [
+        {
+          "claim": "moon rotates once per orbit; far side lit",
+          "source": "NASA",
+          "ok": true
+        },
+        {
+          "claim": "first far-side images by Luna 3 (1959); far side heavily cratered, few maria",
+          "source": "NASA NSSDC Luna 3",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "144decda-8e9c-4ae5-8c8b-405b6e808187",
+      "content_hash": "72ef01847c40d62afd8e6c7d027e6016ebf0928bb2b2b067851f81a356233687",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법·표현 문제 없음"
+    },
+    {
+      "article_id": "14ce4b5b-ac21-4a65-9ff9-fe04151b5f31",
+      "content_hash": "3d493b04bc54e267faf400eb39e57eb6ab16efbf837f4e7e8ad9a8351cec656f",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 1개 확인",
+      "evidence": [
+        {
+          "claim": "procrastination regulates mood; small first steps help",
+          "source": "Sirois & Pychyl 2013",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "14ce4b5b-ac21-4a65-9ff9-fe04151b5f31",
+      "content_hash": "3d493b04bc54e267faf400eb39e57eb6ab16efbf837f4e7e8ad9a8351cec656f",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법·표현 문제 없음"
+    },
+    {
+      "article_id": "1be8960a-79b2-4e6b-bc67-3072267d8a48",
+      "content_hash": "c8d09516fdd38c7261caf09025c3ae05fac0da7ce00a9d9db7af7fef268b2ab2",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 2개 확인",
+      "evidence": [
+        {
+          "claim": "orographic lift causes windward rain and leeward rain shadow",
+          "source": "NOAA NWS JetStream",
+          "ok": true
+        },
+        {
+          "claim": "leeward relies on snowmelt rivers",
+          "source": "USGS rain shadow",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "1be8960a-79b2-4e6b-bc67-3072267d8a48",
+      "content_hash": "c8d09516fdd38c7261caf09025c3ae05fac0da7ce00a9d9db7af7fef268b2ab2",
+      "gate": "O6",
+      "verdict": "FAIL",
+      "reason": "'Wind and sun flatten the bare foothills there into scrub and aridity' 부자연스러움 — 고쳐 쓰기"
+    },
+    {
+      "article_id": "256135ee-c758-4210-a3f6-f314920aa8a6",
+      "content_hash": "27d99a341d632045cf5bead124296d07e3245f33bebc5600e1ed4d213038dc64",
+      "gate": "O2",
+      "verdict": "NA",
+      "reason": "이야기글 — 검증할 사실 주장 없음"
+    },
+    {
+      "article_id": "256135ee-c758-4210-a3f6-f314920aa8a6",
+      "content_hash": "27d99a341d632045cf5bead124296d07e3245f33bebc5600e1ed4d213038dc64",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법·표현 문제 없음"
+    },
+    {
+      "article_id": "25d2ee2f-7bf7-4c19-9fc4-4c8844a28c81",
+      "content_hash": "83460b68ffe2263f49d758d738f12f3002373019aabbff5da12f616a4eefcc0f",
+      "gate": "O2",
+      "verdict": "FAIL",
+      "reason": "수압 서술 틀림",
+      "evidence": [
+        {
+          "claim": "rooftop tanks fill by pump and feed by gravity",
+          "source": "NYC DEP water tanks",
+          "ok": true
+        },
+        {
+          "claim": "every nozzle behaves much the same low and high",
+          "source": "중력 급수 압력은 낙차에 비례 — 저층이 고압(고층 건물은 존 분할·감압밸브 사용)",
+          "ok": false
+        }
+      ]
+    },
+    {
+      "article_id": "25d2ee2f-7bf7-4c19-9fc4-4c8844a28c81",
+      "content_hash": "83460b68ffe2263f49d758d738f12f3002373019aabbff5da12f616a4eefcc0f",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류 없음"
+    },
+    {
+      "article_id": "2970a7a0-c915-41fb-bd4e-737c679eb44e",
+      "content_hash": "f438efeb457e9d4a0e6959bea9b075c92025ced8b173037aad40a5dd3108fbb2",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 3개 확인",
+      "evidence": [
+        {
+          "claim": "desert defined by aridity/precipitation",
+          "source": "UNEP Aridity Index; USGS Deserts",
+          "ok": true
+        },
+        {
+          "claim": "Antarctica driest continent",
+          "source": "NASA Earth Observatory",
+          "ok": true
+        },
+        {
+          "claim": "McMurdo Dry Valleys nearly snow-free; snow sublimates",
+          "source": "NSF McMurdo LTER",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "2970a7a0-c915-41fb-bd4e-737c679eb44e",
+      "content_hash": "f438efeb457e9d4a0e6959bea9b075c92025ced8b173037aad40a5dd3108fbb2",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법·표현 문제 없음"
+    },
+    {
+      "article_id": "29b3d551-fb5a-48ad-a3b5-53d0ac316fcc",
+      "content_hash": "dc14b0bf59099738e07385f2513360e6e4f868ea9626df37cb4b36b9194bce5d",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 1개 확인",
+      "evidence": [
+        {
+          "claim": "prices adjust to demand and supply",
+          "source": "Mankiw, Principles of Economics ch.4",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "29b3d551-fb5a-48ad-a3b5-53d0ac316fcc",
+      "content_hash": "dc14b0bf59099738e07385f2513360e6e4f868ea9626df37cb4b36b9194bce5d",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법·표현 문제 없음"
+    },
+    {
+      "article_id": "2ad82c0f-1228-49f7-a933-4a35b7eb569c",
+      "content_hash": "322b6a03e078c1815205ead4f1823b845c60ae6994165ad42fbb3517bc96cf08",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 3개 확인",
+      "evidence": [
+        {
+          "claim": "porous absorbers work mainly at high frequency",
+          "source": "Cox & D'Antonio, Acoustic Absorbers and Diffusers",
+          "ok": true
+        },
+        {
+          "claim": "low-frequency/impact noise transmitted via structure; mass and decoupled layers",
+          "source": "ASTM E90/E492; NRC Canada IR-586",
+          "ok": true
+        },
+        {
+          "claim": "anechoic rooms feel dead",
+          "source": "Kuttruff",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "2ad82c0f-1228-49f7-a933-4a35b7eb569c",
+      "content_hash": "322b6a03e078c1815205ead4f1823b845c60ae6994165ad42fbb3517bc96cf08",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류 없음"
+    },
+    {
+      "article_id": "2b11071a-f660-4b74-a85d-d5705d9b560e",
+      "content_hash": "7f7cf3f0802d3ee0872f5e45d8aa465cfa18b9afbe3415033f16e8a4cee2c093",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 2개 확인",
+      "evidence": [
+        {
+          "claim": "sleep consolidates memory",
+          "source": "Diekelmann & Born 2010 Nat Rev Neurosci",
+          "ok": true
+        },
+        {
+          "claim": "short naps improve recall",
+          "source": "Lahl et al. 2008 J Sleep Res",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "2b11071a-f660-4b74-a85d-d5705d9b560e",
+      "content_hash": "7f7cf3f0802d3ee0872f5e45d8aa465cfa18b9afbe3415033f16e8a4cee2c093",
+      "gate": "O6",
+      "verdict": "FAIL",
+      "reason": "'The doze arrives on a slow walk, in the first minutes of a long drive' — doze(졸음)를 착상(insight)으로 오용, 운전 중 졸음으로 읽힘; 'cortex work', 'Slumber' 남용 — 고쳐 쓰기"
+    },
+    {
+      "article_id": "2e217275-2103-4dcb-a9e5-373ae41c3522",
+      "content_hash": "21174eafb1c77b3ddacf155e01d77ce06f08cc8378c90db78926ab7cfa804d92",
+      "gate": "O2",
+      "verdict": "NA",
+      "reason": "이야기글 — 검증할 사실 주장 없음"
+    },
+    {
+      "article_id": "2e217275-2103-4dcb-a9e5-373ae41c3522",
+      "content_hash": "21174eafb1c77b3ddacf155e01d77ce06f08cc8378c90db78926ab7cfa804d92",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류 없음(사소: 'neither would ever judge the nine years' 어색)"
+    },
+    {
+      "article_id": "30e415ff-b486-4323-8830-7ad1707e3468",
+      "content_hash": "7b38f1951cf40808c71fe483da1966f59085f3858a2b133227e1817780090808",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 3개 확인",
+      "evidence": [
+        {
+          "claim": "five basic tastes",
+          "source": "Chandrashekar et al. 2006 Nature",
+          "ok": true
+        },
+        {
+          "claim": "retronasal smell provides flavour",
+          "source": "Shepherd 2006 Nature",
+          "ok": true
+        },
+        {
+          "claim": "congestion blocks olfaction; age reduces smell",
+          "source": "Doty 2009 Ann N Y Acad Sci",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "30e415ff-b486-4323-8830-7ad1707e3468",
+      "content_hash": "7b38f1951cf40808c71fe483da1966f59085f3858a2b133227e1817780090808",
+      "gate": "O6",
+      "verdict": "FAIL",
+      "reason": "'Show the olfactory half at the table.' 의미 불명 문장; 'Hold the nostril shut' 단수 — 고쳐 쓰기"
+    },
+    {
+      "article_id": "3558d696-9721-49ad-ac56-6e05b0eab798",
+      "content_hash": "0e9544277304b8115552bc44dcbe06db12b25c03b93aa4d84553ea1ab13fdbcd",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 2개 확인",
+      "evidence": [
+        {
+          "claim": "apprentices learned by copying",
+          "source": "Ames-Lewis, Drawing in Early Renaissance Italy",
+          "ok": true
+        },
+        {
+          "claim": "musical variations on themes",
+          "source": "Grove Music Online \"Variations\"",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "3558d696-9721-49ad-ac56-6e05b0eab798",
+      "content_hash": "0e9544277304b8115552bc44dcbe06db12b25c03b93aa4d84553ea1ab13fdbcd",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법·표현 문제 없음"
+    },
+    {
+      "article_id": "35f8a39b-5be0-4581-a1d2-a42c0f2a69b3",
+      "content_hash": "108eabb08735d40327ff4e157bff87aa22d22ba83ab4260e0db42b5fa7841f9d",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 3개 확인(사소: 초기 확신도는 정확도와 상관 있음 — Wixted & Wells 2017)",
+      "evidence": [
+        {
+          "claim": "memory is reconstructive",
+          "source": "Bartlett 1932; Schacter 1999",
+          "ok": true
+        },
+        {
+          "claim": "verb wording changes speed estimates; false broken glass",
+          "source": "Loftus & Palmer 1974 J Verbal Learn Verbal Behav",
+          "ok": true
+        },
+        {
+          "claim": "retelling inflates confidence",
+          "source": "Shaw & Porter 2015",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "35f8a39b-5be0-4581-a1d2-a42c0f2a69b3",
+      "content_hash": "108eabb08735d40327ff4e157bff87aa22d22ba83ab4260e0db42b5fa7841f9d",
+      "gate": "O6",
+      "verdict": "PASS",
+      "reason": "문법 오류 없음"
+    },
+    {
+      "article_id": "3e037e6b-956e-430f-b843-8e5205bf00a2",
+      "content_hash": "72253661a4c9e55be8e1b1be11146e7821ee0bd2f1acf601274e87dde2a404ae",
+      "gate": "O2",
+      "verdict": "PASS",
+      "reason": "사실 주장 2개 확인",
+      "evidence": [
+        {
+          "claim": "pre-exercise static stretching does not reduce injury",
+          "source": "Pope et al. 2000 Med Sci Sports Exerc",
+          "ok": true
+        },
+        {
+          "claim": "static stretching slightly reduces sprint performance",
+          "source": "Kay & Blazevich 2012 Med Sci Sports Exerc",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "article_id": "3e037e6b-956e-430f-b843-8e5205bf00a2",
+      "content_hash": "72253661a4c9e55be8e1b1be11146e7821ee0bd2f1acf601274e87dde2a404ae",
+      "gate": "O6",
+      "verdict": "FAIL",
+      "reason": "'Easy running, high steps and arm swings limber the calf raise the heat and the breathing together' — 동사 연결 누락 비문 — 고쳐 쓰기"
+    }
+  ]
+}
