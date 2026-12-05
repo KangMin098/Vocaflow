@@ -1,0 +1,3186 @@
+{
+  "name": "M2409-bundle",
+  "items": [
+    {
+      "id": "M2409#18",
+      "type_id": "R-PURPOSE",
+      "gold": false,
+      "bind": {
+        "analysis_id": "80e70f5c-f2b9-43e8-9f72-bc8ae66263ec",
+        "version": 4,
+        "passage_sha": "70f7fc0bccc1"
+      },
+      "takeaway": {
+        "core": "이미 일어난 일은 배경, 시키는 일이 목적.",
+        "method": "선지에서는 동사 하나, 목적어 하나."
+      },
+      "stem": "다음 글의 목적으로 가장 적절한 것은?",
+      "sentences": [
+        {
+          "k": 0,
+          "text": "Dear Parents, My name is Danielle Hamilton, and I am the principal of Techville High School."
+        },
+        {
+          "k": 1,
+          "text": "As you may know, there is major road construction scheduled to take place in front of our school next month."
+        },
+        {
+          "k": 2,
+          "text": "This raises safety concerns."
+        },
+        {
+          "k": 3,
+          "text": "Therefore, we are asking for parent volunteers to help with directing traffic."
+        },
+        {
+          "k": 4,
+          "text": "The volunteer hours are from 8:00 to 8:30 a.m. and from 4:30 to 5:00 p.m. on school days."
+        },
+        {
+          "k": 5,
+          "text": "If you are willing to take part in the traffic safety volunteer group, please email us with your preferred schedule at info@techville.edu."
+        },
+        {
+          "k": 6,
+          "text": "Your participation will be helpful in building a safer school environment for our students."
+        },
+        {
+          "k": 7,
+          "text": "Thank you in advance for your contributions."
+        },
+        {
+          "k": 8,
+          "text": "Sincerely, Danielle Hamilton"
+        }
+      ],
+      "choices": [
+        "교통안전 봉사 참여를 요청하려고",
+        "자원봉사 교육 일정을 공지하려고",
+        "학교 시설 공사에 대한 양해를 구하려고",
+        "학교 앞 도로 공사의 필요성을 설명하려고",
+        "등·하교 차량 안전 수칙 준수를 당부하려고"
+      ],
+      "answer": 1,
+      "locus": {
+        "sentence_index": [
+          4,
+          6
+        ],
+        "quote": "Therefore, we are asking for parent volunteers to help with directing traffic.",
+        "reasoning": "Therefore 가 앞 두 문장(도로 공사 예정, 안전 우려)을 배경으로 접고 이 문장부터 요구가 시작된다. we are asking for 가 화행을, parent volunteers to help with directing traffic 이 요구받는 행동을 지정한다. 여섯째 문장 If you are willing to take part in the traffic safety volunteer group, please email us 가 같은 요구를 신청 방법과 함께 되풀이해 화행을 굳힌다."
+      },
+      "design_intent": "공사 예정이라는 사실, 안전 우려, 봉사 시간대, 신청 방법을 한 문단에 차례로 쌓아 배경과 요구가 붙어 있게 했다. 배경 문장 어느 하나만 잡아도 그럴듯한 목적 문장이 만들어지도록 소재를 겹쳐 놓은 지문이다.",
+      "choice_analysis": [
+        {
+          "n": 1,
+          "verdict": "correct",
+          "why_correct": "화행 대응: 근거 문장의 we are asking for 가 선지 ①의 '요청하려고'와 맞물린다. 목적어 대응: parent volunteers to help with directing traffic 과 여섯째 문장의 take part in the traffic safety volunteer group 이 '교통안전 봉사 참여'와 낱말끼리 겹친다(traffic safety=교통안전, volunteer=봉사, take part in=참여). 요구받는 주체가 parents(수신자)여서 선지가 상정하는 요청 대상과도 같다.",
+          "confirmed_at": {
+            "note": "넷째 문장만 보면 '교통정리를 돕는 일'까지만 정해지고, 그것이 상시 봉사단 참여라는 것은 the traffic safety volunteer group 이라는 이름이 나오는 여섯째 문장에서 확정된다",
+            "sentence_index": [
+              6
+            ]
+          }
+        },
+        {
+          "n": 2,
+          "trap": "부분 사실",
+          "verdict": "distractor",
+          "why_tempting": "다섯째 문장 The volunteer hours are from 8:00 to 8:30 a.m. and from 4:30 to 5:00 p.m. on school days 가 시간표 그대로라 일정 공지문으로 보인다",
+          "how_to_reject": "그 시간은 봉사를 하는 시간이지 교육을 받는 시간이 아니다. training·orientation·session 처럼 교육을 뜻하는 낱말이 지문에 0건이고, 다섯째 문장은 넷째 문장의 요구에 딸린 조건 설명이다"
+        },
+        {
+          "n": 3,
+          "trap": "어휘 함정",
+          "verdict": "distractor",
+          "why_tempting": "둘째 문장의 major road construction 에서 construction 만 떼어 읽으면 학교가 공사로 불편을 끼쳐 양해를 구하는 글로 읽힌다",
+          "how_to_reject": "둘째 문장은 construction ~ to take place in front of our school 로 학교 앞 도로 공사이지 학교 시설 공사가 아니고, 공사 주체가 학교라는 서술이 없다. sorry·apologize·understanding 에 해당하는 표현도 없다"
+        },
+        {
+          "n": 4,
+          "trap": "범위 과소",
+          "verdict": "distractor",
+          "why_tempting": "둘째·셋째 문장(도로 공사 예정, This raises safety concerns)이 공사와 안전을 이어 설명하고 있어, 이 설명 자체를 글의 목적으로 잡기 쉽다",
+          "how_to_reject": "셋째 문장 뒤의 Therefore 가 그 설명을 요구의 근거로 강등시킨다. 공사가 왜 필요한지(why the construction is needed)를 말하는 문장은 지문에 아예 없고, 공사는 이미 예정된 사실(scheduled to take place)로만 나온다"
+        },
+        {
+          "n": 5,
+          "trap": "화행 바꿔치기",
+          "verdict": "distractor",
+          "why_tempting": "safety·traffic·school days 가 모두 지문에 있어 통학 안전을 당부하는 가정통신문 틀에 그대로 들어맞는다",
+          "how_to_reject": "넷째 문장에서 요구받는 행동은 학부모가 교통정리를 돕는 것(help with directing traffic)이지 규칙을 지키는 것이 아니다. rule·obey·follow the safety rules 에 해당하는 표현이 없고, 일곱째 문장도 Your participation 으로 참여를 되짚는다"
+        }
+      ]
+    },
+    {
+      "id": "M2409#19",
+      "type_id": "R-MOOD",
+      "gold": false,
+      "bind": {
+        "analysis_id": "fe532520-af90-40a4-af22-a3683cfe401a",
+        "version": 5,
+        "passage_sha": "c6b1393b0db7"
+      },
+      "takeaway": {
+        "core": "사건이 바뀌는 지점에서 감정이 바뀐다.",
+        "method": "앞뒤 감정 표현을 따로 모아 맞댄다."
+      },
+      "stem": "다음 글에 드러난 Nancy의 심경 변화로 가장 적절한 것은?",
+      "sentences": [
+        {
+          "k": 0,
+          "text": "The day trip to Midtown scheduled for today was canceled because the road leading there was blocked by heavy snow."
+        },
+        {
+          "k": 1,
+          "text": "“Luck just didn’t run my way."
+        },
+        {
+          "k": 2,
+          "text": "Sightseeing in Midtown was why I signed up for this trip ...”"
+        },
+        {
+          "k": 3,
+          "text": "Nancy said to herself, with a long sigh."
+        },
+        {
+          "k": 4,
+          "text": "She was thinking of all the interesting sights she wouldn’t be able to enjoy."
+        },
+        {
+          "k": 5,
+          "text": "All of a sudden, there was a knock at the door."
+        },
+        {
+          "k": 6,
+          "text": "“News!"
+        },
+        {
+          "k": 7,
+          "text": "We are going to the Pland Zoo near the hotel."
+        },
+        {
+          "k": 8,
+          "text": "We will meet in the lobby soon.”"
+        },
+        {
+          "k": 9,
+          "text": "It was the voice of her tour guide."
+        },
+        {
+          "k": 10,
+          "text": "She sprung off the couch and started putting on her coat in a hurry."
+        },
+        {
+          "k": 11,
+          "text": "“The Pland Zoo!"
+        },
+        {
+          "k": 12,
+          "text": "That’s on my bucket list!"
+        },
+        {
+          "k": 13,
+          "text": "What a turn of fortune!” shouted Nancy."
+        }
+      ],
+      "choices": [
+        "disappointed → excited",
+        "relieved → anxious",
+        "surprised → annoyed",
+        "ashamed → grateful",
+        "indifferent → amazed"
+      ],
+      "answer": 1,
+      "locus": {
+        "sentence_index": [
+          4,
+          5,
+          6,
+          11,
+          14
+        ],
+        "quote": "She sprung off the couch and started putting on her coat in a hurry.",
+        "reasoning": "11번 문장의 소파에서 튀어 일어나 서둘러 코트를 입는 동작은 기대에 들뜬 상태의 신체 반응이고, 14번 문장 What a turn of fortune이 그 원인을 운이 바뀐 것으로 밝힌다. 바뀌기 전의 운은 2번 문장 Luck just didn’t run my way와 4번 문장 long sigh로 드러난 낙담이므로 앞 칸은 실망, 뒤 칸은 흥분으로 둘 다 확정된다."
+      },
+      "design_intent": "앞 칸은 감정어 없이 long sigh(4번 문장)와 즐기지 못할 볼거리 생각(5번 문장)으로만 실망을 보여 주고, 뒤 칸은 sprung off the couch(11번 문장)라는 신체 동작과 bucket list 감탄(13~14번 문장)으로 흥분을 보여 준다. 6번 문장의 노크(All of a sudden)가 전환점이라 그 순간의 놀람을 앞 칸에 넣은 ③과 뒤 칸만 맞는 ⑤가 걸리도록 짜였다.",
+      "choice_analysis": [
+        {
+          "n": 1,
+          "verdict": "correct",
+          "why_correct": "앞 칸 disappointed는 4번 문장 with a long sigh와 5번 문장 sights she wouldn’t be able to enjoy에, 뒤 칸 excited는 11번 문장 sprung off the couch ... in a hurry와 13번 문장 That’s on my bucket list!에 대응한다. 6번 문장의 노크가 두 칸을 가르는 전환점이다.",
+          "confirmed_at": {
+            "note": "앞 칸 근거 4·5번, 뒤 칸 근거 11·13번 문장",
+            "sentence_index": [
+              4,
+              5,
+              11,
+              13
+            ]
+          }
+        },
+        {
+          "n": 2,
+          "trap": "반대 진술",
+          "verdict": "distractor",
+          "why_tempting": "1번 문장의 heavy snow와 도로 차단 상황을 위험에서 벗어난 안도로, 9번 문장의 곧 로비에서 만나자는 말을 일정 압박의 불안으로 읽으면 relieved → anxious가 그럴듯해진다.",
+          "how_to_reject": "4번 문장 with a long sigh는 안도가 아니라 낙담의 한숨이고, 14번 문장 What a turn of fortune!은 불안이 아니라 반가움의 외침이라 두 칸 모두 방향이 반대다."
+        },
+        {
+          "n": 3,
+          "trap": "부분 사실",
+          "verdict": "distractor",
+          "why_tempting": "6번 문장 All of a sudden, there was a knock at the door의 갑작스러움이 surprised와 겹쳐 보여 앞 칸에 끌린다.",
+          "how_to_reject": "놀람은 6번 문장 한 순간의 반응일 뿐 그 이전 4~5번 문장의 지배적 심경은 실망이다. 뒤 칸 annoyed는 13번 문장 bucket list 감탄과 정면으로 어긋난다."
+        },
+        {
+          "n": 4,
+          "trap": "무관",
+          "verdict": "distractor",
+          "why_tempting": "13번 문장 That’s on my bucket list!를 가이드에게 고마워하는 말로 넓혀 읽으면 grateful이 뒤 칸에 맞아 보인다.",
+          "how_to_reject": "Nancy는 2~3번 문장에서 운이 없었다고 혼잣말할 뿐 자신의 잘못을 부끄러워하는 표현이 없어 ashamed가 성립하지 않는다. 14번 문장도 고마움이 아니라 운의 반전에 대한 환호다."
+        },
+        {
+          "n": 5,
+          "trap": "범위 과소",
+          "verdict": "distractor",
+          "why_tempting": "뒤 칸 amazed는 14번 문장 What a turn of fortune!의 감탄과 비슷해 보여 반쪽만 보고 고르기 쉽다.",
+          "how_to_reject": "앞 칸 indifferent(무관심)는 3번 문장 Sightseeing in Midtown was why I signed up for this trip과 4번 문장 long sigh가 보여 주는 강한 애착과 반대라서 앞 칸에서 탈락한다."
+        }
+      ]
+    },
+    {
+      "id": "M2409#20",
+      "type_id": "R-CLAIM",
+      "gold": false,
+      "bind": {
+        "analysis_id": "437a7fcb-2919-47eb-b4bc-6d2265fd48d8",
+        "version": 3,
+        "passage_sha": "1c4009549234"
+      },
+      "takeaway": {
+        "core": "필자가 판단을 내리는 문장이 주장.",
+        "method": "선지는 그 판단의 방향까지 맞댄다."
+      },
+      "stem": "다음 글에서 필자가 주장하는 바로 가장 적절한 것은?",
+      "sentences": [
+        {
+          "k": 0,
+          "text": "Confident is not the same as comfortable."
+        },
+        {
+          "k": 1,
+          "text": "One of the biggest misconceptions about becoming self-confident is that it means living fearlessly."
+        },
+        {
+          "k": 2,
+          "text": "The key to building confidence is quite the opposite."
+        },
+        {
+          "k": 3,
+          "text": "It means we are willing to let fear be present as we do the things that matter to us."
+        },
+        {
+          "k": 4,
+          "text": "When we establish some self-confidence in something, it feels good."
+        },
+        {
+          "k": 5,
+          "text": "We want to stay there and hold on to it."
+        },
+        {
+          "k": 6,
+          "text": "But if we only go where we feel confident, then confidence never expands beyond that."
+        },
+        {
+          "k": 7,
+          "text": "If we only do the things we know we can do well, fear of the new and unknown tends to grow."
+        },
+        {
+          "k": 8,
+          "text": "Building confidence inevitably demands that we make friends with vulnerability because it is the only way to be without confidence for a while."
+        },
+        {
+          "k": 9,
+          "text": "But the only way confidence can grow is when we are willing to be without it."
+        },
+        {
+          "k": 10,
+          "text": "When we can step into fear and sit with the unknown, it is the courage of doing so that builds confidence from the ground up."
+        }
+      ],
+      "choices": [
+        "적성을 파악하기 위해서는 자신 있는 일을 다양하게 시도해야 한다.",
+        "자신감을 키우기 위해 낯설고 두려운 일에 도전하는 용기를 가져야 한다.",
+        "어려운 일을 자신 있게 수행하기 위해 사전에 계획을 철저히 세워야 한다.",
+        "과도한 자신감을 갖기보다는 자신의 약점을 객관적으로 분석해야 한다.",
+        "자신의 경험과 지식을 바탕으로 당면한 문제에 자신 있게 대처해야 한다."
+      ],
+      "answer": 2,
+      "locus": {
+        "sentence_index": [
+          11
+        ],
+        "quote": "When we can step into fear and sit with the unknown, it is the courage of doing so that builds confidence",
+        "reasoning": "마지막 문장이고, 이 지문에서 '무엇이 자신감을 키우는가'에 답을 주는 유일한 분열문이다. 아홉째 문장의 당위 표지 demands that we make friends with vulnerability 가 요구를 세워 두었고, 이 문장이 그 요구의 내용을 step into fear and sit with the unknown 으로 구체화하면서 결과(builds confidence from the ground up)까지 붙인다. 앞의 일곱째·여덟째 문장은 반대 경로(자신 있는 일만 하면 자신감이 안 자라고 두려움이 커진다)를 서술해, 이 문장의 방향을 되짚어 준다."
+      },
+      "design_intent": "'자신감 = 두려움 없음'이라는 통념을 misconception 으로 명시해 놓고 quite the opposite 로 뒤집은 뒤, demands·the only way 같은 표현으로 조건을 못박는 구조다. 통념 쪽 표현(자신 있는 일, 잘하는 일)이 지문 앞부분에 실제로 나와 있어 어느 쪽이 필자 목소리인지를 표지로 가르게 한다.",
+      "choice_analysis": [
+        {
+          "n": 1,
+          "trap": "무관",
+          "verdict": "distractor",
+          "why_tempting": "'자신 있는 일을 다양하게 시도'가 여덟째 문장의 do the things we know we can do well 과 넷째 문장의 do the things that matter to us 를 섞으면 만들어지는 듯 보인다",
+          "how_to_reject": "적성(aptitude·what suits you)을 파악한다는 목적이 지문에 0건이다. 게다가 일곱째 문장 if we only go where we feel confident, then confidence never expands 가 '자신 있는 일'만 하는 경로를 막아 둔다"
+        },
+        {
+          "n": 2,
+          "verdict": "correct",
+          "why_correct": "근거 문장의 step into fear and sit with the unknown 이 선지 ②의 '낯설고 두려운 일에 도전하는'과 낱말 단위로 맞물린다(fear=두려운, the unknown=낯선, step into=도전한다). 그리고 it is the courage of doing so that builds confidence 가 '자신감을 키우기 위해 ~ 용기를 가져야 한다'와 대응한다(courage=용기, builds confidence=자신감을 키우기). 요구를 받는 주어도 we 로 같다 — 아홉째 문장의 demands that we make friends with vulnerability 가 같은 주어에 당위를 건다.",
+          "confirmed_at": {
+            "note": "아홉째 문장의 demands 가 이 지문의 유일한 당위 표지이고, 열째 문장 the only way confidence can grow is when we are willing to be without it 이 '자신감을 키우려면'이라는 목적 자리를 확정한다. 마지막 문장만으로도 정답은 서지만, 당위 표지는 앞 두 문장에 있다",
+            "sentence_index": [
+              9,
+              10
+            ]
+          }
+        },
+        {
+          "n": 3,
+          "trap": "지문 밖 상식",
+          "verdict": "distractor",
+          "why_tempting": "'어려운 일에는 사전 준비가 필요하다'는 통념이 자신감이라는 화제에 자연스럽게 붙는다",
+          "how_to_reject": "계획·준비를 뜻하는 표현(plan·prepare·in advance)이 지문에 0건이다. 넷째 문장은 오히려 we are willing to let fear be present as we do the things that matter to us 로, 두려움을 없앤 뒤가 아니라 안은 채로 하라고 말한다"
+        },
+        {
+          "n": 4,
+          "trap": "어휘 함정",
+          "verdict": "distractor",
+          "why_tempting": "아홉째 문장의 vulnerability 를 '약점'으로 옮기고 둘째 문장의 misconceptions about becoming self-confident 를 '과도한 자신감'으로 옮기면, 선지가 지문을 요약한 것처럼 보인다",
+          "how_to_reject": "아홉째 문장의 요구는 make friends with vulnerability — 취약한 상태를 견디며 지내라는 것이지 분석하라는 것이 아니고, analyze·objectively 에 해당하는 표현이 지문에 없다. 둘째 문장의 misconception 은 '자신감 = 두려움 없음'이라는 오해를 가리키지 자신감이 과하다는 진단이 아니다"
+        },
+        {
+          "n": 5,
+          "trap": "반대 진술",
+          "verdict": "distractor",
+          "why_tempting": "'자신 있게 대처'가 다섯째·여섯째 문장(When we establish some self-confidence ~ it feels good / We want to stay there and hold on to it)의 상태와 겹쳐 보인다",
+          "how_to_reject": "그 두 문장 뒤에 But 이 붙어 일곱째 문장에서 뒤집힌다 — if we only go where we feel confident, then confidence never expands beyond that. 이미 잘 아는 것으로 대처하는 경로는 여덟째 문장에서 fear of the new and unknown tends to grow 로 부정된다"
+        }
+      ]
+    },
+    {
+      "id": "M2409#21",
+      "type_id": "R-IMPLY",
+      "gold": false,
+      "bind": {
+        "analysis_id": "b28c5cd4-507a-47a4-8258-8398693e44e6",
+        "version": 3,
+        "passage_sha": "3f2754ec67ef"
+      },
+      "takeaway": {
+        "core": "밑줄은 글의 핵심을 비유로 바꾼 말.",
+        "method": "비유를 걷어 낸 뜻과 같은 선지."
+      },
+      "stem": "밑줄 친 “The best is the enemy of the good.”이 다음 글에서 의미하는 바로 가장 적절한 것은? [3점]",
+      "sentences": [
+        {
+          "k": 0,
+          "text": "Gold plating in the project means needlessly enhancing the expected results, namely, adding characteristics that are costly, not required, and that have low added value with respect to the targets ― in other words, giving more with no real justification other than to demonstrate one’s own talent."
+        },
+        {
+          "k": 1,
+          "text": "Gold plating is especially interesting for project team members, as it is typical of projects with a marked professional component ― in other words, projects that involve specialists with proven experience and extensive professional autonomy."
+        },
+        {
+          "k": 2,
+          "text": "In these environments specialists often see the project as an opportunity to test and enrich their skill sets."
+        },
+        {
+          "k": 3,
+          "text": "There is therefore a strong temptation, in all good faith, to engage in gold plating, namely, to achieve more or higher-quality work that gratifies the professional but does not add value to the client’s requests, and at the same time removes valuable resources from the project."
+        },
+        {
+          "k": 4,
+          "text": "As the saying goes, “The best is the enemy of the good.”"
+        }
+      ],
+      "choices": [
+        "Pursuing perfection at work causes conflicts among team members.",
+        "Raising work quality only to prove oneself is not desirable.",
+        "Inviting overqualified specialists to a project leads to bad ends.",
+        "Responding to the changing needs of clients is unnecessary.",
+        "Acquiring a range of skills for a project does not ensure success."
+      ],
+      "answer": 2,
+      "locus": {
+        "sentence_index": [
+          1,
+          4
+        ],
+        "quote": "to achieve more or higher-quality work that gratifies the professional but does not add value to the client’s requests",
+        "reasoning": "속담이 붙은 5번 문장 바로 앞 4번 문장이 the best 와 the good 의 자리를 각각 채운다 — the best 는 more or higher-quality work 이고, 그것이 적으로 삼는 the good 은 같은 문장 but 뒤의 does not add value to the client's requests 와 removes valuable resources from the project 다. 1번 문장이 그 행위의 유일한 동기를 to demonstrate one's own talent 로 못 박아 the best 가 누구를 위한 것인지 지정한다."
+      },
+      "design_intent": "gold plating 이라는 낯선 용어를 첫 문장이 정의로 붙잡아 두고, 마지막에 익숙한 속담을 인용으로 붙인다. 정의문(needlessly enhancing · not required · low added value)과 속담의 두 항을 대응시키는 작업이 이 문항의 부담이고, 중간에 깔린 specialists · skill sets · autonomy 같은 인물 소재가 그 대응을 흐린다.",
+      "choice_analysis": [
+        {
+          "n": 2,
+          "verdict": "correct",
+          "why_correct": "4번 문장의 'to achieve more or higher-quality work' 가 선지 ②의 'Raising work quality' 와, 1번 문장의 'with no real justification other than to demonstrate one’s own talent' 가 'only to prove oneself' 와 대응한다. 같은 4번 문장의 but does not add value to the client’s requests, and at the same time removes valuable resources 가 'is not desirable' 을 확정한다.",
+          "confirmed_at": {
+            "note": "4번 문장만 보면 품질을 올린 사실만 남는다 — 1번 문장의 no real justification other than to demonstrate one's own talent 가 선지의 only to prove oneself 를 확정한다",
+            "sentence_index": [
+              1
+            ]
+          }
+        },
+        {
+          "n": 1,
+          "trap": "지문 밖 상식",
+          "verdict": "distractor",
+          "why_tempting": "완벽 추구가 팀 안의 갈등을 부른다는 통념이 강하고, project team members 가 2번 문장에 그대로 있다.",
+          "how_to_reject": "4번 문장이 gold plating 의 대가로 드는 것은 고객 요청에 값이 안 붙는 것과 valuable resources 소진 둘이다. 구성원 사이의 갈등을 말한 문장이 다섯 문장 어디에도 없다."
+        },
+        {
+          "n": 3,
+          "trap": "인과 역전",
+          "verdict": "distractor",
+          "why_tempting": "2·3번 문장이 specialists with proven experience and extensive professional autonomy 를 gold plating 이 잦은 환경으로 지목해, 전문가를 부른 것이 원인처럼 읽힌다.",
+          "how_to_reject": "그 두 문장은 조건을 서술할 뿐이고 4번 문장이 지목하는 원인은 a strong temptation ... to engage in gold plating 이라는 행위다. 선지는 행위의 문제를 사람 선발의 결과로 되돌린다."
+        },
+        {
+          "n": 4,
+          "trap": "반대 진술",
+          "verdict": "distractor",
+          "why_tempting": "client’s requests 가 4번 문장에 그대로 있어 고객이라는 낱말이 겹친다.",
+          "how_to_reject": "4번 문장에서 문제로 지목된 것은 does not add value to the client’s requests 다. 고객 요청을 값의 기준으로 삼으라는 뜻이므로 그것이 불필요하다는 선지는 방향이 정반대다."
+        },
+        {
+          "n": 5,
+          "trap": "부분 사실",
+          "verdict": "distractor",
+          "why_tempting": "3번 문장의 an opportunity to test and enrich their skill sets 를 그대로 옮겼다.",
+          "how_to_reject": "3번 문장은 전문가가 프로젝트를 어떻게 보는지에 대한 서술이고, 속담이 걸린 4번 문장이 다루는 것은 기량 습득이 아니라 결과물을 필요 이상으로 높이는 행위다. 속담의 두 항에 skill 이 들어갈 자리가 없다."
+        }
+      ]
+    },
+    {
+      "id": "M2409#22",
+      "type_id": "R-GIST",
+      "gold": false,
+      "bind": {
+        "analysis_id": "b54fe563-2b33-427f-9c56-bdc9f755f7dd",
+        "version": 3,
+        "passage_sha": "d59e39e79af1"
+      },
+      "takeaway": {
+        "core": "필자가 거듭 돌아오는 말이 요지.",
+        "method": "선지는 주체 · 주장 · 범위, 셋 다 맞아야."
+      },
+      "stem": "다음 글의 요지로 가장 적절한 것은?",
+      "sentences": [
+        {
+          "k": 0,
+          "text": "The need to assimilate values and lifestyle of the host culture has become a growing conflict."
+        },
+        {
+          "k": 1,
+          "text": "Multiculturalists suggest that there should be a model of partial assimilation in which immigrants retain some of their customs, beliefs, and language."
+        },
+        {
+          "k": 2,
+          "text": "There is pressure to conform rather than to maintain their cultural identities, however, and these conflicts are greatly determined by the community to which one migrates."
+        },
+        {
+          "k": 3,
+          "text": "These experiences are not new; many Europeans experienced exclusion and poverty during the first two waves of immigration in the 19th and 20th centuries."
+        },
+        {
+          "k": 4,
+          "text": "Eventually, these immigrants transformed this country with significant changes that included enlightenment and acceptance of diversity."
+        },
+        {
+          "k": 5,
+          "text": "People of color, however, continue to struggle for acceptance."
+        },
+        {
+          "k": 6,
+          "text": "Once again, the challenge is to recognize that other cultures think and act differently and that they have the right to do so."
+        },
+        {
+          "k": 7,
+          "text": "Perhaps, in the not too distant future, immigrants will no longer be strangers among us."
+        }
+      ],
+      "choices": [
+        "이민자 고유의 정체성을 유지할 권리에 대한 공동체의 인식이 필요하다.",
+        "이민자의 적응을 돕기 위해 그들의 요구를 반영한 정책 수립이 중요하다.",
+        "이민자는 미래 사회의 긍정적 변화에 핵심적 역할을 수행할 수 있다.",
+        "다문화 사회의 안정을 위해서는 국제적 차원의 지속적인 협력이 요구된다.",
+        "문화적 동화는 장기적이고 체계적인 과정을 통해 점진적으로 이루어진다."
+      ],
+      "answer": 1,
+      "locus": {
+        "sentence_index": [
+          3,
+          7
+        ],
+        "quote": "the challenge is to recognize that other cultures think and act differently and that they have the right to do so",
+        "reasoning": "7번 문장이 Once again 으로 앞의 네 층(다문화주의자의 제안 → however 동화 압력 → 유럽 이민자의 전례 → however 유색인종의 현재)을 한 요구로 접고, 그 요구의 내용을 recognize 뒤 that 절 두 개로 적는다. 요구를 받는 쪽은 3번 문장이 지정한 the community to which one migrates 다. 두 문장을 붙여야 무엇을 누가 인정해야 하는가가 다 채워진다."
+      },
+      "design_intent": "이민 소재 글의 서술 층이 넷이다 — 다문화주의자의 제안, however 로 오는 동화 압력, 19~20세기 유럽 이민자의 전례, however 로 다시 오는 유색인종의 현재. 층마다 다른 명제를 세울 수 있게 짜여 있어, 어느 층에서 읽기를 멈추느냐가 그대로 선택으로 이어진다. 마지막 두 문장(Once again, the challenge is to recognize / Perhaps, in the not too distant future)이 층들을 하나로 묶는 자리에 놓였다.",
+      "choice_analysis": [
+        {
+          "n": 1,
+          "verdict": "correct",
+          "why_correct": "7번 문장의 'the challenge is to recognize ... that they have the right to do so' 가 선지 ①의 '권리에 대한 공동체의 인식이 필요하다' 와 대응하고, 인식의 주체는 3번 문장의 'these conflicts are greatly determined by the community to which one migrates' 가 공동체로 지정한다. 선지의 '이민자 고유의 정체성' 은 2번 문장의 immigrants retain some of their customs, beliefs, and language 와 3번 문장의 maintain their cultural identities 가 채운다.",
+          "confirmed_at": {
+            "note": "7번 문장은 recognize 의 주어를 생략한 the challenge is to 구문이라 주체가 비어 있다 — 3번 문장의 the community to which one migrates 가 그 자리를 채운다",
+            "sentence_index": [
+              3
+            ]
+          }
+        },
+        {
+          "n": 2,
+          "trap": "무관",
+          "verdict": "distractor",
+          "lure_quote": "The need to assimilate values and lifestyle of the host culture",
+          "why_tempting": "이민이라는 소재에 따라붙는 처방이 정책 수립이고, assimilate·conform 같은 적응 어휘가 지문에 실제로 있다.",
+          "how_to_reject": "7번 문장이 요구하는 것은 recognize 라는 인식이다. policy·law·program 에 해당하는 표현이 여덟 문장 어디에도 없어 배제 근거가 '없는 낱말군' 이다."
+        },
+        {
+          "n": 3,
+          "trap": "부분 사실",
+          "verdict": "distractor",
+          "lure_quote": "these immigrants transformed this country with significant changes",
+          "why_tempting": "5번 문장의 'these immigrants transformed this country with significant changes that included enlightenment and acceptance of diversity' 를 거의 그대로 옮겼다.",
+          "how_to_reject": "5번 문장은 4번 문장이 연 19~20세기 유럽 이민자 이야기의 결말이고, 바로 뒤 6번 문장이 however 로 People of color 의 현재를 맞세워 그 전례가 결론이 아님을 밝힌다. 7번의 Once again 이 결론을 다시 요구 쪽으로 돌린다."
+        },
+        {
+          "n": 4,
+          "trap": "지문 밖 상식",
+          "verdict": "distractor",
+          "why_tempting": "다문화라는 낱말이 2번 문장의 Multiculturalists 와 겹치고, 다문화 사회에 붙는 통상적 결론이 국제 협력이다.",
+          "how_to_reject": "지문의 무대는 5번 문장의 this country 하나이고, 갈등이 결정되는 단위는 3번 문장의 the community to which one migrates 다. 국가 간 협력을 말한 표현이 없다."
+        },
+        {
+          "n": 5,
+          "trap": "반대 진술",
+          "verdict": "distractor",
+          "why_tempting": "4·5번 문장이 두 차례 이민 물결과 Eventually 로 긴 시간의 흐름을 말해 점진적 동화라는 그림이 그려진다.",
+          "how_to_reject": "2번 문장이 제시하는 모형은 partial assimilation 이고 3번 문장은 pressure to conform 을 문제로 지목한다. 글은 동화가 어떻게 이루어지는가가 아니라 동화 압력에 맞서 무엇을 인정해야 하는가를 말한다."
+        }
+      ]
+    },
+    {
+      "id": "M2409#23",
+      "type_id": "R-TOPIC",
+      "gold": false,
+      "bind": {
+        "analysis_id": "5cf08d0d-761f-4d75-8c23-9715b96732ed",
+        "version": 4,
+        "passage_sha": "cc0eea25e09d"
+      },
+      "takeaway": {
+        "core": "필자가 거듭 돌아오는 말이 주제.",
+        "method": "선지는 대상 · 관점 · 범위를 다 맞댄다."
+      },
+      "stem": "다음 글의 주제로 가장 적절한 것은?",
+      "sentences": [
+        {
+          "k": 0,
+          "text": "The primary purpose of commercial music radio broadcasting is to deliver an audience to a group of advertisers and sponsors."
+        },
+        {
+          "k": 1,
+          "text": "To achieve commercial success, that audience must be as large as possible."
+        },
+        {
+          "k": 2,
+          "text": "More than any other characteristics (such as demographic or psychographic profile, purchasing power, level of interest, degree of satisfaction, quality of attention or emotional state), the quantity of an audience aggregated as a mass is the most significant metric for broadcasters seeking to make music radio for profitable ends."
+        },
+        {
+          "k": 3,
+          "text": "As a result, broadcasters attempt to maximise their audience size by playing music that is popular, or ― at the very least ― music that can be relied upon not to cause audiences to switch off their radio or change the station."
+        },
+        {
+          "k": 4,
+          "text": "Audience retention is a key value (if not the key value) for many music programmers and for radio station management."
+        },
+        {
+          "k": 5,
+          "text": "In consequence, a high degree of risk aversion frequently marks out the ‘successful’ radio music programmer."
+        },
+        {
+          "k": 6,
+          "text": "Playlists are restricted, and often very small."
+        }
+      ],
+      "choices": [
+        "features of music playlists appealing to international audiences",
+        "influence of advertisers on radio audiences’ musical preferences",
+        "difficulties of increasing audience size in radio music programmes",
+        "necessity of satisfying listeners’ diverse needs in the radio business",
+        "outcome of music radio businesses’ attempts to attract large audiences"
+      ],
+      "answer": 5,
+      "locus": {
+        "sentence_index": [
+          4,
+          6,
+          7
+        ],
+        "quote": "In consequence, a high degree of risk aversion frequently marks out the ‘successful’ radio music programmer.",
+        "reasoning": "4번째 문장이 청취자 규모를 극대화하려는 시도(attempt to maximise their audience size)를 세우고, 6번째 문장 In consequence 가 그 귀결로 위험 회피를, 7번째 문장이 재생 목록 축소를 든다. 시도(4번째)와 결과(6·7번째)가 함께 있어야 outcome of attempts 라는 정답의 두 성분이 채워진다."
+      },
+      "design_intent": "지문은 As a result(4번째)·In consequence(6번째) 두 결과 표지로 사슬을 잇고, 마지막 7번째 문장을 짧은 결과로 끝낸다. 정답 ⑤는 사슬 전체를 outcome of ... attempts to attract large audiences 로 압축했다. 오답은 playlists(7번째)·advertisers(1번째)·audience size(4번째)·다양한 특성(3번째) 같은 지문 낱말을 하나씩 떼어 썼다.",
+      "choice_analysis": [
+        {
+          "n": 1,
+          "trap": "무관",
+          "verdict": "distractor",
+          "why_tempting": "7번째 문장 Playlists are restricted 의 playlists 가 글자 그대로 겹친다.",
+          "how_to_reject": "7번째 문장은 재생 목록이 제한된다는 결과만 말하고, 국제 청취자(international audiences)나 그들에게 호소하는 특징은 어느 문장에도 없다."
+        },
+        {
+          "n": 2,
+          "trap": "인과 역전",
+          "verdict": "distractor",
+          "why_tempting": "1번째 문장에 advertisers and sponsors 가 있어 광고주가 이야기의 출발점처럼 보인다.",
+          "how_to_reject": "1번째 문장에서 방송은 청취자를 광고주에게 전달(deliver an audience)한다. 광고주가 청취자의 음악 취향을 바꾼다는 방향은 없고, 4번째 문장에서 취향에 맞추는 쪽은 방송사다."
+        },
+        {
+          "n": 3,
+          "trap": "반대 진술",
+          "verdict": "distractor",
+          "why_tempting": "2·4번째 문장의 as large as possible · maximise their audience size 가 청취자 규모 확대의 어려움을 다루는 듯 보인다.",
+          "how_to_reject": "지문은 규모 확대가 어렵다고 하지 않는다. 4번째 문장은 인기곡 재생이라는 방법을, 6~7번째 문장은 그 방법이 낳은 결과를 말한다."
+        },
+        {
+          "n": 4,
+          "trap": "반대 진술",
+          "verdict": "distractor",
+          "why_tempting": "3번째 문장 괄호 속에 demographic · psychographic profile · level of interest 등 다양한 특성이 길게 나열돼 diverse needs 처럼 읽힌다.",
+          "how_to_reject": "3번째 문장은 More than any other characteristics ... the quantity ... is the most significant 라고 해 그 다양한 특성보다 수(quantity)를 앞세운다. 다양한 요구 충족은 지문이 뒤로 미룬 쪽이다."
+        },
+        {
+          "n": 5,
+          "verdict": "correct",
+          "why_correct": "attempts to attract large audiences 는 4번째 문장 attempt to maximise their audience size 를 거의 그대로 옮겼고, outcome 은 6번째 문장 In consequence 뒤의 risk aversion 과 7번째 문장 Playlists are restricted 를 묶은 말이다. music radio businesses 는 1번째 문장 commercial music radio broadcasting 을 받는다.",
+          "confirmed_at": {
+            "note": "4번째 문장이 시도, 6·7번째 문장이 결과를 대 준다. 5번째 문장 audience retention 은 시도의 다른 표현이다.",
+            "sentence_index": [
+              4,
+              6,
+              7
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "M2409#24",
+      "type_id": "R-TITLE",
+      "gold": false,
+      "bind": {
+        "analysis_id": "9b31a9f1-8f97-4d83-a38b-f097640c9c61",
+        "version": 4,
+        "passage_sha": "00d050646b2b"
+      },
+      "takeaway": {
+        "core": "제목은 필자가 거듭 돌아오는 말을 줄인 것.",
+        "method": "비유 제목은 풀어서 주장과 맞댄다."
+      },
+      "stem": "다음 글의 제목으로 가장 적절한 것은? [3점]",
+      "sentences": [
+        {
+          "k": 0,
+          "text": "Before the web, newspaper archives were largely the musty domain of professional researchers and journalism students."
+        },
+        {
+          "k": 1,
+          "text": "Journalism was, by definition, current."
+        },
+        {
+          "k": 2,
+          "text": "The general accessibility of archives has greatly extended the shelf life of journalism, with older stories now regularly cited to provide context for more current ones."
+        },
+        {
+          "k": 3,
+          "text": "With regard to how meaning is made of complex issues encountered in the news, this departure can be understood as a readiness by online news consumers to engage with the underlying issues and contexts of the news that was not apparent in, or even possible for, print consumers."
+        },
+        {
+          "k": 4,
+          "text": "One of the emergent qualities of online news, determined in part by the depth of readily accessible online archives, seems to be the possibility of understanding news stories as the manifest outcomes of larger economic, social and cultural issues rather than short-lived and unconnected media spectacles."
+        }
+      ],
+      "choices": [
+        "Web-based Journalism: Lasting Longer and Contextually Wider",
+        "With the Latest Content, Online News Beats Daily Newspapers!",
+        "How Online Media Journalists Reveal Hidden Stories Behind News",
+        "Let’s Begin a Journey to the Past with Printed Newspapers!",
+        "Present and Future of Journalism in the Web World"
+      ],
+      "answer": 1,
+      "locus": {
+        "sentence_index": [
+          3,
+          4,
+          5
+        ],
+        "quote": "extended the shelf life of journalism, with older stories now regularly cited to provide context",
+        "reasoning": "이 3번 문장이 첫째 축(기사 수명의 연장)을 확정하고, with older stories now regularly cited to provide context 로 둘째 축의 실마리를 연다. 둘째 축의 본 근거는 4번 문장(engage with the underlying issues and contexts of the news)과 5번 문장(the manifest outcomes of larger economic, social and cultural issues rather than short-lived and unconnected media spectacles)이다. 3번과 4·5번을 함께 대야 제목의 두 축이 다 선다."
+      },
+      "design_intent": "지문은 웹 이후의 변화를 두 축으로 놓는다 — 옛 기사가 계속 인용돼 수명이 늘었다는 축(3번 문장 the shelf life of journalism)과 기사가 더 큰 경제·사회·문화 문제의 결과로 읽힌다는 맥락 확장 축(4번 문장 underlying issues and contexts, 5번 문장 larger economic, social and cultural issues). 3번 문장의 cited to provide context 가 둘째 축의 실마리를 주지만 그 축의 본 근거는 4·5번이어서, 3번 한 문장만 보면 「수명」이나 「최신성」 쪽 절반짜리 제목으로 기운다.",
+      "choice_analysis": [
+        {
+          "n": 1,
+          "verdict": "correct",
+          "why_correct": "선지의 Lasting Longer 는 3번 문장 greatly extended the shelf life of journalism 에, Contextually Wider 는 4번 문장 the underlying issues and contexts of the news 와 5번 문장 larger economic, social and cultural issues rather than short-lived and unconnected media spectacles 에 대응한다. 표제어 Web-based 는 1번 문장 Before the web 이 세운 시대 구분을 받는다.",
+          "confirmed_at": {
+            "note": "Lasting Longer 는 3번, Contextually Wider 는 4·5번 문장에서 확정된다.",
+            "sentence_index": [
+              3,
+              4,
+              5
+            ]
+          }
+        },
+        {
+          "n": 2,
+          "trap": "반대 진술",
+          "verdict": "distractor",
+          "why_tempting": "Online news 라는 소재어가 지문에 그대로 있고, 웹이 신문을 앞선다는 통념과 맞아떨어진다",
+          "how_to_reject": "이 글이 웹의 강점으로 드는 것은 최신성이 아니라 archives, 곧 옛 기사의 접근성이다(3번 문장). 2번 문장 Journalism was, by definition, current 는 웹 이전 상태를 적은 것이라 웹의 강점이 될 수 없다."
+        },
+        {
+          "n": 3,
+          "trap": "주체 역전",
+          "verdict": "distractor",
+          "why_tempting": "Online 과 news 가 겹치고, 숨은 맥락을 드러낸다는 말이 4번 문장의 underlying issues 와 비슷하게 들린다",
+          "how_to_reject": "4번 문장이 그 일을 하는 주체를 명시한다 — a readiness by online news consumers to engage with the underlying issues. 기자가 아니라 독자 쪽 태도의 변화다"
+        },
+        {
+          "n": 4,
+          "trap": "어휘 함정",
+          "verdict": "distractor",
+          "why_tempting": "newspaper archives · print consumers 가 지문에 있어 종이 신문과 과거라는 낱말이 모두 지문에서 온 것처럼 보인다",
+          "how_to_reject": "1번 문장은 웹 이전의 archives 가 the musty domain of professional researchers 였다고 적고, 4번 문장은 print consumers 에게는 그것이 not apparent in, or even possible for 였다고 못박는다 — 종이 신문은 이 글에서 부정되는 쪽이다"
+        },
+        {
+          "n": 5,
+          "trap": "범위 과대",
+          "verdict": "distractor",
+          "why_tempting": "Journalism 과 Web 이 모두 지문 낱말이고, 제목이 넓어 틀린 곳을 짚기 어렵다",
+          "how_to_reject": "지문은 웹 이전과 이후를 견줄 뿐 앞날을 말하지 않는다. future·will·predict 계열 표현이 다섯 문장 어디에도 없다"
+        }
+      ]
+    },
+    {
+      "id": "M2409#25",
+      "type_id": "R-CHART",
+      "gold": false,
+      "bind": {
+        "analysis_id": "51fb2070-9c41-4add-b2bb-3f855e263368",
+        "version": 4,
+        "passage_sha": "08b858fd537c"
+      },
+      "takeaway": {
+        "core": "선지는 도표 값을 비교 · 순위로 말한다.",
+        "method": "범주와 단위를 확인하고 직접 계산한다."
+      },
+      "stem": "다음 표의 내용과 일치하지 않는 것은?",
+      "sentences": [
+        {
+          "k": 0,
+          "text": "The table above shows the college enrollment rates of 18- to 24-year-olds from five racial/ethnic groups in the U.S. in 2011, 2016, and 2021."
+        },
+        {
+          "k": 1,
+          "text": "① Among the five groups, Asians exhibited the highest college enrollment rate with more than 50% in each year listed in the table."
+        },
+        {
+          "k": 2,
+          "text": "② Whites were the second highest in terms of the college enrollment rate among all the groups in all three years, while the rate dropped below 40% in 2021."
+        },
+        {
+          "k": 3,
+          "text": "③ The college enrollment rates of both Blacks and Hispanics were higher than 35% but lower than 40% in 2011 and in 2021."
+        },
+        {
+          "k": 4,
+          "text": "④ Among the years displayed in the table, 2016 was the only year when the college enrollment rate of Hispanics was higher than that of Blacks."
+        },
+        {
+          "k": 5,
+          "text": "⑤ In each year, American Indians/Alaska Natives showed the lowest college enrollment rate."
+        }
+      ],
+      "choices": [
+        "Among the five groups, Asians exhibited the highest college enrollment rate with more than 50% in each year listed in the table.",
+        "Whites were the second highest in terms of the college enrollment rate among all the groups in all three years, while the rate dropped below 40% in 2021.",
+        "The college enrollment rates of both Blacks and Hispanics were higher than 35% but lower than 40% in 2011 and in 2021.",
+        "Among the years displayed in the table, 2016 was the only year when the college enrollment rate of Hispanics was higher than that of Blacks.",
+        "In each year, American Indians/Alaska Natives showed the lowest college enrollment rate."
+      ],
+      "answer": 3,
+      "locus": {
+        "sentence_index": [
+          4
+        ],
+        "quote": "were higher than 35% but lower than 40% in 2011 and in 2021",
+        "reasoning": "조건은 35 초과 40 미만이고 대상은 Black·Hispanic 의 2011·2021 네 칸이다. 표에서 Hispanic 2011 은 35(초과가 아님), 2021 은 33(35 미만)이라 두 칸이 조건을 어긴다. both 가 붙어 한 칸만 어겨도 거짓이므로 4번 문장이 표와 일치하지 않는다."
+      },
+      "design_intent": "Black 은 2011 37, 2021 37 로 구간 안이지만 Hispanic 은 2011 35, 2021 33 이다. 35 는 higher than 35% 를 만족하지 못하는 경계값이고 33 은 구간 밖이다. both · in 2011 and in 2021 로 네 칸을 묶어, 2016(Hispanic 39)처럼 구간 안에 있는 칸에 끌리지 않고 지정 연도만 보는지와 경계 처리를 함께 가른다.",
+      "choice_analysis": [
+        {
+          "n": 1,
+          "verdict": "distractor",
+          "how_to_reject": "Asian 은 60, 58, 61 로 세 해 모두 다섯 집단 중 최고이고(다음은 White 45, 42, 38) 모두 50 초과다. 두 조건이 다 맞아 답이 아니다."
+        },
+        {
+          "n": 2,
+          "verdict": "distractor",
+          "how_to_reject": "White 는 45, 42, 38 로 세 해 모두 Asian 다음 두 번째다(2016 Hispanic 39 < White 42, 2021 Black 37 < White 38). 2021 의 38 은 40 미만이라 dropped below 40% 도 맞다. 답이 아니다."
+        },
+        {
+          "n": 3,
+          "verdict": "correct",
+          "why_correct": "4번 문장의 higher than 35% but lower than 40% 를 네 칸에 대면 Black 37·37 은 통과하지만 Hispanic 은 2011 35, 2021 33 이다. 35 는 35 초과가 아니고 33 은 35 미만이라, Hispanic 이 구간 조건을 어긴 것이 바뀐 성분이다.",
+          "confirmed_at": {
+            "note": "원본 표 확인 — 202409_영어영역_문제지.pdf 4쪽, 읽은 값(2011/2016/2021): White 45/42/38, Black 37/36/37, Hispanic 35/39/33, Asian 60/58/61, American Indian/Alaska Native 24/19/28",
+            "sentence_index": [
+              4
+            ]
+          }
+        },
+        {
+          "n": 4,
+          "verdict": "distractor",
+          "how_to_reject": "Hispanic 과 Black 을 연도별로 견주면 2011 35<37, 2016 39>36, 2021 33<37 이라 Hispanic 이 더 높은 해는 2016 하나뿐이다. the only year 가 맞아 답이 아니다."
+        },
+        {
+          "n": 5,
+          "verdict": "distractor",
+          "how_to_reject": "American Indian/Alaska Native 는 24, 19, 28 로 각 해의 다른 네 집단 최솟값(2011 Hispanic 35, 2016 Black 36, 2021 Hispanic 33)보다 낮다. 세 해 모두 최저라 답이 아니다."
+        }
+      ]
+    },
+    {
+      "id": "M2409#26",
+      "type_id": "R-FACT",
+      "gold": false,
+      "bind": {
+        "analysis_id": "88b53607-a524-4ec5-abc3-2d3360eb715b",
+        "version": 4,
+        "passage_sha": "d7521130bcfd"
+      },
+      "takeaway": {
+        "core": "선지는 지문 진술의 한 성분을 바꾼다.",
+        "method": "주체 · 대상 · 행동 · 때를 하나씩 맞댄다."
+      },
+      "stem": "Charles Rosen에 관한 다음 글의 내용과 일치하지 않는 것은?",
+      "sentences": [
+        {
+          "k": 0,
+          "text": "Charles Rosen, a virtuoso pianist and distinguished writer, was born in New York in 1927."
+        },
+        {
+          "k": 1,
+          "text": "Rosen displayed a remarkable talent for the piano from his early childhood."
+        },
+        {
+          "k": 2,
+          "text": "In 1951, the year he earned his doctoral degree in French literature at Princeton University, Rosen made both his New York piano debut and his first recordings."
+        },
+        {
+          "k": 3,
+          "text": "To glowing praise, he appeared in numerous recitals and orchestral concerts around the world."
+        },
+        {
+          "k": 4,
+          "text": "Rosen’s performances impressed some of the 20th century’s most well-known composers, who invited him to play their music."
+        },
+        {
+          "k": 5,
+          "text": "Rosen was also the author of many widely admired books about music."
+        },
+        {
+          "k": 6,
+          "text": "His most famous book, The Classical Style, was first published in 1971 and won the U.S. National Book Award the next year."
+        },
+        {
+          "k": 7,
+          "text": "This work, which was reprinted in an expanded edition in 1997, remains a landmark in the field."
+        },
+        {
+          "k": 8,
+          "text": "While writing extensively, Rosen continued to perform as a pianist for the rest of his life until he died in 2012."
+        }
+      ],
+      "choices": [
+        "어려서부터 피아노에 재능을 보였다.",
+        "프랑스 문학으로 박사 학위를 받았다.",
+        "유명 작곡가들로부터 그들의 작품 연주를 요청받았다.",
+        "The Classical Style이 처음으로 출판되고 다음 해에 상을 받았다.",
+        "피아니스트 활동을 중단하고 글쓰기에 매진하였다."
+      ],
+      "answer": 5,
+      "locus": {
+        "sentence_index": [
+          9
+        ],
+        "quote": "While writing extensively, Rosen continued to perform as a pianist for the rest of his life until he died in 2012.",
+        "reasoning": "주절 동사가 continued to perform 이고 for the rest of his life until he died in 2012 가 지속의 끝을 사망 시점으로 정한다. 피아니스트 활동을 중단했다는 진술이 들어설 자리가 없다."
+      },
+      "design_intent": "마지막 9번 문장에서 While writing extensively 와 주절 Rosen continued to perform as a pianist 를 대비시켰다. 선지 ⑤는 글쓰기 쪽은 살리고 주절의 지속을 '중단'으로 바꿨다. 글쓰기가 사실이라는 점이 미끼가 되어, 주절 동사를 확인하지 않는 학생이 걸린다.",
+      "choice_analysis": [
+        {
+          "n": 1,
+          "verdict": "distractor",
+          "how_to_reject": "2번 문장 Rosen displayed a remarkable talent for the piano from his early childhood 가 '어려서부터 피아노에 재능을 보였다'와 대응한다. 맞는 진술이므로 답이 아니다."
+        },
+        {
+          "n": 2,
+          "verdict": "distractor",
+          "how_to_reject": "3번 문장 the year he earned his doctoral degree in French literature at Princeton University 가 박사 학위의 분야를 프랑스 문학으로 적었다. 일치 진술이라 답에서 빠진다."
+        },
+        {
+          "n": 3,
+          "verdict": "distractor",
+          "how_to_reject": "5번 문장 some of the 20th century's most well-known composers, who invited him to play their music 이 유명 작곡가들이 자기 작품 연주를 요청했다는 내용과 맞는다. 사실과 맞으므로 답이 아니다."
+        },
+        {
+          "n": 4,
+          "verdict": "distractor",
+          "how_to_reject": "7번 문장 was first published in 1971 and won the U.S. National Book Award the next year 가 첫 출판 뒤 다음 해 수상을 적어 선지와 맞는다. 맞는 진술이므로 답이 아니다."
+        },
+        {
+          "n": 5,
+          "verdict": "correct",
+          "why_correct": "선지 ⑤의 '피아니스트 활동을 중단하고' 가 9번 문장 주절의 'continued to perform as a pianist' 를 반대로 바꾼 성분이다. '글쓰기에 매진하였다'는 While writing extensively 와 맞아 그대로 남았다.",
+          "confirmed_at": {
+            "note": "for the rest of his life 가 지속 기간을 생애 끝까지로 정한다",
+            "sentence_index": [
+              9
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "M2409#27",
+      "type_id": "R-NOTICE",
+      "gold": false,
+      "bind": {
+        "analysis_id": "40a2f302-8769-4531-981b-cc272826b301",
+        "version": 4,
+        "passage_sha": "84c8a5fc51e9"
+      },
+      "takeaway": {
+        "core": "안내문은 대상 · 조건 · 숫자로 이뤄진다.",
+        "method": "선지 항목을 안내문 항목에 하나씩 맞댄다."
+      },
+      "stem": "Brushwood National Park Tour Program에 관한 다음 안내문의 내용과 일치하지 않는 것은?",
+      "sentences": [
+        {
+          "k": 0,
+          "text": "Brushwood National Park Tour Program Walking in nature is a great way to stay fit and healthy."
+        },
+        {
+          "k": 1,
+          "text": "Enjoy free park walks with our volunteer guides, while appreciating the beautiful sights and sounds of the forest."
+        },
+        {
+          "k": 2,
+          "text": "Details ∙ Open on weekdays from March to November ∙ Easy walk along the path for one hour (3 km) ∙ Groups of 15 to 20 per guide Registration ∙ Scan the QR code to sign up for the tour."
+        },
+        {
+          "k": 3,
+          "text": "Note ∙ A bottle of water will be provided to each participant. ∙ Children under 12 must be accompanied by an adult. ∙ Tours may be canceled due to weather conditions. ※ If you have any questions, please email us at brushwoodtour@parks.org."
+        }
+      ],
+      "choices": [
+        "자원봉사 안내자가 동행한다.",
+        "주말에 진행된다.",
+        "QR 코드를 스캔하여 신청한다.",
+        "각 참가자에게 물이 한 병씩 제공될 것이다.",
+        "날씨에 따라 취소될 수 있다."
+      ],
+      "answer": 2,
+      "locus": {
+        "sentence_index": [
+          3
+        ],
+        "quote": "Open on weekdays from March to November",
+        "reasoning": "[3]이 운영을 평일(weekdays)로 정하므로 주말 진행은 안내문과 어긋난다."
+      },
+      "design_intent": "Details 줄의 'Open on weekdays from March to November'를 선지 ②가 「주말에 진행된다」로 요일만 바꿨다. 운영 기간·거리·인원 같은 숫자가 같은 줄에 몰려 숫자부터 맞추면 요일 낱말을 놓치게 한 배치이고, 자원봉사 안내자·QR 신청·물 제공·날씨 취소는 그대로 옮겨 참으로 두었다.",
+      "choice_analysis": [
+        {
+          "n": 1,
+          "verdict": "distractor",
+          "how_to_reject": "[2] 'Enjoy free park walks with our volunteer guides'가 '자원봉사 안내자가 동행'과 대응해 참이므로 답이 아니다."
+        },
+        {
+          "n": 2,
+          "verdict": "correct",
+          "why_correct": "선지 ② '주말에 진행된다'의 '진행된다'는 'Open'과 대응하지만 '주말'이 'weekdays'(평일)와 반대다 — 바뀐 성분은 운영 요일이다.",
+          "confirmed_at": {
+            "note": "Details 줄(3번 문장)에서 확정.",
+            "sentence_index": [
+              3
+            ]
+          }
+        },
+        {
+          "n": 3,
+          "verdict": "distractor",
+          "how_to_reject": "[3] 'Scan the QR code to sign up for the tour.'가 'QR 코드를 스캔하여 신청'과 대응해 참이므로 답이 아니다."
+        },
+        {
+          "n": 4,
+          "verdict": "distractor",
+          "how_to_reject": "[4] 'A bottle of water will be provided to each participant.'가 '각 참가자에게 물이 한 병씩 제공'과 대응해 참이므로 답이 아니다."
+        },
+        {
+          "n": 5,
+          "verdict": "distractor",
+          "how_to_reject": "[4] 'Tours may be canceled due to weather conditions.'가 '날씨에 따라 취소될 수 있다'와 may까지 대응해 참이므로 답이 아니다."
+        }
+      ]
+    },
+    {
+      "id": "M2409#28",
+      "type_id": "R-NOTICE",
+      "gold": false,
+      "bind": {
+        "analysis_id": "1d511766-597e-4535-9588-4935af96d88a",
+        "version": 3,
+        "passage_sha": "212dfb086765"
+      },
+      "takeaway": {
+        "core": "안내문은 대상 · 조건 · 숫자로 이뤄진다.",
+        "method": "선지 항목을 안내문 항목에 하나씩 맞댄다."
+      },
+      "stem": "WGHS Geography Photo Contest에 관한 다음 안내문의 내용과 일치하는 것은?",
+      "sentences": [
+        {
+          "k": 0,
+          "text": "WGHS Geography Photo Contest The event you’ve been waiting for all this year is finally here!"
+        },
+        {
+          "k": 1,
+          "text": "Please join Wood Gate High School’s 10th annual Geography Photo Contest."
+        },
+        {
+          "k": 2,
+          "text": "Guidelines 󰠂 Participants should use the theme of the “Beauty of Rivers Crossing Our City.” 󰠂 Submissions are limited to one photo per person. 󰠂 Files should not be larger than 50 MB."
+        },
+        {
+          "k": 3,
+          "text": "Schedule When Where Email: Submission October 2 － October 8 geography@woodgate.edu School Website: Voting October 11 － October 13 https://www.woodgate.edu Exhibition October 16 － October 20 Main Lobby Note 󰠂 The top 10 photos selected by students will be exhibited. ※ For more information, visit the geography teacher’s room."
+        }
+      ],
+      "choices": [
+        "처음으로 개최되는 대회이다.",
+        "출품 사진 주제에 제한이 없다.",
+        "100 MB 크기의 파일을 제출할 수 있다.",
+        "투표는 일주일간 실시된다.",
+        "학생들이 선정한 사진들이 전시될 것이다."
+      ],
+      "answer": 5,
+      "locus": {
+        "sentence_index": [
+          11
+        ],
+        "quote": "The top 10 photos selected by students will be exhibited.",
+        "reasoning": "선정 주체와 전시 여부를 함께 담은 줄은 Note 아래 이 한 줄뿐이다. selected by students 가 주체를, will be exhibited 가 결과를 각각 명시하므로 다른 항목을 보지 않고도 참임이 확정된다."
+      },
+      "design_intent": "숫자 축이 세 종류로 갈린다 — 서수(10th annual), 용량 상한(50 MB), 표에서 날짜를 빼야 나오는 기간. 여기에 표가 세 행(Submission·Voting·Exhibition)이라 선지가 어느 행을 가리키는지 먼저 정해야 대조가 시작되도록 설계돼 있다.",
+      "choice_analysis": [
+        {
+          "n": 1,
+          "trap": "어휘 함정",
+          "verdict": "distractor",
+          "lure_quote": "10th annual Geography Photo Contest",
+          "why_tempting": "annual 만 보면 '해마다 여는 대회'라는 뜻만 읽혀 몇 회째인지는 안 적혔다고 넘기게 된다.",
+          "how_to_reject": "둘째 문장 'Wood Gate High School’s 10th annual Geography Photo Contest' 의 서수 10th 가 열 번째임을 밝힌다."
+        },
+        {
+          "n": 2,
+          "trap": "반대 진술",
+          "verdict": "distractor",
+          "why_tempting": "주제를 따옴표로 묶어 예시처럼 보여 주어, 권장 주제일 뿐 제한은 아니라고 읽게 된다.",
+          "how_to_reject": "Guidelines 첫 줄 'Participants should use the theme of the “Beauty of Rivers Crossing Our City.”' 의 should use the theme of 가 주제를 하나로 지정한다."
+        },
+        {
+          "n": 3,
+          "trap": "범위 과대",
+          "verdict": "distractor",
+          "lure_quote": "Files should not be larger than 50 MB.",
+          "why_tempting": "용량 제한이 있다는 사실만 기억하고 상한 숫자를 안 맞춰 보면 100 MB 도 통과할 것 같다.",
+          "how_to_reject": "Guidelines 셋째 줄 'Files should not be larger than 50 MB.' 가 상한을 50 MB 로 정한다."
+        },
+        {
+          "n": 4,
+          "trap": "부분 사실",
+          "verdict": "distractor",
+          "lure_quote": "Submission October 2 － October 8",
+          "why_tempting": "일정 표에 구간이 셋이라 어느 행이 투표인지 안 정하고 보면 다른 행의 기간을 가져다 세게 된다.",
+          "how_to_reject": "표의 Voting 행 'October 11－October 13' 은 사흘이다. 일주일짜리 구간은 표 어디에도 없다."
+        },
+        {
+          "n": 5,
+          "verdict": "correct",
+          "why_correct": "발문이 '일치하는 것'이고, Note 줄 'The top 10 photos selected by students will be exhibited' 에서 selected by students 가 선지 ⑤의 '학생들이 선정한'과, will be exhibited 가 '전시될 것이다'와 낱말 단위로 대응한다. 선정 주체(students)와 대상(top 10 photos) 어느 쪽에도 한정어가 더해지거나 빠지지 않은 선지는 이것 하나다.",
+          "confirmed_at": {
+            "note": "이 줄은 일정 표 아래 Note 항목에 있어, 표만 읽고 답을 정하면 근거 줄 자체를 안 읽게 된다.",
+            "sentence_index": [
+              11
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "M2409#29",
+      "type_id": "R-GRAMMAR",
+      "gold": false,
+      "bind": {
+        "analysis_id": "9e0f3c73-c4ab-4acd-ac9a-14d451e8dbe9",
+        "version": 3,
+        "passage_sha": "da64af424686"
+      },
+      "takeaway": {
+        "core": "밑줄 자리가 요구하는 형태를 먼저 정한다.",
+        "method": "뜻이 아니라 구조로 맞댄다."
+      },
+      "stem": "다음 글의 밑줄 친 부분 중, 어법상 틀린 것은?",
+      "sentences": [
+        {
+          "k": 0,
+          "text": "Viewing the stress response as a resource can transform the physiology of fear into the biology of courage."
+        },
+        {
+          "k": 1,
+          "text": "It can turn a threat into a challenge and can help you ① do your best under pressure."
+        },
+        {
+          "k": 2,
+          "text": "Even when the stress doesn’t feel helpful ― as in the case of anxiety ― welcoming it can transform ② it into something that is helpful: more energy, more confidence, and a greater willingness to take action."
+        },
+        {
+          "k": 3,
+          "text": "You can apply this strategy in your own life anytime you notice signs of stress."
+        },
+        {
+          "k": 4,
+          "text": "When you feel your heart beating or your breath quickening, ③ realizing that it is your body’s way of trying to give you more energy."
+        },
+        {
+          "k": 5,
+          "text": "If you notice tension in your body, remind yourself ④ that the stress response gives you access to your strength."
+        },
+        {
+          "k": 6,
+          "text": "Sweaty palms?"
+        },
+        {
+          "k": 7,
+          "text": "Remember what it felt like ⑤ to go on your first date ― palms sweat when you’re close to something you want."
+        }
+      ],
+      "choices": [
+        "do your best under pressure. Even when the stress doesn’t feel helpful ― as in the case of anxiety ― welcoming it can transform",
+        "it into something that is helpful: more energy, more confidence, and a greater willingness to take action. You can apply this strategy in your own life anytime you notice signs of stress. When you feel your heart beating or your breath quickening",
+        "realizing that it is your body’s way of trying to give you more energy. If you notice tension in your body, remind yourself",
+        "that the stress response gives you access to your strength. Sweaty palms? Remember what it felt like",
+        "to go on your first date ― palms sweat when you’re close to something you want. * physiology: 생리 기능"
+      ],
+      "answer": 3,
+      "locus": {
+        "sentence_index": [
+          5
+        ],
+        "quote": "When you feel your heart beating or your breath quickening, ③ realizing that it is your body’s way",
+        "reasoning": "이 문장은 When 부사절로 시작해 콤마에서 끝나므로 그 뒤가 주절이다. 주절에 놓인 것은 realizing 하나뿐이고 그 절 어디에도 정동사가 없다. 바로 다음 문장이 같은 「부사절 + 명령문」 틀을 If you notice tension in your body, remind yourself 로 실현하며 정동사를 동사원형 remind 로 세우므로, ③ 자리에 필요한 것이 분사가 아니라 동사원형 realize 임이 이 문장과 다음 문장만으로 확정된다."
+      },
+      "design_intent": "조언·자기계발 문체라 문장이 명령문(Remember, remind yourself)과 부사절(When you feel ..., If you notice ...)로 번갈아 이어진다. 부사절 뒤 주절이 명령문으로 시작하는 자리와 분사구문이 이어지는 자리가 겉보기에 같아, 절 단위로 정동사를 세지 않으면 어느 밑줄도 이상해 보이지 않도록 짜여 있다.",
+      "choice_analysis": [
+        {
+          "n": 1,
+          "trap": "원형부정사 자리 오인",
+          "verdict": "distractor",
+          "lure_quote": "can help you ① do your best under pressure",
+          "why_tempting": "밑줄 do 앞에 to 가 없어 to부정사를 빠뜨린 형태로 읽힌다. 앞의 can turn 과 병렬로 보면 원형이 두 번 겹친 듯 느껴지기도 한다.",
+          "how_to_reject": "2번째 문장 can help you ① do your best 에서 밑줄 바로 왼쪽이 help + 목적어(you) 다. help 는 목적격보어로 원형부정사와 to부정사를 둘 다 받는 동사라 do 가 그대로 성립한다."
+        },
+        {
+          "n": 2,
+          "trap": "재귀대명사 요구 오인",
+          "verdict": "distractor",
+          "lure_quote": "welcoming it can transform ② it into something that is helpful",
+          "why_tempting": "같은 절 안에 welcoming it 과 transform ② it 으로 it 이 두 번 나와, 주어와 목적어가 같으니 itself 여야 한다고 판단하게 된다.",
+          "how_to_reject": "3번째 문장에서 transform 의 주어는 it 이 아니라 동명사구 welcoming it 전체다. 주어(동명사구)와 목적어(the stress)가 서로 다른 것이므로 재귀형이 올 자리가 아니다."
+        },
+        {
+          "n": 3,
+          "verdict": "correct",
+          "why_correct": "근거 문장의 부사절 When you feel your heart beating or your breath quickening, 뒤에는 주절의 정동사가 있어야 하는데 이 선지가 내놓는 것은 realizing that it is your body’s way 라는 분사형뿐이라 그 절의 정동사가 0개다. 바로 다음 문장 If you notice tension in your body, remind yourself 가 같은 「부사절 + 명령문」 짝을 동사원형 remind 로 실현하므로 ③ 자리의 올바른 형태는 realize 다.",
+          "confirmed_at": {
+            "note": "6번째 문장의 remind 가 같은 틀의 올바른 형태를 보여 주는 대조군이다. 5번째 문장만 보면 앞의 quickening 과 -ing 병렬로 읽힐 여지가 남는다.",
+            "sentence_index": [
+              6
+            ]
+          }
+        },
+        {
+          "n": 4,
+          "trap": "동사 목적어 형태 혼동",
+          "verdict": "distractor",
+          "why_tempting": "remind 를 remind A to V 형태로만 익힌 경우 that 이 이 자리에 들어갈 수 없다고 판단한다.",
+          "how_to_reject": "6번째 문장에서 밑줄 뒤가 the stress response gives you access to your strength 라는 주어와 동사가 갖춰진 완전한 절이다. 완전한 절을 이끄는 것은 that 이고 remind + 목적어 + that절은 정상 구문이다."
+        },
+        {
+          "n": 5,
+          "trap": "가주어-진주어 오인",
+          "verdict": "distractor",
+          "why_tempting": "what it felt like 의 it 을 앞 문장의 stress 로 보아 실질 주어가 이미 있다고 여기고, 뒤에 동명사 going 이 와야 한다고 생각한다.",
+          "how_to_reject": "마지막 문장 Remember what it felt like ⑤ to go on your first date 에서 it 은 뒤의 to부정사를 받는 가주어다. what it felt like to V 는 진주어가 to부정사로 고정된 형식이다."
+        }
+      ]
+    },
+    {
+      "id": "M2409#30",
+      "type_id": "R-VOCAB",
+      "gold": false,
+      "bind": {
+        "analysis_id": "f57336b2-f78d-47a9-ab68-5c7d4f010bd8",
+        "version": 3,
+        "passage_sha": "826f442964d7"
+      },
+      "takeaway": {
+        "core": "문맥이 낱말이 가야 할 방향을 정한다.",
+        "method": "밑줄 낱말을 반대말로 바꿔 읽어 본다."
+      },
+      "stem": "다음 글의 밑줄 친 부분 중, 문맥상 낱말의 쓰임이 적절하지 않은 것은? [3점]",
+      "sentences": [
+        {
+          "k": 0,
+          "text": "Why is the value of place so important?"
+        },
+        {
+          "k": 1,
+          "text": "From a historical perspective, until the 1700s textile production was a hand process using the fibers available within a ① particular geographic region, for example, cotton, wool, silk, and flax."
+        },
+        {
+          "k": 2,
+          "text": "Trade among regions ② increased the availability of these fibers and associated textiles made from the fibers."
+        },
+        {
+          "k": 3,
+          "text": "The First Industrial Revolution and subsequent technological advancements in manufactured fibers ③ added to the fact that fibers and textiles were no longer “place-bound.”"
+        },
+        {
+          "k": 4,
+          "text": "Fashion companies created and consumers could acquire textiles and products made from textiles with little or no connection to where, how, or by whom the products were made."
+        },
+        {
+          "k": 5,
+          "text": "This ④ countered a disconnect between consumers and the products they use on a daily basis, a loss of understanding and appreciation in the skills and resources necessary to create these products, and an associated disregard for the human and natural resources necessary for the products’ creation."
+        },
+        {
+          "k": 6,
+          "text": "Therefore, renewing a value on place ⑤ reconnects the company and the consumer with the people, geography, and culture of a particular location."
+        }
+      ],
+      "choices": [
+        "particular geographic region, for example, cotton, wool, silk, and flax. Trade among regions",
+        "increased the availability of these fibers and associated textiles made from the fibers. The First Industrial Revolution and subsequent technological advancements in manufactured fibers",
+        "added to the fact that fibers and textiles were no longer “place-bound.” Fashion companies created and consumers could acquire textiles and products made from textiles with little or no connection to where, how, or by whom the products were made. This",
+        "countered a disconnect between consumers and the products they use on a daily basis, a loss of understanding and appreciation in the skills and resources necessary to create these products, and an associated disregard for the human and natural resources necessary for the products’ creation. Therefore, renewing a value on place",
+        "reconnects the company and the consumer with the people, geography, and culture of a particular location. * textile: 직물 5"
+      ],
+      "answer": 4,
+      "locus": {
+        "sentence_index": [
+          5,
+          6
+        ],
+        "quote": "products made from textiles with little or no connection to where, how, or by whom the products were made",
+        "reasoning": "④가 든 문장은 This ④ ______ a disconnect between consumers and the products they use on a daily basis 로 시작한다. 주어 This 가 받는 것은 바로 앞 문장의 이 대목 — 소비자가 어디서·어떻게·누가 만들었는지와 「연결이 거의 또는 전혀 없는」 제품을 손에 넣게 되었다는 사실이다. 연결이 끊긴 상태를 만든 원인이 앞에 있고 결과 자리에 disconnect 가 있으므로, 동사는 그 단절을 「낳았다」여야 한다. countered(맞섰다·상쇄했다)를 넣으면 원인과 결과의 방향이 정반대가 된다."
+      },
+      "design_intent": "이 지문의 밑줄은 대부분 관계 동사(연결하거나 끊거나, 늘리거나 줄이거나)에 걸려 있다. 즉 낱말의 사전 뜻이 아니라 문단이 지금 어느 국면에 있는지가 판정 기준이 되게 설계했다. 특히 결과를 받는 지시어(This, Therefore)가 앞 문장의 무엇을 받는지 지목하지 못하면 방향을 정할 수 없다.",
+      "choice_analysis": [
+        {
+          "n": 1,
+          "trap": "예시 열거의 부호 오판 (particular)",
+          "verdict": "distractor",
+          "why_tempting": "cotton, wool, silk, and flax 라는 네 가지 열거가 「여러 지역에서 두루」로 읽혀 particular(특정한)와 어긋나 보인다.",
+          "how_to_reject": "같은 문장이 until the 1700s textile production was a hand process using the fibers available within a ① ______ geographic region 이다. available within 이 「그 지역 안에서 구할 수 있는」으로 범위를 이미 좁혀 놓았고, 이어지는 열거는 지역마다 다른 섬유의 예다."
+        },
+        {
+          "n": 2,
+          "trap": "일상 상식 개입 (교역이 늘리는가 줄이는가)",
+          "verdict": "distractor",
+          "why_tempting": "글 전체가 「장소와의 단절」을 문제 삼으므로 교역도 부정적으로 읽고 싶어져 increased 를 의심하게 된다.",
+          "how_to_reject": "같은 문장이 Trade among regions ② ______ the availability of these fibers and associated textiles 로 목적어를 availability 로 못 박는다. 지역 간 교역은 구할 수 있는 섬유의 가짓수를 늘리는 것이 사실 서술이고, 그 사실이 뒤의 no longer “place-bound” 로 이어지는 사슬의 첫 마디다."
+        },
+        {
+          "n": 3,
+          "trap": "구문 부호 계산 실패 (added to the fact that)",
+          "verdict": "distractor",
+          "lure_quote": "③ added to the fact that fibers and textiles were no longer",
+          "why_tempting": "added to 뒤에 the fact that 이 오는 구조가 낯설어, 「사실에 더했다」가 무슨 뜻인지 잡히지 않는다.",
+          "how_to_reject": "그 사실은 fibers and textiles were no longer “place-bound” 다. 인조 섬유의 기술 발전은 장소 구속의 해체를 더 밀어붙이는 쪽이므로 added to 가 맞다. 앞 문장의 교역과 같은 방향으로 쌓이는 두 번째 마디다."
+        },
+        {
+          "n": 4,
+          "verdict": "correct",
+          "why_correct": "밑줄 문장의 주어 This 가 받는 앞 문장은 products made from textiles with little or no connection to where, how, or by whom the products were made 다. 연결이 없어진 상태가 원인 자리에 있고, 밑줄 뒤의 목적어가 a disconnect between consumers and the products they use on a daily basis 라는 같은 방향의 결과다. countered a disconnect between consumers and the products 는 그 단절에 「맞섰다」는 뜻이라 원인과 결과의 부호를 반대로 뒤집는다. 문단의 마지막 문장 Therefore, renewing a value on place ⑤ reconnects … 가 re- 접두사로 「끊어진 것을 다시 잇는다」고 말하는 것도, 그 앞에 단절이 실제로 생겨 있어야 성립한다.",
+          "confirmed_at": {
+            "note": "⑤ reconnects 의 re- 는 앞에 단절이 있었음을 전제한다. ④를 countered 로 두면 단절이 이미 상쇄된 뒤라 다시 이을 것이 없어진다 — 두 밑줄이 서로를 검산해 준다.",
+            "sentence_index": [
+              7
+            ]
+          }
+        },
+        {
+          "n": 5,
+          "trap": "동어 반복 유인 (disconnect 를 되받는 자리)",
+          "verdict": "distractor",
+          "why_tempting": "reconnects 는 앞 문장의 disconnect 를 접두사만 바꿔 되받는다. 되받는 낱말이라 「너무 뻔해서」 빼고 싶어진다.",
+          "how_to_reject": "같은 문장이 Therefore, renewing a value on place ⑤ ______ the company and the consumer with the people, geography, and culture of a particular location 으로 with 를 데리고 있어 「~와 다시 잇는다」를 요구하고, 첫 문장 Why is the value of place so important? 가 세운 물음의 답이 바로 이 문장이다. 되받는 것 자체가 reconnects 가 맞다는 증거다."
+        }
+      ]
+    },
+    {
+      "id": "M2409#31",
+      "type_id": "R-BLANK",
+      "gold": false,
+      "bind": {
+        "analysis_id": "04b149c7-4ec1-46ee-8f25-54831d458c4c",
+        "version": 4,
+        "passage_sha": "d9e8af9343a0"
+      },
+      "takeaway": {
+        "core": "빈칸은 지문에 이미 있는 말을 다시 말한 자리.",
+        "method": "넣어 읽어 그 말과 같은 뜻인지 본다."
+      },
+      "stem": "다음 빈칸에 들어갈 말로 가장 적절한 것을 고르시오.",
+      "sentences": [
+        {
+          "k": 0,
+          "text": "In the post-World War II years after 1945, unparalleled economic growth fueled a building boom and a massive migration from the central cities to the new suburban areas."
+        },
+        {
+          "k": 1,
+          "text": "The suburbs were far more dependent on the automobile, signaling the shift from primary dependence on public transportation to private cars."
+        },
+        {
+          "k": 2,
+          "text": "Soon this led to the construction of better highways and freeways and the decline and even loss of public transportation."
+        },
+        {
+          "k": 3,
+          "text": "With all of these changes came a ______ of leisure."
+        },
+        {
+          "k": 4,
+          "text": "As more people owned their own homes, with more space inside and lovely yards outside, their recreation and leisure time was increasingly centered around the home or, at most, the neighborhood."
+        },
+        {
+          "k": 5,
+          "text": "One major activity of this home-based leisure was watching television."
+        },
+        {
+          "k": 6,
+          "text": "No longer did one have to ride the trolly to the theater to watch a movie; similar entertainment was available for free and more conveniently from television."
+        }
+      ],
+      "choices": [
+        "downfall",
+        "uniformity",
+        "restoration",
+        "privatization",
+        "customization"
+      ],
+      "answer": 4,
+      "locus": {
+        "sentence_index": [
+          5
+        ],
+        "quote": "their recreation and leisure time was increasingly centered around the home or, at most, the neighborhood",
+        "reasoning": "빈칸 문장 With all of these changes came a ______ of leisure 의 these changes 는 앞 세 문장(교외 이주 · 자가용 의존 · 대중교통 쇠퇴)을 하나로 묶으라는 지시다. 그 묶음의 방향을 바로 뒤 문장이 한 낱말로 못박는다 — 여가가 집 안, 넓어야 동네로 좁혀졌다. 앞 문장의 the shift from primary dependence on public transportation to private cars 가 public → private 라는 같은 축을 미리 깔아 둔다."
+      },
+      "design_intent": "빈칸이 문단 한가운데에 있고 그 뒤 세 문장이 전부 빈칸의 예시다. 출제자는 근거를 앞(교외화·자가용)과 뒤(집 중심 여가·TV) 양쪽에 나눠 심어, 한쪽만 읽으면 방향이 정해지지 않도록 만들었다. 빈칸 앞의 'With all of these changes came' 이 앞의 변화 전부를 하나로 묶으라는 지시다.",
+      "choice_analysis": [
+        {
+          "n": 1,
+          "trap": "부분 사실",
+          "verdict": "distractor",
+          "why_tempting": "3번 문장에 the decline and even loss of public transportation 이 그대로 있어 '쇠퇴'라는 낱말이 지문에서 온 것처럼 보인다",
+          "how_to_reject": "그 쇠퇴의 주어는 public transportation 이지 leisure 가 아니다. 5~7번 문장은 여가가 사라진 것이 아니라 장소를 옮겼다고 적는다(centered around the home · watching television)"
+        },
+        {
+          "n": 2,
+          "trap": "지문 밖 상식",
+          "verdict": "distractor",
+          "lure_quote": "One major activity of this home-based leisure was watching television.",
+          "why_tempting": "교외 대량 주택 공급과 TV 시청이라는 소재가 '똑같아졌다'는 상식적 인상을 준다",
+          "how_to_reject": "지문에 여가가 서로 비슷해졌다는 비교 진술이 없다. 5번 문장이 드는 것은 집·마당이라는 장소이지 취향의 동질화가 아니다"
+        },
+        {
+          "n": 3,
+          "trap": "반대 진술",
+          "verdict": "distractor",
+          "why_tempting": "post-World War II 라는 시대 배경이 전후 복구·회복이라는 낱말과 어울린다",
+          "how_to_reject": "빈칸 문장의 these changes 가 묶는 것은 새로 생긴 변화(교외화·자가용·대중교통 상실)다. 되돌아갔다는 진술은 3번 문장의 loss of public transportation 과 정면으로 어긋난다"
+        },
+        {
+          "n": 4,
+          "verdict": "correct",
+          "why_correct": "근거 문장의 centered around the home or, at most, the neighborhood 가 선지 'privatization' 의 사적 영역으로의 이동과 그대로 맞물리고, 2번 문장의 the shift from primary dependence on public transportation to private cars 가 private 라는 낱말 축을 지문 안에 미리 심어 둔다. 마지막 문장도 극장에 가는 대신 집에서 무료로 본다(available for free and more conveniently from television)로 같은 이동을 되풀이하므로, 빈칸의 a ______ of leisure 는 여가가 공적 공간에서 사적 공간으로 옮겨 갔다는 이름이어야 한다.",
+          "confirmed_at": {
+            "note": "2번 문장이 public → private 축을 세우고, 7번 문장(극장 대신 TV)이 여가에서 그 축이 실현된 사례를 댄다",
+            "sentence_index": [
+              2,
+              7
+            ]
+          }
+        },
+        {
+          "n": 5,
+          "trap": "어휘 함정",
+          "verdict": "distractor",
+          "why_tempting": "their own homes · lovely yards 처럼 '자기 것'을 뜻하는 표현이 이어져 개인 맞춤이라는 말로 옮겨 읽기 쉽다",
+          "how_to_reject": "지문에는 여가를 각자의 취향에 맞춘다는 진술이 없다. 5~7번 문장이 말하는 것은 장소가 집으로 좁혀졌다는 것 하나이고, 마지막 문장의 similar entertainment 는 오히려 내용이 같다고 적는다"
+        }
+      ]
+    },
+    {
+      "id": "M2409#32",
+      "type_id": "R-BLANK",
+      "gold": false,
+      "bind": {
+        "analysis_id": "4c84cb0c-a0cc-404f-abfb-e0a51ccac858",
+        "version": 3,
+        "passage_sha": "9988b72fdbf8"
+      },
+      "takeaway": {
+        "core": "빈칸은 지문에 이미 있는 말을 다시 말한 자리.",
+        "method": "넣어 읽어 그 말과 같은 뜻인지 본다."
+      },
+      "stem": "다음 빈칸에 들어갈 말로 가장 적절한 것을 고르시오.",
+      "sentences": [
+        {
+          "k": 0,
+          "text": "Many people create and share pictures and videos on the Internet."
+        },
+        {
+          "k": 1,
+          "text": "The difficulty is finding what you want."
+        },
+        {
+          "k": 2,
+          "text": "Typically, people want to search using words (rather than, say, example sketches)."
+        },
+        {
+          "k": 3,
+          "text": "Because most pictures don’t come with words attached, it is natural to try and build tagging systems that tag images with relevant words."
+        },
+        {
+          "k": 4,
+          "text": "The underlying machinery is straightforward ― we apply image classification and object detection methods and tag the image with the output words."
+        },
+        {
+          "k": 5,
+          "text": "But tags aren’t ______ ."
+        },
+        {
+          "k": 6,
+          "text": "It matters who is doing what, and tags don’t capture this."
+        },
+        {
+          "k": 7,
+          "text": "For example, tagging a picture of a cat in the street with the object categories “cat”, “street”, “trash can” and “fish bones” leaves out the information that the cat is pulling the fish bones out of an open trash can on the street."
+        }
+      ],
+      "choices": [
+        "a set of words that allow users to identify an individual object",
+        "a comprehensive description of what is happening in an image",
+        "a reliable resource for categorizing information by pictures",
+        "a primary means of organizing a sequential order of words",
+        "a useful filter for sorting similar but not identical images"
+      ],
+      "answer": 2,
+      "locus": {
+        "sentence_index": [
+          7
+        ],
+        "quote": "It matters who is doing what, and tags don’t capture this.",
+        "reasoning": "빈칸 문장이 But tags aren't ______ 라는 부정문이므로 빈칸에는 태그가 갖추지 못한 것이 와야 한다. 바로 뒤 문장이 그 결여를 이름 지어 준다 — 중요한 것은 '누가 무엇을 하고 있는가'인데 태그는 그것을 담지 못한다. 이어지는 고양이 예시의 leaves out the information that the cat is pulling the fish bones 도 같은 결여를 되풀이한다."
+      },
+      "design_intent": "빈칸은 'But tags aren't ___' 이라는 짧은 부정문이고, 그 뒤 두 문장이 전부 결여의 예시다. 출제자는 빈칸 앞(태깅 기계가 어떻게 작동하는가)을 충분히 설명해 두고 정작 판별 근거는 예시 마지막 절(leaves out the information that …)에만 두었다. 예시를 끝까지 읽지 않으면 태깅의 성능을 묻는 문항으로 오독하게 된다.",
+      "choice_analysis": [
+        {
+          "n": 1,
+          "trap": "반대 진술",
+          "verdict": "distractor",
+          "why_tempting": "앞 문장에 object detection methods 와 tag the image with the output words 가 있어, 태그가 개별 사물을 짚어 준다는 진술이 지문 그대로처럼 들린다",
+          "how_to_reject": "그것은 태그가 실제로 해내는 일이라 부정문 aren't 뒤에 올 수 없다. 예시의 cat · street · trash can · fish bones 는 개별 사물이 제대로 붙었음을 보여 준다"
+        },
+        {
+          "n": 2,
+          "verdict": "correct",
+          "why_correct": "근거 문장의 It matters who is doing what, and tags don't capture this 에서 누가 무엇을 하는가는 곧 그림 안에서 벌어지는 일이므로, 선지 'a comprehensive description of what is happening in an image' 의 what is happening in an image 와 그대로 맞물린다. 예시의 leaves out the information that the cat is pulling the fish bones out of an open trash can 이 빠진 것이 바로 '사건 전체의 서술'임을 보여 주어 comprehensive 도 자리를 얻는다.",
+          "confirmed_at": {
+            "note": "7번 문장이 결여의 이름을, 8번 예시가 그 결여의 내용(고양이가 생선뼈를 끄집어낸다는 사건)을 댄다",
+            "sentence_index": [
+              7,
+              8
+            ]
+          }
+        },
+        {
+          "n": 3,
+          "trap": "어휘 함정",
+          "verdict": "distractor",
+          "why_tempting": "we apply image classification 이 앞 문장에 있어 categorizing 이라는 낱말이 지문에서 온 것처럼 보인다",
+          "how_to_reject": "classification 은 태그를 만드는 수단으로 소개된 것이지 태그가 못 하는 일이 아니다. reliable·unreliable 을 가르는 진술도 지문에 없다"
+        },
+        {
+          "n": 4,
+          "trap": "무관",
+          "verdict": "distractor",
+          "why_tempting": "people want to search using words 와 tag the image with the output words 에 words 가 반복돼 낱말의 배열이 화제처럼 보인다",
+          "how_to_reject": "지문의 words 는 검색어와 태그일 뿐 순서가 문제된 적이 없다. sequential·order 를 뜻하는 표현이 지문에 한 번도 없다"
+        },
+        {
+          "n": 5,
+          "trap": "지문 밖 상식",
+          "verdict": "distractor",
+          "why_tempting": "이미지 검색이라는 소재가 '비슷한 그림 걸러내기'라는 익숙한 기능을 떠올리게 한다",
+          "how_to_reject": "2번 문장이 말하는 어려움은 finding what you want 이고 7번 문장이 그 어려움을 who is doing what 으로 좁힌다 — 비슷한 그림의 구별은 지문이 다룬 적이 없다"
+        }
+      ]
+    },
+    {
+      "id": "M2409#33",
+      "type_id": "R-BLANK",
+      "gold": false,
+      "bind": {
+        "analysis_id": "7fef031b-f903-4fa1-ac03-942726843293",
+        "version": 3,
+        "passage_sha": "3af95d3b7924"
+      },
+      "takeaway": {
+        "core": "빈칸은 지문에 이미 있는 말을 다시 말한 자리.",
+        "method": "넣어 읽어 그 말과 같은 뜻인지 본다."
+      },
+      "stem": "다음 빈칸에 들어갈 말로 가장 적절한 것을 고르시오.",
+      "sentences": [
+        {
+          "k": 0,
+          "text": "An invention or discovery that is too far ahead of its time is worthless; no one can follow."
+        },
+        {
+          "k": 1,
+          "text": "Ideally, an innovation opens up only the next step from what is known and invites the culture to move forward one hop."
+        },
+        {
+          "k": 2,
+          "text": "An overly futuristic, unconventional, or visionary invention can fail initially (it may lack essential not-yet-invented materials or a critical market or proper understanding) yet succeed later, when the ecology of supporting ideas catches up."
+        },
+        {
+          "k": 3,
+          "text": "Gregor Mendel’s 1865 theories of genetic heredity were correct but ignored for 35 years."
+        },
+        {
+          "k": 4,
+          "text": "His sharp insights were not accepted because they did not explain the problems biologists had at the time, nor did his explanation operate by known mechanisms, so his discoveries were out of reach even for the early adopters."
+        },
+        {
+          "k": 5,
+          "text": "Decades later science faced the urgent questions that Mendel’s discoveries could answer."
+        },
+        {
+          "k": 6,
+          "text": "Now his insights ______ ."
+        },
+        {
+          "k": 7,
+          "text": "Within a few years of one another, three different scientists each independently rediscovered Mendel’s forgotten work, which of course had been there all along."
+        }
+      ],
+      "choices": [
+        "caught up to modern problems",
+        "raised even more questions",
+        "addressed past and current topics alike",
+        "were only one step away",
+        "regained acceptance of the public"
+      ],
+      "answer": 4,
+      "locus": {
+        "sentence_index": [
+          2
+        ],
+        "quote": "an innovation opens up only the next step from what is known and invites the culture to move forward one hop",
+        "reasoning": "글이 둘째 문장에서 좋은 발명의 기준을 only the next step · one hop 으로 못박아 두고, 멘델 사례로 그 기준의 반대편(too far ahead of its time · out of reach even for the early adopters)을 보여 준다. 빈칸 문장 Now his insights ______ 은 Decades later science faced the urgent questions 다음에 오므로, 이제는 그 기준을 충족하게 됐다는 말이 와야 한다. 곧 근거는 사례 밖 첫 문단의 원칙 문장이다."
+      },
+      "design_intent": "빈칸은 멘델 사례의 마지막에서 두 번째 문장 'Now his insights ___' 에 있다. 출제자는 사례를 길게 깔아 두고 판별 근거는 사례 밖 첫 문단의 원칙 문장에 두었다. 사례의 결말(세 과학자가 재발견했다)만 보면 여러 선지가 다 맞아 보이므로, 첫 문단으로 되돌아가는지를 재는 문항이다.",
+      "choice_analysis": [
+        {
+          "n": 1,
+          "trap": "주체 역전",
+          "verdict": "distractor",
+          "why_tempting": "3번 문장에 when the ecology of supporting ideas catches up 이 있어 catch up 이라는 동사가 지문에서 곧장 온 것처럼 보인다",
+          "how_to_reject": "그 문장에서 따라잡는 쪽은 the ecology of supporting ideas 곧 시대이지 발상이 아니다. 빈칸 문장의 주어는 his insights 이므로 주체가 뒤집힌다"
+        },
+        {
+          "n": 2,
+          "trap": "인과 역전",
+          "verdict": "distractor",
+          "why_tempting": "재발견이라는 결말이 새 연구의 출발처럼 보여 '더 많은 물음을 낳았다'가 자연스럽게 들린다",
+          "how_to_reject": "바로 앞 문장이 science faced the urgent questions that Mendel's discoveries could answer 라고 적는다 — 물음은 이미 있었고 멘델의 발상은 그 물음에 답하는 쪽이다"
+        },
+        {
+          "n": 3,
+          "trap": "범위 과대",
+          "verdict": "distractor",
+          "why_tempting": "1865년의 이론이 수십 년 뒤에도 통했다는 사실이 '과거와 현재를 모두 다뤘다'로 부풀리기 쉽다",
+          "how_to_reject": "5번 문장은 정반대를 적는다 — they did not explain the problems biologists had at the time. 당대의 문제를 못 다뤘다는 것이 무시당한 까닭이다"
+        },
+        {
+          "n": 4,
+          "verdict": "correct",
+          "why_correct": "근거 문장의 opens up only the next step from what is known 이 선지 'were only one step away' 의 only one step 과 낱말 그대로 맞물린다. 앞에서 멘델의 통찰은 out of reach even for the early adopters 였는데 Decades later science faced the urgent questions that Mendel's discoveries could answer 로 거리가 좁혀졌으므로, 이제 그 통찰은 알려진 것에서 한 걸음 거리에 놓인다. 곧 이 글이 세운 기준의 낱말을 그대로 되돌려 채우는 자리다.",
+          "confirmed_at": {
+            "note": "2번 문장이 one hop 이라는 기준을, 7번 문장 Decades later science faced the urgent questions 가 그 기준이 충족된 시점을 각각 확정한다",
+            "sentence_index": [
+              2,
+              7
+            ]
+          }
+        },
+        {
+          "n": 5,
+          "trap": "어휘 함정",
+          "verdict": "distractor",
+          "why_tempting": "5번 문장의 were not accepted 를 뒤집어 '다시 받아들여졌다'로 만들면 사례의 결말과 어울려 보인다",
+          "how_to_reject": "regain 은 전에 받아들여진 적이 있어야 성립하는데 지문은 ignored for 35 years 라고 적는다. 되찾은 주체도 the public 이 아니라 three different scientists 다"
+        }
+      ]
+    },
+    {
+      "id": "M2409#34",
+      "type_id": "R-BLANK",
+      "gold": false,
+      "bind": {
+        "analysis_id": "a886d1b9-ad99-45ee-97ec-ff169def52c4",
+        "version": 4,
+        "passage_sha": "d229b6fc7da0"
+      },
+      "takeaway": {
+        "core": "빈칸은 지문에 이미 있는 말을 다시 말한 자리.",
+        "method": "넣어 읽어 그 말과 같은 뜻인지 본다."
+      },
+      "stem": "다음 빈칸에 들어갈 말로 가장 적절한 것을 고르시오.",
+      "sentences": [
+        {
+          "k": 0,
+          "text": "Prior to photography, ______ ."
+        },
+        {
+          "k": 1,
+          "text": "While painters have always lifted particular places out of their ‘dwelling’ and transported them elsewhere, paintings were time-consuming to produce, relatively difficult to transport and one-of-a-kind."
+        },
+        {
+          "k": 2,
+          "text": "The multiplication of photographs especially took place with the introduction of the half-tone plate in the 1880s that made possible the mechanical reproduction of photographs in newspapers, periodicals, books and advertisements."
+        },
+        {
+          "k": 3,
+          "text": "Photography became coupled to consumer capitalism and the globe was now offered ‘in limitless quantities, figures, landscapes, events which had not previously been utilised either at all, or only as pictures for one customer’."
+        },
+        {
+          "k": 4,
+          "text": "With capitalism’s arrangement of the world as a ‘department store’, ‘the proliferation and circulation of representations ... achieved a spectacular and virtually inescapable global magnitude’."
+        },
+        {
+          "k": 5,
+          "text": "Gradually photographs became cheap mass-produced objects that made the world visible, aesthetic and desirable."
+        },
+        {
+          "k": 6,
+          "text": "Experiences were ‘democratised’ by translating them into cheap images."
+        },
+        {
+          "k": 7,
+          "text": "Light, small and mass-produced photographs became dynamic vehicles for the spatiotemporal circulation of places."
+        }
+      ],
+      "choices": [
+        "paintings alone connected with nature",
+        "painting was the major form of art",
+        "art held up a mirror to the world",
+        "desire for travel was not strong",
+        "places did not travel well"
+      ],
+      "answer": 5,
+      "locus": {
+        "sentence_index": [
+          2
+        ],
+        "quote": "paintings were time-consuming to produce, relatively difficult to transport and one-of-a-kind",
+        "reasoning": "빈칸이 첫 문장 Prior to photography, ______ 에 있어 앞쪽에 단서가 없다. 바로 뒤 문장이 While 로 시작하는 양보 구조라 근거의 방향을 지정한다 — 화가가 장소를 옮겨 놓기는 했으나 그림은 만들기 오래 걸리고 옮기기 어렵고 한 점뿐이었다. 곧 사진 이전에는 장소가 널리 퍼져 나가지 못했다는 것이 빈칸의 내용이고, 마지막 문장 Light, small and mass-produced photographs became dynamic vehicles for the spatiotemporal circulation of places 가 그 반대 상태를 명시한다."
+      },
+      "design_intent": "빈칸이 지문 첫 문장 'Prior to photography, ______' 에 있어 앞쪽에는 단서가 없다. 'Prior to' 가 사진 이전과 이후를 시간 대비로 세우므로, 이 문항에서는 뒤 문단이 서술하는 사진 이후의 상태(장소 이미지의 대량 유통)를 뒤집은 것이 빈칸이 된다 — 첫 문장 빈칸이 늘 반대를 넣는 자리는 아니고, 이런 시간 대비 표지가 있을 때만 성립한다. 출제자는 [2]의 While 절에 그림의 한계(운반 어려움·유일성)를 붙여 두고, 나머지를 사진의 확산 이야기로 채웠다.",
+      "choice_analysis": [
+        {
+          "n": 1,
+          "trap": "무관",
+          "verdict": "distractor",
+          "why_tempting": "painters · paintings 가 바로 뒤 문장에 이어져 나와 그림을 주어로 삼은 선지가 이어지는 듯 보인다",
+          "how_to_reject": "2번 문장이 그림에 대해 말하는 것은 제작 시간·운반·유일성 셋뿐이다. nature 나 자연과의 연결을 다룬 표현이 지문에 없다"
+        },
+        {
+          "n": 2,
+          "trap": "지문 밖 상식",
+          "verdict": "distractor",
+          "why_tempting": "사진 이전에 회화가 주된 미술 형식이었다는 것은 역사 상식이라 반박할 거리가 없어 보인다",
+          "how_to_reject": "2번 문장의 While 절이 비교하는 축은 미술사에서의 지위가 아니라 옮길 수 있는가다(difficult to transport · one-of-a-kind). 지문에 major·dominant 계열 표현이 없다"
+        },
+        {
+          "n": 3,
+          "trap": "부분 사실",
+          "verdict": "distractor",
+          "why_tempting": "뒤쪽에 photographs became cheap mass-produced objects that made the world visible 이 있어 '세계를 비춘다'는 표현이 지문에서 왔다",
+          "how_to_reject": "그 문장의 주어는 photographs 이고 시점은 사진 이후다. Prior to photography 로 시작하는 빈칸에 사진 이후의 진술을 넣으면 시제 대비가 무너진다"
+        },
+        {
+          "n": 4,
+          "trap": "어휘 함정",
+          "verdict": "distractor",
+          "why_tempting": "transported · circulation 같은 이동 낱말이 반복돼 travel 을 사람의 여행 욕구로 읽게 만든다",
+          "how_to_reject": "지문에서 옮겨 다니는 것은 사람이 아니라 장소의 이미지다(lifted particular places ... and transported them elsewhere · circulation of places). 여행 수요를 다룬 문장이 없다"
+        },
+        {
+          "n": 5,
+          "verdict": "correct",
+          "why_correct": "근거의 relatively difficult to transport and one-of-a-kind 가 선지 'places did not travel well' 의 did not travel well 과 그대로 맞물리고, 같은 문장 앞부분 painters have always lifted particular places out of their 'dwelling' and transported them elsewhere 가 travel 의 주어를 places 로 못박는다. 마지막 문장 Light, small and mass-produced photographs became dynamic vehicles for the spatiotemporal circulation of places 가 사진 이후의 반대 상태를 명시하므로, Prior to photography 자리에는 그 부정형이 들어간다.",
+          "confirmed_at": {
+            "note": "[2]의 While 절이 places 를 옮김의 대상으로 세우고, 마지막 문장 [8]의 circulation of places 가 사진 이후에야 그 옮김이 원활해졌음을 확정한다",
+            "sentence_index": [
+              2,
+              8
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "M2409#35",
+      "type_id": "R-IRRELEVANT",
+      "gold": false,
+      "bind": {
+        "analysis_id": "9515bb6a-64a2-4a70-916d-e545e9b4bce5",
+        "version": 4,
+        "passage_sha": "9a537416b380"
+      },
+      "takeaway": {
+        "core": "소재가 아니라 흐름으로 본다.",
+        "method": "빼도 앞뒤가 이어지면 그 문장."
+      },
+      "stem": "다음 글에서 전체 흐름과 관계 없는 문장은?",
+      "sentences": [
+        {
+          "k": 0,
+          "text": "Although organizations are offering telecommuting programs in greater numbers than ever before, acceptance and use of these programs are still limited by a number of factors."
+        },
+        {
+          "k": 1,
+          "text": "① These factors include manager reliance on face-to-face management practices, lack of telecommuting training within an organization, misperceptions of and discomfort with flexible workplace programs, and a lack of information about the effects of telecommuting on an organization’s bottom line."
+        },
+        {
+          "k": 2,
+          "text": "② Despite these limitations, at the beginning of the 21st century, a new “anytime, anywhere” work culture is emerging."
+        },
+        {
+          "k": 3,
+          "text": "③ Care must be taken to select employees whose personal and working characteristics are best suited for telecommuting."
+        },
+        {
+          "k": 4,
+          "text": "④ Continuing advances in information technology, the expansion of a global workforce, and increased desire to balance work and family are only three of the many factors that will gradually reduce the current barriers to telecommuting as a dominant workforce development."
+        },
+        {
+          "k": 5,
+          "text": "⑤ With implications for organizational cost savings, especially with regard to lower facility costs, increased employee flexibility, and productivity, telecommuting is increasingly of interest to many organizations."
+        }
+      ],
+      "choices": [
+        "These factors include manager reliance on face-to-face management practices, lack of telecommuting training within an organization, misperceptions of and discomfort with flexible workplace programs, and a lack of information about the effects of telecommuting on an organization’s bottom line.",
+        "Despite these limitations, at the beginning of the 21st century, a new “anytime, anywhere” work culture is emerging.",
+        "Care must be taken to select employees whose personal and working characteristics are best suited for telecommuting.",
+        "Continuing advances in information technology, the expansion of a global workforce, and increased desire to balance work and family are only three of the many factors that will gradually reduce the current barriers to telecommuting as a dominant workforce development.",
+        "With implications for organizational cost savings, especially with regard to lower facility costs, increased employee flexibility, and productivity, telecommuting is increasingly of interest to many organizations. * telecommute: ( 컴퓨터로) 집에서 근무하다"
+      ],
+      "answer": 3,
+      "locus": {
+        "sentence_index": [
+          3,
+          4,
+          5
+        ],
+        "quote": "Care must be taken to select employees whose personal and working characteristics are best suited for telecommuting.",
+        "reasoning": "문장 3(②)은 「제약에도 새 근무 문화가 떠오른다」는 확산 방향을 세우고, 문장 5(④)는 그 확산을 이끌 요인들(IT 발전·세계화된 노동력·일-가정 균형 욕구)이 current barriers 를 줄일 것이라 잇는다. 문장 4(③)는 확산 여부가 아니라 「재택근무에 맞는 직원을 골라야 한다」는 실행 방법을 말해, 「제약 vs 확산」의 관계를 「운영 지침」으로 바꾼다. 문장 4를 빼면 문장 3의 emerging 과 문장 5의 gradually reduce the current barriers 가 바로 이어진다."
+      },
+      "design_intent": "문장 1이 제약 요인을, 문장 2(①)가 그 목록을 세우고, 문장 3(②)의 Despite these limitations 가 추세를 반전시킨 뒤 문장 5(④)가 장벽을 줄일 요인들을, 문장 6(⑤)이 조직의 이익과 관심을 잇는다. 그 사이에 telecommuting 을 쓰면서 「어떤 직원을 고를지 신중해야 한다」는 운영 조언을 넣었다. 재택근무라는 소재만 보는 학생을 통과시키고, 각 문장이 「수용이 제약되나/확산되나」에 대해 무엇을 말하는지 보는 학생만 걸러 낸다.",
+      "choice_analysis": [
+        {
+          "n": 1,
+          "trap": "열거·병렬 절단",
+          "verdict": "distractor",
+          "why_tempting": "①이 관리자 의존·훈련 부족·오해·정보 부족을 길게 나열해, 글의 흐름보다 세부 목록에 치우친 문장처럼 보인다.",
+          "how_to_reject": "①의 These factors 는 문장 1의 a number of factors 를 받아 구체화한다. 문장 3(②)의 these limitations 가 다시 이 목록을 받으므로 ①이 없으면 these 가 받을 대상이 사라진다."
+        },
+        {
+          "n": 2,
+          "trap": "연결사 방향 충돌",
+          "verdict": "distractor",
+          "why_tempting": "②의 Despite 가 앞의 제약 흐름을 뒤집어, 글의 방향을 거스르는 문장처럼 보인다.",
+          "how_to_reject": "②의 Despite these limitations 는 문장 2(①)의 제약 목록을 받아 양보한 뒤 새 근무 문화의 등장으로 전환한다. 문장 5(④)·6(⑤)이 이 전환된 방향(확산)을 이어 간다."
+        },
+        {
+          "n": 3,
+          "verdict": "correct",
+          "why_correct": "정답 문장은 telecommuting 과 employees 를 쓰지만, 술어 Care must be taken to select 는 재택근무가 제약되는지·확산되는지가 아니라 실행 시 직원 선발 방법을 말한다. 문장 3(②)의 a new “anytime, anywhere” work culture is emerging 과 문장 5(④)의 reduce the current barriers 사이에서 확산 근거도 장벽 요인도 되지 못한다.",
+          "confirmed_at": {
+            "note": "당위 조동사(must)의 유무는 이 문항에서 판별 규칙으로 쓰지 않았다. 근거는 술어가 확산 추세에 대해 말하는지 여부다.",
+            "sentence_index": [
+              3,
+              4,
+              5
+            ]
+          }
+        },
+        {
+          "n": 4,
+          "trap": "어휘 반복 유인",
+          "verdict": "distractor",
+          "why_tempting": "④에 factors 가 다시 나와 문장 1·2(①)의 제약 요인 목록을 되풀이하는 것처럼 보이고, 세 가지 요인을 새로 나열해 곁가지처럼 읽힌다.",
+          "how_to_reject": "④의 factors 는 문장 2(①)의 장벽 요인이 아니라 그 장벽을 gradually reduce 할 반대 방향의 요인이다. 문장 3(②)의 emerging 추세를 떠받치는 근거이며, 같은 낱말 factors 가 반대 역할을 맡는다."
+        },
+        {
+          "n": 5,
+          "trap": "마무리 문장 위치 오판",
+          "verdict": "distractor",
+          "why_tempting": "⑤가 비용 절감·유연성·생산성이라는 새 이익을 꺼내, 장벽 이야기와 별개인 홍보 문구처럼 보인다.",
+          "how_to_reject": "⑤의 telecommuting is increasingly of interest to many organizations 는 문장 3(②)·5(④)의 확산 방향을 조직 차원에서 마무리하고, 문장 1의 organizations are offering ... programs 로 돌아가 글을 닫는다."
+        }
+      ]
+    },
+    {
+      "id": "M2409#36",
+      "type_id": "R-ORDER",
+      "gold": false,
+      "bind": {
+        "analysis_id": "89ec22c5-7a95-4990-b9a4-6a942828265e",
+        "version": 4,
+        "passage_sha": "04571ef50cdf"
+      },
+      "takeaway": {
+        "core": "각 단락은 앞에 올 말을 요구한다.",
+        "method": "앞 단락 끝이 남긴 말을 받는 단락을 잇는다."
+      },
+      "stem": "주어진 글 다음에 이어질 글의 순서로 가장 적절한 것을 고르시오.",
+      "sentences": [
+        {
+          "k": 0,
+          "text": "The intuitive ability to classify and generalize is undoubtedly a useful feature of life and research, but it carries a high cost, such as in our tendency to stereotype generalizations about people and situations."
+        },
+        {
+          "k": 1,
+          "text": "(A) Intuitively and quickly, we mentally sort things into groups based on what we perceive the differences between them to be, and that is the basis for stereotyping."
+        },
+        {
+          "k": 2,
+          "text": "Only afterwards do we examine (or not examine) more evidence of how things are differentiated, and the degree and significance of the variations."
+        },
+        {
+          "k": 3,
+          "text": "(B) Our brain performs these tasks efficiently and automatically, usually without our awareness."
+        },
+        {
+          "k": 4,
+          "text": "The real danger of stereotypes is not their inaccuracy, but their lack of flexibility and their tendency to be preserved, even when we have enough time to stop and consider."
+        },
+        {
+          "k": 5,
+          "text": "(C) For most people, the word stereotype arouses negative connotations: it implies a negative bias."
+        },
+        {
+          "k": 6,
+          "text": "But, in fact, stereotypes do not differ in principle from all other generalizations; generalizations about groups of people are not necessarily always negative."
+        }
+      ],
+      "choices": [
+        "(A) － (C) － (B)",
+        "(B) － (A) － (C)",
+        "(B) － (C) － (A)",
+        "(C) － (A) － (B)",
+        "(C) － (B) － (A)"
+      ],
+      "answer": 4,
+      "locus": {
+        "sentence_index": [
+          4,
+          2,
+          3
+        ],
+        "quote": "Our brain performs these tasks efficiently and automatically, usually without our awareness.",
+        "reasoning": "(B) 첫 문장의 these tasks 는 복수의 「수행 절차」가 이미 서술된 뒤라야 성립한다. (A)만이 그런 절차를 둘 적어 둔다 — Intuitively and quickly, we mentally sort things into groups … / Only afterwards do we examine … more evidence. 주어진 글은 능력 하나(The intuitive ability to classify and generalize)를 말할 뿐 brain 이 「수행하는」 절차를 적지 않으므로 (B)는 첫 자리에 올 수 없고, (C)는 함축·원칙을 논할 뿐 절차가 없으므로 (C)→(B)도 성립하지 않는다. 따라서 (B) 바로 앞은 (A)뿐이고, 남은 (C)가 주어진 글 다음 자리로 확정된다."
+      },
+      "design_intent": "세 문단이 모두 stereotype 을 말하되 하는 일이 다르다 — 하나는 낱말의 어감을 규정하고, 하나는 분류가 일어나는 절차(sort → Only afterwards do we examine)를 서술하며, 하나는 그 절차를 these tasks 로 묶어 위험을 진단한다. 낱말 겹침이 아니라 무엇이 앞에 있어야 이 문장이 성립하는가를 묻도록 짜인 배치다.",
+      "choice_analysis": [
+        {
+          "n": 1,
+          "trap": "지시어 선행사 절단",
+          "verdict": "distractor",
+          "why_tempting": "(A)의 Intuitively and quickly 가 주어진 글의 The intuitive ability 를 바로 받는 것처럼 보여 (A)를 첫 자리에 두고 싶어진다.",
+          "how_to_reject": "(A)-(C)-(B) 로 놓으면 (B) 첫 문장의 these tasks 가 (C)를 건너뛰어 (A)의 두 절차를 가리켜야 한다. (C)는 negative connotations · in principle 처럼 평가와 원칙만 말해 「뇌가 수행하는 과제」가 하나도 없으므로 지시가 두 덩어리를 건넌다."
+        },
+        {
+          "n": 2,
+          "trap": "지시어 선행사 앞당김",
+          "verdict": "distractor",
+          "why_tempting": "1번 문장에 classify and generalize 라는 동사 둘이 나와, 4번 문장 (B)의 these tasks 를 그 두 동사로 받을 수 있을 것처럼 보인다.",
+          "how_to_reject": "4번 문장의 Our brain performs these tasks 는 뇌가 「수행하는」 구체 절차가 앞에 서술돼 있어야 성립한다. 1번 문장은 The intuitive ability to classify and generalize 를 능력 하나로 묶어 그 유용성과 대가만 말할 뿐 수행 절차를 적지 않는다. 절차는 2·3번 문장 (A)의 we mentally sort things into groups … / Only afterwards do we examine … 에서야 나오므로, (B)가 (A)보다 앞서면 these tasks 가 아직 나오지 않은 대상을 가리킨다."
+        },
+        {
+          "n": 3,
+          "trap": "마무리 문장 위치 오판",
+          "verdict": "distractor",
+          "why_tempting": "(B)-(C)-(A) 는 「일반 서술 → 오해 정정 → 기제 설명」으로 읽혀 논리 전개가 그럴듯하다.",
+          "how_to_reject": "(B)를 첫 자리에 두면 4번 문장 these tasks 가 받을 수행 절차가 1번 문장에 없다. 그 절차는 2·3번 문장 (A)에 있는데 이 배열은 (A)를 맨 뒤로 보낸다. 또 5번 문장의 their tendency to be preserved, even when we have enough time to stop and consider 는 3번 문장 Only afterwards do we examine (or not examine) 의 기제를 받아야 뜻이 서는데 그 기제가 뒤로 밀린다."
+        },
+        {
+          "n": 4,
+          "verdict": "correct",
+          "why_correct": "(C)→(A) 이음매: (C)가 But, in fact, stereotypes do not differ in principle from all other generalizations 로 「원칙상 다르지 않다」를 세우면, (A)의 we mentally sort things into groups based on what we perceive the differences between them to be, and that is the basis for stereotyping 이 그 원칙을 절차로 풀어 준다. (A)→(B) 이음매: (B) 첫 문장 Our brain performs these tasks efficiently and automatically, usually without our awareness 의 these tasks 가 받을 대상은 (A)가 적은 두 절차(sort … / Only afterwards do we examine …)뿐이고, 주어진 글에도 (C)에도 brain 이 수행할 「과제」가 없다. 주어진 글→(C) 이음매: (C)의 the word stereotype 은 정관사+메타언어 표현이라 그 낱말이 이미 나온 뒤라야 하는데, 그 첫 등장이 주어진 글의 our tendency to stereotype generalizations 다.",
+          "confirmed_at": {
+            "note": "4번 문장 these tasks 가 복수인 점이 결정적이다 — 1번 문장의 classify and generalize 는 하나의 ability 로 묶여 있고 「수행」 의 대상이 아니다.",
+            "sentence_index": [
+              4,
+              2,
+              3,
+              7
+            ]
+          }
+        },
+        {
+          "n": 5,
+          "trap": "열거·병렬 절단",
+          "verdict": "distractor",
+          "why_tempting": "(C)가 첫 자리인 것은 맞아서 앞 이음매를 확인한 학생이 그대로 (C)-(B)-(A) 로 굳히기 쉽다.",
+          "how_to_reject": "(C)-(B) 로 놓으면 (B)의 these tasks 가 (C)의 마지막 문장 generalizations about groups of people are not necessarily always negative 를 받아야 한다. 그것은 평가이지 뇌가 수행하는 절차가 아니다. 또 (A)의 Only afterwards 가 (B)의 결론 뒤로 밀려 시간 순서(먼저 분류, 나중에 검토)가 결론 뒤에 온다."
+        }
+      ]
+    },
+    {
+      "id": "M2409#37",
+      "type_id": "R-ORDER",
+      "gold": false,
+      "bind": {
+        "analysis_id": "25f29ed6-f377-401e-93f0-adc0e2294ed1",
+        "version": 3,
+        "passage_sha": "f8bb1ee4b7dd"
+      },
+      "takeaway": {
+        "core": "각 단락은 앞에 올 말을 요구한다.",
+        "method": "앞 단락 끝이 남긴 말을 받는 단락을 잇는다."
+      },
+      "stem": "주어진 글 다음에 이어질 글의 순서로 가장 적절한 것을 고르시오.",
+      "sentences": [
+        {
+          "k": 0,
+          "text": "Plants show finely tuned adaptive responses when nutrients are limiting."
+        },
+        {
+          "k": 1,
+          "text": "Gardeners may recognize yellow leaves as a sign of poor nutrition and the need for fertilizer."
+        },
+        {
+          "k": 2,
+          "text": "(A) In contrast, plants with a history of nutrient abundance are risk averse and save energy."
+        },
+        {
+          "k": 3,
+          "text": "At all developmental stages, plants respond to environmental changes or unevenness so as to be able to use their energy for growth, survival, and reproduction, while limiting damage and nonproductive uses of their valuable energy."
+        },
+        {
+          "k": 4,
+          "text": "(B) Research in this area has shown that plants are constantly aware of their position in the environment, in terms of both space and time."
+        },
+        {
+          "k": 5,
+          "text": "Plants that have experienced variable nutrient availability in the past tend to exhibit risk-taking behaviors, such as spending energy on root lengthening instead of leaf production."
+        },
+        {
+          "k": 6,
+          "text": "(C) But if a plant does not have a caretaker to provide supplemental minerals, it can proliferate or lengthen its roots and develop root hairs to allow foraging in more distant soil patches."
+        },
+        {
+          "k": 7,
+          "text": "Plants can also use their memory to respond to histories of temporal or spatial variation in nutrient or resource availability."
+        }
+      ],
+      "choices": [
+        "(A) － (C) － (B)",
+        "(B) － (A) － (C)",
+        "(B) － (C) － (A)",
+        "(C) － (A) － (B)",
+        "(C) － (B) － (A)"
+      ],
+      "answer": 5,
+      "locus": {
+        "sentence_index": [
+          5,
+          8
+        ],
+        "quote": "Plants can also use their memory to respond to histories of temporal or spatial variation in nutrient or resource availability.",
+        "reasoning": "(B) 첫 문장 Research in this area has shown that … 의 this area 는 앞 덩어리 마지막 문장이 연구 영역을 이름 지어 준 뒤라야 성립한다. 그 영역을 이름 짓는 문장이 바로 이 (C)의 마지막 문장(기억으로 과거의 변동 이력에 반응한다)이고, (B)의 둘째 문장 Plants that have experienced variable nutrient availability in the past 가 그 이력을 그대로 이어받는다. 주어진 글은 결핍 시의 적응 반응과 정원사·비료를 말할 뿐 「연구 영역」을 세우지 않으므로 (B)는 첫 자리에 올 수 없다."
+      },
+      "design_intent": "영양 변동을 겪은 식물의 위험 감수와 풍족했던 식물의 위험 회피라는 대비쌍, 그리고 정원사가 돌본다와 돌보는 이가 없다는 조건 대비를 겹쳐 놓았다. 표지만 세면 두 축이 서로 다른 배열을 가리키는 것처럼 보이므로, 대비의 짝을 명사 수준(nutrient abundance ↔ variable nutrient availability, gardeners ↔ caretaker)에서 맞추게 만든 배치다.",
+      "choice_analysis": [
+        {
+          "n": 1,
+          "trap": "연결사 방향 충돌 (In contrast 가 대조할 앞짝이 없다)",
+          "verdict": "distractor",
+          "why_tempting": "(A)의 plants … save energy 가 주어진 글의 nutrients are limiting 과 같은 영양 화제라 바로 이어질 것처럼 보인다.",
+          "how_to_reject": "(A) 첫 문장은 In contrast, plants with a history of nutrient abundance are risk averse 로 시작한다. In contrast 가 대조할 앞짝은 「부족을 겪은 식물은 위험을 감수한다」인데, 그 문장(Plants that have experienced variable nutrient availability … risk-taking behaviors)은 (B) 안에 있다. 주어진 글에는 abundance 도 risk 도 없다."
+        },
+        {
+          "n": 2,
+          "trap": "지시어 선행사 절단 (this area)",
+          "verdict": "distractor",
+          "why_tempting": "주어진 글이 Plants show finely tuned adaptive responses 로 연구 결과처럼 들려, (B)의 Research in this area 를 바로 붙이고 싶어진다.",
+          "how_to_reject": "(B)를 첫 자리에 두면 this area 가 받을 「영역」이 주어진 글에 없다. 주어진 글 둘째 문장은 Gardeners may recognize yellow leaves … the need for fertilizer 로 정원사의 관찰이지 연구 분야가 아니다."
+        },
+        {
+          "n": 3,
+          "trap": "조건-귀결 절단 ((C)의 does not have a caretaker 가 받을 앞짝 상실)",
+          "verdict": "distractor",
+          "why_tempting": "(B)-(C)-(A) 는 「연구 → 사례 → 대조」로 읽혀 배열이 매끄럽다.",
+          "how_to_reject": "(C) 첫 문장 But if a plant does not have a caretaker to provide supplemental minerals 의 조건절은 「돌봐 주는 사람이 비료를 준다」를 바로 앞에서 받아야 한다. 그 문장은 주어진 글의 마지막(Gardeners … the need for fertilizer)이므로 (C)는 주어진 글 바로 뒤여야 하고, (B)가 사이에 끼면 But 이 부정할 대상이 한 덩어리 멀어진다."
+        },
+        {
+          "n": 4,
+          "trap": "열거·병렬 절단 (risk-taking ↔ risk averse 대조쌍 분리)",
+          "verdict": "distractor",
+          "why_tempting": "(C)가 첫 자리인 것은 맞아서 앞 이음매만 확인한 학생이 (C)-(A)-(B) 로 굳히기 쉽다.",
+          "how_to_reject": "(A)의 In contrast … risk averse 는 (B)의 risk-taking behaviors 와 짝을 이루는 대조쌍의 뒷짝이다. (C)-(A) 로 놓으면 앞짝 없이 뒷짝만 나오고, (C) 마지막 문장의 memory · histories of … variation 을 받는 (B)의 Research in this area 가 두 덩어리 뒤로 밀린다."
+        },
+        {
+          "n": 5,
+          "verdict": "correct",
+          "why_correct": "주어진 글→(C) 이음매: (C)의 But if a plant does not have a caretaker to provide supplemental minerals 가 주어진 글 마지막 문장의 Gardeners … the need for fertilizer 를 그대로 부정해 받는다. (C)→(B) 이음매: (C) 마지막 문장 Plants can also use their memory to respond to histories of temporal or spatial variation in nutrient or resource availability 가 연구 영역을 세우고, (B) 첫 문장 Research in this area has shown … 의 this area 가 그것을 받는다. (B)→(A) 이음매: (B) 마지막 문장의 Plants that have experienced variable nutrient availability in the past tend to exhibit risk-taking behaviors 와 (A) 첫 문장의 In contrast, plants with a history of nutrient abundance are risk averse 가 variable ↔ abundance · risk-taking ↔ risk averse 로 짝을 이룬다.",
+          "confirmed_at": {
+            "note": "(A)의 In contrast 는 대조 앞짝이 바로 앞에 있어야 하므로 (A)는 반드시 (B) 뒤다 — 이 조건 하나로 ①·④가 지워진다.",
+            "sentence_index": [
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "M2409#38",
+      "type_id": "R-INSERT",
+      "gold": false,
+      "bind": {
+        "analysis_id": "54fbb95c-41e1-479d-bee3-24aabd17f51b",
+        "version": 4,
+        "passage_sha": "0cd24e107f41"
+      },
+      "takeaway": {
+        "core": "주어진 문장은 앞을 받고, 뒤로 넘긴다.",
+        "method": "두 고리가 다 걸리는 자리 하나."
+      },
+      "stem": "글의 흐름으로 보아, 주어진 문장이 들어가기에 가장 적절한 곳을 고르시오.",
+      "sentences": [
+        {
+          "k": 0,
+          "text": "Because the manipulation of digitally converted sounds meant the reprogramming of binary information, editing operations could be performed with millisecond precision."
+        },
+        {
+          "k": 1,
+          "text": "The shift from analog to digital technology significantly influenced how music was produced."
+        },
+        {
+          "k": 2,
+          "text": "First and foremost, the digitization of sounds ― that is, their conversion into numbers ― enabled music makers to undo what was done."
+        },
+        {
+          "k": 3,
+          "text": "( ① ) One could, in other words, twist and bend sounds toward something new without sacrificing the original version."
+        },
+        {
+          "k": 4,
+          "text": "( ② ) This “undo” ability made mistakes considerably less momentous, sparking the creative process and encouraging a generally more experimental mindset."
+        },
+        {
+          "k": 5,
+          "text": "( ③ ) In addition, digitally converted sounds could be manipulated simply by programming digital messages rather than using physical tools, simplifying the editing process significantly."
+        },
+        {
+          "k": 6,
+          "text": "( ④ ) For example, while editing once involved razor blades to physically cut and splice audiotapes, it now involved the cursor and mouse-click of the computer-based sequencer program, which was obviously less time consuming."
+        },
+        {
+          "k": 7,
+          "text": "( ⑤ ) This microlevel access at once made it easier to conceal any traces of manipulations (such as joining tracks in silent spots) and introduced new possibilities for manipulating sounds in audible and experimental ways."
+        }
+      ],
+      "choices": [
+        ") One could, in other words, twist and bend sounds toward something new without sacrificing the original version. (",
+        ") This “undo” ability made mistakes considerably less momentous, sparking the creative process and encouraging a generally more experimental mindset. (",
+        ") In addition, digitally converted sounds could be manipulated simply by programming digital messages rather than using physical tools, simplifying the editing process significantly. (",
+        ") For example, while editing once involved razor blades to physically cut and splice audiotapes, it now involved the cursor and mouse-click of the computer-based sequencer program, which was obviously less time consuming. (",
+        ") This microlevel access at once made it easier to conceal any traces of manipulations (such as joining tracks in silent spots) and introduced new possibilities for manipulating sounds in audible and experimental ways. * binary: 2 진법의 ** splice: 합쳐 잇다 7"
+      ],
+      "answer": 5,
+      "locus": {
+        "sentence_index": [
+          7,
+          8
+        ],
+        "quote": "This microlevel access at once made it easier to conceal any traces of manipulations (such as joining tracks in silent spots)",
+        "reasoning": "이 문장의 주어 This microlevel access 는 앞에 「미시 수준의 접근」이라고 부를 만한 것이 실제로 서술되어 있어야 성립한다. ⑤ 앞 문장(For example …)이 말하는 것은 razor blades → cursor and mouse-click 이라는 도구의 교체이지 접근의 세밀함이 아니다. 주어진 문장의 millisecond precision 만이 microlevel 로 되받을 수 있는 유일한 표현이다. 동시에 주어진 문장의 이유절 the manipulation of digitally converted sounds meant the reprogramming of binary information 은 ③ 뒤 문장(programming digital messages)과 ④ 예시가 이미 깔아 둔 전제라, 앞뒤 두 조건이 ⑤에서만 함께 채워진다."
+      },
+      "design_intent": "이 지문은 아날로그→디지털 전환의 두 갈래(되돌리기 가능 / 물리 도구 없이 편집)를 In addition 으로 이어 붙이고, 각 갈래마다 지시 표현으로 앞 문장을 되받는 문장을 배치했다. 주어진 문장은 '2진 정보의 재프로그래밍이므로 밀리초 정밀도로 편집할 수 있었다'는 이유-결과 문장이라, 그 결과를 받아 쓰는 문장(정밀도·미시 수준 접근)이 뒤따르는 자리만 성립하도록 설계되어 있다.",
+      "choice_analysis": [
+        {
+          "n": 1,
+          "trap": "어휘 반복 유인 (conversion into numbers ↔ binary information)",
+          "verdict": "distractor",
+          "why_tempting": "① 앞 문장 the digitization of sounds ― that is, their conversion into numbers ― 가 주어진 문장의 the reprogramming of binary information 과 같은 내용을 다른 말로 적고 있다. 낱말이 가장 많이 겹치는 자리라 이어 붙이고 싶어진다.",
+          "how_to_reject": "① 뒤 문장은 One could, in other words, twist and bend sounds toward something new 로 시작한다. in other words 는 바로 앞 문장 enabled music makers to undo what was done 를 바꿔 말하는 표지이므로 두 문장 사이에 다른 문장이 들어갈 수 없다. 게다가 ① 자리에 넣으면 millisecond precision 을 되받는 문장이 여섯 문장 뒤에나 나온다."
+        },
+        {
+          "n": 2,
+          "trap": "지시어 선행사 절단 (This \"undo\" ability)",
+          "verdict": "distractor",
+          "why_tempting": "② 앞 문장의 twist and bend sounds … without sacrificing the original version 이 편집 조작을 말하고 있어 주어진 문장의 editing operations 와 같은 화제로 읽힌다.",
+          "how_to_reject": "② 뒤 문장의 주어 This \"undo\" ability 는 앞 두 문장(undo what was done / without sacrificing the original version)이 만든 「되돌리기 능력」을 받는다. 사이에 주어진 문장을 넣으면 This \"undo\" ability 가 가장 가까운 명사구 millisecond precision 을 가리키게 되어 능력의 정체가 바뀐다."
+        },
+        {
+          "n": 3,
+          "trap": "첫 등장 위반 (programming 이 뒤에서 처음 도입된다)",
+          "verdict": "distractor",
+          "why_tempting": "③ 앞 문장이 experimental mindset 으로 한 갈래를 맺고 있어 새 문장을 넣기 좋은 이음매로 보인다.",
+          "how_to_reject": "주어진 문장은 이유절에서 「조작 = 2진 정보의 재프로그래밍」을 이미 아는 사실로 전제한다. 그런데 그 사실은 ③ 뒤 문장 In addition, digitally converted sounds could be manipulated simply by programming digital messages 에서 In addition 을 달고 처음 등장한다. ③에 넣으면 전제가 그 도입보다 앞서게 되고, In addition 이 더할 앞 항목도 사라진다."
+        },
+        {
+          "n": 4,
+          "trap": "예시 표지(For example)의 상위 진술 가로채기",
+          "verdict": "distractor",
+          "why_tempting": "④ 앞 문장이 simplifying the editing process significantly 로 끝나 주어진 문장의 editing operations could be performed with millisecond precision 과 화제가 이어지는 듯하다.",
+          "how_to_reject": "④ 뒤 문장은 For example 로 시작해 razor blades ↔ cursor and mouse-click 이라는 도구 교체를 든다. 이 예시는 앞 문장의 programming digital messages rather than using physical tools 를 그대로 예시화한 것이지 정밀도의 예가 아니다. ④에 주어진 문장을 넣으면 For example 이 millisecond precision 의 예를 들어야 하는데 예시에는 정밀도 언급이 없다."
+        },
+        {
+          "n": 5,
+          "verdict": "correct",
+          "why_correct": "주어진 문장의 주절 editing operations could be performed with millisecond precision 이 이 자리 뒤 문장의 주어 This microlevel access 로 그대로 되받힌다 — 밀리초 단위가 곧 microlevel(미시 수준) 접근이고, 그것 말고는 앞에 microlevel 로 부를 대상이 없다. 앞쪽 조건도 같은 자리에서 채워진다: 이유절 the manipulation of digitally converted sounds meant the reprogramming of binary information 이 전제로 삼는 사실은 ③ 뒤 문장 manipulated simply by programming digital messages 와 ④의 예시가 이미 세워 두었다.",
+          "confirmed_at": {
+            "note": "뒤 문장의 conceal any traces of manipulations (such as joining tracks in silent spots) 는 밀리초 단위 정밀도가 있어야 가능한 작업이라, 주어진 문장 없이는 근거 없는 주장이 된다.",
+            "sentence_index": [
+              8
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "M2409#39",
+      "type_id": "R-INSERT",
+      "gold": false,
+      "bind": {
+        "analysis_id": "06a8a48e-c58f-4b57-b9cd-849b715a8f13",
+        "version": 3,
+        "passage_sha": "7e8a2b587529"
+      },
+      "takeaway": {
+        "core": "주어진 문장은 앞을 받고, 뒤로 넘긴다.",
+        "method": "두 고리가 다 걸리는 자리 하나."
+      },
+      "stem": "글의 흐름으로 보아, 주어진 문장이 들어가기에 가장 적절한 곳을 고르시오.",
+      "sentences": [
+        {
+          "k": 0,
+          "text": "In the case of specialists such as art critics, a deeper familiarity with materials and techniques is often useful in reaching an informed judgement about a work."
+        },
+        {
+          "k": 1,
+          "text": "Acknowledging the making of artworks does not require a detailed, technical knowledge of, say, how painters mix different kinds of paint, or how an image editing tool works."
+        },
+        {
+          "k": 2,
+          "text": "( ① ) All that is required is a general sense of a significant difference between working with paints and working with an imaging application."
+        },
+        {
+          "k": 3,
+          "text": "( ② ) This sense might involve a basic familiarity with paints and paintbrushes as well as a basic familiarity with how we use computers, perhaps including how we use consumer imaging apps."
+        },
+        {
+          "k": 4,
+          "text": "( ③ ) This is because every kind of artistic material or tool comes with its own challenges and affordances for artistic creation."
+        },
+        {
+          "k": 5,
+          "text": "( ④ ) Critics are often interested in the ways artists exploit different kinds of materials and tools for particular artistic effect."
+        },
+        {
+          "k": 6,
+          "text": "( ⑤ ) They are also interested in the success of an artist’s attempt ― embodied in the artwork itself ― to push the limits of what can be achieved with certain materials and tools."
+        }
+      ],
+      "choices": [
+        ") All that is required is a general sense of a significant difference between working with paints and working with an imaging application. (",
+        ") This sense might involve a basic familiarity with paints and paintbrushes as well as a basic familiarity with how we use computers, perhaps including how we use consumer imaging apps. (",
+        ") This is because every kind of artistic material or tool comes with its own challenges and affordances for artistic creation. (",
+        ") Critics are often interested in the ways artists exploit different kinds of materials and tools for particular artistic effect. (",
+        ") They are also interested in the success of an artist’s attempt ― embodied in the artwork itself ― to push the limits of what can be achieved with certain materials and tools. [3 점] * affordance: 행위유발성 ** exploit: 활용하다"
+      ],
+      "answer": 3,
+      "locus": {
+        "sentence_index": [
+          4,
+          5
+        ],
+        "quote": "This is because every kind of artistic material or tool comes with its own challenges and affordances for artistic creation.",
+        "reasoning": "This is because 는 바로 앞 문장의 주장을 설명해야 한다. 그런데 「재료·도구마다 고유한 도전과 행위유발성이 있다」는 이유는 ③ 앞 문장 This sense might involve a basic familiarity with paints and paintbrushes(기본적인 친숙함이면 된다)를 설명하지 못한다 — 재료마다 다르다는 사실은 오히려 더 깊은 친숙함이 필요한 이유다. 주어진 문장 a deeper familiarity with materials and techniques is often useful in reaching an informed judgement 를 넣어야 이 이유절이 설명할 주장이 생긴다."
+      },
+      "design_intent": "본문은 '작품 제작을 인정하는 데 기술적 지식은 필요 없다'는 일반인 쪽 논의(All that is required … / This sense might involve …)와 '비평가는 재료·도구 활용에 관심이 있다'는 전문가 쪽 논의(Critics are often interested … / They are also interested …)를 이어 붙이고, 그 사이에 이유 표지 This is because 를 한 번 끼워 두었다. 학습자가 화제 전환의 이음매를 '주어가 누구인가(we/일반 감상자 ↔ critics)'로 잡아내는지, 아니면 낱말 반복(materials, tools)에 이끌리는지를 가른다.",
+      "choice_analysis": [
+        {
+          "n": 1,
+          "trap": "어휘 반복 유인 (technical knowledge ↔ materials and techniques)",
+          "verdict": "distractor",
+          "why_tempting": "① 앞 문장의 a detailed, technical knowledge of, say, how painters mix different kinds of paint 가 주어진 문장의 a deeper familiarity with materials and techniques 와 낱말·내용이 가장 많이 겹친다.",
+          "how_to_reject": "① 뒤 문장 All that is required is a general sense … 는 앞 문장의 does not require a detailed, technical knowledge 를 받는 짝(요구되지 않는다 → 요구되는 것은 …뿐)이다. 사이를 벌리면 All that is required 가 주어진 문장의 「전문가에게는 깊은 친숙함이 유용하다」를 받게 되어 뜻이 뒤집힌다."
+        },
+        {
+          "n": 2,
+          "trap": "지시어 선행사 절단 (This sense)",
+          "verdict": "distractor",
+          "why_tempting": "② 앞 문장이 working with paints 와 working with an imaging application 을 나란히 놓아 주어진 문장의 materials and techniques 와 화제가 같아 보인다.",
+          "how_to_reject": "② 뒤 문장의 주어 This sense 는 바로 앞 문장의 a general sense of a significant difference 를 받는다. 주어진 문장에는 sense 에 해당하는 명사가 없으므로, ②에 넣으면 This sense 가 가리킬 것이 두 문장 앞으로 밀린다."
+        },
+        {
+          "n": 3,
+          "verdict": "correct",
+          "why_correct": "주어진 문장의 In the case of specialists such as art critics … a deeper familiarity 는 앞 두 문장이 세워 둔 「일반 감상자에게는 a general sense · a basic familiarity 면 족하다」와 정확히 대립하는 짝이라 앞쪽 조건이 채워지고, 뒤쪽에서는 This is because every kind of artistic material or tool comes with its own challenges and affordances 가 설명할 주장을 주어진 문장이 대준다 — 재료마다 도전이 다르다는 사실은 「깊은 친숙함이 판단에 유용하다」의 이유는 되지만 「기본적 친숙함이면 된다」의 이유는 못 된다.",
+          "confirmed_at": {
+            "note": "④ 뒤 문장 Critics are often interested … 의 Critics 는 총칭 무관사로 나오는데, 그 첫 등장은 주어진 문장의 specialists such as art critics 다. 주어진 문장이 ③에 놓여야 이 첫 등장 순서도 맞는다.",
+            "sentence_index": [
+              6
+            ]
+          }
+        },
+        {
+          "n": 4,
+          "trap": "이유절이 설명할 주장 소실 (This is because 의 대상 상실)",
+          "verdict": "distractor",
+          "why_tempting": "주어진 문장의 art critics 가 ④ 뒤 문장의 Critics 를 바로 소개하는 것처럼 보여, 첫 등장 순서만 보면 딱 맞는 자리로 읽힌다.",
+          "how_to_reject": "④에 넣으면 This is because … 가 여전히 ③ 앞 문장 This sense might involve a basic familiarity with paints and paintbrushes 를 설명해야 한다. 「재료마다 고유한 도전이 있다」는 기본적 친숙함으로 충분한 이유가 되지 않으므로 이 이음매가 깨진다. 첫 등장은 한 칸 늦어도 성립하지만 이유절의 설명 대상은 대체 불가다."
+        },
+        {
+          "n": 5,
+          "trap": "열거·병렬 절단 (are often interested / are also interested)",
+          "verdict": "distractor",
+          "why_tempting": "⑤ 앞 문장이 artists exploit different kinds of materials and tools 로 끝나 주어진 문장의 materials and techniques 와 낱말이 겹친다.",
+          "how_to_reject": "⑤ 앞뒤 두 문장은 Critics are often interested in … / They are also interested in … 로 also 가 묶은 병렬 쌍이고 They 의 선행사는 바로 앞의 Critics 다. 사이에 넣으면 They 가 주어진 문장의 specialists such as art critics 를 건너뛰어 가리키게 되고 also 가 더할 앞 항목이 끊긴다."
+        }
+      ]
+    },
+    {
+      "id": "M2409#40",
+      "type_id": "R-SUMMARY",
+      "gold": false,
+      "bind": {
+        "analysis_id": "24de3b40-4e3c-4b0b-88bd-6432b6eb945f",
+        "version": 4,
+        "passage_sha": "aadcd5b2821b"
+      },
+      "takeaway": {
+        "core": "요약문 두 칸은 글의 결론을 줄인 것.",
+        "method": "칸마다 원문 말의 방향을 맞댄다."
+      },
+      "stem": "다음 글의 내용을 한 문장으로 요약하고자 한다. 빈칸 (A), (B)에 들어갈 말로 가장 적절한 것은?",
+      "sentences": [
+        {
+          "k": 0,
+          "text": "Research for historical fiction may focus on under-documented ordinary people, events, or sites."
+        },
+        {
+          "k": 1,
+          "text": "Fiction helps portray everyday situations, feelings, and atmosphere that recreate the historical context."
+        },
+        {
+          "k": 2,
+          "text": "Historical fiction adds “flesh to the bare bones that historians are able to uncover and by doing so provides an account that while not necessarily true provides a clearer indication of past events, circumstances and cultures.”"
+        },
+        {
+          "k": 3,
+          "text": "Fiction adds color, sound, drama to the past, as much as it invents parts of the past."
+        },
+        {
+          "k": 4,
+          "text": "And Robert Rosenstone argues that invention is not the weakness of films, it is their strength."
+        },
+        {
+          "k": 5,
+          "text": "Fiction can allow users to see parts of the past that have never ― for lack of archives ― been represented."
+        },
+        {
+          "k": 6,
+          "text": "In fact, Gilden Seavey explains that if producers of historical fiction had strongly held the strict academic standards, many historical subjects would remain unexplored for lack of appropriate evidence."
+        },
+        {
+          "k": 7,
+          "text": "Historical fiction should, therefore, not be seen as the opposite of professional history, but rather as a challenging representation of the past from which both public historians and popular audiences may learn."
+        },
+        {
+          "k": 8,
+          "text": "While historical fiction reconstructs the past using (A) ______ evidence, it provides an inviting description, which may (B) ______ people’s understanding of historical events."
+        }
+      ],
+      "choices": [
+        "insignificant …… delay",
+        "insufficient …… enrich",
+        "concrete …… enhance",
+        "outdated …… improve",
+        "limited …… disturb"
+      ],
+      "answer": 2,
+      "locus": {
+        "sentence_index": [
+          1,
+          3,
+          6,
+          7,
+          8
+        ],
+        "quote": "many historical subjects would remain unexplored for lack of appropriate evidence",
+        "reasoning": "7번 문장 for lack of appropriate evidence 는 역사 소설이 다루는 대상이 증거가 부족한 영역임을 밝혀 (A)가 증거의 양이 모자란다는 뜻임을 정한다. 1번 문장 under-documented 와 6번 문장 for lack of archives 가 같은 성분을 되풀이한다. (B)는 3번 문장 provides a clearer indication of past events 와 8번 문장 audiences may learn 이 이해를 늘리는 방향으로 정한다."
+      },
+      "design_intent": "(A)는 under-documented(1번 문장)·for lack of archives(6번 문장)·lack of appropriate evidence(7번 문장)가 부족한 증거를, (B)는 clearer indication(3번 문장)·may learn(8번 문장)이 이해를 풍부하게 함을 정한다. (A)만 맞는 limited, (B)만 맞는 enhance·improve 를 깔아 두 칸 모두 확인해야 ②만 남게 했다.",
+      "choice_analysis": [
+        {
+          "n": 1,
+          "trap": "반대 진술",
+          "verdict": "distractor",
+          "why_tempting": "insignificant(하찮은)는 증거가 보잘것없다는 느낌으로 7번 문장 lack 과 비슷하게 읽힌다.",
+          "how_to_reject": "(B) delay(늦추다)는 3번 문장 clearer indication 과 8번 문장 may learn 의 이해 증진과 반대다. (A)도 지문은 증거의 중요성이 아니라 양(lack)을 말한다."
+        },
+        {
+          "n": 2,
+          "verdict": "correct",
+          "why_correct": "(A) insufficient 는 인용의 lack of appropriate evidence 와 1번 문장 under-documented 를 증거가 모자란으로 옮겼고, (B) enrich 는 3번 문장 adds “flesh to the bare bones” 와 8번 문장 may learn 을 이해를 풍부하게 하다로 옮겼다.",
+          "confirmed_at": {
+            "note": "(A)는 ②⑤가, (B)는 ②③④가 맞아 두 칸을 모두 확인해야 한다.",
+            "sentence_index": [
+              1,
+              3,
+              6,
+              7,
+              8
+            ]
+          }
+        },
+        {
+          "n": 3,
+          "trap": "반대 진술",
+          "verdict": "distractor",
+          "why_tempting": "enhance 는 이해를 높인다는 뜻으로 (B)에 맞고, concrete 는 역사 서술이 구체적이라는 인상과 어울린다.",
+          "how_to_reject": "(A) concrete(구체적인) 증거는 1번 문장 under-documented 와 7번 문장 lack of appropriate evidence 의 부족과 반대다. 4번 문장의 구체적 묘사(color, sound, drama)는 증거가 아니라 소설이 더한 것이다."
+        },
+        {
+          "n": 4,
+          "trap": "무관",
+          "verdict": "distractor",
+          "why_tempting": "improve 는 (B)에 맞아 (B)부터 보면 고르게 된다.",
+          "how_to_reject": "(A) outdated(낡은)는 증거의 시기를 말하는데, 6번과 7번 문장은 증거가 오래됐다가 아니라 없다(lack)고 말한다."
+        },
+        {
+          "n": 5,
+          "trap": "반대 진술",
+          "verdict": "distractor",
+          "why_tempting": "limited 는 7번 문장 lack 과 뜻이 맞아 (A)만 보면 정답과 같다.",
+          "how_to_reject": "(B) disturb(방해하다)를 넣으면 역사 소설이 이해를 흐린다가 되어, 8번 문장 not be seen as the opposite of professional history 와 audiences may learn 과 반대다."
+        }
+      ]
+    },
+    {
+      "id": "M2409#41",
+      "type_id": "X-TITLE",
+      "gold": false,
+      "bind": {
+        "analysis_id": "a223147a-b6cd-4b79-910c-5f7d3060af19",
+        "version": 3,
+        "passage_sha": "da4b1c52e8d1"
+      },
+      "takeaway": {
+        "core": "제목은 필자가 거듭 돌아오는 말을 줄인 것.",
+        "method": "비유 제목은 풀어서 주장과 맞댄다."
+      },
+      "stem": "윗글의 제목으로 가장 적절한 것은?",
+      "sentences": [
+        {
+          "k": 0,
+          "text": "One reason we think we forget most of what we learned in school is that we underestimate what we actually remember."
+        },
+        {
+          "k": 1,
+          "text": "Other times, we know we remember something, but we don’t recognize that we learned it in school."
+        },
+        {
+          "k": 2,
+          "text": "Knowing where and when you learned something is usually called context information, and context is handled by (a) different memory processes than memory for the content."
+        },
+        {
+          "k": 3,
+          "text": "Thus, it’s quite possible to retain content without remembering the context."
+        },
+        {
+          "k": 4,
+          "text": "For example, if someone mentions a movie and you think to yourself that you heard it was terrible but can’t remember (b) where you heard that, you’re recalling the content, but you’ve lost the context."
+        },
+        {
+          "k": 5,
+          "text": "Context information is frequently (c) easier to forget than content, and it’s the source of a variety of memory illusions."
+        },
+        {
+          "k": 6,
+          "text": "For instance, people are (d) unconvinced by a persuasive argument if it’s written by someone who is not very credible (e.g., someone with a clear financial interest in the topic)."
+        },
+        {
+          "k": 7,
+          "text": "But in time, readers’ attitudes, on average, change in the direction of the persuasive argument."
+        },
+        {
+          "k": 8,
+          "text": "Why?"
+        },
+        {
+          "k": 9,
+          "text": "Because readers are likely to remember the content of the argument but forget the source ― someone who is not credible."
+        },
+        {
+          "k": 10,
+          "text": "If remembering the source of knowledge is difficult, you can see how it would be (e) challenging to conclude you don’t remember much from school."
+        }
+      ],
+      "choices": [
+        "Learned Nothing in School?: How Memory Tricks You",
+        "Why We Forget Selectively: Credibility of Content",
+        "The Constant Battle Between Content and Context",
+        "How Students Can Learn More and Better in School",
+        "Shift Your Focus from Who to What for Memory Building"
+      ],
+      "answer": 1,
+      "locus": {
+        "sentence_index": [
+          1
+        ],
+        "quote": "One reason we think we forget most of what we learned in school is that we underestimate what we actually remember.",
+        "reasoning": "첫 문장이 글의 물음을 세운다 — 학교에서 배운 것을 다 잊었다는 느낌이 실제 망각이 아니라 과소평가라는 것. 이후 문장들이 그 과소평가의 기제를 맥락 기억과 내용 기억의 분리로 설명하고, 마지막 문장이 다시 학교로 돌아와 수미상관을 닫는다. 제목의 두 성분은 이 문장과 문단 가운데의 memory illusions 에서 각각 나온다."
+      },
+      "design_intent": "내용(content)과 맥락(context)이라는 두 낱말을 여덟 문장에 걸쳐 번갈아 배치하고, 영화 평판·설득력 있는 글의 출처라는 학교와 무관한 사례를 가운데 넣어 소재가 무엇인지 흐린다. 첫 문장과 마지막 문장이 학교로 돌아오는 수미상관이라, 가운데 사례만 보고 소재를 잡으면 제목이 학교 밖으로 나가게 된다.",
+      "choice_analysis": [
+        {
+          "n": 1,
+          "verdict": "correct",
+          "why_correct": "제목 앞성분 Learned Nothing in School? 은 첫 문장의 we think we forget most of what we learned in school 을 물음으로 옮긴 것이고, 뒷성분 How Memory Tricks You 의 원관념은 문단 가운데의 it’s the source of a variety of memory illusions 다. 곧 이 글은 학습량이 아니라 기억이 만드는 착각을 설명하며, 첫 문장의 underestimate 가 그 착각의 방향까지 지정한다.",
+          "confirmed_at": {
+            "note": "Context information is frequently (c) easier to forget than content, and it’s the source of a variety of memory illusions. — Tricks 의 원관념 memory illusions 는 근거 인용 밖 문장에 있다",
+            "sentence_index": [
+              7
+            ]
+          }
+        },
+        {
+          "n": 2,
+          "trap": "주체 역전",
+          "verdict": "distractor",
+          "lure_quote": "written by someone who is not very credible",
+          "why_tempting": "credible, not very credible 이 지문에 그대로 있어 신뢰성이 제목 성분처럼 보인다.",
+          "how_to_reject": "그 낱말들이 붙는 것은 the source, 곧 글쓴이 쪽이다. 지문은 readers remember the content of the argument but forget the source 라며 내용의 신뢰성이 아니라 출처의 망각을 말한다."
+        },
+        {
+          "n": 3,
+          "trap": "범위 과대",
+          "verdict": "distractor",
+          "lure_quote": "Context information is frequently (c) easier to forget than content",
+          "why_tempting": "content 와 context 가 여덟 문장에 걸쳐 번갈아 나와 둘의 대결이 화제처럼 보인다.",
+          "how_to_reject": "지문은 둘이 다투는 것이 아니라 context is frequently easier to forget than content 라는 비대칭을 말한다. Constant Battle 은 그 비대칭을 대등한 싸움으로 넓힌 것이다."
+        },
+        {
+          "n": 4,
+          "trap": "무관",
+          "verdict": "distractor",
+          "why_tempting": "학교가 첫 문장과 마지막 문장에 다 나와 학습을 다루는 글로 보인다.",
+          "how_to_reject": "학교는 착각이 드러나는 자리로만 쓰인다. 더 잘 배우는 방법을 말하는 문장이 하나도 없고, 마지막 문장도 you don’t remember much from school 이라는 결론의 이유를 댄다."
+        },
+        {
+          "n": 5,
+          "trap": "지문 밖 상식",
+          "verdict": "distractor",
+          "why_tempting": "출처(누구)와 내용(무엇)의 대비가 나오므로 기억법 조언으로 이어지리라 여기게 된다.",
+          "how_to_reject": "지문은 초점을 옮기라고 권하지 않는다. Knowing where and when you learned something 이 context 로 규정되고, 그 망각이 착각의 원인이라는 설명에서 끝난다."
+        }
+      ]
+    },
+    {
+      "id": "M2409#42",
+      "type_id": "X-VOCAB",
+      "gold": false,
+      "bind": {
+        "analysis_id": "97197862-f3a5-467c-8c02-d0f78bd50810",
+        "version": 3,
+        "passage_sha": "da4b1c52e8d1"
+      },
+      "takeaway": {
+        "core": "문맥이 낱말이 가야 할 방향을 정한다.",
+        "method": "밑줄 낱말을 반대말로 바꿔 읽어 본다."
+      },
+      "stem": "밑줄 친 (a)～(e) 중에서 문맥상 낱말의 쓰임이 적절하지 않은 것은?",
+      "sentences": [
+        {
+          "k": 0,
+          "text": "One reason we think we forget most of what we learned in school is that we underestimate what we actually remember."
+        },
+        {
+          "k": 1,
+          "text": "Other times, we know we remember something, but we don’t recognize that we learned it in school."
+        },
+        {
+          "k": 2,
+          "text": "Knowing where and when you learned something is usually called context information, and context is handled by (a) different memory processes than memory for the content."
+        },
+        {
+          "k": 3,
+          "text": "Thus, it’s quite possible to retain content without remembering the context."
+        },
+        {
+          "k": 4,
+          "text": "For example, if someone mentions a movie and you think to yourself that you heard it was terrible but can’t remember (b) where you heard that, you’re recalling the content, but you’ve lost the context."
+        },
+        {
+          "k": 5,
+          "text": "Context information is frequently (c) easier to forget than content, and it’s the source of a variety of memory illusions."
+        },
+        {
+          "k": 6,
+          "text": "For instance, people are (d) unconvinced by a persuasive argument if it’s written by someone who is not very credible (e.g., someone with a clear financial interest in the topic)."
+        },
+        {
+          "k": 7,
+          "text": "But in time, readers’ attitudes, on average, change in the direction of the persuasive argument."
+        },
+        {
+          "k": 8,
+          "text": "Why?"
+        },
+        {
+          "k": 9,
+          "text": "Because readers are likely to remember the content of the argument but forget the source ― someone who is not credible."
+        },
+        {
+          "k": 10,
+          "text": "If remembering the source of knowledge is difficult, you can see how it would be (e) challenging to conclude you don’t remember much from school."
+        }
+      ],
+      "choices": [
+        "(a)",
+        "(b)",
+        "(c)",
+        "(d)",
+        "(e)"
+      ],
+      "answer": 5,
+      "locus": {
+        "sentence_index": [
+          1,
+          11
+        ],
+        "quote": "If remembering the source of knowledge is difficult, you can see how it would be (e) challenging",
+        "reasoning": "마지막 문장은 If 조건절과 주절이 붙은 자기설명 구조다. 조건절이 '출처를 기억하기 어렵다' 이고, 이 글의 첫 문장이 그 조건에서 나오는 결과를 we underestimate what we actually remember 로 이미 적어 두었다. 그러면 주절은 '학교에서 배운 게 별로 없다고 결론짓게 되는 것이 자연스러워진다' 는 방향이어야 하는데, (e) challenging 은 그 결론에 이르기가 어려워진다로 뒤집는다. 조건절 하나로 값이 닫히므로 다른 밑줄을 볼 필요가 없다."
+      },
+      "design_intent": "학교에서 배운 것을 잊었다고 느끼는 이유를 맥락 기억과 내용 기억의 분리로 설명하는 글이다. 설득력 있는 글의 출처를 잊는 사례가 중간에 끼어 있어, 밑줄이 걸린 자리마다 주체가 내용인지 맥락인지 독자인지가 바뀐다. 주체를 놓치면 방향 판정이 어긋나도록 설계돼 있다.",
+      "choice_analysis": [
+        {
+          "n": 5,
+          "verdict": "correct",
+          "why_correct": "마지막 문장의 조건절 'If remembering the source of knowledge is difficult' 는 출처 망각을 전제로 깔고, 1번 문장이 그 전제에서 나오는 결과를 'we underestimate what we actually remember' 로 적어 두었다. 주절은 그 과소평가에 이르는 것이 수월해진다는 방향이어야 하는데 (e) challenging 은 반대 방향이다. 10번 문장의 remember the content of the argument but forget the source 가 같은 사슬을 한 번 더 깐다.",
+          "confirmed_at": {
+            "note": "1번 문장의 underestimate 와 10번 문장의 forget the source 가 같은 인과 사슬의 앞뒤라, 마지막 문장은 그 사슬의 결론 자리다",
+            "sentence_index": [
+              1,
+              10
+            ]
+          }
+        },
+        {
+          "n": 1,
+          "trap": "국소 어색함",
+          "verdict": "distractor",
+          "why_tempting": "맥락도 기억이니 내용과 같은 처리 과정을 쓸 것 같아 different 가 어색하게 들린다.",
+          "how_to_reject": "같은 문장의 'than memory for the content' 가 비교 대상을 명시하므로 different ~ than 이 한 짝이다. 바로 다음 문장의 it's quite possible to retain content without remembering the context 가 두 과정이 갈린다는 것을 다시 말한다."
+        },
+        {
+          "n": 2,
+          "trap": "예시 대응 오판",
+          "verdict": "distractor",
+          "why_tempting": "For example 로 열리는 문장이 길어 어느 부분이 무엇의 예인지 놓치면 where 자리에 what 이 와야 할 것처럼 보인다.",
+          "how_to_reject": "3번 문장이 context information 을 'Knowing where and when you learned something' 으로 정의했다. 같은 예시 문장 끝의 you've lost the context 가 잃은 것이 where 임을 확인한다."
+        },
+        {
+          "n": 3,
+          "trap": "비교 대상 뒤집기",
+          "verdict": "distractor",
+          "why_tempting": "두 항의 우열을 일상 감각으로 뒤집으면 언제 어디서 배웠는지가 더 오래 남는다는 그림이 그려진다.",
+          "how_to_reject": "4번 문장이 이미 retain content without remembering the context 로 방향을 정했고, 10번 문장이 remember the content of the argument but forget the source 로 같은 방향을 세 번째로 말한다. 'Context information is frequently (c) easier to forget than content' 는 그 방향의 요약이다."
+        },
+        {
+          "n": 4,
+          "trap": "극성 반전 오판",
+          "verdict": "distractor",
+          "lure_quote": "unconvinced by a persuasive argument",
+          "why_tempting": "persuasive argument 라는 말이 바로 옆에 붙어 있어 설득된다(convinced)가 와야 할 것처럼 보인다.",
+          "how_to_reject": "바로 뒤 문장이 'But in time, readers’ attitudes, on average, change in the direction of the persuasive argument' 로 시작한다. But 이 성립하려면 앞 문장은 처음에는 설득되지 않았다여야 하므로 (d) unconvinced 가 맞다."
+        }
+      ]
+    },
+    {
+      "id": "M2409#43",
+      "type_id": "X-ORDER",
+      "gold": false,
+      "bind": {
+        "analysis_id": "50f52615-64f8-4fb8-b2b5-d1d91c7a6967",
+        "version": 5,
+        "passage_sha": "1191d66dd309"
+      },
+      "takeaway": {
+        "core": "이야기 단락은 사건이 일어난 차례로 선다.",
+        "method": "인물 · 때 · 장소 표지로 앞뒤를 잇는다."
+      },
+      "stem": "주어진 글 (A)에 이어질 내용을 순서에 맞게 배열한 것으로 가장 적절한 것은?",
+      "sentences": [
+        {
+          "k": 0,
+          "text": "(A) In July, people in the city often escaped to relax in the mountains."
+        },
+        {
+          "k": 1,
+          "text": "Sean didn’t yet know it, but he was about to have the experience of a lifetime."
+        },
+        {
+          "k": 2,
+          "text": "“When I look around, all I see is the work I haven’t finished and the bills I haven’t paid,” he complained over the phone to his friend and doctor, Alex."
+        },
+        {
+          "k": 3,
+          "text": "Concerned about Sean, he said, “(a) You’ve been stressed for weeks."
+        },
+        {
+          "k": 4,
+          "text": "Come see me for medical treatment if things don’t improve.”"
+        },
+        {
+          "k": 5,
+          "text": "(B) Having hiked for several hours, Sean was thrilled to reach the top of Vincent Mountain."
+        },
+        {
+          "k": 6,
+          "text": "As Toby started to bark, Sean turned around and found him running toward a large pond."
+        },
+        {
+          "k": 7,
+          "text": "“What a nice, quiet place,” Sean whispered to himself."
+        },
+        {
+          "k": 8,
+          "text": "Among the trees, he could ease the stress of recent weeks."
+        },
+        {
+          "k": 9,
+          "text": "As night approached, however, the wind blew fiercely."
+        },
+        {
+          "k": 10,
+          "text": "Sean became nervous."
+        },
+        {
+          "k": 11,
+          "text": "Unable to sleep, (b) he called to his companion, “Come here, Boy!”"
+        },
+        {
+          "k": 12,
+          "text": "He held the dog close in an effort to ignore the fear rushing in."
+        },
+        {
+          "k": 13,
+          "text": "(C) After what felt like the longest night of Sean’s life, the sky finally turned a beautiful shade of pink, and the warm sun shone around him."
+        },
+        {
+          "k": 14,
+          "text": "He packed up his equipment, enjoying his last moments in the mountain air."
+        },
+        {
+          "k": 15,
+          "text": "Finding Toby energetically running next to the campsite, Sean said, “(c) You must be as excited as I am after surviving a night like that!”"
+        },
+        {
+          "k": 16,
+          "text": "Sean went down the mountain with a renewed sense of joy, and he exclaimed, “My treatment worked like a charm!”"
+        },
+        {
+          "k": 17,
+          "text": "(D) Upon hearing this offer, Sean replied, “Thanks, but (d) I know just the treatment I need.”"
+        },
+        {
+          "k": 18,
+          "text": "He told his friend about the Vincent Mountain hike he had read about."
+        },
+        {
+          "k": 19,
+          "text": "Alex anxiously warned, “Even in the summer, hiking can be dangerous."
+        },
+        {
+          "k": 20,
+          "text": "Don’t forget your safety checklist.”"
+        },
+        {
+          "k": 21,
+          "text": "Following his friend’s words, (e) he added protective gear to his camping equipment."
+        },
+        {
+          "k": 22,
+          "text": "Sean put on his hiking clothes and tied up his boots."
+        },
+        {
+          "k": 23,
+          "text": "He almost forgot his new hiking sticks as he walked out the door with his dog, Toby."
+        }
+      ],
+      "choices": [
+        "(B) － (D) － (C)",
+        "(C) － (B) － (D)",
+        "(C) － (D) － (B)",
+        "(D) － (B) － (C)",
+        "(D) － (C) － (B)"
+      ],
+      "answer": 4,
+      "locus": {
+        "sentence_index": [
+          5,
+          18
+        ],
+        "quote": "(D) Upon hearing this offer, Sean replied, “Thanks, but (d) I know just the treatment I need.”",
+        "reasoning": "18번 문장의 this offer 는 지시사 this 가 붙어 있어 바로 앞에 제안이 이미 나와 있어야 한다. 그 제안은 5번 문장 Come see me for medical treatment if things don’t improve 하나뿐이므로 (D)가 (A) 바로 뒤다. 나머지 둘은 24번 문장 his dog, Toby → 7번 문장 Toby, 그리고 12번 문장 Unable to sleep 의 밤 → 14번 문장 the sky finally turned a beautiful shade of pink 의 아침으로 이어진다."
+      },
+      "design_intent": "세 이음매에 서로 다른 종류의 단서를 하나씩 두었다. (A)→(D)는 지시사 this 가 요구하는 앞선 제안(5번 문장), (D)→(B)는 24번 문장에서 his dog, Toby 로 소개된 이름을 7번 문장이 이름만으로 쓰는 관계, (B)→(C)는 10~13번 문장의 잠 못 드는 밤에서 14번 문장의 분홍빛 새벽으로 넘어가는 시간 사슬이다. 17번 문장의 treatment 가 18번 문장과 겹쳐 (C)-(D)를 붙이고 싶게 만든다.",
+      "choice_analysis": [
+        {
+          "n": 1,
+          "trap": "첫 등장 위반",
+          "verdict": "distractor",
+          "why_tempting": "(B) 6번 문장이 산 정상 도착으로 시작해, 3번 문장의 스트레스 호소 뒤에 「도시를 떠나 산으로」가 곧장 이어지는 것처럼 보인다.",
+          "how_to_reject": "7번 문장 As Toby started to bark 는 개를 이름만으로 부르는데, Toby 가 누구인지 소개하는 곳은 24번 문장 with his dog, Toby 다. 게다가 18번 문장의 this offer 가 받을 제안(5번 문장)이 (A) 끝에 있으므로 (D)가 (A) 바로 뒤여야 한다."
+        },
+        {
+          "n": 2,
+          "trap": "시간·인과 순서 역전",
+          "verdict": "distractor",
+          "why_tempting": "(C)가 14번 문장에서 아침을 맞는 장면으로 시작해 하루의 시작처럼 보이고, 17번 문장의 하산이 이야기를 정리해 앞쪽에 두어도 될 것 같다.",
+          "how_to_reject": "14번 문장 After what felt like the longest night of Sean’s life 는 힘든 밤을 이미 보냈다는 뜻이고, 그 밤은 10~13번 문장(B)의 바람과 두려움이다. 또 15번 문장의 packed up his equipment 는 산에서 밤을 보낸 뒤라야 가능하므로 (C)는 (B) 뒤다."
+        },
+        {
+          "n": 3,
+          "trap": "어휘 반복 유인",
+          "verdict": "distractor",
+          "why_tempting": "17번 문장 My treatment worked like a charm! 과 18번 문장 I know just the treatment I need 가 treatment 로 맞닿아 (C) 다음에 (D)가 오는 것처럼 보인다.",
+          "how_to_reject": "두 treatment 는 순서가 거꾸로다 — 18번 문장이 아직 받지 않은 치료를 예고하고, 17번 문장은 그 치료가 끝난 뒤의 평가다. 17번 문장의 went down the mountain 은 산행을 마친 상태라 산행 전 통화(18번 문장)보다 앞에 올 수 없다."
+        },
+        {
+          "n": 4,
+          "verdict": "correct",
+          "why_correct": "세 이음매가 서로 다른 단서로 닫힌다. ① 5번 문장 Come see me for medical treatment if things don’t improve 라는 제안을 18번 문장 Upon hearing this offer 가 지시사 this 로 받는다. ② 24번 문장 with his dog, Toby 가 개의 이름을 처음 소개하고, 7번 문장 As Toby started to bark 가 이름만으로 그 개를 부른다. ③ 12번 문장 Unable to sleep 과 13번 문장의 두려움 속 밤이 지나고, 14번 문장 the sky finally turned a beautiful shade of pink 가 새벽을 연다. 그래서 (D)-(B)-(C).",
+          "confirmed_at": {
+            "note": "14번 문장 the longest night 의 the 는 최상급에 붙는 관사라 지시 단서가 아니다. ③ 이음매는 밤→아침의 시간 사슬이 결정한다.",
+            "sentence_index": [
+              5,
+              18,
+              24,
+              7,
+              12,
+              14
+            ]
+          }
+        },
+        {
+          "n": 5,
+          "trap": "시간·인과 순서 역전",
+          "verdict": "distractor",
+          "why_tempting": "(D)가 첫 자리라는 것은 this offer 로 잡히고, (D) 끝의 출발 준비 다음에 (C)의 짐 싸기(15번 문장)를 붙이면 준비 장면끼리 이어지는 듯 보인다.",
+          "how_to_reject": "15번 문장 He packed up his equipment 는 산에서 밤을 보낸 뒤 철수하는 짐 싸기이고, 14번 문장이 그 밤이 지났음을 전제한다. 밤 장면(10~13번 문장)이 있는 (B)를 (C) 뒤로 보내면 새벽이 밤보다 먼저 온다."
+        }
+      ]
+    },
+    {
+      "id": "M2409#44",
+      "type_id": "X-REFER",
+      "gold": false,
+      "bind": {
+        "analysis_id": "fd476b5f-d30c-458b-9ba7-f5eba99918b7",
+        "version": 4,
+        "passage_sha": "1191d66dd309"
+      },
+      "takeaway": {
+        "core": "대명사는 그 행동을 한 사람을 가리킨다.",
+        "method": "가까운 이름보다 행동의 주인을 따른다."
+      },
+      "stem": "밑줄 친 (a)～(e) 중에서 가리키는 대상이 나머지 넷과 다른 것은?",
+      "sentences": [
+        {
+          "k": 0,
+          "text": "(A) In July, people in the city often escaped to relax in the mountains."
+        },
+        {
+          "k": 1,
+          "text": "Sean didn’t yet know it, but he was about to have the experience of a lifetime."
+        },
+        {
+          "k": 2,
+          "text": "“When I look around, all I see is the work I haven’t finished and the bills I haven’t paid,” he complained over the phone to his friend and doctor, Alex."
+        },
+        {
+          "k": 3,
+          "text": "Concerned about Sean, he said, “(a) You’ve been stressed for weeks."
+        },
+        {
+          "k": 4,
+          "text": "Come see me for medical treatment if things don’t improve.”"
+        },
+        {
+          "k": 5,
+          "text": "(B) Having hiked for several hours, Sean was thrilled to reach the top of Vincent Mountain."
+        },
+        {
+          "k": 6,
+          "text": "As Toby started to bark, Sean turned around and found him running toward a large pond."
+        },
+        {
+          "k": 7,
+          "text": "“What a nice, quiet place,” Sean whispered to himself."
+        },
+        {
+          "k": 8,
+          "text": "Among the trees, he could ease the stress of recent weeks."
+        },
+        {
+          "k": 9,
+          "text": "As night approached, however, the wind blew fiercely."
+        },
+        {
+          "k": 10,
+          "text": "Sean became nervous."
+        },
+        {
+          "k": 11,
+          "text": "Unable to sleep, (b) he called to his companion, “Come here, Boy!”"
+        },
+        {
+          "k": 12,
+          "text": "He held the dog close in an effort to ignore the fear rushing in."
+        },
+        {
+          "k": 13,
+          "text": "(C) After what felt like the longest night of Sean’s life, the sky finally turned a beautiful shade of pink, and the warm sun shone around him."
+        },
+        {
+          "k": 14,
+          "text": "He packed up his equipment, enjoying his last moments in the mountain air."
+        },
+        {
+          "k": 15,
+          "text": "Finding Toby energetically running next to the campsite, Sean said, “(c) You must be as excited as I am after surviving a night like that!”"
+        },
+        {
+          "k": 16,
+          "text": "Sean went down the mountain with a renewed sense of joy, and he exclaimed, “My treatment worked like a charm!”"
+        },
+        {
+          "k": 17,
+          "text": "(D) Upon hearing this offer, Sean replied, “Thanks, but (d) I know just the treatment I need.”"
+        },
+        {
+          "k": 18,
+          "text": "He told his friend about the Vincent Mountain hike he had read about."
+        },
+        {
+          "k": 19,
+          "text": "Alex anxiously warned, “Even in the summer, hiking can be dangerous."
+        },
+        {
+          "k": 20,
+          "text": "Don’t forget your safety checklist.”"
+        },
+        {
+          "k": 21,
+          "text": "Following his friend’s words, (e) he added protective gear to his camping equipment."
+        },
+        {
+          "k": 22,
+          "text": "Sean put on his hiking clothes and tied up his boots."
+        },
+        {
+          "k": 23,
+          "text": "He almost forgot his new hiking sticks as he walked out the door with his dog, Toby."
+        }
+      ],
+      "choices": [
+        "(a)",
+        "(b)",
+        "(c)",
+        "(d)",
+        "(e)"
+      ],
+      "answer": 3,
+      "locus": {
+        "sentence_index": [
+          16
+        ],
+        "quote": "Finding Toby energetically running next to the campsite, Sean said, “(c) You must be as excited as I am",
+        "reasoning": "[16]의 분사구에서 Sean이 발견한 대상이 Toby이고, 주절 Sean said 가 화자를 Sean으로 정한다. 그 말 속 as excited as I am 의 I가 Sean이므로 (c) You는 그와 비교되는 상대 Toby다."
+      },
+      "design_intent": "(A)·(D)는 Sean과 Alex의 대화, (B)·(C)는 Sean과 개 Toby의 산행이다. (a)는 Alex가 Sean에게 하는 말 속 You라 화자가 Alex, 청자가 Sean이고, (c)는 Sean이 Toby에게 하는 말 속 You라 청자가 개다. 같은 You라도 말하는 사람이 바뀌면 청자가 바뀐다는 점을 (a)와 (c)에 나란히 걸었다.",
+      "choice_analysis": [
+        {
+          "n": 1,
+          "trap": "직접인용 화자·청자 혼동",
+          "verdict": "distractor",
+          "why_tempting": "(a)가 든 [4]의 문장 첫머리가 Concerned about Sean 이라 Sean 이름이 먼저 보이고, he said 의 he를 Sean으로 읽으면 You가 Alex처럼 보인다.",
+          "how_to_reject": "[3]에서 Sean이 전화로 Alex에게 불평했고, [4]의 he는 Sean을 걱정하는 쪽인 Alex다. 화자 Alex가 Come see me for medical treatment([5])라고 하므로 청자 (a) You는 Sean이다."
+        },
+        {
+          "n": 2,
+          "trap": "호격 대상 혼동",
+          "verdict": "distractor",
+          "why_tempting": "(b) he 바로 뒤에 his companion 과 “Come here, Boy!”가 이어져, 부르는 말 속 Boy(개)와 밑줄 he를 섞기 쉽다.",
+          "how_to_reject": "[11] Sean became nervous 와 [12] Unable to sleep 이 같은 인물의 상태이고, [12]에서 he가 companion을 부르는 쪽이며 [13]에서 He held the dog close 로 개를 안는 쪽이 Sean이다."
+        },
+        {
+          "n": 3,
+          "verdict": "correct",
+          "why_correct": "[16]에서 화자는 Sean said 의 Sean이고 말 속 비교 as I am 의 I도 Sean이므로, 비교되는 You는 Sean이 Finding Toby 로 발견한 개 Toby다. 나머지 넷은 모두 Sean이다.",
+          "confirmed_at": {
+            "note": "[7]의 Toby started to bark 와 [24]의 his dog, Toby 가 Toby를 개로 정해 둔다.",
+            "sentence_index": [
+              16
+            ]
+          }
+        },
+        {
+          "n": 4,
+          "trap": "직접인용 화자·청자 혼동",
+          "verdict": "distractor",
+          "why_tempting": "(d) I 가 든 말이 Upon hearing this offer 로 시작해, treatment를 제안한 의사 Alex의 말로 잘못 이어 읽기 쉽다.",
+          "how_to_reject": "[18]의 주절 Sean replied 가 화자를 Sean으로 정하고, Thanks, but 은 Alex의 제안([5])을 사양하는 말이다. [19]에서 산행 이야기를 꺼내는 he도 Sean이다."
+        },
+        {
+          "n": 5,
+          "trap": "단락 전환 뒤 대상 착각",
+          "verdict": "distractor",
+          "why_tempting": "(e) he 바로 앞 [20]~[21]이 Alex의 경고라, 직전 화자 Alex를 he로 이어 받기 쉽다.",
+          "how_to_reject": "[22] Following his friend’s words 에서 친구의 말을 따르는 쪽은 경고를 들은 Sean이고, [23]~[24]에서 장비를 챙겨 개와 문을 나서는 사람도 Sean이다."
+        }
+      ]
+    },
+    {
+      "id": "M2409#45",
+      "type_id": "X-FACT",
+      "gold": false,
+      "bind": {
+        "analysis_id": "f1ec8491-60da-4a8f-9533-b298ed7dc762",
+        "version": 4,
+        "passage_sha": "1191d66dd309"
+      },
+      "takeaway": {
+        "core": "선지는 지문 진술의 한 성분을 바꾼다.",
+        "method": "주체 · 대상 · 행동 · 때를 하나씩 맞댄다."
+      },
+      "stem": "윗글에 관한 내용으로 적절하지 않은 것은?",
+      "sentences": [
+        {
+          "k": 0,
+          "text": "(A) In July, people in the city often escaped to relax in the mountains."
+        },
+        {
+          "k": 1,
+          "text": "Sean didn’t yet know it, but he was about to have the experience of a lifetime."
+        },
+        {
+          "k": 2,
+          "text": "“When I look around, all I see is the work I haven’t finished and the bills I haven’t paid,” he complained over the phone to his friend and doctor, Alex."
+        },
+        {
+          "k": 3,
+          "text": "Concerned about Sean, he said, “(a) You’ve been stressed for weeks."
+        },
+        {
+          "k": 4,
+          "text": "Come see me for medical treatment if things don’t improve.”"
+        },
+        {
+          "k": 5,
+          "text": "(B) Having hiked for several hours, Sean was thrilled to reach the top of Vincent Mountain."
+        },
+        {
+          "k": 6,
+          "text": "As Toby started to bark, Sean turned around and found him running toward a large pond."
+        },
+        {
+          "k": 7,
+          "text": "“What a nice, quiet place,” Sean whispered to himself."
+        },
+        {
+          "k": 8,
+          "text": "Among the trees, he could ease the stress of recent weeks."
+        },
+        {
+          "k": 9,
+          "text": "As night approached, however, the wind blew fiercely."
+        },
+        {
+          "k": 10,
+          "text": "Sean became nervous."
+        },
+        {
+          "k": 11,
+          "text": "Unable to sleep, (b) he called to his companion, “Come here, Boy!”"
+        },
+        {
+          "k": 12,
+          "text": "He held the dog close in an effort to ignore the fear rushing in."
+        },
+        {
+          "k": 13,
+          "text": "(C) After what felt like the longest night of Sean’s life, the sky finally turned a beautiful shade of pink, and the warm sun shone around him."
+        },
+        {
+          "k": 14,
+          "text": "He packed up his equipment, enjoying his last moments in the mountain air."
+        },
+        {
+          "k": 15,
+          "text": "Finding Toby energetically running next to the campsite, Sean said, “(c) You must be as excited as I am after surviving a night like that!”"
+        },
+        {
+          "k": 16,
+          "text": "Sean went down the mountain with a renewed sense of joy, and he exclaimed, “My treatment worked like a charm!”"
+        },
+        {
+          "k": 17,
+          "text": "(D) Upon hearing this offer, Sean replied, “Thanks, but (d) I know just the treatment I need.”"
+        },
+        {
+          "k": 18,
+          "text": "He told his friend about the Vincent Mountain hike he had read about."
+        },
+        {
+          "k": 19,
+          "text": "Alex anxiously warned, “Even in the summer, hiking can be dangerous."
+        },
+        {
+          "k": 20,
+          "text": "Don’t forget your safety checklist.”"
+        },
+        {
+          "k": 21,
+          "text": "Following his friend’s words, (e) he added protective gear to his camping equipment."
+        },
+        {
+          "k": 22,
+          "text": "Sean put on his hiking clothes and tied up his boots."
+        },
+        {
+          "k": 23,
+          "text": "He almost forgot his new hiking sticks as he walked out the door with his dog, Toby."
+        }
+      ],
+      "choices": [
+        "Sean은 친구 Alex에게 어려움을 토로했다.",
+        "Toby가 큰 연못으로 달려갔다.",
+        "밤이 되자 바람이 잦아들었다.",
+        "Sean은 산을 내려오며 기쁨을 느꼈다.",
+        "Sean은 Vincent Mountain 하이킹에 대해 읽은 적이 있다."
+      ],
+      "answer": 3,
+      "locus": {
+        "sentence_index": [
+          10
+        ],
+        "quote": "As night approached, however, the wind blew fiercely.",
+        "reasoning": "[10]의 As night approached 가 선지의 「밤이 되자」와 같은 시점이고, 그때 바람은 fiercely(거세게) 불었다. 이어지는 [11] Sean became nervous 와 [13] the fear rushing in 이 바람이 약해진 것이 아니라 강해졌음을 뒷받침한다."
+      },
+      "design_intent": "선지 ③은 [10]의 'the wind blew fiercely'(바람이 거세게 불었다)를 「바람이 잦아들었다」로 뒤집었다. 바로 앞 [8]~[9]에서 조용한 장소에서 스트레스를 푼다는 평온한 분위기가 이어지므로, however 의 전환을 놓치면 밤에도 고요했다고 읽히도록 짜였다. [11]~[13]의 긴장·잠 못 듦이 거센 바람을 다시 확인한다.",
+      "choice_analysis": [
+        {
+          "n": 1,
+          "trap": "",
+          "verdict": "distractor",
+          "why_tempting": "",
+          "how_to_reject": "(A) 단락 [3] 'he complained over the phone to his friend and doctor, Alex' 와 대응한다. complained → 어려움을 토로했다, his friend ... Alex → 친구 Alex에게로 참 진술이다."
+        },
+        {
+          "n": 2,
+          "trap": "",
+          "verdict": "distractor",
+          "why_tempting": "",
+          "how_to_reject": "(B) 단락 [7] 'Sean turned around and found him running toward a large pond' 에서 him 은 같은 문장 앞의 Toby다. running toward a large pond → 큰 연못으로 달려갔다로 참 진술이다."
+        },
+        {
+          "n": 3,
+          "verdict": "correct",
+          "why_correct": "근거 [10]의 'As night approached' 는 선지의 「밤이 되자」와 대응하지만, 술어 'the wind blew fiercely'(바람이 거세게 불었다)가 선지에서 「바람이 잦아들었다」로 반대가 되었다. 바뀐 성분은 바람의 세기 하나다.",
+          "confirmed_at": {
+            "note": "[11] 은 거센 바람에 대한 Sean의 반응으로 확정을 보강한다.",
+            "sentence_index": [
+              10,
+              11
+            ]
+          }
+        },
+        {
+          "n": 4,
+          "trap": "",
+          "verdict": "distractor",
+          "why_tempting": "",
+          "how_to_reject": "(C) 단락 [17] 'Sean went down the mountain with a renewed sense of joy' 와 대응한다. went down the mountain → 산을 내려오며, a renewed sense of joy → 기쁨을 느꼈다로 참 진술이다."
+        },
+        {
+          "n": 5,
+          "trap": "",
+          "verdict": "distractor",
+          "why_tempting": "",
+          "how_to_reject": "(D) 단락 [19] 'He told his friend about the Vincent Mountain hike he had read about.' 과 대응한다. he had read about 의 주어는 He(Sean)이므로 Vincent Mountain 하이킹에 대해 읽은 적이 있다는 참 진술이다."
+        }
+      ]
+    }
+  ]
+}
