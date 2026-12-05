@@ -1,0 +1,214 @@
+{
+  "name": "../bundle-drain/fast/M1809",
+  "items": [
+    {
+      "id": "M1809#25",
+      "type_id": "R-FACT",
+      "gold": true,
+      "bind": {
+        "analysis_id": "9a979c6e-2b80-4f85-a98b-d9982a7ba4f2",
+        "version": 5,
+        "passage_sha": "5801e22daa06"
+      },
+      "takeaway": {
+        "core": "선지는 지문 진술의 한 성분을 바꾼다.",
+        "method": "주체 · 대상 · 행동 · 때를 하나씩 맞댄다."
+      },
+      "stem": "brown tree snake에 관한 다음 글의 내용과 일치하지 않는 것은?",
+      "sentences": [
+        {
+          "k": 0,
+          "text": "The brown tree snake has a large head with sticking-out eyes."
+        },
+        {
+          "k": 1,
+          "text": "The head is distinct from the narrow neck."
+        },
+        {
+          "k": 2,
+          "text": "Its body usually has a light brown background with a series of darker markings or bands on it."
+        },
+        {
+          "k": 3,
+          "text": "The snake is about 38 centimeters when it comes out of its egg, and usually reaches 1 to 2 meters long."
+        },
+        {
+          "k": 4,
+          "text": "This snake is infamous for causing the extinction of the majority of native bird species in Guam."
+        },
+        {
+          "k": 5,
+          "text": "Shortly after World War Ⅱ, the brown tree snake was accidentally brought into Guam from its native range in the South Pacific, probably as an unwanted passenger on a ship or plane."
+        },
+        {
+          "k": 6,
+          "text": "It is not hunted or eaten by any other animals in Guam and is therefore at the top of its food chain, which has led the snake to increase dramatically in number."
+        }
+      ],
+      "choices": [
+        "큰 머리와 돌출된 눈을 가지고 있다.",
+        "일반적으로 몸 바탕색은 연한 갈색이다.",
+        "알에서 나올 때 약 38센티미터이다.",
+        "제2차 세계 대전 이전에 Guam으로 우연히 유입되었다.",
+        "Guam에서 먹이 사슬의 최상위에 있다."
+      ],
+      "answer": 4,
+      "locus": {
+        "sentence_index": [
+          6
+        ],
+        "quote": "Shortly after World War Ⅱ, the brown tree snake was accidentally brought into Guam from its native range in the South Pacific, probably as an unwanted passenger on a ship or plane.",
+        "reasoning": "[6]은 이 뱀이 제2차 세계 대전 직후(Shortly after World War Ⅱ)에 우연히 Guam 에 들어왔다고 쓴다. 선지는 대전 이전이라 하므로 시점이 반대다."
+      },
+      "design_intent": "[6]의 유입 방식(accidentally)과 장소(Guam)는 선지에 그대로 두고 시간 전치사 after 를 「이전에」로 바꿨다. 사건이 맞으면 시점도 맞다고 넘기는지 전치사 한 자리로 가르는 설계다.",
+      "choice_analysis": [
+        {
+          "n": 1,
+          "verdict": "distractor",
+          "confirmed_at": {
+            "sentence_index": [
+              1
+            ]
+          },
+          "how_to_reject": "[1] 'a large head with sticking-out eyes' 가 '큰 머리와 돌출된 눈을 가지고 있다' 와 대응한다. 맞는 진술이라 답이 아니다."
+        },
+        {
+          "n": 2,
+          "verdict": "distractor",
+          "confirmed_at": {
+            "sentence_index": [
+              3
+            ]
+          },
+          "how_to_reject": "[3] 'Its body usually has a light brown background' 가 '일반적으로 몸 바탕색은 연한 갈색이다' 와 usually 까지 대응한다. 일치하므로 답이 아니다."
+        },
+        {
+          "n": 3,
+          "verdict": "distractor",
+          "confirmed_at": {
+            "sentence_index": [
+              4
+            ]
+          },
+          "how_to_reject": "[4] 'The snake is about 38 centimeters when it comes out of its egg' 가 '알에서 나올 때 약 38센티미터이다' 와 수치·시점까지 대응한다. 1~2미터는 다 자란 뒤의 길이라 충돌하지 않는다. 맞아서 답이 아니다."
+        },
+        {
+          "n": 4,
+          "verdict": "correct",
+          "why_correct": "[6]의 'accidentally brought into Guam' 은 선지의 'Guam으로 우연히 유입되었다' 와 맞지만, 'Shortly after World War Ⅱ' 는 선지의 '제2차 세계 대전 이전에' 와 반대다. 바뀐 성분은 시간 전치사 after 하나다.",
+          "confirmed_at": {
+            "note": "[6] 한 문장에서 바뀐 성분이 확정된다",
+            "sentence_index": [
+              6
+            ]
+          }
+        },
+        {
+          "n": 5,
+          "verdict": "distractor",
+          "confirmed_at": {
+            "sentence_index": [
+              7
+            ]
+          },
+          "how_to_reject": "[7] 'is therefore at the top of its food chain' 이 'Guam에서 먹이 사슬의 최상위에 있다' 와 대응하고, 같은 문장의 in Guam 이 장소를 맞춘다. 맞는 진술이라 답이 아니다."
+        }
+      ]
+    },
+    {
+      "id": "M1809#26",
+      "type_id": "R-NOTICE",
+      "gold": true,
+      "bind": {
+        "analysis_id": "c6e160eb-0388-4c3d-8f6d-225637786313",
+        "version": 5,
+        "passage_sha": "874700a87e20"
+      },
+      "takeaway": {
+        "core": "안내문은 대상 · 조건 · 숫자로 이뤄진다.",
+        "method": "선지 항목을 안내문 항목에 하나씩 맞댄다."
+      },
+      "stem": "Barrow High School Charity Collection Week에 관한 다음 안내문의 내용과 일치하지 않는 것은?",
+      "sentences": [
+        {
+          "k": 0,
+          "text": "Next week, we will be holding our school charity collection to help local students."
+        },
+        {
+          "k": 1,
+          "text": "We welcome donations of your gently-used items."
+        },
+        {
+          "k": 2,
+          "text": "What to donate: Clothes, bags, books, and small electronics * No cash donations will be accepted."
+        },
+        {
+          "k": 3,
+          "text": "How to donate: Put all items into a box and write your name on it."
+        },
+        {
+          "k": 4,
+          "text": "Leave your box at the collection point in our school gym."
+        },
+        {
+          "k": 5,
+          "text": "When to donate: From September 18 to September 22 (during normal school hours) Please try to remember to show your goodwill and support!"
+        },
+        {
+          "k": 6,
+          "text": "For more information, contact the school office at 0093-1234-5678."
+        }
+      ],
+      "choices": [
+        "지역 학생들을 돕기 위한 것이다.",
+        "의류, 가방, 책, 소형 전자 기기를 기부받는다.",
+        "현금을 기부받는다.",
+        "기부할 모든 물품은 상자에 넣어야 한다.",
+        "9월 18일부터 기부를 받는다."
+      ],
+      "answer": 3,
+      "locus": {
+        "sentence_index": [
+          3
+        ],
+        "quote": "What to donate: Clothes, bags, books, and small electronics",
+        "reasoning": "기부 품목을 넷으로 열거하고 현금(money/cash)은 없다. 2번 문장도 gently-used items 즉 쓰던 물건을 받는다고 해 현금 기부는 안내문에 근거가 없다."
+      },
+      "design_intent": "What to donate 줄은 Clothes, bags, books, and small electronics 넷만 든다. 선지 ③은 「기부받는다」는 행위는 그대로 두고 대상을 목록 밖의 현금으로 바꿨다 — 자선 모금이면 현금도 받으리라는 상식을 미끼로 쓴다.",
+      "choice_analysis": [
+        {
+          "n": 1,
+          "verdict": "distractor",
+          "how_to_reject": "1번 문장 to help local students 가 「지역 학생들을 돕기 위한」과 대응한다. 맞는 진술이다."
+        },
+        {
+          "n": 2,
+          "verdict": "distractor",
+          "how_to_reject": "3번 문장 What to donate 의 Clothes, bags, books, and small electronics 가 네 품목을 선지와 같은 순서로 준다."
+        },
+        {
+          "n": 3,
+          "verdict": "correct",
+          "why_correct": "근거의 품목 목록 'Clothes, bags, books, and small electronics' 에 선지 「현금을 기부받는다」의 「현금」이 없고, 2번 문장 'gently-used items' 가 받는 대상을 물건으로 한정한다. 바뀐 성분은 기부 대상 하나다.",
+          "confirmed_at": {
+            "note": "3번 문장이 목록, 2번 문장이 물건 한정. 둘을 같이 봐야 현금이 빠진 것이 확정된다.",
+            "sentence_index": [
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "n": 4,
+          "verdict": "distractor",
+          "how_to_reject": "3번 문장 How to donate: Put all items into a box 가 「모든 물품은 상자에 넣어야 한다」와 all=모든까지 대응한다."
+        },
+        {
+          "n": 5,
+          "verdict": "distractor",
+          "how_to_reject": "5번 문장 When to donate: From September 18 가 「9월 18일부터」와 일치한다."
+        }
+      ]
+    }
+  ]
+}
