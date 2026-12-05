@@ -432,6 +432,17 @@ const tokHit = (w: string, hay: string[]) => hay.some((h) => w === h || (Math.mi
 const hasContent = (text: string, hay: string[]) => contentTokens(text).some((w) => tokHit(w, hay))
 const tbKey = (t: TurnBack) => `${repeatKey(t.q)}→${repeatKey(t.a)}`
 let TB_HAY = new Map<ItemEntry, string[]>()
+/** 금표본 id(P1 · df8036eab) — 2026 회차는 전부 금표본 */
+const GOLD_IDS = new Set(['2015#34', '2017#42', '2018#42', 'M1809#30', 'M2609#29', 'M2609#36', 'M2609#30'])
+/** 21:55 ② — open 둘째 문장이 「여러분」으로 시작하는 문항 id(회차) */
+const YEOREOBUN2 = new Set<string>()
+const fillYeoreobun2 = (items: Record<string, ItemEntry>) => {
+  for (const [id, it] of Object.entries(items)) {
+    if (!it.lecture) continue
+    const ss = sentencesOf(it.lecture.open).filter((x) => /[가-힣]/.test(x))
+    if (ss[1] && /^여러분/.test(ss[1].replace(/^[s/]+/, ''))) YEOREOBUN2.add(id)
+  }
+}
 const turnBacks = (f: Frag, it?: ItemEntry) => {
   const hay = it ? TB_HAY.get(it) : undefined
   return turnBackPairs(f).filter((t) => !hay || hasContent(`${t.q} ${t.a}`, hay)).length
@@ -570,6 +581,7 @@ const voiceWarn: Record<string, string[]> = {}
 const voiceMetricsOut: Record<string, VoiceMetrics> = {}
 const tagReport: Record<string, string[]> = {}
 TB_HAY = new Map(Object.entries(file.items).map(([id, it]) => [it, itemContentSet(it, sources.get(id))]))
+fillYeoreobun2(file.items)
 const tbPairCount = new Map<string, number>()
 const frameCount = new Map<string, number>()
 for (const it of Object.values(file.items)) {
@@ -752,6 +764,16 @@ for (const [id, it] of Object.entries(file.items)) {
     // case_line · lureHow 도 서수 금지
     for (const s of [it.case_line?.cue ?? '', ...Object.values(it.note.lureHow ?? {})]) for (const re of ORDINAL) if (re.test(s)) p.push('case_line · lureHow 가 서수로 위치를 말한다')
     if (!stringsOf(it.lecture.open).join(' ').includes('여러분')) p.push('여는 말에 「여러분」 없음(WRITER)')
+    // 21:55 즉시 ① 오답 조각 끝을 함정 이름 한 줄로 닫지 않는다 — 끝은 그 선지에서만 성립하는 한마디
+    // 금표본(P1 · df8036eab)은 손대지 않으므로 이 규칙에서 뺀다
+    if (!GOLD_IDS.has(id) && file.exam !== '2026') for (const [n, l] of Object.entries(it.lecture.lures))
+      for (const [kind, fr] of [['long', l.long], ['short', l.short]] as [string, Frag | undefined][]) {
+        if (!fr) continue
+        const last = sentencesOf(fr).filter((x) => /[가-힣]/.test(x)).at(-1) ?? ''
+        if (/함정(이에요|이죠|입니다|이다|이야|예요)?[.!…]*$/.test(last.trim()) || /^S+s*함정[.,]/.test(last.trim())) p.push(`lure ${n} ${kind} 끝이 함정 이름 한 줄(「${last.slice(0, 20)}」) — 21:55 ①`)
+      }
+    // 21:55 즉시 ② 「여러분,」을 회차 안에서 늘 둘째 문장 머리에 두지 않는다 — 회차 3문항까지
+    if (YEOREOBUN2.has(id) && YEOREOBUN2.size > 3) p.push(`open 둘째 문장 「여러분」 머리 틀 — 회차 ${YEOREOBUN2.size}문항(3까지) · 21:55 ②`)
   }
   // 6g 묶음 잔재는 문항 객체의 모든 문자열에서 본다(3차 심사: pauses 의 prompt 「앞 문항에서…」가 빠져나갔다)
   const walk = (v: unknown, at: string): void => {
