@@ -1,5 +1,5 @@
 // apps/web/src/lib/learner/__tests__/placementBank.test.ts
-import { regularStems, describe, expect, it } from 'vitest'
+import { describe, expect, it } from 'vitest'
 
 import type { PlacementItem } from '../placement'
 import { regularStems,
