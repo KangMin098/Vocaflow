@@ -5,7 +5,8 @@
 // **길 강의 재생기** — 학습지도 새 화면에서만 쓴다(문항 해설의 LecturePlayerBar 와 따로 · 그쪽은 바뀌지 않는다).
 //   · 자막 중심: 자막은 기본 켜짐(끌 수 있음) · 재생 중인 큐의 문장 한 줄만. 소리는 기본 꺼짐, 띠의 「소리」로 켠다(기기 내장 음성).
 //   · 자동 재생 없음 — 글자 단추를 눌러야 시작한다. 한 번 끝까지 들은 강의는 기기에 기억하고 다시 권하지 않는다(서버 저장 없음).
-//   · 강조는 테두리만(data-lecture-on). 화면을 저절로 굴리지 않는다 — 띠는 화면 아래에 붙어 있다.
+//   · 강조는 테두리만(data-lecture-on). 띠는 화면 아래에 붙어 있고, 재생 중에는 본문 아래에 띠 높이만큼 여백을 둔다.
+//     강조 대상이 띠에 가려질 때만 대상이 띠 위로 오게 한 번 맞춘다(움직임 줄이기면 즉시 · 아니면 200ms). 큐마다 따라다니지 않는다.
 //   · 강의가 가리키는 대상이 화면에 없으면(검사 거부) 단추 자체를 그리지 않는다.
 //   · 끝: 마지막 큐가 가리키는 곳에 단추가 있다 — 그 단추로 초점을 옮긴다(굴리지 않음).
 
@@ -26,19 +27,67 @@ function markHeard(id: string) {
   try { localStorage.setItem(HEARD(id), 'heard') } catch { /* 못 쓰면 다음에 다시 권할 뿐 */ }
 }
 
-/** 큐를 자막 한 줄 단위(문장)로 */
+/** 이보다 짧은 문장 조각은 다음 문장과 한 줄로 묶는다(「하나.」 같은 한두 낱말이 따로 뜨지 않게 · 글자는 그대로) */
+export const MIN_LINE_CHARS = 12
+
+/** 큐를 자막 한 줄 단위(문장)로 — 12자 미만 조각은 다음 문장에 붙인다(마지막 조각이면 앞 줄에) */
 export function cueLines(cue: GuideCue): string[] {
-  return cue.segments.flatMap((g) => koSentences(g.text))
+  const parts = cue.segments.flatMap((g) => koSentences(g.text))
+  const out: string[] = []
+  let carry = ''
+  for (const p of parts) {
+    const cur = carry ? `${carry} ${p}` : p
+    if (cur.length < MIN_LINE_CHARS) { carry = cur; continue }
+    out.push(cur)
+    carry = ''
+  }
+  if (carry) {
+    if (out.length) out[out.length - 1] = `${out[out.length - 1]} ${carry}`
+    else out.push(carry)
+  }
+  return out
+}
+
+/** 강조한 대상의 아래 끝이 띠에 가려지면 대상이 띠 위로 오게 한 번만 굴린다(큐마다 따라다니지 않는다 — 가려질 때만) */
+function revealAboveBar(els: HTMLElement[], bar: HTMLElement | null) {
+  if (!bar || els.length === 0) return
+  const top = bar.getBoundingClientRect().top
+  const bottom = Math.max(...els.map((e) => e.getBoundingClientRect().bottom))
+  const over = bottom + 12 - top
+  if (over <= 0) return
+  const firstTop = Math.min(...els.map((e) => e.getBoundingClientRect().top))
+  // 대상 머리가 화면 위로 나가지 않을 만큼만
+  const dy = Math.min(over, Math.max(0, firstTop - 8))
+  if (dy <= 0) return
+  const reduce = typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  if (reduce || typeof requestAnimationFrame !== 'function') { window.scrollBy(0, dy); return }
+  const start = window.scrollY
+  const t0 = performance.now()
+  const step = (now: number) => {
+    const k = Math.min(1, (now - t0) / 200)
+    window.scrollTo(0, start + dy * (1 - (1 - k) * (1 - k)))
+    if (k < 1) requestAnimationFrame(step)
+  }
+  requestAnimationFrame(step)
 }
 
 const keyOf = (c: GuideCue) => `${c.target.kind}:${c.target.id}`
 function clearMarks() {
-  document.querySelectorAll('[data-lecture-on]').forEach((el) => el.removeAttribute('data-lecture-on'))
+  document.querySelectorAll<HTMLElement>('[data-lecture-on]').forEach((el) => {
+    el.removeAttribute('data-lecture-on')
+    el.style.removeProperty('outline')
+    el.style.removeProperty('outline-offset')
+  })
 }
 function mark(key: string): HTMLElement[] {
   clearMarks()
   const els = Array.from(document.querySelectorAll<HTMLElement>(`[data-lecture-target~="${CSS.escape(key)}"]`))
-  els.forEach((el) => el.setAttribute('data-lecture-on', 'true'))
+  // 강조 — 테두리만. CSS 모듈은 :global 만으로 된 선택자를 받지 않아(빌드 오류) 여기서 직접 붙인다.
+  els.forEach((el) => {
+    el.setAttribute('data-lecture-on', 'true')
+    el.style.setProperty('outline', '3px solid var(--p, #4A2BC2)', 'important')
+    el.style.setProperty('outline-offset', '4px')
+  })
   return els
 }
 
@@ -69,6 +118,7 @@ export function GuideLecturePlayer({ lecture: lectureIn, present: presentIn, onC
   const onCueRef = useRef(onCue)
   onCueRef.current = onCue
   const opener = useRef<HTMLButtonElement>(null)
+  const barRef = useRef<HTMLElement>(null)
 
   useEffect(() => { if (lecture) setHeard(guideHeard(lecture.id)) }, [lecture])
   // 재생 중 강의가 바뀌면(학습자가 값을 고름 — L1 의 등급) 처음부터
@@ -88,9 +138,20 @@ export function GuideLecturePlayer({ lecture: lectureIn, present: presentIn, onC
     if (status === 'idle' || !cue) return
     onCueRef.current?.(cue)
     // 화면이 펼친 요소가 그려진 뒤(다음 차례)에 표시한다
-    const t = window.setTimeout(() => { mark(keyOf(cue)) }, 30)
+    const t = window.setTimeout(() => { revealAboveBar(mark(keyOf(cue)), barRef.current) }, 30)
     return () => window.clearTimeout(t)
   }, [status === 'idle', cue]) // eslint-disable-line react-hooks/exhaustive-deps
+
+  // 재생 중에는 본문 아래에 띠 높이만큼 여백 — 맨 아래 대상도 띠 위로 올릴 수 있게
+  const open = status !== 'idle'
+  useEffect(() => {
+    if (!open) return
+    const body = document.body
+    const prev = body.style.paddingBottom
+    const h = (barRef.current?.offsetHeight ?? 120) + 24
+    body.style.paddingBottom = `${h}px`
+    return () => { body.style.paddingBottom = prev }
+  }, [open])
 
   // 한 줄씩 진행 — 소리가 켜져 있으면 읽기가 끝날 때, 아니면 읽는 시간만큼 기다린 뒤
   useEffect(() => {
@@ -164,7 +225,7 @@ export function GuideLecturePlayer({ lecture: lectureIn, present: presentIn, onC
         <span aria-hidden="true">▶</span>{lecture.title}<span className="sr-only"> · 강의 {sec}초</span>
       </button>
       {status !== 'idle' && (
-        <section className={s.bar} aria-label={`강의 · ${lecture.title}`} data-testid={`${testid}-bar`} data-status={status} data-cue={index + 1} data-sound={sound ? 'on' : 'off'} data-captions={captions ? 'on' : 'off'}>
+        <section ref={barRef} className={s.bar} aria-label={`강의 · ${lecture.title}`} data-testid={`${testid}-bar`} data-status={status} data-cue={index + 1} data-sound={sound ? 'on' : 'off'} data-captions={captions ? 'on' : 'off'}>
           {/* 자막 — 재생 중인 큐의 문장 한 줄 */}
           <p className={s.caption} aria-live="polite" data-testid={`${testid}-caption`}>{captions ? (status === 'ended' ? lecture.refrain : lines[line] ?? '') : ''}</p>
           <div className={s.row}>

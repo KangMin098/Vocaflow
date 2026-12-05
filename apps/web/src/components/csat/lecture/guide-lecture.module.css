@@ -13,4 +13,3 @@
 .btn:disabled { color: var(--t4, #A9ADB5); cursor: default; }
 
 /* 강조 — 테두리만(움직임 없음). 큐가 가리키는 요소에 data-lecture-on 이 붙는다 */
-:global([data-lecture-on='true']) { outline: 3px solid var(--p, #4A2BC2) !important; outline-offset: 4px; border-radius: 6px; }
