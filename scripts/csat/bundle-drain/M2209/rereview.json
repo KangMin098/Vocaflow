@@ -1,0 +1,23 @@
+{
+  "exam": "M2209",
+  "reviewed_file": "apps/web/src/lib/csat/items/M2209.json",
+  "reviewed_sha": "3781dda1eb9f74229276ebe9b16657636ace6e0c",
+  "reviewer": "independent content re-review (voice quality excluded)",
+  "random_extra": ["M2209#30", "M2209#33", "M2209#40", "M2209#44"],
+  "items": {
+    "M2209#19": {"pass": true, "problems": []},
+    "M2209#21": {"pass": true, "problems": []},
+    "M2209#22": {"pass": true, "problems": []},
+    "M2209#24": {"pass": true, "problems": []},
+    "M2209#26": {"pass": true, "problems": []},
+    "M2209#27": {"pass": true, "problems": []},
+    "M2209#29": {"pass": true, "problems": []},
+    "M2209#38": {"pass": true, "problems": []},
+    "M2209#43": {"pass": false, "problems": ["사실 오류: 오답 1 해설 「(A) 는 Katie 가 Sally 를 못 알아챘다며 끝나요」 — (A) 의 마지막 문장은 교수님 말을 떠올리려 애쓰는 문장(4)이고, 못 알아챈 건 그 앞 문장(3)이다. open 의 「(A) 는 … 떠올리려 애쓰는 데서 끝나요」와도 서로 어긋난다"]},
+    "M2209#45": {"pass": true, "problems": []},
+    "M2209#30": {"pass": true, "problems": []},
+    "M2209#33": {"pass": true, "problems": []},
+    "M2209#40": {"pass": true, "problems": []},
+    "M2209#44": {"pass": true, "problems": []}
+  }
+}
