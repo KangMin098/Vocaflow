@@ -1,0 +1,50 @@
+{
+  "crew": 1,
+  "bundles": [
+    {
+      "id": "purpose-02",
+      "imports": [
+        "import purpose02 from './purpose-02.json'",
+        "import purpose02Lecture from './purpose-02.lecture.json'"
+      ],
+      "register": "{ def: purpose02 as unknown as BundleDef, lecture: lectureOf(purpose02Lecture) },",
+      "check": "npx tsx scripts/csat-lecture/bundle-check.mts --bundle purpose-02 --chunk ../../scripts/csat/lecture-drain/chunk-bundle-p4c1-purpose.json"
+    },
+    {
+      "id": "claim-02",
+      "imports": [
+        "import claim02 from './claim-02.json'",
+        "import claim02Lecture from './claim-02.lecture.json'"
+      ],
+      "register": "{ def: claim02 as unknown as BundleDef, lecture: lectureOf(claim02Lecture) },",
+      "check": "npx tsx scripts/csat-lecture/bundle-check.mts --bundle claim-02 --chunk ../../scripts/csat/lecture-drain/chunk-bundle-p4c1-claim.json"
+    },
+    {
+      "id": "gist-02",
+      "imports": [
+        "import gist02 from './gist-02.json'",
+        "import gist02Lecture from './gist-02.lecture.json'"
+      ],
+      "register": "{ def: gist02 as unknown as BundleDef, lecture: lectureOf(gist02Lecture) },",
+      "check": "npx tsx scripts/csat-lecture/bundle-check.mts --bundle gist-02 --chunk ../../scripts/csat/lecture-drain/chunk-bundle-p4c1-gist.json"
+    },
+    {
+      "id": "topic-02",
+      "imports": [
+        "import topic02 from './topic-02.json'",
+        "import topic02Lecture from './topic-02.lecture.json'"
+      ],
+      "register": "{ def: topic02 as unknown as BundleDef, lecture: lectureOf(topic02Lecture) },",
+      "check": "npx tsx scripts/csat-lecture/bundle-check.mts --bundle topic-02 --chunk ../../scripts/csat/lecture-drain/chunk-bundle-p4c1-topic.json"
+    },
+    {
+      "id": "title-02",
+      "imports": [
+        "import title02 from './title-02.json'",
+        "import title02Lecture from './title-02.lecture.json'"
+      ],
+      "register": "{ def: title02 as unknown as BundleDef, lecture: lectureOf(title02Lecture) },",
+      "check": "npx tsx scripts/csat-lecture/bundle-check.mts --bundle title-02 --chunk ../../scripts/csat/lecture-drain/chunk-bundle-p4c1-title.json"
+    }
+  ]
+}
