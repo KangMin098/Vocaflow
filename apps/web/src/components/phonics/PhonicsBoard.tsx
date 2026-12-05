@@ -134,7 +134,7 @@ export function PhonicsBoard({ unitId, label, stageLabel, words, sentence }: Pro
               aria-label={s ? `${i + 1}번째 자리 ${s.text}, 눌러서 되돌리기` : `${i + 1}번째 빈 자리`}
               className={`flex h-14 min-w-[56px] items-center justify-center rounded-[var(--r-md)] border-2 px-3 font-mono text-[24px] font-[700] transition-colors duration-[var(--dur-quick)] ${
                 built
-                  ? 'border-[#2E7D5A] bg-[var(--bg2)] text-[#2E7D5A]'
+                  ? 'border-[var(--success)] bg-[var(--bg2)] text-[var(--success-ink)]'
                   : s
                     ? 'border-[var(--p)] bg-[var(--bg2)] text-[var(--ju)]'
                     : 'border-dashed border-[var(--bd)] text-transparent'

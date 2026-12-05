@@ -139,6 +139,8 @@ export const META_ITEMS: NavItem[] = [
     icon: BarChart3,
     ariaLabel: '기록 — 단어가 자란 기록·기억·주간 리듬 + 학습 관리(단계 점검·계획·리포트)',
     stages: SCHOOL_AND_UP,
+    // 보호자 보기(/guardian, 기본 꺼짐 플래그)는 아이의 기록을 보는 화면이다 — 기록이 맡는다.
+    owns: ['/guardian'],
     // `ariaLabel` 이 이미 "Level·Plan·Report" 를 자기 소관이라고 말하고 있었다 —
     // 그런데 정작 그 세 화면에서는 Growth 에 불이 들어오지 않았다. 말과 동작을 맞춘다.
     //
@@ -491,6 +493,18 @@ const PRACTICE_OWNS = [
   '/dictate',
 ]
 
+/** 미취학 놀이 화면 — 보는 사람의 구간과 상관없이 미취학 세 칸 메뉴를 쓴다. */
+const PRESCHOOL_ROUTES = [COURSE_BY_BAND.preschool.href]
+
+/**
+ * 셸 메뉴가 쓸 구간 — 미취학 놀이 화면(`/play`)에서는 어른용 다섯 칸 대신 미취학 세 칸을 보인다
+ * (검수 판정 2026-12-05 19:00 ②). 나머지 주소는 학습자 구간 그대로. `/play/<게임>` 은 (app) 풀스크린이라 해당 없음.
+ */
+export function shellBandForPath(pathname: string | null | undefined, band: AudienceBand | null): AudienceBand | null {
+  const p = pathname && pathname.length > 1 ? pathname.replace(/\/$/, '') : pathname
+  return p && PRESCHOOL_ROUTES.includes(p) ? 'preschool' : band
+}
+
 /** 구간별 막대 칸 — 미취학 셋, 나머지 다섯. 순서가 곧 화면 순서다. */
 export function learnerSlots(band: AudienceBand | null): SlotHead[] {
   const today: SlotHead = { key: 'today', label: '오늘', href: '/hub', icon: Home, owns: [] }
@@ -503,7 +517,7 @@ export function learnerSlots(band: AudienceBand | null): SlotHead[] {
     ]
   }
   const course = band ? COURSE_BY_BAND[band] : CURRICULUM_ITEM
-  const recordsOwns = ['/reports', '/diagnostic', '/plan']
+  const recordsOwns = ['/reports', '/diagnostic', '/plan', '/guardian']
   // 구간이 있으면 「내 지도」(/curriculum)가 기록 칸에 산다. 없으면 과정 칸이 그 주소다.
   if (band) recordsOwns.push('/curriculum')
   // 고등이 아니면 Cast 는 과정 칸이 아니다 — 전체 보기·다음 구간으로 닿아도 위치를 잃지 않게 기록이 맡는다.

@@ -20,7 +20,7 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 
-import { learnerSlots } from '@/components/layout/sidebar-config'
+import { learnerSlots, shellBandForPath } from '@/components/layout/sidebar-config'
 import { isFullScreenRoute } from '@/lib/layout/full-screen-routes'
 import type { AudienceBand } from '@/lib/learner/audience'
 import type { TodayStatus } from '@/lib/learner/today-status'
@@ -50,7 +50,7 @@ export interface MobileTabBarProps {
 
 export function MobileTabBar({ status = null, band = null }: MobileTabBarProps) {
   const pathname = usePathname()
-  const slots = learnerSlots(band)
+  const slots = learnerSlots(shellBandForPath(pathname, band))
 
   // 학습 세션은 셸을 걷어낸다 — 작업기억 보호(§학습원칙6). 사이드바·StatusRibbon 과 같은 판정.
   if (isFullScreenRoute(pathname)) return null

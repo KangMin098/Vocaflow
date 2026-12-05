@@ -29,6 +29,7 @@ import {
   NAV_GROUPS,
   PICTURE_BOOK_ITEM,
   learnerSlots,
+  shellBandForPath,
   type NavItem,
 } from '../sidebar-config'
 
@@ -163,5 +164,21 @@ describe('위치 표시 — 모든 학습자 화면에 소유자가 있다', () 
         expect(stolen, `${item.label} 의 owns '${p}' 가 ${stolen.join(', ')} 를 삼킨다`).toEqual([])
       }
     }
+  })
+})
+
+describe('미취학 놀이 화면 — 셸 메뉴는 세 칸', () => {
+  it('/play 는 보는 사람 구간과 상관없이 미취학 세 칸', () => {
+    for (const band of [null, ...AUDIENCE_BANDS]) {
+      const slots = learnerSlots(shellBandForPath('/play', band))
+      expect(slots.map((s) => s.key)).toEqual(['today', 'course', 'library'])
+    }
+    expect(shellBandForPath('/play/', 'general')).toBe('preschool')
+  })
+
+  it('다른 주소는 학습자 구간 그대로 — /play/<게임> 포함', () => {
+    expect(shellBandForPath('/phonics', 'general')).toBe('general')
+    expect(shellBandForPath('/play/wordblitz', 'high')).toBe('high')
+    expect(shellBandForPath(null, null)).toBeNull()
   })
 })

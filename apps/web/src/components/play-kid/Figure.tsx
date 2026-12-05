@@ -30,17 +30,19 @@ function Shape({ id, fill }: { id: string; fill: string }) {
 
 const SHAPE_DEFAULT: Record<string, string> = { star: '#E6C23A', sun: '#E08A33', moon: '#F2E6B0', box: '#C9A574' }
 
-export function Figure({ word, tint, size = 96 }: { word: KidWord; tint?: string; size?: number }) {
+/** `className` 을 주면 크기는 CSS 가 정한다(카드 폭에 맞춰 늘어나는 그림 — 예: `h-auto w-full`). */
+export function Figure({ word, tint, size = 96, className }: { word: KidWord; tint?: string; size?: number; className?: string }) {
+  const box = className ? { className } : { width: size, height: size }
   if (word.kind === 'color') {
     return (
-      <svg width={size} height={size} viewBox="0 0 100 100" aria-hidden="true">
+      <svg {...box} viewBox="0 0 100 100" aria-hidden="true">
         <circle cx={50} cy={50} r={40} fill={String(word.value)} stroke={INK} strokeWidth={3} />
       </svg>
     )
   }
   if (word.kind === 'shape') {
     return (
-      <svg width={size} height={size} viewBox="0 0 100 100" aria-hidden="true">
+      <svg {...box} viewBox="0 0 100 100" aria-hidden="true">
         <Shape id={String(word.value)} fill={tint ?? SHAPE_DEFAULT[String(word.value)] ?? '#ccc'} />
       </svg>
     )
@@ -49,7 +51,7 @@ export function Figure({ word, tint, size = 96 }: { word: KidWord; tint?: string
   const cols = n > 5 ? 5 : n
   const rows = Math.ceil(n / cols)
   return (
-    <svg width={size} height={size} viewBox="0 0 100 100" aria-hidden="true">
+    <svg {...box} viewBox="0 0 100 100" aria-hidden="true">
       {Array.from({ length: n }, (_, i) => {
         const c = i % cols
         const r = Math.floor(i / cols)

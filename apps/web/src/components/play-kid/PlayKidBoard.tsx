@@ -14,19 +14,27 @@ import { buildLine, buildPickRound, lineTokens, type PickRound, type ReadLine } 
 
 import { Figure } from './Figure'
 import { useSpeech } from './useSpeech'
+import './play-kid.css'
 
 type BoardId = 'hear' | 'pair' | 'line'
 
 const BOARDS: { id: BoardId; title: string; hint: string }[] = [
-  { id: 'hear', title: '듣고 짚기', hint: '소리를 듣고 맞는 그림을 짚어요' },
-  { id: 'pair', title: '그림–낱말 짝', hint: '그림을 보고 맞는 낱말을 짚어요' },
-  { id: 'line', title: '한 줄 따라 읽기', hint: '한 줄을 들으며 낱말을 따라가요' },
+  { id: 'hear', title: '듣고 짚기', hint: '듣고 그림을 짚어요' },
+  { id: 'pair', title: '그림–낱말 짝', hint: '그림에 맞는 낱말을 짚어요' },
+  { id: 'line', title: '한 줄 따라 읽기', hint: '들으며 따라 읽어요' },
 ]
 
+// 글자·면·선은 디자인 토큰만 쓴다 — 예전 값(surface·ink-2·line 변수)은 토큰에 없는 이름이라
+// 스킨 글자색(옅은 보라)을 그대로 물려받아 대비가 낮았다(검수 판정 ①). --t1 은 --bg 위 17:1,
+// --t2 는 6.8:1(tokens.css 주석) — 둘 다 4.5:1 이상.
+const INK = 'text-[var(--t1)]'
+const INK_2 = 'text-[var(--t2)]'
+/** 안내 글은 한 줄 이하(검수 판정 ③) — 넘치면 줄바꿈 대신 말줄임. */
+const ONE_LINE = 'max-w-full truncate whitespace-nowrap'
+
 const btn =
-  'min-h-[44px] min-w-[44px] rounded-2xl border-2 border-[var(--line,#d8d2c8)] bg-[var(--surface,#fff)] ' +
-  'focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-[var(--p,#3A6BC8)] ' +
-  'transition-transform duration-[var(--dur-2,200ms)] motion-reduce:transition-none'
+  `min-h-[44px] min-w-[44px] rounded-2xl border-2 border-[var(--bd)] bg-[var(--bg)] ${INK} ` +
+  'focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-[var(--p)]'
 
 function useRound<T>(make: () => T | null) {
   const [round, setRound] = useState<T | null>(null)
@@ -46,6 +54,8 @@ function PickBoard({
   const [last, setLast] = useState<string | undefined>()
   const [round, next] = useRound<PickRound>(() => buildPickRound(pool, Math.random, mode === 'hear' ? 4 : 3, last))
   const [wrong, setWrong] = useState<string | null>(null)
+  // 틀린 카드를 다시 눌러도 다시 흔들리게 — 두 애니메이션 이름을 번갈아 쓴다(play-kid.css).
+  const [wrongTick, setWrongTick] = useState(0)
   const [right, setRight] = useState(false)
 
   const say = useCallback(() => {
@@ -64,6 +74,7 @@ function PickBoard({
       track({ name: 'play_kid_action', props: { board: mode, act: 'right' } })
     } else {
       setWrong(w.word)
+      setWrongTick((t) => t + 1)
       speech.speak(round.target.word)
       track({ name: 'play_kid_action', props: { board: mode, act: 'retry' } })
     }
@@ -89,13 +100,17 @@ function PickBoard({
           </button>
         ) : (
           <div className="flex flex-col items-center gap-2" aria-label={`그림: ${round.target.ko}`} role="img">
-            <Figure word={round.target} size={120} />
-            <span className="break-keep text-sm text-[var(--ink-2,#6b645c)]">{round.target.ko}</span>
+            <Figure word={round.target} size={160} />
+            <span className={`break-keep text-base ${INK_2}`}>{round.target.ko}</span>
           </div>
         )}
       </div>
 
-      <ul className="grid w-full max-w-xl grid-cols-2 gap-4 sm:grid-cols-4" role="list">
+      {/* 아이 손가락 기준 — 폰에서 카드 줄이 화면 폭의 대부분(그림 2열 정사각 · 낱말 1열 넓은 띠). */}
+      <ul
+        className={`grid w-full max-w-2xl gap-4 ${mode === 'hear' ? 'grid-cols-2 sm:grid-cols-4' : 'grid-cols-1 sm:grid-cols-3'}`}
+        role="list"
+      >
         {round.choices.map((c) => {
           const isRight = right && c.word === round.target.word
           const isWrong = wrong === c.word && !right
@@ -106,14 +121,17 @@ function PickBoard({
                 onClick={() => choose(c)}
                 aria-pressed={isRight}
                 aria-label={mode === 'hear' ? c.ko : c.word}
-                className={`${btn} flex w-full flex-col items-center justify-center gap-1 p-3 ${
-                  isRight ? 'scale-105 border-[#2E7D5A] motion-reduce:scale-100' : ''
-                } ${isWrong ? 'opacity-50' : ''}`}
+                data-feedback={isRight ? 'right' : isWrong ? 'wrong' : undefined}
+                className={`${btn} flex w-full flex-col items-center justify-center gap-1 p-4 ${
+                  mode === 'hear' ? 'aspect-square' : 'min-h-[96px]'
+                } ${isRight ? 'kid-right border-[var(--success)] bg-[var(--success-light)]' : ''} ${
+                  isWrong ? `${wrongTick % 2 ? 'kid-wrong-a' : 'kid-wrong-b'} border-[var(--error)]` : ''
+                }`}
               >
                 {mode === 'hear' ? (
-                  <Figure word={c} size={72} />
+                  <Figure word={c} className="h-auto w-full max-w-[160px]" />
                 ) : (
-                  <span className="py-4 font-[Lora,serif] text-3xl" lang="en">
+                  <span className="py-2 font-[Lora,serif] text-4xl" lang="en">
                     {c.word}
                   </span>
                 )}
@@ -125,11 +143,11 @@ function PickBoard({
 
       <div className="min-h-[56px]" aria-live="polite">
         {right ? (
-          <button type="button" onClick={advance} className={`${btn} px-6 py-3 text-lg`} autoFocus>
-            맞아요 · 다음 →
+          <button type="button" onClick={advance} className={`${btn} min-h-[56px] px-8 py-3 text-xl font-semibold`} autoFocus>
+            다음 →
           </button>
         ) : wrong ? (
-          <p className="break-keep text-[var(--ink-2,#6b645c)]">다시 들어 보고 골라 봐요.</p>
+          <p className={`${ONE_LINE} ${INK_2}`}>다시 들어 봐요</p>
         ) : null}
       </div>
     </div>
@@ -188,13 +206,13 @@ function LineBoard({ pool, speech }: { pool: KidWord[]; speech: ReturnType<typeo
           : line.color && <Figure word={line.color} size={72} />}
       </div>
 
-      <p className="flex flex-wrap justify-center gap-3 font-[Lora,serif] text-4xl" lang="en">
+      <p className={`flex flex-wrap justify-center gap-3 font-[Lora,serif] text-4xl ${INK}`} lang="en">
         {tokens.map((t, i) => (
           <span
             key={`${t}-${i}`}
             aria-current={i === at ? 'true' : undefined}
             className={`rounded-xl px-2 transition-colors duration-[var(--dur-2,200ms)] ${
-              i === at ? 'bg-[#F2E6B0]' : ''
+              i === at ? 'bg-[var(--warning-light,#F2E6B0)]' : ''
             }`}
           >
             {t}
@@ -203,7 +221,7 @@ function LineBoard({ pool, speech }: { pool: KidWord[]; speech: ReturnType<typeo
       </p>
 
       <div className="flex gap-3">
-        <button type="button" onClick={play} disabled={playing} className={`${btn} px-6 py-3 text-lg disabled:opacity-50`}>
+        <button type="button" onClick={play} disabled={playing} className={`${btn} px-6 py-3 text-lg disabled:opacity-60`}>
           🔊 들으며 따라가기
         </button>
         <button type="button" onClick={advance} className={`${btn} px-6 py-3 text-lg`}>
@@ -235,9 +253,9 @@ export function PlayKidBoard({ words }: { words: KidWord[] }) {
   return (
     <section className="mx-auto flex w-full max-w-3xl flex-col gap-6 px-4 py-6">
       <header className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="break-keep text-2xl font-semibold">소리 놀이</h1>
-        <span className="break-keep rounded-full border border-[var(--line,#d8d2c8)] px-3 py-1 text-sm text-[var(--ink-2,#6b645c)]">
-          {speech.available ? '임시 음성 · 기기 목소리' : '임시 음성 · 이 기기에 영어 목소리가 없어 글자로 보여요'}
+        <h1 className={`break-keep text-2xl font-semibold ${INK}`}>소리 놀이</h1>
+        <span className={`${ONE_LINE} rounded-full border border-[var(--bd)] px-3 py-1 text-sm ${INK_2}`}>
+          {speech.available ? '임시 음성 · 기기 목소리' : '임시 음성 · 글자로 보여요'}
         </span>
       </header>
 
@@ -251,7 +269,7 @@ export function PlayKidBoard({ words }: { words: KidWord[] }) {
             aria-selected={board === b.id}
             aria-controls={`panel-${b.id}`}
             onClick={() => pick(b.id)}
-            className={`${btn} break-keep px-2 py-3 text-base ${board === b.id ? 'border-[var(--p,#3A6BC8)] font-semibold' : ''}`}
+            className={`${btn} break-keep px-2 py-3 text-base ${board === b.id ? 'border-[var(--t1)] font-semibold' : ''}`}
           >
             {b.title}
           </button>
@@ -259,7 +277,7 @@ export function PlayKidBoard({ words }: { words: KidWord[] }) {
       </div>
 
       <div role="tabpanel" id={`panel-${board}`} aria-labelledby={`tab-${board}`}>
-        <p className="mb-4 break-keep text-center text-[var(--ink-2,#6b645c)]">{BOARDS.find((b) => b.id === board)?.hint}</p>
+        <p className={`mb-4 text-center ${ONE_LINE} ${INK_2}`}>{BOARDS.find((b) => b.id === board)?.hint}</p>
         {board === 'line' ? (
           <LineBoard key="line" pool={words} speech={speech} />
         ) : (

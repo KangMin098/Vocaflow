@@ -43,6 +43,7 @@ import { isFullScreenRoute } from '@/lib/layout/full-screen-routes'
 import type { AudienceBand } from '@/lib/learner/audience'
 
 import { pickCurrent } from './nav-match'
+import { shellBandForPath } from './sidebar-config'
 import {
   allEntryItems,
   learnerNav,
@@ -76,7 +77,9 @@ export function AppHeader({ band = null }: AppHeaderProps) {
   const root = useRef<HTMLElement>(null)
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
   const baseId = useId()
-  const nav = useMemo(() => learnerNav(band), [band])
+  // 미취학 놀이 화면은 보는 사람의 구간과 상관없이 세 칸 메뉴(shellBandForPath).
+  const shellBand = shellBandForPath(pathname, band)
+  const nav = useMemo(() => learnerNav(shellBand), [shellBand])
   const entries = useMemo(() => navEntries(nav), [nav])
 
   const close = useCallback(() => setOpen(null), [])

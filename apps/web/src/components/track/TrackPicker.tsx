@@ -57,12 +57,12 @@ export function TrackPicker({ purposes, signedIn, rungNote }: { purposes: Picker
                 on
                   ? 'border-[var(--p)] bg-[var(--p-light)] sm:-translate-y-0.5 motion-reduce:translate-y-0'
                   : chosen
-                    ? 'border-[var(--bd)] bg-[var(--bg)] opacity-60'
+                    ? 'border-dashed border-[var(--bd)] bg-[var(--bg)]' // 흐리게(opacity) 하면 글자 대비가 4.5:1 아래로 — 선만 바꾼다
                     : 'border-[var(--bd)] bg-[var(--bg)] hover:bg-[var(--bg2)]'
               }`}
             >
               <span className="block text-lg font-semibold text-[var(--t1)] break-keep">{PURPOSE_DEFS[p.id].label}</span>
-              {!p.ready ? <span className="mt-1 block text-xs text-[var(--t3)]">준비 중</span> : null}
+              {!p.ready ? <span className="mt-1 block text-xs text-[var(--t2)]">준비 중</span> : null}
             </button>
           )
         })}
@@ -78,7 +78,7 @@ export function TrackPicker({ purposes, signedIn, rungNote }: { purposes: Picker
           >
             <span>
               <span className="block text-base font-semibold text-[var(--t1)] break-keep">{PURPOSE_DEFS[current.id].shelfLabel}</span>
-              <span className="block text-xs text-[var(--t3)] break-keep">
+              <span className="block text-xs text-[var(--t2)] break-keep">
                 {shelfText(current.shelf, UNIT[current.id])}
                 {current.id === 'books' ? ` · ${rungNote}` : ''}
               </span>

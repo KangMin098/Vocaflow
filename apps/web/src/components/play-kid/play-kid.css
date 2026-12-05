@@ -1,0 +1,40 @@
+/* apps/web/src/components/play-kid/play-kid.css
+ *
+ * 소리 놀이 카드의 맞음·틀림 움직임 — 글 대신 움직임으로 알려 준다(검수 판정 2026-12-05 19:00 ③).
+ * 맞음 = 한 번 튀어 오름, 틀림 = 좌우로 살짝 흔듦. 틀림은 다시 눌러도 다시 흔들리게 a·b 두 이름을
+ * 번갈아 쓴다 — 애니메이션 이름이 바뀌어야 브라우저가 처음부터 다시 돈다.
+ * prefers-reduced-motion 은 끄기가 아니라 낮추기: 이동·스케일을 빼고 페이드만 남긴다.
+ */
+
+@keyframes kid-pop {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.08) translateY(-6px); }
+  70% { transform: scale(0.98); }
+  100% { transform: scale(1.03); }
+}
+@keyframes kid-shake-a {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-10px); }
+  40% { transform: translateX(10px); }
+  60% { transform: translateX(-6px); }
+  80% { transform: translateX(6px); }
+}
+@keyframes kid-shake-b {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-10px); }
+  40% { transform: translateX(10px); }
+  60% { transform: translateX(-6px); }
+  80% { transform: translateX(6px); }
+}
+@keyframes kid-fade-a { from { opacity: 0.35; } to { opacity: 1; } }
+@keyframes kid-fade-b { from { opacity: 0.35; } to { opacity: 1; } }
+
+.kid-right { animation: kid-pop 420ms var(--ease, ease-out) both; }
+.kid-wrong-a { animation: kid-shake-a 420ms var(--ease, ease-out); }
+.kid-wrong-b { animation: kid-shake-b 420ms var(--ease, ease-out); }
+
+@media (prefers-reduced-motion: reduce) {
+  .kid-right { animation: kid-fade-a 420ms linear both; }
+  .kid-wrong-a { animation: kid-fade-a 420ms linear; }
+  .kid-wrong-b { animation: kid-fade-b 420ms linear; }
+}
