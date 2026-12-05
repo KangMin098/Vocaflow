@@ -28,10 +28,12 @@ import {
 
 import { createAdminClient } from '@/lib/supabase/admin'
 
-import { loadDcpInventory } from './item-count'
+import { loadShelfInventory } from './generated-inventory'
+import { brandById } from '@vocaflow/library-pipeline/textbook-brand-catalog'
+import { volumeAudience } from '@vocaflow/library-pipeline/textbook-volume-identity'
+
 import {
   NOT_MAKING,
-  SERIES_STEPS,
   judgeVolume,
   type SeriesCatalogView,
   type SeriesRow,
@@ -41,11 +43,11 @@ import {
 export async function loadSeriesCatalog(): Promise<SeriesCatalogView> {
   const db = createAdminClient() as unknown as SupabaseClient
   const [inv, renders] = await Promise.all([
-    loadDcpInventory(db),
+    loadShelfInventory(db),
     // 시리즈마다 자기 기록을 갖는다 — 마이그레이션 `textbook_volume_renders_series` 가
     // `(series, band)` 복합 키를 넣기 전에는 `band` 하나로 키를 잡아 어휘 권이 독해 기록을
     // 덮었다(실측 2026-09-06 에 band 5 를 그렇게 잃었다).
-    db.from('textbook_volume_renders').select('series, step, brand_fingerprint'),
+    db.from('textbook_volume_renders').select('series, step, brand_fingerprint, status'),
   ])
 
   // ⚠️ 조판 기록을 **못 읽은 것**과 **한 권도 없는 것**은 다르다. 앞의 것을 0 으로 세면
@@ -55,11 +57,17 @@ export async function loadSeriesCatalog(): Promise<SeriesCatalogView> {
     series: string | null
     step: number | null
     brand_fingerprint: string | null
+    status: string | null
   }[]).filter((r) => r.step != null)
 
-  /** 「그 시리즈의 그 단이 나갔는가」 — 키가 시리즈+단이다. 단만 보면 남의 권을 센다. */
+  /**
+   * 「그 시리즈의 그 권이 나갔는가」 — 키가 시리즈+권 번호(`step` 열)다. 단만 보면 남의 권을 센다.
+   * 키 추적(2026-12-05): render-volume 이 `(series, band=V)` 로 덮어쓰며 `step` 열에 `rung.step`(권 번호)을
+   * 적는다. 그래서 이 키는 rung.step 과 같은 뜻이고, 기존 세 시리즈는 step = V 라 19권의 키가 안 바뀐다.
+   */
   const publishedKeys = new Set<string>(
-    renderRows.map((r) => `${r.series ?? 'reading'}|${r.step}`),
+    // 「찍힘(rendered)·검토·승인」은 아직 안 낸 권이다 — 매대 노출은 발행 승인(press)만 한다.
+    renderRows.filter((r) => (r.status ?? 'published') === 'published').map((r) => `${r.series ?? 'reading'}|${r.step}`),
   )
 
   // 지금 규격의 지문. 이것과 다른 지문으로 찍힌 권은 **나갔지만 낡은 권**이고,
@@ -77,20 +85,10 @@ export async function loadSeriesCatalog(): Promise<SeriesCatalogView> {
   }
 
   const rows: SeriesRow[] = SERIES_CATALOG.map((s) => {
-    const volumes: VolumeCell[] = SERIES_STEPS.map(({ step, schoolBand }) => {
-      const rung = s.rungs.find((r) => r.step === step)
-      if (!rung) {
-        return {
-          step,
-          schoolBand,
-          title: null,
-          items: null,
-          explained: null,
-          status: 'noRung' as const,
-          types: [],
-          recipe: null,
-        }
-      }
+    // ⚠️ 권은 **그 시리즈의 단**만 돈다(2026-12-05). 예전에는 공통 열 `SERIES_STEPS` 를 돌며 없는 단을
+    //   `noRung` 칸으로 채웠는데, 새 시리즈는 `step` 이 권 번호(1,2,3…)라 공통 열이 성립하지 않는다.
+    const volumes: VolumeCell[] = s.rungs.map((rung) => {
+      const step = rung.step
       let items: number | null = inv.ok ? 0 : null
       let explained: number | null = inv.ok ? 0 : null
       if (inv.ok) {
@@ -107,7 +105,12 @@ export async function loadSeriesCatalog(): Promise<SeriesCatalogView> {
       const published = publishedKeys.has(`${s.id}|${step}`)
       return {
         step,
-        schoolBand,
+        schoolBand: rung.schoolBand,
+        vLevels: [...rung.vLevels],
+        ...(() => {
+          const a = volumeAudience(brandById(s.brandId), rung.vLevels.length ? rung.vLevels : [rung.step])
+          return { levelLabel: a.label, role: a.role }
+        })(),
         title: rung.volumeTitle,
         items,
         explained,
@@ -133,6 +136,8 @@ export async function loadSeriesCatalog(): Promise<SeriesCatalogView> {
     return {
       id: s.id,
       brand: s.brand,
+      brandId: s.brandId,
+      short: s.short,
       question: s.question,
       accent: s.accent,
       lifecycle,
@@ -155,7 +160,7 @@ export async function loadSeriesCatalog(): Promise<SeriesCatalogView> {
 
   return {
     rows,
-    // 분모(시장 22)는 코퍼스 실측이고, 분자는 **조판 기록**이다 — 정의만 해 둔 시리즈를
+    // 분모는 시중 조사 총수(출처 `source`, 코퍼스 실측은 `corpus` 에 따로)이고, 분자는 **조판 기록**이다 — 정의만 해 둔 시리즈를
     // 「판다」로 세면 그 수가 거짓이 된다.
     counts: {
       ...seriesDefined(),

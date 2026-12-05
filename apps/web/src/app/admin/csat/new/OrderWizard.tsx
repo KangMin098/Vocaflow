@@ -35,6 +35,8 @@ import { coverSvg } from '@vocaflow/library-pipeline/textbook-cover'
 import { AdminScreenHelp } from '@/components/admin/AdminScreenHelp'
 import { StepHeader } from '@/components/admin/factory/StepHeader'
 import { stepByKey } from '@/lib/csat/factory-plain'
+import { groupByBrand, levelColumns } from '@/lib/csat/series-model'
+import { levelAudienceLabel } from '@vocaflow/library-pipeline/textbook-level-scale'
 import {
   claudeAsk,
   claudeAskGate,
@@ -77,7 +79,12 @@ export function CopyButton({
       className="inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center gap-1.5 rounded-[var(--r-sm)] border border-[var(--bd)] px-2.5 font-display text-[12px] font-[700] text-[var(--t2)] transition-colors duration-[var(--dur-normal)] ease-[var(--ease)] hover:bg-[var(--bg2)] hover:text-[var(--t1)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--p)] active:bg-[var(--bd)]"
     >
       {copied ? (
-        <ClipboardCheck size={15} strokeWidth={1.75} className="text-[var(--success-ink)]" aria-hidden />
+        <ClipboardCheck
+          size={15}
+          strokeWidth={1.75}
+          className="text-[var(--success-ink)]"
+          aria-hidden
+        />
       ) : children ? null : (
         <Copy size={15} strokeWidth={1.75} aria-hidden />
       )}
@@ -109,7 +116,12 @@ function CommandRow({ cmd, why, claudeCode }: { cmd: string; why: string; claude
           className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[var(--r-sm)] border border-[var(--bd)] text-[var(--t3)] transition-colors duration-[var(--dur-normal)] ease-[var(--ease)] hover:bg-[var(--bg2)] hover:text-[var(--t1)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--p)] active:bg-[var(--bd)]"
         >
           {copied ? (
-            <ClipboardCheck size={15} strokeWidth={1.75} className="text-[var(--memory-stable)]" aria-hidden />
+            <ClipboardCheck
+              size={15}
+              strokeWidth={1.75}
+              className="text-[var(--memory-stable)]"
+              aria-hidden
+            />
           ) : (
             <Copy size={15} strokeWidth={1.75} aria-hidden />
           )}
@@ -124,7 +136,7 @@ function CommandRow({ cmd, why, claudeCode }: { cmd: string; why: string; claude
       </div>
       <p className="break-keep font-body text-[11.5px] leading-snug text-[var(--t3)]">
         {claudeCode ? (
-          <span className="bg-[color-mix(in_srgb,var(--p)_12%,transparent)] mr-1 inline-flex items-center gap-0.5 rounded px-1 py-0.5 text-[10px] font-[600] text-[var(--p)]">
+          <span className="mr-1 inline-flex items-center gap-0.5 rounded bg-[color-mix(in_srgb,var(--p)_12%,transparent)] px-1 py-0.5 text-[10px] font-[600] text-[var(--p)]">
             <Sparkles size={10} strokeWidth={2} aria-hidden />
             Claude Code
           </span>
@@ -137,7 +149,7 @@ function CommandRow({ cmd, why, claudeCode }: { cmd: string; why: string; claude
 
 /** 표지 미니어처 — 조판기와 **같은 함수**를 쓴다. 다른 그림을 쓰면 매대와 책이 달라진다. */
 function Cover({ v, width = 40 }: { v: OrderVolume; width?: number }) {
-  const short = v.brand.split(' ').slice(-1)[0] ?? v.brand
+  const short = v.short ?? v.brand.split(' ').slice(-1)[0] ?? v.brand
   return (
     <span
       aria-hidden
@@ -149,8 +161,9 @@ function Cover({ v, width = 40 }: { v: OrderVolume; width?: number }) {
             brand: short,
             accent: v.accent,
             step: v.step,
-            totalSteps: 7,
-            schoolBand: v.schoolBand,
+            totalSteps: v.totalSteps,
+            // 고르기 화면의 표지는 통일 수준 표기를 싣는다 — 옛 학령 라벨을 섞지 않는다.
+            schoolBand: v.levelLabel,
             pending: !v.published,
           },
           width
@@ -177,9 +190,15 @@ export function OrderWizard({
   guide,
 }: WizardProps) {
   const search = useSearchParams() ?? new URLSearchParams()
-  const selectedVolume = volumes.find((v) => v.seriesId === search.get('series') && String(v.step) === search.get('band'))
-  const [pick, setPick] = useState<string | null>(() => selectedVolume ? selectedVolume.seriesId + '|' + selectedVolume.step : null)
-  useEffect(() => { setPick(selectedVolume ? selectedVolume.seriesId + '|' + selectedVolume.step : null) }, [selectedVolume])
+  const selectedVolume = volumes.find(
+    (v) => v.seriesId === search.get('series') && String(v.step) === search.get('band')
+  )
+  const [pick, setPick] = useState<string | null>(() =>
+    selectedVolume ? selectedVolume.seriesId + '|' + selectedVolume.step : null
+  )
+  useEffect(() => {
+    setPick(selectedVolume ? selectedVolume.seriesId + '|' + selectedVolume.step : null)
+  }, [selectedVolume])
   function chooseVolume(v: OrderVolume) {
     const url = new URL(window.location.href)
     url.searchParams.set('series', v.seriesId)
@@ -207,7 +226,8 @@ export function OrderWizard({
       list.push(v)
       seen.set(v.seriesId, list)
     }
-    return [...seen.entries()]
+    // 구간 → 브랜드 → 시리즈(2026-12-05). 31줄을 평평하게 깔면 못 고른다.
+    return groupByBrand([...seen.entries()], ([, list]) => list[0]!.brandId)
   }, [volumes])
 
   return (
@@ -216,7 +236,7 @@ export function OrderWizard({
       {guide}
       <a
         href="/admin/csat/new/fast"
-        className="self-start rounded-[var(--r-md)] border border-[var(--bd)] inline-flex min-h-[44px] items-center px-3 py-2 font-body text-[13px] text-[var(--t1)] hover:bg-[var(--bg2)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)]"
+        className="inline-flex min-h-[44px] items-center self-start rounded-[var(--r-md)] border border-[var(--bd)] px-3 py-2 font-body text-[13px] text-[var(--t1)] hover:bg-[var(--bg2)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)]"
       >
         빠른 학습지 — 기존 제작 팩 하나를 고쳐 문제지 · 해설지로
       </a>
@@ -224,7 +244,7 @@ export function OrderWizard({
       <div id="wizard" className="flex scroll-mt-20 flex-col gap-0.5">
         <h2 className="font-display text-[16px] font-[800] text-[var(--t1)]">한 권 고르기</h2>
         <p className="break-keep font-body text-[13px] text-[var(--t2)]">
-          A · B 갈래는 여기서 해요. 시리즈 줄에서 학년 칸을 누르면 네 걸음(무엇을 → 무엇으로 → 규격 → 발주)이 이어져요.
+          A · B 갈래는 여기서 해요. 구간 → 브랜드 → 시리즈에서 권 칸을 누르면 네 걸음이 이어져요.
         </p>
       </div>
 
@@ -251,7 +271,7 @@ export function OrderWizard({
                 aria-current={here ? 'step' : undefined}
                 className={`flex min-h-[44px] w-full items-center gap-2 rounded-[var(--r-md)] border px-2.5 py-2 text-left font-display text-[12.5px] transition-all duration-[var(--dur-normal)] ease-[var(--ease)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--p)] ${
                   here
-                    ? 'bg-[color-mix(in_srgb,var(--p)_8%,transparent)] border-[var(--p)] font-[700] text-[var(--t1)]'
+                    ? 'border-[var(--p)] bg-[color-mix(in_srgb,var(--p)_8%,transparent)] font-[700] text-[var(--t1)]'
                     : reachable
                       ? 'border-[var(--bd)] bg-[var(--bg)] font-[500] text-[var(--t2)] hover:bg-[var(--bg2)]'
                       : 'cursor-not-allowed border-dashed border-[var(--bd)] bg-transparent font-[500] text-[var(--t3)]'
@@ -267,68 +287,114 @@ export function OrderWizard({
 
       {/* ── ① 무엇을 만드나 ── */}
       {at === 0 ? (
-        <section aria-label="권 고르기" className="flex flex-col gap-3">
-          {series.map(([id, list]) => {
-            const head = list[0]!
-            return (
-              <div
-                key={id}
-                className="flex flex-col gap-2 rounded-[var(--r-md)] border border-[var(--bd)] bg-[var(--bg)] p-3"
-              >
-                <div className="flex items-center gap-2.5">
-                  <Cover v={head} />
-                  <div className="min-w-0">
-                    <h3 className="font-display text-[14px] font-[700] text-[var(--t1)]">
-                      {head.brand}
-                    </h3>
-                    <p className="font-mono text-[11px] tabular-nums text-[var(--t3)]">
-                      {list.filter((v) => v.published).length}/{list.length} 권 냈음
-                    </p>
-                  </div>
-                </div>
-                <ul className="flex flex-wrap gap-1.5">
-                  {list.map((v) => {
-                    const key = `${v.seriesId}|${v.step}`
-                    const ready = v.items != null && v.items >= itemsPerVolume
-                    return (
-                      <li key={key}>
-                        <button
-                          type="button"
-                          onClick={() => {
-                            chooseVolume(v)
-                            setAt(1)
-                          }}
-                          className={`flex min-h-[44px] flex-col justify-center rounded-[var(--r-sm)] border px-2.5 py-1.5 text-left transition-all duration-[var(--dur-normal)] ease-[var(--ease)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--p)] ${
-                            pick === key
-                              ? 'bg-[color-mix(in_srgb,var(--p)_8%,transparent)] border-[var(--p)]'
-                              : 'border-[var(--bd)] bg-[var(--bg2)] hover:bg-[var(--bg3)]'
-                          }`}
+        <section aria-label="권 고르기" className="flex flex-col gap-4">
+          {series.map((g) => (
+            <section key={g.level} aria-label={g.level} className="flex flex-col gap-2">
+              <h3 className="border-b border-[var(--bd)] pb-1 font-display text-[14px] font-[800] text-[var(--t1)]">
+                {g.level}
+              </h3>
+              {g.brands.map((b) => {
+                // 열 = V 단(REVIEW-1 B) — 권 번호는 시리즈마다 따로 세서 열이 될 수 없다.
+                const cols = levelColumns(b.items.flatMap(([, l]) => l.map((v) => v.vLevels)))
+                const tpl = {
+                  gridTemplateColumns: `repeat(${Math.max(1, cols.length)}, minmax(104px,1fr))`,
+                }
+                return (
+                  <div key={b.brand.id} className="flex flex-col gap-2 pl-1">
+                    <h4 className="flex flex-wrap items-baseline gap-x-2 break-keep font-display text-[13px] font-[700] text-[var(--t1)]">
+                      {b.brand.name}
+                      <span className="font-body text-[11.5px] font-[400] text-[var(--t2)]">
+                        {b.brand.nameKo}
+                      </span>
+                    </h4>
+                    {b.items.map(([id, list]) => {
+                      const head = list[0]!
+                      return (
+                        <div
+                          key={id}
+                          className="flex flex-col gap-2 rounded-[var(--r-md)] border border-[var(--bd)] bg-[var(--bg)] p-3"
                         >
-                          <span className="font-display text-[12.5px] font-[600] text-[var(--t1)]">
-                            {v.schoolBand}
-                          </span>
-                          <span className="font-mono text-[11px] tabular-nums text-[var(--t3)]">
-                            {v.published
-                              ? '냈음'
-                              : v.items == null
-                                ? '못 잼'
-                                : `${v.items.toLocaleString()}/${itemsPerVolume}`}
-                            <span
-                              aria-hidden
-                              className="ml-1"
-                              style={{ color: v.published || ready ? 'var(--memory-stable)' : 'var(--memory-shaky)' }}
-                            >
-                              {v.published ? '●' : ready ? '○' : '◔'}
-                            </span>
-                          </span>
-                        </button>
-                      </li>
-                    )
-                  })}
-                </ul>
-              </div>
-            )
-          })}
+                          <div className="flex items-center gap-2.5">
+                            <Cover v={head} />
+                            <div className="min-w-0">
+                              <h5 className="font-display text-[14px] font-[700] text-[var(--t1)]">
+                                {head.brand}
+                              </h5>
+                              <p className="font-mono text-[11px] tabular-nums text-[var(--t3)]">
+                                {list.filter((v) => v.published).length}/{list.length} 권 냈음
+                              </p>
+                            </div>
+                          </div>
+                          <div className="overflow-x-auto">
+                            <div role="row" className="grid min-w-fit gap-1.5" style={tpl}>
+                              {cols.map((c) => {
+                                const here = list.filter((v) => v.vLevels.includes(c))
+                                return (
+                                  <div key={c} role="cell" className="flex flex-col gap-1">
+                                    <span className="break-keep font-body text-[10px] leading-tight text-[var(--t3)]">
+                                      {levelAudienceLabel([c])}
+                                    </span>
+                                    {here.length === 0 ? (
+                                      <span
+                                        aria-hidden
+                                        className="min-h-[44px] rounded-[var(--r-sm)] border border-dashed border-[var(--bd)]"
+                                      />
+                                    ) : null}
+                                    {here.map((v) => {
+                                      const key = `${v.seriesId}|${v.step}`
+                                      const ready = v.items != null && v.items >= itemsPerVolume
+                                      return (
+                                        <button
+                                          key={key}
+                                          type="button"
+                                          onClick={() => {
+                                            chooseVolume(v)
+                                            setAt(1)
+                                          }}
+                                          className={`flex min-h-[44px] flex-col justify-center rounded-[var(--r-sm)] border px-2.5 py-1.5 text-left transition-all duration-[var(--dur-normal)] ease-[var(--ease)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--p)] ${
+                                            pick === key
+                                              ? 'border-[var(--p)] bg-[color-mix(in_srgb,var(--p)_8%,transparent)]'
+                                              : 'border-[var(--bd)] bg-[var(--bg2)] hover:bg-[var(--bg3)]'
+                                          }`}
+                                        >
+                                          <span className="font-display text-[12.5px] font-[600] text-[var(--t1)]">
+                                            {`${v.step}권 · ${v.role}`}
+                                          </span>
+                                          <span className="font-mono text-[11px] tabular-nums text-[var(--t3)]">
+                                            {v.published
+                                              ? '냈음'
+                                              : v.items == null
+                                                ? '못 잼'
+                                                : `${v.items.toLocaleString()}/${itemsPerVolume}`}
+                                            <span
+                                              aria-hidden
+                                              className="ml-1"
+                                              style={{
+                                                color:
+                                                  v.published || ready
+                                                    ? 'var(--memory-stable)'
+                                                    : 'var(--memory-shaky)',
+                                              }}
+                                            >
+                                              {v.published ? '●' : ready ? '○' : '◔'}
+                                            </span>
+                                          </span>
+                                        </button>
+                                      )
+                                    })}
+                                  </div>
+                                )
+                              })}
+                            </div>
+                          </div>
+                        </div>
+                      )
+                    })}
+                  </div>
+                )
+              })}
+            </section>
+          ))}
         </section>
       ) : null}
 
@@ -341,7 +407,7 @@ export function OrderWizard({
           <h3 className="font-display text-[14px] font-[700] text-[var(--t1)]">
             {chosen.title}
             <span className="ml-2 font-body text-[12px] font-[400] text-[var(--t3)]">
-              {chosen.schoolBand}
+              {`${chosen.levelLabel} · ${chosen.role}`}
             </span>
           </h3>
           <p className="break-keep font-body text-[12px] leading-snug text-[var(--t2)]">
@@ -382,7 +448,9 @@ export function OrderWizard({
                           <span
                             aria-label={c.report ? '유형 리포트 발행됨' : '유형 리포트 없음'}
                             className="ml-0.5"
-                            style={{ color: c.report ? 'var(--memory-stable)' : 'var(--memory-shaky)' }}
+                            style={{
+                              color: c.report ? 'var(--memory-stable)' : 'var(--memory-shaky)',
+                            }}
                           >
                             {c.report ? '●' : '○'}
                           </span>
@@ -415,7 +483,7 @@ export function OrderWizard({
           <button
             type="button"
             onClick={() => setAt(2)}
-            className="bg-[color-mix(in_srgb,var(--p)_8%,transparent)] hover:bg-[color-mix(in_srgb,var(--p)_16%,transparent)] min-h-[44px] w-fit rounded-[var(--r-md)] border border-[var(--p)] px-4 font-display text-[13px] font-[600] text-[var(--t1)] transition-colors duration-[var(--dur-normal)] ease-[var(--ease)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--p)]"
+            className="min-h-[44px] w-fit rounded-[var(--r-md)] border border-[var(--p)] bg-[color-mix(in_srgb,var(--p)_8%,transparent)] px-4 font-display text-[13px] font-[600] text-[var(--t1)] transition-colors duration-[var(--dur-normal)] ease-[var(--ease)] hover:bg-[color-mix(in_srgb,var(--p)_16%,transparent)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--p)]"
           >
             규격 보기
           </button>
@@ -434,8 +502,8 @@ export function OrderWizard({
               {[
                 ['브랜드', chosen.brand],
                 ['권 이름', chosen.title],
-                ['학령', chosen.schoolBand],
-                ['조판 단(band)', String(chosen.step)],
+                ['수준', `${chosen.levelLabel} · ${chosen.role}`],
+                ['권 (조판 --band)', `${chosen.step} / ${chosen.totalSteps}`],
                 ['단원', `${units}단원`],
                 ['문제', `${itemsNeeded}문제 (단원마다 ${itemsPerUnit})`],
               ].map(([k, val]) => (
@@ -449,9 +517,12 @@ export function OrderWizard({
             </dl>
           </div>
           <fieldset className="flex flex-col gap-1.5">
-            <legend className="font-display text-[12.5px] font-[700] text-[var(--t1)]">단원 수 고르기</legend>
+            <legend className="font-display text-[12.5px] font-[700] text-[var(--t1)]">
+              단원 수 고르기
+            </legend>
             <p className="break-keep font-body text-[11.5px] text-[var(--t2)]">
-              시중 교재 {unitsRange.min}~{unitsRange.max}단원 · 가운데 {unitsRange.median}. 단원이 늘면 필요한 문제도 늘어요.
+              시중 교재 {unitsRange.min}~{unitsRange.max}단원 · 가운데 {unitsRange.median}. 단원이
+              늘면 필요한 문제도 늘어요.
             </p>
             <div className="flex flex-wrap gap-1.5">
               {(
@@ -485,7 +556,8 @@ export function OrderWizard({
                   value={units}
                   onChange={(e) => {
                     const n = Math.round(Number(e.target.value))
-                    if (Number.isFinite(n)) setUnits(Math.min(unitsRange.max, Math.max(unitsRange.min, n)))
+                    if (Number.isFinite(n))
+                      setUnits(Math.min(unitsRange.max, Math.max(unitsRange.min, n)))
                   }}
                   className="min-h-[44px] w-20 rounded-[var(--r-sm)] border border-[var(--bd)] bg-[var(--bg)] px-2 font-mono text-[13px] text-[var(--t1)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)]"
                 />
@@ -501,7 +573,7 @@ export function OrderWizard({
           <button
             type="button"
             onClick={() => setAt(3)}
-            className="bg-[color-mix(in_srgb,var(--p)_8%,transparent)] hover:bg-[color-mix(in_srgb,var(--p)_16%,transparent)] min-h-[44px] w-fit rounded-[var(--r-md)] border border-[var(--p)] px-4 font-display text-[13px] font-[600] text-[var(--t1)] transition-colors duration-[var(--dur-normal)] ease-[var(--ease)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--p)]"
+            className="min-h-[44px] w-fit rounded-[var(--r-md)] border border-[var(--p)] bg-[color-mix(in_srgb,var(--p)_8%,transparent)] px-4 font-display text-[13px] font-[600] text-[var(--t1)] transition-colors duration-[var(--dur-normal)] ease-[var(--ease)] hover:bg-[color-mix(in_srgb,var(--p)_16%,transparent)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--p)]"
           >
             발주 확인
           </button>
@@ -535,7 +607,9 @@ export function OrderWizard({
                 <span className="break-keep font-body text-[12.5px] leading-snug text-[var(--t1)]">
                   {g.question}
                   {g.why ? (
-                    <span className="ml-1.5 font-mono text-[11.5px] text-[var(--memory-shaky)]">{g.why}</span>
+                    <span className="ml-1.5 font-mono text-[11.5px] text-[var(--memory-shaky)]">
+                      {g.why}
+                    </span>
                   ) : null}
                 </span>
               </li>
@@ -562,8 +636,8 @@ export function OrderWizard({
                 text={claudeAskGate(chosen.title, blocked.question, blocked.commands)}
                 label="이 확인을 통째로 Claude 에게 맡기는 지시문 복사"
               >
-                <Bot size={14} strokeWidth={1.9} aria-hidden />
-                이 확인을 통째로 Claude 에게 맡기기 (위 줄을 순서대로)
+                <Bot size={14} strokeWidth={1.9} aria-hidden />이 확인을 통째로 Claude 에게 맡기기
+                (위 줄을 순서대로)
               </CopyButton>
             </>
           ) : (
@@ -584,10 +658,21 @@ export function OrderWizard({
                 />
               </ul>
               <p className="break-keep font-body text-[12px] leading-snug text-[var(--t2)]">
-                다음: 「확인하기」에서 네 겹 확인 → 「책으로 내기」에서 「발행 승인」. 승인하지 않으면 학습자에게 나가지 않아요.{' '}
-                <a href={withFactoryContext('/admin/csat/review', search)} className="inline-flex min-h-[44px] items-center font-[700] text-[var(--p)] underline-offset-2 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)]">확인하기 열기</a>
+                다음: 「확인하기」에서 네 겹 확인 → 「책으로 내기」에서 「발행 승인」. 승인하지
+                않으면 학습자에게 나가지 않아요.{' '}
+                <a
+                  href={withFactoryContext('/admin/csat/review', search)}
+                  className="inline-flex min-h-[44px] items-center font-[700] text-[var(--p)] underline-offset-2 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)]"
+                >
+                  확인하기 열기
+                </a>
                 {' · '}
-                <a href={withFactoryContext('/admin/csat/press', search)} className="inline-flex min-h-[44px] items-center font-[700] text-[var(--p)] underline-offset-2 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)]">책으로 내기 열기</a>
+                <a
+                  href={withFactoryContext('/admin/csat/press', search)}
+                  className="inline-flex min-h-[44px] items-center font-[700] text-[var(--p)] underline-offset-2 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)]"
+                >
+                  책으로 내기 열기
+                </a>
               </p>
             </>
           )}

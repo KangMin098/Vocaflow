@@ -17,10 +17,10 @@ import type { ReviewDefectView } from '../review-defects-model'
 import type { SourceConsoleView } from '../source-console'
 import type { KidSourcePanel } from '@/lib/textbook/kid-source-stats'
 import { SCHOOL_SERIES_BLOCKED } from '@vocaflow/library-pipeline/textbook-series-catalog'
+import { levelAudienceLabel } from '@vocaflow/library-pipeline/textbook-level-scale'
 import { FACTORY_STAGES, type StageState } from '../factory-model'
 import {
   NOT_MAKING,
-  SERIES_STEPS,
   type SeriesCatalogView,
   type SeriesRow,
   type VolumeStatus,
@@ -508,6 +508,9 @@ export const PRESS_REAL: PressView = {
  * ⚠️ 표본이 옛 사실을 들고 있으면 회귀가 **고쳐진 결함을 계속 통과시킨다.** 어휘·구문을
  *   「한 번도 안 찍음」으로 두는 동안 그것이 정확히 화면의 거짓말이었다(DD-76).
  */
+/** 기존 세 시리즈의 옛 학령 라벨(조판 기록) — 카탈로그 화면에 나오면 안 된다. */
+export const OLD_BANDS = ['초등 저학년', '초등 고학년', '중학 1-2학년', '중학 3학년', '고1', '고2', '고3 / 수능 상위'] as const
+
 function seriesRow(
   id: SeriesRow['id'],
   brand: string,
@@ -517,34 +520,31 @@ function seriesRow(
   cells: (VolumeStatus | null)[],
   items: number,
 ): SeriesRow {
-  const volumes = SERIES_STEPS.map((st, i) => {
-    const v = cells[i] ?? null
-    if (v == null) {
-      return {
-        step: st.step,
-        schoolBand: st.schoolBand,
-        title: null,
-        items: null,
-        explained: null,
-        status: 'noRung' as const,
-        types: [],
-        recipe: null,
-      }
-    }
-    return {
-      step: st.step,
-      schoolBand: st.schoolBand,
-      title: `${brand} ${st.schoolBand}`,
-      items,
-      explained: items,
-      status: v,
-      types: ['표본 유형'],
-      recipe: '표본 — 왜 이 배합인가를 실제 사다리는 단마다 적는다',
-    }
+  // 권은 **그 시리즈에 있는 단만** 싣는다(2026-12-05 — 시리즈 사이 공통 열 `SERIES_STEPS` 를 버렸다).
+  // 기존 세 시리즈는 단 번호 = V 단이다. 학령 라벨은 조판 기록 사본이고 화면은 `levelLabel` 을 쓴다.
+  const volumes = cells.flatMap((v, i) => {
+    if (v == null) return []
+    const step = i + 1
+    return [
+      {
+        step,
+        schoolBand: OLD_BANDS[i]!,
+        vLevels: [step],
+        levelLabel: levelAudienceLabel([step]),
+        role: '기본' as const,
+        title: `${brand} ${step}`,
+        items,
+        explained: items,
+        status: v,
+        types: ['표본 유형'],
+        recipe: '표본 — 왜 이 배합인가를 실제 사다리는 단마다 적는다',
+      },
+    ]
   })
   return {
     id,
     brand,
+    brandId: 'vocaflow',
     question: '표본',
     accent,
     lifecycle,
@@ -573,16 +573,17 @@ export const SERIES_REAL: SeriesCatalogView = (() => {
     seriesRow('syntax', 'Vocaflow Syntax', '#B5803A', 2, 'shipping', [null, P, P, P, P, P, P], 153720),
   ]
   return {
-    counts: { shipping: 3, defined: 3, market: 22 },
+    counts: { shipping: 3, defined: 3, market: 48, source: 'survey', corpus: 22 },
     rows,
     // 시장 칸 대비 — 내신은 못 만드는 칸이라 이유와 함께 남는다(지우면 매번 다시 검토된다).
     gaps: [
-      { kind: 'reading', market: 16, ours: 1, blockedWhy: null },
-      { kind: 'vocab', market: 3, ours: 1, blockedWhy: null },
-      { kind: 'syntax', market: 2, ours: 1, blockedWhy: null },
+      { kind: 'reading', market: 16, source: 'corpus', ours: 1, blockedWhy: null },
+      { kind: 'vocab', market: 3, source: 'corpus', ours: 1, blockedWhy: null },
+      { kind: 'syntax', market: null, source: 'survey', ours: 1, blockedWhy: null },
       {
         kind: 'school',
         market: 1,
+        source: 'corpus' as const,
         ours: 0,
         blockedWhy: SCHOOL_SERIES_BLOCKED,
       },

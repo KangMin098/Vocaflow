@@ -11,6 +11,10 @@
 // 지시문은 **그대로 붙여 넣으면 일이 되는** 문장이다: 무엇을 · 어느 파일에서 · 무엇을 확인하고 ·
 // 무엇을 알려 달라는지까지 적는다. 「시리즈 만들어 줘」만 보내면 Claude 가 절차(근거 · 빈 계단 ·
 // 재고 먼저)를 건너뛸 수 있다 — 그 절차가 지켜 온 사고는 `series-catalog.ts` 머리말에 있다.
+//
+// 2026-12-05(brand-portfolio 5단계): 층이 **브랜드 → 시리즈 → 권** 셋이 됐다(`brand-catalog.ts`).
+// 새 시리즈는 반드시 한 브랜드에 속하므로 C 갈래 폼이 브랜드(있는 것 / 새 것)를 받는다. 수준은 옛 학령
+// 라벨이 아니라 V 단 + 대상 표기(`levelAudienceLabel`)로 고른다 — 새 시리즈의 `step` 은 권 번호다.
 
 export type CaseKey = 'volume' | 'revise' | 'series' | 'brand' | 'single'
 
@@ -43,7 +47,8 @@ const BIND_STEPS: GuideStep[] = [
   {
     title: '권 고르기',
     where: { href: '/admin/csat/new#wizard', label: '아래 「한 권 고르기」' },
-    doThis: '시리즈 줄에서 학년 칸을 누르세요. 칸의 숫자는 「그 권이 쓸 수 있는 문제 / 한 권에 필요한 문제」예요.',
+    doThis:
+      '구간 → 브랜드 → 시리즈 순으로 찾아 권 칸을 누르세요. 칸에는 권 번호와 수준(V 단 · 실제 대상 · 선행 대상)이 있고, 숫자는 「그 권이 쓸 수 있는 문제 / 한 권에 필요한 문제」예요.',
   },
   {
     title: '재료 확인',
@@ -84,7 +89,7 @@ export const MAKE_CASES: readonly MakeCase[] = [
     key: 'volume',
     letter: 'A',
     name: '있는 시리즈의 한 권',
-    when: '독해 · 어휘 · 구문 시리즈에서 아직 안 낸 학년 권을 낼 때',
+    when: '카탈로그에 있는 시리즈에서 아직 안 낸 권을 낼 때',
     form: 'none',
     steps: BIND_STEPS,
   },
@@ -109,13 +114,13 @@ export const MAKE_CASES: readonly MakeCase[] = [
     key: 'series',
     letter: 'C',
     name: '새 시리즈',
-    when: '독해 · 어휘 · 구문 밖의 새 줄(예: 문법 · 듣기)을 열 때',
+    when: '있는 브랜드에 새 줄을 더하거나, 새 브랜드를 세우고 그 첫 줄을 열 때',
     form: 'series',
     steps: [
       {
         title: '근거 적기',
         doThis:
-          '아래 칸을 채우세요. 「왜 여나(계기)」 · 「그때 본 숫자」 · 「잰 날」이 비면 등록이 안 돼요 — 근거 없는 시리즈는 빈 책을 낸 적이 있어요.',
+          '아래 칸을 채우세요. 먼저 어느 브랜드에 넣을지(있는 브랜드 / 새 브랜드) 고르세요. 「왜 여나(계기)」 · 「그때 본 숫자」 · 「잰 날」이 비면 등록이 안 돼요 — 근거 없는 시리즈는 빈 책을 낸 적이 있어요.',
         decides: true,
       },
       {
@@ -126,12 +131,12 @@ export const MAKE_CASES: readonly MakeCase[] = [
       {
         title: '등록 확인',
         where: { href: '/admin/csat/catalog', label: '낸 뒤 살피기 화면' },
-        doThis: '새 시리즈 줄이 「발의」로 떠 있으면 등록된 거예요.',
+        doThis: '고른 브랜드 아래에 새 시리즈 줄이 「발의」로 떠 있으면 등록된 거예요.',
       },
       {
         title: '학년 계단 설계 맡기기',
         doThis:
-          '넣을 학년을 고르고 「지시문 복사」 → Claude Code. Claude 가 학년마다 재고를 먼저 재고, 모자란 학년은 넣지 않고 알려 줘요.',
+          '넣을 수준(V 단)을 고르고 「지시문 복사」 → Claude Code. 권은 고른 수준 순서로 1권, 2권… 이 돼요. Claude 가 수준마다 재고를 먼저 재고, 모자란 수준은 넣지 않고 알려 줘요.',
         claude: 'designLadder',
       },
       {
@@ -149,13 +154,13 @@ export const MAKE_CASES: readonly MakeCase[] = [
   {
     key: 'brand',
     letter: 'D',
-    name: '새 브랜드 · 이름 바꾸기',
-    when: '브랜드는 시리즈의 이름이에요. 새 이름으로 새 책을 내면 C, 있는 시리즈의 이름만 바꾸면 여기예요',
+    name: '시리즈 이름 바꾸기',
+    when: '층은 브랜드 → 시리즈 → 권이에요. 새 브랜드나 새 시리즈를 세우면 C, 있는 시리즈의 이름(표지에 찍히는 이름)만 바꾸면 여기예요',
     form: 'rename',
     steps: [
       {
         title: '바꿀 시리즈와 새 이름 정하기',
-        doThis: '아래에서 시리즈를 고르고 새 이름을 적으세요.',
+        doThis: '아래에서 시리즈를 고르고 새 이름을 적으세요. 시리즈 이름은 브랜드 이름으로 시작해요 — 브랜드를 옮기려면 C 로 새 줄을 여세요.',
         decides: true,
       },
       {
@@ -174,7 +179,7 @@ export const MAKE_CASES: readonly MakeCase[] = [
     key: 'single',
     letter: 'E',
     name: '단행본 (한 권짜리)',
-    when: '학년 하나만 겨냥한 책 — 「학년 계단이 한 칸인 시리즈」로 만들어요',
+    when: '수준 하나만 겨냥한 책 — 한 브랜드 안의 「권이 하나인 시리즈」로 만들어요',
     form: 'single',
     steps: [
       {
@@ -208,7 +213,24 @@ export const TRIGGERS: { key: string; label: string; asks: string }[] = [
   { key: 'demand', label: '수요', asks: '학습자가 실제로 고른다' },
 ]
 
+/** 새 시리즈가 들어갈 브랜드 — 있는 것을 고르거나 새로 세운다. */
+export interface BrandChoice {
+  mode: 'existing' | 'new'
+  /** 있는 브랜드의 id(`BRAND_CATALOG`). 새 브랜드면 지을 id(영문 소문자). */
+  id: string
+  /** 새 브랜드만 — 영문 이름 · 한국어 이름 · 주 구간 · 약속 한 줄. */
+  name: string
+  nameKo: string
+  schoolLevel: string
+  promise: string
+}
+
+export const EMPTY_BRAND: BrandChoice = { mode: 'existing', id: '', name: '', nameKo: '', schoolLevel: '', promise: '' }
+
 export interface SeriesForm {
+  /** 이 시리즈가 속할 브랜드. */
+  brand: BrandChoice
+  /** 시리즈 이름 — 표지와 판권면에 찍힌다(`SeriesDef.brand`). 브랜드 이름으로 시작한다. */
   name: string
   /** 표지에 크게 찍히는 영문 짧은 이름 — READING · VOCAB · SYNTAX 처럼. */
   short: string
@@ -218,7 +240,7 @@ export interface SeriesForm {
   trigger: string
   evidence: string
   measuredOn: string
-  /** 넣을 학년들(설계 지시문). 단행본은 하나. */
+  /** 넣을 수준들 — 「V3 · 초4~5 · 선행 초1~2」 표기(설계 지시문). 단행본은 하나. */
   grades: string[]
 }
 
@@ -235,19 +257,44 @@ export function missingFields(key: PromptKey, f: SeriesForm | RenameForm): strin
     return [!r.seriesId && '바꿀 시리즈', !r.newName.trim() && '새 이름'].filter(Boolean) as string[]
   }
   const s = f as SeriesForm
+  const b = s.brand
   const need: [boolean, string][] = [
+    [!b.id.trim(), '브랜드'],
+    [b.mode === 'new' && !b.name.trim(), '새 브랜드 이름'],
+    [b.mode === 'new' && !b.schoolLevel, '새 브랜드 구간'],
     [!s.name.trim(), '이름'],
     [!s.question.trim(), '답하는 질문'],
     [!s.trigger, '계기'],
     [!s.evidence.trim(), '그때 본 숫자'],
     [!/^\d{4}-\d{2}-\d{2}$/.test(s.measuredOn), '잰 날(YYYY-MM-DD)'],
   ]
-  if (key === 'designLadder' && s.grades.length === 0) need.push([true, '넣을 학년'])
-  if (key === 'defineSingle' && s.grades.length !== 1) need.push([true, '학년 하나'])
+  if (key === 'designLadder' && s.grades.length === 0) need.push([true, '넣을 수준'])
+  if (key === 'defineSingle' && s.grades.length !== 1) need.push([true, '수준 하나'])
   return need.filter(([miss]) => miss).map(([, label]) => label)
 }
 
 const CATALOG = 'packages/library-pipeline/src/textbook/series-catalog.ts'
+const BRANDS = 'packages/library-pipeline/src/textbook/brand-catalog.ts'
+const SERIES_DEFS = 'packages/library-pipeline/src/textbook/series-defs/'
+
+/** 브랜드 줄 — 있는 브랜드면 id, 새 브랜드면 BrandDef 에 넣을 값. */
+function brandLines(b: BrandChoice): string[] {
+  if (b.mode === 'existing') return [`- 브랜드: ${b.id} (있는 브랜드 — ${BRANDS} 의 BRAND_CATALOG)`]
+  return [
+    `- 브랜드: **새 브랜드** id ${b.id} · 이름 ${b.name} · 한국어 ${b.nameKo || '(정해 줘)'} · 구간 ${b.schoolLevel}`,
+    `- 브랜드 약속: ${b.promise || '(정해 줘 — 학습자에게 하는 약속 한 줄)'}`,
+  ]
+}
+
+/** 브랜드 절차 — 새 브랜드면 BrandDef 를 먼저 더한다. 번호는 1부터. */
+function brandSteps(b: BrandChoice): string[] {
+  if (b.mode === 'existing') {
+    return [`1. ${BRANDS} 에서 브랜드 「${b.id}」를 확인해. 없으면 멈추고 알려 줘.`]
+  }
+  return [
+    `1. ${BRANDS} 에 BrandDef 를 더해 — BrandId 타입을 넓히고 id · name · nameKo · schoolLevel · promise · marketExamples(근거 칸) · hue. hue 는 series-defs/accents.ts 의 BRAND_HUE 측정 표에 더하고 기존 브랜드와 겹치지 않게.`,
+  ]
+}
 
 export function buildPrompt(key: PromptKey, f: SeriesForm | RenameForm): string {
   if (key === 'renameBrand') {
@@ -267,7 +314,8 @@ export function buildPrompt(key: PromptKey, f: SeriesForm | RenameForm): string 
   const s = f as SeriesForm
   const trig = TRIGGERS.find((t) => t.key === s.trigger)
   const head = [
-    `- 이름(브랜드): ${s.name}`,
+    ...brandLines(s.brand),
+    `- 시리즈 이름(표지·판권면): ${s.name}`,
     `- 표지 짧은 이름: ${s.short || '(정해 줘 — 영문 대문자 한 낱말)'}`,
     `- 시장 칸(kind): ${s.kind || '(정해 줘 — 기존 칸과 같으면 같은 시장 분모를 나눠 쓴다)'}`,
     `- 표지 색: ${s.accent || '(정해 줘 — 기존 시리즈 색과 겹치지 않게)'}`,
@@ -276,47 +324,49 @@ export function buildPrompt(key: PromptKey, f: SeriesForm | RenameForm): string 
   ]
   if (key === 'defineSeries') {
     return [
-      '새 교재 시리즈를 발의해 줘.',
+      '새 교재 시리즈를 발의해 줘. 층은 브랜드 → 시리즈 → 권이다.',
       ...head,
       '',
       '절차:',
-      `1. ${CATALOG} 의 SERIES_CATALOG 에 SeriesDef 를 더해. SeriesId 타입도 넓혀. intent 는 'active', origin 은 위 계기·근거·날짜 그대로.`,
-      '2. rungs 는 **비워 둬** — 발의 상태로 등록한다. 계단은 다음 지시로 설계한다.',
-      '3. 표지 색이 기존 시리즈 accent 와 겹치거나 가까우면 멈추고 알려 줘.',
-      '4. 시리즈 관련 회귀를 돌려 통과시키고, /admin/csat/catalog 에 새 줄이 「발의」로 뜨는지 확인해.',
-      '5. 커밋은 `git commit --only` 로 이 변경 파일만.',
+      ...brandSteps(s.brand),
+      `2. 그 브랜드 구간의 ${SERIES_DEFS} 파일(없으면 ${CATALOG})에 SeriesDef 를 더하고 SERIES_CATALOG 에 모이는지 확인해. brandId 는 「${s.brand.id}」, 시리즈 이름(brand 필드)은 브랜드 이름으로 시작. SeriesId 타입도 넓혀. intent 는 'active', origin 은 위 계기·근거·날짜 그대로. marketSeries 는 시장 분모 실측(없으면 null = 못 잼).`,
+      '3. rungs 는 **비워 둬** — 발의 상태로 등록한다. 계단은 다음 지시로 설계한다.',
+      '4. 표지 색이 기존 시리즈 accent 와 겹치거나 가까우면 멈추고 알려 줘.',
+      '5. 시리즈·브랜드 관련 회귀를 돌려 통과시키고, /admin/csat/catalog 의 그 브랜드 아래에 새 줄이 「발의」로 뜨는지 확인해.',
+      '6. 커밋은 `git commit --only` 로 이 변경 파일만.',
       '',
-      '끝나면 알려 줘: 더한 SeriesDef · 회귀 결과 · 카탈로그에 뜬 상태.',
+      '끝나면 알려 줘: 더한 BrandDef(새 브랜드면) · SeriesDef · 회귀 결과 · 카탈로그에 뜬 상태.',
     ].join('\n')
   }
   if (key === 'designLadder') {
     return [
-      `「${s.name}」 시리즈의 학년 계단을 설계해 줘.`,
-      `- 넣을 학년: ${s.grades.join(' · ')}`,
+      `「${s.name}」 시리즈(브랜드 ${s.brand.id || '(미정)'})의 권 계단을 설계해 줘.`,
+      `- 넣을 수준: ${s.grades.join(' / ')}`,
       `- 이 시리즈가 답하는 질문: ${s.question}`,
       '',
       '절차:',
-      '1. 학년마다 쓸 문제 유형을 정해 — 시중 교재 코퍼스와 기출 유형 근거를 함께 적어.',
-      '2. **넣기 전에** 그 학년 × 유형의 문제 재고와 해설 수를 DB 에서 실측해. 수를 rungs 옆 주석에 날짜와 함께 적어.',
-      '3. 한 권 몫(단원 수 × 한 단원 문제 수)에 못 미치는 학년은 **넣지 말고** 모자란 몫을 보고해.',
-      `4. ${CATALOG} 의 그 시리즈 rungs 를 채우고 회귀를 돌려. /admin/csat/blueprint 에 끊긴 계단이 없는지 확인해.`,
+      '1. 수준(V 단)마다 쓸 문제 유형을 정해 — 시중 교재 코퍼스와 기출 유형 근거를 함께 적어.',
+      '2. **넣기 전에** 그 V 단 × 유형의 문제 재고와 해설 수를 DB 에서 실측해. 수를 rungs 옆 주석에 날짜와 함께 적어.',
+      '3. 한 권 몫(단원 수 × 한 단원 문제 수)에 못 미치는 수준은 **넣지 말고** 모자란 몫을 보고해.',
+      `4. 그 시리즈 rungs 를 채워(${SERIES_DEFS}). 권마다 step = 시리즈 안 권 번호(1,2,3…) · vLevels = [V 하나] · 대상 표기는 level-scale.ts 정본(audience) — 옛 학령 라벨(SERIES_SPINE schoolBand)을 쓰지 않는다. 회귀를 돌리고 /admin/csat/blueprint 에 끊긴 계단이 없는지 확인해.`,
       '5. 커밋은 `git commit --only` 로.',
       '',
-      '끝나면 알려 줘: 넣은 학년과 유형 · 학년별 재고 · 뺀 학년과 이유.',
+      '끝나면 알려 줘: 넣은 권(번호 · V 단 · 유형) · 수준별 재고 · 뺀 수준과 이유.',
     ].join('\n')
   }
   return [
-    '한 권짜리 교재(단행본)를 등록해 줘 — 학년 계단이 한 칸인 시리즈로 만든다.',
+    '한 권짜리 교재(단행본)를 등록해 줘 — 한 브랜드 안의 권이 하나인 시리즈로 만든다.',
     ...head,
-    `- 학년: ${s.grades[0] ?? '(정해 줘)'}`,
+    `- 수준: ${s.grades[0] ?? '(정해 줘)'}`,
     '',
     '절차:',
-    '1. 그 학년에서 쓸 문제 유형을 정하고, **먼저** 학년 × 유형의 문제 재고와 해설 수를 DB 에서 실측해.',
+    '1. 그 수준(V 단)에서 쓸 문제 유형을 정하고, **먼저** V 단 × 유형의 문제 재고와 해설 수를 DB 에서 실측해.',
     '2. 한 권 몫에 못 미치면 **등록하지 말고** 모자란 몫과 채우는 방법을 보고해.',
-    `3. 몫이 되면 ${CATALOG} 에 SeriesDef 를 더하되 rungs 는 그 한 칸만. 재고 수를 주석에 날짜와 함께 적어.`,
-    '4. 회귀를 돌리고 /admin/csat/new 에 새 줄이 칸 하나로 뜨는지 확인해.',
-    '5. 커밋은 `git commit --only` 로.',
+    ...brandSteps(s.brand).map((l) => l.replace(/^1\./, '3.')),
+    `4. 몫이 되면 ${SERIES_DEFS} 에 SeriesDef 를 더하되(brandId 「${s.brand.id}」) rungs 는 step 1 한 칸만. 재고 수를 주석에 날짜와 함께 적어.`,
+    '5. 회귀를 돌리고 /admin/csat/new 의 그 브랜드 아래에 새 줄이 칸 하나로 뜨는지 확인해.',
+    '6. 커밋은 `git commit --only` 로.',
     '',
-    '끝나면 알려 줘: 더한 SeriesDef · 실측 재고 · 회귀 결과.',
+    '끝나면 알려 줘: 더한 BrandDef(새 브랜드면) · SeriesDef · 실측 재고 · 회귀 결과.',
   ].join('\n')
 }

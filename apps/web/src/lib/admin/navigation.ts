@@ -156,6 +156,7 @@ export const ADMIN_SECTIONS: readonly AdminSection[] = [
         "paths": [
           "/admin/csat/authoring",
           "/admin/csat/explain",
+          "/admin/csat/covers",
           "/admin/csat/new",
           "/admin/csat/press",
           "/admin/csat/review",
@@ -192,6 +193,11 @@ export const ADMIN_SECTIONS: readonly AdminSection[] = [
             "id": "review",
             "label": "검수",
             "href": "/admin/csat/review"
+          },
+          {
+            "id": "covers",
+            "label": "표지",
+            "href": "/admin/csat/covers"
           },
           {
             "id": "press",

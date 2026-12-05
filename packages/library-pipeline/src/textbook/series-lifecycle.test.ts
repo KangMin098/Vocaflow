@@ -10,12 +10,14 @@ import { describe, expect, it } from 'vitest'
 import { MARKET_SERIES_TOTAL, SERIES_CATALOG } from './series-catalog'
 import {
   LIFECYCLE_KO,
+  MARKET_DENOMINATOR_BY_KIND,
   MARKET_SERIES_BY_KIND,
   TRIGGER_KO,
   judgeLifecycle,
   nextActionOf,
   portfolioCoverage,
   seriesGaps,
+  seriesSurveyCells,
   type LifecycleInput,
 } from './series-lifecycle'
 
@@ -100,11 +102,44 @@ describe('다음 유형 — 이 목록이 비는 날은 오지 않는다', () =>
   })
 
   it('지금 카탈로그는 모든 칸에서 시장보다 적다 — 늘 다음 자리가 있다', () => {
-    for (const g of seriesGaps(SERIES_CATALOG)) {
-      expect(g.ours, `${g.kind} 이 시장 칸을 넘었다`).toBeLessThanOrEqual(g.market)
+    // 학교급 브랜드는 (칸, 학교급) 칸마다 **조사 분모**와 잰다 — 코퍼스 분모와 섞지 않는다.
+    // 못 잰(null) 칸은 넘었는지 알 수 없어 건너뛴다 — 0 으로 바꿔 「넘었다」고 하지 않는다.
+    for (const c of seriesSurveyCells(SERIES_CATALOG)) {
+      if (c.market == null) continue
+      expect(c.ours.length, `${c.kind}·${c.level} 이 조사 칸을 넘었다: ${c.ours.join(', ')}`)
+        .toBeLessThanOrEqual(c.market)
+    }
+    // 전 학령(기존 세 시리즈)은 조사가 세지 않은 칸이라 코퍼스 분모와 잰다.
+    for (const s of SERIES_CATALOG.filter((x) => x.brandId === 'vocaflow' && x.intent !== 'retired')) {
+      const corpus = MARKET_SERIES_BY_KIND[s.kind]
+      if (corpus == null) continue
+      const ours = SERIES_CATALOG.filter(
+        (x) => x.brandId === 'vocaflow' && x.kind === s.kind && x.intent !== 'retired',
+      ).length
+      expect(ours, `${s.kind}(전 학령) 이 코퍼스 칸을 넘었다`).toBeLessThanOrEqual(corpus)
     }
     const cov = portfolioCoverage(SERIES_CATALOG)
     expect(cov.ours).toBeLessThan(cov.market)
+  })
+
+  it('새 칸은 조사 분모에서 오고 출처를 적는다 — 코퍼스에 없는 칸을 지어 넣지 않는다', () => {
+    for (const kind of ['phonics', 'grammar', 'writing', 'integrated', 'exam']) {
+      expect(MARKET_SERIES_BY_KIND[kind], `${kind} 이 코퍼스 분모에 지어 넣어졌다`).toBeUndefined()
+      expect(MARKET_DENOMINATOR_BY_KIND[kind]?.source).toBe('survey')
+    }
+    // 조사가 센 칸은 survey · 조사가 못 센 칸 중 코퍼스에 있는 것(내신)은 corpus.
+    expect(MARKET_DENOMINATOR_BY_KIND.reading?.source).toBe('survey')
+    expect(MARKET_DENOMINATOR_BY_KIND.school).toEqual({ market: 1, source: 'corpus' })
+    // 어느 학교급도 못 센 칸은 null 로 남는다.
+    expect(MARKET_DENOMINATOR_BY_KIND.integrated?.market).toBeNull()
+    expect(MARKET_DENOMINATOR_BY_KIND.writing?.market).toBe(2)
+  })
+
+  it('빈 카탈로그에서도 칸이 다 남는다 — 시리즈 수 0 에서 돈다', () => {
+    const gaps = seriesGaps([])
+    expect(gaps.map((g) => g.kind).sort()).toEqual(Object.keys(MARKET_DENOMINATOR_BY_KIND).sort())
+    expect(gaps.every((g) => g.ours === 0)).toBe(true)
+    expect(portfolioCoverage([])).toMatchObject({ ours: 0, source: 'survey', corpus: MARKET_SERIES_TOTAL })
   })
 
   it('막힌 칸은 지워지지 않고 이유를 달고 남는다', () => {
@@ -141,7 +176,7 @@ describe('카탈로그가 계약을 지킨다', () => {
 
   it('kind 가 시장 분포의 키 안에 있다 — 없는 칸에 앉으면 분모가 안 붙는다', () => {
     for (const s of SERIES_CATALOG) {
-      expect(Object.keys(MARKET_SERIES_BY_KIND), `${s.id}`).toContain(s.kind)
+      expect(Object.keys(MARKET_DENOMINATOR_BY_KIND), `${s.id}`).toContain(s.kind)
     }
   })
 })

@@ -53,9 +53,30 @@ const BAND_STAGE: Record<string, SchoolStage> = {
   '고3 / 수능 상위': 'high',
 }
 
+/**
+ * 브랜드 포트폴리오 새 권의 대상 표기 — `level-scale.ts audienceLabel` 의 형식
+ * 「{실제 수준} · 선행 {선행 수준}」(예 「초4~5 · 선행 초1~2」 · 「7세~초1 · 선행 6세」).
+ *
+ * ⚠️ 새 시리즈(2026-12-05)는 `schoolBand` 자리에 옛 학령 라벨 대신 이 표기를 넣는다. 위 표로만
+ *   찾으면 새 권이 전부 「모르는 밴드」가 돼 **권마다 제 매대**가 선다. 그래서 형식이 코드로
+ *   정해진 이 표기만 **실제 수준의 하한**(`~` 앞)으로 매대를 고른다 — 자유 문자열 추측이 아니다.
+ *   형식이 아니면(` · 선행 ` 이 없으면) 여전히 `null` 이다.
+ */
+const AUDIENCE_LABEL = /^(.+?) · 선행 .+$/
+
+function stageOfAudience(schoolBand: string): SchoolStage | null {
+  const m = AUDIENCE_LABEL.exec(schoolBand)
+  if (!m) return null
+  const low = m[1]!.split('~')[0]!.trim()
+  if (/^\d+세$/.test(low) || low.startsWith('초')) return 'elementary'
+  if (low.startsWith('중')) return 'middle'
+  if (low.startsWith('고')) return 'high'
+  return null
+}
+
 /** 모르는 밴드는 `null` — 화면이 그 사실을 알고 처리한다(추측해서 꽂지 않는다). */
 export function stageOf(schoolBand: string): SchoolStage | null {
-  return BAND_STAGE[schoolBand] ?? null
+  return BAND_STAGE[schoolBand] ?? stageOfAudience(schoolBand)
 }
 
 export interface StageGroup {

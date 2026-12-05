@@ -14,6 +14,10 @@
 //   평가원이 안 내는 유형이라 짝이 없는 것이 사실이고, 그것을 미달로 세면 초등 권은 영영
 //   발주가 안 된다.
 
+import { readFileSync } from 'node:fs'
+import { dirname, join } from 'node:path'
+import { fileURLToPath } from 'node:url'
+
 import { renderToString } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
 
@@ -50,9 +54,14 @@ function volume(over: Partial<OrderVolume> = {}): OrderVolume {
   return {
     seriesId: 'vocab',
     brand: 'Vocaflow Vocab',
+    brandId: 'vocaflow',
     accent: '#8B5CF6',
     step: 6,
+    totalSteps: 6,
     schoolBand: '고2',
+    vLevels: [6],
+    levelLabel: 'V6 · 중3 · 선행 중1',
+    role: '기본',
     title: 'Vocaflow Vocab Master',
     recipe: '문맥에서 고르기 + 본문 어휘 + 빈칸에 쓰기.',
     items: types.reduce((n, t) => n + (t.items ?? 0), 0),
@@ -97,6 +106,17 @@ describe('새 교재 만들기 — 관문', () => {
     expect(g[0]!.pass).toBe(false)
     expect(g[0]!.why).toContain('48개 모자란다')
     expect(g[0]!.commands[0]!.cmd).toContain('--band 6')
+  })
+
+  it('재고 드레인의 --band 는 V 단이다 — 새 시리즈의 권 번호(step)를 넣지 않는다', () => {
+    // Phonics 3권이 V2 면 드레인도 조판도 V2 다 — 조판기는 resolveVolumeTarget 으로 V 에서 권을 찾는다.
+    const v = volume({ seriesId: 'dot-phonics', step: 3, vLevels: [2], types: [asset({ items: 0, explained: 0 })] })
+    const cmds = judgeGates(v, ITEMS, UNITS).flatMap((g) => g.commands.map((c) => c.cmd))
+    const drains = cmds.filter((c) => /store-new-types|write-drain-export|explain-drain-export/.test(c))
+    expect(drains.length).toBeGreaterThan(0)
+    for (const c of drains) expect(c, c).toContain('--band 2')
+    expect(renderCommand(v, UNITS)).toContain('--series dot-phonics --band 2')
+    expect(renderCommand(v, UNITS)).toContain('volume-dot-phonics-v2.html')
   })
 
   it('배합에 빈 유형이 있으면 문항 수가 차도 막힌다', () => {
@@ -159,8 +179,8 @@ describe('새 교재 만들기 — 조판 명령', () => {
   })
 
   it('권이 다르면 명령도 다르다 — 예시 한 줄을 돌려주지 않는다', () => {
-    const a = renderCommand(volume({ seriesId: 'reading', step: 3 }), UNITS)
-    const b = renderCommand(volume({ seriesId: 'syntax', step: 7 }), UNITS)
+    const a = renderCommand(volume({ seriesId: 'reading', step: 3, vLevels: [3] }), UNITS)
+    const b = renderCommand(volume({ seriesId: 'syntax', step: 7, vLevels: [7] }), UNITS)
     expect(a).not.toBe(b)
     expect(a).toContain('--series reading --band 3')
     expect(b).toContain('--series syntax --band 7')
@@ -199,7 +219,9 @@ describe('새 교재 만들기 — 화면', () => {
     unitsPerBook: UNITS,
     itemsPerUnit: ITEMS / UNITS,
     unitsRange: { min: 5, p25: 7, median: UNITS, p75: 12, max: 29 },
-    seriesList: [{ id: 'reading', brand: 'Vocaflow Reading', accent: '#2E7D5A', kind: 'reading' }],
+    seriesList: [{ id: 'reading', brand: 'Vocaflow Reading', brandId: 'vocaflow', accent: '#2E7D5A', kind: 'reading' }],
+    brandList: [{ id: 'vocaflow', name: 'Vocaflow', nameKo: '보카플로', schoolLevel: '전 학령' }],
+    levels: [{ v: 6, label: 'V6 · 중3 · 선행 중1' }],
     inventoryAt: null,
     loadError: null,
   }
@@ -247,5 +269,14 @@ describe('새 교재 만들기 — 이미 낸 권', () => {
   it('관문 수를 그대로 나른다 — 화면이 다시 세지 않는다', () => {
     expect(pressPlan(volume(), 4).note).toContain('관문 4개')
     expect(pressPlan(volume(), 3).note).toContain('관문 3개')
+  })
+})
+
+describe('수준 고르기는 옛 학령 라벨에 기대지 않는다 (REVIEW-1 C)', () => {
+  it('new/page.tsx 의 고를 수준은 V 눈금에서 온다 — schoolBand 목록으로 거르면 새 표기가 조용히 빠진다', () => {
+    const src = readFileSync(join(dirname(fileURLToPath(import.meta.url)), '..', 'new', 'page.tsx'), 'utf8')
+    const code = src.replace(/^\s*\/\/.*$/gm, '')
+    expect(code).not.toContain('schoolBand')
+    expect(code).toContain('view.levels')
   })
 })
