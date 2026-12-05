@@ -18,6 +18,11 @@ export const ROW_H = 132
 /** 걸음 점 줄의 줄 안 높이 */
 export const STEP_ROW_Y = 92
 const SHEET_ROW = 74
+/** 「먼저」 줄(첫 줄)만 한 단계 크게 — 이름 글자 · 줄 높이(검수 · 12 §4). 다음 줄들은 그만큼 내려선다 */
+export const FIRST_NAME_SIZE = 21
+export const FIRST_EXTRA = 8
+/** i 번째 자리 줄의 윗변 — 첫 줄 아래는 FIRST_EXTRA 만큼 내려선다 */
+export const rowYOf = (rowsTop: number, i: number) => rowsTop + i * ROW_H + (i > 0 ? FIRST_EXTRA : 0)
 
 export const clamp01 = (v: number) => (v < 0 ? 0 : v > 1 ? 1 : v)
 export const lerp = (a: number, b: number, t: number) => a + (b - a) * t
@@ -73,8 +78,8 @@ export const STEP_R = 5
 const STEP_GAP = 14
 
 /** 줄 머리(이름 + 합계)가 겹치지 않는 최소 폭 */
-export function rowHeadWidth(c: SceneCell): number {
-  return textWidth(`${c.name}${c.gate ? ' ◆' : ''}`, NAME_SIZE) + COUNT_GAP + textWidth(`${c.correct}/${c.n}`, NAME_SIZE)
+export function rowHeadWidth(c: SceneCell, nameSize = NAME_SIZE): number {
+  return textWidth(`${c.name}${c.gate ? ' ◆' : ''}`, nameSize) + COUNT_GAP + textWidth(`${c.correct}/${c.n}`, NAME_SIZE)
 }
 
 /** 확인 줄 끝 · 걸음 줄 — 자리 상태(채움 · 안정)는 바꾸지 않는다. 걸음이 다 차도 같은 모양 */
@@ -114,7 +119,7 @@ function bookGeom(c: SceneCell) {
  *  selected 를 넘기지 않으면(undefined) 예전처럼 가장 큰 열린 높이 */
 export function sceneHeight(data: GuideSceneData, width: number, selected?: string | null) {
   const top = ROAD_Y + cellSize(width).h + 46
-  let max = top + data.missing.length * ROW_H
+  let max = top + data.missing.length * ROW_H + (data.missing.length > 0 ? FIRST_EXTRA : 0)
   const open = selected === undefined ? data.missing : data.missing.filter((c) => c.id === selected)
   for (const c of open) {
     const others = (data.missing.length - 1) * ROW_H
@@ -139,7 +144,7 @@ export function sceneLayout(data: GuideSceneData, width: number, selected: strin
   data.road.forEach((r, i) => { roadIndex[r.id] = i })
   const firstMissing = Math.min(...data.missing.map((c) => roadIndex[c.id] ?? n))
   // 줄은 「먼저」 칸 왼쪽에 서지만, 이름과 합계가 겹칠 만큼 좁아지지는 않는다(길이 19자리가 되며 1440 폭에서 겹쳤다)
-  const headW = Math.max(0, ...data.missing.map(rowHeadWidth))
+  const headW = Math.max(0, ...data.missing.map((c, i) => rowHeadWidth(c, i === 0 ? FIRST_NAME_SIZE : NAME_SIZE)))
   const contentRight = Math.min(width, Math.max((road[firstMissing]?.x ?? width) - 14, headW))
   const rowsTop = ROAD_Y + cs.h + 46
   const a = clamp01(p)
@@ -153,7 +158,7 @@ export function sceneLayout(data: GuideSceneData, width: number, selected: strin
     const rg = responseGeom(sel, width)
     const bg = bookGeom(sel)
     frameH = lerp(rg.h, bg.h, b)
-    const from: Box = { x: 0, y: rowsTop + si * ROW_H, w: contentRight, h: ROW_H - 8 }
+    const from: Box = { x: 0, y: rowYOf(rowsTop, si), w: contentRight, h: ROW_H - 8 + (si === 0 ? FIRST_EXTRA : 0) }
     frame = { x: lerp(from.x, 0, a), y: lerp(from.y, rowsTop, a), w: lerp(from.w, width, a), h: lerp(from.h, frameH, a) }
   }
 
@@ -161,7 +166,7 @@ export function sceneLayout(data: GuideSceneData, width: number, selected: strin
   const rows: Record<string, Box> = {}
   let k = 0
   data.missing.forEach((c, i) => {
-    const base: Box = { x: 0, y: rowsTop + i * ROW_H, w: contentRight, h: ROW_H - 8 }
+    const base: Box = { x: 0, y: rowYOf(rowsTop, i), w: contentRight, h: ROW_H - 8 + (i === 0 ? FIRST_EXTRA : 0) }
     if (!sel || c.id === sel.id) { rows[c.id] = c.id === sel?.id && frame ? frame : base; return }
     const open: Box = { ...base, y: rowsTop + frameH + 20 + k * ROW_H }
     k++
@@ -182,7 +187,7 @@ export function sceneLayout(data: GuideSceneData, width: number, selected: strin
       const labelPos = { x: lerp(56, 56, b), y: lerp(yR, yB, b), size: lerp(rg.size, MARK, b) }
       if (isSel) sheetRows.push({ ...labelPos, label: s.label, correct: s.marks.filter(Boolean).length, n: s.marks.length })
       s.marks.forEach((good, m) => {
-        const p0 = { x: x0 + m * (MARK + GAP), y: rowsTop + si * ROW_H + 48, size: MARK }
+        const p0 = { x: x0 + m * (MARK + GAP), y: rowYOf(rowsTop, si) + 48, size: MARK }
         if (!isSel) { marks.push({ x: box.x + x0 + m * (MARK + GAP), y: box.y + 48, size: MARK, good, sheet: j, index: m, cell: c.id }); return }
         const p1 = { x: 56 + m * (rg.size + 8), y: yR, size: rg.size }
         const p2 = { x: 56 + m * (MARK + 6), y: yB, size: MARK }

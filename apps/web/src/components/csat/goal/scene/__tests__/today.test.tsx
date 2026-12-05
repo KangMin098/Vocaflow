@@ -9,7 +9,7 @@ import { GoalEvidencePathV2 } from '../../v2/GoalEvidencePathV2'
 import { GuideSceneV2, reasonBarsOf, reasonNoteOf, reasonSentenceOf, reasonShownOf } from '../../v2/GuideSceneV2'
 import { roadStripSays } from '../../v2/RoadStripV2'
 import { WalkScene, WALK_MARK, WALK_DOT_R } from '../WalkScene'
-import { MARK, ROW_H, STEP_R, STEP_ROW_Y, NAME_SIZE } from '../layout'
+import { MARK, ROW_H, STEP_R, STEP_ROW_Y, NAME_SIZE, FIRST_NAME_SIZE, FIRST_EXTRA, rowYOf } from '../layout'
 import { guideSceneDataOf, sceneRowsOf, SCENE_ROWS } from '../scene-data'
 import { todayStepOf } from '../../../../../lib/csat/map/v5/next-step'
 import type { SceneCell } from '../types'
@@ -46,6 +46,12 @@ describe('길 — 크게 서는 자리 셋 · 나머지는 작은 기둥', () =>
   it('검수 ④: 걸음 점 줄 아래 다음 자리 이름까지 30px 이상', () => {
     const nameTop = ROW_H + 18 - NAME_SIZE
     expect(nameTop - (STEP_ROW_Y + STEP_R)).toBeGreaterThanOrEqual(30)
+  })
+  it('「먼저」 줄만 한 단계 크게 — 이름 글자 · 줄 높이, 다음 줄은 그만큼 내려섬 · 길 높이 증가는 FIRST_EXTRA 하나', () => {
+    expect(FIRST_NAME_SIZE).toBeGreaterThan(NAME_SIZE)
+    expect(rowYOf(0, 1) - rowYOf(0, 0)).toBe(ROW_H + FIRST_EXTRA)
+    expect(rowYOf(0, 2) - rowYOf(0, 1)).toBe(ROW_H)
+    expect(FIRST_EXTRA).toBeLessThanOrEqual(12)
   })
 })
 
