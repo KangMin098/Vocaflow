@@ -40,13 +40,13 @@ export function LadderMap({ rungs, supplyAvailable, mode = 'full', focusBand = n
   const bands = focus && mode === 'compact' ? [focus] : BANDS
 
   return (
-    <div className={`grid gap-6 ${interactive && mode === 'full' ? 'lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]' : ''}`}>
+    <div className={`grid grid-cols-[minmax(0,1fr)] gap-6 ${interactive && mode === 'full' ? 'lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]' : ''}`}>
       <div>
         <div className="mb-2 flex items-end gap-2 pl-[3.25rem]">
           <span className="min-w-0 flex-1" />
           <div className="flex gap-1" aria-hidden="true">
             {bands.map((b) => (
-              <span key={b.slug} className="w-9 break-keep text-center font-display text-[11px] font-[600] text-[var(--t2)]">
+              <span key={b.slug} className="w-7 shrink-0 break-keep text-center sm:w-9 font-display text-[11px] font-[600] text-[var(--t2)]">
                 {b.label}
               </span>
             ))}
@@ -100,7 +100,7 @@ export function LadderMap({ rungs, supplyAvailable, mode = 'full', focusBand = n
                     return (
                       <span
                         key={b.slug}
-                        className={`h-9 w-9 rounded-[6px] ${
+                        className={`h-9 w-7 shrink-0 rounded-[6px] sm:w-9 ${
                           typical
                             ? 'bg-[var(--ju)]'
                             : range

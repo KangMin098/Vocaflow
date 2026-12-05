@@ -36,7 +36,7 @@ export async function LandingCurriculumIntro() {
 
   return (
     <section aria-labelledby="landing-curriculum" className="mx-auto max-w-[1360px] px-4 pb-12 pt-8 lg:px-10">
-      <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
+      <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
         <div>
           <p className="font-display text-[14px] font-[700] text-[var(--ju)]">커리큘럼</p>
           <h2 id="landing-curriculum" className="mt-3 break-keep font-display text-[32px] font-[500] leading-[1.12] text-[var(--t1)] md:text-[44px]">
