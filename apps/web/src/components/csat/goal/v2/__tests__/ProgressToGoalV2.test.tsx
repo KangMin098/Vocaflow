@@ -20,7 +20,7 @@ describe('ProgressToGoalV2', () => {
     expect(leftSays(6, 2, 2)).toBe('목표까지 남은 것: 남은 자리 2개 · 등급 4단계')
     expect(leftSays(3, 2, 6)).toBe('목표까지 남은 것: 남은 자리 6개 · 등급 1단계')
     expect(leftSays(3, 2, 2)).toBeNull()
-    expect(leftSays(2, 2, 14)).toBe('등급은 닿았지만 아직 안정 전이에요 — 남은 것: 남은 자리 14개')
+    expect(leftSays(2, 2, 14)).toBe('등급은 목표 등급이지만 아직 안정 전이에요 — 남은 것: 남은 자리 14개')
     expect(leftSays(1, 2, 0)).toBeNull()
   })
   it('그래프 · 목표선 · 표 대안 · 남은 것', () => {
@@ -35,7 +35,7 @@ describe('ProgressToGoalV2', () => {
   })
   it('도달이면 도달 표시 · 남은 것 없음', () => {
     const html = renderToString(<ProgressToGoalV2 view={viewOf({ gap: { targetGrade: 5, order: [] }, reached: { cellsMet: true, scoreMet: true } })} scoreRecords={recs as never} />)
-    expect(html).toContain('목표에 닿았어요')
+    expect(html).toContain('목표 조건을 모두 채웠어요')
     expect(html).not.toContain('progress-v2-left')
   })
   it('기록이 없으면 빈 안내', () => {

@@ -23,7 +23,7 @@ export function daysLeft(targetDate: string | null, asOf: string): number | null
 }
 
 /** 도달 표시 말(머리 · 진행 그래프가 같은 말을 쓴다) */
-export const REACHED_SAYS = '목표에 닿았어요'
+export const REACHED_SAYS = '목표 조건을 모두 채웠어요'
 export const REACHED_NEXT_SAYS = '다음 시험 결과로 한 번 더 확인해요.'
 /** 점수 조건이 아직인 까닭 — 규칙이 「두 번 · 세 번 연속」 이면 그 말, 아니면 null */
 export function scorePendingSays(r: Pick<GoalReachView['reached'], 'scoreMet' | 'scoreRule'>): string | null {
@@ -33,7 +33,7 @@ export function scorePendingSays(r: Pick<GoalReachView['reached'], 'scoreMet' | 
 /** 등급은 목표에 닿았는데 도달 전 — 남은 것을 한 줄로(채울 자리 · 점수 조건). 남은 것이 없으면 null */
 export function gradeMetSays(cellsLeft: number, scorePending: string | null): string | null {
   const left = [cellsLeft > 0 ? `남은 자리 ${cellsLeft}개` : null, scorePending].filter((x): x is string => x !== null)
-  return left.length ? `등급은 닿았지만 아직 안정 전이에요 — 남은 것: ${left.join(' · ')}` : null
+  return left.length ? `등급은 목표 등급이지만 아직 안정 전이에요 — 남은 것: ${left.join(' · ')}` : null
 }
 
 /** 남은 거리 한 줄 — 등급 단계 · 채울 칸 수 */
@@ -41,7 +41,7 @@ export function distanceSays(current: number | null, target: number | null, cell
   if (target === null) return '목표 등급을 정하면 남은 거리가 보여요.'
   if (current === null) return cellsLeft > 0 ? `남은 자리 ${cellsLeft}개 · 지금 등급은 시험 결과를 넣으면 보여요.` : '지금 등급은 시험 결과를 넣으면 보여요.'
   const steps = current - target
-  if (steps <= 0) return gradeMetSays(cellsLeft, scorePending) ?? '목표 등급에 닿았어요.'
+  if (steps <= 0) return gradeMetSays(cellsLeft, scorePending) ?? '지금 등급이 목표 등급이에요.'
   return `${steps}등급 더 올라가면 돼요${cellsLeft > 0 ? ` · 남은 자리 ${cellsLeft}개` : ''}`
 }
 

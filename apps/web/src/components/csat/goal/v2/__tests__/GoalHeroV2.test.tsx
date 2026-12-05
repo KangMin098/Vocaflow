@@ -24,9 +24,9 @@ describe('GoalHeroV2', () => {
   it('거리 한 줄', () => {
     expect(distanceSays(5, 2, 3)).toBe('3등급 더 올라가면 돼요 · 남은 자리 3개')
     expect(distanceSays(null, 2, 0)).toContain('시험 결과를 넣으면')
-    expect(distanceSays(2, 2, 0)).toBe('목표 등급에 닿았어요.')
-    expect(distanceSays(2, 2, 14)).toBe('등급은 닿았지만 아직 안정 전이에요 — 남은 것: 남은 자리 14개')
-    expect(distanceSays(2, 2, 3, '시험 결과 두 번 연속 목표 등급')).toBe('등급은 닿았지만 아직 안정 전이에요 — 남은 것: 남은 자리 3개 · 시험 결과 두 번 연속 목표 등급')
+    expect(distanceSays(2, 2, 0)).toBe('지금 등급이 목표 등급이에요.')
+    expect(distanceSays(2, 2, 14)).toBe('등급은 목표 등급이지만 아직 안정 전이에요 — 남은 것: 남은 자리 14개')
+    expect(distanceSays(2, 2, 3, '시험 결과 두 번 연속 목표 등급')).toBe('등급은 목표 등급이지만 아직 안정 전이에요 — 남은 것: 남은 자리 3개 · 시험 결과 두 번 연속 목표 등급')
     expect(distanceSays(5, null, 0)).toContain('목표 등급을 정하면')
   })
   it('지금 · 목표 · 계단 · 오늘 할 일 단추 하나', () => {
@@ -39,13 +39,13 @@ describe('GoalHeroV2', () => {
   })
   it('도달이면 계단 위 도달 블록과 다음 시험 결과로 재확인', () => {
     const h = renderToStaticMarkup(<GoalHeroV2 view={view({ reached: { cellsMet: true, scoreMet: true } })} goal={null} next={{ key: 'sheet', says: 'x', href: '#rec-h', cta: '시험 결과 넣기' }} />)
-    expect(h).toMatch(/data-testid="hero-reached"[^>]*>.*목표에 닿았어요.*다음 시험 결과로 한 번 더 확인해요/)
+    expect(h).toMatch(/data-testid="hero-reached"[^>]*>.*목표 조건을 모두 채웠어요.*다음 시험 결과로 한 번 더 확인해요/)
     expect(h.indexOf('hero-reached')).toBeLessThan(h.indexOf('hero-stairs'))
     expect(h).toContain('>다음 시험 결과 넣기</a>')
   })
   it('17:27 ② 등급은 닿았는데 도달 전이면 남은 것 한 줄(자리 · 점수 조건) · 도달 블록 없음', () => {
     const h = renderToStaticMarkup(<GoalHeroV2 view={view({ gap: { targetGrade: 3, currentGrade: 3, order: [{ cell: 'R3-D2' }, { cell: 'R2-D2' }] } as never, reached: { cellsMet: false, scoreMet: false, scoreRule: 'two_in_row' } })} goal={null} next={{ key: 'lesson', says: 'x', href: '#', cta: 'y' }} />)
-    expect(h).toContain(`등급은 닿았지만 아직 안정 전이에요 — 남은 것: 남은 자리 ${left(3)}개 · 시험 결과 두 번 연속 목표 등급`)
+    expect(h).toContain(`등급은 목표 등급이지만 아직 안정 전이에요 — 남은 것: 남은 자리 ${left(3)}개 · 시험 결과 두 번 연속 목표 등급`)
     expect(h).not.toContain('hero-reached')
   })
   it('17:27 ① 오늘 할 일 글은 좁은 폭에서 단추와 나뉘어 줄바꿈된다(말줄임 · 숨김 없음)', () => {
@@ -56,7 +56,7 @@ describe('GoalHeroV2', () => {
   })
   it('도달이면 도달 한 줄', () => {
     const h = renderToStaticMarkup(<GoalHeroV2 view={view({ reached: { cellsMet: true, scoreMet: true } })} goal={null} next={{ key: 'lesson', says: 'x', href: '#', cta: 'y' }} />)
-    expect(h).toContain('목표에 닿았어요 —')
+    expect(h).toContain('목표 조건을 모두 채웠어요 —')
   })
 })
 
@@ -71,7 +71,7 @@ describe('GoalHeroV2 — 계획 시작 전', () => {
 describe('V 19:31 — 자리 조건은 채웠고 점수만 남음', () => {
   it('cellsMet 이면 「남은 자리」 를 남은 것에 넣지 않는다(도달 규칙과 같은 말)', () => {
     const h = renderToStaticMarkup(<GoalHeroV2 view={view({ gap: { targetGrade: 3, currentGrade: 1, order: [{ cell: 'R3-D2' }] } as never, reached: { cellsMet: true, scoreMet: false, scoreRule: 'three_in_row' } })} goal={null} next={{ key: 'lesson', says: 'x', href: '#', cta: 'y' }} />)
-    expect(h).toContain('등급은 닿았지만 아직 안정 전')
+    expect(h).toContain('등급은 목표 등급이지만 아직 안정 전')
     expect(h).not.toContain('남은 자리')
   })
 })

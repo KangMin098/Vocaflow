@@ -43,7 +43,7 @@ export function GradeTurn({ grade, off = false }: { grade: number | null; off?: 
   return (
     <span className="relative inline-flex overflow-hidden align-bottom" data-testid="head-grade" data-turned={prev !== null ? prev : undefined}>
       <AnimatePresence mode="popLayout" initial={false}>
-        <motion.span key={now} initial={{ y: '100%', opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: '-100%', opacity: 0 }} transition={{ duration: 0.3, ease: 'easeOut' }}>{now}</motion.span>
+        <motion.span key={now} initial={reduce ? { opacity: 0 } : { y: '100%', opacity: 0 }} animate={reduce ? { opacity: 1 } : { y: 0, opacity: 1 }} exit={reduce ? { opacity: 0 } : { y: '-100%', opacity: 0 }} transition={{ duration: reduce ? 0.15 : 0.3, ease: 'easeOut' }}>{now}</motion.span>
       </AnimatePresence>
       {prev !== null && <span className="sr-only" role="status">지난번 {prev}등급에서 {text}으로 바뀌었어요</span>}
     </span>
