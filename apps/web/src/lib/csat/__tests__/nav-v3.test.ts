@@ -22,7 +22,7 @@ describe('메뉴 v3', () => {
     const want: Record<string, string> = {
       '/csat': 'today', '/csat/space': 'today', '/csat/goal': 'map', '/csat/goal/lesson/x/x': 'map', '/csat/map-plan': 'map',
       '/csat/browse': 'kice', '/csat/item/x': 'kice', '/csat/practice': 'kice', '/csat/practice/x': 'kice', '/csat/patterns': 'kice',
-      '/csat/learn/x': 'kice', '/csat/factory/x': 'kice', '/csat/dissect': 'kice', '/csat/listening': 'kice',
+      '/csat/learn/x': 'kice', '/csat/factory/x': 'kice', '/csat/dissect': 'kice', '/csat/listening': 'kice', '/csat/bundle': 'kice', '/csat/bundle/x': 'kice',
       '/csat/formulas': 'note', '/csat/criteria': 'note', '/csat/record': 'note', '/csat/diagnosis': 'note', '/csat/diagnosis/attempts/new': 'note',
     }
     const routes = pages(APP).map(routeOf)

@@ -16,7 +16,7 @@ import { BundleFlow } from '@/components/csat/bundle/BundleFlow'
 import { CsatShell } from '@/components/csat/home/CsatShell'
 import { loadBoundJudgmentItem } from '@/app/api/csat/item/[slug]/judgment/bound-item'
 import { judgeFirstEligible } from '@/lib/csat/attempts/answer-server'
-import { bundlesEnabled, getBundle, publicBundleOf, type ItemServerInfo } from '@/lib/csat/bundles/load'
+import { bundleEntries, bundlesEnabled, getBundle, publicBundleOf, type ItemServerInfo } from '@/lib/csat/bundles/load'
 import { itemRevealDecision } from '@/lib/csat/embargo-gate'
 import { isKiceExam } from '@/lib/csat/exam-id'
 import { KICE_ARCHIVE_URL, kiceSourceOf } from '@/lib/csat/kice-source'
@@ -80,7 +80,7 @@ export default async function CsatBundlePage({ params }: { params: Promise<{ id:
 
   return (
     <CsatShell place="item" exams={await railExams()} pill={<><BookOpen size={13} aria-hidden="true" />기출 묶음</>}>
-      <BundleFlow bundle={bundle} signedIn={viewer != null} paperCatalog={catalog} />
+      <BundleFlow bundle={bundle} signedIn={viewer != null} paperCatalog={catalog} entries={bundleEntries()} />
     </CsatShell>
   )
 }

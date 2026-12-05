@@ -256,9 +256,72 @@ export function GateScene({ gate, pass, choice, answer, beat = null, caption = n
   )
 }
 
+// ── 순서 — 단락 사슬: 머리 단서가 앞 단락 꼬리에 걸린다(지시문 8 §2) ─────────
+// 박자 i = i번째 이음매가 걸린다. 걸 고리가 없는 이음매(bare)는 숨기지 않고 「내용으로 잇는다」로 보인다.
+export function ChainScene({ pairs, answer, beat = null, caption = null }: { pairs: BundlePair[]; answer: number | null; beat?: number | null; caption?: ReactNode | null }) {
+  const [replay, setReplay] = useState(0)
+  const total = pairs.length
+  const shown = useBeats(total, beat, replay)
+  const settled = useSettled(shown)
+  const lock = settled >= total
+  const ends = (k: string) => k.split('→').map((x) => x.trim())
+  const order = pairs.length ? [ends(pairs[0].k)[0], ...pairs.map((p) => ends(p.k)[1] ?? '')] : []
+  const cur = pairs[shown - 1]
+  const announce = shown === 0
+    ? '단락마다 머리를 앞 단락 꼬리에 걸어 봅니다.'
+    : lock
+      ? `${order.join(' → ')} — 정답 ${circled(answer)}.`
+      : cur
+        ? cur.link === 'bare'
+          ? `${cur.k}: 걸 고리가 없다 — 「${cur.from}」를 내용으로 「${cur.to}」에 잇는다.`
+          : `${cur.k}: 머리 「${cur.from}」가 앞 꼬리 「${cur.to}」에 걸린다.`
+        : ''
+  return (
+    <Stage testId="bundle-transform" data={{ beat: shown, total, lock, chain: true }} caption={caption} announce={announce} onReplay={() => setReplay((r) => r + 1)} label="단락이 앞 단락에 걸리는 장면">
+      <ol className={styles.chain}>
+        {order.map((name, i) => {
+          const p = i > 0 ? pairs[i - 1] : null
+          const on = i === 0 || shown >= i
+          return (
+            <li key={name + i} className={styles.chainItem} data-on={on}>
+              {p ? (
+                <div className={styles.chainLink} data-link={p.link ?? 'cue'} data-on={shown >= i}>
+                  {p.link === 'bare' ? (
+                    <span className="break-keep">
+                      <b>걸 고리가 없다</b> → 내용으로 잇는다 · {p.to}
+                    </span>
+                  ) : (
+                    <span className="break-keep">
+                      <span aria-hidden="true">↶</span> 앞 꼬리에 걸림 · {p.to}
+                    </span>
+                  )}
+                </div>
+              ) : null}
+              <div className={styles.chainBlock} data-on={on}>
+                <span className={styles.chainName}>{name}</span>
+                {p ? (
+                  <Token id={`c${i}`} at="src" kind={p.link === 'bare' ? 'ghost' : 'ask'} en={isEn(p.from)}>
+                    {p.from}
+                  </Token>
+                ) : null}
+              </div>
+            </li>
+          )
+        })}
+      </ol>
+      <div className={styles.lock} data-on={lock} aria-hidden={!lock}>
+        <span className={styles.ring} data-testid="bundle-answer">{lock ? circled(answer) : ''}</span>
+        <span className="break-keep">{order.join(' → ')}</span>
+      </div>
+    </Stage>
+  )
+}
+
 export function AnswerScene(props: { reveal: ItemReveal; answer: number | null; beat?: number | null; sentences?: number[]; caption?: ReactNode | null }) {
   const g = props.reveal.gate
   if (g) return <GateScene gate={g} pass={g.answer} choice={props.answer} answer={props.answer} beat={props.beat} caption={props.caption} />
+  const chain = props.reveal.pairs?.answer ?? []
+  if (chain.length && chain.every((p) => p.link)) return <ChainScene pairs={chain} answer={props.answer} beat={props.beat} caption={props.caption} />
   return <PairAnswerScene {...props} />
 }
 

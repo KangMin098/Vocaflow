@@ -71,6 +71,8 @@ export interface BundlePair {
   k: string
   lid?: string
   hook?: 'back' | 'fwd'
+  /** 순서: 단락 이음매 — cue = 머리 단서(지시어 · 연결어 · 정관사)가 앞 단락 꼬리에 걸린다 · bare = 걸 고리가 없어 내용으로 잇는다 */
+  link?: 'cue' | 'bare'
 }
 
 /** 오답이 근거에서 어긋나는 짝 — keep 은 그대로 따라간 부분, from → to 는 갈라져 바뀐 부분, kind 는 무엇이 바뀌었나 */

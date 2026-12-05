@@ -5,7 +5,7 @@
 // 어느 /csat 화면이든 navOf 가 메뉴 하나를 돌려준다(길 잃은 화면 0 — 회귀 nav-v3.test.ts).
 
 export type MenuId = 'today' | 'map' | 'kice' | 'note'
-export interface NavSub { id: string; label: string; href: string; match: (p: string, q: URLSearchParams) => boolean }
+export interface NavSub { id: string; label: string; href: string; match: (p: string, q: URLSearchParams) => boolean; /** 기능 스위치 뒤의 갈래 — 켜졌을 때만 보인다 */ flag?: 'bundles' }
 export interface NavTab { id: string; label: string; href: string; subs?: NavSub[]; match: (p: string, q: URLSearchParams) => boolean }
 export interface NavMenu { id: MenuId; label: string; href: string; tabs: NavTab[] }
 
@@ -41,9 +41,10 @@ export const MENUS: NavMenu[] = [
       { id: 'find', label: '찾기', href: '/csat/browse', match: (p, q) => at('/csat/browse', '/csat/item')(p) || (p === '/csat' && (q.has('need') || q.has('tab'))) },
       { id: 'continue', label: '이어서 · 복습', href: '/csat?view=continue', match: (p, q) => p === '/csat' && q.get('view') === 'continue' },
       {
-        id: 'practice', label: '유형 연습', href: '/csat/practice', match: at('/csat/practice', '/csat/patterns', '/csat/learn', '/csat/factory'),
+        id: 'practice', label: '유형 연습', href: '/csat/practice', match: at('/csat/practice', '/csat/patterns', '/csat/learn', '/csat/factory', '/csat/bundle'),
         subs: [
           { id: 'practice', label: '연습', href: '/csat/practice', match: at('/csat/practice', '/csat/learn', '/csat/factory') },
+          { id: 'bundle', label: '묶음으로 배우기', href: '/csat/bundle', match: at('/csat/bundle'), flag: 'bundles' },
           { id: 'patterns', label: '유형별 오답', href: '/csat/patterns', match: at('/csat/patterns') },
         ],
       },

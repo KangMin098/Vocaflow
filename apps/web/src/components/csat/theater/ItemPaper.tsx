@@ -99,6 +99,11 @@ function cachedCovers(cached: CachedPaper | null, examId: string, nos: readonly 
   })
 }
 
+/** 이 기기에 그 회차 문제지가 이미 놓였나 — 내려받거나 뽑지 않는다(묶음 목록의 「시험지 준비」 · 지시문 8 §3) */
+export async function paperOnDevice(examId: string, nos: readonly number[]): Promise<boolean> {
+  return cachedCovers(await loadPaper(examId, REFLOW_VERSION), examId, nos)
+}
+
 /**
  * 회차 문제지를 미리 연다 — 묶음 시작 화면이 필요한 회차를 한 번에 준비한다. 기기에 있으면 그대로,
  * 개발 서버면 로컬 문제지를 한 번 뽑는다. 열 수 있으면 true(문항 화면 동작은 바뀌지 않는다 — 같은 길을 먼저 탈 뿐).
