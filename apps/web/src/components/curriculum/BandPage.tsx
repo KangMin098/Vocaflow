@@ -14,6 +14,7 @@ import { LadderMap } from '@/components/curriculum/LadderMap'
 import { WRAP } from '@/components/marketing/sections'
 import { bandBySlug, nearRange, nextBand, shelfRange, typicalLabel, type BandSlug } from '@/lib/curriculum/bands'
 import {
+  loadBandOpenCounts,
   loadBandShelf,
   loadCurriculum,
   loadPictureBookCandidates,
@@ -66,19 +67,22 @@ export async function BandPage({ slug }: { slug: BandSlug }) {
   }
   const empty: CurriculumData = { rungs: [], supplyAvailable: false, levelsAvailable: false }
   const wantsPictureBooks = slug === 'preschool' || slug === 'elementary'
-  const [data, shelf, my, excerpts, pictureCandidates] = await Promise.all([
+  const [data, shelf, my, excerpts, pictureCandidates, shelfCounts] = await Promise.all([
     db ? loadCurriculum(db) : Promise.resolve(empty),
-    db ? loadBandShelf(db, range.min, range.max, 8) : Promise.resolve<ShelfBook[] | null>(null),
+    db ? loadBandShelf(db, def.band, range.min, range.max, 8) : Promise.resolve<ShelfBook[] | null>(null),
     loadMyPosition(),
     db ? loadRungExcerpts(db) : Promise.resolve<RungExcerpt[]>([]),
     db && wantsPictureBooks ? loadPictureBookCandidates(db) : Promise.resolve<number | null>(null),
+    db ? loadBandOpenCounts(db, def.band, range.min, range.max) : Promise.resolve(null),
   ])
   const next = nextBand(def.band)
   const inRange = data.supplyAvailable ? data.rungs.filter((r) => r.level >= range.min && r.level <= range.max && r.supply) : []
-  const open = data.supplyAvailable
+  // 책·글 수는 구간 서가 규칙(지시함 ⑩-2)을 건 수다 — 칸 범위 발행 수 가운데 이 구간 기본 서가에 오르는 것만.
+  const open =
+    data.supplyAvailable && shelfCounts && shelfCounts.book !== null && shelfCounts.article !== null
     ? {
-        book: inRange.reduce((n, r) => n + r.supply!.book.published, 0),
-        article: inRange.reduce((n, r) => n + r.supply!.article.published, 0),
+        book: shelfCounts.book,
+        article: shelfCounts.article,
         word_set: inRange.reduce((n, r) => n + r.supply!.word_set.published, 0),
       }
     : null

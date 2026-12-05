@@ -168,7 +168,7 @@ function compareIllustratedPopularity(a: PublishedBook, b: PublishedBook) {
   return illustrated || nullsLast(a.popularity_rank, b.popularity_rank, 1)
 }
 
-export function BooksExplorer({ books, showcase = [], userVLevel, userDiagnosed, userMastery, showAll = false, header, feature }: Props) {
+export function BooksExplorer({ books: catalog, showcase = [], userVLevel, userDiagnosed, userMastery, showAll = false, header, feature }: Props) {
   const router = useRouter()
   const diagnosed = userDiagnosed ?? userVLevel >= 1
   const ctx = useMemo(() => ({ userVLevel, userMastery }), [userVLevel, userMastery])
@@ -177,6 +177,9 @@ export function BooksExplorer({ books, showcase = [], userVLevel, userDiagnosed,
   const { searchParams, setParams } = useShelfUrlState()
 
   const [filters, setFiltersState] = useState<BookFilters>(() => readFilters(searchParams))
+  // 구간 서가(지시함 ⑩-2) — shelf_hidden 책(고등·일반의 kids)은 기본 목록에서 빼고, 검색어가 있을 때만 연다.
+  const searching = filters.search.trim() !== ''
+  const books = useMemo(() => (searching ? catalog : catalog.filter((b) => !b.shelf_hidden)), [catalog, searching])
   const [sort, setSortState] = useState<BookSort>(
     () => readEnumParam<BookSort>(searchParams, 'sort', SORT_KEYS) ?? 'popular',
   )

@@ -12,6 +12,9 @@ import 'server-only'
 
 import type { SupabaseClient } from '@supabase/supabase-js'
 
+import type { AudienceBand } from '@/lib/learner/audience'
+import { applyBandShelf, isOnShelf, type AgeBand } from '@/lib/learner/band-shelf'
+
 import { MAX_LEVEL, RUNG_LEVELS } from './bands'
 import { pickExcerpt, tokenize, type RungExcerpt } from './excerpt'
 import {
@@ -170,28 +173,76 @@ export interface ShelfBook {
   level: number
 }
 
-/** 이 칸 범위에서 읽히는 발행 도서 — 못 읽으면 null, 없으면 빈 목록 */
-export async function loadBandShelf(client: unknown, min: number, max: number, limit = 8): Promise<ShelfBook[] | null> {
-  const db = asDb(client)
+const ageOf = (v: unknown): AgeBand | null =>
+  v === 'kids' || v === 'teen' || v === 'all' || v === 'adult' ? v : null
+
+function clampRange(min: number, max: number): { lo: number; hi: number } {
   const lo = Math.max(0, Math.min(MAX_LEVEL, min))
-  const hi = Math.max(lo, Math.min(MAX_LEVEL, max))
+  return { lo, hi: Math.max(lo, Math.min(MAX_LEVEL, max)) }
+}
+
+/**
+ * 이 칸 범위에서 읽히는 발행 도서 — 구간 서가 규칙(`band-shelf`, 지시함 ⑩-2)을 건 기본 서가.
+ * 못 읽으면 null, 없으면 빈 목록. 칸 오름차순 → 같은 칸 안에서 서가 우선순위 → 제목.
+ */
+export async function loadBandShelf(
+  client: unknown,
+  audience: AudienceBand,
+  min: number,
+  max: number,
+  limit = 8,
+): Promise<ShelfBook[] | null> {
+  const db = asDb(client)
+  const { lo, hi } = clampRange(min, max)
   const rows = await safe<Record<string, unknown>[]>('library_books 서가', () =>
     db
       .from('library_books')
-      .select('title, author, readable_from_v')
+      .select('title, author, readable_from_v, age_band')
       .eq('status', 'published')
       .gte('readable_from_v', lo)
       .lte('readable_from_v', hi)
       .order('readable_from_v')
       .order('title')
-      .limit(limit),
+      .limit(1000),
   )
   if (!rows) return null
-  return rows.flatMap((r) => {
+  const books = rows.flatMap((r) => {
     const title = str(r['title'])
     const level = num(r['readable_from_v'])
-    return title && level !== null ? [{ title, author: str(r['author']), level }] : []
+    return title && level !== null ? [{ title, author: str(r['author']), level, age_band: ageOf(r['age_band']) }] : []
   })
+  return applyBandShelf(audience, books)
+    .sort((a, b) => a.level - b.level)
+    .slice(0, limit)
+    .map(({ title, author, level }) => ({ title, author, level }))
+}
+
+/**
+ * 「지금 열린 자료」 책·글 수 — 이 칸 범위의 발행 자료 가운데 이 구간 기본 서가에 오르는 것만 센다.
+ * 각각 못 읽으면 null(0 으로 접지 않는다).
+ */
+export async function loadBandOpenCounts(
+  client: unknown,
+  audience: AudienceBand,
+  min: number,
+  max: number,
+): Promise<{ book: number | null; article: number | null }> {
+  const db = asDb(client)
+  const { lo, hi } = clampRange(min, max)
+  const read = (table: 'library_books' | 'library_articles') =>
+    safe<Record<string, unknown>[]>(`${table} 구간 서가 수`, () =>
+      db
+        .from(table)
+        .select('age_band')
+        .eq('status', 'published')
+        .gte('readable_from_v', lo)
+        .lte('readable_from_v', hi)
+        .limit(5000),
+    )
+  const [books, articles] = await Promise.all([read('library_books'), read('library_articles')])
+  const count = (rows: Record<string, unknown>[] | null) =>
+    rows ? rows.filter((r) => isOnShelf(audience, ageOf(r['age_band']))).length : null
+  return { book: count(books), article: count(articles) }
 }
 
 /** 사전 표제어 실측 총수(`shared_dictionary`) — 못 읽으면 null */

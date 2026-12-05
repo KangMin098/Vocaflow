@@ -16,6 +16,8 @@ import { applyBookCatalogGate } from '@/lib/library/publish-gate';
 import { isReadingDoneStatus } from '@/lib/library/reading-lifecycle';
 import { fetchPublishedBookWordSetCounts } from '@/lib/library/word-set-counts';
 import type { PublishedBook } from '@/lib/library/published-book';
+import { asAudienceBand, shelveForBand } from '@/lib/library/band-shelf-catalog';
+import type { AudienceBand } from '@/lib/learner/audience';
 import { reviewedBookShowcase, reviewedBookIllustrationStatus } from '@/lib/reader/reviewed-book-illustrations';
 
 /** 만화 히어로에 노출할 최대 도서 수 (커버 조회 상한과 동일) */
@@ -52,16 +54,19 @@ export default async function LibraryBooksPage({
   let userDiagnosed = false;
   // 학습자 단계 — 추천 길이/cold-start 가중 (user_stats 미존재 시 cold)
   let userMastery: 'cold' | 'warm' | 'hot' = 'cold';
+  // 구간 서가(지시함 ⑩-2) — 학습자 구간을 모르면 목록을 거르지 않는다.
+  let audienceBand: AudienceBand | null = null;
   const {
     data: { user },
   } = await client.auth.getUser();
   if (user) {
     const { data: profile } = await client
       .from('user_profiles')
-      .select('current_v_level, v_level_diagnosed_at')
+      .select('current_v_level, v_level_diagnosed_at, audience_band')
       .eq('user_id', user.id)
       .maybeSingle();
-    const prof = profile as { current_v_level: number | null; v_level_diagnosed_at: string | null } | null;
+    const prof = profile as { current_v_level: number | null; v_level_diagnosed_at: string | null; audience_band?: string | null } | null;
+    audienceBand = asAudienceBand(prof?.audience_band);
     userVLevel = prof?.current_v_level ?? 0;
     // 진단 여부 = 진단 시각이 있거나 V1 이상 (V0 으로 진단받은 학습자도 진단 완료)
     userDiagnosed = prof?.v_level_diagnosed_at != null || userVLevel > 0;
@@ -110,13 +115,15 @@ export default async function LibraryBooksPage({
               //   권당 수십 KB짜리 챕터 매핑을 싣고 오기 때문이다. 아래에서 id 만 따로 받는다.
               'id, title, author, cefr_level, cefr_band, book_v_level, readable_from_v, ' +
                 'word_count, chapter_count, reading_minutes, cover_from, cover_to, cover_image_url, lexical_coverage, ' +
-                'is_picture_book, published_at, curation_metadata',
+                'is_picture_book, published_at, curation_metadata, shelf_age:age_band',
             ),
         )
           .order('published_at', { ascending: false })
           .range(from, to),
       '도서 카탈로그',
     );
+    // 구간 서가 — 검색에서도 안 열릴 책은 빼고, 기본 목록에서만 빠질 책(고등·일반의 kids)은 shelf_hidden 으로 넘긴다.
+    books = shelveForBand(audienceBand, books, (b) => b.shelf_age);
   } catch {
     // 실패를 빈 목록으로 뭉개지 않는다 — 화면이 「아직 없어요」 대신 「못 불러왔어요」를 말한다.
     catalogFailed = true;

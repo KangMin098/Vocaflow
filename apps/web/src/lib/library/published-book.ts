@@ -37,6 +37,10 @@ export interface PublishedBook {
   est_basis?: string | null
   est_cefr?: string | null
   age_band?: string | null
+  /** `library_books.age_band`(kids·teen·all·adult) — 구간 서가 규칙용. 위 age_band(큐레이션 "10+" 텍스트)와 다르다 */
+  shelf_age?: string | null
+  /** 학습자 구간의 기본 서가에서는 빠지고 검색으로만 열리는 책 */
+  shelf_hidden?: boolean
   genre_norm?: string | null
   /**
    * 챕터 난이도 분포 (V레벨 → 챕터 수). `curation_metadata.chapter_v_hist`.
