@@ -15,7 +15,27 @@ pnpm dlx tsx scripts/textbook/write-drain-import.mjs --band 1 --dir scripts/segm
 pnpm dlx tsx scripts/acp/reprocess.mjs --missing-vocab --commit    # 어휘·밴드 → 이후 compute_article_coverage 로 lexical_coverage·readable_from_v
 ```
 
-먼저 알아 둘 점(경로를 그대로 쓰면 걸리는 것):
+### 갱신(2026-12-05) — 옵트인 옵션과 미리보기 결과
+
+위 1·3·4는 적재기 옵트인 옵션으로 풀었다(옵션 없으면 기본값 그대로 · `repaginate.mjs` `parseImportOptions` · 테스트 `scripts/textbook/__tests__/import-options.test.mjs`):
+`--no-quiz-floor`(또는 `--min-sentences N --min-words N` · 낮추면 `composed_spec.quiz_eligible=false`) · `--track low_rung_reading` · `--slot-prefix lr`(슬롯 접두 강제).
+청크는 `node scripts/segment/low-rung-texts/make-import-chunks.mjs`가 texts.json에서 다시 만든다(재실행 안전 · texts.json이 바뀌면 다시 돌리고 미리보기를 다시 본다). 출력은 `import/v0|v1|v2/chunk-01.out.json`(slot `lr1`~`lr10` → source_id `original:v<칸>-lr<n>`)에 있다.
+
+```bash
+for r in 0 1 2; do pnpm dlx tsx scripts/textbook/write-drain-import.mjs --band $r --dir scripts/segment/low-rung-texts/import/v$r --min-market 0 --no-quiz-floor --track low_rung_reading --slot-prefix lr; done   # 미리보기 (--commit 붙이면 적재)
+```
+
+미리보기(DB 쓰기 없음) 결과 — 30편 전부 넣을 수 있음 · 건너뜀 0 · 이미 있음 0:
+
+| 칸 | 지문 | 넣을 수 있음 | 건너뜀 | 새로 넣을 것 | p75 밴드 적중(참고) |
+|---|---|---|---|---|---|
+| V0 | 10 | 10 | 0 | 10 | 0/10 (V1×3 · V2×6 · V3×1) |
+| V1 | 10 | 10 | 0 | 10 | 5/10 (나머지 V2) |
+| V2 | 10 | 10 | 0 | 10 | 5/10 (나머지 V1) |
+
+밴드 적중은 적재기의 p75 예측(사전에 V0 없음 · v11 제외)이라 커버리지 게이트(95%)와 다른 자다. 막지 않으며, 적재 뒤 `compute_article_coverage`의 `readable_from_v`로 확인한다.
+
+먼저 알아 둘 점(경로를 그대로 쓰면 걸리는 것 — 처음 판단 기록):
 1. `MIN_SENTENCES=12` · `MIN_WORDS=60`(repaginate.mjs)은 문항 생성용 하한이다. V0 10편(5~8문장 · 31~40어)과 12문장이 안 되는 V1 일부는 건너뛰어진다. 이 경로로 넣으려면 하한을 끄는 옵션이 필요하다(문항 생성 대상이 아니라는 표시를 함께 둔다).
 2. 「너무 쉬움」 하한은 `--min-market 0`으로 꺼야 한다.
 3. `composed_spec.track`이 `'csat_korean'`으로 고정돼 있다. 이 글들은 `segment_low_rung`(written_by 'claude_code_drain')으로 구분하는 편이 맞다.

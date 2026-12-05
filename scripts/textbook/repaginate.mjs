@@ -18,6 +18,47 @@
 export const MIN_SENTENCES = 12
 export const MIN_WORDS = 60
 
+/** `composed_spec.track` 으로 허용하는 값. 기본은 교재 집필(`csat_korean`). */
+export const IMPORT_TRACKS = ['csat_korean', 'low_rung_reading']
+
+/**
+ * 적재기 옵트인 옵션 — **기본값은 바꾸지 않는다**(옵션 없이 돌리면 예전과 똑같다).
+ *
+ *   --min-sentences N · --min-words N   하한을 낮춘다(문항 생성 대상이 아닌 짧은 읽기 글)
+ *   --no-quiz-floor                     두 하한을 0 으로(문항 하한을 끈다)
+ *   --track <name>                      composed_spec.track (IMPORT_TRACKS 안에서만)
+ *   --slot-prefix <p>                   모든 슬롯이 p 로 시작해야 한다(기존 슬롯과 겹침 방지)
+ *
+ * 하한을 기본보다 낮추면 `quizFloorLowered=true` — 적재 행에 `quiz_eligible:false` 로 남긴다.
+ */
+export function parseImportOptions(argv) {
+  const val = (n) => {
+    const i = argv.indexOf(`--${n}`)
+    return i >= 0 ? argv[i + 1] : null
+  }
+  const num = (n, dflt) => {
+    const v = val(n)
+    if (v == null) return dflt
+    const x = Number(v)
+    if (!Number.isInteger(x) || x < 0) throw new Error(`--${n} 는 0 이상의 정수여야 한다: ${v}`)
+    return x
+  }
+  const noFloor = argv.includes('--no-quiz-floor')
+  const minSentences = noFloor ? 0 : num('min-sentences', MIN_SENTENCES)
+  const minWords = noFloor ? 0 : num('min-words', MIN_WORDS)
+  const track = val('track') ?? 'csat_korean'
+  if (!IMPORT_TRACKS.includes(track))
+    throw new Error(`--track 은 ${IMPORT_TRACKS.join(' | ')} 중 하나여야 한다: ${track}`)
+  const slotPrefix = val('slot-prefix')
+  return {
+    minSentences,
+    minWords,
+    quizFloorLowered: minSentences < MIN_SENTENCES || minWords < MIN_WORDS,
+    track,
+    slotPrefix: slotPrefix || null,
+  }
+}
+
 /**
  * 문단을 4~6문장으로 다시 나눈다.
  *
