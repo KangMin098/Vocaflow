@@ -1,0 +1,2591 @@
+{
+ "items": {
+  "M2309#32": {
+   "type_id": "R-BLANK",
+   "analysis_version": 3,
+   "passage_sha": "2569f481a904",
+   "note": {
+    "gate": {
+     "stack": "개인 팬 서술 → But, more often → 같은 애착을 가진 다른 사람들과 어울림 → 공연장 군중 → 서로 간의 애착",
+     "frame": "Much of the pleasure of fandom ___",
+     "flips": true,
+     "answer": {
+      "piece": "다른 팬과 이어짐",
+      "through": "팬덤의 즐거움은 다른 팬들과 이어지는 데서 온다",
+      "agree": true
+     },
+     "lures": {
+      "1": {
+       "piece": "스타끼리 합작",
+       "through": "팬덤의 즐거움은 스타들의 협업으로 커진다",
+       "agree": false
+      },
+      "2": {
+       "piece": "스타와 잦은 만남",
+       "through": "팬덤의 즐거움은 스타와 자주 만나는 데서 온다",
+       "agree": false
+      },
+      "3": {
+       "piece": "함께 나이 듦",
+       "through": "팬덤의 즐거움은 아이돌과 함께 나이 들며 깊어진다",
+       "agree": false
+      },
+      "5": {
+       "piece": "미디어 출연",
+       "through": "팬덤의 즐거움은 스타의 방송 출연으로 커진다",
+       "agree": false
+      }
+     }
+    },
+    "roles": [
+     "background",
+     "background",
+     "background",
+     "example",
+     "turn",
+     "blank",
+     "example",
+     "conclusion"
+    ],
+    "evidence": [
+     4
+    ],
+    "support": [
+     6,
+     7
+    ],
+    "lureSpots": {
+     "1": [
+      4
+     ],
+     "2": [
+      3
+     ],
+     "3": [
+      6
+     ],
+     "5": [
+      3,
+      7
+     ]
+    },
+    "lureHow": {
+     "1": "팬덤이라는 소재에서 지문에 없는 스타끼리의 협업을 끌어왔다",
+     "2": "개인 팬 서술의 스타와의 연결을 즐거움의 상대로 옮겼다",
+     "3": "1800년대라는 시대 표지를 함께 나이 든다는 시간 경과로 읽었다",
+     "5": "But 앞 구간의 스타라는 낱말을 빈칸으로 끌어와 방송 출연을 붙였다"
+    },
+    "pairs": {
+     "answer": [
+      {
+       "from": "other people with shared attachments",
+       "to": "other fans",
+       "k": "근거"
+      },
+      {
+       "from": "socialize around the object",
+       "to": "being connected",
+       "k": "관계"
+      },
+      {
+       "from": "Much of the pleasure of fandom",
+       "to": "But 뒤를 요약",
+       "k": "빈칸 틀",
+       "lid": "pleasure of fandom ___"
+      }
+     ],
+     "lures": {
+      "1": [
+       {
+        "from": "social contexts",
+        "to": "collaborations between stars",
+        "k": "주체",
+        "kind": "지문 밖 주체",
+        "keep": "fandom"
+       }
+      ],
+      "2": [
+       {
+        "from": "idealized connection with a star",
+        "to": "personal contact with a star",
+        "k": "상대",
+        "kind": "But 앞 구간",
+        "keep": "star"
+       }
+      ],
+      "3": [
+       {
+        "from": "Bostonians of the 1800s",
+        "to": "age together",
+        "k": "축",
+        "kind": "시대를 나이로",
+        "keep": "deepens"
+       }
+      ],
+      "5": [
+       {
+        "from": "the object of their fandom",
+        "to": "media appearances",
+        "k": "대상",
+        "kind": "But 앞 낱말",
+        "keep": "stars"
+       }
+      ]
+     }
+    }
+   },
+   "case_line": {
+    "cue": "But, more often 뒤로 팬 경험을 같은 애착을 지닌 other people 과의 어울림에 두니, 빈칸은 팬끼리 이어지는 즐거움이다",
+    "evidence": [
+     4
+    ],
+    "quotes": [
+     "But, more often",
+     "other people"
+    ]
+   },
+   "lecture": {
+    "spec": "v2.2",
+    "open": {
+     "cues": [
+      {
+       "r": "intro",
+       "t": "head",
+       "p": 500,
+       "s": [
+        "팬덤 글이 나오면 다들 스타부터 떠올려요.",
+        "「팬이면 결국 스타 얘기지.」",
+        "그 생각, 글 앞부분까지는 맞아요. 뒤까지 읽어야 판정이 나요.",
+        "팬덤이 주는 즐거움이 어디서 오는지를 다룬 글이에요."
+       ]
+      },
+      {
+       "r": "intro",
+       "t": "ability",
+       "p": 500,
+       "s": [
+        "빈칸 문장의 주어가 뭐야? // pleasure of fandom, 팬덤의 즐거움.",
+        "그 즐거움의 출처를 지문이 다른 말로 어디서 하는지 찾아서, 선지를 넣어 읽어 봐요."
+       ]
+      }
+     ]
+    },
+    "transform": {
+     "cues": [
+      {
+       "r": "evidence",
+       "t": "sentence:3",
+       "p": 700,
+       "s": [
+        "앞부분은 개인 팬을 그려요. 스타와 이어진 느낌, 추억, 수집까지.",
+        "여기까지는 혼자 즐기는 거야. 같이 하는 사람은 아직 없어."
+       ]
+      },
+      {
+       "r": "evidence",
+       "t": "sentence:4",
+       "p": 700,
+       "s": [
+        {
+         "en": "But, more often"
+        },
+        "여기서 흐름이 꺾여요. 이제 누구랑 어울린대? //",
+        {
+         "en": "other people with shared attachments"
+        },
+        "같은 걸 아끼는 다른 사람들이래."
+       ]
+      },
+      {
+       "r": "evidence",
+       "t": "sentence:6",
+       "p": 700,
+       "s": [
+        "보스턴 사람들 일기도 같은 쪽이야. 공연의 즐거움이 뭐였대? // 군중 속에 끼어 있는 거요.",
+        "무대 위 스타가 아니라 옆자리 사람들이죠."
+       ]
+      },
+      {
+       "r": "evidence",
+       "t": "sentence:7",
+       "p": 700,
+       "s": [
+        {
+         "en": "less the object of their fandom"
+        },
+        "좋아하는 대상은 덜하대요. 그럼 더한 건? // 서로에 대한 애착."
+       ]
+      },
+      {
+       "r": "evidence",
+       "t": "answer",
+       "p": 900,
+       "s": [
+        "사 번을 넣어 읽어 봐요. 즐거움은 다른 팬과 이어지는 데서 온다.",
+        "But 뒤의 어울림, 공연장 군중, 서로에 대한 애착을 한 번 더 말한 거예요.",
+        "그 말이 빈칸 뒤에 두 번이나 다시 나왔어요. 앞부분 인상만으로 고르면 놓치는 자리였죠."
+       ]
+      }
+     ],
+     "pauses": [
+      {
+       "after": "c1",
+       "ask": "pick-sentence",
+       "prompt": "방향을 튼 뒤 팬 경험이 어디에 놓인다고 한 문장을 짚어 보세요",
+       "accept": [
+        4
+       ]
+      }
+     ]
+    },
+    "lures": {
+     "1": {
+      "long": {
+       "cues": [
+        {
+         "r": "trap",
+         "t": "sentence:4",
+         "p": 600,
+         "s": [
+          "「팬덤이면 스타들 합동 무대지.」",
+          "팬덤이라는 소재만 듣고 머릿속 그림을 꺼낸 거야."
+         ]
+        },
+        {
+         "r": "eliminate",
+         "t": "reject:1",
+         "p": 400,
+         "s": [
+          "스타끼리 손잡는 장면, 지문에 있어? // 없어요. 협업이란 말 자체가 안 나와요.",
+          "But 뒤에서 어울리는 건 팬들이에요. 스타 둘이 아니라."
+         ]
+        }
+       ]
+      },
+      "short": {
+       "cues": [
+        {
+         "r": "eliminate",
+         "t": "reject:1",
+         "p": 400,
+         "s": [
+          "스타끼리 협업은 지문 어디에도 없어요.",
+          "But 뒤에 모인 건 팬들이지, 스타들이 아니에요."
+         ]
+        }
+       ]
+      }
+     },
+     "2": {
+      "long": {
+       "cues": [
+        {
+         "r": "trap",
+         "t": "sentence:3",
+         "p": 600,
+         "s": [
+          "「connection, 스타랑 이어지는 거네.」",
+          "지문에 실제로 있는 낱말이라 믿음이 갔을 거예요."
+         ]
+        },
+        {
+         "r": "eliminate",
+         "t": "reject:2",
+         "p": 400,
+         "s": [
+          "근데 그 연결은 But 앞이야, 뒤야? // 앞. 혼자 좋아하는 팬 구간이야.",
+          "But 뒤로 가면 연결의 상대가 other people 로 바뀌어요.",
+          "빈칸은 그 뒤쪽을 받는 자리라서, 스타와 자주 만난다는 말은 들어갈 데가 없어요."
+         ]
+        }
+       ]
+      },
+      "short": {
+       "cues": [
+        {
+         "r": "eliminate",
+         "t": "reject:2",
+         "p": 400,
+         "s": [
+          "스타와의 연결은 But 앞, 혼자 좋아하는 팬 얘기예요.",
+          "뒤에서 이어지는 상대는 다른 팬들이죠."
+         ]
+        }
+       ]
+      }
+     },
+     "3": {
+      "long": {
+       "cues": [
+        {
+         "r": "trap",
+         "t": "sentence:6",
+         "p": 600,
+         "s": [
+          "옛날 연도가 나오니까 세월이 먼저 떠올랐지.",
+          "「1800년대면 함께 늙는 얘기.」"
+         ]
+        },
+        {
+         "r": "eliminate",
+         "t": "reject:3",
+         "p": 400,
+         "s": [
+          "그 일기가 즐거움이라고 적은 건 뭐야? // 공연장 군중 속에 있던 거요.",
+          "시대는 배경일 뿐이고, 나이 드는 얘기는 한 줄도 없어요."
+         ]
+        }
+       ]
+      },
+      "short": {
+       "cues": [
+        {
+         "r": "eliminate",
+         "t": "reject:3",
+         "p": 400,
+         "s": [
+          "보스턴 일기가 말한 건 군중이지 세월이 아니에요.",
+          "함께 늙는다는 말은 지문에 없어요."
+         ]
+        }
+       ]
+      }
+     },
+     "5": {
+      "long": {
+       "cues": [
+        {
+         "r": "trap",
+         "t": "sentence:7",
+         "p": 600,
+         "s": [
+          "「스타가 TV 나오면 신나잖아.」",
+          "상식이랑 딱 맞으니까 지문을 다시 볼 생각을 안 한 거예요."
+         ]
+        },
+        {
+         "r": "eliminate",
+         "t": "reject:5",
+         "p": 400,
+         "s": [
+          "스타가 등장하는 자리는 전부 But 앞이야.",
+          "빈칸 뒤에선 뭐라고 해? // 대상보다 서로를 더 아낀대요.",
+          "스타 쪽 무게를 지문이 직접 깎아 놨어요. 방송이란 말도 없고요."
+         ]
+        }
+       ]
+      },
+      "short": {
+       "cues": [
+        {
+         "r": "eliminate",
+         "t": "reject:5",
+         "p": 400,
+         "s": [
+          "지문은 less 로 스타 쪽 무게를 깎아요.",
+          "방송 출연은 지문 밖에서 들어온 그림이에요."
+         ]
+        }
+       ]
+      }
+     }
+    }
+   }
+  },
+  "M2309#33": {
+   "type_id": "R-BLANK",
+   "analysis_version": 4,
+   "passage_sha": "26719f13750e",
+   "note": {
+    "gate": {
+     "stack": "옛날 — 손님이 주인 · 재단사는 무명 장인 → 19세기 말 — 예술가 디자이너가 칭송받음 → 남성 예술가와 같은 창작자",
+     "frame": "Instead of the old rule that dressmaking is a craft, ___ was invented",
+     "flips": true,
+     "answer": {
+      "piece": "옷 짓기와 예술의 연결",
+      "through": "공예라는 옛 규칙 대신 옷 디자인과 예술의 연결이 새로 생겼다",
+      "agree": true
+     },
+     "lures": {
+      "1": {
+       "piece": "패스트 패션 산업",
+       "through": "공예 대신 돈 되는 패스트 패션 산업이 생겼다",
+       "agree": false
+      },
+      "2": {
+       "piece": "마케팅 존중",
+       "through": "공예 대신 마케팅 기술에 대한 존중이 생겼다",
+       "agree": false
+      },
+      "3": {
+       "piece": "전통 보존 기관",
+       "through": "공예 대신 전통 디자인을 지키는 기관이 생겼다",
+       "agree": false
+      },
+      "5": {
+       "piece": "값싼 생산 체계",
+       "through": "공예 대신 싼 옷을 만드는 체계가 생겼다",
+       "agree": false
+      }
+     }
+    },
+    "roles": [
+     "background",
+     "background",
+     "background",
+     "turn",
+     "claim",
+     "blank"
+    ],
+    "evidence": [
+     4
+    ],
+    "support": [
+     3,
+     5
+    ],
+    "lureSpots": {
+     "1": [
+      4
+     ],
+     "2": [
+      3
+     ],
+     "3": [
+      1
+     ],
+     "5": [
+      5
+     ]
+    },
+    "lureHow": {
+     "1": "패션이라는 소재에서 지문에 없는 산업 · 수익을 끌어왔다",
+     "2": "무명 장인이 유명해진 흐름을 홍보의 성공으로 읽었다",
+     "3": "옛 시절 서술이 길다는 점을 들어 전에 없던 것이라는 조건을 거슬렀다",
+     "5": "공예의 반대항을 대량 생산으로 잡아 지위 이야기를 생산 이야기로 바꿨다"
+    },
+    "pairs": {
+     "answer": [
+      {
+       "from": "the same sort of creator",
+       "to": "connection between dress-design and art",
+       "k": "근거"
+      },
+      {
+       "from": "had not been there before",
+       "to": "modern",
+       "k": "조건"
+      },
+      {
+       "from": "Instead of the old rule",
+       "to": "공예 → 새 연결",
+       "k": "빈칸 틀",
+       "lid": "Instead of craft, ___"
+      }
+     ],
+     "lures": {
+      "1": [
+       {
+        "from": "became celebrated",
+        "to": "profitable industry",
+        "k": "대상",
+        "kind": "지문 밖 화제",
+        "keep": "fashion"
+       }
+      ],
+      "2": [
+       {
+        "from": "his inspired attention",
+        "to": "marketing skills",
+        "k": "원인",
+        "kind": "원인 바꿈",
+        "keep": "respect"
+       }
+      ],
+      "3": [
+       {
+        "from": "had not been there before",
+        "to": "preserving traditional designs",
+        "k": "조건",
+        "kind": "조건 뒤집힘",
+        "keep": "designs"
+       }
+      ],
+      "5": [
+       {
+        "from": "creator",
+        "to": "producing affordable clothing",
+        "k": "축",
+        "kind": "지위를 생산으로",
+        "keep": "clothing"
+       }
+      ]
+     }
+    }
+   },
+   "case_line": {
+    "cue": "무명 장인이던 옷 짓는 이가 the same sort of creator 로 꽃피니, 빈칸은 옷 디자인과 예술의 새 연결이다",
+    "evidence": [
+     4
+    ],
+    "quotes": [
+     "the same sort of creator"
+    ]
+   },
+   "lecture": {
+    "spec": "v2.2",
+    "open": {
+     "cues": [
+      {
+       "r": "intro",
+       "t": "head",
+       "p": 500,
+       "s": [
+        "옷 이야기면 답도 돈이나 유행 쪽일 거라 짐작들 해요.",
+        "「패션이니까 산업 얘기겠지.」",
+        "이 글이 따라가는 건 돈이 아니라 사람이에요.",
+        "옷 짓는 사람이 어떤 대접을 받아 왔는지 다룬 글이에요."
+       ]
+      },
+      {
+       "r": "intro",
+       "t": "ability",
+       "p": 500,
+       "s": [
+        "빈칸 문장에서 밀려난 옛 규칙은 뭐야? // 옷 짓기는 공예라는 것.",
+        "그 자리에 들어선 새것을 지문이 어디서 이미 불렀는지 찾고, 전에 없던 것이라는 조건까지 맞춰 봐요."
+       ]
+      }
+     ]
+    },
+    "transform": {
+     "cues": [
+      {
+       "r": "evidence",
+       "t": "sentence:1",
+       "p": 700,
+       "s": [
+        "옛날엔 손님이 주인이었어요.",
+        "재단사는? // 이름 없는 장인. 재주가 있을 수도, 없을 수도 있대."
+       ]
+      },
+      {
+       "r": "evidence",
+       "t": "sentence:3",
+       "p": 700,
+       "s": [
+        "십구 세기 말에 판이 뒤집혀. 이제 누가 칭송받아? //",
+        {
+         "en": "the artistic male couturier"
+        },
+        "예술가 같은 남성 디자이너예요. 손님은 그 손길을 받는 쪽이 됐고요."
+       ]
+      },
+      {
+       "r": "evidence",
+       "t": "sentence:4",
+       "p": 700,
+       "s": [
+        "그 디자이너를 누구랑 같은 부류로 봤대? //",
+        {
+         "en": "the same sort of creator"
+        },
+        "남성 예술가와 같은 창작자. 옷 만드는 일이 예술 옆에 선 거죠."
+       ]
+      },
+      {
+       "r": "evidence",
+       "t": "sentence:5",
+       "p": 700,
+       "s": [
+        "빈칸 문장 끝엔 조건이 하나 붙어 있어요. that had not been there before.",
+        "전에 없던 거여야 해. 옛 전통은 못 들어와."
+       ]
+      },
+      {
+       "r": "evidence",
+       "t": "answer",
+       "p": 900,
+       "s": [
+        "사 번을 넣어 봐요. 옷 디자인과 예술 사이의 현대적 연결.",
+        "같은 창작자라는 말을 빈칸 자리에서 한 번 더 한 거예요.",
+        "공예와 맞서는 말은 빈칸 앞에 벌써 와 있었어요. 그 말과 겹치는 선지 하나만 남아요."
+       ]
+      }
+     ],
+     "pauses": [
+      {
+       "after": "c1",
+       "ask": "pick-sentence",
+       "prompt": "옷 짓는 이가 어떤 사람으로 꽃폈다고 한 문장을 짚어 보세요",
+       "accept": [
+        4
+       ]
+      }
+     ]
+    },
+    "lures": {
+     "1": {
+      "long": {
+       "cues": [
+        {
+         "r": "trap",
+         "t": "sentence:4",
+         "p": 600,
+         "s": [
+          "「패션이면 패스트 패션이지.」",
+          "소재 이름에서 곧장 산업이 떠올랐을 거야."
+         ]
+        },
+        {
+         "r": "eliminate",
+         "t": "reject:1",
+         "p": 400,
+         "s": [
+          "생산량, 속도, 수익. 이 중에 지문에 나온 거 있어? // 하나도 없어요.",
+          "지문이 쫓는 건 디자이너가 칭송받고 창작자가 되는 과정이에요."
+         ]
+        }
+       ]
+      },
+      "short": {
+       "cues": [
+        {
+         "r": "eliminate",
+         "t": "reject:1",
+         "p": 400,
+         "s": [
+          "산업, 속도, 수익은 지문에 나오지 않아요.",
+          "지문이 다룬 건 디자이너의 지위예요."
+         ]
+        }
+       ]
+      }
+     },
+     "2": {
+      "long": {
+       "cues": [
+        {
+         "r": "trap",
+         "t": "sentence:3",
+         "p": 600,
+         "s": [
+          "이름 없던 사람이 이름을 얻었다, 거기서 멈췄어요.",
+          "「유명해졌으면 홍보 덕이지.」"
+         ]
+        },
+        {
+         "r": "eliminate",
+         "t": "reject:2",
+         "p": 400,
+         "s": [
+          "지문이 댄 까닭은 따로 있어. his inspired attention, 그리고 예술가를 향한 감탄.",
+          "판매나 광고란 말은 어디에도 없어요. 마케팅이 들어설 자리가 없죠."
+         ]
+        }
+       ]
+      },
+      "short": {
+       "cues": [
+        {
+         "r": "eliminate",
+         "t": "reject:2",
+         "p": 400,
+         "s": [
+          "지위가 오른 까닭은 감탄과 영감 어린 손길이에요.",
+          "홍보는 지문이 말한 적 없는 원인이에요."
+         ]
+        }
+       ]
+      }
+     },
+     "3": {
+      "long": {
+       "cues": [
+        {
+         "r": "trap",
+         "t": "sentence:1",
+         "p": 600,
+         "s": [
+          "「옛날 얘기가 기니까 전통이 핵심.」",
+          "앞쪽 분량에 끌려서 화제를 잘못 잡았어."
+         ]
+        },
+        {
+         "r": "eliminate",
+         "t": "reject:3",
+         "p": 400,
+         "s": [
+          "빈칸 문장 끝 조건 기억나요? 전에 없던 것.",
+          "전통을 지키는 기관은 전부터 있던 걸 지키는 거잖아. 조건이랑 정면으로 부딪혀.",
+          "글 맨 앞에서도 남자가 옷 짓는 건 새삼스럽지 않다고 했고요."
+         ]
+        }
+       ]
+      },
+      "short": {
+       "cues": [
+        {
+         "r": "eliminate",
+         "t": "reject:3",
+         "p": 400,
+         "s": [
+          "빈칸은 전에 없던 새것이어야 해요.",
+          "전통 보존은 그 조건과 거꾸로 가요."
+         ]
+        }
+       ]
+      }
+     },
+     "5": {
+      "long": {
+       "cues": [
+        {
+         "r": "trap",
+         "t": "sentence:5",
+         "p": 600,
+         "s": [
+          "「공예 반대면 공장식 대량 생산.」",
+          "반대말을 지문 대신 머릿속 사전에서 꺼냈어요."
+         ]
+        },
+        {
+         "r": "eliminate",
+         "t": "reject:5",
+         "p": 400,
+         "s": [
+          "공예 대신 무엇이 들어섰는지는 바로 앞 문장이 말했잖아. the same sort of creator.",
+          "값싼 옷, 효율적인 생산은 지문이 한 번도 꺼내지 않은 축이에요."
+         ]
+        }
+       ]
+      },
+      "short": {
+       "cues": [
+        {
+         "r": "eliminate",
+         "t": "reject:5",
+         "p": 400,
+         "s": [
+          "공예 자리에 들어선 건 창작자라는 지위예요.",
+          "값과 생산 체계는 지문의 축이 아니에요."
+         ]
+        }
+       ]
+      }
+     }
+    }
+   }
+  },
+  "M2309#34": {
+   "type_id": "R-BLANK",
+   "analysis_version": 4,
+   "passage_sha": "98d6aa41fed8",
+   "note": {
+    "gate": {
+     "stack": "심리학 = 정원(패턴 · 규칙 · 질서) ↔ 문학 = 황야(제멋대로 · 길들지 않음) → 질서만 좇으면 아이의 상상적 사고를 놓친다",
+     "frame": "The psychologist … may have to ___",
+     "flips": true,
+     "answer": {
+      "piece": "황야로 더 자주 들어가기",
+      "through": "심리학자는 아이를 알려면 길들지 않은 쪽으로 더 들어가야 한다",
+      "agree": true
+     },
+     "lures": {
+      "2": {
+       "piece": "소중한 기억 회상",
+       "through": "심리학자는 아이들의 소중한 기억을 떠올리게 도와야 한다",
+       "agree": false
+      },
+      "3": {
+       "piece": "부모 역할 이해",
+       "through": "심리학자는 부모 노릇의 어려움을 이해해야 한다",
+       "agree": false
+      },
+      "4": {
+       "piece": "아동 소설 특징 무시",
+       "through": "심리학자는 아동 소설의 특징을 무시해야 한다",
+       "agree": false
+      },
+      "5": {
+       "piece": "발달 경로 표준화",
+       "through": "심리학자는 아이 발달 경로를 표준화해야 한다",
+       "agree": false
+      }
+     }
+    },
+    "roles": [
+     "claim",
+     "support",
+     "support",
+     "turn",
+     "problem",
+     "support",
+     "blank"
+    ],
+    "evidence": [
+     0
+    ],
+    "support": [
+     4,
+     5
+    ],
+    "lureSpots": {
+     "2": [
+      0,
+      3
+     ],
+     "3": [
+      5
+     ],
+     "4": [
+      5
+     ],
+     "5": [
+      1,
+      4
+     ]
+    },
+    "lureHow": {
+     "2": "기억이라는 처음 화제를 남겨 아이의 사고로 옮겨 간 화제를 놓쳤다",
+     "3": "아이가 나오니 지문에 없는 양육을 끌어왔다",
+     "4": "질서 밖 사고를 뜻하던 문학을 아동 소설 장르로 읽었다",
+     "5": "결함으로 지목된 질서 만들기를 더 밀라는 처방으로 뒤집었다"
+    },
+    "pairs": {
+     "answer": [
+      {
+       "from": "literature is a wilderness",
+       "to": "into the wilderness",
+       "k": "근거"
+      },
+      {
+       "from": "too bent on identifying",
+       "to": "a little more often",
+       "k": "처방 방향"
+      },
+      {
+       "from": "may have to",
+       "to": "심리학자에게 내리는 처방",
+       "k": "빈칸 틀",
+       "lid": "may have to ___"
+      }
+     ],
+     "lures": {
+      "2": [
+       {
+        "from": "autobiographical memory",
+        "to": "recall precious memories",
+        "k": "화제",
+        "kind": "옮겨 간 화제 놓침",
+        "keep": "memory"
+       }
+      ],
+      "3": [
+       {
+        "from": "young children’s minds",
+        "to": "parental duty",
+        "k": "대상",
+        "kind": "지문 밖 대상",
+        "keep": "children"
+       }
+      ],
+      "4": [
+       {
+        "from": "literary scholar",
+        "to": "children’s fiction",
+        "k": "대상",
+        "kind": "뜻 옮김",
+        "keep": "literature"
+       }
+      ],
+      "5": [
+       {
+        "from": "we may miss",
+        "to": "standardize the paths",
+        "k": "방향",
+        "kind": "방향 뒤집힘",
+        "keep": "psychological"
+       }
+      ]
+     }
+    }
+   },
+   "case_line": {
+    "cue": "심리학은 정원, 문학은 wilderness 라는 비유에서 질서만 좇는 심리학자에게 길들지 않은 쪽으로 가라는 처방이 나온다",
+    "evidence": [
+     0
+    ],
+    "quotes": [
+     "wilderness"
+    ]
+   },
+   "lecture": {
+    "spec": "v2.2",
+    "open": {
+     "cues": [
+      {
+       "r": "intro",
+       "t": "head",
+       "p": 500,
+       "s": [
+        "심리학자에게 건네는 조언이라, 심리학을 더 잘하라는 말로 들리죠.",
+        "「패턴을 더 꼼꼼히 찾으란 거겠지.」",
+        "이 글은 심리학의 장점을 칭찬하러 온 글이 아니에요.",
+        "어린아이의 생각을 어떻게 들여다볼지 다룬 글이에요."
+       ]
+      },
+      {
+       "r": "intro",
+       "t": "ability",
+       "p": 500,
+       "s": [
+        "글머리에 두 학문을 빗댄 말이 있어요. 심리학은 뭐래? // a garden, 정원.",
+        "정원과 맞서는 쪽이 무엇인지, 필자가 어느 쪽을 아쉬워하는지 따라가요."
+       ]
+      }
+     ]
+    },
+    "transform": {
+     "cues": [
+      {
+       "r": "evidence",
+       "t": "sentence:0",
+       "p": 700,
+       "s": [
+        "앨브라이트가 두 학문을 장소로 바꿔 말해요. 심리학은 어디래? //",
+        {
+         "en": "Psychology is a garden"
+        },
+        "정원. 문학은 길들지 않은 황야고요."
+       ]
+      },
+      {
+       "r": "evidence",
+       "t": "sentence:1",
+       "p": 700,
+       "s": [
+        "정원은 패턴을 만들고 질서를 세우는 곳.",
+        "작가들은? // 제멋대로인 깊은 곳으로 뛰어든대."
+       ]
+      },
+      {
+       "r": "evidence",
+       "t": "sentence:4",
+       "p": 700,
+       "s": [
+        "그 비유를 아이들 마음으로 넓혀요. 질서만 좇으면",
+        {
+         "en": "we may miss"
+        },
+        "놓친대. 뭘 놓쳐? // 아이의 제멋대로이고 상상하는 말과 생각."
+       ]
+      },
+      {
+       "r": "evidence",
+       "t": "answer",
+       "p": 900,
+       "s": [
+        "일 번을 넣어 읽어 봐요. 황야로 조금 더 자주 나가 보라.",
+        "글머리의 wilderness 를 빈칸에서 그대로 다시 부른 거예요.",
+        "다시 말한 그 말은 비유 속 장소 이름이었어요. 비유를 풀어 두니 선지가 바로 보였죠."
+       ]
+      }
+     ],
+     "pauses": [
+      {
+       "after": "c1",
+       "ask": "pick-sentence",
+       "prompt": "두 학문을 두 장소에 빗댄 문장을 짚어 보세요",
+       "accept": [
+        0
+       ]
+      }
+     ]
+    },
+    "lures": {
+     "2": {
+      "long": {
+       "cues": [
+        {
+         "r": "trap",
+         "t": "sentence:3",
+         "p": 600,
+         "s": [
+          "「기억으로 시작했으니 기억 떠올리기.」",
+          "글머리 화제가 끝까지 머리에 남은 거야."
+         ]
+        },
+        {
+         "r": "eliminate",
+         "t": "reject:2",
+         "p": 400,
+         "s": [
+          "그 문장이 뭘 넓힌대? // 기억에 대한 말을 아이들의 마음으로요.",
+          "화제가 옮겨 갔어요. 빈칸 문장 목적도 how children think, 아이가 어떻게 생각하는가고요."
+         ]
+        }
+       ]
+      },
+      "short": {
+       "cues": [
+        {
+         "r": "eliminate",
+         "t": "reject:2",
+         "p": 400,
+         "s": [
+          "화제는 기억에서 아이의 생각으로 넘어갔어요.",
+          "소중한 기억 회상은 옮겨 가기 전 화제예요."
+         ]
+        }
+       ]
+      }
+     },
+     "3": {
+      "long": {
+       "cues": [
+        {
+         "r": "trap",
+         "t": "sentence:5",
+         "p": 600,
+         "s": [
+          "「아이가 나오면 부모 얘기 붙지.」",
+          "흔한 짝을 지문 위에 얹었어요."
+         ]
+        },
+        {
+         "r": "eliminate",
+         "t": "reject:3",
+         "p": 400,
+         "s": [
+          "지문에서 맞서는 두 무리는 누구야? // 심리학자와 작가.",
+          "부모는 한 번도 안 나와. 양육의 어려움은 어디서도 근거를 못 찾아요."
+         ]
+        }
+       ]
+      },
+      "short": {
+       "cues": [
+        {
+         "r": "eliminate",
+         "t": "reject:3",
+         "p": 400,
+         "s": [
+          "지문에 부모나 양육은 나오지 않아요.",
+          "맞서는 건 심리학자와 작가예요."
+         ]
+        }
+       ]
+      }
+     },
+     "4": {
+      "long": {
+       "cues": [
+        {
+         "r": "trap",
+         "t": "sentence:5",
+         "p": 600,
+         "s": [
+          "문학이란 낱말이 두 번 보이니 책 장르로 읽었죠.",
+          "「아동 문학 얘기구나.」"
+         ]
+        },
+        {
+         "r": "eliminate",
+         "t": "reject:4",
+         "p": 400,
+         "s": [
+          "여기서 literary scholar 는 어떤 사람으로 나와? // 제멋대로인 사고에 끌리는 사람.",
+          "문학은 생각하는 방식을 가리켜요. 아동 소설이라는 장르는 없고, 빈칸은 심리학자가 할 일을 묻는 자리죠."
+         ]
+        }
+       ]
+      },
+      "short": {
+       "cues": [
+        {
+         "r": "eliminate",
+         "t": "reject:4",
+         "p": 400,
+         "s": [
+          "literary 는 장르가 아니라 사고방식을 가리켜요.",
+          "아동 소설의 특징은 지문에 없어요."
+         ]
+        }
+       ]
+      }
+     },
+     "5": {
+      "long": {
+       "cues": [
+        {
+         "r": "trap",
+         "t": "sentence:4",
+         "p": 600,
+         "s": [
+          "「심리학은 패턴, 그걸 표준화하자.」",
+          "심리학과 질서가 붙어 있으니 그 길이 맞아 보였죠."
+         ]
+        },
+        {
+         "r": "eliminate",
+         "t": "reject:5",
+         "p": 400,
+         "s": [
+          "근데 필자가 그 습관을 뭐라 불러? // too bent on, 너무 매달린다고.",
+          "매달리면 놓친다고까지 경고하잖아. 아쉬워한 걸 더 밀라는 처방은 글과 정반대 방향이에요."
+         ]
+        }
+       ]
+      },
+      "short": {
+       "cues": [
+        {
+         "r": "eliminate",
+         "t": "reject:5",
+         "p": 400,
+         "s": [
+          "질서 찾기는 필자가 too bent on 이라 아쉬워한 습관이에요.",
+          "발달 경로 표준화는 그 습관을 더 미는 말이에요."
+         ]
+        }
+       ]
+      }
+     }
+    }
+   }
+  },
+  "M2309#35": {
+   "type_id": "R-IRRELEVANT",
+   "analysis_version": 3,
+   "passage_sha": "57207b15f961",
+   "note": {
+    "roles": [
+     "topic",
+     "question",
+     "claim",
+     "support",
+     "support",
+     "example",
+     "off",
+     "conclusion"
+    ],
+    "frame": "재해 뒤 회복 → 분열 조직 → 번개 맞은 나무 → 재파종으로도 회복",
+    "evidence": [
+     7
+    ],
+    "support": [
+     4,
+     5
+    ],
+    "lureSpots": {
+     "1": [
+      3
+     ],
+     "2": [
+      4
+     ],
+     "3": [
+      5
+     ],
+     "5": [
+      7
+     ]
+    },
+    "lureHow": {
+     "1": "앞 문장의 새 기관을 만드는 능력을 받는 This ability 를 낯선 용어 탓에 떠 보이게 했다",
+     "2": "분열 조직을 조건 주어로 받아 첫머리의 회복을 회수하는 문장을 조건절이라 떠 보이게 했다",
+     "3": "회복 현상을 작은 규모로 보여 주는 예를 어조가 다르다는 이유로 이탈처럼 보이게 했다",
+     "5": "재생 이야기를 이름 붙여 받는 마무리를 새 소재로 갈아탄 문장처럼 보이게 했다"
+    },
+    "pairs": {
+     "answer": [
+      {
+       "from": "new branches",
+       "to": "재생 이야기의 끝",
+       "k": "앞 고리",
+       "link": "cue"
+      },
+      {
+       "from": "In addition to regeneration",
+       "to": "재생을 받아 더함",
+       "k": "뒤 고리",
+       "link": "cue"
+      },
+      {
+       "from": "regulate the cycling of water",
+       "to": "물 순환 · 대기 — 회복 축 밖",
+       "k": "끼어든 문장"
+      }
+     ],
+     "lures": {
+      "1": [
+       {
+        "from": "This ability",
+        "to": "앞 능력을 받음",
+        "k": "지시",
+        "kind": "선행사 있음",
+        "keep": "meristems"
+       }
+      ],
+      "2": [
+       {
+        "from": "If meristems are not damaged",
+        "to": "회복을 회수",
+        "k": "조건",
+        "kind": "조건-귀결 이어짐",
+        "keep": "recover"
+       }
+      ],
+      "3": [
+       {
+        "from": "on a smaller scale",
+        "to": "각론 표시",
+        "k": "예시",
+        "kind": "예시 표지 있음",
+        "keep": "lightning"
+       }
+      ],
+      "5": [
+       {
+        "from": "disturbed areas",
+        "to": "첫머리 축 회수",
+        "k": "마무리",
+        "kind": "같은 축",
+        "keep": "reseeding"
+       }
+      ]
+     }
+    }
+   },
+   "case_line": {
+    "cue": "In addition to regeneration 이 앞의 재생 이야기를 받아야 하는데, 그 사이 물 순환 문장이 끼어 고리를 끊는다",
+    "evidence": [
+     7
+    ],
+    "quotes": [
+     "In addition to regeneration"
+    ]
+   },
+   "lecture": {
+    "spec": "v2.2",
+    "open": {
+     "cues": [
+      {
+       "r": "intro",
+       "t": "head",
+       "p": 500,
+       "s": [
+        "무관한 문장을 소재로 찾으려 들면 이 글에서 막혀요.",
+        "「다 식물인데 뭘 빼라는 거야.」",
+        "소재가 같아도 흐름 밖으로 새는 문장은 있어요.",
+        "재해 뒤 식물이 환경을 되살리는 힘을 다룬 글이에요."
+       ]
+      },
+      {
+       "r": "intro",
+       "t": "ability",
+       "p": 500,
+       "s": [
+        "그 힘이 어디서 나온대? // 평생 새 기관과 조직을 만드는 능력에서요.",
+        "문장마다 앞 말의 무엇을 받는지 표시하며 읽어요. 하나를 뺐을 때 앞뒤가 더 매끄러운지 보는 거예요."
+       ]
+      }
+     ]
+    },
+    "transform": {
+     "cues": [
+      {
+       "r": "evidence",
+       "t": "sentence:5",
+       "p": 700,
+       "s": [
+        "번개 맞은 나무가 흉터에서 뭘 틔운대? //",
+        {
+         "en": "new branches"
+        },
+        "새 가지. 다시 자라는 얘기가 여기까지 이어져요."
+       ]
+      },
+      {
+       "r": "evidence",
+       "t": "sentence:7",
+       "p": 700,
+       "s": [
+        "⑤가 이 흐름을 이름으로 불러요. 무엇에 더해서래? //",
+        {
+         "en": "In addition to regeneration"
+        },
+        "재생에 더해서. 그럼 바로 앞이 재생이어야 말이 되지."
+       ]
+      },
+      {
+       "r": "evidence",
+       "t": "sentence:6",
+       "p": 700,
+       "s": [
+        "그런데 둘 사이에 숲과 초원이 물 순환을 조절한다는 말이 끼어 있어.",
+        "이게 재해 뒤 회복 얘기야? // 아니에요. 식물이 평소에 하는 일이에요."
+       ]
+      },
+      {
+       "r": "evidence",
+       "t": "answer",
+       "p": 900,
+       "s": [
+        "④를 빼고 읽어 봐요. 새 가지 다음에 재생에 더해서가 바로 붙죠.",
+        "그래서 답은 ④, 물 순환과 대기 문장이에요.",
+        "식물이라는 소재는 끝까지 같았어요. 갈라낸 건 회복이라는 흐름이었고요."
+       ]
+      }
+     ],
+     "pauses": [
+      {
+       "after": "c1",
+       "ask": "pick-sentence",
+       "prompt": "앞의 재생 이야기를 이름 붙여 받는 문장을 짚어 보세요",
+       "accept": [
+        7
+       ]
+      }
+     ]
+    },
+    "lures": {
+     "1": {
+      "long": {
+       "cues": [
+        {
+         "r": "trap",
+         "t": "sentence:3",
+         "p": 600,
+         "s": [
+          "「meristems? 갑자기 웬 생물 용어.」",
+          "낯선 용어가 튀니까 다른 글에서 옮겨 온 줄 알았을 거예요."
+         ]
+        },
+        {
+         "r": "eliminate",
+         "t": "reject:1",
+         "p": 400,
+         "s": [
+          "근데 그 문장 맨 앞이 This ability 잖아. 어떤 능력? // 새 기관과 조직을 만드는 능력.",
+          "이걸 빼면 다음 문장의 meristems 가 소개도 없이 튀어나와요. 고리가 끊기죠."
+         ]
+        }
+       ]
+      },
+      "short": {
+       "cues": [
+        {
+         "r": "eliminate",
+         "t": "reject:1",
+         "p": 400,
+         "s": [
+          "This ability 가 바로 앞 능력을 받아요.",
+          "빼면 다음 문장의 meristems 가 소개 없이 남아요."
+         ]
+        }
+       ]
+      }
+     },
+     "2": {
+      "long": {
+       "cues": [
+        {
+         "r": "trap",
+         "t": "sentence:4",
+         "p": 600,
+         "s": [
+          "「If 로 시작하네, 가정이라 붕 떠.」",
+          "조건절이라는 모양새 때문에 흐름 밖으로 밀어냈어."
+         ]
+        },
+        {
+         "r": "eliminate",
+         "t": "reject:2",
+         "p": 400,
+         "s": [
+          "조건의 주어는 바로 앞에서 소개한 meristems 예요.",
+          "귀결은 뭐래? // 식물이 회복해서 황폐한 환경을 바꾼다.",
+          "글머리의 손상된 환경 되살리기로 돌아가는 말이라, 빼면 오히려 축이 비어요."
+         ]
+        }
+       ]
+      },
+      "short": {
+       "cues": [
+        {
+         "r": "eliminate",
+         "t": "reject:2",
+         "p": 400,
+         "s": [
+          "If 절의 주어는 앞에서 소개한 meristems 예요.",
+          "귀결이 글머리의 환경 되살리기로 돌아가요."
+         ]
+        }
+       ]
+      }
+     },
+     "3": {
+      "long": {
+       "cues": [
+        {
+         "r": "trap",
+         "t": "sentence:5",
+         "p": 600,
+         "s": [
+          "번개 맞은 나무라는 장면이 갑자기 구체적이라 튀어 보였어요.",
+          "「You can see? 말투가 바뀌네.」"
+         ]
+        },
+        {
+         "r": "eliminate",
+         "t": "reject:3",
+         "p": 400,
+         "s": [
+          "this phenomenon 은 앞의 무엇을 받아? // 식물이 회복한다는 것.",
+          "on a smaller scale, 작은 규모로 보여 주는 예라고 스스로 밝히고 있어. 말투가 달라도 같은 줄기예요."
+         ]
+        }
+       ]
+      },
+      "short": {
+       "cues": [
+        {
+         "r": "eliminate",
+         "t": "reject:3",
+         "p": 400,
+         "s": [
+          "this phenomenon 이 앞의 회복을 받아요.",
+          "작은 규모의 예라고 문장 안에서 밝혀요."
+         ]
+        }
+       ]
+      }
+     },
+     "5": {
+      "long": {
+       "cues": [
+        {
+         "r": "trap",
+         "t": "sentence:7",
+         "p": 600,
+         "s": [
+          "「reseeding? 끝에서 새 방법 꺼냈네.」",
+          "새 낱말이 나오니 소재를 갈아탄 것처럼 보였죠."
+         ]
+        },
+        {
+         "r": "eliminate",
+         "t": "reject:5",
+         "p": 400,
+         "s": [
+          "앞머리를 봐요. In addition to regeneration, 앞 논의를 이름 붙여 받는 말이에요.",
+          "훼손된 지역이 회복된다는 것도 글머리 damaged environments 와 같은 축이고.",
+          "빼면 오히려 재생 얘기의 마무리가 사라져요."
+         ]
+        }
+       ]
+      },
+      "short": {
+       "cues": [
+        {
+         "r": "eliminate",
+         "t": "reject:5",
+         "p": 400,
+         "s": [
+          "In addition to regeneration 이 앞 논의를 받아요.",
+          "회복이라는 축에서 벗어나지 않아요."
+         ]
+        }
+       ]
+      }
+     }
+    }
+   }
+  },
+  "M2309#36": {
+   "type_id": "R-ORDER",
+   "analysis_version": 3,
+   "passage_sha": "eb9bc554996e",
+   "note": {
+    "roles": [
+     "given",
+     "A",
+     "A",
+     "A",
+     "B",
+     "B",
+     "B",
+     "C",
+     "C",
+     "C"
+    ],
+    "frame": "높이 차 문제 → 갑문 소개 · 문 한 쌍 → 상행 절차 → 상행 끝 · 하행은 반대",
+    "evidence": [
+     9
+    ],
+    "support": [
+     4,
+     2
+    ],
+    "lureSpots": {
+     "1": [
+      1,
+      9
+     ],
+     "2": [
+      4,
+      7
+     ],
+     "3": [
+      1,
+      9
+     ],
+     "4": [
+      2,
+      4
+     ]
+    },
+    "lureHow": {
+     "1": "정관사로 부르는 위쪽 문을 소개 전 첫 자리에 두었다",
+     "2": "갑문의 이름과 정의를 주는 단락을 절차 뒤로 밀었다",
+     "3": "한 단계가 끝나야 하는 Then 이 정적인 형태 서술을 받게 했다",
+     "4": "상행 절차가 서술되기 전에 반대 방향 하행을 두었다"
+    },
+    "pairs": {
+     "answer": [
+      {
+       "from": "a pair of gates",
+       "to": "(C) 문 첫 소개",
+       "k": "고리",
+       "hook": "fwd"
+      },
+      {
+       "from": "the upper gates stay closed",
+       "to": "(B) 정관사로 받음",
+       "k": "고리",
+       "hook": "back"
+      },
+      {
+       "from": "the opposite way",
+       "to": "(A) 상행 뒤라야",
+       "k": "고리",
+       "hook": "back"
+      }
+     ],
+     "lures": {
+      "1": [
+       {
+        "from": "Then the upper gates open",
+        "to": "소개 전 정관사",
+        "k": "첫 등장",
+        "kind": "첫 등장 앞섬",
+        "keep": "Then"
+       }
+      ],
+      "2": [
+       {
+        "from": "called locks",
+        "to": "정의가 절차 뒤로",
+        "k": "총론",
+        "kind": "총론 밀림",
+        "keep": "upstream"
+       }
+      ],
+      "3": [
+       {
+        "from": "Then",
+        "to": "정적 서술을 받음",
+        "k": "절차",
+        "kind": "단계 없음",
+        "keep": "gates"
+       }
+      ],
+      "4": [
+       {
+        "from": "For downstream passage",
+        "to": "상행 전 하행",
+        "k": "대조",
+        "kind": "짝 갈림",
+        "keep": "(C) 첫 자리"
+       }
+      ]
+     }
+    }
+   },
+   "case_line": {
+    "cue": "문은 a pair of gates 로 처음 소개된 뒤에야 정관사로 불리고, 하행의 반대 방향은 상행 절차 뒤에 온다",
+    "evidence": [
+     9
+    ],
+    "quotes": [
+     "a pair of gates"
+    ]
+   },
+   "lecture": {
+    "spec": "v2.2",
+    "open": {
+     "cues": [
+      {
+       "r": "intro",
+       "t": "head",
+       "p": 500,
+       "s": [
+        "순서 문제에서 Then 같은 시간 말부터 잡는 학생이 많아요.",
+        "「Then 있네, 절차 시작이구나.」",
+        "시간 말보다 먼저 볼 게 있어요. 단락이 부르는 이름이 이미 소개됐는지.",
+        "높이가 다른 두 물 사이에 운하를 놓는 공학 문제로 여는 글이에요."
+       ]
+      },
+      {
+       "r": "intro",
+       "t": "ability",
+       "p": 500,
+       "s": [
+        "주어진 글이 꺼낸 문제가 뭐야? // 수면 높이가 달라 운하 놓기가 복잡하다는 것.",
+        "단락 앞머리에 the 가 붙은 장치가 있으면, 그 장치를 처음 소개한 곳을 찾아 그 앞에 둬요."
+       ]
+      }
+     ]
+    },
+    "transform": {
+     "cues": [
+      {
+       "r": "evidence",
+       "t": "sentence:7",
+       "p": 700,
+       "s": [
+        "높이 차를 메우려고 물 계단을 짓는대. 그 계단 이름이 뭐래? //",
+        {
+         "en": "called locks"
+        },
+        "갑문. 장치가 여기서 처음 이름을 얻어요."
+       ]
+      },
+      {
+       "r": "evidence",
+       "t": "sentence:9",
+       "p": 700,
+       "s": [
+        "생김새도 일러 줘요.",
+        {
+         "en": "a pair of gates"
+        },
+        "양 끝에 문이 한 쌍. a 로 처음 소개하죠."
+       ]
+      },
+      {
+       "r": "evidence",
+       "t": "sentence:4",
+       "p": 700,
+       "s": [
+        "이제 다른 단락이 그 문을 the 로 불러요.",
+        {
+         "en": "the upper gates stay closed"
+        },
+        "위쪽 문을 닫아 두고 배를 들인대. 배가 어느 쪽으로 가? // 위로, 상행이에요."
+       ]
+      },
+      {
+       "r": "evidence",
+       "t": "sentence:2",
+       "p": 700,
+       "s": [
+        "남은 단락엔 이런 말이 있어요.",
+        {
+         "en": "the opposite way"
+        },
+        "반대로 간대. 뭐의 반대? // 방금 본 상행. 그러니 상행 단락 뒤로 가야 해요."
+       ]
+      },
+      {
+       "r": "evidence",
+       "t": "answer",
+       "p": 900,
+       "s": [
+        "소개하고, 위로 올리고, 반대로 내리고.",
+        "그래서 순서는 (C), (B), (A)예요.",
+        "a pair of gates 가 the upper gates 를 불러낸 셈이에요. 이름이 먼저 서야 the 가 따라올 수 있었죠."
+       ]
+      }
+     ],
+     "pauses": [
+      {
+       "after": "c1",
+       "ask": "pick-sentence",
+       "prompt": "문이 처음 소개된 문장을 짚어 보세요",
+       "accept": [
+        9
+       ]
+      }
+     ]
+    },
+    "lures": {
+     "1": {
+      "long": {
+       "cues": [
+        {
+         "r": "trap",
+         "t": "sentence:1",
+         "p": 600,
+         "s": [
+          "「Then 이니까 문제 다음 바로 절차.」",
+          "Then 이 이어 주는 말처럼 보여서 (A) 를 앞에 세웠어요."
+         ]
+        },
+        {
+         "r": "eliminate",
+         "t": "reject:1",
+         "p": 400,
+         "s": [
+          "근데 (A) 는 the upper gates 라고 불러. 그 문, 소개된 적 있어? // 아직 없어요.",
+          "문은 a pair of gates 에서 처음 나와. 소개보다 the 가 먼저 설 순 없죠."
+         ]
+        }
+       ]
+      },
+      "short": {
+       "cues": [
+        {
+         "r": "eliminate",
+         "t": "reject:1",
+         "p": 400,
+         "s": [
+          "(A) 의 the upper gates 가 소개 전에 나와요.",
+          "문은 (C) 의 a pair of gates 에서 처음 등장해요."
+         ]
+        }
+       ]
+      }
+     },
+     "2": {
+      "long": {
+       "cues": [
+        {
+         "r": "trap",
+         "t": "sentence:4",
+         "p": 600,
+         "s": [
+          "「위로 가는 배, 이게 출발이지.」",
+          "When 이 출발 신호처럼 들렸을 거예요."
+         ]
+        },
+        {
+         "r": "eliminate",
+         "t": "reject:2",
+         "p": 400,
+         "s": [
+          "(B) 를 맨 앞에 두면 the lock 이 뭔지 알고 들어가? // 몰라요. 정의가 아직 안 나왔으니까.",
+          "갑문이 무엇인지 알려 주는 (C) 가 절차 뒤로 밀리는 셈이에요."
+         ]
+        }
+       ]
+      },
+      "short": {
+       "cues": [
+        {
+         "r": "eliminate",
+         "t": "reject:2",
+         "p": 400,
+         "s": [
+          "(B) 를 앞에 두면 the lock 이 정의 없이 나와요.",
+          "갑문 정의는 (C) 에 있어요."
+         ]
+        }
+       ]
+      }
+     },
+     "3": {
+      "long": {
+       "cues": [
+        {
+         "r": "trap",
+         "t": "sentence:1",
+         "p": 600,
+         "s": [
+          "「절차 사이에 설명 끼우면 되겠다.」",
+          "설명을 가운데 두는 배치가 그럴듯해 보였죠."
+         ]
+        },
+        {
+         "r": "eliminate",
+         "t": "reject:3",
+         "p": 400,
+         "s": [
+          "Then 바로 앞엔 끝난 단계가 있어야 해. 근데 (C) 는 뭘로 끝나? // 콘크리트 벽과 문 한 쌍, 생김새 설명.",
+          "생김새 다음에 그러고 나서 문이 열린다? 이을 단계가 없어요."
+         ]
+        }
+       ]
+      },
+      "short": {
+       "cues": [
+        {
+         "r": "eliminate",
+         "t": "reject:3",
+         "p": 400,
+         "s": [
+          "(A) 의 Then 이 받을 단계가 (C) 끝엔 없어요.",
+          "(C) 는 생김새 설명으로 끝나니까요."
+         ]
+        }
+       ]
+      }
+     },
+     "4": {
+      "long": {
+       "cues": [
+        {
+         "r": "trap",
+         "t": "sentence:2",
+         "p": 600,
+         "s": [
+          "(C) 를 맨 앞에 둔 건 맞혔어요. 거기서 굳힌 게 문제였죠.",
+          "「그다음은 (A) 겠지.」"
+         ]
+        },
+        {
+         "r": "eliminate",
+         "t": "reject:4",
+         "p": 400,
+         "s": [
+          "(A) 는 반대 방향이라고 해. 반대가 되려면 앞에 뭐가 있어야 해? // 상행 절차요.",
+          "상행은 (B) 에 있어. 그러니 (A) 는 (B) 뒤에 서야 해요."
+         ]
+        }
+       ]
+      },
+      "short": {
+       "cues": [
+        {
+         "r": "eliminate",
+         "t": "reject:4",
+         "p": 400,
+         "s": [
+          "반대 방향은 상행 절차가 먼저 있어야 서요.",
+          "상행은 (B) 에 있으니 (A) 는 그 뒤예요."
+         ]
+        }
+       ]
+      }
+     }
+    }
+   }
+  },
+  "M2309#37": {
+   "type_id": "R-ORDER",
+   "analysis_version": 3,
+   "passage_sha": "2d37baf918b4",
+   "note": {
+    "roles": [
+     "given",
+     "A",
+     "A",
+     "B",
+     "B",
+     "C",
+     "C",
+     "C"
+    ],
+    "frame": "의식하는 쪽 · 덜 의식하는 쪽 → 의식적 선택(도구) → 드라이버 비유 → however 덜 의식하는 쪽",
+    "evidence": [
+     4
+    ],
+    "support": [
+     3,
+     5,
+     1
+    ],
+    "lureSpots": {
+     "1": [
+      1,
+      4
+     ],
+     "2": [
+      1,
+      5
+     ],
+     "4": [
+      5,
+      4
+     ],
+     "5": [
+      4,
+      3
+     ]
+    },
+    "lureHow": {
+     "1": "드라이버 구체화를 도구 진술보다 앞에 두고, 의식하는 쪽 전개 전에 however 로 넘겼다",
+     "2": "덜 의식하는 관념 단락 뒤에 의식적 선택을 두어 the cultural notion 의 대상을 어긋나게 했다",
+     "4": "도구 비유를 세우는 문장보다 드라이버 비유를 앞에 두었다",
+     "5": "In such situations 가 받을 상황을 소개하기 전에 비유를 앞세웠다"
+    },
+    "pairs": {
+     "answer": [
+      {
+       "from": "offer an account of our actions",
+       "to": "(B) 의식하는 쪽 상황",
+       "k": "고리",
+       "hook": "fwd"
+      },
+      {
+       "from": "use a particular tool",
+       "to": "(C) 드라이버로 구체화",
+       "k": "고리",
+       "hook": "fwd"
+      },
+      {
+       "from": "In some cases, however",
+       "to": "(A) 덜 의식하는 쪽",
+       "k": "고리",
+       "hook": "back"
+      }
+     ],
+     "lures": {
+      "1": [
+       {
+        "from": "In some cases, however",
+        "to": "맨 앞 전환",
+        "k": "총론",
+        "kind": "총론-각론 뒤바뀜",
+        "keep": "however"
+       }
+      ],
+      "2": [
+       {
+        "from": "the cultural notion",
+        "to": "덜 의식하는 관념을 받음",
+        "k": "지시",
+        "kind": "선행사 끊김",
+        "keep": "(B) 첫 자리"
+       }
+      ],
+      "4": [
+       {
+        "from": "select a screwdriver",
+        "to": "도구 진술보다 앞",
+        "k": "비유",
+        "kind": "첫 등장 앞섬",
+        "keep": "select"
+       }
+      ],
+      "5": [
+       {
+        "from": "In such situations",
+        "to": "상황 소개 전",
+        "k": "조건",
+        "kind": "상황 끊김",
+        "keep": "tool"
+       }
+      ]
+     }
+    }
+   },
+   "case_line": {
+    "cue": "설명을 대야 할 상황에서 a particular tool 처럼 관념을 쓴다는 말이 먼저 서야 드라이버 비유가 그 뒤를 잇는다",
+    "evidence": [
+     4
+    ],
+    "quotes": [
+     "a particular tool"
+    ]
+   },
+   "lecture": {
+    "spec": "v2.2",
+    "open": {
+     "cues": [
+      {
+       "r": "intro",
+       "t": "head",
+       "p": 500,
+       "s": [
+        "주어진 글 끝에 딱 붙는 말이 보이면 그 단락부터 앞에 놓고 싶어져요.",
+        "「however, 바로 이어지네.」",
+        "딱 붙는다고 맨 앞이라는 보장은 없어요.",
+        "문화가 우리 의식 안팎에서 어떻게 작동하는지 다룬 글이에요."
+       ]
+      },
+      {
+       "r": "intro",
+       "t": "ability",
+       "p": 500,
+       "s": [
+        "주어진 글은 두 방식을 내놓아요. 어느 쪽이 먼저 나와? // 의식하고 이야기할 수 있는 방식.",
+        "비유가 나오면 그 비유를 세워 주는 말이 앞에 있는지 보고, the 가 붙은 말은 소개된 자리를 찾아요."
+       ]
+      }
+     ]
+    },
+    "transform": {
+     "cues": [
+      {
+       "r": "evidence",
+       "t": "sentence:3",
+       "p": 700,
+       "s": [
+        "의식하는 쪽 이야기부터. 언제 관념을 골라 쓴대? //",
+        {
+         "en": "offer an account of our actions"
+        },
+        "내 행동을 설명해야 할 때. 어떤 변명이 통할지 알고 골라."
+       ]
+      },
+      {
+       "r": "evidence",
+       "t": "sentence:4",
+       "p": 700,
+       "s": [
+        {
+         "en": "use a particular tool"
+        },
+        "관념을 무엇처럼 쓴대? // 도구처럼. 비유가 여기서 세워져요."
+       ]
+      },
+      {
+       "r": "evidence",
+       "t": "sentence:5",
+       "p": 700,
+       "s": [
+        "다음 단락은 그 도구를 뭘로 바꿔 보여 줘? //",
+        {
+         "en": "select a screwdriver"
+        },
+        "드라이버. 일마다 맞는 날을 고르듯 관념을 고른대요. 동기는 숨어 있지 않다고 맺고요."
+       ]
+      },
+      {
+       "r": "evidence",
+       "t": "sentence:1",
+       "p": 700,
+       "s": [
+        "남은 단락이 방향을 틀어요.",
+        {
+         "en": "In some cases, however"
+        },
+        "이번엔 덜 의식하는 쪽."
+       ]
+      },
+      {
+       "r": "evidence",
+       "t": "answer",
+       "p": 900,
+       "s": [
+        "(B) 가 상황과 도구를 세우고, (C) 가 그 도구를 드라이버로 바꾸고, (A) 가 방향을 틀어요.",
+        "그래서 순서는 (B), (C), (A)예요.",
+        "(C) 의 the cultural notion 이 (B) 의 도구 문장을 요구했어요. 그 요구를 채운 단락이 바로 앞자리를 가져가요."
+       ]
+      }
+     ],
+     "pauses": [
+      {
+       "after": "c1",
+       "ask": "pick-sentence",
+       "prompt": "관념을 도구처럼 쓴다는 비유가 처음 선 문장을 짚어 보세요",
+       "accept": [
+        4
+       ]
+      }
+     ]
+    },
+    "lures": {
+     "1": {
+      "long": {
+       "cues": [
+        {
+         "r": "trap",
+         "t": "sentence:1",
+         "p": 600,
+         "s": [
+          "「however 가 뒷말을 받잖아.」",
+          "그 이음매 하나가 너무 그럴듯해서 나머지를 뒤로 미뤘죠."
+         ]
+        },
+        {
+         "r": "eliminate",
+         "t": "reject:1",
+         "p": 400,
+         "s": [
+          "그럼 주어진 글이 먼저 꺼낸 의식하는 쪽은 언제 풀려? // 풀리기도 전에 however 로 넘어가요.",
+          "도구라는 일반 말도 드라이버 다음으로 밀리고요. 앞뒤가 뒤집혀요."
+         ]
+        }
+       ]
+      },
+      "short": {
+       "cues": [
+        {
+         "r": "eliminate",
+         "t": "reject:1",
+         "p": 400,
+         "s": [
+          "의식하는 쪽이 풀리기도 전에 however 가 와요.",
+          "도구 비유가 드라이버보다 뒤로 밀려요."
+         ]
+        }
+       ]
+      }
+     },
+     "2": {
+      "long": {
+       "cues": [
+        {
+         "r": "trap",
+         "t": "sentence:5",
+         "p": 600,
+         "s": [
+          "「(B) 다음엔 however 로 돌리자.」",
+          "맨 앞을 맞혔으니 뒤도 맞겠거니 했어요."
+         ]
+        },
+        {
+         "r": "eliminate",
+         "t": "reject:2",
+         "p": 400,
+         "s": [
+          "그럼 (C) 의 the cultural notion 이 받는 건 (A) 의 의식 못 하는 관념이 돼.",
+          "근데 (C) 는 뭘 하는 얘기야? // 대화에 골라 끼워 넣는 의식적 선택. 의식 못 하는 관념과는 맞지 않아요."
+         ]
+        }
+       ]
+      },
+      "short": {
+       "cues": [
+        {
+         "r": "eliminate",
+         "t": "reject:2",
+         "p": 400,
+         "s": [
+          "(B)-(A) 로 놓으면 the cultural notion 이 의식 못 하는 관념을 받아요.",
+          "(C) 는 의식해서 고르는 얘기라 어긋나요."
+         ]
+        }
+       ]
+      }
+     },
+     "4": {
+      "long": {
+       "cues": [
+        {
+         "r": "trap",
+         "t": "sentence:5",
+         "p": 600,
+         "s": [
+          "「We select, 일반 진술이니 맨 앞.」",
+          "뒤에 however 를 붙이면 대조도 생겨서 그럴듯했죠."
+         ]
+        },
+        {
+         "r": "eliminate",
+         "t": "reject:4",
+         "p": 400,
+         "s": [
+          "맨 앞에 두면 the cultural notion 은 소개 없이 나오는 거야.",
+          "드라이버 비유도 그걸 세워 줄 도구 문장보다 먼저 서고요. 비유가 허공에 떠요."
+         ]
+        }
+       ]
+      },
+      "short": {
+       "cues": [
+        {
+         "r": "eliminate",
+         "t": "reject:4",
+         "p": 400,
+         "s": [
+          "(C) 를 앞에 두면 the cultural notion 이 소개 없이 나와요.",
+          "드라이버가 도구 문장보다 먼저 서요."
+         ]
+        }
+       ]
+      }
+     },
+     "5": {
+      "long": {
+       "cues": [
+        {
+         "r": "trap",
+         "t": "sentence:3",
+         "p": 600,
+         "s": [
+          "비유에서 적용으로 내려가는 흐름이 자연스러워 보였을 거예요.",
+          "「비유 먼저, 적용은 그다음.」"
+         ]
+        },
+        {
+         "r": "eliminate",
+         "t": "reject:5",
+         "p": 400,
+         "s": [
+          "In such situations 가 받는 상황은 뭐야? // 행동을 설명해야 할 때.",
+          "그 상황은 (B) 안에서 세워져. (C) 를 앞에 두면 상황 소개 전에 공구가 먼저 나와요."
+         ]
+        }
+       ]
+      },
+      "short": {
+       "cues": [
+        {
+         "r": "eliminate",
+         "t": "reject:5",
+         "p": 400,
+         "s": [
+          "In such situations 는 (B) 안의 설명할 상황을 받아요.",
+          "(C) 를 앞에 두면 그 상황보다 공구가 먼저 와요."
+         ]
+        }
+       ]
+      }
+     }
+    }
+   }
+  },
+  "M2309#38": {
+   "type_id": "R-INSERT",
+   "analysis_version": 4,
+   "passage_sha": "aab51daece37",
+   "note": {
+    "roles": [
+     "given",
+     "background",
+     "claim",
+     "claim",
+     "example",
+     "example",
+     "conclusion"
+    ],
+    "frame": "더 정확히 쓴다(예고) → 주어진 문장(정의) → this sense of mutual interaction",
+    "evidence": [
+     3
+    ],
+    "support": [
+     2
+    ],
+    "lureSpots": {
+     "1": [
+      1,
+      2
+     ],
+     "3": [
+      3,
+      4
+     ],
+     "4": [
+      4,
+      5
+     ],
+     "5": [
+      5,
+      6
+     ]
+    },
+    "lureHow": {
+     "1": "group · people 겹침으로 통념 문장 뒤, However 앞에 끼워 정의의 they 가 받을 대상을 없앴다",
+     "3": "정의 뒤 예시라는 배치에 끌려 this sense 뒤에 두어 그 지시가 받을 내용을 잃게 했다",
+     "4": "interact with each other 겹침으로 반례와 정례 짝 사이에 끼웠다",
+     "5": "정의문끼리 붙이려 팀 정의 앞에 두어 they 가 먼 앞으로 건너가게 했다"
+    },
+    "pairs": {
+     "answer": [
+      {
+       "from": "use this term more precisely",
+       "to": "정의를 예고",
+       "k": "앞 고리",
+       "hook": "back"
+      },
+      {
+       "from": "exert mutual influences on",
+       "to": "this sense 가 받을 내용",
+       "k": "뒤 고리",
+       "hook": "fwd"
+      }
+     ],
+     "lures": {
+      "1": [
+       {
+        "from": "any collection of people",
+        "to": "group 겹침",
+        "k": "앞 고리",
+        "kind": "낱말 겹침",
+        "keep": "group"
+       }
+      ],
+      "3": [
+       {
+        "from": "this sense of mutual interaction",
+        "to": "받을 내용 앞섬",
+        "k": "뒤 고리",
+        "kind": "선행사 끊김",
+        "keep": "For example"
+       }
+      ],
+      "4": [
+       {
+        "from": "By contrast",
+        "to": "대조할 사례 끊김",
+        "k": "병렬",
+        "kind": "짝 갈림",
+        "keep": "interact"
+       }
+      ],
+      "5": [
+       {
+        "from": "defines a “team”",
+        "to": "정의끼리 붙임",
+        "k": "마무리",
+        "kind": "위치 오판",
+        "keep": "common objective"
+       }
+      ]
+     }
+    }
+   },
+   "case_line": {
+    "cue": "더 정확히 쓴다는 예고 뒤에 정의가 와야 this sense of mutual interaction 이 받을 상호작용이 생긴다",
+    "evidence": [
+     3
+    ],
+    "quotes": [
+     "this sense of mutual interaction"
+    ]
+   },
+   "lecture": {
+    "spec": "v2.2",
+    "open": {
+     "cues": [
+      {
+       "r": "intro",
+       "t": "head",
+       "p": 500,
+       "s": [
+        "정의 한 줄을 끼울 자리라면, 많이들 예시 바로 앞을 고릅니다.",
+        "「정의니까 For example 앞이지.」",
+        "정의와 예시가 붙어 보여도, 앞뒤 고리가 둘 다 걸려야 그 자리예요.",
+        "사회 심리학자가 집단이라는 말을 어떻게 좁혀 쓰는지 다룬 글이에요."
+       ]
+      },
+      {
+       "r": "intro",
+       "t": "ability",
+       "p": 500,
+       "s": [
+        "주어진 문장의 they 는 누구야? // social psychologists, 사회 심리학자.",
+        "그 they 가 앞에서 소개됐는지, 뒤 문장이 받을 내용을 주어진 문장이 대 주는지, 두 쪽을 다 봐요."
+       ]
+      }
+     ]
+    },
+    "transform": {
+     "cues": [
+      {
+       "r": "evidence",
+       "t": "sentence:2",
+       "p": 700,
+       "s": [
+        "통념 다음에 However 로 돌아서요. 이 용어를 어떻게 쓴대? //",
+        {
+         "en": "use this term more precisely"
+        },
+        "더 정확하게. 근데 아직 예고뿐, 정의는 안 나왔어요."
+       ]
+      },
+      {
+       "r": "evidence",
+       "t": "sentence:3",
+       "p": 700,
+       "s": [
+        "다음 문장은 이렇게 열려요.",
+        {
+         "en": "this sense of mutual interaction"
+        },
+        "이 상호작용의 의미래. 무슨 상호작용인지 앞에 나왔어? // 아직이에요."
+       ]
+      },
+      {
+       "r": "evidence",
+       "t": "sentence:0",
+       "p": 700,
+       "s": [
+        "그 빈 곳을 주어진 문장이 채워요. 서로 무엇을 주고받는대? //",
+        {
+         "en": "exert mutual influences on"
+        },
+        "영향. 서로 영향을 주고받는 두 사람 이상. they 는 바로 앞 사회 심리학자고요."
+       ]
+      },
+      {
+       "r": "evidence",
+       "t": "answer",
+       "p": 900,
+       "s": [
+        "예고와 this sense 사이, 두 고리가 다 걸리는 자리.",
+        "정답은 이 번 자리예요.",
+        "more precisely 가 앞 고리, this sense 가 뒤 고리였어요. 그 둘 사이만 틈이 나 있었죠."
+       ]
+      }
+     ],
+     "pauses": [
+      {
+       "after": "c1",
+       "ask": "pick-sentence",
+       "prompt": "앞에 받을 내용이 없는 this sense 가 든 문장을 짚어 보세요",
+       "accept": [
+        3
+       ]
+      }
+     ]
+    },
+    "lures": {
+     "1": {
+      "long": {
+       "cues": [
+        {
+         "r": "trap",
+         "t": "sentence:1",
+         "p": 600,
+         "s": [
+          "「group, people 겹치네, 여기다.」",
+          "겹치는 낱말을 쫓으면 이 자리가 맨 먼저 눈에 걸려요."
+         ]
+        },
+        {
+         "r": "eliminate",
+         "t": "reject:1",
+         "p": 400,
+         "s": [
+          "그 자리까지 나온 사람은 we 뿐이야. 정의를 내리는 they 가 가리킬 사람이 있어? // 없어요.",
+          "However 도 통념을 곧장 뒤집어야 하는데, 정의가 끼어들면 그 반전이 늦어져요."
+         ]
+        }
+       ]
+      },
+      "short": {
+       "cues": [
+        {
+         "r": "eliminate",
+         "t": "reject:1",
+         "p": 400,
+         "s": [
+          "① 에선 they 가 가리킬 사람이 아직 없어요.",
+          "However 는 통념을 바로 뒤집어야 해요."
+         ]
+        }
+       ]
+      }
+     },
+     "3": {
+      "long": {
+       "cues": [
+        {
+         "r": "trap",
+         "t": "sentence:3",
+         "p": 600,
+         "s": [
+          "「정의 다음 For example, 깔끔하네.」",
+          "정의와 예시를 붙여 놓으면 보기에 단정하잖아요."
+         ]
+        },
+        {
+         "r": "eliminate",
+         "t": "reject:3",
+         "p": 400,
+         "s": [
+          "그러면 this sense of mutual interaction 이 주어진 문장보다 앞에 남아.",
+          "그 앞에 있는 건 더 정확히 쓴다는 예고뿐. 받을 상호작용이 없어요."
+         ]
+        }
+       ]
+      },
+      "short": {
+       "cues": [
+        {
+         "r": "eliminate",
+         "t": "reject:3",
+         "p": 400,
+         "s": [
+          "this sense 가 받을 내용이 ③ 뒤로 밀려요.",
+          "more precisely 는 예고일 뿐 상호작용을 말하지 않아요."
+         ]
+        }
+       ]
+      }
+     },
+     "4": {
+      "long": {
+       "cues": [
+        {
+         "r": "trap",
+         "t": "sentence:4",
+         "p": 600,
+         "s": [
+          "interact 가 양쪽에 똑같이 있으니 이어 붙인 거죠.",
+          "「do not interact 랑 겹치잖아.」"
+         ]
+        },
+        {
+         "r": "eliminate",
+         "t": "reject:4",
+         "p": 400,
+         "s": [
+          "④ 앞뒤는 집단이 아닌 수영객, 집단인 선수단. 한 짝이야.",
+          "정의문이 사이에 들어가면 By contrast 는 뭘 대조해? // 멀어진 수영객이요. 짝이 끊겨요."
+         ]
+        }
+       ]
+      },
+      "short": {
+       "cues": [
+        {
+         "r": "eliminate",
+         "t": "reject:4",
+         "p": 400,
+         "s": [
+          "④ 앞뒤는 수영객과 선수단 짝이에요.",
+          "끼우면 By contrast 가 대조할 앞 사례를 잃어요."
+         ]
+        }
+       ]
+      }
+     },
+     "5": {
+      "long": {
+       "cues": [
+        {
+         "r": "trap",
+         "t": "sentence:6",
+         "p": 600,
+         "s": [
+          "「팀 정의 앞에 집단 정의, 정의끼리.」",
+          "정의가 끝 쪽에 모여 있으니 그 옆이 끌렸어요."
+         ]
+        },
+        {
+         "r": "eliminate",
+         "t": "reject:5",
+         "p": 400,
+         "s": [
+          "팀 문장의 this sense 는 뭘 받아? // 바로 앞 선수단의 공동 목표.",
+          "거기에 넣으면 they 가 네 문장이나 건너 사회 심리학자를 찾아가야 해요."
+         ]
+        }
+       ]
+      },
+      "short": {
+       "cues": [
+        {
+         "r": "eliminate",
+         "t": "reject:5",
+         "p": 400,
+         "s": [
+          "팀 정의의 this sense 는 선수단의 공동 목표를 받아요.",
+          "⑤ 에선 they 가 너무 먼 데를 가리켜요."
+         ]
+        }
+       ]
+      }
+     }
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,2454 @@
+{
+ "items": {
+  "M2309#18": {
+   "type_id": "R-PURPOSE",
+   "analysis_version": 3,
+   "passage_sha": "a9655e22ebeb",
+   "note": {
+    "roles": [
+     "background",
+     "speech_act",
+     "support",
+     "support",
+     "support",
+     "support",
+     "support",
+     "closing",
+     "closing"
+    ],
+    "speechAct": "응원",
+    "evidence": [
+     1
+    ],
+    "support": [
+     6
+    ],
+    "lureSpots": {
+     "1": [
+      0
+     ],
+     "2": [
+      1
+     ],
+     "4": [
+      3
+     ],
+     "5": [
+      6
+     ]
+    },
+    "lureHow": {
+     "1": "시장이 유명인에게 쓴 편지라는 틀에서 지문에 없는 홍보 대사 제안을 끌어왔다",
+     "2": "응원을 보내는 때를 말한 다음 달 대회를 취소 통보로 뒤집었다",
+     "4": "자부심을 느끼는 주체인 지역 사회를 시청 행사의 주최로 옮겼다",
+     "5": "연기하는 자리인 빙판을 경기장 건립과 기부 요청으로 바꿨다"
+    },
+    "pairs": {
+     "answer": [
+      {
+       "from": "supporting you all the way",
+       "to": "응원하려고",
+       "k": "서술어"
+      },
+      {
+       "from": "the first famous figure skater",
+       "to": "지역 출신 선수",
+       "k": "목적어"
+      }
+     ],
+     "lures": {
+      "1": [
+       {
+        "from": "시장이 보낸 편지",
+        "to": "홍보 대사 제안",
+        "k": "서술어",
+        "kind": "지문 밖 용건",
+        "keep": "the mayor"
+       }
+      ],
+      "2": [
+       {
+        "from": "Before you attend",
+        "to": "경기 취소 통보",
+        "k": "서술어",
+        "kind": "방향 뒤집힘",
+        "keep": "next month"
+       }
+      ],
+      "4": [
+       {
+        "from": "Our community was so proud",
+        "to": "시청 자선 행사",
+        "k": "대상",
+        "kind": "대상 바뀜",
+        "keep": "community"
+       }
+      ],
+      "5": [
+       {
+        "from": "perform on the ice",
+        "to": "경기장 건립 기부",
+        "k": "목적어",
+        "kind": "낱말 뜻 옮김",
+        "keep": "ice"
+       }
+      ]
+     }
+    }
+   },
+   "case_line": {
+    "cue": "부탁하는 동사 없이 I wish to let you know 로 마을 전체가 끝까지 편이라는 마음만 전한다",
+    "evidence": [
+     1
+    ],
+    "quotes": [
+     "I wish to let you know"
+    ]
+   },
+   "lecture": {
+    "spec": "v2.2",
+    "open": {
+     "cues": [
+      {
+       "r": "intro",
+       "t": "head",
+       "p": 500,
+       "s": [
+        "시장이 유명 선수한테 편지를 썼대. 「뭘 부탁하려나.」 직함만 보면 그 생각이 먼저 들어요.",
+        "그런데 이 편지엔 해 달라는 동사가 끝까지 안 나와요.",
+        "보내는 쪽은 마을 시장, 받는 쪽은 그 마을에서 나온 선수예요."
+       ]
+      },
+      {
+       "r": "intro",
+       "t": "ability",
+       "p": 500,
+       "s": [
+        "편지 목적은 글쓴이가 자기 입으로 밝히는 한 줄에 있어요.",
+        "요구하는 동사가 있나 먼저 훑고, 없으면 무슨 마음을 건네는지 봐요.",
+        "선지에선 그 동사 하나, 받는 사람 하나를 맞대 보면 돼요."
+       ]
+      }
+     ]
+    },
+    "transform": {
+     "cues": [
+      {
+       "r": "evidence",
+       "t": "sentence:1",
+       "p": 700,
+       "s": [
+        "인사 바로 다음, 시장이 용건을 꺼내요.",
+        {
+         "en": "I wish to let you know"
+        },
+        "알려 드리고 싶대. 뭘? //",
+        {
+         "en": "supporting you all the way"
+        },
+        "끝까지 편이라는 거예요. 부탁이 아니라 마음이죠. 누구 이름으로? //",
+        {
+         "en": "on behalf of everyone in Millstown"
+        },
+        "밀스타운 사람 전부의 이름으로요."
+       ]
+      },
+      {
+       "r": "evidence",
+       "t": "sentence:6",
+       "p": 700,
+       "s": [
+        "다음 달 세계 대회를 앞두고 보내는 편지예요. 고향 사람들은 뭘 한대? //",
+        {
+         "en": "Your hometown supporters will cheer"
+        },
+        "빙판에 설 때마다 환호한대요. 맺는 말도 Good luck 한마디고요."
+       ]
+      },
+      {
+       "r": "evidence",
+       "t": "answer",
+       "p": 900,
+       "s": [
+        "편지 어디에 해 달라는 말이 있었나요? // 없어요. 건네는 건 마음뿐이에요.",
+        "그러니 답은 이 마을 출신 피겨 선수를 응원하려고.",
+        "부탁 동사 자리에 I wish to let you know 가 앉아 있었고, 그 뒤가 전부 응원이었어요."
+       ]
+      }
+     ],
+     "pauses": [
+      {
+       "after": "c1",
+       "ask": "pick-sentence",
+       "prompt": "편지 쓴 사람이 용건을 직접 밝힌 문장을 짚어 보세요",
+       "accept": [
+        1
+       ]
+      }
+     ]
+    },
+    "lures": {
+     "1": {
+      "long": {
+       "cues": [
+        {
+         "r": "trap",
+         "t": "sentence:0",
+         "p": 600,
+         "s": [
+          "시장이 유명인한테? 그럼 홍보 대사 해 달라는 거지.",
+          "직함 둘이 나란히 서니까 익숙한 그림이 먼저 떠오른 거예요."
+         ]
+        },
+        {
+         "r": "eliminate",
+         "t": "reject:1",
+         "p": 400,
+         "s": [
+          "편지 안에 해 달라는 동사, 찾아보면 하나도 없어.",
+          "끝맺음도 Good luck, 행운을 비는 말이에요.",
+          "홍보 대사는 편지가 아니라 시장이라는 직함에서 나온 생각이었던 거죠."
+         ]
+        }
+       ]
+      },
+      "short": {
+       "cues": [
+        {
+         "r": "eliminate",
+         "t": "reject:1",
+         "p": 400,
+         "s": [
+          "이 편지엔 무엇을 부탁하는 문장이 없어요.",
+          "홍보 대사는 시장 직함에서 지어낸 용건이에요."
+         ]
+        }
+       ]
+      }
+     },
+     "2": {
+      "long": {
+       "cues": [
+        {
+         "r": "trap",
+         "t": "sentence:1",
+         "p": 600,
+         "s": [
+          "다음 달 대회라는 말에 눈이 멈췄죠. 경기 소식이 오나 보다 싶었을 거예요.",
+          "next month 가 일정 공지처럼 들리니까요."
+         ]
+        },
+        {
+         "r": "eliminate",
+         "t": "reject:2",
+         "p": 400,
+         "s": [
+          "그 대회, 취소된대? // 아니, 선수가 나갈 대회야.",
+          "Before you attend, 참가하기 전에 응원을 보낸다는 때를 말할 뿐이에요.",
+          "열릴 대회를 취소로 읽으면 편지 전체와 거꾸로 가요."
+         ]
+        }
+       ]
+      },
+      "short": {
+       "cues": [
+        {
+         "r": "eliminate",
+         "t": "reject:2",
+         "p": 400,
+         "s": [
+          "next month 대회는 선수가 곧 나갈 대회예요.",
+          "취소라는 말은 편지 어디에도 없어요."
+         ]
+        }
+       ]
+      }
+     },
+     "4": {
+      "long": {
+       "cues": [
+        {
+         "r": "trap",
+         "t": "sentence:3",
+         "p": 600,
+         "s": [
+          "「마을이 자랑스러워한다? 시청에서 뭐 열겠네.」",
+          "community 에 시장까지 겹치니 행사 안내처럼 들렸어요."
+         ]
+        },
+        {
+         "r": "eliminate",
+         "t": "reject:4",
+         "p": 400,
+         "s": [
+          "여기서 자랑스러워하는 건 누구야? // 지역 사회. 선수를 두고요.",
+          "편지에 나오는 행사는 선수가 나갈 세계 대회 하나예요.",
+          "자선 행사는 마을 낱말에 기대 새로 들인 거예요."
+         ]
+        }
+       ]
+      },
+      "short": {
+       "cues": [
+        {
+         "r": "eliminate",
+         "t": "reject:4",
+         "p": 400,
+         "s": [
+          "community 는 선수를 자랑스러워하는 주어예요.",
+          "시청 자선 행사는 편지에 없어요."
+         ]
+        }
+       ]
+      }
+     },
+     "5": {
+      "long": {
+       "cues": [
+        {
+         "r": "trap",
+         "t": "sentence:6",
+         "p": 600,
+         "s": [
+          "ice 가 보이자 생각이 경기장 공사까지 뻗었죠.",
+          "피겨 편지에 빙판이니, 짓는 얘기도 있겠다 싶은 거예요."
+         ]
+        },
+        {
+         "r": "eliminate",
+         "t": "reject:5",
+         "p": 400,
+         "s": [
+          "그 빙판은 뭐 하는 자리였어? // 선수가 연기하는 자리.",
+          "짓는다, 돈을 낸다는 말은 한 줄도 없어요.",
+          "on the ice 는 응원하는 순간을 그린 말이에요."
+         ]
+        }
+       ]
+      },
+      "short": {
+       "cues": [
+        {
+         "r": "eliminate",
+         "t": "reject:5",
+         "p": 400,
+         "s": [
+          "on the ice 는 연기하는 자리예요.",
+          "건립이나 기부는 편지에 없어요."
+         ]
+        }
+       ]
+      }
+     }
+    }
+   }
+  },
+  "M2309#19": {
+   "type_id": "R-MOOD",
+   "analysis_version": 4,
+   "passage_sha": "b6eea51b9dbb",
+   "note": {
+    "typeScene": {
+     "kind": "mood",
+     "before": {
+      "feel": "궁금함",
+      "clues": [
+       "wondering why she was calling",
+       "asked with interest"
+      ]
+     },
+     "turn": "it was his face",
+     "after": {
+      "feel": "기쁨",
+      "clues": [
+       "He loved Jenny’s work",
+       "Filled with joy and happiness"
+      ]
+     }
+    },
+    "evidence": [
+     2
+    ],
+    "support": [
+     5,
+     7,
+     13
+    ],
+    "lureSpots": {
+     "1": [
+      2
+     ],
+     "2": [
+      6
+     ],
+     "3": [
+      6
+     ],
+     "5": [
+      5
+     ]
+    },
+    "lureHow": {
+     "1": "부정에서 긍정으로 가는 흔한 짝 모양만 빌려 지문에 없는 슬픔을 앞 칸에 놓았다",
+     "2": "대답 없이 그리는 아이의 모습을 아빠의 답답함으로 옮겼다",
+     "3": "말없이 그리는 장면을 걱정으로 읽고 뒤 칸까지 겁으로 뒤집었다",
+     "5": "관심을 기대로 바꾸고 뒤 칸을 실망으로 뒤집었다"
+    },
+    "pairs": {
+     "answer": [
+      {
+       "from": "wondering why she was calling",
+       "to": "curious",
+       "k": "앞 감정"
+      },
+      {
+       "from": "Filled with joy and happiness",
+       "to": "delighted",
+       "k": "뒤 감정"
+      }
+     ],
+     "lures": {
+      "1": [
+       {
+        "from": "궁금함",
+        "to": "sorrowful",
+        "k": "앞 감정",
+        "kind": "지문 밖 감정",
+        "keep": "relieved"
+       }
+      ],
+      "2": [
+       {
+        "from": "kept drawing without reply",
+        "to": "frustrated",
+        "k": "앞 감정",
+        "kind": "주어 옮김",
+        "keep": "satisfied"
+       }
+      ],
+      "3": [
+       {
+        "from": "asked with interest",
+        "to": "worried",
+        "k": "앞 감정",
+        "kind": "방향 뒤집힘",
+        "keep": "scared"
+       }
+      ],
+      "5": [
+       {
+        "from": "He loved Jenny’s work",
+        "to": "disappointed",
+        "k": "뒤 감정",
+        "kind": "뒤 칸 뒤집힘",
+        "keep": "hopeful"
+       }
+      ]
+     }
+    }
+   },
+   "case_line": {
+    "cue": "아이가 부르자 wondering 하며 다가간 아빠가, 그림 속 제 얼굴을 알아본 뒤 기쁨으로 끌어안는다",
+    "evidence": [
+     2
+    ],
+    "quotes": [
+     "wondering"
+    ]
+   },
+   "lecture": {
+    "spec": "v2.2",
+    "open": {
+     "cues": [
+      {
+       "r": "intro",
+       "t": "head",
+       "p": 500,
+       "s": [
+        "아이가 대답도 없이 그리기만 한대요. 「아빠 서운하겠다.」 많이들 여기서 아빠 마음을 짐작해요.",
+        "그 서운함은 아빠 문장이 아니라 읽는 사람 머리에서 나온 거예요.",
+        "글은 세 살 딸이 크레용으로 뭔가 그리고, 아빠가 그걸 지켜보는 장면이에요."
+       ]
+      },
+      {
+       "r": "intro",
+       "t": "ability",
+       "p": 500,
+       "s": [
+        "심경은 그 인물 몸과 말에 붙은 낱말로만 모아요.",
+        "앞 칸은 그림이 뭔지 모를 때 아빠에게 붙은 말, 뒤 칸은 그림이 뭔지 알게 된 뒤의 말.",
+        "두 칸을 따로 맞대요."
+       ]
+      }
+     ]
+    },
+    "transform": {
+     "cues": [
+      {
+       "r": "evidence",
+       "t": "sentence:2",
+       "p": 700,
+       "s": [
+        "딸이 부르니 아빠가 다가가요.",
+        {
+         "en": "wondering why she was calling him"
+        },
+        "왜 부르나 하는 마음, 걱정이야 궁금함이야? // 궁금함이에요."
+       ]
+      },
+      {
+       "r": "evidence",
+       "t": "sentence:5",
+       "p": 700,
+       "s": [
+        {
+         "en": "Nathan asked with interest"
+        },
+        "관심을 갖고 묻는대요. 같은 마음이 한 번 더."
+       ]
+      },
+      {
+       "r": "evidence",
+       "t": "sentence:11",
+       "p": 700,
+       "s": [
+        "다 그린 그림을 번쩍 들어요. 아빠가 가까이 보니 누구 얼굴이래? //",
+        {
+         "en": "it was his face"
+        },
+        "자기 얼굴이에요. 턱수염까지 닮았대요."
+       ]
+      },
+      {
+       "r": "evidence",
+       "t": "sentence:14",
+       "p": 700,
+       "s": [
+        "그걸 알아본 아빠는? //",
+        {
+         "en": "Filled with joy and happiness"
+        },
+        "기쁨이 차올라 꼭 안아 줘요."
+       ]
+      },
+      {
+       "r": "evidence",
+       "t": "answer",
+       "p": 900,
+       "s": [
+        "그림이 아빠 얼굴로 밝혀지는 순간, 마음도 넘어가요.",
+        "앞은 궁금함, 뒤는 기쁨이니 curious → delighted.",
+        "it was his face 한 줄을 사이에 두고 궁금함이 기쁨으로 넘어갔죠."
+       ]
+      }
+     ],
+     "pauses": [
+      {
+       "after": "c1",
+       "ask": "pick-sentence",
+       "prompt": "앞 칸 감정이 처음 드러난 문장을 짚어 보세요",
+       "accept": [
+        2
+       ]
+      }
+     ]
+    },
+    "lures": {
+     "1": {
+      "long": {
+       "cues": [
+        {
+         "r": "trap",
+         "t": "sentence:2",
+         "p": 600,
+         "s": [
+          "심경 변화면 대개 나빴다가 좋아지잖아, 그 모양만 보고 슬픔부터 골랐을 거예요.",
+          "relieved 가 그럴듯하니 앞 칸 확인을 건너뛴 거죠."
+         ]
+        },
+        {
+         "r": "eliminate",
+         "t": "reject:1",
+         "p": 400,
+         "s": [
+          "앞쪽 아빠에게 붙은 말은 뭐였어? // wondering, 그리고 with interest.",
+          "슬퍼할 일은 장면 어디에도 없어요.",
+          "모양은 맞아도 앞 칸 낱말은 지문에 없는 감정이에요."
+         ]
+        }
+       ]
+      },
+      "short": {
+       "cues": [
+        {
+         "r": "eliminate",
+         "t": "reject:1",
+         "p": 400,
+         "s": [
+          "앞 칸 아빠는 슬픈 게 아니라 궁금해해요.",
+          "sorrowful 을 받쳐 줄 낱말이 없어요."
+         ]
+        }
+       ]
+      }
+     },
+     "2": {
+      "long": {
+       "cues": [
+        {
+         "r": "trap",
+         "t": "sentence:6",
+         "p": 600,
+         "s": [
+          "「대꾸도 안 하니 답답하지.」",
+          "대답 없는 장면에 아빠 기분을 짐작으로 채운 거예요."
+         ]
+        },
+        {
+         "r": "eliminate",
+         "t": "reject:2",
+         "p": 400,
+         "s": [
+          "그 문장 주어가 누구야? // 딸이야. 아빠가 아니라.",
+          "바로 다음 문장에서 아빠는 계속 지켜보며 궁금해해요.",
+          "딸의 행동을 아빠 마음으로 옮겨 적은 셈이에요."
+         ]
+        }
+       ]
+      },
+      "short": {
+       "cues": [
+        {
+         "r": "eliminate",
+         "t": "reject:2",
+         "p": 400,
+         "s": [
+          "대답 없이 그린 건 딸이에요.",
+          "아빠에게 붙은 말은 여전히 궁금함이에요."
+         ]
+        }
+       ]
+      }
+     },
+     "3": {
+      "long": {
+       "cues": [
+        {
+         "r": "trap",
+         "t": "sentence:6",
+         "p": 600,
+         "s": [
+          "말없이 그리는 아이라니, 무슨 일 있나 걱정이 앞섰죠.",
+          "조용한 장면이 불안하게 읽힌 거예요."
+         ]
+        },
+        {
+         "r": "eliminate",
+         "t": "reject:3",
+         "p": 400,
+         "s": [
+          "아빠가 물을 때 붙은 말은 걱정이 아니라 with interest 였어요.",
+          "끝 장면은 겁인가요? // 아니요, 기뻐서 안아 줘요.",
+          "앞 칸도 뒤 칸도 지문과 거꾸로 서 있어요."
+         ]
+        }
+       ]
+      },
+      "short": {
+       "cues": [
+        {
+         "r": "eliminate",
+         "t": "reject:3",
+         "p": 400,
+         "s": [
+          "끝 장면은 겁이 아니라 기뻐서 안는 장면이에요.",
+          "관심을 걱정으로 바꿔 읽었어요."
+         ]
+        }
+       ]
+      }
+     },
+     "5": {
+      "long": {
+       "cues": [
+        {
+         "r": "trap",
+         "t": "sentence:5",
+         "p": 600,
+         "s": [
+          "관심 있게 물었으니 기대했겠지, 하고 앞 칸에서 멈췄을 거예요.",
+          "앞이 그럴듯해 보이면 뒤 칸은 대충 넘기게 되죠."
+         ]
+        },
+        {
+         "r": "eliminate",
+         "t": "reject:5",
+         "p": 400,
+         "s": [
+          "뒤 칸 disappointed, 그림 보고 실망했대? // 아니, 아주 좋아했대.",
+          "He loved Jenny’s work 가 바로 그 자리예요.",
+          "관심도 바라는 마음이 아니라 뭘 그리나 하는 궁금함이었고요."
+         ]
+        }
+       ]
+      },
+      "short": {
+       "cues": [
+        {
+         "r": "eliminate",
+         "t": "reject:5",
+         "p": 400,
+         "s": [
+          "아빠는 그림을 아주 좋아했어요, 실망이 아니라.",
+          "hopeful 도 앞 칸 궁금함과 달라요."
+         ]
+        }
+       ]
+      }
+     }
+    }
+   }
+  },
+  "M2309#20": {
+   "type_id": "R-CLAIM",
+   "analysis_version": 3,
+   "passage_sha": "1e168dc5db33",
+   "note": {
+    "typeScene": {
+     "kind": "claim",
+     "problem": "관습 · 옷 · 음식 · 말만 보면 시야가 짧다",
+     "judge": "we must go below the surface",
+     "dir": "보이는 것 밑의 숨은 차원까지 보아야 한다",
+     "choice": "타 문화 사람들과 교류를 잘하려면 그 문화의 이면을 알아야 한다.",
+     "other": {
+      "who": "흔한 태도",
+      "says": "the visible aspects of culture"
+     }
+    },
+    "roles": [
+     "claim",
+     "problem",
+     "claim",
+     "support",
+     "support"
+    ],
+    "evidence": [
+     2
+    ],
+    "support": [
+     0,
+     3
+    ],
+    "lureSpots": {
+     "2": [
+      2
+     ],
+     "3": [
+      1
+     ],
+     "4": [
+      2
+     ],
+     "5": [
+      4
+     ]
+    },
+    "lureHow": {
+     "2": "조건절의 업무 교류라는 상황을 업무 분배라는 처방으로 바꿨다",
+     "3": "좁은 시야를 꾸미던 문화 간 이해라는 말을 공동체 의식 길러 내기로 넓혔다",
+     "4": "차이 밑을 보라는 요구를 공통점부터 찾으라는 말로 뒤집었다",
+     "5": "규범이 눈에 띄는 때를 말한 관찰을 갈등과 소통 처방으로 바꿨다"
+    },
+    "pairs": {
+     "answer": [
+      {
+       "from": "go below the surface",
+       "to": "이면을 알아야",
+       "k": "판단"
+      },
+      {
+       "from": "successful in our business interactions",
+       "to": "교류를 잘하려면",
+       "k": "조건"
+      }
+     ],
+     "lures": {
+      "2": [
+       {
+        "from": "business interactions",
+        "to": "업무를 나눠야",
+        "k": "처방",
+        "kind": "상황을 처방으로",
+        "keep": "업무"
+       }
+      ],
+      "3": [
+       {
+        "from": "intercultural understanding",
+        "to": "공동체 의식",
+        "k": "목적",
+        "kind": "범위 키움",
+        "keep": "문화 이해"
+       }
+      ],
+      "4": [
+       {
+        "from": "different values and beliefs",
+        "to": "공통점 파악",
+        "k": "방향",
+        "kind": "방향 뒤집힘",
+        "keep": "대인 관계"
+       }
+      ],
+      "5": [
+       {
+        "from": "until they violate",
+        "to": "소통 활성화",
+        "k": "처방",
+        "kind": "관찰을 처방으로",
+        "keep": "갈등"
+       }
+      ]
+     }
+    }
+   },
+   "case_line": {
+    "cue": "보이는 관습만 보면 짧은 시야라 하고, must 로 표면 밑 숨은 차원까지 들어가야 한다고 요구한다",
+    "evidence": [
+     2
+    ],
+    "quotes": [
+     "must"
+    ]
+   },
+   "lecture": {
+    "spec": "v2.2",
+    "open": {
+     "cues": [
+      {
+       "r": "intro",
+       "t": "head",
+       "p": 500,
+       "s": [
+        "관습, 옷, 음식, 언어가 줄줄이 나와요. 「문화를 존중하자는 글이구나.」",
+        "그런데 필자는 그 목록을 오히려 깎아내리는 데 써요.",
+        "글은 다른 문화 사람들과 일할 때 무엇까지 봐야 하는지를 다뤄요."
+       ]
+      },
+      {
+       "r": "intro",
+       "t": "ability",
+       "p": 500,
+       "s": [
+        "주장은 필자가 해야 한다고 못 박는 문장에 있어요.",
+        "그 문장을 찾으면 앞의 조건과 뒤의 요구를 따로 떼요.",
+        "선지는 요구의 방향까지 같아야 해요."
+       ]
+      }
+     ]
+    },
+    "transform": {
+     "cues": [
+      {
+       "r": "evidence",
+       "t": "sentence:1",
+       "p": 700,
+       "s": [
+        "먼저 필자가 낮춰 보는 쪽, 보이는 것만 보는 태도예요.",
+        "이 태도를 뭐라고 불러? //",
+        {
+         "en": "a short-sighted view"
+        },
+        "짧은 시야래요. 빙산의 일각."
+       ]
+      },
+      {
+       "r": "evidence",
+       "t": "sentence:2",
+       "p": 700,
+       "s": [
+        "다음 문장에 조건이 붙어요. 누구와 잘 지내려면? // 가치관이 다른 사람들과.",
+        "그럼 어디로 가래? //",
+        {
+         "en": "we must go below the surface"
+        },
+        "표면 밑으로. 여기서 판단이 서요."
+       ]
+      },
+      {
+       "r": "evidence",
+       "t": "answer",
+       "p": 900,
+       "s": [
+        "바로 뒤 문장은 숨은 것들이 문화의 바탕이라고 받쳐 줘요.",
+        "겉이야, 밑이야? // 밑이에요.",
+        "그래서 주장은 교류를 잘하려면 그 문화의 이면을 알아야 한다.",
+        "보이는 것과 숨은 것, must 는 숨은 쪽에 붙어 있었어요."
+       ]
+      }
+     ],
+     "pauses": [
+      {
+       "after": "c1",
+       "ask": "pick-sentence",
+       "prompt": "필자가 해야 한다고 못 박은 문장을 짚어 보세요",
+       "accept": [
+        2
+       ]
+      }
+     ]
+    },
+    "lures": {
+     "2": {
+      "long": {
+       "cues": [
+        {
+         "r": "trap",
+         "t": "sentence:2",
+         "p": 600,
+         "s": [
+          "business 가 보이니 직장 협업 이야기로 방향을 틀었죠.",
+          "업무라는 말이 선지에도 있으니 맞아 보였을 거예요."
+         ]
+        },
+        {
+         "r": "eliminate",
+         "t": "reject:2",
+         "p": 400,
+         "s": [
+          "그 business 는 If 절 안에 있어. 어떤 상황인지만 말해.",
+          "필자가 하라는 건 일을 나누라는 게 아니라 표면 밑으로 가라는 거예요.",
+          "상황을 말한 낱말이 처방 자리로 끌려온 거죠."
+         ]
+        }
+       ]
+      },
+      "short": {
+       "cues": [
+        {
+         "r": "eliminate",
+         "t": "reject:2",
+         "p": 400,
+         "s": [
+          "business 는 If 절 속 상황이에요.",
+          "업무를 나누라는 말은 지문에 없어요."
+         ]
+        }
+       ]
+      }
+     },
+     "3": {
+      "long": {
+       "cues": [
+        {
+         "r": "trap",
+         "t": "sentence:1",
+         "p": 600,
+         "s": [
+          "intercultural understanding, 문화 간 이해. 선지랑 똑같네 하고 마음이 놓였을 거예요.",
+          "겹치는 낱말이 정답 표시처럼 보인 거죠."
+         ]
+        },
+        {
+         "r": "eliminate",
+         "t": "reject:3",
+         "p": 400,
+         "s": [
+          "그 말은 어디에 붙어 있었어? // short-sighted view, 짧은 시야 뒤에.",
+          "필자가 낮춰 보는 쪽을 꾸민 말이에요.",
+          "공동체 의식을 기르자는 요구는 글에 없어요."
+         ]
+        }
+       ]
+      },
+      "short": {
+       "cues": [
+        {
+         "r": "eliminate",
+         "t": "reject:3",
+         "p": 400,
+         "s": [
+          "그 이해는 짧은 시야를 꾸민 말이에요.",
+          "공동체 의식은 지문에 없어요."
+         ]
+        }
+       ]
+      }
+     },
+     "4": {
+      "long": {
+       "cues": [
+        {
+         "r": "trap",
+         "t": "sentence:2",
+         "p": 600,
+         "s": [
+          "「잘 지내려면 공통점부터. 무난하잖아.」",
+          "익숙한 처세라 지문과 대 보지 않고 넘어간 거예요."
+         ]
+        },
+        {
+         "r": "eliminate",
+         "t": "reject:4",
+         "p": 400,
+         "s": [
+          "필자가 보라는 건 different values and beliefs, 다른 가치관 밑이에요.",
+          "같은 점이야 다른 점이야? // 다른 점, 그 밑에 숨은 것.",
+          "공통점부터 찾으라는 건 방향이 반대로 선 말이에요."
+         ]
+        }
+       ]
+      },
+      "short": {
+       "cues": [
+        {
+         "r": "eliminate",
+         "t": "reject:4",
+         "p": 400,
+         "s": [
+          "필자가 보라는 건 서로 다른 가치관의 밑이에요.",
+          "공통점부터는 그 방향을 뒤집어요."
+         ]
+        }
+       ]
+      }
+     },
+     "5": {
+      "long": {
+       "cues": [
+        {
+         "r": "trap",
+         "t": "sentence:4",
+         "p": 600,
+         "s": [
+          "마지막 문장에 violate 가 나오니 갈등이 떠오르고, 소통하자는 처방까지 단숨에 갔죠.",
+          "끝 문장을 결론으로 읽은 거예요."
+         ]
+        },
+        {
+         "r": "eliminate",
+         "t": "reject:5",
+         "p": 400,
+         "s": [
+          "그 문장은 규범이 언제 눈에 띄는지 말하는 관찰이야.",
+          "갈등, 대화라는 낱말은 지문에 없어요.",
+          "처방은 읽는 사람이 덧붙였어요."
+         ]
+        }
+       ]
+      },
+      "short": {
+       "cues": [
+        {
+         "r": "eliminate",
+         "t": "reject:5",
+         "p": 400,
+         "s": [
+          "끝 문장은 관찰이지 처방이 아니에요.",
+          "소통하자는 말은 지문에 없어요."
+         ]
+        }
+       ]
+      }
+     }
+    }
+   }
+  },
+  "M2309#21": {
+   "type_id": "R-IMPLY",
+   "analysis_version": 3,
+   "passage_sha": "2cac95270dde",
+   "note": {
+    "roles": [
+     "background",
+     "background",
+     "claim",
+     "support",
+     "support",
+     "claim",
+     "problem",
+     "problem",
+     "turn",
+     "underline"
+    ],
+    "frame": "먼 구석 = 취향이 모이지 않고 사람마다 다른 곳으로 갈라짐",
+    "evidence": [
+     8
+    ],
+    "support": [
+     5,
+     9
+    ],
+    "lureSpots": {
+     "2": [
+      6
+     ],
+     "3": [
+      8
+     ],
+     "4": [
+      2
+     ],
+     "5": [
+      3
+     ]
+    },
+    "lureHow": {
+     "2": "청취자를 잃는 구역을 말한 낱말을 청취자끼리 잇는다는 뜻으로 옮겼다",
+     "3": "알고리즘이 중심 낱말이라는 점만 잡아 지문에 없는 갱신 요청을 붙였다",
+     "4": "알고리즘이 숨은 명곡을 찾는다는 대목을 무명 음악가 찾기로 바꿨다",
+     "5": "취향의 작은 차이에서 출발하는 밑줄을 취향을 무시한다로 뒤집었다"
+    },
+    "pairs": {
+     "answer": [
+      {
+       "from": "this doesn’t happen",
+       "to": "취향이 한곳으로 모이지 않음",
+       "k": "앞 판단"
+      },
+      {
+       "from": "A small divergence in my likes",
+       "to": "suit our respective tastes",
+       "k": "출발점"
+      },
+      {
+       "from": "gems that I’ll like",
+       "to": "music selected to suit",
+       "k": "목적지"
+      }
+     ],
+     "lures": {
+      "2": [
+       {
+        "from": "lacking listeners",
+        "to": "connections with other listeners",
+        "k": "대상",
+        "kind": "낱말 뜻 옮김",
+        "keep": "listeners"
+       }
+      ],
+      "3": [
+       {
+        "from": "chaotic mathematics",
+        "to": "request frequent updates",
+        "k": "행동",
+        "kind": "지문 밖 조치",
+        "keep": "algorithms"
+       }
+      ],
+      "4": [
+       {
+        "from": "finding gems",
+        "to": "unknown musicians",
+        "k": "대상",
+        "kind": "곁가지 올림",
+        "keep": "new music"
+       }
+      ],
+      "5": [
+       {
+        "from": "my likes",
+        "to": "ignore our preferences",
+        "k": "방향",
+        "kind": "방향 뒤집힘",
+        "keep": "music"
+       }
+      ]
+     }
+    }
+   },
+   "case_line": {
+    "cue": "취향이 한곳으로 몰릴까 걱정했지만 this doesn’t happen 이라 하니, 먼 구석은 사람마다 갈라진 취향의 자리다",
+    "evidence": [
+     8
+    ],
+    "quotes": [
+     "this doesn’t happen"
+    ]
+   },
+   "lecture": {
+    "spec": "v2.2",
+    "open": {
+     "cues": [
+      {
+       "r": "intro",
+       "t": "head",
+       "p": 500,
+       "s": [
+        "「먼 구석으로 보낸다? 알고리즘이 사람을 외톨이로 만드는구나.」",
+        "구석이라는 말이 외딴 데처럼 들려서 그래요. 하지만 비유의 뜻은 글이 정해요.",
+        "글은 음악을 추천해 주는 알고리즘을 필자가 직접 써 본 이야기예요."
+       ]
+      },
+      {
+       "r": "intro",
+       "t": "ability",
+       "p": 500,
+       "s": [
+        "밑줄 비유는 바로 앞에서 필자가 무엇을 말했는지와 짝지어 풀어요.",
+        "필자가 품었던 생각이 글 중간에 바뀌는지 봐요.",
+        "비유를 걷어 낸 뜻과 같은 선지를 골라요."
+       ]
+      }
+     ]
+    },
+    "transform": {
+     "cues": [
+      {
+       "r": "evidence",
+       "t": "sentence:6",
+       "p": 700,
+       "s": [
+        "필자의 처음 걱정이에요. 알고리즘이 모두를 한쪽으로 몰지 않을까.",
+        "어디로 몰릴까 봐? //",
+        {
+         "en": "into certain parts of the library"
+        },
+        "몇몇 구역으로만. 취향이 한곳에 쏠릴까 봐서요."
+       ]
+      },
+      {
+       "r": "evidence",
+       "t": "sentence:8",
+       "p": 700,
+       "s": [
+        "그런데 알고리즘 속 수학 덕분에",
+        {
+         "en": "this doesn’t happen"
+        },
+        "안 생긴대요. 걱정을 접는 거죠. 취향이 조금만 달라도 서로 먼 곳으로 간대요."
+       ]
+      },
+      {
+       "r": "evidence",
+       "t": "sentence:5",
+       "p": 700,
+       "s": [
+        "그 먼 곳엔 뭐가 있대? //",
+        {
+         "en": "gems that I’ll like"
+        },
+        "내가 좋아할 곡이요."
+       ]
+      },
+      {
+       "r": "evidence",
+       "t": "answer",
+       "p": 900,
+       "s": [
+        "구석이 외딴곳이었어? // 아니, 내 취향에 맞는 곳.",
+        "그러니 먼 구석은 각자 취향에 맞춰 골라 준 음악이에요.",
+        "여기선 this doesn’t happen 이 구석의 뜻을 외로움에서 맞춤으로 돌려놨어요."
+       ]
+      }
+     ],
+     "pauses": [
+      {
+       "after": "c1",
+       "ask": "pick-sentence",
+       "prompt": "필자가 처음 걱정을 접은 문장을 짚어 보세요",
+       "accept": [
+        8
+       ]
+      }
+     ]
+    },
+    "lures": {
+     "2": {
+      "long": {
+       "cues": [
+        {
+         "r": "trap",
+         "t": "sentence:6",
+         "p": 600,
+         "s": [
+          "listeners 가 지문에 있으니 청취자끼리 이어 주는 얘기겠다 싶었죠.",
+          "낱말이 그대로 겹치면 뜻도 같아 보여요."
+         ]
+        },
+        {
+         "r": "eliminate",
+         "t": "reject:2",
+         "p": 400,
+         "s": [
+          "그 listeners 는 어떤 자리에 있었어? // 청취자를 잃는 구역, lacking listeners.",
+          "사람끼리 잇는다는 말은 어디에도 없어요.",
+          "낱말만 빌려 왔고 뜻은 반대편이에요."
+         ]
+        }
+       ]
+      },
+      "short": {
+       "cues": [
+        {
+         "r": "eliminate",
+         "t": "reject:2",
+         "p": 400,
+         "s": [
+          "lacking listeners 는 청취자를 잃는 구역이에요.",
+          "청취자끼리 잇는다는 말은 없어요."
+         ]
+        }
+       ]
+      }
+     },
+     "3": {
+      "long": {
+       "cues": [
+        {
+         "r": "trap",
+         "t": "sentence:8",
+         "p": 600,
+         "s": [
+          "「알고리즘 글이니까 자주 고쳐 달라는 거겠지.」",
+          "중심 낱말만 붙잡고 할 일을 스스로 만들어 낸 거예요."
+         ]
+        },
+        {
+         "r": "eliminate",
+         "t": "reject:3",
+         "p": 400,
+         "s": [
+          "취향이 갈리는 까닭은 이미 나와 있어. 알고리즘 속 수학.",
+          "갱신을 요청한다는 말은 한 줄도 없어요.",
+          "밑줄은 갈라진 취향을 말할 뿐, 고쳐 달라는 부탁이 아니에요."
+         ]
+        }
+       ]
+      },
+      "short": {
+       "cues": [
+        {
+         "r": "eliminate",
+         "t": "reject:3",
+         "p": 400,
+         "s": [
+          "갱신 요청은 지문에 없어요.",
+          "밑줄은 갈라진 취향 이야기예요."
+         ]
+        }
+       ]
+      }
+     },
+     "4": {
+      "long": {
+       "cues": [
+        {
+         "r": "trap",
+         "t": "sentence:2",
+         "p": 600,
+         "s": [
+          "혼자선 못 찾을 새 음악, 거기에 gems 까지. 숨은 음악가를 찾는다는 쪽이 그럴듯했을 거예요.",
+          "보석이라는 말이 무명의 재능처럼 들리니까요."
+         ]
+        },
+        {
+         "r": "eliminate",
+         "t": "reject:4",
+         "p": 400,
+         "s": [
+          "누가 찾는 쪽이야? // 알고리즘. 필자는 이끌려 가는 쪽이에요.",
+          "밑줄은 그 결과가 사람마다 갈린다는 말이지, 음악가를 찾아낸다는 말이 아니에요.",
+          "곁가지를 뜻으로 올렸어요."
+         ]
+        }
+       ]
+      },
+      "short": {
+       "cues": [
+        {
+         "r": "eliminate",
+         "t": "reject:4",
+         "p": 400,
+         "s": [
+          "밑줄은 사람마다 갈라지는 취향 얘기예요.",
+          "무명 음악가는 곁가지예요."
+         ]
+        }
+       ]
+      }
+     },
+     "5": {
+      "long": {
+       "cues": [
+        {
+         "r": "trap",
+         "t": "sentence:3",
+         "p": 600,
+         "s": [
+          "같은 노래만 돌려 듣는다니까, 취향을 버리라는 거구나 했죠.",
+          "stuck in a rut 이 취향 탓처럼 들려서예요."
+         ]
+        },
+        {
+         "r": "eliminate",
+         "t": "reject:5",
+         "p": 400,
+         "s": [
+          "밑줄은 어디서 출발해? // A small divergence in my likes, 내 취향의 작은 차이.",
+          "취향은 버릴 것이 아니라 길잡이예요.",
+          "좋아할 곡을 찾아 준다고도 했고요."
+         ]
+        }
+       ]
+      },
+      "short": {
+       "cues": [
+        {
+         "r": "eliminate",
+         "t": "reject:5",
+         "p": 400,
+         "s": [
+          "밑줄의 출발점이 내 취향이에요.",
+          "무시한다는 건 그 방향을 뒤집어요."
+         ]
+        }
+       ]
+      }
+     }
+    }
+   }
+  },
+  "M2309#22": {
+   "type_id": "R-GIST",
+   "analysis_version": 4,
+   "passage_sha": "d87c06bf6263",
+   "note": {
+    "roles": [
+     "background",
+     "problem",
+     "claim",
+     "claim",
+     "support",
+     "support",
+     "conclusion"
+    ],
+    "evidence": [
+     6
+    ],
+    "support": [
+     2,
+     5
+    ],
+    "lureSpots": {
+     "1": [
+      4
+     ],
+     "2": [
+      1
+     ],
+     "3": [
+      0,
+      4
+     ],
+     "4": [
+      5
+     ]
+    },
+    "lureHow": {
+     "1": "분배 정의라는 낱말을 두고 지문에 없는 시민 단체를 주체로 세웠다",
+     "2": "도덕 문제를 밀어내던 낙인을 합의가 먼저라는 통념으로 바꿨다",
+     "3": "세법을 만드는 쪽 이야기를 세금을 내는 쪽 이야기로 옮겼다",
+     "4": "경제학이 할 수 있는 일만 떼어 오고 못 하는 일을 버렸다"
+    },
+    "pairs": {
+     "answer": [
+      {
+       "from": "Creating tax policy requires",
+       "to": "세법을 만들 때",
+       "k": "주체"
+      },
+      {
+       "from": "identifying a moral goal",
+       "to": "도덕적 목표 설정",
+       "k": "주장"
+      }
+     ],
+     "lures": {
+      "1": [
+       {
+        "from": "distributive justice",
+        "to": "시민 단체의 역할",
+        "k": "주체",
+        "kind": "주체 끌어옴",
+        "keep": "분배 정의"
+       }
+      ],
+      "2": [
+       {
+        "from": "too controversial",
+        "to": "사회적 합의",
+        "k": "주장",
+        "kind": "지문 밖 통념",
+        "keep": "정책"
+       }
+      ],
+      "3": [
+       {
+        "from": "drafters of tax legislation",
+        "to": "성실한 납세",
+        "k": "주체",
+        "kind": "주체 바뀜",
+        "keep": "세금"
+       }
+      ],
+      "4": [
+       {
+        "from": "identify the goal",
+        "to": "이론적 근거 제공",
+        "k": "범위",
+        "kind": "앞 절만 뗌",
+        "keep": "경제학"
+       }
+      ]
+     }
+    }
+   },
+   "case_line": {
+    "cue": "경제학은 목표를 정하지 못한다고 한 뒤, requires 로 세금 정책엔 윤리적 목표 세우기가 필요하다고 못 박는다",
+    "evidence": [
+     6
+    ],
+    "quotes": [
+     "requires"
+    ]
+   },
+   "lecture": {
+    "spec": "v2.2",
+    "open": {
+     "cues": [
+      {
+       "r": "intro",
+       "t": "head",
+       "p": 500,
+       "s": [
+        "세금, 입법, 경제학. 「경제학이 세법의 중심이구나.」 글머리만 보면 그렇게 읽혀요.",
+        "그런데 그 글머리는 필자가 고치려는 관행이에요.",
+        "글은 세법을 만드는 사람들이 무엇을 놓쳐 왔는지 따져요."
+       ]
+      },
+      {
+       "r": "intro",
+       "t": "ability",
+       "p": 500,
+       "s": [
+        "요지는 관행이 뒤집힌 다음 필자가 거듭 돌아오는 말이에요.",
+        "무엇이 필요하다고 하는지 찾아요.",
+        "선지는 주체, 주장, 범위 셋을 다 맞대요."
+       ]
+      }
+     ]
+    },
+    "transform": {
+     "cues": [
+      {
+       "r": "evidence",
+       "t": "sentence:2",
+       "p": 700,
+       "s": [
+        "관행은 이래요. 법을 짜는 사람들이 도덕 문제를 옆으로 밀어 둬요.",
+        {
+         "en": "But, in fact"
+        },
+        "여기서 뒤집혀요. 도덕 문제가 옆이래, 한가운데래? // 한가운데."
+       ]
+      },
+      {
+       "r": "evidence",
+       "t": "sentence:5",
+       "p": 700,
+       "s": [
+        "경제학은 세법이 목표를 이루는지 판단하게 도와요. 그런데 못 하는 게 하나 있대요.",
+        {
+         "en": "identify the goal"
+        },
+        "목표 자체는 못 정해요."
+       ]
+      },
+      {
+       "r": "evidence",
+       "t": "sentence:6",
+       "p": 700,
+       "s": [
+        "그 빈자리를 채우는 건 뭐래? //",
+        {
+         "en": "identifying a moral goal"
+        },
+        "도덕적 목표를 세우는 일이 필요하대요."
+       ]
+      },
+      {
+       "r": "evidence",
+       "t": "answer",
+       "p": 900,
+       "s": [
+        "필자가 거듭 돌아온 말은? // 도덕, moral.",
+        "주체는 세법 만드는 쪽, 요구는 도덕적 목표 세우기.",
+        "그래서 요지는 세법을 만들 때 도덕적 목표를 설정하는 게 중요하다.",
+        "경제학이 못 채운 the goal, 그 빈칸이 바로 요지였어요."
+       ]
+      }
+     ],
+     "pauses": [
+      {
+       "after": "c1",
+       "ask": "pick-sentence",
+       "prompt": "필자가 무엇이 필요하다고 못 박은 문장을 짚어 보세요",
+       "accept": [
+        6
+       ]
+      }
+     ]
+    },
+    "lures": {
+     "1": {
+      "long": {
+       "cues": [
+        {
+         "r": "trap",
+         "t": "sentence:4",
+         "p": 600,
+         "s": [
+          "distributive justice, 분배 정의가 선지에 그대로 있으니 반가웠죠.",
+          "지문 낱말을 다시 만나면 손이 먼저 가요."
+         ]
+        },
+        {
+         "r": "eliminate",
+         "t": "reject:1",
+         "p": 400,
+         "s": [
+          "그 문장은 세금이 무엇인지 정의할 뿐이야.",
+          "행동하는 쪽으로 나온 건 누구야? // legislature, 입법부. 시민 단체는 없어요.",
+          "주체를 바꿔 끼운 선지예요."
+         ]
+        }
+       ]
+      },
+      "short": {
+       "cues": [
+        {
+         "r": "eliminate",
+         "t": "reject:1",
+         "p": 400,
+         "s": [
+          "시민 단체는 지문에 나오지 않아요.",
+          "분배 정의는 세금의 정의일 뿐이에요."
+         ]
+        }
+       ]
+      }
+     },
+     "2": {
+      "long": {
+       "cues": [
+        {
+         "r": "trap",
+         "t": "sentence:1",
+         "p": 600,
+         "s": [
+          "「too controversial? 그럼 합의부터 해야지.」",
+          "의회 토론이 떠오르니 합의가 자연스러운 처방처럼 보였어요."
+         ]
+        },
+        {
+         "r": "eliminate",
+         "t": "reject:2",
+         "p": 400,
+         "s": [
+          "controversial 은 도덕 문제를 밀어낼 때 붙인 딱지였어.",
+          "필자가 요구하는 건 합의가 아니라 ethics and moral analysis 예요.",
+          "합의 이야기는 읽는 사람이 채워 넣었어요."
+         ]
+        }
+       ]
+      },
+      "short": {
+       "cues": [
+        {
+         "r": "eliminate",
+         "t": "reject:2",
+         "p": 400,
+         "s": [
+          "controversial 은 밀어낼 때 쓴 딱지예요.",
+          "요구는 합의가 아니라 도덕 분석이에요."
+         ]
+        }
+       ]
+      }
+     },
+     "3": {
+      "long": {
+       "cues": [
+        {
+         "r": "trap",
+         "t": "sentence:0",
+         "p": 600,
+         "s": [
+          "세금 하면 납세, 예산. 그 연결을 그대로 따라갔죠.",
+          "지문은 확인하지 않고요."
+         ]
+        },
+        {
+         "r": "eliminate",
+         "t": "reject:3",
+         "p": 400,
+         "s": [
+          "지문의 세금은 누구 쪽 문제야? // drafters, 법을 짜는 쪽.",
+          "성실히 내는 사람도, 정부 예산도 한 줄 없어요.",
+          "같은 명사 세금 아래 다른 사람을 세웠어요."
+         ]
+        }
+       ]
+      },
+      "short": {
+       "cues": [
+        {
+         "r": "eliminate",
+         "t": "reject:3",
+         "p": 400,
+         "s": [
+          "지문은 세금을 내는 쪽이 아니라 만드는 쪽 얘기예요.",
+          "예산은 한 줄도 없어요."
+         ]
+        }
+       ]
+      }
+     },
+     "4": {
+      "long": {
+       "cues": [
+        {
+         "r": "trap",
+         "t": "sentence:5",
+         "p": 600,
+         "s": [
+          "「경제학이 큰 도움이 된다잖아.」",
+          "문장 앞쪽은 정말 그렇게 말해요. 그래서 끝까지 안 읽었죠."
+         ]
+        },
+        {
+         "r": "eliminate",
+         "t": "reject:4",
+         "p": 400,
+         "s": [
+          "같은 문장 뒤에 but 이 붙어. 목표는 못 정한대.",
+          "앞 절만 떼어 오면 필자가 하려던 말이 빠져요.",
+          "경제학은 판정을 돕고, 목표 세우기는 도덕의 몫이에요."
+         ]
+        }
+       ]
+      },
+      "short": {
+       "cues": [
+        {
+         "r": "eliminate",
+         "t": "reject:4",
+         "p": 400,
+         "s": [
+          "but 뒤, 목표를 못 정한다는 게 필자 말이에요.",
+          "앞 절만 가져오면 반쪽이에요."
+         ]
+        }
+       ]
+      }
+     }
+    }
+   }
+  },
+  "M2309#23": {
+   "type_id": "R-TOPIC",
+   "analysis_version": 3,
+   "passage_sha": "7d6d8ee9a1fd",
+   "note": {
+    "roles": [
+     "background",
+     "background",
+     "background",
+     "claim",
+     "support",
+     "support",
+     "support"
+    ],
+    "evidence": [
+     3
+    ],
+    "support": [
+     4,
+     6
+    ],
+    "lureSpots": {
+     "2": [
+      2
+     ],
+     "3": [
+      3
+     ],
+     "4": [
+      3
+     ],
+     "5": [
+      4,
+      5
+     ]
+    },
+    "lureHow": {
+     "2": "평가 기준 목록의 사용 난도를 장비 현대화로 바꿨다",
+     "3": "문제로 지목된 시험 가능성을 우선해야 할 기준으로 뒤집었다",
+     "4": "관찰이 미덥지 않다는 진단에서 지문에 없는 직관 대안을 만들었다",
+     "5": "통제가 불가능하다는 부정 문맥을 통제하는 방법으로 키웠다"
+    },
+    "pairs": {
+     "answer": [
+      {
+       "from": "very flawed laboratories",
+       "to": "limitations",
+       "k": "관점"
+      },
+      {
+       "from": "empirical results",
+       "to": "empirical observations",
+       "k": "대상"
+      }
+     ],
+     "lures": {
+      "2": [
+       {
+        "from": "difficulty of use",
+        "to": "farming equipment",
+        "k": "대상",
+        "kind": "대상 바뀜",
+        "keep": "challenges"
+       }
+      ],
+      "3": [
+       {
+        "from": "a real problem",
+        "to": "prioritizing trialability",
+        "k": "관점",
+        "kind": "방향 뒤집힘",
+        "keep": "trialability"
+       }
+      ],
+      "4": [
+       {
+        "from": "payoff information",
+        "to": "instinctive decisions",
+        "k": "대상",
+        "kind": "지문 밖 대안",
+        "keep": "agriculture"
+       }
+      ],
+      "5": [
+       {
+        "from": "cannot set up",
+        "to": "ways to control",
+        "k": "범위",
+        "kind": "부정을 방법으로",
+        "keep": "phenomena"
+       }
+      ]
+     }
+    }
+   },
+   "case_line": {
+    "cue": "But 뒤에서 농장을 very flawed laboratories 라 부르며 관찰 결과에 기대는 방식의 약점을 짚는다",
+    "evidence": [
+     3
+    ],
+    "quotes": [
+     "very flawed laboratories"
+    ]
+   },
+   "lecture": {
+    "spec": "v2.2",
+    "open": {
+     "cues": [
+      {
+       "r": "intro",
+       "t": "head",
+       "p": 500,
+       "s": [
+        "「농부는 늘 실험한다? 관찰로 배우는 게 좋다는 글이네.」",
+        "그런데 이 글의 실험은 칭찬받으러 나온 말이 아니에요.",
+        "글은 농부들이 남의 농장 결과를 보고 결정하는 방식을 다뤄요."
+       ]
+      },
+      {
+       "r": "intro",
+       "t": "ability",
+       "p": 500,
+       "s": [
+        "주제는 필자가 그 방식을 어떻게 평가하는지까지 잡아야 서요.",
+        "중간에 평가가 꺾이는 자리가 있는지 봐요.",
+        "선지는 대상, 관점, 범위를 다 맞대요."
+       ]
+      }
+     ]
+    },
+    "transform": {
+     "cues": [
+      {
+       "r": "evidence",
+       "t": "sentence:1",
+       "p": 700,
+       "s": [
+        "농부는 이웃 농장을 보지만, 길잡이로 쓰는 건 따로 있대요. 무엇이? //",
+        {
+         "en": "the empirical results"
+        },
+        "결과예요. 사람이 아니라."
+       ]
+      },
+      {
+       "r": "evidence",
+       "t": "sentence:3",
+       "p": 700,
+       "s": [
+        "그다음 문장에서 꺾여요. 농장은 어떤 실험실이래? //",
+        {
+         "en": "very flawed laboratories"
+        },
+        "결함투성이래요. 통제된 조건을 못 만드니까요."
+       ]
+      },
+      {
+       "r": "evidence",
+       "t": "sentence:6",
+       "p": 700,
+       "s": [
+        "결과 정보도 몇 가지 방법에 대해서만 얻어요. 그래서 비교 기준이",
+        {
+         "en": "hard to measure"
+        },
+        "재기 어렵대요."
+       ]
+      },
+      {
+       "r": "evidence",
+       "t": "answer",
+       "p": 900,
+       "s": [
+        "필자가 이 관찰 방식을 믿어요? // 아니요, flawed 라고 해요.",
+        "그래서 주제는 농업에서 경험적 관찰을 쓰는 것의 한계.",
+        "실험이라는 낱말이 칭찬처럼 들렸지만, flawed 한마디가 그걸 약점으로 바꿨어요."
+       ]
+      }
+     ],
+     "pauses": [
+      {
+       "after": "c1",
+       "ask": "pick-sentence",
+       "prompt": "필자가 농장을 어떤 실험실로 부른 문장을 짚어 보세요",
+       "accept": [
+        3
+       ]
+      }
+     ]
+    },
+    "lures": {
+     "2": {
+      "long": {
+       "cues": [
+        {
+         "r": "trap",
+         "t": "sentence:2",
+         "p": 600,
+         "s": [
+          "difficulty of use, 어려움이 지문에도 선지에도 있으니 맞아 보였죠.",
+          "농사의 어려움이면 장비 얘기도 되겠다 싶었고요."
+         ]
+        },
+        {
+         "r": "eliminate",
+         "t": "reject:2",
+         "p": 400,
+         "s": [
+          "그 말은 어디 들어 있었어? // 농부가 따지는 기준 목록 안.",
+          "장비나 현대화는 한 번도 안 나와요.",
+          "목록의 한 칸을 화제로 키운 선지예요."
+         ]
+        }
+       ]
+      },
+      "short": {
+       "cues": [
+        {
+         "r": "eliminate",
+         "t": "reject:2",
+         "p": 400,
+         "s": [
+          "difficulty of use 는 기준 목록의 한 칸이에요.",
+          "장비 현대화는 지문에 없어요."
+         ]
+        }
+       ]
+      }
+     },
+     "3": {
+      "long": {
+       "cues": [
+        {
+         "r": "trap",
+         "t": "sentence:3",
+         "p": 600,
+         "s": [
+          "「trialability 가 따옴표까지 달고 두 번 나와. 이게 핵심이지.」",
+          "따옴표 낱말은 눈에 띄니 중요하게 보였어요."
+         ]
+        },
+        {
+         "r": "eliminate",
+         "t": "reject:3",
+         "p": 400,
+         "s": [
+          "필자가 그 기준을 뭐라고 불러? // a real problem, 진짜 문제.",
+          "문제라고 한 걸 앞세우라는 건 방향이 정반대예요.",
+          "눈에 띄었다고 필자 편이 되는 건 아니에요."
+         ]
+        }
+       ]
+      },
+      "short": {
+       "cues": [
+        {
+         "r": "eliminate",
+         "t": "reject:3",
+         "p": 400,
+         "s": [
+          "trialability 는 문제로 지목된 기준이에요.",
+          "우선하라는 건 그 방향을 뒤집어요."
+         ]
+        }
+       ]
+      }
+     },
+     "4": {
+      "long": {
+       "cues": [
+        {
+         "r": "trap",
+         "t": "sentence:3",
+         "p": 600,
+         "s": [
+          "관찰을 못 믿겠다면 감으로 하라는 거겠지, 하고 다음 문장을 미리 써 버렸죠.",
+          "대안이 올 자리라고 짐작한 거예요."
+         ]
+        },
+        {
+         "r": "eliminate",
+         "t": "reject:4",
+         "p": 400,
+         "s": [
+          "직관이라는 낱말, 지문에 있어? // 없어. 끝까지 정보가 모자란다는 진단뿐.",
+          "대안을 내놓는 문장 자체가 없어요.",
+          "결론을 읽는 사람이 지어냈어요."
+         ]
+        }
+       ]
+      },
+      "short": {
+       "cues": [
+        {
+         "r": "eliminate",
+         "t": "reject:4",
+         "p": 400,
+         "s": [
+          "직관으로 하라는 문장은 없어요.",
+          "글은 한계를 짚는 데서 끝나요."
+         ]
+        }
+       ]
+      }
+     },
+     "5": {
+      "long": {
+       "cues": [
+        {
+         "r": "trap",
+         "t": "sentence:4",
+         "p": 600,
+         "s": [
+          "control 이 두 번, phenomena 도 있으니 겹치는 낱말 수로는 이 선지가 제일 많아 보여요.",
+          "많이 겹치면 맞다고 느끼죠."
+         ]
+        },
+        {
+         "r": "eliminate",
+         "t": "reject:5",
+         "p": 400,
+         "s": [
+          "그 두 자리 말은 cannot 과 even if, 못 한다와 가정이에요.",
+          "통제하는 방법을 알려 주는 문장은 없어.",
+          "못 한다는 말을 하는 법으로 바꾼 셈이에요."
+         ]
+        }
+       ]
+      },
+      "short": {
+       "cues": [
+        {
+         "r": "eliminate",
+         "t": "reject:5",
+         "p": 400,
+         "s": [
+          "control 은 못 한다는 문맥에서만 나와요.",
+          "통제 방법은 지문에 없어요."
+         ]
+        }
+       ]
+      }
+     }
+    }
+   }
+  },
+  "M2309#24": {
+   "type_id": "R-TITLE",
+   "analysis_version": 4,
+   "passage_sha": "8f7c57a94544",
+   "note": {
+    "roles": [
+     "claim",
+     "support",
+     "support",
+     "support",
+     "support",
+     "claim",
+     "conclusion",
+     "conclusion",
+     "conclusion"
+    ],
+    "evidence": [
+     2
+    ],
+    "support": [
+     0,
+     6,
+     8
+    ],
+    "lureSpots": {
+     "1": [
+      0
+     ],
+     "3": [
+      5
+     ],
+     "4": [
+      2
+     ],
+     "5": [
+      8
+     ]
+    },
+    "lureHow": {
+     "1": "의견을 말하는 사람으로 한 번 나온 전문가들을 비평 경력이라는 화제로 올렸다",
+     "3": "연주 해석을 가리키는 표현성을 음악 치료로 옮겼다",
+     "4": "연주라는 소재에 지문에 없는 무대 공포를 붙였다",
+     "5": "새 해석을 꾸미는 New 를 업계 동향으로 넓혔다"
+    },
+    "pairs": {
+     "answer": [
+      {
+       "from": "rarely play two equal notes",
+       "to": "Never the Same",
+       "k": "사실"
+      },
+      {
+       "from": "we do not lose interest",
+       "to": "The Value of Variation",
+       "k": "값어치"
+      }
+     ],
+     "lures": {
+      "1": [
+       {
+        "from": "experts often voice the opinion",
+        "to": "Music Criticism",
+        "k": "화제",
+        "kind": "곁가지 올림",
+        "keep": "Music"
+       }
+      ],
+      "3": [
+       {
+        "from": "expressivity",
+        "to": "Music Therapy",
+        "k": "대상",
+        "kind": "낱말 뜻 옮김",
+        "keep": "Personal Expression"
+       }
+      ],
+      "4": [
+       {
+        "from": "연주 방식",
+        "to": "Stage Fright",
+        "k": "화제",
+        "kind": "지문 밖 화제",
+        "keep": "Playing Music"
+       }
+      ],
+      "5": [
+       {
+        "from": "New, inspiring interpretations",
+        "to": "Classical Music Industry",
+        "k": "범위",
+        "kind": "범위 키움",
+        "keep": "New"
+       }
+      ]
+     }
+    }
+   },
+   "case_line": {
+    "cue": "같은 음도 똑같이 치는 일이 rarely 하다는 발견에서, 연주마다 달라지는 변이가 음악의 값어치라 이어 간다",
+    "evidence": [
+     2
+    ],
+    "quotes": [
+     "rarely"
+    ]
+   },
+   "lecture": {
+    "spec": "v2.2",
+    "open": {
+     "cues": [
+      {
+       "r": "intro",
+       "t": "head",
+       "p": 500,
+       "s": [
+        "음악가, 심리학자, 전문가가 맨 앞에 줄 서 있으니 「음악 평론 얘기구나」 싶죠.",
+        "근데 그 사람들은 의견을 빌려주러 한 번 나올 뿐이에요.",
+        "글은 연주자들이 같은 악보를 어떻게 연주하는지에 관한 거예요."
+       ]
+      },
+      {
+       "r": "intro",
+       "t": "ability",
+       "p": 500,
+       "s": [
+        "제목은 필자가 이름을 바꿔 가며 거듭 부르는 말을 줄인 거예요.",
+        "그 하나가 무엇인지, 필자가 좋게 보는지 나쁘게 보는지 봐요.",
+        "선지는 둘 다 담아야 해요."
+       ]
+      }
+     ]
+    },
+    "transform": {
+     "cues": [
+      {
+       "r": "evidence",
+       "t": "sentence:2",
+       "p": 700,
+       "s": [
+        "한 연구자가 찾아낸 게 있어요. 연주자들은 같은 음 두 개를 어떻게 친대? //",
+        {
+         "en": "only rarely play two equal notes"
+        },
+        "똑같이 치는 일이 드물대요."
+       ]
+      },
+      {
+       "r": "evidence",
+       "t": "sentence:4",
+       "p": 700,
+       "s": [
+        "그 차이를 필자가 뭐라고 불러? // variation, 그리고 expressivity.",
+        {
+         "en": "diverges from it individually"
+        },
+        "악보에 기대되 사람마다 갈라져요."
+       ]
+      },
+      {
+       "r": "evidence",
+       "t": "sentence:6",
+       "p": 700,
+       "s": [
+        "필자는 이 갈라짐을 좋게 봐, 나쁘게 봐? //",
+        {
+         "en": "we do not lose interest"
+        },
+        "좋게 봐요. 같은 곡도 질리지 않는다니까요."
+       ]
+      },
+      {
+       "r": "evidence",
+       "t": "answer",
+       "p": 900,
+       "s": [
+        "결코 같지 않다, 그리고 그게 값지다. 둘이 한 제목에 들어가야 해요.",
+        "그래서 제목은 Never the Same, 연주에서 변이가 갖는 가치.",
+        "rarely 에서 시작한 다름이 끝에선 음악계를 살리는 힘으로 불려요."
+       ]
+      }
+     ],
+     "pauses": [
+      {
+       "after": "c1",
+       "ask": "pick-sentence",
+       "prompt": "같은 음을 어떻게 연주하는지 발견한 문장을 짚어 보세요",
+       "accept": [
+        2
+       ]
+      }
+     ]
+    },
+    "lures": {
+     "1": {
+      "long": {
+       "cues": [
+        {
+         "r": "trap",
+         "t": "sentence:0",
+         "p": 600,
+         "s": [
+          "사람 이름표가 셋이나 줄 서 있으니 그 사람들이 화제처럼 보였죠.",
+          "음악 전문가면 비평 경력 얘기겠다 싶었고요."
+         ]
+        },
+        {
+         "r": "eliminate",
+         "t": "reject:1",
+         "p": 400,
+         "s": [
+          "그들은 뭘 하러 나왔어? // voice the opinion, 의견을 말하러. 딱 한 번.",
+          "나머지 문장은 다 연주의 변이와 그 값어치예요.",
+          "경력 쌓는 법은 한 줄도 없어요."
+         ]
+        }
+       ]
+      },
+      "short": {
+       "cues": [
+        {
+         "r": "eliminate",
+         "t": "reject:1",
+         "p": 400,
+         "s": [
+          "전문가들은 의견을 말하러 한 번 나올 뿐이에요.",
+          "비평 경력은 지문에 없어요."
+         ]
+        }
+       ]
+      }
+     },
+     "3": {
+      "long": {
+       "cues": [
+        {
+         "r": "trap",
+         "t": "sentence:5",
+         "p": 600,
+         "s": [
+          "「expressivity, 개인적 표현. 지문 그대로네.」",
+          "낱말이 겹치니 뒤에 붙은 치료는 못 보고 지나쳤어요."
+         ]
+        },
+        {
+         "r": "eliminate",
+         "t": "reject:3",
+         "p": 400,
+         "s": [
+          "그 표현성은 무엇을 가리켜? // 연주자마다 달라지는 해석.",
+          "치료나 환자라는 말은 지문에 한 번도 없어요.",
+          "같은 낱말이 엉뚱한 세계로 옮겨 갔어요."
+         ]
+        }
+       ]
+      },
+      "short": {
+       "cues": [
+        {
+         "r": "eliminate",
+         "t": "reject:3",
+         "p": 400,
+         "s": [
+          "expressivity 는 연주 해석이에요.",
+          "치료는 지문에 없어요."
+         ]
+        }
+       ]
+      }
+     },
+     "4": {
+      "long": {
+       "cues": [
+        {
+         "r": "trap",
+         "t": "sentence:2",
+         "p": 600,
+         "s": [
+          "연주라면 무대 공포 얘기 있을 법하지, 하고 익숙한 화제를 붙였죠.",
+          "Keep Your Cool 이 제목답게 들려서요."
+         ]
+        },
+        {
+         "r": "eliminate",
+         "t": "reject:4",
+         "p": 400,
+         "s": [
+          "지문은 연주자의 마음 상태를 말한 적이 없어요.",
+          "연주자에 대해 나온 건 같은 음을 똑같이 치지 않는다는 사실 하나야.",
+          "떨림이나 긴장은 읽는 사람 쪽에서 왔어요."
+         ]
+        }
+       ]
+      },
+      "short": {
+       "cues": [
+        {
+         "r": "eliminate",
+         "t": "reject:4",
+         "p": 400,
+         "s": [
+          "무대 공포는 지문에 없어요.",
+          "연주자 얘기는 다르게 친다는 것뿐이에요."
+         ]
+        }
+       ]
+      }
+     },
+     "5": {
+      "long": {
+       "cues": [
+        {
+         "r": "trap",
+         "t": "sentence:8",
+         "p": 600,
+         "s": [
+          "끝 문장 New 가 눈에 들어오니 새 소식, 업계 동향이 떠올랐죠.",
+          "What’s New 가 그 낱말을 그대로 받으니까요."
+         ]
+        },
+        {
+         "r": "eliminate",
+         "t": "reject:5",
+         "p": 400,
+         "s": [
+          "그 New 는 무엇을 꾸며? // interpretations, 새 해석.",
+          "끝 문장의 결론도 우리 이해가 넓어진다는 거예요.",
+          "산업이나 시장이라는 말은 없어요."
+         ]
+        }
+       ]
+      },
+      "short": {
+       "cues": [
+        {
+         "r": "eliminate",
+         "t": "reject:5",
+         "p": 400,
+         "s": [
+          "New 는 새 해석을 꾸며요.",
+          "업계 동향은 지문에 없어요."
+         ]
+        }
+       ]
+      }
+     }
+    }
+   }
+  }
+ }
+}
