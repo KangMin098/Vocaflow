@@ -1,5 +1,5 @@
-working_seq: 9
+working_seq: 10
 done_seq: 9
-updated: 2026-12-05 KST
-now: 9 완료(커밋 · main 통합)
-blocked: case_line 드레인 DB 쓰기 승인 대기(8 §5)
+updated: 2026-12-05
+now: P0 — 시범 16건 JSON 이전(apps/web/src/lib/csat/case-lines/pilot.json) · DB SQL 폐기 · 기준선 기록
+blocked:

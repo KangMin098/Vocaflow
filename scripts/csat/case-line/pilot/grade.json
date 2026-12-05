@@ -1,0 +1,125 @@
+{
+ "scores": {
+  "M2706#34": {
+   "score": 9,
+   "fact_errors": [],
+   "note": "3번 문장 인용 정확, 빈칸=작품이 미술 앞날에 남는다는 확신. 정답 문구 누설 없음."
+  },
+  "M2706#33": {
+   "score": 9,
+   "fact_errors": [],
+   "note": "빈칸 결론(감정이 클수록 필요한 닮음이 줄어든다)이 정답 ②와 일치. 감정 문장(마지막)은 evidence 밖 — 경미."
+  },
+  "M2706#20": {
+   "score": 9,
+   "fact_errors": [],
+   "note": "must 문장과 원리(8번) 둘 다 짚음."
+  },
+  "M2509#20": {
+   "score": 9,
+   "fact_errors": [],
+   "note": "당위(지켜야)와 결과(받친다)를 원문대로 분리."
+  },
+  "M2606#22": {
+   "score": 8,
+   "fact_errors": [],
+   "note": "k5 정확, 첫 문장(k0) 대비로 열고 닫는 구조. 의미=해석(k1) 성분은 빠짐."
+  },
+  "M2509#22": {
+   "score": 9,
+   "fact_errors": [],
+   "note": "evidence [4,5] 로 범위 성분 근거까지 포함, 정확."
+  },
+  "M2609#21": {
+   "score": 8,
+   "fact_errors": [],
+   "note": "인과 그대로, 사실 정확. 「두 배 · 절반이 되는 지각 현상」은 원문의 corresponds to 를 압축해 한 번에 읽기 다소 어려움."
+  },
+  "M2509#21": {
+   "score": 9,
+   "fact_errors": [],
+   "note": "5→6(Thus) 귀결 정확."
+  },
+  "M2609#39": {
+   "score": 8,
+   "fact_errors": [],
+   "note": "고친 줄: 3번(k) 문장의 artefacts 나열 뒤에 주어진 문장이 와야 피라미드로 이어진다 — 정확. 인용 귀속 오류 해소."
+  },
+  "M2609#38": {
+   "score": 9,
+   "fact_errors": [],
+   "note": "앞 주어 단수 it(나무)·복수 them 부재·주어진 문장 plants detect this change 모두 지문과 일치."
+  },
+  "M2706#37": {
+   "score": 8,
+   "fact_errors": [],
+   "note": "evidence [5](k)=In saying that 문장으로 정정됨. 결론 정확."
+  },
+  "M2706#36": {
+   "score": 9,
+   "fact_errors": [],
+   "note": "(C) 끝 예고→(B) 화학 신호, 정확·명료."
+  },
+  "M2606#18": {
+   "score": 9,
+   "fact_errors": [],
+   "note": "배경/요청 분리, 4번 인용 정확."
+  },
+  "M2509#18": {
+   "score": 9,
+   "fact_errors": [],
+   "note": "감사=배경, promotion 제시=용건 정확."
+  },
+  "M2609#40": {
+   "score": 9,
+   "fact_errors": [],
+   "note": "k7 정확, 둘째 칸 결론(크게 바뀐다) 명확."
+  },
+  "M2509#40": {
+   "score": 9,
+   "fact_errors": [],
+   "note": "k5 정확, 둘째 칸=정해진 수의 소리."
+  },
+  "2026#34": {
+   "score": 9,
+   "fact_errors": [],
+   "note": "골드와 같은 근거·결론."
+  },
+  "2026#18": {
+   "score": 9,
+   "fact_errors": [],
+   "note": "골드와 같은 근거·결론, 목적어(새 동아리 제안서)까지 구체."
+  },
+  "2026#22": {
+   "score": 8,
+   "fact_errors": [],
+   "note": "6·10번 정확. 9번(두 번째 This means) 반복은 빠짐."
+  },
+  "M2609#36": {
+   "score": 7,
+   "fact_errors": [],
+   "note": "evidence [1,5](k) 정확. Subsequently·In this way 이음매 누락(골드 불일치)."
+  }
+ },
+ "gold": {
+  "2026#34": {
+   "match": true,
+   "diff": "같은 7번·cannot be·'법이 자유를 묶는다'. 생성 줄은 6번 전제(어차피 고르지 않을 일)를 덧붙임."
+  },
+  "2026#18": {
+   "match": true,
+   "diff": "같은 결론. 생성 줄은 결정 내용·목적어를 구체화."
+  },
+  "2026#22": {
+   "match": true,
+   "diff": "같은 처방·마지막 문장 회귀를 짚으나, 골드의 '정의로 시작'·'This means 두 번' 구조는 빠짐(부분 일치)."
+  },
+  "M2609#36": {
+   "match": false,
+   "diff": "골드는 Subsequently·on the other hand·In this way 세 이음매 전부; 생성 줄은 on the other hand 하나((C)→(A))만."
+  }
+ },
+ "evidence_basis": "0부터 센 k (input.json sentences[].k)",
+ "average_all20": 8.65,
+ "average_excl_gold16": 8.75
+}
