@@ -13,6 +13,7 @@ import { GuideLecturePlayer } from '../../lecture/GuideLecturePlayer'
 import { lectureL4 } from '@/lib/csat/lecture/guide-scripts'
 import type { GuideCue } from '@/lib/csat/lecture/types'
 import { track } from '@/lib/analytics/client'
+import { rememberWalked } from './walked'
 
 /** 완료 장면(자리가 있을 때)이 그리는 강의 대상 — 마친 꼭지 자막 · 걸음 줄 · 확인 줄 · 길로 돌아가는 링크 */
 export const L4_PRESENT = ['lesson:done', 'goal:cell-steps', 'goal:cell-checks', 'goal:next'] as const
@@ -50,7 +51,7 @@ export function LessonWalkV2({ data, saved, next, mapHref, score = null }: { dat
       <div className={s.controls}>
         {saved && next ? <Link href={`/csat/goal/lesson/${next.productId}/${next.lessonId}`} className={`${s.primary} inline-flex items-center no-underline`} data-testid="walk-next" onClick={() => track({ name: 'csat_guide_lesson_next', props: { to: 'next' } })}>다음 꼭지</Link> : <span />}
         {/* 문서 전체 이동 — 지도에 돌아가면 방금 찬 걸음이 바로 보이게(라우터 캐시를 쓰지 않는다 · S56) */}
-        <a href={mapHref} data-lecture-target="goal:next" className="inline-flex min-h-[44px] items-center px-2 text-[var(--t2)] underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--t1)]" data-testid="walk-stop" onClick={() => track({ name: 'csat_guide_lesson_next', props: { to: 'stop' } })}>오늘은 여기까지</a>
+        <a href={mapHref} data-lecture-target="goal:next" className="inline-flex min-h-[44px] items-center px-2 text-[var(--t2)] underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--t1)]" data-testid="walk-stop" onClick={() => { track({ name: 'csat_guide_lesson_next', props: { to: 'stop' } }); if (saved && data.fresh && data.cell) rememberWalked(data.cell.id) }}>오늘은 여기까지</a>
       </div>
     </section>
   )

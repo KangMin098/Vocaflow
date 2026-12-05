@@ -4,7 +4,7 @@
 // 장면은 진행도 p 하나로 그려진다(scene/). Motion 은 p 를 누른 데까지만 옮긴다 — 자동 재생 · 반복 없음.
 // 되돌리기: 단계 단추 · Escape. 빠른 연속 선택은 마지막 선택만 남는다(이전 이동은 멈추고 그 자리에서 이어감).
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from 'react'
-import { animate, useMotionValue, useMotionValueEvent, useReducedMotion, type AnimationPlaybackControls } from 'motion/react'
+import { animate, motion, useMotionValue, useMotionValueEvent, useReducedMotion, type AnimationPlaybackControls } from 'motion/react'
 import type { GoalReachView } from '@/lib/csat/map/v5/compose'
 import type { GoalView } from '@/lib/csat/map/v5/load'
 import type { BankView } from '@/lib/csat/map/v5/bank-server'
@@ -17,6 +17,7 @@ import { guideSceneDataOf, sceneRowsOf, SCENE_ROWS } from '../scene/scene-data'
 import type { GuideSceneData, SceneCell } from '../scene/types'
 import { textWidth } from '../scene/layout'
 import { openSheetInput } from './sheetEntry'
+import { takeWalked } from './walked'
 import type { L3Values } from '@/lib/csat/lecture/guide-scripts'
 import s from './guide-scene.module.css'
 
@@ -75,6 +76,14 @@ export function GuideSceneV2({ view, goal, bank, sheets, onBook, onSelect }: {
     return () => ro.disconnect()
   }, [])
   useEffect(() => () => run.current?.stop(), [])
+  // 「방금 걸은 자리」(05 S6-1) — 꼭지 완료 장면에서 돌아왔으면 그 자리 줄을 화면 안으로, 방금 찬 걸음 점을 한 번 채운다(300ms · 줄이기에서는 없음)
+  const [walked, setWalked] = useState<string | null>(null)
+  useEffect(() => { setWalked(takeWalked()) }, [])
+  useEffect(() => {
+    if (!walked) return
+    const el = document.getElementById(`scene-cell-${walked}`)
+    el?.scrollIntoView({ block: 'nearest', behavior: reduce ? 'auto' : 'smooth' })
+  }, [walked, reduce])
 
   const to = useCallback((target: number, duration: number) => {
     run.current?.stop()
@@ -218,6 +227,18 @@ export function GuideSceneV2({ view, goal, bank, sheets, onBook, onSelect }: {
             </button>
           )
         })}
+        {walked && (() => {
+          const dots = layout.trails[walked]?.dots ?? []
+          const d = [...dots].reverse().find((x) => x.filled)
+          if (!d) return null
+          const name = rows.find((c) => c.id === walked)?.name
+          // 흰 원판이 줄어들며 아래의 채운 점이 드러난다 — 한 번만. 줄이기에서는 움직임 없이 낭독 한 줄만
+          return <span data-testid="scene-walked" data-cell={walked}>
+            {!reduce && <motion.span aria-hidden="true" className="pointer-events-none absolute rounded-full bg-white" style={{ left: d.x - d.r - 1, top: d.y - d.r - 1, width: d.r * 2 + 2, height: d.r * 2 + 2 }}
+              initial={{ scale: 1 }} animate={{ scale: 0 }} transition={{ duration: 0.3, delay: 0.2, ease: EASE }} />}
+            <span className={s.sr} role="status">{name ? `방금 걸은 자리 · ${name}` : '방금 걸은 자리'}</span>
+          </span>
+        })()}
         {/* 확인 줄 끝의 점선 빈 네모 = 다음 시험 결과를 넣는 입구(검수 묶음2 ③) — 새 단추가 아니라 그 네모 자체 */}
         {Object.entries(layout.trails).map(([id, t]) => {
           if (t.pending.length === 0) return null
