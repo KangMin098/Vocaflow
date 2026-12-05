@@ -10,8 +10,8 @@ import Link from 'next/link'
 import { BandLink, CurriculumViewBeacon } from '@/components/curriculum/CurriculumTrack'
 import { LadderMap } from '@/components/curriculum/LadderMap'
 import { WRAP } from '@/components/marketing/sections'
-import { BANDS } from '@/lib/curriculum/bands'
-import { loadCurriculum } from '@/lib/curriculum/load'
+import { BANDS, typicalLabel } from '@/lib/curriculum/bands'
+import { loadCurriculum, loadRungExcerpts } from '@/lib/curriculum/load'
 import { loadMyPosition } from '@/lib/curriculum/my-position'
 import { createAdminClient } from '@/lib/supabase/admin'
 
@@ -33,9 +33,10 @@ function adminOrNull() {
 
 export default async function CurriculumPage() {
   const db = adminOrNull()
-  const [data, my] = await Promise.all([
+  const [data, my, excerpts] = await Promise.all([
     db ? loadCurriculum(db) : Promise.resolve({ rungs: [], supplyAvailable: false, levelsAvailable: false }),
     loadMyPosition(),
+    db ? loadRungExcerpts(db) : Promise.resolve([]),
   ])
 
   return (
@@ -69,7 +70,7 @@ export default async function CurriculumPage() {
             target="band"
             className="inline-flex min-h-[44px] items-center rounded-full border border-[var(--bd)] px-4 font-display text-[14px] font-[600] text-[var(--t1)] hover:bg-[var(--bg2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)]"
           >
-            {b.label} · V{b.min}~V{b.max}
+            {b.label} · {typicalLabel(b)}
           </BandLink>
         ))}
       </nav>
@@ -78,7 +79,7 @@ export default async function CurriculumPage() {
         {data.rungs.length === 0 ? (
           <p className="font-body text-[14px] text-[var(--t2)]">지도를 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.</p>
         ) : (
-          <LadderMap rungs={data.rungs} supplyAvailable={data.supplyAvailable} my={my && my.level !== null ? my : null} />
+          <LadderMap rungs={data.rungs} supplyAvailable={data.supplyAvailable} excerpts={excerpts} my={my && my.level !== null ? my : null} />
         )}
       </div>
 

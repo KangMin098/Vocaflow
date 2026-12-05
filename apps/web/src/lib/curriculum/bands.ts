@@ -80,3 +80,15 @@ export function passedLevels(
   }
   return [...set].sort((a, b) => a - b)
 }
+
+/** 구간 띠 글 — 흔히 서는 칸만(4차 판정: 범위를 상한처럼 쓰지 않는다). 예: 「보통 V1~V3」 · 일반은 「목적에 따라」 */
+export function typicalLabel(def: BandDef): string {
+  if (!def.typical) return '목적에 따라'
+  return def.typical.min === def.typical.max ? `보통 V${def.typical.min}` : `보통 V${def.typical.min}~V${def.typical.max}`
+}
+
+/** 구간 페이지에 보일 근처 칸 — 겹치는 범위 + 한 칸 위(다음 구간으로 이어지는 칸). 일반은 전체. */
+export function nearRange(def: BandDef): { min: number; max: number } {
+  if (!def.typical) return { min: 0, max: MAX_LEVEL }
+  return { min: def.min, max: Math.min(MAX_LEVEL, def.typical.max + 2) }
+}

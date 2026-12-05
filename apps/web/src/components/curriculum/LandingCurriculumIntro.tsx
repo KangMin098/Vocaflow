@@ -5,7 +5,7 @@
 
 import { BandLink } from '@/components/curriculum/CurriculumTrack'
 import { LadderMap } from '@/components/curriculum/LadderMap'
-import { BANDS } from '@/lib/curriculum/bands'
+import { BANDS, typicalLabel } from '@/lib/curriculum/bands'
 import { loadCurriculum, loadDictionaryTotal, supplyTotals, type CurriculumData } from '@/lib/curriculum/load'
 import { createAdminClient } from '@/lib/supabase/admin'
 
@@ -57,7 +57,7 @@ export async function LandingCurriculumIntro() {
                   className="flex min-h-[64px] flex-col justify-center rounded-[var(--r-md)] border border-[var(--bd)] px-4 py-3 hover:bg-[var(--bg2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)]"
                 >
                   <span className="font-display text-[15px] font-[700] text-[var(--t1)]">
-                    {b.label} <span className="font-mono text-[12px] font-[500] text-[var(--t2)]">V{b.min}~V{b.max}</span>
+                    {b.label} <span className="font-mono text-[12px] font-[500] text-[var(--t2)]">{typicalLabel(b)}</span>
                   </span>
                   <span className="break-keep font-body text-[13px] text-[var(--t2)]">{WHO[b.band]}</span>
                 </BandLink>

@@ -1,0 +1,140 @@
+/* apps/web/src/components/curriculum/BandDemo.module.css
+   구간 시연 모션 — 글자·도형만. reduced-motion 이면 이동·스케일을 빼고 페이드만 남긴다. */
+
+.stage {
+  position: relative;
+  min-height: 9.5rem;
+}
+
+.ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  border: 2px solid var(--ju);
+  animation: ring 2.4s var(--ease, ease-out) infinite;
+}
+.ring2 {
+  animation-delay: 0.8s;
+}
+.ring3 {
+  animation-delay: 1.6s;
+}
+@keyframes ring {
+  from {
+    transform: scale(0.6);
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(1.8);
+    opacity: 0;
+  }
+}
+
+.word {
+  display: inline-block;
+  animation: lit 3.6s ease-in-out infinite;
+  animation-delay: calc(var(--i, 0) * 0.6s);
+}
+@keyframes lit {
+  0%,
+  100% {
+    color: var(--t2);
+  }
+  12%,
+  30% {
+    color: var(--t1);
+    text-decoration: underline;
+    text-decoration-color: var(--ju);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+}
+
+.link {
+  height: 2px;
+  background: var(--ju);
+  transform-origin: left center;
+  animation: draw 3s ease-in-out infinite;
+}
+@keyframes draw {
+  0% {
+    transform: scaleX(0);
+  }
+  40%,
+  80% {
+    transform: scaleX(1);
+  }
+  100% {
+    transform: scaleX(0);
+  }
+}
+
+.merge {
+  display: inline-block;
+  animation: merge 3.2s ease-in-out infinite;
+}
+.mergeL {
+  --dx: 0.6em;
+}
+.mergeR {
+  --dx: -0.6em;
+}
+.mergeC {
+  --dx: 0;
+}
+@keyframes merge {
+  0%,
+  25% {
+    transform: translateX(0);
+    letter-spacing: 0.4em;
+  }
+  55%,
+  85% {
+    transform: translateX(var(--dx));
+    letter-spacing: 0;
+  }
+  100% {
+    transform: translateX(0);
+    letter-spacing: 0.4em;
+  }
+}
+
+.fill {
+  height: 100%;
+  background: var(--ju);
+  transform-origin: left center;
+  animation: fill 4s linear infinite;
+}
+@keyframes fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.fade {
+  animation: fade 3s ease-in-out infinite;
+  animation-delay: calc(var(--i, 0) * 0.5s);
+}
+@keyframes fade {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  40%,
+  70% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ring,
+  .link,
+  .merge,
+  .fill {
+    animation: fade 3s ease-in-out infinite;
+    transform: none;
+  }
+}

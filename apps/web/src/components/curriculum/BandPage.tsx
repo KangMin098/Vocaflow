@@ -1,38 +1,47 @@
 // apps/web/src/components/curriculum/BandPage.tsx
-// @form: 사다리 — 이 구간의 범위만 진하게 남긴 작은 지도(LadderMap compact)
+// @form: 사다리 조각 — 이 구간 근처 칸만 보이는 작은 지도(LadderMap compact)
 //
-// 구간 페이지 본체(구간 설계 ⑥-2) — /for/preschool · elementary · middle · high · adult 다섯 라우트가 이것을 그린다.
-// 라우트를 정적 다섯 개로 둔 이유: sitemap 회귀가 공개 동적 라우트를 따로 다루기 때문이고, 구간은 닫힌 다섯이다.
-// 순서: 영상 자리(정지 장면 + 「영상 준비 중」) → 도착점 한 줄 → 지도의 범위 → 과정의 스텝 → 서가의 실제 책 → 다음 구간 → 시작하기.
-// 도착점·스텝은 DB 의 칸 이름(capability_name_ko)으로만 말한다 — 효과 주장(기간·등급)을 하지 않는다.
-// 과정 화면은 고등(Cast · /csat)만 있다. 나머지는 「준비 중」.
+// 구간 페이지 본체(구간 설계 ⑥-2 · 4차 판정 §0-4-4) — /for/preschool · elementary · middle · high · adult 가 이것을 그린다.
+// 뼈대: 약속 한 문장 → 그 구간에서 하는 것 시연(글자·도형 모션) → 근처 칸 사다리 → 지금 열린 자료(실측) → 다음 구간.
+// 숫자는 DB 실측만이다. 0 이면 0 이라고 쓴다. 없는 자산(영상·그림·보호자 기능)을 있는 것처럼 꾸미지 않는다.
 
 import type { Metadata } from 'next'
-import Image from 'next/image'
 import { notFound } from 'next/navigation'
 
+import { BandDemo } from '@/components/curriculum/BandDemo'
 import { BandLink, CurriculumViewBeacon } from '@/components/curriculum/CurriculumTrack'
 import { LadderMap } from '@/components/curriculum/LadderMap'
 import { WRAP } from '@/components/marketing/sections'
-import { bandBySlug, nextBand, shelfRange, type BandSlug } from '@/lib/curriculum/bands'
-import { loadBandShelf, loadCurriculum, type CurriculumData, type ShelfBook } from '@/lib/curriculum/load'
+import { bandBySlug, nearRange, nextBand, shelfRange, typicalLabel, type BandSlug } from '@/lib/curriculum/bands'
+import {
+  loadBandShelf,
+  loadCurriculum,
+  loadPictureBookCandidates,
+  loadRungExcerpts,
+  type CurriculumData,
+  type ShelfBook,
+} from '@/lib/curriculum/load'
 import { loadMyPosition } from '@/lib/curriculum/my-position'
+import type { RungExcerpt } from '@/lib/curriculum/excerpt'
 import { createAdminClient } from '@/lib/supabase/admin'
 
-const STILL: Record<BandSlug, string> = {
-  preschool: '/illustrations/tines/scene-listen-v5.png',
-  elementary: '/illustrations/tines/scene-recall-v5.png',
-  middle: '/illustrations/tines/scene-reason-v5.png',
-  high: '/illustrations/tines/scene-journey-v5.png',
-  adult: '/illustrations/tines/scene-library-v5.png',
+const PROMISE: Record<BandSlug, string> = {
+  preschool: '소리와 그림으로 첫 낱말을 만납니다.',
+  elementary: '소리 규칙으로 낱말을 읽고, 짧은 이야기책 한 권을 끝까지 읽습니다.',
+  middle: '교과서 밖의 글을 처음부터 끝까지 읽어 냅니다.',
+  high: '시험 지문을 끝까지 읽고, 근거가 되는 문장으로 답을 고릅니다.',
+  adult: '목적에 맞는 칸까지, 원문으로 올라갑니다.',
 }
+
+/** 보호자 기능이 필요한 구간 — 아직 없으므로 「준비 중」 한 줄만 */
+const GUARDIAN_BANDS: readonly BandSlug[] = ['preschool', 'elementary']
 
 export function bandMetadata(slug: BandSlug): Metadata {
   const def = bandBySlug(slug)
   if (!def) return { title: '구간' }
   return {
     title: `${def.label} — 커리큘럼`,
-    description: `${def.label} 구간이 서는 칸(V${def.min}~V${def.max})과 지금 준비된 자료.`,
+    description: `${def.label} — ${PROMISE[def.slug]} 이 구간 근처의 칸과 지금 열린 자료.`,
     alternates: { canonical: `/for/${def.slug}` },
   }
 }
@@ -40,10 +49,15 @@ export function bandMetadata(slug: BandSlug): Metadata {
 const H2 = 'break-keep font-display text-[22px] font-[600] text-[var(--t1)]'
 const SECTION = 'mt-12 border-t border-[var(--bd)] pt-8'
 
+function fmt(n: number): string {
+  return n.toLocaleString('ko-KR')
+}
+
 export async function BandPage({ slug }: { slug: BandSlug }) {
   const def = bandBySlug(slug)
   if (!def) notFound()
   const range = shelfRange(def)
+  const near = nearRange(def)
   let db: ReturnType<typeof createAdminClient> | null = null
   try {
     db = createAdminClient()
@@ -51,62 +65,112 @@ export async function BandPage({ slug }: { slug: BandSlug }) {
     db = null
   }
   const empty: CurriculumData = { rungs: [], supplyAvailable: false, levelsAvailable: false }
-  const [data, shelf, my] = await Promise.all([
+  const wantsPictureBooks = slug === 'preschool' || slug === 'elementary'
+  const [data, shelf, my, excerpts, pictureCandidates] = await Promise.all([
     db ? loadCurriculum(db) : Promise.resolve(empty),
     db ? loadBandShelf(db, range.min, range.max, 8) : Promise.resolve<ShelfBook[] | null>(null),
     loadMyPosition(),
+    db ? loadRungExcerpts(db) : Promise.resolve<RungExcerpt[]>([]),
+    db && wantsPictureBooks ? loadPictureBookCandidates(db) : Promise.resolve<number | null>(null),
   ])
-  const destination = def.typical ? data.rungs.find((r) => r.level === def.typical!.max) ?? null : null
-  const steps = data.rungs.filter((r) => r.level >= range.min && r.level <= range.max)
   const next = nextBand(def.band)
+  const inRange = data.supplyAvailable ? data.rungs.filter((r) => r.level >= range.min && r.level <= range.max && r.supply) : []
+  const open = data.supplyAvailable
+    ? {
+        book: inRange.reduce((n, r) => n + r.supply!.book.published, 0),
+        article: inRange.reduce((n, r) => n + r.supply!.article.published, 0),
+        word_set: inRange.reduce((n, r) => n + r.supply!.word_set.published, 0),
+      }
+    : null
 
   return (
     <div className={`${WRAP} py-10 lg:py-14`}>
       <CurriculumViewBeacon page="band" band={def.band} signedIn={!!my?.signedIn} />
 
-      {/* 영상 자리 — 정지 장면 */}
-      <figure className="relative aspect-[16/7] w-full overflow-hidden rounded-[var(--r-lg,12px)] bg-[var(--bg2)]">
-        <Image src={STILL[def.slug]} alt="" fill sizes="(min-width: 1360px) 1280px, 100vw" className="object-cover" priority />
-        <figcaption className="absolute bottom-3 left-3 rounded-full bg-[var(--bg)] px-3 py-1 font-display text-[12px] font-[600] text-[var(--t1)]">
-          영상 준비 중
-        </figcaption>
-      </figure>
-
-      <header className="mt-8 max-w-[46rem]">
+      <header className="max-w-[46rem]">
         <p className="font-display text-[14px] font-[700] text-[var(--ju)]">
-          {def.label} · V{def.min}~V{def.max}
+          {def.label} · {typicalLabel(def)}
         </p>
-        <h1 className="mt-3 break-keep font-display text-[32px] font-[500] leading-[1.15] text-[var(--t1)] md:text-[44px]">
-          {destination?.capability
-            ? `흔히 닿는 칸 — V${destination.level} ${destination.capability}`
-            : def.typical
-              ? '도착점 준비 중'
-              : '정해진 끝 칸 없이, 목적에 맞는 칸까지'}
-        </h1>
+        <h1 className="mt-3 break-keep font-display text-[32px] font-[500] leading-[1.15] text-[var(--t1)] md:text-[44px]">{PROMISE[def.slug]}</h1>
       </header>
 
+      <section aria-label="이 구간에서 하는 것" className="mt-8">
+        <BandDemo slug={def.slug} />
+      </section>
+
       <section aria-labelledby="band-map" className={SECTION}>
-        <h2 id="band-map" className={H2}>지도에서 이 구간</h2>
+        <h2 id="band-map" className={H2}>이 구간 근처의 칸</h2>
         <div className="mt-5 max-w-[42rem]">
           {data.rungs.length === 0 ? (
             <p className="font-body text-[14px] text-[var(--t2)]">지도를 불러오지 못했어요.</p>
           ) : (
-            <LadderMap rungs={data.rungs} supplyAvailable={data.supplyAvailable} mode="compact" focusBand={def.slug} from="band" my={my && my.level !== null ? my : null} />
+            <LadderMap
+              rungs={data.rungs}
+              supplyAvailable={data.supplyAvailable}
+              mode="compact"
+              focusBand={def.slug}
+              visible={near}
+              excerpts={excerpts}
+              from="band"
+              my={my && my.level !== null ? my : null}
+            />
+          )}
+          {next && near.max < 11 && (
+            <p className="mt-3 font-body text-[14px] text-[var(--t1)]">
+              <BandLink
+                href={`/for/${next.slug}`}
+                band={def.band}
+                from="band"
+                target="next_band"
+                className="inline-flex min-h-[44px] items-center underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)]"
+              >
+                이후 {next.label}으로 이어짐 →
+              </BandLink>
+            </p>
           )}
         </div>
       </section>
 
-      <section aria-labelledby="band-course" className={SECTION}>
-        <h2 id="band-course" className={H2}>과정의 스텝</h2>
-        <ol className="mt-4 space-y-2">
-          {steps.map((r) => (
-            <li key={r.level} className="flex items-baseline gap-3 font-body text-[15px]">
-              <span className="w-10 shrink-0 font-mono text-[13px] font-[700] text-[var(--ju)]">V{r.level}</span>
-              <span className="break-keep text-[var(--t1)]">{r.capability ?? '이름 준비 중'}</span>
-            </li>
-          ))}
-        </ol>
-        <p className="mt-5 break-keep font-body text-[14px] text-[var(--t1)]">
+      <section aria-labelledby="band-open" className={SECTION}>
+        <h2 id="band-open" className={H2}>
+          지금 열린 자료 <span className="font-body text-[14px] font-[400] text-[var(--t2)]">· {typicalLabel(def)}에서 읽히는 것</span>
+        </h2>
+        {open ? (
+          <dl className="mt-4 grid max-w-[36rem] grid-cols-3 gap-4">
+            {[
+              { label: '읽히는 책', n: open.book, unit: '권' },
+              { label: '읽히는 글', n: open.article, unit: '편' },
+              { label: '단어장', n: open.word_set, unit: '개' },
+            ].map((x) => (
+              <div key={x.label} className="flex flex-col-reverse">
+                <dt className="font-body text-[13px] text-[var(--t2)]">{x.label}</dt>
+                <dd className="font-mono text-[26px] font-[700] text-[var(--t1)]">
+                  {fmt(x.n)}
+                  <span className="ml-0.5 font-body text-[13px] font-[400] text-[var(--t2)]">{x.unit}</span>
+                </dd>
+              </div>
+            ))}
+          </dl>
+        ) : (
+          <p className="mt-4 font-body text-[14px] text-[var(--t2)]">집계 준비 중</p>
+        )}
+        {wantsPictureBooks && pictureCandidates !== null && pictureCandidates > 0 && (
+          <p className="mt-3 break-keep font-body text-[14px] text-[var(--t1)]">
+            그림책 목록 후보 <b className="font-mono">{fmt(pictureCandidates)}</b>권 · 권리 판정 중(아직 읽을 수 없어요)
+          </p>
+        )}
+        {shelf && shelf.length > 0 && (
+          <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {shelf.map((b) => (
+              <li key={`${b.level}-${b.title}`} className="rounded-[var(--r-md)] border border-[var(--bd)] p-4">
+                <p className="font-mono text-[12px] font-[700] text-[var(--ju)]">V{b.level}부터 읽혀요</p>
+                <p className="mt-1 break-keep font-serif text-[16px] text-[var(--t1)]">{b.title}</p>
+                {b.author && <p className="mt-1 font-body text-[13px] text-[var(--t2)]">{b.author}</p>}
+              </li>
+            ))}
+          </ul>
+        )}
+        <p className="mt-4 break-keep font-body text-[14px] text-[var(--t2)]">
           {def.course.href ? (
             <BandLink
               href={def.course.href}
@@ -118,29 +182,11 @@ export async function BandPage({ slug }: { slug: BandSlug }) {
               {def.course.label} 열기
             </BandLink>
           ) : (
-            <span className="text-[var(--t2)]">{def.course.label} 과정 화면은 준비 중입니다. 지금은 서재와 연습으로 이 칸들을 오를 수 있어요.</span>
+            `${def.course.label} 과정 화면 — 준비 중`
           )}
         </p>
-      </section>
-
-      <section aria-labelledby="band-shelf" className={SECTION}>
-        <h2 id="band-shelf" className={H2}>
-          이 구간 서가의 책 <span className="font-body text-[14px] font-[400] text-[var(--t2)]">· V{range.min}~V{range.max}에서 읽히는 책</span>
-        </h2>
-        {shelf === null ? (
-          <p className="mt-4 font-body text-[14px] text-[var(--t2)]">집계 준비 중</p>
-        ) : shelf.length === 0 ? (
-          <p className="mt-4 font-body text-[14px] text-[var(--t2)]">준비 중 — 이 칸에서 읽히는 책을 모으고 있어요.</p>
-        ) : (
-          <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            {shelf.map((b) => (
-              <li key={`${b.level}-${b.title}`} className="rounded-[var(--r-md)] border border-[var(--bd)] p-4">
-                <p className="font-mono text-[12px] font-[700] text-[var(--ju)]">V{b.level}부터 읽혀요</p>
-                <p className="mt-1 break-keep font-serif text-[16px] text-[var(--t1)]">{b.title}</p>
-                {b.author && <p className="mt-1 font-body text-[13px] text-[var(--t2)]">{b.author}</p>}
-              </li>
-            ))}
-          </ul>
+        {GUARDIAN_BANDS.includes(def.slug) && (
+          <p className="mt-1 break-keep font-body text-[14px] text-[var(--t2)]">보호자 주간 요약·동의 관리 — 준비 중</p>
         )}
       </section>
 
