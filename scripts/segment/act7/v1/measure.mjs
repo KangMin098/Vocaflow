@@ -63,7 +63,7 @@ for (const d of drafts) {
   const pass = cov >= 95 && strict >= 95 && words >= 60 && words <= 120
   if (!pass) fail++
   out.push({
-    series: d.series, episode: d.episode, title: d.title, rung: 1, measured_at_v: g, review_applied: false,
+    series: d.series, episode: d.episode, title: d.title, rung: 1, measured_at_v: g, review_applied: d.review_applied === true,
     body: d.body, word_count: words, coverage: cov, coverage_strict: strict,
     unknown_words: Object.fromEntries(unknown), pass,
   })

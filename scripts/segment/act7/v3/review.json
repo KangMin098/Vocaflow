@@ -1,0 +1,420 @@
+{
+  "rung": "V3",
+  "rereviewed": true,
+  "reviewer": "independent re-review (seg review agent, did not write texts)",
+  "reviewed_at": "2026-12-05",
+  "previous_review": {
+    "fail_count": 19,
+    "note": "first review verdicts replaced; cross_rung proposals kept below for history"
+  },
+  "leftover_check": "no May / Mrs. Bell / Uncle Will (only verb \"will\"); no babies/cow house/dry grass/jam glasses/hard mouth/foot print; \"fresh tree\" remains (cats ep3)",
+  "cross_rung": {
+    "summary": "V3 duplicates lower/adjacent rungs in names and two of three series settings. Rename/resettle before load.",
+    "overlaps": [
+      {
+        "item": "May (across-the-road heroine)",
+        "seen_in": "V2 farm-summer (May, 62 mentions), V4 (May, 43)",
+        "proposal": "rename May -> Penny (penny = V3). Kit/Dot/Uncle Oak are unique."
+      },
+      {
+        "item": "Uncle Will (tree-house ep10)",
+        "seen_in": "V1 Will (main), V4 Uncle/Will",
+        "proposal": "Uncle Rob (rob = V3); change ep7 \"Rob from school\" -> \"the boy next door\""
+      },
+      {
+        "item": "Mrs. Bell (across-the-road)",
+        "seen_in": "V1 grandmother-farm \"Bell Runs Away\" (Bell)",
+        "proposal": "Mrs. Lake (lake = V2) or Mrs. Hill (hill = V1)"
+      },
+      {
+        "item": "tree-house series",
+        "seen_in": "V2 v2-tree-house (Art/June build a tree house; nest, storm, roof)",
+        "proposal": "keep the distinct premise (Dad's childhood tree house + wild cat family) but rename series to \"v3-cats-in-the-wood\" and center titles on Ash/Leaf; avoid V2 titles (\"Wood and Nails\", \"The Bird Nest\", \"A Roof...\") — ep9 \"The Roof\" -> \"Not One Drop\". Alternative setting: an old boat in the wood is taken by V4 rowboat, so do not use it."
+      },
+      {
+        "item": "grandma-farm series",
+        "seen_in": "V1 grandmother-farm (same ep1 title \"The Long Drive\", eggs, wind storm), V2 farm-summer (eggs, cow house night, market day, big rain)",
+        "proposal": "resettle to Grandma's lake house: \"v3-lake-summer\" — Joy, Grandma, Cookie the goat, chickens; replace cows/market with lake (V2), boat (V1, but not a rowboat-led plot to avoid V4), fish, storm over the lake, stars. Minimum alternative if rewrite budget is low: series id \"v3-cookie-the-goat\", retitle ep1 (\"Cookie\"), ep8 (\"Three Dollars a Box\"), ep5 (\"Yellow Sky\"), and drop the market episode for a goat-centered scene."
+      },
+      {
+        "item": "across-the-road ep10 street party",
+        "seen_in": "V1 rose-happy \"Our Street Party\" (also new-dog premise, \"The Cat on the Wall\")",
+        "proposal": "retitle \"Lights on the Street\" and keep; overlap is mild because cast/plot differ"
+      }
+    ],
+    "name_word_levels_checked": "from act7 v0-v4 resolved.json: may 1 · will 1 · bell 1 · penny 3 · rob 3 · lake 2 · hill 1 · pot 3 · barn 7 · hay 8 · kitten 5 · jar 5 · paw 8 · beak 7 (explains the bulk replacements)"
+  },
+  "counts": {
+    "total": 30,
+    "pass": 29,
+    "fail": 1
+  },
+  "texts": [
+    {
+      "series": "v3-across-the-road",
+      "episode": 1,
+      "title": "A New Dog on the Street",
+      "O2": "PASS",
+      "O6": "PASS",
+      "age_band": "PASS (kids/all)",
+      "continuity": "PASS",
+      "style": "PASS (one scene, no moral/explanatory line)",
+      "verdict": "PASS",
+      "fixes": []
+    },
+    {
+      "series": "v3-across-the-road",
+      "episode": 2,
+      "title": "Down the Street After Dot",
+      "O2": "PASS",
+      "O6": "PASS",
+      "age_band": "PASS (kids/all)",
+      "continuity": "PASS",
+      "style": "PASS (one scene, no moral/explanatory line)",
+      "verdict": "PASS",
+      "fixes": []
+    },
+    {
+      "series": "v3-across-the-road",
+      "episode": 3,
+      "title": "The Hole Under the Fence",
+      "O2": "PASS",
+      "O6": "PASS",
+      "age_band": "PASS (kids/all)",
+      "continuity": "PASS",
+      "style": "PASS (one scene, no moral/explanatory line)",
+      "verdict": "PASS",
+      "fixes": []
+    },
+    {
+      "series": "v3-across-the-road",
+      "episode": 4,
+      "title": "The Other Way Out",
+      "O2": "PASS",
+      "O6": "PASS",
+      "age_band": "PASS (kids/all)",
+      "continuity": "PASS",
+      "style": "PASS (one scene, no moral/explanatory line)",
+      "verdict": "PASS",
+      "fixes": []
+    },
+    {
+      "series": "v3-across-the-road",
+      "episode": 5,
+      "title": "Beans in the Basket",
+      "O2": "PASS",
+      "O6": "PASS",
+      "age_band": "PASS (minor: girls use the hole under the fence into Mrs. Hill's garden — she invited them in ep4)",
+      "continuity": "PASS",
+      "style": "PASS (one scene, no moral/explanatory line)",
+      "verdict": "PASS",
+      "fixes": []
+    },
+    {
+      "series": "v3-across-the-road",
+      "episode": 6,
+      "title": "The Rainy Day",
+      "O2": "PASS",
+      "O6": "PASS",
+      "age_band": "PASS (kids/all)",
+      "continuity": "PASS",
+      "style": "PASS (one scene, no moral/explanatory line)",
+      "verdict": "PASS",
+      "fixes": []
+    },
+    {
+      "series": "v3-across-the-road",
+      "episode": 7,
+      "title": "Uncle Oak Is Not at the Shop",
+      "O2": "PASS",
+      "O6": "PASS",
+      "age_band": "PASS (minor: children given the shop key to water flowers; adult-sanctioned, bread shop next door, low risk)",
+      "continuity": "PASS",
+      "style": "PASS (one scene, no moral/explanatory line)",
+      "verdict": "PASS",
+      "fixes": []
+    },
+    {
+      "series": "v3-across-the-road",
+      "episode": 8,
+      "title": "A Card for Uncle Oak",
+      "O2": "PASS",
+      "O6": "PASS (rechecked: \"a print of his dirty foot\", \"the girl from across the road\", \"walking stick\" — prior fixes applied)",
+      "age_band": "PASS (kids/all)",
+      "continuity": "PASS",
+      "style": "PASS (one scene, no moral/explanatory line)",
+      "verdict": "PASS",
+      "fixes": []
+    },
+    {
+      "series": "v3-across-the-road",
+      "episode": 9,
+      "title": "Mrs. Hill's Birthday",
+      "O2": "PASS",
+      "O6": "PASS",
+      "age_band": "PASS (kids/all)",
+      "continuity": "PASS (Mrs. Hill; Uncle Oak leg healed after ep7-8)",
+      "style": "PASS (one scene, no moral/explanatory line)",
+      "verdict": "PASS",
+      "fixes": []
+    },
+    {
+      "series": "v3-across-the-road",
+      "episode": 10,
+      "title": "Lights on the Street",
+      "O2": "PASS",
+      "O6": "PASS",
+      "age_band": "PASS (kids/all)",
+      "continuity": "PASS",
+      "style": "PASS (one scene, no moral/explanatory line)",
+      "verdict": "PASS",
+      "fixes": []
+    },
+    {
+      "series": "v3-cats-in-the-wood",
+      "episode": 1,
+      "title": "The Old Tree",
+      "O2": "PASS",
+      "O6": "PASS",
+      "age_band": "PASS (rechecked: Bill tests the weak step, stops, says \"We need Dad\"; no unsupervised climb)",
+      "continuity": "PASS",
+      "style": "PASS (one scene, no moral/explanatory line)",
+      "verdict": "PASS",
+      "fixes": []
+    },
+    {
+      "series": "v3-cats-in-the-wood",
+      "episode": 2,
+      "title": "Asking Dad",
+      "O2": "PASS",
+      "O6": "PASS",
+      "age_band": "PASS (Dad tests and replaces steps before anyone climbs)",
+      "continuity": "PASS (rechecked: \"We did not climb. The steps are bad.\" / \"Good. Show me tomorrow.\" matches ep1)",
+      "style": "PASS (one scene, no moral/explanatory line)",
+      "verdict": "PASS",
+      "fixes": []
+    },
+    {
+      "series": "v3-cats-in-the-wood",
+      "episode": 3,
+      "title": "Wood from the Garage",
+      "O2": "PASS",
+      "O6": "PASS (재검수 지적 반영: \"smelled like new wood\")",
+      "age_band": "PASS (Bill hammers under Dad; Bee kept on the ground)",
+      "continuity": "PASS",
+      "style": "PASS (one scene, no moral/explanatory line)",
+      "verdict": "PASS",
+      "fixes": [
+        "last line: \"It was new and yellow and smelled like new wood.\""
+      ],
+      "reason": "(재검수 지적 반영) \"smelled like a fresh tree\" → \"smelled like new wood.\" 재측정 통과"
+    },
+    {
+      "series": "v3-cats-in-the-wood",
+      "episode": 4,
+      "title": "The Cat in the Tree House",
+      "O2": "PASS (newborn kittens eyes closed — true)",
+      "O6": "PASS (rechecked: \"kittens\" once, then \"little ones\" — natural)",
+      "age_band": "PASS (kids/all)",
+      "continuity": "PASS",
+      "style": "PASS (one scene, no moral/explanatory line)",
+      "verdict": "PASS",
+      "fixes": []
+    },
+    {
+      "series": "v3-cats-in-the-wood",
+      "episode": 5,
+      "title": "A Dish at the Tree",
+      "O2": "PASS",
+      "O6": "PASS (rechecked: \"four little ones\"; retitled \"A Dish at the Tree\")",
+      "age_band": "PASS (kids/all)",
+      "continuity": "PASS",
+      "style": "PASS (one scene, no moral/explanatory line)",
+      "verdict": "PASS",
+      "fixes": []
+    },
+    {
+      "series": "v3-cats-in-the-wood",
+      "episode": 6,
+      "title": "Eyes Open",
+      "O2": "PASS (kitten eyes open ~2 weeks, blue at first — true)",
+      "O6": "PASS (rechecked: \"The kittens had grown\", \"the smallest\", \"the little one\")",
+      "age_band": "PASS (Dad climbs behind Bee and holds her coat)",
+      "continuity": "PASS",
+      "style": "PASS (one scene, no moral/explanatory line)",
+      "verdict": "PASS",
+      "fixes": []
+    },
+    {
+      "series": "v3-cats-in-the-wood",
+      "episode": 7,
+      "title": "Where Will They Go?",
+      "O2": "PASS",
+      "O6": "PASS (rechecked: \"little cats\")",
+      "age_band": "PASS (kids/all)",
+      "continuity": "PASS (\"the boy next door\" replaces Rob; homes: Grandma, boy next door, corner shop woman)",
+      "style": "PASS (one scene, no moral/explanatory line)",
+      "verdict": "PASS",
+      "fixes": []
+    },
+    {
+      "series": "v3-cats-in-the-wood",
+      "episode": 8,
+      "title": "Bringing Them Home",
+      "O2": "PASS",
+      "O6": "PASS (rechecked: \"little cats\", \"the little one\", \"her little ones\")",
+      "age_band": "PASS (kids/all)",
+      "continuity": "PASS",
+      "style": "PASS (one scene, no moral/explanatory line)",
+      "verdict": "PASS",
+      "fixes": []
+    },
+    {
+      "series": "v3-cats-in-the-wood",
+      "episode": 9,
+      "title": "Not One Drop",
+      "O2": "PASS",
+      "O6": "PASS (rechecked: \"With the cats gone\"; title \"Not One Drop\")",
+      "age_band": "PASS (kids/all)",
+      "continuity": "PASS (Dad's brother moved away — sets up Uncle Rob ep10)",
+      "style": "PASS (one scene, no moral/explanatory line)",
+      "verdict": "PASS",
+      "fixes": []
+    },
+    {
+      "series": "v3-cats-in-the-wood",
+      "episode": 10,
+      "title": "A Visitor",
+      "O2": "PASS",
+      "O6": "PASS",
+      "age_band": "PASS (kids/all)",
+      "continuity": "PASS (Uncle Rob; no Uncle Will; \"Not one drop\" callback to ep9)",
+      "style": "PASS (one scene, no moral/explanatory line)",
+      "cross_rung": "PASS (Uncle Will -> Uncle Rob applied)",
+      "verdict": "PASS",
+      "fixes": []
+    },
+    {
+      "series": "v3-cookie-the-goat",
+      "episode": 1,
+      "title": "Who Is Cookie?",
+      "O2": "PASS",
+      "O6": "PASS (barn used as the real word; coverage holds)",
+      "age_band": "PASS (kids/all)",
+      "continuity": "PASS",
+      "style": "PASS (one scene, no moral/explanatory line)",
+      "cross_rung": "PASS (retitled \"Who Is Cookie?\"; series renamed)",
+      "verdict": "PASS",
+      "fixes": []
+    },
+    {
+      "series": "v3-cookie-the-goat",
+      "episode": 2,
+      "title": "Up Before the Sun",
+      "O2": "PASS",
+      "O6": "PASS (rechecked: \"put food in front of them\", \"a handful of grass\" — no dry-grass repetition)",
+      "age_band": "PASS (kids/all)",
+      "continuity": "PASS",
+      "style": "PASS (one scene, no moral/explanatory line)",
+      "verdict": "PASS",
+      "fixes": []
+    },
+    {
+      "series": "v3-cookie-the-goat",
+      "episode": 3,
+      "title": "Eggs",
+      "O2": "PASS",
+      "O6": "PASS (rechecked: \"made an angry sound and hit her hand, fast and hard\"; \"soft with grass\")",
+      "age_band": "PASS (kids/all)",
+      "continuity": "PASS",
+      "style": "PASS (one scene, no moral/explanatory line)",
+      "verdict": "PASS",
+      "fixes": []
+    },
+    {
+      "series": "v3-cookie-the-goat",
+      "episode": 4,
+      "title": "The Gate Was Open",
+      "O2": "PASS",
+      "O6": "PASS (barn)",
+      "age_band": "PASS (minor: Joy back from the stream alone in daytime, calm water; not the flood scene)",
+      "continuity": "PASS",
+      "style": "PASS (one scene, no moral/explanatory line)",
+      "verdict": "PASS",
+      "fixes": []
+    },
+    {
+      "series": "v3-cookie-the-goat",
+      "episode": 5,
+      "title": "Yellow Sky",
+      "O2": "PASS",
+      "O6": "PASS (barn)",
+      "age_band": "PASS (kids/all)",
+      "continuity": "PASS",
+      "style": "PASS (one scene, no moral/explanatory line)",
+      "verdict": "PASS",
+      "fixes": []
+    },
+    {
+      "series": "v3-cookie-the-goat",
+      "episode": 6,
+      "title": "Where Cookie Was",
+      "O2": "PASS",
+      "O6": "PASS",
+      "age_band": "PASS (rechecked: Joy walks with Grandma after the storm; looks over the bridge side while Grandma checks the fence nearby; no going down to the high stream)",
+      "continuity": "PASS",
+      "style": "PASS (one scene; \"Some secrets belong to goats.\" is a light narrator aside, not a moral)",
+      "verdict": "PASS",
+      "fixes": []
+    },
+    {
+      "series": "v3-cookie-the-goat",
+      "episode": 7,
+      "title": "Fixing the Fence",
+      "O2": "PASS",
+      "O6": "PASS",
+      "age_band": "PASS (adult present; goat loose in truck back is mild)",
+      "continuity": "PASS",
+      "style": "PASS (one scene, no moral/explanatory line)",
+      "verdict": "PASS",
+      "fixes": []
+    },
+    {
+      "series": "v3-cookie-the-goat",
+      "episode": 8,
+      "title": "Cookie on the Roof",
+      "O2": "PASS (goats like high places and climb roofs/walls; eat tree leaves; lured down by food — true)",
+      "O6": "PASS",
+      "age_band": "PASS (new episode checked: only the goat is on the roof; Joy stays on the ground holding an apple up; Grandma present; no child climbing)",
+      "continuity": "PASS (old box from ep2, Big Red from ep3, bridge from ep6, towel from ep6)",
+      "style": "PASS (one scene, no moral/explanatory line)",
+      "cross_rung": "PASS (replaces V2-like market episode)",
+      "verdict": "PASS",
+      "fixes": []
+    },
+    {
+      "series": "v3-cookie-the-goat",
+      "episode": 9,
+      "title": "Stars",
+      "O2": "PASS with note: a star \"always over the barn\" is only true of the North Star; framed as Grandpa's name, acceptable",
+      "O6": "PASS (barn)",
+      "age_band": "PASS (kids/all)",
+      "continuity": "PASS",
+      "style": "PASS (one scene, no moral/explanatory line)",
+      "verdict": "PASS",
+      "fixes": []
+    },
+    {
+      "series": "v3-cookie-the-goat",
+      "episode": 10,
+      "title": "Next Summer",
+      "O2": "PASS",
+      "O6": "PASS (rechecked: \"brown from the sun\", \"gave grass to the cows\", \"grass and sun\", \"Not the one for the cows\")",
+      "age_band": "PASS (kids/all)",
+      "continuity": "PASS",
+      "style": "PASS (one scene, no moral/explanatory line)",
+      "verdict": "PASS",
+      "fixes": []
+    }
+  ]
+}

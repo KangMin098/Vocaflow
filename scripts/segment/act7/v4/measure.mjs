@@ -98,7 +98,7 @@ for (const d of drafts) {
   const okLen = words >= RANGE[0] && words <= RANGE[1]
   const pass = cov >= 95 && strict >= 95 && okLen
   if (!pass) fail++
-  out.push({ series: d.series, episode: d.episode, title: d.title, rung: RUNG, measured_at_v: RUNG, body: d.body, word_count: words, coverage: cov, coverage_strict: strict, unknown_words: Object.fromEntries(unknown), pass })
+  out.push({ series: d.series, episode: d.episode, title: d.title, rung: RUNG, measured_at_v: RUNG, review_applied: true, body: d.body, word_count: words, coverage: cov, coverage_strict: strict, unknown_words: Object.fromEntries(unknown), pass })
   console.log(`${pass ? 'OK ' : 'XX '} ${d.series}#${d.episode} ${words}w cov ${cov} strict ${strict} ${d.title}  ${[...unknown].map(([w, v]) => w + ':' + v).join(' ')}`)
 }
 fs.writeFileSync(
