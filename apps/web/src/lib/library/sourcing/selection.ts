@@ -60,7 +60,9 @@ export function validateSelection(
     if (cls === 'pd') {
       if (!rb?.death_year_source_url) errors.push(`${p.key}: 사망연도 근거 URL 필요`)
       const krNeeded = plan.request.rights.market.includes('KR')
-      if (krNeeded && krFreeByDeath(rb?.author_death_year ?? null, now) !== 'free') {
+      // 본국(미국) 만료 근거(저작권법 제3조 제4항)로 카탈로그가 통과시킨 후보는 사망연도 규칙 대신 그 판정을 따른다(⑧)
+      const originExpired = w.rights.verdict === 'pass' && w.rights.basis === 'origin_expired_us'
+      if (krNeeded && !originExpired && krFreeByDeath(rb?.author_death_year ?? null, now) !== 'free') {
         errors.push(`${p.key}: 저자 사망 ${rb?.author_death_year ?? '모름'} — 한국 자유 이용 아님`)
       }
       if (w.translators.length > 0) {
@@ -69,8 +71,9 @@ export function validateSelection(
           errors.push(`${p.key}: 번역자 사망 ${rb.translator.death_year} — 한국 자유 이용 아님`)
         }
       }
-    } else if (cls !== 'cc0' && cls !== 'cc_by') {
-      errors.push(`${p.key}: 라이선스 ${rb?.license} — PD·CC0·CC BY 만 자동 적재`)
+    } else if (cls !== 'cc0' && cls !== 'cc_by' && !(cls === 'cc_by_sa' && plan.request.kind === 'article')) {
+      // 기사형(library_articles)은 CC BY-SA 도 받는다 — 출처 블록이 「개작본도 같은 라이선스」를 표시한다
+      errors.push(`${p.key}: 라이선스 ${rb?.license} — PD·CC0·CC BY 만 자동 적재(기사형은 CC BY-SA 포함)`)
     }
     if (w.rights.verdict === 'hold' && cls === 'pd' && rb?.author_death_year == null) {
       errors.push(`${p.key}: 보류 후보는 사망연도 확인 후에만 선정`)

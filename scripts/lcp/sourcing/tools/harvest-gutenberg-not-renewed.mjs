@@ -3,7 +3,7 @@
 // PG 갱신 누락(not renewed) 1931–1963 작품 수확 → runs/catalog/gutenberg_not_renewed.jsonl
 //   실행: pnpm dlx tsx scripts/lcp/sourcing/tools/harvest-gutenberg-not-renewed.mjs [--pages-sf 20] [--pages 6]
 // 요청 간격 ≥1.1초 · 텍스트는 Range 0–8KB 만(전문 다운로드 안 함) · DB 쓰기 없음.
-import { writeFileSync, mkdirSync } from 'node:fs'
+import { writeFileSync, mkdirSync, appendFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import {
@@ -21,6 +21,9 @@ const arg = (k, d) => {
   const i = process.argv.indexOf(k)
   return i > 0 ? Number(process.argv[i + 1]) : d
 }
+const PARTIAL = OUT.replace(/\.jsonl$/, '.partial.jsonl')
+mkdirSync(dirname(OUT), { recursive: true })
+writeFileSync(PARTIAL, '')
 const PAGES_SF = arg('--pages-sf', 20)
 const PAGES = arg('--pages', 6)
 const UA = 'Vocaflow-Curator/1.0 (https://vocaflow.app)'
@@ -46,7 +49,7 @@ async function get(url, range) {
   }
 }
 
-const stats = { shelfFail: [], candidates: 0, skippedOld: 0, noNote: 0, outOfRange: 0, pageFail: 0, rows: 0 }
+const stats = { shelfFail: [], candidates: 0, skippedOld: 0, noNote: 0, noYear: 0, outOfRange: 0, pageFail: 0, rows: 0 }
 const cands = new Map() // id → {entry, shelf, rank, scopes}
 for (const shelf of PG_NOT_RENEWED_SHELVES) {
   const pages = shelf.key === 'science-fiction' ? PAGES_SF : PAGES
@@ -100,11 +103,17 @@ for (const c of cands.values()) {
     harvestedAt: today,
   })
   const y = row.published_year
-  if (y != null && (y < 1931 || y > 1963)) {
+  // 발행연도 없는 행은 갱신 누락 경계(1931–1963)를 확인할 수 없다 — 넣지 않는다(⑨)
+  if (y == null) {
+    stats.noYear++
+    continue
+  }
+  if (y < 1931 || y > 1963) {
     stats.outOfRange++
     continue
   }
   rows.push(row)
+  appendFileSync(PARTIAL, JSON.stringify(row) + '\n') // 중간에 끊겨도 남는다
   process.stderr.write(`[ok] ${c.entry.id} ${row.title} (${y})\n`)
 }
 rows.sort((x, y) => y.curation_meta.harvest.signals.pg_downloads_30d - x.curation_meta.harvest.signals.pg_downloads_30d)

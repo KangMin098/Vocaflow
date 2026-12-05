@@ -1,0 +1,41 @@
+{
+  "published_at": "2026-12-05T03:00:42.772Z",
+  "books": [
+    {
+      "book_id": "616868b0-33c7-41e3-ae0f-41766bcc9cfd",
+      "title": "2 B R 0 2 B",
+      "before": "ready",
+      "result": "published",
+      "cover": "none(no rule)",
+      "word_sets": {
+        "total": 1,
+        "published": 1
+      },
+      "learner_visible": true
+    },
+    {
+      "book_id": "5e79d187-73cf-425f-a466-dd25ee40f6a8",
+      "title": "Second Variety",
+      "before": "ready",
+      "result": "published",
+      "cover": "none(no rule)",
+      "word_sets": {
+        "total": 4,
+        "published": 4
+      },
+      "learner_visible": true
+    },
+    {
+      "book_id": "971c7888-8c4b-4396-915a-31e7d17f5a6d",
+      "title": "The Game of Rat and Dragon",
+      "before": "ready",
+      "result": "published",
+      "cover": "none(no rule)",
+      "word_sets": {
+        "total": 2,
+        "published": 2
+      },
+      "learner_visible": true
+    }
+  ]
+}
