@@ -70,7 +70,7 @@ const outcomeOf = (b: AnswerBody): JudgedOutcome => ({
   gateEvidence: Array.isArray(b.reveal?.gate.evidence) ? b.reveal.gate.evidence : [],
 })
 
-export async function submitJudge(o: { slug: string; analysisVersion: number | null; sessionId: string; mutationId: string; commit: JudgeCommit; phase: 'practice' | 'transfer'; src: string | null }): Promise<JudgedOutcome> {
+export async function submitJudge(o: { bundle?: string; slug: string; analysisVersion: number | null; sessionId: string; mutationId: string; commit: JudgeCommit; phase: 'practice' | 'transfer'; src: string | null }): Promise<JudgedOutcome> {
   const { commit: c } = o
   const body = await call<AnswerBody>(`/api/csat/item/${o.slug}/answer`, {
     method: 'POST',
@@ -78,6 +78,7 @@ export async function submitJudge(o: { slug: string; analysisVersion: number | n
     body: JSON.stringify({
       analysisVersion: o.analysisVersion, clientMutationId: o.mutationId, sessionId: o.sessionId, choice: c.choice, dx: null,
       evidenceSentence: c.evidenceSentence, sec: c.sec, answeredAt: c.answeredAt, phase: o.phase, src: o.src, confidence: c.confidence,
+      ...(o.bundle ? { bundle: o.bundle } : {}),
     }),
   })
   if (!body.reveal && body.probe) {
@@ -104,7 +105,8 @@ export async function skipToReveal(o: { slug: string; analysisVersion: number | 
   const body = await call<{ reveal?: AnswerReveal }>(`/api/csat/item/${o.slug}/judgment`, {
     method: 'POST',
     headers: json,
-    body: JSON.stringify({ analysisVersion: o.analysisVersion, clientExposureId: newId(), source: 'judgment_scene' }),
+    // tool: null — 묶음 화면에는 판단 도구가 없다(도구 유형 문항도 기존 공개만)
+    body: JSON.stringify({ analysisVersion: o.analysisVersion, clientExposureId: newId(), source: 'judgment_scene', tool: null }),
   })
   return { isCorrect: null, choice: null, evidenceSentence: null, evidenceMatch: null, answer: body.reveal?.gate.answer ?? null, traps: trapsOf(body.reveal), gateEvidence: Array.isArray(body.reveal?.gate.evidence) ? body.reveal.gate.evidence : [] }
 }

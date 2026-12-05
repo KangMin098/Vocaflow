@@ -99,6 +99,13 @@ export interface BundleDef {
   itemNotes: Record<string, BundleItemNote>
   contrast: BundleContrast
   criterion: BundleCriterion
+  /** 어법 — 밑줄 ①~⑤ 가 놓인 문장(0부터). 근거 단위가 문장이 아니라 밑줄이라 판단 칸이 밑줄 다섯을 보인다(지시문 5 §5). 지문에 보이는 사실이라 정답이 아니다 */
+  underlines?: Record<string, number[]>
+  /**
+   * 묶음 경로에서만 서버 허용 근거에 더해 받는 문장(문항 id → 0부터 문장 번호).
+   * 분석본 앵커가 좁은 유형(삽입의 앞 고리 등)을 DB 를 건드리지 않고 묶음 안에서만 넓힌다(지시문 5 §3). 문항 화면 채점은 그대로다.
+   */
+  acceptEvidence?: Record<string, number[]>
 }
 
 // ── 첫 응답(정답 없음) ───────────────────────────────────────────────
@@ -116,6 +123,8 @@ export interface PublicBundleItem {
   judgeable: boolean
   /** 전이 문항의 출발 문항 slug */
   srcSlug: string | null
+  /** 어법 — 밑줄 ①~⑤ 의 문장(0부터). 없으면 문장 막대로 짚는다 */
+  underlines: number[] | null
 }
 
 export interface PublicBundle {

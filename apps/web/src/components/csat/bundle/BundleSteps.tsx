@@ -5,7 +5,7 @@
 // 묶음의 장면들 — 공부 문항(먼저 판단 → 갈래 길) · 대조 장 · 전이 문항.
 // 정답 자료는 판단(또는 해설 보기) 뒤 서버에서 받는다(`bundle-api.ts`). 갈래 판정은 순수 함수(`pathOf`).
 
-import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react'
+import { createContext, Fragment, useContext, useEffect, useRef, useState, type ReactNode } from 'react'
 
 import { JudgeFirst, type JudgeCommit, type JudgeConfidence } from '@/components/csat/theater/JudgeFirst'
 import { track } from '@/lib/analytics/client'
@@ -85,11 +85,12 @@ export function usePaperOpen(catalog: LearnerCatalog | null | undefined, item: P
 function WithPaper({ catalog, item, cfg, paperMain = false, children }: { catalog?: LearnerCatalog | null; item: PublicBundleItem; cfg: PaperCfg; paperMain?: boolean; children: ReactNode }) {
   const open = usePaperOpen(catalog, item)
   if (!catalog || !open) return <>{children}</>
-  const paper = <BundlePaper catalog={catalog} itemId={item.id} label={item.label} sentences={item.sentences} onPick={cfg.onPick} onStatus={cfg.onStatus} evidence={cfg.evidence} lure={cfg.lure} mine={cfg.mine} />
+  // 두 칸에 고정 key — 순서만 바꿀 때 다시 마운트하지 않는다. key 가 없으면 시험지가 다시 떠
+  // 'loading' 을 알리고 배치가 되돌아가 무한히 오가며, 판단 단추가 계속 갈려 초점을 잃었다(5차 실서버)
+  const paper = <BundlePaper key="paper" catalog={catalog} itemId={item.id} label={item.label} sentences={item.sentences} onPick={cfg.onPick} onStatus={cfg.onStatus} evidence={cfg.evidence} lure={cfg.lure} mine={cfg.mine} />
   return (
     <div className={styles.withPaper} data-layout={paperMain ? 'paper-main' : 'side'} data-testid="bundle-with-paper">
-      {paperMain ? paper : children}
-      {paperMain ? children : paper}
+      {paperMain ? [paper, <Fragment key="body">{children}</Fragment>] : [<Fragment key="body">{children}</Fragment>, paper]}
     </div>
   )
 }
@@ -132,7 +133,7 @@ export function StudyItem({ bundleId, item, index, firstOfType, makeAdapter, pap
     const key = `${c.choice}|${c.evidenceSentence}|${c.confidence ?? ''}`
     if (mutation.current?.key !== key) mutation.current = { key, id: newId() }
     try {
-      const o = await submitJudge({ slug: item.slug, analysisVersion: item.analysisVersion, sessionId: session.current, mutationId: mutation.current.id, commit: c, phase: 'practice', src: null })
+      const o = await submitJudge({ bundle: bundleId, slug: item.slug, analysisVersion: item.analysisVersion, sessionId: session.current, mutationId: mutation.current.id, commit: c, phase: 'practice', src: null })
       trackStep('judge', { item: index, hit: o.isCorrect })
       await open(o, c.confidence, false)
     } catch {
@@ -174,7 +175,7 @@ export function StudyItem({ bundleId, item, index, firstOfType, makeAdapter, pap
           </p>
         )}
         <div className={styles.judgeWrap} data-first={!firstOfType} data-nopaper={paperCatalog != null && !paperOn}>
-          <JudgeFirst sentences={item.sentences} phase="practice" pending={pending} error={error} selectedSentence={picked} onSentence={setPicked} onSubmit={(c) => void submit(c)} onSkip={() => void skip()} paperSide="right" paperPick={paperOn} paperStatus={paperOn ? paperStatus : null} barsHint={paperCatalog != null && !paperOn ? NO_PAPER_HINT : undefined} />
+          <JudgeFirst sentences={item.sentences} phase="practice" underlines={item.underlines} pending={pending} error={error} selectedSentence={picked} onSentence={setPicked} onSubmit={(c) => void submit(c)} onSkip={() => void skip()} paperSide="right" paperPick={paperOn} paperStatus={paperOn ? paperStatus : null} barsHint={paperCatalog != null && !paperOn ? NO_PAPER_HINT : undefined} />
         </div>
       </div>
       </WithPaper>
@@ -562,7 +563,7 @@ export function TransferItem({ bundleId, item, paperCatalog, onDone }: { bundleI
     const key = `${c.choice}|${c.evidenceSentence}`
     if (mutation.current?.key !== key) mutation.current = { key, id: newId() }
     const id = mutation.current.id
-    void run(() => submitJudge({ slug: item.slug, analysisVersion: item.analysisVersion, sessionId: session.current, mutationId: id, commit: c, phase: 'transfer', src: item.srcSlug }), false)
+    void run(() => submitJudge({ bundle: bundleId, slug: item.slug, analysisVersion: item.analysisVersion, sessionId: session.current, mutationId: id, commit: c, phase: 'transfer', src: item.srcSlug }), false)
   }
   const skip = () => void run(() => skipToReveal({ slug: item.slug, analysisVersion: item.analysisVersion, sessionId: session.current }), true)
 
@@ -574,7 +575,7 @@ export function TransferItem({ bundleId, item, paperCatalog, onDone }: { bundleI
           <span aria-hidden="true">1</span> 설명 없이 혼자 — 답 번호부터 고르세요
         </p>
         <div className={styles.judgeWrap} data-first="true" data-nopaper={paperCatalog != null && !paperOn}>
-          <JudgeFirst sentences={item.sentences} phase="transfer" pending={pending} error={error} selectedSentence={picked} onSentence={setPicked} onSubmit={submit} onSkip={skip} paperSide="right" paperPick={paperOn} paperStatus={paperOn ? paperStatus : null} barsHint={paperCatalog != null && !paperOn ? NO_PAPER_HINT : undefined} />
+          <JudgeFirst sentences={item.sentences} phase="transfer" underlines={item.underlines} pending={pending} error={error} selectedSentence={picked} onSentence={setPicked} onSubmit={submit} onSkip={skip} paperSide="right" paperPick={paperOn} paperStatus={paperOn ? paperStatus : null} barsHint={paperCatalog != null && !paperOn ? NO_PAPER_HINT : undefined} />
         </div>
       </div>
       </WithPaper>

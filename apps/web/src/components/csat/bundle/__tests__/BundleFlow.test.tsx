@@ -49,9 +49,9 @@ const BUNDLE: PublicBundle = {
   relationLabel: '글의 목적',
   task: { prompt: '이 유형이 재는 관계는 무엇일까요?', options: ['가장 자세한 사실', '배경과 새로 요구하는 문장을 가른다', '마지막 문단 요약'] },
   items: [
-    { id: '2026#18', slug: '2026-18', role: 'study', label: '2026 수능 18번', analysisVersion: 4, sentences: [80, 90, 70, 60, 100, 120, 80, 40, 30], judgeable: true, srcSlug: null },
-    { id: 'M2609#18', slug: 'M2609-18', role: 'study', label: '2025.09 모평 18번', analysisVersion: 4, sentences: [60, 70, 80, 90, 100, 60, 50, 40, 30], judgeable: true, srcSlug: null },
-    { id: 'M2706#18', slug: 'M2706-18', role: 'transfer', label: '2026.06 모평 18번', analysisVersion: 5, sentences: [50, 60, 70, 80, 90, 60, 50, 40], judgeable: true, srcSlug: 'M2609-18' },
+    { id: '2026#18', slug: '2026-18', role: 'study', label: '2026 수능 18번', analysisVersion: 4, sentences: [80, 90, 70, 60, 100, 120, 80, 40, 30], judgeable: true, srcSlug: null, underlines: null },
+    { id: 'M2609#18', slug: 'M2609-18', role: 'study', label: '2025.09 모평 18번', analysisVersion: 4, sentences: [60, 70, 80, 90, 100, 60, 50, 40, 30], judgeable: true, srcSlug: null, underlines: null },
+    { id: 'M2706#18', slug: 'M2706-18', role: 'transfer', label: '2026.06 모평 18번', analysisVersion: 5, sentences: [50, 60, 70, 80, 90, 60, 50, 40], judgeable: true, srcSlug: 'M2609-18', underlines: null },
   ],
 }
 const LABELS = { background: '배경', support: '뒷받침', speech_act: '용건', closing: '맺음' }

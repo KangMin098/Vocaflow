@@ -367,3 +367,58 @@ v2.1(짧게 끊어 치는 구호형 · `punch`)로 쓴 묶음 1 조각은 4B 지
 1. **Google TTS 키:** 실행 환경 `.env.local` 에 `GOOGLE_TTS_API_KEY` 가 필요하다(Cloud Text-to-Speech API 가 켜진 키). 들어오면 위 명령 한 줄로 MP3 를 만든다.
 2. **공개 강의 3편 자막 또는 받아쓰기:** 지금은 검수 세션이 읽은 2편(그중 1편은 일부)의 관찰만 있다.
 3. **삽입 분석 새 판본:** `in_review` 행의 소유 흐름과 맞춘 뒤, DB 쓰기를 승인할지 정해야 한다.
+
+## 5차 (2026-12-05) — 지시: [CSAT_LEARNER_SAMPLE_TASK_5.md](../CSAT_LEARNER_SAMPLE_TASK_5.md) (§1 → §3 → §5 → §2)
+
+### §1 대본 다듬기 — 재심사 점수
+
+- 검사기에 추가: 「나가요 · 나가는 거」 금지, 후렴 24음절 초과 금지, 「~를 아니까」 묶음당 2회 초과 금지.
+- 여섯 묶음 모두 다시 다듬었다(오답 긴 판 꼴 셋으로 나눔 · 출제자 대사를 그 선지에 맞춤 · 후렴 20음절 안팎 두 마디 · 둘째 문항 여는 말에 주제 · 일상 장면은 빈칸 · 삽입 · 요지에만 문항당 하나).
+- 독립 재심사(작성하지 않은 에이전트, 내용 80 + 전달 20) — 여섯 모두 통과, 사실 오류 0:
+
+| 묶음 | 내용 | 전달 |
+|---|---|---|
+| purpose-01 | 70 | 16 |
+| blank-01 | 68 | 16 |
+| insert-01 | 70 | 17 |
+| gist-01 | 70 | 17 |
+| irrelevant-01 | 68 | 16 |
+| grammar-01 | 69 | 16 |
+
+- 심사 뒤 한 군데 손봄: grammar-01 M2509#29 여는 말의 멈춤이 답을 먼저 말하던 것을 「떠올려 봐요」로 바꿨다.
+
+### §3 삽입 근거 — DB 없이
+
+- 묶음 JSON `acceptEvidence`(insert-01: 2026#38 → 6 · M2706#39 → 4 · M2706#38 → 5). `/answer` 에 `bundle` 이 실리고 그 묶음에 든 문항일 때만 「분석 근거 ∪ 묶음 허용」으로 판정 · 공개. `/csat/item` 은 그대로.
+- `EVIDENCE_PENDING` 제거. 시험은 「허용 근거가 분석 근거와 겹치지 않음 · 강의가 짚는 근거 ⊆ 합집합」으로 바꿨다.
+- **실서버 확인**: insert-01 전이(M2706#38)에서 답 ③ + 앞 고리 문장(5)을 짚어 `data-outcome="held"`(근거 같음) — 통과.
+- 분석 수정이 필요하다는 기록 · 두 조건 유형 일괄 점검(별도 작업)은 DECISIONS 「묶음 허용 근거」에.
+
+### §5 요지 · 무관 · 어법 묶음 — 실서버 완주
+
+- gist-01 · irrelevant-01 · grammar-01 을 `/csat/bundle/<id>` 에 올렸다(현 뼈대 화면 그대로).
+- 어법 근거는 밑줄 다섯 중 하나를 고른다(`underlines` · 단추 「근거 밑줄 N번」 · 키보드 가능). 판단 도구 유형(무관)은 묶음 경로에서만 판단 먼저로 연다.
+- **완주**(`tests/e2e/csat-bundle-real.spec.ts`, 개발 서버 3047 `CSAT_BUNDLE_SAMPLES=1`, 새 계정, 키보드만): 여섯 묶음 모두 통과, 전이는 모두 「근거 같음」.
+- 완주 중 발견해 고친 결함: 시험지가 준비되면 판단 화면이 시험지 주 영역 배치로 바뀌는데, 두 칸에 key 가 없어 순서를 바꿀 때마다 다시 마운트됐다. 다시 뜬 시험지가 「여는 중」을 알리면 배치가 되돌아가 무한히 오갔고, 「강의와 같이 풀기」 단추가 계속 갈려 키보드 초점이 잡히지 않았다(4차 dff8657aa 에서 생긴 것). 두 칸에 고정 key 를 줘 고쳤다 — 읽기 순서는 그대로.
+- 빈칸 전이 걷기의 근거 문장 값이 틀려 있던 것(4 → 6)도 바로잡았다(이번에 `held` 검사를 더해 드러남).
+
+### §2 음성 — Gemini-TTS
+
+- `apps/web/scripts/csat-lecture/tts-sample.mts` 를 Gemini-TTS(`gemini-2.5-pro-tts`, Cloud Text-to-Speech `text:synthesize`)로 바꿨다. SSML 대신 지시문(prompt) + 본문(text).
+- 지시문 초안: SPEC_V2 §5-6.
+- 변환기 표기 넷(`--markup`): plain · pause(`[short pause]`/`[medium pause]`) · style(pause + 속말 `[mimicking a student, higher pitch]` · 후렴 `[crisp, forceful]`) · punct(구두점만). 목소리: 여성 Kore · Aoede, 남성 Charon · Fenrir.
+- 같은 조각(purpose-01 2026#18 오답 ③ 긴 판 · 근거→정답)의 지시문 · 본문 4종을 `docs/csat-lecture/tts-sample/` 에 만들었다.
+- **소리 비교는 못 했다** — 이 세션에서 키를 읽어 API 를 부르는 실행이 권한에서 거부됐다(우회하지 않음). 아래 인증이 갖춰지면 한 줄로 16개(표기 4 × 목소리 4)를 뽑는다:
+  `npx tsx scripts/csat-lecture/tts-sample.mts --bundle purpose-01 --item 2026#18 --kind lure --choice 3 --markup all --voice all`
+
+### §4
+
+- 세 번째 자막은 검수 세션 몫 — 기다리지 않았다.
+
+### 결정 필요
+
+1. **Gemini-TTS 인증**(둘 중 하나):
+   - Google Cloud **프로젝트 ID**, 그 프로젝트에서 **Cloud Text-to-Speech API**(`texttospeech.googleapis.com`) 사용 설정.
+   - 그리고 ① API 키 → `apps/web/.env.local` 의 `GOOGLE_TTS_API_KEY`, 또는 ② 서비스 계정(역할: Cloud Text-to-Speech 사용 가능) 키 파일 → 액세스 토큰을 `GOOGLE_CLOUD_ACCESS_TOKEN`, 프로젝트를 `GOOGLE_CLOUD_PROJECT` 로.
+   - 그리고 이 세션이 그 키로 스크립트를 실행하도록 허용(지금은 권한 거부).
+2. **삽입 분석 새 판본**(4차와 같음 · 별도 작업): 묶음은 `acceptEvidence` 로 우회했다. 분석 근거 수정과 두 조건 유형 일괄 점검은 DB 쓰기 승인이 필요하다.

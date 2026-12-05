@@ -172,7 +172,8 @@ const SENT_V22 = 45
 /** 요령 뒤 조건 문장 표지 */
 const CONDITION = /단,|근데|다만|그게 항상|항상 되느냐|경우에는|그럴 땐|그럴 때/
 /** 금지 낱말 — 실존 강사 · 채널 · 구호 · 단정 예측 · 수치 과장 */
-const BANNED_V22 = [/김지영/, /영어는\s*V/, /V\s*김/, /무조건/, /\d+\s*%/, /퍼센트/, /프로\s*(?:나와|맞)/]
+/** 지시문 5 §1 — 뜻이 흐린 「나가요」 */
+const BANNED_V22 = [/나가요|나가는\s*거|나가지|나가$/, /김지영/, /영어는\s*V/, /V\s*김/, /무조건/, /\d+\s*%/, /퍼센트/, /프로\s*(?:나와|맞)/]
 function v22Issues(label: string, kind: string, f: Frag, refrainHere: boolean): string[] {
   const out: string[] = []
   const sents = sentencesOf(f)
@@ -341,6 +342,13 @@ for (const id of studyIds) {
   for (const n of Object.keys(fr.lures ?? {})) if (!wrong.includes(n)) problems.push(`${id}: ${n}번은 오답이 아니다`)
 }
 check('contrast', 'contrast', lec.contrast, studyIds.map((id) => byId.get(id)!).filter(Boolean))
+if (V22) {
+  // 지시문 5 §1-4 · §1-2 — 후렴 길이 · 「~를 아니까」 묶음당 두 번까지
+  const rs = syllables(lec.refrain ?? '')
+  if (rs > 24) problems.push(`전체: v2.2 후렴 ${rs}음절 — 20 안팎(두 마디까지)`)
+  const knows = (JSON.stringify(lec).match(/(?:을|를|걸|건)\s*아니까/g) ?? []).length
+  if (knows > 2) problems.push(`전체: v2.2 「~를 아니까」 ${knows}회 — 묶음당 두 번까지`)
+}
 if (!anyKoAddress) problems.push('전체: 학습자를 「여러분」으로 부르지 않는다')
 
 console.log(lines.join('\n'))

@@ -70,7 +70,10 @@ export function JudgeFirst({
   paperSide = 'left',
   paperPick = false,
   barsHint,
+  underlines,
 }: {
+  /** 어법(기출 묶음) — 밑줄 ①~⑤ 가 놓인 문장(0부터). 있으면 근거를 문장 막대 대신 밑줄 다섯에서 고르고, 그 밑줄의 문장으로 제출한다 */
+  underlines?: number[] | null
   /** 기출 묶음 — v2 화면 꾸밈 없이 「문제지가 열려 있으면 문제지에서 고른다」 만 켠다(paperStatus 를 따른다) */
   paperPick?: boolean
   /** 막대 아래 안내를 바꾼다(묶음의 「시험지 없이」 · 종이 시험지 번호로 짚기) */
@@ -163,7 +166,21 @@ export function JudgeFirst({
         ) : null}
       </fieldset>
 
-      {sentences.length && mode === 'paper' ? (
+      {underlines?.length ? (
+        <fieldset className={styles.gateField} data-testid="judge-underline-pick">
+          <legend className="break-keep">그 답을 가른 밑줄 하나{sentence != null && underlines.includes(sentence) ? ` · ${CIRCLED[underlines.indexOf(sentence) + 1]}` : ''}</legend>
+          <div className={styles.gateRow}>
+            {underlines.map((s, i) => (
+              <button key={i} type="button" aria-pressed={sentence === s && underlines.indexOf(s) === i} disabled={pending} onClick={() => pickSentence(s)} aria-label={`근거 밑줄 ${i + 1}번(${s + 1}번째 문장)`} data-testid={`judge-underline-${i + 1}`}>
+                {CIRCLED[i + 1]}
+              </button>
+            ))}
+          </div>
+          <p className={`${styles.judgeHint} break-keep`} data-testid="judge-hint">
+            어법은 밑줄 하나가 판단 단위예요. 구조로 판정한 밑줄을 고르세요.
+          </p>
+        </fieldset>
+      ) : sentences.length && mode === 'paper' ? (
         <fieldset className={styles.gateField} data-testid="judge-paper-pick">
           <legend className="break-keep">그 답을 정한 문장 하나</legend>
           <p className={`${styles.judgeHint} break-keep`} role="status" data-testid="judge-paper-picked" data-picked={sentence ?? ''}>

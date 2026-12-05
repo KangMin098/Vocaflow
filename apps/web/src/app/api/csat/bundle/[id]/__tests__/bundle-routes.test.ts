@@ -66,7 +66,7 @@ describe('묶음 라우트 — 정답 보호', () => {
     const r2 = await reveal('item=2026-18')
     expect(r2.status).toBe(200)
     const b2 = await r2.json()
-    expect(b2.reveal).toMatchObject({ itemId: '2026#18', evidence: [5, 6] })
+    expect(b2.reveal).toMatchObject({ itemId: '2026#18', evidence: [5], support: [6] })
     expect(b2.reveal.lureSpots['4']).toEqual([3, 4])
     // 변환 짝 · 오답 어긋남 짝은 노출 뒤에만
     expect(b2.reveal.pairs.answer.length).toBeGreaterThanOrEqual(2)

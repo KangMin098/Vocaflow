@@ -58,6 +58,7 @@ vi.mock('@/lib/csat/attempts/answer-server', () => ({
   loadApplyCandidate: async () => { st.calls.push('apply'); return { slug: '2024-34', label: '2024 수능 34번', kind: 'type' } },
   saveItemAnswer: async (_db: unknown, w: Record<string, unknown>) => { st.calls.push('save'); st.saved.push(w); return st.save },
 }))
+vi.mock('server-only', () => ({}))
 vi.mock('@/lib/supabase/admin', () => ({ createAdminClient: () => ({}) }))
 vi.mock('@/lib/csat/cause-probe/server', () => ({
   loadProbeRows: async () => { st.calls.push('probe-rows'); return st.probeRows },
@@ -290,5 +291,24 @@ describe('POST /api/csat/item/[slug]/answer', () => {
     st.answers = { status: 'error' }
     expect((await post(body({ phase: 'delayed', src: '2025-31' }))).status).toBe(503)
     expect(st.saved).toHaveLength(0)
+  })
+
+  it('묶음 경로(bundle)는 「분석본 근거 ∪ 묶음 허용 근거」로 판정하고, 문항 화면(bundle 없음)은 그대로다', async () => {
+    vi.stubEnv('CSAT_BUNDLE_SAMPLES', '1')
+    try {
+      // M2706#38 — 분석본 근거 [6](모의) · insert-01 acceptEvidence [5](앞 고리)
+      const plain = await (await post(body({ evidenceSentence: 5 }), 'M2706-38')).json()
+      expect(plain.evidenceMatch).toBe(false)
+      expect(plain.reveal.gate.evidence).toEqual([6])
+      const inBundle = await (await post(body({ evidenceSentence: 5, bundle: 'insert-01', clientMutationId: '33333333-3333-4333-8333-333333333333' }), 'M2706-38')).json()
+      expect(inBundle.evidenceMatch).toBe(true)
+      expect(inBundle.reveal.gate.evidence).toEqual([5, 6])
+      // 이 문항을 담지 않은 묶음은 넓히지 않는다 · 모양이 틀린 bundle 은 400
+      const other = await (await post(body({ evidenceSentence: 5, bundle: 'purpose-01', clientMutationId: '44444444-4444-4444-8444-444444444444' }), 'M2706-38')).json()
+      expect(other.evidenceMatch).toBe(false)
+      expect((await post(body({ bundle: 'x/y' }), 'M2706-38')).status).toBe(400)
+    } finally {
+      vi.unstubAllEnvs()
+    }
   })
 })

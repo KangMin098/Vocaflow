@@ -26,6 +26,7 @@
     "form": "분사 · 수식어 형태",
     "pronoun": "대명사"
   },
+  "underlines": { "M2609#29": [2, 3, 4, 5, 6], "M2509#29": [1, 2, 3, 4, 5], "M2706#29": [1, 2, 5, 6, 7] },
   "itemNotes": {
     "M2609#29": {
       "roles": ["context", "context", "form", "rel", "form", "rel", "pronoun"],

@@ -4,7 +4,8 @@
 // 정답 · 해설(공개 자료)을 돌려준다. 문항 페이지의 첫 HTML · RSC 에는 정답이 없다(기존 계약 — `lib/csat/lecture/answer-split.ts`).
 //
 // 본문: { analysisVersion, clientMutationId(uuid), sessionId(기기 극장 세션), choice(1~5) | dx(uuid), evidenceSentence(0부터 · null 가능),
-//         sec, answeredAt(ISO), phase?('practice'|'transfer'|'delayed'), src?(원 문항 slug) }
+//         sec, answeredAt(ISO), phase?('practice'|'transfer'|'delayed'), src?(원 문항 slug), bundle?(묶음 id) }
+// bundle 이 오고 그 묶음이 이 문항을 담으면 근거 일치를 「분석본 근거 ∪ 묶음 허용 근거」로 판정한다(지시문 5 §3 · 문항 화면은 보내지 않는다).
 // 순서(fail-closed · judgment 라우트와 같은 뼈대):
 //   인증(401) → 형식(400) → 보류(423) → 문항(404 · 503) → 분석 판본 결속(409) → 채점 가능(409) → dx 는 본인 회차만(404)
 //   → 재확인은 예정 시각 뒤에만(409) → 이미 본 문항이면 저장하지 않음 → **시도 저장** → 노출 원장(answer_direct · reveal_api) 커밋
@@ -21,6 +22,7 @@ import { NextResponse } from 'next/server'
 import { existingAttempt, judgeFirstEligible, loadApplyCandidate, loadDxChoice, mainDistractorOf, priorExposure, saveItemAnswer } from '@/lib/csat/attempts/answer-server'
 import { loadItemAnswers, nextReviewAt, type ItemAnswerPhase, type ItemAnswerResponse } from '@/lib/csat/attempts/item-answer'
 import { learnerContext, readJson } from '@/lib/csat/diagnosis/route-helpers'
+import { BUNDLE_ID, bundleAcceptEvidence, bundleHasItem } from '@/lib/csat/bundles/load'
 import { canRevealItem, revealHeldResponse } from '@/lib/csat/embargo-gate'
 import { fromItemSlug } from '@/lib/csat/item-slug'
 import { loadTheaterAnswer } from '@/lib/csat/judgment-reveal'
@@ -56,6 +58,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ slug: s
   const mutationId = typeof o.clientMutationId === 'string' && UUID.test(o.clientMutationId) ? o.clientMutationId.toLowerCase() : null
   const sessionId = typeof o.sessionId === 'string' && o.sessionId.length >= 8 && o.sessionId.length <= 120 ? o.sessionId : null
   const analysisVersion = typeof o.analysisVersion === 'number' && Number.isInteger(o.analysisVersion) ? o.analysisVersion : o.analysisVersion === null ? null : undefined
+  const bundleId = o.bundle == null ? null : typeof o.bundle === 'string' && BUNDLE_ID.test(o.bundle) ? o.bundle : undefined
   const dx = o.dx == null ? null : typeof o.dx === 'string' && UUID.test(o.dx) ? o.dx.toLowerCase() : undefined
   const choiceIn = typeof o.choice === 'number' && Number.isInteger(o.choice) && o.choice >= 1 && o.choice <= 5 ? (o.choice as ItemAnswerResponse['choice']) : null
   const evidenceSentence = o.evidenceSentence == null ? null : typeof o.evidenceSentence === 'number' && Number.isInteger(o.evidenceSentence) && o.evidenceSentence >= 0 && o.evidenceSentence < 400 ? o.evidenceSentence : undefined
@@ -64,7 +67,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ slug: s
   const phase = o.phase == null ? 'practice' : typeof o.phase === 'string' && PHASES.has(o.phase as ItemAnswerPhase) ? (o.phase as ItemAnswerPhase) : undefined
   const srcSlug = o.src == null ? null : typeof o.src === 'string' && SLUG.test(o.src) ? o.src : undefined
   const confidence = o.confidence == null ? null : typeof o.confidence === 'string' && (CONFIDENCE as readonly string[]).includes(o.confidence) ? (o.confidence as Confidence) : undefined
-  if (!mutationId || !sessionId || analysisVersion === undefined || dx === undefined || evidenceSentence === undefined || sec === undefined || phase === undefined || srcSlug === undefined || confidence === undefined
+  if (!mutationId || !sessionId || analysisVersion === undefined || bundleId === undefined || dx === undefined || evidenceSentence === undefined || sec === undefined || phase === undefined || srcSlug === undefined || confidence === undefined
     || !Number.isFinite(at) || Math.abs(at - now) > SKEW_MS || (dx == null && choiceIn == null)) return fail(400, '요청 형식이 올바르지 않아요')
   const itemId = fromItemSlug(slug)
   const src = srcSlug ? fromItemSlug(srcSlug) : null
@@ -80,7 +83,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ slug: s
   if ((item.analysis_version ?? null) !== analysisVersion) return fail(409, '해설이 새 판본으로 바뀌었어요. 화면을 새로 열어 주세요', 'stale')
   // 정답이 확정되지 않은 문항 · 판단 도구(TypeJudgment)가 붙는 문항은 이 경로로 채점하지 않는다(도구가 자기 판단 경로를 가진다)
   // 학력평가는 기능 플래그가 켜졌을 때만(권리 결정 전 새 경로 공개 금지)
-  if (!judgeFirstEligible(item)) return fail(409, '이 문항은 여기서 판단을 받지 않아요', 'not_gradable')
+  if (!judgeFirstEligible(item, { bundle: bundleHasItem(bundleId, itemId) })) return fail(409, '이 문항은 여기서 판단을 받지 않아요', 'not_gradable')
 
   const prev = await existingAttempt(ctx.db, ctx.userId, mutationId)
   if (prev.status === 'error') return fail(503, UNAVAILABLE)
@@ -107,7 +110,10 @@ export async function POST(req: Request, { params }: { params: Promise<{ slug: s
   }
 
   const loaded = await loadTheaterAnswer(item)
-  const evidence = loaded.reveal.gate.evidence
+  const extra = bundleAcceptEvidence(bundleId, itemId).filter((s) => !loaded.reveal.gate.evidence.includes(s))
+  const evidence = [...loaded.reveal.gate.evidence, ...extra].sort((a, b) => a - b)
+  // 묶음 경로의 공개 자료도 같은 근거로 — 그림(실선 막대)과 「근거 같음」이 어긋나지 않게
+  const reveal = extra.length ? { ...loaded.reveal, gate: { ...loaded.reveal.gate, evidence } } : loaded.reveal
   const isCorrect = choice === item.answer
   const evidenceMatch = evidenceSentence == null || evidence.length === 0 ? null : evidence.includes(evidenceSentence)
   // 실제 시점 · 입력 시각 — 시험 기록 채움은 시험 시점(읽지 못하면 입력 시각으로 두지 않고 칸을 비운다)
@@ -157,5 +163,5 @@ export async function POST(req: Request, { params }: { params: Promise<{ slug: s
   const mainDistractor = await mainDistractorOf(ctx.db, itemId, item.answer)
   // 적용 문항은 처음 판단 뒤에만 권한다(적용 · 재확인 문항에서 다시 가지를 치지 않는다)
   const apply = phase === 'practice' ? await loadApplyCandidate(ctx.db, ctx.userId, item, loaded.reveal.v3Pairs ?? [], loaded.siblings ?? []) : null
-  return NextResponse.json({ ok: true, stored, isCorrect, choice, evidenceSentence, evidenceMatch, mainDistractor, apply, reveal: loaded.reveal }, { headers: NO_STORE })
+  return NextResponse.json({ ok: true, stored, isCorrect, choice, evidenceSentence, evidenceMatch, mainDistractor, apply, reveal }, { headers: NO_STORE })
 }
