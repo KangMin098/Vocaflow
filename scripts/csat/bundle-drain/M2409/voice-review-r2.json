@@ -1,0 +1,15 @@
+{
+  "reviewed_sha": "f115fbfdb274521c7e5a7b27e9c8f300e0dac5b1",
+  "sampled": ["M2409#18", "M2409#23", "M2409#29", "M2409#31", "M2409#38", "M2409#44"],
+  "scores": {"M2409#18": 17, "M2409#23": 16, "M2409#29": 17, "M2409#31": 16, "M2409#38": 16, "M2409#44": 16},
+  "mean": 16.33,
+  "min": 16,
+  "causes": {
+    "lure_trap_name_ending": "none found (whole-file scan of last sentence of every lure long/short)",
+    "dominant_yeoreobun_frame": "FAIL: 여러분 appears in open of 27/28 items; fixed slot+phrasing = sentence-final vocative tag '…요, 여러분.' in open.ability (19,22,25,30,35,40,42 = 7 items, plus head tail in 43,44), and a second template '여러분이 [X] 봐요/찾아가요' in open.ability (21,24,27,31,32)",
+    "open_leak": "none at ≤10 level; mild direction hints (#34 open '빈칸은 그 대비의 사진 이전 쪽', #19 '숨소리' cue) noted, not answer-spot",
+    "fact_check": "sampled transforms (#29 realizing→realize at s4, #38 slot after s6 example before s7 microlevel, #44 (e)=Toby via s15) match input.json"
+  },
+  "pass": false,
+  "problems": "② dominant 여러분 frame: trailing vocative ', 여러분.' tag in open.ability across 7 items and 여러분이~봐요 template across 5 more; nearly every item puts 여러분 in open. Also every open.head uses identical 「…」 …거든요. // 근데 …야. scaffold (not a gate). Fix: targeted 여러분 pass — drop to ≤4 items, vary slot."
+}
