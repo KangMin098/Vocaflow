@@ -15,7 +15,10 @@ export function GoalFormDialogV2({
   children,
   kind,
   afterUnwindRef,
+  quiet = false,
 }: {
+  /** 저장 장면이 서 있는 동안 — 창의 저장 단추 줄을 숨긴다(장면이 제 단추를 가진다) */
+  quiet?: boolean
   title: string
   onClose: () => void
   form: string
@@ -46,7 +49,7 @@ export function GoalFormDialogV2({
             </div>
           </div>
         }
-        foot={
+        foot={quiet ? null :
           <>
             <span className={s.muted}>저장 전까지 지도는 그대로예요</span>
             <button

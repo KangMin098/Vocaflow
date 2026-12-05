@@ -35,6 +35,7 @@ import { CheckInputError, loadShortChecksView, skipCheck, startCheck, submitChec
 import { isV5 } from '@/lib/csat/map/v5/engine'
 import { BankInputError, bankClient, lessonFinish, lessonGrade, lessonStart, loadBankViewSafe } from '@/lib/csat/map/v5/bank-server'
 import type { GoalReachView } from '@/lib/csat/map/v5/compose'
+import { evidenceSheetsOf } from '@/lib/csat/map/v5/goal-evidence'
 import type { Basis } from '@/lib/csat/map/v5/definition'
 import { basicsImpactOf, chooseAfterCheck, chooseBasis, keepAllCollecting, chooseCheckMethod, precheckSheet, saveBasisGoal, GoalReachClosedError, GoalReachInputError, goalNow, keepPlan, loadGoalReachView, markDone, placeCheck, savePlan, saveRecordMeta, saveScoreRecord } from '@/lib/csat/map/v5/server'
 
@@ -56,7 +57,10 @@ export async function GET() {
   try {
     const now = goalNow()
     const { view, data } = await loadGoalReachView(ctx.db, ctx.userId, now)
-    return NextResponse.json({ view, checks: await loadShortChecksView(ctx.db, ctx.userId, now, data.basis.current ?? 'kice3'), basicsImpact: basicsImpactOf(data, now), bank: await bankOf(view, data.basis.current ?? 'kice3') }, { headers: { 'cache-control': 'no-store' } })
+    // sheets = 화면(page)이 길을 그릴 때 쓰는 응답지 자리별 정오와 같은 값 — 저장 장면이 저장 뒤의 길을 다시 그린다(문항 글 · 고른 답은 없음)
+    let sheets: ReturnType<typeof evidenceSheetsOf> = []
+    try { sheets = evidenceSheetsOf(data.records ?? [], view) } catch { /* 없으면 장면은 채점까지만 그린다 */ }
+    return NextResponse.json({ view, sheets, checks: await loadShortChecksView(ctx.db, ctx.userId, now, data.basis.current ?? 'kice3'), basicsImpact: basicsImpactOf(data, now), bank: await bankOf(view, data.basis.current ?? 'kice3') }, { headers: { 'cache-control': 'no-store' } })
   } catch (e) {
     return failure(e)
   }
