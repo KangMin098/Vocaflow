@@ -77,6 +77,7 @@ for (const d of drafts) {
     title: d.title,
     rung: d.rung,
     measured_at_v: g,
+    review_applied: d.review_applied === true,
     body: d.body,
     word_count: words,
     coverage: cov,
