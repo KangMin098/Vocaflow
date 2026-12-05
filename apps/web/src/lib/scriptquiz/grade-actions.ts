@@ -97,10 +97,12 @@ export async function gradeScriptQuizAnswer(
         return { ok: false, error: '지금은 채점할 수 없는 계정이에요.' }
       }
       // client.rpc 를 변수로 떼어내면 this 바인딩이 풀려 호출 시 throw — bind 필수
-      const rpc = client.rpc.bind(client) as unknown as (
+      type LooseRpc = (
         fn: string,
         args?: Record<string, unknown>,
       ) => Promise<{ data: unknown; error: { message: string } | null }>
+      // 생성 타입 전체에서 rpc 제네릭을 풀면 TS2589(추론 과다) — 타입 없는 클라이언트에서 꺼낸다
+      const rpc = loose.rpc.bind(loose) as unknown as LooseRpc
       const { data, error } = await rpc('submit_book_chapter_quiz_answer', {
         p_book_id: submission.bookId,
         p_chapter_idx: submission.chapterIdx,
