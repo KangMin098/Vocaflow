@@ -1,0 +1,56 @@
+{
+  "2026#31": {
+    "fact_errors": [],
+    "leaks": [],
+    "missing_devices": ["⑦ 예를 들면 일상 장면 없음", "⑥ 「얘들아」 호칭 없음(반말 어미로만 오감)"],
+    "content": 68,
+    "delivery": 16,
+    "verdict": "PASS",
+    "notes": "근거(sentence 0 made it their business · 6 cover the risks) · 정답 · 오답 4개 함정 이름이 분석과 일치. 감점: transform 에 「첫 문장」「끝 문장」 서수 위치 표현(규격 ① 위반, 위치 자체는 맞음). 3번 「남이 만든 시장」은 지문(emerged)보다 약간 단정적. 여는 말 멈춤 선지는 방법 수준이라 누설 아님."
+  },
+  "2026#32": {
+    "fact_errors": [],
+    "leaks": [],
+    "missing_devices": ["⑦ 예를 들면 없음", "⑨ 「정확하게 얘기합시다」 없음", "⑧ 오답 3·4 긴 판에 「출제자」 없음"],
+    "content": 66,
+    "delivery": 15,
+    "verdict": "PASS",
+    "notes": "근거 sentence 5(immediate feedback) · 6(imagine both halves) 정확, may 한정어 살림. 경계: 여는 말 멈춤 오답 선지 「글과 대화가 공통으로 가진 약점」이 ①번 선지를 거의 그대로 옮긴 꼴이라 판단 전 오답 하나를 미리 지우는 효과가 있음 — 방법 질문 틀이라 누설로 세지 않았으나 고치기를 권함. 오답 4 「출제자」 누락은 §5-4 기계 검사에도 걸릴 수 있음."
+  },
+  "2026#33": {
+    "fact_errors": [],
+    "leaks": [],
+    "missing_devices": ["⑦ 예를 들면 없음", "⑨ 「정확하게 얘기합시다」 없음", "⑧ 오답 2 긴 판에 「출제자」 없음"],
+    "content": 67,
+    "delivery": 16,
+    "verdict": "PASS",
+    "notes": "sentence 1 · 5 · 6 인용 · are likely to 한정어 정확. 「언제? 설계가 진행되는 동안」은 sentence 0(while in progress)에서 온 말을 sentence 5 큐에서 말함 — 허용 범위. 여는 말 「설계자가 혼자 그리는지, 쓸 사람이 끼어드는지」는 두 갈래를 다 열어 둬 누설 아님(경계)."
+  },
+  "2026#36": {
+    "fact_errors": [],
+    "leaks": ["여는 말 멈춤(pick-option) 「주어진 글 바로 다음에 와야 할 말」의 정답을 (C)의 넓은 정의로 확정 — 판단 전에 단락 차례 결론을 흘림(SCENE_DATA_SPEC §4 ④)"],
+    "missing_devices": ["⑦ 예를 들면 없음", "⑨ 「정확하게 얘기합시다」 없음", "⑧ 오답 2 긴 판에 「출제자」 없음"],
+    "content": 66,
+    "delivery": 16,
+    "verdict": "FAIL",
+    "notes": "오답 1·2·3·5 순서 기술과 함정 이름은 모두 맞음. 누설 하나로 탈락. 여는 말 「강조하려면 강조할 말이 먼저」도 (A) 선두를 지우는 쪽으로 기움. 멈춤을 「앞을 가리키는 말이 무엇을 받는지 먼저 찾는다」 같은 방법 질문으로 바꾸면 통과권."
+  },
+  "2026#37": {
+    "fact_errors": [],
+    "leaks": ["여는 말 멈춤 「큰 그림을 본다는 철학의 장점을 이어 받는 말」의 정답을 (C)의 「여러 분야를 잇는 연구」로 확정 — 판단 전에 (C) 선두라는 차례 결론을 흘림"],
+    "missing_devices": ["⑦ 예를 들면 없음", "⑨ 「정확하게 얘기합시다」 없음"],
+    "content": 67,
+    "delivery": 16,
+    "verdict": "FAIL",
+    "notes": "오답 1~4 순서 기술 · 함정 이름(지시어 선행사 없음 · 첫 등장 역전 · 예고–응답 분리 · 끝맺음 위반) 정확, This means that ↔ close collaboration 연결도 정확. 누설 하나로 탈락."
+  },
+  "2026#39": {
+    "fact_errors": ["오답 5 긴 판 · 짧은 판: ⑤ 자리는 정리 문장(The entire perceptual system…) 앞인데 「정리 뒤에 새 차이를 꺼내면/붙이면」이라고 위치를 거꾸로 말함 — 분석(how_to_reject: 차이 풀이[6] 뒤로 밀려 새로 알릴 것이 없고 [7] 종합이 [6]에서 떨어짐)과도 다름"],
+    "leaks": [],
+    "missing_devices": ["⑦ 예를 들면 없음", "⑨ 「정확하게 얘기합시다」 없음"],
+    "content": 58,
+    "delivery": 15,
+    "verdict": "FAIL",
+    "notes": "정답 근거(As in the real world → The difference is that → extend their perceptual field) 정확, 오답 1·2 정확. 오답 4 설명은 분석의 근거(뒤 문장 [6]이 이미 차이를 풂 · 같음과 차이 사이에 [5]가 낌)와 다른 논리라 감점. 오답 5 위치 오류로 탈락."
+  }
+}
