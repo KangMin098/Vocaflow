@@ -12,6 +12,9 @@ import { parseCell, taskOf, type CellId } from '@/lib/csat/map/v5/definition'
 import type { LessonRow } from '@/lib/csat/map/v5/bank'
 import { plain, plainText } from '@/lib/csat/map/v5/plain-words'
 import { methodOf, type MethodId } from '@/lib/csat/map/v5/plan'
+import { lectureL6 } from '@/lib/csat/lecture/guide-scripts'
+import type { GuideLecture } from '@/lib/csat/lecture/types'
+import { GuideLecturePlayer } from '../../lecture/GuideLecturePlayer'
 
 export type CheckKind = 'filled' | 'other_method' | 'lower_level' | 'keep_basic' | 'more_items'
 type Card = GoalReachView['checkpoints'][number]
@@ -53,6 +56,19 @@ const ring = 'focus-visible:outline focus-visible:outline-2 focus-visible:outlin
 const btn = `min-h-[44px] rounded-md border border-[var(--bd)] px-4 text-[var(--t1)] ${ring} disabled:opacity-50`
 const btnMain = `min-h-[44px] rounded-md border border-[var(--t1)] bg-[var(--t1)] px-4 font-semibold text-[var(--bg)] ${ring} disabled:opacity-50`
 
+/**
+ * 길 강의 L6 — 「더 해야 해요」이고 새 시험 문항이 있으며 고를 방법이 있는 카드에서만(04: 「시험 결과가 더 필요해요」에는 내지 않는다).
+ * 「N주 연습했고」는 카드 첫 줄의 수 그대로.
+ */
+export function l6Of(c: Card): { lecture: GuideLecture; present: string[] } | null {
+  const [correct, n] = c.result.newItems ?? [0, 0]
+  if (c.result.outcome !== 'not_filled' || !n || c.result.proposals.length === 0 || c.execution.weeks <= 0) return null
+  return {
+    lecture: lectureL6({ cellId: c.cell, cellName: cellName(c.cell), weeksDone: c.execution.done, newN: n, newCorrect: correct }),
+    present: [`check:card:${c.cell}`, 'check:options'],
+  }
+}
+
 /** 카드 머리를 눌렀을 때 — 펼친 카드면 접고, 아니면 그 카드만 펼친다 */
 export const nextOpen = (open: string | null, key: string): string | null => (open === key ? null : key)
 
@@ -86,8 +102,9 @@ export function CheckpointsV2({ view, lessons, busy, onChoose, onKeepAll }: Chec
         const [main, ...rest] = c.result.outcome === 'filled' ? [] : c.result.proposals
         const line = view.lines.find((l) => l.cell === c.cell && l.product)
         const rows = line?.product ? lessons[line.product.id] ?? [] : []
+        const l6 = shown ? l6Of(c) : null
         return (
-          <li key={key} className="rounded-md border border-[var(--bd)]" style={{ borderLeft: `4px solid ${t.color}` }} data-testid="checkpoint-v2" data-cell={c.cell} data-outcome={c.result.outcome} data-open={shown}>
+          <li key={key} className="rounded-md border border-[var(--bd)]" data-lecture-target={l6 ? `check:card:${c.cell}` : undefined} style={{ borderLeft: `4px solid ${t.color}` }} data-testid="checkpoint-v2" data-cell={c.cell} data-outcome={c.result.outcome} data-open={shown}>
             <button type="button" className={`flex w-full min-h-[44px] items-center gap-2 px-3 py-2 text-left ${ring}`} aria-expanded={shown} onClick={() => setOpen((o) => nextOpen(o, key))} data-testid={`checkpoint-v2-toggle-${c.cell}`}>
               <span aria-hidden="true" style={{ color: t.color }}>{t.mark}</span>
               <span className="font-semibold text-[var(--t1)]">{cellName(c.cell)}</span>
@@ -98,7 +115,8 @@ export function CheckpointsV2({ view, lessons, busy, onChoose, onKeepAll }: Chec
                 <p className="text-[var(--t1)]" data-testid="checkpoint-v2-line" data-weeks={c.execution.weeks} data-done={c.execution.done}>{cardLines(c)[0]}</p>
                 <p className="mt-1 text-[var(--t1)]" data-testid="checkpoint-v2-seen">{cardLines(c)[1]}</p>
                 <p className="mt-1 text-[var(--t2)]">{plainText(methodOf(c.method).label)} · 점검일 {monthDay(c.dueOn)}{rows.length > 0 ? ` · 교재 ${rows.length}꼭지 중 ${rows.filter((r) => r.done).length}꼭지 마침` : ''}</p>
-                <div className="mt-2">
+                {l6 && <div className="mt-1"><GuideLecturePlayer lecture={l6.lecture} present={l6.present} testid={`lecture-l6-${c.cell}`} /></div>}
+                <div className="mt-2" data-lecture-target={l6 ? 'check:options' : undefined}>
                   {c.result.outcome === 'filled'
                     ? <button type="button" className={btnMain} disabled={busy} onClick={() => onChoose(c.cell, c.dueOn, 'filled')} data-testid={`ack-${c.cell}`}>확인했어요</button>
                     : main && <button type="button" className={btnMain} disabled={busy} onClick={() => onChoose(c.cell, c.dueOn, main.kind, main.method)} data-testid={`propose-${c.cell}-${main.kind}-${main.method ?? 'none'}`}>{plainText(main.label)}</button>}

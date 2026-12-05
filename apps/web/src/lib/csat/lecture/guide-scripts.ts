@@ -118,6 +118,29 @@ export function lectureL2(pathVisible = false): GuideLecture {
   ])
 }
 
+// ── L6. 2주 점검 — 왜 방법을 바꾸나 ────────────────────────────────────────────────────
+
+export interface L6Values {
+  cellId: string
+  cellName: string
+  /** 카드의 「지난 2주: N주 연습했어요」의 N */
+  weeksDone: number
+  /** 새 시험에서 이 자리 문항 수 · 맞힌 수 */
+  newN: number
+  newCorrect: number
+}
+
+export function lectureL6(v: L6Values): GuideLecture {
+  const card = T.check(`card:${v.cellId}`)
+  return buildGuide('L6', '왜 방법을 바꿔요?', '같은 방법 한 번 더는 선택이지 기본이 아니야.', '방법 하나 고르기', [
+    [card, 'intro', `${v.cellName}. 2주 걸었어요. ${v.weeksDone}주 연습했고, 새 시험에서 ${v.newN}문제 중에 ${v.newCorrect}개. 아직 안 채워졌어요.`],
+    [card, 'intro', '이럴 때 제일 먼저 드는 생각이 뭐예요? 「내가 덜 했나 보다. 더 하자.」'],
+    [card, 'strategy', '더 하는 게 맞을 수도 있어요. 근데 정확히 말할게요. 2주 걸었는데 확인이 안 찍혔으면, 양이 문제인지 방법이 문제인지 지금은 몰라. 나도 몰라요.'],
+    [T.check('options'), 'evidence', '모를 때 뭘 한다? 하나만 바꿔 봐요. 방법을 바꾸거나, 난도를 낮추거나, 그대로 한 번 더 가거나. 두 개 바꾸면 뭐가 먹혔는지 또 모르잖아.'],
+    [T.check('options'), 'wrapup', '뭐가 더 좋다고 내가 정해 줄 수 없어요. 그건 다음 시험이 말해 줘. 대신 고르는 건 지금 해야 돼. 같은 방법 한 번 더는 선택이지 기본이 아니야. 하나 골라요.'],
+  ])
+}
+
 // ── L4. 풀었는데 왜 그대로인가 ────────────────────────────────────────────────────────────
 
 /** 방금 마친 꼭지의 문항 수 · 맞힌 수 — 모르면 null(04 의 대체 문장) */
