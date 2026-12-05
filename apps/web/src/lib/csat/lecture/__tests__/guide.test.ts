@@ -4,7 +4,7 @@
 import { describe, expect, it } from 'vitest'
 
 import { koSentences } from '../speakable'
-import { guideTargetKeys, lectureL1, lectureL3, lectureL4, type L3Values } from '../guide-scripts'
+import { guideTargetKeys, lectureL1, lectureL2, lectureL3, lectureL4, type L3Values } from '../guide-scripts'
 import { isValidTarget } from '../targets'
 import { GUIDE_BOUNDARY, GUIDE_WORDS, validateGuideLecture } from '../validate'
 import type { GuideLecture } from '../types'
@@ -84,6 +84,14 @@ describe('L1 — 왜 응답지인가', () => {
   })
   it('끝 큐는 「응답지 넣기」 줄(goal:next)', () => {
     expect(lectureL1(2, 19).cues.at(-1)!.target).toEqual({ kind: 'goal', id: 'next' })
+  })
+})
+
+describe('L2 — 찍은 건 왜 안 세나', () => {
+  it('입력 창(길이 가려짐): 모든 큐가 「찍음」 줄 · 통과 / 길이 보이면 4번 큐는 길', () => {
+    expect(validateGuideLecture(lectureL2(), ['sheet:guess']).issues).toEqual([])
+    expect(lectureL2(true).cues[3].target).toEqual({ kind: 'goal', id: 'path' })
+    expect(validateGuideLecture(lectureL2(true), ['sheet:guess']).ok).toBe(false)
   })
 })
 

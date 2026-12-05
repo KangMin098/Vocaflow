@@ -45,6 +45,8 @@ import { GoalAreaV2, GoalInputPartV2, GoalRecordScrollV2, GoalWorkspaceBodyV2, G
 import { GoalFormDialogV2 } from './v2/GoalFormDialogV2'
 import { OPEN_SHEET_EVENT, openSheetInput } from './v2/sheetEntry'
 import { FirstEntryV2, recallFirstGrade } from './v2/FirstEntryV2'
+import { GuideLecturePlayer } from '../lecture/GuideLecturePlayer'
+import { lectureL2 } from '@/lib/csat/lecture/guide-scripts'
 import journey from './v2/goal-journey.module.css'
 import { noBookNext, noExactBook } from './v2/noBook'
 import { InsertTrainingV2 } from './v2/InsertTrainingV2'
@@ -901,7 +903,11 @@ export function SheetForm({ basis, exams, busy, run, reload, error = null, inDia
           {finished === 'no' && <label className="flex items-center gap-2">몇 번까지 풀었나요 <input className={`${field} w-20`} type="number" min="0" max="45" value={through} onChange={(e) => setThrough(e.target.value)} data-testid="sheet-through" /></label>}
         </div>
       </fieldset>
-      <label className="mt-3 flex min-h-[44px] items-center gap-2"><input type="checkbox" checked={marksAsked} onChange={(e) => setMarksAsked(e.target.checked)} data-testid="sheet-marks" /> 찍은 문항 · 시간이 없어 못 푼 문항을 표시할게요(선택)</label>
+      <div className="mt-3 flex flex-wrap items-center gap-x-4" data-lecture-target="sheet:guess">
+        <label className="flex min-h-[44px] items-center gap-2"><input type="checkbox" checked={marksAsked} onChange={(e) => setMarksAsked(e.target.checked)} data-testid="sheet-marks" /> 찍은 문항 · 시간이 없어 못 푼 문항을 표시할게요(선택)</label>
+        {/* 길 강의 L2(새 화면) — 「찍음」 표시 옆 글자 단추 */}
+        {scene && <GuideLecturePlayer lecture={lectureL2()} present={['sheet:guess']} testid="lecture-l2" />}
+      </div>
       <p className="text-[var(--t2)]">찍어서 맞힌 문항은 맞힌 것으로 세지 않아요. 표시하지 않으면 「찍음 여부 모름」 으로 남아요. 문항별 풀이 시간은 묻지 않아요.</p>
       {inDialog && <button type="button" className={`${btnMain} mt-3`} onClick={() => setPart('answers')}>고른 답 넣기 →</button>}
       </GoalInputPartV2><GoalInputPartV2 enabled={inDialog} shown={part === 'answers'}>
