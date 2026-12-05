@@ -259,9 +259,9 @@ export const ADMIN_SECTIONS: readonly AdminSection[] = [
   },
   {
     "id": "learners",
-    "label": "학습자·진단",
-    "href": "/admin/csat/diagnosis/learners",
-    "description": "원천별 학습자 기록과 진단·저장 계획을 확인합니다.",
+    "label": "학습자·보호자",
+    "href": "/admin/users",
+    "description": "계정·구간·보호자 연결과 원천별 학습자 기록, 진단·저장 계획을 확인합니다.",
     "workspaces": [
       {
         "id": "learners.records",
@@ -274,6 +274,26 @@ export const ADMIN_SECTIONS: readonly AdminSection[] = [
           "/admin/vrl/users"
         ],
         "tools": [
+          {
+            "id": "accounts",
+            "label": "계정 목록",
+            "href": "/admin/users"
+          },
+          {
+            "id": "guardians",
+            "label": "보호자 연결",
+            "href": "/admin/users/guardians"
+          },
+          {
+            "id": "consents",
+            "label": "동의 기록",
+            "href": "/admin/users/consents"
+          },
+          {
+            "id": "classes",
+            "label": "학급",
+            "href": "/admin/users/classes"
+          },
           {
             "id": "english-records",
             "label": "영어 진단 참여자",
@@ -288,11 +308,6 @@ export const ADMIN_SECTIONS: readonly AdminSection[] = [
             "id": "history",
             "label": "수준 이력",
             "href": "/admin/vrl/snapshots"
-          },
-          {
-            "id": "accounts",
-            "label": "사용자 집계",
-            "href": "/admin/users"
           }
         ]
       },

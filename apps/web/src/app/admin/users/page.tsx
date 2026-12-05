@@ -1,15 +1,11 @@
 // apps/web/src/app/admin/users/page.tsx
-// 사용자 관리 — 가입자 실측 KPI + 미구현 영역 고지
+// 학습자·보호자 — 계정 목록(검색 · 구간 필터 · 구간/학년/칸/목적/진단 · 내부·합성 표시). 조회 전용.
 //
-// v06.35 이전 이 화면은 DB 를 한 번도 읽지 않고 "총 사용자 1,247" 을 그렸다.
-// 실제 user_profiles 는 3 행이다(2026-09-05 실측) — 415 배. 운영 화면 첫 장의 숫자는
-// 그대로 판단 근거가 되므로, 이 화면은 이제 상수를 두지 않는다:
-//   · 셀 수 있는 것(가입자 · 오늘 활성)은 lib/admin/dashboard-stats.ts 가 센 값만 쓴다.
-//   · 셀 곳이 없는 것(구독 · 제재)은 0 이 아니라 — 로 두고 "집계할 곳이 없음" 을 적는다.
-//     0 으로 뭉개면 "제재 0건" 이라는 거짓 안심이 남는다.
-// 목록(7명)·검색·필터·초대·⋯ 는 전부 가짜 행 위에서만 동작하던 장치라 함께 걷어냈다.
+// 수치는 DB 실측만 쓴다(KPI 는 dashboard-stats, 목록은 user_profiles + auth 이메일).
+// 내부/합성 판정은 lib/admin/account-classification.ts 하나를 쓴다 — 이메일 도메인은 힌트일 뿐이다.
+// 구독·제재는 셀 곳이 없어 0 이 아니라 — 로 둔다. 열람 기록(audit_logs)은 아직 적용 전이라 남기지 않는다.
 
-import { Crown, TrendingUp, UserX, Users } from 'lucide-react'
+import { Crown, Search, TrendingUp, UserX, Users } from 'lucide-react'
 import Link from 'next/link'
 
 import { AdminKpiGrid, type AdminKpi } from '@/components/admin/AdminKpiGrid'
@@ -17,19 +13,60 @@ import { AdminPageHeader } from '@/components/admin/AdminPageHeader'
 import { AdminScreenHelp } from '@/components/admin/AdminScreenHelp'
 import { MockDataBanner } from '@/components/admin/MockDataBanner'
 import { fmt, getAdminDashboardStats } from '@/lib/admin/dashboard-stats'
+import { fetchUsersPage, type UserRow } from '@/lib/admin/users-list'
+import {
+  BAND_LABEL,
+  cleanSearch,
+  GRADE_LABEL,
+  parseBand,
+  parsePage,
+  USERS_PAGE_SIZE,
+  usersHref,
+} from '@/lib/admin/users-list-math'
 import { requireAdmin } from '@/lib/auth/require-admin'
 import { createAdminClient } from '@/lib/supabase/admin'
+import { AUDIENCE_BANDS } from '@/lib/learner/audience'
 
 export const metadata = {
-  title: '사용자 관리 — Vocaflow Admin',
-  description: '가입자 실측 · 미구현 영역 고지',
+  title: '학습자·보호자 — Vocaflow Admin',
+  description: '계정 목록 · 구간 · 학년 · 칸 · 목적 · 진단 여부',
 }
 
 export const dynamic = 'force-dynamic'
 
-export default async function AdminUsersPage() {
+const CHIP =
+  'inline-flex min-h-[44px] items-center rounded-[var(--r-md)] border px-4 font-display text-[12px] font-[600] transition-colors duration-[var(--dur-normal)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)]'
+const TH = 'px-3 py-2 text-left font-display text-[11px] font-[600] text-[var(--t2)]'
+const TD = 'px-3 py-2 align-top font-body text-[13px] text-[var(--t1)]'
+
+function Badge({ children, tone }: { children: React.ReactNode; tone: 'internal' | 'synthetic' | 'ok' }) {
+  const color =
+    tone === 'internal' ? 'bg-[var(--bg3)] text-[var(--t1)]' : tone === 'synthetic' ? 'bg-[var(--warn-light,var(--bg3))] text-[var(--t1)]' : 'bg-[var(--p-light)] text-[var(--t1)]'
+  return <span className={`inline-flex rounded-full px-2 py-0.5 font-display text-[11px] font-[600] ${color}`}>{children}</span>
+}
+
+function Marks({ r }: { r: UserRow }) {
+  if (r.cls === 'internal') return <Badge tone="internal">내부</Badge>
+  if (r.syntheticHint) return <Badge tone="synthetic">합성 추정</Badge>
+  if (r.cls === 'external_verified') return <Badge tone="ok">검증 외부</Badge>
+  return <span className="text-[var(--t3)]">미분류</span>
+}
+
+export default async function AdminUsersPage({
+  searchParams,
+}: {
+  searchParams?: Record<string, string | string[] | undefined>
+} = {}) {
   await requireAdmin('/admin/users')
-  const stats = await getAdminDashboardStats(createAdminClient())
+  const band = parseBand(searchParams?.band)
+  const q = cleanSearch(searchParams?.q)
+  const page = parsePage(searchParams?.page)
+
+  const admin = createAdminClient()
+  const [stats, list] = await Promise.all([
+    getAdminDashboardStats(admin),
+    fetchUsersPage(admin, { band, q, page }),
+  ])
 
   const kpis: AdminKpi[] = [
     {
@@ -66,18 +103,16 @@ export default async function AdminUsersPage() {
     },
   ]
 
+  const totalPages = list.status === 'ok' ? Math.max(1, Math.ceil(list.total / USERS_PAGE_SIZE)) : 1
+
   return (
-    <div className="mx-auto max-w-6xl px-6 py-10 md:px-8">
-      <AdminPageHeader
-        icon={Users}
-        title="사용자 관리"
-        description="가입자 실측 · 계정별 조치는 아직 없음"
-      />
+    <div className="pb-10">
+      <AdminPageHeader icon={Users} title="학습자·보호자" description="계정 목록 · 구간 · 학년 · 칸 · 목적 · 진단 여부 (조회 전용)" />
 
       <MockDataBanner
         className="mb-6"
-        what="실사용 학습자·오늘 활성 두 칸만 DB 실측(검증된 외부 계정만)이고, 구독·제재는 값이 아니라 — 입니다."
-        why="구독(subscriptions)·결제·제재 이력 테이블이 존재하지 않아 셀 대상이 없습니다. 계정별 조치(제재·플랜 변경·초대)도 아직 구현돼 있지 않습니다."
+        what="구독·제재 두 칸은 값이 아니라 — 입니다. 목록과 나머지 수치는 DB 실측입니다."
+        why="구독·결제·제재 이력 테이블이 존재하지 않아 셀 대상이 없습니다. 계정별 조치(제재·플랜 변경·초대)도 구현돼 있지 않습니다."
         instead={[
           { label: '파이프라인 실측 대시보드', href: '/admin' },
           { label: '품질 지표', href: '/admin/quality' },
@@ -89,38 +124,123 @@ export default async function AdminUsersPage() {
 
       <AdminKpiGrid kpis={kpis} />
 
-      <section
-        aria-label="계정별 관리"
-        className="rounded-[var(--r-lg)] border border-dashed border-[var(--bd)] bg-[var(--bg)] px-6 py-10 text-center"
-      >
-        <span
-          className="mx-auto inline-flex h-10 w-10 items-center justify-center rounded-full bg-[var(--bg3)] text-[var(--t2)]"
-          aria-hidden
+      <nav aria-label="구간 필터" className="mb-4 flex flex-wrap gap-2">
+        {[null, ...AUDIENCE_BANDS].map((b) => {
+          const active = b === band
+          return (
+            <Link
+              key={b ?? 'all'}
+              href={usersHref({ band: b, q })}
+              aria-current={active ? 'true' : undefined}
+              className={`${CHIP} ${active ? 'border-[var(--p)] bg-[var(--p-light)] text-[var(--t1)]' : 'border-[var(--bd)] bg-[var(--bg)] text-[var(--t2)] hover:bg-[var(--bg2)] hover:text-[var(--t1)]'}`}
+            >
+              {b ? BAND_LABEL[b] : '전체'}
+            </Link>
+          )
+        })}
+      </nav>
+
+      <form method="get" action="/admin/users" role="search" className="mb-6 flex flex-wrap items-center gap-2">
+        {band && <input type="hidden" name="band" value={band} />}
+        <label htmlFor="users-q" className="font-display text-[12px] font-[600] text-[var(--t2)]">
+          이메일·닉네임 검색
+        </label>
+        <input
+          id="users-q"
+          name="q"
+          type="search"
+          defaultValue={q ?? ''}
+          minLength={2}
+          maxLength={60}
+          placeholder="2자 이상"
+          className="min-h-[44px] w-64 rounded-[var(--r-md)] border border-[var(--bd)] bg-[var(--bg)] px-3 font-body text-[13px] text-[var(--t1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)]"
+        />
+        <button
+          type="submit"
+          className="inline-flex min-h-[44px] items-center gap-1 rounded-[var(--r-md)] bg-[var(--p)] px-4 font-display text-[12px] font-[600] text-[var(--on-p)] hover:bg-[var(--p-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)]"
         >
-          <Users size={18} />
-        </span>
-        <h2 className="mt-3 font-display text-[14px] font-[700] text-[var(--t1)]">
-          계정별 목록·조치는 아직 없습니다
-        </h2>
-        <p className="mx-auto mt-1 max-w-[52ch] break-keep font-body text-[13px] leading-[1.7] text-[var(--t2)]">
-          이 자리에 있던 7명은 코드에 박힌 예시였습니다. 실제 가입자는 위 KPI 의 수가 전부이고,
-          계정을 열어 보거나 제재하는 경로는 만들지 않았습니다.
+          <Search size={14} aria-hidden /> 검색
+        </button>
+        {(q || band) && (
+          <Link href="/admin/users" className={`${CHIP} border-[var(--bd)] bg-[var(--bg)] text-[var(--t2)] hover:bg-[var(--bg2)]`}>
+            초기화
+          </Link>
+        )}
+      </form>
+
+      {list.status === 'error' ? (
+        <p role="alert" className="rounded-[var(--r-lg)] border border-[var(--bd)] bg-[var(--bg2)] px-4 py-6 font-body text-[13px] text-[var(--t1)]">
+          계정 목록을 읽지 못했습니다. 0명이 아니라 조회 실패입니다 — 잠시 뒤 다시 열어 주세요.
         </p>
-        <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
-          <Link
-            href="/admin"
-            className="inline-flex min-h-[44px] items-center rounded-[var(--r-md)] bg-[var(--p)] px-4 font-display text-[12px] font-[600] text-[var(--on-p)] transition-colors duration-[var(--dur-normal)] hover:bg-[var(--p-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)]"
-          >
-            대시보드에서 실측 보기
-          </Link>
-          <Link
-            href="/admin/quality"
-            className="inline-flex min-h-[44px] items-center rounded-[var(--r-md)] border border-[var(--bd)] bg-[var(--bg)] px-4 font-display text-[12px] font-[600] text-[var(--t2)] transition-colors duration-[var(--dur-normal)] hover:bg-[var(--bg2)] hover:text-[var(--t1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)]"
-          >
-            품질 지표
-          </Link>
-        </div>
-      </section>
+      ) : (
+        <section aria-label="계정 목록">
+          {list.registryInvalid && (
+            <p role="status" className="mb-3 font-body text-[12px] text-[var(--t2)]">
+              계정 분류 목록 설정이 올바르지 않아 내부·검증 외부 표시는 역할·도메인 힌트만 반영됩니다.
+            </p>
+          )}
+          <p className="mb-2 font-body text-[12px] text-[var(--t2)]">
+            {band ? `${BAND_LABEL[band]} 구간 ` : '전체 '}
+            {fmt(list.total)}명 · {page}/{totalPages}쪽
+          </p>
+          <div className="overflow-x-auto rounded-[var(--r-lg)] border border-[var(--bd)]">
+            <table className="min-w-full divide-y divide-[var(--bd)]">
+              <caption className="sr-only">가입 계정 목록</caption>
+              <thead className="bg-[var(--bg2)]">
+                <tr>
+                  <th scope="col" className={TH}>계정</th>
+                  <th scope="col" className={TH}>구간</th>
+                  <th scope="col" className={TH}>학년</th>
+                  <th scope="col" className={TH}>칸</th>
+                  <th scope="col" className={TH}>목적</th>
+                  <th scope="col" className={TH}>진단</th>
+                  <th scope="col" className={TH}>구분</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[var(--bd)]">
+                {list.rows.length === 0 ? (
+                  <tr>
+                    <td colSpan={7} className="px-4 py-8 text-center font-body text-[13px] text-[var(--t2)]">
+                      조건에 맞는 계정이 없습니다.
+                    </td>
+                  </tr>
+                ) : (
+                  list.rows.map((r) => (
+                    <tr key={r.id}>
+                      <td className={TD}>
+                        <div className="break-all">{r.email ?? '—'}</div>
+                        <div className="text-[12px] text-[var(--t2)]">{r.nickname ?? '닉네임 없음'}</div>
+                      </td>
+                      <td className={TD}>{r.band ? (BAND_LABEL[r.band as keyof typeof BAND_LABEL] ?? r.band) : '미입장'}</td>
+                      <td className={TD}>{r.grade ? (GRADE_LABEL[r.grade] ?? r.grade) : '—'}</td>
+                      <td className={TD}>{r.vLevel != null ? `V${r.vLevel}` : '—'}</td>
+                      <td className={`${TD} break-keep`}>{r.purposes.length ? r.purposes.join(' · ') : '—'}</td>
+                      <td className={TD}>{r.diagnosed ? '진단함' : '미진단'}</td>
+                      <td className={TD}>
+                        <Marks r={r} />
+                      </td>
+                    </tr>
+                  ))
+                )}
+              </tbody>
+            </table>
+          </div>
+          {totalPages > 1 && (
+            <nav aria-label="쪽 이동" className="mt-4 flex items-center gap-2">
+              {page > 1 && (
+                <Link href={usersHref({ band, q, page: page - 1 })} className={`${CHIP} border-[var(--bd)] bg-[var(--bg)] text-[var(--t2)] hover:bg-[var(--bg2)]`}>
+                  이전
+                </Link>
+              )}
+              {page < totalPages && (
+                <Link href={usersHref({ band, q, page: page + 1 })} className={`${CHIP} border-[var(--bd)] bg-[var(--bg)] text-[var(--t2)] hover:bg-[var(--bg2)]`}>
+                  다음
+                </Link>
+              )}
+            </nav>
+          )}
+        </section>
+      )}
     </div>
   )
 }

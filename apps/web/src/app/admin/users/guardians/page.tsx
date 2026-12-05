@@ -1,0 +1,44 @@
+// apps/web/src/app/admin/users/guardians/page.tsx
+// 보호자 연결(guardian_links) — 조회 전용. 열람 기록은 audit_logs 적용 뒤에 붙인다.
+
+import { ShieldCheck } from 'lucide-react'
+
+import { AdminPageHeader } from '@/components/admin/AdminPageHeader'
+import { AdminScreenHelp } from '@/components/admin/AdminScreenHelp'
+import { ReadOnlyTable } from '@/components/admin/ReadOnlyTable'
+import { fetchGuardianLinks } from '@/lib/admin/users-relations'
+import { parsePage } from '@/lib/admin/users-list-math'
+import { requireAdmin } from '@/lib/auth/require-admin'
+import { createAdminClient } from '@/lib/supabase/admin'
+
+export const metadata = { title: '보호자 연결 — Vocaflow Admin', description: '보호자와 자녀 계정 연결 (조회 전용)' }
+export const dynamic = 'force-dynamic'
+
+const STATUS: Record<string, string> = { pending: '확인 대기', active: '확인됨', revoked: '해제됨' }
+const RELATION: Record<string, string> = { parent: '부모', legal_guardian: '법정대리인' }
+
+export default async function AdminGuardiansPage({
+  searchParams,
+}: {
+  searchParams?: Record<string, string | string[] | undefined>
+}) {
+  await requireAdmin('/admin/users/guardians')
+  const page = parsePage(searchParams?.page)
+  const res = await fetchGuardianLinks(createAdminClient(), page)
+  return (
+    <div className="pb-10">
+      <AdminPageHeader icon={ShieldCheck} title="보호자 연결" description="보호자 계정과 자녀 계정의 연결 상태 (조회 전용)" />
+      <AdminScreenHelp screen="users-guardians" className="-mt-3 mb-6" />
+      <ReadOnlyTable
+        caption="보호자 연결 목록"
+        columns={['보호자', '자녀', '관계', '상태', '확인 시각', '만든 시각']}
+        rows={res.status === 'ok' ? res.rows.map((r) => [r.guardian, r.child, RELATION[r.relation] ?? r.relation, STATUS[r.status] ?? r.status, r.confirmedAt ? r.confirmedAt.slice(0, 16).replace('T', ' ') : '—', r.createdAt.slice(0, 16).replace('T', ' ')]) : []}
+        total={res.status === 'ok' ? res.total : 0}
+        page={page}
+        basePath="/admin/users/guardians"
+        empty="아직 보호자 연결이 없습니다. 보호자 가입 흐름은 아직 열리지 않았습니다."
+        failed={res.status === 'error'}
+      />
+    </div>
+  )
+}
