@@ -1,7 +1,6 @@
 working_seq: 11
 done_seq: 10
-updated: 2026-12-06 22:30 KST
-now: 22:22 ⓑ 마감 다섯 줄 — #14·15 맺음 일괄 · 전 회차 item-check 0 · #16 새 과정 길(item · 묶음 · 레일)만, 옛 극장은 KNOWN_GAPS · #10 실서버 완주(20분 절반 미달 → 회차당 2문항) · #2d 잠정 16 재심 + M2506#42 · M2706#38(통합과 병행).
-done: 강의 29회차(a26aca0c2: 통과 13 · 잠정 16) · 일치 26/26 · 원장 차례 4/4(dacc3fec3) · 결정 ①②③(697f65268) · 손글 0.
-next: #18 COMPLETION_REPORT 최종(「심사 통과 13 · 잠정 16(검사기 0건 · 사람 눈 심사 대기)」 + 사용자가 할 일 5) → #19 main 통합 → done_seq 11. 작업자 조는 파일만 · 커밋은 리드.
-blocked: no-stamp.test 1건 실패(「반대 진술」 vs 「방향·극성 뒤집기」 — #16 미커밋 lib 진행 중, 통합 전 대조). 서버·폴더 그대로 · overlay DB 는 사용자 결정.
+updated: 2026-12-07 KST (디스크 확보 뒤 재개)
+now: 22:45 ⓑ — 심사 29/29 통과 · 조건 맺음 검사 보강 커밋(a961be084) · #16 검증(tsc · vitest · 옛 이름 기대 테스트 새 이름으로 · 래칫 · KNOWN_GAPS) · #10 완주 재개(회차당 2문항 · 2014A/B 끝) · #18 COMPLETION_REPORT 최종(완주 칸 비움).
+next: #16 커밋 → #19 최신 main 합치기 · 전체 테스트(KNOWN_FAILS) · tsc · 빌드 → 로컬 main 병합(원격 push/PR 안 함) → done_seq 11.
+blocked: 없음 — D: 디스크 가득 참(22:35~) 은 사용자가 확보. 서버·폴더 그대로 · overlay DB · 원격은 사용자 결정.
