@@ -1,0 +1,892 @@
+{
+ "exam": "chart-18",
+ "crew": "A",
+ "labeler": "claude-opus-5-5",
+ "vocab_version": 3,
+ "items": {
+  "2014A#32": {
+   "entry": {
+    "main": {
+     "where": "선지 항목",
+     "settle": "확인할 항목·값"
+    },
+    "sub": null
+   },
+   "must_do": {
+    "main": [
+     "묶음 진술 대상별 쪼개 확인",
+     "도표 값 대소 비교"
+    ],
+    "sub": [],
+    "trace": {
+     "묶음 진술 대상별 쪼개 확인": [
+      1
+     ],
+     "도표 값 대소 비교": [
+      2
+     ]
+    }
+   },
+   "how": {
+    "main": "대소·증감 방향 뒤집음",
+    "sub": null
+   },
+   "lures": {
+    "1": {
+     "main": "참 진술",
+     "sub": null
+    },
+    "2": {
+     "main": "참 진술",
+     "sub": null
+    },
+    "3": {
+     "main": "참 진술",
+     "sub": null
+    },
+    "5": {
+     "main": "참 진술",
+     "sub": null
+    }
+   },
+   "signal": {
+    "main": "수치·비교 표현",
+    "sub": null
+   },
+   "chart_unverified": false,
+   "notes": "④ 앞 절(158<170)은 맞고 뒷 절 55-64(205)·65-74(216)를 the same 으로 적음. 겹침: 대소·증감 방향 뒤집음↔수량·횟수·기간 값 바꿈"
+  },
+  "2014B#29": {
+   "entry": {
+    "main": {
+     "where": "선지 항목",
+     "settle": "확인할 항목·값"
+    },
+    "sub": null
+   },
+   "must_do": {
+    "main": [
+     "묶음 진술 대상별 쪼개 확인",
+     "도표 값 대소 비교"
+    ],
+    "sub": [],
+    "trace": {
+     "묶음 진술 대상별 쪼개 확인": [
+      1
+     ],
+     "도표 값 대소 비교": [
+      2
+     ]
+    }
+   },
+   "how": {
+    "main": "대소·증감 방향 뒤집음",
+    "sub": null
+   },
+   "lures": {
+    "1": {
+     "main": "참 진술",
+     "sub": null
+    },
+    "2": {
+     "main": "참 진술",
+     "sub": null
+    },
+    "3": {
+     "main": "참 진술",
+     "sub": null
+    },
+    "5": {
+     "main": "참 진술",
+     "sub": null
+    }
+   },
+   "signal": {
+    "main": "수치·비교 표현",
+    "sub": null
+   },
+   "chart_unverified": false,
+   "notes": "④ 앞 절(158<170)은 맞고 뒷 절 55-64(205)·65-74(216)를 the same 으로 적음. 겹침: 대소·증감 방향 뒤집음↔수량·횟수·기간 값 바꿈"
+  },
+  "2015#25": {
+   "entry": {
+    "main": {
+     "where": "선지 항목",
+     "settle": "확인할 항목·값"
+    },
+    "sub": null
+   },
+   "must_do": {
+    "main": [
+     "도표 값 대소 비교"
+    ],
+    "sub": [],
+    "trace": {
+     "도표 값 대소 비교": [
+      1
+     ]
+    }
+   },
+   "how": {
+    "main": "수량·횟수·기간 값 바꿈",
+    "sub": null
+   },
+   "lures": {
+    "1": {
+     "main": "참 진술",
+     "sub": null
+    },
+    "2": {
+     "main": "참 진술",
+     "sub": null
+    },
+    "3": {
+     "main": "참 진술",
+     "sub": null
+    },
+    "5": {
+     "main": "참 진술",
+     "sub": null
+    }
+   },
+   "signal": {
+    "main": "수치·비교 표현",
+    "sub": null
+   },
+   "chart_unverified": false,
+   "notes": "④ 이메일 29→53 은 세 배가 아님(약 1.8배)"
+  },
+  "2016#24": {
+   "entry": {
+    "main": {
+     "where": "선지 항목",
+     "settle": "확인할 항목·값"
+    },
+    "sub": null
+   },
+   "must_do": {
+    "main": [
+     "도표 값 대소 비교"
+    ],
+    "sub": [],
+    "trace": {
+     "도표 값 대소 비교": [
+      1
+     ]
+    }
+   },
+   "how": {
+    "main": "옆 문장·항목 성분 옮겨 붙임",
+    "sub": null
+   },
+   "lures": {
+    "1": {
+     "main": "참 진술",
+     "sub": null
+    },
+    "2": {
+     "main": "참 진술",
+     "sub": null
+    },
+    "4": {
+     "main": "참 진술",
+     "sub": null
+    },
+    "5": {
+     "main": "참 진술",
+     "sub": null
+    }
+   },
+   "signal": {
+    "main": "수치·비교 표현",
+    "sub": null
+   },
+   "chart_unverified": false,
+   "notes": "③ 차 최대(아동 행사 33p)는 맞고 최소는 e-book(4p)인데 컴퓨터(13p)로 적음"
+  },
+  "2017#24": {
+   "entry": {
+    "main": {
+     "where": "선지 항목",
+     "settle": "확인할 항목·값"
+    },
+    "sub": null
+   },
+   "must_do": {
+    "main": [
+     "도표 값 대소 비교"
+    ],
+    "sub": [],
+    "trace": {
+     "도표 값 대소 비교": [
+      1
+     ]
+    }
+   },
+   "how": {
+    "main": "대소·증감 방향 뒤집음",
+    "sub": null
+   },
+   "lures": {
+    "1": {
+     "main": "참 진술",
+     "sub": null
+    },
+    "2": {
+     "main": "참 진술",
+     "sub": null
+    },
+    "4": {
+     "main": "참 진술",
+     "sub": null
+    },
+    "5": {
+     "main": "참 진술",
+     "sub": null
+    }
+   },
+   "signal": {
+    "main": "수치·비교 표현",
+    "sub": null
+   },
+   "chart_unverified": false,
+   "notes": "③ 성인 Some 22% 를 more than 30 percent 로 적음"
+  },
+  "2020#25": {
+   "entry": {
+    "main": {
+     "where": "선지 항목",
+     "settle": "확인할 항목·값"
+    },
+    "sub": null
+   },
+   "must_do": {
+    "main": [
+     "도표 값 대소 비교"
+    ],
+    "sub": [],
+    "trace": {
+     "도표 값 대소 비교": [
+      1
+     ]
+    }
+   },
+   "how": {
+    "main": "수량·횟수·기간 값 바꿈",
+    "sub": null
+   },
+   "lures": {
+    "1": {
+     "main": "참 진술",
+     "sub": null
+    },
+    "2": {
+     "main": "참 진술",
+     "sub": null
+    },
+    "3": {
+     "main": "참 진술",
+     "sub": null
+    },
+    "5": {
+     "main": "참 진술",
+     "sub": null
+    }
+   },
+   "signal": {
+    "main": "수치·비교 표현",
+    "sub": null
+   },
+   "chart_unverified": false,
+   "notes": "④ 농촌 무전력 36→21 은 15p 하락인데 20p 로 적음. partial: 인구 근삿값은 쓰지 않고 % 라벨만으로 판정"
+  },
+  "2021#25": {
+   "entry": {
+    "main": {
+     "where": "선지 항목",
+     "settle": "확인할 항목·값"
+    },
+    "sub": null
+   },
+   "must_do": {
+    "main": [
+     "묶음 진술 대상별 쪼개 확인"
+    ],
+    "sub": [],
+    "trace": {
+     "묶음 진술 대상별 쪼개 확인": [
+      1
+     ]
+    }
+   },
+   "how": {
+    "main": "적용 범위 좁힘·넓힘",
+    "sub": null
+   },
+   "lures": {
+    "1": {
+     "main": "참 진술",
+     "sub": null
+    },
+    "2": {
+     "main": "참 진술",
+     "sub": null
+    },
+    "3": {
+     "main": "참 진술",
+     "sub": null
+    },
+    "4": {
+     "main": "참 진술",
+     "sub": null
+    }
+   },
+   "signal": {
+    "main": "수치·비교 표현",
+    "sub": "부정·한정어"
+   },
+   "chart_unverified": false,
+   "notes": "⑤ 스페인 2019 5.4% 가 5.0% 를 넘음 — 두 나라·두 해 묶음 중 한 칸 어긋남"
+  },
+  "2022#25": {
+   "entry": {
+    "main": {
+     "where": "선지 항목",
+     "settle": "확인할 항목·값"
+    },
+    "sub": null
+   },
+   "must_do": {
+    "main": [
+     "도표 값 대소 비교"
+    ],
+    "sub": [],
+    "trace": {
+     "도표 값 대소 비교": [
+      1
+     ]
+    }
+   },
+   "how": {
+    "main": "대소·증감 방향 뒤집음",
+    "sub": null
+   },
+   "lures": {
+    "1": {
+     "main": "참 진술",
+     "sub": null
+    },
+    "2": {
+     "main": "참 진술",
+     "sub": null
+    },
+    "3": {
+     "main": "참 진술",
+     "sub": null
+    },
+    "5": {
+     "main": "참 진술",
+     "sub": null
+    }
+   },
+   "signal": {
+    "main": "부정·한정어",
+    "sub": null
+   },
+   "chart_unverified": false,
+   "notes": "④ 중남미 9→7 로 줄었는데 변화 없다고 적음. 겹침: 대소·증감 방향 뒤집음↔수량·횟수·기간 값 바꿈"
+  },
+  "2024#25": {
+   "entry": {
+    "main": {
+     "where": "선지 항목",
+     "settle": "확인할 항목·값"
+    },
+    "sub": null
+   },
+   "must_do": {
+    "main": [
+     "묶음 진술 대상별 쪼개 확인",
+     "도표 값 대소 비교"
+    ],
+    "sub": [],
+    "trace": {
+     "묶음 진술 대상별 쪼개 확인": [
+      1
+     ],
+     "도표 값 대소 비교": [
+      2
+     ]
+    }
+   },
+   "how": {
+    "main": "적용 범위 좁힘·넓힘",
+    "sub": null
+   },
+   "lures": {
+    "1": {
+     "main": "참 진술",
+     "sub": null
+    },
+    "2": {
+     "main": "참 진술",
+     "sub": null
+    },
+    "3": {
+     "main": "참 진술",
+     "sub": null
+    },
+    "5": {
+     "main": "참 진술",
+     "sub": null
+    }
+   },
+   "signal": {
+    "main": "수치·비교 표현",
+    "sub": null
+   },
+   "chart_unverified": false,
+   "notes": "④ 핀란드 18→17 은 맞고 일본 6→11 은 증가 — also true for Japan 으로 범위를 넓힘"
+  },
+  "2025#25": {
+   "entry": {
+    "main": {
+     "where": "선지 항목",
+     "settle": "확인할 항목·값"
+    },
+    "sub": null
+   },
+   "must_do": {
+    "main": [
+     "묶음 진술 대상별 쪼개 확인"
+    ],
+    "sub": [],
+    "trace": {
+     "묶음 진술 대상별 쪼개 확인": [
+      1
+     ]
+    }
+   },
+   "how": {
+    "main": "적용 범위 좁힘·넓힘",
+    "sub": null
+   },
+   "lures": {
+    "1": {
+     "main": "참 진술",
+     "sub": null
+    },
+    "2": {
+     "main": "참 진술",
+     "sub": null
+    },
+    "3": {
+     "main": "참 진술",
+     "sub": null
+    },
+    "5": {
+     "main": "참 진술",
+     "sub": null
+    }
+   },
+   "signal": {
+    "main": "수치·비교 표현",
+    "sub": "부정·한정어"
+   },
+   "chart_unverified": false,
+   "notes": "④ 편집자 2021 21% 가 20% 이상 — each of the three years 묶음 중 한 해 어긋남"
+  },
+  "M1809#24": {
+   "entry": {
+    "main": {
+     "where": "선지 항목",
+     "settle": "확인할 항목·값"
+    },
+    "sub": null
+   },
+   "must_do": {
+    "main": [
+     "도표 값 대소 비교"
+    ],
+    "sub": [],
+    "trace": {
+     "도표 값 대소 비교": [
+      1
+     ]
+    }
+   },
+   "how": {
+    "main": "옆 문장·항목 성분 옮겨 붙임",
+    "sub": null
+   },
+   "lures": {
+    "1": {
+     "main": "참 진술",
+     "sub": null
+    },
+    "2": {
+     "main": "참 진술",
+     "sub": null
+    },
+    "4": {
+     "main": "참 진술",
+     "sub": null
+    },
+    "5": {
+     "main": "참 진술",
+     "sub": null
+    }
+   },
+   "signal": {
+    "main": "수치·비교 표현",
+    "sub": null
+   },
+   "chart_unverified": false,
+   "notes": "③ 자동차 산업 최소는 영국(약 650)인데 한국(약 890)으로 적음. partial: 수치 라벨 없음 — 순위 비교만으로 판정"
+  },
+  "M2006#25": {
+   "entry": {
+    "main": {
+     "where": "선지 항목",
+     "settle": "확인할 항목·값"
+    },
+    "sub": null
+   },
+   "must_do": {
+    "main": [
+     "도표 값 대소 비교"
+    ],
+    "sub": [],
+    "trace": {
+     "도표 값 대소 비교": [
+      1
+     ]
+    }
+   },
+   "how": {
+    "main": "옆 문장·항목 성분 옮겨 붙임",
+    "sub": null
+   },
+   "lures": {
+    "1": {
+     "main": "참 진술",
+     "sub": null
+    },
+    "2": {
+     "main": "참 진술",
+     "sub": null
+    },
+    "3": {
+     "main": "참 진술",
+     "sub": null
+    },
+    "4": {
+     "main": "참 진술",
+     "sub": null
+    }
+   },
+   "signal": {
+    "main": "수치·비교 표현",
+    "sub": null
+   },
+   "chart_unverified": false,
+   "notes": "⑤ 여성 최저는 60세 이상(55)인데 최연소(59)로 적음"
+  },
+  "M2206#25": {
+   "entry": {
+    "main": {
+     "where": "선지 항목",
+     "settle": "확인할 항목·값"
+    },
+    "sub": null
+   },
+   "must_do": {
+    "main": [
+     "도표 값 대소 비교"
+    ],
+    "sub": [],
+    "trace": {
+     "도표 값 대소 비교": [
+      1
+     ]
+    }
+   },
+   "how": {
+    "main": "대소·증감 방향 뒤집음",
+    "sub": null
+   },
+   "lures": {
+    "1": {
+     "main": "참 진술",
+     "sub": null
+    },
+    "3": {
+     "main": "참 진술",
+     "sub": null
+    },
+    "4": {
+     "main": "참 진술",
+     "sub": null
+    },
+    "5": {
+     "main": "참 진술",
+     "sub": null
+    }
+   },
+   "signal": {
+    "main": "수치·비교 표현",
+    "sub": null
+   },
+   "chart_unverified": false,
+   "notes": "② 50-64(59) < 65+(63) 인데 higher 로 적음"
+  },
+  "M2309#25": {
+   "entry": {
+    "main": {
+     "where": "선지 항목",
+     "settle": "확인할 항목·값"
+    },
+    "sub": null
+   },
+   "must_do": {
+    "main": [
+     "묶음 진술 대상별 쪼개 확인",
+     "도표 값 대소 비교"
+    ],
+    "sub": [],
+    "trace": {
+     "묶음 진술 대상별 쪼개 확인": [
+      1
+     ],
+     "도표 값 대소 비교": [
+      2
+     ]
+    }
+   },
+   "how": {
+    "main": "적용 범위 좁힘·넓힘",
+    "sub": null
+   },
+   "lures": {
+    "1": {
+     "main": "참 진술",
+     "sub": null
+    },
+    "2": {
+     "main": "참 진술",
+     "sub": null
+    },
+    "3": {
+     "main": "참 진술",
+     "sub": null
+    },
+    "4": {
+     "main": "참 진술",
+     "sub": null
+    }
+   },
+   "signal": {
+    "main": "수치·비교 표현",
+    "sub": "부정·한정어"
+   },
+   "chart_unverified": false,
+   "notes": "⑤ 2011 프랑스 34.8 < 이탈리아 40.8 — both 묶음 중 한 해 어긋남"
+  },
+  "M2406#25": {
+   "entry": {
+    "main": {
+     "where": "선지 항목",
+     "settle": "확인할 항목·값"
+    },
+    "sub": null
+   },
+   "must_do": {
+    "main": [
+     "도표 값 대소 비교"
+    ],
+    "sub": [],
+    "trace": {
+     "도표 값 대소 비교": [
+      1
+     ]
+    }
+   },
+   "how": {
+    "main": "대소·증감 방향 뒤집음",
+    "sub": null
+   },
+   "lures": {
+    "1": {
+     "main": "참 진술",
+     "sub": null
+    },
+    "2": {
+     "main": "참 진술",
+     "sub": null
+    },
+    "3": {
+     "main": "참 진술",
+     "sub": null
+    },
+    "5": {
+     "main": "참 진술",
+     "sub": null
+    }
+   },
+   "signal": {
+    "main": "수치·비교 표현",
+    "sub": null
+   },
+   "chart_unverified": false,
+   "notes": "④ 45-54(23.3) > 55-64(22.5) 인데 lower 로 적음"
+  },
+  "M2506#25": {
+   "entry": {
+    "main": {
+     "where": "선지 항목",
+     "settle": "확인할 항목·값"
+    },
+    "sub": null
+   },
+   "must_do": {
+    "main": [
+     "도표 값 대소 비교"
+    ],
+    "sub": [],
+    "trace": {
+     "도표 값 대소 비교": [
+      1
+     ]
+    }
+   },
+   "how": {
+    "main": "대소·증감 방향 뒤집음",
+    "sub": null
+   },
+   "lures": {
+    "1": {
+     "main": "참 진술",
+     "sub": null
+    },
+    "2": {
+     "main": "참 진술",
+     "sub": null
+    },
+    "4": {
+     "main": "참 진술",
+     "sub": null
+    },
+    "5": {
+     "main": "참 진술",
+     "sub": null
+    }
+   },
+   "signal": {
+    "main": "수치·비교 표현",
+    "sub": null
+   },
+   "chart_unverified": false,
+   "notes": "③ 멕시코 남성 41% > 미국 30% 인데 smaller 로 적음"
+  },
+  "M2509#25": {
+   "entry": {
+    "main": {
+     "where": "선지 항목",
+     "settle": "확인할 항목·값"
+    },
+    "sub": null
+   },
+   "must_do": {
+    "main": [
+     "묶음 진술 대상별 쪼개 확인",
+     "도표 값 대소 비교"
+    ],
+    "sub": [],
+    "trace": {
+     "묶음 진술 대상별 쪼개 확인": [
+      1
+     ],
+     "도표 값 대소 비교": [
+      2
+     ]
+    }
+   },
+   "how": {
+    "main": "적용 범위 좁힘·넓힘",
+    "sub": null
+   },
+   "lures": {
+    "1": {
+     "main": "참 진술",
+     "sub": null
+    },
+    "2": {
+     "main": "참 진술",
+     "sub": null
+    },
+    "3": {
+     "main": "참 진술",
+     "sub": null
+    },
+    "4": {
+     "main": "참 진술",
+     "sub": null
+    }
+   },
+   "signal": {
+    "main": "수치·비교 표현",
+    "sub": "부정·한정어"
+   },
+   "chart_unverified": false,
+   "notes": "⑤ VR 57<67 은 맞고 AR 46>43 — respectively 묶음 중 AR 어긋남"
+  },
+  "M2606#25": {
+   "entry": {
+    "main": {
+     "where": "선지 항목",
+     "settle": "확인할 항목·값"
+    },
+    "sub": null
+   },
+   "must_do": {
+    "main": [
+     "도표 값 대소 비교"
+    ],
+    "sub": [],
+    "trace": {
+     "도표 값 대소 비교": [
+      1
+     ]
+    }
+   },
+   "how": {
+    "main": "대소·증감 방향 뒤집음",
+    "sub": null
+   },
+   "lures": {
+    "1": {
+     "main": "참 진술",
+     "sub": null
+    },
+    "2": {
+     "main": "참 진술",
+     "sub": null
+    },
+    "3": {
+     "main": "참 진술",
+     "sub": null
+    },
+    "5": {
+     "main": "참 진술",
+     "sub": null
+    }
+   },
+   "signal": {
+    "main": "수치·비교 표현",
+    "sub": null
+   },
+   "chart_unverified": false,
+   "notes": "④ 이탈리아 2016(42) > 2022(36) 인데 lower 로 적음"
+  }
+ }
+}
