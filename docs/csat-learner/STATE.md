@@ -1,8 +1,9 @@
 working_seq: 11
 done_seq: 10
-updated: 2026-12-06 11:15 KST
-now: 넘김 준비(11:05 세션 교대) — 앞 세션은 새 조를 띄우지 않는다. M1 3회 워크플로(오답 칸 v3 재분류 24 → 독립 재분류 3 → 관문)만 아직 돈다 — 끝나면 앞 세션이 병합·커밋 후 「넘김」 확정
-  M1: 1회 미달 5칸 → 2회 오답 칸만 75.7 → 3회 vocab v3(9548c20fa) 재분류 중 · 표면 전수 조사 4205d83d9(130곳 · 손 문장 79)
-  기타: 개발 자동 로그인 main 368a15f52(DEV_AUTO_LOGIN · .env.local 3줄 필요)
-  다음 할 일: M1 3회 관문 판정(M1_DISTRIBUTION.md) → 통과면 M2 뿌리조 2 + 반박조 1, 미달이면 오답 칸 정의 한 번 더
+updated: 2026-12-06 11:40 KST
+now: 넘김 — 앞 세션 종료. 미커밋 없음. 마지막 커밋 de882975c(M1 3회 관문)
+  M1: 657문항 네 칸 채움 · 기타 0% · 3회 관문 미달 — what 87.8 · how 96.4 · span 83.9 · place 89.2 · signal 76.0 · lures 61.0(2회 75.7 에서 내려감) · must_do 100
+  원인 메모: 오답 칸은 회차마다 판정 방식이 갈림(참 진술 규칙 · 정답의 한 칸 · kind_map 기본값 복사) — 정의보다 적용 절차 통일이 먼저. signal 은 대조·전환⇄지시어 · 되풀이⇄없음 혼동
+  자료: method/HOLDOUT.md · SURFACE_INVENTORY.md(4205d83d9) · M1_DISTRIBUTION.md · m1-vocab.json v3 · 개발 자동 로그인 main 368a15f52
+  다음 할 일: 오답 칸 · signal 적용 절차를 한 번 더 고치고 재분류 → M1 관문 → M2 뿌리조 2 + 반박조 1
 blocked: 없음
