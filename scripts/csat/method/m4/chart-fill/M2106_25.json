@@ -1,0 +1,60 @@
+{
+  "id": "M2106#25",
+  "chart_title": "Global Plastic Waste Generation by Industry in 2015",
+  "chart_type": "table",
+  "unit": "Million Tons / %",
+  "chart_text": "Global Plastic Waste Generation by Industry in 2015\n(unit: Million Tons / %)\nCategory | Million Tons | %\nPackaging | 141 | 46.69\nTextiles | 38 | 12.58\nConsumer and Institutional Products | 37 | 12.25\nTransportation | 17 | 5.63\nElectrical and Electronic | 13 | 4.3\nBuilding and Construction | 13 | 4.3\nIndustrial Machinery | 1 | 0.33\nOthers | 42 | 13.91\nTotal | 302 | 100\nNote: Due to rounding, the percentages may not sum to 100%.",
+  "categories": [
+    "Packaging",
+    "Textiles",
+    "Consumer and Institutional Products",
+    "Transportation",
+    "Electrical and Electronic",
+    "Building and Construction",
+    "Industrial Machinery",
+    "Others",
+    "Total"
+  ],
+  "series": [
+    {
+      "name": "Million Tons",
+      "values": [
+        141,
+        38,
+        37,
+        17,
+        13,
+        13,
+        1,
+        42,
+        302
+      ]
+    },
+    {
+      "name": "%",
+      "values": [
+        46.69,
+        12.58,
+        12.25,
+        5.63,
+        4.3,
+        4.3,
+        0.33,
+        13.91,
+        100
+      ]
+    }
+  ],
+  "partial": false,
+  "notes": "Note: Due to rounding, the percentages may not sum to 100%.",
+  "method": "vector-text",
+  "embed": "vector",
+  "verified": true,
+  "source": {
+    "db_table": "public.csat_item_chart_data",
+    "db_project": "jajenrevcbmrpaliomxv",
+    "row_source": "kice-board",
+    "loader": "apps/web/scripts/csat-virtual/chart-load.mts",
+    "origin": "_v/charts/<exam_id>.json (저장소 밖, KICE 문제지 도표 판독)"
+  }
+}

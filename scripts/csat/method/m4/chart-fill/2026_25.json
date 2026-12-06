@@ -1,0 +1,45 @@
+{
+  "id": "2026#25",
+  "chart_title": "Percentages of U.S. Teenagers Who Spent Time with Friends by Communication Type (2014-2015)",
+  "chart_type": "stacked bar(horizontal)",
+  "unit": "%",
+  "chart_text": "Percentages of U.S. Teenagers Who Spent Time with Friends by Communication Type (2014-2015)\n(unit: %)\nCategory | Every Day | Less Often\nText Messaging | 55 | 13\nTalking on the Phone | 19 | 41\nEmailing | 6 | 43\nVideo Chatting | 7 | 37\nNote: 1. The number of participants is the same for each communication type. 2. Data for other frequency response categories and no answer are not shown.",
+  "categories": [
+    "Text Messaging",
+    "Talking on the Phone",
+    "Emailing",
+    "Video Chatting"
+  ],
+  "series": [
+    {
+      "name": "Every Day",
+      "values": [
+        55,
+        19,
+        6,
+        7
+      ]
+    },
+    {
+      "name": "Less Often",
+      "values": [
+        13,
+        41,
+        43,
+        37
+      ]
+    }
+  ],
+  "partial": false,
+  "notes": "Note: 1. The number of participants is the same for each communication type. 2. Data for other frequency response categories and no answer are not shown.",
+  "method": "image-read",
+  "embed": "raster",
+  "verified": true,
+  "source": {
+    "db_table": "public.csat_item_chart_data",
+    "db_project": "jajenrevcbmrpaliomxv",
+    "row_source": "kice-board",
+    "loader": "apps/web/scripts/csat-virtual/chart-load.mts",
+    "origin": "_v/charts/<exam_id>.json (저장소 밖, KICE 문제지 도표 판독)"
+  }
+}

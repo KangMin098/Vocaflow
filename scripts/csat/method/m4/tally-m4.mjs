@@ -42,6 +42,7 @@ const pc = (a, b) => (b ? `${Math.round((100 * a) / b)}%` : '—');
 const L = ['# M4 — 안 본 시험(holdout)으로 검증', '', '> 생성: `node scripts/csat/method/m4/tally-m4.mjs` — 손으로 고치지 않는다. 1차 holdout 5회차 ' + res.n + '문항(2026 은 원천 6문항). 풀이조는 지문 · 발문 · 선지만 받았다(정답 · 분석 없음). 채점은 리드가 열쇠(정답 · 분석 근거 문장)로 했다.', '',
   `## 관문 M4: 「새 꼴」 ${res.gate.new_form}/${res.gate.valid} = ${res.gate.pct}% → **${res.gate.pass ? '통과' : '미통과'}** (기준 10% 이하 · 입력 결손 ${Object.keys(res.defects).length}문항 제외)`, '',
   '## 입력 결손(분모에서 뺌)', '', ...Object.entries(res.defects).map(([id, d]) => `- ${id} — ${d}`), '',
+  '> 도표 5문항 재풀이(`out/v2-chart.json` · `out/ctrl-chart.json`, DB `csat_item_chart_data` 값): 조회 때 행의 선지별 참/거짓 칸이 함께 보여 **맹검이 아니다** — 수치 대조 기록으로만 두고 이 표와 관문에 넣지 않는다.', '',
   '## 조별 합계', '', '| 조 | 유효 문항 | 근거 자리 짚음 | 오답 넷 다 거름 | 답 일치 | fit |', '|---|---|---|---|---|---|'];
 for (const c of crews) { const t = res.crews[c].total; const v = t.n - t.defect; L.push(`| ${c} | ${v} | ${pc(t.evid, v)} | ${pc(t.allLures, v)} | ${pc(t.correct, v)} | ${Object.entries(t.fit).map(([k, n]) => `${k} ${n}`).join(' · ') || '—'} |`); }
 L.push('', '> 주의: v1 · 대조조는 오답 물음을 문항마다 따로 적지 않고 같은 문구로 일괄 채웠다 — 「오답 넷 다 거름」과 v1 의 fit 은 비교 근거로 약하다. 비교는 근거 자리 짚음 · 답 일치로 본다. 답 일치는 기준 검증용 내부 수치(학습자 화면 비노출).', '',

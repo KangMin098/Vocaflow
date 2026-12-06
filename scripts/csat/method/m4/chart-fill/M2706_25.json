@@ -1,0 +1,58 @@
+{
+  "id": "M2706#25",
+  "chart_title": "Types of Transportation for Weekday Trips by Region",
+  "chart_type": "stacked bar(horizontal, 100%)",
+  "unit": "%",
+  "chart_text": "Types of Transportation for Weekday Trips by Region\n(unit: %)\nCategory | Walking or Cycling | Public Transport | Cars\nNorth and South America | 12 | 15 | 74\nEurope | 29 | 27 | 45\nAsia | 34 | 43 | 23\nAfrica | 41 | 37 | 22\nAustralia and New Zealand | 6 | 18 | 76\nNote: Percentages may not sum to 100% due to rounding.",
+  "categories": [
+    "North and South America",
+    "Europe",
+    "Asia",
+    "Africa",
+    "Australia and New Zealand"
+  ],
+  "series": [
+    {
+      "name": "Walking or Cycling",
+      "values": [
+        12,
+        29,
+        34,
+        41,
+        6
+      ]
+    },
+    {
+      "name": "Public Transport",
+      "values": [
+        15,
+        27,
+        43,
+        37,
+        18
+      ]
+    },
+    {
+      "name": "Cars",
+      "values": [
+        74,
+        45,
+        23,
+        22,
+        76
+      ]
+    }
+  ],
+  "partial": false,
+  "notes": "Note: Percentages may not sum to 100% due to rounding.",
+  "method": "image-read",
+  "embed": "raster",
+  "verified": true,
+  "source": {
+    "db_table": "public.csat_item_chart_data",
+    "db_project": "jajenrevcbmrpaliomxv",
+    "row_source": "kice-board",
+    "loader": "apps/web/scripts/csat-virtual/chart-load.mts",
+    "origin": "_v/charts/<exam_id>.json (저장소 밖, KICE 문제지 도표 판독)"
+  }
+}
