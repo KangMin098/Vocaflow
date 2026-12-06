@@ -15,7 +15,7 @@ export const BAND_RANGE: Record<AudienceBand, readonly [number, number]> = {
   preschool: [0, 2],
   elementary: [1, 6],
   middle: [2, 7],
-  high: [3, 8],
+  high: [3, 9],
   general: [0, LADDER_CELLS - 1],
 }
 

@@ -69,7 +69,7 @@ describe('bandTransition', () => {
   it('흔한 범위를 넘으면 다음 구간', () => {
     expect(bandTransition('elementary', 4, true)).toMatchObject({ from: 'elementary', to: 'middle', level: 4 })
     expect(bandTransition('middle', 6, true)?.to).toBe('high')
-    expect(bandTransition('high', 8, true)?.to).toBe('general')
+    expect(bandTransition('high', 9, true)?.to).toBe('general')
     expect(bandTransition('preschool', 2, true)?.to).toBe('elementary')
   })
   it('범위 안 · 미진단 · 일반 · 구간 모름은 묻지 않는다', () => {

@@ -38,7 +38,7 @@ export interface RungView {
   capability: string | null
   /** 기본 경로 · 영어유치원 경로 · 시험 요구선 */
   lines: { reality: string | null; advanced: string | null; exam: string | null }
-  /** 단계 카드가 있는 칸인가(curriculum_rungs 는 V0~V8 만) */
+  /** 단계 카드가 있는 칸인가(curriculum_rungs 는 V0~V9 만) */
   hasCard: boolean
   cardName: string | null
   canDo: CanDo

@@ -25,7 +25,7 @@ const FILES = ['PreschoolScenes', 'ElementaryScenes', 'MiddleScenes', 'HighScene
 describe('구간 편 ③~⑦', () => {
   it('정의값 슬롯 — 구간 흔한 칸(일반 제외) · 단원 · 목적', () => {
     const s = bandDefinitionSlots()
-    expect(s).toMatchObject({ preschoolFrom: 0, preschoolTo: 1, highFrom: 6, highTo: 7 })
+    expect(s).toMatchObject({ preschoolFrom: 0, preschoolTo: 1, highFrom: 6, highTo: 8 })
     expect(s).not.toHaveProperty('adultFrom')
     expect(s.phonicsUnits).toBeGreaterThan(0)
     expect(s.purposes).toBeGreaterThan(0)

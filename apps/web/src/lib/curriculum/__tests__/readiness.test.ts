@@ -85,7 +85,7 @@ describe('단계 카드 자료', () => {
 describe('구간', () => {
   it('겹치는 범위와 흔히 서는 칸', () => {
     const high = bandBySlug('high')!
-    expect([high.min, high.max]).toEqual([3, 8])
+    expect([high.min, high.max]).toEqual([3, 9])
     expect(isTypical(high, 6)).toBe(true)
     expect(isTypical(high, 5)).toBe(false)
     expect(isTypical(bandBySlug('adult')!, 5)).toBe(false)

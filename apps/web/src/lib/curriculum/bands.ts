@@ -30,7 +30,7 @@ export const BANDS: readonly BandDef[] = [
   { band: 'preschool', slug: 'preschool', label: '미취학', min: 0, max: 2, typical: { min: 0, max: 1 }, course: { label: '소리 놀이', href: null } },
   { band: 'elementary', slug: 'elementary', label: '초등', min: 1, max: 6, typical: { min: 1, max: 3 }, course: { label: '파닉스', href: null } },
   { band: 'middle', slug: 'middle', label: '중등', min: 2, max: 7, typical: { min: 4, max: 5 }, course: { label: '구문독해', href: null } },
-  { band: 'high', slug: 'high', label: '고등', min: 3, max: 8, typical: { min: 6, max: 7 }, course: { label: 'Cast', href: '/csat' } },
+  { band: 'high', slug: 'high', label: '고등', min: 3, max: 9, typical: { min: 6, max: 8 }, course: { label: 'Cast', href: '/csat' } },
   { band: 'general', slug: 'adult', label: '일반', min: 0, max: MAX_LEVEL, typical: null, course: { label: '목적 트랙', href: null } },
 ]
 

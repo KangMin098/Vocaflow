@@ -14,11 +14,11 @@ describe('buildLadder', () => {
     expect(m.cells.map((c) => c.level)).toEqual([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11])
   })
 
-  it('구간 범위는 겹친다 — 미취학 V0~V2 · 초등 V1~V6 · 중등 V2~V7 · 고등 V3~V8 · 일반 전 칸', () => {
+  it('구간 범위는 겹친다 — 미취학 V0~V2 · 초등 V1~V6 · 중등 V2~V7 · 고등 V3~V9 · 일반 전 칸', () => {
     expect(inBand(buildLadder({ band: 'preschool', diagnosed: false, vLevel: null }))).toEqual([0, 1, 2])
     expect(inBand(buildLadder({ band: 'elementary', diagnosed: false, vLevel: null }))).toEqual([1, 2, 3, 4, 5, 6])
     expect(inBand(buildLadder({ band: 'middle', diagnosed: false, vLevel: null }))).toEqual([2, 3, 4, 5, 6, 7])
-    expect(inBand(buildLadder({ band: 'high', diagnosed: false, vLevel: null }))).toEqual([3, 4, 5, 6, 7, 8])
+    expect(inBand(buildLadder({ band: 'high', diagnosed: false, vLevel: null }))).toEqual([3, 4, 5, 6, 7, 8, 9])
     expect(inBand(buildLadder({ band: 'general', diagnosed: false, vLevel: null }))).toHaveLength(LADDER_CELLS)
     expect(BAND_RANGE.elementary[0]).toBeLessThan(BAND_RANGE.preschool[1])
   })

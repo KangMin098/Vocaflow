@@ -9,7 +9,7 @@ export const CURRICULUM_HELP: HelpRegistry = {
       summary:
         '칸(V0~V11) × 자산(도서·짧은 글·단어장·만화·교재 문항)의 발행 수 / 후보 수와 칸별 준비 상태. 숫자는 RPC curriculum_supply() 를 열 때마다 다시 읽은 값이다.',
       fields: [
-        { label: '구간 필터(?band=)', detail: '그 구간의 겹치는 범위 칸만 남긴다(미취학 V0~V2 · 초등 V1~V6 · 중등 V2~V7 · 고등 V3~V8 · 일반 전 칸). 「흔히」 표시는 그 구간 학습자가 흔히 서는 칸.' },
+        { label: '구간 필터(?band=)', detail: '그 구간의 겹치는 범위 칸만 남긴다(미취학 V0~V2 · 초등 V1~V6 · 중등 V2~V7 · 고등 V3~V9 · 일반 전 칸). 「흔히」 표시는 그 구간 학습자가 흔히 서는 칸.' },
         { label: '발행/후보', detail: '도서·짧은 글은 읽히는 칸(낱말 95%) 기준. 단어장은 RPC 의 단어장 줄 그대로다(학습자 화면용 칸 자 set_learn_v 는 별도 작업).' },
         { label: '준비 상태', detail: '도서 ≥ readable_books_min · 글 ≥ published_articles_min · 단어장 ≥ word_sets_min 이면 열림, 셋 중 하나라도 있으면 부분 열림, 아니면 준비 중. 문턱 키가 없으면 10·30·5.' },
         { label: '가장 모자란 칸', detail: '세 문턱 대비 모자란 비율의 합이 큰 순(같으면 낮은 칸). 소싱·발행 우선순위의 참고값이다.' },
