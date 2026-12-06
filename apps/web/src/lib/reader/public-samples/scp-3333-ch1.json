@@ -1,0 +1,40 @@
+{
+  "chapter_idx": 1,
+  "chapter_title": "Containment and Description",
+  "content": "Item #: SCP-3333\n\nObject Class: Safe Keter\n\nSpecial Containment Procedures: The trapdoor leading to SCP-3333 is to remain shut and locked at all times. At least one operative is to remain posted under SCP-3333 at all times to prevent entry or exit. The door to SCP-3333 is to be examined for signs of damage daily.\n\nMTF Lambda-1 (\"Maxwell's Demons\") has been created and deployed to assist in the containment of SCP-3333.\n\nContainment procedures revised 2039/04/02.\n\nDescription: SCP-3333 is a spatial anomaly located within the Suntop fire lookout, located in Mt. Baker/Snoqualmie National Forest, Washington State, United States of America.\n\nSCP-3333 is accessible via a ladder and trapdoor on the ceiling of the Suntop lookout. Climbing the ladder leads to an identical copy of the Suntop fire lookout. This identical copy has an identical ladder and trapdoor pair, which leads to further copies of the Suntop lookout.\n\nThe topology surrounding SCP-3333 is identical to that surrounding the Suntop lookout. However, no plant, animal, or human life has been observed.\n\nSuccessive SCP-3333 iterations are higher relative to the original lookout. The stairs leading up to these SCP-3333 iterations are extended by a proportional amount to allow access to the ground.\n\nSCP-3333 was first discovered after restoration of the Suntop lookout following volcanic activity near Mount Rainier. SCP-3333's origins are not known: no members of the parks service involved in the restoration of the lookout were responsible for construction of the entrance to SCP-3333.\n\nAt the time of discovery, the trapdoor to SCP-3333 was padlocked. In order to access SCP-3333, the trapdoor was forced open. No key has been found.",
+  "content_hash": "2a80825fb1e05a584dd3de67ae32392374aba0e2a971818f9a3db0e623cd9b23",
+  "word_count": 267,
+  "paragraph_offsets": [
+    0,
+    18,
+    44,
+    316,
+    423,
+    467,
+    644,
+    923,
+    1071,
+    1268,
+    1559
+  ],
+  "sentence_offsets": [
+    0,
+    152,
+    249,
+    316,
+    423,
+    467,
+    644,
+    731,
+    806,
+    923,
+    1010,
+    1071,
+    1147,
+    1268,
+    1386,
+    1559,
+    1625,
+    1684
+  ]
+}
