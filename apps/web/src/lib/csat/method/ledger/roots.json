@@ -1,0 +1,170 @@
+{
+ "_meta": {
+  "from": [
+   "docs/csat-learner/method/criteria-v2.2.json",
+   "docs/csat-learner/method/m2b/roots-final.json"
+  ],
+  "from_sha256": [
+   "e3c406618b1313b4dc96968618e4135b8fdadf30c35bd618e39b7ae0c9a19010",
+   "9fc1a7cc6cfd7964621381cd63e663d0766728dd121bc1f299b7f502c0c50567"
+  ],
+  "script": "scripts/csat/method/m5/roots-map.mjs",
+  "note": "빌드 생성물 — 손으로 고치지 않는다. home = 유형의 본 뿌리 · also = 그 유형 안에 끼는 다른 뿌리의 걸음."
+ },
+ "roots": [
+  {
+   "id": "R1",
+   "name": "뜻을 옮긴다",
+   "act": "글의 축(주제 · 결론 · 심경 · 재진술)을 먼저 잡고, 그 뜻을 다른 말로 옮기거나 합친 선지를 고른다",
+   "filter": "지문 밖 · 없는 서술 · 부분을 전체로 올린 선지를 거른다"
+  },
+  {
+   "id": "R2",
+   "name": "방향부터 정한다",
+   "act": "대조 · 인과 · 부정 · 연결사로 판단의 방향(그렇다/아니다 · 늘림/줄임)을 먼저 정하고, 그 방향과 어긋난 선지를 거른다",
+   "filter": null
+  },
+  {
+   "id": "R3",
+   "name": "이음을 맞춘다",
+   "act": "받는 말(지시어 · 정관사 · 연결사 · 짝 구문)을 짚고 받을 말까지 고리를 이어 차례를 세운다",
+   "filter": "낱말만 겹치고 고리가 끊긴 자리를 거른다"
+  },
+  {
+   "id": "R4",
+   "name": "하나씩 맞댄다",
+   "act": "선지(또는 밑줄)를 성분으로 쪼개 원문 그 자리에 하나씩 대어 같음/어긋남을 가린다",
+   "filter": "밑줄은 앞뒤가 요구하는 역할과 맞댄다"
+  }
+ ],
+ "types": {
+  "R-BLANK": {
+   "home": "R1",
+   "also": [
+    "R2"
+   ]
+  },
+  "R-BLANK2": {
+   "home": "R2",
+   "also": []
+  },
+  "R-CHART": {
+   "home": "R4",
+   "also": []
+  },
+  "R-CLAIM": {
+   "home": "R1",
+   "also": [
+    "R2"
+   ]
+  },
+  "R-FACT": {
+   "home": "R4",
+   "also": [
+    "R2"
+   ]
+  },
+  "R-GIST": {
+   "home": "R1",
+   "also": [
+    "R2"
+   ]
+  },
+  "R-GRAMMAR": {
+   "home": "R4",
+   "also": []
+  },
+  "R-IMPLY": {
+   "home": "R1",
+   "also": [
+    "R2"
+   ]
+  },
+  "R-INSERT": {
+   "home": "R3",
+   "also": [
+    "R2"
+   ]
+  },
+  "R-IRRELEVANT": {
+   "home": "R1",
+   "also": [
+    "R3"
+   ]
+  },
+  "R-MOOD": {
+   "home": "R1",
+   "also": []
+  },
+  "R-NOTICE": {
+   "home": "R4",
+   "also": []
+  },
+  "R-ORDER": {
+   "home": "R3",
+   "also": [
+    "R2"
+   ]
+  },
+  "R-PURPOSE": {
+   "home": "R1",
+   "also": []
+  },
+  "R-REFER": {
+   "home": "R4",
+   "also": []
+  },
+  "R-SUMMARY": {
+   "home": "R1",
+   "also": []
+  },
+  "R-TITLE": {
+   "home": "R1",
+   "also": [
+    "R2"
+   ]
+  },
+  "R-TOPIC": {
+   "home": "R1",
+   "also": [
+    "R2"
+   ]
+  },
+  "R-VOCAB": {
+   "home": "R2",
+   "also": []
+  },
+  "X-BLANK": {
+   "home": "R1",
+   "also": [
+    "R2"
+   ]
+  },
+  "X-BLANK2": {
+   "home": "R2",
+   "also": []
+  },
+  "X-FACT": {
+   "home": "R4",
+   "also": [
+    "R2"
+   ]
+  },
+  "X-ORDER": {
+   "home": "R3",
+   "also": []
+  },
+  "X-REFER": {
+   "home": "R4",
+   "also": []
+  },
+  "X-TITLE": {
+   "home": "R1",
+   "also": []
+  },
+  "X-VOCAB": {
+   "home": "R2",
+   "also": []
+  }
+ }
+}

@@ -4,7 +4,8 @@
 //
 // **가져갈 한 줄**(지시문 6 §5) — 문항의 마지막 장면. 한 줄을 보여 주지 않고 채우게 한다:
 //   핵심 낱말 두 곳이 비어 있고, 낱말 조각을 골라 넣는다. 틀린 조각은 되돌아오고 자막이 왜 아닌지 한 문장 말한다(정오 색 · 벌점 없음).
-//   다 채우면 자막이 한 줄을 글자 그대로 말하고, 세 층(이번 문항 · 내가 걸린 곳 · 단,)이 열린다.
+//   한 줄은 두 줄(본질 · 방법)로 놓이고, 다 채우면 자막이 한 줄을 글자 그대로 말한 뒤 이번 문항 · 내가 걸린 곳 · 단, · 「오답은 이 물음으로」가 열린다
+//   (가져갈 한 줄 = 본질 · 방법 · 단, · 물음 네 줄 — INBOX 18:15 ⓐ3). 채우기는 본질 · 방법에서만.
 // `recall` — 다음 문항 시작: 여는 말이 한 줄을 다시 말해 주지 않고 학습자가 먼저 떠올려 고른다(같은 채우기, 한 곳만 · 사례 없음).
 // 채우기는 숙달로 세지 않는다 — 기록에 남기지 않고 분석 이벤트(`take` · `recall`)만 보낸다.
 
@@ -131,7 +132,11 @@ function TakeawayBody({ t, typeId, mode, itemCase, onDone, onSkip }: { t: Takeaw
     })
   }
 
-  const parts = t.fill ? lineParts(t.line, t.fill.holes, open) : [{ kind: 'text' as const, text: t.line }]
+  const partsOf = (text: string) => (t.fill ? lineParts(text, t.fill.holes, open) : [{ kind: 'text' as const, text }])
+  const rows = [
+    { k: 'core', parts: partsOf(t.core) },
+    { k: 'method', parts: partsOf(t.method) },
+  ]
   const trapText = itemCase?.trap ? [itemCase.trap.how, itemCase.trap.name ? `(${itemCase.trap.name})` : null].filter(Boolean).join(' ') : ''
   return (
     <div className={ui.panel} data-testid={mode === 'recall' ? 'bundle-recall' : 'bundle-take'} data-done={done}>
@@ -139,7 +144,10 @@ function TakeawayBody({ t, typeId, mode, itemCase, onDone, onSkip }: { t: Takeaw
         <div className={styles.take}>
           <p className={`${styles.takeAsk} break-keep`}>{mode === 'recall' ? '지난 문항에서 들고 나온 한 줄 — 빈 곳을 채우세요.' : '이 문항에서 들고 나갈 것. 빈 곳을 채워 직접 완성하세요.'}</p>
           <p className={`${styles.takeLine} break-keep`} data-testid="bundle-take-line">
-            {parts.map((p, i) => {
+            {rows.map((row, r) => (
+              <span key={row.k} className="block" data-k={row.k}>
+                {r > 0 ? <span className="sr-only"> </span> : null}
+                {row.parts.map((p, i) => {
               if (p.kind === 'text') return <span key={i}>{p.text}</span>
               const k = open.indexOf(p.n)
               const filled = k < n
@@ -157,7 +165,9 @@ function TakeawayBody({ t, typeId, mode, itemCase, onDone, onSkip }: { t: Takeaw
                   {filled ? p.text : ''}
                 </span>
               )
-            })}
+                })}
+              </span>
+            ))}
           </p>
           {!done ? (
             <div className={styles.bank} role="group" aria-label="낱말 조각" data-testid="bundle-take-bank">
@@ -185,6 +195,10 @@ function TakeawayBody({ t, typeId, mode, itemCase, onDone, onSkip }: { t: Takeaw
               <div data-k="but">
                 <dt>단,</dt>
                 <dd>{t.but}</dd>
+              </div>
+              <div data-k="ask">
+                <dt>오답은 이 물음으로</dt>
+                <dd>{t.ask}</dd>
               </div>
             </dl>
           ) : null}

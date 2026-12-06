@@ -40,7 +40,9 @@ import { lectureMeta, lectureOutline, loadLecture } from '@/lib/csat/lecture/sto
 import { pickNextItem } from '@/lib/csat/next-item'
 import { loadSessionCatalog, type LearnerCatalog } from '@/lib/csat/session/catalog'
 import { examOrder } from '@/lib/csat/session/model'
-import { examIdOf, isKiceExam } from '@/lib/csat/exam-id'
+import { examIdOf, examLabelOf, isKiceExam } from '@/lib/csat/exam-id'
+import { transferFor } from '@/lib/csat/method/transfer'
+import { TransferLink } from '@/components/csat/transfer/TransferLink'
 import { itemRevealDecision } from '@/lib/csat/embargo-gate'
 import { loadTheaterAnswer } from '@/lib/csat/judgment-reveal'
 import { loadItemPrinciple } from '@/lib/knowledge/product-server'
@@ -114,6 +116,20 @@ export default async function CsatItemTheaterPage({
     )
   }
 
+  // 전이 연결(INBOX 2026-12-06 18:15 ⓑ #6) — 문항 끝 「같은 방식으로 나온 다른 문항」 하나. 도착 문항이 보류 · 판정 실패면 세우지 않는다
+  const transferData = transferFor(item.id, item.type_id)
+  const transferGate = transferData ? await itemRevealDecision([transferData.to]).catch(() => null) : null
+  const transfer =
+    transferData && transferGate && !transferGate.failed && !transferGate.held.has(transferData.to) ? (
+      <TransferLink
+        href={itemHrefWithCarry(toItemSlug(transferData.to), carry)}
+        label={`${examLabelOf(transferData.to) ?? transferData.to.split('#')[0]} ${transferData.to.split('#')[1]}번`}
+        step={transferData.step}
+        ask={transferData.ask}
+        root={transferData.root}
+      />
+    ) : null
+
   // 단독 문항 새 과정(지시 10 P5) — item-v1 자료가 있고 스위치가 켜져 있으면 먼저 판단 → 장면 → 한 줄로 연다.
   //   옛 해설 극장은 「전체 분석 보기」(?view=full)로 남는다. 확인 모드 · 지도 복귀 문맥은 옛 화면 그대로 간다(주소 · 기록 계약 유지).
   const flowId = first(sp.view) === 'full' || checkMode || fromMap ? null : itemFlowFor(item.id)
@@ -129,6 +145,7 @@ export default async function CsatItemTheaterPage({
       return (
         <CsatShell place="item" exams={await railExams()} pill={<><BookOpen size={13} aria-hidden="true" />기출 문항</>}>
           <ItemFlow flow={flow} bundleLink={bundleForItem(item.id)} fullHref={`/csat/item/${encodeURIComponent(slug)}?view=full${carry}`} recheck={flowRecheck(first(sp.phase), first(sp.src), slug)} />
+          {transfer}
         </CsatShell>
       )
     }
@@ -369,11 +386,13 @@ export default async function CsatItemTheaterPage({
           </p>
         </>
       )}
+      {transfer}
     </>
   ) : (
     <>
       {bundleNote}
       {theater}
+      {transfer}
     </>
   )
 

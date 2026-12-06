@@ -1036,3 +1036,18 @@
   .railSearch { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 10px; white-space: nowrap; }
 }
 .row[data-selected='true'] { box-shadow:inset 3px 0 var(--t1); background:var(--bg2); }
+
+/* 뿌리 화면(INBOX 2026-12-06 18:15 ⓑ #6) — 고른 뿌리와 이어진 유형 줄은 왼쪽 굵은 띠, 아닌 줄은 옅게 */
+.row[data-root='on'] {
+  box-shadow: inset 4px 0 0 var(--p);
+}
+
+.row[data-root='off'] {
+  opacity: 0.5;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .row[data-root] {
+    transition: opacity var(--dur-2, 200ms) var(--ease, ease);
+  }
+}

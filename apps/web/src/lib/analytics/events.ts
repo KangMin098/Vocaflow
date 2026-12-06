@@ -339,6 +339,16 @@ export type PublicEvent =
         counted: boolean
       }
     }
+  /**
+   * 뿌리 화면(INBOX 2026-12-06 18:15 ⓑ #6 · `/csat?tab=type`) — 뿌리 하나를 골랐다(select) · 풀었다(clear).
+   * root: 뿌리 4(닫힌 값). DB 허용 목록 추가는 docs/csat-learner/method/DB_APPLY_PLAN.md(승인 대기 — 그 전에는 서버 insert 가 경고만 남긴다).
+   */
+  | { name: 'csat_root_selected'; props: { root: 'R1' | 'R2' | 'R3' | 'R4'; action: 'select' | 'clear' } }
+  /**
+   * 전이 연결 — 문항 끝 「같은 방식으로 나온 다른 문항」 을 눌렀다. root: 유형의 본 뿌리(없으면 none).
+   * 문항 id · 걸음 글은 싣지 않는다(D3). DB 허용 목록은 위와 같은 계획서.
+   */
+  | { name: 'csat_transfer_link_opened'; props: { root: 'R1' | 'R2' | 'R3' | 'R4' | 'none' } }
   /** 판단 먼저 — 판단 없이 해설을 열었다(바로 해설 보기 단추 · 판단 중 한눈에 분석 · 강의 경로 선택) */
   | {
       name: 'csat_judge_skipped'
@@ -771,6 +781,8 @@ const EVENT_REGISTRY: Record<PublicEventName, true> = {
   csat_judge_skipped: true,
   csat_bundle_step: true,
   csat_process_step: true,
+  csat_root_selected: true,
+  csat_transfer_link_opened: true,
   csat_contrast_viewed: true,
   csat_path_chosen: true,
   csat_item_back: true,

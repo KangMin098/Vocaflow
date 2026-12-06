@@ -11,7 +11,7 @@ import { bankOf } from '@/components/csat/bundle/Takeaway'
 import { criterionViewOf } from '../criteria/my-criteria'
 import { TEACHING_MODELS } from '../teaching-contract'
 import built from '../method/ledger/criteria.json'
-import { isTakeawayLine, LEGACY_V1_LINES, lineParts, TAKEAWAYS, takeawayOf, takeawayTypesOfLine } from '../takeaway'
+import { isProvisionalTakeaway, isTakeawayLine, LEGACY_V1_LINES, LEGACY_V2_DRAFT_LINES, lineParts, TAKEAWAYS, takeawayOf, takeawayTypesOfLine } from '../takeaway'
 
 import blank from '../bundles/blank-01.lecture.json'
 import gist from '../bundles/gist-01.lecture.json'
@@ -39,25 +39,36 @@ describe('가져갈 한 줄 — 정본', () => {
   it('교수 계약과 같은 26유형이 모두 원장에서 한 줄과 「단,」 을 받는다(손 글자 대체 없음)', () => {
     // 원장에 takeaway 가 빠진 유형이 있으면 여기서 실패한다 — 옛 글자로 메우지 않는다
     expect(Object.keys(TAKEAWAYS).sort()).toEqual(Object.keys(TEACHING_MODELS).sort())
-    const types = built.types as Record<string, { takeaway?: { line: string; but: string } }>
+    const types = built.types as Record<string, { takeaway?: { line: string; but: string; ask: string; provisional?: boolean; shown_as?: string } }>
     for (const id of Object.keys(TEACHING_MODELS)) {
       expect(types[id]?.takeaway, id).toBeDefined()
-      expect(TAKEAWAYS[id].line, id).toBe(types[id].takeaway!.line)
-      expect(TAKEAWAYS[id].but, id).toBe(types[id].takeaway!.but)
+      // 잠정 유형(표본 0)은 화면에 제 줄을 내지 않고 형제 한 줄을 쓴다(INBOX 18:15 ⓐ2)
+      const shown = types[id].takeaway!.provisional ? types[types[id].takeaway!.shown_as!].takeaway! : types[id].takeaway!
+      expect(TAKEAWAYS[id].line, id).toBe(shown.line)
+      expect(TAKEAWAYS[id].but, id).toBe(shown.but)
+      expect(TAKEAWAYS[id].ask, id).toBe(shown.ask)
+      // 오답은 이 물음으로 — 물음 한 문장
+      expect(TAKEAWAYS[id].ask, id).toMatch(/^[^?]+\?$/)
       // 조건 없는 요령 금지 — 「…면, …」 · 「…도, …」
       expect(TAKEAWAYS[id].but, id).toMatch(/(면|도), /)
       // 새 한 줄은 옛 v1 한 줄이 아니다
       expect(LEGACY_V1_LINES[TAKEAWAYS[id].line], id).toBeUndefined()
+      expect(LEGACY_V2_DRAFT_LINES[TAKEAWAYS[id].line], id).toBeUndefined()
     }
+    expect(isProvisionalTakeaway('X-BLANK2')).toBe(true)
+    expect(TAKEAWAYS['X-BLANK2'].line).toBe(TAKEAWAYS['R-BLANK2'].line)
+    expect(Object.keys(TAKEAWAYS).filter(isProvisionalTakeaway)).toEqual(['X-BLANK2'])
     expect(Object.keys(TAKEAWAYS)).toHaveLength(26)
     for (const [id, t] of Object.entries(TAKEAWAYS)) {
       expect(t.line.trim(), id).not.toBe('')
       expect(t.but.trim(), id).not.toBe('')
-      // 두 마디(지시문 7 §1): 본질 + 방법, 마디마다 16음절 안팎 · 틀 낱말(기준 · 누적)로 채운 마디 금지
+      // 두 마디: 본질 20음절 안팎(24 이하) + 방법 25음절 안팎(30 이하) · 틀 낱말(기준 · 누적) · 분석 용어 금지(INBOX 18:15 ⓐ1)
       expect(t.line, id).toBe(`${t.core} ${t.method}`)
-      for (const part of [t.core, t.method]) {
-        expect(part.replace(/[^가-힣]/g, '').length, `${id} ${part}`).toBeLessThanOrEqual(20)
+      expect(t.core.replace(/[^가-힣]/g, '').length, `${id} ${t.core}`).toBeLessThanOrEqual(24)
+      expect(t.method.replace(/[^가-힣]/g, '').length, `${id} ${t.method}`).toBeLessThanOrEqual(30)
+      for (const part of [t.core, t.method, t.but, t.ask]) {
         expect(part, id).not.toMatch(/기준|누적/)
+        expect(part, id).not.toMatch(/역접|축|성분|층위|대응 문장|표지/)
       }
     }
     expect(takeawayOf('NOPE')).toBeNull()
@@ -73,8 +84,10 @@ describe('가져갈 한 줄 — 정본', () => {
 
   it('후렴 = 한 줄 — 모든 묶음 강의의 후렴 · 맺음, 모든 문항 강의의 맺음이 그 유형의 새 한 줄이고 옛 v1 글자는 남지 않는다', () => {
     const dir = path.resolve(__dirname, '..')
-    const legacy = new Set(Object.keys(LEGACY_V1_LINES))
-    const legacyCores = new Set([...legacy].map((l) => l.slice(0, l.indexOf('. ') + 1)))
+    const legacy = new Set([...Object.keys(LEGACY_V1_LINES), ...Object.keys(LEGACY_V2_DRAFT_LINES)])
+    // 본질만 따로 쓴 자리도 옛 글자가 남지 않는다 — 18:15 고침에서 그대로 둔 본질은 제외
+    const nowCores = new Set(Object.values(TAKEAWAYS).map((t) => t.core))
+    const legacyCores = new Set([...legacy].map((l) => l.slice(0, l.indexOf('. ') + 1)).filter((c) => !nowCores.has(c)))
     const strings = (v: unknown, out: string[] = []): string[] => {
       if (typeof v === 'string') out.push(v)
       else if (Array.isArray(v)) v.forEach((x) => strings(x, out))
@@ -167,6 +180,13 @@ describe('가져갈 한 줄 — 옛 v1 한 줄로 저장된 내 기준', () => {
     }
     // 26유형 모두 옛 줄 표에 있다(저장 기록이 어느 유형이든 갈 곳이 있다)
     expect(new Set(Object.values(LEGACY_V1_LINES).flat()).size).toBe(26)
+  })
+
+  it('18:15 말 고침 전 v2 한 줄도 유형으로 읽힌다', () => {
+    for (const [line, ids] of Object.entries(LEGACY_V2_DRAFT_LINES)) {
+      expect(takeawayTypesOfLine(line), line).toEqual(ids)
+      expect(Object.values(TAKEAWAYS).some((t) => t.line === line), line).toBe(false)
+    }
   })
 
   it('새 한 줄은 그 유형 하나로, 한 줄이 아닌 글은 빈 배열', () => {

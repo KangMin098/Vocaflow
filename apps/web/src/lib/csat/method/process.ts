@@ -57,3 +57,24 @@ export function togglePick(picks: readonly number[], n: number, max = MAX_STEP_P
   const next = [...picks, n]
   return next.length > max ? next.slice(next.length - max) : next
 }
+
+/**
+ * 묶음 흐름의 같은 유형 공부 문항 순번(§6 ①②) — 이 브라우저에서 끝낸 같은 유형 묶음마다 공부 문항 2개를 앞서 받았다고 센다.
+ *   첫 묶음: 0 · 1 → full · full / 같은 유형 둘째 묶음부터: 2 · 3 → folded. 진행 기록은 편의 기록이라 숙달과 무관하다.
+ */
+export function bundleStudyIndex(doneSameTypeBundles: number, indexInBundle: number): number {
+  return Math.max(0, Math.floor(doneSameTypeBundles)) * 2 + Math.max(0, indexInBundle)
+}
+
+/** 걸음에서 짚은 문장 + 판단에서 고른 근거 문장을 한 줄로(겹침 없이 · 오름차순) — 공개 뒤 「내가 짚은 곳」 */
+export function pickedSpots(stepPicks: readonly (readonly number[] | undefined)[], evidenceSentence: number | null): number[] {
+  const all = new Set<number>()
+  for (const xs of stepPicks) for (const n of xs ?? []) if (Number.isInteger(n) && n >= 0) all.add(n)
+  if (evidenceSentence != null && evidenceSentence >= 0) all.add(evidenceSentence)
+  return [...all].sort((a, b) => a - b)
+}
+
+/** 오답 거르는 물음 — 유형 원장 `lure_questions` 위 두 개(두 줄). 문항 정답 · 선지별 갈래와 무관한 유형 수준 글자라 제출 전에 보여도 된다 */
+export function lureAsksOf(c: Pick<TypeCriteria, 'lure_questions'> | null | undefined, max = 2): string[] {
+  return (c?.lure_questions ?? []).map((q) => q.ask).filter((a, i, xs) => a.trim() && xs.indexOf(a) === i).slice(0, max)
+}

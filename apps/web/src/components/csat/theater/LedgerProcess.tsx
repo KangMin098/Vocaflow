@@ -5,7 +5,7 @@
 // PROCESS_V2 학습자 과정 — 답을 고르기 전에 원장(기준 v2.2)의 들머리 → 걸음을 손 동작으로 한다(PROCESS_V2 §1 · §6 · §7 · §8).
 //   · 들머리: 원장 `entry` 한 줄 + 갈래 물음(`entry.branches[].ask`)을 하나씩 「예/아니요」로 고른다 → 따를 걸음이 정해진다.
 //   · 걸음: 원장 `method[i].step` 을 하나씩 보이고, 그 걸음이 겨누는 문장(1~2개)을 짚는다. 걸음은 차례로 하나씩 나타난다.
-//   · 선지(children = JudgeFirst)는 걸음 뒤에 열린다. 잠긴 동안에도 「걸음 건너뛰고 선지 열기」 가 늘 보인다(건너뜀은 기록).
+//   · 선지(children = JudgeFirst)는 걸음 뒤에 열린다. 잠긴 동안에도 맨 앞 「선지로 건너뛰기」 링크가 늘 있다(Tab 첫 자리 · 건너뜀은 기록).
 //   · 비계 §6: full = 걸음 전부 · folded = 접힘(펼칠 수 있음) · none = 걸음 없음. 걸음을 받은 시도는 숙달에 넣지 않는다.
 //   · 걸음 입력은 맞음/틀림을 알려 주지 않는다(정답 보호 · 점수 없음). 화면의 방법 글자는 모두 원장에서 온다.
 import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
@@ -40,6 +40,8 @@ export interface LedgerProcessProps {
   pickPointer?: string
   /** 걸음이 진행 중인가(선지가 아직 잠겼나) — 화면이 문제지 누름을 걸음으로 보낼지 정한다 */
   onActive?: (active: boolean) => void
+  /** 걸음마다 짚은 문장(걸음 순서) — 바뀔 때마다. 공개 뒤 「내가 짚은 곳 ↔ 근거 자리」 에 쓴다 */
+  onPicks?: (picks: number[][]) => void
   /** 걸음을 받았나(숙달 미산입) — 바뀔 때마다 */
   onScaffold?: (received: boolean) => void
   disabled?: boolean
@@ -47,7 +49,7 @@ export interface LedgerProcessProps {
   children: ReactNode
 }
 
-export function LedgerProcess({ criteria, sentences, mode, givenFirst = false, pickPointer = PICK_POINTER, tap = null, onActive, onScaffold, disabled = false, children }: LedgerProcessProps) {
+export function LedgerProcess({ criteria, sentences, mode, givenFirst = false, pickPointer = PICK_POINTER, tap = null, onActive, onPicks, onScaffold, disabled = false, children }: LedgerProcessProps) {
   const [expanded, setExpanded] = useState(false)
   const [answers, setAnswers] = useState<BranchAnswer[]>([])
   const [step, setStep] = useState(0)
@@ -75,6 +77,7 @@ export function LedgerProcess({ criteria, sentences, mode, givenFirst = false, p
     track({ name: 'csat_process_step', props: { action, step: o.step ?? -1, total, answer: o.answer ?? 'none', mode, counted: action === 'expand' ? false : counted } })
 
   useEffect(() => onScaffold?.(received), [onScaffold, received])
+  useEffect(() => onPicks?.(picks), [onPicks, picks])
   useEffect(() => onActive?.(locked || inSteps), [onActive, locked, inSteps])
 
   // 걸음이 바뀌면 새 걸음 제목으로 초점을 옮긴다(§8) — 첫 화면에서는 옮기지 않는다
@@ -148,6 +151,12 @@ export function LedgerProcess({ criteria, sentences, mode, givenFirst = false, p
 
   return (
     <div className={styles.process} data-testid="ledger-process" data-mode={mode} data-counted={counted}>
+      {/* 건너뛰기 링크 — 걸음 맨 앞 Tab 한 자리. 누르면 선지가 열리고 초점이 선지로 간다(건너뜀은 기록) */}
+      {locked || inSteps ? (
+        <button type="button" className={styles.skipLink} onClick={skip} disabled={disabled} data-testid="ledger-skip">
+          선지로 건너뛰기
+        </button>
+      ) : null}
       {mode === 'folded' && !expanded ? (
         <div className={styles.fold}>
           <button type="button" className={gate.gateQuiet} aria-expanded={false} aria-controls="ledger-steps" onClick={expand} disabled={disabled} data-testid="ledger-expand">
@@ -198,7 +207,7 @@ export function LedgerProcess({ criteria, sentences, mode, givenFirst = false, p
                         <p className={`${styles.note} break-keep`} id={`ledger-step-${k}-hint`}>이 걸음이 겨누는 문장을 짚으세요(한두 문장). 다시 누르면 풀려요.</p>
                         {sentences.length && pickPointer ? <p className={`${styles.note} break-keep`} data-testid="ledger-pick-pointer">{pickPointer}</p> : null}
                         {sentences.length ? (
-                          <div className={gate.gateSentences} role="group" aria-label="짚을 문장 — 화살표로 옮기고 Space 로 짚어요" aria-describedby={`ledger-step-${k}-hint`} onKeyDown={onPickKey} data-testid="ledger-picks">
+                          <div className={gate.gateSentences} role="group" aria-label="짚을 문장 — 화살표로 옮기고 Space 로 짚어요" aria-describedby={`ledger-step-${k}-hint`} onKeyDown={onPickKey} data-roving="" data-testid="ledger-picks">
                             {sentences.map((chars, i) => (
                               <button key={i} ref={(el) => { pickRefs.current[i] = el }} type="button" tabIndex={i === at ? 0 : -1} className={styles.pick} aria-pressed={curPicks.includes(i)} disabled={disabled} onFocus={() => setCursor(i)} onClick={() => pick(i)} data-testid={`ledger-pick-${i}`}>
                                 <span className={`${styles.pickLabel} break-keep`}>{pickLabel(i, givenFirst)}</span>
@@ -227,10 +236,7 @@ export function LedgerProcess({ criteria, sentences, mode, givenFirst = false, p
 
       {locked ? (
         <div className={styles.locked} aria-disabled="true" data-testid="ledger-locked">
-          <p className="break-keep">선지는 걸음을 마치면 열려요.</p>
-          <button type="button" className={gate.gateQuiet} onClick={skip} disabled={disabled} data-testid="ledger-skip">
-            걸음 건너뛰고 선지 열기
-          </button>
+          <p className="break-keep">선지는 걸음을 마치면 열려요. 맨 위 「선지로 건너뛰기」로 바로 열 수 있어요.</p>
         </div>
       ) : (
         <div ref={optionsRef} tabIndex={-1} className={styles.options} data-testid="ledger-options">

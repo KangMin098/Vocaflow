@@ -157,7 +157,8 @@ async function press(id: string) {
   const el = await until(id)
   expect(['BUTTON', 'A']).toContain(el.tagName)
   expect((el as HTMLButtonElement).disabled ?? false).toBe(false)
-  expect(Number(el.getAttribute("tabindex") ?? 0)).toBeGreaterThanOrEqual(0)
+  // 단추 묶음(roving · data-roving)의 칸은 Tab 한 자리 + 화살표로 닿는다 — 그 밖은 저마다 Tab 자리여야 한다
+  if (!el.closest('[data-roving]')) expect(Number(el.getAttribute("tabindex") ?? 0)).toBeGreaterThanOrEqual(0)
   el.focus()
   expect(document.activeElement).toBe(el)
   await act(async () => {
@@ -245,6 +246,8 @@ describe('기출 묶음 — 키보드만으로 완주', () => {
     expect(q('bundle-take-cases')!.textContent).toContain('학교의 결정은 배경이다')
     expect(q('bundle-take-cases')!.querySelector('[data-k="trap"]')).toBeNull()
     expect(q('bundle-take-cases')!.querySelector('[data-k="but"]')).not.toBeNull()
+    // 네 번째 줄 — 오답은 이 물음으로(원장 ask)
+    expect(q('bundle-take-cases')!.querySelector('[data-k="ask"]')!.textContent).toContain('선지 동사가 글쓴이가 부탁한 동사와 같은가?')
     await press('bundle-take-save')
     expect(store.formulas[0]).toMatchObject({ text: '글쓴이가 받는 이에게 바라는 일이 목적. 이미 된 일을 걸러 내고 시키는 행동을 잡는다.', type: 'R-PURPOSE', sources: ['2026#18'], cases: { '2026#18': '학교의 결정은 배경이다' } })
     await press('bundle-take-next')

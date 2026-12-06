@@ -1,0 +1,505 @@
+{
+ "_meta": {
+  "source": "scripts/csat/method/m5/fit-all.json",
+  "note": "fit=조건 밖 문항의 유형 · 돌아갈 뿌리만(정답 · 근거 · 조건 문장 없음). 공개 뒤 띠에만 쓴다.",
+  "n": 124
+ },
+ "items": {
+  "2014A#23": {
+   "type": "R-PURPOSE",
+   "root": "R1"
+  },
+  "2014A#28": {
+   "type": "R-VOCAB",
+   "root": "R2"
+  },
+  "2014A#30": {
+   "type": "R-NOTICE",
+   "root": "R4"
+  },
+  "2014A#42": {
+   "type": "X-BLANK",
+   "root": "R1"
+  },
+  "2014A#43": {
+   "type": "X-ORDER",
+   "root": "R3"
+  },
+  "2014B#23": {
+   "type": "R-GIST",
+   "root": "R1"
+  },
+  "2014B#25": {
+   "type": "R-TITLE",
+   "root": "R1"
+  },
+  "2014B#30": {
+   "type": "R-FACT",
+   "root": "R4"
+  },
+  "2014B#44": {
+   "type": "X-REFER",
+   "root": "R4"
+  },
+  "2015#22": {
+   "type": "R-TITLE",
+   "root": "R1"
+  },
+  "2015#23": {
+   "type": "R-TITLE",
+   "root": "R1"
+  },
+  "2015#26": {
+   "type": "R-NOTICE",
+   "root": "R4"
+  },
+  "2015#29": {
+   "type": "R-REFER",
+   "root": "R4"
+  },
+  "2015#30": {
+   "type": "R-VOCAB",
+   "root": "R2"
+  },
+  "2015#35": {
+   "type": "R-IRRELEVANT",
+   "root": "R3"
+  },
+  "2015#37": {
+   "type": "R-ORDER",
+   "root": "R3"
+  },
+  "2015#40": {
+   "type": "R-SUMMARY",
+   "root": "R1"
+  },
+  "2015#42": {
+   "type": "X-BLANK",
+   "root": "R1"
+  },
+  "2015#45": {
+   "type": "X-FACT",
+   "root": "R4"
+  },
+  "2016#21": {
+   "type": "R-GIST",
+   "root": "R1"
+  },
+  "2016#25": {
+   "type": "R-FACT",
+   "root": "R4"
+  },
+  "2016#26": {
+   "type": "R-NOTICE",
+   "root": "R4"
+  },
+  "2016#27": {
+   "type": "R-NOTICE",
+   "root": "R4"
+  },
+  "2016#29": {
+   "type": "R-VOCAB",
+   "root": "R2"
+  },
+  "2016#31": {
+   "type": "R-BLANK",
+   "root": "R1"
+  },
+  "2016#32": {
+   "type": "R-BLANK",
+   "root": "R1"
+  },
+  "2016#33": {
+   "type": "R-BLANK",
+   "root": "R1"
+  },
+  "2016#35": {
+   "type": "R-ORDER",
+   "root": "R3"
+  },
+  "2016#36": {
+   "type": "R-ORDER",
+   "root": "R3"
+  },
+  "2016#38": {
+   "type": "R-INSERT",
+   "root": "R3"
+  },
+  "2016#39": {
+   "type": "R-IRRELEVANT",
+   "root": "R1"
+  },
+  "2016#40": {
+   "type": "R-SUMMARY",
+   "root": "R1"
+  },
+  "2016#41": {
+   "type": "X-TITLE",
+   "root": "R1"
+  },
+  "2016#45": {
+   "type": "X-FACT",
+   "root": "R4"
+  },
+  "2017#26": {
+   "type": "R-NOTICE",
+   "root": "R4"
+  },
+  "2017#28": {
+   "type": "R-GRAMMAR",
+   "root": "R4"
+  },
+  "2017#29": {
+   "type": "R-VOCAB",
+   "root": "R2"
+  },
+  "2017#33": {
+   "type": "R-BLANK",
+   "root": "R2"
+  },
+  "2018#23": {
+   "type": "R-TITLE",
+   "root": "R1"
+  },
+  "2018#25": {
+   "type": "R-FACT",
+   "root": "R4"
+  },
+  "2018#32": {
+   "type": "R-BLANK",
+   "root": "R1"
+  },
+  "2019#25": {
+   "type": "R-CHART",
+   "root": "R4"
+  },
+  "2019#26": {
+   "type": "R-FACT",
+   "root": "R4"
+  },
+  "2019#27": {
+   "type": "R-NOTICE",
+   "root": "R4"
+  },
+  "2019#34": {
+   "type": "R-BLANK",
+   "root": "R1"
+  },
+  "2020#24": {
+   "type": "R-TITLE",
+   "root": "R1"
+  },
+  "2020#26": {
+   "type": "R-FACT",
+   "root": "R4"
+  },
+  "2021#26": {
+   "type": "R-FACT",
+   "root": "R4"
+  },
+  "2021#27": {
+   "type": "R-NOTICE",
+   "root": "R4"
+  },
+  "2022#24": {
+   "type": "R-TITLE",
+   "root": "R1"
+  },
+  "2022#37": {
+   "type": "R-ORDER",
+   "root": "R3"
+  },
+  "2022#38": {
+   "type": "R-INSERT",
+   "root": "R3"
+  },
+  "2023#26": {
+   "type": "R-FACT",
+   "root": "R2"
+  },
+  "2023#32": {
+   "type": "R-BLANK",
+   "root": "R1"
+  },
+  "2023#43": {
+   "type": "X-ORDER",
+   "root": "R3"
+  },
+  "2024#26": {
+   "type": "R-FACT",
+   "root": "R4"
+  },
+  "2024#33": {
+   "type": "R-BLANK",
+   "root": "R3"
+  },
+  "2024#34": {
+   "type": "R-BLANK",
+   "root": "R1"
+  },
+  "2024#39": {
+   "type": "R-INSERT",
+   "root": "R3"
+  },
+  "2025#18": {
+   "type": "R-PURPOSE",
+   "root": "R1"
+  },
+  "2025#26": {
+   "type": "R-FACT",
+   "root": "R4"
+  },
+  "2025#29": {
+   "type": "R-GRAMMAR",
+   "root": "R4"
+  },
+  "2025#31": {
+   "type": "R-BLANK",
+   "root": "R1"
+  },
+  "2026#25": {
+   "type": "R-CHART",
+   "root": "R4"
+  },
+  "2026#26": {
+   "type": "R-FACT",
+   "root": "R4"
+  },
+  "2026#27": {
+   "type": "R-NOTICE",
+   "root": "R4"
+  },
+  "2026#29": {
+   "type": "R-GRAMMAR",
+   "root": "R4"
+  },
+  "M1809#25": {
+   "type": "R-FACT",
+   "root": "R4"
+  },
+  "M1809#26": {
+   "type": "R-NOTICE",
+   "root": "R4"
+  },
+  "M1809#29": {
+   "type": "R-VOCAB",
+   "root": "R2"
+  },
+  "M1809#39": {
+   "type": "R-INSERT",
+   "root": "R3"
+  },
+  "M1809#42": {
+   "type": "X-BLANK",
+   "root": "R1"
+  },
+  "M2006#28": {
+   "type": "R-NOTICE",
+   "root": "R4"
+  },
+  "M2006#29": {
+   "type": "R-GRAMMAR",
+   "root": "R4"
+  },
+  "M2006#32": {
+   "type": "R-BLANK",
+   "root": "R1"
+  },
+  "M2106#18": {
+   "type": "R-PURPOSE",
+   "root": "R1"
+  },
+  "M2106#26": {
+   "type": "R-FACT",
+   "root": "R4"
+  },
+  "M2106#29": {
+   "type": "R-GRAMMAR",
+   "root": "R4"
+  },
+  "M2106#32": {
+   "type": "R-BLANK",
+   "root": "R1"
+  },
+  "M2109#18": {
+   "type": "R-PURPOSE",
+   "root": "R1"
+  },
+  "M2109#24": {
+   "type": "R-TITLE",
+   "root": "R1"
+  },
+  "M2109#25": {
+   "type": "R-CHART",
+   "root": "R4"
+  },
+  "M2109#31": {
+   "type": "R-BLANK",
+   "root": "R1"
+  },
+  "M2109#41": {
+   "type": "X-TITLE",
+   "root": "R1"
+  },
+  "M2206#26": {
+   "type": "R-FACT",
+   "root": "R2"
+  },
+  "M2206#27": {
+   "type": "R-NOTICE",
+   "root": "R4"
+  },
+  "M2206#29": {
+   "type": "R-GRAMMAR",
+   "root": "R4"
+  },
+  "M2206#34": {
+   "type": "R-BLANK",
+   "root": "R1"
+  },
+  "M2206#35": {
+   "type": "R-IRRELEVANT",
+   "root": "R1"
+  },
+  "M2206#39": {
+   "type": "R-INSERT",
+   "root": "R3"
+  },
+  "M2206#43": {
+   "type": "X-ORDER",
+   "root": "R3"
+  },
+  "M2209#26": {
+   "type": "R-FACT",
+   "root": "R4"
+  },
+  "M2209#27": {
+   "type": "R-NOTICE",
+   "root": "R4"
+  },
+  "M2209#28": {
+   "type": "R-NOTICE",
+   "root": "R4"
+  },
+  "M2209#38": {
+   "type": "R-INSERT",
+   "root": "R3"
+  },
+  "M2209#39": {
+   "type": "R-INSERT",
+   "root": "R3"
+  },
+  "M2209#45": {
+   "type": "X-FACT",
+   "root": "R4"
+  },
+  "M2306#34": {
+   "type": "R-BLANK",
+   "root": "R2"
+  },
+  "M2309#18": {
+   "type": "R-PURPOSE",
+   "root": "R1"
+  },
+  "M2309#27": {
+   "type": "R-NOTICE",
+   "root": "R4"
+  },
+  "M2309#34": {
+   "type": "R-BLANK",
+   "root": "R1"
+  },
+  "M2406#30": {
+   "type": "R-VOCAB",
+   "root": "R2"
+  },
+  "M2406#32": {
+   "type": "R-BLANK",
+   "root": "R2"
+  },
+  "M2409#34": {
+   "type": "R-BLANK",
+   "root": "R2"
+  },
+  "M2409#39": {
+   "type": "R-INSERT",
+   "root": "R3"
+  },
+  "M2409#42": {
+   "type": "X-VOCAB",
+   "root": "R2"
+  },
+  "M2506#42": {
+   "type": "X-VOCAB",
+   "root": "R2"
+  },
+  "M2509#24": {
+   "type": "R-TITLE",
+   "root": "R1"
+  },
+  "M2509#26": {
+   "type": "R-FACT",
+   "root": "R4"
+  },
+  "M2509#27": {
+   "type": "R-NOTICE",
+   "root": "R4"
+  },
+  "M2509#39": {
+   "type": "R-INSERT",
+   "root": "R3"
+  },
+  "M2606#27": {
+   "type": "R-NOTICE",
+   "root": "R4"
+  },
+  "M2606#31": {
+   "type": "R-BLANK",
+   "root": "R1"
+  },
+  "M2606#35": {
+   "type": "R-IRRELEVANT",
+   "root": "R1"
+  },
+  "M2609#26": {
+   "type": "R-FACT",
+   "root": "R4"
+  },
+  "M2609#27": {
+   "type": "R-NOTICE",
+   "root": "R4"
+  },
+  "M2609#32": {
+   "type": "R-BLANK",
+   "root": "R2"
+  },
+  "M2609#33": {
+   "type": "R-BLANK",
+   "root": "R1"
+  },
+  "M2609#34": {
+   "type": "R-BLANK",
+   "root": "R1"
+  },
+  "M2706#26": {
+   "type": "R-FACT",
+   "root": "R4"
+  },
+  "M2706#31": {
+   "type": "R-BLANK",
+   "root": "R1"
+  },
+  "M2706#32": {
+   "type": "R-BLANK",
+   "root": "R2"
+  },
+  "M2706#38": {
+   "type": "R-INSERT",
+   "root": "R3"
+  },
+  "M2706#44": {
+   "type": "X-REFER",
+   "root": "R4"
+  }
+ }
+}

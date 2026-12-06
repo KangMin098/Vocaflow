@@ -5,7 +5,7 @@
 //   남기는 칸: essence.text · entry.{text, alt.text, branches[].{ask, then_method_index}, otherwise.then_method_index}
 //             · method[].{step, group} · conditions[].{when, then} · lure_questions[].{ask, group} · myths[].{myth, verdict}
 //             · neighbor.{types, split} · provisional(extra.provisional)
-//             · takeaway.{core, method, line, but, fill?}(takeaway-v2.json — line = core + ' ' + method 를 여기서 짓는다)
+//             · takeaway.{core, method, line, but, ask, fill?, provisional?, shown_as?}(takeaway-v2.json — line = core + ' ' + method 를 여기서 짓는다)
 //   버리는 칸(내부 전용 — SURFACE_MAP 「원장 위치」): n · pct · ids · basis · v1 · v2 · weak · why_changed · roots · extra · myths[].numbers/note
 //             · dropped/absorbed_conditions · from_conditions · count_basis
 //   재실행 안전: 같은 입력이면 같은 출력(키 순서 고정). `--check` 는 파일을 쓰지 않고 다르면 exit 1.
@@ -38,24 +38,36 @@ const learner = (where, v) => {
   return s
 }
 
-// 가져갈 한 줄(takeaway-v2) — 마디마다 한글 20음절 이하 · 틀 낱말 금지 · 「단,」 은 조건문 · 비울 낱말은 한 줄에 한 번씩
+// 가져갈 한 줄(takeaway-v2 · INBOX 18:15 ⓐ) — 본질 20음절 안팎(24 이하) · 방법 25음절 안팎(30 이하) · 틀 낱말 · 분석 용어 금지
+//   · 「단,」 은 조건문 · ask(오답은 이 물음으로)는 한 문장 물음 · 비울 낱말은 한 줄에 한 번씩
+//   · provisional(표본 0) 유형은 shown_as 형제 유형이 있어야 한다 — 화면은 형제 한 줄을 쓴다
+const TAKEAWAY_MAX = { core: 24, method: 30 }
+const JARGON = /역접|축|성분|층위|대응 문장|표지/
 const takeawayProblems = []
 function takeawayOf(id) {
   const t = takeawaySrc[id]
   const core = learner(`${id}.takeaway.core`, t?.core)
   const method = learner(`${id}.takeaway.method`, t?.method)
   const but = learner(`${id}.takeaway.but`, t?.but)
-  if (!core || !method || !but) {
-    takeawayProblems.push(`${id}: takeaway core · method · but 중 빈 칸`)
+  const ask = learner(`${id}.takeaway.ask`, t?.ask)
+  if (!core || !method || !but || !ask) {
+    takeawayProblems.push(`${id}: takeaway core · method · but · ask 중 빈 칸`)
     return null
   }
   const line = `${core} ${method}`
-  for (const part of [core, method]) {
-    if (part.replace(/[^가-힣]/g, '').length > 20) takeawayProblems.push(`${id}: 마디가 20음절을 넘는다 — ${part}`)
+  for (const [k, part] of [['core', core], ['method', method]]) {
+    if (part.replace(/[^가-힣]/g, '').length > TAKEAWAY_MAX[k]) takeawayProblems.push(`${id}: ${k} 가 ${TAKEAWAY_MAX[k]}음절을 넘는다 — ${part}`)
     if (/기준|누적/.test(part)) takeawayProblems.push(`${id}: 틀 낱말 — ${part}`)
   }
+  for (const part of [core, method, but, ask]) if (JARGON.test(part)) takeawayProblems.push(`${id}: 분석 용어 — ${part}`)
   if (!/(면|도), /.test(but)) takeawayProblems.push(`${id}: 「단,」 이 조건문이 아니다 — ${but}`)
-  const out = { core, method, line, but }
+  if (!ask.endsWith('?') || ask.slice(0, -1).includes('?')) takeawayProblems.push(`${id}: ask 는 물음 한 문장 — ${ask}`)
+  const out = { core, method, line, but, ask }
+  if (t.provisional === true) {
+    const sib = str(t.shown_as)
+    if (!sib || !takeawaySrc[sib] || takeawaySrc[sib].provisional) takeawayProblems.push(`${id}: 잠정 유형에 쓸 형제(shown_as)가 없다`)
+    else Object.assign(out, { provisional: true, shown_as: sib })
+  }
   if (t.fill) {
     const holes = arr(t.fill.holes).map(str)
     if (holes.length !== 2 || !holes[0] || !holes[1]) takeawayProblems.push(`${id}: fill.holes 는 두 개`)

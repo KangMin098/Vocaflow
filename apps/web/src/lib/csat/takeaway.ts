@@ -5,6 +5,8 @@
 //     (`docs/csat-learner/method/takeaway-v2.json` → `scripts/csat/method/m5/build-ledger.mjs` → `method/ledger/criteria.json`)을 읽기만 한다.
 //     이 파일에 한 줄 글자를 두지 않는다 — 원장에 takeaway 가 없는 유형은 한 줄이 없다(`takeawayOf` → null, 회귀가 26유형을 강제).
 //   · 한 줄 = `core`(본질 — 출제자가 무엇을 만드는가를 학습자 말로) + ' ' + `method`(원장 첫 두 걸음). 마디마다 한글 20음절 이하.
+//   · `ask`  — 「오답은 이 물음으로」: 그 유형 오답 물음 1위를 한 문장으로(INBOX 18:15 ⓐ3). 화면 한 줄 = 본질 · 방법 · 단, · 이 물음 네 줄.
+//   · 잠정(`provisional` · 표본 0) 유형은 화면에 제 줄을 내지 않고 `shown_as` 형제 유형의 한 줄을 쓴다(ⓐ2 — X-BLANK2 → R-BLANK2).
 //   · `but`  — 원장의 가장 큰 갈래 물음 · 조건 하나를 「…면, …」 조건문으로. 조건 없는 요령을 한 줄로 삼지 않는다.
 //   · `fill` — 채우기 재료(묶음이 있는 유형): 비울 낱말 둘(본질 마디에서 하나 · 방법 마디에서 하나) · 틀린 조각과 「왜 아닌지」.
 //   · 묶음 강의 후렴 · 문항 강의 맺음은 이 한 줄과 글자까지 같다(회귀).
@@ -38,6 +40,8 @@ export interface Takeaway {
   method: string
   line: string
   but: string
+  /** 오답은 이 물음으로 — 유형 오답 물음 1위 한 문장 */
+  ask: string
   fill?: TakeawayFill
   criteria?: TakeawayCriteria
 }
@@ -51,8 +55,9 @@ export function ledgerTakeaway(raw: unknown): Takeaway | null {
   const core = str(raw.core)
   const method = str(raw.method)
   const but = str(raw.but)
-  if (!core || !method || !but) return null
-  const out: Takeaway = { core, method, line: `${core} ${method}`, but }
+  const ask = str(raw.ask)
+  if (!core || !method || !but || !ask) return null
+  const out: Takeaway = { core, method, line: `${core} ${method}`, but, ask }
   const fill = raw.fill
   if (isObj(fill) && Array.isArray(fill.holes) && fill.holes.length === 2) {
     const h0 = str(fill.holes[0])
@@ -69,13 +74,31 @@ export function ledgerTakeaway(raw: unknown): Takeaway | null {
   return out
 }
 
-/** 26유형 — 키는 csat_items.type_id. 원장에 takeaway 가 있는 유형만 들어온다. */
+const LEDGER_TYPES: Record<string, unknown> = ACTIVE_LEDGER?.types ?? {}
+
+/** 화면에 낼 원장 takeaway 칸 — 잠정 유형은 형제(`shown_as`)의 칸(형제도 잠정이면 없음) */
+function shownTakeawayRaw(id: string): unknown {
+  const t = LEDGER_TYPES[id]
+  const raw = isObj(t) ? t.takeaway : null
+  if (!isObj(raw) || raw.provisional !== true) return raw
+  const sib = typeof raw.shown_as === 'string' ? LEDGER_TYPES[raw.shown_as] : null
+  const sibRaw = isObj(sib) ? sib.takeaway : null
+  return isObj(sibRaw) && sibRaw.provisional !== true ? sibRaw : null
+}
+
+/** 26유형 — 키는 csat_items.type_id. 원장에 takeaway 가 있는 유형만 들어온다(잠정 유형은 형제 한 줄). */
 export const TAKEAWAYS: Record<string, Takeaway> = Object.fromEntries(
-  Object.entries(ACTIVE_LEDGER?.types ?? {}).flatMap(([id, t]) => {
-    const tk = isObj(t) ? ledgerTakeaway(t.takeaway) : null
+  Object.keys(LEDGER_TYPES).flatMap((id) => {
+    const tk = ledgerTakeaway(shownTakeawayRaw(id))
     return tk ? [[id, tk] as const] : []
   }),
 )
+
+/** 잠정(표본 0) 유형인가 — 화면은 형제 한 줄을 쓰고 있다 */
+export function isProvisionalTakeaway(typeId: string): boolean {
+  const t = LEDGER_TYPES[typeId]
+  return isObj(t) && isObj(t.takeaway) && t.takeaway.provisional === true
+}
 
 /**
  * 옛 v1 한 줄(2026-12-06 17:55 전) → 유형. 그 글자로 저장된 「내 기준」을 지우거나 고치지 않고 같은 유형 묶음으로 읽기 위한 얼린 표.
@@ -102,6 +125,32 @@ export const LEGACY_V1_LINES: Readonly<Record<string, readonly string[]>> = {
   '안내문은 대상 · 조건 · 숫자로 이뤄진다. 선지 항목을 안내문 항목에 하나씩 맞댄다.': ['R-NOTICE'],
   '선지는 지문 진술의 한 성분을 바꾼다. 주체 · 대상 · 행동 · 때를 하나씩 맞댄다.': ['R-FACT', 'X-FACT'],
   '선지는 도표 값을 비교 · 순위로 말한다. 범주와 단위를 확인하고 직접 계산한다.': ['R-CHART'],
+}
+
+/**
+ * 18:15 말 고침 전 v2 한 줄(2026-12-06 18:20~) → 유형. 그 사이 저장된 「내 기준」 호환용 얼린 표. 새 글자를 더하지 않는다.
+ */
+export const LEGACY_V2_DRAFT_LINES: Readonly<Record<string, readonly string[]>> = {
+  '빈칸은 지문 여러 곳의 말을 한 말로 합친 자리. 대조 · 부정 말로 방향을 잡고 같은 뜻 문장에 맞댄다.': ['R-BLANK'],
+  '두 빈칸에는 서로 다른 관계 말이 빠졌다. 칸 앞뒤가 같은 쪽인지 가르고 예시 · 결론을 본다.': ['R-BLANK2'],
+  '어긋난 선지는 도표 값의 크기 · 방향 · 범위를 바꾼다. 비교한 두 값을 찾고 묶은 진술은 쪼개 가른다.': ['R-CHART'],
+  '필자가 직접 내린 판단이 주장. 남의 말을 걸러 내고 역접 뒤 찬반 방향을 잡는다.': ['R-CLAIM'],
+  '어긋난 선지는 지문 사실의 한 성분을 바꾼 것. 선지를 때 · 곳 · 행동으로 쪼개 같은 종류끼리 맞댄다.': ['R-FACT'],
+  '어긋난 밑줄은 자리 구조와 맞지 않는 꼴. 밑줄 앞뒤로 올 꼴을 정하고 절 안 빈 자리를 센다.': ['R-GRAMMAR'],
+  '밑줄은 글의 축 한쪽을 비유로 감싼 말. 밑줄 앞뒤 풀이로 뜻을 정하고 결론 문장과 맞댄다.': ['R-IMPLY'],
+  '빠진 문장 자리에는 앞뒤 고리에 틈이 남는다. 지시어가 받을 대상을 찾고 끊긴 자리를 표시한다.': ['R-INSERT'],
+  '끼운 문장은 같은 소재의 다른 측면을 말한다. 앞 두 문장으로 축을 정하고 문장마다 축을 맞댄다.': ['R-IRRELEVANT'],
+  '어긋난 선지는 안내 항목 값 하나를 바꾼다. 선지 값을 같은 항목 값에 대고 종류대로 맞댄다.': ['R-NOTICE'],
+  '단락 머리가 받을 말은 앞 단락 끝에 숨어 있다. 지시어로 받을 말을 찾고 연결사로 방향을 맞춘다.': ['R-ORDER'],
+  '요약문 두 칸은 결론 두 성분을 바꿔 쓴 말. 칸마다 대응 문장을 찾아 뜻과 평가 방향을 맞댄다.': ['R-SUMMARY'],
+  '제목은 글의 축을 짧게 줄이거나 비튼 말. 결론에서 대상과 방향을 가르고 역접 뒤를 잡는다.': ['R-TITLE'],
+  '되풀이되는 대상과 필자 관점을 묶은 말이 주제. 결론에서 대상과 관점을 가르고 꺾인 뒤를 본다.': ['R-TOPIC'],
+  '어긋난 낱말은 문맥과 거꾸로 가는 하나. 앞뒤로 방향을 정하고 결론과 같은 쪽인지 가른다.': ['R-VOCAB'],
+  '장문 빈칸은 긴 글의 결론을 한 말로 합친 자리. 앞 대조로 방향을 잡고 두 문단 같은 뜻에 맞댄다.': ['X-BLANK'],
+  '장문 두 빈칸에는 서로 다른 관계 말이 빠졌다. 칸 앞뒤가 같은 쪽인지 가르고 두 문단 뜻에 맞댄다.': ['X-BLANK2'],
+  '장문 선지는 이야기 사건의 한 성분을 바꾼다. 누가 무엇을 했는지 장면에 대고 부정 표지를 본다.': ['X-FACT'],
+  '섞인 단락은 사건이 일어난 차례를 감췄다. 단락 첫 시간 낱말과 때 · 장소 표지로 앞뒤를 정한다.': ['X-ORDER'],
+  '장문 제목은 글 전체의 축을 하나로 줄인 말. 끝 단락 결론으로 요점을 잡고 비유는 풀어 맞댄다.': ['X-TITLE'],
 }
 
 export function takeawayOf(typeId: string | null | undefined): Takeaway | null {
@@ -143,7 +192,7 @@ export function takeawayTagSeed(typeId: string, t: Takeaway): string {
 export function takeawayTypesOfLine(text: string): string[] {
   const t = text.trim()
   const now = Object.entries(TAKEAWAYS).flatMap(([id, x]) => (x.line === t ? [id] : []))
-  return now.length ? now : [...(LEGACY_V1_LINES[t] ?? [])]
+  return now.length ? now : [...(LEGACY_V1_LINES[t] ?? LEGACY_V2_DRAFT_LINES[t] ?? [])]
 }
 
 /** 묶음에서 저장한 기준인가 — 저장 글이 26유형 가져갈 한 줄(지금 또는 옛 v1)과 같다(지시문 7 §5: 재확인에서 판단 뒤에만 보인다) */

@@ -169,6 +169,9 @@ describe('허용 이벤트 목록', () => {
     // 2026-12-04 — 기출 묶음 샘플(스위치 뒤). DB 허용 목록(funnel_events_event_check) 추가는 승인 대기 — 그 전에는 서버 insert 가 경고만 남긴다
     'csat_bundle_step',
     'csat_process_step',
+    // 2026-12-06 — 뿌리 화면 · 전이 연결(INBOX 18:15 ⓑ #6). DB 허용 목록은 method/DB_APPLY_PLAN.md(승인 대기)
+    'csat_root_selected',
+    'csat_transfer_link_opened',
     'csat_contrast_viewed',
     'csat_path_chosen',
     'csat_item_back',

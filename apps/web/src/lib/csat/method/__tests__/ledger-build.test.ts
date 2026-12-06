@@ -60,14 +60,19 @@ describe('화면 원천이 원장에서 온다', () => {
   })
 
   it('가져갈 한 줄: 한 줄 · 「단,」 · 채우기가 모두 원장 takeaway 칸에서 온다(INBOX 17:55)', () => {
-    const types = built.types as Record<string, { takeaway?: { core: string; method: string; line: string; but: string; fill?: unknown } }>
+    const types = built.types as Record<string, { takeaway?: { core: string; method: string; line: string; but: string; ask: string; fill?: unknown; provisional?: boolean; shown_as?: string } }>
     for (const id of TYPES) {
       const t = takeawayOf(id)!
-      const k = types[id].takeaway!
+      const own = types[id].takeaway!
+      expect(own.ask, id).toMatch(/\?$/)
+      // 잠정(표본 0) 유형은 원장에 제 줄을 「잠정」으로 두고 화면은 형제 한 줄(INBOX 18:15 ⓐ2)
+      const k = own.provisional ? types[own.shown_as!].takeaway! : own
+      if (own.provisional) expect(id).toBe('X-BLANK2')
       expect(k, id).toBeDefined()
       expect(t.line, id).toBe(k.line)
       expect(k.line, id).toBe(`${k.core} ${k.method}`)
       expect(t.but, id).toBe(k.but)
+      expect(t.ask, id).toBe(k.ask)
       expect(t.fill, id).toEqual(k.fill)
       expect(t, id).toMatchObject(TAKEAWAYS[id])
       expect(t.criteria?.essence, id).toBe(getCriteria(id)!.essence)

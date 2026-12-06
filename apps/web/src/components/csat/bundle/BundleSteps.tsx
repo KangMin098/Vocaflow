@@ -9,6 +9,7 @@ import { createContext, Fragment, useCallback, useContext, useEffect, useRef, us
 
 import { JudgeFirst, type JudgeCommit, type JudgeConfidence } from '@/components/csat/theater/JudgeFirst'
 import { LedgerProcess } from '@/components/csat/theater/LedgerProcess'
+import { FitOutBand, PickVsEvidence } from '@/components/csat/theater/ProcessReveal'
 import { track } from '@/lib/analytics/client'
 import type { LearnerCatalog } from '@/lib/csat/session/catalog'
 import type { Criterion } from '@/lib/csat/attempts/criterion'
@@ -18,7 +19,8 @@ import { hashTag } from '@/lib/csat/dissect'
 import { persistPrinciple } from '@/lib/csat/principle-save'
 import { updateDissectionRecord } from '@/lib/csat/session/store'
 import { getCriteria } from '@/lib/csat/method/ledger'
-import { type ScaffoldMode } from '@/lib/csat/method/process'
+import { fitOutOf } from '@/lib/csat/method/fit-out'
+import { lureAsksOf, pickedSpots, type ScaffoldMode } from '@/lib/csat/method/process'
 import { takeawayOf } from '@/lib/csat/takeaway'
 import { CIRCLED_N, TYPE_SCENE_BEATS, lureTapHit, pathOf, stampedTraps, transferOutcome, type BundlePath, type ContrastReveal, type ItemReveal, type PublicBundleItem } from '@/lib/csat/bundles/model'
 
@@ -156,6 +158,8 @@ export function StudyItem({ bundleId, typeId, item, index, firstOfType, recall =
   const onScaffold = useCallback((r: boolean) => { scaffolded.current = r }, [])
   const [stepsActive, setStepsActive] = useState(false)
   const [tap, setTap] = useState<{ n: number; seq: number } | null>(null)
+  // 걸음에서 짚은 문장 — 공개 뒤 「내가 짚은 곳 ↔ 근거 자리」(서버로 보내지 않는다 · 화면 대조만)
+  const [stepPicks, setStepPicks] = useState<number[][]>([])
 
   const open = async (o: JudgedOutcome, confidence: JudgeConfidence | null, skipped: boolean) => {
     const r = await fetchItemReveal(bundleId, item.slug)
@@ -200,7 +204,7 @@ export function StudyItem({ bundleId, typeId, item, index, firstOfType, recall =
 
   if (phase === 'recall') return <TakeawayScene typeId={typeId} mode="recall" onDone={() => setPhase('judge')} onSkip={() => setPhase('judge')} />
   if (phase === 'judge') {
-    const judge = <JudgeFirst steps sentences={item.sentences} phase="practice" underlines={item.underlines} pending={pending} error={error} selectedSentence={picked} onSentence={setPicked} onSubmit={(c) => void submit(c)} onSkip={() => void skip()} paperSide="right" paperPick={paperOn} paperStatus={paperOn ? paperStatus : null} barsHint={paperCatalog != null && !paperOn ? NO_PAPER_HINT : undefined} />
+    const judge = <JudgeFirst steps lureAsks={mode !== 'none' ? lureAsksOf(criteria) : undefined} sentences={item.sentences} phase="practice" underlines={item.underlines} pending={pending} error={error} selectedSentence={picked} onSentence={setPicked} onSubmit={(c) => void submit(c)} onSkip={() => void skip()} paperSide="right" paperPick={paperOn} paperStatus={paperOn ? paperStatus : null} barsHint={paperCatalog != null && !paperOn ? NO_PAPER_HINT : undefined} />
     return (
       <WithPaper catalog={paperCatalog} item={item} paperMain={paperStatus === 'ready'} cfg={{ onPick: pending ? undefined : (k) => (stepsActive ? setTap((t) => ({ n: k, seq: (t?.seq ?? 0) + 1 })) : setPicked((p) => (p === k ? null : k))), onStatus: setPaperStatus, mine: stepsActive ? null : picked }}>
       <div className={styles.panel} data-testid={`bundle-item-${index}`} data-phase="judge">
@@ -219,7 +223,7 @@ export function StudyItem({ bundleId, typeId, item, index, firstOfType, recall =
         )}
         <div className={styles.judgeWrap} data-first={!firstOfType} data-nopaper={paperCatalog != null && !paperOn}>
           {criteria && mode !== 'none' ? (
-            <LedgerProcess criteria={criteria} sentences={item.sentences} mode={mode} pickPointer={paperOn ? undefined : NO_PAPER_POINTER} tap={tap} onActive={setStepsActive} onScaffold={onScaffold} disabled={pending}>
+            <LedgerProcess criteria={criteria} sentences={item.sentences} mode={mode} pickPointer={paperOn ? undefined : NO_PAPER_POINTER} tap={tap} onActive={setStepsActive} onPicks={setStepPicks} onScaffold={onScaffold} disabled={pending}>
               {judge}
             </LedgerProcess>
           ) : judge}
@@ -244,6 +248,8 @@ export function StudyItem({ bundleId, typeId, item, index, firstOfType, recall =
   return (
     <WithPaper catalog={paperCatalog} item={item} cfg={pathPaper}>
     <div className={styles.panel} data-testid={`bundle-item-${index}`} data-phase="path" data-path={path}>
+      <FitOutBand fit={fitOutOf(item.id)} />
+      {mode !== 'none' ? <PickVsEvidence mine={pickedSpots(stepPicks, outcome.evidenceSentence)} evidence={solidEvidence(outcome, reveal.evidence)} /> : null}
       {path === 'fast' ? <FastPath bundleId={bundleId} item={item} reveal={reveal} outcome={outcome} makeAdapter={makeAdapter} paper={setPathPaper} onNext={done} /> : null}
       {path === 'contrast' ? <ContrastPath bundleId={bundleId} item={item} reveal={reveal} outcome={outcome} index={index} makeAdapter={makeAdapter} paper={setPathPaper} onNext={done} /> : null}
       {path === 'guided' ? <GuidedPath bundleId={bundleId} item={item} reveal={reveal} outcome={outcome} index={index} makeAdapter={makeAdapter} paper={setPathPaper} onNext={done} /> : null}
@@ -696,6 +702,7 @@ export function TransferItem({ bundleId, item, paperCatalog, onDone }: { bundleI
     <div className={styles.panel} data-testid="bundle-transfer" data-phase="result" data-outcome={kind}>
       <div className={styles.result}>
         <p className={`${styles.panelTitle} break-keep`} role="status" data-testid="bundle-transfer-result">{text}</p>
+        <FitOutBand fit={fitOutOf(item.id)} />
         <SentenceMap sentences={item.sentences} label="근거 자리" evidence={solid} picked={outcome.evidenceSentence} roles={reveal.roles} roleLabels={reveal.roleLabels} testId="bundle-transfer-map" />
         <AnswerScene reveal={reveal} answer={outcome.answer} sentences={item.sentences} />
         <LureSet reveal={reveal} chosen={outcome.choice != null && outcome.answer != null && outcome.choice !== outcome.answer ? outcome.choice : null} traps={stampedTraps(reveal, outcome.traps)} sentences={item.sentences} />

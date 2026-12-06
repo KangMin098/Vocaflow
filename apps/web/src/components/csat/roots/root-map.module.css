@@ -1,0 +1,211 @@
+/* apps/web/src/components/csat/roots/root-map.module.css */
+/* 뿌리 화면 — 유형 목록 위. 색 + 모양(굵은 테 · 점선 테 · 글자 표지)으로 가른다. */
+
+.wrap {
+  margin: 0 0 16px;
+  padding: 16px;
+  border: 1px solid var(--bd);
+  border-radius: 12px;
+  background: var(--bg2, transparent);
+  word-break: keep-all;
+}
+
+.head {
+  margin-bottom: 12px;
+}
+
+.title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.hint {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: var(--t2, inherit);
+}
+
+.board {
+  position: relative;
+}
+
+.lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.lineHome,
+.lineAlso {
+  fill: none;
+  stroke: var(--p, currentColor);
+  stroke-width: 2;
+  opacity: 0.7;
+  transition: opacity var(--dur-2, 200ms) var(--ease, ease);
+}
+
+.lineAlso {
+  stroke-dasharray: 5 4;
+  stroke-width: 1.5;
+  opacity: 0.5;
+}
+
+.roots {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 40px;
+}
+
+.root,
+.type {
+  position: relative;
+  min-height: 44px;
+  border-radius: 10px;
+  border: 1px solid var(--bd);
+  background: var(--bg, #fff);
+  color: inherit;
+  cursor: pointer;
+  word-break: keep-all;
+  transition:
+    opacity var(--dur-2, 200ms) var(--ease, ease),
+    border-color var(--dur-2, 200ms) var(--ease, ease);
+}
+
+.root {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 8px 10px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.root:focus-visible,
+.type:focus-visible {
+  outline: 2px solid var(--p, currentColor);
+  outline-offset: 2px;
+}
+
+.root[aria-pressed='true'] {
+  border: 2px solid var(--p, currentColor);
+  background: var(--p-light, rgba(0, 0, 0, 0.04));
+}
+
+.root[data-state='home'] {
+  border: 2px solid var(--p, currentColor);
+}
+
+.root[data-state='also'] {
+  border: 2px dashed var(--p, currentColor);
+}
+
+.root[data-state='off'],
+.type[data-state='off'] {
+  opacity: 0.45;
+}
+
+.rootName {
+  line-height: 1.3;
+}
+
+.badge,
+.badgeAlso {
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.types {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.type {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  font-size: 14px;
+}
+
+.type[data-state='home'] {
+  border: 2px solid var(--p, currentColor);
+  font-weight: 700;
+}
+
+.type[data-state='also'] {
+  border: 2px dashed var(--p, currentColor);
+}
+
+.mark,
+.markAlso {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 4px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  background: var(--p, currentColor);
+  color: var(--on-p, #fff);
+}
+
+.markAlso {
+  background: transparent;
+  color: var(--p, currentColor);
+  border: 1px dashed var(--p, currentColor);
+}
+
+.detail {
+  margin-top: 12px;
+  min-height: 44px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.act,
+.filter,
+.legend {
+  margin: 0;
+}
+
+.filter {
+  color: var(--t2, inherit);
+}
+
+.legend {
+  margin-top: 4px;
+  font-size: 13px;
+  color: var(--t2, inherit);
+}
+
+@media (max-width: 640px) {
+  .roots {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-bottom: 12px;
+  }
+  /* 좁은 폭에서는 칩이 여러 줄로 감겨 선이 칩 위를 가로지른다 — 선 대신 테 · 표지만 남긴다 */
+  .lines {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root,
+  .type,
+  .lineHome,
+  .lineAlso {
+    transition: none;
+  }
+}
