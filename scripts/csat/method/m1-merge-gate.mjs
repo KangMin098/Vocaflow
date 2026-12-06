@@ -1,5 +1,5 @@
 // scripts/csat/method/m1-merge-gate.mjs
-// M1 병합·관문: design/*.json → item-design.json, recheck-1..3 일치율, 「기타」 비율, M1_DISTRIBUTION.md.
+// M1 병합·관문(2회): design/*.json → item-design.json, recheck2-1..3 일치율, 「기타」 비율, M1_DISTRIBUTION.md.
 // 1차 holdout 회차 파일은 읽지 않는다(design/ 에 없음). 실행: node scripts/csat/method/m1-merge-gate.mjs
 import fs from 'node:fs';
 import path from 'node:path';
@@ -39,9 +39,12 @@ const bump = (c, t, ok, a, b) => {
   const s = agree[c]; s.all[1]++; s.all[0] += ok; (s.byType[t] ??= [0, 0])[1]++; s.byType[t][0] += ok;
   if (!ok) { const k = `${a ?? '(없음)'} ⇄ ${b ?? '(없음)'}`; s.pairs[k] = (s.pairs[k] ?? 0) + 1; }
 };
-let rcN = 0;
+let rcN = 0; const seen = new Set();
 for (const n of [1, 2, 3]) {
-  for (const [id, r0] of Object.entries(read(path.join(M, `recheck-${n}.json`)))) {
+  const its = read(path.join(M, `recheck2-${n}.json`)).items;
+  for (const r0 of Array.isArray(its) ? its : Object.entries(its).map(([id, r]) => ({ id, ...r }))) {
+    const id = r0.id;
+    if (seen.has(id)) continue; seen.add(id);
     const r = norm(r0), base = sorted[id]; if (!base) continue; rcN++;
     const t = base.type_id;
     for (const c of COLS.slice(0, 5)) { const a = get(base, c), b = get(r, c); bump(c, t, a === b ? 1 : 0, a, b); }
@@ -86,12 +89,13 @@ const vals = (r, c) => (c === 'lures.keep' || c === 'lures.change' ? Object.valu
 const out = [];
 out.push('# M1 출제 방식 분포 — 24회차', '', `> 생성: \`node scripts/csat/method/m1-merge-gate.mjs\` — 손으로 고치지 않는다. 원자료 \`apps/web/src/lib/csat/method/item-design.json\` (vocab v${vocab.version}).`, '');
 const allPass = filled >= 640 && COLS.every((c) => pct(agree[c].all) >= 80) && otherPct <= 5;
-out.push('## 관문 M1', '', '| 조건 | 기준 | 실측 | 판정 |', '|---|---|---|---|');
+out.push('## 관문 M1 (2회)', '', '| 조건 | 기준 | 실측 | 판정 |', '|---|---|---|---|');
 out.push(`| 네 칸 채움 | 660± | ${filled}/${Object.keys(sorted).length}문항 (${exams.length}회차) | ${filled >= 640 ? '통과' : '미달'} |`);
 for (const c of COLS) out.push(`| 일치 ${c} | ≥80% | ${f1(pct(agree[c].all))}% (${agree[c].all[0]}/${agree[c].all[1]}) | ${pct(agree[c].all) >= 80 ? '통과' : '미달'} |`);
 out.push(`| 「기타」 | ≤5% | ${f1(otherPct)}% (${other}/${labels} 낱말) | ${otherPct <= 5 ? '통과' : '미달'} |`);
 out.push('', `**판정: ${allPass ? '통과' : '미달'}** · 목록 밖(기타 표기 없이 목록에 없는 낱말) ${offList}개${offList ? ' — ' + Object.entries(offByCol).map(([k, v]) => `${k} ${v}`).join(' · ') : ''}.`, '');
-out.push('## 독립 재분류 일치율', '', `recheck-1..3 의 ${rcN}문항을 병합본(첫 분류)과 칸마다 대조. 오답은 선지별 change, 필수 동작은 Jaccard ≥0.5 를 일치로 센다.`, '');
+out.push('## 1회 관문 (vocab v1 · recheck-1..3 · 281문항)', '', '네 칸 채움 657/657 · what 85.8 · how 78.3 · span 69.8 · place 61.6 · signal 64.8 · lures.change 85.8 · must_do 72.6 · 「기타」 0.0% — **미달**(5칸 80% 아래). 이후 vocab v2 로 정의를 좁혀 설계표를 재라벨하고 2회 재분류(recheck2-*)를 했다.', '');
+out.push('## 독립 재분류 일치율 (2회)', '', `recheck2-1..3 의 ${rcN}문항을 병합본(첫 분류)과 칸마다 대조. 오답은 선지별 change, 필수 동작은 Jaccard ≥0.5 를 일치로 센다.`, '');
 out.push(`| 유형 | n | ${COLS.join(' | ')} |`, `|---|---|${COLS.map(() => '---').join('|')}|`);
 out.push(`| **전체** | ${rcN} | ${COLS.map((c) => f1(pct(agree[c].all))).join(' | ')} |`);
 for (const t of types) { const n = agree['answer_make.what'].byType[t]?.[1]; if (n) out.push(`| ${t} | ${n} | ${COLS.map((c) => f1(pct(agree[c].byType[t] ?? [0, 0]))).join(' | ')} |`); }
