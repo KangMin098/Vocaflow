@@ -15,6 +15,7 @@ import type { ChapterSet } from '@/components/library/books/BookDetailClient';
 import { UserPreviewClient } from './UserPreviewClient';
 import { BookAttribution } from '@/components/library/reader/BookAttribution';
 import { bookAttributionFromMetadata } from '@/lib/library/book-attribution';
+import { publicBookSample } from '@/lib/reader/public-book-sample';
 import { isAliceFixtureRequest } from '@/components/book-reading-scenes/dev-fixture';
 
 interface PageProps {
@@ -209,7 +210,7 @@ export default async function LibraryBookPreviewPage({
         }
         totalWordCount={b.word_count ?? 0}
         readingMinutes={b.reading_minutes ?? 0}
-        initialContent={initialContent}
+        initialContent={initialContent ?? publicBookSample(b.id)}
         chapters={chapters}
         chapterSets={chapterSets}
         composerSets={composerSets}

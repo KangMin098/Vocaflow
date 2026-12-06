@@ -1,6 +1,7 @@
 // apps/web/src/app/api/library/books/[bookId]/preview/__tests__/route.test.ts
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { readFileSync } from 'node:fs'
+import { createHash } from 'node:crypto'
 import { resolve } from 'node:path'
 import scarlet from '@/lib/reader/__fixtures__/scarlet-ch1.json'
 
@@ -145,6 +146,32 @@ it('reports a failed read as unavailable and rejects malformed IDs without query
   vi.clearAllMocks()
   expect((await GET(new Request('http://localhost'), { params: { bookId: 'private-text-id' } })).status).toBe(404)
   expect(mocks.createClient).not.toHaveBeenCalled()
+})
+
+it.each([
+  'scp-049', 'scp-1425', 'scp-2718', 'scp-2935', 'scp-3000',
+  'scp-3001', 'scp-3008', 'scp-3333', 'scp-3812', 'scp-3930',
+  'scp-4000', 'scp-5000', 'scp-6001', 'scp-7000', 'scp-7999',
+])('serves the released first chapter and illustrations of %s when anonymous RLS hides chunks', async slug => {
+  const definition = JSON.parse(readFileSync(resolve(`src/lib/reader/books/${slug}.json`), 'utf8'))
+  const id = definition.bookId
+  result.data = { id }
+  mocks.getChapterContent.mockResolvedValue(null)
+  const response = await GET(new Request('http://localhost?chapter=2&textId=private'), { params: { bookId: id } })
+  const data = await response.json()
+  expect(response.status).toBe(200)
+  expect(data.edition).toBe('public-sample')
+  expect(data.content.chapter_idx).toBe(1)
+  expect(createHash('sha256').update(data.content.content).digest('hex')).toBe(definition.chapters[0].sourceHash)
+  expect(data.content.content_hash).toBe(definition.chapters[0].sourceHash)
+  expect(data.pages.length).toBeGreaterThan(0)
+  expect(data.pages.map((page: { imageBase: string }) => page.imageBase)).toEqual(definition.chapters[0].pages.map((page: { imageBase: string }) => page.imageBase))
+  expect(mocks.getChapterContent).toHaveBeenCalledWith(client, id, 1)
+  expect(filters).toEqual([['id', id], ['status', 'published'], ['copyright_safe_in_kr', true]])
+  result.data = null
+  mocks.getChapterContent.mockClear()
+  expect((await GET(new Request('http://localhost'), { params: { bookId: id } })).status).toBe(404)
+  expect(mocks.getChapterContent).not.toHaveBeenCalled()
 })
 
 it('does not expose the ready Enchanted Castle through its prepared sample', async () => {
