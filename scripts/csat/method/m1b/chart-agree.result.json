@@ -1,0 +1,61 @@
+{
+ "items": 18,
+ "ids": [
+  "2014A#32",
+  "2014B#29",
+  "2015#25",
+  "2016#24",
+  "2017#24",
+  "2020#25",
+  "2021#25",
+  "2022#25",
+  "2024#25",
+  "2025#25",
+  "M1809#24",
+  "M2006#25",
+  "M2206#25",
+  "M2309#25",
+  "M2406#25",
+  "M2506#25",
+  "M2509#25",
+  "M2606#25"
+ ],
+ "answer_option": {
+  "agree": 100,
+  "n": 18,
+  "diff": []
+ },
+ "answer_key_match": {
+  "match_A": 18,
+  "match_B": 18,
+  "n": 18
+ },
+ "fields": {
+  "entry": {
+   "coarse": 100,
+   "fine_lenient": 100,
+   "exact_main": 100,
+   "n": 18
+  },
+  "must_do": {
+   "coarse": 100,
+   "fine_lenient": 100,
+   "exact_main": 66.7,
+   "n": 18
+  },
+  "how": {
+   "coarse": 100,
+   "fine_lenient": 100,
+   "exact_main": 100,
+   "n": 18
+  },
+  "signal": {
+   "coarse": 100,
+   "fine_lenient": 100,
+   "exact_main": 72.2,
+   "n": 18
+  }
+ },
+ "unmapped": [],
+ "caveat": "두 조 모두 chart-fill 값으로 정답을 직접 판단(원 풀이에 도표 값 없음) — 풀이 말 기반 라벨 아님"
+}

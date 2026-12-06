@@ -35,6 +35,11 @@ const meta = {};
 for (const f of fs.readdirSync(path.join(D, 'in'))) if (f.endsWith('.json')) for (const it of JSON.parse(fs.readFileSync(path.join(D, 'in', f), 'utf8')).items) meta[it.id] = { type: it.type_id, no: it.no };
 const load = (c) => Object.fromEntries(fs.readdirSync(path.join(D, `label2-${c}`)).filter((f) => f.endsWith('.json')).map((f) => [f.slice(0, -5), JSON.parse(fs.readFileSync(path.join(D, `label2-${c}`, f), 'utf8'))]));
 const LA = load('A'), LB = load('B');
+// A10(M3_VERDICT): 도표 미확인 자리표를 도표 재라벨 두 조(label-chart-A · label-chart-B, holdout 밖 18문항)로 갈아 끼운다.
+// 주의: 두 조 모두 원 풀이에 도표 값이 없어 chart-fill 값으로 정답을 직접 판단했다(LABEL_BRIEF 의 「풀이 말에서 라벨」과 다름).
+const CHART = {};
+for (const [c, L] of [['A', LA], ['B', LB]]) { const p = path.join(D, `label-chart-${c}.json`); if (!fs.existsSync(p)) continue;
+  for (const [id, it] of Object.entries(JSON.parse(fs.readFileSync(p, 'utf8')).items)) { const ex = id.split('#')[0]; if (HOLD2.has(ex) || !L[ex]?.items[id]?.chart_unverified) continue; L[ex].items[id] = it; (CHART[id] ??= new Set()).add(c); } }
 
 const mains = (c) => (c == null ? [] : [].concat(c.main ?? []).filter(Boolean));
 const alls = (c) => (c == null ? [] : [...mains(c), ...[].concat(c.sub ?? []).filter(Boolean)]);
@@ -111,7 +116,7 @@ for (const [t, s] of Object.entries(T).sort()) {
     band: Object.fromEntries(Object.entries(s.band).sort().map(([b, x]) => [b, { items: x.items, must_do: Object.entries(x.must_do).sort((p, q) => q[1] - p[1]).slice(0, 4), must_do_fine: Object.entries(x.must_do_fine).sort((p, q) => q[1] - p[1]).slice(0, 4), lures: Object.entries(x.lures).sort((p, q) => q[1] - p[1]).slice(0, 4) }])) };
 }
 const pass = Object.entries(out).filter(([, v]) => !v.fails.length).map(([t]) => t);
-const res = { coarse_file: process.argv[2] ?? 'coarse-final.json', type_defaults: defaults, two_path_counted: twoCounted, why3_both_valid_pct: W3.both_valid_pct, unmapped: [...unknown], excluded_holdout2: [...HOLD2], merged: MERGE, summary: { types: Object.keys(out).length, pass, fail: Object.fromEntries(Object.entries(out).filter(([, v]) => v.fails.length).map(([t, v]) => [t, v.fails])) }, by_type: out };
+const res = { chart_relabel: { items: Object.values(CHART).filter((x) => x.size === 2).length, crews: ['label-chart-A.json', 'label-chart-B.json'] }, coarse_file: process.argv[2] ?? 'coarse-final.json', type_defaults: defaults, two_path_counted: twoCounted, why3_both_valid_pct: W3.both_valid_pct, unmapped: [...unknown], excluded_holdout2: [...HOLD2], merged: MERGE, summary: { types: Object.keys(out).length, pass, fail: Object.fromEntries(Object.entries(out).filter(([, v]) => v.fails.length).map(([t, v]) => [t, v.fails])) }, by_type: out };
 fs.writeFileSync(path.join(D, 'gate-m1b-final.result.json'), JSON.stringify(res, null, 1) + '\n');
 fs.writeFileSync(path.join(D, 'union-m1b.json'), JSON.stringify(union, null, 1) + '\n');
 console.log(JSON.stringify({ type_defaults: defaults, unmapped: res.unmapped.slice(0, 20), unmapped_n: res.unmapped.length, summary: res.summary }, null, 1));

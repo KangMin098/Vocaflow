@@ -30,6 +30,46 @@ const note = (t, s) => (log[t] ||= []).push(s)
 // 유형 n 은 matrix 에서 다시 센다
 const typeN = {}
 for (const t of Object.keys(T)) typeN[t] = ofType(t).length
+
+// ---------- A10 R-CHART 다시 묶기 (M3_VERDICT A10 · VERDICT_COVERAGE.md) ----------
+// 도표 재라벨 두 조(m1b/label-chart-A · B, holdout 밖 18문항)가 gate-m1b-final.mjs 로 union → m1b-matrix 에 들어오면
+// R-CHART n · 들머리 · 걸음 · 조건 · 오답 물음을 union 잔 낱말(두 조 합집합)에서 다시 센다. 라벨이 없으면 v2.1 그대로.
+// 두 조 일치는 m1b/chart-agree.result.json 에서 읽는다 — 낮으면(굵은 <75 · 잔 <70 · 정답 선지 <90) provisional 유지.
+const CHART_U = rd('scripts/csat/method/m1b/union-m1b.json')
+const chartRebind = (() => {
+  const t = 'R-CHART'; const o = T[t]; const N = typeN[t]
+  const ids = ofType(t).map(([id]) => id)
+  if (N <= o.n) return null
+  const fineIds = (f, w) => ids.filter((id) => (CHART_U[id]?.[f] || {})[w] > 0)
+  const AG = rd('scripts/csat/method/m1b/chart-agree.result.json')
+  const lowF = Object.entries(AG.fields).filter(([, s]) => s.coarse < 75 || s.fine_lenient < 70).map(([f]) => f)
+  const low = lowF.length > 0 || AG.answer_option.agree < 90
+  const c = (f, w) => { const h = fineIds(f, w); return { n: h.length, ids: h.slice(0, 3) } }
+  const ent = c('entry', '확인할 항목·값')
+  o.n_v21 = o.n; o.n = N
+  o.entry.basis = `entry 맞댈 항목 고르기 ${ent.n}/${N} (잔: 확인할 항목·값 · 두 조 합집합)`
+  const hw = ['대소·증감 방향 뒤집음', '적용 범위 좁힘·넓힘', '수량·횟수·기간 값 바꿈', '옆 문장·항목 성분 옮겨 붙임'].map((w) => [w, c('how', w)])
+  o.essence.basis = `how 사실 성분 바꾸기 ${N}/${N} · 잔: ${hw.map(([w, x]) => `${w} ${x.n}`).join(' · ')}`
+  o.essence.text = '출제자는 도표 값의 크기·증감 방향을 뒤집거나 범위·값을 바꿔 말해 선지를 만든다.'
+  const MD = ['도표 값 대소 비교', '묶음 진술 대상별 쪼개 확인']
+  o.method.forEach((s, i) => { const x = c('must_do', MD[i]); s.n = x.n; s.ids = x.ids })
+  const COND = { '도표가 글로 풀린 표로 주어지면': '평문 표 행·열 다시 짝짓기', '선지가 순위 변화를 말하면': '순위 변화와 값 변화 가르기' }
+  for (const k of o.conditions) { const x = c('must_do', COND[k.when]); k.n_v21 = k.n; k.n = x.n; k.ids = x.ids; k.basis = `must_do 잔 「${COND[k.when]}」 ${x.n}/${N}` }
+  const ASK = {
+    '대소·증감 방향 뒤집음': '선지가 말한 크고 작음·늘고 줆이 도표 값과 같은 방향인가?',
+    '적용 범위 좁힘·넓힘': "선지의 '모두·각각·가장' 범위가 도표의 대상 전부에 들어맞는가?",
+    '수량·횟수·기간 값 바꿈': "선지의 '~배·차이' 값이 실제 값 계산과 맞는가?",
+    '옆 문장·항목 성분 옮겨 붙임': '선지가 짝지은 항목과 값이 도표에서 같은 자리에 있는가?',
+  }
+  o.lure_questions = hw.filter(([, x]) => x.n).sort((a, b) => b[1].n - a[1].n).map(([w, x]) => ({ ask: ASK[w], group: `how 사실 성분 바꾸기 › 잔: ${w} (정답 선지 기준 — 나머지 선지는 참 진술)`, n: x.n, ids: x.ids }))
+  o.weak = `${low ? '두 조 도표 재라벨 일치 낮음 · ' : ''}도표 재라벨 두 조는 원 풀이에 도표 값이 없어 chart-fill 값으로 정답을 직접 판단했다(풀이 말 기반 라벨 아님) · 오답 굵은 갈래가 비어(정답 외 선지는 참 진술) 물음을 how 잔 낱말로 받쳤다 · 한 꼴(entry · must_do 굵은 갈래 하나)`
+  o.extra = { ...o.extra, provisional: low, rebind: { n_v21: o.n_v21, n: N, labels: 'scripts/csat/method/m1b/label-chart-A.json · label-chart-B.json → gate-m1b-final.mjs → union-m1b.json → m1b-matrix.json',
+    agreement: { answer_option: AG.answer_option.agree, answer_key_match: AG.answer_key_match, fields: AG.fields, items: AG.items, source: 'scripts/csat/method/m1b/chart-agree.result.json' },
+    caveat: AG.caveat, provisional_rule: '굵은 <75 · 잔 너그러운 <70 · 정답 선지 일치 <90 이면 provisional' } }
+  note(t, `A10 다시 묶기: n ${o.n_v21} → ${N} · 두 조 일치 정답 선지 ${AG.answer_option.agree}% · 칸 굵은/잔 ${Object.entries(AG.fields).map(([f, s]) => `${f} ${s.coarse}/${s.fine_lenient}`).join(' · ')} · ${low ? 'provisional 유지' : 'provisional 해제'} · 주의: 정답을 도표 값으로 직접 판단`)
+  return { low }
+})()
+
 for (const [t, o] of Object.entries(T)) if (t !== 'X-BLANK2' && typeN[t] !== o.n) errs.push(`유형 n 불일치 ${t}: v2.1 ${o.n} · matrix ${typeN[t]}`)
 
 // ---------- 갈래 명세 ----------
@@ -103,7 +143,7 @@ const SPEC = {
   'R-CHART': { branches: [
     { ask: '도표가 글로 풀린 표로 주어졌는가?', from: ['도표가 글로 풀린 표로 주어지면'], steps: ['행과 열을 다시 짝지어 값을 찾은 뒤 가른다.', 0] },
     { ask: '선지가 순위 변화를 말하는가?', from: ['선지가 순위 변화를 말하면'], steps: ['순위가 바뀐 것과 값이 바뀐 것을 따로 가른다.', 0] },
-  ], otherwise: [0, 1], small: '표본 3 · 입력 결손 유형' },
+  ], otherwise: [0, 1], small: typeN['R-CHART'] > 3 ? `표본 ${typeN['R-CHART']} · 도표 값으로 재라벨` : '표본 3 · 입력 결손 유형' },
   'R-GRAMMAR': { branches: [
     { ask: '밑줄이 짝 구문의 한쪽인가?', from: ['밑줄이 짝 구문의 한쪽이면'], steps: ['짝의 다른 쪽을 찾아 틀이 맞는지 가른다.', 0] },
   ], otherwise: [0, 1, 2] },
@@ -170,7 +210,7 @@ for (const [t, sp] of Object.entries(SPEC)) {
       how = `m1b-matrix 재계산 ${n}/${N}${v21 ? ` (v2.1 조건 ${v21})` : ''}`
     } else {
       n = cs.reduce((a, c) => a + c.n, 0); ids = [...new Set(cs.flatMap((c) => c.ids || []))].slice(0, 3)
-      how = `v2.1 조건 n(잔 라벨 기반 — matrix 굵은 갈래로는 가려지지 않음) ${n}/${N}`
+      how = cs.some((c) => c.n_v21 != null) ? `union 잔 낱말 재계산(A10) ${n}/${N} (v2.1 조건 ${cs.map((c) => c.n_v21).join('·')})` : `v2.1 조건 n(잔 라벨 기반 — matrix 굵은 갈래로는 가려지지 않음) ${n}/${N}`
     }
     const basis = `갈래 — ${cs.map((c) => `조건 「${c.when}」 → 「${c.then}」`).join(' · ') || '진단 처방 새 갈래'}`
     return { n, pct: pct(n, N), ids, count_basis: how, from_conditions: cs.map((c) => ({ when: c.when, then: c.then, n: c.n, pct: c.pct })), basis }
@@ -216,7 +256,7 @@ for (const [t, o] of Object.entries(T)) {
   }
   if (files.length !== 18) errs.push(`chart-fill holdout 밖 파일 ${files.length} ≠ 18`)
   const o = T['R-CHART']
-  o.extra = { ...o.extra, provisional: true, input_gap: {
+  o.extra = { ...o.extra, provisional: chartRebind ? chartRebind.low : true, input_gap: {
     filled_values: filled.length, files: files.length, labels_missing: unlabeled.length,
     source: `${FILL}/*.json (public.csat_item_chart_data · KICE 문제지 도표 판독 · verified) · 라벨 scripts/csat/method/m1b/union-m1b.json`,
     reason: unlabeled.length
@@ -224,8 +264,9 @@ for (const [t, o] of Object.entries(T)) {
       : '라벨 있음 — 다시 묶기 가능',
     rebind_when: 'M1b 두 조 라벨(label-A · label-B)을 chart-fill 값을 넣은 입력으로 다시 내고 union → m1b-matrix 를 다시 만든 뒤 이 스크립트를 다시 돌린다',
   } }
-  note('R-CHART', `A10 입력 결손 기록: 도표 값 ${filled.length}/${files.length} 채움 · 라벨 없음 ${unlabeled.length} → n 3 유지 · provisional`)
-  for (const t of ['R-CHART', 'R-BLANK2', 'X-BLANK2', 'R-REFER']) if (!T[t].extra?.provisional) errs.push(`${t} 잠정 표시 없음(A10)`)
+  note('R-CHART', `A10 입력: 도표 값 ${filled.length}/${files.length} 채움 · 라벨 없음 ${unlabeled.length}${unlabeled.length ? ' → n 유지 · provisional' : ''}`)
+  if (unlabeled.length) o.extra.provisional = true
+  for (const t of [...(o.extra.provisional ? ['R-CHART'] : []), 'R-BLANK2', 'X-BLANK2', 'R-REFER']) if (!T[t].extra?.provisional) errs.push(`${t} 잠정 표시 없음(A10)`)
 }
 
 // ---------- 메타 ----------
@@ -275,7 +316,7 @@ if (errs.length) { console.error('검사 실패:\n' + errs.join('\n')); process.
 writeFileSync(join(ROOT, 'docs/csat-learner/method/criteria-v2.2.json'), out)
 const remain = keys.flatMap((t) => T[t].conditions.map((c) => `${t} 「${c.when}」 ${c.n}/${typeN[t] || T[t].n}(${c.pct}%)`))
 const md = ['# 기준 v2.1 → v2.2 바뀐 점', '',
-  '재현: `node docs/csat-learner/method/m3b/revise-v22.mjs` (입력 criteria-v2.1.json · m1b-matrix.json 허용 553문항, v2.1 은 덮지 않음). 근거: INBOX 2026-12-06 15:45 2항 · M4B_DIAGNOSIS 처방.', '',
+  '재현: `node docs/csat-learner/method/m3b/revise-v22.mjs` (입력 criteria-v2.1.json · m1b-matrix.json 허용 ${items.length}문항, v2.1 은 덮지 않음). 근거: INBOX 2026-12-06 15:45 2항 · M4B_DIAGNOSIS 처방.', '',
   '## 규칙', '',
   `- 유형 문항의 ${LIMIT}% 넘게 흡수하던 조건은 모두 **갈래**로 올렸다: \`entry.branches[{ask, then_method_index[]}]\` — 학습자가 들머리에서 위부터 묻고 처음 「예」인 갈래의 걸음을 따른다. 모두 아니면 \`entry.otherwise\`.`,
   '- 갈래 비율은 m1b-matrix 굵은 갈래로 가려지는 것은 다시 셌고(`count_basis` 「m1b-matrix 재계산」), 굵은 갈래로 가려지지 않는 것은 v2.1 조건 n(잔 라벨 기반)을 matrix 유형 n 으로 나눴다(`count_basis` 에 명시).',

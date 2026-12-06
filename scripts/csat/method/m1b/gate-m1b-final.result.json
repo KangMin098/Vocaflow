@@ -1,4 +1,11 @@
 {
+ "chart_relabel": {
+  "items": 18,
+  "crews": [
+   "label-chart-A.json",
+   "label-chart-B.json"
+  ]
+ },
  "coarse_file": "coarse-final.json",
  "type_defaults": 0,
  "two_path_counted": 403,
@@ -1405,28 +1412,28 @@
    }
   },
   "R-NOTICE": {
-   "items": 44,
-   "sample_note": "표본 n=44 (R-NOTICE 41 · R-CHART 3)",
+   "items": 62,
+   "sample_note": "표본 n=62 (R-CHART 21 · R-NOTICE 41)",
    "agree": {
     "entry": {
      "coarse": 100,
      "fine_lenient": 100,
-     "n": 44
+     "n": 62
     },
     "must_do": {
-     "coarse": 97.7,
-     "fine_lenient": 93.2,
-     "n": 44
+     "coarse": 98.4,
+     "fine_lenient": 95.2,
+     "n": 62
     },
     "how": {
-     "coarse": 97.7,
-     "fine_lenient": 93.2,
-     "n": 44
+     "coarse": 98.4,
+     "fine_lenient": 95.2,
+     "n": 62
     },
     "signal": {
-     "coarse": 95.5,
-     "fine_lenient": 95.5,
-     "n": 44
+     "coarse": 96.8,
+     "fine_lenient": 96.8,
+     "n": 62
     },
     "lures": {
      "coarse": 97.5,
@@ -1443,17 +1450,17 @@
     },
     "must_do": {
      "group": "성분 쪼개 원문과 맞대기",
-     "share": 98.9,
+     "share": 99.3,
      "groups": 2
     },
     "how": {
      "group": "사실 성분 바꾸기",
-     "share": 53.4,
+     "share": 66.9,
      "groups": 3
     },
     "signal": {
      "group": "사실 항목 대조하기",
-     "share": 55.7,
+     "share": 62.9,
      "groups": 4
     },
     "lures": {
@@ -1464,17 +1471,37 @@
    },
    "notes": [
     "entry 한 갈래 100% — 한 꼴(안내문·도표)",
-    "must_do 한 갈래 98.9% — 한 꼴(안내문·도표)",
+    "must_do 한 갈래 99.3% — 한 꼴(안내문·도표)",
     "lures 한 갈래 79.4% — 한 꼴(안내문·도표)"
    ],
    "fails": [],
    "band": {
-    "25~28": {
-     "items": 41,
+    "18~24": {
+     "items": 3,
      "must_do": [
       [
        "성분 쪼개 원문과 맞대기",
-       87
+       7
+      ]
+     ],
+     "must_do_fine": [
+      [
+       "도표 값 대소 비교",
+       6
+      ],
+      [
+       "순위 변화와 값 변화 가르기",
+       1
+      ]
+     ],
+     "lures": []
+    },
+    "25~28": {
+     "items": 54,
+     "must_do": [
+      [
+       "성분 쪼개 원문과 맞대기",
+       116
       ],
       [
        "관계로 방향 정하기",
@@ -1487,16 +1514,16 @@
        38
       ],
       [
+       "도표 값 대소 비교",
+       23
+      ],
+      [
        "부정 표지 유무 맞대기",
        16
       ],
       [
-       "수량·횟수·기간 맞대기",
-       10
-      ],
-      [
-       "수단·방법 맞대기",
-       4
+       "묶음 진술 대상별 쪼개 확인",
+       11
       ]
      ],
      "lures": [
@@ -1511,11 +1538,11 @@
      ]
     },
     "29~30": {
-     "items": 2,
+     "items": 3,
      "must_do": [
       [
        "성분 쪼개 원문과 맞대기",
-       4
+       7
       ]
      ],
      "must_do_fine": [
@@ -1526,6 +1553,14 @@
       [
        "수량·횟수·기간 맞대기",
        2
+      ],
+      [
+       "도표 값 대소 비교",
+       2
+      ],
+      [
+       "묶음 진술 대상별 쪼개 확인",
+       1
       ]
      ],
      "lures": [
@@ -1540,17 +1575,25 @@
      ]
     },
     "31~34": {
-     "items": 1,
+     "items": 2,
      "must_do": [
       [
        "성분 쪼개 원문과 맞대기",
-       2
+       5
       ]
      ],
      "must_do_fine": [
       [
        "수단·방법 맞대기",
        2
+      ],
+      [
+       "도표 값 대소 비교",
+       2
+      ],
+      [
+       "묶음 진술 대상별 쪼개 확인",
+       1
       ]
      ],
      "lures": []
