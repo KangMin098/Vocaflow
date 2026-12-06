@@ -23,6 +23,9 @@ import {
   segmentBook,
   analyzeBook,
 } from '@vocaflow/library-pipeline'
+import { bookLengthPublishBlock } from '@/lib/library/book-length-gate'
+import { PICTURE_BOOK_SOURCES } from '@/lib/library/sourcing/genre-map'
+import type { AnySeedSource } from '@/lib/library/seed-fetchers/types'
 import { translationHoldDecision } from '@/lib/library/translation-rights-gate'
 
 import { internalTokenMatches } from '@/lib/auth/internal-token'
@@ -261,8 +264,13 @@ export async function POST(request: Request): Promise<NextResponse> {
       },
       new Date().getUTCFullYear(),
     )
+    const lengthBlock = bookLengthPublishBlock(result.word_count, PICTURE_BOOK_SOURCES.has(book.source as AnySeedSource), raw.illustrations)
     let decision: unknown
-    if (hold) {
+    if (lengthBlock) {
+      const { error } = await client.from('library_books').update({ status: 'ready', status_message: lengthBlock.message }).eq('id', book_id)
+      if (error) throw new Error(`Book length hold failed: ${error.message}`)
+      decision = { action: 'hold', reason: 'book_length', ...lengthBlock }
+    } else if (hold) {
       await updateStatus('ready')
       console.warn(`[lcp/process] book_id=${book_id} 번역 권리 미확인 — 자동 게시 보류 (${hold.signals.join(', ')})`)
       decision = hold

@@ -58,6 +58,15 @@ afterEach(() => {
 })
 
 describe('planFromCatalog — 카탈로그 질의(S1)', () => {
+  it('단독 도서 2,999단어는 제외하고 3,000단어와 아직 미계측인 후보는 유지한다', () => {
+    const meta = { rights: passRights() }
+    const result = planFromCatalog(req(), [
+      row('short', { word_count: 2999 }, meta),
+      row('enough', { word_count: 3000 }, meta),
+      row('unknown', { word_count: null }, meta),
+    ], { owned: new Map(), now: NOW })
+    expect(result.ranked.map((work) => work.text_edition.source_id).sort()).toEqual(['enough', 'unknown'])
+  })
   it('발행연도·미국 발행국 조건은 미상·다른 연대·다른 나라를 제외하며 본문 부재를 알린다', () => {
     const request = req({ publication: { minYear: 1950, maxYear: 1959, country: 'US' } })
     const meta = { rights: passRights(), publication_country: 'US', body_source: null }

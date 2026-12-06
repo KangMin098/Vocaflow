@@ -4,6 +4,7 @@
 // 키 계약: ../catalog/contract.ts — value/rights/work 는 드레인 중이라 비어 있을 수 있다:
 //   rights 없음 → 권리 미판정 → hold(선정 시 확인) · popularity 없음 → 인기 성분 0 · work 없음 → 묶이지 않은 대표 판본으로 본다.
 
+import { MIN_TEXT_BOOK_WORDS } from '../book-length-gate'
 import type { CatalogCurationMeta } from '../catalog/contract'
 import type { AnySeedSource, SeedRow } from '../seed-fetchers/types'
 import { scpAudienceAllowed, scpExcludedReason } from './article-commit'
@@ -262,6 +263,10 @@ export function planFromCatalog(req: SourcingRequest, rows: CatalogRow[], deps: 
     const articleLike = typeof ct === 'string' && ARTICLE_CONTENT_TYPES.has(ct)
     if ((req.kind === 'comic') !== (ct === COMIC_CONTENT_TYPE)) continue
     if (req.kind === 'article' ? !articleLike : articleLike && !(req.kind === 'short_story' && SHORT_STORY_ARTICLE_SOURCES.has(row.source))) continue
+    if (!picture && !articleLike && ct !== COMIC_CONTENT_TYPE && row.word_count != null && row.word_count < MIN_TEXT_BOOK_WORDS) {
+      skip(`단독 도서 최소 ${MIN_TEXT_BOOK_WORDS}단어 미달`)
+      continue
+    }
     // ⑨ SCP(공포 소재) — teen·adult 주문에만, 청소년 부적합 태그는 다시 거른다(article-commit.ts 와 같은 규칙)
     if (HORROR_WIKI_SOURCES.has(row.source as string)) {
       if (!scpAudienceAllowed(req.audience)) {
