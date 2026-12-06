@@ -1,8 +1,7 @@
-# STATE — seq 11 방법론 (2026-12-06, Opus 5.5 세션 · **M1b 관문 판정 대기** · 넘김 아님)
-- 단계: M1b 관문 2회(label2 48판) 미통과 5/25(R-FACT · R-GRAMMAR · R-NOTICE · X-FACT · X-REFER) → 낱말 v3(vocab-m1b-v3 · LABEL_BRIEF v3) 만듦 · 재라벨 추정도 5/25 → 재라벨 보류.
-- 원인(v3-analysis.json): lures 주 값 갈림 751건 = 규칙 결함 189 · 라벨러 잡음 80 · **두 조 why 자체가 다름 482**(규칙 5 「두 방식이 겹친 문항」 후보 · 목록 수록). 낱말 규칙으로는 lures 엄격 75% 에 못 닿음(v3 적용 42~59% · 겹친 문항 빼면 66~81%).
-- 검수 세션 결정 필요(하나): ① lures 를 「겹친 문항 제외 일치」로 판정 ② 주+부 너그러운 일치로 판정(관문 1회 방식) ③ 지금 기준 유지 → 풀이조 3조 추가로 다수결. 결정 전 M2 확정 · M3 착수 안 함(11:45 7항).
-- v3 가 고친 것: X-VOCAB · R-IMPLY must_do 70% 초과 해소 · how 일치(R-SUMMARY 50→85 · R-TITLE 60.9→73.9). 새 문제: R-SUMMARY how 한 값 87.5% · R-INSERT · R-PURPOSE · R-GIST · R-TITLE lures 한 값 >15%.
-- 표본 작아 낱말로 안 풀림: R-BLANK2 · R-CHART · R-REFER.
-- 2회 판정: lures 주 값끼리 비교 · 2차 예비 · 도표 미확인 제외 · type_defaults 0 · 낱말 밖 값 0 · 덮인 주 값 0.
+# STATE — seq 11 방법론 (2026-12-06, Opus 5.5 세션 · 진행 중 · 넘김 아님)
+- 단계: M1b 확정(INBOX 14:55) → **M2 뿌리 찾기 진행 중**(뿌리조 A · B 독립 + 반박조 → docs/csat-learner/method/m2b/). 다음: 두 조 대조 → M2_ROOTS.md(관문 M2: 덮음 ≥85%) → M3(criteria-v2 26개 + PROCESS_V2) → 「M3 검수 대기」.
+- 관문 M1b(확정 · gate-m1b-final): **10/22 통과**(형제 합침 3쌍). 미통과는 how · signal 잔 낱말 일치 54~70% · 굵은 일치 lures 65.8~71.7(R-PURPOSE · R-TITLE · R-VOCAB) — 낱말 개정 금지라 「갈림 큰 칸」으로 기록하고 진행.
+- why 갈림 482건: 제3 판정 120건 둘 다 유효 **93.3%** → 「지우는 길이 둘 이상인 선지」로 실음(무효 9 why 는 그 조 기록에서 뺌 · why3/).
+- 굵은 갈래: coarse-final.json(리드 묶음 + 이음 오답 셋으로 나눔) · 독립 묶음과 쌍 단위 같은 판단 88~92%.
+- M2 입력: m1b-matrix.json(553문항 · 유형 × 갈래 · 번호대) · method/M1B_DISTRIBUTION.md(난도 축). 옛 M2_ROOTS.md 는 가설 강등본 — 새 결과로 바꿔 쓴다.
 - 입력 확인 목록: M2006 #36·37 · M2306 #29·30 · 2023 #42 · M1809 #30(그대로).
