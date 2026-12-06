@@ -1,0 +1,23 @@
+{
+  "sampled": ["2025#32", "2025#36", "2025#22", "2025#26", "2025#29", "2025#40"],
+  "scores": {
+    "2025#32": {"deliver": 18, "transfer": 4, "steps": "y", "screen_words": "y", "leak": 1, "fact_errors": 0, "auto_fail": 0,
+      "notes": "transform는 본보기대로 방향부터→같은 뜻 문장 찾기→맺음 글자 일치. open의 속말 「생각을 틀에 맞춘다는 거네」가 근거 문장 k2 'This is not thought control'을 그대로 미리 꺼내고 '내 짐작'이라 틀렸다고 해, 정답 방향(통제의 반대=해방)을 여는 말에서 알려 준다 → 누설 1."},
+    "2025#36": {"deliver": 17, "transfer": 4, "steps": "y", "screen_words": "y", "leak": 0, "fact_errors": 0, "auto_fail": 0,
+      "notes": "받을 말 찾기→이음말 방향→끝까지 이어 읽기, steps_k와 일치. 통념 숫자 '열에 여섯'은 M4 type_against 24/40과 맞고 이 문항이 반례(Similarly로 풀림). 회차 안 되풀이 없음."},
+    "2025#22": {"deliver": 17, "transfer": 4, "steps": "y", "screen_words": "y", "leak": 0, "fact_errors": 0, "auto_fail": 0,
+      "notes": "예와 요점 가르기→되풀이한 말 찾기→꺾인 뒤 보기(뒤집는 말 없음 조건으로 건너뜀) 순서 맞음. 오답 조각이 속말→기준으로 끊김."},
+    "2025#26": {"deliver": 16, "transfer": 3, "steps": "y", "screen_words": "y", "leak": 0, "fact_errors": 0, "auto_fail": 0,
+      "notes": "조건 밖: 맞댈 짝 고르기→시간 줄 세우기→조건 문장→맺음. 일치 선지 오답 조각(1·2·3·5)은 '그대로예요' 확인 위주라 다른 지문으로 옮길 물음이 약함(전이 3)."},
+    "2025#29": {"deliver": 16, "transfer": 4, "steps": "y", "screen_words": "y", "leak": 0, "fact_errors": 0, "auto_fail": 0,
+      "notes": "올 꼴 가르기→빈 자리 찾기→진짜 동사 찾기→조건 문장→맺음. 첫 큐가 say보다 되묻기를 앞세운 점, sentence:3 큐 하나는 걸음 이름 없이 설명만 하는 점은 경미."},
+    "2025#40": {"deliver": 16, "transfer": 4, "steps": "y", "screen_words": "y", "leak": 0, "fact_errors": 0, "auto_fail": 0,
+      "notes": "칸마다 짝 문장 찾기→칸 낱말 방향 맞추기, steps_k와 일치. 멈춤 문구 '합성 원료이'는 조사 오류(사실 오류 아님). open의 '필자는 거기에 뭐라고 할까'는 방향을 말하지 않아 누설 아님."}
+  },
+  "means": {"deliver": 16.67, "transfer": 3.83, "steps": "6/6", "screen_words": "6/6", "leak": 1, "fact_errors": 0, "auto_fail": 0},
+  "pass": false,
+  "failing_fragments": [
+    {"id": "2025#32", "fragment": "open.cues[0]", "quote": "「사고를 가르친다? 생각을 틀에 맞춘다는 거네.」 이렇게 들어가면 필자 말 대신 내 짐작을 읽어요.", "reason": "근거 문장 k2 'This is not thought control'의 내용을 여는 말에서 오해로 세워 부정 → 정답 방향(통제의 반대=해방)을 듣기 전에 알려 주는 누설."},
+    {"id": "2025#40", "fragment": "transform.pauses[0].prompt", "quote": "합성 원료이 어떻게 만들어지는지 적힌 문장을 짚어 보세요", "reason": "조사 오류('원료가'). 통과 판정과는 무관한 경미 결함."}
+  ]
+}
