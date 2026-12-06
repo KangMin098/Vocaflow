@@ -1,0 +1,40 @@
+{
+  "utterance": "1950년대 미국 청소년 소설 추천해줘 10권",
+  "kind": "book",
+  "genres": [
+    "fiction"
+  ],
+  "audience": "teen",
+  "level": {
+    "vLevelMin": null,
+    "vLevelMax": null
+  },
+  "length": {
+    "minWords": null,
+    "maxWords": null
+  },
+  "publication": {
+    "minYear": 1950,
+    "maxYear": 1959,
+    "country": "US"
+  },
+  "rank": "popularity",
+  "count": 10,
+  "sources": "auto",
+  "rights": {
+    "market": [
+      "KR",
+      "US"
+    ],
+    "commercial": true,
+    "derivatives": true,
+    "allowShareAlike": true,
+    "allowKrOnly": true
+  },
+  "exclude": {
+    "alreadyInLibrary": true,
+    "authors": [],
+    "titles": []
+  },
+  "after": "candidates_only"
+}

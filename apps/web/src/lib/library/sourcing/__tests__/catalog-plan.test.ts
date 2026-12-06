@@ -58,6 +58,33 @@ afterEach(() => {
 })
 
 describe('planFromCatalog — 카탈로그 질의(S1)', () => {
+  it('발행연도·미국 발행국 조건은 미상·다른 연대·다른 나라를 제외하며 본문 부재를 알린다', () => {
+    const request = req({ publication: { minYear: 1950, maxYear: 1959, country: 'US' } })
+    const meta = { rights: passRights(), publication_country: 'US', body_source: null }
+    const result = planFromCatalog(request, [
+      row('yes', { published_year: 1955 }, meta),
+      row('old', { published_year: 1900 }, meta),
+      row('unknown', { published_year: null }, meta),
+      row('foreign', { published_year: 1955 }, { ...meta, publication_country: 'GB' }),
+    ], { owned: new Map(), now: NOW })
+    expect(result.ranked.map((w) => w.text_edition.source_id)).toEqual(['yes'])
+    expect(result.ranked[0]!.fit_notes.join(' ')).toContain('본문 경로 없음')
+    expect(normalizeSourcingRequest({ utterance: '추천', genres: ['fantasy'], publication: { minYear: 1960, maxYear: 1950 } }, []).ok).toBe(false)
+  })
+  it('만화는 만화 주문에만, 백룸 공포는 teen 이상에만 나온다', () => {
+    const comic = row('comic', { source: 'pepper_carrot' as never }, { content_type: 'comic', rights: passRights() })
+    expect(planFromCatalog(req(), [comic], { owned: new Map(), now: NOW }).ranked).toHaveLength(0)
+    expect(planFromCatalog(req({ kind: 'comic' }), [comic], { owned: new Map(), now: NOW }).ranked).toHaveLength(1)
+    const backroom = row('level', { source: 'backrooms_wiki' as never, subjects: ['Horror'] }, { content_type: 'short_story', rights: passRights() })
+    expect(planFromCatalog(req({ kind: 'short_story', genres: ['horror'], audience: 'child' }), [backroom], { owned: new Map(), now: NOW }).ranked).toHaveLength(0)
+    expect(planFromCatalog(req({ kind: 'short_story', genres: ['horror'], audience: 'teen' }), [backroom], { owned: new Map(), now: NOW }).ranked).toHaveLength(1)
+  })
+  it('특정 세부 장르 없는 청소년 소설도 fiction 요청의 HathiTrust 보류 후보로 제시한다', () => {
+    const candidate = row('youth', { source: 'hathitrust' as never, genre: 'Juvenile', subjects: ['Juvenile fiction'], published_year: 1955 }, { publication_country: 'US', body_source: null, rights: { ...passRights(), verdict: 'hold', reasons: ['본국 미확인'] } })
+    const result = planFromCatalog(req({ genres: ['fiction'], publication: { minYear: 1950, maxYear: 1959, country: 'US' } }), [candidate], { owned: new Map(), now: NOW })
+    expect(result.held).toHaveLength(1)
+    expect(result.held[0]!.fit_notes.join(' ')).toContain('본문 경로 없음')
+  })
   it('① 외부 호출 0 — fetch 가 던져도 후보가 나온다', () => {
     const fetchSpy = vi.fn(() => {
       throw new Error('external fetch forbidden')

@@ -1,0 +1,382 @@
+{
+ "items": [
+  {
+   "id": "d7c3345f-5e79-4a51-88e8-da2aa97b44c1",
+   "appeal": "알래스카의 수송선을 덮치는 강풍. 전쟁 중 배 위 사람들의 긴장을 읽는다.",
+   "audience_fit": {
+    "child": 0.12,
+    "teen": 0.64,
+    "adult": 0.8
+   },
+   "cautions": [
+    "전쟁"
+   ]
+  },
+  {
+   "id": "d818e47d-90c2-4e6a-9cbd-369db7187730",
+   "appeal": "북쪽 지방을 나는 조니 카러더스. 조종사를 주인공으로 한 청소년 모험을 읽는다.",
+   "audience_fit": {
+    "child": 0.68,
+    "teen": 0.88,
+    "adult": 0.53
+   },
+   "cautions": []
+  },
+  {
+   "id": "d849c458-a700-45b0-a823-b3d347415055",
+   "appeal": "목사이자 기자, 교육자였던 하셀퀴스트. 스웨덴계 미국인의 공동체와 생애를 읽는다.",
+   "audience_fit": {
+    "child": 0.08,
+    "teen": 0.62,
+    "adult": 0.88
+   },
+   "cautions": []
+  },
+  {
+   "id": "d924d925-40c3-49db-84b0-cd766fe743de",
+   "appeal": "기사도가 기울어가는 때의 돈 페드로. 시대의 변화와 인물을 함께 읽는다.",
+   "audience_fit": {
+    "child": 0.12,
+    "teen": 0.64,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "d9c483ab-f2ee-4d68-8d8b-c1edc6d92a00",
+   "appeal": "어부이자 철학자인 잭 존스. 일과 생각이 한 사람 안에서 만나는 소설.",
+   "audience_fit": {
+    "child": 0.12,
+    "teen": 0.64,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "d9e686e2-3ad6-43a0-9716-5c101aaa1149",
+   "appeal": "마카베오 시대의 그리스인과 유대인. 역사의 종교적 만남을 소설로 읽는다.",
+   "audience_fit": {
+    "child": 0.12,
+    "teen": 0.64,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "da021fb9-9e6e-4022-9a2a-3fba28dea0fa",
+   "appeal": "콘스텔레이션호의 트럭스턴 함장. 초기 미국 해군의 삶을 따라간다.",
+   "audience_fit": {
+    "child": 0.08,
+    "teen": 0.62,
+    "adult": 0.88
+   },
+   "cautions": []
+  },
+  {
+   "id": "db189102-977f-4f0a-9eb3-93b4e13ced43",
+   "appeal": "평화로운 혁명가 간디. 정치가의 삶에서 비폭력의 길을 살펴본다.",
+   "audience_fit": {
+    "child": 0.08,
+    "teen": 0.62,
+    "adult": 0.88
+   },
+   "cautions": []
+  },
+  {
+   "id": "db2fbb3c-c415-422a-ad67-6c13d746665a",
+   "not_a_work": true,
+   "why": "특정 교회 역대 목회자 명단·교회 연혁"
+  },
+  {
+   "id": "dd2604af-d91b-41b3-9c05-60338e0359b2",
+   "appeal": "신문 선과 찰스 데이나의 삶. 뉴욕의 기자와 언론을 함께 읽는다.",
+   "audience_fit": {
+    "child": 0.08,
+    "teen": 0.62,
+    "adult": 0.88
+   },
+   "cautions": []
+  },
+  {
+   "id": "dde7da47-53ae-4c0b-943e-3f3051482b95",
+   "appeal": "기묘한 탐색을 내건 청소년 소설. 무엇을 찾아 나설지 궁금해하며 읽는다.",
+   "audience_fit": {
+    "child": 0.68,
+    "teen": 0.88,
+    "adult": 0.53
+   },
+   "cautions": []
+  },
+  {
+   "id": "de9747ed-073d-4330-b01f-d66e24805348",
+   "appeal": "음악가 제럴딘 패러의 자서전. 무대로 향한 삶을 자신의 말로 읽는다.",
+   "audience_fit": {
+    "child": 0.08,
+    "teen": 0.62,
+    "adult": 0.88
+   },
+   "cautions": []
+  },
+  {
+   "id": "deadf25d-bc05-4d6b-b78c-658e45a481e4",
+   "appeal": "뉴잉글랜드 사람과 생활의 표본. 지역의 얼굴을 여러 생애로 만난다.",
+   "audience_fit": {
+    "child": 0.08,
+    "teen": 0.62,
+    "adult": 0.88
+   },
+   "cautions": []
+  },
+  {
+   "id": "deeebff6-aa84-4b40-b889-c5c1aee48045",
+   "appeal": "탈출을 내건 미스터리. 벗어나야 하는 상황의 단서를 찾아 읽는다.",
+   "audience_fit": {
+    "child": 0.12,
+    "teen": 0.64,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "e07eefb2-c0d6-4ffd-9ff5-6e6ed1a3b9c6",
+   "appeal": "미국 남서부를 편집한 찰스 러미스. 기자의 삶으로 지역을 바라본다.",
+   "audience_fit": {
+    "child": 0.08,
+    "teen": 0.62,
+    "adult": 0.88
+   },
+   "cautions": []
+  },
+  {
+   "id": "e0e7870c-1515-4706-9782-07acf187f2e1",
+   "appeal": "무솔리니의 감옥에 갇힌 정치범. 파시즘 아래의 삶을 당사자의 기록으로 읽는다.",
+   "audience_fit": {
+    "child": 0.06,
+    "teen": 0.58,
+    "adult": 0.86
+   },
+   "cautions": [
+    "정치적 박해"
+   ]
+  },
+  {
+   "id": "e153a5d6-4824-4d1e-8928-516177ec384d",
+   "appeal": "인디애나 전설 속 링컨. 대통령의 이름을 지역의 기억과 허구로 만난다.",
+   "audience_fit": {
+    "child": 0.12,
+    "teen": 0.64,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "e24310b9-b503-4539-b71d-63d531e1227a",
+   "appeal": "스무 대의 젊은 피아니스트 밴 클라이번. 이미 전설이 된 연주자의 삶을 읽는다.",
+   "audience_fit": {
+    "child": 0.08,
+    "teen": 0.62,
+    "adult": 0.88
+   },
+   "cautions": []
+  },
+  {
+   "id": "e2842029-6336-4d0a-9db1-ba5b5361ff4c",
+   "appeal": "완벽한 탈출을 노린 강도 계획. 서로의 계산이 엇갈리는 범죄소설을 읽는다.",
+   "audience_fit": {
+    "child": 0.12,
+    "teen": 0.64,
+    "adult": 0.8
+   },
+   "cautions": [
+    "범죄"
+   ]
+  },
+  {
+   "id": "e3663522-9fdc-4787-9300-c04fbd7e83ad",
+   "appeal": "미시시피강과 나체즈 길의 위험한 여정. 물길과 육로를 잇는 모험을 읽는다.",
+   "audience_fit": {
+    "child": 0.12,
+    "teen": 0.64,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "e39a0977-c383-4f36-a632-212fc4b47e47",
+   "appeal": "눈 덮인 참호의 제1차 세계대전. 추운 전장의 삶을 소설로 만난다.",
+   "audience_fit": {
+    "child": 0.12,
+    "teen": 0.64,
+    "adult": 0.8
+   },
+   "cautions": [
+    "전쟁"
+   ]
+  },
+  {
+   "id": "e3b88a5d-0ed1-43b3-8767-6e49fa0fb8c4",
+   "appeal": "바리케이드의 파리 코뮌. 혁명의 도시를 역사소설로 읽는다.",
+   "audience_fit": {
+    "child": 0.12,
+    "teen": 0.64,
+    "adult": 0.8
+   },
+   "cautions": [
+    "혁명·폭력"
+   ]
+  },
+  {
+   "id": "e44bc293-1835-47dc-9b67-f95e031af482",
+   "appeal": "관습을 지키는 결혼과 다른 사랑 사이. 뉴욕 상류층의 시선이 인물을 묶는다.",
+   "audience_fit": {
+    "child": 0.12,
+    "teen": 0.64,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "e452d270-d139-4dfe-a2a0-48f83c76f4dd",
+   "appeal": "열 명의 위대한 미국 대통령. 인물들을 고르고 평가하는 기준을 살펴본다.",
+   "audience_fit": {
+    "child": 0.08,
+    "teen": 0.62,
+    "adult": 0.88
+   },
+   "cautions": []
+  },
+  {
+   "id": "e5142874-5be3-4af7-9046-db71c38d5838",
+   "appeal": "인간에게 주어진 예수의 삶. 신앙과 전기의 시선으로 인물을 읽는다.",
+   "audience_fit": {
+    "child": 0.08,
+    "teen": 0.62,
+    "adult": 0.88
+   },
+   "cautions": []
+  },
+  {
+   "id": "e5eeaea2-0daa-4f0e-8391-c90fd8961b37",
+   "not_a_work": true,
+   "why": "소설 1,500편을 분류·주석한 독서 안내·서지 목록"
+  },
+  {
+   "id": "e6d8f2b5-1933-451e-9f76-56e3bbda61aa",
+   "appeal": "육지와 바다를 오가는 랠프 러드. 어린 시절의 모험과 위험을 따라간다.",
+   "audience_fit": {
+    "child": 0.12,
+    "teen": 0.64,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "e93c9cfd-0637-40dc-ad3b-c9c8301a474c",
+   "appeal": "악마는 사람이었다는 살인소설. 초자연 대신 인간의 행동이 던지는 불안을 읽는다.",
+   "audience_fit": {
+    "child": 0.12,
+    "teen": 0.64,
+    "adult": 0.8
+   },
+   "cautions": [
+    "살인"
+   ]
+  },
+  {
+   "id": "e9671cbf-6251-4942-bc93-2a9f914c89fb",
+   "appeal": "의사가 되어 마을을 돕고 싶은 데이비드. 가난한 흑인 청소년의 꿈을 따라간다.",
+   "audience_fit": {
+    "child": 0.68,
+    "teen": 0.88,
+    "adult": 0.53
+   },
+   "cautions": [
+    "인종차별"
+   ]
+  },
+  {
+   "id": "e99cffb6-3393-4085-80f6-044a3ed379f7",
+   "appeal": "좋았던 세월을 돌아보는 기자. 언론인의 삶을 회고로 만난다.",
+   "audience_fit": {
+    "child": 0.08,
+    "teen": 0.62,
+    "adult": 0.88
+   },
+   "cautions": []
+  },
+  {
+   "id": "eb6b3cb8-390f-43ac-b58e-6d4b34ebfb43",
+   "appeal": "미국에서 교육받은 중국의 첫 백 명. 나라와 배움의 경계를 넘은 생애를 읽는다.",
+   "audience_fit": {
+    "child": 0.08,
+    "teen": 0.62,
+    "adult": 0.88
+   },
+   "cautions": []
+  },
+  {
+   "id": "ebbd887e-1454-4d10-804d-ff249317c51c",
+   "appeal": "목장 동료 샘과 프레드의 모험. 읽기를 배우는 어린이를 위한 이야기.",
+   "audience_fit": {
+    "child": 0.88,
+    "teen": 0.34,
+    "adult": 0.25
+   },
+   "cautions": []
+  },
+  {
+   "id": "ec35fa77-4bec-47e5-a8c1-17422016648c",
+   "appeal": "색다른 미국인 열세 명. 서로 다른 생애를 골라 읽는 전기 모음.",
+   "audience_fit": {
+    "child": 0.08,
+    "teen": 0.62,
+    "adult": 0.88
+   },
+   "cautions": []
+  },
+  {
+   "id": "ec9585cc-6b50-4a4d-9fbd-b9f4877b06ef",
+   "appeal": "아파치 전쟁을 배경으로 한 소설. 전투의 시대와 인물을 함께 읽는다.",
+   "audience_fit": {
+    "child": 0.12,
+    "teen": 0.64,
+    "adult": 0.8
+   },
+   "cautions": [
+    "전쟁"
+   ]
+  },
+  {
+   "id": "ecf7d043-f723-41cf-9e26-e32192379ab5",
+   "appeal": "아들이 바라본 지그문트 프로이트. 이론가와 아버지라는 두 얼굴을 읽는다.",
+   "audience_fit": {
+    "child": 0.08,
+    "teen": 0.62,
+    "adult": 0.88
+   },
+   "cautions": []
+  },
+  {
+   "id": "eea810d9-be3f-4028-a528-ef4ca823a5e0",
+   "appeal": "허리케인 전투기를 띄우는 전쟁의 시절. 세계대전을 배경으로 한 소설.",
+   "audience_fit": {
+    "child": 0.12,
+    "teen": 0.64,
+    "adult": 0.8
+   },
+   "cautions": [
+    "전쟁"
+   ]
+  },
+  {
+   "id": "eeadbc29-cbea-4d96-905d-b4b64503f3e5",
+   "appeal": "사랑과 돈의 제안 사이에 선 관계. 친밀함의 값을 묻는 알프레드 헤이스의 소설.",
+   "audience_fit": {
+    "child": 0.12,
+    "teen": 0.64,
+    "adult": 0.8
+   },
+   "cautions": []
+  }
+ ]
+}

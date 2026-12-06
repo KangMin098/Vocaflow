@@ -14,6 +14,7 @@ type SourceMap = Partial<Record<SourcingGenre, GenreParams>>
 
 export const GENRE_MAP: Partial<Record<AnySeedSource, SourceMap>> = {
   gutenberg: {
+    fiction: { genre: 'fiction', sort: 'popular' },
     fantasy: { genre: 'fantasy', sort: 'popular' },
     adventure: { genre: 'adventure', sort: 'popular' },
     mystery: { genre: 'mystery', sort: 'popular' },
@@ -65,9 +66,13 @@ export function paramsForSource(source: AnySeedSource, genres: SourcingGenre[]):
 /** 기사·짧은 글 형태(curation_meta.content_type) — kind=article 일 때만, 다른 kind 에는 섞지 않는다(⑧) */
 export const ARTICLE_CONTENT_TYPES = new Set(['article', 'chapter'])
 /** 단편 요청(kind=short_story)에 함께 내는 기사형 소스 — SCP 위키 글은 단편 소설처럼 읽힌다 */
-export const SHORT_STORY_ARTICLE_SOURCES = new Set<string>(['scp_wiki'])
+export const SHORT_STORY_ARTICLE_SOURCES = new Set<string>(['scp_wiki', 'backrooms_wiki', 'wanderers_library'])
+/** 공포 소재 위키(SCP·백룸) — teen·adult 주문만, 청소년 부적합 태그 제외(⑫) */
+export const HORROR_WIKI_SOURCES = new Set<string>(['scp_wiki', 'backrooms_wiki'])
+/** 만화(content_type comic) — kind=comic 일 때만 낸다(⑫) */
+export const COMIC_CONTENT_TYPE = 'comic'
 
-export const PICTURE_BOOK_SOURCES = new Set<AnySeedSource>(['storyweaver', 'gdl', 'book_dash', 'bloom'])
+export const PICTURE_BOOK_SOURCES = new Set<AnySeedSource>(['storyweaver', 'gdl', 'book_dash', 'bloom', 'lets_read' as AnySeedSource, 'african_storybook' as AnySeedSource])
 
 /** 그림책 소스의 기본 파라미터 — 장르 대신 대상(나이)으로 고른다. StoryWeaver genre=레벨(1–4). */
 function pictureBookParams(source: AnySeedSource, audience: SourcingAudience): GenreParams[] {
@@ -110,11 +115,12 @@ export function routeSource(
 
 /** 장르 일치 강도 판정용 — 후보 subjects/genre 에서 찾을 낱말 */
 export const GENRE_KEYWORDS: Record<SourcingGenre, RegExp> = {
+  fiction: /fiction|novel|juvenile/i,
   fantasy: /fantas|magic|fairy|wizard|dragon|enchant/i,
   adventure: /adventure/i,
   mystery: /myster|detective/i,
-  sci_fi: /science fiction|scientific romance|SCP/i,
-  horror: /horror|ghost|gothic|SCP|^Tale$/i,
+  sci_fi: /science fiction|scientific romance|\bSCP\b/i,
+  horror: /horror|ghost|gothic|\bSCP\b|backrooms|creepypasta|^Tale$/i,
   romance: /romance|love stor/i,
   humor: /humor|humour|satire|comic/i,
   fairy_tale: /fairy tale|folk/i,
@@ -123,8 +129,9 @@ export const GENRE_KEYWORDS: Record<SourcingGenre, RegExp> = {
   animal: /animal|dogs|horses|cats/i,
   historical: /historical fiction/i,
   biography: /biograph|memoir|autobiograph/i,
-  science: /science|data journalism/i,
+  science: /science|data journalism|research news|young minds/i,
   history: /history/i,
   philosophy: /philosoph/i,
   current_affairs: /news|politic|econom|crime|disaster|sports|health|citizen media|wikinews/i,
+  self_help: /self-help|self help|habit|mindful|productiv|simplicity|zen habits/i,
 }

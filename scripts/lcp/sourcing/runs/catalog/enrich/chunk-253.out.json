@@ -1,0 +1,612 @@
+{
+ "items": [
+  {
+   "id": "ab5f976b-c41b-4d8f-b502-80543e25d443",
+   "appeal": "초록 진주라는 물건을 제목으로 한 소설을 읽어 보자.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.55,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "ab7ba637-0b6b-4d56-8bcf-a21e76212e1c",
+   "appeal": "온힘을 다하되 결과에 매달리지 않는 일은 가능할까?",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.65,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "ab7df15d-7afc-4ead-9376-c21ec58cb148",
+   "appeal": "양치질을 멈춘 빔의 미소를 어떻게 되찾을 수 있을까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.45,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "ab7fea13-6b83-4221-9406-0687d10603ab",
+   "appeal": "지구의 미래가 걱정되는 마음을 어떻게 이해하고 다룰까?",
+   "audience_fit": {
+    "child": 0.45,
+    "teen": 0.9,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "ab85725f-43f2-4071-8403-b4c0c1ff18c5",
+   "appeal": "탁자라는 일상의 물건이 추리의 제목이 되면 어떤 느낌일까?",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.55,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "ab884143-fa76-4f72-8d24-03d29023a6e8",
+   "appeal": "마취된 뇌는 깊이 잠든 뇌와 어떻게 다를까?",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.65,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "ab8e041e-5ca9-469d-bf33-7392a999dbc8",
+   "appeal": "다중우주라는 생각을 과학은 어떻게 살펴볼 수 있을까?",
+   "audience_fit": {
+    "child": 0.45,
+    "teen": 0.9,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "ab916e1a-56b5-49ce-b69a-cafadffb2993",
+   "appeal": "먹는 시간을 제한한 연구에서 어떤 식습관 변화가 나타났을까?",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.65,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "ab9180a5-6818-4e04-b2b1-efac6323dab3",
+   "appeal": "문간의 비라는 이미지로 소설의 분위기를 읽는다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.55,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "ab95bf77-40e2-48af-857c-b12215217712",
+   "appeal": "장 속 세균의 균형과 자폐의 관계를 연구에서 살핀다.",
+   "audience_fit": {
+    "child": 0.45,
+    "teen": 0.9,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "aba91f6f-4b5b-472a-b229-29738cb764a1",
+   "appeal": "뉴스와 소셜미디어는 총을 사려는 결정에 어떻게 작용할까?",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.65,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "abbbb1b1-b17c-4ac8-b112-7abee9ea7db2",
+   "appeal": "할머니와 사는 소녀의 일상에 전화기는 어떤 자리를 차지할까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.45,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "abbcf6af-0ef0-451a-9610-5ec642358f6a",
+   "appeal": "휴일에 넉넉한 빈 시간과 느린 속도를 만들어볼까?",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.65,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "abbfc033-12fb-4172-a14d-0c8bda1446da",
+   "appeal": "온라인 나이 확인을 위해 회사는 어떤 정보를 모을까?",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.65,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "abdbe30d-56e0-4b99-b755-300bd14b963b",
+   "appeal": "여성을 위한 예산만 늘리면 성평등을 이룰 수 있을까?",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.65,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "abe59b80-3dc3-4330-8901-1ff046e9a65b",
+   "appeal": "붉은 길을 내려간다는 제목을 따라 이야기를 읽는다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.55,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "abea4168-3700-4af8-8046-21b769da9eeb",
+   "appeal": "세상이 미쳤다는 제목의 시선으로 소설을 만나 보자.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.55,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "abf497a4-325e-4ca1-8bd0-6502070c81e7",
+   "appeal": "알록달록 크레용으로 수는 세상을 어떻게 그릴까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.45,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "abfcea3e-b9a1-4748-b373-20f8fa61891e",
+   "appeal": "날게 하는 물약이라는 발상으로 웹툰의 첫 장을 연다.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.65,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "ac010d20-5d88-4f59-866d-85979f235f3e",
+   "appeal": "무지개로 향하는 나무길에서 환상과 그리움의 단서를 읽는다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.65,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "ac2632d8-810c-44ad-8fe4-3a6784400c1d",
+   "appeal": "익명의 인물과 하룻밤이라는 제목에 초현실과 비극이 겹친다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.65,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "ac2cb0f4-41fa-40ad-964d-4519e7efbb4c",
+   "appeal": "손과 눈과 이라는 이미지가 신화적 이야기에서 어떻게 만날까?",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.65,
+    "adult": 0.75
+   },
+   "cautions": []
+  },
+  {
+   "id": "ac4c0d30-9bd7-4298-a4c6-2d8898e5f155",
+   "appeal": "고양이처럼 울고 싶은 강아지는 무슨 생각을 했을까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.45,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "ac4e35b7-1467-41ae-afeb-412386c9c0e5",
+   "appeal": "벌에서 플라스틱을 더 잘 분해할 설계의 단서를 얻을까?",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.65,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "ac55dfb3-e436-4e03-9b1d-089bc400b72a",
+   "appeal": "극우의 주장은 소셜미디어를 통해 어떻게 퍼질까?",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.65,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "ac58b494-1d1f-472c-9f60-d3df94c162b7",
+   "appeal": "유전정보가 거꾸로 옮겨지는 발견은 생물학을 어떻게 바꿨을까?",
+   "audience_fit": {
+    "child": 0.45,
+    "teen": 0.9,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "ac5bddcd-7959-4d4c-b903-bb65e9e6f025",
+   "appeal": "당뇨와 비만의 약을 중독 치료에도 쓸 수 있을까?",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.65,
+    "adult": 0.8
+   },
+   "cautions": [
+    "중독 소재"
+   ]
+  },
+  {
+   "id": "ac6453ff-c666-4232-afc6-8cb0dc905c63",
+   "appeal": "독수리들이라는 제목에 낯선 집단의 태그가 겹친다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.65,
+    "adult": 0.75
+   },
+   "cautions": []
+  },
+  {
+   "id": "ac657e40-ec87-41dc-a7b5-d0fcb4d21a73",
+   "appeal": "원치 않는 베스타의 여사제라는 제목의 이야기를 읽는다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.55,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "ac68690e-ad41-4d74-8c25-90c820319c49",
+   "appeal": "잘 안 움직여도 사랑하는 옛 차를 칼 삼촌은 팔아야 할까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.45,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "ac68c2fc-a2b1-4b99-ad31-13bad4e103e5",
+   "appeal": "보도의 독립을 맡은 위원회가 왜 비판을 받는지 읽는다.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.65,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "ac693f9a-d61c-41e0-aa00-13ade894c146",
+   "appeal": "여러 생체 신호를 동시에 읽는 작은 탐침을 알아보자.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.65,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "ac6d9ed9-cec8-442a-ba90-ab169eb24417",
+   "appeal": "우연의 방식이라는 제목에서 추리의 질문을 찾아본다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.55,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "ac810309-bc80-45d9-847c-197cd5e9b393",
+   "appeal": "인신매매와 자발적 성인 노동을 법은 어떻게 구별할까?",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.65,
+    "adult": 0.8
+   },
+   "cautions": [
+    "성인 주제"
+   ]
+  },
+  {
+   "id": "ac8d4475-8f3a-469c-a466-9aae963c5cc3",
+   "appeal": "두 소년이 먹은 컵케이크와 할머니 몫을 함께 세어보자.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.45,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "ac8f2083-7a11-4748-9034-0534f07f069d",
+   "appeal": "독자와 할 일을 먼저 이해하는 기술 글쓰기의 기본을 배운다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.55,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "ac91d6f4-2a6b-43a4-9f1f-62cf318ddb15",
+   "appeal": "우리의 달이라는 번호 없는 공간의 수수께끼를 읽는다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.65,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "ac9818c6-cbd8-427c-ac45-b971a60618f9",
+   "appeal": "들뜬 마음으로 봄 축제에 간 리마에게 어떤 일이 생길까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.45,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "acacaf26-eb07-4858-8cca-a6d8e2783505",
+   "appeal": "정체성을 드러내거나 숨기는 일상이 마음에 어떤 영향을 줄까?",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.65,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "acb2be06-a24c-43db-926f-bac18fbf935b",
+   "appeal": "물질의 팽창과 기체의 온도를 입자의 움직임으로 읽는다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.55,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "acb522d5-0b22-4cc1-b403-9620267a1dde",
+   "appeal": "스마트폰 같은 기술이 마음의 문제를 진단하고 돕는 도구가 될까?",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.9,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "acba5c33-6561-487d-b946-4dae842f0b61",
+   "appeal": "울고 있는 아기를 데려가려는 두루미들은 무엇을 할까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.45,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "acbd1acc-c90a-4caf-952a-59b81ac84a14",
+   "appeal": "내 생각이 내 것이 아니라는 화자의 경험을 따라간다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.65,
+    "adult": 0.75
+   },
+   "cautions": []
+  },
+  {
+   "id": "acbe5c79-7681-4170-9ea4-93a49e888cf5",
+   "appeal": "더운 날 안전을 위해 어떤 몸의 신호를 살펴야 할까?",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.65,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "acbe81c3-5eb9-4f3d-9fd2-6a50e9e07227",
+   "appeal": "동굴 이야기라는 제목을 식물과 공포의 태그로 읽는다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.65,
+    "adult": 0.75
+   },
+   "cautions": [
+    "공포"
+   ]
+  },
+  {
+   "id": "ace12ec2-1eab-4e41-864c-17d1239db01a",
+   "appeal": "지역의 삶과 지역 뉴스 사이의 빈틈은 왜 커질까?",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.65,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "ace5c61a-a49f-4dfd-89a3-d29e6ef29ba7",
+   "appeal": "거북의 딸과 결혼한 개구리는 협력으로 어떤 위기를 넘겼을까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.45,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "acf21a05-f994-488e-a5e5-530794e6c7fd",
+   "appeal": "실제 아이처럼 만든 컴퓨터 모형으로 몸의 무엇을 연구할까?",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.9,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "ad215852-617e-4a2a-a4d5-3ec1d804a758",
+   "appeal": "처음 생각을 기억하지 못한다는 고백에서 존재의 질문을 읽는다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.65,
+    "adult": 0.75
+   },
+   "cautions": [
+    "공포"
+   ]
+  },
+  {
+   "id": "ad25f027-3830-4165-8b29-c9e8756c554a",
+   "appeal": "직접 책을 쓰고 펴내려면 어떤 절차와 준비가 필요할까?",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.55,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "ad2c266e-ec37-4ed8-b5ef-e8b2768956a3",
+   "appeal": "매우 민감한 사람이 모든 감정을 더 크게 느끼는 것은 아닐까?",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.65,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "ad37d346-8332-44f6-9ee2-7b37d8240d25",
+   "appeal": "원숭이를 데려오라는 제목에서 소설의 상황을 생각해 보자.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.55,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "ad5ebb21-0c3c-462d-a845-c2a58570a04d",
+   "appeal": "위험을 감수한 실험이 인도의 발전에 어떤 길을 열었을까?",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.65,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "ad6c6c7c-920b-4033-acfa-0722596731dd",
+   "appeal": "전기와 자기의 변화가 파동으로 이어지는 과정을 살핀다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.55,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "ad6e09c4-0ff7-4aa4-91dc-1be846f12c22",
+   "appeal": "남을 도울 때 드러낸 표정은 동료의 해석을 어떻게 바꿀까?",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.65,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "ad764916-a44e-4c45-8830-7f908290bff0",
+   "appeal": "소년과 사자라는 두 존재가 만나는 작품을 읽는다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.55,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "ad792328-0cd3-4dc4-a9ce-8c3036e05323",
+   "appeal": "어두운 달의 후속 이야기에서 어떤 세계가 이어질까?",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.55,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "ad7ccf59-4e7a-4ce4-878f-27a3d257aead",
+   "appeal": "이사한 집이 자꾸 흔들리면 다른 집도 그런지 물어볼까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.45,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "ad80e411-f696-49b6-aa76-0b0386dd02ef",
+   "appeal": "고교 첫 단계에서 읽기와 수와 디지털 기초를 어떻게 다질까?",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.55,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "ad9141cb-7bfb-46cc-b80c-17204904feac",
+   "appeal": "오도 가도 못하는 영혼이라는 제목의 소설을 만나 보자.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.55,
+    "adult": 0.8
+   },
+   "cautions": []
+  }
+ ]
+}

@@ -1,0 +1,619 @@
+{
+ "items": [
+  {
+   "id": "d46335cc-3f70-4be6-858d-5ca942b978b2",
+   "appeal": "조부모와 보내는 시간에도 화면이 있다. 함께 있는 방식이 달라지는 모습을 읽는다.",
+   "audience_fit": {
+    "child": 0.08,
+    "teen": 0.62,
+    "adult": 0.88
+   },
+   "cautions": []
+  },
+  {
+   "id": "d464f086-0ddd-4531-a2a5-46a703c329b3",
+   "appeal": "오래된 간첩법이 언론을 위협한다. 취재원 보호와 수사 권한의 충돌을 살펴본다.",
+   "audience_fit": {
+    "child": 0.08,
+    "teen": 0.62,
+    "adult": 0.88
+   },
+   "cautions": []
+  },
+  {
+   "id": "d46b51ca-5d06-4622-a596-5e01be8409e6",
+   "appeal": "설사 치료제가 있어도 잘 쓰이지 않는다. 처방을 막는 오해를 알아본다.",
+   "audience_fit": {
+    "child": 0.08,
+    "teen": 0.62,
+    "adult": 0.88
+   },
+   "cautions": [
+    "질병"
+   ]
+  },
+  {
+   "id": "d474da2a-7866-42cd-b01d-5db8265c9832",
+   "appeal": "즐거워야 할 휴일이 버겁다면? 분주함 속 마음을 돌보는 연습을 읽는다.",
+   "audience_fit": {
+    "child": 0.08,
+    "teen": 0.62,
+    "adult": 0.88
+   },
+   "cautions": []
+  },
+  {
+   "id": "d48701e9-4acb-457d-9f09-45fe19d4d993",
+   "appeal": "라오스 수도 비엔티안을 함께 걷는다. 여행하고 싶은 장소를 찾아본다.",
+   "audience_fit": {
+    "child": 0.88,
+    "teen": 0.34,
+    "adult": 0.25
+   },
+   "cautions": []
+  },
+  {
+   "id": "d488d284-5c9b-450f-8bbc-a805dc2dbc0e",
+   "appeal": "사략선이라는 제목이 여는 바다. 낯선 배의 이야기를 궁금해하며 펼친다.",
+   "audience_fit": {
+    "child": 0.12,
+    "teen": 0.64,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "d4961f1f-e16a-49c0-8b63-2795c31f793c",
+   "appeal": "기운이 다한 날의 작은 위안. 평범한 편안함이 주는 힘을 생각한다.",
+   "audience_fit": {
+    "child": 0.08,
+    "teen": 0.62,
+    "adult": 0.88
+   },
+   "cautions": []
+  },
+  {
+   "id": "d496cea7-d15b-47b4-92bd-33715ac37a23",
+   "appeal": "할 일이 많아 태양을 깨우는 수탉. 밝아진 하루엔 어떤 일이 기다릴까?",
+   "audience_fit": {
+    "child": 0.88,
+    "teen": 0.34,
+    "adult": 0.25
+   },
+   "cautions": []
+  },
+  {
+   "id": "d4a0bd66-58ca-4a35-97bf-6aa2be20d6f8",
+   "appeal": "집을 떠난 염소가 알게 된 것. 가장 안전하고 다정한 곳을 찾아간다.",
+   "audience_fit": {
+    "child": 0.88,
+    "teen": 0.34,
+    "adult": 0.25
+   },
+   "cautions": []
+  },
+  {
+   "id": "d4a59aed-41a6-4d3e-9642-eec6daea80a7",
+   "appeal": "작은 떨림이라는 제목. 마음과 사건 중 무엇이 흔들릴지 궁금해진다.",
+   "audience_fit": {
+    "child": 0.12,
+    "teen": 0.64,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "d4a681f2-093d-45b6-af60-f0338b12baa3",
+   "appeal": "비 오는 날 새 놀이가 집을 어질렀다. 부모님이 돌아오면 어떻게 될까?",
+   "audience_fit": {
+    "child": 0.88,
+    "teen": 0.34,
+    "adult": 0.25
+   },
+   "cautions": []
+  },
+  {
+   "id": "d4ad5781-3bb3-4abd-b9fc-94acf1dbaaf4",
+   "appeal": "도시 안에서 먹거리를 기른다. 가까운 농장이 가져오는 이점을 알아본다.",
+   "audience_fit": {
+    "child": 0.22,
+    "teen": 0.82,
+    "adult": 0.76
+   },
+   "cautions": []
+  },
+  {
+   "id": "d4ae7e36-13b3-4f01-86a7-9ece2e12be4c",
+   "appeal": "중국 사과라는 제목의 미스터리. 낯선 과일 이름에서 사건을 궁금해한다.",
+   "audience_fit": {
+    "child": 0.12,
+    "teen": 0.64,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "d4b146a8-30ca-47ba-ba96-b7c0fe038f74",
+   "appeal": "뱀은 왜 독으로 물까? 독사와 물림을 둘러싼 생물학을 알아본다.",
+   "audience_fit": {
+    "child": 0.22,
+    "teen": 0.82,
+    "adult": 0.76
+   },
+   "cautions": [
+    "뱀 물림"
+   ]
+  },
+  {
+   "id": "d4b335e5-204a-425f-beb2-65b12b0ab62d",
+   "appeal": "완전히 합성한 뇌 조직 모형. 살아 있는 뇌를 연구하는 새 도구를 살펴본다.",
+   "audience_fit": {
+    "child": 0.08,
+    "teen": 0.62,
+    "adult": 0.88
+   },
+   "cautions": []
+  },
+  {
+   "id": "d4b79612-2979-4886-9dee-f173c7559e1e",
+   "appeal": "보호 사업이 어민에게 폭력이 됐다. 남겨진 공동체의 책임 요구를 읽는다.",
+   "audience_fit": {
+    "child": 0.08,
+    "teen": 0.62,
+    "adult": 0.88
+   },
+   "cautions": [
+    "폭력·죽음"
+   ]
+  },
+  {
+   "id": "d4cdebcc-27ea-478b-b4a7-764ad757cfe6",
+   "appeal": "귀환 이주민의 HIV 치료를 다시 잇는다. 디지털 진료와 공감이 만나는 지원.",
+   "audience_fit": {
+    "child": 0.08,
+    "teen": 0.62,
+    "adult": 0.88
+   },
+   "cautions": [
+    "질병"
+   ]
+  },
+  {
+   "id": "d4da4975-af51-4917-adff-60f850f4b0df",
+   "appeal": "원자핵은 왜 변하고 방사선을 낼까? 반감기와 핵의 안쪽을 알아본다.",
+   "audience_fit": {
+    "child": 0.06,
+    "teen": 0.58,
+    "adult": 0.86
+   },
+   "cautions": []
+  },
+  {
+   "id": "d4ef4cce-2cec-46b0-a9df-f7b2d6f5e429",
+   "appeal": "아이와 함께 인터넷 사생활을 지키려면? 보호자가 참고할 안내를 살펴본다.",
+   "audience_fit": {
+    "child": 0.08,
+    "teen": 0.62,
+    "adult": 0.88
+   },
+   "cautions": []
+  },
+  {
+   "id": "d504e95b-b6fa-4e53-8f22-48e785c0ecb4",
+   "appeal": "색색의 꽃밭을 본 곤충들. 자신에게 어울리는 색을 고를까?",
+   "audience_fit": {
+    "child": 0.88,
+    "teen": 0.34,
+    "adult": 0.25
+   },
+   "cautions": []
+  },
+  {
+   "id": "d50fcef7-c98f-4491-ab37-e6bdbd0af861",
+   "appeal": "병원체를 나누는 규칙은 가난한 나라에도 공정할까? 조약의 조건을 읽는다.",
+   "audience_fit": {
+    "child": 0.08,
+    "teen": 0.62,
+    "adult": 0.88
+   },
+   "cautions": []
+  },
+  {
+   "id": "d519d71f-f5ea-4336-a9a1-a0d3db388963",
+   "appeal": "사람들은 어떻게 살고 있을까? 삶의 질을 들여다보는 정책 요약을 읽는다.",
+   "audience_fit": {
+    "child": 0.06,
+    "teen": 0.58,
+    "adult": 0.86
+   },
+   "cautions": []
+  },
+  {
+   "id": "d52b97e2-37f8-439b-87a0-abf5512a84ab",
+   "appeal": "세계 생산망에서 서로 의존하는 나라들. 경제 안보의 약한 고리를 살펴본다.",
+   "audience_fit": {
+    "child": 0.06,
+    "teen": 0.58,
+    "adult": 0.86
+   },
+   "cautions": []
+  },
+  {
+   "id": "d536fe8b-8a62-4c88-82e4-3a4f2bc4da3d",
+   "appeal": "먹는 것이 스트레스에도 영향을 줄까? 식탁과 마음의 연결을 알아본다.",
+   "audience_fit": {
+    "child": 0.22,
+    "teen": 0.82,
+    "adult": 0.76
+   },
+   "cautions": []
+  },
+  {
+   "id": "d5384162-31a8-4b47-b6d6-fd2300581cd5",
+   "appeal": "얼어붙은 호수에서 마주치는 미지. 차가운 공간의 아름다움과 불안을 만난다.",
+   "audience_fit": {
+    "child": 0.04,
+    "teen": 0.72,
+    "adult": 0.76
+   },
+   "cautions": []
+  },
+  {
+   "id": "d5394dfd-072d-437c-8b65-e47178f96981",
+   "appeal": "축구가 서툰 고양이를 개가 돕는다. 실수를 함께 고치는 우정을 만난다.",
+   "audience_fit": {
+    "child": 0.88,
+    "teen": 0.34,
+    "adult": 0.25
+   },
+   "cautions": []
+  },
+  {
+   "id": "d53a3eb5-fa34-4d9e-8701-37c84edf18d0",
+   "appeal": "땅의 세 형제가 하늘의 소녀에게 청혼한다. 두 세계를 잇는 혼인을 상상한다.",
+   "audience_fit": {
+    "child": 0.88,
+    "teen": 0.34,
+    "adult": 0.25
+   },
+   "cautions": []
+  },
+  {
+   "id": "d5460f21-237a-408c-a86b-5c6125be89a4",
+   "appeal": "독재자의 몰락이라는 제목. 권력과 사건이 얽힌 미스터리를 살펴본다.",
+   "audience_fit": {
+    "child": 0.12,
+    "teen": 0.64,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "d54b01c7-f255-4ab4-aff8-ead68b6a728a",
+   "appeal": "영업시간 뒤의 막힌 공간. 어둠 속 비극이 남은 백룸을 읽는다.",
+   "audience_fit": {
+    "child": 0.04,
+    "teen": 0.72,
+    "adult": 0.76
+   },
+   "cautions": [
+    "비극"
+   ]
+  },
+  {
+   "id": "d54f3d12-4ab4-4e49-9169-a7c86d9b0f0a",
+   "appeal": "가장 친한 사이에도 다툼은 생긴다. 고양이와 개가 용서하는 법을 배운다.",
+   "audience_fit": {
+    "child": 0.88,
+    "teen": 0.34,
+    "adult": 0.25
+   },
+   "cautions": []
+  },
+  {
+   "id": "d55c0eb7-6118-4ef7-92c1-cc01e74b44a6",
+   "not_a_work": true,
+   "why": "특정 주말 행사·활동을 모은 지역 안내 목록"
+  },
+  {
+   "id": "d56f8cdf-c785-4a5f-bd08-e5dfc129fa7d",
+   "appeal": "까만 올챙이의 색이 경고일까? 포식자에게 보내는 방어 신호를 알아본다.",
+   "audience_fit": {
+    "child": 0.22,
+    "teen": 0.82,
+    "adult": 0.76
+   },
+   "cautions": []
+  },
+  {
+   "id": "d577e544-37c9-4283-9541-68aa7ad02a4c",
+   "appeal": "주식과 금이 함께 오를 때 무엇이 위험할까? 돈의 흐름이 만든 거품을 읽는다.",
+   "audience_fit": {
+    "child": 0.08,
+    "teen": 0.62,
+    "adult": 0.88
+   },
+   "cautions": []
+  },
+  {
+   "id": "d57b6c2c-8897-48b8-89ba-7d8d232bf40b",
+   "appeal": "처음 버스를 타는 아타. 낯선 이동이 어떤 경험이 될지 따라가 본다.",
+   "audience_fit": {
+    "child": 0.88,
+    "teen": 0.34,
+    "adult": 0.25
+   },
+   "cautions": []
+  },
+  {
+   "id": "d58193fc-aae6-4cc0-8dea-3a9466d62b2b",
+   "appeal": "신들도 밤의 생활이 있다면? 과학소설과 판타지가 만나는 상상을 읽는다.",
+   "audience_fit": {
+    "child": 0.12,
+    "teen": 0.64,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "d58cd1e6-4fb0-46dc-ad14-9ec9dfe32d55",
+   "appeal": "놈에서 맞는 열여섯이라는 제목. 나이와 장소가 여는 이야기를 궁금해한다.",
+   "audience_fit": {
+    "child": 0.12,
+    "teen": 0.64,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "d58df11c-1715-465f-857b-f76b4e008077",
+   "appeal": "캣닢 말고도 고양이를 즐겁게 하는 식물이 있을까? 취향을 비교한 연구.",
+   "audience_fit": {
+    "child": 0.68,
+    "teen": 0.88,
+    "adult": 0.53
+   },
+   "cautions": []
+  },
+  {
+   "id": "d590f885-6f87-4d92-8288-25659b28de03",
+   "appeal": "고향의 역사와 죽음, 신적 존재가 만난다. 소속의 의미를 묻는 이야기를 읽는다.",
+   "audience_fit": {
+    "child": 0.04,
+    "teen": 0.72,
+    "adult": 0.76
+   },
+   "cautions": [
+    "죽음"
+   ]
+  },
+  {
+   "id": "d596b17b-ea7c-4029-85f8-f26daccd8d90",
+   "appeal": "마늘이 모기의 번식을 막을까? 익숙한 재료의 다른 작용을 살펴본다.",
+   "audience_fit": {
+    "child": 0.08,
+    "teen": 0.62,
+    "adult": 0.88
+   },
+   "cautions": []
+  },
+  {
+   "id": "d5978950-4a28-450a-86ea-ee8d1181ada4",
+   "appeal": "하기 싫은 일 앞에서 다른 일을 찾는 마음. 내 안의 저항을 다뤄 본다.",
+   "audience_fit": {
+    "child": 0.08,
+    "teen": 0.62,
+    "adult": 0.88
+   },
+   "cautions": []
+  },
+  {
+   "id": "d598e67c-087e-4825-9d19-033f4b52d82c",
+   "appeal": "폐암 모형에서 종양이 크게 줄었다. 새로운 접근의 가능성과 연구를 읽는다.",
+   "audience_fit": {
+    "child": 0.08,
+    "teen": 0.62,
+    "adult": 0.88
+   },
+   "cautions": [
+    "질병·암"
+   ]
+  },
+  {
+   "id": "d59e1fc9-2caf-48a3-b3a0-4ba6a7caff96",
+   "appeal": "기업에 AI가 퍼질 때 누가 뒤처질까? 포용적인 디지털 전환을 생각한다.",
+   "audience_fit": {
+    "child": 0.06,
+    "teen": 0.58,
+    "adult": 0.86
+   },
+   "cautions": []
+  },
+  {
+   "id": "d5b5c05b-d3f6-42cb-90aa-3f68925f33ff",
+   "appeal": "할머니 마을에서 보내는 방학. 떠나기 싫어질 만큼 즐거운 하루를 만난다.",
+   "audience_fit": {
+    "child": 0.88,
+    "teen": 0.34,
+    "adult": 0.25
+   },
+   "cautions": []
+  },
+  {
+   "id": "d5d9dd4f-56bf-49d6-85ba-bb023fefad26",
+   "appeal": "같은 연구를 다시 해도 같은 결과일까? 과학을 믿는 조건을 알아본다.",
+   "audience_fit": {
+    "child": 0.22,
+    "teen": 0.82,
+    "adult": 0.76
+   },
+   "cautions": []
+  },
+  {
+   "id": "d5d9fd53-3250-4350-b162-ed05a297959b",
+   "appeal": "혼다가 전기차에서 물러서면 누가 앞설까? 친환경 자동차 산업의 방향을 읽는다.",
+   "audience_fit": {
+    "child": 0.08,
+    "teen": 0.62,
+    "adult": 0.88
+   },
+   "cautions": []
+  },
+  {
+   "id": "d5e0f25b-7ca3-4d5f-abc9-4ad87e1cdae9",
+   "appeal": "음식을 나누지 않은 아난시. 거북이의 저녁 초대에서 같은 처지가 된다.",
+   "audience_fit": {
+    "child": 0.88,
+    "teen": 0.34,
+    "adult": 0.25
+   },
+   "cautions": []
+  },
+  {
+   "id": "d5e66681-4a13-475f-857d-d1b0a69a09e5",
+   "appeal": "기후 변화가 약물 내성까지 키울까? 취약한 나라의 보건 조건을 읽는다.",
+   "audience_fit": {
+    "child": 0.08,
+    "teen": 0.62,
+    "adult": 0.88
+   },
+   "cautions": [
+    "질병"
+   ]
+  },
+  {
+   "id": "d5e6cb3e-8c5a-4715-a4f4-b39ddc7008c4",
+   "appeal": "아이를 갖지 않는 선택은 어디에 더 많을까? 미국 지역별 차이를 살펴본다.",
+   "audience_fit": {
+    "child": 0.08,
+    "teen": 0.62,
+    "adult": 0.88
+   },
+   "cautions": []
+  },
+  {
+   "id": "d5f3661c-1a4f-4563-bd36-c667a986bf1c",
+   "appeal": "낯선 비주새와의 만남. 스와본은 마을을 어떻게 바꾸게 될까?",
+   "audience_fit": {
+    "child": 0.88,
+    "teen": 0.34,
+    "adult": 0.25
+   },
+   "cautions": []
+  },
+  {
+   "id": "d5fe9e10-f102-4428-b16a-cadd2f5bda42",
+   "appeal": "여분의 염색체가 암세포를 더 공격적으로 만들까? 치료 저항의 과정을 읽는다.",
+   "audience_fit": {
+    "child": 0.08,
+    "teen": 0.62,
+    "adult": 0.88
+   },
+   "cautions": [
+    "질병·암"
+   ]
+  },
+  {
+   "id": "d6131205-58f6-4d07-9802-a7624827f80f",
+   "appeal": "잘못을 지적하는 만큼 잘한 일도 본다면? 자마의 일상에서 칭찬을 찾는다.",
+   "audience_fit": {
+    "child": 0.88,
+    "teen": 0.34,
+    "adult": 0.25
+   },
+   "cautions": []
+  },
+  {
+   "id": "d61c0885-8c70-46d2-9e88-c3b2b2f2ec8a",
+   "appeal": "가스와 먼지에서 별이 태어난다. 중력이 이끄는 긴 과정을 알아본다.",
+   "audience_fit": {
+    "child": 0.22,
+    "teen": 0.82,
+    "adult": 0.76
+   },
+   "cautions": []
+  },
+  {
+   "id": "d620672e-d5dc-487f-9106-e58453645adc",
+   "appeal": "해야 해서 하던 일을 다른 차원에서 본다. 일과 삶의 동기를 돌아본다.",
+   "audience_fit": {
+    "child": 0.08,
+    "teen": 0.62,
+    "adult": 0.88
+   },
+   "cautions": []
+  },
+  {
+   "id": "d6208334-c4b6-4855-b5f4-96e3f666a6be",
+   "appeal": "플랫폼 노동자도 보호받을 수 있을까? 아시아 긱경제의 새 법을 살펴본다.",
+   "audience_fit": {
+    "child": 0.08,
+    "teen": 0.62,
+    "adult": 0.88
+   },
+   "cautions": []
+  },
+  {
+   "id": "d6215b77-e826-4438-8af6-444f827275ca",
+   "appeal": "자연 속에서 뇌는 어떻게 쉬어갈까? 주변 환경과 생각의 힘을 연결해 본다.",
+   "audience_fit": {
+    "child": 0.08,
+    "teen": 0.62,
+    "adult": 0.88
+   },
+   "cautions": []
+  },
+  {
+   "id": "d621bb2c-7b4d-4a26-a138-4d6c0ff6851d",
+   "appeal": "다리를 건너려는 세 염소와 아래의 트롤. 몸집이 다른 형제의 꾀를 따라간다.",
+   "audience_fit": {
+    "child": 0.88,
+    "teen": 0.34,
+    "adult": 0.25
+   },
+   "cautions": []
+  },
+  {
+   "id": "d62c19ed-0d6f-4ed6-bba6-f0e00be97273",
+   "appeal": "학교 가는 길이 무서운 달팽이. 친구들은 안전하게 건너도록 도와줄까?",
+   "audience_fit": {
+    "child": 0.88,
+    "teen": 0.34,
+    "adult": 0.25
+   },
+   "cautions": []
+  },
+  {
+   "id": "d634165a-1864-4f72-9ea3-ed2df2118006",
+   "appeal": "옥수수를 삶고 남은 물질로 치아를 고친다? 폐기물의 새 쓰임을 알아본다.",
+   "audience_fit": {
+    "child": 0.22,
+    "teen": 0.82,
+    "adult": 0.76
+   },
+   "cautions": []
+  },
+  {
+   "id": "d647555c-a747-46bb-b88a-b52008d303fe",
+   "appeal": "같은 말라리아도 지역에 맞춰 대응해야 한다. 현지 데이터가 바꾸는 전략을 읽는다.",
+   "audience_fit": {
+    "child": 0.08,
+    "teen": 0.62,
+    "adult": 0.88
+   },
+   "cautions": [
+    "감염병"
+   ]
+  },
+  {
+   "id": "d647dff1-e7e1-4e6c-96aa-8650d96d6f3c",
+   "appeal": "문화와 종교가 평화의 자원이 될까? 갈등 속 청년들을 잇는 연구를 살펴본다.",
+   "audience_fit": {
+    "child": 0.08,
+    "teen": 0.62,
+    "adult": 0.88
+   },
+   "cautions": []
+  }
+ ]
+}

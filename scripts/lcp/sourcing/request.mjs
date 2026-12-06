@@ -130,12 +130,14 @@ async function cmdPlan() {
   const { PLAN_ONLY_FETCHERS } = await import('../../../apps/web/src/lib/library/seed-fetchers/index.ts')
   const { lookupOpenLibrary } = await import('../../../apps/web/src/lib/library/sourcing/open-library.ts')
   const planFetchers = { ...FETCHERS, ...PLAN_ONLY_FETCHERS }
-  const norm = normalizeSourcingRequest(JSON.parse(raw), Object.keys(planFetchers))
+  const { SEED_CATALOG_SOURCES } = await import('../../../apps/web/src/lib/library/sourcing/committable.ts')
+  const norm = normalizeSourcingRequest(JSON.parse(raw), flag('--live') ? Object.keys(planFetchers) : SEED_CATALOG_SOURCES)
   if (!norm.ok) {
     console.error('요청 명세 오류:\n  ' + norm.errors.join('\n  '))
     process.exit(2)
   }
   const req = norm.request
+  if (flag('--live') && req.publication) throw new Error('publication 필터는 카탈로그 plan 전용 — --live 사용 불가')
   const now = new Date()
   const dir = path.resolve(arg('--out') ?? path.join(SOURCING_ROOT, `${stamp(now)}-${slugify(req.genres.join('-') + '-' + req.audience)}`))
   fs.mkdirSync(dir, { recursive: true })
@@ -189,9 +191,9 @@ export function rightsWarnings(r) {
   if (!r) return ''
   const out = []
   if (r.territory === 'kr_only') out.push('한국 전용(kr_only — 미국 보호 중, 해외 공개 전 지역 제한 필요)')
-  if (r.needs_legal_check) out.push('법률 확인 필요(본국 만료 — 저작권법 제3조 제4항만으로 통과)')
+  if (r.needs_legal_check) out.push(r.basis === 'author_pd_dedication' ? '법률 확인 필요(저자의 비공식 저작권 포기 선언)' : '법률 확인 필요(본국 만료 — 저작권법 제3조 제4항만으로 통과)')
   if (r.share_alike) out.push('동일조건(CC BY-SA — 개작본도 같은 라이선스 표시)')
-  if (r.takedown_on_request) out.push('PG 갱신 누락 — 권리자 요청 시 내림')
+  if (r.takedown_on_request) out.push('권리자 요청 시 내림')
   return out.join(' · ')
 }
 
@@ -216,12 +218,18 @@ function printPlan(result, dir) {
     if (w.cautions?.length) console.log(`      주의: ${w.cautions.join('; ')}`)
     const warn = rightsWarnings(w.rights)
     if (warn) console.log(`      ⚠ 권리: ${warn}`)
+    for (const note of w.fit_notes ?? []) if (note.startsWith('본문 경로 없음')) console.log(`      ⚠ ${note}`)
   })
   if (result.held.length) {
     // 통과가 모자라면 보류 후보까지 합쳐 상위 n 을 채운다 — 사망연도 확인(S5) 뒤에만 선정 가능
     const m = Math.max(5, n - Math.min(n, result.ranked.length))
     console.log(`\n── 보류 상위 ${m} (사망연도·번역자 확인 후 선정 가능) ──`)
-    result.held.slice(0, m).forEach((w) => console.log(`   · ${short(w)}  key=${w.key}`))
+    result.held.slice(0, m).forEach((w) => {
+      console.log(`   · ${short(w)}  key=${w.key}`)
+      const warn = rightsWarnings(w.rights)
+      if (warn) console.log(`      ⚠ 권리: ${warn}`)
+      for (const note of w.fit_notes ?? []) if (note.startsWith('본문 경로 없음')) console.log(`      ⚠ ${note}`)
+    })
   }
   if (result.request.kind === 'article' && result.ranked.some((w) => w.text_edition.source === 'scp_wiki')) {
     console.log('\n⚠ 공포 소재 — SCP 위키 후보가 있다(teen 이상 · gore/adult/sexual 태그 제외). 확정 전 내용을 확인할 것.')

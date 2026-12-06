@@ -25,6 +25,23 @@ export const CATALOG_BROWSE_SOURCES = [
   'nasa',
   'voa_learning',
   'room_to_read',
+  'hathitrust',
+  'gutenberg_au',
+  'roy_glashan',
+  'backrooms_wiki',
+  'wanderers_library',
+  'pepper_carrot',
+  'digital_comic_museum',
+  'lets_read',
+  'african_storybook',
+  'frym',
+  'futurity',
+  'scidev',
+  'info360',
+  'open_newswire',
+  'oecd',
+  'eff',
+  'zen_habits',
 ] as const
 export type CatalogBrowseSource = (typeof CATALOG_BROWSE_SOURCES)[number]
 
@@ -48,13 +65,14 @@ export const RIGHTS_FLAG_LABEL: Record<RightsFlag, string> = {
   takedown: '요청 시 내림',
 }
 /** 형태(curation_meta.content_type) — 없으면 book 으로 본다 */
-export const CONTENT_TYPES = ['book', 'short_story', 'article', 'chapter'] as const
+export const CONTENT_TYPES = ['book', 'short_story', 'article', 'chapter', 'comic'] as const
 export type ContentType = (typeof CONTENT_TYPES)[number]
 export const CONTENT_TYPE_LABEL: Record<ContentType, string> = {
   book: '책',
   short_story: '단편',
   article: '기사·글',
   chapter: '교과서 장',
+  comic: '만화',
 }
 
 export const CATALOG_SORTS = ['popularity', 'title', 'recent'] as const
@@ -163,6 +181,8 @@ export interface CatalogBrowseRow {
   flags: RightsFlag[]
   contentType: ContentType
   attribution: string | null
+  /** ⑫ 수확기가 본문 경로를 찾았는데 없다고 기록한 행(curation_meta.body_source === null) — 주문 후보지만 받을 본문이 없다 */
+  noBodySource: boolean
 }
 
 type Obj = Record<string, unknown>
@@ -246,6 +266,7 @@ export function normalizeCatalogRow(raw: unknown): CatalogBrowseRow | null {
     ),
     contentType: pick(CONTENT_TYPES, str(meta.content_type)) ?? 'book',
     attribution: str(meta.attribution_text),
+    noBodySource: 'body_source' in meta && meta.body_source === null,
   }
 }
 

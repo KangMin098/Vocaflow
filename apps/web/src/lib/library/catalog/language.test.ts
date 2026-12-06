@@ -3,6 +3,11 @@ import { describe, expect, it } from 'vitest'
 import { guessLanguage, nonEnglishHoldReason } from './language'
 
 describe('guessLanguage', () => {
+  it('Telugu 제목·소개 우세는 te, 영어 글의 인용 단어는 영어로 유지한다', () => {
+    const telugu = 'లోక్‌సభ స్థానాలను పెంచడాన్ని కాంగ్రెస్ ఎంపీ శశి థరూర్'
+    expect(guessLanguage({ title: telugu, description: telugu })?.language).toBe('te')
+    expect(guessLanguage({ title: 'The meaning of Telugu', description: `This is an English article about the word ${telugu.slice(0, 6)} and its meaning for the reader.` })?.language).toBe('en')
+  })
   it('프랑스어 소개 → fr', () => {
     expect(guessLanguage({ title: 'Beethoven', description: 'Une courte biographie de Ludwig van Beethoven, avec une partie de sa correspondance et une bibliographie. Il est le plus grand de la musique et de son temps.' })?.language).toBe('fr')
   })

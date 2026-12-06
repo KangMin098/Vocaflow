@@ -1,0 +1,39 @@
+{
+  "utterance": "중학생용 과학 글 추천해줘 10개",
+  "kind": "article",
+  "genres": [
+    "science"
+  ],
+  "audience": "teen",
+  "level": {
+    "vLevelMin": null,
+    "vLevelMax": null
+  },
+  "length": {
+    "minWords": null,
+    "maxWords": null
+  },
+  "rank": "fit",
+  "count": 10,
+  "sources": [
+    "frym",
+    "scidev",
+    "info360"
+  ],
+  "rights": {
+    "market": [
+      "KR",
+      "US"
+    ],
+    "commercial": true,
+    "derivatives": true,
+    "allowShareAlike": true,
+    "allowKrOnly": true
+  },
+  "exclude": {
+    "alreadyInLibrary": true,
+    "authors": [],
+    "titles": []
+  },
+  "after": "candidates_only"
+}

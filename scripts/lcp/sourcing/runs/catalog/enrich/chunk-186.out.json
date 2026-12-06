@@ -1,0 +1,616 @@
+{
+ "items": [
+  {
+   "id": "3259c7e2-1657-4800-ac90-322c04d43e42",
+   "appeal": "말려 보관한 식물들의 모음이 생물다양성을 어떻게 지킬까?",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.9,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "325cb1b3-baf6-4df1-b25d-25b9f22a8e21",
+   "appeal": "존 월터스라는 이름을 중심으로 펼쳐질 이야기를 만나보자.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.7,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "325e4fa6-713f-45c9-90cc-28d62651bf83",
+   "appeal": "신고전학파는 경제를 어떤 틀로 보고 정책을 제안할까?",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.45,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "32647627-2d9f-4858-92ef-5ac96dc69e68",
+   "appeal": "극락조라는 이름이 과학소설에서 어떤 상상을 부를까?",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.7,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "326e2fa6-1659-4890-8f7f-6c20dc49bd30",
+   "appeal": "파이드라의 비극을 통해 강한 감정과 선택의 무게를 만난다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.45,
+    "adult": 0.8
+   },
+   "cautions": [
+    "비극"
+   ]
+  },
+  {
+   "id": "326fca15-19d9-4a7b-ba6e-56b69d79bebb",
+   "appeal": "오랜 교사 생활을 담은 칩스 선생님의 이야기를 만나보자.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.7,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "3271fece-a9a7-453f-8321-8165d230e66b",
+   "appeal": "커튼의 틈이라는 제목이 가려진 무엇을 보게 할까?",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.7,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "327d3bbe-2bd3-4bd9-988b-b6fcff00e937",
+   "appeal": "무프티라는 짧은 제목이 어떤 인물과 시대를 담았을까?",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.7,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "328e94b7-2587-4335-909c-f0e4ec3b401d",
+   "appeal": "도망갈 수 없는 식물은 동물의 공격에 어떻게 대응할까?",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.9,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "3299a620-209d-470f-a05c-4414280eec67",
+   "appeal": "기후 때문에 집을 떠난 아이들은 배움과 안전을 어떻게 지킬까?",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.65,
+    "adult": 0.85
+   },
+   "cautions": [
+    "이주",
+    "학대"
+   ]
+  },
+  {
+   "id": "32a6f0d7-4357-4122-86fb-53274e71a426",
+   "appeal": "힘든 시기를 보내는 청소년에게 주변의 지지가 생명을 지킬까?",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.65,
+    "adult": 0.85
+   },
+   "cautions": [
+    "조기 사망"
+   ]
+  },
+  {
+   "id": "32b39e75-900c-4752-8cb0-57c6620c49e5",
+   "appeal": "조각난 공간의 기록을 더듬으며 익숙함의 틈을 살펴보자.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.65,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "32b4771e-2503-460f-bc6c-f0ec8363b0b4",
+   "appeal": "여우 여인이라는 존재가 환상 속에서 어떤 모습을 보일까?",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.7,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "32b85ddc-9cc2-4eed-82ae-9f43ba31e387",
+   "appeal": "인도의 에너지 전환에 모두가 참여하려면 무엇이 필요할까?",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.65,
+    "adult": 0.85
+   },
+   "cautions": []
+  },
+  {
+   "id": "32c01ff8-0466-40ff-964e-9379310d6000",
+   "appeal": "기후 위험 앞에서 벼농사는 어떤 기술 혁신을 필요로 할까?",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.65,
+    "adult": 0.85
+   },
+   "cautions": []
+  },
+  {
+   "id": "32c432b7-ad9f-43ba-925e-ac66139b856d",
+   "appeal": "호박 모양의 작은 분자가 다른 분자를 붙잡아 반응을 돕는다.",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.9,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "32ca4655-7e6e-45af-af30-e3e625fbd7e1",
+   "appeal": "디브스 사건이라는 제목에서 인물 사이의 단서를 찾아보자.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.7,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "32cbde9d-7c09-4c62-992a-2c28c46f1180",
+   "appeal": "태양이 게으름을 부리자 달과 별만 밤새 일하게 된다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.5,
+    "adult": 0.15
+   },
+   "cautions": []
+  },
+  {
+   "id": "32d0db35-2966-488f-903a-ca5afc2b8e0f",
+   "appeal": "목장의 붉은 악마라는 이름이 거친 이야기를 예고한다.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.7,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "32dea223-0cad-4138-9af7-c59058db0e58",
+   "appeal": "얼어붙은 남극에서도 살아남는 조류의 비결은 무엇일까?",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.9,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "32e8a136-e3a3-44b0-a27b-eb24df50d481",
+   "appeal": "여성의 참여 없이 빈곤과 불평등 문제를 풀 수 있을까?",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.45,
+    "adult": 0.8
+   },
+   "cautions": [
+    "차별",
+    "폭력"
+   ]
+  },
+  {
+   "id": "32f4d2df-af12-40fe-a87e-ce633a1810bd",
+   "appeal": "인공지능이 현실을 이해한다는 말을 어떻게 시험할까?",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.9,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "3302b0e0-3a7b-4c79-90f8-d155ed2ad5c8",
+   "appeal": "편집자의 책상에서 전해지는 기묘한 기록의 목소리를 듣는다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.65,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "3315f193-180d-40ad-9f94-2668edf594dd",
+   "appeal": "뇌의 지휘자는 학습과 적응, 선택을 어떻게 조율할까?",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.9,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "33263bb8-d119-480b-a856-7f61a523df76",
+   "appeal": "인공지능 조작 정보가 늘어날 때 사람들은 어느 매체를 믿을까?",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.65,
+    "adult": 0.85
+   },
+   "cautions": []
+  },
+  {
+   "id": "33323c17-bcae-491d-a4cc-e6f5fc4da7ee",
+   "appeal": "가야자의 가게 주인 뎀베와 가족의 일상을 들여다보자.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.5,
+    "adult": 0.15
+   },
+   "cautions": []
+  },
+  {
+   "id": "3337ed9b-f4ab-4cfc-9fce-ba3310f474b5",
+   "appeal": "조상의 이야기가 새겨진 동굴을 낯선 이들이 지워 버린다면?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.5,
+    "adult": 0.15
+   },
+   "cautions": []
+  },
+  {
+   "id": "3339f499-b5d2-4a01-8870-c5ef8d71546d",
+   "appeal": "석탄 이후 에너지의 길을 둘러싼 호주의 주장을 비교해 보자.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.65,
+    "adult": 0.85
+   },
+   "cautions": []
+  },
+  {
+   "id": "33407212-67bb-443e-b41a-d681bcb36657",
+   "appeal": "도티에게 손댈 수 없다는 제목이 어떤 상황을 만들까?",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.7,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "334d49ea-a2f4-4a86-9bdf-43f7923796a1",
+   "appeal": "은하만 한 펄서 그물로 중력파를 잡는다는 것은 무슨 뜻일까?",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.9,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "3350c23f-b90f-4026-a5fe-c58a457bbb0d",
+   "appeal": "작은 학교에서 아이들이 배우고 놀며 자라는 모습을 만나보자.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.5,
+    "adult": 0.15
+   },
+   "cautions": []
+  },
+  {
+   "id": "3350d9ca-7971-4fa4-b346-dc01b815d676",
+   "appeal": "잘못을 한 뒤 집을 떠난 소년과 가족은 어떤 마음일까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.5,
+    "adult": 0.15
+   },
+   "cautions": []
+  },
+  {
+   "id": "335f9206-2251-458f-b738-f6a9d8509c6b",
+   "appeal": "글자를 숫자처럼 다루는 대수학의 탐정 놀이를 해보자.",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.9,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "3369ca7c-f6b7-49dc-b475-83074f14b026",
+   "appeal": "대야가 새끼를 낳는다면 죽을 수도 있다는 꾀를 살펴보자.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.5,
+    "adult": 0.15
+   },
+   "cautions": []
+  },
+  {
+   "id": "336f9f4d-cd09-4292-904b-bdc319bbfe1f",
+   "appeal": "할아버지를 따라 하며 토토는 어떤 일을 배울까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.5,
+    "adult": 0.15
+   },
+   "cautions": []
+  },
+  {
+   "id": "337b8385-ad50-4bad-b103-08236c47898d",
+   "appeal": "시간을 아끼는 기술이 우간다의 시어버터 생산을 돕는다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.65,
+    "adult": 0.85
+   },
+   "cautions": []
+  },
+  {
+   "id": "337f3b14-60c6-43ab-ab16-6daad34bbc9f",
+   "appeal": "인도의 인공지능 확대에 전력과 물은 충분할까?",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.65,
+    "adult": 0.85
+   },
+   "cautions": []
+  },
+  {
+   "id": "337f6c3f-6e86-4f75-a6d5-81938a19a26a",
+   "appeal": "악어와 나비라는 뜻밖의 친구들은 서로를 어떻게 도울까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.5,
+    "adult": 0.15
+   },
+   "cautions": []
+  },
+  {
+   "id": "339dd62b-d0e8-42eb-b9c8-6f9682d26801",
+   "appeal": "추워하는 개에게 고양이가 여분의 옷을 가져온다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.5,
+    "adult": 0.15
+   },
+   "cautions": []
+  },
+  {
+   "id": "339dffbf-46a5-45d2-9629-63407e202067",
+   "appeal": "사라진 연결 고리라는 제목에서 사건의 빈칸을 찾아보자.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.7,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "33a1b1a6-ed12-41a7-b9b6-187fb67b5d4c",
+   "appeal": "교무실이라는 공간에 모인 사람들의 이야기를 살펴보자.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.7,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "33a2b085-c5d7-40f1-8f23-bdff5f8ed086",
+   "appeal": "유전과 환경에서 출산까지, 생명의 시작을 따라 배워보자.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.45,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "33acbf66-6e84-4bc4-9a8f-729b20ac9a01",
+   "appeal": "화학부터 디지털 사회까지 연결망으로 세상을 바라보자.",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.9,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "33b070b6-6aa5-4f44-b548-88251cc2cc1a",
+   "appeal": "세상 모든 것이 궁금한 아이의 끝없는 질문을 들어보자.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.5,
+    "adult": 0.15
+   },
+   "cautions": []
+  },
+  {
+   "id": "33b3e7a3-8f3c-470c-ae08-1a70dfb1698f",
+   "appeal": "학교의 검색 도구에 인공지능을 강제로 넣는다면 어떤 문제가 있을까?",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.65,
+    "adult": 0.85
+   },
+   "cautions": []
+  },
+  {
+   "id": "33bc1d28-2d95-49fc-baa6-b090bc333815",
+   "appeal": "비치헤드 살인 사건의 장소와 단서를 따라 읽어 보자.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.7,
+    "adult": 0.8
+   },
+   "cautions": [
+    "살인"
+   ]
+  },
+  {
+   "id": "33c43b02-4089-43c6-8b1e-8af2c365cdd9",
+   "appeal": "전지와 전선 속 핵심 광물은 왜 꼭 필요할까?",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.9,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "33d5f008-7b75-4392-9358-106e55ade4f3",
+   "appeal": "스칼렛 핌퍼넬의 길을 따라 변장과 모험의 세계로 가보자.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.7,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "33de6241-7b6c-410c-8aeb-6c34d3e0603a",
+   "appeal": "화석연료 합의가 멈춘 뒤에도 전기화는 앞으로 나아갈까?",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.65,
+    "adult": 0.85
+   },
+   "cautions": []
+  },
+  {
+   "id": "33ded089-285b-4c46-a8dc-ba181db3e75c",
+   "appeal": "데이터 세계의 집단지성을 둘러싼 네 가지 오해를 만난다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.65,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "340574af-f215-468b-8420-38bd6b741b18",
+   "appeal": "몸에 맞춘 알약을 입체 인쇄기로 만들 수 있을까?",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.9,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "3407c32f-73a8-40ce-b82d-903de47c4342",
+   "appeal": "하프레드의 사가라는 제목이 옛 서사로 독자를 이끈다.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.7,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "340bd4ed-7c9b-489d-a06b-eeff00d21b8e",
+   "appeal": "생일 선물로 받은 흙 저금통에 실망한 쿠시는 마음이 바뀔까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.5,
+    "adult": 0.15
+   },
+   "cautions": []
+  },
+  {
+   "id": "34134fb4-90d5-4b1d-88c2-5a4fa670591a",
+   "appeal": "부유한 토끼가 부러운 아난시는 친구 것을 차지하려 한다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.5,
+    "adult": 0.15
+   },
+   "cautions": []
+  },
+  {
+   "id": "341b309a-7c20-4104-b339-814442f90b88",
+   "appeal": "확산 자기공명영상으로 뇌 안의 길을 그릴 수 있을까?",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.9,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "3420b7fc-ea8e-49d7-9a62-9708a1b3c42e",
+   "appeal": "위산 역류를 겪을 때 알아둘 몸의 신호와 진료의 기준을 살핀다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.65,
+    "adult": 0.85
+   },
+   "cautions": []
+  },
+  {
+   "id": "3422a507-964f-4fcc-ae8b-275ae188a6cd",
+   "appeal": "검은 존재의 연못이라는 제목이 기이한 모험을 예고한다.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.7,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "3423b68f-5398-43a1-9425-277d12cd657d",
+   "appeal": "옛이야기와 지식이 캘리포니아 연어의 미래를 도울 수 있을까?",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.9,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "3425ef73-88ad-4a8f-9906-71e127013026",
+   "appeal": "돼지 코가 납작해진 까닭을 옛이야기에서 찾아보자.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.5,
+    "adult": 0.15
+   },
+   "cautions": []
+  },
+  {
+   "id": "342c029f-f97f-4ec3-8a53-65a3b1ab06d1",
+   "appeal": "기생 생물이 있는 행성이라는 설정이 낯선 생존을 상상하게 한다.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.7,
+    "adult": 0.8
+   },
+   "cautions": []
+  }
+ ]
+}

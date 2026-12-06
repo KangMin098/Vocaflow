@@ -1,0 +1,622 @@
+{
+ "items": [
+  {
+   "id": "bcfcb159-7132-47ba-b2a4-0bbc5c4de8b7",
+   "appeal": "단단한 열매 껍데기를 어떻게 깰까? 거북이와 함께 방법을 궁리한다.",
+   "audience_fit": {
+    "child": 0.88,
+    "teen": 0.34,
+    "adult": 0.25
+   },
+   "cautions": []
+  },
+  {
+   "id": "bd05804d-7188-40dc-8c1b-4f7c8a371659",
+   "appeal": "다음 감염병에 세계는 준비돼 있을까? 국제 보건 대응의 과제를 읽는다.",
+   "audience_fit": {
+    "child": 0.08,
+    "teen": 0.62,
+    "adult": 0.88
+   },
+   "cautions": [
+    "감염병"
+   ]
+  },
+  {
+   "id": "bd1c284d-8f7e-4421-bdac-33647e4f62e6",
+   "appeal": "새 습관의 결과만 기다리고 있지는 않을까? 빨리 끝내고 싶은 마음을 들여다본다.",
+   "audience_fit": {
+    "child": 0.08,
+    "teen": 0.62,
+    "adult": 0.88
+   },
+   "cautions": []
+  },
+  {
+   "id": "bd1ec758-c31e-4c3c-be27-8612338b0166",
+   "appeal": "누구는 날고 누구는 날지 못할까? 날아다니는 친구들을 찾아본다.",
+   "audience_fit": {
+    "child": 0.88,
+    "teen": 0.34,
+    "adult": 0.25
+   },
+   "cautions": []
+  },
+  {
+   "id": "bd2c066b-2ae7-4d3f-958b-81237d4a9265",
+   "appeal": "손다이크 박사가 개입하는 사건. 탐정의 판단이 궁금해지는 이야기.",
+   "audience_fit": {
+    "child": 0.12,
+    "teen": 0.64,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "bd2f9402-6f3c-429c-938a-a507da00457a",
+   "appeal": "도시 소년을 둘러싼 웃음과 수수께끼. 기묘한 세계의 일상을 엿본다.",
+   "audience_fit": {
+    "child": 0.04,
+    "teen": 0.72,
+    "adult": 0.76
+   },
+   "cautions": []
+  },
+  {
+   "id": "bd41ef29-effd-4858-9587-ffbe8623c2cd",
+   "appeal": "알을 품던 새의 자리에 누가 앉았을까? 비어 있지 않은 둥지의 비밀.",
+   "audience_fit": {
+    "child": 0.88,
+    "teen": 0.34,
+    "adult": 0.25
+   },
+   "cautions": []
+  },
+  {
+   "id": "bd437d47-2e4d-417c-883d-988f415c2391",
+   "appeal": "위기를 계기로 백신을 직접 만든다. 아프리카 보건 지도자들의 논의를 읽는다.",
+   "audience_fit": {
+    "child": 0.08,
+    "teen": 0.62,
+    "adult": 0.88
+   },
+   "cautions": []
+  },
+  {
+   "id": "bd62bd8f-f95d-4a43-b436-46b7a18bffd5",
+   "appeal": "여성과 소녀를 돕는 표현이 오히려 편견을 낳을까? 말의 효과를 살펴본다.",
+   "audience_fit": {
+    "child": 0.08,
+    "teen": 0.62,
+    "adult": 0.88
+   },
+   "cautions": []
+  },
+  {
+   "id": "bd646681-e2fe-452f-9493-200dcf1b3fe1",
+   "appeal": "가슴속 공간을 별에 빗댄 이야기. 변신과 비극이 빚는 불안을 만난다.",
+   "audience_fit": {
+    "child": 0.04,
+    "teen": 0.72,
+    "adult": 0.76
+   },
+   "cautions": [
+    "비극"
+   ]
+  },
+  {
+   "id": "bd6f6265-291e-470c-b254-3e9075b9af5e",
+   "appeal": "이방인을 부르는 제목이 시선을 끈다. 인물과 낯선 환경의 관계를 생각하며 읽는다.",
+   "audience_fit": {
+    "child": 0.12,
+    "teen": 0.64,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "bd7c87cd-7f3b-4f42-be74-f9ac471fa3b7",
+   "appeal": "바닷속에 굴을 파는 벌레와 조개. 작은 생물이 바꾸는 생태계를 알아본다.",
+   "audience_fit": {
+    "child": 0.08,
+    "teen": 0.62,
+    "adult": 0.88
+   },
+   "cautions": []
+  },
+  {
+   "id": "bd8606cb-762e-4a77-9447-8b6da1d90704",
+   "appeal": "성급한 행동이라는 제목. 선택 하나가 남길 여파를 궁금해하며 펼친다.",
+   "audience_fit": {
+    "child": 0.12,
+    "teen": 0.64,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "bd88731d-d295-4e6d-8203-1571ae4db9b6",
+   "appeal": "수학이 즐겁던 모루가 학교에서 달라졌다. 배움의 기쁨을 되찾을 수 있을까?",
+   "audience_fit": {
+    "child": 0.68,
+    "teen": 0.88,
+    "adult": 0.53
+   },
+   "cautions": [
+    "괴롭힘"
+   ]
+  },
+  {
+   "id": "bd8a5c36-b0ac-477b-824a-0388a027f4c9",
+   "appeal": "기억을 뜻하는 제목의 과학소설. 머릿속 능력이 어떤 질문을 열지 살펴본다.",
+   "audience_fit": {
+    "child": 0.12,
+    "teen": 0.64,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "bd8de9d7-ebb3-4f3b-990d-cacdfb63a5e6",
+   "appeal": "사라진 여인을 기억하는 사람은 누구일까? 부재를 둘러싼 수수께끼를 따라간다.",
+   "audience_fit": {
+    "child": 0.12,
+    "teen": 0.64,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "bd8def41-6675-46c9-8d21-db929b831a7d",
+   "appeal": "날고 싶던 물물이 자신의 재능을 발견한다. 친구를 도우며 알게 되는 강점.",
+   "audience_fit": {
+    "child": 0.88,
+    "teen": 0.34,
+    "adult": 0.25
+   },
+   "cautions": []
+  },
+  {
+   "id": "bd92060a-d9b1-4a48-9bd8-ce9a6089e97f",
+   "appeal": "질투하던 친구와 가까워질 수 있을까? 아이의 마음이 바뀌는 과정을 읽는다.",
+   "audience_fit": {
+    "child": 0.88,
+    "teen": 0.34,
+    "adult": 0.25
+   },
+   "cautions": []
+  },
+  {
+   "id": "bd9e8560-2749-4af1-9821-9effcd3fc282",
+   "appeal": "판사의 조언도 틀릴 수 있다면? 두 남자가 찾아 나선 다른 지혜를 만난다.",
+   "audience_fit": {
+    "child": 0.88,
+    "teen": 0.34,
+    "adult": 0.25
+   },
+   "cautions": []
+  },
+  {
+   "id": "bda60f1a-0dcd-43fe-a708-b7cd39873565",
+   "appeal": "부모에게 말하는 진실과 숨기는 거짓. 청소년의 선택을 단순히 재단할 수 있을까?",
+   "audience_fit": {
+    "child": 0.08,
+    "teen": 0.62,
+    "adult": 0.88
+   },
+   "cautions": []
+  },
+  {
+   "id": "bdac7e1e-8429-42b5-96c0-c1d8d68542a7",
+   "appeal": "밤의 날개라는 제목이 부르는 불안. 과학소설이 만드는 어둠의 분위기를 읽는다.",
+   "audience_fit": {
+    "child": 0.12,
+    "teen": 0.64,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "bdad532c-84d9-43d7-a051-7dbed646e7ab",
+   "appeal": "새해부터 바뀌는 나이 확인 규칙. 평범한 인터넷 이용은 어떻게 달라질까?",
+   "audience_fit": {
+    "child": 0.08,
+    "teen": 0.62,
+    "adult": 0.88
+   },
+   "cautions": []
+  },
+  {
+   "id": "bdb1e0ab-4238-4464-ac07-00ab7419cb83",
+   "appeal": "그날이라는 짧은 제목. 평범한 하루와 특별한 순간 사이를 상상하며 읽는다.",
+   "audience_fit": {
+    "child": 0.12,
+    "teen": 0.64,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "bdba4945-df32-409c-9e33-77775db0cd4d",
+   "appeal": "남극의 차가운 바다를 좋아하는 규조류. 작은 조류가 기후에 하는 일을 알아본다.",
+   "audience_fit": {
+    "child": 0.22,
+    "teen": 0.82,
+    "adult": 0.76
+   },
+   "cautions": []
+  },
+  {
+   "id": "bdbf4b79-e764-4b98-a1aa-7ad4b8ddc7dc",
+   "appeal": "새 HIV 약이 있어도 지원금이 줄면? 짐바브웨의 치료 접근 문제를 살펴본다.",
+   "audience_fit": {
+    "child": 0.08,
+    "teen": 0.62,
+    "adult": 0.88
+   },
+   "cautions": [
+    "질병"
+   ]
+  },
+  {
+   "id": "bdc10d4d-74f4-4903-bb0d-95a583ab967c",
+   "appeal": "두꺼비의 울퉁불퉁한 등이 생긴 까닭. 몸의 특징을 이야기로 풀어 본다.",
+   "audience_fit": {
+    "child": 0.88,
+    "teen": 0.34,
+    "adult": 0.25
+   },
+   "cautions": []
+  },
+  {
+   "id": "bdc2bc1d-1073-42a0-b1d8-98e0fd1988db",
+   "appeal": "병원의 인공지능은 조언자일까, 길잡이일까? 사람과 기계의 역할을 나눠 본다.",
+   "audience_fit": {
+    "child": 0.22,
+    "teen": 0.82,
+    "adult": 0.76
+   },
+   "cautions": []
+  },
+  {
+   "id": "bdc48766-7ee3-4708-905d-2e9888ac59d9",
+   "appeal": "중립적이지 않은 살인이라는 제목. 사건을 바라보는 시선이 궁금해진다.",
+   "audience_fit": {
+    "child": 0.12,
+    "teen": 0.64,
+    "adult": 0.8
+   },
+   "cautions": [
+    "살인"
+   ]
+  },
+  {
+   "id": "bdc7b341-bd78-40ad-911a-dcb2327e2a83",
+   "appeal": "마을의 문제를 발견한 사냥꾼. 용기는 어떤 해결책으로 이어질까?",
+   "audience_fit": {
+    "child": 0.88,
+    "teen": 0.34,
+    "adult": 0.25
+   },
+   "cautions": []
+  },
+  {
+   "id": "bdcd79c0-6860-44f7-aaab-e67013f5629b",
+   "appeal": "친구들과 달리는 어린 사슴. 함께 움직이는 순간의 즐거움을 만난다.",
+   "audience_fit": {
+    "child": 0.88,
+    "teen": 0.34,
+    "adult": 0.25
+   },
+   "cautions": []
+  },
+  {
+   "id": "bdce2c54-43bf-4266-82df-9ded9ad1dd7c",
+   "appeal": "힘을 모아 줄을 당긴다. 아이들의 놀이에서 협동의 재미를 찾아본다.",
+   "audience_fit": {
+    "child": 0.88,
+    "teen": 0.34,
+    "adult": 0.25
+   },
+   "cautions": []
+  },
+  {
+   "id": "bdd31b28-f2fb-40c1-804b-31a0a04b109a",
+   "appeal": "잘 사라지지 않는 플라스틱은 기후와도 이어진다. 두 문제의 연결을 짚는다.",
+   "audience_fit": {
+    "child": 0.22,
+    "teen": 0.82,
+    "adult": 0.76
+   },
+   "cautions": []
+  },
+  {
+   "id": "bddc8bc3-d416-4fb6-b69c-0c29afb32bb0",
+   "appeal": "몸무게가 줄어든 뒤에도 운동이 중요할까? 심장 건강을 본 연구를 읽는다.",
+   "audience_fit": {
+    "child": 0.08,
+    "teen": 0.62,
+    "adult": 0.88
+   },
+   "cautions": []
+  },
+  {
+   "id": "bde16e84-5a72-43ca-bb24-abc65ea6d76a",
+   "appeal": "낮잠 대신 놀러 나갔다 길을 잃었다. 그리니는 아빠에게 돌아갈 수 있을까?",
+   "audience_fit": {
+    "child": 0.88,
+    "teen": 0.34,
+    "adult": 0.25
+   },
+   "cautions": []
+  },
+  {
+   "id": "bdeeb535-711c-431f-894c-2f66dd1321a2",
+   "appeal": "물체가 기울거나 넘어지지 않는 조건. 평형에서 몸의 관절까지 연결해 본다.",
+   "audience_fit": {
+    "child": 0.06,
+    "teen": 0.58,
+    "adult": 0.86
+   },
+   "cautions": []
+  },
+  {
+   "id": "bdf24abc-9351-416c-937c-1894a3249e0e",
+   "appeal": "약이 개발돼도 가난한 환자에게 닿지 않는다면? 제약사의 책임을 묻는다.",
+   "audience_fit": {
+    "child": 0.08,
+    "teen": 0.62,
+    "adult": 0.88
+   },
+   "cautions": []
+  },
+  {
+   "id": "be00aa99-e81f-495a-a4a0-9f9bcbf5d58d",
+   "appeal": "하늘의 별을 따고 싶은 티나. 닿을 수 없는 반짝임에 어떻게 다가갈까?",
+   "audience_fit": {
+    "child": 0.88,
+    "teen": 0.34,
+    "adult": 0.25
+   },
+   "cautions": []
+  },
+  {
+   "id": "be030438-6618-41df-ba4c-cd604a3dd8ef",
+   "appeal": "전류와 자석은 어떻게 이어질까? 자기장의 힘이 작용하는 장면을 알아본다.",
+   "audience_fit": {
+    "child": 0.06,
+    "teen": 0.58,
+    "adult": 0.86
+   },
+   "cautions": []
+  },
+  {
+   "id": "be15af24-55f4-406a-a3df-f6cb82ef815a",
+   "appeal": "차량 번호판 감시는 누구를 지켜볼까? 도시의 보호 장치가 충분한지 따져 본다.",
+   "audience_fit": {
+    "child": 0.08,
+    "teen": 0.62,
+    "adult": 0.88
+   },
+   "cautions": []
+  },
+  {
+   "id": "be1a35cc-44a6-425d-a4bf-37aca9966804",
+   "appeal": "국가마다 다른 과학 교류 제재. 국제 협력의 기준을 둘러싼 주장을 읽는다.",
+   "audience_fit": {
+    "child": 0.08,
+    "teen": 0.62,
+    "adult": 0.88
+   },
+   "cautions": []
+  },
+  {
+   "id": "be1d4b46-3b84-4a71-9d23-4b8265b2afd2",
+   "appeal": "누에르 문화에서 소녀에게 기대하는 일. 관습과 성 역할을 함께 생각한다.",
+   "audience_fit": {
+    "child": 0.68,
+    "teen": 0.88,
+    "adult": 0.53
+   },
+   "cautions": [
+    "전통적 성 역할"
+   ]
+  },
+  {
+   "id": "be316a59-579a-48d0-9f4e-bbae693a921b",
+   "appeal": "둥글고 달고 알록달록한 쌀떡 피타. 방글라데시의 맛을 종류별로 만나 본다.",
+   "audience_fit": {
+    "child": 0.88,
+    "teen": 0.34,
+    "adult": 0.25
+   },
+   "cautions": []
+  },
+  {
+   "id": "be35ff81-22ea-4be2-bfd6-2d3c1ac63717",
+   "appeal": "유리 아파트를 바라보는 도시의 목소리. 시의 형식으로 사랑의 결을 읽는다.",
+   "audience_fit": {
+    "child": 0.04,
+    "teen": 0.72,
+    "adult": 0.76
+   },
+   "cautions": []
+  },
+  {
+   "id": "be3c6c7f-6688-48d3-bc13-89c8d99a88dd",
+   "appeal": "금빛으로 꾸민 제자라는 제목. 겉모습과 배움의 관계를 궁금해하며 펼친다.",
+   "audience_fit": {
+    "child": 0.12,
+    "teen": 0.64,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "be44d91b-1792-44c5-a438-eaa2e10ae0cb",
+   "appeal": "아픈 어깨는 언제 돌봐야 할까? 부상을 예방하고 치료 시점을 살펴본다.",
+   "audience_fit": {
+    "child": 0.08,
+    "teen": 0.62,
+    "adult": 0.88
+   },
+   "cautions": []
+  },
+  {
+   "id": "be542392-cdc6-427d-a8b9-9a1c18a61d55",
+   "appeal": "스트레스 호르몬은 감정의 기억을 어떻게 강화할까? 뇌 속 연결을 알아본다.",
+   "audience_fit": {
+    "child": 0.08,
+    "teen": 0.62,
+    "adult": 0.88
+   },
+   "cautions": []
+  },
+  {
+   "id": "be61f258-7fef-4d44-aea4-c07d0e9dee2c",
+   "appeal": "임상시험 성공만으로 치료가 보장될까? HIV 약을 둘러싼 접근의 격차를 읽는다.",
+   "audience_fit": {
+    "child": 0.08,
+    "teen": 0.62,
+    "adult": 0.88
+   },
+   "cautions": [
+    "질병"
+   ]
+  },
+  {
+   "id": "be655093-c8df-48fb-be6b-d6cf16a55320",
+   "appeal": "바닷물에서 식수와 광물을 얻는다. 물을 다시 쓰는 기술의 가능성을 살펴본다.",
+   "audience_fit": {
+    "child": 0.08,
+    "teen": 0.62,
+    "adult": 0.88
+   },
+   "cautions": []
+  },
+  {
+   "id": "be666b61-6c3f-430e-bc53-8b8854fe68ef",
+   "appeal": "머릿속에 만든 나와 타인의 모습. 고정된 생각을 내려놓을 여지를 찾는다.",
+   "audience_fit": {
+    "child": 0.08,
+    "teen": 0.62,
+    "adult": 0.88
+   },
+   "cautions": []
+  },
+  {
+   "id": "be6bd8c3-b515-41da-97ba-0a4de96c84d7",
+   "appeal": "소년과 개가 새 친구가 된다. 첫 우정이 자라는 장면을 따라간다.",
+   "audience_fit": {
+    "child": 0.88,
+    "teen": 0.34,
+    "adult": 0.25
+   },
+   "cautions": []
+  },
+  {
+   "id": "be84594e-4ccd-466f-a6d3-525485aa9517",
+   "appeal": "분출한 화산이 기후에 도움이 될 수도 있을까? 뜻밖의 자연 작용을 살펴본다.",
+   "audience_fit": {
+    "child": 0.08,
+    "teen": 0.62,
+    "adult": 0.88
+   },
+   "cautions": []
+  },
+  {
+   "id": "be870669-1f39-4471-a41e-3679f596206f",
+   "appeal": "매립 공사가 홍수를 키울까? 마닐라만 개발을 멈춘 이유를 읽는다.",
+   "audience_fit": {
+    "child": 0.08,
+    "teen": 0.62,
+    "adult": 0.88
+   },
+   "cautions": [
+    "재난"
+   ]
+  },
+  {
+   "id": "be88e1f5-ddbd-4910-ab25-697fed9fdded",
+   "appeal": "역사 속 군사와 정치가 얽힌 이야기. 현실적인 배경의 갈등을 살펴본다.",
+   "audience_fit": {
+    "child": 0.04,
+    "teen": 0.72,
+    "adult": 0.76
+   },
+   "cautions": []
+  },
+  {
+   "id": "be940cb8-5a84-467f-b21e-dfdecc753bb0",
+   "appeal": "집 같은 호텔에 묻어나는 쌉쌀함. 편안함과 낯섦이 겹치는 공간을 만난다.",
+   "audience_fit": {
+    "child": 0.04,
+    "teen": 0.72,
+    "adult": 0.76
+   },
+   "cautions": []
+  },
+  {
+   "id": "be94a0d1-9622-40c2-bc7c-fff5e13e09cd",
+   "appeal": "여자도 엔지니어가 될 수 있다. 세 여성의 도전이 직업의 경계를 넓힌다.",
+   "audience_fit": {
+    "child": 0.88,
+    "teen": 0.34,
+    "adult": 0.25
+   },
+   "cautions": []
+  },
+  {
+   "id": "be957614-660e-4be2-a2af-2ef56601adc1",
+   "appeal": "저작권의 범위를 어디까지 넓힐 수 있을까? 인터넷 이용자에게 중요한 판결을 읽는다.",
+   "audience_fit": {
+    "child": 0.08,
+    "teen": 0.62,
+    "adult": 0.88
+   },
+   "cautions": []
+  },
+  {
+   "id": "be97012a-c301-4094-b108-9d340873f24a",
+   "appeal": "남아시아 청년들은 왜 거리로 나왔을까? 불평등과 정치적 분노의 연결을 살펴본다.",
+   "audience_fit": {
+    "child": 0.08,
+    "teen": 0.62,
+    "adult": 0.88
+   },
+   "cautions": [
+    "시위·사망"
+   ]
+  },
+  {
+   "id": "be978614-cdb3-4114-b2ae-c8066fd357b1",
+   "appeal": "집 같은 섬에 붙은 집착이라는 이름. 조용한 공간의 수수께끼를 살펴본다.",
+   "audience_fit": {
+    "child": 0.04,
+    "teen": 0.72,
+    "adult": 0.76
+   },
+   "cautions": []
+  },
+  {
+   "id": "bea4b7b0-715e-4388-80d0-57d785df980c",
+   "appeal": "똑똑한 문어와 오징어에게도 기생충이 있다. 몸속에 숨은 동반자를 알아본다.",
+   "audience_fit": {
+    "child": 0.22,
+    "teen": 0.82,
+    "adult": 0.76
+   },
+   "cautions": []
+  },
+  {
+   "id": "beaed4ac-0181-4ff1-986e-1101ae327acf",
+   "appeal": "줄무늬 작은 물고기는 몸을 어떻게 다시 자랄까? 재생 연구의 단서를 만난다.",
+   "audience_fit": {
+    "child": 0.68,
+    "teen": 0.88,
+    "adult": 0.53
+   },
+   "cautions": []
+  }
+ ]
+}

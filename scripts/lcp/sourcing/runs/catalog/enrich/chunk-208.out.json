@@ -1,0 +1,647 @@
+{
+ "items": [
+  {
+   "id": "596c8578-42e2-48f9-87bf-cd3e6ee8b6cb",
+   "appeal": "작업기억은 독주가 아니라 오케스트라였다. 여러 뇌 영역이 함께 기억을 붙드는 방식이 새로 드러났다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.6,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "5977c06f-8b9d-4189-8d6e-f8e88c7413fa",
+   "appeal": "알록달록한 나비를 잡고 싶은 고양이와 개. 그런데 나비가 너무 빠르다! 짧고 웃긴 그림책.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0
+   },
+   "cautions": []
+  },
+  {
+   "id": "59835a2e-1530-4d50-9497-0811c20eb217",
+   "appeal": "정착민과 에뮤라는 제목의 오스트레일리아 배경 이야기. 개척지의 사람들과 낯선 동물이 부딪히는 장면을 기대하게 한다.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "5983a099-03dd-4edc-bb1a-a7706f8889c6",
+   "appeal": "르완다가 리프트밸리열에 맞서 가축 백신과 감시를 강화했다. 동물 전염병이 사람에게 번지기 전에 막는 법.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "59844853-a82d-4486-a8c5-ecc1cfeca618",
+   "appeal": "완전경쟁 시장에서 기업은 어떻게 얼마나 생산할지 정할까? 경제학의 기본 모델을 차근차근 설명한다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "598ed1e4-d7a7-4623-a6e5-2ca84b630b81",
+   "appeal": "성인 기초 영어 과정용 읽기 자료집. 짧은 글과 연습으로 읽기·쓰기 기초를 다시 다진다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "5991e0ac-3a28-4c96-b6e1-2985a2fe922c",
+   "appeal": "정체 모를 세계에서 쓰인 일지의 한 장. 낯선 사회를 인류학자처럼 관찰하는 연작 창작 소설의 일부.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "59954397-1887-4a2c-a895-616c5bbc39cb",
+   "appeal": "방글라데시에서 파는 포장 소금의 요오드 함량이 제각각이다. 식탁의 소금이 건강 정책이 되는 이유.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "599ca265-2229-4e2e-a8fc-241d8d334bc8",
+   "appeal": "보이지 않는 행성 주위의 거대한 고리 그림자. 토성보다 훨씬 큰 「슈퍼 토성」을 찾아낸 과정.",
+   "audience_fit": {
+    "child": 0.7,
+    "teen": 0.7,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "59a4729f-0292-4638-9f06-9e5023b23f4c",
+   "appeal": "매달 친절한 쪽지가 든 봉투를 받는 마를리나. 이제 그 친절을 누군가에게 돌려주고 싶다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "59a7e42e-4d13-481a-9fa9-a20275ed9f69",
+   "appeal": "동생 라니가 설사로 위험해지자 미나가 나선다. 아이가 생명을 구하는 실용적인 건강 이야기.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "59be7fef-1fed-4159-aa7c-0f184610c047",
+   "appeal": "아버지의 그림자를 벗어나지 못한 아들의 모험. 이상한 세계를 무대로 한 인터넷 창작 소설.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "59c14afb-442b-4048-9f1f-c32e80a97b99",
+   "appeal": "거의 연구되지 않은 뇌 영역이 대사를 조절한다는 첫 증거. 숨은 뇌 부위의 역할을 찾아낸 연구.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "59cca57f-bb6d-4fc3-a49d-e0671b03e5e5",
+   "appeal": "조세핀 테이의 단막극. 「카이사르를 기억하라」는 쪽지 한 장에 판사가 겁에 질리는 유쾌한 소동.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.6,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "59d3ad47-377f-4e8f-8b08-171efc4d70ea",
+   "appeal": "곤충 몸에 붙어 사는 현미경 크기의 신비한 곰팡이 「라불」. 아무도 주목하지 않던 생물의 세계.",
+   "audience_fit": {
+    "child": 0.6,
+    "teen": 0.7,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "59e2a9eb-73d2-447d-9b8d-e5700855d587",
+   "appeal": "표범 왕이 최고의 창던지기 선수를 찾는다. 「가깝다」와 「멀다」를 익히는 그림책.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0,
+    "adult": 0
+   },
+   "cautions": []
+  },
+  {
+   "id": "59edc0bf-761c-46a4-a6ac-4023f03db416",
+   "appeal": "늙은 조부모와 친척들을 다 집에 들인 너그러운 남자. 그런데 그에게 심각한 문제가 생긴다.",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.3,
+    "adult": 0.2
+   },
+   "cautions": []
+  },
+  {
+   "id": "59f65f23-172e-4411-af0e-1c0270307a3f",
+   "appeal": "죽음을 파는 스파이를 쫓는 펄프 활극. 숨 돌릴 틈 없는 추격전.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "59f7e4a1-8150-4ab5-a8ca-493c0b4fb53a",
+   "appeal": "떨어지는 이카로스라는 이름의 존재. 백룸 세계관의 개체 문서가 그 정체와 위험을 보고서처럼 기록한다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "59fe64ce-9bba-4625-b793-b0cc6187bb7d",
+   "appeal": "빨래하다 인형까지 씻긴 일에서 시작된 이야기. 꼬마 코끼리가 떠나는 모험.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0
+   },
+   "cautions": []
+  },
+  {
+   "id": "59ff10cc-0707-40b4-96d5-8e96da73d202",
+   "appeal": "마을로 돌아온 티다는 사람들이 앓는 것을 본다. 범인은 보이지 않는 「깡마른 괴물」, 기생충이다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "5a0ee669-3b30-4b2b-b224-f78d29675a93",
+   "appeal": "떠돌이 상인을 노리는 도적, 그리고 그를 잡아낸 통치자의 지혜. 에티오피아 이야기.",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.3,
+    "adult": 0.2
+   },
+   "cautions": []
+  },
+  {
+   "id": "5a16a2cd-9693-4d63-8942-22972b5c2621",
+   "appeal": "국제 원조 기금들이 한꺼번에 모금에 나서며 「교통 체증」이 생겼다. 원조 예산 삭감이 남긴 숙제.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "5a20ecf3-e6e8-47ad-82b5-26147d5321af",
+   "appeal": "잠들지 않는 세계에서 사이먼 헬러가 보낸 마지막 엿새. 대체 지구를 무대로 한 연작 모험의 첫 부분.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "5a277664-01a4-49ac-998f-00e63cf8d2f9",
+   "appeal": "시간에 쫓기면 우리는 지름길을 택한다. 문제 해결의 정신적 지름길, 휴리스틱의 장단점.",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.7,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "5a27e6ee-cc15-4641-ab5b-f5d40ffc5b72",
+   "appeal": "글을 읽기 전 작은 실험을 해 보라. 집중이 깨지는 바로 그 순간을 알아채는 법.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "5a2928dc-8031-41bb-8f57-988b37c4fa21",
+   "appeal": "남편을 죽인 사람은 누구인가? 허버트 풋너의 탐정 소설이 용의자들 사이의 진실을 파고든다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.7
+   },
+   "cautions": [
+    "폭력",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "5a2e68a1-82cd-49cb-bb99-119b9bab9e2d",
+   "appeal": "기후변화가 아이들 피부 건강에도 영향을 줄까? 더위·오염·자외선이 피부에 미치는 일.",
+   "audience_fit": {
+    "child": 0.7,
+    "teen": 0.5,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "5a326396-c19e-48b7-afa8-d0f98fc46b0a",
+   "appeal": "별 아래서 자는 걸 좋아하는 타라. 별을 찾아 떠나는 신나는 여행.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0
+   },
+   "cautions": []
+  },
+  {
+   "id": "5a382750-58f1-491c-acc7-8a83b8c67c06",
+   "appeal": "이디스 워튼의 장편. 작가 지망생과 그를 사랑하는 여인이 유럽을 떠돌며 사랑과 야망 사이에서 흔들린다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.7
+   },
+   "cautions": [
+    "매우 긴 분량",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "5a545b6d-eee4-4d9b-ac71-dcbe17776445",
+   "appeal": "시기심 때문에 가난을 벗어나지 못한 거미 아난시. 서아프리카 트릭스터 민담.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.3,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "5a5519ed-7f01-400d-a1b5-42bb43f71e2f",
+   "appeal": "낯선 세계의 기괴한 생물을 기록한 일지의 한 장. 연작 창작 소설의 일부.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "5a6fb7c6-2e41-44e8-a6d6-c5ab8332acca",
+   "appeal": "늦잠 잔 베나가 허둥지둥 학교로 가며 집 안을 어질러 놓는다. 그 뒷감당은 누가?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0
+   },
+   "cautions": []
+  },
+  {
+   "id": "5a71b48f-1e79-4ccc-8c80-aad9607c5e92",
+   "appeal": "국경 요원이 아무 의심 없이 손으로 휴대폰을 뒤져도 된다는 판결. 무엇이 문제인가?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "5a7b5a88-da49-4755-8023-ef9f166c308d",
+   "appeal": "에설 리나 화이트의 단편. 요정의 단지라는 제목이 일상에 스며든 묘한 기운을 예고한다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "5a8b509f-7676-4368-b9b2-4a35ddab7036",
+   "appeal": "맥스 브랜드의 의학 소설. 돈을 받으면 안 되는 인턴 킬데어 박사가 범죄 세계와 엮인다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "5a8c10f3-5aea-4587-a355-39765662d730",
+   "appeal": "에설 리나 화이트의 단편. 열린 문 너머에 무엇이 기다리고 있을지 긴장감을 쌓는다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "5a8d6e34-e093-4e19-9fde-203585c3a6af",
+   "appeal": "산림 감시원 아빠는 늘 바쁘다. 케니의 소원은 아빠와 낚시 가는 것뿐인데.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0
+   },
+   "cautions": []
+  },
+  {
+   "id": "5a9045eb-5fe1-440e-ae66-11ca7a2d0b63",
+   "appeal": "낯선 세계의 모험을 기록한 일지의 한 장. 연작 창작 소설의 일부.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "5a906501-b939-41bc-8413-cb37f003585b",
+   "appeal": "가족과 하루를 보낼 노미오는 신이 났다. 어디로 가서 무슨 일을 겪게 될까? 몽골 그림책.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0
+   },
+   "cautions": []
+  },
+  {
+   "id": "5a9b2f16-7558-42f7-b8e3-469489f09ed8",
+   "appeal": "미국 대학 캠퍼스에 나타난 외계인? 일상과 기묘함이 섞인 인터넷 창작 소설.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "5a9c3ca7-07f6-4050-9b85-1e1c06b4ceea",
+   "appeal": "안데스 깊은 곳의 심연에서 떠오르는 거대한 얼굴. 에이브러햄 메릿의 고전 판타지 모험.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": [
+    "낡은 표현",
+    "폭력"
+   ]
+  },
+  {
+   "id": "5aaf246b-ee68-48a3-80cb-838454d81e59",
+   "appeal": "은퇴한 노교사 칩스 선생에게 보내는 이야기들. 『굿바이 미스터 칩스』 작가의 따뜻한 학교 회고.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.5,
+    "adult": 0.7
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "5aafa0b1-1c89-4428-bb0c-7aca2e373e63",
+   "appeal": "돼지 농장집 아들 링욕에게는 다른 꿈이 있다. 그 꿈을 부모에게 이해받을 수 있을까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.3,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "5ab2bbeb-8c37-4e35-be7d-dc3abbd7f7aa",
+   "appeal": "B.M. 보어의 서부 소설. 목장의 채찍 하나가 사람들의 관계와 갈등을 뒤흔든다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "5ab807ae-997b-4527-92d2-80d81682b3ce",
+   "appeal": "남아프리카에서 말라위 출신 선교사 신부가 살해됐다. 선교 현장의 위험을 전하는 보도.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": [
+    "폭력",
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "5ab82129-7ecb-44ac-a250-ffb5bc60f43e",
+   "appeal": "대화만으로 이어지는 짧은 창작 소설. 말 사이의 빈틈에서 이야기의 정체가 드러난다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "5ac32d29-4b54-4358-8fdd-1fe745514180",
+   "appeal": "『벤허』의 작가 루 월리스가 그린 콘스탄티노플 함락. 방랑하는 유대인의 눈으로 제국의 마지막을 본다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": [
+    "매우 긴 분량",
+    "낡은 표현",
+    "폭력"
+   ]
+  },
+  {
+   "id": "5ad8022d-70c5-4460-8265-0f33fe73bef0",
+   "appeal": "사퍼의 단편집. 카루더스가 웃었을 때 무슨 일이 벌어졌나 — 반전 있는 범죄·모험 이야기들.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": [
+    "낡은 표현",
+    "폭력"
+   ]
+  },
+  {
+   "id": "5adc55d7-add0-45df-8951-ee3d78a5d5a6",
+   "appeal": "가난한 아난시가 부자 친구 토끼를 시샘해 꾀를 낸다. 그런데 독수리가 끼어든다! 가나 민담.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.3,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "5ae471cf-5189-452f-a8ea-194248dc8e1a",
+   "appeal": "장난꾸러기 코알라 블링키 빌과 너치의 모험. 오스트레일리아 숲속 동물들의 소동.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "5af1dfb8-ae70-42fd-b8a5-091224975ebf",
+   "appeal": "빗속을 걷는 정체불명의 존재. 펄프 시대 괴기 SF가 주는 으스스한 긴장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "5b10ab70-447c-476d-9268-351a174e552b",
+   "appeal": "팬데믹 동안 걱정되고 외로울 때 어떻게 할까? 아이가 감정을 다루는 법을 알려 준다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "5b12a630-fcbc-4a86-a22b-133e6a17a5d1",
+   "appeal": "영원한 생명을 약속하는 아프리카의 신비주의자가 런던에 나타난다. 찰스 윌리엄스의 형이상학적 스릴러.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": [
+    "낡은 표현",
+    "인종·민족 고정관념"
+   ]
+  },
+  {
+   "id": "5b13bb77-5649-46de-b52d-b9af269bce00",
+   "appeal": "무지개의 색깔과 그 색을 가진 일상의 물건들. 색 이름을 익히는 그림책.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0,
+    "adult": 0
+   },
+   "cautions": []
+  },
+  {
+   "id": "5b166fe1-b2a4-4c26-9504-03f0758a709f",
+   "appeal": "재주 많은 두 친구 나비와 보라. 서로 다른 재능이 만나면 무슨 일이 생길까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0
+   },
+   "cautions": []
+  },
+  {
+   "id": "5b1853a0-5130-4120-932a-ae194823fb38",
+   "appeal": "소를 치던 중 비가 쏟아진다. 어린 파시타우는 그 순간 어떻게 행동할까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0
+   },
+   "cautions": []
+  },
+  {
+   "id": "5b340aa0-8c5a-45d4-900f-56e4d29e3571",
+   "appeal": "끝없이 이어진 동굴 미로. 백룸 세계관의 대표 레벨을 탐사 기록 형식으로 그린다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.7,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "5b56253c-ef7a-4585-9fd5-c45f6e754114",
+   "appeal": "섬에 놓인 이상한 신호의 공간. 백룸 세계관의 레벨 문서가 수수께끼를 하나씩 던진다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "5b5e6314-d192-480e-a48d-49b415846b23",
+   "appeal": "낯선 세계의 춘분 축제를 기록한 일지의 한 장. 연작 창작 소설의 일부.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": []
+  }
+ ]
+}

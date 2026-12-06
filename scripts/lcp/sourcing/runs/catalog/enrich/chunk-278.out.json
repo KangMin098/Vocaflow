@@ -1,0 +1,611 @@
+{
+ "items": [
+  {
+   "id": "d9ccf0a0-16d6-4cb3-9638-adee36773e69",
+   "appeal": "낯선 외계 종족과 처음 마주친 인류는 상대를 믿어야 할까, 경계해야 할까? 첫 접촉의 긴장 속에서 오해 하나가 전쟁을 부를 수 있다.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.7,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "d9e0f99e-c48a-4e76-ac5b-79f410df1155",
+   "appeal": "다리가 백 개나 되는 지네에게 생긴 골칫거리, 과연 어떻게 해결할까? 웃음 속에 문제 해결의 지혜가 담긴 그림책.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "d9e1c603-fcda-4adb-bf5b-a34f96075ec0",
+   "appeal": "위험한 마법서를 다루는 기관에 반납이 늦은 책 한 권이 있다면? 연체가 재앙이 되는 엉뚱한 코미디 단편.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.7,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "d9e1edb5-7d59-4ac3-b3de-64a5b2ef2f60",
+   "appeal": "원인을 알 수 없던 유전성 뇌질환의 정체를 과학자들은 어떻게 밝혀냈을까? 의학 수수께끼가 발견으로 바뀌는 과정을 따라간다.",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.7,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "d9e3742f-131e-46ed-b346-128f9efe3b6e",
+   "appeal": "마녀들의 경연에 투표 제도가 도입되자 벌어지는 소동. 공정해 보이는 투표가 어떻게 엉망이 되는지 웃으며 보게 되는 웹툰.",
+   "audience_fit": {
+    "child": 0.7,
+    "teen": 0.7,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "d9e6ea64-0642-4903-8956-35efad1ff729",
+   "appeal": "교황이 세상을 떠나면 다음 교황은 누가, 어떻게 뽑을까? 굴뚝 연기 뒤에 숨은 비밀 선거 절차를 풀어 준다.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.7,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "da011d89-5a03-4fbd-986c-8648db54f132",
+   "appeal": "화가 치밀어 오를 때 중심을 되찾는 법. 감정에 휘둘리는 순간을 알아차리는 짧고 실용적인 마음 연습.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.5,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "da05bc6b-3846-41ed-8640-e60d5c962448",
+   "appeal": "두 인물 데마네와 데마자네에게 닥친 시험. 아프리카 옛이야기의 지혜를 담은 그림책.",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.3,
+    "adult": 0.2
+   },
+   "cautions": []
+  },
+  {
+   "id": "da06c3ad-53d8-4ea1-9fc9-477006cc430c",
+   "appeal": "카슈미르의 깊은 협곡 위에 세계에서 가장 높은 철도교가 놓였다. 다리 하나가 지역의 삶을 어떻게 바꿀까?",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "da100a3d-6a8f-4fb6-af00-7da2c576a109",
+   "appeal": "이탈리아의 산불 뒤에 마피아가 있다? 범죄 조직과 환경 재난 사이의 뜻밖의 연결을 데이터로 추적한 연구.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.6,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "da2f24c6-7c8c-45e1-9acb-2a1e8824c206",
+   "appeal": "오늘이 '반대의 날'이라면 모든 게 거꾸로! 가족과 친구 사이에 벌어지는 유쾌한 뒤집기 놀이.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "da397fc2-30da-4797-99c0-b01954216010",
+   "appeal": "모든 소수가 분수로 나타나지는 않는다고? 실수의 세계에 숨은 무리수의 정체를 차근차근 밝힌다.",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.7,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "da4ad9a0-4cc5-40f5-843d-411f4a465e24",
+   "appeal": "눈·귀·코가 따로 받은 정보를 뇌는 어떻게 하나로 합칠까? 감각들이 협업하는 뇌의 비밀.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.7,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "da4c1f72-39ad-4df8-bbe6-9b3e0c309484",
+   "appeal": "교육 수준이 높아지면 이민자와 본토 출신 모두 일자리가 나아질까? 데이터로 본 교육과 노동시장의 관계.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "da4f8c71-f786-4167-aab5-004066fd8c25",
+   "appeal": "ADHD 이야기가 왜 요즘 SNS에 넘쳐날까? 자기진단 열풍이 주는 도움과 위험을 짚는다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.7,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "da52a72d-8341-476e-8751-938d5d0e5867",
+   "appeal": "표면이 점박이처럼 얼룩진 별이 있다. 별의 흑점을 읽어 행성을 찾는 천문학자들의 방법.",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.7,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "da60a5de-d41d-487d-922a-eedd15a3e8e4",
+   "appeal": "기록 보관소 깊은 곳에서 화자가 마주친 정체 모를 존재. 1인칭으로 다가오는 기묘한 괴담.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.7,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "da62dc27-95b1-41d1-9c03-859944c30cd8",
+   "appeal": "외딴 펠 성에서 벌어진 수수께끼 같은 사건. 고전 탐정이 성의 비밀을 하나씩 벗겨 낸다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.6,
+    "adult": 0.7
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "da64e6ba-f3e2-4566-96a4-880eb3b5e000",
+   "appeal": "운명을 건 도박들 — 19세기 말 모험 작가 그리피스의 대담한 이야기 모음.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "da681957-456a-42c6-a686-c9a91155d21f",
+   "appeal": "분노와 혼란 속에서도 내가 왜 이 일을 하는지 분명히 하는 법. 삶의 목적을 다시 붙잡는 짧은 글.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "da685e8a-dd1e-4d72-8423-fd536e6b1bec",
+   "appeal": "발달심리학 교과서의 노년기·죽음 단원. 삶의 마지막 단계를 사람들은 어떻게 맞이하는가.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.7
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "da6d72f8-fe2f-41f1-9081-d8886e09887d",
+   "appeal": "쓰레기통 하나로 마을이 바뀐다? 동물 친구 쿠쿠가 공동체 문제를 해결하는 그림책.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "da7acec2-38b9-4fce-8721-ce0233ace2a9",
+   "appeal": "스모그는 어떻게 시작될까? 과학자들이 완성된 요리를 보고 조리법을 거꾸로 알아내듯 오염의 첫 단계를 밝혔다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "da815ca4-62e1-4d8e-9fa4-ae671d9c895b",
+   "appeal": "코로나로 학교가 문을 닫았을 때 원격수업 준비는 되어 있었을까? PISA 데이터로 본 교실 밖 학습의 격차.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "da88cc5c-9ca1-4421-b522-d7d7d520c55f",
+   "appeal": "분실물을 찾는 게시판 스레드 형식으로 펼쳐지는 백룸 괴담. 글타래 속 댓글이 점점 이상해진다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.7,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "da8e8e3e-9162-44ce-9d21-9b7ccb0e1345",
+   "appeal": "9월 한 달 건강·운동 도전. 작은 습관을 매일 쌓는 방법을 제안하는 글.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "da961b2e-3763-481b-80eb-b15e3a1d5965",
+   "appeal": "읽기 능력은 어느 나라에서 나아졌을까? 시간에 따른 학생 독해력 변화를 비교한 짧은 분석.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "da97fa13-566f-453b-bbe4-5bd7fa70fd15",
+   "appeal": "어리석은 재판관이 내린 판결은 공정했을까? 웃음과 교훈이 담긴 아프리카 민담.",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.3,
+    "adult": 0.2
+   },
+   "cautions": []
+  },
+  {
+   "id": "da997fc6-ea92-4703-80f7-be6392b5782d",
+   "appeal": "할머니 댁에 가는 길, 무엇을 보고 누구를 만날까? 따뜻한 가족 그림책.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "da9aa0f5-c0a6-47eb-b0a8-c03ac0e19cef",
+   "appeal": "소녀 카양가와 그녀의 박 그릇에 얽힌 이야기. 소중한 물건을 둘러싼 아프리카 그림책.",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "da9bcdc7-5720-4487-b085-e090a4ef92e9",
+   "appeal": "이름만 '상호' 무역협정일 뿐 실제로는 한쪽이 불리하다면? 무역 협상의 이면을 비판하는 칼럼.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "daaf967c-7abf-4a0c-8990-a47ce2e9d4b3",
+   "appeal": "유령이 추는 가보트 춤. 에델 리나 화이트가 들려주는 섬뜩한 옛 괴담.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "daafcd9b-06b6-4703-a31b-50d6ed3b8c43",
+   "appeal": "우리 삶으로 무엇을 해야 할까? 탐정 소설가 캐롤린 웰스의 이야기.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "dab1c28e-3645-4e17-8715-f22a748a952e",
+   "appeal": "죽음을 앞둔 한 노인이 마지막으로 털어놓는 이야기. 자존심과 후회가 얽힌 짧은 드라마.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.7
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "dab4df9f-5682-490d-8d72-1160c1cf3252",
+   "appeal": "침묵의 대가라 불리는 인물을 둘러싼 19세기 미국 소설. 말하지 않는 사람이 품은 비밀.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "dac26a2a-c67d-4cc3-853b-bc91ec5929e0",
+   "appeal": "버튼 한 번 누르면 모든 게 해결될까? 기술과 가족 사이의 관계를 생각하게 하는 그림책.",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.3,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "dac6d4e6-8e57-4067-b1b1-b4e0c4ea58ae",
+   "appeal": "겨울방학 동안 아이들이 지루하지 않게 할 과학 활동들. 집에서 해 보는 STEM 놀이.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "dac945fa-8596-4aac-b1d2-22f92e5168dd",
+   "appeal": "바이노와 친구들이 건강을 지키는 방법. 우정과 건강 습관을 함께 담은 그림책.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "dad4b570-6f1b-434c-83da-af7febfdf32a",
+   "appeal": "푸추를 위한 책 한 권 — 책이 아이에게 어떤 선물이 되는지 보여 주는 그림책.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "dad85589-8cf1-40b1-8ec9-614e4a0ddc76",
+   "appeal": "레딜레의 빨간 풍선은 어디로 갈까? 작고 다정한 그림책.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "dade1bc2-49a8-4489-a5c2-7d99ace57a78",
+   "appeal": "햇빛으로 더러운 물을 깨끗이 하고 연료까지 만든다면? 미래 에너지 기술을 쉽게 설명한다.",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.7,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "dae077fc-332a-465f-961e-02656e2993e9",
+   "appeal": "미래를 보여 주는 수정구슬을 손에 넣은 꼬마 마녀. 예언이 소동을 부르는 판타지 웹툰.",
+   "audience_fit": {
+    "child": 0.7,
+    "teen": 0.7,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "dae76f7a-c123-44fa-8b90-e0b87f1f06b7",
+   "appeal": "'엔시티피케이션'을 비꼬는 굿즈가 디지털 권리 운동 자금이 된다. 플랫폼 타락에 맞서는 재치 있는 방법.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "daee8463-8427-4db1-8399-9eb9cdcb1f2a",
+   "appeal": "중국 이야기꾼 콩호의 거울. 정중하고 장식적인 말투 속에 숨은 풍자를 즐기는 단편.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": [
+    "낡은 표현",
+    "인종·민족 고정관념"
+   ]
+  },
+  {
+   "id": "db0105fc-8061-4b90-81be-f0a259f85fb5",
+   "appeal": "파티와 초록 뱀의 만남 — 두려움과 호기심 사이를 그린 그림책.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "db16250e-0f08-4036-9b9d-83f08e67cc96",
+   "appeal": "나는 무엇을 먹는 걸 좋아할까? 짧은 문장으로 음식을 익히는 첫 그림책.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0,
+    "adult": 0
+   },
+   "cautions": []
+  },
+  {
+   "id": "db16e78d-b7c2-46b9-b177-e75646a90b68",
+   "appeal": "미생물의 유전자를 읽으면 전염병의 확산 경로를 막을 수 있다. 질병 추적의 과학.",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.7,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "db19b55a-38b4-4603-9208-323e1443800c",
+   "appeal": "아이스크림 하나로 시작된 거래. 아이가 문제를 슬기롭게 풀어 가는 그림책.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "db24dd9d-e840-4c21-814f-86e6be928e4e",
+   "appeal": "돈이 신이 된 세계. 화폐를 숭배하는 다른 지구를 상상한 기묘한 이야기.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.7,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "db274e0b-9b0d-4957-a9f9-71befb639e95",
+   "appeal": "랄프 월더슨이 선거에서 이긴다면 무슨 일이 생길까? 기묘한 도서관 세계의 짧은 이야기.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "db2a51ad-59e5-40c9-ad72-8b940d9eb476",
+   "appeal": "작은 벌레의 숨은 천적이 우리 식량을 지킨다. 토양 생물들의 보이지 않는 전쟁.",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.6,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "db327672-a9e0-4b53-98bc-f44697ca1450",
+   "appeal": "아기 기린이 해를 만났다. 어린 독자를 위한 짧고 따뜻한 그림책.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0,
+    "adult": 0
+   },
+   "cautions": []
+  },
+  {
+   "id": "db336172-7d62-45bc-b67c-11cfcbfe41bf",
+   "appeal": "위험한 상황에서 어떻게 나를 지킬까? 아이들을 위한 안전 수칙 그림책.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0
+   },
+   "cautions": []
+  },
+  {
+   "id": "db354b0e-9a8a-41e7-884e-b57053aab2d0",
+   "appeal": "폭우가 카카오 수확을 위협한다. 초콜릿의 미래가 기후에 달려 있다는 연구.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "db39bb63-2047-4616-b0fb-555f8fd072b2",
+   "appeal": "새 알츠하이머 약은 얼마나 안전할까? 기대와 부작용 사이의 판단.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "db3a8e09-6d1b-42d2-b557-541e89160d42",
+   "appeal": "인간의 뇌는 어떻게 배우고, 그 원리가 AI로 어떻게 이어졌을까? 신경과학자가 풀어 주는 학습의 비밀.",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.8,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "db3afb69-6975-4ab1-af29-f9be4648cf04",
+   "appeal": "아주 적은 납 노출도 아이들의 패혈성 인두염과 관련이 있다? 환경과 건강의 숨은 연결.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "db3fcfcd-541a-4ea9-b1e7-5c9c354a80e3",
+   "appeal": "생각만으로 기계를 움직여 마비 환자를 돕는다. 뇌-기계 인터페이스의 현재와 가능성.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.7,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "db26443b-ce73-4e15-8800-4f1490f0ede8",
+   "appeal": "뇌처럼 생각하는 컴퓨터 칩을 만들 수 있을까? 뇌의 작동 방식에서 영감을 얻은 차세대 하드웨어.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.7,
+    "adult": 0.6
+   },
+   "cautions": []
+  }
+ ]
+}

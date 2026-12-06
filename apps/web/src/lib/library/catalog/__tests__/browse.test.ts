@@ -21,6 +21,11 @@ describe('parseCatalogFilter', () => {
 })
 
 describe('normalizeCatalogRow', () => {
+  it('만화 형태와 명시적인 본문 경로 부재를 보존한다', () => {
+    expect(parseCatalogFilter(new URLSearchParams('source=hathitrust&ct=comic'))).toMatchObject({ source: 'hathitrust', contentType: 'comic' })
+    expect(normalizeCatalogRow({ id: 'comic', title: 'Episode', curation_meta: { content_type: 'comic', body_source: null } })).toMatchObject({ contentType: 'comic', noBodySource: true })
+    expect(normalizeCatalogRow({ id: 'book', title: 'Book', curation_meta: {} })).toMatchObject({ noBodySource: false })
+  })
   it('키가 없어도 안전', () => {
     const r = normalizeCatalogRow({ id: '1', title: 'T', source: 'gutenberg', source_id: 7, curation_meta: null })
     expect(r).toMatchObject({ sourceId: '7', appeal: null, verdict: null, popularityPct: null, knownFor: [], cautions: [], owned: false, audienceFit: null })

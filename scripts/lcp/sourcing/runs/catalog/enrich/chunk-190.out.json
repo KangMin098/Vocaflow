@@ -1,0 +1,616 @@
+{
+ "items": [
+  {
+   "id": "391c79db-5b56-4e0f-bb3d-4f76e4420712",
+   "appeal": "버려진 병과 타이어로 만든 집이 누군가의 삶을 바꾼다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.65,
+    "adult": 0.85
+   },
+   "cautions": []
+  },
+  {
+   "id": "39252a96-142c-4a44-b8da-d5edba857235",
+   "appeal": "잘못된 정보에 맞서려면 디지털 도구만 잘 쓰면 될까?",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.65,
+    "adult": 0.85
+   },
+   "cautions": []
+  },
+  {
+   "id": "39281f80-7673-4102-9429-2b152aaccd59",
+   "appeal": "어린 작가가 들려주는 형제자매의 모습을 만나보자.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.5,
+    "adult": 0.15
+   },
+   "cautions": []
+  },
+  {
+   "id": "392c5a79-11db-4163-b6ec-f0575346da4c",
+   "appeal": "시대를 위한 인물이라는 제목이 어떤 삶을 펼쳐낼까?",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.7,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "39307017-6941-4bb7-826a-2ca534b0be29",
+   "appeal": "관세를 올릴 때 예상 못 한 결과는 어디서 생길까?",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.65,
+    "adult": 0.85
+   },
+   "cautions": []
+  },
+  {
+   "id": "394123e0-5eca-43fe-8e84-a1fe4ca8ca47",
+   "appeal": "생물 자원과 폐기물을 더 쓸모 있는 물건으로 바꿔보자.",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.9,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "394143e9-150b-486c-a552-268ad9194b9a",
+   "appeal": "가족의 모습이 달라지면 양육비와 지원 정책은 어떻게 달라질까?",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.45,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "3941788f-6c98-4b49-af99-7192df1bcdeb",
+   "appeal": "습관을 바꾸려면 신성하게 여기던 어떤 생각을 내려놓아야 할까?",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.65,
+    "adult": 0.85
+   },
+   "cautions": []
+  },
+  {
+   "id": "39674db2-d9fe-43c8-a087-5bfb5db15a5d",
+   "appeal": "학교에서 쓰는 언어를 두고 벌어지는 정체성의 갈등을 읽는다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.65,
+    "adult": 0.85
+   },
+   "cautions": []
+  },
+  {
+   "id": "397cf03f-fb46-46b9-9c16-fb4d67f37cdd",
+   "appeal": "손다이크 박사의 범죄 기록을 따라 추리의 단서를 살펴보자.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.7,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "397eb49f-c24d-44c2-b83a-bd3f4937b704",
+   "appeal": "배달원의 죽음 뒤 경찰 폭력의 책임을 누가 물을까?",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.65,
+    "adult": 0.85
+   },
+   "cautions": [
+    "죽음",
+    "경찰 폭력"
+   ]
+  },
+  {
+   "id": "39810891-f354-46d5-8390-e3560107a8bb",
+   "appeal": "뇌세포에 달린 작은 안테나는 어떤 일을 할까?",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.9,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "399637ec-f298-4564-a37d-049f14668502",
+   "appeal": "방학의 가장 즐거운 순간을 그림으로 옮겨보자.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.5,
+    "adult": 0.15
+   },
+   "cautions": []
+  },
+  {
+   "id": "39c62dba-de74-48ad-8525-32362b3f4ee4",
+   "appeal": "글 없는 그림을 보며 빨강부터 보라까지 색을 찾아보자.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.5,
+    "adult": 0.15
+   },
+   "cautions": []
+  },
+  {
+   "id": "39c6c20e-1999-48ae-a57f-780428ac5a70",
+   "appeal": "위구르 지역의 축구 대회를 국가 매체는 어떻게 이야기할까?",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.65,
+    "adult": 0.85
+   },
+   "cautions": []
+  },
+  {
+   "id": "39c91008-3bdb-437f-8ce5-4a9aa6ae3259",
+   "appeal": "전국 휘발유 가격 인하가 운전자에게 무엇을 바꿀까?",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.65,
+    "adult": 0.85
+   },
+   "cautions": []
+  },
+  {
+   "id": "39d52825-59b5-4567-a9ac-6f74ed64ad0f",
+   "appeal": "자신과 친구를 위험하게 한 선택에서 소년은 무엇을 배울까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.5,
+    "adult": 0.15
+   },
+   "cautions": []
+  },
+  {
+   "id": "39d8bc7d-7786-4f50-9bc3-63ecc485db77",
+   "appeal": "별의 질량과 크기를 재고 서로 비교하는 방법을 알아보자.",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.9,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "39dfbb0e-2d0b-4af8-8da7-528374c237ce",
+   "appeal": "땅 위의 순교자라는 제목이 어떤 희생의 이야기를 품을까?",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.7,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "39ef11f5-0596-4079-aaa7-a21874c0a374",
+   "appeal": "말썽꾸러기 용 때문에 릴리와 티나마가 추격에 나선다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.5,
+    "adult": 0.15
+   },
+   "cautions": []
+  },
+  {
+   "id": "39f0803a-b836-413c-898d-db698991ec3b",
+   "appeal": "외딴집의 수수께끼와 다른 단편들의 비밀을 찾아보자.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.7,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "39f1677e-ba33-4ac6-9b2f-80e6fa8f64da",
+   "appeal": "크리켓을 사랑하는 아르비가 동물원에서 새 친구들을 만난다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.5,
+    "adult": 0.15
+   },
+   "cautions": []
+  },
+  {
+   "id": "39f78f49-2303-4e62-b98c-c14e12c96df4",
+   "appeal": "형체 없는 존재의 짧은 기록이 낯선 궁금증을 남긴다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.65,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "39f7f09e-46dc-4ace-b57d-4cb0a114accb",
+   "appeal": "서쪽을 가리키는 지점들이라는 제목에서 길의 이야기를 엿보자.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.7,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "39fbec89-6e9c-4263-a18d-192e4cc9a843",
+   "appeal": "스포츠 도박 합법화와 폭력 범죄의 연결을 연구자들이 살핀다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.65,
+    "adult": 0.85
+   },
+   "cautions": [
+    "도박",
+    "폭력 범죄"
+   ]
+  },
+  {
+   "id": "3a06d73b-d59e-4191-a888-49e190a39162",
+   "appeal": "새 파키스탄 드라마가 인도에서 공개되기 어려운 배경을 읽는다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.65,
+    "adult": 0.85
+   },
+   "cautions": []
+  },
+  {
+   "id": "3a1d3709-893a-4533-aed1-4391f5f3a0e5",
+   "appeal": "소셜미디어가 투자 지식보다 자신감만 키울 수도 있을까?",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.65,
+    "adult": 0.85
+   },
+   "cautions": []
+  },
+  {
+   "id": "3a1eb3b6-6d91-4893-a873-1b9d056920ca",
+   "appeal": "기업 합병과 독점을 정부는 어떻게 규제해야 할까?",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.45,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "3a23f044-8a3f-49c9-b6f9-b920d718adfb",
+   "appeal": "노년에도 근력을 지키는 데 도움이 될 새 단서를 찾아보자.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.65,
+    "adult": 0.85
+   },
+   "cautions": []
+  },
+  {
+   "id": "3a2503a6-3bcd-4e27-b396-61a247b46690",
+   "appeal": "오염된 복도라는 이름의 공간에서 달라지는 위험을 살펴보자.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.65,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "3a25efd6-89aa-4490-8c3a-92487d485e3c",
+   "appeal": "인공지능 도구는 결핵을 발견하고 추적하는 일을 도울 수 있을까?",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.65,
+    "adult": 0.85
+   },
+   "cautions": []
+  },
+  {
+   "id": "3a41d321-b4ee-45a8-bdac-2fff57b6d74b",
+   "appeal": "우편함에 도착한 편지들이 웃음과 사연을 함께 전한다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.65,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "3a444439-4d52-4c91-b6df-15fa11c9d437",
+   "appeal": "어린 작가가 그린 첫 등교의 경험을 함께 읽어보자.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.5,
+    "adult": 0.15
+   },
+   "cautions": []
+  },
+  {
+   "id": "3a49a940-6db2-47b1-9bb0-90fd3d328dcc",
+   "appeal": "도시 가까이 사는 상어는 무엇을 먹으며 살아갈까?",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.9,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "3a50d4a3-5f81-4a98-8d34-82a48b4e002e",
+   "appeal": "음식을 먹기 전부터 뇌는 몸을 어떻게 준비시킬까?",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.9,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "3a58db42-6838-48a4-a4df-f6972ffb2e2f",
+   "appeal": "왕관을 내려놓은 뒤에도 사랑받은 여왕의 삶을 만나보자.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.5,
+    "adult": 0.15
+   },
+   "cautions": []
+  },
+  {
+   "id": "3a5b9365-ad90-46d6-8bd2-e8b70d3c9aca",
+   "appeal": "계속 집중해야 한다는 생각에서 벗어나 쉴 때를 찾아보자.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.65,
+    "adult": 0.85
+   },
+   "cautions": []
+  },
+  {
+   "id": "3a5c56d3-41f3-46fc-896b-426efe9a8a8f",
+   "appeal": "별 아래 잠들고 싶은 타라의 설레는 여정을 따라가자.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.5,
+    "adult": 0.15
+   },
+   "cautions": []
+  },
+  {
+   "id": "3a5f7ea1-956a-447b-a651-000780a4d759",
+   "appeal": "아프리카 과학 연구의 진전을 막는 자금과 영향력을 살펴보자.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.65,
+    "adult": 0.85
+   },
+   "cautions": []
+  },
+  {
+   "id": "3a5ff668-0595-4708-b722-174cb32488f6",
+   "appeal": "레몬주스를 만들며 재료를 나누는 분수의 생각을 익혀보자.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.5,
+    "adult": 0.15
+   },
+   "cautions": []
+  },
+  {
+   "id": "3a60d329-5754-4a1f-b138-1458647ae274",
+   "appeal": "고기에 대한 혐오감은 사실 설명보다 소비를 더 바꿀까?",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.65,
+    "adult": 0.85
+   },
+   "cautions": []
+  },
+  {
+   "id": "3a6a51c8-f68e-4856-b105-6a4e14cc120b",
+   "appeal": "참인 듯 보이는 거짓 정보를 어떻게 가려낼 수 있을까?",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.9,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "3a797987-b4d9-4e3f-8a8d-9e91472583f5",
+   "appeal": "토끼의 꾀에 원숭이는 왜 자기 꼬리를 먹게 될까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.5,
+    "adult": 0.15
+   },
+   "cautions": []
+  },
+  {
+   "id": "3a7ea01a-c6e8-438d-9acf-3bd496729db0",
+   "appeal": "기후 대응과 분쟁이 겹친 한 해의 개발 이슈를 돌아본다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.65,
+    "adult": 0.85
+   },
+   "cautions": []
+  },
+  {
+   "id": "3a849c97-e124-4d98-8b3e-2bb5b45c6a09",
+   "appeal": "구금 중인 공동체 지도자의 사망 의혹을 누가 조사할까?",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.65,
+    "adult": 0.85
+   },
+   "cautions": [
+    "구금 중 사망"
+   ]
+  },
+  {
+   "id": "3a89cba3-9b56-45f8-86b6-7729ff045aa1",
+   "appeal": "도움을 준 왜가리는 필요할 때 룽길레도 도와줄까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.5,
+    "adult": 0.15
+   },
+   "cautions": []
+  },
+  {
+   "id": "3a913540-3790-475a-bfe1-02e5dfa614ad",
+   "appeal": "저쪽의 헨리라는 제목이 한 인물의 존재를 궁금하게 한다.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.7,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "3a941139-02b8-4bee-97b4-82858d5e75f1",
+   "appeal": "생각만으로 컴퓨터를 움직이면 뇌에 관해 무엇을 알 수 있을까?",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.9,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "3a97f897-4093-4469-a659-b80acff4de80",
+   "appeal": "내가 아는 길이라는 제목에서 한 사람의 경험을 살펴보자.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.7,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "3a9fae36-0bbf-43d3-ad26-84e56f7ede46",
+   "appeal": "수영하면 안 되는 강가에서 더운 날 놀면 무슨 일이 생길까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.5,
+    "adult": 0.15
+   },
+   "cautions": [
+    "물놀이 위험"
+   ]
+  },
+  {
+   "id": "3aa67724-74e6-433e-ac2d-78f7931deb34",
+   "appeal": "끼워 맞추듯 바꾸는 치료 도구가 암 면역치료를 개선할까?",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.65,
+    "adult": 0.85
+   },
+   "cautions": []
+  },
+  {
+   "id": "3aa94955-6ec1-42cb-a62f-a70e9b9a41a2",
+   "appeal": "안전한 실험 공간에서 인공지능으로 기아 문제를 풀 수 있을까?",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.65,
+    "adult": 0.85
+   },
+   "cautions": []
+  },
+  {
+   "id": "3aae92bd-68ce-496c-8931-a1aadee6a671",
+   "appeal": "드리와 나라는 두 인물의 관계를 따라 이야기를 읽어보자.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.7,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "3aaeb6f5-231e-4836-b09b-61f983b4bb4c",
+   "appeal": "서로 닮고 싶은 오리와 비둘기는 자기 모습을 잊게 될까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.5,
+    "adult": 0.15
+   },
+   "cautions": []
+  },
+  {
+   "id": "3ab50a67-78fc-454b-b860-422dbf732054",
+   "appeal": "손발과 머리, 다섯 감각이 몸에서 하는 일을 알아보자.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.5,
+    "adult": 0.15
+   },
+   "cautions": []
+  },
+  {
+   "id": "3abce4dd-9c5b-4f82-bcc5-5391167dadee",
+   "appeal": "화려함으로 눈을 사로잡는 이야기에 일상과 환상이 만난다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.65,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "3ac0205b-4319-46e0-a052-d445fd878a40",
+   "appeal": "세상 끝의 땅이라는 이름이 과학소설의 먼 세계를 연다.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.7,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "3ace65c3-98db-445c-be37-b6dc0b0f1930",
+   "appeal": "먹고 자고 헤엄치는 빌리는 자라서 무엇이 되고 싶을까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.5,
+    "adult": 0.15
+   },
+   "cautions": []
+  },
+  {
+   "id": "3ad6fc44-6298-4e0e-8e23-4690e27b8870",
+   "appeal": "고리와 폐허가 있는 공간에 어떤 수수께끼가 남았을까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.65,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "3adad146-f8b7-434a-b620-3834c2943b99",
+   "appeal": "살인의 여사제라는 제목에서 어두운 긴장을 느껴보자.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.7,
+    "adult": 0.8
+   },
+   "cautions": [
+    "살인"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,374 @@
+{
+ "items": [
+  {
+   "id": "1654b86b-a534-4a78-9e60-4f5efbc11a88",
+   "appeal": "라디오와 텔레비전 현장을 지켜본 기자의 회상을 들어보자.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.65,
+    "adult": 0.85
+   },
+   "cautions": []
+  },
+  {
+   "id": "1723e6c5-48fd-4a95-bf63-15cc338460f7",
+   "appeal": "페미니스트 작가 마거릿 풀러의 삶과 죽음을 따라가 보자.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.65,
+    "adult": 0.85
+   },
+   "cautions": [
+    "죽음"
+   ]
+  },
+  {
+   "id": "1a428a4b-4b43-452a-874a-b0858ef383e4",
+   "appeal": "슈롭셔 한 가족의 세 세대를 가로지르는 시간을 소설로 읽는다.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.7,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "1b53ead7-bd50-48a6-b8db-937c0af0eb52",
+   "appeal": "야구선수 앨 샤흐트가 직접 돌아보는 자기 삶을 만난다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.65,
+    "adult": 0.85
+   },
+   "cautions": []
+  },
+  {
+   "id": "1dbc70db-18b1-48b0-9f07-2127b512d2f0",
+   "appeal": "다른 사람의 생애를 읽으며 살아간다는 의미를 생각해 보자.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.45,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "1dbd5c61-ba21-458a-9121-7ff9d5977a25",
+   "appeal": "금융과 정치를 오간 버루크의 공적 시절을 들여다보자.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.65,
+    "adult": 0.85
+   },
+   "cautions": []
+  },
+  {
+   "id": "1df527cd-6560-4982-b615-5c01366d4c53",
+   "appeal": "미국 현대무용의 배경과 무용가들의 개성을 함께 만나보자.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.45,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "1e5a2c6a-0b9e-4d70-bd34-cea555724ae3",
+   "appeal": "정치인 새디어스 스티븐스의 삶에서 미국 역사의 한 면을 읽는다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.65,
+    "adult": 0.85
+   },
+   "cautions": []
+  },
+  {
+   "id": "1e7caee5-521d-4241-ae46-0a7dd807d7fa",
+   "appeal": "탄크레드 드 로앙을 소설 속 인물로 다시 만나보자.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.45,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "1f557147-8408-4091-87ff-ad34c89e2216",
+   "appeal": "병사 빌을 따라 제일차 세계대전의 경험을 소설로 만난다.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.7,
+    "adult": 0.8
+   },
+   "cautions": [
+    "전쟁"
+   ]
+  },
+  {
+   "id": "215de9ba-56a0-4865-9218-eb75712a9ea3",
+   "appeal": "여러 가톨릭 작가의 짧은 생애를 나란히 살펴보자.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.45,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "21d0b43b-6c7a-4e77-a8e3-2c6e67535ec9",
+   "appeal": "한 사람의 삶을 드라마처럼 읽는 전기의 형식을 살펴보자.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.45,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "22a2f19b-692e-48ba-ab3c-0f1c4f3752bc",
+   "not_a_work": true,
+   "why": "영미 소설 서지 소장 컬렉션 소개"
+  },
+  {
+   "id": "233f219e-1921-4fb4-8a41-a537fddfc7d8",
+   "appeal": "현대 아라비아를 무대로 한 소설에서 낯선 삶의 풍경을 만난다.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.7,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "245f9988-28af-4db4-8674-3605c7d72f00",
+   "appeal": "북미 북서 해안을 탐험한 밴쿠버의 생애를 따라가 보자.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.65,
+    "adult": 0.85
+   },
+   "cautions": []
+  },
+  {
+   "id": "24b61786-fcdd-4854-83c5-2da6f3fe7ef0",
+   "appeal": "존 태너를 소설의 인물로 바라보는 하얀 매의 이야기를 읽는다.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.7,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "25640846-e1f9-4494-84a2-b85409473fc7",
+   "appeal": "아메리카 역사를 새 세계의 부름이라는 소설로 만나보자.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.7,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "25b1ac50-0665-4835-bcf2-b0c3340f5b57",
+   "appeal": "호손의 소설 주홍글씨는 어떤 이야기에서 실마리를 얻었을까?",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.45,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "25bec815-90e7-4bf5-b269-88c2653fc294",
+   "appeal": "해밀턴의 삶을 모순이라는 관점에서 들여다보자.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.65,
+    "adult": 0.85
+   },
+   "cautions": []
+  },
+  {
+   "id": "25df576d-1757-4d70-bc31-24de4fe1ac7a",
+   "appeal": "말구디의 인쇄업자가 맞는 새로운 세계를 나라얀의 소설로 읽는다.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.7,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "270c17c5-229e-4aa8-a19a-a9c7cd085564",
+   "appeal": "모스크바의 하늘을 무대로 한 삶의 이야기를 만나보자.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.7,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "271888bd-34ac-419e-99b7-4dd0ad616ccc",
+   "not_a_work": true,
+   "why": "미국 소설의 서지 목록"
+  },
+  {
+   "id": "27244a0b-ab3c-4f08-ae4c-3cd00ab092ad",
+   "appeal": "줄리언 대령의 이야기와 다른 단편의 인물들을 만나보자.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.7,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "2792ea0f-6041-4de2-9568-e26c76892c54",
+   "appeal": "작가 랜돌프 본의 생애를 통해 그가 살던 시대를 바라보자.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.45,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "27f8cb61-a2fa-4b18-97e0-7e6d5f6088fc",
+   "appeal": "작가의 죽음이라는 사건을 로락의 이야기로 따라가 보자.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.7,
+    "adult": 0.8
+   },
+   "cautions": [
+    "죽음"
+   ]
+  },
+  {
+   "id": "2816a671-99bb-4c3b-91f4-cfdb3e724f06",
+   "appeal": "다른 이를 위해 살아온 의사 슈바이처의 생애를 청소년 눈높이로 읽는다.",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.9,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "28689427-a3ff-4d7f-a935-83e56dc0269b",
+   "appeal": "습지에 사는 동물들을 소설의 인물처럼 만나보자.",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.9,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "2899ce9c-2ad8-41f8-ab18-29fe9b26af35",
+   "appeal": "홍콩이라는 도시를 중심에 둔 이야기를 읽어보자.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.7,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "2972389f-0992-413f-8c7f-4c5e7bd816af",
+   "appeal": "세 세대에 걸친 시골 학교와 교사의 삶을 돌아보자.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.65,
+    "adult": 0.85
+   },
+   "cautions": []
+  },
+  {
+   "id": "2a652154-a849-43bf-91fb-ddcc2216ca1d",
+   "appeal": "유명인의 손금과 생애를 연결한 관점을 비판적으로 읽어보자.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.45,
+    "adult": 0.8
+   },
+   "cautions": [
+    "비과학적 해석"
+   ]
+  },
+  {
+   "id": "2a827f4c-fc30-4a57-9cb0-b36a4b41ea87",
+   "not_a_work": true,
+   "why": "미국사 학습용 역사소설 안내·서지 목록"
+  },
+  {
+   "id": "2bda778d-72b5-4324-826f-a45d6681d8b0",
+   "appeal": "버나드 쇼의 아내 샬럿의 삶을 한 사람의 초상으로 읽는다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.65,
+    "adult": 0.85
+   },
+   "cautions": []
+  },
+  {
+   "id": "2be41ae7-e318-4e18-a34b-46082f57c5fd",
+   "appeal": "보드빌 공연을 소재로 한 하늘의 전쟁 이야기를 만나보자.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.7,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "2c1361e3-03b8-4cff-8ffd-f563c083fb17",
+   "appeal": "히틀러를 소설 속 인물로 삼은 심판의 날을 읽는다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.45,
+    "adult": 0.8
+   },
+   "cautions": [
+    "나치 인물"
+   ]
+  },
+  {
+   "id": "2cbcd014-27d9-44ac-b370-c95221c8ea03",
+   "not_a_work": true,
+   "why": "십팔세기 소설 연구문헌·서지 안내"
+  },
+  {
+   "id": "2d53c383-c404-4ebd-843a-54d107c8ea67",
+   "appeal": "사람을 돕는 사회복지사의 편지와 생애를 함께 들여다보자.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.65,
+    "adult": 0.85
+   },
+   "cautions": []
+  },
+  {
+   "id": "2f4412d3-919e-4f99-ac3d-f722163fcca8",
+   "appeal": "타이타닉이라는 배를 무대로 하는 소설을 만나보자.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.7,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "2fed47e7-d0e4-4120-8982-77ff70c4f053",
+   "appeal": "자유주의자들이라는 제목이 어떤 인물과 생각을 묶어낼까?",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.45,
+    "adult": 0.8
+   },
+   "cautions": []
+  }
+ ]
+}

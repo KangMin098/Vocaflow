@@ -1,0 +1,606 @@
+{
+ "items": [
+  {
+   "id": "9423dda6-e4b2-4644-ac83-0d2b3651bd46",
+   "appeal": "달콤함을 좋아하는 몸의 성향은 어디에서 오는 걸까?",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.65,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "942d2911-31cd-4310-a1d3-71f4c6e0502d",
+   "appeal": "검은 원의 사람들이라는 코난의 환상 세계를 만나 보자.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.55,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "944660e3-bc8e-41f4-879f-182502d1083e",
+   "appeal": "지금 이 순간을 피하려는 습관을 알아차릴 수 있을까?",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.65,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "9463eba6-358a-46ff-8a07-d921a104f55d",
+   "appeal": "다른 지구를 찾는 질문의 단서는 한 세기 전 어디서 시작됐을까?",
+   "audience_fit": {
+    "child": 0.45,
+    "teen": 0.9,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "94734383-ba98-479e-b7fb-7a3aeb961b9c",
+   "appeal": "가필드라는 악마를 만났다는 제목의 수수께끼를 읽는다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.65,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "9478c4d5-04ff-4a9b-b34f-919c414ba106",
+   "appeal": "할아버지 마을을 찾은 아이초크의 시선은 어떻게 달라질까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.45,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "9481cbf6-fa23-4d4f-9242-b777542b64f8",
+   "appeal": "국제 공동연구에서 아프리카 연구자의 역할을 어떻게 키울까?",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.65,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "9481e97e-582e-4703-b59e-067f15238e45",
+   "appeal": "문어와 갑오징어의 지능은 생각보다 얼마나 복잡할까?",
+   "audience_fit": {
+    "child": 0.45,
+    "teen": 0.9,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "9483cc72-2e4b-4dbd-8cec-262cdb100229",
+   "appeal": "아빠와 마술 공연에 간 바부는 어떤 마술을 좋아할까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.45,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "949d5122-30f0-43b4-a73a-42a6edcb4eae",
+   "appeal": "집착이라는 감정을 제목으로 삼은 소설을 읽어 보자.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.55,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "94a6501b-2aed-4c6a-afe5-fe33b53fce08",
+   "appeal": "선거에서 이기면 민주주의가 더 만족스러워지는 이유는?",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.65,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "94b51faf-1f86-4270-a42e-4c9c69ad4da8",
+   "appeal": "땔나무를 찾던 세 자매 중 돌아오지 못한 한 명은 어디에 있을까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.45,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "94bdce4a-3876-4025-93d8-0ea373e4ff3d",
+   "appeal": "여러 집을 둘러보며 내가 살고 싶은 모습을 골라보자.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.45,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "94c02bb9-e7c0-4b7a-a920-cbe0704720d6",
+   "appeal": "난로라는 따뜻한 이미지의 시를 동물의 태그와 함께 읽는다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.65,
+    "adult": 0.75
+   },
+   "cautions": []
+  },
+  {
+   "id": "94c6bd64-14be-4e8a-839d-72a540003128",
+   "appeal": "성운의 불사조라는 이름을 우주와 낯선 생명의 기록으로 만난다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.65,
+    "adult": 0.75
+   },
+   "cautions": []
+  },
+  {
+   "id": "94d1cffb-a9cb-4f6d-b692-d2debfb0d99a",
+   "appeal": "주변을 감지하는 로봇을 눈에 안 보일 만큼 작게 만들 수 있을까?",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.65,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "94d26113-5e3e-4188-9e4f-f872aefc8140",
+   "appeal": "로널드 스탠디시를 찾으라는 제목으로 이야기에 들어간다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.55,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "94d49924-89f9-4aeb-8d27-4752b522e391",
+   "appeal": "가상 전쟁 훈련은 동맹의 방어 능력에 어떤 의문을 남겼을까?",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.65,
+    "adult": 0.8
+   },
+   "cautions": [
+    "무거운 주제(전쟁)"
+   ]
+  },
+  {
+   "id": "94d835e2-21f9-4e5c-8bcb-717416f08191",
+   "appeal": "세 종류의 호흡기 바이러스를 한 백신으로 막을 수 있을까?",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.65,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "94da89d6-0a31-45ef-a320-6a301a29c5ef",
+   "appeal": "도서관에서 사라진 책을 알렉스는 어떻게 찾아낼까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.45,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "94dee674-0d7a-4a4a-8f17-12e89fedad38",
+   "appeal": "관점이라는 제목과 함께 소설을 보는 시선을 바꿔보자.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.55,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "94e53b1f-1f13-40cb-8d76-69a9f94935c5",
+   "appeal": "가장 급하다던 도로 공사가 약속을 넘긴 이유를 추적한다.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.65,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "94e64e91-978b-474e-9516-ad14110ba7e2",
+   "appeal": "누나가 용을 본다면 동생의 세상은 어떻게 달라질까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.45,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "94e9c70a-9c60-4298-85c9-a73018d6b5e6",
+   "appeal": "끈적이는 인형을 만난 토끼의 꾀를 이야기로 읽는다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.45,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "94f25e40-3c1e-4acd-9be6-12924c5e416e",
+   "appeal": "암세포가 항산화 물질마저 연료로 쓸 수 있을까?",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.65,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "94f78011-7e8b-47b7-a6d7-c3a8ad5bbcf7",
+   "appeal": "사람마다 따로 전화기를 쓰는 폰 씨의 모습을 상상해 보자.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.45,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "94f7acd7-3476-4421-8c4e-47bc6710367d",
+   "appeal": "작은 일이 크게 불어나는 눈덩이 효과를 과학소설로 읽는다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.55,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "94facbe9-115d-450c-8091-1e2585610750",
+   "appeal": "비밀 때문에 힘든 친구들을 딜라와르는 어떻게 도울까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.45,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "94fd4063-37a0-45da-80b8-30ca6caaa1d2",
+   "appeal": "검 위의 불사조라는 이미지를 품은 과학소설을 읽는다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.55,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "9502869d-f49a-482b-b116-eeae05995e8b",
+   "appeal": "진드기 매개 질환을 빨리 알아내면 치료의 시간을 벌 수 있을까?",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.65,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "95032147-8bf1-40f6-8f80-a9fa722efa65",
+   "appeal": "강의 작은 동물들이 알려주는 담수 환경의 변화를 살핀다.",
+   "audience_fit": {
+    "child": 0.45,
+    "teen": 0.9,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "95061a38-07e4-4fa1-a170-87e85ad627d7",
+   "appeal": "행동을 의식하지 않을 때도 뇌는 무엇을 하고 있을까?",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.65,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "9507e7e1-6a5b-40d8-bc56-8bbbcca819d4",
+   "appeal": "새 신발을 실은 배를 기다리는 엘라에게 어떤 일이 생길까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.45,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "951492b2-db85-4094-8df3-b06b6821bd82",
+   "appeal": "연구를 열어 나누면 과학의 큰 도서관은 어떻게 달라질까?",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.9,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "95237f93-301d-4eb7-8a06-6270364234d1",
+   "appeal": "아픈 엄마와 자신을 마을이 좋아해 주길 바라는 시보를 만난다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.45,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "9525a2b3-e070-476d-a8dc-36c55f98a045",
+   "appeal": "어린 아이에게 분수를 조각으로 설명하는 방법을 읽는다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.45,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "952a19bb-8e84-4a8e-9720-2e50ac825ab5",
+   "appeal": "세상 소식을 알면서도 불안에 휩쓸리지 않는 길을 찾아본다.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.65,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "9538ff86-5223-4681-9bc5-a148977e2438",
+   "appeal": "아프리카 주도 임상연구에 제약회사가 함께해야 하는 이유는?",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.65,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "953da622-159c-482b-a51a-39eb2aabc104",
+   "appeal": "줄자를 잃어버린 꼬마 재단사는 무엇으로 길이를 잴까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.45,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "953db7ee-fba7-4e6e-9e1d-a154dafe794f",
+   "appeal": "세계 곳곳의 차별 경험을 함께 살펴보면 무엇이 보일까?",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.55,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "953f92f9-cb15-4ee0-89e2-3a0cdbd4dfb4",
+   "appeal": "두려운 밤샘이라는 제목에서 추리의 긴장을 읽는다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.55,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "954021a5-0316-4c38-96c6-7f12de115a56",
+   "appeal": "열린 문이라는 제목이 만드는 가능성과 의문을 따라간다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.55,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "955363ca-c3d4-446b-9606-16290fe6392b",
+   "appeal": "하천이 바다로 흐르는 곳에 산소가 부족해지는 이유는?",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.9,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "955419a9-412d-41de-92da-ec464656b362",
+   "appeal": "고기의 가격 전망에는 어떤 공급과 수요가 작용할까?",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.65,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "9555e96d-6299-41c6-8227-9410a9537f57",
+   "appeal": "둥지에서 떨어진 아기 새를 부아반은 어떻게 도울까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.45,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "955e40a2-c18f-4a38-b278-522fd4b2f812",
+   "appeal": "음식도 없는 도시락을 하루 종일 보는 이유는 무엇일까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.45,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "95623c42-16d1-4009-8a3b-8acb9a8a1ac5",
+   "appeal": "내가 모르는 사이 하는 행동의 뇌 속 과정을 알아보자.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.65,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "956d6870-92be-4e1d-85c5-ed135dc8d0f7",
+   "appeal": "콜레라가 다시 늘어나는 데 물과 위생의 투자 부족이 얽힌다.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.65,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "956f7d97-b0f6-45a3-bac4-61cebe301515",
+   "appeal": "람부탄이 사라진 자리에 남은 커다란 발자국은 누구 것일까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.45,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "9573512c-f030-4a20-a87e-c554bf86acd8",
+   "appeal": "해충을 밀고 끌어내는 기술이 옥수수를 어떻게 지킬까?",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.65,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "957456fb-df73-4fc1-a6ea-669ebbbf0a5f",
+   "appeal": "영웅다움을 다시 평가한다는 제목에서 질문을 찾아보자.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.55,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "9583f75a-f61a-4407-822b-b0a3ed3905dd",
+   "appeal": "함께 놀던 생활이 달라져 집에 있는 투타의 마음을 읽는다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.45,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "95871de9-811b-4a68-9c73-750e4663e454",
+   "appeal": "광야에 사는 사람들이라는 제목으로 소설을 만나 보자.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.55,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "9592598e-afe6-43e2-8a28-3b5120e0f425",
+   "appeal": "빛과 전파를 모으는 망원경은 서로 무엇이 다를까?",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.55,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "9595d89a-0688-44ad-8427-47eca7c29e87",
+   "appeal": "심장병 치료를 사람마다 다르게 고르면 무엇이 달라질까?",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.9,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "9596ac71-eb52-4d77-ad9a-4f5a684ed575",
+   "appeal": "숲과 바다가 있는 섬 하이페리안의 기록을 읽는다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.65,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "959ba73b-a336-4039-b335-748dcd779b67",
+   "appeal": "사자의 생일 잔치라는 제목으로 동물들의 이야기를 만나 보자.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.45,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "959f309f-0d65-468a-b441-ef9c51980461",
+   "appeal": "가뭄에도 나눌 수 있다면 동물들은 평화롭게 살 수 있을까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.45,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "95a9f538-3c68-4487-957e-accb370f8d9e",
+   "appeal": "낯선 이와 잠깐 나눈 마음이 소속감을 키울 수 있을까?",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.65,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "95aabf77-9388-42ae-8565-809d26610dd1",
+   "appeal": "남을 판단하는 마음을 알아차리면 관계는 어떻게 달라질까?",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.65,
+    "adult": 0.8
+   },
+   "cautions": []
+  }
+ ]
+}

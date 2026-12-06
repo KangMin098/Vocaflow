@@ -1,0 +1,610 @@
+{
+ "items": [
+  {
+   "id": "ec27ea7e-2a08-4fa1-b7a1-64de50931934",
+   "appeal": "몸을 기록하는 시계는 내 정보를 지킬까? 건강 기기의 사생활 보호를 읽는다.",
+   "audience_fit": {
+    "child": 0.08,
+    "teen": 0.62,
+    "adult": 0.88
+   },
+   "cautions": []
+  },
+  {
+   "id": "ec2924bd-16f1-462b-a015-43b96daf56af",
+   "appeal": "그녀는 떨어졌을까라는 질문. 짧은 제목이 남기는 사건의 의문을 읽는다.",
+   "audience_fit": {
+    "child": 0.12,
+    "teen": 0.64,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "ec3dfd4d-e4a6-42de-a639-ec95f19c4c2c",
+   "appeal": "거의 완벽한 살인에는 어떤 빈틈이 있을까? 완벽함의 경계를 궁금해하며 읽는다.",
+   "audience_fit": {
+    "child": 0.12,
+    "teen": 0.64,
+    "adult": 0.8
+   },
+   "cautions": [
+    "살인"
+   ]
+  },
+  {
+   "id": "ec417673-d1a8-4a4a-9721-ae261a9dd835",
+   "appeal": "새 룸메이트를 구하는 넬리 할머니. 함께 살기 좋은 친구는 누구일까?",
+   "audience_fit": {
+    "child": 0.88,
+    "teen": 0.34,
+    "adult": 0.25
+   },
+   "cautions": []
+  },
+  {
+   "id": "ec43e757-e306-4ed1-b9e1-1f71464cd646",
+   "appeal": "재활용품 자동차로 신나게 달리다 쾅. 서두른 운전자들의 놀이가 멈춘다.",
+   "audience_fit": {
+    "child": 0.88,
+    "teen": 0.34,
+    "adult": 0.25
+   },
+   "cautions": []
+  },
+  {
+   "id": "ec467ece-f111-4f9b-928e-ec130c77fecb",
+   "appeal": "전쟁의 충격이 비료 수입에도 닿는다. 인도의 농사가 의존하는 경로를 읽는다.",
+   "audience_fit": {
+    "child": 0.08,
+    "teen": 0.62,
+    "adult": 0.88
+   },
+   "cautions": [
+    "전쟁"
+   ]
+  },
+  {
+   "id": "ec491157-caad-44ef-94c7-db72ff63419b",
+   "appeal": "잘못 없는 흑인 운전자를 더 자주 수색한다. 교통 단속에 드러난 편견을 읽는다.",
+   "audience_fit": {
+    "child": 0.08,
+    "teen": 0.62,
+    "adult": 0.88
+   },
+   "cautions": []
+  },
+  {
+   "id": "ec565244-4db0-4e23-ba57-caeec110dbb7",
+   "appeal": "돕는 행동도 상대에게 부담이 될까? 아이들의 퍼즐 실험으로 알아본다.",
+   "audience_fit": {
+    "child": 0.22,
+    "teen": 0.82,
+    "adult": 0.76
+   },
+   "cautions": []
+  },
+  {
+   "id": "ec5d6d7f-35d1-4df1-8f81-d5e90c5bd7d2",
+   "appeal": "잘 익은 포도에 닿지 못하는 자칼. 배고픈 마음은 어떻게 말을 바꿀까?",
+   "audience_fit": {
+    "child": 0.88,
+    "teen": 0.34,
+    "adult": 0.25
+   },
+   "cautions": []
+  },
+  {
+   "id": "ec6085c8-1ffd-46d4-9339-2eaf2a9b0f74",
+   "appeal": "삶으로의 초대라는 제목. 초대를 건네는 목소리가 누구인지 궁금해진다.",
+   "audience_fit": {
+    "child": 0.12,
+    "teen": 0.64,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "ec62bb6c-d35c-4ee7-bdde-40a02efec00b",
+   "appeal": "환상의 도서관에서 다쳤다면? 다른 존재들을 위한 응급처치를 문서로 읽는다.",
+   "audience_fit": {
+    "child": 0.04,
+    "teen": 0.72,
+    "adult": 0.76
+   },
+   "cautions": []
+  },
+  {
+   "id": "ec6ab153-52fb-4b65-af63-fb224f6d2af8",
+   "appeal": "자료와 자원이 부족하면 법과학도 막힌다. 아시아의 수사 과학을 살펴본다.",
+   "audience_fit": {
+    "child": 0.08,
+    "teen": 0.62,
+    "adult": 0.88
+   },
+   "cautions": []
+  },
+  {
+   "id": "ec6c7a18-295e-49be-a312-625eea8b8144",
+   "appeal": "아프리카에서 백신을 직접 만들려면? 국제 지원금이 겨냥한 자립을 읽는다.",
+   "audience_fit": {
+    "child": 0.08,
+    "teen": 0.62,
+    "adult": 0.88
+   },
+   "cautions": []
+  },
+  {
+   "id": "ec6f0245-548f-4e4d-a93d-57c69d7dabd9",
+   "appeal": "배고픈 클라라 앞의 말썽꾸러기 국수. 먹을거리와 아이의 대결을 따라간다.",
+   "audience_fit": {
+    "child": 0.88,
+    "teen": 0.34,
+    "adult": 0.25
+   },
+   "cautions": []
+  },
+  {
+   "id": "ec718ce4-26f3-4883-868d-9fa372a7f79e",
+   "appeal": "구름에서 내린 눈이 두꺼운 얼음이 된다. 눈송이의 긴 변화를 알아본다.",
+   "audience_fit": {
+    "child": 0.22,
+    "teen": 0.82,
+    "adult": 0.76
+   },
+   "cautions": []
+  },
+  {
+   "id": "ec76e41c-59fc-40b8-a19e-66e1baeafc69",
+   "appeal": "말하던 중이라는 제목. 끊긴 말 다음에 어떤 사건이 이어질지 살펴본다.",
+   "audience_fit": {
+    "child": 0.12,
+    "teen": 0.64,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "ec7f3efb-2f14-4ab2-8148-031cdbe87e52",
+   "appeal": "아름다운 옷을 입은 여인은 어디로 갈까? 글 없는 그림의 세부를 찾아본다.",
+   "audience_fit": {
+    "child": 0.88,
+    "teen": 0.34,
+    "adult": 0.25
+   },
+   "cautions": []
+  },
+  {
+   "id": "ec89c549-7983-46f6-80d3-8b7821448c2f",
+   "appeal": "수술 전 공기가 회복과 이어진다. 미세먼지를 본 연구의 관계를 살펴본다.",
+   "audience_fit": {
+    "child": 0.08,
+    "teen": 0.62,
+    "adult": 0.88
+   },
+   "cautions": []
+  },
+  {
+   "id": "ec8f7b78-47b2-4d00-a2f8-7f82ec5084de",
+   "appeal": "보라색 구름이라는 낯선 풍경. 색으로 불안을 부르는 소설을 펼친다.",
+   "audience_fit": {
+    "child": 0.12,
+    "teen": 0.64,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "ec92a7b4-741b-4637-8aa8-813836f79a85",
+   "appeal": "미국 우선 보건 전략의 기회와 위험. 국경 밖 감염병 대응을 읽는다.",
+   "audience_fit": {
+    "child": 0.08,
+    "teen": 0.62,
+    "adult": 0.88
+   },
+   "cautions": []
+  },
+  {
+   "id": "ec94e851-7cec-4227-9fe7-d6eaff9d8ad9",
+   "appeal": "더위는 임신과 아기에게 어떻게 닿을까? 의료진이 본 위험 신호를 읽는다.",
+   "audience_fit": {
+    "child": 0.08,
+    "teen": 0.62,
+    "adult": 0.88
+   },
+   "cautions": []
+  },
+  {
+   "id": "eca09a1c-a7f9-4e35-ab9e-c95c21747cd3",
+   "appeal": "고등학생이 일터를 경험하면? 일반 교육 속 인턴십의 역할을 살펴본다.",
+   "audience_fit": {
+    "child": 0.06,
+    "teen": 0.58,
+    "adult": 0.86
+   },
+   "cautions": []
+  },
+  {
+   "id": "ecb041c2-3de9-4d31-8f1f-12dadabea53d",
+   "appeal": "아파치 악마라는 제목. 사람과 집단을 바라보는 오래된 소설의 시선을 살펴본다.",
+   "audience_fit": {
+    "child": 0.12,
+    "teen": 0.64,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "ecb2abd6-3e4d-4149-8fd7-27d13f0b7b0c",
+   "appeal": "보건 인력이 부족할 때 교육은 어디까지 이어져야 할까? 평생 훈련을 읽는다.",
+   "audience_fit": {
+    "child": 0.08,
+    "teen": 0.62,
+    "adult": 0.88
+   },
+   "cautions": []
+  },
+  {
+   "id": "ecb91e0b-5421-4818-b06f-b686156ecb17",
+   "appeal": "책장의 생물을 탐사한다. 서지학과 동물학이 섞인 낯선 안내를 읽는다.",
+   "audience_fit": {
+    "child": 0.04,
+    "teen": 0.72,
+    "adult": 0.76
+   },
+   "cautions": []
+  },
+  {
+   "id": "ecb979aa-0d35-4dbf-989e-7d4ed554bd31",
+   "appeal": "별을 이룬 세모와 친구 둘. 함께 만든 모양의 이야기를 만난다.",
+   "audience_fit": {
+    "child": 0.88,
+    "teen": 0.34,
+    "adult": 0.25
+   },
+   "cautions": []
+  },
+  {
+   "id": "ecb98e0f-f414-499a-9aac-b4563794de63",
+   "appeal": "남아프리카 인권의 날은 왜 기념할까? 휴일에 담긴 역사를 알아본다.",
+   "audience_fit": {
+    "child": 0.88,
+    "teen": 0.34,
+    "adult": 0.25
+   },
+   "cautions": []
+  },
+  {
+   "id": "ecbdc48b-056f-43b0-96a3-d85e8167b5a8",
+   "appeal": "쥐는 배고픔을 어떻게 알려줄까? 식사를 조절하는 뇌세포를 찾아본다.",
+   "audience_fit": {
+    "child": 0.22,
+    "teen": 0.82,
+    "adult": 0.76
+   },
+   "cautions": []
+  },
+  {
+   "id": "ece16938-dd27-4cd8-a5db-cc34c9b6ea63",
+   "appeal": "힘든 일을 겪은 미생물이 식물을 더 잘 도울까? 스트레스의 기억을 알아본다.",
+   "audience_fit": {
+    "child": 0.22,
+    "teen": 0.82,
+    "adult": 0.76
+   },
+   "cautions": []
+  },
+  {
+   "id": "ece7e461-49b1-482d-99f7-a3279d16fb2a",
+   "appeal": "작은 딱총새우가 바다를 울린다. 소리로 먹이를 잡는 강한 집게를 알아본다.",
+   "audience_fit": {
+    "child": 0.22,
+    "teen": 0.82,
+    "adult": 0.76
+   },
+   "cautions": []
+  },
+  {
+   "id": "ece9e8a7-9c45-407d-aa91-7dd72bcd4dbe",
+   "appeal": "아세안과 대만은 경제와 정치 사이에서 어떻게 균형을 잡을까? 반도체의 힘을 읽는다.",
+   "audience_fit": {
+    "child": 0.08,
+    "teen": 0.62,
+    "adult": 0.88
+   },
+   "cautions": []
+  },
+  {
+   "id": "ecf17cb6-1952-475a-9257-d3508fd80618",
+   "appeal": "바다의 포효 속이라는 제목. 큰 소리가 남기는 소설의 정서를 만난다.",
+   "audience_fit": {
+    "child": 0.12,
+    "teen": 0.64,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "ecfa9e04-b1d1-4b1c-882e-593cae89c363",
+   "appeal": "내가 산 물건이 먼 나라를 바꾼다. 소비의 보이지 않는 세계 영향을 알아본다.",
+   "audience_fit": {
+    "child": 0.22,
+    "teen": 0.82,
+    "adult": 0.76
+   },
+   "cautions": []
+  },
+  {
+   "id": "ed028405-4673-48f4-b047-d50df046afb8",
+   "appeal": "실수에 대한 감정이 다음 회피로 이어질까? 오류와 불안 사이 뇌의 관계.",
+   "audience_fit": {
+    "child": 0.08,
+    "teen": 0.62,
+    "adult": 0.88
+   },
+   "cautions": []
+  },
+  {
+   "id": "ed23477e-c948-46b7-9148-01fa03ee357f",
+   "appeal": "자연의 풍경과 소리가 마음을 돕는다. 도시 환경과 비교한 연구를 읽는다.",
+   "audience_fit": {
+    "child": 0.08,
+    "teen": 0.62,
+    "adult": 0.88
+   },
+   "cautions": []
+  },
+  {
+   "id": "ed2c8d0a-25c0-4227-a9d6-cc06567694b9",
+   "appeal": "학생이 친환경 일자리를 이해하려면? 녹색 미래를 준비하는 교육을 살펴본다.",
+   "audience_fit": {
+    "child": 0.06,
+    "teen": 0.58,
+    "adult": 0.86
+   },
+   "cautions": []
+  },
+  {
+   "id": "ed306307-e669-41e5-9ebc-e3b187e36f73",
+   "appeal": "가족과 함께 만든 하빌라의 첫 책. 그림과 말이 한 권이 되는 순간.",
+   "audience_fit": {
+    "child": 0.88,
+    "teen": 0.34,
+    "adult": 0.25
+   },
+   "cautions": []
+  },
+  {
+   "id": "ed39a113-b228-412d-bfb2-e995265f624e",
+   "appeal": "갠지스강의 최대 유량이 줄어든다. 인도에서 가장 큰 유역의 변화를 읽는다.",
+   "audience_fit": {
+    "child": 0.08,
+    "teen": 0.62,
+    "adult": 0.88
+   },
+   "cautions": []
+  },
+  {
+   "id": "ed3fd99c-5782-434e-9797-50f5ed64e769",
+   "appeal": "강한 나라의 압력이 다른 나라의 영토를 흔든다. 주권을 둘러싼 외교를 읽는다.",
+   "audience_fit": {
+    "child": 0.08,
+    "teen": 0.62,
+    "adult": 0.88
+   },
+   "cautions": []
+  },
+  {
+   "id": "ed58664d-07aa-4acb-823f-21114cc87303",
+   "appeal": "다른 나비의 날개를 흉내 내면 안전하다. 무늬를 바꾸는 유전 스위치를 살펴본다.",
+   "audience_fit": {
+    "child": 0.08,
+    "teen": 0.62,
+    "adult": 0.88
+   },
+   "cautions": []
+  },
+  {
+   "id": "ed643c55-4034-471a-b7de-963443bd50ba",
+   "appeal": "자연의 빛깔로 그림을 그린다. 가까운 색을 새로운 눈으로 만나 본다.",
+   "audience_fit": {
+    "child": 0.88,
+    "teen": 0.34,
+    "adult": 0.25
+   },
+   "cautions": []
+  },
+  {
+   "id": "ed6e4e32-47d4-466e-94f9-1ba836b07671",
+   "appeal": "실종된 뒤 흐른 다섯 해. 돌아오지 않은 사람을 기다리는 쌉쌀함을 읽는다.",
+   "audience_fit": {
+    "child": 0.04,
+    "teen": 0.72,
+    "adult": 0.76
+   },
+   "cautions": []
+  },
+  {
+   "id": "ed700a3c-eaa1-4f51-980a-f74bb5681718",
+   "appeal": "전기차 배터리 보증이 끝난 뒤는? 요르단 이용자들의 처리 고민을 읽는다.",
+   "audience_fit": {
+    "child": 0.08,
+    "teen": 0.62,
+    "adult": 0.88
+   },
+   "cautions": []
+  },
+  {
+   "id": "ed7203c7-b486-4e04-9481-803f962640ff",
+   "appeal": "어리석음까지 꼭 닮은 부부. 함께 사는 두 사람의 엉뚱함을 읽는다.",
+   "audience_fit": {
+    "child": 0.88,
+    "teen": 0.34,
+    "adult": 0.25
+   },
+   "cautions": []
+  },
+  {
+   "id": "ed741b33-3e6f-492a-9e80-08b3294945a8",
+   "appeal": "돈을 내야 정부 소식을 먼저 본다. 공식 발언에 동등하게 접근할 권리를 읽는다.",
+   "audience_fit": {
+    "child": 0.08,
+    "teen": 0.62,
+    "adult": 0.88
+   },
+   "cautions": []
+  },
+  {
+   "id": "ed7d03a1-70c6-4be6-9681-8fc50cc62274",
+   "appeal": "함께 모인 균류는 더 버티기 쉽다. 생물막이 만드는 강한 공동체를 알아본다.",
+   "audience_fit": {
+    "child": 0.68,
+    "teen": 0.88,
+    "adult": 0.53
+   },
+   "cautions": []
+  },
+  {
+   "id": "ed87b3ee-2c7d-4c5e-8fee-64a404dfb23e",
+   "appeal": "기온 상승의 기준을 넘은 세계. 기후 목표와 관측 사이를 살펴본다.",
+   "audience_fit": {
+    "child": 0.08,
+    "teen": 0.62,
+    "adult": 0.88
+   },
+   "cautions": []
+  },
+  {
+   "id": "ed91c299-7554-4405-a3ca-9175ed57a783",
+   "appeal": "음악을 듣지 못해도 진동은 느낀다. 멘타리는 친구들과 무대에 설 수 있을까?",
+   "audience_fit": {
+    "child": 0.88,
+    "teen": 0.34,
+    "adult": 0.25
+   },
+   "cautions": []
+  },
+  {
+   "id": "eda8a44c-8f60-4c44-a9d5-3b1120d6049c",
+   "appeal": "성인도 새 기술을 계속 배운다. 대학이 돕는 재교육과 역량 향상을 살펴본다.",
+   "audience_fit": {
+    "child": 0.06,
+    "teen": 0.58,
+    "adult": 0.86
+   },
+   "cautions": []
+  },
+  {
+   "id": "edaae799-7538-4d99-91ce-2ba18021789e",
+   "appeal": "아이와 돌보는 사람의 특별한 유대. 애착이 남기는 오래가는 영향을 알아본다.",
+   "audience_fit": {
+    "child": 0.22,
+    "teen": 0.82,
+    "adult": 0.76
+   },
+   "cautions": []
+  },
+  {
+   "id": "edbefca8-ae1a-4df2-985e-015527ebd914",
+   "appeal": "난초와 살인이 만나는 제목. 아름다움과 범죄 사이를 궁금해하며 읽는다.",
+   "audience_fit": {
+    "child": 0.12,
+    "teen": 0.64,
+    "adult": 0.8
+   },
+   "cautions": [
+    "살인"
+   ]
+  },
+  {
+   "id": "edc0cd98-a639-4431-9c80-dd94f4d567bb",
+   "appeal": "밀랍이라는 한 단어의 제목. 잘 변하는 물질이 어떤 이야기를 열지 궁금해진다.",
+   "audience_fit": {
+    "child": 0.12,
+    "teen": 0.64,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "edc7b949-ae0b-4a6d-a7ea-c4308d750b3e",
+   "appeal": "진짜 영웅은 누구일까? 이 학년 교실에 숨어 있는 답을 찾아본다.",
+   "audience_fit": {
+    "child": 0.88,
+    "teen": 0.34,
+    "adult": 0.25
+   },
+   "cautions": []
+  },
+  {
+   "id": "edc9e38a-a0e4-4f76-81cd-b8152d7fa8fe",
+   "appeal": "접힌 종이 한 장의 수수께끼. 작은 물건이 품은 비밀을 따라 읽는다.",
+   "audience_fit": {
+    "child": 0.12,
+    "teen": 0.64,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "edd8a3be-61f4-4fad-a8fa-4b67364c2bb2",
+   "appeal": "순례자 아프라모스의 일지를 소개한다. 긴 여행을 기록한 목소리의 시작.",
+   "audience_fit": {
+    "child": 0.04,
+    "teen": 0.72,
+    "adult": 0.76
+   },
+   "cautions": []
+  },
+  {
+   "id": "edd91cd7-7eb8-4564-be07-cae7a3bb0136",
+   "appeal": "끝없는 산업 도시의 바깥. 전기와 로봇이 떠오르는 백룸의 공포를 읽는다.",
+   "audience_fit": {
+    "child": 0.04,
+    "teen": 0.72,
+    "adult": 0.76
+   },
+   "cautions": []
+  },
+  {
+   "id": "edde490f-2966-41bb-b252-10fa49e955b9",
+   "appeal": "에베네저의 작은 상자엔 무엇이 있을까? 물건과 이름의 관계를 궁금해한다.",
+   "audience_fit": {
+    "child": 0.12,
+    "teen": 0.64,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "edeaf611-0d65-4da2-943d-21df3af24633",
+   "appeal": "지난 일이 매일 마음을 괴롭힌다면? 후회를 내려놓는 방법을 살펴본다.",
+   "audience_fit": {
+    "child": 0.08,
+    "teen": 0.62,
+    "adult": 0.88
+   },
+   "cautions": []
+  },
+  {
+   "id": "edf1b837-6a05-4d45-b840-ed02134652e3",
+   "appeal": "해골의 달이라는 섬뜩한 제목. 하늘의 이미지가 여는 환상 모험을 만난다.",
+   "audience_fit": {
+    "child": 0.12,
+    "teen": 0.64,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "edfa9247-2493-4176-970e-c0ee344c66c0",
+   "appeal": "집중이 흐트러져도 도움이 될까? 마음의 방황을 다른 시선으로 알아본다.",
+   "audience_fit": {
+    "child": 0.22,
+    "teen": 0.82,
+    "adult": 0.76
+   },
+   "cautions": []
+  }
+ ]
+}

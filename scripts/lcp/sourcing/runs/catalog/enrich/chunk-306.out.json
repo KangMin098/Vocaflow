@@ -1,0 +1,405 @@
+{
+ "items": [
+  {
+   "id": "a845cee6-c390-46f4-8d5e-aafe5c1710cc",
+   "appeal": "아마존 탐험가 오레야나의 삶을 소설적 전기로 읽는다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.55,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "a8b6a8ba-f048-4477-93a0-ed0468cf29a9",
+   "appeal": "배우를 소재로 한 소설에서 알렉산드라의 삶을 만나 보자.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.55,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "a9a45c58-f79f-4399-936d-385487e92716",
+   "appeal": "러시아 작가 도스토옙스키의 생애를 전기로 읽는다.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.65,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "a9fe900d-f6f2-43a5-9cbf-65dd86e60975",
+   "appeal": "이차대전의 마지막 시기를 병사들의 소설로 마주한다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.55,
+    "adult": 0.8
+   },
+   "cautions": [
+    "무거운 주제(전쟁)"
+   ]
+  },
+  {
+   "id": "aa418a4a-ae63-493d-89eb-dc082475b318",
+   "appeal": "호피 사람들을 소재로 비를 부르는 리듬의 이야기를 읽는다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.55,
+    "adult": 0.8
+   },
+   "cautions": [
+    "시대적 원주민 표상"
+   ]
+  },
+  {
+   "id": "aa7a430b-ddc1-4f0a-b7da-d55e23bf186c",
+   "appeal": "예수가 다시 왔다는 상황을 비유의 이야기로 읽는다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.55,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "aab85e9c-b036-4251-bab6-c291469cefd3",
+   "appeal": "흑인 인물을 소재로 영광이라는 제목의 소설을 만난다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.55,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "ab4481e8-5696-477c-8752-70c5e13b9971",
+   "appeal": "벼룩 클럽에서 일어난 살인의 수수께끼를 따라가 보자.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.55,
+    "adult": 0.8
+   },
+   "cautions": [
+    "살인"
+   ]
+  },
+  {
+   "id": "acfe553d-ed45-4e0d-aa8a-2cb5d767098a",
+   "appeal": "펜실베이니아의 역사를 통해 자유로운 인간의 의미를 읽는다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.55,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "b0685a76-cbad-4653-8933-814a0e81c1fd",
+   "appeal": "성매매 종사자를 소재로 한 소설에서 오해와 돈의 관계를 읽는다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.55,
+    "adult": 0.8
+   },
+   "cautions": [
+    "성인 주제"
+   ]
+  },
+  {
+   "id": "b11a02f1-aa3f-4da6-903c-8c0e9690715c",
+   "appeal": "외교관이 돌아본 경험에서 미국 외교의 시간을 읽는다.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.65,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "b16b0475-bbe3-4105-a836-27463829357b",
+   "not_a_work": true,
+   "why": "소설 속 사업가를 다룬 주석·서지 목록"
+  },
+  {
+   "id": "b26d9542-325a-46a9-bcb2-84efbfa88409",
+   "appeal": "점령군 장교의 죽음 뒤 사흘 안에 범인이 안 잡히면 마을 사람들이 처형된다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.55,
+    "adult": 0.8
+   },
+   "cautions": [
+    "살인",
+    "무거운 주제(전쟁·보복)"
+   ]
+  },
+  {
+   "id": "b28cf90e-a91b-432c-8f47-1e62937ff26c",
+   "appeal": "극작가가 돌아보는 삶과 편지를 통해 무대 뒤의 시간을 읽는다.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.65,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "b2f64faf-901a-4828-a264-258e1a74ec8e",
+   "appeal": "화학자의 생애와 직업에 얽힌 경험을 전기로 읽는다.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.65,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "b33ec6b9-2221-4192-a38a-9bfba6e30aa0",
+   "appeal": "교육의 차별에 맞선 크랜들의 용기를 어린이 이야기로 만난다.",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.85,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "b3af9538-d7f8-4f9b-a316-28011d86c65d",
+   "appeal": "러시아 혁명기의 사람들을 산과 별이라는 제목의 소설로 만난다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.55,
+    "adult": 0.8
+   },
+   "cautions": [
+    "무거운 주제(혁명)"
+   ]
+  },
+  {
+   "id": "b411bb33-60e9-497e-b31c-c52b6ff36e55",
+   "appeal": "추첨을 둘러싼 살인이라는 제목에서 사건의 질문을 읽는다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.55,
+    "adult": 0.8
+   },
+   "cautions": [
+    "살인"
+   ]
+  },
+  {
+   "id": "b486479a-7c93-4687-b7dc-c769329a6144",
+   "not_a_work": true,
+   "why": "미국 역사소설의 작품과 주석을 모은 서지 목록"
+  },
+  {
+   "id": "b5fba7e7-1bfd-4abf-af75-2f652dae58e4",
+   "appeal": "후버 대통령이 직접 돌아보는 정치와 삶의 기록을 읽는다.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.65,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "b615326e-ef0f-4f9f-812e-6078b844250b",
+   "appeal": "복음서 속 예수의 삶과 그 의미를 함께 읽는다.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.65,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "b66e0bdb-7e2c-4e1d-a56b-c53f28797c9c",
+   "appeal": "레드리버와 캐나다 서부 개척을 소설의 여정으로 만난다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.55,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "b6b6ecd9-a5ed-486a-b42f-e06f3a19df30",
+   "appeal": "한국 여성 박인덕의 생애를 자신의 기록으로 만나 보자.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.65,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "b6fb6f3b-d788-4a10-af89-f3578dfcd5c7",
+   "appeal": "남아프리카 전쟁의 사람들을 영광의 조각이라는 소설로 읽는다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.55,
+    "adult": 0.8
+   },
+   "cautions": [
+    "무거운 주제(전쟁)"
+   ]
+  },
+  {
+   "id": "b76560b7-fe31-4325-b481-4e762d61c7f1",
+   "appeal": "캐더의 소설들에서 미국 생활과 풍속의 여러 모습을 만난다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.55,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "b7b2d725-836f-4611-add2-8039d9ffc1e9",
+   "appeal": "영국 작가가 돌아보는 삶에서 명랑한 날의 의미를 읽는다.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.65,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "b81bb12a-2c8c-436d-b88e-8398d2f31ae0",
+   "appeal": "접촉을 금한 외계 행성에서 검역과 우주 의료의 질문이 만난다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.55,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "b83f3b7d-a29e-444c-959c-d31261f2ccda",
+   "appeal": "메릴랜드 여성들의 생애를 통해 지역의 여러 삶을 읽는다.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.65,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "b903debc-8507-415b-a38b-e1f6cbaf973c",
+   "appeal": "파나마 운하와 지역의 역사를 소설 속에서 만나 보자.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.55,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "b90893a8-2782-4af7-a80b-2083acf2a936",
+   "appeal": "자유를 위해 움직인 여러 사람의 삶을 전기로 읽는다.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.65,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "ba5da7a4-f46f-4050-869b-32ab27237d38",
+   "appeal": "그리스도인 신사라는 인물을 종교 소설에서 만나 보자.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.55,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "bac6ed0a-69b7-4ead-a2a8-1dab1bc1a68b",
+   "appeal": "전기라는 글의 형식은 사람의 삶을 어떻게 이야기할까?",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.65,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "bb4f20aa-e0cc-4272-8128-d4806b9bae88",
+   "appeal": "십자군에 나선 사람들의 모험과 삶을 통해 전쟁의 시대를 읽는다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.55,
+    "adult": 0.8
+   },
+   "cautions": [
+    "무거운 주제(전쟁)"
+   ]
+  },
+  {
+   "id": "bb657a76-1ce6-407f-840a-9bb7da3ee55c",
+   "appeal": "군인이 되는 길을 배웠지만 다른 분야에서 이름난 졸업생들을 만난다.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.65,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "bc734aec-50e1-4bbb-b1c1-66b03371dd24",
+   "appeal": "한 사람과 한 민족의 정체성을 함께 찾는 여정을 읽는다.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.65,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "bc78cfcb-71b7-484f-9db3-6208c5e237fa",
+   "appeal": "나바호 소년 댄싱 클라우드를 소재로 한 이야기를 읽는다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.55,
+    "adult": 0.8
+   },
+   "cautions": [
+    "시대적 원주민 표상"
+   ]
+  },
+  {
+   "id": "bc8f5564-d48b-4481-a47c-9709a78ba2dc",
+   "appeal": "유명 인물의 생애와 서명을 함께 살펴보는 책을 만난다.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.65,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "bcae00d9-2124-48e8-9f96-ad9c34af3e03",
+   "appeal": "미국 사람들의 생애를 가족이라는 제목 아래 읽는다.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.65,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "bcc40ce2-940f-4a4e-8b2c-06c97b840e86",
+   "appeal": "도서관을 만든 사람 존 코튼 데이나의 생애를 따라간다.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.65,
+    "adult": 0.8
+   },
+   "cautions": []
+  }
+ ]
+}

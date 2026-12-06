@@ -211,7 +211,148 @@ Lit2Go 를 도서 파이프라인에서 완전히 뺀다. 실측(검수 세션, 
 6. **마무리**: lint·typecheck·test · 로컬 main 커밋 · 진행 기록 ⑪ 한 줄.
 7. **최종 보고**(한국어, 짧게): 최종 목표 달성 여부를 항목별로 — 말로 주문 → 목록에서 후보 → 확정분만 받기 → 발행 · 고전 외 확보(소스별 통과 수) · 발행 기준 고전/현대 전후(277권 중 36 → ?) · 이번에 발행한 책·글 제목 목록 · 못 한 것과 이유 · 사람만 할 수 있는 일.
 
+### ⑫ 현대 도서 소스 2차 확장 — 어드민 적용 + 목록 확보 (2026-12-05 20:19 사용자 지시)
+사용자 지시: 「현대 도서 소스 추가 발굴 → 검토해 어드민에 적용하고 소스 get 진행(목록 확보)」. ⑪은 끝났다(발행 293). 이번 범위는 **카탈로그 목록 확보와 관리자 반영까지**다. 본문 받기·적재·발행은 하지 않는다(마지막 후보 제시 실증만).
+
+**사용자 승인(검수 세션 채팅, 2026-12-05 20:19 KST)**: 아래 소스를 카탈로그·관리자에 추가하는 것과 그에 필요한 소스 CHECK 마이그레이션(`library_seed_catalog` · 필요 시 `library_books`/`library_articles` 의 source 허용 목록 확장만)은 승인됐다. 체크포인트 앞뒤로 적용하고 sha 를 기록한다. 그 밖의 구조 변경이 필요하면 하지 말고 제안으로 적는다.
+
+**진행 방식**: 양이 많다. **team agent 를 최대 인원으로** 써서 소스별로 병렬 수확한다(소스 하나에 에이전트 하나, 에이전트마다 임시 폴더 분리). 매력 채우기도 병렬. 되묻지 않는다. 한 소스가 막히면(차단·API 없음·약관상 불가) 사유를 적고 다음 소스로 간다. robots·약관·요청 간격 준수, 인증·차단 우회 금지. 기존 발행본 불변 · push 금지 · 로컬 main 커밋.
+
+**공통 판정 규칙(기존 규칙 그대로)**: 항목별 라이선스를 받아 저장(소스 기본값으로 통과 금지) · CC BY/CC0/PD pass · CC BY-SA 는 `share_alike=true` 조건부 pass · NC/ND reject · 불명 hold · 한국 PD(저자·번역자 사망 ≤1962) · 미국 본국 만료(`origin_expired_us`, `needs_legal_check`) · 미국 보호 중이면 `kr_only` · 영어 원문만(언어 판별) · 작품 아님은 `not_a_work` · 귀속 문구 `attribution_text` 저장 · SE/PG/Faded Page 와 겹치면 기존 대표 규칙(SE 우선) · 그림·사진 등 제3자 자료는 받지 않는 전제(`illustrations_excluded`).
+
+**A. 도서·이야기 소스**
+1. **HathiTrust — 1931–1963 미국 단행본 갱신 누락분**(가장 큼). 권리 코드가 공개(pd/pdus)이고 사유가 저작권 검토(갱신 없음·표시 없음)인 영어 단행본만. 소설·청소년·SF·추리·모험·전기 위주로 인기·소장 수 상위 2,000권 안팎. `basis=origin_expired_us` · `needs_legal_check` · `takedown_on_request`. 저자가 미국인이 아니거나 최초 발행지가 미국이 아니면 제외(hold). **본문 경로를 행마다 기록**: HathiTrust 대량 내려받기는 구글 스캔본 제한이 있으므로 PG·Internet Archive·Faded Page 에 같은 작품의 적법한 본문이 있으면 그 경로를 `body_source` 로, 없으면 `body_source=null`(주문 후보에는 나오되 「본문 경로 없음」 표시). HathiTrust 약관·API 조건을 RUNBOOK 에 요약한다.
+2. **Project Gutenberg Australia + Roy Glashan's Library** — 20세기 전반 추리·SF·모험. 사이트 기준(호주)으로 통과시키지 말고 한국 기준으로 재판정. Faded Page 에서 만든 수집·판정·이름 정규화 재사용. 1,000–1,500권.
+3. **Backrooms 위키(wikidot)** · **Wanderer's Library** — CC BY-SA 3.0. SCP 수집기 재사용, 평점 상위·연령 필터(teen 이상, gore·adult 제외), 글별 저자·URL 귀속, 이미지 제외. 각 300–400편. `content_type=short_story|article`.
+4. **Pepper&Carrot** — CC BY 4.0 웹툰. 에피소드 단위 `content_type=comic` 로 목록만(대사 원문은 공개 저장소에서). 리더에 만화 자리가 없으면 `hold`(사유: 표시 형식 미지원)로 두고 `lcp-sourcing-p3-beyond.md` 에 필요한 화면을 한 줄 적는다.
+5. **Digital Comic Museum** — 1938–1959 미국 만화(갱신 누락). 사이트 판정에 이견 사례가 있으므로 전부 `hold`(사유: 권리 개별 확인 전) + `content_type=comic` 로 상위 300편만 목록에. 우선순위 낮음 — 시간이 모자라면 생략하고 사유 기록.
+6. **Let's Read(Asia Foundation)** · **African Storybook** — 현대 그림책(책별 라이선스, CC BY 만 pass). GDL 과 겹치는 책은 묶는다. 각 500권 안팎. 우선순위 낮음.
+
+**B. 기사·논픽션 소스**(`content_type=article|chapter`, `library_articles` 경로)
+7. **Frontiers for Young Minds** — CC BY, 과학자 집필·청소년 심사. 권장 연령(8–11 / 12–15)을 `age_band` 로. 본문만, 그림 제외. 1,000편.
+8. **Futurity** — CC BY 4.0 대학 연구 뉴스. 최근 3년 인기·주제 다양성 600편.
+9. **SciDev.Net** — CC BY 2.0 과학·개발 뉴스. 500편. 「별도 표시」 글 제외.
+10. **360info** — CC BY 4.0 해설 기사. 400편.
+11. **Open Newswire** — 발견용 목록으로만 쓴다. 영어 · CC BY/BY-SA 인 매체만 골라 매체별로 `source` 를 나눠 넣는다(NC·ND 매체 제외). 300편 상한.
+12. **OECD**(2024-07-01 이후 CC BY 4.0, 그 이전은 hold) · **EFF Deeplinks**(CC BY 4.0) — 청소년이 읽을 만한 짧은 글·요약만 각 200편.
+13. **Pressbooks Directory** — 라이선스 필터(CC BY·CC BY-SA·CC0·PD)로 영어 책을 받아 장 단위. 기존 pressbooks 4행 hold 를 책별 라이선스로 재판정. 교양·글쓰기·역사·심리·과학 입문 위주 책 150권 안팎.
+14. **Zen Habits** — 저자가 2008년 저작권 포기를 선언(비공식 선언). pass + `needs_legal_check` + `basis=author_pd_dedication`. 300편.
+
+**C. 관리자·주문 반영**
+- 소스 CHECK·타입·`genre-map`·`request` 에 새 소스를 연결한다. 주문 말 연결 예: 「백룸」「괴담」→ Backrooms·SCP · 「과학 글」「과학 기사」→ Frontiers for Young Minds·Futurity·OWID · 「연구 뉴스」→ Futurity·SciDev · 「자기계발」「습관」→ Zen Habits · 「1950년대 소설」「20세기 미국 소설」→ HathiTrust·PG 갱신 누락·Faded Page · 「만화」→ comic.
+- `/admin/curation` 카탈로그에 새 소스 필터·`content_type=comic`·`body_source` 유무 표지를 보이고 스모크로 확인한다. 도움말·RUNBOOK·`LIBRARY_PIPELINE.md` 소스 상태표·CHANGELOG 갱신.
+- enrich(인기·매력·대상·난이도) → rights → dedupe → report 를 전 소스에 돌린다. 재실행 변경 0 확인.
+
+**D. 실증(후보 제시까지만, 받기·적재 0)**
+- 「중학생용 과학 글 추천해줘 10개」 · 「고등학생이 좋아할 백룸 이야기 추천해줘 5편」 · 「1950년대 미국 청소년 소설 추천해줘 10권」 — 새 소스가 후보에 나오는지, 경고 표지(`kr_only`·`needs_legal_check`·`share_alike`·본문 경로 없음)가 붙는지 확인.
+
+**E. 마무리**
+- lint·typecheck·test · 로컬 main 커밋 · 진행 기록 ⑫ 한 줄.
+- **최종 보고**(한국어, 짧게): 소스별 표(행 수 · pass/hold/reject · `kr_only` · `share_alike` · `needs_legal_check` · 본문 경로 있음 · 주문 가능) · 카탈로그 통과 기준 고전/현대 전후 · 못 한 소스와 이유 · 사람만 할 수 있는 일.
+
+### ⑫-보강 3차 발굴분 추가 (2026-12-05 20:34 사용자 지시 — ⑫와 같은 범위·같은 규칙·같은 승인)
+⑫를 진행하면서 아래 소스를 **같은 방식으로 함께** 목록에 넣는다(목록 확보·관리자 반영까지, 본문 받기·발행 없음). 소스 CHECK 확장은 ⑫ 승인 범위에 포함된다. team agent 최대 인원으로 병렬. ⑫가 이미 끝났으면 이 항목만 이어서 한다.
+
+15. **ESO**(eso.org/public) · **ESA/Hubble**(esahubble.org) · **ESA/Webb**(esawebb.org) · **ALMA** — 보도자료·공지·「이 주의 사진」 글이 CC BY 4.0(ESO 는 그 외 글 제외, 음악·논문 제외). 천문 기사 합계 800편. 글별 크레딧 문구를 `attribution_text` 로. ESA/Webb 은 글 텍스트 라이선스를 항목에서 확인하고 불명이면 hold.
+16. **Vikidia(영어)** — 8–13세용 백과, CC BY-SA(→ `share_alike`). 조회·분량 상위 600편, `age_band` child/teen.
+17. **Wikijunior(영어 Wikibooks)** — 어린이 논픽션 책, CC BY-SA. 기존 wikibooks 8행과 합쳐 완성도 높은 책만 장 단위.
+18. **English Wikipedia 알찬 글·좋은 글** — CC BY-SA 4.0. Simple English 로 부족한 고등학생용. 주제 고르게(과학·역사·인물·문화·기술) 알찬 글 500편, 도입부+주요 절만 대상으로 표시(`excerpt_scope`).
+19. **Wikivoyage(영어)** — CC BY-SA 여행 글. 도시·국가 안내 상위 200편.
+20. **eLife Digests** · **PLOS 블로그·요약** — 쉬운 말 과학 요약. 글마다 라이선스 표기를 확인해 CC BY 만 pass, 불명 hold. 각 300편.
+21. **The Public Domain Review 에세이** — 글마다 라이선스 표기를 확인(CC BY-SA 표기 글만 `share_alike` pass, 불명·ND hold). 200편 상한.
+22. **Project Gutenberg Canada**(gutenberg.ca) — Faded Page 와 같은 방식(한국 기준 재판정). Faded Page·PG Australia 와 겹치면 묶는다. 500권 상한.
+23. **Wikisource(영어) 미국 갱신 누락 분류**(PD-US-no-renewal) — `origin_expired_us` · `needs_legal_check`. 소설·단편·잡지 수록작 500건 상한. HathiTrust·PG 와 겹치면 묶고 본문 경로(`body_source`)로 쓴다.
+
+**넣지 않는 것(상태표에만 사유 기록)**: CERN 뉴스(이용약관이 열린 라이선스 아님) · The Conversation·Knowable·Sapiens·Mongabay(변경금지) · World History Encyclopedia·CK-12·Khan Academy·MIT OCW(비영리) · Baen 등 무료 공개 소설(재배포 불가) · Internet Archive 펄프 스캔(권리 미판정).
+
+주문 말 연결 추가: 「우주」「천문」→ ESO·ESA/Hubble · 「백과」「쉬운 설명」→ Vikidia·Simple Wikipedia · 「여행」→ Wikivoyage. 최종 보고의 소스별 표에 15–23 을 함께 넣는다.
+
+### ⑫-보강 4차 발굴분 — 현대 「소설·이야기」 쪽 보강 (2026-12-05 20:39 사용자 지시 — ⑫와 같은 범위·규칙·승인)
+2·3차는 기사·논픽션이 많다. 아래는 **현대 픽션·청소년 도서** 쪽이다. ⑫·⑫-보강과 함께 같은 방식으로 목록에 넣는다(목록 확보·관리자 반영까지). team agent 최대 인원 병렬.
+
+24. **Unglue.it** — 라이선스별 목록(`/free/all/by` · `/by-sa` · `/cc0`)에서 영어 책을 받는다. CC BY·CC0 pass, BY-SA 는 `share_alike`, NC·ND 제외. 소설·SF·청소년·교양 우선, 학술서는 뒤로. 800권 상한. 책마다 원 배포처·라이선스 URL 을 저장.
+25. **Free Kids Books**(freekidsbooks.org) — 중학년·청소년(Age 10–13 · 13+) 서가 우선. **책마다 라이선스가 다르다**: CC BY·CC BY-SA·PD 만 통과, CC BY-NC(교과서류 다수)·불명은 reject/hold. StoryWeaver·Book Dash 재수록본은 기존 행과 묶는다. 600권 상한.
+26. **Global Storybooks / Storybooks Canada** — African Storybook 계열 CC BY 수준별 이야기(레벨 1–5). ⑫의 African Storybook 과 묶는다.
+27. **SCP 위키 장편·연작** — 낱편이 아니라 연작(hub·canon·series) 단위로 묶어 `content_type=series` 로 넣는다. 평점 상위 연작 60개(예: Antimemetics Division 연작). 구성 글 목록·읽는 순서·저자 귀속을 저장. 기존 낱편 행과 중복되면 연작에 연결.
+28. **발견용 색인 3종(직접 통과시키지 않는다)** — Free, Libre and Open Works 목록(sanglorian.github.io/flow, 문학 항목) · The Online Books Page(주제·라이선스 주석) · Internet Archive 의 라이선스 표기 텍스트(licenseurl 이 CC BY·BY-SA·CC0·PD 표시인 영어 픽션). 여기서 나온 작품은 **원 배포처의 라이선스 문구를 확인한 것만** 통과, 나머지는 hold(사유: 색인 표기만 있음). 각 300건 상한.
+
+**넣지 않는 것(상태표에 사유)**: Wattpad·Medium·AO3·Royal Road(작가별 라이선스 표기가 있어도 약관상 수집 불가) · Cory Doctorow 등 CC BY-NC(-SA/-ND) 소설 · 무료 공개 상업 소설.
+
+주문 말 연결 추가: 「청소년 소설」「중학생 소설」→ Free Kids Books·Unglue.it·Faded Page · 「연작」「시리즈」→ SCP 연작. 최종 보고 표에 24–28 을 함께 넣고, **도서(책·연작·단편)와 기사를 나눠** 현대 통과 수를 적는다.
+
+### ⑫-보강 5차 발굴분 — 딥서치 (2026-12-05 20:51 사용자 지시 — ⑫와 같은 범위·규칙·승인)
+⑫·보강 3차·4차와 함께 같은 방식으로 **목록 확보·관리자 반영까지**. team agent 최대 인원 병렬. 소스 CHECK 확장은 ⑫ 승인 범위. 「확인 필요」 표시가 붙은 소스는 **수확할 때 사이트의 라이선스 문구를 직접 읽어 근거 URL 을 저장한 뒤에만** 통과시키고, 확인이 안 되면 그 소스 전체를 hold 로 둔다.
+
+**A. 수준별 읽기에 바로 맞는 것(우선)**
+29. **OER Project**(Big History · World History · Climate) — 중·고등학생용 역사·과학 글, 글마다 **여러 Lexile 수준 판**이 있다. 대부분 CC BY 4.0 이지만 일부 글·그림은 CC BY-NC 다 → **글별 라이선스 표기 확인**, CC BY 만 pass. 수준 판을 한 작품의 판본으로 묶고 Lexile 을 `difficulty` 에 저장. 본문만(그림 제외). 600편.
+30. **Skeptical Science** — 기후 오해 반박 글이 기초·중급·고급 3단계. 라이선스 **확인 필요**(사이트 표기 확인 후). 250주제.
+31. **Universe Today** — 우주·천문 기사, 글은 CC BY 4.0(사진 제외). 최근 3년 인기 800편.
+32. **UNESCO Courier** — 계간지, 본문 CC BY-SA 3.0 IGO(→ `share_alike`, 이미지 제외). 2017년 이후 영어판 기사 600편.
+33. **OpenSciEd 중학교 단원의 학생 읽기 자료** — 중학교(6–8학년) 자료만 CC BY 4.0. 고등학교·초등은 CC BY-NC 라 제외. 읽기 자료 200편.
+34. **Raspberry Pi Foundation 학습 프로젝트** — CC BY-SA. Code Club 프로젝트 저장소(CC BY-NC-SA)·잡지·제품 문서(ND/NC)는 제외. 프로젝트 안내글 300편, `content_type=article`(how-to).
+
+**B. 공공·국제기구(출처 표시 조건)**
+35. **대한민국 정책브리핑(korea.kr) 영문·Korea.net·외교부 영문 누리집** — 공공누리 **제1유형** 표시 글만(글마다 유형 표시 확인, 제2–4유형 제외, 텍스트 한정). 한국 관련 영어 읽기 300편. `basis=kogl_type1`.
+36. **영국 정부 Open Government Licence 글**(GOV.UK 블로그·NHS 건강 정보·National Archives 블로그 등) — **확인 필요**(페이지별 OGL 표시, 제3자 자료 제외). 300편.
+37. **World Bank 블로그·Gapminder 자료** — **확인 필요**(CC BY 표기 글만). 각 200편.
+
+**C. 열린 라이선스 개인·매체 글(고등학생 이상)**
+38. **Pluralistic(Cory Doctorow 블로그)** · **Techdirt** · **gwern.net** · **Kottke.org** · **Steve Pavlina** — 모두 **확인 필요**(CC BY·CC0·저작권 포기 선언 표기 확인. 선언형은 `needs_legal_check`). 합계 600편, 청소년 부적합 주제 제외.
+39. **American Yawp**(미국사 교재, CC BY-SA) · **Boundless/Lumen 입문 교재**(CC BY-SA) · **Citizendium**(CC BY-SA) · **CS Unplugged**(CC BY-SA) · **The Carpentries**(CC BY) — **확인 필요**. 장·항목 단위 합계 600건.
+
+**D. 이야기·세계관(청소년 취향)**
+40. **RPC Authority**(SCP 계열 괴담 위키) — **확인 필요**(CC BY-SA 3.0 표기). SCP 수집기 재사용, 300편.
+41. **D&D SRD 5.1/5.2**(CC BY 4.0) · **Ironsworn** 등 CC BY 테이블톱 RPG 규칙서 — 괴물·주문·세계관 설명문. **확인 필요**. `content_type=reference`, 항목 단위 400건. 판타지 주문(「D&D」「몬스터」)에 연결.
+
+**E. 미국 정부 저작물 묶음(전부 hold 유지 — 법률 확인 후 한 번에 열 수 있게 목록만)**
+42. Library of Congress Everyday Mysteries · NASA Space Place · NOAA SciJinks · NPS · USGS · MedlinePlus · 대통령 연설문(연방 공무원 작성분만) — `hold`(사유: 미국 정부물의 한국 내 지위 미확정, ⑧과 같은 취급), `basis=us_gov`. 합계 1,000건.
+
+**넣지 않는 것(상태표에 사유)**: OpenSciEd 고등·초등(NC) · Vula Bula(NC-ND) · Nal'ibali·FunDza(라이선스 불명 — hold 로도 넣지 않음, 사유만) · CommonLit·CK-12·Khan(NC) · Code Club 프로젝트(NC).
+
+주문 말 연결 추가: 「빅히스토리」「세계사」→ OER Project · 「기후」→ Skeptical Science·OWID · 「한국 소개」「한국 문화 영어」→ 정책브리핑·Korea.net · 「코딩」「만들기」→ Raspberry Pi·CS Unplugged. 최종 보고 표에 29–42 를 함께 넣고, 「확인 필요」 소스는 확인 결과(근거 URL·통과/보류)를 한 줄씩 적는다.
+
+### ⑫-보강 6차 발굴분 — 딥서치 2 (2026-12-05 21:01 사용자 지시 — ⑫와 같은 범위·규칙·승인)
+⑫·보강 3–5차와 함께 **목록 확보·관리자 반영까지**. team agent 최대 인원 병렬. 「확인 필요」 소스는 수확할 때 사이트 라이선스 문구를 직접 읽어 근거 URL 을 저장한 뒤에만 통과.
+
+**A. 과학·문화 읽을거리(청소년–성인)**
+43. **Horizon — EU Research & Innovation Magazine** — 기사 전부 CC BY 4.0, 일반 독자 대상 과학 기사. 사진은 제외(캡션별 조건). 2013년 이후 800편.
+44. **Ask A Biologist(ASU)** — CC BY-SA 3.0(→ `share_alike`), 중학생 대상 생물 글. 귀속 문구 「© Arizona Board of Regents / ASU Ask A Biologist」 + 원문 링크 저장. 「PLOSable」(논문을 쉽게 풀어 쓴 글) 포함 500편. 삽화는 작가별 조건이 달라 제외.
+45. **WIPO Magazine** — CC BY(3.0 IGO / 4.0, 호별 표기 확인). 발명·창작·브랜드 이야기 400편. 제3자 이미지 제외.
+46. **Wellcome Collection Stories** — 건강·몸·역사 에세이. 「Creative Commons 로 발행」이나 **글별 라이선스 종류 확인 필요**(CC BY 만 pass, CC BY-NC 는 reject). 성인·고등학생 대상, 민감 주제(성·죽음 등)는 `cautions` 표시. 400편 상한.
+47. **CORDIS Results in Brief · EU Learning Corner** — EU 연구 요약·청소년 학습 자료(CC BY 4.0, **확인 필요**). 각 300건.
+48. **Science in School** — 글별 라이선스(CC BY 만 pass, NC 계열 reject). **확인 필요**. 300편.
+
+**B. 질문·답변형(영어 학습에 직접 맞음)**
+49. **Stack Exchange 공개 덤프** — 게시물별 CC BY-SA(→ `share_alike`, 작성자·원문 링크 귀속 필수). 사이트: English Language Learners · English Language & Usage · Worldbuilding · History · Skeptics · Science Fiction & Fantasy. 점수 상위 질문+채택 답변을 한 쌍으로 `content_type=qa`. 사이트당 500쌍. 덤프 이용 조건·귀속 방식을 RUNBOOK 에 요약. 리더에 문답 자리가 없으면 목록만 넣고 `hold`(표시 형식 미지원).
+
+**C. 성인 학습자용 열린 도서(학술·교양)**
+50. **DOAB / OAPEN** — 열린 도서 색인. 영어 · CC BY(및 CC BY-SA·CC0) 만. 교양으로 읽힐 주제(심리·역사·사회·과학 대중서·언어) 우선 1,500권 상한, 전문 연구서는 뒤로. 출판사별 원 배포 경로를 `body_source` 로.
+51. **UCL Press · SpringerOpen 도서 · Open Book Publishers · Ubiquity Press** — DOAB 에 없는 것 보충. **책별 라이선스 확인**(CC BY 만, NC·ND 제외). 합계 500권.
+52. **Wikiversity(영어)** — CC BY-SA 학습 자료. 완성도 높은 강좌 200건.
+
+**D. 기관 블로그(보조)**
+53. **Creative Commons 블로그 · Wikimedia Diff · Mozilla 블로그** — **확인 필요**(CC BY / BY-SA 표기). 합계 300편.
+
+**넣지 않는 것(상태표에 사유)**: World Economic Forum 기사(NC-ND) · MIT News(NC-ND) · Science Museum Group(NC-SA) · NZ History·Te Ara(NC) · Canadian Space Agency(상업 이용 별도 허락).
+
+주문 말 연결 추가: 「생물」「동물」→ Ask A Biologist · 「발명」「특허 이야기」→ WIPO Magazine · 「영어 표현 질문」「문법 궁금증」→ Stack Exchange(ELL·ELU) · 「교양서」「성인용」→ DOAB·UCL Press. 최종 보고 표에 43–53 을 함께 넣는다.
+
+**수확 순서(사용량 한도 대비)**: 주간 사용량이 80%를 넘었다. 한도에 닿으면 멈추지 말고 **진행 기록에 「어디까지 했는지·남은 소스」를 한 줄로 남긴 뒤** 끝낸다. 우선순위: ① 진행 중인 ⑫ 14종 마무리(enrich·rights·dedupe·report·커밋) → ② 수준별 읽기 소스(29 OER Project · 7 Frontiers for Young Minds · 44 Ask A Biologist · 16 Vikidia) → ③ 도서(1 HathiTrust · 2 PG Australia · 24 Unglue.it · 25 Free Kids Books · 22 PG Canada) → ④ 나머지 기사 소스 → ⑤ 「확인 필요」·hold 묶음.
+
+### ⑬ 수확 계속 — 멈추지 말 것 (2026-12-05 22:09 사용자 지시 「수확해줘」)
+21:25 이후 45분째 수확이 멈춰 있다(카탈로그 16,680행 · 30소스 · 판정 전 0 — 변화 없음). **지금 바로 이어서 수확한다.** 범위·규칙·승인은 ⑫와 같다(목록 확보·관리자 반영까지, 본문 받기·발행 없음, 기존 발행본 불변, push 금지).
+
+1. **⑫ 남은 것**: HathiTrust · OECD · EFF · Zen Habits · Open Newswire 매체. 백그라운드 작업이 죽었으면 다시 띄운다. HathiTrust 가 API·약관으로 막히면 사유를 적고 넘어간다.
+2. **⑫-보강 3차·4차·5차·6차(소스 15–53)를 6차 끝의 「수확 순서」대로** 진행한다: 수준별 읽기(29 OER Project · 44 Ask A Biologist · 16 Vikidia · 43 Horizon · 31 Universe Today) → 도서(24 Unglue.it · 25 Free Kids Books · 22 PG Canada · 23 Wikisource · 27 SCP 연작 · 50 DOAB) → 나머지 기사 → 「확인 필요」·hold 묶음.
+3. **team agent 를 최대 인원으로** 병렬 실행한다(소스 하나에 에이전트 하나, 임시 폴더 분리). 한 묶음이 끝나기를 기다리며 쉬지 말고, 끝나는 대로 다음 소스를 바로 띄운다. 소스가 들어올 때마다 enrich → rights → dedupe 를 돌려 판정 전 행을 남기지 않는다.
+4. 막힌 소스(차단·약관·라이선스 불명)는 붙들지 말고 사유 한 줄 적고 다음으로. 도구 승인 창이 뜨면 그 항목만 「승인 대기」로 적고 나머지를 계속한다.
+5. Futurity 중복 200행 삭제는 사용자 승인 전이다 — 지금처럼 hold 로 두고 건드리지 않는다.
+6. 사용량 한도에 닿으면 진행 기록에 「어디까지 했는지·남은 소스」를 남기고 끝낸다. 그 전에는 중간에 「대기」로 끝내지 않는다.
+7. 묶음마다 로컬 main 커밋 · 진행 기록 한 줄(⑫ 줄도 아직 없다 — 지금까지 한 것부터 적는다). 끝나면 소스별 표로 최종 보고.
+
 ## 진행 기록
+
+- 2026-12-06 ⑫ 인계 범위 처리: HathiTrust 641행(0/424/217, 본국·저자 국적 미확인·본문 경로 없음), 전체 카탈로그 18,321행·권리 10,197/5,514/2,610·미판정 0. 매력 97청크 5,560행 작성→전체 import 8,848행 반영, 정보 부족 등 284행은 chunk-310~314로 재내보내기(미완료). Futurity/PGA/RGL 사이트·표본 근거, Wikidot 자동열람 약관, Open Newswire 발견 색인은 보류. 본문 수집기 없는 소스는 commit 전 거부. 권리·중복·인기·import 재실행 변경 0, 주문 3건 후보만·본문 수집/적재/발행 0, 관리자 스모크 1·관련 테스트 158+배치 회귀 8·범위 타입/lint 통과(전체 웹 타입은 메모리 부족 실패). 발행 도서 293·기사 607 불변, Futurity 중복 200행 삭제 승인 대기 유지. 소스별 수치·차단 사유는 LIBRARY_PIPELINE 상태표.
 
 - 2026-12-04 ① 2단 공정: `catalog.mjs harvest|enrich|rights|dedupe|report` + 카탈로그 질의 `plan`(외부 호출 0 실측). 카탈로그 4,515행(SE 1,560 · GDL 1,313 · LibriVox 1,066 · StoryWeaver 288 · Book Dash 214 · PG 60 · 기타 14). 권리 pass 3,367 · hold 499 · reject 649 · 미판정 0. 매력 98.9% · 인기 36.1%. 작품 묶음 3,929(보유 538행). harvest·enrich(popularity·import)·rights·dedupe 재실행 변경 0. Lit2Go 500·Gutendex 503 은 죽은 소스로 기록.
 - 2026-12-04 ② 권리: 발행본 34권에 `rights_review` 표지(hide_before_public_launch 12 · keep_takedown_on_request 22), 상태·`copyright_safe_in_kr` 불변. 수동 19권 조사(보호 4 · 만료 14 · 미해결 1). 권리 게이트 SQL 은 새 책 전용 초안 문서로만(미적용). 신규 소스 CHECK 마이그레이션 적용(`20261204130000`, 체크포인트 앞뒤). GDL·Book Dash·Bloom ingester. `takedown` 명령·RUNBOOK(실행 안 함).
@@ -230,3 +371,4 @@ Lit2Go 를 도서 파이프라인에서 완전히 뺀다. 실측(검수 세션, 
 - 2026-12-05 ⑩ 실증 ①: Faded Page 본문 ingester 신설(`packages/library-pipeline/src/ingest/faded-page.ts` — 머리 블록·앞붙이·꼬리 제거, 생몰년·번역자 파싱) · process/dev-process 라우트·reprocess-book 에 연결. Animal Farm(201410E7) 적재→분석(10장 · 29,924어 · V7 · B1)→발행, 챕터 단어장 10/10 · visible · `territory=kr_only` · `basis=kr_death_rule` 유지. 발행 278. 주의: FP 전사본 머리말의 「상업적 이용·수정 시 FP 관리자 확인」 요청이 license 문자열에 남아 있음(검수자 확인 대상) · 해외 공개 전 지역 제한 필요. 실증 ①–④ 전부 완료.
 
 - 2026-12-05 ⑪ 완료: 데모·/text 출처 블록 · 언어 교정 27행 · Animal Farm · 주문 4건 전량 발행(도서 15 · 기사 27) · Admin 스모크 통과 · 문서 정리. 발행 도서 277→293.
+- 승인 대기: `library_seed_catalog` futurity 중복 200행 삭제(`DELETE FROM library_seed_catalog WHERE source='futurity' AND source_id LIKE 'http%'` — 첫 적재 실패 때 URL 형식 id 로 들어간 행, 슬러그 행이 대체. 지금은 hold 로 후보 제외).

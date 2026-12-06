@@ -83,6 +83,8 @@ export function classifyLicense(license: string | null): LicenseClass {
     return 'cc_by'
   }
   if (/public domain|^PD\b|^PD-/i.test(s)) return 'pd'
+  // 「out of copyright in countries with life+70…」(Roy Glashan's Library 등) — 사이트 진술. 한국 판정은 저자 사망연도가 한다(⑫)
+  if (/out of copyright/i.test(s)) return 'pd'
   if (isUsGovernmentWork(s)) return 'pd'
   return 'none'
 }
@@ -166,7 +168,10 @@ export function rightsVerdict(input: RightsInput, rights: SourcingRights, now: D
   if (cls === 'pd') {
     // 미국 — 경계 이전 발행이거나 PG 갱신 누락 판정이면 PD
     const last = usLastPdPublicationYear(now)
-    if (input.publishedYear != null && input.publishedYear > last) {
+    if (input.publishedYear == null) {
+      us = 'unknown'
+      reasons.push('미국: 발행연도 미상 — 보호기간 확인 전 미상')
+    } else if (input.publishedYear > last) {
       if (input.usNotRenewed) {
         us = 'free'
         takedown = true

@@ -1,0 +1,602 @@
+{
+ "items": [
+  {
+   "id": "278e9aff-c1fd-4f51-a031-aacc2913d067",
+   "appeal": "형체 없는 고독이라는 존재를 문서의 틈에서 들여다보자.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.65,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "2790a0d0-f986-4b70-bcb4-f9f4da68825c",
+   "not_a_work": true,
+   "why": "코칭 통화 프로그램 홍보"
+  },
+  {
+   "id": "27a228f5-c322-47d9-bd96-c4f3ce4a0449",
+   "appeal": "공동체와 집을 잃고 다시 찾는 과정을 아이의 눈으로 읽는다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.5,
+    "adult": 0.15
+   },
+   "cautions": []
+  },
+  {
+   "id": "27b242cc-f743-4024-9220-62e4e3c234df",
+   "appeal": "빵집 같은 이름의 공간에 어떤 수수께끼가 숨어 있을까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.65,
+    "adult": 0.7
+   },
+   "cautions": [
+    "공포"
+   ]
+  },
+  {
+   "id": "27c4a026-fd81-47bb-af30-f68dd88f9e3a",
+   "appeal": "생활비의 위기를 부의 격차로 다시 보면 어떤 해법이 보일까?",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.65,
+    "adult": 0.85
+   },
+   "cautions": []
+  },
+  {
+   "id": "27d5bf1a-12e7-4fd5-bf8d-43be33fff91c",
+   "appeal": "델리의 공기 오염은 논밭 태우기만으로 설명할 수 있을까?",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.65,
+    "adult": 0.85
+   },
+   "cautions": []
+  },
+  {
+   "id": "27d88e1f-7ecc-4ea4-b8b0-cc19591ab77a",
+   "appeal": "몸을 움직일 때 어린이의 뇌는 어떻게 반응할까?",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.9,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "27e65274-d95e-4e58-9598-0daa8dbb3803",
+   "appeal": "불과 물, 진실과 거짓말의 불편한 우정은 어떻게 흘러갈까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.5,
+    "adult": 0.15
+   },
+   "cautions": []
+  },
+  {
+   "id": "27e998f1-2cfc-4d8c-b024-03a11791cffa",
+   "appeal": "다른 이에게 친 장난이 나에게 돌아오면 어떤 기분일까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.5,
+    "adult": 0.15
+   },
+   "cautions": []
+  },
+  {
+   "id": "27fdb556-0fde-4450-8d79-b0403cc1ab9e",
+   "appeal": "자동 음성 전화로 치료 사이 암 환자의 상태를 살필 수 있을까?",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.65,
+    "adult": 0.85
+   },
+   "cautions": []
+  },
+  {
+   "id": "280da6f0-62b9-41ea-87cf-25c9fc494b77",
+   "appeal": "강을 좋아하는 말렘바가 달라진 물의 모습을 알아챈다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.5,
+    "adult": 0.15
+   },
+   "cautions": []
+  },
+  {
+   "id": "2817dca2-c3fc-4199-82f3-3595983d713d",
+   "appeal": "계획이 틀어져도 덜 흔들리는 마음을 연습해 보자.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.65,
+    "adult": 0.85
+   },
+   "cautions": []
+  },
+  {
+   "id": "28209353-62a6-4d31-8637-65efec4f3ff5",
+   "appeal": "비타민 연구가 당뇨병 예방에 어떤 새 질문을 던질까?",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.65,
+    "adult": 0.85
+   },
+   "cautions": []
+  },
+  {
+   "id": "28222409-513f-4eb6-b306-811cfbaea448",
+   "appeal": "지원이 줄어드는 아프리카에서 스스로 약을 개발할 수 있을까?",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.65,
+    "adult": 0.85
+   },
+   "cautions": []
+  },
+  {
+   "id": "28240add-eb91-47c9-8fc0-84141f50f59f",
+   "appeal": "캄보디아의 여러 주를 여행하면 무엇을 보고 할 수 있을까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.5,
+    "adult": 0.15
+   },
+   "cautions": []
+  },
+  {
+   "id": "282d62fa-b626-4024-b2fc-eccfa6744d0b",
+   "appeal": "가뭄 속 먹거리를 찾아간 가족이 만난 농장 주인은 누구일까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.5,
+    "adult": 0.15
+   },
+   "cautions": []
+  },
+  {
+   "id": "28423c68-a5f1-4a3f-91f7-9f6080f0dbd1",
+   "appeal": "빠른 추적과 대응이 르완다의 감염병 확산을 어떻게 막았을까?",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.65,
+    "adult": 0.85
+   },
+   "cautions": []
+  },
+  {
+   "id": "28443481-baf2-4475-8fd4-03ddb1d4cf14",
+   "appeal": "새로운 아담이라는 이름이 인간의 미래를 궁금하게 한다.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.7,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "28516cee-145c-4052-918f-47b600a46629",
+   "appeal": "수출입의 차이와 돈의 흐름은 경제에서 어떻게 연결될까?",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.45,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "28659838-5c2a-4e49-8362-b19e1f0464ff",
+   "appeal": "서쪽 병동 창가에서 보내는 흐릿한 애가를 들어보자.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.65,
+    "adult": 0.7
+   },
+   "cautions": [
+    "군사적 주제"
+   ]
+  },
+  {
+   "id": "287105d9-d726-43a6-b922-e71b26f542ec",
+   "appeal": "잎을 보고 놀며 서로 다른 잎의 모습을 배워보자.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.5,
+    "adult": 0.15
+   },
+   "cautions": []
+  },
+  {
+   "id": "28710c1a-df19-4263-900d-6e772b1efcc1",
+   "appeal": "직접 보지 않고도 움직임 센서로 숲속 소를 관찰할 수 있다.",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.9,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "287215a4-712d-449d-b794-8e7f33c28202",
+   "appeal": "부엌 재료로 달걀에 자연스러운 색을 입혀볼 수 있을까?",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.65,
+    "adult": 0.85
+   },
+   "cautions": []
+  },
+  {
+   "id": "287745ac-bc87-4af9-adce-381ec510eb1d",
+   "appeal": "한여름 전야에는 꿈꾸지 말라는 제목이 궁금증을 남긴다.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.7,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "28847f19-acea-4afd-99fa-d523e41d7995",
+   "appeal": "경찰위원회 인선을 둘러싼 시의회의 결정을 살펴보자.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.65,
+    "adult": 0.85
+   },
+   "cautions": []
+  },
+  {
+   "id": "28856cfd-b9cc-4bbf-bead-b81ef746cd26",
+   "appeal": "생일이 너무 늦게 오는 것 같은 니마는 어떤 생각을 할까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.5,
+    "adult": 0.15
+   },
+   "cautions": []
+  },
+  {
+   "id": "288a5d33-0bec-4e9a-a8e1-c30d36a64e3a",
+   "appeal": "박테리오파지의 유전자를 만드는 새 방법이 치료를 도울까?",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.9,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "28930c6c-0700-4bf1-b710-d5d86efc2a3a",
+   "appeal": "붉은 나무껍질의 기록 속에 다른 지구의 종말이 비친다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.65,
+    "adult": 0.7
+   },
+   "cautions": [
+    "종말"
+   ]
+  },
+  {
+   "id": "289777b8-0c2f-4423-8701-1d5280fee583",
+   "appeal": "마을 아이들이 다른 생명과 가까이 살며 배우는 하루를 만난다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.5,
+    "adult": 0.15
+   },
+   "cautions": []
+  },
+  {
+   "id": "28a2acef-14c7-49bd-b37b-3488b6762fd2",
+   "appeal": "도시 텃밭의 먹거리는 왜 탄소 발자국이 더 클 수도 있을까?",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.9,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "28aaa232-d484-47cb-a677-d486d4d872b2",
+   "appeal": "호랑이 눈 이야기의 길들임이라는 제목을 따라 읽어 보자.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.7,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "28c19f6e-59e1-43cf-ac42-bc88693d1135",
+   "appeal": "춤추기를 좋아하는 아이의 재능을 엄마는 응원한다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.5,
+    "adult": 0.15
+   },
+   "cautions": []
+  },
+  {
+   "id": "28c1b702-e5d2-4497-a953-0867471822a2",
+   "appeal": "약에 버티는 세균의 피해를 줄이려면 나라들은 무엇을 약속할까?",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.65,
+    "adult": 0.85
+   },
+   "cautions": []
+  },
+  {
+   "id": "28c1db91-9eda-49b2-82e2-677b7bc9ebe3",
+   "appeal": "수업 시간에 가져갈 가면으로 수티는 무엇을 보여줄까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.5,
+    "adult": 0.15
+   },
+   "cautions": []
+  },
+  {
+   "id": "28c9198d-5fb4-4c5d-aeca-354853d35c42",
+   "appeal": "가나 불사 사람들의 페옥 축제 속으로 들어가 보자.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.5,
+    "adult": 0.15
+   },
+   "cautions": []
+  },
+  {
+   "id": "28ce5cf9-8969-48c9-806c-f594b7995969",
+   "appeal": "꿀 같은 이름이라는 낯선 표현이 어떤 이야기를 담을까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.65,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "28d305af-2f44-4bda-87ed-6f8a67d99f71",
+   "appeal": "피가 얼마나 걸쭉한지도 건강의 신호로 읽을 수 있을까?",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.9,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "28d5e06f-9992-47d0-b06c-9eed0d164217",
+   "appeal": "호기심 많은 앨리스와 함께 이상한 나라의 규칙을 만나보자.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.5,
+    "adult": 0.15
+   },
+   "cautions": []
+  },
+  {
+   "id": "28db6e92-9293-46a7-a593-c9bb74b4557d",
+   "appeal": "혜성과 소행성은 어디에서 와서 어디로 갈까?",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.9,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "28e63cea-1a2d-44e0-9251-58f05a5a3daa",
+   "appeal": "호킹턴의 커다란 발견이라는 제목이 뜻밖의 일을 예고한다.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.7,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "28e861fe-4818-49f7-ad0d-db55a5c0dd91",
+   "appeal": "그리스의 지역 기후 적응법은 다른 곳에도 실마리가 될까?",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.65,
+    "adult": 0.85
+   },
+   "cautions": []
+  },
+  {
+   "id": "29013d25-2589-4919-9fd2-9be97cf0fc83",
+   "appeal": "서로 닮지 않아도 데비와 본다는 가장 친한 친구다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.5,
+    "adult": 0.15
+   },
+   "cautions": []
+  },
+  {
+   "id": "2918beeb-3e88-49cd-aeaa-871a30eceee5",
+   "appeal": "케냐 산기슭의 작은 소녀가 변해 가는 자연을 걱정한다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.5,
+    "adult": 0.15
+   },
+   "cautions": []
+  },
+  {
+   "id": "2927baaf-2441-4027-8937-6caffbc81225",
+   "appeal": "여우의 장난에 지친 노부부가 이번에는 꾀를 내기 시작한다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.5,
+    "adult": 0.15
+   },
+   "cautions": []
+  },
+  {
+   "id": "292bab0d-2e62-4bca-9e42-15201a6405e3",
+   "appeal": "사탄의 하녀라는 이름에서 어두운 상상의 문을 열어보자.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.7,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "293ad38d-d019-419e-9304-007b1218cd99",
+   "appeal": "나무가 된다는 표현을 따라 식물과 자연을 새롭게 바라보자.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.65,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "29406114-2601-4206-9a05-eb63952dca16",
+   "appeal": "정신증의 위험과 보호 요인을 뇌와 마음의 관점에서 살펴보자.",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.9,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "29434063-a235-40f8-a693-6adcdf92bc51",
+   "appeal": "박빙 선거 때 소셜미디어의 게시물 관리는 왜 더 어려울까?",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.65,
+    "adult": 0.85
+   },
+   "cautions": []
+  },
+  {
+   "id": "2948512a-17b4-4f6a-9db8-7cf545fe8fb4",
+   "appeal": "양 네 마리와 여우의 이야기로 비밀을 나눌 때를 생각해 보자.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.5,
+    "adult": 0.15
+   },
+   "cautions": []
+  },
+  {
+   "id": "294925c5-927e-499d-a1e4-a447111c9251",
+   "appeal": "물고기가 죽어가는 바다를 보며 미겔은 어떤 계획을 세울까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.5,
+    "adult": 0.15
+   },
+   "cautions": []
+  },
+  {
+   "id": "294d64ad-9b60-4732-8cd6-91c6a5b962a2",
+   "appeal": "통증이 작동하는 원리를 알면 더 나은 치료를 찾을 수 있을까?",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.9,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "2956e721-9435-46f4-92a5-f78c0e69470e",
+   "appeal": "해적 애덤 펜페더의 초기 모험을 따라 읽어 보자.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.7,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "295c4188-43fc-4174-8a1e-d7462a0f8244",
+   "appeal": "반쪽 소년 님과 요정, 불 뿜는 용의 이야기를 만나보자.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.5,
+    "adult": 0.15
+   },
+   "cautions": []
+  },
+  {
+   "id": "2969680e-faf9-4e85-a13c-d65db51272af",
+   "appeal": "신화와 동물의 이야기가 재주꾼 잭이라는 제목 아래 만난다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.65,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "296c016b-5096-4d79-a7c9-25bd86763b25",
+   "appeal": "불의 호수와 고원이라는 무대가 비극의 긴장을 부른다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.65,
+    "adult": 0.7
+   },
+   "cautions": [
+    "비극적 주제"
+   ]
+  },
+  {
+   "id": "296ec189-63db-43a9-9441-af248279f872",
+   "appeal": "알래스카의 사냥 이야기에서 고양이와 쥐의 관계를 떠올려보자.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.7,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "2993b6ed-1598-4753-b483-7b5ff93016d8",
+   "appeal": "생일날 우주 산책을 떠나는 굴과 함께 상상 여행을 해보자.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.5,
+    "adult": 0.15
+   },
+   "cautions": []
+  },
+  {
+   "id": "29ab3ca1-5f03-4335-aee9-f938fb92d993",
+   "appeal": "배고픈 친구에게 특별한 먹을 곳을 권하는 말, 믿어도 될까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.5,
+    "adult": 0.15
+   },
+   "cautions": []
+  },
+  {
+   "id": "29c03396-503b-4440-9766-d1586d307c2a",
+   "not_a_work": true,
+   "why": "제목 자리표시자만 있는 불완전 서지"
+  },
+  {
+   "id": "29d65349-fd05-4dbb-951b-f81b931b588e",
+   "appeal": "코에 넣는 독감 백신은 다양한 바이러스를 막을 수 있을까?",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.9,
+    "adult": 0.65
+   },
+   "cautions": []
+  }
+ ]
+}

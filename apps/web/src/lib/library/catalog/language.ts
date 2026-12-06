@@ -36,6 +36,13 @@ export function guessLanguage(input: { title?: string | null; description?: stri
   }
   const title = input.title ?? ''
   const desc = input.description ?? ''
+  // 발견용 영어 피드에도 Telugu 항목이 섞여 있었다. 영어 제목의 인용 단어 하나는 잡지 않는다.
+  const teTitle = title.match(/[\u0C00-\u0C7F]/g)?.length ?? 0
+  const teDesc = desc.match(/[\u0C00-\u0C7F]/g)?.length ?? 0
+  const letters = `${title} ${desc}`.match(/\p{L}/gu)?.length ?? 0
+  if (teTitle >= 8 && teDesc >= 8 && teTitle + teDesc > letters * 0.6) {
+    return { language: 'te', confidence: 'high', evidence: '제목·소개가 Telugu 문자 우세(각 8자 이상·전체 60% 초과)' }
+  }
   const t = count(title)
   const d = count(desc)
   const total: Record<string, number> = {}

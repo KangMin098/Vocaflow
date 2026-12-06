@@ -1,0 +1,634 @@
+{
+ "items": [
+  {
+   "id": "dd7d7b44-2a6c-4b2e-828f-47a44874a81b",
+   "appeal": "함께 자란 두 친구, 한 명은 학교를 그만두고 길이 갈린다. 그리운 친구를 떠올리는 마음을 그린 그림책.",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.4,
+    "adult": 0.2
+   },
+   "cautions": []
+  },
+  {
+   "id": "dd8e4dd4-6082-47dc-8d5d-c94ebd69c0a9",
+   "appeal": "흙 속에서 미세플라스틱과 미생물이 보이지 않는 싸움을 벌인다. 누가 이기느냐에 땅의 건강이 달렸다.",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.7,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "dd97e385-4ede-4b11-8cd2-c87e8ecbcae9",
+   "appeal": "키가 너무 큰 남자에게는 모든 게 너무 작다. 웃음 나는 상황을 색칠하며 읽는 그림책.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0
+   },
+   "cautions": []
+  },
+  {
+   "id": "dd9999b9-974b-481a-b793-0d01fa94f16c",
+   "appeal": "뿌리를 갉아먹는 벌레에 맞서 식물은 어떻게 자신을 지킬까? 땅속 화학전의 세계.",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.7,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "dd9fe916-1bee-4ca3-b642-357d5062cce5",
+   "appeal": "EU의 아동 인터넷 규제법은 정말 아이들을 지킬까? 디지털 권리 단체의 비판.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "dda2f934-fa8a-4250-b616-7114a6059610",
+   "appeal": "호기심이 고양이를 죽인다 — 백룸 세계관을 그린 액션 만화.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.7,
+    "adult": 0.4
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "dda43d47-b3a7-4f38-86f8-ebb9876446a7",
+   "appeal": "경제학 교과서 거시경제 관점 단원. 경기와 물가를 총수요·총공급으로 읽는 법.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "ddb485b3-ee9f-4506-a8bb-0c6a6a418d16",
+   "appeal": "DNA 안에서 이리저리 '점프'하는 조각이 있다. 유전자를 바꾸는 트랜스포존의 비밀.",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.7,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "ddb7e826-eb60-464e-a9b4-c34244bdbd54",
+   "appeal": "채소는 왜 우리 몸에 좋을까? 건강한 식탁을 위한 그림책.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0,
+    "adult": 0
+   },
+   "cautions": []
+  },
+  {
+   "id": "ddbc7207-d402-42be-a8b9-d2f61803a6ba",
+   "appeal": "우리 집에 있는 가구들의 이름을 하나씩 배워 보는 그림책.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0,
+    "adult": 0
+   },
+   "cautions": []
+  },
+  {
+   "id": "ddc6a02c-ad79-4692-a78b-b4e9fb934971",
+   "appeal": "삶의 끝을 편안하게 — 완화의료는 무엇을 돕고 왜 필요한가.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "ddd2187b-560e-4c34-ac06-44135d8f2ac9",
+   "appeal": "사자를 사랑한 남자, 그리고 거기 없었던 남자. 에델 리나 화이트의 서스펜스 단편.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "dde57f04-6a52-4076-9fa0-ca8c435b1d66",
+   "appeal": "작은 곰벌레 미니 넘은 하마처럼 크고 강해지고 싶다. 작아도 강한 존재의 이야기.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "dde7aad4-66fd-4936-8047-5fb992332022",
+   "appeal": "우리은하는 어떤 모양이고 중심엔 무엇이 있을까? 천문학 교과서의 은하수 단원.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "dde7f923-ed66-4159-b6ec-57aa0e6d6ccb",
+   "appeal": "SNS를 자주 쓰는 십대의 뇌와 발달은 어떻게 달라질까? 새 연구 결과.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.7,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "ddf41995-61ed-4cc2-9614-8375a079f00b",
+   "appeal": "먼 미래의 고고학자가 뉴욕을 발굴한다면 무엇을 오해할까? 학술 보고서 형식의 기묘한 이야기.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.7,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "ddfaa791-5a38-435d-a657-21e65bc122ce",
+   "appeal": "캐서린 그녀 자신 — 제임스 힐튼의 초기 장편. 자기 길을 찾는 젊은 여성의 이야기.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "de01b146-0053-464f-be08-bbea92cacc66",
+   "appeal": "노예선과 전차 경주로 내몰린 유대 귀족 벤허의 복수와 구원. 로마 시대를 무대로 한 대서사.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": [
+    "폭력",
+    "매우 긴 분량",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "de053faa-35d6-4d85-8c37-2086aa8c77cd",
+   "appeal": "기후가 바뀌면 물고기도 이동한다. 지속 가능한 어업 관리 정책 브리프.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "de07fb79-6aca-4d32-8ef3-62268183f381",
+   "appeal": "수술실에 로봇과 AI가 들어왔다. 의사와 기계는 어떻게 협업할까?",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.7,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "de085082-204b-4e14-ad88-5975fcb6bab5",
+   "appeal": "주사 대신 알약으로 먹을 수 있다면? 먹는 약 개발이 어려운 이유와 해법.",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.7,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "de0cc427-34ff-4cd1-96d2-be0917a2831f",
+   "appeal": "해밀턴 재개발 사업이 시의 지연 끝에 토지 재판소로 갔다. 지역 개발 분쟁 보도.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "de20a97c-b87e-4613-9e33-640c0b814ae4",
+   "appeal": "피 검사 하나로 뇌암 치료가 듣는지 알 수 있게 됐다. 교모세포종 치료의 새 길.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "de24f613-05c6-4160-8c23-12881011dbae",
+   "appeal": "먹이를 찾아 처음 나선 무투, 커다란 땅콩을 집에 가져갈 수 있을까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0
+   },
+   "cautions": []
+  },
+  {
+   "id": "de338c5e-252f-44f9-a5e9-4248d545332a",
+   "appeal": "1930년대 영국 북부 탄광 노동자의 삶을 고발한 오웰의 르포. 가난은 어떻게 만들어지는가.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "de583d96-8fe9-425b-9174-c8667cd70428",
+   "appeal": "코로나 진단키트가 산더미 같은 쓰레기를 남긴다. 친환경 진단 검사가 왜 필요한가.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "de5cedb6-ff25-49ab-b0bd-4d4656b7f694",
+   "appeal": "운명의 손가락 — 『불독 드러먼드』의 작가 사퍼의 단편 모음.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": [
+    "낡은 표현",
+    "폭력"
+   ]
+  },
+  {
+   "id": "de843639-0809-4ee0-b102-c09d3454e411",
+   "appeal": "WHO 수석 과학자가 말하는 데이터 권력의 이동. 보건 연구의 무게중심이 어디로 옮겨 가는가.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "de88be1e-1d1a-4797-9efa-a4ecc8b330a8",
+   "appeal": "인도의 태양광 전략, 태양열을 다시 봐야 하는 이유. 에너지 정책 칼럼.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "de95d1bb-3b33-42a5-8d22-b6122866daf4",
+   "appeal": "AI가 모든 걸 하는 시대에도 여전히 중요한 인간의 습관은 무엇일까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "de95f052-8d4a-4404-8e05-938523d1d1ce",
+   "appeal": "호랑이가 숲을 지나가면 동물들이 신호를 보낸다. 숲의 경보 소리를 듣는 그림책.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0
+   },
+   "cautions": []
+  },
+  {
+   "id": "de994d51-9d4b-40c8-87d0-a2ca9ccebcfd",
+   "appeal": "어떤 방법으로도 나를 죽일 수는 없다 — 의미 있는 방식으로는. 짧고 강렬한 대회 입상작.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "de9cdf36-0b5a-42c0-847a-9e42eaf918a0",
+   "appeal": "조류독감이 검은대머리수리 수만 마리를 덮쳤다. 야생 조류 집단 폐사의 현장.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "de9fa39c-7aef-41b9-be9e-10e37effed3e",
+   "appeal": "고고의 우리가 텅 비었다! 토토와 함께 사라진 친구를 찾아 나서는 그림책.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0
+   },
+   "cautions": []
+  },
+  {
+   "id": "deb5dadf-dc5a-41cb-9875-40ae5ddc8a8c",
+   "appeal": "닭을 주겠다며 어린 여우를 속인 남자. 하지만 여우가 한 수 위였다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.2
+   },
+   "cautions": []
+  },
+  {
+   "id": "dec0d5ca-30f3-4565-b41a-be91514fc9f3",
+   "appeal": "교수형 매듭 — 탐정 길버트 래리가 쫓는 살인 사건.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": [
+    "폭력",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "dec40a0f-d6a3-40e4-b48f-31ac4d897a1d",
+   "appeal": "키발레 숲에서 만나는 새·동물·식물. 숲을 사랑하게 되는 그림책.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0,
+    "adult": 0
+   },
+   "cautions": []
+  },
+  {
+   "id": "dec51f83-29fb-4b4c-8a2c-a0433e00368c",
+   "appeal": "이건 누구 다리일까? 동물 다리를 세어 보는 숫자 그림책.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0,
+    "adult": 0
+   },
+   "cautions": []
+  },
+  {
+   "id": "ded6458c-67fa-43cf-aa0c-8c23377cc230",
+   "appeal": "고양이와 개가 코끼리에게 차를 권하는데 거절한다. 코끼리가 원하는 건 무엇일까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0,
+    "adult": 0
+   },
+   "cautions": []
+  },
+  {
+   "id": "dedacf0a-fec4-44da-8e88-65e286e53ff1",
+   "appeal": "칼라바르에서 보낸 12월 방학. 한 아이가 직접 들려주는 휴가 이야기.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0
+   },
+   "cautions": []
+  },
+  {
+   "id": "dee0fe5b-2dba-4c7f-a5dc-8cfce6b7b4cd",
+   "appeal": "툴라 마을의 북은 마을의 심장이다. 마지막 북을 지키려는 아이들의 모험.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.3,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "dee68515-3aad-4904-93d6-223a30ccee66",
+   "appeal": "탐정 마담 스토리가 납치당했다! 1930년대 미국 추리 시리즈의 긴박한 사건.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "deeeaabd-8dc5-4013-9b75-63452f6f5743",
+   "appeal": "해수면이 올라도 산호섬은 스스로 지킬 힘이 있다? 환초 섬의 숨은 능력.",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.7,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "def236a4-c47a-4d4d-bc6b-9cfcdaed2d25",
+   "appeal": "트럼프의 관세 전쟁, 결국 미국이 더 크게 다칠까? 중국이 보내는 신호를 읽는다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "def9b7a6-8b47-4653-bcce-1106bc79821a",
+   "appeal": "어느 남자의 눈이었나 — 목격자 증언이 엇갈리는 1930년대 추리 소설.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "defb37cc-7a1a-4eab-8264-dc5468aa144d",
+   "appeal": "메타 합의안이 오히려 청소년 활동가의 목소리를 막는다? 온라인 안전과 표현의 자유 사이.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "defc5b16-0861-4878-9bbc-dbcea5bc01b9",
+   "appeal": "남미의 가상 국가에서 벌어지는 혁명과 음모. 존 버컨의 정치 모험 소설.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "df0e666e-d7e1-4139-998c-91b0745dbf45",
+   "appeal": "단백질 하나를 겨냥해 신장병을 막을 수 있다? 새로운 치료 표적의 발견.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "df112388-3131-48b4-813f-a910a26ba807",
+   "appeal": "레벨 19, 끝없는 다락방 마루. 백룸 세계관의 기묘한 공간 기록.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.7,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "df4bd279-6a6b-47c1-9597-1a1e30f52bf3",
+   "appeal": "곤충 애벌레도 마음을 바꿀 수 있을까? 작은 생물의 선택과 학습.",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.7,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "df594a44-1e67-40de-871a-61b9006ee8a1",
+   "appeal": "아프리카가 G20 의장을 맡은 지금, 모두를 위한 디지털 성장을 이끌어야 한다는 주장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "df5a43a3-6f11-4819-b41e-220a82e709a6",
+   "appeal": "거대한 남극 바다를 움직이는 건 아주 작은 생물들이다. 플랑크톤의 숨은 역할.",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.7,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "df604cda-c5c4-4421-ae4b-b895fd9336e2",
+   "appeal": "대재앙 '시어링'의 메아리 속 살아남은 자들의 모험. 묵시록 액션.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.7,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "df622ccc-d7db-45b4-8e95-2ad3ceec77dc",
+   "appeal": "우주를 떠도는 난파선을 건지러 간 고물상이 맞닥뜨린 위험. 잭 윌리엄슨의 고전 SF.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "df63c396-79d2-46bf-add6-fc7914781aa0",
+   "appeal": "가뭄으로 굶주린 동물 왕국, 욕심 많은 거북이가 마법 빗자루를 손에 넣는다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "df687331-841b-4bb0-a38f-a97c0a6e1968",
+   "appeal": "바다가 산성화되면 조개와 산호는 어떻게 될까? 조용히 다가오는 위협.",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.7,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "df6d0f59-28f8-4536-a5b2-fc2d83527b42",
+   "appeal": "원숭이가 나무의 자전거를 타고 달아났다! 짧고 유쾌한 그림책.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0,
+    "adult": 0
+   },
+   "cautions": []
+  },
+  {
+   "id": "df6d1e8d-b8b2-406f-b574-d4b4b7678531",
+   "appeal": "완벽한 가족 그림을 그리려는데 소중한 누군가가 빠졌다. 팔로는 어디 있을까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0
+   },
+   "cautions": []
+  },
+  {
+   "id": "df716295-d185-4843-9c84-e883666b9230",
+   "appeal": "살아 있는 생물처럼 사람을 노리는 행성. 머레이 렌스터의 긴장감 넘치는 SF.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.7,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "df7a34fe-066a-4cd9-8e8f-fa6b0657342d",
+   "appeal": "남아공의 에너지 전환을 이끄는 여성들. 석탄에서 재생에너지로의 변화를 사람 중심으로 본다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": []
+  }
+ ]
+}

@@ -1,0 +1,636 @@
+{
+ "items": [
+  {
+   "id": "43baa7aa-3392-45aa-962d-c881b9ccba6c",
+   "appeal": "원자를 블록처럼 갈아 끼워 새 성질을 만든다 — 페로브스카이트라는 소재 조립 세트.",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.7,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "43c388da-1b88-464b-8def-5d5daf5f765a",
+   "appeal": "학교에 가고 싶은 애너벨, 하지만 마을의 아무도 학교에 가지 않는다. 소원 언덕에 앉은 날 무슨 일이?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "43c783ef-c0fa-43fe-ae65-ead63040fdc2",
+   "appeal": "세상에서 가장 치명적인 동물은 상어도 뱀도 아닌 모기다 — 모기와 질병의 세계.",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.7,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "43ca8f84-f51f-4932-9f57-ac06816242a8",
+   "appeal": "죽음을 부르는 나방 떼를 만나면 어떻게 살아남을까? 백룸 존재 기록 문서.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.6,
+    "adult": 0.4
+   },
+   "cautions": [
+    "공포"
+   ]
+  },
+  {
+   "id": "43cbdc67-c77e-405b-af8c-2d0b96488947",
+   "appeal": "매일 6월 15일이 반복되는 마을, 남자는 깨어날 때마다 이상하게 똑같은 하루와 광고 공세를 겪는다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.7,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "43cf83e7-8a3f-4aba-8c82-19f4998c8d54",
+   "appeal": "음악과 미술을 배우면 뇌의 구조가 실제로 바뀔까?",
+   "audience_fit": {
+    "child": 0.7,
+    "teen": 0.7,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "43cfe7a5-0128-4604-bc48-821cfa54c31c",
+   "appeal": "칼턴 호텔의 남자를 둘러싼 살인 사건 — 에드거 월리스의 추리극.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": [
+    "낡은 표현",
+    "폭력",
+    "인종·민족 고정관념"
+   ]
+  },
+  {
+   "id": "43d46026-9778-47f6-aa78-d1e169533987",
+   "appeal": "하루 60번 휴대폰을 집어 드는 습관, 어떻게 끊을 수 있을까?",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.6,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "43d7ffff-e67b-486d-8bad-b995be607324",
+   "appeal": "오늘 온실가스 배출을 줄이면 그 효과는 언제부터 보일까?",
+   "audience_fit": {
+    "child": 0.6,
+    "teen": 0.7,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "43eb28d9-ec69-4c25-beab-176f32e26eab",
+   "appeal": "1초에 수조 개씩 우리 몸을 통과하는데 아무도 느끼지 못한다 — 유령 입자 중성미자 이야기.",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.7,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "43eef587-03a6-4040-a117-746e09d8eab6",
+   "appeal": "검색창에 '과학자'를 치면 왜 비슷한 얼굴만 나올까? 여학생과 소수자의 STEM 참여를 늘리는 방법.",
+   "audience_fit": {
+    "child": 0.6,
+    "teen": 0.7,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "43f7e9d2-887b-45e4-865d-1572fad63994",
+   "appeal": "남아프리카의 이름난 화가 음마크가보 헬렌 세비디의 삶과 예술.",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.4,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "4403b986-ae0e-4c03-8aa7-09f216e2d9df",
+   "appeal": "인도의 AI 몬순 예측이 성공하자, 아프리카 일기예보에도 투자가 몰리기 시작했다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "440605eb-9074-42d3-b784-63b37f6cbc84",
+   "appeal": "은퇴했다던 리더 씨가 돌아왔다 — 소심해 보이는 탐정이 런던 범죄자들을 제압하는 단편집.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": [
+    "낡은 표현",
+    "폭력"
+   ]
+  },
+  {
+   "id": "44090d00-d079-45cf-8449-5cf35a175bb8",
+   "appeal": "잠을 잃어 가는 희귀병, 치명적 가족성 불면증의 수수께끼.",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "440a18e4-fa8a-4bbe-b0e6-1a37538a2537",
+   "appeal": "마우스, 화면, 키보드 — 컴퓨터의 기본 낱말을 처음 배우는 그림책.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0,
+    "adult": 0
+   },
+   "cautions": []
+  },
+  {
+   "id": "4413e3ed-c8eb-4da2-9791-95b95e834372",
+   "appeal": "1715년 프레스턴 전투, 스코틀랜드 재커바이트 반란의 한복판으로 들어가는 역사 소설.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": [
+    "방언·고어 문체",
+    "폭력",
+    "매우 긴 분량"
+   ]
+  },
+  {
+   "id": "4429348a-b53d-4ba5-8f1a-ec2216424ff5",
+   "appeal": "꿈과 현실 사이에서 사랑과 상실을 겪는 남자 — 손 스미스의 초기 장편.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": [
+    "낡은 표현",
+    "성적 내용"
+   ]
+  },
+  {
+   "id": "442c0878-a565-4735-879d-ee11981ddb8c",
+   "appeal": "HIV 진단 25년, 이제는 새 예방 주사를 원하는 모든 사람에게 닿게 하려는 활동가의 이야기.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "44347824-1424-48e5-ad80-114e57259c8a",
+   "appeal": "자기와 다른 누구도 받아들이지 않는 아기 토끼, 그런데 그녀에게 도움이 필요해진다면?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0
+   },
+   "cautions": []
+  },
+  {
+   "id": "444a8f7f-39bb-426a-93cd-74d13949a49c",
+   "appeal": "특허 출원은 늘었는데 등록은 적다 — 인도 연구 생태계의 팽창과 신뢰 문제.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "444c2502-9071-4898-a952-c3c41ded7ee1",
+   "appeal": "누군가 심장이 멈췄을 때 내가 생명을 구할 수 있을까? 심폐소생술을 배우는 그림책.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.4,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "444c77d8-a33f-4abe-a712-92b6afba781f",
+   "appeal": "플랫폼은 사용자 게시물에 어디까지 책임져야 할까? 브라질의 새 인터넷 책임 제도.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "4450e20b-9f95-4550-b86b-14e1a26d0d9f",
+   "appeal": "기차역에서 사라진 여자, 그녀는 정말 공기 속으로 증발한 걸까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.7
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "44589f9a-6312-4189-907a-18eb745c28fb",
+   "appeal": "파사하 강을 쓰려면 여우를 찬양해야 한다 — 어린 송아지는 굴복할까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.3,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "446a6f71-885b-4b23-ab46-bf0d58672d6c",
+   "appeal": "빈민가를 가구 유형별로 나누면 가난 대책이 더 정확해질 수 있을까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "446f981c-1b5a-43b7-96ea-dded5858f2a6",
+   "appeal": "당나귀 아이는 자기 자리를 어디서 찾게 될까? 생각할 거리를 던지는 짧은 이야기.",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.4,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "447302b7-9cb8-470b-92f2-243877286c98",
+   "appeal": "매일 밤 꾸는 꿈속 세계가 더 진짜처럼 느껴지는 남자 — 래퍼티의 기묘한 단편.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "4473f732-d86c-4337-82d6-6fdbe1545a30",
+   "appeal": "씨앗을 뿌린 대로 거둔다 — 아서 개스크의 후기 범죄 소설.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": [
+    "낡은 표현",
+    "폭력"
+   ]
+  },
+  {
+   "id": "448053df-1639-4967-b816-26a608c6c45d",
+   "appeal": "춤추고 싶은 하마, 그런데 하마가 춤추면 다른 동물들이 곤란해진다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0
+   },
+   "cautions": []
+  },
+  {
+   "id": "44819b68-0690-4bb6-b532-6ba4626fb5a2",
+   "appeal": "기후 정책이 물 순환을 빼놓고 있다면? COP31에 대한 물 전문가의 제언.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "44842398-f1bc-4aa0-9722-dd6d904d1e6e",
+   "appeal": "경험은 끊임없는데 기억은 '사건'별로 저장된다 — 뇌 속 기억 편집자 세포.",
+   "audience_fit": {
+    "child": 0.6,
+    "teen": 0.7,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "449733d1-8e21-4ef8-a949-6a1374405983",
+   "appeal": "산호초 마을로 이사 온 흰동가리 씨, 모두 바빠 아무도 만나 주지 않는다면?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0
+   },
+   "cautions": []
+  },
+  {
+   "id": "44984911-f19c-4807-9adc-fd368fcc4aef",
+   "appeal": "수천 마리 새와 물고기 떼는 어떻게 부딪히지 않고 한 몸처럼 움직일까?",
+   "audience_fit": {
+    "child": 0.6,
+    "teen": 0.7,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "449d60b6-9878-4124-b66d-8803861022c5",
+   "appeal": "수십 년 묵은 미제 사건을 DNA가 풀어낸다 — 100건 넘는 사례에서 얻은 교훈.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.7,
+    "adult": 0.7
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "44a07a42-274a-4516-9145-c47b9e229b62",
+   "appeal": "특허권자가 반독점 심사를 피하도록 법무부가 돕고 있다는 비판.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "44b3532c-8823-472f-b0fb-3248c8cc0654",
+   "appeal": "사촌 레타가 똑똑한 비결은 무엇일까? 서자바를 처음 찾은 사라의 놀라움.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0
+   },
+   "cautions": []
+  },
+  {
+   "id": "44c8b262-b4d4-4a9f-9585-9e1a3be05574",
+   "appeal": "침대 밑으로 굴러간 펜, 까만 블록 하나로 꺼낼 수 있을까? 자석의 마법.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0
+   },
+   "cautions": []
+  },
+  {
+   "id": "44c91de1-b7d8-4db6-9a5e-243ac9f042d1",
+   "appeal": "서점에서 일어난 살인 — 탐정 플레밍 스톤이 책 사이의 단서를 쫓는다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": [
+    "낡은 표현",
+    "폭력"
+   ]
+  },
+  {
+   "id": "44ca3a9b-b4ff-4207-a5d3-54eeaab5c2c2",
+   "appeal": "다와 사는 누구를 만나러 갈까? 함께 무엇을 하며 놀까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0,
+    "adult": 0
+   },
+   "cautions": []
+  },
+  {
+   "id": "44cc8904-ff5d-48ec-b416-691351881747",
+   "appeal": "슬플 때는 어떻게 하지? 빗속에서 무거운 마음과 마주하는 통통의 이야기.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "44d03981-7447-4796-b18c-051464515d1d",
+   "appeal": "깨어나기 전의 서곡 — 길버트 프랭카우가 그린 꿈과 사후 세계 사이의 사랑 이야기.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "44d25c3f-8b07-45df-80d3-232a7df81dc7",
+   "appeal": "들짐승을 피해 언덕으로 간 마을 사람들, 개코원숭이에게 살아남는 법을 배운다.",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.3,
+    "adult": 0.2
+   },
+   "cautions": []
+  },
+  {
+   "id": "44d86efc-fff6-463a-b402-929a80c2c714",
+   "appeal": "세상과 사람은 어떻게 생겨났을까? 창조 이야기를 담은 그림책.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "44e170c0-6246-4a79-8348-d64896d913b7",
+   "appeal": "심해 '어스름 지대'에 사는 등불 물고기, 남극 생태계에서 무슨 일을 할까?",
+   "audience_fit": {
+    "child": 0.7,
+    "teen": 0.6,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "44e37566-b885-4256-942d-b981bb819524",
+   "appeal": "코로나 봉쇄 중 남아프리카의 한 가족, 누가 우리를 도와줄 수 있을까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "44f020dd-cbae-4a2f-8e29-ab9c61faa315",
+   "appeal": "어릴 때부터 숫자를 '맛보던' 소년 안딜레 음지가 수학자가 되기까지.",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.4,
+    "adult": 0.2
+   },
+   "cautions": []
+  },
+  {
+   "id": "44f06a67-b4a6-4ed9-b566-11ecc99cf67c",
+   "appeal": "거대한 체스판 위의 층, 말이 움직이는 규칙을 모르면 빠져나갈 수 없다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.6,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "44fc5a3c-3f0c-476a-a707-db9957840d71",
+   "appeal": "기술적으로 불가능한 VPN 규제 법률에 법원이 제동을 걸었다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "4500da4b-c96f-48f5-83e5-d804fcb348dc",
+   "appeal": "자석이 움직이면 전기가 생긴다 — 패러데이 법칙과 유도 전류를 다루는 물리 교재 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "4505bec0-2d15-4585-aed5-b0ba4e5467a4",
+   "not_a_work": true,
+   "why": "후원 안내 뉴스레터"
+  },
+  {
+   "id": "45083053-6434-4091-ad42-f8faef9888a4",
+   "appeal": "약 설명서의 부작용을 읽고 나면 정말 아파진다? 위약의 '사악한 쌍둥이' 노시보 효과.",
+   "audience_fit": {
+    "child": 0.6,
+    "teen": 0.8,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "4512159e-f6b2-45ed-98ca-fc9862d9c1c5",
+   "appeal": "사랑이라는 이름으로 독살을 꾸미는 여인 — 빅토리아 시대 실화 바탕 심리 스릴러.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.7
+   },
+   "cautions": [
+    "폭력",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "45121a52-cd5c-4665-861e-fd743864b517",
+   "appeal": "가장 공격적인 유방암을 피 한 방울로 찾아낼 단서가 발견됐다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "451c7c3e-f9b7-4469-bead-e2bb230a7454",
+   "appeal": "낚시는 핑계일 뿐 — 얼 데어 비거스의 가벼운 단편.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "4522b330-e84c-4af0-a765-35329770189d",
+   "appeal": "가짜 정보로 가득한 호주인의 온라인 하루, 사람들은 도움을 원하고 있다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "452af79b-a921-49c4-9346-998d7d8fb408",
+   "appeal": "정치 야망과 결혼 사이에서 무너지는 한 남자를 그린 제임스 힐턴의 장편.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.7
+   },
+   "cautions": [
+    "매우 긴 분량"
+   ]
+  },
+  {
+   "id": "4532827d-1a18-4f05-80d6-5d5d9b729455",
+   "appeal": "아무것도 할 게 없는 지루함을 견디는 것이 집중력의 출발점이라면?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "4532bdee-3c8a-4bc7-8d57-a4a9163ed5ca",
+   "appeal": "여자라서 안 된다는 아빠, 벽을 다시 칠하고 싶은 알마는 어떻게 할까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "45358f5c-2a90-43ab-98b1-3e40792d0813",
+   "appeal": "기쁨, 슬픔, 화남 — 지금 너는 어떤 기분이니?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0,
+    "adult": 0
+   },
+   "cautions": []
+  }
+ ]
+}

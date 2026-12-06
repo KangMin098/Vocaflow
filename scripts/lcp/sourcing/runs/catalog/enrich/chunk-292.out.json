@@ -1,0 +1,625 @@
+{
+ "items": [
+  {
+   "id": "f353c423-51d7-446f-a5b7-546ff0679c10",
+   "appeal": "건물 사이로 덩굴과 나무가 뒤덮은 폐허 도시. 무엇이 사람들을 사라지게 했을까? 백룸 레벨 문서.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.4
+   },
+   "cautions": [
+    "공포"
+   ]
+  },
+  {
+   "id": "f3542697-1732-40fa-8749-779e38609637",
+   "appeal": "콜레라균의 「꼬리」가 어떻게 움직이는지 알면 더 나은 치료가 가능할까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "f3618ac2-d9ab-471b-bd75-d2f1b86a7724",
+   "appeal": "산불 감시탑에 홀로 남은 남자와 숲속 사람들 — 서부 작가 B. M. 바워의 산악 로맨스.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "f3650cb0-2aae-4bc5-9e5c-5368e3807a1e",
+   "appeal": "개구리와 뱀은 친구가 될 수 있을까? 우정에도 넘을 수 없는 선이 있다는 아프리카 우화.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "f365640d-e6e8-48a5-90cb-d3d27cee7651",
+   "appeal": "생각이 꼬리를 물 때, 그 정체가 사실은 두려움 하나라면? 과잉 생각에서 빠져나오는 법.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "f365fd98-e84c-49ee-a760-655a22b42f0e",
+   "appeal": "하늘에서 찍은 사진으로 강과 호수의 수질을 알아낸다? 원격 탐사의 원리.",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.7,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "f36c881c-a1e2-402d-9e3f-6b963e3bc2e4",
+   "appeal": "고래는 왜 노래할까? 짝짓기라는 정설에 도전하는 새 책.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "f375990c-2007-45ec-9681-a548a3d991a7",
+   "appeal": "숨만 불어도 지방이 타는지 알 수 있다? 손바닥만 한 측정기.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "f3780b0b-b684-44c7-afe4-479e76f746c8",
+   "appeal": "더워질수록 오존이 늘어 인도의 대기오염이 악화된다 — 「오존-기후 벌칙」.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "f392fc64-a6a5-4224-9741-2ca95d89cfa4",
+   "appeal": "곡식을 망치고 병을 옮기는 쥐들, 창고를 어떻게 지킬까?",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "f39edf83-2015-4365-8697-674c6a1763b3",
+   "appeal": "떠돌이 노인 에번 홀든이 고아 소년을 데리고 북부 시골로 가 새 삶을 일군다. 19세기 미국 베스트셀러.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": [
+    "낡은 표현",
+    "방언·고어 문체"
+   ]
+  },
+  {
+   "id": "f3a57640-94d9-4cd7-b4e7-e0b8804cd09c",
+   "appeal": "차창 밖으로 사람들을 구경하는 소녀, 누가 가장 멋쟁이일까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0,
+    "adult": 0
+   },
+   "cautions": []
+  },
+  {
+   "id": "f3abf5d4-aa09-4aed-b55d-beebbcf1429e",
+   "appeal": "인도의 과학자 안나 마니는 어릴 때부터 세상을 실험하길 좋아했다. 실제 여성 과학자의 이야기.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.3,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "f3ad0978-d55b-4729-a559-90852a9d00bf",
+   "appeal": "시에라리온 프리타운까지의 항해, 바다 위 모험 소설.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현",
+    "인종·민족 고정관념"
+   ]
+  },
+  {
+   "id": "f3aed874-2243-4a46-a215-fd4d3db5dd49",
+   "appeal": "형과 싸운 다라, 그런데 형이 곤경에 빠진 걸 보고 말았다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0
+   },
+   "cautions": []
+  },
+  {
+   "id": "f3bc6cec-ffa2-4ea3-a3a0-d5a5bafe2f04",
+   "appeal": "원주민 공동체는 디지털 기술을 어떻게 자기 방식으로 쓸까? 여덟 원주민 관점의 디지털 리터러시.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "f3c93fe4-1bc8-4a09-b86a-b309a266d56f",
+   "appeal": "로봇을 둘러싼 백룸 이야기의 결산 — 쌓아 온 사건이 하나로 수렴한다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "f3d07d28-8637-4c2f-a4a8-83757856dd41",
+   "appeal": "에볼라 대응을 아프리카 과학자들이 이끌었다 — 그 의미는?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "f3d286da-c98a-499f-88f7-b3b4e948cb2f",
+   "appeal": "부모가 군인인 아이들은 잦은 이사와 이별을 어떻게 견딜까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "f3da0ed3-d9dc-45d9-8d63-d49def68289d",
+   "appeal": "가정 형편에 따라 외국어 실력 격차가 벌어진다 — PISA 데이터가 보여 주는 현실.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "f3e59ea7-6f31-4201-afad-8e562a1aa43a",
+   "appeal": "남아공 학생들이 중간에 받는 일반교육 증명서, 어떻게 자리 잡게 할까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "f3e6fcbb-5ea3-4700-9f7c-37f389848208",
+   "appeal": "경기가 꺼질 때 정부가 돈을 써야 하는 이유 — 케인스의 총수요 분석을 차근차근.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "f3e89d09-335d-4f6b-baf9-08662fe69355",
+   "appeal": "친구지만 토끼는 하이에나의 어리석음을 늘 이용한다. 그 끝은?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "f3ea4acd-f3b0-46a2-953d-a2690d916075",
+   "appeal": "다른 동물들을 속이던 수탉의 비밀을 여우가 알아채고 만다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0
+   },
+   "cautions": []
+  },
+  {
+   "id": "f3efd363-2d13-4e8a-ba0f-4d772727088b",
+   "appeal": "9·11 이후 FBI가 남용한 「국가안보서한」, 이에 맞선 사람들의 릴레이.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "f3f958a6-68eb-4c07-abfa-706c7cbf7399",
+   "appeal": "니타라는 여인과 그 밖의 이야기들 — 에드거 월리스의 단편 범죄 모음.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "f4029ac0-ae39-4872-bdde-32c0f5d6a5b5",
+   "appeal": "아마존의 강이 동물들을 어떻게 갈라놓았을까? 강 하나 사이로 다른 종이 사는 이유.",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.7,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "f407599c-c1ad-4c41-a11d-61e65ba29bb5",
+   "appeal": "이진자우 가족이 정체 모를 기묘한 생물과 마주친다.",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "f4088de1-20cd-4521-8ce7-5870e7afff5c",
+   "appeal": "지구에서 가장 추운 곳에도 항생제 내성균이 있다? 빙하 속의 경고.",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.7,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "f4196394-79f1-46a4-870e-4afb3977e607",
+   "appeal": "대리석처럼 굳은 얼굴의 남자를 둘러싼 맥스 브랜드의 범죄 활극.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "f41a3fab-d8db-4d01-92ca-27590f2306f5",
+   "appeal": "물과 공기는 왜 「유체」로 묶일까? 밀도·압력·부력 등 유체 정역학 교재 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "f4255739-9376-4c65-ab83-551904c0668b",
+   "appeal": "빛과 어둠이 번갈아 지배하는 공간, 그 규칙을 모르면 살아남을 수 없다. 공모전 우승 레벨.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.4
+   },
+   "cautions": [
+    "공포"
+   ]
+  },
+  {
+   "id": "f429e877-6300-4c26-8cce-036a406d4031",
+   "appeal": "아름다운 난파선에 얽힌 수수께끼 — 캐럴린 웰스의 추리 소설.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "f42e371a-9ee5-4dc1-a4c2-2c45dc745e59",
+   "appeal": "별점이 많다고 믿어도 될까? 군중의 지혜가 진실을 놓치는 이유.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "f43e327d-57de-41bd-bfff-90f33db09611",
+   "appeal": "예산은 정해져 있고 원하는 건 많다. 우리는 어떻게 선택할까? 경제학적 선택의 기초.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "f43ea926-c0be-487f-af61-367c91590caf",
+   "appeal": "정글의 왕 사자가 이가 아프다! 왕도 이를 잘 닦아야 한다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0,
+    "adult": 0
+   },
+   "cautions": []
+  },
+  {
+   "id": "f4466791-c4cf-4c18-b43a-5762639b82e8",
+   "appeal": "동물들 모두 목마르다. 남은 물을 나눌 수 있을까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0
+   },
+   "cautions": []
+  },
+  {
+   "id": "f45c2619-0545-4e38-80b8-b850dbdccfc2",
+   "appeal": "꼬마 마녀 페퍼와 고양이 캐럿의 소풍, 마법이 끼면 소풍도 평범할 리 없다.",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.5,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "f4659722-1ebb-4770-8433-f0ef9c729cdf",
+   "appeal": "큰 언니들처럼 네트볼을 하고 싶은 나나, 망고나무를 상대로 던지기 연습을 한다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0
+   },
+   "cautions": []
+  },
+  {
+   "id": "f466f499-1357-4c69-ba4d-9aa28c592bb3",
+   "appeal": "하루만 치과의사가 되고 싶은 오비, 그런데 먼저 환자를 찾아야 한다!",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0,
+    "adult": 0
+   },
+   "cautions": []
+  },
+  {
+   "id": "f4702982-62c3-46bb-b4df-808571222f3e",
+   "appeal": "수혈을 받으러 병원에 가는 이라. 무섭지만 씩씩하게.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0
+   },
+   "cautions": []
+  },
+  {
+   "id": "f4724f45-d842-4897-8c20-74417aadb11a",
+   "appeal": "발명을 사랑하는 소라즈와 할머니가 만든 놀라운 기계들.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "f4737a96-28a6-4a63-9c9c-62870eb60540",
+   "appeal": "백룸에 사는 동물형 존재 「덩크스」의 습성과 위험도를 정리한 문서.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.6,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "f47843ef-1a83-41f4-b5a3-1801ef9a9c1b",
+   "appeal": "자연선택은 동물만이 아니라 분자부터 생태계까지 일어난다?",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.7,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "f47e2624-2b2a-42fc-b583-177724e88847",
+   "appeal": "뇌세포 하나의 신호를 엿듣는 법 — 단일 세포 기록 기술.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.7,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "f47fcd78-5f9b-43dc-b502-963d7feb86a7",
+   "appeal": "인도 산불의 주범인 솔잎을 연료로 바꾼다면?",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "f48c979a-f99b-4ac3-b671-bdb4b54b64ed",
+   "appeal": "멀리 있는 사람과 사물은 우리 머릿속에서 더 추상적으로 그려진다? 심리적 거리의 과학.",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.7,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "f494cdab-e19c-47e8-8ee2-9e824bf9bf92",
+   "appeal": "뒤져 보면 나오는 것들 — 여러 작가가 함께 쓴 기묘한 발견 이야기.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "f4987d96-d753-4074-a8cb-f2886d006648",
+   "appeal": "리지를 따라잡으려는 아버지와 딸의 소동, 사치와 체면을 꼬집는 풍자.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "f4b64d67-8dd8-4534-bcfd-4446586294ca",
+   "appeal": "조급함은 어디서 올까? 인내심을 기르는 구체적 연습.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "f4b65c92-fde7-43ef-87f5-f7c10d3a28d3",
+   "appeal": "세르비아는 변했다, 이제 민주주의가 뿌리내려야 한다 — 시민 저널리즘의 진단.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "f4b75f6b-c4ef-431f-b768-9d2745c4ac9d",
+   "appeal": "물고기의 줄무늬와 반점을 수학으로 설명할 수 있다? 무늬 만들기의 수학.",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.7,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "f4bc0786-ad45-487a-8b62-b26fcbea4091",
+   "appeal": "서머싯의 하룻밤에 벌어진 사건 — 에드거 월리스의 짧은 미스터리.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "f4c6886d-f9ad-4abf-83f8-f70025063058",
+   "appeal": "집을 잃은 거북이, 다른 동물들이 함께 찾아 나선다. 그런데 거북의 집은 어디였을까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0,
+    "adult": 0
+   },
+   "cautions": []
+  },
+  {
+   "id": "f4d634cc-bc57-411a-8f04-aedc840f6a0d",
+   "not_a_work": true,
+   "why": "작가 목록·서지 페이지"
+  },
+  {
+   "id": "f4d714ab-f46f-4c1a-adee-49df033cdd31",
+   "appeal": "아프리카의 날, 소년들은 저마다 무엇을 입고 학교에 올까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0
+   },
+   "cautions": []
+  },
+  {
+   "id": "f4deaca4-a2a1-4ef7-9bcc-c0550af230dc",
+   "appeal": "화성의 비밀 결사가 꾸미는 음모 — 1930년대 펄프 SF 모험.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현",
+    "폭력"
+   ]
+  },
+  {
+   "id": "f4dfab46-8bc9-4261-b571-d6e6e4653951",
+   "appeal": "몸속 염증이 클수록 대면보다 온라인 교류를 선호한다?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "f4eb6fc4-01a1-48b4-bfc5-b85a86b50717",
+   "appeal": "「아르르~」 해적 말투는 진짜일까? 해적 말투의 기원을 추적한다.",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.7,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "f4f611e9-7e47-4932-8a65-a5c345ecb718",
+   "appeal": "개구리는 말만 들었으면 도마뱀만큼 예뻤을 텐데! 모잠비크 옛이야기.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0
+   },
+   "cautions": []
+  }
+ ]
+}

@@ -1,0 +1,402 @@
+{
+ "items": [
+  {
+   "id": "fede59a0-339e-4ce9-8860-9a33e3d1f9d3",
+   "appeal": "물속 나노플라스틱을 걷어낸다. 먹이사슬로 들어갈 작은 오염을 줄이는 방법.",
+   "audience_fit": {
+    "child": 0.08,
+    "teen": 0.62,
+    "adult": 0.88
+   },
+   "cautions": []
+  },
+  {
+   "id": "feee25ff-5408-4655-b29e-827a4e86efae",
+   "appeal": "초기 복잡한 생명의 고향은 바닷바닥이었다. 조상의 모습과 생활을 알아본다.",
+   "audience_fit": {
+    "child": 0.08,
+    "teen": 0.62,
+    "adult": 0.88
+   },
+   "cautions": []
+  },
+  {
+   "id": "fef8f7a5-2332-49c1-acee-112ad8e0fb13",
+   "appeal": "걷고 말하는 방식이 다른 존. 반 친구들은 존에게 무엇을 배울까?",
+   "audience_fit": {
+    "child": 0.88,
+    "teen": 0.34,
+    "adult": 0.25
+   },
+   "cautions": []
+  },
+  {
+   "id": "ff021687-d265-4b74-8668-a76614a0a773",
+   "appeal": "붉은 손가락과 첩자의 독. 제목이 남기는 사건의 단서가 궁금해진다.",
+   "audience_fit": {
+    "child": 0.12,
+    "teen": 0.64,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "ff09d9a0-ac58-4983-9155-00f151328865",
+   "appeal": "거대한 존재들을 일상 속에서 바라본다. 죽음과 환상이 엇갈린 이야기를 읽는다.",
+   "audience_fit": {
+    "child": 0.04,
+    "teen": 0.72,
+    "adult": 0.76
+   },
+   "cautions": [
+    "죽음"
+   ]
+  },
+  {
+   "id": "ff0c733b-d8b2-421e-b3cc-1e7126bbcaf3",
+   "appeal": "구조된 아기 동물이 보육원에 온다. 특별한 돌보미와 팀의 하루를 만난다.",
+   "audience_fit": {
+    "child": 0.88,
+    "teen": 0.34,
+    "adult": 0.25
+   },
+   "cautions": []
+  },
+  {
+   "id": "ff0e548f-08f6-4ef2-955d-122eca768470",
+   "appeal": "첫 마르부르크 유행을 조사하러 간 신속대응팀. 감염 초기에 하는 일을 읽는다.",
+   "audience_fit": {
+    "child": 0.08,
+    "teen": 0.62,
+    "adult": 0.88
+   },
+   "cautions": [
+    "감염병"
+   ]
+  },
+  {
+   "id": "ff0e6224-3b55-4fc7-93e1-288e01706e75",
+   "appeal": "좋아하는 닭이 있는 우리에 낯선 손님이 왔다. 피링카이는 어떻게 할까?",
+   "audience_fit": {
+    "child": 0.88,
+    "teen": 0.34,
+    "adult": 0.25
+   },
+   "cautions": []
+  },
+  {
+   "id": "ff103ddf-9037-4224-8583-01f7aef5d44c",
+   "appeal": "자기 존재가 궁금한 북극성. 의미 있는 삶을 찾아 베타 행성으로 떠난다.",
+   "audience_fit": {
+    "child": 0.88,
+    "teen": 0.34,
+    "adult": 0.25
+   },
+   "cautions": []
+  },
+  {
+   "id": "ff1243a9-6a5a-41a5-b81a-c15daa5eb81e",
+   "appeal": "백신으로 다음 유행을 막으려면? 인도 전문가가 말하는 대비를 문답으로 읽는다.",
+   "audience_fit": {
+    "child": 0.08,
+    "teen": 0.62,
+    "adult": 0.88
+   },
+   "cautions": []
+  },
+  {
+   "id": "ff20b8bd-df18-4878-ab13-7c01aaa54acd",
+   "appeal": "엘리베이터처럼 생긴 존재. 중립적인 기계의 모습 뒤 규칙을 살펴본다.",
+   "audience_fit": {
+    "child": 0.04,
+    "teen": 0.72,
+    "adult": 0.76
+   },
+   "cautions": []
+  },
+  {
+   "id": "ff34da61-1aa7-4612-86b7-a96e5cd4a8ef",
+   "appeal": "반복 무늬가 재료의 움직임을 결정한다. 부드러운 구조를 설계하는 방법을 알아본다.",
+   "audience_fit": {
+    "child": 0.68,
+    "teen": 0.88,
+    "adult": 0.53
+   },
+   "cautions": []
+  },
+  {
+   "id": "ff391f7b-d618-4a9b-abf2-4a3402745d8c",
+   "appeal": "뎅기열의 유전체를 읽어 백신을 만든다. 중증을 막을 연구의 단서를 읽는다.",
+   "audience_fit": {
+    "child": 0.08,
+    "teen": 0.62,
+    "adult": 0.88
+   },
+   "cautions": [
+    "감염병"
+   ]
+  },
+  {
+   "id": "ff3a34fa-aa4f-40f2-8bd3-d07ec3397046",
+   "appeal": "화성의 검객이 펼치는 상상. 다른 행성에서의 모험을 소설로 읽는다.",
+   "audience_fit": {
+    "child": 0.12,
+    "teen": 0.64,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "ff48b4ad-0ee9-4632-b7d8-577834e885db",
+   "appeal": "길거리의 실시간 얼굴인식을 멈춰 달라. 영국 경찰에 제기한 사생활의 질문.",
+   "audience_fit": {
+    "child": 0.08,
+    "teen": 0.62,
+    "adult": 0.88
+   },
+   "cautions": []
+  },
+  {
+   "id": "ff51657e-57f4-4081-a3b6-b4e11106919e",
+   "appeal": "신전의 탑이라는 제목. 높이 솟은 공간이 어떤 이야기를 열지 살펴본다.",
+   "audience_fit": {
+    "child": 0.12,
+    "teen": 0.64,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "ff6091a1-d8b8-4829-9eb8-34ea6ca466d7",
+   "appeal": "학생의 배움을 나라 차원에서 어떻게 평가할까? 남아프리카의 틀을 살펴본다.",
+   "audience_fit": {
+    "child": 0.06,
+    "teen": 0.58,
+    "adult": 0.86
+   },
+   "cautions": []
+  },
+  {
+   "id": "ff60a82b-66cd-4d7a-a67f-4c0649cbafbe",
+   "appeal": "새뿐 아니라 물고기도 노래한다. 바다의 구애 소리를 알아본다.",
+   "audience_fit": {
+    "child": 0.22,
+    "teen": 0.82,
+    "adult": 0.76
+   },
+   "cautions": []
+  },
+  {
+   "id": "ff6cfd0c-7bc5-48df-82c5-fb0b900774ad",
+   "appeal": "일자리를 찾다 포기하는 청년들. 인도의 실업 통계 밖 사람들을 읽는다.",
+   "audience_fit": {
+    "child": 0.08,
+    "teen": 0.62,
+    "adult": 0.88
+   },
+   "cautions": []
+  },
+  {
+   "id": "ff6d97a8-910a-49bf-b676-31ee7f5c71aa",
+   "appeal": "꽃을 먹는 과학. 식탁에 오르는 꽃의 영양과 변화를 알아본다.",
+   "audience_fit": {
+    "child": 0.22,
+    "teen": 0.82,
+    "adult": 0.76
+   },
+   "cautions": []
+  },
+  {
+   "id": "ff743170-94b2-4ae6-8c31-997777ff797a",
+   "appeal": "짚과 대마로 건물을 고치면? 오래된 재료가 줄이는 새 탄소를 읽는다.",
+   "audience_fit": {
+    "child": 0.08,
+    "teen": 0.62,
+    "adult": 0.88
+   },
+   "cautions": []
+  },
+  {
+   "id": "ff8743b7-e4b8-4ced-bf7a-c2eb572aa333",
+   "appeal": "그때 다르게 했더라면 하는 마음. 후회가 생기는 이유를 알아본다.",
+   "audience_fit": {
+    "child": 0.22,
+    "teen": 0.82,
+    "adult": 0.76
+   },
+   "cautions": []
+  },
+  {
+   "id": "ff8997ca-ab6f-4702-8aba-7758e3941465",
+   "appeal": "오늘 나는 어떤 태도로 나타날까? 자동으로 흐르는 하루에 의도를 더한다.",
+   "audience_fit": {
+    "child": 0.08,
+    "teen": 0.62,
+    "adult": 0.88
+   },
+   "cautions": []
+  },
+  {
+   "id": "ff8aeb51-ac2c-4699-a36a-f65f4ce9bc72",
+   "appeal": "깨어 기다리라는 대림절 메시지. 북아라비아 신자들에게 전한 말을 읽는다.",
+   "audience_fit": {
+    "child": 0.08,
+    "teen": 0.62,
+    "adult": 0.88
+   },
+   "cautions": []
+  },
+  {
+   "id": "ff920935-2d16-43ef-a3ad-cce53b1e8d52",
+   "appeal": "컴퓨터 안에서 생물의 움직임을 재현한다. 실험을 돕는 시뮬레이션을 알아본다.",
+   "audience_fit": {
+    "child": 0.22,
+    "teen": 0.82,
+    "adult": 0.76
+   },
+   "cautions": []
+  },
+  {
+   "id": "ff94142e-761f-4150-8089-d18bb0914bc7",
+   "appeal": "기원을 기록한 낯선 문서. 물과 신적 존재, 종말이 얽힌 세계를 읽는다.",
+   "audience_fit": {
+    "child": 0.04,
+    "teen": 0.72,
+    "adult": 0.76
+   },
+   "cautions": []
+  },
+  {
+   "id": "ff9b9e3d-6711-4f66-9af4-7d844caa8f64",
+   "appeal": "겨울 운동을 안전하게 즐기려면? 다치기 전 준비와 회복의 조언을 읽는다.",
+   "audience_fit": {
+    "child": 0.08,
+    "teen": 0.62,
+    "adult": 0.88
+   },
+   "cautions": []
+  },
+  {
+   "id": "ffa5bea9-ad4c-43c7-ad45-c29dd0181f3a",
+   "appeal": "둥지에 모르는 알이 들어왔다. 프리니는 진짜 주인을 찾을 수 있을까?",
+   "audience_fit": {
+    "child": 0.88,
+    "teen": 0.34,
+    "adult": 0.25
+   },
+   "cautions": []
+  },
+  {
+   "id": "ffa97647-12b0-47bd-a602-a7c1f4643d62",
+   "appeal": "사람과 뱀이 친구가 아니게 된 까닭. 다툼의 시작을 이야기로 읽는다.",
+   "audience_fit": {
+    "child": 0.88,
+    "teen": 0.34,
+    "adult": 0.25
+   },
+   "cautions": []
+  },
+  {
+   "id": "ffad79c4-4ad4-4118-8600-250ab1f149ed",
+   "appeal": "오류가 난 문서와 막힌 길. 세타라 불리는 백룸의 메타 공포를 읽는다.",
+   "audience_fit": {
+    "child": 0.04,
+    "teen": 0.72,
+    "adult": 0.76
+   },
+   "cautions": []
+  },
+  {
+   "id": "ffbb7915-5c4a-4774-9af3-c34461838b5f",
+   "appeal": "여관 주인은 어떤 손님을 맞을까? 사람의 역할을 내건 소설을 펼친다.",
+   "audience_fit": {
+    "child": 0.12,
+    "teen": 0.64,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "ffccb6a1-307b-4808-a9e2-7e366fcdaf68",
+   "appeal": "공중의 토템이라는 낯선 표식. 다른 지구의 세계를 철학적으로 바라본다.",
+   "audience_fit": {
+    "child": 0.04,
+    "teen": 0.72,
+    "adult": 0.76
+   },
+   "cautions": []
+  },
+  {
+   "id": "ffd0d33f-e75a-49c0-b8d5-ded5aeb5b121",
+   "appeal": "여러 색의 과일을 먹어 보자. 과일과 채소의 차이를 함께 알아본다.",
+   "audience_fit": {
+    "child": 0.88,
+    "teen": 0.34,
+    "adult": 0.25
+   },
+   "cautions": []
+  },
+  {
+   "id": "ffd63bf8-e5e2-4db6-9ca6-a367bbcf71de",
+   "appeal": "출산 손상 뒤 고립된 여성들. 라이베리아 누공 환자의 치료 공백을 읽는다.",
+   "audience_fit": {
+    "child": 0.08,
+    "teen": 0.62,
+    "adult": 0.88
+   },
+   "cautions": [
+    "출산 손상"
+   ]
+  },
+  {
+   "id": "ffe3d1f7-e961-4851-a059-b59fc246f42c",
+   "appeal": "신비를 탐지한다는 제목. 보이지 않는 것을 찾는 이야기를 궁금해하며 읽는다.",
+   "audience_fit": {
+    "child": 0.12,
+    "teen": 0.64,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "ffecb01c-68ee-4064-a322-dc017e6cc4d7",
+   "appeal": "미국과 파키스탄이 가까워지는 사이. 인도가 다시 짜야 할 외교를 읽는다.",
+   "audience_fit": {
+    "child": 0.08,
+    "teen": 0.62,
+    "adult": 0.88
+   },
+   "cautions": []
+  },
+  {
+   "id": "ffee8a9e-9426-4c39-a137-5e36b0854ace",
+   "appeal": "오래전 다카에 온 아르메니아 사람들. 도시의 문화에 남긴 흔적을 만난다.",
+   "audience_fit": {
+    "child": 0.88,
+    "teen": 0.34,
+    "adult": 0.25
+   },
+   "cautions": []
+  },
+  {
+   "id": "fffcccb8-27ad-4e5a-95b1-93476c093ec7",
+   "appeal": "태양의 몸과 활동은 어떻게 이어질까? 주기적인 변화와 우주 날씨를 살펴본다.",
+   "audience_fit": {
+    "child": 0.06,
+    "teen": 0.58,
+    "adult": 0.86
+   },
+   "cautions": []
+  },
+  {
+   "id": "fffd263d-2c00-408f-b8df-3f02e9f174b9",
+   "appeal": "사로잡힌 왕자라는 제목. 지위와 처지가 어긋나는 이야기를 궁금해한다.",
+   "audience_fit": {
+    "child": 0.12,
+    "teen": 0.64,
+    "adult": 0.8
+   },
+   "cautions": []
+  }
+ ]
+}

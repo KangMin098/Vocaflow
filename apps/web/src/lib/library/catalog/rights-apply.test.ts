@@ -20,6 +20,45 @@ function row(p: Partial<CatalogRightsRow>): CatalogRightsRow {
 }
 
 describe('computeCatalogRights', () => {
+  it('사이트·표본 확인만으로 새 항목을 통과시키지 않으며 미국 발행연도 미상은 kr_only다', () => {
+    const pd = row({ source: 'roy_glashan', published_year: null, curation_meta: { license: 'Public domain', license_evidence: 'checked on sample page' } })
+    expect(computeCatalogRights(pd, NOW_2026).verdict).toBe('hold')
+    expect(computeCatalogRights({ ...pd, curation_meta: { license: 'Public domain' } }, NOW_2026)).toMatchObject({ verdict: 'pass', us: 'unknown', territory: 'kr_only' })
+    expect(computeCatalogRights(row({ published_year: null }), NOW_2026)).toMatchObject({ verdict: 'pass', us: 'free', territory: 'global' })
+  })
+  it('발견용 색인의 매체 기본 라이선스는 항목별 확인을 대신하지 않는다', () => {
+    const wire = row({ source: 'open_newswire', curation_meta: { license: 'CC BY 4.0' } })
+    expect(computeCatalogRights(wire, NOW_2026)).toMatchObject({ verdict: 'hold', reasons: expect.arrayContaining([expect.stringContaining('발견용 색인')]) })
+    expect(computeCatalogRights({ ...wire, curation_meta: { ...wire.curation_meta, item_license_verified: true } }, NOW_2026).verdict).toBe('pass')
+    for (const source of ['backrooms_wiki', 'wanderers_library']) {
+      const wiki = { ...wire, source, curation_meta: { license: 'CC BY-SA 3.0' } }
+      expect(computeCatalogRights(wiki, NOW_2026).verdict).toBe('hold')
+      expect(computeCatalogRights({ ...wiki, curation_meta: { ...wiki.curation_meta, item_license_verified: true } }, NOW_2026)).toMatchObject({ verdict: 'pass', share_alike: true })
+    }
+  })
+  it('본국 확인 보류 사유는 기본 판정이 이미 보류일 때도 남고 보호 중 거절은 유지한다', () => {
+    const held = row({ source: 'hathitrust', author_death_year: null, published_year: 1955, curation_meta: { license: 'Public domain (US)', rights_hold_reason: '본국 미확인' } })
+    expect(computeCatalogRights(held, NOW_2026).reasons).toContain('본국 미확인')
+    expect(computeCatalogRights({ ...held, author_death_year: 2000 }, NOW_2026).verdict).toBe('reject')
+  })
+  it('⑫ 수확기 표지 — rights_hold_reason 은 pass 를 hold 로, us_not_renewed 는 1931+ 미국 작품을 통과시킨다', () => {
+    const cc = row({ source: 'pepper_carrot', source_id: 'ep01', author: 'David Revoy', author_death_year: null, curation_meta: { license: 'CC BY 4.0', rights_hold_reason: '표시 형식 미지원' } })
+    const held = computeCatalogRights(cc, NOW_2026)
+    expect(held.verdict).toBe('hold')
+    expect(held.reasons).toContain('표시 형식 미지원')
+    const ht = (meta: Record<string, unknown>) =>
+      row({ source: 'hathitrust', source_id: 'x', author: 'Some Writer', author_death_year: 1990, published_year: 1950, curation_meta: { license: 'Public domain (US, HathiTrust pdus)', origin_country: 'US', ...meta } })
+    expect(computeCatalogRights(ht({}), NOW_2026).verdict).not.toBe('pass')
+    const ok = computeCatalogRights(ht({ us_not_renewed: true }), NOW_2026)
+    expect(ok).toMatchObject({ verdict: 'pass', basis: 'origin_expired_us', needs_legal_check: true, takedown_on_request: true })
+  })
+  it('⑫ 저자 저작권 포기 선언 — pass + 법률 확인 + basis=author_pd_dedication', () => {
+    const zh = row({ source: 'zen_habits', source_id: 'a', author: 'Leo Babauta', author_death_year: null, curation_meta: { license: 'Uncopyrighted (author dedication)', author_pd_dedication: 'https://zenhabits.net/uncopyright/' } })
+    expect(computeCatalogRights(zh, NOW_2026)).toMatchObject({ verdict: 'pass', basis: 'author_pd_dedication', needs_legal_check: true, territory: 'global' })
+    expect(computeCatalogRights({ ...zh, source: 'other' }, NOW_2026).verdict).not.toBe('pass')
+    expect(computeCatalogRights({ ...zh, author: 'Guest Writer' }, NOW_2026).verdict).not.toBe('pass')
+    expect(computeCatalogRights({ ...zh, curation_meta: { author_pd_dedication: 'https://example.com/' } }, NOW_2026).verdict).toBe('hold')
+  })
   it('본문 접근이 막힌 소스(StoryWeaver·Bloom) — CC BY 여도 hold, 접근 보류를 비우면 pass', () => {
     const sw = row({ source: 'storyweaver', source_id: '123', author: 'Pratham Books', author_death_year: null, curation_meta: { license: 'CC-BY-4.0' } })
     const held = computeCatalogRights(sw, NOW_2026)

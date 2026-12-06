@@ -43,17 +43,23 @@ async function loadAll(client, cols) {
   return rows
 }
 
-async function writeBatch(client, updates) {
+export async function writeBatch(client, updates, key = 'value') {
   let ok = 0
-  for (let i = 0; i < updates.length; i += 50) {
-    const part = updates.slice(i, i + 50)
-    const res = await Promise.all(
-      part.map((u) => client.from('library_seed_catalog').update({ curation_meta: u.meta }).eq('id', u.id)),
-    )
-    for (const r of res) {
-      if (r.error) throw new Error(r.error.message)
-      ok++
-    }
+  for (let i = 0; i < updates.length; i += 100) {
+    const part = updates.slice(i, i + 100)
+    const byId = new Map(part.map((u) => [u.id, u.meta[key]]))
+    // 필수 열을 포함한 최신 행을 읽어 해당 키만 교체한다. 형제 키·나머지 열 보존.
+    const { data, error } = await client.from('library_seed_catalog').select('*').in('id', part.map((u) => u.id))
+    if (error) throw new Error(error.message)
+    if (data.length !== part.length) throw new Error('enrich 쓰기 직전 행 수 불일치')
+    const rows = data.map((r) => {
+      // dedup_key는 DB generated column이므로 INSERT/UPSERT 값으로 넘기지 않는다.
+      const { dedup_key: _generated, ...writable } = r
+      return { ...writable, curation_meta: { ...r.curation_meta, [key]: byId.get(r.id) } }
+    })
+    const result = await client.from('library_seed_catalog').upsert(rows, { onConflict: 'id' })
+    if (result.error) throw new Error(result.error.message)
+    ok += rows.length
   }
   return ok
 }
@@ -88,13 +94,25 @@ function enrichDir(ctx) {
   return dir
 }
 
+/** 출력에서 판단 보류/검증 실패로 빠진 행은 다음 export 대상이 된다. */
+export function pendingDrainIds(inputItems, outputItems) {
+  if (outputItems === null) return inputItems.map((it) => it.id)
+  const ready = new Set(outputItems.filter((it) => notAWorkReason(it) || validateDrain(it).ok).map((it) => it.id))
+  return inputItems.filter((it) => ready.has(it.id)).map((it) => it.id)
+}
+
 async function exportChunks(argv, ctx) {
   const rows = await loadAll(ctx.client, 'id, source, title, author, published_year, genre, subjects, description, curation_meta')
   const dir = enrichDir(ctx)
   // 이미 export 된 청크(아직 import 전)에 든 id 는 다시 넣지 않는다
   const existing = fs.readdirSync(dir).filter((f) => /^chunk-\d+\.json$/.test(f)).sort()
   const pending = new Set()
-  for (const f of existing) for (const it of JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')).items) pending.add(it.id)
+  for (const f of existing) {
+    const input = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')).items
+    const outputFile = path.join(dir, f.replace(/\.json$/, '.out.json'))
+    const output = fs.existsSync(outputFile) ? JSON.parse(fs.readFileSync(outputFile, 'utf8')) : null
+    for (const id of pendingDrainIds(input, output === null ? null : Array.isArray(output) ? output : output.items ?? [])) pending.add(id)
+  }
   const todo = rows.filter((r) => needsDrain(r.curation_meta) && !pending.has(r.id))
   let n = existing.length ? Math.max(...existing.map((f) => Number(f.match(/\d+/)[0]))) + 1 : 1
   let written = 0
@@ -196,7 +214,7 @@ async function openLibrary(argv, ctx) {
   const updates = []
   const stats = { matched: 0, not_found: 0, error: 0 }
   for (const r of targets.slice(0, limit)) {
-    const surname = String(r.author).split(/[,(]/)[0].trim().split(/s+/).pop()
+    const surname = String(r.author).split(/[,(]/)[0].trim().split(/\s+/).pop()
     const url = `https://openlibrary.org/search.json?title=${encodeURIComponent(r.title)}&author=${encodeURIComponent(surname)}&fields=key,title,author_name,ratings_count,want_to_read_count&limit=5`
     let body
     try {
@@ -217,7 +235,7 @@ async function openLibrary(argv, ctx) {
     if (next) updates.push({ id: r.id, meta: next })
   }
   console.log(`매칭 ${stats.matched} · 못 찾음 ${stats.not_found} · 오류 ${stats.error} · 변경 ${updates.length}행`)
-  if (ctx.commit && updates.length) console.log(`썼음 ${await writeBatch(ctx.client, updates)}행 — 이어서 enrich popularity --commit`)
+  if (ctx.commit && updates.length) console.log(`썼음 ${await writeBatch(ctx.client, updates, 'openlibrary')}행 — 이어서 enrich popularity --commit`)
 }
 
 export async function run(argv, ctx) {

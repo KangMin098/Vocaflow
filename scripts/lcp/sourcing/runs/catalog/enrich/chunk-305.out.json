@@ -1,0 +1,451 @@
+{
+ "items": [
+  {
+   "id": "8e94291f-7491-42c3-9cb5-0955fcbd0761",
+   "appeal": "이탈리아계 미국인의 삶을 소재로 한 이야기를 만나 보자.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.55,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "8fc8637e-e6a5-457a-b703-d4b65cee51d3",
+   "appeal": "겨울엔 모피를 팔고 여름엔 밀을 기르는 아버지 곁에서 피에르는 자란다.",
+   "audience_fit": {
+    "child": 0.45,
+    "teen": 0.8,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "905a05d8-375f-4243-8263-0ec217e06e19",
+   "appeal": "천연두 예방접종의 길을 연 제너의 생애를 읽는다.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.65,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "9072f75c-77fb-4e02-8982-416c0b7d0199",
+   "appeal": "그리스도인의 삶을 소재로 한 소설에서 승리의 의미를 생각한다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.55,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "91b8679b-f70e-41ad-8d57-066dc7c9530e",
+   "appeal": "지구가 얼어붙는 날이라는 과학소설의 상황을 상상해 보자.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.55,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "91bc4223-f55b-4bf0-843d-7181bdce515a",
+   "appeal": "인종을 넘는 관계를 다룬 소설에서 당시의 사회를 읽는다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.55,
+    "adult": 0.8
+   },
+   "cautions": [
+    "인종 관련 시대적 표현"
+   ]
+  },
+  {
+   "id": "9310ee66-f2a5-4e1c-a22c-068ce62b6a1d",
+   "appeal": "잿더미 곁의 소녀라는 어린이 이야기의 이미지를 읽는다.",
+   "audience_fit": {
+    "child": 0.65,
+    "teen": 0.65,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "93cc175f-8dca-4525-ad53-c613b1e68dea",
+   "appeal": "아나키스트 에마 골드만이 직접 들려주는 자신의 삶을 읽는다.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.65,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "93d7591a-d7a0-4d73-a0d5-e8a8b633b17d",
+   "appeal": "기자의 삶을 돌아보는 기록에서 일의 의미를 생각한다.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.65,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "93eaff21-ee52-4a12-8a03-648afb0669cf",
+   "appeal": "멕시코 목장의 여러 이야기에서 땅과 사람들의 삶을 읽는다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.55,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "942d601d-2da2-47c4-a612-fb6d7e16d52a",
+   "appeal": "멀리 오래전에 떠난 여행을 회상하는 기록을 만나 보자.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.55,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "95a7e9a2-f59c-4283-81b0-6337a31e7b34",
+   "appeal": "게티즈버그를 찾은 링컨을 소설 속에서 만나 보자.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.55,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "99795711-c08e-47d6-ad24-9ae2add5deee",
+   "appeal": "백악관에서 긴 세월 일한 사람의 눈으로 대통령들의 일상을 읽는다.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.65,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "99d44442-b434-47dd-953d-fec8415c9525",
+   "appeal": "페데리고와 사랑의 힘이라는 부제에서 관계의 질문을 읽는다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.55,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "9a40a0d7-dd05-4e7d-9502-97c4f34b81a9",
+   "appeal": "린다미라라는 여성의 모험이라는 작품 설정을 만나 보자.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.55,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "9aff17a3-5748-41d2-838f-c7d23e06d4bb",
+   "not_a_work": true,
+   "why": "개별 작품이 아닌 아동문학 선집 시리즈명만 있음"
+  },
+  {
+   "id": "9cb63d0b-9da2-4e72-8c56-c3efb65a536d",
+   "appeal": "메릴랜드의 인물들을 통해 미국 정치의 지역적 얼굴을 읽는다.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.65,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "9ccc383d-749e-48de-9977-c068ed2e8331",
+   "appeal": "볼티모어 대주교 기번스의 생애와 활동을 전기로 만난다.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.65,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "9d5a50fd-a064-48f0-a2e1-325934503b9b",
+   "appeal": "남부 교육자 갈런드의 삶에서 교육을 만든 사람의 모습을 읽는다.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.65,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "9df20c0b-7a33-4d49-b7f2-8eead8d3acc4",
+   "appeal": "행동하는 그리스도인들의 생애를 여러 전기로 만난다.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.65,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "9e35c0d8-f939-491d-9a32-f02757fa71e1",
+   "appeal": "정치인과 수도의 인물들을 풍자화와 함께 바라보는 기록을 읽는다.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.65,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "9f1e4631-2173-46ba-b58f-0820ae640e0c",
+   "appeal": "아메리카 원주민을 소재로 한 소설에서 다른 삶의 시선을 읽는다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.55,
+    "adult": 0.8
+   },
+   "cautions": [
+    "시대적 원주민 표상"
+   ]
+  },
+  {
+   "id": "9f248493-a65e-4e81-8427-96129098c9ce",
+   "appeal": "가이아나의 역사를 소설 속 사건과 인물로 만나 보자.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.55,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "9fbece73-2ce0-4f81-9641-2bb6283a89a0",
+   "appeal": "재건을 향해 일한 사람들의 생애에서 내일의 뜻을 읽는다.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.65,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "a0025148-df8d-448d-9903-f1c49127feea",
+   "appeal": "다윈의 생애를 통해 과학자를 한 사람의 모습으로 읽는다.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.65,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "a00788a6-046b-4664-8f04-0b1e992e680f",
+   "appeal": "자연을 찍는 사진가의 글과 삶에서 지구를 보는 눈을 만난다.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.65,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "a0b92a3e-01f2-4da3-9e52-a4ff48ba27f6",
+   "appeal": "미국 남부의 흑인들을 소재로 한 짧은 이야기들을 읽는다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.55,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "a0e364f9-ae67-4bd0-84f9-10123615d719",
+   "appeal": "이모를 돌본다는 어린이 소설의 뜻밖의 상황을 만나 보자.",
+   "audience_fit": {
+    "child": 0.6,
+    "teen": 0.75,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "a1486385-729d-4553-a232-0e61ba60677f",
+   "appeal": "일차대전의 경험을 소설에서 마주하며 전쟁의 흔적을 읽는다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.55,
+    "adult": 0.8
+   },
+   "cautions": [
+    "무거운 주제(전쟁)"
+   ]
+  },
+  {
+   "id": "a14b5666-9987-4592-b40c-88bf7b7cf55b",
+   "appeal": "항구 관리인이라는 직업을 중심으로 한 소설을 만나 보자.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.55,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "a191bfa5-daf5-4a32-955e-5f8f34312eb5",
+   "appeal": "정직하지 않은 살인범을 노스 부부는 어떻게 살필까?",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.55,
+    "adult": 0.8
+   },
+   "cautions": [
+    "살인"
+   ]
+  },
+  {
+   "id": "a1a546a7-672d-41c4-95ca-8becbe041928",
+   "appeal": "미국 대통령 필모어의 생애와 선택을 전기로 읽는다.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.65,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "a25331ad-f5e5-4c0b-ab34-27ee9c5d0884",
+   "appeal": "전쟁 중 중국을 그린 단편들을 영어 번역으로 읽는다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.55,
+    "adult": 0.8
+   },
+   "cautions": [
+    "무거운 주제(전쟁)"
+   ]
+  },
+  {
+   "id": "a2fcf6f1-d2a2-4482-8084-1eba3cb1a0f7",
+   "appeal": "기사와 성을 통해 봉건시대의 생활을 알아보자.",
+   "audience_fit": {
+    "child": 0.55,
+    "teen": 0.8,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "a330caea-c613-42cd-ba61-0f1d33a967fa",
+   "appeal": "이십 세기 의학을 만든 여러 의사들의 삶을 만나 보자.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.65,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "a3aa0f6a-0769-4aba-b907-5098268f619c",
+   "appeal": "미국의 노예제를 소재로 한 소설에서 시대의 갈등을 읽는다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.55,
+    "adult": 0.8
+   },
+   "cautions": [
+    "무거운 주제(노예제)"
+   ]
+  },
+  {
+   "id": "a3c97671-4f40-4127-bbee-0b9734d19d0c",
+   "appeal": "러시아 작가 체호프의 생애와 창작의 시간을 따라간다.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.65,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "a409b773-34b2-4290-8dba-4966f04dddd0",
+   "appeal": "주당 일 달러라는 제목의 미식축구 이야기를 읽는다.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.75,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "a47004a3-a845-4c13-ad78-6e23019bc579",
+   "appeal": "예술을 남기면서도 외로움과 사랑을 갈구한 로트레크의 삶을 소설로 읽는다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.55,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "a4f45303-50f0-42d7-a090-23d76121cca5",
+   "appeal": "노스캐롤라이나를 배경으로 사냥꾼의 뿔피리라는 소설을 만난다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.55,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "a5d4fba0-c280-46e0-bc9e-cb3db445a0c6",
+   "appeal": "그레이시의 기억으로 만나는 싱클레어 루이스의 시간을 읽는다.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.65,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "a7462b69-927c-4e74-883c-5d471ae534c6",
+   "appeal": "일리노이 개척자 매서니의 삶에서 지역의 역사를 읽는다.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.65,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "a78d9bb7-666a-4750-b213-cc3a6b83db9c",
+   "appeal": "보스턴 사람들의 풍속을 조이 거리라는 소설로 만난다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.55,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "a8292a8f-86ad-4317-b940-8fe780112d30",
+   "appeal": "예술가들의 초상과 배경을 함께 읽는 전기를 만난다.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.65,
+    "adult": 0.8
+   },
+   "cautions": []
+  }
+ ]
+}

@@ -6,6 +6,7 @@
 import type { AnySeedSource } from '../seed-fetchers/types'
 
 export const SOURCING_GENRES = [
+  'fiction',
   'fantasy',
   'adventure',
   'mystery',
@@ -24,11 +25,13 @@ export const SOURCING_GENRES = [
   'philosophy',
   /** 시사 — Wikinews·Global Voices (⑧) */
   'current_affairs',
+  /** 자기계발·습관 — Zen Habits (⑫) */
+  'self_help',
 ] as const
 export type SourcingGenre = (typeof SOURCING_GENRES)[number]
 
-/** article = 기사·짧은 글(content_type article·chapter — 위키·뉴스·교과서 장) ⑧ */
-export const SOURCING_KINDS = ['book', 'picture_book', 'short_story', 'nonfiction', 'audiobook', 'article'] as const
+/** article = 기사·짧은 글(content_type article·chapter — 위키·뉴스·교과서 장) ⑧ · comic = 만화(content_type comic, 후보 제시까지만) ⑫ */
+export const SOURCING_KINDS = ['book', 'picture_book', 'short_story', 'nonfiction', 'audiobook', 'article', 'comic'] as const
 export const SOURCING_AUDIENCES = ['child', 'teen', 'adult', 'any'] as const
 export const SOURCING_RANKS = ['popularity', 'fit', 'recent', 'balanced'] as const
 export const SOURCING_AFTER = ['candidates_only', 'seed', 'enqueue'] as const
@@ -55,6 +58,8 @@ export interface SourcingRequest {
   audience: SourcingAudience
   level: { vLevelMin: number | null; vLevelMax: number | null }
   length: { minWords: number | null; maxWords: number | null }
+  /** 카탈로그 판의 발행연도·발행국. 최초 발표연도·저자 국적을 뜻하지 않는다. */
+  publication?: { minYear: number | null; maxYear: number | null; country: 'US' | null }
   rank: SourcingRank
   count: number
   sources: 'auto' | AnySeedSource[]
@@ -65,11 +70,12 @@ export interface SourcingRequest {
 
 export const MAX_COUNT = 20
 
-type Input = Partial<Omit<SourcingRequest, 'rights' | 'exclude' | 'level' | 'length'>> & {
+type Input = Partial<Omit<SourcingRequest, 'rights' | 'exclude' | 'level' | 'length' | 'publication'>> & {
   rights?: Partial<SourcingRights>
   exclude?: Partial<SourcingRequest['exclude']>
   level?: Partial<SourcingRequest['level']>
   length?: Partial<SourcingRequest['length']>
+  publication?: Partial<NonNullable<SourcingRequest['publication']>>
 }
 
 function oneOf<T extends string>(list: readonly T[], v: unknown, field: string, errors: string[], fallback: T): T {
@@ -140,6 +146,15 @@ export function normalizeSourcingRequest(
     minWords: intOrNull(input.length?.minWords, 'length.minWords', errors),
     maxWords: intOrNull(input.length?.maxWords, 'length.maxWords', errors),
   }
+  const publication = input.publication ? {
+    minYear: intOrNull(input.publication.minYear, 'publication.minYear', errors),
+    maxYear: intOrNull(input.publication.maxYear, 'publication.maxYear', errors),
+    country: input.publication.country ?? null,
+  } : undefined
+  if (publication) {
+    if (publication.country !== null && publication.country !== 'US') errors.push('publication.country: US 또는 null')
+    if (publication.minYear != null && publication.maxYear != null && publication.minYear > publication.maxYear) errors.push('publication: minYear > maxYear')
+  }
 
   const request: SourcingRequest = {
     utterance,
@@ -148,6 +163,7 @@ export function normalizeSourcingRequest(
     audience: oneOf(SOURCING_AUDIENCES, input.audience, 'audience', errors, 'teen'),
     level,
     length,
+    ...(publication ? { publication } : {}),
     rank: oneOf(SOURCING_RANKS, input.rank, 'rank', errors, 'popularity'),
     count,
     sources,

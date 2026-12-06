@@ -1,0 +1,612 @@
+{
+ "items": [
+  {
+   "id": "3747e474-2b8f-4beb-b120-302aec520154",
+   "appeal": "엄마를 잃은 심베그위레의 집에 새 변화가 찾아온다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.5,
+    "adult": 0.15
+   },
+   "cautions": [
+    "가족의 죽음"
+   ]
+  },
+  {
+   "id": "37490a87-ca22-4b73-87b1-fd5898c7bf85",
+   "appeal": "인공지능 규제를 안전의 근거와 보복의 관점에서 살펴보자.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.65,
+    "adult": 0.85
+   },
+   "cautions": []
+  },
+  {
+   "id": "374a8682-3ffd-415c-b789-f4286cff2280",
+   "appeal": "미나의 선생님은 배우는 일도 즐겁다는 것을 어떻게 보여줄까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.5,
+    "adult": 0.15
+   },
+   "cautions": []
+  },
+  {
+   "id": "374b6fd9-07c8-41c3-a734-8fac719c78f6",
+   "appeal": "같은 어린이 놀이를 적었는데 사람마다 거의 다른 까닭은?",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.65,
+    "adult": 0.85
+   },
+   "cautions": []
+  },
+  {
+   "id": "374d59c5-70d8-424b-8d84-01c55a6631b5",
+   "appeal": "갈색 토끼는 어떤 재치로 숲속 동물들을 구할까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.5,
+    "adult": 0.15
+   },
+   "cautions": []
+  },
+  {
+   "id": "3758684f-651a-4749-a49e-b28a907d4db3",
+   "appeal": "차갑게 얼린 분자를 전자현미경으로 보면 무엇이 보일까?",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.9,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "37626781-ddc0-4e4f-9879-b45ea93e64ec",
+   "appeal": "특별히 만든 조류가 물속 미세플라스틱을 거두어들인다.",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.9,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "3769aa1c-b236-4850-83cc-fe658a30c7f8",
+   "appeal": "세균끼리 주고받는 신호를 오래된 언어처럼 읽어보자.",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.9,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "37773ecd-9788-4507-97e7-e0f18e95edf5",
+   "appeal": "불소 공급이 끊기면 도시의 수돗물 관리는 어떻게 될까?",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.65,
+    "adult": 0.85
+   },
+   "cautions": []
+  },
+  {
+   "id": "3783ff19-4d51-42a0-b43d-a13b8258be9d",
+   "appeal": "술은 계획하고 조절하는 청소년의 뇌에 어떤 영향을 줄까?",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.9,
+    "adult": 0.65
+   },
+   "cautions": [
+    "음주"
+   ]
+  },
+  {
+   "id": "378d844b-f98e-4076-a6c9-63fe92afef55",
+   "appeal": "감당하기 벅찰 때 복잡한 일을 줄이는 연습을 해보자.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.65,
+    "adult": 0.85
+   },
+   "cautions": []
+  },
+  {
+   "id": "37977b02-d876-4f18-8d59-d7ecc4522eba",
+   "appeal": "동물원에 간 아나야는 아기 동물들이 좋아하는 것을 알아본다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.5,
+    "adult": 0.15
+   },
+   "cautions": []
+  },
+  {
+   "id": "37ad359e-765a-491c-a58c-414676c1c7ba",
+   "appeal": "아픈 타피와에게 선생님의 방문이 힘이 되어준다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.5,
+    "adult": 0.15
+   },
+   "cautions": []
+  },
+  {
+   "id": "37b1e2aa-6d9a-4c6c-a20a-c0011b11ea59",
+   "appeal": "유권자 명부를 다시 고치는 일은 누구를 투표에서 밀어낼까?",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.65,
+    "adult": 0.85
+   },
+   "cautions": []
+  },
+  {
+   "id": "37b3eb52-245e-4db5-af4f-adc275ac3957",
+   "appeal": "늘어나는 태양광 발전이 재생에너지 전환을 얼마나 앞당길까?",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.9,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "37bdc832-0a4f-45df-a3ac-d2b26552383b",
+   "appeal": "백신을 아프리카에서 직접 만들려면 어떤 기술 지식이 필요할까?",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.65,
+    "adult": 0.85
+   },
+   "cautions": []
+  },
+  {
+   "id": "37c1a349-1e97-42dd-a71b-1eea55cac22c",
+   "appeal": "박쥐 아자오는 새일까 쥐일까? 이야기 속 물음을 따라가자.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.5,
+    "adult": 0.15
+   },
+   "cautions": []
+  },
+  {
+   "id": "37c849f9-07b6-4bd2-aa24-a3cde3814100",
+   "appeal": "갑자기 나타났다는 제목에서 뜻밖의 사건을 기대해 보자.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.7,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "37d643d3-fd23-4abc-8e21-a60a23bdf868",
+   "appeal": "왕을 만드는 스카라무슈라는 이름이 권력과 모험을 떠올리게 한다.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.7,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "37d73510-9345-497d-bfc5-8ca8121e8364",
+   "appeal": "맥스 캐라도스가 마주하는 수수께끼들을 추리로 만나보자.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.7,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "37ebf502-c0e0-4213-a992-20b2652e9b8f",
+   "appeal": "알을 낳을 안전한 곳을 찾는 암탉의 질문을 따라가자.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.5,
+    "adult": 0.15
+   },
+   "cautions": []
+  },
+  {
+   "id": "37f00cc6-6eca-4ede-a777-61eb109f823f",
+   "appeal": "물속 독성 비소를 붙잡는 금속의 힘을 알아보자.",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.9,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "37f7db73-494e-45ba-8798-c85c31665088",
+   "appeal": "운동을 다시 시작할 때 복잡함 대신 단순한 강약을 써보자.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.65,
+    "adult": 0.85
+   },
+   "cautions": []
+  },
+  {
+   "id": "37fff6af-b671-4278-86f1-0382b9e7abb8",
+   "appeal": "강물을 둘러싼 인도의 외교와 생태 전략은 함께 갈 수 있을까?",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.65,
+    "adult": 0.85
+   },
+   "cautions": []
+  },
+  {
+   "id": "3800e8b9-ecd1-46dc-bb86-64e0d205f1d6",
+   "appeal": "돌아온 불도그 드러먼드에게 어떤 사건이 기다릴까?",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.7,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "3801aaf8-323f-4a21-af5c-7e78a0db94ed",
+   "appeal": "초록 생강이라는 제목이 어떤 낯선 이야기를 품을까?",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.7,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "380316ce-5d24-4436-a3c4-b80c8a32376d",
+   "appeal": "아마존의 바이러스가 퍼질 때 새 위험을 어떻게 알아챌까?",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.65,
+    "adult": 0.85
+   },
+   "cautions": [
+    "감염병 사망"
+   ]
+  },
+  {
+   "id": "3803b378-ce6b-40a1-a551-b04a0718743c",
+   "appeal": "몸과 상황에 맞춰 습관의 강도를 조절할 수 있을까?",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.65,
+    "adult": 0.85
+   },
+   "cautions": []
+  },
+  {
+   "id": "3804246c-a146-42fe-b946-0032b8c545ee",
+   "appeal": "모든 것을 안다고 자랑하는 친구와 란다이 연극 연습을 지켜보자.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.5,
+    "adult": 0.15
+   },
+   "cautions": []
+  },
+  {
+   "id": "38047156-bdd2-4f27-9c16-61e20cbf799c",
+   "appeal": "첫 비행을 혼자 해내는 어린 독수리의 날개를 따라가자.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.5,
+    "adult": 0.15
+   },
+   "cautions": []
+  },
+  {
+   "id": "380fc6bb-584f-4ed3-8ae1-34152a784c76",
+   "appeal": "가축을 살찌우는 항생제 사용을 줄이면 누구를 지킬 수 있을까?",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.65,
+    "adult": 0.85
+   },
+   "cautions": []
+  },
+  {
+   "id": "3810230f-2279-4922-bdae-fec225d53162",
+   "appeal": "기억을 지운다는 이름의 여정을 철학적 시선으로 따라간다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.65,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "38177181-87aa-45b5-bf0e-b6d88f34dc48",
+   "appeal": "작은 폐종양을 더 일찍 찾는 영상 기술은 어떻게 작동할까?",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.65,
+    "adult": 0.85
+   },
+   "cautions": []
+  },
+  {
+   "id": "381ec812-3c4b-4afe-ae7b-b1fa74bf812f",
+   "appeal": "기후 때문에 집을 떠난 사람을 난민이라 부를 수 있을까?",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.65,
+    "adult": 0.85
+   },
+   "cautions": []
+  },
+  {
+   "id": "3822be61-3da1-4a08-b4ca-f74a3f38b627",
+   "appeal": "아빠가 가져온 바나나로 온 가족이 맛있는 시간을 보낸다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.5,
+    "adult": 0.15
+   },
+   "cautions": []
+  },
+  {
+   "id": "38393e73-c657-48d1-a996-53d4d65d81e5",
+   "appeal": "광산 탐사를 다시 허용하는 정부 결정의 배경을 살펴보자.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.65,
+    "adult": 0.85
+   },
+   "cautions": []
+  },
+  {
+   "id": "38451e6d-0c00-492a-a339-fd36dea27f7b",
+   "appeal": "싸고 간단한 도구로 신생아의 저혈당 위험을 빨리 알 수 있다면?",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.65,
+    "adult": 0.85
+   },
+   "cautions": []
+  },
+  {
+   "id": "38496855-21ea-4e32-a923-8d1cc4eae062",
+   "appeal": "생식 건강 정보를 플랫폼이 가릴 때 이용자는 무엇을 잃을까?",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.65,
+    "adult": 0.85
+   },
+   "cautions": []
+  },
+  {
+   "id": "384f8b03-543b-4709-9464-e412413cdedc",
+   "appeal": "빠르게 달라지는 삶의 불확실성을 파도처럼 타볼 수 있을까?",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.65,
+    "adult": 0.85
+   },
+   "cautions": []
+  },
+  {
+   "id": "38581194-2443-4832-af0b-62731c387c7f",
+   "appeal": "그림 속 곤충과 동물, 새가 몇인지 함께 세어보자.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.5,
+    "adult": 0.15
+   },
+   "cautions": []
+  },
+  {
+   "id": "3863fb45-635e-462a-92d5-57e8bb5632e0",
+   "appeal": "장밋빛 삶이라는 제목에 액션과 씁쓸한 희망이 어우러진다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.65,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "386c0ccd-f769-415f-a99f-de9463f370ba",
+   "appeal": "서로 떨어진 데이터 점들을 연결하면 어떤 모양이 드러날까?",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.9,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "386d3443-5dfa-4551-8a65-25d45c0b5be1",
+   "appeal": "영어 낱말에 에스를 붙이면 하나가 여럿이 된다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.5,
+    "adult": 0.15
+   },
+   "cautions": []
+  },
+  {
+   "id": "387139ef-5a05-4c8f-a190-cc90042a7f28",
+   "appeal": "장기 이식 전 몸과 마음을 준비하는 과정을 살펴보자.",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.9,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "38767c76-e956-4d77-b1cd-1e0469ae3533",
+   "appeal": "먹을 곤충이 사라진 도마뱀과 친구 거미는 어디로 갈까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.5,
+    "adult": 0.15
+   },
+   "cautions": []
+  },
+  {
+   "id": "387e42ee-9a0c-4f85-bf1d-7d617b50b9c5",
+   "appeal": "칩스 선생님과 어린 웨이브니의 만남을 이야기로 읽어보자.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.7,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "387eaa3c-0308-492d-bccb-1886ceb301d1",
+   "appeal": "위기가 닥치면 이주 노동자의 권리는 누가 지켜줄까?",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.65,
+    "adult": 0.85
+   },
+   "cautions": []
+  },
+  {
+   "id": "38887fef-918a-443d-93b8-93cf449ed6e6",
+   "appeal": "검은 백조라는 이미지가 어떤 모험과 만날지 살펴보자.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.7,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "38888385-3ce7-4582-b625-25f3849e593c",
+   "appeal": "반복해 사법 제도를 겪는 젊은 여성에게 어떤 도움이 필요할까?",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.65,
+    "adult": 0.85
+   },
+   "cautions": []
+  },
+  {
+   "id": "388c73d6-692d-49ad-bb83-ecab2bb8c482",
+   "appeal": "호주 정치에서 민족주의와 권위주의가 힘을 얻는 까닭을 읽는다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.65,
+    "adult": 0.85
+   },
+   "cautions": []
+  },
+  {
+   "id": "388dfc13-cb69-4b4a-a8a9-ab409284f420",
+   "appeal": "농업 정책이 공기와 식탁, 물의 문제를 함께 만들 수 있을까?",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.65,
+    "adult": 0.85
+   },
+   "cautions": []
+  },
+  {
+   "id": "3891ab83-9a8c-42d4-921c-f73fbe879861",
+   "appeal": "학교 심리전문가는 학생의 사회·정서 역량을 어떻게 도울까?",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.45,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "38981857-a2a5-4abd-967e-618712fcffb6",
+   "appeal": "종양 안에 산소가 얼마나 있는지가 치료에 왜 중요할까?",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.9,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "38ad2975-01be-4fbc-838a-fb656772d730",
+   "appeal": "아바나를 떠나는 사람의 목소리로 도시와 이별을 만난다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.65,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "38d500b2-d0c9-4f12-a91d-a4285680297e",
+   "appeal": "야생 토마토가 조상의 성질로 되돌아가는 듯 보이는 이유는?",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.9,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "38deca1e-e348-4fc6-8c39-4dfaedea906d",
+   "appeal": "불어난 강을 건너려다 생길 위험을 이야기로 배워보자.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.5,
+    "adult": 0.15
+   },
+   "cautions": [
+    "익사 위험"
+   ]
+  },
+  {
+   "id": "38f52b1b-2297-408c-bc57-07b06b7d9508",
+   "appeal": "높은 관세가 인도 수출의 발목을 잡는 까닭을 살펴보자.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.65,
+    "adult": 0.85
+   },
+   "cautions": []
+  },
+  {
+   "id": "38fcf1c4-bb50-4c82-8025-61ee20200495",
+   "appeal": "여우의 도끼와 두 새가 얽힌 옛이야기를 들어보자.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.5,
+    "adult": 0.15
+   },
+   "cautions": []
+  },
+  {
+   "id": "3912f07d-24a8-42e2-a2c3-1a8835e2a503",
+   "appeal": "민감한 사람은 모든 느낌을 더 강하게 경험하는 걸까?",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.65,
+    "adult": 0.85
+   },
+   "cautions": []
+  },
+  {
+   "id": "39138887-f2c9-4fb5-9075-2ba7976b11fb",
+   "appeal": "전기차가 실제로 줄이는 온실가스는 얼마나 될까?",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.9,
+    "adult": 0.65
+   },
+   "cautions": []
+  }
+ ]
+}

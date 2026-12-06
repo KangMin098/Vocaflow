@@ -1,0 +1,37 @@
+{
+  "utterance": "고등학생이 좋아할 백룸 이야기 추천해줘 5편",
+  "kind": "short_story",
+  "genres": [
+    "horror"
+  ],
+  "audience": "teen",
+  "level": {
+    "vLevelMin": null,
+    "vLevelMax": null
+  },
+  "length": {
+    "minWords": null,
+    "maxWords": null
+  },
+  "rank": "popularity",
+  "count": 5,
+  "sources": [
+    "backrooms_wiki"
+  ],
+  "rights": {
+    "market": [
+      "KR",
+      "US"
+    ],
+    "commercial": true,
+    "derivatives": true,
+    "allowShareAlike": true,
+    "allowKrOnly": true
+  },
+  "exclude": {
+    "alreadyInLibrary": true,
+    "authors": [],
+    "titles": []
+  },
+  "after": "candidates_only"
+}

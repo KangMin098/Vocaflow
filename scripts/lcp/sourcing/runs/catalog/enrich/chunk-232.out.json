@@ -1,0 +1,625 @@
+{
+ "items": [
+  {
+   "id": "85973e56-c4ce-47e2-83bb-d726d2a5ebf1",
+   "appeal": "완벽한 정육면체 하나 — 평범한 도형이 이야기 속에서 왜 불길한 수수께끼가 되는지 따라간다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.5,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "8597516c-2564-4511-b9b3-8a51933b9469",
+   "appeal": "'질병'이라 불리는 존재 — 백룸의 방랑자들을 서서히 갉아먹는 이것은 병일까, 생명체일까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.45
+   },
+   "cautions": [
+    "공포"
+   ]
+  },
+  {
+   "id": "85993928-8a7c-4203-953d-41a7b3881b03",
+   "appeal": "러시아가 나토 회원국을 공격하면 발트해가 닫힌다 — 에스토니아 외무장관의 경고가 뜻하는 것.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "859e97c4-63eb-427f-bc2f-93d855d54246",
+   "appeal": "안드로메다에서 돌아오던 사라의 우주선이 갑자기 멈춘다. 우주에 우리만 있는 게 아니라면?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.3,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "85aa8847-e955-4471-858c-b3842b3f8eb4",
+   "appeal": "비에 진흙탕이 된 길에서 미끄러져 신발이 찢어진 캄라. 새 신발을 얻을 수 있을까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "85afa069-8423-4598-b582-cf2b639abeeb",
+   "appeal": "영국 여왕에게도 '아니요'라고 말한 고집 센 여인 — 벵골의 작가이자 자선가 나와브 파이줌네사.",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.35,
+    "adult": 0.15
+   },
+   "cautions": []
+  },
+  {
+   "id": "85dce709-7f4d-4343-90f3-48731f4cba5d",
+   "appeal": "마틴 맥비의 날카로운 눈썰미 — 1920년대 펄프 잡지풍의 추리 단편.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.55
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "85ddcd5b-11d5-4c24-9959-82f05beb3305",
+   "appeal": "내 건강 기록을 연구에 다시 써도 될까? '공익'이란 무엇인지 정하는 기준을 OECD가 정리한다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.25,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "85e95b8a-c717-438c-9361-fc44eac3efdc",
+   "appeal": "동물들이 할 수 있는 걸 우리도 할 수 있을까? 아이들과 동물이 서로의 능력을 견주어 본다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "85ef3770-eb66-42e8-9076-8fea063b6a0e",
+   "appeal": "옛날에는 세상 모든 새가 하얬다. 마법 할아버지는 새들에게 어떻게 색을 입혔을까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "85f9b771-4d1a-4d40-bddf-37fc51f639cd",
+   "appeal": "대학에 가는 여성은 늘었지만, 무엇을 전공하는지는 얼마나 바뀌었을까? 숫자로 본 변화.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "86001507-5b9f-4a36-bb64-07288e449529",
+   "appeal": "지도가 닿지 않는 곳들 — 지도 바깥 공간에 대한 기묘한 기록.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.55,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "860f6855-1d9c-44da-b1fc-72b974605fd4",
+   "appeal": "버스 확장을 멈추자면서 한 지역만 예외로 하자는 시의원 — 인터뷰 전문으로 그 이유를 확인한다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.15,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "86148c47-2071-40cf-a68c-09b4c07f901c",
+   "appeal": "탄소 중립으로 가는 길에 정부는 어떤 산업을 밀어줘야 할까? 녹색 산업정책의 득과 실.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.25,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "861c380a-4332-424c-8607-e472a81ad22e",
+   "appeal": "미래 세계를 정복하려는 불꽃의 여인 — 『화성 오디세이』의 와인바움이 그린 신화 같은 SF.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": [
+    "폭력",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "8621d0be-8ad9-4cc1-b631-e897b74f9f56",
+   "appeal": "새롭게 '개선된' 놀이공원 엔터테인랜드 — 즐거운 이름 뒤에 무엇이 도사리고 있을까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.4
+   },
+   "cautions": [
+    "공포"
+   ]
+  },
+  {
+   "id": "862652e4-e73e-452d-8d4c-81536c74c20e",
+   "appeal": "서아프리카에 탄저병이 퍼진다. 백신 자금이 왜 시급한지 현장에서 짚는다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "8626f9fc-a92f-4ddc-8f0b-69adafe082a6",
+   "not_a_work": true,
+   "why": "후원 감사 공지"
+  },
+  {
+   "id": "862930d5-542e-44c6-a5e4-4ffa4c3f21e2",
+   "appeal": "익살맞은 그림 친구들과 함께 몸의 각 부분 이름을 배운다.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "862fc543-6184-4536-8162-7a853fe17804",
+   "appeal": "충동구매가 멈춰지지 않는다면? 순간의 욕구를 다루는 구체적인 연습.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "863df5f5-2cd6-4165-b1ad-11fd959d1556",
+   "appeal": "초보 마법사를 위한 실용 안내서 — 진지한 설명서의 형식에 숨은 장난스러운 이야기.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "865e446c-3880-441d-9378-9f806cc3076b",
+   "appeal": "모든 것을, 심지어 나쁜 생각까지 함께 나누는 다섯 바보 — 그들은 결국 어떤 꼴이 될까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.25,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "8666305e-ac7b-4166-85f6-fa2ab124476e",
+   "appeal": "항생제만으로는 부족하다. 몸에 이로운 작은 세균이 위험한 세균을 물리칠 수 있을까?",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.65,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "86689f0d-8f12-4008-9446-f108b5bf3bce",
+   "appeal": "폭풍 뒤 무지개처럼, 힘든 일을 겪은 뒤 오히려 성장할 수 있을까? '외상 후 성장'의 심리학.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.7,
+    "adult": 0.55
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "866ca67e-5974-4ec8-84b7-173d3a2d544a",
+   "appeal": "집에 가고 싶은 그리나는 오히려 점점 멀어진다. 그리나는 어떻게 돌아올까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.15,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "8683bcc1-62ab-4d1e-bc75-84141ce768b4",
+   "appeal": "고대 바빌론의 돌에서 나온 배가 현대인을 끌어들인다 — 메리트의 몽환적 모험 판타지.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.55,
+    "adult": 0.6
+   },
+   "cautions": [
+    "폭력",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "868b89c2-642f-4287-b27f-93ea7bf6fdc0",
+   "appeal": "우주를 사랑하는 그레이스가 삼촌과 함께 지구 닮은 행성 케플러로 간다. 그곳은 어떤 곳일까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "86951757-9c88-4c8a-80a7-34f494dd9c7f",
+   "appeal": "물을 찾아 정든 집을 떠나야 하는 알리시. 큰 구름은 가족에게 무엇을 가져다줄까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.25,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "86a01993-4f2a-4c07-a5cf-1e2eb0849c12",
+   "appeal": "금속이 가득 든 광석 덩어리는 땅속 어디서, 어떻게 만들어질까?",
+   "audience_fit": {
+    "child": 0.45,
+    "teen": 0.6,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "86a7460e-d879-4c90-800a-3220dd779e78",
+   "appeal": "지상 20km 하늘에 떠서 인터넷을 뿌리는 장치 — 외딴 마을까지 연결할 수 있을까?",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.65,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "86bb4540-4534-47a6-a4a5-40ad0689b022",
+   "appeal": "사과 한 알이 꽃에서 열매가 되기까지 — 처음부터 끝까지를 노래하는 짧은 시.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "86bbd893-55aa-43eb-bb1c-0800973e1e40",
+   "appeal": "이국의 날짜로 기록된 또 하루 — 다른 세계의 일지를 이어 읽는다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.45,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "86c78f82-2080-4f36-adc3-efc38ab6cc58",
+   "appeal": "내일까지 '우리 할아버지' 그림을 내야 하는데 이사는 할아버지를 본 적이 없다. 어떻게 그릴까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "86ccf491-2800-4d2e-b1f1-561090d98323",
+   "appeal": "평범한 호주 마을에 천사가 떨어졌다? 『인피니트 오브』 작가 얼 콕스의 풍자 단편.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.55
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "86dd117a-c531-4a22-9364-499a09c49dfe",
+   "appeal": "양을 치던 키르티푸르 아이들이 진흙으로 빚은 호랑이 — 네팔 바그 바이라브 사원의 전설.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.25,
+    "adult": 0.15
+   },
+   "cautions": []
+  },
+  {
+   "id": "86fc47cc-f7b4-44cc-b138-4e6c6c3625a8",
+   "appeal": "게임에서 이기려면 상대가 어떻게 생각할지 알아야 한다. 수학이 결정을 돕는 방법, 게임 이론.",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.75,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "8712e570-ae63-4a1a-8903-6ca18bbf1cf3",
+   "appeal": "쥐가오리가 헤엄치면 물고기들이 따라 붙는다. 움직이는 작은 생태계의 비밀.",
+   "audience_fit": {
+    "child": 0.55,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "871b3a73-868b-4232-9473-2aabde962af0",
+   "appeal": "남극 얼음은 아래에서도 녹는다. 땅속 열이 거대한 빙상을 어떻게 움직이는지 알아본다.",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.65,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "872690a6-0bce-42d7-ae87-62a688b9a367",
+   "appeal": "과학자들은 눈에 안 보이는 세균을 어떻게 키우고 관찰할까? 실험실 배양의 모든 것.",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.65,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "8736db0c-fd9c-426a-b4f5-9bdf6093e858",
+   "appeal": "깊이 들이켜라 — 미지의 힘에 이끌린 사람들의 펄프 SF 모험.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "873cef19-6053-493a-851d-cc5c474e6cbb",
+   "appeal": "점심 종이 울리면 소년들은 모든 것을 멈춘다. 그 종소리는 무엇을 뜻할까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "873e683b-548d-42df-94e3-016ba48782d3",
+   "appeal": "숲을 탐험하던 매그놀리아가 초록 친구들을 만난다. 그들은 무엇을 하고 있을까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.1,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "8754a8c9-f7c5-443c-b1cb-4d75d16eeebd",
+   "appeal": "큰 파도에 배가 뒤집힌 네 어부. 구명조끼를 입은 사람과 아닌 사람의 운명이 갈린다.",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.3,
+    "adult": 0.15
+   },
+   "cautions": []
+  },
+  {
+   "id": "8759d2ef-92c3-47a6-a67f-8b0df524b118",
+   "appeal": "모든 건 펄쩍 뛰는 데서 시작된다! 작은 씨앗 카나가 뿌리 내릴 자리를 찾아 떠난다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "876052c9-9338-49ee-9484-0994ba3481c4",
+   "appeal": "배은망덕한 주인을 떠나 힘을 합친 늙은 동물 넷 — 그들의 탈출은 성공할까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "8763bd7f-35a4-451c-b890-6d044462365b",
+   "appeal": "딱히 해야 할 일이 없는 시간, 우리는 그걸 어떻게 흘려보낼까? 하루를 의도적으로 쓰는 법.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "8765f939-d9a0-4213-b89a-dd22f73402e5",
+   "appeal": "저승 강의 블루스 — 어둡고 쓸쓸한 분위기가 감도는 짧은 이야기.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "8774dde9-d083-4ee8-894a-bb1287ff00a9",
+   "appeal": "세균을 먹는 백신으로 대장암과 싸운다? 면역계를 깨우는 새 접근.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "8779665e-735e-425d-90a2-192f7930ebbf",
+   "appeal": "한 번도 아이가 없던 여인에게 아이가 생기지만 곧 잃는다. 그 뒤에 무슨 일이 일어날까?",
+   "audience_fit": {
+    "child": 0.7,
+    "teen": 0.3,
+    "adult": 0.15
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "877c9da1-84af-4d48-9d4c-4dcb8dea286b",
+   "appeal": "어린 마녀 페퍼와 고양이 캐럿의 여름 특집 — 더위 속에서 벌어지는 짧은 소동.",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.55,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "877f8122-84b8-4f68-8765-cb641f210591",
+   "appeal": "몽골 초원의 악령 에를릭을 섬기는 무리와 맞서는 모험 — 기에시의 이국적 펄프 소설.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력",
+    "인종·민족 고정관념"
+   ]
+  },
+  {
+   "id": "8787606d-7402-46ff-9781-66a795c405d5",
+   "appeal": "내가 당연히 믿는 생각이 정말 맞을까? 믿음을 하나씩 꺼내 살펴보는 연습.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "87a4d81b-a39e-4197-869e-c9296abd48b9",
+   "appeal": "남아공 세쿤다 에너지 단지의 대기오염이 사람을 죽인다 — 한 연구 보고서의 추산.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "87a5bba5-401b-40cf-af1f-5cbafb5a782f",
+   "appeal": "담배 회사는 향 첨가 제품으로 청소년을 노린다. 이를 막는 데 AI가 어떻게 쓰일까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.55,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "87b75a1b-e89a-42ad-a384-0ad75db8ced2",
+   "appeal": "운동 뒤 지치고 쑤신 날, 쉬는 것이 왜 생각보다 중요한지 돌아본다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "87c3f551-a1a9-4d8a-96d1-9e377d5fc9cf",
+   "appeal": "해밀턴 새 시장 당선인이 비서실장을 뽑았다. 이 인사가 시정에 무엇을 예고할까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.15,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "87c57cbc-3f04-42d3-8f32-3fea21ab9a83",
+   "appeal": "집에서 걸어서 15분 안에 학교·가게·병원이 있다면? '15분 도시'가 지구를 건강하게 하는 이유.",
+   "audience_fit": {
+    "child": 0.45,
+    "teen": 0.7,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "87d0fc7c-df3d-4cfe-b503-328ad988814b",
+   "appeal": "배고픈 애벌레는 날마다 먹고 또 먹는다. 그러다 어떻게 될까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "87daa001-562d-4794-9d2e-511453c6ea3e",
+   "appeal": "여러 꽃이 핀 정원에 곤충들이 찾아온다. 누가 어떤 꽃을 좋아할까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "87e439f2-dbd4-49ea-9303-7d25534eab22",
+   "appeal": "날개 없이도 날 수 있다는 세 소녀 — 그들은 어떻게 '날까'?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  }
+ ]
+}

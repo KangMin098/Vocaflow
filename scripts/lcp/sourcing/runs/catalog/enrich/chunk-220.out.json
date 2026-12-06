@@ -1,0 +1,618 @@
+{
+ "items": [
+  {
+   "id": "6fd1c131-6e99-43f2-b009-4147e4022b3a",
+   "appeal": "야키와 친구들이 맛있는 람부탄을 찾아 나섰다가 위험을 만난다. 어떻게 빠져나올까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "6fd4fbb3-4b57-4107-bee9-2eac764f4cb5",
+   "appeal": "도시가 검은 스모그로 뒤덮였을 때, 꽃 방귀가 해결책이 될 수 있을까? 엉뚱하고 유쾌한 환경 그림책.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "6fd5f335-eb97-4bf5-9425-0238136babf5",
+   "appeal": "미국의 해산물 낭비는 생각만큼 심하지 않았다? 기존 추정치를 뒤집은 새 연구.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "6fe2d5c5-821e-4a2c-a64e-3eae13dc8b40",
+   "appeal": "모기는 노래할까? 물리면 무슨 일이 생길까? 모기와 질병을 알려 주는 그림책.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.1,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "6ff3cf45-e9d0-40e3-a85e-85b77c5d840e",
+   "appeal": "쿠바와 베네수엘라 강에서 암과 관련된 미세플라스틱이 발견됐다. 남미 강물이 품은 위험.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "6ff70dc4-1a7e-445a-82d9-bf3f3ad00098",
+   "appeal": "EU 여러 나라의 기술 전략에서 무엇을 배울 수 있을까? 효과적인 직업 역량 정책의 교훈 요약.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "6ff7af12-1a2b-427c-80ee-a41a3568bf9a",
+   "appeal": "큰 언니들처럼 넷볼을 하고 싶은 나나. 던지고 돌고 연습하는 꿈의 과정.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "700a1aec-0f90-45f1-9875-15c1a1cef9b9",
+   "appeal": "플로리다 공화당이 TV 방송을 검열하려 낸 소송이 실패했다. 언론 자유 단체의 입장문.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.25,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "701ca227-cc8d-41ad-ac2f-7c81ed4eb8e5",
+   "appeal": "고래와 돌고래는 왜 해변에 올라와 갇힐까? 그리고 사람은 어떻게 도울 수 있을까?",
+   "audience_fit": {
+    "child": 0.7,
+    "teen": 0.65,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "7034d733-5089-46b8-8c9b-3ff857a94998",
+   "appeal": "못되게 굴면 정작 필요할 때 친구가 없다! 바위너구리들과 사향고양이의 에티오피아 우화.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.1,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "703e8f0a-6c1a-4b62-876b-6148af87e0ad",
+   "appeal": "부지런한 개미와 게으른 나비, 비 오는 계절이 오면 누가 웃을까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "704fe858-a7de-4bd8-a76c-27b92ed7e538",
+   "appeal": "이야기할 사람이 있다는 것만으로 성소수자 청소년의 마음 건강이 나아진다. 관계의 힘을 다룬 연구.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "7051160d-506c-492c-a9db-3673ad6d85a8",
+   "appeal": "뇌전증이 있는 아이는 학교에서 무엇이 어려울까? 배움에 미치는 영향과 도울 방법.",
+   "audience_fit": {
+    "child": 0.55,
+    "teen": 0.65,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "705cdd8e-a644-4d58-b3c9-c7ce80fd00c2",
+   "appeal": "네팔의 전 국왕이 다시 왕좌를 꿈꾼다? 군주제 지지 세력의 부상과 혼란을 짚는다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "706976c1-3c49-41e5-8e62-d13c3b4ac97a",
+   "appeal": "유전체 데이터는 생명의 설계도일까, 추상화일까? 유전 정보 해석의 불확실성을 묻는다.",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.65,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "707d6ec6-0db0-405a-b460-d98cf8bc734e",
+   "appeal": "기후에 강한 작물을 키우려면 종자은행이 필요하다. 아프리카 농업 다양성을 지키자는 주장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "707faad9-a970-4873-831c-f1caecb8e4cd",
+   "appeal": "사람마다 말이 다르듯 새들도 종마다 노래가 다르다. 새 노래는 무엇 때문에 진화할까?",
+   "audience_fit": {
+    "child": 0.65,
+    "teen": 0.65,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "708a201f-8d39-429b-8ce4-5ba2075b7166",
+   "appeal": "눈은 멀었지만 지혜로운 판데가 아욤을 만나 결혼하기까지. 나이지리아 민담.",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "708c3541-1ee7-47eb-907e-9115992dcec2",
+   "appeal": "나이 든 뇌도 활력을 유지할 수 있을까? 뇌 에너지 대사를 시뮬레이션한 연구.",
+   "audience_fit": {
+    "child": 0.45,
+    "teen": 0.65,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "70965a11-a06a-4912-9bcf-3a7a1253d054",
+   "appeal": "흑단 지팡이를 둘러싼 수수께끼. 찰리 챈 작가 비거스의 초기 단편.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.45,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "7096de01-cefc-4cbb-b1d6-5ecdc5af9593",
+   "appeal": "중립국 외교관 사이에서 벌어진 살인. 2차대전 중 쓰인 훌버트 푸트너의 추리.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.45,
+    "adult": 0.6
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "70b35b5e-d230-4329-9f0f-fc915c104a4e",
+   "appeal": "새로운 곳을 걷는 게 모험인 아난드 씨. 오늘은 어떤 일이 생길까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "70b77565-e307-4614-b4bf-3bc0a192d70d",
+   "appeal": "왜 호주엔 코알라가, 스페인엔 다람쥐가 살까? 대륙의 고립이 진화를 갈라놓은 방식.",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.65,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "70bd3e25-7c7e-4c10-b6a2-36b78fa1d3c8",
+   "appeal": "델리의 꽉 막힌 도로에서 오토릭샤가 하늘로 날아오른다! 마법 같은 드라이브.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "70c05000-4582-4a42-a34e-cf2547d3138b",
+   "appeal": "반딜레가 친구 생일 깜짝 선물로 케이크를 준비했는데, 케이크가 날아가 버렸다!",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "70c774f6-b62d-4464-9a07-8a5715802ebc",
+   "appeal": "9·11 이후 정부 감시 권한은 비밀리에 커졌다. 비밀의 방에서 무슨 일이 있었나를 짚는 대담.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "70d47227-45d4-4725-8117-47f61d57d6eb",
+   "appeal": "하얀 눈과 검은 바다는 햇빛을 다르게 돌려보낸다. 반사율 '알베도'가 온난화와 어떻게 연결될까?",
+   "audience_fit": {
+    "child": 0.6,
+    "teen": 0.7,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "70d549f4-2d4f-43ed-b377-841e3ee9a20e",
+   "appeal": "9·11 구조 대원들의 만성 PTSD는 뇌를 어떻게 바꿨을까? 뇌 영상 연구 결과.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.65
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "70d776ff-5581-492b-bead-4443becd0cae",
+   "appeal": "조경사 자격 과정용 식물 식별·생육 조건 교재. 현장에서 식물을 알아보는 법을 체계적으로 익힌다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.15,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "70db3a83-4924-497d-b307-3e487c16a822",
+   "appeal": "새 TV에 빠져 친구들과 놀지 않던 부할리, 도둑이 든 뒤 깨닫게 되는 것은?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "70dce9d5-fb9c-4746-8a09-f72522934397",
+   "appeal": "해밀턴 시장 후보에게 던진 20가지 질문, 그 답변 전문. 지역 정치의 쟁점을 한눈에.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "70e6e7b4-4c73-4334-b98c-d15bc69ba896",
+   "appeal": "소심한 남자가 '생강'처럼 톡 쏘는 사건에 휘말린다. 아서 모리슨의 유머 단편.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.4,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "70e988ca-6e4b-43f0-b202-4117e9dbc1f6",
+   "appeal": "남이 나를 어떻게 볼지 너무 걱정하는 걸까? 청소년의 평판 걱정을 다룬 심리 연구.",
+   "audience_fit": {
+    "child": 0.55,
+    "teen": 0.8,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "70ea3707-475c-4b68-866f-d708f7b1c156",
+   "appeal": "결혼식 하객 속에 숨은 사연. 가이 부스비의 짧은 이야기.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "71025a4c-e927-464c-963b-7b8100159224",
+   "appeal": "인도 내무장관이 의회에서 반무슬림 비하어를 쓰고 의원들이 환호했다. 정치 언어의 추락을 보도한다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": [
+    "인종·민족 고정관념"
+   ]
+  },
+  {
+   "id": "7106de05-90bd-4fbf-b1df-56af0d8c8a33",
+   "appeal": "말라위에서 개 450마리가 죽었다. 원인으로 지목된 곰팡이 독소 아플라톡신은 무엇인가.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.45,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "710743f9-c617-415e-a024-3a5fd22d81c4",
+   "appeal": "아우렐리아, 앙젤리크, 두 이름에 얽힌 우주적 범죄 이야기.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.55,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "7108cc0b-da66-4865-bd56-69c32fdb77f4",
+   "appeal": "가상의 심장으로 치료법을 미리 시험한다면? 디지털 트윈이 생명을 구하는 방식.",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.7,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "7111f96e-cf1f-423f-8480-b872fda73288",
+   "appeal": "강이 거미줄처럼 얽힌 방글라데시. 강은 아이에게 무엇을 가르쳐 줄까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.1,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "71134f13-982b-4f48-b818-d7b265ceb675",
+   "appeal": "습관을 만들 때 '0'에서 다시 시작하는 연습. 실패한 날을 다루는 짧은 에세이.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.45,
+    "adult": 0.75
+   },
+   "cautions": []
+  },
+  {
+   "id": "712cd9d5-0de5-4f6b-ac4f-1f2bff4bcdc3",
+   "appeal": "성인 학습자를 위한 기초 수학 3권. 분수 등 기초 연산을 차근차근 익힌다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.25,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "71365106-88c8-42f2-b2b4-0ceec1d09d49",
+   "appeal": "물이 넉넉한 곳에서 자란 '응석받이' 나무가 오히려 가뭄에 더 약하다? 뜻밖의 연구 결과.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "71450f89-2e52-48ee-aa2f-147d1bec5589",
+   "appeal": "인도 정부가 여성·아동 건강 대신 다른 곳에 힘을 쏟으며 1차 의료가 흔들린다는 비판.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.25,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "71473ec2-40c3-4f44-b855-ac1f2c19531f",
+   "appeal": "20년 전보다 남들 눈에 띄고 싶어 하는 사람이 줄었다. 무엇이 달라졌을까?",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.6,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "714f73b5-3489-4e2d-a85b-8206b89288a3",
+   "appeal": "에스토니아가 러시아 국경을 닫으면서 가족들이 갈라졌다. 언제 다시 만날지 모르는 사람들의 이야기.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "714fbf99-3e53-46ef-83b1-b47e0384bc4d",
+   "appeal": "프랑스 외인부대의 기병 장교가 사하라에서 펼치는 모험. 『보 제스트』 속편.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.6
+   },
+   "cautions": [
+    "폭력",
+    "인종·민족 고정관념",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "714ffdb1-0ebb-40cf-a091-78190c82118f",
+   "appeal": "사냥 중 일어난 사고가 둥게에게 남긴 교훈. 케냐 도서관에서 나온 이야기.",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.1,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "715087a7-fb48-4de0-9368-7f2b74ce1b47",
+   "appeal": "손 떨림과 느린 움직임, 파킨슨병은 뇌에서 어떻게 시작될까?",
+   "audience_fit": {
+    "child": 0.55,
+    "teen": 0.65,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "71558016-c414-4be4-8e79-57c2ccea200e",
+   "appeal": "수돗물은 어디서 오고 비가 안 와도 강은 왜 흐를까? 숨은 자원 지하수 이야기.",
+   "audience_fit": {
+    "child": 0.7,
+    "teen": 0.65,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "7155fd4a-8649-4054-87b6-ee9692932d33",
+   "appeal": "희귀 에볼라가 국경을 넘었다. 우간다와 콩고는 확산을 막으려 시간과 싸운다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.65
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "715737f8-708f-48be-ab6f-09090319e5bd",
+   "appeal": "줌 산의 구름 아래, 파라니는 부모님과 전통 화전 농사를 돕는다.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.1,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "715ec8d9-ec42-4ebc-969e-aabb222edbe6",
+   "appeal": "처음 대학에 들어가는 학생들은 어떤 선택지 앞에 설까? 나라별 지표로 본 고등교육 진입.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "71600a7f-2eb1-43f3-8162-9679daa0dcbb",
+   "appeal": "홍합의 끈끈함을 흉내 낸 미생물로 플라스틱 쓰레기를 분해한다.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.6,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "71659848-f1ae-427a-8824-c3cbb7ecde4d",
+   "appeal": "1726년의 어부를 떠올려 보자. 물고기가 사라지는 해, 엘니뇨는 무엇이고 우리에게 어떤 영향을 줄까?",
+   "audience_fit": {
+    "child": 0.7,
+    "teen": 0.7,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "716a5172-abee-4180-84a0-fd72ab757b41",
+   "appeal": "연말연시에 무너지기 쉬운 건강 습관, 어떻게 지킬까?",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.45,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "716dc3ba-8e54-49f5-9c87-979000c37452",
+   "appeal": "앞을 보지 못하는 소녀가 정원을 걸으며 찾는 기쁨. 꽃을 '보는' 다른 방법.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.1,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "717ef6c9-53d7-48a7-8940-50b8ae34bb82",
+   "appeal": "운 없는 빌트모어 오스왈드의 해군 생활. 『토퍼』 작가 손 스미스의 초기 유머물.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "718425e7-3689-4d53-8a13-5e949228c3b1",
+   "appeal": "작다고 무시당하는 다람쥐 알리, 모두에게 진짜 실력을 보여 줄 수 있을까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "719269f3-1dc2-4eeb-b20a-8ff34b5d9aa6",
+   "appeal": "뇌 속 압력이 신경세포를 자멸하게 만든다. 교모세포종 환자의 인지 저하를 설명할 단서.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.5,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "7193fc16-f3c7-4776-8aa5-19ea36ab9a42",
+   "appeal": "할아버지와 원숭이가 숲에서 뜻밖의 음악회를 만난다. 누가 피리를 부는 걸까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  }
+ ]
+}

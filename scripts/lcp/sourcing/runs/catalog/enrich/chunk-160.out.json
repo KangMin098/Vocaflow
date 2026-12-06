@@ -1,0 +1,640 @@
+{
+ "items": [
+  {
+   "id": "035e066f-743b-4a2d-8ec3-52478b6e87d6",
+   "appeal": "뉴잉글랜드의 오래된 펜로즈 가문에 얽힌 수수께끼—메리 E. 윌킨스 프리먼의 미스터리.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "0368c08c-f1a3-4b0d-836d-b89633c6ba92",
+   "appeal": "끝없는 들판에 콘크리트 상자만 늘어선 레벨—무엇이 들어 있는지는 아무도 모른다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.6,
+    "adult": 0.35
+   },
+   "cautions": []
+  },
+  {
+   "id": "036a2f51-9820-4648-852b-b76d035cd465",
+   "appeal": "패전한 찰스 2세가 참나무 속에 숨어 추격을 피한다—영국 왕의 도피를 그린 역사 소설.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.45
+   },
+   "cautions": [
+    "낡은 표현",
+    "매우 긴 분량"
+   ]
+  },
+  {
+   "id": "036c8502-c7a1-4d50-9a2e-31b08baec766",
+   "appeal": "하기 싫은 일을 억지로 하거나 피하며 하루를 보낸다면—삶에 놀이를 들이는 힘.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.45,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "03762898-e9a1-40ac-a31b-040cc2e49b9e",
+   "appeal": "열다섯 살에 장래 희망이 없다는 건 문제일까? 청소년 진로 불확실성에 대한 OECD 분석.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "03792afc-c2ac-4d72-b451-3eef167426a4",
+   "appeal": "온갖 생산성 시스템을 다 써 본 사람의 결론—단순함이 답이다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.45,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "03808261-389c-4cd2-857b-5a38eea9edb0",
+   "appeal": "구글 플레이에 경쟁 앱스토어가 들어온다—안드로이드 사용자에게 달라지는 것.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "0380e00a-b441-4d99-b008-252c2f49a416",
+   "appeal": "토끼와 개는 친구다. 오늘은 함께 무얼 할까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "0387a45a-51b9-4efa-8661-d793190e40b8",
+   "appeal": "늘 기본적으로 행복해 보이는 사람의 습관은 무엇일까?",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.45,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "0389a96d-c54c-4c7e-98e5-e8d81a71f073",
+   "appeal": "오염 비용을 기업에 물리자는 데 과학자는 동의한다. 그런데 정치인과 주민은 어떻게 설득할까?",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.6,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "0389fa41-6b5a-419a-9394-7da525bd97f5",
+   "appeal": "다시 가까워지는 인도와 중국, 그러나 경계를 늦춰선 안 되는 이유.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "038ef8ef-3c15-4689-9763-93a0d6475118",
+   "appeal": "가족 여행에서 본 동물들을 하나씩 소개하는 그림책.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "0396abbb-6e47-48be-a2cb-b84a2fd76324",
+   "appeal": "풍력 터빈이 건강을 해친다는 소문, 증거로 따져 보니 사실이 아니었다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.5,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "039c5d1c-53ef-4ca2-b514-f4862ac6086d",
+   "appeal": "몬태나 황야로 시집 온 동부 여성, 외로운 땅에서 버텨 낼 수 있을까—B. M. 바우어의 서부 소설.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "03a7f173-9ef3-492b-8ba8-cf6b2f53d07d",
+   "appeal": "마을 최초의 여성 족장이 될 사베티, 그 전에 진짜 강함이 무엇인지 배워야 한다.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.25,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "03b43b71-e652-4398-a660-020148e829fd",
+   "appeal": "우간다에 사는 동물들은 무엇을 먹고 어디에 살까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.1,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "03b7ccc1-4842-406b-8e45-7b5154264589",
+   "appeal": "악어에게 잡아먹힐 뻔한 원숭이, 꾀로 살아날 수 있을까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.15,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "03bf3239-f0a8-4087-ba19-e31cb6d620ef",
+   "appeal": "모리곤트 공국이라는 이름의 레벨—형식이 비틀린 미스터리 백룸 창작물.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.55,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "03c1b692-5723-413a-905d-a50f083ca203",
+   "appeal": "너는 뭘 하는 걸 좋아하니? 간단한 질문으로 시작하는 그림책.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "03c4b835-0288-4926-a809-f57164cd8701",
+   "appeal": "이 꼬마는 학교 가는 걸 좋아할까? 알고 싶다면 책장을 넘겨 봐.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "03c90733-91d4-48ff-807b-758b2ae2767d",
+   "appeal": "수요와 공급이 노동시장과 금융시장에서는 어떻게 움직일까—경제학 교과서 4장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "03c946c4-61be-493d-a7a8-c521f43d8d6f",
+   "appeal": "백룸에 사는 친절한 퍼즐 장인—수수께끼를 내는 존재를 그린 창작 이야기.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.6,
+    "adult": 0.35
+   },
+   "cautions": []
+  },
+  {
+   "id": "03cd9427-1571-4383-acc1-ce1a3c982665",
+   "appeal": "히말라야에 불시착한 일행이 발견한 늙지 않는 낙원 샹그릴라—떠날 것인가 머물 것인가.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.75
+   },
+   "cautions": [
+    "낡은 표현"
+   ],
+   "known_for": [
+    {
+     "text": "Wikipedia: Lost Horizon",
+     "url": "https://en.wikipedia.org/wiki/Lost_Horizon"
+    }
+   ]
+  },
+  {
+   "id": "03ce4e3e-5b72-4d69-91cc-58c1dfba42e5",
+   "appeal": "평범한 수학여행이 이상한 세계에서 벌어진다면—캠퍼스 코미디 단편.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.6,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "03dd2dc9-b54e-46f6-94fc-50993f3df058",
+   "appeal": "미국은 푸틴을 초대했지만 G20에는 라브로프가 온다—러시아 대표단 소식.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.15,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "03debfad-2a49-4a77-b71c-b6005ee6b9e8",
+   "appeal": "신약 임상시험이 일부 미국인만 대상으로 한다면, 그 약은 모두에게 안전할까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "03e7efac-88ca-4a9a-b059-e0ab4d2734e6",
+   "appeal": "EU 탄소국경조정제도는 무역과 탄소 배출을 어떻게 바꿀까—OECD 정책 요약.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "03fbd583-9e51-4f24-9cd0-9399ef243989",
+   "appeal": "AI 데이터센터가 들어서면 동네 일자리와 전기요금은 어떻게 될까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "03ffe453-48eb-4973-a271-6a5ea5e3eb2a",
+   "appeal": "트럼프의 무역 공세에 인도는 감정이 아니라 협상으로 맞서야 한다는 논평.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.15,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "0405704c-fa32-4a52-9a00-e6de3b0d80b5",
+   "appeal": "잃어버린 시력을 되찾을 수 있을까—새 기술과 치료법을 소개하는 영상 기사.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "0409865f-2de4-40d1-941e-c02f854fda83",
+   "appeal": "날씨와 기후는 뭐가 다를까? 기후변화라는 말의 정확한 뜻.",
+   "audience_fit": {
+    "child": 0.7,
+    "teen": 0.55,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "0414c9ce-0a63-4226-8150-4de1951bfd70",
+   "appeal": "전설의 총잡이 실버팁—맥스 브랜드의 서부 활극.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.5,
+    "adult": 0.45
+   },
+   "cautions": [
+    "폭력",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "042a3909-1267-48a8-ab61-c90fe23fc2ae",
+   "appeal": "판사를 누가 임명하는가가 인도 사법부의 독립을 흔든다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.15,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "0430a474-7270-4379-a968-0b935f2262bf",
+   "appeal": "소떼가 몰려온다—스튜어트 에드워드 화이트의 서부 개척 소설.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.45
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "0437e904-371d-4157-8fc8-6f8ba796f4fc",
+   "appeal": "지구를 지키면서 잘 살 수 있을까? 지속가능성이란 무엇이고 어떻게 재는가.",
+   "audience_fit": {
+    "child": 0.6,
+    "teen": 0.55,
+    "adult": 0.35
+   },
+   "cautions": []
+  },
+  {
+   "id": "0439bd89-4ae1-49d9-8def-e8c73d7574d3",
+   "appeal": "운명—에설 리나 화이트의 1920년대 단편.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.45
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "043b4ea4-4dcc-4b9d-841c-831fd8c3e8c7",
+   "appeal": "아기새가 엄마에게 둥지를 지어 달란다. 어디에 지어야 안전할까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "04405f75-9f10-4eb0-a4da-1fa2feae7ba9",
+   "appeal": "도시 사람과 시골 사람, 온라인 쇼핑 방식이 왜 다를까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "0446835a-cb09-42b1-8bd0-51220b88a1b9",
+   "appeal": "'미래'라는 이름의 번호 없는 레벨—백룸 창작물 가운데 추천작.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.55,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "046337f0-9a9d-4940-90b1-ad38e9325979",
+   "appeal": "아르고스라 불리는 존재—백룸 세계의 추천 존재 문서.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.55,
+    "adult": 0.35
+   },
+   "cautions": []
+  },
+  {
+   "id": "0463d56d-bf48-4975-8e0a-7658284317af",
+   "appeal": "지구에 경보가 울린다—외계와의 만남과 남녀 관계를 엮은 1950년대 SF 단편.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "046451c4-c2af-47d7-ba1a-864686f8e061",
+   "appeal": "매일 수천 번 하는 삼킴, 그게 잘 안 되면 무슨 일이 생길까?",
+   "audience_fit": {
+    "child": 0.55,
+    "teen": 0.55,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "0472654b-064e-4f73-aa33-bd227c349625",
+   "appeal": "인도네시아 첫 여성 전투기 조종사처럼 되고 싶은 리타, 그런데 기다려야 한다는데?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "047a1ba3-4655-4d64-ac46-4440a7bec3e3",
+   "appeal": "할머니가 오시는 토요일, 노이 가족은 할머니가 좋아하는 디저트를 만들기로 했다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "048a87e8-9c92-49a4-a3b2-d864c762d9f1",
+   "appeal": "농약 대신 올빼미를—곳간올빼미가 들쥐를 잡아 농장을 지킨다.",
+   "audience_fit": {
+    "child": 0.65,
+    "teen": 0.55,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "048bcafa-dbb7-416f-bf23-20d7961978ea",
+   "appeal": "명상을 또 빼먹었다. '실패했다'는 그 느낌을 어떻게 다룰까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "048cc461-e4e2-485d-811e-069d3d8fad83",
+   "appeal": "마음에 안 들면 환불해 드립니다—법정 공방이 얽힌 랜들 개릿의 SF 단편.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "049d99b6-03f1-4807-90b9-e8e008889624",
+   "appeal": "반짝이는 금빛 펜, 반짝인다고 다 금일까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.1,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "049f8b16-e455-4537-b55d-cec17ba1515d",
+   "appeal": "흑림의 낡은 여관, 뼈 덜그럭거리는 소리—청교도 검객 솔로몬 케인의 공포 모험.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.55,
+    "adult": 0.5
+   },
+   "cautions": [
+    "폭력",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "049fae34-0156-4bb6-a6ee-83f573ff324d",
+   "appeal": "사람은 평생 어떻게 변하는가—발달심리학의 주요 이론을 여는 교과서 1장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "049fd2b0-ec2f-49c6-8ff1-0dd6120c08a4",
+   "appeal": "어떤 일이 다른 일보다 더 중요할까? 마을 사람들의 다툼.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "04a1c28e-4bcc-4aa2-b1ff-3a6df49353ce",
+   "appeal": "분열된 세계에서 노벨 평화상은 무엇을 말할 수 있을까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.25,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "04a8d847-9e83-4fd5-9338-ef99ea7c5469",
+   "appeal": "제임스 힐턴의 후기 장편—과학자와 전쟁의 시대를 지나는 한 여성의 회상.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.55
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "04b333a3-162e-41f8-8c19-4829d1a06e0f",
+   "appeal": "산 자의 피를 갈망하는 망자들—1930년대 펄프 호러 소설.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.35
+   },
+   "cautions": [
+    "폭력",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "04cca27f-a5b3-4d3b-88d0-6b33f4e89a05",
+   "appeal": "대법원이 막아 선 유전자 변형 작물, 인도의 거대한 농지는 왜 GM을 받아들이지 않나.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.25,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "04d0fd5b-d15b-48f9-b5db-e024f9ba19ac",
+   "appeal": "술과 싸움으로 망가진 카우보이, 결혼 뒤 오르막길을 오를 수 있을까—B. M. 바우어의 서부 소설.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "04e05cda-fda5-46d3-a5f4-420f860cc1e4",
+   "appeal": "알바니아 청년 시위 뒤, 화면 속에서는 가짜 영상과 왜곡 주장의 전쟁이 벌어졌다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "04e0ca7a-cafb-4723-8808-7ebceac9f278",
+   "appeal": "속눈썹 한 올이 범인을 가리킨다—캐롤린 웰스의 고전 탐정 소설.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "04e275a0-a18a-4703-837a-9d335a401348",
+   "appeal": "중국과 인도가 다시 대화를 시작했지만, 풀리지 않은 문제들은 그대로다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.15,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "04e4d177-1712-4ee4-8c51-54f67b3e47dd",
+   "appeal": "7년째 이어 온 연말 의식 '세이크리드 보우'—한 해를 돌아보는 의도적 의식.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": []
+  }
+ ]
+}

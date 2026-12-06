@@ -1,0 +1,626 @@
+{
+ "items": [
+  {
+   "id": "51ec7e2c-d2ae-4895-b3cc-acd09d86b288",
+   "appeal": "값비싼 후광이라는 우화는 교훈 없이 무엇을 남길까?",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.7,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "51fb9bbe-4ada-4e75-9d83-035fbe272a1e",
+   "appeal": "영하에서도 얼지 않는 남극해 구름의 물방울을 살펴보자.",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.9,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "51fda0ef-ad44-4e7e-96ee-b35a666c4993",
+   "appeal": "인공지능이 내 생각에 반대하면 우리는 왜 귀를 닫을까?",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.65,
+    "adult": 0.85
+   },
+   "cautions": []
+  },
+  {
+   "id": "5200e16e-8a54-4d8c-bfe5-78211881f1ef",
+   "appeal": "플라스틱 오염을 아프리카의 건강 위기로 봐야 하는 까닭은?",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.65,
+    "adult": 0.85
+   },
+   "cautions": []
+  },
+  {
+   "id": "5208a988-bcb3-4c14-8eda-564d369ba703",
+   "appeal": "처음 발을 떼는 아기 프란체스카의 작은 도전을 만나보자.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.5,
+    "adult": 0.15
+   },
+   "cautions": []
+  },
+  {
+   "id": "520a412b-79ee-4d2d-9df5-6620699efd93",
+   "appeal": "강가의 공포라는 제목이 물가의 낯선 위험을 예고한다.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.7,
+    "adult": 0.8
+   },
+   "cautions": [
+    "공포"
+   ]
+  },
+  {
+   "id": "521a85e3-5f5f-40d3-8977-814a32468664",
+   "appeal": "미숙아의 장내 미생물이 오래 건강하게 자라는 열쇠일까?",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.65,
+    "adult": 0.85
+   },
+   "cautions": []
+  },
+  {
+   "id": "521d9d4d-181a-49ad-8899-58064a49b9a2",
+   "appeal": "글 없는 그림을 보며 아기가 좋아하는 것을 함께 말해보자.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.5,
+    "adult": 0.15
+   },
+   "cautions": []
+  },
+  {
+   "id": "521ebfda-459a-43e2-9fc9-7f0946cd8245",
+   "appeal": "인형이 살아나는 듯한 전통 공연에서 노래와 이야기를 만난다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.5,
+    "adult": 0.15
+   },
+   "cautions": []
+  },
+  {
+   "id": "52243c60-5aac-4c12-9974-f8fd1b25d8ce",
+   "appeal": "플라잉 유의 마지막 버티기라는 제목이 모험의 긴장을 준다.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.7,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "522e7f74-693a-46a2-a1c4-a09a77e336f6",
+   "appeal": "식탁 위 여러 색의 음식으로 먹는 무지개를 만들어보자.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.5,
+    "adult": 0.15
+   },
+   "cautions": []
+  },
+  {
+   "id": "522ee740-7695-4544-8d83-62c4c52dc868",
+   "appeal": "무서운 것을 재빨리 알아챌 때 뇌에서는 무슨 일이 생길까?",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.9,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "5232b54f-3218-4a05-880e-617d6dad0dbb",
+   "appeal": "고요해 보이는 호수도 탄소를 주고받으며 숨 쉬는 걸까?",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.9,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "5234703e-30aa-4008-a101-2dd2124a4f12",
+   "appeal": "본타가 없으면 잠 못 드는 판차와 함께 찾아보자.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.5,
+    "adult": 0.15
+   },
+   "cautions": []
+  },
+  {
+   "id": "523dacbe-8585-44f2-9cd2-a0f3afff9b04",
+   "appeal": "하루 동안 만나는 사람들에게 어떻게 인사를 건넬까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.5,
+    "adult": 0.15
+   },
+   "cautions": []
+  },
+  {
+   "id": "525a4823-edde-4db4-a1ac-85a0a97f5160",
+   "appeal": "에베이와 엄마는 마을로 갈 큰 파란 버스를 기다린다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.5,
+    "adult": 0.15
+   },
+   "cautions": []
+  },
+  {
+   "id": "526a0995-e286-4c9d-afa1-a4b4c97519a2",
+   "appeal": "친구들과 놀던 자동차를 아빠가 버리려 하면 살은 어떻게 할까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.5,
+    "adult": 0.15
+   },
+   "cautions": []
+  },
+  {
+   "id": "526fe89d-1c96-4fd4-9b35-4121e8e233e7",
+   "appeal": "바삭한 생선을 참지 못하는 왈루고의 이야기를 만나보자.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.5,
+    "adult": 0.15
+   },
+   "cautions": []
+  },
+  {
+   "id": "52796483-a7d0-4748-a8eb-23e9661f27c6",
+   "appeal": "집으로 가는 길이 없다는 제목이 궁지의 순간을 떠올리게 한다.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.7,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "527e1d56-8fe3-438f-9ec6-77777809494c",
+   "appeal": "소박한 한 끼를 천천히 맛보면 삶의 어떤 부분이 보일까?",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.65,
+    "adult": 0.85
+   },
+   "cautions": []
+  },
+  {
+   "id": "52805c07-e8af-477c-853a-d410d499cd11",
+   "appeal": "동물성 음식을 덜 먹으면 몸과 지구에 어떤 이점이 있을까?",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.9,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "528353af-2a0c-4d04-bb3a-973c0287c761",
+   "appeal": "아주 높이 올라가는 그네를 탄 케케는 달까지 날아갈까 걱정한다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.5,
+    "adult": 0.15
+   },
+   "cautions": []
+  },
+  {
+   "id": "52a4a24f-eb1c-437e-8bfa-176add68c66d",
+   "appeal": "매달린 낯선 사람을 본 순간 짧은 과학소설의 의문이 시작된다.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.7,
+    "adult": 0.8
+   },
+   "cautions": [
+    "죽음"
+   ]
+  },
+  {
+   "id": "52a53e07-d9f6-417b-9e76-a20584807a44",
+   "appeal": "슬픈 토마토에게 좋은 친구가 힘을 줄 수 있을까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.5,
+    "adult": 0.15
+   },
+   "cautions": []
+  },
+  {
+   "id": "52afa2be-6ad6-4158-a5e2-a1c69a06b13b",
+   "appeal": "사람을 먹여 살리는 벼농사를 지구 부담 적게 할 수 있을까?",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.9,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "52ce6d15-e298-4383-95c5-7ca9d6e7c5ae",
+   "appeal": "사소한 일들이 뒤틀린 사회에서 검은 웃음으로 이어진다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.65,
+    "adult": 0.7
+   },
+   "cautions": [
+    "블랙코미디"
+   ]
+  },
+  {
+   "id": "52d3c5e3-ab17-4750-a1e8-e61b32a52e69",
+   "appeal": "간단한 게임을 하며 결정의 원리를 연구할 수 있을까?",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.9,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "52dd1f31-9080-49b5-88db-05198e3d7eb0",
+   "appeal": "화려한 몸빛으로 먹지 말라고 경고하는 독성 동물을 만난다.",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.9,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "52e6898d-6bf5-4e8d-9c94-ebdff63f5296",
+   "appeal": "소년이 쏜 코뿔새를 노인이 먹으면서 이어지는 이야기를 읽는다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.5,
+    "adult": 0.15
+   },
+   "cautions": [
+    "동물 사냥"
+   ]
+  },
+  {
+   "id": "52ebabe1-2dc5-4ef7-9c4e-f3fd0d2ffa47",
+   "appeal": "먹거리와 옷을 나누는 친절한 소녀의 실천을 만나보자.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.5,
+    "adult": 0.15
+   },
+   "cautions": []
+  },
+  {
+   "id": "52f586c4-665f-4156-9f4f-01f84e90dfbf",
+   "appeal": "땅을 다른 용도로 바꾸는 일이 생태계를 어떻게 망가뜨릴까?",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.65,
+    "adult": 0.85
+   },
+   "cautions": []
+  },
+  {
+   "id": "52f82ec9-cf0f-4857-8597-42937a3cf2b6",
+   "appeal": "새 정부 백 일의 정치와 경제가 어떤 우려를 남겼을까?",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.65,
+    "adult": 0.85
+   },
+   "cautions": []
+  },
+  {
+   "id": "52fa33fb-ddee-41f1-9d7d-e89a6849118e",
+   "appeal": "살인자의 허영이라는 제목이 범죄자의 마음을 궁금하게 한다.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.7,
+    "adult": 0.8
+   },
+   "cautions": [
+    "살인"
+   ]
+  },
+  {
+   "id": "52fca97a-3bdb-4150-bc01-b0874034d231",
+   "appeal": "불 꺼진 화장실에서 마주친 두 눈의 주인은 누구일까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.5,
+    "adult": 0.15
+   },
+   "cautions": []
+  },
+  {
+   "id": "52fede62-3f51-431a-8e33-452588ae32b4",
+   "appeal": "도시처럼 익숙한 공간이 움직임이라는 이름으로 낯설어진다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.65,
+    "adult": 0.7
+   },
+   "cautions": [
+    "공포"
+   ]
+  },
+  {
+   "id": "5307e4be-de72-43b8-8e0a-f9d2f9710f09",
+   "appeal": "상표권이 종교를 비판하는 방송의 이름까지 통제할 수 있을까?",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.65,
+    "adult": 0.85
+   },
+   "cautions": []
+  },
+  {
+   "id": "53088436-5da7-4db5-b1ba-0055f93e0f0a",
+   "appeal": "탐정을 꿈꾸는 카카이가 이상한 알을 꼼꼼히 관찰한다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.5,
+    "adult": 0.15
+   },
+   "cautions": []
+  },
+  {
+   "id": "530c810e-46be-4df4-a08d-357a48b94b96",
+   "appeal": "바다와 육지로 나선 호주 발견의 기록을 살펴보자.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.45,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "530cab35-0e86-4d0e-a1b0-3404ede97f6f",
+   "appeal": "마법의 힘을 잃은 용 드레이크는 어떻게 되찾을까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.5,
+    "adult": 0.15
+   },
+   "cautions": []
+  },
+  {
+   "id": "530cb600-68b2-4d1f-92e8-3a78bd901706",
+   "appeal": "독재는 우리 사회에서도 일어날 수 있을까라는 물음을 읽는다.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.7,
+    "adult": 0.8
+   },
+   "cautions": [
+    "권위주의 정치"
+   ]
+  },
+  {
+   "id": "532172f6-249d-46f7-a424-b223867d6a12",
+   "appeal": "연기 낀 세포라는 제목에서 환상의 실마리를 찾아보자.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.7,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "53239600-43d0-4196-9fe4-8df134957f82",
+   "appeal": "십억 년의 감옥에 갇힌다면 시간은 어떤 의미가 될까?",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.7,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "533afd32-7687-4d89-9f21-b8ba5aa5c688",
+   "appeal": "리어먼스의 행운이라는 제목에서 삶의 반전을 기대해 보자.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.7,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "5340932c-086f-4f92-ab44-d63d9bf45c3c",
+   "appeal": "에를리크의 보라색 심장이라는 이름이 낯선 모험을 예고한다.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.7,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "53456062-59df-4dab-a8e1-34b72338bc98",
+   "appeal": "깍깍 우는 까마귀의 소리를 아이와 함께 따라 해보자.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.5,
+    "adult": 0.15
+   },
+   "cautions": []
+  },
+  {
+   "id": "535a918a-df5b-41e2-9bea-2c7de88d1973",
+   "appeal": "미국의 약물 과다복용 사망이 줄어든 까닭을 새로 따져보자.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.65,
+    "adult": 0.85
+   },
+   "cautions": [
+    "약물 사망"
+   ]
+  },
+  {
+   "id": "5365defa-0cd8-4fe6-a980-cc4948e5fba2",
+   "appeal": "나쁜 하루에도 기운을 잃지 않는 개구리의 이야기를 읽는다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.5,
+    "adult": 0.15
+   },
+   "cautions": []
+  },
+  {
+   "id": "53683f9e-c40c-4f3d-8021-685451c13c1f",
+   "appeal": "버려진 잔해가 가라앉은 물의 공간에서 공포를 만난다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.65,
+    "adult": 0.7
+   },
+   "cautions": [
+    "공포"
+   ]
+  },
+  {
+   "id": "53717733-f737-425e-b388-5c0fefcd93fc",
+   "appeal": "유럽의 아주 오래된 오흐리드 호수는 어떤 생명을 품을까?",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.9,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "5383c442-4e63-4e67-85cf-c78130e75679",
+   "appeal": "아주 많은 데이터로 새로운 지식을 만드는 방법을 알아보자.",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.9,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "53886770-981b-4698-9cff-2661fd674163",
+   "appeal": "폭우에 집에서 멀어진 고야는 무사히 돌아갈 수 있을까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.5,
+    "adult": 0.15
+   },
+   "cautions": []
+  },
+  {
+   "id": "538ac0ce-4bd6-43c7-b088-ff2e39a8ed88",
+   "appeal": "격한 외침을 제목으로 삼은 짧은 이야기를 웃음의 시선으로 읽는다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.65,
+    "adult": 0.7
+   },
+   "cautions": [
+    "거친 욕설"
+   ]
+  },
+  {
+   "id": "538ee6c2-fbbd-41a0-8501-bdd01d3dacde",
+   "appeal": "안데스의 높은 곳에 사람들은 어떻게 적응했을까?",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.9,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "5390d804-de26-4ec4-9ba1-510c1b9abab0",
+   "appeal": "법 개정 뒤 아르헨티나의 빙하를 지키려는 시민들을 만난다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.65,
+    "adult": 0.85
+   },
+   "cautions": []
+  },
+  {
+   "id": "5390df39-6d88-4d37-af4c-bed1a9ffb48a",
+   "appeal": "고양이와 친구를 따라 정육면체와 원뿔 같은 모양을 찾아보자.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.5,
+    "adult": 0.15
+   },
+   "cautions": []
+  },
+  {
+   "id": "5391e39e-dd91-4ec7-81cc-17ed0d2870cb",
+   "appeal": "과학자와 컴퓨터, 불멸이 만나는 미래의 질문을 살펴보자.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.7,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "5392874e-4c6a-4abc-83ae-d47fff396db8",
+   "appeal": "마법 대회에 나온 마녀들은 어떤 솜씨를 겨룰까?",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.9,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "53aed6f7-e629-4b23-aa49-b7d36cf4b030",
+   "appeal": "청소년 소셜미디어 금지를 법원이 막은 이유를 권리에서 살핀다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.65,
+    "adult": 0.85
+   },
+   "cautions": []
+  },
+  {
+   "id": "53b14854-2bb7-42ad-82ee-16894366e259",
+   "appeal": "파란 봉투 살인 사건을 지미 데일의 이야기로 만나보자.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.7,
+    "adult": 0.8
+   },
+   "cautions": [
+    "살인"
+   ]
+  },
+  {
+   "id": "53b636d8-10e0-4b30-9712-dfe873579389",
+   "appeal": "기후변화는 내가 사는 곳에 어떤 다른 영향을 줄까?",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.9,
+    "adult": 0.65
+   },
+   "cautions": []
+  }
+ ]
+}

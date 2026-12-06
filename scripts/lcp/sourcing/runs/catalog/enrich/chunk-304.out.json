@@ -1,0 +1,402 @@
+{
+ "items": [
+  {
+   "id": "76409fcc-dd08-440f-b8ca-a4798ae48df7",
+   "not_a_work": true,
+   "why": "직업을 다룬 소설의 주석 달린 서지 목록"
+  },
+  {
+   "id": "76933f2f-d03f-4fdf-a1cf-e7718f0a6ae3",
+   "appeal": "국경 지대의 사랑과 갈등을 제인 그레이의 서부 이야기로 읽는다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.55,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "77198b32-18e9-4245-9d6c-b5dcaee4863b",
+   "appeal": "덴버를 향해 마차로 가는 어린이 이야기를 만나 보자.",
+   "audience_fit": {
+    "child": 0.6,
+    "teen": 0.8,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "77b592c1-702f-4a67-a3ce-d25e2a6dee74",
+   "appeal": "불황기 캘리포니아 농업 노동자의 삶을 소설에서 읽는다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.55,
+    "adult": 0.8
+   },
+   "cautions": [
+    "무거운 주제(빈곤)"
+   ]
+  },
+  {
+   "id": "78200c02-d4ce-4dbf-a4be-d130a143ea13",
+   "appeal": "할머니가 손주에게 들려주는 옛 하와이의 전설을 만난다.",
+   "audience_fit": {
+    "child": 0.7,
+    "teen": 0.7,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "7838702c-0f53-406c-8fd3-f4b5b3c0f4d7",
+   "appeal": "흑인 음악가와 약물 의존을 소재로 한 소설을 읽는다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.55,
+    "adult": 0.8
+   },
+   "cautions": [
+    "약물 소재"
+   ]
+  },
+  {
+   "id": "7846dcdb-5baa-4dae-9f26-1d35212e64b1",
+   "appeal": "농업의 개혁을 이끈 폴크의 생애에서 한 시대의 질문을 읽는다.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.65,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "792bfe82-60a5-4f5d-9717-fe71e252a810",
+   "appeal": "스페인 내전 속의 인물들을 통해 전쟁과 문학의 관계를 생각한다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.55,
+    "adult": 0.8
+   },
+   "cautions": [
+    "무거운 주제(전쟁)"
+   ]
+  },
+  {
+   "id": "7a8cf6f0-b26a-4a5f-845d-4cb4ea7cac38",
+   "appeal": "책과 사람 사이에서 살아온 사서이자 편집자의 경험을 읽는다.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.65,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "7ae18331-6c74-4173-82ff-58a99e8e5af5",
+   "appeal": "음악을 소재로 한 소설에서 연주와 삶의 관계를 생각해 본다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.55,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "7aef2d92-5379-4739-85d2-5223f992d7ce",
+   "appeal": "남북전쟁 속 뒤처진 병사의 삶을 소설로 만나 보자.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.55,
+    "adult": 0.8
+   },
+   "cautions": [
+    "무거운 주제(전쟁)"
+   ]
+  },
+  {
+   "id": "7b348c74-79f7-4739-a7a2-3ce1fc72a3cb",
+   "appeal": "바다 위의 아이들과 어른들이 보는 세계는 얼마나 다를까?",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.55,
+    "adult": 0.8
+   },
+   "cautions": [
+    "폭력",
+    "무거운 주제(죽음)"
+   ]
+  },
+  {
+   "id": "7b62ac8b-0ec1-4055-9c7c-00b2fc17998c",
+   "appeal": "케이트 쇼팽의 삶과 크리올 이야기가 이어지는 자리를 읽는다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.55,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "7ba82d4f-f4d9-4068-b7a7-cdeaa05f0ba9",
+   "appeal": "예술가와 출판인과 인쇄인 사이에서 보낸 긴 여정을 읽는다.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.65,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "7c0cf6d1-94ef-4331-b8e3-9b90c5eb446c",
+   "appeal": "페놀로사와 주변 사람들의 삶을 여러 전기 에세이로 만난다.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.65,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "7c23096f-9053-48dc-b508-df17b3901924",
+   "appeal": "여성 자선가의 생애를 우생학과 박애의 주제 속에서 읽는다.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.65,
+    "adult": 0.8
+   },
+   "cautions": [
+    "우생학 소재"
+   ]
+  },
+  {
+   "id": "7caeca85-1b19-4a8b-a133-f0654b60fd4c",
+   "appeal": "에드워드 웨스턴의 삶을 짧은 전기에서 만나 보자.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.65,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "7deecfc2-5c17-49f7-9ed4-5cff4f5f4070",
+   "appeal": "고향을 떠나는 사람들이라는 소설에서 이주의 경험을 읽는다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.55,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "7ef5e77e-50b9-4ff2-b84d-5ffe1b87e93a",
+   "appeal": "기자가 기록한 러시아인 아내와의 삶에서 소련의 일상을 읽는다.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.65,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "80546c1e-7f65-4c9c-894e-c3fb059f203f",
+   "appeal": "사라진 큰바다쇠오리를 소설 속 생명으로 다시 만나 보자.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.55,
+    "adult": 0.8
+   },
+   "cautions": [
+    "무거운 주제(멸종)"
+   ]
+  },
+  {
+   "id": "81a419d7-c9b7-4d7f-8f10-cef0dac9eaac",
+   "appeal": "안에서 잠긴 방에 죽은 사람과 의식 없는 남자가 있다. 누가 어떻게 들어왔을까?",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.55,
+    "adult": 0.8
+   },
+   "cautions": [
+    "살인"
+   ]
+  },
+  {
+   "id": "822b9eb8-4798-4be9-bb88-f8ea39383f95",
+   "appeal": "레드리버 정착지의 이야기를 통해 물려받은 것의 의미를 읽는다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.55,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "8248f2e4-d932-4470-85e0-a8fffd33a232",
+   "appeal": "빠른 커브라는 제목과 함께 야구 이야기를 읽는다.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.8,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "8334ec32-89d9-4892-a9da-bcaefc3b4cad",
+   "appeal": "영국 총리 밸푸어의 삶에서 정치가의 선택과 시대를 살펴본다.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.65,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "833c915c-131f-4991-94ae-e9c73ece6a82",
+   "appeal": "혼외 출생으로 분류된 인물들의 삶을 전기로 만난다.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.65,
+    "adult": 0.8
+   },
+   "cautions": [
+    "시대적 낙인 표현"
+   ]
+  },
+  {
+   "id": "83f7fd8d-0d61-4352-bfbb-05dffcfecbcb",
+   "appeal": "여성 극작가 센틀리버의 삶에서 무대 밖의 이야기를 읽는다.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.65,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "84534f5b-0069-4d4c-aab4-815c7e61dfd8",
+   "appeal": "현대 인도의 한 집을 배경으로 한 소설을 만나 보자.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.55,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "84e627cf-0907-4404-8714-30566647b5af",
+   "appeal": "독일 작가 톨러의 생애와 정치적 생각이 만나는 곳을 읽는다.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.65,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "85a24230-cf5f-49e6-8239-4ddaae29757f",
+   "appeal": "뉴저지의 이탈리아계 인물들을 통해 이주 공동체의 삶을 읽는다.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.65,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "86887c7f-89a3-4f69-8f39-55705bf732af",
+   "appeal": "남북전쟁 뒤 남부의 모습을 그린 미국의 짧은 소설들을 읽는다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.55,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "8766444b-7dad-4939-b5ae-234a632068db",
+   "appeal": "보험 사기를 바탕으로 한 도로시 스탠필드의 이야기를 읽는다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.55,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "898b97b9-e9e2-457a-ba08-c9e72f557573",
+   "appeal": "정신과 의사가 기록한 사례에서 사람들의 마음을 읽는다.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.65,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "89a93fb9-154c-4b25-9830-71ea6dabd4f5",
+   "appeal": "남북전쟁의 정찰병 샘 데이비스를 소설 속에서 만난다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.55,
+    "adult": 0.8
+   },
+   "cautions": [
+    "무거운 주제(전쟁)"
+   ]
+  },
+  {
+   "id": "89b81014-b670-47ec-8f39-c1dd5bd9f519",
+   "appeal": "노동운동을 소재로 한 소설에서 일하는 사람들의 관계를 읽는다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.55,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "8a727db8-7c5b-4398-904e-2ba127ad9535",
+   "appeal": "멕시코를 배경으로 한 소설의 세계를 만나 보자.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.55,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "8dc5bc9a-575f-46b4-b248-de21fb0803cd",
+   "appeal": "죽음과 안락사의 문제를 한 사람의 삶의 기록에서 마주한다.",
+   "audience_fit": {
+    "child": 0.15,
+    "teen": 0.65,
+    "adult": 0.8
+   },
+   "cautions": [
+    "무거운 주제(죽음·안락사)"
+   ]
+  },
+  {
+   "id": "8dd878d9-4d54-4071-b290-ca2f5a40c0cb",
+   "appeal": "페임벌리의 후속 세계에서 오스틴 인물들의 삶을 상상한다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.55,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "8e4065c6-9aaf-48fe-b636-6046d8156a59",
+   "appeal": "노동 분쟁의 조정이라는 주제로 사회의 갈등을 소설에서 읽는다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.55,
+    "adult": 0.8
+   },
+   "cautions": []
+  }
+ ]
+}

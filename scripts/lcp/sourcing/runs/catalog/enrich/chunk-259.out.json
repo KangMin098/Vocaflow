@@ -1,0 +1,621 @@
+{
+ "items": [
+  {
+   "id": "b76b9da2-ffb5-4112-9277-fed15d452d62",
+   "appeal": "우리 몸은 여러 부분으로 되어 있다. 각각 무엇에 쓸까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0,
+    "adult": 0
+   },
+   "cautions": []
+  },
+  {
+   "id": "b77e73d2-1b38-43f0-888d-9e7e79d19a90",
+   "appeal": "아비케의 하루를 따라가며 곱셈·무늬·도형·측정을 발견하는 수학 이야기.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0
+   },
+   "cautions": []
+  },
+  {
+   "id": "b77f3877-2f35-4553-8a33-51376dfa0920",
+   "appeal": "밀워키 주민들이 2026년에 감사한 것들을 나눈 추수감사절 기획.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "b7839a63-f7e3-4955-a368-8369e5802c6b",
+   "appeal": "우리 팀의 황금 공 — 운동하며 함께하는 법을 배우는 아이들.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0
+   },
+   "cautions": []
+  },
+  {
+   "id": "b787db2a-5b40-4b95-acbb-a71f05156425",
+   "appeal": "웹캠만으로 사람이 어디를 보는지 추적할 수 있을까? 시선 추적 기술의 원리.",
+   "audience_fit": {
+    "child": 0.6,
+    "teen": 0.7,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "b79ec0b6-f798-4f6a-9292-fab42e6fd692",
+   "appeal": "정부가 데이터를 숨기면 민주주의는 어떻게 흔들릴까? 그 영향이 당신에게 미치는 방식.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "b7a29f0d-5daa-44e3-8dd8-4d28705b8139",
+   "appeal": "어둠 속으로 혼자 나간 소녀, 거기서 무엇을 만날까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0,
+    "adult": 0
+   },
+   "cautions": []
+  },
+  {
+   "id": "b7a8b777-66d4-4234-bd81-c909645d3e67",
+   "appeal": "말 없는 죽은 자 — 아서 개스크의 탐정 미스터리.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "b7ace8a8-aee1-4f31-b84b-6c372dc6ecd6",
+   "appeal": "오빠와 친구들이 놓친 뱀장어, 탈라가 기발한 방법을 떠올린다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0
+   },
+   "cautions": []
+  },
+  {
+   "id": "b7bc82f1-4c49-4cc4-b5ae-760e75cf4418",
+   "appeal": "그가 처음 죽었을 때 — 에설 리나 화이트의 서늘한 단편.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "b7cd5570-49ba-43c3-9211-bd25cc8326e0",
+   "appeal": "둥근 초가집 론다벨에 사는 두 형제, 함께 집을 짓는 이야기.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0,
+    "adult": 0
+   },
+   "cautions": []
+  },
+  {
+   "id": "b7d90978-7cd9-4b58-ad2d-bb6c6b82f0ff",
+   "appeal": "마녀들의 축제 날, 페퍼에게 생긴 일 — 오픈소스 판타지 웹코믹.",
+   "audience_fit": {
+    "child": 0.6,
+    "teen": 0.7,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "b7dbf3cb-8bcd-464d-b4af-90294f71745f",
+   "appeal": "새 집으로 이사 와 슬펐던 벤, 밥을 만나며 달라진다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0,
+    "adult": 0
+   },
+   "cautions": []
+  },
+  {
+   "id": "b7de274d-371e-4c02-9dbe-c41af29d5184",
+   "appeal": "빛은 왜 겹치면 무늬를 만들까? 간섭·회절·영의 이중 슬릿을 다루는 물리 교과서 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "b7f45691-c87d-44a6-8e3e-4c9272fd1fb9",
+   "appeal": "산에서 우는 나무를 발견한 세 아이, 마을이 위험하다는 것을 알게 된다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0
+   },
+   "cautions": []
+  },
+  {
+   "id": "b7f9d25c-4ec8-4e16-aade-c9e8c26b1bb4",
+   "appeal": "당나귀와 하이에나의 우정은 오래갈 수 있을까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0
+   },
+   "cautions": []
+  },
+  {
+   "id": "b8044ae5-a191-43b1-8603-48bfae994c0d",
+   "appeal": "AI와 나눈 대화를 지워도 흔적은 남을 수 있다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.7,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "b8061da9-3fa8-4c82-97b1-571918b66eca",
+   "appeal": "말라 버린 아프리카 호수를 뚫어 기후 변화가 인류 진화를 이끌었는지 확인한다.",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.7,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "b80c809e-1ddb-4d33-b5b5-ee847256f8e5",
+   "appeal": "청소가 하기 싫어 아프다고 거짓말한 캄사이, 그 비밀은 어떻게 될까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0
+   },
+   "cautions": []
+  },
+  {
+   "id": "b818efe8-1031-4f03-8774-80e2e3a45ae5",
+   "appeal": "잘못 고른 감 하나에서 시작되는 1인칭 연애 이야기.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "b81e46fe-d840-4967-b574-b471f334d227",
+   "appeal": "아주 특별한 가족과 함께하는 작은 소년의 모험.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0,
+    "adult": 0
+   },
+   "cautions": []
+  },
+  {
+   "id": "b8256467-bfc9-4e37-90f5-ad079bf30957",
+   "appeal": "뇌세포는 필요한 단백질을 어떻게 필요한 곳에서 바로 만들어 낼까?",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "b826fe06-8cde-4048-ab38-08a6d4ed717b",
+   "appeal": "억울하게 감옥에 갔던 사람에게 국가는 무엇을 갚아야 할까? 인도의 보상 제도 논의.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "b8272426-f752-471f-8948-696d7ca15974",
+   "appeal": "고양이의 모자가 없어졌다. 어디 있을까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0,
+    "adult": 0
+   },
+   "cautions": []
+  },
+  {
+   "id": "b82be2ce-085f-42ed-9542-c2edce0ec6dd",
+   "appeal": "까마귀는 좋은 전령일까? 까마귀가 전하는 메시지 이야기.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0,
+    "adult": 0
+   },
+   "cautions": []
+  },
+  {
+   "id": "b8453479-4038-4546-9a7a-20e3f120d1be",
+   "appeal": "제이슨 장군이 사라졌다 — 『보 제스트』의 P. C. 렌이 쓴 단편.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "b84b4b2f-bace-42e7-899b-f54e4d5b5e19",
+   "appeal": "모든 걸 자기 뜻대로 하라는 셀비, 정말 그녀가 제일 잘 알까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0
+   },
+   "cautions": []
+  },
+  {
+   "id": "b853c735-a9a0-496a-8af7-d20eeba7a458",
+   "appeal": "노화를 막는다는 치료들, 정말 효과가 있을까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.7
+   },
+   "cautions": []
+  },
+  {
+   "id": "b85413a3-0e60-4afa-b26e-4c509f7770ba",
+   "appeal": "미국 동부 해안 대도시들이 해마다 몇 밀리미터씩 가라앉고 있다.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "b855633a-805b-4701-8d38-88cd34bb9cb5",
+   "appeal": "6학년 형에게 괴롭힘당하는 4학년 프라치, 도움을 청할 수 있을까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.2,
+    "adult": 0
+   },
+   "cautions": []
+  },
+  {
+   "id": "b858fa79-7f9b-4ff7-9c76-e642ce326d3b",
+   "appeal": "모두가, 심지어 당나귀와 고양이까지 밀었는데 왜 차가 안 움직일까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0,
+    "adult": 0
+   },
+   "cautions": []
+  },
+  {
+   "id": "b85f8b72-47de-4b69-89d5-f8ae1e79cdf9",
+   "appeal": "전쟁의 신이 다스리는 세계 — 화성으로 떠난 그리피스의 행성 모험.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "b8628bf2-78a7-491d-9a8e-0d9213c019fd",
+   "appeal": "신생아 포경수술이 자폐 위험을 높인다는 걱정, 연구 결과는 아니라고 말한다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "b863e3b5-2e79-4405-ad54-4b6a55ab87ca",
+   "appeal": "파국으로 치닫는 시간에 대한 두 개념 — 공모전 입상작.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "b8746efe-3977-46fa-b8e0-4426044447c3",
+   "appeal": "트럼프의 뉴욕타임스 소송을 허락한 판사, 언론 자유의 수정헌법 1조를 잘못 읽었다는 비판.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "b875eb7e-0e63-4f3f-ae44-3f1ba3667092",
+   "appeal": "개와 더 가까운 건 고양이일까 물고기일까? 과학자들은 '닮음'을 어떻게 잴까?",
+   "audience_fit": {
+    "child": 0.7,
+    "teen": 0.6,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "b8830d98-90f4-487e-9906-7cebdfcb5a11",
+   "appeal": "염색체가 더 많은 종양세포가 왜 더 잘 퍼질까?",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "b88c9e80-2961-4382-894d-0fe82831a1a4",
+   "appeal": "엄마 모자가 탐나서 훔쳐 버린 원숭이 핍, 이제 어떻게 될까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0,
+    "adult": 0
+   },
+   "cautions": []
+  },
+  {
+   "id": "b88cce8a-ee34-49a6-95b9-3a8357b11284",
+   "appeal": "거의 영향도 없는 쟁점을 정치가 무기로 삼을 때, 트랜스젠더는 어떻게 공격의 표적이 될까.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "b898c749-43d0-47d2-8d90-29e9bd7502a6",
+   "appeal": "눈이 박힌 지평선 — 형식을 비튼 공포의 들판 레벨.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.4
+   },
+   "cautions": [
+    "공포"
+   ]
+  },
+  {
+   "id": "b89a5844-cd69-4c39-8d2e-52efccfc35e8",
+   "appeal": "SciDev.Net 전 아프리카 편집장의 별세를 알리는 추모 기사.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.3
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "b8a1fe5e-37cb-45f8-9237-5777fadc2802",
+   "appeal": "조안나에게는 할머니가 둘 있다. 너무 다르지만 둘 다 조안나를 똑같이 사랑한다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0,
+    "adult": 0
+   },
+   "cautions": []
+  },
+  {
+   "id": "b8ba2095-5a93-4bd1-876a-4c1ebd14a79f",
+   "appeal": "사람마다 좋아하는 머리 모양은 다 다르다 — 다양한 헤어스타일 구경.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0,
+    "adult": 0
+   },
+   "cautions": []
+  },
+  {
+   "id": "b8c634fa-9eba-4243-9bbf-2023f308cbb8",
+   "appeal": "쓰레기 처리가 안 되는 동네에서 집집마다 플라스틱을 태운다 — 그 위험한 실태.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "b8ce3b9c-9275-4e0a-914b-d6c2c1e81c24",
+   "appeal": "불꽃 속에 떠오르는 형상들 — M. P. 실의 기괴하고 화려한 문체의 환상 소품.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": [
+    "방언·고어 문체",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "b8e669c8-0bd8-487a-864a-7d7136118c66",
+   "appeal": "우산 살인 사건 — 캐럴린 웰스의 고전 탐정 소설.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "b8e7fff6-d518-4299-8435-03c18c4d0d3b",
+   "appeal": "새 HIV 주사제, 아프리카에서 수요가 공급을 앞질렀다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "b8ea798c-9f85-4c83-a660-7f792ea7fd7b",
+   "appeal": "왜 어떤 아이는 다른 아이보다 늦게 말을 할까?",
+   "audience_fit": {
+    "child": 0.6,
+    "teen": 0.6,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "b8ecb8f2-ad25-4336-be12-b3cfba9a0a51",
+   "appeal": "별이 죽으면서 보이지 않던 블랙홀을 드러낸다 — 별이 찢기는 순간의 관측.",
+   "audience_fit": {
+    "child": 0.6,
+    "teen": 0.8,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "b8f4e6dc-af07-4dde-8c8d-9b616ab9c457",
+   "appeal": "신파 기자가 사랑한 남자 — 얼 데어 비거스의 단편.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "b90a2c6a-cfd2-4996-9d00-f6df4d316ba5",
+   "appeal": "곤충, 백만 종이 넘는 자연의 숨은 보석들.",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.6,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "b9239925-def5-49c0-8c2f-5f009f91614d",
+   "appeal": "밀워키의 겨울 쉼터와 지원 자원을 정리한 생활 정보 기사.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "b935158f-2a56-4242-a33b-9cdcad1718be",
+   "appeal": "위성 사진은 지구의 셀카 — 우주에서 찍은 사진으로 환경을 지킨다.",
+   "audience_fit": {
+    "child": 0.7,
+    "teen": 0.6,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "b93cd14d-04e8-44aa-99df-339ccea47dce",
+   "appeal": "놀이터에서 과자를 먹고 치우지 않는 토토, 무슨 일이 생길까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0,
+    "adult": 0
+   },
+   "cautions": []
+  },
+  {
+   "id": "b947b2e9-689c-466f-80b9-24c13032fe3a",
+   "appeal": "국경에 들어서는 감시탑, 10억 달러가 넘는 비용 — 무엇을 감시하게 될까.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "b94fc27f-15ca-48c6-8c55-af0ee42f6d00",
+   "appeal": "비닐봉지 하나 길에 버리는 게 뭐가 대수야? 톡은 곧 알게 된다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0
+   },
+   "cautions": []
+  },
+  {
+   "id": "b95210af-d56e-4584-90cd-ce10944fe720",
+   "appeal": "아이들 대상 시험에서 80% 효과 — '역대 최고' 말라리아 백신의 등장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "b95297a4-0646-421a-baa7-e279e4e237f2",
+   "appeal": "나쁘면서도 좋은 여자 — 에설 리나 화이트의 심리 단편.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "b953d1a2-83cf-4b57-9913-956f603b7d8b",
+   "appeal": "공주와 결혼하려면 왕의 어려운 과제를 풀어야 한다. 코끼리와 카멜레온 중 누가 이길까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0
+   },
+   "cautions": []
+  },
+  {
+   "id": "b957e32a-4187-434c-9638-e8dab9fff887",
+   "appeal": "어른이 된 자식은 왜 나이 든 부모를 아이처럼 대할까? 가족 속 나이 차별.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.7
+   },
+   "cautions": []
+  }
+ ]
+}

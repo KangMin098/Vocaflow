@@ -97,7 +97,17 @@ export function computeCatalogRights(
   now: Date,
   accessHold: Readonly<Record<string, string>> = SOURCE_ACCESS_HOLD,
 ): CatalogRights {
-  const base = computeLicenseRights(row, now)
+  const base = dedicationRights(row, now) ?? computeLicenseRights(row, now)
+  const licenseEvidence = row.curation_meta?.['license_evidence']
+  const siteOnly = typeof licenseEvidence === 'string' && /사이트 수준만|site-level statement|checked on sample page/i.test(licenseEvidence)
+  // 수확기가 개별 확인 전이라고 표시한 행(만화 권리 이견·표시 형식 미지원·본국 불명 등)
+  const forced = row.curation_meta?.['rights_hold_reason'] ??
+    (['open_newswire', 'backrooms_wiki', 'wanderers_library'].includes(row.source) && row.curation_meta?.['item_license_verified'] !== true
+      ? (row.source === 'open_newswire' ? '발견용 색인 — 원 매체의 항목별 라이선스 확인 전 보류' : '위키 항목별 라이선스·별도 표기 확인 전 보류')
+      : siteOnly ? '사이트·표본 수준 권리 근거만 있음 — 항목별 라이선스 확인 전 보류' : null)
+  if (base.verdict !== 'reject' && typeof forced === 'string' && forced.trim()) {
+    return { ...base, verdict: 'hold', reasons: [...base.reasons, forced] }
+  }
   // 제휴 매체 전재 글(Global Voices partner_republish) — 사이트 라이선스가 그 글에 미치는지 불확실
   if (base.verdict === 'pass' && row.curation_meta?.['partner_republish'] === true) {
     return { ...base, verdict: 'hold', reasons: [...base.reasons, '제휴 매체 전재 글 — 원 매체 라이선스 확인 전 보류'] }
@@ -107,6 +117,33 @@ export function computeCatalogRights(
   const blocked = accessHold[row.source]
   if (blocked && base.verdict === 'pass') return { ...base, verdict: 'hold', reasons: [...base.reasons, blocked] }
   return base
+}
+
+/**
+ * 저자의 공개 저작권 포기 선언(⑫ Zen Habits 등) — 라이선스 문서가 아니라 비공식 선언이라 법률 확인 표지를 단다.
+ * curation_meta.author_pd_dedication = 선언 근거 URL.
+ */
+function dedicationRights(row: CatalogRightsRow, now: Date): CatalogRights | null {
+  const url = row.curation_meta?.['author_pd_dedication']
+  if (row.source !== 'zen_habits' || row.author !== 'Leo Babauta' || typeof url !== 'string' || !/^https:\/\/zenhabits\.net\/uncopyright\/?$/.test(url)) return null
+  return {
+    us: 'free',
+    kr: 'free',
+    commercial: true,
+    derivatives: true,
+    verdict: 'pass',
+    reasons: ['저자 저작권 포기 선언(비공식) — 법률 확인 필요'],
+    evidence_urls: [...new Set([row.source_url, url].filter((u): u is string => !!u))],
+    author_death_year: row.author_death_year,
+    decided_at: now.toISOString(),
+    kr_status: 'pd',
+    us_status: 'pd',
+    basis: 'author_pd_dedication',
+    territory: 'global',
+    needs_legal_check: true,
+    share_alike: false,
+    takedown_on_request: true,
+  }
 }
 
 const numOrNull = (v: unknown): number | null => (typeof v === 'number' && Number.isFinite(v) ? v : null)
@@ -179,9 +216,9 @@ function computeLicenseRights(row: CatalogRightsRow, now: Date): CatalogRights {
       author: row.author ? { name: row.author, deathYear: row.author_death_year } : null,
       translated,
       translators: translators.map((t) => ({ name: t.name, deathYear: t.death_year })),
-      publishedYear: row.published_year ?? numOrNull(meta?.['first_published_year']),
+      publishedYear: row.published_year ?? numOrNull(meta?.['first_published_year']) ?? (row.source === 'standard_ebooks' ? 1930 : null),
       originCountry: typeof meta?.['origin_country'] === 'string' ? (meta['origin_country'] as string) : null,
-      usNotRenewed: isPgNotRenewedNote(meta?.['pg_copyright_note']),
+      usNotRenewed: isPgNotRenewedNote(meta?.['pg_copyright_note']) || meta?.['us_not_renewed'] === true,
     },
     CATALOG_RIGHTS_BASIS,
     now,

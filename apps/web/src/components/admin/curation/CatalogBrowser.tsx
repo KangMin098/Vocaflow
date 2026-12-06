@@ -441,6 +441,9 @@ function CatalogRow({ row, open, toggle }: { row: CatalogBrowseRow; open: boolea
           {row.flags.map((fl) => (
             <span key={fl} className="ml-1 rounded-[var(--r-full)] border border-[var(--bd)] px-1.5 font-mono text-[10px] text-[var(--t2)]">{RIGHTS_FLAG_LABEL[fl]}</span>
           ))}
+          {row.noBodySource && (
+            <span className="ml-1 rounded-[var(--r-full)] border border-dashed border-[var(--bd)] px-1.5 font-mono text-[10px] text-[var(--t2)]">본문 경로 없음</span>
+          )}
         </td>
         <td className="whitespace-nowrap px-2 text-[11px] text-[var(--t2)]">
           {row.owned ? '보유' : '–'}

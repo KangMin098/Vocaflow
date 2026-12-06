@@ -7,7 +7,7 @@
 import type { CatalogCurationMeta } from '../catalog/contract'
 import type { AnySeedSource, SeedRow } from '../seed-fetchers/types'
 import { scpAudienceAllowed, scpExcludedReason } from './article-commit'
-import { ARTICLE_CONTENT_TYPES, GENRE_KEYWORDS, PICTURE_BOOK_SOURCES, SHORT_STORY_ARTICLE_SOURCES } from './genre-map'
+import { ARTICLE_CONTENT_TYPES, COMIC_CONTENT_TYPE, GENRE_KEYWORDS, HORROR_WIKI_SOURCES, PICTURE_BOOK_SOURCES, SHORT_STORY_ARTICLE_SOURCES } from './genre-map'
 import { SOURCE_LICENSE, seTranslators, type PlanResult, type SourceReport, type WorkCandidate } from './plan'
 import type { SourcingGenre, SourcingRequest } from './request'
 import { classifyLicense, type RightsVerdict } from './rights'
@@ -43,6 +43,7 @@ export interface CatalogRow {
 
 /** curation_meta.genre_norm(기존 한국어 장르 라벨)용 낱말 */
 export const GENRE_KEYWORDS_KO: Record<SourcingGenre, RegExp> = {
+  fiction: /소설|이야기/,
   fantasy: /판타지|환상|마법|동화적/,
   adventure: /모험/,
   mystery: /추리|미스터리|탐정/,
@@ -60,10 +61,12 @@ export const GENRE_KEYWORDS_KO: Record<SourcingGenre, RegExp> = {
   history: /역사(?! ?소설| 로맨스)/,
   philosophy: /철학/,
   current_affairs: /시사|뉴스|사회/,
+  self_help: /자기계발|습관|생활 습관/,
 }
 
 /** fitScore 가 읽는 영어 표지 — 한국어 라벨로만 걸린 장르를 점수에 반영 */
 const GENRE_TAG: Record<SourcingGenre, string> = {
+  fiction: 'fiction',
   fantasy: 'fantasy',
   adventure: 'adventure',
   mystery: 'mystery',
@@ -81,6 +84,7 @@ const GENRE_TAG: Record<SourcingGenre, string> = {
   history: 'history',
   philosophy: 'philosophy',
   current_affairs: 'news',
+  self_help: 'self-help',
 }
 
 /** 대상별 age_band 상한(「13+」의 13 이 이보다 크면 대상 밖) */
@@ -139,6 +143,13 @@ export function audienceOk(row: CatalogRow, audience: SourcingRequest['audience'
 }
 
 function rangeOk(row: CatalogRow, req: SourcingRequest): boolean {
+  if (req.publication) {
+    const { minYear, maxYear, country } = req.publication
+    if (minYear != null || maxYear != null) {
+      if (row.published_year == null || (minYear != null && row.published_year < minYear) || (maxYear != null && row.published_year > maxYear)) return false
+    }
+    if (country && (row.curation_meta?.['publication_country'] ?? row.curation_meta?.['origin_country']) !== country) return false
+  }
   const { minWords, maxWords } = req.length
   if (row.word_count != null && ((minWords != null && row.word_count < minWords) || (maxWords != null && row.word_count > maxWords))) return false
   const v = row.est_v_level ?? null
@@ -249,11 +260,12 @@ export function planFromCatalog(req: SourcingRequest, rows: CatalogRow[], deps: 
     if ((row.curation_meta?.['value'] as { not_a_work?: unknown } | undefined)?.not_a_work) continue
     const ct = row.curation_meta?.['content_type']
     const articleLike = typeof ct === 'string' && ARTICLE_CONTENT_TYPES.has(ct)
+    if ((req.kind === 'comic') !== (ct === COMIC_CONTENT_TYPE)) continue
     if (req.kind === 'article' ? !articleLike : articleLike && !(req.kind === 'short_story' && SHORT_STORY_ARTICLE_SOURCES.has(row.source))) continue
     // ⑨ SCP(공포 소재) — teen·adult 주문에만, 청소년 부적합 태그는 다시 거른다(article-commit.ts 와 같은 규칙)
-    if ((row.source as string) === 'scp_wiki') {
+    if (HORROR_WIKI_SOURCES.has(row.source as string)) {
       if (!scpAudienceAllowed(req.audience)) {
-        skip('SCP — teen·adult 주문만')
+        skip('SCP·백룸 — teen·adult 주문만')
         continue
       }
       if (scpExcludedReason(row.subjects)) {
@@ -333,6 +345,7 @@ export function planFromCatalog(req: SourcingRequest, rows: CatalogRow[], deps: 
     }
     if (pop == null) notes.push('인기 신호 없음(value.popularity 미채움) — 인기 성분 0')
     if (!decided) notes.push('권리 미판정 — hold')
+    if (row.curation_meta && 'body_source' in row.curation_meta && row.curation_meta['body_source'] === null) notes.push('본문 경로 없음 — 적법한 본문 경로 확인 전 목록만 제시')
     const seed = toSeedRow(row)
     const rightsMeta = row.curation_meta?.rights
     const translators = rightsMeta?.translator_death_year != null

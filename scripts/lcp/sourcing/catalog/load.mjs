@@ -43,7 +43,7 @@ export function mergeRow(prev, next) {
   let changed = false
   for (const c of COLUMNS) {
     if (c === 'source' || c === 'source_id' || c === 'curation_meta') continue
-    if ((prev[c] == null || (Array.isArray(prev[c]) && prev[c].length === 0)) && next[c] != null) {
+    if ((prev[c] == null || (Array.isArray(prev[c]) && prev[c].length === 0)) && next[c] != null && !sameJson(prev[c], next[c])) {
       out[c] = next[c]
       changed = true
     }
@@ -77,9 +77,12 @@ export async function run(argv, ctx) {
       for (const r of chunk) bySource.set(r.source, [...(bySource.get(r.source) ?? []), r.source_id])
       const existing = new Map()
       for (const [source, ids] of bySource) {
-        const { data, error } = await ctx.client.from('library_seed_catalog').select(COLUMNS.join(',')).eq('source', source).in('source_id', ids)
-        if (error) throw new Error(error.message)
-        for (const e of data) existing.set(`${e.source}\u0000${e.source_id}`, e)
+        // id 가 URL 형식이면 200개 in() 목록이 요청 URL 길이를 넘어 fetch 가 실패한다 — 50개씩 나눠 묻는다(⑫)
+        for (let j = 0; j < ids.length; j += 50) {
+          const { data, error } = await ctx.client.from('library_seed_catalog').select(COLUMNS.join(',')).eq('source', source).in('source_id', ids.slice(j, j + 50))
+          if (error) throw new Error(error.message)
+          for (const e of data) existing.set(`${e.source}\u0000${e.source_id}`, e)
+        }
       }
       const inserts = []
       const updates = []

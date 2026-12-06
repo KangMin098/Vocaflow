@@ -1,25 +1,20 @@
 {
-  "at": "2026-12-05T02:12:13.758Z",
+  "at": "2026-12-05T13:16:38.370Z",
   "commit": true,
-  "rows": 241,
-  "changed": 129,
-  "written": 129,
+  "rows": 300,
+  "changed": 300,
+  "written": 300,
   "total": {
-    "pass": 203,
-    "hold": 16,
-    "reject": 22
+    "pass": 300,
+    "hold": 0,
+    "reject": 0
   },
   "by_source": {
-    "gutenberg": {
-      "pass": 203,
-      "hold": 16,
-      "reject": 22
+    "zen_habits": {
+      "pass": 300,
+      "hold": 0,
+      "reject": 0
     }
   },
-  "reasons": {
-    "reject: 한국: 저자 사망 … — 사후 70년 미경과": 22,
-    "hold: 번역서인데 번역자 불명": 10,
-    "reject: 미국: … 발표 — PG 갱신 누락 판정…": 14,
-    "hold: 한국: 저자… 사망연도 모름": 8
-  }
+  "reasons": {}
 }

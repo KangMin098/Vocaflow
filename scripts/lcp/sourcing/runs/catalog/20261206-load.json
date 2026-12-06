@@ -1,0 +1,22 @@
+{
+  "at": "2026-12-06T01:46:11.502Z",
+  "commit": true,
+  "summary": [
+    {
+      "file": "backrooms_wiki.jsonl",
+      "rows": 360,
+      "inserted": 0,
+      "updated": 360,
+      "same": 0,
+      "skipped": {}
+    },
+    {
+      "file": "wanderers_library.jsonl",
+      "rows": 360,
+      "inserted": 0,
+      "updated": 360,
+      "same": 0,
+      "skipped": {}
+    }
+  ]
+}

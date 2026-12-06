@@ -1,0 +1,621 @@
+{
+ "items": [
+  {
+   "id": "04e52d72-9811-4264-9544-86e246cd33a1",
+   "appeal": "봄이 자기가 누군지 잊어버렸다! 윙테일과 친구들은 봄의 기억을 되찾아 줄 수 있을까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "04e71fb7-2ea2-4534-ad3c-02e6c88bd945",
+   "appeal": "아기 라니가 병에 걸리지 않고 자라려면 네 번의 방문이 필요하다—미나가 돕는 건강 그림책.",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.1,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "04f2d707-7f87-4eda-8a64-112f68326675",
+   "appeal": "밤마다 금고를 여는 신사 도둑 지미 데일, 사라진 한 시간의 비밀을 쫓는다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "04fc1f86-9233-47ee-95b5-fe71edc64705",
+   "appeal": "땔감을 구하러 숲에 간 세 자매, 돌아온 건 둘뿐이다. 셋째에게는 무슨 일이?",
+   "audience_fit": {
+    "child": 0.75,
+    "teen": 0.25,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "05021f1e-0e5e-4068-ae5c-b0f8bca8ebb2",
+   "appeal": "구아바를 따러 가 보니 누가 벌써 베어 먹었다! 범인은 누구?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "05026a11-e90a-479c-99ec-e54696099bd4",
+   "appeal": "아프리카의 보건 연구는 아프리카가 이끌어야 한다—연구자들의 제언.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "050b8c8d-d30e-4ab7-90b1-52bd893f242a",
+   "appeal": "페루 고원 호수 마을에 비소와 중금속이 위험 수준으로 쌓여 있다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "05139090-a372-4324-9069-2d43f9fe19b0",
+   "appeal": "요즘 노래 가사는 감정을 덜 드러낸다—수십 년 팝 가사를 분석했다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.65,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "051fb8de-04a2-4dd7-984b-a965bb092915",
+   "appeal": "축제에 가고 싶은 에우이스, 그런데 집안일부터 끝내야 한다!",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "05219926-9f63-451d-9b51-452134b72b3c",
+   "appeal": "아버지가 세 아들에게 남긴 세 개의 상자—각자의 재능에 맞는 유산이란?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "052f95df-d74a-446e-b721-7d2930d296f3",
+   "appeal": "꼬리가 있다면 이 책을 읽고 흔들고 싶어질걸—말썽꾸러기 강아지 이야기.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "05315e0e-933b-4e54-a65a-07c2266a8223",
+   "appeal": "야자 설탕이 모자란다. 친구 산나를 따라 야자 농장에 가 본 베두가 알게 된 것.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.15,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "05395d5b-79fa-40ff-913d-8428971b2c5d",
+   "appeal": "우주에서 쏟아지는 우주선은 대기와 어떻게 부딪힐까? 실험실에서 재현했다.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.55,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "05482cc7-0bdf-49b5-a158-3431ff1d2d09",
+   "not_a_work": true,
+   "why": "후원 안내"
+  },
+  {
+   "id": "054ab3e5-5433-44c5-8950-f71bd34675a4",
+   "appeal": "1945년 사라예보 해방, 사진 틀 밖에 남은 이야기는 무엇인가.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "054babe7-b6d6-40d1-a339-e5e5d8ff0383",
+   "appeal": "동물과 사람이 사이좋게 살려면 무엇을 지켜야 할까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.1,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "055437aa-622f-44f8-b407-698066ba5e33",
+   "appeal": "빛을 비추면 구부러지는 아주 작은 '근육'—약을 실어 나를 인공 세포를 향한 한 걸음.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "0567f5e3-c9ac-4c08-881b-505b774f1732",
+   "appeal": "엄마를 찾는 수상한 알과 툴툴대는 양, 뜻밖의 우정이 시작된다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "05806d48-95d0-4484-9d2e-31355d26ff39",
+   "appeal": "전사 소녀 인나—나이지리아 아이들이 직접 쓰고 그린 이야기.",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.1,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "0586488f-48d3-46c3-8b55-e719c8140299",
+   "appeal": "1919년 개기일식이 아인슈타인을 세상에 알렸다—상대성이론을 증명한 관측의 역사.",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.65,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "058dd840-2541-423a-9079-16766441d575",
+   "appeal": "방글라데시 릭샤 뒤에 그려진 호랑이와 영웅들—거리의 그림에 담긴 이야기.",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "05a470c3-cba5-4748-8554-0f1b14d6e5a2",
+   "appeal": "논문을 재밌는 팟캐스트로 바꿔 주는 AI, 그런데 틀린 말을 자주 한다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.55,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "05ac4349-5a9f-4a50-a43d-a7c03477e325",
+   "appeal": "드디어 마차 맨 앞자리에 앉은 네넹, 무엇이 보일까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "05c2e10f-c8cc-49ff-8955-97cc5dffa7b6",
+   "appeal": "온 가족이 집안일을 돕는다. 무슨 날일까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "05d3e54c-4250-481e-a7c0-cf281d5ac70a",
+   "appeal": "코끼리가 개구리들을 화나게 하면 어떻게 될까—자연의 균형을 말하는 모잠비크 옛이야기.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.15,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "05e90435-0195-4332-998e-5c51b660bef9",
+   "appeal": "1612년 펜들 마녀 재판—랭커셔 마녀들의 전설을 그린 에인즈워스의 고딕 역사 소설.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.45
+   },
+   "cautions": [
+    "낡은 표현",
+    "매우 긴 분량",
+    "폭력"
+   ],
+   "known_for": [
+    {
+     "text": "Wikipedia: The Lancashire Witches",
+     "url": "https://en.wikipedia.org/wiki/The_Lancashire_Witches"
+    }
+   ]
+  },
+  {
+   "id": "05f3ff15-8e57-4af5-bb3c-04f48ab8c204",
+   "appeal": "집은 다시 지을 수 있지만 랜드마크는 그럴 수 없다—산불 위협 앞의 미국 유산.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "05f459ae-203b-4da8-86de-e75deb222e59",
+   "appeal": "다리 없는 망둥이와 시끄러운 딱총새우, 바다 밑 굴에서 함께 사는 단짝.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "060c8775-5d99-4315-90d2-ed8cd1c419a2",
+   "appeal": "전기가 없는 7억 명—컴퓨터가 태양광 마을을 설계하는 법.",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.6,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "06123595-674d-4436-a6ab-03b25c6cdde9",
+   "appeal": "에설 리나 화이트의 1920년대 단편 '시녀들'.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.4
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "06152923-9a2c-4f1b-9574-597b0ac35aa9",
+   "appeal": "1901년에 쓴 우주 신혼여행—전기 비행선을 타고 달과 화성으로 떠나는 연인.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.45,
+    "adult": 0.45
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "06239de0-caa4-4ea0-be36-2d5117c55f17",
+   "appeal": "귀신 숲에 들어가라는 내기에 끌려간 온노, 그곳에서 다른 세계 친구를 만난다.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.25,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "06277cf5-72a0-418c-b315-f8eb085c2bf7",
+   "appeal": "기온이 오르면 세계 작물의 절반이 영향을 받는다—줄어드는 경작지에 대한 해설.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.5,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "062e9866-de70-4661-85e9-fb78529c0bc8",
+   "appeal": "한 번도 존재한 적 없는 존재들의 협회—부조리 코미디 판타지.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.55,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "0630c036-a1cb-4ff5-85c5-3a972acf387e",
+   "appeal": "낯선 세계의 날짜가 붙은 기록 문서—드라마 태그가 붙은 일지형 판타지 조각.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.4,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "0635070d-facf-49a6-a00c-738698200a2a",
+   "not_a_work": true,
+   "why": "사이트 공지"
+  },
+  {
+   "id": "06352e7c-acb4-4f3e-94c9-8a2eafee93a5",
+   "appeal": "새 옷을 안 사 주는 엄마에게 화가 난 메리, 대신 이야기를 쓰기로 한다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "06375ce2-ac51-4b99-a834-44b4474a86fb",
+   "appeal": "진료실에서 일어난 죽음—아서 개스크의 호주 탐정 소설.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "064d7a5c-e943-4101-b350-a76d11500b31",
+   "appeal": "매노스피어의 여성혐오는 돈 문제가 아니다—오래된 성차별에 돈이 기름을 부을 뿐.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "064ea9bf-45cc-4582-b1ec-a2bbd4a6000a",
+   "appeal": "학생들이 밀어붙인 디지털 리터러시 법은 좋지만, 함께 서명한 금지법은 문제다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "0651f0ff-980a-4660-afb6-e50dd96037f8",
+   "appeal": "형체가 없는 레벨—무엇인지 설명할 수조차 없는 공포 백룸 창작물.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.6,
+    "adult": 0.35
+   },
+   "cautions": []
+  },
+  {
+   "id": "06589530-9229-462f-ae80-e0c3014339ae",
+   "appeal": "학교에서 우리는 무엇을 할까? 간단한 문장으로 읽는 그림책.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "065ec39a-c2e3-467c-b98f-e3a2feb30fb4",
+   "appeal": "독사 '페르 드 랑스'처럼 치명적인 적—사퍼의 모험 단편.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.45
+   },
+   "cautions": [
+    "낡은 표현",
+    "폭력"
+   ]
+  },
+  {
+   "id": "06654e1d-d4a3-4eed-8bbf-a9dade135dff",
+   "appeal": "승리자는 누구인가—개인을 통제하는 디스토피아 속 한 남자의 저항.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.55,
+    "adult": 0.55
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "06686686-7351-4769-b3d4-34327cbdb540",
+   "appeal": "아이들이 바닷가에 세상에서 가장 멋진 성을 지었다. 불가사리의 성이다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "066869fd-2cff-4c91-b663-2debb86e0132",
+   "appeal": "『시간의 딸』 작가 조지핀 테이의 짧은 극작품—프라이 부인에게 손님이 찾아온다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.45
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "0670b026-72ba-4275-809b-88cc24f19ff7",
+   "appeal": "한 음은 얼마나 길까? 간단한 실험으로 알아보는 소리의 세계.",
+   "audience_fit": {
+    "child": 0.75,
+    "teen": 0.45,
+    "adult": 0.25
+   },
+   "cautions": []
+  },
+  {
+   "id": "067bd564-fc52-4caf-b9d2-65cd1d26b214",
+   "appeal": "인쇄·디자인용 사진은 어떻게 찍고 다룰까—디지털 사진 실무 교재.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "069f85f0-8fcb-4a34-a4a4-11585663b704",
+   "appeal": "200년을 사는 고래의 장수 비밀이 사람의 수명을 늘릴 수 있을까?",
+   "audience_fit": {
+    "child": 0.3,
+    "teen": 0.6,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "069fa204-b949-4903-9980-353c0c992398",
+   "appeal": "하루 종일 꿈꾸기를 좋아하는 론디, 그 꿈은 어디로 데려갈까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.1,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "06a305cc-6eee-4901-abad-d308661cc874",
+   "appeal": "아프리카의 의료 자립은 아프리카가 만든 AI와 데이터에서 시작된다—인터뷰.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "06bda39d-58dd-4936-b780-f75c14bd5fa2",
+   "appeal": "암컷 초파리도 싸운다! AI로 그 싸움을 분석했다.",
+   "audience_fit": {
+    "child": 0.6,
+    "teen": 0.55,
+    "adult": 0.35
+   },
+   "cautions": []
+  },
+  {
+   "id": "06c23eb7-a971-4bcc-82fe-20e49e43109f",
+   "appeal": "비버가 지은 댐이 알래스카 툰드라와 지구 기후를 바꾸고 있다.",
+   "audience_fit": {
+    "child": 0.65,
+    "teen": 0.6,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "06c36d8b-b029-4089-9ddf-469c2ff279f6",
+   "appeal": "아이고 사, 그건 거기 두는 게 아니야! 말썽쟁이 원숭이는 정리를 배울 수 있을까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "06c3bd5b-5849-4573-823a-47c56a0f5de4",
+   "appeal": "국방 법안에 끼워 넣은 한 조항이 암호화 메신저를 위태롭게 할 수 있다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "06dd1182-4321-42d0-9556-702bc7bde27f",
+   "appeal": "매일 밤 술에 취해 하이에나에게 쫓긴다고 소동을 부리는 아빠, 아들 무사우가 나선다.",
+   "audience_fit": {
+    "child": 0.75,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "06dea6e7-6bd9-4c25-9516-274bb3f4917c",
+   "appeal": "생일 파티의 '나는 보았다' 놀이가 벌과 고양이가 뒤엉킨 대소동이 된다.",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "06e99be8-7f20-4c46-ae5f-87a3954c7dd7",
+   "appeal": "광고판처럼 미소 짓는 대변인 여인—백룸 세계의 존재 문서.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.55,
+    "adult": 0.35
+   },
+   "cautions": []
+  },
+  {
+   "id": "06ebc6e2-4346-4bd3-9167-e5f9155ccaba",
+   "appeal": "매일 지각하는 거북 마야에게 자전거가 필요하다. 누가 선물해 줄까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "0703a616-3f35-46f1-aaa0-9a910d8c0504",
+   "appeal": "한 마을이 독립을 찾아 나선다—자유의 열매는 무엇일까?",
+   "audience_fit": {
+    "child": 0.75,
+    "teen": 0.25,
+    "adult": 0.1
+   },
+   "cautions": []
+  }
+ ]
+}

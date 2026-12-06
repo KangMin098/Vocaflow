@@ -1,0 +1,635 @@
+{
+ "items": [
+  {
+   "id": "71996ca7-8aff-454e-beea-66db938723d0",
+   "appeal": "선생님이 고양이와 개에 대해 묻는다. 아이들은 어떻게 대답할까? 묻고 답하며 읽는 그림책.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "71a03ae1-bc8d-4afd-acfd-8a4f2a30df3a",
+   "appeal": "백룸을 떠도는 비참한 인간형 존재 '레치'. 마주쳤을 때 살아남는 법을 기록한다.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.65,
+    "adult": 0.45
+   },
+   "cautions": [
+    "공포 분위기",
+    "폭력"
+   ]
+  },
+  {
+   "id": "71ae7469-d349-44cd-b359-c58e494059ac",
+   "appeal": "책을 엄청나게 읽는 '위대한 독서가'에게 벌어지는 일. 찰리 챈 작가 비거스의 유머 단편.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.45,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "71bef8df-f6ab-46fb-83c9-fad179fc57d1",
+   "appeal": "가상현실 게임이 노인의 기억력을 높였다. 세밀한 기억을 되살리는 뇌 훈련 실험.",
+   "audience_fit": {
+    "child": 0.5,
+    "teen": 0.65,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "71ccac29-45c2-4e95-8972-f97a3aa3fa76",
+   "appeal": "마녀 페퍼와 고양이 캐럿에게 기습이 닥친다! 마법 세계의 모험 웹툰 36화.",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.7,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "71cf05e0-d6b9-42f3-8d4b-8053b1ae1a9d",
+   "appeal": "아삼주의 무슬림 주민 집이 불도저에 밀려났다. 76세 노인의 새벽에서 시작하는 강제 퇴거 보도.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.65
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "71dd193d-7b15-4af4-9361-05597d82427f",
+   "appeal": "AI 시대, 데이터를 어떻게 열고 나눌까? 접근성과 보호 사이의 정책 과제.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.15,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "71fd0063-20c5-4588-8f53-e4179edb031a",
+   "appeal": "사람을 납치하는 무리, 세기말 런던의 음모. M. P. 실의 모험 소설.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현",
+    "인종·민족 고정관념"
+   ]
+  },
+  {
+   "id": "72031a3a-3e0b-45c3-8126-1c4e4f4ba621",
+   "appeal": "협력을 약속하던 미국이 관세라는 벌을 꺼냈다. 인도 무역 협상에 드리운 그림자.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.25,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "72090d83-c7f8-46c3-974f-38c818f37ed0",
+   "appeal": "어두운 작은 별 TRAPPIST-1 주위엔 지구 크기 행성이 일곱 개나 돈다. 생명의 후보가 될 수 있을까?",
+   "audience_fit": {
+    "child": 0.65,
+    "teen": 0.75,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "720a04e9-5d37-42d1-9cd3-d5f42e51abd9",
+   "appeal": "영국 시골에 사자가 나타나고, 세상의 원형적 힘들이 하나씩 현실로 깨어난다. 찰스 윌리엄스의 형이상학 스릴러.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.6
+   },
+   "cautions": [],
+   "known_for": [
+    {
+     "text": "위키백과: The Place of the Lion",
+     "url": "https://en.wikipedia.org/wiki/The_Place_of_the_Lion"
+    }
+   ]
+  },
+  {
+   "id": "7210a174-a6ac-43b2-b1bd-13bbc721930d",
+   "appeal": "우리 주변을 맴도는 그림자들, 아서 모리슨의 초자연 이야기 모음.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.45,
+    "adult": 0.55
+   },
+   "cautions": [
+    "공포 분위기"
+   ]
+  },
+  {
+   "id": "7210ade5-df14-415a-85ac-d0127c8efce7",
+   "appeal": "마른 나무를 주우러 숲에 간 반과 뎅. 어려울 때 서로 도울 수 있을까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "721a665a-4834-48de-ba23-ba2091d830e2",
+   "appeal": "3억 년 전 미국 한가운데로 시간 여행을 간다면? 판게아 시대 기후를 돌에서 읽어 낸다.",
+   "audience_fit": {
+    "child": 0.65,
+    "teen": 0.7,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "722e5c21-a795-4f7f-98be-3560607b9c2b",
+   "appeal": "알록달록 동물과 물건으로 열까지 세어 보자. 무엇으로 셀 수 있을까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0,
+    "adult": 0
+   },
+   "cautions": []
+  },
+  {
+   "id": "7238b70f-e911-4c3e-b5ca-a0f4a7539796",
+   "appeal": "입자가 동시에 두 곳에 있다고? 양자물리라는 이상한 '나라'로 안내한다.",
+   "audience_fit": {
+    "child": 0.45,
+    "teen": 0.75,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "7257260a-4097-4cef-ae27-bb1d7d713d72",
+   "appeal": "누나의 인형을 두고 벌어진 남매의 다툼과 따뜻한 결말.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "725751fc-df5b-43a0-ac93-09f811df7e52",
+   "appeal": "교사가 디지털 교육을 잘하려면 어떤 연수가 필요할까? 각국 사례로 본 정책 관점.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "725d680a-576c-4d10-8a73-daedd3cd56a3",
+   "appeal": "작은 아마존 국가 수리남이 말라리아를 없앴다. 원주민·광부와 손잡은 비결.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.45,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "726482ff-f00a-4235-b08f-2d711e9624a3",
+   "appeal": "백인 민족주의를 지지하는 건 누구일까? 젊은 층에서 나타난 뜻밖의 경향.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.65
+   },
+   "cautions": [
+    "인종·민족 고정관념"
+   ]
+  },
+  {
+   "id": "72656078-3bc4-4313-9925-b397095773ad",
+   "appeal": "화해의 예언자라 불린 메남파람필 대주교, 5천여 명이 그를 배웅했다. 인도 북동부 교회의 추모 소식.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.15,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "7266ef2c-0673-40ac-b583-c42172b12e9a",
+   "appeal": "방사선 없이 작은 폐암과 전이를 찾아내는 새 MRI 조영제.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.45,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "726d3966-fd8b-4e78-a748-bbc722b4d7f1",
+   "appeal": "빚더미 귀족 피터 경이 경찰 경사가 되어 사건을 푼다. 에드거 월리스의 연작 추리.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "726f0238-2ca3-426c-b706-7b133d4282a3",
+   "appeal": "인도·태평양 바다가 전례 없이 뜨거워지며 아시아 해수면이 오른다. 과학자들의 경고.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "7270897e-8a08-4b1e-a432-e0dbd80322b2",
+   "appeal": "남극 바다 밑 침전물 채집 장치에 왜 심해 동물이 들어 있을까? 뜻밖의 발견을 추적한다.",
+   "audience_fit": {
+    "child": 0.6,
+    "teen": 0.65,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "727d2feb-4deb-45e9-aeb8-3f13aada7200",
+   "appeal": "코로나로 흔들렸던 아이들 대부분은 회복했다. 장기 연구가 보여 준 결과.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "7286e328-0c8e-4a80-a36d-a79812473fe8",
+   "appeal": "너는 무엇을 하고 있니? 단순 현재형 짧은 문장으로 익히는 그림책.",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0,
+    "adult": 0
+   },
+   "cautions": []
+  },
+  {
+   "id": "729c8748-f9a8-43b8-9f9f-fc47bd6bbe5a",
+   "appeal": "공원에 앉을 나무 그늘조차 없다면? 도시 속 희귀 식물을 지키는 방법.",
+   "audience_fit": {
+    "child": 0.6,
+    "teen": 0.6,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "72a1cdda-f0d6-4a15-b36c-6d17ff86d1db",
+   "appeal": "생일을 앞두고 수영을 배우는 세 물고기, 내 지느러미는 못 물걸?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "72a866ef-7c3e-4625-abdd-c969b81d6439",
+   "appeal": "라이베리아 시골 보건 인력은 산과 누공을 알아볼 훈련조차 받지 못했다. 치료 공백의 현장.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.4,
+    "adult": 0.7
+   },
+   "cautions": [
+    "무거운 주제(질병·출산 합병증)"
+   ]
+  },
+  {
+   "id": "72af66c3-b30c-4b5e-a53b-e5ae45e64722",
+   "appeal": "일리노이 HB 5511 법안은 왜 거부돼야 할까? 디지털 권리 단체가 주지사에게 보낸 요구.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "72b2a79e-9b27-4d63-8625-af8c2e1456f1",
+   "appeal": "우주에서 히말라야 암석을 지도로 그린다. 위성으로 땅속을 읽는 법.",
+   "audience_fit": {
+    "child": 0.55,
+    "teen": 0.65,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "72c2a0fa-620b-4afb-af0b-f0a42329f973",
+   "appeal": "토지 심판소가 509 사우스코트로드 합의 마감일을 정했다. 지역 개발 분쟁 소식.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.05,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "72cf1d26-b24d-45b6-9b6f-3b09c0842991",
+   "appeal": "면역 체계는 슈퍼히어로 팀인데, 암은 어떻게 그 눈을 피할까?",
+   "audience_fit": {
+    "child": 0.6,
+    "teen": 0.7,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "72dca78c-8d98-4aba-bfb6-818f9806d326",
+   "appeal": "앞을 보지 못하는 소년의 노래가 부자의 마음을 달랜다. 사키마의 노래.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.15,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "72e2b9cf-d2b7-4b8e-827d-bc0f671dc3e4",
+   "appeal": "장래가 막막했던 조던이 여러 길을 탐색하며 자기 길을 찾는다.",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.2,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "72f18cb0-acea-487f-9739-f55746fed751",
+   "appeal": "우주의 나이는 몇 살이고 시작은 어땠을까? 빅뱅 우주론을 다룬 천문학 교재 장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "72f79249-a1dd-4f95-98c0-4e5dd79e1664",
+   "appeal": "메리의 작은 어린양이라는 동요 제목을 단 범죄 이야기. 에이단 드 브룬의 호주 추리.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.45,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "72f84321-d897-421e-a820-8192013bd970",
+   "appeal": "딸을 만나러 간 할머니와 꾀 많은 토끼 사이에 무슨 일이 생길까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.1,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "72fae704-458d-4fc0-a2da-67a058e4d79f",
+   "appeal": "박물관 서랍 속 표본은 왜 중요할까? 자연사 컬렉션이 생물 다양성을 지키는 방법.",
+   "audience_fit": {
+    "child": 0.6,
+    "teen": 0.6,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "72ff6340-fed1-475e-aa53-757a0f0226b2",
+   "appeal": "분자로 만든 세상에서 가장 작은 자동차를 움직인다. 노벨상 수상자 페링가가 직접 설명하는 분자 기계.",
+   "audience_fit": {
+    "child": 0.6,
+    "teen": 0.75,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "7302ae32-7dd1-4849-8c11-dc06dfdf0293",
+   "appeal": "세네갈에 리프트밸리열이 번진다. 자가 투약을 경고하는 보건 당국의 대응.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "73032f60-fe2c-4b19-8d74-5a1998427b68",
+   "appeal": "보조금은 세계 자동차와 전기차 생산을 어떻게 바꾸나? 산업 정책의 효과를 분석한다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "73160f43-1519-457f-b9b6-5e2a7f004c1f",
+   "appeal": "스스로 도둑이 된 남자의 사연. 훌버트 푸트너의 범죄 소설.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.45,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "731b5aa1-b2a1-4147-ab2c-7754a6a6a7b3",
+   "appeal": "전쟁과 가뭄 끝에 2억 5천만 명이 굶주릴 위기에 놓였다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.6
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "7322ccf7-536c-4423-bd07-99a63a4171ec",
+   "appeal": "화성의 얼음 고원, 에릭 존 스타크가 검은 아마존 전사와 맞선다. 리 브래킷의 행성 모험물.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.6,
+    "adult": 0.55
+   },
+   "cautions": [
+    "폭력",
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "7334351a-1eb3-433c-a724-1ea2c537853a",
+   "appeal": "목마른 정글 동물들이 물을 마시러 간다. 함께 세어 보자!",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0,
+    "adult": 0
+   },
+   "cautions": []
+  },
+  {
+   "id": "73397d65-cdd4-4fbd-b53b-327c54cda886",
+   "appeal": "운동이 노인의 암 예방에도 도움이 될까? 건강한 노화에 대한 새 단서.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.35,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "7342c422-eb03-4d58-8371-73f4c2e8b282",
+   "appeal": "감사 연습의 효과는 모두에게 같지 않다. 어디서 하느냐가 차이를 만든다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.5,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "73571f61-8c64-4b63-b476-47e1d5ce36c8",
+   "appeal": "연말 스트레스를 줄이는 작은 요령들.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.45,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "735ee2dc-d888-422f-809f-49b9af9aa6c1",
+   "appeal": "이제 시리 AI에서 특정 앱을 뺄 수 있다. 사생활 보호를 위한 작은 승리.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.5,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "7367a9ec-22ed-44bf-810e-9b14a41e2f00",
+   "appeal": "겨울에 응급실에 가지 않으려면? 누가 위험하고 무엇을 조심할지.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.4,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "7368e95a-9ea6-43d9-8056-d89fba60360b",
+   "appeal": "운동화, 장화, 샌들… 여러 가지 신발과 내가 제일 좋아하는 신발.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0,
+    "adult": 0
+   },
+   "cautions": []
+  },
+  {
+   "id": "73693e05-d8c5-44b2-aa42-6c577e88a8b0",
+   "appeal": "백룸 레벨 0의 노란 방, 그 시작의 메아리를 들려주는 향수 어린 공포 단편.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": [
+    "공포 분위기"
+   ]
+  },
+  {
+   "id": "736f2217-f5a3-4f3b-aa1e-06525ec71d40",
+   "appeal": "날것 그대로의 삶, 훌버트 푸트너의 소설.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.35,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "7370f73b-a82f-4e03-a335-49273f39f1da",
+   "appeal": "센골란 선생님 반의 영재 우타만, 그런데 왜 시험이 두려울까? 황금 저울이 가르치는 것.",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.2,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "7376fcd8-0f51-4c8b-908a-416a7373ee18",
+   "appeal": "이메일은 보낼 줄 알지만 인터넷은 어떻게 움직일까? 월드와이드웹 속으로 들어가 본다.",
+   "audience_fit": {
+    "child": 0.75,
+    "teen": 0.4,
+    "adult": 0.15
+   },
+   "cautions": []
+  },
+  {
+   "id": "737d17fc-1ea2-428c-b63b-f166a5895670",
+   "appeal": "끝없는 선택지 앞에서 망설일 때, 결정을 단순하게 만드는 법.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.45,
+    "adult": 0.75
+   },
+   "cautions": []
+  },
+  {
+   "id": "73840471-2f45-4b42-b548-195a689d7819",
+   "appeal": "어머니의 죄가 세상의 끝을 부른다. 신적 존재와 종말을 다룬 이야기.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.55,
+    "adult": 0.55
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "738daf05-9b94-42e2-964d-98587d52c20b",
+   "appeal": "페퍼가 거울 속 자신과 마주친다. 마녀와 고양이의 판타지 웹툰 35화.",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.7,
+    "adult": 0.5
+   },
+   "cautions": []
+  }
+ ]
+}

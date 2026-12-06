@@ -1,0 +1,612 @@
+{
+ "items": [
+  {
+   "id": "e7074d37-2391-4f80-aac7-dd5553ecc281",
+   "appeal": "삭제된 군 병원 레벨의 흔적. 실내 공간에 남은 비극과 수수께끼를 읽는다.",
+   "audience_fit": {
+    "child": 0.04,
+    "teen": 0.72,
+    "adult": 0.76
+   },
+   "cautions": []
+  },
+  {
+   "id": "e716e540-f9d7-4873-a511-64f4ddd7a7cf",
+   "appeal": "별도 태어나고 죽는다. 초신성에서 중성자별까지 마지막 변화를 살펴본다.",
+   "audience_fit": {
+    "child": 0.06,
+    "teen": 0.58,
+    "adult": 0.86
+   },
+   "cautions": []
+  },
+  {
+   "id": "e7178577-2958-4fd2-8862-716b882e3ec5",
+   "appeal": "빙하 밑에서 빠르게 녹는 얼음. 그린란드 접지 구역이 바꾸는 해수면 전망.",
+   "audience_fit": {
+    "child": 0.08,
+    "teen": 0.62,
+    "adult": 0.88
+   },
+   "cautions": []
+  },
+  {
+   "id": "e73e40bb-f8a2-4217-9f01-1ec5c2c90541",
+   "appeal": "공기와 물과 생물이 이미 달라지고 있다. 기후 변화의 영향을 함께 알아본다.",
+   "audience_fit": {
+    "child": 0.22,
+    "teen": 0.82,
+    "adult": 0.76
+   },
+   "cautions": []
+  },
+  {
+   "id": "e74c52ce-d9d1-45f7-944a-d5c50319998c",
+   "appeal": "가격과 소득이 바뀌면 무엇을 살까? 소비자의 선택을 경제학으로 읽는다.",
+   "audience_fit": {
+    "child": 0.06,
+    "teen": 0.58,
+    "adult": 0.86
+   },
+   "cautions": []
+  },
+  {
+   "id": "e74cab1a-ae93-4cb4-9232-69ef7ca8e28a",
+   "appeal": "고양이를 세며 영부터 아홉까지. 수가 늘고 줄어드는 모습을 찾아본다.",
+   "audience_fit": {
+    "child": 0.88,
+    "teen": 0.34,
+    "adult": 0.25
+   },
+   "cautions": []
+  },
+  {
+   "id": "e75d1e32-b88d-4a06-9cc8-aa62c41ac2ea",
+   "appeal": "풀밭 아래 흰개미집에서 일하는 둘. 작은 집 속 생활을 들여다본다.",
+   "audience_fit": {
+    "child": 0.88,
+    "teen": 0.34,
+    "adult": 0.25
+   },
+   "cautions": []
+  },
+  {
+   "id": "e760fc38-2c0c-43c0-ab49-23e1e21824e9",
+   "appeal": "사냥꾼 다이애나라는 제목. 인물의 역할이 부르는 이야기를 궁금해한다.",
+   "audience_fit": {
+    "child": 0.12,
+    "teen": 0.64,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "e7618cc3-f2fa-4c00-a4c6-ea3fff145baf",
+   "appeal": "금 보유분으로 기후 피해국의 빚을 덜까? 재난 복구 자금의 다른 길을 읽는다.",
+   "audience_fit": {
+    "child": 0.08,
+    "teen": 0.62,
+    "adult": 0.88
+   },
+   "cautions": []
+  },
+  {
+   "id": "e762f027-66ee-412d-bd62-804f2f0867a7",
+   "appeal": "존재하지 않는다는 존재의 기록. 말과 문서가 어긋나는 공포를 만난다.",
+   "audience_fit": {
+    "child": 0.04,
+    "teen": 0.72,
+    "adult": 0.76
+   },
+   "cautions": []
+  },
+  {
+   "id": "e76d4794-dd5b-478c-80f6-69235dc9c0ac",
+   "appeal": "검은 강 너머로 향하는 코난. 문명과 야생의 경계에서 벌어지는 모험.",
+   "audience_fit": {
+    "child": 0.12,
+    "teen": 0.64,
+    "adult": 0.8
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "e772d261-9a47-4e85-996f-53be66942bef",
+   "appeal": "캐러더스가 웃은 순간과 다른 이야기들. 짧은 소설의 다양한 장면을 만난다.",
+   "audience_fit": {
+    "child": 0.12,
+    "teen": 0.64,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "e7745884-2a86-4673-8006-ccca7887074e",
+   "appeal": "먼 미래를 학술 기록처럼 읽는다. 죽음과 종말, 컴퓨터가 만나는 세계.",
+   "audience_fit": {
+    "child": 0.04,
+    "teen": 0.72,
+    "adult": 0.76
+   },
+   "cautions": [
+    "죽음·종말"
+   ]
+  },
+  {
+   "id": "e77cbfd9-dd4a-4d66-87d9-debc9c6e39e1",
+   "appeal": "비버가 만든 댐은 이웃의 삶도 바꾼다. 생태계 기술자의 일을 알아본다.",
+   "audience_fit": {
+    "child": 0.22,
+    "teen": 0.82,
+    "adult": 0.76
+   },
+   "cautions": []
+  },
+  {
+   "id": "e77e1a9e-9d3e-4214-a4e2-2fdadcfa2035",
+   "appeal": "평범한 벤치 한 개가 남기는 기억. 익숙한 장소의 그리움을 읽는다.",
+   "audience_fit": {
+    "child": 0.04,
+    "teen": 0.72,
+    "adult": 0.76
+   },
+   "cautions": []
+  },
+  {
+   "id": "e7858ee7-91d4-42fd-9794-e4e21a65dd80",
+   "appeal": "밀렵으로 엄마를 잃은 아기 흰코뿔소. 보호가 필요한 생명의 이야기를 읽는다.",
+   "audience_fit": {
+    "child": 0.68,
+    "teen": 0.88,
+    "adult": 0.53
+   },
+   "cautions": [
+    "동물의 죽음"
+   ]
+  },
+  {
+   "id": "e78facfb-804c-42af-8c1c-77ff8b28e718",
+   "appeal": "호랑이의 부름이라는 제목. 야생의 목소리가 어떤 이야기를 열지 궁금해진다.",
+   "audience_fit": {
+    "child": 0.12,
+    "teen": 0.64,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "e791a591-f878-4e0d-aa60-5a89b1ebde82",
+   "appeal": "곤충 같은 낯선 존재의 기록. 중립적이라 분류된 괴물의 수수께끼를 살펴본다.",
+   "audience_fit": {
+    "child": 0.04,
+    "teen": 0.72,
+    "adult": 0.76
+   },
+   "cautions": []
+  },
+  {
+   "id": "e79c136b-bd23-4446-8943-6d2cd7e949ed",
+   "appeal": "바다에서 발견한 호주를 내건 책. 탐험의 시선이 궁금해지는 제목.",
+   "audience_fit": {
+    "child": 0.12,
+    "teen": 0.64,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "e7c6af38-71d2-4dbd-9f44-fca7343d38e0",
+   "appeal": "삶의 농담이라는 제목의 미스터리. 가벼운 말 뒤의 긴장을 궁금해하며 읽는다.",
+   "audience_fit": {
+    "child": 0.12,
+    "teen": 0.64,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "e7d0e563-5f7b-484e-9832-43429b12d2f8",
+   "appeal": "꽃을 사랑하는 자이납에게 잊지 못할 일이 생겼다. 어떤 만남이었을까?",
+   "audience_fit": {
+    "child": 0.88,
+    "teen": 0.34,
+    "adult": 0.25
+   },
+   "cautions": []
+  },
+  {
+   "id": "e7d24618-9571-4ae0-bf1a-1600efa62c92",
+   "appeal": "그리오의 신이라 불리는 존재들. 인간형 모습과 신앙이 만나는 기록을 읽는다.",
+   "audience_fit": {
+    "child": 0.04,
+    "teen": 0.72,
+    "adult": 0.76
+   },
+   "cautions": []
+  },
+  {
+   "id": "e7d933c7-25d3-4153-9acc-12844b4bca90",
+   "appeal": "반은 너에게, 반은 나에게. 나누는 일이 놀이가 되는 순간을 찾아본다.",
+   "audience_fit": {
+    "child": 0.88,
+    "teen": 0.34,
+    "adult": 0.25
+   },
+   "cautions": []
+  },
+  {
+   "id": "e7dba8b0-570f-44c3-a2f8-b10d10cacc80",
+   "appeal": "명예훼손 사건을 돌려보낸 법원. 관할과 성립 조건이 다른 이유를 살펴본다.",
+   "audience_fit": {
+    "child": 0.08,
+    "teen": 0.62,
+    "adult": 0.88
+   },
+   "cautions": []
+  },
+  {
+   "id": "e7e7de7d-1eaa-4833-bad1-5cfc300ca566",
+   "appeal": "고집 센 메리라는 제목. 이름에 붙은 평가가 맞을지 궁금해하며 읽는다.",
+   "audience_fit": {
+    "child": 0.12,
+    "teen": 0.64,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "e7f4cca7-0f4d-4a7f-856a-c5eb1c2792a4",
+   "appeal": "가르가골에게 보내는 작별의 시. 다른 세계의 도시를 떠나는 정서를 읽는다.",
+   "audience_fit": {
+    "child": 0.04,
+    "teen": 0.72,
+    "adult": 0.76
+   },
+   "cautions": []
+  },
+  {
+   "id": "e7faa0a2-68ea-43b2-8b48-402f08905e5d",
+   "appeal": "날짜에 물음표가 붙은 여행 일지. 불확실한 여정을 기록한 목소리를 만난다.",
+   "audience_fit": {
+    "child": 0.04,
+    "teen": 0.72,
+    "adult": 0.76
+   },
+   "cautions": []
+  },
+  {
+   "id": "e7fd0005-52f2-46d0-8018-f2cab9425c72",
+   "appeal": "빈자리를 나타내던 영이 수가 되었다. 동쪽에서 서쪽으로 전해진 수학의 전환.",
+   "audience_fit": {
+    "child": 0.68,
+    "teen": 0.88,
+    "adult": 0.53
+   },
+   "cautions": []
+  },
+  {
+   "id": "e80452b0-7b61-43df-9382-531825b740ff",
+   "appeal": "언어가 추방의 이유가 된다. 벵골어 이주 노동자들의 불안을 읽는다.",
+   "audience_fit": {
+    "child": 0.08,
+    "teen": 0.62,
+    "adult": 0.88
+   },
+   "cautions": []
+  },
+  {
+   "id": "e80adcfe-c897-4d7b-b1c5-63deca7fa944",
+   "appeal": "인형과 보내는 하루를 그림으로 본다. 장면을 이어 나만의 이야기를 만들어 본다.",
+   "audience_fit": {
+    "child": 0.88,
+    "teen": 0.34,
+    "adult": 0.25
+   },
+   "cautions": []
+  },
+  {
+   "id": "e80d8af3-7fde-4550-814b-d3977fa890b1",
+   "appeal": "프로테우스 섬이라는 제목. 변신을 떠올리게 하는 과학소설을 살펴본다.",
+   "audience_fit": {
+    "child": 0.12,
+    "teen": 0.64,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "e816240d-a093-4c91-a451-f3748d4fcd27",
+   "appeal": "죽음의 상처라는 다른 이름의 소설. 인물과 작은 흔적의 관계를 궁금해한다.",
+   "audience_fit": {
+    "child": 0.12,
+    "teen": 0.64,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "e8175c2a-d55e-438c-9b6e-cc6a8aad71cf",
+   "appeal": "로드십 레인의 집엔 어떤 사건이 있을까? 거리와 장소를 따라가는 미스터리.",
+   "audience_fit": {
+    "child": 0.12,
+    "teen": 0.64,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "e81baf98-b566-44d5-b362-476f1e394d37",
+   "appeal": "무지개 같은 나의 집을 소개한다. 아이가 바라본 색의 풍경을 만난다.",
+   "audience_fit": {
+    "child": 0.88,
+    "teen": 0.34,
+    "adult": 0.25
+   },
+   "cautions": []
+  },
+  {
+   "id": "e81fae66-2298-49ef-a9f5-8177ac22d01e",
+   "appeal": "선박의 탄소를 줄일 길은 하나가 아니다. 그리스 해운업의 선택을 모형으로 읽는다.",
+   "audience_fit": {
+    "child": 0.08,
+    "teen": 0.62,
+    "adult": 0.88
+   },
+   "cautions": []
+  },
+  {
+   "id": "e8223729-f7d1-43ba-803b-6881483ddc70",
+   "appeal": "공룡 옷을 입고 출근한 교수에게 바치는 시. 평범한 날의 특별한 기억을 만난다.",
+   "audience_fit": {
+    "child": 0.04,
+    "teen": 0.72,
+    "adult": 0.76
+   },
+   "cautions": []
+  },
+  {
+   "id": "e829da0c-3910-4857-8c6f-25215e882fcd",
+   "appeal": "심판의 새벽과 천국의 분노라는 두 제목. 같은 소설이 품은 긴장을 읽는다.",
+   "audience_fit": {
+    "child": 0.12,
+    "teen": 0.64,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "e82dfc76-6396-45c1-8f3d-e06d097e5863",
+   "appeal": "의회가 AI를 쓰면 민주주의도 나아질까? 이탈리아의 시험을 살펴본다.",
+   "audience_fit": {
+    "child": 0.08,
+    "teen": 0.62,
+    "adult": 0.88
+   },
+   "cautions": []
+  },
+  {
+   "id": "e83154f6-0625-48f5-a433-47a9b6037871",
+   "appeal": "어두워지는 숲속의 아이들. 미스터리를 예고하는 제목의 불안을 읽는다.",
+   "audience_fit": {
+    "child": 0.12,
+    "teen": 0.64,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "e8353067-6af3-4195-af4f-9aafb5df80a2",
+   "appeal": "커지는 BRICS의 야심과 갈라진 이해관계. 확장된 국제 집단의 미래를 읽는다.",
+   "audience_fit": {
+    "child": 0.08,
+    "teen": 0.62,
+    "adult": 0.88
+   },
+   "cautions": []
+  },
+  {
+   "id": "e8371504-38e9-4736-809f-8776a4e640d4",
+   "appeal": "호주 발전의 쉰 해를 엮었다. 과거가 진보를 설명하는 방식을 살펴본다.",
+   "audience_fit": {
+    "child": 0.12,
+    "teen": 0.64,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "e83c322f-4100-4af1-aa69-85378bdcb2ec",
+   "appeal": "찬가라는 짧은 이름의 이야기. 무엇을 향한 노래인지 궁금해하며 읽는다.",
+   "audience_fit": {
+    "child": 0.04,
+    "teen": 0.72,
+    "adult": 0.76
+   },
+   "cautions": []
+  },
+  {
+   "id": "e840782c-2101-49ba-a3ac-3f8d4c8bdf19",
+   "appeal": "가족 중 누가 크고 누가 작을까? 가까운 사람들로 반대말을 배운다.",
+   "audience_fit": {
+    "child": 0.88,
+    "teen": 0.34,
+    "adult": 0.25
+   },
+   "cautions": []
+  },
+  {
+   "id": "e8442067-b25c-4691-9a8d-ff5ef7ccb406",
+   "appeal": "오염된 홍수 물과 부족한 약. 리비아 구조 현장이 바라는 지원을 읽는다.",
+   "audience_fit": {
+    "child": 0.08,
+    "teen": 0.62,
+    "adult": 0.88
+   },
+   "cautions": [
+    "재난"
+   ]
+  },
+  {
+   "id": "e8486d18-b680-43b7-b6a7-ac408ddd8c7e",
+   "appeal": "야생동물을 돌보는 사람들은 무슨 일을 할까? 보호 구역의 하루를 만난다.",
+   "audience_fit": {
+    "child": 0.88,
+    "teen": 0.34,
+    "adult": 0.25
+   },
+   "cautions": []
+  },
+  {
+   "id": "e84993ae-c145-481d-8bf8-0ad315a5607e",
+   "appeal": "미국과 인도의 관계가 갈림길에 섰다. 주변 분쟁이 외교에 남기는 영향을 읽는다.",
+   "audience_fit": {
+    "child": 0.08,
+    "teen": 0.62,
+    "adult": 0.88
+   },
+   "cautions": []
+  },
+  {
+   "id": "e858ad6d-87a0-4e79-b583-d26dde5430bf",
+   "appeal": "강가의 알을 집으로 가져온 개. 엄마 악어는 어떻게 반응할까?",
+   "audience_fit": {
+    "child": 0.88,
+    "teen": 0.34,
+    "adult": 0.25
+   },
+   "cautions": []
+  },
+  {
+   "id": "e859ec7f-c930-4f71-902f-bd1132b2c795",
+   "appeal": "바닷물의 열이 산호를 하얗게 만든다. 그레이트배리어리프의 위기를 읽는다.",
+   "audience_fit": {
+    "child": 0.08,
+    "teen": 0.62,
+    "adult": 0.88
+   },
+   "cautions": []
+  },
+  {
+   "id": "e86357c1-0de8-4b53-8ee6-e9e26640c31f",
+   "appeal": "나노물질도 크기와 모양이 다르다. 작은 입자를 만드는 방법을 알아본다.",
+   "audience_fit": {
+    "child": 0.22,
+    "teen": 0.82,
+    "adult": 0.76
+   },
+   "cautions": []
+  },
+  {
+   "id": "e8643ba7-2200-4fd9-b9b8-a3b2b734087c",
+   "appeal": "우주 황제가 되려고 황금새를 잡는 왕. 딸은 왕국을 위해 맞설 수 있을까?",
+   "audience_fit": {
+    "child": 0.88,
+    "teen": 0.34,
+    "adult": 0.25
+   },
+   "cautions": []
+  },
+  {
+   "id": "e86ae412-1c82-4493-8763-67eeedb5ab20",
+   "appeal": "도전이라는 제목이 내미는 질문. 어떤 시험이 기다리는 미스터리일까?",
+   "audience_fit": {
+    "child": 0.12,
+    "teen": 0.64,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "e8751df7-6324-4ace-af7d-8e0f913e6e0b",
+   "appeal": "반도체 동맹이 드러낸 기술 의존. 인도의 공급망이 취약한 이유를 읽는다.",
+   "audience_fit": {
+    "child": 0.08,
+    "teen": 0.62,
+    "adult": 0.88
+   },
+   "cautions": []
+  },
+  {
+   "id": "e8990408-d66f-41c2-8db4-f3b4d2f9341f",
+   "appeal": "새 학기가 오기 전 장을 본다. 소피는 무엇을 준비해야 할까?",
+   "audience_fit": {
+    "child": 0.88,
+    "teen": 0.34,
+    "adult": 0.25
+   },
+   "cautions": []
+  },
+  {
+   "id": "e8a5e6bd-10bd-4489-ab9c-d1ad27c1a110",
+   "appeal": "연줄이 끊어진 날. 탐부는 좋아하는 연을 다시 날릴 방법을 찾을까?",
+   "audience_fit": {
+    "child": 0.88,
+    "teen": 0.34,
+    "adult": 0.25
+   },
+   "cautions": []
+  },
+  {
+   "id": "e8a65ae9-9114-4d0e-bb65-bba81f6d49f2",
+   "appeal": "조각상과 마주친 일인칭 목소리. 기록 속 집단과 사람의 관계를 읽는다.",
+   "audience_fit": {
+    "child": 0.04,
+    "teen": 0.72,
+    "adult": 0.76
+   },
+   "cautions": []
+  },
+  {
+   "id": "e8a66a60-289b-4298-94c0-c8ef35e5af58",
+   "appeal": "달을 방문한다는 제목. 지구 밖으로 가는 상상을 소설로 만난다.",
+   "audience_fit": {
+    "child": 0.12,
+    "teen": 0.64,
+    "adult": 0.8
+   },
+   "cautions": []
+  },
+  {
+   "id": "e8ab6e1b-3887-4d00-9570-283715bf6ce8",
+   "appeal": "삶을 바꾼 코로나와 백신. 변화가 일어나기 전의 단서를 돌아본다.",
+   "audience_fit": {
+    "child": 0.22,
+    "teen": 0.82,
+    "adult": 0.76
+   },
+   "cautions": []
+  },
+  {
+   "id": "e8ad5801-419b-462f-bfb2-4d72fad6dfea",
+   "appeal": "가슴을 열지 않고 심장을 본다. X선과 자기장이 만드는 관찰의 길.",
+   "audience_fit": {
+    "child": 0.22,
+    "teen": 0.82,
+    "adult": 0.76
+   },
+   "cautions": []
+  },
+  {
+   "id": "e8af0b25-0a72-4619-966a-78189409caf4",
+   "appeal": "크게 놀란 마음이 배려로 이어질까? 아이들의 경외감을 살펴본다.",
+   "audience_fit": {
+    "child": 0.22,
+    "teen": 0.82,
+    "adult": 0.76
+   },
+   "cautions": []
+  },
+  {
+   "id": "e8b0ab5c-69e2-4c11-badb-48f5fc63e11d",
+   "appeal": "버려진 사무실에 남은 향수. 친숙한 업무 공간을 낯설게 걷는 백룸을 읽는다.",
+   "audience_fit": {
+    "child": 0.04,
+    "teen": 0.72,
+    "adult": 0.76
+   },
+   "cautions": []
+  }
+ ]
+}

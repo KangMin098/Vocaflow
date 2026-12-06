@@ -1,0 +1,645 @@
+{
+ "items": [
+  {
+   "id": "01c5831d-4555-4384-8c89-5b3de100352e",
+   "appeal": "웨일스 해안의 낡은 저택 스커, 그곳에서 자란 소녀의 출생에 얽힌 비밀—『로나 둔』 작가 블랙모어의 장편.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.25,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현",
+    "방언·고어 문체",
+    "매우 긴 분량"
+   ]
+  },
+  {
+   "id": "01ce4e9d-3ce2-4a42-bad7-5c98bde17fb0",
+   "appeal": "고양이와 개는 집에서 무슨 일을 할까? 아이들이 직접 쓰고 그린 그림책.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.1,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "01d16822-54de-4906-81f4-93d030c11f34",
+   "appeal": "온 가족이 고양이를 원했다. 딱 맞는 고양이는 어디 있을까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "01d1dda1-b05f-41c4-9f90-90b5f64f0b1c",
+   "appeal": "세계를 떠도는 모험가 짐 메이틀랜드—사퍼가 쓴 연작 모험 단편들.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.45,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현",
+    "인종·민족 고정관념"
+   ]
+  },
+  {
+   "id": "01d30f87-ae05-4ebc-9341-b4a5f571bd55",
+   "appeal": "샘은 저녁이 기다려 못 견딘다. 냄비 속엔 뭐가 들었을까? 기다려 봐!",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "01d70376-f6e9-4453-896b-31a19c1d0150",
+   "appeal": "토론토에서 해임된 시 행정관이 해밀턴의 유력 후보로—지역 정치의 뒷이야기를 다룬 메모.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.15,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "01d85230-e1c5-45e3-846a-6a99fa1ec632",
+   "appeal": "밤이 없는 마을에 사는 오피오, 사냥을 나갔다가 낯선 곳에서 무엇을 가져오게 될까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "01d8f042-f2d3-4c86-9ddf-93e64e2674ca",
+   "appeal": "생일 파티 준비를 다 했는데 케이크가 탔다! 린의 파티는 망한 걸까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "01dc2b02-8da3-4640-8e5a-335d593dd225",
+   "appeal": "구글의 AI 요약은 정말 편의일까, 사용자를 가둬 두는 장치일까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "01e063d2-1976-4c82-95cc-1d0c1fb0dc17",
+   "appeal": "도시 사람들은 도무와 라무, 딱따구리가 비를 다시 불러올 거라 믿는다. 정말 해낼 수 있을까?",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.15,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "01ee964f-0cde-411f-ac66-d003091b16bb",
+   "appeal": "여신으로 변장해 땅에 내려온 림부족의 신 유마 삼망—네팔 옛이야기.",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.25,
+    "adult": 0.15
+   },
+   "cautions": []
+  },
+  {
+   "id": "01f10e46-701c-4f51-8895-92bb7c187a2a",
+   "appeal": "총을 들고 달려야만 살아남는 레벨—게임 같은 공업 공간을 묘사한 백룸 창작물.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.65,
+    "adult": 0.35
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "01f5797b-a442-4345-833f-d181039b5858",
+   "appeal": "카프타이 호수 위의 배가 되는 꿈을 꾸는 훌루, 그 호수에 숨겨진 극적인 역사는 모른다.",
+   "audience_fit": {
+    "child": 0.8,
+    "teen": 0.3,
+    "adult": 0.15
+   },
+   "cautions": []
+  },
+  {
+   "id": "01fc19fb-7ab6-4715-a06f-c31fe079c0c1",
+   "appeal": "우리가 마시고 헤엄치는 물속엔 무엇이 들어 있을까? 수질을 재고 지키는 방법.",
+   "audience_fit": {
+    "child": 0.7,
+    "teen": 0.5,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "01fdd280-df7e-4c2e-aa0d-b66b33f50caa",
+   "appeal": "암 면역치료 뒤 관절염이 다시 찾아오는 이유를 관절 속에서 찾아낸 연구.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "020643cb-f69f-44e8-bb91-4e2cf8c6c362",
+   "appeal": "공기가 뚜껑처럼 덮여 스모그가 빠져나가지 못한다—인도·파키스탄의 겨울 대기오염.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.45,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "021110ad-fd21-4a2f-a311-705fe3432b2e",
+   "appeal": "베누에 강에서 배가 뒤집혀 20명이 숨졌다—나이지리아 사고 보도.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.4
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "02135bc3-bed4-4251-93d6-ba68622670b5",
+   "appeal": "시낙은 하고 싶은 게 많다. 그때마다 아빠는 뭐라고 할까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "021759ee-be2d-4ad7-a962-4d168315b145",
+   "appeal": "외계 행성에서 정체 모를 짐승을 사냥하는 남자—있을 수 없는 세계의 비밀을 다룬 사이먹의 SF 단편.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.65,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "021f5961-d556-40d4-a32d-e271aa55334a",
+   "appeal": "세상이 끝나는 순간을 굴 하나가 지켜본다면—종말을 기묘한 시점으로 바라보는 단편.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.55,
+    "adult": 0.55
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "022601ee-7c2d-4185-bf8d-8f2e03afe81e",
+   "appeal": "지금 열린 탭이 몇 개인가? 탭 하나, 일 하나, 숨 한 번으로 집중을 되찾는 법.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.5,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "022f3e25-4c71-4c62-93a0-b9002f030b29",
+   "appeal": "『시간의 딸』 작가 조지핀 테이가 고든 다비엇이란 이름으로 쓴 짧은 극작품.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.45
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "02316b02-7d34-4aba-98f3-3fae6037e9b4",
+   "appeal": "꼬마 병아리와 꼬마 오리가 모험을 떠난다. 위기 때마다 누가 서로를 구할까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.05,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "0247838f-5c45-45a7-a2a6-665932011cd4",
+   "appeal": "모든 선거구 모든 후보에게 같은 20개 질문—해밀턴 시의원 선거 팟캐스트 안내.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.1,
+    "adult": 0.3
+   },
+   "cautions": []
+  },
+  {
+   "id": "02583a59-ee77-47b6-ba10-fc7164ee05e8",
+   "appeal": "마녀 페퍼와 스승들의 한판 대결—마법이 폭주하는 판타지 웹코믹 31화.",
+   "audience_fit": {
+    "child": 0.7,
+    "teen": 0.6,
+    "adult": 0.4
+   },
+   "cautions": [],
+   "known_for": [
+    {
+     "text": "Wikipedia: Pepper&Carrot",
+     "url": "https://en.wikipedia.org/wiki/Pepper%26Carrot"
+    }
+   ]
+  },
+  {
+   "id": "025b31ea-e216-486e-8744-4f98a3d726da",
+   "appeal": "『굿바이 미스터 칩스』 작가 제임스 힐턴의 단편 '박쥐 왕'.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.35,
+    "adult": 0.45
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "0262457f-b1b7-49b4-86ec-849b0fdc9571",
+   "appeal": "내 몸의 주인은 나! 좋은 손길과 나쁜 손길을 구별하는 안전 규칙 그림책.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.1,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "0265c850-6d0b-435a-a631-0fa7ece50ff4",
+   "appeal": "뇌는 리듬으로 말한다—뇌파가 뇌의 내부 언어가 되는 원리를 석학이 들려준다.",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.6,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "026d656b-bcb1-4a17-8bb6-fef8c11f0c8c",
+   "appeal": "옆 사무실 남자에게 무슨 일이 있는 걸까—훌버트 푸트너의 1930년대 미스터리 단편.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.45,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "02847778-4db1-4f79-9296-9603c1b72154",
+   "appeal": "미국의 그린란드 욕심이 나토의 신뢰를 시험한다—대서양 동맹의 균열을 짚는 분석.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "0287f643-8b76-4d65-b532-a10f070a0a12",
+   "appeal": "달은 어디서 왔고 수성은 왜 구멍투성이일까—달과 수성을 다룬 천문학 교과서 한 장.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.5,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "028c2b8f-46de-46b0-9253-f2c509127078",
+   "appeal": "영국 소설은 어디서 시작해 콘래드에 이르렀나—작가 포드 매덕스 포드가 직접 쓴 소설사 비평.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.15,
+    "adult": 0.4
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "028c5646-10b5-400c-bbb9-7454c7c47217",
+   "appeal": "DNA에 데이터를 썼다 지웠다 몇 번이고—재기록 가능한 DNA 하드디스크.",
+   "audience_fit": {
+    "child": 0.2,
+    "teen": 0.6,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "029c967e-401e-4776-9adb-c29c8f77daae",
+   "appeal": "미국의 기후 협약 이탈은 실수가 아니라 배신이다—강한 어조의 기고문.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "029d8894-cfe1-41db-8d4d-1be50156dd75",
+   "appeal": "지역 주민이 원하는 건 맹물 같은 기사가 아니라 권력을 따지는 지역 뉴스다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "02afe6bb-9d7c-4dc4-bfce-36366adff675",
+   "appeal": "잊힌 자의 삶—종말과 범죄 태그가 붙은 전기 형식의 짧은 판타지.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.45,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "02c2db26-242a-4e1a-9483-740e6e7cc341",
+   "appeal": "남편이 답 못 한 중요한 질문들, 영리한 아내가 대신 풀어낸다—에티오피아 옛이야기.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.2,
+    "adult": 0.1
+   },
+   "cautions": []
+  },
+  {
+   "id": "02c5b2d0-fcac-483f-a507-d2bdef80a6b3",
+   "appeal": "캐나다 숲속의 공주 같은 소녀—훌버트 푸트너의 오지 모험 단편.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.4,
+    "adult": 0.45
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "02c7d7da-eafc-41a2-b65e-e6e2b1d33fa4",
+   "appeal": "채용 공고의 연봉 범위가 너무 넓으면 지원자가 오히려 떠난다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.6
+   },
+   "cautions": []
+  },
+  {
+   "id": "02d82bba-4074-4ae9-81f5-04dd3f6f25aa",
+   "appeal": "모든 인간은 자기가 사랑하는 것을 죽인다—흡혈귀를 다룬 1950년대 호러 SF 단편.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.55,
+    "adult": 0.55
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "02e5a17b-2144-4715-9ca4-4cfc1f6c1727",
+   "appeal": "벌레를 잡아먹는 곰팡이가 농약을 대신할 수 있을까?",
+   "audience_fit": {
+    "child": 0.65,
+    "teen": 0.5,
+    "adult": 0.35
+   },
+   "cautions": []
+  },
+  {
+   "id": "02e80b29-b879-4c74-b632-fe74a5edf91d",
+   "appeal": "정치적으로 배제된 아삼의 벵골계 무슬림, 그 결과가 건강에까지 미친다.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.25,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "02ea5ff5-6f23-4039-af7a-3ac4ac7aa4cf",
+   "appeal": "우주비행사를 덮치는 보이지 않는 위험, 우주 방사선은 어떻게 막을까?",
+   "audience_fit": {
+    "child": 0.6,
+    "teen": 0.6,
+    "adult": 0.4
+   },
+   "cautions": []
+  },
+  {
+   "id": "02ee31f1-f44e-420c-881c-44d1a5fd0c18",
+   "appeal": "AI를 돌리는 하드웨어가 바뀌고 있다—뇌를 닮은 칩이 그리는 미래.",
+   "audience_fit": {
+    "child": 0.4,
+    "teen": 0.65,
+    "adult": 0.45
+   },
+   "cautions": []
+  },
+  {
+   "id": "02f1af0f-d73a-4fdf-b695-a396caf36ba7",
+   "appeal": "보기 힘든 듀공을 지키려고 AI가 SNS 사진을 뒤진다.",
+   "audience_fit": {
+    "child": 0.65,
+    "teen": 0.55,
+    "adult": 0.35
+   },
+   "cautions": []
+  },
+  {
+   "id": "02f39041-2b35-4765-b8eb-60be19838259",
+   "appeal": "운동하는 아이가 정말 기분이 더 좋을까? 4,000명 어린이를 조사했다.",
+   "audience_fit": {
+    "child": 0.7,
+    "teen": 0.5,
+    "adult": 0.35
+   },
+   "cautions": []
+  },
+  {
+   "id": "02fa2dff-5149-4e56-a32b-b0e88c9c2fea",
+   "appeal": "동기가 없다면 의지 문제가 아니라 명료함의 문제일지 모른다.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.45,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "030745cb-681a-4724-8988-22c29507e768",
+   "appeal": "창백한 유인원—세기 초 기괴 소설의 대가 M. P. 실의 수수께끼 단편.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.45
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "030ee57e-b099-49cf-8642-7c7bdf3180ae",
+   "appeal": "노르웨이보다 코스타리카처럼—지구 한계 안에서 좋은 삶을 사는 나라는 어디인가.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "03118d37-ee54-4b41-931a-e8c616e42de9",
+   "appeal": "대만에서 출발한 항해자부터 노예무역까지—이주가 인류 세계를 만든 방식.",
+   "audience_fit": {
+    "child": 0.1,
+    "teen": 0.5,
+    "adult": 0.55
+   },
+   "cautions": []
+  },
+  {
+   "id": "0313694d-1ce9-427a-85e5-736e41f8b080",
+   "appeal": "폐허가 된 가자 북부의 잔해 사이에 뿌린 씨앗, 굶주림 앞의 작은 텃밭.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.35,
+    "adult": 0.5
+   },
+   "cautions": [
+    "무거운 주제(죽음·자살·전쟁 등)"
+   ]
+  },
+  {
+   "id": "0313b490-61f3-4035-8d8b-a7c867cda71d",
+   "appeal": "남과의 약속은 지키면서 나와의 약속은 왜 매번 어길까?",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.45,
+    "adult": 0.65
+   },
+   "cautions": []
+  },
+  {
+   "id": "0316564a-1dd1-4a89-989f-b07dd0ba0a2d",
+   "appeal": "짐승들의 땅이라 불리는 얼어붙은 레벨—백룸의 극지 공포 창작물.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.6,
+    "adult": 0.35
+   },
+   "cautions": [
+    "폭력"
+   ]
+  },
+  {
+   "id": "03206eec-d017-474d-a808-3fbc70541c8f",
+   "appeal": "성인 40%가 과체중—동남아의 비만 위기에는 근본적 전환이 필요하다는 주장.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "032967b6-8a3c-4a71-99ef-f7f20486b3ee",
+   "appeal": "아빠가 낚시에서 데려온 거북, 살리는 바다로 돌려보내야 한다고 결심한다.",
+   "audience_fit": {
+    "child": 0.85,
+    "teen": 0.15,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "032bac80-06cb-4e5f-a1cc-62204650c841",
+   "appeal": "제투는 갖고 싶은 목걸이가 있다. 엄마가 사 줄 수 있을까?",
+   "audience_fit": {
+    "child": 0.9,
+    "teen": 0.1,
+    "adult": 0.05
+   },
+   "cautions": []
+  },
+  {
+   "id": "03389a78-a993-4381-bed3-471fec48e9b6",
+   "appeal": "백만 달러짜리 장난감 인형—찰리 챈 작가 얼 데어 비거스의 경쾌한 단편.",
+   "audience_fit": {
+    "child": 0.05,
+    "teen": 0.4,
+    "adult": 0.45
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "033d604a-465e-4c14-8a64-17b25c83186b",
+   "appeal": "저울을 든 남자—마저리 보언의 기묘한 범죄·초자연 소설.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.4,
+    "adult": 0.5
+   },
+   "cautions": [
+    "낡은 표현"
+   ]
+  },
+  {
+   "id": "034239ee-ede4-4657-ac5c-cf2eaf81e770",
+   "appeal": "자료에 잡히지 않아 HIV 약을 못 받는 라틴아메리카 원주민들.",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.3,
+    "adult": 0.5
+   },
+   "cautions": []
+  },
+  {
+   "id": "03543c2d-23a0-41c9-8f40-3c53a1596196",
+   "appeal": "서명 20년이 지나도 발전소 하나 없는 인도-미국 원자력 협정, 되살릴 수 있을까?",
+   "audience_fit": {
+    "child": 0,
+    "teen": 0.2,
+    "adult": 0.5
+   },
+   "cautions": []
+  }
+ ]
+}
