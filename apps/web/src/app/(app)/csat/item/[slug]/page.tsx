@@ -17,7 +17,7 @@ import { notFound } from 'next/navigation'
 
 import { BookOpen } from 'lucide-react'
 import Link from 'next/link'
-import { bundleForItem, getBundle, itemFlowFor, publicBundleOf } from '@/lib/csat/bundles/load'
+import { bundleForItem, bundlesEnabled, getBundle, itemFlowFor, publicBundleOf } from '@/lib/csat/bundles/load'
 import { ItemFlow } from '@/components/csat/bundle/ItemFlow'
 import { teachingModelOf } from '@/lib/csat/teaching-contract'
 
@@ -118,12 +118,23 @@ export default async function CsatItemTheaterPage({
 
   // 전이 연결(INBOX 2026-12-06 18:15 ⓑ #6) — 문항 끝 「같은 방식으로 나온 다른 문항」 하나. 도착 문항이 보류 · 판정 실패면 세우지 않는다
   const transferData = transferFor(item.id, item.type_id)
-  const transferGate = transferData ? await itemRevealDecision([transferData.to]).catch(() => null) : null
+  //   짝 문항이 없어 묶음으로 잇는 문항(INBOX 19:00 ⓐ)은 묶음 화면이 켜져 있고 묶음이 있을 때만 세운다
+  const transferTo = transferData?.to ?? null
+  const transferGate = transferTo ? await itemRevealDecision([transferTo]).catch(() => null) : null
+  const transferBundle = transferData?.bundle && bundlesEnabled() ? getBundle(transferData.bundle) : null
   const transfer =
-    transferData && transferGate && !transferGate.failed && !transferGate.held.has(transferData.to) ? (
+    transferData && transferTo && transferGate && !transferGate.failed && !transferGate.held.has(transferTo) ? (
       <TransferLink
-        href={itemHrefWithCarry(toItemSlug(transferData.to), carry)}
-        label={`${examLabelOf(transferData.to) ?? transferData.to.split('#')[0]} ${transferData.to.split('#')[1]}번`}
+        href={itemHrefWithCarry(toItemSlug(transferTo), carry)}
+        label={`${examLabelOf(transferTo) ?? transferTo.split('#')[0]} ${transferTo.split('#')[1]}번`}
+        step={transferData.step}
+        ask={transferData.ask}
+        root={transferData.root}
+      />
+    ) : transferData && transferBundle ? (
+      <TransferLink
+        href={`/csat/bundle/${transferBundle.id}`}
+        label="같은 유형 묶음"
         step={transferData.step}
         ask={transferData.ask}
         root={transferData.root}

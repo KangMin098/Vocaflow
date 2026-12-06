@@ -2,14 +2,16 @@
  "_meta": {
   "from": [
    "scripts/csat/method/m1b/m1b-matrix.json",
-   "docs/csat-learner/method/criteria-v2.2.json"
+   "docs/csat-learner/method/criteria-v2.2.json",
+   "apps/web/src/lib/csat/bundles/*-NN.json(id · typeId · items[].id)"
   ],
   "from_sha256": [
    "b88a30c956e60e8663a13f312d1d0d5dd8085ee7f07fae988332de396d881203",
-   "e3c406618b1313b4dc96968618e4135b8fdadf30c35bd618e39b7ae0c9a19010"
+   "e3c406618b1313b4dc96968618e4135b8fdadf30c35bd618e39b7ae0c9a19010",
+   "b2b391bdac233fd558721fae5bd17d0f3d5c5b2995ca685a990d230558a3a4a3"
   ],
   "script": "scripts/csat/method/m5/transfer-map.mjs",
-  "note": "빌드 생성물 — 손으로 고치지 않는다. type 은 그 문항 유형(화면 유형과 다르면 링크를 안 세운다) · step · lure 는 그 유형 원장 method · lure_questions 의 순번이다. 정답 · 선지 번호 없음."
+  "note": "빌드 생성물 — 손으로 고치지 않는다. type 은 그 문항 유형(화면 유형과 다르면 링크를 안 세운다) · step · lure 는 그 유형 원장 method · lure_questions 의 순번이다. bundle 이 있으면 문항 대신 그 유형 묶음으로 잇는다(같은 걸음 짝이 없는 문항). 정답 · 선지 번호 없음."
  },
  "items": {
   "2014A#23": {
@@ -90,6 +92,12 @@
    "step": 0,
    "lure": 0
   },
+  "2014A#42": {
+   "bundle": "xblank-01",
+   "type": "X-BLANK",
+   "step": 1,
+   "lure": 0
+  },
   "2014A#43": {
    "to": "M2109#43",
    "type": "X-ORDER",
@@ -142,6 +150,12 @@
    "to": "2024#33",
    "type": "R-BLANK",
    "step": 1,
+   "lure": 0
+  },
+  "2014B#36": {
+   "to": "2014A#36",
+   "type": "R-BLANK2",
+   "step": 0,
    "lure": 0
   },
   "2014B#37": {
@@ -215,6 +229,12 @@
    "type": "R-TITLE",
    "step": 0,
    "lure": 0
+  },
+  "2015#23": {
+   "to": "2025#24",
+   "type": "R-TITLE",
+   "step": 1,
+   "lure": 1
   },
   "2015#26": {
    "to": "M2506#28",
@@ -419,6 +439,12 @@
    "type": "R-MOOD",
    "step": 0,
    "lure": 0
+  },
+  "2017#20": {
+   "to": "M2509#22",
+   "type": "R-GIST",
+   "step": 1,
+   "lure": 1
   },
   "2017#21": {
    "to": "2021#23",
@@ -1002,6 +1028,12 @@
    "step": 0,
    "lure": 0
   },
+  "2025#21": {
+   "bundle": "imply-02",
+   "type": "R-IMPLY",
+   "step": 2,
+   "lure": 1
+  },
   "2025#22": {
    "to": "M2606#22",
    "type": "R-GIST",
@@ -1055,6 +1087,12 @@
    "type": "R-IRRELEVANT",
    "step": 0,
    "lure": 1
+  },
+  "2025#36": {
+   "bundle": "order-02",
+   "type": "R-ORDER",
+   "step": 1,
+   "lure": 0
   },
   "2025#37": {
    "to": "M2406#36",
@@ -1205,6 +1243,12 @@
    "type": "X-TITLE",
    "step": 0,
    "lure": 0
+  },
+  "M1809#42": {
+   "to": "2016#42",
+   "type": "X-BLANK",
+   "step": 0,
+   "lure": 1
   },
   "M1809#43": {
    "to": "2021#43",
@@ -1385,6 +1429,12 @@
    "type": "R-GIST",
    "step": 0,
    "lure": 1
+  },
+  "M2109#23": {
+   "to": "M1809#22",
+   "type": "R-TOPIC",
+   "step": 1,
+   "lure": 0
   },
   "M2109#24": {
    "to": "M2509#24",
@@ -1884,9 +1934,21 @@
    "step": 0,
    "lure": 0
   },
+  "M2309#22": {
+   "to": "M2506#22",
+   "type": "R-GIST",
+   "step": 2,
+   "lure": 1
+  },
   "M2309#23": {
    "to": "2021#23",
    "type": "R-TOPIC",
+   "step": 0,
+   "lure": 1
+  },
+  "M2309#24": {
+   "to": "M2509#24",
+   "type": "R-TITLE",
    "step": 0,
    "lure": 1
   },
@@ -2220,6 +2282,12 @@
    "step": 0,
    "lure": 0
   },
+  "M2506#44": {
+   "to": "2024#44",
+   "type": "X-REFER",
+   "step": 0,
+   "lure": 1
+  },
   "M2506#45": {
    "to": "M2006#45",
    "type": "X-FACT",
@@ -2248,6 +2316,12 @@
    "to": "2021#21",
    "type": "R-IMPLY",
    "step": 0,
+   "lure": 0
+  },
+  "M2509#22": {
+   "to": "2017#20",
+   "type": "R-GIST",
+   "step": 1,
    "lure": 0
   },
   "M2509#23": {
@@ -2351,6 +2425,12 @@
    "type": "R-CLAIM",
    "step": 0,
    "lure": 1
+  },
+  "M2606#21": {
+   "to": "2024#21",
+   "type": "R-IMPLY",
+   "step": 0,
+   "lure": 2
   },
   "M2606#22": {
    "to": "M1809#21",
