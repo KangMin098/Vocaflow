@@ -5176,6 +5176,58 @@
       "height": 1536
     },
     {
+      "policy": "reader-first-20261203",
+      "id": "c684fba7-2503-4b76-bf57-31783fdfc206",
+      "evidence_sha256": "b105fcb1d2e461b81e271dc1cd847e7c9f869951c5c6ad8770dd683963be2e97",
+      "prompt": "Create ONE finished front book cover, 2:3 portrait, at least 1024x1536. Contemporary premium psychological mystery/horror cover for Korean teen through adult English readers. Original cinematic editorial illustration with precise silhouette, controlled soft brushwork, tactile matte surfaces; NOT photorealistic cosplay, not anime, not antique binding. SCENE: inside a modern clinical containment interview room, a tall approximately 1.9m humanoid medieval plague doctor occupies the lower two-thirds; a black doctor's bag sits on a steel table. His elongated ivory slightly curved beak and small dark non-glowing inset eyes are chitin grown from facial bones, no seams or leather straps; black hood, heavy black robes and black glove-like skin are organic continuous hide. No top hat, goggles, belt buckles, leather costume, exposed face, badges or game designs. He is sitting with composed courtesy, one gloved hand slightly open in a calm persuasive gesture above a CLOSED leather journal, NOT touching anyone. An empty chair across the table hints at an absent colleague, but no people/corpses/blood visible. Cool blue-gray clinical interior, warm ivory beak and paper, a restrained muted lavender reflection. The unsettling question is why this courteous doctor believes he can cure you. Strong dramatic negative space and beak silhouette at thumbnail scale. Original design based only on the written SCP-049 article, no film still or costume copying, no actor likeness, no SCP logo. Typography must be integrated, crisp, exact and high contrast: big top title \"SCP-049\" then subtitle \"Plague Doctor\". Bottom author line exactly \"Gabriel Jade, djkaktus\". No extra text, quote, logo, review, gore, monsters, syringe glamour, action combat or cheesy horror lettering. Front cover flat full bleed, no mockup or spine.\n",
+      "medium": "Original cinematic editorial illustration / painted realism",
+      "palette": "Cool slate blue, warm ivory, muted lavender reflection",
+      "composition": "Tall beak silhouette beneath large stacked title; empty chair across steel table",
+      "hook": "A courteous doctor whose certainty about cure makes an empty seat threatening",
+      "review_note": "AI self-review of generated 1024×1536 original and actual 160×240 WebP: SCP-049 and Plague Doctor are readable; author spelling Gabriel Jade, djkaktus is correct. Small author line requires original-size reading. Exact catalog title is stacked into title/subtitle without colon. No source image, movie actor or poster used. Organic beak/hood/body continuity retained.",
+      "image_sha256": "0b66b7bdaf7e56ac94ff2b0485c95493aba480f4218901ee4fc67518dc957105",
+      "generator": "built-in image_gen",
+      "checks": {
+        "story_accuracy": true,
+        "contemporary_design": true,
+        "thumbnail_appeal": true,
+        "distinct_identity": true,
+        "title_accuracy": true
+      },
+      "title": "SCP-049: Plague Doctor",
+      "author": "Gabriel Jade, djkaktus",
+      "url": "/images/book-covers/c684fba7-2503-4b76-bf57-31783fdfc206-3c7b6a074c9714b3.webp",
+      "sha256": "3c7b6a074c9714b35c31730570fad9587fd0b9293424197f0a028c8d2b9d354e",
+      "width": 1024,
+      "height": 1536
+    },
+    {
+      "policy": "reader-first-20261203",
+      "id": "ea88a7ee-120a-42d0-97d1-fa0bba62b44d",
+      "evidence_sha256": "60be9b571c1fc47f2b85ca1c7b9863398b2d953583c7ce79c54546ac2467db30",
+      "generator": "built-in image_gen",
+      "prompt": "Use case: illustration-story\nAsset type: finished front book cover, portrait 2:3, minimum 1024 by 1536.\nCreate a compelling contemporary literary horror cover for Korean older-teen and adult English readers. A single unnerving object is held still by the viewer's gaze, inside a locked industrial concrete containment room. Original sculptural entity design: low, broad, asymmetrical folded concrete arch, two massive angular trapezoid slabs, three uneven flat supports, an off-centre triangular negative-space opening, exactly three exposed dark steel rebar loops on the rear upper edge. Rough cast-concrete with extremely sparse muted blue-grey spray-paint traces. It has NO humanoid head, NO face, NO eyes, NO red facial marks, NO arms. This design is an imaginative interpretation of textual concrete/rebar materials, not a source illustration.\nMedium: sophisticated contemporary painted key art with sculptural 3D depth, broad textured brush surfaces and crisp geometric silhouette. No aged paper, retro binding or ornamental border. Blue-black and cold turquoise room, warm pale concrete, one narrow amber light through the doorway. Menacing stillness and strong negative space, sharply readable silhouette at 160px. Low viewpoint, the sculpture occupies the lower central two-thirds. A clean corridor threshold and heavy metal door frame make confinement legible. No monster attack, gore or other anomalies. No people required on the cover.\nTypography must be crisp, beautifully typeset, exact English lettering. Large title in upper quarter: \"SCP-173:\". Beneath it, exact subtitle on two lines as needed: \"The Sculpture - The Original\". Small author at bottom: \"Moto42\". No other text, no logos, no labels, no advertising, no rating, no watermark. Keep typography inside generous margins and separated from sculpture.\nRights exclusions: Do not depict or imitate Izumi Kato's Untitled 2004, the former SCP-173 photograph, its silhouette or facial paint. Do not imitate any SCP game creature, Keter Labs film sculpture, actor, film poster, or existing book jacket. Only the original angular faceless entity described above. The work is based on Moto42's SCP-173 text, CC BY-SA 3.0; no source images are provided.",
+      "medium": "Contemporary painted dimensional editorial key art",
+      "palette": "Blue-black, cold turquoise, pale concrete and amber",
+      "composition": "Original faceless angular concrete arch in a closed industrial room; large exact title above and author below",
+      "hook": "The viewer becomes the observer keeping an impossible object still",
+      "review_note": "Original and actual 160px derivative visually inspected. Exact SCP-173: / The Sculpture - The Original / Moto42 text. Strong silhouette, no face or original sculpture likeness. Subtitle and author remain small at 160px; main title and object dominate.",
+      "image_sha256": "24bd17305b20dd64527e538265181a88162e7e44868d70adb86f3fddc64e7776",
+      "checks": {
+        "story_accuracy": true,
+        "contemporary_design": true,
+        "thumbnail_appeal": true,
+        "distinct_identity": true,
+        "title_accuracy": true
+      },
+      "title": "SCP-173: The Sculpture - The Original",
+      "author": "Moto42",
+      "url": "/images/book-covers/ea88a7ee-120a-42d0-97d1-fa0bba62b44d-2b7e86ec68e29173.webp",
+      "sha256": "2b7e86ec68e291737b2e450cb40c79c278399b497fb3e68803fb15a3c52ef626",
+      "width": 1024,
+      "height": 1536
+    },
+    {
       "id": "256011a9-2ef5-49c4-9977-01d2ad2c9f4e",
       "policy": "reader-first-20261203",
       "evidence_sha256": "914b389696e3ebfb511cf2cf9341d0c39ab41209b109f3a8eead4de08ca01a30",
