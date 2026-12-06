@@ -1,5 +1,7 @@
 # M2 뿌리 — 유형 위의 공통 원리 (최종 원장)
 
+> **가설로 강등(2026-12-06 13:10, INBOX 즉시 11:45)** — must_do 가 유형 기본값이고 how · lures.change 가 뭉개져 이 문서의 관문 판정은 무효다. what × span × place 로 볼 수 있는 결론만 가설로 남는다. 확정은 M1b(scripts/csat/method/m1b) 뒤.
+
 - 자료: `apps/web/src/lib/csat/method/item-design.json` 중 2차 holdout(`2023`·`M2409`·`2018`)을 뺀 **573문항**. 1차 holdout(`2026`·`M2706`·`M2609`·`2019`·`M2106`)은 열지 않음.
 - 재현: `node docs/csat-learner/method/m2/roots-final.mjs` → `docs/csat-learner/method/m2/roots.json`. 바탕: 독립 두 조 `m2/roots-a.*`(분포 조합) · `m2/roots-b.*`(손 동작) · 반박조 `m2/myths.md`.
 - 학습 효과 주장 없음. 출제 방식의 분포 기술이다. 갈래는 지시 §5.1(A 뜻을 옮김 · B 이음을 맞춤 · C 하나씩 맞댐 · D 관계).

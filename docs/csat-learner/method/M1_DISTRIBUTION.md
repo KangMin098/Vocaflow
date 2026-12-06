@@ -1,5 +1,7 @@
 # M1 출제 방식 분포 — 24회차
 
+> **가설로 강등(2026-12-06 13:10, INBOX 즉시 11:45)** — must_do 가 유형 기본값이고 how · lures.change 가 뭉개져 이 문서의 관문 판정은 무효다. what × span × place 로 볼 수 있는 결론만 가설로 남는다. 확정은 M1b(scripts/csat/method/m1b) 뒤.
+
 > 생성: `node scripts/csat/method/m1-merge-gate.mjs` — 손으로 고치지 않는다. 원자료 `apps/web/src/lib/csat/method/item-design.json` (vocab v4).
 
 ## 관문 M1 (4회)

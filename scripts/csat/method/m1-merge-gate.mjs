@@ -1,4 +1,5 @@
 // scripts/csat/method/m1-merge-gate.mjs
+// [주의] 이 스크립트가 M1_DISTRIBUTION.md 를 다시 쓰면 강등 표기가 지워진다 — M1b 관문 도구로 대체 예정.
 // M1 병합·관문(4회): design/*.json → item-design.json, recheck3-1..3 일치율(signal 은 recheck4-1..3 의 기준 문장에서 계산), 「기타」 비율, M1_DISTRIBUTION.md.
 // 1차 holdout 회차 파일은 읽지 않는다(design/ 에 없음). 실행: node scripts/csat/method/m1-merge-gate.mjs
 import fs from 'node:fs';
