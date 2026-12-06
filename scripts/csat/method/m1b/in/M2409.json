@@ -1,0 +1,1521 @@
+{
+ "exam": "M2409",
+ "items": [
+  {
+   "id": "M2409#18",
+   "no": 18,
+   "type_id": "R-PURPOSE",
+   "stem": "다음 글의 목적으로 가장 적절한 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "Dear Parents, My name is Danielle Hamilton, and I am the principal of Techville High School."
+    },
+    {
+     "k": 1,
+     "text": "As you may know, there is major road construction scheduled to take place in front of our school next month."
+    },
+    {
+     "k": 2,
+     "text": "This raises safety concerns."
+    },
+    {
+     "k": 3,
+     "text": "Therefore, we are asking for parent volunteers to help with directing traffic."
+    },
+    {
+     "k": 4,
+     "text": "The volunteer hours are from 8:00 to 8:30 a.m. and from 4:30 to 5:00 p.m. on school days."
+    },
+    {
+     "k": 5,
+     "text": "If you are willing to take part in the traffic safety volunteer group, please email us with your preferred schedule at info@techville.edu."
+    },
+    {
+     "k": 6,
+     "text": "Your participation will be helpful in building a safer school environment for our students."
+    },
+    {
+     "k": 7,
+     "text": "Thank you in advance for your contributions."
+    },
+    {
+     "k": 8,
+     "text": "Sincerely, Danielle Hamilton"
+    }
+   ],
+   "choices": [
+    "교통안전 봉사 참여를 요청하려고",
+    "자원봉사 교육 일정을 공지하려고",
+    "학교 시설 공사에 대한 양해를 구하려고",
+    "학교 앞 도로 공사의 필요성을 설명하려고",
+    "등·하교 차량 안전 수칙 준수를 당부하려고"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "M2409#19",
+   "no": 19,
+   "type_id": "R-MOOD",
+   "stem": "다음 글에 드러난 Nancy의 심경 변화로 가장 적절한 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "The day trip to Midtown scheduled for today was canceled because the road leading there was blocked by heavy snow."
+    },
+    {
+     "k": 1,
+     "text": "“Luck just didn’t run my way."
+    },
+    {
+     "k": 2,
+     "text": "Sightseeing in Midtown was why I signed up for this trip ...”"
+    },
+    {
+     "k": 3,
+     "text": "Nancy said to herself, with a long sigh."
+    },
+    {
+     "k": 4,
+     "text": "She was thinking of all the interesting sights she wouldn’t be able to enjoy."
+    },
+    {
+     "k": 5,
+     "text": "All of a sudden, there was a knock at the door."
+    },
+    {
+     "k": 6,
+     "text": "“News!"
+    },
+    {
+     "k": 7,
+     "text": "We are going to the Pland Zoo near the hotel."
+    },
+    {
+     "k": 8,
+     "text": "We will meet in the lobby soon.”"
+    },
+    {
+     "k": 9,
+     "text": "It was the voice of her tour guide."
+    },
+    {
+     "k": 10,
+     "text": "She sprung off the couch and started putting on her coat in a hurry."
+    },
+    {
+     "k": 11,
+     "text": "“The Pland Zoo!"
+    },
+    {
+     "k": 12,
+     "text": "That’s on my bucket list!"
+    },
+    {
+     "k": 13,
+     "text": "What a turn of fortune!” shouted Nancy."
+    }
+   ],
+   "choices": [
+    "disappointed → excited",
+    "relieved → anxious",
+    "surprised → annoyed",
+    "ashamed → grateful",
+    "indifferent → amazed"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "M2409#20",
+   "no": 20,
+   "type_id": "R-CLAIM",
+   "stem": "다음 글에서 필자가 주장하는 바로 가장 적절한 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "Confident is not the same as comfortable."
+    },
+    {
+     "k": 1,
+     "text": "One of the biggest misconceptions about becoming self-confident is that it means living fearlessly."
+    },
+    {
+     "k": 2,
+     "text": "The key to building confidence is quite the opposite."
+    },
+    {
+     "k": 3,
+     "text": "It means we are willing to let fear be present as we do the things that matter to us."
+    },
+    {
+     "k": 4,
+     "text": "When we establish some self-confidence in something, it feels good."
+    },
+    {
+     "k": 5,
+     "text": "We want to stay there and hold on to it."
+    },
+    {
+     "k": 6,
+     "text": "But if we only go where we feel confident, then confidence never expands beyond that."
+    },
+    {
+     "k": 7,
+     "text": "If we only do the things we know we can do well, fear of the new and unknown tends to grow."
+    },
+    {
+     "k": 8,
+     "text": "Building confidence inevitably demands that we make friends with vulnerability because it is the only way to be without confidence for a while."
+    },
+    {
+     "k": 9,
+     "text": "But the only way confidence can grow is when we are willing to be without it."
+    },
+    {
+     "k": 10,
+     "text": "When we can step into fear and sit with the unknown, it is the courage of doing so that builds confidence from the ground up."
+    }
+   ],
+   "choices": [
+    "적성을 파악하기 위해서는 자신 있는 일을 다양하게 시도해야 한다.",
+    "자신감을 키우기 위해 낯설고 두려운 일에 도전하는 용기를 가져야 한다.",
+    "어려운 일을 자신 있게 수행하기 위해 사전에 계획을 철저히 세워야 한다.",
+    "과도한 자신감을 갖기보다는 자신의 약점을 객관적으로 분석해야 한다.",
+    "자신의 경험과 지식을 바탕으로 당면한 문제에 자신 있게 대처해야 한다."
+   ],
+   "answer": 2
+  },
+  {
+   "id": "M2409#21",
+   "no": 21,
+   "type_id": "R-IMPLY",
+   "stem": "밑줄 친 “The best is the enemy of the good.”이 다음 글에서 의미하는 바로 가장 적절한 것은? [3점]",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "Gold plating in the project means needlessly enhancing the expected results, namely, adding characteristics that are costly, not required, and that have low added value with respect to the targets ― in other words, giving more with no real justification other than to demonstrate one’s own talent."
+    },
+    {
+     "k": 1,
+     "text": "Gold plating is especially interesting for project team members, as it is typical of projects with a marked professional component ― in other words, projects that involve specialists with proven experience and extensive professional autonomy."
+    },
+    {
+     "k": 2,
+     "text": "In these environments specialists often see the project as an opportunity to test and enrich their skill sets."
+    },
+    {
+     "k": 3,
+     "text": "There is therefore a strong temptation, in all good faith, to engage in gold plating, namely, to achieve more or higher-quality work that gratifies the professional but does not add value to the client’s requests, and at the same time removes valuable resources from the project."
+    },
+    {
+     "k": 4,
+     "text": "As the saying goes, “The best is the enemy of the good.”"
+    }
+   ],
+   "choices": [
+    "Pursuing perfection at work causes conflicts among team members.",
+    "Raising work quality only to prove oneself is not desirable.",
+    "Inviting overqualified specialists to a project leads to bad ends.",
+    "Responding to the changing needs of clients is unnecessary.",
+    "Acquiring a range of skills for a project does not ensure success."
+   ],
+   "answer": 2
+  },
+  {
+   "id": "M2409#22",
+   "no": 22,
+   "type_id": "R-GIST",
+   "stem": "다음 글의 요지로 가장 적절한 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "The need to assimilate values and lifestyle of the host culture has become a growing conflict."
+    },
+    {
+     "k": 1,
+     "text": "Multiculturalists suggest that there should be a model of partial assimilation in which immigrants retain some of their customs, beliefs, and language."
+    },
+    {
+     "k": 2,
+     "text": "There is pressure to conform rather than to maintain their cultural identities, however, and these conflicts are greatly determined by the community to which one migrates."
+    },
+    {
+     "k": 3,
+     "text": "These experiences are not new; many Europeans experienced exclusion and poverty during the first two waves of immigration in the 19th and 20th centuries."
+    },
+    {
+     "k": 4,
+     "text": "Eventually, these immigrants transformed this country with significant changes that included enlightenment and acceptance of diversity."
+    },
+    {
+     "k": 5,
+     "text": "People of color, however, continue to struggle for acceptance."
+    },
+    {
+     "k": 6,
+     "text": "Once again, the challenge is to recognize that other cultures think and act differently and that they have the right to do so."
+    },
+    {
+     "k": 7,
+     "text": "Perhaps, in the not too distant future, immigrants will no longer be strangers among us."
+    }
+   ],
+   "choices": [
+    "이민자 고유의 정체성을 유지할 권리에 대한 공동체의 인식이 필요하다.",
+    "이민자의 적응을 돕기 위해 그들의 요구를 반영한 정책 수립이 중요하다.",
+    "이민자는 미래 사회의 긍정적 변화에 핵심적 역할을 수행할 수 있다.",
+    "다문화 사회의 안정을 위해서는 국제적 차원의 지속적인 협력이 요구된다.",
+    "문화적 동화는 장기적이고 체계적인 과정을 통해 점진적으로 이루어진다."
+   ],
+   "answer": 1
+  },
+  {
+   "id": "M2409#23",
+   "no": 23,
+   "type_id": "R-TOPIC",
+   "stem": "다음 글의 주제로 가장 적절한 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "The primary purpose of commercial music radio broadcasting is to deliver an audience to a group of advertisers and sponsors."
+    },
+    {
+     "k": 1,
+     "text": "To achieve commercial success, that audience must be as large as possible."
+    },
+    {
+     "k": 2,
+     "text": "More than any other characteristics (such as demographic or psychographic profile, purchasing power, level of interest, degree of satisfaction, quality of attention or emotional state), the quantity of an audience aggregated as a mass is the most significant metric for broadcasters seeking to make music radio for profitable ends."
+    },
+    {
+     "k": 3,
+     "text": "As a result, broadcasters attempt to maximise their audience size by playing music that is popular, or ― at the very least ― music that can be relied upon not to cause audiences to switch off their radio or change the station."
+    },
+    {
+     "k": 4,
+     "text": "Audience retention is a key value (if not the key value) for many music programmers and for radio station management."
+    },
+    {
+     "k": 5,
+     "text": "In consequence, a high degree of risk aversion frequently marks out the ‘successful’ radio music programmer."
+    },
+    {
+     "k": 6,
+     "text": "Playlists are restricted, and often very small."
+    }
+   ],
+   "choices": [
+    "features of music playlists appealing to international audiences",
+    "influence of advertisers on radio audiences’ musical preferences",
+    "difficulties of increasing audience size in radio music programmes",
+    "necessity of satisfying listeners’ diverse needs in the radio business",
+    "outcome of music radio businesses’ attempts to attract large audiences"
+   ],
+   "answer": 5
+  },
+  {
+   "id": "M2409#24",
+   "no": 24,
+   "type_id": "R-TITLE",
+   "stem": "다음 글의 제목으로 가장 적절한 것은? [3점]",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "Before the web, newspaper archives were largely the musty domain of professional researchers and journalism students."
+    },
+    {
+     "k": 1,
+     "text": "Journalism was, by definition, current."
+    },
+    {
+     "k": 2,
+     "text": "The general accessibility of archives has greatly extended the shelf life of journalism, with older stories now regularly cited to provide context for more current ones."
+    },
+    {
+     "k": 3,
+     "text": "With regard to how meaning is made of complex issues encountered in the news, this departure can be understood as a readiness by online news consumers to engage with the underlying issues and contexts of the news that was not apparent in, or even possible for, print consumers."
+    },
+    {
+     "k": 4,
+     "text": "One of the emergent qualities of online news, determined in part by the depth of readily accessible online archives, seems to be the possibility of understanding news stories as the manifest outcomes of larger economic, social and cultural issues rather than short-lived and unconnected media spectacles."
+    }
+   ],
+   "choices": [
+    "Web-based Journalism: Lasting Longer and Contextually Wider",
+    "With the Latest Content, Online News Beats Daily Newspapers!",
+    "How Online Media Journalists Reveal Hidden Stories Behind News",
+    "Let’s Begin a Journey to the Past with Printed Newspapers!",
+    "Present and Future of Journalism in the Web World"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "M2409#25",
+   "no": 25,
+   "type_id": "R-CHART",
+   "stem": "다음 표의 내용과 일치하지 않는 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "The table above shows the college enrollment rates of 18- to 24-year-olds from five racial/ethnic groups in the U.S. in 2011, 2016, and 2021."
+    },
+    {
+     "k": 1,
+     "text": "① Among the five groups, Asians exhibited the highest college enrollment rate with more than 50% in each year listed in the table."
+    },
+    {
+     "k": 2,
+     "text": "② Whites were the second highest in terms of the college enrollment rate among all the groups in all three years, while the rate dropped below 40% in 2021."
+    },
+    {
+     "k": 3,
+     "text": "③ The college enrollment rates of both Blacks and Hispanics were higher than 35% but lower than 40% in 2011 and in 2021."
+    },
+    {
+     "k": 4,
+     "text": "④ Among the years displayed in the table, 2016 was the only year when the college enrollment rate of Hispanics was higher than that of Blacks."
+    },
+    {
+     "k": 5,
+     "text": "⑤ In each year, American Indians/Alaska Natives showed the lowest college enrollment rate."
+    }
+   ],
+   "choices": [
+    "Among the five groups, Asians exhibited the highest college enrollment rate with more than 50% in each year listed in the table.",
+    "Whites were the second highest in terms of the college enrollment rate among all the groups in all three years, while the rate dropped below 40% in 2021.",
+    "The college enrollment rates of both Blacks and Hispanics were higher than 35% but lower than 40% in 2011 and in 2021.",
+    "Among the years displayed in the table, 2016 was the only year when the college enrollment rate of Hispanics was higher than that of Blacks.",
+    "In each year, American Indians/Alaska Natives showed the lowest college enrollment rate."
+   ],
+   "answer": 3
+  },
+  {
+   "id": "M2409#26",
+   "no": 26,
+   "type_id": "R-FACT",
+   "stem": "Charles Rosen에 관한 다음 글의 내용과 일치하지 않는 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "Charles Rosen, a virtuoso pianist and distinguished writer, was born in New York in 1927."
+    },
+    {
+     "k": 1,
+     "text": "Rosen displayed a remarkable talent for the piano from his early childhood."
+    },
+    {
+     "k": 2,
+     "text": "In 1951, the year he earned his doctoral degree in French literature at Princeton University, Rosen made both his New York piano debut and his first recordings."
+    },
+    {
+     "k": 3,
+     "text": "To glowing praise, he appeared in numerous recitals and orchestral concerts around the world."
+    },
+    {
+     "k": 4,
+     "text": "Rosen’s performances impressed some of the 20th century’s most well-known composers, who invited him to play their music."
+    },
+    {
+     "k": 5,
+     "text": "Rosen was also the author of many widely admired books about music."
+    },
+    {
+     "k": 6,
+     "text": "His most famous book, The Classical Style, was first published in 1971 and won the U.S. National Book Award the next year."
+    },
+    {
+     "k": 7,
+     "text": "This work, which was reprinted in an expanded edition in 1997, remains a landmark in the field."
+    },
+    {
+     "k": 8,
+     "text": "While writing extensively, Rosen continued to perform as a pianist for the rest of his life until he died in 2012."
+    }
+   ],
+   "choices": [
+    "어려서부터 피아노에 재능을 보였다.",
+    "프랑스 문학으로 박사 학위를 받았다.",
+    "유명 작곡가들로부터 그들의 작품 연주를 요청받았다.",
+    "The Classical Style이 처음으로 출판되고 다음 해에 상을 받았다.",
+    "피아니스트 활동을 중단하고 글쓰기에 매진하였다."
+   ],
+   "answer": 5
+  },
+  {
+   "id": "M2409#27",
+   "no": 27,
+   "type_id": "R-NOTICE",
+   "stem": "Brushwood National Park Tour Program에 관한 다음 안내문의 내용과 일치하지 않는 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "Brushwood National Park Tour Program Walking in nature is a great way to stay fit and healthy."
+    },
+    {
+     "k": 1,
+     "text": "Enjoy free park walks with our volunteer guides, while appreciating the beautiful sights and sounds of the forest."
+    },
+    {
+     "k": 2,
+     "text": "Details ∙ Open on weekdays from March to November ∙ Easy walk along the path for one hour (3 km) ∙ Groups of 15 to 20 per guide Registration ∙ Scan the QR code to sign up for the tour."
+    },
+    {
+     "k": 3,
+     "text": "Note ∙ A bottle of water will be provided to each participant. ∙ Children under 12 must be accompanied by an adult. ∙ Tours may be canceled due to weather conditions. ※ If you have any questions, please email us at brushwoodtour@parks.org."
+    }
+   ],
+   "choices": [
+    "자원봉사 안내자가 동행한다.",
+    "주말에 진행된다.",
+    "QR 코드를 스캔하여 신청한다.",
+    "각 참가자에게 물이 한 병씩 제공될 것이다.",
+    "날씨에 따라 취소될 수 있다."
+   ],
+   "answer": 2
+  },
+  {
+   "id": "M2409#28",
+   "no": 28,
+   "type_id": "R-NOTICE",
+   "stem": "WGHS Geography Photo Contest에 관한 다음 안내문의 내용과 일치하는 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "WGHS Geography Photo Contest The event you’ve been waiting for all this year is finally here!"
+    },
+    {
+     "k": 1,
+     "text": "Please join Wood Gate High School’s 10th annual Geography Photo Contest."
+    },
+    {
+     "k": 2,
+     "text": "Guidelines 󰠂 Participants should use the theme of the “Beauty of Rivers Crossing Our City.” 󰠂 Submissions are limited to one photo per person. 󰠂 Files should not be larger than 50 MB."
+    },
+    {
+     "k": 3,
+     "text": "Schedule When Where Email: Submission October 2 － October 8 geography@woodgate.edu School Website: Voting October 11 － October 13 https://www.woodgate.edu Exhibition October 16 － October 20 Main Lobby Note 󰠂 The top 10 photos selected by students will be exhibited. ※ For more information, visit the geography teacher’s room."
+    }
+   ],
+   "choices": [
+    "처음으로 개최되는 대회이다.",
+    "출품 사진 주제에 제한이 없다.",
+    "100 MB 크기의 파일을 제출할 수 있다.",
+    "투표는 일주일간 실시된다.",
+    "학생들이 선정한 사진들이 전시될 것이다."
+   ],
+   "answer": 5
+  },
+  {
+   "id": "M2409#29",
+   "no": 29,
+   "type_id": "R-GRAMMAR",
+   "stem": "다음 글의 밑줄 친 부분 중, 어법상 틀린 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "Viewing the stress response as a resource can transform the physiology of fear into the biology of courage."
+    },
+    {
+     "k": 1,
+     "text": "It can turn a threat into a challenge and can help you ① do your best under pressure."
+    },
+    {
+     "k": 2,
+     "text": "Even when the stress doesn’t feel helpful ― as in the case of anxiety ― welcoming it can transform ② it into something that is helpful: more energy, more confidence, and a greater willingness to take action."
+    },
+    {
+     "k": 3,
+     "text": "You can apply this strategy in your own life anytime you notice signs of stress."
+    },
+    {
+     "k": 4,
+     "text": "When you feel your heart beating or your breath quickening, ③ realizing that it is your body’s way of trying to give you more energy."
+    },
+    {
+     "k": 5,
+     "text": "If you notice tension in your body, remind yourself ④ that the stress response gives you access to your strength."
+    },
+    {
+     "k": 6,
+     "text": "Sweaty palms?"
+    },
+    {
+     "k": 7,
+     "text": "Remember what it felt like ⑤ to go on your first date ― palms sweat when you’re close to something you want."
+    }
+   ],
+   "choices": [
+    "do your best under pressure. Even when the stress doesn’t feel helpful ― as in the case of anxiety ― welcoming it can transform",
+    "it into something that is helpful: more energy, more confidence, and a greater willingness to take action. You can apply this strategy in your own life anytime you notice signs of stress. When you feel your heart beating or your breath quickening",
+    "realizing that it is your body’s way of trying to give you more energy. If you notice tension in your body, remind yourself",
+    "that the stress response gives you access to your strength. Sweaty palms? Remember what it felt like",
+    "to go on your first date ― palms sweat when you’re close to something you want. * physiology: 생리 기능"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "M2409#30",
+   "no": 30,
+   "type_id": "R-VOCAB",
+   "stem": "다음 글의 밑줄 친 부분 중, 문맥상 낱말의 쓰임이 적절하지 않은 것은? [3점]",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "Why is the value of place so important?"
+    },
+    {
+     "k": 1,
+     "text": "From a historical perspective, until the 1700s textile production was a hand process using the fibers available within a ① particular geographic region, for example, cotton, wool, silk, and flax."
+    },
+    {
+     "k": 2,
+     "text": "Trade among regions ② increased the availability of these fibers and associated textiles made from the fibers."
+    },
+    {
+     "k": 3,
+     "text": "The First Industrial Revolution and subsequent technological advancements in manufactured fibers ③ added to the fact that fibers and textiles were no longer “place-bound.”"
+    },
+    {
+     "k": 4,
+     "text": "Fashion companies created and consumers could acquire textiles and products made from textiles with little or no connection to where, how, or by whom the products were made."
+    },
+    {
+     "k": 5,
+     "text": "This ④ countered a disconnect between consumers and the products they use on a daily basis, a loss of understanding and appreciation in the skills and resources necessary to create these products, and an associated disregard for the human and natural resources necessary for the products’ creation."
+    },
+    {
+     "k": 6,
+     "text": "Therefore, renewing a value on place ⑤ reconnects the company and the consumer with the people, geography, and culture of a particular location."
+    }
+   ],
+   "choices": [
+    "particular geographic region, for example, cotton, wool, silk, and flax. Trade among regions",
+    "increased the availability of these fibers and associated textiles made from the fibers. The First Industrial Revolution and subsequent technological advancements in manufactured fibers",
+    "added to the fact that fibers and textiles were no longer “place-bound.” Fashion companies created and consumers could acquire textiles and products made from textiles with little or no connection to where, how, or by whom the products were made. This",
+    "countered a disconnect between consumers and the products they use on a daily basis, a loss of understanding and appreciation in the skills and resources necessary to create these products, and an associated disregard for the human and natural resources necessary for the products’ creation. Therefore, renewing a value on place",
+    "reconnects the company and the consumer with the people, geography, and culture of a particular location. * textile: 직물 5"
+   ],
+   "answer": 4
+  },
+  {
+   "id": "M2409#31",
+   "no": 31,
+   "type_id": "R-BLANK",
+   "stem": "다음 빈칸에 들어갈 말로 가장 적절한 것을 고르시오.",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "In the post-World War II years after 1945, unparalleled economic growth fueled a building boom and a massive migration from the central cities to the new suburban areas."
+    },
+    {
+     "k": 1,
+     "text": "The suburbs were far more dependent on the automobile, signaling the shift from primary dependence on public transportation to private cars."
+    },
+    {
+     "k": 2,
+     "text": "Soon this led to the construction of better highways and freeways and the decline and even loss of public transportation."
+    },
+    {
+     "k": 3,
+     "text": "With all of these changes came a ______ of leisure."
+    },
+    {
+     "k": 4,
+     "text": "As more people owned their own homes, with more space inside and lovely yards outside, their recreation and leisure time was increasingly centered around the home or, at most, the neighborhood."
+    },
+    {
+     "k": 5,
+     "text": "One major activity of this home-based leisure was watching television."
+    },
+    {
+     "k": 6,
+     "text": "No longer did one have to ride the trolly to the theater to watch a movie; similar entertainment was available for free and more conveniently from television."
+    }
+   ],
+   "choices": [
+    "downfall",
+    "uniformity",
+    "restoration",
+    "privatization",
+    "customization"
+   ],
+   "answer": 4
+  },
+  {
+   "id": "M2409#32",
+   "no": 32,
+   "type_id": "R-BLANK",
+   "stem": "다음 빈칸에 들어갈 말로 가장 적절한 것을 고르시오.",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "Many people create and share pictures and videos on the Internet."
+    },
+    {
+     "k": 1,
+     "text": "The difficulty is finding what you want."
+    },
+    {
+     "k": 2,
+     "text": "Typically, people want to search using words (rather than, say, example sketches)."
+    },
+    {
+     "k": 3,
+     "text": "Because most pictures don’t come with words attached, it is natural to try and build tagging systems that tag images with relevant words."
+    },
+    {
+     "k": 4,
+     "text": "The underlying machinery is straightforward ― we apply image classification and object detection methods and tag the image with the output words."
+    },
+    {
+     "k": 5,
+     "text": "But tags aren’t ______ ."
+    },
+    {
+     "k": 6,
+     "text": "It matters who is doing what, and tags don’t capture this."
+    },
+    {
+     "k": 7,
+     "text": "For example, tagging a picture of a cat in the street with the object categories “cat”, “street”, “trash can” and “fish bones” leaves out the information that the cat is pulling the fish bones out of an open trash can on the street."
+    }
+   ],
+   "choices": [
+    "a set of words that allow users to identify an individual object",
+    "a comprehensive description of what is happening in an image",
+    "a reliable resource for categorizing information by pictures",
+    "a primary means of organizing a sequential order of words",
+    "a useful filter for sorting similar but not identical images"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "M2409#33",
+   "no": 33,
+   "type_id": "R-BLANK",
+   "stem": "다음 빈칸에 들어갈 말로 가장 적절한 것을 고르시오.",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "An invention or discovery that is too far ahead of its time is worthless; no one can follow."
+    },
+    {
+     "k": 1,
+     "text": "Ideally, an innovation opens up only the next step from what is known and invites the culture to move forward one hop."
+    },
+    {
+     "k": 2,
+     "text": "An overly futuristic, unconventional, or visionary invention can fail initially (it may lack essential not-yet-invented materials or a critical market or proper understanding) yet succeed later, when the ecology of supporting ideas catches up."
+    },
+    {
+     "k": 3,
+     "text": "Gregor Mendel’s 1865 theories of genetic heredity were correct but ignored for 35 years."
+    },
+    {
+     "k": 4,
+     "text": "His sharp insights were not accepted because they did not explain the problems biologists had at the time, nor did his explanation operate by known mechanisms, so his discoveries were out of reach even for the early adopters."
+    },
+    {
+     "k": 5,
+     "text": "Decades later science faced the urgent questions that Mendel’s discoveries could answer."
+    },
+    {
+     "k": 6,
+     "text": "Now his insights ______ ."
+    },
+    {
+     "k": 7,
+     "text": "Within a few years of one another, three different scientists each independently rediscovered Mendel’s forgotten work, which of course had been there all along."
+    }
+   ],
+   "choices": [
+    "caught up to modern problems",
+    "raised even more questions",
+    "addressed past and current topics alike",
+    "were only one step away",
+    "regained acceptance of the public"
+   ],
+   "answer": 4
+  },
+  {
+   "id": "M2409#34",
+   "no": 34,
+   "type_id": "R-BLANK",
+   "stem": "다음 빈칸에 들어갈 말로 가장 적절한 것을 고르시오.",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "Prior to photography, ______ ."
+    },
+    {
+     "k": 1,
+     "text": "While painters have always lifted particular places out of their ‘dwelling’ and transported them elsewhere, paintings were time-consuming to produce, relatively difficult to transport and one-of-a-kind."
+    },
+    {
+     "k": 2,
+     "text": "The multiplication of photographs especially took place with the introduction of the half-tone plate in the 1880s that made possible the mechanical reproduction of photographs in newspapers, periodicals, books and advertisements."
+    },
+    {
+     "k": 3,
+     "text": "Photography became coupled to consumer capitalism and the globe was now offered ‘in limitless quantities, figures, landscapes, events which had not previously been utilised either at all, or only as pictures for one customer’."
+    },
+    {
+     "k": 4,
+     "text": "With capitalism’s arrangement of the world as a ‘department store’, ‘the proliferation and circulation of representations ... achieved a spectacular and virtually inescapable global magnitude’."
+    },
+    {
+     "k": 5,
+     "text": "Gradually photographs became cheap mass-produced objects that made the world visible, aesthetic and desirable."
+    },
+    {
+     "k": 6,
+     "text": "Experiences were ‘democratised’ by translating them into cheap images."
+    },
+    {
+     "k": 7,
+     "text": "Light, small and mass-produced photographs became dynamic vehicles for the spatiotemporal circulation of places."
+    }
+   ],
+   "choices": [
+    "paintings alone connected with nature",
+    "painting was the major form of art",
+    "art held up a mirror to the world",
+    "desire for travel was not strong",
+    "places did not travel well"
+   ],
+   "answer": 5
+  },
+  {
+   "id": "M2409#35",
+   "no": 35,
+   "type_id": "R-IRRELEVANT",
+   "stem": "다음 글에서 전체 흐름과 관계 없는 문장은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "Although organizations are offering telecommuting programs in greater numbers than ever before, acceptance and use of these programs are still limited by a number of factors."
+    },
+    {
+     "k": 1,
+     "text": "① These factors include manager reliance on face-to-face management practices, lack of telecommuting training within an organization, misperceptions of and discomfort with flexible workplace programs, and a lack of information about the effects of telecommuting on an organization’s bottom line."
+    },
+    {
+     "k": 2,
+     "text": "② Despite these limitations, at the beginning of the 21st century, a new “anytime, anywhere” work culture is emerging."
+    },
+    {
+     "k": 3,
+     "text": "③ Care must be taken to select employees whose personal and working characteristics are best suited for telecommuting."
+    },
+    {
+     "k": 4,
+     "text": "④ Continuing advances in information technology, the expansion of a global workforce, and increased desire to balance work and family are only three of the many factors that will gradually reduce the current barriers to telecommuting as a dominant workforce development."
+    },
+    {
+     "k": 5,
+     "text": "⑤ With implications for organizational cost savings, especially with regard to lower facility costs, increased employee flexibility, and productivity, telecommuting is increasingly of interest to many organizations."
+    }
+   ],
+   "choices": [
+    "These factors include manager reliance on face-to-face management practices, lack of telecommuting training within an organization, misperceptions of and discomfort with flexible workplace programs, and a lack of information about the effects of telecommuting on an organization’s bottom line.",
+    "Despite these limitations, at the beginning of the 21st century, a new “anytime, anywhere” work culture is emerging.",
+    "Care must be taken to select employees whose personal and working characteristics are best suited for telecommuting.",
+    "Continuing advances in information technology, the expansion of a global workforce, and increased desire to balance work and family are only three of the many factors that will gradually reduce the current barriers to telecommuting as a dominant workforce development.",
+    "With implications for organizational cost savings, especially with regard to lower facility costs, increased employee flexibility, and productivity, telecommuting is increasingly of interest to many organizations. * telecommute: ( 컴퓨터로) 집에서 근무하다"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "M2409#36",
+   "no": 36,
+   "type_id": "R-ORDER",
+   "stem": "주어진 글 다음에 이어질 글의 순서로 가장 적절한 것을 고르시오.",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "The intuitive ability to classify and generalize is undoubtedly a useful feature of life and research, but it carries a high cost, such as in our tendency to stereotype generalizations about people and situations."
+    },
+    {
+     "k": 1,
+     "text": "(A) Intuitively and quickly, we mentally sort things into groups based on what we perceive the differences between them to be, and that is the basis for stereotyping."
+    },
+    {
+     "k": 2,
+     "text": "Only afterwards do we examine (or not examine) more evidence of how things are differentiated, and the degree and significance of the variations."
+    },
+    {
+     "k": 3,
+     "text": "(B) Our brain performs these tasks efficiently and automatically, usually without our awareness."
+    },
+    {
+     "k": 4,
+     "text": "The real danger of stereotypes is not their inaccuracy, but their lack of flexibility and their tendency to be preserved, even when we have enough time to stop and consider."
+    },
+    {
+     "k": 5,
+     "text": "(C) For most people, the word stereotype arouses negative connotations: it implies a negative bias."
+    },
+    {
+     "k": 6,
+     "text": "But, in fact, stereotypes do not differ in principle from all other generalizations; generalizations about groups of people are not necessarily always negative."
+    }
+   ],
+   "choices": [
+    "(A) － (C) － (B)",
+    "(B) － (A) － (C)",
+    "(B) － (C) － (A)",
+    "(C) － (A) － (B)",
+    "(C) － (B) － (A)"
+   ],
+   "answer": 4
+  },
+  {
+   "id": "M2409#37",
+   "no": 37,
+   "type_id": "R-ORDER",
+   "stem": "주어진 글 다음에 이어질 글의 순서로 가장 적절한 것을 고르시오.",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "Plants show finely tuned adaptive responses when nutrients are limiting."
+    },
+    {
+     "k": 1,
+     "text": "Gardeners may recognize yellow leaves as a sign of poor nutrition and the need for fertilizer."
+    },
+    {
+     "k": 2,
+     "text": "(A) In contrast, plants with a history of nutrient abundance are risk averse and save energy."
+    },
+    {
+     "k": 3,
+     "text": "At all developmental stages, plants respond to environmental changes or unevenness so as to be able to use their energy for growth, survival, and reproduction, while limiting damage and nonproductive uses of their valuable energy."
+    },
+    {
+     "k": 4,
+     "text": "(B) Research in this area has shown that plants are constantly aware of their position in the environment, in terms of both space and time."
+    },
+    {
+     "k": 5,
+     "text": "Plants that have experienced variable nutrient availability in the past tend to exhibit risk-taking behaviors, such as spending energy on root lengthening instead of leaf production."
+    },
+    {
+     "k": 6,
+     "text": "(C) But if a plant does not have a caretaker to provide supplemental minerals, it can proliferate or lengthen its roots and develop root hairs to allow foraging in more distant soil patches."
+    },
+    {
+     "k": 7,
+     "text": "Plants can also use their memory to respond to histories of temporal or spatial variation in nutrient or resource availability."
+    }
+   ],
+   "choices": [
+    "(A) － (C) － (B)",
+    "(B) － (A) － (C)",
+    "(B) － (C) － (A)",
+    "(C) － (A) － (B)",
+    "(C) － (B) － (A)"
+   ],
+   "answer": 5
+  },
+  {
+   "id": "M2409#38",
+   "no": 38,
+   "type_id": "R-INSERT",
+   "stem": "글의 흐름으로 보아, 주어진 문장이 들어가기에 가장 적절한 곳을 고르시오.",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "Because the manipulation of digitally converted sounds meant the reprogramming of binary information, editing operations could be performed with millisecond precision."
+    },
+    {
+     "k": 1,
+     "text": "The shift from analog to digital technology significantly influenced how music was produced."
+    },
+    {
+     "k": 2,
+     "text": "First and foremost, the digitization of sounds ― that is, their conversion into numbers ― enabled music makers to undo what was done."
+    },
+    {
+     "k": 3,
+     "text": "( ① ) One could, in other words, twist and bend sounds toward something new without sacrificing the original version."
+    },
+    {
+     "k": 4,
+     "text": "( ② ) This “undo” ability made mistakes considerably less momentous, sparking the creative process and encouraging a generally more experimental mindset."
+    },
+    {
+     "k": 5,
+     "text": "( ③ ) In addition, digitally converted sounds could be manipulated simply by programming digital messages rather than using physical tools, simplifying the editing process significantly."
+    },
+    {
+     "k": 6,
+     "text": "( ④ ) For example, while editing once involved razor blades to physically cut and splice audiotapes, it now involved the cursor and mouse-click of the computer-based sequencer program, which was obviously less time consuming."
+    },
+    {
+     "k": 7,
+     "text": "( ⑤ ) This microlevel access at once made it easier to conceal any traces of manipulations (such as joining tracks in silent spots) and introduced new possibilities for manipulating sounds in audible and experimental ways."
+    }
+   ],
+   "choices": [
+    ") One could, in other words, twist and bend sounds toward something new without sacrificing the original version. (",
+    ") This “undo” ability made mistakes considerably less momentous, sparking the creative process and encouraging a generally more experimental mindset. (",
+    ") In addition, digitally converted sounds could be manipulated simply by programming digital messages rather than using physical tools, simplifying the editing process significantly. (",
+    ") For example, while editing once involved razor blades to physically cut and splice audiotapes, it now involved the cursor and mouse-click of the computer-based sequencer program, which was obviously less time consuming. (",
+    ") This microlevel access at once made it easier to conceal any traces of manipulations (such as joining tracks in silent spots) and introduced new possibilities for manipulating sounds in audible and experimental ways. * binary: 2 진법의 ** splice: 합쳐 잇다 7"
+   ],
+   "answer": 5
+  },
+  {
+   "id": "M2409#39",
+   "no": 39,
+   "type_id": "R-INSERT",
+   "stem": "글의 흐름으로 보아, 주어진 문장이 들어가기에 가장 적절한 곳을 고르시오.",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "In the case of specialists such as art critics, a deeper familiarity with materials and techniques is often useful in reaching an informed judgement about a work."
+    },
+    {
+     "k": 1,
+     "text": "Acknowledging the making of artworks does not require a detailed, technical knowledge of, say, how painters mix different kinds of paint, or how an image editing tool works."
+    },
+    {
+     "k": 2,
+     "text": "( ① ) All that is required is a general sense of a significant difference between working with paints and working with an imaging application."
+    },
+    {
+     "k": 3,
+     "text": "( ② ) This sense might involve a basic familiarity with paints and paintbrushes as well as a basic familiarity with how we use computers, perhaps including how we use consumer imaging apps."
+    },
+    {
+     "k": 4,
+     "text": "( ③ ) This is because every kind of artistic material or tool comes with its own challenges and affordances for artistic creation."
+    },
+    {
+     "k": 5,
+     "text": "( ④ ) Critics are often interested in the ways artists exploit different kinds of materials and tools for particular artistic effect."
+    },
+    {
+     "k": 6,
+     "text": "( ⑤ ) They are also interested in the success of an artist’s attempt ― embodied in the artwork itself ― to push the limits of what can be achieved with certain materials and tools."
+    }
+   ],
+   "choices": [
+    ") All that is required is a general sense of a significant difference between working with paints and working with an imaging application. (",
+    ") This sense might involve a basic familiarity with paints and paintbrushes as well as a basic familiarity with how we use computers, perhaps including how we use consumer imaging apps. (",
+    ") This is because every kind of artistic material or tool comes with its own challenges and affordances for artistic creation. (",
+    ") Critics are often interested in the ways artists exploit different kinds of materials and tools for particular artistic effect. (",
+    ") They are also interested in the success of an artist’s attempt ― embodied in the artwork itself ― to push the limits of what can be achieved with certain materials and tools. [3 점] * affordance: 행위유발성 ** exploit: 활용하다"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "M2409#40",
+   "no": 40,
+   "type_id": "R-SUMMARY",
+   "stem": "다음 글의 내용을 한 문장으로 요약하고자 한다. 빈칸 (A), (B)에 들어갈 말로 가장 적절한 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "Research for historical fiction may focus on under-documented ordinary people, events, or sites."
+    },
+    {
+     "k": 1,
+     "text": "Fiction helps portray everyday situations, feelings, and atmosphere that recreate the historical context."
+    },
+    {
+     "k": 2,
+     "text": "Historical fiction adds “flesh to the bare bones that historians are able to uncover and by doing so provides an account that while not necessarily true provides a clearer indication of past events, circumstances and cultures.”"
+    },
+    {
+     "k": 3,
+     "text": "Fiction adds color, sound, drama to the past, as much as it invents parts of the past."
+    },
+    {
+     "k": 4,
+     "text": "And Robert Rosenstone argues that invention is not the weakness of films, it is their strength."
+    },
+    {
+     "k": 5,
+     "text": "Fiction can allow users to see parts of the past that have never ― for lack of archives ― been represented."
+    },
+    {
+     "k": 6,
+     "text": "In fact, Gilden Seavey explains that if producers of historical fiction had strongly held the strict academic standards, many historical subjects would remain unexplored for lack of appropriate evidence."
+    },
+    {
+     "k": 7,
+     "text": "Historical fiction should, therefore, not be seen as the opposite of professional history, but rather as a challenging representation of the past from which both public historians and popular audiences may learn."
+    },
+    {
+     "k": 8,
+     "text": "While historical fiction reconstructs the past using (A) ______ evidence, it provides an inviting description, which may (B) ______ people’s understanding of historical events."
+    }
+   ],
+   "choices": [
+    "insignificant …… delay",
+    "insufficient …… enrich",
+    "concrete …… enhance",
+    "outdated …… improve",
+    "limited …… disturb"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "M2409#41",
+   "no": 41,
+   "type_id": "X-TITLE",
+   "stem": "윗글의 제목으로 가장 적절한 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "One reason we think we forget most of what we learned in school is that we underestimate what we actually remember."
+    },
+    {
+     "k": 1,
+     "text": "Other times, we know we remember something, but we don’t recognize that we learned it in school."
+    },
+    {
+     "k": 2,
+     "text": "Knowing where and when you learned something is usually called context information, and context is handled by (a) different memory processes than memory for the content."
+    },
+    {
+     "k": 3,
+     "text": "Thus, it’s quite possible to retain content without remembering the context."
+    },
+    {
+     "k": 4,
+     "text": "For example, if someone mentions a movie and you think to yourself that you heard it was terrible but can’t remember (b) where you heard that, you’re recalling the content, but you’ve lost the context."
+    },
+    {
+     "k": 5,
+     "text": "Context information is frequently (c) easier to forget than content, and it’s the source of a variety of memory illusions."
+    },
+    {
+     "k": 6,
+     "text": "For instance, people are (d) unconvinced by a persuasive argument if it’s written by someone who is not very credible (e.g., someone with a clear financial interest in the topic)."
+    },
+    {
+     "k": 7,
+     "text": "But in time, readers’ attitudes, on average, change in the direction of the persuasive argument."
+    },
+    {
+     "k": 8,
+     "text": "Why?"
+    },
+    {
+     "k": 9,
+     "text": "Because readers are likely to remember the content of the argument but forget the source ― someone who is not credible."
+    },
+    {
+     "k": 10,
+     "text": "If remembering the source of knowledge is difficult, you can see how it would be (e) challenging to conclude you don’t remember much from school."
+    }
+   ],
+   "choices": [
+    "Learned Nothing in School?: How Memory Tricks You",
+    "Why We Forget Selectively: Credibility of Content",
+    "The Constant Battle Between Content and Context",
+    "How Students Can Learn More and Better in School",
+    "Shift Your Focus from Who to What for Memory Building"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "M2409#42",
+   "no": 42,
+   "type_id": "X-VOCAB",
+   "stem": "밑줄 친 (a)～(e) 중에서 문맥상 낱말의 쓰임이 적절하지 않은 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "One reason we think we forget most of what we learned in school is that we underestimate what we actually remember."
+    },
+    {
+     "k": 1,
+     "text": "Other times, we know we remember something, but we don’t recognize that we learned it in school."
+    },
+    {
+     "k": 2,
+     "text": "Knowing where and when you learned something is usually called context information, and context is handled by (a) different memory processes than memory for the content."
+    },
+    {
+     "k": 3,
+     "text": "Thus, it’s quite possible to retain content without remembering the context."
+    },
+    {
+     "k": 4,
+     "text": "For example, if someone mentions a movie and you think to yourself that you heard it was terrible but can’t remember (b) where you heard that, you’re recalling the content, but you’ve lost the context."
+    },
+    {
+     "k": 5,
+     "text": "Context information is frequently (c) easier to forget than content, and it’s the source of a variety of memory illusions."
+    },
+    {
+     "k": 6,
+     "text": "For instance, people are (d) unconvinced by a persuasive argument if it’s written by someone who is not very credible (e.g., someone with a clear financial interest in the topic)."
+    },
+    {
+     "k": 7,
+     "text": "But in time, readers’ attitudes, on average, change in the direction of the persuasive argument."
+    },
+    {
+     "k": 8,
+     "text": "Why?"
+    },
+    {
+     "k": 9,
+     "text": "Because readers are likely to remember the content of the argument but forget the source ― someone who is not credible."
+    },
+    {
+     "k": 10,
+     "text": "If remembering the source of knowledge is difficult, you can see how it would be (e) challenging to conclude you don’t remember much from school."
+    }
+   ],
+   "choices": [
+    "(a)",
+    "(b)",
+    "(c)",
+    "(d)",
+    "(e)"
+   ],
+   "answer": 5
+  },
+  {
+   "id": "M2409#43",
+   "no": 43,
+   "type_id": "X-ORDER",
+   "stem": "주어진 글 (A)에 이어질 내용을 순서에 맞게 배열한 것으로 가장 적절한 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "(A) In July, people in the city often escaped to relax in the mountains."
+    },
+    {
+     "k": 1,
+     "text": "Sean didn’t yet know it, but he was about to have the experience of a lifetime."
+    },
+    {
+     "k": 2,
+     "text": "“When I look around, all I see is the work I haven’t finished and the bills I haven’t paid,” he complained over the phone to his friend and doctor, Alex."
+    },
+    {
+     "k": 3,
+     "text": "Concerned about Sean, he said, “(a) You’ve been stressed for weeks."
+    },
+    {
+     "k": 4,
+     "text": "Come see me for medical treatment if things don’t improve.”"
+    },
+    {
+     "k": 5,
+     "text": "(B) Having hiked for several hours, Sean was thrilled to reach the top of Vincent Mountain."
+    },
+    {
+     "k": 6,
+     "text": "As Toby started to bark, Sean turned around and found him running toward a large pond."
+    },
+    {
+     "k": 7,
+     "text": "“What a nice, quiet place,” Sean whispered to himself."
+    },
+    {
+     "k": 8,
+     "text": "Among the trees, he could ease the stress of recent weeks."
+    },
+    {
+     "k": 9,
+     "text": "As night approached, however, the wind blew fiercely."
+    },
+    {
+     "k": 10,
+     "text": "Sean became nervous."
+    },
+    {
+     "k": 11,
+     "text": "Unable to sleep, (b) he called to his companion, “Come here, Boy!”"
+    },
+    {
+     "k": 12,
+     "text": "He held the dog close in an effort to ignore the fear rushing in."
+    },
+    {
+     "k": 13,
+     "text": "(C) After what felt like the longest night of Sean’s life, the sky finally turned a beautiful shade of pink, and the warm sun shone around him."
+    },
+    {
+     "k": 14,
+     "text": "He packed up his equipment, enjoying his last moments in the mountain air."
+    },
+    {
+     "k": 15,
+     "text": "Finding Toby energetically running next to the campsite, Sean said, “(c) You must be as excited as I am after surviving a night like that!”"
+    },
+    {
+     "k": 16,
+     "text": "Sean went down the mountain with a renewed sense of joy, and he exclaimed, “My treatment worked like a charm!”"
+    },
+    {
+     "k": 17,
+     "text": "(D) Upon hearing this offer, Sean replied, “Thanks, but (d) I know just the treatment I need.”"
+    },
+    {
+     "k": 18,
+     "text": "He told his friend about the Vincent Mountain hike he had read about."
+    },
+    {
+     "k": 19,
+     "text": "Alex anxiously warned, “Even in the summer, hiking can be dangerous."
+    },
+    {
+     "k": 20,
+     "text": "Don’t forget your safety checklist.”"
+    },
+    {
+     "k": 21,
+     "text": "Following his friend’s words, (e) he added protective gear to his camping equipment."
+    },
+    {
+     "k": 22,
+     "text": "Sean put on his hiking clothes and tied up his boots."
+    },
+    {
+     "k": 23,
+     "text": "He almost forgot his new hiking sticks as he walked out the door with his dog, Toby."
+    }
+   ],
+   "choices": [
+    "(B) － (D) － (C)",
+    "(C) － (B) － (D)",
+    "(C) － (D) － (B)",
+    "(D) － (B) － (C)",
+    "(D) － (C) － (B)"
+   ],
+   "answer": 4
+  },
+  {
+   "id": "M2409#44",
+   "no": 44,
+   "type_id": "X-REFER",
+   "stem": "밑줄 친 (a)～(e) 중에서 가리키는 대상이 나머지 넷과 다른 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "(A) In July, people in the city often escaped to relax in the mountains."
+    },
+    {
+     "k": 1,
+     "text": "Sean didn’t yet know it, but he was about to have the experience of a lifetime."
+    },
+    {
+     "k": 2,
+     "text": "“When I look around, all I see is the work I haven’t finished and the bills I haven’t paid,” he complained over the phone to his friend and doctor, Alex."
+    },
+    {
+     "k": 3,
+     "text": "Concerned about Sean, he said, “(a) You’ve been stressed for weeks."
+    },
+    {
+     "k": 4,
+     "text": "Come see me for medical treatment if things don’t improve.”"
+    },
+    {
+     "k": 5,
+     "text": "(B) Having hiked for several hours, Sean was thrilled to reach the top of Vincent Mountain."
+    },
+    {
+     "k": 6,
+     "text": "As Toby started to bark, Sean turned around and found him running toward a large pond."
+    },
+    {
+     "k": 7,
+     "text": "“What a nice, quiet place,” Sean whispered to himself."
+    },
+    {
+     "k": 8,
+     "text": "Among the trees, he could ease the stress of recent weeks."
+    },
+    {
+     "k": 9,
+     "text": "As night approached, however, the wind blew fiercely."
+    },
+    {
+     "k": 10,
+     "text": "Sean became nervous."
+    },
+    {
+     "k": 11,
+     "text": "Unable to sleep, (b) he called to his companion, “Come here, Boy!”"
+    },
+    {
+     "k": 12,
+     "text": "He held the dog close in an effort to ignore the fear rushing in."
+    },
+    {
+     "k": 13,
+     "text": "(C) After what felt like the longest night of Sean’s life, the sky finally turned a beautiful shade of pink, and the warm sun shone around him."
+    },
+    {
+     "k": 14,
+     "text": "He packed up his equipment, enjoying his last moments in the mountain air."
+    },
+    {
+     "k": 15,
+     "text": "Finding Toby energetically running next to the campsite, Sean said, “(c) You must be as excited as I am after surviving a night like that!”"
+    },
+    {
+     "k": 16,
+     "text": "Sean went down the mountain with a renewed sense of joy, and he exclaimed, “My treatment worked like a charm!”"
+    },
+    {
+     "k": 17,
+     "text": "(D) Upon hearing this offer, Sean replied, “Thanks, but (d) I know just the treatment I need.”"
+    },
+    {
+     "k": 18,
+     "text": "He told his friend about the Vincent Mountain hike he had read about."
+    },
+    {
+     "k": 19,
+     "text": "Alex anxiously warned, “Even in the summer, hiking can be dangerous."
+    },
+    {
+     "k": 20,
+     "text": "Don’t forget your safety checklist.”"
+    },
+    {
+     "k": 21,
+     "text": "Following his friend’s words, (e) he added protective gear to his camping equipment."
+    },
+    {
+     "k": 22,
+     "text": "Sean put on his hiking clothes and tied up his boots."
+    },
+    {
+     "k": 23,
+     "text": "He almost forgot his new hiking sticks as he walked out the door with his dog, Toby."
+    }
+   ],
+   "choices": [
+    "(a)",
+    "(b)",
+    "(c)",
+    "(d)",
+    "(e)"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "M2409#45",
+   "no": 45,
+   "type_id": "X-FACT",
+   "stem": "윗글에 관한 내용으로 적절하지 않은 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "(A) In July, people in the city often escaped to relax in the mountains."
+    },
+    {
+     "k": 1,
+     "text": "Sean didn’t yet know it, but he was about to have the experience of a lifetime."
+    },
+    {
+     "k": 2,
+     "text": "“When I look around, all I see is the work I haven’t finished and the bills I haven’t paid,” he complained over the phone to his friend and doctor, Alex."
+    },
+    {
+     "k": 3,
+     "text": "Concerned about Sean, he said, “(a) You’ve been stressed for weeks."
+    },
+    {
+     "k": 4,
+     "text": "Come see me for medical treatment if things don’t improve.”"
+    },
+    {
+     "k": 5,
+     "text": "(B) Having hiked for several hours, Sean was thrilled to reach the top of Vincent Mountain."
+    },
+    {
+     "k": 6,
+     "text": "As Toby started to bark, Sean turned around and found him running toward a large pond."
+    },
+    {
+     "k": 7,
+     "text": "“What a nice, quiet place,” Sean whispered to himself."
+    },
+    {
+     "k": 8,
+     "text": "Among the trees, he could ease the stress of recent weeks."
+    },
+    {
+     "k": 9,
+     "text": "As night approached, however, the wind blew fiercely."
+    },
+    {
+     "k": 10,
+     "text": "Sean became nervous."
+    },
+    {
+     "k": 11,
+     "text": "Unable to sleep, (b) he called to his companion, “Come here, Boy!”"
+    },
+    {
+     "k": 12,
+     "text": "He held the dog close in an effort to ignore the fear rushing in."
+    },
+    {
+     "k": 13,
+     "text": "(C) After what felt like the longest night of Sean’s life, the sky finally turned a beautiful shade of pink, and the warm sun shone around him."
+    },
+    {
+     "k": 14,
+     "text": "He packed up his equipment, enjoying his last moments in the mountain air."
+    },
+    {
+     "k": 15,
+     "text": "Finding Toby energetically running next to the campsite, Sean said, “(c) You must be as excited as I am after surviving a night like that!”"
+    },
+    {
+     "k": 16,
+     "text": "Sean went down the mountain with a renewed sense of joy, and he exclaimed, “My treatment worked like a charm!”"
+    },
+    {
+     "k": 17,
+     "text": "(D) Upon hearing this offer, Sean replied, “Thanks, but (d) I know just the treatment I need.”"
+    },
+    {
+     "k": 18,
+     "text": "He told his friend about the Vincent Mountain hike he had read about."
+    },
+    {
+     "k": 19,
+     "text": "Alex anxiously warned, “Even in the summer, hiking can be dangerous."
+    },
+    {
+     "k": 20,
+     "text": "Don’t forget your safety checklist.”"
+    },
+    {
+     "k": 21,
+     "text": "Following his friend’s words, (e) he added protective gear to his camping equipment."
+    },
+    {
+     "k": 22,
+     "text": "Sean put on his hiking clothes and tied up his boots."
+    },
+    {
+     "k": 23,
+     "text": "He almost forgot his new hiking sticks as he walked out the door with his dog, Toby."
+    }
+   ],
+   "choices": [
+    "Sean은 친구 Alex에게 어려움을 토로했다.",
+    "Toby가 큰 연못으로 달려갔다.",
+    "밤이 되자 바람이 잦아들었다.",
+    "Sean은 산을 내려오며 기쁨을 느꼈다.",
+    "Sean은 Vincent Mountain 하이킹에 대해 읽은 적이 있다."
+   ],
+   "answer": 3
+  }
+ ]
+}

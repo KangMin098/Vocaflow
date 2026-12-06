@@ -1,0 +1,1657 @@
+{
+ "exam": "2016",
+ "items": [
+  {
+   "id": "2016#18",
+   "no": 18,
+   "type_id": "R-PURPOSE",
+   "stem": "다음 글의 목적으로 가장 적절한 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "Dear Coach Johnson, My name is Christina Markle, Bradley Markle’s mother."
+    },
+    {
+     "k": 1,
+     "text": "Bradley and I were thrilled to learn that you’re holding your Gymnastics Summer Camp again this year."
+    },
+    {
+     "k": 2,
+     "text": "So I didn’t hesitate to sign up and pay the non-refundable deposit for the second week program, which is from July 13 to 17."
+    },
+    {
+     "k": 3,
+     "text": "But today I remembered that our family is going to get back from a trip on July 13, and I’m afraid Bradley won’t be able to make it on the very first day of the program."
+    },
+    {
+     "k": 4,
+     "text": "Rather than make him skip the day, I’d like to check to see if he could switch to the third week program."
+    },
+    {
+     "k": 5,
+     "text": "Please let us know if that’s possible."
+    },
+    {
+     "k": 6,
+     "text": "Thank you."
+    },
+    {
+     "k": 7,
+     "text": "Sincerely, Christina Markle"
+    }
+   ],
+   "choices": [
+    "캠프 참가를 위해 여행 일정을 조정하려고",
+    "캠프 참가 시기를 변경할 수 있는지 문의하려고",
+    "캠프 등록 시 지불한 예치금 환불을 요구하려고",
+    "캠프 일정이 분명하지 않은 것에 대해 항의하려고",
+    "예약한 캠프 프로그램의 변경된 내용을 확인하려고"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "2016#19",
+   "no": 19,
+   "type_id": "R-MOOD",
+   "stem": "다음 글에 드러난 ‘I’의 심경으로 가장 적절한 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "I’m leaving early tomorrow morning, finally!"
+    },
+    {
+     "k": 1,
+     "text": "I’ve always wanted to explore the Amazon, the unknown and mysterious world."
+    },
+    {
+     "k": 2,
+     "text": "At this hour, the great Emerald Amazon Explorer should be at the port waiting for me to get on board."
+    },
+    {
+     "k": 3,
+     "text": "Freshwater dolphins will escort me on the playful river, and 500 species of birds, half a dozen species of monkeys, and numerous colorful butterflies will welcome me into their kingdom."
+    },
+    {
+     "k": 4,
+     "text": "I wish I could camp in the wild and enjoy the company of mosquitos, snakes, and spiders."
+    },
+    {
+     "k": 5,
+     "text": "I’d love to make the world’s largest rainforest home."
+    },
+    {
+     "k": 6,
+     "text": "My heart swells as much as my chubby bags; yet, I’d better get some sleep since a long, tough journey is ahead of me."
+    }
+   ],
+   "choices": [
+    "excited",
+    "exhausted",
+    "frustrated",
+    "indifferent",
+    "relieved"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "2016#20",
+   "no": 20,
+   "type_id": "R-CLAIM",
+   "stem": "다음 글에서 필자가 주장하는 바로 가장 적절한 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "Assertiveness may seem to some people to be uncharacteristic of counselors."
+    },
+    {
+     "k": 1,
+     "text": "If your picture of a counselor is someone who never disagrees, always “goes along,” wants everything to be nice all the time, and only does what other people want him or her to do, this is not a picture of an assertive counselor."
+    },
+    {
+     "k": 2,
+     "text": "Being assertive does not have to mean being disagreeable."
+    },
+    {
+     "k": 3,
+     "text": "Being a counselor does not mean that you should simply be silent when someone tells a racist joke."
+    },
+    {
+     "k": 4,
+     "text": "An assertive counselor would find a way to call that person’s attention to the fact that the joke is racist, explaining how it offended the hearer, and suggesting ways similar jokes could be avoided."
+    },
+    {
+     "k": 5,
+     "text": "Being assertive is a highly developed skill ― it should fit nicely in the counselor’s repertoire of techniques."
+    }
+   ],
+   "choices": [
+    "상담사는 상대방의 감정을 해치는 농담을 하지 말아야 한다.",
+    "상담사는 자기 생각을 분명하게 드러낼 줄도 알아야 한다.",
+    "상담사는 항상 친절한 태도로 상담을 진행해야 한다.",
+    "상담사는 정기적으로 상담 기술 교육을 받아야 한다.",
+    "상담사는 상담 기록을 철저히 관리해야 한다."
+   ],
+   "answer": 2
+  },
+  {
+   "id": "2016#21",
+   "no": 21,
+   "type_id": "R-GIST",
+   "stem": "다음 글의 요지로 가장 적절한 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "The negative effects of extrinsic motivators such as grades have been documented with students from different cultures."
+    },
+    {
+     "k": 1,
+     "text": "Although this matter is more complex than simply regarding all extrinsic rewards as controlling or diminishing learning, we agree with Richard Ryan and his colleagues that people across different cultures are likely to express more satisfaction with their lives when their primary goals are intrinsic rather than extrinsic."
+    },
+    {
+     "k": 2,
+     "text": "Another consistent research finding is that when a learning activity is undertaken explicitly to attain some extrinsic reward, people respond by seeking the least demanding way of ensuring the reward."
+    },
+    {
+     "k": 3,
+     "text": "Since there are three decades of evidence that dominating instruction with a system of controlling external rewards may contribute to inferior learning, using a pedagogy based on theories of intrinsic motivation appears to be a more reasonable and effective approach to enhancing learning among culturally diverse students."
+    }
+   ],
+   "choices": [
+    "적절한 외적 보상이 삶의 만족도를 향상시킨다.",
+    "학습자의 외적 동기와 내적 동기의 균형이 필요하다.",
+    "문화적 다양성을 고려한 교육 이론의 확립이 중요하다.",
+    "내적 동기의 교육적 기능에 대한 실질적인 연구가 시급하다.",
+    "내적 동기 부여가 문화적 배경이 다른 학생들의 교육에 효과적이다."
+   ],
+   "answer": 5
+  },
+  {
+   "id": "2016#22",
+   "no": 22,
+   "type_id": "R-TOPIC",
+   "stem": "다음 글의 주제로 가장 적절한 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "Twin sirens hide in the sea of history, tempting those seeking to understand and appreciate the past onto the reefs of misunderstanding and misinterpretation."
+    },
+    {
+     "k": 1,
+     "text": "These twin dangers are temporocentrism and ethnocentrism."
+    },
+    {
+     "k": 2,
+     "text": "Temporocentrism is the belief that your times are the best of all possible times."
+    },
+    {
+     "k": 3,
+     "text": "All other times are thus inferior."
+    },
+    {
+     "k": 4,
+     "text": "Ethnocentrism is the belief that your culture is the best of all possible cultures."
+    },
+    {
+     "k": 5,
+     "text": "All other cultures are thus inferior."
+    },
+    {
+     "k": 6,
+     "text": "Temporocentrism and ethnocentrism unite to cause individuals and cultures to judge all other individuals and cultures by the “superior” standards of their current culture."
+    },
+    {
+     "k": 7,
+     "text": "This leads to a total lack of perspective when dealing with past and / or foreign cultures and a resultant misunderstanding and misappreciation of them."
+    },
+    {
+     "k": 8,
+     "text": "Temporocentrism and ethnocentrism tempt moderns into unjustified criticisms of the peoples of the past."
+    }
+   ],
+   "choices": [
+    "distinct differences in the ways of recording history",
+    "universal features discovered in different cultures",
+    "historians’ efforts to advocate their own culture",
+    "pros and cons of two cross-cultural perspectives",
+    "beliefs that cause biased interpretations of the past"
+   ],
+   "answer": 5
+  },
+  {
+   "id": "2016#23",
+   "no": 23,
+   "type_id": "R-TITLE",
+   "stem": "다음 글의 제목으로 가장 적절한 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "When we remark with surprise that someone “looks young” for his or her chronological age, we are observing that we all age biologically at different rates."
+    },
+    {
+     "k": 1,
+     "text": "Scientists have good evidence that this apparent difference is real."
+    },
+    {
+     "k": 2,
+     "text": "It is likely that age changes begin in different parts of the body at different times and that the rate of annual change varies among various cells, tissues, and organs, as well as from person to person."
+    },
+    {
+     "k": 3,
+     "text": "Unlike the passage of time, biological aging resists easy measurement."
+    },
+    {
+     "k": 4,
+     "text": "What we would like to have is one or a few measurable biological changes that mirror all other biological age changes without reference to the passage of time, so that we could say, for example, that someone who is chronologically eighty years old is biologically sixty years old."
+    },
+    {
+     "k": 5,
+     "text": "This kind of measurement would help explain why one eighty-year-old has so many more youthful qualities than does another eighty-year-old, who may be biologically eighty or even ninety years old."
+    }
+   ],
+   "choices": [
+    "In Search of a Mirror Reflecting Biological Aging",
+    "Reasons for Slow Aging in the Modern Era",
+    "A Few Tips to Guess Chronological Age",
+    "Secrets of Biological Aging Disclosed",
+    "Looking for the Fountain of Youth"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "2016#24",
+   "no": 24,
+   "type_id": "R-CHART",
+   "stem": "다음 도표의 내용과 일치하지 않는 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "The above graph shows the results of a survey conducted in 2012."
+    },
+    {
+     "k": 1,
+     "text": "It compares the percentage of parents of minor children (hereafter, parents) and that of other adults in terms of their involvement in six library activities."
+    },
+    {
+     "k": 2,
+     "text": "① Most notably, the percentage of parents is higher than that of other adults in all activity types."
+    },
+    {
+     "k": 3,
+     "text": "② The percentage of parents who browsed shelves is the same as that of parents who borrowed print books."
+    },
+    {
+     "k": 4,
+     "text": "③ The percentage gap between parents and other adults is largest in the activity of attending classes or events for children and is smallest in the activity of using computers or the Internet."
+    },
+    {
+     "k": 5,
+     "text": "④ The percentage of other adults who browsed shelves is twice as high as that of other adults who borrowed DVDs, CDs, or videotapes."
+    },
+    {
+     "k": 6,
+     "text": "⑤ Finally, the percentage of parents who borrowed e-books is less than 10% but is higher than that of other adults who did the same activity."
+    }
+   ],
+   "choices": [
+    "Most notably, the percentage of parents is higher than that of other adults in all activity types.",
+    "The percentage of parents who browsed shelves is the same as that of parents who borrowed print books.",
+    "The percentage gap between parents and other adults is largest in the activity of attending classes or events for children and is smallest in the activity of using computers or the Internet.",
+    "The percentage of other adults who browsed shelves is twice as high as that of other adults who borrowed DVDs, CDs, or videotapes.",
+    "Finally, the percentage of parents who borrowed e-books is less than 10% but is higher than that of other adults who did the same activity. 8"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "2016#25",
+   "no": 25,
+   "type_id": "R-FACT",
+   "stem": "Protogenes에 관한 다음 글의 내용과 일치하지 않는 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "Known for his devotion to each of his paintings, Protogenes was an ancient Greek painter and a rival of Apelles."
+    },
+    {
+     "k": 1,
+     "text": "He was born in Caunus, on the coast of Caria, but lived most of his life in Rhodes."
+    },
+    {
+     "k": 2,
+     "text": "Little else is known of him."
+    },
+    {
+     "k": 3,
+     "text": "But there are some accounts of his paintings."
+    },
+    {
+     "k": 4,
+     "text": "The Ialysus and the Satyr were the most well-known among his works."
+    },
+    {
+     "k": 5,
+     "text": "Protogenes spent approximately seven years painting the Ialysus, a depiction of a local hero of a town in Rhodes."
+    },
+    {
+     "k": 6,
+     "text": "After remaining in Rhodes for at least 200 years, it was carried off to Rome."
+    },
+    {
+     "k": 7,
+     "text": "There later it was destroyed by fire."
+    },
+    {
+     "k": 8,
+     "text": "Protogenes worked on the Satyr during Demetrius Poliorcetes’ attack on Rhodes from 305 to 304 B.C."
+    },
+    {
+     "k": 9,
+     "text": "Interestingly, the garden in which he painted the Satyr was in the middle of the enemy’s camp."
+    },
+    {
+     "k": 10,
+     "text": "Protogenes is said to have been about seventy years of age when the Satyr was completed."
+    }
+   ],
+   "choices": [
+    "고대 그리스 화가였다.",
+    "일생의 대부분을 Rhodes에서 지냈다.",
+    "Ialysus를 그리는 데 대략 7년을 보냈다.",
+    "적진과 멀리 떨어진 곳에서 Satyr를 그렸다.",
+    "Satyr를 완성했을 때는 약 70세였다고 전해진다."
+   ],
+   "answer": 4
+  },
+  {
+   "id": "2016#26",
+   "no": 26,
+   "type_id": "R-NOTICE",
+   "stem": "2015 Annual Teen Programmers Conference에 관한 다음 안내문의 내용과 일치하는 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "2015 Annual Teen Programmers Conference November 21 & 22, 10:00 a.m. － 5:00 p.m."
+    },
+    {
+     "k": 1,
+     "text": "Hosted by the Teen Programmers Association Is the computer screen your universe?"
+    },
+    {
+     "k": 2,
+     "text": "Then join our conference held at West State University’s Brilliance Hall, and challenge yourself!"
+    },
+    {
+     "k": 3,
+     "text": "Here you’ll meet the leaders in modern computer science."
+    },
+    {
+     "k": 4,
+     "text": "The conference includes: ∙ Lectures by renowned industry figures, including Warwick Meade ∙ 10 separate seminars on hardware / software, programming, and new applications ∙ Exhibitions of their latest products by 12 major firms Ticket Prices: ∙ Total Pass: $25 (includes buffet lunch) ∙ Lectures & Seminars Only: $15 ∙ Exhibitions Only: $10 Booking is essential."
+    },
+    {
+     "k": 5,
+     "text": "Reserve your tickets at www.tiinprogrammers.org."
+    }
+   ],
+   "choices": [
+    "3일간 진행된다.",
+    "시청의 대강당에서 개최된다.",
+    "12개의 개별 세미나가 열린다.",
+    "Total Pass에 점심 뷔페가 포함된다.",
+    "예약하지 않아도 참가할 수 있다."
+   ],
+   "answer": 4
+  },
+  {
+   "id": "2016#27",
+   "no": 27,
+   "type_id": "R-NOTICE",
+   "stem": "Virginia Art Show 2015에 관한 다음 안내문의 내용과 일치하지 않는 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "Virginia Art Show 2015 We invite you to join us at the 20th Virginia Art Show, famed all along the east coast for the variety and quality of its exhibits."
+    },
+    {
+     "k": 1,
+     "text": "Works by famous artists such as Mabel Green, Theresa Peterson, and Ronald McKuen will be displayed."
+    },
+    {
+     "k": 2,
+     "text": "The Virginia Philharmonic will perform on the first day of the show."
+    },
+    {
+     "k": 3,
+     "text": "Come and enjoy the fabulous drawings, sculptures, photographs, digital works, and the great music! ∙ Dates: November 1 － 30 ∙ Hours: 10:00 a.m. － 9:00 p.m. ∙ Place: Westchester Art Center ∙ Entrance Fees: - Adults: $15 one day - Children: $7 one day Free admission for Virginia residents For further information, please visit our website at www.virginiaartshow.org."
+    }
+   ],
+   "choices": [
+    "스무 번째 개최되는 행사이다.",
+    "유명한 예술가의 작품이 전시된다.",
+    "행사 첫날 Virginia Philharmonic의 공연이 있다.",
+    "두 달 동안 열린다.",
+    "Virginia 주민의 무료입장이 가능하다."
+   ],
+   "answer": 4
+  },
+  {
+   "id": "2016#28",
+   "no": 28,
+   "type_id": "R-GRAMMAR",
+   "stem": "다음 글의 밑줄 친 부분 중, 어법상 틀린 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "The Greeks’ focus on the salient object and its attributes led to ① their failure to understand the fundamental nature of causality."
+    },
+    {
+     "k": 1,
+     "text": "Aristotle explained that a stone falling through the air is due to the stone having the property of “gravity.”"
+    },
+    {
+     "k": 2,
+     "text": "But of course a piece of wood ② tossed into water floats instead of sinking."
+    },
+    {
+     "k": 3,
+     "text": "This phenomenon Aristotle explained as being due to the wood having the property of “levity”!"
+    },
+    {
+     "k": 4,
+     "text": "In both cases the focus is ③ exclusively on the object, with no attention paid to the possibility that some force outside the object might be relevant."
+    },
+    {
+     "k": 5,
+     "text": "But the Chinese saw the world as consisting of continuously interacting substances, so their attempts to understand it ④ causing them to be oriented toward the complexities of the entire “field,” that is, the context or environment as a whole."
+    },
+    {
+     "k": 6,
+     "text": "The notion ⑤ that events always occur in a field of forces would have been completely intuitive to the Chinese."
+    }
+   ],
+   "choices": [
+    "their failure to understand the fundamental nature of causality. Aristotle explained that a stone falling through the air is due to the stone having the property of “gravity.” But of course a piece of wood",
+    "tossed into water floats instead of sinking. This phenomenon Aristotle explained as being due to the wood having the property of “levity”! In both cases the focus is",
+    "exclusively on the object, with no attention paid to the possibility that some force outside the object might be relevant. But the Chinese saw the world as consisting of continuously interacting substances, so their attempts to understand it",
+    "causing them to be oriented toward the complexities of the entire “field,” that is, the context or environment as a whole. The notion",
+    "that events always occur in a field of forces would have been completely intuitive to the Chinese. * salient: 현저한, 두드러진 ** levity: 가벼움"
+   ],
+   "answer": 4
+  },
+  {
+   "id": "2016#29",
+   "no": 29,
+   "type_id": "R-VOCAB",
+   "stem": "(A), (B), (C)의 각 네모 안에서 문맥에 맞는 낱말로 가장 적절한 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "The Atitlán Giant Grebe was a large, flightless bird that had evolved from the much more widespread and smaller Pied-billed Grebe."
+    },
+    {
+     "k": 1,
+     "text": "By 1965 there were only around 80 birds left on Lake Atitlán."
+    },
+    {
+     "k": 2,
+     "text": "One immediate reason was easy enough to spot: the local human population was cutting down the reed beds at a furious rate."
+    },
+    {
+     "k": 3,
+     "text": "This (A) accommodation / destruction was driven by the needs of a fast growing mat-making industry."
+    },
+    {
+     "k": 4,
+     "text": "But there were other problems."
+    },
+    {
+     "k": 5,
+     "text": "An American airline was intent on developing the lake as a tourist destination for fishermen."
+    },
+    {
+     "k": 6,
+     "text": "However, there was a major problem with this idea: the lake (B) lacked / supported any suitable sporting fish!"
+    },
+    {
+     "k": 7,
+     "text": "To compensate for this rather obvious defect, a specially selected species of fish called the Large-mouthed Bass was introduced."
+    },
+    {
+     "k": 8,
+     "text": "The introduced individuals immediately turned their attentions to the crabs and small fish that lived in the lake, thus (C) competing / cooperating with the few remaining grebes for food."
+    },
+    {
+     "k": 9,
+     "text": "There is also little doubt that they sometimes gobbled up the zebra-striped Atitlán Giant Grebe’s chicks."
+    },
+    {
+     "k": 10,
+     "text": "(A) (B) (C) ① accommodation …… lacked …… competing ② accommodation …… supported …… cooperating ③ destruction …… lacked …… competing ④ destruction …… supported …… cooperating ⑤ destruction …… lacked …… cooperating"
+    }
+   ],
+   "choices": [
+    "accommodation …… lacked …… competing",
+    "accommodation …… supported …… cooperating",
+    "destruction …… lacked …… competing",
+    "destruction …… supported …… cooperating",
+    "destruction …… lacked …… cooperating"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "2016#30",
+   "no": 30,
+   "type_id": "R-REFER",
+   "stem": "밑줄 친 he[his]가 가리키는 대상이 나머지 넷과 다른 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "The dancers stood on a two-step elevated stage, so that there was a natural gap between those who came to dance and those who came to watch."
+    },
+    {
+     "k": 1,
+     "text": "The host randomly pulled the name of a well-known dancer, Linx, out of a hat."
+    },
+    {
+     "k": 2,
+     "text": "People cheered."
+    },
+    {
+     "k": 3,
+     "text": "According to the format, Linx had to “call out” another dancer to battle him on stage."
+    },
+    {
+     "k": 4,
+     "text": "Instead of deliberately choosing someone, however, ① he decided to select his opponent randomly by making himself into a human spin-wheel."
+    },
+    {
+     "k": 5,
+     "text": "He propelled himself into a backspin, covered ② his eyes, and extended his arm above his head."
+    },
+    {
+     "k": 6,
+     "text": "When his body finally stopped spinning, ③ his arm pointed away from the dancers on stage and directly at Dan Tres, standing among the spectators."
+    },
+    {
+     "k": 7,
+     "text": "The crowd erupted in “Ohhhhs!” because ④ he was an older family man who had not danced hip-hop in many years, while the much younger Linx was a nimble b-boy."
+    },
+    {
+     "k": 8,
+     "text": "Linx looked embarrassed, but nonetheless ⑤ he called out the respected elder to battle."
+    }
+   ],
+   "choices": [
+    "he decided to select his opponent randomly by making himself into a human spin-wheel. He propelled himself into a backspin, covered",
+    "his eyes, and extended his arm above his head. When his body finally stopped spinning",
+    "his arm pointed away from the dancers on stage and directly at Dan Tres, standing among the spectators. The crowd erupted in “Ohhhhs!” because",
+    "he was an older family man who had not danced hip-hop in many years, while the much younger Linx was a nimble b-boy. Linx looked embarrassed, but nonetheless",
+    "he called out the respected elder to battle. * nimble: 동작이 날렵한 5"
+   ],
+   "answer": 4
+  },
+  {
+   "id": "2016#31",
+   "no": 31,
+   "type_id": "R-BLANK",
+   "stem": "다음 빈칸에 들어갈 말로 가장 적절한 것을 고르시오.",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "When two cultures come into contact, they do not exchange every cultural item."
+    },
+    {
+     "k": 1,
+     "text": "If that were the case, there would be no cultural differences in the world today."
+    },
+    {
+     "k": 2,
+     "text": "Instead, only a small number of cultural elements ever spread from one culture to another."
+    },
+    {
+     "k": 3,
+     "text": "Which cultural item is accepted depends largely on the item’s use and compatibility with already existing cultural traits."
+    },
+    {
+     "k": 4,
+     "text": "For example, it is not likely that men’s hair dyes designed to “get out the gray” will spread into parts of rural Africa where a person’s status is elevated with advancing years."
+    },
+    {
+     "k": 5,
+     "text": "Even when a(n) ______ is consistent with a society’s needs, there is still no guarantee that it will be accepted."
+    },
+    {
+     "k": 6,
+     "text": "For example, most people in the United States using US customary units (e.g., inch, foot, yard, mile, etc.) have resisted adopting the metric system even though making such a change would enable US citizens to interface with the rest of the world more efficiently."
+    }
+   ],
+   "choices": [
+    "categorization",
+    "innovation",
+    "investigation",
+    "observation",
+    "specification"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "2016#32",
+   "no": 32,
+   "type_id": "R-BLANK",
+   "stem": "다음 빈칸에 들어갈 말로 가장 적절한 것을 고르시오.",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "Some distinctions between good and bad are hardwired into our biology."
+    },
+    {
+     "k": 1,
+     "text": "Infants enter the world ready to respond to pain as bad and to sweet (up to a point) as good."
+    },
+    {
+     "k": 2,
+     "text": "In many situations, however, the boundary between good and bad is a reference point that changes over time and depends on the immediate circumstances."
+    },
+    {
+     "k": 3,
+     "text": "Imagine that you are out in the country on a cold night, inadequately dressed for the pouring rain, your clothes soaked."
+    },
+    {
+     "k": 4,
+     "text": "A stinging cold wind completes your misery."
+    },
+    {
+     "k": 5,
+     "text": "As you wander around, you find a large rock that provides some shelter from the fury of the elements."
+    },
+    {
+     "k": 6,
+     "text": "The biologist Michel Cabanac would call the experience of that moment intensely pleasurable because it functions, as pleasure normally does, to indicate the direction of ______."
+    },
+    {
+     "k": 7,
+     "text": "The pleasant relief will not last very long, of course, and you will soon be shivering behind the rock again, driven by your renewed suffering to seek better shelter."
+    }
+   ],
+   "choices": [
+    "a permanent emotional adjustment to circumstantial demands",
+    "enhancing self-consciousness through physical suffering",
+    "a biologically significant improvement of circumstances",
+    "judging desirable and undesirable conditions impartially",
+    "a mentally pre-determined inclination for emotional stability"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "2016#33",
+   "no": 33,
+   "type_id": "R-BLANK",
+   "stem": "다음 빈칸에 들어갈 말로 가장 적절한 것을 고르시오.",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "Research and development for seed improvement has long been a public domain and government activity for the common good."
+    },
+    {
+     "k": 1,
+     "text": "However, private capital started to flow into seed production and took it over as a sector of the economy, creating an artificial split between the two aspects of the seed’s nature: its role as means of production and its role as product."
+    },
+    {
+     "k": 2,
+     "text": "This process gained pace after the invention of hybrid breeding of maize in the late 1920s."
+    },
+    {
+     "k": 3,
+     "text": "Today most maize seed cultivated are hybrids."
+    },
+    {
+     "k": 4,
+     "text": "The companies that sell them are able to keep the distinct parent lines from farmers, and the grain that they produce is not suited for seed saving and replanting."
+    },
+    {
+     "k": 5,
+     "text": "The combination guarantees that farmers will have to ______."
+    },
+    {
+     "k": 6,
+     "text": "In the 1990s the extension of patent laws as the only intellectual property rights tool into the area of seed varieties started to create a growing market for private seed companies."
+    }
+   ],
+   "choices": [
+    "buy more seed from the company each season",
+    "use more chemical fertilizer than before",
+    "pioneer markets for their food products",
+    "increase the efficiency of food production",
+    "search for ways to maintain rural communities"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "2016#34",
+   "no": 34,
+   "type_id": "R-BLANK",
+   "stem": "다음 빈칸에 들어갈 말로 가장 적절한 것을 고르시오.",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "Long before Walt Whitman wrote Leaves of Grass, poets had addressed themselves to fame."
+    },
+    {
+     "k": 1,
+     "text": "Horace, Petrarch, Shakespeare, Milton, and Keats all hoped that poetic greatness would grant them a kind of earthly immortality."
+    },
+    {
+     "k": 2,
+     "text": "Whitman held a similar faith that for centuries the world would value his poems."
+    },
+    {
+     "k": 3,
+     "text": "But to this ancient desire to live forever on the page, he added a new sense of fame."
+    },
+    {
+     "k": 4,
+     "text": "Readers would not simply attend to the poet’s work; they would be attracted to the greatness of his personality."
+    },
+    {
+     "k": 5,
+     "text": "They would see in his poems a vibrant cultural performance, an individual springing from the book with tremendous charisma and appeal."
+    },
+    {
+     "k": 6,
+     "text": "Out of the political rallies and electoral parades that marked Jacksonian America, Whitman defined poetic fame in relation to the crowd."
+    },
+    {
+     "k": 7,
+     "text": "Other poets might look for their inspiration from the goddess of poetry."
+    },
+    {
+     "k": 8,
+     "text": "Whitman’s poet sought ______."
+    },
+    {
+     "k": 9,
+     "text": "In the instability of American democracy, fame would be dependent on celebrity, on the degree to which the people rejoiced in the poet and his work."
+    }
+   ],
+   "choices": [
+    "a refuge from public attention",
+    "poetic purity out of political chaos",
+    "immortality in literature itself",
+    "the approval of his contemporaries",
+    "fame with political celebrities"
+   ],
+   "answer": 4
+  },
+  {
+   "id": "2016#35",
+   "no": 35,
+   "type_id": "R-ORDER",
+   "stem": "주어진 글 다음에 이어질 글의 순서로 가장 적절한 것을 고르시오.",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "Some people make few intentional changes in life."
+    },
+    {
+     "k": 1,
+     "text": "Sure, over time they may get fatter, gather lines, and go gray."
+    },
+    {
+     "k": 2,
+     "text": "(A) They train for marathons, quit smoking, switch fields, write plays, take up the guitar, or learn to tango even if they never danced before in their lives."
+    },
+    {
+     "k": 3,
+     "text": "What is the difference between these two groups of people?"
+    },
+    {
+     "k": 4,
+     "text": "(B) But they wear their hair the same way, buy the same brand of shoes, eat the same breakfast, and stick to routines for no reason other than the ease of a comfortable, predictable life."
+    },
+    {
+     "k": 5,
+     "text": "Yet as both research and real life show, many others do make important changes."
+    },
+    {
+     "k": 6,
+     "text": "(C) It’s their perspective."
+    },
+    {
+     "k": 7,
+     "text": "People who change do not question whether change is possible or look for reasons they cannot change."
+    },
+    {
+     "k": 8,
+     "text": "They simply decide on a change they want and do what is necessary to accomplish it."
+    },
+    {
+     "k": 9,
+     "text": "Changing, which always stems from a firm decision, becomes job number one."
+    }
+   ],
+   "choices": [
+    "(A) － (C) － (B)",
+    "(B) － (A) － (C)",
+    "(B) － (C) － (A)",
+    "(C) － (A) － (B)",
+    "(C) － (B) － (A)"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "2016#36",
+   "no": 36,
+   "type_id": "R-ORDER",
+   "stem": "주어진 글 다음에 이어질 글의 순서로 가장 적절한 것을 고르시오.",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "Sometimes, after punishment has been administered a few times, it needn’t be continued, because the mere threat of punishment is enough to induce the desired behavior."
+    },
+    {
+     "k": 1,
+     "text": "(A) Avoidance training, however, doesn’t always work in our favor."
+    },
+    {
+     "k": 2,
+     "text": "For instance, a child who has been repeatedly criticized for poor performance on math may learn to dodge difficult math problems in order to avoid further punishment."
+    },
+    {
+     "k": 3,
+     "text": "(B) Unfortunately, because of this avoidance, the child fails to develop his math skills and therefore improve the capabilities he has, and so a vicious cycle has set in."
+    },
+    {
+     "k": 4,
+     "text": "The avoidance must be unlearned through some positive experiences with math in order for this cycle to be broken."
+    },
+    {
+     "k": 5,
+     "text": "(C) Psychologists call this avoidance training because the person is learning to avoid the possibility of a punishing consequence."
+    },
+    {
+     "k": 6,
+     "text": "Avoidance training is responsible for many everyday behaviors."
+    },
+    {
+     "k": 7,
+     "text": "It has taught you to carry an umbrella when it looks like rain to avoid the punishment of getting wet, and to keep your hand away from a hot iron to avoid the punishment of a burn."
+    }
+   ],
+   "choices": [
+    "(A) － (C) － (B)",
+    "(B) － (A) － (C)",
+    "(B) － (C) － (A)",
+    "(C) － (A) － (B)",
+    "(C) － (B) － (A)"
+   ],
+   "answer": 4
+  },
+  {
+   "id": "2016#37",
+   "no": 37,
+   "type_id": "R-INSERT",
+   "stem": "글의 흐름으로 보아, 주어진 문장이 들어가기에 가장 적절한 곳을 고르시오.",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "Surprised by the vision of an unfamiliar silhouette pushing into the house, these dogs were using their eyes instead of their noses."
+    },
+    {
+     "k": 1,
+     "text": "Remember when you were little and you imagined that adults had infinite power?"
+    },
+    {
+     "k": 2,
+     "text": "Surely someone who could drive the car, open the juice container, and reach the sink could make it stop raining."
+    },
+    {
+     "k": 3,
+     "text": "( ① ) I think that’s the same expectation that we have with respect to our dogs and their ability to smell."
+    },
+    {
+     "k": 4,
+     "text": "( ② ) Because they are so good at using their noses, we assume that they can smell anything, anytime."
+    },
+    {
+     "k": 5,
+     "text": "( ③ ) But dogs use other senses, too, and the brains of both humans and dogs tend to intensify one sense at a time."
+    },
+    {
+     "k": 6,
+     "text": "( ④ ) Many owners have been snapped at by their dogs when they returned home with a new hairdo or a new coat."
+    },
+    {
+     "k": 7,
+     "text": "( ⑤ ) Their noses may be remarkable, but they’re not always switched on."
+    }
+   ],
+   "choices": [
+    ") I think that’s the same expectation that we have with respect to our dogs and their ability to smell. (",
+    ") Because they are so good at using their noses, we assume that they can smell anything, anytime. (",
+    ") But dogs use other senses, too, and the brains of both humans and dogs tend to intensify one sense at a time. (",
+    ") Many owners have been snapped at by their dogs when they returned home with a new hairdo or a new coat. (",
+    ") Their noses may be remarkable, but they’re not always switched on."
+   ],
+   "answer": 5
+  },
+  {
+   "id": "2016#38",
+   "no": 38,
+   "type_id": "R-INSERT",
+   "stem": "글의 흐름으로 보아, 주어진 문장이 들어가기에 가장 적절한 곳을 고르시오.",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "Even so, it is not the money per se that is valuable, but the fact that it can potentially yield more positive experiences."
+    },
+    {
+     "k": 1,
+     "text": "Money ― beyond the bare minimum necessary for food and shelter ― is nothing more than a means to an end."
+    },
+    {
+     "k": 2,
+     "text": "Yet so often we confuse means with ends, and sacrifice happiness (end) for money (means)."
+    },
+    {
+     "k": 3,
+     "text": "It is easy to do this when material wealth is elevated to the position of the ultimate end, as it so often is in our society."
+    },
+    {
+     "k": 4,
+     "text": "( ① ) This is not to say that the accumulation and production of material wealth is in itself wrong."
+    },
+    {
+     "k": 5,
+     "text": "( ② ) Material prosperity can help individuals, as well as society, attain higher levels of happiness."
+    },
+    {
+     "k": 6,
+     "text": "( ③ ) Financial security can liberate us from work we do not find meaningful and from having to worry about the next paycheck."
+    },
+    {
+     "k": 7,
+     "text": "( ④ ) Moreover, the desire to make money can challenge and inspire us."
+    },
+    {
+     "k": 8,
+     "text": "( ⑤ ) Material wealth in and of itself does not necessarily generate meaning or lead to emotional wealth."
+    }
+   ],
+   "choices": [
+    ") This is not to say that the accumulation and production of material wealth is in itself wrong. (",
+    ") Material prosperity can help individuals, as well as society, attain higher levels of happiness. (",
+    ") Financial security can liberate us from work we do not find meaningful and from having to worry about the next paycheck. (",
+    ") Moreover, the desire to make money can challenge and inspire us. (",
+    ") Material wealth in and of itself does not necessarily generate meaning or lead to emotional wealth. [3 점] * per se: 그 자체로 7"
+   ],
+   "answer": 5
+  },
+  {
+   "id": "2016#39",
+   "no": 39,
+   "type_id": "R-IRRELEVANT",
+   "stem": "다음 글에서 전체 흐름과 관계 없는 문장은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "Food intake is essential for the survival of every living organism."
+    },
+    {
+     "k": 1,
+     "text": "The failure to detect spoiled or toxic food can have deadly consequences."
+    },
+    {
+     "k": 2,
+     "text": "Therefore, it is not surprising that humans use all their five senses to analyze food quality."
+    },
+    {
+     "k": 3,
+     "text": "① A first judgment about the value of a food source is made on its appearance and smell."
+    },
+    {
+     "k": 4,
+     "text": "② Food that looks and smells attractive is taken into the mouth."
+    },
+    {
+     "k": 5,
+     "text": "③ The value of a particular food is an estimation of how good it is, based on its level of vitamins, minerals, or calories."
+    },
+    {
+     "k": 6,
+     "text": "④ Here, based on a complex sensory analysis that is not only restricted to the sense of taste but also includes smell, touch, and hearing, the final decision whether to swallow or reject food is made."
+    },
+    {
+     "k": 7,
+     "text": "⑤ Frequently, this complex interaction between different senses is inappropriately referred to as ‘taste’ although it should be better called flavor perception, because it uses multiple senses."
+    }
+   ],
+   "choices": [
+    "A first judgment about the value of a food source is made on its appearance and smell.",
+    "Food that looks and smells attractive is taken into the mouth.",
+    "The value of a particular food is an estimation of how good it is, based on its level of vitamins, minerals, or calories.",
+    "Here, based on a complex sensory analysis that is not only restricted to the sense of taste but also includes smell, touch, and hearing, the final decision whether to swallow or reject food is made.",
+    "Frequently, this complex interaction between different senses is inappropriately referred to as ‘taste’ although it should be better called flavor perception, because it uses multiple senses."
+   ],
+   "answer": 3
+  },
+  {
+   "id": "2016#40",
+   "no": 40,
+   "type_id": "R-SUMMARY",
+   "stem": "다음 글의 내용을 한 문장으로 요약하고자 한다. 빈칸 (A)와 (B)에 들어갈 말로 가장 적절한 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "Performance must be judged in terms of what is under the control of the individuals being evaluated rather than those influences on performance that are beyond their control."
+    },
+    {
+     "k": 1,
+     "text": "There can be broad, influential factors, sometimes of an economic nature, that hold down the performance of everyone being judged."
+    },
+    {
+     "k": 2,
+     "text": "One example is in sales."
+    },
+    {
+     "k": 3,
+     "text": "If there is a general downturn in the economy and products or services are not being purchased with the same frequency as in the previous year, sales could be down, for example, by an average of 15%."
+    },
+    {
+     "k": 4,
+     "text": "This 15% (actually － 15%) figure would then represent “average” performance."
+    },
+    {
+     "k": 5,
+     "text": "Perhaps the best salesperson in the year had only a 3% drop in sales over the previous year."
+    },
+    {
+     "k": 6,
+     "text": "Thus, “good” performance in this situation is a smaller loss compared to some average or norm group."
+    },
+    {
+     "k": 7,
+     "text": "In performance evaluation, we should consider (A) ______ factors affecting the individual’s performance rather than (B) ______ figures only."
+    }
+   ],
+   "choices": [
+    "contextual …… put aside",
+    "contextual …… rely on",
+    "controllable …… put aside",
+    "positive …… ignore",
+    "positive …… rely on"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "2016#41",
+   "no": 41,
+   "type_id": "X-TITLE",
+   "stem": "윗글의 제목으로 가장 적절한 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "We might describe science that has no known practical value as basic science or basic research."
+    },
+    {
+     "k": 1,
+     "text": "Our exploration of worlds such as Jupiter would be called basic science, and it is easy to argue that basic science is not worth the effort and expense because it has no known practical use."
+    },
+    {
+     "k": 2,
+     "text": "Of course, the problem is that we have no way of knowing what knowledge will be of use until we acquire that knowledge."
+    },
+    {
+     "k": 3,
+     "text": "In the middle of the 19th century, Queen Victoria is supposed to have asked physicist Michael Faraday what good his experiments with electricity and magnetism were."
+    },
+    {
+     "k": 4,
+     "text": "He answered, “Madam, what good is a baby?”"
+    },
+    {
+     "k": 5,
+     "text": "Of course, Faraday’s experiments were the beginning of the electronic age."
+    },
+    {
+     "k": 6,
+     "text": "Many of the practical uses of scientific knowledge that fill our world ― transistors, vaccines, plastics ― began as basic research."
+    },
+    {
+     "k": 7,
+     "text": "Basic scientific research provides the raw materials that technology and engineering use to solve problems."
+    },
+    {
+     "k": 8,
+     "text": "Basic scientific research has yet one more important use that is so valuable it seems an insult to refer to it as merely functional."
+    },
+    {
+     "k": 9,
+     "text": "Science is the study of nature, and as we learn more about how nature works, we learn more about what our existence in this universe means for us."
+    },
+    {
+     "k": 10,
+     "text": "The seemingly ______ knowledge we gain from space probes to other worlds tells us about our planet and our own role in the scheme of nature."
+    },
+    {
+     "k": 11,
+     "text": "Science tells us where we are and what we are, and that knowledge is beyond value."
+    }
+   ],
+   "choices": [
+    "What Does Basic Science Bring to Us?",
+    "The Crisis of Researchers in Basic Science",
+    "Common Goals of Science and Technology",
+    "Technology: The Ultimate Aim of Basic Science",
+    "Michael Faraday, Frontiersman of the Electronic Age!"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "2016#42",
+   "no": 42,
+   "type_id": "X-BLANK",
+   "stem": "윗글의 빈칸에 들어갈 말로 가장 적절한 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "We might describe science that has no known practical value as basic science or basic research."
+    },
+    {
+     "k": 1,
+     "text": "Our exploration of worlds such as Jupiter would be called basic science, and it is easy to argue that basic science is not worth the effort and expense because it has no known practical use."
+    },
+    {
+     "k": 2,
+     "text": "Of course, the problem is that we have no way of knowing what knowledge will be of use until we acquire that knowledge."
+    },
+    {
+     "k": 3,
+     "text": "In the middle of the 19th century, Queen Victoria is supposed to have asked physicist Michael Faraday what good his experiments with electricity and magnetism were."
+    },
+    {
+     "k": 4,
+     "text": "He answered, “Madam, what good is a baby?”"
+    },
+    {
+     "k": 5,
+     "text": "Of course, Faraday’s experiments were the beginning of the electronic age."
+    },
+    {
+     "k": 6,
+     "text": "Many of the practical uses of scientific knowledge that fill our world ― transistors, vaccines, plastics ― began as basic research."
+    },
+    {
+     "k": 7,
+     "text": "Basic scientific research provides the raw materials that technology and engineering use to solve problems."
+    },
+    {
+     "k": 8,
+     "text": "Basic scientific research has yet one more important use that is so valuable it seems an insult to refer to it as merely functional."
+    },
+    {
+     "k": 9,
+     "text": "Science is the study of nature, and as we learn more about how nature works, we learn more about what our existence in this universe means for us."
+    },
+    {
+     "k": 10,
+     "text": "The seemingly ______ knowledge we gain from space probes to other worlds tells us about our planet and our own role in the scheme of nature."
+    },
+    {
+     "k": 11,
+     "text": "Science tells us where we are and what we are, and that knowledge is beyond value."
+    }
+   ],
+   "choices": [
+    "applicable",
+    "impractical",
+    "inaccurate",
+    "priceless",
+    "resourceful"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "2016#43",
+   "no": 43,
+   "type_id": "X-ORDER",
+   "stem": "주어진 글 (A)에 이어질 내용을 순서에 맞게 배열한 것으로 가장 적절한 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "(A) The midday sun was glorious."
+    },
+    {
+     "k": 1,
+     "text": "The high school grounds were filled with well-dressed people, posing in fancy dresses and suits for cheerful photographers."
+    },
+    {
+     "k": 2,
+     "text": "Congratulations, hugs, and laughter were contagious."
+    },
+    {
+     "k": 3,
+     "text": "Hannah looked at all the familiar faces that had been part of (a) her life for the last few years."
+    },
+    {
+     "k": 4,
+     "text": "Soon her mother would be joining them."
+    },
+    {
+     "k": 5,
+     "text": "She recalled the first day of school when she had stood in that same place, in the middle of many anxious freshmen, some of whom had become her closest friends."
+    },
+    {
+     "k": 6,
+     "text": "(B) “Hannah, you look so serious."
+    },
+    {
+     "k": 7,
+     "text": "What are you thinking about?”"
+    },
+    {
+     "k": 8,
+     "text": "“Oh, Mom, just, you know.”"
+    },
+    {
+     "k": 9,
+     "text": "Her mother smiled."
+    },
+    {
+     "k": 10,
+     "text": "“You’ll miss this place, won’t you?”"
+    },
+    {
+     "k": 11,
+     "text": "Hannah nodded."
+    },
+    {
+     "k": 12,
+     "text": "“Quick,” her mother said, “stand over there . . . and smile, Hannah."
+    },
+    {
+     "k": 13,
+     "text": "You have such a pretty smile.”"
+    },
+    {
+     "k": 14,
+     "text": "(b) She hurried out her cell phone, zoomed in on her daughter, and realized suddenly that she was looking at a young lady."
+    },
+    {
+     "k": 15,
+     "text": "“You’re all grown-up,” she whispered."
+    },
+    {
+     "k": 16,
+     "text": "Hannah took more photos with her teachers in the school garden."
+    },
+    {
+     "k": 17,
+     "text": "She wished all the memories would remain in her mind forever."
+    },
+    {
+     "k": 18,
+     "text": "(C) Hannah struggled with the many class hours, the endless assignments, and the exams."
+    },
+    {
+     "k": 19,
+     "text": "However, there were exciting events like sports days and school festivals."
+    },
+    {
+     "k": 20,
+     "text": "How could (c) she ever forget her second year!"
+    },
+    {
+     "k": 21,
+     "text": "She had sung and danced with her friends in the festival, part of a sensational performance."
+    },
+    {
+     "k": 22,
+     "text": "After that, she had become more confident and active."
+    },
+    {
+     "k": 23,
+     "text": "Her thoughts wandering, Hannah vaguely heard her mother’s voice."
+    },
+    {
+     "k": 24,
+     "text": "“Here you are!”"
+    },
+    {
+     "k": 25,
+     "text": "Her mother hurried over, and gave (d) her a bundle of lilies and roses and a big hug."
+    },
+    {
+     "k": 26,
+     "text": "(D) That day was unusually foggy as if something mysterious were ahead."
+    },
+    {
+     "k": 27,
+     "text": "Hannah was nervous and trembling."
+    },
+    {
+     "k": 28,
+     "text": "The principal was energetically addressing them, talking of the challenges and thrills of high school life, but she could not concentrate."
+    },
+    {
+     "k": 29,
+     "text": "Later, a tall, strict-looking man introduced himself as (e) her homeroom teacher."
+    },
+    {
+     "k": 30,
+     "text": "The classroom was old, but neat and inviting."
+    },
+    {
+     "k": 31,
+     "text": "Hannah was seated in the fifth row, hallway side, even though she had wanted a window seat."
+    },
+    {
+     "k": 32,
+     "text": "High school life soon proved as challenging as the principal had predicted."
+    }
+   ],
+   "choices": [
+    "(B) － (D) － (C)",
+    "(C) － (B) － (D)",
+    "(C) － (D) － (B)",
+    "(D) － (B) － (C)",
+    "(D) － (C) － (B)"
+   ],
+   "answer": 5
+  },
+  {
+   "id": "2016#44",
+   "no": 44,
+   "type_id": "X-REFER",
+   "stem": "밑줄 친 (a)∼(e) 중에서 가리키는 대상이 나머지 넷과 다른 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "(A) The midday sun was glorious."
+    },
+    {
+     "k": 1,
+     "text": "The high school grounds were filled with well-dressed people, posing in fancy dresses and suits for cheerful photographers."
+    },
+    {
+     "k": 2,
+     "text": "Congratulations, hugs, and laughter were contagious."
+    },
+    {
+     "k": 3,
+     "text": "Hannah looked at all the familiar faces that had been part of (a) her life for the last few years."
+    },
+    {
+     "k": 4,
+     "text": "Soon her mother would be joining them."
+    },
+    {
+     "k": 5,
+     "text": "She recalled the first day of school when she had stood in that same place, in the middle of many anxious freshmen, some of whom had become her closest friends."
+    },
+    {
+     "k": 6,
+     "text": "(B) “Hannah, you look so serious."
+    },
+    {
+     "k": 7,
+     "text": "What are you thinking about?”"
+    },
+    {
+     "k": 8,
+     "text": "“Oh, Mom, just, you know.”"
+    },
+    {
+     "k": 9,
+     "text": "Her mother smiled."
+    },
+    {
+     "k": 10,
+     "text": "“You’ll miss this place, won’t you?”"
+    },
+    {
+     "k": 11,
+     "text": "Hannah nodded."
+    },
+    {
+     "k": 12,
+     "text": "“Quick,” her mother said, “stand over there . . . and smile, Hannah."
+    },
+    {
+     "k": 13,
+     "text": "You have such a pretty smile.”"
+    },
+    {
+     "k": 14,
+     "text": "(b) She hurried out her cell phone, zoomed in on her daughter, and realized suddenly that she was looking at a young lady."
+    },
+    {
+     "k": 15,
+     "text": "“You’re all grown-up,” she whispered."
+    },
+    {
+     "k": 16,
+     "text": "Hannah took more photos with her teachers in the school garden."
+    },
+    {
+     "k": 17,
+     "text": "She wished all the memories would remain in her mind forever."
+    },
+    {
+     "k": 18,
+     "text": "(C) Hannah struggled with the many class hours, the endless assignments, and the exams."
+    },
+    {
+     "k": 19,
+     "text": "However, there were exciting events like sports days and school festivals."
+    },
+    {
+     "k": 20,
+     "text": "How could (c) she ever forget her second year!"
+    },
+    {
+     "k": 21,
+     "text": "She had sung and danced with her friends in the festival, part of a sensational performance."
+    },
+    {
+     "k": 22,
+     "text": "After that, she had become more confident and active."
+    },
+    {
+     "k": 23,
+     "text": "Her thoughts wandering, Hannah vaguely heard her mother’s voice."
+    },
+    {
+     "k": 24,
+     "text": "“Here you are!”"
+    },
+    {
+     "k": 25,
+     "text": "Her mother hurried over, and gave (d) her a bundle of lilies and roses and a big hug."
+    },
+    {
+     "k": 26,
+     "text": "(D) That day was unusually foggy as if something mysterious were ahead."
+    },
+    {
+     "k": 27,
+     "text": "Hannah was nervous and trembling."
+    },
+    {
+     "k": 28,
+     "text": "The principal was energetically addressing them, talking of the challenges and thrills of high school life, but she could not concentrate."
+    },
+    {
+     "k": 29,
+     "text": "Later, a tall, strict-looking man introduced himself as (e) her homeroom teacher."
+    },
+    {
+     "k": 30,
+     "text": "The classroom was old, but neat and inviting."
+    },
+    {
+     "k": 31,
+     "text": "Hannah was seated in the fifth row, hallway side, even though she had wanted a window seat."
+    },
+    {
+     "k": 32,
+     "text": "High school life soon proved as challenging as the principal had predicted."
+    }
+   ],
+   "choices": [
+    "(a)",
+    "(b)",
+    "(c)",
+    "(d)",
+    "(e)"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "2016#45",
+   "no": 45,
+   "type_id": "X-FACT",
+   "stem": "윗글의 Hannah에 관한 내용과 일치하지 않는 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "(A) The midday sun was glorious."
+    },
+    {
+     "k": 1,
+     "text": "The high school grounds were filled with well-dressed people, posing in fancy dresses and suits for cheerful photographers."
+    },
+    {
+     "k": 2,
+     "text": "Congratulations, hugs, and laughter were contagious."
+    },
+    {
+     "k": 3,
+     "text": "Hannah looked at all the familiar faces that had been part of (a) her life for the last few years."
+    },
+    {
+     "k": 4,
+     "text": "Soon her mother would be joining them."
+    },
+    {
+     "k": 5,
+     "text": "She recalled the first day of school when she had stood in that same place, in the middle of many anxious freshmen, some of whom had become her closest friends."
+    },
+    {
+     "k": 6,
+     "text": "(B) “Hannah, you look so serious."
+    },
+    {
+     "k": 7,
+     "text": "What are you thinking about?”"
+    },
+    {
+     "k": 8,
+     "text": "“Oh, Mom, just, you know.”"
+    },
+    {
+     "k": 9,
+     "text": "Her mother smiled."
+    },
+    {
+     "k": 10,
+     "text": "“You’ll miss this place, won’t you?”"
+    },
+    {
+     "k": 11,
+     "text": "Hannah nodded."
+    },
+    {
+     "k": 12,
+     "text": "“Quick,” her mother said, “stand over there . . . and smile, Hannah."
+    },
+    {
+     "k": 13,
+     "text": "You have such a pretty smile.”"
+    },
+    {
+     "k": 14,
+     "text": "(b) She hurried out her cell phone, zoomed in on her daughter, and realized suddenly that she was looking at a young lady."
+    },
+    {
+     "k": 15,
+     "text": "“You’re all grown-up,” she whispered."
+    },
+    {
+     "k": 16,
+     "text": "Hannah took more photos with her teachers in the school garden."
+    },
+    {
+     "k": 17,
+     "text": "She wished all the memories would remain in her mind forever."
+    },
+    {
+     "k": 18,
+     "text": "(C) Hannah struggled with the many class hours, the endless assignments, and the exams."
+    },
+    {
+     "k": 19,
+     "text": "However, there were exciting events like sports days and school festivals."
+    },
+    {
+     "k": 20,
+     "text": "How could (c) she ever forget her second year!"
+    },
+    {
+     "k": 21,
+     "text": "She had sung and danced with her friends in the festival, part of a sensational performance."
+    },
+    {
+     "k": 22,
+     "text": "After that, she had become more confident and active."
+    },
+    {
+     "k": 23,
+     "text": "Her thoughts wandering, Hannah vaguely heard her mother’s voice."
+    },
+    {
+     "k": 24,
+     "text": "“Here you are!”"
+    },
+    {
+     "k": 25,
+     "text": "Her mother hurried over, and gave (d) her a bundle of lilies and roses and a big hug."
+    },
+    {
+     "k": 26,
+     "text": "(D) That day was unusually foggy as if something mysterious were ahead."
+    },
+    {
+     "k": 27,
+     "text": "Hannah was nervous and trembling."
+    },
+    {
+     "k": 28,
+     "text": "The principal was energetically addressing them, talking of the challenges and thrills of high school life, but she could not concentrate."
+    },
+    {
+     "k": 29,
+     "text": "Later, a tall, strict-looking man introduced himself as (e) her homeroom teacher."
+    },
+    {
+     "k": 30,
+     "text": "The classroom was old, but neat and inviting."
+    },
+    {
+     "k": 31,
+     "text": "Hannah was seated in the fifth row, hallway side, even though she had wanted a window seat."
+    },
+    {
+     "k": 32,
+     "text": "High school life soon proved as challenging as the principal had predicted."
+    }
+   ],
+   "choices": [
+    "다른 신입생들과 함께 운동장에 서 있었다.",
+    "학교 정원에서 선생님들과 사진을 찍었다.",
+    "축제에서 노래를 부르고 춤을 추었다.",
+    "교장 선생님의 말씀에 집중할 수가 없었다.",
+    "교실에서 다섯 번째 줄 창가 자리에 앉았다."
+   ],
+   "answer": 5
+  }
+ ]
+}

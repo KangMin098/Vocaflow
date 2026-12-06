@@ -1,0 +1,1633 @@
+{
+ "exam": "2021",
+ "items": [
+  {
+   "id": "2021#18",
+   "no": 18,
+   "type_id": "R-PURPOSE",
+   "stem": "다음 글의 목적으로 가장 적절한 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "Dear Friends, Season’s greetings."
+    },
+    {
+     "k": 1,
+     "text": "As some of you already know, we are starting the campus food drive."
+    },
+    {
+     "k": 2,
+     "text": "This is how you participate."
+    },
+    {
+     "k": 3,
+     "text": "You can bring your items for donation to our booths."
+    },
+    {
+     "k": 4,
+     "text": "Our donation booths are located in the lobbies of the campus libraries."
+    },
+    {
+     "k": 5,
+     "text": "Just drop off the items there during usual library hours from December 4 to 23."
+    },
+    {
+     "k": 6,
+     "text": "The donated food should be non-perishable like canned meats and canned fruits."
+    },
+    {
+     "k": 7,
+     "text": "Packaged goods such as jam and peanut butter are also good."
+    },
+    {
+     "k": 8,
+     "text": "We will distribute the food to our neighbors on Christmas Eve."
+    },
+    {
+     "k": 9,
+     "text": "We truly appreciate your help."
+    },
+    {
+     "k": 10,
+     "text": "Many blessings, Joanna at Campus Food Bank"
+    }
+   ],
+   "choices": [
+    "음식물 낭비의 심각성을 알려 주려고",
+    "도서관 이용 시간 변경을 공지하려고",
+    "음식 기부에 참여하는 방법을 안내하려고",
+    "음식 배달 자원봉사 참여에 감사하려고",
+    "크리스마스 행사 일정을 문의하려고"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "2021#19",
+   "no": 19,
+   "type_id": "R-MOOD",
+   "stem": "다음 글에 드러난 ‘I’의 심경 변화로 가장 적절한 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "Once again, I had lost the piano contest to my friend."
+    },
+    {
+     "k": 1,
+     "text": "When I learned that Linda had won, I was deeply troubled and unhappy."
+    },
+    {
+     "k": 2,
+     "text": "My body was shaking with uneasiness."
+    },
+    {
+     "k": 3,
+     "text": "My heart beat quickly and my face became reddish."
+    },
+    {
+     "k": 4,
+     "text": "I had to run out of the concert hall to settle down."
+    },
+    {
+     "k": 5,
+     "text": "Sitting on the stairs alone, I recalled what my teacher had said."
+    },
+    {
+     "k": 6,
+     "text": "“Life is about winning, not necessarily about winning against others but winning at being you."
+    },
+    {
+     "k": 7,
+     "text": "And the way to win is to figure out who you are and do your best.”"
+    },
+    {
+     "k": 8,
+     "text": "He was absolutely right."
+    },
+    {
+     "k": 9,
+     "text": "I had no reason to oppose my friend."
+    },
+    {
+     "k": 10,
+     "text": "Instead, I should focus on myself and my own improvement."
+    },
+    {
+     "k": 11,
+     "text": "I breathed out slowly."
+    },
+    {
+     "k": 12,
+     "text": "My hands were steady now."
+    },
+    {
+     "k": 13,
+     "text": "At last, my mind was at peace."
+    }
+   ],
+   "choices": [
+    "upset → calm",
+    "grateful → sorrowful",
+    "envious → doubtful",
+    "surprised → disappointed",
+    "bored → relieved"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "2021#20",
+   "no": 20,
+   "type_id": "R-CLAIM",
+   "stem": "다음 글에서 필자가 주장하는 바로 가장 적절한 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "Developing expertise carries costs of its own."
+    },
+    {
+     "k": 1,
+     "text": "We can become experts in some areas, like speaking a language or knowing our favorite foods, simply by living our lives, but in many other domains expertise requires considerable training and effort."
+    },
+    {
+     "k": 2,
+     "text": "What’s more, expertise is domain specific."
+    },
+    {
+     "k": 3,
+     "text": "The expertise that we work hard to acquire in one domain will carry over only imperfectly to related ones, and not at all to unrelated ones."
+    },
+    {
+     "k": 4,
+     "text": "In the end, as much as we may want to become experts on everything in our lives, there simply isn’t enough time to do so."
+    },
+    {
+     "k": 5,
+     "text": "Even in areas where we could, it won’t necessarily be worth the effort."
+    },
+    {
+     "k": 6,
+     "text": "It’s clear that we should concentrate our own expertise on those domains of choice that are most common and/or important to our lives, and those we actively enjoy learning about and choosing from."
+    }
+   ],
+   "choices": [
+    "전문성 함양에는 타고난 재능보다 노력과 훈련이 중요하다.",
+    "자신에게 의미 있는 영역을 정해서 전문성을 키워야 한다.",
+    "전문성을 기르기 위해서는 구체적인 계획과 실천이 필수적이다.",
+    "전문가는 일의 우선순위를 결정해서 업무를 수행해야 한다.",
+    "전문가가 되기 위해서는 다양한 분야에 관심을 가져야 한다."
+   ],
+   "answer": 2
+  },
+  {
+   "id": "2021#21",
+   "no": 21,
+   "type_id": "R-IMPLY",
+   "stem": "밑줄 친 the role of the ‘lion’s historians’가 다음 글에서 의미 하는 바로 가장 적절한 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "There is an African proverb that says, ‘Till the lions have their historians, tales of hunting will always glorify the hunter’."
+    },
+    {
+     "k": 1,
+     "text": "The proverb is about power, control and law making."
+    },
+    {
+     "k": 2,
+     "text": "Environmental journalists have to play the role of the ‘lion’s historians’."
+    },
+    {
+     "k": 3,
+     "text": "They have to put across the point of view of the environment to people who make the laws."
+    },
+    {
+     "k": 4,
+     "text": "They have to be the voice of wild India."
+    },
+    {
+     "k": 5,
+     "text": "The present rate of human consumption is completely unsustainable."
+    },
+    {
+     "k": 6,
+     "text": "Forest, wetlands, wastelands, coastal zones, eco-sensitive zones, they are all seen as disposable for the accelerating demands of human population."
+    },
+    {
+     "k": 7,
+     "text": "But to ask for any change in human behaviour ― whether it be to cut down on consumption, alter lifestyles or decrease population growth ― is seen as a violation of human rights."
+    },
+    {
+     "k": 8,
+     "text": "But at some point human rights become ‘wrongs’."
+    },
+    {
+     "k": 9,
+     "text": "It’s time we changed our thinking so that there is no difference between the rights of humans and the rights of the rest of the environment."
+    }
+   ],
+   "choices": [
+    "uncovering the history of a species’ biological evolution",
+    "urging a shift to sustainable human behaviour for nature",
+    "fighting against widespread violations of human rights",
+    "rewriting history for more underrepresented people",
+    "restricting the power of environmental lawmakers"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "2021#22",
+   "no": 22,
+   "type_id": "R-GIST",
+   "stem": "다음 글의 요지로 가장 적절한 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "Prior to file-sharing services, music albums landed exclusively in the hands of music critics before their release."
+    },
+    {
+     "k": 1,
+     "text": "These critics would listen to them well before the general public could and preview them for the rest of the world in their reviews."
+    },
+    {
+     "k": 2,
+     "text": "Once the internet made music easily accessible and allowed even advanced releases to spread through online social networks, availability of new music became democratized, which meant critics no longer had unique access."
+    },
+    {
+     "k": 3,
+     "text": "That is, critics and laypeople alike could obtain new music simultaneously."
+    },
+    {
+     "k": 4,
+     "text": "Social media services also enabled people to publicize their views on new songs, list their new favorite bands in their social media bios, and argue over new music endlessly on message boards."
+    },
+    {
+     "k": 5,
+     "text": "The result was that critics now could access the opinions of the masses on a particular album before writing their reviews."
+    },
+    {
+     "k": 6,
+     "text": "Thus, instead of music reviews guiding popular opinion toward art (as they did in preinternet times), music reviews began to reflect ― consciously or subconsciously ― public opinion."
+    }
+   ],
+   "choices": [
+    "미디어 환경의 변화로 음악 비평이 대중의 영향을 받게 되었다.",
+    "인터넷의 발달로 다양한 장르의 음악을 접하는 것이 가능해졌다.",
+    "비평가의 음악 비평은 자신의 주관적인 경험을 기반으로 한다.",
+    "오늘날 새로운 음악은 대중의 기호를 확인한 후에 공개된다.",
+    "온라인 환경의 대두로 음악 비평의 질이 전반적으로 상승하였다."
+   ],
+   "answer": 1
+  },
+  {
+   "id": "2021#23",
+   "no": 23,
+   "type_id": "R-TOPIC",
+   "stem": "다음 글의 주제로 가장 적절한 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "Difficulties arise when we do not think of people and machines as collaborative systems, but assign whatever tasks can be automated to the machines and leave the rest to people."
+    },
+    {
+     "k": 1,
+     "text": "This ends up requiring people to behave in machine-like fashion, in ways that differ from human capabilities."
+    },
+    {
+     "k": 2,
+     "text": "We expect people to monitor machines, which means keeping alert for long periods, something we are bad at."
+    },
+    {
+     "k": 3,
+     "text": "We require people to do repeated operations with the extreme precision and accuracy required by machines, again something we are not good at."
+    },
+    {
+     "k": 4,
+     "text": "When we divide up the machine and human components of a task in this way, we fail to take advantage of human strengths and capabilities but instead rely upon areas where we are genetically, biologically unsuited."
+    },
+    {
+     "k": 5,
+     "text": "Yet, when people fail, they are blamed."
+    }
+   ],
+   "choices": [
+    "difficulties of overcoming human weaknesses to avoid failure",
+    "issues of allocating unfit tasks to humans in automated systems",
+    "benefits of allowing machines and humans to work together",
+    "reasons why humans continue to pursue machine automation",
+    "influences of human actions on a machine’s performance"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "2021#24",
+   "no": 24,
+   "type_id": "R-TITLE",
+   "stem": "다음 글의 제목으로 가장 적절한 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "People don’t usually think of touch as a temporal phenomenon, but it is every bit as time-based as it is spatial."
+    },
+    {
+     "k": 1,
+     "text": "You can carry out an experiment to see for yourself."
+    },
+    {
+     "k": 2,
+     "text": "Ask a friend to cup his hand, palm face up, and close his eyes."
+    },
+    {
+     "k": 3,
+     "text": "Place a small ordinary object in his palm ― a ring, an eraser, anything will do ― and ask him to identify it without moving any part of his hand."
+    },
+    {
+     "k": 4,
+     "text": "He won’t have a clue other than weight and maybe overall size."
+    },
+    {
+     "k": 5,
+     "text": "Then tell him to keep his eyes closed and move his fingers over the object."
+    },
+    {
+     "k": 6,
+     "text": "He’ll most likely identify it at once."
+    },
+    {
+     "k": 7,
+     "text": "By allowing the fingers to move, you’ve added time to the sensory perception of touch."
+    },
+    {
+     "k": 8,
+     "text": "There’s a direct analogy between the fovea at the center of your retina and your fingertips, both of which have high acuity."
+    },
+    {
+     "k": 9,
+     "text": "Your ability to make complex use of touch, such as buttoning your shirt or unlocking your front door in the dark, depends on continuous time-varying patterns of touch sensation."
+    }
+   ],
+   "choices": [
+    "Touch and Movement: Two Major Elements of Humanity",
+    "The Role of Touch in Forming the Concept of Time",
+    "Time Does Matter: A Hidden Essence of Touch",
+    "How to Use the Five Senses in a Timely Manner",
+    "The Surprising Function of Touch as a Booster of Knowledge"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "2021#25",
+   "no": 25,
+   "type_id": "R-CHART",
+   "stem": "다음 도표의 내용과 일치하지 않는 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "The graph above shows the online shares of retail sales for each of six countries in 2012 and in 2019."
+    },
+    {
+     "k": 1,
+     "text": "The online share of retail sales refers to the percentage of retail sales conducted online in a given country."
+    },
+    {
+     "k": 2,
+     "text": "① For each country, its online share of retail sales in 2019 was larger than that in 2012."
+    },
+    {
+     "k": 3,
+     "text": "② Among the six countries, the UK owned the largest online share of retail sales with 19.7% in 2019."
+    },
+    {
+     "k": 4,
+     "text": "③ In 2019, the U.S. had the second largest online share of retail sales with 16.5%."
+    },
+    {
+     "k": 5,
+     "text": "④ In 2012, the online share of retail sales in the Netherlands was larger than that in France, whereas the reverse was true in 2019."
+    },
+    {
+     "k": 6,
+     "text": "⑤ In the case of Spain and Italy, the online share of retail sales in each country was less than 5.0% both in 2012 and in 2019."
+    }
+   ],
+   "choices": [
+    "For each country, its online share of retail sales in 2019 was larger than that in 2012.",
+    "Among the six countries, the UK owned the largest online share of retail sales with 19.7% in 2019.",
+    "In 2019, the U.S. had the second largest online share of retail sales with 16.5%.",
+    "In 2012, the online share of retail sales in the Netherlands was larger than that in France, whereas the reverse was true in 2019.",
+    "In the case of Spain and Italy, the online share of retail sales in each country was less than 5.0% both in 2012 and in 2019."
+   ],
+   "answer": 5
+  },
+  {
+   "id": "2021#26",
+   "no": 26,
+   "type_id": "R-FACT",
+   "stem": "Frank Hyneman Knight에 관한 다음 글의 내용과 일치하지 않는 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "Frank Hyneman Knight was one of the most influential economists of the twentieth century."
+    },
+    {
+     "k": 1,
+     "text": "After obtaining his Ph.D. in 1916 at Cornell University, Knight taught at Cornell, the University of Iowa, and the University of Chicago."
+    },
+    {
+     "k": 2,
+     "text": "Knight spent most of his career at the University of Chicago."
+    },
+    {
+     "k": 3,
+     "text": "Some of his students at Chicago later received the Nobel Prize."
+    },
+    {
+     "k": 4,
+     "text": "Knight is known as the author of the book Risk, Uncertainty and Profit, a study of the role of the entrepreneur in economic life."
+    },
+    {
+     "k": 5,
+     "text": "He also wrote a brief introduction to economics entitled The Economic Organization, which became a classic of microeconomic theory."
+    },
+    {
+     "k": 6,
+     "text": "But Knight was much more than an economist; he was also a social philosopher."
+    },
+    {
+     "k": 7,
+     "text": "Later in his career, Knight developed his theories of freedom, democracy, and ethics."
+    },
+    {
+     "k": 8,
+     "text": "After retiring in 1952, Knight remained active in teaching and writing."
+    }
+   ],
+   "choices": [
+    "20세기의 가장 영향력 있는 경제학자들 중 한 명이었다.",
+    "경력의 대부분을 University of Chicago에서 보냈다.",
+    "그의 학생들 중 몇 명은 나중에 노벨상을 받았다.",
+    "Risk, Uncertainty and Profit의 저자로 알려져 있다.",
+    "은퇴 후에는 가르치는 일은 하지 않고 글 쓰는 일에 전념했다."
+   ],
+   "answer": 5
+  },
+  {
+   "id": "2021#27",
+   "no": 27,
+   "type_id": "R-NOTICE",
+   "stem": "City of Sittka Public Bike Sharing Service에 관한 다음 안내문의 내용과 일치하지 않는 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "City of Sittka Public Bike Sharing Service Are you planning to explore the city?"
+    },
+    {
+     "k": 1,
+     "text": "This is the eco-friendly way to do it!"
+    },
+    {
+     "k": 2,
+     "text": "Rent ∙ Register anywhere via our easy app. ∙ Payment can be made only by credit card."
+    },
+    {
+     "k": 3,
+     "text": "Fee ∙ Free for the first 30 minutes ∙ One dollar per additional 30 minutes Use ∙ Choose a bike and scan the QR code on the bike. ∙ Helmets are not provided."
+    },
+    {
+     "k": 4,
+     "text": "Return ∙ Return the bike to the Green Zone shown on the app. ∙ Complete the return by pressing the OK button on the bike."
+    }
+   ],
+   "choices": [
+    "신용 카드 결제만 가능하다.",
+    "처음 30분은 무료이다.",
+    "자전거의 QR 코드를 스캔해서 이용한다.",
+    "헬멧이 제공된다.",
+    "자전거의 OK 버튼을 눌러서 반납을 완료한다."
+   ],
+   "answer": 4
+  },
+  {
+   "id": "2021#28",
+   "no": 28,
+   "type_id": "R-NOTICE",
+   "stem": "Jason’s Photography Class에 관한 다음 안내문의 내용과 일치하는 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "Jason’s Photography Class Are you tired of taking pictures with your camera set to “Auto”?"
+    },
+    {
+     "k": 1,
+     "text": "Do you want to create more professional-looking photos?"
+    },
+    {
+     "k": 2,
+     "text": "You won’t want to miss this opportunity. ∙ Date: Saturday, December 19 ∙ Time: 1:30 p.m. — 5:30 p.m. ∙ Place: Thrombon Building, Room 2 on the first floor ∙ Tuition Fee: $50 (snacks provided) ∙ Level: Beginner ∙ Topics to Be Covered: 󰠂 Equipment Selection 󰠂 Lighting Techniques 󰠂 Color Selection 󰠂 Special Effects ∙ Class size is limited to eight, so don’t delay!"
+    },
+    {
+     "k": 3,
+     "text": "Visit our web site at www.eypcap.com to register."
+    }
+   ],
+   "choices": [
+    "오전에 시작된다.",
+    "3층에서 진행된다.",
+    "중급자 수준이다.",
+    "다루는 주제 중 하나는 특수 효과이다.",
+    "수강 학생 수에는 제한이 없다."
+   ],
+   "answer": 4
+  },
+  {
+   "id": "2021#29",
+   "no": 29,
+   "type_id": "R-GRAMMAR",
+   "stem": "다음 글의 밑줄 친 부분 중, 어법상 틀린 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "Regulations covering scientific experiments on human subjects are strict."
+    },
+    {
+     "k": 1,
+     "text": "Subjects must give their informed, written consent, and experimenters must submit their proposed experiments to thorough examination by overseeing bodies."
+    },
+    {
+     "k": 2,
+     "text": "Scientists who experiment on themselves can, functionally if not legally, avoid the restrictions ① associated with experimenting on other people."
+    },
+    {
+     "k": 3,
+     "text": "They can also sidestep most of the ethical issues involved: nobody, presumably, is more aware of an experiment’s potential hazards than the scientist who devised ② it."
+    },
+    {
+     "k": 4,
+     "text": "Nonetheless, experimenting on oneself remains ③ deeply problematic."
+    },
+    {
+     "k": 5,
+     "text": "One obvious drawback is the danger involved; knowing that it exists ④ does nothing to reduce it."
+    },
+    {
+     "k": 6,
+     "text": "A less obvious drawback is the limited range of data that the experiment can generate."
+    },
+    {
+     "k": 7,
+     "text": "Human anatomy and physiology vary, in small but significant ways, according to gender, age, lifestyle, and other factors."
+    },
+    {
+     "k": 8,
+     "text": "Experimental results derived from a single subject are, therefore, of limited value; there is no way to know ⑤ what the subject’s responses are typical or atypical of the response of humans as a group."
+    }
+   ],
+   "choices": [
+    "associated with experimenting on other people. They can also sidestep most of the ethical issues involved: nobody, presumably, is more aware of an experiment’s potential hazards than the scientist who devised",
+    "it. Nonetheless, experimenting on oneself remains",
+    "deeply problematic. One obvious drawback is the danger involved; knowing that it exists",
+    "does nothing to reduce it. A less obvious drawback is the limited range of data that the experiment can generate. Human anatomy and physiology vary, in small but significant ways, according to gender, age, lifestyle, and other factors. Experimental results derived from a single subject are, therefore, of limited value; there is no way to know",
+    "what the subject’s responses are typical or atypical of the response of humans as a group. * consent: 동의 ** anatomy: ( 해부학적) 구조 *** physiology: 생리적 현상"
+   ],
+   "answer": 5
+  },
+  {
+   "id": "2021#30",
+   "no": 30,
+   "type_id": "R-VOCAB",
+   "stem": "다음 글의 밑줄 친 부분 중, 문맥상 낱말의 쓰임이 적절하지 않은 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "How the bandwagon effect occurs is demonstrated by the history of measurements of the speed of light."
+    },
+    {
+     "k": 1,
+     "text": "Because this speed is the basis of the theory of relativity, it’s one of the most frequently and carefully measured ① quantities in science."
+    },
+    {
+     "k": 2,
+     "text": "As far as we know, the speed hasn’t changed over time."
+    },
+    {
+     "k": 3,
+     "text": "However, from 1870 to 1900, all the experiments found speeds that were too high."
+    },
+    {
+     "k": 4,
+     "text": "Then, from 1900 to 1950, the ② opposite happened ― all the experiments found speeds that were too low!"
+    },
+    {
+     "k": 5,
+     "text": "This kind of error, where results are always on one side of the real value, is called “bias.”"
+    },
+    {
+     "k": 6,
+     "text": "It probably happened because over time, experimenters subconsciously adjusted their results to ③ match what they expected to find."
+    },
+    {
+     "k": 7,
+     "text": "If a result fit what they expected, they kept it."
+    },
+    {
+     "k": 8,
+     "text": "If a result didn’t fit, they threw it out."
+    },
+    {
+     "k": 9,
+     "text": "They weren’t being intentionally dishonest, just ④ influenced by the conventional wisdom."
+    },
+    {
+     "k": 10,
+     "text": "The pattern only changed when someone ⑤ lacked the courage to report what was actually measured instead of what was expected."
+    }
+   ],
+   "choices": [
+    "quantities in science. As far as we know, the speed hasn’t changed over time. However, from 1870 to 1900, all the experiments found speeds that were too high. Then, from 1900 to 1950, the",
+    "opposite happened ― all the experiments found speeds that were too low! This kind of error, where results are always on one side of the real value, is called “bias.” It probably happened because over time, experimenters subconsciously adjusted their results to",
+    "match what they expected to find. If a result fit what they expected, they kept it. If a result didn’t fit, they threw it out. They weren’t being intentionally dishonest, just",
+    "influenced by the conventional wisdom. The pattern only changed when someone",
+    "lacked the courage to report what was actually measured instead of what was expected. * bandwagon effect: 편승 효과 5"
+   ],
+   "answer": 5
+  },
+  {
+   "id": "2021#31",
+   "no": 31,
+   "type_id": "R-BLANK",
+   "stem": "다음 빈칸에 들어갈 말로 가장 적절한 것을 고르시오.",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "In the classic model of the Sumerian economy, the temple functioned as an administrative authority governing commodity production, collection, and redistribution."
+    },
+    {
+     "k": 1,
+     "text": "The discovery of administrative tablets from the temple complexes at Uruk suggests that token use and consequently writing evolved as a tool of centralized economic governance."
+    },
+    {
+     "k": 2,
+     "text": "Given the lack of archaeological evidence from Uruk-period domestic sites, it is not clear whether individuals also used the system for ______ ."
+    },
+    {
+     "k": 3,
+     "text": "For that matter, it is not clear how widespread literacy was at its beginnings."
+    },
+    {
+     "k": 4,
+     "text": "The use of identifiable symbols and pictograms on the early tablets is consistent with administrators needing a lexicon that was mutually intelligible by literate and nonliterate parties."
+    },
+    {
+     "k": 5,
+     "text": "As cuneiform script became more abstract, literacy must have become increasingly important to ensure one understood what he or she had agreed to."
+    }
+   ],
+   "choices": [
+    "religious events",
+    "personal agreements",
+    "communal responsibilities",
+    "historical records",
+    "power shifts"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "2021#32",
+   "no": 32,
+   "type_id": "R-BLANK",
+   "stem": "다음 빈칸에 들어갈 말로 가장 적절한 것을 고르시오.",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "Choosing similar friends can have a rationale."
+    },
+    {
+     "k": 1,
+     "text": "Assessing the survivability of an environment can be risky (if an environment turns out to be deadly, for instance, it might be too late by the time you found out), so humans have evolved the desire to associate with similar individuals as a way to perform this function efficiently."
+    },
+    {
+     "k": 2,
+     "text": "This is especially useful to a species that lives in so many different sorts of environments."
+    },
+    {
+     "k": 3,
+     "text": "However, the carrying capacity of a given environment ______ ."
+    },
+    {
+     "k": 4,
+     "text": "If resources are very limited, the individuals who live in a particular place cannot all do the exact same thing (for example, if there are few trees, people cannot all live in tree houses, or if mangoes are in short supply, people cannot all live solely on a diet of mangoes)."
+    },
+    {
+     "k": 5,
+     "text": "A rational strategy would therefore sometimes be to avoid similar members of one’s species."
+    }
+   ],
+   "choices": [
+    "exceeds the expected demands of a community",
+    "is decreased by diverse means of survival",
+    "places a limit on this strategy",
+    "makes the world suitable for individuals",
+    "prevents social ties to dissimilar members"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "2021#33",
+   "no": 33,
+   "type_id": "R-BLANK",
+   "stem": "다음 빈칸에 들어갈 말로 가장 적절한 것을 고르시오.",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "Thanks to newly developed neuroimaging technology, we now have access to the specific brain changes that occur during learning."
+    },
+    {
+     "k": 1,
+     "text": "Even though all of our brains contain the same basic structures, our neural networks are as unique as our fingerprints."
+    },
+    {
+     "k": 2,
+     "text": "The latest developmental neuroscience research has shown that the brain is much more malleable throughout life than previously assumed; it develops in response to its own processes, to its immediate and distant “environments,” and to its past and current situations."
+    },
+    {
+     "k": 3,
+     "text": "The brain seeks to create meaning through establishing or refining existing neural networks."
+    },
+    {
+     "k": 4,
+     "text": "When we learn a new fact or skill, our neurons communicate to form networks of connected information."
+    },
+    {
+     "k": 5,
+     "text": "Using this knowledge or skill results in structural changes to allow similar future impulses to travel more quickly and efficiently than others."
+    },
+    {
+     "k": 6,
+     "text": "High-activity synaptic connections are stabilized and strengthened, while connections with relatively low use are weakened and eventually pruned."
+    },
+    {
+     "k": 7,
+     "text": "In this way, our brains are ______ ."
+    }
+   ],
+   "choices": [
+    "designed to maintain their initial structures",
+    "sculpted by our own history of experiences",
+    "geared toward strengthening recent memories",
+    "twinned with the development of other organs",
+    "portrayed as the seat of logical and creative thinking"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "2021#34",
+   "no": 34,
+   "type_id": "R-BLANK",
+   "stem": "다음 빈칸에 들어갈 말로 가장 적절한 것을 고르시오.",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "Successful integration of an educational technology is marked by that technology being regarded by users as an unobtrusive facilitator of learning, instruction, or performance."
+    },
+    {
+     "k": 1,
+     "text": "When the focus shifts from the technology being used to the educational purpose that technology serves, then that technology is becoming a comfortable and trusted element, and can be regarded as being successfully integrated."
+    },
+    {
+     "k": 2,
+     "text": "Few people give a second thought to the use of a ball-point pen although the mechanisms involved vary ― some use a twist mechanism and some use a push button on top, and there are other variations as well."
+    },
+    {
+     "k": 3,
+     "text": "Personal computers have reached a similar level of familiarity for a great many users, but certainly not for all."
+    },
+    {
+     "k": 4,
+     "text": "New and emerging technologies often introduce both fascination and frustration with users."
+    },
+    {
+     "k": 5,
+     "text": "As long as ______ in promoting learning, instruction, or performance, then one ought not to conclude that the technology has been successfully integrated ― at least for that user."
+    }
+   ],
+   "choices": [
+    "the user successfully achieves familiarity with the technology",
+    "the user’s preference for interaction with other users persists",
+    "the user continues to employ outdated educational techniques",
+    "the user involuntarily gets used to the misuse of the technology",
+    "the user’s focus is on the technology itself rather than its use"
+   ],
+   "answer": 5
+  },
+  {
+   "id": "2021#35",
+   "no": 35,
+   "type_id": "R-IRRELEVANT",
+   "stem": "다음 글에서 전체 흐름과 관계 없는 문장은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "Workers are united by laughing at shared events, even ones that may initially spark anger or conflict."
+    },
+    {
+     "k": 1,
+     "text": "Humor reframes potentially divisive events into merely “laughable” ones which are put in perspective as subservient to unifying values held by organization members."
+    },
+    {
+     "k": 2,
+     "text": "Repeatedly recounting humorous incidents reinforces unity based on key organizational values."
+    },
+    {
+     "k": 3,
+     "text": "① One team told repeated stories about a dumpster fire, something that does not seem funny on its face, but the reactions of workers motivated to preserve safety sparked laughter as the stories were shared multiple times by multiple parties in the workplace."
+    },
+    {
+     "k": 4,
+     "text": "② Shared events that cause laughter can indicate a sense of belonging since “you had to be there” to see the humor in them, and non-members were not and do not."
+    },
+    {
+     "k": 5,
+     "text": "③ Since humor can easily capture people’s attention, commercials tend to contain humorous elements, such as funny faces and gestures."
+    },
+    {
+     "k": 6,
+     "text": "④ Instances of humor serve to enact bonds among organization members."
+    },
+    {
+     "k": 7,
+     "text": "⑤ Understanding the humor may even be required as an informal badge of membership in the organization."
+    }
+   ],
+   "choices": [
+    "One team told repeated stories about a dumpster fire, something that does not seem funny on its face, but the reactions of workers motivated to preserve safety sparked laughter as the stories were shared multiple times by multiple parties in the workplace.",
+    "Shared events that cause laughter can indicate a sense of belonging since “you had to be there” to see the humor in them, and non-members were not and do not.",
+    "Since humor can easily capture people’s attention, commercials tend to contain humorous elements, such as funny faces and gestures.",
+    "Instances of humor serve to enact bonds among organization members.",
+    "Understanding the humor may even be required as an informal badge of membership in the organization. * subservient: 도움이 되는"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "2021#36",
+   "no": 36,
+   "type_id": "R-ORDER",
+   "stem": "주어진 글 다음에 이어질 글의 순서로 가장 적절한 것을 고르시오.",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "The objective of battle, to “throw” the enemy and to make him defenseless, may temporarily blind commanders and even strategists to the larger purpose of war."
+    },
+    {
+     "k": 1,
+     "text": "War is never an isolated act, nor is it ever only one decision."
+    },
+    {
+     "k": 2,
+     "text": "(A) To be political, a political entity or a representative of a political entity, whatever its constitutional form, has to have an intention, a will."
+    },
+    {
+     "k": 3,
+     "text": "That intention has to be clearly expressed."
+    },
+    {
+     "k": 4,
+     "text": "(B) In the real world, war’s larger purpose is always a political purpose."
+    },
+    {
+     "k": 5,
+     "text": "It transcends the use of force."
+    },
+    {
+     "k": 6,
+     "text": "This insight was famously captured by Clausewitz’s most famous phrase, “War is a mere continuation of politics by other means.”"
+    },
+    {
+     "k": 7,
+     "text": "(C) And one side’s will has to be transmitted to the enemy at some point during the confrontation (it does not have to be publicly communicated)."
+    },
+    {
+     "k": 8,
+     "text": "A violent act and its larger political intention must also be attributed to one side at some point during the confrontation."
+    },
+    {
+     "k": 9,
+     "text": "History does not know of acts of war without eventual attribution."
+    }
+   ],
+   "choices": [
+    "(A) － (C) － (B)",
+    "(B) － (A) － (C)",
+    "(B) － (C) － (A)",
+    "(C) － (A) － (B)",
+    "(C) － (B) － (A)"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "2021#37",
+   "no": 37,
+   "type_id": "R-ORDER",
+   "stem": "주어진 글 다음에 이어질 글의 순서로 가장 적절한 것을 고르시오.",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "Experts have identified a large number of measures that promote energy efficiency."
+    },
+    {
+     "k": 1,
+     "text": "Unfortunately many of them are not cost effective."
+    },
+    {
+     "k": 2,
+     "text": "This is a fundamental requirement for energy efficiency investment from an economic perspective."
+    },
+    {
+     "k": 3,
+     "text": "(A) And this has direct repercussions at the individual level: households can reduce the cost of electricity and gas bills, and improve their health and comfort, while companies can increase their competitiveness and their productivity."
+    },
+    {
+     "k": 4,
+     "text": "Finally, the market for energy efficiency could contribute to the economy through job and firms creation."
+    },
+    {
+     "k": 5,
+     "text": "(B) There are significant externalities to take into account and there are also macroeconomic effects."
+    },
+    {
+     "k": 6,
+     "text": "For instance, at the aggregate level, improving the level of national energy efficiency has positive effects on macroeconomic issues such as energy dependence, climate change, health, national competitiveness and reducing fuel poverty."
+    },
+    {
+     "k": 7,
+     "text": "(C) However, the calculation of such cost effectiveness is not easy: it is not simply a case of looking at private costs and comparing them to the reductions achieved."
+    }
+   ],
+   "choices": [
+    "(A) － (C) － (B)",
+    "(B) － (A) － (C)",
+    "(B) － (C) － (A)",
+    "(C) － (A) － (B)",
+    "(C) － (B) － (A)"
+   ],
+   "answer": 5
+  },
+  {
+   "id": "2021#38",
+   "no": 38,
+   "type_id": "R-INSERT",
+   "stem": "글의 흐름으로 보아, 주어진 문장이 들어가기에 가장 적절한 곳을 고르시오.",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "I have still not exactly pinpointed Maddy’s character since wickedness takes many forms."
+    },
+    {
+     "k": 1,
+     "text": "Imagine I tell you that Maddy is bad."
+    },
+    {
+     "k": 2,
+     "text": "Perhaps you infer from my intonation, or the context in which we are talking, that I mean morally bad."
+    },
+    {
+     "k": 3,
+     "text": "Additionally, you will probably infer that I am disapproving of Maddy, or saying that I think you should disapprove of her, or similar, given typical linguistic conventions and assuming I am sincere."
+    },
+    {
+     "k": 4,
+     "text": "( ① ) However, you might not get a more detailed sense of the particular sorts of way in which Maddy is bad, her typical character traits, and the like, since people can be bad in many ways."
+    },
+    {
+     "k": 5,
+     "text": "( ② ) In contrast, if I say that Maddy is wicked, then you get more of a sense of her typical actions and attitudes to others."
+    },
+    {
+     "k": 6,
+     "text": "( ③ ) The word ‘wicked’ is more specific than ‘bad’."
+    },
+    {
+     "k": 7,
+     "text": "( ④ ) But there is more detail nevertheless, perhaps a stronger connotation of the sort of person Maddy is."
+    },
+    {
+     "k": 8,
+     "text": "( ⑤ ) In addition, and again assuming typical linguistic conventions, you should also get a sense that I am disapproving of Maddy, or saying that you should disapprove of her, or similar, assuming that we are still discussing her moral character."
+    }
+   ],
+   "choices": [
+    ") However, you might not get a more detailed sense of the particular sorts of way in which Maddy is bad, her typical character traits, and the like, since people can be bad in many ways. (",
+    ") In contrast, if I say that Maddy is wicked, then you get more of a sense of her typical actions and attitudes to others. (",
+    ") The word ‘wicked’ is more specific than ‘bad’. (",
+    ") But there is more detail nevertheless, perhaps a stronger connotation of the sort of person Maddy is. (",
+    ") In addition, and again assuming typical linguistic conventions, you should also get a sense that I am disapproving of Maddy, or saying that you should disapprove of her, or similar, assuming that we are still discussing her moral character. * connotation: 함축 7"
+   ],
+   "answer": 4
+  },
+  {
+   "id": "2021#39",
+   "no": 39,
+   "type_id": "R-INSERT",
+   "stem": "글의 흐름으로 보아, 주어진 문장이 들어가기에 가장 적절한 곳을 고르시오.",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "Note that copyright covers the expression of an idea and not the idea itself."
+    },
+    {
+     "k": 1,
+     "text": "Designers draw on their experience of design when approaching a new project."
+    },
+    {
+     "k": 2,
+     "text": "This includes the use of previous designs that they know work ― both designs that they have created themselves and those that others have created."
+    },
+    {
+     "k": 3,
+     "text": "( ① ) Others’ creations often spark inspiration that also leads to new ideas and innovation."
+    },
+    {
+     "k": 4,
+     "text": "( ② ) This is well known and understood."
+    },
+    {
+     "k": 5,
+     "text": "( ③ ) However, the expression of an idea is protected by copyright, and people who infringe on that copyright can be taken to court and prosecuted."
+    },
+    {
+     "k": 6,
+     "text": "( ④ ) This means, for example, that while there are numerous smartphones all with similar functionality, this does not represent an infringement of copyright as the idea has been expressed in different ways and it is the expression that has been copyrighted."
+    },
+    {
+     "k": 7,
+     "text": "( ⑤ ) Copyright is free and is automatically invested in the author, for instance, the writer of a book or a programmer who develops a program, unless they sign the copyright over to someone else."
+    }
+   ],
+   "choices": [
+    ") Others’ creations often spark inspiration that also leads to new ideas and innovation. (",
+    ") This is well known and understood. (",
+    ") However, the expression of an idea is protected by copyright, and people who infringe on that copyright can be taken to court and prosecuted. (",
+    ") This means, for example, that while there are numerous smartphones all with similar functionality, this does not represent an infringement of copyright as the idea has been expressed in different ways and it is the expression that has been copyrighted. (",
+    ") Copyright is free and is automatically invested in the author, for instance, the writer of a book or a programmer who develops a program, unless they sign the copyright over to someone else. [3 점] * infringe: 침해하다 ** prosecute: 기소하다"
+   ],
+   "answer": 4
+  },
+  {
+   "id": "2021#40",
+   "no": 40,
+   "type_id": "R-SUMMARY",
+   "stem": "다음 글의 내용을 한 문장으로 요약하고자 한다. 빈칸 (A), (B)에 들어갈 말로 가장 적절한 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "From a cross-cultural perspective the equation between public leadership and dominance is questionable."
+    },
+    {
+     "k": 1,
+     "text": "What does one mean by ‘dominance’?"
+    },
+    {
+     "k": 2,
+     "text": "Does it indicate coercion?"
+    },
+    {
+     "k": 3,
+     "text": "Or control over ‘the most valued’?"
+    },
+    {
+     "k": 4,
+     "text": "‘Political’ systems may be about both, either, or conceivably neither."
+    },
+    {
+     "k": 5,
+     "text": "The idea of ‘control’ would be a bothersome one for many peoples, as for instance among many native peoples of Amazonia where all members of a community are fond of their personal autonomy and notably allergic to any obvious expression of control or coercion."
+    },
+    {
+     "k": 6,
+     "text": "The conception of political power as a coercive force, while it may be a Western fixation, is not a universal."
+    },
+    {
+     "k": 7,
+     "text": "It is very unusual for an Amazonian leader to give an order."
+    },
+    {
+     "k": 8,
+     "text": "If many peoples do not view political power as a coercive force, nor as the most valued domain, then the leap from ‘the political’ to ‘domination’ (as coercion), and from there to ‘domination of women’, is a shaky one."
+    },
+    {
+     "k": 9,
+     "text": "As Marilyn Strathern has remarked, the notions of ‘the political’ and ‘political personhood’ are cultural obsessions of our own, a bias long reflected in anthropological constructs."
+    },
+    {
+     "k": 10,
+     "text": "It is (A) ______ to understand political power in other cultures through our own notion of it because ideas of political power are not (B) ______ across cultures."
+    }
+   ],
+   "choices": [
+    "rational … flexible",
+    "appropriate … commonplace",
+    "misguided … uniform",
+    "unreasonable … varied",
+    "effective … objective"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "2021#41",
+   "no": 41,
+   "type_id": "X-TITLE",
+   "stem": "윗글의 제목으로 가장 적절한 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "Our irresistible tendency to see things in human terms ― that we are often mistaken in attributing complex human motives and processing abilities to other species ― does not mean that an animal’s behavior is not, in fact, complex."
+    },
+    {
+     "k": 1,
+     "text": "Rather, it means that the complexity of the animal’s behavior is not purely a (a) product of its internal complexity."
+    },
+    {
+     "k": 2,
+     "text": "Herbert Simon’s “parable of the ant” makes this point very clearly."
+    },
+    {
+     "k": 3,
+     "text": "Imagine an ant walking along a beach, and (b) visualize tracking the trajectory of the ant as it moves."
+    },
+    {
+     "k": 4,
+     "text": "The trajectory would show a lot of twists and turns, and would be very irregular and complicated."
+    },
+    {
+     "k": 5,
+     "text": "One could then suppose that the ant had equally complicated (c) internal navigational abilities, and work out what these were likely to be by analyzing the trajectory to infer the rules and mechanisms that could produce such a complex navigational path."
+    },
+    {
+     "k": 6,
+     "text": "The complexity of the trajectory, however, “is really a complexity in the surface of the beach, not a complexity in the ant.”"
+    },
+    {
+     "k": 7,
+     "text": "In reality, the ant may be using a set of very (d) complex rules: it is the interaction of these rules with the environment that actually produces the complex trajectory, not the ant alone."
+    },
+    {
+     "k": 8,
+     "text": "Put more generally, the parable of the ant illustrates that there is no necessary correlation between the complexity of an (e) observed behavior and the complexity of the mechanism that produces it."
+    }
+   ],
+   "choices": [
+    "Open the Mysterious Door to Environmental Complexity!",
+    "Peaceful Coexistence of Human Beings and Animals",
+    "What Makes the Complexity of Animal Behavior?",
+    "Animals’ Dilemma: Finding Their Way in a Human World",
+    "Environmental Influences on Human Behavior Complexity"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "2021#42",
+   "no": 42,
+   "type_id": "X-VOCAB",
+   "stem": "밑줄 친 (a)～(e) 중에서 문맥상 낱말의 쓰임이 적절하지 않은 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "Our irresistible tendency to see things in human terms ― that we are often mistaken in attributing complex human motives and processing abilities to other species ― does not mean that an animal’s behavior is not, in fact, complex."
+    },
+    {
+     "k": 1,
+     "text": "Rather, it means that the complexity of the animal’s behavior is not purely a (a) product of its internal complexity."
+    },
+    {
+     "k": 2,
+     "text": "Herbert Simon’s “parable of the ant” makes this point very clearly."
+    },
+    {
+     "k": 3,
+     "text": "Imagine an ant walking along a beach, and (b) visualize tracking the trajectory of the ant as it moves."
+    },
+    {
+     "k": 4,
+     "text": "The trajectory would show a lot of twists and turns, and would be very irregular and complicated."
+    },
+    {
+     "k": 5,
+     "text": "One could then suppose that the ant had equally complicated (c) internal navigational abilities, and work out what these were likely to be by analyzing the trajectory to infer the rules and mechanisms that could produce such a complex navigational path."
+    },
+    {
+     "k": 6,
+     "text": "The complexity of the trajectory, however, “is really a complexity in the surface of the beach, not a complexity in the ant.”"
+    },
+    {
+     "k": 7,
+     "text": "In reality, the ant may be using a set of very (d) complex rules: it is the interaction of these rules with the environment that actually produces the complex trajectory, not the ant alone."
+    },
+    {
+     "k": 8,
+     "text": "Put more generally, the parable of the ant illustrates that there is no necessary correlation between the complexity of an (e) observed behavior and the complexity of the mechanism that produces it."
+    }
+   ],
+   "choices": [
+    "(a)",
+    "(b)",
+    "(c)",
+    "(d)",
+    "(e)"
+   ],
+   "answer": 4
+  },
+  {
+   "id": "2021#43",
+   "no": 43,
+   "type_id": "X-ORDER",
+   "stem": "주어진 글 (A)에 이어질 내용을 순서에 맞게 배열한 것으로 가장 적절한 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "(A) In this area, heavy snow in winter was not uncommon."
+    },
+    {
+     "k": 1,
+     "text": "Sometimes it poured down for hours and hours and piled up very high."
+    },
+    {
+     "k": 2,
+     "text": "Then, no one could go out."
+    },
+    {
+     "k": 3,
+     "text": "Today too, because of the heavy snow, Mom was doing her office work at the kitchen table."
+    },
+    {
+     "k": 4,
+     "text": "Felix, the high schooler, had to take online classes in his room."
+    },
+    {
+     "k": 5,
+     "text": "Five-year-old Sean, who normally went to kindergarten, was sneaking around in the house playing home policeman."
+    },
+    {
+     "k": 6,
+     "text": "(a) The kindergartener wanted to know what his family members were up to, and was checking up on everyone."
+    },
+    {
+     "k": 7,
+     "text": "(B) “All right."
+    },
+    {
+     "k": 8,
+     "text": "I’m sure you’re doing your work.”"
+    },
+    {
+     "k": 9,
+     "text": "Mom replied, and then sharply added a question."
+    },
+    {
+     "k": 10,
+     "text": "“Sean, what are you doing?”"
+    },
+    {
+     "k": 11,
+     "text": "Sean’s face immediately became blank, and he said, “Nothing.”"
+    },
+    {
+     "k": 12,
+     "text": "“Come here, Honey, and you can help me.”"
+    },
+    {
+     "k": 13,
+     "text": "Sean ran to the kitchen right away."
+    },
+    {
+     "k": 14,
+     "text": "“What can I do for you, Mom?”"
+    },
+    {
+     "k": 15,
+     "text": "His voice was high, and Felix could sense that his brother was excited."
+    },
+    {
+     "k": 16,
+     "text": "Felix was pleased to get rid of (b) the policeman, and now he could concentrate on the lesson, at least till Sean came back."
+    },
+    {
+     "k": 17,
+     "text": "(C) While checking on his family, Sean interfered in their business as if it was his own."
+    },
+    {
+     "k": 18,
+     "text": "This time, (c) the playful and curious boy was interested in his brother Felix, who committed himself to studying no matter where he was."
+    },
+    {
+     "k": 19,
+     "text": "Sean secretly looked inside his brother’s room from the door, and shouted toward the kitchen where Mom was working, “Mom, Felix isn’t studying."
+    },
+    {
+     "k": 20,
+     "text": "He’s just watching a funny video.”"
+    },
+    {
+     "k": 21,
+     "text": "Sean was naughtily smiling at his brother."
+    },
+    {
+     "k": 22,
+     "text": "(D) Felix was mad because (d) his little brother was bothering him."
+    },
+    {
+     "k": 23,
+     "text": "Felix was studying science using a video posted on the school web site."
+    },
+    {
+     "k": 24,
+     "text": "He made an angry face at the naughty boy."
+    },
+    {
+     "k": 25,
+     "text": "Right then, Mom asked loudly from the kitchen, “What are you doing, Felix?”"
+    },
+    {
+     "k": 26,
+     "text": "Felix’s room was located next to the kitchen, and he could hear Mom clearly."
+    },
+    {
+     "k": 27,
+     "text": "“I’m watching a lecture video for my science class.”"
+    },
+    {
+     "k": 28,
+     "text": "Felix argued against Sean’s accusation and mischievously stuck (e) his tongue out at his little brother."
+    }
+   ],
+   "choices": [
+    "(B) － (D) － (C)",
+    "(C) － (B) － (D)",
+    "(C) － (D) － (B)",
+    "(D) － (B) － (C)",
+    "(D) － (C) － (B)"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "2021#44",
+   "no": 44,
+   "type_id": "X-REFER",
+   "stem": "밑줄 친 (a)～(e) 중에서 가리키는 대상이 나머지 넷과 다른 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "(A) In this area, heavy snow in winter was not uncommon."
+    },
+    {
+     "k": 1,
+     "text": "Sometimes it poured down for hours and hours and piled up very high."
+    },
+    {
+     "k": 2,
+     "text": "Then, no one could go out."
+    },
+    {
+     "k": 3,
+     "text": "Today too, because of the heavy snow, Mom was doing her office work at the kitchen table."
+    },
+    {
+     "k": 4,
+     "text": "Felix, the high schooler, had to take online classes in his room."
+    },
+    {
+     "k": 5,
+     "text": "Five-year-old Sean, who normally went to kindergarten, was sneaking around in the house playing home policeman."
+    },
+    {
+     "k": 6,
+     "text": "(a) The kindergartener wanted to know what his family members were up to, and was checking up on everyone."
+    },
+    {
+     "k": 7,
+     "text": "(B) “All right."
+    },
+    {
+     "k": 8,
+     "text": "I’m sure you’re doing your work.”"
+    },
+    {
+     "k": 9,
+     "text": "Mom replied, and then sharply added a question."
+    },
+    {
+     "k": 10,
+     "text": "“Sean, what are you doing?”"
+    },
+    {
+     "k": 11,
+     "text": "Sean’s face immediately became blank, and he said, “Nothing.”"
+    },
+    {
+     "k": 12,
+     "text": "“Come here, Honey, and you can help me.”"
+    },
+    {
+     "k": 13,
+     "text": "Sean ran to the kitchen right away."
+    },
+    {
+     "k": 14,
+     "text": "“What can I do for you, Mom?”"
+    },
+    {
+     "k": 15,
+     "text": "His voice was high, and Felix could sense that his brother was excited."
+    },
+    {
+     "k": 16,
+     "text": "Felix was pleased to get rid of (b) the policeman, and now he could concentrate on the lesson, at least till Sean came back."
+    },
+    {
+     "k": 17,
+     "text": "(C) While checking on his family, Sean interfered in their business as if it was his own."
+    },
+    {
+     "k": 18,
+     "text": "This time, (c) the playful and curious boy was interested in his brother Felix, who committed himself to studying no matter where he was."
+    },
+    {
+     "k": 19,
+     "text": "Sean secretly looked inside his brother’s room from the door, and shouted toward the kitchen where Mom was working, “Mom, Felix isn’t studying."
+    },
+    {
+     "k": 20,
+     "text": "He’s just watching a funny video.”"
+    },
+    {
+     "k": 21,
+     "text": "Sean was naughtily smiling at his brother."
+    },
+    {
+     "k": 22,
+     "text": "(D) Felix was mad because (d) his little brother was bothering him."
+    },
+    {
+     "k": 23,
+     "text": "Felix was studying science using a video posted on the school web site."
+    },
+    {
+     "k": 24,
+     "text": "He made an angry face at the naughty boy."
+    },
+    {
+     "k": 25,
+     "text": "Right then, Mom asked loudly from the kitchen, “What are you doing, Felix?”"
+    },
+    {
+     "k": 26,
+     "text": "Felix’s room was located next to the kitchen, and he could hear Mom clearly."
+    },
+    {
+     "k": 27,
+     "text": "“I’m watching a lecture video for my science class.”"
+    },
+    {
+     "k": 28,
+     "text": "Felix argued against Sean’s accusation and mischievously stuck (e) his tongue out at his little brother."
+    }
+   ],
+   "choices": [
+    "(a)",
+    "(b)",
+    "(c)",
+    "(d)",
+    "(e)"
+   ],
+   "answer": 5
+  },
+  {
+   "id": "2021#45",
+   "no": 45,
+   "type_id": "X-FACT",
+   "stem": "윗글에 관한 내용으로 적절하지 않은 것은?",
+   "sentences": [
+    {
+     "k": 0,
+     "text": "(A) In this area, heavy snow in winter was not uncommon."
+    },
+    {
+     "k": 1,
+     "text": "Sometimes it poured down for hours and hours and piled up very high."
+    },
+    {
+     "k": 2,
+     "text": "Then, no one could go out."
+    },
+    {
+     "k": 3,
+     "text": "Today too, because of the heavy snow, Mom was doing her office work at the kitchen table."
+    },
+    {
+     "k": 4,
+     "text": "Felix, the high schooler, had to take online classes in his room."
+    },
+    {
+     "k": 5,
+     "text": "Five-year-old Sean, who normally went to kindergarten, was sneaking around in the house playing home policeman."
+    },
+    {
+     "k": 6,
+     "text": "(a) The kindergartener wanted to know what his family members were up to, and was checking up on everyone."
+    },
+    {
+     "k": 7,
+     "text": "(B) “All right."
+    },
+    {
+     "k": 8,
+     "text": "I’m sure you’re doing your work.”"
+    },
+    {
+     "k": 9,
+     "text": "Mom replied, and then sharply added a question."
+    },
+    {
+     "k": 10,
+     "text": "“Sean, what are you doing?”"
+    },
+    {
+     "k": 11,
+     "text": "Sean’s face immediately became blank, and he said, “Nothing.”"
+    },
+    {
+     "k": 12,
+     "text": "“Come here, Honey, and you can help me.”"
+    },
+    {
+     "k": 13,
+     "text": "Sean ran to the kitchen right away."
+    },
+    {
+     "k": 14,
+     "text": "“What can I do for you, Mom?”"
+    },
+    {
+     "k": 15,
+     "text": "His voice was high, and Felix could sense that his brother was excited."
+    },
+    {
+     "k": 16,
+     "text": "Felix was pleased to get rid of (b) the policeman, and now he could concentrate on the lesson, at least till Sean came back."
+    },
+    {
+     "k": 17,
+     "text": "(C) While checking on his family, Sean interfered in their business as if it was his own."
+    },
+    {
+     "k": 18,
+     "text": "This time, (c) the playful and curious boy was interested in his brother Felix, who committed himself to studying no matter where he was."
+    },
+    {
+     "k": 19,
+     "text": "Sean secretly looked inside his brother’s room from the door, and shouted toward the kitchen where Mom was working, “Mom, Felix isn’t studying."
+    },
+    {
+     "k": 20,
+     "text": "He’s just watching a funny video.”"
+    },
+    {
+     "k": 21,
+     "text": "Sean was naughtily smiling at his brother."
+    },
+    {
+     "k": 22,
+     "text": "(D) Felix was mad because (d) his little brother was bothering him."
+    },
+    {
+     "k": 23,
+     "text": "Felix was studying science using a video posted on the school web site."
+    },
+    {
+     "k": 24,
+     "text": "He made an angry face at the naughty boy."
+    },
+    {
+     "k": 25,
+     "text": "Right then, Mom asked loudly from the kitchen, “What are you doing, Felix?”"
+    },
+    {
+     "k": 26,
+     "text": "Felix’s room was located next to the kitchen, and he could hear Mom clearly."
+    },
+    {
+     "k": 27,
+     "text": "“I’m watching a lecture video for my science class.”"
+    },
+    {
+     "k": 28,
+     "text": "Felix argued against Sean’s accusation and mischievously stuck (e) his tongue out at his little brother."
+    }
+   ],
+   "choices": [
+    "엄마는 폭설로 인해 집에서 업무를 보고 있었다.",
+    "Sean은 엄마가 불러서 주방으로 달려갔다.",
+    "Sean은 몰래 형의 방을 들여다보았다.",
+    "Felix는 자신의 방에서 게임을 하고 있었다.",
+    "Felix의 방은 주방 옆에 있었다."
+   ],
+   "answer": 4
+  }
+ ]
+}
