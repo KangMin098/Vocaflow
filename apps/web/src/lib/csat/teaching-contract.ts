@@ -20,6 +20,7 @@
 // ⚠️ 여기에는 정답 번호 분포 · 위치 통계 같은 「찍기 규칙」을 넣지 않는다(CSAT_TYPE_BLUEPRINTS 의 생성 기준도 아니다).
 
 import choicePolarity from './choice-polarity.json'
+import { getCriteria, type TypeCriteria } from './method/ledger'
 
 export type EvidenceUnit = 'sentence' | 'paragraph' | 'underline' | 'blank' | 'choice' | 'table_cell' | 'chart_series' | 'notice_item' | 'summary_slot'
 
@@ -297,8 +298,33 @@ export const TEACHING_MODELS: Record<string, TeachingModel> = {
   },
 }
 
+/**
+ * 화면이 읽는 교수 모델 — 원장(기준 v2.2 · `method/ledger.ts`)이 있으면 문장 칸을 원장에서 채운다(M5 · SURFACE_MAP).
+ *   relation ← 본질 · answerDesign ← 걸음 · lureDesign ← 오답 물음 · pitfalls ← 통념(myths)
+ * label · units · choiceTruth · visual · passageDesign 은 원장에 없는 칸이라 이 파일 값을 그대로 쓴다.
+ * 원장에 그 유형이 없으면 손으로 쓴 `TEACHING_MODELS` 를 그대로 돌려준다.
+ */
 export function teachingModelOf(typeId: string | null | undefined): TeachingModel | null {
-  return typeId ? (TEACHING_MODELS[typeId] ?? null) : null
+  const base = typeId ? (TEACHING_MODELS[typeId] ?? null) : null
+  if (!base) return null
+  const c = getCriteria(typeId)
+  return c ? withLedger(base, c) : base
+}
+
+const mythLine = (m: TypeCriteria['myths'][number]): string | null =>
+  m.verdict === '반박' ? `「${m.myth}」 — 이 유형 문항에서는 맞지 않는다` : m.verdict === '조건부' ? `「${m.myth}」 — 지문 짜임에 따라 갈리니 이 문항에서 확인한다` : null
+
+export function withLedger(base: TeachingModel, c: TypeCriteria): TeachingModel {
+  const steps = c.method.map((m) => m.step)
+  const asks = c.lure_questions.map((q) => q.ask)
+  const pitfalls = c.myths.flatMap((m) => mythLine(m) ?? [])
+  return {
+    ...base,
+    relation: c.essence,
+    answerDesign: steps.length ? steps.join(' → ') : base.answerDesign,
+    lureDesign: asks.length ? asks.join(' · ') : base.lureDesign,
+    pitfalls: pitfalls.length ? pitfalls : base.pitfalls,
+  }
 }
 
 const POSITIVE_STEM = new Set<string>(choicePolarity.positive)

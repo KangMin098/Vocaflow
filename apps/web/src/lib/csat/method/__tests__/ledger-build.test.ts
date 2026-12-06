@@ -1,0 +1,81 @@
+// apps/web/src/lib/csat/method/__tests__/ledger-build.test.ts
+//
+// M5 원장 기입 — 빌드 원장(기준 v2.2)이 학습자 칸만 담고, 가져갈 한 줄 · 교수 모델 · overlay 가 원장에서 읽히는지.
+import { execFileSync } from 'node:child_process'
+import path from 'node:path'
+import { describe, expect, it } from 'vitest'
+import built from '../ledger/criteria.json'
+import { ACTIVE_LEDGER, getCriteria } from '../ledger'
+import { ACTIVE_OVERLAY, analysisWithOverlay } from '../overlay'
+import { ledgerBut, TAKEAWAYS, takeawayOf } from '../../takeaway'
+import { TEACHING_MODELS, teachingModelOf } from '../../teaching-contract'
+
+const ROOT = path.resolve(__dirname, '../../../../../../..')
+const TYPES = Object.keys(TEACHING_MODELS).sort()
+const INTERNAL = ['n', 'pct', 'ids', 'basis', 'v1', 'v2', 'weak', 'why_changed', 'roots', 'extra', 'numbers', 'note', 'absorbed_conditions', 'dropped_conditions', 'from_conditions', 'count_basis']
+
+function keysDeep(v: unknown, out = new Set<string>()): Set<string> {
+  if (Array.isArray(v)) v.forEach((x) => keysDeep(x, out))
+  else if (v && typeof v === 'object')
+    for (const [k, x] of Object.entries(v)) {
+      out.add(k)
+      keysDeep(x, out)
+    }
+  return out
+}
+
+describe('M5 원장 빌드본', () => {
+  it('빌드 스크립트를 다시 돌려도 같은 파일이다(재실행 안전 · 낡지 않음)', () => {
+    expect(() => execFileSync(process.execPath, [path.join(ROOT, 'scripts/csat/method/m5/build-ledger.mjs'), '--check'], { cwd: ROOT, stdio: 'pipe' })).not.toThrow()
+  })
+
+  it('26유형 모두 원장에 있고 교수 계약과 같은 키다', () => {
+    expect(Object.keys(built.types).sort()).toEqual(TYPES)
+    for (const id of TYPES) expect(getCriteria(id), id).not.toBeNull()
+    expect(ACTIVE_LEDGER?.version).toBe('2.2')
+  })
+
+  it('내부 전용 칸(수 · 문항 id · 근거 메모 · holdout)은 걷어 냈다', () => {
+    const keys = keysDeep(built.types)
+    for (const k of INTERNAL) expect(keys.has(k), k).toBe(false)
+    const text = JSON.stringify(built.types)
+    expect(text).not.toMatch(/\d{4}#\d+|holdout|관문|표본|%/i)
+  })
+})
+
+describe('화면 원천이 원장에서 온다', () => {
+  it('교수 모델: 관계 = 본질 · 정답 설계 = 걸음 · 오답 설계 = 오답 물음 · 함정 = 통념 판정(화면 전용 칸은 유지)', () => {
+    for (const id of TYPES) {
+      const c = getCriteria(id)!
+      const m = teachingModelOf(id)!
+      expect(m.relation, id).toBe(c.essence)
+      expect(m.answerDesign, id).toBe(c.method.map((x) => x.step).join(' → '))
+      expect(m.label, id).toBe(TEACHING_MODELS[id].label)
+      expect(m.choiceTruth, id).toBe(TEACHING_MODELS[id].choiceTruth)
+      // 통념 판정이 없는 유형(X-BLANK2)은 손으로 쓴 함정을 그대로 쓴다
+      expect(m.pitfalls, id).toEqual(c.myths.length ? m.pitfalls : TEACHING_MODELS[id].pitfalls)
+      // 정답 번호 · 위치 같은 찍기 규칙이 원장으로 새지 않는다
+      for (const p of m.pitfalls) expect(p, id).not.toMatch(/\d번|정답 번호/)
+    }
+  })
+
+  it('가져갈 한 줄: 「단,」 은 원장의 조건(물음 — 할 일)이고, 한 줄 · 채우기 · 후렴은 그대로다', () => {
+    for (const id of TYPES) {
+      const t = takeawayOf(id)!
+      expect(t.line, id).toBe(TAKEAWAYS[id].line)
+      expect(t.fill, id).toEqual(TAKEAWAYS[id].fill)
+      expect(t.criteria?.essence, id).toBe(getCriteria(id)!.essence)
+      // 조건 없는 요령 금지 — 원장 조건은 언제나 「조건 — 할 일」 꼴. 원장에 조건 · 갈래가 없는 유형만 손으로 쓴 「단,」
+      const fromLedger = ledgerBut(getCriteria(id)!)
+      if (fromLedger) expect(t.but, id).toBe(fromLedger)
+      else expect(t.but, id).toBe(TAKEAWAYS[id].but)
+      expect(t.but, id).toMatch(fromLedger ? / — / : /,/)
+    }
+  })
+
+  it('overlay: 활성 빌드본을 읽고, 줄이 없는 문항은 원본 객체 그대로', () => {
+    expect(Array.isArray(ACTIVE_OVERLAY)).toBe(true)
+    const row = { item_id: 'X#1', answer_locus: { quote: 'a' } }
+    if (!ACTIVE_OVERLAY.some((o) => o.item_id === 'X#1')) expect(analysisWithOverlay('X#1', row)).toBe(row)
+  })
+})

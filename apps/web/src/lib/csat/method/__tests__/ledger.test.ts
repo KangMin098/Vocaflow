@@ -29,8 +29,8 @@ describe('기준 원장 참조 틀', () => {
     expect(getCriteria(null, ledger)).toBeNull()
   })
 
-  it('원장 파일이 없으면(활성 원장 없음) null — 화면은 기존 글자를 쓴다', () => {
-    expect(ACTIVE_LEDGER).toBeNull()
+  it('원장을 넘기지 않으면 활성 원장(v2.2 빌드본)을 쓰고, 원장이 null 이면 null — 화면은 기존 글자를 쓴다', () => {
+    expect(ACTIVE_LEDGER?.version).toBe('2.2')
     expect(getCriteria('T-SAMPLE')).toBeNull()
     expect(getCriteria('T-SAMPLE', null)).toBeNull()
   })

@@ -4,7 +4,9 @@
 //   · 형식 정본: docs/csat-learner/method/analysis-overlay/README.md · schema.json.
 //   · 한 줄 = 문항 id · 고친 칸 · 고친 값 · 근거. 근거 없는 줄은 받지 않는다.
 //   · overlay 가 없으면 원본을 그대로(같은 객체) 돌려준다. 원본은 고치지 않는다.
-//   · 아직 화면에 연결하지 않는다.
+//   · 활성 overlay = 빌드본 `ledger/overlay.json`(scripts/csat/method/m5/build-ledger.mjs 가 docs 쪽 줄을 모은다).
+//     학습자 해설 로더(`lib/csat/learner.ts`)가 `analysisWithOverlay` 로 읽는다.
+import builtOverlay from './ledger/overlay.json'
 
 export interface OverlayEntry {
   item_id: string
@@ -40,4 +42,12 @@ export function overlaidFields(itemId: string, overlay: readonly OverlayEntry[] 
   const seen = new Map<string, string>()
   for (const o of overlay ?? []) if (o.item_id === itemId) seen.set(o.field, o.basis)
   return [...seen].map(([field, basis]) => ({ field, basis }))
+}
+
+/** 지금 활성 overlay — 빌드본. 줄이 없으면 원본 그대로. */
+export const ACTIVE_OVERLAY: OverlayEntry[] = parseOverlay(builtOverlay)
+
+/** 활성 overlay 로 문항 분석 한 행을 덮어 읽는다. */
+export function analysisWithOverlay<T extends object>(itemId: string, original: T): T {
+  return withOverlay(itemId, original as unknown as Record<string, unknown>, ACTIVE_OVERLAY) as unknown as T
 }

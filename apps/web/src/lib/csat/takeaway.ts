@@ -8,7 +8,12 @@
 //   · `but`  — 「단,」 조건 한 줄. 조건 없는 요령을 한 줄로 삼지 않는다.
 //   · `fill` — 채우기 재료(묶음이 있는 유형만): 비울 낱말 둘(본질 마디에서 하나 · 방법 마디에서 하나, 글자 그대로) ·
 //              틀린 조각과 「왜 아닌지」 한 문장.
+//   · 원장(기준 v2.2 · `method/ledger.ts`) 연결(M5): `takeawayOf` 는 `but` 을 원장의 들머리 갈래 물음(없으면 조건)으로 채우고
+//     `criteria`(본질 · 들머리 · 걸음 · 오답 물음)를 붙인다. `core` · `method` · `line` · `fill` 은 이 파일 값을 유지한다 —
+//     `line` 은 묶음 강의 후렴(글자 그대로)과 학습자가 저장한 「내 기준」 태그(`takeawayTagSeed`)의 열쇠라 바꾸면 저장 기록이 갈라진다.
 // 채우기는 숙달로 세지 않는다(기록 없음 · 분석 이벤트만). 정오 색 · 벌점 없음 — 틀린 조각은 되돌아온다.
+
+import { getCriteria, type TypeCriteria } from './method/ledger'
 
 export interface TakeawayDecoy {
   text: string
@@ -22,12 +27,21 @@ export interface TakeawayFill {
   decoys: TakeawayDecoy[]
 }
 
+/** 원장에서 온 유형 기준 — 화면이 「가져갈 한 줄」 옆에 보여 줄 수 있는 칸 */
+export interface TakeawayCriteria {
+  essence: string
+  entry: string
+  steps: string[]
+  lureAsks: string[]
+}
+
 export interface Takeaway {
   core: string
   method: string
   line: string
   but: string
   fill?: TakeawayFill
+  criteria?: TakeawayCriteria
 }
 
 const two = (core: string, method: string, but: string, fill?: TakeawayFill): Takeaway => ({ core, method, line: `${core} ${method}`, but, ...(fill ? { fill } : {}) })
@@ -161,7 +175,32 @@ export const TAKEAWAYS: Record<string, Takeaway> = {
 }
 
 export function takeawayOf(typeId: string | null | undefined): Takeaway | null {
-  return typeId ? (TAKEAWAYS[typeId] ?? null) : null
+  const base = typeId ? (TAKEAWAYS[typeId] ?? null) : null
+  if (!base) return null
+  const c = getCriteria(typeId)
+  return c ? withLedgerTakeaway(base, c) : base
+}
+
+/**
+ * 원장의 「조건 하나」 — 들머리 갈래 물음(PROCESS_V2 §7 B6: branches[i].ask → conditions 순) 을 조건문으로.
+ * 조건 없는 요령이 되지 않게 언제나 「물음 — 그렇다면 걸음」 또는 「조건 — 할 일」 꼴이다. 없으면 null.
+ */
+export function ledgerBut(c: TypeCriteria): string | null {
+  for (const b of c.branches) {
+    const i = b.then.find((n) => !c.otherwise.includes(n)) ?? b.then[0]
+    const step = i == null ? null : c.method[i]?.step
+    if (step) return `${b.ask.replace(/[?？]\s*$/, '')} — 그렇다면 ${step}`
+  }
+  const cond = c.conditions[0]
+  return cond ? `${cond.when} — ${cond.then}` : null
+}
+
+export function withLedgerTakeaway(base: Takeaway, c: TypeCriteria): Takeaway {
+  return {
+    ...base,
+    but: ledgerBut(c) ?? base.but,
+    criteria: { essence: c.essence, entry: c.entry, steps: c.method.map((m) => m.step), lureAsks: c.lure_questions.map((q) => q.ask) },
+  }
 }
 
 export type LinePart = { kind: 'text'; text: string } | { kind: 'hole'; text: string; n: number }

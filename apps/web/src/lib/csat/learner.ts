@@ -19,6 +19,7 @@ import { examFilter, inScope as inScopeId, KICE_SCOPE, reportKey, SCOPES, type C
 import { pagedSelect, pagedSelectIn } from '@/lib/supabase/paged-select'
 import { learnerText } from './learner-text'
 import { capQuoteWords, QUOTE_WORD_CAP } from './quote-display'
+import { analysisWithOverlay } from './method/overlay'
 export { capQuoteWords, QUOTE_WORD_CAP } from './quote-display'
 
 /**
@@ -615,7 +616,9 @@ export async function loadCsatItemExplain(
   ])
   const rep = ((repRes.data ?? []) as { procedure_steps: unknown; n_analyzed: number | null }[])[0] ?? null
 
-  const a = ((aRes.data ?? [])[0] ?? null) as AnalysisRow | null
+  // 분석 overlay(M5) — 고친 칸이 있으면 덮어 읽는다(원본 행은 그대로)
+  const aRaw = ((aRes.data ?? [])[0] ?? null) as AnalysisRow | null
+  const a = aRaw ? analysisWithOverlay(it.id, aRaw) : null
   const chs = a?.choice_analysis ?? []
   const correct = chs.find((c) => c.verdict === 'correct') ?? null
 
