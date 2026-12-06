@@ -1,0 +1,127 @@
+{
+  "bookId": "d8d90b3a-443c-4a17-8f31-040d29e039c2",
+  "title": "SCP-093: Red Sea Object",
+  "chapters": [
+    {
+      "chapter": 1,
+      "sourceHash": "f34159c2a0f788755cc0c572a7d545e4fe7e65bb5389a16b3d41fb69b15a0909",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 39,
+          "clue": "SCP-093 must remain on a mirror",
+          "alt": "격리실에 세운 거울 앞에서 붉은 원반이 모습을 비춘다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/scp-093/main-mirror",
+          "end": 8255
+        }
+      ]
+    },
+    {
+      "chapter": 2,
+      "sourceHash": "8315583f5fb408376d6c26377f951c134c70125a970b8ccc2e9866d918f5bce2",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 893,
+          "clue": "hole in the ground. The hole has been dug",
+          "alt": "푸른빛이 감도는 들판 한가운데 땅속 입구가 어둡게 벌어져 있다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/scp-093/blue-test",
+          "end": 9406
+        }
+      ]
+    },
+    {
+      "chapter": 3,
+      "sourceHash": "04e3bab79c21a7e239a367eb034465d3cc2ab7622d4043e57e2ae7fb03009e6e",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 932,
+          "clue": "remains of a scarecrow of unknown design",
+          "alt": "초록빛 농가 앞 밭에 낡은 허수아비가 서 있다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/scp-093/green-test",
+          "end": 10012
+        }
+      ]
+    },
+    {
+      "chapter": 4,
+      "sourceHash": "777a85b9b5381d21d25485f720dfa4d808b863e8c01d365483c7b0071c0a9ece",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 831,
+          "clue": "few cars of unknown make or model",
+          "alt": "보랏빛 폐허의 빈 거리와 낯선 자동차가 현장 카메라에 담긴다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/scp-093/violet-city",
+          "end": 10469
+        },
+        {
+          "number": 2,
+          "start": 10469,
+          "clue": "one of the large torsos is crawling slowly",
+          "alt": "보라색 안개 속 고가도로 위에서 팔이 길게 늘어난 거대한 존재가 기어간다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/scp-093/violet-unclean",
+          "end": 13185
+        }
+      ]
+    },
+    {
+      "chapter": 5,
+      "sourceHash": "797af4fc0b65c70f623bedacc925b05fe0de60e5337ec5556affb2fa782cec37",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 1203,
+          "clue": "office module built into the wall with frosted glass",
+          "alt": "노란 조명 아래 빈 칸막이 사무실과 반투명 유리 방이 펼쳐진다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/scp-093/yellow-office",
+          "end": 7098
+        }
+      ]
+    },
+    {
+      "chapter": 6,
+      "sourceHash": "d7545b662bdb66cedc0a8b2bbdc2f6e864efbb374a47e5823eb8ce3449e646a4",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 2099,
+          "clue": "series of tubes as witnessed before but far fewer",
+          "alt": "붉은 경보등이 도는 실험실 창 너머로 푸른 액체가 담긴 원통이 늘어서 있다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/scp-093/red-test",
+          "end": 4980
+        }
+      ]
+    },
+    {
+      "chapter": 7,
+      "sourceHash": "0e3afa27089316d8a71caf4731986642077993693cd3bfb04637089da935c026",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 451,
+          "clue": "newspaper clipping found attached to a cork board",
+          "alt": "폐허에서 가져온 낡은 신문 스크랩과 기록물이 조명 아래 놓여 있다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/scp-093/recovered-clipping",
+          "end": 28282
+        }
+      ]
+    }
+  ]
+}

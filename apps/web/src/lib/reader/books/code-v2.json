@@ -1,0 +1,102 @@
+{
+  "bookId": "e3691325-9f31-4265-9f6f-62568d27d4c8",
+  "title": "Code: Version 2.0",
+  "chapters": [
+    {
+      "chapter": 3,
+      "sourceHash": "d7907d64cfd24bc6078c7210e573aafda403428c32c35e64a79f4a99a3bd0b0c",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 26,
+          "clue": "ALMOST TWO DECADES AGO, IN THE SPRING OF 1989, COMMUNISM IN EUROPE died--collapsed, like a tent, its main post removed. The end was not brought by war or revolu",
+          "alt": "노트북 앞의 독자가 온라인 공간으로 들어가며, 화면 속 규칙이 길과 문을 바꾸는 모습을 바라본다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/code-v2/chapter-01-code-is-law",
+          "end": 21267
+        }
+      ]
+    },
+    {
+      "chapter": 9,
+      "sourceHash": "d9c30fa76d9dce974ca489d4bb92561c97db785874aa4493c421e375fb1e7e63",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 12597,
+          "clue": "Laws, norms, the market, and architectures interact to build the environment that \"Netizens\" know. The code writer, as Ethan Katsh puts it, is the\n\"architect.\"",
+          "alt": "하나의 디지털 공공 공간에 법, 시장, 사회 규범, 코드 구조를 상징하는 네 요소가 서로 영향을 주며 놓여 있다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/code-v2/chapter-07-modalities",
+          "end": 43292
+        }
+      ]
+    },
+    {
+      "chapter": 10,
+      "sourceHash": "6d4fb3c561ad105b2de13b99d0d7a519c7f2f2fb59c9ef2bdd2a245221232b0a",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 30230,
+          "clue": "Open code projects--whether free software or open source software projects--\nshare the feature that the knowledge necessary to replicate the project is intended",
+          "alt": "열린 구조의 다리가 여러 사람이 같은 설계도를 보고 함께 이어 붙이며 확장된다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/code-v2/chapter-08-open-code",
+          "end": 43998
+        }
+      ]
+    },
+    {
+      "chapter": 12,
+      "sourceHash": "4533f71f429ee2d618cd551cbc2aab40e1deb59cab166b8bb50b7ed1b33aa70b",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 4565,
+          "clue": "Many things protect property against theft--differently. The market protects my firewood (it is cheaper to buy your own than it is to haul mine away);\nthe marke",
+          "alt": "두 창작자가 공유 가능한 아이디어와 보호된 작품의 경계를 살펴본다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/code-v2/chapter-10-intellectual-property",
+          "end": 84001
+        }
+      ]
+    },
+    {
+      "chapter": 13,
+      "sourceHash": "112925788164e3259e218baef143919b659ab97525a45cd5926f7b3d4eb05564",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 2890,
+          "clue": "The traditional question of \"privacy\" was the limit the law placed upon the ability of others to penetrate your private space. What right does the government ha",
+          "alt": "대중교통 안의 한 사람이 주변의 데이터 흐름과 사적 공간의 경계를 생각한다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/code-v2/chapter-11-privacy",
+          "end": 86128
+        }
+      ]
+    },
+    {
+      "chapter": 17,
+      "sourceHash": "aa2f29bb10259837d6aecb5101f70128284d9cdebe5724ebae6d19c56d744927",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 3903,
+          "clue": "much-hyped launch, sat back to wait for the customers to come. And come they did, by the millions. Craig's service was an instant success. It seemed lots more t",
+          "alt": "연결된 세계 지도 위에서 디지털 메시지가 여러 관할권의 경계를 지나 서로 다른 경로를 선택한다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/code-v2/chapter-15-jurisdictions",
+          "end": 46000
+        }
+      ]
+    }
+  ]
+}

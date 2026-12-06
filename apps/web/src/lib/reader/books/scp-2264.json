@@ -1,0 +1,79 @@
+{
+  "bookId": "80c53d3f-1032-46b4-b100-95ada467ca23",
+  "title": "SCP-2264: In the Court of Alagadda",
+  "chapters": [
+    {
+      "chapter": 1,
+      "sourceHash": "1565cd1f553d0ed16f0c2c4090027d8487b4080a113d50a10f39e9a81acd70b0",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 3914,
+          "clue": "an indeterminate number of black stars",
+          "alt": "검은 별이 떠 있는 노란 하늘 아래, 가면을 쓴 탐사자가 반사되는 바닥 너머의 궁정을 바라본다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/scp-2264/ch01-arrival",
+          "end": 5451
+        }
+      ]
+    },
+    {
+      "chapter": 2,
+      "sourceHash": "c0e951073a9722909ec5e867da07426d47ede3bc8ae01c3c103a5a886bd5ac64",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 3584,
+          "clue": "There are (or were) four Masked Lords",
+          "alt": "검정·흰색·노랑·빨강 옷을 입고 가면을 쓴 네 군주가 궁정에 나란히 서 있다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/scp-2264/ch04-masked-lords",
+          "end": 5740
+        }
+      ]
+    },
+    {
+      "chapter": 4,
+      "sourceHash": "b0b5d68c184d1173f7d1da9544d6b9d3cadb1f845d37f7f8749a58e79f56435c",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 537,
+          "clue": "Interviewed: Agent Alexander Papadopoulos",
+          "alt": "어두운 면담실에서 한 인물이 앉아 있다. 탁자에는 녹음기와 기록철이 놓여 있다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/scp-2264/ch05-interview",
+          "end": 4388
+        },
+        {
+          "number": 2,
+          "start": 4388,
+          "clue": "The streets were empty and the buildings looked",
+          "alt": "한 탐사자가 빈 거리의 무너진 건물과 황량한 궁전의 윤곽을 바라본다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/scp-2264/ch03-ruined-city",
+          "end": 9060
+        }
+      ]
+    },
+    {
+      "chapter": 5,
+      "sourceHash": "69e660809da4e01efb2c1352df10c880fd3d1bbbc770134661a2e6222eaee8bf",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 42,
+          "clue": "my building of the Janus Gate",
+          "alt": "엘리자베스 시대의 연구자가 두 얼굴이 새겨진 철문 옆에서 고서와 장치를 살핀다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/scp-2264/ch02-janus-gate",
+          "end": 1027
+        }
+      ]
+    }
+  ]
+}

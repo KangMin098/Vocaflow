@@ -1,3 +1,4 @@
+- 2026-12-06 LCP: 《Green Comet》, 《SCP-093》, 《SCP-2264》, 《Code: Version 2.0》의 표지와 본문 대표 삽화 25컷을 원문에 연결.
 - 2026-12-06 LCP: 《The Architecture of Open Source Applications, Volume 1》의 표지와 본문 대표 삽화 6컷을 원문에 연결.
 - 2026-12-06 LCP: 도서 원문과 삽화에 실제 CC 라이선스 버전을 표시하고 편저 도서의 장별 출처를 연결.
 - 2026-12-06: Restore anonymous previews for fifteen published SCP books with exact first-chapter samples and server-rendered content.

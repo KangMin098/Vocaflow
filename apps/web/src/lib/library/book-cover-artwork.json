@@ -1800,6 +1800,32 @@
       "height": 1536
     },
     {
+      "prompt": "A reader-facing conceptual book cover about software code as architecture and regulation in cyberspace; no portrait, no trademarks, no film still.",
+      "medium": "Original conceptual editorial illustration generated with built-in ImageGen",
+      "palette": "Deep blue, cool cyan, coral, ivory",
+      "composition": "2:3 editorial composition, centered hand over four visual influences and a large exact title",
+      "hook": "How can a line of code govern the choices people can make?",
+      "review_note": "Exact title, version and author were independently read at full size and at 160px. The foreground stylized human hand has five distinct digits and a sensible wrist. No original cover, brand or photo is reused.",
+      "policy": "reader-first-20261203",
+      "id": "e3691325-9f31-4265-9f6f-62568d27d4c8",
+      "evidence_sha256": "3ecab8aef33d88f6ba6f09983a09afb205ee31819d2ead761e5ea0043f0e9b9b",
+      "generator": "built-in image_gen",
+      "image_sha256": "17b1d690bad7c280e995d45f1d475b1033e48d65f55787907d8fa000e554a9b6",
+      "checks": {
+        "story_accuracy": true,
+        "contemporary_design": true,
+        "thumbnail_appeal": true,
+        "distinct_identity": true,
+        "title_accuracy": true
+      },
+      "title": "Code: Version 2.0",
+      "author": "Lawrence Lessig",
+      "url": "/images/book-covers/e3691325-9f31-4265-9f6f-62568d27d4c8-b4ec79da86cae256.webp",
+      "sha256": "b4ec79da86cae256fae791f885f44af214ef9b478cfe6ba8a48142502716574a",
+      "width": 768,
+      "height": 1152
+    },
+    {
       "id": "0a5fc83a-2588-4158-898b-376ba101d8b4",
       "title": "Coriolanus",
       "medium": "dramatic contemporary theatre key-art photography",
@@ -2940,6 +2966,32 @@
       "author": "Charles Dickens",
       "url": "/images/book-covers/4e5376a7-16e6-4591-ab7f-763b70b862ad-85d84b8f4dba9f80.webp",
       "sha256": "85d84b8f4dba9f806ac1ee445c53e65258a277315fadfa608aed045111c361ba",
+      "width": 1024,
+      "height": 1536
+    },
+    {
+      "prompt": "Create an original 2:3 contemporary science-fiction cover for Jim Bowering’s Green Comet: a small furred winged comet-dweller looking toward a luminous emerald ice world, contrasting deep space, cyan ice and warm gold, with restrained readable title GREEN COMET and author JIM BOWERING; no actor, existing cover, logo, or promotional text.",
+      "medium": "built-in ImageGen; color-led semi-real 2.5D editorial science-fiction illustration",
+      "palette": "midnight teal and emerald, glacial cyan, warm gold, ivory type",
+      "composition": "vertical 2:3; single character silhouette and luminous comet arc; title occupies clear upper field; author name clear at foot",
+      "hook": "A strange inhabited comet rendered as a vivid, inviting world rather than generic space spectacle.",
+      "review_note": "Generated image is 1024×1536 and separate 160×240 proof is 160px wide. Both were visually inspected; title and author remain legible at thumbnail. Standalone original art. No DB UUID assigned, so review evidence only; not accepted or attached.",
+      "policy": "reader-first-20261203",
+      "id": "f53c0724-fb53-4c1a-af77-17ff1a05a532",
+      "evidence_sha256": "8aa82072147c67f71056a7fdadae8ab0fe55d7febea31b3083158dfb05efeff7",
+      "generator": "built-in image_gen",
+      "image_sha256": "263d90e5aac9b39b45b9677744b7bf2c2efb7354016e7988d6ed4d3975778853",
+      "checks": {
+        "story_accuracy": true,
+        "contemporary_design": true,
+        "thumbnail_appeal": true,
+        "distinct_identity": true,
+        "title_accuracy": true
+      },
+      "title": "Green Comet",
+      "author": "Jim Bowering",
+      "url": "/images/book-covers/f53c0724-fb53-4c1a-af77-17ff1a05a532-a025ceb88d072920.webp",
+      "sha256": "a025ceb88d0729204ed0105d0013ffc5500fb3cda593e618cb39bb4ca8a132b1",
       "width": 1024,
       "height": 1536
     },
@@ -5232,6 +5284,32 @@
       "height": 1536
     },
     {
+      "prompt": "Original editorial horror cover. One engraved red disk and an oval mirror looking into a distant ochre world; deep navy, strong contrast, exact title and creator credit.",
+      "medium": "Photoreal cinematic editorial illustration",
+      "palette": "Midnight navy, muted ochre, cinnabar red, warm ivory",
+      "composition": "A dominant red object in a mirror with separate title field and expansive negative space, 2:3 vertical.",
+      "hook": "Why does a red disk reveal a different world in a mirror?",
+      "review_note": "Independently viewed the final 160px title proof. Red disk, mirror and reflected landscape are distinct; no human anatomy and no reused animation artwork.",
+      "policy": "reader-first-20261203",
+      "id": "d8d90b3a-443c-4a17-8f31-040d29e039c2",
+      "evidence_sha256": "22b11f9ff0b0e96ecd33163730d7b77b85710b4c019d9e1768d15dc6267f209f",
+      "generator": "built-in image_gen",
+      "image_sha256": "d9592f789fb65d9d37096f1e1eab9defdf589480eccf0f424b28544815d4503d",
+      "checks": {
+        "story_accuracy": true,
+        "contemporary_design": true,
+        "thumbnail_appeal": true,
+        "distinct_identity": true,
+        "title_accuracy": true
+      },
+      "title": "SCP-093: Red Sea Object",
+      "author": "Unknown Author, NekoChris",
+      "url": "/images/book-covers/d8d90b3a-443c-4a17-8f31-040d29e039c2-f5e3f11dbc874fde.webp",
+      "sha256": "f5e3f11dbc874fdec39ac531385ee3ae61add2d0e6d76499b767ee8d2bed7c50",
+      "width": 1024,
+      "height": 1536
+    },
+    {
       "policy": "reader-first-20261203",
       "evidence_sha256": "4ce8043e01d7df68390aaef68522dbb38d9c1b6d69ac2388db22c277ae3451fd",
       "generator": "built-in image_gen",
@@ -5283,6 +5361,32 @@
       "author": "djkaktus",
       "url": "/images/book-covers/256011a9-2ef5-49c4-9977-01d2ad2c9f4e-e491c74d01093343.webp",
       "sha256": "e491c74d01093343131cbe8c5f8495364dc02bfcff352cd69936acf79bdb3405",
+      "width": 1024,
+      "height": 1536
+    },
+    {
+      "prompt": "Original vertical cover art: white masquerade mask suspended before a monumental black iron gate, narrow amber spotlight, the impossible palace-city visible through the opening beneath a yellow sky with black stars. Modern surreal mystery/horror editorial design; original composition; no text generated; accurate title and author added as separate typesetting.",
+      "medium": "AI-generated editorial illustration with composed typography",
+      "palette": "near-black, midnight indigo, amber gold, restrained crimson",
+      "composition": "2:3 vertical centered mask-and-gate composition; title in negative space above, author credit at lower edge.",
+      "hook": "One mask hangs before a gate to an impossible court.",
+      "review_note": "Producer visual review: exact title and author; 1024×1536 2:3 original; title distinct at 160×240; no borrowed frame, source art, logo, or third-party image. This is not an independent review. Official reviewCover/accept remains pending actual UUID and catalog evidence_sha256.",
+      "policy": "reader-first-20261203",
+      "id": "80c53d3f-1032-46b4-b100-95ada467ca23",
+      "evidence_sha256": "3cfb1a5887c7bb0e4944ce8e6436afc96bcb89c6ab8303abdb32f70f62e44b1d",
+      "generator": "built-in image_gen",
+      "image_sha256": "755f1ba5c81f517e02472ee4ebe02fa452a1a3f74d9ba7f52547bf64491f195c",
+      "checks": {
+        "story_accuracy": true,
+        "contemporary_design": true,
+        "thumbnail_appeal": true,
+        "distinct_identity": true,
+        "title_accuracy": true
+      },
+      "title": "SCP-2264: In the Court of Alagadda",
+      "author": "Metaphysician",
+      "url": "/images/book-covers/80c53d3f-1032-46b4-b100-95ada467ca23-b84a0b715211adfb.webp",
+      "sha256": "b84a0b715211adfba66af88ba7af36569aebdb6b9d83ea89da69442aa1c025c1",
       "width": 1024,
       "height": 1536
     },
