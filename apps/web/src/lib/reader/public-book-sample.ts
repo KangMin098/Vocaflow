@@ -38,6 +38,11 @@ import reviewedscp7000 from './public-samples/scp-7000-ch1.json'
 import reviewedscp5000 from './public-samples/scp-5000-ch1.json'
 import reviewedscp3333 from './public-samples/scp-3333-ch1.json'
 import reviewedscp2935 from './public-samples/scp-2935-ch1.json'
+import reviewedAosa from './public-samples/aosa-ch1.json'
+import reviewedGreenComet from './public-samples/green-comet-ch1.json'
+import reviewedScp2264 from './public-samples/scp-2264-ch1.json'
+import reviewedScp093 from './public-samples/scp-093-ch1.json'
+import reviewedCodeV2 from './public-samples/code-v2-ch1.json'
 
 const samples: ReadonlyMap<string, ChapterContent> = new Map<string, ChapterContent>([
   [SCARLET_BOOK_ID, { chapter_idx: 1, chapter_title: 'Mr. Sherlock Holmes', ...scarlet, word_count: scarlet.content.trim().split(/\s+/).length }],
@@ -75,6 +80,11 @@ const samples: ReadonlyMap<string, ChapterContent> = new Map<string, ChapterCont
   ['ea00705c-f037-4827-a805-bb001784b10c', reviewedscp5000],
   ['f5f980f2-0201-434b-94e7-1ba3f03f0571', reviewedscp3333],
   ['fad32faa-e2df-47ce-bbf9-f290349cdde8', reviewedscp2935],
+  ['9e5e497e-f7bd-47ec-820d-2a52003311a6', reviewedAosa],
+  ['f53c0724-fb53-4c1a-af77-17ff1a05a532', reviewedGreenComet],
+  ['80c53d3f-1032-46b4-b100-95ada467ca23', reviewedScp2264],
+  ['d8d90b3a-443c-4a17-8f31-040d29e039c2', reviewedScp093],
+  ['e3691325-9f31-4265-9f6f-62568d27d4c8', reviewedCodeV2],
 ])
 
 /** Named, reviewed sample edition. The API checks current published/rights gates before serving it. Never accepts a personal text ID. */
