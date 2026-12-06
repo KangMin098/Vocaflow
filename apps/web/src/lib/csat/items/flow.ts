@@ -23,6 +23,21 @@ import m2509 from './M2509.json'
 import m2706 from './M2706.json'
 import y2022 from './2022.json'
 import m2406 from './M2406.json'
+import y2014A from './2014A.json'
+import y2014B from './2014B.json'
+import y2019 from './2019.json'
+import y2020 from './2020.json'
+import y2023 from './2023.json'
+import y2024 from './2024.json'
+import y2025 from './2025.json'
+import m2006 from './M2006.json'
+import m2106 from './M2106.json'
+import m2206 from './M2206.json'
+import m2209 from './M2209.json'
+import m2306 from './M2306.json'
+import m2409 from './M2409.json'
+import m2506 from './M2506.json'
+import m2606 from './M2606.json'
 
 export interface ItemV1 {
   type_id: string
@@ -46,7 +61,7 @@ interface ItemFile {
   items: Record<string, ItemV1>
 }
 
-const FILES = [y2015, y2017, y2018, y2026, m1809, m2609, m2109, m2309, m2509, m2706, y2022, m2406] as unknown as ItemFile[]
+const FILES = [y2015, y2017, y2018, y2026, m1809, m2609, m2109, m2309, m2509, m2706, y2022, m2406, y2014A, y2014B, y2019, y2020, y2023, y2024, y2025, m2006, m2106, m2206, m2209, m2306, m2409, m2506, m2606] as unknown as ItemFile[]
 
 /** 문항 id → item-v1 자료(규격이 item-v1 인 파일만) */
 const ITEMS: Record<string, ItemV1> = Object.fromEntries(FILES.filter((f) => f.spec === 'item-v1').flatMap((f) => Object.entries(f.items)))
