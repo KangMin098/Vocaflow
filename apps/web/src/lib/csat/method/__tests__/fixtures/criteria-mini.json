@@ -1,0 +1,19 @@
+{
+  "_meta": { "version": "fixture-0" },
+  "types": {
+    "T-SAMPLE": {
+      "n": 3,
+      "essence": { "text": "본질 칸 고정 문장.", "basis": "fixture" },
+      "entry": { "text": "들머리 칸 고정 문장." },
+      "method": [
+        { "step": "걸음 하나.", "group": "갈래 가", "n": 3, "ids": ["F#1", "F#2"] },
+        { "group": "걸음 글자 없음" }
+      ],
+      "conditions": [{ "when": "조건 경우.", "then": "조건 행동.", "n": 1, "pct": 33.3, "ids": ["F#3"] }],
+      "lure_questions": [{ "ask": "거르는 물음?", "group": "갈래 나", "n": 2 }],
+      "myths": [{ "myth": "통념 하나", "verdict": "반박", "note": "고정 메모" }],
+      "weak": "읽지 않는 칸"
+    },
+    "T-EMPTY": { "essence": { "text": "본질만 있다." } }
+  }
+}
