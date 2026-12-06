@@ -19,7 +19,7 @@ import { blockedReasonCode, canAccessAdminConsole, isUsableAccount } from '@/lib
 import { loadAccountProfile } from '@/lib/auth/profile-cache'
 import { requiresAuth } from '@/lib/auth/protected-routes'
 import { RETURN_PARAM, safeInternalPath } from '@/lib/auth/redirect'
-import { devAdminBypass } from '@/lib/auth/dev-bypass'
+import { devAdminBypass, devLearnerLogin } from '@/lib/auth/dev-bypass'
 
 /**
  * 계정 상태 조회를 건너뛰는 경로 — 공개 화면과 인증 화면.
@@ -132,6 +132,22 @@ export async function middleware(request: NextRequest) {
   // ⚠️ 이 리다이렉트를 먼저 넣었으면 **모바일에서 `/teacher` 로 가는 마지막 길이 끊겼다** —
   //    랜딩 CTA 가 그때까지 유일한 통로였다. `MobileUtilityBar` 가 생긴 뒤에야 안전하다.
   if (user && pathname === '/') return redirectTo('/hub')
+
+  // 개발 전용 자동 로그인 (DEV_AUTO_LOGIN=1, 프로덕션 무효 — lib/auth/dev-bypass.ts)
+  // 로그인이 필요한 화면 · /login 에 비로그인으로 오면 개발 계정으로 실제 로그인한 뒤 같은 주소로 다시 보낸다
+  // (세션 쿠키는 이번 응답에 실리고, 페이지의 getUser 는 다음 요청부터 그 쿠키를 읽는다).
+  if (!user && !identityUnknown && (pathname === '/login' || requiresAuth(pathname))) {
+    const creds = devLearnerLogin()
+    if (creds) {
+      const { error } = await supabase.auth.signInWithPassword(creds)
+      if (!error) {
+        if (pathname !== '/login') return redirectTo(pathname, Object.fromEntries(request.nextUrl.searchParams))
+        const next = safeInternalPath(request.nextUrl.searchParams.get(RETURN_PARAM) ?? '') ?? '/hub'
+        const url = new URL(next, request.nextUrl.origin)
+        return redirectTo(url.pathname, Object.fromEntries(url.searchParams))
+      }
+    }
+  }
 
   // 개발 전용 우회 (DEV_ADMIN_BYPASS=1, 프로덕션 무효) — 상태·역할 검사 생략
   if (isAdminRoute && devAdminBypass()) {
