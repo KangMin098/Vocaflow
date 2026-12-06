@@ -222,3 +222,29 @@ it.each([
   expect((await GET(new Request('http://localhost'), { params: { bookId: id } })).status).toBe(404)
   expect(mocks.getChapterContent).not.toHaveBeenCalled()
 })
+
+it.each(['base', 'film'] as const)('shows the selected %s edition in the Odyssey preview', async style => {
+  const id = '081c63b7-c6f4-4c77-bf4f-fd55b08a734e'
+  const chapter = JSON.parse(readFileSync(resolve('src/lib/reader/__fixtures__/illustrated-books/the-odyssey-ch1.json'), 'utf8'))
+  const filmImage = '/reading-illustrations/the-odyssey-film-2026/ch01-p01'
+  const digest = 'a'.repeat(64)
+  vi.stubEnv('NEXT_PUBLIC_SUPABASE_URL', 'https://books.supabase.co')
+  result.data = { id, curation_metadata: {
+    reader_illustration_style: style,
+    reader_illustration_provider: 'supabase',
+    reader_illustration_assets: { [filmImage]: digest },
+  } }
+  mocks.getChapterContent.mockResolvedValue(chapter)
+
+  const response = await GET(new Request('http://localhost'), { params: { bookId: id } })
+  const data = await response.json()
+
+  expect(response.status).toBe(200)
+  expect(data.content.content_hash).toBe(chapter.content_hash)
+  expect(filters).toEqual([['id', id], ['status', 'published'], ['copyright_safe_in_kr', true]])
+  if (style === 'film') {
+    expect(data.pages[0].imageBase).toBe(`https://books.supabase.co/storage/v1/object/public/book-reader-assets/reader-illustrations/${digest}`)
+  } else {
+    expect(data.pages[0].imageBase).toMatch(/^\/reading-illustrations\/the-odyssey\//)
+  }
+})
