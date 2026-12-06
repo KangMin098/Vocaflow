@@ -1,0 +1,22 @@
+{
+  "reviewed_sha": "e04ba38e7",
+  "sampled": ["M2306#21", "M2306#25", "M2306#29", "M2306#33", "M2306#38", "M2306#43"],
+  "scores": {"M2306#21": 16, "M2306#25": 16, "M2306#29": 17, "M2306#33": 16, "M2306#38": 16, "M2306#43": 16},
+  "mean": 16.17,
+  "min": 16,
+  "causes": {
+    "M2306#21": "lure long eliminate cues restate the same fact twice (lure 2: 지문엔 없어요 x2)",
+    "M2306#25": "transform first cue anchored sentence:4 (Finland option) while discussing the U.S. option (sentence:3); facts 733/869/891/884/609/890 match input",
+    "M2306#29": "clean structure-first delivery; facts match input",
+    "M2306#33": "trap-name sentences mid-fragment, endings carry content; mild repetition in long eliminate",
+    "M2306#38": "lure 3/5 long somewhat abstract (선행사 절단/순서 역전 wording dense)",
+    "M2306#43": "solid event-order walk; lure 2 long slightly wordy"
+  },
+  "scans": {
+    "lure_ending_trap_name": "0 (one checker hit M2306#24 lure 2 long '섞인 팀이에요' is factual content, false positive)",
+    "yeoreobun": "27/27 opens contain 여러분 but phrasing/slot varies; most repeated frames ('여러분, 이 글은 …을 다뤄요' #21/#30/#39, '여러분, X 문제는 …' #20/#29/#38) each 3 items — no dominant frame >4",
+    "open_leak": "none found in opens (no evidence sentence, answer spot or answer direction stated before transform)"
+  },
+  "pass": true,
+  "problems": "minor: M2306#25 transform cue anchor sentence:4 should be sentence:3; repetitive restatement in some long eliminate cues; 여러분 present in every open (varied, not dominant)"
+}
