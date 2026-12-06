@@ -15,7 +15,7 @@ const exOf = (id) => id.split('#')[0];
 const isRecent = (ex) => /^(202[2-5]|M2[2-5]\d\d)$/.test(ex);
 
 const vocab = read(path.join(M, 'm1-vocab.json'));
-const norm = (r) => ({ type_id: r.type_id, answer_make: r.answer_make, evidence: r.evidence, lures: r.lures ?? r.lure_make ?? {}, must_do: r.must_do ?? [] });
+const norm = (r) => ({ type_id: r.type_id, answer_make: r.answer_make, evidence: r.evidence, lures: r.lures ?? r.lure_make?.lures ?? r.lure_make ?? {}, must_do: r.must_do ?? [] });
 
 // 1 병합
 const items = {};
