@@ -1,14 +1,22 @@
 {
-  "reviewed_sha": "0f2f89a1c4ce7798895bad0d617551fa453f6cdd",
-  "sampled": ["M2606#18", "M2606#20", "M2606#24", "M2606#31", "M2606#36", "M2606#45"],
-  "scores": {"M2606#18": 17, "M2606#20": 16, "M2606#24": 16, "M2606#31": 16, "M2606#36": 15, "M2606#45": 13},
-  "mean": 15.5,
-  "min": 13,
+  "reviewed_sha": "c4925ebf612721bd25f60a9330b1bf8e69f96bfd",
+  "sampled": ["M2606#19", "M2606#25", "M2606#29", "M2606#33", "M2606#37", "M2606#44"],
+  "scores": {"M2606#19": 17, "M2606#25": 15, "M2606#29": 16, "M2606#33": 17, "M2606#37": 16, "M2606#44": 17},
+  "mean": 16.33,
+  "min": 15,
   "causes": {
-    "lure_trap_name_ending": "M2606#45 lure 1 short ('주체 역전에 속지 말아요.'), lure 2 long ('...등장인물 혼동이에요.'), lure 2 short ('등장인물 혼동 주의.'), lure 4 short ('부분 사실 주의.') end on a bare trap-name sentence",
-    "dominant_yeoreobun_frame": "open closing slot '여러분(이) 끝까지/다 읽고 … 말해 봅시다/답해 봐요' repeated in ~9 items (#18 #19 #21 #22 #32 #37 #38 #40 and similar), plus '여러분도 이렇게 …죠?' hook in #24 #36 #43 — a fixed slot+phrasing above the ~4 threshold",
-    "open_leak": "none found in sampled opens (no evidence marker, answer number or answer direction)"
+    "M2606#19": "끝/처음 감정 대조가 몸짓 인용으로 살아 있음. 오답 끝은 사실 복원 문장.",
+    "M2606#25": "수치 정확(이탈리아 42/36 등). 다만 오답 1·2·3·5가 확인 나열이 길고 #2 두번째 reject('출제자가 왜 넣었을까 // 연습') 군더더기.",
+    "M2606#29": "가목적어 it·to부정사 설명 정확. 정답 문장 '거리감'은 closeness(친밀·가까움)와 어긋난 낱말 선택.",
+    "M2606#33": "brief moment 대 too long 시간 축 대조가 선명. 사실 일치.",
+    "M2606#37": "the iteration 첫 등장 논리 정확. 함정 이름(예고–응답 분리·시간·열거 순서 역전)이 문장 중간에 기계적으로 박힘.",
+    "M2606#44": "행동 주인 추적이 자연스러움. 사실 일치."
   },
-  "pass": false,
-  "problems": "① M2606#45 lure endings on trap names (4 cues). ② dominant fixed 여러분 open-closing frame across ~9 items. Mean 15.5 < 16.0, min 13 < 14 (#45 formulaic '…주의' lure endings, X-FACT true-option lures framed as traps). No fact change seen in sampled items."
+  "scans": {
+    "lure_trap_name_ending": "28문항 전 오답 마지막 문장 검사 — 함정 분류명으로 끝나는 것 없음(#18 L2 '그 길이가 미끼였어요'는 분류명 아님, 경계 사례).",
+    "yeoreobun_frame": "여러분이 거의 모든 문항 open에 있으나 자리(cue1 문장1~3, cue2)와 어구가 제각각 — 동일 틀 4개 초과 없음('유형이에요, 여러분.' 2회가 최다).",
+    "open_leak": "open 전 문항 검사 — 정답 번호·근거 문장 위치·정답 방향 노출 없음."
+  },
+  "pass": true,
+  "problems": "치명 없음. 경미: #25 오답 해설 장황, #29 '거리감' 용어, #37 함정명 기계적 삽입, 여러분 빈도 자체는 높음(28문항 중 대부분)."
 }
