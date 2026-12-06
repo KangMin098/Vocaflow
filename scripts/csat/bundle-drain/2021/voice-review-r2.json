@@ -1,0 +1,19 @@
+{
+  "reviewed_sha": "af4a567815db6dc09b6b81fe0dace74f3d41b44f",
+  "sampled": ["2021#20", "2021#25", "2021#29", "2021#31", "2021#37", "2021#43"],
+  "scores": { "2021#20": 16, "2021#25": 16, "2021#29": 17, "2021#31": 16, "2021#37": 15, "2021#43": 15 },
+  "mean": 15.83,
+  "min": 15,
+  "causes": {
+    "2021#37": "lure 1-4 long/short each lead with a jargon trap label (지시어 선행사 없음, 논지-부연 역전, 연결사 방향 어긋남, 대조쌍 순서 역전); short lures read as label + restatement",
+    "2021#43": "same label-heavy short lures (마무리 문장 위치 오판, 어휘 반복 유인, 지시어 선행사 절단, 시간·인과 순서 역전)",
+    "all_sampled": "transform answer cue pastes the takeaway core/method verbatim in written 다-style (e.g. '선지는 도표 값을 비교 · 순위로 말한다. 범주와 단위를 확인하고 직접 계산한다.') between spoken lines; facts checked against input.json (answers 2,5,2,5,3; #25 chart values internally consistent, item absent from input.json) — no fact change"
+  },
+  "pass": false,
+  "problems": [
+    "② dominant 여러분 frame: all 28 items carry exactly one 여러분 in open; a fixed sub-frame '[이 글이/필자가] …하는지, 여러분이 끝까지 읽고/눈으로 확인해요/정해요/쥐고 가요/읽고 나서 말해 봐요, 여러분' in open cue 1 recurs near-identically in 2021#21, #23, #24, #32, #33, #34 (6 items > ~4)",
+    "mean 15.83 < 16.0",
+    "① none: only lure-final match is 2021#25 lure4 short '역전은 두 해를 따로 적어 봐요.' where 역전 is the chart content (order reversal), not a trap name",
+    "③ none: whole-file scan of open found no answer number, answer marker, sentence pointer or answer direction"
+  ]
+}
