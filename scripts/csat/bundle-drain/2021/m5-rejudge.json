@@ -1,0 +1,47 @@
+{
+  "exam": "2021",
+  "mode": "light-rejudge",
+  "sampled": [
+    "2021#26",
+    "2021#21",
+    "2021#33"
+  ],
+  "scores": {
+    "2021#26": {
+      "deliver": 17,
+      "transfer": 4,
+      "steps": "y",
+      "screen_words": "y",
+      "leak": 0,
+      "fact_errors": 0,
+      "auto_fail": [],
+      "notes": "조건 갈래 걸음 「긍정 부정 먼저」 say 이름 없이 서술, 끝이 line(조건 밖) — 기록만"
+    },
+    "2021#21": {
+      "deliver": 17,
+      "transfer": 4,
+      "steps": "y",
+      "screen_words": "y",
+      "leak": 0,
+      "fact_errors": 0,
+      "auto_fail": [],
+      "notes": "지난 지적 반영 확인"
+    },
+    "2021#33": {
+      "deliver": 17,
+      "transfer": 4,
+      "steps": "y",
+      "screen_words": "y",
+      "leak": 0,
+      "fact_errors": 0,
+      "auto_fail": [],
+      "notes": "지난 지적 반영 확인"
+    }
+  },
+  "means": {
+    "deliver": 17,
+    "transfer": 4
+  },
+  "pass": true,
+  "failing_fragments": []
+}

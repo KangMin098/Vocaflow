@@ -1,0 +1,47 @@
+{
+  "exam": "M2506",
+  "mode": "light-rejudge",
+  "sampled": [
+    "M2506#25",
+    "M2506#33",
+    "M2506#42"
+  ],
+  "scores": {
+    "M2506#25": {
+      "deliver": 17,
+      "transfer": 4,
+      "steps": "y",
+      "screen_words": "y",
+      "leak": 0,
+      "fact_errors": 0,
+      "auto_fail": [],
+      "notes": "지난 지적 반영 확인"
+    },
+    "M2506#33": {
+      "deliver": 17,
+      "transfer": 4,
+      "steps": "y",
+      "screen_words": "y",
+      "leak": 0,
+      "fact_errors": 0,
+      "auto_fail": [],
+      "notes": "지난 지적 반영 확인"
+    },
+    "M2506#42": {
+      "deliver": 17,
+      "transfer": 4,
+      "steps": "y",
+      "screen_words": "y",
+      "leak": 0,
+      "fact_errors": 0,
+      "auto_fail": [],
+      "notes": "지난 지적 반영 확인"
+    }
+  },
+  "means": {
+    "deliver": 17,
+    "transfer": 4
+  },
+  "pass": true,
+  "failing_fragments": []
+}

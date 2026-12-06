@@ -1,0 +1,47 @@
+{
+  "exam": "M2606",
+  "mode": "light-rejudge",
+  "sampled": [
+    "M2606#18",
+    "M2606#27",
+    "M2606#31"
+  ],
+  "scores": {
+    "M2606#18": {
+      "deliver": 17,
+      "transfer": 4,
+      "steps": "y",
+      "screen_words": "y",
+      "leak": 0,
+      "fact_errors": 0,
+      "auto_fail": [],
+      "notes": "지난 지적 반영 확인"
+    },
+    "M2606#27": {
+      "deliver": 17,
+      "transfer": 4,
+      "steps": "y",
+      "screen_words": "y",
+      "leak": 0,
+      "fact_errors": 0,
+      "auto_fail": [],
+      "notes": "지난 지적 반영 확인"
+    },
+    "M2606#31": {
+      "deliver": 17,
+      "transfer": 4,
+      "steps": "y",
+      "screen_words": "y",
+      "leak": 0,
+      "fact_errors": 0,
+      "auto_fail": [],
+      "notes": "지난 지적 반영 확인"
+    }
+  },
+  "means": {
+    "deliver": 17,
+    "transfer": 4
+  },
+  "pass": true,
+  "failing_fragments": []
+}

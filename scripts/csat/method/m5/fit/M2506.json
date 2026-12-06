@@ -451,7 +451,7 @@
     "M2506#42": {
       "type": "X-VOCAB",
       "criteria_type": "X-VOCAB",
-      "fit": "조건 밖",
+      "fit": "통함",
       "steps_k": [
         [
           7
@@ -460,8 +460,8 @@
           7
         ]
       ],
-      "condition": "밑줄 문장이 글 전체 결론과 닿아 있으면",
-      "lecture_note": "이 문항은 기준이 깨지는 경우다, 그래서 글 끝 결론에 밑줄을 대 본다.",
+      "condition": null,
+      "lecture_note": "앞뒤 근거로 방향을 정하고, 결론 문장 안의 (e) 도 같은 방향인지 다시 확인한다.",
       "root_back": "R2",
       "why": null
     },
