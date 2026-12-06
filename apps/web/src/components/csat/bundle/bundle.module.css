@@ -57,9 +57,12 @@
 
 /* 문장 지도 — 막대 = 문장 길이. 번호를 세지 않도록 공개 뒤 역할 이름표가 붙는다 */
 .map { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
-.bar { display: grid; grid-template-columns: 28px minmax(0, 1fr) 72px; align-items: center; gap: 8px; width: 100%; min-height: 44px; padding: 0 8px; border: 1px solid transparent; border-radius: 8px; background: transparent; text-align: left; color: var(--t1); }
+.bar { display: grid; grid-template-columns: 44px minmax(0, 1fr) 72px; align-items: center; gap: 8px; width: 100%; min-height: 44px; padding: 0 8px; border: 1px solid transparent; border-radius: 8px; background: transparent; text-align: left; color: var(--t1); }
 button.bar:hover { border-color: var(--bd); }
-.barNo { font-size: 12px; color: var(--t3); text-align: right; font-variant-numeric: tabular-nums; }
+.barNo { font-size: 12px; color: var(--t2); text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.mapWrap { display: grid; gap: 6px; }
+.mapHead { margin: 0; font-size: 13px; color: var(--t2); }
+.mapHead strong { color: var(--t1); font-weight: 600; }
 .barTrack { position: relative; height: 14px; }
 .barFill { position: absolute; inset: 0 auto 0 0; border-radius: 4px; background: var(--bg3, var(--bd)); transition: transform var(--dur-slow) var(--ease), background-color var(--dur-normal) var(--ease), opacity var(--dur-normal); }
 .barTag { font-size: 12px; color: var(--t2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -102,7 +105,7 @@ button.bar:hover { border-color: var(--bd); }
 @media (max-width: 640px) {
   .route { grid-template-columns: minmax(0, 1fr); }
   .twoCols { grid-template-columns: minmax(0, 1fr); }
-  .bar { grid-template-columns: 24px minmax(0, 1fr) 56px; }
+  .bar { grid-template-columns: 40px minmax(0, 1fr) 56px; }
   .chain li { grid-template-columns: minmax(0, 1fr); gap: 2px; }
 }
 

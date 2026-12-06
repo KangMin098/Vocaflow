@@ -19,6 +19,7 @@ import { hashTag } from '@/lib/csat/dissect'
 import { persistPrinciple } from '@/lib/csat/principle-save'
 import { updateDissectionRecord } from '@/lib/csat/session/store'
 import { getCriteria } from '@/lib/csat/method/ledger'
+import { teachingModelOf } from '@/lib/csat/teaching-contract'
 import { fitOutOf } from '@/lib/csat/method/fit-out'
 import { lureAsksOf, pickedSpots, type ScaffoldMode } from '@/lib/csat/method/process'
 import { takeawayOf } from '@/lib/csat/takeaway'
@@ -253,7 +254,7 @@ export function StudyItem({ bundleId, typeId, item, index, firstOfType, recall =
       {mode !== 'none' && outcome.choice != null && lureAsksOf(criteria).length ? <LureAsks asks={lureAsksOf(criteria)} choiceLabel={`${circled(outcome.choice)} 선지`} /> : null}
       {mode !== 'none' ? <PickVsEvidence mine={pickedSpots(stepPicks, outcome.evidenceSentence)} evidence={solidEvidence(outcome, reveal.evidence)} /> : null}
       {path === 'fast' ? <FastPath bundleId={bundleId} item={item} reveal={reveal} outcome={outcome} makeAdapter={makeAdapter} paper={setPathPaper} onNext={done} /> : null}
-      {path === 'contrast' ? <ContrastPath bundleId={bundleId} item={item} reveal={reveal} outcome={outcome} index={index} makeAdapter={makeAdapter} paper={setPathPaper} onNext={done} /> : null}
+      {path === 'contrast' ? <ContrastPath typeId={typeId} bundleId={bundleId} item={item} reveal={reveal} outcome={outcome} index={index} makeAdapter={makeAdapter} paper={setPathPaper} onNext={done} /> : null}
       {path === 'guided' ? <GuidedPath bundleId={bundleId} item={item} reveal={reveal} outcome={outcome} index={index} makeAdapter={makeAdapter} paper={setPathPaper} onNext={done} /> : null}
     </div>
     </WithPaper>
@@ -285,7 +286,11 @@ function FastPath({ bundleId, item, reveal, outcome, makeAdapter, paper, onNext 
 }
 
 /** 대조 길 — 내가 고른 오답이 비튼 자리를 먼저 짚고, 그 뒤에 비튼 방식 · 함정 이름 · 역할 이름표가 열린다 */
-function ContrastPath({ bundleId, item, reveal, outcome, index, makeAdapter, paper, onNext }: PathProps & { index: number }) {
+function ContrastPath({ bundleId, item, reveal, outcome, index, typeId, makeAdapter, paper, onNext }: PathProps & { index: number; typeId?: string }) {
+  // 대조 지도 머리 — 유형 이름 + 그 유형 첫 걸음 say(PROCESS_PILOT §10-3 · 번호 · 막대만으로 전하지 않는다). 유형 공통 말이라 정답과 무관
+  const crit = getCriteria(typeId)
+  const typeName = teachingModelOf(typeId)?.label ?? null
+  const mapHead = typeName ? { type: typeName, say: crit?.method[0]?.say ?? null } : null
   const wrong = outcome.choice != null && outcome.answer != null && outcome.choice !== outcome.answer ? outcome.choice : null
   const spots = wrong != null ? reveal.lureSpots[String(wrong)] : undefined
   // 짚을 것: 고른 오답의 비튼 자리 · 맞혔지만 헷갈렸으면 정답 근거 · 비튼 자리 자료가 없으면 짚기 없이 공개
@@ -335,6 +340,7 @@ function ContrastPath({ bundleId, item, reveal, outcome, index, makeAdapter, pap
         roleLabels={opened ? reveal.roleLabels : null}
         active={active}
         onTap={opened ? undefined : tap}
+        head={mapHead}
         testId="bundle-contrast-map"
       />
       ) : null}

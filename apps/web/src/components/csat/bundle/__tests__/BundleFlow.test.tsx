@@ -265,6 +265,10 @@ describe('기출 묶음 — 키보드만으로 완주', () => {
     await until('bundle-contrast-ask')
     expect(q('bundle-lure-how')).toBeNull()
     expect(q('bundle-contrast-map-tag-4')!.textContent).toBe('')
+    // 대조 지도 머리 — 유형 이름 · 첫 걸음 say 를 글자로(번호 · 막대만이 아니다), 정답 번호는 없다
+    expect(q('bundle-contrast-map-head')!.textContent).toContain('글의 목적')
+    expect(q('bundle-contrast-map-head')!.textContent).not.toMatch(/[①-⑤]|정답/)
+    expect(q('bundle-contrast-map-s0')!.textContent).toContain('1번째')
     await press('bundle-contrast-map-s0')
     expect(q('bundle-contrast-reveal')!.dataset.hit).toBe('true')
     expect(q('bundle-lure-how')!.textContent).toContain('주체를 뒤집었다')
