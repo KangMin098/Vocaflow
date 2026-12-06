@@ -34,3 +34,25 @@ export function devAdminBypass(): DevAdmin | null {
     role: 'admin',
   }
 }
+
+/**
+ * 개발 전용 학습자 자동 로그인 (사용자 지시 2026-12-06 「개발 단계이니 로그인 과정 생략」).
+ *
+ * ⚠️ 보안: 프로덕션에선 절대 활성화되지 않는다.
+ *   - NODE_ENV === 'production' 이면 무조건 null (하드 게이트)
+ *   - dev 에서도 DEV_AUTO_LOGIN=1 + 실제 개발 계정 자격증명이 있어야만 동작 (opt-in)
+ *   - 가짜 JWT · 서비스 키가 아니라 **실제 계정으로 signInWithPassword** — RLS · 기록은 그 계정 그대로.
+ *
+ * 활성화: apps/web/.env.local (git 추적 안 됨)
+ *     DEV_AUTO_LOGIN=1
+ *     DEV_LEARNER_EMAIL=<개발용 학습자 계정>
+ *     DEV_LEARNER_PASSWORD=<그 비밀번호>
+ */
+export function devLearnerLogin(): { email: string; password: string } | null {
+  if (process.env.NODE_ENV === 'production') return null
+  if (process.env.DEV_AUTO_LOGIN !== '1') return null
+  const email = process.env.DEV_LEARNER_EMAIL
+  const password = process.env.DEV_LEARNER_PASSWORD
+  if (!email || !password) return null
+  return { email, password }
+}

@@ -40,7 +40,7 @@ vi.mock('@supabase/ssr', () => ({
 vi.mock('@/lib/auth/profile-cache', () => ({
   loadAccountProfile: async () => ({ ok: true, profile: { role: 'user', status: 'active' } }),
 }))
-vi.mock('@/lib/auth/dev-bypass', () => ({ devAdminBypass: () => false }))
+vi.mock('@/lib/auth/dev-bypass', () => ({ devAdminBypass: () => false, devLearnerLogin: () => null }))
 
 process.env.NEXT_PUBLIC_SUPABASE_URL ??= 'http://127.0.0.1:1'
 process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ??= 'test-anon'
