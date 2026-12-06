@@ -62,7 +62,7 @@ function StepNo({ n, invert = false }: { n: number; invert?: boolean }) {
  * 선지 · 확신을 **라디오 묶음 하나**로 — Tab 정지점은 묶음마다 1개(고른 것, 없으면 첫 칸) · 위아래/좌우 화살표로 옮기며 고르고 Home/End 로 끝으로 간다
  * (실화면 시범 PROCESS_PILOT §8 — 단추마다 Tab 이 서서 판단까지 Tab 25회 이상). 누르기(클릭 · Space · Enter)는 예전처럼 같은 칸을 다시 누르면 풀린다.
  */
-function RadioRow<T extends string | number>({ label, options, value, disabled, onChange }: {
+export function RadioRow<T extends string | number>({ label, options, value, disabled, onChange }: {
   label: string
   options: { value: T; text: string; aria?: string; testid: string; className?: string }[]
   value: T | null

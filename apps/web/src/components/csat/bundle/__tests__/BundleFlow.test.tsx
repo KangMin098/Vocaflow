@@ -142,6 +142,12 @@ const flush = () => act(async () => { await new Promise((r) => setTimeout(r, 0))
 async function until(id: string) {
   for (let i = 0; i < 60; i += 1) {
     if (q(id)) return q(id)!
+    // 판단 전 걸음(PROCESS_V2 · LedgerProcess)이 선지를 잠갔으면 키보드로 「걸음 건너뛰고 선지 열기」 — 걸음 흐름 자체는 ledger-process.test 가 본다
+    if (id.startsWith('judge-') && q('ledger-skip')) {
+      const skip = q('ledger-skip')!
+      skip.focus()
+      await act(async () => { skip.click() })
+    }
     await flush()
   }
   throw new Error(`안 보임: ${id} (지금 장면 ${q('bundle-flow')?.dataset.stage})`)
@@ -379,12 +385,14 @@ describe('원문 곁판', () => {
     await press('bundle-start')
     await until('bundle-item-0')
     expect(q('bundle-paper')).not.toBeNull()
+    await press('ledger-skip')
     await press('paper-pick')
     await choose('judge-choice-2')
     await choose('judge-confidence-sure')
     await press('judge-submit')
     await until('bundle-fast')
-    expect(calls.find((c) => c.url === '/api/csat/item/2026-18/answer')?.body).toMatchObject({ choice: 2, evidenceSentence: 5 })
+    // 공부 문항 = 걸음 전부(§6 ①) — 걸음을 받은 시도라 숙달 미산입(scaffold)으로 보낸다
+    expect(calls.find((c) => c.url === '/api/csat/item/2026-18/answer')?.body).toMatchObject({ choice: 2, evidenceSentence: 5, scaffold: true })
   })
 
   it('준비 안 된 회차가 있으면 「시험지 없이 진행」을 골라야 시작되고, 그 문항은 곁판 없이 번호 막대로 짚는다', async () => {
@@ -403,6 +411,7 @@ describe('원문 곁판', () => {
       await press('bundle-start')
       await until('bundle-item-0')
       expect(q('bundle-paper')).toBeNull()
+      await press('ledger-skip')
       expect(q('judge-hint')!.textContent).toContain('시험지 없이')
       await press('judge-sentence-5')
       await choose('judge-choice-2')
@@ -420,6 +429,7 @@ describe('원문 곁판', () => {
     await press('bundle-task-1')
     await press('bundle-start')
     await until('bundle-item-0')
+    await press('ledger-skip')
     expect(q('judge-paper-pick')).not.toBeNull()
     expect(q('judge-sentence-0')).toBeNull()
     // 원문이 주 영역(먼저 · 넓은 쪽), 답 · 확신이 곁

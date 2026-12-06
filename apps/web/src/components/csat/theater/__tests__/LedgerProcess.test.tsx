@@ -1,0 +1,166 @@
+// @vitest-environment happy-dom
+// apps/web/src/components/csat/theater/__tests__/LedgerProcess.test.tsx
+//
+// PROCESS_V2 판단 전 걸음 — 들머리 갈래 → 걸음 짚기(차례로) → 선지 열림 · 건너뜀 기록 · 비계 받은 시도 미산입 · 키보드.
+import { act, type ReactNode } from 'react'
+import { createRoot, type Root } from 'react-dom/client'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+
+import type { TypeCriteria } from '@/lib/csat/method/ledger'
+
+const tracked: { name: string; props: Record<string, unknown> }[] = []
+vi.mock('@/lib/analytics/client', () => ({ track: (e: { name: string; props: Record<string, unknown> }) => tracked.push(e) }))
+
+import { LedgerProcess } from '../LedgerProcess'
+
+const C: TypeCriteria = {
+  typeId: 'R-TEST', essence: '본질', entry: '빈칸 문장을 보고 받을 성분을 정한다.',
+  method: [{ step: '대조 말을 보고 방향을 정한다.' }, { step: '같은 뜻 문장을 찾아 맞댄다.' }, { step: '축 문장을 잡는다.' }],
+  conditions: [], lure_questions: [], myths: [],
+  branches: [{ ask: '맞섬 표지가 있는가?', then: [0, 1] }],
+  otherwise: [2],
+  provisional: false,
+}
+
+let host: HTMLElement | null = null
+let root: Root | null = null
+const q = (id: string) => host!.querySelector<HTMLElement>(`[data-testid="${id}"]`)
+const click = async (id: string) => {
+  const el = q(id)!
+  expect(el, id).not.toBeNull()
+  await act(async () => { el.click() })
+}
+const key = async (el: HTMLElement, k: string) => {
+  await act(async () => { el.dispatchEvent(new KeyboardEvent('keydown', { key: k, bubbles: true })) })
+}
+
+function mount(node: ReactNode) {
+  ;(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true
+  host = document.createElement('div')
+  document.body.appendChild(host)
+  root = createRoot(host)
+  act(() => root!.render(node))
+}
+
+beforeEach(() => { tracked.length = 0 })
+afterEach(() => {
+  act(() => root?.unmount())
+  host?.remove()
+  host = null
+  root = null
+})
+
+const Options = () => <button type="button" data-testid="opt-1">①</button>
+
+describe('LedgerProcess — full(공부 문항)', () => {
+  it('들머리 → 걸음이 하나씩 나타나고, 걸음을 마치면 선지가 열린다', async () => {
+    const scaffold = vi.fn()
+    mount(<LedgerProcess criteria={C} sentences={[10, 20, 30]} mode="full" onScaffold={scaffold}><Options /></LedgerProcess>)
+    // 첫 화면: 원장 들머리 한 줄 + 갈래 물음 · 선지는 잠김(숨기지 않고 이유 + 건너뛰기)
+    expect(q('ledger-entry')!.textContent).toBe(C.entry)
+    expect(q('ledger-branch-0')!.textContent).toContain('맞섬 표지가 있는가?')
+    expect(q('ledger-step-0')).toBeNull()
+    expect(q('opt-1')).toBeNull()
+    expect(q('ledger-locked')!.getAttribute('aria-disabled')).toBe('true')
+    expect(q('ledger-skip')).not.toBeNull()
+    expect(scaffold).toHaveBeenLastCalledWith(true)
+    expect(q('ledger-process')!.dataset.counted).toBe('false')
+
+    await click('ledger-branch-0-yes')
+    expect(q('ledger-step-0')!.textContent).toContain(C.method[0].step)
+    expect(q('ledger-step-1')).toBeNull()
+    // 짚기 전에는 넘길 수 없다 · 짚은 뒤에도 맞음/틀림 표시 없음
+    expect((q('ledger-next') as HTMLButtonElement).disabled).toBe(true)
+    await click('ledger-pick-1')
+    expect(q('ledger-pick-1')!.getAttribute('aria-pressed')).toBe('true')
+    expect(host!.textContent).not.toMatch(/정답|틀렸|맞았|점수|%/)
+    await click('ledger-next')
+    expect(q('ledger-step-0-picked')!.textContent).toContain('2번째')
+    expect(q('ledger-step-1')!.textContent).toContain(C.method[1].step)
+    expect(q('ledger-next')!.textContent).toBe('선지 열기')
+    await click('ledger-pick-2')
+    await click('ledger-next')
+    expect(q('opt-1')).not.toBeNull()
+    expect(q('ledger-locked')).toBeNull()
+    expect(tracked.map((e) => e.props.action)).toEqual(['entry', 'pick', 'next', 'pick', 'next', 'open'])
+    // D3 — 숫자 · 불리언 · 닫힌 열거형만
+    for (const e of tracked) {
+      expect(e.name).toBe('csat_process_step')
+      for (const v of Object.values(e.props)) expect(['number', 'boolean', 'string']).toContain(typeof v)
+      expect(['yes', 'no', 'none']).toContain(e.props.answer)
+      expect(e.props.counted).toBe(false)
+    }
+  })
+
+  it('「아니요」면 otherwise 걸음을 따른다', async () => {
+    mount(<LedgerProcess criteria={C} sentences={[10, 20]} mode="full"><Options /></LedgerProcess>)
+    await click('ledger-branch-0-no')
+    expect(q('ledger-step-0')!.textContent).toContain(C.method[2].step)
+    expect(q('ledger-next')!.textContent).toBe('선지 열기')
+  })
+
+  it('건너뛰기 — 언제든 선지로 가고 기록된다(걸음은 이미 받았으므로 미산입)', async () => {
+    const scaffold = vi.fn()
+    mount(<LedgerProcess criteria={C} sentences={[10, 20]} mode="full" onScaffold={scaffold}><Options /></LedgerProcess>)
+    await click('ledger-skip')
+    expect(q('opt-1')).not.toBeNull()
+    expect(tracked).toEqual([{ name: 'csat_process_step', props: { action: 'skip', step: -1, total: 0, answer: 'none', mode: 'full', counted: false } }])
+    expect(scaffold).toHaveBeenLastCalledWith(true)
+  })
+
+  it('키보드 — 갈래는 라디오 묶음(화살표) · 걸음이 바뀌면 초점이 새 걸음 제목으로 · 짚기는 aria-pressed 단추', async () => {
+    mount(<LedgerProcess criteria={C} sentences={[10, 20]} mode="full"><Options /></LedgerProcess>)
+    const yes = q('ledger-branch-0-yes')!
+    const group = yes.closest('[role="radiogroup"]')!
+    expect([...group.querySelectorAll('[role="radio"]')].filter((r) => (r as HTMLElement).tabIndex === 0)).toHaveLength(1)
+    yes.focus()
+    await key(yes, 'ArrowRight')
+    expect(q('ledger-branch-0-no')!.getAttribute('aria-checked')).toBe('true')
+    // 「아니요」 → otherwise 걸음 — 초점이 새 걸음 제목(h3 tabIndex=-1)으로
+    const head = q('ledger-step-0')!.querySelector('h3')!
+    expect(head.tabIndex).toBe(-1)
+    expect(document.activeElement).toBe(head)
+    expect(q('ledger-live')!.getAttribute('aria-live')).toBe('polite')
+    expect(q('ledger-live')!.textContent).toBe(`1/1 걸음 — ${C.method[2].step}`)
+    const pick = q('ledger-pick-0') as HTMLButtonElement
+    expect(pick.tagName).toBe('BUTTON')
+    expect(pick.getAttribute('aria-pressed')).toBe('false')
+    await click('ledger-pick-0')
+    await click('ledger-next')
+    // 선지가 열리면 초점은 선지 칸으로
+    expect(document.activeElement).toBe(q('ledger-options'))
+  })
+
+  it('문제지 누름(tap)은 걸음 중에 그 걸음의 짚기가 된다', async () => {
+    const active = vi.fn()
+    mount(<LedgerProcess criteria={C} sentences={[10, 20]} mode="full" onActive={active} tap={null}><Options /></LedgerProcess>)
+    expect(active).toHaveBeenLastCalledWith(true)
+    await click('ledger-branch-0-no')
+    act(() => root!.render(<LedgerProcess criteria={C} sentences={[10, 20]} mode="full" onActive={active} tap={{ n: 1, seq: 1 }}><Options /></LedgerProcess>))
+    expect(q('ledger-pick-1')!.getAttribute('aria-pressed')).toBe('true')
+  })
+})
+
+describe('LedgerProcess — folded · none', () => {
+  it('folded: 선지는 처음부터 열리고 걸음은 접혀 있다 — 펼치면 그 시도는 숙달 미산입', async () => {
+    const scaffold = vi.fn()
+    mount(<LedgerProcess criteria={C} sentences={[10]} mode="folded" onScaffold={scaffold}><Options /></LedgerProcess>)
+    expect(q('opt-1')).not.toBeNull()
+    expect(q('ledger-steps')).toBeNull()
+    expect(q('ledger-expand')!.getAttribute('aria-expanded')).toBe('false')
+    expect(scaffold).toHaveBeenLastCalledWith(false)
+    expect(q('ledger-process')!.dataset.counted).toBe('true')
+    await click('ledger-expand')
+    expect(q('ledger-steps')).not.toBeNull()
+    expect(q('opt-1')).not.toBeNull()
+    expect(scaffold).toHaveBeenLastCalledWith(true)
+    expect(q('ledger-process')!.dataset.counted).toBe('false')
+    expect(tracked.at(-1)!.props).toMatchObject({ action: 'expand', mode: 'folded', counted: false })
+  })
+
+  it('none(전이): 걸음 없이 선지만', () => {
+    mount(<LedgerProcess criteria={C} sentences={[10]} mode="none"><Options /></LedgerProcess>)
+    expect(q('ledger-process')).toBeNull()
+    expect(q('opt-1')).not.toBeNull()
+  })
+})

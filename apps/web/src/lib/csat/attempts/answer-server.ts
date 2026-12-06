@@ -114,6 +114,8 @@ export interface SaveInput {
   isCorrect: boolean
   sec: number | null
   answeredAt: string
+  /** 판단 전 걸음(PROCESS_V2 §6 비계)을 받은 시도 — 'hint' 로 남겨 숙달(독립 첫 시도)에서 뺀다. 없으면 independent */
+  scaffolded?: boolean
 }
 
 export type SaveOutcome = 'inserted' | 'duplicate' | 'conflict' | 'error'
@@ -128,7 +130,7 @@ export async function saveItemAnswer(db: SupabaseClient, w: SaveInput): Promise<
     p_activity: 'theater',
     p_phase: w.phase,
     p_item_ref: w.itemId,
-    p_help_level: 'independent',
+    p_help_level: w.scaffolded ? 'hint' : 'independent',
     p_answered_at: w.answeredAt,
     p_synthetic: w.synthetic,
     p_task_key: ITEM_ANSWER_TASK_KEY,

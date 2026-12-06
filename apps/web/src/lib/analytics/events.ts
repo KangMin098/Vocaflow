@@ -322,6 +322,23 @@ export type PublicEvent =
         hit: boolean | null
       }
     }
+  /**
+   * PROCESS_V2 학습자 과정(문항 판단 앞 걸음 · 원장 v2.2). DB 허용 목록(funnel_events_event_check) 추가는 승인 대기 — 그 전에는 서버 insert 가 경고만 남긴다.
+   * action: 들머리 갈래 답(entry) · 걸음 문장 짚기(pick) · 걸음 넘김(next) · 선지로 건너뜀(skip) · 걸음 끝나 선지 열림(open) · 접힌 걸음 펼침(expand) · 판단 확정(submit).
+   * step: 걸음 순번(0부터 · 들머리는 갈래 순번 · 없으면 -1) · total: 이 문항의 걸음 수 · answer: 갈래 답(yes/no, 없으면 none) ·
+   * mode: 비계 규칙(§6 full/folded/none) · counted: 이 시도가 숙달에 들어가나(걸음 없이 낸 첫 시도만). 문항 id · 문장 번호 · 답 번호는 싣지 않는다(D3).
+   */
+  | {
+      name: 'csat_process_step'
+      props: {
+        action: 'entry' | 'pick' | 'next' | 'skip' | 'open' | 'expand' | 'submit'
+        step: number
+        total: number
+        answer: 'yes' | 'no' | 'none'
+        mode: 'full' | 'folded' | 'none'
+        counted: boolean
+      }
+    }
   /** 판단 먼저 — 판단 없이 해설을 열었다(바로 해설 보기 단추 · 판단 중 한눈에 분석 · 강의 경로 선택) */
   | {
       name: 'csat_judge_skipped'
@@ -753,6 +770,7 @@ const EVENT_REGISTRY: Record<PublicEventName, true> = {
   csat_judge_submitted: true,
   csat_judge_skipped: true,
   csat_bundle_step: true,
+  csat_process_step: true,
   csat_contrast_viewed: true,
   csat_path_chosen: true,
   csat_item_back: true,

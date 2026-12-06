@@ -168,6 +168,7 @@ describe('허용 이벤트 목록', () => {
     'csat_judge_skipped',
     // 2026-12-04 — 기출 묶음 샘플(스위치 뒤). DB 허용 목록(funnel_events_event_check) 추가는 승인 대기 — 그 전에는 서버 insert 가 경고만 남긴다
     'csat_bundle_step',
+    'csat_process_step',
     'csat_contrast_viewed',
     'csat_path_chosen',
     'csat_item_back',

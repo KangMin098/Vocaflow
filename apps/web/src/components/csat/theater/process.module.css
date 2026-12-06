@@ -1,0 +1,21 @@
+/* apps/web/src/components/csat/theater/process.module.css — PROCESS_V2 판단 전 걸음(LedgerProcess) */
+.process { display: flex; flex-direction: column; gap: 14px; }
+.steps { display: flex; flex-direction: column; gap: 10px; }
+.entry { font-size: 13px; line-height: 1.7; color: var(--t2); }
+.step { display: flex; flex-direction: column; gap: 8px; padding: 12px; border: 1px solid var(--bd); border-radius: 10px; background: var(--bg); }
+.step[data-state='done'] { background: var(--bg2); }
+.step[data-state='current'] { border-color: var(--t1); }
+.stepHead { font-family: var(--font-mono), monospace; font-size: 11px; letter-spacing: .04em; color: var(--t3); }
+.stepHead:focus-visible { outline: 2px solid var(--p); outline-offset: 2px; }
+.stepText { font-size: 14px; line-height: 1.7; color: var(--t1); }
+.note { font-size: 12px; line-height: 1.6; color: var(--t3); }
+.fold { display: flex; flex-direction: column; gap: 4px; }
+.locked { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 12px; border: 1px dashed var(--bd); border-radius: 10px; font-size: 12.5px; color: var(--t3); }
+.options:focus-visible { outline: 2px solid var(--p); outline-offset: 4px; border-radius: 8px; }
+.process :is(button):focus-visible { outline: 2px solid var(--p); outline-offset: 2px; }
+.step[data-state='current'] { animation: stepIn var(--dur-normal, 200ms) var(--ease, ease) both; }
+@keyframes stepIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .step[data-state='current'] { animation-name: stepFade; }
+}
+@keyframes stepFade { from { opacity: 0; } to { opacity: 1; } }
