@@ -1,16 +1,16 @@
 {
-  "reviewed_sha": "4727342b0c6f81362e9fb97f2f1c593658eba3ab",
-  "sampled": ["M2609#19", "M2609#22", "M2609#25", "M2609#33", "M2609#38", "M2609#43"],
-  "scores": {"M2609#19": 17, "M2609#22": 16, "M2609#25": 17, "M2609#33": 16, "M2609#38": 16, "M2609#43": 17},
+  "reviewed_sha": "233e39f73d8ff4f23bb5b1e0e6cae099798c84b5",
+  "sampled": ["M2609#20", "M2609#23", "M2609#26", "M2609#33", "M2609#38", "M2609#44"],
+  "scores": {"M2609#20": 17, "M2609#23": 17, "M2609#26": 16, "M2609#33": 16, "M2609#38": 17, "M2609#44": 16},
   "mean": 16.5,
   "min": 16,
   "causes": {
-    "lure_trap_name_ending": "M2609#30 lures 1/2/3/4 long + 2 short and M2609#36 lures 1/2/3/5 long + 1 short end on a bare trap-name sentence (e.g. '비교급 수식 오독.', '연결사 방향 오독 함정이에요.', '첫 등장 역전 함정이에요.'); M2609#29 lures 3/4/5 long end on '…포인트입니다.' label",
-    "yeoreobun_frame": "36 occurrences, all distinct phrasings, scattered across open slots; no dominant fixed frame",
-    "open_leak": "none found; open cues avoid evidence markers and answer number",
-    "fact_check": "#25 clothes 33/25/21 and answer 5 match input.json; sampled others consistent",
-    "sample_notes": "#22/#33/#38 transform last cue packs answer + two generic rule lines (slightly formulaic); #38 short lures name-first '…절단이에요/이죠' acceptable as mid-fragment per 2024#32 bar"
+    "lure_trap_name_ending": "none outside gold: every non-gold lure long/short ends on a passage-grounded content sentence; trap names sit mid-fragment as in 2024#32. Gold M2609#29/#30/#36 end on trap-name fragments, matching gold calibration (2015#34, 2018#42) and exempt.",
+    "yeoreobun_frame": "none dominant: 28 open uses, each phrasing unique, slot alternates head/ability and sentence position; the '근데 여러분,' reject opener occurs only in gold #29/#30/#36.",
+    "open_leak": "none: no choice number, answer spot or answer direction in any open cue; answer numbers appear only in transform/lures. #26 open lists 1950/1958/20년 as the number trap, not the answer component.",
+    "facts": "answers and quotes match input.json (20→2, 23→1, 26→5, 33→5, 38→3, 44→4).",
+    "deductions": "#26/#44 transform somewhat list-like recap with doubled closing summary lines; #33 open head paraphrase sits close to the answer topic though framed as the misread."
   },
-  "pass": false,
-  "problems": "① trap-name endings in lures: M2609#30 (L1,L2 long+short,L3,L4) and M2609#36 (L1 long+short,L2,L3,L5); M2609#29 L3/L4/L5 long end on '… 포인트입니다.' label. Sample scores pass (mean 16.5, min 16); ② and ③ clean."
+  "pass": true,
+  "problems": []
 }
