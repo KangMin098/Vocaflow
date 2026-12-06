@@ -47,7 +47,7 @@
 .primaryBig:disabled { opacity: .4; }
 .firstStep { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 15px; font-weight: 600; }
 .firstStep > span { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--t1); color: var(--bg); font-size: 12.5px; }
-.judgeWrap[data-first='true'] fieldset:first-of-type button[aria-pressed] { border: 1.5px solid var(--t1); color: var(--t1); }
+.judgeWrap[data-first='true'] fieldset:first-of-type button[aria-pressed], .judgeWrap[data-first='true'] fieldset:first-of-type button[role='radio'] { border: 1.5px solid var(--t1); color: var(--t1); }
 /* 문장 막대 — 칸마다 테두리 상자를 두지 않는다(누른 것만 테두리) */
 .judgeWrap button[data-testid^='judge-sentence-'] { border-color: transparent; background: transparent; }
 .judgeWrap button[data-testid^='judge-sentence-']:hover, .judgeWrap button[data-testid^='judge-sentence-'][aria-pressed='true'] { border-color: var(--t1); }

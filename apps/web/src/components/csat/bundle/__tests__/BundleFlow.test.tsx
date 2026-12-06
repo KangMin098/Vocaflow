@@ -168,10 +168,26 @@ async function toFirstItem() {
   await press('bundle-start')
   await until('bundle-item-0')
 }
+/** 선지 · 확신은 라디오 묶음 — Tab 으로 묶음의 정지점(하나뿐) 에 들어가 화살표로 옮겨 고른다 */
+async function choose(id: string) {
+  const target = await until(id)
+  const group = target.closest('[role="radiogroup"]')!
+  const stops = [...group.querySelectorAll<HTMLElement>('[role="radio"]')].filter((r) => r.tabIndex === 0)
+  expect(stops).toHaveLength(1)
+  stops[0].focus()
+  const key = async (k: string) => {
+    await act(async () => { document.activeElement!.dispatchEvent(new KeyboardEvent('keydown', { key: k, bubbles: true })) })
+  }
+  await key('Home')
+  for (let i = 0; i < 5 && document.activeElement !== target; i++) await key('ArrowDown')
+  expect(document.activeElement).toBe(target)
+  expect(target.getAttribute('aria-checked')).toBe('true')
+  await flush()
+}
 async function judge(choice: number, sentence: number, confidence: 'sure' | 'unsure' | 'guess' | null) {
-  await press(`judge-choice-${choice}`)
+  await choose(`judge-choice-${choice}`)
   await press(`judge-sentence-${sentence}`)
-  if (confidence) await press(`judge-confidence-${confidence}`)
+  if (confidence) await choose(`judge-confidence-${confidence}`)
   await press('judge-submit')
 }
 /** 같이 가는 강의를 끝까지 — 멈춤 둘(고르기 · 짚기)에 답하며 */
@@ -364,8 +380,8 @@ describe('원문 곁판', () => {
     await until('bundle-item-0')
     expect(q('bundle-paper')).not.toBeNull()
     await press('paper-pick')
-    await press('judge-choice-2')
-    await press('judge-confidence-sure')
+    await choose('judge-choice-2')
+    await choose('judge-confidence-sure')
     await press('judge-submit')
     await until('bundle-fast')
     expect(calls.find((c) => c.url === '/api/csat/item/2026-18/answer')?.body).toMatchObject({ choice: 2, evidenceSentence: 5 })
@@ -389,8 +405,8 @@ describe('원문 곁판', () => {
       expect(q('bundle-paper')).toBeNull()
       expect(q('judge-hint')!.textContent).toContain('시험지 없이')
       await press('judge-sentence-5')
-      await press('judge-choice-2')
-      await press('judge-confidence-sure')
+      await choose('judge-choice-2')
+      await choose('judge-confidence-sure')
       await press('judge-submit')
       await until('bundle-fast')
       expect(calls.find((c) => c.url === '/api/csat/item/2026-18/answer')?.body).toMatchObject({ choice: 2, evidenceSentence: 5 })
@@ -419,7 +435,7 @@ describe('전이 결과 — 실선은 서버가 판정한 근거', () => {
     document.body.appendChild(host)
     root = createRoot(host)
     act(() => root!.render(<TransferItem bundleId="purpose-01" item={BUNDLE.items[2]} onDone={() => {}} />))
-    await press('judge-choice-2')
+    await choose('judge-choice-2')
     await press('judge-sentence-3')
     await press('judge-submit')
     await until('bundle-transfer-result')

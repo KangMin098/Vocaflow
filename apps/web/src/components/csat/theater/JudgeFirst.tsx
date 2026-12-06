@@ -11,7 +11,7 @@
 // 낱말은 종이 응답지 표시와 같다(sure · unsure · guess). 시험 기록에서 온 진입에는 묻지 않는다 — 서버가 응답지의 표시를 그대로 옮긴다(S7 §1).
 // 응답지에 남긴 표시(헷갈림 · 찍음 · 시간이 없어 못 풂)는 **사실 그대로 한 줄로** 보여 준다(S8) — 다시 고르게 하지 않는다. 표시가 없으면(sure) 아무 말도 하지 않는다.
 
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
 
 import { CIRCLED } from '@/lib/csat/theater'
 
@@ -55,6 +55,56 @@ function StepNo({ n, invert = false }: { n: number; invert?: boolean }) {
     <span className={styles.stepNo} data-invert={invert} aria-hidden="true">
       {n}
     </span>
+  )
+}
+
+/**
+ * 선지 · 확신을 **라디오 묶음 하나**로 — Tab 정지점은 묶음마다 1개(고른 것, 없으면 첫 칸) · 위아래/좌우 화살표로 옮기며 고르고 Home/End 로 끝으로 간다
+ * (실화면 시범 PROCESS_PILOT §8 — 단추마다 Tab 이 서서 판단까지 Tab 25회 이상). 누르기(클릭 · Space · Enter)는 예전처럼 같은 칸을 다시 누르면 풀린다.
+ */
+function RadioRow<T extends string | number>({ label, options, value, disabled, onChange }: {
+  label: string
+  options: { value: T; text: string; aria?: string; testid: string; className?: string }[]
+  value: T | null
+  disabled: boolean
+  onChange: (v: T | null) => void
+}) {
+  const refs = useRef<(HTMLButtonElement | null)[]>([])
+  const current = options.findIndex((o) => o.value === value)
+  const stop = current >= 0 ? current : 0
+  const onKey = (e: KeyboardEvent<HTMLButtonElement>, i: number) => {
+    const last = options.length - 1
+    const next = e.key === 'ArrowDown' || e.key === 'ArrowRight' ? (i === last ? 0 : i + 1)
+      : e.key === 'ArrowUp' || e.key === 'ArrowLeft' ? (i === 0 ? last : i - 1)
+      : e.key === 'Home' ? 0
+      : e.key === 'End' ? last
+      : null
+    if (next == null) return
+    e.preventDefault()
+    onChange(options[next].value)
+    refs.current[next]?.focus()
+  }
+  return (
+    <div className={styles.gateRow} role="radiogroup" aria-label={label} aria-disabled={disabled || undefined}>
+      {options.map((o, i) => (
+        <button
+          key={String(o.value)}
+          ref={(el) => { refs.current[i] = el }}
+          type="button"
+          role="radio"
+          aria-checked={value === o.value}
+          aria-label={o.aria}
+          tabIndex={i === stop ? 0 : -1}
+          className={o.className}
+          disabled={disabled}
+          onClick={() => onChange(value === o.value ? null : o.value)}
+          onKeyDown={(e) => onKey(e, i)}
+          data-testid={o.testid}
+        >
+          {o.text}
+        </button>
+      ))}
+    </div>
   )
 }
 
@@ -156,21 +206,13 @@ export function JudgeFirst({
 
       <fieldset className={styles.gateField}>
         <legend>{steps ? <StepNo n={1} /> : null}{fromExam ? '시험에서 고른 답' : '답'}</legend>
-        <div className={styles.gateRow}>
-          {[1, 2, 3, 4, 5].map((n) => (
-            <button
-              key={n}
-              type="button"
-              aria-pressed={picked === n}
-              aria-label={`${n}번 선지`}
-              disabled={fromExam || pending}
-              onClick={() => setChoice(choice === n ? null : n)}
-              data-testid={`judge-choice-${n}`}
-            >
-              {CIRCLED[n]}
-            </button>
-          ))}
-        </div>
+        <RadioRow
+          label={fromExam ? '시험에서 고른 답' : '답 선지'}
+          options={[1, 2, 3, 4, 5].map((n) => ({ value: n, text: CIRCLED[n], aria: `${n}번 선지`, testid: `judge-choice-${n}` }))}
+          value={picked}
+          disabled={fromExam || pending}
+          onChange={setChoice}
+        />
         {fromExam && examMark && examMark !== 'sure' ? (
           <p className={`${styles.judgeHint} break-keep`} data-testid="judge-exam-mark" data-mark={examMark}>
             응답지에 「{EXAM_MARK[examMark]}」 으로 표시한 문항이에요.
@@ -266,13 +308,13 @@ export function JudgeFirst({
       {!fromExam && phase === 'practice' ? (
         <fieldset className={styles.gateField}>
           <legend className="break-keep">{steps ? <StepNo n={3} /> : null}이 답에 얼마나 확신하나요 (고르지 않아도 돼요)</legend>
-          <div className={styles.gateRow}>
-            {CONFIDENCE.map((c) => (
-              <button key={c.value} type="button" className={styles.gateWord} aria-pressed={confidence === c.value} disabled={pending} onClick={() => setConfidence(confidence === c.value ? null : c.value)} data-testid={`judge-confidence-${c.value}`}>
-                {c.label}
-              </button>
-            ))}
-          </div>
+          <RadioRow
+            label="확신"
+            options={CONFIDENCE.map((c) => ({ value: c.value, text: c.label, testid: `judge-confidence-${c.value}`, className: styles.gateWord }))}
+            value={confidence}
+            disabled={pending}
+            onChange={setConfidence}
+          />
         </fieldset>
       ) : null}
 
