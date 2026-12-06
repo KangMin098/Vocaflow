@@ -1,13 +1,17 @@
 // apps/web/src/lib/csat/__tests__/takeaway.test.ts
 //
-// 가져갈 한 줄(지시문 6 §5)의 정본 계약 — 교수 계약과 같은 26유형 · 묶음 후렴과 글자까지 같음 · 「단,」 없는 한 줄 금지 ·
-// 비울 낱말은 한 줄 안에 한 번씩 · 내 기준 노트에 사례 문장이 붙는다.
+// 가져갈 한 줄(지시문 6 §5)의 정본 계약 — 원장(기준 v2.2 takeaway 칸)만 읽는다 · 교수 계약과 같은 26유형 ·
+// 묶음 강의 후렴 · 문항 강의 맺음과 글자까지 같음 · 「단,」 은 조건문 · 비울 낱말은 한 줄 안에 한 번씩 ·
+// 옛 v1 한 줄로 저장된 내 기준도 유형으로 읽힌다 · 내 기준 노트에 사례 문장이 붙는다.
+import fs from 'node:fs'
+import path from 'node:path'
 import { describe, expect, it } from 'vitest'
 
 import { bankOf } from '@/components/csat/bundle/Takeaway'
 import { criterionViewOf } from '../criteria/my-criteria'
 import { TEACHING_MODELS } from '../teaching-contract'
-import { lineParts, TAKEAWAYS, takeawayOf } from '../takeaway'
+import built from '../method/ledger/criteria.json'
+import { isTakeawayLine, LEGACY_V1_LINES, lineParts, TAKEAWAYS, takeawayOf, takeawayTypesOfLine } from '../takeaway'
 
 import blank from '../bundles/blank-01.lecture.json'
 import gist from '../bundles/gist-01.lecture.json'
@@ -32,8 +36,19 @@ const BUNDLES = [
 ] as const
 
 describe('가져갈 한 줄 — 정본', () => {
-  it('교수 계약과 같은 26유형이 모두 한 줄과 「단,」 을 갖는다', () => {
+  it('교수 계약과 같은 26유형이 모두 원장에서 한 줄과 「단,」 을 받는다(손 글자 대체 없음)', () => {
+    // 원장에 takeaway 가 빠진 유형이 있으면 여기서 실패한다 — 옛 글자로 메우지 않는다
     expect(Object.keys(TAKEAWAYS).sort()).toEqual(Object.keys(TEACHING_MODELS).sort())
+    const types = built.types as Record<string, { takeaway?: { line: string; but: string } }>
+    for (const id of Object.keys(TEACHING_MODELS)) {
+      expect(types[id]?.takeaway, id).toBeDefined()
+      expect(TAKEAWAYS[id].line, id).toBe(types[id].takeaway!.line)
+      expect(TAKEAWAYS[id].but, id).toBe(types[id].takeaway!.but)
+      // 조건 없는 요령 금지 — 「…면, …」 · 「…도, …」
+      expect(TAKEAWAYS[id].but, id).toMatch(/(면|도), /)
+      // 새 한 줄은 옛 v1 한 줄이 아니다
+      expect(LEGACY_V1_LINES[TAKEAWAYS[id].line], id).toBeUndefined()
+    }
     expect(Object.keys(TAKEAWAYS)).toHaveLength(26)
     for (const [id, t] of Object.entries(TAKEAWAYS)) {
       expect(t.line.trim(), id).not.toBe('')
@@ -54,6 +69,45 @@ describe('가져갈 한 줄 — 정본', () => {
       expect(t.line, def.typeId).toBe(lecture.refrain)
       expect(t.fill, def.typeId).toBeDefined()
     }
+  })
+
+  it('후렴 = 한 줄 — 모든 묶음 강의의 후렴 · 맺음, 모든 문항 강의의 맺음이 그 유형의 새 한 줄이고 옛 v1 글자는 남지 않는다', () => {
+    const dir = path.resolve(__dirname, '..')
+    const legacy = new Set(Object.keys(LEGACY_V1_LINES))
+    const legacyCores = new Set([...legacy].map((l) => l.slice(0, l.indexOf('. ') + 1)))
+    const strings = (v: unknown, out: string[] = []): string[] => {
+      if (typeof v === 'string') out.push(v)
+      else if (Array.isArray(v)) v.forEach((x) => strings(x, out))
+      else if (v && typeof v === 'object') Object.values(v).forEach((x) => strings(x, out))
+      return out
+    }
+    const allLines = new Set(Object.values(TAKEAWAYS).map((t) => t.line))
+    for (const f of fs.readdirSync(path.join(dir, 'bundles')).filter((x) => x.endsWith('.lecture.json'))) {
+      const lec = JSON.parse(fs.readFileSync(path.join(dir, 'bundles', f), 'utf8'))
+      const def = JSON.parse(fs.readFileSync(path.join(dir, 'bundles', f.replace('.lecture', '')), 'utf8'))
+      const line = takeawayOf(def.typeId)!.line
+      expect(lec.refrain, f).toBe(line)
+      for (const s of strings(lec)) {
+        expect(legacy.has(s) || legacyCores.has(s), `${f}: ${s}`).toBe(false)
+        if (allLines.has(s)) expect(s, f).toBe(line)
+      }
+    }
+    let endings = 0
+    for (const f of fs.readdirSync(path.join(dir, 'items')).filter((x) => x.endsWith('.json'))) {
+      const j = JSON.parse(fs.readFileSync(path.join(dir, 'items', f), 'utf8')) as { items: Record<string, { type_id: string; lecture?: unknown }> }
+      for (const [id, it] of Object.entries(j.items)) {
+        if (!it.lecture) continue
+        const t = takeawayOf(it.type_id)!
+        for (const s of strings(it.lecture)) {
+          expect(legacy.has(s) || legacyCores.has(s), `${id}: ${s}`).toBe(false)
+          if (allLines.has(s)) {
+            expect(s, id).toBe(t.line)
+            endings++
+          }
+        }
+      }
+    }
+    expect(endings).toBeGreaterThan(600)
   })
 
   it('비울 두 낱말은 한 줄 안에 한 번씩만 나오고, 틀린 조각은 정답 조각과 겹치지 않으며 왜 아닌지 한 문장을 갖는다', () => {
@@ -78,7 +132,7 @@ describe('가져갈 한 줄 — 정본', () => {
   it('한 줄 조각 — 비운 곳만 빈칸, 이어 붙이면 원래 한 줄', () => {
     const t = takeawayOf('R-PURPOSE')!
     const both = lineParts(t.line, t.fill!.holes)
-    expect(both.filter((p) => p.kind === 'hole').map((p) => p.text)).toEqual(['시키는 일', '목적어'])
+    expect(both.filter((p) => p.kind === 'hole').map((p) => p.text)).toEqual(['바라는 일', '시키는 행동'])
     expect(both.map((p) => p.text).join('')).toBe(t.line)
     const one = lineParts(t.line, t.fill!.holes, [0])
     expect(one.filter((p) => p.kind === 'hole')).toHaveLength(1)
@@ -88,11 +142,11 @@ describe('가져갈 한 줄 — 정본', () => {
   it('낱말 조각 — 비운 곳의 정답 조각과 틀린 조각이 섞여 있고, 떠올리기는 한 곳의 정답만 싣는다', () => {
     const t = takeawayOf('R-PURPOSE')!
     const full = bankOf(t, [0, 1])
-    expect(full).toEqual(expect.arrayContaining(['시키는 일', '목적어', '많이 나온 일']))
-    expect(full[0]).not.toBe('시키는 일')
+    expect(full).toEqual(expect.arrayContaining(['바라는 일', '시키는 행동', '많이 나온 일']))
+    expect(full[0]).not.toBe('바라는 일')
     const recall = bankOf(t, [0])
-    expect(recall).toContain('시키는 일')
-    expect(recall).not.toContain('목적어')
+    expect(recall).toContain('바라는 일')
+    expect(recall).not.toContain('시키는 행동')
   })
 
   it('내 기준 노트 — 한 줄 + 그 한 줄을 만난 문항 목록이 사례 문장과 함께', () => {
@@ -102,12 +156,21 @@ describe('가져갈 한 줄 — 정본', () => {
   })
 })
 
-describe('가져갈 한 줄 — 원장에 갈래 · 조건이 없는 유형의 손 「단,」', () => {
-  // R-BLANK2 · R-IMPLY · R-TOPIC · X-BLANK2 는 원장(기준 v2.2)에 branches · conditions 가 없어 손으로 쓴 「단,」 이 그대로 쓰인다.
-  // 조건 없는 요령이 되지 않게 조건 꼴(「~면,」 · 「~도,」)이어야 한다.
-  it.each(['R-BLANK2', 'R-IMPLY', 'R-TOPIC', 'X-BLANK2'])('%s — 손 「단,」 이 조건 꼴로 남는다', (id) => {
-    const t = takeawayOf(id)!
-    expect(t.but).toBe(TAKEAWAYS[id].but)
-    expect(t.but).toMatch(/(면|도), /)
+describe('가져갈 한 줄 — 옛 v1 한 줄로 저장된 내 기준', () => {
+  // 17:55 결정으로 한 줄 글자가 바뀌었다. 저장 기록은 지우거나 옮기지 않고, 옛 글자를 유형으로 읽어 같은 묶음에 둔다.
+  it('옛 v1 한 줄은 여전히 가져갈 한 줄로 읽히고 유형을 돌려준다', () => {
+    expect(takeawayTypesOfLine('이미 일어난 일은 배경, 시키는 일이 목적. 선지에서는 동사 하나, 목적어 하나.')).toEqual(['R-PURPOSE'])
+    expect(takeawayTypesOfLine('빈칸은 지문에 이미 있는 말을 다시 말한 자리. 넣어 읽어 그 말과 같은 뜻인지 본다.')).toEqual(['R-BLANK', 'X-BLANK'])
+    for (const [line, ids] of Object.entries(LEGACY_V1_LINES)) {
+      expect(isTakeawayLine(line), line).toBe(true)
+      for (const id of ids) expect(TAKEAWAYS[id], id).toBeDefined()
+    }
+    // 26유형 모두 옛 줄 표에 있다(저장 기록이 어느 유형이든 갈 곳이 있다)
+    expect(new Set(Object.values(LEGACY_V1_LINES).flat()).size).toBe(26)
+  })
+
+  it('새 한 줄은 그 유형 하나로, 한 줄이 아닌 글은 빈 배열', () => {
+    expect(takeawayTypesOfLine(takeawayOf('R-PURPOSE')!.line)).toEqual(['R-PURPOSE'])
+    expect(isTakeawayLine('내가 쓴 다른 기준')).toBe(false)
   })
 })

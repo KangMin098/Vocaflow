@@ -1,10 +1,11 @@
 // scripts/csat/method/m5/build-ledger.mjs
 // M5 원장 기입(INBOX 2026-12-06 16:05 §1): 관문 통과 기준 v2.2(docs 작업본)에서 학습자 칸만 걷어 빌드 원장을 만든다.
-//   입력  docs/csat-learner/method/criteria-v2.2.json · docs/csat-learner/method/analysis-overlay/*.json(README · schema 제외)
+//   입력  docs/csat-learner/method/criteria-v2.2.json · docs/csat-learner/method/takeaway-v2.json(가져갈 한 줄 — INBOX 17:55) · docs/csat-learner/method/analysis-overlay/*.json(README · schema 제외)
 //   출력  apps/web/src/lib/csat/method/ledger/criteria.json · apps/web/src/lib/csat/method/ledger/overlay.json
 //   남기는 칸: essence.text · entry.{text, alt.text, branches[].{ask, then_method_index}, otherwise.then_method_index}
 //             · method[].{step, group} · conditions[].{when, then} · lure_questions[].{ask, group} · myths[].{myth, verdict}
 //             · neighbor.{types, split} · provisional(extra.provisional)
+//             · takeaway.{core, method, line, but, fill?}(takeaway-v2.json — line = core + ' ' + method 를 여기서 짓는다)
 //   버리는 칸(내부 전용 — SURFACE_MAP 「원장 위치」): n · pct · ids · basis · v1 · v2 · weak · why_changed · roots · extra · myths[].numbers/note
 //             · dropped/absorbed_conditions · from_conditions · count_basis
 //   재실행 안전: 같은 입력이면 같은 출력(키 순서 고정). `--check` 는 파일을 쓰지 않고 다르면 exit 1.
@@ -18,9 +19,12 @@ const ROOT = path.resolve(D, '../../../..')
 const SRC = 'docs/csat-learner/method/criteria-v2.2.json'
 const OVERLAY_DIR = 'docs/csat-learner/method/analysis-overlay'
 const OUT_DIR = 'apps/web/src/lib/csat/method/ledger'
+const TAKEAWAY_SRC = 'docs/csat-learner/method/takeaway-v2.json'
 
 const raw = fs.readFileSync(path.join(ROOT, SRC), 'utf8')
 const src = JSON.parse(raw)
+const takeawayRaw = fs.readFileSync(path.join(ROOT, TAKEAWAY_SRC), 'utf8')
+const takeawaySrc = JSON.parse(takeawayRaw).types ?? {}
 const str = (v) => (typeof v === 'string' && v.trim() ? v.trim() : null)
 const arr = (v) => (Array.isArray(v) ? v : [])
 const idx = (v) => arr(v).filter((n) => Number.isInteger(n) && n >= 0)
@@ -32,6 +36,42 @@ const learner = (where, v) => {
   const s = str(v)
   if (s) for (const re of LEAK) if (re.test(s)) leaks.push(`${where}: ${s}`)
   return s
+}
+
+// 가져갈 한 줄(takeaway-v2) — 마디마다 한글 20음절 이하 · 틀 낱말 금지 · 「단,」 은 조건문 · 비울 낱말은 한 줄에 한 번씩
+const takeawayProblems = []
+function takeawayOf(id) {
+  const t = takeawaySrc[id]
+  const core = learner(`${id}.takeaway.core`, t?.core)
+  const method = learner(`${id}.takeaway.method`, t?.method)
+  const but = learner(`${id}.takeaway.but`, t?.but)
+  if (!core || !method || !but) {
+    takeawayProblems.push(`${id}: takeaway core · method · but 중 빈 칸`)
+    return null
+  }
+  const line = `${core} ${method}`
+  for (const part of [core, method]) {
+    if (part.replace(/[^가-힣]/g, '').length > 20) takeawayProblems.push(`${id}: 마디가 20음절을 넘는다 — ${part}`)
+    if (/기준|누적/.test(part)) takeawayProblems.push(`${id}: 틀 낱말 — ${part}`)
+  }
+  if (!/(면|도), /.test(but)) takeawayProblems.push(`${id}: 「단,」 이 조건문이 아니다 — ${but}`)
+  const out = { core, method, line, but }
+  if (t.fill) {
+    const holes = arr(t.fill.holes).map(str)
+    if (holes.length !== 2 || !holes[0] || !holes[1]) takeawayProblems.push(`${id}: fill.holes 는 두 개`)
+    else {
+      if (!core.includes(holes[0]) || !method.includes(holes[1])) takeawayProblems.push(`${id}: 비울 낱말 자리(본질 · 방법)`)
+      for (const h of holes) if (line.split(h).length !== 2) takeawayProblems.push(`${id}: 비울 낱말 「${h}」 이 한 줄에 한 번이 아니다`)
+    }
+    const decoys = arr(t.fill.decoys).flatMap((d, i) => {
+      const text = learner(`${id}.takeaway.fill.decoys[${i}].text`, d?.text)
+      const why = learner(`${id}.takeaway.fill.decoys[${i}].why`, d?.why)
+      return text && why ? [{ text, why }] : []
+    })
+    if (decoys.length < 2) takeawayProblems.push(`${id}: 틀린 조각 둘 이상`)
+    out.fill = { holes, decoys }
+  }
+  return out
 }
 
 const types = {}
@@ -70,8 +110,13 @@ for (const id of Object.keys(src.types).sort()) {
     myths: arr(t.myths).flatMap((m) => (str(m?.myth) && str(m?.verdict) ? [{ myth: str(m.myth), verdict: str(m.verdict) }] : [])),
   }
   if (str(t.neighbor?.split)) out.neighbor = { types: arr(t.neighbor.types).filter((x) => typeof x === 'string'), split: str(t.neighbor.split) }
+  out.takeaway = takeawayOf(id)
   if (t.extra?.provisional === true) out.provisional = true
   types[id] = out
+}
+if (takeawayProblems.length) {
+  console.error(`가져갈 한 줄 ${takeawayProblems.length}곳:\n${takeawayProblems.join('\n')}`)
+  process.exit(1)
 }
 if (leaks.length) {
   console.error(`학습자 칸에 내부 표지 ${leaks.length}곳:\n${leaks.join('\n')}`)
@@ -83,6 +128,8 @@ const ledger = {
     version: str(src._meta?.version) ?? 'unknown',
     from: SRC,
     from_sha256: crypto.createHash('sha256').update(raw).digest('hex'),
+    takeaway_from: TAKEAWAY_SRC,
+    takeaway_sha256: crypto.createHash('sha256').update(takeawayRaw).digest('hex'),
     script: 'scripts/csat/method/m5/build-ledger.mjs',
     note: '빌드 생성물 — 손으로 고치지 않는다. 내부 칸(n · pct · ids · basis · weak · extra · myths 수치)은 걷어 냈다.',
   },

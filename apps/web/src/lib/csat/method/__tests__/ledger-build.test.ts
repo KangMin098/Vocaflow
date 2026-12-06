@@ -7,7 +7,7 @@ import { describe, expect, it } from 'vitest'
 import built from '../ledger/criteria.json'
 import { ACTIVE_LEDGER, getCriteria } from '../ledger'
 import { ACTIVE_OVERLAY, analysisWithOverlay } from '../overlay'
-import { ledgerBut, TAKEAWAYS, takeawayOf } from '../../takeaway'
+import { TAKEAWAYS, takeawayOf } from '../../takeaway'
 import { TEACHING_MODELS, teachingModelOf } from '../../teaching-contract'
 
 const ROOT = path.resolve(__dirname, '../../../../../../..')
@@ -59,17 +59,20 @@ describe('화면 원천이 원장에서 온다', () => {
     }
   })
 
-  it('가져갈 한 줄: 「단,」 은 원장의 조건(물음 — 할 일)이고, 한 줄 · 채우기 · 후렴은 그대로다', () => {
+  it('가져갈 한 줄: 한 줄 · 「단,」 · 채우기가 모두 원장 takeaway 칸에서 온다(INBOX 17:55)', () => {
+    const types = built.types as Record<string, { takeaway?: { core: string; method: string; line: string; but: string; fill?: unknown } }>
     for (const id of TYPES) {
       const t = takeawayOf(id)!
-      expect(t.line, id).toBe(TAKEAWAYS[id].line)
-      expect(t.fill, id).toEqual(TAKEAWAYS[id].fill)
+      const k = types[id].takeaway!
+      expect(k, id).toBeDefined()
+      expect(t.line, id).toBe(k.line)
+      expect(k.line, id).toBe(`${k.core} ${k.method}`)
+      expect(t.but, id).toBe(k.but)
+      expect(t.fill, id).toEqual(k.fill)
+      expect(t, id).toMatchObject(TAKEAWAYS[id])
       expect(t.criteria?.essence, id).toBe(getCriteria(id)!.essence)
-      // 조건 없는 요령 금지 — 원장 조건은 언제나 「조건 — 할 일」 꼴. 원장에 조건 · 갈래가 없는 유형만 손으로 쓴 「단,」
-      const fromLedger = ledgerBut(getCriteria(id)!)
-      if (fromLedger) expect(t.but, id).toBe(fromLedger)
-      else expect(t.but, id).toBe(TAKEAWAYS[id].but)
-      expect(t.but, id).toMatch(fromLedger ? / — / : /,/)
+      // 조건 없는 요령 금지
+      expect(t.but, id).toMatch(/(면|도), /)
     }
   })
 
