@@ -43,19 +43,22 @@ const BTN = `inline-flex min-h-[44px] items-center justify-center rounded-[var(-
 export function CoverWithArt({
   spec,
   artUrl,
+  needsScrim = false,
   width,
   label,
 }: {
   spec: CoverSpec | null
   artUrl: string | null
+  /** 검사가 잡은 대비 미달 — 글자 자리에 종이색 판(`artPlate.needsScrim`). */
+  needsScrim?: boolean
   width: number
   label?: string
 }) {
   const svg = useMemo(() => {
     if (!spec) return null
     // 합성기(팀원 D · `CoverSpec.artPlate`)가 그림 판을 신원 층 아래에 깐다 — 조판·매대와 같은 함수.
-    return coverSvg(artUrl ? { ...spec, artPlate: { url: artUrl } } : spec, width)
-  }, [spec, artUrl, width])
+    return coverSvg(artUrl ? { ...spec, artPlate: { url: artUrl, needsScrim } } : spec, width)
+  }, [spec, artUrl, needsScrim, width])
   const overlay = artUrl != null && (svg == null || !svg.includes(artUrl))
   return (
     <span
@@ -299,7 +302,7 @@ function SeriesRowView({
                 on ? 'border-[var(--p)] bg-[color-mix(in_srgb,var(--p)_10%,transparent)]' : 'border-[var(--bd)] hover:bg-[var(--bg2)]'
               }`}
             >
-              <CoverWithArt spec={c.coverSpec} artUrl={c.appliedUrl} width={44} />
+              <CoverWithArt spec={c.coverSpec} artUrl={c.appliedUrl} needsScrim={c.appliedNeedsScrim} width={44} />
               <span className="font-mono text-[10.5px] text-[var(--t1)]">{c.label}</span>
               <StateTag state={c.state} />
               {c.briefStale && <span className="text-[10px] text-[#B5803A]">브리프 낡음</span>}
@@ -357,7 +360,7 @@ function PickPanel({
         <ul className="grid grid-cols-3 gap-2" aria-label="후보">
           {cell.candidates.map((c, i) => (
             <li key={c.id} className="flex flex-col gap-1">
-              <CoverWithArt spec={cell.coverSpec} artUrl={c.url} width={140} label={`후보 ${i + 1}`} />
+              <CoverWithArt spec={cell.coverSpec} artUrl={c.url} needsScrim={c.needsScrim} width={140} label={`후보 ${i + 1}`} />
               <span className="text-[11px] font-[600]" style={{ color: c.passed === false ? '#9C3A30' : c.passed ? '#2E7D5A' : '#8A8278' }}>
                 {c.passed === false ? '✕ 탈락' : c.passed ? '✓ 검사 통과' : '? 검사 전'}
                 {c.current ? ' · 지금 붙음' : ''}
@@ -405,7 +408,7 @@ function PickPanel({
         ) : (
           <div className="flex flex-wrap gap-1.5">
             {neighbours.map((n) => (
-              <CoverWithArt key={n.targetKey} spec={n.coverSpec} artUrl={n.appliedUrl} width={56} label={n.title} />
+              <CoverWithArt key={n.targetKey} spec={n.coverSpec} artUrl={n.appliedUrl} needsScrim={n.appliedNeedsScrim} width={56} label={n.title} />
             ))}
           </div>
         )}

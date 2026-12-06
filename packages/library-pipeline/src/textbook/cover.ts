@@ -471,6 +471,55 @@ export function coverTextZones(spec: CoverSpec, width: number = COVER_LIST_WIDTH
   return markId ? brandCoverParts(spec, markId, width, {}).zones : []
 }
 
+/** 그림 판이 놓이는 상자(viewBox 좌표) — `<image preserveAspectRatio="xMidYMid slice">` 의 자리. */
+interface ArtBox {
+  x: number
+  y: number
+  w: number
+  h: number
+}
+
+/** 그림 판 원본 위의 비율 좌표(0–1) — 자동 검사(`cover-art-checks.mjs` runChecks 의 textZones)가 받는 꼴. */
+export interface ArtPlateZone {
+  id: CoverTextZone['id']
+  x: number
+  y: number
+  w: number
+  h: number
+}
+
+/**
+ * **그림 판 위 글자 자리 → 그림 원본 비율 좌표.** 표지는 그림을 윗면 상자에 `xMidYMid slice` 로 채우므로
+ * (가로를 맞추고 위아래를 잘라 가운데 정렬), 같은 계산으로 viewBox 의 `over:'art'` 자리를 원본 위로 되돌린다.
+ * 원본 밖(잘린 부분)으로 나가는 부분은 0–1 로 자른다. 그림 판을 받지 않는 권이면 빈 배열.
+ */
+export function artPlateTextZones(
+  spec: CoverSpec,
+  plate: { width: number; height: number },
+  width: number = COVER_LIST_WIDTH,
+): ArtPlateZone[] {
+  const markId = spec.line != null ? coverMarkId(spec) : null
+  if (!markId || !(plate.width > 0) || !(plate.height > 0)) return []
+  const { zones, artBox } = brandCoverParts(spec, markId, width, {})
+  const s = Math.max(artBox.w / plate.width, artBox.h / plate.height)
+  const dw = plate.width * s
+  const dh = plate.height * s
+  const ox = artBox.x + (artBox.w - dw) / 2
+  const oy = artBox.y + (artBox.h - dh) / 2
+  const c = (n: number): number => Math.min(1, Math.max(0, n))
+  const r4 = (n: number): number => Math.round(n * 1e4) / 1e4
+  return zones
+    .filter((z) => z.over === 'art')
+    .map((z) => {
+      const x0 = c((z.x - ox) / dw)
+      const y0 = c((z.y - oy) / dh)
+      const x1 = c((z.x + z.w - ox) / dw)
+      const y1 = c((z.y + z.h - oy) / dh)
+      return { id: z.id, x: r4(x0), y: r4(y0), w: r4(x1 - x0), h: r4(y1 - y0) }
+    })
+    .filter((z) => z.w > 0 && z.h > 0)
+}
+
 export interface CoverTextZone {
   /** head = 브랜드·시리즈·주제 줄 · chip = 대상 칩 · role = 기본/선행 · volume = 권 번호 · depth = 사다리 띠 */
   id: 'head' | 'chip' | 'role' | 'volume' | 'depth'
@@ -487,7 +536,7 @@ function brandCoverParts(
   markId: MarkedBrandId,
   width: number,
   opts: CoverOptions,
-): { svg: string; zones: CoverTextZone[] } {
+): { svg: string; zones: CoverTextZone[]; artBox: ArtBox } {
   const W = Math.round(width)
   const H = Math.round(width / COVER_RATIO)
   const pad = Math.max(7, Math.round(W * 0.1))
@@ -619,5 +668,5 @@ function brandCoverParts(
     depthMark(spec, x0, H - pad, avail, spec.pending ? 'var(--bd, #E0DBD0)' : onBand, H),
     `</svg>`,
   ].join('')
-  return { svg, zones }
+  return { svg, zones, artBox: { x: spineW + 0.5, y: 0.5, w: W - spineW - 1, h: bandTop - 0.5 } }
 }

@@ -20,6 +20,7 @@ import { assembleVolumeBrief, brandGrammarText } from './cover-brief-adapter'
 import {
   checkFacts,
   countStates,
+  coverNeedsScrim,
   isMissingTable,
   judgeCoverCell,
   volumeTargetKey,
@@ -44,6 +45,8 @@ export interface CoverCandidateView {
   metrics: [string, string][]
   reasons: string[]
   picked: boolean
+  /** 검사가 그림 위 글자 자리의 대비 미달을 잡았다 — 합성 때 종이색 판을 깐다. */
+  needsScrim: boolean
   /** 지금 이 물건에 붙어 있는 후보인가. */
   current: boolean
 }
@@ -57,6 +60,8 @@ export interface CoverCellView {
   /** 교재 권만 — 코드 신원 층 사양. 도서 등은 null(그림만 보인다). */
   coverSpec: CoverSpec | null
   appliedUrl: string | null
+  /** 붙은 그림의 needsScrim — 표지 합성(`artPlate.needsScrim`)에 그대로 넘긴다. */
+  appliedNeedsScrim: boolean
   provisional: boolean | null
   holdReason: string | null
   lastError: string | null
@@ -162,7 +167,9 @@ export async function loadTextbookCoverBoard(now: number = Date.now()): Promise<
     candRows = [...seen.values()]
   }
 
-  const urlOf = (path: string) => db.storage.from(COVER_BUCKET).getPublicUrl(path).data.publicUrl
+  // 저장 키는 날 것(`seriesId:step`)이다 — getPublicUrl 이 인코딩한다. 초기 견본 45행은 인코딩된 키(`%3A`)로
+  // 남아 있어 한 번 풀어 둔다(이중 인코딩 → 400). 날 키에는 영향이 없다.
+  const urlOf = (path: string) => db.storage.from(COVER_BUCKET).getPublicUrl(decodeURIComponent(path)).data.publicUrl
   const ordersByTarget = new Map<string, CoverOrderRow[]>()
   for (const o of orderRows) ordersByTarget.set(o.target_key, [...(ordersByTarget.get(o.target_key) ?? []), o])
   const appliedByTarget = new Map(appliedRows.map((a) => [a.target_key, a]))
@@ -204,6 +211,7 @@ export async function loadTextbookCoverBoard(now: number = Date.now()): Promise<
           metrics: f.metrics,
           reasons: f.reasons,
           picked: c.picked_at != null,
+          needsScrim: coverNeedsScrim(c.checks),
           current: ap?.candidate_id === c.id,
         }
       }
@@ -233,6 +241,7 @@ export async function loadTextbookCoverBoard(now: number = Date.now()): Promise<
           status: 'ready',
         }),
         appliedUrl: apCand ? urlOf(apCand.storage_path) : null,
+        appliedNeedsScrim: apCand ? coverNeedsScrim(apCand.checks) : false,
         provisional: ap ? ap.provisional : null,
         holdReason: held?.hold_reason ?? (brief?.legacy ? '개정 결정 필요' : null),
         lastError: lastErr?.last_error ?? null,

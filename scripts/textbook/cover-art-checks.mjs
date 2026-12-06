@@ -95,7 +95,7 @@ export function dominantHue(bitmap, step = 4) {
   return { hue: +hue.toFixed(1), spread: +Math.sqrt(spread / w).toFixed(1), saturatedShare: +(total / Math.ceil(height / step) / Math.ceil(width / step)).toFixed(3) }
 }
 
-/** 글자 자리(비율 좌표) 평균 휘도 → 종이색·잉크 중 나은 쪽 대비. */
+/** 글자 자리(비율 좌표) 평균 휘도 → 실제 글자색(zone.inks) 대비, 없으면 종이색·잉크 중 나은 쪽 대비. */
 export function zoneContrast(bitmap, zone) {
   const { data, width, height } = bitmap
   const x0 = Math.max(0, Math.floor(zone.x * width)), y0 = Math.max(0, Math.floor(zone.y * height))
@@ -104,8 +104,14 @@ export function zoneContrast(bitmap, zone) {
   for (let y = y0; y < y1; y += 2) for (let x = x0; x < x1; x += 2) { const i = (y * width + x) * 4; sum += lumRgb(data[i], data[i + 1], data[i + 2]); n++ }
   const lum = n ? sum / n : 0
   const paper = contrastFromLum(lum, hexLum(COVER_PAPER)), ink = contrastFromLum(lum, hexLum(COVER_INK))
-  const best = Math.max(paper, ink)
-  return { zone, meanLum: +lum.toFixed(4), paper: +paper.toFixed(2), ink: +ink.toFixed(2), useInk: ink >= paper ? 'ink' : 'paper', ok: best >= CONTRAST_MIN }
+  const out = { zone, meanLum: +lum.toFixed(4), paper: +paper.toFixed(2), ink: +ink.toFixed(2), useInk: ink >= paper ? 'ink' : 'paper' }
+  // 표지가 그 자리에 실제로 쓰는 글자색(zone.inks)이 있으면 그 색들과의 최소 대비로 판정한다 — 표지는 글자색을
+  // 그림 따라 뒤집지 않는다(짙은 그림 위 짙은 글자 = 신원 층이 묻힌다). 없으면 종이색·잉크 중 나은 쪽(예전 동작).
+  if (Array.isArray(zone.inks) && zone.inks.length) {
+    const actual = Math.min(...zone.inks.map((h) => contrastFromLum(lum, hexLum(h))))
+    return { ...out, actual: +actual.toFixed(2), inks: zone.inks, ok: actual >= CONTRAST_MIN }
+  }
+  return { ...out, ok: Math.max(paper, ink) >= CONTRAST_MIN }
 }
 
 export const TEXT_PROMPT = 'Look at the attached image. Is any text, letter, number, digit, signature, watermark or logo visible anywhere in it? Answer with exactly one word: YES or NO.'

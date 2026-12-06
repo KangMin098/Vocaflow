@@ -32,6 +32,7 @@ const view = (p: Partial<CoverBoardView>): CoverBoardView => ({
                   state: 'awaiting_pick',
                   coverSpec: null,
                   appliedUrl: null,
+                  appliedNeedsScrim: false,
                   provisional: null,
                   holdReason: null,
                   lastError: null,

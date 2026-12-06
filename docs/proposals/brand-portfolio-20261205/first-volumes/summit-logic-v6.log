@@ -1,0 +1,17 @@
+  ⚠ 학년 밖 난이도 원글 65편을 뺐다 (C2 65)
+  ⚠ 법적으로 실을 수 없는 원글 16편을 뺐다 (표시전용 15 · 파생불가 1)
+  원문 적격 6,273/15,648 — 판정 6,563편 중 95.6% — 그대로 사용 6,273 · 내용 판정 없음 9,085 · 사용 불가 290  [강제: 통과분만 싣는다]
+  검수에서 떨어진 문항 8개를 후보에서 뺀다
+  판이 달라 안 센 판정 0건 · 판 미상 3건 — 그 문항은 후보로 돌아갔다(재검수 대상)
+위생 판정으로 뺀 문항 35,337 — badSplit 16,732 · badUnderline 5,741 · longSentence 3,485 · punctuationLeak 3,218 · blockLengthLeak 2,283 · choiceCollision 947 · ambiguousOrder 763 · residue 705 · cutFragment 497 · caseLeak 465 · ambiguousUnderline 297 · sensitive 125 · chrome 55 · typeMisfit 11 · reviewRejected 8 · unprintableReference 5
+시리즈 Summit Logic 1 — 유형 order·insert·irrelevant 로 좁혔다 (문항 109,245 → 13,457)
+  어휘 재생성: 없던 59편 → 만듦 59 · 실패 0
+
+발행 게이트 — 차단
+  ⛔ 3인 검수 미완 — 0/60 — 60문항이 페르소나 3인 통과를 못 받았다
+     ↳ pnpm dlx tsx scripts/textbook/item-review-drain-export.mjs --series summit-logic --band 6 --volume 10
+  ⚠️ 유형 폭 미달 — 지면 3종 / 시중 권당 중앙 9종 — 문항이 나쁜 것이 아니라 **얇은 책**이다. 발행을 막지 않는다
+검수 실측을 남길 조판 행이 없다 — 이 권은 아직 한 번도 조판된 적이 없다.
+
+⛔ 조판하지 않았다 — 위 차단 1건을 푼 뒤 다시 돌린다.
+   그래도 내야 하면 --allow-defects (조판 기록에 forced 로 남는다).

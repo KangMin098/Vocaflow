@@ -58,3 +58,44 @@ test('하루 그린 수', () => {
   assert.deepEqual(bumpDaily({ day: 'a', count: 3 }, 'a', 3), { day: 'a', count: 6 })
   assert.deepEqual(bumpDaily({ day: 'a', count: 3 }, 'b', 3), { day: 'b', count: 3 })
 })
+
+import { afterRecheck, needsScrimOf, parseVolumeKey, siblingPhashes, storedChecks, storedTextAnswer } from '../_cover-art-logic.mjs'
+
+test('target_key 풀기 — 날 키 · 인코딩 키 · 아닌 것', () => {
+  assert.deepEqual(parseVolumeKey('kite-grammar:4'), { seriesId: 'kite-grammar', step: 4 })
+  assert.deepEqual(parseVolumeKey('kite-grammar%3A4'), { seriesId: 'kite-grammar', step: 4 })
+  assert.equal(parseVolumeKey('book:abc'), null)
+})
+
+test('needsScrim — 위쪽 값 우선, 없으면 대비 검사 값', () => {
+  assert.equal(needsScrimOf({ needsScrim: true }), true)
+  assert.equal(needsScrimOf({ passed: true, checks: { file: {}, contrast: { needsScrim: true } } }), true)
+  assert.equal(needsScrimOf({ file: {}, contrast: { needsScrim: false } }), false)
+  assert.equal(needsScrimOf(null), false)
+  assert.deepEqual(storedChecks({ passed: true, checks: { contrast: { needsScrim: true } }, reasons: [] }).needsScrim, true)
+})
+
+test('글자 검출 답 재사용 — yes/no 만, unknown 은 다시 묻는다', () => {
+  assert.equal(storedTextAnswer({ checks: { file: {}, text: { answer: 'no', detail: 'NO' } } }).answer, 'no')
+  assert.equal(storedTextAnswer({ checks: { file: {}, text: { answer: 'unknown' } } }), null)
+})
+
+test('닮음 비교 대상 — 같은 주문 후보는 빼고 중복 없이', () => {
+  const h = (o, p) => ({ order_id: o, checks: { checks: { file: {}, similarity: { phash: p } } } })
+  assert.deepEqual(siblingPhashes([h('a', '0123456789abcdef'), h('b', 'ffffffffffffffff'), h('c', 'ffffffffffffffff'), h('b', 'bad')], 'a'), ['ffffffffffffffff'])
+})
+
+test('재검사 뒤 — 통과 있으면 1위 적용, 없으면 held + 사유 집계(다시 그리지 않음)', () => {
+  const a = afterRecheck([{ id: 'x', passed: false, checks: { reasons: ['hue:off-brand'] }, run_log: { plate: 1 } }, { id: 'y', passed: true, checks: {}, run_log: { plate: 2 } }])
+  assert.equal(a.action, 'apply'); assert.equal(a.candidate.id, 'y')
+  const h = afterRecheck([{ id: 'x', passed: false, checks: { reasons: ['hue:off-brand'] } }, { id: 'z', passed: false, checks: { reasons: ['hue:off-brand', 'text:found'] } }])
+  assert.equal(h.status, 'held'); assert.match(h.hold_reason, /hue:off-brand×2 · text:found×1/)
+})
+
+test('순위 — 같은 점수면 판 없이 읽히는 후보(needsScrim false)가 먼저', () => {
+  const r = rankPassed([
+    { id: 'a', passed: true, checks: { needsScrim: true }, run_log: { plate: 1 } },
+    { id: 'b', passed: true, checks: { needsScrim: false }, run_log: { plate: 3 } },
+  ])
+  assert.deepEqual(r.map((x) => x.id), ['b', 'a'])
+})

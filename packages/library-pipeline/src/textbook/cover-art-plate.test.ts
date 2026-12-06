@@ -10,7 +10,7 @@
 import { createHash } from 'node:crypto'
 import { describe, expect, it } from 'vitest'
 
-import { coverSvg, coverTextZones, type CoverSpec } from './cover'
+import { artPlateTextZones, coverSvg, coverTextZones, type CoverSpec } from './cover'
 import { SERIES_CATALOG } from './series-catalog'
 import { volumeIdentityOf } from './volume-identity'
 
@@ -114,5 +114,48 @@ describe('표지 그림 판', () => {
         else expect(z.y).toBeGreaterThanOrEqual(bandTop)
       }
     }
+  })
+})
+
+describe('artPlateTextZones — 그림 판 위 글자 자리를 원본 비율 좌표로', () => {
+  const brandSpecs = allSpecs().filter((s) => s.line != null && coverTextZones(s).length > 0)
+
+  it('브랜드 권마다 head·chip 두 자리 · 모두 0–1 안', () => {
+    expect(brandSpecs.length).toBeGreaterThan(0)
+    for (const s of brandSpecs) {
+      const z = artPlateTextZones(s, { width: 1024, height: 1536 }, 168)
+      expect(z.map((x) => x.id).sort()).toEqual(['chip', 'head'])
+      for (const r of z) {
+        expect(r.x).toBeGreaterThanOrEqual(0)
+        expect(r.y).toBeGreaterThanOrEqual(0)
+        expect(r.x + r.w).toBeLessThanOrEqual(1.0001)
+        expect(r.y + r.h).toBeLessThanOrEqual(1.0001)
+        expect(r.w).toBeGreaterThan(0)
+        expect(r.h).toBeGreaterThan(0)
+      }
+    }
+  })
+
+  it('xMidYMid slice 계산과 맞는다 — 세로 2:3 판은 가로를 맞추고 위아래를 잘라 가운데', () => {
+    const s = brandSpecs[0]!
+    const W = 168
+    const H = Math.round(W / (5 / 7))
+    const spineW = Math.max(3, Math.round(W * 0.044))
+    const box = { x: spineW + 0.5, y: 0.5, w: W - spineW - 1, h: Math.round(H * 0.58) - 0.5 }
+    const sc = Math.max(box.w / 1024, box.h / 1536)
+    const dh = 1536 * sc
+    const oy = box.y + (box.h - dh) / 2
+    const head = coverTextZones(s, W).find((z) => z.id === 'head')!
+    const got = artPlateTextZones(s, { width: 1024, height: 1536 }, W).find((z) => z.id === 'head')!
+    expect(got.x).toBeCloseTo((head.x - box.x) / (1024 * sc), 3)
+    expect(got.y).toBeCloseTo((head.y - oy) / dh, 3)
+    // 가로를 맞추므로 위쪽은 잘린다 — 첫 줄은 원본의 위 1/3 보다 아래(가운데 쪽)에 온다.
+    expect(got.y).toBeGreaterThan(0.1)
+  })
+
+  it('그림 판을 받지 않는 권 · 크기 0 은 빈 배열', () => {
+    const legacy: CoverSpec = { brand: 'Vocaflow Reading', step: 1, totalSteps: 7, schoolBand: '중1' }
+    expect(artPlateTextZones(legacy, { width: 1024, height: 1536 })).toEqual([])
+    expect(artPlateTextZones(brandSpecs[0]!, { width: 0, height: 1536 })).toEqual([])
   })
 })
