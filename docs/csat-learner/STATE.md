@@ -1,5 +1,5 @@
 # STATE — seq 11 방법론 (2026-12-06, Opus 5.5 세션 · 진행 중 · 넘김 아님)
-- 단계: **M5 원장 기입 진행**(16:05). 끝남: M4c(R-VOCAB 1문항 차 기록) · radiogroup(230b7dead) · 원장 v2.2 연결(82146c8a1) · A10 R-CHART n 21(10c0d9939 · 독립성 약함) · PROCESS_V2 걸음 화면(d2c4a6348 · 걸음 받은 시도 hint=숙달 미산입 · LIVE_UNVERIFIED). 막힘: 실화면 재걷기(.env.csat-pilot.local 권한 거부) · csat_process_step 이벤트 DB 허용 목록 미등록(DB 승인 필요). 다음: 「단,」 손글자 4유형 · 짚기 단추에 문장 글자 없음.
+- 단계: **M5 진행**(17:40 반영). 끝남: 이벤트 제약 마이그레이션 파일(5ed4ae828 · 개발 DB 재적용 안 함) · PROCESS_V2 걸음 화면(d2c4a6348) · 원장 v2.2(82146c8a1) · R-CHART n 21(10c0d9939). 가동: 짚기 단추 문장 표시 · 「단,」 손글자 4유형 조건 꼴 점검. blocked: 실화면 재걷기 — 시험 계정 파일을 쓰는 걷기 실행 위임이 auto mode 분류기에 거부(Undermining Oversight) · 사용자가 허용할 한 줄: cd apps/web && node --env-file=.env.csat-pilot.local .csat-walk.tmp.mjs (스크립트는 값 출력 없이 process.env 만 씀) · 권고: 허용 전까지 재걷기 보류, 다른 일 진행.
 - M3 산출: method/criteria-v2.json(26유형 · merge-v2.mjs · holdout id 0 · 조별 --check 통과) · method/PROCESS_V2.md(갈래별 손 단계 · 시범 4문항 · §11 검수 물음 3).
 - 옆 유형 대조(m3b/NEIGHBOR_CHECK.md): 25쌍 중 구별 17 · 겹침 7 · **모순 1(CLAIM–GIST 「주장」 용어)** — 제안만 적고 기준 파일 미수정(검수 판정 뒤 반영).
 - weak 주요: 관문 미통과 칸 · R-BLANK2 3문항 · X-BLANK2 표본 0 · R-CHART 3 · R-REFER 5 · 오답 굵은 갈래 빈 유형(C 맞댐).
