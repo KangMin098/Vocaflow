@@ -19,7 +19,7 @@ import {
   togglePick,
   type ItemAnswer,
 } from '../forms'
-import { pilotScreenItems } from '../server'
+import { pilotScreenItems, pilotSwitch } from '../server'
 
 const HOLDOUT = ['2026', 'M2706', 'M2609', '2019', 'M2106', '2023', 'M2409', '2018']
 
@@ -33,9 +33,17 @@ describe('시범 문항 고정표', () => {
     expect(PILOT_FORMS.post.some((r) => pre.has(r.id))).toBe(false)
   })
 
-  it('이유 선택지는 원장 오답 갈래 이름에서 고른 7개', () => {
+  it('이유 선택지는 쉬운 말 7개 — 원장 갈래 이름을 쓰지 않는다', () => {
     expect(PILOT_REASONS).toHaveLength(7)
-    for (const r of PILOT_REASONS) expect(LURE_BRANCHES).toContain(r)
+    for (const r of PILOT_REASONS) expect(LURE_BRANCHES).not.toContain(r)
+  })
+
+  it('기능 스위치 — 기본 꺼짐, 프로덕션은 스위치와 무관하게 꺼짐', () => {
+    expect(pilotSwitch(undefined, 'development')).toBe(false)
+    expect(pilotSwitch('0', 'development')).toBe(false)
+    expect(pilotSwitch('1', 'development')).toBe(true)
+    expect(pilotSwitch('1', 'test')).toBe(true)
+    expect(pilotSwitch('1', 'production')).toBe(false)
   })
 
   it('화면 데이터는 이름 · 갈래 · 문장 길이뿐 — 인용 · 앵커 · 정답 칸이 없다', () => {

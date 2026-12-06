@@ -11,13 +11,15 @@
 //   · 오답 갈래 — apps/web/src/lib/csat/method/ledger/overlay.json 의 choice_analysis[n].trap(원장 오답 갈래 이름).
 //     overlay 에 없으면 items 의 note.pairs.lures[n][].kind 를 ledger/lure-names.json 으로 갈래에 잇는다.
 //     ledger/criteria.json 의 그 유형 lure_questions 에 그 갈래가 있는지도 표시한다(원장 물음 있음).
-//   · 화면의 이유 선택지는 7개뿐이라 「차례 거꾸로 놓기」 · 「덩이 가르기」는 「받을 말 없이 잇기」로 합쳐 센다.
-//     「겉모양으로 낚기」처럼 목록에 없는 갈래의 선지는 비교에서 빼고 「목록 밖」으로 센다.
+//   · 화면의 이유는 쉬운 말 7개다 — reasons.mjs 의 표로 원장 갈래에 잇는다. 「느낌상」은 갈래가 없다(기타로 셈).
+//     7개가 닿지 않는 갈래(받을 말 없이 잇기 · 차례 거꾸로 놓기 · 덩이 가르기 등)의 선지는 비교에서 빼고 「목록 밖」으로 센다.
 //
 // 이 표는 소수 참가자의 사용성 · 절차 점검 기록이다. 학습 효과 · 방향 신호로 읽지 않는다(LEARNER_PILOT §0).
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
+
+import { REASON_TO_BRANCH, REASON_BRANCHES } from './reasons.mjs'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../../..')
 const LIB = path.join(ROOT, 'apps/web/src/lib/csat')
@@ -27,9 +29,6 @@ const criteria = readJson(path.join(LIB, 'method/ledger/criteria.json')).types
 const overlay = readJson(path.join(LIB, 'method/ledger/overlay.json')).entries
 const lureTable = readJson(path.join(LIB, 'method/ledger/lure-names.json'))
 const BRANCHES = new Set(lureTable.branches)
-const REASONS = ['방향·극성 뒤집기', '없는 서술 얹기', '지문 밖에서 끌어오기', '부분을 전체로 올리기', '한 성분 바꾸기', '받을 말 없이 잇기', '기타']
-const FOLD = { '차례 거꾸로 놓기': '받을 말 없이 잇기', '덩이 가르기': '받을 말 없이 잇기' }
-const fold = (b) => FOLD[b] ?? b
 const BRANCH_NAME = { A: 'A 뜻을 옮김', B: 'B 이음을 맞춤', C: 'C 하나씩 맞댐', D: 'D 관계' }
 
 const choiceByItem = new Map(overlay.filter((e) => e.field === 'choice_analysis').map((e) => [e.item_id, e.value]))
@@ -127,14 +126,14 @@ for (const r of records) {
     if (anyHit) c.anyKey++
     const elimRows = []
     for (const e of it.eliminated) {
-      if (e.reason === '기타') c.unknown++
+      if (!(e.reason in REASON_TO_BRANCH)) throw new Error(`닫힌 목록 밖 이유: ${e.reason}`)
+      if (REASON_TO_BRANCH[e.reason] === null) c.unknown++
       if (e.option === key.answer) { c.elimAnswer++; elimRows.push(`${e.option}:정답을 거름`); continue }
       const lure = key.lures[e.option]
       if (!lure) { c.noLure++; elimRows.push(`${e.option}:원장 갈래 없음`); continue }
-      const target = fold(lure)
-      if (!REASONS.includes(target)) { c.offList++; elimRows.push(`${e.option}:목록 밖(${lure})`); continue }
+      if (!REASON_BRANCHES.has(lure)) { c.offList++; elimRows.push(`${e.option}:목록 밖(${lure})`); continue }
       c.elims++
-      const hit = e.reason === target
+      const hit = REASON_TO_BRANCH[e.reason] === lure
       if (hit) c.reasonMatch++
       if (hit && key.asked.has(lure)) c.askedMatch++
       elimRows.push(`${e.option}:${hit ? '같음' : '다름'}(${e.reason} / 원장 ${lure})`)
@@ -158,7 +157,7 @@ for (const b of order) for (const f of ['pre', 'post']) {
     '첫 짚음=열쇠': pct(c.firstKey, c.items),
     '짚음 중 열쇠': pct(c.anyKey, c.items),
     '거른 이유=원장 갈래': pct(c.reasonMatch, c.elims),
-    '기타 고름': c.unknown,
+    '느낌상 고름': c.unknown,
     '목록 밖 갈래': c.offList,
     '정답을 거름': c.elimAnswer,
   })

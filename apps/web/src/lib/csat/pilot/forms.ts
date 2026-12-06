@@ -5,8 +5,6 @@
 //     대조는 내려받은 기록을 `scripts/csat/method/pilot/tally.mjs` 가 원장과 맞대어 한다.
 //   · 문항은 홀드아웃 1차(2026 · M2706 · M2609 · 2019 · M2106) · 2차(2023 · M2409 · 2018) 회차와
 //     기준 v2.2 예시 · 묶음(bundles)에 쓰인 문항을 피해 갈래당 1문항씩, 전 / 후 다른 문항으로 골랐다.
-import { LURE_BRANCHES } from '@/lib/csat/method/lure-names'
-
 export type PilotForm = 'pre' | 'post'
 /** 갈래 — A 뜻을 옮김 · B 이음을 맞춤 · C 하나씩 맞댐 · D 관계 (LEARNER_PILOT §2-3) */
 export type PilotBranch = 'A' | 'B' | 'C' | 'D'
@@ -35,12 +33,11 @@ export const PILOT_FORMS: Record<PilotForm, readonly PilotItemRef[]> = {
 export const FORM_LABEL: Record<PilotForm, string> = { pre: '전 판', post: '후 판' }
 
 /**
- * 거른 이유 — 닫힌 7개. 원장 오답 갈래 한 벌(`lure-names.ts` LURE_BRANCHES)에서 고르고, 늘 같은 순서로 낸다.
- * 「차례 거꾸로 놓기」 · 「덩이 가르기」는 「받을 말 없이 잇기」로 합쳐 센다(tally.mjs). 「기타」는 「느낌상 · 잘 모르겠음」.
+ * 거른 이유 — 닫힌 7개 쉬운 말(검수 2026-12-06 21:40 #17). 함정 이름 · 원장 용어를 화면에 쓰지 않는다.
+ * 원장 오답 갈래와의 대응은 `scripts/csat/method/pilot/reasons.mjs` 가 갖는다(이 목록과 같은 문자열 · 같은 순서).
  */
-const REASON_PICK = ['방향·극성 뒤집기', '없는 서술 얹기', '지문 밖에서 끌어오기', '부분을 전체로 올리기', '한 성분 바꾸기', '받을 말 없이 잇기', '기타'] as const
-export const PILOT_REASONS: readonly string[] = REASON_PICK.filter((r) => LURE_BRANCHES.includes(r))
-export const reasonLabel = (r: string) => (r === '기타' ? '기타 · 느낌상 · 잘 모르겠음' : r)
+export const PILOT_REASONS: readonly string[] = ['지문과 방향이 반대', '지문에 없는 말이 붙음', '지문 밖 이야기', '한 부분을 전체처럼 말함', '누가 · 무엇이 바뀜', '낱말만 같고 뜻이 다름', '느낌상 아닌 것 같아서']
+export const reasonLabel = (r: string) => r
 
 export const OPTION_COUNT = 5
 export const MAX_PICKS = 2

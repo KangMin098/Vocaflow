@@ -3,13 +3,13 @@
 // 시범 화면에 내려 보낼 문항 — 구워 둔 골격(skeleton-data)에서 **문장 길이만** 뽑는다.
 //   · 지문 글자 · 근거 인용(reveals) · 앵커(정답 근거 자리) · 정답 · 오답 방식은 싣지 않는다.
 //     기존 문항 화면의 첫 응답(splitMapSentences — 문장 길이만)과 같은 경계다.
-//   · 기능 스위치: CSAT_PILOT='1' 이면 켜짐, '0' 이면 꺼짐, 그 밖은 개발 환경에서만 켜짐(bundlesSwitch 와 같은 규칙).
-import { bundlesSwitch } from '@/lib/csat/bundles/load'
+//   · 기능 스위치: 기본 꺼짐 · CSAT_PILOT='1' 일 때만 켜짐. 프로덕션 빌드(NODE_ENV=production)는 스위치와 무관하게 꺼짐(개발 전용).
 import { loadItemSkeleton, skeletonExamMeta } from '@/lib/csat/skeleton'
 
 import { PILOT_FORMS, type PilotBranch, type PilotForm } from './forms'
 
-export const pilotEnabled = () => bundlesSwitch(process.env.CSAT_PILOT, process.env.NODE_ENV)
+export const pilotSwitch = (v: string | undefined, nodeEnv: string | undefined) => nodeEnv !== 'production' && v === '1'
+export const pilotEnabled = () => pilotSwitch(process.env.CSAT_PILOT, process.env.NODE_ENV)
 
 /** 화면이 받는 문항 — 이름 · 갈래 · 문장 길이뿐. */
 export interface PilotScreenItem {
