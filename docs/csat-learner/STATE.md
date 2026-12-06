@@ -1,6 +1,6 @@
 working_seq: 11
 done_seq: 10
-updated: 2026-12-06 18:25 KST
-now: 18:15 ⓑ 진행 — #1 한 줄 v2 말 고침·ask(확인 1조 포함) · #4+#5 화면(오답 물음·짚은 곳↔근거·조건 밖 띠·접힘 규칙 · Tab ≤15) · #6 뿌리 화면·전이 연결 · #7 분석 overlay·함정 이름 1벌 — 4조 가동. 74b9c198b = 한 줄 v2 1차(원장·강의 후렴 993곳 교체).
-next: #1 끝나면 #2 강의 조각 전 문항 교체(회차별 화법조·심사조) → #3 묶음 25 강의 → ⓒ 일치 걷기.
-blocked: 없음
+updated: 2026-12-06 19:00 KST
+now: 18:15 ⓑ — 끝남 #1 한 줄 v2 쉬운 말·ask(확인 조 4/5 반영) · #4 화면 · #5 Tab(테스트 경로 12) · #6 뿌리·전이(406/419) = b7a9efa43. 가동: #2 강의 조각 전 문항(회차별 화법·심사) · #3 묶음 25 강의 · #7 분석 overlay·함정 이름 1벌.
+next: #7 끝나면 build-ledger 재실행(overlay 낡음 해소) · 4문항 실화면 Tab 실측 · 뿌리/전이 1440·375 캡처 → ⓒ 일치 걷기.
+blocked: 없음 · DB 이벤트 2종(csat_root_selected · csat_transfer_link_opened) SQL 은 method/DB_APPLY_PLAN.md(미적용, 검수 세션 판단)
