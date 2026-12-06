@@ -99,6 +99,9 @@ export type PaperStatus = 'loading' | 'missing' | 'unreadable' | 'ready'
 export const PaperReadyContext = createContext<ReadonlySet<string> | null>(null)
 export const NO_PAPER_HINT = '시험지 없이 진행 중이에요. 종이 시험지를 옆에 두고, 그 답을 정한 문장의 번호를 고르세요. 번호는 지문의 문장 순서예요.'
 
+/** 곁판이 없을 때 짚기 단추 위 한 줄 — 원문 조각은 막대에 싣지 않으므로 종이 시험지 번호로 맞춘다 */
+export const NO_PAPER_POINTER = '문장 원문은 종이 시험지에서 보세요. 번호는 지문의 문장 순서예요.'
+
 export function usePaperOpen(catalog: LearnerCatalog | null | undefined, item: PublicBundleItem): boolean {
   const ready = useContext(PaperReadyContext)
   return Boolean(catalog) && (ready == null || ready.has(item.id.split('#')[0]))
@@ -216,7 +219,7 @@ export function StudyItem({ bundleId, typeId, item, index, firstOfType, recall =
         )}
         <div className={styles.judgeWrap} data-first={!firstOfType} data-nopaper={paperCatalog != null && !paperOn}>
           {criteria && mode !== 'none' ? (
-            <LedgerProcess criteria={criteria} sentences={item.sentences} mode={mode} tap={tap} onActive={setStepsActive} onScaffold={onScaffold} disabled={pending}>
+            <LedgerProcess criteria={criteria} sentences={item.sentences} mode={mode} pickPointer={paperOn ? undefined : NO_PAPER_POINTER} tap={tap} onActive={setStepsActive} onScaffold={onScaffold} disabled={pending}>
               {judge}
             </LedgerProcess>
           ) : judge}

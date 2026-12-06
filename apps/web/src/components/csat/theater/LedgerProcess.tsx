@@ -8,7 +8,7 @@
 //   · 선지(children = JudgeFirst)는 걸음 뒤에 열린다. 잠긴 동안에도 「걸음 건너뛰고 선지 열기」 가 늘 보인다(건너뜀은 기록).
 //   · 비계 §6: full = 걸음 전부 · folded = 접힘(펼칠 수 있음) · none = 걸음 없음. 걸음을 받은 시도는 숙달에 넣지 않는다.
 //   · 걸음 입력은 맞음/틀림을 알려 주지 않는다(정답 보호 · 점수 없음). 화면의 방법 글자는 모두 원장에서 온다.
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
 
 import { track } from '@/lib/analytics/client'
 import type { TypeCriteria } from '@/lib/csat/method/ledger'
@@ -19,6 +19,11 @@ import gate from './theater.module.css'
 import styles from './process.module.css'
 
 type Action = 'entry' | 'pick' | 'next' | 'skip' | 'open' | 'expand'
+
+/** 짚기 단추에는 번호뿐이다 — 문장 원문은 학습자 기기의 문제지(곁판)에만 있다(D15 · 공개 응답에 지문 글자 없음) */
+export const PICK_POINTER = '문장 원문은 문제지 곁판에서 보세요. 곁판의 문장을 눌러도 짚혀요.'
+/** 단추 글자 — 문장 순서 번호(문제지 문장 순서와 같다) */
+export const pickLabel = (i: number, givenFirst: boolean) => (givenFirst && i === 0 ? '1번째 문장(주어진 문장)' : `${i + 1}번째 문장`)
 
 const ANSWER_TEXT: Record<BranchAnswer, string> = { yes: '예', no: '아니요' }
 
@@ -31,6 +36,8 @@ export interface LedgerProcessProps {
   givenFirst?: boolean
   /** 문제지 위에서 누른 문장 — 걸음 중이면 그 걸음의 짚기로 받는다(seq 가 바뀔 때마다 한 번) */
   tap?: { n: number; seq: number } | null
+  /** 짚기 단추 위 한 줄 — 문장 원문을 어디서 보는지(기본: 문제지 곁판). 원문 글자는 서버에서 오지 않아(D15) 단추에 싣지 않는다 */
+  pickPointer?: string
   /** 걸음이 진행 중인가(선지가 아직 잠겼나) — 화면이 문제지 누름을 걸음으로 보낼지 정한다 */
   onActive?: (active: boolean) => void
   /** 걸음을 받았나(숙달 미산입) — 바뀔 때마다 */
@@ -40,12 +47,15 @@ export interface LedgerProcessProps {
   children: ReactNode
 }
 
-export function LedgerProcess({ criteria, sentences, mode, givenFirst = false, tap = null, onActive, onScaffold, disabled = false, children }: LedgerProcessProps) {
+export function LedgerProcess({ criteria, sentences, mode, givenFirst = false, pickPointer = PICK_POINTER, tap = null, onActive, onScaffold, disabled = false, children }: LedgerProcessProps) {
   const [expanded, setExpanded] = useState(false)
   const [answers, setAnswers] = useState<BranchAnswer[]>([])
   const [step, setStep] = useState(0)
   const [picks, setPicks] = useState<number[][]>([])
   const [opened, setOpened] = useState(false)
+  // 짚기 단추 묶음 = Tab 한 자리(roving tabindex) — 화살표로 옮기고 Space/Enter 로 짚는다
+  const [cursor, setCursor] = useState(0)
+  const pickRefs = useRef<(HTMLButtonElement | null)[]>([])
   const headRef = useRef<HTMLHeadingElement | null>(null)
   const optionsRef = useRef<HTMLDivElement | null>(null)
   const moved = useRef(false)
@@ -121,6 +131,17 @@ export function LedgerProcess({ criteria, sentences, mode, givenFirst = false, t
   }
 
   const curPicks = picks[step] ?? []
+  const at = Math.min(cursor, Math.max(0, sentences.length - 1))
+  const onPickKey = (e: KeyboardEvent<HTMLDivElement>) => {
+    const last = sentences.length - 1
+    const to = e.key === 'ArrowDown' || e.key === 'ArrowRight' ? Math.min(last, at + 1)
+      : e.key === 'ArrowUp' || e.key === 'ArrowLeft' ? Math.max(0, at - 1)
+      : e.key === 'Home' ? 0 : e.key === 'End' ? last : null
+    if (to == null) return
+    e.preventDefault()
+    setCursor(to)
+    pickRefs.current[to]?.focus()
+  }
   const announce = entry.methodIdx == null
     ? `들머리 — 갈래 물음 ${(entry.nextAsk ?? 0) + 1}`
     : step < total ? `${step + 1}/${total} 걸음 — ${criteria.method[order[step]].step}` : '걸음을 마쳤어요. 선지가 열렸어요.'
@@ -175,11 +196,12 @@ export function LedgerProcess({ criteria, sentences, mode, givenFirst = false, t
                     {current ? (
                       <>
                         <p className={`${styles.note} break-keep`} id={`ledger-step-${k}-hint`}>이 걸음이 겨누는 문장을 짚으세요(한두 문장). 다시 누르면 풀려요.</p>
+                        {sentences.length && pickPointer ? <p className={`${styles.note} break-keep`} data-testid="ledger-pick-pointer">{pickPointer}</p> : null}
                         {sentences.length ? (
-                          <div className={gate.gateSentences} role="group" aria-describedby={`ledger-step-${k}-hint`}>
+                          <div className={gate.gateSentences} role="group" aria-label="짚을 문장 — 화살표로 옮기고 Space 로 짚어요" aria-describedby={`ledger-step-${k}-hint`} onKeyDown={onPickKey} data-testid="ledger-picks">
                             {sentences.map((chars, i) => (
-                              <button key={i} type="button" aria-pressed={curPicks.includes(i)} disabled={disabled} onClick={() => pick(i)} aria-label={givenFirst && i === 0 ? '1번째 문장(주어진 문장)' : `${i + 1}번째 문장`} data-testid={`ledger-pick-${i}`}>
-                                <span className={gate.gateNo}>{i + 1}</span>
+                              <button key={i} ref={(el) => { pickRefs.current[i] = el }} type="button" tabIndex={i === at ? 0 : -1} className={styles.pick} aria-pressed={curPicks.includes(i)} disabled={disabled} onFocus={() => setCursor(i)} onClick={() => pick(i)} data-testid={`ledger-pick-${i}`}>
+                                <span className={`${styles.pickLabel} break-keep`}>{pickLabel(i, givenFirst)}</span>
                                 <span className={gate.gateBar} style={{ width: `${Math.max(12, Math.round((100 * chars) / Math.max(1, ...sentences)))}%` }} aria-hidden />
                               </button>
                             ))}

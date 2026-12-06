@@ -101,3 +101,13 @@ describe('가져갈 한 줄 — 정본', () => {
     expect(v.sources[1].case).toBeUndefined()
   })
 })
+
+describe('가져갈 한 줄 — 원장에 갈래 · 조건이 없는 유형의 손 「단,」', () => {
+  // R-BLANK2 · R-IMPLY · R-TOPIC · X-BLANK2 는 원장(기준 v2.2)에 branches · conditions 가 없어 손으로 쓴 「단,」 이 그대로 쓰인다.
+  // 조건 없는 요령이 되지 않게 조건 꼴(「~면,」 · 「~도,」)이어야 한다.
+  it.each(['R-BLANK2', 'R-IMPLY', 'R-TOPIC', 'X-BLANK2'])('%s — 손 「단,」 이 조건 꼴로 남는다', (id) => {
+    const t = takeawayOf(id)!
+    expect(t.but).toBe(TAKEAWAYS[id].but)
+    expect(t.but).toMatch(/(면|도), /)
+  })
+})

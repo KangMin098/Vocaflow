@@ -71,6 +71,9 @@ describe('LedgerProcess — full(공부 문항)', () => {
     expect(q('ledger-step-1')).toBeNull()
     // 짚기 전에는 넘길 수 없다 · 짚은 뒤에도 맞음/틀림 표시 없음
     expect((q('ledger-next') as HTMLButtonElement).disabled).toBe(true)
+    // 단추는 「n번째 문장」 을 보이게 쓰고(원문 글자 없음 · D15), 원문을 어디서 보는지 한 줄이 위에 있다
+    expect(q('ledger-pick-1')!.textContent).toBe('2번째 문장')
+    expect(q('ledger-pick-pointer')!.textContent).toContain('문제지 곁판')
     await click('ledger-pick-1')
     expect(q('ledger-pick-1')!.getAttribute('aria-pressed')).toBe('true')
     expect(host!.textContent).not.toMatch(/정답|틀렸|맞았|점수|%/)
@@ -138,6 +141,29 @@ describe('LedgerProcess — full(공부 문항)', () => {
     await click('ledger-branch-0-no')
     act(() => root!.render(<LedgerProcess criteria={C} sentences={[10, 20]} mode="full" onActive={active} tap={{ n: 1, seq: 1 }}><Options /></LedgerProcess>))
     expect(q('ledger-pick-1')!.getAttribute('aria-pressed')).toBe('true')
+  })
+})
+
+describe('LedgerProcess — 짚기 단추 키보드', () => {
+  it('문장 단추 묶음은 Tab 한 자리 · 화살표로 옮기고 · 단추에서 짚는다(최대 둘)', async () => {
+    mount(<LedgerProcess criteria={C} sentences={[10, 20, 30]} mode="full"><Options /></LedgerProcess>)
+    await click('ledger-branch-0-yes')
+    const tabs = () => [0, 1, 2].map((i) => q(`ledger-pick-${i}`)!.tabIndex)
+    expect(tabs()).toEqual([0, -1, -1])
+    const group = q('ledger-picks')!
+    q('ledger-pick-0')!.focus()
+    await key(group, 'ArrowDown')
+    expect(document.activeElement).toBe(q('ledger-pick-1'))
+    expect(tabs()).toEqual([-1, 0, -1])
+    await key(group, 'End')
+    expect(document.activeElement).toBe(q('ledger-pick-2'))
+    await key(group, 'ArrowDown')
+    expect(document.activeElement).toBe(q('ledger-pick-2'))
+    await key(group, 'Home')
+    expect(document.activeElement).toBe(q('ledger-pick-0'))
+    // Space/Enter 는 단추의 기본 동작(click) — 짚기 토글 · 1~2개 규칙
+    for (const i of [0, 1, 2]) await click(`ledger-pick-${i}`)
+    expect([0, 1, 2].map((i) => q(`ledger-pick-${i}`)!.getAttribute('aria-pressed'))).toEqual(['false', 'true', 'true'])
   })
 })
 
