@@ -18,11 +18,11 @@ import { keepCriterion } from '@/lib/csat/criteria/my-criteria'
 import { hashTag } from '@/lib/csat/dissect'
 import { persistPrinciple } from '@/lib/csat/principle-save'
 import { updateDissectionRecord } from '@/lib/csat/session/store'
-import { getCriteria } from '@/lib/csat/method/ledger'
-import { teachingModelOf } from '@/lib/csat/teaching-contract'
+import type { CriteriaSlice } from '@/lib/csat/method/ledger-core'
+import { typeLabelOf } from '@/lib/csat/teaching-contract-core'
 import { fitOutOf } from '@/lib/csat/method/fit-out'
 import { lureAsksOf, pickedSpots, type ScaffoldMode } from '@/lib/csat/method/process'
-import { takeawayOf } from '@/lib/csat/takeaway'
+import type { Takeaway } from '@/lib/csat/takeaway-core'
 import { CIRCLED_N, TYPE_SCENE_BEATS, lureTapHit, pathOf, stampedTraps, transferOutcome, type BundlePath, type ContrastReveal, type ItemReveal, type PublicBundleItem } from '@/lib/csat/bundles/model'
 
 import { fetchContrast, fetchItemReveal, fragmentUrl, newId, skipToReveal, solidEvidence, submitJudge, type JudgedOutcome } from './bundle-api'
@@ -133,14 +133,16 @@ function WithPaper({ catalog, item, cfg, paperMain = false, children }: { catalo
 export interface StudyResult {
   path: BundlePath
   outcome: JudgedOutcome
+  /** 공개 뒤 받은 한 줄 — 다음 문항 떠올리기(recall)에 쓴다 */
+  takeaway?: Takeaway | null
 }
 
 /**
  * 공부 문항 — (떠올리기) → 먼저 판단 → 갈래 길 → 가져갈 한 줄(지시문 6 §5 · 문항의 마지막 장면).
  * `recall`: 같은 유형의 앞 문항에서 한 줄을 채웠으면, 판단 전에 한 곳만 비운 같은 채우기로 먼저 떠올린다.
  */
-export function StudyItem({ bundleId, typeId, item, index, firstOfType, recall = false, recheck = null, scaffold, makeAdapter, paperCatalog, onPhase, onDone }: { bundleId: string; typeId: string; item: PublicBundleItem; index: number; firstOfType: boolean; recall?: boolean; /** 재확인(phase=delayed) — 원 문항 slug. 한 줄 · 강의 권유 없이 판단부터 받고 delayed 로 기록한다 */ recheck?: { src: string } | null; /** 판단 전 걸음(PROCESS_V2 §6) — 기본: 공부 문항 full · 재확인 folded. 원장에 유형이 없으면 걸음 없이 예전 판단 */ scaffold?: ScaffoldMode; makeAdapter?: AdapterFactory; paperCatalog?: LearnerCatalog | null; /** 단계가 바뀔 때 — 단독 문항이 「한 줄」 뒤에만 전이 연결을 여는 데 쓴다 */ onPhase?: (p: 'recall' | 'judge' | 'path' | 'take') => void; onDone: (r: StudyResult) => void }) {
-  const [phase, setPhase] = useState<'recall' | 'judge' | 'path' | 'take'>(recall && takeawayOf(typeId)?.fill ? 'recall' : 'judge')
+export function StudyItem({ bundleId, typeId, item, index, firstOfType, recall = false, recallTakeaway = null, criteria = null, recheck = null, scaffold, makeAdapter, paperCatalog, onPhase, onDone }: { bundleId: string; typeId: string; item: PublicBundleItem; index: number; firstOfType: boolean; recall?: boolean; /** 떠올리기 한 줄 — 앞 문항 공개 뒤 받은 것(#16) */ recallTakeaway?: Takeaway | null; /** 판단 전 걸음 조각(서버 criteriaSliceOf) */ criteria?: CriteriaSlice | null; /** 재확인(phase=delayed) — 원 문항 slug. 한 줄 · 강의 권유 없이 판단부터 받고 delayed 로 기록한다 */ recheck?: { src: string } | null; /** 판단 전 걸음(PROCESS_V2 §6) — 기본: 공부 문항 full · 재확인 folded. 원장에 유형이 없으면 걸음 없이 예전 판단 */ scaffold?: ScaffoldMode; makeAdapter?: AdapterFactory; paperCatalog?: LearnerCatalog | null; /** 단계가 바뀔 때 — 단독 문항이 「한 줄」 뒤에만 전이 연결을 여는 데 쓴다 */ onPhase?: (p: 'recall' | 'judge' | 'path' | 'take') => void; onDone: (r: StudyResult) => void }) {
+  const [phase, setPhase] = useState<'recall' | 'judge' | 'path' | 'take'>(recall && recallTakeaway?.fill ? 'recall' : 'judge')
   useEffect(() => { onPhase?.(phase) }, [phase, onPhase])
   const [pending, setPending] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -155,7 +157,6 @@ export function StudyItem({ bundleId, typeId, item, index, firstOfType, recall =
   const paperOn = usePaperOpen(paperCatalog, item)
   const [paperStatus, setPaperStatus] = useState<PaperStatus>('loading')
   // PROCESS_V2 — 판단 전 걸음(원장 v2.2). 걸음을 받은 시도는 숙달에 넣지 않는다(서버에 scaffold 로 알린다)
-  const criteria = getCriteria(typeId)
   const mode: ScaffoldMode = criteria ? (scaffold ?? (recheck ? 'folded' : 'full')) : 'none'
   const scaffolded = useRef(mode === 'full')
   const onScaffold = useCallback((r: boolean) => { scaffolded.current = r }, [])
@@ -205,7 +206,7 @@ export function StudyItem({ bundleId, typeId, item, index, firstOfType, recall =
     }
   }
 
-  if (phase === 'recall') return <TakeawayScene typeId={typeId} mode="recall" onDone={() => setPhase('judge')} onSkip={() => setPhase('judge')} />
+  if (phase === 'recall') return <TakeawayScene typeId={typeId} takeaway={recallTakeaway} mode="recall" onDone={() => setPhase('judge')} onSkip={() => setPhase('judge')} />
   if (phase === 'judge') {
     const judge = <JudgeFirst steps sentences={item.sentences} phase="practice" underlines={item.underlines} pending={pending} error={error} selectedSentence={picked} onSentence={setPicked} onSubmit={(c) => void submit(c)} onSkip={() => void skip()} paperSide="right" paperPick={paperOn} paperStatus={paperOn ? paperStatus : null} barsHint={paperCatalog != null && !paperOn ? NO_PAPER_HINT : undefined} />
     return (
@@ -236,7 +237,7 @@ export function StudyItem({ bundleId, typeId, item, index, firstOfType, recall =
     )
   }
   if (!outcome || !reveal || !path) return null
-  const finish = () => onDone({ path, outcome })
+  const finish = () => onDone({ path, outcome, takeaway: reveal.ledger?.takeaway ?? null })
   if (phase === 'take') {
     const wrong = outcome.choice != null && outcome.answer != null && outcome.choice !== outcome.answer ? outcome.choice : null
     const itemCase = {
@@ -244,19 +245,19 @@ export function StudyItem({ bundleId, typeId, item, index, firstOfType, recall =
       cue: reveal.cue,
       trap: wrong != null ? { how: reveal.lureHow[String(wrong)] ?? null, name: stampedTraps(reveal, outcome.traps)[String(wrong)] ?? null } : null,
     }
-    return <TakeawayScene typeId={typeId} mode="full" itemCase={itemCase} onDone={finish} />
+    return <TakeawayScene typeId={typeId} takeaway={reveal.ledger?.takeaway} mode="full" itemCase={itemCase} onDone={finish} />
   }
   // 유형 한 줄이 있으면 공개 장면 바로 다음이 「가져갈 한 줄」 — 없으면 바로 다음 문항
-  const done = () => (takeawayOf(typeId) ? setPhase('take') : finish())
+  const done = () => (reveal.ledger?.takeaway ? setPhase('take') : finish())
   return (
     <WithPaper catalog={paperCatalog} item={item} cfg={pathPaper}>
     <div className={styles.panel} data-testid={`bundle-item-${index}`} data-phase="path" data-path={path}>
       <FitOutBand fit={fitOutOf(item.id)} />
       {/* 공개 → 오답 거르는 물음 → 짚은 곳 ↔ 근거(INBOX 19:00 #5 순서 — 물음은 공개 뒤에만) */}
-      {mode !== 'none' && outcome.choice != null && lureAsksOf(criteria).length ? <LureAsks asks={lureAsksOf(criteria)} choiceLabel={`${circled(outcome.choice)} 선지`} /> : null}
+      {mode !== 'none' && outcome.choice != null && lureAsksOf(reveal.ledger ? { lure_questions: reveal.ledger.lureQuestions } : null).length ? <LureAsks asks={lureAsksOf({ lure_questions: reveal.ledger?.lureQuestions ?? [] })} choiceLabel={`${circled(outcome.choice)} 선지`} /> : null}
       {mode !== 'none' ? <PickVsEvidence mine={pickedSpots(stepPicks, outcome.evidenceSentence)} evidence={solidEvidence(outcome, reveal.evidence)} /> : null}
       {path === 'fast' ? <FastPath bundleId={bundleId} item={item} reveal={reveal} outcome={outcome} makeAdapter={makeAdapter} paper={setPathPaper} onNext={done} /> : null}
-      {path === 'contrast' ? <ContrastPath typeId={typeId} bundleId={bundleId} item={item} reveal={reveal} outcome={outcome} index={index} makeAdapter={makeAdapter} paper={setPathPaper} onNext={done} /> : null}
+      {path === 'contrast' ? <ContrastPath typeId={typeId} firstSay={criteria?.method[0]?.say ?? null} bundleId={bundleId} item={item} reveal={reveal} outcome={outcome} index={index} makeAdapter={makeAdapter} paper={setPathPaper} onNext={done} /> : null}
       {path === 'guided' ? <GuidedPath bundleId={bundleId} item={item} reveal={reveal} outcome={outcome} index={index} makeAdapter={makeAdapter} paper={setPathPaper} onNext={done} /> : null}
     </div>
     </WithPaper>
@@ -288,11 +289,10 @@ function FastPath({ bundleId, item, reveal, outcome, makeAdapter, paper, onNext 
 }
 
 /** 대조 길 — 내가 고른 오답이 비튼 자리를 먼저 짚고, 그 뒤에 비튼 방식 · 함정 이름 · 역할 이름표가 열린다 */
-function ContrastPath({ bundleId, item, reveal, outcome, index, typeId, makeAdapter, paper, onNext }: PathProps & { index: number; typeId?: string }) {
+function ContrastPath({ bundleId, item, reveal, outcome, index, typeId, firstSay = null, makeAdapter, paper, onNext }: PathProps & { index: number; typeId?: string; firstSay?: string | null }) {
   // 대조 지도 머리 — 유형 이름 + 그 유형 첫 걸음 say(PROCESS_PILOT §10-3 · 번호 · 막대만으로 전하지 않는다). 유형 공통 말이라 정답과 무관
-  const crit = getCriteria(typeId)
-  const typeName = teachingModelOf(typeId)?.label ?? null
-  const mapHead = typeName ? { type: typeName, say: crit?.method[0]?.say ?? null } : null
+  const typeName = typeLabelOf(typeId)
+  const mapHead = typeName ? { type: typeName, say: firstSay } : null
   const wrong = outcome.choice != null && outcome.answer != null && outcome.choice !== outcome.answer ? outcome.choice : null
   const spots = wrong != null ? reveal.lureSpots[String(wrong)] : undefined
   // 짚을 것: 고른 오답의 비튼 자리 · 맞혔지만 헷갈렸으면 정답 근거 · 비튼 자리 자료가 없으면 짚기 없이 공개

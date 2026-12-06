@@ -77,6 +77,7 @@ export function ItemFlow({ flow, bundleLink = null, fullHref, recheck = null, ma
             typeId={flow.typeId}
             item={item}
             index={0}
+            criteria={flow.criteria}
             firstOfType={!recheck}
             recheck={recheck}
             makeAdapter={makeAdapter}

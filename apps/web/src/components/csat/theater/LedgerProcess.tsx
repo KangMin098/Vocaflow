@@ -11,7 +11,7 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
 
 import { track } from '@/lib/analytics/client'
-import type { TypeCriteria } from '@/lib/csat/method/ledger'
+import type { CriteriaSlice } from '@/lib/csat/method/ledger-core'
 import { countsTowardMastery, resolveEntry, scaffoldReceived, togglePick, type BranchAnswer, type ScaffoldMode } from '@/lib/csat/method/process'
 
 import { RadioRow } from './JudgeFirst'
@@ -28,7 +28,8 @@ export const pickLabel = (i: number, givenFirst: boolean) => (givenFirst && i ==
 const ANSWER_TEXT: Record<BranchAnswer, string> = { yes: '예', no: '아니요' }
 
 export interface LedgerProcessProps {
-  criteria: TypeCriteria
+  /** 판단 전 조각(entry·method step/say·branches) — 원장 전체를 클라이언트에 싣지 않는다(#16) */
+  criteria: CriteriaSlice
   /** 문장 길이(지도) — 짚기 단추의 막대 폭만 쓴다 */
   sentences: number[]
   mode: ScaffoldMode

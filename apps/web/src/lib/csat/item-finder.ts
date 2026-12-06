@@ -15,8 +15,7 @@ import { EMPTY_FILTER, filterBrowse, type BrowseCatalog, type BrowseExam, type B
 import { QUERY_MAX } from './browse-search'
 import { browseHref, browseReturn, parseBrowseParams, type BrowseParams, type BrowsePurpose } from './browse-url'
 import { fromItemSlug, toItemSlug } from './item-slug'
-import { killerTypeIds } from './space-model'
-import { RECENT_FROM } from './trap-atlas'
+import { killerTypeIds, RECENT_FROM } from './trap-atlas-core'
 import { mapReturnQuery, parseMapReturn, returnQueryOf } from './map-return'
 
 export interface FinderSelection {

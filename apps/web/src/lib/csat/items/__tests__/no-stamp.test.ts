@@ -44,7 +44,8 @@ describe('item-v1 noStamp', () => {
     expect(itemFlowDef(flow)?.noStamp).toBeUndefined()
     const r = itemRevealOf(getBundle(flow)!, other)!
     expect(r.noStamp).toBeUndefined()
-    expect(stampedTraps(r, { '1': '반대 진술' })).toEqual({ '1': '반대 진술' })
+    // 도장 이름은 원장 오답 갈래 한 벌로 찍힌다
+    expect(stampedTraps(r, { '1': '반대 진술' })).toEqual({ '1': '방향·극성 뒤집기' })
   })
 
   it('도장 없는 문항의 오답 조각은 함정 이름도 「함정」도 말하지 않는다', () => {

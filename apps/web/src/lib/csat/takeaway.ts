@@ -16,7 +16,7 @@
 import { ACTIVE_LEDGER, getCriteria } from './method/ledger'
 
 export * from './takeaway-core'
-import type { Takeaway } from './takeaway-core'
+import type { Takeaway, TakeawayBranch, TakeawayDecoy } from './takeaway-core'
 
 const isObj = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v)
 const str = (v: unknown): string | null => (typeof v === 'string' && v.trim() ? v : null)

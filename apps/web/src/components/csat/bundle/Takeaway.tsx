@@ -15,12 +15,11 @@ import { track } from '@/lib/analytics/client'
 import { hashTag } from '@/lib/csat/dissect'
 import { persistPrinciple } from '@/lib/csat/principle-save'
 import { updateDissectionRecord } from '@/lib/csat/session/store'
-import { lineParts, takeawayOf, takeawayTagSeed, type Takeaway } from '@/lib/csat/takeaway'
+import { lineParts, takeawayTagSeed, type Takeaway } from '@/lib/csat/takeaway-core'
 
 import { Stage, useReducedMotion } from './Scenes'
 import styles from './scenes.module.css'
 import ui from './bundle.module.css'
-import { trapLabel } from '@/lib/csat/method/lure-names'
 
 export interface TakeawayCase {
   itemId: string
@@ -51,8 +50,8 @@ export function bankOf(t: Takeaway, open: readonly number[]): string[] {
   return out
 }
 
-export function TakeawayScene({ typeId, mode, itemCase, onDone, onSkip }: { typeId: string; mode: 'full' | 'recall'; itemCase?: TakeawayCase; onDone: () => void; onSkip?: () => void }) {
-  const t = takeawayOf(typeId)
+export function TakeawayScene({ typeId, takeaway, mode, itemCase, onDone, onSkip }: { typeId: string; /** 한 줄 자료 — 공개 뒤 reveal.ledger.takeaway(#16 · 판단 전 조각에 싣지 않는다) */ takeaway: Takeaway | null | undefined; mode: 'full' | 'recall'; itemCase?: TakeawayCase; onDone: () => void; onSkip?: () => void }) {
+  const t = takeaway ?? null
   if (!t) return null
   return <TakeawayBody t={t} typeId={typeId} mode={mode} itemCase={itemCase} onDone={onDone} onSkip={onSkip} />
 }
@@ -138,7 +137,7 @@ function TakeawayBody({ t, typeId, mode, itemCase, onDone, onSkip }: { t: Takeaw
     { k: 'core', parts: partsOf(t.core) },
     { k: 'method', parts: partsOf(t.method) },
   ]
-  const trapText = itemCase?.trap ? [itemCase.trap.how, itemCase.trap.name ? `(${trapLabel(itemCase.trap.name)})` : null].filter(Boolean).join(' ') : ''
+  const trapText = itemCase?.trap ? [itemCase.trap.how, itemCase.trap.name ? `(${itemCase.trap.name})` : null].filter(Boolean).join(' ') : ''
   return (
     <div className={ui.panel} data-testid={mode === 'recall' ? 'bundle-recall' : 'bundle-take'} data-done={done}>
       <Stage testId="bundle-take-scene" label={mode === 'recall' ? '한 줄 떠올리기' : '가져갈 한 줄'} caption={caption} data={{ mode, done }}>

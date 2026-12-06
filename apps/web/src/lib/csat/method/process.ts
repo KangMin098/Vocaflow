@@ -35,10 +35,13 @@ export interface EntryResolution {
   branch: number | null
 }
 
-const valid = (c: TypeCriteria, xs: number[]) => xs.filter((i, k) => i < c.method.length && xs.indexOf(i) === k)
+/** 갈래 풀이에 필요한 조각만 — 클라이언트 조각(CriteriaSlice)도 받는다 */
+type EntryShape = Pick<TypeCriteria, 'branches' | 'otherwise'> & { method: readonly unknown[] }
+
+const valid = (c: EntryShape, xs: number[]) => xs.filter((i, k) => i < c.method.length && xs.indexOf(i) === k)
 
 /** 지금까지 답한 갈래 물음으로 다음 물음 또는 따를 걸음을 정한다 */
-export function resolveEntry(c: TypeCriteria, answers: readonly BranchAnswer[]): EntryResolution {
+export function resolveEntry(c: EntryShape, answers: readonly BranchAnswer[]): EntryResolution {
   for (let i = 0; i < c.branches.length; i++) {
     const a = answers[i]
     if (a == null) return { nextAsk: i, methodIdx: null, branch: null }

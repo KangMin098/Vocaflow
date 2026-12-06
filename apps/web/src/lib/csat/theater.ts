@@ -13,7 +13,7 @@
 // ⚠️ 이름은 **역할과 타깃에서만** 짓는다. 대본 글자(`segments`)는 이 파일에 들어오지 않는다 —
 //    들어오면 서버 렌더 HTML 에 대본이 실려 `lecture/types.ts` 의 경계가 무너진다.
 import { reasoningRepeats, unitMarkers } from './learner-text'
-import { distractorsAreTrue } from './teaching-contract'
+import { distractorsAreTrue } from './teaching-contract-core'
 
 import type { LectureRole, LectureStep } from './lecture/types'
 

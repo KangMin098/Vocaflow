@@ -8,8 +8,8 @@
 // `/api/csat/bundle/[id]/*` 가 보낸다(`load.ts`). 이 파일은 모양과 판정 규칙만 안다.
 
 import type { LectureCue } from '@/lib/csat/lecture/types'
-import { trapLabel } from '../method/lure-names'
-import type { LureBundle } from '../method/ledger-core'
+import { makeLureNames } from '../method/lure-names-core'
+import type { CriteriaSlice, LureBundle } from '../method/ledger-core'
 
 // ── 묶음 정의(서버 원본) ─────────────────────────────────────────────
 
@@ -220,6 +220,8 @@ export interface PublicBundle {
   items: PublicBundleItem[]
   /** 마침 화면의 단독 문항 이어 하기(정답 없음) */
   more?: { href: string; label: string }
+  /** 판단 전 걸음 조각(들머리 · 걸음 · 갈래 물음만 · 서버 `criteriaSliceOf`) — 원장 원본은 클라이언트에 싣지 않는다(#16) */
+  criteria?: CriteriaSlice | null
 }
 
 // ── 공개 뒤 자료(노출 원장 확인 뒤) ──────────────────────────────────
@@ -250,9 +252,11 @@ export interface ItemReveal {
 }
 
 /** 화면에 찍을 함정 이름 — 도장 없는 묶음이면 비운다 */
-export function stampedTraps(reveal: Pick<ItemReveal, 'noStamp'> | null | undefined, traps: Record<string, string>): Record<string, string> {
-  // 도장 이름은 원장 오답 갈래 한 벌로(함정 이름 한 벌 · `method/lure-names`)
-  return reveal?.noStamp ? {} : Object.fromEntries(Object.entries(traps).map(([k, v]) => [k, trapLabel(v) ?? v]))
+export function stampedTraps(reveal: Pick<ItemReveal, 'noStamp' | 'ledger'> | null | undefined, traps: Record<string, string>): Record<string, string> {
+  // 도장 이름은 원장 오답 갈래 한 벌로(함정 이름 한 벌) — 이름표는 공개 뒤 reveal.ledger.names 로 온다(#16). 없으면 받은 이름 그대로
+  if (reveal?.noStamp) return {}
+  const label = reveal?.ledger?.names ? makeLureNames(reveal.ledger.names).trapLabel : null
+  return Object.fromEntries(Object.entries(traps).map(([k, v]) => [k, (label ? label(v) : null) ?? v]))
 }
 
 export interface ContrastReveal {

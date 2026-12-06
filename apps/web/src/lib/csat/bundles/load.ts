@@ -6,6 +6,8 @@
 // 로 나눈다. 클라이언트 컴포넌트는 이 파일을 import 하지 않는다(정답이 번들에 들어간다).
 
 import 'server-only'
+import { criteriaSliceOf } from '../method/ledger'
+import { lureBundleOf } from '../method/reveal-ledger'
 
 import type { SupabaseClient } from '@supabase/supabase-js'
 
@@ -298,7 +300,7 @@ export function publicBundleOf(def: BundleDef, info: Record<string, ItemServerIn
       underlines: def.underlines?.[ref.id] ? [...def.underlines[ref.id]] : null,
     }
   })
-  const out: PublicBundle = { id: def.id, title: def.title, typeId: def.typeId, relationLabel, task: { prompt: def.task.prompt, options: [...def.task.options] }, items }
+  const out: PublicBundle = { id: def.id, title: def.title, typeId: def.typeId, relationLabel, task: { prompt: def.task.prompt, options: [...def.task.options] }, items, criteria: criteriaSliceOf(def.typeId) }
   const more = def.more && itemV1Of(def.more.item) ? { href: `/csat/item/${toItemSlug(def.more.item)}`, label: def.more.label } : null
   if (more) out.more = more
   return out
@@ -326,7 +328,7 @@ export function gradeTask(def: BundleDef, pick: number): TaskGrade {
 export function itemRevealOf(def: BundleDef, itemId: string): ItemReveal | null {
   const n = def.itemNotes[itemId]
   if (!n) return null
-  return { itemId, roles: n.roles ?? [], roleLabels: def.roleLabels, evidence: n.evidence, support: n.support ?? [], lureSpots: n.lureSpots ?? {}, lureHow: n.lureHow ?? {}, frame: n.frame ?? n.speechAct ?? null, cue: n.cue ?? '', pairs: { answer: n.pairs?.answer ?? [], lures: n.pairs?.lures ?? {} }, gate: n.gate ?? null, typeScene: n.typeScene ?? null, scene: def.scene ?? DEFAULT_SCENE_WORDS, ...(def.noStamp ? { noStamp: true } : {}) }
+  return { itemId, roles: n.roles ?? [], roleLabels: def.roleLabels, evidence: n.evidence, support: n.support ?? [], lureSpots: n.lureSpots ?? {}, lureHow: n.lureHow ?? {}, frame: n.frame ?? n.speechAct ?? null, cue: n.cue ?? '', pairs: { answer: n.pairs?.answer ?? [], lures: n.pairs?.lures ?? {} }, gate: n.gate ?? null, typeScene: n.typeScene ?? null, scene: def.scene ?? DEFAULT_SCENE_WORDS, ledger: lureBundleOf(def.typeId), ...(def.noStamp ? { noStamp: true } : {}) }
 }
 
 export function studyItemIds(def: BundleDef): string[] {

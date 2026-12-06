@@ -169,10 +169,8 @@ export const EMPTY_SPACE_FILTER: SpaceFilter = { query: '', withExample: false, 
  * 「킬러 유형」 — 빈칸 · 순서 · 삽입. **이름으로 고른다**(유형 id 를 손으로 적으면 코퍼스를 다시 구울 때
  * 조용히 빗나간다). 근거: needs-research N17(오답률 상위가 이 셋).
  */
-export const KILLER_PATTERN = /빈칸|순서|삽입/
-export function killerTypeIds(): string[] {
-  return ATLAS_TYPES.filter((t) => KILLER_PATTERN.test(t.name)).map((t) => t.id)
-}
+// 원장 없는 클라이언트(문항 찾기)가 쓰도록 `trap-atlas-core` 로 옮겼다 — 예전 경로도 그대로 둔다.
+export { KILLER_PATTERN, killerTypeIds } from './trap-atlas-core'
 
 /** 한 축이라도 맞지 않으면 뺀다(AND) — `browse-model.filterBrowse` 와 같은 규칙이다. */
 export function filterRows(rows: SpaceRow[], filter: SpaceFilter): SpaceRow[] {

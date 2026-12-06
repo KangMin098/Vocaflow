@@ -14,7 +14,7 @@ import { useEffect, useRef, useState } from 'react'
 import { BookMarked, Crosshair, FlaskConical, History, Home, Library, Map as MapIcon, Menu, Microscope, NotebookPen, Search, Sparkles, Stethoscope, Target, Timer, X } from 'lucide-react'
 
 import { track } from '@/lib/analytics/client'
-import { RECENT_FROM } from '@/lib/csat/trap-atlas'
+import { RECENT_FROM } from '@/lib/csat/trap-atlas-core'
 import { EMPTY_SELECTION, finderItemHref } from '@/lib/csat/item-finder'
 import { mapReturnQuery, parseMapReturn, returnQueryOf } from '@/lib/csat/map-return'
 import { useFocusTrap } from '@/lib/ui/use-focus-trap'

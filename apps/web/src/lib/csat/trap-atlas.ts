@@ -23,73 +23,12 @@
 //    (I3 — 200ms 안에 반응해야 한다) 이 모듈이 브라우저 그래프에 들어간다. JSON 은 정적
 //    import 라 조회 왕복이 0 이고, 지문 원문은 애초에 이 파일에 들어오지 않는다.
 
-import raw from './trap-atlas.json'
+import { ATLAS_TYPES, CORPUS, RAW_TRAPS, type TrapEntry, type TrapExample } from './trap-atlas-core'
 import { foldByBranch, LURE_BRANCHES, lureAskAny, lureKeysOf, lureName } from './method/lure-names'
 
-/**
- * 번들로 가는 예시 — **비어 있다**(Reveal Gate G3 · 2026-10-06 — 문항 ↔ 함정 연결 자체가 보류 문항의 오답 계열을 드러낸다).
- * 오답 선지 번호 · 끌리는 이유 · 버리는 법은 서버 전용 `trap-atlas-examples.ts` 가 보류 필터 뒤 내보낸다.
- */
-export interface TrapExample {
-  slug: string
-  exam_label: string
-  no: number
-  type_id: string
-}
-
-export interface TrapEntry {
-  key: string
-  n: number
-  recent: number
-  items: number
-  types: number
-  by_type: Record<string, number>
-  by_type_recent: Record<string, number>
-  examples: TrapExample[]
-}
-
-export interface AtlasType {
-  id: string
-  name: string
-  status: string
-  distractors: number
-  recent: number
-  items: number
-  named: number
-}
-
-export interface AtlasCorpus {
-  exams: number
-  items: number
-  analyzed: number
-  distractors: number
-  distinct_traps: number
-  named: number
-  named_recent: number
-  recent: number
-  year_min: number
-  year_max: number
-}
-
-interface Atlas {
-  built_at: string
-  recent_from: number
-  min_n: number
-  corpus: AtlasCorpus
-  types: AtlasType[]
-  traps: TrapEntry[]
-}
-
-// ⚠️ `as unknown as` 가 필요하다 — 구운 JSON 은 함정마다 `by_type` 의 **키가 다르므로**
-//    TS 가 32개의 서로 다른 리터럴 타입으로 읽는다. `Record<string, number>` 와 직접
-//    겹치지 않아 한 번에 단언할 수 없다. 모양이 맞는지는 `--check` 와 회귀가 지킨다.
-const atlas = raw as unknown as Atlas
-
-export const CORPUS: AtlasCorpus = atlas.corpus
-export const RECENT_FROM: number = atlas.recent_from
-export const BUILT_AT: string = atlas.built_at
-/** 원본(옛 함정 이름) 줄 — 갈래로 합치기 전. 수치 검사 · 빌드 대조용. */
-export const RAW_TRAPS: TrapEntry[] = atlas.traps
+// 원장 없는 핵(타입 · 구운 수치 · RECENT_FROM · ATLAS_TYPES)은 `trap-atlas-core` — 클라이언트는 그쪽을 읽는다.
+export { ATLAS_TYPES, BUILT_AT, CORPUS, RAW_TRAPS, RECENT_FROM } from './trap-atlas-core'
+export type { AtlasCorpus, AtlasType, TrapEntry, TrapExample } from './trap-atlas-core'
 
 const addRec = (a: Record<string, number>, b: Record<string, number>) => {
   const o = { ...a }
@@ -108,7 +47,6 @@ export const TRAPS: TrapEntry[] = [
       : { ...t, key: branch, by_type: { ...t.by_type }, by_type_recent: { ...t.by_type_recent }, examples: [...t.examples] },
   ).values(),
 ].map((t) => ({ ...t, types: Object.values(t.by_type).filter((v) => v > 0).length }))
-export const ATLAS_TYPES: AtlasType[] = atlas.types
 
 /**
  * 「유형을 가로지른다」의 경계.

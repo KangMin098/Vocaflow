@@ -38,6 +38,9 @@ import type { TtsAdapter } from '@/lib/csat/lecture/tts'
 import type { PublicBundle } from '@/lib/csat/bundles/model'
 import { BundleFlow } from '../BundleFlow'
 import { TransferItem } from '../BundleSteps'
+// 서버가 실제로 싣는 자료 — 판단 전 조각(publicBundleOf)과 공개 뒤 원장 묶음(reveal 응답)
+import { criteriaSliceOf } from '@/lib/csat/method/ledger'
+import { lureBundleOf } from '@/lib/csat/method/reveal-ledger'
 import { solidEvidence } from '../bundle-api'
 
 ;(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true
@@ -46,6 +49,7 @@ const BUNDLE: PublicBundle = {
   id: 'purpose-01',
   title: '글의 목적 — 배경과 용건 가르기',
   typeId: 'R-PURPOSE',
+  criteria: criteriaSliceOf('R-PURPOSE'),
   relationLabel: '글의 목적',
   task: { prompt: '이 유형이 재는 관계는 무엇일까요?', options: ['가장 자세한 사실', '배경과 새로 요구하는 문장을 가른다', '마지막 문단 요약'] },
   items: [
@@ -99,7 +103,7 @@ function server(url: string, init?: RequestInit): Response {
   if (u.pathname.endsWith('/reveal') && u.searchParams.get('part') === 'contrast') return ok({ contrast: CONTRAST })
   if (u.pathname.endsWith('/reveal')) {
     const id = BUNDLE.items.find((x) => x.slug === u.searchParams.get('item'))!.id
-    return ok({ reveal: NOTES[id] })
+    return ok({ reveal: { ...NOTES[id], ledger: lureBundleOf('R-PURPOSE') } })
   }
   if (u.pathname.endsWith('/lecture')) return ok({ fragment: FRAG[u.searchParams.get('kind')!] })
   return new Response('{}', { status: 404 })

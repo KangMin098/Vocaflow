@@ -1,12 +1,12 @@
 // apps/web/src/components/csat/browse/TypeClue.tsx
 // 유형 교수 계약의 관계를 풀이 전 관찰 대상으로 번안한다. 문항별 정답·위치 단서는 갖지 않는다.
-import { getCriteria } from '@/lib/csat/method/ledger'
+import { entryLineOf } from '@/lib/csat/method/entry-lines'
 import { LOOP_STAGES } from '@/lib/csat/loop-stages'
 
 import s from './explore.module.css'
 
-/** 들머리 한 줄은 원장(getCriteria.entry)에서만 읽는다. 유형을 모르면 문장을 두지 않는다. */
-const entryOf = (typeId: string | null | undefined): string | null => getCriteria(typeId)?.entry ?? null
+/** 들머리 한 줄은 원장 들머리 사본(entry-lines · 원장과 대조 회귀)에서만 읽는다. 유형을 모르면 문장을 두지 않는다. */
+const entryOf = entryLineOf
 
 export function firstClue(typeId: string | null | undefined) {
   if (['R-GIST', 'R-TOPIC', 'R-TITLE', 'R-CLAIM'].includes(typeId ?? '')) return { kind: 'center', title: '공통 대상과 진술 범위', parts: ['반복되는 대상', '필자의 관점', '선지의 범위'], hint: entryOf(typeId) }

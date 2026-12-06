@@ -122,6 +122,7 @@ export function BundleFlow({ bundle, signedIn, makeAdapter, paperCatalog = null,
               typeId={bundle.typeId}
               item={study[0]}
               index={0}
+              criteria={bundle.criteria}
               scaffold={scaffoldAt(0)}
               firstOfType
               makeAdapter={makeAdapter}
@@ -139,9 +140,11 @@ export function BundleFlow({ bundle, signedIn, makeAdapter, paperCatalog = null,
               typeId={bundle.typeId}
               item={study[1]}
               index={1}
+              criteria={bundle.criteria}
               scaffold={scaffoldAt(1)}
               firstOfType={false}
               recall
+              recallTakeaway={results[0]?.takeaway ?? null}
               makeAdapter={makeAdapter}
               paperCatalog={paperCatalog}
               onDone={(r) => {
