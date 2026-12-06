@@ -12,7 +12,7 @@ const EX = ['2026', 'M2706', 'M2609', '2019', 'M2106'];
 const key = {}, input = {};
 for (const e of EX) { Object.assign(key, JSON.parse(fs.readFileSync(path.join(D, 'key', `${e}.json`), 'utf8')).items); for (const it of JSON.parse(fs.readFileSync(path.join(D, 'in', `${e}.json`), 'utf8')).items) input[it.id] = it; }
 const defect = (id) => { const it = input[id]; if (it.type_id === 'R-CHART') return '도표 수치 없음'; if (/INSERT/.test(it.type_id) && it.sentences.length < 9) return '주어진 문장 없음'; return null; };
-const crews = ['v2', 'v1', 'ctrl'];
+const crews = ['v2', 'v21', 'v1', 'ctrl'];
 const res = { n: Object.keys(input).length, defects: {}, crews: {} };
 for (const id of Object.keys(input)) { const d = defect(id); if (d) res.defects[id] = d; }
 for (const c of crews) {
