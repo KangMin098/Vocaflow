@@ -126,7 +126,7 @@ API 키를 기다리며 "막혔다" 고 보고하지 않는다 — **지금 돌�
 **공급 측**
 
 - `shared_dictionary` **50,974** row · meaning_ko 100%
-- `library_books` **466** — published 293 · archived 87 · ready 74 · curating 10 · failed 2
+- `library_books` **476** — published 293 · archived 87 · ready 74 · curating 20 · failed 2
 - `library_articles` **95,824** — ready 84,601 · queued 6,953 · archived 3,655 · published 607 · failed 7 · analyzing 1
 - `shared_word_sets` 16,615 (published 8,598) · `library_chapter_quiz` 2,453
 - `texts` 1,861 · `vocabularies` 5,766

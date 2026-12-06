@@ -1,0 +1,148 @@
+{
+  "bookId": "bf8a2582-5b27-4584-87fb-73ffa4cc6db7",
+  "chapters": [
+    {
+      "chapter": 1,
+      "sourceHash": "462b5ca7586afdee1b0948416900ce1d3344edaac55198d03e69b6715ebbaacb",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 1,
+          "start": 0,
+          "end": 5984,
+          "alt": "낡은 벽돌 우물 곁의 탐사자가 갈림길 없는 흙길을 바라본다.",
+          "imageBase": "/reading-illustrations/scp-4000/p01-v1",
+          "imagePosition": "center",
+          "clue": "opening of a dilapidated brick well"
+        },
+        {
+          "number": 2,
+          "start": 5986,
+          "end": 11356,
+          "alt": "버려진 집에서 한 요원의 다리가 마룻바닥 안으로 가라앉고 다른 요원들은 문밖으로 달아난다.",
+          "imageBase": "/reading-illustrations/scp-4000/p02-v1",
+          "imagePosition": "center",
+          "clue": "Agent Bradley begins to gradually sink into the hardwood floor"
+        }
+      ]
+    },
+    {
+      "chapter": 2,
+      "sourceHash": "9e71d7badbceb947fc0cb6900aad9222fac066b7c45e3465a12f39f8f60cb9a4",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 3,
+          "start": 0,
+          "end": 2097,
+          "alt": "검은 깃털 세 개가 연기를 타고 올라가는 벽난로 안으로 사다리가 내려온다.",
+          "imageBase": "/reading-illustrations/scp-4000/p03-v1",
+          "imagePosition": "center",
+          "clue": "the fireplace will expand and the ladder will descend"
+        }
+      ]
+    },
+    {
+      "chapter": 3,
+      "sourceHash": "01c56706094e07e14813435cf08c4cf998722c5a0229162ca276a55cbd9bc9bd",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 4,
+          "start": 0,
+          "end": 1990,
+          "alt": "탐사자가 야영지에서 꿈을 기록한 수첩을 펼쳐 멀리 보이는 지형과 대조한다.",
+          "imageBase": "/reading-illustrations/scp-4000/p04-v1",
+          "imagePosition": "center",
+          "clue": "record your dreams"
+        },
+        {
+          "number": 5,
+          "start": 1992,
+          "end": 4711,
+          "alt": "두 손으로 물리적 선물을 받는 탐사자의 자세가 탐사 규칙을 시각화한다.",
+          "imageBase": "/reading-illustrations/scp-4000/p05-v1",
+          "imagePosition": "center",
+          "clue": "receive it with both hands"
+        }
+      ]
+    },
+    {
+      "chapter": 4,
+      "sourceHash": "4a9a5f922636be8fdcc950eb223d65fd699fc85afd9a65a54333159636b1e6ac",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 6,
+          "start": 0,
+          "end": 1772,
+          "alt": "긴 귀가 달린 얼굴의 상대가 모자를 벗고 웃자 탐사자가 예의를 갖춘다.",
+          "imageBase": "/reading-illustrations/scp-4000/p06-v1",
+          "imagePosition": "center",
+          "clue": "The leporine entity laughs and doffs its hat"
+        },
+        {
+          "number": 7,
+          "start": 1774,
+          "end": 4200,
+          "alt": "언덕 너머 양배추밭을 돌보던 털 난 주민과 탐사자가 대화한다.",
+          "imageBase": "/reading-illustrations/scp-4000/p07-v1",
+          "imagePosition": "center",
+          "clue": "tending to a patch of cabbages"
+        },
+        {
+          "number": 8,
+          "start": 4202,
+          "end": 4650,
+          "alt": "여행자가 받은 양배추 잎을 들쥐를 닮은 작은 존재에게 건넨다.",
+          "imageBase": "/reading-illustrations/scp-4000/p08-v1",
+          "imagePosition": "center",
+          "clue": "feed a native entity resembling a field mouse"
+        },
+        {
+          "number": 9,
+          "start": 4652,
+          "end": 6557,
+          "alt": "여행자가 머리 모양의 구멍이 난 문을 두드리는 작은 흰 초가집에 다가간다.",
+          "imageBase": "/reading-illustrations/scp-4000/p09-v1",
+          "imagePosition": "center",
+          "clue": "a small white cottage with a thatched roof"
+        },
+        {
+          "number": 10,
+          "start": 6559,
+          "end": 9127,
+          "alt": "찻물을 준비하던 긴 귀의 거주자가 같은 형태의 구멍이 난 창밖을 바라본다.",
+          "imageBase": "/reading-illustrations/scp-4000/p10-v1",
+          "imagePosition": "center",
+          "clue": "stares out a window cut into a similar shape"
+        },
+        {
+          "number": 11,
+          "start": 9129,
+          "end": 10507,
+          "alt": "바람이 지나는 방에서 탐사자가 찻주전자에 손을 대고 맞은편의 동석자는 머리를 짚는다.",
+          "imageBase": "/reading-illustrations/scp-4000/p11-v1",
+          "imagePosition": "center",
+          "clue": "Dr. Japers places his hand against the teapot"
+        }
+      ]
+    },
+    {
+      "chapter": 5,
+      "sourceHash": "9455796deeb9467a6781465d27d111d28368b8c94948a37755ace3230123d8d1",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 12,
+          "start": 0,
+          "end": 3560,
+          "alt": "빈 회의실의 녹음기와 투표 준비를 암시하는 정돈된 자리들이 마지막 경고를 시각화한다.",
+          "imageBase": "/reading-illustrations/scp-4000/p12-v1",
+          "imagePosition": "center",
+          "clue": "Place your vote, and remember who you are protecting."
+        }
+      ]
+    }
+  ]
+}
