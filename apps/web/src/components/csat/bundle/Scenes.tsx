@@ -17,7 +17,7 @@ import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type 
 import { CIRCLED_N, DEFAULT_SCENE_WORDS, type BlankGate, type BundlePair, type GatePass, type ContrastReveal, type ItemReveal, type LurePair, type SceneWords } from '@/lib/csat/bundles/model'
 
 import styles from './scenes.module.css'
-import { TypeAnswerScene } from './TypeScenes'
+import { sceneRenderable, TypeAnswerScene } from './TypeScenes'
 
 const BEAT_MS = 1400
 const SETTLE_MS = 700
@@ -348,7 +348,8 @@ export function ChainScene({ pairs, answer, beat = null, caption = null }: { pai
 
 export function AnswerScene(props: { reveal: ItemReveal; answer: number | null; beat?: number | null; sentences?: number[]; caption?: ReactNode | null }) {
   const ts = props.reveal.typeScene
-  if (ts) return <TypeAnswerScene scene={ts} answer={props.answer} beat={props.beat} caption={props.caption} />
+  // 모르는 꼴의 유형 장면은 건너뛰고 짝 장면으로 간다(오류로 화면이 멈추지 않게)
+  if (ts && sceneRenderable(ts)) return <TypeAnswerScene scene={ts} answer={props.answer} beat={props.beat} caption={props.caption} />
   const g = props.reveal.gate
   if (g) return <GateScene gate={g} pass={g.answer} choice={props.answer} answer={props.answer} beat={props.beat} caption={props.caption} />
   const chain = props.reveal.pairs?.answer ?? []

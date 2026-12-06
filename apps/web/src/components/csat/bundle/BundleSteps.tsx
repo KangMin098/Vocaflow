@@ -30,6 +30,7 @@ import { FragmentPlayer, type AdapterFactory } from './FragmentPlayer'
 import { AnswerScene, beatOfCue, GATE_BEATS, ContrastOverlay, LureSet, useSteppedBeat } from './Scenes'
 import { BundlePaper } from './BundlePaper'
 import { SentenceMap } from './SentenceMap'
+import { sceneRenderable } from './TypeScenes'
 import { TakeawayScene } from './Takeaway'
 import styles from './bundle.module.css'
 
@@ -55,7 +56,7 @@ function useTransformBeat(reveal: ItemReveal, wrong: number | null = null, drive
   const [caption, setCaption] = useState<ReactNode | null>(null)
   // 빈칸 틀 통과 장면은 박자 셋(틀 → 통과 → 결과) — 큐를 그 셋에 나눈다
   const gate = reveal.gate
-  const n = gate ? GATE_BEATS : reveal.typeScene ? TYPE_SCENE_BEATS : reveal.pairs?.answer.length ?? 0
+  const n = gate ? GATE_BEATS : reveal.typeScene && sceneRenderable(reveal.typeScene) ? TYPE_SCENE_BEATS : reveal.pairs?.answer.length ?? 0
   const lp = wrong != null ? reveal.pairs?.lures?.[String(wrong)] ?? [] : []
   const gateLure = gate != null && wrong != null && gate.lures?.[String(wrong)] != null
   const ln = gateLure ? GATE_BEATS : lp.reduce((s, p) => s + (p.keep ? 2 : 1), 0) + 1
@@ -138,8 +139,9 @@ export interface StudyResult {
  * 공부 문항 — (떠올리기) → 먼저 판단 → 갈래 길 → 가져갈 한 줄(지시문 6 §5 · 문항의 마지막 장면).
  * `recall`: 같은 유형의 앞 문항에서 한 줄을 채웠으면, 판단 전에 한 곳만 비운 같은 채우기로 먼저 떠올린다.
  */
-export function StudyItem({ bundleId, typeId, item, index, firstOfType, recall = false, recheck = null, scaffold, makeAdapter, paperCatalog, onDone }: { bundleId: string; typeId: string; item: PublicBundleItem; index: number; firstOfType: boolean; recall?: boolean; /** 재확인(phase=delayed) — 원 문항 slug. 한 줄 · 강의 권유 없이 판단부터 받고 delayed 로 기록한다 */ recheck?: { src: string } | null; /** 판단 전 걸음(PROCESS_V2 §6) — 기본: 공부 문항 full · 재확인 folded. 원장에 유형이 없으면 걸음 없이 예전 판단 */ scaffold?: ScaffoldMode; makeAdapter?: AdapterFactory; paperCatalog?: LearnerCatalog | null; onDone: (r: StudyResult) => void }) {
+export function StudyItem({ bundleId, typeId, item, index, firstOfType, recall = false, recheck = null, scaffold, makeAdapter, paperCatalog, onPhase, onDone }: { bundleId: string; typeId: string; item: PublicBundleItem; index: number; firstOfType: boolean; recall?: boolean; /** 재확인(phase=delayed) — 원 문항 slug. 한 줄 · 강의 권유 없이 판단부터 받고 delayed 로 기록한다 */ recheck?: { src: string } | null; /** 판단 전 걸음(PROCESS_V2 §6) — 기본: 공부 문항 full · 재확인 folded. 원장에 유형이 없으면 걸음 없이 예전 판단 */ scaffold?: ScaffoldMode; makeAdapter?: AdapterFactory; paperCatalog?: LearnerCatalog | null; /** 단계가 바뀔 때 — 단독 문항이 「한 줄」 뒤에만 전이 연결을 여는 데 쓴다 */ onPhase?: (p: 'recall' | 'judge' | 'path' | 'take') => void; onDone: (r: StudyResult) => void }) {
   const [phase, setPhase] = useState<'recall' | 'judge' | 'path' | 'take'>(recall && takeawayOf(typeId)?.fill ? 'recall' : 'judge')
+  useEffect(() => { onPhase?.(phase) }, [phase, onPhase])
   const [pending, setPending] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [outcome, setOutcome] = useState<JudgedOutcome | null>(null)

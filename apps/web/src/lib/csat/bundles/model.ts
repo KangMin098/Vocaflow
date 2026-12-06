@@ -52,6 +52,8 @@ export interface BundleItemNote {
  */
 export type TypeScene =
   | { kind: 'vocab'; clues: string[]; need: string; word: string; says: string; swap: string }
+  /** 어휘 — 선지 줄 꼴(2025#30 · 2025#42 note.typeScene): 문맥 방향 하나 + 선지마다 낱말 · 맞음 · 까닭 */
+  | { kind: 'vocab'; dir: string; rows: { choice: string; word: string; fit: boolean; why: string }[] }
   | { kind: 'fact'; rows: { k: string; choice: string; text: string; off?: boolean }[]; content: string; pick: string }
   | { kind: 'claim'; problem: string; judge: string; dir: string; choice: string; other?: { who: string; says: string } }
   | MoodScene

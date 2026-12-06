@@ -8,7 +8,7 @@
 // 이벤트: 진입은 문항 화면의 screen_viewed 가 세고, 장면 · 행동은 묶음과 같은 csat_bundle_step(item 0)으로 센다(새 이벤트 이름 없음 — DB 허용 목록 그대로).
 
 import Link from 'next/link'
-import { useEffect, useRef, useState } from 'react'
+import { type ReactNode, useCallback, useEffect, useRef, useState } from 'react'
 
 import type { PublicBundle } from '@/lib/csat/bundles/model'
 import type { LearnerCatalog } from '@/lib/csat/session/catalog'
@@ -17,8 +17,11 @@ import { PaperReadyContext, StudyItem, trackStep } from './BundleSteps'
 import type { AdapterFactory } from './FragmentPlayer'
 import styles from './bundle.module.css'
 
-export function ItemFlow({ flow, bundleLink = null, fullHref, recheck = null, makeAdapter, paperCatalog = null }: { flow: PublicBundle; bundleLink?: { id: string; typeLabel: string } | null; fullHref: string; /** 재확인 진입(?phase=delayed&src=) — 한 줄을 가린 채 판단부터 */ recheck?: { src: string } | null; makeAdapter?: AdapterFactory; paperCatalog?: LearnerCatalog | null }) {
+export function ItemFlow({ flow, bundleLink = null, fullHref, recheck = null, makeAdapter, paperCatalog = null, after = null }: { flow: PublicBundle; bundleLink?: { id: string; typeLabel: string } | null; fullHref: string; /** 재확인 진입(?phase=delayed&src=) — 한 줄을 가린 채 판단부터 */ recheck?: { src: string } | null; makeAdapter?: AdapterFactory; paperCatalog?: LearnerCatalog | null; /** 공개 뒤 「한 줄」이 나온 다음에만 보이는 칸(전이 연결) — 제출 전에는 그리지 않는다 */ after?: ReactNode }) {
   const [done, setDone] = useState(false)
+  const [taken, setTaken] = useState(false)
+  // 한 줄 장면에 들어서면 그 뒤로는 계속 연다(다음 · 마침으로 가도 닫지 않는다)
+  const onPhase = useCallback((p: string) => { if (p === 'take') setTaken(true) }, [])
   const heading = useRef<HTMLHeadingElement>(null)
   const item = flow.items[0] ?? null
 
@@ -32,6 +35,7 @@ export function ItemFlow({ flow, bundleLink = null, fullHref, recheck = null, ma
   }, [done])
 
   if (!item) return null
+  const showAfter = after != null && (taken || done)
   return (
     <div className={styles.flow} data-testid="item-flow" data-stage={done ? 'finish' : 'item0'} data-recheck={recheck ? 'true' : undefined}>
       <header>
@@ -77,6 +81,7 @@ export function ItemFlow({ flow, bundleLink = null, fullHref, recheck = null, ma
             recheck={recheck}
             makeAdapter={makeAdapter}
             paperCatalog={paperCatalog}
+            onPhase={onPhase}
             onDone={() => {
               trackStep('finish', { item: 0 })
               setDone(true)
@@ -89,6 +94,7 @@ export function ItemFlow({ flow, bundleLink = null, fullHref, recheck = null, ma
           </div>
         </PaperReadyContext.Provider>
       )}
+      {showAfter ? <div data-testid="item-flow-after">{after}</div> : null}
     </div>
   )
 }
