@@ -194,7 +194,7 @@
 |---|---|---|
 | 51 | 문맥 단서가 「${scene.need}」 쪽을 요구한다. | `criteria.<type>.entry` · 판정: 라벨 — 제외 |
 | 56 | 문맥의 방향과 밑줄 낱말의 방향을 맞대는 장면 | `criteria.<type>.method` · 판정: 라벨 — 제외 |
-| 100 | 선지의 성분을 지문의 같은 성분 자리에 맞댑니다. | `criteria.<type>.method` · 판정: 라벨 — 제외 |
+| 100 | 선지의 누가 · 무엇 · 언제 · 얼마를 지문의 같은 자리에 맞댑니다. (2026-12-06 「성분」→ 쉬운 말) | `criteria.<type>.method` · 판정: 라벨 — 제외 |
 | 102 | 선지 성분 ${scene.rows.length}개가 지문 자리에 놓였다. | `criteria.<type>.method` · 판정: 라벨 — 제외 |
 | 105 | ${off?.k ?? '성분'} 하나가 어긋난다 — ${scene.content}. ${scene.pick}. | `criteria.<type>.method` · 판정: 라벨 — 제외 |
 | 107 | 선지 성분을 지문 성분에 맞대는 장면 | `criteria.<type>.method` · 판정: 라벨 — 제외 |
@@ -551,8 +551,8 @@
 
 | 줄 | 지금 문구 요약 | 바꿀 원장 키 |
 |---|---|---|
-| 28 | 시점·순서 함정 | `criteria.<type>.lure_questions` · 판정: 보류 — 듣기 유형 원장 없음(함정 갈래 대응 불가) |
-| 29 | 수치·계산 함정 | `criteria.<type>.lure_questions` · 판정: 보류 — 듣기 유형 원장 없음(함정 갈래 대응 불가) |
+| 28 | 시점·순서 함정 | `criteria.<type>.lure_questions` · 판정: 라벨 — 제외(규칙 데이터 · 원장 없는 듣기 유형 포함) |
+| 29 | 수치·계산 함정 | `criteria.<type>.lure_questions` · 판정: 라벨 — 제외(규칙 데이터 · 원장 없는 듣기 유형 포함) |
 | 212 |  (이 유형 교수 설계 밖의 함정) | `criteria.<type>.lure_questions` · 판정: 라벨 — 제외 |
 
 ### `apps/web/src/components/csat/session/AnalysisWorkbench.tsx` (2)
@@ -761,7 +761,7 @@
 
 | 줄 | 지금 문구 요약 | 바꿀 원장 키 |
 |---|---|---|
-| 103 | 관계사 생략, the way how 불가 같은 관용은 성분 세기로 닫히지 않는다. 선행사의 뜻(장소·시간)만으로 where 를 | `criteria.R-GRAMMAR.method` · 판정: 보류 — 원장에 문형별 적용 한계(관용·생략) 칸 없음 — LIMITS 표 전체가 같은 꼴 |
+| 103 | 관계사 생략, the way how 불가 같은 관용은 성분 세기로 닫히지 않는다. 선행사의 뜻(장소·시간)만으로 where 를 | `criteria.R-GRAMMAR.method` · 판정: 라벨 — 제외(규칙 데이터 · 원장 없는 듣기 유형 포함) |
 | 174 | ${w} 대신 다른 품사·형태(이 자리에 필요한 것을 먼저 정한다) | `criteria.R-GRAMMAR.entry` · 판정: 라벨 — 제외 |
 | 210 | 관계사 낱말 하나만으로는 완전/불완전을 말할 수 없다. 기호 뒤 절의 주어·정동사를 먼저 표시해 성분을 센다. | `criteria.R-GRAMMAR.entry` · 판정: 원장 읽기(완료) |
 | 213 | 수 일치는 주어를 정해야 판단된다. 이 동사의 주어 낱말을 먼저 표시한다. | `criteria.R-GRAMMAR.entry` · 판정: 원장 읽기(완료) |
@@ -777,12 +777,12 @@
 
 | 줄 | 지금 문구 요약 | 바꿀 원장 키 |
 |---|---|---|
-| 52 | 같은 문장 앞쪽에 선행사가 있으면 단락 순서와 무관하다 — 먼저 같은 문장 안에서 찾는다 | `criteria.R-ORDER.entry` · 판정: 보류 — 단서 종류별 전제 데이터(판정 규칙 입력) — 원장 대응 칸 없음 |
-| 54 | 다른 단락에도 같은 낱말이 있다 — 방향을 정하지 않는다 | `criteria.R-ORDER.method` · 판정: 보류 — 단서 종류별 전제 데이터(판정 규칙 입력) — 원장 대응 칸 없음 |
+| 52 | 같은 문장 앞쪽에 선행사가 있으면 단락 순서와 무관하다 — 먼저 같은 문장 안에서 찾는다 | `criteria.R-ORDER.entry` · 판정: 라벨 — 제외(규칙 데이터 · 원장 없는 듣기 유형 포함) |
+| 54 | 다른 단락에도 같은 낱말이 있다 — 방향을 정하지 않는다 | `criteria.R-ORDER.method` · 판정: 라벨 — 제외(규칙 데이터 · 원장 없는 듣기 유형 포함) |
 | 118 | '${cue.text}' 는 같은 단락 안에서 해소된다 — 맞는 읽기일 수 있지만 단락 순서를 정하는 근거는 아니다. | `criteria.R-ORDER.method` · 판정: 원장 읽기(완료) |
-| 180 | '${l.cueText}' 는 다른 단락에도 나올 뿐 무엇이 먼저인지 말하지 않는다. 같은 낱말 반복만으로는 잇지 못한다 —  | `criteria.R-ORDER.entry` · 판정: 보류 — 판정 규칙의 실패 조건 진단 — 원장에 단서 종류별 실패 조건 없음 |
-| 181 | '${l.cueText}' 의 정관사는 앞선 소개를 시사할 뿐, 일반 지식으로도 쓰인다. 정관사 하나로 순서를 단정하지 않는다 | `criteria.R-ORDER.entry` · 판정: 보류 — 판정 규칙의 실패 조건 진단 — 원장에 단서 종류별 실패 조건 없음 |
-| 183 | '${l.cueText}' 와 '${back.cueText}' 가 서로를 전제한다 — 두 연결이 동시에 닫힐 수 없다. 단서가 | `criteria.R-ORDER.entry` · 판정: 보류 — 판정 규칙의 한계 진단 — 원장에 대응 칸 없음 |
+| 180 | '${l.cueText}' 는 다른 단락에도 나올 뿐 무엇이 먼저인지 말하지 않는다. 같은 낱말 반복만으로는 잇지 못한다 —  | `criteria.R-ORDER.entry` · 판정: 라벨 — 제외(규칙 데이터 · 원장 없는 듣기 유형 포함) |
+| 181 | '${l.cueText}' 의 정관사는 앞선 소개를 시사할 뿐, 일반 지식으로도 쓰인다. 정관사 하나로 순서를 단정하지 않는다 | `criteria.R-ORDER.entry` · 판정: 라벨 — 제외(규칙 데이터 · 원장 없는 듣기 유형 포함) |
+| 183 | '${l.cueText}' 와 '${back.cueText}' 가 서로를 전제한다 — 두 연결이 동시에 닫힐 수 없다. 단서가 | `criteria.R-ORDER.entry` · 판정: 라벨 — 제외(규칙 데이터 · 원장 없는 듣기 유형 포함) |
 
 ### `apps/web/src/lib/csat/lecture/disclosure-copy.ts` (3)
 
@@ -806,39 +806,39 @@
 
 | 줄 | 지금 문구 요약 | 바꿀 원장 키 |
 |---|---|---|
-| 37 | 빈칸은 지문에 이미 있는 말을 다시 말한 자리. | `criteria.R-BLANK.method` · 판정: 보류 — 다른 조 담당(takeaway.ts) |
-| 39 | 빈칸 문장에 부정 · 양보가 있으면, 그 틀이 뜻을 뒤집는지 먼저 정한다. | `criteria.R-BLANK.method` · 판정: 보류 — 다른 조 담당(takeaway.ts) |
-| 43 | 빈칸이 늘 주제문 자리는 아니에요. 세부를 다시 말하는 빈칸도 있어요 — 지문 어디에 이미 있는 말인지 찾아요. | `criteria.R-BLANK.myths` · 판정: 보류 — 다른 조 담당(takeaway.ts) |
-| 44 | 많이 나온 낱말은 반대쪽에서도 나와요. 선지 낱말이 지문에 있는지가 아니라 뜻이 같은지를 봐요. | `criteria.R-BLANK.myths` · 판정: 보류 — 다른 조 담당(takeaway.ts) |
-| 49 | 한 칸이 먼저 확정돼도 끝내지 않고, 다른 칸의 조건을 그 쌍에 대 본다. | `criteria.R-BLANK2.essence+method+conditions` · 판정: 보류 — 다른 조 담당(takeaway.ts) |
-| 50 | 문맥이 낱말이 가야 할 방향을 정한다. | `criteria.R-VOCAB.essence+method+conditions` · 판정: 보류 — 다른 조 담당(takeaway.ts) |
-| 53 | 사전 뜻이 맞아도 문맥이 요구하는 쪽과 거꾸로면 틀린 낱말이에요. 문맥의 방향을 먼저 봐요. | `criteria.R-VOCAB.myths` · 판정: 보류 — 다른 조 담당(takeaway.ts) |
-| 55 | 부정적인 말이 문맥과 같은 방향이면 바르게 쓰인 거예요. 방향을 맞대요. | `criteria.R-VOCAB.myths` · 판정: 보류 — 다른 조 담당(takeaway.ts) |
-| 59 | 선지는 지문 진술의 한 성분을 바꾼다. | `criteria.R-FACT.essence+method+conditions` · 판정: 보류 — 다른 조 담당(takeaway.ts) |
-| 62 | 전체 인상으로 읽으면 바뀐 성분 하나를 놓쳐요. 성분을 따로 맞대요. | `criteria.R-FACT.myths` · 판정: 보류 — 다른 조 담당(takeaway.ts) |
-| 64 | 선지는 지문 순서대로 나와요. 자리가 아니라 그 선지가 가리키는 문장을 찾아요. | `criteria.R-FACT.myths` · 판정: 보류 — 다른 조 담당(takeaway.ts) |
-| 72 | 낱말 하나가 겹친다고 맞는 선지가 아니에요. 주체 · 주장 · 범위를 다 맞대요. | `criteria.R-FACT.myths` · 판정: 보류 — 다른 조 담당(takeaway.ts) |
-| 79 | 선지에서는 동사 하나, 목적어 하나. / 결론 연결어가 사정에도 붙어 있으면, 받는 사람에게 새로 일어날 일인지 묻는다. | `criteria.R-PURPOSE.essence+method+conditions` · 판정: 보류 — 다른 조 담당(takeaway.ts) |
-| 84 | 소재는 선지 여럿에 다 들어 있어요. 동사와 그 대상이 둘 다 맞아야 해요. | `criteria.R-PURPOSE.myths` · 판정: 보류 — 다른 조 담당(takeaway.ts) |
-| 87 | 선지는 그 판단의 방향까지 맞댄다. | `criteria.R-CLAIM.essence+method+conditions` · 판정: 보류 — 다른 조 담당(takeaway.ts) |
-| 95 | 선지는 주체 · 주장 · 범위, 셋 다 맞아야. | `criteria.R-GIST.essence+method+conditions` · 판정: 보류 — 다른 조 담당(takeaway.ts) |
-| 96 | 선지는 대상 · 관점 · 범위를 다 맞댄다. | `criteria.R-TOPIC.essence+method+conditions` · 판정: 보류 — 다른 조 담당(takeaway.ts) |
-| 98 | 장문은 단락마다 화제가 바뀌어 보여도, 끝 단락의 결론과 맞대 본다. | `criteria.X-TITLE.essence+method+conditions` · 판정: 보류 — 다른 조 담당(takeaway.ts) |
-| 100 | 비유를 걷어 낸 뜻과 같은 선지. / 밑줄 바로 뒤에 풀이가 없으면, 앞쪽이나 글 전체의 대조에서 찾는다. | `criteria.R-IMPLY.essence+method+conditions` · 판정: 보류 — 다른 조 담당(takeaway.ts) |
-| 112 | 밑줄 자리가 요구하는 형태를 먼저 정한다. | `criteria.R-GRAMMAR.essence+method+conditions` · 판정: 보류 — 다른 조 담당(takeaway.ts) |
-| 115 | 뜻은 우리말로 옮기면 거의 다 통해요. 그 자리가 어떤 형태를 받는지가 먼저예요. | `criteria.R-GRAMMAR.myths` · 판정: 보류 — 다른 조 담당(takeaway.ts) |
-| 127 | 시간 순서는 단서 중 하나일 뿐이에요. 단락 머리가 무엇을 받는지가 먼저예요. | `criteria.R-ORDER.myths` · 판정: 보류 — 다른 조 담당(takeaway.ts) |
-| 128 | 연결어가 없는 단락도 있어요. 그땐 앞 단락이 남긴 내용을 받는 쪽을 찾아요. | `criteria.R-ORDER.myths` · 판정: 보류 — 다른 조 담당(takeaway.ts) |
-| 129 | 첫 단어만 보면 내용 이음매를 놓쳐요. 앞 단락 끝과 이 단락 머리를 맞대요. | `criteria.R-ORDER.myths` · 판정: 보류 — 다른 조 담당(takeaway.ts) |
-| 133 | 지시어가 받을 대상이 앞에 둘 이상이면, 넣고 읽어 앞 → 주어진 문장 → 뒤가 이어지는지 본다. | `criteria.R-INSERT.essence+method+conditions` · 판정: 보류 — 다른 조 담당(takeaway.ts) |
-| 136 | 낱말이 겹치는 건 단서가 아닐 때가 많아요. 지시어 · 연결어가 받는 말을 봐요. | `criteria.R-INSERT.myths` · 판정: 보류 — 다른 조 담당(takeaway.ts) |
-| 137 | 같은 표지가 여러 자리에 있으면 연결어 하나로는 못 정해요. 앞과 뒤가 다 걸려야 해요. | `criteria.R-INSERT.myths` · 판정: 보류 — 다른 조 담당(takeaway.ts) |
-| 145 | 길이는 단서가 아니에요. 앞 문장이 넘긴 말을 받는지를 봐요. | `criteria.R-IRRELEVANT.myths` · 판정: 보류 — 다른 조 담당(takeaway.ts) |
-| 149 | 칸마다 원문 말의 방향을 맞댄다. | `criteria.R-SUMMARY.essence+method+conditions` · 판정: 보류 — 다른 조 담당(takeaway.ts) |
-| 153 | 같은 낱말이어도 좋은 쪽 · 나쁜 쪽이 바뀌면 다른 말이에요. 방향을 맞대요. | `criteria.R-SUMMARY.myths` · 판정: 보류 — 다른 조 담당(takeaway.ts) |
-| 154 | 예시는 결론을 받치는 재료예요. 칸에 들어가는 건 예시가 아니라 결론의 성분이에요. | `criteria.R-SUMMARY.myths` · 판정: 보류 — 다른 조 담당(takeaway.ts) |
-| 157 | 선지 항목을 안내문 항목에 하나씩 맞댄다. | `criteria.R-NOTICE.essence+method+conditions` · 판정: 보류 — 다른 조 담당(takeaway.ts) |
-| 160 | 선지는 도표 값을 비교 · 순위로 말한다. | `criteria.R-CHART.essence+method+conditions` · 판정: 보류 — 다른 조 담당(takeaway.ts) |
+| 37 | 빈칸은 지문에 이미 있는 말을 다시 말한 자리. | `criteria.R-BLANK.method` · 판정: 라벨 — 제외(옛 기록 호환 · LEGACY_V1_LINES 얼린 표) |
+| 39 | 빈칸 문장에 부정 · 양보가 있으면, 그 틀이 뜻을 뒤집는지 먼저 정한다. | `criteria.R-BLANK.method` · 판정: 원장 읽기(완료 — takeaway 가 원장 한 줄을 읽음, #1) |
+| 43 | 빈칸이 늘 주제문 자리는 아니에요. 세부를 다시 말하는 빈칸도 있어요 — 지문 어디에 이미 있는 말인지 찾아요. | `criteria.R-BLANK.myths` · 판정: 원장 읽기(완료 — takeaway 가 원장 한 줄을 읽음, #1) |
+| 44 | 많이 나온 낱말은 반대쪽에서도 나와요. 선지 낱말이 지문에 있는지가 아니라 뜻이 같은지를 봐요. | `criteria.R-BLANK.myths` · 판정: 원장 읽기(완료 — takeaway 가 원장 한 줄을 읽음, #1) |
+| 49 | 한 칸이 먼저 확정돼도 끝내지 않고, 다른 칸의 조건을 그 쌍에 대 본다. | `criteria.R-BLANK2.essence+method+conditions` · 판정: 원장 읽기(완료 — takeaway 가 원장 한 줄을 읽음, #1) |
+| 50 | 문맥이 낱말이 가야 할 방향을 정한다. | `criteria.R-VOCAB.essence+method+conditions` · 판정: 라벨 — 제외(옛 기록 호환 · LEGACY_V1_LINES 얼린 표) |
+| 53 | 사전 뜻이 맞아도 문맥이 요구하는 쪽과 거꾸로면 틀린 낱말이에요. 문맥의 방향을 먼저 봐요. | `criteria.R-VOCAB.myths` · 판정: 원장 읽기(완료 — takeaway 가 원장 한 줄을 읽음, #1) |
+| 55 | 부정적인 말이 문맥과 같은 방향이면 바르게 쓰인 거예요. 방향을 맞대요. | `criteria.R-VOCAB.myths` · 판정: 원장 읽기(완료 — takeaway 가 원장 한 줄을 읽음, #1) |
+| 59 | 선지는 지문 진술의 한 성분을 바꾼다. | `criteria.R-FACT.essence+method+conditions` · 판정: 라벨 — 제외(옛 기록 호환 · LEGACY_V1_LINES 얼린 표) |
+| 62 | 전체 인상으로 읽으면 바뀐 성분 하나를 놓쳐요. 성분을 따로 맞대요. | `criteria.R-FACT.myths` · 판정: 원장 읽기(완료 — takeaway 가 원장 한 줄을 읽음, #1) |
+| 64 | 선지는 지문 순서대로 나와요. 자리가 아니라 그 선지가 가리키는 문장을 찾아요. | `criteria.R-FACT.myths` · 판정: 원장 읽기(완료 — takeaway 가 원장 한 줄을 읽음, #1) |
+| 72 | 낱말 하나가 겹친다고 맞는 선지가 아니에요. 주체 · 주장 · 범위를 다 맞대요. | `criteria.R-FACT.myths` · 판정: 원장 읽기(완료 — takeaway 가 원장 한 줄을 읽음, #1) |
+| 79 | 선지에서는 동사 하나, 목적어 하나. / 결론 연결어가 사정에도 붙어 있으면, 받는 사람에게 새로 일어날 일인지 묻는다. | `criteria.R-PURPOSE.essence+method+conditions` · 판정: 라벨 — 제외(옛 기록 호환 · LEGACY_V1_LINES 얼린 표) |
+| 84 | 소재는 선지 여럿에 다 들어 있어요. 동사와 그 대상이 둘 다 맞아야 해요. | `criteria.R-PURPOSE.myths` · 판정: 원장 읽기(완료 — takeaway 가 원장 한 줄을 읽음, #1) |
+| 87 | 선지는 그 판단의 방향까지 맞댄다. | `criteria.R-CLAIM.essence+method+conditions` · 판정: 라벨 — 제외(옛 기록 호환 · LEGACY_V1_LINES 얼린 표) |
+| 95 | 선지는 주체 · 주장 · 범위, 셋 다 맞아야. | `criteria.R-GIST.essence+method+conditions` · 판정: 라벨 — 제외(옛 기록 호환 · LEGACY_V1_LINES 얼린 표) |
+| 96 | 선지는 대상 · 관점 · 범위를 다 맞댄다. | `criteria.R-TOPIC.essence+method+conditions` · 판정: 라벨 — 제외(옛 기록 호환 · LEGACY_V1_LINES 얼린 표) |
+| 98 | 장문은 단락마다 화제가 바뀌어 보여도, 끝 단락의 결론과 맞대 본다. | `criteria.X-TITLE.essence+method+conditions` · 판정: 원장 읽기(완료 — takeaway 가 원장 한 줄을 읽음, #1) |
+| 100 | 비유를 걷어 낸 뜻과 같은 선지. / 밑줄 바로 뒤에 풀이가 없으면, 앞쪽이나 글 전체의 대조에서 찾는다. | `criteria.R-IMPLY.essence+method+conditions` · 판정: 라벨 — 제외(옛 기록 호환 · LEGACY_V1_LINES 얼린 표) |
+| 112 | 밑줄 자리가 요구하는 형태를 먼저 정한다. | `criteria.R-GRAMMAR.essence+method+conditions` · 판정: 라벨 — 제외(옛 기록 호환 · LEGACY_V1_LINES 얼린 표) |
+| 115 | 뜻은 우리말로 옮기면 거의 다 통해요. 그 자리가 어떤 형태를 받는지가 먼저예요. | `criteria.R-GRAMMAR.myths` · 판정: 원장 읽기(완료 — takeaway 가 원장 한 줄을 읽음, #1) |
+| 127 | 시간 순서는 단서 중 하나일 뿐이에요. 단락 머리가 무엇을 받는지가 먼저예요. | `criteria.R-ORDER.myths` · 판정: 원장 읽기(완료 — takeaway 가 원장 한 줄을 읽음, #1) |
+| 128 | 연결어가 없는 단락도 있어요. 그땐 앞 단락이 남긴 내용을 받는 쪽을 찾아요. | `criteria.R-ORDER.myths` · 판정: 원장 읽기(완료 — takeaway 가 원장 한 줄을 읽음, #1) |
+| 129 | 첫 단어만 보면 내용 이음매를 놓쳐요. 앞 단락 끝과 이 단락 머리를 맞대요. | `criteria.R-ORDER.myths` · 판정: 원장 읽기(완료 — takeaway 가 원장 한 줄을 읽음, #1) |
+| 133 | 지시어가 받을 대상이 앞에 둘 이상이면, 넣고 읽어 앞 → 주어진 문장 → 뒤가 이어지는지 본다. | `criteria.R-INSERT.essence+method+conditions` · 판정: 원장 읽기(완료 — takeaway 가 원장 한 줄을 읽음, #1) |
+| 136 | 낱말이 겹치는 건 단서가 아닐 때가 많아요. 지시어 · 연결어가 받는 말을 봐요. | `criteria.R-INSERT.myths` · 판정: 원장 읽기(완료 — takeaway 가 원장 한 줄을 읽음, #1) |
+| 137 | 같은 표지가 여러 자리에 있으면 연결어 하나로는 못 정해요. 앞과 뒤가 다 걸려야 해요. | `criteria.R-INSERT.myths` · 판정: 원장 읽기(완료 — takeaway 가 원장 한 줄을 읽음, #1) |
+| 145 | 길이는 단서가 아니에요. 앞 문장이 넘긴 말을 받는지를 봐요. | `criteria.R-IRRELEVANT.myths` · 판정: 원장 읽기(완료 — takeaway 가 원장 한 줄을 읽음, #1) |
+| 149 | 칸마다 원문 말의 방향을 맞댄다. | `criteria.R-SUMMARY.essence+method+conditions` · 판정: 라벨 — 제외(옛 기록 호환 · LEGACY_V1_LINES 얼린 표) |
+| 153 | 같은 낱말이어도 좋은 쪽 · 나쁜 쪽이 바뀌면 다른 말이에요. 방향을 맞대요. | `criteria.R-SUMMARY.myths` · 판정: 원장 읽기(완료 — takeaway 가 원장 한 줄을 읽음, #1) |
+| 154 | 예시는 결론을 받치는 재료예요. 칸에 들어가는 건 예시가 아니라 결론의 성분이에요. | `criteria.R-SUMMARY.myths` · 판정: 원장 읽기(완료 — takeaway 가 원장 한 줄을 읽음, #1) |
+| 157 | 선지 항목을 안내문 항목에 하나씩 맞댄다. | `criteria.R-NOTICE.essence+method+conditions` · 판정: 라벨 — 제외(옛 기록 호환 · LEGACY_V1_LINES 얼린 표) |
+| 160 | 선지는 도표 값을 비교 · 순위로 말한다. | `criteria.R-CHART.essence+method+conditions` · 판정: 라벨 — 제외(옛 기록 호환 · LEGACY_V1_LINES 얼린 표) |
 
 ### `apps/web/src/lib/csat/teaching-contract.ts` (41)
 

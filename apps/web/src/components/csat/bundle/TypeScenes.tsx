@@ -150,7 +150,7 @@ function CoreScene({ scene, answer, beat, caption }: { scene: Exclude<TypeScene,
   if (scene.kind === 'fact') {
     const off = scene.rows.find((r) => r.off)
     const announce = shown === 0
-      ? '선지의 성분을 지문의 같은 성분 자리에 맞댑니다.'
+      ? '선지의 누가 · 무엇 · 언제 · 얼마를 지문의 같은 자리에 맞댑니다.'
       : shown === 1
         ? `선지 성분 ${scene.rows.length}개가 지문 자리에 놓였다.`
         : shown === 2
