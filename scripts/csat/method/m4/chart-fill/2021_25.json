@@ -1,0 +1,51 @@
+{
+  "id": "2021#25",
+  "chart_title": "Online Shares of Retail Sales in 2012 and in 2019",
+  "chart_type": "bar",
+  "unit": "%",
+  "chart_text": "Online Shares of Retail Sales in 2012 and in 2019\n(unit: %)\nCategory | 2012 | 2019\nUK | 10.6 | 19.7\nU.S. | 9.7 | 16.5\nNetherlands | 5.7 | 9.9\nFrance | 5.4 | 10.9\nSpain | 2.0 | 5.4\nItaly | 1.5 | 3.7\nNote: Vacations, autos, gas, and tickets are excluded from retail sales.",
+  "categories": [
+    "UK",
+    "U.S.",
+    "Netherlands",
+    "France",
+    "Spain",
+    "Italy"
+  ],
+  "series": [
+    {
+      "name": "2012",
+      "values": [
+        10.6,
+        9.7,
+        5.7,
+        5.4,
+        2,
+        1.5
+      ]
+    },
+    {
+      "name": "2019",
+      "values": [
+        19.7,
+        16.5,
+        9.9,
+        10.9,
+        5.4,
+        3.7
+      ]
+    }
+  ],
+  "partial": false,
+  "notes": "Note: Vacations, autos, gas, and tickets are excluded from retail sales.",
+  "method": "image-read",
+  "embed": "raster",
+  "verified": true,
+  "source": {
+    "db_table": "public.csat_item_chart_data",
+    "db_project": "jajenrevcbmrpaliomxv",
+    "row_source": "kice-board",
+    "loader": "apps/web/scripts/csat-virtual/chart-load.mts",
+    "origin": "_v/charts/<exam_id>.json (저장소 밖, KICE 문제지 도표 판독)"
+  }
+}

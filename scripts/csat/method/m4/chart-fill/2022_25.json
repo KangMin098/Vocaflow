@@ -1,0 +1,51 @@
+{
+  "id": "2022#25",
+  "chart_title": "Share of the Global Middle Class by Region in 2015 and in 2025",
+  "chart_type": "stacked bar(100%, 2 rows)",
+  "unit": "%",
+  "chart_text": "Share of the Global Middle Class by Region in 2015 and in 2025\n(unit: %)\nCategory | 2015 | 2025\nAsia Pacific | 46 | 60\nEurope | 24 | 16\nNorth America | 11 | 8\nCentral and South America | 9 | 7\nMiddle East and North Africa | 6 | 6\nSub-Saharan Africa | 4 | 4\nNote: Percentages may not sum to 100% due to rounding.",
+  "categories": [
+    "Asia Pacific",
+    "Europe",
+    "North America",
+    "Central and South America",
+    "Middle East and North Africa",
+    "Sub-Saharan Africa"
+  ],
+  "series": [
+    {
+      "name": "2015",
+      "values": [
+        46,
+        24,
+        11,
+        9,
+        6,
+        4
+      ]
+    },
+    {
+      "name": "2025",
+      "values": [
+        60,
+        16,
+        8,
+        7,
+        6,
+        4
+      ]
+    }
+  ],
+  "partial": false,
+  "notes": "Note: Percentages may not sum to 100% due to rounding.",
+  "method": "image-read",
+  "embed": "raster",
+  "verified": true,
+  "source": {
+    "db_table": "public.csat_item_chart_data",
+    "db_project": "jajenrevcbmrpaliomxv",
+    "row_source": "kice-board",
+    "loader": "apps/web/scripts/csat-virtual/chart-load.mts",
+    "origin": "_v/charts/<exam_id>.json (저장소 밖, KICE 문제지 도표 판독)"
+  }
+}

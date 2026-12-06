@@ -1,0 +1,68 @@
+{
+  "id": "M2406#25",
+  "chart_title": "Share of the EU-28 Population Participating in Tourism, by Age Group and Destination Category, 2017",
+  "chart_type": "stacked bar(100%)",
+  "unit": "percent",
+  "chart_text": "Share of the EU-28 Population Participating in Tourism, by Age Group and Destination Category, 2017\n(unit: percent)\nCategory | Domestic Trips Only | Domestic & Outbound Trips | Outbound Trips Only | No Trips\nFrom 25 to 34 | 30.2 | 23.4 | 15.2 | 31.1\nFrom 35 to 44 | 34.2 | 22.9 | 11.8 | 31.1\nFrom 45 to 54 | 28.8 | 23.3 | 12.3 | 35.5\nFrom 55 to 64 | 29.4 | 22.5 | 10.7 | 37.3\n65 or over | 26.3 | 14.0 | 7.0 | 52.6\nNote: Percentages may not sum to 100% due to rounding.",
+  "categories": [
+    "From 25 to 34",
+    "From 35 to 44",
+    "From 45 to 54",
+    "From 55 to 64",
+    "65 or over"
+  ],
+  "series": [
+    {
+      "name": "Domestic Trips Only",
+      "values": [
+        30.2,
+        34.2,
+        28.8,
+        29.4,
+        26.3
+      ]
+    },
+    {
+      "name": "Domestic & Outbound Trips",
+      "values": [
+        23.4,
+        22.9,
+        23.3,
+        22.5,
+        14
+      ]
+    },
+    {
+      "name": "Outbound Trips Only",
+      "values": [
+        15.2,
+        11.8,
+        12.3,
+        10.7,
+        7
+      ]
+    },
+    {
+      "name": "No Trips",
+      "values": [
+        31.1,
+        31.1,
+        35.5,
+        37.3,
+        52.6
+      ]
+    }
+  ],
+  "partial": false,
+  "notes": "Note: Percentages may not sum to 100% due to rounding.",
+  "method": "image-read",
+  "embed": "raster",
+  "verified": true,
+  "source": {
+    "db_table": "public.csat_item_chart_data",
+    "db_project": "jajenrevcbmrpaliomxv",
+    "row_source": "kice-board",
+    "loader": "apps/web/scripts/csat-virtual/chart-load.mts",
+    "origin": "_v/charts/<exam_id>.json (저장소 밖, KICE 문제지 도표 판독)"
+  }
+}

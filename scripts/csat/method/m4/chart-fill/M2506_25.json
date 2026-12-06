@@ -1,0 +1,48 @@
+{
+  "id": "M2506#25",
+  "chart_title": "Share of Respondents Who Say Reading Is One of Their Personal Hobbies (in %)",
+  "chart_type": "bar",
+  "unit": "Percent",
+  "chart_text": "Share of Respondents Who Say Reading Is One of Their Personal Hobbies (in %)\n(unit: Percent)\nCategory | Female | Male\nSpain | 58 | 39\nGermany | 51 | 31\nMexico | 51 | 41\nUnited States | 44 | 30\nSouth Korea | 31 | 25\nNote: 12,000-60,000 respondents (18-64 years old) surveyed per selected country Jan.-Dec. 2023.",
+  "categories": [
+    "Spain",
+    "Germany",
+    "Mexico",
+    "United States",
+    "South Korea"
+  ],
+  "series": [
+    {
+      "name": "Female",
+      "values": [
+        58,
+        51,
+        51,
+        44,
+        31
+      ]
+    },
+    {
+      "name": "Male",
+      "values": [
+        39,
+        31,
+        41,
+        30,
+        25
+      ]
+    }
+  ],
+  "partial": false,
+  "notes": "Note: 12,000-60,000 respondents (18-64 years old) surveyed per selected country Jan.-Dec. 2023.",
+  "method": "image-read",
+  "embed": "raster",
+  "verified": true,
+  "source": {
+    "db_table": "public.csat_item_chart_data",
+    "db_project": "jajenrevcbmrpaliomxv",
+    "row_source": "kice-board",
+    "loader": "apps/web/scripts/csat-virtual/chart-load.mts",
+    "origin": "_v/charts/<exam_id>.json (저장소 밖, KICE 문제지 도표 판독)"
+  }
+}

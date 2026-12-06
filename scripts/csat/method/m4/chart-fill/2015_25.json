@@ -1,0 +1,48 @@
+{
+  "id": "2015#25",
+  "chart_title": "Social Media Profiles: What Americans Aged 12-17 Post",
+  "chart_type": "bar",
+  "unit": "%",
+  "chart_text": "Social Media Profiles: What Americans Aged 12-17 Post\n(unit: %)\nCategory | 2006 | 2012\nPhotos of Themselves | 79 | 91\nSchool Names | 49 | 71\nCity or Town Names | 61 | 71\nEmail Addresses | 29 | 53\nCell Phone Numbers | 2 | 20",
+  "categories": [
+    "Photos of Themselves",
+    "School Names",
+    "City or Town Names",
+    "Email Addresses",
+    "Cell Phone Numbers"
+  ],
+  "series": [
+    {
+      "name": "2006",
+      "values": [
+        79,
+        49,
+        61,
+        29,
+        2
+      ]
+    },
+    {
+      "name": "2012",
+      "values": [
+        91,
+        71,
+        71,
+        53,
+        20
+      ]
+    }
+  ],
+  "partial": false,
+  "notes": "",
+  "method": "image-read",
+  "embed": "raster",
+  "verified": true,
+  "source": {
+    "db_table": "public.csat_item_chart_data",
+    "db_project": "jajenrevcbmrpaliomxv",
+    "row_source": "kice-board",
+    "loader": "apps/web/scripts/csat-virtual/chart-load.mts",
+    "origin": "_v/charts/<exam_id>.json (저장소 밖, KICE 문제지 도표 판독)"
+  }
+}

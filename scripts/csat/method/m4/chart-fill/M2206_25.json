@@ -1,0 +1,54 @@
+{
+  "id": "M2206#25",
+  "chart_title": "U.S. Adults' Book Consumption by Age Group and Format",
+  "chart_type": "bar",
+  "unit": "%",
+  "chart_text": "U.S. Adults' Book Consumption by Age Group and Format\n(unit: %)\nCategory | print book | e-book | audiobook\n18-29 | 74 | 34 | 23\n30-49 | 65 | 28 | 27\n50-64 | 59 | 22 | 16\n65+ | 63 | 17 | 8\nNote: Those who gave other answers or no answer are not shown.",
+  "categories": [
+    "18-29",
+    "30-49",
+    "50-64",
+    "65+"
+  ],
+  "series": [
+    {
+      "name": "print book",
+      "values": [
+        74,
+        65,
+        59,
+        63
+      ]
+    },
+    {
+      "name": "e-book",
+      "values": [
+        34,
+        28,
+        22,
+        17
+      ]
+    },
+    {
+      "name": "audiobook",
+      "values": [
+        23,
+        27,
+        16,
+        8
+      ]
+    }
+  ],
+  "partial": false,
+  "notes": "Note: Those who gave other answers or no answer are not shown.",
+  "method": "image-read",
+  "embed": "raster",
+  "verified": true,
+  "source": {
+    "db_table": "public.csat_item_chart_data",
+    "db_project": "jajenrevcbmrpaliomxv",
+    "row_source": "kice-board",
+    "loader": "apps/web/scripts/csat-virtual/chart-load.mts",
+    "origin": "_v/charts/<exam_id>.json (저장소 밖, KICE 문제지 도표 판독)"
+  }
+}

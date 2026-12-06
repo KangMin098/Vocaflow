@@ -1,0 +1,48 @@
+{
+  "id": "M2606#25",
+  "chart_title": "Trends in Adult Participation in Education and Training in Five OECD Countries (2016 and 2022)",
+  "chart_type": "bar(horizontal)",
+  "unit": "percent (%)",
+  "chart_text": "Trends in Adult Participation in Education and Training in Five OECD Countries (2016 and 2022)\n(unit: percent (%))\nCategory | 2016 | 2022\nNetherlands | 64 | 65\nGermany | 52 | 60\nSpain | 43 | 49\nItaly | 42 | 36\nGreece | 17 | 17\nNote: 1. The data in the graph were collected from adults aged 25-64. 2. Rounded figures are displayed.",
+  "categories": [
+    "Netherlands",
+    "Germany",
+    "Spain",
+    "Italy",
+    "Greece"
+  ],
+  "series": [
+    {
+      "name": "2016",
+      "values": [
+        64,
+        52,
+        43,
+        42,
+        17
+      ]
+    },
+    {
+      "name": "2022",
+      "values": [
+        65,
+        60,
+        49,
+        36,
+        17
+      ]
+    }
+  ],
+  "partial": false,
+  "notes": "Note: 1. The data in the graph were collected from adults aged 25-64. 2. Rounded figures are displayed.",
+  "method": "image-read",
+  "embed": "raster",
+  "verified": true,
+  "source": {
+    "db_table": "public.csat_item_chart_data",
+    "db_project": "jajenrevcbmrpaliomxv",
+    "row_source": "kice-board",
+    "loader": "apps/web/scripts/csat-virtual/chart-load.mts",
+    "origin": "_v/charts/<exam_id>.json (저장소 밖, KICE 문제지 도표 판독)"
+  }
+}
