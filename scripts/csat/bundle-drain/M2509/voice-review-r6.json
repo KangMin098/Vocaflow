@@ -1,0 +1,23 @@
+{
+  "reviewed_commit": "1eaaad08e",
+  "file": "apps/web/src/lib/csat/items/M2509.json",
+  "rubric": "VOICE_CREW_GUIDE + INBOX 21:55 (mean>=16.0, none<14, causes 0)",
+  "mean": 16.17,
+  "min": 16,
+  "causes": {
+    "lure_trap_name_ending": { "count": 0, "note": "전 28문항 lure long/short 끝 문장 스캔, 함정 이름 한 줄 닫기 없음" },
+    "yeoreobun_fixed_slot": { "count": 0, "note": "open 「여러분」 자리 분포: 문장 중간 16(문장 안 위치 제각각) · 문장 머리 「여러분,」 6 · 「근데 여러분」 3(#26·#30·#32) · 문장 끝 3(#20·#29·#35). 한 자리 고정이 3문항을 넘는 틀 없음" },
+    "open_leak": { "count": 0, "note": "표본 open 모두 근거 표지·정답 자리·방향을 말하지 않음(#32 는 「지문에서 직접 찾아야」로 유지)" }
+  },
+  "fact_check_45": "input.json 대조: ② 「Julia는 큰 종이 가방을 들고 있었다」 = s6 large paper bag she was holding · s7 leaves sticking out → lures.2.short 「잎이 삐져나온 가방」 일치. ④ 「Helen은 야구 모자를 쓰겠다고 답했다」 = s22–24 Helen typed back … black baseball cap → lures.4 일치. r5 의 모자 혼입 해소. 정답 ⑤ 유지.",
+  "choppiness": "오답 short 둘째 줄이 각기 다른 사실을 짚게 바뀌어 반복감이 줄었음. #39 정답 cue 짧은 세 토막은 리듬 유지. 끊김 문제 없음.",
+  "items": [
+    { "id": "M2509#20", "score": 16, "why": "통념→필자 요구 전환이 분명. 오답 long 끝이 선지별 사실로 닫힘. 「…죠, 여러분.」은 이 문항 한 번이라 무리 없음." },
+    { "id": "M2509#21", "score": 17, "why": "변경 없음. Thus 로 그림→앞 문장 전환이 자연스러움." },
+    { "id": "M2509#26", "score": 16, "why": "1937 이 어느 동작에 붙었는지 되묻기가 핵심. short 둘째 줄이 각각 다른 근거로 바뀜." },
+    { "id": "M2509#32", "score": 16, "why": "open 누설 없음, 「여러분 눈에도」로 자리 변주. transform 끝 되묻기 자연스러움." },
+    { "id": "M2509#39", "score": 16, "why": "고리 흐름 명확, 「여러분이 찾을 곳」으로 의문문에 녹임. 오답 long 은 함정 이름이 가운데에 있고 끝은 선지 고유 근거." },
+    { "id": "M2509#45", "score": 16, "why": "사실 오류 해소, not 하나 대비 선명. short 조각이 선지마다 다른 사실을 짚어 단조로움 감소." }
+  ],
+  "verdict": "PASS — 평균 16.17(≥16.0), 최저 16(≥14), 원인①②③ 0건, #45 사실 input.json 일치."
+}
