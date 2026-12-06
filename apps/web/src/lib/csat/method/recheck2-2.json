@@ -1,0 +1,3405 @@
+{
+ "version": 1,
+ "round": 2,
+ "group": "2/3",
+ "vocab": "m1-vocab.json v2",
+ "method": "26 type_ids sorted, index%3==1; per type ids sorted across 24 non-holdout exams, 12 evenly spaced from 2nd element (all if ≤12). Labeled from passage+choices only.",
+ "types": [
+  "R-BLANK2",
+  "R-FACT",
+  "R-IMPLY",
+  "R-MOOD",
+  "R-PURPOSE",
+  "R-TITLE",
+  "X-BLANK",
+  "X-ORDER",
+  "X-VOCAB"
+ ],
+ "skipped": [
+  {
+   "id": "2015#34",
+   "reason": "no passage in bundle-drain inputs"
+  },
+  {
+   "id": "2021#26",
+   "reason": "no passage in bundle-drain inputs"
+  }
+ ],
+ "n": 92,
+ "items": {
+  "2014A#36": {
+   "type_id": "R-BLANK2",
+   "answer": 2,
+   "answer_make": {
+    "what": "연결 관계",
+    "how": "고리 맞추기"
+   },
+   "evidence": {
+    "span": "2~3문장",
+    "place": "가운데",
+    "signal": "대조·전환",
+    "i": 4,
+    "n": 9
+   },
+   "lure_make": {
+    "1": {
+     "keep": "정답의 한 칸",
+     "change": "관계"
+    },
+    "3": {
+     "keep": "표지·겉모양",
+     "change": "관계"
+    },
+    "4": {
+     "keep": "정답의 한 칸",
+     "change": "관계"
+    },
+    "5": {
+     "keep": "표지·겉모양",
+     "change": "관계"
+    }
+   },
+   "must_do": [
+    "빈칸 앞뒤 연결 관계를 정한다"
+   ],
+   "why": "(A) 뒤가 회의 장면 사례, (B) 앞뒤가 high/low 맞섬"
+  },
+  "2014B#36": {
+   "type_id": "R-BLANK2",
+   "answer": 2,
+   "answer_make": {
+    "what": "낱말의 문맥 방향",
+    "how": "바꿔 말하기"
+   },
+   "evidence": {
+    "span": "4문장 이상",
+    "place": "전체",
+    "signal": "되풀이"
+   },
+   "lure_make": {
+    "1": {
+     "keep": "정답의 한 칸",
+     "change": "방향"
+    },
+    "3": {
+     "keep": "지문 소재",
+     "change": "방향"
+    },
+    "4": {
+     "keep": "지문 낱말",
+     "change": "방향"
+    },
+    "5": {
+     "keep": "정답의 한 칸",
+     "change": "방향"
+    }
+   },
+   "must_do": [
+    "빈칸 앞뒤 연결 관계를 정한다",
+    "빈칸 문장을 다시 말하는 문장을 찾는다"
+   ],
+   "why": "(B)는 \"disregarding evidence that refutes it\"를 되받음"
+  },
+  "2014B#37": {
+   "type_id": "R-BLANK2",
+   "answer": 2,
+   "answer_make": {
+    "what": "연결 관계",
+    "how": "고리 맞추기"
+   },
+   "evidence": {
+    "span": "2~3문장",
+    "place": "가운데",
+    "signal": "대조·전환",
+    "i": 2,
+    "n": 5
+   },
+   "lure_make": {
+    "1": {
+     "keep": "정답의 한 칸",
+     "change": "관계"
+    },
+    "3": {
+     "keep": "정답의 한 칸",
+     "change": "관계"
+    },
+    "4": {
+     "keep": "표지·겉모양",
+     "change": "관계"
+    },
+    "5": {
+     "keep": "표지·겉모양",
+     "change": "관계"
+    }
+   },
+   "must_do": [
+    "빈칸 앞뒤 연결 관계를 정한다"
+   ],
+   "why": "(A) 영향 없음→영향 있음 맞섬, (B) Siberia는 사례"
+  },
+  "2014A#42": {
+   "type_id": "X-BLANK",
+   "answer": 2,
+   "answer_make": {
+    "what": "주장 문장",
+    "how": "바꿔 말하기"
+   },
+   "evidence": {
+    "span": "2~3문장",
+    "place": "뒤",
+    "signal": "대조·전환",
+    "i": 11,
+    "n": 14
+   },
+   "lure_make": {
+    "1": {
+     "keep": "지문 소재",
+     "change": "지문 밖 상식"
+    },
+    "3": {
+     "keep": "지문 소재",
+     "change": "지문 밖 상식"
+    },
+    "4": {
+     "keep": "지문 소재",
+     "change": "지문 밖 상식"
+    },
+    "5": {
+     "keep": "지문 낱말",
+     "change": "낱말만 빌림"
+    }
+   },
+   "must_do": [
+    "빈칸 문장을 다시 말하는 문장을 찾는다",
+    "빈칸의 긍정·부정 방향을 정한다"
+   ],
+   "why": "\"what our brains recognize\" 가 빈칸을 다시 말함"
+  },
+  "2014B#42": {
+   "type_id": "X-BLANK",
+   "answer": 3,
+   "answer_make": {
+    "what": "대조의 한쪽",
+    "how": "바꿔 말하기"
+   },
+   "evidence": {
+    "span": "2~3문장",
+    "place": "가운데",
+    "signal": "되풀이",
+    "i": 8,
+    "n": 12
+   },
+   "lure_make": {
+    "1": {
+     "keep": "지문 소재",
+     "change": "지문 밖 상식"
+    },
+    "2": {
+     "keep": "지문 낱말",
+     "change": "방향"
+    },
+    "4": {
+     "keep": "지문 낱말",
+     "change": "방향"
+    },
+    "5": {
+     "keep": "지문 소재",
+     "change": "지문 밖 상식"
+    }
+   },
+   "must_do": [
+    "빈칸 문장을 다시 말하는 문장을 찾는다",
+    "빈칸의 긍정·부정 방향을 정한다"
+   ],
+   "why": "\"miss the human voice\"·사람과의 대화가 빈칸을 다시 말함"
+  },
+  "2015#42": {
+   "type_id": "X-BLANK",
+   "answer": 2,
+   "answer_make": {
+    "what": "인과의 결과",
+    "how": "바꿔 말하기"
+   },
+   "evidence": {
+    "span": "2~3문장",
+    "place": "뒤",
+    "signal": "연결어",
+    "i": 15,
+    "n": 15
+   },
+   "lure_make": {
+    "1": {
+     "keep": "지문 소재",
+     "change": "관계"
+    },
+    "3": {
+     "keep": "지문 소재",
+     "change": "방향"
+    },
+    "4": {
+     "keep": "지문 소재",
+     "change": "방향"
+    },
+    "5": {
+     "keep": "지문 소재",
+     "change": "방향"
+    }
+   },
+   "must_do": [
+    "빈칸 문장을 다시 말하는 문장을 찾는다",
+    "빈칸의 긍정·부정 방향을 정한다"
+   ],
+   "why": "\"not plagued by\"·교착 없음이 빈칸을 다시 말함"
+  },
+  "2016#42": {
+   "type_id": "X-BLANK",
+   "answer": 2,
+   "answer_make": {
+    "what": "반복된 말",
+    "how": "바꿔 말하기"
+   },
+   "evidence": {
+    "span": "2~3문장",
+    "place": "앞",
+    "signal": "되풀이",
+    "i": 2,
+    "n": 12
+   },
+   "lure_make": {
+    "1": {
+     "keep": "지문 소재",
+     "change": "방향"
+    },
+    "3": {
+     "keep": "지문 소재",
+     "change": "지문 밖 상식"
+    },
+    "4": {
+     "keep": "지문 낱말",
+     "change": "방향"
+    },
+    "5": {
+     "keep": "지문 소재",
+     "change": "지문 밖 상식"
+    }
+   },
+   "must_do": [
+    "빈칸 문장을 다시 말하는 문장을 찾는다",
+    "빈칸의 긍정·부정 방향을 정한다"
+   ],
+   "why": "\"no known practical use\" 되풀이"
+  },
+  "2018#42": {
+   "type_id": "X-BLANK",
+   "answer": 1,
+   "answer_make": {
+    "what": "주장 문장",
+    "how": "바꿔 말하기"
+   },
+   "evidence": {
+    "span": "2~3문장",
+    "place": "뒤",
+    "signal": "대조·전환",
+    "i": 14,
+    "n": 14
+   },
+   "lure_make": {
+    "2": {
+     "keep": "지문 소재",
+     "change": "지문 밖 상식"
+    },
+    "3": {
+     "keep": "지문 소재",
+     "change": "지문 밖 상식"
+    },
+    "4": {
+     "keep": "지문 낱말",
+     "change": "방향"
+    },
+    "5": {
+     "keep": "지문 소재",
+     "change": "지문 밖 상식"
+    }
+   },
+   "must_do": [
+    "빈칸 문장을 다시 말하는 문장을 찾는다",
+    "빈칸의 긍정·부정 방향을 정한다"
+   ],
+   "why": "\"gain an objectivity\" 가 빈칸을 다시 말함"
+  },
+  "M1809#42": {
+   "type_id": "X-BLANK",
+   "answer": 5,
+   "answer_make": {
+    "what": "인과의 결과",
+    "how": "바꿔 말하기"
+   },
+   "evidence": {
+    "span": "2~3문장",
+    "place": "가운데",
+    "signal": "연결어",
+    "i": 9,
+    "n": 15
+   },
+   "lure_make": {
+    "1": {
+     "keep": "지문 소재",
+     "change": "지문 밖 상식"
+    },
+    "2": {
+     "keep": "지문 소재",
+     "change": "지문 밖 상식"
+    },
+    "3": {
+     "keep": "지문 낱말",
+     "change": "낱말만 빌림"
+    },
+    "4": {
+     "keep": "지문 소재",
+     "change": "관계"
+    }
+   },
+   "must_do": [
+    "빈칸 문장을 다시 말하는 문장을 찾는다",
+    "빈칸의 긍정·부정 방향을 정한다",
+    "빈칸 앞뒤 연결 관계를 정한다"
+   ],
+   "why": "빈칸 뒤 For example 농업 관리 사례를 일반화"
+  },
+  "2015#24": {
+   "type_id": "R-FACT",
+   "answer": 3,
+   "answer_make": {
+    "what": "사실 세부",
+    "how": "한 성분 비틀기"
+   },
+   "evidence": {
+    "span": "한 문장 안",
+    "place": "가운데",
+    "signal": "없음",
+    "i": 3,
+    "n": 6
+   },
+   "lure_make": {
+    "1": {
+     "keep": "문장 전체(참)",
+     "change": "바뀜 없음(참)"
+    },
+    "2": {
+     "keep": "문장 전체(참)",
+     "change": "바뀜 없음(참)"
+    },
+    "4": {
+     "keep": "문장 전체(참)",
+     "change": "바뀜 없음(참)"
+    },
+    "5": {
+     "keep": "문장 전체(참)",
+     "change": "바뀜 없음(참)"
+    }
+   },
+   "must_do": [
+    "선지를 지문 해당 줄과 하나씩 맞댄다"
+   ],
+   "why": "\"largely on foot\" 를 마차로 바꿈"
+  },
+  "2016#25": {
+   "type_id": "R-FACT",
+   "answer": 4,
+   "answer_make": {
+    "what": "사실 세부",
+    "how": "한 성분 비틀기"
+   },
+   "evidence": {
+    "span": "한 문장 안",
+    "place": "뒤",
+    "signal": "없음",
+    "i": 10,
+    "n": 11
+   },
+   "lure_make": {
+    "1": {
+     "keep": "문장 전체(참)",
+     "change": "바뀜 없음(참)"
+    },
+    "2": {
+     "keep": "문장 전체(참)",
+     "change": "바뀜 없음(참)"
+    },
+    "3": {
+     "keep": "문장 전체(참)",
+     "change": "바뀜 없음(참)"
+    },
+    "5": {
+     "keep": "문장 전체(참)",
+     "change": "바뀜 없음(참)"
+    }
+   },
+   "must_do": [
+    "선지를 지문 해당 줄과 하나씩 맞댄다"
+   ],
+   "why": "\"in the middle of the enemy’s camp\" 를 멀리로"
+  },
+  "2018#25": {
+   "type_id": "R-FACT",
+   "answer": 4,
+   "answer_make": {
+    "what": "사실 세부",
+    "how": "한 성분 비틀기"
+   },
+   "evidence": {
+    "span": "한 문장 안",
+    "place": "가운데",
+    "signal": "부정어",
+    "i": 6,
+    "n": 10
+   },
+   "lure_make": {
+    "1": {
+     "keep": "문장 전체(참)",
+     "change": "바뀜 없음(참)"
+    },
+    "2": {
+     "keep": "문장 전체(참)",
+     "change": "바뀜 없음(참)"
+    },
+    "3": {
+     "keep": "문장 전체(참)",
+     "change": "바뀜 없음(참)"
+    },
+    "5": {
+     "keep": "문장 전체(참)",
+     "change": "바뀜 없음(참)"
+    }
+   },
+   "must_do": [
+    "선지를 지문 해당 줄과 하나씩 맞댄다"
+   ],
+   "why": "\"formed special bonds\" 에 부정을 붙임"
+  },
+  "2023#26": {
+   "type_id": "R-FACT",
+   "answer": 5,
+   "answer_make": {
+    "what": "사실 세부",
+    "how": "한 성분 비틀기"
+   },
+   "evidence": {
+    "span": "한 문장 안",
+    "place": "뒤",
+    "signal": "대조·전환",
+    "i": 8,
+    "n": 8
+   },
+   "lure_make": {
+    "1": {
+     "keep": "문장 전체(참)",
+     "change": "바뀜 없음(참)"
+    },
+    "2": {
+     "keep": "문장 전체(참)",
+     "change": "바뀜 없음(참)"
+    },
+    "3": {
+     "keep": "문장 전체(참)",
+     "change": "바뀜 없음(참)"
+    },
+    "4": {
+     "keep": "문장 전체(참)",
+     "change": "바뀜 없음(참)"
+    }
+   },
+   "must_do": [
+    "선지를 지문 해당 줄과 하나씩 맞댄다"
+   ],
+   "why": "\"known to be difficult to translate\" 를 쉽다로"
+  },
+  "2025#26": {
+   "type_id": "R-FACT",
+   "answer": 4,
+   "answer_make": {
+    "what": "사실 세부",
+    "how": "한 성분 비틀기"
+   },
+   "evidence": {
+    "span": "한 문장 안",
+    "place": "뒤",
+    "signal": "없음",
+    "i": 8,
+    "n": 10
+   },
+   "lure_make": {
+    "1": {
+     "keep": "문장 전체(참)",
+     "change": "바뀜 없음(참)"
+    },
+    "2": {
+     "keep": "문장 전체(참)",
+     "change": "바뀜 없음(참)"
+    },
+    "3": {
+     "keep": "문장 전체(참)",
+     "change": "바뀜 없음(참)"
+    },
+    "5": {
+     "keep": "문장 전체(참)",
+     "change": "바뀜 없음(참)"
+    }
+   },
+   "must_do": [
+    "선지를 지문 해당 줄과 하나씩 맞댄다"
+   ],
+   "why": "\"died the following year\" 를 3년 뒤로"
+  },
+  "M2006#26": {
+   "type_id": "R-FACT",
+   "answer": 2,
+   "answer_make": {
+    "what": "사실 세부",
+    "how": "한 성분 비틀기"
+   },
+   "evidence": {
+    "span": "한 문장 안",
+    "place": "앞",
+    "signal": "없음",
+    "i": 2,
+    "n": 9
+   },
+   "lure_make": {
+    "1": {
+     "keep": "문장 전체(참)",
+     "change": "바뀜 없음(참)"
+    },
+    "3": {
+     "keep": "문장 전체(참)",
+     "change": "바뀜 없음(참)"
+    },
+    "4": {
+     "keep": "문장 전체(참)",
+     "change": "바뀜 없음(참)"
+    },
+    "5": {
+     "keep": "문장 전체(참)",
+     "change": "바뀜 없음(참)"
+    }
+   },
+   "must_do": [
+    "선지를 지문 해당 줄과 하나씩 맞댄다"
+   ],
+   "why": "\"Ireland or Nova Scotia\" 를 합친 크기로"
+  },
+  "M2109#26": {
+   "type_id": "R-FACT",
+   "answer": 5,
+   "answer_make": {
+    "what": "사실 세부",
+    "how": "한 성분 비틀기"
+   },
+   "evidence": {
+    "span": "한 문장 안",
+    "place": "뒤",
+    "signal": "대조·전환",
+    "i": 10,
+    "n": 10
+   },
+   "lure_make": {
+    "1": {
+     "keep": "문장 전체(참)",
+     "change": "바뀜 없음(참)"
+    },
+    "2": {
+     "keep": "문장 전체(참)",
+     "change": "바뀜 없음(참)"
+    },
+    "3": {
+     "keep": "문장 전체(참)",
+     "change": "바뀜 없음(참)"
+    },
+    "4": {
+     "keep": "문장 전체(참)",
+     "change": "바뀜 없음(참)"
+    }
+   },
+   "must_do": [
+    "선지를 지문 해당 줄과 하나씩 맞댄다"
+   ],
+   "why": "\"despite being in ill health\" 참석을 불참으로"
+  },
+  "M2209#26": {
+   "type_id": "R-FACT",
+   "answer": 5,
+   "answer_make": {
+    "what": "사실 세부",
+    "how": "한 성분 비틀기"
+   },
+   "evidence": {
+    "span": "한 문장 안",
+    "place": "뒤",
+    "signal": "부정어",
+    "i": 7,
+    "n": 7
+   },
+   "lure_make": {
+    "1": {
+     "keep": "문장 전체(참)",
+     "change": "바뀜 없음(참)"
+    },
+    "2": {
+     "keep": "문장 전체(참)",
+     "change": "바뀜 없음(참)"
+    },
+    "3": {
+     "keep": "문장 전체(참)",
+     "change": "바뀜 없음(참)"
+    },
+    "4": {
+     "keep": "문장 전체(참)",
+     "change": "바뀜 없음(참)"
+    }
+   },
+   "must_do": [
+    "선지를 지문 해당 줄과 하나씩 맞댄다"
+   ],
+   "why": "\"achieved financial success\" 에 부정을 붙임"
+  },
+  "M2309#26": {
+   "type_id": "R-FACT",
+   "answer": 3,
+   "answer_make": {
+    "what": "사실 세부",
+    "how": "한 성분 비틀기"
+   },
+   "evidence": {
+    "span": "한 문장 안",
+    "place": "가운데",
+    "signal": "없음",
+    "i": 5,
+    "n": 10
+   },
+   "lure_make": {
+    "1": {
+     "keep": "문장 전체(참)",
+     "change": "바뀜 없음(참)"
+    },
+    "2": {
+     "keep": "문장 전체(참)",
+     "change": "바뀜 없음(참)"
+    },
+    "4": {
+     "keep": "문장 전체(참)",
+     "change": "바뀜 없음(참)"
+    },
+    "5": {
+     "keep": "문장 전체(참)",
+     "change": "바뀜 없음(참)"
+    }
+   },
+   "must_do": [
+    "선지를 지문 해당 줄과 하나씩 맞댄다"
+   ],
+   "why": "\"continued his work\" 를 중단으로"
+  },
+  "M2409#26": {
+   "type_id": "R-FACT",
+   "answer": 5,
+   "answer_make": {
+    "what": "사실 세부",
+    "how": "한 성분 비틀기"
+   },
+   "evidence": {
+    "span": "한 문장 안",
+    "place": "뒤",
+    "signal": "대조·전환",
+    "i": 9,
+    "n": 9
+   },
+   "lure_make": {
+    "1": {
+     "keep": "문장 전체(참)",
+     "change": "바뀜 없음(참)"
+    },
+    "2": {
+     "keep": "문장 전체(참)",
+     "change": "바뀜 없음(참)"
+    },
+    "3": {
+     "keep": "문장 전체(참)",
+     "change": "바뀜 없음(참)"
+    },
+    "4": {
+     "keep": "문장 전체(참)",
+     "change": "바뀜 없음(참)"
+    }
+   },
+   "must_do": [
+    "선지를 지문 해당 줄과 하나씩 맞댄다"
+   ],
+   "why": "\"continued to perform\" 를 중단으로"
+  },
+  "M2509#26": {
+   "type_id": "R-FACT",
+   "answer": 2,
+   "answer_make": {
+    "what": "사실 세부",
+    "how": "한 성분 비틀기"
+   },
+   "evidence": {
+    "span": "한 문장 안",
+    "place": "가운데",
+    "signal": "없음",
+    "i": 4,
+    "n": 9
+   },
+   "lure_make": {
+    "1": {
+     "keep": "문장 전체(참)",
+     "change": "바뀜 없음(참)"
+    },
+    "3": {
+     "keep": "문장 전체(참)",
+     "change": "바뀜 없음(참)"
+    },
+    "4": {
+     "keep": "문장 전체(참)",
+     "change": "바뀜 없음(참)"
+    },
+    "5": {
+     "keep": "문장 전체(참)",
+     "change": "바뀜 없음(참)"
+    }
+   },
+   "must_do": [
+    "선지를 지문 해당 줄과 하나씩 맞댄다"
+   ],
+   "why": "\"about a decade later\" 를 1937년으로"
+  },
+  "2021#21": {
+   "type_id": "R-IMPLY",
+   "answer": 2,
+   "answer_make": {
+    "what": "비유 대상",
+    "how": "비유 풀기"
+   },
+   "evidence": {
+    "span": "4문장 이상",
+    "place": "전체",
+    "signal": "판단·요청 표현"
+   },
+   "lure_make": {
+    "1": {
+     "keep": "지문 낱말",
+     "change": "낱말만 빌림"
+    },
+    "3": {
+     "keep": "지문 낱말",
+     "change": "방향"
+    },
+    "4": {
+     "keep": "지문 낱말",
+     "change": "대상"
+    },
+    "5": {
+     "keep": "지문 소재",
+     "change": "관계"
+    }
+   },
+   "must_do": [
+    "밑줄 비유의 겉뜻과 속뜻을 가른다"
+   ],
+   "why": "\"lion’s historians\" = 환경 쪽 목소리, 끝 문장 \"changed our thinking\""
+  },
+  "2022#21": {
+   "type_id": "R-IMPLY",
+   "answer": 1,
+   "answer_make": {
+    "what": "비유 대상",
+    "how": "비유 풀기"
+   },
+   "evidence": {
+    "span": "2~3문장",
+    "place": "뒤",
+    "signal": "대조·전환",
+    "i": 8,
+    "n": 8
+   },
+   "lure_make": {
+    "2": {
+     "keep": "지문 소재",
+     "change": "주체"
+    },
+    "3": {
+     "keep": "지문 소재",
+     "change": "방향"
+    },
+    "4": {
+     "keep": "지문 한 조각 진술",
+     "change": "범위"
+    },
+    "5": {
+     "keep": "지문 낱말",
+     "change": "낱말만 빌림"
+    }
+   },
+   "must_do": [
+    "밑줄 비유의 겉뜻과 속뜻을 가른다"
+   ],
+   "why": "\"some degree of trust\" 없으면 마비"
+  },
+  "2023#21": {
+   "type_id": "R-IMPLY",
+   "answer": 1,
+   "answer_make": {
+    "what": "비유 대상",
+    "how": "비유 풀기"
+   },
+   "evidence": {
+    "span": "2~3문장",
+    "place": "뒤",
+    "signal": "되풀이",
+    "i": 7,
+    "n": 7
+   },
+   "lure_make": {
+    "2": {
+     "keep": "지문 낱말",
+     "change": "주체"
+    },
+    "3": {
+     "keep": "지문 소재",
+     "change": "지문 밖 상식"
+    },
+    "4": {
+     "keep": "지문 소재",
+     "change": "방향"
+    },
+    "5": {
+     "keep": "지문 낱말",
+     "change": "낱말만 빌림"
+    }
+   },
+   "must_do": [
+    "밑줄 비유의 겉뜻과 속뜻을 가른다"
+   ],
+   "why": "\"self-inspection and self-critique\" 로 풂"
+  },
+  "2025#21": {
+   "type_id": "R-IMPLY",
+   "answer": 3,
+   "answer_make": {
+    "what": "비유 대상",
+    "how": "비유 풀기"
+   },
+   "evidence": {
+    "span": "한 문장 안",
+    "place": "뒤",
+    "signal": "대조·전환",
+    "i": 4,
+    "n": 4
+   },
+   "lure_make": {
+    "1": {
+     "keep": "지문 낱말",
+     "change": "낱말만 빌림"
+    },
+    "2": {
+     "keep": "지문 소재",
+     "change": "방향"
+    },
+    "4": {
+     "keep": "지문 소재",
+     "change": "방향"
+    },
+    "5": {
+     "keep": "지문 한 조각 진술",
+     "change": "관계"
+    }
+   },
+   "must_do": [
+    "밑줄 비유의 겉뜻과 속뜻을 가른다"
+   ],
+   "why": "\"relied only upon theories\" 쪽의 비유"
+  },
+  "M2006#21": {
+   "type_id": "R-IMPLY",
+   "answer": 5,
+   "answer_make": {
+    "what": "비유 대상",
+    "how": "비유 풀기"
+   },
+   "evidence": {
+    "span": "2~3문장",
+    "place": "뒤",
+    "signal": "되풀이",
+    "i": 7,
+    "n": 10
+   },
+   "lure_make": {
+    "1": {
+     "keep": "지문 낱말",
+     "change": "낱말만 빌림"
+    },
+    "2": {
+     "keep": "지문 소재",
+     "change": "지문 밖 상식"
+    },
+    "3": {
+     "keep": "지문 소재",
+     "change": "지문 밖 상식"
+    },
+    "4": {
+     "keep": "지문 낱말",
+     "change": "대상"
+    }
+   },
+   "must_do": [
+    "밑줄 비유의 겉뜻과 속뜻을 가른다"
+   ],
+   "why": "\"asked for activity\" 의 결과"
+  },
+  "M2109#21": {
+   "type_id": "R-IMPLY",
+   "answer": 1,
+   "answer_make": {
+    "what": "비유 대상",
+    "how": "비유 풀기"
+   },
+   "evidence": {
+    "span": "2~3문장",
+    "place": "뒤",
+    "signal": "대조·전환",
+    "i": 13,
+    "n": 14
+   },
+   "lure_make": {
+    "2": {
+     "keep": "지문 소재",
+     "change": "방향"
+    },
+    "3": {
+     "keep": "지문 소재",
+     "change": "방향"
+    },
+    "4": {
+     "keep": "지문 낱말",
+     "change": "방향"
+    },
+    "5": {
+     "keep": "지문 소재",
+     "change": "방향"
+    }
+   },
+   "must_do": [
+    "밑줄 비유의 겉뜻과 속뜻을 가른다"
+   ],
+   "why": "\"it also makes you smart\" — 상자를 탓 말라"
+  },
+  "M2209#21": {
+   "type_id": "R-IMPLY",
+   "answer": 2,
+   "answer_make": {
+    "what": "비유 대상",
+    "how": "비유 풀기"
+   },
+   "evidence": {
+    "span": "2~3문장",
+    "place": "뒤",
+    "signal": "대조·전환",
+    "i": 6,
+    "n": 7
+   },
+   "lure_make": {
+    "1": {
+     "keep": "지문 낱말",
+     "change": "방향"
+    },
+    "3": {
+     "keep": "지문 낱말",
+     "change": "방향"
+    },
+    "4": {
+     "keep": "지문 소재",
+     "change": "지문 밖 상식"
+    },
+    "5": {
+     "keep": "지문 소재",
+     "change": "방향"
+    }
+   },
+   "must_do": [
+    "밑줄 비유의 겉뜻과 속뜻을 가른다"
+   ],
+   "why": "\"go off and think for themselves\""
+  },
+  "M2306#21": {
+   "type_id": "R-IMPLY",
+   "answer": 5,
+   "answer_make": {
+    "what": "비유 대상",
+    "how": "비유 풀기"
+   },
+   "evidence": {
+    "span": "2~3문장",
+    "place": "뒤",
+    "signal": "부정어",
+    "i": 6,
+    "n": 7
+   },
+   "lure_make": {
+    "1": {
+     "keep": "지문 한 조각 진술",
+     "change": "방향"
+    },
+    "2": {
+     "keep": "지문 소재",
+     "change": "지문 밖 상식"
+    },
+    "3": {
+     "keep": "지문 낱말",
+     "change": "범위"
+    },
+    "4": {
+     "keep": "지문 소재",
+     "change": "지문 밖 상식"
+    }
+   },
+   "must_do": [
+    "밑줄 비유의 겉뜻과 속뜻을 가른다"
+   ],
+   "why": "\"no view from nowhere\" — 관점 없는 시각"
+  },
+  "M2309#21": {
+   "type_id": "R-IMPLY",
+   "answer": 1,
+   "answer_make": {
+    "what": "비유 대상",
+    "how": "비유 풀기"
+   },
+   "evidence": {
+    "span": "2~3문장",
+    "place": "뒤",
+    "signal": "대조·전환",
+    "i": 10,
+    "n": 10
+   },
+   "lure_make": {
+    "2": {
+     "keep": "지문 낱말",
+     "change": "낱말만 빌림"
+    },
+    "3": {
+     "keep": "지문 소재",
+     "change": "지문 밖 상식"
+    },
+    "4": {
+     "keep": "지문 소재",
+     "change": "지문 밖 상식"
+    },
+    "5": {
+     "keep": "지문 낱말",
+     "change": "방향"
+    }
+   },
+   "must_do": [
+    "밑줄 비유의 겉뜻과 속뜻을 가른다"
+   ],
+   "why": "\"small divergence in my likes\""
+  },
+  "M2409#21": {
+   "type_id": "R-IMPLY",
+   "answer": 2,
+   "answer_make": {
+    "what": "비유 대상",
+    "how": "비유 풀기"
+   },
+   "evidence": {
+    "span": "2~3문장",
+    "place": "뒤",
+    "signal": "대조·전환",
+    "i": 4,
+    "n": 5
+   },
+   "lure_make": {
+    "1": {
+     "keep": "지문 소재",
+     "change": "지문 밖 상식"
+    },
+    "3": {
+     "keep": "지문 낱말",
+     "change": "부분을 전체로"
+    },
+    "4": {
+     "keep": "지문 낱말",
+     "change": "낱말만 빌림"
+    },
+    "5": {
+     "keep": "지문 낱말",
+     "change": "낱말만 빌림"
+    }
+   },
+   "must_do": [
+    "밑줄 비유의 겉뜻과 속뜻을 가른다"
+   ],
+   "why": "\"demonstrate one’s own talent\" 의 과잉 품질"
+  },
+  "M2506#21": {
+   "type_id": "R-IMPLY",
+   "answer": 2,
+   "answer_make": {
+    "what": "비유 대상",
+    "how": "비유 풀기"
+   },
+   "evidence": {
+    "span": "2~3문장",
+    "place": "뒤",
+    "signal": "부정어",
+    "i": 6,
+    "n": 7
+   },
+   "lure_make": {
+    "1": {
+     "keep": "지문 낱말",
+     "change": "낱말만 빌림"
+    },
+    "3": {
+     "keep": "지문 낱말",
+     "change": "방향"
+    },
+    "4": {
+     "keep": "지문 낱말",
+     "change": "지문 밖 상식"
+    },
+    "5": {
+     "keep": "지문 소재",
+     "change": "지문 밖 상식"
+    }
+   },
+   "must_do": [
+    "밑줄 비유의 겉뜻과 속뜻을 가른다"
+   ],
+   "why": "\"without being burned out\" — 더 갈 여지"
+  },
+  "M2509#21": {
+   "type_id": "R-IMPLY",
+   "answer": 3,
+   "answer_make": {
+    "what": "비유 대상",
+    "how": "비유 풀기"
+   },
+   "evidence": {
+    "span": "2~3문장",
+    "place": "뒤",
+    "signal": "대조·전환",
+    "i": 6,
+    "n": 6
+   },
+   "lure_make": {
+    "1": {
+     "keep": "지문 소재",
+     "change": "방향"
+    },
+    "2": {
+     "keep": "지문 낱말",
+     "change": "낱말만 빌림"
+    },
+    "4": {
+     "keep": "지문 낱말",
+     "change": "부분을 전체로"
+    },
+    "5": {
+     "keep": "지문 소재",
+     "change": "지문 밖 상식"
+    }
+   },
+   "must_do": [
+    "밑줄 비유의 겉뜻과 속뜻을 가른다"
+   ],
+   "why": "\"did not spend significant time\""
+  },
+  "2015#19": {
+   "type_id": "R-MOOD",
+   "answer": 1,
+   "answer_make": {
+    "what": "감정 단서",
+    "how": "감정어로 옮김"
+   },
+   "evidence": {
+    "span": "4문장 이상",
+    "place": "전체",
+    "signal": "없음"
+   },
+   "lure_make": {
+    "2": {
+     "keep": "지문 소재",
+     "change": "지문 밖 상식"
+    },
+    "3": {
+     "keep": "지문 소재",
+     "change": "방향"
+    },
+    "4": {
+     "keep": "지문 낱말",
+     "change": "낱말만 빌림"
+    },
+    "5": {
+     "keep": "지문 소재",
+     "change": "방향"
+    }
+   },
+   "must_do": [
+    "앞·뒤 감정 단서를 나눠 찾는다"
+   ],
+   "why": "\"a dream come true\" 로 끝까지 기쁨"
+  },
+  "2016#19": {
+   "type_id": "R-MOOD",
+   "answer": 1,
+   "answer_make": {
+    "what": "감정 단서",
+    "how": "감정어로 옮김"
+   },
+   "evidence": {
+    "span": "4문장 이상",
+    "place": "전체",
+    "signal": "없음"
+   },
+   "lure_make": {
+    "2": {
+     "keep": "지문 낱말",
+     "change": "낱말만 빌림"
+    },
+    "3": {
+     "keep": "지문 소재",
+     "change": "방향"
+    },
+    "4": {
+     "keep": "지문 소재",
+     "change": "방향"
+    },
+    "5": {
+     "keep": "지문 소재",
+     "change": "지문 밖 상식"
+    }
+   },
+   "must_do": [
+    "앞·뒤 감정 단서를 나눠 찾는다"
+   ],
+   "why": "\"My heart swells\" 출발 기대"
+  },
+  "2018#19": {
+   "type_id": "R-MOOD",
+   "answer": 2,
+   "answer_make": {
+    "what": "감정 단서",
+    "how": "감정어로 옮김"
+   },
+   "evidence": {
+    "span": "4문장 이상",
+    "place": "전체",
+    "signal": "대조·전환"
+   },
+   "lure_make": {
+    "1": {
+     "keep": "지문 소재",
+     "change": "지문 밖 상식"
+    },
+    "3": {
+     "keep": "지문 소재",
+     "change": "방향"
+    },
+    "4": {
+     "keep": "지문 소재",
+     "change": "방향"
+    },
+    "5": {
+     "keep": "지문 소재",
+     "change": "지문 밖 상식"
+    }
+   },
+   "must_do": [
+    "앞·뒤 감정 단서를 나눠 찾는다"
+   ],
+   "why": "However 앞 \"far from what I had expected\" 뒤 thrilled"
+  },
+  "2021#19": {
+   "type_id": "R-MOOD",
+   "answer": 1,
+   "answer_make": {
+    "what": "감정 단서",
+    "how": "감정어로 옮김"
+   },
+   "evidence": {
+    "span": "4문장 이상",
+    "place": "전체",
+    "signal": "대조·전환"
+   },
+   "lure_make": {
+    "2": {
+     "keep": "지문 소재",
+     "change": "방향"
+    },
+    "3": {
+     "keep": "지문 소재",
+     "change": "지문 밖 상식"
+    },
+    "4": {
+     "keep": "지문 소재",
+     "change": "지문 밖 상식"
+    },
+    "5": {
+     "keep": "정답의 한 칸",
+     "change": "지문 밖 상식"
+    }
+   },
+   "must_do": [
+    "앞·뒤 감정 단서를 나눠 찾는다"
+   ],
+   "why": "\"deeply troubled\" → \"my mind was at peace\""
+  },
+  "2023#19": {
+   "type_id": "R-MOOD",
+   "answer": 3,
+   "answer_make": {
+    "what": "감정 단서",
+    "how": "감정어로 옮김"
+   },
+   "evidence": {
+    "span": "4문장 이상",
+    "place": "전체",
+    "signal": "없음"
+   },
+   "lure_make": {
+    "1": {
+     "keep": "지문 소재",
+     "change": "지문 밖 상식"
+    },
+    "2": {
+     "keep": "지문 소재",
+     "change": "방향"
+    },
+    "4": {
+     "keep": "지문 소재",
+     "change": "지문 밖 상식"
+    },
+    "5": {
+     "keep": "정답의 한 칸",
+     "change": "방향"
+    }
+   },
+   "must_do": [
+    "앞·뒤 감정 단서를 나눠 찾는다"
+   ],
+   "why": "\"To her disappointment\" → \"felt confident\""
+  },
+  "2025#19": {
+   "type_id": "R-MOOD",
+   "answer": 3,
+   "answer_make": {
+    "what": "감정 단서",
+    "how": "감정어로 옮김"
+   },
+   "evidence": {
+    "span": "4문장 이상",
+    "place": "전체",
+    "signal": "대조·전환"
+   },
+   "lure_make": {
+    "1": {
+     "keep": "지문 소재",
+     "change": "지문 밖 상식"
+    },
+    "2": {
+     "keep": "지문 소재",
+     "change": "시점·차례"
+    },
+    "4": {
+     "keep": "지문 소재",
+     "change": "시점·차례"
+    },
+    "5": {
+     "keep": "정답의 한 칸",
+     "change": "지문 밖 상식"
+    }
+   },
+   "must_do": [
+    "앞·뒤 감정 단서를 나눠 찾는다"
+   ],
+   "why": "\"absolutely sure\" → 미소 사라짐"
+  },
+  "M2006#19": {
+   "type_id": "R-MOOD",
+   "answer": 3,
+   "answer_make": {
+    "what": "감정 단서",
+    "how": "감정어로 옮김"
+   },
+   "evidence": {
+    "span": "4문장 이상",
+    "place": "전체",
+    "signal": "없음"
+   },
+   "lure_make": {
+    "1": {
+     "keep": "지문 소재",
+     "change": "시점·차례"
+    },
+    "2": {
+     "keep": "지문 소재",
+     "change": "시점·차례"
+    },
+    "4": {
+     "keep": "정답의 한 칸",
+     "change": "지문 밖 상식"
+    },
+    "5": {
+     "keep": "지문 소재",
+     "change": "지문 밖 상식"
+    }
+   },
+   "must_do": [
+    "앞·뒤 감정 단서를 나눠 찾는다"
+   ],
+   "why": "\"Nothing makes sense\" → \"Yes, I can do it\""
+  },
+  "M2109#19": {
+   "type_id": "R-MOOD",
+   "answer": 1,
+   "answer_make": {
+    "what": "감정 단서",
+    "how": "감정어로 옮김"
+   },
+   "evidence": {
+    "span": "4문장 이상",
+    "place": "전체",
+    "signal": "없음"
+   },
+   "lure_make": {
+    "2": {
+     "keep": "지문 소재",
+     "change": "시점·차례"
+    },
+    "3": {
+     "keep": "지문 소재",
+     "change": "시점·차례"
+    },
+    "4": {
+     "keep": "지문 낱말",
+     "change": "낱말만 빌림"
+    },
+    "5": {
+     "keep": "지문 소재",
+     "change": "지문 밖 상식"
+    }
+   },
+   "must_do": [
+    "앞·뒤 감정 단서를 나눠 찾는다"
+   ],
+   "why": "\"Getting concerned\" → \"started to relax\""
+  },
+  "M2209#19": {
+   "type_id": "R-MOOD",
+   "answer": 3,
+   "answer_make": {
+    "what": "감정 단서",
+    "how": "감정어로 옮김"
+   },
+   "evidence": {
+    "span": "4문장 이상",
+    "place": "전체",
+    "signal": "대조·전환"
+   },
+   "lure_make": {
+    "1": {
+     "keep": "지문 소재",
+     "change": "지문 밖 상식"
+    },
+    "2": {
+     "keep": "지문 소재",
+     "change": "시점·차례"
+    },
+    "4": {
+     "keep": "지문 소재",
+     "change": "지문 밖 상식"
+    },
+    "5": {
+     "keep": "지문 소재",
+     "change": "시점·차례"
+    }
+   },
+   "must_do": [
+    "앞·뒤 감정 단서를 나눠 찾는다"
+   ],
+   "why": "However 앞 froze, 뒤 \"I got this\""
+  },
+  "M2309#19": {
+   "type_id": "R-MOOD",
+   "answer": 4,
+   "answer_make": {
+    "what": "감정 단서",
+    "how": "감정어로 옮김"
+   },
+   "evidence": {
+    "span": "4문장 이상",
+    "place": "전체",
+    "signal": "없음"
+   },
+   "lure_make": {
+    "1": {
+     "keep": "지문 소재",
+     "change": "지문 밖 상식"
+    },
+    "2": {
+     "keep": "정답의 한 칸",
+     "change": "지문 밖 상식"
+    },
+    "3": {
+     "keep": "지문 소재",
+     "change": "지문 밖 상식"
+    },
+    "5": {
+     "keep": "지문 소재",
+     "change": "시점·차례"
+    }
+   },
+   "must_do": [
+    "앞·뒤 감정 단서를 나눠 찾는다"
+   ],
+   "why": "\"wondering what she was\" → \"Filled with joy\""
+  },
+  "M2409#19": {
+   "type_id": "R-MOOD",
+   "answer": 1,
+   "answer_make": {
+    "what": "감정 단서",
+    "how": "감정어로 옮김"
+   },
+   "evidence": {
+    "span": "4문장 이상",
+    "place": "전체",
+    "signal": "없음"
+   },
+   "lure_make": {
+    "2": {
+     "keep": "지문 소재",
+     "change": "시점·차례"
+    },
+    "3": {
+     "keep": "지문 낱말",
+     "change": "낱말만 빌림"
+    },
+    "4": {
+     "keep": "지문 소재",
+     "change": "지문 밖 상식"
+    },
+    "5": {
+     "keep": "정답의 한 칸",
+     "change": "지문 밖 상식"
+    }
+   },
+   "must_do": [
+    "앞·뒤 감정 단서를 나눠 찾는다"
+   ],
+   "why": "\"with a long sigh\" → \"What a turn of fortune\""
+  },
+  "M2509#19": {
+   "type_id": "R-MOOD",
+   "answer": 3,
+   "answer_make": {
+    "what": "감정 단서",
+    "how": "감정어로 옮김"
+   },
+   "evidence": {
+    "span": "4문장 이상",
+    "place": "전체",
+    "signal": "없음"
+   },
+   "lure_make": {
+    "1": {
+     "keep": "지문 소재",
+     "change": "시점·차례"
+    },
+    "2": {
+     "keep": "지문 소재",
+     "change": "지문 밖 상식"
+    },
+    "4": {
+     "keep": "지문 소재",
+     "change": "시점·차례"
+    },
+    "5": {
+     "keep": "지문 소재",
+     "change": "지문 밖 상식"
+    }
+   },
+   "must_do": [
+    "앞·뒤 감정 단서를 나눠 찾는다"
+   ],
+   "why": "Worried → \"finally felt at ease\""
+  },
+  "2016#18": {
+   "type_id": "R-PURPOSE",
+   "answer": 2,
+   "answer_make": {
+    "what": "용건 문장",
+    "how": "바꿔 말하기"
+   },
+   "evidence": {
+    "span": "2~3문장",
+    "place": "가운데",
+    "signal": "대조·전환",
+    "i": 5,
+    "n": 8
+   },
+   "lure_make": {
+    "1": {
+     "keep": "지문 한 조각 진술",
+     "change": "관계"
+    },
+    "3": {
+     "keep": "지문 낱말",
+     "change": "방향"
+    },
+    "4": {
+     "keep": "지문 소재",
+     "change": "지문 밖 상식"
+    },
+    "5": {
+     "keep": "지문 소재",
+     "change": "주체"
+    }
+   },
+   "must_do": [
+    "편지의 용건 문장을 사정과 가른다"
+   ],
+   "why": "\"switch to the third week program\""
+  },
+  "2017#18": {
+   "type_id": "R-PURPOSE",
+   "answer": 1,
+   "answer_make": {
+    "what": "용건 문장",
+    "how": "바꿔 말하기"
+   },
+   "evidence": {
+    "span": "2~3문장",
+    "place": "가운데",
+    "signal": "판단·요청 표현",
+    "i": 4,
+    "n": 10
+   },
+   "lure_make": {
+    "2": {
+     "keep": "지문 낱말",
+     "change": "부분을 전체로"
+    },
+    "3": {
+     "keep": "지문 낱말",
+     "change": "낱말만 빌림"
+    },
+    "4": {
+     "keep": "지문 소재",
+     "change": "지문 밖 상식"
+    },
+    "5": {
+     "keep": "지문 낱말",
+     "change": "지문 밖 상식"
+    }
+   },
+   "must_do": [
+    "편지의 용건 문장을 사정과 가른다"
+   ],
+   "why": "\"We encourage you to take\" 등록 권유"
+  },
+  "2020#18": {
+   "type_id": "R-PURPOSE",
+   "answer": 3,
+   "answer_make": {
+    "what": "용건 문장",
+    "how": "바꿔 말하기"
+   },
+   "evidence": {
+    "span": "한 문장 안",
+    "place": "뒤",
+    "signal": "판단·요청 표현",
+    "i": 6,
+    "n": 8
+   },
+   "lure_make": {
+    "1": {
+     "keep": "지문 소재",
+     "change": "지문 밖 상식"
+    },
+    "2": {
+     "keep": "지문 낱말",
+     "change": "관계"
+    },
+    "4": {
+     "keep": "지문 소재",
+     "change": "방향"
+    },
+    "5": {
+     "keep": "지문 소재",
+     "change": "지문 밖 상식"
+    }
+   },
+   "must_do": [
+    "편지의 용건 문장을 사정과 가른다"
+   ],
+   "why": "\"take measures to prevent the noise\""
+  },
+  "2022#18": {
+   "type_id": "R-PURPOSE",
+   "answer": 3,
+   "answer_make": {
+    "what": "용건 문장",
+    "how": "바꿔 말하기"
+   },
+   "evidence": {
+    "span": "한 문장 안",
+    "place": "가운데",
+    "signal": "판단·요청 표현",
+    "i": 5,
+    "n": 8
+   },
+   "lure_make": {
+    "1": {
+     "keep": "지문 소재",
+     "change": "지문 밖 상식"
+    },
+    "2": {
+     "keep": "지문 소재",
+     "change": "대상"
+    },
+    "4": {
+     "keep": "지문 소재",
+     "change": "지문 밖 상식"
+    },
+    "5": {
+     "keep": "지문 낱말",
+     "change": "지문 밖 상식"
+    }
+   },
+   "must_do": [
+    "편지의 용건 문장을 사정과 가른다"
+   ],
+   "why": "\"ask you to deliver a special lecture\""
+  },
+  "2024#18": {
+   "type_id": "R-PURPOSE",
+   "answer": 1,
+   "answer_make": {
+    "what": "용건 문장",
+    "how": "바꿔 말하기"
+   },
+   "evidence": {
+    "span": "2~3문장",
+    "place": "뒤",
+    "signal": "판단·요청 표현",
+    "i": 8,
+    "n": 8
+   },
+   "lure_make": {
+    "2": {
+     "keep": "지문 소재",
+     "change": "지문 밖 상식"
+    },
+    "3": {
+     "keep": "지문 소재",
+     "change": "대상"
+    },
+    "4": {
+     "keep": "지문 소재",
+     "change": "지문 밖 상식"
+    },
+    "5": {
+     "keep": "지문 한 조각 진술",
+     "change": "부분을 전체로"
+    }
+   },
+   "must_do": [
+    "편지의 용건 문장을 사정과 가른다"
+   ],
+   "why": "\"launched special online courses\" + 시작 권유"
+  },
+  "2025#18": {
+   "type_id": "R-PURPOSE",
+   "answer": 1,
+   "answer_make": {
+    "what": "용건 문장",
+    "how": "바꿔 말하기"
+   },
+   "evidence": {
+    "span": "한 문장 안",
+    "place": "뒤",
+    "signal": "연결어",
+    "i": 5,
+    "n": 7
+   },
+   "lure_make": {
+    "2": {
+     "keep": "지문 낱말",
+     "change": "방향"
+    },
+    "3": {
+     "keep": "지문 소재",
+     "change": "지문 밖 상식"
+    },
+    "4": {
+     "keep": "지문 낱말",
+     "change": "낱말만 빌림"
+    },
+    "5": {
+     "keep": "지문 낱말",
+     "change": "관계"
+    }
+   },
+   "must_do": [
+    "편지의 용건 문장을 사정과 가른다"
+   ],
+   "why": "\"decided to cancel the race\""
+  },
+  "M2006#18": {
+   "type_id": "R-PURPOSE",
+   "answer": 2,
+   "answer_make": {
+    "what": "용건 문장",
+    "how": "바꿔 말하기"
+   },
+   "evidence": {
+    "span": "한 문장 안",
+    "place": "앞",
+    "signal": "판단·요청 표현",
+    "i": 1,
+    "n": 7
+   },
+   "lure_make": {
+    "1": {
+     "keep": "지문 소재",
+     "change": "지문 밖 상식"
+    },
+    "3": {
+     "keep": "지문 낱말",
+     "change": "대상"
+    },
+    "4": {
+     "keep": "지문 낱말",
+     "change": "부분을 전체로"
+    },
+    "5": {
+     "keep": "지문 소재",
+     "change": "지문 밖 상식"
+    }
+   },
+   "must_do": [
+    "편지의 용건 문장을 사정과 가른다"
+   ],
+   "why": "\"announce that we will offer\""
+  },
+  "M2206#18": {
+   "type_id": "R-PURPOSE",
+   "answer": 3,
+   "answer_make": {
+    "what": "용건 문장",
+    "how": "바꿔 말하기"
+   },
+   "evidence": {
+    "span": "2~3문장",
+    "place": "가운데",
+    "signal": "연결어",
+    "i": 4,
+    "n": 9
+   },
+   "lure_make": {
+    "1": {
+     "keep": "지문 낱말",
+     "change": "방향"
+    },
+    "2": {
+     "keep": "지문 낱말",
+     "change": "지문 밖 상식"
+    },
+    "4": {
+     "keep": "지문 낱말",
+     "change": "부분을 전체로"
+    },
+    "5": {
+     "keep": "지문 낱말",
+     "change": "낱말만 빌림"
+    }
+   },
+   "must_do": [
+    "편지의 용건 문장을 사정과 가른다"
+   ],
+   "why": "\"offer you further benefits\""
+  },
+  "M2306#18": {
+   "type_id": "R-PURPOSE",
+   "answer": 4,
+   "answer_make": {
+    "what": "용건 문장",
+    "how": "바꿔 말하기"
+   },
+   "evidence": {
+    "span": "한 문장 안",
+    "place": "뒤",
+    "signal": "판단·요청 표현",
+    "i": 5,
+    "n": 7
+   },
+   "lure_make": {
+    "1": {
+     "keep": "지문 소재",
+     "change": "지문 밖 상식"
+    },
+    "2": {
+     "keep": "지문 낱말",
+     "change": "관계"
+    },
+    "3": {
+     "keep": "지문 소재",
+     "change": "지문 밖 상식"
+    },
+    "5": {
+     "keep": "지문 소재",
+     "change": "방향"
+    }
+   },
+   "must_do": [
+    "편지의 용건 문장을 사정과 가른다"
+   ],
+   "why": "\"if an additional rental would\""
+  },
+  "M2309#18": {
+   "type_id": "R-PURPOSE",
+   "answer": 3,
+   "answer_make": {
+    "what": "용건 문장",
+    "how": "바꿔 말하기"
+   },
+   "evidence": {
+    "span": "2~3문장",
+    "place": "앞",
+    "signal": "판단·요청 표현",
+    "i": 2,
+    "n": 9
+   },
+   "lure_make": {
+    "1": {
+     "keep": "지문 소재",
+     "change": "지문 밖 상식"
+    },
+    "2": {
+     "keep": "지문 소재",
+     "change": "지문 밖 상식"
+    },
+    "4": {
+     "keep": "지문 소재",
+     "change": "지문 밖 상식"
+    },
+    "5": {
+     "keep": "지문 낱말",
+     "change": "지문 밖 상식"
+    }
+   },
+   "must_do": [
+    "편지의 용건 문장을 사정과 가른다"
+   ],
+   "why": "\"we are supporting you all\""
+  },
+  "M2409#18": {
+   "type_id": "R-PURPOSE",
+   "answer": 1,
+   "answer_make": {
+    "what": "용건 문장",
+    "how": "바꿔 말하기"
+   },
+   "evidence": {
+    "span": "한 문장 안",
+    "place": "가운데",
+    "signal": "연결어",
+    "i": 4,
+    "n": 9
+   },
+   "lure_make": {
+    "2": {
+     "keep": "지문 낱말",
+     "change": "낱말만 빌림"
+    },
+    "3": {
+     "keep": "지문 낱말",
+     "change": "관계"
+    },
+    "4": {
+     "keep": "지문 낱말",
+     "change": "관계"
+    },
+    "5": {
+     "keep": "지문 낱말",
+     "change": "낱말만 빌림"
+    }
+   },
+   "must_do": [
+    "편지의 용건 문장을 사정과 가른다"
+   ],
+   "why": "\"asking for parent volunteers\""
+  },
+  "M2509#18": {
+   "type_id": "R-PURPOSE",
+   "answer": 4,
+   "answer_make": {
+    "what": "용건 문장",
+    "how": "바꿔 말하기"
+   },
+   "evidence": {
+    "span": "2~3문장",
+    "place": "앞",
+    "signal": "판단·요청 표현",
+    "i": 2,
+    "n": 8
+   },
+   "lure_make": {
+    "1": {
+     "keep": "지문 낱말",
+     "change": "낱말만 빌림"
+    },
+    "2": {
+     "keep": "지문 소재",
+     "change": "지문 밖 상식"
+    },
+    "3": {
+     "keep": "지문 소재",
+     "change": "지문 밖 상식"
+    },
+    "5": {
+     "keep": "지문 낱말",
+     "change": "관계"
+    }
+   },
+   "must_do": [
+    "편지의 용건 문장을 사정과 가른다"
+   ],
+   "why": "\"offer you an exclusive promotion\""
+  },
+  "2014B#25": {
+   "type_id": "R-TITLE",
+   "answer": 1,
+   "answer_make": {
+    "what": "주장 문장",
+    "how": "바꿔 말하기"
+   },
+   "evidence": {
+    "span": "4문장 이상",
+    "place": "전체",
+    "signal": "되풀이"
+   },
+   "lure_make": {
+    "2": {
+     "keep": "지문 낱말",
+     "change": "낱말만 빌림"
+    },
+    "3": {
+     "keep": "지문 낱말",
+     "change": "낱말만 빌림"
+    },
+    "4": {
+     "keep": "지문 소재",
+     "change": "지문 밖 상식"
+    },
+    "5": {
+     "keep": "지문 낱말",
+     "change": "정도"
+    }
+   },
+   "must_do": [
+    "되풀이되는 말로 중심 화제를 세운다",
+    "선지의 범위·정도가 글과 같은지 잰다"
+   ],
+   "why": "\"This is entirely arbitrary\" 를 의문형 제목으로"
+  },
+  "2015#23": {
+   "type_id": "R-TITLE",
+   "answer": 2,
+   "answer_make": {
+    "what": "주장 문장",
+    "how": "바꿔 말하기"
+   },
+   "evidence": {
+    "span": "2~3문장",
+    "place": "앞",
+    "signal": "판단·요청 표현",
+    "i": 1,
+    "n": 6
+   },
+   "lure_make": {
+    "1": {
+     "keep": "지문 낱말",
+     "change": "낱말만 빌림"
+    },
+    "3": {
+     "keep": "지문 소재",
+     "change": "방향"
+    },
+    "4": {
+     "keep": "지문 소재",
+     "change": "지문 밖 상식"
+    },
+    "5": {
+     "keep": "지문 낱말",
+     "change": "방향"
+    }
+   },
+   "must_do": [
+    "되풀이되는 말로 중심 화제를 세운다",
+    "선지의 범위·정도가 글과 같은지 잰다"
+   ],
+   "why": "\"the natural next step\" vs \"the end result\""
+  },
+  "2017#22": {
+   "type_id": "R-TITLE",
+   "answer": 4,
+   "answer_make": {
+    "what": "주장 문장",
+    "how": "바꿔 말하기"
+   },
+   "evidence": {
+    "span": "4문장 이상",
+    "place": "전체",
+    "signal": "대조·전환"
+   },
+   "lure_make": {
+    "1": {
+     "keep": "지문 낱말",
+     "change": "방향"
+    },
+    "2": {
+     "keep": "지문 낱말",
+     "change": "방향"
+    },
+    "3": {
+     "keep": "지문 소재",
+     "change": "지문 밖 상식"
+    },
+    "5": {
+     "keep": "지문 소재",
+     "change": "방향"
+    }
+   },
+   "must_do": [
+    "되풀이되는 말로 중심 화제를 세운다",
+    "선지의 범위·정도가 글과 같은지 잰다"
+   ],
+   "why": "However 뒤 해석의 다양성"
+  },
+  "2018#23": {
+   "type_id": "R-TITLE",
+   "answer": 1,
+   "answer_make": {
+    "what": "주장 문장",
+    "how": "바꿔 말하기"
+   },
+   "evidence": {
+    "span": "2~3문장",
+    "place": "뒤",
+    "signal": "연결어",
+    "i": 6,
+    "n": 6
+   },
+   "lure_make": {
+    "2": {
+     "keep": "지문 한 조각 진술",
+     "change": "부분을 전체로"
+    },
+    "3": {
+     "keep": "지문 낱말",
+     "change": "정도"
+    },
+    "4": {
+     "keep": "지문 낱말",
+     "change": "방향"
+    },
+    "5": {
+     "keep": "지문 소재",
+     "change": "지문 밖 상식"
+    }
+   },
+   "must_do": [
+    "되풀이되는 말로 중심 화제를 세운다",
+    "선지의 범위·정도가 글과 같은지 잰다"
+   ],
+   "why": "\"frustrates new creative endeavors\""
+  },
+  "2021#24": {
+   "type_id": "R-TITLE",
+   "answer": 3,
+   "answer_make": {
+    "what": "주장 문장",
+    "how": "바꿔 말하기"
+   },
+   "evidence": {
+    "span": "2~3문장",
+    "place": "앞",
+    "signal": "대조·전환",
+    "i": 1,
+    "n": 10
+   },
+   "lure_make": {
+    "1": {
+     "keep": "지문 낱말",
+     "change": "범위"
+    },
+    "2": {
+     "keep": "지문 낱말",
+     "change": "관계"
+    },
+    "4": {
+     "keep": "지문 낱말",
+     "change": "낱말만 빌림"
+    },
+    "5": {
+     "keep": "지문 소재",
+     "change": "지문 밖 상식"
+    }
+   },
+   "must_do": [
+    "되풀이되는 말로 중심 화제를 세운다",
+    "선지의 범위·정도가 글과 같은지 잰다"
+   ],
+   "why": "\"every bit as time-based\""
+  },
+  "2023#24": {
+   "type_id": "R-TITLE",
+   "answer": 5,
+   "answer_make": {
+    "what": "주장 문장",
+    "how": "바꿔 말하기"
+   },
+   "evidence": {
+    "span": "2~3문장",
+    "place": "가운데",
+    "signal": "대조·전환",
+    "i": 6,
+    "n": 9
+   },
+   "lure_make": {
+    "1": {
+     "keep": "지문 소재",
+     "change": "지문 밖 상식"
+    },
+    "2": {
+     "keep": "지문 낱말",
+     "change": "부분을 전체로"
+    },
+    "3": {
+     "keep": "지문 낱말",
+     "change": "낱말만 빌림"
+    },
+    "4": {
+     "keep": "지문 낱말",
+     "change": "낱말만 빌림"
+    }
+   },
+   "must_do": [
+    "되풀이되는 말로 중심 화제를 세운다",
+    "선지의 범위·정도가 글과 같은지 잰다"
+   ],
+   "why": "However 뒤 부위별로 따로 봄"
+  },
+  "2025#24": {
+   "type_id": "R-TITLE",
+   "answer": 5,
+   "answer_make": {
+    "what": "주장 문장",
+    "how": "바꿔 말하기"
+   },
+   "evidence": {
+    "span": "2~3문장",
+    "place": "앞",
+    "signal": "대조·전환",
+    "i": 1,
+    "n": 6
+   },
+   "lure_make": {
+    "1": {
+     "keep": "지문 낱말",
+     "change": "방향"
+    },
+    "2": {
+     "keep": "지문 낱말",
+     "change": "낱말만 빌림"
+    },
+    "3": {
+     "keep": "지문 낱말",
+     "change": "낱말만 빌림"
+    },
+    "4": {
+     "keep": "지문 낱말",
+     "change": "방향"
+    }
+   },
+   "must_do": [
+    "되풀이되는 말로 중심 화제를 세운다",
+    "선지의 범위·정도가 글과 같은지 잰다"
+   ],
+   "why": "\"not because it is new\""
+  },
+  "M2006#24": {
+   "type_id": "R-TITLE",
+   "answer": 1,
+   "answer_make": {
+    "what": "반복된 말",
+    "how": "바꿔 말하기"
+   },
+   "evidence": {
+    "span": "4문장 이상",
+    "place": "전체",
+    "signal": "되풀이"
+   },
+   "lure_make": {
+    "2": {
+     "keep": "지문 낱말",
+     "change": "관계"
+    },
+    "3": {
+     "keep": "지문 낱말",
+     "change": "낱말만 빌림"
+    },
+    "4": {
+     "keep": "지문 소재",
+     "change": "지문 밖 상식"
+    },
+    "5": {
+     "keep": "지문 소재",
+     "change": "지문 밖 상식"
+    }
+   },
+   "must_do": [
+    "되풀이되는 말로 중심 화제를 세운다",
+    "선지의 범위·정도가 글과 같은지 잰다"
+   ],
+   "why": "challenges 되풀이, \"never met once and for all\""
+  },
+  "M2206#24": {
+   "type_id": "R-TITLE",
+   "answer": 1,
+   "answer_make": {
+    "what": "대조의 한쪽",
+    "how": "비유로 압축"
+   },
+   "evidence": {
+    "span": "2~3문장",
+    "place": "앞",
+    "signal": "대조·전환",
+    "i": 1,
+    "n": 5
+   },
+   "lure_make": {
+    "2": {
+     "keep": "지문 한 조각 진술",
+     "change": "인과"
+    },
+    "3": {
+     "keep": "지문 소재",
+     "change": "지문 밖 상식"
+    },
+    "4": {
+     "keep": "지문 소재",
+     "change": "지문 밖 상식"
+    },
+    "5": {
+     "keep": "지문 소재",
+     "change": "지문 밖 상식"
+    }
+   },
+   "must_do": [
+    "되풀이되는 말로 중심 화제를 세운다",
+    "선지의 범위·정도가 글과 같은지 잰다"
+   ],
+   "why": "losses 대신 \"some gains\" — 관용 제목"
+  },
+  "M2306#24": {
+   "type_id": "R-TITLE",
+   "answer": 1,
+   "answer_make": {
+    "what": "반복된 말",
+    "how": "비유로 압축"
+   },
+   "evidence": {
+    "span": "4문장 이상",
+    "place": "전체",
+    "signal": "되풀이"
+   },
+   "lure_make": {
+    "2": {
+     "keep": "지문 낱말",
+     "change": "주체"
+    },
+    "3": {
+     "keep": "지문 소재",
+     "change": "방향"
+    },
+    "4": {
+     "keep": "지문 소재",
+     "change": "지문 밖 상식"
+    },
+    "5": {
+     "keep": "지문 낱말",
+     "change": "관계"
+    }
+   },
+   "must_do": [
+    "되풀이되는 말로 중심 화제를 세운다",
+    "선지의 범위·정도가 글과 같은지 잰다"
+   ],
+   "why": "team 되풀이 — \"Better Together\" 관용"
+  },
+  "M2406#24": {
+   "type_id": "R-TITLE",
+   "answer": 1,
+   "answer_make": {
+    "what": "대조의 한쪽",
+    "how": "바꿔 말하기"
+   },
+   "evidence": {
+    "span": "2~3문장",
+    "place": "뒤",
+    "signal": "대조·전환",
+    "i": 6,
+    "n": 8
+   },
+   "lure_make": {
+    "2": {
+     "keep": "지문 낱말",
+     "change": "낱말만 빌림"
+    },
+    "3": {
+     "keep": "지문 낱말",
+     "change": "방향"
+    },
+    "4": {
+     "keep": "지문 소재",
+     "change": "지문 밖 상식"
+    },
+    "5": {
+     "keep": "지문 한 조각 진술",
+     "change": "부분을 전체로"
+    }
+   },
+   "must_do": [
+    "되풀이되는 말로 중심 화제를 세운다",
+    "선지의 범위·정도가 글과 같은지 잰다"
+   ],
+   "why": "Yet 뒤 접근성 위기"
+  },
+  "M2506#24": {
+   "type_id": "R-TITLE",
+   "answer": 1,
+   "answer_make": {
+    "what": "반복된 말",
+    "how": "비유로 압축"
+   },
+   "evidence": {
+    "span": "4문장 이상",
+    "place": "전체",
+    "signal": "되풀이"
+   },
+   "lure_make": {
+    "2": {
+     "keep": "지문 낱말",
+     "change": "범위"
+    },
+    "3": {
+     "keep": "지문 낱말",
+     "change": "시점·차례"
+    },
+    "4": {
+     "keep": "지문 소재",
+     "change": "지문 밖 상식"
+    },
+    "5": {
+     "keep": "지문 한 조각 진술",
+     "change": "범위"
+    }
+   },
+   "must_do": [
+    "되풀이되는 말로 중심 화제를 세운다",
+    "선지의 범위·정도가 글과 같은지 잰다"
+   ],
+   "why": "shadows 되풀이 — Journey 비유"
+  },
+  "2021#42": {
+   "type_id": "X-VOCAB",
+   "answer": 4,
+   "answer_make": {
+    "what": "낱말의 문맥 방향",
+    "how": "반대말 넣기"
+   },
+   "evidence": {
+    "span": "한 문장 안",
+    "place": "뒤",
+    "signal": "대조·전환",
+    "i": 8,
+    "n": 9
+   },
+   "lure_make": {
+    "1": {
+     "keep": "문장 전체(참)",
+     "change": "바뀜 없음(참)"
+    },
+    "2": {
+     "keep": "문장 전체(참)",
+     "change": "바뀜 없음(참)"
+    },
+    "3": {
+     "keep": "문장 전체(참)",
+     "change": "바뀜 없음(참)"
+    },
+    "5": {
+     "keep": "문장 전체(참)",
+     "change": "바뀜 없음(참)"
+    }
+   },
+   "must_do": [
+    "밑줄 낱말을 문맥 방향과 맞댄다"
+   ],
+   "why": "\"not a complexity in the ant\" → simple"
+  },
+  "2022#42": {
+   "type_id": "X-VOCAB",
+   "answer": 3,
+   "answer_make": {
+    "what": "낱말의 문맥 방향",
+    "how": "반대말 넣기"
+   },
+   "evidence": {
+    "span": "한 문장 안",
+    "place": "가운데",
+    "signal": "대조·전환",
+    "i": 7,
+    "n": 11
+   },
+   "lure_make": {
+    "1": {
+     "keep": "문장 전체(참)",
+     "change": "바뀜 없음(참)"
+    },
+    "2": {
+     "keep": "문장 전체(참)",
+     "change": "바뀜 없음(참)"
+    },
+    "4": {
+     "keep": "문장 전체(참)",
+     "change": "바뀜 없음(참)"
+    },
+    "5": {
+     "keep": "문장 전체(참)",
+     "change": "바뀜 없음(참)"
+    }
+   },
+   "must_do": [
+    "밑줄 낱말을 문맥 방향과 맞댄다"
+   ],
+   "why": "\"already mastered the word\" → 자명함"
+  },
+  "2023#42": {
+   "type_id": "X-VOCAB",
+   "answer": 4,
+   "answer_make": {
+    "what": "낱말의 문맥 방향",
+    "how": "반대말 넣기"
+   },
+   "evidence": {
+    "span": "한 문장 안",
+    "place": "뒤",
+    "signal": "없음",
+    "i": 5,
+    "n": 7
+   },
+   "lure_make": {
+    "1": {
+     "keep": "문장 전체(참)",
+     "change": "바뀜 없음(참)"
+    },
+    "2": {
+     "keep": "문장 전체(참)",
+     "change": "바뀜 없음(참)"
+    },
+    "3": {
+     "keep": "문장 전체(참)",
+     "change": "바뀜 없음(참)"
+    },
+    "5": {
+     "keep": "문장 전체(참)",
+     "change": "바뀜 없음(참)"
+    }
+   },
+   "must_do": [
+    "밑줄 낱말을 문맥 방향과 맞댄다"
+   ],
+   "why": "단계를 놓치는 때 → 지치거나 압박"
+  },
+  "2025#42": {
+   "type_id": "X-VOCAB",
+   "answer": 5,
+   "answer_make": {
+    "what": "낱말의 문맥 방향",
+    "how": "반대말 넣기"
+   },
+   "evidence": {
+    "span": "한 문장 안",
+    "place": "뒤",
+    "signal": "없음",
+    "i": 11,
+    "n": 12
+   },
+   "lure_make": {
+    "1": {
+     "keep": "문장 전체(참)",
+     "change": "바뀜 없음(참)"
+    },
+    "2": {
+     "keep": "문장 전체(참)",
+     "change": "바뀜 없음(참)"
+    },
+    "3": {
+     "keep": "문장 전체(참)",
+     "change": "바뀜 없음(참)"
+    },
+    "4": {
+     "keep": "문장 전체(참)",
+     "change": "바뀜 없음(참)"
+    }
+   },
+   "must_do": [
+    "밑줄 낱말을 문맥 방향과 맞댄다"
+   ],
+   "why": "창끝 만들기는 strong grips 를 요구"
+  },
+  "M2006#42": {
+   "type_id": "X-VOCAB",
+   "answer": 5,
+   "answer_make": {
+    "what": "낱말의 문맥 방향",
+    "how": "반대말 넣기"
+   },
+   "evidence": {
+    "span": "한 문장 안",
+    "place": "뒤",
+    "signal": "연결어",
+    "i": 11,
+    "n": 12
+   },
+   "lure_make": {
+    "1": {
+     "keep": "문장 전체(참)",
+     "change": "바뀜 없음(참)"
+    },
+    "2": {
+     "keep": "문장 전체(참)",
+     "change": "바뀜 없음(참)"
+    },
+    "3": {
+     "keep": "문장 전체(참)",
+     "change": "바뀜 없음(참)"
+    },
+    "4": {
+     "keep": "문장 전체(참)",
+     "change": "바뀜 없음(참)"
+    }
+   },
+   "must_do": [
+    "밑줄 낱말을 문맥 방향과 맞댄다"
+   ],
+   "why": "\"justifications of totalitarian violence\" → 위험"
+  },
+  "M2109#42": {
+   "type_id": "X-VOCAB",
+   "answer": 3,
+   "answer_make": {
+    "what": "낱말의 문맥 방향",
+    "how": "반대말 넣기"
+   },
+   "evidence": {
+    "span": "한 문장 안",
+    "place": "가운데",
+    "signal": "대조·전환",
+    "i": 6,
+    "n": 9
+   },
+   "lure_make": {
+    "1": {
+     "keep": "문장 전체(참)",
+     "change": "바뀜 없음(참)"
+    },
+    "2": {
+     "keep": "문장 전체(참)",
+     "change": "바뀜 없음(참)"
+    },
+    "4": {
+     "keep": "문장 전체(참)",
+     "change": "바뀜 없음(참)"
+    },
+    "5": {
+     "keep": "문장 전체(참)",
+     "change": "바뀜 없음(참)"
+    }
+   },
+   "must_do": [
+    "밑줄 낱말을 문맥 방향과 맞댄다"
+   ],
+   "why": "\"we must struggle\" → little 일치"
+  },
+  "M2209#42": {
+   "type_id": "X-VOCAB",
+   "answer": 5,
+   "answer_make": {
+    "what": "낱말의 문맥 방향",
+    "how": "반대말 넣기"
+   },
+   "evidence": {
+    "span": "한 문장 안",
+    "place": "뒤",
+    "signal": "판단·요청 표현",
+    "i": 10,
+    "n": 11
+   },
+   "lure_make": {
+    "1": {
+     "keep": "문장 전체(참)",
+     "change": "바뀜 없음(참)"
+    },
+    "2": {
+     "keep": "문장 전체(참)",
+     "change": "바뀜 없음(참)"
+    },
+    "3": {
+     "keep": "문장 전체(참)",
+     "change": "바뀜 없음(참)"
+    },
+    "4": {
+     "keep": "문장 전체(참)",
+     "change": "바뀜 없음(참)"
+    }
+   },
+   "must_do": [
+    "밑줄 낱말을 문맥 방향과 맞댄다"
+   ],
+   "why": "\"must be similar\" 와 맞춰 same"
+  },
+  "M2306#42": {
+   "type_id": "X-VOCAB",
+   "answer": 3,
+   "answer_make": {
+    "what": "낱말의 문맥 방향",
+    "how": "반대말 넣기"
+   },
+   "evidence": {
+    "span": "한 문장 안",
+    "place": "가운데",
+    "signal": "대조·전환",
+    "i": 9,
+    "n": 14
+   },
+   "lure_make": {
+    "1": {
+     "keep": "문장 전체(참)",
+     "change": "바뀜 없음(참)"
+    },
+    "2": {
+     "keep": "문장 전체(참)",
+     "change": "바뀜 없음(참)"
+    },
+    "4": {
+     "keep": "문장 전체(참)",
+     "change": "바뀜 없음(참)"
+    },
+    "5": {
+     "keep": "문장 전체(참)",
+     "change": "바뀜 없음(참)"
+    }
+   },
+   "must_do": [
+    "밑줄 낱말을 문맥 방향과 맞댄다"
+   ],
+   "why": "\"a poor indication\" → misleading"
+  },
+  "M2309#42": {
+   "type_id": "X-VOCAB",
+   "answer": 3,
+   "answer_make": {
+    "what": "낱말의 문맥 방향",
+    "how": "반대말 넣기"
+   },
+   "evidence": {
+    "span": "한 문장 안",
+    "place": "가운데",
+    "signal": "연결어",
+    "i": 5,
+    "n": 8
+   },
+   "lure_make": {
+    "1": {
+     "keep": "문장 전체(참)",
+     "change": "바뀜 없음(참)"
+    },
+    "2": {
+     "keep": "문장 전체(참)",
+     "change": "바뀜 없음(참)"
+    },
+    "4": {
+     "keep": "문장 전체(참)",
+     "change": "바뀜 없음(참)"
+    },
+    "5": {
+     "keep": "문장 전체(참)",
+     "change": "바뀜 없음(참)"
+    }
+   },
+   "must_do": [
+    "밑줄 낱말을 문맥 방향과 맞댄다"
+   ],
+   "why": "\"imperceptible\" → slowly"
+  },
+  "M2409#42": {
+   "type_id": "X-VOCAB",
+   "answer": 5,
+   "answer_make": {
+    "what": "낱말의 문맥 방향",
+    "how": "반대말 넣기"
+   },
+   "evidence": {
+    "span": "한 문장 안",
+    "place": "뒤",
+    "signal": "없음",
+    "i": 11,
+    "n": 11
+   },
+   "lure_make": {
+    "1": {
+     "keep": "문장 전체(참)",
+     "change": "바뀜 없음(참)"
+    },
+    "2": {
+     "keep": "문장 전체(참)",
+     "change": "바뀜 없음(참)"
+    },
+    "3": {
+     "keep": "문장 전체(참)",
+     "change": "바뀜 없음(참)"
+    },
+    "4": {
+     "keep": "문장 전체(참)",
+     "change": "바뀜 없음(참)"
+    }
+   },
+   "must_do": [
+    "밑줄 낱말을 문맥 방향과 맞댄다"
+   ],
+   "why": "출처를 잊으니 결론이 easy"
+  },
+  "M2506#42": {
+   "type_id": "X-VOCAB",
+   "answer": 5,
+   "answer_make": {
+    "what": "낱말의 문맥 방향",
+    "how": "반대말 넣기"
+   },
+   "evidence": {
+    "span": "한 문장 안",
+    "place": "뒤",
+    "signal": "연결어",
+    "i": 8,
+    "n": 8
+   },
+   "lure_make": {
+    "1": {
+     "keep": "문장 전체(참)",
+     "change": "바뀜 없음(참)"
+    },
+    "2": {
+     "keep": "문장 전체(참)",
+     "change": "바뀜 없음(참)"
+    },
+    "3": {
+     "keep": "문장 전체(참)",
+     "change": "바뀜 없음(참)"
+    },
+    "4": {
+     "keep": "문장 전체(참)",
+     "change": "바뀜 없음(참)"
+    }
+   },
+   "must_do": [
+    "밑줄 낱말을 문맥 방향과 맞댄다"
+   ],
+   "why": "\"may be different\" 와 대비 → conflict"
+  },
+  "M2509#42": {
+   "type_id": "X-VOCAB",
+   "answer": 3,
+   "answer_make": {
+    "what": "낱말의 문맥 방향",
+    "how": "반대말 넣기"
+   },
+   "evidence": {
+    "span": "한 문장 안",
+    "place": "가운데",
+    "signal": "연결어",
+    "i": 5,
+    "n": 8
+   },
+   "lure_make": {
+    "1": {
+     "keep": "문장 전체(참)",
+     "change": "바뀜 없음(참)"
+    },
+    "2": {
+     "keep": "문장 전체(참)",
+     "change": "바뀜 없음(참)"
+    },
+    "4": {
+     "keep": "문장 전체(참)",
+     "change": "바뀜 없음(참)"
+    },
+    "5": {
+     "keep": "문장 전체(참)",
+     "change": "바뀜 없음(참)"
+    }
+   },
+   "must_do": [
+    "밑줄 낱말을 문맥 방향과 맞댄다"
+   ],
+   "why": "\"no longer hear it\" → insensitive"
+  },
+  "2014B#43": {
+   "type_id": "X-ORDER",
+   "answer": 3,
+   "answer_make": {
+    "what": "사건·논리 차례",
+    "how": "고리 맞추기"
+   },
+   "evidence": {
+    "span": "4문장 이상",
+    "place": "전체",
+    "signal": "대조·전환"
+   },
+   "lure_make": {
+    "1": {
+     "keep": "표지·겉모양",
+     "change": "시점·차례"
+    },
+    "2": {
+     "keep": "표지·겉모양",
+     "change": "시점·차례"
+    },
+    "4": {
+     "keep": "표지·겉모양",
+     "change": "시점·차례"
+    },
+    "5": {
+     "keep": "표지·겉모양",
+     "change": "시점·차례"
+    }
+   },
+   "must_do": [
+    "사건의 시간 차례를 맞춘다",
+    "단락 첫머리 표지로 앞 단락을 정한다"
+   ],
+   "why": "(B) \"Yet ... loved his little home\" 앞에 오두막"
+  },
+  "2015#43": {
+   "type_id": "X-ORDER",
+   "answer": 2,
+   "answer_make": {
+    "what": "사건·논리 차례",
+    "how": "고리 맞추기"
+   },
+   "evidence": {
+    "span": "4문장 이상",
+    "place": "전체",
+    "signal": "연결어"
+   },
+   "lure_make": {
+    "1": {
+     "keep": "표지·겉모양",
+     "change": "시점·차례"
+    },
+    "3": {
+     "keep": "표지·겉모양",
+     "change": "시점·차례"
+    },
+    "4": {
+     "keep": "표지·겉모양",
+     "change": "시점·차례"
+    },
+    "5": {
+     "keep": "표지·겉모양",
+     "change": "시점·차례"
+    }
+   },
+   "must_do": [
+    "사건의 시간 차례를 맞춘다",
+    "단락 첫머리 표지로 앞 단락을 정한다"
+   ],
+   "why": "(C) \"After graduation\" → (B) \"Before long\""
+  },
+  "2017#43": {
+   "type_id": "X-ORDER",
+   "answer": 5,
+   "answer_make": {
+    "what": "사건·논리 차례",
+    "how": "고리 맞추기"
+   },
+   "evidence": {
+    "span": "4문장 이상",
+    "place": "전체",
+    "signal": "연결어"
+   },
+   "lure_make": {
+    "1": {
+     "keep": "표지·겉모양",
+     "change": "시점·차례"
+    },
+    "2": {
+     "keep": "표지·겉모양",
+     "change": "시점·차례"
+    },
+    "3": {
+     "keep": "표지·겉모양",
+     "change": "시점·차례"
+    },
+    "4": {
+     "keep": "표지·겉모양",
+     "change": "시점·차례"
+    }
+   },
+   "must_do": [
+    "사건의 시간 차례를 맞춘다",
+    "단락 첫머리 표지로 앞 단락을 정한다"
+   ],
+   "why": "(C) \"Understandably\" 앞에 피아노 결함"
+  },
+  "2020#43": {
+   "type_id": "X-ORDER",
+   "answer": 3,
+   "answer_make": {
+    "what": "사건·논리 차례",
+    "how": "고리 맞추기"
+   },
+   "evidence": {
+    "span": "4문장 이상",
+    "place": "전체",
+    "signal": "연결어"
+   },
+   "lure_make": {
+    "1": {
+     "keep": "표지·겉모양",
+     "change": "시점·차례"
+    },
+    "2": {
+     "keep": "표지·겉모양",
+     "change": "시점·차례"
+    },
+    "4": {
+     "keep": "표지·겉모양",
+     "change": "시점·차례"
+    },
+    "5": {
+     "keep": "표지·겉모양",
+     "change": "시점·차례"
+    }
+   },
+   "must_do": [
+    "사건의 시간 차례를 맞춘다",
+    "단락 첫머리 표지로 앞 단락을 정한다"
+   ],
+   "why": "(C) 주차 → 폭포 → (B) \"Then\""
+  },
+  "2022#43": {
+   "type_id": "X-ORDER",
+   "answer": 3,
+   "answer_make": {
+    "what": "사건·논리 차례",
+    "how": "고리 맞추기"
+   },
+   "evidence": {
+    "span": "4문장 이상",
+    "place": "전체",
+    "signal": "지시어"
+   },
+   "lure_make": {
+    "1": {
+     "keep": "표지·겉모양",
+     "change": "시점·차례"
+    },
+    "2": {
+     "keep": "표지·겉모양",
+     "change": "시점·차례"
+    },
+    "4": {
+     "keep": "표지·겉모양",
+     "change": "시점·차례"
+    },
+    "5": {
+     "keep": "표지·겉모양",
+     "change": "시점·차례"
+    }
+   },
+   "must_do": [
+    "사건의 시간 차례를 맞춘다",
+    "단락 첫머리 표지로 앞 단락을 정한다"
+   ],
+   "why": "(C) \"answered the question\" 이 Cora 질문을 받음"
+  },
+  "2024#43": {
+   "type_id": "X-ORDER",
+   "answer": 5,
+   "answer_make": {
+    "what": "사건·논리 차례",
+    "how": "고리 맞추기"
+   },
+   "evidence": {
+    "span": "4문장 이상",
+    "place": "전체",
+    "signal": "연결어"
+   },
+   "lure_make": {
+    "1": {
+     "keep": "표지·겉모양",
+     "change": "시점·차례"
+    },
+    "2": {
+     "keep": "표지·겉모양",
+     "change": "시점·차례"
+    },
+    "3": {
+     "keep": "표지·겉모양",
+     "change": "시점·차례"
+    },
+    "4": {
+     "keep": "표지·겉모양",
+     "change": "시점·차례"
+    }
+   },
+   "must_do": [
+    "사건의 시간 차례를 맞춘다",
+    "단락 첫머리 표지로 앞 단락을 정한다"
+   ],
+   "why": "(B) 목적지 도착이 맨 끝"
+  },
+  "M1809#43": {
+   "type_id": "X-ORDER",
+   "answer": 5,
+   "answer_make": {
+    "what": "사건·논리 차례",
+    "how": "고리 맞추기"
+   },
+   "evidence": {
+    "span": "4문장 이상",
+    "place": "전체",
+    "signal": "지시어"
+   },
+   "lure_make": {
+    "1": {
+     "keep": "표지·겉모양",
+     "change": "시점·차례"
+    },
+    "2": {
+     "keep": "표지·겉모양",
+     "change": "시점·차례"
+    },
+    "3": {
+     "keep": "표지·겉모양",
+     "change": "시점·차례"
+    },
+    "4": {
+     "keep": "표지·겉모양",
+     "change": "시점·차례"
+    }
+   },
+   "must_do": [
+    "사건의 시간 차례를 맞춘다",
+    "단락 첫머리 표지로 앞 단락을 정한다"
+   ],
+   "why": "(C) \"these jobs\" 가 받을 말"
+  },
+  "M2006#43": {
+   "type_id": "X-ORDER",
+   "answer": 5,
+   "answer_make": {
+    "what": "사건·논리 차례",
+    "how": "고리 맞추기"
+   },
+   "evidence": {
+    "span": "4문장 이상",
+    "place": "전체",
+    "signal": "연결어"
+   },
+   "lure_make": {
+    "1": {
+     "keep": "표지·겉모양",
+     "change": "시점·차례"
+    },
+    "2": {
+     "keep": "표지·겉모양",
+     "change": "시점·차례"
+    },
+    "3": {
+     "keep": "표지·겉모양",
+     "change": "시점·차례"
+    },
+    "4": {
+     "keep": "표지·겉모양",
+     "change": "시점·차례"
+    }
+   },
+   "must_do": [
+    "사건의 시간 차례를 맞춘다",
+    "단락 첫머리 표지로 앞 단락을 정한다"
+   ],
+   "why": "(C) \"the following day\" 차례"
+  },
+  "M2206#43": {
+   "type_id": "X-ORDER",
+   "answer": 3,
+   "answer_make": {
+    "what": "사건·논리 차례",
+    "how": "고리 맞추기"
+   },
+   "evidence": {
+    "span": "4문장 이상",
+    "place": "전체",
+    "signal": "지시어"
+   },
+   "lure_make": {
+    "1": {
+     "keep": "표지·겉모양",
+     "change": "시점·차례"
+    },
+    "2": {
+     "keep": "표지·겉모양",
+     "change": "시점·차례"
+    },
+    "4": {
+     "keep": "표지·겉모양",
+     "change": "시점·차례"
+    },
+    "5": {
+     "keep": "표지·겉모양",
+     "change": "시점·차례"
+    }
+   },
+   "must_do": [
+    "사건의 시간 차례를 맞춘다",
+    "단락 첫머리 표지로 앞 단락을 정한다"
+   ],
+   "why": "(C) \"I’m great!\" 이 Mia 질문을 받음"
+  },
+  "M2309#43": {
+   "type_id": "X-ORDER",
+   "answer": 5,
+   "answer_make": {
+    "what": "사건·논리 차례",
+    "how": "고리 맞추기"
+   },
+   "evidence": {
+    "span": "4문장 이상",
+    "place": "전체",
+    "signal": "대조·전환"
+   },
+   "lure_make": {
+    "1": {
+     "keep": "표지·겉모양",
+     "change": "시점·차례"
+    },
+    "2": {
+     "keep": "표지·겉모양",
+     "change": "시점·차례"
+    },
+    "3": {
+     "keep": "표지·겉모양",
+     "change": "시점·차례"
+    },
+    "4": {
+     "keep": "표지·겉모양",
+     "change": "시점·차례"
+    }
+   },
+   "must_do": [
+    "사건의 시간 차례를 맞춘다",
+    "단락 첫머리 표지로 앞 단락을 정한다"
+   ],
+   "why": "(C) \"However\" 그림 없음 → (B) 희망"
+  },
+  "M2409#43": {
+   "type_id": "X-ORDER",
+   "answer": 4,
+   "answer_make": {
+    "what": "사건·논리 차례",
+    "how": "고리 맞추기"
+   },
+   "evidence": {
+    "span": "4문장 이상",
+    "place": "전체",
+    "signal": "연결어"
+   },
+   "lure_make": {
+    "1": {
+     "keep": "표지·겉모양",
+     "change": "시점·차례"
+    },
+    "2": {
+     "keep": "표지·겉모양",
+     "change": "시점·차례"
+    },
+    "3": {
+     "keep": "표지·겉모양",
+     "change": "시점·차례"
+    },
+    "5": {
+     "keep": "표지·겉모양",
+     "change": "시점·차례"
+    }
+   },
+   "must_do": [
+    "사건의 시간 차례를 맞춘다",
+    "단락 첫머리 표지로 앞 단락을 정한다"
+   ],
+   "why": "(B) 정상의 밤 → (C) 새벽"
+  },
+  "M2509#43": {
+   "type_id": "X-ORDER",
+   "answer": 2,
+   "answer_make": {
+    "what": "사건·논리 차례",
+    "how": "고리 맞추기"
+   },
+   "evidence": {
+    "span": "4문장 이상",
+    "place": "전체",
+    "signal": "지시어"
+   },
+   "lure_make": {
+    "1": {
+     "keep": "표지·겉모양",
+     "change": "시점·차례"
+    },
+    "3": {
+     "keep": "표지·겉모양",
+     "change": "시점·차례"
+    },
+    "4": {
+     "keep": "표지·겉모양",
+     "change": "시점·차례"
+    },
+    "5": {
+     "keep": "표지·겉모양",
+     "change": "시점·차례"
+    }
+   },
+   "must_do": [
+    "사건의 시간 차례를 맞춘다",
+    "단락 첫머리 표지로 앞 단락을 정한다"
+   ],
+   "why": "(C) \"messaged the seller\" 가 (A) 게시를 받음"
+  }
+ }
+}
