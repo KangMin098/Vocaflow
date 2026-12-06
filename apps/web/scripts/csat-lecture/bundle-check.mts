@@ -17,7 +17,7 @@ import { withFocus } from '../../src/lib/csat/lecture/focus'
 import { estimateSec, rawNumeralIssues, speakSegments } from '../../src/lib/csat/lecture/speakable'
 import type { Lecture, LectureCue, LectureRole, LectureSegment } from '../../src/lib/csat/lecture/types'
 import { validateLecture, withComputedTimes } from '../../src/lib/csat/lecture/validate'
-import { takeawayOf } from '../../src/lib/csat/takeaway'
+import { endingLineFor, endingLines, takeawayOf } from '../../src/lib/csat/takeaway'
 
 function arg(name: string, fallback: string): string {
   const i = process.argv.indexOf(`--${name}`)
@@ -79,7 +79,7 @@ const typeId = bundleDef.typeId
 const NO_STAMP = bundleDef.noStamp === true
 /** 원장 한 줄(기본 · 조건 갈래) — 이 유형 것 */
 const TAKE = takeawayOf(typeId)
-const TAKE_LINES = new Set(TAKE ? [TAKE.line, TAKE.conditionLine] : [])
+const TAKE_LINES = new Set(TAKE ? endingLines(TAKE) : [])
 const atlas = JSON.parse(fs.readFileSync(ATLAS, 'utf8')) as { traps: { key: string; by_type?: Record<string, number> }[] }
 const atlasKeys = new Set(atlas.traps.map((t) => t.key))
 /** 어법은 atlas 계열 대신 어법 포인트 고정 어휘를 쓴다(SPEC_V2 §2) — 분석 자료 이름은 문항마다 달라 대조하지 않는다 */
@@ -201,7 +201,7 @@ function v22Issues(label: string, kind: string, f: Frag, refrainHere: boolean): 
   if (refrainHere) {
     const refrain = lec.refrain ? sentencesOf({ cues: [{ r: 'wrapup', t: 'procedure', s: [lec.refrain] }] }) : []
     if (!refrain.length) out.push('후렴(refrain)이 정해지지 않았다')
-    else if (flatS(sents.slice(-refrain.length).join(' ')) !== flatS(refrain.join(' ')) && !(TAKE && flatS(sents.join(' ')).endsWith(flatS(TAKE.conditionLine)))) out.push('후렴이 조각 끝에 글자 그대로 없다') // 조건 갈래 맺음(19:45 ㉮)도 맺음
+    else if (flatS(sents.slice(-refrain.length).join(' ')) !== flatS(refrain.join(' ')) && !(TAKE && endingLines(TAKE).some((l) => flatS(sents.join(' ')).endsWith(flatS(l))))) out.push('후렴이 조각 끝에 글자 그대로 없다') // 조건 갈래 맺음(19:45 ㉮)도 맺음
   }
   const asks = sents.filter((s) => s.endsWith('?')).length
   const [lo, hi] = kind === 'lure-short' ? [1, 3] : [3, 5]
@@ -420,7 +420,7 @@ if (!anyKoAddress) problems.push('전체: 학습자를 「여러분」으로 부
   const fitOf = (id: string) => {
     const p = path.resolve('../../scripts/csat/method/m5/fit', `${id.split('#')[0]}.json`)
     if (!fs.existsSync(p)) return null
-    return (JSON.parse(fs.readFileSync(p, 'utf8')) as { items: Record<string, { fit: string }> }).items[id] ?? null
+    return (JSON.parse(fs.readFileSync(p, 'utf8')) as { items: Record<string, { fit: string; condition: string | null }> }).items[id] ?? null
   }
   const ids = Object.keys(lec.items)
   for (const [k, id] of ids.entries()) {
@@ -439,8 +439,7 @@ if (!anyKoAddress) problems.push('전체: 학습자를 「여러분」으로 부
     const fit = fitOf(id)
     if (TAKE) {
       if (!TAKE_LINES.has(last)) problems.push(`${id} transform: M5 맺음이 원장 한 줄이 아니다`)
-      else if (fit?.fit === '조건 밖' && last !== TAKE.conditionLine) problems.push(`${id} transform: M5 조건 밖 문항인데 맺음이 조건 갈래 한 줄이 아니다`)
-      else if (fit && fit.fit !== '조건 밖' && last !== TAKE.line) problems.push(`${id} transform: M5 조건 갈래 아닌 문항인데 맺음이 조건 갈래 한 줄이다`)
+      else if (fit && fit.fit !== '안 통함' && last !== endingLineFor(TAKE, fit)) problems.push(`${id} transform: M5 맺음이 이 문항 갈래의 한 줄이 아니다(${fit.fit}${fit.fit === '조건 밖' ? ' · ' + fit.condition : ''})`)
     }
     // 통념 숫자(어림 · 「기출 …」)는 묶음 첫 문항 여는 말에서 한 번만
     const myth = strs(fr.open).filter((s) => /기출/.test(s) && /(열에|가운데|한 번도|문항 중)/.test(s))

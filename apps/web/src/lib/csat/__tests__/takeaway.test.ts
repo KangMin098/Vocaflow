@@ -11,7 +11,7 @@ import { bankOf } from '@/components/csat/bundle/Takeaway'
 import { criterionViewOf } from '../criteria/my-criteria'
 import { TEACHING_MODELS } from '../teaching-contract'
 import built from '../method/ledger/criteria.json'
-import { isProvisionalTakeaway, isTakeawayLine, LEGACY_V1_LINES, LEGACY_V2_DRAFT_LINES, lineParts, TAKEAWAYS, takeawayOf, takeawayTypesOfLine } from '../takeaway'
+import { endingLines, isProvisionalTakeaway, isTakeawayLine, LEGACY_V1_LINES, LEGACY_V2_DRAFT_LINES, lineParts, TAKEAWAYS, takeawayOf, takeawayTypesOfLine } from '../takeaway'
 
 import blank from '../bundles/blank-01.lecture.json'
 import gist from '../bundles/gist-01.lecture.json'
@@ -96,6 +96,7 @@ describe('가져갈 한 줄 — 정본', () => {
     }
     const allLines = new Set(Object.values(TAKEAWAYS).map((t) => t.line))
     const allCondLines = new Set(Object.values(TAKEAWAYS).map((t) => t.conditionLine))
+    for (const t of Object.values(TAKEAWAYS)) for (const b of t.branchLines) allCondLines.add(b.line)
     for (const f of fs.readdirSync(path.join(dir, 'bundles')).filter((x) => x.endsWith('.lecture.json'))) {
       const lec = JSON.parse(fs.readFileSync(path.join(dir, 'bundles', f), 'utf8'))
       const def = JSON.parse(fs.readFileSync(path.join(dir, 'bundles', f.replace('.lecture', '')), 'utf8'))
@@ -116,7 +117,7 @@ describe('가져갈 한 줄 — 정본', () => {
           expect(legacy.has(s) || legacyCores.has(s), `${id}: ${s}`).toBe(false)
           // 맺음 = 유형 한 줄, 조건 갈래로 푼 문항은 core + but(검수 세션 19:45 ㉮)
           if (allLines.has(s) || allCondLines.has(s)) {
-            expect([t.line, t.conditionLine], id).toContain(s)
+            expect(endingLines(t), id).toContain(s)
             endings++
           }
         }

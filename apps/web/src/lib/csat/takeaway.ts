@@ -42,10 +42,30 @@ export interface Takeaway {
   but: string
   /** 조건 갈래 맺음(검수 세션 19:45 KST ㉮) — 조건 갈래로 푼 문항의 transform 끝 = `core` + ' ' + `but` */
   conditionLine: string
+  /** 조건 갈래별 맺음(원장 takeaway.branches) — 문항 fit.condition(= when)이 맞으면 그 줄이 맺음. `line` = core + ' ' + but_line */
+  branchLines: TakeawayBranch[]
   /** 오답은 이 물음으로 — 유형 오답 물음 1위 한 문장 */
   ask: string
   fill?: TakeawayFill
   criteria?: TakeawayCriteria
+}
+
+export interface TakeawayBranch {
+  when: string
+  line: string
+}
+
+/**
+ * 문항 맺음 — 조건 밖으로 푼 문항은 그 조건(fit.condition) 갈래의 줄, 갈래 줄이 없으면 기본 조건 줄, 그 밖은 한 줄.
+ */
+export function endingLineFor(t: Takeaway, fit: { fit?: string | null; condition?: string | null } | null | undefined): string {
+  if (fit?.fit !== '조건 밖') return t.line
+  return t.branchLines.find((b) => b.when === fit.condition)?.line ?? t.conditionLine
+}
+
+/** 문항 맺음으로 받을 수 있는 줄 전부 */
+export function endingLines(t: Takeaway): string[] {
+  return [t.line, t.conditionLine, ...t.branchLines.map((b) => b.line)]
 }
 
 const isObj = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v)
@@ -59,7 +79,14 @@ export function ledgerTakeaway(raw: unknown): Takeaway | null {
   const but = str(raw.but)
   const ask = str(raw.ask)
   if (!core || !method || !but || !ask) return null
-  const out: Takeaway = { core, method, line: `${core} ${method}`, but, conditionLine: `${core} ${but}`, ask }
+  const branchLines: TakeawayBranch[] = Array.isArray(raw.branches)
+    ? raw.branches.flatMap((b) => {
+        const when = isObj(b) ? str(b.when) : null
+        const bl = isObj(b) ? str(b.but) : null
+        return when && bl ? [{ when, line: `${core} ${bl}` }] : []
+      })
+    : []
+  const out: Takeaway = { core, method, line: `${core} ${method}`, but, conditionLine: `${core} ${but}`, branchLines, ask }
   const fill = raw.fill
   if (isObj(fill) && Array.isArray(fill.holes) && fill.holes.length === 2) {
     const h0 = str(fill.holes[0])

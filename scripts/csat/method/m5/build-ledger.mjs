@@ -131,6 +131,16 @@ for (const id of Object.keys(src.types).sort()) {
   }
   if (str(t.neighbor?.split)) out.neighbor = { types: arr(t.neighbor.types).filter((x) => typeof x === 'string'), split: str(t.neighbor.split) }
   out.takeaway = takeawayOf(id)
+  // 조건 갈래별 맺음(M5 권고 · 2026-12-06) — conditions · absorbed_conditions 의 but_line. 문항 fit.condition(= when)으로 고른다
+  const branchLines = [...arr(t.conditions), ...arr(t.absorbed_conditions)].flatMap((c, i) => {
+    const when = learner(`${id}.conditions*[${i}].when`, c?.when)
+    const but = learner(`${id}.conditions*[${i}].but_line`, c?.but_line)
+    if (!when || !but) return []
+    if (!/(면|도), /.test(but)) takeawayProblems.push(`${id}: but_line 이 조건문이 아니다 — ${but}`)
+    if (JARGON.test(but)) takeawayProblems.push(`${id}: but_line 분석 용어 — ${but}`)
+    return [{ when, but }]
+  })
+  if (branchLines.length && out.takeaway) out.takeaway.branches = branchLines
   if (t.extra?.provisional === true) out.provisional = true
   types[id] = out
 }
