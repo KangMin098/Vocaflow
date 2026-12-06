@@ -56,7 +56,7 @@ export function BookPreviewDialog({ bookId, title, onClose }: Props) {
       )}
       {state.status === 'ready' && (state.content ? (
         <>
-          {state.edition === 'public-sample' && <p className="mb-3 break-keep text-xs text-[var(--t2)]">검수된 공개 샘플판 · <a href="https://standardebooks.org/ebooks/arthur-conan-doyle/a-study-in-scarlet/text/chapter-1-1" target="_blank" rel="noopener noreferrer" className="underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)]">원문 출처</a></p>}
+          {state.edition === 'public-sample' && <p className="mb-3 break-keep text-xs text-[var(--t2)]">검수된 공개 샘플판{state.attribution?.sources[0] && <> · <a href={state.attribution.sources[0].url} target="_blank" rel="noopener noreferrer" className="underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)]">원문 출처</a></>}</p>}
           <IllustratedBookPreview bookId={bookId} content={state.content} pages={state.pages} />
           <BookAttribution attribution={state.attribution} />
         </>
