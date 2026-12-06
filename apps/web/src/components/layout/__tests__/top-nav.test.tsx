@@ -89,7 +89,7 @@ describe.each(SCHOOL_BANDS)('학습자 막대 — %s', (band) => {
   const entries = navEntries(learnerNav(band))
 
   it('막대는 오늘 · 과정 · 서재 · 연습 · 기록 다섯 칸이다', () => {
-    expect(learnerNav(band).bar.map((e) => e.label)).toEqual(['오늘', '과정', '서재', '연습', '기록'])
+    expect(learnerNav(band).bar.map((e) => e.label)).toEqual(['Today', 'Course', 'Library', 'Practice', 'Progress'])
     expect(learnerNav(band).bar.map((e) => e.label)).toEqual(learnerSlots(band).map((s) => s.label))
   })
 
@@ -184,7 +184,7 @@ describe.each(SCHOOL_BANDS)('학습자 막대 — %s', (band) => {
 describe('학습자 막대 — 미취학', () => {
   it('오늘 · 소리 놀이 · 그림책 세 칸만 있다', () => {
     const bar = learnerNav('preschool').bar
-    expect(bar.map((e) => e.label)).toEqual(['오늘', '소리 놀이', '그림책'])
+    expect(bar.map((e) => e.label)).toEqual(['Today', '소리 놀이', '그림책'])
     expect(bar.every((e) => e.kind === 'link')).toBe(true)
     expect(bar.map((e) => (e.kind === 'link' ? e.item.href : ''))).toEqual([
       '/hub',
@@ -206,7 +206,7 @@ describe('학습자 막대 — 미취학', () => {
 describe('학습자 막대 — 구간 없음', () => {
   it('과정 자리에 「커리큘럼」(/curriculum) 링크가 서고, 기록에는 내 지도가 겹치지 않는다', () => {
     const navNone = learnerNav(null)
-    expect(navNone.bar.map((e) => e.label)).toEqual(['오늘', '커리큘럼', '서재', '연습', '기록'])
+    expect(navNone.bar.map((e) => e.label)).toEqual(['Today', 'Curriculum', 'Library', 'Practice', 'Progress'])
     const course = navNone.bar[1]
     expect(course.kind === 'link' && course.item.href).toBe('/curriculum')
     const hrefs = allEntryItems(navEntries(navNone)).map((i) => i.href)

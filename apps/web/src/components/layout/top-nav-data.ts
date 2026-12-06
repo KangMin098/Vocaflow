@@ -121,8 +121,10 @@ export interface PanelColumn {
 }
 
 export interface MenuPanel {
-  /** 면 한 장의 색 — 메뉴마다 다르다 */
+  /** 면 한 장의 색 — 메뉴마다 다르다(둘째 열 카드) */
   tone: string
+  /** 셋째 열 이후 카드 색 — 참조(tines)처럼 열마다 면이 갈린다. 없으면 tone. */
+  alt?: string
   columns: PanelColumn[]
   /** 하단 텍스트 링크 줄 */
   links?: { eyebrow: string; items: NavItem[] }
@@ -178,6 +180,8 @@ const library = pick(READ.items, '/library')
 const myLibrary = pick(READ.items, '/text')
 const today = pick(META_ITEMS, '/hub')
 const growth = pick(META_ITEMS, '/dashboard')
+/** 계획은 「오늘」이 판다 — 하루를 여는 자리다. 기록 패널에서는 뺀다(같은 주소를 두 번 팔지 않는다). */
+const PLAN = pick(growth.children ?? [], '/plan')
 
 /** 구간에게 보이는 항목만 — 빈 열은 열째로 빠진다. */
 function onlyVisible(panel: MenuPanel, band: AudienceBand | null): MenuPanel {
@@ -193,6 +197,26 @@ function onlyVisible(panel: MenuPanel, band: AudienceBand | null): MenuPanel {
     ...panel,
     columns,
     links: panel.links && items.length > 0 ? { ...panel.links, items } : undefined,
+  }
+}
+
+/** 오늘 — 오늘 화면 + 바로 이어 갈 곳. */
+function todayEntry(band: AudienceBand | null): TopEntry {
+  return {
+    kind: 'menu',
+    key: 'today',
+    label: '오늘',
+    says: '지금 할 학습을 한 화면에서',
+    panel: onlyVisible(
+      {
+        tone: TINT_CLASS.teal,
+        columns: [
+          { eyebrow: 'Today', wide: true, features: [feature(today)], rows: [] },
+          { eyebrow: '오늘의 계획', features: [], rows: [row(PLAN)] },
+        ],
+      },
+      band,
+    ),
   }
 }
 
@@ -230,6 +254,7 @@ function libraryEntry(band: AudienceBand | null): TopEntry {
     panel: onlyVisible(
       {
         tone: TINT_CLASS.green,
+        alt: TINT_CLASS.peach,
         columns: [
           {
             eyebrow: '읽을 곳',
@@ -259,6 +284,7 @@ function practiceEntry(band: AudienceBand | null): TopEntry {
     panel: onlyVisible(
       {
         tone: TINT_CLASS.peach,
+        alt: TINT_CLASS.yellow,
         columns: [
           {
             eyebrow: '모으고 익히기',
@@ -297,7 +323,7 @@ function practiceEntry(band: AudienceBand | null): TopEntry {
 
 /** 기록 — 이전 Growth 패널 + 내 지도 + 단계 점검. 구간이 없으면 내 지도는 과정 자리가 판다. */
 function recordsEntry(band: AudienceBand | null): TopEntry {
-  const manage = [...(growth.children ?? []), ...(band ? [MY_MAP_ITEM] : [])]
+  const manage = [...(growth.children ?? []).filter((c) => c.href !== PLAN.href), ...(band ? [MY_MAP_ITEM] : [])]
   return {
     kind: 'menu',
     key: 'records',
@@ -347,7 +373,7 @@ export function learnerNav(band: AudienceBand | null): LearnerNav {
     bar = [link('today', today), link('course', COURSE_BY_BAND.preschool), link('library', PICTURE_BOOK_ITEM)]
   } else {
     bar = [
-      link('today', today),
+      todayEntry(band),
       band ? courseEntry(band) : link('course', CURRICULUM_ITEM),
       libraryEntry(band),
       practiceEntry(band),

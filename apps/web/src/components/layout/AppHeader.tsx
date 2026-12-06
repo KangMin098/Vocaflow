@@ -42,6 +42,8 @@ import { SearchButton } from '@/components/marketing/site/SearchDialog'
 import { isFullScreenRoute } from '@/lib/layout/full-screen-routes'
 import type { AudienceBand } from '@/lib/learner/audience'
 
+import { DEEP_CLASS } from '@/lib/design/tone'
+
 import { pickCurrent } from './nav-match'
 import { shellBandForPath } from './sidebar-config'
 import {
@@ -61,7 +63,6 @@ const FOCUS =
 /** 모노 대문자 눈썹 — 참조 「BY TEAM」 자리 */
 const EYEBROW = 'font-mono text-[11px] font-[700] uppercase tracking-[0.07em] text-[var(--t1)]'
 /** 면 위의 얇은 선 — 열 사이 세로선 · 행 사이 가로선(참조는 면 글자색의 아주 옅은 값) */
-const HAIRLINE = 'color-mix(in srgb, var(--t1) 14%, transparent)'
 
 export interface AppHeaderProps {
   /** 학습자 구간 — 없으면(미입장·비로그인) 과정 자리가 「커리큘럼」이다 */
@@ -274,8 +275,8 @@ function BarEntry({
   // 지금 있는 구역은 **면**이 찬다(참조도 고른 알약만 면을 갖는다). 색만으로 알리지 않으므로
   // 글자도 굵어지고, 메뉴 칸에는 sr-only 「(현재 구역)」 이 붙는다.
   // 참조 막대 글자 메뉴: 면 없는 보라 글자 14/600 · 호버에만 옅은 면. 현재 구역은 색만으로 알리지 않게 밑줄 + 굵게.
-  const base = `inline-flex min-h-[44px] shrink-0 items-center gap-1 rounded-full px-3 font-display text-[14px] text-[var(--ju)] transition-colors duration-[var(--dur-quick)] hover:bg-[var(--bg3)] aria-expanded:bg-[var(--bg3)] ${
-    here ? 'font-[700] underline decoration-2 underline-offset-[6px]' : 'font-[600]'
+  const base = `inline-flex min-h-[44px] shrink-0 items-center gap-1 rounded-full px-3.5 font-display text-[13.5px] tracking-[-0.005em] text-[var(--p)] transition-colors duration-[var(--dur-quick)] hover:bg-[color-mix(in_srgb,var(--p)_10%,transparent)] aria-expanded:bg-[color-mix(in_srgb,var(--p)_14%,transparent)] ${
+    here ? 'bg-[color-mix(in_srgb,var(--p)_12%,transparent)] font-[700]' : 'font-[600]'
   } ${FOCUS}`
 
   if (entry.kind === 'link') {
@@ -336,63 +337,51 @@ function Panel({
   return (
     <div
       data-learner-megamenu={menuKey}
-      className={`${panel.tone} ${
-        menuKey === 'profile' ? 'ml-auto max-w-[320px]' : 'mx-auto max-w-[1040px]'
-      } w-full rounded-[22px] p-5 motion-safe:animate-[vf-dropdown-in_var(--dur-slow)_var(--ease-out-quint)_both]`}
+      className={`${
+        menuKey === 'profile' ? 'ml-auto max-w-[320px]' : 'mx-auto max-w-[1080px]'
+      } w-full rounded-[22px] bg-[var(--bg)] p-2 shadow-[0_18px_48px_-24px_color-mix(in_srgb,var(--p)_45%,transparent)] motion-safe:animate-[vf-dropdown-in_var(--dur-slow)_var(--ease-out-quint)_both]`}
     >
-      {/* 참조에는 패널 제목 줄이 없다 — 왼쪽 위 눈썹이 그 일을 한다. 우리도 머리를 따로 두지 않고
-          **첫 열의 눈썹 아래**에 그 구역이 하는 일 한 줄을 붙인다(아래 `says`). */}
-      <div className="flex items-stretch">
-        {panel.columns.map((c, i) => (
-          <div
-            key={c.eyebrow}
-            className={`min-w-0 ${c.wide ? 'flex-[1.5]' : 'flex-1'} ${i > 0 ? 'pl-5' : ''}`}
-            style={i > 0 ? { borderLeft: `1px solid ${HAIRLINE}` } : undefined}
-          >
-            <p
-              className={`${EYEBROW} flex items-center gap-1.5 px-1 ${
-                i === 0 && says ? '' : 'mb-2'
-              }`}
+      {/* 참조(tines) 골격 — 열마다 따로 선 카드. 첫 열은 진한 면(구역의 얼굴), 나머지는 옅은 면이 번갈아. */}
+      <div className="flex items-stretch gap-2">
+        {panel.columns.map((c, i) => {
+          const many = panel.columns.length > 1
+          const tone = i === 0 && many ? DEEP_CLASS.purple : i <= 1 ? panel.tone : panel.alt ?? panel.tone
+          return (
+            <div
+              key={c.eyebrow}
+              className={`${tone} min-w-0 rounded-[16px] p-4 ${c.wide ? 'flex-[1.5]' : 'flex-1'}`}
             >
-              {c.step && <StepBadge step={c.step} />}
-              {c.eyebrow}
-              {/* 열만 훑는 스크린리더가 어느 메뉴 안인지 잃지 않게 — 화면에는 나오지 않는다. */}
-              <span className="sr-only">{` — ${label}`}</span>
-            </p>
-            {/* 그 구역이 하는 일 — 첫 열에서 한 번만. 열마다 붙이면 설명서가 된다. */}
-            {i === 0 && says && (
-              <p className="mb-2 mt-1 break-keep px-1 font-body text-[12.5px] leading-snug text-[var(--t1)] opacity-75">
-                {says}
+              <p className={`${EYEBROW} flex items-center gap-1.5 px-1 opacity-80 ${i === 0 && says ? '' : 'mb-2'}`}>
+                {c.step && <StepBadge step={c.step} />}
+                {c.eyebrow}
+                {/* 열만 훑는 스크린리더가 어느 메뉴 안인지 잃지 않게 — 화면에는 나오지 않는다. */}
+                <span className="sr-only">{` — ${label}`}</span>
               </p>
-            )}
-            {c.features.map((f) => (
-              <Feature key={f.item.href} feature={f} current={current} onNavigate={onNavigate} />
-            ))}
-            {c.rows.length > 0 && (
-              <ul>
-                {c.rows.map((r, n) => (
-                  <li key={r.item.href}>
-                    <Row
-                      row={r}
-                      last={n === c.rows.length - 1}
-                      current={current}
-                      onNavigate={onNavigate}
-                    />
-                  </li>
-                ))}
-              </ul>
-            )}
-          </div>
-        ))}
+              {i === 0 && says && (
+                <p className="mb-2 mt-1 break-keep px-1 font-body text-[12.5px] leading-snug text-[var(--t1)] opacity-80">
+                  {says}
+                </p>
+              )}
+              {c.features.map((f) => (
+                <Feature key={f.item.href} feature={f} current={current} onNavigate={onNavigate} />
+              ))}
+              {c.rows.length > 0 && (
+                <ul className="flex flex-col gap-0.5">
+                  {c.rows.map((r) => (
+                    <li key={r.item.href}>
+                      <Row row={r} current={current} onNavigate={onNavigate} />
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          )
+        })}
       </div>
 
-      {/* 하단 텍스트 링크 줄 — 참조 Resources 의 「Events · Podcast · Webinars …」.
-          열 밖 · 번호 밖이라 흐름 단계로 읽히지 않는다(만화가 여기 산다). */}
+      {/* 하단 텍스트 링크 줄 — 열 밖 · 번호 밖이라 흐름 단계로 읽히지 않는다(만화가 여기 산다). */}
       {panel.links && (
-        <div
-          className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 px-1 pt-3"
-          style={{ borderTop: `1px solid ${HAIRLINE}` }}
-        >
+        <div className={`${panel.tone} mt-2 flex flex-wrap items-center gap-x-5 gap-y-1 rounded-[14px] px-4 py-1`}>
           <span className={`${EYEBROW} opacity-70`}>{panel.links.eyebrow}</span>
           {panel.links.items.map((item) => (
             <Link
@@ -494,12 +483,10 @@ function Feature({
 /** 목록 행 — 선 아이콘 + 제목 + 한 줄. 행 사이 얇은 가로선(참조와 같다). 누르는 자리 44px. */
 function Row({
   row,
-  last,
   current,
   onNavigate,
 }: {
   row: PanelRow
-  last: boolean
   current: string | null
   onNavigate: () => void
 }) {
@@ -511,12 +498,11 @@ function Row({
       aria-current={isCurrent ? 'page' : undefined}
       aria-label={row.item.ariaLabel ?? row.title}
       onClick={onNavigate}
-      className={`flex min-h-[44px] items-start gap-2.5 rounded-[10px] px-2 py-2.5 text-[var(--t1)] transition-colors hover:bg-[color-mix(in_srgb,var(--t1)_9%,transparent)] ${
+      className={`flex min-h-[44px] items-center gap-2.5 rounded-[10px] px-2 py-2 text-[var(--t1)] transition-colors hover:bg-[color-mix(in_srgb,var(--t1)_9%,transparent)] ${
         isCurrent ? 'bg-[color-mix(in_srgb,var(--t1)_11%,transparent)]' : ''
       } ${FOCUS}`}
-      style={last ? undefined : { borderBottom: `1px solid ${HAIRLINE}` }}
     >
-      <span className="mt-[3px] inline-flex shrink-0 items-center gap-1.5">
+      <span className="inline-flex h-[28px] w-[28px] shrink-0 items-center justify-center rounded-[8px] bg-[color-mix(in_srgb,var(--t1)_12%,transparent)]">
         {row.step ? <StepBadge step={row.step} /> : <Icon size={15} strokeWidth={1.75} aria-hidden />}
       </span>
       <span className="min-w-0">

@@ -507,7 +507,7 @@ export function shellBandForPath(pathname: string | null | undefined, band: Audi
 
 /** 구간별 막대 칸 — 미취학 셋, 나머지 다섯. 순서가 곧 화면 순서다. */
 export function learnerSlots(band: AudienceBand | null): SlotHead[] {
-  const today: SlotHead = { key: 'today', label: '오늘', href: '/hub', icon: Home, owns: [] }
+  const today: SlotHead = { key: 'today', label: 'Today', href: '/hub', icon: Home, owns: band === 'preschool' ? [] : ['/plan'] }
   if (band === 'preschool') {
     const play = COURSE_BY_BAND.preschool
     return [
@@ -517,16 +517,16 @@ export function learnerSlots(band: AudienceBand | null): SlotHead[] {
     ]
   }
   const course = band ? COURSE_BY_BAND[band] : CURRICULUM_ITEM
-  const recordsOwns = ['/reports', '/diagnostic', '/plan', '/guardian']
+  const recordsOwns = ['/reports', '/diagnostic', '/guardian']
   // 구간이 있으면 「내 지도」(/curriculum)가 기록 칸에 산다. 없으면 과정 칸이 그 주소다.
   if (band) recordsOwns.push('/curriculum')
   // 고등이 아니면 Cast 는 과정 칸이 아니다 — 전체 보기·다음 구간으로 닿아도 위치를 잃지 않게 기록이 맡는다.
   if (band !== 'high') recordsOwns.push('/csat')
   return [
     today,
-    { key: 'course', label: band ? '과정' : CURRICULUM_ITEM.label, href: course.href, icon: course.icon, owns: [] },
-    { key: 'library', label: '서재', href: '/library', icon: BookOpen, owns: ['/text', '/comics', '/my/books'] },
-    { key: 'practice', label: '연습', href: '/practice', icon: Layers, owns: PRACTICE_OWNS },
-    { key: 'records', label: '기록', href: '/dashboard', icon: BarChart3, owns: recordsOwns },
+    { key: 'course', label: band ? 'Course' : 'Curriculum', href: course.href, icon: course.icon, owns: [] },
+    { key: 'library', label: 'Library', href: '/library', icon: BookOpen, owns: ['/text', '/comics', '/my/books'] },
+    { key: 'practice', label: 'Practice', href: '/practice', icon: Layers, owns: PRACTICE_OWNS },
+    { key: 'records', label: 'Progress', href: '/dashboard', icon: BarChart3, owns: recordsOwns },
   ]
 }
