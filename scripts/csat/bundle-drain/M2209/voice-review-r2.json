@@ -1,0 +1,23 @@
+{
+  "reviewed_sha": "33d89c69e",
+  "sampled": ["M2209#20", "M2209#25", "M2209#29", "M2209#33", "M2209#37", "M2209#44"],
+  "scores": { "M2209#20": 17, "M2209#25": 16, "M2209#29": 16, "M2209#33": 16, "M2209#37": 16, "M2209#44": 17 },
+  "mean": 16.33,
+  "min": 16,
+  "causes": {
+    "M2209#25": "L4 long repeats the same check twice (1,964 and 24 restated); answer cue a bit padded",
+    "M2209#29": "grammar jargon dense in L4 ('keep 목적어 형용사가 수동이 된 꼴'); otherwise accurate",
+    "M2209#33": "answer cue thin — one sentence then takeaway pasted telegraphically; sentence:4 cue drifts into s6-7 content",
+    "M2209#37": "lure eliminations stack long trap labels ('마무리 문장 위치 오판', '첫 등장 위반') mid-sentence, slightly heavy",
+    "M2209#20": "clean; trap names mid-fragment as in 2024#32 bar",
+    "M2209#44": "clean; speaker tracking accurate"
+  },
+  "checks": {
+    "fact": "6 sampled items checked against input.json (answers 1/3/3/1/2/1, quotes, numbers) — no fact change",
+    "lure_trap_name_ending": "whole-file scan of all lure long/short final sentences: none end on a trap-name sentence",
+    "yeoreobun_frame": "every item uses 여러분 once, mostly in open cues, but slots and phrasings vary (sentence-final vocative ', 여러분.' in ~7 items with different wording) — no dominant identical frame",
+    "open_leak": "all 27 open sections scanned: no evidence marker, answer spot or answer direction"
+  },
+  "pass": true,
+  "problems": "none blocking; minor: 여러분 appears in all 27 items (varied), #33 answer cue thin, #37 heavy trap labels"
+}
