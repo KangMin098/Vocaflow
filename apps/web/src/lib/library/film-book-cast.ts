@@ -19,7 +19,7 @@ const filmCasts = new Map<string, Readonly<Record<string, FilmPortrait>>>([
     odysseus: { src: odyssey + '/ulysses-scheria-v1.webp', canvas: [1024, 1536], region: [8, 125, 500] },
     penelope: { src: odyssey + '/ithaca-palace-after-bath-v1.webp', canvas: [1024, 1536], region: [689, 4, 332] },
     telemachus: { src: odyssey + '/ithaca-palace-after-bath-v1.webp', canvas: [1024, 1536], region: [2, 7, 334] },
-    athena: { src: odyssey + '/olympus-v1.webp', canvas: [1024, 1536], region: [35, 0, 455] },
+    athena: { src: odyssey + '/olympus-v1.webp', canvas: [1024, 1536], region: [57, 0, 410] },
   }],
   ['0aa30fe1-f1b3-4f48-8777-e431b130f920', {
     'huckleberry-finn': huck + '/huckleberry-finn.webp',
