@@ -200,6 +200,8 @@ VOA ingestion은 관측된 댓글 안내 문단 제거 후 최소 길이를 검�
 
 ⑭ 확인 필요 소스 #45–53 조사: WIPO Magazine(호별 CC BY 3.0 IGO/4.0 차이·제3자 예외, 기사별 권리/저자 및 수신기 미검증), Science in School(robots 허용과 별개로 메타 API 401·기사별 권리 및 수신기 미검증), Stack Exchange(버전별 CC BY-SA 귀속 확인, robots 응답 불가·목적 적합성 및 Q&A 수신기 미확인), DOAB/OAPEN(메타데이터만 CC0; 본문은 도서별 권리, robots 미확인·학생 적합성/수신기 미확인), Wikiversity(사이트 CC BY-SA 4.0이나 API robots 차단·문서별 권리 및 수신기 미확인), UCL Press·Open Book Publishers·SpringerOpen·Ubiquity Press(robots 403/429/404/Disallow 조합으로 중단; 책별 CC BY 확인과 수신기 없음), Creative Commons·Wikimedia Diff·Mozilla(정책 예외·도메인별 차이 및 수신 경로 미검증). 각 소스 모두 이번 조사에서 행 생성·본문 요청·DB 쓰기는 0이고, 실제 source CHECK 또는 지원 본문 수신기가 없어 받을 수 있는 후보 0이다. 근거·검사 범위는 각 `scripts/lcp/sourcing/runs/20261206-*` 보고서에 남긴다.
 
+⑭ 카탈로그 드레인 이어받기(2026-12-06): 미완료 appeal export 284행 중 근거가 충분한 21행만 `value.appeal`·`audience_fit`·`cautions`에 반영했고, 제목만으로 줄거리를 추정하거나 비영어·시험용·자리표시자 항목은 출력에서 제외했다. audio-only LibriVox 4행은 이 드레인에서 생략했으며, 나머지 미완료 항목은 추가 메타데이터 근거 전까지 빈 값으로 남겼다. rights 재계산은 pass/hold/reject 전환 없이 기존 10,064/5,610/2,610을 유지했고 사후 드라이런 변경 0; 전체 판정 메타데이터를 최신화했다. dedupe는 11개 `work` 메타데이터를 갱신(삭제 후 LibriVox 대체 목록 및 기존 SCP owned-book 링크 포함)했고 사후 드라이런 0, `library_books` 행·발행 상태 변경은 0. 체크포인트 `catalog-appeal-310-314-20261206`, `catalog-rights-20261206`, `catalog-dedupe-20261206`에서 카탈로그 테이블 크기 동일, 회전 bloat 표본만 교체됐다. 장르 기준선을 재집계했고 teen fiction 12장르 수는 불변(9개 150 미달), child 학교·가족 도서 99→100; 카탈로그 18,284행·unshadowed 18,224행이다.
+
 ### LCP Story 라인
 
 **추가 라인 — LCP Story(2026-10-25, 원본 라인은 그대로).** 검증된 원천에서 읽고 싶은 이야기 · 읽을 수 있는 판본(Story Edition ·

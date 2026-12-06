@@ -385,6 +385,48 @@ Lit2Go 를 도서 파이프라인에서 완전히 뺀다. 실측(검수 세션, 
 - 사용량 한도에 닿으면 「어디까지·남은 소스」를 적고 끝낸다. 그 전에는 「대기」로 끝내지 않는다.
 - **최종 보고**(한국어, 짧게): ① 장르 지도 전후(받을 수 있는 통과 후보, 장르 × 대상) ② 소스별 표(행 수 · 통과/보류/거절 · 받을 수 있는 통과) ③ 아직 150 미만인 장르와 이유 ④ 접근 불가로 뺀 소스 ⑤ 사람만 할 수 있는 일.
 
+### ⑮ 이미 열려 있는 대형 소스부터 끝까지 받기 — 픽션 장르 빈칸 채우기 (2026-12-06 17:45 사용자 지시)
+**왜 ⑮인가(검수 세션 실측, 2026-12-06 17:40)**: ⑭의 새 소스(#45–57)는 대부분 「받을 수 있는 후보 0」으로 끝났다. 반면 **본문을 이미 합법적으로 받을 수 있는 소스 두 곳이 거의 비어 있다**:
+- **Project Gutenberg: 카탈로그 241행뿐**(PG 전체 약 7.6만 권). Gutendex·메인 사이트 503 때문에 멈춘 상태다.
+- **Faded Page: 1,500행뿐**(사이트 전체 8,362권, `allbooks.php` 기준). 본문 다운로드는 ⑪에서 사용자 승인됨.
+teen 픽션 12장르 중 9개가 150 미만이다. 이 빈칸(romance · humor · school_family · 현대 sci_fi·fantasy 등)은 PG 서가(bookshelf)만으로 대부분 채울 수 있다. **새 소스를 더 찾기보다 이 두 곳을 끝까지 받는 것이 후보 수를 가장 크게 늘린다.**
+
+**누가·언제(2026-12-06 17:56 사용자 지정)**: ⑮는 **Codex 새 세션**이 맡는다(Claude Code 세션은 쓰지 않는다). 기존 Codex 세션의 ⑭와 별도로 진행하고, ⑭ 남은 것은 건드리지 않는다. 17:45 에 잠깐 시작했던 Claude Code 세션이 만든 worktree `D:\workspace\Vocaflow-lcp15-pg`(커밋 없음, 미완료)는 참고만 하고 이어 쓰거나 버려도 된다 — 단 그 폴더를 지우지는 않는다. main-serving 이 다른 Codex 세션에 잠겨 있으면 같은 방식으로 별도 worktree 에서 작업하고, 끝나면 로컬 main 에 합친다(push 금지). Codex 가 ⑭를 진행 중이면 ⑭ 소스·파일(#45–57 증거 폴더, 장르 지도 기준선 스크립트)은 건드리지 않는다. ⑮는 **PG·Faded Page·1930/1931 PD·IA+CCE 수집기와 그 run 폴더만** 다룬다. 공용 파일(`catalog.mjs`·`rights.ts`·`genre-map`·`LIBRARY_PIPELINE.md`)은 작게 고치고, 커밋 직전 최신 main 을 다시 읽어 남의 변경을 덮지 않는다. 자기 파일만 커밋. 진행 기록은 ⑮ 줄만 추가. 범위·규칙·승인은 ⑫와 같다(목록 확보·관리자 반영까지, 본문은 표본 확인만, 발행 없음, 기존 발행본 불변, push 금지, 소스 CHECK 확장 승인됨). **team agent 최대 인원**, 소스 하나에 에이전트 하나, 임시 폴더 분리. 되묻지 않는다.
+
+**1. Project Gutenberg 전체 카탈로그(최우선)**
+- 메인 사이트를 크롤링하지 않는다. PG 정책대로 **오프라인 카탈로그**를 쓴다: `https://www.gutenberg.org/cache/epub/feeds/pg_catalog.csv`(주 1회 갱신, 약 20MB) 또는 `rdf-files.tar.bz2`. 메인이 503이면 **공식 미러**(`https://aleph.pglaf.org/`·`gutenberg.pglaf.org` 등 `MIRRORS.ALL` 목록)의 같은 경로에서 받는다. 근거: gutenberg.org/policy/robot_access.html · /ebooks/offline_catalogs.html · /policy/linking.html. 요청 간격 2초 이상.
+- 대상: `Type=Text` · `Language=en`. 픽션·청소년·아동 우선(LoCC `PZ`·`PR`·`PS` 소설, Bookshelves/「Category:」 값). 시·희곡·논문·잡지 낱호·참고서는 뒤로(넣되 `form` 구분).
+- **장르는 PG Bookshelves 로 바로 채운다**(enrich 전 1차값): Humor→humor · Romance/Love→romance · School Stories, Girls'/Boys' Series, Children's Book Series→school_family · Science Fiction→sci_fi · Fantasy→fantasy · Detective Fiction/Mystery→mystery · Adventure, Westerns, Sea Stories→adventure · Horror, Ghost Stories, Gothic→horror · Historical Fiction→historical · Animals→animal · Fairy Tales/Folklore/Mythology→fairy_tale·myth_folklore. Subjects(LCSH)로 보충.
+- **인기**: RDF 의 다운로드 수(`pgterms:downloads`) → `popularity`. 같은 작품이 여러 번호면 다운로드 많은 판을 대표로.
+- **본문 경로**: `body_source` = 미러의 `cache/epub/<id>/pg<id>.txt`(또는 `-images.html`). 실제 다운로드는 하지 않는다(표본 20권만 존재 확인 HEAD).
+- 권리: 기존 규칙 그대로(저자·번역자 사망 ≤1962 → kr pass · 미국 최초 발행·1931 이전 → `origin_expired_us` + `needs_legal_check` · 그 외 hold). PG 「Copyrighted」 표시 책은 reject. **SE 와 겹치면 SE 대표**(⑨ 규칙).
+- 규모: 영어 텍스트 전체를 목록에 넣는다(상한 없음 — 목록은 많을수록 좋다는 사용자 방침). 픽션·청소년 먼저 enrich·rights·dedupe 를 돌리고, 나머지는 같은 묶음 뒤에.
+- 기존 Gutenberg Australia·Roy Glashan(1,400행 hold)·HathiTrust(641행, 본문 경로 없음) 행을 **PG·Faded Page 행과 작품 단위로 맞춰 본다**. 같은 작품의 적법한 PG/FP 본문이 있으면 `body_source` 를 그 경로로 채우고 판정을 다시 돌린다(판정이 바뀌면 근거를 남긴다). 사이트 판정 자체를 통과 근거로 쓰지 않는다.
+
+**2. Faded Page 전체(8,362권)**
+- `allbooks.php` 목록(250행씩 34쪽)과 각 책 메타 페이지로 나머지 약 6,800권을 넣는다. 요청 간격 준수(⑪ 수집기 재사용, 3초 이상). 이미 있는 1,500행은 갱신만.
+- 사망연도·번역자·원어 판별은 ⑨·⑩-5 규칙 그대로(이름 정규화·언어 판별·필명/공동/확인 불가 구분). 캐나다 PD 사이트이므로 한국 기준 재판정 필수(kr pass · `kr_only` · reject).
+- 우선순위 표시: 20세기 청소년·모험·추리·SF·유머 작가(Buchan · Sayers · Chesterton · Montgomery · Ransome 등 판정은 규칙대로).
+
+**3. 미국 1930 PD(2026-01-01 개방) + 1931 예정분(2027-01-01)**
+- Duke Center for the Study of the Public Domain 의 Public Domain Day 2026 목록과 HathiTrust·Standard Ebooks(1930 신규 20권)·PG·Wikisource 의 1930년 미국 발행 영어 소설·청소년 도서를 목록에 넣는다(Nancy Drew 초기작 · Hardy Boys 1930년 판 · The Maltese Falcon 등 — 선정은 규칙대로). 미국 최초 발행 확인분만 `origin_expired_us` + `needs_legal_check`, 본문 경로가 있는 것만 「받을 수 있음」.
+- 1931년 미국 발행작은 같은 방식으로 목록만 만들고 `hold`(사유: `us_pd_from=2027-01-01`) — 2027-01-01 이후 rights 재실행으로 열리게 한다. 소설·청소년·추리·SF 위주 300건 상한.
+
+**4. Internet Archive 공개 텍스트 + NYPL CCE 갱신 기록(갱신 누락 1931–1963 미국 픽션)**
+- NYPL 공개 데이터(`github.com/NYPL/cce-renewals` 갱신 · `catalog_of_copyright_entries_project` 등록, PD 데이터)를 받아 **등록은 있으나 갱신이 없는** 1931–1963 미국 영어 픽션을 찾는다(제목·저자 정규화 매칭, 신뢰도 점수 저장, 낮으면 hold).
+- 본문 경로는 Internet Archive 공개 항목만: advancedsearch API 로 찾고, **대출 전용 항목은 제외**(`collection` 에 `inlibrary`·`printdisabled`·`lendinglibrary` 가 있거나 `access-restricted-item=true` 면 제외). `body_source`=`<id>_djvu.txt`, OCR 품질 표지(`ocr_quality=unchecked`). 다운로드는 하지 않는다.
+- 우선: 펄프 SF·추리·서부·로맨스 잡지 수록작과 청소년 시리즈. 판정 `origin_expired_us` + `needs_legal_check` + `takedown_on_request`, 매칭 신뢰도가 낮거나 외국 저자·외국 최초 발행이면 hold. 1,000건 상한, 매칭 방법·오탐 표본 20건을 RUNBOOK 에 기록.
+
+**넣지 않는 것(상태표에 사유만)**: CC 라이선스 현대 소설 대부분이 NC/ND 다 — Cory Doctorow(Little Brother 등 BY-NC-SA) · Charles Stross Accelerando(BY-NC-SA) · Peter Watts(BY-NC-SA) · Rudy Rucker Ware 연작 · Ben Rosenbaum(BY-NC-SA) · Escape Pod·Pseudopod·PodCastle(BY-NC-ND) · Clarkesworld 등 잡지 → 수집하지 않는다. 대출 전용 IA 책(Controlled Digital Lending) · Open Library 대출본 · Wattpad/AO3/Reddit 은 ⑫-보강 4차대로 제외.
+
+**5. 장르 지도·관리자**
+- 각 묶음이 끝날 때마다 ⑭의 장르 지도(teen 픽션 12장르, 받을 수 있는 통과 후보)를 다시 세서 진행 기록에 전후 숫자를 적는다. 목표는 그대로 **장르마다 150 이상**. PG 서가 장르 1차값 덕분에 장르가 빈 행이 남지 않게 한다.
+- `/admin/curation` 카탈로그 소스 필터에 PG 서가·Faded Page·`us_pd_from`·`ocr_quality` 표지를 보이고, 주문 말 연결 추가: 「유머」「웃긴 소설」→ PG Humor · 「로맨스」「연애 소설」→ PG Romance · 「학교 이야기」「청소년 시리즈」→ PG School Stories·Series · 「서부극」→ Westerns · 「1930년대」「낸시 드루」→ 1930 PD 묶음.
+
+**6. 마무리·보고**
+- 묶음마다 lint·관련 테스트 · 로컬 main 커밋(자기 파일만) · 진행 기록 ⑮ 한 줄. 사용량 한도에 닿으면 「어디까지·남은 것」을 적고 끝낸다. 도구 승인 창이 뜨면 그 항목만 「승인 대기」로 적고 계속(우회 금지). Futurity 중복 200행은 건드리지 않는다.
+- **최종 보고**(한국어, 짧게): ① 장르 지도 전후(teen 12장르, 받을 수 있는 통과 후보) ② 소스별 표(행 수 · pass/hold/reject · 받을 수 있는 통과 · 본문 경로 있음) ③ hold 행이 PG/FP 본문 경로로 열린 수(Gutenberg AU·Roy Glashan·HathiTrust) ④ 아직 150 미만인 장르와 이유 ⑤ 사람만 할 수 있는 일.
+
 ## 진행 기록
 
 - 2026-12-06 ⑫ 인계 범위 처리: HathiTrust 641행(0/424/217, 본국·저자 국적 미확인·본문 경로 없음), 전체 카탈로그 18,321행·권리 10,197/5,514/2,610·미판정 0. 매력 97청크 5,560행 작성→전체 import 8,848행 반영, 정보 부족 등 284행은 chunk-310~314로 재내보내기(미완료). Futurity/PGA/RGL 사이트·표본 근거, Wikidot 자동열람 약관, Open Newswire 발견 색인은 보류. 본문 수집기 없는 소스는 commit 전 거부. 권리·중복·인기·import 재실행 변경 0, 주문 3건 후보만·본문 수집/적재/발행 0, 관리자 스모크 1·관련 테스트 158+배치 회귀 8·범위 타입/lint 통과(전체 웹 타입은 메모리 부족 실패). 발행 도서 293·기사 607 불변, Futurity 중복 200행 삭제 승인 대기 유지. 소스별 수치·차단 사유는 LIBRARY_PIPELINE 상태표.
@@ -393,6 +435,7 @@ Lit2Go 를 도서 파이프라인에서 완전히 뺀다. 실측(검수 세션, 
 - 2026-12-06 ⑭ #45–53 확인 필요 소스별 검토: WIPO Magazine·Science in School·Stack Exchange·DOAB/OAPEN·Wikiversity·UCL Press/Open Book Publishers/SpringerOpen/Ubiquity Press·Creative Commons/Wikimedia Diff/Mozilla 전부 새 행/받을 수 있는 후보 0. 사이트 정책을 항목 권리로 승격하지 않았고, robots/API 차단·미확인 및 현행 CHECK/본문 수신기 부재를 소스별로 기록했다. 본문·이미지·책 파일 요청과 DB 쓰기·CHECK 변경 0. WIPO 6, Science in School 4, Stack Exchange 3, Wikiversity 3, OA publisher group 6, CC/Diff/Mozilla 3 정적 검사가 통과; #50 DOAB/OAPEN은 읽기 전용 코드·실제 CHECK 점검으로 행을 만들지 않았다. 증거 폴더 `scripts/lcp/sourcing/runs/20261206-{wipo-magazine,science-in-school,stackexchange,doab-oapen,wikiversity,oa-publisher-group,cc-diff-mozilla}/`; 다음은 신규 적격 본문 경로가 있는 소스를 조사하되 권리·robots·실제 수신기가 확인되기 전 행 적재는 하지 않는다.
 - 2026-12-06 ⑭ LibriVox 텍스트 없는 큐레이션 행 정리: 사전 승인된 SHA `6F7CD151E0DAECB7B61AEF4D7FD9A203A775BCDD0C06F91C998176C9A6934159` 묶음 실행. `library_seed_catalog`의 `librivox` 중 curation_status=done, 텍스트 URL·body_source 없음, 미수입, 다른 텍스트 중복·기존 도서 링크 없음인 정확한 37행 삭제(전부 rights hold); 반환 37행, 승인 ID 잔존 0, FK 참조 없음. `library_books`/발행본은 변경하지 않음. 전체 카탈로그 18,321→18,284, LibriVox 1,066→1,029(0/969/60; KR/SA/법 747/0/0; 받을 수 있는 후보 0). 미큐레이션 오디오 전용 72행은 남아 있지만 기존 플랜/장르 지도에서 후보 제외. before/after DB checkpoint `librivox-audio-only-20261206`; table size·DB size 동일, 통계 카운터 +1, 회전 bloat 표본 교체 1쌍(기준상 정상). 장르 baseline 18,261→18,224 unshadowed 행 재집계, teen 12장르 수치는 전후 동일(9개 150 미달). 복구 스냅샷·SQL은 `tmp/librivox-audio-only-cleanup/`에 보관.
 - 2026-12-06 ⑭ PG Canada 확인: 현재 robots 정책은 공개 랜딩·일부 메타데이터 경로만 허용하고 그 외 페이지는 로그인 회원 영역이라고 명시한다. 새 후보 0, ebooks/본문 요청·DB 변경 0; 이전 카탈로그 행을 변경하지 않았다. 근거 `scripts/lcp/sourcing/runs/20261206-pg-canada/{access-probe.json,source-review.json}`.
+- 2026-12-06 ⑫→⑭ appeal 재개: 기존 chunk-310~314 총 284행 가운데 근거가 확인된 21행(value appeal/audience_fit/cautions)만 import; 입력·출력 비교에서 오디오 전용 LibriVox 4행 제외, 제목 추측·비영어·시험·자리표시자 등 259행은 보강 근거 부족으로 빈 값 유지(다음 export 대상). 드레인 before/after `catalog-appeal-310-314-20261206`; 권리 재계산은 pass/hold/reject 전환 0, 총 10,064/5,610/2,610 동일, 마지막 rights dry-run 변경 0. dedupe는 work 메타데이터 11행 갱신, dry-run 0; published/books 불변, 체크포인트 `catalog-rights-20261206`·`catalog-dedupe-20261206`. teen fiction 12장르 수 불변, child 학교·가족 도서 99→100. 근거 파일 `scripts/lcp/sourcing/runs/catalog/enrich/chunk-310.out.json`~`chunk-314.out.json`.
 
 - 2026-12-04 ① 2단 공정: `catalog.mjs harvest|enrich|rights|dedupe|report` + 카탈로그 질의 `plan`(외부 호출 0 실측). 카탈로그 4,515행(SE 1,560 · GDL 1,313 · LibriVox 1,066 · StoryWeaver 288 · Book Dash 214 · PG 60 · 기타 14). 권리 pass 3,367 · hold 499 · reject 649 · 미판정 0. 매력 98.9% · 인기 36.1%. 작품 묶음 3,929(보유 538행). harvest·enrich(popularity·import)·rights·dedupe 재실행 변경 0. Lit2Go 500·Gutendex 503 은 죽은 소스로 기록.
 - 2026-12-04 ② 권리: 발행본 34권에 `rights_review` 표지(hide_before_public_launch 12 · keep_takedown_on_request 22), 상태·`copyright_safe_in_kr` 불변. 수동 19권 조사(보호 4 · 만료 14 · 미해결 1). 권리 게이트 SQL 은 새 책 전용 초안 문서로만(미적용). 신규 소스 CHECK 마이그레이션 적용(`20261204130000`, 체크포인트 앞뒤). GDL·Book Dash·Bloom ingester. `takedown` 명령·RUNBOOK(실행 안 함).

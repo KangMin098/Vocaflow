@@ -1,0 +1,178 @@
+{
+    "items":  [
+                  {
+                      "id":  "025f8321-379a-4b97-9887-0b7981d9be38",
+                      "appeal":  "여름 손님이 떠난 뒤, 위스콘신의 작은 휴양지에는 그곳 사람들만의 삶이 드러난다. 마을이 미혼 임신을 둘러싸고 한 여성을 몰아세울 때, 평범한 이웃들의 기준은 어떻게 흔들릴까?",
+                      "audience_fit":  {
+                                           "child":  0.05,
+                                           "teen":  0.35,
+                                           "adult":  0.75
+                                       },
+                      "cautions":  [
+                                       "성적 내용",
+                                       "임신·사회적 낙인",
+                                       "낡은 표현"
+                                   ],
+                      "known_for":  [
+                                        {
+                                            "text":  "1940년 New Yorker 서평의 작품 소개",
+                                            "url":  "https://www.newyorker.com/magazine/1940/06/15/briefly-noted"
+                                        }
+                                    ]
+                  },
+                  {
+                      "id":  "02646639-de9b-44b8-8ead-a178e8a078eb",
+                      "appeal":  "로마에 주재하던 미국 기자가 중동 분쟁을 취재하러 갔다가, 한 투사의 열정과 자신의 유산을 마주한다. 사랑과 전쟁의 현장에서 그는 관찰자로 남을 수 있을까?",
+                      "audience_fit":  {
+                                           "child":  0.02,
+                                           "teen":  0.35,
+                                           "adult":  0.8
+                                       },
+                      "cautions":  [
+                                       "전쟁·정치 갈등",
+                                       "성적 관계",
+                                       "종교·민족 정체성"
+                                   ],
+                      "known_for":  [
+                                        {
+                                            "text":  "Robert Nathan Library 작품 소개",
+                                            "url":  "https://robertnathanlibrary.com/project/a-star-in-the-wind/"
+                                        }
+                                    ]
+                  },
+                  {
+                      "id":  "048bfebc-f795-4492-a660-d01512716e8c",
+                      "appeal":  "오자크의 농장으로 돌아온 아들은 자신을 위해 희생한 어머니와 자신이 꿈꾸는 삶 사이에서 갈등한다. 거친 산골 말투 뒤에 감춘 어머니의 진심을 아들은 알아볼 수 있을까?",
+                      "audience_fit":  {
+                                           "child":  0.2,
+                                           "teen":  0.65,
+                                           "adult":  0.65
+                                       },
+                      "cautions":  [
+                                       "방언·고어 문체",
+                                       "낡은 성 역할 표현"
+                                   ],
+                      "known_for":  [
+                                        {
+                                            "text":  "1934년 신문 연재 작품 소개",
+                                            "url":  "https://dailyiowan.lib.uiowa.edu/DI/1934/di1934-06-29.pdf#page=7"
+                                        }
+                                    ]
+                  },
+                  {
+                      "id":  "144c7585-7faf-4b40-9a61-016695f38d4d",
+                      "appeal":  "열세 살 February는 가족의 땅을 가로지르는 도로 계획과 수상한 편지를 발견한다. 공사 현장을 방해하는 사람은 누구이며, 농장을 지키려면 무엇을 밝혀내야 할까?",
+                      "audience_fit":  {
+                                           "child":  0.65,
+                                           "teen":  0.9,
+                                           "adult":  0.55
+                                       },
+                      "cautions":  [
+                                       "공사 방해·갈등"
+                                   ],
+                      "known_for":  [
+                                        {
+                                            "text":  "출판사 작품 소개",
+                                            "url":  "https://www.pauldrybooks.com/products/februarys-road"
+                                        }
+                                    ]
+                  },
+                  {
+                      "id":  "19a4a8a2-f13e-49d4-8a1c-4d4c4699f670",
+                      "appeal":  "노년의 Lacy는 자신이 소년이던 1860년, 남북전쟁을 앞둔 버지니아에서 두 가족을 무너뜨린 사건을 되짚는다. 결혼 갈등과 노예제, 전쟁의 폭력이 개인의 충성심을 어떻게 뒤흔드는지 따라간다.",
+                      "audience_fit":  {
+                                           "child":  0.02,
+                                           "teen":  0.4,
+                                           "adult":  0.85
+                                       },
+                      "cautions":  [
+                                       "노예제·인종차별",
+                                       "성폭력 시도·묘사",
+                                       "전쟁·폭력",
+                                       "자살",
+                                       "무거운 주제"
+                                   ],
+                      "known_for":  [
+                                        {
+                                            "text":  "Encyclopedia Virginia 작품 해설",
+                                            "url":  "https://encyclopediavirginia.org/entries/fathers-the-1938/"
+                                        }
+                                    ]
+                  },
+                  {
+                      "id":  "1caee651-c655-4425-9b53-a146b28d86df",
+                      "appeal":  "고대 이집트의 공주 Sekeeta는 사제로 훈련받기 위해 신전에 보내지고, 위험한 입문의식을 견뎌야 한다. 꿈속 여행과 통치의 책임까지 맡을 용기와 자기희생을 갖췄는지 시험받는다.",
+                      "audience_fit":  {
+                                           "child":  0.15,
+                                           "teen":  0.65,
+                                           "adult":  0.65
+                                       },
+                      "cautions":  [
+                                       "위험한 입문의식",
+                                       "영적·신비주의 소재"
+                                   ],
+                      "known_for":  [
+                                        {
+                                            "text":  "작가 공식 사이트 작품 소개",
+                                            "url":  "https://joangrant.net/winged-pharaoh-book/"
+                                        }
+                                    ]
+                  },
+                  {
+                      "id":  "1e2720ca-cef0-4b9a-91f6-a1b3fed99bc0",
+                      "appeal":  "여러 일을 전전하던 Will Brady는 부와 행복, 사랑을 찾아 미국 중서부에서 오마하와 캘리포니아, 시카고로 향한다. 그의 소박한 꿈은 낯선 도시의 현실과 만날 때 어떤 모습으로 바뀔까?",
+                      "audience_fit":  {
+                                           "child":  0.05,
+                                           "teen":  0.4,
+                                           "adult":  0.8
+                                       },
+                      "cautions":  [
+                                       "고독·상실",
+                                       "성인 주제"
+                                   ],
+                      "known_for":  [
+                                        {
+                                            "text":  "EBSCO 작품 분석",
+                                            "url":  "https://www.ebsco.com/research-starters/literature-and-writing/works-love-analysis-major-characters/"
+                                        }
+                                    ]
+                  },
+                  {
+                      "id":  "2a91e330-9b71-4ce5-87a9-70d0f666a476",
+                      "appeal":  "새 초음속 여객기의 시험 조종사들이 원인을 알 수 없는 암에 걸리기 시작한다. 비행기 설계의 치명적 결함을 찾는 동안, 기술의 속도와 안전의 대가가 긴장감 있게 맞붙는다.",
+                      "audience_fit":  {
+                                           "child":  0.1,
+                                           "teen":  0.75,
+                                           "adult":  0.75
+                                       },
+                      "cautions":  [
+                                       "암·질병",
+                                       "항공 시험의 안전 위험"
+                                   ],
+                      "known_for":  [
+                                        {
+                                            "text":  "Science Fiction Encyclopedia 작품 해설",
+                                            "url":  "https://sf-encyclopedia.com/entry/cameron_ian"
+                                        }
+                                    ]
+                  },
+                  {
+                      "id":  "314edf18-59c6-4c60-b4dc-9d046dbfef65",
+                      "appeal":  "한때 시카고의 부유층이 살던 Prairie Avenue는 저택이 인쇄소와 창고로 바뀌며 쇠퇴한다. 그 거리에서 자란 작가의 소설은 사라져 가는 저택가와 그곳의 기억을 다시 불러낸다.",
+                      "audience_fit":  {
+                                           "child":  0.05,
+                                           "teen":  0.4,
+                                           "adult":  0.75
+                                       },
+                      "cautions":  [
+                                       "역사적 계층·인종 맥락"
+                                   ],
+                      "known_for":  [
+                                        {
+                                            "text":  "Glessner House 지역사와 소설 소개",
+                                            "url":  "https://www.glessnerhouse.org/arthur-meekers-prairie-avenue"
+                                        }
+                                    ]
+                  }
+              ]
+}

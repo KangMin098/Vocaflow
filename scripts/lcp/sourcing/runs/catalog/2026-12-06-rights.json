@@ -1,12 +1,12 @@
 {
-  "at": "2026-12-06T01:50:46.695Z",
+  "at": "2026-12-06T08:54:14.463Z",
   "commit": true,
-  "rows": 18321,
-  "changed": 726,
-  "written": 726,
+  "rows": 18284,
+  "changed": 45,
+  "written": 33,
   "total": {
-    "pass": 10197,
-    "hold": 5514,
+    "pass": 10064,
+    "hold": 5610,
     "reject": 2610
   },
   "by_source": {
@@ -111,8 +111,8 @@
       "reject": 0
     },
     "futurity": {
-      "pass": 0,
-      "hold": 800,
+      "pass": 600,
+      "hold": 200,
       "reject": 0
     },
     "gutenberg_au": {
@@ -131,8 +131,8 @@
       "reject": 0
     },
     "librivox": {
-      "pass": 733,
-      "hold": 273,
+      "pass": 0,
+      "hold": 969,
       "reject": 60
     },
     "roy_glashan": {
@@ -203,27 +203,27 @@
     "hold: 제휴 매체 전재 글 — 원 매체 라이선스 확인 전 보류": 93,
     "hold: 중복 행…": 200,
     "hold: 미국: … 발표 > … 경계": 822,
-    "hold: 미국 보호 중·미상 — 한국 전용…": 834,
-    "hold: 사이트·표본 수준 권리 근거만 있음 — 항목별 라이선스 확인 전 보류": 2000,
+    "hold: 미국 보호 중·미상 — 한국 전용…": 1565,
+    "hold: 사이트·표본 수준 권리 근거만 있음 — 항목별 라이선스 확인 전 보류": 1400,
     "hold: 미국 정부 저작물 — 한국 내 지위 미확정": 357,
+    "hold: 미국: 발행연도 미상 — 보호기간 확인 전 미상": 1027,
+    "hold: 오디오 전용 항목: 카탈로그에 연결된 원문 텍스트 경로 없음 — 텍스트 기반 도서 큐레이션 보류": 969,
     "hold: 저자 미국 국적·최초 미국 발행 미확인 — 본국 확인 전 보류": 404,
     "hold: 글별 CC 표기 미확인": 36,
     "reject: 미국: 발행연도 미상 — 보호기간 확인 전 미상": 68,
-    "hold: 미국: 발행연도 미상 — 보호기간 확인 전 미상": 331,
-    "hold: 번역서인데 번역자 불명": 111,
+    "hold: 번역서인데 번역자 불명": 110,
     "hold: 한국: 번역자… 사망연도 모름": 95,
     "hold: 표시 형식 미지원…": 39,
     "reject: 미국: … 발표 — PG 갱신 누락 판정…": 221,
     "hold: license field missing or unrecognised": 71,
     "hold: 발행 …-09-27…이나 항목 라이선스 표기 미확인 — oecd.org/oecd-ilibrary 항목 페이지 Cloudflare 챌린지…, Crossref license 필드 없음": 1,
     "hold: 발행 …-03-17…이나 항목 라이선스 표기 미확인 — oecd.org/oecd-ilibrary 항목 페이지 Cloudflare 챌린지…, Crossref license 필드 없음": 1,
-    "hold: 한국: 저자… 사망연도 모름 — 필명·공동 저자": 152,
     "reject: 한국: 번역자 Basil Creighton 사망 … — 사후 70년 미경과": 2,
     "reject: 라이선스 표기 없음": 2,
+    "hold: 한국: 저자… 사망연도 모름 — 필명·공동 저자": 118,
     "hold: 발행 …-10-26…이나 항목 라이선스 표기 미확인 — oecd.org/oecd-ilibrary 항목 페이지 Cloudflare 챌린지…, Crossref license 필드 없음": 3,
     "hold: 발행 …-05-23…이나 항목 라이선스 표기 미확인 — oecd.org/oecd-ilibrary 항목 페이지 Cloudflare 챌린지…, Crossref license 필드 없음": 3,
     "hold: 발행 …-02-20…이나 항목 라이선스 표기 미확인 — oecd.org/oecd-ilibrary 항목 페이지 Cloudflare 챌린지…, Crossref license 필드 없음": 1,
-    "hold: 영어 원문 아님… — 영어 학습 서가 후보 제외": 21,
     "hold: 발행 …-12-17…이나 항목 라이선스 표기 미확인 — oecd.org/oecd-ilibrary 항목 페이지 Cloudflare 챌린지…, Crossref license 필드 없음": 2,
     "hold: 발행 …-02-25… — OECD CC BY 4.0 전환 이전 출판물": 1,
     "hold: 발행 …-02-09… — OECD CC BY 4.0 전환 이전 출판물": 1,
@@ -252,6 +252,7 @@
     "hold: 발행 …-09-10…이나 항목 라이선스 표기 미확인 — oecd.org/oecd-ilibrary 항목 페이지 Cloudflare 챌린지…, Crossref license 필드 없음": 4,
     "hold: 발행 …-12-19…이나 항목 라이선스 표기 미확인 — oecd.org/oecd-ilibrary 항목 페이지 Cloudflare 챌린지…, Crossref license 필드 없음": 2,
     "hold: 발행 …-02-19…이나 항목 라이선스 표기 미확인 — oecd.org/oecd-ilibrary 항목 페이지 Cloudflare 챌린지…, Crossref license 필드 없음": 6,
+    "hold: 영어 원문 아님… — 영어 학습 서가 후보 제외": 5,
     "hold: 발행 …-11-12…이나 항목 라이선스 표기 미확인 — oecd.org/oecd-ilibrary 항목 페이지 Cloudflare 챌린지…, Crossref license 필드 없음": 3,
     "hold: 발행 …-06-10…이나 항목 라이선스 표기 미확인 — oecd.org/oecd-ilibrary 항목 페이지 Cloudflare 챌린지…, Crossref license 필드 없음": 1,
     "hold: 발행 …-04-24… — OECD CC BY 4.0 전환 이전 출판물": 1,
