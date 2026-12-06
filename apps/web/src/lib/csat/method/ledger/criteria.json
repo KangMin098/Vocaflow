@@ -2,7 +2,7 @@
  "_meta": {
   "version": "2.2",
   "from": "docs/csat-learner/method/criteria-v2.2.json",
-  "from_sha256": "9dadeec4c94044883ab9985ee6468174bc6a311143e4b524f725de8bbd38b540",
+  "from_sha256": "92b9e7e952c13cba974abb5a9b8e41bc180af9b7587c0cc51d83e88156ff6e7a",
   "takeaway_from": "docs/csat-learner/method/takeaway-v2.json",
   "takeaway_sha256": "2b33a9230697b28f564ccfdbeb07c1350453979d6a54897a2b77f724a8797509",
   "script": "scripts/csat/method/m5/build-ledger.mjs",
@@ -688,9 +688,9 @@
      "group": "밑줄 자리 규칙·역할로 판정하기 › 잔: 접속사·관계사 뒤 절 완전성 재기"
     },
     {
-     "step": "문장의 본동사를 찾아 밑줄이 동사 자리인지 가른다.",
+     "step": "문장의 진짜 동사를 찾아 밑줄이 동사 자리인지 가른다.",
      "say": "진짜 동사 찾기",
-     "group": "밑줄 자리 규칙·역할로 판정하기 › 잔: 본동사 찾아 자리 판정"
+     "group": "밑줄 자리 규칙·역할로 판정하기 › 잔: 진짜 동사 찾아 자리 판정"
     },
     {
      "step": "짝의 다른 쪽을 찾아 틀이 맞는지 가른다.",
