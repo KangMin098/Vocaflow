@@ -1,5 +1,5 @@
 # STATE — seq 11 방법론 (2026-12-06, Opus 5.5 세션 · 진행 중 · 넘김 아님)
-- 단계: **M5 원장 기입 진행**(16:05). 끝남: M4c 약한 풀이자(1차 답 일치 crit 103/109 · plain 101/109 · 관문 표시 R-VOCAB 1문항 차 → 기록, b90a15a53) · radiogroup 접근성 수정(230b7dead) · M6 REVIEW_PACK/LEARNER_PILOT/COMPLETION_REPORT 초안 · 도표 재라벨 A/B. 가동: 원장(v2.2→ledger) 연결 · 같은 4문항 실화면 재걷기. 다음: 도표 재라벨 합쳐 R-CHART 재묶음.
+- 단계: **M5 원장 기입 진행**(16:05). 끝남: M4c(1차 답 일치 crit 103/109 · plain 101/109 · R-VOCAB 1문항 차 기록) · radiogroup(230b7dead) · 원장 v2.2 연결(82146c8a1 · 한 줄 본문은 강의 후렴·저장 태그 때문에 유지) · A10 R-CHART n 21(10c0d9939 · 두 조가 도표 값으로 정답 직접 판정 — 독립성 약함). 막힘: 실화면 재걷기(.env.csat-pilot.local 권한 거부). 다음: 손글자 남은 「단,」 4유형 · 원장 걸음 화면(PROCESS_V2) 구현.
 - M3 산출: method/criteria-v2.json(26유형 · merge-v2.mjs · holdout id 0 · 조별 --check 통과) · method/PROCESS_V2.md(갈래별 손 단계 · 시범 4문항 · §11 검수 물음 3).
 - 옆 유형 대조(m3b/NEIGHBOR_CHECK.md): 25쌍 중 구별 17 · 겹침 7 · **모순 1(CLAIM–GIST 「주장」 용어)** — 제안만 적고 기준 파일 미수정(검수 판정 뒤 반영).
 - weak 주요: 관문 미통과 칸 · R-BLANK2 3문항 · X-BLANK2 표본 0 · R-CHART 3 · R-REFER 5 · 오답 굵은 갈래 빈 유형(C 맞댐).
