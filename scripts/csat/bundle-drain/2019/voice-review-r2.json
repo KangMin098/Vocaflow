@@ -1,0 +1,22 @@
+{
+  "reviewed_sha": "d8b62b44a",
+  "sampled": ["2019#18", "2019#21", "2019#29", "2019#32", "2019#38", "2019#43"],
+  "scores": {"2019#18": 17, "2019#21": 17, "2019#29": 10, "2019#32": 15, "2019#38": 14, "2019#43": 16},
+  "mean": 14.83,
+  "min": 10,
+  "causes": {
+    "2019#29": "open leak (answer spot): open pause asks '대동사 자리를 확인할 때 앞 동사에서 무엇을 봐야 할까요? → 시제와 함께 능동·수동' — ② did is the only 대동사 and the answer's grammar point is 능동/수동 agreement; the open points straight at the answer spot and its fix. Capped at 10.",
+    "2019#38": "open head lists the three routes '입말, 손으로 베낀 책, 인쇄기, 셋' and ability says the given sentence is '문자와 손으로 쓴 책 이야기' — together they place the insertion at the 입말→필사 boundary before the learner reads (answer direction, near-leak). Lures lean on stacked coined labels (같은 블록 중간 삽입, 주장-근거 절단, 비교 짝 절단).",
+    "2019#32": "open pause 'their 는 누구? → 소수' fixes the blank's subject up front, nudging toward the answer direction; transform '답은 행동 방식에 있대' then mixes 반말/해요체. Lures otherwise grounded (참정권·노동조합·outspoken).",
+    "2019#43": "solid event-chain reasoning; lures use coined labels (조건-귀결 절단, 마무리 문장 위치 오판, 어휘 반복 유인) but end on passage facts.",
+    "2019#18": "clean; facts match input (s5 let me know, s2 date/time/prizes list, s4 new recipe).",
+    "2019#21": "clean contrast frame (결과 vs 다음 질문); facts match."
+  },
+  "scans": {
+    "lure_trap_name_ending": "0 — candidates 2019#19 L3 short (ends on passage fact) and 2019#25 L2 long ('맞는 진술' is a verdict, not a trap name) cleared",
+    "yeoreobun_frame": "not dominant — one 여러분 per open across 28 items, phrasing all different; slot varies (head, mid, trailing vocative ~8 with differing sentences)",
+    "open_leak": "2019#29 open pause names the 대동사 spot and 능동/수동 point (answer spot); 2019#38 open near-leak on route boundary"
+  },
+  "pass": false,
+  "problems": "mean 14.83 < 16.0 and min 10 < 14; open leak in 2019#29 (open pause targets the 대동사 ② answer spot + 능동/수동 fix). Also 2019#38 open lays out route boundary (near answer direction) and 2019#32 open pause pre-fixes blank subject."
+}
