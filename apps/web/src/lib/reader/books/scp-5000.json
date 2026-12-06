@@ -1,0 +1,120 @@
+{
+  "bookId": "ea00705c-f037-4827-a805-bb001784b10c",
+  "chapters": [
+    {
+      "chapter": 1,
+      "sourceHash": "65caff49099de8c567e748a3ab63026ea9996ca530ca7e48f91d2d624cf44e0c",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 1,
+          "start": 0,
+          "end": 3797,
+          "alt": "A pause in the safe-house",
+          "clue": "Never been happier to see bottled water in my life.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/scp-5000/p001-v2"
+        },
+        {
+          "number": 2,
+          "start": 3799,
+          "end": 7674,
+          "alt": "The broadcast that changes everything",
+          "clue": "The following is a message composed via consensus of the O5 Council.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/scp-5000/p002-v2"
+        },
+        {
+          "number": 3,
+          "start": 7676,
+          "end": 11327,
+          "alt": "Choosing the road",
+          "clue": "I'm a tourist at the end of the world.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/scp-5000/p003-v2"
+        },
+        {
+          "number": 4,
+          "start": 11329,
+          "end": 14984,
+          "alt": "The impossible radio",
+          "clue": "Message stopped once I turned the radio over and saw that it was damaged beyond repair.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/scp-5000/p004-v1"
+        },
+        {
+          "number": 5,
+          "start": 14986,
+          "end": 18836,
+          "alt": "The gap in his memory",
+          "clue": "I have a bandage wrapped around my temple.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/scp-5000/p005-v1"
+        },
+        {
+          "number": 6,
+          "start": 18838,
+          "end": 22752,
+          "alt": "Something that is not round",
+          "clue": "There's a briefcase in my hand.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/scp-5000/p006-v2"
+        },
+        {
+          "number": 7,
+          "start": 22754,
+          "end": 26474,
+          "alt": "Company without recognition",
+          "clue": "It's nice having company, even if they don't know you're there.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/scp-5000/p007-v1"
+        },
+        {
+          "number": 8,
+          "start": 26476,
+          "end": 30183,
+          "alt": "A little less progress",
+          "clue": "Every time I open the briefcase, to skip, I make a little less progress, feel a little worse.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/scp-5000/p008-v1"
+        },
+        {
+          "number": 9,
+          "start": 30185,
+          "end": 33682,
+          "alt": "An unlikely conversation",
+          "clue": "his head appears to have been replaced with a horseshoe crab.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/scp-5000/p009-v1"
+        },
+        {
+          "number": 10,
+          "start": 33684,
+          "end": 37212,
+          "alt": "The destination",
+          "clue": "Right now, I'm looking at Site-62C, where SCP-579 is supposed to be.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/scp-5000/p010-v1"
+        },
+        {
+          "number": 11,
+          "start": 37214,
+          "end": 40708,
+          "alt": "The answer below",
+          "clue": "There's a hole in the floor that leads right down there.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/scp-5000/p011-v1"
+        },
+        {
+          "number": 12,
+          "start": 40710,
+          "end": 41666,
+          "alt": "What the archive cannot explain",
+          "clue": "We should have left well enough alone.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/scp-5000/p012-v1"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,165 @@
+{
+  "bookId": "fad32faa-e2df-47ce-bbf9-f290349cdde8",
+  "chapters": [
+    {
+      "chapter": 1,
+      "sourceHash": "049ed927bd50191ba00c3605b686b838fdfc0d49b578a6ac2f7e55807843e713",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 1,
+          "start": 0,
+          "end": 2972,
+          "alt": "묘지 아래 석회암 동굴 앞에 원격 탐사 드론이 놓여 있다.",
+          "clue": "radio signals were discovered emanating from SCP-2935",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/scp-2935/p001-v1"
+        },
+        {
+          "number": 2,
+          "start": 2974,
+          "end": 5569,
+          "alt": "말라버린 나무와 잔디 너머 농가로 빈 도로가 이어진다.",
+          "clue": "looks like a total lack of living vegetation",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/scp-2935/p002-v1"
+        },
+        {
+          "number": 3,
+          "start": 5571,
+          "end": 8130,
+          "alt": "먼지가 쌓인 식탁의 음식에는 곰팡이가 보이지 않는다.",
+          "clue": "it's all stale, but it's not rotten",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/scp-2935/p003-v1"
+        },
+        {
+          "number": 4,
+          "start": 8132,
+          "end": 10788,
+          "alt": "댐 아래의 빈 출입 승강기만 정상적으로 빛난다.",
+          "clue": "main access point beneath the Lake Monroe reservoir dam",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/scp-2935/p004-v1"
+        },
+        {
+          "number": 5,
+          "start": 10790,
+          "end": 13370,
+          "alt": "아무도 응답하지 않는 시설의 출입문과 접수대가 열려 있다.",
+          "clue": "All lights continue to function",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/scp-2935/p005-v1"
+        },
+        {
+          "number": 6,
+          "start": 13372,
+          "end": 15879,
+          "alt": "전원이 켜져 있지만 응답 없는 단말기 앞에 빈 의자가 있다.",
+          "clue": "It says the program is still running, but no response at all",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/scp-2935/p006-v1"
+        },
+        {
+          "number": 7,
+          "start": 15881,
+          "end": 18275,
+          "alt": "현미경과 표본 슬라이드만 남은 실험실이 정적에 잠겨 있다.",
+          "clue": "I had a chance to look at a few under a scope",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/scp-2935/p007-v1"
+        },
+        {
+          "number": 8,
+          "start": 18277,
+          "end": 20709,
+          "alt": "격리 구역의 승강기와 조작 단말기가 기능을 유지한다.",
+          "clue": "see if we can access the containment wings",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/scp-2935/p008-v1"
+        },
+        {
+          "number": 9,
+          "start": 20711,
+          "end": 23162,
+          "alt": "이름표 없는 격리실의 검은 관찰창과 복도가 불안을 남긴다.",
+          "clue": "Doesn't have a designation tag on it.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/scp-2935/p009-v1"
+        },
+        {
+          "number": 10,
+          "start": 23164,
+          "end": 25765,
+          "alt": "큰 강철 격리 용기와 산 탱크 위로 녹색 표시등이 켜져 있다.",
+          "clue": "Green indicator light is lit",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/scp-2935/p010-v1"
+        },
+        {
+          "number": 11,
+          "start": 25767,
+          "end": 28332,
+          "alt": "오래된 인공지능 단말기는 어둡고 아무 응답이 없다.",
+          "clue": "SCP-079.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/scp-2935/p011-v1"
+        },
+        {
+          "number": 12,
+          "start": 28334,
+          "end": 31284,
+          "alt": "닫힌 보안문과 조용한 스피커가 막힌 귀환을 암시한다.",
+          "clue": "The door is locked, Juno.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/scp-2935/p012-v1"
+        },
+        {
+          "number": 13,
+          "start": 31286,
+          "end": 33899,
+          "alt": "Keller가 드론 카메라 앞에 웅크린 채 지친 표정으로 바라본다.",
+          "clue": "Agent Keller then crouches in front of primary observation camera",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/scp-2935/p013-v1"
+        },
+        {
+          "number": 14,
+          "start": 33901,
+          "end": 36597,
+          "alt": "회수한 흰 휴대전화와 신문이 증거 봉투와 함께 놓여 있다.",
+          "clue": "Samsung Note 5 smartphone in white",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/scp-2935/p014-v1"
+        },
+        {
+          "number": 15,
+          "start": 36599,
+          "end": 39594,
+          "alt": "멈춘 손목시계와 가죽 일지, 색칠된 콘크리트 조각이 남아 있다.",
+          "clue": "Apparently ceased operations at 0313 hours EST",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/scp-2935/p015-v1"
+        },
+        {
+          "number": 16,
+          "start": 39596,
+          "end": 41883,
+          "alt": "빈집과 멈춘 자동차 사이로 돌아온 세계의 정적이 펼쳐진다.",
+          "clue": "just wind, and nothing else",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/scp-2935/p016-v1"
+        },
+        {
+          "number": 17,
+          "start": 41885,
+          "end": 42527,
+          "alt": "격리실의 닫힌 문 앞에는 아무도 없고 희미한 빛만 새어 나온다.",
+          "clue": "Jammed the goddamned door shut.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/scp-2935/p017-v1"
+        }
+      ]
+    }
+  ]
+}

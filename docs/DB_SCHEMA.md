@@ -986,6 +986,8 @@ CardBack·WordLookupPopover 가 그린다. 카드가 어떤 예문을 고를지 
 
 ### 4️⃣ 라이브러리 도서 (LCP — Library Curation Pipeline)
 
+새 도서 발행 전환에는 `trg_lb_publish_minimum_words`가 본문 3,000단어 기준을 적용한다. 표시할 원본 삽화와 본문이 있는 지정 그림책 소스는 예외다. 기존 발행 도서는 유지한다. 개발 DB 원장 `20261206051118` · 저장소 SQL `20261206190000_lcp_book_minimum_word_count.sql`.
+
 | 테이블 | rows | size | 비고 |
 |---|---:|---:|---|
 | `library_books` | 20 | 760 kB | 도서 마스터 — status 10 단계 · 4축 난이도 (book_v_level · cefr_band · cefrj_level · flesch_kincaid_grade) · `librivox_audio` JSONB · `cover_image_url` · `copyright_safe_in_kr` · `is_picture_book` (GENERATED · 삽화≥4+단어<5000 · judgeIPlusOne -7pp 보정) · `source` CHECK 16종(gutenberg · standard_ebooks · wikisource · wikibooks · simple_wikipedia · openstax · open_library · hathitrust · voa_learning · librivox · storyweaver · pressbooks · manual · **gdl · book_dash · bloom** — `20261204130000_lcp_new_sources_check`, lit2go 는 `20261204180000_lcp_remove_lit2go_source` 로 제거) · 그림책 소스 표기는 `curation_metadata.attribution`({text,license,source,source_url,fetched_at}) |

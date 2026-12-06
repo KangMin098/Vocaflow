@@ -1,0 +1,102 @@
+{
+  "bookId": "94cdccaa-5630-4601-b931-0d5da31d1da5",
+  "chapters": [
+    {
+      "chapter": 1,
+      "sourceHash": "a0e17d353248e68671083f2e1e6c800a86484c9bb2d37b0c76c2c21f5d372b0a",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 1,
+          "start": 0,
+          "end": 2922,
+          "alt": "A distant human-shaped scale marker turns an ordinary aisle into an unsettling spatial puzzle.",
+          "clue": "They possess no facial features and in all observed cases wear a yellow shirt and blue trousers consistent with the IKEA employee uniform.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/scp-3008/p001"
+        },
+        {
+          "number": 2,
+          "start": 2924,
+          "end": 5263,
+          "alt": "A tiny light in a large dark interior turns ordinary comfort into precarious shelter.",
+          "clue": "Place is full of beds though and my phone has a torch on it",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/scp-3008/p002"
+        },
+        {
+          "number": 3,
+          "start": 5265,
+          "end": 7399,
+          "alt": "The elevated viewpoint lets the reader feel the failed search for a boundary.",
+          "clue": "Climbed up to get my bearings, and it looks like this place just stretches on forever.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/scp-3008/p003"
+        },
+        {
+          "number": 4,
+          "start": 7401,
+          "end": 9705,
+          "alt": "A warm opening across a dark aisle makes relief and the choice to enter immediately legible.",
+          "clue": "a massive wall built out of shelves",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/scp-3008/p004"
+        },
+        {
+          "number": 5,
+          "start": 9707,
+          "end": 11643,
+          "alt": "Food in the empty counter is reassuring, while the next aisle offers no obvious way home.",
+          "clue": "Apparently there are restaurants and shops around that randomly get restocked.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/scp-3008/p005"
+        },
+        {
+          "number": 6,
+          "start": 11645,
+          "end": 14175,
+          "alt": "Near and far landmarks turn the furniture sea into a route the reader can mentally retrace.",
+          "clue": "way off in the east (we all assume it's east anyway - apparently Ikea doesn't sell compasses) is some kind of tower that looks like its made of wood, reaches all the way to the ceiling.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/scp-3008/p006"
+        },
+        {
+          "number": 7,
+          "start": 14177,
+          "end": 16649,
+          "alt": "The shared table provides a humane pause and visual evidence of cooperation rather than spectacle.",
+          "clue": "Apparently people from other towns come by from time to time, just to check in or occasionally to trade if they are short on something.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/scp-3008/p007"
+        },
+        {
+          "number": 8,
+          "start": 16651,
+          "end": 18972,
+          "alt": "A tiny departing drone makes hope tangible while leaving the reader uncertain about rescue.",
+          "clue": "kept flying until we could no longer see it",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/scp-3008/p008"
+        },
+        {
+          "number": 9,
+          "start": 18974,
+          "end": 21227,
+          "alt": "Simple supplies link distant lights to practical mutual care.",
+          "clue": "Apparently there's a pharmacy a few towns down from Checkouts that gets restocked every now and then, so they share out what they can.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/scp-3008/p009"
+        },
+        {
+          "number": 10,
+          "start": 21229,
+          "end": 23005,
+          "alt": "The split route and damaged refuge preserve the unresolved choice at the final entry.",
+          "clue": "talk of abandoning Exchange",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/scp-3008/p010"
+        }
+      ]
+    }
+  ]
+}
