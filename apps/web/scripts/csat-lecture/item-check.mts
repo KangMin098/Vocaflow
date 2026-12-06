@@ -683,6 +683,14 @@ const FIT = fs.existsSync(FIT_FILE) ? (JSON.parse(fs.readFileSync(FIT_FILE, 'utf
 type LedgerType = { method?: { step: string; say?: string }[]; entry?: { branches?: { ask: string; then_method_index: number[] }[] } }
 const koToks = (s: string) => [...new Set((s.match(/[가-힣]+/g) ?? []).map((w) => w.replace(KO_TAIL, '')).filter((w) => w.length >= 2 && !COND_GENERIC.has(w)))]
 const overlap = (a: string[], b: string[]) => a.filter((w) => tokHit(w, b)).length
+// 21:15 #14 보강: fit 조건 말이 원장 but 과 낱말이 하나만 겹쳐 ㉠ 을 빠져나간 것(2021#26 「선지가 반대말로 바뀐 꼴이면」).
+// 낱말 겹침 1개로 낮추면 다른 조건(R-SUMMARY 「결론이 한 문장으로…」 · R-PURPOSE 「용건이 흩어진 글」)까지 걸려, but 과 같은 뜻인 fit 조건을 닫힌 목록으로 둔다.
+const BUT_ALIAS: Record<string, string[]> = {
+  'R-FACT': ['선지가 반대말로 바뀐 꼴이면'],
+  'R-INSERT': ['주어진 문장이 앞보다 뒤를 여는 꼴'],
+  'X-BLANK': ['빈칸 뒤 문장이 빈칸 말을 받아 이을 때'],
+  'R-BLANK': ['대조 신호 없이 같은 방향으로만 이어질 때'],
+}
 function conditionEnding(id: string, it: ItemEntry): string[] {
   const t = TAKEAWAYS[it.type_id]
   if (!t || !it.lecture) return []
@@ -699,7 +707,7 @@ function conditionEnding(id: string, it: ItemEntry): string[] {
   const fired: string[] = []
   // ㉠
   const fit = FIT[id]
-  if (fit?.fit === '조건 밖' && fit.condition && overlap(koToks(fit.condition), butToks) >= 2) fired.push(`㉠ fit 조건 「${fit.condition}」`)
+  if (fit?.fit === '조건 밖' && fit.condition && (overlap(koToks(fit.condition), butToks) >= 2 || BUT_ALIAS[it.type_id]?.includes(fit.condition))) fired.push(`㉠ fit 조건 「${fit.condition}」`)
   // 맺음 문장을 뺀 transform 문장들 — 부정 · 건너뜀 말이 든 것만
   const skipSents = koStrings(it.lecture.transform)
     .filter((x) => x !== t.line)
