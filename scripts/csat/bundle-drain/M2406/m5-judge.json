@@ -1,0 +1,21 @@
+{
+  "exam": "M2406",
+  "mode": "light (INBOX 21:15 + 21:40 update: delivery not scored; pass = 0 fail reasons)",
+  "sampled": ["M2406#18", "M2406#26", "M2406#32"],
+  "scores": {
+    "M2406#18": {"deliver": null, "transfer": 4, "steps": "y", "screen_words": "y", "leak": 0, "fact_errors": 0, "auto_fail": [],
+      "notes": "R-PURPOSE. 한 일·바랄 일 가르기(s0) → 진짜 부탁 찾기(s3) say 순서, 끝 = takeaway.line. open 은 '소식은 배경일 때가 많다'는 일반 경계만, 답 문장·초대 방향 미노출."},
+    "M2406#26": {"deliver": null, "transfer": 3, "steps": "y", "screen_words": "y", "leak": 1, "fact_errors": 0, "auto_fail": ["open 누설"],
+      "notes": "R-FACT. 맞댈 짝 고르기 → 쪼개서 하나씩 대기, 끝 = takeaway.line. open 이 정답만 가진 바뀐 점(나라 이름=그 사람의 자리)과 근거 표지(when 절·주절 동사 pause)를 미리 짚음."},
+    "M2406#32": {"deliver": null, "transfer": 3, "steps": "y", "screen_words": "y", "leak": 0, "fact_errors": 0, "auto_fail": [],
+      "notes": "R-BLANK 조건 밖. 같은 뜻 문장 찾기 → 예들을 묶어 올리기 → 중심 생각 쪽 정하기, 끝 = core+' '+branch but(일치). 참고: '예들을 묶어 올리기'가 사례(s5-8)가 아닌 s3 에 걸려 있고, 조건(뒤 문장이 받는 말)인데 '뒤가 받는 말 보기' 이름이 안 나옴 — 조건 갈래 수정 범위라 실패 처리 안 함."}
+  },
+  "means": {"deliver": null, "transfer": 3.33},
+  "pass": false,
+  "failing_fragments": [
+    {"id": "M2406#26", "fragment": "open",
+     "quote": "「나라 이름이 보이면 그 사람도 거기 있던 거지.」 꼭 그렇진 않아요. … 나라 이름이 나오면 그게 그 사람의 자리인지 따로 확인해요. / pause: when 절이 붙은 문장에서 그 사람이 한 일은? [주절 동사]",
+     "reason": "open 누설 — 정답 ④만 가진 변경(배경 나라→체류지)과 근거 문장의 표지(when 절/주절)를 시작 전에 알려 줌",
+     "fix": "open 은 '선지마다 때·곳·누가·무엇을 원문 같은 자리에 대 본다'는 일반 행동만 남기고, 나라 이름 오해와 when 절 pause 는 transform(sentence:6)으로 옮긴다."}
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "exam": "2024",
+  "mode": "light (INBOX 21:15)",
+  "sampled": ["2024#20", "2024#25", "2024#31"],
+  "scores": {
+    "2024#20": {"deliver": 17, "transfer": 4, "steps": "y", "screen_words": "y", "leak": 0, "fact_errors": 0, "auto_fail": [], "notes": "R-CLAIM 누구 말인지 가르기 → 찬성 반대 정하기 → 판단 방향만 대기, 끝맺음 takeaway.line 일치. open은 많이 나온 낱말 대 판단 문장의 대비만 다뤄 누설 없음. 사실은 note(must then be shared, clear and concise description)와 맞음."},
+    "2024#25": {"deliver": 17, "transfer": 4, "steps": "y", "screen_words": "y", "leak": 0, "fact_errors": 0, "auto_fail": [], "notes": "R-CHART 두 값 크기 비교 → 쪼개서 하나씩, 끝맺음 line 일치. 값은 note rows와 일치함. Finland 2022 값 20은 note에 없어 확인하지 못함(input.json 없음)."},
+    "2024#31": {"deliver": 16, "transfer": 4, "steps": "y", "screen_words": "y", "leak": 0, "fact_errors": 0, "auto_fail": [], "notes": "R-BLANK 같은 뜻 문장 찾기 → 중심 생각 쪽 정하기 → 예들을 묶어 올리기, 끝맺음 line 일치. open의 interpretation 함정 언급은 오답(4번) 쪽이라 누설 아님. 걸음 이름과 실제 sentence 대응은 fit steps_k 순서와 맞음."}
+  },
+  "means": {"deliver": 16.7, "transfer": 4.0},
+  "pass": true,
+  "failing_fragments": [],
+  "limits": "input.json이 없어 사실은 item note만 기준으로 판정함. 3문항 표본 판정임."
+}

@@ -1,0 +1,20 @@
+{
+  "exam": "2014B",
+  "mode": "LIGHT (INBOX 21:15)",
+  "sampled": ["2014B#29", "2014B#33", "2014B#44"],
+  "scores": {
+    "2014B#29": {"deliver": 17, "transfer": 4, "steps": "y", "screen_words": "y", "leak": 0, "fact_errors": 0, "auto_fail": [],
+      "notes": "R-CHART 통함. 두 값 크기 비교 → 쪼개서 하나씩 → takeaway.line. 158/170·205/216·막대 40/40 모두 input 과 일치. 막대·꺾은선 혼동을 다른 도표로 옮길 수 있는 전이 문장 있음."},
+    "2014B#33": {"deliver": 16, "transfer": 4, "steps": "y", "screen_words": "y", "leak": 0, "fact_errors": 0, "auto_fail": [],
+      "notes": "R-BLANK 통함. fit steps_k 3걸음(방향부터 → 같은 뜻 문장 찾기 → 중심 생각 쪽 정하기)과 ledger say 순서 일치, 끝 = takeaway.line. 빈칸 문장 자체엔 But·not 이 없어 ledger entry 상 otherwise 갈래이나 fit 이 방향부터를 배정 — fit 기준으로 수용. 함정 이름(어휘 함정·범위 과대·부분 사실)은 고정명이라 허용."},
+    "2014B#44": {"deliver": 16, "transfer": 3, "steps": "y", "screen_words": "y", "leak": 0, "fact_errors": 0, "auto_fail": [],
+      "notes": "X-REFER 조건 밖(바로 앞 문장 인물). 행동 주인 찾기 → (바로 앞 주어부터 대요) → 한 사람으로 묶기. '바로 앞 주어 대기' say 는 문장 속 풀어쓰기로만 등장. 끝이 takeaway.line 이고 core+but(그 문장 주어부터 대 본다)이 아님 — 조건 갈래 끝맺음은 별도 수정 중이므로 기록만. lecture_note(기준이 깨지는 경우) 취지 언급 없음."}
+  },
+  "means": {"deliver": 16.33, "transfer": 3.67},
+  "repeated_open_sentences": [],
+  "pass": true,
+  "failing_fragments": [],
+  "non_failing_notes": [
+    {"id": "2014B#44", "fragment": "transform evidence sentence:22 / answer", "quote": "그러니 바로 앞 주어부터 대요.", "reason": "say 「바로 앞 주어 대기」를 그대로 화면 낱말로 부르지 않음 · 조건 갈래 끝맺음이 line", "fix": "cue 첫 줄을 '바로 앞 주어 대기.'로, 끝을 core+' '+but 로(별도 수정 트랙)"}
+  ]
+}

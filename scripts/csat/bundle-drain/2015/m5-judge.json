@@ -1,0 +1,11 @@
+{"exam":"2015","mode":"light (judge-brief2)","sampled":["2015#22","2015#25","2015#31"],
+"scores":{
+"2015#22":{"deliver":17,"transfer":4,"steps":"y","screen_words":"y","leak":0,"fact_errors":0,"auto_fail":[],"notes":"조건 밖(비유·의문꼴). 대상과 방향 찾기→비유 풀어 맞대기, 끝 core+but. lecture_note 문구 미사용은 별도 수정 대상(실패 아님)."},
+"2015#25":{"deliver":17,"transfer":4,"steps":"y","screen_words":"y","leak":0,"fact_errors":0,"auto_fail":[],"notes":"두 값 크기 비교→쪼개서 하나씩, 끝 takeaway.line. 도표 수치(29/53, 2/20 등)는 input에 이미지 값이 없어 대조 불가, 선지 문장과는 일치."},
+"2015#31":{"deliver":15,"transfer":4,"steps":"n","screen_words":"y","leak":1,"fact_errors":0,"auto_fail":["open에 이 문항 걸음 아닌 「방향부터」 사용","open 누설: pause가 '사실인지, 잘못된 믿음인지'로 정답 방향(착각) 예고"],"notes":"빈칸 문장에 But/not 없음 → otherwise [1,4,2]. 강의는 같은 뜻 문장 찾기→예들을 묶어 올리기만 이름 붙임, 「중심 생각 쪽 정하기」 없음, 첫 cue '원래 뜻부터 봐요'는 say 없음. 끝이 line(But·not 방향)인데 but 분기가 맞음 — 조건 분기 끝은 별도 수정 중이라 기록만."}},
+"means":{"deliver":16.33,"transfer":4.0},
+"pass":false,
+"failing_fragments":[
+{"id":"2015#31","fragment":"open.cues[1]","quote":"그럼 어떻게 읽어? // 방향부터 정하고 같은 뜻 문장에 대 봐요.","reason":"이 문항 걸음에 없는 「방향부터」","fix":"'같은 뜻 문장부터 찾아 대 봐요.'로 바꾼다"},
+{"id":"2015#31","fragment":"open.pauses[0]","quote":"사실인지, 잘못된 믿음인지","reason":"정답 방향(착각) 누설","fix":"'빈칸과 같은 말을 하는 지문 문장 / 빈칸 바로 앞 낱말' 같은 걸음 중심 선택지로"},
+{"id":"2015#31","fragment":"transform.cues[0..3]","quote":"원래 뜻부터 봐요.","reason":"say 없는 걸음, 「중심 생각 쪽 정하기」 누락","fix":"say 순서 같은 뜻 문장 찾기→예들을 묶어 올리기→중심 생각 쪽 정하기로 재배치"}]}

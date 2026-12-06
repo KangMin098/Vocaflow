@@ -1,0 +1,10 @@
+{"exam":"M2306","mode":"light (21:40: delivery not scored; pass = 0 fail reasons; condition-branch endings count)","sampled":["M2306#18","M2306#21","M2306#25"],
+"scores":{
+"M2306#18":{"type":"R-PURPOSE","deliver":null,"transfer":4,"steps":"y","screen_words":"y","leak":0,"fact_errors":0,"auto_fail":[],"notes":"say 한 일·바랄 일 가르기 → 진짜 부탁 찾기, ending = takeaway.line. open 누설 없음. 사실 input 일치(30명, 지난주 예약, s4 요청)."},
+"M2306#21":{"type":"R-IMPLY","deliver":null,"transfer":3,"steps":"y","screen_words":"y","leak":0,"fact_errors":0,"auto_fail":["analysis jargon: transform pause prompt '밑줄을 부정하는 말이 든 문장을 짚어 보세요' (부정)"],"notes":"say 앞뒤 풀이 보기→결론에서 뜻 찾기→좋고 나쁨 가르기, ending = line. 단 '좋고 나쁨 가르기' cue(s4)는 같은 말 반복만 하고 좋다·나쁘다 방향을 가르지 않아 이름-내용 약함(비실패 메모)."},
+"M2306#25":{"type":"R-CHART","deliver":null,"transfer":4,"steps":"y","screen_words":"y","leak":0,"fact_errors":0,"auto_fail":[],"notes":"733→869(+136) 등 수치 정확. 메모: '두 값 크기 비교' cue는 실제로 순위를, '쪼개서 하나씩' cue는 값을 다룸 — 내용은 장부 '순위와 값 따로'에 가깝고 answer cue가 '순위와 값은 따로 움직여'라고 이름 없이 말함. 실패 사유로는 보지 않음(fit에 걸음 지정 없음)."}
+},
+"means":{"deliver":null,"transfer":3.67},
+"exam_scan":{"repeated_open_sentences":"#22/#23/#24 ability 첫 문장이 '…문제는 필자가 거듭 돌아오는 말을 잡아요/줄여요'로 거의 동일 — 신화 문장은 아니나 반복 메모(비표본)."},
+"pass":false,
+"failing_fragments":[{"id":"M2306#21","fragment":"lecture.transform.pauses[0].prompt","quote":"밑줄을 부정하는 말이 든 문장을 짚어 보세요","reason":"analysis jargon '부정'","fix":"'밑줄 말이 없다고 하는 문장을 짚어 보세요'"}]}

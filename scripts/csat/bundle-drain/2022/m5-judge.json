@@ -1,0 +1,8 @@
+{"exam":"2022","mode":"light-2115","sampled":["2022#20","2022#25","2022#31"],
+"scores":{
+"2022#20":{"deliver":17,"transfer":4,"steps":"y","screen_words":"y","leak":0,"fact_errors":0,"auto_fail":[],"notes":"R-CLAIM 누구 말인지 가르기→찬성 반대 정하기, fit [1,4,5] 순서 일치. begins not with/but with 로 판단 문장 위치 제시, 끝은 takeaway.line. open 은 소재≠주장만 말하고 답 방향 없음."},
+"2022#25":{"deliver":17,"transfer":4,"steps":"y","screen_words":"y","leak":0,"fact_errors":0,"auto_fail":[],"notes":"R-CHART 두 값 크기 비교 한 걸음. 9→7, 6→6, 4→4 값 input 과 일치. open 「세 배 이상?」은 오답 ②의 의심이라 누설 아님. 끝 takeaway.line."},
+"2022#31":{"deliver":16,"transfer":4,"steps":"y","screen_words":"y","leak":0,"fact_errors":0,"auto_fail":[],"notes":"R-BLANK 같은 뜻 문장 찾기→예들을 묶어 올리기(fit [5],[1,3,4]). 스파게티 일화 사실 일치. 끝 takeaway.line 이나 지문 빈칸 문장에 But·not 이 아니라 not to 대조라 line 의 'But · not' 은 다소 일반적 — 조건 분기 결말 문제는 별도 보정 대상이라 기록만."}},
+"means":{"deliver":16.7,"transfer":4.0},
+"pass":true,
+"failing_fragments":[]}

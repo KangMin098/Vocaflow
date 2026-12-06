@@ -15,6 +15,7 @@ import path from 'node:path'
 import { estimateSec } from '../../src/lib/csat/lecture/speakable'
 import type { LectureSegment } from '../../src/lib/csat/lecture/types'
 import { TAKEAWAYS } from '../../src/lib/csat/takeaway'
+import { endingLineFor, endingLines } from '../../src/lib/csat/takeaway-core'
 
 function arg(name: string, fallback = ''): string {
   const i = process.argv.indexOf(`--${name}`)
@@ -76,7 +77,7 @@ let TRAP_END_NAMES: string[] = [...CORE_TRAPS]
 const ATLAS = JSON.parse(fs.readFileSync(path.resolve('src/lib/csat/trap-atlas.json'), 'utf8')) as { traps: { key: string; by_type?: Record<string, number> }[] }
 TRAP_END_NAMES = [...new Set([...CORE_TRAPS, ...ATLAS.traps.map((t) => t.key)])].filter((n) => n.length >= 2)
 const BELITTLE = [/이걸\s*틀려/, /이것도\s*몰라/, /쉬운\s*문제/, /당연히\s*맞혀야/, /틀리면\s*안\s*돼/]
-const BANNED = [/나가요|나가는\s*거|나가지|나가$/, /김지영/, /영어는\s*V/, /V\s*김/, /무조건/, /\d+\s*%/, /퍼센트/, /프로\s*(?:나와|맞)/] // 「얘들아」는 허용(SPEC_V2 §5 ⑥) — 막는 것은 실존 강사의 고유 호칭 · 구호뿐
+const BANNED = [/나가요|나가는\s*거|나가지|나가$/, /김지영/, /영어는\s*V/, /V\s*김/, /무조건/, /\d+\s*%/, /퍼센트/, /프로\s*(?:나와|맞)/, /한\s*층\s*위/, /경우(?:예요|이에요|다(?![가-힣]))/] // 한 층 위 · 경우예요 · 경우다: 검수 세션 19:45 ㉯ — 조건 밖 문장은 걸음 자리에서 쉬운 말로 // 「얘들아」는 허용(SPEC_V2 §5 ⑥) — 막는 것은 실존 강사의 고유 호칭 · 구호뿐
 /** 단독 문항 길이(쉼 포함 초) — 대조 조각 없음. 하한은 금표본 심사(2026-12-05) 뒤 낮춤: 채우기 문장을 빼면 오답 긴 판 25~32초 · 짧은 판 6~10초가 실제 내용 길이였다(SCENE_DATA_SPEC §4) */
 const RANGE: Record<string, [number, number]> = { open: [25, 45], transform: [50, 75], 'lure-long': [24, 60], 'lure-short': [5, 20] }
 const SENT_MAX = 45
@@ -188,7 +189,7 @@ function trapIssues(ko: string, label: string | undefined, typeId: string, noSta
 
 // 회차 파일 전체의 강의 문장 수 — 틀 문장(여러 문항에 똑같이 되풀이) 검사용. --id 로 좁혀도 파일 전체를 센다.
 const repeatCount = new Map<string, number>()
-const LINES = new Set(Object.values(TAKEAWAYS).flatMap((t) => [t.line, ...(t.line.match(/[^.?!]+[.?!]*/g) ?? [])].map(repeatKey)))
+const LINES = new Set(Object.values(TAKEAWAYS).flatMap((t) => [t.line, t.conditionLine, ...t.branchLines.map((b) => b.line)].flatMap((l) => [l, ...(l.match(/[^.?!]+[.?!]*/g) ?? []), ...sentencesOf({ cues: [{ s: [l] }] } as unknown as Frag)]).map(repeatKey)))
 /** 틀 문장 검사 대상 — 영어 인용과 유형 한 줄(같은 유형이면 끝 문장이 같아야 한다)은 뺀다. 한 문항 안에서는 한 번만 센다 */
 /** 화법 장치는 되풀이가 규격이다(SPEC_V2 §5 ③④⑧⑨) — 틀 문장 검사에서 뺀다. 막을 것은 내용 없는 채움 문장(「정리해 볼게요」 「다시 맞대 보세요」)이다 */
 const STYLE_DEVICE = /출제자가\s*(?:뭘|뭐를|여기)|왜\s*골랐는지\s*알아요|이랬지|이랬죠|번\s*고른\s*친구들|뭘\s*맞춘다|됐지|됐어요|봐\s*봐|뭐라고요|뭐다\?|왜\?/
@@ -529,7 +530,7 @@ function voiceMetrics(it: ItemEntry): VoiceMetrics {
   m.casual = ends.filter((s) => VOICE_CASUAL.test(s)).length
   m.polite = ends.filter((s) => VOICE_POLITE.test(s)).length
   const tw = TAKEAWAYS[it.type_id]
-  const phrases = [tw?.core, tw?.method, it.case_line?.cue]
+  const phrases = [tw?.core, tw?.method, tw?.but, it.case_line?.cue]
     .filter((x): x is string => !!x)
     .map((x) => x.trim().replace(/[.]$/, ''))
     .flatMap((x) => [x, x.replace(/^\S+에서는\s+/, '')]) // 「선지에서는 동사 하나, 목적어 하나」의 몸통 「동사 하나, 목적어 하나」
@@ -585,6 +586,164 @@ function voiceFloor(it: ItemEntry): VoiceFinding[] {
 const VOICE_METRICS = process.argv.includes('--voice-metrics')
 const VOICE_ONLY = VOICE_METRICS || process.argv.includes('--voice-only')
 
+// ── 19:25 심사 탈락 항목(INBOX ⓑ4 · ⓑ6) — 경고가 아니라 실패 ─────────────
+// ㉮ 분석 용어 ㉯ 회차 안 되풀이 문장(통념 숫자 포함) ㉰ 원장 걸음 문장 낭독
+/** ㉮ 분석 용어 — 강의(한국어)에 나오면 해설문이다. 「축」은 홀로 선 명사만(축구 · 축하 · 압축 · 단축 · 축적은 아님) */
+const JARGON: [string, RegExp][] = [
+  ['성분', /성분/],
+  ['축', /(?<![가-힣])축(?:이|을|은|의|에|으로|과|도|만)?(?![가-힣])|(?<![가-힣])축\s*문장/],
+  ['역접', /역접/],
+  ['대조·부정 말', /대조\s*[·ㆍ]?\s*부정\s*말|대조\s*말|부정\s*말/],
+  ['대응', /대응/],
+  ['층위', /층위/],
+  ['표지', /표지/],
+]
+const JARGON_OPEN: [string, RegExp][] = [['모양', /모양/]]
+const koStrings = (f: Frag) => f.cues.flatMap((c) => c.s.filter((x): x is string => typeof x === 'string'))
+/** ㉯ 정규화 — 앞뒤 공백 · 겹친 공백 · 끝 문장부호. 15자 이상만 본다 */
+const norm1925 = (s: string) => s.trim().replace(/\s+/g, ' ').replace(/[\s.?!…~,]+$/, '')
+const TAKE_PARTS = new Set(Object.values(TAKEAWAYS).flatMap((t) => [t.line, t.core, t.method, t.but, t.conditionLine, ...t.branchLines.map((b) => b.line), ...endingLines(t).flatMap((l) => l.match(/[^.?!]+[.?!]*/g) ?? [])]).filter(Boolean).map(norm1925))
+const sentRepeat = new Map<string, Set<string>>()
+for (const [id, it] of Object.entries(file.items)) {
+  if (!it.lecture) continue
+  const all = [it.lecture.open, it.lecture.transform, ...Object.values(it.lecture.lures).flatMap((l) => [l.long, l.short])]
+  for (const s of all.filter(Boolean).flatMap(sentencesOf)) {
+    const k = norm1925(s)
+    if (!/[가-힣]/.test(k) || [...k].length < 15 || TAKE_PARTS.has(k)) continue
+    sentRepeat.set(k, (sentRepeat.get(k) ?? new Set()).add(id))
+  }
+}
+/**
+ * ㉰ 원장 걸음 문장 낭독 — criteria.json types[type].method[].step 을 강의가 소리 내어 읽으면 탈락.
+ * 걸음 문장은 지문 낱말을 끼워 넣어 읽히므로 전체 일치 대신 끝 「다.」를 뗀 앞머리 12자(공백 제외)가 transform 에 그대로 있는지만 본다.
+ */
+const LEDGER = JSON.parse(fs.readFileSync(path.resolve('src/lib/csat/method/ledger/criteria.json'), 'utf8')) as { types: Record<string, { method?: { step: string; say?: string }[] }> }
+/**
+ * 고정 함정 이름 대조용 정규화 — 강의 문자열은 영어를 지운 뒤 용어를 찾으므로 이름도 같은 꼴로 맞춘다(INBOX 20:55 #14).
+ * 한글 없는 괄호(「(For example)」 · 「(to rule out)」)와 끝 괄호 꼬리표는 떼고, 영어를 지우고, 공백을 하나로 모은다.
+ */
+const normTrapName = (s: string, tail = true) =>
+  s
+    .replace(/\s*[(（][^)）가-힣]*[)）]/g, '')
+    .replace(tail ? /\s*[(（][^)）]*[)）]\s*$/ : /(?!)/, ' ')
+    .replace(/[A-Za-z]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+const TRAP_NAMES_ALL = new Set([...sources.values()].flatMap((src) => (src?.choice_analysis ?? []).map((c) => normTrapName(c.trap ?? '')).filter((n) => n.length >= 2)))
+function lecture1925(it: ItemEntry): string[] {
+  const out: string[] = []
+  if (!it.lecture) return out
+  const frags: [string, Frag][] = [['open', it.lecture.open], ['transform', it.lecture.transform], ...Object.entries(it.lecture.lures).flatMap(([n, l]) => [[`lure ${n} long`, l.long], [`lure ${n} short`, l.short]] as [string, Frag][])]
+  for (const [label, f] of frags) {
+    if (!f) continue
+    for (const s of koStrings(f)) {
+      // 분석 자료의 함정 이름(choices[].trap · 「삽입문 표지 근거 부재」 등)은 말해야 하는 고정 이름이라 용어 검사에서 뺀다(규칙끼리 충돌 해소)
+      let ko = normTrapName(s, false) // 강의 쪽은 한글 든 괄호를 남긴다(용어가 숨지 않게)
+      for (const nm of TRAP_NAMES_ALL) if (nm && ko.includes(nm)) ko = ko.split(nm).join(' ')
+      for (const [name, re] of [...JARGON, ...(label === 'open' ? JARGON_OPEN : [])]) {
+        const m = ko.match(re)
+        if (m) out.push(`19:25 분석 용어 「${name}」: ${label} 「${s.slice(Math.max(0, (m.index ?? 0) - 8), (m.index ?? 0) + 12).trim()}」`)
+      }
+    }
+    for (const s of sentencesOf(f)) {
+      const ids = STYLE_DEVICE.test(s) ? undefined : sentRepeat.get(norm1925(s))
+      if (ids && ids.size >= 2) out.push(`19:25 회차 되풀이 문장 ${ids.size}문항: ${label} 「${s.slice(0, 24)}…」`)
+    }
+  }
+  // 맺음 한 줄 · 조건 갈래 맺음(core + but)은 원장 글자 그대로가 규칙이라 낭독 검사에서 뺀다
+  const t1925 = TAKEAWAYS[it.type_id]
+  const tr = flat(koStrings(it.lecture.transform).filter((x) => !t1925 || ![t1925.line, t1925.conditionLine, t1925.but].includes(x)).join(' '))
+  for (const m of LEDGER.types[it.type_id]?.method ?? []) {
+    const stem = flat(m.step.replace(/다\.?\s*$/, '')).slice(0, 12)
+    if (stem.length >= 8 && tr.includes(stem)) out.push(`19:25 원장 걸음 문장 낭독: transform 「${m.step.slice(0, 20)}…」`)
+  }
+  // 20:05 2a — 변환 조각이 원장 걸음 이름(say)을 하나 이상 부른다(화면 걸음 제목과 같은 말). 없으면 옛 해설문이다
+  const says = (LEDGER.types[it.type_id]?.method ?? []).map((m) => m.say).filter((x): x is string => !!x)
+  if (says.length && !says.some((x) => tr.includes(flat(x)))) out.push('20:05 걸음 이름(say) 없음: transform 이 원장 걸음 이름을 한 번도 부르지 않는다')
+  return [...new Set(out)]
+}
+
+// ── 20:55 #14 조건 갈래 맺음 — 조건 갈래로 푼 문항이 기본 맺음(takeaway.line)으로 끝나면 실패 ─────────────
+// 규칙(19:45 ㉮): 원장 takeaway.but 의 조건 갈래로 푼 문항의 transform 끝 = conditionLine(core + but).
+// 6a 는 line · conditionLine 둘 중 하나로 끝나기만 보므로 「갈래로 풀고 기본 맺음」(2017#23)을 못 잡았다.
+// 「but 갈래로 풀었다」는 아래 신호 중 하나 — 오탐을 줄이려고 문항 자체의 명시 증거만 쓴다:
+//   ㉠ fit — m5/fit/<EX>.json 이 「조건 밖」이고 그 condition 이 but 과 변별 낱말 2개 이상 겹친다(다른 갈래 조건은 but 맺음 대상이 아니다)
+//   ㉡ 건너뜀↔맺음 모순 — transform 한 문장이 부정 · 건너뜀 말(아니에요 · 없어요 · 건너뛰 …)로 takeaway.method 에만 있는 낱말
+//      (core · but · but 갈래 걸음 낱말을 뺀 것)을 부정한다. 기본 맺음이 방금 건너뛴 걸음을 다시 시키게 된다.
+//      영어가 섞인 문장은 지문 낱말 이야기라 빼고, 부정 말은 그 낱말 뒤 8자(공백 제외) 안에 와야 하며 「~와 · ~과 · ~나」로 늘어놓은 낱말은 세지 않는다(「sending, 진짜 동사가 없어요」 「날짜 같은 다른 숫자와 섞일 일도 없어요」 오탐)
+//      예: 2017#23 「뒤집는 말로 꺾이는 글은 아니에요」 → 맺음 「… 뒤집는 말 뒤를 잡는다」
+//   ㉢ 부정 조건 성립 — but 조건 마디(첫 쉼표 앞)가 「없으면 · 않으면」 꼴이고, transform 이 부정 · 건너뜀 말로 그 조건 마디 낱말(영어 표지 포함)을 말한다.
+//      예: R-BLANK 「뒤집는 말이 없으니 바로 같은 뜻 문장 찾기」
+// 「A가 아니라 B」 · 「~만이 아니라」는 대조라 건너뜀 말로 치지 않는다(아니라 제외). 빈칸 · 단락 같은 자리 이름은 변별 낱말이 아니다.
+// 갈래 걸음 이름(say)을 불렀다는 것만으로는 세지 않는다 — 기본 풀이 끝에 확인 걸음으로 부르는 강의가 많다(2025#30 「반대말 넣어 보기」).
+const COND_GENERIC = new Set(['선지', '지문', '문장', '밑줄', '있으면', '없으면', '않으면', '없으니', '있는', '경우', '보고', '본다', '맞댄다', '가른다', '정한다', '먼저', '대신', '같은', '말이', '그대로', '빈칸', '단락', '첫머리', '머리'])
+const COND_SKIP = /아니에요|아니죠|아니야|없어요|없죠|없으니|없네|없잖|건너뛰|건너뜀|생략|필요\s*없|안\s*봐도/
+const FIT_FILE = path.resolve('../../scripts/csat/method/m5/fit', `${file.exam}.json`)
+const FIT = fs.existsSync(FIT_FILE) ? (JSON.parse(fs.readFileSync(FIT_FILE, 'utf8')) as { items: Record<string, { fit?: string; condition?: string | null }> }).items : {}
+type LedgerType = { method?: { step: string; say?: string }[]; entry?: { branches?: { ask: string; then_method_index: number[] }[] } }
+const koToks = (s: string) => [...new Set((s.match(/[가-힣]+/g) ?? []).map((w) => w.replace(KO_TAIL, '')).filter((w) => w.length >= 2 && !COND_GENERIC.has(w)))]
+const overlap = (a: string[], b: string[]) => a.filter((w) => tokHit(w, b)).length
+function conditionEnding(id: string, it: ItemEntry): string[] {
+  const t = TAKEAWAYS[it.type_id]
+  if (!t || !it.lecture) return []
+  const trEnd = flat(sentencesOf(it.lecture.transform).join(' '))
+  // 21:15 #14: fit 이 조건 밖이고 그 condition 갈래 줄이 있으면 맺음은 그 갈래 줄(endingLineFor)이어야 한다
+  const fitE = FIT[id]
+  const want = endingLineFor(t, fitE)
+  if (fitE?.fit === '조건 밖' && t.branchLines.some((b) => b.when === fitE.condition)) {
+    return trEnd.endsWith(flat(want)) ? [] : [`21:15 조건 갈래 맺음: fit 갈래 「${fitE.condition}」인데 transform 끝이 endingLineFor 줄 「${want}」이 아니다`]
+  }
+  if (endingLines(t).filter((l) => l !== t.line).some((l) => trEnd.endsWith(flat(l)))) return []
+  const lt = (LEDGER.types[it.type_id] ?? {}) as LedgerType
+  const butToks = koToks(t.but)
+  const fired: string[] = []
+  // ㉠
+  const fit = FIT[id]
+  if (fit?.fit === '조건 밖' && fit.condition && overlap(koToks(fit.condition), butToks) >= 2) fired.push(`㉠ fit 조건 「${fit.condition}」`)
+  // 맺음 문장을 뺀 transform 문장들 — 부정 · 건너뜀 말이 든 것만
+  const skipSents = koStrings(it.lecture.transform)
+    .filter((x) => x !== t.line)
+    .flatMap((x) => x.split('//'))
+    .flatMap((x) => x.match(/[^.?!]+[.?!]*/g) ?? [])
+    .map((x) => x.trim())
+    .filter((x) => COND_SKIP.test(x))
+  // ㉡
+  const scored = (lt.entry?.branches ?? []).map((b) => ({ b, s: overlap(koToks(b.ask), butToks) })).sort((x, y) => y.s - x.s)
+  const butSteps = scored[0]?.s >= 2 ? scored[0].b.then_method_index.map((i) => lt.method?.[i]).filter(Boolean) : []
+  const keep = [...koToks(t.core), ...butToks, ...butSteps.flatMap((m) => koToks(`${m!.step} ${m!.say ?? ''}`))]
+  const methodOnly = koToks(t.method).filter((w) => !tokHit(w, keep))
+  // 21:15 #14: fit 이 「통함」이면 건너뜀 말은 기본 풀이 안의 판단(R-PURPOSE 「시키는 일은 없어요」 → 전하는 내용이 목적)이라 ㉡ 을 세지 않는다
+  for (const s of fit?.fit === '통함' ? [] : skipSents.filter((x) => !/[A-Za-z]/.test(x))) {
+    const f = flat(s)
+    const neg = f.search(COND_SKIP)
+    const hit = koToks(s).filter((w) => {
+      const m = methodOnly.find((h) => tokHit(w, [h]))
+      if (!m) return false
+      const at = f.indexOf(w)
+      return at >= 0 && neg > at && neg - (at + w.length) <= 8 && !/^(?:와|과|이나|나)/.test(f.slice(at + w.length))
+    })
+    if (hit.length) {
+      fired.push(`㉡ 건너뜀 「${s.slice(0, 24)}」(${hit.join('·')})`)
+      break
+    }
+  }
+  // ㉢
+  const condClause = t.but.split(',')[0]
+  if (/(?:없|않|아니)(?:으면|면)/.test(condClause)) {
+    const condKo = koToks(condClause)
+    const condEn = new Set(words(condClause).filter((w) => w.length >= 2))
+    for (const s of skipSents) {
+      const hit = [...koToks(s).filter((w) => tokHit(w, condKo)), ...words(s).filter((w) => condEn.has(w))]
+      if (hit.length) {
+        fired.push(`㉢ 조건 성립 「${s.slice(0, 24)}」(${[...new Set(hit)].join('·')})`)
+        break
+      }
+    }
+  }
+  if (!fired.length) return []
+  return [`20:55 조건 갈래 맺음: but 갈래로 풀었는데 transform 끝이 conditionLine(core + but)이 아니다 — ${fired.join(' · ')}`]
+}
+
 const report: Record<string, string[]> = {}
 const voiceReport: Record<string, string[]> = {}
 const voiceWarn: Record<string, string[]> = {}
@@ -608,7 +767,9 @@ for (const [id, it] of Object.entries(file.items)) {
   const vAll = voiceFloor(it)
   const tags = tagStopper(it, tbPairCount, frameCount)
   tagReport[id] = tags
-  const vf = [...tags, ...vAll.filter((v) => !v.warn).map((v) => `화법 하한 ${v.rule}: ${v.msg}`)]
+  // 원천 자료가 없는 문항 · --voice-only 에서도 19:25 · 20:05 낱말 검사(용어 · 되풀이 · step 낭독 · say)는 원천 없이 돈다
+  const l1925 = VOICE_ONLY || !sources.get(id) ? lecture1925(it) : []
+  const vf = [...tags, ...conditionEnding(id, it), ...vAll.filter((v) => !v.warn).map((v) => `화법 하한 ${v.rule}: ${v.msg}`), ...l1925]
   voiceReport[id] = vf
   voiceWarn[id] = vAll.filter((v) => v.warn).map((v) => `화법 경고 ${v.rule}: ${v.msg}`)
   voiceMetricsOut[id] = voiceMetrics(it)
@@ -693,7 +854,11 @@ for (const [id, it] of Object.entries(file.items)) {
   else {
     if (it.lecture.spec !== 'v2.2') p.push(`강의 규격 ${it.lecture.spec} — v2.2`)
     // 6a 끝 문장 = 유형 한 줄(글자 그대로)
-    if (t && !flat(sentencesOf(it.lecture.transform).join(' ')).endsWith(flat(t.line))) p.push('근거→정답 조각 끝이 takeaway.ts 한 줄과 글자 그대로 같지 않다')
+    // 조건 갈래로 푼 문항은 끝 = core + but(검수 세션 19:45 ㉮)
+    if (t) {
+      const tEnd = flat(sentencesOf(it.lecture.transform).join(' '))
+      if (![t.line, t.conditionLine, ...t.branchLines.map((b) => b.line)].some((l) => tEnd.endsWith(flat(l)))) p.push('근거→정답 조각 끝이 takeaway.ts 한 줄(또는 조건 갈래 맺음 core + but)과 글자 그대로 같지 않다')
+    }
     // 6b 판단 전 누설 — 여는 말에 정답 번호 · 정답 선지 문구
     const open = stringsOf(it.lecture.open).join(' ')
     if (ans != null) {
@@ -725,7 +890,7 @@ for (const [id, it] of Object.entries(file.items)) {
       const sec = secOf(f)
       const [lo, hi] = RANGE[kind]
       if (sec < lo || sec > hi) p.push(`${label} ${sec}초 — ${lo}~${hi}`)
-      for (const s of sentencesOf(f)) if (/[가-힣]/.test(s) && syllables(s) > SENT_MAX) p.push(`${label} 한 문장 ${syllables(s)}음절 — ${SENT_MAX} 초과`)
+      for (const s of sentencesOf(f)) if (/[가-힣]/.test(s) && syllables(s) > SENT_MAX && !LINES.has(repeatKey(s))) p.push(`${label} 한 문장 ${syllables(s)}음절 — ${SENT_MAX} 초과`)
       const all = stringsOf(f).join(' ')
       for (const re of [...BELITTLE, ...BANNED]) if (re.test(all)) p.push(`${label} 금지 낱말(${re.source})`)
       for (const re of ORDINAL) {
@@ -785,6 +950,7 @@ for (const [id, it] of Object.entries(file.items)) {
       }
     // 21:55 즉시 ② 「여러분,」을 회차 안에서 늘 둘째 문장 머리에 두지 않는다 — 회차 3문항까지
     if (YEOREOBUN2.has(id) && YEOREOBUN2.size > 3) p.push(`open 둘째 문장 「여러분」 머리 틀 — 회차 ${YEOREOBUN2.size}문항(3까지) · 21:55 ②`)
+    p.push(...lecture1925(it))
   }
   // 6g 묶음 잔재는 문항 객체의 모든 문자열에서 본다(3차 심사: pauses 의 prompt 「앞 문항에서…」가 빠져나갔다)
   const walk = (v: unknown, at: string): void => {

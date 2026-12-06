@@ -1,0 +1,9 @@
+{"exam":"2014A","mode":"light","sampled":["2014A#23","2014A#29","2014A#37"],
+"scores":{
+"2014A#23":{"deliver":17,"transfer":4,"steps":"y","screen_words":"y","leak":0,"fact_errors":0,"auto_fail":[],"notes":"조건 밖(R-PURPOSE). 한 일·바랄 일 가르기 → 끝 문장 다시 보기 순서. '진짜 부탁 찾기'는 이름 없이 내용만(연락 권유) — 조건 갈래 끝맺음은 별도 수정 중이라 미판정. 오답 2 trap이 sentence:2를 가리키나 '편하다'(relaxed and comfortable)는 sentence:5 — 경미."},
+"2014A#29":{"deliver":16,"transfer":4,"steps":"y","screen_words":"y","leak":0,"fact_errors":0,"auto_fail":[],"notes":"R-NOTICE. input.json에 문항 없음 → 사실 대조 불가(note 기준). 항목 값 대기 한 걸음, 끝은 선지 값→항목 대기 전이 문장. 오 번 정답 언급은 transform answer 큐라 누설 아님."},
+"2014A#37":{"deliver":17,"transfer":4,"steps":"y","screen_words":"y","leak":0,"fact_errors":0,"auto_fail":[],"notes":"R-ORDER. 받을 말 찾기 → 이음말 방향 → 끝까지 이어 읽기 say 순서. 사실 (B)(A)(C)=2번 일치. open 선택지 '대명사가 받을 인물과 물건'은 일반 고리라 누설 아님."}},
+"open_repeat_scan":"전 문항 open 문장 중복 0",
+"means":{"deliver":16.7,"transfer":4.0},
+"pass":true,
+"failing_fragments":[]}

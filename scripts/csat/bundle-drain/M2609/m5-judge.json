@@ -1,0 +1,8 @@
+{"exam":"M2609","mode":"light (INBOX 21:15 + 21:40: delivery not scored; pass = 0 fail reasons; condition-branch endings count)","sampled":["M2609#18","M2609#22","M2609#25"],
+"scores":{
+"M2609#18":{"type":"R-PURPOSE","deliver":null,"transfer":4,"steps":"y","screen_words":"y","leak":0,"fact_errors":0,"auto_fail":[],"notes":"say '한 일·바랄 일 가르기' 1걸음, 끝 = takeaway.line. 502→103, Ranark→Whitewood 사실 일치."},
+"M2609#22":{"type":"R-GIST","deliver":null,"transfer":4,"steps":"y","screen_words":"y","leak":0,"fact_errors":0,"auto_fail":[],"notes":"'예와 요점 가르기'→'되풀이한 말 찾기' say 순서, 끝 = takeaway.line. 정의·인용 역할 설명 정확."},
+"M2609#25":{"type":"R-CHART","deliver":null,"transfer":4,"steps":"y","screen_words":"y","leak":0,"fact_errors":0,"auto_fail":[],"notes":"'두 값 크기 비교' 1걸음, 끝 = takeaway.line. 의류 33/25/21 input 일치. open의 twice·least는 오답 선지 낱말이라 누설 아님."}},
+"fail_reasons":[],"means":{"deliver":null,"transfer":4.0},"pass":true,"failing_fragments":[],
+"scan":{"repeated_open_sentences":0,"jargon_hits_in_sample":0,"verbatim_step_sentences":0},
+"observations_outside_sample":["M2609#23 transform: '그 갈림이 이 글의 축이죠' — '축' 분석 용어(표본 밖, 판정 미반영)"]}

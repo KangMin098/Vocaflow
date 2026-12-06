@@ -1,0 +1,14 @@
+{
+  "exam": "M2106",
+  "mode": "light (judge-brief2 + 21:40 update: delivery not scored; pass = 0 fail reasons; condition-branch endings counted)",
+  "sampled": ["M2106#18", "M2106#19", "M2106#25"],
+  "scores": {
+    "M2106#18": {"deliver": null, "transfer": 4, "steps": "y", "screen_words": "y", "leak": 0, "fact_errors": 0, "auto_fail": [], "notes": "R-PURPOSE 조건 밖. 걸음 = 한 일·바랄 일 가르기 → 끝 문장 다시 보기 (branch [0,2]). 끝 = core+' '+but 정확히 일치. open 은 마감 오해만 세우고 답 방향·근거 문장 누설 없음. 사실(등록 실패·친구들·추가 과정) input 과 일치."},
+    "M2106#19": {"deliver": null, "transfer": 4, "steps": "y", "screen_words": "y", "leak": 0, "fact_errors": 0, "auto_fail": [], "notes": "R-MOOD 통함. 처음 기분 정하기 → 끝 기분 정하기 → takeaway.line 일치. open 은 '표 선물=신남' 오해만, 감정 방향 누설 없음. 사실(혹평·마지못해·낡은 공연장·기대 이상) 일치."},
+    "M2106#25": {"deliver": null, "transfer": 4, "steps": "y", "screen_words": "y", "leak": 0, "fact_errors": 0, "auto_fail": [], "notes": "R-CHART 통함. 두 값 크기 비교 → 쪼개서 하나씩 → takeaway.line 일치. input.json 에 이 문항 없음 — 수치(13·4.30·8.60)는 대조 불가, 내부 모순 없음. 분석 용어 없음('건축'의 축은 오탐)."}
+  },
+  "means": {"deliver": null, "transfer": 4.0},
+  "pass": true,
+  "fail_reasons": 0,
+  "failing_fragments": []
+}

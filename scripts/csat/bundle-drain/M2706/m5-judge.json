@@ -1,0 +1,32 @@
+{
+  "exam": "M2706",
+  "mode": "light (judge-brief2 + 21:40 update: delivery not scored; pass = 0 fail reasons; condition-branch endings count)",
+  "sampled": ["M2706#26", "M2706#31", "M2706#38"],
+  "scores": {
+    "M2706#26": {
+      "deliver": null, "transfer": 4, "steps": "y", "screen_words": "y", "leak": 1, "fact_errors": 0,
+      "auto_fail": ["open 누설"],
+      "notes": "R-FACT 조건 밖(때·차례). 걸음 쪼개서 하나씩 대기→시간 줄 세우기, sentence:6 일치. 맺음 = core+때·차례 but, 정확. 아홉 해(1948→1957) 사실 맞음. 단 open 마지막 「해와 한 일을 짝지어요」가 정답만 가진 바뀐 성분(해에 붙은 동사)을 미리 짚음."
+    },
+    "M2706#31": {
+      "deliver": null, "transfer": 3, "steps": "n", "screen_words": "y", "leak": 0, "fact_errors": 0,
+      "auto_fail": ["문항 것이 아닌 걸음", "조건 갈래 맺음 불일치"],
+      "notes": "R-BLANK 조건 밖(빈칸 말이 사례보다 한 층 위). lecture_note는 정의 여럿을 묶어 한 층 올리기인데 강의는 「예들을 묶어 올리기」를 안 쓰고, 빈칸 문장 자체(sentence:3)에 「뒤가 받는 말 보기」를 붙임(뒤 문장 k=4는 보존론자 — 빈칸 말을 받지 않음). 맺음은 takeaway.line 그대로라 조건 갈래 맺음이 아님."
+    },
+    "M2706#38": {
+      "deliver": null, "transfer": 4, "steps": "n", "screen_words": "y", "leak": 0, "fact_errors": 0,
+      "auto_fail": ["문항 것이 아닌 걸음", "조건 갈래 맺음 불일치"],
+      "notes": "R-INSERT 조건 밖(주어진 문장이 뒤를 여는 꼴). steps_k = k5,k6인데 첫 cue가 sentence:2에 「받을 말 찾기」 — 문항 걸음 밖. 맺음이 takeaway.line(this·they 받을 대상)이라 조건 then(뒤에 올 말이 다음 문장과 맞는지)과 어긋남. 함정 이름(지시어 선행사 절단·앞당김, 열거·병렬 절단, 시간·인과 순서 역전)은 원본 그대로라 허용. 사실 오류 없음."
+    }
+  },
+  "open_repeat_scan": "45문항 open 문장 중 중복 0",
+  "means": { "deliver": null, "transfer": 3.67 },
+  "pass": false,
+  "failing_fragments": [
+    { "id": "M2706#26", "fragment": "open.cues[0].s[5]", "quote": "해와 한 일을 짝지어요.", "reason": "open 누설 — 정답 선지의 바뀐 성분(해에 붙은 동사)을 미리 지목", "fix": "「선지마다 때·곳·누가·무엇 중 무엇을 댈지 먼저 골라요.」처럼 네 성분 일반으로 바꾼다" },
+    { "id": "M2706#31", "fragment": "transform.cues[1]", "quote": "뒤가 받는 말 보기. / 이제 복원론자를 말하는 빈칸 문장이에요.", "reason": "문항 걸음 아님 — 빈칸 뒤 문장이 빈칸 말을 받지 않음; 조건(한 층 위)의 걸음은 「예들을 묶어 올리기」", "fix": "걸음 이름을 「예들을 묶어 올리기」로 바꾸고 목적 열거(contemplation·research·display)를 '원하는 상태'로 묶어 올리는 말로 다시 쓴다" },
+    { "id": "M2706#31", "fragment": "transform.cues[2].s[5]", "quote": "빈칸은 지문 여러 곳의 말을 한 말로 합친 자리. But · not 같은 말로 방향을 잡고 같은 뜻 문장에 맞댄다.", "reason": "조건 갈래 문항인데 맺음이 takeaway.line", "fix": "core + 조건 갈래 but(한 층 위 → 사례 여럿을 묶어 올린 말과 맞댄다)으로 맺는다" },
+    { "id": "M2706#38", "fragment": "transform.cues[0]", "quote": "받을 말 찾기부터. / 네모난 건물은 바람에 약해요.", "reason": "steps_k(k5,k6) 밖 sentence:2에 걸음 — 문항 것이 아닌 걸음", "fix": "cue를 지우고 k5(위험 설명 끝)→k6(can help 뒤 흐름)로 시작한다" },
+    { "id": "M2706#38", "fragment": "transform.cues[3].s[4]", "quote": "빠진 문장 자리에는 앞뒤 이음에 틈이 남는다. this · they 같은 말이 받을 대상을 찾고 끊긴 자리를 표시한다.", "reason": "조건 갈래 문항인데 맺음이 takeaway.line", "fix": "core + 「주어진 문장이 앞보다 뒤를 여는 말이면, 그 뒤에 올 말이 다음 문장과 맞는지 가른다.」로 맺는다" }
+  ]
+}

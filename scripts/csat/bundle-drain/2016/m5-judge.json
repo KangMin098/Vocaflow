@@ -1,0 +1,24 @@
+{
+  "exam": "2016",
+  "mode": "light (INBOX 21:15)",
+  "sampled": ["2016#24", "2016#31", "2016#36"],
+  "scores": {
+    "2016#24": {"deliver": 16, "transfer": 4, "steps": "y", "screen_words": "y", "leak": 1, "fact_errors": 0,
+      "auto_fail": ["open 누설"],
+      "notes": "R-CHART 통함. 두 값 크기 비교→쪼개서 하나씩→line 종결 정상, 차이값 11·13·33·15·13·4 input과 일치. 그러나 open pause 「가장 작은 차이를 고르려면…」이 정답 ③만 가진 판정 지점(최소 차이)을 미리 지목."},
+    "2016#31": {"deliver": 17, "transfer": 4, "steps": "y", "screen_words": "y", "leak": 0, "fact_errors": 0,
+      "auto_fail": [],
+      "notes": "R-BLANK 조건 밖. 같은 뜻 문장 찾기→예들을 묶어 올리기→중심 생각 쪽 정하기. 종결이 core+but 아닌 line(조건 분기 종결 — 별도 수정 중, 감점 안 함). 어휘 함정·범위 과소는 원천 함정명이라 허용. open 「사회가 받아들이는 무언가」는 방향 암시 경계선이나 지문 3문장 재진술 수준."},
+    "2016#36": {"deliver": 15, "transfer": 4, "steps": "n", "screen_words": "n", "leak": 0, "fact_errors": 1,
+      "auto_fail": ["걸음 이름(say) 없음: sentence:5 cue", "사실 오류"],
+      "notes": "R-ORDER 조건 밖. 이음말과 때 보기→(무명)→이음말 방향→끝까지 이어 읽기. (C)가 이름 붙이는 cue에 '받을 말 찾기' say가 없음. 3번 오답 lure가 선지 (B)-(C)-(A)를 '(A)와 (B) 사이에 (C)'로 잘못 말함. 종결은 line(조건 분기 — 별도 수정)."}
+  },
+  "means": {"deliver": 16.0, "transfer": 4.0},
+  "repeated_open_sentences": 0,
+  "pass": false,
+  "failing_fragments": [
+    {"id": "2016#24", "fragment": "open.pauses[0].prompt", "quote": "가장 작은 차이를 고르려면 몇 개의 차이를 셈해야 할까요?", "reason": "open 누설 — 정답 ③만의 판정 지점(최소 차이)을 지목", "fix": "「두 막대 차이가 가장 크거나 작다는 선지를 가리려면 몇 개를 셈해야 할까요?」처럼 특정 선지를 가리키지 않게"},
+    {"id": "2016#36", "fragment": "transform.cues[1].s[0]", "quote": "(C)가 이름을 붙여요. 심리학자들이 뭐라 불러?", "reason": "걸음 이름 없음 — 받을 말 찾기 say 누락", "fix": "「받을 말 찾기, (C)의 this가 주어진 글의 현상을 받아 이름을 붙여요.」"},
+    {"id": "2016#36", "fragment": "lures.3.long.cues[0].s[0]", "quote": "삼 번, (A)와 (B) 사이에 (C)를 끼우면 이어져?", "reason": "사실 오류 — 선지 ③은 (B)-(C)-(A)", "fix": "「삼 번, (B)를 먼저 두고 (C), (A)로 가면 이어져?」"}
+  ]
+}

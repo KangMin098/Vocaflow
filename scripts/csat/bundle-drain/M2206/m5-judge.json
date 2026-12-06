@@ -1,0 +1,10 @@
+{"exam":"M2206","sampled":["M2206#26","M2206#21","M2206#33"],"mode":"light (no delivery score; pass = 0 fail reasons)",
+"scores":{
+"M2206#26":{"deliver":null,"transfer":4,"steps":"n","screen_words":"y","leak":1,"fact_errors":0,"auto_fail":["open 누설: pause '문장 끝 분사구는 어떻게 읽어요?'가 근거 위치(문장 끝 분사구)를 미리 짚음","조건 밖 문항인데 끝맺음이 takeaway.line (core+' '+but 아님)"],"notes":"fit 조건 밖(반대말 꼴). 본문 '선지가 이렇게 반대말로 바뀌었으면'은 좋음. 사실 오류 없음."},
+"M2206#21":{"deliver":null,"transfer":4,"steps":"y","screen_words":"y","leak":0,"fact_errors":0,"auto_fail":[],"notes":"앞뒤 풀이 보기→결론에서 뜻 찾기→좋고 나쁨 가르기 순서, 끝 = line."},
+"M2206#33":{"deliver":null,"transfer":4,"steps":"y","screen_words":"y","leak":0,"fact_errors":0,"auto_fail":[],"notes":"방향부터→같은 뜻 문장 찾기→중심 생각 쪽 정하기, 끝 = line. 주체 역전·범위 과소는 원천 함정 이름이라 허용. open '생태계와 사람은 어떻게 얽혀'는 경계선이나 지문 주제 수준."}},
+"means":{"deliver":null,"transfer":4.0},"open_repeat_scan":"중복 문장 0",
+"pass":false,
+"failing_fragments":[
+{"id":"M2206#26","fragment":"open.pauses[0]","quote":"문장 끝 분사구는 어떻게 읽어요? / 결과 하나로 함께 대기","reason":"open 누설 — 정답 근거 표지(문장 끝 분사구)를 미리 알려 줌","fix":"pause를 일반형으로: '선지 하나를 몇 조각으로 나눠 대요?' 류, 분사구·결과 언급 삭제 (open ability의 '결과'도 '때·곳·누가·무엇'으로)"},
+{"id":"M2206#26","fragment":"transform.cues[2].s[4]","quote":"어긋난 선지는 때 · 곳 · 누가 · 무엇 중 하나를 바꿨다. 선지를 그 넷으로 쪼개 원문 같은 자리에 하나씩 댄다.","reason":"조건 밖 문항 끝맺음은 core+' '+but 이어야 함","fix":"'어긋난 선지는 때 · 곳 · 누가 · 무엇 중 하나를 바꿨다. 선지에 not · never 같은 뒤집는 말이나 반대말 짝이 있으면, 겹친 낱말보다 긍정 · 부정 방향을 먼저 대 본다.'로 교체"}]}

@@ -1,0 +1,21 @@
+{
+  "exam": "M2509",
+  "mode": "light (INBOX 21:15) + 21:40 update: delivery not scored, pass = 0 fail reasons, condition-branch endings count",
+  "sampled": ["M2509#18", "M2509#19", "M2509#26"],
+  "scores": {
+    "M2509#18": {"deliver": null, "transfer": 4, "steps": "y", "screen_words": "y", "leak": 1, "fact_errors": 0,
+      "auto_fail": ["open 누설(답 방향)"],
+      "notes": "R-PURPOSE otherwise [0,1]: 한 일·바랄 일 가르기 → 진짜 부탁 찾기, 끝 = takeaway.line 그대로. open 이 '고맙다는 건 이유일 뿐, 회원 손에 쥐여 주는 건 따로' + '회사가 주는 쪽' 으로 감사(5번)를 지우고 판촉(4번) 방향을 미리 알려 줌."},
+    "M2509#19": {"deliver": null, "transfer": 4, "steps": "y", "screen_words": "y", "leak": 0, "fact_errors": 0, "auto_fail": [],
+      "notes": "R-MOOD otherwise [0,1]: 처음 기분 정하기 → 끝 기분 정하기, 끝 = takeaway.line. open 은 '내 기분이 아니라 Sophie 기분' 수준이라 답 방향 미노출."},
+    "M2509#26": {"deliver": null, "transfer": 4, "steps": "y", "screen_words": "y", "leak": 0, "fact_errors": 0,
+      "auto_fail": ["반복 통념 문장(#28 open 과 같은 '숫자가 있으니 맞다' 통념)"],
+      "notes": "fit 조건 밖 [1,2]: 맞댈 짝 고르기 → 시간 줄 세우기, 끝 = core+' '+branches.but 일치. #26 '숫자가 지문에 있네, 그럼 맞는 말이지' 와 #28 '표에 3 이 있네, 그럼 맞겠지'가 같은 통념. 참고(비표본): #27 '낱말이 다 안내문에 있네, 맞는 말이다' 와 #45 '낱말이 거의 다 있네, 맞는 선지야' 도 같은 통념 반복."}
+  },
+  "means": {"deliver": null, "transfer": 4.0},
+  "pass": false,
+  "failing_fragments": [
+    {"id": "M2509#18", "fragment": "open.cues[0..1]", "quote": "근데 고맙다는 건 편지를 쓴 이유일 뿐이야. 편지가 회원 손에 쥐여 주는 건 따로 있어요. / 회사가 주는 쪽이야, 받는 쪽이야? // 회사가 주는 쪽.", "reason": "open 누설: 감사 목적을 지우고 '회사가 무언가를 준다'(판촉)는 답 방향을 미리 알려 줌", "fix": "open 은 '편지는 앞뒤 인사보다 받는 이에게 시키는 행동이 목적을 정한다'처럼 방법만 말하고, 주는 쪽/쥐여 주는 것 언급을 빼 transform 으로 넘긴다."},
+    {"id": "M2509#26", "fragment": "open.cues[0].s[0]", "quote": "「숫자가 지문에 있네, 그럼 맞는 말이지.」", "reason": "반복 통념: #28 open '「표에 3 이 있네, 그럼 맞겠지.」' 와 같은 통념", "fix": "#26 은 '한 문장에 사건이 둘이면 해가 어느 사건 것인지 섞인다' 같은 인물 글 고유 통념(예: 「같은 문장에 있으니 같은 해겠지」)으로 바꾼다. 같은 이유로 #27/#45 중 하나도 교체."}
+  ]
+}
