@@ -20,18 +20,22 @@ for (const c of crews) {
   for (const e of EX) {
     const f = path.join(D, 'out', `${c}-${e}.json`); if (!fs.existsSync(f)) continue;
     for (const [id, r] of Object.entries(JSON.parse(fs.readFileSync(f, 'utf8')).items)) {
-      const k = key[id]; const t = input[id].type_id; const x = (T[t] ??= { n: 0, defect: 0, correct: 0, evid: 0, allLures: 0, fit: {} });
+      const k = key[id]; const t = input[id].type_id; const x = (T[t] ??= { n: 0, defect: 0, correct: 0, evid: 0, allLures: 0, prec: 0, noLoc: 0, fit: {} });
       x.n++; if (res.defects[id]) { x.defect++; continue; }
       if (Number(r.pick) === Number(k.answer)) x.correct++;
-      const ks = new Set([...(r.evidence_k ?? []), ...(r.steps ?? []).flatMap((s) => s.k ?? [])].map(Number));
-      const loc = [k.locus?.sentence_index ?? []].flat().map(Number);
-      if (loc.some((s) => ks.has(s))) x.evid++;
+      // 열쇠 locus.sentence_index 는 1부터 · 다른 문장 나눔이 섞여 있다(M4B_DIAGNOSIS ⓔ) → locus.quote 를 입력 문장에 대어 0부터 k 로 바꾼다.
+      const qs = [k.locus?.quote ?? []].flat().map((q) => String(q).replace(/[“”"…]/g, '').trim().slice(0, 30)).filter((q) => q.length >= 8);
+      const loc = [...new Set(qs.flatMap((q) => input[id].sentences.filter((s) => s.text.includes(q)).map((s) => s.k)))];
+      if (!loc.length) x.noLoc = (x.noLoc ?? 0) + 1;
+      const ev = [...new Set((r.evidence_k ?? []).map(Number))];
+      if (loc.some((s) => ev.includes(s))) x.evid++;
+      x.prec = (x.prec ?? 0) + (ev.length ? ev.filter((s) => loc.includes(s)).length / ev.length : 0);
       const ls = Object.entries(r.lures ?? {}).filter(([o]) => Number(o) !== Number(r.pick));
       if (ls.length >= 4 && ls.every(([, v]) => v.caught)) x.allLures++;
       if (r.fit) { x.fit[r.fit] = (x.fit[r.fit] ?? 0) + 1; if (r.fit !== '통함') fails.push({ id, type: t, fit: r.fit, why: r.why }); }
     }
   }
-  const sum = Object.values(T).reduce((a, x) => { for (const k of ['n', 'defect', 'correct', 'evid', 'allLures']) a[k] += x[k]; for (const [f, v] of Object.entries(x.fit)) a.fit[f] = (a.fit[f] ?? 0) + v; return a; }, { n: 0, defect: 0, correct: 0, evid: 0, allLures: 0, fit: {} });
+  const sum = Object.values(T).reduce((a, x) => { for (const k of ['n', 'defect', 'correct', 'evid', 'allLures', 'prec', 'noLoc']) a[k] += x[k] ?? 0; for (const [f, v] of Object.entries(x.fit)) a.fit[f] = (a.fit[f] ?? 0) + v; return a; }, { n: 0, defect: 0, correct: 0, evid: 0, allLures: 0, prec: 0, noLoc: 0, fit: {} });
   res.crews[c] = { types: T, total: sum, fails };
 }
 const v2 = res.crews.v2.total; const valid = v2.n - v2.defect;
@@ -43,8 +47,8 @@ const L = ['# M4 — 안 본 시험(holdout)으로 검증', '', '> 생성: `node
   `## 관문 M4: 「새 꼴」 ${res.gate.new_form}/${res.gate.valid} = ${res.gate.pct}% → **${res.gate.pass ? '통과' : '미통과'}** (기준 10% 이하 · 입력 결손 ${Object.keys(res.defects).length}문항 제외)`, '',
   '## 입력 결손(분모에서 뺌)', '', ...Object.entries(res.defects).map(([id, d]) => `- ${id} — ${d}`), '',
   '> 도표 5문항 재풀이(`out/v2-chart.json` · `out/ctrl-chart.json`, DB `csat_item_chart_data` 값): 조회 때 행의 선지별 참/거짓 칸이 함께 보여 **맹검이 아니다** — 수치 대조 기록으로만 두고 이 표와 관문에 넣지 않는다.', '',
-  '## 조별 합계', '', '| 조 | 유효 문항 | 근거 자리 짚음 | 오답 넷 다 거름 | 답 일치 | fit |', '|---|---|---|---|---|---|'];
-for (const c of crews) { const t = res.crews[c].total; const v = t.n - t.defect; L.push(`| ${c} | ${v} | ${pc(t.evid, v)} | ${pc(t.allLures, v)} | ${pc(t.correct, v)} | ${Object.entries(t.fit).map(([k, n]) => `${k} ${n}`).join(' · ') || '—'} |`); }
+  '## 조별 합계', '', '| 조 | 유효 문항 | 근거 짚음(evidence_k · 인용 대조) | 정밀도 | 오답 넷 다 거름 | 답 일치 | fit |', '|---|---|---|---|---|---|---|'];
+for (const c of crews) { const t = res.crews[c].total; const v = t.n - t.defect; L.push(`| ${c} | ${v} | ${pc(t.evid, v)} | ${(t.prec / v).toFixed(2)} | ${pc(t.allLures, v)} | ${pc(t.correct, v)} | ${Object.entries(t.fit).map(([k, n]) => `${k} ${n}`).join(' · ') || '—'} |`); }
 L.push('', '> 주의: v1 · 대조조는 오답 물음을 문항마다 따로 적지 않고 같은 문구로 일괄 채웠다 — 「오답 넷 다 거름」과 v1 의 fit 은 비교 근거로 약하다. 비교는 근거 자리 짚음 · 답 일치로 본다. 답 일치는 기준 검증용 내부 수치(학습자 화면 비노출).', '',
   '## 유형별 (유효 문항 기준 · v2 / v1 / ctrl)', '', '| 유형 | 문항 | 근거 짚음 v2/v1/ctrl | 오답 다 거름 v2 | 답 일치 v2/v1/ctrl | v2 fit |', '|---|---|---|---|---|---|');
 for (const t of Object.keys(res.crews.v2.types).sort()) {
