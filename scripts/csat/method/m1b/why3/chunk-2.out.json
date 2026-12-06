@@ -1,0 +1,202 @@
+[
+ {
+  "n": 20,
+  "item": "M2606#20",
+  "option": "3",
+  "X": "valid",
+  "Y": "valid",
+  "X_reason": "k3은 However 앞 양보이고 계획 수립은 결론 k7과 무관",
+  "Y_reason": "계획 수립은 k3의 확대 — 주장 k7(과도한 걱정 멈춤)과 다름",
+  "ask": "이 선지의 행동 권고가 결론 문장 k7이 요구하는 것인가?"
+ },
+ {
+  "n": 21,
+  "item": "M2506#18",
+  "option": "1",
+  "X": "valid",
+  "Y": "valid",
+  "X_reason": "k1 Welcome back이 기존 채널임을 보여 신규 개설 홍보 불가",
+  "Y_reason": "같은 근거로 신규 개설·홍보와 충돌",
+  "ask": "이 선지의 상황(새 채널)이 첫 인사 문장과 맞는가?"
+ },
+ {
+  "n": 22,
+  "item": "M2306#24",
+  "option": "3",
+  "X": "valid",
+  "Y": "valid",
+  "X_reason": "지문은 협력 팀을 다루며 갈등·인간성 상실은 없음",
+  "Y_reason": "갈등·인간성 상실은 지문에 없는 소재",
+  "ask": "제목의 핵심어(갈등)가 지문의 중심 관계(협력)와 같은가?"
+ },
+ {
+  "n": 23,
+  "item": "M2506#37",
+  "option": "5",
+  "X": "valid",
+  "Y": "valid",
+  "X_reason": "(C) 뒤 (B) For example은 (C) 내용의 예가 아니어서 연결 깨짐",
+  "Y_reason": "(A) Their가 (B) 끝 function을 받게 돼 role 주체(전문가)와 불일치",
+  "ask": "각 단락 첫 지시어·연결사가 바로 앞 단락 끝을 가리키는가?"
+ },
+ {
+  "n": 24,
+  "item": "2024#22",
+  "option": "4",
+  "X": "valid",
+  "Y": "valid",
+  "X_reason": "지문은 긍정 칭찬 응답이 초점, 부정 의견은 k0 일부 소재",
+  "Y_reason": "부정 의견 수용은 초점(칭찬 응답)과 다른 화제",
+  "ask": "선지의 대상(부정 의견)이 결론 k4-5가 다루는 대상인가?"
+ },
+ {
+  "n": 25,
+  "item": "2014A#41",
+  "option": "4",
+  "X": "valid",
+  "Y": "valid",
+  "X_reason": "팀 이동은 실험 조건일 뿐, 결론은 인식(펜스) 조정",
+  "Y_reason": "이적 사례를 권고로 바꿈 — 결론 k13은 인식 조정",
+  "ask": "제목의 행동(팀 바꾸기)을 필자가 결론에서 권하는가?"
+ },
+ {
+  "n": 26,
+  "item": "M2206#40",
+  "option": "4",
+  "X": "valid",
+  "Y": "valid",
+  "X_reason": "k3은 나무 심기를 애국 행위로 '보였다'고 해 조작이라는 평가와 반대",
+  "Y_reason": "manipulation(기만)은 지문에 없는 부정 평가",
+  "ask": "(B) 단어의 평가 방향이 k3 '애국 행위로 여겨짐'과 같은가?"
+ },
+ {
+  "n": 27,
+  "item": "M1809#21",
+  "option": "1",
+  "X": "valid",
+  "Y": "valid",
+  "X_reason": "k5 목적은 유리한 자기관 유지이지 객관적 평가가 아님",
+  "Y_reason": "자기고양을 객관적 평가로 성격을 바꿈",
+  "ask": "선지의 비교 목적이 k5의 '유리한 자기관 유지'와 같은가?"
+ },
+ {
+  "n": 28,
+  "item": "2024#34",
+  "option": "5",
+  "X": "valid",
+  "Y": "valid",
+  "X_reason": "k4-7은 개인적 경험 기준인데 도시 운영 체계로 바꿈",
+  "Y_reason": "개인 이동 경험이 빠진 옆 화제",
+  "ask": "빈칸 내용이 k4 '개인적(personal)' 근거와 맞는가?"
+ },
+ {
+  "n": 29,
+  "item": "M1809#27",
+  "option": "5",
+  "X": "valid",
+  "Y": "valid",
+  "X_reason": "k4는 이메일로 등록하라고 함 — 반대",
+  "Y_reason": "이메일 등록을 부정으로 뒤집음",
+  "ask": "선지의 등록 방법 진술이 k4 Registration 문장과 일치하는가?"
+ },
+ {
+  "n": 30,
+  "item": "M2306#35",
+  "option": "2",
+  "X": "valid",
+  "Y": "valid",
+  "X_reason": "②는 But으로 ①과 대조하며 경쟁자 판단 흐름 유지",
+  "Y_reason": "But 대조가 자연스러워 흐름 안에 있음",
+  "ask": "이 문장이 앞 문장과 같은 화제(경쟁자 판단)를 연결사로 잇는가?"
+ },
+ {
+  "n": 31,
+  "item": "2017#36",
+  "option": "2",
+  "X": "valid",
+  "Y": "valid",
+  "X_reason": "(A) So 결론이 (C) 일반 규칙보다 먼저 와서 순서 역전",
+  "Y_reason": "(A)가 (C) 앞이면 So의 근거가 없음",
+  "ask": "결론 연결사 So 앞에 그 근거 단락이 있는가?"
+ },
+ {
+  "n": 32,
+  "item": "2016#40",
+  "option": "4",
+  "X": "valid",
+  "Y": "valid",
+  "X_reason": "k1은 성과를 끌어내리는 요인이라 positive 아님",
+  "Y_reason": "positive가 틀리고 (B) ignore는 rather than 구조와 반대",
+  "ask": "(A) 단어가 k1이 말한 요인의 성격(외부·하락 압력)과 같은가?"
+ },
+ {
+  "n": 33,
+  "item": "M2209#41",
+  "option": "5",
+  "X": "valid",
+  "Y": "valid",
+  "X_reason": "지문은 실험 설계 오류 방지, 영양·건강 분석 아님",
+  "Y_reason": "영양 심층 분석은 방법론 화제와 다름",
+  "ask": "제목의 화제가 지문의 설명 대상(실험 설계)과 같은가?"
+ },
+ {
+  "n": 34,
+  "item": "M2509#40",
+  "option": "5",
+  "X": "valid",
+  "Y": "valid",
+  "X_reason": "records는 '하나의 메시지 담당'과 어색, complex는 restricted와 다름",
+  "Y_reason": "(B) complex는 k5 restricted와 반대 방향",
+  "ask": "(B) 단어가 k5 'restricted number'와 같은 뜻인가?"
+ },
+ {
+  "n": 35,
+  "item": "2024#40",
+  "option": "3",
+  "X": "valid",
+  "Y": "valid",
+  "X_reason": "지문은 주제별 순차 탐구가 성과를 가능케 한다 — delays는 반대",
+  "Y_reason": "지연은 k0의 방향과 반대",
+  "ask": "(A) 동사의 방향이 k0 'can produce notable work'와 같은가?"
+ },
+ {
+  "n": 36,
+  "item": "2025#20",
+  "option": "3",
+  "X": "valid",
+  "Y": "valid",
+  "X_reason": "k4는 학습과 연결된 게임 개발 — 분배는 둘을 분리",
+  "Y_reason": "분배는 통합 요지와 어긋남",
+  "ask": "선지가 학습·게임을 분리하는가, 결합하는가 — k4와 같은 쪽인가?"
+ },
+ {
+  "n": 37,
+  "item": "2015#40",
+  "option": "3",
+  "X": "valid",
+  "Y": "valid",
+  "X_reason": "temporary는 '확실한 효과' 주장과 다르고 fluctuate는 시간 변동이지 개인 차이 아님",
+  "Y_reason": "(A) temporary가 k1-2의 피할 수 없는 효과와 어긋남",
+  "ask": "(A) 단어가 Plato·Tolstoy가 주장한 효과의 성질(확실·불가피)과 같은가?"
+ },
+ {
+  "n": 38,
+  "item": "M2406#37",
+  "option": "2",
+  "X": "valid",
+  "Y": "valid",
+  "X_reason": "(B) 뒤 (A)의 긍정 해석이 (C) However 전환 없이 붙음",
+  "Y_reason": "(A)의 긍정 기능 설명이 (C)의 제시 이전에 옴",
+  "ask": "(A)의 'loss of face benefits'가 앞에서 긍정 기능이 제시된 뒤에 오는가?"
+ },
+ {
+  "n": 39,
+  "item": "M2109#31",
+  "option": "3",
+  "X": "valid",
+  "Y": "valid",
+  "X_reason": "k4-6은 의미 해석 여부를 말하며 보존은 무관",
+  "Y_reason": "보존은 지문 소재(의미·해석)와 무관",
+  "ask": "빈칸 단어가 바로 뒤 k4 'vehicles of meanings'의 부정과 같은 내용인가?"
+ }
+]

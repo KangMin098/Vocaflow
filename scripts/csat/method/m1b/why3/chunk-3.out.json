@@ -1,0 +1,202 @@
+[
+ {
+  "n": 40,
+  "item": "2017#29",
+  "option": "2",
+  "X": "valid",
+  "Y": "valid",
+  "X_reason": "세 칸 모두 흐름 반대 — 맞음",
+  "Y_reason": "based·forbids·mostly 각각 근거 제시",
+  "ask": "각 칸 낱말을 넣으면 앞뒤 문장 논리가 유지되는가?"
+ },
+ {
+  "n": 41,
+  "item": "M2109#38",
+  "option": "5",
+  "X": "valid",
+  "Y": "valid",
+  "X_reason": "⑤는 일반론 뒤라 this process(배부) 지시 끊김",
+  "Y_reason": "같은 근거, 충분",
+  "ask": "this process가 가리킬 구체 절차가 바로 앞에 있는가?"
+ },
+ {
+  "n": 42,
+  "item": "M2606#37",
+  "option": "2",
+  "X": "valid",
+  "Y": "valid",
+  "X_reason": "iteration은 (C) 끝에서 처음 등장",
+  "Y_reason": "(A) the iteration 지시 대상 없음",
+  "ask": "(A)의 the iteration이 앞 문단에서 이미 나왔는가?"
+ },
+ {
+  "n": 43,
+  "item": "M2606#40",
+  "option": "3",
+  "X": "valid",
+  "Y": "valid",
+  "X_reason": "k2 share out은 분배, conflicts는 일의 보람 아님",
+  "Y_reason": "동일 근거",
+  "ask": "(A)는 일로 나누는 것, (B)는 일에서 얻는 것과 맞는가?"
+ },
+ {
+  "n": 44,
+  "item": "M2606#32",
+  "option": "3",
+  "X": "valid",
+  "Y": "valid",
+  "X_reason": "지문은 외모 묘사 효과, 줄거리 예측 없음",
+  "Y_reason": "옆 화제 — 충분",
+  "ask": "빈칸 내용이 지문의 외모 묘사 논지와 같은 축인가?"
+ },
+ {
+  "n": 45,
+  "item": "M2306#37",
+  "option": "5",
+  "X": "invalid",
+  "Y": "valid",
+  "X_reason": "「위와 같음」 — 내용 없는 이유",
+  "Y_reason": "(C) Actually·leverage는 (A)의 not always bad 뒤에야 성립",
+  "ask": "(C)의 Actually가 뒤집을 주장이 바로 앞에 있는가?"
+ },
+ {
+  "n": 46,
+  "item": "M2309#36",
+  "option": "1",
+  "X": "valid",
+  "Y": "valid",
+  "X_reason": "Then이 앞 단계(수위 상승) 없이 나옴",
+  "Y_reason": "the upper gates·lock 도입(C) 전 등장",
+  "ask": "(A)의 Then·the upper gates가 가리킬 앞 내용이 있는가?"
+ },
+ {
+  "n": 47,
+  "item": "2017#29",
+  "option": "5",
+  "X": "valid",
+  "Y": "valid",
+  "X_reason": "금지 과정 부재면 관점 하나 논리 반전",
+  "Y_reason": "forbids+absence 이중부정이 결론과 충돌",
+  "ask": "absence와 결합한 동사가 one perspective 결론을 낳는가?"
+ },
+ {
+  "n": 48,
+  "item": "M2606#36",
+  "option": "1",
+  "X": "valid",
+  "Y": "valid",
+  "X_reason": "(A) 현대 변화가 근대 연결 (C) 없이 나옴",
+  "Y_reason": "(A) 나열은 (C) engineered out의 구체화",
+  "ask": "(A)의 변화 나열이 받쳐 줄 진술이 앞에 있는가?"
+ },
+ {
+  "n": 49,
+  "item": "2024#31",
+  "option": "1",
+  "X": "valid",
+  "Y": "valid",
+  "X_reason": "해독 vs 의미 해석 대비와 무관",
+  "Y_reason": "동일 근거",
+  "ask": "빈칸이 what it says vs what it means 대비의 한쪽인가?"
+ },
+ {
+  "n": 50,
+  "item": "M2406#23",
+  "option": "2",
+  "X": "valid",
+  "Y": "valid",
+  "X_reason": "지문은 수장고 손해, 관객 혜택 아님",
+  "Y_reason": "관객 이익 언급 없음 — 맞음",
+  "ask": "선지의 관점이 지문의 비판 대상과 같은 방향인가?"
+ },
+ {
+  "n": 51,
+  "item": "M2509#34",
+  "option": "5",
+  "X": "valid",
+  "Y": "valid",
+  "X_reason": "k4 pains만 차용, 빈칸은 But 뒤 사회적 자아 형성",
+  "Y_reason": "동일 근거",
+  "ask": "빈칸이 But 뒤 인용(relative and collective)과 일치하는가?"
+ },
+ {
+  "n": 52,
+  "item": "2025#19",
+  "option": "4",
+  "X": "valid",
+  "Y": "valid",
+  "X_reason": "당황·기쁨 근거 없음, 실제는 확신→실망",
+  "Y_reason": "최종 감정이 실망과 반대",
+  "ask": "처음·끝 감정이 지문 단서(certain/smile disappeared)와 맞는가?"
+ },
+ {
+  "n": 53,
+  "item": "M2406#24",
+  "option": "5",
+  "X": "valid",
+  "Y": "valid",
+  "X_reason": "Yet 앞 도입부 세부를 제목화",
+  "Y_reason": "동일 근거",
+  "ask": "선지가 Yet 이후 요지(접근성 위기)를 담는가?"
+ },
+ {
+  "n": 54,
+  "item": "2020#31",
+  "option": "3",
+  "X": "valid",
+  "Y": "valid",
+  "X_reason": "주관적 낙인 → 가치 적음이어야, 논쟁 적음은 인과 안 맞음",
+  "Y_reason": "과학주의 비판 맥락과 무관 — 충분",
+  "ask": "merely subjective의 결과로 little ___가 자연스러운가?"
+ },
+ {
+  "n": 55,
+  "item": "2020#20",
+  "option": "2",
+  "X": "valid",
+  "Y": "valid",
+  "X_reason": "지문은 규범 내면화를 장애로 봄, 대상도 어른",
+  "Y_reason": "동일 근거",
+  "ask": "선지의 대상·방향이 지문(어른, 규범 탈피)과 같은가?"
+ },
+ {
+  "n": 56,
+  "item": "2017#36",
+  "option": "5",
+  "X": "invalid",
+  "Y": "valid",
+  "X_reason": "선지5는 (A)가 마지막 — 「(A) 마지막 아님」 거짓",
+  "Y_reason": "(C) 일반 규칙이 (B) stage fright 사례 앞에 와 연결 끊김",
+  "ask": "stage fright 다음에 바로 그 사례가 이어지는가?"
+ },
+ {
+  "n": 57,
+  "item": "M2606#36",
+  "option": "5",
+  "X": "valid",
+  "Y": "valid",
+  "X_reason": "(B) 문제 결과 뒤 (A)가 문제 제기로 역행",
+  "Y_reason": "(C)→(B)는 (A) problems 고리 건너뜀",
+  "ask": "(B)의 Lack of activity가 받을 원인 진술이 앞에 있는가?"
+ },
+ {
+  "n": 58,
+  "item": "M2509#32",
+  "option": "1",
+  "X": "valid",
+  "Y": "valid",
+  "X_reason": "논점은 누구 필요(대중 vs 지불자)이지 유지비 아님",
+  "Y_reason": "동일 근거",
+  "ask": "빈칸이 community demand와 대비되는 투자 방향을 담는가?"
+ },
+ {
+  "n": 59,
+  "item": "2015#36",
+  "option": "1",
+  "X": "valid",
+  "Y": "valid",
+  "X_reason": "공장 실험 결과(C) 없이 새 사례로 넘어감",
+  "Y_reason": "(C) the same level 비교 대상이 멀어짐",
+  "ask": "주어진 글의 실험 결과가 바로 이어지는가?"
+ }
+]
