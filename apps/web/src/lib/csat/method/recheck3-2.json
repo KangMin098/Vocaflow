@@ -20,7 +20,7 @@
    "reason": "passage/choices absent from all three allowed input paths"
   }
  ],
- "n": 92,
+ "n": 93,
  "items": [
   {
    "id": "2014A#36",
@@ -2136,6 +2136,41 @@
     "4": {
      "keep": "지문 낱말·소재",
      "change": "부분을 전체로"
+    }
+   },
+   "must_do": [
+    "되풀이되는 말로 중심 화제를 세운다",
+    "선지의 범위·정도가 글과 같은지 잰다"
+   ]
+  },
+  {
+   "id": "2024#24",
+   "type_id": "R-TITLE",
+   "answer_make": {
+    "what": "주장 문장",
+    "how": "바꿔 말하기"
+   },
+   "evidence": {
+    "span": "2~3문장",
+    "place": "뒤",
+    "signal": "대조·전환"
+   },
+   "lure_make": {
+    "1": {
+     "keep": "지문 낱말·소재",
+     "change": "방향"
+    },
+    "2": {
+     "keep": "지문 낱말·소재",
+     "change": "대상"
+    },
+    "3": {
+     "keep": "지문 낱말·소재",
+     "change": "지문 밖 진술"
+    },
+    "4": {
+     "keep": "지문 낱말·소재",
+     "change": "지문 밖 진술"
     }
    },
    "must_do": [
