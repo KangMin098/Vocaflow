@@ -1,0 +1,20 @@
+{
+  "reviewed_sha": "bf04aa1e43c985179c1e5d087448bd90c6defc4e",
+  "sampled": ["2014B#23", "2014B#29", "2014B#31", "2014B#38", "2014B#42", "2014B#44"],
+  "scores": {"2014B#23": 17, "2014B#29": 17, "2014B#31": 10, "2014B#38": 17, "2014B#42": 10, "2014B#44": 16},
+  "mean": 14.5,
+  "min": 10,
+  "causes": {
+    "2014B#31": "open pause (pick-option) asks what customers lost in the phone/saw examples and accepts '제품의 다른 쓰임새' = answer ① (impact other product functions) before any evidence step: open answer-direction leak",
+    "2014B#42": "open pause '빈칸 문장은 어느 편에 서 있을까요?' accepts '우리가 정말 원하는 것' = the blank's answer side (face-to-face encounters) in open: answer-direction leak",
+    "2014B#44": "solid; trap/eliminate lines tie each pronoun to an action, minor repetition of '할아버지예요' endings",
+    "2014B#23/29/38": "facts match input.json (29: 158<170, 205 vs 216, bar 40=40; 38: (C)-(A)-(B)); trap names used mid-cue like 2024#32, no trap-name endings"
+  },
+  "checks": {
+    "lure_trap_name_ending": "none found (all lure long/short final sentences scanned)",
+    "yeoreobun_frame": "FAIL: 여러분 appears exactly once in all 23/23 items, always inside the open 'ability' cue (bar 2024 splits head/ability with varied roles); recurring instruction frame '…여러분이 …(대/적어) 봐요' in 6 items (#26,#27,#30,#31,#39,#45) and tag ', 여러분.' / '여러분, …' in 5 (#29,#32,#36,#37,#42)",
+    "open_leak": "FAIL: #31, #42 (sampled) and #32 (open pause '기술은 어떤 상태여야 할까요?' accepts '조금이라도 있었다' = answer ③ only a subset)"
+  },
+  "pass": false,
+  "problems": "mean 14.5 < 16.0, min 10 < 14; ③ open leaks in open pick-option pauses of #31, #32, #42 (answer direction given before evidence); ② dominant fixed 여러분 slot (open ability cue, 23/23) with repeated '여러분이 … 대 봐요' phrasing (6 items). ① clean."
+}
