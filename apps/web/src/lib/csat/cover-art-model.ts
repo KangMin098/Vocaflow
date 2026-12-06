@@ -180,6 +180,17 @@ export function checkFacts(checks: Record<string, unknown>): { metrics: [string,
   return { metrics, reasons }
 }
 
+/**
+ * 그림 위 글자 자리에 판을 깔아야 하는가 — 일꾼(`cover-art-worker.mjs`)이 checks 맨 위에 남긴 `needsScrim` 이 정본,
+ * 없으면(옛 행) 대비 검사 안쪽 값(`checks.contrast.needsScrim`). 모르면 false.
+ */
+export function coverNeedsScrim(checks: unknown): boolean {
+  if (!checks || typeof checks !== 'object') return false
+  const c = checks as { needsScrim?: unknown; checks?: { contrast?: { needsScrim?: unknown } } }
+  if (typeof c.needsScrim === 'boolean') return c.needsScrim
+  return c.checks?.contrast?.needsScrim === true
+}
+
 /** 표가 없는 오류인가 — 마이그레이션 미적용(42P01 · PostgREST PGRST205). */
 export function isMissingTable(err: { code?: string; message?: string } | null | undefined): boolean {
   if (!err) return false

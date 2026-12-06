@@ -83,3 +83,13 @@ test('보조 함수', () => {
   assert.equal(hamming('ff', '0f'), 4)
   assert.equal(hueDiff(350, 10), 20)
 })
+
+test('실제 글자색(zone.inks)이 있으면 그 색과의 대비로 판정 — 짙은 그림 위 짙은 글자는 needsScrim', async () => {
+  const p = await make('dark.png', 640, 960, [30, 40, 90], { seed: 7 })
+  const zone = { x: 0.1, y: 0.1, w: 0.8, h: 0.2 }
+  const loose = await runChecks(p, { textZones: [zone], askText: no })
+  assert.equal(loose.checks.contrast.needsScrim, false) // 종이색 글자를 가정하면 통과로 보인다
+  const real = await runChecks(p, { textZones: [{ ...zone, inks: ['#1F2A5C', '#4A443E'] }], askText: no })
+  assert.equal(real.checks.contrast.needsScrim, true)
+  assert.ok(real.checks.contrast.zones[0].actual < CONTRAST_MIN)
+})

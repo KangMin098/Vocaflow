@@ -7,10 +7,18 @@
 // 통과 1위를 cover_art_applied 에 provisional=true 로 임시 적용(기존 현재행은 superseded_at) → awaiting_pick.
 // 통과 0 이면 1회 재그리기, 그래도 0 이면 held. 실패는 queued + last_error, 연속 3회면 held.
 //
-// 실행:
-//   node scripts/textbook/cover-art-worker.mjs                 # 상주(동시 2 · 박동 30초)
-//   node scripts/textbook/cover-art-worker.mjs --concurrency 1 --once
-//   node scripts/textbook/cover-art-worker.mjs --dry-run --order <주문.json>   # DB 없이 실제 Codex 로 한 바퀴
+// 검사 맥락: target_key(`series:step`)의 권 → 표지 신원 층의 그림 위 글자 자리(cover.ts artPlateTextZones, 그림 원본
+// 비율 좌표) = textZones · 브랜드 hue(brand-catalog) = brandHue · 같은 브랜드 다른 주문 후보의 phash = siblingsPhash.
+// 결과는 candidates.checks 에 { passed, checks, reasons, needsScrim } 로 남고, 합성(어드민 · 조판)이 needsScrim 을 읽는다.
+// TS(패키지 카탈로그·표지 계산)를 불러오므로 tsx 로 돌린다.
+//
+// 실행(저장소 루트에서):
+//   node_modules/.bin/tsx scripts/textbook/cover-art-worker.mjs                 # 상주(동시 2 · 박동 30초)
+//   node_modules/.bin/tsx scripts/textbook/cover-art-worker.mjs --concurrency 1 --once
+//   node_modules/.bin/tsx scripts/textbook/cover-art-worker.mjs --recheck       # 이미 그린 후보를 다시 그리지 않고 다시 검사만
+//   node_modules/.bin/tsx scripts/textbook/cover-art-worker.mjs --dry-run --order <주문.json>   # DB 없이 실제 Codex 로 한 바퀴
+// --recheck: 교재 권 주문의 모든 후보를 내려받아 runChecks(글자 검출 yes/no 답은 재사용) → checks/passed 갱신 →
+//   통과 1위를 임시 적용(사람이 고른 적용은 건드리지 않는다) · 통과 0 이면 그 주문 held + 사유(다시 그리지 않음).
 // 옵션: --worker-id <id> · --dir <기록 폴더>(기본 scripts/textbook/cover-art-runs) · --poll <초>(기본 15)
 // 환경: CODEX_BIN(없으면 Windows 는 npm 전역 codex.exe, 그 밖은 PATH 의 codex) · DB 는 _bank.mjs serviceDb.
 // 기록: <dir>/codex-runs.jsonl 한 줄(주문 · 회차 · 세션 · 입력/출력 해시 · 걸린 초 · 종료 코드) + <dir>/runs/<run>/ 영수증.
@@ -26,6 +34,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url'
 import {
   PLATES, HEARTBEAT_MS, afterChecks, briefHash, bumpDaily, claimPatch, drawDecision, drawPrompt, drawnPatch,
   failurePatch, isPortrait23, lastRound, orderKey, pngSize, roundOf, sha256, storagePath,
+  afterRecheck, parseVolumeKey, siblingPhashes, storedChecks, storedTextAnswer,
 } from './_cover-art-logic.mjs'
 
 const HERE = path.dirname(fileURLToPath(import.meta.url))
@@ -35,6 +44,7 @@ const arg = (n) => { const i = argv.indexOf(`--${n}`); return i >= 0 ? argv[i + 
 const flag = (n) => argv.includes(`--${n}`)
 
 const DRY = flag('dry-run')
+const RECHECK = flag('recheck')
 const ONCE = flag('once') || DRY
 const CONCURRENCY = Math.max(1, Number(arg('concurrency') ?? 2))
 const POLL_MS = Math.max(5, Number(arg('poll') ?? 15)) * 1000
@@ -136,7 +146,71 @@ async function draw(order, round) {
 async function check(runChecks, file, ctx) {
   if (!runChecks) return null
   const r = await runChecks(file, ctx)
-  return { passed: Boolean(r?.passed), checks: r ?? {} }
+  return { passed: Boolean(r?.passed), checks: storedChecks(r) }
+}
+
+/** 표지 계산(TS) — 권의 신원 층 사양과 브랜드 hue. */
+let geo = null
+async function coverGeometry() {
+  geo ??= Promise.all([
+    import('../../packages/library-pipeline/src/textbook/cover.ts'),
+    import('../../packages/library-pipeline/src/textbook/series-catalog.ts'),
+    import('../../packages/library-pipeline/src/textbook/volume-identity.ts'),
+    import('../../packages/library-pipeline/src/textbook/brand-catalog.ts'),
+    import('../../packages/library-pipeline/src/textbook/series-ink.ts'),
+  ]).then(([cover, cat, ident, brand, ink]) => ({ cover, SERIES: cat.SERIES_CATALOG, volumeIdentityOf: ident.volumeIdentityOf, BRANDS: brand.BRAND_CATALOG, levelInk: ink.levelInk }))
+  return geo
+}
+/** 글자 자리를 재는 표지 폭 — 조판 문서 표지(168)와 같은 계산. */
+const ZONE_WIDTH = 168
+/** 표지 둘째 글자색(--t2 폴백) — cover.ts 와 같은 값. */
+const T2 = '#4A443E'
+
+/** 주문 → 권 사양 · 브랜드 · hue. 교재 권이 아니거나 신원이 없으면 null. */
+async function volumeOf(order) {
+  if (order.target_kind !== 'textbook_volume') return null
+  const k = parseVolumeKey(order.target_key)
+  if (!k) return null
+  const g = await coverGeometry()
+  const s = g.SERIES.find((x) => x.id === k.seriesId)
+  const r = s?.rungs.find((x) => x.step === k.step)
+  const id = s && r ? g.volumeIdentityOf(s, r) : null
+  if (!id) return null
+  // apps/web volume-cover.ts volumeCoverSpec 와 같은 사양.
+  const spec = {
+    brand: id.seriesName, line: `${id.brandName} · ${id.short}`, step: id.n, volume: String(id.n), totalSteps: id.total,
+    schoolBand: id.audiencePrimary, role: id.role, vLevel: id.vLevel, accent: s.accent,
+  }
+  const hue = g.BRANDS.find((b) => b.id === s.brandId)?.hue
+  // 그림 위 글자의 실제 색(cover.ts brandCoverParts): 1줄 이름 = 단계 잉크 · 2줄 낱말·대상 칩 = --t2.
+  const rung = s.accent ? g.levelInk(s.accent, id.vLevel).fill : null
+  const inks = { head: [rung, T2].filter(Boolean), chip: [T2] }
+  return { ...k, brandId: s.brandId, spec, inks, brandHue: typeof hue === 'number' ? hue : undefined, cover: g.cover }
+}
+
+/** runChecks 에 넘길 맥락 — textZones(그림 원본 비율) · brandHue · siblingsPhash. */
+async function checkContext(order, plate, siblings) {
+  const v = await volumeOf(order)
+  if (!v) return { siblingsPhash: siblings ?? [] }
+  const textZones = plate?.width && plate?.height
+    ? v.cover.artPlateTextZones(v.spec, { width: plate.width, height: plate.height }, ZONE_WIDTH).map((z) => ({ ...z, inks: v.inks[z.id] ?? [T2] }))
+    : []
+  return { textZones, brandHue: v.brandHue, siblingsPhash: siblings ?? [] }
+}
+
+/** 같은 브랜드 다른 주문 후보의 phash(DB). */
+async function brandSiblings(db, order) {
+  const v = await volumeOf(order)
+  if (!v) return []
+  const g = await coverGeometry()
+  const sameBrand = new Set(g.SERIES.filter((x) => x.brandId === v.brandId).map((x) => x.id))
+  const { data: os, error } = await db.from('cover_art_orders').select('id, target_key').eq('target_kind', 'textbook_volume')
+  if (error) throw new Error(`주문 읽기: ${error.message}`)
+  const ids = os.filter((o) => o.id !== order.id && sameBrand.has(parseVolumeKey(o.target_key)?.seriesId)).map((o) => o.id)
+  if (!ids.length) return []
+  const { data: cs, error: ce } = await db.from('cover_art_candidates').select('order_id, checks').in('order_id', ids)
+  if (ce) throw new Error(`후보 읽기: ${ce.message}`)
+  return siblingPhashes(cs, order.id)
 }
 
 // ───────────── dry-run: DB 없이 로컬 주문 JSON 으로 한 바퀴 ─────────────
@@ -162,7 +236,7 @@ async function dryRun() {
     say(`회차 ${round}: ${drawn.plates.length}장 · ${drawn.rec.seconds}초 (장당 ${(drawn.rec.seconds / drawn.plates.length).toFixed(1)}초) · 세션 ${drawn.rec.session}`)
     for (const p of drawn.plates) {
       const f = path.join(drawn.receiptDir, `r${round}-plate-${p.plate}.png`)
-      const c = { run_log: { round, plate: p.plate, run: drawn.rec.run }, ...(await check(runChecks, f, { order, round, plate: p.plate })) }
+      const c = { run_log: { round, plate: p.plate, run: drawn.rec.run }, ...(await check(runChecks, f, { order, round, plate: p.plate, ...(await checkContext(order, p, [])) })) }
       c.passed ??= null
       cands.push(c)
       say(`  plate-${p.plate}: ${p.width}x${p.height} ${p.bytes}B sha ${p.sha256.slice(0, 12)} → ${storagePath(order, round, p.plate)} · 검사 ${c.passed == null ? '없음(checking 유지)' : c.passed ? '통과' : '불통과'}`)
@@ -204,13 +278,15 @@ async function main() {
   async function settle(order) {
     if (!runChecks) return
     const cands = await candidatesOf(order.id)
+    const siblings = await brandSiblings(db, order)
     for (const c of cands.filter((x) => x.passed == null)) {
       const tmp = path.join(os.tmpdir(), `cover-art-check-${c.id}.png`)
-      const { data, error } = await db.storage.from('cover-art').download(c.storage_path)
+      const { data, error } = await db.storage.from('cover-art').download(decodeURIComponent(c.storage_path))
       if (error) throw new Error(`내려받기: ${error.message}`)
       fs.writeFileSync(tmp, Buffer.from(await data.arrayBuffer()))
       try {
-        const r = await check(runChecks, tmp, { order, round: roundOf(c), plate: c.run_log?.plate, candidate_id: c.id })
+        const ctx = await checkContext(order, { width: c.width, height: c.height }, siblings)
+        const r = await check(runChecks, tmp, { order, round: roundOf(c), plate: c.run_log?.plate, candidate_id: c.id, ...ctx })
         must(await db.from('cover_art_candidates').update({ passed: r.passed, checks: r.checks }).eq('id', c.id), '검사 기록')
         Object.assign(c, r)
       } finally { fs.rmSync(tmp, { force: true }) }
@@ -265,6 +341,68 @@ async function main() {
       return
     }
     await settle(order)
+  }
+
+  /** 이미 그린 후보를 다시 검사만 한다(그리지 않음). 교재 권 주문 전부. */
+  async function recheckAll() {
+    const orders = must(await db.from('cover_art_orders').select('*').eq('target_kind', 'textbook_volume').order('created_at'), '주문 읽기')
+    const summary = []
+    for (const order of orders) {
+      const cands = await candidatesOf(order.id)
+      if (!cands.length) { say(`${order.target_key}: 후보 없음 — 건너뜀`); continue }
+      const siblings = await brandSiblings(db, order)
+      for (const c of cands) {
+        const tmp = path.join(os.tmpdir(), `cover-art-recheck-${c.id}.png`)
+        const { data, error } = await db.storage.from('cover-art').download(decodeURIComponent(c.storage_path))
+        if (error) throw new Error(`${c.storage_path} 내려받기: ${error.message}`)
+        fs.writeFileSync(tmp, Buffer.from(await data.arrayBuffer()))
+        try {
+          const ctx = await checkContext(order, { width: c.width, height: c.height }, siblings)
+          const reuse = storedTextAnswer(c.checks)
+          const r = await check(runChecks, tmp, { order, round: roundOf(c), plate: c.run_log?.plate, candidate_id: c.id, ...ctx, ...(reuse ? { askText: () => reuse } : {}) })
+          must(await db.from('cover_art_candidates').update({ passed: r.passed, checks: r.checks }).eq('id', c.id), '검사 기록')
+          Object.assign(c, r)
+          const k = r.checks.checks
+          say(`  ${order.target_key} r${roundOf(c)}-p${c.run_log?.plate}: ${r.passed ? '통과' : `탈락(${r.checks.reasons.join(',')})`} · scrim ${r.checks.needsScrim} · 대비 ${k.contrast?.zones?.map((z) => z.actual ?? Math.max(z.paper, z.ink)).join('/')} · hue ${k.hue?.hue}/${k.hue?.brandHue} · 닮음 ${k.similarity?.nearest}`)
+        } finally { fs.rmSync(tmp, { force: true }) }
+      }
+      const next = afterRecheck(cands)
+      const cur = must(await db.from('cover_art_applied').select('id, candidate_id, provisional').eq('target_kind', order.target_kind).eq('target_key', order.target_key).is('superseded_at', null), '현재 적용 읽기')
+      const picked = cur.find((a) => a.provisional === false)
+      const t = nowIso()
+      const writes = { applied_insert: 0, applied_superseded: 0, order_update: 0 }
+      if (picked) {
+        say(`${order.target_key}: 사람이 고른 적용 있음 — 적용·상태는 건드리지 않음`)
+      } else {
+        if (next.action === 'apply') {
+          if (!(cur.length === 1 && cur[0].candidate_id === next.candidate.id)) {
+            if (cur.length) { must(await db.from('cover_art_applied').update({ superseded_at: t }).eq('target_kind', order.target_kind).eq('target_key', order.target_key).is('superseded_at', null), '기존 적용 내리기'); writes.applied_superseded = cur.length }
+            must(await db.from('cover_art_applied').insert({ target_kind: order.target_kind, target_key: order.target_key, candidate_id: next.candidate.id, provisional: true }), '임시 적용')
+            writes.applied_insert = 1
+          }
+        } else if (cur.length) {
+          // 탈락한 그림을 표지에 남기지 않는다 — 코드 표지로 돌아간다.
+          must(await db.from('cover_art_applied').update({ superseded_at: t }).eq('target_kind', order.target_kind).eq('target_key', order.target_key).is('superseded_at', null), '탈락 적용 내리기')
+          writes.applied_superseded = cur.length
+        }
+        must(await db.from('cover_art_orders').update({ status: next.status, updated_at: t, claimed_by: null, claimed_at: null, hold_reason: next.hold_reason ?? null }).eq('id', order.id), '상태 갱신')
+        writes.order_update = 1
+      }
+      summary.push({ key: order.target_key, action: next.action, status: picked ? order.status : next.status, candidate: next.candidate?.id ?? null, passed: cands.filter((c) => c.passed).length, total: cands.length, needsScrim: next.candidate ? next.candidate.checks.needsScrim : null, hold: next.hold_reason ?? null, writes })
+      say(`${order.target_key}: ${next.action} → ${next.status}${next.hold_reason ? ` (${next.hold_reason})` : ''}`)
+    }
+    fs.mkdirSync(DIR, { recursive: true })
+    const out = path.join(DIR, `recheck-${nowIso().replace(/[:.]/g, '-')}.json`)
+    fs.writeFileSync(out, JSON.stringify(summary, null, 2))
+    say(`재검사 기록 ${out}`)
+  }
+
+  if (RECHECK) {
+    if (!runChecks) throw new Error('--recheck: 검사 모듈(cover-art-checks.mjs)이 없다')
+    await recheckAll()
+    clearInterval(hb)
+    await beat('recheck done')
+    return
   }
 
   // checking 에 남은 주문(검사 모듈이 나중에 생긴 경우)도 정리한다.

@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest'
 import {
   checkFacts,
   countStates,
+  coverNeedsScrim,
   isMissingTable,
   judgeCoverCell,
   volumeTargetKey,
@@ -83,5 +84,14 @@ describe('보조 판정', () => {
     expect(isMissingTable({ code: 'PGRST205', message: "Could not find the table 'public.cover_art_orders'" })).toBe(true)
     expect(isMissingTable({ code: '23505', message: 'duplicate key' })).toBe(false)
     expect(isMissingTable(null)).toBe(false)
+  })
+})
+
+describe('coverNeedsScrim — 표지 합성이 읽는 판 깔기 값', () => {
+  it('일꾼이 위에 남긴 값이 정본, 없으면 대비 검사 안쪽 값, 모르면 false', () => {
+    expect(coverNeedsScrim({ needsScrim: true, checks: { contrast: { needsScrim: false } } })).toBe(true)
+    expect(coverNeedsScrim({ passed: true, checks: { contrast: { needsScrim: true } } })).toBe(true)
+    expect(coverNeedsScrim({ passed: true, checks: {} })).toBe(false)
+    expect(coverNeedsScrim(null)).toBe(false)
   })
 })

@@ -311,3 +311,6 @@ scripts/csat/map/v62/data/local/
 scripts/source-fit/work/
 scripts/source-order/work/
 scripts/source-genre/work/
+
+# 표지 그림 판 일꾼 실행 기록(그림·로그 — 커밋하지 않는다)
+scripts/textbook/cover-art-runs/

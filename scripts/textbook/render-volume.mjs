@@ -960,7 +960,28 @@ const colophon = buildColophon({
 // 스크립트 최상위 스코프에 있으면 **임포트가 안 돼 회귀를 못 붙인다** — 판형·인쇄 규칙·
 // 활자 스케일·판권면이 맞는지 확인하려면 사람이 이걸 돌리는 수밖에 없었다.
 // 이제 스크립트는 DB 에서 모아 온 값을 넘기기만 하고, 문서의 모양은 저쪽이 책임진다.
+// 표지 그림 판 — cover_art_applied 의 현재 그림(+ 검사의 needsScrim). 없거나 못 읽으면 코드 표지(폴백).
+let artPlate = null
+if (identity && rung) {
+  const key = `${SERIES}:${rung.step}`
+  const ap = await db.from('cover_art_applied').select('candidate_id').eq('target_kind', 'textbook_volume')
+    .in('target_key', [key, encodeURIComponent(key)]).is('superseded_at', null).limit(1)
+  const candId = ap.data?.[0]?.candidate_id
+  if (ap.error) console.log(`표지 그림 판 읽기 실패 — 코드 표지로: ${ap.error.message}`)
+  else if (candId) {
+    const c = await db.from('cover_art_candidates').select('storage_path, checks').eq('id', candId).maybeSingle()
+    if (c.data) {
+      const ck = c.data.checks ?? {}
+      artPlate = {
+        url: db.storage.from('cover-art').getPublicUrl(decodeURIComponent(c.data.storage_path)).data.publicUrl,
+        needsScrim: typeof ck.needsScrim === 'boolean' ? ck.needsScrim : ck.checks?.contrast?.needsScrim === true,
+      }
+    }
+  }
+  console.log(`표지 그림 판  ${artPlate ? `있음 · needsScrim ${artPlate.needsScrim}` : '없음 — 코드 표지'}`)
+}
 const html = renderVolumeDocument({
+  artPlate,
   colophon,
   step: rung?.step ?? null,
   schoolBand: rung?.schoolBand ?? null,

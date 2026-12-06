@@ -265,3 +265,49 @@ Vocaflow 153 과 기존 #2E7D5A · #8B5CF6 · #B5803A 는 바꾸지 않았다. `
 - 눈으로 본 것: Keystone 처럼 긴 브랜드 줄은 꼬리표와 바짝 붙는다(글자를 줄여 넘치지는 않는다).
 
 회귀: `src/textbook` 92 파일 · 1,881 통과 · library-pipeline `tsc` 오류 0.
+
+## 결과 3 — 통합 · 첫 권 (REVIEW-3 · 2026-12-06)
+
+**1~5 반영** (커밋 `5eec128f9` · `436506533`)
+- 표지 깊이 = V(V1 옅음 → V8 짙음, `levelInk`) · 브랜드 기하 표식 15(`brand-marks.ts`) · 견본 15 + `shelf.png` · `shelf-gray.png` 재촬영.
+- 대상 표기는 브랜드 독자 먼저(`volumeAudience`): 기본 50 · 선행 17 · 최상위 9. 「1등급」은 DB 눈금에 없어 쓰지 않았다.
+- Dot Phonics 재고는 조판기 빌더를 실제로 돌려 센다(`generated-inventory.ts`): rhyme 470 · word_meaning 805 · spell_blank 528 = 1,803(해설 1,803) → 「찍으면 됨」.
+- 웹 매대 표지는 `volumeCoverSpec` 한 경로 · 영상 묶음은 출고 시리즈만(`video-bundle-series.ts`). V5·V6 지문 길이 창과 대기 SQL 은 손대지 않았다.
+- 한 권짜리 시리즈 사다리 막대 NaN(화면 확인에서 발견) 수정 · 전 표지 NaN 0 회귀.
+
+**6 로컬 통합** — `Vocaflow-main-serving` main 에 `a5fa56596` · `c66ba9fa6` · `f07199077`(잠금 → 검증 SHA `--no-ff` → 해제, push 없음). 다른 세션 미커밋 변경은 그대로 두었다. 충돌은 main 의 미추적 사본 3개(README · WORKORDER · portfolio.json — 브랜치 판의 부분집합)뿐이라 scratchpad 로 옮기고 병합했다.
+
+화면(관리자 검수 계정 실로그인, `shots/screens/` 8장):
+- `/admin/csat/catalog` — 학교급 → 브랜드 → 시리즈, V 열, 칸마다 「n권 · 기본/선행/최상위」. 시리즈 31 = 새 28 + 기존 3. 「냈음」은 기존 19권뿐, Dot Phonics 「찍으면 됨」.
+- `/new` · `/blueprint` 정상. `/covers` 정상(아래 결과 4).
+- 학습자 서가(비로그인 · 로그인 · 390) — 보이는 시리즈는 Vocaflow Reading · Vocab · Syntax 셋뿐. 안 낸 새 시리즈가 쏟아지지 않는다. 콘솔 오류 0.
+
+**7 첫 권 조판 — BLOCKED(게이트)**
+- 안 낸 상태로 찍는 길은 있다: `textbook_volume_renders.status = 'rendered'`(마이그레이션 20260923060200 설계). 그런데 조판기가 상태를 안 실어 컬럼 기본값 `published` 가 들어가려다 제약에 걸렸고, 카탈로그는 기록만 있으면 「냈음」으로 셌다. 둘 다 고쳤다 — 새 권은 `rendered`, 「냈음」은 `published` 만.
+- 다섯 권 모두 조판 전 발행 게이트(3인 검수)에서 멈췄다. `--allow-defects` 는 쓰지 않았다. DB `textbook_volume_renders` 쓰기 0.
+
+| 권 | V | 막은 것 |
+|---|---|---|
+| Dot Spelling 2 | V2 | 3인 검수 0/30 — 즉석 생성 문항이라 검수 표에 넣을 경로가 없다 · 유형 2(시중 4) |
+| Kite Grammar 4 | V4 | 3인 검수 0/60 · 유형 3(시중 4) |
+| Keystone Grammar 2 | V5 | 3인 검수 0/60 · 유형 3(시중 9) · 표기 결함 1/40 |
+| Summit Logic 1 | V6 | 3인 검수 0/60 · 유형 3(시중 9) |
+| Zenith Voca 1 | V7 | 3인 검수 0/60 · implication 유형 전량 탈락 · 표기 결함 1/40 |
+
+조판물이 없어 「들어간 유형 · 소재 나이 적합성 · 다른 시리즈와 겹침률」은 실측하지 못했다. 푸는 길: 네 권은 `item-review-drain-export.mjs --series <id> --band <V>` 로 3인 검수 드레인, Dot 은 생성형 문항의 검수 경로 결정이 먼저. 게이트 로그 `first-volumes/*.log`.
+
+## 결과 4 — 표지 이미지 공정 (COVER-IMAGE-WORKORDER · 2026-12-06)
+
+- **Codex** `codex-cli 0.169.0` 내장 이미지 도구(구독 · API 키 없음). 견본 15주문 × 3장 = 45장, 동시 2로 약 18분 · 장당 약 34초 · 종료 코드 전부 0 · 한도 미도달.
+- **DB**(개발 · 2026-12-06 대화 승인 · SHA `1bc7c120…14c14f`): `cover_art_orders` · `candidates` · `applied` · `workers` + 공개 버킷 `cover-art`.
+- **한 바퀴**: 주문 → 일꾼(Codex) → 자동 검사 → 임시 적용까지 사람 손 없이 돌았다(어드민 `shots/screens/admin-covers-live.png` — 적용됨(임시) · 오늘 45장 · 박동).
+- **그림은 Codex, 글자는 코드**: 45장 모두 그림 속 글자 「NO」. 그림이 없거나 탈락하면 코드 표지(폴백 바이트 동일 · 2,052장 해시). 기존 19권 지문 `8ded9c49` · legacy lock 불변, 19권은 「보류(개정 결정 필요)」.
+- **검사 결함과 재검사**: 첫 회차는 일꾼이 글자 자리 · 브랜드 hue · 형제 해시를 안 넘겨 대비 · 색 · 닮음이 돌지 않았다(45/45 통과). 결선 후 재검사(다시 그리지 않음): 통과 41 · 탈락 4(전부 색 이탈 — Pebble 1, Compass 3). **Compass Reading 1 은 held**(코드 표지). 판(scrim) 필요 18장 — 고등·수능 5 브랜드는 실제 글자색 대비 1.03~3.3.
+- **견본** `shots/covers-art/` 15장 + `shelf.png` · `shelf-gray.png`.
+  - 신원 층 읽힘: Sprout · Nest · Pebble · Kite · Summit · (판을 깐) Axis · Prime · Apex · Zenith · Sprint.
+  - 대상 칩이 무늬에 묻힘(검사가 못 잡음): Dot · Acorn · Keystone · Anchor — 평균 휘도만 재서 밝고 무늬 많은 그림이 통과한다.
+  - 인상: Pebble · Dot 은 브랜드답다. Apex · Summit · Acorn · Compass 는 AI 스톡 풍경 느낌. Zenith 는 그림 판이 사실상 비어 있다. 고등·수능 다섯이 모두 어두운 판이라 판 사각형이 투박하다.
+- **검수 세션이 정할 것**(나머지 61권 전에): ① 고등·수능 문법의 명도 규칙(어두운 전면 금지 · 윗면 1/3 밝게) ② 대상 칩 자리에 항상 판을 깔지, 무늬 정도 검사를 더할지 ③ Compass · Pebble 색 규칙 ④ AI 상투 4 브랜드의 소재 범위.
+- **플랫폼 표지 목록**: `cover-inventory.md`. 도서는 그림이 전혀 없는 발행 24권부터(이번엔 미적용). 기존 결정 `reader-first-20261203` 으로 원본 표지가 있는 315권의 화면 표지를 생성 그림이 이미 덮고 있다 — 8절 「원본 표지 도서는 바꾸지 않는다」와 어긋나 보고만 한다. 도서 그림 문법은 서가 8개 단위 제안.
+- **일꾼 재시작**: 저장소 루트에서 `node_modules/.bin/tsx scripts/textbook/cover-art-worker.mjs --concurrency 2`(상주) · `--once` · `--recheck` · `--dry-run --order <json>`. 기록 `scripts/textbook/cover-art-runs/`(커밋 안 함). 지금은 떠 있지 않다.
+- **못 한 것**: 나머지 61권(검수 메모 대기) · 도서 쪽 화면 배선 · 썸네일(sharp 없음) · 닮음 검사 실측(견본이 브랜드당 1건).
