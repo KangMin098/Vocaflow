@@ -10,7 +10,13 @@ import { fileURLToPath } from 'node:url';
 const D = path.dirname(fileURLToPath(import.meta.url));
 const HOLD2 = new Set(['2023', 'M2409', '2018']);
 const HOW60 = new Set(['R-BLANK', 'X-BLANK', 'R-GIST', 'R-TOPIC', 'R-TITLE', 'X-TITLE', 'R-SUMMARY']);
-const vocab = JSON.parse(fs.readFileSync(path.join(D, 'vocab-m1b.label.json'), 'utf8'));
+const vocab = JSON.parse(fs.readFileSync(path.join(D, process.env.M1B_VOCAB ?? 'vocab-m1b-v2.label.json'), 'utf8'));
+// 11:45 4-②: 정말 한 꼴이면 문항 12개 근거 — single_form_evidence(≥12 id)가 있는 (유형, 낱말)은 한 값 비율 관문에서 뺀다.
+const FULL = JSON.parse(fs.readFileSync(path.join(D, (process.env.M1B_VOCAB ?? 'vocab-m1b-v2.label.json').replace('.label', '')), 'utf8'));
+const EXEMPT = new Set();
+for (const [f, fd] of Object.entries(FULL.fields)) for (const [w, wd] of Object.entries(fd.words ?? {})) { const e = wd?.single_form_evidence; if (!e) continue;
+  if (Array.isArray(e.items)) { if (e.items.length >= 12) for (const t of wd.types ?? Object.keys(fd.by_type ?? {})) EXEMPT.add(`${t}|${f}|${w}`); }
+  else for (const [t, x] of Object.entries(e)) if ((x?.items?.length ?? 0) >= 12) EXEMPT.add(`${t}|${f}|${w}`); }
 const TRUE_V = new Set(vocab.fields.lures.true_statement_values);
 const BANDS = [[18, 24], [29, 30], [31, 34], [35, 40], [41, 45]];
 const band = (n) => { const b = BANDS.find(([a, z]) => n >= a && n <= z); return b ? `${b[0]}~${b[1]}` : '25~28'; };
@@ -87,7 +93,7 @@ function judge(T) {
       const denom = f === 'must_do' ? s.items * 2 : d.n; // must_do: (문항×조) 중 그 낱말이 주에 나온 비율
       const share = pct(c, denom); top[f] = { value: v, share, values: Object.keys(d.v).length };
       const lim = f === 'lures' ? 15 : f === 'how' && HOW60.has(t) ? 60 : 70;
-      if (share > lim && !(t === 'R-GRAMMAR' || t === 'R-CHART' || t === 'R-NOTICE')) fails.push(`${f} 한 값 ${share}>${lim}`);
+      if (share > lim && !EXEMPT.has(`${t}|${f}|${v}`) && !(t === 'R-GRAMMAR' || t === 'R-CHART' || t === 'R-NOTICE')) fails.push(`${f} 한 값 ${share}>${lim}`);
     }
     out[t] = { items: s.items, agree: agreeOut, top, overlap_items: s.overlap, other_labels: s.other, fails, band: Object.fromEntries(Object.entries(s.band).map(([b, x]) => [b, { items: x.items, must_do_top: Object.entries(x.must_do).sort((p, q) => q[1] - p[1]).slice(0, 3), lures_top: Object.entries(x.lures).sort((p, q) => q[1] - p[1]).slice(0, 3) }])) };
   }
@@ -98,13 +104,14 @@ function judge(T) {
 let defaults = 0, unknown = 0;
 const names = new Set(['entry', 'must_do', 'how', 'lures', 'signal'].flatMap((f) => Object.keys(vocab.fields[f].words ?? {})));
 for (const f of ['where', 'settle']) for (const k of Object.keys(vocab.fields.entry[f] ?? {})) names.add(k);
-const LA = load('label-A'), LB = load('label-B');
+const LP = process.env.M1B_LABEL ?? 'label'; // label(v1 라벨) · label2(v2 라벨)
+const LA = load(`${LP}-A`), LB = load(`${LP}-B`);
 for (const L of [...Object.values(LA), ...Object.values(LB)]) for (const it of Object.values(L.items)) {
   if (JSON.stringify(it).includes('type_default')) defaults++;
   for (const f of ['how', 'signal']) for (const v of alls(it[f])) if (v !== UNV && !String(v).startsWith('기타') && !names.has(v)) unknown++;
 }
 
-const res = { files: { A: Object.keys(LA).length, B: Object.keys(LB).length }, excluded_holdout2: [...HOLD2], type_defaults: defaults, unknown_values: unknown, by_type: judge(run(LA, LB)) };
+const res = { vocab: process.env.M1B_VOCAB ?? 'vocab-m1b-v2.label.json', exempt: [...EXEMPT], files: { A: Object.keys(LA).length, B: Object.keys(LB).length }, excluded_holdout2: [...HOLD2], type_defaults: defaults, unknown_values: unknown, by_type: judge(run(LA, LB)) };
 const L0A = load('label0-A'), L0B = load('label0-B');
 if (Object.keys(L0A).length) {
   const cmp = (X, Y) => { const T = run(X, Y, { exclHold: false }); let s = 0, n = 0; for (const t of Object.values(T)) for (const [, l, k] of Object.values(t.fields)) { s += l; n += k; } return pct(s, n); };
