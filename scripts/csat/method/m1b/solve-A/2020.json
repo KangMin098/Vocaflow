@@ -1,0 +1,428 @@
+{
+ "exam": "2020",
+ "crew": "A",
+ "solver": "claude-opus-5-5",
+ "items": {
+  "2020#18": {
+   "steps": [
+    {"see": "2문장 However 뒤 야간 소음 불만", "judge": "앞의 공원 칭찬은 도입이고 문제는 밤 소음이다", "k": [1, 2], "essential": true},
+    {"see": "5문장 관리자에게 'take measures to prevent the noise'", "judge": "요청 행위 = 소음 방지 대책 촉구", "k": [4, 5], "essential": true}
+   ],
+   "answer_relation": "4~5문장의 요청(조치 요구)을 '촉구하려고'라는 목적 진술로 옮겼다.",
+   "decisive_marker": "I ask you to take measures",
+   "lures": {
+    "1": {"why": "애완견 관련 상식 화제(예방 접종)를 끌어옴 — 지문 어디에도 접종 언급 없음", "k": [1]},
+    "2": {"why": "'at night'만 겹치게 하고 행위를 '문의'로 바꿈 — 필자는 이용 시간이 아니라 소음 대책을 요구", "k": [2, 5]},
+    "4": {"why": "1문장의 공원 개장 사실을 홍보 목적으로 오독 — 필자는 거주민이지 홍보자가 아님", "k": [0]},
+    "5": {"why": "아파트 내 규정이라는 옆 화제로 이동 — 대상은 공원 관리자", "k": [5]}
+   },
+   "hard": ""
+  },
+  "2020#19": {
+   "steps": [
+    {"see": "앞부분 looking forward, enthusiastically, first to board", "judge": "출발 시 들뜬 기대(excited)", "k": [1, 3, 4], "essential": true},
+    {"see": "6문장 however 이후 nothing but fields, 'boring fields', sigh", "judge": "기대와 달라 실망", "k": [6, 8, 9, 10], "essential": true}
+   ],
+   "answer_relation": "기대 행동 묘사와 한숨·불평을 각각 감정 형용사 excited와 disappointed로 이름 붙였다.",
+   "decisive_marker": "however",
+   "lures": {
+    "2": {"why": "처음은 무관심이 아니라 열성, 끝은 흥분이 아니라 실망 — 방향을 뒤집음", "k": [3, 10]},
+    "3": {"why": "끝 감정을 지루함·실망보다 훨씬 강한 공포로 과장", "k": [7, 9]},
+    "4": {"why": "끝이 안도가 아님 — 기대 붕괴에 한숨", "k": [10]},
+    "5": {"why": "처음 걱정의 근거 없음, 끝도 자신감과 반대", "k": [1, 10]}
+   },
+   "hard": ""
+  },
+  "2020#20": {
+   "steps": [
+    {"see": "0~4문장 어른이 놀이를 막는 걱정·규범", "judge": "문제 = 규범 때문에 어른이 놀지 못함", "k": [0, 2, 4], "essential": true},
+    {"see": "5문장 'give yourself permission to improvise'", "judge": "결론 명령문 = 스스로 자유롭게 놀도록 허락하라", "k": [5], "essential": true}
+   ],
+   "answer_relation": "마지막 명령문(허락하라)과 앞의 규범 장애를 묶어 '규범에 얽매이지 말고 놀라'로 당위화했다.",
+   "decisive_marker": "The thing is this",
+   "lures": {
+    "2": {"why": "규범 내면화를 장애로 본 지문과 방향 반대 — 아동 교육으로 대상도 바꿈", "k": [2, 3]},
+    "3": {"why": "창의성 극대화·문화 조성이라는 사회적 차원을 얹음 — 지문은 개인의 허락", "k": [5]},
+    "4": {"why": "'시선 의식하지 말라'만 겹치고 목적을 '목표 달성'으로 바꿔 놀이와 반대 방향", "k": [4]},
+    "5": {"why": "프로그램 비중이라는 지문에 없는 제도 장치를 끌어옴", "k": [5]}
+   },
+   "hard": ""
+  },
+  "2020#21": {
+   "steps": [
+    {"see": "6~8문장 지식 없이 창의적 사용만 강조 → great improvisers, no depth", "judge": "대상 집단 = 지식 없는 즉흥가", "k": [6, 7, 8], "essential": true},
+    {"see": "10문장 'appearance of jamming', know nothing", "judge": "air guitar = 겉으로만 연주하는 흉내 → 근거 없는 창의성 과시", "k": [10, 11], "essential": true}
+   ],
+   "answer_relation": "'겉모습은 잼, 실은 무지'를 '확고한 지식에 뿌리내리지 않은 겉보기 창의성'으로 풀었다.",
+   "decisive_marker": "appearance of jamming",
+   "lures": {
+    "2": {"why": "'in-depth knowledge'를 넣어 지문(지식 없음)과 정반대", "k": [8]},
+    "3": {"why": "재능+확고한 지식 = 지문이 말한 이상적 결합이지 비판 대상이 아님", "k": [0, 8]},
+    "4": {"why": "air guitar를 실제 음악 공연으로 문자 그대로 읽음 — 비유 무시", "k": [11]},
+    "5": {"why": "경험 습득·창의성 향상이라는 긍정 서술 — 비판 맥락과 반대", "k": [10]}
+   },
+   "hard": "비유 표현을 문자대로 읽지 않고 앞 문장의 대상 집단으로 환원해야 함"
+  },
+  "2020#22": {
+   "steps": [
+    {"see": "0문장 양 세기 욕구가 문자의 'driving force'", "judge": "경제적 동기가 문자를 낳았다는 주장 제시", "k": [0], "essential": true},
+    {"see": "1~6문장 거래 기록·영수증 더미", "judge": "고대 문자 기록은 경제 활동이 주도 — 주장 반복 확인", "k": [1, 2, 5, 6], "essential": true}
+   ],
+   "answer_relation": "'양 세기 욕구'라는 구체 사례를 '경제 활동'으로 일반화하고 driving force를 '원동력'으로 옮겼다.",
+   "decisive_marker": "driving force",
+   "lures": {
+    "1": {"why": "4문장(문학을 못 남긴 문명)의 부수 사실을 요지로 올림", "k": [4]},
+    "2": {"why": "prophets/profits 말장난을 거꾸로 읽음 — 지문은 상업 기록이 먼저", "k": [3]},
+    "3": {"why": "경제→문명 발달 수준 결정이라는 인과를 새로 얹음 — 지문은 기록의 원인만 말함", "k": [1]},
+    "4": {"why": "고전 문학 경유라는 반대 경로 — 지문은 상업 기록 경유", "k": [4, 6]}
+   },
+   "hard": ""
+  },
+  "2020#23": {
+   "steps": [
+    {"see": "3~4문장 유전·발달·학습 기여, 상호작용 'highly complex'", "judge": "도덕 발달 = 유전·환경의 복잡한 상호작용", "k": [3, 4], "essential": true},
+    {"see": "7~8문장 nature versus nurture는 무의미, 'nature through nurture'", "judge": "대립 구도 부정 → 상호작용이 핵심", "k": [7, 8], "essential": true}
+   ],
+   "answer_relation": "4·7·8문장의 '복잡한 상호작용'과 도덕 발달 화제를 합쳐 명사구로 압축했다.",
+   "decisive_marker": "highly complex",
+   "lures": {
+    "2": {"why": "지문이 무의미하다고 부정한 'nature versus nurture' 구도를 주제로 세움", "k": [7]},
+    "3": {"why": "아동 도덕 교육 필요성이라는 당위를 얹음 — 지문은 발달 기제 서술", "k": [0, 2]},
+    "4": {"why": "유전자 진화 연구의 어려움으로 화제 이동 — 9문장 부수 언급을 확대", "k": [9]},
+    "5": {"why": "문화적 관점 하나만 택함 — 지문은 유전·환경 결합", "k": [5]}
+   },
+   "hard": ""
+  },
+  "2020#24": {
+   "steps": [
+    {"see": "2문장 Elton 가설: 다양성 → 침입 어려움", "judge": "핵심 주장 = 다양성이 침입에 저항", "k": [2], "essential": true},
+    {"see": "3~5문장 음의 관계와 기제(빈 틈새 감소·자원 완전 사용·안정)", "judge": "주장이 기제로 뒷받침됨", "k": [3, 4, 5], "essential": true}
+   ],
+   "answer_relation": "'다양성이 침입을 어렵게 한다'를 'Guardian'이라는 은유와 'Diversity Resists Invasion'으로 바꿨다.",
+   "decisive_marker": "more difficult to invade",
+   "lures": {
+    "1": {"why": "빈 틈새는 침입을 돕는 것 — 지문(빈 틈새 감소가 방어)과 반대 명령", "k": [4]},
+    "3": {"why": "종 빈약 생태의 필요 — 지문은 종 풍부 쪽을 지지", "k": [5]},
+    "4": {"why": "검증의 어려움 — 지문은 실험이 음의 관계를 자주 관찰했다고 함", "k": [3]},
+    "5": {"why": "경쟁이 많을수록 덜 안전 — 지문은 더 안정", "k": [4, 5]}
+   },
+   "hard": ""
+  },
+  "2020#25": {
+   "steps": [
+    {"see": "선지 ④ 농촌 미보급 비율 '20 percentage points lower'", "judge": "③의 1997 농촌 미보급 36%에서 20%p 감소면 16% — 도표 수치와 대조 필요", "k": [3, 4], "essential": true},
+    {"see": "②·③·⑤ 수치의 상호 정합", "judge": "다른 선지 수치는 서로 모순 없음 — 도표 없이 ④가 불일치임을 확정할 수 없음", "k": [2, 3, 5], "essential": false}
+   ],
+   "answer_relation": "도표의 농촌 미보급 감소 폭을 다른 수치(20%p)로 바꿔 서술했다.",
+   "decisive_marker": "20 percentage points",
+   "lures": {
+    "1": {"why": "전체 보급률 차이 11%p — 도표 수치 대조 필요(자료 없음)", "k": [1]},
+    "2": {"why": "농촌 80% 미만·도시 90% 초과 — ③의 64%·95%와 정합", "k": [2, 3]},
+    "3": {"why": "1997 수치 직접 읽기 — ⑤의 5%와 정합", "k": [3, 5]},
+    "5": {"why": "도시 5%→3% — ③과 정합, 도표 대조 필요", "k": [5]}
+   },
+   "hard": "도표 자료가 입력에 없어 수치 대조를 할 수 없음 — 선지 간 정합으로만 추정, 정답 확정은 주어진 답에 의존"
+  },
+  "2020#26": {
+   "steps": [
+    {"see": "선지 ⑤ '행운을 가져온다'", "judge": "7문장은 'could result in misfortune' — 불운", "k": [7], "essential": true},
+    {"see": "①~④를 0~4문장과 대조", "judge": "모두 일치", "k": [0, 2, 3, 4], "essential": false}
+   ],
+   "answer_relation": "7문장의 '불운을 부른다'를 '행운을 가져온다'로 반대로 바꿨다.",
+   "decisive_marker": "misfortune",
+   "lures": {
+    "1": {"why": "0문장 'residing in the Nile River Valley'와 일치", "k": [0]},
+    "2": {"why": "2문장 'various terms related to cattle'와 일치", "k": [2]},
+    "3": {"why": "3문장과 일치", "k": [3]},
+    "4": {"why": "4문장 'commonest daily foods… dairy'와 일치", "k": [4]}
+   },
+   "hard": ""
+  },
+  "2020#27": {
+   "steps": [
+    {"see": "선지 ③ '직접 방문 제출'", "judge": "2문장 'submitted by email' — 이메일 제출", "k": [2], "essential": true}
+   ],
+   "answer_relation": "이메일 제출 조건을 방문 제출로 바꿨다.",
+   "decisive_marker": "by email",
+   "lures": {
+    "1": {"why": "0문장 신제품 녹차 포장 상자 디자인과 일치", "k": [0]},
+    "2": {"why": "2문장 'residents only'와 일치", "k": [2]},
+    "4": {"why": "3문장 평가 기준 Creativity와 일치", "k": [3]},
+    "5": {"why": "3문장 괄호 서명 인쇄와 일치", "k": [3]}
+   },
+   "hard": ""
+  },
+  "2020#28": {
+   "steps": [
+    {"see": "선지 ④ 20달러 추가 기부", "judge": "3문장 additional $20 donation → learn skills 와 일치", "k": [3], "essential": true},
+    {"see": "나머지 선지의 주최·인원·참가비·장비", "judge": "모두 지문과 다름", "k": [0, 2, 3], "essential": true}
+   ],
+   "answer_relation": "3문장 활동 항목을 한국어로 그대로 옮겼다.",
+   "decisive_marker": "additional $20 donation",
+   "lures": {
+    "1": {"why": "주최는 Cliffield Community Center, 병원은 후원 대상 — 역할 바꿈", "k": [0, 1]},
+    "2": {"why": "two-member team을 3명으로 바꿈", "k": [2]},
+    "3": {"why": "팀당 $100을 1인당으로 바꿈", "k": [2]},
+    "5": {"why": "'will be provided'를 부정으로 뒤집음", "k": [3]}
+   },
+   "hard": ""
+  },
+  "2020#29": {
+   "steps": [
+    {"see": "④ inhabited 앞 'the nonhuman creatures', 뒤 목적어 their world, 문장 동사 becomes", "judge": "본동사는 becomes이므로 creatures를 꾸미는 능동 수식이 필요 → that inhabited 또는 inhabiting", "k": [4], "essential": true},
+    {"see": "나머지 밑줄의 문법 기능", "judge": "모두 적법", "k": [0, 1, 2, 6], "essential": true}
+   ],
+   "answer_relation": "명사를 뒤에서 능동 수식해야 할 자리에 동사 과거형(또는 과거분사)을 넣었다.",
+   "decisive_marker": "becomes",
+   "lures": {
+    "1": {"why": "주어 Speculations(복수) — rely 수일치 맞음", "k": [0]},
+    "2": {"why": "'as ~ emphasizes' 삽입 접속사 — 적법", "k": [1]},
+    "3": {"why": "both of which — 콤마 뒤 계속적 관계대명사, 선행사 두 관행", "k": [2]},
+    "5": {"why": "주어 humanity가 자신을 생각 — 재귀대명사 itself 적법", "k": [6]}
+   },
+   "hard": "긴 주어 안 수식어 구조를 파악해야 본동사 becomes가 보임"
+  },
+  "2020#30": {
+   "steps": [
+    {"see": "4문장 하나 빼고 다 unsatisfactory → 멈춰 생각하라", "judge": "남은 설명을 성급히 받아들이지 말라는 맥락", "k": [4], "essential": true},
+    {"see": "5문장 ④ denying 다음 '다른 선택지가 무시되었는지 고려'", "judge": "멈춰야 할 행위는 남은 설명을 '받아들이기'(accepting) — denying은 반대", "k": [5], "essential": true}
+   ],
+   "answer_relation": "'받아들이기 전에'가 와야 할 자리를 반의어 '부정하기 전에'로 바꿨다.",
+   "decisive_marker": "pause to reflect",
+   "lures": {
+    "1": {"why": "뱀 아님을 확인(establish)해야 거미 결론 — 적절", "k": [1]},
+    "2": {"why": "뱀 공포 아님은 높이 공포 등과 양립(consistent) — 적절", "k": [3]},
+    "3": {"why": "하나 빼고 다 불만족스럽다고 설득됨 — 적절", "k": [4]},
+    "5": {"why": "명시된 선택지가 합리적 대안을 망라한다는 숨은 가정 — 적절", "k": [6]}
+   },
+   "hard": ""
+  },
+  "2020#31": {
+   "steps": [
+    {"see": "3문장 비과학적 접근이 'merely subjective' 로 분류됨, 'therefore of little ___'", "judge": "주관적이므로 세계 기술에서 가치·중요성이 적다", "k": [3], "essential": true},
+    {"see": "선지 account", "judge": "of little account = 거의 중요하지 않은", "k": [3], "essential": true}
+   ],
+   "answer_relation": "'단지 주관적'의 결과를 관용구 'of little account(하찮은)'로 이었다.",
+   "decisive_marker": "merely subjective, and therefore",
+   "lures": {
+    "1": {"why": "of little question — 의심 없음이라 주관적 낙인과 방향 반대", "k": [3]},
+    "3": {"why": "논란이 적다 — 과학주의 비판 맥락과 무관", "k": [3]},
+    "4": {"why": "변이 — 'subjective'와 연결 고리 없는 옆 개념", "k": [3]},
+    "5": {"why": "편향이 적다 — 주관적이면 오히려 편향이 많다고 할 것, 반대", "k": [3]}
+   },
+   "hard": "'of little account' 관용 의미를 알아야 함"
+  },
+  "2020#32": {
+   "steps": [
+    {"see": "4문장 아이는 함께 출발·정지했지만 'stopped further ahead' 차가 더 오래 달렸다고 함", "judge": "실험 조건: 같은 시간, 한 차가 더 멀리 감", "k": [4], "essential": true},
+    {"see": "3문장 지속 시간을 거리로 판단하는 혼동", "judge": "혼동을 끌어내려면 거리 차가 있어야 → 한 차가 더 빠름", "k": [3], "essential": true}
+   ],
+   "answer_relation": "4문장의 결과(더 앞에서 멈춤)를 거꾸로 실험 조건(더 빨리 달려 더 멀리 정지)으로 되돌렸다.",
+   "decisive_marker": "stopped further ahead",
+   "lures": {
+    "1": {"why": "같은 지점 도달 — 거리 차가 없어 혼동이 생길 수 없음", "k": [4]},
+    "2": {"why": "같은 끝 도달 — 정지 지점이 같아짐", "k": [4]},
+    "3": {"why": "같은 속도 — 거리 차 없음", "k": [3]},
+    "4": {"why": "같은 지점 정지 + 기대보다 멀리라는 무관 요소를 얹음", "k": [4]}
+   },
+   "hard": "결과 문장에서 실험 조건을 역추론해야 함"
+  },
+  "2020#33": {
+   "steps": [
+    {"see": "5문장 'ingenuity will soon outpace our material supplies'", "judge": "한계는 머리가 아니라 재료 공급", "k": [5], "essential": true},
+    {"see": "9문장 limited supplies 늘리지 않으면 녹색 기술 불가", "judge": "미래는 재료(희유 금속) 확보 능력에 달림", "k": [7, 9], "essential": true}
+   ],
+   "answer_relation": "'material supplies / rare metals as ingredients'를 '생산 재료를 확보하는 능력'으로 바꿨다.",
+   "decisive_marker": "outpace our material supplies",
+   "lures": {
+    "1": {"why": "기능 개선 — 다시 머리(창의) 쪽 한계로, 빈칸 대조축과 어긋남", "k": [0, 5]},
+    "2": {"why": "친환경화 노력 — 녹색 기술 언급(7문장)만 겹친 옆 화제", "k": [7]},
+    "3": {"why": "기술 보급 — 자원 공급 문제를 다루지 않음", "k": [9]},
+    "4": {"why": "정부 정책이라는 지문에 없는 행위자를 끌어옴", "k": [9]}
+   },
+   "hard": ""
+  },
+  "2020#34": {
+   "steps": [
+    {"see": "4문장 'Now it is true that…' 뒤 5문장 'However… generalization'", "judge": "빈칸은 고정 음높이가 대부분 문화에서 참이라는 일반화(양보)", "k": [4, 5], "essential": true},
+    {"see": "6문장 반례: 음높이가 계속 흔들리는 음악", "judge": "반례가 fluctuate이므로 빈칸은 fixed 쪽", "k": [6], "essential": true}
+   ],
+   "answer_relation": "앞 2~3문장의 'fixed pitches'를 받아 '고정되고 단계로 조직됨'으로 확장했다.",
+   "decisive_marker": "it is true that",
+   "lures": {
+    "1": {"why": "fluctuating — 반례(6문장)의 성질을 일반화로 바꿔 양보-반박 방향이 뒤집힘", "k": [5, 6]},
+    "3": {"why": "음높이를 일차 요소가 아니라 함 — Hanslick 견해와 반대", "k": [1]},
+    "4": {"why": "측정 불가 — 'measurable tone'과 반대", "k": [1]},
+    "5": {"why": "문화적 특징 전달 수단 — 음높이 고정 여부라는 논점 밖", "k": [4]}
+   },
+   "hard": "양보(it is true)-반박(However) 구조를 잡아야 함"
+  },
+  "2020#35": {
+   "steps": [
+    {"see": "0문장 상식(격언)의 약점 — 자기모순", "judge": "글의 흐름 = 격언은 통찰·지침을 주지 못함", "k": [0, 3], "essential": true},
+    {"see": "③ 'That is why we heavily depend on aphorisms'", "judge": "약점 논의 중 격언 의존을 긍정 — 방향 역전", "k": [4], "essential": true},
+    {"see": "④ 'even less guidance'", "judge": "②의 'little insight'에 바로 이어짐", "k": [3, 5], "essential": false}
+   ],
+   "answer_relation": "격언이라는 소재만 유지하고 평가 방향을 긍정으로 뒤집은 문장을 끼웠다.",
+   "decisive_marker": "That is why",
+   "lures": {
+    "1": {"why": "1문장 모순 예시에 이어지는 두 번째 예시 — 고리 정상", "k": [1, 2]},
+    "2": {"why": "'these contradictory statements'가 앞 예시를 지시 — 고리 정상", "k": [3]},
+    "4": {"why": "'even less'가 ②의 little insight와 비교 연결", "k": [3, 5]},
+    "5": {"why": "For example이 ④의 결정 상황을 예시", "k": [5, 6]}
+   },
+   "hard": ""
+  },
+  "2020#36": {
+   "steps": [
+    {"see": "(C) 'such movies', 'one may ask why'", "judge": "주어진 글(지배 문화 재생산)의 영화를 받아 질문 제기 → 첫째", "k": [0, 5], "essential": true},
+    {"see": "(B) 'The simple answer to this question'", "judge": "(C)의 질문에 대한 답 → 둘째", "k": [3], "essential": true},
+    {"see": "(A) 악당 처벌·연인 재회 = satisfying 이야기의 예", "judge": "(B)의 'satisfying' 이야기 구체화 → 마지막", "k": [1, 4], "essential": true}
+   ],
+   "answer_relation": "질문(C)-답(B)-예시와 유토피아 정리(A) 순으로 연결된다.",
+   "decisive_marker": "this question",
+   "lures": {
+    "1": {"why": "(A)가 첫째면 'satisfying' 언급 전에 예시가 먼저 옴 — 예시 대상이 아직 없음", "k": [1, 4]},
+    "2": {"why": "(B)의 'this question'이 질문(C)보다 앞에 옴 — 지시 대상 없음", "k": [3]},
+    "3": {"why": "(B) 먼저 — 같은 이유로 지시 대상 없음", "k": [3]},
+    "4": {"why": "(C) 뒤 (A) — 질문 직후 답 없이 예시가 와 문답 고리가 끊김", "k": [5, 1]}
+   },
+   "hard": ""
+  },
+  "2020#37": {
+   "steps": [
+    {"see": "(B) 'This entailed'", "judge": "주어진 글의 전통적 목표를 This로 받음 → 첫째", "k": [3], "essential": true},
+    {"see": "(B) 끝 발견 날짜·발견자 특정 질문 → (A) 'Some discoveries… none… definitive'", "judge": "질문에 대한 답으로 (A)가 이어짐", "k": [6, 1], "essential": true},
+    {"see": "(C) 'Nor does the traditional view'", "judge": "(A)의 'Furthermore… does not allow'에 이어 결함 추가 → 마지막", "k": [2, 7], "essential": true}
+   ],
+   "answer_relation": "전통 견해(B)-결함1·2(A)-결함3·최중요(C)로 결함을 누적했다.",
+   "decisive_marker": "Nor",
+   "lures": {
+    "1": {"why": "(A)가 첫째면 전통 견해의 결함이 드러나기(1950년대) 전 결함부터 — 시간 순서 역전", "k": [1, 5]},
+    "3": {"why": "(B) 뒤 (C) — 'Nor'가 앞선 부정 진술 없이 등장, 연결사 방향 불일치", "k": [7]},
+    "4": {"why": "(C) 첫째 — 'Nor'가 받을 부정문 없음", "k": [7]},
+    "5": {"why": "(C) 첫째 — 같은 이유, 또 (B)의 This 지시가 멀어짐", "k": [7, 3]}
+   },
+   "hard": ""
+  },
+  "2020#38": {
+   "steps": [
+    {"see": "주어진 문장 'Thus… resident species… remaining in the specific habitat'", "judge": "앞 원인 = 생존 서식지와 번식 서식지가 다를 수 있음", "k": [0, 4], "essential": true},
+    {"see": "④ 다음 'Migrants, however, are free'", "judge": "텃새(남아야 함) 대 철새(자유) 대조 — 텃새 결론이 ④ 자리에 와야 대조가 성립", "k": [5], "essential": true}
+   ],
+   "answer_relation": "③ 뒤 서식지 불일치를 텃새의 대가 감수라는 결론(Thus)으로 이어 철새 대조 직전에 놓았다.",
+   "decisive_marker": "Migrants, however",
+   "lures": {
+    "1": {"why": "아직 먹이·쉼터만 다루는 단계 — 번식 적합 서식지 문제가 등장 전", "k": [2]},
+    "2": {"why": "번식 필요 언급 전이라 Thus의 원인이 없음 — 첫 등장보다 앞", "k": [3]},
+    "3": {"why": "③ 문장(서식지 불일치)이 Thus의 원인이므로 그 앞에 둘 수 없음", "k": [4]},
+    "5": {"why": "철새 대조 뒤에 텃새 결론 — however 대조 고리를 끊고 마지막 비교 결론과 순서 어긋남", "k": [5, 6]}
+   },
+   "hard": "어려운 생태 용어와 긴 주어진 문장"
+  },
+  "2020#39": {
+   "steps": [
+    {"see": "주어진 문장 'Still… worry rather too much'", "judge": "앞은 광고주의 걱정, 뒤는 걱정 반박 근거", "k": [0], "essential": true},
+    {"see": "②까지 분산 탓에 어려워졌다는 걱정, ③ 'Moreover… benefits'", "judge": "③부터 긍정 근거 — Moreover는 앞에 이미 근거(주어진 문장)가 있어야", "k": [3, 4], "essential": true}
+   ],
+   "answer_relation": "걱정 서술(1~3문장)에서 반박 근거(4~6문장)로 꺾이는 지점에 양보 반전 Still 문장을 놓았다.",
+   "decisive_marker": "Moreover",
+   "lures": {
+    "1": {"why": "향수 서술 앞 — 걱정 내용이 다 나오기 전에 반박", "k": [2]},
+    "2": {"why": "This made가 1문장 단일 송출을 가리키므로 사이에 끼면 지시 고리가 끊김", "k": [3]},
+    "4": {"why": "Moreover 이후 — 근거가 반전 표지보다 먼저 나옴", "k": [4]},
+    "5": {"why": "마지막 문장은 ④를 부연 — 반전이 너무 늦음", "k": [5, 6]}
+   },
+   "hard": ""
+  },
+  "2020#40": {
+   "steps": [
+    {"see": "1문장 인사의 형태가 'strength of the social bond' 반영", "judge": "(A) = 사회적 유대 → tied", "k": [1], "essential": true},
+    {"see": "4문장 강도가 'duration of the separation' 반영", "judge": "(B) = 떨어져 있던 기간 → parted", "k": [3, 4], "essential": true}
+   ],
+   "answer_relation": "bond를 tied로, separation을 parted로 바꿔 두 지표를 요약했다.",
+   "decisive_marker": "duration of the separation",
+   "lures": {
+    "2": {"why": "경쟁·결합 — 유대·분리와 반대 축", "k": [1, 4]},
+    "3": {"why": "책임 — 지문 없는 성질, isolated는 분리와 비슷하나 (A) 불일치", "k": [1]},
+    "4": {"why": "(A)는 맞으나 멸종 위기라는 무관 화제", "k": [4]},
+    "5": {"why": "경쟁 — 유대 아님", "k": [1]}
+   },
+   "hard": ""
+  },
+  "2020#41": {
+   "steps": [
+    {"see": "3~4문장 hands-on은 위험, 'missing ingredient' = minds-on", "judge": "핵심 = 활동 뒤 생각(minds-on)이 필요", "k": [3, 4], "essential": true},
+    {"see": "8문장 학습은 sense-making에서 옴", "judge": "결론 재확인", "k": [8], "essential": true}
+   ],
+   "answer_relation": "missing ingredient인 minds-on을 켜라는 명령형 제목으로 바꿨다.",
+   "decisive_marker": "missing ingredient",
+   "lures": {
+    "2": {"why": "활동 중심 학습 도입 — 지문이 비판한 과거 견해를 제목으로", "k": [0, 2]},
+    "3": {"why": "학생 선호라는 옆 화제", "k": [8]},
+    "4": {"why": "즐거움과 학습 분리 — 지문에 없는 대립을 얹음", "k": [6]},
+    "5": {"why": "hands-on을 창의성 원천으로 긍정 — 반대 방향", "k": [3]}
+   },
+   "hard": ""
+  },
+  "2020#42": {
+   "steps": [
+    {"see": "(d) Uncertainty… comes from re-creation, 토론·평가가 'bring this about'", "judge": "학생의 재구성·토론이 가져오는 것은 불확실성이 아니라 이해(Understanding/Certainty)", "k": [5], "essential": true}
+   ],
+   "answer_relation": "'의도된 지식의 이해'가 올 자리를 반대 방향 낱말 Uncertainty로 바꿨다.",
+   "decisive_marker": "bring this about",
+   "lures": {
+    "1": {"why": "물체 조작(manipulating) — hands-on과 맞음", "k": [1]},
+    "2": {"why": "지식이 재료 자체에 내재하지 않음 — 적절", "k": [2]},
+    "3": {"why": "빠진(missing) 요소 = minds-on — 적절", "k": [4]},
+    "5": {"why": "필요한 것이 hands-on을 훨씬 넘어선다(extends) — 적절", "k": [7]}
+   },
+   "hard": ""
+  },
+  "2020#43": {
+   "steps": [
+    {"see": "(A) 끝 Marie가 멈출 곳으로 생각, (C) 'pulled over into the parking lot'", "judge": "차를 세우는 (C)가 첫째", "k": [6, 19], "essential": true},
+    {"see": "(C) 끝 연어 발견, (D) 'kept watching the salmon, a big one leapt'", "judge": "(D) 둘째", "k": [28, 29], "essential": true},
+    {"see": "(B) 'Then… a small one… made it' 후 결심·귀환", "judge": "(D)의 도약 장면 뒤 성공·결말 → 마지막", "k": [7, 18, 35], "essential": true}
+   ],
+   "answer_relation": "정차(C)-관찰(D)-성공과 결심(B)의 시간 순서다.",
+   "decisive_marker": "pulled over",
+   "lures": {
+    "1": {"why": "(B) 첫째 — 'a small one'이 연어 첫 등장보다 앞, 차도 아직 안 섬", "k": [7]},
+    "2": {"why": "(C) 뒤 (B) — 도약 시도 장면 없이 성공부터, Then 고리 어긋남", "k": [7, 29]},
+    "4": {"why": "(D) 첫째 — 정차·폭포 도착 전에 연어 관찰, 시간 역행", "k": [29, 19]},
+    "5": {"why": "(D) 첫째 — 같은 이유", "k": [29]}
+   },
+   "hard": ""
+  },
+  "2020#44": {
+   "steps": [
+    {"see": "(b) 'ashamed to be looking at them' 앞 'More salmon… succeeded'", "judge": "(b) = 연어", "k": [10, 11], "essential": true},
+    {"see": "(a)(c)(d)(e) 주변", "judge": "모두 Marie와 Nina", "k": [6, 18, 23, 31], "essential": true}
+   ],
+   "answer_relation": "(b)만 직전 문장의 연어를 가리키고 나머지는 두 인물을 가리킨다.",
+   "decisive_marker": "More salmon",
+   "lures": {
+    "1": {"why": "(a) 멈출 주체 = Marie와 Nina", "k": [6]},
+    "3": {"why": "(c) 차로 돌아가는 주체 = 두 사람", "k": [18]},
+    "4": {"why": "(d) 폭포를 발견한 주체 = 두 사람", "k": [20, 23]},
+    "5": {"why": "(e) 서서 지켜본 주체 = 두 사람", "k": [29, 31]}
+   },
+   "hard": ""
+  },
+  "2020#45": {
+   "steps": [
+    {"see": "선지 ③ 권투를 그만두겠다고 말함", "judge": "12~13문장 'Giving up is not in my vocabulary', 벨트 되찾겠다 — 반대", "k": [12, 13], "essential": true}
+   ],
+   "answer_relation": "3문장의 은퇴 고민을 폭포에서의 발언으로 옮기고 실제 발언(포기 않음)과 반대로 바꿨다.",
+   "decisive_marker": "Giving up is not",
+   "lures": {
+    "1": {"why": "1문장 Marie 운전 중 침묵과 일치", "k": [1]},
+    "2": {"why": "4문장 long-time friend and trainer와 일치", "k": [4]},
+    "4": {"why": "24문장 'No one was there except them'과 일치", "k": [24]},
+    "5": {"why": "34문장 'fixing her eyes'와 일치", "k": [34]}
+   },
+   "hard": ""
+  }
+ }
+}

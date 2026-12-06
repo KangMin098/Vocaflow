@@ -1,0 +1,425 @@
+{
+ "exam": "M2006",
+ "crew": "B",
+ "solver": "claude-opus-5-5",
+ "items": {
+  "M2006#18": {
+   "steps": [
+    {"see": "첫 문장 'excited to announce that we will offer'", "judge": "캠프를 새로 연다는 알림이 편지의 출발점이다", "k": [0], "essential": true},
+    {"see": "일정·장소·프로그램·나이 제한·등록 안내가 이어짐", "judge": "개최 안내의 세부 정보 나열 → 개최 안내가 목적", "k": [1, 2, 3, 4], "essential": false}
+   ],
+   "answer_relation": "개최 알림 문장과 뒤따르는 세부 정보를 묶어 '개최 안내'로 일반화했다.",
+   "decisive_marker": "announce",
+   "lures": {
+    "1": {"why": "이미 정해진 캠프의 '변경'을 얹음 — 지문은 처음 여는 캠프 소개", "k": [0]},
+    "3": {"why": "소재 '조종사 자격'에서 시험 장소라는 옆 화제를 끌어옴 — 장소는 캠프 장소", "k": [1]},
+    "4": {"why": "student pilot certificates 를 면허 신청 절차로 비틂 — 첨부 문서는 캠프 등록 안내", "k": [0, 4]},
+    "5": {"why": "참여자 선정 결과 통보라는 후속 단계를 얹음 — 아직 모집 단계", "k": [3, 4]}
+   },
+   "hard": ""
+  },
+  "M2006#19": {
+   "steps": [
+    {"see": "마감 임박, 'stuck in a deadlock', 제출 여부 불확실", "judge": "앞부분 심경은 초조·불안", "k": [1, 2, 3], "essential": true},
+    {"see": "'All of a sudden' 이후 생각의 흐름 발견, 'Yes, I can do it!'", "judge": "뒷부분 심경은 자신감", "k": [7, 8, 9], "essential": true}
+   ],
+   "answer_relation": "전반의 마감 압박 묘사를 nervous 로, 후반의 깨달음과 외침을 confident 로 묶었다.",
+   "decisive_marker": "All of a sudden",
+   "lures": {
+    "1": {"why": "방향이 거꾸로 — 앞이 기쁨, 뒤가 부끄러움이 아님", "k": [3, 9]},
+    "2": {"why": "앞뒤가 뒤집힘 — 걱정에서 안도 쪽으로 가는 글", "k": [3, 9]},
+    "4": {"why": "앞부분을 무관심으로 봄 — 마감에 몰려 애쓰는 중", "k": [1]},
+    "5": {"why": "지루함·당황은 어느 쪽에도 근거 없음 — 초조함을 지루함으로 오독", "k": [2, 9]}
+   },
+   "hard": ""
+  },
+  "M2006#20": {
+   "steps": [
+    {"see": "'experience it multiple times and in various contexts'", "judge": "필자의 당위 진술 = 여러 번·다양한 맥락", "k": [1], "essential": true},
+    {"see": "'more than repetition', 각 경험이 다른 관점 제공", "judge": "단순 반복이 아니라 다양한 방식이 핵심임을 확인", "k": [4, 5], "essential": false}
+   ],
+   "answer_relation": "k1의 should 문장을 거의 그대로 우리말로 옮겼다.",
+   "decisive_marker": "should",
+   "lures": {
+    "2": {"why": "암기 선행이라는 상식적 학습론을 끌어옴 — 지문은 반복 이상을 강조", "k": [4]},
+    "3": {"why": "기본 개념 숙지라는 일반론 — 접하는 횟수·방식이 빠짐", "k": [1]},
+    "4": {"why": "난이도 순서 교수라는 옆 화제", "k": [2]},
+    "5": {"why": "예시(영상 시청)를 요지로 올리고 '시각 자료'로 좁힘", "k": [3]}
+   },
+   "hard": ""
+  },
+  "M2006#21": {
+   "steps": [
+    {"see": "기업이 활동과 결과를 혼동해 활동 중심 과정을 설계", "judge": "문제의 원인은 활동 중심 과정", "k": [0, 1], "essential": true},
+    {"see": "'asked for activity, and activity was what it got'", "judge": "잘못된 입력(활동 요구)이 쓸모없는 산출을 낳음 = 밑줄의 뜻", "k": [6, 9], "essential": true}
+   ],
+   "answer_relation": "활동만 요구한 과정이 성과 없는 활동만 낳는다는 서술을 '활동 중심 과정은 비효과적'으로 일반화했다.",
+   "decisive_marker": "activity was what it got",
+   "lures": {
+    "1": {"why": "보상(compensated)을 해결책 쪽으로 뒤집음 — 지문은 보상받는 것만 하는 문제를 지적", "k": [2]},
+    "2": {"why": "영업사원의 의사결정 참여라는 해결책을 얹음", "k": [7]},
+    "3": {"why": "공유된 이해라는 지문 소재에 없는 개념을 끌어옴", "k": [6]},
+    "4": {"why": "garbage를 '잘못된 정보'로 직역 — 문제는 정보가 아니라 활동 요구", "k": [5, 6]}
+   },
+   "hard": "밑줄 관용구를 정보 오류로 직역하는 함정(④)"
+  },
+  "M2006#22": {
+   "steps": [
+    {"see": "조직은 데이터는 풍부하나 정보·지식이 빈약('The problem however')", "judge": "논점은 데이터 양이 아닌 변환", "k": [5, 6], "essential": true},
+    {"see": "가장 큰 과제 = 원자료를 정보·지식으로 바꾸는 것, 경쟁력 연결", "judge": "변환 능력이 경쟁력", "k": [1, 7], "essential": true}
+   ],
+   "answer_relation": "k1의 경쟁 우위와 k7의 변환 과제를 한 문장으로 결합했다.",
+   "decisive_marker": "however",
+   "lures": {
+    "1": {"why": "k7 끝의 고객 행동 예측(결과)을 처리 과정의 고려 사항으로 바꿔 올림", "k": [7]},
+    "2": {"why": "위기 극복이라는 지문에 없는 서사를 얹음", "k": [7]},
+    "4": {"why": "데이터 확보 중요성 — 지문은 데이터가 이미 충분하다고 함(반대)", "k": [5]},
+    "5": {"why": "잠재 수익성이라는 가치 기준을 끌어옴", "k": [4]}
+   },
+   "hard": ""
+  },
+  "M2006#23": {
+   "steps": [
+    {"see": "예절서는 'who is in from who is out'을 가르는 도구", "judge": "예절 = 구분 장치", "k": [2], "essential": true},
+    {"see": "농민 배제, 'sign of social barriers'", "judge": "구분의 축이 계층", "k": [3, 4], "essential": true}
+   ],
+   "answer_relation": "귀족/농민 배제와 사회적 장벽 서술을 'class distinction의 표지'로 압축했다.",
+   "decisive_marker": "social barriers",
+   "lures": {
+    "2": {"why": "평등을 가져온 출판물 — 지문과 방향 반대", "k": [4]},
+    "3": {"why": "의도치 않은 효과라는 한 성분을 얹음 — 구분은 의도된 목적", "k": [2]},
+    "4": {"why": "교육 목적 예절 정교화라는 표면만 잡고 구분 기능을 놓침", "k": [0]},
+    "5": {"why": "통합 역할 — 배제와 반대 방향", "k": [3]}
+   },
+   "hard": ""
+  },
+  "M2006#24": {
+   "steps": [
+    {"see": "과제 하나를 해결하면 새 과제가 생긴다", "judge": "과제는 계속 이어짐", "k": [1], "essential": true},
+    {"see": "'never met once and for all time'", "judge": "끝나지 않는 인종·민족 문제의 과제 → 제목", "k": [0, 4], "essential": true}
+   ],
+   "answer_relation": "k1·k4의 '끝없이 새로 생기는 과제'를 On-going Challenges 로, 소재를 부제로 붙였다.",
+   "decisive_marker": "never met once and for all",
+   "lures": {
+    "2": {"why": "원인과 결과 분석 구도를 얹음 — 지문은 과제의 연속성", "k": [1]},
+    "3": {"why": "역사라는 옆 화제 — 과거 비교는 도입뿐", "k": [0]},
+    "4": {"why": "팀 스포츠의 힘이라는 상식적 소재로 이동", "k": [2]},
+    "5": {"why": "협력·스포츠맨십 일반론 — 인종·민족 과제가 빠짐", "k": [3]}
+   },
+   "hard": ""
+  },
+  "M2006#25": {
+   "steps": [
+    {"see": "각 선지 진술은 도표 수치 비교(성별·연령 최댓값·최솟값)", "judge": "도표와 하나씩 대조해야 함", "k": [1, 2, 3, 4, 5], "essential": true},
+    {"see": "⑤ 여성 최연소 집단이 최저라는 진술", "judge": "정답이 ⑤이므로 여성 최저는 2-5세가 아닌 다른 연령대로 추정(도표 없음)", "k": [5], "essential": true}
+   ],
+   "answer_relation": "도표의 여성 연령별 순위를 '최연소가 최저'로 틀리게 진술했다(도표 확인 불가).",
+   "decisive_marker": "likewise",
+   "lures": {
+    "1": {"why": "도표 수치 없음 — 정답 키 기준 일치로 처리", "k": [1]},
+    "2": {"why": "도표 수치 없음 — 정답 키 기준 일치로 처리", "k": [2]},
+    "3": {"why": "도표 수치 없음 — 정답 키 기준 일치로 처리", "k": [3]},
+    "4": {"why": "도표 수치 없음 — 남성 2-5세 최저는 일치로 처리; ⑤는 likewise로 같은 패턴을 여성에 옮긴 함정", "k": [4]}
+   },
+   "hard": "도표 데이터가 입력에 없어 직접 대조 불가 — 정답 키에 의존"
+  },
+  "M2006#26": {
+   "steps": [
+    {"see": "'about the size of Ireland or Nova Scotia'", "judge": "or = 둘 중 어느 하나만큼 → 합친 크기가 아님", "k": [1], "essential": true}
+   ],
+   "answer_relation": "or 를 '합친'으로 바꿔 크기 비교를 왜곡했다.",
+   "decisive_marker": "or",
+   "lures": {
+    "1": {"why": "k0 'Along the coast'와 일치", "k": [0]},
+    "3": {"why": "k3 Kermode bear 서식과 일치", "k": [3]},
+    "4": {"why": "k6 'vital role'과 일치", "k": [6]},
+    "5": {"why": "k7 'home to the Western Red Cedar'와 일치", "k": [7]}
+   },
+   "hard": ""
+  },
+  "M2006#27": {
+   "steps": [
+    {"see": "Dance Fitness Contest 'only amateurs can participate'", "judge": "아마추어만 참가 → 전문가 참가는 불일치", "k": [5], "essential": true}
+   ],
+   "answer_relation": "amateurs 를 반대말 '전문가'로 바꿨다.",
+   "decisive_marker": "only amateurs",
+   "lures": {
+    "1": {"why": "k0 new wellness products 체험과 일치", "k": [0]},
+    "2": {"why": "k2 Ages 12 and under FREE와 일치", "k": [2]},
+    "3": {"why": "k3 special rate와 일치", "k": [3]},
+    "4": {"why": "k5 champion에게 trophy와 일치", "k": [5]}
+   },
+   "hard": ""
+  },
+  "M2006#28": {
+   "steps": [
+    {"see": "'No photo editing is allowed'", "judge": "④ 그대로 일치", "k": [2], "essential": true}
+   ],
+   "answer_relation": "Details의 금지 조항을 우리말로 옮겼다.",
+   "decisive_marker": "No photo editing",
+   "lures": {
+    "1": {"why": "'No Entry Fee'와 반대", "k": [1]},
+    "2": {"why": "분야는 두 가지(People/Landscape) — 수를 하나 늘림", "k": [1]},
+    "3": {"why": "'Individual notifications will also be issued'와 반대", "k": [2]},
+    "5": {"why": "'limited to four per student'와 반대", "k": [2]}
+   },
+   "hard": ""
+  },
+  "M2006#29": {
+   "steps": [
+    {"see": "'the longer ⑤ that takes for a work of art to...'", "judge": "가주어-진주어(for~to) 구문 → 비인칭 it 이 필요, that 은 틀림", "k": [6], "essential": true}
+   ],
+   "answer_relation": "it takes ... for A to ~ 구문의 it 을 that 으로 바꿨다.",
+   "decisive_marker": "takes for ... to",
+   "lures": {
+    "1": {"why": "find them more appealing — 목적격보어 형용사로 맞음", "k": [0]},
+    "2": {"why": "might hear ... and decide — 조동사 뒤 원형 병렬로 맞음", "k": [2]},
+    "3": {"why": "notice의 목적어 명사절, doing의 목적어가 빠진 자리라 what 맞음", "k": [3]},
+    "4": {"why": "주어 A special harmony 단수 → emerges 맞음, 관계절 that we missed는 harmony 수식", "k": [4]}
+   },
+   "hard": "the 비교급 구문 안에 가주어 it이 숨어 있어 that을 관계사로 착각하기 쉬움"
+  },
+  "M2006#30": {
+   "steps": [
+    {"see": "불신 인식이 자기 성찰의 동기가 된다(k0), 실패 영역을 찾음(k1)", "judge": "타인의 불신은 오히려 의무 수행을 '촉구'하는 쪽", "k": [0, 1], "essential": true},
+    {"see": "② forbid ... perform her share in a way that makes her more worthy", "judge": "더 신뢰받게 수행하도록 '금지'는 모순 → motivate/encourage 여야 함", "k": [2], "essential": true}
+   ],
+   "answer_relation": "motivate 류를 반의어 forbid 로 바꿨다.",
+   "decisive_marker": "incentive",
+   "lures": {
+    "1": {"why": "신뢰받지 못함을 깨닫고 성찰하는 흐름에 맞음", "k": [1]},
+    "3": {"why": "But 이후 진정성 있는 사람에 대한 불신의 해악 — sincere 맞음", "k": [3]},
+    "4": {"why": "불신하는 부모 — distrustful과 병렬로 맞음", "k": [4]},
+    "5": {"why": "솔직했고 규칙을 어기지 않았음에도 — 양보 문맥에 맞음", "k": [4]}
+   },
+   "hard": ""
+  },
+  "M2006#31": {
+   "steps": [
+    {"see": "멸종위기 매가 멸종위기 제비갈매기를 잡아먹음", "judge": "두 종 모두 보호 대상", "k": [3, 5], "essential": true},
+    {"see": "'stop the falcons ... without ______ the falcons'", "judge": "매도 멸종위기이므로 해치지 않고 막아야 함 → harming", "k": [6], "essential": true}
+   ],
+   "answer_relation": "매도 endangered 라는 사실을 '해치지 않고'라는 조건으로 바꿨다.",
+   "decisive_marker": "endangered",
+   "lures": {
+    "1": {"why": "복제라는 지문 소재에 없는 기술을 끌어옴", "k": [6]},
+    "3": {"why": "훈련은 막는 수단이 될 수는 있어도 '없이'의 조건으로는 무의미", "k": [6]},
+    "4": {"why": "과잉 급이 — overabundant 낱말만 겹침", "k": [4]},
+    "5": {"why": "가축화라는 옆 화제 — 보호 조건과 무관", "k": [6]}
+   },
+   "hard": ""
+  },
+  "M2006#32": {
+   "steps": [
+    {"see": "'In other words, they already knew the data when they decided'", "judge": "빈칸 = 데이터를 먼저 보고 해석을 만들었다", "k": [6], "essential": true},
+    {"see": "발표할 때 이론을 앞에 두고 각본을 다시 씀", "judge": "실제 순서는 데이터→이론", "k": [4, 7], "essential": false}
+   ],
+   "answer_relation": "k6의 재진술을 '발견한 데이터에서 발전했다'로 바꿔 빈칸에 넣었다.",
+   "decisive_marker": "In other words",
+   "lures": {
+    "2": {"why": "다른 분야와의 비교라는 한 성분을 얹음", "k": [6]},
+    "3": {"why": "미래 유적 탐사 — 시간 방향이 다른 옆 화제", "k": [6]},
+    "4": {"why": "이론 틀을 먼저 가정 — 그들이 꾸며낸 '각본'의 방향", "k": [7]},
+    "5": {"why": "가설 검증 절차 준수 — 실제로는 따르지 않았다는 지문과 반대", "k": [4]}
+   },
+   "hard": ""
+  },
+  "M2006#33": {
+   "steps": [
+    {"see": "유형물이 무형물로 대체, 하드가 소프트처럼 행동", "judge": "물질재가 서비스처럼 됨", "k": [4, 5], "essential": true},
+    {"see": "'Nouns morph to verbs', 'Hardware behaves like software'", "judge": "빈칸 = 마치 무형의 서비스인 것처럼", "k": [7, 8], "essential": true}
+   ],
+   "answer_relation": "products→services, tangible→intangible 이동을 'as if intangible services'로 묶었다.",
+   "decisive_marker": "behave more like software",
+   "lures": {
+    "2": {"why": "디지털 재화를 대체 — 낱말만 겹침, 방향이 다름", "k": [2]},
+    "3": {"why": "하드웨어가 살아남음 — 'Software eats everything'과 반대", "k": [9]},
+    "4": {"why": "디지털 서비스 불가 — 지문 전체와 반대", "k": [0]},
+    "5": {"why": "충돌 — 지문은 융합(embedded)", "k": [5]}
+   },
+   "hard": ""
+  },
+  "M2006#34": {
+   "steps": [
+    {"see": "'Yet while ... encourage an agent to care for an other, they ___'", "judge": "양보 구조 → 타인 배려와 대비되는 자기 관련 내용", "k": [5], "essential": true},
+    {"see": "'remains partly self-referential', 자아가 기준", "judge": "자기 관심을 완전히 버리라고 요구하지 않는다", "k": [6, 7], "essential": true}
+   ],
+   "answer_relation": "k6·k7의 '부분적으로 자기 참조적'을 '자기 관심을 완전히 버리길 요구하지 않음'으로 바꿨다.",
+   "decisive_marker": "self-referential",
+   "lures": {
+    "1": {"why": "타인 관심에 따른 행동을 유도하지 않음 — k4와 반대", "k": [4]},
+    "2": {"why": "두 판본 간 모순 — 뒤에서 둘 다 자아를 기준으로 삼는 공통점을 말함", "k": [7]},
+    "3": {"why": "도덕적 딜레마라는 지문에 없는 상황을 끌어옴", "k": [5]},
+    "5": {"why": "사회적 상호작용의 이점이라는 옆 화제", "k": [6]}
+   },
+   "hard": "추상적 윤리 담론; while·Yet 이중 대비를 읽어야 함"
+  },
+  "M2006#35": {
+   "steps": [
+    {"see": "글의 축 = 감정적 각성(emotional charge)으로 훈련", "judge": "각 문장이 감정 각성과 이어지는지 확인", "k": [1, 2], "essential": true},
+    {"see": "③ 줄다리기가 먹이보다 강한 보상, ⑤ 훈련사가 'upset' 되어 장난감이 매력적", "judge": "④ 규칙적 먹이 보상은 감정과 무관한 일반 보상 학습 — ③과 ⑤ 사이를 끊음", "k": [4, 5, 6], "essential": true}
+   ],
+   "answer_relation": "food reward 낱말을 이어받아 감정 각성 대신 일반 보상 학습으로 옆 화제를 끼웠다.",
+   "decisive_marker": "emotional",
+   "lures": {
+    "1": {"why": "k1 감정 각성을 훈련 과정으로 이어받음 — 고리 유지", "k": [1, 2]},
+    "2": {"why": "And then 순서로 훈련 단계를 이어감 — 고리 유지", "k": [2, 3]},
+    "3": {"why": "This emotional arousal 지시어로 앞 내용과 연결 — 고리 유지", "k": [4]},
+    "5": {"why": "tug toy 로 ③과 직접 이어짐 — 고리 유지", "k": [4, 6]}
+   },
+   "hard": "④가 food reward 낱말로 ③과 겹쳐 그럴듯함"
+  },
+  "M2006#36": {
+   "steps": [
+    {"see": "주어진 글 'more than a practical method'", "judge": "(B) 'It changed the nature of the art' 가 바로 이어짐", "k": [0, 4], "essential": true},
+    {"see": "(B) 끝 'there are downsides'", "judge": "(A) 악보가 음악을 얼린다는 단점이 이어짐", "k": [6, 1], "essential": true},
+    {"see": "(A) 끝 악보 이전엔 구전 전통", "judge": "(C) 대부분 세계 음악은 아직 구전 → 마지막", "k": [3, 7], "essential": true}
+   ],
+   "answer_relation": "more than ~ → 본질 변화 → 단점 → 구전 사례 순의 고리를 따랐다.",
+   "decisive_marker": "downsides",
+   "lures": {
+    "1": {"why": "(A)가 먼저면 단점이 downsides 예고 없이 나옴 — 연결사 방향이 맞지 않음", "k": [1, 6]},
+    "3": {"why": "(B) 단점 예고 뒤 (C) 구전 사례 — 예고한 단점 내용이 없음", "k": [6, 7]},
+    "4": {"why": "(C) 'still basically aural'은 aural tradition 첫 등장(A)보다 앞에 옴", "k": [3, 7]},
+    "5": {"why": "(C)가 먼저 — aural 첫 등장 전, 주어진 글과도 연결 없음", "k": [0, 7]}
+   },
+   "hard": "입력 문장 순서가 단락 경계와 섞여 있어 단락별 묶음 재구성 필요"
+  },
+  "M2006#37": {
+   "steps": [
+    {"see": "주어진 글: 기술 = 몸의 확장", "judge": "(B) 'In this way ... extended body' 가 요약하며 이어짐", "k": [1, 5], "essential": true},
+    {"see": "(B) 산업 시대 외골격 비유 → (C) 'flaw in this analogy'", "judge": "this analogy가 (B)의 비유를 가리킴", "k": [7, 8], "essential": true},
+    {"see": "(C) 'Humans don't' → (A) 청사진이 마음에서 나옴", "judge": "인간은 유전 아닌 마음 → (A)가 결론", "k": [10, 2], "essential": true}
+   ],
+   "answer_relation": "확장 비유 제시 → 비유의 결함 → 마음의 확장이라는 결론 순서다.",
+   "decisive_marker": "this analogy",
+   "lures": {
+    "1": {"why": "(A) 'our shells' 의 shells가 (C)의 동물 costume 대조 앞에 와서 대비 대상이 없음", "k": [2, 8]},
+    "2": {"why": "(A)가 (C)보다 앞 — Humans don't 의 근거가 결론보다 뒤", "k": [2, 10]},
+    "4": {"why": "(C) this analogy 가 가리킬 비유((B) 외골격)가 아직 없음", "k": [8]},
+    "5": {"why": "(C) 먼저 — 지시 대상 없음, 또 (B) 뒤 (A) 결론이 결함 지적 없이 뒤집힘", "k": [8, 5]}
+   },
+   "hard": ""
+  },
+  "M2006#38": {
+   "steps": [
+    {"see": "주어진 문장 'Rather, happiness is ... vulnerable, alone or in pain'", "judge": "Rather 앞에 '행복은 ~가 아니다'라는 부정이 와야 함", "k": [0], "essential": true},
+    {"see": "④ 뒤 'never been the elixir of happiness'", "judge": "부정 진술 뒤 ⑤ 자리; ⑤ 뒤 'these experiences'가 고통 경험을 가리킴", "k": [6, 7], "essential": true}
+   ],
+   "answer_relation": "k6 부정문을 Rather로 반박하고 k7의 these experiences 지시 대상을 마련한다.",
+   "decisive_marker": "Rather",
+   "lures": {
+    "1": {"why": "앞은 즐거움 추구 서술 — Rather가 반박할 부정이 없음(연결사 방향 불일치)", "k": [2, 3]},
+    "2": {"why": "진통제·물질 접근 사례 중간 — 흐름이 끊김", "k": [3, 4]},
+    "3": {"why": "Yet 이 이미 반전을 시작하기 전 — 부정 진술 없이 Rather", "k": [4, 5]},
+    "4": {"why": "not just about pleasure 뒤도 가능해 보이나, 그러면 k6 '안락'이 고통 뒤에 와 these experiences 지시가 어긋남", "k": [5, 6, 7]}
+   },
+   "hard": "④와 ⑤ 모두 부정 진술 뒤라 these experiences 지시까지 봐야 함"
+  },
+  "M2006#39": {
+   "steps": [
+    {"see": "주어진 문장 'That puts you each near a focus'", "judge": "That 이 서는 위치를 가리켜야 함", "k": [0], "essential": true},
+    {"see": "③ 뒤 대각선 모퉁이에 서라(k5), ⑤ 뒤 'at a focus'", "judge": "k5 직후 ④에 넣어야 focus 첫 등장이 k7보다 앞섬", "k": [5, 7], "essential": true}
+   ],
+   "answer_relation": "k5의 위치 지시를 That 으로 받아 focus 개념을 처음 도입한다.",
+   "decisive_marker": "That puts you",
+   "lures": {
+    "1": {"why": "앞이 장소 소개 — 서는 위치가 아직 없어 That 지시 대상 없음", "k": [2]},
+    "2": {"why": "데이트 효과 서술 중간 — That이 가리킬 위치 없음", "k": [3]},
+    "3": {"why": "효과 서술 뒤, 위치 지시(k5) 앞 — 지시 대상보다 앞에 옴", "k": [4, 5]},
+    "5": {"why": "focus 가 k7에서 이미 쓰인 뒤라 첫 등장보다 뒤에 옴; Ordinarily–But 대조도 끊음", "k": [6, 7]}
+   },
+   "hard": ""
+  },
+  "M2006#40": {
+   "steps": [
+    {"see": "초기: 친환경으로 보이고 싶지만 행동을 바꿀 생각 없음", "judge": "(A) = pretended", "k": [0, 1], "essential": true},
+    {"see": "후에 진지하게 사용, 폐기물·배출 감축 임무", "judge": "(B) = 실제로 실현 = actualize", "k": [2, 4], "essential": true}
+   ],
+   "answer_relation": "'보이고 싶었지만 바꿀 의도 없음'을 pretended로, '진지한 사용·실제 감축'을 actualize로 압축했다.",
+   "decisive_marker": "But then",
+   "lures": {
+    "2": {"why": "(A) 맞으나 (B) disregard는 후기의 진지한 사용과 반대", "k": [2]},
+    "3": {"why": "(A) refused — 친환경으로 보이길 원했으므로 거부가 아님", "k": [0]},
+    "4": {"why": "(A) refused 오류, (B) idealize는 실행이 아닌 이상화", "k": [0, 4]},
+    "5": {"why": "(A) attempted는 가장의 뉘앙스를 놓침, (B) mask는 숨긴다로 방향 반대", "k": [0, 4]}
+   },
+   "hard": ""
+  },
+  "M2006#41": {
+   "steps": [
+    {"see": "정치의 목표에 대한 접근 = political moralism", "judge": "글의 중심 개념", "k": [3, 4], "essential": true},
+    {"see": "정의·평등·자유 등 가치 추구, 유토피아로 더 나은 사회 추구", "judge": "이상적 가치 추구로서의 도덕주의 → 제목", "k": [6, 7, 11], "essential": true}
+   ],
+   "answer_relation": "moralism 정의와 가치 목록·유토피아 서술을 'In Pursuit of Ideal Values'로 묶었다.",
+   "decisive_marker": "political moralism",
+   "lures": {
+    "1": {"why": "위대한 철학자가 되는 길 — 철학자 언급(k5)을 화제로 올림", "k": [5]},
+    "2": {"why": "자유·폭력 — 가치 목록 하나와 전체주의 비판을 요지로 올림", "k": [7, 10]},
+    "4": {"why": "역사적 뿌리(Plato) 한 사례를 요지로 올림", "k": [9]},
+    "5": {"why": "철학자가 도덕주의자인 이유 — k5 부연을 중심으로 바꿈", "k": [5]}
+   },
+   "hard": ""
+  },
+  "M2006#42": {
+   "steps": [
+    {"see": "(e) promising, 'since it has led ... totalitarian violence'", "judge": "전체주의 폭력 정당화가 이유면 '위험한'이어야 함 → promising 부적절", "k": [10], "essential": true},
+    {"see": "k11 However, at its best 긍정", "judge": "앞은 부정 평가임을 확인", "k": [11], "essential": false}
+   ],
+   "answer_relation": "dangerous 류를 반의어 promising 으로 바꿨다.",
+   "decisive_marker": "However",
+   "lures": {
+    "1": {"why": "여성·노예·외국인이 참여 못함 — excluded 맞음", "k": [0]},
+    "2": {"why": "집단 활동이 향하는 공동 목표 — common 맞음", "k": [1]},
+    "3": {"why": "정치가 윤리의 분과이니 철학자가 많은 것은 놀랍지 않음 — 맞음", "k": [5]},
+    "4": {"why": "가치를 보호하도록 조직 — k11 protected와 호응", "k": [6, 11]}
+   },
+   "hard": ""
+  },
+  "M2006#43": {
+   "steps": [
+    {"see": "(A) 수업 장면 → (D) 'After the class', 허락 요청·연습 초대", "judge": "(D)가 첫째", "k": [18, 25], "essential": true},
+    {"see": "(C) 'did you get permission?' 'the following day'", "judge": "(D)의 다음날 연습 → (C)", "k": [12], "essential": true},
+    {"see": "(B) 'When they finished practicing', 아버지가 구석에", "judge": "(C) 연습 뒤 → (B) 마지막", "k": [6], "essential": true}
+   ],
+   "answer_relation": "수업 후 대화 → 다음날 연습 → 연습 후 아버지 반응의 시간 순서다.",
+   "decisive_marker": "the following day",
+   "lures": {
+    "1": {"why": "(B) 연습 종료가 먼저 — 연습 시작(C)과 초대(D)보다 앞서 시간이 거꾸로", "k": [6]},
+    "2": {"why": "(C) permission 질문이 허락 요청(D)보다 앞에 옴", "k": [12, 20]},
+    "3": {"why": "(C)가 (D)보다 앞 — 허락 이야기가 첫 등장보다 앞", "k": [12, 20]},
+    "4": {"why": "(B) 연습 종료가 연습 시작(C)보다 앞 — 시간이 거꾸로", "k": [6, 17]}
+   },
+   "hard": ""
+  },
+  "M2006#44": {
+   "steps": [
+    {"see": "(a) Joe의 길, (b) Master가 말한 상대=Joe, (c) Brian이 Joe에게, (d) 공연에서 빠질 Joe", "judge": "넷은 Joe", "k": [5, 10, 14, 16], "essential": true},
+    {"see": "(e) Joe가 'Father'에게 'what you think'", "judge": "(e)는 아버지 Master Brooks", "k": [24], "essential": true}
+   ],
+   "answer_relation": "Joe의 대사 속 you 가 청자인 아버지를 가리킨다.",
+   "decisive_marker": "Father",
+   "lures": {
+    "1": {"why": "he=Joe의 his — Joe", "k": [5]},
+    "2": {"why": "Master Brooks to him — 아들 Joe", "k": [8, 10]},
+    "3": {"why": "Brian이 Joe에게 말한 You — Joe(복수로 볼 여지 있으나 대답 주체는 Joe)", "k": [13, 14]},
+    "4": {"why": "Joe thought ... he — Joe", "k": [16]}
+   },
+   "hard": ""
+  },
+  "M2006#45": {
+   "steps": [
+    {"see": "Brian(keyboard), Nick(guitar), Joe → 'The trio'", "judge": "밴드는 세 명 → ④ 두 명은 불일치", "k": [14, 15, 17], "essential": true}
+   ],
+   "answer_relation": "trio를 '두 명'으로 수를 바꿨다.",
+   "decisive_marker": "The trio",
+   "lures": {
+    "1": {"why": "'natural talent'와 일치", "k": [4]},
+    "2": {"why": "연습 후 아버지가 구석에 서 있음 — 일치", "k": [6]},
+    "3": {"why": "'I underestimated the power' — 견해 변화, 일치", "k": [10]},
+    "5": {"why": "'After the class, Joe was alone'과 일치", "k": [18]}
+   },
+   "hard": ""
+  }
+ }
+}

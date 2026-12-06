@@ -1,0 +1,424 @@
+{
+ "exam": "M2506",
+ "crew": "A",
+ "solver": "claude-opus-5-5",
+ "items": {
+  "M2506#18": {
+   "steps": [
+    { "see": "3~5문장: 어린 시청자에게 부적절한 언어·무관한 댓글을 문제로 제기", "judge": "글의 화제는 댓글 문제다", "k": [3, 4, 5], "essential": true },
+    { "see": "6문장 I would really like to ask", "judge": "요청 표지 — 목적은 그런 댓글을 삼가 달라는 요청", "k": [6], "essential": true }
+   ],
+   "answer_relation": "3~5문장의 두 종류 댓글을 '부적절한 댓글'로 묶고 6문장의 요청을 목적으로 올렸다",
+   "decisive_marker": "I would really like to ask",
+   "lures": {
+    "1": { "why": "Welcome back으로 보아 기존 채널이다 — 새 개설·홍보는 소재만 끌어온 서술", "k": [1] },
+    "2": { "why": "생방송·날짜 변경은 지문 소재에 없는 상식적 채널 공지 유형을 끌어옴", "k": [] },
+    "4": { "why": "'모든 연령이 즐기는 채널'·'어린 시청자'를 연령 제한으로 뒤집어 해석", "k": [2, 3] },
+    "5": { "why": "요청 주체가 거꾸로 — 구독자의 요청이 아니라 운영자가 구독자에게 요청", "k": [6] }
+   },
+   "hard": ""
+  },
+  "M2506#19": {
+   "steps": [
+    { "see": "0~2문장: desperately, 책을 덮고 탁자를 치며 This is impossible!", "judge": "처음 심경은 좌절", "k": [0, 1, 2], "essential": true },
+    { "see": "8~10문장: fantastic, Thank you, best sister", "judge": "나중 심경은 고마움", "k": [8, 9, 10], "essential": true }
+   ],
+   "answer_relation": "앞뒤 행동·대사를 심경 형용사 두 개로 바꿨다",
+   "decisive_marker": "Thank you",
+   "lures": {
+    "2": { "why": "첫 상태는 실망에 가깝다 해도 끝의 envious는 감사 대사와 반대", "k": [9, 10] },
+    "3": { "why": "처음에 희망적이지 않다 — impossible을 외침", "k": [2] },
+    "4": { "why": "격려→부끄러움은 흐름이 거꾸로이며 부끄러움 단서 없음", "k": [2, 8] },
+    "5": { "why": "무관심은 열광적 감사와 반대, 두려움 단서도 없음", "k": [8, 10] }
+   },
+   "hard": ""
+  },
+  "M2506#20": {
+   "steps": [
+    { "see": "0~2문장: AI 확산으로 인간 결정 역할이 줄 것이라는 통념, 인간은 실수함", "judge": "도입은 통념 제시", "k": [0, 1, 2], "essential": false },
+    { "see": "3문장 However + 5문장 It is crucial that", "judge": "주장은 5문장 — 오류를 극복하는 능력으로 AI의 감독자가 되어야 한다", "k": [3, 5], "essential": true }
+   ],
+   "answer_relation": "5문장의 '실패 극복 능력 활용·AI 감독자 위치'를 'AI 영향력 확산 대비·오류 극복 능력 활용'으로 바꿔 말했다",
+   "decisive_marker": "It is crucial that",
+   "lures": {
+    "1": { "why": "4문장의 AI 불완전성은 근거일 뿐, '발전과 불안정 동시 고려'는 주장의 행동(감독자로 서기)을 빠뜨린 균형론", "k": [4, 5] },
+    "2": { "why": "창의력은 지문 소재에 없는 성분을 끌어옴", "k": [] },
+    "3": { "why": "인간 실수를 AI로 보완하라는 것은 방향이 거꾸로 — 인간이 AI를 감독해야 한다", "k": [5] },
+    "4": { "why": "AI 학습을 통한 대비는 상식적 결론, 지문은 오류 극복 능력과 감독 역할을 말함", "k": [5] }
+   },
+   "hard": "5문장이 길고 fallibility·overseers 같은 어휘 해석이 필요"
+  },
+  "M2506#21": {
+   "steps": [
+    { "see": "0·4문장: 탈진을 상태가 아니라 스펙트럼으로", "judge": "정도의 문제라는 틀", "k": [0, 4], "essential": true },
+    { "see": "5문장: 탈진을 겪지만 완전히 탈진하지는 않음", "judge": "아직 끝(최종 단계)에 이르지 않았다 = 더 심해질 여지가 남았다", "k": [5, 6], "essential": true }
+   ],
+   "answer_relation": "'마지막 말을 하지 않았다'는 비유를 스펙트럼 위 아직 더 진행될 정도가 남았다는 진술로 풀었다",
+   "decisive_marker": "without being burned out",
+   "lures": {
+    "1": { "why": "'last word'를 공적 논의의 끝으로 글자 그대로 옮김 — 1문장의 public discussion 낱말만 겹침", "k": [1] },
+    "3": { "why": "all-or-nothing은 지문이 반박한 흑백 관점", "k": [2, 3] },
+    "4": { "why": "극복 방식은 지문에 없는 성분을 얹음 — 지문은 분류의 문제만 다룸", "k": [4] },
+    "5": { "why": "개인의 인식이 정도를 만든다는 원인 서술은 지문에 없음", "k": [4] }
+   },
+   "hard": "비유 표현을 스펙트럼 개념과 연결해야 하며 ①이 표면 낱말로 유혹"
+  },
+  "M2506#22": {
+   "steps": [
+    { "see": "0~2문장: 말의 확산이 가치를 형성 — 소통상 평등 → 평등 윤리", "judge": "원인은 의사소통의 평등", "k": [0, 1, 2], "essential": true },
+    { "see": "4·6문장 Moreover: 공유·상호부조 관념을 촉진", "judge": "결과 가치는 공유와 상호부조", "k": [4, 6], "essential": true }
+   ],
+   "answer_relation": "1~2문장의 소통 평등과 4·6문장의 공유·상호부조를 원인→결과 한 문장으로 묶었다",
+   "decisive_marker": "promoted the notion",
+   "lures": {
+    "1": { "why": "수렵인·현대인 비교는 예시 틀이며, '언어에 대한' 가치가 아니라 언어가 만든 가치", "k": [0] },
+    "2": { "why": "자원 배분 효율은 지문에 없는 경제적 성분을 얹음", "k": [4] },
+    "3": { "why": "5문장은 오히려 수렵 사회에서 더 강했다고 함 — 비교 방향이 거꾸로", "k": [5] },
+    "5": { "why": "'사회 건설'은 결과를 과장한 성분 추가 — 지문은 가치·관념의 형성", "k": [4, 6] }
+   },
+   "hard": "④와 ⑤의 차이(가치 형성 vs 사회 건설)를 가려야 함"
+  },
+  "M2506#23": {
+   "steps": [
+    { "see": "2문장: 낱말이 의미 있는 연상에서 분리되는 경향", "judge": "화제는 낱말 의미의 변화", "k": [2], "essential": true },
+    { "see": "3문장: fresh·natural의 새 정의가 전통 의미와 반대", "judge": "식품 광고 속 낱말 의미 변화가 주제", "k": [3, 4], "essential": true }
+   ],
+   "answer_relation": "3문장의 '새 정의'를 'changes in the senses'로, fresh·natural을 '광고 관련 낱말'로 일반화했다",
+   "decisive_marker": "new definitions",
+   "lures": {
+    "1": { "why": "decline 낱말을 2문장에서 끌어와 '신뢰도 하락'으로 바꿈 — 지문은 의미 분리", "k": [2] },
+    "3": { "why": "자본주의·산업 식품 체계는 배경 성분이지 중심 아님", "k": [2, 4] },
+    "4": { "why": "고객 유인 방법 다양성은 지문 범위를 넓힌 옆 화제", "k": [] },
+    "5": { "why": "의미 있는 연상의 필요성 — 지문은 당위를 주장하지 않음", "k": [2] }
+   },
+   "hard": "추상 어휘(referentials)와 ③의 표면 낱말 겹침"
+  },
+  "M2506#24": {
+   "steps": [
+    { "see": "0~4문장: 32,000년 전 동굴 → 이집트·그리스 → 기원전 400년 아테네 cast shadows", "judge": "시간 순 그림자 표현의 변천", "k": [0, 1, 2, 4], "essential": true },
+    { "see": "6문장 Ever since ... has evolved", "judge": "이후로도 계속 진화 — 동굴부터 이후까지의 여정", "k": [6], "essential": true }
+   ],
+   "answer_relation": "시대별 사례 나열과 6문장의 '이후 진화'를 Journey ... Onward라는 제목으로 묶었다",
+   "decisive_marker": "Ever since",
+   "lures": {
+    "2": { "why": "인간 그림자로 한정 — 동물(말·들소) 모델링 그림자도 다룸", "k": [0, 3] },
+    "3": { "why": "현대 미술은 지문 중심이 아님 — 기원과 역사", "k": [0, 5] },
+    "4": { "why": "화가의 어려움은 지문에 없는 성분", "k": [] },
+    "5": { "why": "로마에서 끝내 범위를 좁히고 '독특한 관점'을 얹음 — 6문장의 이후 진화 누락", "k": [6] }
+   },
+   "hard": "⑤가 시대 범위를 그럴듯하게 담아 유혹"
+  },
+  "M2506#25": {
+   "steps": [
+    { "see": "③ 선지: 멕시코 남성 41%, 미국보다 작다", "judge": "도표 수치와 대조 — 도표가 입력에 없어 정답 표시로 확인", "k": [3], "essential": true }
+   ],
+   "answer_relation": "도표의 멕시코·미국 남성 수치 비교를 틀리게 진술했다(멕시코가 더 크거나 41%가 아님)",
+   "decisive_marker": "smaller than",
+   "lures": {
+    "1": { "why": "도표 미제공 — 정답 기준상 스페인 여성 58% 최대는 일치로 판정", "k": [1] },
+    "2": { "why": "도표 미제공 — 독일 격차 > 멕시코 격차는 일치로 판정", "k": [2] },
+    "4": { "why": "도표 미제공 — 미국 여성 > 한국 여성은 일치로 판정", "k": [4] },
+    "5": { "why": "도표 미제공 — 한국이 성별 각각 최저는 일치로 판정", "k": [5] }
+   },
+   "hard": "입력에 도표가 없어 수치 대조를 실제로 할 수 없음"
+  },
+  "M2506#26": {
+   "steps": [
+    { "see": "⑤ 선지 '생전에' vs 8문장 after his death", "judge": "시점이 반대 — 불일치", "k": [8], "essential": true }
+   ],
+   "answer_relation": "'사후'를 '생전'으로 시점만 바꿨다",
+   "decisive_marker": "after his death",
+   "lures": {
+    "1": { "why": "1문장 eighth child와 일치", "k": [1] },
+    "2": { "why": "3문장 interested in cowboys and horses와 일치", "k": [3] },
+    "3": { "why": "5문장 more than 50 movies와 일치", "k": [5] },
+    "4": { "why": "6문장 outstanding newspaper columnist와 일치", "k": [6] }
+   },
+   "hard": ""
+  },
+  "M2506#27": {
+   "steps": [
+    { "see": "⑤ 선지 '하루에 세 번' vs 2문장 twice a day", "judge": "횟수 불일치", "k": [2], "essential": true }
+   ],
+   "answer_relation": "twice를 '세 번'으로 숫자만 바꿨다",
+   "decisive_marker": "twice a day",
+   "lures": {
+    "1": { "why": "0문장 animals rescued from Mount Donovahn과 일치", "k": [0] },
+    "2": { "why": "1문장 On rainy days, hours may change와 일치", "k": [1] },
+    "3": { "why": "2문장 aged 18 and over와 일치", "k": [2] },
+    "4": { "why": "2문장 Writing reports about animals와 일치", "k": [2] }
+   },
+   "hard": ""
+  },
+  "M2506#28": {
+   "steps": [
+    { "see": "2문장 $70 per person (lunch included)", "judge": "참가비에 점심 포함 — 일치", "k": [2], "essential": true }
+   ],
+   "answer_relation": "괄호 속 lunch included를 그대로 우리말로 옮겼다",
+   "decisive_marker": "lunch included",
+   "lures": {
+    "1": { "why": "0문장 one-day — 2일이 아님", "k": [0] },
+    "2": { "why": "2문장 지리 전공 1학년만 — 대상 범위 확대", "k": [2] },
+    "3": { "why": "해안 조사는 B코스 — A·B 코스 짝을 바꿈", "k": [2] },
+    "5": { "why": "학과 사무실 직접 제출도 가능 — '만'을 얹음", "k": [2] }
+   },
+   "hard": "표가 한 줄로 풀려 A·B 코스 대응을 재구성해야 함"
+  },
+  "M2506#29": {
+   "steps": [
+    { "see": "② students give hints — 학생이 힌트를 '받는' 시험", "judge": "주어 students와 능동 give가 의미상 맞지 않음 → are given이어야 함", "k": [5], "essential": true }
+   ],
+   "answer_relation": "수동(are given)을 능동 give로 바꿨다",
+   "decisive_marker": "cued recall",
+   "lures": {
+    "1": { "why": "주어 More difficult retrieval(단수)에 leads 일치 — 맞음", "k": [4] },
+    "3": { "why": "recognition tests를 받는 관계부사 where(그 시험에서) — 맞음", "k": [6] },
+    "4": { "why": "them은 복수 answers를 지칭 — 맞음", "k": [7] },
+    "5": { "why": "전치사 to 뒤 동명사 making — 맞음", "k": [8] }
+   },
+   "hard": "문법 형태는 멀쩡해 의미상 태를 따져야 함"
+  },
+  "M2506#30": {
+   "steps": [
+    { "see": "3~5문장: 외적 통제가 두드러질수록 외부 통제에 의존", "judge": "외적 통제는 자기책임을 막는다", "k": [3, 4, 5], "essential": true },
+    { "see": "④ drives the acquisition of self-responsibility", "judge": "방향이 반대 — undermines가 맞음", "k": [6], "essential": true }
+   ],
+   "answer_relation": "'방해한다'를 '촉진한다(drives)'로 반대어로 바꿨다",
+   "decisive_marker": "remains dependent on external controls",
+   "lures": {
+    "1": { "why": "통제적 맥락은 자기 가치화로 이어질 가능성이 가장 낮다 — 맞음", "k": [1] },
+    "2": { "why": "통제가 행동을 만들어 내기는 한다(operant psychology) — 맞음", "k": [2] },
+    "3": { "why": "does not develop a value — 의존한다는 뒤 절과 맞음", "k": [4] },
+    "5": { "why": "자율 지지 부모는 외적 유인을 최소로 — 맞음", "k": [7] }
+   },
+   "hard": "②의 'controls don't work' 부정 구문이 헷갈림"
+  },
+  "M2506#31": {
+   "steps": [
+    { "see": "1문장: 아날로그는 정보 내용이 매체에 고정", "judge": "디지털은 대조적으로 매체가 내용과 분리", "k": [1, 2], "essential": true },
+    { "see": "6문장: 매체가 아니라 매체 위 정보를 보존", "judge": "빈칸 = 정보 내용 = message", "k": [3, 6], "essential": true }
+   ],
+   "answer_relation": "information content/information on the media를 message 한 낱말로 바꿨다",
+   "decisive_marker": "not the media itself but the information",
+   "lures": {
+    "1": { "why": "platform은 매체 쪽 개념 — 매체가 매체의 일부라는 동어반복", "k": [2] },
+    "2": { "why": "storage는 물리적 운반체 쪽 — 지문이 분리한 바로 그것", "k": [4] },
+    "4": { "why": "challenge는 0문장 문제 제기 분위기만 끌어옴", "k": [0] },
+    "5": { "why": "transformation은 5문장 migration을 끌어온 옆 화제", "k": [5] }
+   },
+   "hard": ""
+  },
+  "M2506#32": {
+   "steps": [
+    { "see": "2문장: 아이디어 생성은 최종 목표가 아님", "judge": "생성 이후 단계가 필요", "k": [2], "essential": true },
+    { "see": "4·6문장: 평가·선택·발전, 생성만으로는 쓸모없음", "judge": "Thus 빈칸 = 생성에서 멈추지 않는다", "k": [4, 5, 6], "essential": true }
+   ],
+   "answer_relation": "2문장 '생성은 최종 목표가 아니다'를 Thus 결론으로 다시 말했다",
+   "decisive_marker": "rarely is the final goal",
+   "lures": {
+    "2": { "why": "실용적 아이디어에서 비롯하지 않는다 — 1문장 정의를 비틀어 끌어옴", "k": [1] },
+    "3": { "why": "지름길은 지문에 없는 평가 — 오히려 추가 과정이 필요", "k": [4] },
+    "4": { "why": "예상 밖 성공은 지문 소재에 없음", "k": [] },
+    "5": { "why": "참신성·적절성 긴장은 1문장 정의의 두 요소를 대립으로 바꾼 옆 화제", "k": [0, 1] }
+   },
+   "hard": ""
+  },
+  "M2506#33": {
+   "steps": [
+    { "see": "0~2문장: 주관 경험과 환경이 결합 체계 — 환경이 정신적 기관이 됨", "judge": "빈칸은 환경이 주관 경험에 작용함", "k": [0, 2], "essential": true },
+    { "see": "4~5문장: 결정이 제도적 관행에 영향받음", "judge": "affect our subjective experience and solutions", "k": [4, 5], "essential": true }
+   ],
+   "answer_relation": "4문장 'decisions are influenced by institutional practices'를 'affect ... solutions'로 바꿨다",
+   "decisive_marker": "influenced by",
+   "lures": {
+    "2": { "why": "독립적 결정 옹호 — 지문은 결정이 제도에 영향받는다고 해 반대", "k": [4] },
+    "3": { "why": "사회 경험을 인지 체계 안에 위치시킨다 — 3문장 socially 낱말만 겹침", "k": [3] },
+    "4": { "why": "환경이 주관 해석으로 구성된다는 방향이 거꾸로", "k": [2] },
+    "5": { "why": "주관성 개념 형성은 결정·경험에 대한 영향을 추상 개념으로 옮김", "k": [4] }
+   },
+   "hard": "추상적 문장과 ③⑤의 비슷한 어휘"
+  },
+  "M2506#34": {
+   "steps": [
+    { "see": "3문장: 박자·조성 같은 기본 지각은 청자 간에 비교적 일관", "judge": "필자 입장은 공통성", "k": [3, 4], "essential": true },
+    { "see": "5문장 This is not to say ... + 6문장 But I believe", "judge": "양보 뒤 But — 차이보다 공통성이 크다", "k": [5, 6], "essential": true }
+   ],
+   "answer_relation": "3문장 'relatively consistent across listeners'를 양보 뒤에 '공통성이 차이를 훨씬 능가'로 재진술했다",
+   "decisive_marker": "But I believe",
+   "lures": {
+    "1": { "why": "차이를 좁히려는 헌신 — 2문장 음악 교육 소재를 끌어옴", "k": [2] },
+    "2": { "why": "공동체 내 진화는 지문에 없는 성분", "k": [] },
+    "3": { "why": "다양한 지각이 풍부하게 한다 — 필자가 양보한 차이 쪽을 결론으로 올림", "k": [5] },
+    "5": { "why": "획일성보다 다양성 — 필자 입장과 반대", "k": [3] }
+   },
+   "hard": ""
+  },
+  "M2506#35": {
+   "steps": [
+    { "see": "0문장: 암기→연습 2단계, ①~③ 연습 과정의 서술", "judge": "흐름은 연습 단계의 과정", "k": [0, 2, 3, 4], "essential": true },
+    { "see": "⑤ This process(=연습 과정)가 ③ 뒤에 이어짐", "judge": "④를 빼면 ③→⑤ 지시가 이어짐 — ④는 선호·한계라는 다른 화제", "k": [5, 6], "essential": true }
+   ],
+   "answer_relation": "정답 문장은 birdsong 연구의 일반적 결론(선호·한계)으로 화제를 옮겨 과정 서술을 끊는다",
+   "decisive_marker": "This process",
+   "lures": {
+    "1": { "why": "연습 단계 첫 시도의 실패 — 0문장 두 번째 단계로 이어지는 고리", "k": [0, 2] },
+    "2": { "why": "These early songs가 ①의 initial efforts를 지시 — 고리 연결됨", "k": [2, 3] },
+    "3": { "why": "However로 초기 실패에서 개선으로 전환 — 연결사 방향 맞음", "k": [4] },
+    "5": { "why": "This process가 ③의 fine-tune 과정을 지시 — 연결됨", "k": [4, 6] }
+   },
+   "hard": "④가 birdsong 낱말을 공유해 그럴듯함"
+  },
+  "M2506#36": {
+   "steps": [
+    { "see": "주어진 글: 원주민의 의도적 불 지르기", "judge": "(A) However ... stockmen introduced가 이전과 다른 패턴으로 이어짐", "k": [1, 2], "essential": true },
+    { "see": "(A) 끝 new plant growth in spring → (C) The young shoots", "judge": "(C)가 (A)의 새싹을 지시", "k": [4, 7], "essential": true },
+    { "see": "(C) 끝 reinforce the scrubby growth → (B) woody plants regrowth, further burning", "judge": "(B)가 관목 재성장을 부연 — 마지막", "k": [8, 5, 6], "essential": true }
+   ],
+   "answer_relation": "원주민 방식 → 목축업자 방식 → 단기 이득 → 역효과 순의 시간·인과 고리를 복원했다",
+   "decisive_marker": "The young shoots",
+   "lures": {
+    "2": { "why": "(B)가 먼저 오면 burnt areas가 가리킬 목축업자의 방화가 아직 없음 — 첫 등장보다 앞", "k": [5] },
+    "3": { "why": "(B) 먼저 오면 지시 대상 없음, (C) their animals도 목축업자 등장 전", "k": [5, 7] },
+    "4": { "why": "(C) young shoots·their animals가 새싹·목축업자 등장 전에 옴 — 지시 대상 없음", "k": [7] },
+    "5": { "why": "(C)가 첫째이면 지시 대상이 없고 (A) However가 맨 뒤로 가 대조 방향 어긋남", "k": [2, 7] }
+   },
+   "hard": ""
+  },
+  "M2506#37": {
+   "steps": [
+    { "see": "주어진 글: 조직 학습 지원 HR 관행 → (B) For example 평가·보상 체계", "judge": "(B)가 관행의 예시로 첫째", "k": [0, 4], "essential": true },
+    { "see": "(B) 끝 HRD 기능 변화 → (C) 학습 조직의 직원 책임, HRD 전문가는 facilitator", "judge": "(C)가 변화 내용을 설명", "k": [5, 6, 8], "essential": true },
+    { "see": "(A) Their role = learning facilitators의 역할", "judge": "(A)가 (C) 끝을 지시 — 마지막", "k": [1, 8], "essential": true }
+   ],
+   "answer_relation": "관행 예시 → HRD 변화 → 촉진자 역할 구체화의 지시 고리를 따랐다",
+   "decisive_marker": "Their role",
+   "lures": {
+    "1": { "why": "(A) Their가 첫째면 지시 대상(facilitators)이 아직 없음", "k": [1] },
+    "2": { "why": "(B)→(A): Their가 (B)의 systems를 가리키게 되어 역할 주체가 어긋남", "k": [1, 4] },
+    "4": { "why": "(C) 먼저면 For example (B)가 예시할 일반 진술이 끊김, (A) 다음 (B)도 맞지 않음", "k": [4] },
+    "5": { "why": "(C) 먼저면 In addition HRD 변화 고리가 거꾸로, (B) For example이 주어진 글에서 떨어짐", "k": [4, 5] }
+   },
+   "hard": ""
+  },
+  "M2506#38": {
+   "steps": [
+    { "see": "주어진 문장: 연속 측정은 비싸서 직접 과세의 걸림돌", "judge": "앞은 장점, 뒤는 그 비용 문제의 반전이어야 함", "k": [0], "essential": true },
+    { "see": "④ 뒤 Nevertheless, 측정 기술이 빠르게 발전", "judge": "Nevertheless가 비용 문제를 받아야 함 — ③문장(장점) 뒤엔 반박 대상이 없음", "k": [4, 5], "essential": true }
+   ],
+   "answer_relation": "주어진 문장의 '비용' 문제를 Nevertheless가 '기술 발전'으로 반전시키는 자리",
+   "decisive_marker": "Nevertheless",
+   "lures": {
+    "1": { "why": "① 뒤는 장점의 구체화(정밀 표적)가 이어짐 — 비용 문제가 끼면 장점 흐름이 끊김", "k": [1, 2] },
+    "2": { "why": "② 뒤 thus incentive는 비례 과세를 받는 결과 — 사이에 넣으면 인과 고리 단절", "k": [2, 3] },
+    "3": { "why": "③ 뒤 The great attraction은 장점 계속 — 단점 뒤에 장점이 오면 흐름 역행", "k": [4] },
+    "5": { "why": "⑤에 넣으면 ④ Nevertheless가 장점을 반박하는 꼴 — 연결사 방향이 맞지 않음", "k": [5, 6] }
+   },
+   "hard": "주어진 문장이 입력 첫 문장(k0)으로 실려 있어 식별 필요"
+  },
+  "M2506#39": {
+   "steps": [
+    { "see": "주어진 문장: This active involvement — 능동적 관여", "judge": "앞에 관여를 요구하는 서술이 있어야 함", "k": [0], "essential": true },
+    { "see": "5문장: 덜 읽히는 작품이 '미적 태도'가 필요함을 상기", "judge": "미적 태도 = 능동적 관여 → ⑤ 자리, 뒤에 미적 태도 일반론", "k": [5, 6], "essential": true }
+   ],
+   "answer_relation": "5문장의 '미적 태도가 필요하다'를 This active involvement로 받는 자리",
+   "decisive_marker": "This active involvement",
+   "lures": {
+    "1": { "why": "① 앞은 trade-offs 도입뿐 — 지시할 관여가 없음", "k": [1] },
+    "2": { "why": "② 앞은 사실적 작품·정신 모델 구성 — 쉬운 감상이라 능동 관여와 어긋나고 ② 뒤 쾌감 흐름이 끊김", "k": [2, 3] },
+    "3": { "why": "③ 앞은 즐거움·불확실성이 이끈다는 수동적 감상 — 지시 대상 불일치", "k": [3] },
+    "4": { "why": "④ 앞 표현주의의 불안한 분위기 뒤에 Thus 문장이 이어져야 함 — 끼면 Thus 고리 단절", "k": [4, 5] }
+   },
+   "hard": "④와 ⑤ 중 Thus 문장 뒤라는 것을 가려야 함"
+  },
+  "M2506#40": {
+   "steps": [
+    { "see": "1문장: 경제 성공의 기여는 부정할 수 없음 / 3문장: 작은 부분만 설명", "judge": "(A) 성장은 어느 정도 유익 — fruitful", "k": [1, 3], "essential": true },
+    { "see": "2·4문장: 직접 공적 개입 없이는 기근 예방 불가, 진짜 성취는 직접 지원", "judge": "(B) 결정적 역할 — critical", "k": [2, 4], "essential": true }
+   ],
+   "answer_relation": "'기여는 있으나 작은 부분'을 somewhat fruitful로, 'cannot ... without'을 critical로 바꿨다",
+   "decisive_marker": "cannot hope to prevent famines without",
+   "lures": {
+    "1": { "why": "(A) productive는 가능하나 (B) complicated는 직접 지원의 '핵심성'이 아닌 복잡성을 얹음", "k": [4] },
+    "3": { "why": "(A) dominant는 '작은 부분만'과 반대", "k": [3] },
+    "4": { "why": "(A) restrictive는 '기여 부정 불가'와 반대", "k": [1] },
+    "5": { "why": "(B) cost-effective는 비용 소재가 지문에 없음", "k": [4] }
+   },
+   "hard": ""
+  },
+  "M2506#41": {
+   "steps": [
+    { "see": "0·3문장: 윤리적 사고 = 다양한 관점에서 평가, 규칙 따르기보다 사고", "judge": "주제는 윤리적 사고", "k": [0, 3], "essential": true },
+    { "see": "4~7문장: 원칙은 개인 간·개인 내 다르고 맥락 의존", "judge": "개인의 내면을 거치는 사고 — A Walk Through Individual Minds", "k": [4, 5, 6, 7], "essential": true }
+   ],
+   "answer_relation": "윤리적 사고 정의 + 개인 요인 이해를 비유적 제목으로 묶었다",
+   "decisive_marker": "vary both between and within individuals",
+   "lures": {
+    "1": { "why": "비판적 사고는 0문장 정의를 빌린 출발점일 뿐 — 주종을 바꿈", "k": [0] },
+    "2": { "why": "윤리의 광범위한 영향은 지문에 없는 성분", "k": [] },
+    "4": { "why": "1문장은 윤리 이론과 구분된다고 함 — 이론 탐구는 반대", "k": [1] },
+    "5": { "why": "윤리적 선택의 우선순위는 옆 화제", "k": [] }
+   },
+   "hard": "③의 비유적 표현을 해석해야 함"
+  },
+  "M2506#42": {
+   "steps": [
+    { "see": "7문장 alongside ... other people's codes may be different", "judge": "자기 요인과 남의 요인이 '다를 수 있음'을 인정하는 맥락", "k": [7], "essential": true },
+    { "see": "(e) how these may coincide", "judge": "개인 요인들이 서로 충돌·상호작용할 수 있음을 이해해야 함 — coincide(일치)는 맥락에 맞지 않음(conflict/interact)", "k": [6, 7], "essential": true }
+   ],
+   "answer_relation": "'충돌/상호작용'을 '일치(coincide)'로 바꿨다",
+   "decisive_marker": "may be different",
+   "lures": {
+    "1": { "why": "정답 없는 문제이므로 사고법 학습이 essential — 맞음", "k": [2, 3] },
+    "2": { "why": "원칙이 다르다는 인식을 encourage — 맞음", "k": [4] },
+    "3": { "why": "개인이 values하는 것이 배경 신념과 관련 — 맞음", "k": [5] },
+    "4": { "why": "상황마다 다른 선택 → context dependent — 맞음", "k": [6] }
+   },
+   "hard": "(e)의 바른 낱말을 직접 떠올리기 어려움 — 다른 넷 확인 뒤 소거"
+  },
+  "M2506#43": {
+   "steps": [
+    { "see": "(A) 끝: 쇼핑몰 입장", "judge": "(D) 가게에서 옷 고르기가 이어짐", "k": [7, 23, 24], "essential": true },
+    { "see": "(D) 끝 tonight's rehearsal → (C) 새 옷 입고 리허설", "judge": "(C)가 둘째", "k": [29, 18], "essential": true },
+    { "see": "(B) 본 공연·관객 환호", "judge": "리허설 다음 본 공연 — 마지막", "k": [8, 13], "essential": true }
+   ],
+   "answer_relation": "쇼핑 → 리허설 → 본 공연의 시간 순서를 복원했다",
+   "decisive_marker": "tonight's rehearsal",
+   "lures": {
+    "1": { "why": "(B) 본 공연이 옷 구매·리허설보다 앞 — 시간이 거꾸로", "k": [8] },
+    "2": { "why": "(C) new clothes가 옷 구매(D) 전에 옴 — 첫 등장보다 앞", "k": [18] },
+    "3": { "why": "(C) 새 옷이 구매 장면 전에 옴 — 지시 대상 없음", "k": [18] },
+    "4": { "why": "(B) 공연 뒤 (C) 리허설 — 시간 역전", "k": [8, 18] }
+   },
+   "hard": ""
+  },
+  "M2506#44": {
+   "steps": [
+    { "see": "(b) he said — 공연 뒤 Jeff approached Garcia, 이어 brother's praise", "judge": "(b)는 Jeff", "k": [14, 16, 17], "essential": true },
+    { "see": "(a)(c)(d)(e)", "judge": "모두 Garcia(e는 Jeff가 말한 my brother=Garcia)", "k": [3, 20, 21, 27], "essential": true }
+   ],
+   "answer_relation": "말한 주체(Jeff)를 대명사 he로 가렸다",
+   "decisive_marker": "his brother's praise",
+   "lures": {
+    "1": { "why": "(a) Jeff에게 도움을 요청한 사람 — Garcia", "k": [3] },
+    "3": { "why": "(c) 리허설에서 실수한 사람 — Garcia", "k": [20] },
+    "4": { "why": "(d) Tom이 Garcia 등에 손을 얹고 한 말 — you=Garcia", "k": [21] },
+    "5": { "why": "(e) Jeff의 my brother — Garcia", "k": [27] }
+   },
+   "hard": ""
+  },
+  "M2506#45": {
+   "steps": [
+    { "see": "⑤ '본인이 가리킨 색상의 옷 구매'", "judge": "Garcia가 가리킨 빨강·노랑 옷이 아니라 Jeff가 추천한 흰 셔츠·검은 청바지를 삼 — 불일치", "k": [24, 26, 29], "essential": true }
+   ],
+   "answer_relation": "the recommended clothes를 Garcia 본인이 고른 옷으로 바꿨다",
+   "decisive_marker": "the recommended clothes",
+   "lures": {
+    "1": { "why": "5문장 traffic was terrible과 일치", "k": [5] },
+    "2": { "why": "10문장 center of the stage와 일치", "k": [10] },
+    "3": { "why": "13문장 audience loudly cheered와 일치", "k": [13] },
+    "4": { "why": "19문장 nervousness와 일치", "k": [19] }
+   },
+   "hard": ""
+  }
+ }
+}

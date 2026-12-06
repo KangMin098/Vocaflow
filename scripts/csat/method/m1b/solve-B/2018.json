@@ -1,0 +1,1456 @@
+{
+ "exam": "2018",
+ "crew": "B",
+ "solver": "claude-opus-5-5",
+ "items": {
+  "2018#18": {
+   "steps": [
+    {
+     "see": "k4 의문문 Would you please let me know if…",
+     "judge": "편지의 요청 행위가 단체 예약 가능 여부 문의임",
+     "k": [
+      4
+     ],
+     "essential": true
+    },
+    {
+     "see": "k1~k3 프로그램 언급·인원 추정",
+     "judge": "예약 요청의 배경일 뿐 목적은 k4",
+     "k": [
+      1,
+      3
+     ],
+     "essential": false
+    }
+   ],
+   "answer_relation": "k4의 요청 의문문을 '~가 가능한지 문의하려고'로 옮겼다.",
+   "decisive_marker": "Would you please let me know",
+   "lures": {
+    "1": {
+     "why": "유의 사항 안내는 받는 쪽(박물관)이 할 일 — 필자 역할을 뒤집음",
+     "k": [
+      4
+     ]
+    },
+    "2": {
+     "why": "강사 추천은 지문 소재에 없는 요청을 끌어옴",
+     "k": [
+      4
+     ]
+    },
+    "4": {
+     "why": "프로그램 소개는 k1의 배경 언급을 목적으로 올림 — 소개 주체도 박물관",
+     "k": [
+      1
+     ]
+    },
+    "5": {
+     "why": "인원 50명은 추정치 제시일 뿐 '변경' 요청은 없음 — 숫자 낱말만 겹침",
+     "k": [
+      3
+     ]
+    }
+   },
+   "hard": ""
+  },
+  "2018#19": {
+   "steps": [
+    {
+     "see": "k0~k3 far from expected, dull, could not enjoy",
+     "judge": "초반 심경 = 실망",
+     "k": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "essential": true
+    },
+    {
+     "see": "k4 However 이후 thrilled, fascinated, wonderful",
+     "judge": "후반 심경 = 흥분·매혹",
+     "k": [
+      4,
+      6,
+      7,
+      9
+     ],
+     "essential": true
+    }
+   ],
+   "answer_relation": "전반부 부정 묘사와 However 뒤 감탄을 각각 형용사 하나로 압축했다.",
+   "decisive_marker": "However",
+   "lures": {
+    "1": {
+     "why": "ashamed — 부끄러울 행동이 없음, 실망을 수치로 바꿈",
+     "k": [
+      0
+     ]
+    },
+    "3": {
+     "why": "시작이 delighted가 아니라 실망 — 방향이 거꾸로",
+     "k": [
+      0,
+      9
+     ]
+    },
+    "4": {
+     "why": "pleased→lonely 방향이 거꾸로이고 lonely 근거 없음",
+     "k": [
+      8
+     ]
+    },
+    "5": {
+     "why": "scared — 위험 상황이 없음, 실망을 공포로 바꿈",
+     "k": [
+      3
+     ]
+    }
+   },
+   "hard": ""
+  },
+  "2018#20": {
+   "steps": [
+    {
+     "see": "k3 step out of your comfort zone / k6 challenge yourself",
+     "judge": "필자 주장 = 지도자는 자기 자신의 현재 상태를 넘어서야 함",
+     "k": [
+      3,
+      5,
+      6
+     ],
+     "essential": true
+    },
+    {
+     "see": "k7~k9 venture beyond the boundaries",
+     "judge": "주장 반복 확인",
+     "k": [
+      7,
+      9
+     ],
+     "essential": false
+    }
+   ],
+   "answer_relation": "comfort zone·internal status quo를 넘는 도전을 '현재의 자신을 넘어서는 도전'으로 바꿔 말했다.",
+   "decisive_marker": "challenge yourself",
+   "lures": {
+    "1": {
+     "why": "기존·새 방식의 '조화' — 지문은 기존 방식에 도전하라고 함, 방향 반대",
+     "k": [
+      4
+     ]
+    },
+    "3": {
+     "why": "조직 현재 상태 '분석' — status quo 낱말만 겹치고 동작이 도전→분석으로 바뀜",
+     "k": [
+      5
+     ]
+    },
+    "4": {
+     "why": "새 제도 도입 — k4 innovate의 일부를 조직 제도로 좁혀 요지로 올림",
+     "k": [
+      4
+     ]
+    },
+    "5": {
+     "why": "실현 가능한 목표 — 오히려 경계 밖 모험을 권하는 지문과 반대 상식",
+     "k": [
+      7
+     ]
+    }
+   },
+   "hard": ""
+  },
+  "2018#21": {
+   "steps": [
+    {
+     "see": "k6~k7 catching보다 throwing에 덜 신경",
+     "judge": "던지는 쪽(전달)도 받는 쪽만큼 중요하다는 실험 의미",
+     "k": [
+      6,
+      7
+     ],
+     "essential": true
+    },
+    {
+     "see": "k8~k9 how you deliver information / equally skilled at both",
+     "judge": "사례를 업무 정보 전달로 일반화",
+     "k": [
+      8,
+      9
+     ],
+     "essential": true
+    }
+   ],
+   "answer_relation": "공 던지기 사례를 묶은 k8~k9의 일반 진술을 '정보 전달 방식에도 능숙'으로 옮겼다.",
+   "decisive_marker": "equally skilled at both",
+   "lures": {
+    "2": {
+     "why": "여가 활동 — 회사 수련회라는 배경을 요지로 올림",
+     "k": [
+      0
+     ]
+    },
+    "3": {
+     "why": "자유로운 의사소통·직무 만족 — 지문에 없는 효과(만족도)를 얹음",
+     "k": [
+      8
+     ]
+    },
+    "4": {
+     "why": "정보 '이해'(받기)만 강조 — 지문이 덜 중시된다고 지적한 쪽을 고름",
+     "k": [
+      6,
+      8
+     ]
+    },
+    "5": {
+     "why": "공통 목표 의식 — 팀워크 상식을 끌어옴",
+     "k": [
+      0
+     ]
+    }
+   },
+   "hard": ""
+  },
+  "2018#22": {
+   "steps": [
+    {
+     "see": "k1~k2 variety → overeat / eat more",
+     "judge": "중심 인과 = 음식 다양성이 섭취량을 늘림",
+     "k": [
+      1,
+      2
+     ],
+     "essential": true
+    },
+    {
+     "see": "k5~k6 파스타 모양 실험",
+     "judge": "작은 감각 변화도 섭취 증가 — 같은 주제 확인",
+     "k": [
+      5,
+      6
+     ],
+     "essential": false
+    }
+   ],
+   "answer_relation": "k2의 '다양성→더 먹음'을 '다양성이 섭취량에 미치는 영향'으로 명사화했다.",
+   "decisive_marker": "A greater variety of food",
+   "lures": {
+    "1": {
+     "why": "다양한 식단의 필요성 — 지문은 다양성의 결과(과식)를 기술할 뿐 권장하지 않음",
+     "k": [
+      1
+     ]
+    },
+    "2": {
+     "why": "낯선 음식 거부 — 지문 소재에 없는 옆 화제",
+     "k": [
+      0
+     ]
+    },
+    "3": {
+     "why": "기본 식품 선호 변화 — hedonics 낱말을 선호 일반으로 옮김",
+     "k": [
+      0
+     ]
+    },
+    "5": {
+     "why": "과식 방지 위해 다양성 유지 — 인과를 거꾸로 세움(다양성이 과식을 부름)",
+     "k": [
+      1,
+      2
+     ]
+    }
+   },
+   "hard": "k0 정의문의 sensory-specific satiety·hedonics 어휘가 어렵다."
+  },
+  "2018#23": {
+   "steps": [
+    {
+     "see": "k2 in reality the beneficiaries are… publishing companies",
+     "judge": "연장의 실제 수혜가 작가 보호가 아님",
+     "k": [
+      2
+     ],
+     "essential": true
+    },
+    {
+     "see": "k5 Therefore extended protection frustrates new creative endeavors",
+     "judge": "연장이 창작도 막음 → 보호·창작 둘 다 의문",
+     "k": [
+      4,
+      5
+     ],
+     "essential": true
+    }
+   ],
+   "answer_relation": "k2(보호 수혜 의문)와 k5(창작 저해)를 묶어 '정말 보호와 창작을 높이나?' 의문형으로 만들었다.",
+   "decisive_marker": "Therefore",
+   "lures": {
+    "2": {
+     "why": "작가냐 출판사냐 — k2 한 문장만 제목으로 올리고 k5 창작 저해를 뺌",
+     "k": [
+      2
+     ]
+    },
+    "3": {
+     "why": "한계 없는 저작권 — k4 '합리적 시간 제한' 주장과 반대",
+     "k": [
+      4
+     ]
+    },
+    "4": {
+     "why": "긴 보호가 창작 도약 — k5와 정반대",
+     "k": [
+      5
+     ]
+    },
+    "5": {
+     "why": "저작권 기원 — 지문은 연장 역사(k1)만 다룸, 기원은 옆 화제",
+     "k": [
+      1
+     ]
+    }
+   },
+   "hard": ""
+  },
+  "2018#24": {
+   "steps": [
+    {
+     "see": "발문 '일치하지 않는 것' + 선지 ④ twice as high",
+     "judge": "배수 진술은 수치 대조로만 판정 가능",
+     "k": [
+      4
+     ],
+     "essential": true
+    },
+    {
+     "see": "도표 수치(제공되지 않음)",
+     "judge": "정답 ④를 도표 대조로 확인할 수 없음",
+     "k": [
+      4
+     ],
+     "essential": true
+    }
+   ],
+   "answer_relation": "도표의 2010·2015 Fairtrade 값의 비율을 '두 배'로 잘못 진술했다(도표 미제공으로 추정).",
+   "decisive_marker": "twice",
+   "lures": {
+    "1": {
+     "why": "도표 미제공 — 네 종류 모두 증가 진술, 대조 불가",
+     "k": [
+      1
+     ]
+    },
+    "2": {
+     "why": "도표 미제공 — Organic 순위 변화, 대조 불가",
+     "k": [
+      2
+     ]
+    },
+    "3": {
+     "why": "도표 미제공 — Rainforest Alliance 순위, 대조 불가",
+     "k": [
+      3
+     ]
+    },
+    "5": {
+     "why": "도표 미제공 — Vegetarian 최저, 대조 불가",
+     "k": [
+      5
+     ]
+    }
+   },
+   "hard": "도표 자료가 입력에 없어 수치 대조로 풀 수 없다(정답 표시로만 확인)."
+  },
+  "2018#25": {
+   "steps": [
+    {
+     "see": "선지 ④ 유대 관계를 맺지 않았다",
+     "judge": "k5 formed special bonds와 정반대",
+     "k": [
+      5
+     ],
+     "essential": true
+    }
+   ],
+   "answer_relation": "k5의 formed special bonds를 부정형으로 뒤집었다.",
+   "decisive_marker": "special bonds",
+   "lures": {
+    "1": {
+     "why": "k1과 일치",
+     "k": [
+      1
+     ]
+    },
+    "2": {
+     "why": "k2와 일치",
+     "k": [
+      2
+     ]
+    },
+    "3": {
+     "why": "k4와 일치",
+     "k": [
+      4
+     ]
+    },
+    "5": {
+     "why": "k6 more than 500 album covers와 일치",
+     "k": [
+      6
+     ]
+    }
+   },
+   "hard": ""
+  },
+  "2018#26": {
+   "steps": [
+    {
+     "see": "Daily Schedule 9~11 a.m. one-on-one / 1~4 p.m. practice game",
+     "judge": "연습 경기는 오후 — 선지 ③ 불일치",
+     "k": [
+      1
+     ],
+     "essential": true
+    }
+   ],
+   "answer_relation": "오후(1 p.m.~4 p.m.) 연습 경기를 '오전'으로 시간대만 바꿨다.",
+   "decisive_marker": "1 p.m. － 4 p.m.",
+   "lures": {
+    "1": {
+     "why": "k0 for high school students와 일치",
+     "k": [
+      0
+     ]
+    },
+    "2": {
+     "why": "based on their levels와 일치",
+     "k": [
+      1
+     ]
+    },
+    "4": {
+     "why": "receive a volleyball and a camp T-shirt와 일치",
+     "k": [
+      1
+     ]
+    },
+    "5": {
+     "why": "on the final day … visit와 일치",
+     "k": [
+      1
+     ]
+    }
+   },
+   "hard": ""
+  },
+  "2018#27": {
+   "steps": [
+    {
+     "see": "k3 complete their hike will receive a medal",
+     "judge": "선지 ⑤ 일치",
+     "k": [
+      3
+     ],
+     "essential": true
+    },
+    {
+     "see": "다른 선지를 항목별 대조",
+     "judge": "공사비·10시·두 코스·점심 모두 불일치",
+     "k": [
+      0,
+      1,
+      2
+     ],
+     "essential": false
+    }
+   ],
+   "answer_relation": "k3을 그대로 옮겼다.",
+   "decisive_marker": "medal",
+   "lures": {
+    "1": {
+     "why": "purchasing new books — 도서 구입을 공사비로 바꿈",
+     "k": [
+      0
+     ]
+    },
+    "2": {
+     "why": "안전 교육 9:00~9:30, 10시는 출발 시각 — 항목 혼동",
+     "k": [
+      0
+     ]
+    },
+    "3": {
+     "why": "choosing only one — 개수를 바꿈",
+     "k": [
+      1
+     ]
+    },
+    "4": {
+     "why": "Lunch is not provided — 부정을 긍정으로",
+     "k": [
+      2
+     ]
+    }
+   },
+   "hard": ""
+  },
+  "2018#28": {
+   "steps": [
+    {
+     "see": "② what it is really having a positive impact",
+     "judge": "뒤가 완전한 절(주어 it·목적어 impact 다 있음)이라 what 불가 → whether",
+     "k": [
+      1
+     ],
+     "essential": true
+    },
+    {
+     "see": "①③④⑤ 각 구조 확인",
+     "judge": "모두 적법",
+     "k": [
+      0,
+      3,
+      4,
+      5
+     ],
+     "essential": false
+    }
+   ],
+   "answer_relation": "seek evidence about 뒤 '~인지'를 뜻하는 whether 자리에 불완전절용 what을 넣었다.",
+   "decisive_marker": "what",
+   "lures": {
+    "1": {
+     "why": "주어 Psychologists(복수) — have 일치 맞음, 관계절 who study 사이 끼어 헷갈림",
+     "k": [
+      0
+     ]
+    },
+    "3": {
+     "why": "what they are doing — 진행형 doing 정당",
+     "k": [
+      3
+     ]
+    },
+    "4": {
+     "why": "makes 목적어 them(warm glow givers) + 원형 feel — 사역 구조 맞음",
+     "k": [
+      4
+     ]
+    },
+    "5": {
+     "why": "stopped to think — '생각하려고 멈추다' 목적 부정사, 문맥상 맞음",
+     "k": [
+      5
+     ]
+    }
+   },
+   "hard": ""
+  },
+  "2018#29": {
+   "steps": [
+    {
+     "see": "k2 cannot coexist because of the time factor / k3 Rather incredibly",
+     "judge": "필자는 6개월로 충분하다는 주장을 어이없다고 봄",
+     "k": [
+      2,
+      3
+     ],
+     "essential": true
+    },
+    {
+     "see": "k4 On the contrary, more than a decade",
+     "judge": "6개월이면 지식이 '잃어지지 않는다'는 주장이어야 반박 구조 성립 → found는 lost",
+     "k": [
+      3,
+      4
+     ],
+     "essential": true
+    }
+   ],
+   "answer_relation": "lost(잃다)를 반대어 found로 바꿔 판매업자 측 주장의 논리를 뒤집었다.",
+   "decisive_marker": "Rather incredibly",
+   "lures": {
+    "1": {
+     "why": "time factor는 k4~k6 10년 넘는 소요 시간 논지와 맞음",
+     "k": [
+      4,
+      6
+     ]
+    },
+    "3": {
+     "why": "목록화(catalog)도 10년 걸렸다 — even과 맞음",
+     "k": [
+      4
+     ]
+    },
+    "4": {
+     "why": "해석하려 언어를 배워야 했다 — 추가 시간 근거로 맞음",
+     "k": [
+      5
+     ]
+    },
+    "5": {
+     "why": "상업 고고학자가 10년 기다렸겠나 — 반어 의문으로 맞음",
+     "k": [
+      6
+     ]
+    }
+   },
+   "hard": "Rather incredibly의 반어 판단을 거쳐야 found의 모순이 보인다."
+  },
+  "2018#30": {
+   "steps": [
+    {
+     "see": "k6 he hadn't thanked ⑤ him for his original advice",
+     "judge": "감사 대상·조언자 = Cassady",
+     "k": [
+      6
+     ],
+     "essential": true
+    },
+    {
+     "see": "①~④ 행위 주체",
+     "judge": "프로그램 시청·놀람·거절당함·낙담 = Adams",
+     "k": [
+      1,
+      2,
+      4,
+      5
+     ],
+     "essential": true
+    }
+   ],
+   "answer_relation": "⑤만 조언을 준 Cassady를 가리킨다.",
+   "decisive_marker": "original advice",
+   "lures": {
+    "1": {
+     "why": "decided to write to the host — 쓰는 쪽 Adams",
+     "k": [
+      1
+     ]
+    },
+    "2": {
+     "why": "heard back from Cassady — 답장 받은 쪽 Adams",
+     "k": [
+      2
+     ]
+    },
+    "3": {
+     "why": "submitted… was rejected — Adams",
+     "k": [
+      4
+     ]
+    },
+    "4": {
+     "why": "Not following Cassady's advice — 조언을 안 따른 쪽 Adams",
+     "k": [
+      5
+     ]
+    }
+   },
+   "hard": ""
+  },
+  "2018#31": {
+   "steps": [
+    {
+     "see": "k5 contemporary setting → identify more easily than if…",
+     "judge": "빈칸 = 현대 배경으로 바꾸지 않은 경우",
+     "k": [
+      5
+     ],
+     "essential": true
+    },
+    {
+     "see": "k2~k3 setting changed from novel",
+     "judge": "바꾸지 않은 것 = 원작을 그대로 옮긴 각색",
+     "k": [
+      2,
+      3
+     ],
+     "essential": true
+    }
+   ],
+   "answer_relation": "가정법 대조항으로 '배경을 바꾼 각색'의 반대인 '원작의 문자 그대로 각색'을 세웠다.",
+   "decisive_marker": "if the film had been",
+   "lures": {
+    "1": {
+     "why": "현대 문명 비판 — k4 Kurtz 해석을 끌어와 대조항과 무관",
+     "k": [
+      4
+     ]
+    },
+    "2": {
+     "why": "심리 여정의 극화 — k4 내용, 영화가 실제로 한 일이라 반사실 조건이 안 됨",
+     "k": [
+      4
+     ]
+    },
+    "3": {
+     "why": "베트남전의 충실한 묘사 — 영화 실제 배경이라 대조 방향이 거꾸로",
+     "k": [
+      2
+     ]
+    },
+    "4": {
+     "why": "소설의 영감원 — 시간 순서가 거꾸로(소설이 원작)",
+     "k": [
+      1
+     ]
+    }
+   },
+   "hard": "가정법 과거완료의 반사실 대조를 뒤집어 읽어야 한다."
+  },
+  "2018#32": {
+   "steps": [
+    {
+     "see": "k7 if provided with the right cue … would recall",
+     "judge": "기억은 남아 있고 꺼낼 단서가 없음",
+     "k": [
+      7
+     ],
+     "essential": true
+    },
+    {
+     "see": "k9 many memories compete",
+     "judge": "수많은 점심 기억 속에서 끌어낼 단서 = hook",
+     "k": [
+      8,
+      9,
+      10
+     ],
+     "essential": true
+    }
+   ],
+   "answer_relation": "k7의 right cue를 '바다에서 끌어올릴 갈고리'라는 비유로 바꿨다.",
+   "decisive_marker": "right cue",
+   "lures": {
+    "1": {
+     "why": "평범한 기억 속으로 흘려보내는 통로 — 방향이 거꾸로(꺼내기가 아니라 섞기)",
+     "k": [
+      8
+     ]
+    },
+    "3": {
+     "why": "다른 점심 기억에 붙이는 접착제 — 이미 섞여 있는 것이 문제, 방향 반대",
+     "k": [
+      8
+     ]
+    },
+    "4": {
+     "why": "기억 용량 — k7 '사라진 게 아니다'와 어긋남, 용량 문제로 바꿈",
+     "k": [
+      7
+     ]
+    },
+    "5": {
+     "why": "경쟁자 수 부족 — 경쟁자가 많아서 문제, 반대",
+     "k": [
+      9
+     ]
+    }
+   },
+   "hard": "비유 표현 선지를 지문의 cue·compete에 대응시켜야 한다."
+  },
+  "2018#33": {
+   "steps": [
+    {
+     "see": "k3~k4 Kenya 농민이 수출작물 장려받아 주식 부족",
+     "judge": "농민이 무엇을 기를지 스스로 정하지 못함",
+     "k": [
+      3,
+      4
+     ],
+     "essential": true
+    },
+    {
+     "see": "k5 capitalist mode … affecting peasant production",
+     "judge": "외부(전지구) 요인에 생산을 좌우당함",
+     "k": [
+      2,
+      5
+     ],
+     "essential": true
+    }
+   ],
+   "answer_relation": "케냐 사례와 k5 일반 진술을 '자기 생산의 통제력 상실'로 추상화했다.",
+   "decisive_marker": "larger global causes",
+   "lures": {
+    "2": {
+     "why": "기술에 의존 — k0 기술 혜택을 못 받는다는 진술과 반대",
+     "k": [
+      0
+     ]
+    },
+    "3": {
+     "why": "자본주의 방식에 도전 — 오히려 그 영향을 받음, 주체-객체 뒤집음",
+     "k": [
+      5
+     ]
+    },
+    "4": {
+     "why": "환금작물 축소 — 수출작물 재배를 장려받음, 반대",
+     "k": [
+      3
+     ]
+    },
+    "5": {
+     "why": "경쟁력 회복 — k1 incapable of competing과 반대",
+     "k": [
+      1
+     ]
+    }
+   },
+   "hard": ""
+  },
+  "2018#34": {
+   "steps": [
+    {
+     "see": "k3~k4 identity crisis, what makes us special?",
+     "judge": "AI가 인간다움이 무엇인지 계속 묻게 만듦",
+     "k": [
+      3,
+      4
+     ],
+     "essential": true
+    },
+    {
+     "see": "k5 grandest irony, not productivity …",
+     "judge": "최대 이점은 경제적 이익이 아닌 정체성 정의",
+     "k": [
+      5
+     ],
+     "essential": true
+    }
+   ],
+   "answer_relation": "k3~k4의 정체성 질문을 반어적 '이점'으로 바꿔 'AI가 인간성을 정의하도록 돕는다'로 올렸다.",
+   "decisive_marker": "grandest irony",
+   "lures": {
+    "1": {
+     "why": "인간도 AI처럼 — 차이를 묻는 지문에서 동화로 방향 반대",
+     "k": [
+      4
+     ]
+    },
+    "2": {
+     "why": "고된 노동 해방 — k5가 부정한 생산성 계열 이점",
+     "k": [
+      5
+     ]
+    },
+    "3": {
+     "why": "지능 저하 보완 — 지문에 없는 인간 지능 저하 전제를 얹음",
+     "k": [
+      0
+     ]
+    },
+    "4": {
+     "why": "도덕 딜레마 해결 — k4 moral ethicists 낱말만 겹침",
+     "k": [
+      4
+     ]
+    }
+   },
+   "hard": "irony 표지로 부정적 정체성 위기를 이점으로 뒤집어야 한다."
+  },
+  "2018#35": {
+   "steps": [
+    {
+     "see": "k1~k2 bullying·'남에게 하지 말라' 원칙",
+     "judge": "흐름 = 타인 권리 존중·행동 결과 인식",
+     "k": [
+      1,
+      2,
+      4,
+      5
+     ],
+     "essential": true
+    },
+    {
+     "see": "③ SNS 활동을 장려·지식 축적",
+     "judge": "권리 존중 흐름에서 벗어난 다른 화제",
+     "k": [
+      3
+     ],
+     "essential": true
+    }
+   ],
+   "answer_relation": "SNS·children 낱말만 공유하고 화제를 지식 축적 장려로 옮긴 문장이다.",
+   "decisive_marker": "golden rule",
+   "lures": {
+    "1": {
+     "why": "this last element가 k0의 타인 권리 존중을 받음 — 지시 고리 성립",
+     "k": [
+      0,
+      1
+     ]
+    },
+    "2": {
+     "why": "This relates to가 ①의 요소를 받아 오프라인 원칙으로 연결",
+     "k": [
+      1,
+      2
+     ]
+    },
+    "4": {
+     "why": "This … golden rule이 ②의 원칙을 받음 — ③을 빼면 고리 직접 연결",
+     "k": [
+      2,
+      4
+     ]
+    },
+    "5": {
+     "why": "Hence로 ④의 어려움에서 조기 인식 교육을 결론 — 인과 연결 성립",
+     "k": [
+      4,
+      5
+     ]
+    }
+   },
+   "hard": ""
+  },
+  "2018#36": {
+   "steps": [
+    {
+     "see": "주어진 글 끝 Single-copy … the rest",
+     "judge": "(B) However, single-copy sales are important가 바로 이어짐",
+     "k": [
+      2,
+      5
+     ],
+     "essential": true
+    },
+    {
+     "see": "(C) Further, … buying a single issue",
+     "judge": "단권 판매 중요성의 추가 이유 → (B) 뒤",
+     "k": [
+      6
+     ],
+     "essential": true
+    },
+    {
+     "see": "(A) For example … professional journalists",
+     "judge": "(C) 끝 Professional or trade magazines 의 예시 → 맨 끝",
+     "k": [
+      3,
+      8,
+      9
+     ],
+     "essential": true
+    }
+   ],
+   "answer_relation": "단권 판매 언급→중요성(B)→추가 이유(C)→전문지 예시(A)로 이었다.",
+   "decisive_marker": "Further",
+   "lures": {
+    "1": {
+     "why": "(A) 먼저 — 예시 대상(전문지)이 아직 등장 안 함, 첫 등장보다 앞에 옴",
+     "k": [
+      3,
+      8
+     ]
+    },
+    "2": {
+     "why": "(B)-(A) — (B) 끝 광고 없음 잡지는 단권 화제, 전문지 예시의 지시 대상 없음",
+     "k": [
+      3,
+      4
+     ]
+    },
+    "4": {
+     "why": "(C) 먼저 — Further가 덧붙일 선행 이유가 없음, 연결사 방향 불일치",
+     "k": [
+      6
+     ]
+    },
+    "5": {
+     "why": "(C) 먼저 — Further 선행 없음, (B) However도 주어진 글과의 대조가 깨짐",
+     "k": [
+      5,
+      6
+     ]
+    }
+   },
+   "hard": ""
+  },
+  "2018#37": {
+   "steps": [
+    {
+     "see": "주어진 글 modern man … no moral implications",
+     "judge": "대조 Among primitives … moral point of view (C)가 먼저",
+     "k": [
+      0,
+      6
+     ],
+     "essential": true
+    },
+    {
+     "see": "(C) 끝 gods … offences of the individual",
+     "judge": "(A) they may not strike the guilty person himself — they = 신/질병",
+     "k": [
+      7,
+      2
+     ],
+     "essential": true
+    },
+    {
+     "see": "(A) 끝 vital concern to whole community",
+     "judge": "(B) sanction, pillar of order in such societies로 일반화",
+     "k": [
+      3,
+      4
+     ],
+     "essential": true
+    }
+   ],
+   "answer_relation": "현대인 대조→원시사회 도덕관(C)→책임 확장(A)→사회 질서 기능(B)으로 이었다.",
+   "decisive_marker": "Among primitives",
+   "lures": {
+    "1": {
+     "why": "(A) 먼저 — they·guilty person의 지시 대상이 주어진 글에 없음",
+     "k": [
+      2
+     ]
+    },
+    "2": {
+     "why": "(B) 먼저 — such societies가 가리킬 원시사회가 아직 등장 안 함",
+     "k": [
+      4
+     ]
+    },
+    "3": {
+     "why": "(B) 먼저 — such societies 지시 대상 없음",
+     "k": [
+      4
+     ]
+    },
+    "5": {
+     "why": "(C)-(B) — (A)의 '공동체 전체 관심'을 건너뛰어 '사회 질서' 일반화가 근거 없이 앞섬",
+     "k": [
+      3,
+      4
+     ]
+    }
+   },
+   "hard": ""
+  },
+  "2018#38": {
+   "steps": [
+    {
+     "see": "주어진 문장 salt deficiency에 immediate liking",
+     "judge": "결핍 반응 사례 — 물·칼로리·소금 결핍 조정(k5) 뒤",
+     "k": [
+      0,
+      5
+     ],
+     "essential": true
+    },
+    {
+     "see": "④ 뒤 They likewise increase … sweets and water",
+     "judge": "likewise가 소금 사례를 받아 단 것·물로 확장",
+     "k": [
+      6
+     ],
+     "essential": true
+    }
+   ],
+   "answer_relation": "k5의 일반 진술(결핍에 조정)의 첫 사례로 소금을 넣고 likewise가 이를 잇게 했다.",
+   "decisive_marker": "likewise",
+   "lures": {
+    "1": {
+     "why": "단맛 선호 단락 한가운데 — 결핍 화제가 아직 등장 전",
+     "k": [
+      2,
+      3
+     ]
+    },
+    "2": {
+     "why": "신생아 단맛 뒤 — 결핍 화제 없음, 첫 등장보다 앞",
+     "k": [
+      3
+     ]
+    },
+    "3": {
+     "why": "쓴맛 회피 뒤 — 결핍(deficits) 도입 문장 k5보다 앞",
+     "k": [
+      4,
+      5
+     ]
+    },
+    "5": {
+     "why": "These mechanisms 정리 직전 — likewise 문장 뒤에 오면 likewise가 받을 사례가 없음",
+     "k": [
+      6,
+      7
+     ]
+    }
+   },
+   "hard": ""
+  },
+  "2018#39": {
+   "steps": [
+    {
+     "see": "주어진 문장 such contamination … remote power plants",
+     "judge": "공장과 떨어진 오염원 설명 — 먼 호수의 수은(k6) 뒤",
+     "k": [
+      0,
+      6
+     ],
+     "essential": true
+    },
+    {
+     "see": "④ 뒤 such sources",
+     "judge": "power plants·incinerators를 받음",
+     "k": [
+      7
+     ],
+     "essential": true
+    }
+   ],
+   "answer_relation": "k6 '산업 배출과 먼 호수 수은'의 원인 가설을 넣어 k7 such sources가 받게 했다.",
+   "decisive_marker": "such sources",
+   "lures": {
+    "1": {
+     "why": "미나마타 직접 배출 사례 — remote 원인 설명이 맞지 않음, 시간·화제 어긋남",
+     "k": [
+      3,
+      4
+     ]
+    },
+    "2": {
+     "why": "병명 뒤 — 직접 배출 단계, such contamination의 대상 없음",
+     "k": [
+      4
+     ]
+    },
+    "3": {
+     "why": "However 전환 전 — 먼 호수 오염이 아직 등장 안 함",
+     "k": [
+      5,
+      6
+     ]
+    },
+    "5": {
+     "why": "배출 기준 뒤 — such sources가 지시 대상 없이 앞에 놓임",
+     "k": [
+      7
+     ]
+    }
+   },
+   "hard": ""
+  },
+  "2018#40": {
+   "steps": [
+    {
+     "see": "k3 overfilter … eliminating the diversity",
+     "judge": "같은 분야 온라인 교류가 정보원을 제한 → (A) limit",
+     "k": [
+      2,
+      3
+     ],
+     "essential": true
+    },
+    {
+     "see": "k4 mixture of predictable and surprising discoveries",
+     "judge": "줄어드는 것은 뜻밖의 발견 → (B) unexpected",
+     "k": [
+      3,
+      4
+     ],
+     "essential": true
+    }
+   ],
+   "answer_relation": "overfilter·diversity 제거를 limit로, radically new·surprising을 unexpected로 바꿨다.",
+   "decisive_marker": "overfilter",
+   "lures": {
+    "1": {
+     "why": "(B) distorted — 왜곡된 발견은 지문에 없음, 줄어드는 건 새로움",
+     "k": [
+      3
+     ]
+    },
+    "3": {
+     "why": "(A) diversify — 다양성 제거와 반대",
+     "k": [
+      3
+     ]
+    },
+    "4": {
+     "why": "(A) 반대 + (B) misleading — 오도 개념 끌어옴",
+     "k": [
+      3
+     ]
+    },
+    "5": {
+     "why": "(A) provide — 정보원 제한과 반대(novel은 맞으나 앞 칸 실패)",
+     "k": [
+      3
+     ]
+    }
+   },
+   "hard": ""
+  },
+  "2018#41": {
+   "steps": [
+    {
+     "see": "k8~k10 자신을 직접 주인공으로 하면 객관성 문제",
+     "judge": "대안 = 경험을 다른 인물에게 적용",
+     "k": [
+      8,
+      10
+     ],
+     "essential": true
+    },
+    {
+     "see": "k13 applying your own experience to a different protagonist",
+     "judge": "자신을 캐릭터 창조에 쓰는 더 나은 방법이 요지",
+     "k": [
+      13
+     ],
+     "essential": true
+    }
+   ],
+   "answer_relation": "k10·k13의 '경험은 쓰되 다른 인물에게'를 '자신을 쓰는 더 나은 방법'으로 묶었다.",
+   "decisive_marker": "But by applying",
+   "lures": {
+    "2": {
+     "why": "아는 사람에게서 빌린 특성 — 지문은 '자기' 경험, 대상을 바꿈",
+     "k": [
+      0
+     ]
+    },
+    "3": {
+     "why": "기억을 멀리하라 — 경험 활용을 권하는 지문과 반대",
+     "k": [
+      4,
+      10
+     ]
+    },
+    "4": {
+     "why": "주인공이 소설 이해의 열쇠 — 독자 관점의 옆 화제",
+     "k": [
+      7
+     ]
+    },
+    "5": {
+     "why": "단순함 — k9 complicated makeup 반의어만 끌어옴",
+     "k": [
+      9
+     ]
+    }
+   },
+   "hard": ""
+  },
+  "2018#42": {
+   "steps": [
+    {
+     "see": "k9 too close to your own complicated makeup",
+     "judge": "자신을 거리 두고 보지 못함",
+     "k": [
+      9
+     ],
+     "essential": true
+    },
+    {
+     "see": "k13 gain an objectivity",
+     "judge": "빈칸 = objectively",
+     "k": [
+      13
+     ],
+     "essential": true
+    }
+   ],
+   "answer_relation": "k13 objectivity를 부사형으로 빈칸에 되돌렸다.",
+   "decisive_marker": "objectivity",
+   "lures": {
+    "2": {
+     "why": "직관적으로 — 가까움의 문제를 해결하지 못함",
+     "k": [
+      9
+     ]
+    },
+    "3": {
+     "why": "헌신적으로 — 지문 문제와 무관한 태도 낱말",
+     "k": [
+      9
+     ]
+    },
+    "4": {
+     "why": "감정적으로 — 너무 가까운 상태가 이미 감정적, 방향 반대",
+     "k": [
+      9
+     ]
+    },
+    "5": {
+     "why": "호의적으로 — 자기 미화 상식을 끌어왔으나 k13의 objectivity와 다름",
+     "k": [
+      13
+     ]
+    }
+   },
+   "hard": ""
+  },
+  "2018#43": {
+   "steps": [
+    {
+     "see": "(A) 끝 출마 권유 수락",
+     "judge": "(C) After class 출마 알림·Dave도 등록",
+     "k": [
+      5,
+      18,
+      20
+     ],
+     "essential": true
+    },
+    {
+     "see": "(C) 끝 긴장 → (D) 선거일 차 안 침묵·아빠 충고",
+     "judge": "(D) 끝 사과 결심",
+     "k": [
+      23,
+      25,
+      33
+     ],
+     "essential": true
+    },
+    {
+     "see": "(B) 당선·저녁 사과",
+     "judge": "(D) 사과 결심 뒤 실행",
+     "k": [
+      6,
+      9
+     ],
+     "essential": true
+    }
+   ],
+   "answer_relation": "출마 결정→경쟁 시작(C)→선거일(D)→결과·화해(B)의 시간 순서로 이었다.",
+   "decisive_marker": "When the election day came",
+   "lures": {
+    "1": {
+     "why": "(B) 먼저 — 선거 결과가 출마 경쟁보다 앞, 시간이 거꾸로",
+     "k": [
+      6
+     ]
+    },
+    "2": {
+     "why": "(C)-(B) — 선거일 (D)가 결과 뒤에 옴, 시간 역전",
+     "k": [
+      6,
+      25
+     ]
+    },
+    "4": {
+     "why": "(D) 먼저 — Dave와의 긴장 원인(C) 전에 침묵, 원인보다 결과가 앞",
+     "k": [
+      27,
+      23
+     ]
+    },
+    "5": {
+     "why": "(D)-(C) — 선거일 뒤 출마 알림, 시간 역전",
+     "k": [
+      25,
+      18
+     ]
+    }
+   },
+   "hard": ""
+  },
+  "2018#44": {
+   "steps": [
+    {
+     "see": "(d) He continued sharply … don't think you'll win, Steve",
+     "judge": "말하는 이 = Dave",
+     "k": [
+      20,
+      21
+     ],
+     "essential": true
+    },
+    {
+     "see": "(a)(b)(c)(e)",
+     "judge": "(a)(b)(e)=Steve; (c) His dad의 His=Steve",
+     "k": [
+      4,
+      7,
+      17,
+      33
+     ],
+     "essential": true
+    }
+   ],
+   "answer_relation": "(d)만 Dave, 나머지는 Steve(또는 Steve의 소유격)이다.",
+   "decisive_marker": "replied with surprise",
+   "lures": {
+    "1": {
+     "why": "선생님이 Steve에게 출마 의사를 물음 — Steve",
+     "k": [
+      4
+     ]
+    },
+    "2": {
+     "why": "Dave가 축하한 대상 — Steve",
+     "k": [
+      7
+     ]
+    },
+    "3": {
+     "why": "Steve가 집에 와 아빠와 대화 — Steve의 아빠",
+     "k": [
+      14,
+      17
+     ]
+    },
+    "5": {
+     "why": "Steve를 보며 사과할 대상 — Steve",
+     "k": [
+      33
+     ]
+    }
+   },
+   "hard": ""
+  },
+  "2018#45": {
+   "steps": [
+    {
+     "see": "선지 ③ 출마 사실을 숨겼다",
+     "judge": "(C) 복도에서 달려가 먼저 알림 — 불일치",
+     "k": [
+      18,
+      19
+     ],
+     "essential": true
+    }
+   ],
+   "answer_relation": "k18~k19 자진 알림을 '숨김'으로 뒤집었다.",
+   "decisive_marker": "I've got good news",
+   "lures": {
+    "1": {
+     "why": "k2 rode bicycles together와 일치",
+     "k": [
+      2
+     ]
+    },
+    "2": {
+     "why": "k6과 일치",
+     "k": [
+      6
+     ]
+    },
+    "4": {
+     "why": "k26과 일치",
+     "k": [
+      26
+     ]
+    },
+    "5": {
+     "why": "k30과 일치",
+     "k": [
+      30
+     ]
+    }
+   },
+   "hard": ""
+  }
+ }
+}

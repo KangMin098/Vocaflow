@@ -1,0 +1,395 @@
+{
+ "exam": "M2406",
+ "crew": "A",
+ "solver": "claude-opus-5-5",
+ "items": {
+  "M2406#18": {
+   "steps": [
+    { "see": "k0 재개장 행사 날짜 공지, k1 무료 입장", "judge": "글의 소재가 재개장 행사임을 잡음", "k": [0, 1], "essential": false },
+    { "see": "k3 We would like to invite you", "judge": "필자의 요청 행위가 초대임 — 목적 확정", "k": [3], "essential": true }
+   ],
+   "answer_relation": "k3의 invite 문장을 그대로 목적어(재개장 행사)와 묶어 '초대하려고'로 옮겼다.",
+   "decisive_marker": "invite",
+   "lures": {
+    "2": { "why": "운영 시간은 언급되지 않음 — 공원 공지문의 흔한 소재를 상식으로 끌어옴", "k": [0] },
+    "3": { "why": "규칙 준수 요청 없음; k5의 relax and enjoy는 권유이지 규칙이 아님", "k": [5] },
+    "4": { "why": "무료 입장(k1)이라는 입장 정보를 '유의 사항'으로 부풀림", "k": [1] },
+    "5": { "why": "새 시설(k4)은 이미 완료된 변화 — 앞으로의 사업 계획 설명으로 시제를 바꿈", "k": [4, 6] }
+   },
+   "hard": ""
+  },
+  "M2406#19": {
+   "steps": [
+    { "see": "k1 deeply concerned, k0 서성임", "judge": "앞 심경 = 걱정", "k": [0, 1], "essential": true },
+    { "see": "k8 felt at ease, 비용 10달러 미만", "judge": "뒤 심경 = 안도", "k": [7, 8], "essential": true }
+   ],
+   "answer_relation": "k1 concerned와 k8 at ease를 각각 동의어 worried, relieved로 바꿨다.",
+   "decisive_marker": "concerned / at ease",
+   "lures": {
+    "2": { "why": "처음이 calm이 아니고 끝도 공포가 아님 — 방향이 정반대", "k": [1, 8] },
+    "3": { "why": "기다림을 지루함으로 오독; 끝은 흥분이 아니라 안심", "k": [0, 8] },
+    "4": { "why": "처음 들뜸 없음, 결말이 좋은 소식이라 scared와 반대", "k": [1, 4] },
+    "5": { "why": "실망·무관심 표지 없음; 비용이 기대보다 적어 오히려 긍정", "k": [8] }
+   },
+   "hard": ""
+  },
+  "M2406#20": {
+   "steps": [
+    { "see": "k1 한 영역의 창의성이 다른 영역 효과를 높임", "judge": "논지 방향이 영역 간 전이임", "k": [1], "essential": false },
+    { "see": "k4 therefore ... should be optimal: 특정 영역 도전 + 다른 영역에 적용 장려", "judge": "필자 주장 문장 확정", "k": [4], "essential": true }
+   ],
+   "answer_relation": "k4의 '특정 영역 도전 지원 + 타 영역 적용 격려'를 '특정 영역 창의성의 영역 간 활용 장려'로 압축했다.",
+   "decisive_marker": "therefore ... should",
+   "lures": {
+    "1": { "why": "challenges 낱말만 겹침 — 실패를 두려워 말라는 상식적 격언을 끌어옴", "k": [4] },
+    "2": { "why": "집중 투자는 오히려 k0의 조기 전문화 위험과 같은 쪽 — 지문 소재에 없는 투자 서술", "k": [0] },
+    "3": { "why": "다양한 교육과정은 과도한 일반성(k2) 쪽; 핵심인 '특정 영역 + 전이' 결합을 빠뜨림", "k": [2, 4] },
+    "5": { "why": "k0이 비판한 조기 전문화를 정반대로 주장", "k": [0] }
+   },
+   "hard": "k1~k3의 일반성·특수성 양쪽 비판을 거쳐야 k4 결론의 균형을 잡을 수 있음"
+  },
+  "M2406#21": {
+   "steps": [
+    { "see": "k2 소유권 = 분리·재결합 가능한 권리 묶음", "judge": "stick = 개별 권리 하나", "k": [2], "essential": true },
+    { "see": "k3 sell/rent stick, k4 땅에 대한 은행·임차인·배관공·석유회사의 권리", "judge": "각자가 재산의 한 측면을 쓸 권리를 가짐", "k": [3, 4, 5], "essential": true }
+   ],
+   "answer_relation": "k3~k4의 개별 권리(임대·출입·채굴 등)를 묶어 '재산의 한 측면을 사용할 권리'로 일반화했다.",
+   "decisive_marker": "rights / split the sticks",
+   "lures": {
+    "1": { "why": "권리를 의무로 뒤집음; 개발 의무는 지문 어디에도 없음", "k": [2] },
+    "2": { "why": "법적 우선순위 개념을 얹음 — 지문은 순위가 아닌 병렬 분할", "k": [4] },
+    "4": { "why": "tenant 낱말만 겹침; 균등 공유 건물은 예시를 비틀어 만든 말", "k": [4] },
+    "5": { "why": "아무도 소유 못하는 땅은 각자 권리를 가진다는 k5와 반대", "k": [5] }
+   },
+   "hard": "비유를 k2의 정의(rights)에 연결해야 함"
+  },
+  "M2406#23": {
+   "steps": [
+    { "see": "k1~k2 수익 압박 → 소비 가능한 전시·카페·상점에 예산 우선", "judge": "원인 = 수익 지향 운영", "k": [1, 2], "essential": true },
+    { "see": "k3~k4 at best/at worst 수장고 소외·현대화 보류", "judge": "그 결과(부작용)를 다루는 글", "k": [3, 4], "essential": true }
+   ],
+   "answer_relation": "k1~k2의 원인(수익 증대 압박)과 k3~k4의 결과(수장고 희생)를 '수익 지향 경영의 결과'로 묶었다.",
+   "decisive_marker": "at worst",
+   "lures": {
+    "1": { "why": "지문이 비판적으로 기술한 현상을 '중요성'으로 긍정 — 필자 태도 반전", "k": [0, 4] },
+    "2": { "why": "관람객 이익은 언급 없음; 전시 활동을 긍정 화제로 옮김", "k": [2] },
+    "3": { "why": "storerooms·expanding 낱말 겹침; 수장고는 전시용이 아니라 보존 공간이고 확장 필요는 부수 결과일 뿐", "k": [4] },
+    "5": { "why": "공익 증진 방안 — 지문에 없는 해결책 서술을 덧붙임", "k": [4] }
+   },
+   "hard": "부정적 태도를 읽지 않으면 1번에 끌림"
+  },
+  "M2406#24": {
+   "steps": [
+    { "see": "k0~k4 초이동성 증가 수치", "judge": "도입부 = 이동성 증가", "k": [0, 1, 2, 3, 4], "essential": false },
+    { "see": "k5 Yet, despite ... increasingly difficult; k7 accessibility crisis", "judge": "이동성 증가가 접근성을 오히려 해침 — 초이동성의 긍정성에 의문", "k": [5, 6, 7], "essential": true }
+   ],
+   "answer_relation": "k5의 역접 이후 '이동성↑에도 접근성 위기'를 의문형 제목으로 바꿨다.",
+   "decisive_marker": "Yet, despite",
+   "lures": {
+    "2": { "why": "accessibility 낱말 겹침; 지문은 접근성 '안내서'가 아니라 위기 진단", "k": [7] },
+    "3": { "why": "economic success는 k0의 통념일 뿐, 그 달성 과정이 글의 화제 아님", "k": [0] },
+    "4": { "why": "지역 갈등은 없음 — negative externalities를 갈등으로 비약", "k": [6] },
+    "5": { "why": "k4 인프라 문장(역접 앞 도입부)을 요지로 올림", "k": [4] }
+   },
+   "hard": ""
+  },
+  "M2406#25": {
+   "steps": [
+    { "see": "각 선지의 연령대·범주·수치", "judge": "도표와 한 항목씩 대조", "k": [1, 2, 3, 4, 5], "essential": true },
+    { "see": "④ 45—54 vs 55—64 Domestic & Outbound 비교", "judge": "도표 값과 대소 관계가 어긋남(정답 기준) — 도표 이미지는 입력에 없음", "k": [4], "essential": true }
+   ],
+   "answer_relation": "도표의 두 연령대 수치 대소를 뒤집어 진술했다.",
+   "decisive_marker": "lower ... than",
+   "lures": {
+    "1": { "why": "도표 수치와 일치(입력에 도표 없음, 정답 기준 추정)", "k": [1] },
+    "2": { "why": "도표 수치와 일치(추정)", "k": [2] },
+    "3": { "why": "도표 수치와 일치(추정)", "k": [3] },
+    "5": { "why": "도표 수치와 일치(추정)", "k": [5] }
+   },
+   "hard": "입력에 도표 자료가 없어 직접 검증 불가 — 정답 번호만으로 기록"
+  },
+  "M2406#26": {
+   "steps": [
+    { "see": "선지 ④ '2차대전 내내 프랑스에 머묾'", "judge": "k6 1940년 할리우드로 건너감과 대조", "k": [6], "essential": true }
+   ],
+   "answer_relation": "k6 '나치 침공 때 미국으로 감'을 '내내 프랑스에 머묾'으로 뒤집었다.",
+   "decisive_marker": "went to Hollywood",
+   "lures": {
+    "1": { "why": "k1과 일치", "k": [1] },
+    "2": { "why": "k3과 일치", "k": [3] },
+    "3": { "why": "k4와 일치", "k": [4] },
+    "5": { "why": "k7과 일치", "k": [7] }
+   },
+   "hard": ""
+  },
+  "M2406#27": {
+   "steps": [
+    { "see": "선지 ③ 팀 경기 오후 1시 시작", "judge": "k2 Team Games 2:30 p.m.; 1시는 Skill Drills", "k": [2], "essential": true }
+   ],
+   "answer_relation": "바로 위 줄(Skill Drills)의 시작 시각을 Team Games에 옮겨 붙였다.",
+   "decisive_marker": "2:30 p.m.",
+   "lures": {
+    "1": { "why": "k1과 일치", "k": [1] },
+    "2": { "why": "k2 beginners only와 일치", "k": [2] },
+    "4": { "why": "k3 Register online과 일치", "k": [3] },
+    "5": { "why": "k3 towel for free와 일치", "k": [3] }
+   },
+   "hard": ""
+  },
+  "M2406#28": {
+   "steps": [
+    { "see": "선지 ④ 월 수강료에 간식 포함", "judge": "k3 snacks included와 일치", "k": [3], "essential": true },
+    { "see": "나머지 선지 기간·요일·시간·정원", "judge": "각각 안내문 수치와 어긋남 확인", "k": [1, 2, 4], "essential": false }
+   ],
+   "answer_relation": "k3 '(snacks included)'를 그대로 우리말로 옮겼다.",
+   "decisive_marker": "snacks included",
+   "lures": {
+    "1": { "why": "8월 31일까지 — 끝 달을 9월로 바꿈", "k": [1] },
+    "2": { "why": "만화 그리기는 목요일; 월요일은 Clay Arts", "k": [2] },
+    "3": { "why": "4 p.m.—6 p.m. 오후 수업", "k": [2] },
+    "5": { "why": "강좌당 10명 제한", "k": [4] }
+   },
+   "hard": ""
+  },
+  "M2406#30": {
+   "steps": [
+    { "see": "(A) 부분적·잘못된 사전 지식을 학습으로", "judge": "결함을 보완 → compensate (prepare for는 대비라 의미 어긋남)", "k": [1], "essential": true },
+    { "see": "(B) 경험이 없고 설계자 도움이 없으면", "judge": "무작위로 행동할 수밖에 → randomly", "k": [3], "essential": true },
+    { "see": "(C) 충분한 경험 후 / k6 학습으로 다양한 환경에서 성공", "judge": "사전 지식에서 독립 → independent", "k": [5, 6], "essential": true }
+   ],
+   "answer_relation": "자율성=사전 지식 의존 탈피(k0)라는 축에 세 칸을 모두 맞췄다.",
+   "decisive_marker": "unless / After sufficient experience",
+   "lures": {
+    "1": { "why": "(C) protective는 사전 지식을 지킨다는 뜻으로 자율성 축과 반대", "k": [5] },
+    "2": { "why": "(B) purposefully는 경험·도움 없는 조건과 모순, (C)도 틀림", "k": [3, 5] },
+    "3": { "why": "(A) prepare for는 결함을 '대비'로 바꿔 보완 의미를 잃음, (C) 틀림", "k": [1, 5] },
+    "5": { "why": "(A)(B) 모두 틀림", "k": [1, 3] }
+   },
+   "hard": "(A) compensate for / prepare for 구별"
+  },
+  "M2406#31": {
+   "steps": [
+    { "see": "k4 소비가 생계·실용성에 덜 좌우됨", "judge": "빈칸은 물질적·실용적 측면의 반대", "k": [4], "essential": true },
+    { "see": "k6 경험·생활양식 상징, k8 life-style and choice", "judge": "음식 가치가 비물질적 측면에서 나옴 → nonmaterial", "k": [6, 8], "essential": true }
+   ],
+   "answer_relation": "k6~k8의 경험·상징·윤리 소비 사례를 '비물질적 측면'으로 묶었다.",
+   "decisive_marker": "less determined by the need for sustenance",
+   "lures": {
+    "1": { "why": "양적 측면은 생계 쪽 — 방향 반대", "k": [4] },
+    "3": { "why": "영양은 sustenance 그 자체로 지문이 줄어든다고 한 쪽", "k": [4, 8] },
+    "4": { "why": "불변성은 reshaped(k2)라는 변화 서술과 반대", "k": [2] },
+    "5": { "why": "경제적 측면은 k1의 물질 욕구 쪽, k8의 생활양식과 다름", "k": [1, 8] }
+   },
+   "hard": ""
+  },
+  "M2406#32": {
+   "steps": [
+    { "see": "k1 아무도 공식 기록을 하지 않음 → k2 Instead", "judge": "빈칸은 공식 기록의 반대", "k": [1, 2], "essential": true },
+    { "see": "k3 신뢰·공유에 기반한 도덕 공동체, k8 같은 사람에게 다시 부탁", "judge": "사회적으로 규제됨 → socially regulated", "k": [3, 8], "essential": true }
+   ],
+   "answer_relation": "k3의 신뢰 기반 도덕 공동체를 '사회적으로 조정되는 회계'로 바꿨다.",
+   "decisive_marker": "Instead / no one keeps formal records",
+   "lures": {
+    "1": { "why": "법적 확립은 formal records 쪽 — Instead와 방향 반대", "k": [1] },
+    "2": { "why": "정기 보고는 기록 행위 — k1과 모순; regular basis(k0) 낱말에 끌림", "k": [0, 1] },
+    "4": { "why": "manual labor(k7) 낱말만 겹침, 수작업 계산도 기록 쪽", "k": [7] },
+    "5": { "why": "세심한 문서화는 k1 '공식 기록 없음'과 정반대", "k": [1] }
+   },
+   "hard": ""
+  },
+  "M2406#33": {
+   "steps": [
+    { "see": "k6 예술가는 과학자의 관찰자 독립 실재의 반대를 추구", "judge": "빈칸은 관찰자 의존", "k": [6], "essential": true },
+    { "see": "k7 a reality dependent upon observers ... in order for it to exist", "judge": "존재하려면 사람이 참여해야 함 → ①", "k": [4, 7], "essential": true }
+   ],
+   "answer_relation": "k7 앞부분 dependent upon observers를 '인간이 참여해야 존재'로 재진술했다.",
+   "decisive_marker": "opposite / dependent upon observers",
+   "lures": {
+    "2": { "why": "객관성 유지는 과학자 쪽(k2~k3) — 대조 축에서 반대편", "k": [2, 3] },
+    "3": { "why": "과학·예술 조화는 지문 대조 구도에 없는 화해 서술을 얹음", "k": [6] },
+    "4": { "why": "독자가 거리를 둠은 k4의 주관성 결합과 반대", "k": [4] },
+    "5": { "why": "자기 주관에서 이탈은 k4 '자기 주관과 독자 주관의 결합'과 반대", "k": [4] }
+   },
+   "hard": ""
+  },
+  "M2406#34": {
+   "steps": [
+    { "see": "k3 이성만이 착각을 넘어 참 지식을 가리킴", "judge": "필자 축: 참은 이성 쪽", "k": [1, 3], "essential": true },
+    { "see": "k6 Nevertheless 교정 후에도 여전히 작게 보임", "judge": "지각은 그대로이므로 진실은 지각이 아니라 이성적 표상에서 드러남 → ⑤", "k": [5, 6], "essential": true }
+   ],
+   "answer_relation": "k3·k5의 '이성이 참을 드러냄'을 '지각이 아닌 이성적 표상에서'로 대조 구조화했다.",
+   "decisive_marker": "Nevertheless / still appears small",
+   "lures": {
+    "1": { "why": "감각을 맹목적으로 따름 — 지문이 불신한 쪽(k2)", "k": [2] },
+    "2": { "why": "완벽한 표상 포기는 지문에 없는 서술; 이성적 표상이 오히려 진실", "k": [5] },
+    "3": { "why": "이성의 한계 너머 — k3 이성 우위와 반대", "k": [3] },
+    "4": { "why": "경험이 논리보다 낫다 — 이성 우위 전통과 반대", "k": [1, 5] }
+   },
+   "hard": "Nevertheless가 이성 비판으로 오독되기 쉬움 — 실제로는 지각 불변이라 진실이 지각에 있지 않음을 강조"
+  },
+  "M2406#35": {
+   "steps": [
+    { "see": "k0~k2 전문가 자동화·인지부하 감소, k5 This의 they = 전문가", "judge": "전문가 vs 초보자의 복합 과제 수행 흐름", "k": [0, 1, 2, 5], "essential": true },
+    { "see": "③ beginners are excellent at 분리 과제", "judge": "초보자 장점 칭찬은 흐름 이탈; ④의 they가 전문가를 가리키므로 ③이 끼면 지시가 끊김", "k": [4, 5], "essential": true }
+   ],
+   "answer_relation": "초보자를 낱말로 등장시키되 전문가 우위 논지와 무관한 초보자 장점을 Furthermore로 덧붙였다.",
+   "decisive_marker": "Furthermore / they",
+   "lures": {
+    "1": { "why": "k1 자동화의 결과(인지부하↓)로 인과 고리 이어짐", "k": [1, 2] },
+    "2": { "why": "Thus로 k2 결과를 k0 주장에 연결", "k": [3] },
+    "4": { "why": "they=전문가, ②의 이유를 설명하는 고리", "k": [3, 5] },
+    "5": { "why": "on the other hand로 초보자 대조를 마무리, 흐름 유지", "k": [6] }
+   },
+   "hard": ""
+  },
+  "M2406#36": {
+   "steps": [
+    { "see": "주어진 글 끝 '물리적 사물이 코드로 변함'", "judge": "(C) Physical things become IT가 바로 이음", "k": [0, 5, 6], "essential": true },
+    { "see": "(A) all this code ← (C)의 차·비행기 컴퓨터; (B) This is the basis ← (A)의 버그 수", "judge": "C-A-B", "k": [1, 2, 3], "essential": true }
+   ],
+   "answer_relation": "사물의 코드화(C) → 코드 증가로 버그 증가(A) → 버그가 공격 기반(B)의 인과 사슬.",
+   "decisive_marker": "all this code / This is the basis",
+   "lures": {
+    "1": { "why": "(A) all this code가 지시할 구체 코드(C의 차·비행기)보다 앞에 옴", "k": [1, 6] },
+    "2": { "why": "(B) This가 가리킬 버그(A)가 아직 없음 — 지시 대상 없음", "k": [3] },
+    "3": { "why": "(B) This 지시 대상 없음", "k": [3] },
+    "5": { "why": "(C) 뒤 (B) This가 버그를 받아야 하는데 (C)에는 버그 언급 없음", "k": [3, 6] }
+   },
+   "hard": ""
+  },
+  "M2406#37": {
+   "steps": [
+    { "see": "주어진 글: 홍조 = 사회적 환경의 당혹감", "judge": "(B) 혼자일 땐 안 붉어짐 — 사회적 원인 상술로 이어짐", "k": [0, 3], "essential": true },
+    { "see": "(C) However ... positive social purpose ← (B) k5의 부정적 느낌; (A) Maybe ... cohesion ← (C) 사과 신호", "judge": "B-C-A", "k": [5, 6, 7, 1, 2], "essential": true }
+   ],
+   "answer_relation": "사회적 원인(B) → 역접으로 긍정 기능(C) → 그 기능의 귀결·근거(A).",
+   "decisive_marker": "However / Maybe",
+   "lures": {
+    "1": { "why": "(A) 집단 응집 이익이 근거(사과 신호, C)보다 앞에 옴 — 결론이 앞섬", "k": [1, 7] },
+    "2": { "why": "(A)가 (C)의 긍정 기능 제시 전에 옴", "k": [1, 6] },
+    "4": { "why": "(C) However가 주어진 글 다음이면 대조할 부정 감정이 없음 — 연결사 방향 불일치", "k": [6] },
+    "5": { "why": "(C) However 대조 대상 부재, (B) 뒤 (A)도 근거 없음", "k": [6, 1] }
+   },
+   "hard": "(C)의 However가 (B) 끝 'see through our skin' 불편감에 걸림을 봐야 함"
+  },
+  "M2406#38": {
+   "steps": [
+    { "see": "주어진 문장 Instead + 견습 과학자가 동료에게서 흡수(사회화)", "judge": "앞에 '공식적으로 배우지 않음'이 와야 함", "k": [0], "essential": true },
+    { "see": "k5 not formally instructed in 좋은 과학자 되기", "judge": "k5 뒤 ⑤에 들어감; k6 these values가 주어진 문장의 moral values를 받음", "k": [5, 6], "essential": true }
+   ],
+   "answer_relation": "not formally instructed(k5)의 대안으로 Instead 사회화를 제시하고, k6 these values가 그 가치를 받는다.",
+   "decisive_marker": "Instead / these values",
+   "lures": {
+    "1": { "why": "Instead가 부정할 대상 없음 — 아직 제도화 일반 설명", "k": [1] },
+    "2": { "why": "공식 규칙 서술 사이 — Instead 방향 불일치", "k": [2, 3] },
+    "3": { "why": "과학이 아직 등장 전 — apprentice scientist가 첫 등장보다 앞", "k": [4] },
+    "4": { "why": "과학 예시 직후지만 '공식 교육 없음' 진술(k5) 전이라 Instead가 받을 부정 없음", "k": [4, 5] }
+   },
+   "hard": ""
+  },
+  "M2406#39": {
+   "steps": [
+    { "see": "주어진 문장 As a result, they are fit ... but not long-lived", "judge": "they = 잘 자라는 개체 — k5 광합성 왕성 개체 뒤", "k": [0, 5], "essential": true },
+    { "see": "k6 This is because 나무는 숲만큼만 강함", "judge": "단명의 이유 설명이므로 주어진 문장이 k6 앞(②)", "k": [6], "essential": true }
+   ],
+   "answer_relation": "k5 잘 자라는 개체의 결과(건강하나 단명)를 놓고 k6이 그 단명의 이유를 대는 고리.",
+   "decisive_marker": "As a result / This is because",
+   "lures": {
+    "1": { "why": "they가 가리킬 잘 자라는 개체(k5)보다 앞 — 첫 등장 전", "k": [5] },
+    "3": { "why": "k6 This is because가 k5 광합성을 이유로 설명하게 돼 논리 단절", "k": [6] },
+    "4": { "why": "losers 화제로 넘어간 뒤 — 지시 대상이 약한 나무로 바뀜", "k": [7] },
+    "5": { "why": "약한 개체 쇠퇴 서술 중 — fit 결과와 대상 불일치", "k": [8, 9] }
+   },
+   "hard": "This is because가 직전 문장 아닌 주어진 문장의 단명을 받음을 잡아야 함"
+  },
+  "M2406#40": {
+   "steps": [
+    { "see": "k4 진화적 짐이 이후 진화를 제약; k6 코알라 사례 = 제약", "judge": "(A) = 적응을 막는 것 → obstacle", "k": [4, 6], "essential": true },
+    { "see": "k3 지금 사는 환경과 다른 환경에서 생긴 특성", "judge": "(B) 변화가 일어나는 곳 = 환경 → surroundings", "k": [3], "essential": true }
+   ],
+   "answer_relation": "k4 constrain을 obstacle로, k3 environment를 surroundings로 바꿨다.",
+   "decisive_marker": "constraints / environment",
+   "lures": {
+    "1": { "why": "improvement는 제약과 반대; diet는 코알라 예시를 요지로 올림", "k": [6] },
+    "3": { "why": "advantage는 방향 반대; genes는 k0 낱말만 겹침", "k": [0, 4] },
+    "4": { "why": "regulator는 중립어로 제약의 부정성 약화; mechanisms 근거 없음", "k": [4] },
+    "5": { "why": "guide는 긍정 방향; traits는 변화가 일어나는 '환경'이 아님", "k": [3, 4] }
+   },
+   "hard": ""
+  },
+  "M2406#41": {
+   "steps": [
+    { "see": "k2 mythical fixed pie, k10 this common misperception", "judge": "필자는 고정 파이를 '신화·오해'로 봄", "k": [2, 10], "essential": true },
+    { "see": "k9 가치에 집중하면 협력적", "judge": "고정 파이 믿음에서 벗어나라는 권고 → ③", "k": [8, 9], "essential": true }
+   ],
+   "answer_relation": "mythical·misperception을 'Myth'로, 벗어나야 함을 'Wake Up'으로 바꿨다.",
+   "decisive_marker": "mythical / misperception",
+   "lures": {
+    "1": { "why": "고정 파이를 성공 열쇠로 긍정 — 필자 태도 반전", "k": [10] },
+    "2": { "why": "연봉 협상 예시(k3)를 요지로 올리고 고정 파이를 긍정", "k": [3, 4] },
+    "4": { "why": "징역 실험(k6) 소재를 요지로 올림 + 고정 파이 고수 권고는 반대", "k": [6, 9] },
+    "5": { "why": "고정 파이 효과 극대화 — 줄여야 할 것을 키우는 방향", "k": [10] }
+   },
+   "hard": ""
+  },
+  "M2406#42": {
+   "steps": [
+    { "see": "(b) 이사비·시작일도 협상 가능함을 발견", "judge": "쟁점이 늘면 맞교환으로 연봉 문제 해결을 돕는다 — block은 반대, facilitate여야", "k": [4], "essential": true },
+    { "see": "k2 integrative settlements·trade-offs 가능성", "judge": "통합적 협상 논리와 (b) 대조 확인", "k": [2], "essential": false }
+   ],
+   "answer_relation": "추가 쟁점의 효과(해결 촉진)를 block으로 뒤집었다.",
+   "decisive_marker": "Only when ... discover",
+   "lures": {
+    "1": { "why": "가능성 없다고 믿으니 탐색 노력을 억제 — 인과 맞음", "k": [2] },
+    "3": { "why": "갈등을 보는 방식에 따라 달라짐 — 이후 실험(k7~k9)과 맞음", "k": [5, 9] },
+    "4": { "why": "개인 이익 집중 → 고정 파이 → 경쟁적, k9 cooperatively와 대조", "k": [8, 9] },
+    "5": { "why": "오해가 덜 통합적 합의로 이어짐 — 맞음", "k": [10] }
+   },
+   "hard": ""
+  },
+  "M2406#43": {
+   "steps": [
+    { "see": "(A) 끝 쇼핑몰 가기로 함", "judge": "(C) Upon arrival at the shopping center가 이어짐", "k": [5, 14], "essential": true },
+    { "see": "(C) 끝 카페에서 과제하겠다 → (B) 카페 장면·신발 가방 두고 옴 → (D) 귀가 후 분실 깨달음", "judge": "C-B-D", "k": [18, 6, 13, 19], "essential": true }
+   ],
+   "answer_relation": "공간·시간 이동(쇼핑몰 도착 → 카페 → 귀가)과 신발 가방의 행방을 따라 배열했다.",
+   "decisive_marker": "Upon arrival / in the cafe / upon returning home",
+   "lures": {
+    "1": { "why": "(B) 카페 장면이 쇼핑몰 도착·선물 구매(C)보다 앞 — 시간 역전, shoe bag 첫 등장 전", "k": [13, 17] },
+    "3": { "why": "(D) 분실 깨달음이 두고 오는 장면(B)보다 앞 — 원인보다 결과가 먼저", "k": [13, 19] },
+    "4": { "why": "(D) 귀가가 쇼핑 전에 옴 — 시간 역전", "k": [19, 14] },
+    "5": { "why": "(D)가 맨 앞 — 선물 구매 전 분실 불가", "k": [19, 17] }
+   },
+   "hard": ""
+  },
+  "M2406#44": {
+   "steps": [
+    { "see": "(e) she had just discovered it — 전화를 다시 건 manager", "judge": "(e) = 카페 매니저", "k": [22, 23], "essential": true },
+    { "see": "(a)(c)(d) Ellen, (b) you = 학생이 말을 건 Ellen", "judge": "나머지 넷은 Ellen", "k": [5, 10, 15, 19], "essential": true }
+   ],
+   "answer_relation": "같은 she를 써서 매니저를 Ellen과 혼동되게 했다.",
+   "decisive_marker": "the manager said that she",
+   "lures": {
+    "1": { "why": "계획을 바꾼 사람 = Ellen", "k": [5] },
+    "2": { "why": "Ellen's table에 와서 부탁 — you = Ellen", "k": [10] },
+    "3": { "why": "Ellen의 답변 속 I", "k": [15] },
+    "4": { "why": "Ellen이 외칠 때 깨달은 사람", "k": [19] }
+   },
+   "hard": ""
+  },
+  "M2406#45": {
+   "steps": [
+    { "see": "선지 ② 카페에서 요거트 스무디를 팔지 않음", "judge": "k7 yogurt smoothie를 샀다 — 불일치; 품절된 건 딸기", "k": [6, 7], "essential": true }
+   ],
+   "answer_relation": "품절된 딸기 스무디 정보를 요거트 스무디로 옮겨 붙였다.",
+   "decisive_marker": "instead",
+   "lures": {
+    "1": { "why": "k1과 일치", "k": [1] },
+    "3": { "why": "k9와 일치", "k": [9] },
+    "4": { "why": "k16과 일치", "k": [16] },
+    "5": { "why": "k22와 일치", "k": [22] }
+   },
+   "hard": ""
+  }
+ }
+}

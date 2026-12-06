@@ -1,0 +1,425 @@
+{
+ "exam": "2023",
+ "crew": "A",
+ "solver": "claude-opus-5-5",
+ "items": {
+  "2023#18": {
+   "steps": [
+    { "see": "5문장 가입 희망 + 웹사이트 공사 중", "judge": "정보를 못 얻어 연락했다는 배경", "k": [5, 6], "essential": false },
+    { "see": "7문장 how to sign up", "judge": "글의 요청 = 가입 방법 문의", "k": [7], "essential": true }
+   ],
+   "answer_relation": "7문장의 요청(how to sign up)을 우리말 목적 진술로 그대로 옮겼다.",
+   "decisive_marker": "I would like to know",
+   "lures": {
+    "2": { "why": "주의 사항 전달은 없다 — 조류 관찰이라는 소재만 빌려 다른 행위를 얹음", "k": [2] },
+    "3": { "why": "새 규정 확인이 아니라 가입 방법 문의 — '클럽'을 '협회 규정'으로 바꿈", "k": [7] },
+    "4": { "why": "웹사이트는 공사 중이라 못 쓴다는 배경일 뿐, 소개하는 글이 아님", "k": [5] },
+    "5": { "why": "장비 언급 없음 — 취미 상식에서 끌어온 화제", "k": [2] }
+   },
+   "hard": ""
+  },
+  "2023#19": {
+   "steps": [
+    { "see": "1~2문장 To her disappointment, all for nothing", "judge": "처음 심경 = 좌절", "k": [1, 2], "essential": true },
+    { "see": "6~7문장 felt confident, motivated", "judge": "나중 심경 = 고무됨", "k": [6, 7], "essential": true }
+   ],
+   "answer_relation": "실망·헛수고 서술을 frustrated로, 자신감·동기 서술을 encouraged로 묶었다.",
+   "decisive_marker": "disappointment / motivated",
+   "lures": {
+    "1": { "why": "무관심이 아니라 실망했고, 끝은 후회가 아니라 자신감 — 방향이 반대", "k": [1, 6] },
+    "2": { "why": "시작이 기쁨이 아님(기록 실패), 끝도 지루함 아님", "k": [1, 7] },
+    "4": { "why": "긴장·두려움은 없다 — 경주 상황 상식에서 끌어옴", "k": [0, 6] },
+    "5": { "why": "처음이 평온이 아니라 실망", "k": [1] }
+   },
+   "hard": ""
+  },
+  "2023#20": {
+   "steps": [
+    { "see": "2문장 직관은 suboptimal", "judge": "직관 의존을 비판 — 대안 제시 예고", "k": [2], "essential": false },
+    { "see": "3~6문장 uncertainty into numbers, probability, proportion of success", "judge": "확률로 성공 비율을 분석하면 더 나은 선택 지도", "k": [3, 5, 6], "essential": true }
+   ],
+   "answer_relation": "'불확실성을 숫자로'와 '성공·실패 비율 분석'을 '확률적으로 분석해야 한다'는 당위로 올렸다.",
+   "decisive_marker": "probability",
+   "lures": {
+    "1": { "why": "구체적 계획 수립이 아니라 시나리오의 확률 분석 — 수단이 바뀜", "k": [5] },
+    "2": { "why": "직관은 오히려 차선책을 낳는다고 했다 — 반대 진술", "k": [2] },
+    "4": { "why": "shortcut 낱말만 빌려 '신중'이라는 다른 교훈을 얹음", "k": [3] },
+    "5": { "why": "결과에 대한 책임은 화제가 아님 — 인생 선택 상식에서 끌어옴", "k": [1] }
+   },
+   "hard": ""
+  },
+  "2023#21": {
+   "steps": [
+    { "see": "2~3문장 매일 기록하고 다시 읽어 자기에 대한 통찰", "judge": "일기 = 자기 이해의 도구", "k": [2, 3], "essential": true },
+    { "see": "6문장 self-inspection and self-critique", "judge": "자기를 밖으로 꺼내 스스로 검토 = 성찰", "k": [6], "essential": true }
+   ],
+   "answer_relation": "'자기 점검·자기 비판의 대상이 됨'을 '글쓰기를 자기 성찰 수단으로 씀'으로 바꿔 말했다.",
+   "decisive_marker": "self-inspection",
+   "lures": {
+    "2": { "why": "남의 일기 읽기는 없다 — 일기는 personal and private", "k": [5] },
+    "3": { "why": "피드백 교환은 타인 개입 — public 낱말을 문자 그대로 받아 얹음", "k": [5] },
+    "4": { "why": "타인에게 보여 줄 다른 자아 — public을 '남 앞'으로 오독", "k": [5, 6] },
+    "5": { "why": "글감 개발은 글쓰기 기술로 옆 화제", "k": [4] }
+   },
+   "hard": "public을 '공개'로 읽으면 타인 관련 오답으로 끌린다"
+  },
+  "2023#22": {
+   "steps": [
+    { "see": "1문장 bicycles = preferred last-mile vehicle", "judge": "자전거가 도시 배송 수단으로 유망", "k": [0, 1], "essential": true },
+    { "see": "2~5문장 네덜란드·인도네시아·프랑스 사례, 저비용", "judge": "사례는 효율성 뒷받침 — 요지는 1문장", "k": [3, 4], "essential": false }
+   ],
+   "answer_relation": "1문장의 last-mile 선호 주장과 사례들을 '효율적 배송 수단'이라는 일반 진술로 묶었다.",
+   "decisive_marker": "last-mile",
+   "lures": {
+    "2": { "why": "출퇴근은 화제 아님 — 자전거 상식에서 끌어옴", "k": [1] },
+    "3": { "why": "단점은 나오지 않는다 — 장점(저비용)만 서술", "k": [3] },
+    "4": { "why": "수요자 맞춤 개발은 없다 — 다양한 사례를 '개발'로 바꿈", "k": [4] },
+    "5": { "why": "전기 자전거(4문장)·정책(5문장)은 세부 예시를 요지로 올림", "k": [4, 5] }
+   },
+   "hard": ""
+  },
+  "2023#23": {
+   "steps": [
+    { "see": "0문장 disclosure의 장점 = flexibility, free markets", "judge": "주제는 정보 공개의 이점", "k": [0], "essential": true },
+    { "see": "3·6문장 respects freedom of choice, autonomy", "judge": "이점의 핵심 = 자유로운 선택 보장", "k": [3, 6], "essential": true }
+   ],
+   "answer_relation": "'정보 공개가 선택의 자유·자율을 존중한다'를 '자유 선택 보장을 위한 정보 공개의 이점'으로 명사구화했다.",
+   "decisive_marker": "respects freedom of choice",
+   "lures": {
+    "1": { "why": "접근성 높이는 '단계'는 없다 — 방법론으로 바꿈", "k": [4] },
+    "3": { "why": "기업 이윤 전략은 옆 화제 — free market 낱말만 빌림", "k": [0] },
+    "4": { "why": "산업 동향 분석은 지문 소재에 없는 서술", "k": [0] },
+    "5": { "why": "시장 다양화의 효과가 아니라 공개 규제의 효과 — 원인 바꿔치기", "k": [1] }
+   },
+   "hard": ""
+  },
+  "2023#24": {
+   "steps": [
+    { "see": "0문장 need-to-know basis", "judge": "시각 부위마다 필요한 정보만 받는다", "k": [0], "essential": false },
+    { "see": "4~5문장 However, 모양·색·위치·움직임을 각각 다른 부위가 본다", "judge": "통념 반박 = 분리·독립 처리", "k": [5, 6], "essential": true }
+   ],
+   "answer_relation": "부위별 따로 지각한다는 5문장과 손상 시 일부만 본다는 6문장을 'Separate and Independent'로 압축했다.",
+   "decisive_marker": "However",
+   "lures": {
+    "1": { "why": "신뢰·배신 화제 없음 — 오히려 일부만 보이는 경우를 말함", "k": [6] },
+    "2": { "why": "색 감지 세포는 여러 부위 중 하나 — 일부를 전체로 올림", "k": [5] },
+    "3": { "why": "미지의 사실이 아니라 밝혀진 분업 — 'surprising'을 '미지'로 바꿈", "k": [8] },
+    "4": { "why": "회복 과정은 없다 — damage 낱말만 빌림", "k": [6] }
+   },
+   "hard": ""
+  },
+  "2023#25": {
+   "steps": [
+    { "see": "선지 ④ 55세 이상에서 Big/Small City가 가장 낮음", "judge": "도표 수치와 대조해야 판정", "k": [4], "essential": true }
+   ],
+   "answer_relation": "도표 수치의 대소 비교를 문장으로 옮긴 것으로, 정답 ④는 그 비교를 틀리게 진술했다(정답 키 기준).",
+   "decisive_marker": "the lowest",
+   "lures": {
+    "1": { "why": "도표 자료 없음 — 정답 키상 도표와 일치하는 진술", "k": [1] },
+    "2": { "why": "도표 자료 없음 — 정답 키상 일치", "k": [2] },
+    "3": { "why": "도표 자료 없음 — 정답 키상 일치", "k": [3] },
+    "5": { "why": "도표 자료 없음 — 정답 키상 일치", "k": [5] }
+   },
+   "hard": "도표 수치가 입력에 없어 직접 대조 불가 — 정답 키에만 의존했다"
+  },
+  "2023#26": {
+   "steps": [
+    { "see": "선지 ⑤ 번역하기 쉽다", "judge": "7문장 difficult to translate와 정반대", "k": [7], "essential": true }
+   ],
+   "answer_relation": "'번역하기 어렵다고 알려졌다'를 '쉽다고 알려졌다'로 뒤집었다.",
+   "decisive_marker": "difficult to translate",
+   "lures": {
+    "1": { "why": "After World War II, studied law — 일치", "k": [1] },
+    "2": { "why": "in charge of educational reform — 일치", "k": [2] },
+    "3": { "why": "influenced by Talcott Parsons — 일치", "k": [3] },
+    "4": { "why": "a variety of subjects — 일치", "k": [6] }
+   },
+   "hard": ""
+  },
+  "2023#27": {
+   "steps": [
+    { "see": "선지 ② 주말에만", "judge": "2문장 every day와 어긋남", "k": [2], "essential": true }
+   ],
+   "answer_relation": "'매일 진행'을 '주말에만 진행'으로 바꿨다.",
+   "decisive_marker": "every day",
+   "lures": {
+    "1": { "why": "November 21 시작 — 일치", "k": [2] },
+    "3": { "why": "Gym and indoor swimming pool 폐쇄 — 일치", "k": [3] },
+    "4": { "why": "outdoor leisure available as usual — 일치", "k": [3] },
+    "5": { "why": "tennis courts for free — 일치", "k": [3] }
+   },
+   "hard": ""
+  },
+  "2023#28": {
+   "steps": [
+    { "see": "선지 ④ 심사 기준에 창의성", "judge": "Judging Criteria에 Creativity 있음", "k": [2], "essential": true }
+   ],
+   "answer_relation": "심사 기준 목록의 Creativity 항목을 그대로 옮겼다.",
+   "decisive_marker": "Creativity",
+   "lures": {
+    "1": { "why": "only for high school students — '모든 학생'으로 범위 확대", "k": [1] },
+    "2": { "why": "주제 Recycling for the Future 지정 — 반대", "k": [1] },
+    "3": { "why": "PDF only — 반대", "k": [2] },
+    "5": { "why": "one poster per person 제한 — 반대", "k": [2] }
+   },
+   "hard": ""
+  },
+  "2023#29": {
+   "steps": [
+    { "see": "② present them, 주어 people", "judge": "주어와 목적어가 같은 대상 → 재귀대명사 themselves 필요", "k": [3], "essential": true }
+   ],
+   "answer_relation": "재귀대명사 themselves 자리에 일반 대명사 them을 넣었다.",
+   "decisive_marker": "how people present",
+   "lures": {
+    "1": { "why": "is 뒤 보어 명사절 that + 완전한 절 — 맞음", "k": [2] },
+    "3": { "why": "meanings가 연관'되는' 수동 — 과거분사 맞음", "k": [4] },
+    "4": { "why": "동사 purchased 수식 — 부사 맞음", "k": [5] },
+    "5": { "why": "주절 뒤 분사구문, 주어 Fashion이 여는 능동 — 맞음", "k": [6] }
+   },
+   "hard": ""
+  },
+  "2023#30": {
+   "steps": [
+    { "see": "8문장 기술이 우리에게 적응해야", "judge": "요지 = 기술이 삶에 녹아드는 것", "k": [3, 8], "essential": true },
+    { "see": "10문장 The longer we believe... the longer we will ⑤", "judge": "잘못된 믿음이 길수록 융합은 '지연'되어야 — maintain은 반대", "k": [10], "essential": true }
+   ],
+   "answer_relation": "'delay(지연하다)'가 들어갈 자리를 반대 방향인 maintain으로 바꿨다.",
+   "decisive_marker": "The longer",
+   "lures": {
+    "1": { "why": "동떨어진 motorspace로 떠나지 않았다 — remote 적절", "k": [2, 3] },
+    "2": { "why": "모터를 삶에 들여온 완전한 흡수 — 적절", "k": [3, 4] },
+    "3": { "why": "삶에 들어와 깊이 영향 — 적절", "k": [5] },
+    "4": { "why": "사람은 안 변하니 기술이 맞춰야 — adapt 적절", "k": [6, 7] }
+   },
+   "hard": "the longer...the longer 비례 구문의 방향을 읽어야 한다"
+  },
+  "2023#31": {
+   "steps": [
+    { "see": "3문장 Yet 위상(standing)이 독자·보수에 못 미침, toy department", "judge": "많이 읽히지만 존중받지 못함", "k": [3], "essential": true },
+    { "see": "4문장 reluctance to take seriously, much read but little ___", "judge": "read와 대조되는 '존경받다'", "k": [4], "essential": true }
+   ],
+   "answer_relation": "'진지하게 여겨지지 않고 위상이 낮다'를 admired의 부정으로 옮겼다.",
+   "decisive_marker": "Yet",
+   "lures": {
+    "1": { "why": "보수는 lucrative — 많이 받음, 반대", "k": [2] },
+    "3": { "why": "검열은 화제 없음 — 언론 상식에서 끌어옴", "k": [3] },
+    "4": { "why": "도전받는다는 서술 없음 — 위상 문제를 다른 축으로 바꿈", "k": [3] },
+    "5": { "why": "eagerly consulted·most visible — 논의는 오히려 많음", "k": [1] }
+   },
+   "hard": ""
+  },
+  "2023#32": {
+   "steps": [
+    { "see": "2·4문장 서로 자주 노출, 가장 많은 사람이 듣고 말하는 곳", "judge": "혁신은 노출이 많은 곳에서 생긴다", "k": [2, 4], "essential": true },
+    { "see": "5문장 Cities drive taste change because they ___", "judge": "앞의 원리를 도시에 적용 = 타인에 대한 최대 노출", "k": [5], "essential": true }
+   ],
+   "answer_relation": "4문장의 '가장 많은 사람이 가장 많은 사람과 대화'를 'greatest exposure to other people'로 바꿨다.",
+   "decisive_marker": "exposed to one another",
+   "lures": {
+    "1": { "why": "예술가 소재 제공 — 1문장 art 낱말만 빌린 옆 화제", "k": [1] },
+    "3": { "why": "문화 갈등은 없다 — 확산을 갈등으로 바꿈", "k": [3] },
+    "4": { "why": "언어학자 연구 환경 — Bloomfield 인용을 요지로 올림", "k": [4] },
+    "5": { "why": "이동성 감소는 반대 방향 — 도시는 사람을 끌어들인다", "k": [5] }
+   },
+   "hard": ""
+  },
+  "2023#33": {
+   "steps": [
+    { "see": "3~4문장 하역 시간이 짧으면 춤으로 모집, 길면 포기", "judge": "개체가 지역 정보에 반응해 행동을 바꿈", "k": [3, 4], "essential": false },
+    { "see": "6문장 regulates water collection in response to colony’s need", "judge": "결과 = 군집이 노동력을 조절", "k": [6], "essential": true }
+   ],
+   "answer_relation": "6문장의 '물 수집을 군집 필요에 맞게 조절'을 '군집이 노동력을 조절'로 일반화했다.",
+   "decisive_marker": "regulates",
+   "lures": {
+    "2": { "why": "거리 측정 아님 — 하역 시간(search time) 측정", "k": [3] },
+    "3": { "why": "감소만 말함 — 조절은 up or down 양방향", "k": [6] },
+    "4": { "why": "재능별 분업은 지문 소재에 없는 서술", "k": [2] },
+    "5": { "why": "의사소통 훈련 — waggle dance 낱말에서 끌어옴", "k": [3] }
+   },
+   "hard": ""
+  },
+  "2023#34": {
+   "steps": [
+    { "see": "5문장 It is that 현실이 시간 분할로 가려져 책임 문제가 안 생김", "judge": "not that ___ 은 이와 대조되는 다른 설명", "k": [5], "essential": true },
+    { "see": "대조 축 = 가려져서 못 봄 vs 보고도 부정함", "judge": "빈칸 = 사실을 직면하고도 책임을 부정", "k": [4, 5], "essential": true }
+   ],
+   "answer_relation": "5문장 '보이지 않아 책임 질문이 안 생김'의 반대 설명(보고도 부인)을 빈칸에 넣었다.",
+   "decisive_marker": "It is not that ... It is that",
+   "lures": {
+    "1": { "why": "노력의 효과는 화제 아님 — 기후 대응 상식에서 끌어옴", "k": [2] },
+    "2": { "why": "증거 충분 여부는 대조 축(가려짐 vs 부인)과 어긋남", "k": [5] },
+    "3": { "why": "미래 우선은 시간 분할 비판과 무관한 한 성분을 얹음", "k": [3] },
+    "4": { "why": "조상의 시간관은 0문장 mother 예시를 옆 화제로 확장", "k": [0] }
+   },
+   "hard": "not that / it is that 대조 구문에서 빈칸이 '반대 설명'임을 알아야 한다"
+  },
+  "2023#35": {
+   "steps": [
+    { "see": "1문장 교사가 목소리를 조절하는 기술", "judge": "흐름 = 목소리 사용법", "k": [1], "essential": true },
+    { "see": "③ 소음 문제 해결을 학생·학부모와 함께", "judge": "목소리 조절이 아니라 학교 소음 대책", "k": [4], "essential": true }
+   ],
+   "answer_relation": "②의 noisy classroom 낱말을 이어 받아 화제를 학교 소음 해결로 돌린 문장이다.",
+   "decisive_marker": "noise",
+   "lures": {
+    "1": { "why": "자신 있는 지시 = 목소리 사용 — 흐름 유지", "k": [2] },
+    "2": { "why": "크게 내는 목소리의 유용성 — 흐름 유지", "k": [3] },
+    "4": { "why": "However로 ② 를 제한 — 고리 정상", "k": [5] },
+    "5": { "why": "④의 '고함 자제'를 조용한 어조로 뒷받침", "k": [6] }
+   },
+   "hard": ""
+  },
+  "2023#36": {
+   "steps": [
+    { "see": "주어진 글 adaptive plasticity 소개", "judge": "다음은 구체적 작동 설명 (B)", "k": [0, 3], "essential": true },
+    { "see": "(A) That’s a clever trick", "judge": "(B)의 조건부 발달을 That으로 받음", "k": [1], "essential": true },
+    { "see": "(C) So ... adaptation", "judge": "에너지 절약(A)에서 적응이라는 결론", "k": [5], "essential": false }
+   ],
+   "answer_relation": "개념→사례(B)→평가(A)→결론(C) 순서로 고리를 이었다.",
+   "decisive_marker": "That’s a clever trick",
+   "lures": {
+    "1": { "why": "(A)가 먼저면 That이 가리킬 행동(가시 생성 조건)이 아직 없음 — 지시 대상 없음", "k": [1] },
+    "3": { "why": "(C) So 결론이 (A)의 비용 근거보다 앞섬 — 연결사 방향 불일치", "k": [5] },
+    "4": { "why": "(C)가 사례보다 앞서 결론 — 첫 등장보다 앞에 옴", "k": [5] },
+    "5": { "why": "(C)부터 시작 — 근거 없이 So", "k": [5] }
+   },
+   "hard": ""
+  },
+  "2023#37": {
+   "steps": [
+    { "see": "주어진 글 contingency pricing 소개", "judge": "(C)가 같은 낱말로 정의 이어 받음", "k": [0, 6], "essential": true },
+    { "see": "(A) Therefore 결과 유리할 때만 보수", "judge": "(C)의 '해결 후 지급' 결과", "k": [1, 7], "essential": true },
+    { "see": "(B) these and other instances", "judge": "(A)의 고객 입장 사례 뒤 정리", "k": [5], "essential": false }
+   ],
+   "answer_relation": "소개→정의(C)→귀결·고객 관점(A)→일반화(B) 순서다.",
+   "decisive_marker": "Therefore",
+   "lures": {
+    "1": { "why": "(A) Therefore가 지급 방식 설명(C)보다 앞섬 — 근거 없는 귀결", "k": [1] },
+    "2": { "why": "(B) these instances가 사례 제시 전에 옴 — 지시 대상 없음", "k": [5] },
+    "3": { "why": "(B)가 먼저 — 첫 등장보다 앞에 옴", "k": [4] },
+    "5": { "why": "(B) these instances 뒤에 (A) Therefore가 오면 일반화 뒤 귀결 — 순서 거꾸로", "k": [1, 5] }
+   },
+   "hard": ""
+  },
+  "2023#38": {
+   "steps": [
+    { "see": "주어진 문장 such a feeling, 경계에 나무·벽", "judge": "앞에 '분리감'이 있어야 함", "k": [0], "essential": true },
+    { "see": "④ 뒤 7문장 sharp separation from streets", "judge": "such a feeling = 분리감 → ⑤ 자리", "k": [7, 8], "essential": true },
+    { "see": "8문장 this idea", "judge": "주어진 문장 뒤에 와도 '분리' 생각을 받음", "k": [8], "essential": false }
+   ],
+   "answer_relation": "7문장의 분리감을 such a feeling으로 받아 설계 전통을 설명하는 자리다.",
+   "decisive_marker": "such a feeling",
+   "lures": {
+    "1": { "why": "앞에 '느낌'이 없음 — 지시 대상 없음", "k": [3] },
+    "2": { "why": "공공 공간 정의 사이 — 지시 대상 없음", "k": [4, 5] },
+    "3": { "why": "공원 구성 요소 나열 중 — 낱말(trees)만 겹침", "k": [6] },
+    "4": { "why": "분리감 첫 등장(7문장)보다 앞 — 첫 등장 전에 옴", "k": [7] }
+   },
+   "hard": ""
+  },
+  "2023#39": {
+   "steps": [
+    { "see": "주어진 문장: 이행을 몇 달 뒤로 미루면 합의 쉬움", "judge": "시간 축(time horizon) 세분의 예/부연", "k": [0], "essential": true },
+    { "see": "③ 뒤 4문장 time horizon, ④ 뒤 Another approach", "judge": "시간 방법 설명 뒤, 다른 방법 앞 = ④", "k": [4, 5], "essential": true }
+   ],
+   "answer_relation": "4문장의 time horizon을 '몇 달 뒤 이행'으로 구체화해 다음 방법 앞에 둔 자리다.",
+   "decisive_marker": "Another approach",
+   "lures": {
+    "1": { "why": "정량 이슈 설명 전 — 시간 축이 아직 등장 안 함", "k": [2] },
+    "2": { "why": "정량 예시(시급) 앞 — 화제가 다름", "k": [3] },
+    "3": { "why": "time horizon 첫 등장(4문장)보다 앞 — 첫 등장 전에 옴", "k": [4] },
+    "5": { "why": "적용 횟수 방법과 그 예시 사이 — 화제 불일치", "k": [5, 6] }
+   },
+   "hard": ""
+  },
+  "2023#40": {
+   "steps": [
+    { "see": "0~1문장 산업 사회로 쇠퇴? misleading, enduring impulse", "judge": "(A) = 지속됨(persisted)", "k": [0, 1], "essential": true },
+    { "see": "4·6문장 stand in the way, weakened", "judge": "(B) = 방해·제한(limit)", "k": [4, 6], "essential": true }
+   ],
+   "answer_relation": "enduring을 persisted로, stand in the way·weakened를 limit으로 바꿨다.",
+   "decisive_marker": "enduring",
+   "lures": {
+    "2": { "why": "(B) cultivate는 방해 요인과 반대", "k": [4] },
+    "3": { "why": "evolved는 '지속'과 다르고 accelerate는 방해와 반대", "k": [1, 4] },
+    "4": { "why": "diminished는 0문장이 misleading이라 한 통념", "k": [0] },
+    "5": { "why": "(B)는 맞지만 (A) diminished는 반박된 통념", "k": [0] }
+   },
+   "hard": ""
+  },
+  "2023#41": {
+   "steps": [
+    { "see": "0문장 simple algorithms outperform expert judgement", "judge": "단순 공식의 우위가 중심", "k": [0], "essential": true },
+    { "see": "3·4문장 consistent, checklists improve decisions", "judge": "단순 도구가 결정의 질을 높임", "k": [3, 4], "essential": false }
+   ],
+   "answer_relation": "알고리즘·체크리스트를 묶어 '의사결정에서 단순 공식의 힘'으로 올렸다.",
+   "decisive_marker": "outperform",
+   "lures": {
+    "2": { "why": "빅데이터 관리는 지문 소재에 없음 — '중요 요인 집중'을 다른 화제로", "k": [3] },
+    "3": { "why": "알고리즘의 실수 — 우위를 말한 지문과 반대", "k": [1] },
+    "4": { "why": "체크리스트는 뒷받침 예시 — 예시를 요지로 올림", "k": [4] },
+    "5": { "why": "인간 판단의 우위 — 반대", "k": [2] }
+   },
+   "hard": ""
+  },
+  "2023#42": {
+   "steps": [
+    { "see": "4문장 checklists가 단계 누락을 막는 상황", "judge": "누락은 지치거나 압박받을 때 — relaxed는 반대", "k": [4], "essential": true },
+    { "see": "5문장 hundreds of small actions, 작은 실수도 생명", "judge": "고압·피로 상황 확인 → (d) 부적절", "k": [5], "essential": true }
+   ],
+   "answer_relation": "'tired/stressed'가 들어갈 자리를 relaxed로 뒤집었다.",
+   "decisive_marker": "aren’t missed",
+   "lures": {
+    "1": { "why": "outperform 예시 — accurate 적절", "k": [0, 1] },
+    "2": { "why": "공식이 전문가보다 낫다 — better 적절", "k": [2] },
+    "3": { "why": "인간이 휘둘리는 두드러진 고려 — irrelevant 적절", "k": [3] },
+    "5": { "why": "체크리스트 효과 — effective 적절", "k": [6] }
+   },
+   "hard": ""
+  },
+  "2023#43": {
+   "steps": [
+    { "see": "(A) 끝 Hailey가 선물을 숨김", "judge": "(D) 선물 추측 대화가 이어짐", "k": [7, 27], "essential": true },
+    { "see": "(D) 끝 아빠 도착·생일 케이크", "judge": "(C) Happy birthday, 선물 개봉", "k": [34, 19], "essential": true },
+    { "see": "(C) 안경 발견·색맹 설명", "judge": "(B) 안경을 써 보고 감동 = 끝", "k": [23, 9], "essential": false }
+   ],
+   "answer_relation": "선물 문답(D)→도착 후 선물 전달(C)→착용 반응(B)의 시간 순서다.",
+   "decisive_marker": "doorbell",
+   "lures": {
+    "1": { "why": "(B) 안경 착용이 선물 전달(C)보다 먼저 — 시간 거꾸로", "k": [9, 23] },
+    "2": { "why": "(C) 선물 개봉이 아빠 도착(D)보다 먼저 — 시간 거꾸로", "k": [30] },
+    "3": { "why": "(C)가 도착 전 — 시간 거꾸로", "k": [30] },
+    "4": { "why": "(B) 착용이 (C) 개봉 앞 — 시간 거꾸로", "k": [23] }
+   },
+   "hard": ""
+  },
+  "2023#44": {
+   "steps": [
+    { "see": "각 대명사의 화자·청자", "judge": "(a)(d)는 Camila가 Hailey에게 묻는 you, (b)(c)는 안경 산 Hailey", "k": [5, 18, 22, 27], "essential": true },
+    { "see": "(e) Hailey가 Camila에게 말함", "judge": "(e) = Camila", "k": [29], "essential": true }
+   ],
+   "answer_relation": "(e)만 Hailey의 대화 상대 Camila를 가리킨다.",
+   "decisive_marker": "Hailey answered",
+   "lures": {
+    "1": { "why": "Camila가 Hailey에게 묻는 you = Hailey", "k": [5, 6] },
+    "2": { "why": "안경을 산 사람 = Hailey", "k": [18, 9] },
+    "3": { "why": "Camila의 sister = Hailey", "k": [22] },
+    "4": { "why": "Camila가 Hailey에게 하는 말 = Hailey", "k": [27] }
+   },
+   "hard": ""
+  },
+  "2023#45": {
+   "steps": [
+    { "see": "선지 ④ 아버지 집 방문", "judge": "32문장 아빠가 '너희 집에 초대해 줘서' — 아버지가 방문함, 반대", "k": [32], "essential": true }
+   ],
+   "answer_relation": "아버지가 딸들 집에 온 사실을 딸들이 아버지 집을 방문한 것으로 뒤집었다.",
+   "decisive_marker": "inviting me to your place",
+   "lures": {
+    "1": { "why": "safely placed the cake — 일치", "k": [3] },
+    "2": { "why": "He slowly put them on — 일치", "k": [10] },
+    "3": { "why": "I recently found out — 일치", "k": [25] },
+    "5": { "why": "fifty today, fifty red roses — 일치", "k": [20, 34] }
+   },
+   "hard": ""
+  }
+ }
+}
