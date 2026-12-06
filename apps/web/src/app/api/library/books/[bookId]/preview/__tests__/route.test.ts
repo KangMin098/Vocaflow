@@ -183,3 +183,42 @@ it('does not expose the ready Enchanted Castle through its prepared sample', asy
   expect(mocks.getChapterContent).not.toHaveBeenCalled()
   expect(mocks.listChapters).not.toHaveBeenCalled()
 })
+
+
+it.each([
+  [
+    "80c53d3f-1032-46b4-b100-95ada467ca23",
+    "1565cd1f553d0ed16f0c2c4090027d8487b4080a113d50a10f39e9a81acd70b0"
+  ],
+  [
+    "9e5e497e-f7bd-47ec-820d-2a52003311a6",
+    "bf1a186517bcbf4aac290b3b0a28c69d2181ed9e70c8fe780d2164d845135ccb"
+  ],
+  [
+    "d8d90b3a-443c-4a17-8f31-040d29e039c2",
+    "f34159c2a0f788755cc0c572a7d545e4fe7e65bb5389a16b3d41fb69b15a0909"
+  ],
+  [
+    "e3691325-9f31-4265-9f6f-62568d27d4c8",
+    "8ff740b7bc7d43a7d1babe49c4c436a86ff1ef7ba6c80303a8ba43d55025c79c"
+  ],
+  [
+    "f53c0724-fb53-4c1a-af77-17ff1a05a532",
+    "59060a108295788f803083e13d6cc5a7f1c478e2fc368848b97a4cb10169f46e"
+  ]
+])('serves the verified modern first chapter for %s through the published gate', async (id, expectedHash) => {
+  result.data = { id }
+  mocks.getChapterContent.mockResolvedValue(null)
+  const response = await GET(new Request('http://localhost?chapter=2'), { params: { bookId: id } })
+  const data = await response.json()
+  expect(response.status).toBe(200)
+  expect(data.edition).toBe('public-sample')
+  expect(data.content.chapter_idx).toBe(1)
+  expect(data.content.content_hash).toBe(expectedHash)
+  expect(createHash('sha256').update(data.content.content).digest('hex')).toBe(expectedHash)
+  expect(filters).toEqual([['id', id], ['status', 'published'], ['copyright_safe_in_kr', true]])
+  result.data = null
+  mocks.getChapterContent.mockClear()
+  expect((await GET(new Request('http://localhost'), { params: { bookId: id } })).status).toBe(404)
+  expect(mocks.getChapterContent).not.toHaveBeenCalled()
+})
