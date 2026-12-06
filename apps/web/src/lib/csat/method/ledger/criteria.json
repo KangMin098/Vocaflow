@@ -2,7 +2,7 @@
  "_meta": {
   "version": "2.2",
   "from": "docs/csat-learner/method/criteria-v2.2.json",
-  "from_sha256": "47924e36d5ee45a8701f8af17875fefe74f10edaf57847d3cbaf3e4ad1c28b6c",
+  "from_sha256": "84b4952dd9939678413669c7f1750234e84a48abfb31cf84cc6a0b756d7f8c96",
   "takeaway_from": "docs/csat-learner/method/takeaway-v2.json",
   "takeaway_sha256": "2b33a9230697b28f564ccfdbeb07c1350453979d6a54897a2b77f724a8797509",
   "script": "scripts/csat/method/m5/build-ledger.mjs",
@@ -1205,8 +1205,8 @@
       "ask": "선지나 항목에 '불가·없음' 표지가 있는가?",
       "then_method_index": [
        1,
-       2,
-       0
+       0,
+       2
       ]
      },
      {
