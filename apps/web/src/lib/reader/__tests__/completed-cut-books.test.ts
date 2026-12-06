@@ -1,6 +1,7 @@
 // apps/web/src/lib/reader/__tests__/completed-cut-books.test.ts
 import { readFileSync, existsSync } from 'node:fs'
 import { resolve } from 'node:path'
+import { readerWebpEvidence } from './reader-delivery-evidence'
 import { createHash } from 'node:crypto'
 import { expect, it, vi } from 'vitest'
 vi.mock('server-only', () => ({}))
@@ -39,7 +40,7 @@ for (const { book, slug, total, pending, cuts } of books) {
     expect([...new Set(shown.map(s => s.id))]).toEqual(paragraphs.flatMap(p => p.sentences.map(s => s.id)))
     expect(resolveReviewedBookIllustrations(book.bookId, chapter.chapter, source.content, '0'.repeat(64), paragraphs)).toEqual([])
     for (const definition of chapter.pages.filter(page => page.imageBase !== null)) {
-      for (const size of [480, 720]) expect(readFileSync(resolve(`public${definition.imageBase}-${size}.webp`)).length).toBeGreaterThan(0)
+      for (const size of [480, 720]) expect(readerWebpEvidence(definition.imageBase, size).bytes).toBeGreaterThan(0)
     }
   })
 }
@@ -52,7 +53,7 @@ it('serves six AOSA Volume 1 chapter illustrations as partial coverage', () => {
   for (const chapter of aosaVolume1.chapters) {
     expect(chapter.pages).toHaveLength(1)
     expect(chapter.pages[0].clue.length).toBeGreaterThan(0)
-    for (const size of [480, 720]) expect(existsSync(resolve(`public${chapter.pages[0].imageBase}-${size}.webp`))).toBe(true)
+    for (const size of [480, 720]) expect(readerWebpEvidence(chapter.pages[0].imageBase, size).bytes).toBeGreaterThan(0)
   }
 })
 
@@ -68,7 +69,7 @@ it.each([
   expect(reviewedIllustratedChapterEdges(book.bookId).map(edge => edge.chapterIdx)).toEqual(book.chapters.map(chapter => chapter.chapter))
   for (const page of pages) {
     expect(page.end).toBeGreaterThan(page.start)
-    for (const size of [480, 720]) expect(existsSync(resolve(`public${page.imageBase}-${size}.webp`))).toBe(true)
+    for (const size of [480, 720]) expect(readerWebpEvidence(page.imageBase, size).bytes).toBeGreaterThan(0)
   }
 })
 
@@ -137,9 +138,9 @@ it('accepts corrected lying Lilith43 while preserving literal prose and adjacent
   expect(pages[0]!.alt).toContain('lies fully stretched out and motionless')
   expect(lilith.chapters.find(chapter => chapter.chapter === 43)!.pages[0]!.clue).toBe('had only to lie stretched out and still!')
   for (const [size, hash, budget] of [[480, '0ceb083e4971f2082c96f044c67f0be6c5d613e06adccf78626142044359e242', 52 * 1024], [720, '94a64592e6b2b2de78612b9a66d980642d508c459d2e89f573287242337b411a', 100 * 1024]] as const) {
-    const bytes = readFileSync(resolve(`public/reading-illustrations/lilith-modern-fantasy/ch43-representative-${size}.webp`))
-    expect(createHash('sha256').update(bytes).digest('hex')).toBe(hash)
-    expect(bytes.length).toBeLessThanOrEqual(budget)
+    const evidence = readerWebpEvidence('/reading-illustrations/lilith-modern-fantasy/ch43-representative', size)
+    expect(evidence.sha256).toBe(hash)
+    expect(evidence.bytes).toBeLessThanOrEqual(budget)
   }
   const chapters = [42, 43, 44].map(chapterIdx => ({ textId: `fixture-${chapterIdx}`, chapterIdx }))
   const edges = reviewedIllustratedChapterEdges(lilith.bookId)
