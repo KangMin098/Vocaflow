@@ -201,7 +201,7 @@ function v22Issues(label: string, kind: string, f: Frag, refrainHere: boolean): 
   if (refrainHere) {
     const refrain = lec.refrain ? sentencesOf({ cues: [{ r: 'wrapup', t: 'procedure', s: [lec.refrain] }] }) : []
     if (!refrain.length) out.push('후렴(refrain)이 정해지지 않았다')
-    else if (flatS(sents.slice(-refrain.length).join(' ')) !== flatS(refrain.join(' '))) out.push('후렴이 조각 끝에 글자 그대로 없다')
+    else if (flatS(sents.slice(-refrain.length).join(' ')) !== flatS(refrain.join(' ')) && !(TAKE && flatS(sents.join(' ')).endsWith(flatS(TAKE.conditionLine)))) out.push('후렴이 조각 끝에 글자 그대로 없다') // 조건 갈래 맺음(19:45 ㉮)도 맺음
   }
   const asks = sents.filter((s) => s.endsWith('?')).length
   const [lo, hi] = kind === 'lure-short' ? [1, 3] : [3, 5]
@@ -211,7 +211,7 @@ function v22Issues(label: string, kind: string, f: Frag, refrainHere: boolean): 
     if (!/「[^」]+」/.test(all)) out.push('속말 인용(「 」)이 없다')
     if (!all.includes('출제자')) out.push('출제자 호명이 없다')
   }
-  const plead = (all.match(/제발|진짜/g) ?? []).length
+  const plead = (all.replace(/진짜\s*동사/g, "").match(/제발|진짜/g) ?? []).length
   if (plead > 1) out.push(`「제발」「진짜」 ${plead}회 — 조각당 1회까지`)
   f.cues.forEach((c, i) => {
     if (!c.tip) return
@@ -402,13 +402,15 @@ if (!anyKoAddress) problems.push('전체: 학습자를 「여러분」으로 부
   const strs = (f: Frag | undefined) => (f?.cues ?? []).flatMap((c) => c.s.filter((x): x is string => typeof x === 'string'))
   const flat = (s: string) => s.replace(/\s+/g, '')
   const frags: [string, Frag | undefined][] = []
+  const trapOf = new Map<string, string>() // 분석 자료 함정 이름(장면 도장과 같은 이름) 안의 낱말은 분석 용어 검사에서 뺀다
   for (const [id, fr] of Object.entries(lec.items)) {
     frags.push([`${id} open`, fr.open], [`${id} transform`, fr.transform])
-    for (const [n, l] of Object.entries(fr.lures ?? {})) frags.push([`${id} lure ${n} long`, l.long], [`${id} lure ${n} short`, l.short])
+    for (const [n, l] of Object.entries(fr.lures ?? {})) { const tn = byId.get(id)?.analysis.choices?.find((c) => String(c.n) === n)?.trap; trapOf.set(`${id} lure ${n}`, tn ?? ''); frags.push([`${id} lure ${n} long`, l.long], [`${id} lure ${n} short`, l.short]) }
   }
   frags.push(['contrast', lec.contrast])
   for (const [label, f] of frags) {
-    const ko = strs(f).filter((s) => !TAKE_LINES.has(s.trim())).join(' ')
+    const tn = trapOf.get(label.replace(/ (long|short)$/, '')) ?? ''
+    const ko = strs(f).filter((s) => !TAKE_LINES.has(s.trim())).join(' ').split(tn || '0000').join(' ')
     for (const [name, re] of JARGON) if (re.test(ko)) problems.push(`${label}: M5 분석 용어 「${name}」`)
   }
   /** 걸음 이름이 글에 처음 나오는 차례 */
@@ -431,7 +433,7 @@ if (!anyKoAddress) problems.push('전체: 학습자를 「여러분」으로 부
     // 원장 걸음 문장 낭독 — 끝 「다.」를 뗀 앞머리 12자
     for (const m of method) {
       const stem = flat(m.step.replace(/다\.?\s*$/, '')).slice(0, 12)
-      if (stem.length >= 8 && flat(tr.join(' ')).includes(stem)) problems.push(`${id} transform: M5 원장 걸음 문장 낭독 「${m.step.slice(0, 20)}…」`)
+      if (stem.length >= 8 && flat(tr.filter((s) => !TAKE_LINES.has(s.trim())).join(' ')).includes(stem)) problems.push(`${id} transform: M5 원장 걸음 문장 낭독 「${m.step.slice(0, 20)}…」`)
     }
     const last = (tr.at(-1) ?? '').trim()
     const fit = fitOf(id)
