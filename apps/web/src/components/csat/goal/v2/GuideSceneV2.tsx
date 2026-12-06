@@ -19,6 +19,7 @@ import { textWidth } from '../scene/layout'
 import { openSheetInput } from './sheetEntry'
 import { takeWalked } from './walked'
 import type { L3Values } from '@/lib/csat/lecture/guide-scripts'
+import { nowOf } from './firstScreen'
 import s from './guide-scene.module.css'
 
 const textWidthOf = (t: string) => textWidth(t, 13)
@@ -35,7 +36,8 @@ export function sentenceOf(data: GuideSceneData, selected: string | null, stage:
   if (stage === 1) {
     const [p, q] = c.sheets.slice(-2).map((x) => x.marks.filter(Boolean).length / Math.max(1, x.marks.length))
     if (c.sheets.length < 2) return '회차 줄을 아직 잇지 못했어요'
-    return q > p ? '최근 회차가 더 채워졌어요' : q < p ? '최근 회차에서 줄이 줄었어요' : '두 회차가 같은 길이예요'
+    // 나빠진 변화를 앞세우지 않는다(검수 첫화면 ③) — 줄어든 때는 회차를 나란히 놓았다고만
+    return q > p ? '최근 회차가 더 채워졌어요' : q < p ? '두 회차를 나란히 놓았어요' : '두 회차가 같은 길이예요'
   }
   if (!c.book) return '이 자리에 맞는 교재가 아직 없어요'
   return c.book.kind === 'neighbor' ? '비슷한 교재로 먼저 해요' : c.book.kind === 'done' ? '이 교재의 꼭지를 모두 마쳤어요' : '오늘은 이 꼭지 하나만 해요'
@@ -48,9 +50,20 @@ export function trailSays(c: SceneCell): string {
   return `${check}${c.steps ? ` · 걸음 ${c.steps.done}/${c.steps.total}` : ''}`
 }
 
-export function GuideSceneV2({ view, goal, bank, sheets, onBook, onSelect }: {
+/** 「이 자리 보기」(응답지 저장 장면)가 다시 연 길 — 이 표식이 있을 때만 「먼저」 자리 카드를 연 채로 시작한다(검수 첫화면 ③) */
+export const OPEN_SEAT_KEY = 'vf:goal-open-seat'
+/** 길 탭에 들어올 때 자리 카드를 열어 둘까 — 주소의 강의 표식(?lecture=) 또는 「이 자리 보기」 표식만. #plan-h 같은 다른 표식은 열지 않는다 */
+export function openOnEntry(search: string, store: Pick<Storage, 'getItem' | 'removeItem'> | null): boolean {
+  if (new URLSearchParams(search).has('lecture')) return true
+  try { if (store?.getItem(OPEN_SEAT_KEY) === '1') { store.removeItem(OPEN_SEAT_KEY); return true } } catch { /* 못 읽으면 닫힌 채 */ }
+  return false
+}
+
+export function GuideSceneV2({ view, goal, bank, sheets, onBook, onSelect, near = null }: {
   view: GoalReachView; goal: GoalView | null; bank: BankView | null; sheets: EvidenceSheet[]
   onBook: (cell: CellId) => void; onSelect?: (cell: CellId) => void
+  /** 가까운 목적지의 자리(검수 첫화면 ②) — 길 띠에서 이 남은 칸만 또렷하게 */
+  near?: readonly string[] | null
 }) {
   const data = guideSceneDataOf(view, goal, bank, sheets)
   const reduce = useReducedMotion()
@@ -111,6 +124,11 @@ export function GuideSceneV2({ view, goal, bank, sheets, onBook, onSelect }: {
       void to(0, DUR.swap).then(() => { if (t !== token.current) return; setSelected(id); void to(1, DUR.open) })
     } else { setSelected(id); pv.jump(Math.min(pv.get(), 0)); void to(1, DUR.open) }
   }
+  // 들어올 때 자리 카드는 닫혀 있다 — 강의 · 「이 자리 보기」 표식이 있을 때만 「먼저」 자리를 연다(검수 첫화면 ③)
+  useEffect(() => {
+    const first = data.missing[0]?.id
+    if (first && openOnEntry(window.location.search, window.sessionStorage)) choose(first)
+  }, []) // eslint-disable-line react-hooks/exhaustive-deps
   // 카드 단계 ①응답 ②까닭 ③꼭지 — 그림은 ①②가 응답(p1), ③이 교재(p2). ②는 그림 위 배점 막대만 더한다
   const go = (next: CardStep) => {
     if (!selected) return
@@ -151,7 +169,8 @@ export function GuideSceneV2({ view, goal, bank, sheets, onBook, onSelect }: {
 
   const { rows, rest } = sceneRowsOf(data.missing, selected)
   // 길에는 「먼저」와 그다음 둘만 줄로 선다(기둥에서 고른 자리는 그 아래에 열림). 길 칸 줄(채운 자리 포함)은 그대로 전부
-  const shownData: GuideSceneData = { ...data, missing: rows }
+  // 닫힌 줄에는 맞음 · 틀림 표시를 늘어놓지 않는다 — 이름 · 「지금 1/8」 · 걸음 점만. 표시는 연 자리에서만(검수 첫화면 ③)
+  const shownData: GuideSceneData = { ...data, missing: rows.map((c) => (c.id === selected ? c : { ...c, sheets: [], now: nowOf(c) })) }
   const sel = rows.find((c) => c.id === selected) ?? null
   const shownStage: Stage = sel ? stage : 0
   const shownStep: CardStep = sel ? step : 1
@@ -168,7 +187,8 @@ export function GuideSceneV2({ view, goal, bank, sheets, onBook, onSelect }: {
   const missingSpan = groupOf(stableN, data.road.length)
   // 「남은 자리 N」은 길에서 줄로 내려오는 끈들의 오른쪽에 둔다 — 끈이 글자 위로 지나가지 않게(검수 묶음2 ②)
   const strings = rows.map((c) => layout.road[layout.roadIndex[c.id]]).filter(Boolean).map((r) => r.x + r.w / 2)
-  const missingX = missingSpan ? Math.min(Math.max(missingSpan.x, ...strings.map((x) => x + 8)), Math.max(missingSpan.x, width - 90)) : 0
+  // 채운 자리가 하나도 없으면 「남은 자리 N」 은 띠 왼쪽 끝 아래(가운데에 띄우지 않는다 · 검수 첫화면 ④) — 흰 바탕이 끈을 덮는다
+  const missingX = missingSpan && stableN === 0 ? missingSpan.x : missingSpan ? Math.min(Math.max(missingSpan.x, ...strings.map((x) => x + 8)), Math.max(missingSpan.x, width - 90)) : 0
   const stable = goalEvidenceOf(view, goal, bank, sheets).stable
   const label = !sel ? `목표까지 남은 자리 ${data.missing.length}개: ${data.missing.map((c) => `${c.name} ${c.correct}/${c.n}`).join(', ')}`
     : shownStage === 1 ? `${sel.name} 회차별 정답 ${sel.sheets.map((x) => `${x.label} ${x.marks.filter(Boolean).length}/${x.marks.length}`).join(', ')}`
@@ -191,8 +211,10 @@ export function GuideSceneV2({ view, goal, bank, sheets, onBook, onSelect }: {
           {shownStep === 3 && sel.book && <button type="button" className={s.secondary} onClick={() => onBook(sel.id as CellId)} data-testid="scene-book-open">교재 · 꼭지 보기</button>}
         </div>
       )}
+      {/* 네모가 무엇인지 한 줄 — 길 띠 바로 위(검수 첫화면 ④). ◆ 가 있으면 그 뜻을 같은 줄에 */}
+      <p className={s.legend} data-testid="scene-legend">네모 하나 = 시험이 묻는 능력 한 가지. 채우면 눕습니다.{data.missing.some((c) => c.gate) && <span data-testid="scene-gate-legend"> <span aria-hidden="true">◆</span> 도달을 확인할 때 꼭 보는 자리</span>}</p>
       <div ref={wrap} className={s.canvas} data-lecture-target="goal:path goal:rows">
-        <GuideScene data={shownData} width={width} selected={selected} p={p} title={label} />
+        <GuideScene data={shownData} width={width} selected={selected} p={p} title={label} near={near} />
         {stableSpan && stable.length > 0 && (
           <button type="button" className={s.groupLabel} style={{ left: stableSpan.x, top: roadBottom }} aria-expanded={stableOpen}
             onClick={() => setStableOpen((v) => !v)} data-testid="scene-stable-toggle">채운 자리 {stable.length}</button>
@@ -229,6 +251,7 @@ export function GuideSceneV2({ view, goal, bank, sheets, onBook, onSelect }: {
               style={{ left: h.box.x, top: h.box.y, width: h.box.w, height: h.box.h }}
               onClick={() => choose(h.id)}>
               {rank < SCENE_ROWS && !isOpen && <span className={s.rank} aria-hidden="true" data-testid="scene-rank">{rank + 1}</span>}
+              {!isOpen && <span className={s.whyLink} aria-hidden="true" data-testid="scene-why">왜 이 자리예요?</span>}
               <span className={s.sr}>{rank < SCENE_ROWS ? `${rank + 1}번째 · ` : ''}{c.name}{c.gate ? ' · 도달을 확인할 때 꼭 보는 자리' : ''} {c.correct}/{c.n}{trailSays(c)}{isOpen ? ' 접기' : ' 응답 보기'}</span>
             </button>
           )
@@ -273,7 +296,6 @@ export function GuideSceneV2({ view, goal, bank, sheets, onBook, onSelect }: {
           ))}
         </div>
       )}
-      {data.missing.some((c) => c.gate) && <p className="mt-1 text-sm text-[var(--t2)]" data-testid="scene-gate-legend"><span aria-hidden="true">◆ </span>도달을 확인할 때 꼭 보는 자리예요.</p>}
       {sel && m && (
         <details className={s.why}>
           <summary>근거 보기</summary>

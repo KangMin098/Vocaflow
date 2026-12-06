@@ -4,7 +4,12 @@
 import type { GuideSceneData } from './types'
 import { INK, RULE, SOFT, TODAY, clamp01, type SceneLayout } from './layout'
 
-export function RoadPath({ data, layout: l, selected, p, hasBook }: { data: GuideSceneData; layout: SceneLayout; selected: string | null; p: number; hasBook: boolean }) {
+/** 가까운 목적지 밖의 남은 칸 투명도(검수 첫화면 ②) */
+export const FAR = 0.35
+
+export function RoadPath({ data, layout: l, selected, p, hasBook, near = null }: { data: GuideSceneData; layout: SceneLayout; selected: string | null; p: number; hasBook: boolean
+  /** 가까운 목적지의 자리 — 있으면 그 남은 칸만 또렷한 점선, 나머지 남은 칸은 흐리게. 없으면 전부 또렷 */
+  near?: readonly string[] | null }) {
   const a = clamp01(p)
   const b = clamp01(p - 1)
   const y = l.roadY + l.cell.h / 2
@@ -18,7 +23,8 @@ export function RoadPath({ data, layout: l, selected, p, hasBook }: { data: Guid
         const c = l.road[i]
         return r.stable
           ? <rect key={r.id} x={c.x} y={c.y} width={c.w} height={c.h} rx={3} fill={INK} />
-          : <rect key={r.id} x={c.x + 1} y={c.y + 1} width={c.w - 2} height={c.h - 2} rx={3} fill="#fff" stroke={INK} strokeWidth={2} strokeDasharray={r.id === selected ? undefined : '4 3'} />
+          : <rect key={r.id} x={c.x + 1} y={c.y + 1} width={c.w - 2} height={c.h - 2} rx={3} fill="#fff" stroke={INK} strokeWidth={2} strokeDasharray={r.id === selected ? undefined : '4 3'}
+            opacity={near && !near.includes(r.id) && r.id !== selected ? FAR : 1} data-near={near ? (near.includes(r.id) ? 'true' : 'false') : undefined} />
       })}
       {/* 고른 빈 칸에 오늘 조각이 들어가는 자리 — 교재 단계에서 차오른다 */}
       {selected && hasBook && b > 0 && (() => {

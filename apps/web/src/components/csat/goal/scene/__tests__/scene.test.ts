@@ -45,7 +45,7 @@ describe('guide scene layout', () => {
 describe('one sentence per state', () => {
   it('stays short and data driven', () => {
     const all = [sentenceOf(data, null, 0), sentenceOf(data, 'R3-D2', 1), sentenceOf(data, 'R3-D2', 2), sentenceOf(data, 'V2-D2', 1), sentenceOf(data, 'R2-D2', 2)]
-    expect(all).toEqual(['목표까지 남은 자리 3개', '최근 회차가 더 채워졌어요', '오늘은 이 꼭지 하나만 해요', '최근 회차에서 줄이 줄었어요', '이 자리에 맞는 교재가 아직 없어요'])
+    expect(all).toEqual(['목표까지 남은 자리 3개', '최근 회차가 더 채워졌어요', '오늘은 이 꼭지 하나만 해요', '두 회차를 나란히 놓았어요', '이 자리에 맞는 교재가 아직 없어요'])
     for (const s of all) expect(s.replace(/\s/g, '').length).toBeLessThanOrEqual(20)
   })
 })

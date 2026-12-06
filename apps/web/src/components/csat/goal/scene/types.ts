@@ -32,6 +32,8 @@ export interface SceneCell {
   steps?: { done: number; total: number } | null
   /** 문항이 모자라 아직 정해지지 않은 자리 — 다 맞았지만 안정 문항 수 전이면 더 볼 문항 수(N). 0/0 은 'none'. 아니면 0 */
   short?: number | 'none'
+  /** 닫힌 줄의 「지금」 값(가장 최근 회차 맞힌 수/문항 수) — 있으면 줄 끝 합계 자리에 「지금 1/8」 로 그린다(검수 첫화면 ③). 없으면 합계 */
+  now?: string
 }
 
 export interface GuideSceneData {

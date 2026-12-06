@@ -2,7 +2,7 @@
 // 응답 — 내가 푼 문항 하나가 표시 하나. 고른 칸에서는 1차 · 2차 줄로 갈라지고 채움 막대의 길이로 변화가 보인다.
 // 같은 표시가 길 → 응답 → 교재 위 흔적까지 이어진다(사라졌다 새로 나타나지 않음).
 import type { GuideSceneData } from './types'
-import { FIRST_NAME_SIZE, INK, MISS, OK, RULE, SOFT, clamp01, lerp, type MarkPos, type SceneLayout, type Trail } from './layout'
+import { FIRST_NAME_SIZE, INK, MISS, OK, RULE, SOFT, bigNumberOf, clamp01, countText, lerp, type MarkPos, type SceneLayout, type Trail } from './layout'
 
 export function Mark({ m }: { m: MarkPos }) {
   const s = m.size
@@ -24,7 +24,7 @@ export function ResponseMarks({ data, layout: l, selected, p }: { data: GuideSce
   const a = clamp01(p)
   const b = clamp01(p - 1)
   const sel = data.missing.find((c) => c.id === selected) ?? null
-  const bigText = sel ? sel.sheets.map((s) => `${s.marks.filter(Boolean).length}/${s.marks.length}`).join(' → ') : ''
+  const bigText = bigNumberOf(sel)
   return (
     <g>
       {l.frame && (
@@ -43,7 +43,7 @@ export function ResponseMarks({ data, layout: l, selected, p }: { data: GuideSce
           <g key={c.id} opacity={!isSel && l.trails[c.id]?.faded ? FADED : 1} data-first={first ? 'true' : undefined}>
             <text x={x} y={box.y + (isSel ? lerp(baseY, 30, a) : baseY)} fontSize={nameSize} fontWeight={700} fill={INK} {...HALO}>{c.name}{c.gate ? <tspan fill={INK} fillOpacity={1} data-gate="true">{' ◆'}</tspan> : null}</text>
             {/* 합계는 줄 끝 — 고르면 큰 숫자에 자리를 내준다 */}
-            <text x={box.x + (isSel ? l.contentRight : box.w)} y={box.y + 18} fontSize={17} fontWeight={600} fill={SOFT} textAnchor="end" opacity={isSel ? 1 - a : 1} style={{ fontVariantNumeric: 'tabular-nums' }}>{c.correct}/{c.n}</text>
+            <text x={box.x + (isSel ? l.contentRight : box.w)} y={box.y + 18} fontSize={17} fontWeight={600} fill={SOFT} textAnchor="end" opacity={isSel ? 1 - a : 1} style={{ fontVariantNumeric: 'tabular-nums' }} data-count="true">{countText(c)}</text>
           </g>
         )
       })}

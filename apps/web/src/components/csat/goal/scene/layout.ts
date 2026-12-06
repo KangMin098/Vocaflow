@@ -83,8 +83,10 @@ const STEP_GAP = 14
 
 /** 줄 머리(이름 + 합계)가 겹치지 않는 최소 폭 */
 export function rowHeadWidth(c: SceneCell, nameSize = NAME_SIZE): number {
-  return textWidth(`${c.name}${c.gate ? ' ◆' : ''}`, nameSize) + COUNT_GAP + textWidth(`${c.correct}/${c.n}`, NAME_SIZE)
+  return textWidth(`${c.name}${c.gate ? ' ◆' : ''}`, nameSize) + COUNT_GAP + textWidth(countText(c), NAME_SIZE)
 }
+/** 줄 끝 수 — 닫힌 줄에 「지금」 값이 있으면 그것(검수 첫화면 ③), 아니면 합계 */
+export const countText = (c: SceneCell) => (c.now ? `지금 ${c.now}` : `${c.correct}/${c.n}`)
 
 /** 확인 줄 끝 · 걸음 줄 — 자리 상태(채움 · 안정)는 바꾸지 않는다. 걸음이 다 차도 같은 모양 */
 export function trailOf(c: SceneCell, box: Box): Trail {
@@ -137,6 +139,12 @@ function cellSize(width: number) {
   const n = 14
   const w = (width - (n - 1) * gap) / n
   return { w, h: Math.min(w, 34), gap }
+}
+
+/** 열린 자리의 큰 숫자 — 가장 최근 회차의 맞힌 수/문항 수 하나. 회차 줄이 없으면 빈 글자 */
+export function bigNumberOf(sel: SceneCell | null): string {
+  const last = sel?.sheets.at(-1)
+  return last ? `${last.marks.filter(Boolean).length}/${last.marks.length}` : ''
 }
 
 export function sceneLayout(data: GuideSceneData, width: number, selected: string | null, p: number): SceneLayout {
@@ -202,8 +210,8 @@ export function sceneLayout(data: GuideSceneData, width: number, selected: strin
     })
   }
 
-  // 큰 숫자(1/4 → 4/4): 응답에서 가장 크고, 교재에서는 머리줄 오른쪽 이름표 크기로
-  const numText = sel ? sel.sheets.map((s) => `${s.marks.filter(Boolean).length}/${s.marks.length}`).join(' → ') : ''
+  // 큰 숫자는 지금 값 하나(가장 최근 회차) — 회차 사이 변화는 회차 줄의 작은 글자로만(검수 첫화면 ③). 교재에서는 머리줄 오른쪽 이름표 크기로
+  const numText = bigNumberOf(sel)
   const endX = width - 12 - numText.length * 26 * 0.56
   const number = { x: lerp(12, endX, b), y: rowsTop + lerp(92, 30, b), size: lerp(44, 26, b) }
   let piece: Box | null = null

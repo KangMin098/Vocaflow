@@ -55,4 +55,8 @@
 .reasonBox .bars li{min-height:20px}
 .bars li[data-faded=true]{opacity:.5}
 .more{margin:4px 0 0;font-size:.8rem;color:var(--soft)}
+/* 네모 뜻 한 줄 — 길 띠 바로 위(검수 첫화면 ④) */
+.legend{margin:0 0 4px;font-size:.85rem;color:var(--soft);line-height:1.5}
+/* 닫힌 자리 줄 아래 「왜 이 자리예요?」 — 줄 전체가 단추, 이 글은 그 단추의 보이는 이름(검수 첫화면 ③) */
+.whyLink{position:absolute;left:0;bottom:2px;font-size:.82rem;font-weight:600;color:var(--ink);text-decoration:underline;text-underline-offset:3px;background:#fff;padding-right:4px}
 @media (prefers-reduced-motion:reduce){.primary{transition:none}.primary:active{transform:none}}
