@@ -13,6 +13,7 @@ import anneOfAvonlea from '../books/anne-of-avonlea.json'
 import farFromMaddingCrowd from '../books/far-from-the-madding-crowd.json'
 import enchantedCastle from '../books/the-enchanted-castle-modern-fantasy.json'
 import lilith from '../books/lilith-modern-fantasy.json'
+import aosaVolume1 from '../books/aosa-volume-1.json'
 
 const books = [{ book: enchantedCastle, slug: 'the-enchanted-castle-modern-fantasy', total: 12, pending: 13, cuts: 45 }, { book: farFromMaddingCrowd, slug: 'far-from-the-madding-crowd', total: 57, pending: 58, cuts: 57 }, { book: anneOfAvonlea, slug: 'anne-of-avonlea', total: 30, pending: 11, cuts: 124 }, { book: northangerAbbey, slug: 'northanger-abbey', total: 31, pending: 32, cuts: 94 }, { book: lilith, slug: 'lilith-modern-fantasy', total: 47, pending: 48, cuts: 47 }]
 for (const { book, slug, total, pending, cuts } of books) {
@@ -38,6 +39,18 @@ for (const { book, slug, total, pending, cuts } of books) {
     }
   })
 }
+
+it('serves six AOSA Volume 1 chapter illustrations as partial coverage', () => {
+  const illustratedChapters = aosaVolume1.chapters.map(chapter => chapter.chapter)
+  expect(reviewedBookIllustrationStatus(aosaVolume1.bookId, 27)).toMatchObject({ status: 'in_progress', representative: true, chapters: 6, total: 27 })
+  expect(reviewedIllustratedChapterEdges(aosaVolume1.bookId).map(edge => edge.chapterIdx)).toEqual(illustratedChapters)
+  expect(resolveReviewedBookIllustrations(aosaVolume1.bookId, 1, 'Unillustrated introduction.', '0'.repeat(64), [])).toEqual([])
+  for (const chapter of aosaVolume1.chapters) {
+    expect(chapter.pages).toHaveLength(1)
+    expect(chapter.pages[0].clue.length).toBeGreaterThan(0)
+    for (const size of [480, 720]) expect(existsSync(resolve(`public${chapter.pages[0].imageBase}-${size}.webp`))).toBe(true)
+  }
+})
 
 it('covers all57registered Madding Crowd chapters with representatives without claiming typeset completeness', () => {
   expect(farFromMaddingCrowd.chapters.map(chapter => chapter.chapter)).toEqual(Array.from({ length: 57 }, (_, index) => index + 1))

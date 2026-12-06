@@ -6302,6 +6302,32 @@
       "height": 1536
     },
     {
+      "policy": "reader-first-20261203",
+      "id": "9e5e497e-f7bd-47ec-820d-2a52003311a6",
+      "evidence_sha256": "65910af96aca94830e6290ac51e850f038b81419993736ec263f751fd795d408",
+      "prompt": "Original editorial cut-paper illustration: modern modular library of transparent software architecture blocks and structural paths with subtle waveform, browser, data and chart motifs; indigo, cream, coral, teal; portrait 2:3; no words/portraits/logos; exact typography added locally.",
+      "medium": "editorial cut-paper illustration",
+      "palette": "deep indigo, warm cream, coral, teal",
+      "composition": "vertical modular architecture, negative space reserved above and below, 2:3",
+      "hook": "A world of familiar apps reveals a shared hidden architecture.",
+      "review_note": "Original concept architecture/library collage with audio, data and browser-like clues; no author likeness, logo, cover recreation, or source figure. Exact title and editor names typeset after generation. 160px proof inspected. Formal book-cover-drain acceptance requires an assigned UUID and content-evidence request; no fake ID supplied. Independent inspection confirmed the full title, Volume 1, and the illustration remain readable in the 160 px derivative.",
+      "image_sha256": "222416bd4edee63073d1747f1efdca5855c048ec59d967f5a2581ccc33006f56",
+      "generator": "built-in image_gen",
+      "checks": {
+        "story_accuracy": true,
+        "contemporary_design": true,
+        "thumbnail_appeal": true,
+        "distinct_identity": true,
+        "title_accuracy": true
+      },
+      "title": "The Architecture of Open Source Applications, Volume 1",
+      "author": "Amy Brown and Greg Wilson (editors)",
+      "url": "/images/book-covers/9e5e497e-f7bd-47ec-820d-2a52003311a6-1e6b157543fcd6ea.webp",
+      "sha256": "1e6b157543fcd6ea000516d1585f9446ae3552805a0edbde6b05ee49f593a2d7",
+      "width": 1024,
+      "height": 1536
+    },
+    {
       "id": "8526b93b-124b-4408-b056-3d65f2615469",
       "policy": "reader-first-20261203",
       "evidence_sha256": "028f4a43509120e52f0c2e957cdd11c00d5aa468fbc4929fb8966eaabac2823d",
