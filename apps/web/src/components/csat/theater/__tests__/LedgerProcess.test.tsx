@@ -15,7 +15,7 @@ import { LedgerProcess } from '../LedgerProcess'
 
 const C: TypeCriteria = {
   typeId: 'R-TEST', essence: '본질', entry: '빈칸 문장을 보고 받을 성분을 정한다.',
-  method: [{ step: '대조 말을 보고 방향을 정한다.' }, { step: '같은 뜻 문장을 찾아 맞댄다.' }, { step: '축 문장을 잡는다.' }],
+  method: [{ step: '대조 말을 보고 방향을 정한다.', say: '방향부터' }, { step: '같은 뜻 문장을 찾아 맞댄다.', say: '같은 뜻 문장 찾기' }, { step: '축 문장을 잡는다.', say: '중심 문장 잡기' }],
   conditions: [], lure_questions: [], myths: [],
   branches: [{ ask: '맞섬 표지가 있는가?', then: [0, 1] }],
   otherwise: [2],
@@ -68,6 +68,9 @@ describe('LedgerProcess — full(공부 문항)', () => {
 
     await click('ledger-branch-0-yes')
     expect(q('ledger-step-0')!.textContent).toContain(C.method[0].step)
+    // 제목은 말하는 꼴(say), 긴 step 은 설명
+    expect(q('ledger-step-0')!.querySelector('h3')!.textContent).toBe(`1/2 걸음 · ${C.method[0].say}`)
+    expect(q('ledger-step-0')!.querySelector('p')!.textContent).toBe(C.method[0].step)
     expect(q('ledger-step-1')).toBeNull()
     // 짚기 전에는 넘길 수 없다 · 짚은 뒤에도 맞음/틀림 표시 없음
     expect((q('ledger-next') as HTMLButtonElement).disabled).toBe(true)

@@ -15,6 +15,8 @@ export interface LedgerText {
 
 export interface LedgerStep {
   step: string
+  /** 말하는 꼴 짧은 이름(걸음 제목) — 빌드본에는 늘 있다. 없으면 화면은 순번만 쓴다. */
+  say?: string
   group?: string
   n?: number
   ids?: string[]
@@ -105,7 +107,7 @@ export function getCriteria(typeId: string | null | undefined, ledger: CriteriaL
     entry,
     method: list(t.method, (x) => {
       const step = str(x.step)
-      return step ? { step, group: str(x.group) ?? undefined, n: num(x.n), ids: ids(x.ids) } : null
+      return step ? { step, say: str(x.say) ?? undefined, group: str(x.group) ?? undefined, n: num(x.n), ids: ids(x.ids) } : null
     }),
     conditions: list(t.conditions, (x) => {
       const when = str(x.when)

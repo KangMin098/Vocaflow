@@ -9,7 +9,7 @@ import { createContext, Fragment, useCallback, useContext, useEffect, useRef, us
 
 import { JudgeFirst, type JudgeCommit, type JudgeConfidence } from '@/components/csat/theater/JudgeFirst'
 import { LedgerProcess } from '@/components/csat/theater/LedgerProcess'
-import { FitOutBand, PickVsEvidence } from '@/components/csat/theater/ProcessReveal'
+import { FitOutBand, LureAsks, PickVsEvidence } from '@/components/csat/theater/ProcessReveal'
 import { track } from '@/lib/analytics/client'
 import type { LearnerCatalog } from '@/lib/csat/session/catalog'
 import type { Criterion } from '@/lib/csat/attempts/criterion'
@@ -204,7 +204,7 @@ export function StudyItem({ bundleId, typeId, item, index, firstOfType, recall =
 
   if (phase === 'recall') return <TakeawayScene typeId={typeId} mode="recall" onDone={() => setPhase('judge')} onSkip={() => setPhase('judge')} />
   if (phase === 'judge') {
-    const judge = <JudgeFirst steps lureAsks={mode !== 'none' ? lureAsksOf(criteria) : undefined} sentences={item.sentences} phase="practice" underlines={item.underlines} pending={pending} error={error} selectedSentence={picked} onSentence={setPicked} onSubmit={(c) => void submit(c)} onSkip={() => void skip()} paperSide="right" paperPick={paperOn} paperStatus={paperOn ? paperStatus : null} barsHint={paperCatalog != null && !paperOn ? NO_PAPER_HINT : undefined} />
+    const judge = <JudgeFirst steps sentences={item.sentences} phase="practice" underlines={item.underlines} pending={pending} error={error} selectedSentence={picked} onSentence={setPicked} onSubmit={(c) => void submit(c)} onSkip={() => void skip()} paperSide="right" paperPick={paperOn} paperStatus={paperOn ? paperStatus : null} barsHint={paperCatalog != null && !paperOn ? NO_PAPER_HINT : undefined} />
     return (
       <WithPaper catalog={paperCatalog} item={item} paperMain={paperStatus === 'ready'} cfg={{ onPick: pending ? undefined : (k) => (stepsActive ? setTap((t) => ({ n: k, seq: (t?.seq ?? 0) + 1 })) : setPicked((p) => (p === k ? null : k))), onStatus: setPaperStatus, mine: stepsActive ? null : picked }}>
       <div className={styles.panel} data-testid={`bundle-item-${index}`} data-phase="judge">
@@ -249,6 +249,8 @@ export function StudyItem({ bundleId, typeId, item, index, firstOfType, recall =
     <WithPaper catalog={paperCatalog} item={item} cfg={pathPaper}>
     <div className={styles.panel} data-testid={`bundle-item-${index}`} data-phase="path" data-path={path}>
       <FitOutBand fit={fitOutOf(item.id)} />
+      {/* 공개 → 오답 거르는 물음 → 짚은 곳 ↔ 근거(INBOX 19:00 #5 순서 — 물음은 공개 뒤에만) */}
+      {mode !== 'none' && outcome.choice != null && lureAsksOf(criteria).length ? <LureAsks asks={lureAsksOf(criteria)} choiceLabel={`${circled(outcome.choice)} 선지`} /> : null}
       {mode !== 'none' ? <PickVsEvidence mine={pickedSpots(stepPicks, outcome.evidenceSentence)} evidence={solidEvidence(outcome, reveal.evidence)} /> : null}
       {path === 'fast' ? <FastPath bundleId={bundleId} item={item} reveal={reveal} outcome={outcome} makeAdapter={makeAdapter} paper={setPathPaper} onNext={done} /> : null}
       {path === 'contrast' ? <ContrastPath bundleId={bundleId} item={item} reveal={reveal} outcome={outcome} index={index} makeAdapter={makeAdapter} paper={setPathPaper} onNext={done} /> : null}

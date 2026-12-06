@@ -302,7 +302,8 @@ export function JudgeFirst({
           <div className={styles.gateSentences} role="group" aria-label="근거 문장 — 화살표로 옮기고 Space 로 골라요" onKeyDown={barRove.onKeyDown} data-roving="" data-testid="judge-sentences">
             {sentences.map((chars, i) => (
               <button key={i} {...barRove.item(i)} type="button" aria-pressed={sentence === i} disabled={pending} onClick={() => pickSentence(i)} aria-label={givenFirst && i === 0 ? '근거 1번째 문장(주어진 문장)' : `근거 ${i + 1}번째 문장`} data-testid={`judge-sentence-${i}`}>
-                <span className={styles.gateNo}>{i + 1}</span>
+                {/* 막대만으로는 어느 문장인지 안 보인다(PROCESS_PILOT §8-2 ①) — 보이는 글자로 「n번째 문장」. 원문 글자는 싣지 않는다 */}
+                <span className={`${styles.gateNo} ${styles.gateNoLabel}`} aria-hidden>{givenFirst && i === 0 ? '1번째(주어진)' : `${i + 1}번째 문장`}</span>
                 <span className={styles.gateBar} style={{ width: `${Math.max(12, Math.round((100 * chars) / max))}%` }} aria-hidden />
               </button>
             ))}

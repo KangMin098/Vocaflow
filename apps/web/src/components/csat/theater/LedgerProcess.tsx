@@ -4,7 +4,7 @@
 //
 // PROCESS_V2 학습자 과정 — 답을 고르기 전에 원장(기준 v2.2)의 들머리 → 걸음을 손 동작으로 한다(PROCESS_V2 §1 · §6 · §7 · §8).
 //   · 들머리: 원장 `entry` 한 줄 + 갈래 물음(`entry.branches[].ask`)을 하나씩 「예/아니요」로 고른다 → 따를 걸음이 정해진다.
-//   · 걸음: 원장 `method[i].step` 을 하나씩 보이고, 그 걸음이 겨누는 문장(1~2개)을 짚는다. 걸음은 차례로 하나씩 나타난다.
+//   · 걸음: 원장 `method[i].say`(말하는 꼴)를 제목으로, 긴 `step` 을 설명으로 하나씩 보이고, 그 걸음이 겨누는 문장(1~2개)을 짚는다. 걸음은 차례로 하나씩 나타난다.
 //   · 선지(children = JudgeFirst)는 걸음 뒤에 열린다. 잠긴 동안에도 맨 앞 「선지로 건너뛰기」 링크가 늘 있다(Tab 첫 자리 · 건너뜀은 기록).
 //   · 비계 §6: full = 걸음 전부 · folded = 접힘(펼칠 수 있음) · none = 걸음 없음. 걸음을 받은 시도는 숙달에 넣지 않는다.
 //   · 걸음 입력은 맞음/틀림을 알려 주지 않는다(정답 보호 · 점수 없음). 화면의 방법 글자는 모두 원장에서 온다.
@@ -169,7 +169,7 @@ export function LedgerProcess({ criteria, sentences, mode, givenFirst = false, p
       {showSteps ? (
         <section id="ledger-steps" className={styles.steps} aria-label="판단 전 걸음" data-testid="ledger-steps">
           <p className="sr-only" aria-live="polite" data-testid="ledger-live">{announce}</p>
-          <p className={`${styles.entry} break-keep`} data-testid="ledger-entry">{criteria.entry}</p>
+          <p id="ledger-start" tabIndex={-1} className={`${styles.entry} break-keep`} data-testid="ledger-entry">{criteria.entry}</p>
 
           {criteria.branches.map((b, i) => {
             if (i > (entry.nextAsk ?? answers.length - 1)) return null
@@ -199,7 +199,7 @@ export function LedgerProcess({ criteria, sentences, mode, givenFirst = false, p
                 return (
                   <div key={`${m}-${k}`} className={styles.step} data-state={current ? 'current' : 'done'} data-testid={`ledger-step-${k}`}>
                     <h3 ref={current ? headRef : undefined} tabIndex={-1} className={`${styles.stepHead} break-keep`}>
-                      {k + 1}/{total} 걸음
+                      {k + 1}/{total} 걸음{criteria.method[m].say ? ` · ${criteria.method[m].say}` : ''}
                     </h3>
                     <p className={`${styles.stepText} break-keep`}>{criteria.method[m].step}</p>
                     {current ? (

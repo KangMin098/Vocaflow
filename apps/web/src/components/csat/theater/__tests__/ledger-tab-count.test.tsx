@@ -17,7 +17,7 @@ import { LedgerProcess } from '../LedgerProcess'
 
 const C: TypeCriteria = {
   typeId: 'R-TEST', essence: '본질', entry: '들머리 한 줄.',
-  method: [{ step: '걸음 하나.' }, { step: '걸음 둘.' }, { step: '걸음 셋.' }],
+  method: [{ step: '걸음 하나.', say: '하나' }, { step: '걸음 둘.', say: '둘' }, { step: '걸음 셋.', say: '셋' }],
   conditions: [], lure_questions: [{ ask: '물음 하나?' }, { ask: '물음 둘?' }], myths: [],
   branches: [{ ask: '갈래 물음?', then: [0, 1, 2] }], otherwise: [], provisional: false,
 }
@@ -61,14 +61,18 @@ describe('Tab 횟수 — 문장 10개 문항 키보드 전 경로', () => {
     const onSubmit = vi.fn()
     act(() => root!.render(
       <LedgerProcess criteria={C} sentences={TEN} mode="full">
-        <JudgeFirst steps sentences={TEN} lureAsks={C.lure_questions.map((q) => q.ask)} pending={false} error={null} onSubmit={onSubmit} onSkip={() => undefined} />
+        <JudgeFirst steps sentences={TEN} pending={false} error={null} onSubmit={onSubmit} onSkip={() => undefined} />
       </LedgerProcess>,
     ))
-    tabs = 0
-    ;(document.activeElement as HTMLElement | null)?.blur?.()
+    // 실화면 경로(PROCESS_PILOT §10): 문항 페이지 Tab 1 = 앱 내비보다 앞의 「첫 걸음으로 건너뛰기」(CsatShell firstStep) →
+    // Enter 로 `#ledger-start`(들머리 · tabIndex -1)에 초점이 앉는다. 그 링크 한 번을 1회로 센다.
+    const start = host.querySelector<HTMLElement>('#ledger-start')
+    expect(start?.dataset.testid).toBe('ledger-entry')
+    expect(start?.tabIndex).toBe(-1)
+    tabs = 1
+    act(() => start!.focus())
 
-    // 1: 맨 앞 건너뛰기 링크 · 2: 갈래 물음 radiogroup → 「예」
-    expect(tab().dataset.testid).toBe('ledger-skip')
+    // 2: 갈래 물음 radiogroup → 「예」(들머리 뒤라 「선지로 건너뛰기」는 이미 지났다)
     const yes = tab()
     expect(yes.dataset.testid).toBe('ledger-branch-0-yes')
     await activate(yes)
@@ -94,8 +98,8 @@ describe('Tab 횟수 — 문장 10개 문항 키보드 전 경로', () => {
     const choice = tab()
     expect(choice.dataset.testid).toBe('judge-choice-1')
     await activate(choice)
-    // 답을 고른 뒤 오답 거르는 물음 두 줄(어느 선지든 같은 물음)
-    expect(host.querySelectorAll('[data-testid^="judge-lure-ask-"]')).toHaveLength(2)
+    // 오답 거르는 물음은 공개 뒤에만(INBOX 「공개 → 오답 물음」) — 판단 중에는 없다
+    expect(host.querySelectorAll('[data-testid^="judge-lure-ask-"]')).toHaveLength(0)
     const sentence = tab()
     expect(sentence.dataset.testid).toBe('judge-sentence-0')
     await act(async () => { sentence.dispatchEvent(new KeyboardEvent('keydown', { key: 'End', bubbles: true })) })

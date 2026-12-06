@@ -22,6 +22,7 @@ import { ItemFlow } from '@/components/csat/bundle/ItemFlow'
 import { teachingModelOf } from '@/lib/csat/teaching-contract'
 
 import { CsatShell } from '@/components/csat/home/CsatShell'
+import { getCriteria } from '@/lib/csat/method/ledger'
 import { AnalysisTheater, type TheaterMap } from '@/components/csat/theater/AnalysisTheater'
 import { railExams } from '@/lib/csat/rail-data'
 import { LectureStage } from '@/components/csat/lecture/LectureStage'
@@ -154,7 +155,7 @@ export default async function CsatItemTheaterPage({
         teachingModelOf(flowDef.typeId)?.label ?? flowDef.typeId,
       )
       return (
-        <CsatShell place="item" exams={await railExams()} pill={<><BookOpen size={13} aria-hidden="true" />기출 문항</>}>
+        <CsatShell place="item" exams={await railExams()} pill={<><BookOpen size={13} aria-hidden="true" />기출 문항</>} firstStep={!flowRecheck(first(sp.phase), first(sp.src), slug) && getCriteria(flowDef.typeId) != null}>
           <ItemFlow flow={flow} bundleLink={bundleForItem(item.id)} fullHref={`/csat/item/${encodeURIComponent(slug)}?view=full${carry}`} recheck={flowRecheck(first(sp.phase), first(sp.src), slug)} />
           {transfer}
         </CsatShell>

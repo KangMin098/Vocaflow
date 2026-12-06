@@ -3,7 +3,7 @@
 //   입력  docs/csat-learner/method/criteria-v2.2.json · docs/csat-learner/method/takeaway-v2.json(가져갈 한 줄 — INBOX 17:55) · docs/csat-learner/method/analysis-overlay/*.json(README · schema 제외)
 //   출력  apps/web/src/lib/csat/method/ledger/criteria.json · apps/web/src/lib/csat/method/ledger/overlay.json
 //   남기는 칸: essence.text · entry.{text, alt.text, branches[].{ask, then_method_index}, otherwise.then_method_index}
-//             · method[].{step, group} · conditions[].{when, then} · lure_questions[].{ask, group} · myths[].{myth, verdict}
+//             · method[].{step, say, group} · conditions[].{when, then} · lure_questions[].{ask, group} · myths[].{myth, verdict}
 //             · neighbor.{types, split} · provisional(extra.provisional)
 //             · takeaway.{core, method, line, but, ask, fill?, provisional?, shown_as?}(takeaway-v2.json — line = core + ' ' + method 를 여기서 짓는다)
 //   버리는 칸(내부 전용 — SURFACE_MAP 「원장 위치」): n · pct · ids · basis · v1 · v2 · weak · why_changed · roots · extra · myths[].numbers/note
@@ -86,6 +86,8 @@ function takeawayOf(id) {
   return out
 }
 
+const SAY_JARGON = /성분|축|역접|대조|부정 말|대응|층위|표지|모양/
+const sayProblems = []
 const types = {}
 for (const id of Object.keys(src.types).sort()) {
   const t = src.types[id]
@@ -108,7 +110,13 @@ for (const id of Object.keys(src.types).sort()) {
     entry,
     method: arr(t.method).flatMap((m, i) => {
       const step = learner(`${id}.method[${i}]`, m?.step)
-      return step ? [{ step, ...(str(m.group) ? { group: str(m.group) } : {}) }] : []
+      if (!step) return []
+      // 말하는 꼴(say · INBOX 19:25 ⓑ1) — 걸음 제목. 빈 값 · 분석 용어 · 유형 안 중복은 빌드를 멈춘다
+      const say = learner(`${id}.method[${i}].say`, m?.say)
+      if (!say) sayProblems.push(`${id}.method[${i}]: say 가 비었다`)
+      else if (SAY_JARGON.test(say)) sayProblems.push(`${id}.method[${i}]: say 분석 용어 — ${say}`)
+      else if (arr(t.method).some((o, j) => j < i && str(o?.say) === say)) sayProblems.push(`${id}.method[${i}]: say 중복 — ${say}`)
+      return [{ step, say: say ?? '', ...(str(m.group) ? { group: str(m.group) } : {}) }]
     }),
     conditions: arr(t.conditions).flatMap((c, i) => {
       const when = learner(`${id}.conditions[${i}].when`, c?.when)
@@ -125,6 +133,10 @@ for (const id of Object.keys(src.types).sort()) {
   out.takeaway = takeawayOf(id)
   if (t.extra?.provisional === true) out.provisional = true
   types[id] = out
+}
+if (sayProblems.length) {
+  console.error(`걸음 say ${sayProblems.length}곳:\n${sayProblems.join('\n')}`)
+  process.exit(1)
 }
 if (takeawayProblems.length) {
   console.error(`가져갈 한 줄 ${takeawayProblems.length}곳:\n${takeawayProblems.join('\n')}`)

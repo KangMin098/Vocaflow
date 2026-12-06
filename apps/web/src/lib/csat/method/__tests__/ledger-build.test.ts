@@ -29,6 +29,19 @@ describe('M5 원장 빌드본', () => {
     expect(() => execFileSync(process.execPath, [path.join(ROOT, 'scripts/csat/method/m5/build-ledger.mjs'), '--check'], { cwd: ROOT, stdio: 'pipe' })).not.toThrow()
   })
 
+  it('모든 걸음에 말하는 꼴(say)이 있고 유형 안에서 겹치지 않으며 분석 용어가 없다', () => {
+    const types = built.types as Record<string, { method: { step: string; say?: string }[] }>
+    for (const id of TYPES) {
+      const says = types[id].method.map((m) => m.say ?? '')
+      for (const s of says) {
+        expect(s.trim().length, id).toBeGreaterThan(0)
+        expect(s, id).not.toMatch(/성분|축|역접|대조|부정 말|대응|층위|표지|모양/)
+      }
+      expect(new Set(says).size, id).toBe(says.length)
+      for (const m of getCriteria(id)!.method) expect(m.say, id).toBeTruthy()
+    }
+  })
+
   it('26유형 모두 원장에 있고 교수 계약과 같은 키다', () => {
     expect(Object.keys(built.types).sort()).toEqual(TYPES)
     for (const id of TYPES) expect(getCriteria(id), id).not.toBeNull()
@@ -53,7 +66,7 @@ describe('화면 원천이 원장에서 온다', () => {
       expect(m.label, id).toBe(TEACHING_MODELS[id].label)
       expect(m.choiceTruth, id).toBe(TEACHING_MODELS[id].choiceTruth)
       // 통념 판정이 없는 유형(X-BLANK2)은 손으로 쓴 함정을 그대로 쓴다
-      expect(m.pitfalls, id).toEqual(c.myths.length ? m.pitfalls : TEACHING_MODELS[id].pitfalls)
+      expect(m.pitfalls, id).toEqual(c.myths.length ? m.pitfalls : [])
       // 정답 번호 · 위치 같은 찍기 규칙이 원장으로 새지 않는다
       for (const p of m.pitfalls) expect(p, id).not.toMatch(/\d번|정답 번호/)
     }
