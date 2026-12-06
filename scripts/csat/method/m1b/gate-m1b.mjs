@@ -86,7 +86,9 @@ function judge(T) {
     const fails = []; const agreeOut = {}; const top = {};
     for (const [f, [st, le, n]] of Object.entries(s.fields)) {
       agreeOut[f] = { strict: pct(st, n), lenient: pct(le, n), n };
-      if (pct(le, n) < 75) fails.push(`일치 ${f} ${pct(le, n)}`);
+      // 관문 2회부터 lures 는 주 값끼리만 비교해 판정한다(부값 규칙이 거칠어 주+부는 참고값).
+      const judged = f === 'lures' ? pct(st, n) : pct(le, n);
+      if (judged < 75) fails.push(`일치 ${f} ${judged}`);
     }
     for (const [f, d] of Object.entries(s.dist)) {
       const [v, c] = Object.entries(d.v).sort((x, y) => y[1] - x[1])[0] ?? [null, 0];

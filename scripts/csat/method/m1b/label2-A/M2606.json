@@ -1,0 +1,1395 @@
+{
+ "exam": "M2606",
+ "crew": "A",
+ "labeler": "claude-opus-5-5",
+ "vocab_version": 2,
+ "items": {
+  "M2606#18": {
+   "entry": null,
+   "must_do": {
+    "main": [
+     "요청 동사구 잡기"
+    ],
+    "sub": [],
+    "trace": {
+     "요청 동사구 잡기": [
+      1,
+      2
+     ]
+    }
+   },
+   "how": {
+    "main": "요청·결정 문장을 목적어구로",
+    "sub": null
+   },
+   "lures": {
+    "2": {
+     "main": "한 성분 더 얹음",
+     "sub": null
+    },
+    "3": {
+     "main": "지문 소재 + 없는 서술",
+     "sub": null
+    },
+    "4": {
+     "main": "낱말만 겹침",
+     "sub": "옆 화제"
+    },
+    "5": {
+     "main": "도입·배경을 요지로 올림",
+     "sub": null
+    }
+   },
+   "signal": {
+    "main": "요청 동사",
+    "sub": null
+   },
+   "chart_unverified": false,
+   "notes": "L4 부값: sub_rule_v2 로 「끌어온」→옆 화제"
+  },
+  "M2606#19": {
+   "entry": null,
+   "must_do": {
+    "main": [
+     "행동·신체 묘사로 감정 읽기",
+     "전환 표지로 앞뒤 장면 가르기"
+    ],
+    "sub": [],
+    "trace": {
+     "행동·신체 묘사로 감정 읽기": [
+      1
+     ],
+     "전환 표지로 앞뒤 장면 가르기": [
+      2
+     ]
+    }
+   },
+   "how": {
+    "main": "묘사를 감정 형용사로 이름 붙임",
+    "sub": null
+   },
+   "lures": {
+    "2": {
+     "main": "감정 흐름 극성 뒤집음",
+     "sub": "근거 문장을 뒤집음"
+    },
+    "3": {
+     "main": "감정의 대상·계기 없음",
+     "sub": null
+    },
+    "4": {
+     "main": "감정 흐름 극성 뒤집음",
+     "sub": "근거 문장을 뒤집음"
+    },
+    "5": {
+     "main": "감정의 대상·계기 없음",
+     "sub": null
+    }
+   },
+   "signal": {
+    "main": "시간·순서 표현",
+    "sub": null
+   },
+   "chart_unverified": false,
+   "notes": "entry: 걸음1 see 「앞부분」은 rule_v2 의 첫 문장·첫머리·도입 낱말이 아니고 k 에 0·1 없음 → null. L2·L4 부값은 sub_rule_v2(「반대」「뒤집」)"
+  },
+  "M2606#20": {
+   "entry": null,
+   "must_do": {
+    "main": [
+     "전환 표지 뒤 필자 입장 받기",
+     "판단 틀 문장 잡기"
+    ],
+    "sub": [],
+    "trace": {
+     "전환 표지 뒤 필자 입장 받기": [
+      1
+     ],
+     "판단 틀 문장 잡기": [
+      2
+     ]
+    }
+   },
+   "how": {
+    "main": "같은 뜻 다른 낱말",
+    "sub": null
+   },
+   "lures": {
+    "1": {
+     "main": "없는 처방·당위 얹음",
+     "sub": "사례 하나를 요지로 올림"
+    },
+    "3": {
+     "main": "양보·인정 부분을 요지로",
+     "sub": null
+    },
+    "4": {
+     "main": "옆 화제",
+     "sub": null
+    },
+    "5": {
+     "main": "통념·상식 끌어옴",
+     "sub": "인과·관계 방향 바꿈"
+    }
+   },
+   "signal": {
+    "main": "인과·결론 연결사",
+    "sub": null
+   },
+   "chart_unverified": false,
+   "notes": "L5 부값: why 첫머리 「원인」이 sub_rule_v2 로 인과·관계 방향 바꿈 — 내용상 어색"
+  },
+  "M2606#21": {
+   "entry": {
+    "main": {
+     "where": "밑줄 문장",
+     "settle": "비유 구조·가리킬 대상"
+    },
+    "sub": null
+   },
+   "must_do": {
+    "main": [
+     "사례 묶어 일반화",
+     "비유 요소의 지시 대상 정하기"
+    ],
+    "sub": [],
+    "trace": {
+     "사례 묶어 일반화": [
+      1
+     ],
+     "비유 요소의 지시 대상 정하기": [
+      2
+     ]
+    }
+   },
+   "how": {
+    "main": "비유 풀기",
+    "sub": null
+   },
+   "lures": {
+    "1": {
+     "main": "통념·상식 끌어옴",
+     "sub": "한 성분 더 얹음"
+    },
+    "2": {
+     "main": "통념·상식 끌어옴",
+     "sub": "근거 문장을 뒤집음"
+    },
+    "4": {
+     "main": "사례 하나를 요지로 올림",
+     "sub": null
+    },
+    "5": {
+     "main": "옆 화제",
+     "sub": null
+    }
+   },
+   "signal": {
+    "main": "인과·결론 연결사",
+    "sub": null
+   },
+   "chart_unverified": false,
+   "notes": "signal: In all these cases 를 결론 연결사로 봄 — 겹침: 인과·결론 연결사↔첨가·예시·재진술 연결사"
+  },
+  "M2606#22": {
+   "entry": {
+    "main": {
+     "where": "첫 문장·앞부분",
+     "settle": "화제·필자 입장 후보"
+    },
+    "sub": null
+   },
+   "must_do": {
+    "main": [
+     "정의 문장 대응 잡기",
+     "여러 문장 합치기"
+    ],
+    "sub": [],
+    "trace": {
+     "정의 문장 대응 잡기": [
+      1
+     ],
+     "여러 문장 합치기": [
+      2
+     ]
+    }
+   },
+   "how": {
+    "main": "여러 문장 합쳐 추론",
+    "sub": null
+   },
+   "lures": {
+    "2": {
+     "main": "옆 화제",
+     "sub": null
+    },
+    "3": {
+     "main": "지문 소재 + 없는 서술",
+     "sub": null
+    },
+    "4": {
+     "main": "통념·상식 끌어옴",
+     "sub": "없는 처방·당위 얹음"
+    },
+    "5": {
+     "main": "평가 얹음·과장",
+     "sub": "한 성분 더 얹음"
+    }
+   },
+   "signal": {
+    "main": "정의·명명 표현",
+    "sub": null
+   },
+   "chart_unverified": false,
+   "notes": "L2: 지문 낱말을 짚으나 why 에 낱말·겹 말이 없고 「끌어옴」이 있어 v2 에 따라 옆 화제 주값"
+  },
+  "M2606#23": {
+   "entry": null,
+   "must_do": {
+    "main": [
+     "전환 표지 뒤 필자 입장 받기"
+    ],
+    "sub": [
+     "사정·문제 진술 세우기"
+    ],
+    "trace": {
+     "전환 표지 뒤 필자 입장 받기": [
+      2
+     ],
+     "사정·문제 진술 세우기": [
+      1
+     ]
+    }
+   },
+   "how": {
+    "main": "여러 표현 한 말로 압축",
+    "sub": null
+   },
+   "lures": {
+    "1": {
+     "main": "지문 소재 + 없는 서술",
+     "sub": null
+    },
+    "2": {
+     "main": "범위·정도 바꿈",
+     "sub": null
+    },
+    "4": {
+     "main": "옆 화제",
+     "sub": null
+    },
+    "5": {
+     "main": "옆 화제",
+     "sub": null
+    }
+   },
+   "signal": {
+    "main": "대조·역접 연결사",
+    "sub": null
+   },
+   "chart_unverified": false,
+   "notes": "겹침: how 같은 뜻 다른 낱말↔여러 표현 한 말로 압축(명사구화 · k 두 문장)"
+  },
+  "M2606#24": {
+   "entry": null,
+   "must_do": {
+    "main": [
+     "전환 표지 뒤 필자 입장 받기",
+     "사례 묶어 일반화"
+    ],
+    "sub": [],
+    "trace": {
+     "전환 표지 뒤 필자 입장 받기": [
+      1
+     ],
+     "사례 묶어 일반화": [
+      2
+     ]
+    }
+   },
+   "how": {
+    "main": "여러 문장 합쳐 추론",
+    "sub": null
+   },
+   "lures": {
+    "1": {
+     "main": "시간·단계 어긋남",
+     "sub": "근거 문장을 뒤집음"
+    },
+    "3": {
+     "main": "없는 처방·당위 얹음",
+     "sub": null
+    },
+    "4": {
+     "main": "옆 화제",
+     "sub": null
+    },
+    "5": {
+     "main": "범위·정도 바꿈",
+     "sub": "도입·배경을 요지로 올림"
+    }
+   },
+   "signal": {
+    "main": "대조·역접 연결사",
+    "sub": null
+   },
+   "chart_unverified": false,
+   "notes": "L4: class 낱말 오인이지만 why 에 「끌어옴」만 있어 v2 대로 옆 화제"
+  },
+  "M2606#25": {
+   "entry": null,
+   "must_do": {
+    "main": [
+     "도표 미확인"
+    ],
+    "sub": [],
+    "trace": {
+     "도표 미확인": [
+      1
+     ]
+    }
+   },
+   "how": {
+    "main": "도표 미확인",
+    "sub": null
+   },
+   "lures": {
+    "1": {
+     "main": "도표 미확인",
+     "sub": null
+    },
+    "2": {
+     "main": "도표 미확인",
+     "sub": null
+    },
+    "3": {
+     "main": "도표 미확인",
+     "sub": null
+    },
+    "5": {
+     "main": "도표 미확인",
+     "sub": null
+    }
+   },
+   "signal": {
+    "main": "도표 미확인",
+    "sub": null
+   },
+   "chart_unverified": true,
+   "notes": "hard: 도표 수치 없음 · 정답 표기 의존"
+  },
+  "M2606#26": {
+   "entry": {
+    "main": {
+     "where": "선지 항목",
+     "settle": "확인할 항목·값"
+    },
+    "sub": null
+   },
+   "must_do": {
+    "main": [
+     "섞인 성분 제자리 찾기"
+    ],
+    "sub": [],
+    "trace": {
+     "섞인 성분 제자리 찾기": [
+      1
+     ]
+    }
+   },
+   "how": {
+    "main": "옆 문장·항목 성분 옮겨 붙임",
+    "sub": null
+   },
+   "lures": {
+    "1": {
+     "main": "참 진술",
+     "sub": null
+    },
+    "3": {
+     "main": "참 진술",
+     "sub": null
+    },
+    "4": {
+     "main": "참 진술",
+     "sub": null
+    },
+    "5": {
+     "main": "참 진술",
+     "sub": null
+    }
+   },
+   "signal": {
+    "main": "핵심 내용어",
+    "sub": null
+   },
+   "chart_unverified": false,
+   "notes": ""
+  },
+  "M2606#27": {
+   "entry": {
+    "main": {
+     "where": "선지 항목",
+     "settle": "확인할 항목·값"
+    },
+    "sub": null
+   },
+   "must_do": {
+    "main": [
+     "부정 표지 유무 맞대기"
+    ],
+    "sub": [],
+    "trace": {
+     "부정 표지 유무 맞대기": [
+      1
+     ]
+    }
+   },
+   "how": {
+    "main": "부정 표지 지우기·얹기",
+    "sub": null
+   },
+   "lures": {
+    "1": {
+     "main": "참 진술",
+     "sub": null
+    },
+    "2": {
+     "main": "참 진술",
+     "sub": null
+    },
+    "3": {
+     "main": "참 진술",
+     "sub": null
+    },
+    "4": {
+     "main": "참 진술",
+     "sub": null
+    }
+   },
+   "signal": {
+    "main": "부정·한정어",
+    "sub": "수단·방법 표현"
+   },
+   "chart_unverified": false,
+   "notes": ""
+  },
+  "M2606#28": {
+   "entry": {
+    "main": {
+     "where": "선지 항목",
+     "settle": "확인할 항목·값"
+    },
+    "sub": null
+   },
+   "must_do": {
+    "main": [
+     "일치 항목 원문 짝 찾기"
+    ],
+    "sub": [
+     "나머지 선지 항목별 소거"
+    ],
+    "trace": {
+     "일치 항목 원문 짝 찾기": [
+      1
+     ],
+     "나머지 선지 항목별 소거": [
+      2
+     ]
+    }
+   },
+   "how": {
+    "main": "같은 뜻 그대로 옮김",
+    "sub": null
+   },
+   "lures": {
+    "1": {
+     "main": "계산·배수·비교 방향 어긋남",
+     "sub": "진행 단계 거꾸로"
+    },
+    "3": {
+     "main": "필요·유료 조건을 없앰",
+     "sub": "근거 문장을 뒤집음"
+    },
+    "4": {
+     "main": "금지·없음을 허용·있음으로 뒤집음",
+     "sub": "근거 문장을 뒤집음"
+    },
+    "5": {
+     "main": "대상·적용 범위 넓힘",
+     "sub": "범위·정도 바꿈"
+    }
+   },
+   "signal": {
+    "main": "장소·위치 표현",
+    "sub": null
+   },
+   "chart_unverified": false,
+   "notes": "L1 부값: why 의 「시간」이 sub_rule_v2 로 진행 단계 거꾸로 — 안내문 유형에 어색"
+  },
+  "M2606#29": {
+   "entry": {
+    "main": {
+     "where": "밑줄 자리",
+     "settle": "문법 자리·기능"
+    },
+    "sub": null
+   },
+   "must_do": {
+    "main": [
+     "구문 짝 틀 맞추기"
+    ],
+    "sub": [
+     "나머지 밑줄 적법 확인"
+    ],
+    "trace": {
+     "구문 짝 틀 맞추기": [
+      1
+     ],
+     "나머지 밑줄 적법 확인": [
+      2
+     ]
+    }
+   },
+   "how": {
+    "main": "준동사 꼴 바꿈",
+    "sub": null
+   },
+   "lures": {
+    "1": {
+     "main": "맞는 어법",
+     "sub": null
+    },
+    "2": {
+     "main": "맞는 어법",
+     "sub": null
+    },
+    "4": {
+     "main": "맞는 어법",
+     "sub": null
+    },
+    "5": {
+     "main": "맞는 어법",
+     "sub": null
+    }
+   },
+   "signal": {
+    "main": "구문 짝 요소",
+    "sub": null
+   },
+   "chart_unverified": false,
+   "notes": ""
+  },
+  "M2606#30": {
+   "entry": {
+    "main": {
+     "where": "밑줄 자리",
+     "settle": "낱말 방향"
+    },
+    "sub": null
+   },
+   "must_do": {
+    "main": [
+     "글 흐름 축 잡기"
+    ],
+    "sub": [
+     "반대말로 바꿔 넣어 확인"
+    ],
+    "trace": {
+     "글 흐름 축 잡기": [
+      1
+     ],
+     "반대말로 바꿔 넣어 확인": [
+      2
+     ]
+    }
+   },
+   "how": {
+    "main": "정도·크기 낱말 뒤집음",
+    "sub": null
+   },
+   "lures": {
+    "1": {
+     "main": "맞는 어휘",
+     "sub": null
+    },
+    "2": {
+     "main": "맞는 어휘",
+     "sub": null
+    },
+    "3": {
+     "main": "맞는 어휘",
+     "sub": null
+    },
+    "4": {
+     "main": "맞는 어휘",
+     "sub": null
+    }
+   },
+   "signal": {
+    "main": "극성 내용어",
+    "sub": null
+   },
+   "chart_unverified": false,
+   "notes": "걸음2(essential)는 sub 전용 낱말이라 sub 로. 겹침: how 정도·크기 낱말 뒤집음↔가치·상태어 극성 뒤집음(temporary/lasting)"
+  },
+  "M2606#31": {
+   "entry": {
+    "main": {
+     "where": "빈칸 문장",
+     "settle": "빈칸이 받는 성분·조건"
+    },
+    "sub": null
+   },
+   "must_do": {
+    "main": [
+     "빈칸 앞뒤 구문 틀 맞추기",
+     "사례 묶어 일반화"
+    ],
+    "sub": [],
+    "trace": {
+     "빈칸 앞뒤 구문 틀 맞추기": [
+      1
+     ],
+     "사례 묶어 일반화": [
+      2
+     ]
+    }
+   },
+   "how": {
+    "main": "구체→추상(일반화)",
+    "sub": null
+   },
+   "lures": {
+    "1": {
+     "main": "지문 밖 개념으로 바꿈",
+     "sub": null
+    },
+    "2": {
+     "main": "지문 소재 + 없는 서술",
+     "sub": "통념·상식 끌어옴"
+    },
+    "3": {
+     "main": "지문 소재 + 없는 서술",
+     "sub": null
+    },
+    "4": {
+     "main": "근거 문장을 뒤집음",
+     "sub": null
+    }
+   },
+   "signal": {
+    "main": "핵심 내용어",
+    "sub": null
+   },
+   "chart_unverified": false,
+   "notes": "signal: presumably to assist 는 정동사 없음(to부정사) → v2 대로 핵심 내용어"
+  },
+  "M2606#32": {
+   "entry": {
+    "main": {
+     "where": "빈칸 문장",
+     "settle": "빈칸이 받는 성분·조건"
+    },
+    "sub": null
+   },
+   "must_do": {
+    "main": [
+     "주제문 받기",
+     "원리를 사례에 적용"
+    ],
+    "sub": [],
+    "trace": {
+     "주제문 받기": [
+      1
+     ],
+     "원리를 사례에 적용": [
+      2
+     ]
+    }
+   },
+   "how": {
+    "main": "추상→구체",
+    "sub": null
+   },
+   "lures": {
+    "2": {
+     "main": "옆 화제",
+     "sub": null
+    },
+    "3": {
+     "main": "옆 화제",
+     "sub": null
+    },
+    "4": {
+     "main": "지문 안 다른 개념으로 바꿈",
+     "sub": "세부·한 측면을 요지로 올림"
+    },
+    "5": {
+     "main": "옆 화제",
+     "sub": null
+    }
+   },
+   "signal": {
+    "main": "핵심 진술구",
+    "sub": null
+   },
+   "chart_unverified": false,
+   "notes": ""
+  },
+  "M2606#33": {
+   "entry": {
+    "main": {
+     "where": "빈칸 문장",
+     "settle": "빈칸이 받는 성분·조건"
+    },
+    "sub": null
+   },
+   "must_do": {
+    "main": [
+     "대조 짝 한쪽 받기",
+     "옆 재진술 받기"
+    ],
+    "sub": [],
+    "trace": {
+     "대조 짝 한쪽 받기": [
+      1
+     ],
+     "옆 재진술 받기": [
+      2
+     ]
+    }
+   },
+   "how": {
+    "main": "같은 뜻 다른 낱말",
+    "sub": null
+   },
+   "lures": {
+    "1": {
+     "main": "다른 문장 진술과 반대",
+     "sub": "근거 문장을 뒤집음"
+    },
+    "2": {
+     "main": "사례 하나를 요지로 올림",
+     "sub": null
+    },
+    "3": {
+     "main": "다른 문장 진술과 반대",
+     "sub": "근거 문장을 뒤집음"
+    },
+    "5": {
+     "main": "지문 소재 + 없는 서술",
+     "sub": null
+    }
+   },
+   "signal": {
+    "main": "대조·역접 연결사",
+    "sub": "시간·순서 표현"
+   },
+   "chart_unverified": false,
+   "notes": "L1·L3: k 가 근거 자리 밖이라 주값 다른 문장 진술과 반대, sub_rule_v2 가 「반대」로 근거 문장을 뒤집음을 부값으로 채움(주·부 모순적)"
+  },
+  "M2606#34": {
+   "entry": {
+    "main": {
+     "where": "빈칸 문장",
+     "settle": "빈칸이 받는 성분·조건"
+    },
+    "sub": null
+   },
+   "must_do": {
+    "main": [
+     "떨어진 진술을 빈칸에 대응시키기",
+     "사례 묶어 일반화"
+    ],
+    "sub": [],
+    "trace": {
+     "떨어진 진술을 빈칸에 대응시키기": [
+      1
+     ],
+     "사례 묶어 일반화": [
+      2
+     ]
+    }
+   },
+   "how": {
+    "main": "핵심어 풀어 말하기",
+    "sub": null
+   },
+   "lures": {
+    "1": {
+     "main": "지문 안 다른 개념으로 바꿈",
+     "sub": null
+    },
+    "3": {
+     "main": "시간·단계 어긋남",
+     "sub": null
+    },
+    "4": {
+     "main": "옆 화제",
+     "sub": null
+    },
+    "5": {
+     "main": "주체·대상 바꿈",
+     "sub": "옆 화제"
+    }
+   },
+   "signal": {
+    "main": "핵심 내용어",
+    "sub": null
+   },
+   "chart_unverified": false,
+   "notes": ""
+  },
+  "M2606#35": {
+   "entry": null,
+   "must_do": {
+    "main": [
+     "반복 핵심어 모으기",
+     "낱말만 겹친 다른 영역 가려내기"
+    ],
+    "sub": [],
+    "trace": {
+     "반복 핵심어 모으기": [
+      1
+     ],
+     "낱말만 겹친 다른 영역 가려내기": [
+      2
+     ]
+    }
+   },
+   "how": {
+    "main": "같은 소재 다른 측면",
+    "sub": null
+   },
+   "lures": {
+    "1": {
+     "main": "주제 도입·재진술",
+     "sub": null
+    },
+    "2": {
+     "main": "대명사 지시 고리 유지",
+     "sub": null
+    },
+    "3": {
+     "main": "앞 문장 화제 이어받기",
+     "sub": null
+    },
+    "5": {
+     "main": "결론·일반화 정리",
+     "sub": null
+    }
+   },
+   "signal": {
+    "main": "반복 핵심어",
+    "sub": null
+   },
+   "chart_unverified": false,
+   "notes": "겹침: 낱말만 겹친 다른 영역↔같은 소재 다른 측면(걸음은 「낱말만 겹침」, how 는 v2 같은 지시 대상 시험으로 같은 소재)"
+  },
+  "M2606#36": {
+   "entry": {
+    "main": {
+     "where": "주어진 글",
+     "settle": "넘기는 말·사건"
+    },
+    "sub": null
+   },
+   "must_do": {
+    "main": [
+     "시간·장소 표지 따라가기",
+     "앞 끝 내용 이어받기"
+    ],
+    "sub": [],
+    "trace": {
+     "시간·장소 표지 따라가기": [
+      1
+     ],
+     "앞 끝 내용 이어받기": [
+      2
+     ]
+    }
+   },
+   "how": {
+    "main": "시간 표지 따라 배열",
+    "sub": null
+   },
+   "lures": {
+    "1": {
+     "main": "지시 명사구 대상 없음",
+     "sub": null
+    },
+    "2": {
+     "main": "개념이 정의·소개보다 앞",
+     "sub": null
+    },
+    "3": {
+     "main": "논리 순서 거꾸로",
+     "sub": "인과·관계 방향 바꿈"
+    },
+    "5": {
+     "main": "도입·중간 덩이 건너뜀",
+     "sub": null
+    }
+   },
+   "signal": {
+    "main": "시간·순서 표현",
+    "sub": null
+   },
+   "chart_unverified": false,
+   "notes": "L3 부값: 「인과」가 sub_rule_v2 로 인과·관계 방향 바꿈"
+  },
+  "M2606#37": {
+   "entry": {
+    "main": {
+     "where": "주어진 글",
+     "settle": "넘기는 말·사건"
+    },
+    "sub": null
+   },
+   "must_do": {
+    "main": [
+     "사건 뒤따름 잇기",
+     "첫 등장 먼저 세우기"
+    ],
+    "sub": [],
+    "trace": {
+     "사건 뒤따름 잇기": [
+      1
+     ],
+     "첫 등장 먼저 세우기": [
+      2
+     ]
+    }
+   },
+   "how": {
+    "main": "지시·정관사 사슬로 배열",
+    "sub": null
+   },
+   "lures": {
+    "1": {
+     "main": "한정 명사구가 첫 소개보다 앞",
+     "sub": null
+    },
+    "2": {
+     "main": "한정 명사구가 첫 소개보다 앞",
+     "sub": "지시 명사구 대상 없음"
+    },
+    "4": {
+     "main": "사건이 소개보다 앞",
+     "sub": null
+    },
+    "5": {
+     "main": "진행 단계 거꾸로",
+     "sub": "근거 문장을 뒤집음"
+    }
+   },
+   "signal": {
+    "main": "한정 명사구",
+    "sub": null
+   },
+   "chart_unverified": false,
+   "notes": ""
+  },
+  "M2606#38": {
+   "entry": {
+    "main": {
+     "where": "주어진 문장",
+     "settle": "앞에 요구하는 내용"
+    },
+    "sub": null
+   },
+   "must_do": {
+    "main": [
+     "흐름 전환점 찾기"
+    ],
+    "sub": [],
+    "trace": {
+     "흐름 전환점 찾기": [
+      1,
+      2
+     ]
+    }
+   },
+   "how": {
+    "main": "전환점에 놓기",
+    "sub": null
+   },
+   "lures": {
+    "1": {
+     "main": "연결사 받을 내용 없음·방향 충돌",
+     "sub": null
+    },
+    "2": {
+     "main": "전환·결론이 너무 이름",
+     "sub": null
+    },
+    "3": {
+     "main": "내용 덩이를 가름",
+     "sub": null
+    },
+    "5": {
+     "main": "이미 지나간 단계에 늦게 옴",
+     "sub": "연결사 받을 내용 없음·방향 충돌"
+    }
+   },
+   "signal": {
+    "main": "예고·열거 표현",
+    "sub": null
+   },
+   "chart_unverified": false,
+   "notes": ""
+  },
+  "M2606#39": {
+   "entry": {
+    "main": {
+     "where": "주어진 문장",
+     "settle": "앞에 요구하는 내용"
+    },
+    "sub": null
+   },
+   "must_do": {
+    "main": [
+     "지시어 선행사 잇기"
+    ],
+    "sub": [],
+    "trace": {
+     "지시어 선행사 잇기": [
+      1,
+      2
+     ]
+    }
+   },
+   "how": {
+    "main": "주어진 문장 지시어가 앞을 받음",
+    "sub": null
+   },
+   "lures": {
+    "1": {
+     "main": "지시 명사구 대상 없음",
+     "sub": null
+    },
+    "2": {
+     "main": "전환·결론이 너무 이름",
+     "sub": null
+    },
+    "3": {
+     "main": "내용 덩이를 가름",
+     "sub": null
+    },
+    "4": {
+     "main": "지시 고리를 끊음",
+     "sub": "연결사 받을 내용 없음·방향 충돌"
+    }
+   },
+   "signal": {
+    "main": "지시어·대명사",
+    "sub": null
+   },
+   "chart_unverified": false,
+   "notes": ""
+  },
+  "M2606#40": {
+   "entry": null,
+   "must_do": {
+    "main": [
+     "진술 요점 한 낱말로 줄이기"
+    ],
+    "sub": [],
+    "trace": {
+     "진술 요점 한 낱말로 줄이기": [
+      1,
+      2
+     ]
+    }
+   },
+   "how": {
+    "main": "품사 바꿔 같은 뜻",
+    "sub": null
+   },
+   "lures": {
+    "1": {
+     "main": "인과·관계 방향 바꿈",
+     "sub": "근거 문장을 뒤집음"
+    },
+    "3": {
+     "main": "근접어로 어긋남",
+     "sub": null
+    },
+    "4": {
+     "main": "지문 소재 + 없는 서술",
+     "sub": null
+    },
+    "5": {
+     "main": "지문 밖 개념으로 바꿈",
+     "sub": "낱말만 겹침"
+    }
+   },
+   "signal": {
+    "main": "핵심 내용어",
+    "sub": null
+   },
+   "chart_unverified": false,
+   "notes": "L1: 「(A)는 맞지만」(한 칸만 맞음)이 있으나 sub_rule_v2 가 「반대」로 근거 문장을 뒤집음을 부값으로 정함. signal share out 정동사 여부 불명 → 핵심 내용어"
+  },
+  "M2606#41": {
+   "entry": {
+    "main": {
+     "where": "첫 문장·앞부분",
+     "settle": "화제·필자 입장 후보"
+    },
+    "sub": null
+   },
+   "must_do": {
+    "main": [
+     "바람 진술로 찾는 대상 세우기"
+    ],
+    "sub": [
+     "사례 묶어 일반화"
+    ],
+    "trace": {
+     "바람 진술로 찾는 대상 세우기": [
+      1
+     ],
+     "사례 묶어 일반화": [
+      2
+     ]
+    }
+   },
+   "how": {
+    "main": "여러 표현 한 말로 압축",
+    "sub": null
+   },
+   "lures": {
+    "2": {
+     "main": "사례 하나를 요지로 올림",
+     "sub": null
+    },
+    "3": {
+     "main": "시간·단계 어긋남",
+     "sub": "사례 하나를 요지로 올림"
+    },
+    "4": {
+     "main": "옆 화제",
+     "sub": null
+    },
+    "5": {
+     "main": "비유를 글자대로",
+     "sub": null
+    }
+   },
+   "signal": {
+    "main": "핵심 내용어",
+    "sub": null
+   },
+   "chart_unverified": false,
+   "notes": ""
+  },
+  "M2606#42": {
+   "entry": {
+    "main": {
+     "where": "밑줄 자리",
+     "settle": "낱말 방향"
+    },
+    "sub": null
+   },
+   "must_do": {
+    "main": [
+     "연결사 방향 맞추기"
+    ],
+    "sub": [
+     "반대말로 바꿔 넣어 확인"
+    ],
+    "trace": {
+     "연결사 방향 맞추기": [
+      1
+     ],
+     "반대말로 바꿔 넣어 확인": [
+      2
+     ]
+    }
+   },
+   "how": {
+    "main": "부정 접두 붙이고 떼기",
+    "sub": null
+   },
+   "lures": {
+    "1": {
+     "main": "맞는 어휘",
+     "sub": null
+    },
+    "2": {
+     "main": "맞는 어휘",
+     "sub": null
+    },
+    "3": {
+     "main": "맞는 어휘",
+     "sub": null
+    },
+    "4": {
+     "main": "맞는 어휘",
+     "sub": null
+    }
+   },
+   "signal": {
+    "main": "첨가·예시·재진술 연결사",
+    "sub": null
+   },
+   "chart_unverified": false,
+   "notes": "걸음2(essential)는 sub 전용 낱말이라 sub 로"
+  },
+  "M2606#43": {
+   "entry": {
+    "main": {
+     "where": "주어진 글",
+     "settle": "넘기는 말·사건"
+    },
+    "sub": null
+   },
+   "must_do": {
+    "main": [
+     "시간·장소 표지 따라가기",
+     "사건 뒤따름 잇기"
+    ],
+    "sub": [],
+    "trace": {
+     "시간·장소 표지 따라가기": [
+      1
+     ],
+     "사건 뒤따름 잇기": [
+      2
+     ]
+    }
+   },
+   "how": {
+    "main": "사건 뒤따름으로 배열",
+    "sub": null
+   },
+   "lures": {
+    "1": {
+     "main": "진행 단계 거꾸로",
+     "sub": "근거 문장을 뒤집음"
+    },
+    "2": {
+     "main": "한정 명사구가 첫 소개보다 앞",
+     "sub": null
+    },
+    "4": {
+     "main": "사건이 소개보다 앞",
+     "sub": "지시 명사구 대상 없음"
+    },
+    "5": {
+     "main": "진행 단계 거꾸로",
+     "sub": "도입·중간 덩이 건너뜀"
+    }
+   },
+   "signal": {
+    "main": "시간·순서 표현",
+    "sub": null
+   },
+   "chart_unverified": false,
+   "notes": ""
+  },
+  "M2606#44": {
+   "entry": {
+    "main": {
+     "where": "밑줄 자리",
+     "settle": "인물 후보"
+    },
+    "sub": null
+   },
+   "must_do": {
+    "main": [
+     "인용 화자·청자 따라가기"
+    ],
+    "sub": [
+     "나머지 지칭 한 인물로 묶기"
+    ],
+    "trace": {
+     "인용 화자·청자 따라가기": [
+      1
+     ],
+     "나머지 지칭 한 인물로 묶기": [
+      2
+     ]
+    }
+   },
+   "how": {
+    "main": "인용 속 인칭 전환",
+    "sub": null
+   },
+   "lures": {
+    "1": {
+     "main": "같은 대상",
+     "sub": null
+    },
+    "2": {
+     "main": "같은 대상",
+     "sub": null
+    },
+    "4": {
+     "main": "같은 대상",
+     "sub": null
+    },
+    "5": {
+     "main": "같은 대상",
+     "sub": null
+    }
+   },
+   "signal": {
+    "main": "행위·역할어",
+    "sub": null
+   },
+   "chart_unverified": false,
+   "notes": ""
+  },
+  "M2606#45": {
+   "entry": {
+    "main": {
+     "where": "선지 항목",
+     "settle": "확인할 항목·값"
+    },
+    "sub": null
+   },
+   "must_do": {
+    "main": [
+     "반대말 짝 알아보기"
+    ],
+    "sub": [],
+    "trace": {
+     "반대말 짝 알아보기": [
+      1
+     ]
+    }
+   },
+   "how": {
+    "main": "반의어로 바꿈",
+    "sub": null
+   },
+   "lures": {
+    "1": {
+     "main": "참 진술",
+     "sub": null
+    },
+    "2": {
+     "main": "참 진술",
+     "sub": null
+    },
+    "3": {
+     "main": "참 진술",
+     "sub": null
+    },
+    "4": {
+     "main": "참 진술",
+     "sub": null
+    }
+   },
+   "signal": {
+    "main": "상태·감정·평가 내용어",
+    "sub": null
+   },
+   "chart_unverified": false,
+   "notes": ""
+  }
+ }
+}
