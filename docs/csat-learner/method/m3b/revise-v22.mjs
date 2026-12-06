@@ -4,7 +4,7 @@
 // 입력(읽기 전용): criteria-v2.1.json · scripts/csat/method/m1b/m1b-matrix.json(허용 553문항 — holdout 회차는 id 로 걸러 냄)
 // 출력: criteria-v2.2.json · m3b/V22_CHANGES.md (v2.1 덮지 않음 · 재실행 안전)
 // 실행: node docs/csat-learner/method/m3b/revise-v22.mjs   (검사 실패면 exit 1, 파일을 쓰지 않는다)
-import { readFileSync, writeFileSync } from 'node:fs'
+import { readFileSync, writeFileSync, readdirSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { dirname, join } from 'node:path'
 
@@ -196,6 +196,36 @@ for (const [t, o] of Object.entries(T)) {
     c.pct_v21 = c.pct; c.pct = pct(c.n, N)
     if (c.pct > LIMIT) errs.push(`남은 조건 ${LIMIT}% 초과 ${t}: ${c.when} ${c.n}/${N} (${c.pct}%)`)
   }
+}
+
+// ---------- A10 도표 입력 결손 (M3_VERDICT A10 · VERDICT_COVERAGE.md) ----------
+// chart-fill 값(holdout 아닌 파일만 연다)은 채워졌지만, 그 문항들의 두 조 라벨(union-m1b)은 「도표 미확인」 자리표뿐이라
+// 굵은 갈래로 다시 묶을 받침이 없다 → R-CHART n 은 그대로 두고 결손 사유 · 출처 · 다시 묶는 조건을 extra 에 남긴다.
+{
+  const FILL = 'scripts/csat/method/m4/chart-fill'
+  const HOLD_EXAM = /^(2026|M2706|M2609|2019|M2106|2023|M2409|2018)_/
+  const files = readdirSync(join(ROOT, FILL)).filter((f) => f.endsWith('.json') && !HOLD_EXAM.test(f)).sort()
+  const U = rd('scripts/csat/method/m1b/union-m1b.json')
+  const filled = []; const unlabeled = []
+  for (const f of files) {
+    const j = rd(`${FILL}/${f}`)
+    if (Array.isArray(j.series) && j.series.length && j.verified && !j.partial) filled.push(j.id)
+    const u = U[j.id] || {}
+    const real = ['entry', 'must_do', 'how'].some((k) => Object.keys(u[k] || {}).some((w) => w !== '도표 미확인'))
+    if (!real) unlabeled.push(j.id)
+  }
+  if (files.length !== 18) errs.push(`chart-fill holdout 밖 파일 ${files.length} ≠ 18`)
+  const o = T['R-CHART']
+  o.extra = { ...o.extra, provisional: true, input_gap: {
+    filled_values: filled.length, files: files.length, labels_missing: unlabeled.length,
+    source: `${FILL}/*.json (public.csat_item_chart_data · KICE 문제지 도표 판독 · verified) · 라벨 scripts/csat/method/m1b/union-m1b.json`,
+    reason: unlabeled.length
+      ? `도표 값 ${filled.length}/${files.length} 은 채워졌으나 두 조 라벨이 ${unlabeled.length}/${files.length} 문항 모두 「도표 미확인」 자리표 — entry·must_do·how·lures 굵은 갈래 받침이 없어 n 을 늘리지 않음`
+      : '라벨 있음 — 다시 묶기 가능',
+    rebind_when: 'M1b 두 조 라벨(label-A · label-B)을 chart-fill 값을 넣은 입력으로 다시 내고 union → m1b-matrix 를 다시 만든 뒤 이 스크립트를 다시 돌린다',
+  } }
+  note('R-CHART', `A10 입력 결손 기록: 도표 값 ${filled.length}/${files.length} 채움 · 라벨 없음 ${unlabeled.length} → n 3 유지 · provisional`)
+  for (const t of ['R-CHART', 'R-BLANK2', 'X-BLANK2', 'R-REFER']) if (!T[t].extra?.provisional) errs.push(`${t} 잠정 표시 없음(A10)`)
 }
 
 // ---------- 메타 ----------

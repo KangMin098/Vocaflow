@@ -4409,7 +4409,16 @@
       "weak": "표본 3문항(12 미만) · 관문 M1b 판정 대상 밖(유형 표본 적음) · 오답 굵은 갈래가 거의 비어(정답 외 선지 대부분 참 진술·맞는 꼴) 물음 일부를 how·잔 낱말로 받쳤다",
       "extra": {
         "_gate": "none",
-        "_lure_coarse_items": 0
+        "_lure_coarse_items": 0,
+        "provisional": true,
+        "input_gap": {
+          "filled_values": 16,
+          "files": 18,
+          "labels_missing": 18,
+          "source": "scripts/csat/method/m4/chart-fill/*.json (public.csat_item_chart_data · KICE 문제지 도표 판독 · verified) · 라벨 scripts/csat/method/m1b/union-m1b.json",
+          "reason": "도표 값 16/18 은 채워졌으나 두 조 라벨이 18/18 문항 모두 「도표 미확인」 자리표 — entry·must_do·how·lures 굵은 갈래 받침이 없어 n 을 늘리지 않음",
+          "rebind_when": "M1b 두 조 라벨(label-A · label-B)을 chart-fill 값을 넣은 입력으로 다시 내고 union → m1b-matrix 를 다시 만든 뒤 이 스크립트를 다시 돌린다"
+        }
       },
       "myths": [
         {
