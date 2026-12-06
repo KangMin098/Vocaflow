@@ -9,22 +9,67 @@
    "id": "2025#18",
    "type": "R-PURPOSE",
    "width": 1440,
-   "first": {},
-   "order": [],
+   "first": {
+    "steps": 0,
+    "options": 2,
+    "reveal": 4,
+    "lureAsk": 4,
+    "compare": 4,
+    "takeaway": 6,
+    "transfer": 6
+   },
+   "order": [
+    "steps",
+    "options",
+    "reveal",
+    "lureAsk",
+    "compare",
+    "takeaway",
+    "transfer"
+   ],
    "shots": [
     "full-walk-2025-18-1440-00-open.png",
-    "full-walk-2025-18-1440-01-before-submit.png"
+    "full-walk-2025-18-1440-01-steps.png",
+    "full-walk-2025-18-1440-02-options.png",
+    "full-walk-2025-18-1440-03-before-submit.png",
+    "full-walk-2025-18-1440-04-reveal.png",
+    "full-walk-2025-18-1440-05-after-contrast-map-s0.png",
+    "full-walk-2025-18-1440-06-after-next.png",
+    "full-walk-2025-18-1440-07-transfer.png"
    ],
    "probe": {
     "data": 0,
-    "js": 3,
+    "js": 2,
+    "ledgerJs": {
+     "group": 2,
+     "ask": 2,
+     "myth": 5,
+     "line": 3
+    },
     "hits": [
      {
-      "url": "/_next/static/webpack/app/(app)/csat/item/[slug]/page.2e833a321e505426.hot-updat",
+      "url": "/_next/static/chunks/app/(app)/csat/item/%5Bslug%5D/page.js",
       "js": true,
-      "found": [
-       "text:한 성분 바꾸기"
-      ]
+      "ledger": "group",
+      "n": 2
+     },
+     {
+      "url": "/_next/static/chunks/app/(app)/csat/item/%5Bslug%5D/page.js",
+      "js": true,
+      "ledger": "ask",
+      "n": 2
+     },
+     {
+      "url": "/_next/static/chunks/app/(app)/csat/item/%5Bslug%5D/page.js",
+      "js": true,
+      "ledger": "myth",
+      "n": 5
+     },
+     {
+      "url": "/_next/static/chunks/app/(app)/csat/item/%5Bslug%5D/page.js",
+      "js": true,
+      "ledger": "line",
+      "n": 3
      },
      {
       "url": "/_next/static/chunks/app/(app)/csat/item/%5Bslug%5D/page.js",
@@ -36,78 +81,125 @@
      }
     ]
    },
-   "actions": [],
-   "errors": [
-    "Invalid or unexpected token",
-    "ChunkLoadError: Loading chunk app/(app)/csat/item/[slug]/page failed. <- (missing: http://localhost:3021/_next/static/chunks/app/(app)/csat/item/%5Bslug%5D/page.js) <-     at __webpack_require__.f.j (http://localhost:3021/_next/static/chunks/webpack.js?v=1796558514853:867:29) <-     at http://localhost:3021/_next/static/chunks/webpack.js?v=1796558514853:155:40 <-     at Array.reduce (<anonymous>) <-     at __webpack_require__.e (http://localhost:3021/_next/static/chunks/webpack.js?v=1796558514853:154:67)",
-    "ChunkLoadError: Loading chunk app/(app)/csat/item/[slug]/page failed. <- (missing: http://localhost:3021/_next/static/chunks/app/(app)/csat/item/%5Bslug%5D/page.js) <-     at __webpack_require__.f.j (http://localhost:3021/_next/static/chunks/webpack.js?v=1796558514853:867:29) <-     at http://localhost:3021/_next/static/chunks/webpack.js?v=1796558514853:155:40 <-     at Array.reduce (<anonymous>) <-     at __webpack_require__.e (http://localhost:3021/_next/static/chunks/webpack.js?v=1796558514853:154:67)",
-    "ChunkLoadError: Loading chunk app/(app)/csat/item/[slug]/page failed. <- (missing: http://localhost:3021/_next/static/chunks/app/(app)/csat/item/%5Bslug%5D/page.js) <-     at __webpack_require__.f.j (http://localhost:3021/_next/static/chunks/webpack.js?v=1796558514853:867:29) <-     at http://localhost:3021/_next/static/chunks/webpack.js?v=1796558514853:155:40 <-     at Array.reduce (<anonymous>) <-     at __webpack_require__.e (http://localhost:3021/_next/static/chunks/webpack.js?v=1796558514853:154:67)",
-    "ChunkLoadError: Loading chunk app/(app)/csat/item/[slug]/page failed. <- (missing: http://localhost:3021/_next/static/chunks/app/(app)/csat/item/%5Bslug%5D/page.js) <-     at __webpack_require__.f.j (http://localhost:3021/_next/static/chunks/webpack.js?v=1796558514853:867:29) <-     at http://localhost:3021/_next/static/chunks/webpack.js?v=1796558514853:155:40 <-     at Array.reduce (<anonymous>) <-     at __webpack_require__.e (http://localhost:3021/_next/static/chunks/webpack.js?v=1796558514853:154:67)",
-    "ChunkLoadError: Loading chunk app/(app)/csat/item/[slug]/page failed. <- (missing: http://localhost:3021/_next/static/chunks/app/(app)/csat/item/%5Bslug%5D/page.js) <-     at __webpack_require__.f.j (http://localhost:3021/_next/static/chunks/webpack.js?v=1796558514853:867:29) <-     at http://localhost:3021/_next/static/chunks/webpack.js?v=1796558514853:155:40 <-     at Array.reduce (<anonymous>) <-     at __webpack_require__.e (http://localhost:3021/_next/static/chunks/webpack.js?v=1796558514853:154:67)",
-    "ChunkLoadError: Loading chunk app/(app)/csat/item/[slug]/page failed. <- (missing: http://localhost:3021/_next/static/chunks/app/(app)/csat/item/%5Bslug%5D/page.js) <-     at __webpack_require__.f.j (http://localhost:3021/_next/static/chunks/webpack.js?v=1796558514853:867:29) <-     at http://localhost:3021/_next/static/chunks/webpack.js?v=1796558514853:155:40 <-     at Array.reduce (<anonymous>) <-     at __webpack_require__.e (http://localhost:3021/_next/static/chunks/webpack.js?v=1796558514853:154:67)",
-    "ChunkLoadError: Loading chunk app/(app)/csat/item/[slug]/page failed. <- (missing: http://localhost:3021/_next/static/chunks/app/(app)/csat/item/%5Bslug%5D/page.js) <-     at __webpack_require__.f.j (http://localhost:3021/_next/static/chunks/webpack.js?v=1796558514853:867:29) <-     at http://localhost:3021/_next/static/chunks/webpack.js?v=1796558514853:155:40 <-     at Array.reduce (<anonymous>) <-     at __webpack_require__.e (http://localhost:3021/_next/static/chunks/webpack.js?v=1796558514853:154:67)",
-    "ChunkLoadError: Loading chunk app/(app)/csat/item/[slug]/page failed. <- (missing: http://localhost:3021/_next/static/chunks/app/(app)/csat/item/%5Bslug%5D/page.js) <-     at __webpack_require__.f.j (http://localhost:3021/_next/static/chunks/webpack.js?v=1796558514853:867:29) <-     at http://localhost:3021/_next/static/chunks/webpack.js?v=1796558514853:155:40 <-     at Array.reduce (<anonymous>) <-     at __webpack_require__.e (http://localhost:3021/_next/static/chunks/webpack.js?v=1796558514853:154:67)"
+   "actions": [
+    "branch@15",
+    "pick@16",
+    "next@17",
+    "pick@18",
+    "next@19",
+    "option@20",
+    "evid@21",
+    "click:bundle-contrast-map-s0",
+    "click:bundle-next"
    ],
+   "errors": [],
    "preHasAnswer": false,
-   "tabsToSubmit": null,
+   "tabsToSubmit": 23,
+   "mapHead": {
+    "text": "글의 목적 · 첫 걸음 「한 일·바랄 일 가르기」",
+    "nos": 7,
+    "sayOk": true
+   },
+   "transferHref": "/csat/item/M2306-18",
    "inOrder": true,
-   "missing": [
-    "걸음",
-    "선지",
-    "공개",
-    "오답 물음",
-    "짚은 곳↔근거",
-    "한 줄",
-    "전이"
-   ]
+   "missing": []
   },
   {
    "id": "2025#30",
    "type": "R-VOCAB",
    "width": 1440,
-   "first": {},
-   "order": [],
+   "first": {
+    "steps": 0,
+    "options": 2,
+    "reveal": 4,
+    "lureAsk": 4,
+    "compare": 4,
+    "takeaway": 7
+   },
+   "order": [
+    "steps",
+    "options",
+    "reveal",
+    "lureAsk",
+    "compare",
+    "takeaway"
+   ],
    "shots": [
     "full-walk-2025-30-1440-00-open.png",
-    "full-walk-2025-30-1440-01-before-submit.png"
+    "full-walk-2025-30-1440-01-steps.png",
+    "full-walk-2025-30-1440-02-options.png",
+    "full-walk-2025-30-1440-03-before-submit.png",
+    "full-walk-2025-30-1440-04-reveal.png",
+    "full-walk-2025-30-1440-05-after-contrast-map-s0.png",
+    "full-walk-2025-30-1440-06-after-scene-answer.png",
+    "full-walk-2025-30-1440-07-after-next.png"
    ],
    "probe": {
     "data": 0,
-    "js": 0,
-    "hits": []
+    "js": 2,
+    "ledgerJs": {
+     "group": 2,
+     "ask": 2,
+     "myth": 4,
+     "line": 3
+    },
+    "hits": [
+     {
+      "url": "/_next/static/chunks/app/(app)/csat/item/%5Bslug%5D/page.js",
+      "js": true,
+      "ledger": "group",
+      "n": 2
+     },
+     {
+      "url": "/_next/static/chunks/app/(app)/csat/item/%5Bslug%5D/page.js",
+      "js": true,
+      "ledger": "ask",
+      "n": 2
+     },
+     {
+      "url": "/_next/static/chunks/app/(app)/csat/item/%5Bslug%5D/page.js",
+      "js": true,
+      "ledger": "myth",
+      "n": 4
+     },
+     {
+      "url": "/_next/static/chunks/app/(app)/csat/item/%5Bslug%5D/page.js",
+      "js": true,
+      "ledger": "line",
+      "n": 3
+     },
+     {
+      "url": "/_next/static/chunks/app/(app)/csat/item/%5Bslug%5D/page.js",
+      "js": true,
+      "found": [
+       "text:방향·극성 뒤집기",
+       "text:받을 말 없이 잇기"
+      ]
+     }
+    ]
    },
-   "actions": [],
-   "errors": [
-    "Invalid or unexpected token",
-    "ChunkLoadError: Loading chunk app/(app)/csat/item/[slug]/page failed. <- (missing: http://localhost:3021/_next/static/chunks/app/(app)/csat/item/%5Bslug%5D/page.js) <-     at __webpack_require__.f.j (http://localhost:3021/_next/static/chunks/webpack.js?v=1796558583205:867:29) <-     at http://localhost:3021/_next/static/chunks/webpack.js?v=1796558583205:155:40 <-     at Array.reduce (<anonymous>) <-     at __webpack_require__.e (http://localhost:3021/_next/static/chunks/webpack.js?v=1796558583205:154:67)",
-    "ChunkLoadError: Loading chunk app/(app)/csat/item/[slug]/page failed. <- (missing: http://localhost:3021/_next/static/chunks/app/(app)/csat/item/%5Bslug%5D/page.js) <-     at __webpack_require__.f.j (http://localhost:3021/_next/static/chunks/webpack.js?v=1796558583205:867:29) <-     at http://localhost:3021/_next/static/chunks/webpack.js?v=1796558583205:155:40 <-     at Array.reduce (<anonymous>) <-     at __webpack_require__.e (http://localhost:3021/_next/static/chunks/webpack.js?v=1796558583205:154:67)",
-    "ChunkLoadError: Loading chunk app/(app)/csat/item/[slug]/page failed. <- (missing: http://localhost:3021/_next/static/chunks/app/(app)/csat/item/%5Bslug%5D/page.js) <-     at __webpack_require__.f.j (http://localhost:3021/_next/static/chunks/webpack.js?v=1796558583205:867:29) <-     at http://localhost:3021/_next/static/chunks/webpack.js?v=1796558583205:155:40 <-     at Array.reduce (<anonymous>) <-     at __webpack_require__.e (http://localhost:3021/_next/static/chunks/webpack.js?v=1796558583205:154:67)",
-    "ChunkLoadError: Loading chunk app/(app)/csat/item/[slug]/page failed. <- (missing: http://localhost:3021/_next/static/chunks/app/(app)/csat/item/%5Bslug%5D/page.js) <-     at __webpack_require__.f.j (http://localhost:3021/_next/static/chunks/webpack.js?v=1796558583205:867:29) <-     at http://localhost:3021/_next/static/chunks/webpack.js?v=1796558583205:155:40 <-     at Array.reduce (<anonymous>) <-     at __webpack_require__.e (http://localhost:3021/_next/static/chunks/webpack.js?v=1796558583205:154:67)",
-    "ChunkLoadError: Loading chunk app/(app)/csat/item/[slug]/page failed. <- (missing: http://localhost:3021/_next/static/chunks/app/(app)/csat/item/%5Bslug%5D/page.js) <-     at __webpack_require__.f.j (http://localhost:3021/_next/static/chunks/webpack.js?v=1796558583205:867:29) <-     at http://localhost:3021/_next/static/chunks/webpack.js?v=1796558583205:155:40 <-     at Array.reduce (<anonymous>) <-     at __webpack_require__.e (http://localhost:3021/_next/static/chunks/webpack.js?v=1796558583205:154:67)",
-    "ChunkLoadError: Loading chunk app/(app)/csat/item/[slug]/page failed. <- (missing: http://localhost:3021/_next/static/chunks/app/(app)/csat/item/%5Bslug%5D/page.js) <-     at __webpack_require__.f.j (http://localhost:3021/_next/static/chunks/webpack.js?v=1796558583205:867:29) <-     at http://localhost:3021/_next/static/chunks/webpack.js?v=1796558583205:155:40 <-     at Array.reduce (<anonymous>) <-     at __webpack_require__.e (http://localhost:3021/_next/static/chunks/webpack.js?v=1796558583205:154:67)",
-    "ChunkLoadError: Loading chunk app/(app)/csat/item/[slug]/page failed. <- (missing: http://localhost:3021/_next/static/chunks/app/(app)/csat/item/%5Bslug%5D/page.js) <-     at __webpack_require__.f.j (http://localhost:3021/_next/static/chunks/webpack.js?v=1796558583205:867:29) <-     at http://localhost:3021/_next/static/chunks/webpack.js?v=1796558583205:155:40 <-     at Array.reduce (<anonymous>) <-     at __webpack_require__.e (http://localhost:3021/_next/static/chunks/webpack.js?v=1796558583205:154:67)",
-    "ChunkLoadError: Loading chunk app/(app)/csat/item/[slug]/page failed. <- (missing: http://localhost:3021/_next/static/chunks/app/(app)/csat/item/%5Bslug%5D/page.js) <-     at __webpack_require__.f.j (http://localhost:3021/_next/static/chunks/webpack.js?v=1796558583205:867:29) <-     at http://localhost:3021/_next/static/chunks/webpack.js?v=1796558583205:155:40 <-     at Array.reduce (<anonymous>) <-     at __webpack_require__.e (http://localhost:3021/_next/static/chunks/webpack.js?v=1796558583205:154:67)",
-    "ChunkLoadError: Loading chunk app/(app)/csat/item/[slug]/page failed. <- (missing: http://localhost:3021/_next/static/chunks/app/(app)/csat/item/%5Bslug%5D/page.js) <-     at __webpack_require__.f.j (http://localhost:3021/_next/static/chunks/webpack.js?v=1796558583205:867:29) <-     at http://localhost:3021/_next/static/chunks/webpack.js?v=1796558583205:155:40 <-     at Array.reduce (<anonymous>) <-     at __webpack_require__.e (http://localhost:3021/_next/static/chunks/webpack.js?v=1796558583205:154:67)",
-    "ChunkLoadError: Loading chunk app/(app)/csat/item/[slug]/page failed. <- (missing: http://localhost:3021/_next/static/chunks/app/(app)/csat/item/%5Bslug%5D/page.js) <-     at __webpack_require__.f.j (http://localhost:3021/_next/static/chunks/webpack.js?v=1796558583205:867:29) <-     at http://localhost:3021/_next/static/chunks/webpack.js?v=1796558583205:155:40 <-     at Array.reduce (<anonymous>) <-     at __webpack_require__.e (http://localhost:3021/_next/static/chunks/webpack.js?v=1796558583205:154:67)",
-    "ChunkLoadError: Loading chunk app/(app)/csat/item/[slug]/page failed. <- (missing: http://localhost:3021/_next/static/chunks/app/(app)/csat/item/%5Bslug%5D/page.js) <-     at __webpack_require__.f.j (http://localhost:3021/_next/static/chunks/webpack.js?v=1796558583205:867:29) <-     at http://localhost:3021/_next/static/chunks/webpack.js?v=1796558583205:155:40 <-     at Array.reduce (<anonymous>) <-     at __webpack_require__.e (http://localhost:3021/_next/static/chunks/webpack.js?v=1796558583205:154:67)",
-    "ChunkLoadError: Loading chunk app/(app)/csat/item/[slug]/page failed. <- (missing: http://localhost:3021/_next/static/chunks/app/(app)/csat/item/%5Bslug%5D/page.js) <-     at __webpack_require__.f.j (http://localhost:3021/_next/static/chunks/webpack.js?v=1796558583205:867:29) <-     at http://localhost:3021/_next/static/chunks/webpack.js?v=1796558583205:155:40 <-     at Array.reduce (<anonymous>) <-     at __webpack_require__.e (http://localhost:3021/_next/static/chunks/webpack.js?v=1796558583205:154:67)",
-    "ChunkLoadError: Loading chunk app/(app)/csat/item/[slug]/page failed. <- (missing: http://localhost:3021/_next/static/chunks/app/(app)/csat/item/%5Bslug%5D/page.js) <-     at __webpack_require__.f.j (http://localhost:3021/_next/static/chunks/webpack.js?v=1796558583205:867:29) <-     at http://localhost:3021/_next/static/chunks/webpack.js?v=1796558583205:155:40 <-     at Array.reduce (<anonymous>) <-     at __webpack_require__.e (http://localhost:3021/_next/static/chunks/webpack.js?v=1796558583205:154:67)",
-    "ChunkLoadError: Loading chunk app/(app)/csat/item/[slug]/page failed. <- (missing: http://localhost:3021/_next/static/chunks/app/(app)/csat/item/%5Bslug%5D/page.js) <-     at __webpack_require__.f.j (http://localhost:3021/_next/static/chunks/webpack.js?v=1796558583205:867:29) <-     at http://localhost:3021/_next/static/chunks/webpack.js?v=1796558583205:155:40 <-     at Array.reduce (<anonymous>) <-     at __webpack_require__.e (http://localhost:3021/_next/static/chunks/webpack.js?v=1796558583205:154:67)",
-    "ChunkLoadError: Loading chunk app/(app)/csat/item/[slug]/page failed. <- (missing: http://localhost:3021/_next/static/chunks/app/(app)/csat/item/%5Bslug%5D/page.js) <-     at __webpack_require__.f.j (http://localhost:3021/_next/static/chunks/webpack.js?v=1796558583205:867:29) <-     at http://localhost:3021/_next/static/chunks/webpack.js?v=1796558583205:155:40 <-     at Array.reduce (<anonymous>) <-     at __webpack_require__.e (http://localhost:3021/_next/static/chunks/webpack.js?v=1796558583205:154:67)",
-    "ChunkLoadError: Loading chunk app/(app)/csat/item/[slug]/page failed. <- (missing: http://localhost:3021/_next/static/chunks/app/(app)/csat/item/%5Bslug%5D/page.js) <-     at __webpack_require__.f.j (http://localhost:3021/_next/static/chunks/webpack.js?v=1796558583205:867:29) <-     at http://localhost:3021/_next/static/chunks/webpack.js?v=1796558583205:155:40 <-     at Array.reduce (<anonymous>) <-     at __webpack_require__.e (http://localhost:3021/_next/static/chunks/webpack.js?v=1796558583205:154:67)",
-    "ChunkLoadError: Loading chunk app/(app)/csat/item/[slug]/page failed. <- (missing: http://localhost:3021/_next/static/chunks/app/(app)/csat/item/%5Bslug%5D/page.js) <-     at __webpack_require__.f.j (http://localhost:3021/_next/static/chunks/webpack.js?v=1796558583205:867:29) <-     at http://localhost:3021/_next/static/chunks/webpack.js?v=1796558583205:155:40 <-     at Array.reduce (<anonymous>) <-     at __webpack_require__.e (http://localhost:3021/_next/static/chunks/webpack.js?v=1796558583205:154:67)",
-    "ChunkLoadError: Loading chunk app/(app)/csat/item/[slug]/page failed. <- (missing: http://localhost:3021/_next/static/chunks/app/(app)/csat/item/%5Bslug%5D/page.js) <-     at __webpack_require__.f.j (http://localhost:3021/_next/static/chunks/webpack.js?v=1796558583205:867:29) <-     at http://localhost:3021/_next/static/chunks/webpack.js?v=1796558583205:155:40 <-     at Array.reduce (<anonymous>) <-     at __webpack_require__.e (http://localhost:3021/_next/static/chunks/webpack.js?v=1796558583205:154:67)"
+   "actions": [
+    "branch@15",
+    "pick@16",
+    "next@17",
+    "pick@18",
+    "next@19",
+    "option@20",
+    "evid@21",
+    "click:bundle-contrast-map-s0",
+    "click:bundle-scene-answer",
+    "click:bundle-next"
    ],
+   "errors": [],
    "preHasAnswer": false,
-   "tabsToSubmit": null,
+   "tabsToSubmit": 23,
+   "mapHead": {
+    "text": "어휘 · 첫 걸음 「앞뒤 방향 정하기」",
+    "nos": 7,
+    "sayOk": true
+   },
    "inOrder": true,
    "missing": [
-    "걸음",
-    "선지",
-    "공개",
-    "오답 물음",
-    "짚은 곳↔근거",
-    "한 줄",
     "전이"
    ]
   },
@@ -144,7 +236,37 @@
    "probe": {
     "data": 0,
     "js": 2,
+    "ledgerJs": {
+     "group": 2,
+     "ask": 2,
+     "myth": 3,
+     "line": 3
+    },
     "hits": [
+     {
+      "url": "/_next/static/chunks/app/(app)/csat/item/%5Bslug%5D/page.js",
+      "js": true,
+      "ledger": "group",
+      "n": 2
+     },
+     {
+      "url": "/_next/static/chunks/app/(app)/csat/item/%5Bslug%5D/page.js",
+      "js": true,
+      "ledger": "ask",
+      "n": 2
+     },
+     {
+      "url": "/_next/static/chunks/app/(app)/csat/item/%5Bslug%5D/page.js",
+      "js": true,
+      "ledger": "myth",
+      "n": 3
+     },
+     {
+      "url": "/_next/static/chunks/app/(app)/csat/item/%5Bslug%5D/page.js",
+      "js": true,
+      "ledger": "line",
+      "n": 3
+     },
      {
       "url": "/_next/static/chunks/app/(app)/csat/item/%5Bslug%5D/page.js",
       "js": true,
@@ -186,21 +308,21 @@
    "width": 375,
    "first": {
     "steps": 0,
-    "transfer": 0,
     "options": 2,
     "reveal": 4,
     "lureAsk": 4,
     "compare": 4,
-    "takeaway": 6
+    "takeaway": 6,
+    "transfer": 6
    },
    "order": [
     "steps",
-    "transfer",
     "options",
     "reveal",
     "lureAsk",
     "compare",
-    "takeaway"
+    "takeaway",
+    "transfer"
    ],
    "shots": [
     "full-walk-2025-18-375-00-open.png",
@@ -215,7 +337,37 @@
    "probe": {
     "data": 0,
     "js": 2,
+    "ledgerJs": {
+     "group": 2,
+     "ask": 2,
+     "myth": 5,
+     "line": 3
+    },
     "hits": [
+     {
+      "url": "/_next/static/chunks/app/(app)/csat/item/%5Bslug%5D/page.js",
+      "js": true,
+      "ledger": "group",
+      "n": 2
+     },
+     {
+      "url": "/_next/static/chunks/app/(app)/csat/item/%5Bslug%5D/page.js",
+      "js": true,
+      "ledger": "ask",
+      "n": 2
+     },
+     {
+      "url": "/_next/static/chunks/app/(app)/csat/item/%5Bslug%5D/page.js",
+      "js": true,
+      "ledger": "myth",
+      "n": 5
+     },
+     {
+      "url": "/_next/static/chunks/app/(app)/csat/item/%5Bslug%5D/page.js",
+      "js": true,
+      "ledger": "line",
+      "n": 3
+     },
      {
       "url": "/_next/static/chunks/app/(app)/csat/item/%5Bslug%5D/page.js",
       "js": true,
@@ -246,7 +398,7 @@
     "sayOk": true
    },
    "transferHref": "/csat/item/M2306-18",
-   "inOrder": false,
+   "inOrder": true,
    "missing": [],
    "occlusion": {
     "option": {
@@ -254,7 +406,7 @@
      "by": null,
      "px": 0,
      "btnH": 44,
-     "y": 214,
+     "y": 290,
      "vh": 900,
      "shot": "full-walk-2025-18-375-viewport-option.png"
     },
@@ -263,7 +415,7 @@
      "by": null,
      "px": 0,
      "btnH": 44,
-     "y": 718,
+     "y": 794,
      "vh": 900,
      "shot": "full-walk-2025-18-375-viewport-confidence.png"
     },
@@ -272,7 +424,7 @@
      "by": null,
      "px": 0,
      "btnH": 44,
-     "y": 780,
+     "y": 856,
      "vh": 900,
      "shot": "full-walk-2025-18-375-viewport-submit.png"
     }
@@ -287,14 +439,16 @@
     "options": 2,
     "reveal": 4,
     "lureAsk": 4,
-    "compare": 4
+    "compare": 4,
+    "takeaway": 7
    },
    "order": [
     "steps",
     "options",
     "reveal",
     "lureAsk",
-    "compare"
+    "compare",
+    "takeaway"
    ],
    "shots": [
     "full-walk-2025-30-375-00-open.png",
@@ -303,12 +457,43 @@
     "full-walk-2025-30-375-03-before-submit.png",
     "full-walk-2025-30-375-04-reveal.png",
     "full-walk-2025-30-375-05-after-contrast-map-s0.png",
-    "full-walk-2025-30-375-06-after-scene-answer.png"
+    "full-walk-2025-30-375-06-after-scene-answer.png",
+    "full-walk-2025-30-375-07-after-next.png"
    ],
    "probe": {
     "data": 0,
     "js": 2,
+    "ledgerJs": {
+     "group": 2,
+     "ask": 2,
+     "myth": 4,
+     "line": 3
+    },
     "hits": [
+     {
+      "url": "/_next/static/chunks/app/(app)/csat/item/%5Bslug%5D/page.js",
+      "js": true,
+      "ledger": "group",
+      "n": 2
+     },
+     {
+      "url": "/_next/static/chunks/app/(app)/csat/item/%5Bslug%5D/page.js",
+      "js": true,
+      "ledger": "ask",
+      "n": 2
+     },
+     {
+      "url": "/_next/static/chunks/app/(app)/csat/item/%5Bslug%5D/page.js",
+      "js": true,
+      "ledger": "myth",
+      "n": 4
+     },
+     {
+      "url": "/_next/static/chunks/app/(app)/csat/item/%5Bslug%5D/page.js",
+      "js": true,
+      "ledger": "line",
+      "n": 3
+     },
      {
       "url": "/_next/static/chunks/app/(app)/csat/item/%5Bslug%5D/page.js",
       "js": true,
@@ -328,24 +513,10 @@
     "option@17",
     "evid@18",
     "click:bundle-contrast-map-s0",
-    "click:bundle-scene-answer"
+    "click:bundle-scene-answer",
+    "click:bundle-next"
    ],
-   "errors": [
-    "TypeError: Cannot read properties of undefined (reading 'map') <-     at CoreScene (webpack-internal:///(app-pages-browser)/./src/components/csat/bundle/TypeScenes.tsx:163:59) <-     at renderWithHooks (webpack-internal:///(app-pages-browser)/../../node_modules/.pnpm/next@14.2.35_@playwright+test@1.60.0_react-dom@18.3.1_react@18.3.1__react@18.3.1/node_modules/next/dist/compiled/react-dom/cjs/react-dom.development.js:11121:18) <-     at mountIndeterminateComponent (webpack-internal:///(app-pages-browser)/../../node_modules/.pnpm/next@14.2.35_@playwright+test@1.60.0_react-dom@18.3.1_react@18.3.1",
-    "TypeError: Cannot read properties of undefined (reading 'map') <-     at CoreScene (webpack-internal:///(app-pages-browser)/./src/components/csat/bundle/TypeScenes.tsx:163:59) <-     at renderWithHooks (webpack-internal:///(app-pages-browser)/../../node_modules/.pnpm/next@14.2.35_@playwright+test@1.60.0_react-dom@18.3.1_react@18.3.1__react@18.3.1/node_modules/next/dist/compiled/react-dom/cjs/react-dom.development.js:11121:18) <-     at mountIndeterminateComponent (webpack-internal:///(app-pages-browser)/../../node_modules/.pnpm/next@14.2.35_@playwright+test@1.60.0_react-dom@18.3.1_react@18.3.1",
-    "TypeError: Cannot read properties of undefined (reading 'map') <-     at CoreScene (webpack-internal:///(app-pages-browser)/./src/components/csat/bundle/TypeScenes.tsx:163:59) <-     at renderWithHooks (webpack-internal:///(app-pages-browser)/../../node_modules/.pnpm/next@14.2.35_@playwright+test@1.60.0_react-dom@18.3.1_react@18.3.1__react@18.3.1/node_modules/next/dist/compiled/react-dom/cjs/react-dom.development.js:11121:18) <-     at mountIndeterminateComponent (webpack-internal:///(app-pages-browser)/../../node_modules/.pnpm/next@14.2.35_@playwright+test@1.60.0_react-dom@18.3.1_react@18.3.1",
-    "TypeError: Cannot read properties of undefined (reading 'map') <-     at CoreScene (webpack-internal:///(app-pages-browser)/./src/components/csat/bundle/TypeScenes.tsx:163:59) <-     at renderWithHooks (webpack-internal:///(app-pages-browser)/../../node_modules/.pnpm/next@14.2.35_@playwright+test@1.60.0_react-dom@18.3.1_react@18.3.1__react@18.3.1/node_modules/next/dist/compiled/react-dom/cjs/react-dom.development.js:11121:18) <-     at mountIndeterminateComponent (webpack-internal:///(app-pages-browser)/../../node_modules/.pnpm/next@14.2.35_@playwright+test@1.60.0_react-dom@18.3.1_react@18.3.1",
-    "TypeError: Cannot read properties of undefined (reading 'map') <-     at CoreScene (webpack-internal:///(app-pages-browser)/./src/components/csat/bundle/TypeScenes.tsx:163:59) <-     at renderWithHooks (webpack-internal:///(app-pages-browser)/../../node_modules/.pnpm/next@14.2.35_@playwright+test@1.60.0_react-dom@18.3.1_react@18.3.1__react@18.3.1/node_modules/next/dist/compiled/react-dom/cjs/react-dom.development.js:11121:18) <-     at mountIndeterminateComponent (webpack-internal:///(app-pages-browser)/../../node_modules/.pnpm/next@14.2.35_@playwright+test@1.60.0_react-dom@18.3.1_react@18.3.1",
-    "TypeError: Cannot read properties of undefined (reading 'map') <-     at CoreScene (webpack-internal:///(app-pages-browser)/./src/components/csat/bundle/TypeScenes.tsx:163:59) <-     at renderWithHooks (webpack-internal:///(app-pages-browser)/../../node_modules/.pnpm/next@14.2.35_@playwright+test@1.60.0_react-dom@18.3.1_react@18.3.1__react@18.3.1/node_modules/next/dist/compiled/react-dom/cjs/react-dom.development.js:11121:18) <-     at mountIndeterminateComponent (webpack-internal:///(app-pages-browser)/../../node_modules/.pnpm/next@14.2.35_@playwright+test@1.60.0_react-dom@18.3.1_react@18.3.1",
-    "TypeError: Cannot read properties of undefined (reading 'map') <-     at CoreScene (webpack-internal:///(app-pages-browser)/./src/components/csat/bundle/TypeScenes.tsx:163:59) <-     at renderWithHooks (webpack-internal:///(app-pages-browser)/../../node_modules/.pnpm/next@14.2.35_@playwright+test@1.60.0_react-dom@18.3.1_react@18.3.1__react@18.3.1/node_modules/next/dist/compiled/react-dom/cjs/react-dom.development.js:11121:18) <-     at mountIndeterminateComponent (webpack-internal:///(app-pages-browser)/../../node_modules/.pnpm/next@14.2.35_@playwright+test@1.60.0_react-dom@18.3.1_react@18.3.1",
-    "TypeError: Cannot read properties of undefined (reading 'map') <-     at CoreScene (webpack-internal:///(app-pages-browser)/./src/components/csat/bundle/TypeScenes.tsx:163:59) <-     at renderWithHooks (webpack-internal:///(app-pages-browser)/../../node_modules/.pnpm/next@14.2.35_@playwright+test@1.60.0_react-dom@18.3.1_react@18.3.1__react@18.3.1/node_modules/next/dist/compiled/react-dom/cjs/react-dom.development.js:11121:18) <-     at mountIndeterminateComponent (webpack-internal:///(app-pages-browser)/../../node_modules/.pnpm/next@14.2.35_@playwright+test@1.60.0_react-dom@18.3.1_react@18.3.1",
-    "TypeError: Cannot read properties of undefined (reading 'map') <-     at CoreScene (webpack-internal:///(app-pages-browser)/./src/components/csat/bundle/TypeScenes.tsx:163:59) <-     at renderWithHooks (webpack-internal:///(app-pages-browser)/../../node_modules/.pnpm/next@14.2.35_@playwright+test@1.60.0_react-dom@18.3.1_react@18.3.1__react@18.3.1/node_modules/next/dist/compiled/react-dom/cjs/react-dom.development.js:11121:18) <-     at mountIndeterminateComponent (webpack-internal:///(app-pages-browser)/../../node_modules/.pnpm/next@14.2.35_@playwright+test@1.60.0_react-dom@18.3.1_react@18.3.1",
-    "TypeError: Cannot read properties of undefined (reading 'map') <-     at CoreScene (webpack-internal:///(app-pages-browser)/./src/components/csat/bundle/TypeScenes.tsx:163:59) <-     at renderWithHooks (webpack-internal:///(app-pages-browser)/../../node_modules/.pnpm/next@14.2.35_@playwright+test@1.60.0_react-dom@18.3.1_react@18.3.1__react@18.3.1/node_modules/next/dist/compiled/react-dom/cjs/react-dom.development.js:11121:18) <-     at mountIndeterminateComponent (webpack-internal:///(app-pages-browser)/../../node_modules/.pnpm/next@14.2.35_@playwright+test@1.60.0_react-dom@18.3.1_react@18.3.1",
-    "TypeError: Cannot read properties of undefined (reading 'map') <-     at CoreScene (webpack-internal:///(app-pages-browser)/./src/components/csat/bundle/TypeScenes.tsx:163:59) <-     at renderWithHooks (webpack-internal:///(app-pages-browser)/../../node_modules/.pnpm/next@14.2.35_@playwright+test@1.60.0_react-dom@18.3.1_react@18.3.1__react@18.3.1/node_modules/next/dist/compiled/react-dom/cjs/react-dom.development.js:11121:18) <-     at mountIndeterminateComponent (webpack-internal:///(app-pages-browser)/../../node_modules/.pnpm/next@14.2.35_@playwright+test@1.60.0_react-dom@18.3.1_react@18.3.1",
-    "TypeError: Cannot read properties of undefined (reading 'map') <-     at CoreScene (webpack-internal:///(app-pages-browser)/./src/components/csat/bundle/TypeScenes.tsx:163:59) <-     at renderWithHooks (webpack-internal:///(app-pages-browser)/../../node_modules/.pnpm/next@14.2.35_@playwright+test@1.60.0_react-dom@18.3.1_react@18.3.1__react@18.3.1/node_modules/next/dist/compiled/react-dom/cjs/react-dom.development.js:11121:18) <-     at mountIndeterminateComponent (webpack-internal:///(app-pages-browser)/../../node_modules/.pnpm/next@14.2.35_@playwright+test@1.60.0_react-dom@18.3.1_react@18.3.1",
-    "TypeError: Cannot read properties of undefined (reading 'map') <-     at CoreScene (webpack-internal:///(app-pages-browser)/./src/components/csat/bundle/TypeScenes.tsx:163:59) <-     at renderWithHooks (webpack-internal:///(app-pages-browser)/../../node_modules/.pnpm/next@14.2.35_@playwright+test@1.60.0_react-dom@18.3.1_react@18.3.1__react@18.3.1/node_modules/next/dist/compiled/react-dom/cjs/react-dom.development.js:11121:18) <-     at mountIndeterminateComponent (webpack-internal:///(app-pages-browser)/../../node_modules/.pnpm/next@14.2.35_@playwright+test@1.60.0_react-dom@18.3.1_react@18.3.1",
-    "TypeError: Cannot read properties of undefined (reading 'map') <-     at CoreScene (webpack-internal:///(app-pages-browser)/./src/components/csat/bundle/TypeScenes.tsx:163:59) <-     at renderWithHooks (webpack-internal:///(app-pages-browser)/../../node_modules/.pnpm/next@14.2.35_@playwright+test@1.60.0_react-dom@18.3.1_react@18.3.1__react@18.3.1/node_modules/next/dist/compiled/react-dom/cjs/react-dom.development.js:11121:18) <-     at mountIndeterminateComponent (webpack-internal:///(app-pages-browser)/../../node_modules/.pnpm/next@14.2.35_@playwright+test@1.60.0_react-dom@18.3.1_react@18.3.1"
-   ],
+   "errors": [],
    "preHasAnswer": false,
    "tabsToSubmit": 20,
    "mapHead": {
@@ -355,7 +526,6 @@
    },
    "inOrder": true,
    "missing": [
-    "한 줄",
     "전이"
    ],
    "occlusion": {
@@ -421,7 +591,37 @@
    "probe": {
     "data": 0,
     "js": 2,
+    "ledgerJs": {
+     "group": 2,
+     "ask": 2,
+     "myth": 3,
+     "line": 3
+    },
     "hits": [
+     {
+      "url": "/_next/static/chunks/app/(app)/csat/item/%5Bslug%5D/page.js",
+      "js": true,
+      "ledger": "group",
+      "n": 2
+     },
+     {
+      "url": "/_next/static/chunks/app/(app)/csat/item/%5Bslug%5D/page.js",
+      "js": true,
+      "ledger": "ask",
+      "n": 2
+     },
+     {
+      "url": "/_next/static/chunks/app/(app)/csat/item/%5Bslug%5D/page.js",
+      "js": true,
+      "ledger": "myth",
+      "n": 3
+     },
+     {
+      "url": "/_next/static/chunks/app/(app)/csat/item/%5Bslug%5D/page.js",
+      "js": true,
+      "ledger": "line",
+      "n": 3
+     },
      {
       "url": "/_next/static/chunks/app/(app)/csat/item/%5Bslug%5D/page.js",
       "js": true,

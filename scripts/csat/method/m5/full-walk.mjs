@@ -4,6 +4,7 @@
 //   탐침: 제출 전 같은 출처 응답(문서 · RSC · JSON — JS 조각은 따로 셈)에 정답 · 근거 · 원장 오답 자료가 몇 번 나오는지 잰다(목표 0).
 //   회차: docs/csat-learner/method/M5_LECTURE.md 표의 「통과」 회차. 결과: output/csat-pilot/full-walk-<회차>-*.png · full-walk-<회차>.json.
 //   375 고정 띠(#9 합류): 선지 · 확신 · 제출에 초점이 갈 때 단추 중심을 덮는 요소와 가린 px · 그 시점 뷰포트 캡처.
+//   결정 ①: 제출 전 JS 조각의 원장 오답 갈래 이름 · 오답 물음 · 통념 · 한 줄 개수(probe.ledgerJs · 목표 0).
 //   대조 지도 머리(「{유형} · 첫 걸음 「{say}」」)와 「n번째」 번호가 공개 뒤 보이는지.
 //   env 값을 담지 않는다. 실행은 apps/web 에서 이 파일을 .csat-walk.tmp.mjs 로 복사한 뒤
 //     node --env-file=.env.csat-pilot.local .csat-walk.tmp.mjs
@@ -142,8 +143,16 @@ for (const exam of exams) {
         await p.screenshot({ path: path.join(OUT, file), timeout: 90000 }).catch(() => { occ[kind].shotFailed = true })
         occ[kind].shot = file
       }
-      const r = { id, type: items[id].type_id, width: w, first: {}, order: [], shots: [], probe: { data: 0, js: 0, hits: [] }, actions: [] }
+      const r = { id, type: items[id].type_id, width: w, first: {}, order: [], shots: [], probe: { data: 0, js: 0, ledgerJs: { group: 0, ask: 0, myth: 0, line: 0 }, hits: [] }, actions: [] }
       const secrets = secretsOf(items[id], criteria)
+      const lt = criteria.types[items[id].type_id] ?? {}
+      const tk = lt.takeaway ?? {}
+      const ledgerJs = {
+        group: [...new Set((lt.lure_questions ?? []).map((q) => q.group).filter((g) => g && g.length >= 4))],
+        ask: (lt.lure_questions ?? []).map((q) => q.ask).filter(Boolean),
+        myth: (lt.myths ?? []).map((m) => m.myth).filter(Boolean),
+        line: [tk.line, tk.but, tk.ask].filter(Boolean),
+      }
       let submitted = false
       const pending = []
       const onResp = (resp) => {
@@ -159,6 +168,16 @@ for (const exam of exams) {
             .then((body) => {
               const found = secrets.filter((x) => body.includes(x)).map((x) => `text:${x.slice(0, 12)}`)
               for (const re of KEY_PATTERNS) if (re.test(body)) found.push(`key:${re.source.slice(0, 18)}`)
+              // 결정 ①(INBOX 21:15): JS 조각에 원장 오답 갈래 이름 · 오답 물음 · 통념 · 한 줄이 0개인가
+              if (isJs) {
+                for (const [k, list] of Object.entries(ledgerJs)) {
+                  const n = list.filter((x) => body.includes(x)).length
+                  if (n) {
+                    r.probe.ledgerJs[k] += n
+                    r.probe.hits.push({ url: url.replace(BASE, '').slice(0, 80), js: true, ledger: k, n })
+                  }
+                }
+              }
               if (found.length) {
                 if (isJs) r.probe.js += found.length
                 else r.probe.data += found.length
