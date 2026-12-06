@@ -17,6 +17,12 @@ import y2018 from './2018.json'
 import y2026 from './2026.json'
 import m1809 from './M1809.json'
 import m2609 from './M2609.json'
+import m2109 from './M2109.json'
+import m2309 from './M2309.json'
+import m2509 from './M2509.json'
+import m2706 from './M2706.json'
+import y2022 from './2022.json'
+import m2406 from './M2406.json'
 
 export interface ItemV1 {
   type_id: string
@@ -40,7 +46,7 @@ interface ItemFile {
   items: Record<string, ItemV1>
 }
 
-const FILES = [y2015, y2017, y2018, y2026, m1809, m2609] as unknown as ItemFile[]
+const FILES = [y2015, y2017, y2018, y2026, m1809, m2609, m2109, m2309, m2509, m2706, y2022, m2406] as unknown as ItemFile[]
 
 /** 문항 id → item-v1 자료(규격이 item-v1 인 파일만) */
 const ITEMS: Record<string, ItemV1> = Object.fromEntries(FILES.filter((f) => f.spec === 'item-v1').flatMap((f) => Object.entries(f.items)))
