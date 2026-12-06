@@ -1,0 +1,32 @@
+{
+ "source": "free_kids_books",
+ "as_of": "2026-12-06",
+ "body_gets": 0,
+ "image_gets": 0,
+ "db_writes": 0,
+ "requests": 0,
+ "head_checks": 0,
+ "stopped": "목록·공개 항목 메타데이터에서 HTTP 503 반복, 정책 페이지 재확인도 실패 — 추가 네트워크 중지",
+ "rows": 256,
+ "enriched": 25,
+ "pass": 0,
+ "hold": 25,
+ "reject": 0,
+ "excluded": 20,
+ "receivable_pass": 0,
+ "cross_source_matches": 0,
+ "pending_enrichment": 211,
+ "genres": {
+  "fantasy": 6,
+  "school_family": 15,
+  "adventure": 9,
+  "mystery": 1,
+  "biography": 2,
+  "history": 1,
+  "humor": 5,
+  "fairy_tale": 2,
+  "animal": 3,
+  "science": 1,
+  "sci_fi": 1
+ }
+}

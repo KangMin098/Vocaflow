@@ -1,0 +1,49 @@
+{
+  "source": "unglue_it",
+  "reviewed_on": "2026-12-06",
+  "scope": "metadata_catalog_only",
+  "decision": "excluded",
+  "reason": "service_terms_noncommercial_only",
+  "reason_ko": "서비스의 상업적 이용 허용 근거 미확인. 현행 약관은 개인·비상업 및 도서관 등 비영리 단체의 이용으로 제한한다.",
+  "candidate_count": 0,
+  "pass_count": 0,
+  "hold_count": 0,
+  "body_download_count": 0,
+  "db_write_count": 0,
+  "harvest_implemented": false,
+  "harvest_not_implemented_reason": "수집 불가 소스는 사유를 기록하고 다음 소스로 넘어가라는 사용자 지시에 따라, 이용 허용이 확인되지 않은 수확기를 만들거나 실행하지 않음.",
+  "evidence": [
+    {
+      "url": "https://unglue.it/terms/",
+      "section": "Use of the Service",
+      "finding_ko": "별도 Rights Holder Agreement 당사자의 명시 허용 범위를 제외하면 개인·비상업 및 도서관 등 비영리 단체의 이용으로 제한한다. 과도한 인프라 부하도 금지한다."
+    },
+    {
+      "url": "https://unglue.it/api/help",
+      "section": "OPDS Catalog Feeds; ONIX Catalog Feeds",
+      "finding_ko": "OPDS·ONIX 목록 피드는 키 없이 이용 가능하며 페이지를 나눠 조회할 수 있다. 이 설명에서 상업적 서비스 이용을 허용하는 예외는 확인되지 않았다."
+    },
+    {
+      "url": "https://unglue.it/faq/unglued_ebooks/using/",
+      "section": "Using Your Unglued Ebook",
+      "finding_ko": "책의 재배포·개작 가능 범위는 개별 책 라이선스에 달려 있다. NC는 상업 이용, ND는 개작을 제한하며 저자 표시와 라이선스 보존이 필요하다. 작품 라이선스와 서비스 이용 조건은 별도다."
+    }
+  ],
+  "robots": {
+    "url": "https://unglue.it/robots.txt",
+    "status": "unverified",
+    "reason_ko": "웹 도구로 접근되지 않음. 이를 수집 허용 또는 금지 증거로 삼지 않았으며, 약관 사유만으로 수확을 중단함."
+  },
+  "future_requirements": [
+    "Vocaflow의 상업 목적 목록 이용에 대한 별도 허용 또는 명시적 약관 예외를 확인한다.",
+    "허용 확인 후 robots와 요청 간격을 재확인하고 키 없는 공식 OPDS·ONIX 목록 피드를 우선 사용한다.",
+    "책별 영어 원문·CC BY/CC BY-SA/CC0·원 배포 경로를 확인한다. NC/ND는 제외, 불명은 hold로 둔다.",
+    "확인된 메타데이터만으로 장르·대상·매력을 채우고 기존 카탈로그와 판본을 묶는다. 본문은 받지 않는다."
+  ],
+  "validation": {
+    "metadata_review": "complete",
+    "collector_tests": "not_run_no_collector_implemented",
+    "live_harvest": "not_run_terms_restriction",
+    "dedupe": "not_applicable_zero_candidates"
+  }
+}

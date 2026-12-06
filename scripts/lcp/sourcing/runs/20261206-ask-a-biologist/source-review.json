@@ -1,0 +1,82 @@
+{
+  "source": "Ask A Biologist",
+  "review_date": "2026-12-06",
+  "source_number": 44,
+  "status": "discovery_only",
+  "candidate_count": 0,
+  "eligible_count": 0,
+  "decision": "공식 공개 목록과 예외 제외 CC BY-SA 3.0은 확인했다. robots 및 일반 이용약관의 자동 접근 조건은 미확인이고 기존 CHECK/본문 수신 경로가 없으므로 수집기를 구현하거나 적재 후보를 만들지 않는다.",
+  "rights": {
+    "official_permissions_url": "https://askabiologist.asu.edu/contact/permissions",
+    "observed": "Official permissions page opened successfully, current crawl dated today. Except otherwise noted, content is CC BY-SA 3.0 Unported. Usage form is optional.",
+    "attribution_exact": "© Arizona Board of Regents / ASU Ask A Biologist",
+    "source_link": "Permissions page also requests a link to the content page or site home.",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "authorship_guidance_url": "https://askabiologist.asu.edu/Author-and-Artist-Notes",
+    "scope": "Site-controlled writing and art may use the default license only after checking exceptions, author credits and the specific content unit. The general license is not evidence that all third-party art or embedded media is reusable.",
+    "third_party_examples": [
+      {
+        "url": "https://askabiologist.asu.edu/games-sims/cell-size-sim/credits.html",
+        "evidence_type": "official indexed metadata/credits, not local body ingestion",
+        "finding": "Credits include NC-ND microscopy images, CC0 assets and other separately credited images. Do not inherit the site default onto these assets."
+      },
+      {
+        "url": "https://askabiologist.asu.edu/activities/peppered-moth",
+        "evidence_type": "official indexed rights note",
+        "finding": "The embedded game has an unidentified/uncontacted copyright owner. Exclude this game; hosting is not proof of redistribution rights."
+      }
+    ],
+    "item_rights_verified_count": 0,
+    "terms_status": "unresolved",
+    "terms_note": "Guessed /terms-use route was inaccessible via the web tool. This is not proof of either an automation ban or permission. No blanket ASU terms inference made."
+  },
+  "access": {
+    "robots_url": "https://askabiologist.asu.edu/robots.txt",
+    "robots_status": "unverified_tool_inaccessible",
+    "robots_note": "Web open returned not accessible via this tool. No allow rule, crawler permission or disallow rule inferred. No alternate crawler was used to bypass this unresolved gate.",
+    "official_list_url": "https://askabiologist.asu.edu/explore",
+    "list_status": "verified_public_html_list",
+    "list_fields_observed": ["title", "short description", "story type", "topic filter", "article links", "some translation links"],
+    "list_cautions": "Navigation and results mix articles, scientist interviews/podcasts, research summaries, activities and other languages. A title link is not a verified English prose work or a body ingest contract.",
+    "api_or_bulk_metadata_endpoint": null,
+    "individual_article_pages_opened": 0,
+    "local_body_files_written": 0,
+    "body_ingestion": false
+  },
+  "audience": {
+    "official_guidance_url": "https://askabiologist.asu.edu/Kid-Friendly-Writing",
+    "finding": "Editorial guidance targets middle-school students and teachers, active science storytelling and readability checks. This is a site editorial aim, not an item-specific measured reading level or a teen-safety guarantee.",
+    "english": "English list and English editorial guidance verified. Translated sections are also present; each eventual item must explicitly select its English version.",
+    "per_item_lexile_or_cefr_verified": false,
+    "teen_fit": "Potential biology/science reading source. Topic-level screening is needed for anatomy, disease, reproduction, animal dissection and other sensitive or visually graphic material. No individual content unit passed that screening in this review.",
+    "genre": "science_explanatory_nonfiction",
+    "appeal": "곤충과 세포부터 생태계까지, 익숙한 생명 현상에 질문을 던지며 과학 개념으로 이어 가는 중학생 대상 설명 글을 탐색할 수 있다."
+  },
+  "receiving_support": {
+    "local_search": "rg across apps/web/src/lib/library, scripts/lcp/sourcing, packages/library-pipeline/src and supabase/migrations returned no ask_a_biologist/askabiologist/Ask A Biologist implementation matches before this report.",
+    "seed_source_supported": false,
+    "book_body_supported": false,
+    "article_body_supported": false,
+    "live_db_check": "Read-only pg_constraint inspection for public library_seed_catalog, library_books and library_articles source CHECK constraints found neither ask_a_biologist nor askabiologist.",
+    "constraint_hashes": {
+      "library_seed_catalog": "d39c6f2938795aa48fcd5bbe8e5605ea",
+      "library_books": "8181232e1420ac325efffc8dd1dbd148",
+      "library_articles": "6dcb8c63a62b7850eb2013d8eab7a527"
+    },
+    "eligible_body_route": null,
+    "new_source_id_created": false
+  },
+  "blockers": [
+    "Robots and automation-related general terms are not verified.",
+    "No supported seed/body source contract or actual source CHECK acceptance.",
+    "No item-level author, exceptions, English version, rights and teen-fit checks completed."
+  ],
+  "validation": {
+    "static_json_and_zero_candidate_check": "passed",
+    "live_schema_read_only_check": "passed",
+    "collector_tests": "not_run_no_collector_implemented",
+    "network_body_retrieval_test": "not_run",
+    "db_writes": 0,
+    "publication_writes": 0
+  }
+}

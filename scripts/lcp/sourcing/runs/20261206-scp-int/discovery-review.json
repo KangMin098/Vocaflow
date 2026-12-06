@@ -1,0 +1,3106 @@
+{
+  "summary": {
+    "source": "scp_int",
+    "reviewed_on": "2026-12-06",
+    "status": "excluded_from_ingest_candidates",
+    "sampled": 40,
+    "translation_metadata_complete": 11,
+    "item_license_verified": 0,
+    "candidate_rows": 0,
+    "receivable_eligible": 0,
+    "body_fields_requested": 0,
+    "body_pages_fetched": 0,
+    "body_downloads": 0,
+    "db_writes": 0,
+    "origin_ko": 1,
+    "cross_host_duplicate_groups": 6,
+    "existing_catalog_file_matches": 1,
+    "baseline": {
+      "path": "scripts/lcp/sourcing/runs/catalog/scp_wiki.jsonl",
+      "rows": 480,
+      "sha256": "c5c1a89d07587fb3d8133f1bf8b2161da123838bcc4006ab545deac681cf8108",
+      "scope": "local_jsonl_only_not_live_db"
+    },
+    "network_scope": "Crom schema + two metadata samples; no bulk harvest because item licensing/body access remain unresolved",
+    "dedupe_scope": "Crom translationOf and explicit translation links; never titles alone",
+    "source_license_evidence": {
+      "url": "https://scp-int.wikidot.com/",
+      "scope": "site-default CC BY-SA 3.0, not item exceptions"
+    },
+    "english_and_attribution_policy": {
+      "url": "https://scp-wiki.wikidot.com/scp-international",
+      "finding_ko": "다른 지부의 영어 번역 목록이며 원저자·번역자 귀속을 요구함. 지부는 국가가 아닌 언어 구분임."
+    },
+    "access_policy": {
+      "url": "https://www.wikidot.com/legal:terms-of-service",
+      "section": "Other prohibited usage 6",
+      "finding_ko": "공식 제공되지 않은 자동 Content reading 금지, RSS 예외. 이를 페이지 순회나 우회로 해결하지 않음."
+    },
+    "api_evidence": {
+      "url": "https://crom.avn.sh/docs/a-primer-on-graphql",
+      "finding_ko": "공식 메타데이터 API의 attribution·translation relation만 사용. source·textContent 필드는 요청하지 않음. 운영 앱 이용은 API 운영자와 별도 확인 필요."
+    },
+    "unsupported_body_source_evidence": "apps/web/src/lib/library/sourcing/article-commit.ts ARTICLE_BODY_SOURCES lacks scp_int; scp_wiki handler targets English host and does not add Wikidot access permission",
+    "future_requirements": [
+      "항목별 권리 예외를 확인할 허용 경로·허락",
+      "원작 저자와 번역자 역할이 명시된 귀속",
+      "영어 번역 상태와 원작 연결 검증",
+      "허용된 본문 전달 경로 및 별도 수집기 계약"
+    ]
+  },
+  "items": [
+    {
+      "source": "scp_int",
+      "source_id": "macro-7happy7-proposal",
+      "source_url": "https://scp-int.wikidot.com/macro-7happy7-proposal",
+      "title": "Macro/7happy7 Proposal",
+      "alternate_titles": [],
+      "rating": 167,
+      "subjects": [
+        "co-authored",
+        "esoteric-class",
+        "int",
+        "joke",
+        "jp",
+        "scp",
+        "_o"
+      ],
+      "original_url": null,
+      "origin_branch": null,
+      "work_group_key": "https://scp-int.wikidot.com/macro-7happy7-proposal",
+      "linked_edition_urls": [
+        "https://scp-int.wikidot.com/macro-7happy7-proposal",
+        "https://fondationscp.wikidot.com/macro-7happy7-proposal",
+        "https://scp-wiki-de.wikidot.com/macro-7happy7-proposal",
+        "https://scp-wiki-cn.wikidot.com/macro-7happy7-proposal",
+        "https://scp-jp.wikidot.com/macro-7happy7-proposal",
+        "https://scp-zh-tr.wikidot.com/macro-7happy7-proposal",
+        "https://scpko.wikidot.com/macro-7happy7-proposal",
+        "https://lafundacionscp.wikidot.com/macro-7happy7-proposal",
+        "https://scp-ru.wikidot.com/macro-7happy7-proposal",
+        "https://scpfoundation.net/macro-7happy7-proposal",
+        "https://scp-ukrainian.wikidot.com/macro-7happy7-proposal",
+        "https://fondazionescp.wikidot.com/macro-7happy7-proposal",
+        "https://scp-pl.wikidot.com/macro-7happy7-proposal",
+        "https://scp-vn.wikidot.com/macro-7happy7-proposal",
+        "https://scp-pt-br.wikidot.com/macro-7happy7-proposal",
+        "https://scp-el.wikidot.com/macro-7happy7-proposal",
+        "https://scp-id.wikidot.com/macro-7happy7-proposal",
+        "https://scp-cs.wikidot.com/macro-7happy7-proposal"
+      ],
+      "original_authors": [],
+      "translators": [],
+      "attribution_metadata": [
+        {
+          "type": "SUBMITTER",
+          "user": {
+            "name": "macro_au_micro"
+          },
+          "isCurrent": true
+        }
+      ],
+      "original_attribution_metadata": [],
+      "english_translation_status": "unverified",
+      "english_text_examined": false,
+      "translation_metadata_complete": false,
+      "attribution_text": null,
+      "license": "CC BY-SA 3.0",
+      "license_evidence_scope": "site_default_only",
+      "license_evidence_url": "https://scp-int.wikidot.com/",
+      "item_license_verified": false,
+      "body_source": null,
+      "candidate_list_status": "excluded_unverified",
+      "receivable_eligible": false,
+      "exclusion_reasons": [
+        "original_translation_relation_unverified",
+        "original_author_unverified_submitter_is_not_author",
+        "translator_unverified_submitter_is_not_translator",
+        "item_license_unverified",
+        "body_path_unsupported",
+        "wikidot_automated_read_terms_restriction"
+      ]
+    },
+    {
+      "source": "scp_int",
+      "source_id": "international-goi-contest-2019",
+      "source_url": "https://scp-int.wikidot.com/international-goi-contest-2019",
+      "title": "International Group of Interest Contest 2019",
+      "alternate_titles": [],
+      "rating": 134,
+      "subjects": [
+        "contest",
+        "goi2019",
+        "hub",
+        "int",
+        "_o"
+      ],
+      "original_url": null,
+      "origin_branch": null,
+      "work_group_key": "https://scp-int.wikidot.com/international-goi-contest-2019",
+      "linked_edition_urls": [
+        "https://scp-int.wikidot.com/international-goi-contest-2019",
+        "https://scpko.wikidot.com/international-goi-contest-2019",
+        "https://fondazionescp.wikidot.com/international-goi-contest-2019",
+        "https://lafundacionscp.wikidot.com/international-goi-contest-2019",
+        "https://fondationscp.wikidot.com/international-goi-contest-2019",
+        "https://scp-wiki-cn.wikidot.com/international-goi-contest-2019",
+        "https://scp-jp.wikidot.com/international-goi-contest-2019",
+        "https://scp-ru.wikidot.com/international-goi-contest-2019",
+        "https://scpfoundation.net/international-goi-contest-2019",
+        "https://scp-wiki-de.wikidot.com/international-goi-contest-2019"
+      ],
+      "original_authors": [],
+      "translators": [],
+      "attribution_metadata": [
+        {
+          "type": "SUBMITTER",
+          "user": {
+            "name": "ThePaperMask"
+          },
+          "isCurrent": true
+        }
+      ],
+      "original_attribution_metadata": [],
+      "english_translation_status": "unverified",
+      "english_text_examined": false,
+      "translation_metadata_complete": false,
+      "attribution_text": null,
+      "license": "CC BY-SA 3.0",
+      "license_evidence_scope": "site_default_only",
+      "license_evidence_url": "https://scp-int.wikidot.com/",
+      "item_license_verified": false,
+      "body_source": null,
+      "candidate_list_status": "excluded_unverified",
+      "receivable_eligible": false,
+      "exclusion_reasons": [
+        "original_translation_relation_unverified",
+        "original_author_unverified_submitter_is_not_author",
+        "translator_unverified_submitter_is_not_translator",
+        "not_supported_story_or_scp",
+        "item_license_unverified",
+        "body_path_unsupported",
+        "wikidot_automated_read_terms_restriction"
+      ]
+    },
+    {
+      "source": "scp_int",
+      "source_id": "scp-cn-1109",
+      "source_url": "https://scp-int.wikidot.com/scp-cn-1109",
+      "title": "SCP-CN-1109",
+      "alternate_titles": [
+        "Project Longinus"
+      ],
+      "rating": 122,
+      "subjects": [
+        "cn",
+        "foundation-made",
+        "meta",
+        "narrative",
+        "oo",
+        "pataphysics-dept",
+        "reality-bending",
+        "scp",
+        "thaumiel"
+      ],
+      "original_url": "https://scp-wiki-cn.wikidot.com/scp-cn-1109",
+      "origin_branch": "cn",
+      "work_group_key": "https://scp-wiki-cn.wikidot.com/scp-cn-1109",
+      "linked_edition_urls": [
+        "https://scp-int.wikidot.com/scp-cn-1109"
+      ],
+      "original_authors": [],
+      "translators": [],
+      "attribution_metadata": [
+        {
+          "type": "SUBMITTER",
+          "user": {
+            "name": "la kanro"
+          },
+          "isCurrent": true
+        }
+      ],
+      "original_attribution_metadata": [
+        {
+          "type": "SUBMITTER",
+          "user": {
+            "name": "Sekai_s"
+          },
+          "isCurrent": true
+        }
+      ],
+      "english_translation_status": "archive_and_crom_relation",
+      "english_text_examined": false,
+      "translation_metadata_complete": false,
+      "attribution_text": null,
+      "license": "CC BY-SA 3.0",
+      "license_evidence_scope": "site_default_only",
+      "license_evidence_url": "https://scp-int.wikidot.com/",
+      "item_license_verified": false,
+      "body_source": null,
+      "candidate_list_status": "excluded_unverified",
+      "receivable_eligible": false,
+      "exclusion_reasons": [
+        "original_author_unverified_submitter_is_not_author",
+        "translator_unverified_submitter_is_not_translator",
+        "item_license_unverified",
+        "body_path_unsupported",
+        "wikidot_automated_read_terms_restriction"
+      ]
+    },
+    {
+      "source": "scp_int",
+      "source_id": "silent-forest-ikuragunkan",
+      "source_url": "https://scp-int.wikidot.com/silent-forest-ikuragunkan",
+      "title": "Silent Forest",
+      "alternate_titles": [],
+      "rating": 120,
+      "subjects": [
+        "artwork",
+        "jp",
+        "tale",
+        "ten-dots",
+        "_o"
+      ],
+      "original_url": "https://scp-jp.wikidot.com/silent-forest-ikuragunkan",
+      "origin_branch": "jp",
+      "work_group_key": "https://scp-jp.wikidot.com/silent-forest-ikuragunkan",
+      "linked_edition_urls": [
+        "https://scp-int.wikidot.com/silent-forest-ikuragunkan"
+      ],
+      "original_authors": [],
+      "translators": [],
+      "attribution_metadata": [
+        {
+          "type": "SUBMITTER",
+          "user": {
+            "name": "Hare_the_Midair"
+          },
+          "isCurrent": true
+        }
+      ],
+      "original_attribution_metadata": [
+        {
+          "type": "SUBMITTER",
+          "user": {
+            "name": "ikuragunkan"
+          },
+          "isCurrent": true
+        }
+      ],
+      "english_translation_status": "archive_and_crom_relation",
+      "english_text_examined": false,
+      "translation_metadata_complete": false,
+      "attribution_text": null,
+      "license": "CC BY-SA 3.0",
+      "license_evidence_scope": "site_default_only",
+      "license_evidence_url": "https://scp-int.wikidot.com/",
+      "item_license_verified": false,
+      "body_source": null,
+      "candidate_list_status": "excluded_unverified",
+      "receivable_eligible": false,
+      "exclusion_reasons": [
+        "original_author_unverified_submitter_is_not_author",
+        "translator_unverified_submitter_is_not_translator",
+        "not_supported_story_or_scp",
+        "item_license_unverified",
+        "body_path_unsupported",
+        "wikidot_automated_read_terms_restriction"
+      ]
+    },
+    {
+      "source": "scp_int",
+      "source_id": "scp-es-138",
+      "source_url": "https://scp-int.wikidot.com/scp-es-138",
+      "title": "Welcome to the SCP Foundation!",
+      "alternate_titles": [],
+      "rating": 119,
+      "subjects": [
+        "computer",
+        "document",
+        "es",
+        "esoteric-class",
+        "exploration2019",
+        "global-occult-coalition",
+        "meta",
+        "pataphysics-dept",
+        "scp",
+        "the-administrator",
+        "_o"
+      ],
+      "original_url": "https://lafundacionscp.wikidot.com/scp-es-138",
+      "origin_branch": "es",
+      "work_group_key": "https://lafundacionscp.wikidot.com/scp-es-138",
+      "linked_edition_urls": [
+        "https://scp-int.wikidot.com/scp-es-138"
+      ],
+      "original_authors": [
+        "Uncle Nicolini"
+      ],
+      "translators": [],
+      "attribution_metadata": [
+        {
+          "type": "SUBMITTER",
+          "user": {
+            "name": "(user deleted)"
+          },
+          "isCurrent": true
+        }
+      ],
+      "original_attribution_metadata": [
+        {
+          "type": "AUTHOR",
+          "user": {
+            "name": "Uncle Nicolini"
+          },
+          "isCurrent": true
+        }
+      ],
+      "english_translation_status": "archive_and_crom_relation",
+      "english_text_examined": false,
+      "translation_metadata_complete": false,
+      "attribution_text": null,
+      "license": "CC BY-SA 3.0",
+      "license_evidence_scope": "site_default_only",
+      "license_evidence_url": "https://scp-int.wikidot.com/",
+      "item_license_verified": false,
+      "body_source": null,
+      "candidate_list_status": "excluded_unverified",
+      "receivable_eligible": false,
+      "exclusion_reasons": [
+        "translator_unverified_submitter_is_not_translator",
+        "item_license_unverified",
+        "body_path_unsupported",
+        "wikidot_automated_read_terms_restriction"
+      ]
+    },
+    {
+      "source": "scp_int",
+      "source_id": "scp-cn-1210",
+      "source_url": "https://scp-int.wikidot.com/scp-cn-1210",
+      "title": "SCP-CN-1210",
+      "alternate_titles": [
+        "The Cassette of Moon"
+      ],
+      "rating": 106,
+      "subjects": [
+        "antimemetic",
+        "cn",
+        "goi2019",
+        "hostile",
+        "indestructible",
+        "intangible",
+        "keter",
+        "oo",
+        "predatory",
+        "religious",
+        "ritual",
+        "scp",
+        "shūshū-in"
+      ],
+      "original_url": "https://scp-wiki-cn.wikidot.com/scp-cn-1210",
+      "origin_branch": "cn",
+      "work_group_key": "https://scp-wiki-cn.wikidot.com/scp-cn-1210",
+      "linked_edition_urls": [
+        "https://scp-int.wikidot.com/scp-cn-1210"
+      ],
+      "original_authors": [
+        "Abigail_Ade"
+      ],
+      "translators": [],
+      "attribution_metadata": [
+        {
+          "type": "SUBMITTER",
+          "user": {
+            "name": "Jochoi"
+          },
+          "isCurrent": true
+        }
+      ],
+      "original_attribution_metadata": [
+        {
+          "type": "AUTHOR",
+          "user": {
+            "name": "Abigail_Ade"
+          },
+          "isCurrent": true
+        }
+      ],
+      "english_translation_status": "archive_and_crom_relation",
+      "english_text_examined": false,
+      "translation_metadata_complete": false,
+      "attribution_text": null,
+      "license": "CC BY-SA 3.0",
+      "license_evidence_scope": "site_default_only",
+      "license_evidence_url": "https://scp-int.wikidot.com/",
+      "item_license_verified": false,
+      "body_source": null,
+      "candidate_list_status": "excluded_unverified",
+      "receivable_eligible": false,
+      "exclusion_reasons": [
+        "translator_unverified_submitter_is_not_translator",
+        "item_license_unverified",
+        "body_path_unsupported",
+        "wikidot_automated_read_terms_restriction"
+      ]
+    },
+    {
+      "source": "scp_int",
+      "source_id": "main",
+      "source_url": "https://scp-int.wikidot.com/main",
+      "title": "Home page",
+      "alternate_titles": [],
+      "rating": 92,
+      "subjects": [
+        "admin",
+        "_licensebox",
+        "_o",
+        "_sys"
+      ],
+      "original_url": "https://scp-ru.wikidot.com/main",
+      "origin_branch": "ru",
+      "work_group_key": "https://scp-ru.wikidot.com/main",
+      "linked_edition_urls": [
+        "https://scp-int.wikidot.com/main"
+      ],
+      "original_authors": [
+        "INT Staff"
+      ],
+      "translators": [],
+      "attribution_metadata": [
+        {
+          "type": "AUTHOR",
+          "user": {
+            "name": "INT Staff"
+          },
+          "isCurrent": false
+        }
+      ],
+      "original_attribution_metadata": [
+        {
+          "type": "SUBMITTER",
+          "user": {
+            "name": "scp-ru"
+          },
+          "isCurrent": true
+        }
+      ],
+      "english_translation_status": "archive_and_crom_relation",
+      "english_text_examined": false,
+      "translation_metadata_complete": false,
+      "attribution_text": null,
+      "license": "CC BY-SA 3.0",
+      "license_evidence_scope": "site_default_only",
+      "license_evidence_url": "https://scp-int.wikidot.com/",
+      "item_license_verified": false,
+      "body_source": null,
+      "candidate_list_status": "excluded_unverified",
+      "receivable_eligible": false,
+      "exclusion_reasons": [
+        "translator_unverified_submitter_is_not_translator",
+        "not_supported_story_or_scp",
+        "item_license_unverified",
+        "body_path_unsupported",
+        "wikidot_automated_read_terms_restriction"
+      ]
+    },
+    {
+      "source": "scp_int",
+      "source_id": "le-test-des-gdi",
+      "source_url": "https://scp-int.wikidot.com/le-test-des-gdi",
+      "title": "The Great Group of Interest Matching Test",
+      "alternate_titles": [],
+      "rating": 83,
+      "subjects": [
+        "featured",
+        "fr",
+        "joke",
+        "oo",
+        "tale"
+      ],
+      "original_url": "https://fondationscp.wikidot.com/le-test-des-gdi",
+      "origin_branch": "fr",
+      "work_group_key": "https://fondationscp.wikidot.com/le-test-des-gdi",
+      "linked_edition_urls": [
+        "https://scp-int.wikidot.com/le-test-des-gdi"
+      ],
+      "original_authors": [],
+      "translators": [],
+      "attribution_metadata": [
+        {
+          "type": "SUBMITTER",
+          "user": {
+            "name": "Reyas"
+          },
+          "isCurrent": true
+        }
+      ],
+      "original_attribution_metadata": [
+        {
+          "type": "SUBMITTER",
+          "user": {
+            "name": "Reyas"
+          },
+          "isCurrent": true
+        }
+      ],
+      "english_translation_status": "archive_and_crom_relation",
+      "english_text_examined": false,
+      "translation_metadata_complete": false,
+      "attribution_text": null,
+      "license": "CC BY-SA 3.0",
+      "license_evidence_scope": "site_default_only",
+      "license_evidence_url": "https://scp-int.wikidot.com/",
+      "item_license_verified": false,
+      "body_source": null,
+      "candidate_list_status": "excluded_unverified",
+      "receivable_eligible": false,
+      "exclusion_reasons": [
+        "original_author_unverified_submitter_is_not_author",
+        "translator_unverified_submitter_is_not_translator",
+        "item_license_unverified",
+        "body_path_unsupported",
+        "wikidot_automated_read_terms_restriction"
+      ]
+    },
+    {
+      "source": "scp_int",
+      "source_id": "forum:thread",
+      "source_url": "https://scp-int.wikidot.com/forum:thread",
+      "title": "Forum Thread",
+      "alternate_titles": [],
+      "rating": 82,
+      "subjects": [
+        "_o",
+        "_sys"
+      ],
+      "original_url": "https://scp-ru.wikidot.com/forum:thread",
+      "origin_branch": "ru",
+      "work_group_key": "https://scp-ru.wikidot.com/forum:thread",
+      "linked_edition_urls": [
+        "https://scp-int.wikidot.com/forum:thread"
+      ],
+      "original_authors": [],
+      "translators": [],
+      "attribution_metadata": [
+        {
+          "type": "SUBMITTER",
+          "user": {
+            "name": "Dr_Grom"
+          },
+          "isCurrent": true
+        }
+      ],
+      "original_attribution_metadata": [
+        {
+          "type": "SUBMITTER",
+          "user": {
+            "name": "Ged_Malburg"
+          },
+          "isCurrent": true
+        }
+      ],
+      "english_translation_status": "archive_and_crom_relation",
+      "english_text_examined": false,
+      "translation_metadata_complete": false,
+      "attribution_text": null,
+      "license": "CC BY-SA 3.0",
+      "license_evidence_scope": "site_default_only",
+      "license_evidence_url": "https://scp-int.wikidot.com/",
+      "item_license_verified": false,
+      "body_source": null,
+      "candidate_list_status": "excluded_unverified",
+      "receivable_eligible": false,
+      "exclusion_reasons": [
+        "original_author_unverified_submitter_is_not_author",
+        "translator_unverified_submitter_is_not_translator",
+        "not_supported_story_or_scp",
+        "item_license_unverified",
+        "body_path_unsupported",
+        "wikidot_automated_read_terms_restriction"
+      ]
+    },
+    {
+      "source": "scp_int",
+      "source_id": "scpaaaaaaaaaaaaaaaaaa-jp-j",
+      "source_url": "https://scp-int.wikidot.com/scpaaaaaaaaaaaaaaaaaa-jp-j",
+      "title": "SCARRRRRGGGGGHHHHHHHHHH-JP-J",
+      "alternate_titles": [],
+      "rating": 82,
+      "subjects": [
+        "featured",
+        "hostile",
+        "indestructible",
+        "infohazard",
+        "joke",
+        "jp",
+        "keter",
+        "meta",
+        "mind-affecting",
+        "oo",
+        "scp"
+      ],
+      "original_url": "https://scp-jp.wikidot.com/scpaaaaaaaaaaaaaaaaaa-jp-j",
+      "origin_branch": "jp",
+      "work_group_key": "https://scp-jp.wikidot.com/scpaaaaaaaaaaaaaaaaaa-jp-j",
+      "linked_edition_urls": [
+        "https://scp-int.wikidot.com/scpaaaaaaaaaaaaaaaaaa-jp-j"
+      ],
+      "original_authors": [],
+      "translators": [],
+      "attribution_metadata": [
+        {
+          "type": "SUBMITTER",
+          "user": {
+            "name": "Tenten_518"
+          },
+          "isCurrent": true
+        }
+      ],
+      "original_attribution_metadata": [
+        {
+          "type": "SUBMITTER",
+          "user": {
+            "name": "Ikr_4185"
+          },
+          "isCurrent": true
+        }
+      ],
+      "english_translation_status": "archive_and_crom_relation",
+      "english_text_examined": false,
+      "translation_metadata_complete": false,
+      "attribution_text": null,
+      "license": "CC BY-SA 3.0",
+      "license_evidence_scope": "site_default_only",
+      "license_evidence_url": "https://scp-int.wikidot.com/",
+      "item_license_verified": false,
+      "body_source": null,
+      "candidate_list_status": "excluded_unverified",
+      "receivable_eligible": false,
+      "exclusion_reasons": [
+        "original_author_unverified_submitter_is_not_author",
+        "translator_unverified_submitter_is_not_translator",
+        "item_license_unverified",
+        "body_path_unsupported",
+        "wikidot_automated_read_terms_restriction"
+      ]
+    },
+    {
+      "source": "scp_int",
+      "source_id": "scp-404-jp",
+      "source_url": "https://scp-int.wikidot.com/scp-404-jp",
+      "title": "SCP-404-JP",
+      "alternate_titles": [
+        "Not Found"
+      ],
+      "rating": 76,
+      "subjects": [
+        "document",
+        "jp",
+        "media",
+        "memory-affecting",
+        "meta",
+        "oo",
+        "safe",
+        "scp"
+      ],
+      "original_url": "https://scp-jp.wikidot.com/scp-404-jp",
+      "origin_branch": "jp",
+      "work_group_key": "https://scp-jp.wikidot.com/scp-404-jp",
+      "linked_edition_urls": [
+        "https://scp-int.wikidot.com/scp-404-jp"
+      ],
+      "original_authors": [],
+      "translators": [],
+      "attribution_metadata": [
+        {
+          "type": "SUBMITTER",
+          "user": {
+            "name": "Tenten_518"
+          },
+          "isCurrent": true
+        }
+      ],
+      "original_attribution_metadata": [
+        {
+          "type": "SUBMITTER",
+          "user": {
+            "name": "hal_aki"
+          },
+          "isCurrent": true
+        }
+      ],
+      "english_translation_status": "archive_and_crom_relation",
+      "english_text_examined": false,
+      "translation_metadata_complete": false,
+      "attribution_text": null,
+      "license": "CC BY-SA 3.0",
+      "license_evidence_scope": "site_default_only",
+      "license_evidence_url": "https://scp-int.wikidot.com/",
+      "item_license_verified": false,
+      "body_source": null,
+      "candidate_list_status": "excluded_unverified",
+      "receivable_eligible": false,
+      "exclusion_reasons": [
+        "original_author_unverified_submitter_is_not_author",
+        "translator_unverified_submitter_is_not_translator",
+        "item_license_unverified",
+        "body_path_unsupported",
+        "wikidot_automated_read_terms_restriction"
+      ]
+    },
+    {
+      "source": "scp_int",
+      "source_id": "2521-escaped",
+      "source_url": "https://scp-int.wikidot.com/2521-escaped",
+      "title": "⚠︎ ⬤⬤|⬤⬤⬤⬤⬤|⬤⬤|⬤? ⚠︎",
+      "alternate_titles": [],
+      "rating": 71,
+      "subjects": [
+        "cn",
+        "featured",
+        "global-occult-coalition",
+        "tale",
+        "unusual-incidents-unit",
+        "_o"
+      ],
+      "original_url": "https://scp-wiki-cn.wikidot.com/2521-escaped",
+      "origin_branch": "cn",
+      "work_group_key": "https://scp-wiki-cn.wikidot.com/2521-escaped",
+      "linked_edition_urls": [
+        "https://scp-int.wikidot.com/2521-escaped"
+      ],
+      "original_authors": [],
+      "translators": [],
+      "attribution_metadata": [
+        {
+          "type": "SUBMITTER",
+          "user": {
+            "name": "la kanro"
+          },
+          "isCurrent": true
+        }
+      ],
+      "original_attribution_metadata": [
+        {
+          "type": "SUBMITTER",
+          "user": {
+            "name": "Dr Hormress"
+          },
+          "isCurrent": true
+        }
+      ],
+      "english_translation_status": "archive_and_crom_relation",
+      "english_text_examined": false,
+      "translation_metadata_complete": false,
+      "attribution_text": null,
+      "license": "CC BY-SA 3.0",
+      "license_evidence_scope": "site_default_only",
+      "license_evidence_url": "https://scp-int.wikidot.com/",
+      "item_license_verified": false,
+      "body_source": null,
+      "candidate_list_status": "excluded_unverified",
+      "receivable_eligible": false,
+      "exclusion_reasons": [
+        "original_author_unverified_submitter_is_not_author",
+        "translator_unverified_submitter_is_not_translator",
+        "item_license_unverified",
+        "body_path_unsupported",
+        "wikidot_automated_read_terms_restriction"
+      ]
+    },
+    {
+      "source": "scp_int",
+      "source_id": "goi-index",
+      "source_url": "https://scp-int.wikidot.com/goi-index",
+      "title": "GoI Index",
+      "alternate_titles": [],
+      "rating": 71,
+      "subjects": [
+        "goi-list",
+        "guide",
+        "hub",
+        "int",
+        "o"
+      ],
+      "original_url": null,
+      "origin_branch": null,
+      "work_group_key": "https://scp-int.wikidot.com/goi-index",
+      "linked_edition_urls": [
+        "https://scp-int.wikidot.com/goi-index"
+      ],
+      "original_authors": [],
+      "translators": [],
+      "attribution_metadata": [
+        {
+          "type": "SUBMITTER",
+          "user": {
+            "name": "Dr Ore"
+          },
+          "isCurrent": true
+        }
+      ],
+      "original_attribution_metadata": [],
+      "english_translation_status": "unverified",
+      "english_text_examined": false,
+      "translation_metadata_complete": false,
+      "attribution_text": null,
+      "license": "CC BY-SA 3.0",
+      "license_evidence_scope": "site_default_only",
+      "license_evidence_url": "https://scp-int.wikidot.com/",
+      "item_license_verified": false,
+      "body_source": null,
+      "candidate_list_status": "excluded_unverified",
+      "receivable_eligible": false,
+      "exclusion_reasons": [
+        "original_translation_relation_unverified",
+        "original_author_unverified_submitter_is_not_author",
+        "translator_unverified_submitter_is_not_translator",
+        "not_supported_story_or_scp",
+        "item_license_unverified",
+        "body_path_unsupported",
+        "wikidot_automated_read_terms_restriction"
+      ]
+    },
+    {
+      "source": "scp_int",
+      "source_id": "scp-055-de-j",
+      "source_url": "https://scp-int.wikidot.com/scp-055-de-j",
+      "title": "SCP-055-DE-J",
+      "alternate_titles": [
+        "LARGE HAM!"
+      ],
+      "rating": 70,
+      "subjects": [
+        "cognitohazard",
+        "de",
+        "esoteric-class",
+        "featured",
+        "food",
+        "joke",
+        "meta",
+        "o",
+        "scp"
+      ],
+      "original_url": "https://scp-wiki-de.wikidot.com/scp-055-de-j",
+      "origin_branch": "de",
+      "work_group_key": "https://scp-wiki-de.wikidot.com/scp-055-de-j",
+      "linked_edition_urls": [
+        "https://scp-int.wikidot.com/scp-055-de-j"
+      ],
+      "original_authors": [],
+      "translators": [],
+      "attribution_metadata": [
+        {
+          "type": "SUBMITTER",
+          "user": {
+            "name": "ThePaperMask"
+          },
+          "isCurrent": true
+        }
+      ],
+      "original_attribution_metadata": [
+        {
+          "type": "SUBMITTER",
+          "user": {
+            "name": "Dr Ore"
+          },
+          "isCurrent": true
+        }
+      ],
+      "english_translation_status": "archive_and_crom_relation",
+      "english_text_examined": false,
+      "translation_metadata_complete": false,
+      "attribution_text": null,
+      "license": "CC BY-SA 3.0",
+      "license_evidence_scope": "site_default_only",
+      "license_evidence_url": "https://scp-int.wikidot.com/",
+      "item_license_verified": false,
+      "body_source": null,
+      "candidate_list_status": "excluded_unverified",
+      "receivable_eligible": false,
+      "exclusion_reasons": [
+        "original_author_unverified_submitter_is_not_author",
+        "translator_unverified_submitter_is_not_translator",
+        "item_license_unverified",
+        "body_path_unsupported",
+        "wikidot_automated_read_terms_restriction"
+      ]
+    },
+    {
+      "source": "scp_int",
+      "source_id": "scp-280-jp",
+      "source_url": "https://scp-int.wikidot.com/scp-280-jp",
+      "title": "SCP-280-JP",
+      "alternate_titles": [
+        "A Shrinking Space-Time Anomaly"
+      ],
+      "rating": 69,
+      "subjects": [
+        "heritage-jp",
+        "jp",
+        "meta",
+        "o",
+        "safe",
+        "scp",
+        "spacetime",
+        "sphere",
+        "temporal"
+      ],
+      "original_url": "https://scp-jp.wikidot.com/scp-280-jp",
+      "origin_branch": "jp",
+      "work_group_key": "https://scp-jp.wikidot.com/scp-280-jp",
+      "linked_edition_urls": [
+        "https://scp-int.wikidot.com/scp-280-jp"
+      ],
+      "original_authors": [],
+      "translators": [],
+      "attribution_metadata": [
+        {
+          "type": "SUBMITTER",
+          "user": {
+            "name": "Tenten_518"
+          },
+          "isCurrent": true
+        }
+      ],
+      "original_attribution_metadata": [
+        {
+          "type": "SUBMITTER",
+          "user": {
+            "name": "dr_toraya"
+          },
+          "isCurrent": true
+        }
+      ],
+      "english_translation_status": "archive_and_crom_relation",
+      "english_text_examined": false,
+      "translation_metadata_complete": false,
+      "attribution_text": null,
+      "license": "CC BY-SA 3.0",
+      "license_evidence_scope": "site_default_only",
+      "license_evidence_url": "https://scp-int.wikidot.com/",
+      "item_license_verified": false,
+      "body_source": null,
+      "candidate_list_status": "excluded_unverified",
+      "receivable_eligible": false,
+      "exclusion_reasons": [
+        "original_author_unverified_submitter_is_not_author",
+        "translator_unverified_submitter_is_not_translator",
+        "item_license_unverified",
+        "body_path_unsupported",
+        "wikidot_automated_read_terms_restriction"
+      ]
+    },
+    {
+      "source": "scp_int",
+      "source_id": "niveaux-de-menace-des-objets-scp",
+      "source_url": "https://scp-int.wikidot.com/niveaux-de-menace-des-objets-scp",
+      "title": "Threat Levels",
+      "alternate_titles": [],
+      "rating": 67,
+      "subjects": [
+        "fr",
+        "guide",
+        "_o"
+      ],
+      "original_url": "https://fondationscp.wikidot.com/niveaux-de-menace-des-objets-scp",
+      "origin_branch": "fr",
+      "work_group_key": "https://fondationscp.wikidot.com/niveaux-de-menace-des-objets-scp",
+      "linked_edition_urls": [
+        "https://scp-int.wikidot.com/niveaux-de-menace-des-objets-scp"
+      ],
+      "original_authors": [],
+      "translators": [],
+      "attribution_metadata": [
+        {
+          "type": "SUBMITTER",
+          "user": {
+            "name": "Dr Grym"
+          },
+          "isCurrent": true
+        }
+      ],
+      "original_attribution_metadata": [
+        {
+          "type": "SUBMITTER",
+          "user": {
+            "name": "Dr Benji"
+          },
+          "isCurrent": true
+        }
+      ],
+      "english_translation_status": "archive_and_crom_relation",
+      "english_text_examined": false,
+      "translation_metadata_complete": false,
+      "attribution_text": null,
+      "license": "CC BY-SA 3.0",
+      "license_evidence_scope": "site_default_only",
+      "license_evidence_url": "https://scp-int.wikidot.com/",
+      "item_license_verified": false,
+      "body_source": null,
+      "candidate_list_status": "excluded_unverified",
+      "receivable_eligible": false,
+      "exclusion_reasons": [
+        "original_author_unverified_submitter_is_not_author",
+        "translator_unverified_submitter_is_not_translator",
+        "not_supported_story_or_scp",
+        "item_license_unverified",
+        "body_path_unsupported",
+        "wikidot_automated_read_terms_restriction"
+      ]
+    },
+    {
+      "source": "scp_int",
+      "source_id": "scp-1054-fr-j",
+      "source_url": "https://scp-int.wikidot.com/scp-1054-fr-j",
+      "title": "SCP-1054-FR-J",
+      "alternate_titles": [
+        "Schisms"
+      ],
+      "rating": 64,
+      "subjects": [
+        "foundation-made",
+        "fr",
+        "hostile",
+        "joke",
+        "keter",
+        "o",
+        "scp",
+        "self-replicating"
+      ],
+      "original_url": "https://fondationscp.wikidot.com/scp-1054-fr-j",
+      "origin_branch": "fr",
+      "work_group_key": "https://fondationscp.wikidot.com/scp-1054-fr-j",
+      "linked_edition_urls": [
+        "https://scp-int.wikidot.com/scp-1054-fr-j"
+      ],
+      "original_authors": [],
+      "translators": [],
+      "attribution_metadata": [
+        {
+          "type": "SUBMITTER",
+          "user": {
+            "name": "macro_au_micro"
+          },
+          "isCurrent": true
+        }
+      ],
+      "original_attribution_metadata": [
+        {
+          "type": "SUBMITTER",
+          "user": {
+            "name": "DrGemini"
+          },
+          "isCurrent": true
+        }
+      ],
+      "english_translation_status": "archive_and_crom_relation",
+      "english_text_examined": false,
+      "translation_metadata_complete": false,
+      "attribution_text": null,
+      "license": "CC BY-SA 3.0",
+      "license_evidence_scope": "site_default_only",
+      "license_evidence_url": "https://scp-int.wikidot.com/",
+      "item_license_verified": false,
+      "body_source": null,
+      "candidate_list_status": "excluded_unverified",
+      "receivable_eligible": false,
+      "exclusion_reasons": [
+        "original_author_unverified_submitter_is_not_author",
+        "translator_unverified_submitter_is_not_translator",
+        "item_license_unverified",
+        "body_path_unsupported",
+        "wikidot_automated_read_terms_restriction"
+      ]
+    },
+    {
+      "source": "scp_int",
+      "source_id": "scp-040-jp",
+      "source_url": "https://scp-int.wikidot.com/scp-040-jp",
+      "title": "SCP-040-JP",
+      "alternate_titles": [
+        "There is a cat."
+      ],
+      "rating": 62,
+      "subjects": [
+        "building",
+        "cognitohazard",
+        "feline",
+        "heritage-jp",
+        "jp",
+        "memetic",
+        "meta",
+        "oo",
+        "safe",
+        "scp",
+        "scp-040-jp",
+        "visual"
+      ],
+      "original_url": "https://scp-jp.wikidot.com/scp-040-jp",
+      "origin_branch": "jp",
+      "work_group_key": "https://scp-jp.wikidot.com/scp-040-jp",
+      "linked_edition_urls": [
+        "https://scp-int.wikidot.com/scp-040-jp"
+      ],
+      "original_authors": [],
+      "translators": [],
+      "attribution_metadata": [
+        {
+          "type": "SUBMITTER",
+          "user": {
+            "name": "Tanija"
+          },
+          "isCurrent": true
+        }
+      ],
+      "original_attribution_metadata": [
+        {
+          "type": "SUBMITTER",
+          "user": {
+            "name": "Ikr_4185"
+          },
+          "isCurrent": true
+        }
+      ],
+      "english_translation_status": "archive_and_crom_relation",
+      "english_text_examined": false,
+      "translation_metadata_complete": false,
+      "attribution_text": null,
+      "license": "CC BY-SA 3.0",
+      "license_evidence_scope": "site_default_only",
+      "license_evidence_url": "https://scp-int.wikidot.com/",
+      "item_license_verified": false,
+      "body_source": null,
+      "candidate_list_status": "excluded_unverified",
+      "receivable_eligible": false,
+      "exclusion_reasons": [
+        "original_author_unverified_submitter_is_not_author",
+        "translator_unverified_submitter_is_not_translator",
+        "item_license_unverified",
+        "body_path_unsupported",
+        "wikidot_automated_read_terms_restriction"
+      ]
+    },
+    {
+      "source": "scp_int",
+      "source_id": "scp-011-de",
+      "source_url": "https://scp-int.wikidot.com/scp-011-de",
+      "title": "SCP-011-DE",
+      "alternate_titles": [
+        "Hello!"
+      ],
+      "rating": 62,
+      "subjects": [
+        "computer",
+        "de",
+        "euclid",
+        "foundation-made",
+        "media",
+        "o",
+        "sapient",
+        "scp",
+        "sentient"
+      ],
+      "original_url": "https://scp-wiki-de.wikidot.com/scp-011-de",
+      "origin_branch": "de",
+      "work_group_key": "https://scp-wiki-de.wikidot.com/scp-011-de",
+      "linked_edition_urls": [
+        "https://scp-int.wikidot.com/scp-011-de"
+      ],
+      "original_authors": [],
+      "translators": [],
+      "attribution_metadata": [
+        {
+          "type": "SUBMITTER",
+          "user": {
+            "name": "Dr_Grom"
+          },
+          "isCurrent": true
+        }
+      ],
+      "original_attribution_metadata": [
+        {
+          "type": "SUBMITTER",
+          "user": {
+            "name": "ThePencilwriter"
+          },
+          "isCurrent": true
+        }
+      ],
+      "english_translation_status": "archive_and_crom_relation",
+      "english_text_examined": false,
+      "translation_metadata_complete": false,
+      "attribution_text": null,
+      "license": "CC BY-SA 3.0",
+      "license_evidence_scope": "site_default_only",
+      "license_evidence_url": "https://scp-int.wikidot.com/",
+      "item_license_verified": false,
+      "body_source": null,
+      "candidate_list_status": "excluded_unverified",
+      "receivable_eligible": false,
+      "exclusion_reasons": [
+        "original_author_unverified_submitter_is_not_author",
+        "translator_unverified_submitter_is_not_translator",
+        "item_license_unverified",
+        "body_path_unsupported",
+        "wikidot_automated_read_terms_restriction"
+      ]
+    },
+    {
+      "source": "scp_int",
+      "source_id": "deleted:scp-cn-994",
+      "source_url": "https://scp-int.wikidot.com/deleted:scp-cn-994",
+      "title": "SCP-CN-994",
+      "alternate_titles": [],
+      "rating": 54,
+      "subjects": [
+        "cn",
+        "deleted",
+        "euclid",
+        "meta",
+        "mind-affecting",
+        "ocular",
+        "scp",
+        "uncontained"
+      ],
+      "original_url": null,
+      "origin_branch": null,
+      "work_group_key": "https://scp-int.wikidot.com/deleted:scp-cn-994",
+      "linked_edition_urls": [
+        "https://scp-int.wikidot.com/deleted:scp-cn-994",
+        "https://scpko.wikidot.com/deleted:scp-cn-994",
+        "https://scp-jp.wikidot.com/deleted:scp-cn-994"
+      ],
+      "original_authors": [],
+      "translators": [],
+      "attribution_metadata": [
+        {
+          "type": "SUBMITTER",
+          "user": {
+            "name": "W Asriel"
+          },
+          "isCurrent": true
+        }
+      ],
+      "original_attribution_metadata": [],
+      "english_translation_status": "unverified",
+      "english_text_examined": false,
+      "translation_metadata_complete": false,
+      "attribution_text": null,
+      "license": "CC BY-SA 3.0",
+      "license_evidence_scope": "site_default_only",
+      "license_evidence_url": "https://scp-int.wikidot.com/",
+      "item_license_verified": false,
+      "body_source": null,
+      "candidate_list_status": "excluded_unverified",
+      "receivable_eligible": false,
+      "exclusion_reasons": [
+        "original_translation_relation_unverified",
+        "original_author_unverified_submitter_is_not_author",
+        "translator_unverified_submitter_is_not_translator",
+        "not_supported_story_or_scp",
+        "item_license_unverified",
+        "body_path_unsupported",
+        "wikidot_automated_read_terms_restriction"
+      ]
+    },
+    {
+      "source": "scp_int",
+      "source_id": "scp-179",
+      "source_url": "https://scp-wiki.wikidot.com/scp-179",
+      "title": "SCP-179",
+      "alternate_titles": [
+        "(SCP-ES-026) - Sauelsuesor",
+        "Sauelsuesor"
+      ],
+      "rating": 1511,
+      "subjects": [
+        "electromagnetic",
+        "extraterrestrial",
+        "fantasy",
+        "humanoid",
+        "international",
+        "k-class-scenario",
+        "predictive",
+        "sapient",
+        "sauelsuesor",
+        "science-fiction",
+        "scp",
+        "sun",
+        "thaumiel",
+        "transmission",
+        "_cc",
+        "_es",
+        "_licensebox",
+        "crom:series-1"
+      ],
+      "original_url": null,
+      "origin_branch": null,
+      "work_group_key": "https://scp-wiki.wikidot.com/scp-179",
+      "linked_edition_urls": [
+        "https://scp-wiki.wikidot.com/scp-179",
+        "https://scp-ru.wikidot.com/scp-179",
+        "https://scpfoundation.net/scp-179",
+        "https://scpko.wikidot.com/scp-179",
+        "https://lafundacionscp.wikidot.com/scp-179",
+        "https://scp-jp.wikidot.com/scp-179",
+        "https://scp-wiki-cn.wikidot.com/scp-179",
+        "https://fondationscp.wikidot.com/scp-179",
+        "https://scp-pl.wikidot.com/scp-179",
+        "https://scp-ukrainian.wikidot.com/scp-179",
+        "https://scp-wiki-de.wikidot.com/scp-179",
+        "https://fondazionescp.wikidot.com/scp-179",
+        "https://scp-cs.wikidot.com/scp-179",
+        "https://scp-pt-br.wikidot.com/scp-179",
+        "https://scp-vn.wikidot.com/scp-179",
+        "https://scp-zh-tr.wikidot.com/scp-179",
+        "https://scp-th.wikidot.com/scp-179"
+      ],
+      "original_authors": [
+        "Dr Reach"
+      ],
+      "translators": [
+        "Dr Reach"
+      ],
+      "attribution_metadata": [
+        {
+          "type": "AUTHOR",
+          "user": {
+            "name": "Dr Reach"
+          },
+          "isCurrent": false
+        },
+        {
+          "type": "TRANSLATOR",
+          "user": {
+            "name": "Dr Reach"
+          },
+          "isCurrent": true
+        }
+      ],
+      "original_attribution_metadata": [],
+      "english_translation_status": "unverified",
+      "english_text_examined": false,
+      "translation_metadata_complete": false,
+      "attribution_text": null,
+      "license": "CC BY-SA 3.0",
+      "license_evidence_scope": "site_default_only",
+      "license_evidence_url": "https://scp-int.wikidot.com/",
+      "item_license_verified": false,
+      "body_source": null,
+      "candidate_list_status": "excluded_unverified",
+      "receivable_eligible": false,
+      "exclusion_reasons": [
+        "original_translation_relation_unverified",
+        "item_license_unverified",
+        "body_path_unsupported",
+        "wikidot_automated_read_terms_restriction"
+      ]
+    },
+    {
+      "source": "scp_int",
+      "source_id": "scp-6470",
+      "source_url": "https://scp-wiki.wikidot.com/scp-6470",
+      "title": "SCP-6470",
+      "alternate_titles": [
+        "(SCP-CN-2469) - Omnipresent",
+        "Omnipresent"
+      ],
+      "rating": 647,
+      "subjects": [
+        "acoustic",
+        "broken-masquerade",
+        "foundation-made",
+        "gustatory",
+        "international",
+        "liquid",
+        "medical",
+        "miscommunications",
+        "scp",
+        "thaumiel",
+        "_cn",
+        "_licensebox",
+        "crom:series-7"
+      ],
+      "original_url": "https://scp-pl.wikidot.com/scp-6470",
+      "origin_branch": "pl",
+      "work_group_key": "https://scp-pl.wikidot.com/scp-6470",
+      "linked_edition_urls": [
+        "https://scp-wiki.wikidot.com/scp-6470"
+      ],
+      "original_authors": [
+        "Lovesicker"
+      ],
+      "translators": [
+        "tetsusquared"
+      ],
+      "attribution_metadata": [
+        {
+          "type": "AUTHOR",
+          "user": {
+            "name": "Lovesicker"
+          },
+          "isCurrent": false
+        },
+        {
+          "type": "TRANSLATOR",
+          "user": {
+            "name": "tetsusquared"
+          },
+          "isCurrent": true
+        }
+      ],
+      "original_attribution_metadata": [
+        {
+          "type": "SUBMITTER",
+          "user": {
+            "name": "Jasiu06"
+          },
+          "isCurrent": true
+        }
+      ],
+      "english_translation_status": "archive_and_crom_relation",
+      "english_text_examined": false,
+      "translation_metadata_complete": true,
+      "attribution_text": "\"SCP-6470\" by Lovesicker, translated by tetsusquared. Original: https://scp-pl.wikidot.com/scp-6470; English edition: https://scp-wiki.wikidot.com/scp-6470. Site default: CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/); item license not verified.",
+      "license": "CC BY-SA 3.0",
+      "license_evidence_scope": "site_default_only",
+      "license_evidence_url": "https://scp-int.wikidot.com/",
+      "item_license_verified": false,
+      "body_source": null,
+      "candidate_list_status": "excluded_unverified",
+      "receivable_eligible": false,
+      "exclusion_reasons": [
+        "item_license_unverified",
+        "body_path_unsupported",
+        "wikidot_automated_read_terms_restriction"
+      ]
+    },
+    {
+      "source": "scp_int",
+      "source_id": "list-of-foundation-s-internal-departments",
+      "source_url": "https://scp-wiki.wikidot.com/list-of-foundation-s-internal-departments",
+      "title": "Internal Departments",
+      "alternate_titles": [],
+      "rating": 456,
+      "subjects": [
+        "international",
+        "resource",
+        "_cc",
+        "_licensebox",
+        "_ru"
+      ],
+      "original_url": "https://scp-ru.wikidot.com/list-of-foundation-s-internal-departments",
+      "origin_branch": "ru",
+      "work_group_key": "https://scp-ru.wikidot.com/list-of-foundation-s-internal-departments",
+      "linked_edition_urls": [
+        "https://scp-wiki.wikidot.com/list-of-foundation-s-internal-departments"
+      ],
+      "original_authors": [
+        "Osobist"
+      ],
+      "translators": [
+        "Gene R"
+      ],
+      "attribution_metadata": [
+        {
+          "type": "AUTHOR",
+          "user": {
+            "name": "Osobist"
+          },
+          "isCurrent": false
+        },
+        {
+          "type": "TRANSLATOR",
+          "user": {
+            "name": "Gene R"
+          },
+          "isCurrent": true
+        }
+      ],
+      "original_attribution_metadata": [
+        {
+          "type": "SUBMITTER",
+          "user": {
+            "name": "Osobist"
+          },
+          "isCurrent": true
+        }
+      ],
+      "english_translation_status": "archive_and_crom_relation",
+      "english_text_examined": false,
+      "translation_metadata_complete": false,
+      "attribution_text": "\"Internal Departments\" by Osobist, translated by Gene R. Original: https://scp-ru.wikidot.com/list-of-foundation-s-internal-departments; English edition: https://scp-wiki.wikidot.com/list-of-foundation-s-internal-departments. Site default: CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/); item license not verified.",
+      "license": "CC BY-SA 3.0",
+      "license_evidence_scope": "site_default_only",
+      "license_evidence_url": "https://scp-int.wikidot.com/",
+      "item_license_verified": false,
+      "body_source": null,
+      "candidate_list_status": "excluded_unverified",
+      "receivable_eligible": false,
+      "exclusion_reasons": [
+        "not_supported_story_or_scp",
+        "item_license_unverified",
+        "body_path_unsupported",
+        "wikidot_automated_read_terms_restriction"
+      ]
+    },
+    {
+      "source": "scp_int",
+      "source_id": "scp-206",
+      "source_url": "https://scp-wiki.wikidot.com/scp-206",
+      "title": "SCP-206",
+      "alternate_titles": [
+        "(SCP-206-RU) - Traveler",
+        "The Voyager"
+      ],
+      "rating": 377,
+      "subjects": [
+        "euclid",
+        "extraterrestrial",
+        "international",
+        "robotic",
+        "scp",
+        "transmission",
+        "uncontained",
+        "visual",
+        "_cc",
+        "_licensebox",
+        "_ru",
+        "crom:series-1"
+      ],
+      "original_url": "https://scp-ru.wikidot.com/scp-206",
+      "origin_branch": "ru",
+      "work_group_key": "https://scp-ru.wikidot.com/scp-206",
+      "linked_edition_urls": [
+        "https://scp-wiki.wikidot.com/scp-206"
+      ],
+      "original_authors": [
+        "Dugond"
+      ],
+      "translators": [
+        "Gene R"
+      ],
+      "attribution_metadata": [
+        {
+          "type": "AUTHOR",
+          "user": {
+            "name": "Dugond"
+          },
+          "isCurrent": false
+        },
+        {
+          "type": "TRANSLATOR",
+          "user": {
+            "name": "Gene R"
+          },
+          "isCurrent": true
+        }
+      ],
+      "original_attribution_metadata": [
+        {
+          "type": "SUBMITTER",
+          "user": {
+            "name": "(user deleted)"
+          },
+          "isCurrent": true
+        }
+      ],
+      "english_translation_status": "archive_and_crom_relation",
+      "english_text_examined": false,
+      "translation_metadata_complete": true,
+      "attribution_text": "\"SCP-206\" by Dugond, translated by Gene R. Original: https://scp-ru.wikidot.com/scp-206; English edition: https://scp-wiki.wikidot.com/scp-206. Site default: CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/); item license not verified.",
+      "license": "CC BY-SA 3.0",
+      "license_evidence_scope": "site_default_only",
+      "license_evidence_url": "https://scp-int.wikidot.com/",
+      "item_license_verified": false,
+      "body_source": null,
+      "candidate_list_status": "excluded_unverified",
+      "receivable_eligible": false,
+      "exclusion_reasons": [
+        "item_license_unverified",
+        "body_path_unsupported",
+        "wikidot_automated_read_terms_restriction"
+      ]
+    },
+    {
+      "source": "scp_int",
+      "source_id": "swelling-of-the-worlds",
+      "source_url": "https://scp-wiki.wikidot.com/swelling-of-the-worlds",
+      "title": "Arbelict's Proposal",
+      "alternate_titles": [
+        "You Are The Anomaly, Tumor Of The Worlds",
+        "You Are The Anomaly, Tumor Of The Worlds"
+      ],
+      "rating": 370,
+      "subjects": [
+        "001-proposal",
+        "esoteric-class",
+        "international",
+        "k-class-scenario",
+        "scp",
+        "_cc",
+        "_licensebox",
+        "_ru"
+      ],
+      "original_url": "https://scp-ru.wikidot.com/swelling-of-the-worlds",
+      "origin_branch": "ru",
+      "work_group_key": "https://scp-ru.wikidot.com/swelling-of-the-worlds",
+      "linked_edition_urls": [
+        "https://scp-wiki.wikidot.com/swelling-of-the-worlds"
+      ],
+      "original_authors": [
+        "Arbelict"
+      ],
+      "translators": [],
+      "attribution_metadata": [
+        {
+          "type": "AUTHOR",
+          "user": {
+            "name": "Arbelict"
+          },
+          "isCurrent": false
+        },
+        {
+          "type": "TRANSLATOR",
+          "user": {
+            "name": "LanceRadioactive"
+          },
+          "isCurrent": false
+        }
+      ],
+      "original_attribution_metadata": [
+        {
+          "type": "SUBMITTER",
+          "user": {
+            "name": "Arbelict"
+          },
+          "isCurrent": true
+        }
+      ],
+      "english_translation_status": "archive_and_crom_relation",
+      "english_text_examined": false,
+      "translation_metadata_complete": false,
+      "attribution_text": null,
+      "license": "CC BY-SA 3.0",
+      "license_evidence_scope": "site_default_only",
+      "license_evidence_url": "https://scp-int.wikidot.com/",
+      "item_license_verified": false,
+      "body_source": null,
+      "candidate_list_status": "excluded_unverified",
+      "receivable_eligible": false,
+      "exclusion_reasons": [
+        "translator_unverified_submitter_is_not_translator",
+        "item_license_unverified",
+        "body_path_unsupported",
+        "wikidot_automated_read_terms_restriction"
+      ]
+    },
+    {
+      "source": "scp_int",
+      "source_id": "2521-escaped",
+      "source_url": "https://scp-wiki.wikidot.com/2521-escaped",
+      "title": "⚠︎ ⬤⬤|⬤⬤⬤⬤⬤|⬤⬤|⬤? ⚠︎",
+      "alternate_titles": [],
+      "rating": 365,
+      "subjects": [
+        "cel-shaded",
+        "comedy",
+        "comic",
+        "foundation-document",
+        "global-occult-coalition",
+        "international",
+        "lolfoundation",
+        "spy-fiction",
+        "tale",
+        "ten-dots",
+        "unusual-incidents-unit",
+        "_cc",
+        "_cn",
+        "_licensebox"
+      ],
+      "original_url": "https://scp-wiki-cn.wikidot.com/2521-escaped",
+      "origin_branch": "cn",
+      "work_group_key": "https://scp-wiki-cn.wikidot.com/2521-escaped",
+      "linked_edition_urls": [
+        "https://scp-wiki.wikidot.com/2521-escaped"
+      ],
+      "original_authors": [
+        "Dr Hormress"
+      ],
+      "translators": [],
+      "attribution_metadata": [
+        {
+          "type": "AUTHOR",
+          "user": {
+            "name": "Dr Hormress"
+          },
+          "isCurrent": false
+        },
+        {
+          "type": "TRANSLATOR",
+          "user": {
+            "name": "Dr Hormress"
+          },
+          "isCurrent": false
+        }
+      ],
+      "original_attribution_metadata": [
+        {
+          "type": "SUBMITTER",
+          "user": {
+            "name": "Dr Hormress"
+          },
+          "isCurrent": true
+        }
+      ],
+      "english_translation_status": "archive_and_crom_relation",
+      "english_text_examined": false,
+      "translation_metadata_complete": false,
+      "attribution_text": null,
+      "license": "CC BY-SA 3.0",
+      "license_evidence_scope": "site_default_only",
+      "license_evidence_url": "https://scp-int.wikidot.com/",
+      "item_license_verified": false,
+      "body_source": null,
+      "candidate_list_status": "excluded_unverified",
+      "receivable_eligible": false,
+      "exclusion_reasons": [
+        "translator_unverified_submitter_is_not_translator",
+        "item_license_unverified",
+        "body_path_unsupported",
+        "wikidot_automated_read_terms_restriction"
+      ]
+    },
+    {
+      "source": "scp_int",
+      "source_id": "scp-2470",
+      "source_url": "https://scp-wiki.wikidot.com/scp-2470",
+      "title": "SCP-2470",
+      "alternate_titles": [
+        "(SCP-1001-RU) - The Void Singularity",
+        "The Void Singularity"
+      ],
+      "rating": 340,
+      "subjects": [
+        "infohazard",
+        "international",
+        "k-class-scenario",
+        "keter",
+        "mind-affecting",
+        "observational",
+        "religious",
+        "scp",
+        "telepathic",
+        "_licensebox",
+        "_ru",
+        "crom:series-3"
+      ],
+      "original_url": null,
+      "origin_branch": null,
+      "work_group_key": "https://scp-wiki.wikidot.com/scp-2470",
+      "linked_edition_urls": [
+        "https://scp-wiki.wikidot.com/scp-2470",
+        "https://scp-ru.wikidot.com/scp-2470",
+        "https://scpfoundation.net/scp-2470",
+        "https://scp-jp.wikidot.com/scp-2470",
+        "https://scp-wiki-cn.wikidot.com/scp-2470",
+        "https://lafundacionscp.wikidot.com/scp-2470",
+        "https://scp-vn.wikidot.com/scp-2470"
+      ],
+      "original_authors": [
+        "theTBAPb"
+      ],
+      "translators": [
+        "Dr Kostyankyn",
+        "Gene R"
+      ],
+      "attribution_metadata": [
+        {
+          "type": "AUTHOR",
+          "user": {
+            "name": "theTBAPb"
+          },
+          "isCurrent": false
+        },
+        {
+          "type": "TRANSLATOR",
+          "user": {
+            "name": "Dr Kostyankyn"
+          },
+          "isCurrent": true
+        },
+        {
+          "type": "TRANSLATOR",
+          "user": {
+            "name": "Gene R"
+          },
+          "isCurrent": true
+        }
+      ],
+      "original_attribution_metadata": [],
+      "english_translation_status": "unverified",
+      "english_text_examined": false,
+      "translation_metadata_complete": false,
+      "attribution_text": null,
+      "license": "CC BY-SA 3.0",
+      "license_evidence_scope": "site_default_only",
+      "license_evidence_url": "https://scp-int.wikidot.com/",
+      "item_license_verified": false,
+      "body_source": null,
+      "candidate_list_status": "excluded_unverified",
+      "receivable_eligible": false,
+      "exclusion_reasons": [
+        "original_translation_relation_unverified",
+        "item_license_unverified",
+        "body_path_unsupported",
+        "wikidot_automated_read_terms_restriction"
+      ]
+    },
+    {
+      "source": "scp_int",
+      "source_id": "scp-280-jp",
+      "source_url": "https://scp-wiki.wikidot.com/scp-280-jp",
+      "title": "SCP-280-JP",
+      "alternate_titles": [
+        "A Shrinking Space-Time Anomaly"
+      ],
+      "rating": 322,
+      "subjects": [
+        "international",
+        "safe",
+        "scp",
+        "spatial",
+        "sphere",
+        "temporal",
+        "_cc",
+        "_jp",
+        "_licensebox"
+      ],
+      "original_url": "https://scp-jp.wikidot.com/scp-280-jp",
+      "origin_branch": "jp",
+      "work_group_key": "https://scp-jp.wikidot.com/scp-280-jp",
+      "linked_edition_urls": [
+        "https://scp-wiki.wikidot.com/scp-280-jp"
+      ],
+      "original_authors": [
+        "dr_toraya"
+      ],
+      "translators": [
+        "Tenten_518"
+      ],
+      "attribution_metadata": [
+        {
+          "type": "AUTHOR",
+          "user": {
+            "name": "dr_toraya"
+          },
+          "isCurrent": false
+        },
+        {
+          "type": "TRANSLATOR",
+          "user": {
+            "name": "Tenten_518"
+          },
+          "isCurrent": true
+        }
+      ],
+      "original_attribution_metadata": [
+        {
+          "type": "SUBMITTER",
+          "user": {
+            "name": "dr_toraya"
+          },
+          "isCurrent": true
+        }
+      ],
+      "english_translation_status": "archive_and_crom_relation",
+      "english_text_examined": false,
+      "translation_metadata_complete": true,
+      "attribution_text": "\"SCP-280-JP\" by dr_toraya, translated by Tenten_518. Original: https://scp-jp.wikidot.com/scp-280-jp; English edition: https://scp-wiki.wikidot.com/scp-280-jp. Site default: CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/); item license not verified.",
+      "license": "CC BY-SA 3.0",
+      "license_evidence_scope": "site_default_only",
+      "license_evidence_url": "https://scp-int.wikidot.com/",
+      "item_license_verified": false,
+      "body_source": null,
+      "candidate_list_status": "excluded_unverified",
+      "receivable_eligible": false,
+      "exclusion_reasons": [
+        "item_license_unverified",
+        "body_path_unsupported",
+        "wikidot_automated_read_terms_restriction"
+      ]
+    },
+    {
+      "source": "scp_int",
+      "source_id": "drdobermann-artworks",
+      "source_url": "https://scp-wiki.wikidot.com/drdobermann-artworks",
+      "title": "Drdobermann's Artworks",
+      "alternate_titles": [],
+      "rating": 295,
+      "subjects": [
+        "able",
+        "abnormalities",
+        "artist",
+        "cain",
+        "cel-shaded",
+        "comic",
+        "deus-ex-machina",
+        "doctor-clef",
+        "doctor-wettle",
+        "hard-to-destroy-reptile",
+        "infinite-furniture-store",
+        "international",
+        "iris-thompson",
+        "painted",
+        "sauelsuesor",
+        "scp-art",
+        "sigurros",
+        "tale-art",
+        "teenage-gaea",
+        "the-stairwell",
+        "_cc",
+        "_ko"
+      ],
+      "original_url": "https://scpko.wikidot.com/drdobermann-artworks",
+      "origin_branch": "ko",
+      "work_group_key": "https://scpko.wikidot.com/drdobermann-artworks",
+      "linked_edition_urls": [
+        "https://scp-wiki.wikidot.com/drdobermann-artworks"
+      ],
+      "original_authors": [
+        "Drdobermann"
+      ],
+      "translators": [],
+      "attribution_metadata": [
+        {
+          "type": "AUTHOR",
+          "user": {
+            "name": "Drdobermann"
+          },
+          "isCurrent": false
+        },
+        {
+          "type": "TRANSLATOR",
+          "user": {
+            "name": "Drdobermann"
+          },
+          "isCurrent": false
+        }
+      ],
+      "original_attribution_metadata": [
+        {
+          "type": "SUBMITTER",
+          "user": {
+            "name": "Drdobermann"
+          },
+          "isCurrent": true
+        }
+      ],
+      "english_translation_status": "archive_and_crom_relation",
+      "english_text_examined": false,
+      "translation_metadata_complete": false,
+      "attribution_text": null,
+      "license": "CC BY-SA 3.0",
+      "license_evidence_scope": "site_default_only",
+      "license_evidence_url": "https://scp-int.wikidot.com/",
+      "item_license_verified": false,
+      "body_source": null,
+      "candidate_list_status": "excluded_unverified",
+      "receivable_eligible": false,
+      "exclusion_reasons": [
+        "translator_unverified_submitter_is_not_translator",
+        "not_supported_story_or_scp",
+        "item_license_unverified",
+        "body_path_unsupported",
+        "wikidot_automated_read_terms_restriction"
+      ]
+    },
+    {
+      "source": "scp_int",
+      "source_id": "scp-pl-kot-j",
+      "source_url": "https://scp-wiki.wikidot.com/scp-pl-kot-j",
+      "title": "SCP-PL-KOT-J",
+      "alternate_titles": [
+        "It's a social experiment",
+        "It's a social experiment"
+      ],
+      "rating": 273,
+      "subjects": [
+        "classless",
+        "comedy",
+        "feline",
+        "international",
+        "joke",
+        "scp",
+        "_cc",
+        "_licensebox",
+        "_pl"
+      ],
+      "original_url": "https://scp-pl.wikidot.com/scp-pl-kot-j",
+      "origin_branch": "pl",
+      "work_group_key": "https://scp-pl.wikidot.com/scp-pl-kot-j",
+      "linked_edition_urls": [
+        "https://scp-wiki.wikidot.com/scp-pl-kot-j"
+      ],
+      "original_authors": [
+        "Arcydziegiel"
+      ],
+      "translators": [
+        "Siddartha Alonne"
+      ],
+      "attribution_metadata": [
+        {
+          "type": "AUTHOR",
+          "user": {
+            "name": "Arcydziegiel"
+          },
+          "isCurrent": false
+        },
+        {
+          "type": "TRANSLATOR",
+          "user": {
+            "name": "Siddartha Alonne"
+          },
+          "isCurrent": true
+        }
+      ],
+      "original_attribution_metadata": [
+        {
+          "type": "SUBMITTER",
+          "user": {
+            "name": "Arcydziegiel"
+          },
+          "isCurrent": true
+        }
+      ],
+      "english_translation_status": "archive_and_crom_relation",
+      "english_text_examined": false,
+      "translation_metadata_complete": true,
+      "attribution_text": "\"SCP-PL-KOT-J\" by Arcydziegiel, translated by Siddartha Alonne. Original: https://scp-pl.wikidot.com/scp-pl-kot-j; English edition: https://scp-wiki.wikidot.com/scp-pl-kot-j. Site default: CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/); item license not verified.",
+      "license": "CC BY-SA 3.0",
+      "license_evidence_scope": "site_default_only",
+      "license_evidence_url": "https://scp-int.wikidot.com/",
+      "item_license_verified": false,
+      "body_source": null,
+      "candidate_list_status": "excluded_unverified",
+      "receivable_eligible": false,
+      "exclusion_reasons": [
+        "item_license_unverified",
+        "body_path_unsupported",
+        "wikidot_automated_read_terms_restriction"
+      ]
+    },
+    {
+      "source": "scp_int",
+      "source_id": "scp-2195",
+      "source_url": "https://scp-wiki.wikidot.com/scp-2195",
+      "title": "SCP-2195",
+      "alternate_titles": [
+        "(SCP-2195-RU) - Sons of the Nation",
+        "Sons of the Nation"
+      ],
+      "rating": 270,
+      "subjects": [
+        "airborne",
+        "alive",
+        "humanoid",
+        "international",
+        "safe",
+        "scp",
+        "_cc",
+        "_licensebox",
+        "_ru",
+        "crom:series-3"
+      ],
+      "original_url": "https://scp-ru.wikidot.com/scp-2195",
+      "origin_branch": "ru",
+      "work_group_key": "https://scp-ru.wikidot.com/scp-2195",
+      "linked_edition_urls": [
+        "https://scp-wiki.wikidot.com/scp-2195"
+      ],
+      "original_authors": [
+        "theTBAPb"
+      ],
+      "translators": [
+        "Gene R"
+      ],
+      "attribution_metadata": [
+        {
+          "type": "AUTHOR",
+          "user": {
+            "name": "theTBAPb"
+          },
+          "isCurrent": false
+        },
+        {
+          "type": "TRANSLATOR",
+          "user": {
+            "name": "Gene R"
+          },
+          "isCurrent": true
+        }
+      ],
+      "original_attribution_metadata": [
+        {
+          "type": "SUBMITTER",
+          "user": {
+            "name": "theTBAPb"
+          },
+          "isCurrent": true
+        }
+      ],
+      "english_translation_status": "archive_and_crom_relation",
+      "english_text_examined": false,
+      "translation_metadata_complete": true,
+      "attribution_text": "\"SCP-2195\" by theTBAPb, translated by Gene R. Original: https://scp-ru.wikidot.com/scp-2195; English edition: https://scp-wiki.wikidot.com/scp-2195. Site default: CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/); item license not verified.",
+      "license": "CC BY-SA 3.0",
+      "license_evidence_scope": "site_default_only",
+      "license_evidence_url": "https://scp-int.wikidot.com/",
+      "item_license_verified": false,
+      "body_source": null,
+      "candidate_list_status": "excluded_unverified",
+      "receivable_eligible": false,
+      "exclusion_reasons": [
+        "item_license_unverified",
+        "body_path_unsupported",
+        "wikidot_automated_read_terms_restriction"
+      ]
+    },
+    {
+      "source": "scp_int",
+      "source_id": "silent-forest-ikuragunkan",
+      "source_url": "https://scp-wiki.wikidot.com/silent-forest-ikuragunkan",
+      "title": "Silent Forest",
+      "alternate_titles": [],
+      "rating": 259,
+      "subjects": [
+        "bittersweet",
+        "comic",
+        "international",
+        "mystery",
+        "sketched",
+        "tale",
+        "ten-dots",
+        "_cc",
+        "_jp",
+        "_licensebox"
+      ],
+      "original_url": "https://scp-jp.wikidot.com/silent-forest-ikuragunkan",
+      "origin_branch": "jp",
+      "work_group_key": "https://scp-jp.wikidot.com/silent-forest-ikuragunkan",
+      "linked_edition_urls": [
+        "https://scp-wiki.wikidot.com/silent-forest-ikuragunkan"
+      ],
+      "original_authors": [
+        "ikuragunkan"
+      ],
+      "translators": [
+        "Hare_the_Midair"
+      ],
+      "attribution_metadata": [
+        {
+          "type": "AUTHOR",
+          "user": {
+            "name": "ikuragunkan"
+          },
+          "isCurrent": false
+        },
+        {
+          "type": "TRANSLATOR",
+          "user": {
+            "name": "Hare_the_Midair"
+          },
+          "isCurrent": true
+        }
+      ],
+      "original_attribution_metadata": [
+        {
+          "type": "SUBMITTER",
+          "user": {
+            "name": "ikuragunkan"
+          },
+          "isCurrent": true
+        }
+      ],
+      "english_translation_status": "archive_and_crom_relation",
+      "english_text_examined": false,
+      "translation_metadata_complete": true,
+      "attribution_text": "\"Silent Forest\" by ikuragunkan, translated by Hare_the_Midair. Original: https://scp-jp.wikidot.com/silent-forest-ikuragunkan; English edition: https://scp-wiki.wikidot.com/silent-forest-ikuragunkan. Site default: CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/); item license not verified.",
+      "license": "CC BY-SA 3.0",
+      "license_evidence_scope": "site_default_only",
+      "license_evidence_url": "https://scp-int.wikidot.com/",
+      "item_license_verified": false,
+      "body_source": null,
+      "candidate_list_status": "excluded_unverified",
+      "receivable_eligible": false,
+      "exclusion_reasons": [
+        "item_license_unverified",
+        "body_path_unsupported",
+        "wikidot_automated_read_terms_restriction"
+      ]
+    },
+    {
+      "source": "scp_int",
+      "source_id": "scp-055-de-j",
+      "source_url": "https://scp-wiki.wikidot.com/scp-055-de-j",
+      "title": "SCP-055-DE-J",
+      "alternate_titles": [
+        "LARGE HAM!",
+        "LARGE HAM!"
+      ],
+      "rating": 255,
+      "subjects": [
+        "cognitohazard",
+        "esoteric-class",
+        "food",
+        "international",
+        "joke",
+        "meta",
+        "scp",
+        "_cc",
+        "_de"
+      ],
+      "original_url": "https://scp-wiki-de.wikidot.com/scp-055-de-j",
+      "origin_branch": "de",
+      "work_group_key": "https://scp-wiki-de.wikidot.com/scp-055-de-j",
+      "linked_edition_urls": [
+        "https://scp-wiki.wikidot.com/scp-055-de-j"
+      ],
+      "original_authors": [
+        "Dr Ore"
+      ],
+      "translators": [
+        "ThePaperMask"
+      ],
+      "attribution_metadata": [
+        {
+          "type": "AUTHOR",
+          "user": {
+            "name": "Dr Ore"
+          },
+          "isCurrent": false
+        },
+        {
+          "type": "TRANSLATOR",
+          "user": {
+            "name": "ThePaperMask"
+          },
+          "isCurrent": true
+        }
+      ],
+      "original_attribution_metadata": [
+        {
+          "type": "SUBMITTER",
+          "user": {
+            "name": "Dr Ore"
+          },
+          "isCurrent": true
+        }
+      ],
+      "english_translation_status": "archive_and_crom_relation",
+      "english_text_examined": false,
+      "translation_metadata_complete": true,
+      "attribution_text": "\"SCP-055-DE-J\" by Dr Ore, translated by ThePaperMask. Original: https://scp-wiki-de.wikidot.com/scp-055-de-j; English edition: https://scp-wiki.wikidot.com/scp-055-de-j. Site default: CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/); item license not verified.",
+      "license": "CC BY-SA 3.0",
+      "license_evidence_scope": "site_default_only",
+      "license_evidence_url": "https://scp-int.wikidot.com/",
+      "item_license_verified": false,
+      "body_source": null,
+      "candidate_list_status": "excluded_unverified",
+      "receivable_eligible": false,
+      "exclusion_reasons": [
+        "item_license_unverified",
+        "body_path_unsupported",
+        "wikidot_automated_read_terms_restriction"
+      ]
+    },
+    {
+      "source": "scp_int",
+      "source_id": "scp-488-jp",
+      "source_url": "https://scp-wiki.wikidot.com/scp-488-jp",
+      "title": "SCP-488-JP",
+      "alternate_titles": [
+        "Werewolves"
+      ],
+      "rating": 234,
+      "subjects": [
+        "canine",
+        "euclid",
+        "international",
+        "meta",
+        "scp",
+        "_cc",
+        "_jp",
+        "_listpages"
+      ],
+      "original_url": "https://scp-jp.wikidot.com/scp-488-jp",
+      "origin_branch": "jp",
+      "work_group_key": "https://scp-jp.wikidot.com/scp-488-jp",
+      "linked_edition_urls": [
+        "https://scp-wiki.wikidot.com/scp-488-jp"
+      ],
+      "original_authors": [
+        "me_te_de_ko"
+      ],
+      "translators": [
+        "krt_w"
+      ],
+      "attribution_metadata": [
+        {
+          "type": "AUTHOR",
+          "user": {
+            "name": "me_te_de_ko"
+          },
+          "isCurrent": false
+        },
+        {
+          "type": "TRANSLATOR",
+          "user": {
+            "name": "krt_w"
+          },
+          "isCurrent": true
+        }
+      ],
+      "original_attribution_metadata": [
+        {
+          "type": "SUBMITTER",
+          "user": {
+            "name": "DocRone"
+          },
+          "isCurrent": true
+        }
+      ],
+      "english_translation_status": "archive_and_crom_relation",
+      "english_text_examined": false,
+      "translation_metadata_complete": true,
+      "attribution_text": "\"SCP-488-JP\" by me_te_de_ko, translated by krt_w. Original: https://scp-jp.wikidot.com/scp-488-jp; English edition: https://scp-wiki.wikidot.com/scp-488-jp. Site default: CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/); item license not verified.",
+      "license": "CC BY-SA 3.0",
+      "license_evidence_scope": "site_default_only",
+      "license_evidence_url": "https://scp-int.wikidot.com/",
+      "item_license_verified": false,
+      "body_source": null,
+      "candidate_list_status": "excluded_unverified",
+      "receivable_eligible": false,
+      "exclusion_reasons": [
+        "item_license_unverified",
+        "body_path_unsupported",
+        "wikidot_automated_read_terms_restriction"
+      ]
+    },
+    {
+      "source": "scp_int",
+      "source_id": "scp-es-101-j",
+      "source_url": "https://scp-wiki.wikidot.com/scp-es-101-j",
+      "title": "SCP-ES-101-J",
+      "alternate_titles": [
+        "The Hard-To-Open Container",
+        "The Hard-To-Open Container"
+      ],
+      "rating": 228,
+      "subjects": [
+        "artifact",
+        "international",
+        "joke",
+        "marw",
+        "safe",
+        "scp",
+        "_es",
+        "_licensebox"
+      ],
+      "original_url": "https://lafundacionscp.wikidot.com/scp-es-101-j",
+      "origin_branch": "es",
+      "work_group_key": "https://lafundacionscp.wikidot.com/scp-es-101-j",
+      "linked_edition_urls": [
+        "https://scp-wiki.wikidot.com/scp-es-101-j"
+      ],
+      "original_authors": [
+        "LechugaNinja"
+      ],
+      "translators": [],
+      "attribution_metadata": [
+        {
+          "type": "AUTHOR",
+          "user": {
+            "name": "LechugaNinja"
+          },
+          "isCurrent": false
+        },
+        {
+          "type": "TRANSLATOR",
+          "user": {
+            "name": "Uncle Nicolini"
+          },
+          "isCurrent": false
+        }
+      ],
+      "original_attribution_metadata": [
+        {
+          "type": "AUTHOR",
+          "user": {
+            "name": "LechugaNinja"
+          },
+          "isCurrent": true
+        }
+      ],
+      "english_translation_status": "archive_and_crom_relation",
+      "english_text_examined": false,
+      "translation_metadata_complete": false,
+      "attribution_text": null,
+      "license": "CC BY-SA 3.0",
+      "license_evidence_scope": "site_default_only",
+      "license_evidence_url": "https://scp-int.wikidot.com/",
+      "item_license_verified": false,
+      "body_source": null,
+      "candidate_list_status": "excluded_unverified",
+      "receivable_eligible": false,
+      "exclusion_reasons": [
+        "translator_unverified_submitter_is_not_translator",
+        "item_license_unverified",
+        "body_path_unsupported",
+        "wikidot_automated_read_terms_restriction"
+      ]
+    },
+    {
+      "source": "scp_int",
+      "source_id": "scp-040-jp",
+      "source_url": "https://scp-wiki.wikidot.com/scp-040-jp",
+      "title": "SCP-040-JP",
+      "alternate_titles": [
+        "There is a cat."
+      ],
+      "rating": 204,
+      "subjects": [
+        "building",
+        "cognitohazard",
+        "feline",
+        "international",
+        "memetic",
+        "meta",
+        "safe",
+        "scp",
+        "visual",
+        "_cc",
+        "_jp"
+      ],
+      "original_url": "https://scp-jp.wikidot.com/scp-040-jp",
+      "origin_branch": "jp",
+      "work_group_key": "https://scp-jp.wikidot.com/scp-040-jp",
+      "linked_edition_urls": [
+        "https://scp-wiki.wikidot.com/scp-040-jp"
+      ],
+      "original_authors": [
+        "Ikr_4185"
+      ],
+      "translators": [
+        "smlt",
+        "Tanija"
+      ],
+      "attribution_metadata": [
+        {
+          "type": "AUTHOR",
+          "user": {
+            "name": "Ikr_4185"
+          },
+          "isCurrent": false
+        },
+        {
+          "type": "TRANSLATOR",
+          "user": {
+            "name": "smlt"
+          },
+          "isCurrent": true
+        },
+        {
+          "type": "TRANSLATOR",
+          "user": {
+            "name": "Tanija"
+          },
+          "isCurrent": true
+        }
+      ],
+      "original_attribution_metadata": [
+        {
+          "type": "SUBMITTER",
+          "user": {
+            "name": "Ikr_4185"
+          },
+          "isCurrent": true
+        }
+      ],
+      "english_translation_status": "archive_and_crom_relation",
+      "english_text_examined": false,
+      "translation_metadata_complete": true,
+      "attribution_text": "\"SCP-040-JP\" by Ikr_4185, translated by smlt, Tanija. Original: https://scp-jp.wikidot.com/scp-040-jp; English edition: https://scp-wiki.wikidot.com/scp-040-jp. Site default: CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/); item license not verified.",
+      "license": "CC BY-SA 3.0",
+      "license_evidence_scope": "site_default_only",
+      "license_evidence_url": "https://scp-int.wikidot.com/",
+      "item_license_verified": false,
+      "body_source": null,
+      "candidate_list_status": "excluded_unverified",
+      "receivable_eligible": false,
+      "exclusion_reasons": [
+        "item_license_unverified",
+        "body_path_unsupported",
+        "wikidot_automated_read_terms_restriction"
+      ]
+    },
+    {
+      "source": "scp_int",
+      "source_id": "kompas-parapolityczny-na-trudne-czasy",
+      "source_url": "https://scp-wiki.wikidot.com/kompas-parapolityczny-na-trudne-czasy",
+      "title": "unVeiled: A Parapolitical Compass for These Difficult Times",
+      "alternate_titles": [],
+      "rating": 167,
+      "subjects": [
+        "chaos-insurgency",
+        "co-authored",
+        "from-120s-archives",
+        "global-occult-coalition",
+        "goi-format",
+        "interactive",
+        "international",
+        "journalism",
+        "marshall-carter-and-dark",
+        "no-return",
+        "pentagram",
+        "political",
+        "serpents-hand",
+        "_cc",
+        "_licensebox",
+        "_other",
+        "_pl"
+      ],
+      "original_url": "https://scp-pl.wikidot.com/kompas-parapolityczny-na-trudne-czasy",
+      "origin_branch": "pl",
+      "work_group_key": "https://scp-pl.wikidot.com/kompas-parapolityczny-na-trudne-czasy",
+      "linked_edition_urls": [
+        "https://scp-wiki.wikidot.com/kompas-parapolityczny-na-trudne-czasy"
+      ],
+      "original_authors": [
+        "Jasiu06",
+        "Ralliston"
+      ],
+      "translators": [],
+      "attribution_metadata": [
+        {
+          "type": "AUTHOR",
+          "user": {
+            "name": "Jasiu06"
+          },
+          "isCurrent": true
+        },
+        {
+          "type": "AUTHOR",
+          "user": {
+            "name": "Ralliston"
+          },
+          "isCurrent": true
+        }
+      ],
+      "original_attribution_metadata": [
+        {
+          "type": "AUTHOR",
+          "user": {
+            "name": "Jasiu06"
+          },
+          "isCurrent": true
+        },
+        {
+          "type": "AUTHOR",
+          "user": {
+            "name": "Ralliston"
+          },
+          "isCurrent": true
+        }
+      ],
+      "english_translation_status": "archive_and_crom_relation",
+      "english_text_examined": false,
+      "translation_metadata_complete": false,
+      "attribution_text": null,
+      "license": "CC BY-SA 3.0",
+      "license_evidence_scope": "site_default_only",
+      "license_evidence_url": "https://scp-int.wikidot.com/",
+      "item_license_verified": false,
+      "body_source": null,
+      "candidate_list_status": "excluded_unverified",
+      "receivable_eligible": false,
+      "exclusion_reasons": [
+        "translator_unverified_submitter_is_not_translator",
+        "not_supported_story_or_scp",
+        "item_license_unverified",
+        "body_path_unsupported",
+        "wikidot_automated_read_terms_restriction"
+      ]
+    },
+    {
+      "source": "scp_int",
+      "source_id": "class-d-recruiting",
+      "source_url": "https://scp-wiki.wikidot.com/class-d-recruiting",
+      "title": "Class D Recruitment",
+      "alternate_titles": [],
+      "rating": 160,
+      "subjects": [
+        "bleak",
+        "bureaucracy",
+        "crime-fiction",
+        "international",
+        "tale",
+        "_licensebox",
+        "_ru"
+      ],
+      "original_url": "https://scp-ru.wikidot.com/class-d-recruiting",
+      "origin_branch": "ru",
+      "work_group_key": "https://scp-ru.wikidot.com/class-d-recruiting",
+      "linked_edition_urls": [
+        "https://scp-wiki.wikidot.com/class-d-recruiting"
+      ],
+      "original_authors": [
+        "Avgust"
+      ],
+      "translators": [
+        "Gene R"
+      ],
+      "attribution_metadata": [
+        {
+          "type": "AUTHOR",
+          "user": {
+            "name": "Avgust"
+          },
+          "isCurrent": false
+        },
+        {
+          "type": "TRANSLATOR",
+          "user": {
+            "name": "Gene R"
+          },
+          "isCurrent": true
+        }
+      ],
+      "original_attribution_metadata": [
+        {
+          "type": "SUBMITTER",
+          "user": {
+            "name": "Avgust"
+          },
+          "isCurrent": true
+        }
+      ],
+      "english_translation_status": "archive_and_crom_relation",
+      "english_text_examined": false,
+      "translation_metadata_complete": true,
+      "attribution_text": "\"Class D Recruitment\" by Avgust, translated by Gene R. Original: https://scp-ru.wikidot.com/class-d-recruiting; English edition: https://scp-wiki.wikidot.com/class-d-recruiting. Site default: CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/); item license not verified.",
+      "license": "CC BY-SA 3.0",
+      "license_evidence_scope": "site_default_only",
+      "license_evidence_url": "https://scp-int.wikidot.com/",
+      "item_license_verified": false,
+      "body_source": null,
+      "candidate_list_status": "excluded_unverified",
+      "receivable_eligible": false,
+      "exclusion_reasons": [
+        "item_license_unverified",
+        "body_path_unsupported",
+        "wikidot_automated_read_terms_restriction"
+      ]
+    },
+    {
+      "source": "scp_int",
+      "source_id": "scp-cn-1109",
+      "source_url": "https://scp-wiki.wikidot.com/scp-cn-1109",
+      "title": "SCP-CN-1109",
+      "alternate_titles": [
+        "Project Longinus"
+      ],
+      "rating": 155,
+      "subjects": [
+        "foundation-made",
+        "international",
+        "meta",
+        "metafiction",
+        "narrative",
+        "pataphysics-dept",
+        "reality-bending",
+        "scp",
+        "self-replicating",
+        "thaumiel",
+        "_cn"
+      ],
+      "original_url": "https://scp-wiki-cn.wikidot.com/scp-cn-1109",
+      "origin_branch": "cn",
+      "work_group_key": "https://scp-wiki-cn.wikidot.com/scp-cn-1109",
+      "linked_edition_urls": [
+        "https://scp-wiki.wikidot.com/scp-cn-1109"
+      ],
+      "original_authors": [
+        "Sekai_s"
+      ],
+      "translators": [
+        "la kanro"
+      ],
+      "attribution_metadata": [
+        {
+          "type": "AUTHOR",
+          "user": {
+            "name": "Sekai_s"
+          },
+          "isCurrent": false
+        },
+        {
+          "type": "TRANSLATOR",
+          "user": {
+            "name": "la kanro"
+          },
+          "isCurrent": true
+        }
+      ],
+      "original_attribution_metadata": [
+        {
+          "type": "SUBMITTER",
+          "user": {
+            "name": "Sekai_s"
+          },
+          "isCurrent": true
+        }
+      ],
+      "english_translation_status": "archive_and_crom_relation",
+      "english_text_examined": false,
+      "translation_metadata_complete": true,
+      "attribution_text": "\"SCP-CN-1109\" by Sekai_s, translated by la kanro. Original: https://scp-wiki-cn.wikidot.com/scp-cn-1109; English edition: https://scp-wiki.wikidot.com/scp-cn-1109. Site default: CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/); item license not verified.",
+      "license": "CC BY-SA 3.0",
+      "license_evidence_scope": "site_default_only",
+      "license_evidence_url": "https://scp-int.wikidot.com/",
+      "item_license_verified": false,
+      "body_source": null,
+      "candidate_list_status": "excluded_unverified",
+      "receivable_eligible": false,
+      "exclusion_reasons": [
+        "item_license_unverified",
+        "body_path_unsupported",
+        "wikidot_automated_read_terms_restriction"
+      ]
+    },
+    {
+      "source": "scp_int",
+      "source_id": "saphir-centre",
+      "source_url": "https://scp-wiki.wikidot.com/saphir-centre",
+      "title": "SAPPHIRE Hub",
+      "alternate_titles": [],
+      "rating": 155,
+      "subjects": [
+        "group-hub",
+        "hub",
+        "international",
+        "sapphire",
+        "_cc",
+        "_fr",
+        "_licensebox"
+      ],
+      "original_url": "https://fondationscp.wikidot.com/saphir-centre",
+      "origin_branch": "fr",
+      "work_group_key": "https://fondationscp.wikidot.com/saphir-centre",
+      "linked_edition_urls": [
+        "https://scp-wiki.wikidot.com/saphir-centre"
+      ],
+      "original_authors": [
+        "DrGemini"
+      ],
+      "translators": [
+        "Skodamz"
+      ],
+      "attribution_metadata": [
+        {
+          "type": "AUTHOR",
+          "user": {
+            "name": "DrGemini"
+          },
+          "isCurrent": false
+        },
+        {
+          "type": "TRANSLATOR",
+          "user": {
+            "name": "Skodamz"
+          },
+          "isCurrent": true
+        }
+      ],
+      "original_attribution_metadata": [
+        {
+          "type": "SUBMITTER",
+          "user": {
+            "name": "DrGemini"
+          },
+          "isCurrent": true
+        }
+      ],
+      "english_translation_status": "archive_and_crom_relation",
+      "english_text_examined": false,
+      "translation_metadata_complete": false,
+      "attribution_text": "\"SAPPHIRE Hub\" by DrGemini, translated by Skodamz. Original: https://fondationscp.wikidot.com/saphir-centre; English edition: https://scp-wiki.wikidot.com/saphir-centre. Site default: CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/); item license not verified.",
+      "license": "CC BY-SA 3.0",
+      "license_evidence_scope": "site_default_only",
+      "license_evidence_url": "https://scp-int.wikidot.com/",
+      "item_license_verified": false,
+      "body_source": null,
+      "candidate_list_status": "excluded_unverified",
+      "receivable_eligible": false,
+      "exclusion_reasons": [
+        "not_supported_story_or_scp",
+        "item_license_unverified",
+        "body_path_unsupported",
+        "wikidot_automated_read_terms_restriction"
+      ]
+    }
+  ],
+  "work_groups": [
+    {
+      "key": "https://fondationscp.wikidot.com/le-test-des-gdi",
+      "editions": [
+        "https://scp-int.wikidot.com/le-test-des-gdi"
+      ],
+      "existing_catalog_matches": []
+    },
+    {
+      "key": "https://fondationscp.wikidot.com/niveaux-de-menace-des-objets-scp",
+      "editions": [
+        "https://scp-int.wikidot.com/niveaux-de-menace-des-objets-scp"
+      ],
+      "existing_catalog_matches": []
+    },
+    {
+      "key": "https://fondationscp.wikidot.com/saphir-centre",
+      "editions": [
+        "https://scp-wiki.wikidot.com/saphir-centre"
+      ],
+      "existing_catalog_matches": []
+    },
+    {
+      "key": "https://fondationscp.wikidot.com/scp-1054-fr-j",
+      "editions": [
+        "https://scp-int.wikidot.com/scp-1054-fr-j"
+      ],
+      "existing_catalog_matches": []
+    },
+    {
+      "key": "https://lafundacionscp.wikidot.com/scp-es-101-j",
+      "editions": [
+        "https://scp-wiki.wikidot.com/scp-es-101-j"
+      ],
+      "existing_catalog_matches": []
+    },
+    {
+      "key": "https://lafundacionscp.wikidot.com/scp-es-138",
+      "editions": [
+        "https://scp-int.wikidot.com/scp-es-138"
+      ],
+      "existing_catalog_matches": []
+    },
+    {
+      "key": "https://scp-int.wikidot.com/deleted:scp-cn-994",
+      "editions": [
+        "https://scp-int.wikidot.com/deleted:scp-cn-994"
+      ],
+      "existing_catalog_matches": []
+    },
+    {
+      "key": "https://scp-int.wikidot.com/goi-index",
+      "editions": [
+        "https://scp-int.wikidot.com/goi-index"
+      ],
+      "existing_catalog_matches": []
+    },
+    {
+      "key": "https://scp-int.wikidot.com/international-goi-contest-2019",
+      "editions": [
+        "https://scp-int.wikidot.com/international-goi-contest-2019"
+      ],
+      "existing_catalog_matches": []
+    },
+    {
+      "key": "https://scp-int.wikidot.com/macro-7happy7-proposal",
+      "editions": [
+        "https://scp-int.wikidot.com/macro-7happy7-proposal"
+      ],
+      "existing_catalog_matches": []
+    },
+    {
+      "key": "https://scp-jp.wikidot.com/scp-040-jp",
+      "editions": [
+        "https://scp-int.wikidot.com/scp-040-jp",
+        "https://scp-wiki.wikidot.com/scp-040-jp"
+      ],
+      "existing_catalog_matches": []
+    },
+    {
+      "key": "https://scp-jp.wikidot.com/scp-280-jp",
+      "editions": [
+        "https://scp-int.wikidot.com/scp-280-jp",
+        "https://scp-wiki.wikidot.com/scp-280-jp"
+      ],
+      "existing_catalog_matches": []
+    },
+    {
+      "key": "https://scp-jp.wikidot.com/scp-404-jp",
+      "editions": [
+        "https://scp-int.wikidot.com/scp-404-jp"
+      ],
+      "existing_catalog_matches": []
+    },
+    {
+      "key": "https://scp-jp.wikidot.com/scp-488-jp",
+      "editions": [
+        "https://scp-wiki.wikidot.com/scp-488-jp"
+      ],
+      "existing_catalog_matches": []
+    },
+    {
+      "key": "https://scp-jp.wikidot.com/scpaaaaaaaaaaaaaaaaaa-jp-j",
+      "editions": [
+        "https://scp-int.wikidot.com/scpaaaaaaaaaaaaaaaaaa-jp-j"
+      ],
+      "existing_catalog_matches": []
+    },
+    {
+      "key": "https://scp-jp.wikidot.com/silent-forest-ikuragunkan",
+      "editions": [
+        "https://scp-int.wikidot.com/silent-forest-ikuragunkan",
+        "https://scp-wiki.wikidot.com/silent-forest-ikuragunkan"
+      ],
+      "existing_catalog_matches": []
+    },
+    {
+      "key": "https://scp-pl.wikidot.com/kompas-parapolityczny-na-trudne-czasy",
+      "editions": [
+        "https://scp-wiki.wikidot.com/kompas-parapolityczny-na-trudne-czasy"
+      ],
+      "existing_catalog_matches": []
+    },
+    {
+      "key": "https://scp-pl.wikidot.com/scp-6470",
+      "editions": [
+        "https://scp-wiki.wikidot.com/scp-6470"
+      ],
+      "existing_catalog_matches": []
+    },
+    {
+      "key": "https://scp-pl.wikidot.com/scp-pl-kot-j",
+      "editions": [
+        "https://scp-wiki.wikidot.com/scp-pl-kot-j"
+      ],
+      "existing_catalog_matches": []
+    },
+    {
+      "key": "https://scp-ru.wikidot.com/class-d-recruiting",
+      "editions": [
+        "https://scp-wiki.wikidot.com/class-d-recruiting"
+      ],
+      "existing_catalog_matches": []
+    },
+    {
+      "key": "https://scp-ru.wikidot.com/forum:thread",
+      "editions": [
+        "https://scp-int.wikidot.com/forum:thread"
+      ],
+      "existing_catalog_matches": []
+    },
+    {
+      "key": "https://scp-ru.wikidot.com/list-of-foundation-s-internal-departments",
+      "editions": [
+        "https://scp-wiki.wikidot.com/list-of-foundation-s-internal-departments"
+      ],
+      "existing_catalog_matches": []
+    },
+    {
+      "key": "https://scp-ru.wikidot.com/main",
+      "editions": [
+        "https://scp-int.wikidot.com/main"
+      ],
+      "existing_catalog_matches": []
+    },
+    {
+      "key": "https://scp-ru.wikidot.com/scp-206",
+      "editions": [
+        "https://scp-wiki.wikidot.com/scp-206"
+      ],
+      "existing_catalog_matches": []
+    },
+    {
+      "key": "https://scp-ru.wikidot.com/scp-2195",
+      "editions": [
+        "https://scp-wiki.wikidot.com/scp-2195"
+      ],
+      "existing_catalog_matches": []
+    },
+    {
+      "key": "https://scp-ru.wikidot.com/swelling-of-the-worlds",
+      "editions": [
+        "https://scp-wiki.wikidot.com/swelling-of-the-worlds"
+      ],
+      "existing_catalog_matches": []
+    },
+    {
+      "key": "https://scp-wiki-cn.wikidot.com/2521-escaped",
+      "editions": [
+        "https://scp-int.wikidot.com/2521-escaped",
+        "https://scp-wiki.wikidot.com/2521-escaped"
+      ],
+      "existing_catalog_matches": []
+    },
+    {
+      "key": "https://scp-wiki-cn.wikidot.com/scp-cn-1109",
+      "editions": [
+        "https://scp-int.wikidot.com/scp-cn-1109",
+        "https://scp-wiki.wikidot.com/scp-cn-1109"
+      ],
+      "existing_catalog_matches": []
+    },
+    {
+      "key": "https://scp-wiki-cn.wikidot.com/scp-cn-1210",
+      "editions": [
+        "https://scp-int.wikidot.com/scp-cn-1210"
+      ],
+      "existing_catalog_matches": []
+    },
+    {
+      "key": "https://scp-wiki-de.wikidot.com/scp-011-de",
+      "editions": [
+        "https://scp-int.wikidot.com/scp-011-de"
+      ],
+      "existing_catalog_matches": []
+    },
+    {
+      "key": "https://scp-wiki-de.wikidot.com/scp-055-de-j",
+      "editions": [
+        "https://scp-int.wikidot.com/scp-055-de-j",
+        "https://scp-wiki.wikidot.com/scp-055-de-j"
+      ],
+      "existing_catalog_matches": []
+    },
+    {
+      "key": "https://scp-wiki.wikidot.com/scp-179",
+      "editions": [
+        "https://scp-wiki.wikidot.com/scp-179"
+      ],
+      "existing_catalog_matches": [
+        {
+          "source": "scp_wiki",
+          "source_id": "scp-179",
+          "title": "SCP-179: (SCP-ES-026) - Sauelsuesor"
+        }
+      ]
+    },
+    {
+      "key": "https://scp-wiki.wikidot.com/scp-2470",
+      "editions": [
+        "https://scp-wiki.wikidot.com/scp-2470"
+      ],
+      "existing_catalog_matches": []
+    },
+    {
+      "key": "https://scpko.wikidot.com/drdobermann-artworks",
+      "editions": [
+        "https://scp-wiki.wikidot.com/drdobermann-artworks"
+      ],
+      "existing_catalog_matches": []
+    }
+  ]
+}

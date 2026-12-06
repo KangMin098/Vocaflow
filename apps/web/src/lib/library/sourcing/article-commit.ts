@@ -40,7 +40,7 @@ export function scpExcludedReason(subjects: readonly string[] | null | undefined
 
 /** 주문 확인 단계 한 줄 경고 — SCP 가 하나라도 있으면 */
 export function articleOrderWarnings(sources: readonly string[]): string[] {
-  return sources.includes('scp_wiki')
+  return sources.some((source) => source === 'scp_wiki' || source === 'scp_int')
     ? ['⚠ 공포 소재 — SCP 위키 글은 괴담·공포 설정을 다룬다(teen 이상 · gore/adult/sexual 태그 제외). 수업 전 내용을 확인할 것.']
     : []
 }

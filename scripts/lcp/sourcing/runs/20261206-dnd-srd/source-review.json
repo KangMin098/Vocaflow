@@ -1,0 +1,86 @@
+{
+  "source": "dnd_srd",
+  "reviewed_on": "2026-12-06",
+  "decision": "discovery_only_supported_receiving_path_absent",
+  "candidate_count": 0,
+  "receivable_eligible": 0,
+  "local_body_files_written": 0,
+  "db_writes": 0,
+  "discovery_documents": [
+    {
+      "version": "5.2.1",
+      "published_on": "2025-05-01",
+      "language": "en",
+      "document_title": "System Reference Document 5.2.1",
+      "author": "Wizards of the Coast LLC",
+      "official_source": "https://www.dndbeyond.com/srd",
+      "official_document_url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/legalcode",
+      "license_evidence": "Official PDF Legal Information, first page; official SRD release page",
+      "document_access_verified": "web tool returned application/pdf and first-page legal text/contents; no local PDF saved",
+      "pages_observed_by_web_tool": 364,
+      "item_units_extracted": 0
+    },
+    {
+      "version": "5.1",
+      "language": "en",
+      "document_title": "System Reference Document 5.1",
+      "author": "Wizards of the Coast LLC",
+      "official_source": "https://www.dndbeyond.com/srd",
+      "official_document_url": "https://media.dndbeyond.com/compendium-images/srd/5.1/SRD_CC_v5.1.pdf",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/legalcode",
+      "license_evidence": "Official release page and official PDF legal-page search result; CC edition identified separately from OGL edition",
+      "document_access_verified": "official link/legal metadata only; not independently downloaded",
+      "item_units_extracted": 0
+    }
+  ],
+  "attribution": {
+    "requirement": "Use the version's first-page Legal Information attribution statement in the derived work. Version 5.1 and 5.2.1 have their own wording.",
+    "required_components": ["exact SRD document name/version", "Wizards of the Coast LLC", "official SRD source URL", "CC BY 4.0 legalcode link"],
+    "additional_wizards_attribution": "Official legal page asks not to add other attribution to Wizards/parents/affiliates; optional fifth-edition compatibility wording is described there.",
+    "adaptation_changes": "Indicate modifications as required by CC BY 4.0.",
+    "share_alike": false,
+    "license_reference": "https://creativecommons.org/licenses/by/4.0/legalcode"
+  },
+  "scope": {
+    "official_scope_url": "https://www.dndbeyond.com/srd",
+    "corpus": "Only the exact versioned SRD: rules, character options, equipment, spells, magic items, creature descriptions/stat blocks and related reference material.",
+    "content_type": "reference",
+    "genre_discovery": "fantasy",
+    "not_a_story_corpus": true,
+    "not_included": ["D&D Beyond Basic Rules", "general D&D website text", "Forgotten Realms and other commercial setting content not present in the SRD", "excluded named characters/monsters/IP", "website logos and page images"],
+    "basic_rules_evidence": "https://www.dndbeyond.com/creator-faq",
+    "images_for_future_pipeline": "excluded unless independently verified in the exact permitted corpus"
+  },
+  "popularity": {
+    "verified_downloads_or_ratings": null,
+    "finding_ko": "공식 페이지에서 항목별 조회·다운로드·평점 수치를 확인하지 못했다. 브랜드 인지도를 숫자 신호로 대체하지 않는다."
+  },
+  "teen_filter": {
+    "status": "not_run_no_units_extracted",
+    "finding_ko": "전체 규칙서를 청소년 적합으로 통과시키지 않는다. 향후 단위별 실제 묘사를 읽어 폭력·신체 훼손·자해·성인 소재를 제외하고, 서술형 부분과 숫자 중심 규칙을 구분해야 한다. 제목·괴물명만으로 적합/부적합을 자동 확정하지 않는다."
+  },
+  "receiving_support": {
+    "local_seed_source_allowed": false,
+    "local_book_source_allowed": false,
+    "local_book_body_supported": false,
+    "local_article_body_supported": false,
+    "local_evidence": ["apps/web/src/lib/library/sourcing/committable.ts", "apps/web/src/lib/library/sourcing/article-commit.ts"],
+    "live_db_read_only_check": [
+      {"table":"library_seed_catalog","constraint":"library_seed_catalog_source_check","mentions_dnd":false,"allows_dnd_srd":false,"definition_md5":"d39c6f2938795aa48fcd5bbe8e5605ea"},
+      {"table":"library_books","constraint":"library_books_source_check","mentions_dnd":false,"allows_dnd_srd":false,"definition_md5":"8181232e1420ac325efffc8dd1dbd148"},
+      {"table":"library_articles","constraint":"library_articles_source_check","mentions_dnd":false,"allows_dnd_srd":false,"definition_md5":"6dcb8c63a62b7850eb2013d8eab7a527"}
+    ],
+    "db_check_method": "SELECT pg_constraint joined pg_class/pg_namespace; no table data or schema changed",
+    "finding_ko": "공식 공개 PDF는 확인됐지만 source CHECK 및 본문 수집기가 없다. reference 단위도 현재 수신 계약이 없어 적재 가능한 후보로 세지 않는다."
+  },
+  "validation": {
+    "official_license_and_version": "verified_for_discovery",
+    "live_db_source_check": "verified_read_only",
+    "static_local_support_and_zero_counts": "passed",
+    "unit_extraction_and_body_ingest": "not_run",
+    "collector_tests": "not_run_no_collector_implemented"
+  }
+}

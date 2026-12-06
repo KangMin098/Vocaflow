@@ -79,6 +79,12 @@ describe('planFromCatalog — 카탈로그 질의(S1)', () => {
     expect(planFromCatalog(req({ kind: 'short_story', genres: ['horror'], audience: 'child' }), [backroom], { owned: new Map(), now: NOW }).ranked).toHaveLength(0)
     expect(planFromCatalog(req({ kind: 'short_story', genres: ['horror'], audience: 'teen' }), [backroom], { owned: new Map(), now: NOW }).ranked).toHaveLength(1)
   })
+  it('한국 SCP 요청은 origin_branch=ko 만 후보로 남긴다', () => {
+    const request = req({ utterance: '한국 SCP 추천해줘', kind: 'short_story', genres: ['horror'], originBranch: 'ko' })
+    const ko = row('ko', { source: 'scp_int' as never, genre: 'SCP article', subjects: [] }, { content_type: 'short_story', origin_branch: 'ko', rights: passRights(), value: { audience_fit: { child: 0, teen: 0.6, adult: 0.6 } } })
+    const other = row('jp', { source: 'scp_int' as never, genre: 'SCP article', subjects: [] }, { content_type: 'short_story', origin_branch: 'jp', rights: passRights(), value: { audience_fit: { child: 0, teen: 0.6, adult: 0.6 } } })
+    expect(planFromCatalog(request, [ko, other], { owned: new Map(), now: NOW }).ranked.map((x) => x.text_edition.source_id)).toEqual(['ko'])
+  })
   it('특정 세부 장르 없는 청소년 소설도 fiction 요청의 HathiTrust 보류 후보로 제시한다', () => {
     const candidate = row('youth', { source: 'hathitrust' as never, genre: 'Juvenile', subjects: ['Juvenile fiction'], published_year: 1955 }, { publication_country: 'US', body_source: null, rights: { ...passRights(), verdict: 'hold', reasons: ['본국 미확인'] } })
     const result = planFromCatalog(req({ genres: ['fiction'], publication: { minYear: 1950, maxYear: 1959, country: 'US' } }), [candidate], { owned: new Map(), now: NOW })

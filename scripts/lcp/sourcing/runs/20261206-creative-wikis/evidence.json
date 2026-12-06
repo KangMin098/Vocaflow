@@ -1,0 +1,63 @@
+{
+  "as_of": "2026-12-06",
+  "scope": "Two official leads researched through indexed owner/policy sources; not an exhaustive census. No catalog item discovery or body/API collection.",
+  "platform_terms": {
+    "url": "https://www.wikidot.com/legal:terms-of-service",
+    "section": "Other prohibited usage 6; Copyright policy",
+    "observed": "Official policy read through web tool on this date. Automated reading/posting/changing content outside officially available features is prohibited; RSS access is explicitly excepted. No RSS was used. Site license can differ; incompatible third-party material is prohibited and exceptions must be stated.",
+    "automated_collection_permission": false
+  },
+  "license_reference": {
+    "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "observed": "Attribution and license link, indicate modifications; adaptations under same license; no additional legal or technological restrictions; no warranties concerning other rights.",
+    "applies_to": "Wayward's cited 4.0 license, not a substitution for Sxlaris's unverified current version or individual rights provenance"
+  },
+  "leads": [
+    {
+      "key": "sxlaris",
+      "name": "Sxlaris",
+      "url": "https://sxlaris.wikidot.com/",
+      "official_indexed_sources": [
+        "https://www.worldanvil.com/w/sxlaris-sxlar-wasteland",
+        "https://publish.obsidian.md/kyphxr/Sxlaris/Sxlaris"
+      ],
+      "evidence_kind": "Creator-published project descriptions in search index; fiction pages were not directly fetched",
+      "finding": "World Anvil creator page names its creator sxlar wasteland, describes a shared fictional sandbox, says it moved to Wikidot, and states CC BY-SA unless otherwise noted without establishing the current wiki license version. The creator's Kybrary explicitly describes Sxlaris as an SCP canon and links sxlaris.wikidot.com. Therefore this source cannot be classified as original-only fiction; SCP-derived contributions require upstream attribution/provenance too.",
+      "official_license_verified": false,
+      "license": null,
+      "license_claim": "CC BY-SA, version/current wiki exceptions unverified",
+      "original_only_verified": false,
+      "independent_universe_claim": false,
+      "attribution_policy_verified": false,
+      "derivative_scope_verified": false,
+      "permitted_collection_path_verified": false,
+      "item_provenance_verified": false,
+      "decision": "exclude_from_eligible",
+      "reasons": ["Explicit SCP canon rather than original-only content", "Current version, exceptions and upstream attribution unresolved", "Wikidot automated access policy prohibits unapproved collection"]
+    },
+    {
+      "key": "wayward",
+      "name": "The Wayward Society",
+      "url": "https://wayward.wikidot.com/",
+      "official_indexed_sources": ["https://wayward.wikidot.com/about:frequently-asked-questions"],
+      "evidence_kind": "Official FAQ in search index, policy text only; no fiction body or catalog listing was requested",
+      "finding": "FAQ says community and fictional universe are independent from SCP, RPC and Wanderer's Library. It identifies CC BY-SA4.0 for wiki content including format, lore, characters, insignia and authors' works. It provides attribution using work title, author, source URL and license; says derivatives must use the same license and permits translations. This is a site policy statement, not verification that every page contains only original licensed material.",
+      "official_license_verified": true,
+      "license": "CC-BY-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "original_only_verified": false,
+      "independent_universe_claim": true,
+      "attribution_policy_verified": true,
+      "derivative_scope_verified": true,
+      "permitted_collection_path_verified": false,
+      "item_provenance_verified": false,
+      "decision": "hold_research_only",
+      "reasons": ["Independent fictional universe is supported, original-only per-item provenance is unverified", "No officially permitted metadata/export collection path established", "Wikidot automatic reading restriction; robots alone is insufficient"]
+    }
+  ],
+  "other_search_leads_not_promoted": [
+    {"name":"RPC Authority","reason":"Search supplied third-party descriptions and in-universe administration text, not a sufficiently verified official licensing/provenance policy. No candidate or content access."},
+    {"name":"Liminal Archives","reason":"Search did not establish an official licensing/provenance policy. No candidate or content access."}
+  ],
+  "collection": {"robots_only_direct_requests":2,"list_requests":0,"fiction_body_requests":0,"api_requests":0,"image_requests":0,"db_writes":0,"catalog_candidates":0}
+}

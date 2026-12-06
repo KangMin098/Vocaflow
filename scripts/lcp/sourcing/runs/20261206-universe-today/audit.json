@@ -1,0 +1,41 @@
+{
+  "source": "universe_today",
+  "as_of": "2026-12-06",
+  "metadata_rows": 50,
+  "harvest_eligible": 0,
+  "hold": 50,
+  "source_sitemap_urls": 24791,
+  "source_article_urls": 24649,
+  "source_robots": "Allow /; Disallow /index-*.html",
+  "site_license": "CC-BY-4.0",
+  "license_url": "https://www.universetoday.com/contact-us",
+  "images": "excluded; publisher does not own all image rights",
+  "attribution": "Universe Today and original journalist; original link requested; CC BY 4.0 license and change indication required",
+  "supported_source": false,
+  "seed_check": false,
+  "article_check": false,
+  "body_ingester": false,
+  "body_route": null,
+  "article_requests": 0,
+  "image_requests": 0,
+  "db_writes": 0,
+  "external_calls": 0,
+  "popularity_known": 6,
+  "all_authors_known": true,
+  "all_dates_explicit": true,
+  "date_note": "Listing publication times only. Sitemap lastmod is modification metadata, never substituted for publication date.",
+  "scope_note": "Investigation completed at support gate; homepage sample only, not an 800-item or three-year complete catalog.",
+  "age_level_note": "Publisher describes classroom-friendly/ad-free site, without validated age, grade, CEFR or Lexile. General public astronomy journalism; no measured reading level assigned.",
+  "discovery": {
+    "homepage": "https://www.universetoday.com/",
+    "next_listing": "https://www.universetoday.com/page/2",
+    "advertised_listing_pages": 493,
+    "news_sitemap": "https://www.universetoday.com/news-sitemap.xml",
+    "feeds": "rss.xml and atom.xml advertised; not requested because they may contain article bodies"
+  },
+  "blockers": [
+    "universe_today is absent from both source CHECKs and body implementation",
+    "item exceptions, attribution retention and text-only extraction need validation before harvest"
+  ],
+  "integration": "Owned investigation folder only; no DB or product code mutation"
+}

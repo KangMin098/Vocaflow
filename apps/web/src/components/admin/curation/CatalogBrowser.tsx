@@ -3,7 +3,7 @@
 //  ① 깔때기: 목록 → 작품 → 권리 통과 → 보유 / 주문 후보(통과·미보유) — 누르면 그 조건으로 거른다
 //  ② 소스 × 권리 행렬: 칸을 누르면 소스+판정 필터
 //  ③ 한 줄 필터 + 밀집 표(행 펼침에 매력·주의·근거)
-// 요약은 ?summary=1 (DB 즉석 집계), 행은 서버 쪽 나누기. 로직은 lib/library/catalog/browse.ts.
+// 요약·장르 지도는 ?summary=1 (DB 즉석 집계), 행은 서버 쪽 나누기.
 
 'use client'
 
@@ -27,6 +27,9 @@ import {
   type CatalogSummary,
   type VerdictFilter,
 } from '@/lib/library/catalog/browse'
+import { GENRE_MAP_FORMS, GENRE_MAP_GENRES, type GenreMapForm, type GenreMapGenre, type GenreMapRow } from '@/lib/library/catalog/genre-map'
+
+interface GenreMapSelection { genre: GenreMapGenre; audience: 'child' | 'teen' | 'adult'; form: GenreMapForm }
 
 const DEFAULT_FILTER: CatalogBrowseFilter = {
   source: null,
@@ -72,18 +75,27 @@ export function CatalogBrowser() {
   const [error, setError] = useState<string | null>(null)
   const [summary, setSummary] = useState<CatalogSummary | null>(null)
   const [summaryError, setSummaryError] = useState<string | null>(null)
+  const [genreMap, setGenreMap] = useState<GenreMapRow[] | null>(null)
+  const [genreMapError, setGenreMapError] = useState<string | null>(null)
+  const [genreSelection, setGenreSelection] = useState<GenreMapSelection | null>(null)
   const [open, setOpen] = useState<string | null>(null)
 
   useEffect(() => {
     const ctrl = new AbortController()
     fetch('/api/admin/library/seed-catalog-browse?summary=1', { signal: ctrl.signal })
       .then(async (res) => {
-        const body = (await res.json()) as { summary?: CatalogSummary; message?: string }
+        const body = (await res.json()) as { summary?: CatalogSummary; genreMap?: GenreMapRow[]; message?: string }
         if (!res.ok || !body.summary) throw new Error(body.message ?? `HTTP ${res.status}`)
         setSummary(body.summary)
+        if (!body.genreMap) throw new Error('장르 지도가 응답에 없습니다')
+        setGenreMap(body.genreMap)
       })
       .catch((e: unknown) => {
-        if (!ctrl.signal.aborted) setSummaryError(e instanceof Error ? e.message : String(e))
+        if (!ctrl.signal.aborted) {
+          const message = e instanceof Error ? e.message : String(e)
+          setSummaryError(message)
+          setGenreMapError(message)
+        }
       })
     return () => ctrl.abort()
   }, [])
@@ -92,7 +104,10 @@ export function CatalogBrowser() {
     const ctrl = new AbortController()
     setLoading(true)
     setError(null)
-    fetch(`/api/admin/library/seed-catalog-browse?${catalogFilterQuery(filter)}`, { signal: ctrl.signal })
+    const url = genreSelection
+      ? `/api/admin/library/seed-catalog-browse?genreKey=${genreSelection.genre}&audience=${genreSelection.audience}&form=${genreSelection.form}&offset=${filter.offset}&limit=${filter.limit ?? CATALOG_PAGE_SIZE}`
+      : `/api/admin/library/seed-catalog-browse?${catalogFilterQuery(filter)}`
+    fetch(url, { signal: ctrl.signal })
       .then(async (res) => {
         const body = (await res.json()) as { rows?: CatalogBrowseRow[]; total?: number; message?: string }
         if (!res.ok) throw new Error(body.message ?? `HTTP ${res.status}`)
@@ -108,15 +123,19 @@ export function CatalogBrowser() {
         if (!ctrl.signal.aborted) setLoading(false)
       })
     return () => ctrl.abort()
-  }, [filter])
+  }, [filter, genreSelection])
 
-  const update = (patch: Partial<CatalogBrowseFilter>) => setFilter((f) => ({ ...f, ...patch, offset: 0 }))
+  const update = (patch: Partial<CatalogBrowseFilter>) => {
+    setGenreSelection(null)
+    setFilter((f) => ({ ...f, ...patch, offset: 0 }))
+  }
   const limit = filter.limit ?? CATALOG_PAGE_SIZE
   const page = Math.floor(filter.offset / limit) + 1
   const pages = Math.max(1, Math.ceil(total / limit))
   const isActive = (p: Partial<CatalogBrowseFilter>) =>
     Object.entries(p).every(([k, v]) => filter[k as keyof CatalogBrowseFilter] === v)
   const reset = () => {
+    setGenreSelection(null)
     setSearchDraft('')
     setGenreDraft('')
     setFilter({ ...DEFAULT_FILTER, limit })
@@ -126,6 +145,15 @@ export function CatalogBrowser() {
     <section className="flex flex-col gap-2" aria-label="카탈로그">
       <Funnel summary={summary} error={summaryError} isActive={isActive} apply={(p) => update({ ...p })} />
       {summary && <Matrix summary={summary} filter={filter} apply={update} />}
+      <GenreMapPanel
+        rows={genreMap}
+        error={genreMapError}
+        selection={genreSelection}
+        onSelect={(selection) => {
+          setGenreSelection(selection)
+          setFilter((f) => ({ ...f, audience: selection.audience, verdict: 'pass', offset: 0 }))
+        }}
+      />
 
       <form
         className="flex flex-wrap items-center gap-1.5 rounded-[var(--r-md)] border border-[var(--bd)] bg-[var(--bg2)] p-1.5"
@@ -223,6 +251,46 @@ export function CatalogBrowser() {
       {pages > 1 && (
         <div className="flex justify-end">
           <Pager page={page} pages={pages} loading={loading} limit={limit} setFilter={setFilter} />
+        </div>
+      )}
+    </section>
+  )
+}
+
+function GenreMapPanel({
+  rows,
+  error,
+  selection,
+  onSelect,
+}: {
+  rows: GenreMapRow[] | null
+  error: string | null
+  selection: GenreMapSelection | null
+  onSelect: (selection: GenreMapSelection) => void
+}) {
+  if (error) return <p role="status" className="text-[12px] text-[var(--learn-error)]">장르 지도 조회 실패: {error}</p>
+  const count = (genre: GenreMapGenre, audience: 'child' | 'teen' | 'adult', form: GenreMapForm) =>
+    rows?.find((r) => r.genre === genre && r.audience === audience && r.form === form)?.eligible ?? 0
+  return (
+    <section className="rounded-[var(--r-md)] border border-[var(--bd)] bg-[var(--bg)] p-2" aria-label="장르·대상별 받을 수 있는 통과 후보">
+      <h3 className="mb-1 text-[13px] font-semibold text-[var(--t1)]">장르 지도 · 받을 수 있는 통과 후보</h3>
+      <p className="mb-2 text-[11px] text-[var(--t2)]">영어 · 권리 pass · 지원 본문 경로 · 장르·대상 분류 완료 행. 청소년 픽션 목표는 책·단편·연작 150개입니다.</p>
+      {!rows ? <p role="status" className="text-[12px] text-[var(--t2)]">장르 지도를 불러오는 중…</p> : (
+        <div className="max-h-[360px] overflow-auto rounded border border-[var(--bd)]">
+          <table className="w-full border-collapse text-[11px]">
+            <thead className="sticky top-0 bg-[var(--bg2)] text-left text-[var(--t2)]"><tr><th className="px-2 py-1">장르</th><th className="px-2 py-1">대상</th>{GENRE_MAP_FORMS.map((form) => <th key={form} className="px-2 py-1 text-right">{form}</th>)}</tr></thead>
+            <tbody>{GENRE_MAP_GENRES.flatMap((genre) => (['child', 'teen', 'adult'] as const).map((audience) => {
+              const fictionTotal = count(genre, audience, 'book') + count(genre, audience, 'short_story') + count(genre, audience, 'series')
+              return <tr key={`${genre}-${audience}`} className={`border-t border-[var(--bd)] ${audience === 'teen' && fictionTotal < 150 ? 'bg-[color-mix(in_srgb,var(--learn-review)_8%,transparent)]' : ''}`}>
+                <th scope="row" className="px-2 py-1 text-left font-medium">{genre}</th><td className="px-2 py-1">{audience}</td>
+                {GENRE_MAP_FORMS.map((form) => {
+                  const value = count(genre, audience, form)
+                  const active = selection?.genre === genre && selection.audience === audience && selection.form === form
+                  return <td key={form} className="px-2 py-1 text-right"><button type="button" disabled={value === 0} aria-pressed={active} onClick={() => onSelect({ genre, audience, form })} className={`min-h-[44px] min-w-[44px] rounded px-1.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--bdf)] disabled:opacity-50 ${active ? 'bg-[var(--p)] text-[var(--on-p)]' : 'hover:bg-[var(--bg2)]'}`}>{value.toLocaleString()}</button></td>
+                })}
+              </tr>
+            }) )}</tbody>
+          </table>
         </div>
       )}
     </section>

@@ -1,0 +1,9 @@
+{
+ "source": "wikisource",
+ "table": "library_seed_catalog",
+ "checked_at": "2026-12-06",
+ "basis": "Supabase dev SELECT: source count 0; pg_constraint seed false, library_books true",
+ "ids": [],
+ "seed_check_allows": false,
+ "books_check_allows": true
+}

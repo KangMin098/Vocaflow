@@ -397,6 +397,11 @@ export const LCP_HELP: HelpRegistry = {
                 '소스 필터에 HathiTrust·PG Australia·Roy Glashan·Backrooms·Wanderer’s Library·Frontiers for Young Minds·Futurity·SciDev·360info·EFF·Zen Habits 등을 고를 수 있다. 「본문 경로 없음」은 목록만 확보한 행이며 바로 본문을 받을 수 있다는 뜻이 아니다. HathiTrust의 미국 발행 판만으로 저자 국적·최초 발행국을 확정하지 않아 확인 전에는 보류/불가다. 「만화」 형태의 Pepper&Carrot는 라이선스와 별개로 표시 형식 미지원이라 보류한다. Open Newswire는 발견용 색인이라 원 매체 권리 확인 전 보류, OECD는 항목별 라이선스 미확인이라 보류다. Zen Habits의 법률 확인 표지는 저자의 비공식 저작권 포기 선언에 관한 것이다. 이 목록을 보거나 거르는 동작은 본문 수집·적재·발행을 하지 않는다.',
             },
             {
+              label: '장르 지도',
+              detail:
+                '영어 원문·권리 pass·지원 본문 경로·대표 작품·장르와 대상 적합도가 확인된 카탈로그 행만 센다. 청소년 픽션 목표는 장르별 책·단편·연작 150개이며 미달 칸은 강조된다. 칸을 누르면 해당 장르·대상·형태의 받을 수 있는 후보 목록으로 이동한다. 이 지도는 새로 열 때 전체 카탈로그에서 다시 집계한다.',
+            },
+            {
               label: '카탈로그 보기',
             detail:
               '탭 위 「카탈로그」로 바꾸면 library_seed_catalog 를 읽기 전용으로 거른다 — 소스·장르(genre_norm)·대상(audience_fit ≥ 0.6)·권리 판정(통과/보류/불가/미판정)·인기 백분위·보유 여부·권리 표지(한국 전용 kr_only · 법률 확인 · 동일조건 SA · 요청 시 내림)·형태(책 · 단편 · 기사 · 장 — 기사형은 주문하면 library_articles 로 적재되고 출처 표시 블록이 붙는다. 장 단위·본문 수집기 없는 소스(OpenStax·NASA·VOA)는 후보 제시까지만). 깔때기 아래 표지 버튼은 그 표지 행 수이고 누르면 그 표지로 거른다. 권리 열의 작은 배지가 그 행의 표지이고, 펼친 행의 「출처 표시」는 CC 글을 실을 때 그대로 달아야 하는 문구다. 맨 위 깔때기(목록 → 작품 → 권리 통과 → 보유 · 주문 후보=통과·미보유)와 소스 × 권리 행렬은 DB 즉석 집계이고, 숫자·칸을 누르면 그 조건으로 거른다(필터와 무관하게 전체 그림을 유지 — 화면을 다시 열어야 갱신). 아래 표는 한 행 한 줄이고, 제목을 누르면 appeal·주의·known_for 링크·권리 사유와 근거 URL 이 펼쳐진다. 서버에서 30/100/200행씩 나눠 읽는다. 값이 비면 enrich·rights 드레인 전이라는 뜻이다(오류 아님). 사유 「영어 원문 아님」 보류는 원문 언어가 영어가 아닌 행이다(tools/detect-language.mjs 가 판별). StoryWeaver·Bloom 행이 전부 「보류」인 것은 권리가 아니라 본문 접근 문제다(StoryWeaver /read 인증 필요 · Bloom API 키 없음) — 접근이 풀리면 catalog rights 를 다시 돌린다. 큐 추가는 하지 않는다 — 주문은 /book-source, 개별 적재는 「소스 GET (대량)」.',

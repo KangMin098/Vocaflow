@@ -130,6 +130,15 @@ describe('요청 명세', () => {
     const bad = normalizeSourcingRequest({ utterance: 'x', genres: ['dragons' as never], count: 99 }, ['gutenberg'])
     expect(bad.ok).toBe(false)
   })
+
+  it('괴담·한국 SCP·옛날 만화 표지를 요청 형태에 고정한다', () => {
+    const horror = normalizeSourcingRequest({ utterance: '무서운 이야기 추천해줘', kind: 'book', genres: ['fantasy'] }, ['scp_wiki'])
+    expect(horror.ok && horror.request).toMatchObject({ kind: 'short_story', genres: ['horror'] })
+    const ko = normalizeSourcingRequest({ utterance: '한국 SCP 추천해줘', genres: ['science'] }, ['scp_int'])
+    expect(ko.ok && ko.request).toMatchObject({ kind: 'short_story', genres: ['horror'], originBranch: 'ko' })
+    const comic = normalizeSourcingRequest({ utterance: '옛날 만화 추천해줘' }, ['digital_comic_museum'])
+    expect(comic.ok && comic.request).toMatchObject({ kind: 'comic', genres: [] })
+  })
 })
 
 function row(over: Partial<SeedRow>): SeedRow {

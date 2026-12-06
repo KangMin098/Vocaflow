@@ -7,7 +7,7 @@
 import type { CatalogCurationMeta } from '../catalog/contract'
 import type { AnySeedSource, SeedRow } from '../seed-fetchers/types'
 import { scpAudienceAllowed, scpExcludedReason } from './article-commit'
-import { ARTICLE_CONTENT_TYPES, COMIC_CONTENT_TYPE, GENRE_KEYWORDS, HORROR_WIKI_SOURCES, PICTURE_BOOK_SOURCES, SHORT_STORY_ARTICLE_SOURCES } from './genre-map'
+import { ARTICLE_CONTENT_TYPES, COMIC_CONTENT_TYPE, GENRE_KEYWORDS, GENRE_KEYWORDS_KO, HORROR_WIKI_SOURCES, PICTURE_BOOK_SOURCES, SHORT_STORY_ARTICLE_SOURCES } from './genre-map'
 import { SOURCE_LICENSE, seTranslators, type PlanResult, type SourceReport, type WorkCandidate } from './plan'
 import type { SourcingGenre, SourcingRequest } from './request'
 import { classifyLicense, type RightsVerdict } from './rights'
@@ -39,29 +39,6 @@ export interface CatalogRow {
   imported_to_books?: boolean | null
   imported_book_id?: string | null
   curation_meta: CatalogCurationMeta | null
-}
-
-/** curation_meta.genre_norm(기존 한국어 장르 라벨)용 낱말 */
-export const GENRE_KEYWORDS_KO: Record<SourcingGenre, RegExp> = {
-  fiction: /소설|이야기/,
-  fantasy: /판타지|환상|마법|동화적/,
-  adventure: /모험/,
-  mystery: /추리|미스터리|탐정/,
-  sci_fi: /공상과학|과학 ?소설|SF/i,
-  horror: /공포|호러|괴기|고딕/,
-  romance: /로맨스|연애/,
-  humor: /유머|풍자|희극|코미디/,
-  fairy_tale: /동화|민담|옛이야기/,
-  myth_folklore: /신화|전설|민담/,
-  school_family: /학교|가족|성장/,
-  animal: /동물/,
-  historical: /역사 ?소설|역사 로맨스/,
-  biography: /전기|회고|자서전/,
-  science: /과학(?! ?소설)/,
-  history: /역사(?! ?소설| 로맨스)/,
-  philosophy: /철학/,
-  current_affairs: /시사|뉴스|사회/,
-  self_help: /자기계발|습관|생활 습관/,
 }
 
 /** fitScore 가 읽는 영어 표지 — 한국어 라벨로만 걸린 장르를 점수에 반영 */
@@ -259,6 +236,12 @@ export function planFromCatalog(req: SourcingRequest, rows: CatalogRow[], deps: 
     if (req.kind === 'picture_book' ? !picture : picture) continue
     if ((row.curation_meta?.['value'] as { not_a_work?: unknown } | undefined)?.not_a_work) continue
     const ct = row.curation_meta?.['content_type']
+    const originBranch = row.curation_meta?.['origin_branch']
+      ?? (row.curation_meta?.['value'] as { origin_branch?: unknown } | undefined)?.origin_branch
+    if (req.originBranch && originBranch !== req.originBranch) {
+      skip(`원작 지부 ${req.originBranch} 아님`)
+      continue
+    }
     const articleLike = typeof ct === 'string' && ARTICLE_CONTENT_TYPES.has(ct)
     if ((req.kind === 'comic') !== (ct === COMIC_CONTENT_TYPE)) continue
     if (req.kind === 'article' ? !articleLike : articleLike && !(req.kind === 'short_story' && SHORT_STORY_ARTICLE_SOURCES.has(row.source))) continue

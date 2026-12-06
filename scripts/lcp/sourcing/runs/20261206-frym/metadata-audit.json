@@ -1,0 +1,348 @@
+{
+  "input": "scripts/lcp/sourcing/runs/catalog/frym.jsonl",
+  "sha256": "3e113291ce4c5fa9b008ce05b70f44123209aca59e68599fac4df1cf97cbf499",
+  "counts": {
+    "rows": 1000,
+    "duplicate_doi": 0,
+    "no_author": 0,
+    "no_license": 0,
+    "non_english": 0,
+    "reviewer_age_derived_band": 979,
+    "no_band": 21,
+    "reviewer_age_outside_8_15_rows": 21,
+    "license_link_statement_conflict": 3
+  },
+  "licenses": {
+    "CC BY 4.0": 996,
+    "CC BY-SA 4.0": 2,
+    "CC BY 3.0": 1,
+    "CC BY-SA 3.0": 1
+  },
+  "sections": {
+    "Human Health": 205,
+    "Earth Sciences": 205,
+    "Neuroscience and Psychology": 204,
+    "Chemistry and Materials": 25,
+    "Biodiversity": 204,
+    "Engineering and Technology": 56,
+    "Mathematics and Economics": 49,
+    "Astronomy and Physics": 52
+  },
+  "sampled_metadata": [
+    {
+      "source_id": "10.3389/frym.2026.2023469",
+      "title": "Why Are Fewer Babies Being Born?",
+      "author": "Robert J. Norman, R. John Aitken",
+      "language": "en",
+      "source_url": "https://kids.frontiersin.org/articles/10.3389/frym.2026.2023469",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "age_band": "12-15",
+      "age_band_evidence": "young reviewer ages on article page: 13,13,11 (site gives no explicit age band; derived from max reviewer age)"
+    },
+    {
+      "source_id": "10.3389/frym.2026.2009863",
+      "title": "How Many Snails Does It Take to Protect Coffee Trees?",
+      "author": "Teddy Lazebnik",
+      "language": "en",
+      "source_url": "https://kids.frontiersin.org/articles/10.3389/frym.2026.2009863",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "age_band": "8-11",
+      "age_band_evidence": "young reviewer ages on article page: 9,11 (site gives no explicit age band; derived from max reviewer age)"
+    },
+    {
+      "source_id": "10.3389/frym.2026.1900102",
+      "title": "How a Stroke Can Make Half of the World Seem to Disappear",
+      "author": "Eugénie Cataldo, Ilaria Sani",
+      "language": "en",
+      "source_url": "https://kids.frontiersin.org/articles/10.3389/frym.2026.1900102",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "age_band": "12-15",
+      "age_band_evidence": "young reviewer ages on article page: 15,9 (site gives no explicit age band; derived from max reviewer age)"
+    }
+  ],
+  "new_candidates": 0,
+  "new_eligible": 0,
+  "completeness": {
+    "license": {
+      "populated": 1000,
+      "missing": 0,
+      "percent": 100
+    },
+    "license_url": {
+      "populated": 1000,
+      "missing": 0,
+      "percent": 100
+    },
+    "license_evidence": {
+      "populated": 1000,
+      "missing": 0,
+      "percent": 100
+    },
+    "attribution": {
+      "populated": 1000,
+      "missing": 0,
+      "percent": 100
+    },
+    "citation": {
+      "populated": 1000,
+      "missing": 0,
+      "percent": 100
+    },
+    "genre": {
+      "populated": 1000,
+      "missing": 0,
+      "percent": 100
+    },
+    "age_band": {
+      "populated": 979,
+      "missing": 21,
+      "percent": 97.89999999999999
+    },
+    "audience_fit": {
+      "populated": 0,
+      "missing": 1000,
+      "percent": 0
+    },
+    "appeal": {
+      "populated": 0,
+      "missing": 1000,
+      "percent": 0
+    },
+    "rights_verdict": {
+      "populated": 0,
+      "missing": 1000,
+      "percent": 0
+    },
+    "eligibility": {
+      "populated": 0,
+      "missing": 1000,
+      "percent": 0
+    },
+    "body_source": {
+      "populated": 0,
+      "missing": 1000,
+      "percent": 0
+    },
+    "body_url": {
+      "populated": 0,
+      "missing": 1000,
+      "percent": 0
+    },
+    "source_url": {
+      "populated": 1000,
+      "missing": 0,
+      "percent": 100
+    },
+    "description": {
+      "populated": 1000,
+      "missing": 0,
+      "percent": 100
+    },
+    "word_count": {
+      "populated": 0,
+      "missing": 1000,
+      "percent": 0
+    },
+    "est_v_level": {
+      "populated": 0,
+      "missing": 1000,
+      "percent": 0
+    }
+  },
+  "distributions": {
+    "metaKeys": {
+      "content_type": 1000,
+      "doi": 1000,
+      "article_type": 1000,
+      "sections": 1000,
+      "first_published_year": 1000,
+      "images_excluded": 1000,
+      "age_band": 1000,
+      "age_band_evidence": 1000,
+      "harvest": 1000,
+      "license": 1000,
+      "license_url": 1000,
+      "license_evidence": 1000,
+      "attribution_text": 1000,
+      "citation": 1000,
+      "share_alike": 3
+    },
+    "genres": {
+      "science": 1000
+    },
+    "ageBands": {
+      "12-15": 795,
+      "8-11": 184,
+      "(missing)": 21
+    },
+    "existing_rights_verdicts": {
+      "(missing)": 1000
+    }
+  },
+  "review_flags": {
+    "nonstandard_license_samples": [
+      {
+        "source_id": "10.3389/frym.2026.1648286",
+        "title": "Following Feathers: Adventures with Bird Experts",
+        "author": "Jennifer L. Houtz, Olivia M. Givvin, Renee D. LaGrosse, Rachel E. Lanham, Sunny B. B. Stout, Milo C. Watson",
+        "description": "Scientists who study birds are called ornithologists. They look at feather color, flight patterns, and much more. Ornithologists collect data through observations of birds. They work with other experts who also study birds or other living things such as plants or insects to understand the challen...",
+        "license": "CC BY-SA 4.0",
+        "license_evidence": "article page \"Article information\": \"Copyright © 2026 Houtz, Givvin, LaGrosse, Lanham, Stout and Watson\" + \"Creative Commons Attribution License (CC BY)\" linking https://creativecommons.org/licenses/by-sa/4.0/",
+        "age_band": "12-15",
+        "reviewer_ages": [
+          15,
+          14,
+          12
+        ]
+      },
+      {
+        "source_id": "10.3389/frym.2025.1518792",
+        "title": "How Doctors Can See Into Your Heart Without Opening Your Chest",
+        "author": "Kevin Gu, Peter Joseph Mounsef, Josephine Pressacco",
+        "description": "Have you ever wondered how doctors look inside a person’s heart without opening their chest? The heart is a hard-working organ, and thanks to modern technology, doctors can explore it in incredible detail. Several common methods, ranging from classic X-rays to techniques that use strong magnets o...",
+        "license": "CC BY-SA 4.0",
+        "license_evidence": "article page \"Article information\": \"Copyright © 2025 Gu, Mounsef and Pressacco\" + \"Creative Commons Attribution License (CC BY)\" linking https://creativecommons.org/licenses/by-sa/4.0/",
+        "age_band": "12-15",
+        "reviewer_ages": [
+          13,
+          8
+        ]
+      },
+      {
+        "source_id": "10.3389/frym.2024.1252908",
+        "title": "Why Is It so Hard to Resist Marshmallows?",
+        "author": "Karis Colyer-Patel, Sammie Marie Back, Marc Andre Rebouillon, Roos van Oeveren, Jill Véronique Vis, Hanan El Marroun",
+        "description": "Have you ever wondered why it is so hard to resist soft, sweet, and melty marshmallows? There are two brain processes that play a role in situations like this: cognitive control and reward. Cognitive control helps us to make choices, and rewards are things we want to have because they make us fee...",
+        "license": "CC BY 3.0",
+        "license_evidence": "article page \"Article information\": \"Copyright © 2024 Colyer-Patel, Back, Rebouillon, van Oeveren, Vis and El Marroun\" + \"Creative Commons Attribution 3.0 Unported License (\" linking https://creativecommons.org/licenses/by/3.0/",
+        "age_band": "12-15",
+        "reviewer_ages": [
+          13,
+          13
+        ]
+      },
+      {
+        "source_id": "10.3389/frym.2023.1037013",
+        "title": "Salt: The Rock That Flows",
+        "author": "Oscar Fernandez, Mark G. Rowan",
+        "description": "Salt is a substance with many uses, including as a condiment in our food. Salt is also a rock, and it can be found underground in many places around the world. What makes rock salt fascinating is that over hundreds to millions of years it is a rock that flows! Over long periods of time, salt beha...",
+        "license": "CC BY-SA 3.0",
+        "license_evidence": "article page \"Article information\": \"Copyright © 2023 Fernandez and Rowan\" + \"Creative Commons Attribution License (CC BY)\" linking https://creativecommons.org/licenses/by-sa/3.0/igo/",
+        "age_band": "12-15",
+        "reviewer_ages": [
+          15,
+          12,
+          12
+        ]
+      }
+    ],
+    "missing_age_samples": [
+      {
+        "source_id": "10.3389/frym.2026.1767990",
+        "title": "Learning From Spiders: How Spider Silk Inspires Sustainable Clothing",
+        "author": "Gabriele Greco, Benjamin Schmuck, Anna Rising",
+        "description": "Every year, our clothes release huge amounts of plastics into the environment, and some of those plastics end up in our bodies. To make cleaner and safer fabrics, we can look at one of nature’s best fiber-makers: spiders! Spider silk is strong like steel, but seven times lighter, much stretchier,...",
+        "license": "CC BY 4.0",
+        "license_evidence": "article page \"Article information\": \"Copyright © 2026 Greco, Schmuck and Rising\" + \"Creative Commons Attribution License (CC BY)\" linking https://creativecommons.org/licenses/by/4.0/",
+        "age_band": null,
+        "reviewer_ages": [
+          14,
+          112,
+          11,
+          13
+        ]
+      },
+      {
+        "source_id": "10.3389/frym.2025.1572272",
+        "title": "Tackling the Too-Many-Devices Problem",
+        "author": "Mohamed-Slim Alouini, Christos Masouros",
+        "description": "Integrated sensing and communication (ISAC) is a new technology designed to solve the problem of “device clutter”. By combining sensing and communication into one system, ISAC reduces the need for extra devices, saves energy, and makes networks faster and smarter. It helps devices respond to chan...",
+        "license": "CC BY 4.0",
+        "license_evidence": "article page \"Article information\": \"Copyright © 2025 Alouini and Masouros\" + \"Creative Commons Attribution License (CC BY)\" linking https://creativecommons.org/licenses/by/4.0/",
+        "age_band": null,
+        "reviewer_ages": []
+      },
+      {
+        "source_id": "10.3389/frym.2023.1094312",
+        "title": "How Long Is a Note? Simple Experiments to Understand Sound",
+        "author": "Naomi Curati, Caryl Hart, Gianluca Memoli",
+        "description": "What is sound? How does it move? What are amplitude and pitch? In this introduction to the World of Sound, we present different practical experiments that can help readers find the answers. We use the methods of science buskers, who use only everyday objects to explain complex phenomena. Find a c...",
+        "license": "CC BY 4.0",
+        "license_evidence": "article page \"Article information\": \"Copyright © 2023 Curati, Hart and Memoli\" + \"Creative Commons Attribution License (CC BY)\" linking https://creativecommons.org/licenses/by/4.0/",
+        "age_band": null,
+        "reviewer_ages": []
+      }
+    ],
+    "potentially_sensitive_title_samples": [
+      {
+        "source_id": "10.3389/frym.2026.2023469",
+        "title": "Why Are Fewer Babies Being Born?",
+        "author": "Robert J. Norman, R. John Aitken",
+        "description": "Around the world, people are having fewer babies than they used to, and in many countries not enough babies are being born to keep the population the same size. This is happening partly because people are choosing to have children later, or not at all. Biology also plays a role: eggs and sperm ch...",
+        "license": "CC BY 4.0",
+        "license_evidence": "article page \"Article information\": \"Copyright © 2026 Norman and Aitken\" + \"Creative Commons Attribution License (CC BY)\" linking https://creativecommons.org/licenses/by/4.0/",
+        "age_band": "12-15",
+        "reviewer_ages": [
+          13,
+          13,
+          11
+        ]
+      },
+      {
+        "source_id": "10.3389/frym.2026.1900102",
+        "title": "How a Stroke Can Make Half of the World Seem to Disappear",
+        "author": "Eugénie Cataldo, Ilaria Sani",
+        "description": "Imagine it is your birthday, and a giant chocolate cake is sitting in front of you. You eat the frosting and sprinkles on the right... but completely ignore the left side. You are still hungry, but your brain says, “Nope, nothing more to eat here”! For some people who have had a brain injury, suc...",
+        "license": "CC BY 4.0",
+        "license_evidence": "article page \"Article information\": \"Copyright © 2026 Cataldo and Sani\" + \"Creative Commons Attribution License (CC BY)\" linking https://creativecommons.org/licenses/by/4.0/",
+        "age_band": "12-15",
+        "reviewer_ages": [
+          15,
+          9
+        ]
+      },
+      {
+        "source_id": "10.3389/frym.2026.1763974",
+        "title": "A New Hope for Treating Childhood Brain Cancer",
+        "author": "Michelle Monje",
+        "description": "The brain is full of billions of healthy cells—but sometimes a few of them can start growing out of control and become cancerous. The cells that “go bad” can form brain tumors called gliomas. We discovered that glioma cells actually connect directly with healthy brain cells and “hijack” the brain...",
+        "license": "CC BY 4.0",
+        "license_evidence": "article page \"Article information\": \"Copyright © 2026 Monje\" + \"Creative Commons Attribution License (CC BY)\" linking https://creativecommons.org/licenses/by/4.0/",
+        "age_band": "12-15",
+        "reviewer_ages": [
+          11,
+          14
+        ]
+      },
+      {
+        "source_id": "10.3389/frym.2026.1685400",
+        "title": "Using Math to Help Treat Brain Cancer",
+        "author": "Nicholas Harbour, Lee Curtin, Kyle W. Singleton, Matthew E. Hubbard, Markus R. Owen, Kristin R. Swanson",
+        "description": "Glioblastoma is the most common form of brain cancer in adults and remains one of the most lethal forms of cancer. Treating glioblastoma is uniquely challenging due to its aggressive nature and its critical location, the brain, which must remain largely undamaged. Due to these difficulties, there...",
+        "license": "CC BY 4.0",
+        "license_evidence": "article page \"Article information\": \"Copyright © 2026 Harbour, Curtin, Singleton, Hubbard, Owen and Swanson\" + \"Creative Commons Attribution License (CC BY)\" linking https://creativecommons.org/licenses/by/4.0/",
+        "age_band": "12-15",
+        "reviewer_ages": [
+          8,
+          13
+        ]
+      },
+      {
+        "source_id": "10.3389/frym.2026.1768144",
+        "title": "Can Doctors “Teach” the Body to Fight Cancer?",
+        "author": "Elena Catanzaro, Ellen Saeys, Mariia Saviuk, Sara De Brée, Eleonora Turrini, Dmitri V. Krysko",
+        "description": "Cancer. It is a big, scary word—but what is it really? Our bodies are made of tiny building blocks called cells. These cells grow, divide, and sometimes die on purpose—and that is a good thing! For example, when a fetus is growing inside its mother, the hands start out like little paddles. Then t...",
+        "license": "CC BY 4.0",
+        "license_evidence": "article page \"Article information\": \"Copyright © 2026 Catanzaro, Saeys, Saviuk, De Brée, Turrini and Krysko\" + \"Creative Commons Attribution License (CC BY)\" linking https://creativecommons.org/licenses/by/4.0/",
+        "age_band": "12-15",
+        "reviewer_ages": [
+          15,
+          15,
+          14,
+          12
+        ]
+      }
+    ]
+  },
+  "note": "Existing file evidence only. No new item license/body-access checks and no eligible promotion. Reviewer age is not target reading level."
+}

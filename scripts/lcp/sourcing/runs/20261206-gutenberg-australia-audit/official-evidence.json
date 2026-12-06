@@ -1,0 +1,47 @@
+{
+  "checked_at": "2026-12-06",
+  "evidence_type": "official_metadata_policy_pages_only",
+  "pages": [
+    {
+      "url": "https://gutenberg.net.au/",
+      "observed": "공식 홈페이지는 2025-01-01부터 추가 등록을 중단하고 사이트는 유지한다고 안내한다. 저자별 목록·라이선스·파일 이용 도움말을 직접 연결한다.",
+      "scope": "사이트 안내이며 개별 권리·언어·본문 응답 검증이 아님"
+    },
+    {
+      "url": "https://gutenberg.net.au/plusfifty.html",
+      "observed": "공식 전체 저자 색인은 A–M과 N–Z 두 목록으로 연결한다. 일부 외부 소장처 링크가 있음을 도움말도 설명한다.",
+      "scope": "목록 발견 경로"
+    },
+    {
+      "url": "https://gutenberg.net.au/plusfifty-a-m.html",
+      "observed": "저자 머리말·생몰년·작품명·연도·형식별 링크를 제공하는 목록이 표시되었다. 외부 RGL 링크도 존재한다.",
+      "scope": "목록이 열렸다는 관찰만; 연결된 전자책은 열지 않음"
+    },
+    {
+      "url": "https://gutenberg.net.au/plusfifty-n-z.html",
+      "observed": "One moment, please...",
+      "scope": "접근 도전 페이지. HTTP 상태는 도구가 제공하지 않았으므로 403/429로 단정하지 않음. 이후 추가 소스 요청 중지."
+    },
+    {
+      "url": "https://gutenberg.net.au/robots.txt",
+      "observed": "web 도구가 접근 불가를 반환함. 실제 HTTP 상태·robots 지시문 미확인.",
+      "scope": "수집 허용으로 해석하지 않음. 도전 페이지를 우회하는 다른 클라이언트 재시도 없음."
+    },
+    {
+      "url": "https://gutenberg.net.au/licence.html",
+      "observed": "호주에서 PD인 자료와 권리자의 허락으로 재배포하는 자료를 구분하며 허락본의 개별 헤더 제한을 따르도록 안내한다. 다른 국가의 권리는 별도로 확인해야 한다. 상업 이용·개작 시 PGA 헤더·표지·추가 소개 등 부가 콘텐츠를 제거하고 PGA 상표로 파생물을 연관시키지 않는 조건을 둔다.",
+      "scope": "사이트가 명시한 조건의 요약. 전체 700행에 대한 개별 사용 허락이나 한국·미국 권리 통과 근거가 아님."
+    },
+    {
+      "url": "https://gutenberg.net.au/help.html",
+      "observed": "작품별 Text/HTML/EPUB/MOBI/PDF 형식 링크와 읽기·저장 방법을 안내한다. 일부 작품은 외부 사이트에 있으며 PDF는 페이지 이미지라고 설명한다.",
+      "scope": "기술적 접근 경로의 공식 설명만 확인. 개별 전자책 GET/HEAD·파일 다운로드 미실행."
+    },
+    {
+      "url": "https://gutenberg.net.au/newsandreviews.html",
+      "observed": "홈페이지의 호주 저작권 안내 링크가 가리키는 페이지다. 지역별 권리 차이와 번역·편집·삽화 등 별도 기여자의 권리를 설명한다.",
+      "scope": "운영자 설명만 기록하며 현재 법률의 독립 판정은 하지 않음."
+    }
+  ],
+  "separate_automation_terms": "확인한 공식 페이지에서 자동 수집을 별도로 허용하는 조항·API·요청 간격은 확인하지 못했다. 일반 읽기·다운로드 안내를 대량 자동 이용 승인으로 확대하지 않는다."
+}

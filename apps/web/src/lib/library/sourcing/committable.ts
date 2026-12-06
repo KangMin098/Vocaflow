@@ -49,7 +49,6 @@ export const SEED_CATALOG_SOURCES = [
 export const LIBRARY_BOOKS_SOURCES = [
   'gutenberg',
   'standard_ebooks',
-  'wikisource',
   'wikibooks',
   'simple_wikipedia',
   'openstax',

@@ -4,6 +4,7 @@
 // 필터 정규화·행 정규화는 ./browse.ts (순수). 호출은 requireAdminApi 뒤 서버 라우트에서만.
 
 import type { SupabaseClient } from '@supabase/supabase-js'
+import { aggregateGenreMap, genreMapEligible, genreMapForm, genreMapMatches, genreMapMatchesAudience, type GenreMapGenre, type GenreMapRow } from './genre-map'
 import {
   AUDIENCE_FIT_MIN,
   CATALOG_PAGE_SIZE,
@@ -18,7 +19,7 @@ import {
 
 const VALUE = 'curation_meta->value'
 const COLUMNS =
-  'id, source, source_id, title, author, genre, source_url, imported_to_books, imported_book_id, fetched_at, curation_meta'
+  'id, source, source_id, title, author, language, genre, subjects, source_url, imported_to_books, imported_book_id, fetched_at, curation_meta'
 
 export async function browseSeedCatalog(
   client: SupabaseClient,
@@ -64,25 +65,61 @@ export async function browseSeedCatalog(
 
 const SUMMARY_COLUMNS =
   'source, imported_to_books, verdict:curation_meta->rights->>verdict, owned_book_id:curation_meta->work->>owned_book_id, work_key:curation_meta->work->>key, pop:curation_meta->value->popularity->>pct, territory:curation_meta->rights->>territory, legal:curation_meta->rights->>needs_legal_check, sa:curation_meta->rights->>share_alike, takedown:curation_meta->rights->>takedown_on_request'
-const SUMMARY_PAGE = 1000
+const GENRE_MAP_PAGE = 1000
 
-/** 깔때기·행렬 요약 — 필터와 무관한 전체 그림. 평평한 열만 1,000행씩 읽어 집계한다. */
-export async function summarizeSeedCatalog(client: SupabaseClient): Promise<CatalogSummary> {
+/** 관리자 진입 시 전체 카탈로그를 한 번만 읽어 깔때기와 장르 지도를 함께 집계한다. */
+export async function summarizeSeedCatalogAndGenreMap(client: SupabaseClient): Promise<{ summary: CatalogSummary; genreMap: GenreMapRow[] }> {
   const all: CatalogSummaryInput[] = []
-  for (let from = 0; ; from += SUMMARY_PAGE) {
-    const { data, error } = await client
-      .from('library_seed_catalog_view')
-      .select(SUMMARY_COLUMNS)
-      .eq('shadowed_by_se', false)
-      .order('id', { ascending: true })
-      .range(from, from + SUMMARY_PAGE - 1)
-    if (error) throw new Error(`summarizeSeedCatalog failed: ${error.message}`)
-    const page = (data ?? []) as unknown[]
+  const genreRows: Record<string, unknown>[] = []
+  const columns = `${SUMMARY_COLUMNS}, language, genre, subjects, curation_meta`
+  for (let from = 0; ; from += GENRE_MAP_PAGE) {
+    const { data, error } = await client.from('library_seed_catalog_view').select(columns)
+      .eq('shadowed_by_se', false).order('id', { ascending: true }).range(from, from + GENRE_MAP_PAGE - 1)
+    if (error) throw new Error(`catalog summary query failed: ${error.message}`)
+    const page = (data ?? []) as Record<string, unknown>[]
     for (const raw of page) {
-      const r = toSummaryInput(raw)
-      if (r) all.push(r)
+      const summary = toSummaryInput(raw)
+      if (summary) all.push(summary)
+      genreRows.push(raw)
     }
-    if (page.length < SUMMARY_PAGE) break
+    if (page.length < GENRE_MAP_PAGE) break
   }
-  return summarizeCatalog(all)
+  return {
+    summary: summarizeCatalog(all),
+    genreMap: aggregateGenreMap(genreRows.map((row) => ({
+      source: String(row['source'] ?? ''),
+      language: typeof row['language'] === 'string' ? row['language'] : null,
+      genre: typeof row['genre'] === 'string' ? row['genre'] : null,
+      subjects: Array.isArray(row['subjects']) ? row['subjects'].filter((x): x is string => typeof x === 'string') : null,
+      curation_meta: row['curation_meta'] && typeof row['curation_meta'] === 'object' ? row['curation_meta'] as Record<string, unknown> : null,
+    }))),
+  }
+}
+
+export async function browseSeedCatalogGenre(
+  client: SupabaseClient,
+  filter: { genre: GenreMapGenre; audience: 'child' | 'teen' | 'adult'; form?: string | null; offset: number; limit: number },
+): Promise<{ rows: CatalogBrowseRow[]; total: number }> {
+  const candidates: CatalogBrowseRow[] = []
+  for (let from = 0; ; from += GENRE_MAP_PAGE) {
+    const { data, error } = await client.from('library_seed_catalog_view').select(COLUMNS)
+      .eq('shadowed_by_se', false).order('id', { ascending: true }).range(from, from + GENRE_MAP_PAGE - 1)
+    if (error) throw new Error(`genre map candidate query failed: ${error.message}`)
+    const page = (data ?? []) as Record<string, unknown>[]
+    const matching = page.filter((row) => {
+      const shaped = {
+        source: String(row['source'] ?? ''),
+        language: typeof row['language'] === 'string' ? row['language'] : null,
+        genre: typeof row['genre'] === 'string' ? row['genre'] : null,
+        subjects: Array.isArray(row['subjects']) ? row['subjects'].filter((x): x is string => typeof x === 'string') : null,
+        curation_meta: row['curation_meta'] && typeof row['curation_meta'] === 'object' ? row['curation_meta'] as Record<string, unknown> : null,
+      }
+      return genreMapEligible(shaped) && genreMapMatches(shaped, filter.genre) && genreMapMatchesAudience(shaped, filter.audience)
+        && (!filter.form || genreMapForm(shaped) === filter.form)
+    })
+    candidates.push(...matching.map(normalizeCatalogRow).filter((row): row is CatalogBrowseRow => row !== null))
+    if (page.length < GENRE_MAP_PAGE) break
+  }
+  candidates.sort((a, b) => (b.popularityPct ?? -1) - (a.popularityPct ?? -1) || a.title.localeCompare(b.title))
+  return { rows: candidates.slice(filter.offset, filter.offset + filter.limit), total: candidates.length }
 }

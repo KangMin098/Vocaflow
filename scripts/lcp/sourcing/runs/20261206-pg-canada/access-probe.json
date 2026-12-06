@@ -1,0 +1,71 @@
+{
+  "checked_on": "2026-12-06",
+  "results": [
+    {
+      "url": "https://gutenberg.ca/robots.txt",
+      "status": 200,
+      "content_type": "text/plain",
+      "location": null,
+      "title": null,
+      "robots_text": "# SEO1 (John 2026-11-26): search engines may read the landing page of each library site and nothing else.\n# Every other page is for signed-in library members and answers with the sign-in page. Please do not crawl inside pages.\nUser-agent: *\nAllow: /$\nAllow: /welcome/\nAllow: /npl-welcome/\nAllow: /comic/\nAllow: /PGUS-welcome/\nAllow: /stem-welcome/\nAllow: /news-welcome/\nAllow: /sel-welcome/\nAllow: /med-welcome/\nAllow: /mil-welcome/\nAllow: /bus-welcome/\nAllow: /jnl-welcome/\nAllow: /wel-welcome/\nAllow: /eu-welcome/\nAllow: /raf-welcome/\nAllow: /hel-welcome/\nAllow: /photo-welcome/\nAllow: /WHE-welcome/\nAllow: /wef-welcome/\nAllow: /PGCA-welcome/\n# SEO11 (John 2026-11-30): the A to Z author pages of gutenberg.us and gutenberg.ca are public\nAllow: /authors-preview/\nAllow: /authors-preview-ca/\nAllow: /fr/PGCA-welcome/\nAllow: /gpc-about/$\nAllow: /pgca-about/$\nAllow: /whe-site/\nAllow: /api/public/welcome\nAllow: /favicon\nAllow: /google\nAllow: /BingSiteAuth.xml\nAllow: /sitemap.xml\n# SEO7 (2026-11-29): no crawling of the side files inside landing folders (fragments, sub-pages, mockups, old copies).\nDisallow: /*-welcome/*.html$\nDisallow: /*-welcome/*.htm$\nDisallow: /welcome/*.html$\nDisallow: /comic/*.html$\nDisallow: /fr/PGCA-welcome/*.html$\nDisallow: /\nCrawl-delay: 30\n\n# SEO11 (John 2026-11-30): sitemaps of the Gutenberg sites, with every A to Z author page\nSitemap: https://gutenberg.us/sitemap.xml\nSitemap: https://gutenberg.ca/sitemap.xml\n\n# W747 (John 2026-12-03): sitemaps of the library branches with Our Authors pages (/<landing>/our-authors/)\nSitemap: https://worldlibrary.org/sitemap.xml\nSitemap: https://nationalpubliclibrary.org/sitemap.xml\nSitemap: https://stemlibrary.net/sitemap.xml\nSitemap: https://newspaperslibrary.org/sitemap.xml\nSitemap: https://medicallibrary.org/sitemap.xml\nSitemap: https://militarylibrary.org/sitemap.xml\nSitemap: https://businesslibrary.org/sitemap.xml\nSitemap: https://worldjournals.org/sitemap.xml\nSitemap: https://ebooklibrary.org/sitemap.xml\nSitemap: https://ebooklibrary.eu/sitemap.xml\nSitemap: https://hawaiilibrary.net/sitemap.xml\nSitemap: https://readafrica.org/sitemap.xml\nSitemap: https://comicbooklibrary.org/sitemap.xml\n",
+      "metadata_excerpt": null,
+      "links": []
+    },
+    {
+      "url": "https://gutenberg.ca/",
+      "status": 200,
+      "content_type": "text/html",
+      "location": null,
+      "title": "Project Gutenberg Canada | Classic Books in English and French",
+      "robots_text": null,
+      "metadata_excerpt": "Project Gutenberg Canada | Classic Books in English and French Project Gutenberg Canada - Sign in · Get your library card",
+      "links": [
+        {
+          "href": "/login",
+          "label": "Sign in"
+        },
+        {
+          "href": "/get-a-card",
+          "label": "Get your library card"
+        },
+        {
+          "href": "#authors",
+          "label": "' + esc(T.more) + '"
+        },
+        {
+          "href": "/pgca-about/Mark_Akrigg_Bill_C-32_brief.pdf",
+          "label": "' + esc(T.brief) + '"
+        }
+      ]
+    },
+    {
+      "url": "https://gutenberg.ca/index.html",
+      "status": 200,
+      "content_type": "text/html",
+      "location": null,
+      "title": "Project Gutenberg Canada | Classic Books in English and French",
+      "robots_text": null,
+      "metadata_excerpt": "Project Gutenberg Canada | Classic Books in English and French Project Gutenberg Canada - Sign in · Get your library card",
+      "links": [
+        {
+          "href": "/login",
+          "label": "Sign in"
+        },
+        {
+          "href": "/get-a-card",
+          "label": "Get your library card"
+        },
+        {
+          "href": "#authors",
+          "label": "' + esc(T.more) + '"
+        },
+        {
+          "href": "/pgca-about/Mark_Akrigg_Bill_C-32_brief.pdf",
+          "label": "' + esc(T.brief) + '"
+        }
+      ]
+    }
+  ],
+  "ebook_requests": 0,
+  "body_downloads": 0
+}

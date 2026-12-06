@@ -1,0 +1,64 @@
+{
+  "audit_date": "2026-12-06",
+  "input": {
+    "hathitrust_file": "scripts/lcp/sourcing/runs/catalog/hathitrust.jsonl",
+    "hathitrust_sha256": "f80bef777bd9f68e17017347de07ab5dc96bae31e032b940e9aac5026579c1c0",
+    "catalog_metadata_sha256": "71f360952e8622416b8f1f8f67df7734656eea68fd4a20e9a6712cf130357217",
+    "books_metadata_sha256": "21f23b942593680b665f62bc22f66935bcf76f1620f9f3846f9524f211993c21",
+    "catalog_rows": 18321,
+    "books_rows": 457,
+    "hathitrust_rows": 641,
+    "hathitrust_rights_pass": 0
+  },
+  "supported_sources": [
+    "gutenberg",
+    "standard_ebooks",
+    "wikibooks",
+    "wikisource",
+    "librivox",
+    "openstax",
+    "simple_wikipedia",
+    "storyweaver",
+    "pressbooks",
+    "gdl",
+    "book_dash",
+    "faded_page",
+    "bloom"
+  ],
+  "counts": {
+    "no_identified_path": 621,
+    "existing_supported_path": 13,
+    "identity_match_but_blocked": 7
+  },
+  "candidate_paths": 15,
+  "all_identity_matches": 25,
+  "title_author_conflicts": 14,
+  "identifier_references": [],
+  "curated_aliases": {
+    "peter pan|barrie": "peter and wendy|barrie",
+    "count of monte cristo|maquet": "count of monte cristo|dumas"
+  },
+  "limitations": [
+    "Metadata-only audit; existing supported adapter paths are candidates, not newly fetched or verified bodies.",
+    "No external HTTP requests. No body columns, chapters, object storage, or full book curation_metadata were selected.",
+    "A catalog rights pass applies only to that target edition and never changes HathiTrust rights.",
+    "Title-only, shared surnames, cross-source numeric ids, and unchecked work groups are not proof.",
+    "Catalog and books SELECT snapshots are sequential, not a repeatable-read transaction; hashes bind this result to the exact saved metadata."
+  ],
+  "owned_works": {
+    "published": 3,
+    "archived_only": 2,
+    "not_owned": 8
+  },
+  "candidate_territories": {
+    "global": 13,
+    "kr_only": 2
+  },
+  "alias_review": {
+    "hathi_rows": 10,
+    "pairs": 32,
+    "manually_reviewed": true,
+    "accepted": 0,
+    "reason": "All loose same-author lexical suggestions were different works; none changed candidates."
+  }
+}

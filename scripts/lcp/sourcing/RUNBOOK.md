@@ -17,6 +17,7 @@ Claude Code `/book-source`·`/book-catalog` 와 Codex `book-source`·`book-catal
   - 「SF 단편」「현대 SF 단편」 → `kind: "short_story"`, `genres: ["sci_fi"]` — PG 갱신 누락 단편(1931–63 미국 잡지)과 SCP 위키 글이 함께 나온다.
   - 「괴담」「무서운 이야기」 → `kind: "short_story"`, `genres: ["horror"]`(SCP 포함).
   - ⑫(2026-12-05 20:19): 「백룸」「괴담」 → `kind: "short_story"`, `genres: ["horror"]`(SCP·Backrooms 위키 — teen·adult 만, 성인·잔혹 태그 제외) · 「과학 글」「과학 기사」 → `kind: "article"`, `genres: ["science"]`(Frontiers for Young Minds·Futurity·OWID 등) · 「연구 뉴스」 → `kind: "article"`, `genres: ["science"]`, `sources: ["futurity","scidev"]` · 「자기계발」「습관」 → `kind: "article"`, `genres: ["self_help"]`(Zen Habits — 저자 저작권 포기 선언, 법률 확인 표지) · 「1950년대 소설」「20세기 미국 소설」 → `kind: "book"` + 장르, `sources: "auto"`(HathiTrust 갱신 누락·PG 갱신 누락·Faded Page; HathiTrust 행은 본문 경로가 없으면 「본문 경로 없음」 표지) · 「만화」 → `kind: "comic"`.
+  - ⑭(2026-12-06): 「괴담」「무서운 이야기」 → `kind: "short_story"`, `genres: ["horror"]`(SCP·SCP-INT·Backrooms·Creepypasta; 권리·연령·본문 경로 확인 전 hold) · 「한국 SCP」 → `kind: "short_story"`, `genres: ["horror"]`, `originBranch: "ko"`(영어 번역만) · 「옛날 만화」 → `kind: "comic"`(권리 개별 확인 전 hold).
   - 「시사」「뉴스」 → `kind: "article"`, `genres: ["current_affairs"]`(Wikinews·Global Voices).
   - 「과학 기사」「과학 글」 → `kind: "article"`, `genres: ["science"]`(Our World in Data·Simple Wikipedia·Wikinews 과학).
   - `kind: "article"` 은 commit 이 `library_articles` 에 적재(출처 `attribution`) → `scripts/acp/process-queue.mjs --articles … --commit --keep-vocab` → publish. `--keep-vocab` 이 빠지면 「추출 0단어」 게이트에 막힌다.

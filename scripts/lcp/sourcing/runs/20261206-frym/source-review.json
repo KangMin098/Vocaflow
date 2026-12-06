@@ -1,0 +1,79 @@
+{
+  "source_number": 7,
+  "source": "Frontiers for Young Minds",
+  "source_key": "frym",
+  "review_date": "2026-12-06",
+  "status": "discovery_only_existing_source_review",
+  "new_candidate_count": 0,
+  "eligible_count": 0,
+  "existing_metadata_rows_reviewed": 1000,
+  "existing_metadata_review_hold_count": 1000,
+  "hold_scope": "This research run's eligibility decision only; no catalog or DB rights status was changed.",
+  "rights": {
+    "official_copyright_url": "https://www.frontiersin.org/legal/copyright-statement",
+    "evidence": "Official search-indexed statement: articles generally CC BY 4.0, authors retain copyright, original authors/owners and original publication must be credited; article metadata CC0. Direct legal page rendered only a footer, so the indexed statement is distinguished from a complete live-page read.",
+    "exceptions": "Pre-25-May-2018 articles can contain restrictive third-party notices; respect each asset notice. Earlier licenses and any article-specific exceptions require verification. No images are collected in this task.",
+    "official_journal_education_url": "https://www.frontiersin.org/news/2017/07/05/frontiers-for-young-minds-using-frontiers-for-young-minds-articles-in-your-classroom",
+    "attribution_required": ["article title", "actual named authors/copyright owners", "Frontiers for Young Minds original publication and DOI/link", "exact item license and link", "modification notice if adapted"],
+    "new_item_license_checks": 0,
+    "existing_file_license_metadata": { "CC BY 4.0": 996, "CC BY-SA 4.0": 2, "CC BY 3.0": 1, "CC BY-SA 3.0": 1 },
+    "metadata_caution": "These counts are stored harvest labels, not revalidated current article licenses. The four non-BY-4.0 rows particularly require checking whether the first CC link belongs to article text or an embedded third-party element. Do not rewrite or auto-pass them."
+  },
+  "access": {
+    "terms_url": "https://www.frontiersin.org/legal/terms-and-conditions",
+    "terms_evidence": "Official indexed section 14 permits mining public content to enrich external scientific-literature collections subject to performance restrictions and the relevant content license. This is not an unconditional grant for all uses or all website assets. Direct page rendering yielded a footer only.",
+    "robots_url": "https://kids.frontiersin.org/robots.txt",
+    "robots_status": "unverified_web_tool_inaccessible",
+    "robots_note": "No current allow/disallow or crawl-delay inferred. Existing harvester comments about robots are historical code, not fresh verification. No network collector was run.",
+    "official_list_routes": ["https://kids.frontiersin.org/articles", "https://kids.frontiersin.org/articles/mathematics-and-economics", "https://kids.frontiersin.org/articles/earth-sciences"],
+    "list_metadata_observed": ["title", "article type", "date", "named authors", "young reviewers and their ages", "short description", "Latest/Most Popular tabs"],
+    "popularity": "A Most Popular tab exists; no current numeric popularity or ranking was measured.",
+    "existing_metadata_provider": "Crossref journal works metadata; existing listFrymFeed/listFrymFeedPage code uses this provider.",
+    "body_url_template": "https://kids.frontiersin.org/articles/<10.3389/frym.YEAR.ID>/full",
+    "body_route_status": "existing receiver and mocked tests verified; no live body request performed",
+    "local_body_files_written": 0,
+    "images_requested_or_saved": 0
+  },
+  "audience": {
+    "official_author_guidelines": "https://kids.frontiersin.org/participate/authors",
+    "official_journal_url": "https://kids.frontiersin.org/about/journal",
+    "official_reviewers_url": "https://kids.frontiersin.org/participate/young-minds",
+    "finding": "Scientists author the articles, young reviewers aged 8–15 review with science mentors. Authors target ages 8–11 or 12–15. Current guidelines set a maximum Flesch-Kincaid grade of 10, a 1500-word main-text limit and glossary requirements. These editorial criteria do not establish a measured CEFR/Lexile for each published item.",
+    "genre": "science_explanatory_nonfiction",
+    "appeal": "과학자가 실제 연구와 핵심 개념을 풀어 쓰고 또래 독자가 검토해, 생물·우주·수학·뇌과학의 질문을 짧은 영어 기사로 따라갈 수 있다.",
+    "teen_safety": "Editorial young-reader focus supports discovery but each health, reproduction, injury or other sensitive topic still needs item review. English must be checked per version because translations exist.",
+    "existing_age_metadata_issue": "979/1000 stored age bands derive from maximum young-reviewer age, while 21 have no band. Reviewer age is neither target audience nor reading difficulty. Retain raw reviewer ages as participation metadata; do not use these derived labels as verified target ages."
+  },
+  "receiving_support": {
+    "seed_catalog_check": true,
+    "library_articles_check": true,
+    "library_books_check": false,
+    "book_body_receiver": false,
+    "article_body_receiver": true,
+    "evidence": ["apps/web/src/lib/library/sourcing/committable.ts: SEED_CATALOG_SOURCES includes frym, BOOK_BODY_SOURCES and LIBRARY_BOOKS_SOURCES do not", "packages/library-pipeline/src/ingest-article/frontiers-young-minds.ts: ingestFrymArticle and Crossref list functions", "packages/library-pipeline/src/index.ts exports ingestFrymArticle", "scripts/textbook/frym-ingest.mjs calls the existing receiver"],
+    "live_db_evidence": "Read-only pg_constraint query confirmed seed=true, articles=true, books=false for frym.",
+    "constraint_hashes": { "library_seed_catalog": "d39c6f2938795aa48fcd5bbe8e5605ea", "library_books": "8181232e1420ac325efffc8dd1dbd148", "library_articles": "6dcb8c63a62b7850eb2013d8eab7a527" },
+    "receiver_cautions": ["RawArticle.author currently uses the journal name instead of named researchers; preserve full actual author attribution before any future receipt/publication.", "Catalog source_id is a bare DOI, article receiver uses sourceKey frym:<DOI>, and textbook raw/excerpts use further source-id variants. Group the normalized lower-case DOI across these routes before any later ingest; this review did not query DB content for duplicates."],
+    "article_support_does_not_imply_book_support": true
+  },
+  "existing_metadata_audit": {
+    "input": "scripts/lcp/sourcing/runs/catalog/frym.jsonl",
+    "sha256": "3e113291ce4c5fa9b008ce05b70f44123209aca59e68599fac4df1cf97cbf499",
+    "duplicate_normalized_doi": 0,
+    "missing_author": 0,
+    "missing_license_url": 0,
+    "non_english_language_labels": 0,
+    "limits": "Stored metadata only; a language label is not new body verification. Three metadata samples, no full body, are in metadata-audit.json. Existing input left untouched."
+  },
+  "blockers_for_new_eligible": ["Current robots and complete live general terms not verified", "No item-level fresh license/access/English/safety validation", "No live body accessibility test; discovery-only authorization", "No actual book receiving path; existing article path must retain named author attribution"],
+  "validation": {
+    "existing_metadata_full_file_audit": "passed_1000_rows",
+    "existing_receiver_unit_tests": "passed_43_tests_in_1_file_offline_mocked_fetch",
+    "test_command": "pnpm.cmd --filter @vocaflow/library-pipeline exec vitest run src/ingest-article/frontiers-young-minds.test.ts",
+    "live_db_check_read_only": "passed",
+    "new_body_download_tests": "not_run",
+    "new_network_harvest": "not_run",
+    "database_writes": 0,
+    "publication_writes": 0
+  }
+}

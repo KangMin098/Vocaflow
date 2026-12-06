@@ -119,6 +119,7 @@ describe('라이선스·경고·robots', () => {
   it('SCP 가 있으면 공포 소재 경고 한 줄', () => {
     expect(articleOrderWarnings(['owid'])).toEqual([])
     expect(articleOrderWarnings(['owid', 'scp_wiki'])[0]).toContain('공포 소재')
+    expect(articleOrderWarnings(['scp_int'])[0]).toContain('공포 소재')
   })
   it('robots Disallow 접두', () => {
     const r = 'User-agent: Googlebot\nDisallow: /\n\nUser-agent: *\nDisallow: /admin:\n'

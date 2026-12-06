@@ -1,0 +1,40 @@
+{
+  "as_of": "2026-12-06",
+  "research_leads": 2,
+  "catalog_candidates": 0,
+  "eligible_sources": 0,
+  "checks": [
+    {
+      "key": "sxlaris",
+      "eligible": false,
+      "missing": [
+        "official_license_verified",
+        "original_only_verified",
+        "attribution_policy_verified",
+        "derivative_scope_verified",
+        "permitted_collection_path_verified",
+        "item_provenance_verified",
+        "specific_supported_license_version"
+      ]
+    },
+    {
+      "key": "wayward",
+      "eligible": false,
+      "missing": [
+        "original_only_verified",
+        "permitted_collection_path_verified",
+        "item_provenance_verified"
+      ]
+    }
+  ],
+  "collection": {
+    "robots_only_direct_requests": 2,
+    "list_requests": 0,
+    "fiction_body_requests": 0,
+    "api_requests": 0,
+    "image_requests": 0,
+    "db_writes": 0,
+    "catalog_candidates": 0
+  },
+  "scope": "Policy research complete; no auto harvest or body source established"
+}

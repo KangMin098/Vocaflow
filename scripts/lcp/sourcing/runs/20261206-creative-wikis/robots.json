@@ -1,0 +1,18 @@
+[
+  {
+    "url": "https://sxlaris.wikidot.com/robots.txt",
+    "status": 200,
+    "content_type": "text/plain;charset=utf-8",
+    "challenge": false,
+    "blocked": false,
+    "robots_text": "User-agent: *\nDisallow: /*/p/*/p/\nDisallow: /*/p/*_p/\nDisallow: /*_p/*/p/\nDisallow: /*_p/*_p/\n\nSitemap: https://sxlaris.wikidot.com/sitemap.xml\nUser-agent: voltron\nDisallow: /\n"
+  },
+  {
+    "url": "https://wayward.wikidot.com/robots.txt",
+    "status": 200,
+    "content_type": "text/plain;charset=utf-8",
+    "challenge": false,
+    "blocked": false,
+    "robots_text": "User-agent: *\nDisallow: /*/p/*/p/\nDisallow: /*/p/*_p/\nDisallow: /*_p/*/p/\nDisallow: /*_p/*_p/\n\nSitemap: https://wayward.wikidot.com/sitemap.xml\nUser-agent: voltron\nDisallow: /\n"
+  }
+]

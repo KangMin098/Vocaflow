@@ -1,0 +1,18 @@
+{
+ "source_stop_reason": "목록·공개 항목 메타데이터에서 HTTP 503 반복, 정책 페이지 재확인도 실패 — 추가 네트워크 중지",
+ "verified_items": {
+  "30056": {
+   "checked_on": "2026-12-06",
+   "observation_url": "https://freekidsbooks.org/wp-json/wp/v2/posts?slug=118-pigs-and-the-big-bad-wolf-an-investigation-into-chemical-elements&_fields=id,link,date,title,excerpt,content",
+   "rights": {
+    "verdict": "pass",
+    "license": "CC BY",
+    "url": null,
+    "evidence": "Copyright: This book is licensed under Creative Commons CC-BY and has been provided by the author to FKB for publication under these terms."
+   },
+   "language": {"language":"en","evidence":"항목 제목·서지 소개가 영어이며 영어 서가에 등재됨. 책 본문 미다운로드."},
+   "body_accessible": false,
+   "head": null
+  }
+ }
+}

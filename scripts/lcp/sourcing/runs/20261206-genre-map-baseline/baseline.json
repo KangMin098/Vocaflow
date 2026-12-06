@@ -1,0 +1,1449 @@
+{
+  "as_of": "2026-12-06",
+  "catalog_total": 18321,
+  "visible_unshadowed_rows": 18261,
+  "counts": [
+    {
+      "genre": "fantasy",
+      "audience": "child",
+      "form": "book",
+      "eligible": 41
+    },
+    {
+      "genre": "fantasy",
+      "audience": "child",
+      "form": "short_story",
+      "eligible": 0
+    },
+    {
+      "genre": "fantasy",
+      "audience": "child",
+      "form": "series",
+      "eligible": 0
+    },
+    {
+      "genre": "fantasy",
+      "audience": "child",
+      "form": "article",
+      "eligible": 2
+    },
+    {
+      "genre": "fantasy",
+      "audience": "teen",
+      "form": "book",
+      "eligible": 83
+    },
+    {
+      "genre": "fantasy",
+      "audience": "teen",
+      "form": "short_story",
+      "eligible": 34
+    },
+    {
+      "genre": "fantasy",
+      "audience": "teen",
+      "form": "series",
+      "eligible": 0
+    },
+    {
+      "genre": "fantasy",
+      "audience": "teen",
+      "form": "article",
+      "eligible": 30
+    },
+    {
+      "genre": "fantasy",
+      "audience": "adult",
+      "form": "book",
+      "eligible": 89
+    },
+    {
+      "genre": "fantasy",
+      "audience": "adult",
+      "form": "short_story",
+      "eligible": 33
+    },
+    {
+      "genre": "fantasy",
+      "audience": "adult",
+      "form": "series",
+      "eligible": 0
+    },
+    {
+      "genre": "fantasy",
+      "audience": "adult",
+      "form": "article",
+      "eligible": 30
+    },
+    {
+      "genre": "adventure",
+      "audience": "child",
+      "form": "book",
+      "eligible": 60
+    },
+    {
+      "genre": "adventure",
+      "audience": "child",
+      "form": "short_story",
+      "eligible": 1
+    },
+    {
+      "genre": "adventure",
+      "audience": "child",
+      "form": "series",
+      "eligible": 0
+    },
+    {
+      "genre": "adventure",
+      "audience": "child",
+      "form": "article",
+      "eligible": 0
+    },
+    {
+      "genre": "adventure",
+      "audience": "teen",
+      "form": "book",
+      "eligible": 199
+    },
+    {
+      "genre": "adventure",
+      "audience": "teen",
+      "form": "short_story",
+      "eligible": 7
+    },
+    {
+      "genre": "adventure",
+      "audience": "teen",
+      "form": "series",
+      "eligible": 0
+    },
+    {
+      "genre": "adventure",
+      "audience": "teen",
+      "form": "article",
+      "eligible": 18
+    },
+    {
+      "genre": "adventure",
+      "audience": "adult",
+      "form": "book",
+      "eligible": 196
+    },
+    {
+      "genre": "adventure",
+      "audience": "adult",
+      "form": "short_story",
+      "eligible": 8
+    },
+    {
+      "genre": "adventure",
+      "audience": "adult",
+      "form": "series",
+      "eligible": 0
+    },
+    {
+      "genre": "adventure",
+      "audience": "adult",
+      "form": "article",
+      "eligible": 18
+    },
+    {
+      "genre": "mystery",
+      "audience": "child",
+      "form": "book",
+      "eligible": 1
+    },
+    {
+      "genre": "mystery",
+      "audience": "child",
+      "form": "short_story",
+      "eligible": 0
+    },
+    {
+      "genre": "mystery",
+      "audience": "child",
+      "form": "series",
+      "eligible": 0
+    },
+    {
+      "genre": "mystery",
+      "audience": "child",
+      "form": "article",
+      "eligible": 0
+    },
+    {
+      "genre": "mystery",
+      "audience": "teen",
+      "form": "book",
+      "eligible": 175
+    },
+    {
+      "genre": "mystery",
+      "audience": "teen",
+      "form": "short_story",
+      "eligible": 6
+    },
+    {
+      "genre": "mystery",
+      "audience": "teen",
+      "form": "series",
+      "eligible": 0
+    },
+    {
+      "genre": "mystery",
+      "audience": "teen",
+      "form": "article",
+      "eligible": 42
+    },
+    {
+      "genre": "mystery",
+      "audience": "adult",
+      "form": "book",
+      "eligible": 189
+    },
+    {
+      "genre": "mystery",
+      "audience": "adult",
+      "form": "short_story",
+      "eligible": 6
+    },
+    {
+      "genre": "mystery",
+      "audience": "adult",
+      "form": "series",
+      "eligible": 0
+    },
+    {
+      "genre": "mystery",
+      "audience": "adult",
+      "form": "article",
+      "eligible": 43
+    },
+    {
+      "genre": "sci_fi",
+      "audience": "child",
+      "form": "book",
+      "eligible": 5
+    },
+    {
+      "genre": "sci_fi",
+      "audience": "child",
+      "form": "short_story",
+      "eligible": 0
+    },
+    {
+      "genre": "sci_fi",
+      "audience": "child",
+      "form": "series",
+      "eligible": 0
+    },
+    {
+      "genre": "sci_fi",
+      "audience": "child",
+      "form": "article",
+      "eligible": 9
+    },
+    {
+      "genre": "sci_fi",
+      "audience": "teen",
+      "form": "book",
+      "eligible": 81
+    },
+    {
+      "genre": "sci_fi",
+      "audience": "teen",
+      "form": "short_story",
+      "eligible": 103
+    },
+    {
+      "genre": "sci_fi",
+      "audience": "teen",
+      "form": "series",
+      "eligible": 0
+    },
+    {
+      "genre": "sci_fi",
+      "audience": "teen",
+      "form": "article",
+      "eligible": 388
+    },
+    {
+      "genre": "sci_fi",
+      "audience": "adult",
+      "form": "book",
+      "eligible": 82
+    },
+    {
+      "genre": "sci_fi",
+      "audience": "adult",
+      "form": "short_story",
+      "eligible": 103
+    },
+    {
+      "genre": "sci_fi",
+      "audience": "adult",
+      "form": "series",
+      "eligible": 0
+    },
+    {
+      "genre": "sci_fi",
+      "audience": "adult",
+      "form": "article",
+      "eligible": 381
+    },
+    {
+      "genre": "horror",
+      "audience": "child",
+      "form": "book",
+      "eligible": 1
+    },
+    {
+      "genre": "horror",
+      "audience": "child",
+      "form": "short_story",
+      "eligible": 0
+    },
+    {
+      "genre": "horror",
+      "audience": "child",
+      "form": "series",
+      "eligible": 0
+    },
+    {
+      "genre": "horror",
+      "audience": "child",
+      "form": "article",
+      "eligible": 9
+    },
+    {
+      "genre": "horror",
+      "audience": "teen",
+      "form": "book",
+      "eligible": 45
+    },
+    {
+      "genre": "horror",
+      "audience": "teen",
+      "form": "short_story",
+      "eligible": 13
+    },
+    {
+      "genre": "horror",
+      "audience": "teen",
+      "form": "series",
+      "eligible": 0
+    },
+    {
+      "genre": "horror",
+      "audience": "teen",
+      "form": "article",
+      "eligible": 422
+    },
+    {
+      "genre": "horror",
+      "audience": "adult",
+      "form": "book",
+      "eligible": 53
+    },
+    {
+      "genre": "horror",
+      "audience": "adult",
+      "form": "short_story",
+      "eligible": 15
+    },
+    {
+      "genre": "horror",
+      "audience": "adult",
+      "form": "series",
+      "eligible": 0
+    },
+    {
+      "genre": "horror",
+      "audience": "adult",
+      "form": "article",
+      "eligible": 415
+    },
+    {
+      "genre": "romance",
+      "audience": "child",
+      "form": "book",
+      "eligible": 2
+    },
+    {
+      "genre": "romance",
+      "audience": "child",
+      "form": "short_story",
+      "eligible": 1
+    },
+    {
+      "genre": "romance",
+      "audience": "child",
+      "form": "series",
+      "eligible": 0
+    },
+    {
+      "genre": "romance",
+      "audience": "child",
+      "form": "article",
+      "eligible": 0
+    },
+    {
+      "genre": "romance",
+      "audience": "teen",
+      "form": "book",
+      "eligible": 57
+    },
+    {
+      "genre": "romance",
+      "audience": "teen",
+      "form": "short_story",
+      "eligible": 23
+    },
+    {
+      "genre": "romance",
+      "audience": "teen",
+      "form": "series",
+      "eligible": 0
+    },
+    {
+      "genre": "romance",
+      "audience": "teen",
+      "form": "article",
+      "eligible": 4
+    },
+    {
+      "genre": "romance",
+      "audience": "adult",
+      "form": "book",
+      "eligible": 98
+    },
+    {
+      "genre": "romance",
+      "audience": "adult",
+      "form": "short_story",
+      "eligible": 24
+    },
+    {
+      "genre": "romance",
+      "audience": "adult",
+      "form": "series",
+      "eligible": 0
+    },
+    {
+      "genre": "romance",
+      "audience": "adult",
+      "form": "article",
+      "eligible": 4
+    },
+    {
+      "genre": "humor",
+      "audience": "child",
+      "form": "book",
+      "eligible": 5
+    },
+    {
+      "genre": "humor",
+      "audience": "child",
+      "form": "short_story",
+      "eligible": 0
+    },
+    {
+      "genre": "humor",
+      "audience": "child",
+      "form": "series",
+      "eligible": 0
+    },
+    {
+      "genre": "humor",
+      "audience": "child",
+      "form": "article",
+      "eligible": 2
+    },
+    {
+      "genre": "humor",
+      "audience": "teen",
+      "form": "book",
+      "eligible": 64
+    },
+    {
+      "genre": "humor",
+      "audience": "teen",
+      "form": "short_story",
+      "eligible": 1
+    },
+    {
+      "genre": "humor",
+      "audience": "teen",
+      "form": "series",
+      "eligible": 0
+    },
+    {
+      "genre": "humor",
+      "audience": "teen",
+      "form": "article",
+      "eligible": 9
+    },
+    {
+      "genre": "humor",
+      "audience": "adult",
+      "form": "book",
+      "eligible": 124
+    },
+    {
+      "genre": "humor",
+      "audience": "adult",
+      "form": "short_story",
+      "eligible": 1
+    },
+    {
+      "genre": "humor",
+      "audience": "adult",
+      "form": "series",
+      "eligible": 0
+    },
+    {
+      "genre": "humor",
+      "audience": "adult",
+      "form": "article",
+      "eligible": 7
+    },
+    {
+      "genre": "fairy_tale",
+      "audience": "child",
+      "form": "book",
+      "eligible": 29
+    },
+    {
+      "genre": "fairy_tale",
+      "audience": "child",
+      "form": "short_story",
+      "eligible": 0
+    },
+    {
+      "genre": "fairy_tale",
+      "audience": "child",
+      "form": "series",
+      "eligible": 0
+    },
+    {
+      "genre": "fairy_tale",
+      "audience": "child",
+      "form": "article",
+      "eligible": 1
+    },
+    {
+      "genre": "fairy_tale",
+      "audience": "teen",
+      "form": "book",
+      "eligible": 21
+    },
+    {
+      "genre": "fairy_tale",
+      "audience": "teen",
+      "form": "short_story",
+      "eligible": 0
+    },
+    {
+      "genre": "fairy_tale",
+      "audience": "teen",
+      "form": "series",
+      "eligible": 0
+    },
+    {
+      "genre": "fairy_tale",
+      "audience": "teen",
+      "form": "article",
+      "eligible": 1
+    },
+    {
+      "genre": "fairy_tale",
+      "audience": "adult",
+      "form": "book",
+      "eligible": 14
+    },
+    {
+      "genre": "fairy_tale",
+      "audience": "adult",
+      "form": "short_story",
+      "eligible": 0
+    },
+    {
+      "genre": "fairy_tale",
+      "audience": "adult",
+      "form": "series",
+      "eligible": 0
+    },
+    {
+      "genre": "fairy_tale",
+      "audience": "adult",
+      "form": "article",
+      "eligible": 0
+    },
+    {
+      "genre": "myth_folklore",
+      "audience": "child",
+      "form": "book",
+      "eligible": 1
+    },
+    {
+      "genre": "myth_folklore",
+      "audience": "child",
+      "form": "short_story",
+      "eligible": 0
+    },
+    {
+      "genre": "myth_folklore",
+      "audience": "child",
+      "form": "series",
+      "eligible": 0
+    },
+    {
+      "genre": "myth_folklore",
+      "audience": "child",
+      "form": "article",
+      "eligible": 0
+    },
+    {
+      "genre": "myth_folklore",
+      "audience": "teen",
+      "form": "book",
+      "eligible": 4
+    },
+    {
+      "genre": "myth_folklore",
+      "audience": "teen",
+      "form": "short_story",
+      "eligible": 0
+    },
+    {
+      "genre": "myth_folklore",
+      "audience": "teen",
+      "form": "series",
+      "eligible": 0
+    },
+    {
+      "genre": "myth_folklore",
+      "audience": "teen",
+      "form": "article",
+      "eligible": 8
+    },
+    {
+      "genre": "myth_folklore",
+      "audience": "adult",
+      "form": "book",
+      "eligible": 6
+    },
+    {
+      "genre": "myth_folklore",
+      "audience": "adult",
+      "form": "short_story",
+      "eligible": 0
+    },
+    {
+      "genre": "myth_folklore",
+      "audience": "adult",
+      "form": "series",
+      "eligible": 0
+    },
+    {
+      "genre": "myth_folklore",
+      "audience": "adult",
+      "form": "article",
+      "eligible": 8
+    },
+    {
+      "genre": "school_family",
+      "audience": "child",
+      "form": "book",
+      "eligible": 99
+    },
+    {
+      "genre": "school_family",
+      "audience": "child",
+      "form": "short_story",
+      "eligible": 3
+    },
+    {
+      "genre": "school_family",
+      "audience": "child",
+      "form": "series",
+      "eligible": 0
+    },
+    {
+      "genre": "school_family",
+      "audience": "child",
+      "form": "article",
+      "eligible": 1
+    },
+    {
+      "genre": "school_family",
+      "audience": "teen",
+      "form": "book",
+      "eligible": 30
+    },
+    {
+      "genre": "school_family",
+      "audience": "teen",
+      "form": "short_story",
+      "eligible": 7
+    },
+    {
+      "genre": "school_family",
+      "audience": "teen",
+      "form": "series",
+      "eligible": 0
+    },
+    {
+      "genre": "school_family",
+      "audience": "teen",
+      "form": "article",
+      "eligible": 7
+    },
+    {
+      "genre": "school_family",
+      "audience": "adult",
+      "form": "book",
+      "eligible": 26
+    },
+    {
+      "genre": "school_family",
+      "audience": "adult",
+      "form": "short_story",
+      "eligible": 6
+    },
+    {
+      "genre": "school_family",
+      "audience": "adult",
+      "form": "series",
+      "eligible": 0
+    },
+    {
+      "genre": "school_family",
+      "audience": "adult",
+      "form": "article",
+      "eligible": 8
+    },
+    {
+      "genre": "animal",
+      "audience": "child",
+      "form": "book",
+      "eligible": 83
+    },
+    {
+      "genre": "animal",
+      "audience": "child",
+      "form": "short_story",
+      "eligible": 1
+    },
+    {
+      "genre": "animal",
+      "audience": "child",
+      "form": "series",
+      "eligible": 0
+    },
+    {
+      "genre": "animal",
+      "audience": "child",
+      "form": "article",
+      "eligible": 11
+    },
+    {
+      "genre": "animal",
+      "audience": "teen",
+      "form": "book",
+      "eligible": 9
+    },
+    {
+      "genre": "animal",
+      "audience": "teen",
+      "form": "short_story",
+      "eligible": 1
+    },
+    {
+      "genre": "animal",
+      "audience": "teen",
+      "form": "series",
+      "eligible": 0
+    },
+    {
+      "genre": "animal",
+      "audience": "teen",
+      "form": "article",
+      "eligible": 51
+    },
+    {
+      "genre": "animal",
+      "audience": "adult",
+      "form": "book",
+      "eligible": 8
+    },
+    {
+      "genre": "animal",
+      "audience": "adult",
+      "form": "short_story",
+      "eligible": 0
+    },
+    {
+      "genre": "animal",
+      "audience": "adult",
+      "form": "series",
+      "eligible": 0
+    },
+    {
+      "genre": "animal",
+      "audience": "adult",
+      "form": "article",
+      "eligible": 45
+    },
+    {
+      "genre": "historical",
+      "audience": "child",
+      "form": "book",
+      "eligible": 1
+    },
+    {
+      "genre": "historical",
+      "audience": "child",
+      "form": "short_story",
+      "eligible": 0
+    },
+    {
+      "genre": "historical",
+      "audience": "child",
+      "form": "series",
+      "eligible": 0
+    },
+    {
+      "genre": "historical",
+      "audience": "child",
+      "form": "article",
+      "eligible": 0
+    },
+    {
+      "genre": "historical",
+      "audience": "teen",
+      "form": "book",
+      "eligible": 29
+    },
+    {
+      "genre": "historical",
+      "audience": "teen",
+      "form": "short_story",
+      "eligible": 0
+    },
+    {
+      "genre": "historical",
+      "audience": "teen",
+      "form": "series",
+      "eligible": 0
+    },
+    {
+      "genre": "historical",
+      "audience": "teen",
+      "form": "article",
+      "eligible": 0
+    },
+    {
+      "genre": "historical",
+      "audience": "adult",
+      "form": "book",
+      "eligible": 47
+    },
+    {
+      "genre": "historical",
+      "audience": "adult",
+      "form": "short_story",
+      "eligible": 0
+    },
+    {
+      "genre": "historical",
+      "audience": "adult",
+      "form": "series",
+      "eligible": 0
+    },
+    {
+      "genre": "historical",
+      "audience": "adult",
+      "form": "article",
+      "eligible": 0
+    },
+    {
+      "genre": "biography",
+      "audience": "child",
+      "form": "book",
+      "eligible": 8
+    },
+    {
+      "genre": "biography",
+      "audience": "child",
+      "form": "short_story",
+      "eligible": 0
+    },
+    {
+      "genre": "biography",
+      "audience": "child",
+      "form": "series",
+      "eligible": 0
+    },
+    {
+      "genre": "biography",
+      "audience": "child",
+      "form": "article",
+      "eligible": 0
+    },
+    {
+      "genre": "biography",
+      "audience": "teen",
+      "form": "book",
+      "eligible": 45
+    },
+    {
+      "genre": "biography",
+      "audience": "teen",
+      "form": "short_story",
+      "eligible": 0
+    },
+    {
+      "genre": "biography",
+      "audience": "teen",
+      "form": "series",
+      "eligible": 0
+    },
+    {
+      "genre": "biography",
+      "audience": "teen",
+      "form": "article",
+      "eligible": 1
+    },
+    {
+      "genre": "biography",
+      "audience": "adult",
+      "form": "book",
+      "eligible": 103
+    },
+    {
+      "genre": "biography",
+      "audience": "adult",
+      "form": "short_story",
+      "eligible": 0
+    },
+    {
+      "genre": "biography",
+      "audience": "adult",
+      "form": "series",
+      "eligible": 0
+    },
+    {
+      "genre": "biography",
+      "audience": "adult",
+      "form": "article",
+      "eligible": 1
+    },
+    {
+      "genre": "science",
+      "audience": "child",
+      "form": "book",
+      "eligible": 10
+    },
+    {
+      "genre": "science",
+      "audience": "child",
+      "form": "short_story",
+      "eligible": 0
+    },
+    {
+      "genre": "science",
+      "audience": "child",
+      "form": "series",
+      "eligible": 0
+    },
+    {
+      "genre": "science",
+      "audience": "child",
+      "form": "article",
+      "eligible": 35
+    },
+    {
+      "genre": "science",
+      "audience": "teen",
+      "form": "book",
+      "eligible": 80
+    },
+    {
+      "genre": "science",
+      "audience": "teen",
+      "form": "short_story",
+      "eligible": 103
+    },
+    {
+      "genre": "science",
+      "audience": "teen",
+      "form": "series",
+      "eligible": 0
+    },
+    {
+      "genre": "science",
+      "audience": "teen",
+      "form": "article",
+      "eligible": 509
+    },
+    {
+      "genre": "science",
+      "audience": "adult",
+      "form": "book",
+      "eligible": 86
+    },
+    {
+      "genre": "science",
+      "audience": "adult",
+      "form": "short_story",
+      "eligible": 103
+    },
+    {
+      "genre": "science",
+      "audience": "adult",
+      "form": "series",
+      "eligible": 0
+    },
+    {
+      "genre": "science",
+      "audience": "adult",
+      "form": "article",
+      "eligible": 561
+    },
+    {
+      "genre": "history",
+      "audience": "child",
+      "form": "book",
+      "eligible": 4
+    },
+    {
+      "genre": "history",
+      "audience": "child",
+      "form": "short_story",
+      "eligible": 0
+    },
+    {
+      "genre": "history",
+      "audience": "child",
+      "form": "series",
+      "eligible": 0
+    },
+    {
+      "genre": "history",
+      "audience": "child",
+      "form": "article",
+      "eligible": 9
+    },
+    {
+      "genre": "history",
+      "audience": "teen",
+      "form": "book",
+      "eligible": 32
+    },
+    {
+      "genre": "history",
+      "audience": "teen",
+      "form": "short_story",
+      "eligible": 0
+    },
+    {
+      "genre": "history",
+      "audience": "teen",
+      "form": "series",
+      "eligible": 0
+    },
+    {
+      "genre": "history",
+      "audience": "teen",
+      "form": "article",
+      "eligible": 85
+    },
+    {
+      "genre": "history",
+      "audience": "adult",
+      "form": "book",
+      "eligible": 77
+    },
+    {
+      "genre": "history",
+      "audience": "adult",
+      "form": "short_story",
+      "eligible": 0
+    },
+    {
+      "genre": "history",
+      "audience": "adult",
+      "form": "series",
+      "eligible": 0
+    },
+    {
+      "genre": "history",
+      "audience": "adult",
+      "form": "article",
+      "eligible": 97
+    },
+    {
+      "genre": "philosophy",
+      "audience": "child",
+      "form": "book",
+      "eligible": 0
+    },
+    {
+      "genre": "philosophy",
+      "audience": "child",
+      "form": "short_story",
+      "eligible": 0
+    },
+    {
+      "genre": "philosophy",
+      "audience": "child",
+      "form": "series",
+      "eligible": 0
+    },
+    {
+      "genre": "philosophy",
+      "audience": "child",
+      "form": "article",
+      "eligible": 0
+    },
+    {
+      "genre": "philosophy",
+      "audience": "teen",
+      "form": "book",
+      "eligible": 11
+    },
+    {
+      "genre": "philosophy",
+      "audience": "teen",
+      "form": "short_story",
+      "eligible": 0
+    },
+    {
+      "genre": "philosophy",
+      "audience": "teen",
+      "form": "series",
+      "eligible": 0
+    },
+    {
+      "genre": "philosophy",
+      "audience": "teen",
+      "form": "article",
+      "eligible": 5
+    },
+    {
+      "genre": "philosophy",
+      "audience": "adult",
+      "form": "book",
+      "eligible": 76
+    },
+    {
+      "genre": "philosophy",
+      "audience": "adult",
+      "form": "short_story",
+      "eligible": 0
+    },
+    {
+      "genre": "philosophy",
+      "audience": "adult",
+      "form": "series",
+      "eligible": 0
+    },
+    {
+      "genre": "philosophy",
+      "audience": "adult",
+      "form": "article",
+      "eligible": 5
+    },
+    {
+      "genre": "current_affairs",
+      "audience": "child",
+      "form": "book",
+      "eligible": 12
+    },
+    {
+      "genre": "current_affairs",
+      "audience": "child",
+      "form": "short_story",
+      "eligible": 0
+    },
+    {
+      "genre": "current_affairs",
+      "audience": "child",
+      "form": "series",
+      "eligible": 0
+    },
+    {
+      "genre": "current_affairs",
+      "audience": "child",
+      "form": "article",
+      "eligible": 12
+    },
+    {
+      "genre": "current_affairs",
+      "audience": "teen",
+      "form": "book",
+      "eligible": 55
+    },
+    {
+      "genre": "current_affairs",
+      "audience": "teen",
+      "form": "short_story",
+      "eligible": 1
+    },
+    {
+      "genre": "current_affairs",
+      "audience": "teen",
+      "form": "series",
+      "eligible": 0
+    },
+    {
+      "genre": "current_affairs",
+      "audience": "teen",
+      "form": "article",
+      "eligible": 382
+    },
+    {
+      "genre": "current_affairs",
+      "audience": "adult",
+      "form": "book",
+      "eligible": 154
+    },
+    {
+      "genre": "current_affairs",
+      "audience": "adult",
+      "form": "short_story",
+      "eligible": 1
+    },
+    {
+      "genre": "current_affairs",
+      "audience": "adult",
+      "form": "series",
+      "eligible": 0
+    },
+    {
+      "genre": "current_affairs",
+      "audience": "adult",
+      "form": "article",
+      "eligible": 655
+    }
+  ],
+  "teen_fiction": [
+    {
+      "genre": "fantasy",
+      "audience": "teen",
+      "form": "book",
+      "eligible": 83
+    },
+    {
+      "genre": "fantasy",
+      "audience": "teen",
+      "form": "short_story",
+      "eligible": 34
+    },
+    {
+      "genre": "fantasy",
+      "audience": "teen",
+      "form": "series",
+      "eligible": 0
+    },
+    {
+      "genre": "adventure",
+      "audience": "teen",
+      "form": "book",
+      "eligible": 199
+    },
+    {
+      "genre": "adventure",
+      "audience": "teen",
+      "form": "short_story",
+      "eligible": 7
+    },
+    {
+      "genre": "adventure",
+      "audience": "teen",
+      "form": "series",
+      "eligible": 0
+    },
+    {
+      "genre": "mystery",
+      "audience": "teen",
+      "form": "book",
+      "eligible": 175
+    },
+    {
+      "genre": "mystery",
+      "audience": "teen",
+      "form": "short_story",
+      "eligible": 6
+    },
+    {
+      "genre": "mystery",
+      "audience": "teen",
+      "form": "series",
+      "eligible": 0
+    },
+    {
+      "genre": "sci_fi",
+      "audience": "teen",
+      "form": "book",
+      "eligible": 81
+    },
+    {
+      "genre": "sci_fi",
+      "audience": "teen",
+      "form": "short_story",
+      "eligible": 103
+    },
+    {
+      "genre": "sci_fi",
+      "audience": "teen",
+      "form": "series",
+      "eligible": 0
+    },
+    {
+      "genre": "horror",
+      "audience": "teen",
+      "form": "book",
+      "eligible": 45
+    },
+    {
+      "genre": "horror",
+      "audience": "teen",
+      "form": "short_story",
+      "eligible": 13
+    },
+    {
+      "genre": "horror",
+      "audience": "teen",
+      "form": "series",
+      "eligible": 0
+    },
+    {
+      "genre": "romance",
+      "audience": "teen",
+      "form": "book",
+      "eligible": 57
+    },
+    {
+      "genre": "romance",
+      "audience": "teen",
+      "form": "short_story",
+      "eligible": 23
+    },
+    {
+      "genre": "romance",
+      "audience": "teen",
+      "form": "series",
+      "eligible": 0
+    },
+    {
+      "genre": "humor",
+      "audience": "teen",
+      "form": "book",
+      "eligible": 64
+    },
+    {
+      "genre": "humor",
+      "audience": "teen",
+      "form": "short_story",
+      "eligible": 1
+    },
+    {
+      "genre": "humor",
+      "audience": "teen",
+      "form": "series",
+      "eligible": 0
+    },
+    {
+      "genre": "fairy_tale",
+      "audience": "teen",
+      "form": "book",
+      "eligible": 21
+    },
+    {
+      "genre": "fairy_tale",
+      "audience": "teen",
+      "form": "short_story",
+      "eligible": 0
+    },
+    {
+      "genre": "fairy_tale",
+      "audience": "teen",
+      "form": "series",
+      "eligible": 0
+    },
+    {
+      "genre": "myth_folklore",
+      "audience": "teen",
+      "form": "book",
+      "eligible": 4
+    },
+    {
+      "genre": "myth_folklore",
+      "audience": "teen",
+      "form": "short_story",
+      "eligible": 0
+    },
+    {
+      "genre": "myth_folklore",
+      "audience": "teen",
+      "form": "series",
+      "eligible": 0
+    },
+    {
+      "genre": "school_family",
+      "audience": "teen",
+      "form": "book",
+      "eligible": 30
+    },
+    {
+      "genre": "school_family",
+      "audience": "teen",
+      "form": "short_story",
+      "eligible": 7
+    },
+    {
+      "genre": "school_family",
+      "audience": "teen",
+      "form": "series",
+      "eligible": 0
+    },
+    {
+      "genre": "animal",
+      "audience": "teen",
+      "form": "book",
+      "eligible": 9
+    },
+    {
+      "genre": "animal",
+      "audience": "teen",
+      "form": "short_story",
+      "eligible": 1
+    },
+    {
+      "genre": "animal",
+      "audience": "teen",
+      "form": "series",
+      "eligible": 0
+    },
+    {
+      "genre": "historical",
+      "audience": "teen",
+      "form": "book",
+      "eligible": 29
+    },
+    {
+      "genre": "historical",
+      "audience": "teen",
+      "form": "short_story",
+      "eligible": 0
+    },
+    {
+      "genre": "historical",
+      "audience": "teen",
+      "form": "series",
+      "eligible": 0
+    }
+  ]
+}

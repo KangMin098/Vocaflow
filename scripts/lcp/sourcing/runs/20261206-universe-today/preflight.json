@@ -1,0 +1,22 @@
+[
+  {
+    "url": "https://www.universetoday.com/robots.txt",
+    "status": 200,
+    "blocked": false,
+    "content_type": "text/plain",
+    "robots_text": "User-agent: *\nAllow: /\nDisallow: /index-*.html\n\nSitemap: https://www.universetoday.com/sitemap.xml\nSitemap: https://www.universetoday.com/sitemap.xml.gz\nSitemap: https://www.universetoday.com/news-sitemap.xml\n"
+  },
+  {
+    "url": "https://www.universetoday.com/contact-us",
+    "status": 200,
+    "blocked": false,
+    "content_type": "text/html",
+    "title": "Contact Us - Universe Today",
+    "license_links": [
+      "https://creativecommons.org/licenses/by/4.0/"
+    ],
+    "cc_by_statement": true,
+    "requires_author_attribution": true,
+    "images_owned": false
+  }
+]

@@ -1,0 +1,18 @@
+{
+  "rows": 51,
+  "pages": 2,
+  "requests": 0,
+  "stop": {
+    "reason": "offline; uncached page not requested",
+    "page": 2
+  },
+  "authorsKnown": 5,
+  "withPopularity": 5,
+  "sourcePolicy": "CC BY 4.0 confirmed",
+  "itemVerified": 0,
+  "hold": 51,
+  "bodySourceImplemented": false,
+  "sourceChecksAllowed": false,
+  "articleBodyDownloads": 0,
+  "dbWrites": 0
+}

@@ -55,6 +55,8 @@ export interface SourcingRequest {
   utterance: string
   kind: SourcingKind
   genres: SourcingGenre[]
+  /** SCP 한국 지부의 영어 번역만 요청할 때 사용. 원문 메타데이터가 없으면 결과는 0건이다. */
+  originBranch: 'ko' | null
   audience: SourcingAudience
   level: { vLevelMin: number | null; vLevelMax: number | null }
   length: { minWords: number | null; maxWords: number | null }
@@ -111,14 +113,27 @@ export function normalizeSourcingRequest(
   const utterance = typeof input.utterance === 'string' ? input.utterance.trim() : ''
   if (!utterance) errors.push('utterance: 원문 주문이 비었음')
 
+  // 명시적 한국어 주문 표지는 생성된 필드 해석보다 우선한다.
+  const comicIntent = /옛날\s*만화|고전\s*만화/.test(utterance)
+  const koreanScpIntent = /한국\s*SCP/i.test(utterance)
+  const horrorIntent = /괴담|무서운\s*이야기/.test(utterance)
+  const kindInput = comicIntent ? 'comic' : (koreanScpIntent || horrorIntent) ? 'short_story' : input.kind
+  const genreInput = koreanScpIntent || horrorIntent
+    ? ['horror']
+    : comicIntent
+      ? []
+      : input.genres
+  const originBranch = koreanScpIntent ? 'ko' : (input.originBranch ?? null)
+
   const genres: SourcingGenre[] = []
-  for (const g of input.genres ?? []) {
+  for (const g of genreInput ?? []) {
     if ((SOURCING_GENRES as readonly string[]).includes(g)) genres.push(g as SourcingGenre)
     else errors.push(`genres: '${String(g)}' 는 닫힌 장르 목록 밖`)
   }
   // 그림책은 장르 없이 대상(나이)·길이로만 주문하는 경우가 많다(「초등학생용 짧은 그림책」) — 빈 장르 = 장르 무관
-  const kindIn = input.kind ?? 'book'
-  if (genres.length === 0 && kindIn !== 'picture_book') errors.push('genres: 장르를 하나 이상 지정(그림책은 생략 가능)')
+  const kindIn = kindInput ?? 'book'
+  if (genres.length === 0 && kindIn !== 'picture_book' && kindIn !== 'comic') errors.push('genres: 장르를 하나 이상 지정(그림책·만화는 생략 가능)')
+  if (originBranch !== null && originBranch !== 'ko') errors.push('originBranch: ko 또는 null')
 
   const count = input.count ?? 3
   if (!Number.isInteger(count) || count < 1 || count > MAX_COUNT) errors.push(`count: 1~${MAX_COUNT}`)
@@ -158,8 +173,9 @@ export function normalizeSourcingRequest(
 
   const request: SourcingRequest = {
     utterance,
-    kind: oneOf(SOURCING_KINDS, input.kind, 'kind', errors, 'book'),
+    kind: oneOf(SOURCING_KINDS, kindInput, 'kind', errors, 'book'),
     genres,
+    originBranch,
     audience: oneOf(SOURCING_AUDIENCES, input.audience, 'audience', errors, 'teen'),
     level,
     length,

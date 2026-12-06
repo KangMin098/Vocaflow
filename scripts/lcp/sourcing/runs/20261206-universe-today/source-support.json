@@ -1,0 +1,12 @@
+{
+  "as_of": "2026-12-06",
+  "source": "universe_today",
+  "read_only_pg_constraint_result": [
+    {"conname":"library_articles_source_check","relation":"library_articles","allows_universe_today":false},
+    {"conname":"library_books_source_check","relation":"library_books","allows_universe_today":false},
+    {"conname":"library_seed_catalog_source_check","relation":"library_seed_catalog","allows_universe_today":false}
+  ],
+  "code_search": "rg -n -i universe.?today|universetoday scripts/acp packages/library-pipeline/src supabase/migrations apps/web/src/lib/library/sourcing: no matches",
+  "committable_contract": "apps/web/src/lib/library/sourcing/committable.ts: absent from SEED_CATALOG_SOURCES, LIBRARY_BOOKS_SOURCES and BOOK_BODY_SOURCES",
+  "db_writes": 0
+}

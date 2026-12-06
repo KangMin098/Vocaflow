@@ -1,0 +1,1054 @@
+[
+  {
+    "hathi": {
+      "id": "0534f886-e4df-4080-b370-16dbcdbb75bb",
+      "source": "hathitrust",
+      "source_id": "006058694",
+      "source_url": "https://catalog.hathitrust.org/Record/006058694",
+      "title": "Ethan Frome,",
+      "author": "Edith Wharton"
+    },
+    "paths": [
+      {
+        "id": "5c19c54d-6d30-452d-800a-fa17409a3578",
+        "source": "standard_ebooks",
+        "source_id": "edith-wharton/ethan-frome",
+        "source_url": "https://standardebooks.org/ebooks/edith-wharton/ethan-frome",
+        "title": "Ethan Frome",
+        "author": "Edith Wharton",
+        "identity": {
+          "type": "title_author",
+          "normalized_title": "ethan frome",
+          "title_basis": [
+            "bibliographic_primary",
+            "bibliographic_primary"
+          ],
+          "author_basis": "compatible given names and surname"
+        },
+        "path": {
+          "eligible": true,
+          "reasons": [],
+          "source": "standard_ebooks",
+          "id": "edith-wharton/ethan-frome",
+          "url": "https://standardebooks.org/ebooks/edith-wharton/ethan-frome"
+        },
+        "rights": {
+          "kr": "free",
+          "us": "free",
+          "basis": "kr_death_rule",
+          "reasons": [],
+          "verdict": "pass",
+          "kr_status": "pd",
+          "territory": "global",
+          "us_status": "pd",
+          "commercial": true,
+          "decided_at": "2026-12-05T00:46:49.100Z",
+          "derivatives": true,
+          "share_alike": false,
+          "evidence_urls": [
+            "https://standardebooks.org/ebooks/edith-wharton/ethan-frome",
+            "https://www.wikidata.org/wiki/Q276032"
+          ],
+          "author_death_year": 1937,
+          "needs_legal_check": false,
+          "takedown_on_request": false
+        },
+        "owned_books": [
+          {
+            "id": "7b097f6d-1657-4ee8-a734-ddea26912c2d",
+            "status": "archived"
+          }
+        ]
+      }
+    ],
+    "owned_matches": [
+      {
+        "id": "7b097f6d-1657-4ee8-a734-ddea26912c2d",
+        "source": "standard_ebooks",
+        "source_id": "edith-wharton/ethan-frome",
+        "title": "Ethan Frome",
+        "author": "Edith Wharton",
+        "status": "archived",
+        "copyright_safe_in_kr": true,
+        "catalog_rights": {
+          "kr": "free",
+          "us": "free",
+          "basis": "kr_death_rule",
+          "reasons": [],
+          "verdict": "pass",
+          "kr_status": "pd",
+          "territory": "global",
+          "us_status": "pd",
+          "commercial": true,
+          "decided_at": "2026-12-05T00:46:49.100Z",
+          "derivatives": true,
+          "share_alike": false,
+          "evidence_urls": [
+            "https://standardebooks.org/ebooks/edith-wharton/ethan-frome",
+            "https://www.wikidata.org/wiki/Q276032"
+          ],
+          "author_death_year": 1937,
+          "needs_legal_check": false,
+          "takedown_on_request": false
+        }
+      }
+    ],
+    "note": "Use the target edition with its own rights decision. HathiTrust hold and body_source=null remain unchanged; no body access was tested."
+  },
+  {
+    "hathi": {
+      "id": "09e38163-b476-46c5-843d-b9d827480c72",
+      "source": "hathitrust",
+      "source_id": "102087014",
+      "source_url": "https://catalog.hathitrust.org/Record/102087014",
+      "title": "Mosquitoes, a novel, by William Faulkner",
+      "author": "William Faulkner"
+    },
+    "paths": [
+      {
+        "id": "51f01f8a-5ea9-49cf-b83a-6d13f88f5259",
+        "source": "faded_page",
+        "source_id": "20191201",
+        "source_url": "https://www.fadedpage.com/showbook.php?pid=20191201",
+        "title": "Mosquitoes",
+        "author": "William Faulkner",
+        "identity": {
+          "type": "title_author",
+          "normalized_title": "mosquitoes",
+          "title_basis": [
+            "bibliographic_primary",
+            "bibliographic_primary"
+          ],
+          "author_basis": "compatible given names and surname"
+        },
+        "path": {
+          "eligible": true,
+          "reasons": [],
+          "source": "faded_page",
+          "id": "20191201",
+          "url": "https://www.fadedpage.com/showbook.php?pid=20191201"
+        },
+        "rights": {
+          "kr": "free",
+          "us": "free",
+          "basis": "kr_death_rule",
+          "reasons": [],
+          "verdict": "pass",
+          "kr_status": "pd",
+          "territory": "global",
+          "us_status": "pd",
+          "commercial": true,
+          "decided_at": "2026-12-05T01:57:52.140Z",
+          "derivatives": true,
+          "share_alike": false,
+          "evidence_urls": [
+            "https://www.fadedpage.com/showbook.php?pid=20191201"
+          ],
+          "author_death_year": 1962,
+          "needs_legal_check": false,
+          "takedown_on_request": false
+        },
+        "owned_books": []
+      }
+    ],
+    "owned_matches": [],
+    "note": "Use the target edition with its own rights decision. HathiTrust hold and body_source=null remain unchanged; no body access was tested."
+  },
+  {
+    "hathi": {
+      "id": "3346d360-a662-4fc6-a902-6dcc2496e249",
+      "source": "hathitrust",
+      "source_id": "008521292",
+      "source_url": "https://catalog.hathitrust.org/Record/008521292",
+      "title": "Three lives,",
+      "author": "Gertrude Stein"
+    },
+    "paths": [
+      {
+        "id": "4829c5cb-fcb1-4956-81ee-0dd9ed52d0e0",
+        "source": "standard_ebooks",
+        "source_id": "gertrude-stein/three-lives",
+        "source_url": "https://standardebooks.org/ebooks/gertrude-stein/three-lives",
+        "title": "Three Lives",
+        "author": "Gertrude Stein",
+        "identity": {
+          "type": "title_author",
+          "normalized_title": "three lives",
+          "title_basis": [
+            "bibliographic_primary",
+            "bibliographic_primary"
+          ],
+          "author_basis": "compatible given names and surname"
+        },
+        "path": {
+          "eligible": true,
+          "reasons": [],
+          "source": "standard_ebooks",
+          "id": "gertrude-stein/three-lives",
+          "url": "https://standardebooks.org/ebooks/gertrude-stein/three-lives"
+        },
+        "rights": {
+          "kr": "free",
+          "us": "free",
+          "basis": "kr_death_rule",
+          "reasons": [],
+          "verdict": "pass",
+          "kr_status": "pd",
+          "territory": "global",
+          "us_status": "pd",
+          "commercial": true,
+          "decided_at": "2026-12-05T00:46:49.100Z",
+          "derivatives": true,
+          "share_alike": false,
+          "evidence_urls": [
+            "https://standardebooks.org/ebooks/gertrude-stein/three-lives",
+            "https://www.wikidata.org/wiki/Q188385"
+          ],
+          "author_death_year": 1946,
+          "needs_legal_check": false,
+          "takedown_on_request": false
+        },
+        "owned_books": []
+      }
+    ],
+    "owned_matches": [],
+    "note": "Use the target edition with its own rights decision. HathiTrust hold and body_source=null remain unchanged; no body access was tested."
+  },
+  {
+    "hathi": {
+      "id": "4dfd38d1-47ab-4b1e-ac80-c7f224adb6dc",
+      "source": "hathitrust",
+      "source_id": "001113480",
+      "source_url": "https://catalog.hathitrust.org/Record/001113480",
+      "title": "The house at Pooh Corner",
+      "author": "A. A Milne"
+    },
+    "paths": [
+      {
+        "id": "37310264-6f43-4866-9771-28b0991f6258",
+        "source": "faded_page",
+        "source_id": "20250118",
+        "source_url": "https://www.fadedpage.com/showbook.php?pid=20250118",
+        "title": "The House at Pooh Corner",
+        "author": "A. A. Milne",
+        "identity": {
+          "type": "title_author",
+          "normalized_title": "house at pooh corner",
+          "title_basis": [
+            "bibliographic_primary",
+            "bibliographic_primary"
+          ],
+          "author_basis": "compatible given names and surname"
+        },
+        "path": {
+          "eligible": true,
+          "reasons": [],
+          "source": "faded_page",
+          "id": "20250118",
+          "url": "https://www.fadedpage.com/showbook.php?pid=20250118"
+        },
+        "rights": {
+          "kr": "free",
+          "us": "free",
+          "basis": "kr_death_rule",
+          "reasons": [],
+          "verdict": "pass",
+          "kr_status": "pd",
+          "territory": "global",
+          "us_status": "pd",
+          "commercial": true,
+          "decided_at": "2026-12-05T01:57:52.140Z",
+          "derivatives": true,
+          "share_alike": false,
+          "evidence_urls": [
+            "https://www.fadedpage.com/showbook.php?pid=20250118",
+            "https://www.wikidata.org/wiki/Q207036"
+          ],
+          "author_death_year": 1956,
+          "needs_legal_check": false,
+          "takedown_on_request": false
+        },
+        "owned_books": []
+      },
+      {
+        "id": "52f538a5-aae3-4ef5-873c-e9e68de1dfd3",
+        "source": "standard_ebooks",
+        "source_id": "a-a-milne/the-house-at-pooh-corner",
+        "source_url": "https://standardebooks.org/ebooks/a-a-milne/the-house-at-pooh-corner",
+        "title": "The House at Pooh Corner",
+        "author": "A. A. Milne",
+        "identity": {
+          "type": "title_author",
+          "normalized_title": "house at pooh corner",
+          "title_basis": [
+            "bibliographic_primary",
+            "bibliographic_primary"
+          ],
+          "author_basis": "compatible given names and surname"
+        },
+        "path": {
+          "eligible": true,
+          "reasons": [],
+          "source": "standard_ebooks",
+          "id": "a-a-milne/the-house-at-pooh-corner",
+          "url": "https://standardebooks.org/ebooks/a-a-milne/the-house-at-pooh-corner"
+        },
+        "rights": {
+          "kr": "free",
+          "us": "free",
+          "basis": "kr_death_rule",
+          "reasons": [],
+          "verdict": "pass",
+          "kr_status": "pd",
+          "territory": "global",
+          "us_status": "pd",
+          "commercial": true,
+          "decided_at": "2026-12-05T00:46:49.100Z",
+          "derivatives": true,
+          "share_alike": false,
+          "evidence_urls": [
+            "https://standardebooks.org/ebooks/a-a-milne/the-house-at-pooh-corner",
+            "https://www.wikidata.org/wiki/Q207036"
+          ],
+          "author_death_year": 1956,
+          "needs_legal_check": false,
+          "takedown_on_request": false
+        },
+        "owned_books": [
+          {
+            "id": "bad53629-1808-4159-a5d2-17fbac336cd2",
+            "status": "published"
+          }
+        ]
+      }
+    ],
+    "owned_matches": [
+      {
+        "id": "bad53629-1808-4159-a5d2-17fbac336cd2",
+        "source": "standard_ebooks",
+        "source_id": "a-a-milne/the-house-at-pooh-corner",
+        "title": "The House at Pooh Corner",
+        "author": "A. A. Milne",
+        "status": "published",
+        "copyright_safe_in_kr": true,
+        "catalog_rights": {
+          "kr": "free",
+          "us": "free",
+          "basis": "kr_death_rule",
+          "reasons": [],
+          "verdict": "pass",
+          "kr_status": "pd",
+          "territory": "global",
+          "us_status": "pd",
+          "commercial": true,
+          "decided_at": "2026-12-05T00:46:49.100Z",
+          "derivatives": true,
+          "share_alike": false,
+          "evidence_urls": [
+            "https://standardebooks.org/ebooks/a-a-milne/the-house-at-pooh-corner",
+            "https://www.wikidata.org/wiki/Q207036"
+          ],
+          "author_death_year": 1956,
+          "needs_legal_check": false,
+          "takedown_on_request": false
+        }
+      }
+    ],
+    "note": "Use the target edition with its own rights decision. HathiTrust hold and body_source=null remain unchanged; no body access was tested."
+  },
+  {
+    "hathi": {
+      "id": "5385acf7-95ca-4163-831e-d6042cc60dca",
+      "source": "hathitrust",
+      "source_id": "001113138",
+      "source_url": "https://catalog.hathitrust.org/Record/001113138",
+      "title": "Death comes for the archbishop",
+      "author": "Willa Cather"
+    },
+    "paths": [
+      {
+        "id": "d274468d-4d54-40b6-8afe-26681f756728",
+        "source": "standard_ebooks",
+        "source_id": "willa-cather/death-comes-for-the-archbishop",
+        "source_url": "https://standardebooks.org/ebooks/willa-cather/death-comes-for-the-archbishop",
+        "title": "Death Comes for the Archbishop",
+        "author": "Willa Cather",
+        "identity": {
+          "type": "title_author",
+          "normalized_title": "death comes for the archbishop",
+          "title_basis": [
+            "bibliographic_primary",
+            "bibliographic_primary"
+          ],
+          "author_basis": "compatible given names and surname"
+        },
+        "path": {
+          "eligible": true,
+          "reasons": [],
+          "source": "standard_ebooks",
+          "id": "willa-cather/death-comes-for-the-archbishop",
+          "url": "https://standardebooks.org/ebooks/willa-cather/death-comes-for-the-archbishop"
+        },
+        "rights": {
+          "kr": "free",
+          "us": "free",
+          "basis": "kr_death_rule",
+          "reasons": [],
+          "verdict": "pass",
+          "kr_status": "pd",
+          "territory": "global",
+          "us_status": "pd",
+          "commercial": true,
+          "decided_at": "2026-12-05T00:46:49.100Z",
+          "derivatives": true,
+          "share_alike": false,
+          "evidence_urls": [
+            "https://standardebooks.org/ebooks/willa-cather/death-comes-for-the-archbishop",
+            "https://www.wikidata.org/wiki/Q229480"
+          ],
+          "author_death_year": 1947,
+          "needs_legal_check": false,
+          "takedown_on_request": false
+        },
+        "owned_books": [
+          {
+            "id": "619f05cb-5229-4633-8c53-e5558144d671",
+            "status": "published"
+          }
+        ]
+      }
+    ],
+    "owned_matches": [
+      {
+        "id": "619f05cb-5229-4633-8c53-e5558144d671",
+        "source": "standard_ebooks",
+        "source_id": "willa-cather/death-comes-for-the-archbishop",
+        "title": "Death Comes for the Archbishop",
+        "author": "Willa Cather",
+        "status": "published",
+        "copyright_safe_in_kr": true,
+        "catalog_rights": {
+          "kr": "free",
+          "us": "free",
+          "basis": "kr_death_rule",
+          "reasons": [],
+          "verdict": "pass",
+          "kr_status": "pd",
+          "territory": "global",
+          "us_status": "pd",
+          "commercial": true,
+          "decided_at": "2026-12-05T00:46:49.100Z",
+          "derivatives": true,
+          "share_alike": false,
+          "evidence_urls": [
+            "https://standardebooks.org/ebooks/willa-cather/death-comes-for-the-archbishop",
+            "https://www.wikidata.org/wiki/Q229480"
+          ],
+          "author_death_year": 1947,
+          "needs_legal_check": false,
+          "takedown_on_request": false
+        }
+      }
+    ],
+    "note": "Use the target edition with its own rights decision. HathiTrust hold and body_source=null remain unchanged; no body access was tested."
+  },
+  {
+    "hathi": {
+      "id": "7493d200-5c8e-44cf-8164-4a71737eace5",
+      "source": "hathitrust",
+      "source_id": "004493697",
+      "source_url": "https://catalog.hathitrust.org/Record/004493697",
+      "title": "The power-house",
+      "author": "John Buchan"
+    },
+    "paths": [
+      {
+        "id": "053b80b6-5174-4d4a-b20a-5c49939adac3",
+        "source": "faded_page",
+        "source_id": "20201109",
+        "source_url": "https://www.fadedpage.com/showbook.php?pid=20201109",
+        "title": "The Power-House (Sir Edward Leithen #1)",
+        "author": "John Buchan",
+        "identity": {
+          "type": "title_author",
+          "normalized_title": "power house",
+          "title_basis": [
+            "bibliographic_primary",
+            "bibliographic_primary"
+          ],
+          "author_basis": "compatible given names and surname"
+        },
+        "path": {
+          "eligible": true,
+          "reasons": [],
+          "source": "faded_page",
+          "id": "20201109",
+          "url": "https://www.fadedpage.com/showbook.php?pid=20201109"
+        },
+        "rights": {
+          "kr": "free",
+          "us": "free",
+          "basis": "kr_death_rule",
+          "reasons": [],
+          "verdict": "pass",
+          "kr_status": "pd",
+          "territory": "global",
+          "us_status": "pd",
+          "commercial": true,
+          "decided_at": "2026-12-05T01:57:52.140Z",
+          "derivatives": true,
+          "share_alike": false,
+          "evidence_urls": [
+            "https://www.fadedpage.com/showbook.php?pid=20201109"
+          ],
+          "author_death_year": 1940,
+          "needs_legal_check": false,
+          "takedown_on_request": false
+        },
+        "owned_books": []
+      }
+    ],
+    "owned_matches": [],
+    "note": "Use the target edition with its own rights decision. HathiTrust hold and body_source=null remain unchanged; no body access was tested."
+  },
+  {
+    "hathi": {
+      "id": "a1486385-729d-4553-a232-0e61ba60677f",
+      "source": "hathitrust",
+      "source_id": "100217333",
+      "source_url": "https://catalog.hathitrust.org/Record/100217333",
+      "title": "The dark forest",
+      "author": "Hugh Walpole"
+    },
+    "paths": [
+      {
+        "id": "1dd6bdd7-9d5c-4ee0-acf6-4e42d96e2005",
+        "source": "standard_ebooks",
+        "source_id": "hugh-walpole/the-dark-forest",
+        "source_url": "https://standardebooks.org/ebooks/hugh-walpole/the-dark-forest",
+        "title": "The Dark Forest",
+        "author": "Hugh Walpole",
+        "identity": {
+          "type": "title_author",
+          "normalized_title": "dark forest",
+          "title_basis": [
+            "bibliographic_primary",
+            "bibliographic_primary"
+          ],
+          "author_basis": "compatible given names and surname"
+        },
+        "path": {
+          "eligible": true,
+          "reasons": [],
+          "source": "standard_ebooks",
+          "id": "hugh-walpole/the-dark-forest",
+          "url": "https://standardebooks.org/ebooks/hugh-walpole/the-dark-forest"
+        },
+        "rights": {
+          "kr": "free",
+          "us": "free",
+          "basis": "kr_death_rule",
+          "reasons": [],
+          "verdict": "pass",
+          "kr_status": "pd",
+          "territory": "global",
+          "us_status": "pd",
+          "commercial": true,
+          "decided_at": "2026-12-05T00:46:49.100Z",
+          "derivatives": true,
+          "share_alike": false,
+          "evidence_urls": [
+            "https://standardebooks.org/ebooks/hugh-walpole/the-dark-forest",
+            "https://www.wikidata.org/wiki/Q548004"
+          ],
+          "author_death_year": 1941,
+          "needs_legal_check": false,
+          "takedown_on_request": false
+        },
+        "owned_books": []
+      }
+    ],
+    "owned_matches": [],
+    "note": "Use the target edition with its own rights decision. HathiTrust hold and body_source=null remain unchanged; no body access was tested."
+  },
+  {
+    "hathi": {
+      "id": "a8c30a42-5021-464d-9bb1-df10ccbc915f",
+      "source": "hathitrust",
+      "source_id": "000387980",
+      "source_url": "https://catalog.hathitrust.org/Record/000387980",
+      "title": "Golden peacock [by] Gertrude Atherton",
+      "author": "Gertrude Franklin Horn Atherton"
+    },
+    "paths": [
+      {
+        "id": "159f29be-14c8-40c4-819c-84ee6627ed3b",
+        "source": "faded_page",
+        "source_id": "20260105",
+        "source_url": "https://www.fadedpage.com/showbook.php?pid=20260105",
+        "title": "Golden Peacock",
+        "author": "Gertrude Franklin Horn Atherton",
+        "identity": {
+          "type": "title_author",
+          "normalized_title": "golden peacock",
+          "title_basis": [
+            "bibliographic_primary",
+            "bibliographic_primary"
+          ],
+          "author_basis": "compatible given names and surname"
+        },
+        "path": {
+          "eligible": true,
+          "reasons": [],
+          "source": "faded_page",
+          "id": "20260105",
+          "url": "https://www.fadedpage.com/showbook.php?pid=20260105"
+        },
+        "rights": {
+          "kr": "free",
+          "us": "restricted",
+          "basis": "kr_death_rule",
+          "reasons": [
+            "미국: 1936 발표 > 1930 경계",
+            "미국 보호 중·미상 — 한국 전용(kr_only)"
+          ],
+          "verdict": "pass",
+          "kr_status": "pd",
+          "territory": "kr_only",
+          "us_status": "protected",
+          "commercial": true,
+          "decided_at": "2026-12-05T01:57:52.140Z",
+          "derivatives": true,
+          "share_alike": false,
+          "evidence_urls": [
+            "https://www.fadedpage.com/showbook.php?pid=20260105"
+          ],
+          "author_death_year": 1948,
+          "needs_legal_check": false,
+          "takedown_on_request": false
+        },
+        "owned_books": []
+      }
+    ],
+    "owned_matches": [],
+    "note": "Use the target edition with its own rights decision. HathiTrust hold and body_source=null remain unchanged; no body access was tested."
+  },
+  {
+    "hathi": {
+      "id": "c6d8f708-2b45-4073-bb06-7b74a5a4a142",
+      "source": "hathitrust",
+      "source_id": "004544797",
+      "source_url": "https://catalog.hathitrust.org/Record/004544797",
+      "title": "Memoirs of a midget",
+      "author": "Walter De la Mare"
+    },
+    "paths": [
+      {
+        "id": "d03f1b30-c534-4dd7-9c9e-dcffdb5673bd",
+        "source": "standard_ebooks",
+        "source_id": "walter-de-la-mare/memoirs-of-a-midget",
+        "source_url": "https://standardebooks.org/ebooks/walter-de-la-mare/memoirs-of-a-midget",
+        "title": "Memoirs of a Midget",
+        "author": "Walter de la Mare",
+        "identity": {
+          "type": "title_author",
+          "normalized_title": "memoirs of a midget",
+          "title_basis": [
+            "bibliographic_primary",
+            "bibliographic_primary"
+          ],
+          "author_basis": "compatible given names and surname"
+        },
+        "path": {
+          "eligible": true,
+          "reasons": [],
+          "source": "standard_ebooks",
+          "id": "walter-de-la-mare/memoirs-of-a-midget",
+          "url": "https://standardebooks.org/ebooks/walter-de-la-mare/memoirs-of-a-midget"
+        },
+        "rights": {
+          "kr": "free",
+          "us": "free",
+          "basis": "kr_death_rule",
+          "reasons": [],
+          "verdict": "pass",
+          "kr_status": "pd",
+          "territory": "global",
+          "us_status": "pd",
+          "commercial": true,
+          "decided_at": "2026-12-05T00:46:49.100Z",
+          "derivatives": true,
+          "share_alike": false,
+          "evidence_urls": [
+            "https://standardebooks.org/ebooks/walter-de-la-mare/memoirs-of-a-midget",
+            "https://www.wikidata.org/wiki/Q981086"
+          ],
+          "author_death_year": 1956,
+          "needs_legal_check": false,
+          "takedown_on_request": false
+        },
+        "owned_books": []
+      }
+    ],
+    "owned_matches": [],
+    "note": "Use the target edition with its own rights decision. HathiTrust hold and body_source=null remain unchanged; no body access was tested."
+  },
+  {
+    "hathi": {
+      "id": "ce36ca99-b691-4241-a30c-b11ee12b845e",
+      "source": "hathitrust",
+      "source_id": "006060766",
+      "source_url": "https://catalog.hathitrust.org/Record/006060766",
+      "title": "The return of Don Quixote",
+      "author": "G. K Chesterton"
+    },
+    "paths": [
+      {
+        "id": "f41328d3-7be6-4b5b-a9dc-defd5fd686f9",
+        "source": "faded_page",
+        "source_id": "20240115",
+        "source_url": "https://www.fadedpage.com/showbook.php?pid=20240115",
+        "title": "The Return of Don Quixote",
+        "author": "G. K. (Gilbert Keith) Chesterton",
+        "identity": {
+          "type": "title_author",
+          "normalized_title": "return of don quixote",
+          "title_basis": [
+            "bibliographic_primary",
+            "bibliographic_primary"
+          ],
+          "author_basis": "compatible given names and surname"
+        },
+        "path": {
+          "eligible": true,
+          "reasons": [],
+          "source": "faded_page",
+          "id": "20240115",
+          "url": "https://www.fadedpage.com/showbook.php?pid=20240115"
+        },
+        "rights": {
+          "kr": "free",
+          "us": "free",
+          "basis": "kr_death_rule",
+          "reasons": [],
+          "verdict": "pass",
+          "kr_status": "pd",
+          "territory": "global",
+          "us_status": "pd",
+          "commercial": true,
+          "decided_at": "2026-12-05T00:57:56.751Z",
+          "derivatives": true,
+          "share_alike": false,
+          "evidence_urls": [
+            "https://www.fadedpage.com/showbook.php?pid=20240115"
+          ],
+          "author_death_year": 1936,
+          "needs_legal_check": false,
+          "takedown_on_request": false
+        },
+        "owned_books": []
+      }
+    ],
+    "owned_matches": [],
+    "note": "Use the target edition with its own rights decision. HathiTrust hold and body_source=null remain unchanged; no body access was tested."
+  },
+  {
+    "hathi": {
+      "id": "e44bc293-1835-47dc-9b67-f95e031af482",
+      "source": "hathitrust",
+      "source_id": "001417659",
+      "source_url": "https://catalog.hathitrust.org/Record/001417659",
+      "title": "The age of innocence",
+      "author": "Edith Wharton"
+    },
+    "paths": [
+      {
+        "id": "aa3d620e-8575-4e3e-a571-f649a4deb5d3",
+        "source": "standard_ebooks",
+        "source_id": "edith-wharton/the-age-of-innocence",
+        "source_url": "https://standardebooks.org/ebooks/edith-wharton/the-age-of-innocence",
+        "title": "The Age of Innocence",
+        "author": "Edith Wharton",
+        "identity": {
+          "type": "title_author",
+          "normalized_title": "age of innocence",
+          "title_basis": [
+            "bibliographic_primary",
+            "bibliographic_primary"
+          ],
+          "author_basis": "compatible given names and surname"
+        },
+        "path": {
+          "eligible": true,
+          "reasons": [],
+          "source": "standard_ebooks",
+          "id": "edith-wharton/the-age-of-innocence",
+          "url": "https://standardebooks.org/ebooks/edith-wharton/the-age-of-innocence"
+        },
+        "rights": {
+          "kr": "free",
+          "us": "free",
+          "basis": "kr_death_rule",
+          "reasons": [],
+          "verdict": "pass",
+          "kr_status": "pd",
+          "territory": "global",
+          "us_status": "pd",
+          "commercial": true,
+          "decided_at": "2026-12-05T00:46:49.100Z",
+          "derivatives": true,
+          "share_alike": false,
+          "evidence_urls": [
+            "https://standardebooks.org/ebooks/edith-wharton/the-age-of-innocence",
+            "https://www.wikidata.org/wiki/Q276032"
+          ],
+          "author_death_year": 1937,
+          "needs_legal_check": false,
+          "takedown_on_request": false
+        },
+        "owned_books": [
+          {
+            "id": "2276c143-fde4-4089-bfd4-c6b449fab370",
+            "status": "published"
+          }
+        ]
+      }
+    ],
+    "owned_matches": [
+      {
+        "id": "2276c143-fde4-4089-bfd4-c6b449fab370",
+        "source": "standard_ebooks",
+        "source_id": "edith-wharton/the-age-of-innocence",
+        "title": "The Age of Innocence",
+        "author": "Edith Wharton",
+        "status": "published",
+        "copyright_safe_in_kr": true,
+        "catalog_rights": {
+          "kr": "free",
+          "us": "free",
+          "basis": "kr_death_rule",
+          "reasons": [],
+          "verdict": "pass",
+          "kr_status": "pd",
+          "territory": "global",
+          "us_status": "pd",
+          "commercial": true,
+          "decided_at": "2026-12-05T00:46:49.100Z",
+          "derivatives": true,
+          "share_alike": false,
+          "evidence_urls": [
+            "https://standardebooks.org/ebooks/edith-wharton/the-age-of-innocence",
+            "https://www.wikidata.org/wiki/Q276032"
+          ],
+          "author_death_year": 1937,
+          "needs_legal_check": false,
+          "takedown_on_request": false
+        }
+      }
+    ],
+    "note": "Use the target edition with its own rights decision. HathiTrust hold and body_source=null remain unchanged; no body access was tested."
+  },
+  {
+    "hathi": {
+      "id": "fc23dfe9-2b2f-44b7-bfce-5e83e13fbb29",
+      "source": "hathitrust",
+      "source_id": "000281831",
+      "source_url": "https://catalog.hathitrust.org/Record/000281831",
+      "title": "The kingdom in the sky, by Alice Brown",
+      "author": "Alice Brown"
+    },
+    "paths": [
+      {
+        "id": "189dffa3-b3a8-4eba-b15e-f17ff1d3856b",
+        "source": "faded_page",
+        "source_id": "20251211",
+        "source_url": "https://www.fadedpage.com/showbook.php?pid=20251211",
+        "title": "The Kingdom in the Sky",
+        "author": "Alice Brown",
+        "identity": {
+          "type": "title_author",
+          "normalized_title": "kingdom in the sky",
+          "title_basis": [
+            "bibliographic_primary",
+            "bibliographic_primary"
+          ],
+          "author_basis": "compatible given names and surname"
+        },
+        "path": {
+          "eligible": true,
+          "reasons": [],
+          "source": "faded_page",
+          "id": "20251211",
+          "url": "https://www.fadedpage.com/showbook.php?pid=20251211"
+        },
+        "rights": {
+          "kr": "free",
+          "us": "restricted",
+          "basis": "kr_death_rule",
+          "reasons": [
+            "미국: 1932 발표 > 1930 경계",
+            "미국 보호 중·미상 — 한국 전용(kr_only)"
+          ],
+          "verdict": "pass",
+          "kr_status": "pd",
+          "territory": "kr_only",
+          "us_status": "protected",
+          "commercial": true,
+          "decided_at": "2026-12-05T00:57:56.751Z",
+          "derivatives": true,
+          "share_alike": false,
+          "evidence_urls": [
+            "https://www.fadedpage.com/showbook.php?pid=20251211"
+          ],
+          "author_death_year": 1948,
+          "needs_legal_check": false,
+          "takedown_on_request": false
+        },
+        "owned_books": []
+      }
+    ],
+    "owned_matches": [],
+    "note": "Use the target edition with its own rights decision. HathiTrust hold and body_source=null remain unchanged; no body access was tested."
+  },
+  {
+    "hathi": {
+      "id": "fcb54163-80d3-4025-b42e-54ee55803cc2",
+      "source": "hathitrust",
+      "source_id": "000005193",
+      "source_url": "https://catalog.hathitrust.org/Record/000005193",
+      "title": "Whose body? : A Lord Peter Wimsey novel",
+      "author": "Dorothy L Sayers"
+    },
+    "paths": [
+      {
+        "id": "28b53bdc-71ca-44f0-a3b8-2213ca57d223",
+        "source": "faded_page",
+        "source_id": "20080401",
+        "source_url": "https://www.fadedpage.com/showbook.php?pid=20080401",
+        "title": "Whose Body?",
+        "author": "Dorothy L. Sayers",
+        "identity": {
+          "type": "title_author",
+          "normalized_title": "whose body",
+          "title_basis": [
+            "bibliographic_primary",
+            "bibliographic_primary"
+          ],
+          "author_basis": "compatible given names and surname"
+        },
+        "path": {
+          "eligible": true,
+          "reasons": [],
+          "source": "faded_page",
+          "id": "20080401",
+          "url": "https://www.fadedpage.com/showbook.php?pid=20080401"
+        },
+        "rights": {
+          "kr": "free",
+          "us": "free",
+          "basis": "kr_death_rule",
+          "reasons": [],
+          "verdict": "pass",
+          "kr_status": "pd",
+          "territory": "global",
+          "us_status": "pd",
+          "commercial": true,
+          "decided_at": "2026-12-05T00:57:56.751Z",
+          "derivatives": true,
+          "share_alike": false,
+          "evidence_urls": [
+            "https://www.fadedpage.com/showbook.php?pid=20080401"
+          ],
+          "author_death_year": 1957,
+          "needs_legal_check": false,
+          "takedown_on_request": false
+        },
+        "owned_books": []
+      },
+      {
+        "id": "beafc5bf-4331-4311-8e6f-c06b28b339a6",
+        "source": "standard_ebooks",
+        "source_id": "dorothy-l-sayers/whose-body",
+        "source_url": "https://standardebooks.org/ebooks/dorothy-l-sayers/whose-body",
+        "title": "Whose Body?",
+        "author": "Dorothy L. Sayers",
+        "identity": {
+          "type": "title_author",
+          "normalized_title": "whose body",
+          "title_basis": [
+            "bibliographic_primary",
+            "bibliographic_primary"
+          ],
+          "author_basis": "compatible given names and surname"
+        },
+        "path": {
+          "eligible": true,
+          "reasons": [],
+          "source": "standard_ebooks",
+          "id": "dorothy-l-sayers/whose-body",
+          "url": "https://standardebooks.org/ebooks/dorothy-l-sayers/whose-body"
+        },
+        "rights": {
+          "kr": "free",
+          "us": "free",
+          "basis": "kr_death_rule",
+          "reasons": [],
+          "verdict": "pass",
+          "kr_status": "pd",
+          "territory": "global",
+          "us_status": "pd",
+          "commercial": true,
+          "decided_at": "2026-12-05T00:46:49.100Z",
+          "derivatives": true,
+          "share_alike": false,
+          "evidence_urls": [
+            "https://standardebooks.org/ebooks/dorothy-l-sayers/whose-body",
+            "https://www.wikidata.org/wiki/Q106740"
+          ],
+          "author_death_year": 1957,
+          "needs_legal_check": false,
+          "takedown_on_request": false
+        },
+        "owned_books": [
+          {
+            "id": "988a4241-cd1f-4c92-a848-8151e7dee9a0",
+            "status": "archived"
+          }
+        ]
+      }
+    ],
+    "owned_matches": [
+      {
+        "id": "988a4241-cd1f-4c92-a848-8151e7dee9a0",
+        "source": "standard_ebooks",
+        "source_id": "dorothy-l-sayers/whose-body",
+        "title": "Whose Body?",
+        "author": "Dorothy L. Sayers",
+        "status": "archived",
+        "copyright_safe_in_kr": true,
+        "catalog_rights": {
+          "kr": "free",
+          "us": "free",
+          "basis": "kr_death_rule",
+          "reasons": [],
+          "verdict": "pass",
+          "kr_status": "pd",
+          "territory": "global",
+          "us_status": "pd",
+          "commercial": true,
+          "decided_at": "2026-12-05T00:46:49.100Z",
+          "derivatives": true,
+          "share_alike": false,
+          "evidence_urls": [
+            "https://standardebooks.org/ebooks/dorothy-l-sayers/whose-body",
+            "https://www.wikidata.org/wiki/Q106740"
+          ],
+          "author_death_year": 1957,
+          "needs_legal_check": false,
+          "takedown_on_request": false
+        }
+      }
+    ],
+    "note": "Use the target edition with its own rights decision. HathiTrust hold and body_source=null remain unchanged; no body access was tested."
+  }
+]
