@@ -1,8 +1,10 @@
+- 2026-12-06 LCP: 검증한 본문 삽화를 개발 Storage로 전환하고 제공용 로컬 WebP 사본을 정리. 오프라인 검사는 원격 해시 근거를 사용.
 - 2026-12-06 LCP: 공개 도서의 첫 장 미리보기에도 관리자가 선택한 삽화 판본을 사용.
 - 2026-12-06 LCP: 현대 도서 5권의 검수된 첫 장을 비로그인 미리보기에 연결.
 - 2026-12-06 LCP: 《Green Comet》, 《SCP-093》, 《SCP-2264》, 《Code: Version 2.0》의 표지와 본문 대표 삽화 25컷을 원문에 연결.
 - 2026-12-06 LCP: 《The Architecture of Open Source Applications, Volume 1》의 표지와 본문 대표 삽화 6컷을 원문에 연결.
 - 2026-12-06 LCP: 도서 원문과 삽화에 실제 CC 라이선스 버전을 표시하고 편저 도서의 장별 출처를 연결.
+- 2026-12-06 LCP: 영화판 본문과 도서 팝업의 캐릭터 초상 일치, Green Comet 삽화의 단일 문장 연결 복구.
 - 2026-12-06: Restore anonymous previews for fifteen published SCP books with exact first-chapter samples and server-rendered content.
 - 2026-12-06 LCP SCP 추가 10권: 65장 전문과 어휘 13,035행을 미발행 상태로 등록하고, 삽화 92컷·표지 10종을 원문에 연결.
 - 2026-12-06 LCP: 단독 도서 본문 3,000단어 기준과 그림책 예외를 추가하고, SCP-049의 표지와 본문 삽화 6컷을 등록 원문에 연결.

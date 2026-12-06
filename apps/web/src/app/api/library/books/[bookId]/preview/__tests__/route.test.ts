@@ -248,3 +248,23 @@ it.each(['base', 'film'] as const)('shows the selected %s edition in the Odyssey
     expect(data.pages[0].imageBase).toMatch(/^\/reading-illustrations\/the-odyssey\//)
   }
 })
+
+
+it('returns the Storage illustration for the licensed Green Comet opening', async () => {
+  const id = 'f53c0724-fb53-4c1a-af77-17ff1a05a532'
+  const content = JSON.parse(readFileSync(resolve('src/lib/reader/public-samples/green-comet-ch1.json'), 'utf8'))
+  const digest = 'c'.repeat(64)
+  vi.stubEnv('NEXT_PUBLIC_SUPABASE_URL', 'https://books.supabase.co')
+  result.data = { id, curation_metadata: {
+    reader_illustration_provider: 'supabase',
+    reader_illustration_assets: { '/reading-illustrations/green-comet/scene-01-elgin-wakes': digest },
+  } }
+  mocks.getChapterContent.mockResolvedValue(content)
+
+  const response = await GET(new Request('http://localhost'), { params: { bookId: id } })
+  const data = await response.json()
+  expect(response.status).toBe(200)
+  expect(data.content.content_hash).toBe(content.content_hash)
+  expect(data.pages).toHaveLength(1)
+  expect(data.pages[0].imageBase).toBe(`https://books.supabase.co/storage/v1/object/public/book-reader-assets/reader-illustrations/${digest}`)
+})

@@ -1,7 +1,8 @@
 // apps/web/src/lib/reader/__tests__/reviewed-book-illustrations.test.ts
 import { createHash } from 'node:crypto'
-import { readFileSync, statSync } from 'node:fs'
+import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
+import { readerWebpEvidence } from './reader-delivery-evidence'
 import { describe, expect, it } from 'vitest'
 import { buildParagraphsFromContent } from '@/app/(main)/text/[id]/text-content-helpers'
 import { resolveReviewedBookIllustrations, reviewedIllustratedChapterEdges, reviewedIllustrationStyles, reviewedBookIllustrationStatus } from '../reviewed-book-illustrations'
@@ -70,17 +71,19 @@ describe('reviewed illustration styles', () => {
           expect((slug === 'pride-and-prejudice' ? gap.replace(legacyCaption, '').trim().replace(/^[-–—]+$/, '') : gap.trim())).toBe('')
         })
         for (const page of pages.filter(page => page.imageBase !== null)) for (const width of [480, 720]) {
-          expect(readFileSync(resolve(`public${page.imageBase}-${width}.webp`)).toString('ascii', 0, 4)).toBe('RIFF')
+          expect(readerWebpEvidence(page.imageBase!, width).bytes).toBeGreaterThan(0)
         }
       })
     }
   }
-  it('shows text without borrowing basic art when a film chapter is unavailable', () => {
+  it('uses the accepted film plates for chapter 67 and keeps changed prose unillustrated', () => {
     const source = JSON.parse(readFileSync(resolve('src/lib/reader/__fixtures__/illustrated-books/twenty-years-after-ch67.json'), 'utf8'))
     const paragraphs = buildParagraphsFromContent(source.content, source.paragraph_offsets)
-    expect(reviewedIllustratedChapterEdges(twenty.bookId, 'film')).not.toContainEqual(expect.objectContaining({ chapterIdx: 67 }))
+    expect(reviewedIllustratedChapterEdges(twenty.bookId, 'film')).toContainEqual(expect.objectContaining({ chapterIdx: 67 }))
     expect(reviewedIllustratedChapterEdges(twenty.bookId)).toContainEqual(expect.objectContaining({ chapterIdx: 67 }))
-    expect(resolveReviewedBookIllustrations(twenty.bookId, 67, source.content, source.content_hash, paragraphs, 'film')).toEqual([])
+    const film = resolveReviewedBookIllustrations(twenty.bookId, 67, source.content, source.content_hash, paragraphs, 'film')
+    expect(film.map(page => page.imageBase)).toEqual([1, 2, 3, 4].map(number => `/reading-illustrations/twenty-years-after-film-1989/ch67-p0${number}`))
+    expect(resolveReviewedBookIllustrations(twenty.bookId, 67, source.content, '0'.repeat(64), paragraphs, 'film')).toEqual([])
     expect(paragraphs.length).toBeGreaterThan(0)
   })
 
@@ -140,11 +143,11 @@ describe('reviewed illustration styles', () => {
   })
 
   it('connects independently accepted Les Miserables chapters without borrowing excluded art', () => {
-    const accepted = [...Array.from({ length: 221 }, (_, index) => index + 1), ...Array.from({ length: 19 }, (_, index) => index + 264), 283, 284, 285, ...Array.from({ length: 11 }, (_, index) => index + 287)]
+    const accepted = Array.from({ length: 364 }, (_, index) => index + 1).filter(chapter => chapter !== 286)
     expect(lesMiserables.chapters.map(chapter => chapter.chapter)).toEqual(accepted)
-    expect(lesMiserables.chapters.flatMap(chapter => chapter.pages)).toHaveLength(255)
+    expect(lesMiserables.chapters.flatMap(chapter => chapter.pages)).toHaveLength(364)
     const additions = lesMiserables.chapters.filter(chapter => chapter.chapter >= 264)
-    expect(additions).toHaveLength(33)
+    expect(additions).toHaveLength(100)
     expect(additions.every(chapter => chapter.basis === 'representative' && chapter.pages.length === 1)).toBe(true)
     for (const chapter of additions) {
       const source = JSON.parse(readFileSync(resolve(`src/lib/reader/__fixtures__/illustrated-books/les-miserables-film-2026-ch${chapter.chapter}.json`), 'utf8'))
@@ -152,11 +155,11 @@ describe('reviewed illustration styles', () => {
       expect(chapter.pages[0]!.end).toBe(source.content.length)
     }
     expect(reviewedBookIllustrationStatus(lesMiserables.bookId, 364)).toMatchObject({
-      status: 'in_progress', representative: true, chapters: 254, total: 364,
+      status: 'in_progress', representative: true, chapters: 363, total: 364,
     })
     const edges = reviewedIllustratedChapterEdges(lesMiserables.bookId)
-    for (const excluded of [222, 263, 286]) expect(edges.some(edge => edge.chapterIdx === excluded)).toBe(false)
-    for (const chapterIdx of [264, 282, 283, 284, 285, 287, 297]) expect(edges.some(edge => edge.chapterIdx === chapterIdx)).toBe(true)
+    expect(edges.some(edge => edge.chapterIdx === 286)).toBe(false)
+    for (const chapterIdx of [222, 263, 264, 282, 283, 284, 285, 287, 297, 364]) expect(edges.some(edge => edge.chapterIdx === chapterIdx)).toBe(true)
   })
 
   it('uses only the selected edition for the current chapter and next-scene edges', () => {
@@ -216,7 +219,7 @@ describe('reviewed illustrations bind only the accepted book, chapter and source
       expect(normalized(rendered)).toBe(normalized(source.content.slice(source.content.indexOf('\n\n') + 2)))
       pages.forEach((page, index) => {
         expect(source.content.slice(definition.pages[index]!.start, definition.pages[index]!.end)).toContain(definition.pages[index]!.clue)
-        for (const width of page.imageBase === null ? [] : [480, 720]) expect(readFileSync(resolve(`public${page.imageBase}-${width}.webp`)).toString('ascii', 0, 4)).toBe('RIFF')
+        for (const width of page.imageBase === null ? [] : [480, 720]) expect(readerWebpEvidence(page.imageBase!, width).bytes).toBeGreaterThan(0)
       })
       expect(resolveReviewedBookIllustrations(magicCity.bookId, definition.chapter, source.content, '0'.repeat(64), paragraphs)).toEqual([])
       expect(resolveReviewedBookIllustrations('other-book', definition.chapter, source.content, definition.sourceHash, paragraphs)).toEqual([])
@@ -248,9 +251,7 @@ describe('reviewed illustrations bind only the accepted book, chapter and source
         expect(paragraphs.flatMap(p => p.sentences).some(sentence => sentence.id === page.clueSentenceId)).toBe(true)
         expect(source.content.slice(definition.pages[index]!.start, definition.pages[index]!.end)).toContain(definition.pages[index]!.clue)
         for (const width of page.imageBase === null ? [] : [480, 720]) {
-          const file = resolve(`public${page.imageBase}-${width}.webp`)
-          expect(readFileSync(file).toString('ascii', 0, 4)).toBe('RIFF')
-          expect(statSync(file).size).toBeGreaterThan(1000)
+          expect(readerWebpEvidence(page.imageBase!, width).bytes).toBeGreaterThan(1000)
         }
         return sliceIllustratedParagraphs(paragraphs, page).flatMap(p => p.sentences.map(s => s.parts.map(part => part.text).join(''))).join(' ')
       }).join(' ')
