@@ -1,0 +1,110 @@
+{
+  "bookId": "f5f980f2-0201-434b-94e7-1ba3f03f0571",
+  "chapters": [
+    {
+      "chapter": 1,
+      "sourceHash": "2a80825fb1e05a584dd3de67ae32392374aba0e2a971818f9a3db0e623cd9b23",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 1,
+          "start": 0,
+          "end": 1706,
+          "alt": "같은 전망대 방이 천장 해치와 사다리로 위쪽에 반복되는 단면.",
+          "imageBase": "/reading-illustrations/scp-3333/p001",
+          "imagePosition": "center",
+          "clue": "This identical copy has an identical ladder and trapdoor pair"
+        }
+      ]
+    },
+    {
+      "chapter": 2,
+      "sourceHash": "744101e107c502a99aaa5f1651bb29d3af958c67ca8950d700dea41109ad9d2b",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 2,
+          "start": 0,
+          "end": 6572,
+          "alt": "쌍안경을 든 탐사자 너머, 생명 없는 능선에 작은 두 사람의 실루엣이 서 있다.",
+          "imageBase": "/reading-illustrations/scp-3333/p002",
+          "imagePosition": "center",
+          "clue": "On a ridge southwest of SCP-3333, two small figures can be seen."
+        }
+      ]
+    },
+    {
+      "chapter": 3,
+      "sourceHash": "1d047741e3fd08fb62dd708d396a36e9a3b5c9dc02faf0e24986706767664aa5",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 3,
+          "start": 0,
+          "end": 7637,
+          "alt": "난간 없는 수평 전망대 격자에서 대원이 바닥판 구멍 아래로 녹색 발광봉을 떨어뜨린다.",
+          "imageBase": "/reading-illustrations/scp-3333/p003",
+          "imagePosition": "center",
+          "clue": "Mod-2 drops a glowstick into the hole; no bottom is visible."
+        }
+      ]
+    },
+    {
+      "chapter": 4,
+      "sourceHash": "49608b4c637a93e51e8acb569870b6c5b8f36f10015752a3d273c5f481f8f43d",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 4,
+          "start": 0,
+          "end": 3455,
+          "alt": "나무 바닥 위 손이 쥔 금속 인식표에 MTF Mod-5와 Graham Purcell이라는 이름이 보인다.",
+          "imageBase": "/reading-illustrations/scp-3333/p004",
+          "imagePosition": "center",
+          "clue": "Graham Purcell"
+        }
+      ]
+    },
+    {
+      "chapter": 5,
+      "sourceHash": "75bf6a58477045e6374b135da60918a4c2a08f3ffc20fca2088c86be5e7c2c9b",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 5,
+          "start": 0,
+          "end": 1390,
+          "alt": "아무도 없는 임시 관측소에 빈 의자 세 개와 무전기·장비 상자가 남아 있다.",
+          "imageBase": "/reading-illustrations/scp-3333/p005",
+          "imagePosition": "center",
+          "clue": "Recontainment teams arriving at SCP-3333 found it completely abandoned."
+        }
+      ]
+    },
+    {
+      "chapter": 6,
+      "sourceHash": "bec8842f60025171291c7ef0dd9ae76f3df6324b577d51f2818b407caa819c36",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 6,
+          "start": 0,
+          "end": 5545,
+          "alt": "윌리엄스가 바닥 해치를 막은 의자 옆에 웅크리고 있고 탁자 위 휴대전화가 기록한다.",
+          "imageBase": "/reading-illustrations/scp-3333/p006-v2",
+          "imagePosition": "center",
+          "clue": "blocks off the lower trapdoor with a chair."
+        },
+        {
+          "number": 7,
+          "start": 5547,
+          "end": 9334,
+          "alt": "윌리엄스의 손전등이 꼭대기의 텅 빈 전망대 방을 비추며 창밖에는 완전한 어둠만 있다.",
+          "imageBase": "/reading-illustrations/scp-3333/p007",
+          "imagePosition": "center",
+          "clue": "nothing else is visible."
+        }
+      ]
+    }
+  ]
+}

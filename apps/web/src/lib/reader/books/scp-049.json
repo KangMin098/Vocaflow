@@ -1,0 +1,66 @@
+{
+  "bookId": "c684fba7-2503-4b76-bf57-31783fdfc206",
+  "chapters": [
+    {
+      "chapter": 1,
+      "sourceHash": "6454d562c2aa995187e84629e4fcfb0922884da1aa172205da8c382b1245fe7a",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 1,
+          "start": 0,
+          "end": 4230,
+          "alt": "격리실 문 너머에 의사가 검은 가방을 들고 차분하게 서 있고, 문밖의 라벤더와 안전거리가 긴장을 만든다.",
+          "clue": "application of lavender",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/scp-049/p001-v1"
+        },
+        {
+          "number": 2,
+          "start": 4232,
+          "end": 8238,
+          "alt": "첫 면담에서 SCP-049가 공손하게 설명하고 Hamm은 펜을 멈춘 채 의심스러운 눈길을 보낸다.",
+          "clue": "Leans back in its chair",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/scp-049/p002-v1"
+        },
+        {
+          "number": 3,
+          "start": 8240,
+          "end": 12430,
+          "alt": "의사가 가죽 일지 위에 이해할 수 없는 표시를 기록하며 관찰 결과를 검토한다.",
+          "clue": "documenting its findings in a thick leather journal",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/scp-049/p003-v1"
+        },
+        {
+          "number": 4,
+          "start": 12432,
+          "end": 16087,
+          "alt": "Hamm이 조심스럽게 질문하자 SCP-049가 일지를 향해 손을 내밀며 자기 치료법을 강하게 옹호한다.",
+          "clue": "It is a cure!",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/scp-049/p004-v1"
+        },
+        {
+          "number": 5,
+          "start": 16089,
+          "end": 19871,
+          "alt": "사건 후 Sherman은 분노와 슬픔을 억누르고, 고개를 숙인 SCP-049를 테이블 건너에서 추궁한다.",
+          "clue": "call it what you want, doctor.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/scp-049/p005-v1"
+        },
+        {
+          "number": 6,
+          "start": 19873,
+          "end": 22838,
+          "alt": "마지막 면담에서 SCP-049가 작은 손짓으로 유감을 넘기며 연구 재개를 말하고 Itkin은 냉정하게 바라본다.",
+          "clue": "Waves his hand",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/scp-049/p006-v1"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,232 @@
+{
+  "bookId": "3ca7fe44-b41d-5263-ab2d-a7cefc822e27",
+  "chapters": [
+    {
+      "chapter": 1,
+      "sourceHash": "657b0b30169a513d17d49f3a8606bede7d8eac6bd151b805b766a0a0f959e0fc",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 1,
+          "start": 0,
+          "end": 3117,
+          "alt": "깊은 해저 협곡을 따라 끝없이 이어지는 뱀의 몸과 잠수함의 거리감.",
+          "clue": "between 600 and 900 kilometers",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/scp-3000/p001-v1"
+        },
+        {
+          "number": 2,
+          "start": 3119,
+          "end": 5630,
+          "alt": "불확실한 기억과 공포를 남기는 잠수정의 빈 의자와 창밖 눈.",
+          "clue": "he cracked the inner layer of glass",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/scp-3000/p002-v1"
+        },
+        {
+          "number": 3,
+          "start": 5632,
+          "end": 7033,
+          "alt": "발견의 발단이 된 벵골만의 작은 어선 두 척과 바다 아래의 어둠.",
+          "clue": "two Bangladeshi fishing boats and fifteen fishermen",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/scp-3000/p003-v1"
+        }
+      ]
+    },
+    {
+      "chapter": 2,
+      "sourceHash": "469051e3c38e0c893f5cdc5953577dbd5f72f0ee9c5ad2540503f8f4d2abd291",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 4,
+          "start": 0,
+          "end": 2513,
+          "alt": "잠수함을 떠난 세 잠수사가 짙은 어둠 속으로 향한다.",
+          "clue": "All members of the dive team exit the airlock",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/scp-3000/p004-v1"
+        },
+        {
+          "number": 5,
+          "start": 2515,
+          "end": 4975,
+          "alt": "서로 겹치는 헤드램프와 고립된 세 잠수사가 호칭의 혼란을 드러낸다.",
+          "clue": "Where exactly are we?",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/scp-3000/p005-v1"
+        },
+        {
+          "number": 6,
+          "start": 4977,
+          "end": 7519,
+          "alt": "동료의 불빛을 잃고 암흑 속에 홀로 떠 있는 잠수사.",
+          "clue": "I can see shapes moving through the fog",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/scp-3000/p006-v1"
+        },
+        {
+          "number": 7,
+          "start": 7521,
+          "end": 8772,
+          "alt": "답을 기다리는 무전기와 비어 있는 청취 자리.",
+          "clue": "intermittent breathing could be heard",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/scp-3000/p007-v1"
+        }
+      ]
+    },
+    {
+      "chapter": 3,
+      "sourceHash": "1f227380d84e4f75aa0d6e4997b15fe40e7ae8f02e8b07088647acbb7b981119",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 8,
+          "start": 0,
+          "end": 3166,
+          "alt": "닫힌 문서와 뱀 그림자로 허구적 프로토콜의 윤리적 불안을 표현한다.",
+          "clue": "This protocol dictates certain interactions",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/scp-3000/p008-v1"
+        },
+        {
+          "number": 9,
+          "start": 3168,
+          "end": 4456,
+          "alt": "해저 협곡과 끝없는 몸 위에 고립된 Eremita 잠수함.",
+          "clue": "SCPF Eremita should monitor SCP-3000's position",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/scp-3000/p009-v2"
+        }
+      ]
+    },
+    {
+      "chapter": 4,
+      "sourceHash": "8bf39d8b2cf5a5bda6caa20022d5f2eee4443e5bceed4f9e578db8c082690d5a",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 10,
+          "start": 0,
+          "end": 2756,
+          "alt": "피곤한 Krishnamoorthy가 Mannava의 면담에 응한다.",
+          "clue": "I'm tired, Anand.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/scp-3000/p010-v1"
+        },
+        {
+          "number": 11,
+          "start": 2758,
+          "end": 5406,
+          "alt": "빈 면담 의자와 창밖의 뱀으로 영원에 관한 추측을 표현한다.",
+          "clue": "Afraid of being forgotten.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/scp-3000/p011-v1"
+        }
+      ]
+    },
+    {
+      "chapter": 5,
+      "sourceHash": "bdfb5a16c4805953d53320b4b0ab5a971d59035a89ec6b0491047611f99548c8",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 12,
+          "start": 0,
+          "end": 2851,
+          "alt": "사건 뒤 비어 있는 후미 복도와 닫힌 에어록.",
+          "clue": "Krishnamoorthy stands near the entrance",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/scp-3000/p012-v1"
+        }
+      ]
+    },
+    {
+      "chapter": 6,
+      "sourceHash": "853339fc21dcdf91a46b4118d9c076431cac1646974eabf1ebee5e5eca86cfec",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 13,
+          "start": 0,
+          "end": 2585,
+          "alt": "닫힌 일기 앞에 앉은 Mannava가 후회와 상실을 돌아본다.",
+          "clue": "I come to bury Venkat, not to praise him.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/scp-3000/p013-v1"
+        },
+        {
+          "number": 14,
+          "start": 2587,
+          "end": 4840,
+          "alt": "Ganesh 소상과 세 사람의 흐릿한 가족사진, 시집이 놓인 선반.",
+          "clue": "a statue of Ganesh that stood next to the window",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/scp-3000/p014-v1"
+        },
+        {
+          "number": 15,
+          "start": 4842,
+          "end": 5601,
+          "alt": "책과 빈 의자로 Venkat가 두려워한 망각과 평범함을 표현한다.",
+          "clue": "deep, deep seated fear of mediocrity",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/scp-3000/p015-v1"
+        }
+      ]
+    },
+    {
+      "chapter": 7,
+      "sourceHash": "45577d830aa4d0f674cee43aa4ef2f631b6275090b5d570fa815aa3fdb691e2b",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 16,
+          "start": 0,
+          "end": 2475,
+          "alt": "비어 있는 자리의 메모와 폴더가 기관의 윤리적 딜레마를 드러낸다.",
+          "clue": "Herein lies the ethical dilemma.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/scp-3000/p016-v1"
+        },
+        {
+          "number": 17,
+          "start": 2477,
+          "end": 3238,
+          "alt": "Eremita 잠수함의 작은 불빛과 거대한 심해의 거리.",
+          "clue": "The Ethics Committee, the Classification Committee",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/scp-3000/p017-v2"
+        }
+      ]
+    },
+    {
+      "chapter": 8,
+      "sourceHash": "0c4c621babac1c4fe7af600fc34727f71e461cff3fcb645771290084d0f579c1",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 18,
+          "start": 0,
+          "end": 2299,
+          "alt": "깨진 액자와 뒷면이 드러난 가족사진이 기억의 오류를 알린다.",
+          "clue": "I noticed something written on the reverse of the image",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/scp-3000/p018-v1"
+        },
+        {
+          "number": 19,
+          "start": 2301,
+          "end": 4244,
+          "alt": "빛을 잃고 어둠으로 이어지는 뱀의 몸은 망각을 비유한다.",
+          "clue": "The eel is not the end of all things",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/scp-3000/p019-v1"
+        }
+      ]
+    }
+  ]
+}

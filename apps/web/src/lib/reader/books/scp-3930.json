@@ -1,0 +1,114 @@
+{
+  "bookId": "01b5b37c-f62f-4039-9705-12acbd8341c1",
+  "chapters": [
+    {
+      "chapter": 1,
+      "sourceHash": "1dba10f28dfdc7fe50e1bd12db46e626891defd55fcfbcbfe4db3dd1d3b10d39",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 1,
+          "start": 0,
+          "end": 1844,
+          "alt": "우신스크 인근 숲의 경계 말뚝과 관찰용 이동 연구소. 숲은 평범하게 이어져 보인다.",
+          "imageBase": "/reading-illustrations/scp-3930/p01-v1",
+          "imagePosition": "center",
+          "clue": "monitor the S5-C9 perimeter"
+        },
+        {
+          "number": 2,
+          "start": 1846,
+          "end": 5001,
+          "alt": "이동 연구소 안 연구원이 계기와 창밖 숲을 바라본다. 실제 측정과 지각의 차이를 나타낸다.",
+          "imageBase": "/reading-illustrations/scp-3930/p02-v1",
+          "imagePosition": "center",
+          "clue": "subjects exposed to SCP-3930 will invariably describe"
+        }
+      ]
+    },
+    {
+      "chapter": 2,
+      "sourceHash": "bda8410d0255f38821bb8e59a30cd7758a55e7c6a76e9e3baa8b53ebf53bd9dc",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 3,
+          "start": 0,
+          "end": 1364,
+          "alt": "구소련 연구실의 여러 빈 의자와 홀로 남은 연구원. 소수만 남았다는 기록을 시각화한 재구성이다.",
+          "imageBase": "/reading-illustrations/scp-3930/p03-v1",
+          "imagePosition": "center",
+          "clue": "only a small number of the original research team members remained"
+        }
+      ]
+    },
+    {
+      "chapter": 3,
+      "sourceHash": "a829573777ae3aace3a37b9161c14221ad6217b988b57a9cb3c5f9eeb3084c7e",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 4,
+          "start": 0,
+          "end": 4008,
+          "alt": "관찰자가 지각한 낮은 L자 아파트 외벽. 흰 벽과 갈색 나무문이 덤불에 둘러싸여 있다.",
+          "imageBase": "/reading-illustrations/scp-3930/p04-v1",
+          "imagePosition": "center",
+          "clue": "White walls, brown doors."
+        },
+        {
+          "number": 5,
+          "start": 4010,
+          "end": 6569,
+          "alt": "어두운 방의 창문에 커튼이 겹겹이 이어지고, 곁에는 흑백 화면의 텔레비전이 있다. 실제 공간을 확정하지 않는 지각 장면이다.",
+          "imageBase": "/reading-illustrations/scp-3930/p05-v1",
+          "imagePosition": "center",
+          "clue": "more behind them"
+        },
+        {
+          "number": 6,
+          "start": 6571,
+          "end": 7692,
+          "alt": "이동 연구소의 탁자 위 전화 수화기를 연구원이 든다. 녹음 장치와 마이크가 곁에 놓여 있다.",
+          "imageBase": "/reading-illustrations/scp-3930/p06-v1",
+          "imagePosition": "center",
+          "clue": "a telephone in the mobile research station began ringing"
+        },
+        {
+          "number": 7,
+          "start": 7694,
+          "end": 12541,
+          "alt": "관찰자가 지각한 방에서 소파와 텔레비전 사이 거리가 비정상적으로 길게 늘어나 있다.",
+          "imageBase": "/reading-illustrations/scp-3930/p07-v1",
+          "imagePosition": "center",
+          "clue": "ten minutes now to walk from the sofa to the TV"
+        }
+      ]
+    },
+    {
+      "chapter": 4,
+      "sourceHash": "d3a39e08a6ec332fc7908290c5b6616881c9fb44035df8b3cfaa0dc81f76a96b",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 8,
+          "start": 0,
+          "end": 2522,
+          "alt": "쿠즈킨과 노년의 바실리예프가 탁자와 녹음기를 사이에 두고 면담한다. 인물 외모는 원문에 없는 재구성이다.",
+          "imageBase": "/reading-illustrations/scp-3930/p08-v1",
+          "imagePosition": "center",
+          "clue": "The interviewer was Dr. Piotr Kuzkin."
+        },
+        {
+          "number": 9,
+          "start": 2524,
+          "end": 4718,
+          "alt": "바실리예프가 카메라를 바라보고 전경의 면담자는 옆으로 고개를 돌린다. 괴물의 형체는 제시하지 않는다.",
+          "imageBase": "/reading-illustrations/scp-3930/p09-v1",
+          "imagePosition": "center",
+          "clue": "Dr. Vasiliev looks at the camera for a moment."
+        }
+      ]
+    }
+  ]
+}

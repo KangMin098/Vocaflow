@@ -1,0 +1,117 @@
+{
+  "bookId": "3a407855-6f93-4d60-aa53-47a77ce0675c",
+  "chapters": [
+    {
+      "chapter": 1,
+      "sourceHash": "6aae1d88df5cf60aab4cb2262f057b859412407696a384d4b1a073a419c3fa38",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 1,
+          "start": 0,
+          "end": 2843,
+          "alt": "지진으로 기울어진 현실 안정화 장치 사이에서 로버트와 안나가 검은 공간을 사이에 두고 떨어진다.",
+          "imageBase": "/reading-illustrations/scp-3001/p1-v1",
+          "imagePosition": "center 50%",
+          "clue": "unexpected seismic activity damaged several active LSS"
+        }
+      ]
+    },
+    {
+      "chapter": 2,
+      "sourceHash": "625bac82b1803c7a9ce3bb2e11d0d2922bdad90d3a3eed85f077f8d2f9868fb6",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 2,
+          "start": 0,
+          "end": 5214,
+          "alt": "로버트가 제어판의 작은 붉은 표시등에 안나의 사진을 가까이 대고 바라본다.",
+          "imageBase": "/reading-illustrations/scp-3001/p2-v1",
+          "imagePosition": "center 50%",
+          "clue": "I have a picture of Anna in my pocket"
+        }
+      ]
+    },
+    {
+      "chapter": 3,
+      "sourceHash": "34bdfe0db81ac953c1fd07a2eccd8abc3a048eeb267442d564d92853609e3f25",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 3,
+          "start": 0,
+          "end": 9005,
+          "alt": "로버트가 바닥 없는 검은 공간에서 높은 곳의 붉은 표시등을 기준으로 아래쪽을 탐색한다.",
+          "imageBase": "/reading-illustrations/scp-3001/p3-v1",
+          "imagePosition": "center 50%",
+          "clue": "I went straight... down"
+        }
+      ]
+    },
+    {
+      "chapter": 4,
+      "sourceHash": "aef28680051f3b1dfbeb62438884b36fe25a1f0a4652c3c6bd2bb8bd0f6aa15b",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 4,
+          "start": 0,
+          "end": 3811,
+          "alt": "희미해지는 사진을 든 로버트가 안나의 머리카락과 눈을 기억하려 애쓴다.",
+          "imageBase": "/reading-illustrations/scp-3001/p4-v1",
+          "imagePosition": "center 50%",
+          "clue": "It's fading, she's fading"
+        }
+      ]
+    },
+    {
+      "chapter": 5,
+      "sourceHash": "50ddccc9946361e12fb07f97b2b9c0cdeb788021c8906e7e760de55a390f4920",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 5,
+          "start": 0,
+          "end": 5676,
+          "alt": "오랜 시간이 흐른 로버트의 온전한 윤곽 위로 정전기 같은 질감이 겹치고 붉은 기록등이 작게 남는다.",
+          "imageBase": "/reading-illustrations/scp-3001/p5-v1",
+          "imagePosition": "center 50%",
+          "clue": "Static."
+        }
+      ]
+    },
+    {
+      "chapter": 6,
+      "sourceHash": "c6350ed7faa795b610d2edc94850a839489af3fe5eee7808f490de0484520044",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 6,
+          "start": 0,
+          "end": 8856,
+          "alt": "로버트와 제어판 주위의 검은 공간에 밝은 파동이 겹치며 열린 창처럼 다가온다.",
+          "imageBase": "/reading-illustrations/scp-3001/p6-v1",
+          "imagePosition": "center 50%",
+          "clue": "Not walls, windows."
+        }
+      ]
+    },
+    {
+      "chapter": 7,
+      "sourceHash": "90042918111f78fd86be061814f66fcbb1dfe1c4249521cf3ead91d89d2442ba",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 7,
+          "start": 0,
+          "end": 4409,
+          "alt": "돌아온 제어판에서 녹음이 재생되는 동안 안나가 실험실 유리 너머로 듣고 있고 바닥의 반지가 조용히 빛난다.",
+          "imageBase": "/reading-illustrations/scp-3001/p7-v1",
+          "imagePosition": "center 50%",
+          "clue": "Files retrieved, Dr. Lang."
+        }
+      ]
+    }
+  ]
+}
