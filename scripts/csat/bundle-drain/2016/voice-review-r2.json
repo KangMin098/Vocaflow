@@ -14,7 +14,7 @@
   },
   "checks": {
     "lure_ending_trap_name": "0건 — 224개 오답 long/short 마지막 문장 전수 확인, 모두 지문 사실 문장으로 끝남",
-    "dominant_yeoreobun_frame": "있음 — 28문항 중 사실상 전 문항이 open 에 '여러분' 1회를 끼우고, 그중 7문항(#19 #24 #29 #34 #36 #39 #44 등 open ability 큐)이 문장 끝 호격 ', 여러분.'을 덧붙인 동일 자리·동일 꼴",
+    "dominant_yeoreobun_frame": "있음 — 28문항 중 사실상 전 문항이 open 에 '여러분' 1회를 끼우고, 그중 7문항(#19 #24 #29 #38 등 open ability 큐)이 문장 끝 호격 ', 여러분.'을 덧붙인 동일 자리·동일 꼴",
     "open_leak": "0건 — open/pause 전수에서 정답 번호·근거 문장 표지·정답 방향 노출 없음",
     "fact_check": "표본 6문항 정답·지문 사실 input.json 과 일치"
   },
