@@ -35,7 +35,8 @@ import { nextStepOf, type NextStep } from '@/lib/csat/map/v5/next-step'
 import { CheckpointsV2 } from './v2/CheckpointsV2'
 import { DiagnosisMapV2 } from './v2/DiagnosisMapV2'
 import { GoalHeroV2 } from './v2/GoalHeroV2'
-import { pickChoices, PlanWeeksV2, WeekStrip } from './v2/PlanWeeksV2'
+import { nextLessonOf, pickChoices, PlanWeeksV2, WeekStrip } from './v2/PlanWeeksV2'
+import { OPEN_SEAT_KEY } from './v2/GuideSceneV2'
 import { ProgressToGoalV2 } from './v2/ProgressToGoalV2'
 import { StartStepsV2 } from './v2/StartStepsV2'
 import { GoalJourneyV2 } from './v2/GoalFocusV2'
@@ -188,6 +189,8 @@ interface Props {
   bank?: BankView | null
   /** 「고3 · 수능 기준만」(S41 · 서버 환경 변수 CSAT_GOAL_KICE3_ONLY=1) — 기준 바꾸기를 숨긴다. 없으면 꺼짐 */
   kice3Only?: boolean
+  /** 검수용 미리보기 상태(?preview=low|mid|one · 개발 서버에서만 page 가 만든다) — 아무것도 저장하지 않는다 */
+  preview?: 'low' | 'mid' | 'one' | null
 }
 /** 풀고 있는 어휘 확인 — 서버가 준 정답 없는 문항 */
 type CheckRun =
@@ -209,10 +212,13 @@ export function GoalReachScreen(props: Props) {
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<{ says: string; at: ErrorAt } | null>(null)
   const [notice, setNotice] = useState<string | null>(null)
+  // 미리보기(?preview=low|mid|one)는 아무것도 저장하지 않는다 — 저장 단추는 모두 이 한 곳을 지난다
+  const previewBlock = props.screenV2 === true && process.env.NODE_ENV !== 'production' && (props.preview ?? null) !== null
   const run = useCallback<Run>(async (fn, where = 'top') => {
+    if (previewBlock) { setNotice('미리보기라 저장하지 않아요.'); return }
     setBusy(true); setError(null); setNotice(null)
     try { await fn() } catch (e) { setError({ says: e instanceof Error ? e.message : '저장하지 못했어요', at: where }) } finally { setBusy(false) }
-  }, [])
+  }, [previewBlock])
   // 저장 뒤 다시 읽어도 초점이 문서 처음으로 가지 않게(B-W19) — 저장한 구역의 제목을 적어 두고 다시 연 뒤 그 제목으로
   // 새 화면: 시험 결과 · 목표를 넣은 뒤에는 바뀐 「목표까지」 머리로 돌아온다(물음 3 · N 15:23) — 넣은 상자가 아니라 결과가 보이게
   const screenV2 = props.screenV2 === true
@@ -220,7 +226,8 @@ export function GoalReachScreen(props: Props) {
   // 처음 온 학습자의 길 탭(06 묶음 4) — 응답지가 하나도 없을 때. 응답지가 있는 계정의 길은 그대로다.
   // ?preview=first — 개발 서버에서만 듣는 미리보기(운영 빌드에서는 무시) · 아무것도 저장하지 않는다
   const previewFirst = screenV2 && process.env.NODE_ENV !== 'production' && search?.get('preview') === 'first'
-  const firstEntry = screenV2 && (previewFirst || props.sessions.length === 0)
+  const previewState = screenV2 && process.env.NODE_ENV !== 'production' ? props.preview ?? null : null
+  const firstEntry = screenV2 && (previewFirst || (props.sessions.length === 0 && previewState === null))
   const [activeTab, setActiveTab] = useState<GoalTab>(firstEntry || props.initial.stage === 'ready' ? 'today' : 'inputs')
   const selectTab = useCallback((tab: GoalTab) => { setActiveTab(tab) }, [])
   // 메뉴 v3 — 위 탭 줄(주소의 ?tab=)이 이 화면의 구역을 고른다. 안의 옛 탭 줄은 그리지 않는다
@@ -252,6 +259,8 @@ export function GoalReachScreen(props: Props) {
     if (at) rememberFocus(at)
     // 저장 장면의 「이 자리 보기」 — 길 탭 주소로 다시 연다(?tab=inputs 에 길이 그려지지 않게 · 검수 묶음2 ④)
     if (screenV2 && to === 'evidence-path-h') {
+      // 「이 자리 보기」 표식 — 다시 연 길이 「먼저」 자리 카드를 연 채로 시작한다(그 밖의 진입은 닫힌 채 · 검수 첫화면 ③)
+      try { window.sessionStorage.setItem(OPEN_SEAT_KEY, '1') } catch { /* 못 쓰면 닫힌 채로 연다 */ }
       const url = new URL(window.location.href)
       const hadTab = url.searchParams.has('tab')
       url.searchParams.delete('tab'); url.hash = ''
@@ -343,6 +352,23 @@ export function GoalReachScreen(props: Props) {
 
   const savePlan = (choices: PlanChoice[], dailyBasics: boolean) => run(async () => { const out = await post({ action: 'plan', clientKey: uuid(), choices, dailyBasics }); setView(out.view as GoalReachView); if ('bank' in out) setBank((out.bank ?? null) as BankView | null)
               for (const c of choices) if (c.product && !view.lines.some((l) => l.cell === c.cell && l.product?.id === c.product!.id)) track({ name: 'csat_goal_bank_product_added', props: { basis: view.basis, lessons_per_week: c.product.lessonsPerWeek } }); planSaved(out.view as GoalReachView, view.planFrozen ? 'edit' : 'first', dailyBasics); setNotice(view.planFrozen ? `고친 계획을 저장했어요. ${planDiffSays(view, out.view as GoalReachView)}` : '계획을 저장했어요. 고른 대로 계획해요.'); if (!bookCell) { if (screenV2) setActiveTab('plan'); window.requestAnimationFrame(() => { const d = document.querySelector<HTMLDetailsElement>('[data-testid="plan-details"]'); if (d) d.open = true; focusSection('plan-h') }) } })
+  /** 길 탭 첫 줄의 「풀기」(검수 첫화면 ①) — 제안된 계획을 계획 표 · 교재 창의 「이 교재로」 와 같은 저장(action plan · pickChoices)으로 시작하고,
+   *  저장 뒤 교재 차례에서 그 교재의 다음 꼭지로 곧장 간다. 꼭지를 못 찾으면 계획 탭에 저장 알림(지금 저장과 같은 끝) */
+  const startToday = (cell: CellId, offer: CellOffer) => {
+    if (previewState) return
+    void run(async () => {
+      const dailyBasics = (view.alloc?.basicsMinutes ?? 0) > 0
+      const out = await post({ action: 'plan', clientKey: uuid(), choices: pickChoices(view, cell, offer), dailyBasics })
+      const next = out.view as GoalReachView
+      const nextBank = 'bank' in out ? ((out.bank ?? null) as BankView | null) : bank
+      setView(next); setBank(nextBank)
+      track({ name: 'csat_goal_bank_product_added', props: { basis: view.basis, lessons_per_week: LESSONS_PER_WEEK.base } })
+      planSaved(next, 'first', dailyBasics)
+      const lesson = nextLessonOf(nextBank, offer.id)
+      if (lesson) { window.location.assign(lesson.href); return }
+      setNotice('계획을 저장했어요. 고른 대로 계획해요.'); setActiveTab('plan')
+    })
+  }
   // 처음 온 학습자(V2) — 지금 걸음 하나만 펼치고 기준 · 다른 입력 · 시험 기록은 접는다(검수 15:45 ②). 다 넣었으면 null(전처럼 모두 펼침)
   const sceneCtx = useMemo(() => (screenV2 ? { goal: props.goal, bank, sheets: props.evidenceSheets ?? [] } : undefined), [screenV2, props.goal, bank, props.evidenceSheets])
   const [flowOpen, setFlowOpen] = useState(false)
@@ -383,7 +409,7 @@ export function GoalReachScreen(props: Props) {
       reload('basis-h')
     })
   }
-  const slimHead =screenV2 && props.basis.current !== null && view.stage === 'ready' && props.sessions.length > 0
+  const slimHead =screenV2 && props.basis.current !== null && view.stage === 'ready' && (props.sessions.length > 0 || previewState !== null)
   const setupNow = props.screenV2 && props.basis.current !== null ? firstSetupStep({ hasGoal: props.goal?.targetGrade != null, hasDate: Boolean(props.goal?.targetDate && props.goal?.weeklyMinutes), hasSheet: props.sessions.length > 0 }) : null
   return (
     <PlainContext.Provider value={props.screenV2 === true}>
@@ -405,7 +431,7 @@ export function GoalReachScreen(props: Props) {
         // 응답지가 있으면 머리는 제목 한 줄 — 「다시 보기」 · 「지도를 읽는 방법」은 제목 줄 오른쪽 작은 링크(검수 묶음3 ⑤)
         <header className="mb-3" data-testid="head-slim">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h1 className="text-2xl font-semibold">내 학습지도</h1>
+            <h1 className="text-2xl font-semibold">내 학습지도{previewState && <span className="ml-3 rounded border border-[var(--t1)] px-2 py-0.5 align-middle text-sm font-semibold" data-testid="goal-preview-badge">미리보기</span>}</h1>
             <div className="flex items-center gap-4 text-xs text-[var(--t2)]">
               {navV3 && <button type="button" className="min-h-[44px] underline underline-offset-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)]" aria-haspopup="dialog" onClick={() => setFlowOpen(true)} data-testid="head-flow-again">다시 보기</button>}
               <button type="button" className="min-h-[44px] underline underline-offset-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)]" aria-expanded={howOpen} aria-controls="head-how" onClick={() => setHowOpen((v) => !v)} data-testid="term-cell-more">지도를 읽는 방법</button>
@@ -429,7 +455,7 @@ export function GoalReachScreen(props: Props) {
       {props.screenV2 && !firstToday && view.stage !== 'ready' && <GoalJourneyV2 view={view} />}
         {props.trainingUnavailable&&<p role="alert" className={box}>오답과 훈련 자료의 연결을 지금 읽지 못했어요. 기존 지도와 기록은 그대로예요. 목표·시험 기록 또는 교재 목록에서 확인하고 잠시 뒤 다시 열어 주세요.</p>}
       {/* 길 보드는 길(오늘) 탭에만 — 다른 탭은 한 줄 띠(06 묶음 3 · 탭마다 보드를 되풀이하지 않는다) */}
-      {screenV2&&!firstToday&&(props.basis.current!==null?(view.stage==='ready'?<><GoalAreaV2 tabs={['today']}><GoalEvidencePathV2 view={view} goal={props.goal} bank={bank} sheets={props.evidenceSheets} older={props.pastRounds} onBook={openBook}/></GoalAreaV2><GoalAreaV2 tabs={['inputs','map','plan','review']}><RoadStripV2 view={view} goal={props.goal} bank={bank} sheets={props.evidenceSheets}/></GoalAreaV2></>:<GoalEvidencePathV2 view={view} goal={props.goal} bank={bank} sheets={props.evidenceSheets} onBook={openBook}/>):<GoalHeroV2 view={view} goal={props.goal} busy={busy} next={BASIS_FIRST_STEP}/>)}
+      {screenV2&&!firstToday&&(props.basis.current!==null?(view.stage==='ready'?<><GoalAreaV2 tabs={['today']}><GoalEvidencePathV2 view={view} goal={props.goal} bank={bank} sheets={props.evidenceSheets} older={props.pastRounds} onBook={openBook} onStartToday={startToday} busy={busy} preview={previewState!==null}/></GoalAreaV2><GoalAreaV2 tabs={['inputs','map','plan','review']}><RoadStripV2 view={view} goal={props.goal} bank={bank} sheets={props.evidenceSheets}/></GoalAreaV2></>:<GoalEvidencePathV2 view={view} goal={props.goal} bank={bank} sheets={props.evidenceSheets} onBook={openBook}/>):<GoalHeroV2 view={view} goal={props.goal} busy={busy} next={BASIS_FIRST_STEP}/>)}
       {screenV2&&!firstToday&&props.training&&<GoalAreaV2 tabs={['today']}><details className={box}><summary className="min-h-[44px] cursor-pointer py-3 focus-visible:outline focus-visible:outline-2">문장 삽입 · 내 오답에서 이어서 훈련</summary><InsertTrainingV2 training={props.training} onBook={openBook} summary={{current:view.current.grade,target:props.goal?.targetGrade??null,date:props.goal?.targetDate??null}}/></details></GoalAreaV2>}
       {screenV2 && !navV3 && <GoalWorkspaceNavV2 view={view}/>}
       <GoalWorkspaceBodyV2>
