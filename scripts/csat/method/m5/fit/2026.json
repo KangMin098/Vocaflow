@@ -1,0 +1,111 @@
+{
+ "exam": "2026",
+ "criteria": "v2.1",
+ "items": {
+  "2026#25": {
+   "type": "R-CHART",
+   "criteria_type": "R-CHART",
+   "fit": "조건 밖",
+   "steps_k": [
+    [
+     5
+    ],
+    [
+     5
+    ]
+   ],
+   "condition": "선지가 순위 변화를 말하면",
+   "lecture_note": "이 문항은 기준이 깨지는 경우다, 그래서 순위를 숫자끼리 다시 센다.",
+   "root_back": "R4",
+   "why": null
+  },
+  "2026#26": {
+   "type": "R-FACT",
+   "criteria_type": "R-FACT",
+   "fit": "조건 밖",
+   "steps_k": [
+    [
+     5
+    ]
+   ],
+   "condition": "선지에 때·차례 말이 들어 있으면",
+   "lecture_note": "이 문항은 기준이 깨지는 경우다, 그래서 때 말이 어디 걸리나 본다.",
+   "root_back": "R4",
+   "why": null
+  },
+  "2026#27": {
+   "type": "R-NOTICE",
+   "criteria_type": "R-NOTICE",
+   "fit": "조건 밖",
+   "steps_k": [
+    [
+     4
+    ]
+   ],
+   "condition": "선지에 날짜·횟수·기간 숫자가 있으면",
+   "lecture_note": "이 문항은 기준이 깨지는 경우다, 그래서 숫자 하나를 항목과 맞댄다.",
+   "root_back": "R4",
+   "why": null
+  },
+  "2026#29": {
+   "type": "R-GRAMMAR",
+   "criteria_type": "R-GRAMMAR",
+   "fit": "조건 밖",
+   "steps_k": [
+    [
+     3
+    ],
+    [
+     3
+    ],
+    [
+     3
+    ]
+   ],
+   "condition": "밑줄이 동사 수에 걸리면",
+   "lecture_note": "이 문항은 기준이 깨지는 경우다, 그래서 주어와 정동사부터 찾는다.",
+   "root_back": "R4",
+   "why": null
+  },
+  "2026#30": {
+   "type": "R-VOCAB",
+   "criteria_type": "R-VOCAB",
+   "fit": "통함",
+   "steps_k": [
+    [
+     7
+    ],
+    [
+     8
+    ],
+    [
+     8
+    ]
+   ],
+   "condition": null,
+   "lecture_note": null,
+   "root_back": null,
+   "why": null
+  },
+  "2026#31": {
+   "type": "R-BLANK",
+   "criteria_type": "R-BLANK",
+   "fit": "통함",
+   "steps_k": [
+    [
+     1
+    ],
+    [
+     2
+    ],
+    [
+     2
+    ]
+   ],
+   "condition": null,
+   "lecture_note": null,
+   "root_back": null,
+   "why": null
+  }
+ }
+}
