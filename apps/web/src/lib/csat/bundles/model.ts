@@ -9,6 +9,7 @@
 
 import type { LectureCue } from '@/lib/csat/lecture/types'
 import { trapLabel } from '../method/lure-names'
+import type { LureBundle } from '../method/ledger-core'
 
 // ── 묶음 정의(서버 원본) ─────────────────────────────────────────────
 
@@ -244,6 +245,8 @@ export interface ItemReveal {
   scene: SceneWords
   /** 함정 이름 도장 없음(묶음 noStamp) */
   noStamp?: boolean
+  /** 공개 뒤 원장 묶음(reveal 응답이 붙인다 · 판단 전에는 없다) */
+  ledger?: LureBundle | null
 }
 
 /** 화면에 찍을 함정 이름 — 도장 없는 묶음이면 비운다 */
