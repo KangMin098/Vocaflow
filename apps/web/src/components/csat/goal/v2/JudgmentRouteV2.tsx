@@ -26,7 +26,7 @@ export function JudgmentRouteV2({ itemTypes }: { itemTypes: readonly string[] })
         {route.steps.map((label, i) => (
           <button
             type="button"
-            key={label}
+            key={i}
             className={s.step}
             aria-pressed={step === i}
             onClick={() => setStep(i)}
@@ -39,14 +39,14 @@ export function JudgmentRouteV2({ itemTypes }: { itemTypes: readonly string[] })
       </div>
       <div className={s.diagram} aria-label={route.nodes.join(' → ')}>
         {route.nodes.map((label, i) => {
-          const Icon = Icons[i]
+          const Icon = Icons[i % Icons.length]
           return (
-            <div key={label} className="contents">
+            <div key={i} className="contents">
               <div className={s.node} data-active={step === i}>
                 <Icon size={22} aria-hidden="true" />
                 {label}
               </div>
-              {i < 2 && <ArrowRight size={16} aria-hidden="true" />}
+              {i < route.nodes.length - 1 && <ArrowRight size={16} aria-hidden="true" />}
             </div>
           )
         })}

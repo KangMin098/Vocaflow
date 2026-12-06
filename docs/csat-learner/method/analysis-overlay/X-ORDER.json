@@ -35,21 +35,21 @@
      "trap": "차례 거꾸로 놓기",
      "verdict": "distractor",
      "why_tempting": "(B)의 One day when I… 가 전형적인 이야기 도입부로 읽히고, (D)의 마지막 19번 문장 The morals of her… 가 교훈으로 닫는 문장처럼 들려 맨 뒤에 놓고 싶어진다.",
-     "how_to_reject": "「두 단락을 맞바꾸면 반응이 계기보다 먼저 오는가?」로 보면, 그 19번 문장은 결말이 아니라 (B) 5번 문장의 all she had taught me 가 가리키는 선행 정보다."
+     "how_to_reject": "「두 단락을 맞바꾸면 반응이 계기보다 먼저 오는가?」로 보면, 그 19번 문장은 결말이 아니라 (B) 5번 문장의 all she had taught me 가 가리키는 선행 정보다. 그래서 앞뒤가 뒤집힌 이 차례는 이어지지 않아 거른다."
     },
     {
      "n": 2,
      "trap": "덩이 가르기",
      "verdict": "distractor",
      "why_tempting": "(B)를 도입으로 잡은 뒤 (D)의 옛이야기 장면을 회상으로 끼워 넣고 (C)의 생일을 결말로 두면 액자 구성처럼 보인다.",
-     "how_to_reject": "「반드시 붙어야 할 두 문장 사이를 다른 단락이 가르는가?」로 보면, (B)의 마지막 7번 문장 So my grandmother and… 와 (C)의 첫 8번 문장 My efforts were rewarded… 는 노력과 그 보상이라는 한 쌍이고 only a month later 가 기준 시점을 (B)에 둔다."
+     "how_to_reject": "「반드시 붙어야 할 두 문장 사이를 다른 단락이 가르는가?」로 보면, (B)의 마지막 7번 문장 So my grandmother and… 와 (C)의 첫 8번 문장 My efforts were rewarded… 는 노력과 그 보상이라는 한 쌍이고 only a month later 가 기준 시점을 (B)에 둔다. 그래서 붙어야 할 두 문장을 가르는 이 차례는 거른다."
     },
     {
      "n": 3,
      "trap": "받을 말 없이 잇기",
      "verdict": "distractor",
      "why_tempting": "(A) 마지막에서 할머니가 글을 못 읽는다는 사실이 나오므로, 읽기 성취를 보여 주는 (C)의 케이크 장면을 바로 이어 대비시키고 싶어진다.",
-     "how_to_reject": "「단락 첫 인물·물건이 앞에서 소개됐는가?」로 보면, (C)의 첫 8번 문장은 My efforts were rewarded 로 소유격 명사 efforts 를 이미 아는 것처럼 부른다."
+     "how_to_reject": "「단락 첫 인물·물건이 앞에서 소개됐는가?」로 보면, (C)의 첫 8번 문장은 My efforts were rewarded 로 소유격 명사 efforts 를 이미 아는 것처럼 부른다. 그래서 받을 말이 앞에 없는 이 차례는 이어지지 않아 거른다."
     },
     {
      "n": 4,
@@ -61,7 +61,7 @@
      "trap": "차례 거꾸로 놓기",
      "verdict": "distractor",
      "why_tempting": "둘째 자리 (D)까지 옳게 잡은 학생이, 생일 장면(C)을 감동적인 마무리로 앞당기고 (B)의 결심 장면을 뒤에 붙이는 경우다.",
-     "how_to_reject": "「두 단락을 맞바꾸면 반응이 계기보다 먼저 오는가?」로 보면, (C) 8번 문장의 rewarded 와 10번 문장의 I had only taught… 는 결과이고, (B) 5·7번 문장의 결심과 학습은 그 원인이다."
+     "how_to_reject": "「두 단락을 맞바꾸면 반응이 계기보다 먼저 오는가?」로 보면, (C) 8번 문장의 rewarded 와 10번 문장의 I had only taught… 는 결과이고, (B) 5·7번 문장의 결심과 학습은 그 원인이다. 그래서 앞뒤가 뒤집힌 이 차례는 이어지지 않아 거른다."
     }
    ],
    "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-ORDER"
@@ -100,14 +100,14 @@
      "trap": "받을 말 없이 잇기",
      "verdict": "distractor",
      "why_tempting": "(A)의 Part of the American… 와 (B) 첫 문장의 Yet ...",
-     "how_to_reject": "「단락 첫 인물·물건이 앞에서 소개됐는가?」로 보면, (A)의 마지막 두 문장은 bigger is better 를 이미 뒤집어 할아버지가 소박한 삶을 택했다(living simply was integral…)고 말한 뒤라, 그 뒤에 '그래도 작은 집을 사랑했다'는 Yet 이 맞설 대상이 없다."
+     "how_to_reject": "「단락 첫 인물·물건이 앞에서 소개됐는가?」로 보면, (A)의 마지막 두 문장은 bigger is better 를 이미 뒤집어 할아버지가 소박한 삶을 택했다(living simply was integral…)고 말한 뒤라, 그 뒤에 '그래도 작은 집을 사랑했다'는 Yet 이 맞설 대상이 없다. 그래서 받을 말이 앞에 없는 이 차례는 이어지지 않아 거른다."
     },
     {
      "n": 2,
      "trap": "받을 말 없이 잇기",
      "verdict": "distractor",
      "why_tempting": "(C)로 시작하는 것까지 맞힌 뒤, (C)에서 작은 오두막이 지어지자마자 (B) 첫머리의 his little home·Even though the house… 가 그 집 이야기를 이어 가는 것처럼 보인다.",
-     "how_to_reject": "「단락 첫 인물·물건이 앞에서 소개됐는가?」로 보면, (C)-(B)-(D)이면 (D) 첫 문장의 the roofless house 가 지붕 없이 입주했다는 (C) 끝 문장과 (B) 한 단락만큼 떨어져, 회고·교훈 단락 뒤에서 갑자기 '그 지붕 없는 집'으로 돌아간다."
+     "how_to_reject": "「단락 첫 인물·물건이 앞에서 소개됐는가?」로 보면, (C)-(B)-(D)이면 (D) 첫 문장의 the roofless house 가 지붕 없이 입주했다는 (C) 끝 문장과 (B) 한 단락만큼 떨어져, 회고·교훈 단락 뒤에서 갑자기 '그 지붕 없는 집'으로 돌아간다. 그래서 받을 말이 앞에 없는 이 차례는 이어지지 않아 거른다."
     },
     {
      "n": 3,
@@ -127,14 +127,14 @@
      "trap": "차례 거꾸로 놓기",
      "verdict": "distractor",
      "why_tempting": "(D) 첫 문장의 '별을 올려다보던 기억'이 회상의 도입처럼 읽히고, (B)의 Yet 을 (D) 끝의 큰 집들 이야기와 바로 이으면 (D)-(B) 연결이 자연스러워 그 뒤에 (C)를 덧붙이게 된다.",
-     "how_to_reject": "「두 단락을 맞바꾸면 반응이 계기보다 먼저 오는가?」로 보면, (D) 첫 문장이 the roofless house 를 정관사로 부르는데 그 앞인 (A) 어디에도 지붕 없는 집이 나오지 않는다."
+     "how_to_reject": "「두 단락을 맞바꾸면 반응이 계기보다 먼저 오는가?」로 보면, (D) 첫 문장이 the roofless house 를 정관사로 부르는데 그 앞인 (A) 어디에도 지붕 없는 집이 나오지 않는다. 그래서 앞뒤가 뒤집힌 이 차례는 이어지지 않아 거른다."
     },
     {
      "n": 5,
      "trap": "차례 거꾸로 놓기",
      "verdict": "distractor",
      "why_tempting": "(A) 끝의 living simply was integral… 뒤에 (D)의 소박한 생활 장면(Dad didn't mind living…)이 이어지는 것처럼 보이고, (B)의 교훈으로 닫는 결말도 맞아 보인다.",
-     "how_to_reject": "「두 단락을 맞바꾸면 반응이 계기보다 먼저 오는가?」로 보면, (D)의 the roofless house·an unfinished house 는 (C) 끝 문장 It took four years…! 이 먼저 있어야 무엇을 가리키는지 정해진다."
+     "how_to_reject": "「두 단락을 맞바꾸면 반응이 계기보다 먼저 오는가?」로 보면, (D)의 the roofless house·an unfinished house 는 (C) 끝 문장 It took four years…! 이 먼저 있어야 무엇을 가리키는지 정해진다. 그래서 앞뒤가 뒤집힌 이 차례는 이어지지 않아 거른다."
     }
    ],
    "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-ORDER"
@@ -173,7 +173,7 @@
      "trap": "받을 말 없이 잇기",
      "verdict": "distractor",
      "why_tempting": "(B)의 첫머리 Before long 이 '얼마 지나지 않아'로 (A)의 대학 시절 바로 뒤를 잇는 것처럼 들리고, (A)가 Tisha and Kelly 라는 학생 이름을 이미 꺼내 놓아 교실 장면이 곧바로 와도 될 것처럼 보인다.",
-     "how_to_reject": "「단락 첫 인물·물건이 앞에서 소개됐는가?」로 보면, (B)는 7·11번 문장에서 his methods·his classroom 을, 8번 문장에서 a math test 를 이미 정해진 것으로 부른다."
+     "how_to_reject": "「단락 첫 인물·물건이 앞에서 소개됐는가?」로 보면, (B)는 7·11번 문장에서 his methods·his classroom 을, 8번 문장에서 a math test 를 이미 정해진 것으로 부른다. 그래서 받을 말이 앞에 없는 이 차례는 이어지지 않아 거른다."
     },
     {
      "n": 2,
@@ -185,21 +185,21 @@
      "trap": "차례 거꾸로 놓기",
      "verdict": "distractor",
      "why_tempting": "둘째 자리를 (C)로 옳게 잡은 뒤, (C) 끝의 magically fix all of their problems 를 '해결하겠다'는 다짐으로 읽으면 Jeremy knew something had to change 로 시작하는 (D)가 자연스러운 다음 단락처럼 보인다.",
-     "how_to_reject": "「두 단락을 맞바꾸면 반응이 계기보다 먼저 오는가?」로 보면, (D)의 17번 문장 something had to change 와 18번 문장의 negative emotions 는 이미 실패가 있었음을 전제한다."
+     "how_to_reject": "「두 단락을 맞바꾸면 반응이 계기보다 먼저 오는가?」로 보면, (D)의 17번 문장 something had to change 와 18번 문장의 negative emotions 는 이미 실패가 있었음을 전제한다. 그래서 앞뒤가 뒤집힌 이 차례는 이어지지 않아 거른다."
     },
     {
      "n": 4,
      "trap": "겉모양으로 낚기",
      "verdict": "distractor",
      "why_tempting": "(A) 5번 문장의 my positive psychology class 와 (D) 18·20번 문장의 my class·my positive psychology class 가 그대로 겹쳐, (D)를 (A) 바로 뒤에 붙이고 싶게 만든다.",
-     "how_to_reject": "「겹치는 낱말이 두 자리에서 같은 일을 하는가?」로 보면, 겹치는 낱말의 기능이 다르다"
+     "how_to_reject": "「겹치는 낱말이 두 자리에서 같은 일을 하는가?」로 보면, (A)의 my positive psychology class 는 '수강한 과목'이고 (D)의 thought back to my class 는 '위기에서 되돌아본 기억'이라, (D)는 실패가 나온 (B)보다 뒤여야 한다. 그래서 겹치는 낱말은 이을 근거가 못 되어 이 차례는 거른다."
     },
     {
      "n": 5,
      "trap": "차례 거꾸로 놓기",
      "verdict": "distractor",
      "why_tempting": "④와 같은 어휘 겹침으로 (D)를 앞에 두고, 남은 (C)와 (B)를 '부임 → 고전'의 순서로 이으면 이야기가 그럴듯하게 닫히는 것처럼 보인다.",
-     "how_to_reject": "「두 단락을 맞바꾸면 반응이 계기보다 먼저 오는가?」로 보면, 이 배열의 마지막 문장은 (B) 11번의 he even dreaded going… 이다."
+     "how_to_reject": "「두 단락을 맞바꾸면 반응이 계기보다 먼저 오는가?」로 보면, 이 배열의 마지막 문장은 (B) 11번의 he even dreaded going… 이다. 그래서 앞뒤가 뒤집힌 이 차례는 이어지지 않아 거른다."
     }
    ],
    "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-ORDER"
@@ -254,28 +254,28 @@
      "trap": "차례 거꾸로 놓기",
      "verdict": "distractor",
      "why_tempting": "(A)가 졸업식 현재 장면이고 (B)도 현재의 대화와 사진 장면이라 현재끼리 이어 붙이면 자연스럽다고 느끼기 쉽다.",
-     "how_to_reject": "「두 단락을 맞바꾸면 반응이 계기보다 먼저 오는가?」로 보면, (A) 5번 'Soon her mother would…은 어머니가 아직 도착하지 않았음을 말하고, 도착 장면은 (C) 26번 'Her mother hurried over'다."
+     "how_to_reject": "「두 단락을 맞바꾸면 반응이 계기보다 먼저 오는가?」로 보면, (A) 5번 'Soon her mother would…은 어머니가 아직 도착하지 않았음을 말하고, 도착 장면은 (C) 26번 'Her mother hurried over'다. 그래서 앞뒤가 뒤집힌 이 차례는 이어지지 않아 거른다."
     },
     {
      "n": 2,
      "trap": "차례 거꾸로 놓기",
      "verdict": "distractor",
      "why_tempting": "(A) 6번에서 학교 시절을 떠올리기 시작하므로 학교생활의 고생을 말하는 (C) 19번이 곧바로 회상 내용으로 이어지는 것처럼 보인다.",
-     "how_to_reject": "「두 단락을 맞바꾸면 반응이 계기보다 먼저 오는가?」로 보면, (C)는 2학년 축제(21·22번)를 거쳐 회상을 끝내고 어머니를 맞는데, (D)가 마지막에 오면 회상이 끝난 뒤 다시 입학 첫날(27번)과 1학년(33번)으로 돌아가 이야기가 과거에서 끝나 버린다."
+     "how_to_reject": "「두 단락을 맞바꾸면 반응이 계기보다 먼저 오는가?」로 보면, (C)는 2학년 축제(21·22번)를 거쳐 회상을 끝내고 어머니를 맞는데, (D)가 마지막에 오면 회상이 끝난 뒤 다시 입학 첫날(27번)과 1학년(33번)으로 돌아가 이야기가 과거에서 끝나 버린다. 그래서 앞뒤가 뒤집힌 이 차례는 이어지지 않아 거른다."
     },
     {
      "n": 3,
      "trap": "받을 말 없이 잇기",
      "verdict": "distractor",
      "why_tempting": "(B)가 마지막에 와 어머니와 사진을 찍는 결말 자리를 지키고, (D) 33번의 'challenging'과 (C) 19번의 'struggled'가 비슷한 내용이라 (C)·(D)가 붙어 있으면 맞는다고 느낀다.",
-     "how_to_reject": "「단락 첫 인물·물건이 앞에서 소개됐는가?」로 보면, (D) 27번의 That day가 가리킬 날은 (A) 6번의 첫날인데, (C)가 사이에 끼면 That day 바로 앞에는 (C) 26번 어머니의 도착 장면이 놓여 That day가 졸업식 날로 읽힌다."
+     "how_to_reject": "「단락 첫 인물·물건이 앞에서 소개됐는가?」로 보면, (D) 27번의 That day가 가리킬 날은 (A) 6번의 첫날인데, (C)가 사이에 끼면 That day 바로 앞에는 (C) 26번 어머니의 도착 장면이 놓여 That day가 졸업식 날로 읽힌다. 그래서 받을 말이 앞에 없는 이 차례는 이어지지 않아 거른다."
     },
     {
      "n": 4,
      "trap": "덩이 가르기",
      "verdict": "distractor",
      "why_tempting": "(D)로 시작하는 첫 이음매가 맞고, (B) 8번 'What are you thinking about?'이 (D)의 회상에 잠긴 Hannah에게 묻는 말처럼 들려 (D) 다음에 (B)가 어울려 보인다.",
-     "how_to_reject": "「반드시 붙어야 할 두 문장 사이를 다른 단락이 가르는가?」로 보면, 어머니가 말을 걸려면 먼저 도착해야 하는데 도착은 (C) 24~26번이다."
+     "how_to_reject": "「반드시 붙어야 할 두 문장 사이를 다른 단락이 가르는가?」로 보면, 어머니가 말을 걸려면 먼저 도착해야 하는데 도착은 (C) 24~26번이다. 그래서 붙어야 할 두 문장을 가르는 이 차례는 거른다."
     }
    ],
    "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-ORDER"
@@ -315,7 +315,7 @@
      "verdict": "distractor",
      "lure_quote": "later that evening, Keith would sit down at the piano and play",
      "why_tempting": "(A)가 \"later that evening Keith…\" 로 끝나므로 연주 장면 (B)가 바로 이어지는 것처럼 보인다.",
-     "how_to_reject": "「두 단락을 맞바꾸면 반응이 계기보다 먼저 오는가?」로 보면, (B)는 \"despite the shortcomings of the piano\" 와 \"the piano’s lack of resonance\" 로 피아노의 결함을 이미 아는 상태에서 쓰였다."
+     "how_to_reject": "「두 단락을 맞바꾸면 반응이 계기보다 먼저 오는가?」로 보면, (B)는 \"despite the shortcomings of the piano\" 와 \"the piano’s lack of resonance\" 로 피아노의 결함을 이미 아는 상태에서 쓰였다. 그래서 앞뒤가 뒤집힌 이 차례는 이어지지 않아 거른다."
     },
     {
      "n": 2,
@@ -323,7 +323,7 @@
      "verdict": "distractor",
      "lure_quote": "the German teenager caught up with Keith and begged the jazz pianist",
      "why_tempting": "(C)에 Erik 이 Keith 를 설득하는 장면이 있어, 공연을 준비한 (A) 다음의 진행으로 읽힌다.",
-     "how_to_reject": "「단락 첫 인물·물건이 앞에서 소개됐는가?」로 보면, (C)의 첫 낱말 \"Understandably\" 는 앞에 납득할 만한 이유가 나와 있어야 성립한다."
+     "how_to_reject": "「단락 첫 인물·물건이 앞에서 소개됐는가?」로 보면, (C)의 첫 낱말 \"Understandably\" 는 앞에 납득할 만한 이유가 나와 있어야 성립한다. 그래서 받을 말이 앞에 없는 이 차례는 이어지지 않아 거른다."
     },
     {
      "n": 3,
@@ -331,7 +331,7 @@
      "verdict": "distractor",
      "lure_quote": "A few hours later, Keith walked out to the unplayable piano",
      "why_tempting": "(B)를 끝에 두는 것이 맞아 보이므로 앞의 (C)-(D) 를 그대로 받아들이게 된다.",
-     "how_to_reject": "「단락 첫 인물·물건이 앞에서 소개됐는가?」로 보면, (C)의 \"the unplayable piano\" 는 연주 불가능한 피아노가 이미 소개됐음을 전제한다."
+     "how_to_reject": "「단락 첫 인물·물건이 앞에서 소개됐는가?」로 보면, (C)의 \"the unplayable piano\" 는 연주 불가능한 피아노가 이미 소개됐음을 전제한다. 그래서 받을 말이 앞에 없는 이 차례는 이어지지 않아 거른다."
     },
     {
      "n": 4,
@@ -339,7 +339,7 @@
      "verdict": "distractor",
      "lure_quote": "if you don’t get another piano, Keith can’t play tonight",
      "why_tempting": "(D)를 첫 자리에 놓는 것은 맞아서 안심하고, 피아노 문제 뒤에 연주 성공 (B)를 붙이면 극적 대비가 선명해 보인다.",
-     "how_to_reject": "「두 단락을 맞바꾸면 반응이 계기보다 먼저 오는가?」로 보면, (D)는 \"Keith can’t play tonight\" 이라는 통보로 끝난다."
+     "how_to_reject": "「두 단락을 맞바꾸면 반응이 계기보다 먼저 오는가?」로 보면, (D)는 \"Keith can’t play tonight\" 이라는 통보로 끝난다. 그래서 앞뒤가 뒤집힌 이 차례는 이어지지 않아 거른다."
     },
     {
      "n": 5,
@@ -399,28 +399,28 @@
      "trap": "차례 거꾸로 놓기",
      "verdict": "distractor",
      "why_tempting": "(A) 7번 문장에서 할머니가 애벌레를 잡아 달라고 했으니 애벌레를 잡는 장면인 (B) 10번 문장이 곧바로 이어진다고 보기 쉽다.",
-     "how_to_reject": "「두 단락을 맞바꾸면 반응이 계기보다 먼저 오는가?」로 보면, (A) 9번 문장에서 자매는 아직 집으로 준비하러 가 있고, 양동이를 들고 돌아오는 장면은 (C) 16번 문장이다."
+     "how_to_reject": "「두 단락을 맞바꾸면 반응이 계기보다 먼저 오는가?」로 보면, (A) 9번 문장에서 자매는 아직 집으로 준비하러 가 있고, 양동이를 들고 돌아오는 장면은 (C) 16번 문장이다. 그래서 앞뒤가 뒤집힌 이 차례는 이어지지 않아 거른다."
     },
     {
      "n": 3,
      "trap": "덩이 가르기",
      "verdict": "distractor",
      "why_tempting": "(C) 22번 문장에서 할머니가 웃으며 위로하는 말과 (D) 25번 문장 'Grandma smiled gently and said'가 같은 모습이라 할머니의 말이 이어지는 것처럼 보인다.",
-     "how_to_reject": "「반드시 붙어야 할 두 문장 사이를 다른 단락이 가르는가?」로 보면, (D) 25번의 'Why wrestle with Mother Nature?'는 나비를 없애자는 제안에 대한 대답인데, 그 제안은 (B) 15번 문장에 있다."
+     "how_to_reject": "「반드시 붙어야 할 두 문장 사이를 다른 단락이 가르는가?」로 보면, (D) 25번의 'Why wrestle with Mother Nature?'는 나비를 없애자는 제안에 대한 대답인데, 그 제안은 (B) 15번 문장에 있다. 그래서 붙어야 할 두 문장을 가르는 이 차례는 거른다."
     },
     {
      "n": 4,
      "trap": "차례 거꾸로 놓기",
      "verdict": "distractor",
      "why_tempting": "(A)가 할머니의 제안으로 끝나고 (D)가 할머니의 말로 시작하니 할머니의 대화가 계속되는 듯 보이며, 나비에 관한 설명(Cabbage White)이 (A) 4번 문장과 (D) 26번 문장에서 이어진다.",
-     "how_to_reject": "「두 단락을 맞바꾸면 반응이 계기보다 먼저 오는가?」로 보면, (D) 30번 문장 'looked at their full…는 작업을 마친 결말이다."
+     "how_to_reject": "「두 단락을 맞바꾸면 반응이 계기보다 먼저 오는가?」로 보면, (D) 30번 문장 'looked at their full…는 작업을 마친 결말이다. 그래서 앞뒤가 뒤집힌 이 차례는 이어지지 않아 거른다."
     },
     {
      "n": 5,
      "trap": "겉모양으로 낚기",
      "verdict": "distractor",
      "why_tempting": "(A) 7·8번 문장과 (D) 25번 문장에 Grandma가 반복되고, (C) 16번 'went back to Grandma'까지 할머니 중심으로 묶여 (D)-(C)가 한 장면처럼 읽힌다.",
-     "how_to_reject": "「겹치는 낱말이 두 자리에서 같은 일을 하는가?」로 보면, (D) 25번은 '자연과 싸울 필요가 있느냐'라고 반문하는데 (A)에는 나비를 없애자는 말이 없다."
+     "how_to_reject": "「겹치는 낱말이 두 자리에서 같은 일을 하는가?」로 보면, (D) 25번은 '자연과 싸울 필요가 있느냐'라고 반문하는데 (A)에는 나비를 없애자는 말이 없다. 그래서 겹치는 낱말은 이을 근거가 못 되어 이 차례는 거른다."
     }
    ],
    "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-ORDER"
@@ -459,14 +459,14 @@
      "trap": "받을 말 없이 잇기",
      "verdict": "distractor",
      "why_tempting": "8번 문장이 Then, 으로 시작해 앞 장면을 잇는 것처럼 보이고, 연어의 성공이라는 강한 사건이라 앞에 두고 싶어진다.",
-     "how_to_reject": "「단락 첫 인물·물건이 앞에서 소개됐는가?」로 보면, 8번 문장의 a small one 은 이미 연어를 지켜보고 있다는 전제 위의 표현인데, 연어가 처음 보이는 곳은 28~29번 문장 they saw salmon slowly…)다."
+     "how_to_reject": "「단락 첫 인물·물건이 앞에서 소개됐는가?」로 보면, 8번 문장의 a small one 은 이미 연어를 지켜보고 있다는 전제 위의 표현인데, 연어가 처음 보이는 곳은 28~29번 문장 they saw salmon slowly…)다. 그래서 받을 말이 앞에 없는 이 차례는 이어지지 않아 거른다."
     },
     {
      "n": 2,
      "trap": "겉모양으로 낚기",
      "verdict": "distractor",
      "why_tempting": "29번 문장(C 끝)에서 연어를 보고 8번 문장(B)에서 연어가 폭포를 넘으니 salmon·falls 가 겹쳐 두 문단이 붙어 보인다.",
-     "how_to_reject": "「겹치는 낱말이 두 자리에서 같은 일을 하는가?」로 보면, 11번 문장 More salmon then followed 는 앞서 여러 번의 개별 시도가 있었다는 뜻인데, 그 시도(31번 문장 a big one ..."
+     "how_to_reject": "「겹치는 낱말이 두 자리에서 같은 일을 하는가?」로 보면, 11번 문장 More salmon then followed 는 앞선 개별 시도를 전제하는데, 그 시도는 (D)에만 있다. 그래서 겹치는 낱말은 이을 근거가 못 되어 이 차례는 거른다."
     },
     {
      "n": 3,
@@ -490,14 +490,14 @@
      "trap": "받을 말 없이 잇기",
      "verdict": "distractor",
      "why_tempting": "(D)가 두 사람이 연어를 지켜보는 장면이라 (A)의 차 안 장면 뒤 풍경 묘사로 이어지는 듯 읽힌다.",
-     "how_to_reject": "「단락 첫 인물·물건이 앞에서 소개됐는가?」로 보면, 30번 문장 kept watching the salmon 은 이미 연어를 보고 있던 상태가 계속됨을 뜻한다."
+     "how_to_reject": "「단락 첫 인물·물건이 앞에서 소개됐는가?」로 보면, 30번 문장 kept watching the salmon 은 이미 연어를 보고 있던 상태가 계속됨을 뜻한다. 그래서 받을 말이 앞에 없는 이 차례는 이어지지 않아 거른다."
     },
     {
      "n": 5,
      "trap": "덩이 가르기",
      "verdict": "distractor",
      "why_tempting": "(B)를 끝에 두는 것은 맞아 보여 앞의 (D)-(C) 순서를 그대로 받아들이게 된다.",
-     "how_to_reject": "「반드시 붙어야 할 두 문장 사이를 다른 단락이 가르는가?」로 보면, 7번 문장은 정차 판단으로 끝나고 그 귀결인 20번 문장 Marie pulled over into…)이 바로 뒤에 와야 한다."
+     "how_to_reject": "「반드시 붙어야 할 두 문장 사이를 다른 단락이 가르는가?」로 보면, 7번 문장은 정차 판단으로 끝나고 그 귀결인 20번 문장 Marie pulled over into…)이 바로 뒤에 와야 한다. 그래서 붙어야 할 두 문장을 가르는 이 차례는 거른다."
     }
    ],
    "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-ORDER"
@@ -536,14 +536,14 @@
      "trap": "차례 거꾸로 놓기",
      "verdict": "distractor",
      "why_tempting": "(B)에서 Sean 이 주방으로 불려 가 엄마를 돕는 장면이 (A) 6~7번 문장의 집안을 돌아다니는 Sean 과 바로 이어지는 것처럼 보인다.",
-     "how_to_reject": "「두 단락을 맞바꾸면 반응이 계기보다 먼저 오는가?」로 보면, 17번 문장 Felix was pleased to… 는 방해가 이미 벌어진 뒤의 정리다."
+     "how_to_reject": "「두 단락을 맞바꾸면 반응이 계기보다 먼저 오는가?」로 보면, 17번 문장 Felix was pleased to… 는 방해가 이미 벌어진 뒤의 정리다. 그래서 앞뒤가 뒤집힌 이 차례는 이어지지 않아 거른다."
     },
     {
      "n": 2,
      "trap": "겉모양으로 낚기",
      "verdict": "distractor",
      "why_tempting": "20번 문장에서 Sean 이 주방 쪽으로 외치고 11번 문장에 Sean, what are you doing? 이 있어, 같은 이름이 이어지니 (C)-(B)가 붙는 것처럼 읽힌다.",
-     "how_to_reject": "「겹치는 낱말이 두 자리에서 같은 일을 하는가?」로 보면, 9번 문장 I’m sure you’re doing your work 는 Sean 이 아니라 공부 중이라고 해명한 사람, 곧 Felix 에게 하는 말이다."
+     "how_to_reject": "「겹치는 낱말이 두 자리에서 같은 일을 하는가?」로 보면, 9번 문장 I’m sure you’re doing your work 는 Sean 이 아니라 공부 중이라고 해명한 사람, 곧 Felix 에게 하는 말이다. 그래서 겹치는 낱말은 이을 근거가 못 되어 이 차례는 거른다."
     },
     {
      "n": 3,
@@ -566,14 +566,14 @@
      "trap": "받을 말 없이 잇기",
      "verdict": "distractor",
      "why_tempting": "23번 문장 Felix was mad because… 이 (A)의 돌아다니는 Sean 을 바로 받는 것처럼 보인다.",
-     "how_to_reject": "「단락 첫 인물·물건이 앞에서 소개됐는가?」로 보면, 29번 문장의 accusation(고발)은 20번 문장 Mom, Felix isn’t studying 이다."
+     "how_to_reject": "「단락 첫 인물·물건이 앞에서 소개됐는가?」로 보면, 29번 문장의 accusation(고발)은 20번 문장 Mom, Felix isn’t studying 이다. 그래서 받을 말이 앞에 없는 이 차례는 이어지지 않아 거른다."
     },
     {
      "n": 5,
      "trap": "차례 거꾸로 놓기",
      "verdict": "distractor",
      "why_tempting": "(B)를 끝에 두는 것은 맞아 보이고, (D)의 형-동생 갈등이 (C)의 엿보기보다",
-     "how_to_reject": "「두 단락을 맞바꾸면 반응이 계기보다 먼저 오는가?」로 보면, 26번 문장에서 엄마가 What are you doing, Felix? 라고 묻는 것은 20번 문장 Sean 의 외침을 들은 뒤의 반응이다."
+     "how_to_reject": "「두 단락을 맞바꾸면 반응이 계기보다 먼저 오는가?」로 보면, 26번 문장에서 엄마가 What are you doing, Felix? 라고 묻는 것은 20번 문장 Sean 의 외침을 들은 뒤의 반응이다. 그래서 앞뒤가 뒤집힌 이 차례는 이어지지 않아 거른다."
     }
    ],
    "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-ORDER"
@@ -612,14 +612,14 @@
      "trap": "차례 거꾸로 놓기",
      "verdict": "distractor",
      "why_tempting": "5~6번 문장에서 Anna 가 입구를 보며 누군가를 기다리므로, 기다리던 Cora 가 들어오는 (B)를 바로 뒤에 붙이면 장면이 이어지는 듯 읽힌다.",
-     "how_to_reject": "「두 단락을 맞바꾸면 반응이 계기보다 먼저 오는가?」로 보면, 15번 문장 Jane gave Anna an apologetic look 의 사과는 24~26번 문장(D)의 비난 뒤에야 성립한다."
+     "how_to_reject": "「두 단락을 맞바꾸면 반응이 계기보다 먼저 오는가?」로 보면, 15번 문장 Jane gave Anna an apologetic look 의 사과는 24~26번 문장(D)의 비난 뒤에야 성립한다. 그래서 앞뒤가 뒤집힌 이 차례는 이어지지 않아 거른다."
     },
     {
      "n": 2,
      "trap": "덩이 가르기",
      "verdict": "distractor",
      "why_tempting": "(C)가 첫 자리인 것은 맞아 안심하고, 22번 문장 never showed up again 을 (B) 8번 문장의 Cora 등장이 뒤집는 반전으로 바로 붙이게 된다.",
-     "how_to_reject": "「반드시 붙어야 할 두 문장 사이를 다른 단락이 가르는가?」로 보면, (B) 15번 문장에서 Jane 이 사과의 눈빛을 보내려면 그 앞에 사과할 발언이 있어야 하는데, 그 발언(24~26번 문장 Still waiting for her, huh? ..."
+     "how_to_reject": "「반드시 붙어야 할 두 문장 사이를 다른 단락이 가르는가?」로 보면, (B) 15번 문장에서 Jane 이 사과의 눈빛을 보내려면 사과할 발언이 앞에 있어야 하는데, 그 발언은 (D)에 있다. 그래서 붙어야 할 두 문장을 가르는 이 차례는 거른다."
     },
     {
      "n": 3,
@@ -644,14 +644,14 @@
      "trap": "받을 말 없이 잇기",
      "verdict": "distractor",
      "why_tempting": "23번 문장 Since Cora had missed several practices 가 (A)에서 기다리는 상황을 그대로 설명해 주는 것처럼 보인다.",
-     "how_to_reject": "「단락 첫 인물·물건이 앞에서 소개됐는가?」로 보면, 18번 문장 Cora was a new… 가 Cora 의 신원을 처음 소개하고 22번 문장이 결석의 시작을 알린다."
+     "how_to_reject": "「단락 첫 인물·물건이 앞에서 소개됐는가?」로 보면, 18번 문장 Cora was a new… 가 Cora 의 신원을 처음 소개하고 22번 문장이 결석의 시작을 알린다. 그래서 받을 말이 앞에 없는 이 차례는 이어지지 않아 거른다."
     },
     {
      "n": 5,
      "trap": "차례 거꾸로 놓기",
      "verdict": "distractor",
      "why_tempting": "(B)를 끝에 두는 것은 맞아 보이고, 24번 문장 Still waiting for her, huh? 도 질문이라 16번 문장의 the question 을 그 질문에 붙이면 (D)-(C)가 이어지는 듯 읽힌다.",
-     "how_to_reject": "「두 단락을 맞바꾸면 반응이 계기보다 먼저 오는가?」로 보면, 27번 문장에서 Anna 는 이미 Well, I know most newcomers ..."
+     "how_to_reject": "「두 단락을 맞바꾸면 반응이 계기보다 먼저 오는가?」로 보면, 27번 문장에서 Anna 는 이미 말로 대답했으므로, 16번 문장의 말없는 끄덕임이 받는 질문은 7번 문장의 질문이다. 그래서 앞뒤가 뒤집힌 이 차례는 이어지지 않아 거른다."
     }
    ],
    "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-ORDER"
@@ -690,28 +690,28 @@
      "trap": "차례 거꾸로 놓기",
      "verdict": "distractor",
      "why_tempting": "4번 문장에서 Emma 가 「최고의 라이딩이 될까?」라고 물었으므로, 라이딩의 소감을 나누는 (B)의 대화가 그 질문에 바로 답하는 것처럼 보인다.",
-     "how_to_reject": "「두 단락을 맞바꾸면 반응이 계기보다 먼저 오는가?」로 보면, 8번 문장 When they reached their destination 은 이미 도착한 상태이고, 13번 문장 Your first beach bike… 는 라이딩을 다"
+     "how_to_reject": "「두 단락을 맞바꾸면 반응이 계기보다 먼저 오는가?」로 보면, 8번 문장은 이미 도착한 상태이고 13번 문장 Your first beach bike ride… 는 라이딩을 다 마친 평가라, 출발 장면인 21번 문장보다 앞에 올 수 없다. 그래서 앞뒤가 뒤집힌 이 차례는 이어지지 않아 거른다."
     },
     {
      "n": 2,
      "trap": "차례 거꾸로 놓기",
      "verdict": "distractor",
      "why_tempting": "(C)가 16번 문장에서 Clara 의 과거(수영 선수, 어깨 부상)를 소개하는 배경 문단이라 인물 소개처럼 맨 앞에 두고 싶어진다.",
-     "how_to_reject": "「두 단락을 맞바꾸면 반응이 계기보다 먼저 오는가?」로 보면, 20번 문장 One hour later Clara… 는 이미 한 시간째 달리는 중이다."
+     "how_to_reject": "「두 단락을 맞바꾸면 반응이 계기보다 먼저 오는가?」로 보면, 20번 문장 One hour later Clara… 는 이미 한 시간째 달리는 중이다. 그래서 앞뒤가 뒤집힌 이 차례는 이어지지 않아 거른다."
     },
     {
      "n": 3,
      "trap": "겉모양으로 낚기",
      "verdict": "distractor",
      "why_tempting": "20번 문장 Look at the white cliff! 와 21번 문장 toward the white cliff 가 같은 낱말로 맞닿아 (C) 다음에 (D)가 오는 것처럼 보인다.",
-     "how_to_reject": "「겹치는 낱말이 두 자리에서 같은 일을 하는가?」로 보면, 겹치는 낱말의 기능이 다르다"
+     "how_to_reject": "「겹치는 낱말이 두 자리에서 같은 일을 하는가?」로 보면, 21번 문장에서 처음 정해진 목적지가 20번 문장에서는 한 시간 뒤 눈에 들어온 장면이라, 겹치는 낱말의 기능이 다르고 One hour later 가 출발 뒤임을 못 박는다. 그래서 겹치는 낱말은 이을 근거가 못 되어 이 차례는 거른다."
     },
     {
      "n": 4,
      "trap": "받을 말 없이 잇기",
      "verdict": "distractor",
      "why_tempting": "(D)의 출발 뒤에 (B)의 도착을 두면 「출발 → 도착」이 바로 이어지고, (C)의 과거 이야기는 회상으로 뒤에 붙일 수 있을 듯하다.",
-     "how_to_reject": "「단락 첫 인물·물건이 앞에서 소개됐는가?」로 보면, 9~11번 문장의 Bicycle riding is unlike swimming 과 Just like swimming 은 Clara 가 수영을 해 왔다는 것을 이미 아는 대화인데, 그 이력은 16번 문장 Clara used to be… 에서 처음 소개된다."
+     "how_to_reject": "「단락 첫 인물·물건이 앞에서 소개됐는가?」로 보면, 9~11번 문장의 Bicycle riding is unlike swimming 과 Just like swimming 은 Clara 가 수영을 해 왔다는 것을 이미 아는 대화인데, 그 이력은 16번 문장 Clara used to be… 에서 처음 소개된다. 그래서 받을 말이 앞에 없는 이 차례는 이어지지 않아 거른다."
     },
     {
      "n": 5,
@@ -767,7 +767,7 @@
      "verdict": "distractor",
      "lure_quote": "he asked his wife to go and pick them up with him",
      "why_tempting": "(A) 끝이 '재킷을 찾으러 가자'이므로 재킷을 갖고 돌아온 (B)가 곧장 이어지는 것처럼 읽힌다.",
-     "how_to_reject": "「두 단락을 맞바꾸면 반응이 계기보다 먼저 오는가?」로 보면, (B)의 'came back home with the jackets'는 이미 찾은 상태이고, 찾는 행위 자체는 (C)의 세탁소 장면에서 벌어진다."
+     "how_to_reject": "「두 단락을 맞바꾸면 반응이 계기보다 먼저 오는가?」로 보면, (B)의 'came back home with the jackets'는 이미 찾은 상태이고, 찾는 행위 자체는 (C)의 세탁소 장면에서 벌어진다. 그래서 앞뒤가 뒤집힌 이 차례는 이어지지 않아 거른다."
     },
     {
      "n": 2,
@@ -780,14 +780,14 @@
      "verdict": "distractor",
      "lure_quote": "checked if Sean had everything else he needed for hiking",
      "why_tempting": "(C) 세탁소 뒤에 하이킹 본편 (D)를 놓으면 '준비 → 실행'으로 보이고, (B)의 준비물 점검은 부록처럼 뒤에 붙여도 될 듯하다.",
-     "how_to_reject": "「반드시 붙어야 할 두 문장 사이를 다른 단락이 가르는가?」로 보면, (B) 끝의 'After a moment's hesitation…가 Sean의 하이킹 승낙이다."
+     "how_to_reject": "「반드시 붙어야 할 두 문장 사이를 다른 단락이 가르는가?」로 보면, (B) 끝의 'After a moment's hesitation…가 Sean의 하이킹 승낙이다. 그래서 붙어야 할 두 문장을 가르는 이 차례는 거른다."
     },
     {
      "n": 4,
      "trap": "겉모양으로 낚기",
      "verdict": "distractor",
      "why_tempting": "(A)의 'How about going hiking…?'와 (D)의 하이킹 장면이 낱말과 소재로 곧장 겹친다.",
-     "how_to_reject": "「겹치는 낱말이 두 자리에서 같은 일을 하는가?」로 보면, (A)의 하이킹은 아직 아내의 제안일 뿐이고, 제안이 Sean에게 전달되는 장면은 (B)의 'Sean, let's go hiking this Saturday'다."
+     "how_to_reject": "「겹치는 낱말이 두 자리에서 같은 일을 하는가?」로 보면, (A)의 하이킹은 아직 아내의 제안일 뿐이고, 제안이 Sean에게 전달되는 장면은 (B)의 'Sean, let's go hiking this Saturday'다. 그래서 겹치는 낱말은 이을 근거가 못 되어 이 차례는 거른다."
     },
     {
      "n": 5,
@@ -795,7 +795,7 @@
      "verdict": "distractor",
      "lure_quote": "Ethan and Sean set off hiking along the valley by Aicken Mountain",
      "why_tempting": "(D)를 앞에 두면 하이킹 사고 이후 세탁소·준비 장면을 회상으로 읽을 수 있을 것 같다.",
-     "how_to_reject": "「두 단락을 맞바꾸면 반응이 계기보다 먼저 오는가?」로 보면, (D) 끝의 'You are the best…은 (A) 첫 문장의 'I was the best…를 되받는 닫는 문장이다."
+     "how_to_reject": "「두 단락을 맞바꾸면 반응이 계기보다 먼저 오는가?」로 보면, (D) 끝의 'You are the best…은 (A) 첫 문장의 'I was the best…를 되받는 닫는 문장이다. 그래서 앞뒤가 뒤집힌 이 차례는 이어지지 않아 거른다."
     }
    ],
    "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-ORDER"
@@ -835,7 +835,7 @@
      "verdict": "distractor",
      "lure_quote": "Mia’s family held their first book club meeting on Saturday afternoon",
      "why_tempting": "(A)가 '독서모임을 만들자'는 제안으로 끝나므로 '첫 모임을 열었다'는 (B)가 곧바로 이어지는 결과처럼 보인다.",
-     "how_to_reject": "「두 단락을 맞바꾸면 반응이 계기보다 먼저 오는가?」로 보면, (B)의 끝 문장 'Mia felt reconnected with…은 (A)에서 Julia가 걱정한 '거리가 멀어진 딸' 문제가 해소된 결말이다."
+     "how_to_reject": "「두 단락을 맞바꾸면 반응이 계기보다 먼저 오는가?」로 보면, (B)의 끝 문장 'Mia felt reconnected with…은 (A)에서 Julia가 걱정한 '거리가 멀어진 딸' 문제가 해소된 결말이다. 그래서 앞뒤가 뒤집힌 이 차례는 이어지지 않아 거른다."
     },
     {
      "n": 2,
@@ -843,14 +843,14 @@
      "verdict": "distractor",
      "lure_quote": "I need a book for my family’s reading club",
      "why_tempting": "(A)의 'family reading club'과 (C)의 'my family's reading club'이 그대로 겹쳐 (C)가 바로 뒤처럼 보인다.",
-     "how_to_reject": "「반드시 붙어야 할 두 문장 사이를 다른 단락이 가르는가?」로 보면, (C)에서 Mia는 이미 모임 참여를 전제로 책을 고르고 있는데, 참여 승낙은 (D)의 'After some persuasion, Mia reluctantly agreed'에서 처음 나온다."
+     "how_to_reject": "「반드시 붙어야 할 두 문장 사이를 다른 단락이 가르는가?」로 보면, (C)에서 Mia는 이미 모임 참여를 전제로 책을 고르고 있는데, 참여 승낙은 (D)의 'After some persuasion, Mia reluctantly agreed'에서 처음 나온다. 그래서 붙어야 할 두 문장을 가르는 이 차례는 거른다."
     },
     {
      "n": 3,
      "trap": "겉모양으로 낚기",
      "verdict": "distractor",
      "why_tempting": "(C)가 (A)와 (B) 양쪽에 낱말이 걸쳐 있어(reading club / book) 가운데에 두면 안전해 보이고, (D)를 뒤로 밀면 '설득'이 후일담처럼 읽힌다.",
-     "how_to_reject": "「겹치는 낱말이 두 자리에서 같은 일을 하는가?」로 보면, (D)의 마지막 대사 'Dad can I choose…?' - 'Yes'가 (C)의 도서 선택 권한을 만든다."
+     "how_to_reject": "「겹치는 낱말이 두 자리에서 같은 일을 하는가?」로 보면, (D)의 마지막 대사 'Dad can I choose…?' - 'Yes'가 (C)의 도서 선택 권한을 만든다. 그래서 겹치는 낱말은 이을 근거가 못 되어 이 차례는 거른다."
     },
     {
      "n": 4,
@@ -858,7 +858,7 @@
      "verdict": "distractor",
      "lure_quote": "After some persuasion, Mia reluctantly agreed",
      "why_tempting": "(D)-(B)로 놓으면 '설득 → 첫 모임'이라는 큰 줄기가 매끄럽고, 도서관 장면 (C)는 곁가지처럼 뒤에 붙여도 될 것 같다.",
-     "how_to_reject": "「단락 첫 인물·물건이 앞에서 소개됐는가?」로 보면, (B)에 처음 나오는 'the book Mia had chosen'과 Julia의 대사 속 'Dr."
+     "how_to_reject": "「단락 첫 인물·물건이 앞에서 소개됐는가?」로 보면, (B)의 the book Mia had chosen 은 (C)에서 사서가 건넨 책이라, 책이 처음 소개되는 (C)가 (B) 앞이어야 한다. 그래서 받을 말이 앞에 없는 이 차례는 이어지지 않아 거른다."
     },
     {
      "n": 5,
@@ -918,28 +918,28 @@
      "trap": "차례 거꾸로 놓기",
      "verdict": "distractor",
      "why_tempting": "(A) 1번 문장이 어려움 속에서 긍정을 보라는 교훈을 내세우므로, 그 교훈의 결과를 말하는 (B) 9번 'held onto hope ...",
-     "how_to_reject": "「두 단락을 맞바꾸면 반응이 계기보다 먼저 오는가?」로 보면, (B) 6번에서 Ricky는 이미 the most complete player로 명예의 전당에 올랐는데, 그가 야구를 시작하는 장면은 (C) 13번, 선수가 되기로 하는 장면은 (C) 16번이다."
+     "how_to_reject": "「두 단락을 맞바꾸면 반응이 계기보다 먼저 오는가?」로 보면, (B) 6번에서 Ricky는 이미 the most complete player로 명예의 전당에 올랐는데, 그가 야구를 시작하는 장면은 (C) 13번, 선수가 되기로 하는 장면은 (C) 16번이다. 그래서 앞뒤가 뒤집힌 이 차례는 이어지지 않아 거른다."
     },
     {
      "n": 2,
      "trap": "차례 거꾸로 놓기",
      "verdict": "distractor",
      "why_tempting": "(C) 11번 'Young Ricky hated fishing'이 (A) 5번 'Because Ricky hated fishing'과 거의 같은 문장이라 (A) 뒤에 (C)가 붙는다고 느끼기 쉽다.",
-     "how_to_reject": "「두 단락을 맞바꾸면 반응이 계기보다 먼저 오는가?」로 보면, (C) 10번의 these jobs는 앞서 나열된 여러 일을 가리키는데 (A)에는 일의 목록이 없다."
+     "how_to_reject": "「두 단락을 맞바꾸면 반응이 계기보다 먼저 오는가?」로 보면, (C) 10번의 these jobs는 앞서 나열된 여러 일을 가리키는데 (A)에는 일의 목록이 없다. 그래서 앞뒤가 뒤집힌 이 차례는 이어지지 않아 거른다."
     },
     {
      "n": 3,
      "trap": "겉모양으로 낚기",
      "verdict": "distractor",
      "why_tempting": "(C) 11번 'Young Ricky hated fishing'이 (A) 5번을 되풀이하고, (B)가 마지막에 와 결말 자리가 맞으니 끝만 확인하면 맞는 배열로 보인다.",
-     "how_to_reject": "「겹치는 낱말이 두 자리에서 같은 일을 하는가?」로 보면, (C)를 (A) 바로 뒤에 두면 10번 these jobs가 받을 일 목록이 없다."
+     "how_to_reject": "「겹치는 낱말이 두 자리에서 같은 일을 하는가?」로 보면, (C)를 (A) 바로 뒤에 두면 10번 these jobs가 받을 일 목록이 없다. 그래서 겹치는 낱말은 이을 근거가 못 되어 이 차례는 거른다."
     },
     {
      "n": 4,
      "trap": "차례 거꾸로 놓기",
      "verdict": "distractor",
      "why_tempting": "(D)가 (A) 바로 뒤에 오는 첫 이음매는 맞으므로, 첫 단락만 확인한 학습자는 (D)로 시작하는 두 배열 중 하나를 고르게 되고, (D) 24번 '아버지의 불만' 직후 (B) 8번 '아버지가 마침내 자랑스러워했다'가 아버지 이야기로 이어져 보인다.",
-     "how_to_reject": "「두 단락을 맞바꾸면 반응이 계기보다 먼저 오는가?」로 보면, (B) 6번의 most complete player와 Hall of Fame은 (C) 16·17번에서 야구 선수가 되어 전설이 된 뒤의 결과다."
+     "how_to_reject": "「두 단락을 맞바꾸면 반응이 계기보다 먼저 오는가?」로 보면, (B) 6번의 most complete player와 Hall of Fame은 (C) 16·17번에서 야구 선수가 되어 전설이 된 뒤의 결과다. 그래서 앞뒤가 뒤집힌 이 차례는 이어지지 않아 거른다."
     }
    ],
    "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-ORDER"
@@ -993,28 +993,28 @@
      "trap": "차례 거꾸로 놓기",
      "verdict": "distractor",
      "why_tempting": "(A)가 연주 장면으로 끝나 (B) 7번 문장의 'finished practicing'이 그 수업 연습이 끝난 것으로 읽히고, 아버지가 등장하므로 (A)의 Master Brooks와 바로 이어진다고 느끼기 쉽다.",
-     "how_to_reject": "「두 단락을 맞바꾸면 반응이 계기보다 먼저 오는가?」로 보면, (B) 11번 문장에서 아버지는 crossover music의 힘을 과소평가했다고 말하는데, 그가 crossover를 싫어한다는 사실(24번)과 Joe가 crossover 공연 허락을 청하는 장면(21~22번)은 (D)에 있다."
+     "how_to_reject": "「두 단락을 맞바꾸면 반응이 계기보다 먼저 오는가?」로 보면, (B) 11번 문장에서 아버지는 crossover music의 힘을 과소평가했다고 말하는데, 그가 crossover를 싫어한다는 사실(24번)과 Joe가 crossover 공연 허락을 청하는 장면(21~22번)은 (D)에 있다. 그래서 앞뒤가 뒤집힌 이 차례는 이어지지 않아 거른다."
     },
     {
      "n": 2,
      "trap": "차례 거꾸로 놓기",
      "verdict": "distractor",
      "why_tempting": "(A)의 수업이 끝난 직후 친구들이 있는 연습실 장면으로 넘어가는 것이 자연스러워 보이고, (C) 13번 문장의 대화체가 장면 전환처럼 읽힌다.",
-     "how_to_reject": "「두 단락을 맞바꾸면 반응이 계기보다 먼저 오는가?」로 보면, (C) 13번 문장의 'did you get permission?'과 'the following day'는 이미 허락을 청하기로 한 사건과 그 전날을 전제한다."
+     "how_to_reject": "「두 단락을 맞바꾸면 반응이 계기보다 먼저 오는가?」로 보면, (C) 13번 문장의 'did you get permission?'과 'the following day'는 이미 허락을 청하기로 한 사건과 그 전날을 전제한다. 그래서 앞뒤가 뒤집힌 이 차례는 이어지지 않아 거른다."
     },
     {
      "n": 3,
      "trap": "차례 거꾸로 놓기",
      "verdict": "distractor",
      "why_tempting": "(C) 뒤에 (D)를 두면 Joe가 친구들과 연습한 뒤 아버지와 단둘이 이야기하는 흐름처럼 보이고, (B)가 마지막에 와 결말 자리를 지키므로 끝 단락만 확인한 학습자는 맞다고 느낀다.",
-     "how_to_reject": "「두 단락을 맞바꾸면 반응이 계기보다 먼저 오는가?」로 보면, (D) 19번 문장은 'After the class'로 연습이 아니라 수업 뒤를 가리키고, (D) 26번 문장에서 연습에 오라는 초대는 tomorrow로 미래의 일이다."
+     "how_to_reject": "「두 단락을 맞바꾸면 반응이 계기보다 먼저 오는가?」로 보면, (D) 19번 문장은 'After the class'로 연습이 아니라 수업 뒤를 가리키고, (D) 26번 문장에서 연습에 오라는 초대는 tomorrow로 미래의 일이다. 그래서 앞뒤가 뒤집힌 이 차례는 이어지지 않아 거른다."
     },
     {
      "n": 4,
      "trap": "겉모양으로 낚기",
      "verdict": "distractor",
      "why_tempting": "(D) 26번 문장의 'our practice tomorrow' 직후에 (B) 7번 문장의 'When they finished practicing'이 와서 practice라는 낱말이 이어지니 연습 장면이 곧바로 붙는다고 판단하기 쉽다.",
-     "how_to_reject": "「겹치는 낱말이 두 자리에서 같은 일을 하는가?」로 보면, (B)에서 아버지가 이미 연습을 보고 칭찬했다면(10~11번), (C) 14번 문장에서 Joe가 'I’m not sure'라고 답하고 17번 문장에서 공연에서 빠질지 모른다고 생각할 이유가 없다."
+     "how_to_reject": "「겹치는 낱말이 두 자리에서 같은 일을 하는가?」로 보면, (B)에서 아버지가 이미 연습을 보고 칭찬했다면(10~11번), (C) 14번 문장에서 Joe가 'I’m not sure'라고 답하고 17번 문장에서 공연에서 빠질지 모른다고 생각할 이유가 없다. 그래서 겹치는 낱말은 이을 근거가 못 되어 이 차례는 거른다."
     }
    ],
    "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-ORDER"
@@ -1053,28 +1053,28 @@
      "trap": "차례 거꾸로 놓기",
      "verdict": "distractor",
      "why_tempting": "(B) 13번 문장이 편지와 상품을 Stephanie 에게 건네는 장면이라, 10번 문장에서 이름이 다르다는 것을 안 직후의 행동으로 읽힌다.",
-     "how_to_reject": "「두 단락을 맞바꾸면 반응이 계기보다 먼저 오는가?」로 보면, 11번 문장 Once Steven had heard… 는 아버지의 조언을 전제하는데, 그 조언은 26번 문장(C)에 있다."
+     "how_to_reject": "「두 단락을 맞바꾸면 반응이 계기보다 먼저 오는가?」로 보면, 11번 문장 Once Steven had heard… 는 아버지의 조언을 전제하는데, 그 조언은 26번 문장(C)에 있다. 그래서 앞뒤가 뒤집힌 이 차례는 이어지지 않아 거른다."
     },
     {
      "n": 2,
      "trap": "차례 거꾸로 놓기",
      "verdict": "distractor",
      "why_tempting": "(C)-(B)로 조언과 실행이 붙어 앞부분이 매끄럽고, 남은 (D)를 편지 내용 설명으로 뒤에 붙이면 정리되는 듯 보인다.",
-     "how_to_reject": "「두 단락을 맞바꾸면 반응이 계기보다 먼저 오는가?」로 보면, 27번 문장 Reading on 은 편지를 계속 읽는 중이라는 뜻이라 (A)의 편지 읽기(6번 문장) 바로 뒤여야 하고, (D)는 33번 문장 he would feel ashamed 라는 미해결 걱정으로 끝난다."
+     "how_to_reject": "「두 단락을 맞바꾸면 반응이 계기보다 먼저 오는가?」로 보면, 27번 문장 Reading on 은 편지를 계속 읽는 중이라는 뜻이라 (A)의 편지 읽기(6번 문장) 바로 뒤여야 하고, (D)는 33번 문장 he would feel ashamed 라는 미해결 걱정으로 끝난다. 그래서 앞뒤가 뒤집힌 이 차례는 이어지지 않아 거른다."
     },
     {
      "n": 3,
      "trap": "받을 말 없이 잇기",
      "verdict": "distractor",
      "why_tempting": "10번 문장이 편지가 Stephanie 앞이라는 발견으로 끝나서, 19번 문장 If I don’t tell Stephanie 의 갈등이 곧장 이어지는 것처럼 보인다.",
-     "how_to_reject": "「단락 첫 인물·물건이 앞에서 소개됐는가?」로 보면, 19번 문장의 숨기려는 생각은 Stephanie 가 진짜 수상자라는 확정(28번 문장 who was the real winner)과 표를 갖고 싶은 이유(30~32번 문장)를 전제한다."
+     "how_to_reject": "「단락 첫 인물·물건이 앞에서 소개됐는가?」로 보면, 19번 문장의 숨기려는 생각은 Stephanie 가 진짜 수상자라는 확정(28번 문장 who was the real winner)과 표를 갖고 싶은 이유(30~32번 문장)를 전제한다. 그래서 받을 말이 앞에 없는 이 차례는 이어지지 않아 거른다."
     },
     {
      "n": 4,
      "trap": "덩이 가르기",
      "verdict": "distractor",
      "why_tempting": "(D)를 (A) 뒤에 두는 것까지는 맞아 안심하고, 오배송을 안 뒤 곧바로 돌려주는 (B)로 넘어가면 이야기가 빨리 닫힌다.",
-     "how_to_reject": "「반드시 붙어야 할 두 문장 사이를 다른 단락이 가르는가?」로 보면, 11번 문장 Once Steven had heard… 가 아버지의 조언을 전제하는데, 그 조언은 26번 문장 his dad advised him…)이다."
+     "how_to_reject": "「반드시 붙어야 할 두 문장 사이를 다른 단락이 가르는가?」로 보면, 11번 문장 Once Steven had heard… 가 아버지의 조언을 전제하는데, 그 조언은 26번 문장 his dad advised him…)이다. 그래서 붙어야 할 두 문장을 가르는 이 차례는 거른다."
     },
     {
      "n": 5,
@@ -1130,7 +1130,7 @@
      "trap": "받을 말 없이 잇기",
      "verdict": "distractor",
      "why_tempting": "7번 문장에서 Sally 가 혼자 남아 있고 (B)도 8번 문장에서 Sally 의 짜증으로 시작해 곧장 이어지는 것처럼 보인다.",
-     "how_to_reject": "「단락 첫 인물·물건이 앞에서 소개됐는가?」로 보면, 9번 문장 the others were now… 는 세 번 운반한다는 셈을 전제하는데, 그 셈은 18번 문장 Each child had to… 에서 처음 나온다."
+     "how_to_reject": "「단락 첫 인물·물건이 앞에서 소개됐는가?」로 보면, 9번 문장 the others were now… 는 세 번 운반한다는 셈을 전제하는데, 그 셈은 18번 문장 Each child had to… 에서 처음 나온다. 그래서 받을 말이 앞에 없는 이 차례는 이어지지 않아 거른다."
     },
     {
      "n": 2,
@@ -1154,21 +1154,21 @@
      "trap": "받을 말 없이 잇기",
      "verdict": "distractor",
      "why_tempting": "19번 문장(C 끝)에서 할머니가 선물을 주려 하고 (D) 20번 문장도 Grandmother 로 시작해, 할머니가 무언가를 시키는 장면이 바로 이어지는 것처럼 보인다.",
-     "how_to_reject": "「단락 첫 인물·물건이 앞에서 소개됐는가?」로 보면, 20번 문장의 the same thing 은 다른 아이들에게도 「같은 일을 하라」고 시키는 행동인데, 19번 문장은 할머니의 마음이지 아이에게 시킨 행동이 아니다."
+     "how_to_reject": "「단락 첫 인물·물건이 앞에서 소개됐는가?」로 보면, 20번 문장의 the same thing 은 다른 아이들에게도 「같은 일을 하라」고 시키는 행동인데, 19번 문장은 할머니의 마음이지 아이에게 시킨 행동이 아니다. 그래서 받을 말이 앞에 없는 이 차례는 이어지지 않아 거른다."
     },
     {
      "n": 4,
      "trap": "차례 거꾸로 놓기",
      "verdict": "distractor",
      "why_tempting": "(D)에 lunch 와 선물이 나와 이야기를 정리하는 듯해, (B) 사이에 Sally 의 꾀가 뒤늦게 드러나는 배열로 읽힌다.",
-     "how_to_reject": "「두 단락을 맞바꾸면 반응이 계기보다 먼저 오는가?」로 보면, (D)는 21번 문장의 점심 뒤 장면이고 (C)는 16번 문장 Around mid-morning 부터 17번 문장 the sun was high 까지의 오전 작업이다."
+     "how_to_reject": "「두 단락을 맞바꾸면 반응이 계기보다 먼저 오는가?」로 보면, (D)는 21번 문장의 점심 뒤 장면이고 (C)는 16번 문장 Around mid-morning 부터 17번 문장 the sun was high 까지의 오전 작업이다. 그래서 앞뒤가 뒤집힌 이 차례는 이어지지 않아 거른다."
     },
     {
      "n": 5,
      "trap": "겉모양으로 낚기",
      "verdict": "distractor",
      "why_tempting": "(D)의 sack·load 가 (A) 7번 문장의 a sack each 와 겹쳐 낱말이 이어지는 것처럼 보인다.",
-     "how_to_reject": "「겹치는 낱말이 두 자리에서 같은 일을 하는가?」로 보면, 20번 문장 the same thing 이 받을 앞 행동(13번 문장)이 (A)에 없고, 26번 문장 nothing but useless corn… 은 12번 문장 she quickly filled her… 가 먼저 있어야 성립한다."
+     "how_to_reject": "「겹치는 낱말이 두 자리에서 같은 일을 하는가?」로 보면, 20번 문장 the same thing 이 받을 앞 행동(13번 문장)이 (A)에 없고, 26번 문장 nothing but useless corn… 은 12번 문장 she quickly filled her… 가 먼저 있어야 성립한다. 그래서 겹치는 낱말은 이을 근거가 못 되어 이 차례는 거른다."
     }
    ],
    "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-ORDER"
@@ -1208,14 +1208,14 @@
      "verdict": "distractor",
      "lure_quote": "Mia shouted to Sophia, “Are you OK?",
      "why_tempting": "(B)가 대사로 시작해 (A) 끝의 Mia 의 물음에 바로 답하는 것처럼 보인다.",
-     "how_to_reject": "「단락 첫 인물·물건이 앞에서 소개됐는가?」로 보면, (B) 첫머리 “You’ve got a good point.” 가 인정할 앞 발언이 (A)에 없다."
+     "how_to_reject": "「단락 첫 인물·물건이 앞에서 소개됐는가?」로 보면, (B) 첫머리 “You’ve got a good point.” 가 인정할 앞 발언이 (A)에 없다. 그래서 받을 말이 앞에 없는 이 차례는 이어지지 않아 거른다."
     },
     {
      "n": 2,
      "trap": "덩이 가르기",
      "verdict": "distractor",
      "why_tempting": "(C)가 (A)의 물음에 답하는 것은 맞아 보이고, 그 뒤 대화가 이어지니 (B)가 곧바로 붙는 듯하다.",
-     "how_to_reject": "「반드시 붙어야 할 두 문장 사이를 다른 단락이 가르는가?」로 보면, (B)의 It’s a real advantage… 가 받을 말은 (D) 끝의 before I do I… 다."
+     "how_to_reject": "「반드시 붙어야 할 두 문장 사이를 다른 단락이 가르는가?」로 보면, (B)의 It’s a real advantage… 가 받을 말은 (D) 끝의 before I do I… 다. 그래서 붙어야 할 두 문장을 가르는 이 차례는 거른다."
     },
     {
      "n": 3,
@@ -1236,14 +1236,14 @@
      "verdict": "distractor",
      "lure_quote": "I thought you were afraid of water, though, Sophia",
      "why_tempting": "(D)에 rafting·water·afraid of water 가 있어 (A)의 물살 장면과 낱말이 가장 많이 겹친다.",
-     "how_to_reject": "「겹치는 낱말이 두 자리에서 같은 일을 하는가?」로 보면, (A) 끝의 물음 Aren’t you scared? 에 답한 발화가 사라진다."
+     "how_to_reject": "「겹치는 낱말이 두 자리에서 같은 일을 하는가?」로 보면, (A) 끝의 물음 Aren’t you scared? 에 답한 발화가 사라진다. 그래서 겹치는 낱말은 이을 근거가 못 되어 이 차례는 거른다."
     },
     {
      "n": 5,
      "trap": "차례 거꾸로 놓기",
      "verdict": "distractor",
      "why_tempting": "(D)에서 이유가 밝혀지고 (C)에서 풍경을 감상하며 닫히는 배열이 이야기의 마무리처럼 느껴진다.",
-     "how_to_reject": "「두 단락을 맞바꾸면 반응이 계기보다 먼저 오는가?」로 보면, (D) 첫머리 Agreeing with her friend… 이 동의할 앞 발언은 (C) 끝의 No wonder rafting is…! 다."
+     "how_to_reject": "「두 단락을 맞바꾸면 반응이 계기보다 먼저 오는가?」로 보면, (D) 첫머리 Agreeing with her friend… 이 동의할 앞 발언은 (C) 끝의 No wonder rafting is…! 다. 그래서 앞뒤가 뒤집힌 이 차례는 이어지지 않아 거른다."
     }
    ],
    "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-ORDER"
@@ -1282,21 +1282,21 @@
      "trap": "받을 말 없이 잇기",
      "verdict": "distractor",
      "why_tempting": "(A)에서 Sally 가 주방으로 달려가 Katie 를 지켜보므로 곧바로 말을 건넨 것처럼 이어진다.",
-     "how_to_reject": "「단락 첫 인물·물건이 앞에서 소개됐는가?」로 보면, (B) 첫머리 Katie, surprised by her roommate’s words 가 받을 발언이 (A)에 없다."
+     "how_to_reject": "「단락 첫 인물·물건이 앞에서 소개됐는가?」로 보면, (B) 첫머리 Katie, surprised by her roommate’s words 가 받을 발언이 (A)에 없다. 그래서 받을 말이 앞에 없는 이 차례는 이어지지 않아 거른다."
     },
     {
      "n": 2,
      "trap": "겉모양으로 낚기",
      "verdict": "distractor",
      "why_tempting": "(C)의 pasta·sauce·refrigerator 가 (A)의 cooking·chopping 과 겹쳐 주방 장면이 곧바로 이어지는 것처럼 보인다.",
-     "how_to_reject": "「겹치는 낱말이 두 자리에서 같은 일을 하는가?」로 보면, (C) 첫머리 “Wait! You don’t have to start over.” 가 받을 '다시 시작하려는 동작'은 (B) 끝의 about to throw away… 이다."
+     "how_to_reject": "「겹치는 낱말이 두 자리에서 같은 일을 하는가?」로 보면, (C) 첫머리 “Wait! You don’t have to start over.” 가 받을 '다시 시작하려는 동작'은 (B) 끝의 about to throw away… 이다. 그래서 겹치는 낱말은 이을 근거가 못 되어 이 차례는 거른다."
     },
     {
      "n": 3,
      "trap": "차례 거꾸로 놓기",
      "verdict": "distractor",
      "why_tempting": "(C)에서 문제가 풀리고 (B)에서 어려움을 말하니, 조언 뒤에 감사와 설명이 오는 배열로 읽힌다.",
-     "how_to_reject": "「두 단락을 맞바꾸면 반응이 계기보다 먼저 오는가?」로 보면, (B) 안의 I can’t think of… 가 문제 제기이고 (C)의 You just need to… 가 그 해답이다."
+     "how_to_reject": "「두 단락을 맞바꾸면 반응이 계기보다 먼저 오는가?」로 보면, (B) 안의 I can’t think of… 가 문제 제기이고 (C)의 You just need to… 가 그 해답이다. 그래서 앞뒤가 뒤집힌 이 차례는 이어지지 않아 거른다."
     },
     {
      "n": 4,
@@ -1316,7 +1316,7 @@
      "trap": "덩이 가르기",
      "verdict": "distractor",
      "why_tempting": "(D)를 첫 자리에 두는 것까지는 맞고, (D) 끝의 도움 제안 뒤에 조언 문단 (C)가 오는 것이 자연스러워 보인다.",
-     "how_to_reject": "「반드시 붙어야 할 두 문장 사이를 다른 단락이 가르는가?」로 보면, (C) 첫머리는 대답이 아니라 이미 나온 좌절을 막는 말이고, (D) 끝의 물음에 대한 대답 “I don’t know This….” 는 (B) 첫머리에 있다."
+     "how_to_reject": "「반드시 붙어야 할 두 문장 사이를 다른 단락이 가르는가?」로 보면, (C) 첫머리는 대답이 아니라 이미 나온 좌절을 막는 말이고, (D) 끝의 물음에 대한 대답 “I don’t know This….” 는 (B) 첫머리에 있다. 그래서 붙어야 할 두 문장을 가르는 이 차례는 거른다."
     }
    ],
    "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-ORDER"
@@ -1355,14 +1355,14 @@
      "trap": "받을 말 없이 잇기",
      "verdict": "distractor",
      "why_tempting": "(B)가 가구점 장면이라 방 꾸미기를 결심한 (A) 다음에 곧장 붙이면 '결심 → 쇼핑'이 매끄러워 보인다",
-     "how_to_reject": "「단락 첫 인물·물건이 앞에서 소개됐는가?」로 보면, (B) 안의 대사 yesterday our room was… 이 (A)의 첫날을 '어제'로 되받는다"
+     "how_to_reject": "「단락 첫 인물·물건이 앞에서 소개됐는가?」로 보면, (B) 안의 대사 yesterday our room was… 가 (A)의 첫날을 '어제'로 되받으므로 (B)는 이튿날 장면이다. 그래서 받을 말이 앞에 없는 이 차례는 이어지지 않아 거른다."
     },
     {
      "n": 2,
      "trap": "덩이 가르기",
      "verdict": "distractor",
      "why_tempting": "(C)를 첫 자리에 놓는 것까지는 that night 로 맞고, 그다음 (B)의 가구점이 방 꾸미기와 소재가 같아 이어지는 듯 보인다",
-     "how_to_reject": "「반드시 붙어야 할 두 문장 사이를 다른 단락이 가르는가?」로 보면, (B)에서 사는 물건은 탁자인데 탁자를 사기로 정한 문장은 (D) 끝 decided to go shopping… 이다."
+     "how_to_reject": "「반드시 붙어야 할 두 문장 사이를 다른 단락이 가르는가?」로 보면, (B)에서 사는 물건은 탁자인데 탁자를 사기로 정한 문장은 (D) 끝 decided to go shopping… 이다. 그래서 붙어야 할 두 문장을 가르는 이 차례는 거른다."
     },
     {
      "n": 3,
@@ -1380,14 +1380,14 @@
      "trap": "받을 말 없이 잇기",
      "verdict": "distractor",
      "why_tempting": "(D)가 빈 공간을 발견하고 탁자를 떠올리는 장면이라 방 꾸미기의 출발점처럼 읽힌다",
-     "how_to_reject": "「단락 첫 인물·물건이 앞에서 소개됐는가?」로 보면, (D) 첫머리 After changing the place… 의 the sofa 는 정관사이고 옮김이 이미 끝났음을 전제한다."
+     "how_to_reject": "「단락 첫 인물·물건이 앞에서 소개됐는가?」로 보면, (D) 첫머리 After changing the place… 의 the sofa 는 정관사이고 옮김이 이미 끝났음을 전제한다. 그래서 받을 말이 앞에 없는 이 차례는 이어지지 않아 거른다."
     },
     {
      "n": 5,
      "trap": "차례 거꾸로 놓기",
      "verdict": "distractor",
      "why_tempting": "(D) 다음에 (C)를 두면 '공간이 생김 → 가구 재배치'라는 순서가 상식적으로 그럴듯하게 들린다",
-     "how_to_reject": "「두 단락을 맞바꾸면 반응이 계기보다 먼저 오는가?」로 보면, (C) 첫 문장 Noah hardly slept that night 은 (A) 끝의 the next day 예고를 받는 첫날 밤이라 세 문단 중 가장 앞이다."
+     "how_to_reject": "「두 단락을 맞바꾸면 반응이 계기보다 먼저 오는가?」로 보면, (C) 첫 문장 Noah hardly slept that night 은 (A) 끝의 the next day 예고를 받는 첫날 밤이라 세 문단 중 가장 앞이다. 그래서 앞뒤가 뒤집힌 이 차례는 이어지지 않아 거른다."
     }
    ],
    "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-ORDER"
@@ -1426,28 +1426,28 @@
      "trap": "받을 말 없이 잇기",
      "verdict": "distractor",
      "why_tempting": "9번 문장 Don’t lose hope yet! 이 격려라서, 8번 문장 Your dream’s finally come true! 뒤에 붙여도 들뜬 대화가 이어지는 듯 들린다.",
-     "how_to_reject": "「단락 첫 인물·물건이 앞에서 소개됐는가?」로 보면, 9번 문장의 「아직 희망을 잃지 마」는 희망이 꺾인 뒤에만 쓰는 말인데, 꺾이는 장면은 29~30번 문장 Sunflowers isn’t here! ..."
+     "how_to_reject": "「단락 첫 인물·물건이 앞에서 소개됐는가?」로 보면, 9번 문장의 「아직 희망을 잃지 마」는 희망이 꺾인 뒤에만 쓰는 말인데, 꺾이는 장면은 29~30번 문장에 있고 (A) 끝은 기쁨이다. 그래서 받을 말이 앞에 없는 이 차례는 이어지지 않아 거른다."
     },
     {
      "n": 2,
      "trap": "차례 거꾸로 놓기",
      "verdict": "distractor",
      "why_tempting": "(C) 22번 문장의 However 가 앞 내용을 꺾는 표지라, (A)의 기대 바로 뒤에 놓아도 반전이 성립하는 것처럼 보인다.",
-     "how_to_reject": "「두 단락을 맞바꾸면 반응이 계기보다 먼저 오는가?」로 보면, 22번 문장 after searching all the exhibition rooms 는 이미 미술관 안을 다"
+     "how_to_reject": "「두 단락을 맞바꾸면 반응이 계기보다 먼저 오는가?」로 보면, 22번 문장 after searching all the exhibition rooms 는 미술관을 다 돌아본 뒤인데, 입장은 (D)의 32번 문장에 있다. 그래서 앞뒤가 뒤집힌 이 차례는 이어지지 않아 거른다."
     },
     {
      "n": 3,
      "trap": "받을 말 없이 잇기",
      "verdict": "distractor",
      "why_tempting": "(C)에서 그림을 못 찾은 뒤 (D)에서 다시 미술관에 들어가 다른 그림을 보는 것으로 읽으면 장면이 이어지는 듯 보인다.",
-     "how_to_reject": "「단락 첫 인물·물건이 앞에서 소개됐는가?」로 보면, 32번 문장 Upon entering 은 미술관에 처음 들어가는 순간이고, 22번 문장은 모든 전시실을 다"
+     "how_to_reject": "「단락 첫 인물·물건이 앞에서 소개됐는가?」로 보면, 32번 문장 Upon entering 은 미술관에 처음 들어가는 순간이고, 22번 문장은 모든 전시실을 다 본 뒤다. 그래서 받을 말이 앞에 없는 이 차례는 이어지지 않아 거른다."
     },
     {
      "n": 4,
      "trap": "겉모양으로 낚기",
      "verdict": "distractor",
      "why_tempting": "(D)가 첫 자리라는 것은 32번 문장의 Upon entering 으로 잡히고, (D)와 (B)에 Sunflowers 가 함께 나와 두 문단이 바로 이어지는 듯 보인다.",
-     "how_to_reject": "「겹치는 낱말이 두 자리에서 같은 일을 하는가?」로 보면, 10번 문장 the special exhibition 은 정관사구라 앞에 특별전이 소개돼야 하는데, 그 소개는 30번 문장 a special exhibition(C)에만 있다."
+     "how_to_reject": "「겹치는 낱말이 두 자리에서 같은 일을 하는가?」로 보면, 10번 문장 the special exhibition 은 정관사구라 앞에 특별전이 소개돼야 하는데, 그 소개는 30번 문장 a special exhibition(C)에만 있다. 그래서 겹치는 낱말은 이을 근거가 못 되어 이 차례는 거른다."
     },
     {
      "n": 5,
@@ -1503,7 +1503,7 @@
      "trap": "차례 거꾸로 놓기",
      "verdict": "distractor",
      "why_tempting": "(A)에서 Ellen 이 과제를 끝내야 한다고 말했으므로(2번 문장), 과제를 하는 (B)의 카페 장면이 곧장 이어지는 것처럼 보인다.",
-     "how_to_reject": "「두 단락을 맞바꾸면 반응이 계기보다 먼저 오는가?」로 보면, 14번 문장에서 두고 나온 것은 the shoe bag 인데, 그 신발은 18번 문장(C)에서 산다."
+     "how_to_reject": "「두 단락을 맞바꾸면 반응이 계기보다 먼저 오는가?」로 보면, 14번 문장에서 두고 나온 것은 the shoe bag 인데, 그 신발은 18번 문장(C)에서 산다. 그래서 앞뒤가 뒤집힌 이 차례는 이어지지 않아 거른다."
     },
     {
      "n": 2,
@@ -1526,21 +1526,21 @@
      "trap": "덩이 가르기",
      "verdict": "distractor",
      "why_tempting": "(C)가 (A) 뒤라는 것까지는 맞고, (C)에서 선물을 산 뒤 (D)의 「선물」 이야기가 곧바로 오면 선물이라는 화제가 이어지는 듯 보인다.",
-     "how_to_reject": "「반드시 붙어야 할 두 문장 사이를 다른 단락이 가르는가?」로 보면, 20번 문장은 선물이 없어진 것을 귀가 후 알아차리는데, 선물을 잃어버리는 장면(14번 문장 leaving the shoe bag behind)은 (B)에 있다."
+     "how_to_reject": "「반드시 붙어야 할 두 문장 사이를 다른 단락이 가르는가?」로 보면, 20번 문장은 선물이 없어진 것을 귀가 후 알아차리는데, 선물을 잃어버리는 장면(14번 문장 leaving the shoe bag behind)은 (B)에 있다. 그래서 붙어야 할 두 문장을 가르는 이 차례는 거른다."
     },
     {
      "n": 4,
      "trap": "받을 말 없이 잇기",
      "verdict": "distractor",
      "why_tempting": "(D)의 엄마와의 대화(22번 문장)가 (A)의 엄마와의 대화에 이어지는 것처럼 보이고, 둘 다",
-     "how_to_reject": "「단락 첫 인물·물건이 앞에서 소개됐는가?」로 보면, 20번 문장의 the gift for her father 는 이미 산 선물을 가리키는데, 선물을 고르고 사는 것은 16~18번 문장(C)이다."
+     "how_to_reject": "「단락 첫 인물·물건이 앞에서 소개됐는가?」로 보면, 20번 문장의 the gift for her father 는 이미 산 선물을 가리키는데, 선물을 고르고 사는 것은 16~18번 문장(C)이다. 그래서 받을 말이 앞에 없는 이 차례는 이어지지 않아 거른다."
     },
     {
      "n": 5,
      "trap": "겉모양으로 낚기",
      "verdict": "distractor",
      "why_tempting": "20번 문장 It must be in the cafe 와 (C) 19번 문장의 in the cafe 가 겹쳐, (D) 뒤에 (C)·(B)를 두어도 카페라는 장소로 이어지는 듯 보인다.",
-     "how_to_reject": "「겹치는 낱말이 두 자리에서 같은 일을 하는가?」로 보면, 20번 문장의 카페는 가방을 두고 온 장소로 되돌아보는 것이고, 19번 문장의 카페는 앞으로 갈 곳이다."
+     "how_to_reject": "「겹치는 낱말이 두 자리에서 같은 일을 하는가?」로 보면, 20번 문장의 카페는 가방을 두고 온 장소로 되돌아보는 것이고, 19번 문장의 카페는 앞으로 갈 곳이다. 그래서 겹치는 낱말은 이을 근거가 못 되어 이 차례는 거른다."
     }
    ],
    "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-ORDER"
@@ -1579,28 +1579,28 @@
      "trap": "차례 거꾸로 놓기",
      "verdict": "distractor",
      "why_tempting": "3번 문장이 옷을 사는 이유를 「the performance」라고 밝혀, 공연 장면인 (B)를 (A) 바로 뒤에 놓으면 목적이 곧장 달성되는 것처럼 읽힌다.",
-     "how_to_reject": "「두 단락을 맞바꾸면 반응이 계기보다 먼저 오는가?」로 보면, (B)의 11~13번 문장은 공연 그 자체인데, 그 공연을 위해 입을 옷은 30번 문장에서야 산다."
+     "how_to_reject": "「두 단락을 맞바꾸면 반응이 계기보다 먼저 오는가?」로 보면, (B)의 11~13번 문장은 공연 그 자체인데, 그 공연을 위해 입을 옷은 30번 문장에서야 산다. 그래서 앞뒤가 뒤집힌 이 차례는 이어지지 않아 거른다."
     },
     {
      "n": 2,
      "trap": "받을 말 없이 잇기",
      "verdict": "distractor",
      "why_tempting": "(A)가 8번 문장에서 쇼핑센터 안으로 들어가며 끝나고, (C)도 건물에 도착하는 장면(arrived at the concert hall)으로 시작해 장소 이동이 이어지는 듯 보인다.",
-     "how_to_reject": "「단락 첫 인물·물건이 앞에서 소개됐는가?」로 보면, 19번 문장의 his new clothes 는 이미 생긴 새 옷을 가리키는데, 옷이 처음 생기는 곳은 30번 문장 Garcia bought the recommended clothes 다."
+     "how_to_reject": "「단락 첫 인물·물건이 앞에서 소개됐는가?」로 보면, 19번 문장의 his new clothes 는 이미 생긴 새 옷을 가리키는데, 옷이 처음 생기는 곳은 30번 문장 Garcia bought the recommended clothes 다. 그래서 받을 말이 앞에 없는 이 차례는 이어지지 않아 거른다."
     },
     {
      "n": 3,
      "trap": "덩이 가르기",
      "verdict": "distractor",
      "why_tempting": "리허설(C) → 쇼핑(D) → 공연(B)도 마지막이 공연이라 큰 줄기는 맞아 보이고, (C) 23번 문장에서 기분이 나아진 뒤 옷을 고르러 가는 장면으로 읽을 수도 있다.",
-     "how_to_reject": "「반드시 붙어야 할 두 문장 사이를 다른 단락이 가르는가?」로 보면, 30번 문장 Maybe I’ll wear these… 는 리허설을 아직 오지 않은 일로 말하고, 19번 문장은 그 새 옷을 입고 리허설에 도착한다."
+     "how_to_reject": "「반드시 붙어야 할 두 문장 사이를 다른 단락이 가르는가?」로 보면, 30번 문장 Maybe I’ll wear these… 는 리허설을 아직 오지 않은 일로 말하고, 19번 문장은 그 새 옷을 입고 리허설에 도착한다. 그래서 붙어야 할 두 문장을 가르는 이 차례는 거른다."
     },
     {
      "n": 4,
      "trap": "차례 거꾸로 놓기",
      "verdict": "distractor",
      "why_tempting": "(D)의 구매 뒤에 (B)의 공연을 두면 「옷 준비 → 무대」가 곧바로 이어지고, (C)의 리허설은 뒤에 붙여도 될 장면처럼 보인다.",
-     "how_to_reject": "「두 단락을 맞바꾸면 반응이 계기보다 먼저 오는가?」로 보면, 20번 문장에서 Garcia 는 how many people would be there 를 떠올리며 긴장한다"
+     "how_to_reject": "「두 단락을 맞바꾸면 반응이 계기보다 먼저 오는가?」로 보면, 20번 문장에서 Garcia 가 관객을 떠올리며 긴장하는 것은 아직 오지 않은 미래의 일이고, 관객이 실제로 환호하는 것은 (B)다. 그래서 앞뒤가 뒤집힌 이 차례는 이어지지 않아 거른다."
     },
     {
      "n": 5,
@@ -1657,7 +1657,7 @@
      "verdict": "distractor",
      "lure_quote": "If you pick it up today from Edincester Heights",
      "why_tempting": "(A)의 공고가 'pick it up today…로 끝나므로 건물에 도착한 (B)가 곧장 이어지는 듯 보인다.",
-     "how_to_reject": "「단락 첫 인물·물건이 앞에서 소개됐는가?」로 보면, (B)에서 Helen은 'You must be Julia!'라고 이름을 부르는데, Julia라는 이름이 처음 나오는 곳은 (C)의 'my housemate Julia can…이다."
+     "how_to_reject": "「단락 첫 인물·물건이 앞에서 소개됐는가?」로 보면, (B)에서 Helen은 'You must be Julia!'라고 이름을 부르는데, Julia라는 이름이 처음 나오는 곳은 (C)의 'my housemate Julia can…이다. 그래서 받을 말이 앞에 없는 이 차례는 이어지지 않아 거른다."
     },
     {
      "n": 2,
@@ -1670,7 +1670,7 @@
      "verdict": "distractor",
      "lure_quote": "If it works for your schedule, I can be there in 10 minutes!",
      "why_tempting": "(C)에서 메시지를 주고받았으니 곧바로 감탄하며 감사하는 (D)가 이어질 것 같고, (B)의 대면 장면은 뒤에 붙여도 될 듯하다.",
-     "how_to_reject": "「반드시 붙어야 할 두 문장 사이를 다른 단락이 가르는가?」로 보면, (D)의 첫 발화 'Yes, I'd love to!'는 무엇에 대한 수락인지가 (D) 안에 없다."
+     "how_to_reject": "「반드시 붙어야 할 두 문장 사이를 다른 단락이 가르는가?」로 보면, (D)의 첫 발화 'Yes, I'd love to!'는 무엇에 대한 수락인지가 (D) 안에 없다. 그래서 붙어야 할 두 문장을 가르는 이 차례는 거른다."
     },
     {
      "n": 4,
@@ -1678,7 +1678,7 @@
      "verdict": "distractor",
      "lure_quote": "Do you have any tips for keeping them in good shape?",
      "why_tempting": "(D)를 앞에 두면 Anna에 대한 감사·관리법 문답이 거래 초반의 대화처럼 읽힌다.",
-     "how_to_reject": "「두 단락을 맞바꾸면 반응이 계기보다 먼저 오는가?」로 보면, (D)의 끝 문장 'Helen said as she…는 대금 지급으로 거래를 닫는다."
+     "how_to_reject": "「두 단락을 맞바꾸면 반응이 계기보다 먼저 오는가?」로 보면, (D)의 끝 문장 'Helen said as she…는 대금 지급으로 거래를 닫는다. 그래서 앞뒤가 뒤집힌 이 차례는 이어지지 않아 거른다."
     },
     {
      "n": 5,
@@ -1686,7 +1686,7 @@
      "verdict": "distractor",
      "lure_quote": "which is half the market rate",
      "why_tempting": "(A) 공고의 'half the market rate'라는 가격 이야기가 (D)의 현금 지급과 곧바로 이어지는 것처럼 보인다.",
-     "how_to_reject": "「두 단락을 맞바꾸면 반응이 계기보다 먼저 오는가?」로 보면, (D)에서 Julia가 'Handing over the bag'으로 가방을 넘기는데, 그 가방은 (B)의 'the large paper bag…이다."
+     "how_to_reject": "「두 단락을 맞바꾸면 반응이 계기보다 먼저 오는가?」로 보면, (D)에서 Julia가 'Handing over the bag'으로 가방을 넘기는데, 그 가방은 (B)의 'the large paper bag…이다. 그래서 앞뒤가 뒤집힌 이 차례는 이어지지 않아 거른다."
     }
    ],
    "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-ORDER"
@@ -1726,7 +1726,7 @@
      "verdict": "distractor",
      "lure_quote": "Seeing her friend, Cathy rushed over in delight.",
      "why_tempting": "(A)가 만남 장면으로 끝나므로 두 사람이 함께 있는 (B)를 바로 이어 붙이고 싶어진다.",
-     "how_to_reject": "「두 단락을 맞바꾸면 반응이 계기보다 먼저 오는가?」로 보면, (B) 끝의 'As they walked out…는 시장을 나오며 하루를 닫는 문장이다."
+     "how_to_reject": "「두 단락을 맞바꾸면 반응이 계기보다 먼저 오는가?」로 보면, (B) 끝의 'As they walked out…는 시장을 나오며 하루를 닫는 문장이다. 그래서 앞뒤가 뒤집힌 이 차례는 이어지지 않아 거른다."
     },
     {
      "n": 2,
@@ -1734,7 +1734,7 @@
      "verdict": "distractor",
      "lure_quote": "Let me show you around. Are you ready?",
      "why_tempting": "(C)의 입장 장면 뒤에 (B)의 재회를 놓으면 '구경 → 대화'로 이어져 무난해 보이고, (D)는 복숭아 고르는 세부 장면이라 뒤에 붙여도 될 듯하다.",
-     "how_to_reject": "「단락 첫 인물·물건이 앞에서 소개됐는가?」로 보면, (B) 첫 문장의 'the bags of peaches'는 정관사인데, 봉지가 처음 생기는 문장은 (D) 끝의 'She bought two bags of peaches'다."
+     "how_to_reject": "「단락 첫 인물·물건이 앞에서 소개됐는가?」로 보면, (B) 첫 문장의 'the bags of peaches'는 정관사인데, 봉지가 처음 생기는 문장은 (D) 끝의 'She bought two bags of peaches'다. 그래서 받을 말이 앞에 없는 이 차례는 이어지지 않아 거른다."
     },
     {
      "n": 3,
@@ -1747,7 +1747,7 @@
      "verdict": "distractor",
      "lure_quote": "Cathy had never had a chance to buy freshly-picked fruits or vegetables",
      "why_tempting": "(A)에서 Cathy가 '갓 딴 과일을 사 본 적이 없다'고 했으므로 과일을 고르는 (D)가 곧바로 이어질 것 같다.",
-     "how_to_reject": "「반드시 붙어야 할 두 문장 사이를 다른 단락이 가르는가?」로 보면, (D) 첫 문장 'Wandering away from Laura'는 두 사람이 이미 떨어져 있음을 전제한다."
+     "how_to_reject": "「반드시 붙어야 할 두 문장 사이를 다른 단락이 가르는가?」로 보면, (D) 첫 문장 'Wandering away from Laura'는 두 사람이 이미 떨어져 있음을 전제한다. 그래서 붙어야 할 두 문장을 가르는 이 차례는 거른다."
     },
     {
      "n": 5,
@@ -1755,7 +1755,7 @@
      "verdict": "distractor",
      "lure_quote": "From a fruit stand, (d) she picked out some beautiful, ripe peaches",
      "why_tempting": "(A)의 'freshly-picked fruits or vegetables'와 (D)의 'ripe peaches'가 소재로 겹쳐 (D)를 첫 자리에 놓게 만든다.",
-     "how_to_reject": "「겹치는 낱말이 두 자리에서 같은 일을 하는가?」로 보면, (C) 첫 문장 'Entering the market'이 입장 시점을 못 박는다"
+     "how_to_reject": "「겹치는 낱말이 두 자리에서 같은 일을 하는가?」로 보면, (C) 첫 문장 Entering the market 이 입장 시점을 못 박아, 시장에 들어가기 전에 시장 안 매대를 지날 수 없다. 그래서 겹치는 낱말은 이을 근거가 못 되어 이 차례는 거른다."
     }
    ],
    "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-ORDER"
@@ -1795,7 +1795,7 @@
      "verdict": "distractor",
      "lure_quote": "Several hours later, Mike’s favorite team hit a home run",
      "why_tempting": "(B)의 'Several hours later'가 (A)의 '차 안' 장면에서 몇 시간 뒤로 자연스럽게 읽힌다.",
-     "how_to_reject": "「두 단락을 맞바꾸면 반응이 계기보다 먼저 오는가?」로 보면, (B) 끝의 'He couldn't wait for…은 하루를 총평하는 결말이고, 'showed her the ball he caught'는 아직 일어나지 않은 사건을 정관사로 받는다."
+     "how_to_reject": "「두 단락을 맞바꾸면 반응이 계기보다 먼저 오는가?」로 보면, (B) 끝의 'He couldn't wait for…은 하루를 총평하는 결말이고, 'showed her the ball he caught'는 아직 일어나지 않은 사건을 정관사로 받는다. 그래서 앞뒤가 뒤집힌 이 차례는 이어지지 않아 거른다."
     },
     {
      "n": 2,
@@ -1803,7 +1803,7 @@
      "verdict": "distractor",
      "lure_quote": "As the players ran onto the field, Mike and his dad cheered",
      "why_tempting": "(C) 입장 장면 뒤에 '몇 시간 뒤 경기가 끝났다'는 (B)를 붙이면 시간 표지가 순조로워 보이고, (D)는 명장면 회상처럼 뒤에 붙여도 될 듯하다.",
-     "how_to_reject": "「두 단락을 맞바꾸면 반응이 계기보다 먼저 오는가?」로 보면, (D)의 'Both teams kept scoring…는 경기 진행 중 서술인데 (B)에서 이미 'won the game'으로 경기가 끝났다."
+     "how_to_reject": "「두 단락을 맞바꾸면 반응이 계기보다 먼저 오는가?」로 보면, (D)의 'Both teams kept scoring…는 경기 진행 중 서술인데 (B)에서 이미 'won the game'으로 경기가 끝났다. 그래서 앞뒤가 뒤집힌 이 차례는 이어지지 않아 거른다."
     },
     {
      "n": 3,
@@ -1816,7 +1816,7 @@
      "verdict": "distractor",
      "lure_quote": "Just in case a fly ball comes our way.",
      "why_tempting": "(A)의 glove·fly ball 예고가 (D)의 'high fly ball'·'his glove'로 그대로 회수되어 (D)가 (A) 바로 뒤로 보인다.",
-     "how_to_reject": "「단락 첫 인물·물건이 앞에서 소개됐는가?」로 보면, (D) 첫 문장의 'it was Chavez's turn to hit'는 Chavez를 이미 아는 사람으로 부르는데, Chavez가 처음 소개되는 곳은 (C)의 'Look, it's Chavez, your favorite player!'다."
+     "how_to_reject": "「단락 첫 인물·물건이 앞에서 소개됐는가?」로 보면, (D) 첫 문장의 'it was Chavez's turn to hit'는 Chavez를 이미 아는 사람으로 부르는데, Chavez가 처음 소개되는 곳은 (C)의 'Look, it's Chavez, your favorite player!'다. 그래서 받을 말이 앞에 없는 이 차례는 이어지지 않아 거른다."
     },
     {
      "n": 5,
@@ -1824,7 +1824,7 @@
      "verdict": "distractor",
      "lure_quote": "He hit a high fly ball into the stands.",
      "why_tempting": "겹치는 낱말이 가장 많은 (D)를 앞에 놓고 (C)의 입장 장면을 그 뒤에 두면 '경기장 묘사 → 귀가'로 마무리가 그럴듯하다.",
-     "how_to_reject": "「겹치는 낱말이 두 자리에서 같은 일을 하는가?」로 보면, (C)의 'As soon as they…가 첫 투구를 알린다"
+     "how_to_reject": "「겹치는 낱말이 두 자리에서 같은 일을 하는가?」로 보면, (C)의 As soon as they sat… 문장이 첫 투구를 알리므로, 첫 투구 전에 타석이 올 수 없다. 그래서 겹치는 낱말은 이을 근거가 못 되어 이 차례는 거른다."
     }
    ],
    "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-ORDER"
@@ -1863,14 +1863,14 @@
      "trap": "차례 거꾸로 놓기",
      "verdict": "distractor",
      "why_tempting": "(A)가 노파를 만난 장면으로 끝나므로 '다음 날 다시 만났다'는 (B)가 자연스러운 후속처럼 읽힌다.",
-     "how_to_reject": "「두 단락을 맞바꾸면 반응이 계기보다 먼저 오는가?」로 보면, (B) 첫 문장 'The following day they…와 (D)·(C)가 모두 첫날 장면임을 본다"
+     "how_to_reject": "「두 단락을 맞바꾸면 반응이 계기보다 먼저 오는가?」로 보면, (B) 첫 문장 The following day 는 이튿날인데 (D)·(C)는 모두 첫날 장면이다. 그래서 앞뒤가 뒤집힌 이 차례는 이어지지 않아 거른다."
     },
     {
      "n": 2,
      "trap": "덩이 가르기",
      "verdict": "distractor",
      "why_tempting": "(C) 첫 문장 'The old woman asked…가 노파의 발화라, (A) 끝에서 다가간 Sally에게 건네는 첫마디처럼 보인다.",
-     "how_to_reject": "「반드시 붙어야 할 두 문장 사이를 다른 단락이 가르는가?」로 보면, (D)의 'Hello! Are you going to…?'가 노파가 고개를 들고 처음 거는 말이고, Sally의 'Oh sorry I was…가 그 응답이다."
+     "how_to_reject": "「반드시 붙어야 할 두 문장 사이를 다른 단락이 가르는가?」로 보면, (D)의 'Hello! Are you going to…?'가 노파가 고개를 들고 처음 거는 말이고, Sally의 'Oh sorry I was…가 그 응답이다. 그래서 붙어야 할 두 문장을 가르는 이 차례는 거른다."
     },
     {
      "n": 3,
@@ -1878,7 +1878,7 @@
      "verdict": "distractor",
      "lure_quote": "The old woman winked, handed the violin to Sally",
      "why_tempting": "(A)의 violin·music·old woman이 (C)에 그대로 다시 나와 겹치는 낱말이 가장 많은 단락이 (C)로 보인다.",
-     "how_to_reject": "「겹치는 낱말이 두 자리에서 같은 일을 하는가?」로 보면, 겹치는 낱말은 네 단락 전부에 있어 변별력이 없다."
+     "how_to_reject": "「겹치는 낱말이 두 자리에서 같은 일을 하는가?」로 보면, 겹치는 낱말은 네 단락 전부에 있어 변별력이 없다. 그래서 겹치는 낱말은 이을 근거가 못 되어 이 차례는 거른다."
     },
     {
      "n": 4,
@@ -1886,7 +1886,7 @@
      "verdict": "distractor",
      "lure_quote": "The following day, they met at the same bench.",
      "why_tempting": "(D) 다음에 (B)를 놓으면 '만남 → 다음 날 레슨'이라는 큰 시간축은 맞아 보인다.",
-     "how_to_reject": "「반드시 붙어야 할 두 문장 사이를 다른 단락이 가르는가?」로 보면, (B)의 'Today is your first full lesson'은 (C)에서 Sally가 이미 바이올린을 받아 'The sound was rough'로 한 번 시도한 뒤라야 성립한다."
+     "how_to_reject": "「반드시 붙어야 할 두 문장 사이를 다른 단락이 가르는가?」로 보면, (B)의 'Today is your first full lesson'은 (C)에서 Sally가 이미 바이올린을 받아 'The sound was rough'로 한 번 시도한 뒤라야 성립한다. 그래서 붙어야 할 두 문장을 가르는 이 차례는 거른다."
     },
     {
      "n": 5,

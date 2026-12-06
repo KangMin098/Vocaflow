@@ -36,7 +36,7 @@
      "verdict": "distractor",
      "lure_quote": "he noticed a blind man trying to cross the street",
      "why_tempting": "① 앞에서 시각장애인이 길을 건너려는 것을 Tom이 알아차렸으므로 곧 도움 장면이 올 것 같다.",
-     "how_to_reject": "삽입문은 도움이 끝난 시점을 말한다."
+     "how_to_reject": "삽입문은 도움이 끝난 시점을 말한다. 그래서 앞뒤 차례가 뒤집히는 이 자리는 거른다."
     },
     {
      "n": 2,
@@ -44,7 +44,7 @@
      "verdict": "distractor",
      "lure_quote": "as he was not crossing at a crosswalk",
      "why_tempting": "② 앞뒤 모두 cross the street·crosswalk가 반복되어 삽입문의 cross the street와 맞물려 보인다.",
-     "how_to_reject": "「겹치는 낱말이 두 자리에서 같은 일을 하는가?」로 보면, ② 뒤 문장에서 Tom은 그제야 '도와드릴까요'라고 묻는다."
+     "how_to_reject": "「겹치는 낱말이 두 자리에서 같은 일을 하는가?」로 보면, ② 뒤 문장에서 Tom은 그제야 '도와드릴까요'라고 묻는다. 그래서 겹치는 낱말은 넣을 근거가 못 되어 이 자리는 거른다."
     },
     {
      "n": 3,
@@ -52,7 +52,7 @@
      "verdict": "distractor",
      "lure_quote": "so he asked the blind man if he would like help crossing the street",
      "why_tempting": "② 뒤에서 도움을 제안했으니 ③에서 '도움을 마쳤을 때'로 넘어가도 된다고 읽힌다.",
-     "how_to_reject": "「이 자리 앞뒤 문장이 이미 끊김 없이 이어지는가?」로 보면, ③ 뒤 문장이 'The blind man readily said yes'로 시작한다"
+     "how_to_reject": "「이 자리 앞뒤 문장이 이미 끊김 없이 이어지는가?」로 보면, ③ 뒤 문장 The blind man readily said yes 는 바로 앞 제안에 대한 응답이라 사이를 끊을 수 없고, 횡단도 그 뒤에야 서술된다. 그래서 이미 이어진 두 문장을 가르는 이 자리는 거른다."
     },
     {
      "n": 4,
@@ -65,7 +65,7 @@
      "verdict": "distractor",
      "lure_quote": "he saw another man sitting next to his book bag",
      "why_tempting": "⑤ 앞뒤에 bus stop bench와 book bag이 다",
-     "how_to_reject": "「주어진 문장의 지시어가 받는 대상이 이 자리 앞에 있는가?」로 보면, ⑤ 뒤 마지막 문장의 'the man'은 ④ 뒤 문장의 'another man'을 받는다."
+     "how_to_reject": "「주어진 문장의 지시어가 받는 대상이 이 자리 앞에 있는가?」로 보면, ⑤ 뒤 마지막 문장의 'the man'은 ④ 뒤 문장의 'another man'을 받는다. 그래서 받을 말이 앞에 없는 이 자리는 이어지지 않아 거른다."
     }
    ],
    "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-INSERT"
@@ -104,7 +104,7 @@
      "trap": "받을 말 없이 잇기",
      "verdict": "distractor",
      "why_tempting": "① 앞이 'Let's take the example….'라 전쟁 화제가 막 열렸고 삽입문도 전쟁 이야기라 곧바로 이어 보인다.",
-     "how_to_reject": "「주어진 문장의 지시어가 받는 대상이 이 자리 앞에 있는가?」로 보면, 삽입문은 So로 시작해 앞에 근거 진술을 요구한다."
+     "how_to_reject": "「주어진 문장의 지시어가 받는 대상이 이 자리 앞에 있는가?」로 보면, 삽입문은 So로 시작해 앞에 근거 진술을 요구한다. 그래서 받을 말이 앞에 없는 이 자리는 이어지지 않아 거른다."
     },
     {
      "n": 2,
@@ -116,21 +116,21 @@
      "trap": "덩이 가르기",
      "verdict": "distractor",
      "why_tempting": "③ 앞 문장이 언론의 감시 의무를 말해 삽입문의 responsibility to question everything과 내용이 겹친다.",
-     "how_to_reject": "「이 자리 앞뒤 문장이 이미 끊김 없이 이어지는가?」로 보면, ③ 뒤 문장은 'Otherwise, ...'로 시작해 바로 앞의 당위(should be providing scrutiny)가 지켜지지 않을 경우를 말한다."
+     "how_to_reject": "「이 자리 앞뒤 문장이 이미 끊김 없이 이어지는가?」로 보면, ③ 뒤 문장은 'Otherwise, ...'로 시작해 바로 앞의 당위(should be providing scrutiny)가 지켜지지 않을 경우를 말한다. 그래서 이미 이어진 두 문장을 가르는 이 자리는 거른다."
     },
     {
      "n": 4,
      "trap": "받을 말 없이 잇기",
      "verdict": "distractor",
      "why_tempting": "④ 뒤 문장의 'this crucial role'이 삽입문의 'responsibility to question everything'을 바로 받는 것처럼 보여 가장 그럴듯하다.",
-     "how_to_reject": "「주어진 문장의 지시어가 받는 대상이 이 자리 앞에 있는가?」로 보면, this crucial role은 ② 뒤·③ 뒤에서 이미 서술된 감시 역할을 받으므로 굳이 삽입문이 필요"
+     "how_to_reject": "「주어진 문장의 지시어가 받는 대상이 이 자리 앞에 있는가?」로 보면, this crucial role 은 ② 뒤·③ 뒤에서 이미 서술된 감시 역할을 받으므로 여기서는 삽입문이 필요 없고, 오히려 ② 뒤의 They 가 선행사를 못 얻는다. 그래서 받을 말이 앞에 없는 이 자리는 이어지지 않아 거른다."
     },
     {
      "n": 5,
      "trap": "차례 거꾸로 놓기",
      "verdict": "distractor",
      "why_tempting": "⑤ 뒤 마지막 문장이 미국 언론의 자백을 들어 언론 비판을 마무리하므로, 그 앞에 언론의 책무를 못 박아 두면 대비가 선명해 보인다.",
-     "how_to_reject": "⑤ 뒤 문장은 'Even the large ..."
+     "how_to_reject": "⑤ 뒤 Even the large ... 문장은 바로 앞 일반 진술의 구체 사례라, 그 사이에 당위 문장이 끼면 Even 이 강조할 앞 진술을 잃는다. 그래서 앞뒤 차례가 뒤집히는 이 자리는 거른다."
     }
    ],
    "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-INSERT"
@@ -169,14 +169,14 @@
      "trap": "차례 거꾸로 놓기",
      "verdict": "distractor",
      "why_tempting": "① 앞에서 연구자들이 외부 단서 가설을 제시했으므로 곧바로 연구자의 조작 설명이 올 것 같다.",
-     "how_to_reject": "① 뒤 문장이 'For their experiments they took 15-year-old nymphs ...'로 실험을 도입한다."
+     "how_to_reject": "① 뒤 문장이 'For their experiments they took 15-year-old nymphs ...'로 실험을 도입한다. 그래서 앞뒤 차례가 뒤집히는 이 자리는 거른다."
     },
     {
      "n": 2,
      "trap": "차례 거꾸로 놓기",
      "verdict": "distractor",
      "why_tempting": "② 앞 문장에 사육장으로 옮겼다는 조작이 나와 'made this happen'이 그 조치를 가리키는 듯 보인다.",
-     "how_to_reject": "삽입문의 'made this happen'이 받아야 할 것은 이미 일어난 결과인데, ② 앞에는 '15년생 애벌레를 사육장으로 옮겼다'는 준비만 있다."
+     "how_to_reject": "삽입문의 'made this happen'이 받아야 할 것은 이미 일어난 결과인데, ② 앞에는 '15년생 애벌레를 사육장으로 옮겼다'는 준비만 있다. 그래서 앞뒤 차례가 뒤집히는 이 자리는 거른다."
     },
     {
      "n": 3,
@@ -195,14 +195,14 @@
      "trap": "받을 말 없이 잇기",
      "verdict": "distractor",
      "why_tempting": "④ 앞 문장에 the trees가 나와 삽입문의 peach trees와 낱말이 맞물린다.",
-     "how_to_reject": "「주어진 문장의 지시어가 받는 대상이 이 자리 앞에 있는가?」로 보면, ④ 앞 문장이 이미 'By doing this'로 시작한다."
+     "how_to_reject": "「주어진 문장의 지시어가 받는 대상이 이 자리 앞에 있는가?」로 보면, ④ 앞 문장이 이미 'By doing this'로 시작한다. 그래서 받을 말이 앞에 없는 이 자리는 이어지지 않아 거른다."
     },
     {
      "n": 5,
      "trap": "겉모양으로 낚기",
      "verdict": "distractor",
      "why_tempting": "⑤ 앞 문장의 'the sap that the…과 삽입문의 'the insects fed'가 같은 동사 feed를 써서 두 문장이 맞물려 보인다.",
-     "how_to_reject": "「겹치는 낱말이 두 자리에서 같은 일을 하는가?」로 보면, ⑤ 뒤 마지막 문장은 'So it seems that….'로 바로 앞 문장(개화와 아미노산 최고점의 일치)을 근거로 받는다."
+     "how_to_reject": "「겹치는 낱말이 두 자리에서 같은 일을 하는가?」로 보면, ⑤ 뒤 마지막 문장은 'So it seems that….'로 바로 앞 문장(개화와 아미노산 최고점의 일치)을 근거로 받는다. 그래서 겹치는 낱말은 넣을 근거가 못 되어 이 자리는 거른다."
     }
    ],
    "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-INSERT"
@@ -242,7 +242,7 @@
      "verdict": "distractor",
      "lure_quote": "asked them to act like extroverts while pretending to teach",
      "why_tempting": "① 앞 문장에서 내향인들에게 외향인 연기를 시켰으므로 'those fake extroverts'가 가리킬 대상이 막 생겼다.",
-     "how_to_reject": "「주어진 문장의 지시어가 받는 대상이 이 자리 앞에 있는가?」로 보면, also는 앞에 이미 다른 측정·평가 행위가 있어야 쓰인다."
+     "how_to_reject": "「주어진 문장의 지시어가 받는 대상이 이 자리 앞에 있는가?」로 보면, also는 앞에 이미 다른 측정·평가 행위가 있어야 쓰인다. 그래서 받을 말이 앞에 없는 이 자리는 이어지지 않아 거른다."
     },
     {
      "n": 2,
@@ -255,21 +255,21 @@
      "verdict": "distractor",
      "lure_quote": "Then Lippa did the same thing with actual extroverts and compared the results",
      "why_tempting": "③ 앞 'compared the results'와 삽입문의 rated가 둘 다",
-     "how_to_reject": "③ 앞 문장은 실제 외향인으로 넘어간 뒤(did the same thing…)다."
+     "how_to_reject": "③ 앞 문장은 실제 외향인으로 넘어간 뒤(did the same thing…)다. 그래서 앞뒤 차례가 뒤집히는 이 자리는 거른다."
     },
     {
      "n": 4,
      "trap": "겉모양으로 낚기",
      "verdict": "distractor",
      "why_tempting": "④ 앞 문장에 'some of the fake…이 있어 삽입문의 those fake extroverts와 낱말이 그대로 겹친다.",
-     "how_to_reject": "「겹치는 낱말이 두 자리에서 같은 일을 하는가?」로 보면, ④ 앞은 이미 결과 보고(He found that ...)이고 뒤는 해석(It seems that ...)이다."
+     "how_to_reject": "「겹치는 낱말이 두 자리에서 같은 일을 하는가?」로 보면, ④ 앞은 이미 결과 보고(He found that ...)이고 뒤는 해석(It seems that ...)이다. 그래서 겹치는 낱말은 넣을 근거가 못 되어 이 자리는 거른다."
     },
     {
      "n": 5,
      "trap": "차례 거꾸로 놓기",
      "verdict": "distractor",
      "why_tempting": "⑤ 뒤 마지막 문장이 보폭과 발화 시간을 다시 언급해 삽입문의 측정 항목과 겹쳐 보인다.",
-     "how_to_reject": "마지막 문장은 'Whether or not we're aware ...'로 우리 모두에 대한 일반화다."
+     "how_to_reject": "마지막 문장은 'Whether or not we're aware ...'로 우리 모두에 대한 일반화다. 그래서 앞뒤 차례가 뒤집히는 이 자리는 거른다."
     }
    ],
    "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-INSERT"
@@ -308,28 +308,28 @@
      "trap": "받을 말 없이 잇기",
      "verdict": "distractor",
      "why_tempting": "① 앞이 어른의 무한한 능력을 상상하던 이야기라 화제가 바뀌는 지점으로 보인다.",
-     "how_to_reject": "「주어진 문장의 지시어가 받는 대상이 이 자리 앞에 있는가?」로 보면, ① 뒤 4번 문장 'I think that's the same expectation ...'의 that은 2·3번 문장의 '어린 시절 어른에게 품은 기대'를 받는다."
+     "how_to_reject": "「주어진 문장의 지시어가 받는 대상이 이 자리 앞에 있는가?」로 보면, ① 뒤 4번 문장 'I think that's the same expectation ...'의 that은 2·3번 문장의 '어린 시절 어른에게 품은 기대'를 받는다. 그래서 받을 말이 앞에 없는 이 자리는 이어지지 않아 거른다."
     },
     {
      "n": 2,
      "trap": "겉모양으로 낚기",
      "verdict": "distractor",
      "why_tempting": "② 앞 문장에 dogs와 their ability to smell이 있어 삽입문의 dogs·noses와 낱말이 맞물린다.",
-     "how_to_reject": "「겹치는 낱말이 두 자리에서 같은 일을 하는가?」로 보면, ② 앞 4번 문장의 dogs·ability to smell은 삽입문의 dogs·noses와 낱말만 겹친다."
+     "how_to_reject": "「겹치는 낱말이 두 자리에서 같은 일을 하는가?」로 보면, ② 앞 4번 문장의 dogs·ability to smell은 삽입문의 dogs·noses와 낱말만 겹친다. 그래서 겹치는 낱말은 넣을 근거가 못 되어 이 자리는 거른다."
     },
     {
      "n": 3,
      "trap": "차례 거꾸로 놓기",
      "verdict": "distractor",
      "why_tempting": "삽입문이 '코 대신 눈을 썼다'이고 ③ 앞이 '개는 언제든 냄새를 맡을 수 있다고 우리는 가정한다'라 곧바로 반박하는 것처럼 읽힌다.",
-     "how_to_reject": "③ 자리 앞(2~5번 문장)에는 집에 들어오는 낯선 모습을 본 특정 개들이 없다"
+     "how_to_reject": "③ 자리 앞(2~5번 문장)에는 낯선 모습을 본 특정 개들이 없고, 그 개들은 7번 문장에서 처음 나와 these dogs 가 선행사보다 앞선다. 그래서 앞뒤 차례가 뒤집히는 이 자리는 거른다."
     },
     {
      "n": 4,
      "trap": "차례 거꾸로 놓기",
      "verdict": "distractor",
      "why_tempting": "④ 앞 6번 문장이 '한 번에 한 감각을 강화한다'로 끝나 삽입문의 '코 대신 눈'이 바로 그 예로 붙어 보인다",
-     "how_to_reject": "④ 자리에서 these dogs가 가리킬 개들은 아직 없다"
+     "how_to_reject": "④ 자리에서 these dogs 가 가리킬 개들은 아직 없고, 새 모습의 주인을 문 개들은 ④ 뒤 7번 문장에서 비로소 나온다. 그래서 앞뒤 차례가 뒤집히는 이 자리는 거른다."
     },
     {
      "n": 5,
@@ -380,14 +380,14 @@
      "trap": "받을 말 없이 잇기",
      "verdict": "distractor",
      "why_tempting": "① 뒤 문장이 'This is not to….'이라 'in itself'와 'per se'가 겹쳐 보이고, 양보로 넘어가는 지점 같다.",
-     "how_to_reject": "「주어진 문장의 지시어가 받는 대상이 이 자리 앞에 있는가?」로 보면, ① 앞은 '수단과 목적을 혼동한다'는 부정적 진술이다."
+     "how_to_reject": "「주어진 문장의 지시어가 받는 대상이 이 자리 앞에 있는가?」로 보면, ① 앞은 '수단과 목적을 혼동한다'는 부정적 진술이다. 그래서 받을 말이 앞에 없는 이 자리는 이어지지 않아 거른다."
     },
     {
      "n": 2,
      "trap": "겉모양으로 낚기",
      "verdict": "distractor",
      "why_tempting": "'This is not to say ...",
-     "how_to_reject": "「겹치는 낱말이 두 자리에서 같은 일을 하는가?」로 보면, ② 뒤부터 ④까지가 'Material prosperity can help ..."
+     "how_to_reject": "「겹치는 낱말이 두 자리에서 같은 일을 하는가?」로 보면, ② 뒤부터 ④까지는 Material prosperity can help 로 시작하는 이점 열거라, 여기서 뒤집으면 그 열거가 근거 없이 이어진다. 그래서 겹치는 낱말은 넣을 근거가 못 되어 이 자리는 거른다."
     },
     {
      "n": 3,
@@ -395,14 +395,14 @@
      "verdict": "distractor",
      "lure_quote": "Material prosperity can help individuals, as well as society",
      "why_tempting": "③ 앞 문장이 '물질적 번영이 더 높은 행복에 이르게 도울 수 있다'로 긍정 진술이라 Even so가 받을 대상이 생긴 것처럼 보인다.",
-     "how_to_reject": "「이 자리 앞뒤 문장이 이미 끊김 없이 이어지는가?」로 보면, ③ 뒤 'Financial security can liberate us ...'와 그다음 'Moreover, ...'는 같은 열거의 2·3번 항목이다."
+     "how_to_reject": "「이 자리 앞뒤 문장이 이미 끊김 없이 이어지는가?」로 보면, ③ 뒤 'Financial security can liberate us ...'와 그다음 'Moreover, ...'는 같은 열거의 2·3번 항목이다. 그래서 이미 이어진 두 문장을 가르는 이 자리는 거른다."
     },
     {
      "n": 4,
      "trap": "덩이 가르기",
      "verdict": "distractor",
      "why_tempting": "④ 앞까지 이점이 둘 쌓여 양보의 근거가 충분해 보이고, 자리도 결말에 가깝다.",
-     "how_to_reject": "「이 자리 앞뒤 문장이 이미 끊김 없이 이어지는가?」로 보면, ④ 뒤 문장은 'Moreover, ...'로 시작한다."
+     "how_to_reject": "「이 자리 앞뒤 문장이 이미 끊김 없이 이어지는가?」로 보면, ④ 뒤 문장은 'Moreover, ...'로 시작한다. 그래서 이미 이어진 두 문장을 가르는 이 자리는 거른다."
     },
     {
      "n": 5,
@@ -453,7 +453,7 @@
      "trap": "겉모양으로 낚기",
      "verdict": "distractor",
      "why_tempting": "① 바로 앞 문장이 'begin reports and papers…로 끝나고 주어진 문장도 'readers of reports and papers'로 시작해 같은 낱말이 맞물려 보인다.",
-     "how_to_reject": "「겹치는 낱말이 두 자리에서 같은 일을 하는가?」로 보면, ① 뒤 5번 문장 'Usually, this is tactically weak.'의 this는 4번 문장의 '이전 연구 개관으로 보고서를 시작하는 관행'을 받는다."
+     "how_to_reject": "「겹치는 낱말이 두 자리에서 같은 일을 하는가?」로 보면, ① 뒤 5번 문장 'Usually, this is tactically weak.'의 this는 4번 문장의 '이전 연구 개관으로 보고서를 시작하는 관행'을 받는다. 그래서 겹치는 낱말은 넣을 근거가 못 되어 이 자리는 거른다."
     },
     {
      "n": 2,
@@ -472,21 +472,21 @@
      "trap": "덩이 가르기",
      "verdict": "distractor",
      "why_tempting": "③ 뒤 7번 문장에도 'The interesting thing for them'처럼 them이 있어, 독자 소개가 그 앞에 오면 them이 해결된다고 생각하게 된다.",
-     "how_to_reject": "「이 자리 앞뒤 문장이 이미 끊김 없이 이어지는가?」로 보면, ③ 자리에 넣으면 6번 문장 'Therefore, to rehearse to them ...'이 주어진 문장보다"
+     "how_to_reject": "「이 자리 앞뒤 문장이 이미 끊김 없이 이어지는가?」로 보면, ③ 자리에 넣으면 6번 문장의 Therefore 가 주어진 문장보다 앞에 남아, 전제 없이 결론을 내리고 them 도 받을 대상이 없다. 그래서 이미 이어진 두 문장을 가르는 이 자리는 거른다."
     },
     {
      "n": 4,
      "trap": "받을 말 없이 잇기",
      "verdict": "distractor",
      "why_tempting": "④ 뒤 'So it is usually….'이 결론처럼 보여, 그 앞에 독자 전제를 두면 결론이 완성된다고 읽힌다.",
-     "how_to_reject": "「주어진 문장의 지시어가 받는 대상이 이 자리 앞에 있는가?」로 보면, ④ 뒤 8번 문장의 'those pieces of information'은 7번 문장의 'the new information ─ the new findings and conclusions'를 받는다."
+     "how_to_reject": "「주어진 문장의 지시어가 받는 대상이 이 자리 앞에 있는가?」로 보면, ④ 뒤 8번 문장의 'those pieces of information'은 7번 문장의 'the new information ─ the new findings and conclusions'를 받는다. 그래서 받을 말이 앞에 없는 이 자리는 이어지지 않아 거른다."
     },
     {
      "n": 5,
      "trap": "차례 거꾸로 놓기",
      "verdict": "distractor",
      "why_tempting": "주어진 문장이 일반론이라 마무리로 붙여도 어색하지 않게 들린다.",
-     "how_to_reject": "⑤ 뒤 9번 문장 'To give a long… ...'은 8번 문장의 '새 정보로 시작하라'는 권고에 예외 조건을 다는 문장이다."
+     "how_to_reject": "⑤ 뒤 9번 문장 'To give a long… ...'은 8번 문장의 '새 정보로 시작하라'는 권고에 예외 조건을 다는 문장이다. 그래서 앞뒤 차례가 뒤집히는 이 자리는 거른다."
     }
    ],
    "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-INSERT"
@@ -526,14 +526,14 @@
      "verdict": "distractor",
      "lure_quote": "more expensive than old-fashioned stuff designed for an era of cheap energy",
      "why_tempting": "① 앞 문장이 '값비싼 에너지 효율 재화'를 말해 '시장이 알아서 하지 않는다'는 논지로 이어질 것 같다.",
-     "how_to_reject": "「이 자리 앞뒤 문장이 이미 끊김 없이 이어지는가?」로 보면, ① 뒤 문장이 'Another share will be invested ...'로 시작한다."
+     "how_to_reject": "「이 자리 앞뒤 문장이 이미 끊김 없이 이어지는가?」로 보면, ① 뒤 문장이 'Another share will be invested ...'로 시작한다. 그래서 이미 이어진 두 문장을 가르는 이 자리는 거른다."
     },
     {
      "n": 2,
      "trap": "겉모양으로 낚기",
      "verdict": "distractor",
      "why_tempting": "주어진 문장의 'they will happen'을 앞 열거의 투자들로 받으면 되므로, investment·invested가 반복되는 이 자리도 자연스러워 보인다.",
-     "how_to_reject": "「겹치는 낱말이 두 자리에서 같은 일을 하는가?」로 보면, ② 뒤 'Some will go into ...'는 ①·②·③에 걸친 같은 열거의 세 번째 항목이다."
+     "how_to_reject": "「겹치는 낱말이 두 자리에서 같은 일을 하는가?」로 보면, ② 뒤 'Some will go into ...'는 ①·②·③에 걸친 같은 열거의 세 번째 항목이다. 그래서 겹치는 낱말은 넣을 근거가 못 되어 이 자리는 거른다."
     },
     {
      "n": 3,
@@ -541,7 +541,7 @@
      "verdict": "distractor",
      "lure_quote": "even during the years before it becomes competitive",
      "why_tempting": "③ 앞 문장의 'even during the years…가 '시장 경쟁력이 없다",
-     "how_to_reject": "그 문장은 '경쟁력을 갖추기 전에도 투자된다'는 사실 서술일 뿐 '시장에 맡기면 안 된다'는 부정 진술이 아니다."
+     "how_to_reject": "그 문장은 '경쟁력을 갖추기 전에도 투자된다'는 사실 서술일 뿐 '시장에 맡기면 안 된다'는 부정 진술이 아니다. 그래서 지문 안에 근거가 없는 이 자리는 거른다."
     },
     {
      "n": 4,
@@ -549,7 +549,7 @@
      "verdict": "distractor",
      "lure_quote": "And a lot will go into repair of climate damage",
      "why_tempting": "④는 열거가 끝나는 자리라 화제 전환처럼 보이고, 'they'를 앞의 여러 투자로 받을 수 있어 가장 그럴듯하다.",
-     "how_to_reject": "「주어진 문장의 지시어가 받는 대상이 이 자리 앞에 있는가?」로 보면, 여기에 넣으면 Rather가 부정할 진술보다"
+     "how_to_reject": "「주어진 문장의 지시어가 받는 대상이 이 자리 앞에 있는가?」로 보면, 여기에 넣으면 삽입문이 Rather 가 부정할 진술보다 앞에 놓이고, 마지막 문장의 단수 It 도 선행사를 못 얻는다. 그래서 받을 말이 앞에 없는 이 자리는 이어지지 않아 거른다."
     },
     {
      "n": 5,
@@ -593,14 +593,14 @@
      "trap": "받을 말 없이 잇기",
      "verdict": "distractor",
      "why_tempting": "① 앞 문장이 구전은 한 사람이 기억할 수 있는 것으로 복잡성이 제한된다고 해서, 그 한계를 푸는 문자의 등장이 바로 이어질 것 같다.",
-     "how_to_reject": "「주어진 문장의 지시어가 받는 대상이 이 자리 앞에 있는가?」로 보면, ① 뒤 문장은 It also added a… 이고 It 은 ① 앞 문장의 구전을 받는다."
+     "how_to_reject": "「주어진 문장의 지시어가 받는 대상이 이 자리 앞에 있는가?」로 보면, ① 뒤 문장은 It also added a… 이고 It 은 ① 앞 문장의 구전을 받는다. 그래서 받을 말이 앞에 없는 이 자리는 이어지지 않아 거른다."
     },
     {
      "n": 2,
      "trap": "기타",
      "verdict": "distractor",
      "why_tempting": "② 앞 문장이 오류를 말하므로, 충실하게(with high fidelity) 퍼뜨린다는 주어진 문장이 대비되어 보인다.",
-     "how_to_reject": "② 뒤 문장 The spread of ideas… 은 앞 문장의 오류를 비유로 다시 설명하는 같은 묶음이다."
+     "how_to_reject": "② 뒤 문장 The spread of ideas… 은 앞 문장의 오류를 비유로 다시 설명하는 같은 묶음이다. 그래서 이 자리는 이어지지 않아 거른다."
     },
     {
      "n": 3,
@@ -619,7 +619,7 @@
      "trap": "차례 거꾸로 놓기",
      "verdict": "distractor",
      "why_tempting": "④ 앞 문장에 scroll or book by hand 가 있어 필사본을 말하는 주어진 문장과 낱말이 겹친다.",
-     "how_to_reject": "④ 뒤 문장 A well-trained monk could… 는 앞 문장의 시간 소요를 수치로 뒷받침한다."
+     "how_to_reject": "④ 뒤 문장 A well-trained monk could… 는 앞 문장의 시간 소요를 수치로 뒷받침한다. 그래서 앞뒤 차례가 뒤집히는 이 자리는 거른다."
     },
     {
      "n": 5,
@@ -627,7 +627,7 @@
      "verdict": "distractor",
      "lure_quote": "A well-trained monk could transcribe around four pages of text per day.",
      "why_tempting": "⑤ 뒤 문장이 인쇄기의 속도를 말하므로, 그 앞에서 필사 단계를 정리하는 문장이 오는 배열이 그럴듯하다.",
-     "how_to_reject": "「이 자리 앞뒤 문장이 이미 끊김 없이 이어지는가?」로 보면, ⑤ 앞 문장(수도사 하루 네 쪽)과 뒤 문장(인쇄기는 수천 배 빠르다)은 직접 비교 쌍이다."
+     "how_to_reject": "「이 자리 앞뒤 문장이 이미 끊김 없이 이어지는가?」로 보면, ⑤ 앞 문장(수도사 하루 네 쪽)과 뒤 문장(인쇄기는 수천 배 빠르다)은 직접 비교 쌍이다. 그래서 이미 이어진 두 문장을 가르는 이 자리는 거른다."
     }
    ],
    "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-INSERT"
@@ -666,7 +666,7 @@
      "trap": "덩이 가르기",
      "verdict": "distractor",
      "why_tempting": "① 앞 문장이 지형을 지도에 나타내는 첫 번째 방법(빛과 그림자)을 설명하고 끝나서, 지도 위 모습을 말하는 주어진 문장이 이어질 것 같다.",
-     "how_to_reject": "「이 자리 앞뒤 문장이 이미 끊김 없이 이어지는가?」로 보면, ① 앞 문장은 One is to … , 뒤 문장은 Another, technically more accurate way is … 로 One-Another 열거 쌍이다."
+     "how_to_reject": "「이 자리 앞뒤 문장이 이미 끊김 없이 이어지는가?」로 보면, ① 앞 문장은 One is to … , 뒤 문장은 Another, technically more accurate way is … 로 One-Another 열거 쌍이다. 그래서 이미 이어진 두 문장을 가르는 이 자리는 거른다."
     },
     {
      "n": 2,
@@ -674,7 +674,7 @@
      "verdict": "distractor",
      "lure_quote": "Another, technically more accurate way is to draw contour lines.",
      "why_tempting": "② 앞 문장에서 contour lines 라는 이름이 처음 나오므로, 그 모습을 보여 주는 예시가 곧바로 오는 것이 자연스러워 보인다.",
-     "how_to_reject": "「주어진 문장의 지시어가 받는 대상이 이 자리 앞에 있는가?」로 보면, 이름을 부르는 것과 성질을 말하는 것은 다르다."
+     "how_to_reject": "「주어진 문장의 지시어가 받는 대상이 이 자리 앞에 있는가?」로 보면, 이름을 부르는 것과 성질을 말하는 것은 다르다. 그래서 받을 말이 앞에 없는 이 자리는 이어지지 않아 거른다."
     },
     {
      "n": 3,
@@ -694,14 +694,14 @@
      "verdict": "distractor",
      "lure_quote": "the contour lines are positioned closely together, the hill’s slope is steep",
      "why_tempting": "④ 앞 문장에 the hill’s slope 가 있어 주어진 문장의 A round hill 과 낱말이 겹친다.",
-     "how_to_reject": "④ 앞 문장은 선들이 가깝거나 멀 때의 경사를 말하는데, 그러려면 여러 선이 그려진 그림이 이미 있어야 한다."
+     "how_to_reject": "④ 앞 문장은 선들이 가깝거나 멀 때의 경사를 말하는데, 그러려면 여러 선이 그려진 그림이 이미 있어야 한다. 그래서 앞뒤 차례가 뒤집히는 이 자리는 거른다."
     },
     {
      "n": 5,
      "trap": "받을 말 없이 잇기",
      "verdict": "distractor",
      "why_tempting": "⑤ 앞 문장이 등고선이 나타낼 수 있는 지형을 열거해서, 대표 예인 둥근 언덕이 이어지는 배열이 그럴듯하다.",
-     "how_to_reject": "「주어진 문장의 지시어가 받는 대상이 이 자리 앞에 있는가?」로 보면, ⑤ 뒤 문장은 At a glance, they reveal … 로 they 가 ⑤ 앞 문장의 contour lines 를 받는다."
+     "how_to_reject": "「주어진 문장의 지시어가 받는 대상이 이 자리 앞에 있는가?」로 보면, ⑤ 뒤 문장은 At a glance, they reveal … 로 they 가 ⑤ 앞 문장의 contour lines 를 받는다. 그래서 받을 말이 앞에 없는 이 자리는 이어지지 않아 거른다."
     }
    ],
    "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-INSERT"
@@ -740,21 +740,21 @@
      "trap": "받을 말 없이 잇기",
      "verdict": "distractor",
      "why_tempting": "① 앞 문장이 텃새(resident-bird)의 서식지 선택을 총론으로 소개해, 텃새로 시작하는 주어진 문장이 이어지는 것처럼 보인다.",
-     "how_to_reject": "「주어진 문장의 지시어가 받는 대상이 이 자리 앞에 있는가?」로 보면, ① 뒤 문장은 Initially these needs include… 로, these needs 가 ① 앞 문장의 its needs 를 곧바로 받는다."
+     "how_to_reject": "「주어진 문장의 지시어가 받는 대상이 이 자리 앞에 있는가?」로 보면, ① 뒤 문장은 Initially these needs include… 로, these needs 가 ① 앞 문장의 its needs 를 곧바로 받는다. 그래서 받을 말이 앞에 없는 이 자리는 이어지지 않아 거른다."
     },
     {
      "n": 2,
      "trap": "받을 말 없이 잇기",
      "verdict": "distractor",
      "why_tempting": "① 뒤 문장이 먹이와 은신처뿐이라고 해서, 번식지 이야기를 꺼내는 주어진 문장이 다음 차례로 느껴진다.",
-     "how_to_reject": "「주어진 문장의 지시어가 받는 대상이 이 자리 앞에 있는가?」로 보면, ② 뒤 문장이 However, eventually 로 시작해 앞의 Initially 와 시간 대조쌍(Initially↔However, eventually)을 이룬다."
+     "how_to_reject": "「주어진 문장의 지시어가 받는 대상이 이 자리 앞에 있는가?」로 보면, ② 뒤 문장이 However, eventually 로 시작해 앞의 Initially 와 시간 대조쌍(Initially↔However, eventually)을 이룬다. 그래서 받을 말이 앞에 없는 이 자리는 이어지지 않아 거른다."
     },
     {
      "n": 3,
      "trap": "차례 거꾸로 놓기",
      "verdict": "distractor",
      "why_tempting": "③ 앞 문장이 생존뿐 아니라 번식 요구까지 만족하는 서식지에 정착해야 한다고 해서, 번식지 통제의 이익을 말하는 주어진 문장이 곧바로 이어질 것 같다.",
-     "how_to_reject": "③ 뒤 문장(In some cases the… …)이 바로 주어진 문장의 Thus 가 받아야 할 전제다."
+     "how_to_reject": "③ 뒤 문장(In some cases the… …)이 바로 주어진 문장의 Thus 가 받아야 할 전제다. 그래서 앞뒤 차례가 뒤집히는 이 자리는 거른다."
     },
     {
      "n": 4,
@@ -773,7 +773,7 @@
      "trap": "덩이 가르기",
      "verdict": "distractor",
      "why_tempting": "⑤ 뒤 문장이 Thus 로 시작해 주어진 문장의 Thus 와 겹쳐 보이고, 마지막에 텃새 이야기를 다시 정리하는 배열도 그럴듯하다.",
-     "how_to_reject": "「이 자리 앞뒤 문장이 이미 끊김 없이 이어지는가?」로 보면, ⑤ 앞 문장(Migrants, however, are free …)과 뒤 문장(Thus habitat selection can…)은 철새와 텃새의 대비를 요약으로 닫는 한 쌍이다."
+     "how_to_reject": "「이 자리 앞뒤 문장이 이미 끊김 없이 이어지는가?」로 보면, ⑤ 앞 문장(Migrants, however, are free …)과 뒤 문장(Thus habitat selection can…)은 철새와 텃새의 대비를 요약으로 닫는 한 쌍이다. 그래서 이미 이어진 두 문장을 가르는 이 자리는 거른다."
     }
    ],
    "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-INSERT"
@@ -812,14 +812,14 @@
      "trap": "받을 말 없이 잇기",
      "verdict": "distractor",
      "why_tempting": "① 앞 문장이 분산이 광고주에게 큰 걱정을 일으켰다고 끝나므로, this problem 이 곧바로 그것을 받는 것처럼 보인다.",
-     "how_to_reject": "「주어진 문장의 지시어가 받는 대상이 이 자리 앞에 있는가?」로 보면, ① 뒤 두 문장(Advertisers look back nostalgically … / This made the television… …)이 걱정을 더 늘어놓는 부정 진술이다."
+     "how_to_reject": "「주어진 문장의 지시어가 받는 대상이 이 자리 앞에 있는가?」로 보면, ① 뒤 두 문장(Advertisers look back nostalgically … / This made the television… …)이 걱정을 더 늘어놓는 부정 진술이다. 그래서 받을 말이 앞에 없는 이 자리는 이어지지 않아 거른다."
     },
     {
      "n": 2,
      "trap": "받을 말 없이 잇기",
      "verdict": "distractor",
      "why_tempting": "② 앞 문장이 과거의 단발 광고를 회상하며 끝나서, 지금은 걱정이 과하다는 반박이 이어질 것 같다.",
-     "how_to_reject": "「주어진 문장의 지시어가 받는 대상이 이 자리 앞에 있는가?」로 보면, ② 뒤 문장은 This made the television… 로 시작하고 This 는 ② 앞 문장의 single spot transmission 을 받는다."
+     "how_to_reject": "「주어진 문장의 지시어가 받는 대상이 이 자리 앞에 있는가?」로 보면, ② 뒤 문장은 This made the television… 로 시작하고 This 는 ② 앞 문장의 single spot transmission 을 받는다. 그래서 받을 말이 앞에 없는 이 자리는 이어지지 않아 거른다."
     },
     {
      "n": 3,
@@ -839,14 +839,14 @@
      "verdict": "distractor",
      "lure_quote": "Moreover, advertisers gain considerable benefits from the price competition",
      "why_tempting": "④ 앞 문장이 이미 긍정(가격 경쟁의 이익)이라 반론 묶음이 여기서 시작된다고 보기 쉽다.",
-     "how_to_reject": "④에 넣으면 ④ 앞 Moreover 는 여전히 부정 문장(오늘날 광고가 번거롭다)에 논점을 더하게 된다."
+     "how_to_reject": "④에 넣으면 ④ 앞 Moreover 는 여전히 부정 문장(오늘날 광고가 번거롭다)에 논점을 더하게 된다. 그래서 앞뒤 차례가 뒤집히는 이 자리는 거른다."
     },
     {
      "n": 5,
      "trap": "기타",
      "verdict": "distractor",
      "why_tempting": "⑤ 뒤 문장이 다른 매체만 쓰는 캠페인은 좀처럼 빨리 인지도를 얻지 못한다며 other media 를 다루므로, other media 가 들어간 주어진 문장과 낱말이 겹친다.",
-     "how_to_reject": "⑤ 앞뒤 두 문장(And television remains much… … / Seldom does a new… …)은 주장과 그 뒷받침으로 이미 닫혀 있다."
+     "how_to_reject": "⑤ 앞뒤 두 문장(And television remains much… … / Seldom does a new… …)은 주장과 그 뒷받침으로 이미 닫혀 있다. 그래서 이 자리는 이어지지 않아 거른다."
     }
    ],
    "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-INSERT"
@@ -885,21 +885,21 @@
      "trap": "받을 말 없이 잇기",
      "verdict": "distractor",
      "why_tempting": "주어진 문장이 '아직 성격을 정확히 짚지 못했다' 고 말하고 ① 뒤 문장도 '더 자세한 감은 얻지 못할 것' 이라고 말해 내용이 겹친다",
-     "how_to_reject": "「주어진 문장의 지시어가 받는 대상이 이 자리 앞에 있는가?」로 보면, 주어진 문장은 wickedness 를 이미 아는 낱말처럼 쓰는데, wicked 는 ② 뒤 문장 In contrast if I… 에서 처음 도입된다."
+     "how_to_reject": "「주어진 문장의 지시어가 받는 대상이 이 자리 앞에 있는가?」로 보면, 주어진 문장은 wickedness 를 이미 아는 낱말처럼 쓰는데, wicked 는 ② 뒤 문장 In contrast if I… 에서 처음 도입된다. 그래서 받을 말이 앞에 없는 이 자리는 이어지지 않아 거른다."
     },
     {
      "n": 2,
      "trap": "받을 말 없이 잇기",
      "verdict": "distractor",
      "why_tempting": "① 뒤 5번 문장이 people can be bad… 로 끝나고 주어진 문장이 wickedness takes many forms 로 끝나 어구가 대구를 이룬다.",
-     "how_to_reject": "「주어진 문장의 지시어가 받는 대상이 이 자리 앞에 있는가?」로 보면, ② 뒤 6번 문장은 In contrast 로 bad 와 wicked 를 맞세우므로 bad 쪽 설명(5번 문장)과 붙어 있어야 대비가 선다."
+     "how_to_reject": "「주어진 문장의 지시어가 받는 대상이 이 자리 앞에 있는가?」로 보면, ② 뒤 6번 문장은 In contrast 로 bad 와 wicked 를 맞세우므로 bad 쪽 설명(5번 문장)과 붙어 있어야 대비가 선다. 그래서 받을 말이 앞에 없는 이 자리는 이어지지 않아 거른다."
     },
     {
      "n": 3,
      "trap": "받을 말 없이 잇기",
      "verdict": "distractor",
      "why_tempting": "② 뒤 문장이 wicked 를 처음 설명한 직후라, wickedness 를 쓰는 주어진 문장이 여기서는 놓일 수 있어 보인다",
-     "how_to_reject": "「주어진 문장의 지시어가 받는 대상이 이 자리 앞에 있는가?」로 보면, 여기에 넣으면 '아직 정확히 짚지 못했다'는 양보가 7번 문장의 'wicked 가 bad 보다"
+     "how_to_reject": "「주어진 문장의 지시어가 받는 대상이 이 자리 앞에 있는가?」로 보면, 여기에 넣으면 '아직 정확히 짚지 못했다'는 양보가 7번 문장보다 앞서, 8번 문장의 But 이 같은 방향의 두 문장을 잇는 모순이 남는다. 그래서 받을 말이 앞에 없는 이 자리는 이어지지 않아 거른다."
     },
     {
      "n": 4,
@@ -918,7 +918,7 @@
      "trap": "차례 거꾸로 놓기",
      "verdict": "distractor",
      "why_tempting": "주어진 문장이 마무리 논평처럼 들리고 ⑤ 뒤 문장이 In addition 으로 새 항목을 더해, 그 앞에서 한 번 정리하는 것처럼 읽힌다",
-     "how_to_reject": "⑤에 두면 8번 문장 But there is more detail nevertheless 바로 앞이 7번 문장('wicked 가 bad 보다"
+     "how_to_reject": "⑤에 두면 8번 문장의 nevertheless 가 받을 한계 진술(주어진 문장)이 그 뒤로 밀려 nevertheless 가 받을 대상이 사라진다. 그래서 앞뒤 차례가 뒤집히는 이 자리는 거른다."
     }
    ],
    "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-INSERT"
@@ -957,21 +957,21 @@
      "trap": "받을 말 없이 잇기",
      "verdict": "distractor",
      "why_tempting": "주어진 문장이 Note that 으로 시작하는 논평 형태라 어디든 끼어들 수 있어 보이고, ① 앞 문장이 '남이 만든 디자인' 을 말해 저작권이 곧바로 연상된다",
-     "how_to_reject": "「주어진 문장의 지시어가 받는 대상이 이 자리 앞에 있는가?」로 보면, ① 뒤 4번 문장의 Others' creations 는 3번 문장의 those that others have created 를 되받는 표현이다."
+     "how_to_reject": "「주어진 문장의 지시어가 받는 대상이 이 자리 앞에 있는가?」로 보면, ① 뒤 4번 문장의 Others' creations 는 3번 문장의 those that others have created 를 되받는 표현이다. 그래서 받을 말이 앞에 없는 이 자리는 이어지지 않아 거른다."
     },
     {
      "n": 2,
      "trap": "차례 거꾸로 놓기",
      "verdict": "distractor",
      "why_tempting": "② 뒤 문장 This is well known and understood 의 This 가 무엇이든 받을 수 있어 보여서, 그 앞에 새 진술을 넣고 싶어진다",
-     "how_to_reject": "여기에 넣으면 5번 문장 This is well known and understood 의 This 가 저작권 규칙을 받게 되는데, 이어지는 6번 문장이 However 로 그 규칙을 다시 꺼내 같은 말을 두 번 하게 된다."
+     "how_to_reject": "여기에 넣으면 5번 문장 This is well known and understood 의 This 가 저작권 규칙을 받게 되는데, 이어지는 6번 문장이 However 로 그 규칙을 다시 꺼내 같은 말을 두 번 하게 된다. 그래서 앞뒤 차례가 뒤집히는 이 자리는 거른다."
     },
     {
      "n": 3,
      "trap": "받을 말 없이 잇기",
      "verdict": "distractor",
      "why_tempting": "여기서 화제가 디자인 관행에서 저작권으로 실제로 바뀌므로, 저작권을 처음 꺼내는 주어진 문장이 그 전환점에 놓일 것 같다",
-     "how_to_reject": "「주어진 문장의 지시어가 받는 대상이 이 자리 앞에 있는가?」로 보면, ③ 뒤 6번 문장의 However 는 5번 문장 This is well known and understood(남의 것에서 영감을 얻는 것은 문제되지 않는다)를 뒤집는다."
+     "how_to_reject": "「주어진 문장의 지시어가 받는 대상이 이 자리 앞에 있는가?」로 보면, ③ 뒤 6번 문장의 However 는 5번 문장 This is well known and understood(남의 것에서 영감을 얻는 것은 문제되지 않는다)를 뒤집는다. 그래서 받을 말이 앞에 없는 이 자리는 이어지지 않아 거른다."
     },
     {
      "n": 4,
@@ -990,7 +990,7 @@
      "trap": "차례 거꾸로 놓기",
      "verdict": "distractor",
      "why_tempting": "⑤ 뒤 8번 문장이 저작권의 성격(무료 · 저자에게 자동 귀속)을 말해, 저작권을 규정하는 주어진 문장과 한 묶음처럼 보인다.",
-     "how_to_reject": "주어진 문장의 '아이디어가 아니라 표현'이라는 구분은 7번 스마트폰 예시가 성립하기 위한 전제다."
+     "how_to_reject": "주어진 문장의 '아이디어가 아니라 표현'이라는 구분은 7번 스마트폰 예시가 성립하기 위한 전제다. 그래서 앞뒤 차례가 뒤집히는 이 자리는 거른다."
     }
    ],
    "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-INSERT"
@@ -1029,28 +1029,28 @@
      "trap": "겉모양으로 낚기",
      "verdict": "distractor",
      "why_tempting": "2번 문장 creates worry and fear 와 주어진 문장의 fear of being laid off 가 fear 로 맞물린다.",
-     "how_to_reject": "「겹치는 낱말이 두 자리에서 같은 일을 하는가?」로 보면, ①은 2번과 3번 문장 사이다."
+     "how_to_reject": "「겹치는 낱말이 두 자리에서 같은 일을 하는가?」로 보면, ①은 2번과 3번 문장 사이다. 그래서 겹치는 낱말은 넣을 근거가 못 되어 이 자리는 거른다."
     },
     {
      "n": 2,
      "trap": "차례 거꾸로 놓기",
      "verdict": "distractor",
      "why_tempting": "3번 문장이 「경영진의 책임」이라는 일반론이라 그 뒤에 구체 조치를 붙이고 싶어진다.",
-     "how_to_reject": "②는 3번과 4번 문장 사이다."
+     "how_to_reject": "②는 3번과 4번 문장 사이다. 그래서 앞뒤 차례가 뒤집히는 이 자리는 거른다."
     },
     {
      "n": 3,
      "trap": "덩이 가르기",
      "verdict": "distractor",
      "why_tempting": "4번과 5번 문장이 모두 조치를 늘어놓는 자리라 조치 하나를 더 끼워도 읽힌다.",
-     "how_to_reject": "「이 자리 앞뒤 문장이 이미 끊김 없이 이어지는가?」로 보면, ③은 4번과 5번 문장 사이다."
+     "how_to_reject": "「이 자리 앞뒤 문장이 이미 끊김 없이 이어지는가?」로 보면, ③은 4번과 5번 문장 사이다. 그래서 이미 이어진 두 문장을 가르는 이 자리는 거른다."
     },
     {
      "n": 4,
      "trap": "받을 말 없이 잇기",
      "verdict": "distractor",
      "why_tempting": "6번 문장 It may be that… 가 비용으로 화제를 바꾸는 듯해 그 앞이 단절처럼 보인다.",
-     "how_to_reject": "「주어진 문장의 지시어가 받는 대상이 이 자리 앞에 있는가?」로 보면, ④는 5번과 6번 문장 사이다."
+     "how_to_reject": "「주어진 문장의 지시어가 받는 대상이 이 자리 앞에 있는가?」로 보면, ④는 5번과 6번 문장 사이다. 그래서 받을 말이 앞에 없는 이 자리는 이어지지 않아 거른다."
     },
     {
      "n": 5,
@@ -1101,21 +1101,21 @@
      "trap": "받을 말 없이 잇기",
      "verdict": "distractor",
      "why_tempting": "2번 문장과 주어진 문장이 모두 reality 와 fantasy 를 맞세워 한 묶음처럼 읽힌다.",
-     "how_to_reject": "「주어진 문장의 지시어가 받는 대상이 이 자리 앞에 있는가?」로 보면, ①은 2번과 3번 문장 사이다."
+     "how_to_reject": "「주어진 문장의 지시어가 받는 대상이 이 자리 앞에 있는가?」로 보면, ①은 2번과 3번 문장 사이다. 그래서 받을 말이 앞에 없는 이 자리는 이어지지 않아 거른다."
     },
     {
      "n": 2,
      "trap": "차례 거꾸로 놓기",
      "verdict": "distractor",
      "why_tempting": "3번 문장이 sound and other technical innovations 를 처음 꺼내므로 무성 시대 이야기를 바로 이어 붙이고 싶어진다.",
-     "how_to_reject": "②는 3번과 4번 문장 사이다."
+     "how_to_reject": "②는 3번과 4번 문장 사이다. 그래서 앞뒤 차례가 뒤집히는 이 자리는 거른다."
     },
     {
      "n": 3,
      "trap": "덩이 가르기",
      "verdict": "distractor",
      "why_tempting": "5번 문장이 And what’s worse 로 새 항목을 더하는 자리라 그 앞에 한 문장 끼워도 읽힌다.",
-     "how_to_reject": "「이 자리 앞뒤 문장이 이미 끊김 없이 이어지는가?」로 보면, ③은 4번과 5번 문장 사이다."
+     "how_to_reject": "「이 자리 앞뒤 문장이 이미 끊김 없이 이어지는가?」로 보면, ③은 4번과 5번 문장 사이다. 그래서 이미 이어진 두 문장을 가르는 이 자리는 거른다."
     },
     {
      "n": 4,
@@ -1134,7 +1134,7 @@
      "trap": "겉모양으로 낚기",
      "verdict": "distractor",
      "why_tempting": "7번 문장 인용의 reality and the medium… 가 주어진 문장의 representations of reality 와 낱말이 겹친다.",
-     "how_to_reject": "「겹치는 낱말이 두 자리에서 같은 일을 하는가?」로 보면, ⑤는 6번과 7번 문장 사이다."
+     "how_to_reject": "「겹치는 낱말이 두 자리에서 같은 일을 하는가?」로 보면, ⑤는 6번과 7번 문장 사이다. 그래서 겹치는 낱말은 넣을 근거가 못 되어 이 자리는 거른다."
     }
    ],
    "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-INSERT"
@@ -1173,14 +1173,14 @@
      "trap": "받을 말 없이 잇기",
      "verdict": "distractor",
      "why_tempting": "① 앞 문장이 'This is an extreme view'로 판단을 내리므로 그 뒤에 'Yes …'로 시작하는 문장이 반응처럼 보인다.",
-     "how_to_reject": "「주어진 문장의 지시어가 받는 대상이 이 자리 앞에 있는가?」로 보면, ① 앞에서 필자는 승자독식 관점을 '극단적'이라고 물리쳤다."
+     "how_to_reject": "「주어진 문장의 지시어가 받는 대상이 이 자리 앞에 있는가?」로 보면, ① 앞에서 필자는 승자독식 관점을 '극단적'이라고 물리쳤다. 그래서 받을 말이 앞에 없는 이 자리는 이어지지 않아 거른다."
     },
     {
      "n": 2,
      "trap": "덩이 가르기",
      "verdict": "distractor",
      "why_tempting": "② 앞 문장이 replication·verification 이라는 구체 사례를 들고 있어, 주어진 문장의 Higgs 입자·고온 초전도체라는 구체 사례가 나란히 놓일 자리로 보인다.",
-     "how_to_reject": "「이 자리 앞뒤 문장이 이미 끊김 없이 이어지는가?」로 보면, ② 뒤 문장은 'It is also inaccurate… …'이다."
+     "how_to_reject": "「이 자리 앞뒤 문장이 이미 끊김 없이 이어지는가?」로 보면, ② 뒤 문장은 'It is also inaccurate… …'이다. 그래서 이미 이어진 두 문장을 가르는 이 자리는 거른다."
     },
     {
      "n": 3,
@@ -1199,14 +1199,14 @@
      "trap": "겉모양으로 낚기",
      "verdict": "distractor",
      "why_tempting": "④ 뒤 문장이 'By way of example …'로 시작하므로, 구체 사례 두 개(Higgs, 초전도체)를 든 주어진 문장이 그 예시의 앞자리 같아 보인다.",
-     "how_to_reject": "「겹치는 낱말이 두 자리에서 같은 일을 하는가?」로 보면, ④ 뒤의 암 치료 예시는 '하나의 정답이 아니라 여러 접근이 필요하다'는 것을 보이므로, ④ 앞 문장 'But many other contests…를 뒷받침한다."
+     "how_to_reject": "「겹치는 낱말이 두 자리에서 같은 일을 하는가?」로 보면, ④ 뒤의 암 치료 예시는 '하나의 정답이 아니라 여러 접근이 필요하다'는 것을 보이므로, ④ 앞 문장 'But many other contests…를 뒷받침한다. 그래서 겹치는 낱말은 넣을 근거가 못 되어 이 자리는 거른다."
     },
     {
      "n": 5,
      "trap": "차례 거꾸로 놓기",
      "verdict": "distractor",
      "why_tempting": "⑤ 뒤 문장이 'There won’t be one winner ― there will be many.'로 승자 수를 말하므로, 승자독식형 세계적 경쟁을 언급한 주어진 문장과 같은 화제로 보인다.",
-     "how_to_reject": "⑤ 뒤 문장은 암 치료 예시에서 곧바로 도출되는 결론이고 주어는 앞 예시의 상황이다."
+     "how_to_reject": "⑤ 뒤 문장은 암 치료 예시에서 곧바로 도출되는 결론이고 주어는 앞 예시의 상황이다. 그래서 앞뒤 차례가 뒤집히는 이 자리는 거른다."
     }
    ],
    "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-INSERT"
@@ -1245,21 +1245,21 @@
      "trap": "받을 말 없이 잇기",
      "verdict": "distractor",
      "why_tempting": "2번 문장이 오식의 해로움을 말하고 주어진 문장에 the analogy 가 있어, 유추를 처음 꺼내는 자리로 보인다.",
-     "how_to_reject": "「주어진 문장의 지시어가 받는 대상이 이 자리 앞에 있는가?」로 보면, ①은 2번과 3번 문장 사이인데, 이때까지 책 이야기뿐이고 돌연변이는 4번 문장에서야 처음 나온다."
+     "how_to_reject": "「주어진 문장의 지시어가 받는 대상이 이 자리 앞에 있는가?」로 보면, ①은 2번과 3번 문장 사이인데, 이때까지 책 이야기뿐이고 돌연변이는 4번 문장에서야 처음 나온다. 그래서 받을 말이 앞에 없는 이 자리는 이어지지 않아 거른다."
     },
     {
      "n": 2,
      "trap": "받을 말 없이 잇기",
      "verdict": "distractor",
      "why_tempting": "4번 문장에서 화제가 책에서 생물로 넘어가므로, 큰 단절에 주어진 문장의 however 를 붙이고 싶어진다.",
-     "how_to_reject": "「주어진 문장의 지시어가 받는 대상이 이 자리 앞에 있는가?」로 보면, ②는 4번 문장 Similarly most mutations have harmful consequences 바로 앞이다."
+     "how_to_reject": "「주어진 문장의 지시어가 받는 대상이 이 자리 앞에 있는가?」로 보면, ②는 4번 문장 Similarly most mutations have harmful consequences 바로 앞이다. 그래서 받을 말이 앞에 없는 이 자리는 이어지지 않아 거른다."
     },
     {
      "n": 3,
      "trap": "겉모양으로 낚기",
      "verdict": "distractor",
      "why_tempting": "5번 문장이 Occasionally, however 로 시작해 주어진 문장의 however 와 겹치고, 해로움에서 이로움으로 방향도 바뀌어 단절처럼 보인다.",
-     "how_to_reject": "「겹치는 낱말이 두 자리에서 같은 일을 하는가?」로 보면, 5번 문장 안의 just as an accidental… 이 돌연변이와 오식을 여전히 같다고 말한다."
+     "how_to_reject": "「겹치는 낱말이 두 자리에서 같은 일을 하는가?」로 보면, 5번 문장 안의 just as an accidental… 이 돌연변이와 오식을 여전히 같다고 말한다. 그래서 겹치는 낱말은 넣을 근거가 못 되어 이 자리는 거른다."
     },
     {
      "n": 4,
@@ -1279,7 +1279,7 @@
      "trap": "차례 거꾸로 놓기",
      "verdict": "distractor",
      "why_tempting": "7번 문장이 By contrast 로 시작해 깨짐이 가장 노골적으로 드러나므로, 깨짐 선언을 바로 그 앞에 붙이고 싶어진다.",
-     "how_to_reject": "⑤에 넣으면 6번 문장(유리한 돌연변이가 다음 세대에 더 많이 남는다)이 유추 유지 구간에 남는데, 6번 문장에는 just as 같은 책 쪽 짝이 없다."
+     "how_to_reject": "⑤에 넣으면 6번 문장(유리한 돌연변이가 다음 세대에 더 많이 남는다)이 유추 유지 구간에 남는데, 6번 문장에는 just as 같은 책 쪽 짝이 없다. 그래서 앞뒤 차례가 뒤집히는 이 자리는 거른다."
     }
    ],
    "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-INSERT"
@@ -1318,21 +1318,21 @@
      "trap": "받을 말 없이 잇기",
      "verdict": "distractor",
      "why_tempting": "① 앞 문장이 영업비밀법과 특허를 대비해, 법적 보호가 없을 때를 말하는 주어진 문장과 화제가 맞아 보인다.",
-     "how_to_reject": "「주어진 문장의 지시어가 받는 대상이 이 자리 앞에 있는가?」로 보면, 주어진 문장의 the secretive inventor 는 정관사가 붙은 특정 인물이다."
+     "how_to_reject": "「주어진 문장의 지시어가 받는 대상이 이 자리 앞에 있는가?」로 보면, 주어진 문장의 the secretive inventor 는 정관사가 붙은 특정 인물이다. 그래서 받을 말이 앞에 없는 이 자리는 이어지지 않아 거른다."
     },
     {
      "n": 2,
      "trap": "받을 말 없이 잇기",
      "verdict": "distractor",
      "why_tempting": "② 앞에서 비밀을 택하는 혁신가가 막 소개되어 the secretive inventor가 받을 대상이 생긴다.",
-     "how_to_reject": "「주어진 문장의 지시어가 받는 대상이 이 자리 앞에 있는가?」로 보면, ② 뒤 [4] They may believe … 의 They 는 [3] many innovators 를 받는다."
+     "how_to_reject": "「주어진 문장의 지시어가 받는 대상이 이 자리 앞에 있는가?」로 보면, ② 뒤 [4] They may believe … 의 They 는 [3] many innovators 를 받는다. 그래서 받을 말이 앞에 없는 이 자리는 이어지지 않아 거른다."
     },
     {
      "n": 3,
      "trap": "덩이 가르기",
      "verdict": "distractor",
      "why_tempting": "③ 앞 문장이 비용과 지연이라는 이유를 다",
-     "how_to_reject": "「이 자리 앞뒤 문장이 이미 끊김 없이 이어지는가?」로 보면, [4] They may believe 와 ③ 뒤 [5] They might also believe 는 also 로 이어진 한 쌍이다."
+     "how_to_reject": "「이 자리 앞뒤 문장이 이미 끊김 없이 이어지는가?」로 보면, [4] They may believe 와 ③ 뒤 [5] They might also believe 는 also 로 이어진 한 쌍이다. 그래서 이미 이어진 두 문장을 가르는 이 자리는 거른다."
     },
     {
      "n": 4,
@@ -1351,7 +1351,7 @@
      "trap": "차례 거꾸로 놓기",
      "verdict": "distractor",
      "why_tempting": "⑤ 뒤 Such a predicament가 곤경을 되받으므로 그 앞에 곤경을 만드는 주어진 문장을 두면 맞아 보인다.",
-     "how_to_reject": "⑤에 넣으면 [6] Once the idea is released 가 유출 사건 없이 먼저 온다."
+     "how_to_reject": "⑤에 넣으면 [6] Once the idea is released 가 유출 사건 없이 먼저 온다. 그래서 앞뒤 차례가 뒤집히는 이 자리는 거른다."
     }
    ],
    "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-INSERT"
@@ -1390,21 +1390,21 @@
      "trap": "받을 말 없이 잇기",
      "verdict": "distractor",
      "why_tempting": "① 앞 문장이 유지·수리를 과정 중심으로 본다고 해서, 과정 모형을 반박하는 주어진 문장과 맞물려 보인다.",
-     "how_to_reject": "「주어진 문장의 지시어가 받는 대상이 이 자리 앞에 있는가?」로 보면, 주어진 문장 [1]의 a linear lifecycle model 은 In reality 로 앞서 나온 견해를 뒤집는 말이라, 앞에 lifecycle 을 중심에 둔 통념이 먼저 서 있어야 한다."
+     "how_to_reject": "「주어진 문장의 지시어가 받는 대상이 이 자리 앞에 있는가?」로 보면, 주어진 문장 [1]의 a linear lifecycle model 은 In reality 로 앞서 나온 견해를 뒤집는 말이라, 앞에 lifecycle 을 중심에 둔 통념이 먼저 서 있어야 한다. 그래서 받을 말이 앞에 없는 이 자리는 이어지지 않아 거른다."
     },
     {
      "n": 2,
      "trap": "받을 말 없이 잇기",
      "verdict": "distractor",
      "why_tempting": "② 앞 문장이 생애주기 논의를 말해, 생애주기를 반박하는 주어진 문장을 바로 붙이고 싶어진다.",
-     "how_to_reject": "「주어진 문장의 지시어가 받는 대상이 이 자리 앞에 있는가?」로 보면, ② 뒤 [4] In this context 의 this context 는 [3]이 말한 생애주기 중심 논의를 가리킨다."
+     "how_to_reject": "「주어진 문장의 지시어가 받는 대상이 이 자리 앞에 있는가?」로 보면, ② 뒤 [4] In this context 의 this context 는 [3]이 말한 생애주기 중심 논의를 가리킨다. 그래서 받을 말이 앞에 없는 이 자리는 이어지지 않아 거른다."
     },
     {
      "n": 3,
      "trap": "차례 거꾸로 놓기",
      "verdict": "distractor",
      "why_tempting": "③ 앞 문장이 통념(수리가 사물의 존속을 늘린다)을 진술해, In reality로 뒤집기 좋아 보인다.",
-     "how_to_reject": "③에 넣으면 반박의 구체 목록이 Krebs 와 Weber 의 비판보다"
+     "how_to_reject": "③에 넣으면 반박의 구체 목록이 Krebs 와 Weber 의 비판보다 먼저 오는데, 비판은 ③ 뒤 [5]에서야 도입된다. 그래서 앞뒤 차례가 뒤집히는 이 자리는 거른다."
     },
     {
      "n": 4,
@@ -1423,7 +1423,7 @@
      "trap": "덩이 가르기",
      "verdict": "distractor",
      "why_tempting": "⑤ 뒤 As such the life…가 주어진 문장의 비선형 주장과 같은 말이라 붙이고 싶어진다.",
-     "how_to_reject": "「이 자리 앞뒤 문장이 이미 끊김 없이 이어지는가?」로 보면, ⑤에 넣으면 [6]의 Additionally 가 더할 앞 항목 없이 남는다."
+     "how_to_reject": "「이 자리 앞뒤 문장이 이미 끊김 없이 이어지는가?」로 보면, ⑤에 넣으면 [6]의 Additionally 가 더할 앞 항목 없이 남는다. 그래서 이미 이어진 두 문장을 가르는 이 자리는 거른다."
     }
    ],
    "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-INSERT"
@@ -1462,28 +1462,28 @@
      "trap": "받을 말 없이 잇기",
      "verdict": "distractor",
      "why_tempting": "① 앞 The real clash is…가 이야기의 힘을 말해, 이야기의 영향력을 말하는 주어진 문장과 어울려 보인다.",
-     "how_to_reject": "「주어진 문장의 지시어가 받는 대상이 이 자리 앞에 있는가?」로 보면, 주어진 문장은 these internal narratives we form 이라는 지시사로 시작한다."
+     "how_to_reject": "「주어진 문장의 지시어가 받는 대상이 이 자리 앞에 있는가?」로 보면, 주어진 문장은 these internal narratives we form 이라는 지시사로 시작한다. 그래서 받을 말이 앞에 없는 이 자리는 이어지지 않아 거른다."
     },
     {
      "n": 2,
      "trap": "겉모양으로 낚기",
      "verdict": "distractor",
      "why_tempting": "② 앞 [4]의 we routinely form narratives 가 주어진 문장의 these internal narratives we form 과 낱말이 거의 같아, these 가 바로 여기를 받는 것처럼 보인다.",
-     "how_to_reject": "「겹치는 낱말이 두 자리에서 같은 일을 하는가?」로 보면, ② 앞 문장(우리는 서사를 만든다)과 ② 뒤 문장(our minds seek to…)은 주장과 그 작동 방식이 이어진 한 사슬이다."
+     "how_to_reject": "「겹치는 낱말이 두 자리에서 같은 일을 하는가?」로 보면, ② 앞 문장(우리는 서사를 만든다)과 ② 뒤 문장(our minds seek to…)은 주장과 그 작동 방식이 이어진 한 사슬이다. 그래서 겹치는 낱말은 넣을 근거가 못 되어 이 자리는 거른다."
     },
     {
      "n": 3,
      "trap": "받을 말 없이 잇기",
      "verdict": "distractor",
      "why_tempting": "③ 뒤가 For example로 시작해 '앞에 일반 진술이 필요하다'는 조건이 맞는 것처럼 보인다.",
-     "how_to_reject": "「주어진 문장의 지시어가 받는 대상이 이 자리 앞에 있는가?」로 보면, ③ 뒤 [6] 대학 졸업생 예시는 정체성이 아니라 '경험하면 이야기를 만든다' 를 보여 준다."
+     "how_to_reject": "「주어진 문장의 지시어가 받는 대상이 이 자리 앞에 있는가?」로 보면, ③ 뒤 [6] 대학 졸업생 예시는 정체성이 아니라 '경험하면 이야기를 만든다' 를 보여 준다. 그래서 받을 말이 앞에 없는 이 자리는 이어지지 않아 거른다."
     },
     {
      "n": 4,
      "trap": "받을 말 없이 잇기",
      "verdict": "distractor",
      "why_tempting": "④ 뒤 Suddenly, you judge everyone …이 부정적 결론처럼 읽혀 큰 일반화를 넣고 싶어진다.",
-     "how_to_reject": "「주어진 문장의 지시어가 받는 대상이 이 자리 앞에 있는가?」로 보면, ④ 뒤 [7]의 the university 는 [6]의 a particular university 를 정관사로 받고, what you've experienced 도 [6]의 bad experiences 를 받는다."
+     "how_to_reject": "「주어진 문장의 지시어가 받는 대상이 이 자리 앞에 있는가?」로 보면, ④ 뒤 [7]의 the university 는 [6]의 a particular university 를 정관사로 받고, what you've experienced 도 [6]의 bad experiences 를 받는다. 그래서 받을 말이 앞에 없는 이 자리는 이어지지 않아 거른다."
     },
     {
      "n": 5,
@@ -1534,14 +1534,14 @@
      "trap": "받을 말 없이 잇기",
      "verdict": "distractor",
      "why_tempting": "① 앞 문장이 게임의 현실과 플레이어의 현실이 separate하다고 해서 '차이'라는 낱말과 어울려 보인다.",
-     "how_to_reject": "「주어진 문장의 지시어가 받는 대상이 이 자리 앞에 있는가?」로 보면, The difference is that 은 앞에 '같은 점' 이 말해진 뒤에 오는 표지다."
+     "how_to_reject": "「주어진 문장의 지시어가 받는 대상이 이 자리 앞에 있는가?」로 보면, The difference is that 은 앞에 '같은 점' 이 말해진 뒤에 오는 표지다. 그래서 받을 말이 앞에 없는 이 자리는 이어지지 않아 거른다."
     },
     {
      "n": 2,
      "trap": "차례 거꾸로 놓기",
      "verdict": "distractor",
      "why_tempting": "② 앞 문장이 the only way in…라 주어진 문장의 can only be explored through와 뜻이 거의 같아, 이어 붙이면 자연스러워 보인다.",
-     "how_to_reject": "②에 넣으면 차이 진술 [1]이 유사 진술 [4] As in the real world 보다"
+     "how_to_reject": "②에 넣으면 차이 진술 [1]이 비교 기준인 유사 진술 [4] As in the real world 보다 먼저 나온다. 그래서 앞뒤 차례가 뒤집히는 이 자리는 거른다."
     },
     {
      "n": 3,
@@ -1560,14 +1560,14 @@
      "trap": "받을 말 없이 잇기",
      "verdict": "distractor",
      "why_tempting": "④ 뒤 The feedback loop is…가 '차이'를 말하고 있어 차이 진술과 붙이고 싶어진다.",
-     "how_to_reject": "「주어진 문장의 지시어가 받는 대상이 이 자리 앞에 있는가?」로 보면, ④ 앞 [5] Players extend their perceptual field 와 ④ 뒤 [6]은 주장과 그 부연(어떻게 한 단계 떨어지는지)이다."
+     "how_to_reject": "「주어진 문장의 지시어가 받는 대상이 이 자리 앞에 있는가?」로 보면, ④ 앞 [5] Players extend their perceptual field 와 ④ 뒤 [6]은 주장과 그 부연(어떻게 한 단계 떨어지는지)이다. 그래서 받을 말이 앞에 없는 이 자리는 이어지지 않아 거른다."
     },
     {
      "n": 5,
      "trap": "차례 거꾸로 놓기",
      "verdict": "distractor",
      "why_tempting": "⑤ 뒤 The entire perceptual system…가 결론이라, 그 앞에 정리 문장을 넣고 싶어진다.",
-     "how_to_reject": "⑤ 앞 [6]이 instead of perceiving through… 로 차이를 이미 다"
+     "how_to_reject": "⑤ 앞 [6]이 이미 차이를 다 풀었으므로, 차이를 처음 알리는 [1]이 그 뒤에 오면 The difference is 가 새로 알릴 것이 없다. 그래서 앞뒤 차례가 뒤집히는 이 자리는 거른다."
     }
    ],
    "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-INSERT"
@@ -1606,14 +1606,14 @@
      "trap": "받을 말 없이 잇기",
      "verdict": "distractor",
      "why_tempting": "① 앞 문장이 인터넷의 유일한 장점을 인정하는 말이라, But 으로 시작하는 주어진 문장이 곧바로 반박하는 것처럼 보인다.",
-     "how_to_reject": "「주어진 문장의 지시어가 받는 대상이 이 자리 앞에 있는가?」로 보면, ① 뒤 문장 But this is more… 이 이미 그 반박을 맡고 this 가 ① 앞 문장을 받는다."
+     "how_to_reject": "「주어진 문장의 지시어가 받는 대상이 이 자리 앞에 있는가?」로 보면, ① 뒤 문장 But this is more… 이 이미 그 반박을 맡고 this 가 ① 앞 문장을 받는다. 그래서 받을 말이 앞에 없는 이 자리는 이어지지 않아 거른다."
     },
     {
      "n": 2,
      "trap": "덩이 가르기",
      "verdict": "distractor",
      "why_tempting": "② 앞에서 통념이 뒤집혔으니 그 근거가 이어질 차례로 느껴진다.",
-     "how_to_reject": "「이 자리 앞뒤 문장이 이미 끊김 없이 이어지는가?」로 보면, ② 뒤 문장은 Yes, the simple act of typing … 로 시작하는 양보이고, 이 Yes 는 앞 문장의 반박을 받아 한 발 물러서는 짝이다."
+     "how_to_reject": "「이 자리 앞뒤 문장이 이미 끊김 없이 이어지는가?」로 보면, ② 뒤 문장은 Yes, the simple act of typing … 로 시작하는 양보이고, 이 Yes 는 앞 문장의 반박을 받아 한 발 물러서는 짝이다. 그래서 이미 이어진 두 문장을 가르는 이 자리는 거른다."
     },
     {
      "n": 3,
@@ -1626,14 +1626,14 @@
      "verdict": "distractor",
      "lure_quote": "What one often gets is no more than abstract summaries of lengthy articles.",
      "why_tempting": "④ 앞 문장이 요약본밖에 못 얻는다는 내용이라 정확성 문제와 이어져 보인다.",
-     "how_to_reject": "④ 앞 문장은 주어진 문장이 말한 어려움의 이유이고, ④ 뒤 문장은 As a consequence 로 그 이유에서 결과를 끌어낸다."
+     "how_to_reject": "④ 앞 문장은 주어진 문장이 말한 어려움의 이유이고, ④ 뒤 문장은 As a consequence 로 그 이유에서 결과를 끌어낸다. 그래서 앞뒤 차례가 뒤집히는 이 자리는 거른다."
     },
     {
      "n": 5,
      "trap": "받을 말 없이 잇기",
      "verdict": "distractor",
      "why_tempting": "⑤ 뒤가 인터넷을 끊으라는 조언이라, 그 앞에 문제를 한 번 더 짚는 문장이 오는 배열이 그럴듯하다.",
-     "how_to_reject": "「주어진 문장의 지시어가 받는 대상이 이 자리 앞에 있는가?」로 보면, ⑤ 앞 문장은 이미 인터넷에 부정적인 추정(다운로드 수와 완독 수는 관계가 적다)이다."
+     "how_to_reject": "「주어진 문장의 지시어가 받는 대상이 이 자리 앞에 있는가?」로 보면, ⑤ 앞 문장은 이미 인터넷에 부정적인 추정(다운로드 수와 완독 수는 관계가 적다)이다. 그래서 받을 말이 앞에 없는 이 자리는 이어지지 않아 거른다."
     }
    ],
    "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-INSERT"
@@ -1672,28 +1672,28 @@
      "trap": "받을 말 없이 잇기",
      "verdict": "distractor",
      "why_tempting": "① 앞 문장이 작곡가의 빠른 작업에 대한 경탄이라, But 으로 시작하는 주어진 문장이 곧바로 그것을 누그러뜨리는 듯 보인다.",
-     "how_to_reject": "「주어진 문장의 지시어가 받는 대상이 이 자리 앞에 있는가?」로 보면, ① 뒤 3번 문장 But our admiration is often misdirected 가 이미 2번 문장의 경탄을 뒤집는다."
+     "how_to_reject": "「주어진 문장의 지시어가 받는 대상이 이 자리 앞에 있는가?」로 보면, ① 뒤 3번 문장 But our admiration is often misdirected 가 이미 2번 문장의 경탄을 뒤집는다. 그래서 받을 말이 앞에 없는 이 자리는 이어지지 않아 거른다."
     },
     {
      "n": 2,
      "trap": "덩이 가르기",
      "verdict": "distractor",
      "why_tempting": "② 앞 문장이 경탄이 잘못 향해 있다고만 하고 이유를 안 대므로, 이유처럼 보이는 주어진 문장이 이어질 것 같다.",
-     "how_to_reject": "「이 자리 앞뒤 문장이 이미 끊김 없이 이어지는가?」로 보면, ② 뒤 4번 문장 When we hear of… 가 3번 문장 misdirected 의 내용을 풀어 준다."
+     "how_to_reject": "「이 자리 앞뒤 문장이 이미 끊김 없이 이어지는가?」로 보면, ② 뒤 4번 문장 When we hear of… 가 3번 문장 misdirected 의 내용을 풀어 준다. 그래서 이미 이어진 두 문장을 가르는 이 자리는 거른다."
     },
     {
      "n": 3,
      "trap": "받을 말 없이 잇기",
      "verdict": "distractor",
      "why_tempting": "③ 앞 문장이 사실은 그렇지 않았다고 끝나서, 반대 사실을 대는 주어진 문장이 자연스러워 보인다.",
-     "how_to_reject": "「주어진 문장의 지시어가 받는 대상이 이 자리 앞에 있는가?」로 보면, ③ 뒤 5번 문장의 These great musicians 는 4번 문장의 Mozart 와 Mendelssohn 을 받는다."
+     "how_to_reject": "「주어진 문장의 지시어가 받는 대상이 이 자리 앞에 있는가?」로 보면, ③ 뒤 5번 문장의 These great musicians 는 4번 문장의 Mozart 와 Mendelssohn 을 받는다. 그래서 받을 말이 앞에 없는 이 자리는 이어지지 않아 거른다."
     },
     {
      "n": 4,
      "trap": "겉모양으로 낚기",
      "verdict": "distractor",
      "why_tempting": "④ 앞 5번 문장에 the unpleasant manual labor… 가 있어, 받아 적기의 수고를 말하는 주어진 문장의 pen 과 내용이 겹친다.",
-     "how_to_reject": "「겹치는 낱말이 두 자리에서 같은 일을 하는가?」로 보면, ④ 뒤 6번 문장 Then they got credit… 은 Then 으로 5번 문장의 미룸에서 곧바로 이어지는 결과다."
+     "how_to_reject": "「겹치는 낱말이 두 자리에서 같은 일을 하는가?」로 보면, ④ 뒤 6번 문장 Then they got credit… 은 Then 으로 5번 문장의 미룸에서 곧바로 이어지는 결과다. 그래서 겹치는 낱말은 넣을 근거가 못 되어 이 자리는 거른다."
     },
     {
      "n": 5,
@@ -1744,28 +1744,28 @@
      "trap": "받을 말 없이 잇기",
      "verdict": "distractor",
      "why_tempting": "① 앞 문장이 물질적 쾌락으로 삶을 채우는 능력에 의존한다고 해서, 그것을 반박하는 Rather 문장이 곧바로 올 것 같다.",
-     "how_to_reject": "「주어진 문장의 지시어가 받는 대상이 이 자리 앞에 있는가?」로 보면, ① 뒤 4번 문장 Painkillers as we know… 은 3번 문장의 relatively recent 와 control our suffering 을 이어받아 예를 든다."
+     "how_to_reject": "「주어진 문장의 지시어가 받는 대상이 이 자리 앞에 있는가?」로 보면, ① 뒤 4번 문장 Painkillers as we know… 은 3번 문장의 relatively recent 와 control our suffering 을 이어받아 예를 든다. 그래서 받을 말이 앞에 없는 이 자리는 이어지지 않아 거른다."
     },
     {
      "n": 2,
      "trap": "받을 말 없이 잇기",
      "verdict": "distractor",
      "why_tempting": "② 앞 4번 문장이 진통제(painkillers)를 말해 주어진 문장의 in pain 과 고통 관련 어휘가 겹친다.",
-     "how_to_reject": "「주어진 문장의 지시어가 받는 대상이 이 자리 앞에 있는가?」로 보면, ② 뒤 5번 문장의 These technological and economic advances 가 4번 문장의 진통제와 물질적 안락 접근성을 받는다."
+     "how_to_reject": "「주어진 문장의 지시어가 받는 대상이 이 자리 앞에 있는가?」로 보면, ② 뒤 5번 문장의 These technological and economic advances 가 4번 문장의 진통제와 물질적 안락 접근성을 받는다. 그래서 받을 말이 앞에 없는 이 자리는 이어지지 않아 거른다."
     },
     {
      "n": 3,
      "trap": "받을 말 없이 잇기",
      "verdict": "distractor",
      "why_tempting": "③ 앞 문장이 부정적 경험을 문제로 보고 긍정적 경험 극대화를 답으로 삼게 되었다고 끝나므로, 그것을 뒤집는 Rather 문장이 딱 맞아 보인다.",
-     "how_to_reject": "「주어진 문장의 지시어가 받는 대상이 이 자리 앞에 있는가?」로 보면, ③ 뒤 6번 문장이 Yet, through this we have forgotten … 으로 이미 그 전환을 맡고 있고, through this 가 5번 문장을 받는다."
+     "how_to_reject": "「주어진 문장의 지시어가 받는 대상이 이 자리 앞에 있는가?」로 보면, ③ 뒤 6번 문장이 Yet, through this we have forgotten … 으로 이미 그 전환을 맡고 있고, through this 가 5번 문장을 받는다. 그래서 받을 말이 앞에 없는 이 자리는 이어지지 않아 거른다."
     },
     {
      "n": 4,
      "trap": "차례 거꾸로 놓기",
      "verdict": "distractor",
      "why_tempting": "④ 앞 6번 문장(being happy in life…)에 not 이 있어 Rather 가 받을 부정처럼 보인다.",
-     "how_to_reject": "④ 뒤 7번 문장 Comfort contentment and satisfaction… 가 더 강한 부정으로 6번 문장을 이어받는다."
+     "how_to_reject": "④ 뒤 7번 문장 Comfort contentment and satisfaction… 가 더 강한 부정으로 6번 문장을 이어받는다. 그래서 앞뒤 차례가 뒤집히는 이 자리는 거른다."
     },
     {
      "n": 5,
@@ -1818,21 +1818,21 @@
      "verdict": "distractor",
      "lure_quote": "A famous one is located outside a well-known restaurant",
      "why_tempting": "① 앞 문장이 그랜드 센트럴 역의 유명한 장소를 소개해서, 그곳의 원리를 바로 설명하는 것처럼 보인다.",
-     "how_to_reject": "「주어진 문장의 지시어가 받는 대상이 이 자리 앞에 있는가?」로 보면, ① 자리에서 That 이 받을 수 있는 것은 그 장소가 있다는 사실뿐인데, 장소가 있다는 것이 두 사람을 초점 근처에 세우지는 않는다."
+     "how_to_reject": "「주어진 문장의 지시어가 받는 대상이 이 자리 앞에 있는가?」로 보면, ① 자리에서 That 이 받을 수 있는 것은 그 장소가 있다는 사실뿐인데, 장소가 있다는 것이 두 사람을 초점 근처에 세우지는 않는다. 그래서 받을 말이 앞에 없는 이 자리는 이어지지 않아 거른다."
     },
     {
      "n": 2,
      "trap": "기타",
      "verdict": "distractor",
      "why_tempting": "② 앞 문장에 forty feet apart 와 passageway 가 있어 주어진 문장의 passageway’s curved walls 와 겹친다.",
-     "how_to_reject": "② 앞 문장이 말하는 것은 거리와 사이에 통로가 있다는 사실이지 어디에 서라는 배치가 아니다."
+     "how_to_reject": "② 앞 문장이 말하는 것은 거리와 사이에 통로가 있다는 사실이지 어디에 서라는 배치가 아니다. 그래서 이 자리는 이어지지 않아 거른다."
     },
     {
      "n": 3,
      "trap": "받을 말 없이 잇기",
      "verdict": "distractor",
      "why_tempting": "③ 앞 문장이 서로는 잘 들리는데 행인은 못 듣는다는 현상이라, 왜 그런지 설명이 이어질 차례로 느껴진다.",
-     "how_to_reject": "「주어진 문장의 지시어가 받는 대상이 이 자리 앞에 있는가?」로 보면, ③ 뒤 문장이 To produce this effect 로 시작하고 this effect 는 ③ 앞 문장의 현상을 받는다."
+     "how_to_reject": "「주어진 문장의 지시어가 받는 대상이 이 자리 앞에 있는가?」로 보면, ③ 뒤 문장이 To produce this effect 로 시작하고 this effect 는 ③ 앞 문장의 현상을 받는다. 그래서 받을 말이 앞에 없는 이 자리는 이어지지 않아 거른다."
     },
     {
      "n": 4,
@@ -1851,7 +1851,7 @@
      "trap": "덩이 가르기",
      "verdict": "distractor",
      "why_tempting": "⑤ 앞뒤에 focus 와 반사파 이야기가 몰려 있어 용어를 도입하는 문장도 그 근처가 자연스러워 보인다.",
-     "how_to_reject": "「이 자리 앞뒤 문장이 이미 끊김 없이 이어지는가?」로 보면, ⑤ 앞 문장 Ordinarily, … 와 뒤 문장 But when you whisper… … 는 보통의 경우와 초점에서의 경우를 맞세운 한 쌍이다."
+     "how_to_reject": "「이 자리 앞뒤 문장이 이미 끊김 없이 이어지는가?」로 보면, ⑤ 앞 문장 Ordinarily, … 와 뒤 문장 But when you whisper… … 는 보통의 경우와 초점에서의 경우를 맞세운 한 쌍이다. 그래서 이미 이어진 두 문장을 가르는 이 자리는 거른다."
     }
    ],
    "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-INSERT"
@@ -1890,7 +1890,7 @@
      "trap": "받을 말 없이 잇기",
      "verdict": "distractor",
      "why_tempting": "① 앞 3번 문장(Concerns of the present…)도 명료함을 방해하는 요인이라, Compounding the difficulty 가 곧바로 이어지는 것처럼 읽힌다.",
-     "how_to_reject": "「주어진 문장의 지시어가 받는 대상이 이 자리 앞에 있는가?」로 보면, ①에 넣으면 5번 문장의 Alternatively 바로 앞이 4번 문장(결정의 복잡성)이 된다."
+     "how_to_reject": "「주어진 문장의 지시어가 받는 대상이 이 자리 앞에 있는가?」로 보면, ①에 넣으면 5번 문장의 Alternatively 바로 앞이 4번 문장(결정의 복잡성)이 된다. 그래서 받을 말이 앞에 없는 이 자리는 이어지지 않아 거른다."
     },
     {
      "n": 2,
@@ -1909,21 +1909,21 @@
      "trap": "겉모양으로 낚기",
      "verdict": "distractor",
      "why_tempting": "③ 앞 문장에 information(fragmentary)이 있어 information overload 와 낱말이 겹친다.",
-     "how_to_reject": "「겹치는 낱말이 두 자리에서 같은 일을 하는가?」로 보면, ③에 넣으면 5번 Alternatively 문장이 주어진 문장보다"
+     "how_to_reject": "「겹치는 낱말이 두 자리에서 같은 일을 하는가?」로 보면, ③에 넣으면 5번 Alternatively 문장이 주어진 문장보다 앞에 와 짝이 어긋나고, information 이 겹치는 것은 화제가 같다는 표시일 뿐이다. 그래서 겹치는 낱말은 넣을 근거가 못 되어 이 자리는 거른다."
     },
     {
      "n": 4,
      "trap": "받을 말 없이 잇기",
      "verdict": "distractor",
      "why_tempting": "④ 앞 문장(the merits ...",
-     "how_to_reject": "「주어진 문장의 지시어가 받는 대상이 이 자리 앞에 있는가?」로 보면, ④ 뒤 7번 문장의 Instead those decisions 는 6번 문장의 a leader’s most important… 을 곧바로 받는다."
+     "how_to_reject": "「주어진 문장의 지시어가 받는 대상이 이 자리 앞에 있는가?」로 보면, ④ 뒤 7번 문장의 Instead those decisions 는 6번 문장의 a leader’s most important… 을 곧바로 받는다. 그래서 받을 말이 앞에 없는 이 자리는 이어지지 않아 거른다."
     },
     {
      "n": 5,
      "trap": "차례 거꾸로 놓기",
      "verdict": "distractor",
      "why_tempting": "⑤ 뒤가 The result is one of judgment 라서, 그 앞에 마지막 어려움 하나를 더 얹는 배열이 그럴듯하다.",
-     "how_to_reject": "⑤ 앞 7번 문장(assigning weights … which one predominates)과 8번 문장(The result is one of judgment)은 과정에서 결과로 이어진 이음매다."
+     "how_to_reject": "⑤ 앞 7번 문장(assigning weights … which one predominates)과 8번 문장(The result is one of judgment)은 과정에서 결과로 이어진 이음매다. 그래서 앞뒤 차례가 뒤집히는 이 자리는 거른다."
     }
    ],
    "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-INSERT"
@@ -1962,28 +1962,28 @@
      "trap": "덩이 가르기",
      "verdict": "distractor",
      "why_tempting": "① 앞 4번 문장이 발광이 박쥐에게 경고가 된다는 주장이라, 그것을 입증하는 조작 실험이 곧바로 와야 할 것 같다.",
-     "how_to_reject": "「이 자리 앞뒤 문장이 이미 끊김 없이 이어지는가?」로 보면, 주어진 문장의 a new set of bats(새 한 무리)는 첫 무리로 한 실험을 전제한다."
+     "how_to_reject": "「이 자리 앞뒤 문장이 이미 끊김 없이 이어지는가?」로 보면, 주어진 문장의 a new set of bats(새 한 무리)는 첫 무리로 한 실험을 전제한다. 그래서 이미 이어진 두 문장을 가르는 이 자리는 거른다."
     },
     {
      "n": 2,
      "trap": "받을 말 없이 잇기",
      "verdict": "distractor",
      "why_tempting": "② 앞 문장이 삼키면 박쥐가 토한다는 기제 설명이어서, 이어 실험 이야기가 나오는 것이 자연스러워 보인다.",
-     "how_to_reject": "「주어진 문장의 지시어가 받는 대상이 이 자리 앞에 있는가?」로 보면, ② 뒤 6번 문장 The team placed eight… … 이 실험의 첫 소개다."
+     "how_to_reject": "「주어진 문장의 지시어가 받는 대상이 이 자리 앞에 있는가?」로 보면, ② 뒤 6번 문장 The team placed eight… … 이 실험의 첫 소개다. 그래서 받을 말이 앞에 없는 이 자리는 이어지지 않아 거른다."
     },
     {
      "n": 3,
      "trap": "차례 거꾸로 놓기",
      "verdict": "distractor",
      "why_tempting": "③ 앞이 실험 설정(박쥐 여덟 마리, 나흘)이라 곧바로 조작 조건을 덧붙이는 배열이 그럴듯하다.",
-     "how_to_reject": "③ 뒤는 7번 During the first night, 8번 But by the fourth night 으로 첫날에서 넷째 날로 시간 연쇄가 이어진다."
+     "how_to_reject": "③ 뒤는 7번 During the first night, 8번 But by the fourth night 으로 첫날에서 넷째 날로 시간 연쇄가 이어진다. 그래서 앞뒤 차례가 뒤집히는 이 자리는 거른다."
     },
     {
      "n": 4,
      "trap": "덩이 가르기",
      "verdict": "distractor",
      "why_tempting": "④ 앞 문장이 첫날 밤 모든 박쥐가 반딧불이를 적어도 한 마리 잡았다는 결과라, 다음에 다른 조건의 결과가 오는 대조 배열로 읽힌다.",
-     "how_to_reject": "「이 자리 앞뒤 문장이 이미 끊김 없이 이어지는가?」로 보면, ④ 뒤 8번 문장은 But by the fourth night 으로 7번 문장(첫날 밤)과 첫날/넷째 날 대조쌍을 이룬다."
+     "how_to_reject": "「이 자리 앞뒤 문장이 이미 끊김 없이 이어지는가?」로 보면, ④ 뒤 8번 문장은 But by the fourth night 으로 7번 문장(첫날 밤)과 첫날/넷째 날 대조쌍을 이룬다. 그래서 이미 이어진 두 문장을 가르는 이 자리는 거른다."
     },
     {
      "n": 5,
@@ -2034,14 +2034,14 @@
      "trap": "덩이 가르기",
      "verdict": "distractor",
      "why_tempting": "① 앞 첫 문장이 '우리는 알아채지도 못한 채 수 문제를 푼다'는 총론이라, 그 뒤에 결과를 말하는 주어진 문장을 두고 싶어진다",
-     "how_to_reject": "「이 자리 앞뒤 문장이 이미 끊김 없이 이어지는가?」로 보면, ① 뒤 For example suppose you… 이 첫 문장의 총론을 받는 예시라 사이를 벌릴 수 없다."
+     "how_to_reject": "「이 자리 앞뒤 문장이 이미 끊김 없이 이어지는가?」로 보면, ① 뒤 For example suppose you… 이 첫 문장의 총론을 받는 예시라 사이를 벌릴 수 없다. 그래서 이미 이어진 두 문장을 가르는 이 자리는 거른다."
     },
     {
      "n": 2,
      "trap": "겉모양으로 낚기",
      "verdict": "distractor",
      "why_tempting": "② 앞 문장에 everyone there has a… 가 있어 주어진 문장의 copies 와 낱말이 그대로 겹치고, '충분한 수'라는 이야기와도 이어져 보인다.",
-     "how_to_reject": "「겹치는 낱말이 두 자리에서 같은 일을 하는가?」로 보면, ② 뒤 문장 You can deal with… 의 this 는 ② 앞 문장의 과제(모두가 유인물을 갖게 하고 싶다)를 받아야 하므로 사이를 벌리면 선행어가 끊긴다."
+     "how_to_reject": "「겹치는 낱말이 두 자리에서 같은 일을 하는가?」로 보면, ② 뒤 문장 You can deal with… 의 this 는 ② 앞 문장의 과제(모두가 유인물을 갖게 하고 싶다)를 받아야 하므로 사이를 벌리면 선행어가 끊긴다. 그래서 겹치는 낱말은 넣을 근거가 못 되어 이 자리는 거른다."
     },
     {
      "n": 3,
@@ -2060,14 +2060,14 @@
      "verdict": "distractor",
      "lure_quote": "You have then solved this problem without resorting to arithmetic",
      "why_tempting": "④ 앞 문장이 이미 '이 문제를 풀었다'고 선언하므로, 그 뒤에 무엇을 알게 되는지를 붙이면 마무리가 되는 듯 보인다",
-     "how_to_reject": "④ 앞 문장의 then 이 앞에 완료를 요구하는데, 그 완료를 만들어 주는 것이 바로 주어진 문장이다."
+     "how_to_reject": "④ 앞 문장의 then 이 앞에 완료를 요구하는데, 그 완료를 만들어 주는 것이 바로 주어진 문장이다. 그래서 이 자리는 이어지지 않아 거른다."
     },
     {
      "n": 5,
      "trap": "차례 거꾸로 놓기",
      "verdict": "distractor",
      "why_tempting": "⑤ 뒤 마지막 문장이 '수가 우리에게 해 주는 일은 두 집합의 크기를 견주는 것'이라는 일반화라, 그 앞에 구체 결과를 두면 정리되는 듯 보인다",
-     "how_to_reject": "⑤ 앞 문장이 이미 they allow precise comparison… 로 비교를 말했고 마지막 문장이 그것을 일반화하는 짝이다."
+     "how_to_reject": "⑤ 앞 문장이 이미 they allow precise comparison… 로 비교를 말했고 마지막 문장이 그것을 일반화하는 짝이다. 그래서 앞뒤 차례가 뒤집히는 이 자리는 거른다."
     }
    ],
    "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-INSERT"
@@ -2106,21 +2106,21 @@
      "trap": "기타",
      "verdict": "distractor",
      "why_tempting": "① 앞 첫 문장 Film has no grammar 가 부정문이라, 부정을 대체하는 Rather 가 곧바로 붙을 자리로 보인다",
-     "how_to_reject": "① 뒤 There are however some… 의 however 가 첫 문장을 뒤집는 짝이라 사이를 벌릴 수 없다."
+     "how_to_reject": "① 뒤 There are however some… 의 however 가 첫 문장을 뒤집는 짝이라 사이를 벌릴 수 없다. 그래서 이 자리는 이어지지 않아 거른다."
     },
     {
      "n": 2,
      "trap": "덩이 가르기",
      "verdict": "distractor",
      "why_tempting": "② 앞 문장이 film 의 syntax 를 정의해, 그 syntax 가 어떻게 생겨났는지를 말하는 주어진 문장이 이어질 자리로 보인다",
-     "how_to_reject": "「이 자리 앞뒤 문장이 이미 끊김 없이 이어지는가?」로 보면, ② 뒤 문장 As with written and… 이 앞 문장의 정의를 이어받아 성격을 규정하는 같은 걸음이다."
+     "how_to_reject": "「이 자리 앞뒤 문장이 이미 끊김 없이 이어지는가?」로 보면, ② 뒤 문장 As with written and… 이 앞 문장의 정의를 이어받아 성격을 규정하는 같은 걸음이다. 그래서 이미 이어진 두 문장을 가르는 이 자리는 거른다."
     },
     {
      "n": 3,
      "trap": "기타",
      "verdict": "distractor",
      "why_tempting": "③ 앞 문장에 a result of its… 이라는 부정이 실제로 들어 있어, Rather 가 그 부정을 받는 것처럼 보인다.",
-     "how_to_reject": "그 문장은 A, not B 형이라 대체항(a result of its usage)이 이미 문장 안에 있어 Rather 가 새로 댈 것이 없다."
+     "how_to_reject": "그 문장은 A, not B 형이라 대체항(a result of its usage)이 이미 문장 안에 있어 Rather 가 새로 댈 것이 없다. 그래서 이 자리는 이어지지 않아 거른다."
     },
     {
      "n": 4,
@@ -2138,7 +2138,7 @@
      "trap": "덩이 가르기",
      "verdict": "distractor",
      "why_tempting": "⑤ 뒤 마지막 문장이 시대에 따라 달라진 관행을 말해, 주어진 문장의 '실제로 쓰이며 자리 잡았다'와 이어져 보인다",
-     "how_to_reject": "「이 자리 앞뒤 문장이 이미 끊김 없이 이어지는가?」로 보면, ⑤ 앞 문장의 it has changed considerably… 를 마지막 문장이 사례로 받는 짝이라 사이를 벌릴 수 없다."
+     "how_to_reject": "「이 자리 앞뒤 문장이 이미 끊김 없이 이어지는가?」로 보면, ⑤ 앞 문장의 it has changed considerably… 를 마지막 문장이 사례로 받는 짝이라 사이를 벌릴 수 없다. 그래서 이미 이어진 두 문장을 가르는 이 자리는 거른다."
     }
    ],
    "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-INSERT"
@@ -2177,7 +2177,7 @@
      "trap": "받을 말 없이 잇기",
      "verdict": "distractor",
      "why_tempting": "① 앞 첫 문장에 supervisor·employee·performance 가 한꺼번에 나와 주어진 문장과 낱말이 가장 많이 겹치고, however 로 곧바로 뒤집기에도 어색하지 않아 보인다",
-     "how_to_reject": "「주어진 문장의 지시어가 받는 대상이 이 자리 앞에 있는가?」로 보면, ① 뒤 문장 This is because the… 의 This 는 앞 문장(직속 상사가 평가한다)을 받아야 한다."
+     "how_to_reject": "「주어진 문장의 지시어가 받는 대상이 이 자리 앞에 있는가?」로 보면, ① 뒤 문장 This is because the… 의 This 는 앞 문장(직속 상사가 평가한다)을 받아야 한다. 그래서 받을 말이 앞에 없는 이 자리는 이어지지 않아 거른다."
     },
     {
      "n": 2,
@@ -2195,21 +2195,21 @@
      "trap": "덩이 가르기",
      "verdict": "distractor",
      "why_tempting": "③ 앞이 수사의문문이라 그 뒤에 문제를 명시하는 문장을 두면 흐름이 정리되는 듯 보인다",
-     "how_to_reject": "「이 자리 앞뒤 문장이 이미 끊김 없이 이어지는가?」로 보면, ③ 뒤 문장 To eliminate this dilemma… ~ 360-degree evaluations 가 그 의문문에 곧바로 붙는 대책이라 사이를 벌릴 수 없다."
+     "how_to_reject": "「이 자리 앞뒤 문장이 이미 끊김 없이 이어지는가?」로 보면, ③ 뒤 문장 To eliminate this dilemma… ~ 360-degree evaluations 가 그 의문문에 곧바로 붙는 대책이라 사이를 벌릴 수 없다. 그래서 이미 이어진 두 문장을 가르는 이 자리는 거른다."
     },
     {
      "n": 4,
      "trap": "덩이 가르기",
      "verdict": "distractor",
      "why_tempting": "④ 앞에서 새 제도 이름이 나오고 ④ 뒤에서 평가 주체가 늘어나므로, 그 사이에 왜 그래야 하는지를 넣고 싶어진다",
-     "how_to_reject": "「이 자리 앞뒤 문장이 이미 끊김 없이 이어지는가?」로 보면, ④ 뒤 문장 Employees are rated not… ~ 는 앞 문장의 assessments referred to as 360-degree evaluations 가 무엇인지 풀어 쓴 같은 걸음이다."
+     "how_to_reject": "「이 자리 앞뒤 문장이 이미 끊김 없이 이어지는가?」로 보면, ④ 뒤 문장 Employees are rated not… ~ 는 앞 문장의 assessments referred to as 360-degree evaluations 가 무엇인지 풀어 쓴 같은 걸음이다. 그래서 이미 이어진 두 문장을 가르는 이 자리는 거른다."
     },
     {
      "n": 5,
      "trap": "겉모양으로 낚기",
      "verdict": "distractor",
      "why_tempting": "⑤ 뒤 마지막 문장에 have a greater opportunity… 가 있어 주어진 문장의 not able to observe ~ performance 와 낱말이 그대로 맞물린다",
-     "how_to_reject": "「겹치는 낱말이 두 자리에서 같은 일을 하는가?」로 보면, 그 문장의 The reason for this approach 의 this approach 는 ⑤ 앞 문장이 설명한 360도 평가를 받는다."
+     "how_to_reject": "「겹치는 낱말이 두 자리에서 같은 일을 하는가?」로 보면, 그 문장의 The reason for this approach 의 this approach 는 ⑤ 앞 문장이 설명한 360도 평가를 받는다. 그래서 겹치는 낱말은 넣을 근거가 못 되어 이 자리는 거른다."
     }
    ],
    "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-INSERT"
@@ -2248,21 +2248,21 @@
      "trap": "받을 말 없이 잇기",
      "verdict": "distractor",
      "why_tempting": "① 앞 첫 문장이 수면의 진화적 역할을 여는 총론이라, 그 뒤에 수면의 성질을 하나 덧붙이고 싶어진다",
-     "how_to_reject": "「주어진 문장의 지시어가 받는 대상이 이 자리 앞에 있는가?」로 보면, 첫 문장은 The role that sleep… 로 '아직 연구 중'이라는 상태 진술이라 참이라고 평가할 명제가 아니다."
+     "how_to_reject": "「주어진 문장의 지시어가 받는 대상이 이 자리 앞에 있는가?」로 보면, 첫 문장은 The role that sleep… 로 '아직 연구 중'이라는 상태 진술이라 참이라고 평가할 명제가 아니다. 그래서 받을 말이 앞에 없는 이 자리는 이어지지 않아 거른다."
     },
     {
      "n": 2,
      "trap": "받을 말 없이 잇기",
      "verdict": "distractor",
      "why_tempting": "② 앞 문장이 수면을 대사 절약 상태로 규정해, 수면의 또 다른 성질을 말하는 주어진 문장이 이어질 자리로 보인다",
-     "how_to_reject": "「주어진 문장의 지시어가 받는 대상이 이 자리 앞에 있는가?」로 보면, ② 뒤 문장 This seems true for… 의 This 는 ② 앞 문장의 가설을 받는다."
+     "how_to_reject": "「주어진 문장의 지시어가 받는 대상이 이 자리 앞에 있는가?」로 보면, ② 뒤 문장 This seems true for… 의 This 는 ② 앞 문장의 가설을 받는다. 그래서 받을 말이 앞에 없는 이 자리는 이어지지 않아 거른다."
     },
     {
      "n": 3,
      "trap": "겉모양으로 낚기",
      "verdict": "distractor",
      "why_tempting": "주어진 문장의 This is particularly true 가 ③ 앞 This seems true 와 ③ 뒤 It may be true… 사이에 놓여 true 가 세 번 이어지는 모양이 된다.",
-     "how_to_reject": "「겹치는 낱말이 두 자리에서 같은 일을 하는가?」로 보면, as well 이 앞 문장의 사례에 같은 종류의 사례를 더하는 표지라 ③ 앞뒤가 한 짝이다."
+     "how_to_reject": "「겹치는 낱말이 두 자리에서 같은 일을 하는가?」로 보면, as well 이 앞 문장의 사례에 같은 종류의 사례를 더하는 표지라 ③ 앞뒤가 한 짝이다. 그래서 겹치는 낱말은 넣을 근거가 못 되어 이 자리는 거른다."
     },
     {
      "n": 4,
@@ -2270,7 +2270,7 @@
      "verdict": "distractor",
      "lure_quote": "for a prey species to avoid predators after dark",
      "why_tempting": "④ 앞 문장(어두워진 뒤 포식자를 피한다는 사례) 다음에 총평을 두면 앞 절반이 정리되는 듯 보인다",
-     "how_to_reject": "④ 뒤 On the other hand 는 앞의 '대사 절약' 계열 설명 전체를 받아 뒤집는 표지라, 그 사이를 벌리면 뒤집을 대상이 잘린다."
+     "how_to_reject": "④ 뒤 On the other hand 는 앞의 '대사 절약' 계열 설명 전체를 받아 뒤집는 표지라, 그 사이를 벌리면 뒤집을 대상이 잘린다. 그래서 이 자리는 이어지지 않아 거른다."
     },
     {
      "n": 5,
@@ -2320,21 +2320,21 @@
      "trap": "받을 말 없이 잇기",
      "verdict": "distractor",
      "why_tempting": "① 앞 2번 문장(The earliest humans)에서 재료의 역사가 시작되므로, 시대를 말하는 주어진 문장을 역사 서술 첫머리인 ①에 두고 싶어진다.",
-     "how_to_reject": "「주어진 문장의 지시어가 받는 대상이 이 자리 앞에 있는가?」로 보면, ① 뒤 3번 문장 With time, they discovered techniques 의 they 는 2번 문장의 The earliest humans 를 받아야 한다."
+     "how_to_reject": "「주어진 문장의 지시어가 받는 대상이 이 자리 앞에 있는가?」로 보면, ① 뒤 3번 문장 With time, they discovered techniques 의 they 는 2번 문장의 The earliest humans 를 받아야 한다. 그래서 받을 말이 앞에 없는 이 자리는 이어지지 않아 거른다."
     },
     {
      "n": 2,
      "trap": "겉모양으로 낚기",
      "verdict": "distractor",
      "why_tempting": "② 뒤 4번 문장에 the properties of a… 가 있어 주어진 문장의 materials·their properties 와 낱말이 그대로 겹친다.",
-     "how_to_reject": "「겹치는 낱말이 두 자리에서 같은 일을 하는가?」로 보면, 4번 문장의 Furthermore 는 3번 문장의 발견(새 재료 제조 기술)에 같은 종류의 발견을 더하는 표지라 3번·4번 문장이 한 짝이다."
+     "how_to_reject": "「겹치는 낱말이 두 자리에서 같은 일을 하는가?」로 보면, 4번 문장의 Furthermore 는 3번 문장의 발견(새 재료 제조 기술)에 같은 종류의 발견을 더하는 표지라 3번·4번 문장이 한 짝이다. 그래서 겹치는 낱말은 넣을 근거가 못 되어 이 자리는 거른다."
     },
     {
      "n": 3,
      "trap": "차례 거꾸로 놓기",
      "verdict": "distractor",
      "why_tempting": "③ 앞 4번 문장이 열처리·첨가물로 성질을 바꿀 수 있다는 발견을 말해, 구조와 성질의 관계를 말하는 주어진 문장과 내용이 이어져 보인다.",
-     "how_to_reject": "③ 뒤 5번 문장의 At this point 가 '최근'을 가리키게 되는데, 5번 문장은 materials utilization was totally… 라 '아직 주어진 재료에서 고르기만 하던 단계'다."
+     "how_to_reject": "③ 뒤 5번 문장의 At this point 가 '최근'을 가리키게 되는데, 5번 문장은 materials utilization was totally… 라 '아직 주어진 재료에서 고르기만 하던 단계'다. 그래서 앞뒤 차례가 뒤집히는 이 자리는 거른다."
     },
     {
      "n": 4,
@@ -2354,7 +2354,7 @@
      "trap": "차례 거꾸로 놓기",
      "verdict": "distractor",
      "why_tempting": "⑤ 뒤 7번 문장이 Thus 로 시작하는 결론이라, 그 앞에 시대를 정리하는 문장을 두면 마무리가 매끄러워 보인다.",
-     "how_to_reject": "⑤ 앞 6번 문장이 이미 This knowledge ~ has empowered them 으로 지식과 사람을 지시어로 받고 있다."
+     "how_to_reject": "⑤ 앞 6번 문장이 이미 This knowledge ~ has empowered them 으로 지식과 사람을 지시어로 받고 있다. 그래서 앞뒤 차례가 뒤집히는 이 자리는 거른다."
     }
    ],
    "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-INSERT"
@@ -2393,7 +2393,7 @@
      "trap": "차례 거꾸로 놓기",
      "verdict": "distractor",
      "why_tempting": "① 앞 2번 문장이 식품 선택을 정하는 사회적 역학이 복잡해진다는 총론이라, 개인과 큰 서사를 잇는 주어진 문장도 총론처럼 그 옆에 어울려 보인다.",
-     "how_to_reject": "① 뒤 3번 문장의 In the past 와 4번 문장의 Nowadays 가 과거-현재 대조 한 쌍을 연다."
+     "how_to_reject": "① 뒤 3번 문장의 In the past 와 4번 문장의 Nowadays 가 과거-현재 대조 한 쌍을 연다. 그래서 앞뒤 차례가 뒤집히는 이 자리는 거른다."
     },
     {
      "n": 2,
@@ -2407,14 +2407,14 @@
      "trap": "겉모양으로 낚기",
      "verdict": "distractor",
      "why_tempting": "③ 앞 4번 문장의 personal preferences 가 주어진 문장의 Personal stories 와 낱말이 그대로 겹친다.",
-     "how_to_reject": "「겹치는 낱말이 두 자리에서 같은 일을 하는가?」로 보면, ③ 뒤 5번 문장 Everybody feels different and special 은 4번 문장의 personal preferences 를 사람 차원으로 풀어 쓴 같은 걸음이다."
+     "how_to_reject": "「겹치는 낱말이 두 자리에서 같은 일을 하는가?」로 보면, ③ 뒤 5번 문장 Everybody feels different and special 은 4번 문장의 personal preferences 를 사람 차원으로 풀어 쓴 같은 걸음이다. 그래서 겹치는 낱말은 넣을 근거가 못 되어 이 자리는 거른다."
     },
     {
      "n": 4,
      "trap": "덩이 가르기",
      "verdict": "distractor",
      "why_tempting": "④ 앞 5번 문장이 개인이 자기 취향에 맞는 제품을 기대한다고 해서, Personal stories 로 시작하는 주어진 문장이 바로 뒤에 붙을 자리로 보인다.",
-     "how_to_reject": "「이 자리 앞뒤 문장이 이미 끊김 없이 이어지는가?」로 보면, ④ 자리까지 지문에는 개인 취향만 있고, 개인이 이어질 집단은 ④ 뒤 6번 문장의 almost tribal formations 에서 처음 나온다."
+     "how_to_reject": "「이 자리 앞뒤 문장이 이미 끊김 없이 이어지는가?」로 보면, ④ 자리까지 지문에는 개인 취향만 있고, 개인이 이어질 집단은 ④ 뒤 6번 문장의 almost tribal formations 에서 처음 나온다. 그래서 이미 이어진 두 문장을 가르는 이 자리는 거른다."
     },
     {
      "n": 5,
@@ -2465,21 +2465,21 @@
      "trap": "차례 거꾸로 놓기",
      "verdict": "distractor",
      "why_tempting": "2번 문장 requires new cultivars and management methods 의 「새것이 필요하다」가 주어진 문장의 「새 살충제 개발이 어렵다」와 이어지는 듯하다.",
-     "how_to_reject": "①은 2번과 3번 문장 사이다."
+     "how_to_reject": "①은 2번과 3번 문장 사이다. 그래서 앞뒤 차례가 뒤집히는 이 자리는 거른다."
     },
     {
      "n": 2,
      "trap": "겉모양으로 낚기",
      "verdict": "distractor",
      "why_tempting": "3번 문장의 beneficial 과 4번 문장의 Developing new … pesticides 가 주어진 문장의 beneficial effects·develop new pesticides 와 그대로 겹친다.",
-     "how_to_reject": "「겹치는 낱말이 두 자리에서 같은 일을 하는가?」로 보면, ②는 3번과 4번 문장 사이다."
+     "how_to_reject": "「겹치는 낱말이 두 자리에서 같은 일을 하는가?」로 보면, ②는 3번과 4번 문장 사이다. 그래서 겹치는 낱말은 넣을 근거가 못 되어 이 자리는 거른다."
     },
     {
      "n": 3,
      "trap": "받을 말 없이 잇기",
      "verdict": "distractor",
      "why_tempting": "4번 문장 Developing new … pesticides 와 어구가 겹치고 5번 문장에서 논조가 부정으로 바뀌어 전환의 시작처럼 보인다.",
-     "how_to_reject": "「주어진 문장의 지시어가 받는 대상이 이 자리 앞에 있는가?」로 보면, ③은 4번과 5번 문장 사이다."
+     "how_to_reject": "「주어진 문장의 지시어가 받는 대상이 이 자리 앞에 있는가?」로 보면, ③은 4번과 5번 문장 사이다. 그래서 받을 말이 앞에 없는 이 자리는 이어지지 않아 거른다."
     },
     {
      "n": 4,
@@ -2498,7 +2498,7 @@
      "trap": "차례 거꾸로 놓기",
      "verdict": "distractor",
      "why_tempting": "6번 문장(큰 비용)과 주어진 문장(개발이 어렵다)이 같은 방향이고, 7번 문장 Consequently 바로 앞이 총평 자리로 보인다.",
-     "how_to_reject": "⑤는 6번과 7번 문장 사이다."
+     "how_to_reject": "⑤는 6번과 7번 문장 사이다. 그래서 앞뒤 차례가 뒤집히는 이 자리는 거른다."
     }
    ],
    "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-INSERT"
@@ -2537,14 +2537,14 @@
      "trap": "받을 말 없이 잇기",
      "verdict": "distractor",
      "why_tempting": "4번 문장 its best response is… 가 일반 원리처럼 읽혀 「이치에 맞는다」는 평가를 붙이고 싶어진다.",
-     "how_to_reject": "「주어진 문장의 지시어가 받는 대상이 이 자리 앞에 있는가?」로 보면, ①은 4번과 5번 문장 사이다."
+     "how_to_reject": "「주어진 문장의 지시어가 받는 대상이 이 자리 앞에 있는가?」로 보면, ①은 4번과 5번 문장 사이다. 그래서 받을 말이 앞에 없는 이 자리는 이어지지 않아 거른다."
     },
     {
      "n": 2,
      "trap": "받을 말 없이 잇기",
      "verdict": "distractor",
      "why_tempting": "5번 문장이 이탈이 위험 신호가 될 수 있다고 해서 신호의 신뢰도를 말하는 주어진 문장이 곧바로 붙을 듯하다.",
-     "how_to_reject": "「주어진 문장의 지시어가 받는 대상이 이 자리 앞에 있는가?」로 보면, ②는 5번과 6번 문장 사이다."
+     "how_to_reject": "「주어진 문장의 지시어가 받는 대상이 이 자리 앞에 있는가?」로 보면, ②는 5번과 6번 문장 사이다. 그래서 받을 말이 앞에 없는 이 자리는 이어지지 않아 거른다."
     },
     {
      "n": 3,
@@ -2563,14 +2563,14 @@
      "trap": "덩이 가르기",
      "verdict": "distractor",
      "why_tempting": "7번 문장이 「포식 위협과 무관한 이유」를 말해 신뢰도 이야기와 바로 맞물리는 듯하다.",
-     "how_to_reject": "「이 자리 앞뒤 문장이 이미 끊김 없이 이어지는가?」로 보면, ④는 7번과 8번 문장 사이다."
+     "how_to_reject": "「이 자리 앞뒤 문장이 이미 끊김 없이 이어지는가?」로 보면, ④는 7번과 8번 문장 사이다. 그래서 이미 이어진 두 문장을 가르는 이 자리는 거른다."
     },
     {
      "n": 5,
      "trap": "차례 거꾸로 놓기",
      "verdict": "distractor",
      "why_tempting": "9번 문장이 「여러 마리가 동시에 떠나면 진짜 위협」이라는 결론이라 그 앞에 총평을 두고 싶어진다.",
-     "how_to_reject": "⑤는 8번과 9번 문장 사이다."
+     "how_to_reject": "⑤는 8번과 9번 문장 사이다. 그래서 앞뒤 차례가 뒤집히는 이 자리는 거른다."
     }
    ],
    "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-INSERT"
@@ -2609,7 +2609,7 @@
      "trap": "겉모양으로 낚기",
      "verdict": "distractor",
      "why_tempting": "2번 문장 we tend to see… 이 주어진 문장과 group·people 을 공유한다.",
-     "how_to_reject": "「겹치는 낱말이 두 자리에서 같은 일을 하는가?」로 보면, ①은 2번과 3번 문장 사이다."
+     "how_to_reject": "「겹치는 낱말이 두 자리에서 같은 일을 하는가?」로 보면, ①은 2번과 3번 문장 사이다. 그래서 겹치는 낱말은 넣을 근거가 못 되어 이 자리는 거른다."
     },
     {
      "n": 2,
@@ -2628,21 +2628,21 @@
      "trap": "받을 말 없이 잇기",
      "verdict": "distractor",
      "why_tempting": "주어진 문장이 정의문이고 5번 문장이 For example 이라 「정의 → 예시」 배치가 자연스러워 보인다.",
-     "how_to_reject": "「주어진 문장의 지시어가 받는 대상이 이 자리 앞에 있는가?」로 보면, ③은 4번과 5번 문장 사이다."
+     "how_to_reject": "「주어진 문장의 지시어가 받는 대상이 이 자리 앞에 있는가?」로 보면, ③은 4번과 5번 문장 사이다. 그래서 받을 말이 앞에 없는 이 자리는 이어지지 않아 거른다."
     },
     {
      "n": 4,
      "trap": "덩이 가르기",
      "verdict": "distractor",
      "why_tempting": "5번 문장의 these swimmers do not… 가 주어진 문장의 interact with … each other 와 겹친다.",
-     "how_to_reject": "「이 자리 앞뒤 문장이 이미 끊김 없이 이어지는가?」로 보면, ④는 5번과 6번 문장 사이다."
+     "how_to_reject": "「이 자리 앞뒤 문장이 이미 끊김 없이 이어지는가?」로 보면, ④는 5번과 6번 문장 사이다. 그래서 이미 이어진 두 문장을 가르는 이 자리는 거른다."
     },
     {
      "n": 5,
      "trap": "차례 거꾸로 놓기",
      "verdict": "distractor",
      "why_tempting": "7번 문장도 It is this sense…” 이라는 정의문이라 정의끼리 붙여 두고 싶어진다.",
-     "how_to_reject": "⑤는 6번과 7번 문장 사이다."
+     "how_to_reject": "⑤는 6번과 7번 문장 사이다. 그래서 앞뒤 차례가 뒤집히는 이 자리는 거른다."
     }
    ],
    "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-INSERT"
@@ -2681,28 +2681,28 @@
      "trap": "겉모양으로 낚기",
      "verdict": "distractor",
      "why_tempting": "3번 문장 slightly slowed down transactions 가 주어진 문장의 suspicious transactions 와 겹치고 불편이라는 화제도 같다.",
-     "how_to_reject": "「겹치는 낱말이 두 자리에서 같은 일을 하는가?」로 보면, ①은 3번과 4번 문장 사이다."
+     "how_to_reject": "「겹치는 낱말이 두 자리에서 같은 일을 하는가?」로 보면, ①은 3번과 4번 문장 사이다. 그래서 겹치는 낱말은 넣을 근거가 못 되어 이 자리는 거른다."
     },
     {
      "n": 2,
      "trap": "받을 말 없이 잇기",
      "verdict": "distractor",
      "why_tempting": "4번 문장의 too burdensome 이 주어진 문장의 hurdles 와 같은 방향이다.",
-     "how_to_reject": "「주어진 문장의 지시어가 받는 대상이 이 자리 앞에 있는가?」로 보면, ②는 4번과 5번 문장 사이다."
+     "how_to_reject": "「주어진 문장의 지시어가 받는 대상이 이 자리 앞에 있는가?」로 보면, ②는 4번과 5번 문장 사이다. 그래서 받을 말이 앞에 없는 이 자리는 이어지지 않아 거른다."
     },
     {
      "n": 3,
      "trap": "차례 거꾸로 놓기",
      "verdict": "distractor",
      "why_tempting": "5번 문장이 several levels 를 예고해, 전화 확인이라는 또 한 층위를 바로 붙이고 싶어진다.",
-     "how_to_reject": "③은 5번과 6번 문장 사이다."
+     "how_to_reject": "③은 5번과 6번 문장 사이다. 그래서 앞뒤 차례가 뒤집히는 이 자리는 거른다."
     },
     {
      "n": 4,
      "trap": "덩이 가르기",
      "verdict": "distractor",
      "why_tempting": "6번 문장이 hidden from potential fraudsters 로 사기를 말해, 사기 의심 전화를 말하는 주어진 문장과 화제가 같아 보인다.",
-     "how_to_reject": "「이 자리 앞뒤 문장이 이미 끊김 없이 이어지는가?」로 보면, ④는 6번과 7번 문장 사이다."
+     "how_to_reject": "「이 자리 앞뒤 문장이 이미 끊김 없이 이어지는가?」로 보면, ④는 6번과 7번 문장 사이다. 그래서 이미 이어진 두 문장을 가르는 이 자리는 거른다."
     },
     {
      "n": 5,
@@ -2753,28 +2753,28 @@
      "trap": "겉모양으로 낚기",
      "verdict": "distractor",
      "why_tempting": "2번 문장의 the values that they embody 와 주어진 문장의 the moral values 가 values 로 겹친다.",
-     "how_to_reject": "「겹치는 낱말이 두 자리에서 같은 일을 하는가?」로 보면, ①은 2번과 3번 문장 사이다."
+     "how_to_reject": "「겹치는 낱말이 두 자리에서 같은 일을 하는가?」로 보면, ①은 2번과 3번 문장 사이다. 그래서 겹치는 낱말은 넣을 근거가 못 되어 이 자리는 거른다."
     },
     {
      "n": 2,
      "trap": "받을 말 없이 잇기",
      "verdict": "distractor",
      "why_tempting": "3번 문장의 rules and protocols written down 이 「형식적 규칙」이라, 도제식 흡수를 말하는 주어진 문장과 대비되는 듯 보인다.",
-     "how_to_reject": "「주어진 문장의 지시어가 받는 대상이 이 자리 앞에 있는가?」로 보면, ②는 3번과 4번 문장 사이다."
+     "how_to_reject": "「주어진 문장의 지시어가 받는 대상이 이 자리 앞에 있는가?」로 보면, ②는 3번과 4번 문장 사이다. 그래서 받을 말이 앞에 없는 이 자리는 이어지지 않아 거른다."
     },
     {
      "n": 3,
      "trap": "받을 말 없이 잇기",
      "verdict": "distractor",
      "why_tempting": "형식적 제도(4번 문장)와 비형식 제도(5번 문장)가 갈리는 이음매라 Instead 의 대조 자리로 보인다.",
-     "how_to_reject": "「주어진 문장의 지시어가 받는 대상이 이 자리 앞에 있는가?」로 보면, ③ 앞 4번 문장 The main institutions of… 는 긍정 진술이라 Instead 가 받을 부정이 없다."
+     "how_to_reject": "「주어진 문장의 지시어가 받는 대상이 이 자리 앞에 있는가?」로 보면, ③ 앞 4번 문장 The main institutions of… 는 긍정 진술이라 Instead 가 받을 부정이 없다. 그래서 받을 말이 앞에 없는 이 자리는 이어지지 않아 거른다."
     },
     {
      "n": 4,
      "trap": "차례 거꾸로 놓기",
      "verdict": "distractor",
      "why_tempting": "5번 문장이 science is an example 로 과학을 막 도입했고 are not like this 라는 부정도 있어, 과학자 이야기인 주어진 문장이 곧바로 이어질 듯하다.",
-     "how_to_reject": "④에 넣으면 Instead 가 받는 부정이 「형식적이지 않다」에 그치고, 정작 대안과 짝이 되는 부정(6번 문장, 공식적으로 배우지 않는다)이 대안 뒤로 밀려 부정 → 대안 순서가 뒤집힌다."
+     "how_to_reject": "④에 넣으면 Instead 가 받는 부정이 「형식적이지 않다」에 그치고, 정작 대안과 짝이 되는 부정(6번 문장, 공식적으로 배우지 않는다)이 대안 뒤로 밀려 부정 → 대안 순서가 뒤집힌다. 그래서 앞뒤 차례가 뒤집히는 이 자리는 거른다."
     },
     {
      "n": 5,
@@ -2825,7 +2825,7 @@
      "trap": "차례 거꾸로 놓기",
      "verdict": "distractor",
      "why_tempting": "5번 문장 Every tree now grows… 가 이미 결과를 말해 As a result 를 붙이기 좋아 보인다.",
-     "how_to_reject": "①은 5번과 6번 문장 사이다."
+     "how_to_reject": "①은 5번과 6번 문장 사이다. 그래서 앞뒤 차례가 뒤집히는 이 자리는 거른다."
     },
     {
      "n": 2,
@@ -2844,21 +2844,21 @@
      "trap": "받을 말 없이 잇기",
      "verdict": "distractor",
      "why_tempting": "7번 문장이 이유를 말하므로 그 이유 뒤에 결론처럼 주어진 문장을 두는 배치로 읽힌다.",
-     "how_to_reject": "「주어진 문장의 지시어가 받는 대상이 이 자리 앞에 있는가?」로 보면, ③은 7번과 8번 문장 사이다."
+     "how_to_reject": "「주어진 문장의 지시어가 받는 대상이 이 자리 앞에 있는가?」로 보면, ③은 7번과 8번 문장 사이다. 그래서 받을 말이 앞에 없는 이 자리는 이어지지 않아 거른다."
     },
     {
      "n": 4,
      "trap": "겉모양으로 낚기",
      "verdict": "distractor",
      "why_tempting": "8번 문장 a lot of losers 가 복수 주체를 내놓아 they 의 선행사처럼 보인다.",
-     "how_to_reject": "「겹치는 낱말이 두 자리에서 같은 일을 하는가?」로 보면, ④는 8번과 9번 문장 사이다."
+     "how_to_reject": "「겹치는 낱말이 두 자리에서 같은 일을 하는가?」로 보면, ④는 8번과 9번 문장 사이다. 그래서 겹치는 낱말은 넣을 근거가 못 되어 이 자리는 거른다."
     },
     {
      "n": 5,
      "trap": "차례 거꾸로 놓기",
      "verdict": "distractor",
      "why_tempting": "9번 문장의 fall behind 와 주어진 문장의 aren’t particularly long-lived 가 모두 쇠퇴를 말해 방향이 같아 보인다.",
-     "how_to_reject": "⑤는 9번과 10번 문장 사이다."
+     "how_to_reject": "⑤는 9번과 10번 문장 사이다. 그래서 앞뒤 차례가 뒤집히는 이 자리는 거른다."
     }
    ],
    "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-INSERT"
@@ -2897,21 +2897,21 @@
      "trap": "겉모양으로 낚기",
      "verdict": "distractor",
      "why_tempting": "① 바로 앞 문장이 'taxes based directly on measured emissions'로 끝나 주어진 문장의 'Continuous emissions measurement'와 낱말이 겹친다.",
-     "how_to_reject": "「겹치는 낱말이 두 자리에서 같은 일을 하는가?」로 보면, ① 뒤 문장 'If a firm pollutes….'는 앞 문장의 'very precisely targeted'를 조건절로 풀어 쓴 부연이다."
+     "how_to_reject": "「겹치는 낱말이 두 자리에서 같은 일을 하는가?」로 보면, ① 뒤 문장 'If a firm pollutes….'는 앞 문장의 'very precisely targeted'를 조건절로 풀어 쓴 부연이다. 그래서 겹치는 낱말은 넣을 근거가 못 되어 이 자리는 거른다."
     },
     {
      "n": 2,
      "trap": "받을 말 없이 잇기",
      "verdict": "distractor",
      "why_tempting": "② 뒤 문장에 'less costly per unit of abatement'라는 비용 표현이 있어, 비용을 말하는 주어진 문장과 같은 화제로 보인다.",
-     "how_to_reject": "「주어진 문장의 지시어가 받는 대상이 이 자리 앞에 있는가?」로 보면, ② 뒤 문장은 'The polluter thus has an incentive…'로 시작한다."
+     "how_to_reject": "「주어진 문장의 지시어가 받는 대상이 이 자리 앞에 있는가?」로 보면, ② 뒤 문장은 'The polluter thus has an incentive…'로 시작한다. 그래서 받을 말이 앞에 없는 이 자리는 이어지지 않아 거른다."
     },
     {
      "n": 3,
      "trap": "받을 말 없이 잇기",
      "verdict": "distractor",
      "why_tempting": "③ 뒤 문장이 'The great attraction…'으로 시작해 장점을 새로 꺼내는 것처럼 보이므로, 그 앞에 단점을 두면 장단 대비가 만들어진다고 착각하기 쉽다.",
-     "how_to_reject": "「주어진 문장의 지시어가 받는 대상이 이 자리 앞에 있는가?」로 보면, ③ 뒤 [5] 'The great attraction of….' 는 [4](감축 유인)를 한 줄로 요약한 결론이다."
+     "how_to_reject": "「주어진 문장의 지시어가 받는 대상이 이 자리 앞에 있는가?」로 보면, ③ 뒤 [5] 'The great attraction of….' 는 [4](감축 유인)를 한 줄로 요약한 결론이다. 그래서 받을 말이 앞에 없는 이 자리는 이어지지 않아 거른다."
     },
     {
      "n": 4,
@@ -2930,7 +2930,7 @@
      "trap": "차례 거꾸로 놓기",
      "verdict": "distractor",
      "why_tempting": "⑤ 앞 문장에 monitoring 기술 이야기가 있어 '측정'이라는 화제가 이어지고, 비용 문제도 측정 이야기이므로 붙여 두고 싶어진다.",
-     "how_to_reject": "⑤에 넣으면 ④ 앞 문장이 여전히 긍정 평가라 Nevertheless 가 양보할 대상을 잃는다."
+     "how_to_reject": "⑤에 넣으면 ④ 앞 문장이 여전히 긍정 평가라 Nevertheless 가 양보할 대상을 잃는다. 그래서 앞뒤 차례가 뒤집히는 이 자리는 거른다."
     }
    ],
    "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-INSERT"
@@ -2969,28 +2969,28 @@
      "trap": "받을 말 없이 잇기",
      "verdict": "distractor",
      "why_tempting": "① 앞 문장이 subject matter 와 style 의 trade-off 를 예고해 '무언가 깊은 이야기가 시작된다'는 인상을 준다.",
-     "how_to_reject": "「주어진 문장의 지시어가 받는 대상이 이 자리 앞에 있는가?」로 보면, ① 앞 문장 'There are interesting trade-offs…).'에는 감상자의 행위가 전혀 없다."
+     "how_to_reject": "「주어진 문장의 지시어가 받는 대상이 이 자리 앞에 있는가?」로 보면, ① 앞 문장 'There are interesting trade-offs…).'에는 감상자의 행위가 전혀 없다. 그래서 받을 말이 앞에 없는 이 자리는 이어지지 않아 거른다."
     },
     {
      "n": 2,
      "trap": "겉모양으로 낚기",
      "verdict": "distractor",
      "why_tempting": "② 앞 문장의 'facilitate the construction of mental models'가 '머릿속에서 무언가를 능동적으로 만든다'로 읽혀 active involvement 로 오인된다.",
-     "how_to_reject": "「겹치는 낱말이 두 자리에서 같은 일을 하는가?」로 보면, ② 앞 문장에서 mental model 을 만들도록 돕는 것은 style 이고 초점은 everyday life 를 닮은 subject matter 다."
+     "how_to_reject": "「겹치는 낱말이 두 자리에서 같은 일을 하는가?」로 보면, ② 앞 문장에서 mental model 을 만들도록 돕는 것은 style 이고 초점은 everyday life 를 닮은 subject matter 다. 그래서 겹치는 낱말은 넣을 근거가 못 되어 이 자리는 거른다."
     },
     {
      "n": 3,
      "trap": "덩이 가르기",
      "verdict": "distractor",
      "why_tempting": "③ 앞뒤로 화제가 바뀌므로(재현적 → 표현주의) 새 문장을 끼우기 좋은 이음매처럼 보인다.",
-     "how_to_reject": "「이 자리 앞뒤 문장이 이미 끊김 없이 이어지는가?」로 보면, 'In highly representational …'(① 뒤)과 'In highly expressionist works …'(③ 뒤)는 앞 문장이 예고한 trade-off 의 두 짝이라 사이에 일반 진술을 끼우면 대비가 흐려진다."
+     "how_to_reject": "「이 자리 앞뒤 문장이 이미 끊김 없이 이어지는가?」로 보면, 'In highly representational …'(① 뒤)과 'In highly expressionist works …'(③ 뒤)는 앞 문장이 예고한 trade-off 의 두 짝이라 사이에 일반 진술을 끼우면 대비가 흐려진다. 그래서 이미 이어진 두 문장을 가르는 이 자리는 거른다."
     },
     {
      "n": 4,
      "trap": "차례 거꾸로 놓기",
      "verdict": "distractor",
      "why_tempting": "④ 앞 [5]의 표현주의 · 부조화 · 불편한 분위기(disquieting atmosphere)는 '감상자가 애써야 한다' 는 인상을 주어 능동적 관여로 읽히기 쉽다.",
-     "how_to_reject": "④ 뒤 문장은 'Thus when the work…” …'로 시작한다."
+     "how_to_reject": "④ 뒤 문장은 'Thus when the work…” …'로 시작한다. 그래서 앞뒤 차례가 뒤집히는 이 자리는 거른다."
     },
     {
      "n": 5,
@@ -3041,28 +3041,28 @@
      "trap": "받을 말 없이 잇기",
      "verdict": "distractor",
      "why_tempting": "① 앞 Without such an ability…가 부정 조건이라 If not이 이어질 것처럼 읽힌다.",
-     "how_to_reject": "「주어진 문장의 지시어가 받는 대상이 이 자리 앞에 있는가?」로 보면, 주어진 문장은 the robot 과 the blocks 를 정관사로 부른다."
+     "how_to_reject": "「주어진 문장의 지시어가 받는 대상이 이 자리 앞에 있는가?」로 보면, 주어진 문장은 the robot 과 the blocks 를 정관사로 부른다. 그래서 받을 말이 앞에 없는 이 자리는 이어지지 않아 거른다."
     },
     {
      "n": 2,
      "trap": "받을 말 없이 잇기",
      "verdict": "distractor",
      "why_tempting": "② 앞에서 로봇과 블록이 막 소개돼 정관사 조건이 채워지고, 상상 장면이 이어져 자연스러워 보인다.",
-     "how_to_reject": "「주어진 문장의 지시어가 받는 대상이 이 자리 앞에 있는가?」로 보면, If not 이 부정할 것은 조건이나 요건인데 [4]는 Imagine that … 이라는 설정 지시다."
+     "how_to_reject": "「주어진 문장의 지시어가 받는 대상이 이 자리 앞에 있는가?」로 보면, If not 이 부정할 것은 조건이나 요건인데 [4]는 Imagine that … 이라는 설정 지시다. 그래서 받을 말이 앞에 없는 이 자리는 이어지지 않아 거른다."
     },
     {
      "n": 3,
      "trap": "덩이 가르기",
      "verdict": "distractor",
      "why_tempting": "③ 앞 문장이 would require that your… …로 요건을 말해 If not이 붙을 자리처럼 보인다.",
-     "how_to_reject": "「이 자리 앞뒤 문장이 이미 끊김 없이 이어지는가?」로 보면, ③에 넣으면 [5]의 요건에 바로 실패 결과가 붙지만, 마지막 [8] Your robot would engage… 가 조건 없이 홀로 남는다."
+     "how_to_reject": "「이 자리 앞뒤 문장이 이미 끊김 없이 이어지는가?」로 보면, ③에 넣으면 [5]의 요건에 바로 실패 결과가 붙지만, 마지막 [8] Your robot would engage… 가 조건 없이 홀로 남는다. 그래서 이미 이어진 두 문장을 가르는 이 자리는 거른다."
     },
     {
      "n": 4,
      "trap": "덩이 가르기",
      "verdict": "distractor",
      "why_tempting": "④ 앞 [6] Suppose that you equip… 이 가정문이라 If not 으로 뒤집기 좋아 보인다.",
-     "how_to_reject": "「이 자리 앞뒤 문장이 이미 끊김 없이 이어지는가?」로 보면, ④에 넣으면 If not 이 '눈과 팔을 달지 않는다면' 이 되는데, ④ 뒤 [7] To be successful your… … 는 눈과 팔이 달린 로봇을 전제로 요건을 말한다."
+     "how_to_reject": "「이 자리 앞뒤 문장이 이미 끊김 없이 이어지는가?」로 보면, ④에 넣으면 If not 이 '눈과 팔을 달지 않는다면' 이 되는데, ④ 뒤 [7] To be successful your… … 는 눈과 팔이 달린 로봇을 전제로 요건을 말한다. 그래서 이미 이어진 두 문장을 가르는 이 자리는 거른다."
     },
     {
      "n": 5,
@@ -3113,21 +3113,21 @@
      "trap": "기타",
      "verdict": "distractor",
      "why_tempting": "① 앞 문장에 what future ecosystems would be like가 있어 미래를 말하는 주어진 문장과 낱말이 겹친다.",
-     "how_to_reject": "주어진 문장은 at the scales accuracy… …로 척도 요건을 이미 아는 것처럼 전제한다."
+     "how_to_reject": "주어진 문장은 at the scales accuracy… …로 척도 요건을 이미 아는 것처럼 전제한다. 그래서 이 자리는 이어지지 않아 거른다."
     },
     {
      "n": 2,
      "trap": "덩이 가르기",
      "verdict": "distractor",
      "why_tempting": "② 앞 문장이 관리 실무의 목표 설정을 말해, 미래가 예측 불가하다는 반전을 넣기 좋아 보인다.",
-     "how_to_reject": "「이 자리 앞뒤 문장이 이미 끊김 없이 이어지는가?」로 보면, ② 앞뒤(관리 실무의 내용과 Managers need confidence in…)는 전통적 접근을 쌓는 같은 묶음이고, 그 묶음을 ④ 앞 문장이 This traditional and inherently logical approach로 한꺼번에 되받는다."
+     "how_to_reject": "「이 자리 앞뒤 문장이 이미 끊김 없이 이어지는가?」로 보면, ② 앞뒤(관리 실무의 내용과 Managers need confidence in…)는 전통적 접근을 쌓는 같은 묶음이고, 그 묶음을 ④ 앞 문장이 This traditional and inherently logical approach로 한꺼번에 되받는다. 그래서 이미 이어진 두 문장을 가르는 이 자리는 거른다."
     },
     {
      "n": 3,
      "trap": "받을 말 없이 잇기",
      "verdict": "distractor",
      "why_tempting": "③ 앞 Managers need confidence in…가 짧아 단락이 끊기는 자리처럼 보인다.",
-     "how_to_reject": "「주어진 문장의 지시어가 받는 대상이 이 자리 앞에 있는가?」로 보면, ③ 뒤 This traditional and inherently logical approach는 바로 앞까지의 서술을 요약해 이름 붙이는 문장이다."
+     "how_to_reject": "「주어진 문장의 지시어가 받는 대상이 이 자리 앞에 있는가?」로 보면, ③ 뒤 This traditional and inherently logical approach는 바로 앞까지의 서술을 요약해 이름 붙이는 문장이다. 그래서 받을 말이 앞에 없는 이 자리는 이어지지 않아 거른다."
     },
     {
      "n": 4,
@@ -3139,7 +3139,7 @@
      "trap": "차례 거꾸로 놓기",
      "verdict": "distractor",
      "why_tempting": "⑤ 뒤 Comparable uncertainties …가 불확실성을 말해 주어진 문장의 unpredictable과 뜻이 이어진다.",
-     "how_to_reject": "⑤에 넣으면 명제가 그 예시(기후 변화 불확실성) 뒤로 밀리고, Comparable uncertainties가 비교할 대상인 기후 예시와 떨어진다."
+     "how_to_reject": "⑤에 넣으면 명제가 그 예시(기후 변화 불확실성) 뒤로 밀리고, Comparable uncertainties가 비교할 대상인 기후 예시와 떨어진다. 그래서 앞뒤 차례가 뒤집히는 이 자리는 거른다."
     }
    ],
    "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-INSERT"
@@ -3178,21 +3178,21 @@
      "trap": "받을 말 없이 잇기",
      "verdict": "distractor",
      "why_tempting": "① 앞 문장이 사람들이 귀엽고 아름다운 디자인을 원한다는 긍정 진술이라, 역접 But으로 뒤집기 좋아 보인다.",
-     "how_to_reject": "「주어진 문장의 지시어가 받는 대상이 이 자리 앞에 있는가?」로 보면, ① 뒤 [3]이 이미 However 로 시작한다."
+     "how_to_reject": "「주어진 문장의 지시어가 받는 대상이 이 자리 앞에 있는가?」로 보면, ① 뒤 [3]이 이미 However 로 시작한다. 그래서 받을 말이 앞에 없는 이 자리는 이어지지 않아 거른다."
     },
     {
      "n": 2,
      "trap": "덩이 가르기",
      "verdict": "distractor",
      "why_tempting": "② 앞 However, cute and beautiful designs elicit …가 주어진 문장과 주어(cute and beautiful designs)가 똑같아 나란히 두고 싶어진다.",
-     "how_to_reject": "「이 자리 앞뒤 문장이 이미 끊김 없이 이어지는가?」로 보면, [3]의 two very different motivations 는 ② 뒤 [4] A cute product … 와 [5] The beautiful product … 두 문장으로 곧바로 나뉜다."
+     "how_to_reject": "「이 자리 앞뒤 문장이 이미 끊김 없이 이어지는가?」로 보면, [3]의 two very different motivations 는 ② 뒤 [4] A cute product … 와 [5] The beautiful product … 두 문장으로 곧바로 나뉜다. 그래서 이미 이어진 두 문장을 가르는 이 자리는 거른다."
     },
     {
      "n": 3,
      "trap": "덩이 가르기",
      "verdict": "distractor",
      "why_tempting": "③ 앞뒤가 각각 cute와 beautiful을 말해 두 화제가 갈리는 자리처럼 보인다.",
-     "how_to_reject": "「이 자리 앞뒤 문장이 이미 끊김 없이 이어지는가?」로 보면, ③ 앞 [4] A cute product elicits… 과 ③ 뒤 [5] The beautiful product elicits… 은 같은 틀로 짝지은 두 항목이다."
+     "how_to_reject": "「이 자리 앞뒤 문장이 이미 끊김 없이 이어지는가?」로 보면, ③ 앞 [4] A cute product elicits… 과 ③ 뒤 [5] The beautiful product elicits… 은 같은 틀로 짝지은 두 항목이다. 그래서 이미 이어진 두 문장을 가르는 이 자리는 거른다."
     },
     {
      "n": 4,
@@ -3211,7 +3211,7 @@
      "trap": "차례 거꾸로 놓기",
      "verdict": "distractor",
      "why_tempting": "⑤ 뒤 Beautiful-looking designs may not attract attention …이 또 하나의 단점이라 그 앞에 단점 표제를 두면 맞아 보인다.",
-     "how_to_reject": "⑤에 넣으면 첫 단점 [6](cute 제품의 세련미 부족)이 표제 없이 나와 장점 묶음 끝에 섞인다."
+     "how_to_reject": "⑤에 넣으면 첫 단점 [6](cute 제품의 세련미 부족)이 표제 없이 나와 장점 묶음 끝에 섞인다. 그래서 앞뒤 차례가 뒤집히는 이 자리는 거른다."
     }
    ],
    "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-INSERT"
@@ -3250,14 +3250,14 @@
      "trap": "받을 말 없이 잇기",
      "verdict": "distractor",
      "why_tempting": "① 앞 문장이 신체 경험과 수학 이해를 잇는 총론이라, 몸의 움직임을 말하는 주어진 문장과 화제가 같아 보인다.",
-     "how_to_reject": "「주어진 문장의 지시어가 받는 대상이 이 자리 앞에 있는가?」로 보면, 주어진 문장은 all of this walking이라는 지시 표현으로 시작하는데 ① 자리까지 걷기가 한 번도 나오지 않는다."
+     "how_to_reject": "「주어진 문장의 지시어가 받는 대상이 이 자리 앞에 있는가?」로 보면, 주어진 문장은 all of this walking이라는 지시 표현으로 시작하는데 ① 자리까지 걷기가 한 번도 나오지 않는다. 그래서 받을 말이 앞에 없는 이 자리는 이어지지 않아 거른다."
     },
     {
      "n": 2,
      "trap": "받을 말 없이 잇기",
      "verdict": "distractor",
      "why_tempting": "② 앞 문장에 walking along a path가 나와 지시 표현이 받을 대상이 생긴 것처럼 보인다.",
-     "how_to_reject": "「주어진 문장의 지시어가 받는 대상이 이 자리 앞에 있는가?」로 보면, ② 뒤 The path starts at some point 0의 정관사 The path는 ② 앞 a path를 받는 첫 되받음이다."
+     "how_to_reject": "「주어진 문장의 지시어가 받는 대상이 이 자리 앞에 있는가?」로 보면, ② 뒤 The path starts at some point 0의 정관사 The path는 ② 앞 a path를 받는 첫 되받음이다. 그래서 받을 말이 앞에 없는 이 자리는 이어지지 않아 거른다."
     },
     {
      "n": 3,
@@ -3265,14 +3265,14 @@
      "verdict": "distractor",
      "lure_quote": "every step takes them 1 unit further from the starting point",
      "why_tempting": "③ 앞 문장이 걸음 수와 반 걸음까지 말해 걷기 서술이 충분해 보인다.",
-     "how_to_reject": "③ 앞까지의 걷기는 출발점에서 멀어지는 방향뿐이다."
+     "how_to_reject": "③ 앞까지의 걷기는 출발점에서 멀어지는 방향뿐이다. 그래서 이 자리는 이어지지 않아 거른다."
     },
     {
      "n": 4,
      "trap": "덩이 가르기",
      "verdict": "distractor",
      "why_tempting": "④ 앞 문장이 9걸음 뒤 5걸음이라는 실제 걷기 장면이라 '가만히 앉아 있다'는 대비를 넣고 싶어진다.",
-     "how_to_reject": "「이 자리 앞뒤 문장이 이미 끊김 없이 이어지는가?」로 보면, ④ 뒤 But that also helps them …의 that은 ④ 앞 문장의 덧셈 걷기를 받는다."
+     "how_to_reject": "「이 자리 앞뒤 문장이 이미 끊김 없이 이어지는가?」로 보면, ④ 뒤 But that also helps them …의 that은 ④ 앞 문장의 덧셈 걷기를 받는다. 그래서 이미 이어진 두 문장을 가르는 이 자리는 거른다."
     },
     {
      "n": 5,
@@ -3316,14 +3316,14 @@
      "trap": "덩이 가르기",
      "verdict": "distractor",
      "why_tempting": "① 앞 문장에 harsh winter가 있어 주어진 문장의 As winter approaches와 낱말이 겹친다.",
-     "how_to_reject": "「이 자리 앞뒤 문장이 이미 끊김 없이 이어지는가?」로 보면, ① 앞 would struggle to survive…와 ① 뒤 It would risk damage…는 가정과 그 구체적 귀결이다."
+     "how_to_reject": "「이 자리 앞뒤 문장이 이미 끊김 없이 이어지는가?」로 보면, ① 앞 would struggle to survive…와 ① 뒤 It would risk damage…는 가정과 그 구체적 귀결이다. 그래서 이미 이어진 두 문장을 가르는 이 자리는 거른다."
     },
     {
      "n": 2,
      "trap": "덩이 가르기",
      "verdict": "distractor",
      "why_tempting": "② 뒤 If it didn't blow…가 짧아 앞뒤가 끊긴 것처럼 보인다.",
-     "how_to_reject": "「이 자리 앞뒤 문장이 이미 끊김 없이 이어지는가?」로 보면, ② 앞 문장이 든 두 위험(강풍 피해 · 수분 손실)을 ② 뒤 문장이 blow over와 die of thirst로 하나씩 되받는다."
+     "how_to_reject": "「이 자리 앞뒤 문장이 이미 끊김 없이 이어지는가?」로 보면, ② 앞 문장이 든 두 위험(강풍 피해 · 수분 손실)을 ② 뒤 문장이 blow over와 die of thirst로 하나씩 되받는다. 그래서 이미 이어진 두 문장을 가르는 이 자리는 거른다."
     },
     {
      "n": 3,
@@ -3335,14 +3335,14 @@
      "trap": "받을 말 없이 잇기",
      "verdict": "distractor",
      "why_tempting": "④ 뒤 First, however, trees …에서 trees가 복수로 나와, 복수 주어를 도입하는 주어진 문장과 붙여 두고 싶어진다.",
-     "how_to_reject": "「주어진 문장의 지시어가 받는 대상이 이 자리 앞에 있는가?」로 보면, ④에 넣으면 ④ 앞 It signals to them이 복수 선행사 없이 남는다."
+     "how_to_reject": "「주어진 문장의 지시어가 받는 대상이 이 자리 앞에 있는가?」로 보면, ④에 넣으면 ④ 앞 It signals to them이 복수 선행사 없이 남는다. 그래서 받을 말이 앞에 없는 이 자리는 이어지지 않아 거른다."
     },
     {
      "n": 5,
      "trap": "덩이 가르기",
      "verdict": "distractor",
      "why_tempting": "⑤ 뒤 문장에 leaves … fall to the ground가 있어 낙엽이라는 화제와 가장 잘 맞아 보인다.",
-     "how_to_reject": "「이 자리 앞뒤 문장이 이미 끊김 없이 이어지는가?」로 보면, ⑤ 앞 block up that pathway…와 ⑤ 뒤 That blocked pathway at…은 같은 명사구를 That으로 되받는 한 쌍이다."
+     "how_to_reject": "「이 자리 앞뒤 문장이 이미 끊김 없이 이어지는가?」로 보면, ⑤ 앞 block up that pathway…와 ⑤ 뒤 That blocked pathway at…은 같은 명사구를 That으로 되받는 한 쌍이다. 그래서 이미 이어진 두 문장을 가르는 이 자리는 거른다."
     }
    ],
    "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-INSERT"
@@ -3381,7 +3381,7 @@
      "trap": "기타",
      "verdict": "distractor",
      "why_tempting": "① 앞뒤가 모두 사료(evidence, sources) 이야기라 사료 문제를 제기하는 주어진 문장이 어울려 보인다.",
-     "how_to_reject": "① 뒤 문장 끝의 that have survived가 지문에서 survive가 처음 쓰이는 자리다."
+     "how_to_reject": "① 뒤 문장 끝의 that have survived가 지문에서 survive가 처음 쓰이는 자리다. 그래서 이 자리는 이어지지 않아 거른다."
     },
     {
      "n": 2,
@@ -3393,21 +3393,21 @@
      "trap": "받을 말 없이 잇기",
      "verdict": "distractor",
      "why_tempting": "③ 뒤 much of which has been lost가 주어진 문장의 what has not survived와 뜻이 같아 붙이고 싶어진다.",
-     "how_to_reject": "「주어진 문장의 지시어가 받는 대상이 이 자리 앞에 있는가?」로 보면, ③ 뒤 These buildings의 These는 바로 앞 문장의 The Egyptian pyramids를 받는다."
+     "how_to_reject": "「주어진 문장의 지시어가 받는 대상이 이 자리 앞에 있는가?」로 보면, ③ 뒤 These buildings의 These는 바로 앞 문장의 The Egyptian pyramids를 받는다. 그래서 받을 말이 앞에 없는 이 자리는 이어지지 않아 거른다."
     },
     {
      "n": 4,
      "trap": "차례 거꾸로 놓기",
      "verdict": "distractor",
      "why_tempting": "④ 뒤 facts by themselves are…가 사료의 한계를 말해, 사료 문제를 제기하는 주어진 문장과 논조가 같다.",
-     "how_to_reject": "④에 넣으면 피라미드 예시(②~③ 구간)가 그것이 증명할 일반 명제보다"
+     "how_to_reject": "④에 넣으면 피라미드 예시(②~③ 구간)가 그것이 증명할 일반 명제보다 앞서고, ④ 뒤 They 는 앞 문장의 These buildings 와 붙어 있다. 그래서 앞뒤 차례가 뒤집히는 이 자리는 거른다."
     },
     {
      "n": 5,
      "trap": "차례 거꾸로 놓기",
      "verdict": "distractor",
      "why_tempting": "⑤ 뒤 Different historians may place different values …가 역사가의 문제를 말해 주어진 문장의 the historian's problems와 낱말이 겹친다.",
-     "how_to_reject": "⑤ 앞 문장은 이미 evaluated, placed in context and interpreted로 해석 단계에 들어섰고 ⑤ 뒤 문장은 그 해석의 차이를 잇는다."
+     "how_to_reject": "⑤ 앞 문장은 이미 evaluated, placed in context and interpreted로 해석 단계에 들어섰고 ⑤ 뒤 문장은 그 해석의 차이를 잇는다. 그래서 앞뒤 차례가 뒤집히는 이 자리는 거른다."
     }
    ],
    "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-INSERT"
@@ -3446,14 +3446,14 @@
      "trap": "차례 거꾸로 놓기",
      "verdict": "distractor",
      "why_tempting": "[3]에서 vortex shedding 이라는 이름이 붙고 [4]에서 바람이 건물 면을 돌아 떨어져 나가는 장면이 끝나므로, 문제 소개가 다",
-     "how_to_reject": "[4]의 separates from the face… 와 ① 뒤 [5]의 The difference in pressures… 는 '분리 → 압력 차 → 회오리' 로 이어지는 발생 과정의 중간이다."
+     "how_to_reject": "[4]의 separates from the face… 와 ① 뒤 [5]의 The difference in pressures… 는 '분리 → 압력 차 → 회오리' 로 이어지는 발생 과정의 중간이다. 그래서 앞뒤 차례가 뒤집히는 이 자리는 거른다."
     },
     {
      "n": 2,
      "trap": "받을 말 없이 잇기",
      "verdict": "distractor",
      "why_tempting": "② 앞에서 vortices가 처음 나와 '회오리 이야기가 끝났다'고 느껴진다.",
-     "how_to_reject": "「주어진 문장의 지시어가 받는 대상이 이 자리 앞에 있는가?」로 보면, ② 뒤 [6]이 The vortices 로 시작한다."
+     "how_to_reject": "「주어진 문장의 지시어가 받는 대상이 이 자리 앞에 있는가?」로 보면, ② 뒤 [6]이 The vortices 로 시작한다. 그래서 받을 말이 앞에 없는 이 자리는 이어지지 않아 거른다."
     },
     {
      "n": 3,
@@ -3472,14 +3472,14 @@
      "trap": "차례 거꾸로 놓기",
      "verdict": "distractor",
      "why_tempting": "④ 뒤 Chopping can likewise make…가 '앞에 같은 종류의 진술이 있어야 한다'고 요구하므로, 주어진 문장을 그 앞에 두면 likewise가 받을 짝이 생기는 것처럼 보인다.",
-     "how_to_reject": "④에 넣으면 첫 수단 [7] Orienting … can help 가 목표 진술보다"
+     "how_to_reject": "④에 넣으면 첫 수단 [7]이 목표 진술보다 앞서 can help 가 무엇을 돕는지 비게 된다. 그래서 앞뒤 차례가 뒤집히는 이 자리는 거른다."
     },
     {
      "n": 5,
      "trap": "덩이 가르기",
      "verdict": "distractor",
      "why_tempting": "⑤ 뒤 [9] Roughing up the corners… 가 주어진 문장의 confuse the wind 와 뜻이 가장 가까워 붙이고 싶어진다.",
-     "how_to_reject": "「이 자리 앞뒤 문장이 이미 끊김 없이 이어지는가?」로 보면, ⑤에 넣으면 [7] Orienting … can help 와 [8] Chopping … likewise 가 목표 진술 없이 먼저 나와 [7]의 can help 가 무엇을 돕는지 비고, 목표 문장은 수단 둘이 지난 뒤 늦게 나온다."
+     "how_to_reject": "「이 자리 앞뒤 문장이 이미 끊김 없이 이어지는가?」로 보면, ⑤에 넣으면 [7] Orienting … can help 와 [8] Chopping … likewise 가 목표 진술 없이 먼저 나와 [7]의 can help 가 무엇을 돕는지 비고, 목표 문장은 수단 둘이 지난 뒤 늦게 나온다. 그래서 이미 이어진 두 문장을 가르는 이 자리는 거른다."
     }
    ],
    "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-INSERT"
@@ -3518,14 +3518,14 @@
      "trap": "받을 말 없이 잇기",
      "verdict": "distractor",
      "why_tempting": "① 앞 it exceeded all others가 빨강의 우위를 말해, 빨강 이야기가 이어지는 주어진 문장을 붙이고 싶어진다.",
-     "how_to_reject": "「주어진 문장의 지시어가 받는 대상이 이 자리 앞에 있는가?」로 보면, ① 뒤 Not that they did not exist의 they는 앞 문장 all others(빨강 이외의 색)를 받는다."
+     "how_to_reject": "「주어진 문장의 지시어가 받는 대상이 이 자리 앞에 있는가?」로 보면, ① 뒤 Not that they did not exist의 they는 앞 문장 all others(빨강 이외의 색)를 받는다. 그래서 받을 말이 앞에 없는 이 자리는 이어지지 않아 거른다."
     },
     {
      "n": 2,
      "trap": "차례 거꾸로 놓기",
      "verdict": "distractor",
      "why_tempting": "② 뒤 It was with red… …가 주어진 문장과 같은 분열문 구조라 나란히 두면 형태가 맞아 보인다.",
-     "how_to_reject": "주어진 문장은 also로 '추가'를 표시한다."
+     "how_to_reject": "주어진 문장은 also로 '추가'를 표시한다. 그래서 앞뒤 차례가 뒤집히는 이 자리는 거른다."
     },
     {
      "n": 3,
@@ -3544,14 +3544,14 @@
      "trap": "받을 말 없이 잇기",
      "verdict": "distractor",
      "why_tempting": "④ 뒤 In certain languages …가 색채어 이야기라 주어진 문장의 the oldest known color terms와 화제가 같아 보인다.",
-     "how_to_reject": "「주어진 문장의 지시어가 받는 대상이 이 자리 앞에 있는가?」로 보면, ④에 넣으면 ④ 앞 Here the lexicon이 정관사를 단 채 선행 언급 없이 먼저 나오고, 그 근거인 color terms는 뒤에 오게 된다."
+     "how_to_reject": "「주어진 문장의 지시어가 받는 대상이 이 자리 앞에 있는가?」로 보면, ④에 넣으면 ④ 앞 Here the lexicon이 정관사를 단 채 선행 언급 없이 먼저 나오고, 그 근거인 color terms는 뒤에 오게 된다. 그래서 받을 말이 앞에 없는 이 자리는 이어지지 않아 거른다."
     },
     {
      "n": 5,
      "trap": "덩이 가르기",
      "verdict": "distractor",
      "why_tempting": "⑤ 뒤 In other languages … red와 beautiful이 어원을 공유한다는 진술이 '색채어의 다양화'와 뜻이 닿아 보인다.",
-     "how_to_reject": "「이 자리 앞뒤 문장이 이미 끊김 없이 이어지는가?」로 보면, ⑤ 앞 In certain languages와 ⑤ 뒤 In other languages는 certain/other로 묶인 한 쌍의 예시다."
+     "how_to_reject": "「이 자리 앞뒤 문장이 이미 끊김 없이 이어지는가?」로 보면, ⑤ 앞 In certain languages와 ⑤ 뒤 In other languages는 certain/other로 묶인 한 쌍의 예시다. 그래서 이미 이어진 두 문장을 가르는 이 자리는 거른다."
     }
    ],
    "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-INSERT"

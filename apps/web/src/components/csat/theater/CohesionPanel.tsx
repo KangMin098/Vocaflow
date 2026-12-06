@@ -9,6 +9,11 @@ import { useRef, useState } from 'react'
 import { useTaskMeta } from './task-meta'
 
 import type { CohesionPanelProps } from '@/lib/knowledge/cohesion-link-labels'
+import { lureAsk } from '@/lib/csat/method/lure-names'
+
+// 틀린 칸에 붙일 물음은 원장(R-ORDER lure_questions)에서 읽는다 — 없으면 「다시 보세요」만.
+const PROBE_ASK = lureAsk('R-ORDER', '받을 말 없이 잇기')
+const ORDER_ASK = lureAsk('R-ORDER', '차례 거꾸로 놓기')
 
 interface Grade {
   probes: Record<string, boolean>
@@ -104,9 +109,9 @@ export function CohesionPanel({ slug, principle, why, sentenceCount, probes, ord
             <div role="status" data-testid="principle-result" data-correct={grade.isCorrect} className="grid gap-2 rounded border border-[var(--bd)] p-4 text-sm">
               <p className="font-medium text-[var(--t1)]">{grade.isCorrect ? '단서를 따라 단락을 바르게 이었어요.' : '한 군데 이상 다시 볼 곳이 있어요.'}</p>
               {probes.map((p, k) => (
-                <p key={p.id}>{k + 1}번 단서 — {grade.probes[p.id] ? '맞아요' : '가리키는 문장을 다시 보세요. 단서와 같은 말이나 같은 일을 먼저 말한 문장이에요'}</p>
+                <p key={p.id}>{k + 1}번 단서 — {grade.probes[p.id] ? '맞아요' : `다시 보세요${PROBE_ASK ? ` — ${PROBE_ASK}` : ''}`}</p>
               ))}
-              <p>단락 순서 — {grade.orderOk ? '맞아요' : '단서가 가리키는 문장이 들어 있는 단락이 먼저 와요'}</p>
+              <p>단락 순서 — {grade.orderOk ? '맞아요' : `다시 보세요${ORDER_ASK ? ` — ${ORDER_ASK}` : ''}`}</p>
               <p className="text-xs text-[var(--t3)]">기록은 내 학습 기록에 남았어요. 이 결과는 이번 확인 한 번의 결과예요.</p>
               <div><button type="button" className={`${BTN} ${off}`} onClick={reset}>다시 해 보기</button></div>
             </div>

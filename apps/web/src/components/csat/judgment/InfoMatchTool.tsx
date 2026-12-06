@@ -29,7 +29,7 @@ import { JudgmentShell, judgmentStyles as js } from './JudgmentShell'
 import { RefText } from './RefText'
 import { REVEAL_ERROR_TEXT, revealBinding, useReveal } from './useReveal'
 import s from './InfoMatchTool.module.css'
-import { trapLabel } from '@/lib/csat/method/lure-names'
+import { lureAsk, lureAskAny, trapLabel } from '@/lib/csat/method/lure-names'
 
 const CIRCLED = ['①', '②', '③', '④', '⑤', '⑥', '⑦', '⑧']
 const MARKS: Mark[] = ['match', 'conflict', 'absent']
@@ -52,6 +52,8 @@ function InfoMatchToolBody({ item, reveal }: JudgmentToolProps) {
 
   const units = item.units
   const title = item.typeId === 'R-NOTICE' ? '안내문 정보 대조' : '글 정보 대조'
+  // 일치로 표시한 성분에 덧붙일 원장 물음(한 성분 바꾸기 갈래) — 유형에 없으면 그 갈래의 대표 물음.
+  const componentAsk = lureAsk(item.typeId, '한 성분 바꾸기') ?? lureAskAny('한 성분 바꾸기')
   const pol = askPolarity(item.stem)
   const w = state.choices[choice] ?? { components: [], pending: [] }
   const choiceText = item.choices[choice - 1] ?? ''
@@ -169,7 +171,7 @@ function InfoMatchToolBody({ item, reveal }: JudgmentToolProps) {
                   <p className={s.markers}>
                     근거의 범위·조건 표지:{' '}
                     {lm.map((x) => `${unitN(x.unitId)}번 — ${x.markers.map((m) => `${m.text}(${m.label})`).join(', ')}`).join(' / ')}
-                    {c.mark === 'match' && ' · 일치로 표시했다면 이 조건까지 선지와 같은지 확인한다.'}
+                    {c.mark === 'match' && componentAsk && ` · ${componentAsk}`}
                   </p>
                 )}
               </li>

@@ -28,7 +28,7 @@ import { JudgmentShell, judgmentStyles as s } from './JudgmentShell'
 import { RefText } from './RefText'
 import { REVEAL_ERROR_TEXT, revealBinding, useReveal } from './useReveal'
 import m from './MoodTool.module.css'
-import { trapLabel } from '@/lib/csat/method/lure-names'
+import { lureAsk, trapLabel } from '@/lib/csat/method/lure-names'
 
 const SIDE_LABEL: Record<Side, string> = { before: '앞 칸', after: '뒤 칸' }
 const pol = (p: Polarity) => (p === '+' ? '+' : '−')
@@ -46,7 +46,7 @@ function warningText(w: Warning, nOf: (id: string) => number | undefined): strin
   switch (w.code) {
     case 'no-turn': return '전환점을 정하지 않으면 앞 칸·뒤 칸을 나눌 수 없다. 원문에서 심경이 바뀌는 문장을 고르고 「전환점으로 지정」.'
     case 'turn-signal': return `${nOf(w.unitId)}번 문장은 전환점이라 어느 칸에도 들어가지 않는다 — 이 문장의 신호는 비교에 쓰이지 않는다.`
-    case 'empty': return `${SIDE_LABEL[w.side]}에 신호가 없다. 한 칸만 보고 선지를 고르면 「한 칸만 맞는 선지」 에 걸린다.`
+    case 'empty': { const ask = lureAsk('R-MOOD', '방향·극성 뒤집기'); return `${SIDE_LABEL[w.side]}에 신호가 없다.${ask ? ` ${ask}` : ''}` }
     case 'single-word': return `${SIDE_LABEL[w.side]}을 감정어 하나로만 받치고 있다. 신체 반응·행동 신호로 같은 방향인지 확인해야 낱말 하나에 끌려가지 않는다.`
     case 'mixed': return `${SIDE_LABEL[w.side]}에 +와 − 신호가 섞였다. 전환점 앞 신호가 뒤 칸에(또는 반대로) 섞였는지 전환점 위치를 다시 보라. 전환이 점진적이면 이 칸 나누기 자체가 맞지 않을 수 있다.`
   }
