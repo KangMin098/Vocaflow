@@ -1,0 +1,102 @@
+{
+  "bookId": "9e5e497e-f7bd-47ec-820d-2a52003311a6",
+  "title": "The Architecture of Open Source Applications, Volume 1",
+  "chapters": [
+    {
+      "chapter": 3,
+      "sourceHash": "1d025321b0aaad6febf6cd3322fc58f128aa961ceab7f7f2c635bce92a7b9756",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 10,
+          "end": 37368,
+          "alt": "세 개의 음성 트랙에서 선택한 파형이 효과 모듈을 거쳐 새 파형으로 바뀐다.",
+          "clue": "Audacity is a popular sound recorder and audio editor. It is a capable program while still being easy to use. The majority of users are on Windows but the same Audacity source code compiles to run on Linux and Mac too.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/aosa-volume-1/audacity"
+        }
+      ]
+    },
+    {
+      "chapter": 10,
+      "sourceHash": "9560b137910a23c68d7126dd2248c0829ce4504e2d59882d1edbf9b2192e1a31",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 24,
+          "end": 34980,
+          "alt": "코드 변경이 자동 빌드와 테스트를 거쳐 통과 결과로 나온다.",
+          "clue": "Continuous Integration (CI) systems are systems that build and test software automatically and regularly. Though their primary benefit lies in avoiding long periods between build and test runs, CI systems can also simplify and automate the execution of many ot",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/aosa-volume-1/continuous-integration"
+        }
+      ]
+    },
+    {
+      "chapter": 13,
+      "sourceHash": "c4d0a89a9599ccd5c6be6d744058efaa59dbd2661c442392b86ff36928278b77",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 11,
+          "end": 39158,
+          "alt": "문서 변경 이력에서 가지가 갈라졌다가 한 갈래로 합쳐진다.",
+          "clue": "Mercurial is a modern distributed version control system (VCS), written mostly in Python with bits and pieces in C for performance. In this chapter, I will discuss some of the decisions involved in designing Mercurial's algorithms and data structures. First, a",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/aosa-volume-1/mercurial"
+        }
+      ]
+    },
+    {
+      "chapter": 17,
+      "sourceHash": "d35265be525867b8c627a642d6dddc2d5c6dda08594973712c49aa4161b30654",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 20,
+          "end": 73321,
+          "alt": "테스트의 명령이 실행 도구를 거쳐 브라우저에 전달되고 결과가 돌아온다.",
+          "clue": "Selenium is a browser automation tool, commonly used for writing end-to-end tests of web applications. A browser automation tool does exactly what you would expect: automate the control of a browser so that repetitive tasks can be automated. It sounds like a s",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/aosa-volume-1/selenium-webdriver"
+        }
+      ]
+    },
+    {
+      "chapter": 20,
+      "sourceHash": "04e0b50cb386bd0eba5e5b1e9e3deea280961c2826a2eae535965c61c09a3feb",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 12,
+          "end": 31185,
+          "alt": "주황색 셀 하나가 바뀌자 그 값을 참조하는 두 셀이 갱신된다.",
+          "clue": "The history of spreadsheets spans more than 30 years. The first spreadsheet program, VisiCalc, was conceived by Dan Bricklin in 1978 and shipped in 1979. The original concept was quite straightforward:\na table that spans infinitely in two dimensions, its cells",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/aosa-volume-1/socialcalc"
+        }
+      ]
+    },
+    {
+      "chapter": 25,
+      "sourceHash": "84729f5f1a422a7d2c4a033f6a45ca87149d5984853d33b64c488e0ea955ddcb",
+      "basis": "representative",
+      "pages": [
+        {
+          "number": 1,
+          "start": 5,
+          "end": 41356,
+          "alt": "흩어진 데이터 점이 여러 변환 단계를 거쳐 화면의 입체 표면이 된다.",
+          "clue": "The Visualization Toolkit (VTK) is a widely used software system for data processing and visualization. It is used in scientific computing,\nmedical image analysis, computational geometry, rendering, image processing and informatics. In this chapter we provide",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/aosa-volume-1/vtk"
+        }
+      ]
+    }
+  ]
+}

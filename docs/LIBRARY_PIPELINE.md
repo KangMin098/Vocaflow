@@ -14,7 +14,7 @@
 
 여러 원본 페이지로 이루어진 전체 작품은 로컬 입력의 `provenance.rawSources`에 각 원본의 URL·실제 원본 SHA·취득 시각을 따로 전달한다. 전체 취득 시각은 마지막 원본의 실제 취득 시각과 같아야 한다. 여러 HTTP 응답을 한 번에 받은 것처럼 가짜 단일 원본 SHA를 만들지 않는다. 원래 첫 5편으로 한정한 작품은 그 범위와 다섯 원본 결속을 보존하며 다른 개정판이나 후속편을 섞지 않는다.
 
-CC BY-SA 3.0 작품의 공개 출처 표시는 실제 판본의 `curation_metadata.publication_attribution`(`schema: vocaflow/book-attribution@1`, `credit`, 정확한 `license`, `changes`, `sources`의 제목/공개 URL, 필요한 경우 `illustrationLicense`)를 사용한다. 상세·본문 미리보기·학습 리더는 검증된 표시 필드만 받으며 비공개 권리 검수 메타는 전달하지 않는다. 취득 파일의 3.0을 현재 사이트의 4.0으로 바꾸지 않는다. 이 레코드는 저작자·원본·변경·새 삽화의 이용허락 표시이며, 그 존재나 파싱 성공은 권리 HOLD 해제·발행 승인이 아니다.
+CC BY·CC BY-SA 작품의 공개 출처 표시는 실제 판본의 `curation_metadata.publication_attribution`(`schema: vocaflow/book-attribution@1`, `credit`, `license`, `changes`, `sources`의 제목/공개 URL, 필요한 경우 `illustrationLicense`)를 사용한다. 표시 가능한 버전은 CC BY 3.0·4.0과 CC BY-SA 2.5·3.0·4.0이며, 원문과 새 삽화에 해당하는 버전을 각각 정확히 기록한다. 여러 저자가 집필한 판본에는 장별 저작자와 원문 링크를 최대 48개까지 기록할 수 있다. 상세·본문 미리보기·학습 리더는 공개 출처 표시 필드만 받는다. 발행 전에는 원문의 실제 판본과 이용허락, 변경 범위를 별도로 검수한다.
 
 Story 제작 공정(2026-11-16): 새 easy_reader 과제에 충실한 압축·대화/단서/시점 보존·자연스러운 회차 기준을 포함한다. `story measure`는 기존 WLP·사전 V-Level을 재사용해 편집 목표와 분리한 판본 해시 결속 보고를 생성한다. 새 과제는 독자 관점 검수 profile을 요구하고 기존 검수 결속을 유지한다. 관리자에서 등록 후 계측을 자동 생성하며 실패는 본문 제출과 구분해 재시도한다. 시리즈·첫 회차 공개·활동 목록·판본 전환은 [LCP_STORY](./LCP_STORY.md)의 2026-11-16 개정이 정본이다. 독립 콘텐츠 검수 없는 발행은 계속 거부한다.
 

@@ -1,3 +1,5 @@
+- 2026-12-06 LCP: 《The Architecture of Open Source Applications, Volume 1》의 표지와 본문 대표 삽화 6컷을 원문에 연결.
+- 2026-12-06 LCP: 도서 원문과 삽화에 실제 CC 라이선스 버전을 표시하고 편저 도서의 장별 출처를 연결.
 - 2026-12-06: Restore anonymous previews for fifteen published SCP books with exact first-chapter samples and server-rendered content.
 - 2026-12-06 LCP SCP 추가 10권: 65장 전문과 어휘 13,035행을 미발행 상태로 등록하고, 삽화 92컷·표지 10종을 원문에 연결.
 - 2026-12-06 LCP: 단독 도서 본문 3,000단어 기준과 그림책 예외를 추가하고, SCP-049의 표지와 본문 삽화 6컷을 등록 원문에 연결.
