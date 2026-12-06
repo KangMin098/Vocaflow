@@ -1,8 +1,6 @@
-# STATE — seq 11 방법론 (2026-12-06, Opus 5.5 세션 · 진행 중 · 넘김 아님)
-- 단계: **M5 진행 — 17:55 결정 반영 중**: 가져갈 한 줄 26개를 원장에서 새로 짓는 중(takeaway v2 · 강의 후렴·맺음 교체 · fill 재생성 한 번에). 한 줄 v2 검수 대기(파일 나오면 경로 적음). 앞서 끝남: 마이그레이션 파일(5ed4ae828) · 재걷기 §9(f66567131) · 짚기 단추 Tab 한 자리(553a31505). blocked 없음.
-- M3 산출: method/criteria-v2.json(26유형 · merge-v2.mjs · holdout id 0 · 조별 --check 통과) · method/PROCESS_V2.md(갈래별 손 단계 · 시범 4문항 · §11 검수 물음 3).
-- 옆 유형 대조(m3b/NEIGHBOR_CHECK.md): 25쌍 중 구별 17 · 겹침 7 · **모순 1(CLAIM–GIST 「주장」 용어)** — 제안만 적고 기준 파일 미수정(검수 판정 뒤 반영).
-- weak 주요: 관문 미통과 칸 · R-BLANK2 3문항 · X-BLANK2 표본 0 · R-CHART 3 · R-REFER 5 · 오답 굵은 갈래 빈 유형(C 맞댐).
-- 관문 M1b 미통과 사유: how · signal 잔 낱말 일치 54~70% · lures 65.8~71.7(R-PURPOSE · R-TITLE · R-VOCAB) — 낱말 개정 금지.
-- 실화면 시범: 사용자 지시로 일반 가입 테스트 계정(vf-csat-pilot-…, 자격 .env.csat-pilot.local · 미커밋) → 4문항 LIVE_VERIFIED(PROCESS_PILOT §8): 걸음 0 · 선지 먼저 · 정답 보호 OK · Tab 25+ · 키보드 radiogroup 없음. 주의: M5 적합도조가 2차 holdout 3회차를 정답과 읽음 — 새 풀이조는 격리, v2.2 작성조는 그 파일 미열람.
-- 입력 확인 목록: M2006 #36·37 · M2306 #29·30 · 2023 #42 · M1809 #30(그대로).
+working_seq: 11
+done_seq: 10
+updated: 2026-12-06 18:25 KST
+now: 18:15 ⓑ 진행 — #1 한 줄 v2 말 고침·ask(확인 1조 포함) · #4+#5 화면(오답 물음·짚은 곳↔근거·조건 밖 띠·접힘 규칙 · Tab ≤15) · #6 뿌리 화면·전이 연결 · #7 분석 overlay·함정 이름 1벌 — 4조 가동. 74b9c198b = 한 줄 v2 1차(원장·강의 후렴 993곳 교체).
+next: #1 끝나면 #2 강의 조각 전 문항 교체(회차별 화법조·심사조) → #3 묶음 25 강의 → ⓒ 일치 걷기.
+blocked: 없음
