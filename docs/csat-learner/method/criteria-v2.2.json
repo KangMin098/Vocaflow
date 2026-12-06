@@ -3909,7 +3909,8 @@
         "otherwise": {
           "then_method_index": [
             2,
-            0
+            0,
+            1
           ]
         },
         "branch_rule": "들머리 물음을 위에서부터 묻고 처음 「예」인 갈래의 걸음을 따른다. 모두 아니면 otherwise."
@@ -4170,7 +4171,8 @@
         "otherwise": {
           "then_method_index": [
             1,
-            0
+            0,
+            2
           ]
         },
         "branch_rule": "들머리 물음을 위에서부터 묻고 처음 「예」인 갈래의 걸음을 따른다. 모두 아니면 otherwise."

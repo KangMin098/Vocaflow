@@ -2,7 +2,7 @@
  "_meta": {
   "version": "2.2",
   "from": "docs/csat-learner/method/criteria-v2.2.json",
-  "from_sha256": "3d17df04af1007c3b56f4e7b5db90431e0bfb0f3e1f58fcf3a067e721d153ada",
+  "from_sha256": "47924e36d5ee45a8701f8af17875fefe74f10edaf57847d3cbaf3e4ad1c28b6c",
   "takeaway_from": "docs/csat-learner/method/takeaway-v2.json",
   "takeaway_sha256": "2b33a9230697b28f564ccfdbeb07c1350453979d6a54897a2b77f724a8797509",
   "script": "scripts/csat/method/m5/build-ledger.mjs",
@@ -1235,7 +1235,8 @@
     "otherwise": {
      "then_method_index": [
       1,
-      0
+      0,
+      2
      ]
     }
    },
@@ -2224,7 +2225,8 @@
     "otherwise": {
      "then_method_index": [
       2,
-      0
+      0,
+      1
      ]
     }
    },
