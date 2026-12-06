@@ -1,0 +1,654 @@
+{
+ "round": 4,
+ "group": "2/3",
+ "vocab_version": 4,
+ "field": "evidence.signal",
+ "labeler": "claude-opus-5-5 (independent; design/item-design/recheck/signal4 not opened)",
+ "n": 92,
+ "items": [
+  {
+   "id": "2014A#36",
+   "type_id": "R-BLANK2",
+   "anchor_k": 7,
+   "marker": "for example",
+   "signal": "연결어"
+  },
+  {
+   "id": "2014B#36",
+   "type_id": "R-BLANK2",
+   "anchor_k": 3,
+   "marker": null,
+   "signal": "없음"
+  },
+  {
+   "id": "2014B#37",
+   "type_id": "R-BLANK2",
+   "anchor_k": 2,
+   "marker": "while",
+   "signal": "대조·전환"
+  },
+  {
+   "id": "2014A#42",
+   "type_id": "X-BLANK",
+   "anchor_k": 10,
+   "marker": "but",
+   "signal": "대조·전환"
+  },
+  {
+   "id": "2014B#42",
+   "type_id": "X-BLANK",
+   "anchor_k": 7,
+   "marker": null,
+   "signal": "없음"
+  },
+  {
+   "id": "2015#42",
+   "type_id": "X-BLANK",
+   "anchor_k": 13,
+   "marker": "moreover",
+   "signal": "연결어"
+  },
+  {
+   "id": "2016#42",
+   "type_id": "X-BLANK",
+   "anchor_k": 0,
+   "marker": "no",
+   "signal": "부정어"
+  },
+  {
+   "id": "2018#42",
+   "type_id": "X-BLANK",
+   "anchor_k": 9,
+   "marker": null,
+   "signal": "없음"
+  },
+  {
+   "id": "M1809#42",
+   "type_id": "X-BLANK",
+   "anchor_k": 8,
+   "marker": "rather",
+   "signal": "대조·전환"
+  },
+  {
+   "id": "2016#25",
+   "type_id": "R-FACT",
+   "anchor_k": 9,
+   "marker": "painted",
+   "signal": "되풀이"
+  },
+  {
+   "id": "2020#26",
+   "type_id": "R-FACT",
+   "anchor_k": 7,
+   "marker": null,
+   "signal": "없음"
+  },
+  {
+   "id": "2022#26",
+   "type_id": "R-FACT",
+   "anchor_k": 5,
+   "marker": "but",
+   "signal": "대조·전환"
+  },
+  {
+   "id": "2024#26",
+   "type_id": "R-FACT",
+   "anchor_k": 3,
+   "marker": null,
+   "signal": "없음"
+  },
+  {
+   "id": "2025#26",
+   "type_id": "R-FACT",
+   "anchor_k": 7,
+   "marker": "broadcast",
+   "signal": "되풀이"
+  },
+  {
+   "id": "M2006#26",
+   "type_id": "R-FACT",
+   "anchor_k": 1,
+   "marker": null,
+   "signal": "없음"
+  },
+  {
+   "id": "M2206#26",
+   "type_id": "R-FACT",
+   "anchor_k": 4,
+   "marker": "olympic",
+   "signal": "되풀이"
+  },
+  {
+   "id": "M2306#26",
+   "type_id": "R-FACT",
+   "anchor_k": 4,
+   "marker": "buckland",
+   "signal": "되풀이"
+  },
+  {
+   "id": "M2309#26",
+   "type_id": "R-FACT",
+   "anchor_k": 4,
+   "marker": "social",
+   "signal": "되풀이"
+  },
+  {
+   "id": "M2409#26",
+   "type_id": "R-FACT",
+   "anchor_k": 8,
+   "marker": "while",
+   "signal": "대조·전환"
+  },
+  {
+   "id": "M2509#26",
+   "type_id": "R-FACT",
+   "anchor_k": 3,
+   "marker": null,
+   "signal": "없음"
+  },
+  {
+   "id": "2022#21",
+   "type_id": "R-IMPLY",
+   "anchor_k": 7,
+   "marker": "but",
+   "signal": "대조·전환"
+  },
+  {
+   "id": "2023#21",
+   "type_id": "R-IMPLY",
+   "anchor_k": 6,
+   "marker": "also",
+   "signal": "연결어"
+  },
+  {
+   "id": "2024#21",
+   "type_id": "R-IMPLY",
+   "anchor_k": 4,
+   "marker": "but",
+   "signal": "대조·전환"
+  },
+  {
+   "id": "2025#21",
+   "type_id": "R-IMPLY",
+   "anchor_k": 3,
+   "marker": "while",
+   "signal": "대조·전환"
+  },
+  {
+   "id": "M2109#21",
+   "type_id": "R-IMPLY",
+   "anchor_k": 12,
+   "marker": "although",
+   "signal": "대조·전환"
+  },
+  {
+   "id": "M2206#21",
+   "type_id": "R-IMPLY",
+   "anchor_k": 9,
+   "marker": "but",
+   "signal": "대조·전환"
+  },
+  {
+   "id": "M2209#21",
+   "type_id": "R-IMPLY",
+   "anchor_k": 5,
+   "marker": "but",
+   "signal": "대조·전환"
+  },
+  {
+   "id": "M2306#21",
+   "type_id": "R-IMPLY",
+   "anchor_k": 5,
+   "marker": "no",
+   "signal": "부정어"
+  },
+  {
+   "id": "M2406#21",
+   "type_id": "R-IMPLY",
+   "anchor_k": 5,
+   "marker": "stick",
+   "signal": "되풀이"
+  },
+  {
+   "id": "M2409#21",
+   "type_id": "R-IMPLY",
+   "anchor_k": 3,
+   "marker": "but",
+   "signal": "대조·전환"
+  },
+  {
+   "id": "M2506#21",
+   "type_id": "R-IMPLY",
+   "anchor_k": 4,
+   "marker": "but",
+   "signal": "대조·전환"
+  },
+  {
+   "id": "M2509#21",
+   "type_id": "R-IMPLY",
+   "anchor_k": 5,
+   "marker": "thus",
+   "signal": "연결어"
+  },
+  {
+   "id": "2016#19",
+   "type_id": "R-MOOD",
+   "anchor_k": 6,
+   "marker": "yet",
+   "signal": "대조·전환"
+  },
+  {
+   "id": "2017#19",
+   "type_id": "R-MOOD",
+   "anchor_k": 13,
+   "marker": null,
+   "signal": "없음"
+  },
+  {
+   "id": "2020#19",
+   "type_id": "R-MOOD",
+   "anchor_k": 6,
+   "marker": "however",
+   "signal": "대조·전환"
+  },
+  {
+   "id": "2022#19",
+   "type_id": "R-MOOD",
+   "anchor_k": 7,
+   "marker": "n't",
+   "signal": "부정어"
+  },
+  {
+   "id": "2024#19",
+   "type_id": "R-MOOD",
+   "anchor_k": 8,
+   "marker": "so",
+   "signal": "연결어"
+  },
+  {
+   "id": "2025#19",
+   "type_id": "R-MOOD",
+   "anchor_k": 5,
+   "marker": "restaurant",
+   "signal": "되풀이"
+  },
+  {
+   "id": "M2006#19",
+   "type_id": "R-MOOD",
+   "anchor_k": 8,
+   "marker": null,
+   "signal": "없음"
+  },
+  {
+   "id": "M2206#19",
+   "type_id": "R-MOOD",
+   "anchor_k": 3,
+   "marker": "however",
+   "signal": "대조·전환"
+  },
+  {
+   "id": "M2306#19",
+   "type_id": "R-MOOD",
+   "anchor_k": 8,
+   "marker": null,
+   "signal": "없음"
+  },
+  {
+   "id": "M2309#19",
+   "type_id": "R-MOOD",
+   "anchor_k": 14,
+   "marker": "nathan",
+   "signal": "되풀이"
+  },
+  {
+   "id": "M2409#19",
+   "type_id": "R-MOOD",
+   "anchor_k": 13,
+   "marker": null,
+   "signal": "없음"
+  },
+  {
+   "id": "M2509#19",
+   "type_id": "R-MOOD",
+   "anchor_k": 6,
+   "marker": null,
+   "signal": "없음"
+  },
+  {
+   "id": "2017#18",
+   "type_id": "R-PURPOSE",
+   "anchor_k": 3,
+   "marker": null,
+   "signal": "없음"
+  },
+  {
+   "id": "2018#18",
+   "type_id": "R-PURPOSE",
+   "anchor_k": 4,
+   "marker": "please",
+   "signal": "판단·요청 표현"
+  },
+  {
+   "id": "2021#18",
+   "type_id": "R-PURPOSE",
+   "anchor_k": 2,
+   "marker": null,
+   "signal": "없음"
+  },
+  {
+   "id": "2023#18",
+   "type_id": "R-PURPOSE",
+   "anchor_k": 7,
+   "marker": null,
+   "signal": "없음"
+  },
+  {
+   "id": "2024#18",
+   "type_id": "R-PURPOSE",
+   "anchor_k": 2,
+   "marker": "courses",
+   "signal": "되풀이"
+  },
+  {
+   "id": "M1809#18",
+   "type_id": "R-PURPOSE",
+   "anchor_k": 0,
+   "marker": "training",
+   "signal": "되풀이"
+  },
+  {
+   "id": "M2109#18",
+   "type_id": "R-PURPOSE",
+   "anchor_k": 5,
+   "marker": null,
+   "signal": "없음"
+  },
+  {
+   "id": "M2206#18",
+   "type_id": "R-PURPOSE",
+   "anchor_k": 3,
+   "marker": "so",
+   "signal": "연결어"
+  },
+  {
+   "id": "M2306#18",
+   "type_id": "R-PURPOSE",
+   "anchor_k": 4,
+   "marker": "please",
+   "signal": "판단·요청 표현"
+  },
+  {
+   "id": "M2406#18",
+   "type_id": "R-PURPOSE",
+   "anchor_k": 3,
+   "marker": null,
+   "signal": "없음"
+  },
+  {
+   "id": "M2409#18",
+   "type_id": "R-PURPOSE",
+   "anchor_k": 3,
+   "marker": "therefore",
+   "signal": "연결어"
+  },
+  {
+   "id": "M2509#18",
+   "type_id": "R-PURPOSE",
+   "anchor_k": 1,
+   "marker": "offer",
+   "signal": "되풀이"
+  },
+  {
+   "id": "2015#22",
+   "type_id": "R-TITLE",
+   "anchor_k": 3,
+   "marker": "principle",
+   "signal": "되풀이"
+  },
+  {
+   "id": "2016#23",
+   "type_id": "R-TITLE",
+   "anchor_k": 4,
+   "marker": "for example",
+   "signal": "연결어"
+  },
+  {
+   "id": "2017#23",
+   "type_id": "R-TITLE",
+   "anchor_k": 3,
+   "marker": "but",
+   "signal": "대조·전환"
+  },
+  {
+   "id": "2020#24",
+   "type_id": "R-TITLE",
+   "anchor_k": 2,
+   "marker": "biodiversity",
+   "signal": "되풀이"
+  },
+  {
+   "id": "2022#24",
+   "type_id": "R-TITLE",
+   "anchor_k": 4,
+   "marker": "but",
+   "signal": "대조·전환"
+  },
+  {
+   "id": "2024#24",
+   "type_id": "R-TITLE",
+   "anchor_k": 9,
+   "marker": "not",
+   "signal": "부정어"
+  },
+  {
+   "id": "M1809#23",
+   "type_id": "R-TITLE",
+   "anchor_k": 6,
+   "marker": "must",
+   "signal": "판단·요청 표현"
+  },
+  {
+   "id": "M2109#24",
+   "type_id": "R-TITLE",
+   "anchor_k": 7,
+   "marker": "but",
+   "signal": "대조·전환"
+  },
+  {
+   "id": "M2209#24",
+   "type_id": "R-TITLE",
+   "anchor_k": 6,
+   "marker": "therefore",
+   "signal": "연결어"
+  },
+  {
+   "id": "M2309#24",
+   "type_id": "R-TITLE",
+   "anchor_k": 6,
+   "marker": "not",
+   "signal": "부정어"
+  },
+  {
+   "id": "M2409#24",
+   "type_id": "R-TITLE",
+   "anchor_k": 2,
+   "marker": "archives",
+   "signal": "되풀이"
+  },
+  {
+   "id": "M2509#24",
+   "type_id": "R-TITLE",
+   "anchor_k": 6,
+   "marker": "offices",
+   "signal": "되풀이"
+  },
+  {
+   "id": "2015#43",
+   "type_id": "X-ORDER",
+   "anchor_k": 5,
+   "marker": "jeremy",
+   "signal": "되풀이"
+  },
+  {
+   "id": "2016#43",
+   "type_id": "X-ORDER",
+   "anchor_k": 26,
+   "marker": "that",
+   "signal": "지시어"
+  },
+  {
+   "id": "2018#43",
+   "type_id": "X-ORDER",
+   "anchor_k": 6,
+   "marker": "steve",
+   "signal": "되풀이"
+  },
+  {
+   "id": "2021#43",
+   "type_id": "X-ORDER",
+   "anchor_k": 8,
+   "marker": "doing",
+   "signal": "되풀이"
+  },
+  {
+   "id": "2023#43",
+   "type_id": "X-ORDER",
+   "anchor_k": 27,
+   "marker": "camila",
+   "signal": "되풀이"
+  },
+  {
+   "id": "2024#43",
+   "type_id": "X-ORDER",
+   "anchor_k": 19,
+   "marker": "clara",
+   "signal": "되풀이"
+  },
+  {
+   "id": "M1809#43",
+   "type_id": "X-ORDER",
+   "anchor_k": 9,
+   "marker": "these",
+   "signal": "지시어"
+  },
+  {
+   "id": "M2109#43",
+   "type_id": "X-ORDER",
+   "anchor_k": 19,
+   "marker": "grandmother",
+   "signal": "되풀이"
+  },
+  {
+   "id": "M2306#43",
+   "type_id": "X-ORDER",
+   "anchor_k": 18,
+   "marker": "that",
+   "signal": "지시어"
+  },
+  {
+   "id": "M2309#43",
+   "type_id": "X-ORDER",
+   "anchor_k": 8,
+   "marker": "yet",
+   "signal": "대조·전환"
+  },
+  {
+   "id": "M2409#43",
+   "type_id": "X-ORDER",
+   "anchor_k": 17,
+   "marker": "this",
+   "signal": "지시어"
+  },
+  {
+   "id": "M2509#43",
+   "type_id": "X-ORDER",
+   "anchor_k": 21,
+   "marker": "but",
+   "signal": "대조·전환"
+  },
+  {
+   "id": "2022#42",
+   "type_id": "X-VOCAB",
+   "anchor_k": 6,
+   "marker": "but",
+   "signal": "대조·전환"
+  },
+  {
+   "id": "2023#42",
+   "type_id": "X-VOCAB",
+   "anchor_k": 4,
+   "marker": "n't",
+   "signal": "부정어"
+  },
+  {
+   "id": "2024#42",
+   "type_id": "X-VOCAB",
+   "anchor_k": 8,
+   "marker": "scientists",
+   "signal": "되풀이"
+  },
+  {
+   "id": "2025#42",
+   "type_id": "X-VOCAB",
+   "anchor_k": 10,
+   "marker": "object",
+   "signal": "되풀이"
+  },
+  {
+   "id": "M2109#42",
+   "type_id": "X-VOCAB",
+   "anchor_k": 5,
+   "marker": "not",
+   "signal": "부정어"
+  },
+  {
+   "id": "M2206#42",
+   "type_id": "X-VOCAB",
+   "anchor_k": 2,
+   "marker": "however",
+   "signal": "대조·전환"
+  },
+  {
+   "id": "M2209#42",
+   "type_id": "X-VOCAB",
+   "anchor_k": 9,
+   "marker": "also",
+   "signal": "연결어"
+  },
+  {
+   "id": "M2306#42",
+   "type_id": "X-VOCAB",
+   "anchor_k": 8,
+   "marker": "but",
+   "signal": "대조·전환"
+  },
+  {
+   "id": "M2406#42",
+   "type_id": "X-VOCAB",
+   "anchor_k": 4,
+   "marker": "also",
+   "signal": "연결어"
+  },
+  {
+   "id": "M2409#42",
+   "type_id": "X-VOCAB",
+   "anchor_k": 10,
+   "marker": "n't",
+   "signal": "부정어"
+  },
+  {
+   "id": "M2506#42",
+   "type_id": "X-VOCAB",
+   "anchor_k": 7,
+   "marker": "therefore",
+   "signal": "연결어"
+  },
+  {
+   "id": "M2509#42",
+   "type_id": "X-VOCAB",
+   "anchor_k": 4,
+   "marker": "so",
+   "signal": "연결어"
+  }
+ ]
+}

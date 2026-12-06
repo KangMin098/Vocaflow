@@ -1,7 +1,7 @@
 {
- "version": 3,
+ "version": 4,
  "scope": "M1 출제 방식 닫힌 낱말 — 60문항 귀납(2025·M2509·2022·2020·2016·2014A·M2306·M2006). 맞지 않으면 「기타: …」.",
- "note": "26유형 중 이 8회차에 나오는 25유형에서 귀납. kind_map 은 note.pairs.lures[].kind → lure_make.change, kind_keep_default 는 keep 기본값. · v2(2026-12-06): M1 일치율 미달(how·span·place·signal·must_do) 대응 — 혼동 쌍 병합, 낱말마다 「고르는 법」, 칸별 tie_break, place 측정 규칙, must_do 20개 + 유형 기본값. what·lure_make 는 v1 그대로. · v3(2026-12-06): M1 2회 lures.change 75.7% 대응 — lure_make 만 개정. 혼동 쌍 병합(지문 밖 상식+낱말만 빌림→지문 밖 진술, 관계+인과, 범위+정도, 지문 낱말+지문 소재), 위치 선지 전용 「배치 어긋남」, 용건·심경 선지 「화행」 분리, 낱말마다 선지별 「고르는 법」, lure_rule(참 진술 선지 규칙·tie_break). 옛 낱말→새 낱말은 v2_map. kind_map·kind_keep_default 값은 v2 낱말이므로 v2_map 을 거쳐 읽는다.",
+ "note": "26유형 중 이 8회차에 나오는 25유형에서 귀납. kind_map 은 note.pairs.lures[].kind → lure_make.change, kind_keep_default 는 keep 기본값. · v2(2026-12-06): M1 일치율 미달(how·span·place·signal·must_do) 대응 — 혼동 쌍 병합, 낱말마다 「고르는 법」, 칸별 tie_break, place 측정 규칙, must_do 20개 + 유형 기본값. what·lure_make 는 v1 그대로. · v3(2026-12-06): M1 2회 lures.change 75.7% 대응 — lure_make 만 개정. 혼동 쌍 병합(지문 밖 상식+낱말만 빌림→지문 밖 진술, 관계+인과, 범위+정도, 지문 낱말+지문 소재), 위치 선지 전용 「배치 어긋남」, 용건·심경 선지 「화행」 분리, 낱말마다 선지별 「고르는 법」, lure_rule(참 진술 선지 규칙·tie_break). 옛 낱말→새 낱말은 v2_map. kind_map·kind_keep_default 값은 v2 낱말이므로 v2_map 을 거쳐 읽는다. · v4(2026-12-06): M1 3회 evidence.signal 76.0% 대응 — signal 만 개정. 낱말 정의는 그대로, 적용 절차를 signal_rule 하나로 통일(기준 문장 하나 · 그 문장에 실제로 보이는 표지 · 고정 우선순위 · 지시어는 이음 유형에서만 · 되풀이/없음 판정식).",
  "fields": {
   "answer_make": {
    "what": {
@@ -177,42 +177,42 @@
    "signal": {
     "대조·전환": {
      "def": "however·but·rather·yet·instead·not A but B·while 등 꺾거나 맞세우는 표지",
-     "test": "고르는 법: 근거 문장에 꺾는/맞세우는 표지가 있으면 이것(전환과 대조를 가르지 않는다).",
+     "test": "고르는 법: 기준 문장 안에 however·but·yet·rather·instead·while·whereas·although·though·on the contrary·in contrast·nevertheless·unlike·not A but B 가 글자로 있으면 이것. 앞 문장에만 있으면 고르지 않는다.",
      "ex": "2025#38"
     },
     "지시어": {
      "def": "this·they·such·he 등 앞을 받는 말",
-     "test": "고르는 법: 정답이 지시어가 받는 말로 결정되면 이것.",
+     "test": "고르는 법: 이음 유형(R-ORDER · X-ORDER · R-INSERT · R-IRRELEVANT · R-REFER · X-REFER)에서만 쓴다. R-REFER · X-REFER 는 항상 이것. 나머지 이음 유형은 기준 문장(또는 그 문장 첫머리)에 this·that·these·those·such·it·they·he·she·them·the 뒤 앞을 받는 명사가 정답 자리를 정할 때 이것. 이음 유형이 아니면 지시어가 보여도 고르지 않는다.",
      "ex": "2025#35"
     },
     "연결어": {
      "def": "for example·moreover·as a result·thus 등 예시·추가·결과 표지",
-     "test": "고르는 법: 근거 문장에 대조·전환이 아닌 관계 표지가 있으면 이것.",
+     "test": "고르는 법: 대조·전환 낱말이 없고 기준 문장 안에 for example·for instance·thus·therefore·so·as a result·consequently·in other words·that is·moreover·also·in addition·similarly·likewise·because 가 글자로 있으면 이것.",
      "ex": "2014A#36"
     },
     "수치·항목": {
      "def": "숫자·표 항목 이름·안내 항목",
-     "test": "고르는 법: 도표·안내 항목이 근거면 이것.",
+     "test": "고르는 법: 유형이 R-CHART · R-NOTICE 이면 항상 이것. 다른 유형에서는 쓰지 않는다.",
      "ex": "2025#25"
     },
     "부정어": {
      "def": "not·no·never·without·only 등 부정·한정 표지",
-     "test": "고르는 법: 정답 판정이 부정·한정어의 유무로 갈리면 이것.",
+     "test": "고르는 법: 위 둘이 없고 기준 문장 안에 not·no·never·without·nor·hardly·only·little 이 있고, 그 낱말을 지우면 정답 판정이 뒤집히면 이것.",
      "ex": "2022#26"
     },
     "판단·요청 표현": {
      "def": "must·should·need·it is important·please·ask 등 평가·당위·요청 꼴",
-     "test": "고르는 법: 위 표지가 없고 근거 문장에 평가·당위·요청 꼴이 있으면 이것.",
+     "test": "고르는 법: 위 셋이 없고 기준 문장 안에 must·should·need·have to·it is important·essential·crucial·please·ask·we suggest·I recommend 등 평가·당위·요청 꼴이 글자로 있으면 이것.",
      "ex": "2025#20"
     },
     "되풀이": {
      "def": "같은 말·같은 뜻이 거듭 나옴",
-     "test": "고르는 법: 위 표지가 모두 없고 핵심어 반복으로만 근거가 서면 이것.",
+     "test": "고르는 법: 위 표지가 하나도 없고, 기준 문장의 핵심 명사·동사(정답 선지가 옮긴 말)가 다른 문장에 같은 말·같은 뜻으로 2번 이상 다시 나오면 이것.",
      "ex": "2025#31"
     },
     "없음": {
      "def": "별도 표지 없이 문장 내용 자체가 근거",
-     "test": "고르는 법: 위 일곱이 모두 해당하지 않으면 이것(어법·심경 서술 등).",
+     "test": "고르는 법: 위 일곱이 모두 아니면 이것. R-GRAMMAR 는 항상 이것.",
      "ex": "2025#29"
     }
    }
@@ -749,16 +749,7 @@
    "2~3문장",
    "4문장 이상"
   ],
-  "evidence.signal": [
-   "수치·항목",
-   "지시어",
-   "대조·전환",
-   "연결어",
-   "부정어",
-   "판단·요청 표현",
-   "되풀이",
-   "없음"
-  ],
+  "evidence.signal": "차례는 signal_rule 3",
   "evidence.place": "규칙 기반(place_rule) — 동률 없음",
   "must_do": "유형 기본 동작(must_do_default)을 그대로 쓴다. 지문이 강제할 때만 한 개를 더한다: 빈칸 앞뒤에 for example·however 등 관계 표지가 있으면 「빈칸 앞뒤 연결 관계를 정한다」, 정답이 수치 계산을 요구하면 「수치를 읽어 차이·순위를 계산한다」, 지문이 통념→반박 구조면 「주장 문장을 찾는다」. 기본 동작을 빼지 않으며 총 3개를 넘기지 않는다."
  },
@@ -827,11 +818,10 @@
   },
   "evidence.signal": {
    "R-CHART": "수치·항목",
-   "R-NOTICE": "수치·항목(부정·한정어로 갈리면 부정어)",
+   "R-NOTICE": "수치·항목",
    "R-REFER": "지시어",
    "X-REFER": "지시어",
-   "R-GRAMMAR": "없음",
-   "R-MOOD": "대조·전환(꺾는 표지 없으면 없음)"
+   "R-GRAMMAR": "없음"
   },
   "must_do": {
    "R-PURPOSE": [
@@ -1061,5 +1051,12 @@
    "바뀜 없음(참)": "바뀜 없음(참)",
    "기타: 화행 바꿈": "화행"
   }
+ },
+ "signal_rule": {
+  "1 기준 문장": "place_rule 이 정한 기준 문장 하나만 본다(place 와 같은 문장). span 이 「4문장 이상」이고 place 가 「전체」여도 정답을 가장 직접 결정하는 문장 하나를 기준 문장으로 정한다. 앞뒤 문장 · 글 전체 분위기는 보지 않는다.",
+  "2 유형 고정": "R-CHART · R-NOTICE → 수치·항목, R-REFER · X-REFER → 지시어, R-GRAMMAR → 없음. 고정 유형은 3단계로 가지 않는다.",
+  "3 차례": "고정 유형이 아니면 아래 차례로 처음 맞는 하나: (이음 유형만) 지시어 → 대조·전환 → 연결어 → 부정어 → 판단·요청 표현 → 되풀이 → 없음. 각 낱말의 「고르는 법」에 적힌 글자 목록이 기준 문장에 실제로 있어야 한다(뜻으로 추정하지 않는다).",
+  "4 한 개": "한 칸에 하나만 적는다. 「정답을 결정하는 표지가 무엇인가」라는 해석으로 차례를 뒤집지 않는다.",
+  "5 계산": "사람(에이전트)은 기준 문장 번호(anchor_k)만 정한다. 표지 · 차례 · 제외 꼴(so that · so long as · 관계사 that · not to mention 등) · 되풀이 판정식(6자 이상 내용어 어간이 다른 문장 둘 이상)은 scripts/csat/method/signal-from-anchor.mjs 하나가 계산한다. 위 「고르는 법」의 글자 목록보다 그 파일이 우선한다. 「지우면 판정이 뒤집히는가」 같은 해석 조건은 쓰지 않는다."
  }
 }

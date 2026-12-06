@@ -1,0 +1,142 @@
+{
+ "M2006#18": {
+  "anchor_k": 0,
+  "marker": "pilots",
+  "signal": "되풀이"
+ },
+ "M2006#19": {
+  "anchor_k": 3,
+  "marker": "n't",
+  "signal": "부정어"
+ },
+ "M2006#20": {
+  "anchor_k": 1,
+  "marker": "should",
+  "signal": "판단·요청 표현"
+ },
+ "M2006#21": {
+  "anchor_k": 6,
+  "marker": "process",
+  "signal": "되풀이"
+ },
+ "M2006#22": {
+  "anchor_k": 7,
+  "marker": "organizations",
+  "signal": "되풀이"
+ },
+ "M2006#23": {
+  "anchor_k": 4,
+  "marker": "",
+  "signal": "없음"
+ },
+ "M2006#24": {
+  "anchor_k": 4,
+  "marker": "never",
+  "signal": "부정어"
+ },
+ "M2006#25": {
+  "anchor_k": null,
+  "marker": "",
+  "signal": "수치·항목"
+ },
+ "M2006#26": {
+  "anchor_k": 1,
+  "marker": "",
+  "signal": "없음"
+ },
+ "M2006#27": {
+  "anchor_k": null,
+  "marker": "",
+  "signal": "수치·항목"
+ },
+ "M2006#28": {
+  "anchor_k": null,
+  "marker": "",
+  "signal": "수치·항목"
+ },
+ "M2006#29": {
+  "anchor_k": null,
+  "marker": "",
+  "signal": "없음"
+ },
+ "M2006#30": {
+  "anchor_k": 2,
+  "marker": "distrust",
+  "signal": "되풀이"
+ },
+ "M2006#31": {
+  "anchor_k": 4,
+  "marker": "but",
+  "signal": "대조·전환"
+ },
+ "M2006#32": {
+  "anchor_k": 6,
+  "marker": "in other words",
+  "signal": "연결어"
+ },
+ "M2006#33": {
+  "anchor_k": 5,
+  "marker": "thus",
+  "signal": "연결어"
+ },
+ "M2006#34": {
+  "anchor_k": 7,
+  "marker": "versions",
+  "signal": "되풀이"
+ },
+ "M2006#35": {
+  "anchor_k": 6,
+  "marker": "because",
+  "signal": "연결어"
+ },
+ "M2006#36": {
+  "anchor_k": 7,
+  "marker": "such",
+  "signal": "지시어"
+ },
+ "M2006#37": {
+  "anchor_k": 2,
+  "marker": "",
+  "signal": "없음"
+ },
+ "M2006#38": {
+  "anchor_k": 7,
+  "marker": "that",
+  "signal": "지시어"
+ },
+ "M2006#39": {
+  "anchor_k": 6,
+  "marker": "that",
+  "signal": "지시어"
+ },
+ "M2006#40": {
+  "anchor_k": 4,
+  "marker": "but",
+  "signal": "대조·전환"
+ },
+ "M2006#41": {
+  "anchor_k": 7,
+  "marker": "political",
+  "signal": "되풀이"
+ },
+ "M2006#42": {
+  "anchor_k": 9,
+  "marker": "but",
+  "signal": "대조·전환"
+ },
+ "M2006#43": {
+  "anchor_k": 18,
+  "marker": "class",
+  "signal": "되풀이"
+ },
+ "M2006#44": {
+  "anchor_k": null,
+  "marker": "",
+  "signal": "지시어"
+ },
+ "M2006#45": {
+  "anchor_k": 22,
+  "marker": "master",
+  "signal": "되풀이"
+ }
+}

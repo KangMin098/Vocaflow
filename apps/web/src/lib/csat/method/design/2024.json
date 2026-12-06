@@ -8,7 +8,7 @@
   "evidence": {
    "span": "2~3문장",
    "place": "뒤",
-   "signal": "판단·요청 표현"
+   "signal": "되풀이"
   },
   "lures": {
    "2": {
@@ -141,7 +141,7 @@
   "evidence": {
    "span": "2~3문장",
    "place": "뒤",
-   "signal": "대조·전환"
+   "signal": "없음"
   },
   "lures": {
    "2": {
@@ -209,7 +209,7 @@
   "evidence": {
    "span": "2~3문장",
    "place": "뒤",
-   "signal": "대조·전환"
+   "signal": "없음"
   },
   "lures": {
    "1": {
@@ -310,7 +310,7 @@
   "evidence": {
    "span": "도표·안내 항목",
    "place": "뒤",
-   "signal": "부정어"
+   "signal": "수치·항목"
   },
   "lures": {
    "1": {
@@ -343,7 +343,7 @@
   "evidence": {
    "span": "도표·안내 항목",
    "place": "가운데",
-   "signal": "부정어"
+   "signal": "수치·항목"
   },
   "lures": {
    "1": {
@@ -409,7 +409,7 @@
   "evidence": {
    "span": "한 문장 안",
    "place": "뒤",
-   "signal": "부정어"
+   "signal": "연결어"
   },
   "lures": {
    "1": {
@@ -544,7 +544,7 @@
   "evidence": {
    "span": "2~3문장",
    "place": "뒤",
-   "signal": "연결어"
+   "signal": "부정어"
   },
   "lures": {
    "1": {
@@ -578,7 +578,7 @@
   "evidence": {
    "span": "2~3문장",
    "place": "뒤",
-   "signal": "되풀이"
+   "signal": "없음"
   },
   "lures": {
    "1": {
@@ -677,7 +677,7 @@
   "evidence": {
    "span": "2~3문장",
    "place": "뒤",
-   "signal": "대조·전환"
+   "signal": "지시어"
   },
   "lures": {
    "1": {
@@ -745,7 +745,7 @@
   "evidence": {
    "span": "2~3문장",
    "place": "앞",
-   "signal": "연결어"
+   "signal": "부정어"
   },
   "lures": {
    "2": {
@@ -812,7 +812,7 @@
   "evidence": {
    "span": "한 문장 안",
    "place": "뒤",
-   "signal": "연결어"
+   "signal": "되풀이"
   },
   "lures": {
    "1": {
@@ -845,7 +845,7 @@
   "evidence": {
    "span": "4문장 이상",
    "place": "전체",
-   "signal": "연결어"
+   "signal": "지시어"
   },
   "lures": {
    "1": {

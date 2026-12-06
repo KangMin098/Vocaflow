@@ -1,9 +1,10 @@
 // scripts/csat/method/m1-merge-gate.mjs
-// M1 병합·관문(3회): design/*.json → item-design.json, recheck3-1..3 일치율, 「기타」 비율, M1_DISTRIBUTION.md.
+// M1 병합·관문(4회): design/*.json → item-design.json, recheck3-1..3 일치율(signal 은 recheck4-1..3 의 기준 문장에서 계산), 「기타」 비율, M1_DISTRIBUTION.md.
 // 1차 holdout 회차 파일은 읽지 않는다(design/ 에 없음). 실행: node scripts/csat/method/m1-merge-gate.mjs
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { signalOf, loadItem } from './signal-from-anchor.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
 const M = path.join(ROOT, 'apps/web/src/lib/csat/method');
@@ -57,6 +58,18 @@ for (const n of [1, 2, 3]) {
     bump('must_do', t, ok, [...A].join('+'), [...B].join('+'));
   }
 }
+// 4회(vocab v4): evidence.signal 만 signal_rule 로 다시 쟀다 — recheck4-* 가 있으면 signal 칸은 그것으로 대조한다.
+const R4 = [1, 2, 3].map((n) => path.join(M, `recheck4-${n}.json`)).filter((p) => fs.existsSync(p));
+let rc4N = 0;
+if (R4.length) {
+  agree['evidence.signal'] = { all: [0, 0], byType: {}, pairs: {} };
+  const seen4 = new Set();
+  for (const p of R4) for (const r of read(p).items) {
+    if (seen4.has(r.id) || !sorted[r.id]) continue; seen4.add(r.id); rc4N++;
+    const it = loadItem(r.id); const a = sorted[r.id].evidence.signal, b = (it && signalOf(it, r.anchor_k).signal) || r.signal;
+    bump('evidence.signal', sorted[r.id].type_id, a === b ? 1 : 0, a, b);
+  }
+}
 const pct = ([a, n]) => (n ? (100 * a) / n : 0);
 
 // 3 기타 · 목록 밖
@@ -89,14 +102,16 @@ const vals = (r, c) => (c === 'lures.keep' || c === 'lures.change' ? Object.valu
 const out = [];
 out.push('# M1 출제 방식 분포 — 24회차', '', `> 생성: \`node scripts/csat/method/m1-merge-gate.mjs\` — 손으로 고치지 않는다. 원자료 \`apps/web/src/lib/csat/method/item-design.json\` (vocab v${vocab.version}).`, '');
 const allPass = filled >= 640 && COLS.every((c) => pct(agree[c].all) >= 80) && otherPct <= 5;
-out.push('## 관문 M1 (3회)', '', '| 조건 | 기준 | 실측 | 판정 |', '|---|---|---|---|');
+out.push('## 관문 M1 (4회)', '', '| 조건 | 기준 | 실측 | 판정 |', '|---|---|---|---|');
 out.push(`| 네 칸 채움 | 660± | ${filled}/${Object.keys(sorted).length}문항 (${exams.length}회차) | ${filled >= 640 ? '통과' : '미달'} |`);
 for (const c of COLS) out.push(`| 일치 ${c} | ≥80% | ${f1(pct(agree[c].all))}% (${agree[c].all[0]}/${agree[c].all[1]}) | ${pct(agree[c].all) >= 80 ? '통과' : '미달'} |`);
 out.push(`| 「기타」 | ≤5% | ${f1(otherPct)}% (${other}/${labels} 낱말) | ${otherPct <= 5 ? '통과' : '미달'} |`);
 out.push('', `**판정: ${allPass ? '통과' : '미달'}** · 목록 밖(기타 표기 없이 목록에 없는 낱말) ${offList}개${offList ? ' — ' + Object.entries(offByCol).map(([k, v]) => `${k} ${v}`).join(' · ') : ''}.`, '');
 out.push('## 1회 관문 (vocab v1 · recheck-1..3 · 281문항)', '', '네 칸 채움 657/657 · what 85.8 · how 78.3 · span 69.8 · place 61.6 · signal 64.8 · lures.change 85.8 · must_do 72.6 · 「기타」 0.0% — **미달**(5칸 80% 아래). 이후 vocab v2 로 정의를 좁혀 설계표를 재라벨하고 2회 재분류(recheck2-*)를 했다.', '');
 out.push('## 2회 관문 (vocab v2 · recheck2-1..3 · 279문항)', '', '네 칸 채움 657/657 · what 85.7 · how 98.6 · span 85.3 · place 86.7 · signal 81.0 · lures.change 75.7 · must_do 100.0 · 「기타」 0.0% — **미달**(lures.change 80% 아래). 이후 vocab v3 로 오답 change 정의를 좁혀 lures 를 재라벨하고 3회 재분류(recheck3-*)를 했다.', '');
-out.push('## 독립 재분류 일치율 (3회)', '', `recheck3-1..3 의 ${rcN}문항을 병합본(첫 분류)과 칸마다 대조. 오답은 선지별 change, 필수 동작은 Jaccard ≥0.5 를 일치로 센다.`, '');
+out.push('## 3회 관문 (vocab v3 · recheck3-1..3 · 279문항)', '', '네 칸 채움 657/657 · what 87.8 · how 96.4 · span 83.9 · place 89.2 · signal 76.0 · lures.change 61.0 → 84.1(recheck3-3 이 lure_make.lures 로 감싸 저장해 312선지가 「없음」으로 셈 — 대조 정규화 고침 b4ba8e40f) · must_do 100.0 · 「기타」 0.0% — **미달**(signal). 이후 vocab v4: signal 은 사람 판단을 기준 문장 번호 하나로 줄이고 표지는 `scripts/csat/method/signal-from-anchor.mjs` 가 계산한다(signal4/ 재라벨 657 · recheck4-1..3 독립 기준 문장 278).', '');
+out.push(`4회 signal 대조: recheck4 ${rc4N}문항. 유형 고정(R-CHART·R-NOTICE·R-REFER·X-REFER·R-GRAMMAR) 제외 일치율 · 두 조가 같은 기준 문장을 고른 비율은 signal-from-anchor.mjs 직접 실행 출력(2026-12-06: 제외 79.5% · 같은 기준 문장 74.1%).`, '');
+out.push('## 독립 재분류 일치율 (3회 · signal 만 4회)', '', `recheck3-1..3 의 ${rcN}문항을 병합본(첫 분류)과 칸마다 대조. 오답은 선지별 change, 필수 동작은 Jaccard ≥0.5 를 일치로 센다.`, '');
 out.push(`| 유형 | n | ${COLS.join(' | ')} |`, `|---|---|${COLS.map(() => '---').join('|')}|`);
 out.push(`| **전체** | ${rcN} | ${COLS.map((c) => f1(pct(agree[c].all))).join(' | ')} |`);
 for (const t of types) { const n = agree['answer_make.what'].byType[t]?.[1]; if (n) out.push(`| ${t} | ${n} | ${COLS.map((c) => f1(pct(agree[c].byType[t] ?? [0, 0]))).join(' | ')} |`); }

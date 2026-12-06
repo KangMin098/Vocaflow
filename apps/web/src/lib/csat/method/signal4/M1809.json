@@ -1,0 +1,142 @@
+{
+ "M1809#18": {
+  "anchor_k": 0,
+  "marker": "training",
+  "signal": "되풀이"
+ },
+ "M1809#19": {
+  "anchor_k": 13,
+  "marker": "",
+  "signal": "없음"
+ },
+ "M1809#20": {
+  "anchor_k": 5,
+  "marker": "",
+  "signal": "없음"
+ },
+ "M1809#21": {
+  "anchor_k": 6,
+  "marker": "not",
+  "signal": "부정어"
+ },
+ "M1809#22": {
+  "anchor_k": 4,
+  "marker": "nevertheless",
+  "signal": "대조·전환"
+ },
+ "M1809#23": {
+  "anchor_k": 6,
+  "marker": "must",
+  "signal": "판단·요청 표현"
+ },
+ "M1809#24": {
+  "anchor_k": null,
+  "marker": "",
+  "signal": "수치·항목"
+ },
+ "M1809#25": {
+  "anchor_k": 5,
+  "marker": "brown",
+  "signal": "되풀이"
+ },
+ "M1809#26": {
+  "anchor_k": null,
+  "marker": "",
+  "signal": "수치·항목"
+ },
+ "M1809#27": {
+  "anchor_k": null,
+  "marker": "",
+  "signal": "수치·항목"
+ },
+ "M1809#28": {
+  "anchor_k": null,
+  "marker": "",
+  "signal": "없음"
+ },
+ "M1809#29": {
+  "anchor_k": 5,
+  "marker": "but",
+  "signal": "대조·전환"
+ },
+ "M1809#30": {
+  "anchor_k": null,
+  "marker": "",
+  "signal": "지시어"
+ },
+ "M1809#31": {
+  "anchor_k": 3,
+  "marker": "n't",
+  "signal": "부정어"
+ },
+ "M1809#32": {
+  "anchor_k": 3,
+  "marker": "rather",
+  "signal": "대조·전환"
+ },
+ "M1809#33": {
+  "anchor_k": 5,
+  "marker": "child",
+  "signal": "되풀이"
+ },
+ "M1809#34": {
+  "anchor_k": 4,
+  "marker": "landscape",
+  "signal": "되풀이"
+ },
+ "M1809#35": {
+  "anchor_k": 5,
+  "marker": "therefore",
+  "signal": "연결어"
+ },
+ "M1809#36": {
+  "anchor_k": 6,
+  "marker": "it",
+  "signal": "지시어"
+ },
+ "M1809#37": {
+  "anchor_k": 4,
+  "marker": "artists",
+  "signal": "되풀이"
+ },
+ "M1809#38": {
+  "anchor_k": 3,
+  "marker": "",
+  "signal": "없음"
+ },
+ "M1809#39": {
+  "anchor_k": 6,
+  "marker": "this",
+  "signal": "지시어"
+ },
+ "M1809#40": {
+  "anchor_k": 1,
+  "marker": "urban",
+  "signal": "되풀이"
+ },
+ "M1809#41": {
+  "anchor_k": 10,
+  "marker": "so",
+  "signal": "연결어"
+ },
+ "M1809#42": {
+  "anchor_k": 8,
+  "marker": "rather",
+  "signal": "대조·전환"
+ },
+ "M1809#43": {
+  "anchor_k": 9,
+  "marker": "these",
+  "signal": "지시어"
+ },
+ "M1809#44": {
+  "anchor_k": null,
+  "marker": "",
+  "signal": "지시어"
+ },
+ "M1809#45": {
+  "anchor_k": 7,
+  "marker": "though",
+  "signal": "대조·전환"
+ }
+}
