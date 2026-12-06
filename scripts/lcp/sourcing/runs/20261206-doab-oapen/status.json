@@ -1,0 +1,23 @@
+{
+  "source": ["doab", "oapen"],
+  "reviewed_on": "2026-12-06",
+  "catalog_rows_created": 0,
+  "metadata_records_fetched": 0,
+  "eligible_candidates": 0,
+  "rights": "Metadata feeds are CC0 1.0; book content is governed by title-level license and possible third-party exceptions. No individual titles were screened.",
+  "access": {
+    "robots_checked": false,
+    "robots_reason": "robots.txt was inaccessible through the available web source tool; no direct or alternate request was attempted.",
+    "metadata_harvested": false,
+    "book_or_body_requested": false
+  },
+  "receiving_support": {
+    "seed_check": false,
+    "book_check": false,
+    "article_check": false,
+    "body_receiver": false
+  },
+  "database_writes": 0,
+  "schema_changes": 0,
+  "disposition": "defer; no source row or item-level pass until robots-compliant selection, individual title rights, student suitability, and a supported text receiver are established"
+}

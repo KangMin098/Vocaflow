@@ -1,0 +1,72 @@
+{
+  "source_number": 48,
+  "source": "Science in School",
+  "review_date": "2026-12-06",
+  "status": "discovery_only_hold",
+  "candidate_count": 0,
+  "eligible_count": 0,
+  "item_hold_count": 0,
+  "hold_scope": "Source-level blockers; no individual article candidates retrieved or existing DB status changed.",
+  "rights": {
+    "copyright_url": "https://scienceinschool.org/copyright",
+    "guidelines_url": "https://scienceinschool.org/submit-article/",
+    "official_evidence": "Both official policy pages opened successfully. Current copyright page describes BY and BY-SA text licences, with exceptions, and prohibits implying original author or journal endorsement. Guidelines state that through issue 35 most articles used BY-NC-ND or BY-NC-SA, and from issue 36 articles should carry BY.",
+    "item_gate": "Issue number is a discovery signal, not item-level proof: 'should' and exceptions require exact article text licence/version/link, named author and attribution verification. No site-wide BY 4.0 default is assigned.",
+    "images": "Article text licences do not cover images. Copyrighted images need separate permission; image credits and rights holders must be checked separately. No image requested or stored.",
+    "article_license_verified_count": 0,
+    "nc_nd_caution": "Older NC/ND text cannot be assumed suitable for commercial use or adapted learning material. Hold or exclude incompatible text absent additional permission; do not infer an older issue's exact licence from its date alone."
+  },
+  "audience": {
+    "official_age_range": "11–19",
+    "primary_readership": "Secondary-school science teachers, with content potentially usable by students; general science background rather than subject specialists.",
+    "language": "Submissions must be English, translated versions may also be published; select and verify an English item.",
+    "article_types": ["Understand: concepts, relevance and applications", "Teach: classroom experiments, activities and lesson plans", "Inspire: profiles, ideas, programmes and resources"],
+    "reading_level": "Age target is editorial scope, not item-specific CEFR, Lexile or measured learner difficulty.",
+    "safety": "Teach materials may need equipment, safety precautions, supervision and worksheets; do not present them as independent safe experiments based on a title. Medicine and other sensitive topics need individual age/context review. Image-dependent and worksheet-dependent material requires text-only suitability review.",
+    "genre": "science_education_nonfiction",
+    "appeal": "일상 속 과학 개념과 연구·교실 활동을 연결하는 11~19세 교육용 과학 자료로, 설명 글과 실험 수업안을 구분해 탐색할 수 있다."
+  },
+  "access": {
+    "robots_url": "https://scienceinschool.org/robots.txt",
+    "robots_status": 200,
+    "robots_evidence_file": "robots-evidence.json",
+    "robots_full_rules_checked": true,
+    "robots_result": "Wildcard group blocks wp-content/wp-includes directories with asset exceptions, wp-admin except admin-ajax, readme/composer/license and xmlrpc. It does not disallow /wp-json. No crawl delay is present. Robots allowance is not licence or authentication permission.",
+    "sitemap_advertised": "https://scienceinschool.org/sitemap.xml",
+    "sitemap_fetched": false,
+    "metadata_probe_url": "https://scienceinschool.org/wp-json/wp/v2/posts?per_page=5&_fields=id%2Cdate%2Cslug%2Clink%2Ctitle%2Cauthor%2Ccategories%2Ctags",
+    "metadata_probe_status": 401,
+    "metadata_probe_result": "Unauthenticated metadata API denied. The response body was not read or stored. Stopped; no authentication, plugin-route, alternate-host or query fallback.",
+    "metadata_rows_retrieved": 0,
+    "public_listing_conclusion": "No compliant metadata-only listing was successfully verified in this run. Advertised sitemap is not proof of article licence/author metadata, and remains untested. Whole HTML article/list pages were not requested under the task restriction.",
+    "article_body_requests": 0,
+    "image_requests": 0,
+    "pdf_requests": 0,
+    "whole_article_or_listing_page_requests": 0,
+    "local_body_files_written": 0,
+    "policy_pages_opened": ["copyright", "submit-article"]
+  },
+  "receiving_support": {
+    "seed_check": false,
+    "article_check": false,
+    "book_check": false,
+    "article_receiver": false,
+    "book_receiver": false,
+    "eligible_body_path": null,
+    "local_evidence": "rg across library code, library-pipeline, sourcing and migrations found no scienceinschool/science_in_school source or receiver.",
+    "live_schema_evidence": "Read-only pg_constraint query found neither science_in_school nor scienceinschool in any of the three public source CHECK constraints.",
+    "constraint_hashes": { "library_seed_catalog": "d39c6f2938795aa48fcd5bbe8e5605ea", "library_books": "8181232e1420ac325efffc8dd1dbd148", "library_articles": "6dcb8c63a62b7850eb2013d8eab7a527" },
+    "source_id_created": false
+  },
+  "hold_reasons": ["Metadata-only public API returned 401; no item list or rights evidence retrieved", "Individual article licence/author/version not verified", "No actual source CHECK or text receiver support", "No individual English, age, safety or text-only suitability checks"],
+  "validation": {
+    "full_robots_probe": "passed_http_200",
+    "metadata_api_probe": "executed_http_401_blocked",
+    "static_tests": "passed_4_tests_and_2_script_syntax_checks",
+    "live_schema_read_only_check": "passed",
+    "body_download_test": "not_run_forbidden_by_task",
+    "database_writes": 0,
+    "source_check_changes": 0,
+    "publication_writes": 0
+  }
+}

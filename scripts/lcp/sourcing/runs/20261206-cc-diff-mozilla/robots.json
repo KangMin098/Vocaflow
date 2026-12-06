@@ -1,0 +1,26 @@
+[
+  {
+    "url": "https://creativecommons.org/robots.txt",
+    "status": 200,
+    "content_type": "text/plain; charset=utf-8",
+    "blocked": false,
+    "challenge": false,
+    "robots_text": "# START YOAST BLOCK\n# ---------------------------\nUser-agent: *\nDisallow:\n\nSitemap: https://creativecommons.org/sitemap_index.xml\n# ---------------------------\n# END YOAST BLOCK"
+  },
+  {
+    "url": "https://diff.wikimedia.org/robots.txt",
+    "status": 200,
+    "content_type": "text/plain; charset=utf-8",
+    "blocked": false,
+    "challenge": false,
+    "robots_text": "Sitemap: https://diff.wikimedia.org/sitemap.xml\nSitemap: https://diff.wikimedia.org/news-sitemap.xml\nUser-agent: *\nDisallow: /wp-admin/\nAllow: /wp-admin/admin-ajax.php\n"
+  },
+  {
+    "url": "https://blog.mozilla.org/robots.txt",
+    "status": 200,
+    "content_type": "text/plain; charset=utf-8",
+    "blocked": false,
+    "challenge": false,
+    "robots_text": "User-agent: *\nDisallow: /wp-admin/\nCrawl-delay: 10\n# START YOAST BLOCK\n# ---------------------------\nUser-agent: *\nDisallow:\n\nSitemap: https://blog.mozilla.org/sitemap_index.xml\nSitemap: https://blog.mozilla.org/en/blogarchive/sitemap_index.xml\nSitemap: https://blog.mozilla.org/en/webdev/sitemap_index.xml\nSitemap: https://blog.mozilla.org/en/security/sitemap_index.xml\nSitemap: https://blog.mozilla.org/en/futurereleases/sitemap_index.xml\nSitemap: https://blog.thunderbird.net/sitemap_index.xml\nSitemap: https://blog.mozilla.org/en/theden/sitemap_index.xml\nSitemap: https://blog.mozilla.org/en/tanvi/sitemap_index.xml\nSitemap: https://blog.mozilla.org/en/research/sitemap_index.xml\nSitemap: https://blog.mozilla.org/en/netpolicy/sitemap_index.xml\nSitemap: https://blog.mozilla.org/en/hacks-archive/sitemap_index.xml\nSitemap: https://blog.mozilla.org/en/opendesign/sitemap_index.xml\nSitemap: https://blog.mozilla.org/en/glassroom/sitemap_index.xml\nSitemap: https://blog.mozilla.org/en/theglassroomnyc/sitemap_index.xml\nSitemap: https://blog.mozilla.org/en/webrtc/sitemap_index.xml\nSitemap: https://blog.mozilla.org/en/berlin/sitemap_index.xml\nSitemap: https://blog.mozilla.org/en/design/sitemap_index.xml\nSitemap: https://blog.mozilla.org/en/accessibility/sitemap_index.xml\nSitemap: https://blog.mozilla.org/en/sitemap_index.xml\n# ---------------------------\n# END YOAST BLOCK"
+  }
+]

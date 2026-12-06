@@ -1,0 +1,33 @@
+{
+  "checked_at": "2026-12-06",
+  "source": "wipo_magazine",
+  "source_number": 45,
+  "mode": "read_only_metadata_investigation",
+  "issue_metadata_observations": 4,
+  "article_candidates": 0,
+  "receivable_pass_candidates": 0,
+  "disposition": "hold_no_candidate_creation",
+  "reasons": [
+    "기사별 저자·예외·귀속과 영어 본문 경로를 검증하지 않음",
+    "WIPO 전용 seed fetcher·article feed collector·article body receiver가 없음",
+    "실제 DB의 library_seed_catalog·library_article_seed_catalog·library_articles·library_books source CHECK 모두 wipo/wipo_magazine 미지원",
+    "현재 공식 정책의 기본 CC BY 4.0을 과거 CC BY 3.0 IGO 호에 일괄 적용할 수 없음"
+  ],
+  "operations": {
+    "db_metadata_selects": 1,
+    "db_writes": 0,
+    "source_check_changes": 0,
+    "article_body_requests": 0,
+    "issue_pdf_requests": 0,
+    "image_requests": 0,
+    "existing_rows_changed": 0,
+    "published_rows_changed": 0
+  },
+  "receiver_support": {
+    "seed_fetcher": false,
+    "acp_collector": false,
+    "lcp_article_body_receiver": false,
+    "book_body_receiver": false,
+    "checks_verified_live": true
+  }
+}

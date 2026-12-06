@@ -1,0 +1,34 @@
+[
+  {
+    "url": "https://stackexchange.com/robots.txt",
+    "status": 418,
+    "content_type": "text/plain",
+    "blocked": false,
+    "challenge": false,
+    "robots_text": null
+  },
+  {
+    "url": "https://stackoverflow.com/robots.txt",
+    "status": 418,
+    "content_type": "text/plain",
+    "blocked": false,
+    "challenge": false,
+    "robots_text": null
+  },
+  {
+    "url": "https://api.stackexchange.com/robots.txt",
+    "status": 400,
+    "content_type": "application/json; charset=utf-8",
+    "blocked": false,
+    "challenge": false,
+    "robots_text": null
+  },
+  {
+    "url": "https://data.stackexchange.com/robots.txt",
+    "status": 403,
+    "content_type": "text/html; charset=UTF-8",
+    "blocked": true,
+    "challenge": true,
+    "robots_text": null
+  }
+]

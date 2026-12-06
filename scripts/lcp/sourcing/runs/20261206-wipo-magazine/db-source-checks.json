@@ -1,0 +1,26 @@
+{
+  "checked_at": "2026-12-06",
+  "operation": "SELECT pg_constraint and pg_get_constraintdef only",
+  "constraints": [
+    {
+      "table_name": "library_article_seed_catalog",
+      "conname": "library_article_seed_catalog_source_check",
+      "definition": "CHECK ((source = ANY (ARRAY['voa'::text, 'nasa'::text, 'nih'::text, 'manual'::text, 'wikinews'::text, 'the_conversation'::text, 'simple_wikipedia'::text, 'owid'::text, 'factbook'::text, 'elife'::text, 'wikipedia'::text, 'plos'::text, 'wikivoyage'::text, 'usgs'::text, 'noaa'::text])))"
+    },
+    {
+      "table_name": "library_articles",
+      "conname": "library_articles_source_check",
+      "definition": "CHECK ((source = ANY (ARRAY['voa'::text, 'nasa'::text, 'nih'::text, 'manual'::text, 'cdc'::text, 'medlineplus'::text, 'wikinews'::text, 'the_conversation'::text, 'simple_wikipedia'::text, 'owid'::text, 'factbook'::text, 'elife'::text, 'wikipedia'::text, 'plos'::text, 'wikivoyage'::text, 'usgs'::text, 'noaa'::text, 'futurity'::text, 'storyweaver'::text, 'space_place'::text, 'original'::text, 'ocean_facts'::text, 'frym'::text, 'frontiers'::text, 'worldbank'::text, 'nist'::text, 'europe_pmc'::text, 'african_storybook'::text, 'olh'::text, 'econstor'::text, 'scielo'::text, 'openalex'::text, 'openstax'::text, 'global_voices'::text, 'global_storybooks'::text, 'gdl'::text, 'eia_kids'::text, 'nih_news_in_health'::text, 'scp_wiki'::text, 'open_textbook_library'::text, 'backrooms_wiki'::text, 'wanderers_library'::text, 'scidev'::text, 'info360'::text, 'open_newswire'::text, 'oecd'::text, 'eff'::text, 'zen_habits'::text, 'pressbooks'::text])))"
+    },
+    {
+      "table_name": "library_books",
+      "conname": "library_books_source_check",
+      "definition": "CHECK ((source = ANY (ARRAY['gutenberg'::text, 'standard_ebooks'::text, 'wikisource'::text, 'wikibooks'::text, 'simple_wikipedia'::text, 'openstax'::text, 'open_library'::text, 'hathitrust'::text, 'voa_learning'::text, 'librivox'::text, 'storyweaver'::text, 'pressbooks'::text, 'manual'::text, 'gdl'::text, 'book_dash'::text, 'bloom'::text, 'faded_page'::text, 'scp_wiki'::text, 'wikinews'::text, 'global_voices'::text, 'owid'::text, 'open_textbook_library'::text, 'nasa'::text, 'room_to_read'::text, 'gutenberg_au'::text, 'roy_glashan'::text, 'backrooms_wiki'::text, 'wanderers_library'::text, 'pepper_carrot'::text, 'digital_comic_museum'::text, 'lets_read'::text, 'african_storybook'::text])))"
+    },
+    {
+      "table_name": "library_seed_catalog",
+      "conname": "library_seed_catalog_source_check",
+      "definition": "CHECK ((source = ANY (ARRAY['gutenberg'::text, 'standard_ebooks'::text, 'wikibooks'::text, 'librivox'::text, 'openstax'::text, 'simple_wikipedia'::text, 'storyweaver'::text, 'pressbooks'::text, 'gdl'::text, 'book_dash'::text, 'bloom'::text, 'faded_page'::text, 'scp_wiki'::text, 'wikinews'::text, 'global_voices'::text, 'owid'::text, 'open_textbook_library'::text, 'nasa'::text, 'voa_learning'::text, 'room_to_read'::text, 'hathitrust'::text, 'gutenberg_au'::text, 'roy_glashan'::text, 'backrooms_wiki'::text, 'wanderers_library'::text, 'pepper_carrot'::text, 'digital_comic_museum'::text, 'lets_read'::text, 'african_storybook'::text, 'frym'::text, 'futurity'::text, 'scidev'::text, 'info360'::text, 'open_newswire'::text, 'oecd'::text, 'eff'::text, 'zen_habits'::text])))"
+    }
+  ]
+}

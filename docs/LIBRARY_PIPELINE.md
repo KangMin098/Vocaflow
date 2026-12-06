@@ -192,6 +192,8 @@ VOA ingestion은 관측된 댓글 안내 문단 제거 후 최소 길이를 검�
 
 ⑭ 신규 조사 결과: Free Kids Books 256개 목록에서 25개만 심사 대상으로 추렸으나 접근 503으로 전부 hold; Unglue.it은 비영리·비상업 조건으로 적격 0; SCP 연작 60개와 SCP-INT 40개는 개별 저자·번역·순서 권리 미완료로 hold; Creepypasta·RPC Authority는 원작자/항목별 라이선스 근거가 부족해 0; Comic Book Plus는 robots 403이라 생략; Sxlaris·Wayward 후보는 원작성 또는 Wikidot 수집 경로가 확인되지 않아 0. Wikisource 메타데이터 195행은 영어·본문 경로가 있어도 한국 내 권리를 확정하지 못해 전부 hold이며, source CHECK 변경은 별도 migration SHA 승인 훅이 거부해 DB에 넣지 않았다. HathiTrust 641행 중 기존 지원 본문 경로는 13작품·15판본과 일치했으나 원 행의 권리 pass가 0이라 새 받을 수 있는 후보는 0이다. PG Australia 700행은 개별 권리 확인 전 hold 유지, robots 미확인 경로의 수확기는 실행하지 않았다. FYM 기존 1,000행은 연령 979가 검토자 추정치이고 대상 적합도·매력·권리 verdict·eligible 표지가 전부 비어 있어 기존 행을 적격으로 승격하지 않았다. 소스별 근거와 검사 범위는 각 `scripts/lcp/sourcing/runs/20261206-*` 보고서에 있다. 본문·이미지·계정·신규 수확·발행과 카탈로그 행 변경은 없었다.
 
+⑭ 확인 필요 소스 #45–53 조사: WIPO Magazine(호별 CC BY 3.0 IGO/4.0 차이·제3자 예외, 기사별 권리/저자 및 수신기 미검증), Science in School(robots 허용과 별개로 메타 API 401·기사별 권리 및 수신기 미검증), Stack Exchange(버전별 CC BY-SA 귀속 확인, robots 응답 불가·목적 적합성 및 Q&A 수신기 미확인), DOAB/OAPEN(메타데이터만 CC0; 본문은 도서별 권리, robots 미확인·학생 적합성/수신기 미확인), Wikiversity(사이트 CC BY-SA 4.0이나 API robots 차단·문서별 권리 및 수신기 미확인), UCL Press·Open Book Publishers·SpringerOpen·Ubiquity Press(robots 403/429/404/Disallow 조합으로 중단; 책별 CC BY 확인과 수신기 없음), Creative Commons·Wikimedia Diff·Mozilla(정책 예외·도메인별 차이 및 수신 경로 미검증). 각 소스 모두 이번 조사에서 행 생성·본문 요청·DB 쓰기는 0이고, 실제 source CHECK 또는 지원 본문 수신기가 없어 받을 수 있는 후보 0이다. 근거·검사 범위는 각 `scripts/lcp/sourcing/runs/20261206-*` 보고서에 남긴다.
+
 ### LCP Story 라인
 
 **추가 라인 — LCP Story(2026-10-25, 원본 라인은 그대로).** 검증된 원천에서 읽고 싶은 이야기 · 읽을 수 있는 판본(Story Edition ·
