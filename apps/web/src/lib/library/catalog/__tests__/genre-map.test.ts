@@ -26,6 +26,11 @@ describe('genre map receivable candidates', () => {
       source: 'hathitrust',
       curation_meta: { rights: { verdict: 'pass' }, body_source: { source: 'gutenberg' } },
     }))).toBe(true)
+    expect(genreMapEligible(row({ source: 'librivox' }))).toBe(false)
+    expect(genreMapEligible(row({
+      source: 'librivox',
+      curation_meta: { rights: { verdict: 'pass' }, body_source: { source: 'gutenberg' } },
+    }))).toBe(true)
   })
 
   it('counts every matching genre only for explicitly fitted audiences and normalizes forms', () => {

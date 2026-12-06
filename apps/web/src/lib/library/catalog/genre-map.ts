@@ -55,6 +55,7 @@ export function genreMapEligible(row: GenreMapCatalogRow): boolean {
   const body = object(meta['body_source'])
   if (Object.prototype.hasOwnProperty.call(meta, 'body_source') && body === null) return false
   const bodySource = typeof body?.['source'] === 'string' ? body['source'] : row.source
+  if (bodySource === 'librivox') return false
   if (form === 'article') return (ARTICLE_BODY_SOURCES as readonly string[]).includes(bodySource)
   if (form === 'short_story') return (BOOK_BODY_SOURCES as readonly string[]).includes(bodySource) || (ARTICLE_BODY_SOURCES as readonly string[]).includes(bodySource)
   if (form === 'series') return (BOOK_BODY_SOURCES as readonly string[]).includes(bodySource)
