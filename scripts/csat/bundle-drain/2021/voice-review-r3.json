@@ -1,0 +1,19 @@
+{
+  "reviewed_sha": "6996ac0faf96a7d6716f928995813976e491f082",
+  "sampled": ["2021#18", "2021#24", "2021#27", "2021#34", "2021#38", "2021#43"],
+  "scores": {"2021#18": 17, "2021#24": 13, "2021#27": 16, "2021#34": 9, "2021#38": 17, "2021#43": 16},
+  "mean": 14.67,
+  "min": 9,
+  "causes": {
+    "2021#24": "open pause('손가락을 움직이게 했을 때 무엇이 더해졌을까요?' accept '시간의 흐름') hands over the title's key word before transform; transform cue t=sentence:7 narrates the setup of sentence 2-3",
+    "2021#34": "open leak (answer direction): open pause '빈칸 문장이 묻는 것은 어느 쪽 조건일까요?' accept '아직 녹아들지 못한 상태' gives away the exact polarity flip the item measures (design_intent: 부호 셈); capped <=10"
+  },
+  "pass": false,
+  "problems": [
+    "③ open leak (answer direction) in blank opens, whole-file scan: 2021#34 pause accept '아직 녹아들지 못한 상태' (blank polarity = answer 5); 2021#32 pause accept '앞의 쓸모에 조건을 건다' (= answer 3 'places a limit on this strategy'); 2021#33 pause accept '얼마나 자주 쓰였나' (the locus criterion behind answer 2); 2021#30 pause accept '실제로 잰 값을 그대로 보고한다' (sets up lacked->had answer 5). Rewrite these open pauses to generic method questions (cf. 2024#32 bar).",
+    "2021#24 open pause names '시간' (title key word) before transform - borderline leak.",
+    "① none: no lure explanation ends on a trap-name sentence (scripted check over all lures long/short).",
+    "② none: 28 여러분 uses, all distinct phrasings/slots; no dominant fixed frame.",
+    "Facts checked vs input.json for sampled items: no fact changes (dates, items, answer numbers, order (C)-(D)-(B), referent (e)) found."
+  ]
+}
