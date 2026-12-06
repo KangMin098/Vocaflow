@@ -3,6 +3,10 @@ import 'server-only'
 import type { TextParagraph } from '@/app/(main)/text/[id]/text-content-helpers'
 import { resolveIllustratedPageDefinitions, resolveScarletIllustratedPages, scarletChapterEdges, SCARLET_BOOK_ID, type IllustratedChapterEdge, type IllustratedPageDefinition } from './illustrated-pages'
 import aosaVolume1 from './books/aosa-volume-1.json'
+import scp2264Reviewed from './books/scp-2264.json'
+import greenCometReviewed from './books/green-comet.json'
+import scp093Reviewed from './books/scp-093.json'
+import codeV2Reviewed from './books/code-v2.json'
 import japaneseFairyTales from './books/japanese-fairy-tales.json'
 import cranford from './books/cranford.json'
 import twentyYearsAfter from './books/twenty-years-after.json'
@@ -73,7 +77,7 @@ interface ReviewedBook {
 }
 
 // Server-only metadata: clients receive only the current chapter's resolved pages.
-const books: readonly ReviewedBook[] = [aosaVolume1, scp4000Reviewed, scp6001Reviewed, scp1425Reviewed, scp2718Reviewed, scp3001Reviewed, scp3333Reviewed, scp3812Reviewed, scp3930Reviewed, scp7000Reviewed, scp7999Reviewed, japaneseFairyTales, cranford, twentyYearsAfter, blueCastle, prideAndPrejudice, senseAndSensibility, anneOfGreenGables, callOfTheWild, christmasCarol, ozmaOfOz, magicCity, northangerAbbey, anneOfAvonlea, farFromMaddingCrowd, enchantedCastle, lilithModernFantasy, antimemeticsOriginalFirstCycleReviewed, dearBrutusReviewed, hyacinthHalveyReviewed, playboyWesternWorldReviewed, scp1730Reviewed, scp049Reviewed, scp5000Reviewed, scp3008Reviewed, scp3000Reviewed, scp2935Reviewed, spreadingTheNewsReviewed, sugarReviewed, suppressedDesiresReviewed, theProposalWestReviewed, theWoodBeyondTheWorldReviewed, ticklessTimeReviewed, triflesReviewed, trollReviewed, peterAndWendy, tomSawyer, greatExpectations, huckleberryFinn, odyssey, treasureIsland, lostIllusions, threeMusketeers, timeMachine, lesMiserables]
+const books: readonly ReviewedBook[] = [codeV2Reviewed, scp093Reviewed, greenCometReviewed, scp2264Reviewed, aosaVolume1, scp4000Reviewed, scp6001Reviewed, scp1425Reviewed, scp2718Reviewed, scp3001Reviewed, scp3333Reviewed, scp3812Reviewed, scp3930Reviewed, scp7000Reviewed, scp7999Reviewed, japaneseFairyTales, cranford, twentyYearsAfter, blueCastle, prideAndPrejudice, senseAndSensibility, anneOfGreenGables, callOfTheWild, christmasCarol, ozmaOfOz, magicCity, northangerAbbey, anneOfAvonlea, farFromMaddingCrowd, enchantedCastle, lilithModernFantasy, antimemeticsOriginalFirstCycleReviewed, dearBrutusReviewed, hyacinthHalveyReviewed, playboyWesternWorldReviewed, scp1730Reviewed, scp049Reviewed, scp5000Reviewed, scp3008Reviewed, scp3000Reviewed, scp2935Reviewed, spreadingTheNewsReviewed, sugarReviewed, suppressedDesiresReviewed, theProposalWestReviewed, theWoodBeyondTheWorldReviewed, ticklessTimeReviewed, triflesReviewed, trollReviewed, peterAndWendy, tomSawyer, greatExpectations, huckleberryFinn, odyssey, treasureIsland, lostIllusions, threeMusketeers, timeMachine, lesMiserables]
 const filmBooks: readonly ReviewedBook[] = [tomSawyerFilm, prideAndPrejudiceFilm, twentyYearsAfterFilm, greatExpectationsFilm, huckleberryFinnFilm, odysseyFilm]
 
 function findBook(bookId: string, style: IllustrationStyle) {

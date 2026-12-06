@@ -14,6 +14,10 @@ import farFromMaddingCrowd from '../books/far-from-the-madding-crowd.json'
 import enchantedCastle from '../books/the-enchanted-castle-modern-fantasy.json'
 import lilith from '../books/lilith-modern-fantasy.json'
 import aosaVolume1 from '../books/aosa-volume-1.json'
+import greenComet from '../books/green-comet.json'
+import scp2264 from '../books/scp-2264.json'
+import scp093 from '../books/scp-093.json'
+import codeV2 from '../books/code-v2.json'
 
 const books = [{ book: enchantedCastle, slug: 'the-enchanted-castle-modern-fantasy', total: 12, pending: 13, cuts: 45 }, { book: farFromMaddingCrowd, slug: 'far-from-the-madding-crowd', total: 57, pending: 58, cuts: 57 }, { book: anneOfAvonlea, slug: 'anne-of-avonlea', total: 30, pending: 11, cuts: 124 }, { book: northangerAbbey, slug: 'northanger-abbey', total: 31, pending: 32, cuts: 94 }, { book: lilith, slug: 'lilith-modern-fantasy', total: 47, pending: 48, cuts: 47 }]
 for (const { book, slug, total, pending, cuts } of books) {
@@ -49,6 +53,22 @@ it('serves six AOSA Volume 1 chapter illustrations as partial coverage', () => {
     expect(chapter.pages).toHaveLength(1)
     expect(chapter.pages[0].clue.length).toBeGreaterThan(0)
     for (const size of [480, 720]) expect(existsSync(resolve(`public${chapter.pages[0].imageBase}-${size}.webp`))).toBe(true)
+  }
+})
+
+it.each([
+  { book: greenComet, total: 47, illustratedChapters: 6, cuts: 6 },
+  { book: scp2264, total: 6, illustratedChapters: 4, cuts: 5 },
+  { book: scp093, total: 7, illustratedChapters: 7, cuts: 8 },
+  { book: codeV2, total: 23, illustratedChapters: 6, cuts: 6 },
+])('connects $book.title representative art to its published edition chapters', ({ book, total, illustratedChapters, cuts }) => {
+  expect(reviewedBookIllustrationStatus(book.bookId, total)).toMatchObject({ status: 'in_progress', representative: true, chapters: illustratedChapters, total })
+  const pages = book.chapters.flatMap(chapter => chapter.pages)
+  expect(pages).toHaveLength(cuts)
+  expect(reviewedIllustratedChapterEdges(book.bookId).map(edge => edge.chapterIdx)).toEqual(book.chapters.map(chapter => chapter.chapter))
+  for (const page of pages) {
+    expect(page.end).toBeGreaterThan(page.start)
+    for (const size of [480, 720]) expect(existsSync(resolve(`public${page.imageBase}-${size}.webp`))).toBe(true)
   }
 })
 
