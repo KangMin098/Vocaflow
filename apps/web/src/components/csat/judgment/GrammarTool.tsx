@@ -15,6 +15,7 @@ import { JudgmentShell, judgmentStyles as js } from './JudgmentShell'
 import { RefText } from './RefText'
 import { REVEAL_ERROR_TEXT, revealBinding, useReveal } from './useReveal'
 import s from './GrammarTool.module.css'
+import { trapLabel } from '@/lib/csat/method/lure-names'
 
 const ROLES: (Role | 'erase')[] = ['S', 'V', 'M', 'erase']
 const ROLE_SIGN: Record<Role, string> = { S: 'S', V: 'V', M: '( )' }
@@ -220,7 +221,7 @@ function Compare({ sel, analysis, record, units, refFocus, onRef }: {
         )}
         {analysis?.verdict === 'distractor' && (
           <dl className={s.dl}>
-            {analysis.trap && (<><dt>함정</dt><dd>{analysis.trap}</dd></>)}
+            {analysis.trap && (<><dt>함정</dt><dd>{trapLabel(analysis.trap)}</dd></>)}
             {analysis.why_tempting && (<><dt>끌리는 이유</dt><dd>{analysis.why_tempting}</dd></>)}
             {analysis.how_to_reject && (<><dt>거르는 법</dt><dd><RefText text={analysis.how_to_reject} units={units} active={refFocus ?? []} onRef={onRef} /></dd></>)}
           </dl>

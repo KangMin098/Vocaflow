@@ -8,6 +8,7 @@
 // `/api/csat/bundle/[id]/*` 가 보낸다(`load.ts`). 이 파일은 모양과 판정 규칙만 안다.
 
 import type { LectureCue } from '@/lib/csat/lecture/types'
+import { trapLabel } from '../method/lure-names'
 
 // ── 묶음 정의(서버 원본) ─────────────────────────────────────────────
 
@@ -245,7 +246,8 @@ export interface ItemReveal {
 
 /** 화면에 찍을 함정 이름 — 도장 없는 묶음이면 비운다 */
 export function stampedTraps(reveal: Pick<ItemReveal, 'noStamp'> | null | undefined, traps: Record<string, string>): Record<string, string> {
-  return reveal?.noStamp ? {} : traps
+  // 도장 이름은 원장 오답 갈래 한 벌로(함정 이름 한 벌 · `method/lure-names`)
+  return reveal?.noStamp ? {} : Object.fromEntries(Object.entries(traps).map(([k, v]) => [k, trapLabel(v) ?? v]))
 }
 
 export interface ContrastReveal {

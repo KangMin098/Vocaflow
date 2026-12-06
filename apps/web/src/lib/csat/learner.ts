@@ -19,7 +19,7 @@ import { examFilter, inScope as inScopeId, KICE_SCOPE, reportKey, SCOPES, type C
 import { pagedSelect, pagedSelectIn } from '@/lib/supabase/paged-select'
 import { learnerText } from './learner-text'
 import { capQuoteWords, QUOTE_WORD_CAP } from './quote-display'
-import { analysisWithOverlay } from './method/overlay'
+import { analysisWithOverlay, typeReportWithOverlay } from './method/overlay'
 export { capQuoteWords, QUOTE_WORD_CAP } from './quote-display'
 
 /**
@@ -208,7 +208,9 @@ export async function loadCsatTypeDetail(typeId: string, scope: CsatScope = KICE
   const t = typeRes.data as { id: string; name: string } | null
   if (!t) return { detail: null, error: null }
 
-  const rep = repRes.data as ReportRow | null
+  // 분석 overlay(M5) — 평가원 보고의 함정 이름을 원장 오답 갈래로 덮어 읽는다
+  const repRaw = repRes.data as ReportRow | null
+  const rep = repRaw ? typeReportWithOverlay(typeId, repRaw, rk) : null
   if (!rep) {
     return {
       detail: {

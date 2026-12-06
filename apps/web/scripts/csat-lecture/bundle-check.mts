@@ -17,6 +17,7 @@ import { withFocus } from '../../src/lib/csat/lecture/focus'
 import { estimateSec, rawNumeralIssues, speakSegments } from '../../src/lib/csat/lecture/speakable'
 import type { Lecture, LectureCue, LectureRole, LectureSegment } from '../../src/lib/csat/lecture/types'
 import { validateLecture, withComputedTimes } from '../../src/lib/csat/lecture/validate'
+import { takeawayOf } from '../../src/lib/csat/takeaway'
 
 function arg(name: string, fallback: string): string {
   const i = process.argv.indexOf(`--${name}`)
@@ -76,6 +77,9 @@ const bundleDef = JSON.parse(fs.readFileSync(BUNDLE_JSON, 'utf8')) as { typeId: 
 const typeId = bundleDef.typeId
 /** 도장 없는 묶음(model.ts noStamp) — 오답 조각에 함정 이름을 요구하지 않고 오히려 금지한다. 이 묶음에만 적용된다 */
 const NO_STAMP = bundleDef.noStamp === true
+/** 원장 한 줄(기본 · 조건 갈래) — 이 유형 것 */
+const TAKE = takeawayOf(typeId)
+const TAKE_LINES = new Set(TAKE ? [TAKE.line, TAKE.conditionLine] : [])
 const atlas = JSON.parse(fs.readFileSync(ATLAS, 'utf8')) as { traps: { key: string; by_type?: Record<string, number> }[] }
 const atlasKeys = new Set(atlas.traps.map((t) => t.key))
 /** 어법은 atlas 계열 대신 어법 포인트 고정 어휘를 쓴다(SPEC_V2 §2) — 분석 자료 이름은 문항마다 달라 대조하지 않는다 */
@@ -231,7 +235,9 @@ function expand(id: string, f: Frag, sentenceCount: number) {
   const rawOf: number[] = []
   f.cues.forEach((c, i) => {
     const pieces: { t: string; segs: LectureSegment[] }[] = [{ t: c.t, segs: [] }]
-    for (const x of c.s) {
+    for (const x0 of c.s) {
+      // 원장 한 줄(맺음)은 글자 그대로 둬야 한다(takeaway 테스트) — 그 안의 But · this 같은 낱말은 낭독 표기 검사에서 뺀다
+      const x = typeof x0 === 'string' && TAKE_LINES.has(x0.trim()) ? x0.replace(/[A-Za-z]+/g, '영') : x0
       if (typeof x === 'string') pieces.at(-1)!.segs.push(...splitBreaks(x).map((text) => ({ lang: 'ko-KR' as const, text })))
       else if ('en' in x) pieces.at(-1)!.segs.push({ lang: 'en-US', text: x.en })
       else if (pieces.at(-1)!.segs.length) pieces.push({ t: x.to, segs: [] })
@@ -363,7 +369,8 @@ if (V22) {
   // 지시문 7 §1 — 후렴 = 가져갈 한 줄: 두 마디(본질 · 방법), 마디마다 16음절 안팎 · 「~를 아니까」 묶음당 두 번까지(5 §1-2)
   const parts = (lec.refrain ?? '').split(/(?<=[.。])\s+/).filter(Boolean)
   if (parts.length !== 2) problems.push(`전체: 후렴 ${parts.length}마디 — 본질 · 방법 두 마디`)
-  for (const [k, part] of parts.entries()) {
+  // 후렴이 원장 한 줄이면 길이는 원장이 정한다(19:45 — 맺음 = 원장 한 줄 글자 그대로)
+  for (const [k, part] of TAKE_LINES.has(lec.refrain ?? '') ? [] : parts.entries()) {
     const rs = syllables(part)
     if (rs > 20) problems.push(`전체: 후렴 ${k + 1}마디 ${rs}음절 — 16 안팎`)
   }
@@ -371,6 +378,88 @@ if (V22) {
   if (knows > 2) problems.push(`전체: v2.2 「~를 아니까」 ${knows}회 — 묶음당 두 번까지`)
 }
 if (!anyKoAddress) problems.push('전체: 학습자를 「여러분」으로 부르지 않는다')
+// ── M5 강의 지침(docs/csat-learner/method/M5_LECTURE_GUIDE.md ★ 19:25 · 19:45) — 경고가 아니라 실패 ──
+{
+  const LEDGER = JSON.parse(fs.readFileSync(path.resolve('src/lib/csat/method/ledger/criteria.json'), 'utf8')) as {
+    types: Record<string, { method?: { step: string; say: string }[]; entry?: { branches?: { then_method_index: number[] }[]; otherwise?: { then_method_index: number[] } }; takeaway?: { provisional?: boolean; shown_as?: string } }>
+  }
+  const ledgerType = LEDGER.types[typeId]
+  const method = ledgerType?.method ?? []
+  const SAYS = method.map((m) => m.say)
+  const ORDERS = [...(ledgerType?.entry?.branches ?? []).map((b) => b.then_method_index), ledgerType?.entry?.otherwise?.then_method_index ?? []].filter((o) => o.length)
+  const JARGON: [string, RegExp][] = [
+    ['성분', /성분/],
+    ['축', /(?<![가-힣])축(?:이|을|은|의|에|으로|과|도|만)?(?![가-힣])|(?<![가-힣])축\s*문장/],
+    ['역접', /역접/],
+    ['대조·부정 말', /대조\s*[·ㆍ]?\s*부정\s*말|대조\s*말|부정\s*말/],
+    ['대응', /대응/],
+    ['층위', /층위/],
+    ['한 층 위', /한\s*층\s*위/],
+    ['경우예요', /경우(?:예요|이에요|다(?![가-힣]))/],
+    ['모양', /모양/],
+    ['표지', /표지/],
+  ]
+  const strs = (f: Frag | undefined) => (f?.cues ?? []).flatMap((c) => c.s.filter((x): x is string => typeof x === 'string'))
+  const flat = (s: string) => s.replace(/\s+/g, '')
+  const frags: [string, Frag | undefined][] = []
+  for (const [id, fr] of Object.entries(lec.items)) {
+    frags.push([`${id} open`, fr.open], [`${id} transform`, fr.transform])
+    for (const [n, l] of Object.entries(fr.lures ?? {})) frags.push([`${id} lure ${n} long`, l.long], [`${id} lure ${n} short`, l.short])
+  }
+  frags.push(['contrast', lec.contrast])
+  for (const [label, f] of frags) {
+    const ko = strs(f).filter((s) => !TAKE_LINES.has(s.trim())).join(' ')
+    for (const [name, re] of JARGON) if (re.test(ko)) problems.push(`${label}: M5 분석 용어 「${name}」`)
+  }
+  /** 걸음 이름이 글에 처음 나오는 차례 */
+  const saysIn = (text: string) =>
+    SAYS.map((s, i) => ({ i, at: flat(text).indexOf(flat(s)) })).filter((x) => x.at >= 0).sort((a, b) => a.at - b.at).map((x) => x.i)
+  const isSubseq = (xs: number[], ys: number[]) => { let j = 0; for (const y of ys) if (y === xs[j]) j++; return j === xs.length }
+  const fitOf = (id: string) => {
+    const p = path.resolve('../../scripts/csat/method/m5/fit', `${id.split('#')[0]}.json`)
+    if (!fs.existsSync(p)) return null
+    return (JSON.parse(fs.readFileSync(p, 'utf8')) as { items: Record<string, { fit: string }> }).items[id] ?? null
+  }
+  const ids = Object.keys(lec.items)
+  for (const [k, id] of ids.entries()) {
+    const fr = lec.items[id]
+    const tr = strs(fr.transform)
+    const text = tr.filter((s) => !TAKE_LINES.has(s.trim())).join(' ')
+    const got = saysIn(text)
+    if (SAYS.length && !got.length) problems.push(`${id} transform: M5 걸음 이름(say)이 하나도 없다 (${SAYS.join(' · ')})`)
+    else if (ORDERS.length && got.length && !ORDERS.some((o) => isSubseq(got, o))) problems.push(`${id} transform: M5 걸음 순서 ${got.map((i) => SAYS[i]).join(' → ')} 가 원장 갈래 순서와 다르다`)
+    // 원장 걸음 문장 낭독 — 끝 「다.」를 뗀 앞머리 12자
+    for (const m of method) {
+      const stem = flat(m.step.replace(/다\.?\s*$/, '')).slice(0, 12)
+      if (stem.length >= 8 && flat(tr.join(' ')).includes(stem)) problems.push(`${id} transform: M5 원장 걸음 문장 낭독 「${m.step.slice(0, 20)}…」`)
+    }
+    const last = (tr.at(-1) ?? '').trim()
+    const fit = fitOf(id)
+    if (TAKE) {
+      if (!TAKE_LINES.has(last)) problems.push(`${id} transform: M5 맺음이 원장 한 줄이 아니다`)
+      else if (fit?.fit === '조건 밖' && last !== TAKE.conditionLine) problems.push(`${id} transform: M5 조건 밖 문항인데 맺음이 조건 갈래 한 줄이 아니다`)
+      else if (fit && fit.fit !== '조건 밖' && last !== TAKE.line) problems.push(`${id} transform: M5 조건 갈래 아닌 문항인데 맺음이 조건 갈래 한 줄이다`)
+    }
+    // 통념 숫자(어림 · 「기출 …」)는 묶음 첫 문항 여는 말에서 한 번만
+    const myth = strs(fr.open).filter((s) => /기출/.test(s) && /(열에|가운데|한 번도|문항 중)/.test(s))
+    if (k > 0 && myth.length) problems.push(`${id} open: M5 통념 숫자는 묶음 첫 문항에서 한 번만 (「${myth[0].slice(0, 24)}…」)`)
+    for (const s of [...strs(fr.open), ...strs(fr.transform)]) if (/\d|퍼센트|%/.test(s.replace(/\{[^}]*\}/g, ''))) problems.push(`${id}: M5 숫자는 어림 한글로 (「${s.slice(0, 20)}…」)`)
+  }
+  // 회차 안 되풀이 — 두 문항 open · transform 에 같은 문장(15자 이상)
+  const seen = new Map<string, string>()
+  for (const id of ids) {
+    const fr = lec.items[id]
+    for (const s of [...strs(fr.open), ...strs(fr.transform)].flatMap((x) => x.split(/(?<=[.?!])\s+|\s*\/\/\s*/))) {
+      const key = s.trim().replace(/[\s.?!,]+$/, '')
+      if ([...key].length < 15 || TAKE_LINES.has(s.trim()) || [...TAKE_LINES].some((l) => l.includes(key))) continue
+      if (seen.has(key) && seen.get(key) !== id) problems.push(`${id}: M5 다른 문항과 같은 문장 「${key.slice(0, 24)}…」`)
+      else seen.set(key, id)
+    }
+  }
+  // 대조 — 두 문항이 같은 걸음으로 풀린다를 걸음 이름으로
+  const ct = strs(lec.contrast).filter((s) => !TAKE_LINES.has(s.trim())).join(' ')
+  if (SAYS.length && !saysIn(ct).length) problems.push(`contrast: M5 같은 걸음을 걸음 이름(say)으로 말하지 않는다 (${SAYS.join(' · ')})`)
+}
 // 지시문 6 §3 — 대조 표시(marks)의 자리가 그 낱말이 든 문장인가(메모 속 영어 낱말이 그 문장 원문에 있어야 한다)
 {
   const marks = (JSON.parse(fs.readFileSync(BUNDLE_JSON, 'utf8')) as { contrast?: { marks?: { item: string; at: number; note: string }[] } }).contrast?.marks ?? []

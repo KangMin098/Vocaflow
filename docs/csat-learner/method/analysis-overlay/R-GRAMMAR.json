@@ -1,0 +1,2016 @@
+{
+ "version": "overlay-ledger-v2.2",
+ "entries": [
+  {
+   "item_id": "2014A#27",
+   "field": "design_intent",
+   "value": "밑줄 넷은 꼴 규칙으로 바로 갈리지만, 하나는 꼴만 보면 영어로 성립해 앞뒤 문맥(기계가 멈춘 경과)에 대어 봐야 갈리게 만들었다. stop 뒤 to부정사와 동명사의 뜻 차이를 문맥으로 정하는지 가린다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GRAMMAR"
+  },
+  {
+   "item_id": "2014A#27",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "문장의 진짜 동사부터 찾고, 밑줄 앞뒤로 그 자리에 올 꼴을 정한다.",
+     "on_fail": "수식어·삽입구를 괄호로 지우고 남은 주어와 동사를 다시 센다."
+    },
+    {
+     "step": "밑줄 앞뒤를 보고 각 자리에 올 꼴(분사·접속사·보어·목적격보어)을 정한다.",
+     "on_fail": "꼴이 안 정해지면 그 밑줄을 꾸미는 말인지 서술하는 말인지부터 가른다."
+    },
+    {
+     "step": "접속사 that 뒤 절에 주어·동사·목적어가 다 찼는지 센다.",
+     "on_fail": "빈 자리가 보이면 what 자리인지 다시 본다."
+    },
+    {
+     "step": "stop 뒤 꼴은 글이 말하는 고장 경과(소음 뒤 멈춤)와 뜻이 맞는지 대 본다.",
+     "on_fail": "꼴이 둘 다 되면 「~하려고 멈춤」과 「~하기를 멈춤」 중 문맥에 맞는 쪽을 고른다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GRAMMAR"
+  },
+  {
+   "item_id": "2014A#27",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "verdict": "distractor",
+     "how_to_reject": "진짜 동사는 hope·remember 이고, 기계는 공급된 쪽이라 꾸미는 과거분사 자리가 맞다.",
+     "trap": "겉모양으로 낚기",
+     "why_tempting": "-ed 꼴이 동사처럼 보여 문장에 동사가 둘인 듯하다."
+    },
+    {
+     "n": 2,
+     "verdict": "distractor",
+     "how_to_reject": "that 뒤 절에 주어·동사·목적어가 다 차 있어 명사절 접속사 자리가 맞다.",
+     "trap": "겉모양으로 낚기",
+     "why_tempting": "says 뒤 that 이 관계사인지 접속사인지 헷갈린다."
+    },
+    {
+     "n": 3,
+     "verdict": "distractor",
+     "how_to_reject": "sound 는 보어를 받는 동사라 그 자리에는 형용사가 온다.",
+     "trap": "겉모양으로 낚기",
+     "why_tempting": "unfair 를 부사로 고쳐야 할 것처럼 보인다."
+    },
+    {
+     "n": 4,
+     "trap": "준동사 의미 선택(stop + to부정사/동명사)",
+     "verdict": "correct",
+     "why_correct": "④ 자리를 정하는 것은 stop 이 뒤에 to부정사를 두는지 동명사를 두는지에 따른 뜻 차이다. 근거 문장 'it stopped ④ to operate entirely' 의 to operate 는 '작동하기 위해 멈췄다'(목적)가 되는데, 2문장 'the machine is no longer working' 과 7문장 'Initially, it made a lot of noise, and later' 는 기계가 작동을 그만둔 경과를 말한다. 멈춘 대상이 '작동'이므로 stopped operating(동명사 목적어)으로 고쳐야 하고, 그래서 어법상 틀린 것은 ④다.",
+     "confirmed_at": {
+      "note": "2문장이 끝 상태, 7문장이 경과를 준다. 원장 메모: 청크의 choices 필드는 밑줄 어구가 아니라 다음 밑줄까지의 지문 조각으로 저장돼 있어(source_broken), 밑줄 어구는 passage 의 ①~⑤ 표시 바로 뒤 낱말(supplied / that / unfair / to operate / pay)로 확정했다.",
+      "sentence_index": [
+       2,
+       7
+      ]
+     }
+    },
+    {
+     "n": 5,
+     "verdict": "distractor",
+     "how_to_reject": "사역동사 make 의 목적격보어 자리라 원형이 맞고, 앞 to부정사는 다른 말을 꾸민다.",
+     "trap": "겉모양으로 낚기",
+     "why_tempting": "앞에 to부정사가 있어 pay 도 to 를 붙여야 할 듯하다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GRAMMAR"
+  },
+  {
+   "item_id": "2014B#27",
+   "field": "design_intent",
+   "value": "긴 주어 안에 관계절 동사를 넣어, 그것을 문장 동사로 착각하면 뒤의 꼴을 그대로 넘기게 만들었다. 주절 주어의 진짜 동사를 찾는지 가린다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GRAMMAR"
+  },
+  {
+   "item_id": "2014B#27",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "문장의 진짜 동사부터 찾고, 밑줄 앞뒤로 그 자리에 올 꼴을 정한다.",
+     "on_fail": "수식어·삽입구를 괄호로 지우고 남은 주어와 동사를 다시 센다."
+    },
+    {
+     "step": "밑줄 앞뒤를 보고 각 자리가 동사·수식어·부사 중 무엇인지 정한다.",
+     "on_fail": "자리가 안 보이면 밑줄 앞 낱말이 명사인지 동사인지부터 본다."
+    },
+    {
+     "step": "관계사 that 뒤 절에서 빈 자리(주어)를 확인하고 동사 수를 선행사와 맞춘다.",
+     "on_fail": "선행사가 둘로 보이면 동사 꼴(복수·단수)로 정한다."
+    },
+    {
+     "step": "나머지 밑줄도 그 자리 규칙(자동사·부사·과거분사)에 맞는지 하나씩 대 본다.",
+     "on_fail": "맞는지 흐리면 그 낱말을 반대 꼴로 바꿔 넣어 본다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GRAMMAR"
+  },
+  {
+   "item_id": "2014B#27",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "verdict": "distractor",
+     "how_to_reject": "that 은 복수 선행사를 받는 관계절 주어이고 burn 이 복수라 자리 규칙에 맞다.",
+     "trap": "겉모양으로 낚기",
+     "why_tempting": "that 앞에 콤마가 있어 관계사로 쓸 수 없을 것처럼 보인다."
+    },
+    {
+     "n": 2,
+     "trap": "정동사 누락(-ing 를 정동사 자리에)",
+     "verdict": "correct",
+     "why_correct": "관계절 that keeps us alive and active 를 걷어 내면 The combustion of oxygen sending out 이 되어 정동사가 없다. 단수 주어 combustion 에 맞춘 sends 로 고쳐야 하므로 어법상 틀린 것은 ②다.",
+     "confirmed_at": {
+      "note": "원장 메모: 선지 필드가 밑줄 어구가 아니라 다음 밑줄까지의 지문 조각으로 저장돼 있어(source_broken), 밑줄 어구는 지문의 ①~⑤ 표시 바로 뒤 낱말(that / sending / to fight / uncontrollably / built)로 확정했다.",
+      "sentence_index": [
+       5
+      ]
+     }
+    },
+    {
+     "n": 3,
+     "verdict": "distractor",
+     "how_to_reject": "여기서는 목적어 없는 자동사이고 뒤 to부정사는 목적을 나타내 맞다.",
+     "trap": "겉모양으로 낚기",
+     "why_tempting": "mobilize 뒤에 목적어가 없어 꼴이 빠진 듯 보인다."
+    },
+    {
+     "n": 4,
+     "verdict": "distractor",
+     "how_to_reject": "목적어 없는 동사 move 를 꾸미는 자리라 부사가 맞다.",
+     "trap": "겉모양으로 낚기",
+     "why_tempting": "uncontrollably 를 형용사로 고쳐야 할 것 같다."
+    },
+    {
+     "n": 5,
+     "verdict": "distractor",
+     "how_to_reject": "진짜 동사는 are 이고, 활성 산소는 장착된 쪽이라 과거분사가 맞다.",
+     "trap": "겉모양으로 낚기",
+     "why_tempting": "built 가 동사처럼 보여 문장 동사가 둘인 듯하다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GRAMMAR"
+  },
+  {
+   "item_id": "2015#28",
+   "field": "design_intent",
+   "value": "주어 뒤에 when 부사절을 끼워, 그 안의 동사를 주절 동사로 착각하게 만들었다. 부사절 동사와 주절 동사를 갈라 진짜 동사 자리를 찾는지 가린다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GRAMMAR"
+  },
+  {
+   "item_id": "2015#28",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "문장의 진짜 동사부터 찾고, 밑줄 앞뒤로 그 자리에 올 꼴을 정한다.",
+     "on_fail": "수식어·삽입구를 괄호로 지우고 남은 주어와 동사를 다시 센다."
+    },
+    {
+     "step": "밑줄 앞뒤를 보고 각 자리가 동사·형용사·관계부사 중 무엇인지 정한다.",
+     "on_fail": "자리가 흐리면 그 낱말이 꾸미는 말을 찾는다."
+    },
+    {
+     "step": "관계사 that·where 뒤 절이 완전한지(빈 자리가 있는지) 센다.",
+     "on_fail": "빈 자리가 없으면 관계부사, 있으면 관계대명사 자리다."
+    },
+    {
+     "step": "동사 수가 걸린 밑줄은 콤마 삽입구를 지우고 주어와 맞춘다.",
+     "on_fail": "주어가 흐리면 문장 첫 명사로 돌아간다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GRAMMAR"
+  },
+  {
+   "item_id": "2015#28",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "verdict": "distractor",
+     "how_to_reject": "관계절의 동사이고 질병이 황폐화시킨 쪽이라 능동 과거형이 맞다.",
+     "trap": "겉모양으로 낚기",
+     "why_tempting": "devastated 가 문장 동사처럼 보여 동사가 겹친 듯하다."
+    },
+    {
+     "n": 2,
+     "verdict": "distractor",
+     "how_to_reject": "areas 를 뒤에서 꾸미는 형용사 자리라 close 가 맞다.",
+     "trap": "겉모양으로 낚기",
+     "why_tempting": "close 를 부사 closely 로 고쳐야 할 것 같다."
+    },
+    {
+     "n": 3,
+     "trap": "정동사 누락(-ing 를 정동사 자리에)",
+     "verdict": "correct",
+     "why_correct": "근거의 when fish pens were initially constructed 는 부사절이라 그 동사는 주절 동사가 되지 못한다. 주어 lack ... and care 와 짝지을 정동사가 없으므로 meaning 을 meant 로 고쳐야 하고, 어법상 틀린 것은 ③이다.",
+     "confirmed_at": {
+      "note": "원장 메모: 선지 필드가 밑줄 어구가 아니라 다음 밑줄까지의 지문 조각으로 저장돼 있어(source_broken), 밑줄 어구는 지문의 ①~⑤ 표시 바로 뒤 낱말(devastated / close / meaning / where / has)로 확정했다.",
+      "sentence_index": [
+       4
+      ]
+     }
+    },
+    {
+     "n": 4,
+     "verdict": "distractor",
+     "how_to_reject": "뒤 절이 성분을 다 갖춘 완전한 절이라 관계부사 자리가 맞다.",
+     "trap": "겉모양으로 낚기",
+     "why_tempting": "선행사가 명사라 which 가 와야 할 듯하다."
+    },
+    {
+     "n": 5,
+     "verdict": "distractor",
+     "how_to_reject": "주어는 단수 This 이고 콤마 사이 부가 어구는 수를 바꾸지 않는다.",
+     "trap": "겉모양으로 낚기",
+     "why_tempting": "앞의 복수 명사에 끌려 동사를 복수로 고치고 싶다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GRAMMAR"
+  },
+  {
+   "item_id": "2016#28",
+   "field": "design_intent",
+   "value": "so 뒤 주어에 to부정사구를 붙여, 그 뒤 꼴을 to부정사에 딸린 말처럼 읽게 만들었다. so 뒤가 독립된 절이라 진짜 동사가 꼭 있어야 하는지 확인하게 한다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GRAMMAR"
+  },
+  {
+   "item_id": "2016#28",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "문장의 진짜 동사부터 찾고, 밑줄 앞뒤로 그 자리에 올 꼴을 정한다.",
+     "on_fail": "수식어·삽입구를 괄호로 지우고 남은 주어와 동사를 다시 센다."
+    },
+    {
+     "step": "밑줄 앞뒤를 보고 각 자리가 소유격·분사·부사·접속사·동사 중 무엇인지 정한다.",
+     "on_fail": "자리가 안 보이면 바로 뒤가 명사인지 동사인지 본다."
+    },
+    {
+     "step": "that 뒤 절이 주어·동사를 다 갖췄는지 보고 동격 접속사인지 가른다.",
+     "on_fail": "빈 자리가 있으면 관계사로 다시 본다."
+    },
+    {
+     "step": "나머지 밑줄도 그 자리 규칙에 맞는지 하나씩 대 본다.",
+     "on_fail": "맞는지 흐리면 반대 꼴로 바꿔 넣어 본다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GRAMMAR"
+  },
+  {
+   "item_id": "2016#28",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "verdict": "distractor",
+     "how_to_reject": "앞의 복수 the Greeks 를 받는 소유격이라 수와 격이 맞다.",
+     "trap": "받을 말 없이 잇기",
+     "why_tempting": "their 가 누구를 받는지 흐려 its 로 고치고 싶다."
+    },
+    {
+     "n": 2,
+     "verdict": "distractor",
+     "how_to_reject": "진짜 동사는 floats 이고 나무는 던져진 쪽이라 과거분사가 맞다.",
+     "trap": "겉모양으로 낚기",
+     "why_tempting": "tossed 가 동사처럼 보여 동사가 둘인 듯하다."
+    },
+    {
+     "n": 3,
+     "verdict": "distractor",
+     "how_to_reject": "보어는 전치사구이고 그 전치사구를 꾸미는 자리라 부사가 맞다.",
+     "trap": "겉모양으로 낚기",
+     "why_tempting": "is 뒤라 형용사가 와야 할 것처럼 보인다."
+    },
+    {
+     "n": 4,
+     "trap": "정동사 누락(-ing 를 정동사 자리에)",
+     "verdict": "correct",
+     "why_correct": "so 뒤 절의 주어 their attempts 와 짝을 이룰 정동사를 찾으면 causing 밖에 없다. -ing 형은 정동사가 될 수 없으므로 caused 로 고쳐야 하고, 어법상 틀린 것은 ④다.",
+     "confirmed_at": {
+      "note": "원장 메모: 선지 필드가 밑줄 어구가 아니라 다음 밑줄까지의 지문 조각으로 저장돼 있어(source_broken), 밑줄 어구는 지문의 ①~⑤ 표시 바로 뒤 낱말(their / tossed / exclusively / causing / that)로 확정했다.",
+      "sentence_index": [
+       6
+      ]
+     }
+    },
+    {
+     "n": 5,
+     "verdict": "distractor",
+     "how_to_reject": "that 뒤 절이 완전해 notion 의 내용을 푸는 동격 접속사 자리가 맞다.",
+     "trap": "겉모양으로 낚기",
+     "why_tempting": "notion 뒤 that 을 관계사로 읽어 what 으로 고치고 싶다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GRAMMAR"
+  },
+  {
+   "item_id": "2017#28",
+   "field": "design_intent",
+   "value": "앞 밑줄에서 what 뒤 빈 보어 자리를 먼저 보여 주고, 같은 틀을 다음 밑줄에서 되풀이하며 동사 수를 걸었다. 같은 꼴 두 자리를 나란히 놓아 수까지 대 보는지 가린다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GRAMMAR"
+  },
+  {
+   "item_id": "2017#28",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "문장의 진짜 동사부터 찾고, 밑줄 앞뒤로 그 자리에 올 꼴을 정한다.",
+     "on_fail": "수식어·삽입구를 괄호로 지우고 남은 주어와 동사를 다시 센다."
+    },
+    {
+     "step": "밑줄 앞뒤를 보고 각 자리가 분사·보어·전치사·관계사·동사 중 무엇인지 정한다.",
+     "on_fail": "자리가 흐리면 바로 앞이 전치사인지 동사인지 본다."
+    },
+    {
+     "step": "what 뒤 절에서 비어 있는 성분(보어)을 찾는다.",
+     "on_fail": "빈 자리가 없으면 that 자리인지 다시 본다."
+    },
+    {
+     "step": "동사 수가 걸린 밑줄은 떨어진 주어를 찾아 단수·복수를 대 본다.",
+     "on_fail": "주어가 흐리면 앞 밑줄의 같은 틀 문장과 맞대 본다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GRAMMAR"
+  },
+  {
+   "item_id": "2017#28",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "lure_quote": "for ① those enduring hardship because it reassures them",
+     "why_tempting": "those 뒤 -ing 가 동사 자리처럼 보여 those who 를 넣고 싶다.",
+     "how_to_reject": "전치사 for 뒤라 절이 올 수 없고, -ing 구가 those 를 뒤에서 꾸민다."
+    },
+    {
+     "n": 2,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "lure_quote": "be depressed by their incapacities",
+     "why_tempting": "환자가 원인을 겪는 쪽이라 -ing 꼴이 맞아 보인다.",
+     "how_to_reject": "우울함을 받는 사람이라 과거분사가 맞고, 뒤 문장의 같은 수동 꼴이 확인해 준다."
+    },
+    {
+     "n": 3,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "lure_quote": "pets are ③ used to great advantage with the institutionalized aged",
+     "why_tempting": "be used to 를 보고 뒤에 동명사가 와야 한다고 여긴다.",
+     "how_to_reject": "to 뒤는 형용사와 명사로 된 전치사구이고 애완동물은 이용되는 쪽이라 수동이 맞다."
+    },
+    {
+     "n": 4,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "lure_quote": "cannot help but remember ④ what their parents or grandparents",
+     "why_tempting": "remember 의 목적어 자리라 that 을 넣고 싶다.",
+     "how_to_reject": "were 뒤 보어가 빈 불완전한 절이라 what 자리가 맞다."
+    },
+    {
+     "n": 5,
+     "verdict": "correct",
+     "why_correct": "밑줄 ⑤가 든 절 'what the aged once ⑤ was' 에서 그 동사의 주어는 'the aged' 하나뿐이다. 'the + 형용사' 는 사람 무리를 가리키는 복수 주어이고, 같은 문장 뒤 'greet them as if they were children' 의 목적격 대명사 them 이 그 무리를 복수로 받는다. 그러므로 단수 was 가 아니라 were 여야 한다 — 앞 4문장의 'the institutionalized aged' 도 같은 무리를 가리킨다.",
+     "confirmed_at": {
+      "note": "was 바로 왼쪽 낱말이 once 라 주어가 눈에 들어오지 않고, the aged 를 '노년'이라는 추상 단수로 읽으면 was 가 자연스럽게 느껴진다 — 이 자리를 통과시키는 실제 경로다. 판정에 쓰는 것은 지문 의미가 아니라 주어의 수 하나뿐이다.",
+      "sentence_index": [
+       9
+      ]
+     }
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GRAMMAR"
+  },
+  {
+   "item_id": "2019#29",
+   "field": "design_intent",
+   "value": "도치 구문으로 앞 절의 동사 꼴을 잘 안 보이게 한 뒤 대동사를 두었다. 대동사가 일반동사를 받는지 be동사를 받는지 앞 동사의 꼴을 확인하는지 가린다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GRAMMAR"
+  },
+  {
+   "item_id": "2019#29",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "문장의 진짜 동사부터 찾고, 밑줄 앞뒤로 그 자리에 올 꼴을 정한다.",
+     "on_fail": "수식어·삽입구를 괄호로 지우고 남은 주어와 동사를 다시 센다."
+    },
+    {
+     "step": "밑줄 앞뒤를 보고 각 자리가 동명사·대동사·대명사·관계사·보어 중 무엇인지 정한다.",
+     "on_fail": "자리가 흐리면 바로 앞이 전치사인지 동사인지 본다."
+    },
+    {
+     "step": "관계사 that 뒤 절의 빈 자리와 동사 수를 선행사에 맞춘다.",
+     "on_fail": "선행사가 흐리면 동사 꼴(단수)로 정한다."
+    },
+    {
+     "step": "대동사는 앞 절 동사 꼴과 짝이 맞는지 대 본다.",
+     "on_fail": "짝이 흐리면 대동사 자리에 앞 동사를 통째로 넣어 읽어 본다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GRAMMAR"
+  },
+  {
+   "item_id": "2019#29",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "verdict": "distractor",
+     "how_to_reject": "close to 의 to 는 전치사라 동명사 자리가 맞다.",
+     "trap": "겉모양으로 낚기",
+     "why_tempting": "to 뒤라 동사원형이 와야 할 것 같다."
+    },
+    {
+     "n": 2,
+     "trap": "대동사의 태 불일치(did↔was)",
+     "verdict": "correct",
+     "why_correct": "도치된 앞 절 has ... been achieved 를 제자리에 놓으면 the quality has been achieved 라는 수동형이다. 대동사는 이 형태를 이어받아야 하므로 did 를 was 로 고쳐야 하고, 어법상 틀린 것은 ②다.",
+     "confirmed_at": {
+      "note": "원장 메모: 선지 필드가 밑줄 어구가 아니라 다음 밑줄까지의 지문 조각으로 저장돼 있어(source_broken), 밑줄 어구는 지문의 ①~⑤ 표시 바로 뒤 낱말(expressing / did / those / that / carved)로 확정했다.",
+      "sentence_index": [
+       2
+      ]
+     }
+    },
+    {
+     "n": 3,
+     "verdict": "distractor",
+     "how_to_reject": "앞의 복수 structures 를 받으므로 those 가 수에 맞다.",
+     "trap": "받을 말 없이 잇기",
+     "why_tempting": "those 가 받는 말이 흐려 that 으로 고치고 싶다."
+    },
+    {
+     "n": 4,
+     "verdict": "distractor",
+     "how_to_reject": "단수 pile 을 받는 관계절 주어이고 동사도 단수라 자리 규칙에 맞다.",
+     "trap": "겉모양으로 낚기",
+     "why_tempting": "두 that 이 이어져 관계사 자리가 헷갈린다."
+    },
+    {
+     "n": 5,
+     "verdict": "distractor",
+     "how_to_reject": "is 의 보어로 앞 말과 병렬이고 깎인 쪽이라 과거분사가 맞다.",
+     "trap": "겉모양으로 낚기",
+     "why_tempting": "carved 가 동사처럼 보여 꼴이 어긋난 듯하다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GRAMMAR"
+  },
+  {
+   "item_id": "2020#29",
+   "field": "design_intent",
+   "value": "긴 주어 뒤에 과거형처럼 보이는 꼴을 두고 진짜 동사를 문장 끝에 놓았다. 정동사를 먼저 세지 않으면 한 문장에 동사가 둘이 되는 것을 놓치게 만들었다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GRAMMAR"
+  },
+  {
+   "item_id": "2020#29",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "문장의 진짜 동사부터 찾고, 밑줄 앞뒤로 그 자리에 올 꼴을 정한다.",
+     "on_fail": "수식어·삽입구를 괄호로 지우고 남은 주어와 동사를 다시 센다."
+    },
+    {
+     "step": "밑줄 앞뒤를 보고 각 자리가 동사·접속사·관계사·대명사 중 무엇인지 정한다.",
+     "on_fail": "자리가 흐리면 앞뒤 낱말의 품사부터 적는다."
+    },
+    {
+     "step": "관계사 which 뒤 절과 콤마로 이어진 절의 연결을 확인한다.",
+     "on_fail": "접속사가 없으면 대명사 자리가 아닌지 본다."
+    },
+    {
+     "step": "동사 수가 걸린 밑줄은 수식어를 지우고 주어와 맞춘다.",
+     "on_fail": "주어가 흐리면 문장 첫 명사로 돌아간다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GRAMMAR"
+  },
+  {
+   "item_id": "2020#29",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "verdict": "distractor",
+     "how_to_reject": "주어는 복수 Speculations 이고 about 구는 수식어라 복수 동사가 맞다.",
+     "trap": "겉모양으로 낚기",
+     "why_tempting": "바로 앞 단수 art 에 끌려 단수 동사로 고치고 싶다."
+    },
+    {
+     "n": 2,
+     "verdict": "distractor",
+     "how_to_reject": "「~가 강조하듯」이라는 삽입절이고 주절 주어·동사는 따로 있다.",
+     "trap": "겉모양으로 낚기",
+     "why_tempting": "as 뒤에 절이 와서 구조가 어긋난 듯 보인다."
+    },
+    {
+     "n": 3,
+     "verdict": "distractor",
+     "how_to_reject": "접속사 없이 두 절을 잇는 자리라 관계대명사가 맞다.",
+     "trap": "겉모양으로 낚기",
+     "why_tempting": "which 대신 them 이 와야 할 듯 보인다."
+    },
+    {
+     "n": 4,
+     "trap": "정동사 중복(분사 자리에 과거동사)",
+     "verdict": "correct",
+     "why_correct": "정동사 becomes 가 이미 있는데 inhabited 를 두면 동사가 둘이 된다. 근거의 creatures ④ inhabited their world 를 creatures inhabiting their world(그들의 세계에 사는 생물)로 고쳐야 하므로 어법상 틀린 것은 ④다.",
+     "confirmed_at": {
+      "note": "원장 메모: 선지 필드가 밑줄 어구가 아니라 다음 밑줄까지의 지문 조각으로 저장돼 있어(source_broken), 밑줄 어구는 지문의 ①~⑤ 표시 바로 뒤 낱말(rely / as / which / inhabited / itself)로 확정했다.",
+      "sentence_index": [
+       5
+      ]
+     }
+    },
+    {
+     "n": 5,
+     "verdict": "distractor",
+     "how_to_reject": "인용 안 주어 자신이 목적어라 재귀대명사가 받을 말과 맞다.",
+     "trap": "받을 말 없이 잇기",
+     "why_tempting": "재귀대명사가 군더더기처럼 보인다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GRAMMAR"
+  },
+  {
+   "item_id": "2021#29",
+   "field": "design_intent",
+   "value": "양자택일 표현 앞에 what 을 두어 그 뒤 절에 빠진 성분이 있는지 확인하게 했다. 동명사 주어 바로 뒤에 다른 명사를 붙여 수 일치를 엉뚱한 명사로 하게 만드는 자리도 함께 두었다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GRAMMAR"
+  },
+  {
+   "item_id": "2021#29",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "문장의 진짜 동사부터 찾고, 밑줄 앞뒤로 그 자리에 올 꼴을 정한다.",
+     "on_fail": "수식어·삽입구를 괄호로 지우고 남은 주어와 동사를 다시 센다."
+    },
+    {
+     "step": "밑줄 앞뒤를 보고 각 자리가 분사·대명사·부사·동사·관계사 중 무엇인지 정한다.",
+     "on_fail": "자리가 흐리면 바로 앞뒤 낱말의 품사부터 적는다."
+    },
+    {
+     "step": "what 뒤 절에 주어나 목적어 빈 자리가 있는지 센다.",
+     "on_fail": "빈 자리가 없으면 that·whether 자리인지 본다."
+    },
+    {
+     "step": "동사 수가 걸린 밑줄은 동명사 주어를 찾아 단수로 맞춘다.",
+     "on_fail": "주어가 흐리면 세미콜론 뒤 첫 덩이를 주어로 잡는다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GRAMMAR"
+  },
+  {
+   "item_id": "2021#29",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "verdict": "distractor",
+     "how_to_reject": "진짜 동사는 can avoid 이고 제약은 연관된 쪽이라 과거분사가 맞다.",
+     "trap": "겉모양으로 낚기",
+     "why_tempting": "associated 가 동사처럼 보인다."
+    },
+    {
+     "n": 2,
+     "verdict": "distractor",
+     "how_to_reject": "같은 문장의 단수 an experiment 를 받아 수가 맞다.",
+     "trap": "받을 말 없이 잇기",
+     "why_tempting": "it 이 받을 말이 흐려 them 으로 고치고 싶다."
+    },
+    {
+     "n": 3,
+     "verdict": "distractor",
+     "how_to_reject": "형용사 보어를 꾸미는 자리라 부사가 맞다.",
+     "trap": "겉모양으로 낚기",
+     "why_tempting": "deeply 를 형용사로 고쳐야 할 듯하다."
+    },
+    {
+     "n": 4,
+     "verdict": "distractor",
+     "how_to_reject": "주어는 동명사구라 단수 취급이고 does 가 맞다.",
+     "trap": "겉모양으로 낚기",
+     "why_tempting": "바로 앞 it exists 에 끌려 동사 수가 흔들린다."
+    },
+    {
+     "n": 5,
+     "trap": "명사절 접속사 선택(what↔whether)",
+     "verdict": "correct",
+     "why_correct": "⑤ 뒤 the subject’s responses are typical or atypical 에서 typical or atypical 이 「전형적인지 아닌지」라는 두 갈래 선택을 만들고, 주어 responses·동사 are 가 다 있어 what 이 채울 자리가 없다. 그래서 what 을 whether 로 고쳐야 하며 어법상 틀린 것은 ⑤다.",
+     "confirmed_at": {
+      "note": "원장 메모: 선지 필드가 밑줄 어구가 아니라 다음 밑줄까지의 지문 조각으로 저장돼 있어(source_broken), 밑줄 어구는 지문의 ①~⑤ 표시 바로 뒤 낱말(associated / it / deeply / does / what)로 확정했다.",
+      "sentence_index": [
+       9
+      ]
+     }
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GRAMMAR"
+  },
+  {
+   "item_id": "2022#29",
+   "field": "design_intent",
+   "value": "완전한 절 앞의 what 을 문장 첫머리에 두어 눈에 익은 꼴로 넘기게 했다. 나머지는 동사를 넣고 싶어지는 준동사·보어 자리로 채워 반대 방향의 유혹을 걸었다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GRAMMAR"
+  },
+  {
+   "item_id": "2022#29",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "문장의 진짜 동사부터 찾고, 밑줄 앞뒤로 그 자리에 올 꼴을 정한다.",
+     "on_fail": "수식어·삽입구를 괄호로 지우고 남은 주어와 동사를 다시 센다."
+    },
+    {
+     "step": "밑줄 앞뒤를 보고 각 자리가 분사·대동사·동사·형용사구 중 무엇인지 정한다.",
+     "on_fail": "자리가 흐리면 그 절의 접속사 수와 동사 수를 센다."
+    },
+    {
+     "step": "문장 첫 what 뒤 절에 빈 자리가 있는지 센다.",
+     "on_fail": "빈 자리가 없으면 다른 접속사 자리인지 본다."
+    },
+    {
+     "step": "or·and 로 이어진 밑줄은 짝의 다른 쪽을 찾아 꼴을 맞춘다.",
+     "on_fail": "짝이 흐리면 to부정사 안의 말은 짝에서 뺀다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GRAMMAR"
+  },
+  {
+   "item_id": "2022#29",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "why_tempting": "콤마 뒤 -ing 가 빠진 동사 자리처럼 보인다.",
+     "how_to_reject": "동사는 이미 다 찼으므로 그 자리는 분사가 맞다."
+    },
+    {
+     "n": 2,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "why_tempting": "비교 뒤 was 만 남아 군더더기처럼 보인다.",
+     "how_to_reject": "앞 절의 상태 서술을 받는 대동사라 be 꼴이 맞다."
+    },
+    {
+     "n": 3,
+     "trap": "덩이 가르기",
+     "verdict": "distractor",
+     "why_tempting": "to부정사 원형에 맞춰 원형으로 고치고 싶다.",
+     "how_to_reject": "and 로 묶이는 짝은 matures 라 3인칭 단수 꼴이 맞다."
+    },
+    {
+     "n": 4,
+     "verdict": "correct",
+     "why_correct": "밑줄 ④의 자리를 지배하는 것은 뒤 절이 완전한가다. 'What cell metabolism and structure should be complex would not be surprising' 에서 밑줄 뒤 절은 주어(cell metabolism and structure)·동사(should be)·보어(complex)를 다 갖춰, 관계대명사 What 이 대신 메울 명사 자리가 없다. 문장 전체의 정동사는 would not be 이므로 그 앞은 주어가 되는 명사절 자리이고, 완전한 절을 명사절로 묶는 것은 접속사 That 이다. 곧 틀린 자리는 ④ 이다.",
+     "confirmed_at": {
+      "note": "「학습자가 미끄러지는 자리」 문장 첫머리의 'What ~ is/would be ...' 형태를 자주 봐서, 뒤 절의 성분을 세지 않고 익숙한 틀로 넘긴다.",
+      "sentence_index": [
+       9
+      ]
+     }
+    },
+    {
+     "n": 5,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "lure_quote": "each ⑤ responsible for a distinct, well-defined aspect of cell life",
+     "why_tempting": "each 뒤에 동사가 빠진 듯 보인다.",
+     "how_to_reject": "절에 동사가 이미 있어 parts 를 받는 형용사구가 맞다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GRAMMAR"
+  },
+  {
+   "item_id": "2024#29",
+   "field": "design_intent",
+   "value": "관계사 뒤 절을 완전한 절처럼 보이게 하고 전치사 하나를 빼, 관계대명사가 들어갈 빈 자리가 있는지 확인하게 했다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GRAMMAR"
+  },
+  {
+   "item_id": "2024#29",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "문장의 진짜 동사부터 찾고, 밑줄 앞뒤로 그 자리에 올 꼴을 정한다.",
+     "on_fail": "수식어·삽입구를 괄호로 지우고 남은 주어와 동사를 다시 센다."
+    },
+    {
+     "step": "밑줄 앞뒤를 보고 각 자리가 분사·관계사·조동사·대명사·to 중 무엇인지 정한다.",
+     "on_fail": "자리가 흐리면 앞뒤 낱말의 품사부터 적는다."
+    },
+    {
+     "step": "which 뒤 절에서 have difficulty 뒤 전치사까지 보고 빈 자리를 센다.",
+     "on_fail": "빈 자리가 안 보이면 동사 뒤에 붙어야 할 전치사를 떠올린다."
+    },
+    {
+     "step": "나머지 밑줄도 그 자리 규칙에 맞는지 하나씩 대 본다.",
+     "on_fail": "맞는지 흐리면 반대 꼴로 바꿔 넣어 본다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GRAMMAR"
+  },
+  {
+   "item_id": "2024#29",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "verdict": "distractor",
+     "how_to_reject": "주절 뒤 분사구문이고 아기들이 아는 듯 보이는 능동이라 현재분사가 맞다.",
+     "trap": "겉모양으로 낚기",
+     "why_tempting": "콤마 뒤 -ing 가 동사가 빠진 자리처럼 보인다."
+    },
+    {
+     "n": 2,
+     "trap": "관계대명사 앞 전치사 누락",
+     "verdict": "correct",
+     "why_correct": "인용의 'they have some difficulty' 가 빈자리 없는 완전한 절이라는 점이 ② 자리의 which와 맞물린다. 선행사 gestures는 have difficulty with의 대상이므로 which → with which로 고쳐야 한다.",
+     "confirmed_at": {
+      "note": "입력 choices 필드는 밑줄 낱말이 아니라 다음 밑줄 직전까지의 지문 조각을 담고 있어(각주 잔여 포함) 선지 표시용으로 쓰면 안 된다. 실제 선지는 각 원문자 바로 뒤 밑줄 어구다 — 보고에 기록. 이전 confirmed_at.sentence_index 3 을 answer_locus 와 같은 4 로 맞췄고, 학습자용 표제 문구를 note 에서 지웠다.",
+      "sentence_index": [
+       4
+      ]
+     }
+    },
+    {
+     "n": 3,
+     "verdict": "distractor",
+     "how_to_reject": "동사 succeed 를 강조하는 조동사 자리라 맞다.",
+     "trap": "겉모양으로 낚기",
+     "why_tempting": "do 가 군더더기처럼 보인다."
+    },
+    {
+     "n": 4,
+     "verdict": "distractor",
+     "how_to_reject": "앞의 복수 bodily movements 를 받아 수가 맞다.",
+     "trap": "받을 말 없이 잇기",
+     "why_tempting": "those 가 받는 말이 흐리다."
+    },
+    {
+     "n": 5,
+     "verdict": "distractor",
+     "how_to_reject": "judge 의 목적어가 앞으로 나간 꼴이라 to be 가 맞다.",
+     "trap": "겉모양으로 낚기",
+     "why_tempting": "whom 뒤에 to 가 와서 어긋나 보인다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GRAMMAR"
+  },
+  {
+   "item_id": "2025#29",
+   "field": "design_intent",
+   "value": "as 절 주어 뒤에 분사구 둘을 쌓아 동사 바로 왼쪽에 단수 명사가 오게 했다. 떨어진 주어를 찾아 수를 맞추는지 가린다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GRAMMAR"
+  },
+  {
+   "item_id": "2025#29",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "문장의 진짜 동사부터 찾고, 밑줄 앞뒤로 그 자리에 올 꼴을 정한다.",
+     "on_fail": "수식어·삽입구를 괄호로 지우고 남은 주어와 동사를 다시 센다."
+    },
+    {
+     "step": "밑줄 앞뒤를 보고 각 자리가 동사·분사·접속사·관계사 중 무엇인지 정한다.",
+     "on_fail": "자리가 흐리면 앞뒤 낱말의 품사부터 적는다."
+    },
+    {
+     "step": "what·that 뒤 절에 빈 자리가 있는지 센다.",
+     "on_fail": "강조 구문이면 that 뒤 빈 주어를 강조된 말로 채워 본다."
+    },
+    {
+     "step": "동사 수가 걸린 밑줄은 떨어진 주어를 찾아 단수·복수를 대 본다.",
+     "on_fail": "주어가 흐리면 as 바로 뒤 첫 명사로 돌아간다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GRAMMAR"
+  },
+  {
+   "item_id": "2025#29",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "verdict": "distractor",
+     "how_to_reject": "현재 사실과 반대를 가정하는 꼴이라 과거형이 맞다.",
+     "trap": "겉모양으로 낚기",
+     "why_tempting": "현재 이야기인데 과거형이 와서 어긋나 보인다."
+    },
+    {
+     "n": 2,
+     "trap": "최근접 명사 오인",
+     "verdict": "correct",
+     "why_correct": "인용의 'patients' 가 as절의 주어이고 'recovering ...' 'affecting the motor system' 이 수식어라는 점이 ② 자리의 'knows' 와 맞물린다. 복수 주어이므로 knows → know로 고쳐야 한다.",
+     "confirmed_at": {
+      "note": "입력 choices 필드는 밑줄 낱말이 아니라 다음 밑줄 직전까지의 지문 조각을 담고 있어(각주 잔여 포함) 선지 표시용으로 쓰면 안 된다. 실제 선지는 각 원문자 바로 뒤 밑줄 어구다 — 보고에 기록.",
+      "sentence_index": [
+       4
+      ]
+     }
+    },
+    {
+     "n": 3,
+     "verdict": "distractor",
+     "how_to_reject": "주절 뒤 분사구문이고 뇌가 풀어 주는 능동이라 현재분사가 맞다.",
+     "trap": "겉모양으로 낚기",
+     "why_tempting": "콤마 뒤 -ing 가 동사 빠진 자리처럼 보인다."
+    },
+    {
+     "n": 4,
+     "verdict": "distractor",
+     "how_to_reject": "강조 구문이라 강조된 말이 that 뒤 동사의 주어가 된다.",
+     "trap": "겉모양으로 낚기",
+     "why_tempting": "that 뒤 주어가 없어 틀린 듯 보인다."
+    },
+    {
+     "n": 5,
+     "verdict": "distractor",
+     "how_to_reject": "목적어가 빈 명사절이고 선행사가 없어 what 이 맞다.",
+     "trap": "겉모양으로 낚기",
+     "why_tempting": "선행사 자리가 비어 that 이 와야 할 듯하다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GRAMMAR"
+  },
+  {
+   "item_id": "2026#29",
+   "field": "design_intent",
+   "value": "주어를 과거분사구로 길게 늘이고 그 뒤에 -ing 꼴을 두어, 과거분사를 동사로 착각하면 문장에 동사가 있는 것처럼 보이게 만들었다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GRAMMAR"
+  },
+  {
+   "item_id": "2026#29",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "문장의 진짜 동사부터 찾고, 밑줄 앞뒤로 그 자리에 올 꼴을 정한다.",
+     "on_fail": "수식어·삽입구를 괄호로 지우고 남은 주어와 동사를 다시 센다."
+    },
+    {
+     "step": "밑줄 앞뒤를 보고 각 자리가 to부정사·전치사·분사·부사 중 무엇인지 정한다.",
+     "on_fail": "자리가 흐리면 앞뒤 낱말의 품사부터 적는다."
+    },
+    {
+     "step": "in which 뒤 절이 완전한지 확인한다.",
+     "on_fail": "빈 자리가 있으면 전치사 없는 관계사 자리인지 본다."
+    },
+    {
+     "step": "나머지 밑줄도 그 자리 규칙에 맞는지 하나씩 대 본다.",
+     "on_fail": "맞는지 흐리면 반대 꼴로 바꿔 넣어 본다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GRAMMAR"
+  },
+  {
+   "item_id": "2026#29",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "verdict": "distractor",
+     "how_to_reject": "「형용사 + enough + to부정사」 틀이라 맞다.",
+     "trap": "겉모양으로 낚기",
+     "why_tempting": "enough 뒤 to 가 어색해 보인다."
+    },
+    {
+     "n": 2,
+     "trap": "정동사 부재",
+     "verdict": "correct",
+     "why_correct": "인용에서 'used by any group of foragers' 가 수식구라는 점과 그 뒤 'being far too complex' 가 문장의 유일한 술어 자리라는 점이 맞물린다. 주어 The package(단수)에 현재 일반 서술이므로 being → is로 고쳐야 한다.",
+     "confirmed_at": {
+      "note": "입력 choices 필드는 밑줄 낱말이 아니라 다음 밑줄 직전까지의 지문 조각을 담고 있어(각주 잔여 포함) 선지 표시용으로 쓰면 안 된다. 실제 선지는 각 원문자 바로 뒤 밑줄 어구다 — 보고에 기록. 수정형은 is 하나로 통일(이전 locus 의 was/is 병기 해소 — 앞뒤 문장 현재시제 근거).",
+      "sentence_index": [
+       3
+      ]
+     }
+    },
+    {
+     "n": 3,
+     "verdict": "distractor",
+     "how_to_reject": "live 는 자동사라 선행사를 받으려면 전치사가 필요하다.",
+     "trap": "겉모양으로 낚기",
+     "why_tempting": "which 앞 전치사가 군더더기처럼 보인다."
+    },
+    {
+     "n": 4,
+     "verdict": "distractor",
+     "how_to_reject": "우리는 동기를 받는 쪽이고 목적어가 없어 수동이 맞다.",
+     "trap": "겉모양으로 낚기",
+     "why_tempting": "우리가 동기를 주는 쪽처럼 보여 능동이 맞아 보인다."
+    },
+    {
+     "n": 5,
+     "verdict": "distractor",
+     "how_to_reject": "복수 선행사를 받는 동사를 꾸미는 자리라 부사가 맞다.",
+     "trap": "겉모양으로 낚기",
+     "why_tempting": "greatly 를 형용사로 고치고 싶다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GRAMMAR"
+  },
+  {
+   "item_id": "M1809#28",
+   "field": "design_intent",
+   "value": "비교 구문을 길게 이은 뒤 콤마 다음에 동사 꼴을 붙였다. 접속사 없이 동사가 하나 더 붙는지 이미 있는 동사와 대조하게 만든 문항이다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GRAMMAR"
+  },
+  {
+   "item_id": "M1809#28",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "문장의 진짜 동사부터 찾고, 밑줄 앞뒤로 그 자리에 올 꼴을 정한다.",
+     "on_fail": "수식어·삽입구를 괄호로 지우고 남은 주어와 동사를 다시 센다."
+    },
+    {
+     "step": "밑줄 앞뒤를 보고 각 자리가 분사·동사·부사·소유격·관계사 중 무엇인지 정한다.",
+     "on_fail": "자리가 흐리면 앞뒤 낱말의 품사부터 적는다."
+    },
+    {
+     "step": "what 뒤 절에 빈 자리(목적어)가 있는지 센다.",
+     "on_fail": "빈 자리가 없으면 that 자리인지 본다."
+    },
+    {
+     "step": "나머지 밑줄도 그 자리 규칙에 맞는지 하나씩 대 본다.",
+     "on_fail": "맞는지 흐리면 반대 꼴로 바꿔 넣어 본다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GRAMMAR"
+  },
+  {
+   "item_id": "M1809#28",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "verdict": "distractor",
+     "how_to_reject": "진짜 동사는 has caused 이고 장소는 채워진 쪽이라 과거분사가 맞다.",
+     "trap": "겉모양으로 낚기",
+     "why_tempting": "filled 가 동사처럼 보인다."
+    },
+    {
+     "n": 2,
+     "trap": "정동사 중복(분사 자리에 정동사)",
+     "verdict": "correct",
+     "why_correct": "정동사 is 가 이미 있으므로 waits 는 앞 명사 the everyday nature 를 꾸미는 자리로 들어가야 한다. 자연이 「발견되기를 기다리는」 주체이므로 waiting 으로 고쳐야 하고, 어법상 틀린 것은 ②다.",
+     "confirmed_at": {
+      "note": "원장 메모: 선지 필드가 밑줄 어구가 아니라 다음 밑줄까지의 지문 조각으로 저장돼 있어(source_broken), 밑줄 어구는 지문의 ①~⑤ 표시 바로 뒤 낱말(filled / waits / substantially / their / what)로 확정했다.",
+      "sentence_index": [
+       2
+      ]
+     }
+    },
+    {
+     "n": 3,
+     "verdict": "distractor",
+     "how_to_reject": "비교급의 정도를 꾸미는 자리라 부사가 맞다.",
+     "trap": "겉모양으로 낚기",
+     "why_tempting": "형용사로 고쳐야 할 것처럼 보인다."
+    },
+    {
+     "n": 4,
+     "verdict": "distractor",
+     "how_to_reject": "같은 문장의 복수 our children 을 받는 소유격이라 맞다.",
+     "trap": "받을 말 없이 잇기",
+     "why_tempting": "their 가 world 에 맞춰 its 여야 할 듯하다."
+    },
+    {
+     "n": 5,
+     "verdict": "distractor",
+     "how_to_reject": "called 의 목적어가 빈 절이라 what 이 맞다.",
+     "trap": "겉모양으로 낚기",
+     "why_tempting": "앞에 명사가 있는 듯해 that 으로 고치고 싶다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GRAMMAR"
+  },
+  {
+   "item_id": "M2006#29",
+   "field": "design_intent",
+   "value": "가주어 it 자리에 that 을 두고, 앞 문장에 관계사 that 을 여러 번 깔아 친숙하게 보이게 했다. 진짜 주어가 뒤의 to부정사라는 점을 보는지 가린다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GRAMMAR"
+  },
+  {
+   "item_id": "M2006#29",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "문장의 진짜 동사부터 찾고, 밑줄 앞뒤로 그 자리에 올 꼴을 정한다.",
+     "on_fail": "수식어·삽입구를 괄호로 지우고 남은 주어와 동사를 다시 센다."
+    },
+    {
+     "step": "밑줄 앞뒤를 보고 각 자리가 보어·동사·관계사·대명사 중 무엇인지 정한다.",
+     "on_fail": "자리가 흐리면 앞뒤 낱말의 품사부터 적는다."
+    },
+    {
+     "step": "that·what 뒤 절에 빈 자리가 있는지 센다.",
+     "on_fail": "빈 자리가 없으면 그 that 이 받을 말이 있는지 본다."
+    },
+    {
+     "step": "나머지 밑줄도 그 자리 규칙에 맞는지 하나씩 대 본다.",
+     "on_fail": "맞는지 흐리면 반대 꼴로 바꿔 넣어 본다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GRAMMAR"
+  },
+  {
+   "item_id": "M2006#29",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "verdict": "distractor",
+     "how_to_reject": "find 의 목적격보어 자리라 형용사가 맞다.",
+     "trap": "겉모양으로 낚기",
+     "why_tempting": "appealing 이 동사처럼 보인다."
+    },
+    {
+     "n": 2,
+     "verdict": "distractor",
+     "how_to_reject": "조동사 might 에 걸린 hear 와 and 로 짝을 이뤄 원형이 맞다.",
+     "trap": "덩이 가르기",
+     "why_tempting": "관계절 뒤라 decide 의 꼴이 흔들린다."
+    },
+    {
+     "n": 3,
+     "verdict": "distractor",
+     "how_to_reject": "doing 의 목적어가 빈 절이라 what 이 맞다.",
+     "trap": "겉모양으로 낚기",
+     "why_tempting": "what 대신 that 이 와야 할 듯하다."
+    },
+    {
+     "n": 4,
+     "verdict": "distractor",
+     "how_to_reject": "주어는 단수 A special harmony 라 단수 동사가 맞다.",
+     "trap": "겉모양으로 낚기",
+     "why_tempting": "관계절에 끌려 동사 수가 흔들린다."
+    },
+    {
+     "n": 5,
+     "trap": "가주어 자리(it↔that)",
+     "verdict": "correct",
+     "why_correct": "takes 뒤에 for a work of art to reveal 이 붙어 있다는 점이 「it takes for ~ to V」 구문의 표지다. 그래서 that 을 가주어 it 으로 고쳐야 하고, 어법상 틀린 것은 ⑤다.",
+     "confirmed_at": {
+      "note": "원장 메모: 선지 필드가 밑줄 어구가 아니라 다음 밑줄까지의 지문 조각으로 저장돼 있어(source_broken), 밑줄 어구는 지문의 ①~⑤ 표시 바로 뒤 낱말(appealing / decide / what / emerges / that)로 확정했다.",
+      "sentence_index": [
+       7
+      ]
+     }
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GRAMMAR"
+  },
+  {
+   "item_id": "M2106#29",
+   "field": "design_intent",
+   "value": "도치 구문으로 주어와 동격절 경계를 흐린 뒤 동격절 안의 동사 자리를 다른 꼴로 비웠다. 뒤 절의 동사를 앞 절 동사로 착각하면 문장이 다 찬 것처럼 보이게 만들었다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GRAMMAR"
+  },
+  {
+   "item_id": "M2106#29",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "문장의 진짜 동사부터 찾고, 밑줄 앞뒤로 그 자리에 올 꼴을 정한다.",
+     "on_fail": "수식어·삽입구를 괄호로 지우고 남은 주어와 동사를 다시 센다."
+    },
+    {
+     "step": "밑줄 앞뒤를 보고 각 자리가 접속사·보어·명사절 접속사·관계사 중 무엇인지 정한다.",
+     "on_fail": "자리가 흐리면 앞뒤 낱말의 품사부터 적는다."
+    },
+    {
+     "step": "that·who 뒤 절에서 빈 자리를 센다.",
+     "on_fail": "빈 자리가 없으면 that, 주어가 비면 주격 관계사다."
+    },
+    {
+     "step": "나머지 밑줄도 그 자리 규칙에 맞는지 하나씩 대 본다.",
+     "on_fail": "맞는지 흐리면 반대 꼴로 바꿔 넣어 본다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GRAMMAR"
+  },
+  {
+   "item_id": "M2106#29",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "why_tempting": "같은 문장의 전치사 as 에 끌려 뒤 절이 틀려 보인다.",
+     "how_to_reject": "뒤에 주어·동사를 갖춘 절이 오므로 이유의 접속사 자리가 맞다."
+    },
+    {
+     "n": 2,
+     "verdict": "correct",
+     "why_correct": "밑줄 ②의 자리를 지배하는 것은 앞의 동격 접속사 that 이다. 'the belief that individual successes ② depending primarily on one’s own abilities and actions' 에서 that 은 belief 의 내용을 여는 접속사라 뒤에 완전한 절을 요구하는데, 주어 individual successes 뒤 술어 자리에 준동사 depending 이 놓여 절이 서지 않는다. 복수 주어에 맞춰 정동사 depend 로 바꿔야 하므로 틀린 자리는 ② 이다. 뒤에 나오는 'the use of control ultimately centers on the individual' 은 and thus 로 이어진 별개 절이고 그 주어는 the use of control 이다.",
+     "confirmed_at": {
+      "note": "「학습자가 미끄러지는 자리」 뒤에 and thus ... centers on the individual 이라는 정동사가 있어 문장이 이미 채워진 것처럼 들리고, successes depending on ... 을 '~에 달린 성공' 이라는 명사구로 읽으면 자연스럽다.",
+      "sentence_index": [
+       2
+      ]
+     }
+    },
+    {
+     "n": 3,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "lure_quote": "The independent self may be more ③ driven to cope",
+     "why_tempting": "자아가 대처하는 주체라 능동이 맞아 보인다.",
+     "how_to_reject": "자아는 몰리는 쪽이고 뒤 to cope 가 수동 꼴을 확인한다."
+    },
+    {
+     "n": 4,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "lure_quote": "Research has shown ④ that East Asians prefer to receive",
+     "why_tempting": "shown 의 목적어 자리라 what 도 될 듯하다.",
+     "how_to_reject": "뒤 절에 빈 자리가 없어 that 이 맞다."
+    },
+    {
+     "n": 5,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "lure_quote": "people ⑤ who hold a more interdependent self-construal",
+     "why_tempting": "people 뒤라 whose 나 단수 동사로 고치고 싶다.",
+     "how_to_reject": "관계절 주어가 비어 주격이고 선행사가 복수라 hold 가 맞다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GRAMMAR"
+  },
+  {
+   "item_id": "M2109#29",
+   "field": "design_intent",
+   "value": "첫 문장 명사 뒤에 연결어 밑줄을 두어 절 성분 세기를 처음부터 요구하고, 마지막 문장에는 대동사 하나만 남겨 앞 술부를 되짚게 했다. 다섯 밑줄이 서로 다른 문법 축을 나눠 갖는다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GRAMMAR"
+  },
+  {
+   "item_id": "M2109#29",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "문장의 진짜 동사부터 찾고, 밑줄 앞뒤로 그 자리에 올 꼴을 정한다.",
+     "on_fail": "수식어·삽입구를 괄호로 지우고 남은 주어와 동사를 다시 센다."
+    },
+    {
+     "step": "밑줄 앞뒤를 보고 각 자리가 연결어·동사·부사·동명사·대동사 중 무엇인지 정한다.",
+     "on_fail": "자리가 흐리면 앞뒤 낱말의 품사부터 적는다."
+    },
+    {
+     "step": "첫 문장 연결어 뒤 절이 완전한지 성분을 센다.",
+     "on_fail": "빈 자리가 있으면 관계사, 없으면 접속사 자리다."
+    },
+    {
+     "step": "대동사는 받는 앞 술부와 주어 수를 대 본다.",
+     "on_fail": "받는 말이 흐리면 대동사 자리에 앞 술부를 넣어 읽어 본다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GRAMMAR"
+  },
+  {
+   "item_id": "M2109#29",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "verdict": "correct",
+     "why_correct": "밑줄 ①의 자리를 지배하는 것은 뒤 절의 성분이 비어 있는가다. which the best is recognized and the rest are overlooked 에서 정동사는 is recognized 와 are overlooked 둘이고 각각 the best · the rest 라는 주어를 갖췄으며, 둘 다 수동이라 목적어 자리도 없다. 곧 which 가 메울 명사 자리가 하나도 없으므로, 선행사 performance showcases 를 '그 안에서'로 받는 in which(= where)여야 한다. 곧 틀린 자리는 ① 이다.",
+     "confirmed_at": {
+      "note": "and 로 이어진 두 절을 모두 세어야 한다 — 앞 절만 보고 the best 를 which 의 선행사 취급하면 성분이 빈 것처럼 착각하게 된다",
+      "sentence_index": [
+       1
+      ]
+     }
+    },
+    {
+     "n": 2,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "why_tempting": "바로 왼쪽 명사에 끌려 복수로 고치고 싶다.",
+     "how_to_reject": "주어 핵은 단수 The provision 이고 뒤는 다 전치사구다."
+    },
+    {
+     "n": 3,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "why_tempting": "뒤가 명사라 형용사로 고치고 싶다.",
+     "how_to_reject": "생략된 동명사구를 꾸미는 자리라 부사가 맞다."
+    },
+    {
+     "n": 4,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "why_tempting": "as 뒤에 명사나 to부정사가 와야 할 듯하다.",
+     "how_to_reject": "as 는 전치사이고 뒤에 목적어가 붙어 동명사가 맞다."
+    },
+    {
+     "n": 5,
+     "trap": "받을 말 없이 잇기",
+     "verdict": "distractor",
+     "why_tempting": "바로 앞 who 와 앞 절 단수 꼴에 끌려 does 로 고치고 싶다.",
+     "how_to_reject": "선행사 those 가 복수라 대동사도 복수 꼴이 맞다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GRAMMAR"
+  },
+  {
+   "item_id": "M2206#29",
+   "field": "design_intent",
+   "value": "주어와 동사 사이에 긴 동격구를 넣고, 등위접속사의 앞 짝을 세 줄 앞에 두어 멀리 떨어뜨렸다. 밑줄 근처만 보면 다섯 자리가 모두 자연스럽게 들리게 만들었다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GRAMMAR"
+  },
+  {
+   "item_id": "M2206#29",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "문장의 진짜 동사부터 찾고, 밑줄 앞뒤로 그 자리에 올 꼴을 정한다.",
+     "on_fail": "수식어·삽입구를 괄호로 지우고 남은 주어와 동사를 다시 센다."
+    },
+    {
+     "step": "밑줄 앞뒤를 보고 각 자리가 소유격·동사·관계부사·수동태·병렬 꼴 중 무엇인지 정한다.",
+     "on_fail": "자리가 흐리면 앞뒤 낱말의 품사부터 적는다."
+    },
+    {
+     "step": "where 뒤 절이 완전한지 성분을 센다.",
+     "on_fail": "빈 자리가 있으면 관계대명사 자리다."
+    },
+    {
+     "step": "and 뒤 밑줄은 짝의 다른 쪽을 멀리 앞에서 찾아 꼴을 맞춘다.",
+     "on_fail": "짝이 흐리면 같은 꼴(to부정사 등)을 앞 문장에서 찾는다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GRAMMAR"
+  },
+  {
+   "item_id": "M2206#29",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "받을 말 없이 잇기",
+     "verdict": "distractor",
+     "lure_quote": "gave humans ① their first formal method",
+     "why_tempting": "뒤 단수 명사에 끌려 its 로 고치고 싶다.",
+     "how_to_reject": "소유격이 받는 말은 복수 humans 라 수가 맞다."
+    },
+    {
+     "n": 2,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "why_tempting": "바로 왼쪽 복수 명사에 끌려 are 로 고치고 싶다.",
+     "how_to_reject": "주어는 단수 Stonehenge 이고 콤마 사이는 동격구다."
+    },
+    {
+     "n": 3,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "why_tempting": "선행사가 명사라 which 로 고치고 싶다.",
+     "how_to_reject": "뒤 절이 완전해 관계부사가 맞다."
+    },
+    {
+     "n": 4,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "lure_quote": "The stones may even have ④ been used to predict eclipses.",
+     "why_tempting": "능동 완료와 꼴이 같아 보여 흔들린다.",
+     "how_to_reject": "돌은 쓰인 쪽이고 목적어가 없어 완료 수동이 맞다."
+    },
+    {
+     "n": 5,
+     "verdict": "correct",
+     "why_correct": "밑줄 ⑤의 자리를 지배하는 것은 and 가 무엇과 무엇을 잇는가다. the ability of the human mind to see behind immediate appearances and ⑤ discovers deeper meanings in events 에서 and 앞 항은 ability 를 꾸미는 to see 이므로, 뒤 항도 같은 자격의 (to) discover 여야 한다. 게다가 이 문장의 정동사는 앞쪽 bears silent testimony 하나뿐이고 접속사가 없어, discovers 라는 정동사를 놓으면 절이 둘이 된다. 곧 틀린 자리는 ⑤ 이다.",
+     "confirmed_at": {
+      "note": "and 의 앞 항이 세 어절 앞(to see)에 있어 밑줄 왼쪽의 appearances 를 짝으로 오인하기 쉽게 배치돼 있다",
+      "sentence_index": [
+       5
+      ]
+     }
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GRAMMAR"
+  },
+  {
+   "item_id": "M2209#29",
+   "field": "design_intent",
+   "value": "내용을 풀 수 있는 명사 뒤에 관계사를 두고 뒤 절을 성분이 다 찬 완전한 절로 만들었다. 관계대명사가 들어갈 빈 자리가 있는지 세는지 가린다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GRAMMAR"
+  },
+  {
+   "item_id": "M2209#29",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "문장의 진짜 동사부터 찾고, 밑줄 앞뒤로 그 자리에 올 꼴을 정한다.",
+     "on_fail": "수식어·삽입구를 괄호로 지우고 남은 주어와 동사를 다시 센다."
+    },
+    {
+     "step": "밑줄 앞뒤를 보고 각 자리가 동사·대명사·관계사·보어·분사 중 무엇인지 정한다.",
+     "on_fail": "자리가 흐리면 앞뒤 낱말의 품사부터 적는다."
+    },
+    {
+     "step": "which 뒤 절에 주어·동사·목적어가 다 찼는지 센다.",
+     "on_fail": "빈 자리가 없으면 내용을 푸는 접속사 자리인지 본다."
+    },
+    {
+     "step": "나머지 밑줄도 그 자리 규칙에 맞는지 하나씩 대 본다.",
+     "on_fail": "맞는지 흐리면 반대 꼴로 바꿔 넣어 본다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GRAMMAR"
+  },
+  {
+   "item_id": "M2209#29",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "verdict": "distractor",
+     "how_to_reject": "주어 핵은 단수 commonality 라 단수 동사가 맞다.",
+     "trap": "겉모양으로 낚기",
+     "why_tempting": "바로 앞 복수 interests 에 끌려 are 로 고치고 싶다."
+    },
+    {
+     "n": 2,
+     "verdict": "distractor",
+     "how_to_reject": "it 은 주어 prey 를 받지만 쫓는 쪽은 predator 라 재귀형이 아니다.",
+     "trap": "받을 말 없이 잇기",
+     "why_tempting": "재귀대명사가 와야 할 듯하다."
+    },
+    {
+     "n": 3,
+     "trap": "완전절 앞 which(동격 that 자리)",
+     "verdict": "correct",
+     "why_correct": "인용에서 'those who receive the signal will be better off believing it' 이 believing의 목적어 it까지 갖춘 완전한 절이라는 점이 ③ 자리의 which와 맞물린다. guarantees의 내용을 풀어 주는 동격 절이므로 which → that으로 고쳐야 한다.",
+     "confirmed_at": {
+      "note": "입력 choices 필드는 밑줄 낱말이 아니라 다음 밑줄 직전까지의 지문 조각을 담고 있어(각주 잔여 포함) 선지 표시용으로 쓰면 안 된다. 실제 선지는 각 원문자 바로 뒤 밑줄 어구다 — 보고에 기록.",
+      "sentence_index": [
+       5
+      ]
+     }
+    },
+    {
+     "n": 4,
+     "verdict": "distractor",
+     "how_to_reject": "keep 의 보어가 수동이 된 꼴이라 형용사가 맞다.",
+     "trap": "겉모양으로 낚기",
+     "why_tempting": "형용사를 부사로 고치고 싶다."
+    },
+    {
+     "n": 5,
+     "verdict": "distractor",
+     "how_to_reject": "정보는 전달되는 쪽이라 수동 과거분사가 맞다.",
+     "trap": "겉모양으로 낚기",
+     "why_tempting": "능동 -ing 꼴이 맞아 보인다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GRAMMAR"
+  },
+  {
+   "item_id": "M2306#29",
+   "field": "design_intent",
+   "value": "밑줄을 한 문장 건너 하나씩 두어 뜻으로만 읽으면 다 자연스럽게 들리게 했다. 명사 뒤 -ing 와 관계사 뒤 명사구를 함께 두어 꼴 암기만으로는 갈리지 않게 설계했다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GRAMMAR"
+  },
+  {
+   "item_id": "M2306#29",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "문장의 진짜 동사부터 찾고, 밑줄 앞뒤로 그 자리에 올 꼴을 정한다.",
+     "on_fail": "수식어·삽입구를 괄호로 지우고 남은 주어와 동사를 다시 센다."
+    },
+    {
+     "step": "밑줄 앞뒤를 보고 각 자리가 대명사·분사·관계사·분사구문·목적격보어 중 무엇인지 정한다.",
+     "on_fail": "자리가 흐리면 앞뒤 낱말의 품사부터 적는다."
+    },
+    {
+     "step": "which 뒤 절에 빈 자리가 있는지 센다.",
+     "on_fail": "뒤에 명사구만 있으면 절이 성립하는지 본다."
+    },
+    {
+     "step": "목적격보어 자리는 앞 동사가 원형을 받는지 to부정사를 받는지 대 본다.",
+     "on_fail": "동사 짝이 흐리면 make·let 과 같은 무리인지 떠올린다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GRAMMAR"
+  },
+  {
+   "item_id": "M2306#29",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "받을 말 없이 잇기",
+     "verdict": "distractor",
+     "why_tempting": "바로 왼쪽 명사에 끌려 받을 말이 흐리다.",
+     "how_to_reject": "or 로 잇는 복수 communities and interactions 를 받아 those 가 맞다."
+    },
+    {
+     "n": 2,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "lure_quote": "The processes ② governing them differ in complexity and speed.",
+     "why_tempting": "명사 바로 뒤라 동사 자리처럼 보인다.",
+     "how_to_reject": "진짜 동사는 뒤의 differ 라 꾸미는 분사가 맞다."
+    },
+    {
+     "n": 3,
+     "verdict": "correct",
+     "why_correct": "밑줄 ③의 자리를 지배하는 것은 뒤 절에 빈 명사 자리가 있는가다. which rhythmic time extends to hundreds of years 에서 정동사는 extends 하나이고 그 주어가 rhythmic time 이라 주어 자리가 이미 찼고, 목적어나 전치사의 목적어 자리도 비어 있지 않다. 그러므로 명사 자리를 메우는 which 는 설 수 없고, 선행사 others 와 rhythmic time 사이의 소유 관계를 잇는 whose 여야 한다. 곧 틀린 자리는 ③ 이다.",
+     "confirmed_at": {
+      "note": "같은 문장 앞쪽 systems that turn over in minutes 에서는 that 뒤에 주어가 없다 — 두 관계절을 나란히 놓아 성분 결손 유무를 대조하게 만든 배치다",
+      "sentence_index": [
+       4
+      ]
+     }
+    },
+    {
+     "n": 4,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "why_tempting": "정동사가 빠진 군더더기처럼 보인다.",
+     "how_to_reject": "절에 동사가 이미 있어 독립분사구문이 맞다."
+    },
+    {
+     "n": 5,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "lure_quote": "Safe passages, for example, enable migratory species ⑤ to survive.",
+     "why_tempting": "enable 을 사역동사처럼 다뤄 원형으로 고치고 싶다.",
+     "how_to_reject": "enable 은 목적격보어로 to부정사를 받는다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GRAMMAR"
+  },
+  {
+   "item_id": "M2309#29",
+   "field": "design_intent",
+   "value": "동사원형으로 문장을 시작해 명령문처럼 보이게 했지만, 뒤에 진짜 동사가 따로 있어 앞 덩이 전체가 주어가 된다. 그 주어 자리에 맞는 꼴인지 가린다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GRAMMAR"
+  },
+  {
+   "item_id": "M2309#29",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "문장의 진짜 동사부터 찾고, 밑줄 앞뒤로 그 자리에 올 꼴을 정한다.",
+     "on_fail": "수식어·삽입구를 괄호로 지우고 남은 주어와 동사를 다시 센다."
+    },
+    {
+     "step": "밑줄 앞뒤를 보고 각 자리가 동사·주어·관계사·접속사 중 무엇인지 정한다.",
+     "on_fail": "자리가 흐리면 앞뒤 낱말의 품사부터 적는다."
+    },
+    {
+     "step": "that 뒤 절의 빈 자리와 동사 수를 선행사에 맞춘다.",
+     "on_fail": "선행사가 흐리면 동사 꼴로 정한다."
+    },
+    {
+     "step": "or 로 이어진 밑줄은 짝의 다른 쪽을 찾아 꼴을 맞춘다.",
+     "on_fail": "짝이 흐리면 when to 뒤 원형을 찾는다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GRAMMAR"
+  },
+  {
+   "item_id": "M2309#29",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "verdict": "distractor",
+     "how_to_reject": "행동은 평가받는 쪽이고 may 뒤라 원형 be 가 맞다.",
+     "trap": "겉모양으로 낚기",
+     "why_tempting": "조동사 뒤 be 꼴이 어색해 보인다."
+    },
+    {
+     "n": 2,
+     "trap": "정동사 부재",
+     "verdict": "correct",
+     "why_correct": "인용의 'requires' 가 이 문장의 정동사라는 점이 ② 자리의 Learn과 맞물린다. 정동사가 따로 있으니 Learn은 주어 자리에 있고, 동사원형은 주어가 될 수 없으므로 Learn → Learning으로 고쳐야 한다.",
+     "confirmed_at": {
+      "note": "입력 choices 필드는 밑줄 낱말이 아니라 다음 밑줄 직전까지의 지문 조각을 담고 있어(각주 잔여 포함) 선지 표시용으로 쓰면 안 된다. 실제 선지는 각 원문자 바로 뒤 밑줄 어구다 — 보고에 기록.",
+      "sentence_index": [
+       3
+      ]
+     }
+    },
+    {
+     "n": 3,
+     "verdict": "distractor",
+     "how_to_reject": "or 가 rely 와 have 를 잇는 짝이라 원형이 맞다.",
+     "trap": "덩이 가르기",
+     "why_tempting": "have 가 짝 없이 떠 있는 듯 보인다."
+    },
+    {
+     "n": 4,
+     "verdict": "distractor",
+     "how_to_reject": "복수 선행사를 받는 주격 관계사이고 동사도 복수라 맞다.",
+     "trap": "겉모양으로 낚기",
+     "why_tempting": "that 이 접속사인지 헷갈린다."
+    },
+    {
+     "n": 5,
+     "verdict": "distractor",
+     "how_to_reject": "decide 의 목적어인 「whether + to부정사」 꼴이라 맞다.",
+     "trap": "겉모양으로 낚기",
+     "why_tempting": "whether 뒤 to부정사가 어색해 보인다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GRAMMAR"
+  },
+  {
+   "item_id": "M2406#29",
+   "field": "design_intent",
+   "value": "목적격 관계사가 생략된 절을 셋 붙여 그 안 동사가 문장 동사처럼 보이게 하고, 정작 진짜 동사 자리에는 다른 꼴을 두었다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GRAMMAR"
+  },
+  {
+   "item_id": "M2406#29",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "문장의 진짜 동사부터 찾고, 밑줄 앞뒤로 그 자리에 올 꼴을 정한다.",
+     "on_fail": "수식어·삽입구를 괄호로 지우고 남은 주어와 동사를 다시 센다."
+    },
+    {
+     "step": "밑줄 앞뒤를 보고 각 자리가 대명사·to부정사·동사·전치사·분사 중 무엇인지 정한다.",
+     "on_fail": "자리가 흐리면 앞뒤 낱말의 품사부터 적는다."
+    },
+    {
+     "step": "in which 뒤 절이 완전한지 확인한다.",
+     "on_fail": "빈 자리가 있으면 전치사 없는 관계사 자리다."
+    },
+    {
+     "step": "나머지 밑줄도 그 자리 규칙에 맞는지 하나씩 대 본다.",
+     "on_fail": "맞는지 흐리면 반대 꼴로 바꿔 넣어 본다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GRAMMAR"
+  },
+  {
+   "item_id": "M2406#29",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "verdict": "distractor",
+     "how_to_reject": "복수 Dorothy and her three friends 를 받아 수가 맞다.",
+     "trap": "받을 말 없이 잇기",
+     "why_tempting": "them 이 받는 말이 흐리다."
+    },
+    {
+     "n": 2,
+     "verdict": "distractor",
+     "how_to_reject": "명사 power 를 뒤에서 꾸미는 to부정사라 맞다.",
+     "trap": "겉모양으로 낚기",
+     "why_tempting": "power 뒤 to 가 어색해 보인다."
+    },
+    {
+     "n": 3,
+     "trap": "정동사 부재",
+     "verdict": "correct",
+     "why_correct": "인용의 'the Tin Man dreams of' 가 수식절이라 문장 동사가 아니라는 점과 그 뒤 'being attributes' 가 유일한 술어 자리라는 점이 맞물린다. 주어가 and로 묶인 복수이므로 being → are로 고쳐야 한다.",
+     "confirmed_at": {
+      "note": "입력 choices 필드는 밑줄 낱말이 아니라 다음 밑줄 직전까지의 지문 조각을 담고 있어(각주 잔여 포함) 선지 표시용으로 쓰면 안 된다. 실제 선지는 각 원문자 바로 뒤 밑줄 어구다 — 보고에 기록. ②의 이전 why_tempting 이 원문 the power to fulfill 을 power of fulfilling 으로 잘못 인용했던 것은 부정형 발문 규칙에 따라 why_tempting 을 지우고 원문 그대로 배제 근거를 썼다.",
+      "sentence_index": [
+       6
+      ]
+     }
+    },
+    {
+     "n": 4,
+     "verdict": "distractor",
+     "how_to_reject": "뒤 절이 완전해 「전치사 + 관계사」 꼴이 맞다.",
+     "trap": "겉모양으로 낚기",
+     "why_tempting": "which 앞 전치사가 군더더기처럼 보인다."
+    },
+    {
+     "n": 5,
+     "verdict": "distractor",
+     "how_to_reject": "여정은 동기 부여된 쪽이라 꾸미는 과거분사가 맞다.",
+     "trap": "겉모양으로 낚기",
+     "why_tempting": "-ed 꼴이 동사처럼 보인다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GRAMMAR"
+  },
+  {
+   "item_id": "M2506#29",
+   "field": "design_intent",
+   "value": "앞 절에서 힌트 없이 치르는 시험을 말한 뒤, 대조되는 시험 설명에서 학생을 주어로 두고 능동 꼴을 놓았다. 학생이 힌트를 주는 쪽인지 받는 쪽인지 대 보게 한다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GRAMMAR"
+  },
+  {
+   "item_id": "M2506#29",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "문장의 진짜 동사부터 찾고, 밑줄 앞뒤로 그 자리에 올 꼴을 정한다.",
+     "on_fail": "수식어·삽입구를 괄호로 지우고 남은 주어와 동사를 다시 센다."
+    },
+    {
+     "step": "밑줄 앞뒤를 보고 각 자리가 동사·관계부사·대명사·동명사 중 무엇인지 정한다.",
+     "on_fail": "자리가 흐리면 앞뒤 낱말의 품사부터 적는다."
+    },
+    {
+     "step": "where 뒤 절이 완전한지 성분을 센다.",
+     "on_fail": "빈 자리가 있으면 관계대명사 자리다."
+    },
+    {
+     "step": "대조되는 앞 절(힌트 없이)과 짝을 맞춰 학생이 받는 쪽인지 가른다.",
+     "on_fail": "태가 흐리면 동사 뒤 목적어가 있는지 본다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GRAMMAR"
+  },
+  {
+   "item_id": "M2506#29",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "verdict": "distractor",
+     "how_to_reject": "주어는 단수 불가산 명사라 3인칭 단수가 맞다.",
+     "trap": "겉모양으로 낚기",
+     "why_tempting": "복수 동사로 고치고 싶다."
+    },
+    {
+     "n": 2,
+     "trap": "의미상 태·지시 대상",
+     "verdict": "correct",
+     "why_correct": "인용의 'students' 가 힌트를 받는 쪽이라는 점이 ② 자리의 'give' 와 맞물린다. 같은 [6] 앞부분의 'without prompting' 과 대비되므로 학생은 힌트를 주는 사람이 아니라 받는 사람이고, give → are given으로 고쳐야 한다.",
+     "confirmed_at": {
+      "note": "입력 choices 필드는 밑줄 낱말이 아니라 다음 밑줄 직전까지의 지문 조각을 담고 있어(각주 잔여 포함) 선지 표시용으로 쓰면 안 된다. 실제 선지는 각 원문자 바로 뒤 밑줄 어구다 — 보고에 기록. 이전 why_correct 의 '같은 절의 they 와 충돌' 근거는 판정 근거가 아니어서 삭제하고, 힌트를 받는 쪽이라 수동이어야 한다는 점으로 바꿨다.",
+      "sentence_index": [
+       6
+      ]
+     }
+    },
+    {
+     "n": 3,
+     "verdict": "distractor",
+     "how_to_reject": "뒤 절이 완전해 관계부사가 맞다.",
+     "trap": "겉모양으로 낚기",
+     "why_tempting": "관계대명사로 고치고 싶다."
+    },
+    {
+     "n": 4,
+     "verdict": "distractor",
+     "how_to_reject": "앞의 복수 answers 를 받아 수가 맞다.",
+     "trap": "받을 말 없이 잇기",
+     "why_tempting": "them 이 받을 말이 흐리다."
+    },
+    {
+     "n": 5,
+     "verdict": "distractor",
+     "how_to_reject": "a barrier to 의 to 는 전치사라 동명사가 맞다.",
+     "trap": "겉모양으로 낚기",
+     "why_tempting": "to 뒤라 원형이 와야 할 듯하다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GRAMMAR"
+  },
+  {
+   "item_id": "M2509#29",
+   "field": "design_intent",
+   "value": "여러 선행사 뒤에 소유격 관계사를 놓아, 뒤 낱말을 명사로 읽으면 뜻이 통하는 듯하게 만들었다. 실제로는 그 낱말이 동사구라 관계사 뒤 절에 주어가 비는지 확인하게 한다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GRAMMAR"
+  },
+  {
+   "item_id": "M2509#29",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "문장의 진짜 동사부터 찾고, 밑줄 앞뒤로 그 자리에 올 꼴을 정한다.",
+     "on_fail": "수식어·삽입구를 괄호로 지우고 남은 주어와 동사를 다시 센다."
+    },
+    {
+     "step": "밑줄 앞뒤를 보고 각 자리가 분사·부사·동사·관계사 중 무엇인지 정한다.",
+     "on_fail": "자리가 흐리면 앞뒤 낱말의 품사부터 적는다."
+    },
+    {
+     "step": "관계사 뒤 절에서 result 가 명사인지 동사인지 보고 빈 주어를 센다.",
+     "on_fail": "from 이 붙으면 동사구로 읽는다."
+    },
+    {
+     "step": "and 로 이어진 밑줄은 짝의 다른 쪽 동사와 시제를 맞춘다.",
+     "on_fail": "짝이 흐리면 같은 주어를 쓰는 동사를 찾는다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GRAMMAR"
+  },
+  {
+   "item_id": "M2509#29",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "verdict": "distractor",
+     "how_to_reject": "사람은 고용된 쪽이라 꾸미는 과거분사가 맞다.",
+     "trap": "겉모양으로 낚기",
+     "why_tempting": "-ed 꼴이 동사처럼 보인다."
+    },
+    {
+     "n": 2,
+     "verdict": "distractor",
+     "how_to_reject": "과거분사를 꾸미는 자리라 부사가 맞다.",
+     "trap": "겉모양으로 낚기",
+     "why_tempting": "형용사로 고치고 싶다."
+    },
+    {
+     "n": 3,
+     "verdict": "distractor",
+     "how_to_reject": "주어 핵 sections 가 복수이고 내몰리는 쪽이라 복수 수동이 맞다.",
+     "trap": "겉모양으로 낚기",
+     "why_tempting": "단수 동사로 고치고 싶다."
+    },
+    {
+     "n": 4,
+     "verdict": "distractor",
+     "how_to_reject": "and 가 provided 와 잇는 짝이라 과거시제 동사가 맞다.",
+     "trap": "덩이 가르기",
+     "why_tempting": "-ed 꼴이 분사처럼 보인다."
+    },
+    {
+     "n": 5,
+     "trap": "주어 빠진 절 앞 소유격 whose",
+     "verdict": "correct",
+     "why_correct": "인용에서 'result from' 이 동사구이고 그 앞 주어가 비어 있다는 점이 ⑤ 자리의 whose와 맞물린다. 소유격으로는 주어를 채울 수 없으므로 whose → which/that으로 고쳐야 한다.",
+     "confirmed_at": {
+      "note": "입력 choices 필드는 밑줄 낱말이 아니라 다음 밑줄 직전까지의 지문 조각을 담고 있어(각주 잔여 포함) 선지 표시용으로 쓰면 안 된다. 실제 선지는 각 원문자 바로 뒤 밑줄 어구다 — 보고에 기록. 이전 why_correct 의 선행사 인용이 'mise'로 잘렸던 것을 원문 misery 그대로 고쳤다.",
+      "sentence_index": [
+       6
+      ]
+     }
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GRAMMAR"
+  },
+  {
+   "item_id": "M2606#29",
+   "field": "design_intent",
+   "value": "가목적어 구문을 한 덩어리로 굳혀 그 뒤를 동사가 올 자리로 느끼게 했다. 사역·지각동사 원형 규칙과 가목적어 구문을 섞어 원형 꼴을 그럴듯하게 만든다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GRAMMAR"
+  },
+  {
+   "item_id": "M2606#29",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "문장의 진짜 동사부터 찾고, 밑줄 앞뒤로 그 자리에 올 꼴을 정한다.",
+     "on_fail": "수식어·삽입구를 괄호로 지우고 남은 주어와 동사를 다시 센다."
+    },
+    {
+     "step": "밑줄 앞뒤를 보고 각 자리가 동사·보어·to부정사·분사 중 무엇인지 정한다.",
+     "on_fail": "자리가 흐리면 앞뒤 낱말의 품사부터 적는다."
+    },
+    {
+     "step": "make it easier for us 뒤에 진주어 꼴이 오는지 확인한다.",
+     "on_fail": "사역동사 목적격보어로 읽혔으면 it 이 가목적어인지 다시 본다."
+    },
+    {
+     "step": "나머지 밑줄도 그 자리 규칙에 맞는지 하나씩 대 본다.",
+     "on_fail": "맞는지 흐리면 반대 꼴로 바꿔 넣어 본다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GRAMMAR"
+  },
+  {
+   "item_id": "M2606#29",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "why_tempting": "바로 왼쪽 단수 명사에 끌려 is 로 고치고 싶다.",
+     "how_to_reject": "주어는 복수 Changes 이고 in 구는 전치사구다."
+    },
+    {
+     "n": 2,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "lure_quote": "in making the fictional environment more ② real",
+     "why_tempting": "동사 뒤라 부사가 맞아 보인다.",
+     "how_to_reject": "make 의 보어 자리라 형용사가 맞다."
+    },
+    {
+     "n": 3,
+     "verdict": "correct",
+     "why_correct": "밑줄 ③의 자리를 지배하는 것은 make 가 사역동사가 아니라 가목적어 it 을 받는 구조라는 점이다. 'Such closeness and familiarity make it easier for us ③ perceive the imaginary story to be a real one' 에서 make 의 목적어는 it 이고 목적격보어는 형용사 easier 다. 사역의 원형부정사는 목적어가 곧 행위자일 때만 오는데 여기서 목적어는 it 이고, for us 는 뒤 to부정사의 의미상 주어를 표시하는 전치사구다. 가목적어 it 이 실제로 받는 것은 to부정사구이므로 to perceive 여야 한다. 곧 틀린 자리는 ③ 이다.",
+     "confirmed_at": {
+      "note": "「학습자가 미끄러지는 자리」 앞에 make 가 있어 사역동사 + 원형부정사(make us perceive)로 읽히고, for us 의 us 를 make 의 목적어로 잘못 잡으면 원형이 옳아 보인다.",
+      "sentence_index": [
+       6
+      ]
+     }
+    },
+    {
+     "n": 4,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "why_tempting": "동사가 빠진 듯 보여 are 를 넣고 싶다.",
+     "how_to_reject": "절의 동사는 이미 있고 settings 를 꾸미는 과거분사가 맞다."
+    },
+    {
+     "n": 5,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "why_tempting": "능동으로 읽으면 -ing 꼴이 맞아 보인다.",
+     "how_to_reject": "폭력은 떼어내지는 쪽이라 수동 꼴이 맞다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GRAMMAR"
+  },
+  {
+   "item_id": "M2609#29",
+   "field": "design_intent",
+   "value": "인용부호 명사 뒤에 콤마와 관계사를 붙여 계속적 용법처럼 보이게 했다. 뒤 절에 빈 자리가 없는데도 우리말로 옮기면 뜻이 통해 버리게 만들었다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GRAMMAR"
+  },
+  {
+   "item_id": "M2609#29",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "문장의 진짜 동사부터 찾고, 밑줄 앞뒤로 그 자리에 올 꼴을 정한다.",
+     "on_fail": "수식어·삽입구를 괄호로 지우고 남은 주어와 동사를 다시 센다."
+    },
+    {
+     "step": "밑줄 앞뒤를 보고 각 자리가 분사·관계사·보어·동사·소유격 중 무엇인지 정한다.",
+     "on_fail": "자리가 흐리면 앞뒤 낱말의 품사부터 적는다."
+    },
+    {
+     "step": "which 뒤 절에 주어·목적어 빈 자리가 있는지 센다.",
+     "on_fail": "빈 자리가 없으면 관계사가 들어갈 수 없다."
+    },
+    {
+     "step": "동사 수가 걸린 밑줄은 선행사와 주어를 찾아 단수·복수를 대 본다.",
+     "on_fail": "선행사가 흐리면 and 로 묶인 명사를 통째로 본다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GRAMMAR"
+  },
+  {
+   "item_id": "M2609#29",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "why_tempting": "문두 -ed 꼴이 동사처럼 보여 -ing 가 맞아 보인다.",
+     "how_to_reject": "꿀은 불리는 쪽이라 수동 분사가 맞다."
+    },
+    {
+     "n": 2,
+     "verdict": "correct",
+     "why_correct": "밑줄 ②의 자리를 지배하는 것은 뒤 절에 빈 명사 자리가 있는가다. 'which honeys from various sources are blended together' 는 주어(honeys from various sources)와 수동태 동사(are blended)가 다 있고 together 까지 붙어, 관계대명사 which 가 대신 메울 자리가 하나도 없다. 선행사 'blended honey' 는 그 섞임이 일어나는 틀에 해당하므로 전치사를 앞세운 in which(=where)가 되어야 한다. 곧 틀린 자리는 ② 이다.",
+     "confirmed_at": {
+      "note": "「학습자가 미끄러지는 자리」 콤마 뒤 which 라 계속적 용법으로 보이고, 뒤에 '여러 출처의 꿀이 섞인다' 는 설명이 이어져 의미가 매끄럽게 연결되므로 절이 완전한지를 세지 않고 넘긴다.",
+      "sentence_index": [
+       4
+      ]
+     }
+    },
+    {
+     "n": 3,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "lure_quote": "some consumers find the darker honeys too ③ strong",
+     "why_tempting": "find 를 꾸미는 부사로 읽힌다.",
+     "how_to_reject": "find 의 목적격보어 자리라 형용사가 맞다."
+    },
+    {
+     "n": 4,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "why_tempting": "두 명사를 한 집단으로 묶어 단수 동사로 고치고 싶다.",
+     "how_to_reject": "선행사가 and 로 묶인 복수라 복수 동사가 맞다."
+    },
+    {
+     "n": 5,
+     "trap": "받을 말 없이 잇기",
+     "verdict": "distractor",
+     "lure_quote": "and ⑤ its mild flavour and taste have become familiar",
+     "why_tempting": "단수 its 와 복수 동사가 어긋나 보인다.",
+     "how_to_reject": "its 는 단수 Clover 를 받고 동사는 and 로 묶인 복수 주어를 받는다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GRAMMAR"
+  },
+  {
+   "item_id": "M2706#29",
+   "field": "design_intent",
+   "value": "선행사 바로 뒤에 what 을 두고 그 뒤 절의 주어를 비웠다. 나머지는 낯설어 보여도 구조상 맞는 자리(갈라진 수동태·목적의 to부정사·문두 분사구문·소유격)로 채웠다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GRAMMAR"
+  },
+  {
+   "item_id": "M2706#29",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "문장의 진짜 동사부터 찾고, 밑줄 앞뒤로 그 자리에 올 꼴을 정한다.",
+     "on_fail": "수식어·삽입구를 괄호로 지우고 남은 주어와 동사를 다시 센다."
+    },
+    {
+     "step": "밑줄 앞뒤를 보고 각 자리가 부사·관계사·to부정사·분사·소유격 중 무엇인지 정한다.",
+     "on_fail": "자리가 흐리면 앞뒤 낱말의 품사부터 적는다."
+    },
+    {
+     "step": "관계사 뒤 절의 빈 주어와 앞 선행사가 있는지 확인한다.",
+     "on_fail": "선행사가 있으면 what 이 아니라 that·which 자리다."
+    },
+    {
+     "step": "나머지 밑줄도 그 자리 규칙에 맞는지 하나씩 대 본다.",
+     "on_fail": "맞는지 흐리면 반대 꼴로 바꿔 넣어 본다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GRAMMAR"
+  },
+  {
+   "item_id": "M2706#29",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "verdict": "distractor",
+     "how_to_reject": "부사를 걷어 내면 수동 꼴이 남고 옷은 만들어진 쪽이라 맞다.",
+     "trap": "겉모양으로 낚기",
+     "why_tempting": "부사가 be 와 분사 사이에 끼어 어색해 보인다."
+    },
+    {
+     "n": 2,
+     "trap": "선행사 있는 자리의 what(관계사 선택)",
+     "verdict": "correct",
+     "why_correct": "인용의 'styles ② what were' 에서 선행사 styles와 주어가 빠진 절 'were more elaborate' 가 함께 있다는 점이 ② 자리의 what과 맞물린다. 선행사를 받는 which/that으로 고쳐야 하므로 틀린 자리는 ②이다.",
+     "confirmed_at": {
+      "note": "입력 choices 필드는 밑줄 낱말이 아니라 다음 밑줄 직전까지의 지문 조각을 담고 있어(각주 잔여 포함) 선지 표시용으로 쓰면 안 된다. 실제 선지는 각 원문자 바로 뒤 밑줄 어구다 — 보고에 기록. ①의 이전 why_tempting(단독 과거시제 운운)은 부정형 발문 규칙에 따라 삭제하고 배제 근거만 남겼다.",
+      "sentence_index": [
+       3
+      ]
+     }
+    },
+    {
+     "n": 3,
+     "verdict": "distractor",
+     "how_to_reject": "동사는 이미 찼고 목적을 나타내는 to부정사라 맞다.",
+     "trap": "겉모양으로 낚기",
+     "why_tempting": "to 꼴이 동사 자리처럼 보인다."
+    },
+    {
+     "n": 4,
+     "verdict": "distractor",
+     "how_to_reject": "주절 주어가 허용되는 쪽이라 과거분사구문이 맞다.",
+     "trap": "겉모양으로 낚기",
+     "why_tempting": "문두 -ed 꼴이 능동이어야 할 듯하다."
+    },
+    {
+     "n": 5,
+     "verdict": "distractor",
+     "how_to_reject": "복수 upperclass styles 를 받는 소유격이라 수와 격이 맞다.",
+     "trap": "받을 말 없이 잇기",
+     "why_tempting": "their 가 받을 말이 흐리다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GRAMMAR"
+  },
+  {
+   "item_id": "type-report:R-GRAMMAR",
+   "field": "recurring_traps",
+   "value": [
+    {
+     "trap": "겉모양으로 낚기",
+     "count": 73,
+     "signature": "밑줄 앞뒤만 보면 어긋나 보이는 맞는 꼴(분사·부사·관계사·대동사)이나, 바로 왼쪽 명사에 끌린 수 일치로 낚는다. 문장의 진짜 동사부터 찾고 그 자리에 올 꼴을 정하면 걸러진다."
+    },
+    {
+     "trap": "기타",
+     "count": 16,
+     "signature": "한 번씩만 나온 갖가지 어법 자리다. 밑줄 앞뒤를 보고 그 자리에 올 꼴을 정하는 같은 걸음으로 가른다."
+    },
+    {
+     "trap": "받을 말 없이 잇기",
+     "count": 11,
+     "signature": "밑줄 대명사가 받을 앞말을 놓치고 가까운 명사에 수·격을 맞춘다. 밑줄 대명사가 받을 앞말과 수·성이 맞는지 본다."
+    },
+    {
+     "trap": "덩이 가르기",
+     "count": 5,
+     "signature": "짝 구문에서 짝이 아닌 말에 꼴을 맞춘다. 짝의 다른 쪽을 찾아 틀이 맞는지 가른다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GRAMMAR"
+  }
+ ]
+}

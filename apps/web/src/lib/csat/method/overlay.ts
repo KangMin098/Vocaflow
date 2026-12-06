@@ -51,3 +51,12 @@ export const ACTIVE_OVERLAY: OverlayEntry[] = parseOverlay(builtOverlay)
 export function analysisWithOverlay<T extends object>(itemId: string, original: T): T {
   return withOverlay(itemId, original as unknown as Record<string, unknown>, ACTIVE_OVERLAY) as unknown as T
 }
+
+/** 유형 보고 overlay 키 — 평가원(kice · grade 0) 보고만 덮는다. 문항 id 와 겹치지 않는다. */
+export const typeReportOverlayId = (typeId: string) => `type-report:${typeId}`
+
+/** 유형 보고 한 행을 활성 overlay 로 덮어 읽는다(평가원 보고만 — 다른 집합은 원본 그대로). */
+export function typeReportWithOverlay<T extends object>(typeId: string, original: T, scope: { organizer: string; grade: number } = { organizer: 'kice', grade: 0 }): T {
+  if (scope.organizer !== 'kice' || scope.grade !== 0) return original
+  return withOverlay(typeReportOverlayId(typeId), original as unknown as Record<string, unknown>, ACTIVE_OVERLAY) as unknown as T
+}

@@ -13,6 +13,7 @@ import { track } from '@/lib/analytics/client'
 import { TRAP_GLOSS } from '@/lib/csat/understanding-check'
 
 import styles from './theater.module.css'
+import { trapLabel } from '@/lib/csat/method/lure-names'
 
 const CIRCLED = ['', '①', '②', '③', '④', '⑤']
 
@@ -60,7 +61,7 @@ function PairGroup({ kind, pairs, compared, onCompared, carry }: { kind: 'same' 
               <b>
                 이 문항 {CIRCLED[p.choice] ?? p.choice} ↔ <Link href={`/csat/item/${p.otherSlug}${carry ? `?${carry.slice(1)}` : ''}`}>{p.otherLabel}</Link> {CIRCLED[p.otherChoice] ?? p.otherChoice}
               </b>{' '}
-              · {p.trap}
+              · {trapLabel(p.trap)}
               {TRAP_GLOSS[p.trap] ? ` (${TRAP_GLOSS[p.trap]})` : ''}
             </p>
             <p className="break-keep">{p.note}</p>

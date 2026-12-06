@@ -88,7 +88,8 @@ describe('drillBias — 두 신호의 문턱이 다르다', () => {
 
   it('기록이 두꺼우면 되풀이해 놓친 수법을 넘긴다', () => {
     expect(thick.enough).toBe(true)
-    expect(drillBias(thick, [])?.weak).toEqual(['무관'])
+    // 옛 이름 기록은 원장 오답 갈래로 읽힌다(함정 이름 한 벌)
+    expect(drillBias(thick, [])?.weak).toEqual(['지문 밖에서 끌어오기'])
   })
 
   it('넘길 것이 없으면 null — 편향 없는 뽑기와 같아야 한다', () => {

@@ -1,0 +1,1995 @@
+{
+ "version": "overlay-ledger-v2.2",
+ "entries": [
+  {
+   "item_id": "2014B#30",
+   "field": "design_intent",
+   "value": "생애를 시간 줄로 쓰다가 이집트 체류 중의 병을 귀국 뒤 자리에 회고하듯 놓았다. 사건은 두고 때 성분 하나만 바꾼 선지를 서술 순서로 믿는지 가른다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-FACT"
+  },
+  {
+   "item_id": "2014B#30",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "선지마다 때·곳·행동 중 대 볼 값의 종류를 고른다.",
+     "on_fail": "값이 둘 이상이면 때 값부터 표시한다."
+    },
+    {
+     "step": "원문 사건을 시간 줄로 세우고 병에 걸린 때가 이집트 체류 중인지 귀국 뒤인지 가른다.",
+     "on_fail": "서술 순서와 사건 순서가 다르면 때 표지(during 등)만 따로 본다."
+    },
+    {
+     "step": "나머지 선지를 때·곳·행동으로 쪼개 원문 자리에 대고 같은지 가른다.",
+     "on_fail": "한 성분이라도 다르면 그 선지를 표시해 둔다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-FACT"
+  },
+  {
+   "item_id": "2014B#30",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 5,
+     "trap": "반대 진술",
+     "verdict": "correct",
+     "why_correct": "10번 문장의 'During his stay in Egypt'가 선지의 '이집트에서 프랑스로 돌아온 후'와 시점 성분에서 충돌한다. 'contracted a strange illness'↔'이상한 병에 걸렸다'는 같아, 바뀐 성분은 시점 하나뿐이다.",
+     "confirmed_at": {
+      "note": "8번 문장 Having returned to France 는 연구 시작 시점이며 병의 시점이 아니다. 원장 결함(선지4 설명의 추출 잔여 언급·억지 유인)은 V14에 맞춰 오답 trap/why_tempting 제거로 해소.",
+      "sentence_index": [
+       10
+      ]
+     }
+    },
+    {
+     "n": 1,
+     "verdict": "distractor",
+     "how_to_reject": "1번 문장 국적·직업 자리에 대면 둘 다 같아 참이다.",
+     "trap": "한 성분 바꾸기",
+     "why_tempting": "국적과 직업 두 값이 한꺼번에 나와 하나가 틀렸을 것 같다."
+    },
+    {
+     "n": 2,
+     "verdict": "distractor",
+     "how_to_reject": "4번 문장에 부정과 그 이유(재단사의 아들)가 같은 쪽으로 있어 참이다.",
+     "trap": "방향·극성 뒤집기",
+     "why_tempting": "장교가 되지 못했다는 부정 표지가 있어 뒤집힌 듯 보인다."
+    },
+    {
+     "n": 3,
+     "verdict": "distractor",
+     "how_to_reject": "6번 문장 almost 자리에 대면 뻔했다로 같아 참이다.",
+     "trap": "한 성분 바꾸기",
+     "why_tempting": "목숨을 잃을 뻔했다는 말이 실제 죽음처럼 읽힌다."
+    },
+    {
+     "n": 4,
+     "verdict": "distractor",
+     "how_to_reject": "9번 문장에서 이론이 그에게 명성을 준 관계가 선지와 같아 참이다.",
+     "trap": "한 성분 바꾸기",
+     "why_tempting": "이론이 주어인 문장을 사람이 주어인 선지로 옮겨 달라 보인다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-FACT"
+  },
+  {
+   "item_id": "2015#24",
+   "field": "design_intent",
+   "value": "유럽 여행이라는 사건과 주로라는 말은 그대로 두고 수단 성분 하나만 바꿨다. 사건만 확인하고 수단을 대지 않는지 가른다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-FACT"
+  },
+  {
+   "item_id": "2015#24",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "선지마다 때·곳·행동·수단 중 대 볼 값을 고른다.",
+     "on_fail": "행동 말고 어떻게 했는지 말이 있으면 그것을 표시한다."
+    },
+    {
+     "step": "여행 선지의 수단을 3번째 문장 같은 자리에 대 걸어서인지 마차인지 가른다.",
+     "on_fail": "주로 같은 겹친 낱말에 끌리면 그 뒤 수단 낱말만 다시 본다."
+    },
+    {
+     "step": "나머지 선지를 원문 문장 순서대로 하나씩 대 같은지 가른다.",
+     "on_fail": "자리를 못 찾으면 선지 순서가 문장 순서임을 이용한다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-FACT"
+  },
+  {
+   "item_id": "2015#24",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 3,
+     "trap": "반대 진술",
+     "verdict": "correct",
+     "why_correct": "선지의 '젊은 시절'은 'As a young man', '유럽을 여행하였다'는 'traveled around Europe', '주로'는 'largely'와 각각 맞지만, '마차로'만은 'on foot'(걸어서)와 어긋난다. 바뀐 성분이 수단 하나뿐이라 이 선지만 지문과 일치하지 않는다.",
+     "confirmed_at": {
+      "note": "수단 어구 largely on foot 한 곳에서 확정. 발문은 추출본에서 '…것은?'이 잘렸으나 '일치하지 않는'까지로 부정형임이 분명하다.",
+      "sentence_index": [
+       3
+      ]
+     }
+    },
+    {
+     "n": 1,
+     "verdict": "distractor",
+     "how_to_reject": "1번째 문장 앞의 18세기가 그 시대를 받으므로 같아 참이다.",
+     "trap": "받을 말 없이 잇기",
+     "why_tempting": "그 시대가 몇 세기인지 선지가 따로 말해 원문에 없어 보인다."
+    },
+    {
+     "n": 2,
+     "verdict": "distractor",
+     "how_to_reject": "정원사의 아들이라는 성분 자체는 2번째 문장과 같아 참이다.",
+     "trap": "부분을 전체로 올리기",
+     "why_tempting": "원문에 아버지 이야기가 더 있어 선지가 빠뜨린 것 같다."
+    },
+    {
+     "n": 4,
+     "verdict": "distractor",
+     "how_to_reject": "5번째 문장 a number of 자리에 대면 뜻이 같아 참이다.",
+     "trap": "겉모양으로 낚기",
+     "why_tempting": "다수의·원예 같은 옮긴 말이 원문 낱말과 달라 보인다."
+    },
+    {
+     "n": 5,
+     "verdict": "distractor",
+     "how_to_reject": "6번째 문장 where 앞의 England 를 받아 같아 참이다.",
+     "trap": "한 성분 바꾸기",
+     "why_tempting": "정착한 곳이 문장 끝 관계절에 숨어 다른 곳 같다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-FACT"
+  },
+  {
+   "item_id": "2016#25",
+   "field": "design_intent",
+   "value": "작품과 그린 행위는 두고 곳 성분(적진 한가운데)을 멀리 떨어진 곳으로 뒤집었다. 공격 상황을 상식으로 채워 안전한 곳이었으리라 읽는지 가른다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-FACT"
+  },
+  {
+   "item_id": "2016#25",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "선지마다 때·곳·행동 중 대 볼 값을 고른다.",
+     "on_fail": "곳 말이 있는 선지를 먼저 표시한다."
+    },
+    {
+     "step": "곳 선지를 10번 문장 같은 자리에 대고 적진 한가운데인지 멀리인지 가른다.",
+     "on_fail": "상식으로 짐작이 들면 원문 전치사구만 다시 읽는다."
+    },
+    {
+     "step": "나머지 선지를 원문 자리에 하나씩 대 같은지 가른다.",
+     "on_fail": "수치가 있으면 수치와 대상을 함께 댄다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-FACT"
+  },
+  {
+   "item_id": "2016#25",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "verdict": "distractor",
+     "confirmed_at": {
+      "sentence_index": [
+       1
+      ]
+     },
+     "how_to_reject": "1번 문장 국적·직업 자리에 대면 같아 참이다.",
+     "trap": "한 성분 바꾸기",
+     "why_tempting": "첫 문장 그대로라 너무 쉬워 의심이 간다."
+    },
+    {
+     "n": 2,
+     "verdict": "distractor",
+     "confirmed_at": {
+      "sentence_index": [
+       2
+      ]
+     },
+     "how_to_reject": "2번 문장 일생 대부분을 지낸 곳 자리에 대면 같아 참이다.",
+     "trap": "지문 밖에서 끌어오기",
+     "why_tempting": "출생지가 다른 곳이라 평생 그곳에 산 게 아닐 것 같다."
+    },
+    {
+     "n": 3,
+     "verdict": "distractor",
+     "confirmed_at": {
+      "sentence_index": [
+       6
+      ]
+     },
+     "how_to_reject": "6번 문장 기간·대상 자리에 대면 같아 참이다.",
+     "trap": "한 성분 바꾸기",
+     "why_tempting": "7년이라는 숫자가 바뀐 값처럼 보인다."
+    },
+    {
+     "n": 4,
+     "verdict": "correct",
+     "why_correct": "[10]의 'the garden in which he painted the Satyr' 는 선지의 'Satyr를 그렸다' 와 맞지만, 'in the middle of the enemy’s camp' 는 선지의 '적진과 멀리 떨어진 곳에서' 와 반대다. 바뀐 성분은 위치 표현 하나다.",
+     "confirmed_at": {
+      "note": "[10] 한 문장에서 바뀐 성분이 확정된다",
+      "sentence_index": [
+       10
+      ]
+     }
+    },
+    {
+     "n": 5,
+     "verdict": "distractor",
+     "confirmed_at": {
+      "sentence_index": [
+       11
+      ]
+     },
+     "how_to_reject": "11번 문장 나이와 전해진다는 표현까지 같아 참이다.",
+     "trap": "겉모양으로 낚기",
+     "why_tempting": "전해진다는 말이 확실하지 않아 어긋나 보인다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-FACT"
+  },
+  {
+   "item_id": "2017#25",
+   "field": "design_intent",
+   "value": "책 제목과 집필 행위는 두고 문두 공저자 성분을 단독으로 바꿨다. 앞 전치사구를 건너뛰고 주어·동사만 읽는지 가른다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-FACT"
+  },
+  {
+   "item_id": "2017#25",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "선지마다 누가·무엇·곳 중 대 볼 값을 고른다.",
+     "on_fail": "단독으로 같은 함께한 사람 말을 표시한다."
+    },
+    {
+     "step": "자서전 선지를 9번 문장에 대고 문두 함께한 사람이 있는지 가른다.",
+     "on_fail": "주어·동사만 봤다면 문장 맨 앞 구를 다시 읽는다."
+    },
+    {
+     "step": "나머지 선지를 원문 자리에 하나씩 대 같은지 가른다.",
+     "on_fail": "생략된 말이 있으면 뜻이 어긋나는지만 본다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-FACT"
+  },
+  {
+   "item_id": "2017#25",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "verdict": "distractor",
+     "confirmed_at": {
+      "sentence_index": [
+       2
+      ]
+     },
+     "how_to_reject": "2번 문장 near 자리에 대면 근교와 같아 참이다.",
+     "trap": "겉모양으로 낚기",
+     "why_tempting": "근교라는 옮긴 말이 원문과 달라 보인다."
+    },
+    {
+     "n": 2,
+     "verdict": "distractor",
+     "confirmed_at": {
+      "sentence_index": [
+       4
+      ]
+     },
+     "how_to_reject": "4번 문장 대학 안 학교라 공부한 곳 성분이 같아 참이다.",
+     "trap": "부분을 전체로 올리기",
+     "why_tempting": "선지가 영화 학교를 빼 범위가 달라 보인다."
+    },
+    {
+     "n": 3,
+     "verdict": "distractor",
+     "confirmed_at": {
+      "sentence_index": [
+       6
+      ]
+     },
+     "how_to_reject": "6번 문장 이주 뒤에 영화를 계속 만든 차례가 같아 참이다.",
+     "trap": "한 성분 바꾸기",
+     "why_tempting": "이주 뒤 일이 앞뒤가 바뀐 듯 보인다."
+    },
+    {
+     "n": 4,
+     "verdict": "distractor",
+     "confirmed_at": {
+      "sentence_index": [
+       8
+      ]
+     },
+     "how_to_reject": "8번 문장 감독도 그가 했다는 절이 받쳐 같아 참이다.",
+     "trap": "한 성분 바꾸기",
+     "why_tempting": "감독상 수상 주체가 영화인지 사람인지 헷갈린다."
+    },
+    {
+     "n": 5,
+     "verdict": "correct",
+     "why_correct": "[9]의 'Forman wrote his autobiography, Turnaround: A Memoir' 는 선지의 'Turnaround: A Memoir를 … 집필했다' 와 맞지만, 문두 'With Jan Novák' 는 선지의 '단독으로' 와 어긋난다. 바뀐 성분은 공동 행위자 한 자리다.",
+     "confirmed_at": {
+      "note": "[9] 한 문장에서 바뀐 성분이 확정된다",
+      "sentence_index": [
+       9
+      ]
+     }
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-FACT"
+  },
+  {
+   "item_id": "2019#26",
+   "field": "design_intent",
+   "value": "같은 제목이 여러 번 겹치고 영화화 문장은 제목 대신 같은 이름이라는 구를 쓴다. 제목만 눈으로 찾다 그 구를 건너뛰는지 가른다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-FACT"
+  },
+  {
+   "item_id": "2019#26",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "선지마다 때·곳·무엇 중 대 볼 값을 고른다.",
+     "on_fail": "제목·지명이 겹치면 어느 쪽인지 표시한다."
+    },
+    {
+     "step": "영화화 선지를 7번 문장에 대고 영화 제목이 원작과 같은지 가른다.",
+     "on_fail": "제목이 안 보이면 같은 이름을 뜻하는 구를 찾는다."
+    },
+    {
+     "step": "나머지 선지를 원문 자리에 하나씩 대 같은지 가른다.",
+     "on_fail": "태어난 곳과 산 곳이 다르면 동사에 붙은 곳만 본다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-FACT"
+  },
+  {
+   "item_id": "2019#26",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "lure_quote": "she purchased an orange grove in Cross Creek, Florida",
+     "why_tempting": "뒤에 플로리다 이야기가 많아 그곳 출신 같다.",
+     "how_to_reject": "첫 문장 born 에 붙은 곳 자리에 대면 같아 참이다."
+    },
+    {
+     "n": 2,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "lure_quote": "one of her stories appeared in The Washington Post",
+     "why_tempting": "신문 이름이 겹쳐 실린 것이 무엇인지 헷갈린다.",
+     "how_to_reject": "2번째 문장 실린 것의 주어가 이야기라 선지와 같아 참이다."
+    },
+    {
+     "n": 3,
+     "trap": "부분을 전체로 올리기",
+     "verdict": "distractor",
+     "why_tempting": "기자와 작가 두 일을 함께 말해 하나만 맞을 것 같다.",
+     "how_to_reject": "3번째 문장 졸업 뒤 두 일을 동시에 한 성분이 같아 참이다."
+    },
+    {
+     "n": 4,
+     "verdict": "correct",
+     "why_correct": "지문 7번 문장 'Later, in 1946, The Yearling was made into a film of the same name.' 은 was made into a film 으로 선지 ④의 '영화화되었다' 를 그대로 인정하되, 제목에 대해서는 of the same name 이라고 적어 소설과 영화의 제목이 같다고 지정한다. 선지가 갈아 끼운 성분은 '다른 제목으로' 라는 한 구뿐이고, same 과 '다른' 이 정면으로 부딪친다.",
+     "confirmed_at": {
+      "note": "영화화 사실 자체는 지문에 있고 연도(1946)도 맞아 확인이 끝났다고 느낀다. 제목 정보가 of the same name 이라는 구로만 적혀 있어 제목 문자열을 눈으로 찾는 방식으로는 걸리지 않는다.",
+      "sentence_index": [
+       7
+      ]
+     }
+    },
+    {
+     "n": 5,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "lure_quote": "Rawlings passed away in 1953",
+     "why_tempting": "주립 공원이 된 것이 상식 밖 이야기 같다.",
+     "how_to_reject": "마지막 문장 그 땅이 공원이 된 자리에 대면 같아 참이다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-FACT"
+  },
+  {
+   "item_id": "2020#26",
+   "field": "design_intent",
+   "value": "아이 수를 세는 대상은 두고 결과 명사(불운)를 행운으로 뒤집었다. 앞 문장 관습과 함께 읽어 세지 않는 이유를 대는지 가른다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-FACT"
+  },
+  {
+   "item_id": "2020#26",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "선지마다 누가·무엇·결과 중 대 볼 값을 고른다.",
+     "on_fail": "믿는다 같은 결과 말을 표시한다."
+    },
+    {
+     "step": "결과 선지를 8번 문장에 대고 긍정·부정 방향을 먼저 가른다.",
+     "on_fail": "겹친 낱말에 끌리면 결과 명사의 뜻만 다시 본다."
+    },
+    {
+     "step": "나머지 선지를 원문 자리에 하나씩 대 같은지 가른다.",
+     "on_fail": "옮긴 말은 뜻이 같은지로 본다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-FACT"
+  },
+  {
+   "item_id": "2020#26",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "verdict": "distractor",
+     "confirmed_at": {
+      "sentence_index": [
+       1
+      ]
+     },
+     "how_to_reject": "1번 문장 primarily 자리에 대면 같아 참이다.",
+     "trap": "겉모양으로 낚기",
+     "why_tempting": "주로라는 옮긴 말이 원문과 달라 보인다."
+    },
+    {
+     "n": 2,
+     "verdict": "distractor",
+     "confirmed_at": {
+      "sentence_index": [
+       3
+      ]
+     },
+     "how_to_reject": "3번 문장 소 관련 용어 자리에 대면 같아 참이다.",
+     "trap": "지문 밖에서 끌어오기",
+     "why_tempting": "소 용어는 상식처럼 들려 지문 밖 같다."
+    },
+    {
+     "n": 3,
+     "verdict": "distractor",
+     "confirmed_at": {
+      "sentence_index": [
+       4
+      ]
+     },
+     "how_to_reject": "4번 문장 기르는 소 이름으로 불리길 원한다와 같아 참이다.",
+     "trap": "한 성분 바꾸기",
+     "why_tempting": "자기 이름 대신 소 이름이라 주체가 바뀐 것 같다."
+    },
+    {
+     "n": 4,
+     "verdict": "distractor",
+     "confirmed_at": {
+      "sentence_index": [
+       5
+      ]
+     },
+     "how_to_reject": "5번 문장 최상급 자리에 대면 같아 참이다.",
+     "trap": "부분을 전체로 올리기",
+     "why_tempting": "가장 일반적이라는 범위 말이 과해 보인다."
+    },
+    {
+     "n": 5,
+     "verdict": "correct",
+     "why_correct": "[8]의 'counting the number of children one has' 는 선지의 '어린 자녀의 수를 세는 것' 과 대응하지만, 'could result in misfortune' 은 선지의 '행운을 가져온다고 믿는다' 와 반대다. 바뀐 성분은 결과 명사 misfortune 하나다.",
+     "confirmed_at": {
+      "note": "[8] 한 문장에서 바뀐 성분이 확정된다",
+      "sentence_index": [
+       8
+      ]
+     }
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-FACT"
+  },
+  {
+   "item_id": "2021#26",
+   "field": "design_intent",
+   "value": "은퇴 뒤라는 때와 쓰기는 살리고 병렬 두 항 중 가르치기만 하지 않았다로 지웠다. 반쯤 맞는 진술에서 부정 한 자리를 대는지 가른다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-FACT"
+  },
+  {
+   "item_id": "2021#26",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "선지마다 때·행동 중 대 볼 값을 고른다.",
+     "on_fail": "두 행동이 묶여 있으면 따로 표시한다."
+    },
+    {
+     "step": "은퇴 선지를 9번 문장에 대고 두 행동의 긍정·부정 방향을 하나씩 가른다.",
+     "on_fail": "한 항만 맞으면 나머지 항을 다시 댄다."
+    },
+    {
+     "step": "나머지 선지를 원문 자리에 하나씩 대 같은지 가른다.",
+     "on_fail": "여러 값이 나열되면 선지 말이 붙은 문장을 고른다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-FACT"
+  },
+  {
+   "item_id": "2021#26",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "verdict": "distractor",
+     "confirmed_at": {
+      "sentence_index": [
+       1
+      ]
+     },
+     "how_to_reject": "1번 문장 그 가운데 한 명 자리에 대면 같아 참이다.",
+     "trap": "부분을 전체로 올리기",
+     "why_tempting": "가장 영향력 있는 이라는 최상급이 과해 보인다."
+    },
+    {
+     "n": 2,
+     "verdict": "distractor",
+     "confirmed_at": {
+      "sentence_index": [
+       3
+      ]
+     },
+     "how_to_reject": "3번 문장이 대부분을 시카고로 한정해 같아 참이다.",
+     "trap": "지문 밖에서 끌어오기",
+     "why_tempting": "여러 대학이 나열돼 한 곳이 대부분일 것 같지 않다."
+    },
+    {
+     "n": 3,
+     "verdict": "distractor",
+     "confirmed_at": {
+      "sentence_index": [
+       4
+      ]
+     },
+     "how_to_reject": "4번 문장 주체가 학생들이라 선지와 같아 참이다.",
+     "trap": "한 성분 바꾸기",
+     "why_tempting": "노벨상을 받은 주체가 그인지 학생인지 헷갈린다."
+    },
+    {
+     "n": 4,
+     "verdict": "distractor",
+     "confirmed_at": {
+      "sentence_index": [
+       5
+      ]
+     },
+     "how_to_reject": "5번 문장 저자라는 성분이 같아 참이다.",
+     "trap": "겉모양으로 낚기",
+     "why_tempting": "긴 책 제목이 그대로라 오히려 의심이 간다."
+    },
+    {
+     "n": 5,
+     "verdict": "correct",
+     "why_correct": "[9]의 'After retiring in 1952' 는 선지의 '은퇴 후에는' 과, 'writing' 은 '글 쓰는 일' 과 맞지만, 'remained active in teaching' 은 선지의 '가르치는 일은 하지 않고' 와 반대다. 병렬 두 항 중 한 항의 극성만 바뀌었다.",
+     "confirmed_at": {
+      "note": "[9] 한 문장에서 바뀐 성분이 확정된다",
+      "sentence_index": [
+       9
+      ]
+     }
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-FACT"
+  },
+  {
+   "item_id": "2022#26",
+   "field": "design_intent",
+   "value": "앞 절(건축이 주된 관심)은 살리고 but 뒤 술어의 not 하나를 뒤집어 포기했다로 바꿨다. 앞 절만 보고 뒤 절 부정을 놓치는지 가른다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-FACT"
+  },
+  {
+   "item_id": "2022#26",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "선지마다 누가·무엇·곳 중 대 볼 값을 고른다.",
+     "on_fail": "두 절이 이어지면 따로 표시한다."
+    },
+    {
+     "step": "그림 선지를 6번 문장에 대고 but 뒤 술어의 긍정·부정 방향을 가른다.",
+     "on_fail": "앞 절이 맞아도 뒤 절 not 을 다시 본다."
+    },
+    {
+     "step": "나머지 선지를 원문 자리에 하나씩 대 같은지 가른다.",
+     "on_fail": "생략된 말은 뜻을 바꾸는지만 본다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-FACT"
+  },
+  {
+   "item_id": "2022#26",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "verdict": "distractor",
+     "confirmed_at": {
+      "sentence_index": [
+       3
+      ]
+     },
+     "how_to_reject": "3번 문장 그가 조수로 일한 주체·행동이 같아 참이다.",
+     "trap": "한 성분 바꾸기",
+     "why_tempting": "조수였다는 관계가 뒤바뀐 듯 보인다."
+    },
+    {
+     "n": 2,
+     "verdict": "distractor",
+     "confirmed_at": {
+      "sentence_index": [
+       4
+      ]
+     },
+     "how_to_reject": "4번 문장 곳·대상·양식 자리에 대면 같아 참이다.",
+     "trap": "한 성분 바꾸기",
+     "why_tempting": "곳·대상·양식 값이 많아 하나는 틀렸을 것 같다."
+    },
+    {
+     "n": 3,
+     "verdict": "correct",
+     "why_correct": "[6]의 'Architecture became his main interest' 는 선지의 '건축에 주된 관심을 갖게 되면서' 와 대응하지만, 'but he did not give up painting' 은 선지의 '그림 그리기를 포기했다' 와 극성이 반대다. 바뀐 성분은 술어의 not 하나다.",
+     "confirmed_at": {
+      "note": "[6] 한 문장에서 바뀐 성분이 확정된다",
+      "sentence_index": [
+       6
+      ]
+     }
+    },
+    {
+     "n": 4,
+     "verdict": "distractor",
+     "confirmed_at": {
+      "sentence_index": [
+       7
+      ]
+     },
+     "how_to_reject": "7번 문장 renewal 자리에 대면 같아 참이다.",
+     "trap": "겉모양으로 낚기",
+     "why_tempting": "재개발이라는 옮긴 말이 원문과 달라 보인다."
+    },
+    {
+     "n": 5,
+     "verdict": "distractor",
+     "confirmed_at": {
+      "sentence_index": [
+       10
+      ]
+     },
+     "how_to_reject": "10번 문장 영향을 끼친 성분이 같아 참이다.",
+     "trap": "부분을 전체로 올리기",
+     "why_tempting": "선지가 몇 세기 동안을 빼 범위가 달라 보인다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-FACT"
+  },
+  {
+   "item_id": "2024#26",
+   "field": "design_intent",
+   "value": "학위 취득과 취직을 and then 하나로 이었고 선지는 두 사건을 두고 차례만 뒤집는다. 사건이 있는지만 보는지, 잇는 말의 방향까지 보는지 가른다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-FACT"
+  },
+  {
+   "item_id": "2024#26",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "선지마다 때·차례 말이 있는지 보고 대 볼 값을 고른다.",
+     "on_fail": "전에·후에 같은 말을 표시한다."
+    },
+    {
+     "step": "원문 4번 문장 사건을 시간 줄로 세우고 학위와 취직의 앞뒤를 가른다.",
+     "on_fail": "두 사건만 찾았다면 잇는 말의 방향을 다시 본다."
+    },
+    {
+     "step": "나머지 선지를 원문 자리에 하나씩 대 같은지 가른다.",
+     "on_fail": "연도가 있으면 행동과 함께 댄다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-FACT"
+  },
+  {
+   "item_id": "2024#26",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "verdict": "distractor",
+     "how_to_reject": "3번 문장 어린 시절·농장 자리에 대면 같아 참이다.",
+     "trap": "한 성분 바꾸기",
+     "why_tempting": "어린 시절이라는 때가 다른 시기 같다."
+    },
+    {
+     "n": 2,
+     "verdict": "correct",
+     "why_correct": "선지 ②의 '박사 학위를 받기 전에' 가 4번 문장의 'and then'(학위 다음에)을 뒤집은 성분이다. doctoral degree ↔ 박사 학위, took a job at Bell Labs ↔ Bell Labs에서 일했다는 그대로다.",
+     "confirmed_at": {
+      "note": "선후를 정하는 and then 이 두 사건 사이에 있다",
+      "sentence_index": [
+       4
+      ]
+     }
+    },
+    {
+     "n": 3,
+     "verdict": "distractor",
+     "how_to_reject": "6번 문장 연도와 제안 행동이 같아 참이다.",
+     "trap": "부분을 전체로 올리기",
+     "why_tempting": "공동 연구자가 빠져 혼자 한 일처럼 보인다."
+    },
+    {
+     "n": 4,
+     "verdict": "distractor",
+     "how_to_reject": "8번 문장 연도·상 이름 자리에 대면 같아 참이다.",
+     "trap": "한 성분 바꾸기",
+     "why_tempting": "연도가 바뀐 값처럼 보인다."
+    },
+    {
+     "n": 5,
+     "verdict": "distractor",
+     "how_to_reject": "9번 문장 involved 자리에 대면 같아 참이다.",
+     "trap": "겉모양으로 낚기",
+     "why_tempting": "관여했다는 옮긴 말이 원문과 달라 보인다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-FACT"
+  },
+  {
+   "item_id": "2025#26",
+   "field": "design_intent",
+   "value": "사망 때를 연도 없이 앞 사건 기준 상대 표현으로만 적었고 선지는 간격만 늘렸다. 상대 때 표현을 햇수로 바꿔 대는지 가른다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-FACT"
+  },
+  {
+   "item_id": "2025#26",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "선지마다 때·곳·행동 중 대 볼 값을 고른다.",
+     "on_fail": "몇 년 뒤 같은 간격 말을 표시한다."
+    },
+    {
+     "step": "사망 선지를 8번 문장 시간 줄에 세우고 마지막 방송과의 간격을 가른다.",
+     "on_fail": "연도가 없으면 다음 해 같은 표현을 햇수로 바꾼다."
+    },
+    {
+     "step": "나머지 선지를 원문 자리에 하나씩 대 같은지 가른다.",
+     "on_fail": "대명사가 있으면 받는 말을 찾아 댄다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-FACT"
+  },
+  {
+   "item_id": "2025#26",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "verdict": "distractor",
+     "how_to_reject": "2번 문장 태어난 곳 자리에 대면 같아 참이다.",
+     "trap": "한 성분 바꾸기",
+     "why_tempting": "태어난 곳 값이 바뀐 듯 보인다."
+    },
+    {
+     "n": 2,
+     "verdict": "distractor",
+     "how_to_reject": "3번 문장 its 가 그 대학을 받아 같아 참이다.",
+     "trap": "받을 말 없이 잇기",
+     "why_tempting": "야구팀이 누구의 팀인지 원문에 안 보인다."
+    },
+    {
+     "n": 3,
+     "verdict": "distractor",
+     "how_to_reject": "5번 문장 첫 방문자 자리에 대면 같아 참이다.",
+     "trap": "부분을 전체로 올리기",
+     "why_tempting": "첫 미국인이라는 말이 과해 보인다."
+    },
+    {
+     "n": 4,
+     "verdict": "correct",
+     "why_correct": "선지 ④의 '3년 뒤' 가 8번 문장의 'the following year'(1년 뒤)를 바꾼 성분이다. last live broadcast ↔ 마지막 생방송, died ↔ 사망하였다는 그대로 남아 있다.",
+     "confirmed_at": {
+      "note": "기준 연도 2016과 상대 표현이 한 문장에 있다",
+      "sentence_index": [
+       8
+      ]
+     }
+    },
+    {
+     "n": 5,
+     "verdict": "distractor",
+     "how_to_reject": "10번 문장 수상 사실 성분이 같아 참이다.",
+     "trap": "부분을 전체로 올리기",
+     "why_tempting": "세 분야 수상을 하나로 줄여 달라 보인다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-FACT"
+  },
+  {
+   "item_id": "2026#26",
+   "field": "design_intent",
+   "value": "두 상을 and 로 잇고 앞 상에만 연도를 붙였으며 선지는 뒤 상의 때 하나만 바꿨다. 한 해 뒤라는 말을 읽어 두 상을 다른 해로 가르는지 본다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-FACT"
+  },
+  {
+   "item_id": "2026#26",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "선지마다 때·무엇 중 대 볼 값을 고른다.",
+     "on_fail": "상 이름이 둘이면 각각의 때를 표시한다."
+    },
+    {
+     "step": "수상 선지를 5번 문장 시간 줄에 세우고 두 상의 해를 따로 가른다.",
+     "on_fail": "연도가 하나뿐이면 한 해 뒤 같은 상대 표현을 찾는다."
+    },
+    {
+     "step": "나머지 선지를 원문 자리에 하나씩 대 같은지 가른다.",
+     "on_fail": "연도가 둘이면 어느 행동에 붙었는지 본다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-FACT"
+  },
+  {
+   "item_id": "2026#26",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "verdict": "distractor",
+     "how_to_reject": "2번 문장 태어난 곳 자리에 대면 같아 참이다.",
+     "trap": "한 성분 바꾸기",
+     "why_tempting": "태어난 곳 값이 바뀐 듯 보인다."
+    },
+    {
+     "n": 2,
+     "verdict": "distractor",
+     "how_to_reject": "3번 문장 학위에 붙은 연도 자리에 대면 같아 참이다.",
+     "trap": "한 성분 바꾸기",
+     "why_tempting": "같은 문장의 다른 연도와 섞여 보인다."
+    },
+    {
+     "n": 3,
+     "verdict": "correct",
+     "why_correct": "선지 ③의 '1952년에 ... Morrison Award를 수상했다' 부분이 5번 문장의 'a year later, the Morrison Award' 와 맞서는 자리다. 바뀐 성분은 Morrison Award 의 수상 시점 하나이고, Borden Award·1952·수상이라는 나머지 성분은 지문과 같다.",
+     "confirmed_at": {
+      "note": "a year later 의 기준은 같은 문장 앞의 In 1952",
+      "sentence_index": [
+       5
+      ]
+     }
+    },
+    {
+     "n": 4,
+     "verdict": "distractor",
+     "how_to_reject": "6번 문장 번역 언어 나열이 같은 뜻이라 참이다.",
+     "trap": "부분을 전체로 올리기",
+     "why_tempting": "언어 넷을 여러 언어로 묶어 달라 보인다."
+    },
+    {
+     "n": 5,
+     "verdict": "distractor",
+     "how_to_reject": "7번 문장 두 무리 모두 받쳐 참이다.",
+     "trap": "부분을 전체로 올리기",
+     "why_tempting": "두 학생 무리를 한꺼번에 말해 과해 보인다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-FACT"
+  },
+  {
+   "item_id": "M1809#25",
+   "field": "design_intent",
+   "value": "유입 방식과 곳은 두고 때 전치사(뒤)를 이전으로 바꿨다. 사건이 맞으면 때도 맞다고 넘기는지 가른다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-FACT"
+  },
+  {
+   "item_id": "M1809#25",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "선지마다 때·곳·행동 중 대 볼 값을 고른다.",
+     "on_fail": "이전·이후 말을 표시한다."
+    },
+    {
+     "step": "유입 선지를 6번 문장 시간 줄에 세우고 전쟁 앞인지 뒤인지 가른다.",
+     "on_fail": "곳만 확인했다면 때 전치사를 다시 본다."
+    },
+    {
+     "step": "나머지 선지를 원문 자리에 하나씩 대 같은지 가른다.",
+     "on_fail": "수치는 어느 시기 값인지 함께 댄다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-FACT"
+  },
+  {
+   "item_id": "M1809#25",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "verdict": "distractor",
+     "confirmed_at": {
+      "sentence_index": [
+       1
+      ]
+     },
+     "how_to_reject": "1번 문장 머리·눈 자리에 대면 같아 참이다.",
+     "trap": "한 성분 바꾸기",
+     "why_tempting": "생김새 값이 둘이라 하나는 틀렸을 것 같다."
+    },
+    {
+     "n": 2,
+     "verdict": "distractor",
+     "confirmed_at": {
+      "sentence_index": [
+       3
+      ]
+     },
+     "how_to_reject": "3번 문장 usually 까지 같아 참이다.",
+     "trap": "부분을 전체로 올리기",
+     "why_tempting": "일반적으로라는 말이 범위를 넓힌 듯 보인다."
+    },
+    {
+     "n": 3,
+     "verdict": "distractor",
+     "confirmed_at": {
+      "sentence_index": [
+       4
+      ]
+     },
+     "how_to_reject": "4번 문장 알에서 나올 때 길이 자리에 대면 같아 참이다.",
+     "trap": "한 성분 바꾸기",
+     "why_tempting": "다 자란 길이와 달라 수치가 바뀐 것 같다."
+    },
+    {
+     "n": 4,
+     "verdict": "correct",
+     "why_correct": "[6]의 'accidentally brought into Guam' 은 선지의 'Guam으로 우연히 유입되었다' 와 맞지만, 'Shortly after World War Ⅱ' 는 선지의 '제2차 세계 대전 이전에' 와 반대다. 바뀐 성분은 시간 전치사 after 하나다.",
+     "confirmed_at": {
+      "note": "[6] 한 문장에서 바뀐 성분이 확정된다",
+      "sentence_index": [
+       6
+      ]
+     }
+    },
+    {
+     "n": 5,
+     "verdict": "distractor",
+     "confirmed_at": {
+      "sentence_index": [
+       7
+      ]
+     },
+     "how_to_reject": "7번 문장 그 섬 먹이 사슬 꼭대기와 같아 참이다.",
+     "trap": "부분을 전체로 올리기",
+     "why_tempting": "최상위라는 말이 과해 보인다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-FACT"
+  },
+  {
+   "item_id": "M2006#26",
+   "field": "design_intent",
+   "value": "두 지명은 두고 둘 중 하나와 비슷하다는 or 를 합친 크기로 바꿨다. 지명이 맞으면 관계도 맞다고 넘기는지 접속사 하나로 가른다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-FACT"
+  },
+  {
+   "item_id": "M2006#26",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "선지마다 곳·무엇 중 대 볼 값을 고른다.",
+     "on_fail": "와·또는 같은 잇는 말을 표시한다."
+    },
+    {
+     "step": "크기 선지를 2번 문장에 대고 or 가 합인지 하나인지 가른다.",
+     "on_fail": "지명만 확인했다면 잇는 말을 다시 본다."
+    },
+    {
+     "step": "나머지 선지를 원문 자리에 하나씩 대 같은지 가른다.",
+     "on_fail": "대명사가 있으면 받는 말을 찾아 댄다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-FACT"
+  },
+  {
+   "item_id": "M2006#26",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "verdict": "distractor",
+     "confirmed_at": {
+      "sentence_index": [
+       1,
+       2
+      ]
+     },
+     "how_to_reject": "2번 문장이 그 땅을 받아 같아 참이다.",
+     "trap": "받을 말 없이 잇기",
+     "why_tempting": "그 땅이 무엇인지 첫 문장만으로는 안 보인다."
+    },
+    {
+     "n": 2,
+     "verdict": "correct",
+     "why_correct": "[2]의 'Ireland or Nova Scotia' 는 선지의 'Ireland와 Nova Scotia' 와 지명은 같지만, or 는 둘 중 어느 하나의 크기라는 뜻이어서 선지의 '합친 크기이다' 와 어긋난다. 바뀐 성분은 접속사 or 하나다.",
+     "confirmed_at": {
+      "note": "[2] 한 문장에서 바뀐 성분이 확정된다",
+      "sentence_index": [
+       2
+      ]
+     }
+    },
+    {
+     "n": 3,
+     "verdict": "distractor",
+     "confirmed_at": {
+      "sentence_index": [
+       4
+      ]
+     },
+     "how_to_reject": "4번 문장 그 지역 동물 자리에 대면 같아 참이다.",
+     "trap": "지문 밖에서 끌어오기",
+     "why_tempting": "특이한 곰 이야기가 상식처럼 들린다."
+    },
+    {
+     "n": 4,
+     "verdict": "distractor",
+     "confirmed_at": {
+      "sentence_index": [
+       6,
+       7
+      ]
+     },
+     "how_to_reject": "7번 문장 They 가 연어를 받아 같아 참이다.",
+     "trap": "받을 말 없이 잇기",
+     "why_tempting": "역할을 한 주체가 앞 문장에 있어 놓치기 쉽다."
+    },
+    {
+     "n": 5,
+     "verdict": "distractor",
+     "confirmed_at": {
+      "sentence_index": [
+       8
+      ]
+     },
+     "how_to_reject": "8번 문장 home to 자리에 대면 같아 참이다.",
+     "trap": "겉모양으로 낚기",
+     "why_tempting": "서식지라는 옮긴 말이 원문과 달라 보인다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-FACT"
+  },
+  {
+   "item_id": "M2106#26",
+   "field": "design_intent",
+   "value": "출판 사실 바로 뒤에 However 로 시작하는 평가 문장을 붙여, 같은 책을 다룬 두 문장 중 뒤 문장을 읽었는지 가른다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-FACT"
+  },
+  {
+   "item_id": "M2106#26",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "선지마다 무엇·평가 중 대 볼 값을 고른다.",
+     "on_fail": "인정받았다 같은 평가 말을 표시한다."
+    },
+    {
+     "step": "책 평가 선지를 However 문장에 대고 긍정·부정 방향을 가른다.",
+     "on_fail": "출판 문장만 봤다면 바로 뒤 문장을 읽는다."
+    },
+    {
+     "step": "나머지 선지를 원문 자리에 하나씩 대 같은지 가른다.",
+     "on_fail": "선지가 말하지 않은 값은 대지 않는다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-FACT"
+  },
+  {
+   "item_id": "M2106#26",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "부분을 전체로 올리기",
+     "verdict": "distractor",
+     "lure_quote": "After receiving a degree in natural sciences in Cambridge University",
+     "why_tempting": "분야 말이 빠져 범위가 달라 보인다.",
+     "how_to_reject": "2번째 문장 대학 이름 자리에 대면 같아 참이다."
+    },
+    {
+     "n": 2,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "why_tempting": "세 능력이 심리학 상식처럼 들린다.",
+     "how_to_reject": "3번째 문장이 개수와 항목을 그대로 적어 참이다."
+    },
+    {
+     "n": 3,
+     "verdict": "correct",
+     "why_correct": "선지 ③ 'The Group Mind는 출판되었을 때 매우 인정받았다' 에서 어긋나는 성분은 평가어 '매우 인정받았다' 하나다. 근거 문장 'However, The Group Mind was poorly received when published.' 은 주어를 The Group Mind 로, 시점을 when published(=출판되었을 때)로 선지와 똑같이 두고 평가만 poorly received 로 적는다. 곧 선지가 갈아 끼운 자리는 부사 하나(poorly ↔ 매우 인정받았다)이고, 문장 첫 낱말 However 가 앞 문장의 출간 사실과 이 평가가 반대 방향임을 미리 알린다.",
+     "confirmed_at": {
+      "note": "바로 앞 문장이 'In 1920, he published The Group Mind opposing …' 로 출간과 문제 제기를 함께 적어 성과처럼 읽힌다. 다음 문장 첫 낱말 However 를 건너뛰면 호평으로 굳어진다.",
+      "sentence_index": [
+       7
+      ]
+     }
+    },
+    {
+     "n": 4,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "lure_quote": "he moved to the United States in the same year to be a professor at Harvard",
+     "why_tempting": "학과를 세운 일이 지문 밖 이야기 같다.",
+     "how_to_reject": "9번째 문장 where 절 자리에 대면 같아 참이다."
+    },
+    {
+     "n": 5,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "lure_quote": "Today many people read his books, and psychologists celebrate",
+     "why_tempting": "기린 주체가 그인지 학자들인지 헷갈린다.",
+     "how_to_reject": "마지막 문장 주어가 학자들이라 선지와 같아 참이다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-FACT"
+  },
+  {
+   "item_id": "M2109#26",
+   "field": "design_intent",
+   "value": "아팠다는 사실은 살리고 양보(despite)를 이유로 바꿔 참석의 극성을 뒤집었다. 아팠으니 못 갔다고 넘기는지 가른다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-FACT"
+  },
+  {
+   "item_id": "M2109#26",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "선지마다 때·행동 중 대 볼 값을 고른다.",
+     "on_fail": "못했다 같은 부정 표지를 표시한다."
+    },
+    {
+     "step": "개통식 선지를 10번 문장에 대고 참석의 긍정·부정 방향을 가른다.",
+     "on_fail": "아팠다만 확인했다면 despite 뒤 주절을 다시 본다."
+    },
+    {
+     "step": "나머지 선지를 원문 자리에 하나씩 대 같은지 가른다.",
+     "on_fail": "뒤 문장 사건이 앞 사실을 지우는지 시간 줄로 본다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-FACT"
+  },
+  {
+   "item_id": "M2109#26",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "verdict": "distractor",
+     "confirmed_at": {
+      "sentence_index": [
+       2
+      ]
+     },
+     "how_to_reject": "2번 문장 혁명 중·미국 자리에 대면 같아 참이다.",
+     "trap": "한 성분 바꾸기",
+     "why_tempting": "때·곳 값이 많아 하나는 틀렸을 것 같다."
+    },
+    {
+     "n": 2,
+     "verdict": "distractor",
+     "confirmed_at": {
+      "sentence_index": [
+       4
+      ]
+     },
+     "how_to_reject": "4번 문장 발명 대상 자리에 대면 같아 참이다.",
+     "trap": "겉모양으로 낚기",
+     "why_tempting": "부츠 기계가 낯설어 지어낸 말 같다."
+    },
+    {
+     "n": 3,
+     "verdict": "distractor",
+     "confirmed_at": {
+      "sentence_index": [
+       5,
+       6
+      ]
+     },
+     "how_to_reject": "5번 문장 공급은 중단 전 일이라 같아 참이다.",
+     "trap": "차례 거꾸로 놓기",
+     "why_tempting": "뒤에 공급이 끊겨 공급한 적이 없어 보인다."
+    },
+    {
+     "n": 4,
+     "verdict": "distractor",
+     "confirmed_at": {
+      "sentence_index": [
+       7
+      ]
+     },
+     "how_to_reject": "7번 문장 원인 자리에 대면 같아 참이다.",
+     "trap": "방향·극성 뒤집기",
+     "why_tempting": "빚 때문이라는 원인이 뒤바뀐 듯 보인다."
+    },
+    {
+     "n": 5,
+     "verdict": "correct",
+     "why_correct": "[10]의 'despite being in ill health' 는 선지의 '아파서' 와 사실은 같지만, 주절 'attended the opening ceremony' 는 선지의 '개통식에 … 참석하지 못했다' 와 반대다. 양보 관계가 이유 관계로 바뀌며 술어 극성이 뒤집혔다.",
+     "confirmed_at": {
+      "note": "[10] 한 문장에서 바뀐 성분이 확정된다",
+      "sentence_index": [
+       10
+      ]
+     }
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-FACT"
+  },
+  {
+   "item_id": "M2206#26",
+   "field": "design_intent",
+   "value": "때·곳(1952 헬싱키)은 두고 문장 끝 분사구의 극성만 깨지 못했다로 뒤집었다. 앞부분 금메달만 보고 끝 분사구를 놓치는지 가른다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-FACT"
+  },
+  {
+   "item_id": "M2206#26",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "선지마다 때·곳·행동 중 대 볼 값을 고른다.",
+     "on_fail": "못했다 같은 부정 표지를 표시한다."
+    },
+    {
+     "step": "기록 선지를 5번 문장에 대고 끝 분사구의 긍정·부정 방향을 가른다.",
+     "on_fail": "금메달만 봤다면 문장 끝까지 읽는다."
+    },
+    {
+     "step": "나머지 선지를 원문 자리에 하나씩 대 같은지 가른다.",
+     "on_fail": "관계절이 있으면 앞 명사를 찾아 댄다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-FACT"
+  },
+  {
+   "item_id": "M2206#26",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "verdict": "distractor",
+     "confirmed_at": {
+      "sentence_index": [
+       2
+      ]
+     },
+     "how_to_reject": "2번 문장 distinctive 자리에 대면 같아 참이다.",
+     "trap": "겉모양으로 낚기",
+     "why_tempting": "독특한 이라는 옮긴 말이 원문과 달라 보인다."
+    },
+    {
+     "n": 2,
+     "verdict": "distractor",
+     "confirmed_at": {
+      "sentence_index": [
+       3
+      ]
+     },
+     "how_to_reject": "3번 문장 신발 공장에서 일한 성분이 같아 참이다.",
+     "trap": "부분을 전체로 올리기",
+     "why_tempting": "일하는 동안 이라는 말을 경력 전체로 읽기 쉽다."
+    },
+    {
+     "n": 3,
+     "verdict": "correct",
+     "why_correct": "[5]의 'At the 1952 Olympic Games in Helsinki' 는 선지의 '1952년 Helsinki 올림픽에서' 와 맞지만, 'breaking Olympic records in each' 는 선지의 '올림픽 기록을 깨지 못했다' 와 반대다. 바뀐 성분은 술어의 극성 하나다.",
+     "confirmed_at": {
+      "note": "[5] 한 문장에서 바뀐 성분이 확정된다",
+      "sentence_index": [
+       5
+      ]
+     }
+    },
+    {
+     "n": 4,
+     "verdict": "distractor",
+     "confirmed_at": {
+      "sentence_index": [
+       6
+      ]
+     },
+     "how_to_reject": "6번 문장 who 가 아내를 받아 같아 참이다.",
+     "trap": "받을 말 없이 잇기",
+     "why_tempting": "금메달리스트가 그인지 아내인지 헷갈린다."
+    },
+    {
+     "n": 5,
+     "verdict": "distractor",
+     "confirmed_at": {
+      "sentence_index": [
+       8,
+       9
+      ]
+     },
+     "how_to_reject": "8번 문장이 그 이름을 밝혀 같아 참이다.",
+     "trap": "받을 말 없이 잇기",
+     "why_tempting": "Clarke 가 누구인지 그 문장만으로는 안 보인다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-FACT"
+  },
+  {
+   "item_id": "M2209#26",
+   "field": "design_intent",
+   "value": "한 문장에 동격구·삽입절·and 로 정보를 겹쳐 실어, 어느 구가 어느 말에 붙는지 갈라야 판정되게 했다. 술어 극성 하나만 바꾼 선지를 낱말 대조로 넘기는지 가른다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-FACT"
+  },
+  {
+   "item_id": "M2209#26",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "선지마다 누가·무엇 중 대 볼 값을 고른다.",
+     "on_fail": "못했다 같은 부정 표지를 표시한다."
+    },
+    {
+     "step": "성공 선지를 원문 문장에 대고 긍정·부정 방향을 먼저 가른다.",
+     "on_fail": "겹친 낱말에 끌리면 술어만 다시 본다."
+    },
+    {
+     "step": "나머지 선지를 쪼개 원문 자리에 하나씩 대 같은지 가른다.",
+     "on_fail": "삽입구는 빼고 주절만 댄다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-FACT"
+  },
+  {
+   "item_id": "M2209#26",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 5,
+     "verdict": "correct",
+     "why_correct": "지문 He achieved financial success from his hard work 에는 부정어가 없는데 선지는 경제적으로 성공을 거두지 못했다 로 술어의 극성만 갈았다. 경제라는 대상(financial)과 주체(He)는 그대로라 낱말만 대조하면 일치로 보인다.",
+     "confirmed_at": {
+      "note": "같은 문장 뒤 절 established the Henry Moore Foundation to support education and promotion of the arts 가 재단 설립 자금의 존재를 함의해 성공을 한 번 더 확인한다",
+      "sentence_index": [
+       7
+      ]
+     }
+    },
+    {
+     "n": 1,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "why_tempting": "일곱 번째라는 차례 말이 다른 뜻 같다.",
+     "how_to_reject": "1번 문장 seventh 자리에 대면 같아 참이다."
+    },
+    {
+     "n": 2,
+     "trap": "부분을 전체로 올리기",
+     "verdict": "distractor",
+     "why_tempting": "재능을 보인 때가 넓게 잡혀 보인다.",
+     "how_to_reject": "2번 문장 학교 때로 한정돼 같아 참이다."
+    },
+    {
+     "n": 3,
+     "trap": "받을 말 없이 잇기",
+     "verdict": "distractor",
+     "why_tempting": "학위를 받은 곳이 there 로만 적혀 있다.",
+     "how_to_reject": "4번 문장 there 가 바로 앞 학교를 받아 같아 참이다."
+    },
+    {
+     "n": 4,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "why_tempting": "삽입구가 길어 주절이 달라 보인다.",
+     "how_to_reject": "5번 문장 삽입구를 빼면 주절이 같아 참이다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-FACT"
+  },
+  {
+   "item_id": "M2306#26",
+   "field": "design_intent",
+   "value": "사건을 무엇 다음에 했다로 이어 붙여 판정 축을 사건 사이의 앞뒤에 두었다. 나머지는 두고 사임과 임명의 차례 하나만 바꾼 선지를 가른다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-FACT"
+  },
+  {
+   "item_id": "M2306#26",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "선지마다 때·차례 말이 있는지 보고 대 볼 값을 고른다.",
+     "on_fail": "전에·후에·하며를 표시한다."
+    },
+    {
+     "step": "원문 사건을 시간 줄로 세우고 사임과 임명의 앞뒤를 가른다.",
+     "on_fail": "뒷부분만 대었다면 After 절을 다시 본다."
+    },
+    {
+     "step": "나머지 선지를 원문 자리에 하나씩 대 같은지 가른다.",
+     "on_fail": "병렬은 둘 다 참인지 본다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-FACT"
+  },
+  {
+   "item_id": "M2306#26",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 3,
+     "verdict": "correct",
+     "why_correct": "지문은 After Kidd resigned his position 으로 임명 시점을 사임 뒤로 못 박는데, 선지는 그 한 자리만 갈아 John Kidd의 사임 전에 그의 후임자로 임명되었다 로 놓았다. was appointed his successor 라는 나머지 성분은 글자 그대로 같아서, 뒷부분만 대조하면 일치로 보인다.",
+     "confirmed_at": {
+      "note": "4번 문장 while attending John Kidd’s lectures 가 Kidd 가 아직 재직 중이던 시기를 따로 두어, 사임과 임명의 순서를 한 번 더 확인해 준다",
+      "sentence_index": [
+       4,
+       5
+      ]
+     }
+    },
+    {
+     "n": 1,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "why_tempting": "두 성분이 한 문장에 겹쳐 하나가 틀렸을 것 같다.",
+     "how_to_reject": "2번 문장 태어난 곳·화석 자리에 대면 같아 참이다."
+    },
+    {
+     "n": 2,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "강의를 들은 주체가 바뀐 듯 보인다.",
+     "how_to_reject": "4번 문장 attending 의 주어가 그라 같아 참이다."
+    },
+    {
+     "n": 4,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "둘 중 하나만 옮겨 빠진 것 같다.",
+     "how_to_reject": "6번 문장 and 병렬이라 하나만 말해도 같아 참이다."
+    },
+    {
+     "n": 5,
+     "trap": "부분을 전체로 올리기",
+     "verdict": "distractor",
+     "why_tempting": "명명 이야기가 빠져 범위가 달라 보인다.",
+     "how_to_reject": "7번 문장 연도·행동·대상이 같아 참이다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-FACT"
+  },
+  {
+   "item_id": "M2309#26",
+   "field": "design_intent",
+   "value": "지속 동사를 관계절 안에 두고 선지는 곳과 분야는 그대로 둔 채 동사만 중단으로 바꿨다. 기관과 분야만 짝짓는지 가른다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-FACT"
+  },
+  {
+   "item_id": "M2309#26",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "선지마다 곳·행동 중 대 볼 값을 고른다.",
+     "on_fail": "계속·중단 같은 행동 말을 표시한다."
+    },
+    {
+     "step": "스탠퍼드 선지를 5번 문장 관계절에 대고 동사 방향을 가른다.",
+     "on_fail": "곳·분야만 맞췄다면 관계절 동사를 다시 본다."
+    },
+    {
+     "step": "나머지 선지를 원문 자리에 하나씩 대 같은지 가른다.",
+     "on_fail": "수동태는 누가 누구에게인지 방향을 본다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-FACT"
+  },
+  {
+   "item_id": "M2309#26",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "verdict": "distractor",
+     "how_to_reject": "2번 문장 이민자 가정 자리에 대면 같아 참이다.",
+     "trap": "한 성분 바꾸기",
+     "why_tempting": "태어난 집안 값이 바뀐 듯 보인다."
+    },
+    {
+     "n": 2,
+     "verdict": "distractor",
+     "how_to_reject": "3번 문장 그가 영향을 받은 방향이 같아 참이다.",
+     "trap": "방향·극성 뒤집기",
+     "why_tempting": "수동태라 영향의 방향이 뒤집힌 것 같다."
+    },
+    {
+     "n": 3,
+     "verdict": "correct",
+     "why_correct": "선지 ③의 '중단했다' 가 5번 문장 관계절의 'continued' 를 뒤집은 성분이다. Stanford University 와 social psychology ↔ 사회 심리학은 그대로다.",
+     "confirmed_at": {
+      "note": "where 가 Stanford University 를 받아 관계절의 장소를 정한다",
+      "sentence_index": [
+       5
+      ]
+     }
+    },
+    {
+     "n": 4,
+     "verdict": "distractor",
+     "how_to_reject": "7번 문장 actively 자리에 대면 같아 참이다.",
+     "trap": "겉모양으로 낚기",
+     "why_tempting": "활발하게 라는 옮긴 말이 원문과 달라 보인다."
+    },
+    {
+     "n": 5,
+     "verdict": "distractor",
+     "how_to_reject": "8번 문장 시기·분야 자리에 대면 같아 참이다.",
+     "trap": "한 성분 바꾸기",
+     "why_tempting": "시기와 분야 값이 바뀐 듯 보인다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-FACT"
+  },
+  {
+   "item_id": "M2406#26",
+   "field": "design_intent",
+   "value": "종속절의 나라 이름 뒤에 이동과 지속을 붙였고 선지는 전쟁은 두고 머문 곳만 그 나라로 바꿨다. 종속절 지명을 머문 곳으로 읽는지 가른다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-FACT"
+  },
+  {
+   "item_id": "M2406#26",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "선지마다 때·곳·행동 중 대 볼 값을 고른다.",
+     "on_fail": "머물렀다 같은 곳 말을 표시한다."
+    },
+    {
+     "step": "전쟁 중 선지를 7번 문장 주절에 대고 간 곳이 어디인지 가른다.",
+     "on_fail": "종속절 지명에 끌리면 주절 동사에 붙은 곳만 본다."
+    },
+    {
+     "step": "나머지 선지를 원문 자리에 하나씩 대 같은지 가른다.",
+     "on_fail": "연도는 행동과 함께 댄다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-FACT"
+  },
+  {
+   "item_id": "M2406#26",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "verdict": "distractor",
+     "how_to_reject": "2번 문장 유명 화가의 아들 자리에 대면 같아 참이다.",
+     "trap": "한 성분 바꾸기",
+     "why_tempting": "아버지와 아들 관계가 뒤바뀐 듯 보인다."
+    },
+    {
+     "n": 2,
+     "verdict": "distractor",
+     "how_to_reject": "4번 문장 때와 복무 상태가 같아 참이다.",
+     "trap": "한 성분 바꾸기",
+     "why_tempting": "전쟁 발발 때 복무 상태가 달라 보인다."
+    },
+    {
+     "n": 3,
+     "verdict": "distractor",
+     "how_to_reject": "5번 문장 연도·작품 자리에 대면 같아 참이다.",
+     "trap": "한 성분 바꾸기",
+     "why_tempting": "연도가 바뀐 값처럼 보인다."
+    },
+    {
+     "n": 4,
+     "verdict": "correct",
+     "why_correct": "선지 ④의 '프랑스에 머물렀다' 가 7번 문장 주절의 'went to Hollywood in the United States' 를 바꾼 성분이다. '제2차 세계대전'은 During World War II 와 같고, France 는 종속절에서 Nazis 의 침공 대상으로 나온 낱말이다.",
+     "confirmed_at": {
+      "note": "continued his career there 의 there 가 the United States 를 받는다",
+      "sentence_index": [
+       7
+      ]
+     }
+    },
+    {
+     "n": 5,
+     "verdict": "distractor",
+     "how_to_reject": "8번 문장 수상 자리에 대면 같아 참이다.",
+     "trap": "한 성분 바꾸기",
+     "why_tempting": "수상 사실이 다른 상 같다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-FACT"
+  },
+  {
+   "item_id": "M2506#26",
+   "field": "design_intent",
+   "value": "동상 설치는 참으로 두고 때를 죽은 뒤라는 짧은 구에 걸었다. 선지는 고유명사는 두고 때만 생전으로 바꿔, 고유명사만 짝짓는지 가른다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-FACT"
+  },
+  {
+   "item_id": "M2506#26",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "선지마다 때·곳·행동 중 대 볼 값을 고른다.",
+     "on_fail": "생전·뒤 같은 때 말을 표시한다."
+    },
+    {
+     "step": "동상 선지를 9번 문장 시간 줄에 세우고 죽음 앞인지 뒤인지 가른다.",
+     "on_fail": "고유명사만 맞췄다면 때 구를 다시 본다."
+    },
+    {
+     "step": "나머지 선지를 원문 자리에 하나씩 대 같은지 가른다.",
+     "on_fail": "수치는 범위 말과 함께 댄다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-FACT"
+  },
+  {
+   "item_id": "M2506#26",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "verdict": "distractor",
+     "how_to_reject": "2번 문장 eighth 자리에 대면 같아 참이다.",
+     "trap": "겉모양으로 낚기",
+     "why_tempting": "여덟째라는 차례 말이 다른 뜻 같다."
+    },
+    {
+     "n": 2,
+     "verdict": "distractor",
+     "how_to_reject": "4번 문장 관심 대상 자리에 대면 같아 참이다.",
+     "trap": "지문 밖에서 끌어오기",
+     "why_tempting": "카우보이 관심이 상식 같은 덧붙임 같다."
+    },
+    {
+     "n": 3,
+     "verdict": "distractor",
+     "how_to_reject": "6번 문장 귀국 뒤 출연과 편수가 같아 참이다.",
+     "trap": "차례 거꾸로 놓기",
+     "why_tempting": "귀국 뒤라는 차례가 바뀐 듯 보인다."
+    },
+    {
+     "n": 4,
+     "verdict": "distractor",
+     "how_to_reject": "7번 문장 outstanding 자리에 대면 같아 참이다.",
+     "trap": "겉모양으로 낚기",
+     "why_tempting": "뛰어난 이라는 평가 말이 과해 보인다."
+    },
+    {
+     "n": 5,
+     "verdict": "correct",
+     "why_correct": "선지 ⑤의 '생전에' 가 9번 문장의 'after his death' 를 반대로 바꾼 성분이다. his statue ↔ 그의 동상, was installed in the U.S. Capitol ↔ U.S. Capitol에 설치되었다는 그대로다.",
+     "confirmed_at": {
+      "note": "8번 문장이 사망(1935)을 먼저 적어 두어 시간 순서도 사후 설치를 받쳐 준다",
+      "sentence_index": [
+       8,
+       9
+      ]
+     }
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-FACT"
+  },
+  {
+   "item_id": "M2509#26",
+   "field": "design_intent",
+   "value": "이주와 강의 시작을 and 로 잇고 뒤 사건은 약 10년 뒤로만 적었다. 선지는 앞 사건 연도를 뒤 사건에 붙여, 연도와 기관이 한 문장에 있는지만 보는지 가른다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-FACT"
+  },
+  {
+   "item_id": "M2509#26",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "선지마다 때·곳·행동 중 대 볼 값을 고른다.",
+     "on_fail": "연도가 붙은 행동을 표시한다."
+    },
+    {
+     "step": "MIT 선지를 4번 문장 시간 줄에 세우고 연도가 어느 사건에 붙었는지 가른다.",
+     "on_fail": "연도만 찾았다면 상대 때 표현을 다시 본다."
+    },
+    {
+     "step": "나머지 선지를 원문 자리에 하나씩 대 같은지 가른다.",
+     "on_fail": "옮긴 말은 뜻이 같은지로 본다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-FACT"
+  },
+  {
+   "item_id": "M2509#26",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "verdict": "distractor",
+     "how_to_reject": "2번 문장 그림 공부 곳 자리에 대면 같아 참이다.",
+     "trap": "한 성분 바꾸기",
+     "why_tempting": "공부한 곳 값이 바뀐 듯 보인다."
+    },
+    {
+     "n": 2,
+     "verdict": "correct",
+     "why_correct": "선지 ②의 '1937년에' 가 4번 문장에서 started teaching visual design 앞에 놓인 'about a decade later' 를 바꾼 성분이다. MIT·시각 디자인·가르치기 시작했다는 그대로이고, 1937은 같은 문장의 went to the United States 에 붙은 연도다.",
+     "confirmed_at": {
+      "note": "두 사건과 두 시점이 한 문장 안에 있다",
+      "sentence_index": [
+       4
+      ]
+     }
+    },
+    {
+     "n": 3,
+     "verdict": "distractor",
+     "how_to_reject": "6번 문장 전시가 책의 바탕이 된 차례가 같아 참이다.",
+     "trap": "차례 거꾸로 놓기",
+     "why_tempting": "전시와 출판의 앞뒤가 헷갈린다."
+    },
+    {
+     "n": 4,
+     "verdict": "distractor",
+     "how_to_reject": "8번 문장 house his works 자리에 대면 같아 참이다.",
+     "trap": "겉모양으로 낚기",
+     "why_tempting": "소장하기 위한 이라는 옮긴 말이 달라 보인다."
+    },
+    {
+     "n": 5,
+     "verdict": "distractor",
+     "how_to_reject": "9번 문장 평가 자리에 대면 같아 참이다.",
+     "trap": "부분을 전체로 올리기",
+     "why_tempting": "선구자라는 평가 말이 과해 보인다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-FACT"
+  },
+  {
+   "item_id": "M2606#26",
+   "field": "design_intent",
+   "value": "석사와 박사를 잇달아 두고 선지는 박사 연도에 석사 분야를 붙였다. 값의 존재만 보는지, 값에 붙은 항목까지 보는지 가른다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-FACT"
+  },
+  {
+   "item_id": "M2606#26",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "선지마다 때·무엇 중 대 볼 값을 고른다.",
+     "on_fail": "학위가 둘이면 연도와 분야를 따로 표시한다."
+    },
+    {
+     "step": "박사 선지를 4번 문장에 대고 분야 성분이 같은지 가른다.",
+     "on_fail": "연도만 맞췄다면 분야가 어느 학위에 붙었는지 본다."
+    },
+    {
+     "step": "나머지 선지를 원문 자리에 하나씩 대 같은지 가른다.",
+     "on_fail": "때 말은 사건과 함께 댄다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-FACT"
+  },
+  {
+   "item_id": "M2606#26",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "verdict": "distractor",
+     "how_to_reject": "2번 문장 중학생 때 자리에 대면 같아 참이다.",
+     "trap": "한 성분 바꾸기",
+     "why_tempting": "만난 때 값이 바뀐 듯 보인다."
+    },
+    {
+     "n": 2,
+     "verdict": "correct",
+     "why_correct": "선지 ② 「1964년에 동물학으로 박사 학위를 받았다」의 '동물학으로' 가 4번 문장의 'in science education' 자리를 바꿔 낀 성분이다. '1964년'·'박사 학위'는 4번 문장과 같고, zoology 는 3번 문장의 master's degree 에만 붙어 있다.",
+     "confirmed_at": {
+      "note": "3번 문장이 zoology 의 실제 소속(석사)을 보여 준다",
+      "sentence_index": [
+       3,
+       4
+      ]
+     }
+    },
+    {
+     "n": 3,
+     "verdict": "distractor",
+     "how_to_reject": "6번 문장 directed 자리에 대면 같아 참이다.",
+     "trap": "겉모양으로 낚기",
+     "why_tempting": "감독했다는 옮긴 말이 원문과 달라 보인다."
+    },
+    {
+     "n": 4,
+     "verdict": "distractor",
+     "how_to_reject": "8번 문장 연도·행동·제목이 같아 참이다.",
+     "trap": "한 성분 바꾸기",
+     "why_tempting": "연도·제목 값이 많아 하나는 틀렸을 것 같다."
+    },
+    {
+     "n": 5,
+     "verdict": "distractor",
+     "how_to_reject": "10번 문장 평가 자리에 대면 같아 참이다.",
+     "trap": "부분을 전체로 올리기",
+     "why_tempting": "선도적 이라는 평가 말이 과해 보인다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-FACT"
+  },
+  {
+   "item_id": "M2609#26",
+   "field": "design_intent",
+   "value": "연도에는 시작을, 기간에는 지속을 붙였고 선지는 숫자 둘을 두고 동사만 퇴임으로 바꿨다. 숫자에 붙은 동사가 사건 어느 끝인지 보는지 가른다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-FACT"
+  },
+  {
+   "item_id": "M2609#26",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "선지마다 때·행동 중 대 볼 값을 고른다.",
+     "on_fail": "숫자마다 붙은 동사를 표시한다."
+    },
+    {
+     "step": "교수 선지를 시간 줄에 세우고 그 연도가 시작인지 끝인지 가른다.",
+     "on_fail": "숫자만 맞췄다면 붙은 동사를 다시 본다."
+    },
+    {
+     "step": "나머지 선지를 원문 자리에 하나씩 대 같은지 가른다.",
+     "on_fail": "도움을 받은 쪽과 한 쪽을 가른다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-FACT"
+  },
+  {
+   "item_id": "M2609#26",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "부분을 전체로 올리기",
+     "verdict": "distractor",
+     "why_tempting": "어릴 때와 21세 사건이 섞여 보인다.",
+     "how_to_reject": "둘째 문장 어릴 때 관심 자리에 대면 같아 참이다."
+    },
+    {
+     "n": 2,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "why_tempting": "21이 연도처럼 보인다.",
+     "how_to_reject": "셋째 문장 나이 표지가 붙어 같아 참이다."
+    },
+    {
+     "n": 3,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "why_tempting": "전시 업적이 배경지식처럼 들린다.",
+     "how_to_reject": "다섯째 문장 발명 자리에 대면 같아 참이다."
+    },
+    {
+     "n": 4,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "도움을 받은 일이라 만든 주체가 바뀐 듯 보인다.",
+     "how_to_reject": "여섯째 문장 주어가 그라 같아 참이다."
+    },
+    {
+     "n": 5,
+     "verdict": "correct",
+     "why_correct": "발문이 '일치하지 않는 것'이고, 근거 문장 In 1958, he became a full professor at MIT and continued to teach there for more than 20 years 에서 1958 에 붙은 것은 became a full professor(재직의 시작)이고 more than 20 years 는 그 뒤로 이어진 기간이다. 선지 ⑤ 는 같은 두 숫자를 쓰면서 '20년 이상 교수로 재직 후 1958년에 퇴임했다' 로 적어, 1958 을 시작이 아닌 끝으로 옮긴 한 자리에서 어긋난다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-FACT"
+  },
+  {
+   "item_id": "M2706#26",
+   "field": "design_intent",
+   "value": "선지는 문장 순서를 따라 찾기는 쉽게 하고 참·거짓은 한 문장 안 but 뒤에 숨겼다. 숫자만 찾는지, 그 숫자에 붙은 동사가 썼다인지 출판했다인지 보는지 가른다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-FACT"
+  },
+  {
+   "item_id": "M2706#26",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "선지마다 때·행동 중 대 볼 값을 고른다.",
+     "on_fail": "연도에 붙은 동사를 표시한다."
+    },
+    {
+     "step": "글 선지를 but 문장에 대고 연도가 쓰기와 출판 중 어디에 붙었는지 가른다.",
+     "on_fail": "숫자만 찾았다면 but 뒤를 다시 읽는다."
+    },
+    {
+     "step": "나머지 선지를 원문 자리에 하나씩 대 같은지 가른다.",
+     "on_fail": "동격과 there 는 받는 말을 찾아 댄다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-FACT"
+  },
+  {
+   "item_id": "M2706#26",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "부분을 전체로 올리기",
+     "verdict": "distractor",
+     "why_tempting": "두 직업이 두 사람 것처럼 보인다.",
+     "how_to_reject": "둘째 문장 동격이라 아버지 한 사람으로 같아 참이다."
+    },
+    {
+     "n": 2,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "why_tempting": "전쟁 기간 상식과 달라 보인다.",
+     "how_to_reject": "다섯째 문장 복무 기간 자리에 대면 같아 참이다."
+    },
+    {
+     "n": 3,
+     "verdict": "correct",
+     "why_correct": "발문이 '일치하지 않는 것'이고, 근거 문장 His article “Meaning” was written in 1948, but he did not have it published until 1957 에서 1948 에 붙은 동사는 was written 이고 published 에 붙은 해는 until 뒤의 1957 이다. 선지 ③ 은 1948 이라는 해를 그대로 둔 채 '논문을 출판했다' 로 적어, 두 동사에 붙은 연도를 맞바꾼 자리(written ↔ published) 한 곳에서 어긋난다."
+    },
+    {
+     "n": 4,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "은퇴한 곳이 앞 학교인지 헷갈린다.",
+     "how_to_reject": "아홉째 문장 there 가 새 직장을 받아 같아 참이다."
+    },
+    {
+     "n": 5,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "why_tempting": "두 경기가 묶여 뜻이 달라 보인다.",
+     "how_to_reject": "마지막 문장 잘했다는 자리에 대면 같아 참이다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-FACT"
+  },
+  {
+   "item_id": "type-report:R-FACT",
+   "field": "recurring_traps",
+   "value": [
+    {
+     "trap": "부분을 전체로 올리기",
+     "count": 37,
+     "signature": "참 선지가 원문 일부를 빼거나 범위 말을 써서 어긋나 보인다. 선지가 말한 성분만 원문 같은 자리에 댄다."
+    },
+    {
+     "trap": "겉모양으로 낚기",
+     "count": 27,
+     "signature": "옮긴 말이 원문 낱말과 달라 보이거나, 겹친 낱말이 바뀐 성분을 가린다. 낱말 대신 뜻이 같은지 댄다."
+    },
+    {
+     "trap": "한 성분 바꾸기",
+     "count": 23,
+     "signature": "때·곳·누가·무엇 중 하나만 바뀐다. 바뀐 성분 하나를 원문 같은 자리에 대 본다."
+    },
+    {
+     "trap": "지문 밖에서 끌어오기",
+     "count": 17,
+     "signature": "상식처럼 들리는 선지를 지문 밖으로 여긴다. 원문 문장이 판정 기준이다."
+    },
+    {
+     "trap": "방향·극성 뒤집기",
+     "count": 8,
+     "signature": "부정 표지 하나로 술어 방향이 뒤집힌다. 겹친 낱말보다 긍정·부정 방향을 먼저 댄다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-FACT"
+  }
+ ]
+}

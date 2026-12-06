@@ -14,7 +14,10 @@ import path from 'node:path'
 import { describe, expect, it } from 'vitest'
 
 import { DRILL_SIZE, loadTrapDrill } from '../drill-loader'
-import { TRAPS, UNIVERSAL, UNIVERSAL_MIN_TYPES } from '../trap-atlas'
+// 풀은 옛 함정 이름으로 굽는다 — 갈래로 합치기 전 원본 줄과 맞댄다
+import { RAW_TRAPS as TRAPS, UNIVERSAL_MIN_TYPES } from '../trap-atlas'
+
+const UNIVERSAL = TRAPS.filter((t) => t.types >= UNIVERSAL_MIN_TYPES)
 import { OPTION_COUNT, leaksAnswer, type DrillCard } from '../trap-drill'
 
 const POOL = path.join(process.cwd(), 'src/lib/csat/drill-data/pool.json')

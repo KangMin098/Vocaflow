@@ -82,7 +82,7 @@ describe('가져갈 한 줄 — 정본', () => {
     }
   })
 
-  it('후렴 = 한 줄 — 모든 묶음 강의의 후렴 · 맺음, 모든 문항 강의의 맺음이 그 유형의 새 한 줄이고 옛 v1 글자는 남지 않는다', () => {
+  it('후렴 = 한 줄 — 모든 묶음 강의의 후렴 · 맺음이 그 유형의 새 한 줄, 문항 강의의 맺음은 새 한 줄 또는 조건 갈래 맺음(core + but)이고 옛 v1 글자는 남지 않는다', () => {
     const dir = path.resolve(__dirname, '..')
     const legacy = new Set([...Object.keys(LEGACY_V1_LINES), ...Object.keys(LEGACY_V2_DRAFT_LINES)])
     // 본질만 따로 쓴 자리도 옛 글자가 남지 않는다 — 18:15 고침에서 그대로 둔 본질은 제외
@@ -95,6 +95,7 @@ describe('가져갈 한 줄 — 정본', () => {
       return out
     }
     const allLines = new Set(Object.values(TAKEAWAYS).map((t) => t.line))
+    const allCondLines = new Set(Object.values(TAKEAWAYS).map((t) => t.conditionLine))
     for (const f of fs.readdirSync(path.join(dir, 'bundles')).filter((x) => x.endsWith('.lecture.json'))) {
       const lec = JSON.parse(fs.readFileSync(path.join(dir, 'bundles', f), 'utf8'))
       const def = JSON.parse(fs.readFileSync(path.join(dir, 'bundles', f.replace('.lecture', '')), 'utf8'))
@@ -113,8 +114,9 @@ describe('가져갈 한 줄 — 정본', () => {
         const t = takeawayOf(it.type_id)!
         for (const s of strings(it.lecture)) {
           expect(legacy.has(s) || legacyCores.has(s), `${id}: ${s}`).toBe(false)
-          if (allLines.has(s)) {
-            expect(s, id).toBe(t.line)
+          // 맺음 = 유형 한 줄, 조건 갈래로 푼 문항은 core + but(검수 세션 19:45 ㉮)
+          if (allLines.has(s) || allCondLines.has(s)) {
+            expect([t.line, t.conditionLine], id).toContain(s)
             endings++
           }
         }

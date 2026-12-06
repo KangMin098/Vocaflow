@@ -25,6 +25,7 @@ import {
   type GuideProcedureStep,
   type RawTrap,
 } from './guide-fold'
+import { typeReportWithOverlay } from './method/overlay'
 
 export type {
   CsatGuideExam,
@@ -282,7 +283,9 @@ export async function loadCsatGuideSource(): Promise<{ source: CsatGuideSource |
   const guideTypes: CsatGuideType[] = types
     .map((t) => {
       const agg = perType.get(t.id) ?? { items: 0, recent: 0, predicted: [] }
-      const rep = reportOf.get(t.id)
+      const repRaw = reportOf.get(t.id)
+      // 평가원 보고 — 분석 overlay(원장 오답 갈래 이름)를 먼저 읽는다
+      const rep = repRaw ? typeReportWithOverlay(t.id, repRaw) : repRaw
       const rawTraps = (rep?.recurring_traps ?? []) as RawTrap[]
       const tv = vocabByType.get(t.id) ?? new Map<string, number>()
       return {

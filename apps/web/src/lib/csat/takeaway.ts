@@ -40,6 +40,8 @@ export interface Takeaway {
   method: string
   line: string
   but: string
+  /** 조건 갈래 맺음(검수 세션 19:45 KST ㉮) — 조건 갈래로 푼 문항의 transform 끝 = `core` + ' ' + `but` */
+  conditionLine: string
   /** 오답은 이 물음으로 — 유형 오답 물음 1위 한 문장 */
   ask: string
   fill?: TakeawayFill
@@ -57,7 +59,7 @@ export function ledgerTakeaway(raw: unknown): Takeaway | null {
   const but = str(raw.but)
   const ask = str(raw.ask)
   if (!core || !method || !but || !ask) return null
-  const out: Takeaway = { core, method, line: `${core} ${method}`, but, ask }
+  const out: Takeaway = { core, method, line: `${core} ${method}`, but, conditionLine: `${core} ${but}`, ask }
   const fill = raw.fill
   if (isObj(fill) && Array.isArray(fill.holes) && fill.holes.length === 2) {
     const h0 = str(fill.holes[0])

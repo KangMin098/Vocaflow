@@ -22,6 +22,7 @@ import { useDiagnosisDialogChrome } from './useDiagnosisDialogChrome'
 import { useModalFocus } from './useModalFocus'
 import { AreaBars, ResultGridSection } from './ResultParts'
 import { areaTint, familyTint, gradeTint } from './tints'
+import { trapLabel } from '@/lib/csat/method/lure-names'
 
 type Trend = ExamReport['trend'][number]
 const CIRCLED = ['', '①', '②', '③', '④', '⑤']
@@ -323,7 +324,7 @@ export function RecordDetailModal({
                             <Link className={`${s.tagChip} ${s.tintChip}`} style={{ '--tint': areaTint(w.no) } as React.CSSProperties} href={`${diagnosisHref.split('?')[0]}?tab=records&view=types`}>{name(w.typeId)}</Link>
                             {w.trap && (
                               <span className={`${s.tagChip} ${s.tintChip}`} style={{ '--tint': familyTint(w.family) } as React.CSSProperties}>
-                                <Crosshair size={11} aria-hidden="true" />{w.trap}
+                                <Crosshair size={11} aria-hidden="true" />{trapLabel(w.trap)}
                               </span>
                             )}
                           </span>

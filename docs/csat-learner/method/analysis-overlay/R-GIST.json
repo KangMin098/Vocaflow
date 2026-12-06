@@ -1,0 +1,1847 @@
+{
+ "version": "overlay-ledger-v2.2",
+ "entries": [
+  {
+   "item_id": "2014A#24",
+   "field": "design_intent",
+   "value": "관계 악화를 말하는 문장을 거의 그대로 옮기되 원인을 바꾼 선지를 깐다. 되풀이되는 거절 권고를 한 판단으로 묶는지 가른다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GIST"
+  },
+  {
+   "item_id": "2014A#24",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "함정이라 부른 첫 문장을 문제 제기로 두고, So 로 시작하는 명령문을 결론 쪽 문장으로 잡는다.",
+     "on_fail": "사례·인용 문장에서 멈췄다면 그 문장을 재료로 지우고 결론 쪽 문장으로 간다."
+    },
+    {
+     "step": "거절을 배우라는 말과 진짜 하고 싶은 말을 하라는 말을 같은 뜻으로 묶는다.",
+     "on_fail": "묶을 말이 안 보이면 첫 문장과 끝 문장을 나란히 놓고 같은 뜻인지 맞댄다."
+    },
+    {
+     "step": "한계를 못 긋는 쪽과 긋는 쪽 중 필자가 기운 쪽(긋기)을 정한다.",
+     "on_fail": "선지 서술이 남으면 지문 결론이 그 말을 실제로 하는지 한 번 더 묻는다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GIST"
+  },
+  {
+   "item_id": "2014A#24",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "why_tempting": "힘을 얻는다는 말이 성취감으로 읽힌다.",
+     "how_to_reject": "힘을 얻는 조건은 거절이고, 난관 극복이라는 말은 지문에 없다."
+    },
+    {
+     "n": 2,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "착한 아이·협조적 환자가 나열된다.",
+     "how_to_reject": "그 나열은 함정으로 규정된 자리라 필자 결론과 방향이 반대다."
+    },
+    {
+     "n": 3,
+     "verdict": "correct",
+     "why_correct": "선지 ③ '자신이 원하지 않는 일은 거절할 필요가 있다.' 의 두 성분이 이웃한 두 문장에서 하나씩 나온다 — 당위 '거절할 필요가 있다'는 5번 명령문 'So don’t be afraid to say no.' 가, 거절의 대상 '자신이 원하지 않는 일'은 4번 문장의 'say no to what we don’t feel like doing' 이 준다. 'So' 가 앞 문장의 귀결임을 표시하므로 이 명령문이 서술이 아니라 필자의 처방이다."
+    },
+    {
+     "n": 4,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "관계 악화가 지문 문장과 그대로 겹친다.",
+     "how_to_reject": "관계를 해치는 원인은 한계를 못 긋는 것이라, 화살표가 뒤집혔다."
+    },
+    {
+     "n": 5,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "why_tempting": "승낙·거절이 같은 축이다.",
+     "how_to_reject": "붙잡을 대상은 자기 자신이지 상대 의도가 아니다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GIST"
+  },
+  {
+   "item_id": "2014B#23",
+   "field": "design_intent",
+   "value": "거절의 이로움을 나와 관계 두 쪽에서 말해, 관계 쪽만 집으면 반대 명제로 새게 짠다. 끝 명령문에 되풀이된 권고를 묶는지 가른다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GIST"
+  },
+  {
+   "item_id": "2014B#23",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "함정을 말한 첫 문장과 끝 두 명령문을 가르고, 명령문을 결론 쪽으로 잡는다.",
+     "on_fail": "사례·인용 문장에서 멈췄다면 그 문장을 재료로 지우고 결론 쪽 문장으로 간다."
+    },
+    {
+     "step": "거절하라는 말과 진짜 목소리를 쓰라는 말을 한 줄로 묶는다.",
+     "on_fail": "묶을 말이 안 보이면 첫 문장과 끝 문장을 나란히 놓고 같은 뜻인지 맞댄다."
+    },
+    {
+     "step": "관계를 해치는 원인과 낫게 하는 쪽을 가르고 필자가 기운 쪽을 정한다.",
+     "on_fail": "선지 서술이 남으면 지문 결론이 그 말을 실제로 하는지 한 번 더 묻는다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GIST"
+  },
+  {
+   "item_id": "2014B#23",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 3,
+     "verdict": "correct",
+     "why_correct": "근거 문장의 say no to what we don’t feel like doing 이 이 선지의 '원하지 않는 일은 거절' 과 낱말 단위로 맞물린다 — what we don’t feel like doing = 원하지 않는 일, say no = 거절. 서술을 당위로 바꾸는 부분은 뒤 문장의 명령문 So don’t be afraid to say no. 이고, 이것이 선지 끝의 '필요가 있다' 에 대응한다.",
+     "confirmed_at": {
+      "note": "4번 문장만으로는 '거절하면 이롭다'(사실 서술)까지이고, 권고(필요가 있다)는 5번 명령문 So don’t be afraid to say no. 에서 확정된다",
+      "sentence_index": [
+       5
+      ]
+     }
+    },
+    {
+     "n": 1,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "why_tempting": "힘을 얻는다가 성취감으로 옮겨진다.",
+     "how_to_reject": "그 조건은 거절이고 난관에 해당하는 말이 지문에 없다."
+    },
+    {
+     "n": 2,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "타인을 배려하는 역할이 나열된다.",
+     "how_to_reject": "그 역할은 함정으로 규정돼 필자 결론과 방향이 반대다."
+    },
+    {
+     "n": 4,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "관계 악화라는 결과어가 지문에 있다.",
+     "how_to_reject": "원인은 한계를 못 긋는 것이라 화살표가 뒤집혔다."
+    },
+    {
+     "n": 5,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "why_tempting": "승낙·거절 짝이 겹친다.",
+     "how_to_reject": "붙잡을 대상은 자기 자신이고, 상대를 살피라는 서술은 지문 결론에 없다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GIST"
+  },
+  {
+   "item_id": "2015#18",
+   "field": "design_intent",
+   "value": "경영 소재로 문을 열고 끝에서 「저점에서 되돌아오기」라는 일반 명제로 닫는다. 여러 번 되풀이된 회복 이야기를 한 판단으로 올리는지 가른다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GIST"
+  },
+  {
+   "item_id": "2015#18",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "일류 기업·학자 문장은 사례로 두고 회복 능력이 중요하다는 문장과 끝 문장을 요점으로 잡는다.",
+     "on_fail": "사례·인용 문장에서 멈췄다면 그 문장을 재료로 지우고 결론 쪽 문장으로 간다."
+    },
+    {
+     "step": "회복·되돌아오기라는 같은 뜻 다른 말을 한 줄로 묶는다.",
+     "on_fail": "묶을 말이 안 보이면 첫 문장과 끝 문장을 나란히 놓고 같은 뜻인지 맞댄다."
+    },
+    {
+     "step": "실패를 끝으로 보지 말라는 쪽으로 필자가 기운 것을 확인한다.",
+     "on_fail": "선지 서술이 남으면 지문 결론이 그 말을 실제로 하는지 한 번 더 묻는다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GIST"
+  },
+  {
+   "item_id": "2015#18",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "부분을 전체로 올리기",
+     "verdict": "distractor",
+     "why_tempting": "일류 기업이 지문에 그대로 있다.",
+     "how_to_reject": "그 문장은 일류도 미끄러진다는 사례라, 사례 하나를 결론으로 올렸다."
+    },
+    {
+     "n": 2,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "why_tempting": "어려움과 학자가 위기·전문가로 읽힌다.",
+     "how_to_reject": "조언을 구하라는 말이 지문에 없다."
+    },
+    {
+     "n": 3,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "why_tempting": "격언 꼴이라 그 자체로 옳아 보인다.",
+     "how_to_reject": "소비·욕구에 해당하는 말이 지문에 없다."
+    },
+    {
+     "n": 4,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "why_tempting": "성공이 지문 말과 겹친다.",
+     "how_to_reject": "성공의 요인은 되돌아오기 하나이고 인간관계는 지문 결론에 없다."
+    },
+    {
+     "n": 5,
+     "verdict": "correct",
+     "why_correct": "마지막 문장 'a key factor in high achievement is bouncing back from the low points' 의 두 항이 선지 ⑤ '실패를 빨리 극복하는 것이 성공의 열쇠이다.' 의 두 항과 자리만 바꿔 대응한다 — 'bouncing back from the low points'=실패를 극복하는 것, 'a key factor in high achievement'=성공의 열쇠. 선지에만 있는 수식어 '빨리'는 4번 문장 'the ability to recover quickly is so important' 의 'quickly' 가 채운다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GIST"
+  },
+  {
+   "item_id": "2016#21",
+   "field": "design_intent",
+   "value": "결론은 끝 문장 주절 하나에만 두고, 앞 보고문과 결론 문장의 딸린 성분을 오답에 심는다. 주절 판단을 그대로 올리는지 가른다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GIST"
+  },
+  {
+   "item_id": "2016#21",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "앞 세 문장을 연구 보고로 두고 끝 문장 주절을 요점으로 잡는다.",
+     "on_fail": "사례·인용 문장에서 멈췄다면 그 문장을 재료로 지우고 결론 쪽 문장으로 간다."
+    },
+    {
+     "step": "내적 동기라는 말이 앞 보고와 끝 주절에 되풀이됨을 묶는다.",
+     "on_fail": "묶을 말이 안 보이면 첫 문장과 끝 문장을 나란히 놓고 같은 뜻인지 맞댄다."
+    },
+    {
+     "step": "Although 양보 뒤 주절에서 필자가 내적 쪽에 기운 것을 확인한다.",
+     "on_fail": "선지 서술이 남으면 지문 결론이 그 말을 실제로 하는지 한 번 더 묻는다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GIST"
+  },
+  {
+   "item_id": "2016#21",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "삶의 만족이 지문에 그대로 있다.",
+     "how_to_reject": "만족의 조건은 내적 목표라, 외적 보상 효과로 되돌린 방향이 반대다."
+    },
+    {
+     "n": 2,
+     "trap": "부분을 전체로 올리기",
+     "verdict": "distractor",
+     "lure_quote": "this matter is more complex than simply regarding all extrinsic rewards",
+     "why_tempting": "양보절이 두 동기를 다 인정하는 듯하다.",
+     "how_to_reject": "양보절일 뿐이고 주절은 내적 쪽이라, 양보 한 조각을 결론으로 올렸다."
+    },
+    {
+     "n": 3,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "lure_quote": "enhancing learning among culturally diverse students",
+     "why_tempting": "문화 다양성과 이론이 끝 문장에 있다.",
+     "how_to_reject": "이론은 이미 있고 그것을 쓰라는 서술이라, 확립하라는 술어는 지문에 없다."
+    },
+    {
+     "n": 4,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "why_tempting": "연구가 세 번 되풀이된다.",
+     "how_to_reject": "증거가 이미 쌓였다는 말이고, 연구 정책은 지문 축에 없다."
+    },
+    {
+     "n": 5,
+     "verdict": "correct",
+     "why_correct": "근거 주절의 세 성분이 선지의 세 성분과 그대로 맞물린다 — ‘using a pedagogy based on theories of intrinsic motivation’ 이 ‘내적 동기 부여’와, ‘among culturally diverse students’ 가 ‘문화적 배경이 다른 학생들’과, ‘a more reasonable and effective approach to enhancing learning’ 이 ‘교육에 효과적이다’와 대응한다. 같은 문장의 Since 절(there are three decades of evidence …)은 근거이므로, 종속절을 떼고 주절만 남기면 선지 문장이 그대로 나온다.",
+     "confirmed_at": {
+      "note": "앞 세 문장은 documented · we agree with · Another consistent research finding 으로 열리는 보고문이라 결론이 아니다 — 결론은 마지막 문장 주절 하나뿐이다",
+      "sentence_index": [
+       4
+      ]
+     }
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GIST"
+  },
+  {
+   "item_id": "2017#20",
+   "field": "design_intent",
+   "value": "경제 낱말을 깔아 경제·정치 선지를 붙게 하고, 주어는 현세대와 미래 세대 둘뿐임을 끝 문장에서 못박는다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GIST"
+  },
+  {
+   "item_id": "2017#20",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "끝 문장의 콜론 뒤 나열을 요점으로 잡고 경제 낱말 문장은 비유 재료로 둔다.",
+     "on_fail": "사례·인용 문장에서 멈췄다면 그 문장을 재료로 지우고 결론 쪽 문장으로 간다."
+    },
+    {
+     "step": "빌린다·갚지 않는다 같은 같은 뜻 말을 「미래 세대 고려 없는 남용」으로 묶는다.",
+     "on_fail": "묶을 말이 안 보이면 첫 문장과 끝 문장을 나란히 놓고 같은 뜻인지 맞댄다."
+    },
+    {
+     "step": "주체(현세대)와 피해 쪽(미래 세대)을 남겨 방향을 정한다.",
+     "on_fail": "선지 서술이 남으면 지문 결론이 그 말을 실제로 하는지 한 번 더 묻는다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GIST"
+  },
+  {
+   "item_id": "2017#20",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "세대와 환경이 핵심어 그대로다.",
+     "how_to_reject": "미래 세대는 투표도 못 한다고 해, 협력이 중요하다는 선지는 방향이 반대다."
+    },
+    {
+     "n": 2,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "why_tempting": "나라 표현과 국제 공조 통념이 붙는다.",
+     "how_to_reject": "국제 공조에 해당하는 말이 지문에 없다."
+    },
+    {
+     "n": 3,
+     "verdict": "correct",
+     "why_correct": "선지 ③ '현세대는 미래 세대에 대한 고려 없이 환경 자원을 남용하고 있다.' 의 세 성분이 4번 문장 'We borrow environmental capital from future generations with no intention or prospect of repaying' 에 그대로 있다 — 주어 'We'=현세대, 'environmental capital from future generations'=미래 세대의 환경 자원, 'with no intention or prospect of repaying'=고려 없이. '남용'의 정도는 2번 문장 'too heavily, too quickly, on already overdrawn environmental resource accounts' 가 보탠다."
+    },
+    {
+     "n": 4,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "경제 낱말이 이어져 경제력이 축으로 보인다.",
+     "how_to_reject": "부유국·가난한 나라 모두라고 했으니 주체를 선진국으로 바꾼 것이다."
+    },
+    {
+     "n": 5,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "발전과 자원이 첫 두 문장에 있다.",
+     "how_to_reject": "발전 노력이 자원을 고갈시킨다는 화살표를 거꾸로 세웠다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GIST"
+  },
+  {
+   "item_id": "2019#22",
+   "field": "design_intent",
+   "value": "첫 문장 명제를 끝 문장에서 되풀이하고 사이에 연구 범주 열거를 끼운다. 열거 하나를 붙잡지 않고 수미를 묶는지 가른다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GIST"
+  },
+  {
+   "item_id": "2019#22",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "세미콜론 열거 문장을 각론으로 두고 첫 문장과 끝 문장을 요점으로 잡는다.",
+     "on_fail": "사례·인용 문장에서 멈췄다면 그 문장을 재료로 지우고 결론 쪽 문장으로 간다."
+    },
+    {
+     "step": "두 문장의 같은 뜻(정보가 측정·평가되는 재화가 됨)을 한 줄로 묶는다.",
+     "on_fail": "묶을 말이 안 보이면 첫 문장과 끝 문장을 나란히 놓고 같은 뜻인지 맞댄다."
+    },
+    {
+     "step": "열거 항목이 아니라 그 묶음 판단 쪽으로 정한다.",
+     "on_fail": "선지 서술이 남으면 지문 결론이 그 말을 실제로 하는지 한 번 더 묻는다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GIST"
+  },
+  {
+   "item_id": "2019#22",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "why_tempting": "매체라는 낱말이 보인다.",
+     "how_to_reject": "정보가 매체 밖에서 제 삶을 얻었다는 말이고, 전달 방식은 지문 축이 아니다."
+    },
+    {
+     "n": 2,
+     "verdict": "correct",
+     "why_correct": "선지 ②의 '정보 기반 사회' 는 첫 문장의 'With the industrial society evolving into an information-based society' 이고, '독자적 상품 가치를 지닌다' 는 같은 문장의 'information as a product, a commodity with its own value' 다 — commodity = 상품, its own value = 독자적 가치로 낱말이 하나씩 맞물린다. 마지막 문장 'Information has become a recognized entity to be measured, evaluated, and priced.' 의 priced 가 그 가치가 값으로 매겨진다는 뜻이라 같은 명제를 술어로 되풀이한다.",
+     "confirmed_at": {
+      "note": "가운데 세 문장은 정보경제학의 하위 항목 나열이라 확정력이 없다",
+      "sentence_index": [
+       1,
+       5
+      ]
+     }
+    },
+    {
+     "n": 3,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "why_tempting": "의사 결정이 열거 안에 있다.",
+     "how_to_reject": "정보 처리 단순화라는 서술이 지문에 없다."
+    },
+    {
+     "n": 4,
+     "trap": "부분을 전체로 올리기",
+     "verdict": "distractor",
+     "why_tempting": "생산성이 열거에 두 번 나온다.",
+     "how_to_reject": "열거 한 항목이라 결론으로 올릴 수 없다."
+    },
+    {
+     "n": 5,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "why_tempting": "정보 사회면 개인 정보 보호가 떠오른다.",
+     "how_to_reject": "보호에 해당하는 말이 지문에 없다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GIST"
+  },
+  {
+   "item_id": "2020#22",
+   "field": "design_intent",
+   "value": "놀랍지만 참인 명제를 But 으로 일반 명제로 넓히고, 예증과 말장난을 그 뒤에 붙인다. 되풀이되는 「경제 기록이 문자를 이끌었다」를 묶는지 가른다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GIST"
+  },
+  {
+   "item_id": "2020#22",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "예증(문학에 못 닿은 문명·영수증 더미)을 사례로 두고 첫 문장과 But 문장을 요점으로 잡는다.",
+     "on_fail": "사례·인용 문장에서 멈췄다면 그 문장을 재료로 지우고 결론 쪽 문장으로 간다."
+    },
+    {
+     "step": "원동력·늘 따랐다 같은 같은 뜻 말을 한 줄로 묶는다.",
+     "on_fail": "묶을 말이 안 보이면 첫 문장과 끝 문장을 나란히 놓고 같은 뜻인지 맞댄다."
+    },
+    {
+     "step": "But 뒤 문장에서 필자가 기운 쪽(경제 활동이 기록을 낳음)을 정한다.",
+     "on_fail": "선지 서술이 남으면 지문 결론이 그 말을 실제로 하는지 한 번 더 묻는다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GIST"
+  },
+  {
+   "item_id": "2020#22",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "부분을 전체로 올리기",
+     "verdict": "distractor",
+     "why_tempting": "문학에 못 닿은 문명이 실제로 나온다.",
+     "how_to_reject": "그것은 앞 명제를 받치는 예증 하나다."
+    },
+    {
+     "n": 2,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "예언자 기록이 나와 종교가 화제처럼 보인다.",
+     "how_to_reject": "이윤 기록이 예언자 기록보다 앞섰다고 했으니 방향이 반대다."
+    },
+    {
+     "n": 3,
+     "trap": "부분을 전체로 올리기",
+     "verdict": "distractor",
+     "why_tempting": "경제와 문명을 함께 담는다.",
+     "how_to_reject": "경제가 문명 수준을 결정한다는 비교는 지문에 없어 범위를 키웠다."
+    },
+    {
+     "n": 4,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "문학·경제·기록이 함께 나온다.",
+     "how_to_reject": "수단과 대상을 뒤바꿔, 상업 기록으로 문화를 안다는 화살표를 뒤집었다."
+    },
+    {
+     "n": 5,
+     "verdict": "correct",
+     "why_correct": "선지 ⑤의 '원동력'은 1번 문장 the driving force for an advance as fundamental as written language 의 driving force 를, '경제 활동은 문자 기록의'라는 관계는 2번 문장 the desire for written records has always accompanied economic activity 를 압축한다. '고대 사회에서'는 6번 문장 What survives these ancient societies 가 범위를 정한다. 1번의 구체 사례(양 세기)를 '경제 활동'으로 추상화한 것이 표현 변환의 핵심이다.",
+     "confirmed_at": {
+      "note": "1번 문장은 사실(양 세기가 문자의 원동력)을 전제한 채 '놀랍게 보일 수 있다'고 말하고, 2번 문장의 But 은 그 인상을 반박하며 사실을 경제 활동 일반으로 넓힌다. 두 문장이 함께 경제 활동과 문자 기록의 관계를 확정한다",
+      "sentence_index": [
+       1,
+       2
+      ]
+     }
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GIST"
+  },
+  {
+   "item_id": "2021#22",
+   "field": "design_intent",
+   "value": "세 단계 시간 순서를 깔고 중간 단계를 길게 써 요지로 오인하게 한다. 끝 문장의 귀결까지 묶는지 가른다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GIST"
+  },
+  {
+   "item_id": "2021#22",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "접근성 문장을 중간 단계로 두고 끝 문장(비평이 대중 의견을 반영)을 요점으로 잡는다.",
+     "on_fail": "사례·인용 문장에서 멈췄다면 그 문장을 재료로 지우고 결론 쪽 문장으로 간다."
+    },
+    {
+     "step": "대중 의견을 먼저 본다는 말과 반영한다는 말을 한 줄로 묶는다.",
+     "on_fail": "묶을 말이 안 보이면 첫 문장과 끝 문장을 나란히 놓고 같은 뜻인지 맞댄다."
+    },
+    {
+     "step": "변화 전후에서 필자가 말한 방향(비평의 근거가 대중 쪽으로)을 정한다.",
+     "on_fail": "선지 서술이 남으면 지문 결론이 그 말을 실제로 하는지 한 번 더 묻는다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GIST"
+  },
+  {
+   "item_id": "2021#22",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "verdict": "correct",
+     "why_correct": "선지 ①의 '미디어 환경의 변화' 는 3번째 문장의 'Once the internet made music easily accessible' 와 'availability of new music became democratized' 이고, '음악 비평이 대중의 영향을 받게 되었다' 는 마지막 문장의 'music reviews began to reflect ― consciously or subconsciously ― public opinion' 이다. 같은 문장 안 'instead of music reviews guiding popular opinion toward art' 이 방향이 비평→여론에서 여론→비평으로 뒤집혔음을 못박아, '영향을 받게 되었다' 라는 수동 방향까지 확정한다.",
+     "confirmed_at": {
+      "note": "원인(인터넷)과 결과(비평이 여론을 반영)가 서로 다른 문장에 있어 두 자리가 모두 필요하다",
+      "sentence_index": [
+       3,
+       7
+      ]
+     }
+    },
+    {
+     "n": 2,
+     "trap": "부분을 전체로 올리기",
+     "verdict": "distractor",
+     "why_tempting": "인터넷 접근성이 실제로 있다.",
+     "how_to_reject": "그것은 결론의 전제일 뿐이고 다양한 장르는 지문에 없다."
+    },
+    {
+     "n": 3,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "비평은 주관적이라는 통념이 있다.",
+     "how_to_reject": "근거가 대중 쪽으로 옮겨 갔다는 말이라 방향이 반대다."
+    },
+    {
+     "n": 4,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "lure_quote": "critics now could access the opinions of the masses on a particular album",
+     "why_tempting": "대중 의견 확인 뒤 공개라는 순서가 같다.",
+     "how_to_reject": "대중 의견을 본 뒤 내놓는 것은 비평인데 음악으로 바꿨다."
+    },
+    {
+     "n": 5,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "why_tempting": "매체 변화로 질이 오른다는 결론이 흔하다.",
+     "how_to_reject": "비평의 질을 평가하는 말이 지문에 없다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GIST"
+  },
+  {
+   "item_id": "2022#22",
+   "field": "design_intent",
+   "value": "피할 수 있는 위해와 없는 위해를 가르고 사회적 대응을 후자에만 붙인다. 감정적 사례를 요지로 오인하지 않는지 가른다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GIST"
+  },
+  {
+   "item_id": "2022#22",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "분노 사례 문장을 재료로 두고 피하기 어려운 위해와 사회적 대응을 잇는 문장을 요점으로 잡는다.",
+     "on_fail": "사례·인용 문장에서 멈췄다면 그 문장을 재료로 지우고 결론 쪽 문장으로 간다."
+    },
+    {
+     "step": "피하기 어렵다·사회가 나서야 한다는 같은 뜻 말을 묶는다.",
+     "on_fail": "묶을 말이 안 보이면 첫 문장과 끝 문장을 나란히 놓고 같은 뜻인지 맞댄다."
+    },
+    {
+     "step": "필자가 가르는 축(피할 수 있음/없음)에서 기운 쪽을 정한다.",
+     "on_fail": "선지 서술이 남으면 지문 결론이 그 말을 실제로 하는지 한 번 더 묻는다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GIST"
+  },
+  {
+   "item_id": "2022#22",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "why_tempting": "오염 피해에 보상이 따른다는 통념이 있다.",
+     "how_to_reject": "보상에 해당하는 말이 지문에 없다."
+    },
+    {
+     "n": 2,
+     "verdict": "correct",
+     "why_correct": "선지 ②의 두 성분이 이웃한 두 문장에 하나씩 있다. '개인이 피하기 어려운 유해 환경 요인' 은 2번째 문장의 'Some environmental contaminants are difficult to avoid' 와 'exposure is largely involuntary' 이고, '사회적 대응이 필요하다' 는 3번째 문장의 'may require societal action, such as public awareness and public health measures' 다. societal action = 사회적 대응, require = 필요, difficult to avoid = 피하기 어려운 으로 낱말이 하나씩 맞물린다.",
+     "confirmed_at": {
+      "note": "4·5번 문장(도덕적 분노)은 이 처방이 요구되는 정서적 근거일 뿐이라 단독으로는 '사회적 대응' 을 못 준다",
+      "sentence_index": [
+       2,
+       3
+      ]
+     }
+    },
+    {
+     "n": 3,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "lure_quote": "felt to be more morally egregious than those hazards that can be avoided",
+     "why_tempting": "도덕적 분노가 지문에 있다.",
+     "how_to_reject": "분노는 사람들의 반응 서술이지 필자 결론이 아니다."
+    },
+    {
+     "n": 4,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "why_tempting": "예방이 사후 대응보다 낫다는 결론이 관용적이다.",
+     "how_to_reject": "지문 축은 예방 대 사후가 아니라 피할 수 있음 대 없음이다."
+    },
+    {
+     "n": 5,
+     "trap": "부분을 전체로 올리기",
+     "verdict": "distractor",
+     "why_tempting": "대기오염이 괄호 안에 나온다.",
+     "how_to_reject": "괄호 예시 셋 중 하나이고 국제 협력은 지문에 없다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GIST"
+  },
+  {
+   "item_id": "2024#22",
+   "field": "design_intent",
+   "value": "처방을 명령문 대신 「응답되지 않는다」는 결핍과 잃어버린 기회로만 남긴다. 결핍을 뒤집어 판단으로 올리는지 가른다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GIST"
+  },
+  {
+   "item_id": "2024#22",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "끝 쪽 결핍·잃은 기회 문장을 요점으로 잡는다.",
+     "on_fail": "사례·인용 문장에서 멈췄다면 그 문장을 재료로 지우고 결론 쪽 문장으로 간다."
+    },
+    {
+     "step": "응답하지 않음과 놓친 기회를 「칭찬에 응답하면 관계가 깊어진다」로 묶는다.",
+     "on_fail": "묶을 말이 안 보이면 첫 문장과 끝 문장을 나란히 놓고 같은 뜻인지 맞댄다."
+    },
+    {
+     "step": "필자가 기운 쪽(긍정 댓글에 답하기)을 정한다.",
+     "on_fail": "선지 서술이 남으면 지문 결론이 그 말을 실제로 하는지 한 번 더 묻는다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GIST"
+  },
+  {
+   "item_id": "2024#22",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "verdict": "correct",
+     "why_correct": "'브랜드 칭찬'이 brand compliments 에, '응답'이 unanswered 의 뒤집힘에, '관계 증진'이 connect more deeply with individual customers·create a solid fan 에 대응해 세 성분이 모두 지문 문장에 걸린다."
+    },
+    {
+     "n": 2,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "why_tempting": "칭찬의 원인 이해가 분석처럼 보인다.",
+     "how_to_reject": "그것은 응답 안 해서 놓친 일이고 분석을 권하는 서술은 없다."
+    },
+    {
+     "n": 3,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "우선순위가 신속한 응대로 읽힌다.",
+     "how_to_reject": "빠른 응대가 좋은 반응을 부른다는 화살표는 지문 순서와 반대다."
+    },
+    {
+     "n": 4,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "언짢은 경험도 나온다.",
+     "how_to_reject": "뒤는 긍정 댓글로 고정돼, 부정 의견 수용은 방향이 다르다."
+    },
+    {
+     "n": 5,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "why_tempting": "고객 의견 경청이 무난하다.",
+     "how_to_reject": "결핍은 듣지 않음이 아니라 답하지 않음이고 이미지 쇄신은 지문에 없다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GIST"
+  },
+  {
+   "item_id": "2025#22",
+   "field": "design_intent",
+   "value": "첫 문장 삽입구에 정의 요소를 넣고 실제 결과는 뒤에 흩는다. 감정 이해를 감정 조절로 바꾼 선지를 걸러 내는지 가른다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GIST"
+  },
+  {
+   "item_id": "2025#22",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "갈등 예시를 사례로 두고 감정 이해 능력과 그 결과(소통·협력)를 요점으로 잡는다.",
+     "on_fail": "사례·인용 문장에서 멈췄다면 그 문장을 재료로 지우고 결론 쪽 문장으로 간다."
+    },
+    {
+     "step": "흩어진 결과 문장을 「감정 이해가 소통과 협력을 돕는다」로 묶는다.",
+     "on_fail": "묶을 말이 안 보이면 첫 문장과 끝 문장을 나란히 놓고 같은 뜻인지 맞댄다."
+    },
+    {
+     "step": "주체(감정 이해 능력)와 방향을 남겨 결론과 맞댄다.",
+     "on_fail": "선지 서술이 남으면 지문 결론이 그 말을 실제로 하는지 한 번 더 묻는다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GIST"
+  },
+  {
+   "item_id": "2025#22",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "verdict": "correct",
+     "why_correct": "'감정 이해 능력'이 The ability to understand emotions 에, '소통'이 clear communication 에, '협력'이 (i.e. cooperate) 에, '집단 내'가 in group settings·group functioning 에 각각 대응해 네 성분이 모두 지문 낱말에 걸린다."
+    },
+    {
+     "n": 2,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "관점 갖기와 감정 표현이 다 나온다.",
+     "how_to_reject": "두 요소는 한 능력에서 나온 결과인데 서로 원인·결과로 이었다."
+    },
+    {
+     "n": 3,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "자기 감정 말하기 장면이 있다.",
+     "how_to_reject": "바로 뒤에서 타인 관점까지 넓혀, 결론 항을 줄였다."
+    },
+    {
+     "n": 4,
+     "trap": "부분을 전체로 올리기",
+     "verdict": "distractor",
+     "why_tempting": "감정 어휘가 삽입구에 있다.",
+     "how_to_reject": "정의를 풀어 쓴 한 항목이라 결론으로 올릴 수 없다."
+    },
+    {
+     "n": 5,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "why_tempting": "갈등 해결이 끝 문장에 있다.",
+     "how_to_reject": "조절·통제에 해당하는 말이 없고 지문은 감정 이해만 다룬다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GIST"
+  },
+  {
+   "item_id": "2026#22",
+   "field": "design_intent",
+   "value": "낯선 합성어 정의를 앞에 길게 두고 실제 판단(균형·양쪽 동시 추구)은 This means 문장들에 흩는다. 흩어진 판단을 묶는지 가른다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GIST"
+  },
+  {
+   "item_id": "2026#22",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "정의 문장을 개념 소개로 두고 This means 문장들을 요점으로 잡는다.",
+     "on_fail": "사례·인용 문장에서 멈췄다면 그 문장을 재료로 지우고 결론 쪽 문장으로 간다."
+    },
+    {
+     "step": "균형·둘 다 추구라는 같은 뜻 말을 한 줄로 묶는다.",
+     "on_fail": "묶을 말이 안 보이면 첫 문장과 끝 문장을 나란히 놓고 같은 뜻인지 맞댄다."
+    },
+    {
+     "step": "경쟁 쪽으로 기우는 경향 문장 뒤에서 필자가 기운 쪽(균형)을 정한다.",
+     "on_fail": "선지 서술이 남으면 지문 결론이 그 말을 실제로 하는지 한 번 더 묻는다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GIST"
+  },
+  {
+   "item_id": "2026#22",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "verdict": "correct",
+     "why_correct": "선지 ①의 '균형 잡힌 접근'은 6번 문장의 a careful balancing act 를, '협력과 경쟁 사이'는 each activity 가 가리키는 collaborative/competitive 두 행동을, '요구된다'는 may be required 를 옮긴 것이다. 지문 낱말을 그대로 쓰지 않고 6·9·10번의 처방 전체를 '균형 잡힌 접근'으로 추상화한 표현 변환이다.",
+     "confirmed_at": {
+      "note": "6번 문장의 balancing act 가 균형을, 10번 문장의 not neglected at the expense of the other 가 양쪽을 다 지켜야 함을 확정한다",
+      "sentence_index": [
+       6,
+       10
+      ]
+     }
+    },
+    {
+     "n": 2,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "why_tempting": "신뢰가 스포츠 정신으로 옮겨진다.",
+     "how_to_reject": "교육에 해당하는 말이 지문에 없다."
+    },
+    {
+     "n": 3,
+     "trap": "부분을 전체로 올리기",
+     "verdict": "distractor",
+     "why_tempting": "관리자가 경쟁에 기운다는 문장이 있다.",
+     "how_to_reject": "그것은 경향 서술이고 바로 뒤에서 균형으로 되받는다."
+    },
+    {
+     "n": 4,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "자원 효율을 위한 협력이 나온다.",
+     "how_to_reject": "같은 문장이 경쟁도 함께 세우니 한 축만 남겨 결론을 줄였다."
+    },
+    {
+     "n": 5,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "why_tempting": "필연적으로와 성과를 이으면 그럴듯하다.",
+     "how_to_reject": "필연은 정보 공유에 걸린 말이라 서술 대상이 바뀌었다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GIST"
+  },
+  {
+   "item_id": "M1809#21",
+   "field": "design_intent",
+   "value": "하향 비교로 열고 물음으로 뒤집은 뒤 답(반영)을 준다. 물음 뒤의 답까지 따라가 판단으로 올리는지 가른다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GIST"
+  },
+  {
+   "item_id": "M1809#21",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "하향 비교 도입과 물음 문장을 문제 제기로 두고 그 답 문장을 요점으로 잡는다.",
+     "on_fail": "사례·인용 문장에서 멈췄다면 그 문장을 재료로 지우고 결론 쪽 문장으로 간다."
+    },
+    {
+     "step": "연결해 자기를 높인다는 말과 친구 사례를 한 줄로 묶는다.",
+     "on_fail": "묶을 말이 안 보이면 첫 문장과 끝 문장을 나란히 놓고 같은 뜻인지 맞댄다."
+    },
+    {
+     "step": "역접·물음 뒤에서 필자가 기운 쪽(남의 성취로 자기를 높임)을 정한다.",
+     "on_fail": "선지 서술이 남으면 지문 결론이 그 말을 실제로 하는지 한 번 더 묻는다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GIST"
+  },
+  {
+   "item_id": "M1809#21",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "비교를 다루니 자기 평가가 맞아 보인다.",
+     "how_to_reject": "비교의 기능은 객관 평가가 아니라 자기 높이기라 방향이 반대다."
+    },
+    {
+     "n": 2,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "why_tempting": "자기와 무관한 영역 표현이 있다.",
+     "how_to_reject": "조건 서술일 뿐 그렇게 하라는 서술은 지문 결론에 없다."
+    },
+    {
+     "n": 3,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "why_tempting": "하향 비교가 해롭다는 담론이 익숙하다.",
+     "how_to_reject": "자기발전 효과를 평가하는 말이 지문에 없다."
+    },
+    {
+     "n": 4,
+     "trap": "부분을 전체로 올리기",
+     "verdict": "distractor",
+     "why_tempting": "두 과정을 오간다는 문장이 있다.",
+     "how_to_reject": "비교를 하지 않는다고 하지 않았고, 조건 서술 한 조각을 키웠다."
+    },
+    {
+     "n": 5,
+     "verdict": "correct",
+     "why_correct": "선지 ⑤의 '타인의 성취를 자신과 연결하여'는 7번 문장의 we flatter ourselves by association with others’ accomplishments 를 — by association 을 '연결하여', others’ accomplishments 를 '타인의 성취'로 — 옮겼고, '긍정적인 자아상을 유지할 수 있다'는 6번 문장의 lets us maintain favorable self-views 를 옮겼다. 행위(7번)와 목적(6번)이 서로 다른 문장에 있어 선지가 둘을 한 문장으로 합친 것이다.",
+     "confirmed_at": {
+      "note": "행위(연결, 7번)와 목적(자아상 유지, 6번)이 서로 다른 문장에 있어 두 자리가 모두 필요하다. 8번 축구 사례는 같은 구조의 예시다",
+      "sentence_index": [
+       6,
+       7
+      ]
+     }
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GIST"
+  },
+  {
+   "item_id": "M2006#22",
+   "field": "design_intent",
+   "value": "데이터에서 지식까지의 사슬을 설명한 뒤 The problem however 로 막힌 고리를 말한다. 앞 설명만 읽어 반대 결론에 닿지 않는지 가른다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GIST"
+  },
+  {
+   "item_id": "M2006#22",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "데이터 수집 설명을 배경으로 두고 The problem 뒤 끝 문장을 요점으로 잡는다.",
+     "on_fail": "사례·인용 문장에서 멈췄다면 그 문장을 재료로 지우고 결론 쪽 문장으로 간다."
+    },
+    {
+     "step": "정보가 빈곤하다는 말과 변환이 도전이라는 말을 한 줄로 묶는다.",
+     "on_fail": "묶을 말이 안 보이면 첫 문장과 끝 문장을 나란히 놓고 같은 뜻인지 맞댄다."
+    },
+    {
+     "step": "however 뒤에서 필자가 기운 쪽(변환 능력)을 정한다.",
+     "on_fail": "선지 서술이 남으면 지문 결론이 그 말을 실제로 하는지 한 번 더 묻는다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GIST"
+  },
+  {
+   "item_id": "M2006#22",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "부분을 전체로 올리기",
+     "verdict": "distractor",
+     "why_tempting": "고객 행동 예측이 끝에 있다.",
+     "how_to_reject": "변환을 잘했을 때 따라오는 결과라 딸린 한 조각이다."
+    },
+    {
+     "n": 2,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "why_tempting": "데이터 기반 판단으로 위기를 넘는다는 말이 익숙하다.",
+     "how_to_reject": "위기에 해당하는 말이 지문에 없다."
+    },
+    {
+     "n": 3,
+     "verdict": "correct",
+     "why_correct": "선지 ③의 '데이터를 정보와 지식으로 변환하는 능력' 은 마지막 문장의 'how to transform raw data into information and eventually into knowledge' 이고, '기업 경쟁력' 은 2번째 문장의 'knowledge as the important resource that gains competitive advantage for companies' 다. 두 문장을 잇는 고리가 마지막 문장 끝의 'which if exploited correctly provides the capabilities to predict customers behaviour and business trends' 이라, 변환 능력이 곧 경쟁 우위의 원천이라는 선지의 방향이 확정된다.",
+     "confirmed_at": {
+      "note": "6·7번 문장이 병목을 데이터 확보가 아니라 변환 쪽으로 옮겨 놓아, 선지 ④(기초 데이터 확보)와 갈린다",
+      "sentence_index": [
+       2,
+       8
+      ]
+     }
+    },
+    {
+     "n": 4,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "앞부분이 데이터 확보를 길게 말한다.",
+     "how_to_reject": "데이터 부족은 문제가 아니라고 했으니 방향이 반대다."
+    },
+    {
+     "n": 5,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "why_tempting": "경쟁 우위가 수익성으로 읽힌다.",
+     "how_to_reject": "경쟁 우위를 주는 것은 지식이고 데이터 값을 매기는 서술은 없다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GIST"
+  },
+  {
+   "item_id": "M2106#22",
+   "field": "design_intent",
+   "value": "정의가 함의를 갖는다고 선언하고 좁은 정의와 넓은 정의의 귀결을 나란히 둔다. 가운데 사례 소재를 요지로 오인하지 않는지 가른다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GIST"
+  },
+  {
+   "item_id": "M2106#22",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "축구 소녀 사례를 재료로 두고 첫 문장과 끝 문장을 요점으로 잡는다.",
+     "on_fail": "사례·인용 문장에서 멈췄다면 그 문장을 재료로 지우고 결론 쪽 문장으로 간다."
+    },
+    {
+     "step": "좁은 정의의 해와 넓은 정의의 이득을 「정의가 참여와 건강을 좌우한다」로 묶는다.",
+     "on_fail": "묶을 말이 안 보이면 첫 문장과 끝 문장을 나란히 놓고 같은 뜻인지 맞댄다."
+    },
+    {
+     "step": "필자가 기운 쪽(넓은 정의)을 정한다.",
+     "on_fail": "선지 서술이 남으면 지문 결론이 그 말을 실제로 하는지 한 번 더 묻는다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GIST"
+  },
+  {
+   "item_id": "M2106#22",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "lure_quote": "physical activities that are played for pleasure",
+     "why_tempting": "즐거움이 끝 문장에 있다.",
+     "how_to_reject": "즐거움은 넓은 정의가 담을 성격이고 기량 향상 조건이 아니다."
+    },
+    {
+     "n": 2,
+     "trap": "부분을 전체로 올리기",
+     "verdict": "distractor",
+     "lure_quote": "a definition emphasizes rules, competition, and high performance",
+     "why_tempting": "규칙·경쟁이 그대로 있다.",
+     "how_to_reject": "조건절의 한 성분이고 그 귀결은 배제라는 나쁜 결과다."
+    },
+    {
+     "n": 3,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "정의와 참여의 관계를 말한다.",
+     "how_to_reject": "정의가 원인이고 참여가 결과인데 화살표를 뒤집었다."
+    },
+    {
+     "n": 4,
+     "verdict": "correct",
+     "why_correct": "선지 ④의 세 항이 마지막 문장 하나에 다 들어 있다. 조건절 'When sport is defined to include a wide range of physical activities' 가 '스포츠의 정의' 이고, 주절의 'physical activity rates will be high' 가 '신체 활동 참여', 'overall health benefits are likely' 가 '건강' 이다. 첫 문장 'Official definitions of sport have important implications' 의 implications 가 무엇의 함의인지도 여기서 채워지므로, '정의 → 참여 → 건강' 이라는 선지의 인과 방향이 그대로 성립한다.",
+     "confirmed_at": {
+      "note": "4번째 문장은 좁은 정의 쪽 반대 방향(inactive · health-care costs)이라 같은 변수 셋을 한 번 더 확인해 준다",
+      "sentence_index": [
+       1,
+       5
+      ]
+     }
+    },
+    {
+     "n": 5,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "why_tempting": "여가와 사회생활이 낱말로 겹친다.",
+     "how_to_reject": "여가가 대인 관계를 낳는다는 서술은 지문에 없다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GIST"
+  },
+  {
+   "item_id": "M2109#22",
+   "field": "design_intent",
+   "value": "음악의 기능을 길게 열거하다 끝 한 문장에서 수혜자와 최종 상태를 밝힌다. 열거 하나에 빠지지 않고 끝 판단으로 올리는지 가른다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GIST"
+  },
+  {
+   "item_id": "M2109#22",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "열거 문장들을 각론으로 두고 끝 문장(어린이가 책임 있는 시민으로 균형 성장)을 요점으로 잡는다.",
+     "on_fail": "사례·인용 문장에서 멈췄다면 그 문장을 재료로 지우고 결론 쪽 문장으로 간다."
+    },
+    {
+     "step": "열거된 기능들이 같은 결론으로 모이는지 묶는다.",
+     "on_fail": "묶을 말이 안 보이면 첫 문장과 끝 문장을 나란히 놓고 같은 뜻인지 맞댄다."
+    },
+    {
+     "step": "끝 문장의 수단 한정(노래·춤·악기)을 지운 선지가 없는지 맞댄다.",
+     "on_fail": "선지 서술이 남으면 지문 결론이 그 말을 실제로 하는지 한 번 더 묻는다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GIST"
+  },
+  {
+   "item_id": "M2109#22",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 5,
+     "verdict": "correct",
+     "why_correct": "7번 문장의 'the well-balanced development of young children into the responsible citizens' 가 선지 ⑤의 '균형 잡힌 시민으로 성장하게 해 준다' 와 낱말 단위로 대응하고, 그 성장을 일으키는 수단은 같은 문장의 'through song, dance, and instrument play' 곧 음악이다. 선지의 사회･문화적으로는 4번 문장의 cultural knowledge and sensitivity 가 채운다.",
+     "confirmed_at": {
+      "note": "3·4·6번 문장은 효용을 하나씩 나열할 뿐이고, 그것들을 한 귀착점으로 묶는 문장은 7번뿐이다",
+      "sentence_index": [
+       7
+      ]
+     }
+    },
+    {
+     "n": 1,
+     "trap": "부분을 전체로 올리기",
+     "verdict": "distractor",
+     "why_tempting": "균형 성장이 끝 문장과 겹친다.",
+     "how_to_reject": "성장을 이끄는 것은 음악으로 한정됐는데 다양한 경험으로 넓혔다."
+    },
+    {
+     "n": 2,
+     "trap": "부분을 전체로 올리기",
+     "verdict": "distractor",
+     "why_tempting": "편견과 문화 선호가 그대로 있다.",
+     "how_to_reject": "편견이 생기기 전이라는 시기만 말한 조각이다."
+    },
+    {
+     "n": 3,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "why_tempting": "노출과 예술적이 함께 나온다.",
+     "how_to_reject": "예술적 감각이 향상된다는 서술이 지문에 없다."
+    },
+    {
+     "n": 4,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "음악과 문화가 이어진다.",
+     "how_to_reject": "음악이 문화를 만든다는 방향을 문화가 음악에 반영된다로 뒤집었다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GIST"
+  },
+  {
+   "item_id": "M2206#22",
+   "field": "design_intent",
+   "value": "계획의 이점을 길게 나열하고 한계 양보 뒤 however 로 되받는다. however 뒤까지 읽어 판단을 묶는지 가른다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GIST"
+  },
+  {
+   "item_id": "M2206#22",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "양보 문장을 양보로 두고 however 뒤 문장과 이점 나열을 요점으로 잡는다.",
+     "on_fail": "사례·인용 문장에서 멈췄다면 그 문장을 재료로 지우고 결론 쪽 문장으로 간다."
+    },
+    {
+     "step": "시간·예산 안에서 효율적으로 한다는 말과 성공 가능성을 높인다는 말을 묶는다.",
+     "on_fail": "묶을 말이 안 보이면 첫 문장과 끝 문장을 나란히 놓고 같은 뜻인지 맞댄다."
+    },
+    {
+     "step": "however 뒤에서 필자가 기운 쪽(계획이 효율과 성공을 높임)을 정한다.",
+     "on_fail": "선지 서술이 남으면 지문 결론이 그 말을 실제로 하는지 한 번 더 묻는다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GIST"
+  },
+  {
+   "item_id": "M2206#22",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 4,
+     "verdict": "correct",
+     "why_correct": "선지 ④는 두 성분으로 나뉜다. '일의 효율성을 증대시키고'는 7번 문장 uses the resources efficiently within the allowable time and given budget 을, '성공 가능성을 높인다'는 9번 문장 greatly improve its chances 를 옮겼다. '면밀한 계획 수립'은 2번 문장 Proper planning forces detailed thinking 의 환언이다. 8번 문장이 부정하는 것은 guarantee 이지 chances 가 아니어서 두 성분이 다 살아남는다.",
+     "confirmed_at": {
+      "note": "8번 문장에서 읽기를 멈추면 계획의 한계로 닫힌다 — 9번 문장의 does, however 가 명제의 방향을 되돌린다",
+      "sentence_index": [
+       9
+      ]
+     }
+    },
+    {
+     "n": 1,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "효율이 속도로 읽힌다.",
+     "how_to_reject": "필자는 상세한 사고를 요구하니 간소화는 방향이 반대다."
+    },
+    {
+     "n": 2,
+     "trap": "부분을 전체로 올리기",
+     "verdict": "distractor",
+     "why_tempting": "예산이 지문에 나온다.",
+     "how_to_reject": "예산은 지킬 제약일 뿐 확보 한 조각을 결론으로 올렸다."
+    },
+    {
+     "n": 3,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "why_tempting": "위험과 계획이 함께 나와 수정이 떠오른다.",
+     "how_to_reject": "계획을 수정하라는 서술이 지문에 없다."
+    },
+    {
+     "n": 5,
+     "trap": "부분을 전체로 올리기",
+     "verdict": "distractor",
+     "why_tempting": "세부와 사업이 겹친다.",
+     "how_to_reject": "주어에 규모 한정이 없는데 대규모 사업으로 넓혔다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GIST"
+  },
+  {
+   "item_id": "M2209#22",
+   "field": "design_intent",
+   "value": "추상 장치를 겹치고 전문가 권한의 위험을 길게 넣는다. 첫 문장과 끝 문장이 같은 축을 말함을 묶는지 가른다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GIST"
+  },
+  {
+   "item_id": "M2209#22",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "위험 서술과 인용을 재료로 두고 첫 문장(관계 조건 협상)과 끝 문장(자율은 일방통행이 아님)을 요점으로 잡는다.",
+     "on_fail": "사례·인용 문장에서 멈췄다면 그 문장을 재료로 지우고 결론 쪽 문장으로 간다."
+    },
+    {
+     "step": "두 문장을 「자율에는 책임이 따른다」로 묶는다.",
+     "on_fail": "묶을 말이 안 보이면 첫 문장과 끝 문장을 나란히 놓고 같은 뜻인지 맞댄다."
+    },
+    {
+     "step": "비판문으로 기울지 않고 필자가 선 쪽을 정한다.",
+     "on_fail": "선지 서술이 남으면 지문 결론이 그 말을 실제로 하는지 한 번 더 묻는다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GIST"
+  },
+  {
+   "item_id": "M2209#22",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "verdict": "correct",
+     "why_correct": "6번 문장의 'Autonomy has never been a one-way street' 가 선지 ①의 '자율성은 그에 상응하는 사회적 책임을 수반한다' 와 대응하고, 그 대가가 무엇인지는 3번 문장의 'is premised on their willingness and ability to contribute to social well-being' 이 지정한다. 2번 문장의 두 항 pursuit of autonomy 와 demand for accountability 가 그대로 선지의 자율성과 사회적 책임이다.",
+     "confirmed_at": {
+      "note": "6번 문장은 자율성이 무조건적이지 않다고만 말하고 무엇이 조건인지 비워 둔다 — 3번 문장의 premised on 절이 그 자리를 채운다",
+      "sentence_index": [
+       3
+      ]
+     }
+    },
+    {
+     "n": 2,
+     "trap": "부분을 전체로 올리기",
+     "verdict": "distractor",
+     "why_tempting": "자기 이익에 쓰일 수 있다는 문장이 있다.",
+     "how_to_reject": "위험 인식일 뿐 사실 진술이 아니고 한 조각을 키웠다."
+    },
+    {
+     "n": 3,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "why_tempting": "책무성이 지문에 있다.",
+     "how_to_reject": "제도·법령 정비에 해당하는 말이 없다."
+    },
+    {
+     "n": 4,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "why_tempting": "자격이라는 말이 인용에 있다.",
+     "how_to_reject": "그 자격의 대상은 시민 자유라, 전문직 요건이라는 서술은 지문에 없다."
+    },
+    {
+     "n": 5,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "lure_quote": "Society’s granting of power and privilege to the professions",
+     "why_tempting": "특권과 사회 복리가 한 문장에 있다.",
+     "how_to_reject": "특권은 기여 의지를 전제로 주어진다는 화살표를 뒤집었다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GIST"
+  },
+  {
+   "item_id": "M2306#22",
+   "field": "design_intent",
+   "value": "소비자를 간과된 이해관계자로 열고 수동에서 능동으로의 변화로 닫는다. 가운데 소재가 아니라 상태 변화 조건을 묶는지 가른다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GIST"
+  },
+  {
+   "item_id": "M2306#22",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "앱·데이터 공유 문장을 재료로 두고 첫 문장과 끝 문장을 요점으로 잡는다.",
+     "on_fail": "사례·인용 문장에서 멈췄다면 그 문장을 재료로 지우고 결론 쪽 문장으로 간다."
+    },
+    {
+     "step": "알게 되면 참여자가 된다는 뜻의 문장들을 한 줄로 묶는다.",
+     "on_fail": "묶을 말이 안 보이면 첫 문장과 끝 문장을 나란히 놓고 같은 뜻인지 맞댄다."
+    },
+    {
+     "step": "필자가 기운 쪽(아는 소비자가 능동적이 됨)을 정한다.",
+     "on_fail": "선지 서술이 남으면 지문 결론이 그 말을 실제로 하는지 한 번 더 묻는다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GIST"
+  },
+  {
+   "item_id": "M2306#22",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "verdict": "correct",
+     "why_correct": "근거 문장의 'the consumer moves from passive bystander to active participant' 가 선지 ①의 '주체적 소비자가 된다' 와 대응하고, 그 조건은 4번 문장의 'a better understanding of the what, when, and why of data collection and use' 가 '개인정보 제공의 속성을 심층적으로 이해하면' 과 맞물려 채운다. 선지의 조건절과 결과절이 각각 지문의 서로 다른 문장 하나씩에 붙는다.",
+     "confirmed_at": {
+      "note": "6번 문장의 Armed with tools 만으로는 무엇을 갖춘 것인지 비어 있고, 4번 문장의 Without a better understanding 이 그 조건항을 이해로 지정한다",
+      "sentence_index": [
+       4
+      ]
+     }
+    },
+    {
+     "n": 2,
+     "trap": "부분을 전체로 올리기",
+     "verdict": "distractor",
+     "why_tempting": "앱을 좋아한다는 인용이 있다.",
+     "how_to_reject": "불안으로 끝나는 소비자 발화 조각이고 앱 사용 권고가 아니다."
+    },
+    {
+     "n": 3,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "소비자와 데이터가 그대로 있다.",
+     "how_to_reject": "데이터로 경험을 만드는 쪽은 기업인데 소비자로 바꿨다."
+    },
+    {
+     "n": 4,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "대가 문장과 거의 같다.",
+     "how_to_reject": "이미 아는 배경일 뿐이고 상태 변화라는 결론 항을 뺐다."
+    },
+    {
+     "n": 5,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "why_tempting": "개인정보면 유출 위험이 떠오른다.",
+     "how_to_reject": "유출에 해당하는 말이 지문에 없다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GIST"
+  },
+  {
+   "item_id": "M2309#22",
+   "field": "design_intent",
+   "value": "도덕 문제가 밀려나는 관행을 길게 쓰고, 경제학을 부분 인정한 뒤 제한을 붙인다. 인정 부분에서 멈추지 않는지 가른다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GIST"
+  },
+  {
+   "item_id": "M2309#22",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "관행 서술을 문제 제기로 두고 끝 문장(세법은 도덕 목표 설정을 요구)을 요점으로 잡는다.",
+     "on_fail": "사례·인용 문장에서 멈췄다면 그 문장을 재료로 지우고 결론 쪽 문장으로 간다."
+    },
+    {
+     "step": "정의관 적용·목표 설정을 한 줄로 묶는다.",
+     "on_fail": "묶을 말이 안 보이면 첫 문장과 끝 문장을 나란히 놓고 같은 뜻인지 맞댄다."
+    },
+    {
+     "step": "but 뒤에서 필자가 기운 쪽(경제학만으로는 목표를 못 정함)을 정한다.",
+     "on_fail": "선지 서술이 남으면 지문 결론이 그 말을 실제로 하는지 한 번 더 묻는다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GIST"
+  },
+  {
+   "item_id": "M2309#22",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 5,
+     "verdict": "correct",
+     "why_correct": "7번 문장의 'Creating tax policy requires identifying a moral goal' 이 선지 ⑤의 '세법을 만들 때 도덕적 목표를 설정하는 것이 중요하다' 와 성분마다 맞물린다 — creating tax policy↔세법을 만들 때, identifying a moral goal↔도덕적 목표를 설정하는 것, requires↔중요하다. 3번 문장의 at the very heart of the creation of tax laws 가 같은 명제를 뒤집기 표지와 함께 한 번 더 말한다.",
+     "confirmed_at": {
+      "note": "7번 문장만 보면 도덕적 목표가 여러 요건 중 하나로 읽힐 수 있다 — 3번 문장의 at the very heart 가 그것이 중심임을 못 박는다",
+      "sentence_index": [
+       3
+      ]
+     }
+    },
+    {
+     "n": 1,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "why_tempting": "분배 정의가 그대로 있다.",
+     "how_to_reject": "시민 단체에 해당하는 말이 지문에 없다."
+    },
+    {
+     "n": 2,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "why_tempting": "논쟁이 합의 형성으로 읽힌다.",
+     "how_to_reject": "합의에 해당하는 말이 없고 지문은 도덕 분석을 요구한다."
+    },
+    {
+     "n": 3,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "why_tempting": "세금이 지문 전체에 나온다.",
+     "how_to_reject": "세금은 만드는 쪽 문제로만 쓰이고 납세 성실성 서술은 없다."
+    },
+    {
+     "n": 4,
+     "trap": "부분을 전체로 올리기",
+     "verdict": "distractor",
+     "why_tempting": "경제학이 입법을 돕는다는 앞 절이 있다.",
+     "how_to_reject": "but 앞 절만 떼어 온 조각이다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GIST"
+  },
+  {
+   "item_id": "M2406#22",
+   "field": "design_intent",
+   "value": "짧은 주장 문장을 앞에 두고 검증 장면으로 채운 뒤, 끝 문장은 처방이 아닌 현상 진단이다. 앞 주장과 끝 진단을 묶는지 가른다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GIST"
+  },
+  {
+   "item_id": "M2406#22",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "거리 장면을 사례로 두고 첫 두 문장과 끝 문장을 요점으로 잡는다.",
+     "on_fail": "사례·인용 문장에서 멈췄다면 그 문장을 재료로 지우고 결론 쪽 문장으로 간다."
+    },
+    {
+     "step": "의심하라는 말과 가상 세계에서 덜 방어한다는 말을 한 줄로 묶는다.",
+     "on_fail": "묶을 말이 안 보이면 첫 문장과 끝 문장을 나란히 놓고 같은 뜻인지 맞댄다."
+    },
+    {
+     "step": "However 뒤에서 필자가 진단한 쪽(가상 세계의 낮은 방어)을 정한다.",
+     "on_fail": "선지 서술이 남으면 지문 결론이 그 말을 실제로 하는지 한 번 더 묻는다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GIST"
+  },
+  {
+   "item_id": "M2406#22",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 5,
+     "verdict": "correct",
+     "why_correct": "7번 문장의 'in the virtual world, we have a tendency to be less defensive' 가 선지 ⑤의 '방어 기제가 덜 작동하는 가상 세계에서는' 과 대응하고(6번 문장의 natural defense mechanism 이 '방어 기제' 를 낱말째로 대준다), 2번 문장의 'it's sensible to question the validity of any data that you may receive' 가 '신중한 정보 검증이 중요하다' 와 맞물린다. 조건절과 주절이 각각 지문의 양 끝 문장 하나씩에 붙는다.",
+     "confirmed_at": {
+      "note": "7번 문장은 진단으로 끝나고 무엇을 해야 하는지 말하지 않는다 — 2번 문장의 it's sensible to question 이 선지의 요구 부분을 확정한다",
+      "sentence_index": [
+       2
+      ]
+     }
+    },
+    {
+     "n": 1,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "lure_quote": "Given the level of anonymity with all that resides on the Internet",
+     "why_tempting": "익명성이 지문에 있다.",
+     "how_to_reject": "익명성은 의심할 이유로 쓰였고 표현 자유 남용은 지문에 없다."
+    },
+    {
+     "n": 2,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "why_tempting": "검증이 두 번 나온다.",
+     "how_to_reject": "검증은 사람 머릿속 절차이고 기술 향상 서술은 없다."
+    },
+    {
+     "n": 3,
+     "trap": "부분을 전체로 올리기",
+     "verdict": "distractor",
+     "lure_quote": "a natural defense mechanism that we perform in the real world",
+     "why_tempting": "현실과 가상의 대비가 같다.",
+     "how_to_reject": "대비 축은 방어 태세이고 공유 자유는 지문에 없어 한 조각만 맞는다."
+    },
+    {
+     "n": 4,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "why_tempting": "인터넷 안전엔 보안 프로그램이 떠오른다.",
+     "how_to_reject": "설치에 해당하는 말이 지문에 없다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GIST"
+  },
+  {
+   "item_id": "M2506#22",
+   "field": "design_intent",
+   "value": "정답과 매우 비슷한 선지를 두어, 지문이 믿음의 층위에서만 말함을 보는지 가른다. 시대 비교 한 문장도 함정으로 깐다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GIST"
+  },
+  {
+   "item_id": "M2506#22",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "고대와 현대 비교 문장을 곁가지로 두고 첫 문장 주절(말의 확산이 가치를 빚음)을 요점으로 잡는다.",
+     "on_fail": "사례·인용 문장에서 멈췄다면 그 문장을 재료로 지우고 결론 쪽 문장으로 간다."
+    },
+    {
+     "step": "believed·notion 같은 믿음 층위 말을 한 줄로 묶는다.",
+     "on_fail": "묶을 말이 안 보이면 첫 문장과 끝 문장을 나란히 놓고 같은 뜻인지 맞댄다."
+    },
+    {
+     "step": "선지 서술이 믿음 층위인지 사실 층위인지 맞댄다.",
+     "on_fail": "선지 서술이 남으면 지문 결론이 그 말을 실제로 하는지 한 번 더 묻는다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GIST"
+  },
+  {
+   "item_id": "M2506#22",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "부분을 전체로 올리기",
+     "verdict": "distractor",
+     "why_tempting": "고대와 오늘을 나란히 둔다.",
+     "how_to_reject": "그 병렬은 배경 한정구 조각이다."
+    },
+    {
+     "n": 2,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "lure_quote": "that goods and food in particular should be shared",
+     "why_tempting": "재산·음식 같은 자원 낱말이 몰려 있다.",
+     "how_to_reject": "나눠야 한다는 관념을 말할 뿐 효율 배분은 지문에 없다."
+    },
+    {
+     "n": 3,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "lure_quote": "This was probably more true among hunter-gatherers than it is",
+     "why_tempting": "고대와 현대를 견준다.",
+     "how_to_reject": "현대가 더 평등하다는 쪽으로 방향을 뒤집었다."
+    },
+    {
+     "n": 4,
+     "verdict": "correct",
+     "why_correct": "'의사소통의 평등성'이 equal access to speech and hearing 에, '형성했다'가 promoted the notion 에, '공유와 공조'가 held in common·shared·take care of everyone else 와 sharing and mutual aid 에 대응한다."
+    },
+    {
+     "n": 5,
+     "trap": "부분을 전체로 올리기",
+     "verdict": "distractor",
+     "lure_quote": "equal access to speech and hearing promoted the notion that property",
+     "why_tempting": "낱말이 정답과 거의 같다.",
+     "how_to_reject": "지문은 믿음 층위인데 실제로 평등했다고 키워 범위를 넓혔다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GIST"
+  },
+  {
+   "item_id": "M2509#22",
+   "field": "design_intent",
+   "value": "요지를 세 문장(정체·획득 방식·적용 범위)에 나눠 둔다. 세 성분을 모두 묶는지 가른다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GIST"
+  },
+  {
+   "item_id": "M2509#22",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "개를 다룬 사례를 재료로 두고 「문화적 도구」「학습된다」「인간 사회에서만」 세 문장을 요점으로 잡는다.",
+     "on_fail": "사례·인용 문장에서 멈췄다면 그 문장을 재료로 지우고 결론 쪽 문장으로 간다."
+    },
+    {
+     "step": "세 성분을 한 줄로 묶는다.",
+     "on_fail": "묶을 말이 안 보이면 첫 문장과 끝 문장을 나란히 놓고 같은 뜻인지 맞댄다."
+    },
+    {
+     "step": "but 뒤에서 필자가 기운 쪽(인간 사회에서만 도덕이 됨)을 정한다.",
+     "on_fail": "선지 서술이 남으면 지문 결론이 그 말을 실제로 하는지 한 번 더 묻는다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GIST"
+  },
+  {
+   "item_id": "M2509#22",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "why_tempting": "선택·도덕적 책임이 그대로 있다.",
+     "how_to_reject": "책임을 정의하는 문장이 아니라 보편 개념이 아니라고 부정하는 문장이다."
+    },
+    {
+     "n": 2,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "언어와 지각이 나온다.",
+     "how_to_reject": "지각을 인간만의 것에서 뺐으니 방향이 반대다."
+    },
+    {
+     "n": 3,
+     "verdict": "correct",
+     "why_correct": "'문화적 도구'가 cultural tools 에, '학습되는'이 They are learnt, not given at birth 에, '인간 사회에만'이 only within human society 에 각각 대응해 세 성분이 연속한 세 문장에서 모두 확인된다."
+    },
+    {
+     "n": 4,
+     "trap": "부분을 전체로 올리기",
+     "verdict": "distractor",
+     "why_tempting": "협력 성향을 타고난다는 말이 있다.",
+     "how_to_reject": "그것은 양보이고 무게는 but 뒤라, 한 조각을 올렸다."
+    },
+    {
+     "n": 5,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "사회 행동에 영향을 주는 도구와 겹친다.",
+     "how_to_reject": "학습된다는 성분이 빠지고 대상도 바뀌어 결론 항이 줄었다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GIST"
+  },
+  {
+   "item_id": "M2606#22",
+   "field": "design_intent",
+   "value": "정보와 의미를 가르되 정보 쪽에 눈에 띄는 낱말을 붙이고 결론은 예시 뒤 끝 문장에 둔다. 예시에서 멈추지 않는지 가른다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GIST"
+  },
+  {
+   "item_id": "M2606#22",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "동전 예시를 사례로 두고 의미의 정의와 끝 문장(해석이 중심)을 요점으로 잡는다.",
+     "on_fail": "사례·인용 문장에서 멈췄다면 그 문장을 재료로 지우고 결론 쪽 문장으로 간다."
+    },
+    {
+     "step": "의미=해석이라는 같은 뜻 말을 한 줄로 묶는다.",
+     "on_fail": "묶을 말이 안 보이면 첫 문장과 끝 문장을 나란히 놓고 같은 뜻인지 맞댄다."
+    },
+    {
+     "step": "필자가 해석에 준 지위(모든 것의 중심)를 방향으로 정한다.",
+     "on_fail": "선지 서술이 남으면 지문 결론이 그 말을 실제로 하는지 한 번 더 묻는다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GIST"
+  },
+  {
+   "item_id": "M2606#22",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "verdict": "correct",
+     "why_correct": "두 번째 문장에서 meaning(the latter)이 the interpretation of the data 로 정의되고 마지막 문장이 Interpretation is at the core 로 닫아, '정보를 해석함으로써 의미를 만든다'가 두 문장의 합과 그대로 겹친다."
+    },
+    {
+     "n": 2,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "why_tempting": "확률이 눈에 띄게 나온다.",
+     "how_to_reject": "확률은 정보 쪽 수식일 뿐 지문 결론은 해석이다."
+    },
+    {
+     "n": 3,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "why_tempting": "정보면 정보 과잉이 떠오른다.",
+     "how_to_reject": "양을 말하는 표현이 지문에 없다."
+    },
+    {
+     "n": 4,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "why_tempting": "속임수가 나와 진위 판별처럼 보인다.",
+     "how_to_reject": "속임수는 사람들이 내리는 해석의 하나이고 출처 확인은 지문에 없다."
+    },
+    {
+     "n": 5,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "느낌·운이 나와 감정 개입이 보인다.",
+     "how_to_reject": "해석을 왜곡의 원인이 아니라 중심으로 두었으니 방향이 반대다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GIST"
+  },
+  {
+   "item_id": "M2609#22",
+   "field": "design_intent",
+   "value": "요지를 둘째 문장에 짧게 두고 정의·사례·인용으로 채운다. 뒤의 눈에 띄는 문장을 요지로 착각하지 않는지 가른다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GIST"
+  },
+  {
+   "item_id": "M2609#22",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "정의·사례·인용을 받침 재료로 두고 둘째 문장(소셜 미디어 참여가 사회적 자본을 늘림)을 요점으로 잡는다.",
+     "on_fail": "사례·인용 문장에서 멈췄다면 그 문장을 재료로 지우고 결론 쪽 문장으로 간다."
+    },
+    {
+     "step": "도달이 커진다는 끝 문장을 같은 뜻으로 묶는다.",
+     "on_fail": "묶을 말이 안 보이면 첫 문장과 끝 문장을 나란히 놓고 같은 뜻인지 맞댄다."
+    },
+    {
+     "step": "인과 방향(참여 → 자본 증가)을 남겨 맞댄다.",
+     "on_fail": "선지 서술이 남으면 지문 결론이 그 말을 실제로 하는지 한 번 더 묻는다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GIST"
+  },
+  {
+   "item_id": "M2609#22",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "verdict": "correct",
+     "why_correct": "engage in social media → increase our social capital 이라는 두 번째 문장의 인과가 선지의 '소셜 미디어를 통한 … 사회적 자본이 된다'와 그대로 겹치고, 마지막 문장의 our reach of connecting is all the greater 가 '관계망의 확장'을 채운다."
+    },
+    {
+     "n": 2,
+     "trap": "부분을 전체로 올리기",
+     "verdict": "distractor",
+     "why_tempting": "규범과 가치가 정의문에 있다.",
+     "how_to_reject": "정의의 수식절 조각이다."
+    },
+    {
+     "n": 3,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "lure_quote": "With new media, our reach of connecting is all the greater",
+     "why_tempting": "뉴 미디어가 지문 낱말 그대로다.",
+     "how_to_reject": "끝 문장은 범위가 커진다는 말이지 형성 방식이 바뀐다는 서술이 아니다."
+    },
+    {
+     "n": 4,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "lure_quote": "We increase our social capital when we successfully engage in social media",
+     "why_tempting": "자본과 소셜 미디어가 함께 나온다.",
+     "how_to_reject": "참여가 자본을 늘린다는 화살표를 뒤집었다."
+    },
+    {
+     "n": 5,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "why_tempting": "사회 관련 낱말이 되풀이된다.",
+     "how_to_reject": "인격·세계관에 해당하는 말이 지문에 없다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GIST"
+  },
+  {
+   "item_id": "M2706#22",
+   "field": "design_intent",
+   "value": "볼거리는 모두 인용문 안에 넣고 필자 진술은 짧은 두 문장만 남긴다. 인용 세부를 요지로 올리지 않는지 가른다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GIST"
+  },
+  {
+   "item_id": "M2706#22",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "인용문을 받침 재료로 두고 필자 진술 두 문장(더 성난 얼굴 추세·둔화 없음)을 요점으로 잡는다.",
+     "on_fail": "사례·인용 문장에서 멈췄다면 그 문장을 재료로 지우고 결론 쪽 문장으로 간다."
+    },
+    {
+     "step": "성난 얼굴과 판매 호조를 「성난 외관이 인기」로 묶는다.",
+     "on_fail": "묶을 말이 안 보이면 첫 문장과 끝 문장을 나란히 놓고 같은 뜻인지 맞댄다."
+    },
+    {
+     "step": "안전감 인용이 그 추세를 받치는 방향인지 확인한다.",
+     "on_fail": "선지 서술이 남으면 지문 결론이 그 말을 실제로 하는지 한 번 더 묻는다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GIST"
+  },
+  {
+   "item_id": "M2706#22",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "verdict": "correct",
+     "why_correct": "'성난 외관'은 angrier, scarier vehicles' faces 와 the 'scary look' 에, '인기'는 Buoyant sales·customers are happy 에, '소비자 심리 반영'은 첫 문장 emotional attachments 에 각각 대응해 세 성분이 모두 지문 문장에 걸린다."
+    },
+    {
+     "n": 2,
+     "trap": "부분을 전체로 올리기",
+     "verdict": "distractor",
+     "why_tempting": "학자 동원이 인용 안에 있다.",
+     "how_to_reject": "분사구 조각일 뿐 뒤에서 다시 부르지 않는다."
+    },
+    {
+     "n": 3,
+     "trap": "부분을 전체로 올리기",
+     "verdict": "distractor",
+     "why_tempting": "감정적 애착과 70% 통계가 있다.",
+     "how_to_reject": "이성과 감정을 견주는 서술이 없어 범위를 키웠다."
+    },
+    {
+     "n": 4,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "lure_quote": "70% of drivers identify and judge vehicles by the headlights and grille",
+     "why_tempting": "전면부 낱말이 되풀이된다.",
+     "how_to_reject": "디자인 주체는 제조사이고 이미 산 차를 고친다는 말은 없다."
+    },
+    {
+     "n": 5,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "lure_quote": "these faces help drivers feel safer in heavier traffic amidst more oversize SUVs",
+     "why_tempting": "안전과 SUV가 함께 나온다.",
+     "how_to_reject": "성난 얼굴이 안전감을 준다는 쪽이니 방향이 반대다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GIST"
+  },
+  {
+   "item_id": "type-report:R-GIST",
+   "field": "recurring_traps",
+   "value": [
+    {
+     "trap": "지문 밖에서 끌어오기",
+     "count": 34,
+     "signature": "소재에 붙는 익숙한 결론(국제 공조·전문가 조언·보상)이나 다른 축을 가져온다. 선지 가치 기준이 지문에 나오는지 물으면 걸린다."
+    },
+    {
+     "trap": "부분을 전체로 올리기",
+     "count": 29,
+     "signature": "양보절·예시·열거 한 항목을 결론으로 올리거나, 지문이 건 한정을 지워 범위를 키운다. 사례와 요점을 가르면 걸린다."
+    },
+    {
+     "trap": "방향·극성 뒤집기",
+     "count": 27,
+     "signature": "지문이 비판 대상으로 둔 것을 결론으로 되돌리거나 인과 화살표를 거꾸로 세운다. 역접 뒤에서 필자가 기운 쪽과 맞대면 걸린다."
+    },
+    {
+     "trap": "겉모양으로 낚기",
+     "count": 22,
+     "signature": "명사는 지문에 있고 서술어나 그 대상이 바뀐다. 개념어가 겹쳐도 지문 결론이 그 서술을 실제로 하는지 맞대야 한다."
+    },
+    {
+     "trap": "한 성분 바꾸기",
+     "count": 8,
+     "signature": "행위는 같은데 주체나 대상을 바꾸거나, 결론 항 하나를 빼 범위를 줄인다. 주체와 방향만 남겨 결론과 맞대면 걸린다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-GIST"
+  }
+ ]
+}

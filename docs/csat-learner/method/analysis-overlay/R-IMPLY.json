@@ -1,0 +1,1485 @@
+{
+ "version": "overlay-ledger-v2.2",
+ "entries": [
+  {
+   "item_id": "2019#21",
+   "field": "design_intent",
+   "value": "무지를 '모자란 상태'로 읽는 통념을 두고, 밑줄을 첫 문장에 둔 뒤 페르미 일화와 '새 무지의 발견'으로 두 번 다시 풀었다. 밑줄은 결과가 아니라 아직 모르는 다음 물음을 다듬는 일이다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-IMPLY"
+  },
+  {
+   "item_id": "2019#21",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "글의 화제(과학이 하는 일)를 보고 밑줄이 그 축의 어느 쪽인지 정한다.",
+     "on_fail": "첫 문장에 밑줄과 '최고의 과학'이 함께 있는지 본다."
+    },
+    {
+     "step": "밑줄 뒤 풀이(결과가 아니라 다음 물음)로 비유가 가리키는 뜻을 정한다.",
+     "on_fail": "페르미 일화의 실패한 실험이 무엇이라 불리는지 본다."
+    },
+    {
+     "step": "'새 무지의 발견'이라는 결론 문장과 그 뜻을 맞댄다.",
+     "on_fail": "발견 뒤에 무엇이 열린다고 했는지 찾는다."
+    },
+    {
+     "step": "But it's wrong 앞뒤 대조로 필자가 부정한 쪽을 지운다.",
+     "on_fail": "언론·지원금 이야기가 어느 쪽인지 다시 본다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-IMPLY"
+  },
+  {
+   "item_id": "2019#21",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "verdict": "correct",
+     "why_correct": "6번 문장의 next questions 와 8번 문장의 new ignorance 를 what is left unknown 으로 옮기고, results 대신 beyond what is known 을 두어 대조축의 양쪽을 그대로 보존한 유일한 선지다."
+    },
+    {
+     "n": 2,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "노벨상 이야기와 겹쳐 발견을 정리하는 일로 읽힌다.",
+     "how_to_reject": "지문은 결과가 아니라 다음 물음을 본다고 해, 완결된 설명은 밑줄이 가리키는 쪽과 반대다."
+    },
+    {
+     "n": 3,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "why_tempting": "과학은 객관적 분석이라는 학교 정의와 맞아떨어진다.",
+     "how_to_reject": "객관·분석에 해당하는 진술이 없어, 풀린 뜻이 지문 밖 통념이다."
+    },
+    {
+     "n": 4,
+     "trap": "부분을 전체로 올리기",
+     "verdict": "distractor",
+     "lure_quote": "Big discoveries are covered in the press",
+     "why_tempting": "언론·홈페이지·지원금이 실제로 나온다.",
+     "how_to_reject": "바로 뒤 문장이 그것을 틀렸다고 부정해, 필자가 버린 요소다."
+    },
+    {
+     "n": 5,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "lure_quote": "told his students that an experiment that successfully proves",
+     "why_tempting": "학생과 분야라는 낱말을 이어 붙이면 그럴듯하다.",
+     "how_to_reject": "학생은 일화의 청자이고 분야는 인용구 표현이라, 겉말만 같고 풀린 뜻이 다르다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-IMPLY"
+  },
+  {
+   "item_id": "2020#21",
+   "field": "design_intent",
+   "value": "지문을 재즈 기타리스트 비유로 감싸고 끝 세 문장에서 대상을 대명사로만 가리켜, 밑줄의 주인을 되짚게 했다. 풀린 뜻은 깊은 지식 없이 그럴듯해 보이기만 하는 것이다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-IMPLY"
+  },
+  {
+   "item_id": "2020#21",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "화제(한쪽만 다루는 학습 환경)를 보고 밑줄이 실패 쪽임을 정한다.",
+     "on_fail": "첫 두 문장의 '실패할 수밖에' 판정을 본다."
+    },
+    {
+     "step": "밑줄 앞뒤의 '그럴듯해 보인다'와 '아무것도 모른다'로 비유의 뜻을 정한다.",
+     "on_fail": "They 가 가리키는 사람을 앞으로 되짚는다."
+    },
+    {
+     "step": "지식의 깊이가 없다는 문장과 그 뜻을 맞댄다.",
+     "on_fail": "즉흥은 잘하지만 깊이가 없다는 대조를 찾는다."
+    },
+    {
+     "step": "선지의 겉말(음악·공연)이 아니라 풀린 뜻을 맞댄다.",
+     "on_fail": "비유의 표면을 담은 선지는 지운다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-IMPLY"
+  },
+  {
+   "item_id": "2020#21",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "verdict": "correct",
+     "why_correct": "seemingly 가 11번 문장의 look like·appearance 를, not rooted in firm knowledge 가 같은 문장의 know nothing 과 9번 문장의 don't have depth of knowledge 를 각각 받는다."
+    },
+    {
+     "n": 2,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "전문가인 척한다는 말이 '그럴듯해 보인다'와 맞아 보인다.",
+     "how_to_reject": "지문은 결국 아무것도 모른다고 못박아, 실력을 보여 준다는 방향과 반대다."
+    },
+    {
+     "n": 3,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "lure_quote": "They’re not going to make it if they know a lot about music theory",
+     "why_tempting": "예술적 재능·음악 지식이 지문 낱말과 겹친다.",
+     "how_to_reject": "음악 이야기는 학습 환경을 빗댄 표면일 뿐, 풀린 뜻이 아니다."
+    },
+    {
+     "n": 4,
+     "trap": "없는 서술 얹기",
+     "verdict": "distractor",
+     "why_tempting": "공연이 비유 표면을 이어받고 교육받은 청중이 어울려 보인다.",
+     "how_to_reject": "청중에 해당하는 말이 없어, 선지 핵심 행위가 지문에 없다."
+    },
+    {
+     "n": 5,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "why_tempting": "에어 기타는 연습 단계라는 통념이 긍정적으로 이어진다.",
+     "how_to_reject": "지문은 과정이 아니라 아무것도 모르는 결말을 말해, 통념이 끼어든 것이다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-IMPLY"
+  },
+  {
+   "item_id": "2021#21",
+   "field": "design_intent",
+   "value": "아프리카 속담으로 동물 이야기로 오독할 여지를 둔 뒤 곧바로 대응 항을 환경 기자로 갈아 끼웠다. 풀린 뜻은 말 못 하는 환경을 대변해 사고를 바꾸는 일이다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-IMPLY"
+  },
+  {
+   "item_id": "2021#21",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "화제(환경 보도)를 보고 밑줄의 사자가 대응하는 쪽을 정한다.",
+     "on_fail": "속담 다음 문장의 주체를 본다."
+    },
+    {
+     "step": "밑줄 뒤 풀이(입법자를 설득해 환경의 관점을 전한다)로 뜻을 정한다.",
+     "on_fail": "넷째 문장의 전달 동사를 확인한다."
+    },
+    {
+     "step": "'우리 생각을 바꿨다'는 결론 문장과 맞댄다.",
+     "on_fail": "지속 불가능을 말한 문장을 함께 본다."
+    },
+    {
+     "step": "인권 문장 둘레 대조로 필자가 제한하는 쪽을 가른다.",
+     "on_fail": "인권이 '잘못'이 된다는 말의 방향을 본다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-IMPLY"
+  },
+  {
+   "item_id": "2021#21",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "lure_quote": "Till the lions have their historians, tales of hunting",
+     "why_tempting": "historians 가 밑줄에 있어 역사를 밝힌다로 직역된다.",
+     "how_to_reject": "풀린 뜻은 환경 기자의 대변이고 과거 조사는 없어 겉말만 같다."
+    },
+    {
+     "n": 2,
+     "verdict": "correct",
+     "why_correct": "4번 문장의 입법자 설득 + 6번 문장의 unsustainable + 10번 문장의 changed our thinking 을 한 문장으로 접은 것이 a shift to sustainable human behaviour for nature 다."
+    },
+    {
+     "n": 3,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "인권 침해가 글자 그대로 있다.",
+     "how_to_reject": "지문은 오히려 그 인권 주장을 제한하는 쪽이라 방향이 반대다."
+    },
+    {
+     "n": 4,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "사자를 말할 자리 없는 약자로 일반화하면 이어진다.",
+     "how_to_reject": "대변받는 대상은 환경인데 선지는 그 자리를 소외된 사람으로 바꿨다."
+    },
+    {
+     "n": 5,
+     "trap": "없는 서술 얹기",
+     "verdict": "distractor",
+     "why_tempting": "권력·입법이 지문에 있어 입법 권한이 만들어진다.",
+     "how_to_reject": "지문 동사는 전달하다이고 권한을 줄이자는 서술은 없다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-IMPLY"
+  },
+  {
+   "item_id": "2022#21",
+   "field": "design_intent",
+   "value": "일곱 문장을 전문가 불신 쪽으로 끌다가 마지막 문장에서 But 으로 되돌리고, 밑줄을 그 문장 끝에 붙였다. 풀린 뜻은 지정된 전문가의 지식을 곧바로 믿고 쓰는 일이다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-IMPLY"
+  },
+  {
+   "item_id": "2022#21",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "화제(전문가 신뢰)를 보고 밑줄이 되돌린 쪽에 있음을 정한다.",
+     "on_fail": "마지막 문장의 But 위치를 표시한다."
+    },
+    {
+     "step": "밑줄이 걸린 조건절(지정 전문가를 믿기)로 비유의 뜻을 정한다.",
+     "on_fail": "출근 준비 예가 무엇의 사례인지 본다."
+    },
+    {
+     "step": "'그게 없으면 마비된다'는 결론과 맞댄다.",
+     "on_fail": "마비의 원인을 다시 읽는다."
+    },
+    {
+     "step": "앞 불신 논의와 But 뒤를 대조해 방향을 가른다.",
+     "on_fail": "앞 구간 내용을 담은 선지는 지운다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-IMPLY"
+  },
+  {
+   "item_id": "2022#21",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "verdict": "correct",
+     "why_correct": "specialized experts 가 8번 문장의 designated experts 를, readily applicable 이 '출근 준비 여부를 곧바로 정할 수 있음'을 각각 받는다."
+    },
+    {
+     "n": 2,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "일반인 목록과 맹신 경고를 이으면 그럴듯하다.",
+     "how_to_reject": "조건절의 주체는 지정 전문가라, 정보를 내놓는 쪽을 비전문가로 바꿨다."
+    },
+    {
+     "n": 3,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "lure_quote": "not knowing whether to make ready for the morning commute or not",
+     "why_tempting": "출근 준비는 사소해 보여 영향이 없는 상식처럼 읽힌다.",
+     "how_to_reject": "지문은 그게 없으면 마비된다고 해 영향이 거의 없다는 방향과 반대다."
+    },
+    {
+     "n": 4,
+     "trap": "부분을 전체로 올리기",
+     "verdict": "distractor",
+     "lure_quote": "lay people ― farmers, fishermen, patients, native peoples",
+     "why_tempting": "일반인 경험을 인정하는 문장이 실제로 있다.",
+     "how_to_reject": "밑줄 조건은 지정 전문가 하나뿐이라, 일반인까지 넓힌 것은 앞 구간 조각을 올린 것이다."
+    },
+    {
+     "n": 5,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "lure_quote": "includes observations gathered from local native groups",
+     "why_tempting": "지역 집단과 무지 논의가 지문 낱말처럼 보인다.",
+     "how_to_reject": "지역 관측은 긍정적 자료로 쓰였고 편향 평가는 없어 겉말만 닮았다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-IMPLY"
+  },
+  {
+   "item_id": "2024#21",
+   "field": "design_intent",
+   "value": "논스틱 팬이 '아무것도 안 붙는다'는 인상을 주게 하고, 바로 뒤 문장이 계란은 여전히 부친다고 못박아 비유 인상과 부연이 부딪히게 했다. 풀린 뜻은 넓힌 시야로 스트레스가 덜 달라붙는 것이다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-IMPLY"
+  },
+  {
+   "item_id": "2024#21",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "화제(스트레스 다루기)를 보고 밑줄이 넓힌 주의 쪽임을 정한다.",
+     "on_fail": "좁게 매달리는 쪽과 넓히는 쪽을 가른다."
+    },
+    {
+     "step": "밑줄 뒤 '계란은 여전히 부친다'로 비유의 뜻(경험은 있되 덜 붙는다)을 정한다.",
+     "on_fail": "없어지는지 덜 붙는지 다시 본다."
+    },
+    {
+     "step": "넓힌 초점이 스트레스를 낮춘다는 결론 문장과 맞댄다.",
+     "on_fail": "상황을 큰 그림에 놓는다는 이유를 찾는다."
+    },
+    {
+     "step": "좁힘·넓힘 대조로 선지 방향을 가른다.",
+     "on_fail": "화살표가 거꾸로인 선지는 지운다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-IMPLY"
+  },
+  {
+   "item_id": "2024#21",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "부분을 전체로 올리기",
+     "verdict": "distractor",
+     "why_tempting": "아무것도 안 붙는다는 이미지가 스트레스가 아예 없는 상태로 읽힌다.",
+     "how_to_reject": "계란은 여전히 부친다고 해, 덜 붙는 것을 아예 없음으로 키웠다."
+    },
+    {
+     "n": 2,
+     "trap": "부분을 전체로 올리기",
+     "verdict": "distractor",
+     "why_tempting": "관점을 넓힌다는 앞 절반이 지문 문구와 같다.",
+     "how_to_reject": "뒤의 '원인을 찾는다'는 지문에 없어, 겹치는 절반만 맞다."
+    },
+    {
+     "n": 3,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "한 부분에 가두지 말라는 말로 옮기면 그럴듯하다.",
+     "how_to_reject": "가두지 말라는 대상은 스트레스 부분인데 선지는 긍정적인 쪽으로 뒤집었다."
+    },
+    {
+     "n": 4,
+     "verdict": "correct",
+     "why_correct": "'a widened focus turns down the stress level because you’re better able to put each situation into a broader perspective' 에서 a broader perspective 가 맡은 역할(스트레스 수준을 낮추는 쪽)을 선지의 a larger view of an experience 가 그대로 맡고, each situation 이 an experience 자리에 온다. 밑줄 뒤 'You can still fry an egg, but the egg won’t stick to the pan' 이 스트레스 경험은 남되 달라붙지 않음을 말해 선지의 beyond its stressful aspects 를 확정한다."
+    },
+    {
+     "n": 5,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "lure_quote": "you can more easily let go of stress",
+     "why_tempting": "스트레스와 넓은 시야가 둘 다 들어 있다.",
+     "how_to_reject": "지문은 넓힘이 스트레스를 줄인다는 방향인데 선지는 화살표를 거꾸로 놓았다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-IMPLY"
+  },
+  {
+   "item_id": "2025#21",
+   "field": "design_intent",
+   "value": "밑줄 문장 하나에 두 실패자(학식 없는 손기술 쪽과 이론에만 기댄 쪽)를 while 로 나란히 두고, 밑줄을 뒤쪽에 붙였다. 대조절 어느 편에 밑줄이 걸렸는지 가리는 문항이다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-IMPLY"
+  },
+  {
+   "item_id": "2025#21",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "화제(건축가의 실력)를 보고 밑줄이 while 뒤쪽 실패자임을 정한다.",
+     "on_fail": "while 앞뒤 주어를 따로 적는다."
+    },
+    {
+     "step": "밑줄 주어(이론과 학식에만 기댄 사람)로 비유의 뜻(실체 없이 그림자만 쫓음)을 정한다.",
+     "on_fail": "substance 를 '실체'로 읽었는지 확인한다."
+    },
+    {
+     "step": "손기술과 학식이 함께 있어야 한다는 결론과 맞댄다.",
+     "on_fail": "앞 절 실패자와 무엇이 짝인지 본다."
+    },
+    {
+     "step": "선지가 앞 절 실패자를 담았는지 걸러 낸다.",
+     "on_fail": "과목 무시 쪽은 앞 절 이야기다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-IMPLY"
+  },
+  {
+   "item_id": "2025#21",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "없는 서술 얹기",
+     "verdict": "distractor",
+     "why_tempting": "역사 과목과 로마 시대가 선례 이야기와 어울려 보인다.",
+     "how_to_reject": "선례를 따른다는 행위가 지문에 없다."
+    },
+    {
+     "n": 2,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "lure_quote": "hunting the shadow, not the substance",
+     "why_tempting": "substance 를 물질로 읽으면 물질적 측면과 이어진다.",
+     "how_to_reject": "대조축은 손기술 대 학식이라, 낱말 겉뜻만 빌린 것이다."
+    },
+    {
+     "n": 3,
+     "verdict": "correct",
+     "why_correct": "밑줄의 주어가 같은 문장 안 'those who have relied only upon theories and scholarship' 이다. theories and scholarship 이 선지의 the ideals of architecture 에, only(그것뿐)가 선지의 without the practical skills 에 대응하고, 앞에서 'architecture requires both practical and theoretical knowledge' 로 두 축을 세워 두었으므로 이론 축만 남은 쪽에 빠진 것은 실무 축이다."
+    },
+    {
+     "n": 4,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "과목 목록이 길어 그걸 무시하면 실패한다는 결론이 자연스럽다.",
+     "how_to_reject": "과목을 무시한 쪽은 앞 절 사람들이고 밑줄은 뒤쪽 사람들이라 주체가 바뀌었다."
+    },
+    {
+     "n": 5,
+     "trap": "부분을 전체로 올리기",
+     "verdict": "distractor",
+     "why_tempting": "추상 지식이라는 절반이 while 절과 겹친다.",
+     "how_to_reject": "실무 기술의 결여라는 대조항이 빠지고 전통이 강조했다는 말도 없다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-IMPLY"
+  },
+  {
+   "item_id": "2026#21",
+   "field": "design_intent",
+   "value": "밑줄을 첫 문장에 두고 둘째 문장이 '일과 장소의 결속이 끊어짐'으로 풀게 했다. 뒤에 결과(규제 미준수·클릭 몇 번 전환)를 늘어놓아 결과 하나를 밑줄 뜻으로 집는지 가린다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-IMPLY"
+  },
+  {
+   "item_id": "2026#21",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "화제(클라우드 노동)를 보고 밑줄이 장소 결속 쪽임을 정한다.",
+     "on_fail": "sticky 가 무엇에 붙는지 본다."
+    },
+    {
+     "step": "둘째 문장의 풀이(일과 특정 장소의 결속이 끊긴다)로 뜻을 정한다.",
+     "on_fail": "밑줄 바로 다음 문장을 다시 읽는다."
+    },
+    {
+     "step": "뒤 문장들이 그 풀이의 결과 목록임을 표시한다.",
+     "on_fail": "규제·채용 문장이 원인인지 결과인지 본다."
+    },
+    {
+     "step": "선지가 결속 해제 전체를 덮는지, 결과 하나만 집었는지 맞댄다.",
+     "on_fail": "결과 하나만 담은 선지는 지운다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-IMPLY"
+  },
+  {
+   "item_id": "2026#21",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "없는 서술 얹기",
+     "verdict": "distractor",
+     "why_tempting": "위치·세계 시장 표현이 어울려 보인다.",
+     "how_to_reject": "딜레마나 그 해소는 어느 문장에도 없다."
+    },
+    {
+     "n": 2,
+     "verdict": "correct",
+     "why_correct": "2문장의 'ties between service work and particular places can be disconnected' 에서 particular places 와의 결속이 끊긴다는 것이 선지의 spatial flexibility 로, service work 가 conducting business 로 대응한다. 3문장 'geographically non-proximate work' 가 그 해제를 공간 차원으로 못박고, 밑줄의 less(sticky) 와 선지의 elevated 가 같은 방향의 증감이다."
+    },
+    {
+     "n": 3,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "여러 도시와 먼 노동 시장이 지역 사업으로 읽힌다.",
+     "how_to_reject": "지문은 지리적으로 먼 일이 가능해진다는 쪽이라 지역에 묶인다는 방향과 반대다."
+    },
+    {
+     "n": 4,
+     "trap": "부분을 전체로 올리기",
+     "verdict": "distractor",
+     "why_tempting": "규제·세금 미준수가 그대로 있다.",
+     "how_to_reject": "그것은 결속이 끊긴 뒤의 결과 하나이고, 완화가 아니라 지켜지지 않는다는 말이다."
+    },
+    {
+     "n": 5,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "클릭 몇 번이 덜 복잡한 채용과 겹친다.",
+     "how_to_reject": "전환의 간편함은 결과 중 하나라 밑줄 범위를 곁가지로 바꿨다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-IMPLY"
+  },
+  {
+   "item_id": "M2006#21",
+   "field": "design_intent",
+   "value": "익숙한 전산 격언을 영업사원의 항변으로 인용하고 '프로세스 탓'을 붙여, 입력의 정체를 다시 정하게 했다. 풀린 뜻은 활동량을 요구했더니 활동만 돌아왔다는 것이다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-IMPLY"
+  },
+  {
+   "item_id": "M2006#21",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "화제(활동과 성과의 혼동)를 보고 밑줄이 프로세스 쪽 비판임을 정한다.",
+     "on_fail": "첫 문장의 혼동 표현을 본다."
+    },
+    {
+     "step": "밑줄 뒤 '활동을 요구했고 활동을 얻었다'로 입력의 정체를 정한다.",
+     "on_fail": "일곱째 문장을 다시 읽는다."
+    },
+    {
+     "step": "'요구받은 대로 했다'는 결론과 맞댄다.",
+     "on_fail": "영업사원이 무엇을 했는지 본다."
+    },
+    {
+     "step": "격언의 통상 뜻과 지문 뜻을 갈라 선지를 맞댄다.",
+     "on_fail": "거짓 정보 입력으로 읽은 선지는 지운다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-IMPLY"
+  },
+  {
+   "item_id": "M2006#21",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "why_tempting": "보상이라는 낱말이 지문과 같다.",
+     "how_to_reject": "지문은 보상받는 일을 하느라 효과적인 일을 안 한다고 해 풀린 뜻이 다르다."
+    },
+    {
+     "n": 2,
+     "trap": "없는 서술 얹기",
+     "verdict": "distractor",
+     "lure_quote": "“It’s not our problem, it’s this dumb process.”",
+     "why_tempting": "영업사원이 프로세스 탓을 해 참여시키자는 말이 이어 보인다.",
+     "how_to_reject": "참여를 늘리자는 진술이 지문에 없다."
+    },
+    {
+     "n": 3,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "why_tempting": "조직 문제를 소통 부족으로 돌리는 통념이 강하다.",
+     "how_to_reject": "공유된 이해에 해당하는 표현이 없어 통념이 끼어든 것이다."
+    },
+    {
+     "n": 4,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "격언의 통상 뜻을 그대로 옮겨 배경지식과 맞는다.",
+     "how_to_reject": "입력은 활동이지 거짓 정보가 아니어서, 원인 자리를 지문이 정하지 않은 것으로 바꿨다."
+    },
+    {
+     "n": 5,
+     "verdict": "correct",
+     "why_correct": "7번 문장의 asked for activity / activity was what it got 을 원인·결과로 접고, 1번 문장의 confuse activities and results 와 3번 문장의 rather than what's effective 가 ineffective 를 뒷받침한다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-IMPLY"
+  },
+  {
+   "item_id": "M2106#21",
+   "field": "design_intent",
+   "value": "밑줄을 정의 없이 첫 문장에 두고 사례 둘만 준 뒤 마지막 문장에서 '직접 하기에서 대신 해 주기'로 묶었다. edge 가 가장자리·최첨단 둘로 읽히니 두 사례의 공통 구조로 풀어야 한다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-IMPLY"
+  },
+  {
+   "item_id": "M2106#21",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "화제(핵심 제품에 서비스 붙이기)를 보고 밑줄 위치를 정한다.",
+     "on_fail": "두 사례의 공통점을 적는다."
+    },
+    {
+     "step": "사례(그릴 조립·배송)로 비유의 뜻(제품이 고객 여정과 만나는 가장자리)을 정한다.",
+     "on_fail": "edge 뒤에 무엇이 붙었는지 본다."
+    },
+    {
+     "step": "마지막 문장의 전환과 그 뜻을 맞댄다.",
+     "on_fail": "누가 누구 대신 하는지 확인한다."
+    },
+    {
+     "step": "선지 겉말이 아니라 풀린 뜻이 같은지 본다.",
+     "on_fail": "최첨단 기술로 읽은 선지는 지운다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-IMPLY"
+  },
+  {
+   "item_id": "M2106#21",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "why_tempting": "부가 판매는 끼워 팔기라는 소비자 통념이 강하다.",
+     "how_to_reject": "지문은 부품만 팔면 고객의 목적이 미완이라고 해 통념과 다르다."
+    },
+    {
+     "n": 2,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "직접 하기라는 낱말이 마지막 문장에 있다.",
+     "how_to_reject": "방향은 직접 하던 것을 업체가 대신하는 쪽이라 의존을 줄인다는 말과 반대다."
+    },
+    {
+     "n": 3,
+     "trap": "부분을 전체로 올리기",
+     "verdict": "distractor",
+     "why_tempting": "부품 상자와 조립된 그릴이 대응해 보인다.",
+     "how_to_reject": "더해진 것은 완제품이 아니라 서비스라, 사례 조각만 맞다."
+    },
+    {
+     "n": 4,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "why_tempting": "edge 를 최첨단으로 읽고 핵심 제품이 그대로 있다.",
+     "how_to_reject": "edge 는 제품과 고객 여정이 만나는 자리라 겉뜻만 같다."
+    },
+    {
+     "n": 5,
+     "verdict": "correct",
+     "why_correct": "extra services 가 2·6번 문장의 support · Maintenance, installation, training, delivery 를, beyond customers' primary purchase 가 4번 문장의 another step in the journey 를 각각 받는다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-IMPLY"
+  },
+  {
+   "item_id": "M2109#21",
+   "field": "design_intent",
+   "value": "'틀'을 관용구 탓에 부정 이미지로 읽게 두고, 밑줄 앞뒤에 '고착은 저주가 아니라 안도'와 '생각을 제한하지만 똑똑하게 한다'를 놓았다. 풀린 뜻은 익숙한 쓰임에 기대는 편이 이롭다는 것이다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-IMPLY"
+  },
+  {
+   "item_id": "M2109#21",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "화제(기능적 고착)를 보고 밑줄이 그 고착을 긍정하는 쪽임을 정한다.",
+     "on_fail": "저주가 아니라는 문장을 찾는다."
+    },
+    {
+     "step": "밑줄 앞뒤 풀이로 비유의 뜻을 정한다.",
+     "on_fail": "제한하지만 똑똑하게 한다는 문장을 본다."
+    },
+    {
+     "step": "'모든 가능성을 따지려 하지 마라'는 문장과 맞댄다.",
+     "on_fail": "all 이 붙은 구가 권고인지 금지인지 본다."
+    },
+    {
+     "step": "선지 방향이 필자가 기운 쪽과 같은지 가른다.",
+     "on_fail": "틀을 깨라는 선지는 지운다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-IMPLY"
+  },
+  {
+   "item_id": "M2109#21",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "verdict": "correct",
+     "why_correct": "8번 문장의 'functional fixedness is a relief, not a curse' 와 13번 문장의 'although it limits your thinking, it also makes you smart' 가 the box 를 지키라는 방향을 확정하고, 그 box 의 내용은 1번 문장의 'By expecting what’s likely to happen next' 다. 그래서 선지 ①의 'Deal with a matter based on your habitual expectations' 가 대응한다 — habitual expectations 가 expecting what's likely to happen next 에, deal with a matter 가 you don't have to figure things out while they're happening 에 붙는다.",
+     "confirmed_at": {
+      "note": "13·14번 문장이 밑줄 바로 뒤에서 the box 의 효용을 두 번 더 말해 don't knock 의 방향을 확정한다",
+      "sentence_index": [
+       13,
+       14
+      ]
+     }
+    },
+    {
+     "n": 2,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "익숙한 물건이 있고 관용구 기억이 의심하라 쪽으로 민다.",
+     "how_to_reject": "지문은 모든 쓰임을 따지지 말라 해 의심하라는 방향과 반대다."
+    },
+    {
+     "n": 3,
+     "trap": "없는 서술 얹기",
+     "verdict": "distractor",
+     "why_tempting": "습관·틀에는 갱신이라는 처방이 따라붙는다.",
+     "how_to_reject": "틀을 바꾸라는 행위는 한 번도 나오지 않는다."
+    },
+    {
+     "n": 4,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "why_tempting": "모든 가능한 쓰임이라는 낱말을 그대로 가져왔다.",
+     "how_to_reject": "그 구는 하지 말라는 대상이라, 겉말은 같고 자리가 뒤바뀌었다."
+    },
+    {
+     "n": 5,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "why_tempting": "경계를 넓혀 통찰에 이르라는 창의성 담론의 표준 결론이다.",
+     "how_to_reject": "지문은 한계를 인정한 채 똑똑해진다고 할 뿐, 넓히라는 말은 지문 밖이다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-IMPLY"
+  },
+  {
+   "item_id": "M2206#21",
+   "field": "design_intent",
+   "value": "밑줄을 than 뒤에 놓아 '무엇을 얻으려 꿈을 버리는가'의 자리로 만들고, 앞에 사무 장면을 길게 깔았다. 밑줄은 필자가 버리라는 쪽, 곧 빈 받은편지함이라는 허상이다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-IMPLY"
+  },
+  {
+   "item_id": "M2206#21",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "화제(창의적 작업 지키기)를 보고 밑줄이 than 뒤 버리는 쪽임을 정한다.",
+     "on_fail": "than 앞뒤를 나눠 적는다."
+    },
+    {
+     "step": "밑줄 뒤 '전문성의 허상' 풀이로 뜻을 정한다.",
+     "on_fail": "마지막 문장의 평가어를 본다."
+    },
+    {
+     "step": "'작은 일로 몇 사람을 실망시키는 게 낫다'는 결론과 맞댄다.",
+     "on_fail": "필자가 지키라는 쪽이 무엇인지 본다."
+    },
+    {
+     "step": "선지가 버리는 쪽을 권하는 쪽으로 뒤집었는지 가른다.",
+     "on_fail": "창의 쪽을 밑줄로 읽은 선지는 지운다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-IMPLY"
+  },
+  {
+   "item_id": "M2206#21",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 2,
+     "verdict": "correct",
+     "why_correct": "10번 문장의 'better to disappoint a few people over small things, than to abandon your dreams for an empty inbox' 에서 an empty inbox 는 아무도 실망시키지 않은 상태이고, 이것이 선지 ②의 'attempting to satisfy other people’s demands' 와 대응한다. 그 demands 의 내용은 7번 문장의 'others’ expectations and the pressures they put on you' 가 낱말째로 대준다.",
+     "confirmed_at": {
+      "note": "11번 문장의 the illusion of professionalism 이 그 상태의 값을 '착각' 으로 매겨, 밑줄이 필자가 권하는 쪽이 아님을 마지막으로 확정한다",
+      "sentence_index": [
+       11
+      ]
+     }
+    },
+    {
+     "n": 1,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "lure_quote": "switch to creative work first, reactive work second",
+     "why_tempting": "창의적 작업을 앞세우라는 권고와 겹친다.",
+     "how_to_reject": "밑줄은 than 뒤 버리는 쪽이라 창의 쪽과 방향이 반대다."
+    },
+    {
+     "n": 3,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "why_tempting": "받은편지함을 비우면 일을 빈틈없이 했다는 일상 통념이 있다.",
+     "how_to_reject": "지문은 그것을 허상이라 불러, 실수 없음은 지문 밖 통념이다."
+    },
+    {
+     "n": 4,
+     "trap": "없는 서술 얹기",
+     "verdict": "distractor",
+     "why_tempting": "세상을 끈다는 말이 관계를 끊는다로 읽힌다.",
+     "how_to_reject": "한 시간의 일시 차단일 뿐 관계를 끊는 행위는 지문에 없다."
+    },
+    {
+     "n": 5,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "why_tempting": "메일·전화·기다리는 사람이 깔려 있다.",
+     "how_to_reject": "그들은 답을 기다리는 업무 상대라, 인맥이라는 풀린 뜻과 다르다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-IMPLY"
+  },
+  {
+   "item_id": "M2209#21",
+   "field": "design_intent",
+   "value": "밑줄을 첫 문장 주어에 정의 없이 두고 because 절에서 장애물이 가로막는 대상(자발적으로 혼자 일하기)을 정했다. 밑줄 안 collaboration 이 협업 장벽으로 오독하게 만든다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-IMPLY"
+  },
+  {
+   "item_id": "M2209#21",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "화제(과한 협업)를 보고 밑줄이 혼자 일하기를 막는 쪽임을 정한다.",
+     "on_fail": "because 절의 목적어를 확인한다."
+    },
+    {
+     "step": "밑줄 뒤 because 절로 뜻을 정한다.",
+     "on_fail": "장애물이 무엇을 가로막는지 다시 본다."
+    },
+    {
+     "step": "'간헐적 상호작용을 강제하라'는 결론과 맞댄다.",
+     "on_fail": "조건을 만드는 수단을 찾는다."
+    },
+    {
+     "step": "장애물 목록과 필자 판단을 대조해 방향을 가른다.",
+     "on_fail": "안정감 문장이 장애물 항목인지 본다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-IMPLY"
+  },
+  {
+   "item_id": "M2209#21",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 2,
+     "verdict": "correct",
+     "why_correct": "밑줄과 같은 문장의 because 절 'obstacles stand in the way of people voluntarily working alone' 이 장애물의 목적어를 working alone 으로 못 박아 선지 ②의 'start working individually' 와 대응하고, 7번 문장의 'enforcing intermittent interaction' 은 상호작용을 간헐적으로 끊는 조작이므로 'stop working together' 와 맞물린다. 선지의 두 동사구가 각각 첫 문장과 마지막 문장에 하나씩 붙는다.",
+     "confirmed_at": {
+      "note": "1번 문장만으로는 스위치를 켜는 쪽인지 끄는 쪽인지 정해지지 않는다 — 7번 문장의 intermittent 가 방향을 확정한다",
+      "sentence_index": [
+       7
+      ]
+     }
+    },
+    {
+     "n": 1,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "collaboration 과 obstacles 가 한 문장에 있다.",
+     "how_to_reject": "장애물이 막는 것은 혼자 일하기라 협업 장벽 제거는 반대 방향이다."
+    },
+    {
+     "n": 3,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "why_tempting": "기업 소셜 미디어와 초연결이 지문에 있다.",
+     "how_to_reject": "그것은 사람을 붙들어 두는 장애물이라 겉말만 같다."
+    },
+    {
+     "n": 4,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "why_tempting": "조건 조성이라는 말에 생산성 통념이 붙는다.",
+     "how_to_reject": "조건의 내용은 간헐적 상호작용이고 생산성 요구는 지문에 없다."
+    },
+    {
+     "n": 5,
+     "trap": "부분을 전체로 올리기",
+     "verdict": "distractor",
+     "why_tempting": "동료를 알면 안정감이 든다는 문장이 있다.",
+     "how_to_reject": "그것은 장애물 목록의 한 항목이라 밑줄 뜻으로 올릴 수 없다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-IMPLY"
+  },
+  {
+   "item_id": "M2306#21",
+   "field": "design_intent",
+   "value": "밑줄을 따옴표와 철학자 이름으로 감싸 배경지식이 필요해 보이게 했지만, 정의는 같은 문장 since 절과 앞 문장들에 있다. 밑줄은 there is no 로 부정된, 관점 없는 세계 보기다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-IMPLY"
+  },
+  {
+   "item_id": "M2306#21",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "화제(관점에 물든 지각)를 보고 밑줄이 부정된 자리에 있음을 정한다.",
+     "on_fail": "there is no 뒤에 무엇이 오는지 본다."
+    },
+    {
+     "step": "since 절(특정 관점 밖에서 볼 수 없다)로 밑줄 뜻을 정한다.",
+     "on_fail": "앞 문장의 '단일하고 권위 있는 판본은 없다'와 맞댄다."
+    },
+    {
+     "step": "'인간의 렌즈로만 경험한다'는 결론과 맞댄다.",
+     "on_fail": "렌즈를 벗을 수 있다고 했는지 본다."
+    },
+    {
+     "step": "선지가 부정된 자리에 지문이 참이라 한 것을 넣었는지 가른다.",
+     "on_fail": "주관에 물든 쪽을 담은 선지는 지운다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-IMPLY"
+  },
+  {
+   "item_id": "M2306#21",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 5,
+     "verdict": "correct",
+     "why_correct": "since 절의 'we cannot see the world except from a particular perspective' 가 부정하는 것은 특정 관점이 섞이지 않은 시야이고, 그것이 선지 ⑤의 'unbiased and objective view of the world' 와 성분마다 맞물린다 — except from a particular perspective 가 unbiased 에, 1번 문장의 'in a pure, objective form' 이 objective 에 대응한다. 5번 문장의 not “as it truly is” 도 같은 대상을 다른 말로 쓴 것이다.",
+     "confirmed_at": {
+      "note": "1번 문장의 pure, objective form 이 nowhere 를 '관점이 섞이지 않은' 으로 확정한다 — 6번 문장만으로는 nowhere 가 장소인지 관점인지 갈리지 않는다",
+      "sentence_index": [
+       1
+      ]
+     }
+    },
+    {
+     "n": 1,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "정신 능력과 문화가 지각을 빚는다는 말이 있다.",
+     "how_to_reject": "밑줄은 부정된 대상 자리라, 지문이 참이라 한 상태를 넣으면 극성이 뒤집힌다."
+    },
+    {
+     "n": 2,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "why_tempting": "다수가 공유하는 관점이라는 통념이 겹친다.",
+     "how_to_reject": "지문은 보편 판본을 이론적 구성물로 잘라, 다수 관점은 지문 밖이다."
+    },
+    {
+     "n": 3,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "lure_quote": "we cannot see the world except from a particular perspective",
+     "why_tempting": "particular 를 그대로 가져왔다.",
+     "how_to_reject": "그 낱말은 '저마다 하나씩'이라는 뜻이라 소수라는 풀린 뜻과 다르다."
+    },
+    {
+     "n": 4,
+     "trap": "없는 서술 얹기",
+     "verdict": "distractor",
+     "why_tempting": "관점 한계 글에 편견 극복이 자연스럽게 붙는다.",
+     "how_to_reject": "렌즈는 벗을 수 없다고 해, 극복하는 행위는 지문에 없다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-IMPLY"
+  },
+  {
+   "item_id": "M2309#21",
+   "field": "design_intent",
+   "value": "알고리즘이 취향을 모을까 하는 걱정을 세운 뒤 But 으로 뒤집고 밑줄을 붙였다. 밑줄 안 divergence 가 걱정 쪽 낱말과 비슷해, 걱정과 뒤집힌 결과 중 무엇을 옮기는지 가린다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-IMPLY"
+  },
+  {
+   "item_id": "M2309#21",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "화제(추천 알고리즘과 취향)를 보고 밑줄이 뒤집힌 결과 쪽임을 정한다.",
+     "on_fail": "But 앞의 걱정 내용을 적는다."
+    },
+    {
+     "step": "밑줄 앞 '그런 일은 일어나지 않는다'로 뜻(작은 차이가 크게 갈린다)을 정한다.",
+     "on_fail": "부정되는 것이 무엇인지 본다."
+    },
+    {
+     "step": "비선형 수학 때문이라는 결론과 맞댄다.",
+     "on_fail": "갈림의 이유를 찾는다."
+    },
+    {
+     "step": "선지의 주체와 출발점이 밑줄과 같은지 가른다.",
+     "on_fail": "찾는 주체를 화자로 바꾼 선지는 지운다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-IMPLY"
+  },
+  {
+   "item_id": "M2309#21",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "verdict": "correct",
+     "why_correct": "밑줄 바로 앞 9번 문장의 'this doesn’t happen' 이 8번 문장의 a convergence of tastes 를 부정하므로 밑줄의 different far corners 는 사람마다 갈라지는 목적지다. 6번 문장의 'perfectly suited to finding gems that I’ll like' 가 그 목적지를 취향에 맞는 음악으로 지정해, 선지 ①의 'lead us to music selected to suit our respective tastes' 와 대응한다 — 밑줄 문장의 A small divergence in my likes compared to yours 가 respective 에 붙는다.",
+     "confirmed_at": {
+      "note": "9번 문장은 '모이지 않는다' 만 말하고 어디로 가는지는 비워 둔다 — 6번 문장의 gems that I'll like 가 그 목적지를 채운다",
+      "sentence_index": [
+       6
+      ]
+     }
+    },
+    {
+     "n": 2,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "why_tempting": "listeners 가 그대로 있다.",
+     "how_to_reject": "그 낱말은 청취자를 잃는 구역을 말하는 자리라 풀린 뜻과 다르다."
+    },
+    {
+     "n": 3,
+     "trap": "없는 서술 얹기",
+     "verdict": "distractor",
+     "why_tempting": "알고리즘이 중심 낱말이라 관련 조치면 다 맞아 보인다.",
+     "how_to_reject": "알고리즘을 갱신하자는 행위가 지문에 없다."
+    },
+    {
+     "n": 4,
+     "trap": "부분을 전체로 올리기",
+     "verdict": "distractor",
+     "why_tempting": "혼자 못 찾았을 새 음악과 숨은 명곡이 나온다.",
+     "how_to_reject": "그 문장은 배경 조각이고 밑줄은 결과가 사람마다 갈린다는 대목이다."
+    },
+    {
+     "n": 5,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "취향이 갈린다는 말이 취향을 무시한다는 말과 비슷하다.",
+     "how_to_reject": "밑줄의 출발점은 취향 그 자체라, 무시한다는 방향과 반대다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-IMPLY"
+  },
+  {
+   "item_id": "M2406#21",
+   "field": "design_intent",
+   "value": "막대 다발 비유를 지문이 직접 들이고 요소를 권리 이름과 권리자 이름으로 두 번 열거했다. 풀린 뜻은 한 자원의 권리가 여러 당사자에게 나뉘어 있다는 것이다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-IMPLY"
+  },
+  {
+   "item_id": "M2406#21",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "화제(소유권)를 보고 밑줄이 권리 나뉨 쪽임을 정한다.",
+     "on_fail": "stick 이 무엇으로 정의되는지 본다."
+    },
+    {
+     "step": "권리 열거와 권리자 열거를 짝지어 비유의 뜻을 정한다.",
+     "on_fail": "당사자마다 붙은 권리를 하나씩 적는다."
+    },
+    {
+     "step": "'내 것'이라는 주장과 땅 예시를 결론과 맞댄다.",
+     "on_fail": "당사자들이 서로 어떤 관계인지 본다."
+    },
+    {
+     "step": "선지가 순위·균등·의무로 바꿨는지 가른다.",
+     "on_fail": "권리를 의무로 바꾼 선지는 지운다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-IMPLY"
+  },
+  {
+   "item_id": "M2406#21",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 3,
+     "verdict": "correct",
+     "why_correct": "5번 문장의 열거가 당사자마다 권리를 하나씩 붙여(a bank with a mortgage · a tenant with a lease · a plumber with a license to enter the land) 각자가 가진 것이 소유물 전체가 아니라 그중 한 갈래임을 보인다. 이것이 선지 ③의 'a right to use one aspect of the property' 와 대응하고, 3번 문장의 'a grouping of interpersonal rights that can be separated and put back together' 가 그 갈래가 right 임을 낱말째로 대준다.",
+     "confirmed_at": {
+      "note": "5번 문장만 보면 stick 이 사람인지 권리인지 갈리지 않는다 — 3번 문장의 interpersonal rights 정의가 그것을 권리로 확정한다",
+      "sentence_index": [
+       3
+      ]
+     }
+    },
+    {
+     "n": 1,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "lure_quote": "When you say It’s mine in reference to a resource",
+     "why_tempting": "자원과 법률 소재가 의무라는 말과 어울린다.",
+     "how_to_reject": "stick 은 권리로 정의돼 있어 의무는 극성을 뒤집은 것이다."
+    },
+    {
+     "n": 2,
+     "trap": "부분을 전체로 올리기",
+     "verdict": "distractor",
+     "lure_quote": "a landowner, a bank with a mortgage, a tenant with a lease",
+     "why_tempting": "땅 예시와 부동산 어휘가 겹친다.",
+     "how_to_reject": "당사자들은 순위가 아니라 서로 다른 권리를 나눠 가져, 한 갈래를 전체 주장 자격으로 키웠다."
+    },
+    {
+     "n": 4,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "why_tempting": "tenant 를 그대로 가져왔다.",
+     "how_to_reject": "세입자는 권리 하나를 가질 뿐이라 균등 분배라는 풀린 뜻과 다르다."
+    },
+    {
+     "n": 5,
+     "trap": "없는 서술 얹기",
+     "verdict": "distractor",
+     "lure_quote": "we split the sticks up, as for a piece of land",
+     "why_tempting": "땅이라는 말이 글자 그대로 있다.",
+     "how_to_reject": "아무도 주장할 수 없다는 서술은 지문에 없다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-IMPLY"
+  },
+  {
+   "item_id": "M2506#21",
+   "field": "design_intent",
+   "value": "번아웃을 상태가 아니라 스펙트럼으로 보자는 글에서, 밑줄은 관용구로 '아직 끝이 아니다'를 말하되 무엇의 끝인지 비워 두었다. 풀린 뜻은 소진 정도가 더 남아 있다는 것이다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-IMPLY"
+  },
+  {
+   "item_id": "M2506#21",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "화제(번아웃의 정도)를 보고 밑줄 주어가 번아웃임을 정한다.",
+     "on_fail": "밑줄 문장의 주어를 확인한다."
+    },
+    {
+     "step": "밑줄 앞 '부분적·덜 심한 형태' 풀이로 뜻을 정한다.",
+     "on_fail": "바로 앞 문장을 다시 읽는다."
+    },
+    {
+     "step": "흑백 시각을 부정한 결론 문장과 맞댄다.",
+     "on_fail": "스펙트럼이 왜 필요하다고 했는지 본다."
+    },
+    {
+     "step": "통념(흑백)과 필자 쪽을 대조해 방향을 가른다.",
+     "on_fail": "흑백 기준을 담은 선지는 지운다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-IMPLY"
+  },
+  {
+   "item_id": "M2506#21",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "마지막 발언으로 읽으면 공적 논의와 이어진다.",
+     "how_to_reject": "밑줄 주어는 번아웃인데 선지는 논의로 주체를 바꿨다."
+    },
+    {
+     "n": 2,
+     "verdict": "correct",
+     "why_correct": "밑줄 바로 앞 문장의 'a partial or less-severe form of it' 이 선지의 a greater degree of exhaustion 이 아직 남아 있다는 진술과 맞물린다 — 부분적·덜 심한 형태라면 그 위쪽 눈금이 비어 있고 그 빈 눈금이 선지의 room 이다. 1문장 'not as a state but as a spectrum' 이 정도의 눈금 자체를 세우므로, last word 를 갖지 못한 것은 논의가 아니라 소진의 최대치다."
+    },
+    {
+     "n": 3,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "흑백이 지문 표현처럼 보인다.",
+     "how_to_reject": "지문은 흑백 시각을 정면 부정해 방향이 반대다."
+    },
+    {
+     "n": 4,
+     "trap": "없는 서술 얹기",
+     "verdict": "distractor",
+     "why_tempting": "심한 정도와 스펙트럼이 연상된다.",
+     "how_to_reject": "지문이 다루는 것은 분류이고 극복 방법은 없다."
+    },
+    {
+     "n": 5,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "자칭한다는 말이 주관적 지각으로 읽힌다.",
+     "how_to_reject": "정도가 다양해서 스펙트럼이 필요한 것이지, 지각이 정도를 만든다는 화살표는 거꾸로다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-IMPLY"
+  },
+  {
+   "item_id": "M2509#21",
+   "field": "design_intent",
+   "value": "베란다가 '멀리서 내려다보기' 이미지를 부르게 두고, 실제로는 Thus 앞 문장의 '현지인과 오래 지내지 않았다'를 깔았다. 풀린 뜻은 현지인과의 접촉 없이 거리를 두고 연구한 것이다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-IMPLY"
+  },
+  {
+   "item_id": "M2509#21",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "화제(초기 인류학자의 현지 조사)를 보고 밑줄이 비판받는 쪽임을 정한다.",
+     "on_fail": "Thus 앞뒤를 나눈다."
+    },
+    {
+     "step": "Thus 앞 문장(현지인과 오래 지내지 않았다)으로 비유의 뜻을 정한다.",
+     "on_fail": "host 가 숙소 통로인지 본다."
+    },
+    {
+     "step": "밑줄이 서술하는 주체(보아스·해던 등)를 확인한다.",
+     "on_fail": "일부 학자의 요구 문장과 구별한다."
+    },
+    {
+     "step": "선지 겉말(조망·시야)이 아니라 접촉 시간이라는 뜻과 맞댄다.",
+     "on_fail": "시야의 넓이를 담은 선지는 지운다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-IMPLY"
+  },
+  {
+   "item_id": "M2509#21",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "현지인과 오래 지내며 관찰하라는 문장이 그대로 있다.",
+     "how_to_reject": "그것은 일부 학자의 요구이고 밑줄 주체는 다른 학자들이라 주체가 바뀌었다."
+    },
+    {
+     "n": 2,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "why_tempting": "자연과학이라는 낱말이 걸린다.",
+     "how_to_reject": "자연과학은 훈련 배경일 뿐이고 공동 연구는 없어 겉말만 같다."
+    },
+    {
+     "n": 3,
+     "verdict": "correct",
+     "why_correct": "Thus 바로 앞 문장 'they generally did not spend significant time with the local people' 에서 did not spend significant time 이 선지의 little 로, the local people 이 the people being studied 로 옮겨진다. 앞에서 이 학문이 요건으로 내건 'spend significant time actually observing and talking to the people studied' 를 이들이 채우지 못한 상태이므로, 베란다는 직접 접촉의 결여를 가리킨다."
+    },
+    {
+     "n": 4,
+     "trap": "부분을 전체로 올리기",
+     "verdict": "distractor",
+     "why_tempting": "서양인 host 와 낱말이 가장 많이 겹친다.",
+     "how_to_reject": "host 는 숙소 통로일 뿐이고 부정되는 것은 현지인과의 접촉이다."
+    },
+    {
+     "n": 5,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "why_tempting": "베란다에서 본다는 이미지가 넓은 조망을 떠올린다.",
+     "how_to_reject": "문제는 시야가 아니라 접촉 시간이라, 이미지 연상이 끼어든 것이다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-IMPLY"
+  },
+  {
+   "item_id": "M2606#21",
+   "field": "design_intent",
+   "value": "파트너 비교 사례를 네 문장에 깔아 비교가 화제처럼 보이게 하고, 밑줄 바로 앞 '이 모든 경우에' 문장이 사례를 접어 결론을 준다. 풀린 뜻은 바깥 요인에 기댄 판단은 믿을 수 없다는 것이다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-IMPLY"
+  },
+  {
+   "item_id": "M2606#21",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "화제(성과에 대한 착각)를 보고 밑줄이 착각 쪽임을 정한다.",
+     "on_fail": "첫 두 문장의 '무작위·오도' 표현을 본다."
+    },
+    {
+     "step": "밑줄 앞 총괄 문장(내 공으로 돌릴 수 없는 것에 기댄다)으로 뜻을 정한다.",
+     "on_fail": "In all these cases 문장을 다시 읽는다."
+    },
+    {
+     "step": "비교가 착각의 원천이라는 문장과 맞댄다.",
+     "on_fail": "비교가 무엇으로 불리는지 본다."
+    },
+    {
+     "step": "선지가 사례 소재를 집었는지, 총괄 뜻을 담았는지 가른다.",
+     "on_fail": "소재 낱말이 많이 겹치는 선지를 따로 확인한다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-IMPLY"
+  },
+  {
+   "item_id": "M2606#21",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "없는 서술 얹기",
+     "verdict": "distractor",
+     "why_tempting": "나와 파트너의 대조가 개인차 결론으로 미끄러진다.",
+     "how_to_reject": "자기 성장 지각의 개인차라는 서술은 지문에 없다."
+    },
+    {
+     "n": 2,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "자존감과 자신감이 겹치고 오른 성과가 노력의 결과처럼 읽힌다.",
+     "how_to_reject": "지문은 내 공으로 돌릴 수 없다고 부정해, 노력에 귀속하는 방향과 반대다."
+    },
+    {
+     "n": 3,
+     "verdict": "correct",
+     "why_correct": "밑줄 앞 문장의 'not based on something you can take credit for' 가 선지의 unreliable 과 대응하고, take credit for 의 대상(자기 공으로 돌릴 성취)이 선지의 the pride you take in your achievement 와 같다. 밑줄과 같은 문장 앞 절 'If the performances boost your self-worth' 가 그 상승분의 출처를 performances 로 지정하므로 주어도 선지 주어와 일치한다."
+    },
+    {
+     "n": 4,
+     "trap": "부분을 전체로 올리기",
+     "verdict": "distractor",
+     "why_tempting": "성과·비교·파트너가 모두 지문에 있다.",
+     "how_to_reject": "비교는 착각의 원천일 뿐 의욕 저하와 잇지 않아, 사례 조각을 올렸다."
+    },
+    {
+     "n": 5,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "why_tempting": "높은 목표가 실력을 키운다는 익숙한 조언으로 넘어간다.",
+     "how_to_reject": "목표 난이도와 실력 향상을 잇는 진술이 없다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-IMPLY"
+  },
+  {
+   "item_id": "M2609#21",
+   "field": "design_intent",
+   "value": "옥타브는 이름은 같고 높이는 다른 음인데, '집에 돌아온다' 비유가 원래 자리를 떠올려 같은 주파수 쪽으로 민다. 도입부의 '음 이름이 되풀이된다'만이 그 밀림을 막는다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-IMPLY"
+  },
+  {
+   "item_id": "M2609#21",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "화제(옥타브 지각)를 보고 밑줄이 두 배 주파수 지점의 감각임을 정한다.",
+     "on_fail": "옥타브의 정의 문장을 본다."
+    },
+    {
+     "step": "밑줄 문장 끝 조건(주파수를 두 배로 할 때마다)으로 뜻을 정한다.",
+     "on_fail": "같은지 두 배인지 다시 확인한다."
+    },
+    {
+     "step": "'음 이름이 되풀이된다'와 맞대 이름은 같고 높이는 다름을 확정한다.",
+     "on_fail": "도입부 둘째 문장을 다시 읽는다."
+    },
+    {
+     "step": "선지 겉말(돌아옴·복귀)이 아니라 풀린 뜻을 맞댄다.",
+     "on_fail": "같은 주파수로 읽은 선지는 지운다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-IMPLY"
+  },
+  {
+   "item_id": "M2609#21",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "lure_quote": "in spite of the large differences that exist between musical cultures",
+     "why_tempting": "octave 와 차이가 지문 낱말과 겹친다.",
+     "how_to_reject": "밑줄은 간격을 건넜을 때의 감각이지 옥타브 안의 차이가 아니다."
+    },
+    {
+     "n": 2,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "집에 돌아온다를 원래 자리 복귀로 읽으면 같은 주파수가 자연스럽다.",
+     "how_to_reject": "밑줄 끝 조건이 주파수가 두 배라고 명시해 정반대다."
+    },
+    {
+     "n": 3,
+     "verdict": "correct",
+     "why_correct": "2문장 'Note names repeat' 이 선지의 named the same 에 대응하고, 밑줄 문장 자신의 조건절 'each time we double a tone’s frequency' 가 주파수가 두 배로 달라진 상태를 명시해 선지의 with a different pitch 를 준다. 3문장이 그 결과를 'sounds remarkably similar' 라고만 하여 동일음이 아님을 못박으므로, 돌아오는 것은 이름뿐이다.",
+     "confirmed_at": {
+      "note": "이름이 같다는 것은 2문장에서, 높이가 다르다는 것은 밑줄이 든 8문장 자신의 each time we double a tone’s frequency 에서 확정된다 — 두 자리가 갈라져 있다",
+      "sentence_index": [
+       2,
+       8
+      ]
+     }
+    },
+    {
+     "n": 4,
+     "trap": "없는 서술 얹기",
+     "verdict": "distractor",
+     "lure_quote": "every culture we know of has the octave as the basis for its music",
+     "why_tempting": "되찾는다가 돌아온다와 겹친다.",
+     "how_to_reject": "감수성의 손상·회복이나 적응은 지문에 없다."
+    },
+    {
+     "n": 5,
+     "trap": "부분을 전체로 올리기",
+     "verdict": "distractor",
+     "lure_quote": "Note names repeat because of a perceptual phenomenon",
+     "why_tempting": "같은 이름이라는 절반이 지문 그대로다.",
+     "how_to_reject": "주파수 패턴을 만든다는 뒤 절반은 지문에 없다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-IMPLY"
+  },
+  {
+   "item_id": "M2706#21",
+   "field": "design_intent",
+   "value": "그리핀이 옹호하는 주장을 길게 깔고, 마지막 수사의문문에서는 그 주장을 막던 반대편 전제를 버릴 대상으로 놓았다. 가장 많이 되풀이된 명제를 그대로 집는 학습자를 가린다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-IMPLY"
+  },
+  {
+   "item_id": "M2706#21",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "화제(동물의 의식)를 보고 밑줄이 반대편 전제 쪽임을 정한다.",
+     "on_fail": "수사의문문의 버릴 대상을 찾는다."
+    },
+    {
+     "step": "밑줄 앞 '인간만의 뇌 부위' 문장으로 비유의 뜻을 정한다.",
+     "on_fail": "그 부위가 무엇을 맡는다고 했는지 본다."
+    },
+    {
+     "step": "그리핀의 주장과 밑줄을 대조해 좋다·나쁘다 방향을 가른다.",
+     "on_fail": "자기 주장을 버릴 대상으로 읽지 않았는지 본다."
+    },
+    {
+     "step": "선지 겉말이 아니라 풀린 뜻과 범위를 맞댄다.",
+     "on_fail": "우열·동일성으로 넓힌 선지는 지운다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-IMPLY"
+  },
+  {
+   "item_id": "M2706#21",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "동물 사고를 진지하게 연구해야 한다는 문장을 거의 그대로 옮겼다.",
+     "how_to_reject": "그것은 그리핀 자신의 주장이라 버릴 대상 자리에 놓으면 방향이 뒤집힌다."
+    },
+    {
+     "n": 2,
+     "verdict": "correct",
+     "why_correct": "밑줄 앞 문장의 'any part of the brain unique to humans that might be responsible for this hallowed' 에서 unique to humans 가 선지의 exclusive to humans 로, responsible for ... consciousness 가 선지의 consciousness is a quality 로 자리를 옮겼다. 'no one had yet found' 가 그 배타성을 받쳐 줄 것이 없다고 말하므로, give up 의 목적어는 그 문장이 무너뜨린 전제인 the belief 다."
+    },
+    {
+     "n": 3,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "why_tempting": "내면세계라는 말을 그대로 담았다.",
+     "how_to_reject": "지문은 내면세계를 긍정했고 착각이라는 평가는 없다."
+    },
+    {
+     "n": 4,
+     "trap": "부분을 전체로 올리기",
+     "verdict": "distractor",
+     "why_tempting": "인간만의 것을 '인간이 더 낫다'로 읽게 된다.",
+     "how_to_reject": "부정되는 것은 뇌 부위의 존재이지 능력 우열이 아니어서 범위를 키웠다."
+    },
+    {
+     "n": 5,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "lure_quote": "exhibited many of the same problem-solving abilities as humans did",
+     "why_tempting": "같은 문제 해결 능력에서 본질적으로 같다는 결론으로 넘어간다.",
+     "how_to_reject": "본질 전반의 동일성은 지문에 없는 통념이다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-IMPLY"
+  },
+  {
+   "item_id": "type-report:R-IMPLY",
+   "field": "recurring_traps",
+   "value": [
+    {
+     "trap": "방향·극성 뒤집기",
+     "count": 22,
+     "signature": "밑줄 구의 극성이나 화살표를 뒤집는다. 밑줄이 부정문 안이나 than 뒤 버리는 쪽에 있을 때 특히 잦으니, 선지 방향이 밑줄이 가리키는 쪽과 같은지 묻는다."
+    },
+    {
+     "trap": "겉모양으로 낚기",
+     "count": 17,
+     "signature": "밑줄이나 근처 낱말을 그대로 되풀이하되 그 낱말이 붙은 자리를 옮긴다. 선지의 겉말이 아니라 풀린 뜻이 밑줄과 같은지 맞댄다."
+    },
+    {
+     "trap": "부분을 전체로 올리기",
+     "count": 15,
+     "signature": "지문에 있으나 필자가 부정했거나 장애물로 둔 요소, 또는 겹치는 절반을 밑줄의 뜻 전체로 올린다."
+    },
+    {
+     "trap": "지문 밖에서 끌어오기",
+     "count": 13,
+     "signature": "과학=객관적 분석, 조직=생산성 같은 통념을 끌어온다. 대응 문장이 지문에 아예 없다."
+    },
+    {
+     "trap": "없는 서술 얹기",
+     "count": 13,
+     "signature": "지문 낱말 두세 개를 붙여 지문에 없는 조치·처방을 새로 만든다. 선지 핵심 행위가 지문에 실제로 나오는지 묻는다."
+    },
+    {
+     "trap": "한 성분 바꾸기",
+     "count": 8,
+     "signature": "행위는 같은데 하는 쪽·받는 쪽을 바꾸거나, 밑줄이 덮는 범위 중 곁가지 하나만 집는다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — R-IMPLY"
+  }
+ ]
+}

@@ -125,7 +125,7 @@ describe('같은 원리 비교 쌍', () => {
       />,
     )
     expect(html).toContain('2025학년도 수능 22번')
-    expect(html).toContain('부분 사실')
+    expect(html).toContain('부분을 전체로 올리기')
     expect(html).toContain('결론 항을 빠뜨린다')
     expect(html).toContain('두 오답을 비교했어요')
   })

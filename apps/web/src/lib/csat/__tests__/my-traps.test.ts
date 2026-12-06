@@ -16,20 +16,21 @@ import { MIN_SEEN, MIN_TOTAL, myMissCounts, summarizeMyTraps, type MyAttempt } f
 const rec = (trap: string, n: number, missed: number): MyAttempt[] =>
   Array.from({ length: n }, (_, i) => ({ answer_trap: trap, is_correct: i >= missed }))
 
+// 기록의 옛 함정 이름은 원장 오답 갈래로 읽혀 센다(함정 이름 한 벌 · method/lure-names)
 describe('세기', () => {
   it('맞은 수·놓친 수를 함정별로 접는다', () => {
     const s = summarizeMyTraps([...rec('무관', 4, 3), ...rec('반대 진술', 2, 0)])
     expect(s.total).toBe(6)
     expect(s.correct).toBe(3)
     expect(s.missedTotal).toBe(3)
-    const 무관 = s.rows.find((r) => r.trap === '무관')!
+    const 무관 = s.rows.find((r) => r.trap === '지문 밖에서 끌어오기')!
     expect(무관).toMatchObject({ seen: 4, missed: 3 })
-    expect(s.rows.find((r) => r.trap === '반대 진술')).toMatchObject({ seen: 2, missed: 0 })
+    expect(s.rows.find((r) => r.trap === '방향·극성 뒤집기')).toMatchObject({ seen: 2, missed: 0 })
   })
 
   it('많이 놓친 것이 위로 온다', () => {
     const s = summarizeMyTraps([...rec('무관', 2, 1), ...rec('어휘 함정', 5, 4)])
-    expect(s.rows[0]!.trap).toBe('어휘 함정')
+    expect(s.rows[0]!.trap).toBe('겉모양으로 낚기')
   })
 
   it('기록이 없어도 죽지 않는다', () => {
@@ -58,16 +59,16 @@ describe('문턱 — 표본이 얇으면 말하지 않는다', () => {
   it(`시도가 충분해도 ${MIN_SEEN}번 미만 만난 함정은 배수를 안 준다`, () => {
     const s = summarizeMyTraps([...rec('무관', 22, 10), ...rec('인과 역전', 2, 2)])
     expect(s.enough).toBe(true)
-    expect(s.rows.find((r) => r.trap === '무관')!.lift).not.toBeNull()
+    expect(s.rows.find((r) => r.trap === '지문 밖에서 끌어오기')!.lift).not.toBeNull()
     // 두 번 만난 것은 **얼마나 유난한지** 말할 근거가 없다.
-    expect(s.rows.find((r) => r.trap === '인과 역전')!.lift).toBeNull()
+    expect(s.rows.find((r) => r.trap === '방향·극성 뒤집기')!.lift).toBeNull()
   })
 
   it('문턱을 넘으면 배수가 전체 분포와의 비율이다', () => {
     // 무관은 전체에서 8.4%인데 내 오답의 100%라면 배수는 1보다 훨씬 커야 한다.
     const s = summarizeMyTraps(rec('무관', 25, 25))
     expect(s.enough).toBe(true)
-    const 무관 = s.rows.find((r) => r.trap === '무관')!
+    const 무관 = s.rows.find((r) => r.trap === '지문 밖에서 끌어오기')!
     expect(무관.share).toBe(1)
     expect(무관.lift).not.toBeNull()
     expect(무관.lift!).toBeGreaterThan(2)
@@ -85,7 +86,7 @@ describe('「되풀이해 걸린다」', () => {
       ...rec('어휘 함정', 4, 2), // 정확히 절반 → 안 든다
       ...rec('반대 진술', 2, 2), // 다 놓쳤지만 두 번뿐 → 안 든다
     ])
-    expect(s.repeated).toEqual(['무관'])
+    expect(s.repeated).toEqual(['지문 밖에서 끌어오기'])
   })
 
   it('많이 놓친 것부터 온다 — 화면이 앞의 셋만 부른다', () => {
@@ -96,7 +97,7 @@ describe('「되풀이해 걸린다」', () => {
       ...rec('범위 과대', 10, 9),
       ...rec('반대 진술', 6, 5),
     ])
-    expect(s.repeated).toEqual(['범위 과대', '반대 진술', '무관'])
+    expect(s.repeated).toEqual(['부분을 전체로 올리기', '방향·극성 뒤집기', '지문 밖에서 끌어오기'])
   })
 
   it('시도가 적어도 「되풀이」는 말할 수 있다 — 배수와 문턱이 다르다', () => {
@@ -104,7 +105,7 @@ describe('「되풀이해 걸린다」', () => {
     // 그 자체로 사실이다. 둘을 같은 문턱에 묶으면 말할 수 있는 것도 못 말한다.
     const s = summarizeMyTraps(rec('무관', 3, 3))
     expect(s.enough).toBe(false)
-    expect(s.repeated).toEqual(['무관'])
+    expect(s.repeated).toEqual(['지문 밖에서 끌어오기'])
   })
 })
 
@@ -112,6 +113,6 @@ describe('지도에 넘기는 값', () => {
   it('놓친 수만 넘긴다 — 만난 수가 아니다', () => {
     // 지도의 막대는 「내 오답 분포」다. 만난 수를 넘기면 잘 맞힌 함정이 크게 그려진다.
     const s = summarizeMyTraps([...rec('무관', 10, 2), ...rec('어휘 함정', 3, 3)])
-    expect(myMissCounts(s)).toEqual({ 무관: 2, '어휘 함정': 3 })
+    expect(myMissCounts(s)).toEqual({ '지문 밖에서 끌어오기': 2, '겉모양으로 낚기': 3 })
   })
 })

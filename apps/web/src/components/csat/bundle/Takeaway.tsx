@@ -20,6 +20,7 @@ import { lineParts, takeawayOf, takeawayTagSeed, type Takeaway } from '@/lib/csa
 import { Stage, useReducedMotion } from './Scenes'
 import styles from './scenes.module.css'
 import ui from './bundle.module.css'
+import { trapLabel } from '@/lib/csat/method/lure-names'
 
 export interface TakeawayCase {
   itemId: string
@@ -137,7 +138,7 @@ function TakeawayBody({ t, typeId, mode, itemCase, onDone, onSkip }: { t: Takeaw
     { k: 'core', parts: partsOf(t.core) },
     { k: 'method', parts: partsOf(t.method) },
   ]
-  const trapText = itemCase?.trap ? [itemCase.trap.how, itemCase.trap.name ? `(${itemCase.trap.name})` : null].filter(Boolean).join(' ') : ''
+  const trapText = itemCase?.trap ? [itemCase.trap.how, itemCase.trap.name ? `(${trapLabel(itemCase.trap.name)})` : null].filter(Boolean).join(' ') : ''
   return (
     <div className={ui.panel} data-testid={mode === 'recall' ? 'bundle-recall' : 'bundle-take'} data-done={done}>
       <Stage testId="bundle-take-scene" label={mode === 'recall' ? '한 줄 떠올리기' : '가져갈 한 줄'} caption={caption} data={{ mode, done }}>

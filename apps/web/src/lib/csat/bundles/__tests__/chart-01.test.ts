@@ -39,12 +39,12 @@ describe('noStamp — 도표 묶음에만', () => {
     expect(stampedTraps(r, { '1': '반대 진술' })).toEqual({})
   })
 
-  it('다른 묶음의 공개 뒤 자료는 함정 이름을 그대로 찍는다', () => {
+  it('다른 묶음의 공개 뒤 자료는 함정 이름을 원장 오답 갈래로 찍는다(함정 이름 한 벌)', () => {
     for (const id of BUNDLE_IDS.filter((x) => !NO_STAMP.has(x))) {
       const d = getBundle(id)!
       const r = itemRevealOf(d, d.items[0].id)!
       expect(r.noStamp, id).toBeUndefined()
-      expect(stampedTraps(r, { '1': '반대 진술' })).toEqual({ '1': '반대 진술' })
+      expect(stampedTraps(r, { '1': '반대 진술' })).toEqual({ '1': '방향·극성 뒤집기' })
     }
   })
 

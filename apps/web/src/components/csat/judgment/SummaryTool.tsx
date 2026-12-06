@@ -14,6 +14,7 @@ import { JudgmentShell, judgmentStyles as js } from './JudgmentShell'
 import { RefText } from './RefText'
 import { REVEAL_ERROR_TEXT, revealBinding, useReveal } from './useReveal'
 import s from './SummaryTool.module.css'
+import { trapLabel } from '@/lib/csat/method/lure-names'
 
 const SLOTS: Slot[] = ['A', 'B']
 const POL: { v: Polarity; label: string; sym: string }[] = [
@@ -270,7 +271,7 @@ function RevealView({ data, item, st, focus, onPoint }: { data: RevealData; item
       <ul className={s.revealChoices}>
         {data.choices.map((c) => (
           <li key={c.n} data-reveal-choice={c.n}>
-            <strong>{CIRCLED[c.n - 1]} {item.choices[c.n - 1]} — {c.verdict === 'correct' ? '정답' : `오답${c.trap ? ` · ${c.trap}` : ''}`}</strong>
+            <strong>{CIRCLED[c.n - 1]} {item.choices[c.n - 1]} — {c.verdict === 'correct' ? '정답' : `오답${c.trap ? ` · ${trapLabel(c.trap)}` : ''}`}</strong>
             {c.verdict === 'correct' ? (
               <p className={s.para}><RefText text={c.why_correct} units={item.units} active={focus} onRef={one} /></p>
             ) : (

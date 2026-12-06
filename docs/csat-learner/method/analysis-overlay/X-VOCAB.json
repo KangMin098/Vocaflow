@@ -1,0 +1,1562 @@
+{
+ "version": "overlay-ledger-v2.2",
+ "entries": [
+  {
+   "item_id": "2019#42",
+   "field": "design_intent",
+   "value": "노동 규율이 오히려 여가를 낳았다는 글에서, 별도 휴일을 만든 이유를 비교절에 담고 그 뒤 술어의 방향 하나를 바꿨다. 쉬면 일이 잘된다는 상식으로 읽으면 넘어가게 한 설계다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-VOCAB"
+  },
+  {
+   "item_id": "2019#42",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "밑줄마다 바로 앞뒤 문장을 보고 늘림·줄임 방향을 정한다.",
+     "on_fail": "바로 앞뒤 문장 하나씩만 다시 읽고 늘림·줄임을 표시한다."
+    },
+    {
+     "step": "비교절의 than 뒤가 고용주가 피하려던 상태인지 뒤 문장과 맞댄다.",
+     "on_fail": "뒤 문장에서 같은 말을 되받는 낱말을 찾아 방향을 맞댄다."
+    },
+    {
+     "step": "흔들리는 밑줄은 반대말로 바꿔 넣고 어느 쪽이 이어지는지 본다.",
+     "on_fail": "반대말로 바꾼 쪽이 더 이어지면 그 밑줄이 어긋난 것이다."
+    },
+    {
+     "step": "여가가 상업화되며 커졌다는 결론 방향과 각 밑줄을 맞댄다.",
+     "on_fail": "결론 문장과 거꾸로 가는 밑줄이 하나만 남는지 다시 센다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-VOCAB"
+  },
+  {
+   "item_id": "2019#42",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "verdict": "distractor",
+     "how_to_reject": "노동시간에 비노동을 배제했다는 앞 수단과 같은 방향이므로 앞뒤 방향이 맞다.",
+     "trap": "겉모양으로 낚기",
+     "why_tempting": "separated out 이 딱딱한 말이라 어색하게 들린다."
+    },
+    {
+     "n": 2,
+     "verdict": "correct",
+     "why_correct": "밑줄이 든 절은 ‘it was better to do this than have work (b) … by the casual taking of days off’ 라는 비교 구문이라, than 뒤가 고용주가 피하려던 나쁜 쪽이어야 한다. 앞에서 고용주를 ‘wanted to keep their machinery running as long as possible’ 로 세워 두었으므로, 제멋대로 쉬는 날이 일으키는 것은 작업의 중단(disrupted)이다. promoted 는 피하려던 쪽을 이득으로 만들어 비교의 방향을 뒤집는다.",
+     "confirmed_at": {
+      "note": "[u2]의 고용주 동기(machinery running as long as possible)와 [u4] 비교 구조 than 뒤가 함께 확정한다.",
+      "sentence_index": [
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "n": 3,
+     "verdict": "distractor",
+     "how_to_reject": "노동시간을 줄이고 휴가를 준 흐름과 같은 쪽이라 앞뒤 방향과 어긋나지 않는다.",
+     "trap": "방향·극성 뒤집기",
+     "why_tempting": "limited 가 여가 확대 이야기와 반대로 들린다."
+    },
+    {
+     "n": 4,
+     "verdict": "distractor",
+     "how_to_reject": "입장료를 받는 곳이라는 뒤 말과 이어져 여가 상업화 방향과 같다.",
+     "trap": "겉모양으로 낚기",
+     "why_tempting": "pay 의 주체가 누구인지 헷갈려 어색해 보인다."
+    },
+    {
+     "n": 5,
+     "verdict": "distractor",
+     "how_to_reject": "뒤 관계절이 여가 시장이 커지는 방향을 확정하므로 글 전체 방향과 같다.",
+     "trap": "부분을 전체로 올리기",
+     "why_tempting": "develop 이 한 시장 이야기로만 보여 과장처럼 보인다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-VOCAB"
+  },
+  {
+   "item_id": "2020#42",
+   "field": "design_intent",
+   "value": "손 활동만으로는 부족하고 생각이 빠졌다는 글에서, 토론·사고가 지식의 확실성을 만든다는 문장의 첫 낱말을 반대로 바꿨다. 앞의 부정적 분위기와 이어져 보이게 한 설계다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-VOCAB"
+  },
+  {
+   "item_id": "2020#42",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "밑줄마다 바로 앞뒤 문장을 보고 늘림·줄임 방향을 정한다.",
+     "on_fail": "바로 앞뒤 문장 하나씩만 다시 읽고 늘림·줄임을 표시한다."
+    },
+    {
+     "step": "활동 뒤 토론과 평가가 무엇을 낳는지 뒤 문장과 맞댄다.",
+     "on_fail": "뒤 문장에서 같은 말을 되받는 낱말을 찾아 방향을 맞댄다."
+    },
+    {
+     "step": "흔들리는 밑줄은 반대말로 바꿔 넣고 어느 쪽이 이어지는지 본다.",
+     "on_fail": "반대말로 바꾼 쪽이 더 이어지면 그 밑줄이 어긋난 것이다."
+    },
+    {
+     "step": "배움은 의미 만들기에서 온다는 결론과 각 밑줄을 맞댄다.",
+     "on_fail": "결론 문장과 거꾸로 가는 밑줄이 하나만 남는지 다시 센다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-VOCAB"
+  },
+  {
+   "item_id": "2020#42",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "verdict": "distractor",
+     "how_to_reject": "손으로 물건을 다루는 활동을 그대로 가리키므로 앞뒤 방향과 같다.",
+     "trap": "겉모양으로 낚기",
+     "why_tempting": "manipulating 이 부정적 뜻으로 읽혀 어색해 보인다."
+    },
+    {
+     "n": 2,
+     "verdict": "distractor",
+     "how_to_reject": "not … but 대비에서 재료에 내재하지 않는다는 쪽이라 앞뒤 방향과 같다.",
+     "trap": "방향·극성 뒤집기",
+     "why_tempting": "inherent 가 재료에 지식이 있다는 말처럼 들린다."
+    },
+    {
+     "n": 3,
+     "verdict": "distractor",
+     "how_to_reject": "그동안 빠져 있던 생각을 지목하는 자리라 앞뒤 방향과 같다.",
+     "trap": "겉모양으로 낚기",
+     "why_tempting": "missing 이 부정어라 앞 비판과 겹쳐 수상해 보인다."
+    },
+    {
+     "n": 4,
+     "verdict": "correct",
+     "why_correct": "[6]의 주어 자리가 「(d) about the knowledge intended」이고 그것이 comes from each student’s re-creation of concepts 이며 discussing ... evaluating 이 can bring this about 이라 했으므로, 이 문장은 [5]의 minds-on 이 낳는 결과를 말한다. 개념을 재구성하고 선입견을 평가해 얻는 것은 문맥상 「확실성」 쪽이고, Uncertainty 는 권장되는 과정의 결과를 부정적으로 뒤집는다.",
+     "confirmed_at": {
+      "note": "[5] 의 minds-on 지목과 [6] 의 re-creation · can bring this about 이 함께 확정한다. 공식 정답 수정어는 미확인이라 학습자 필드에 적지 않고 문맥 방향으로만 설명했다.",
+      "sentence_index": [
+       5,
+       6
+      ]
+     }
+    },
+    {
+     "n": 5,
+     "verdict": "distractor",
+     "how_to_reject": "필요한 것이 손 활동을 넘어선다는 뜻이라 뒤의 의미 만들기와 같은 방향이다.",
+     "trap": "부분을 전체로 올리기",
+     "why_tempting": "extends 가 손 활동을 키우는 말로 오해된다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-VOCAB"
+  },
+  {
+   "item_id": "2021#42",
+   "field": "design_intent",
+   "value": "개미 우화의 결론을 인용으로 박아 두고 바로 다음 문장에 그 결론과 부딪치는 낱말을 넣었다. 인용과 콜론 뒤 설명이 같은 자리를 가리키는지 보는 설계다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-VOCAB"
+  },
+  {
+   "item_id": "2021#42",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "밑줄마다 바로 앞뒤 문장을 보고 늘림·줄임 방향을 정한다.",
+     "on_fail": "바로 앞뒤 문장 하나씩만 다시 읽고 늘림·줄임을 표시한다."
+    },
+    {
+     "step": "인용된 결론과 콜론 뒤 설명을 뒤 문장으로 이어 방향을 확인한다.",
+     "on_fail": "뒤 문장에서 같은 말을 되받는 낱말을 찾아 방향을 맞댄다."
+    },
+    {
+     "step": "흔들리는 밑줄은 반대말로 바꿔 넣고 어느 쪽이 이어지는지 본다.",
+     "on_fail": "반대말로 바꾼 쪽이 더 이어지면 그 밑줄이 어긋난 것이다."
+    },
+    {
+     "step": "보이는 행동과 내부 기제가 꼭 맞지 않는다는 결론과 맞댄다.",
+     "on_fail": "결론 문장과 거꾸로 가는 밑줄이 하나만 남는지 다시 센다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-VOCAB"
+  },
+  {
+   "item_id": "2021#42",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "why_tempting": "product 를 제품으로 새기면 동물 이야기와 안 맞아 보인다.",
+     "how_to_reject": "Rather 로 앞 부정을 받아 복잡성의 출처를 말하는 자리라 산물 뜻이 방향에 맞다."
+    },
+    {
+     "n": 2,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "why_tempting": "앞의 Imagine 과 뜻이 겹쳐 군더더기로 보인다.",
+     "how_to_reject": "다음 문장이 머릿속 궤적을 그대로 받으므로 앞뒤 방향과 같다."
+    },
+    {
+     "n": 3,
+     "trap": "받을 말 없이 잇기",
+     "verdict": "distractor",
+     "why_tempting": "궤적이 바깥에 그려지니 internal 이 틀려 보인다.",
+     "how_to_reject": "가상의 추측을 옮긴 문장이고 앞의 내부 복잡성을 되받는 말이 실제로 있다."
+    },
+    {
+     "n": 4,
+     "verdict": "correct",
+     "why_correct": "밑줄이 든 문장은 콜론으로 자기 설명을 붙인다 — ‘it is the interaction of these rules with the environment that actually produces the complex trajectory, not the ant alone’. 복잡함의 출처를 환경과의 상호작용으로 돌리고 ‘not the ant alone’ 으로 개미 쪽을 명시적으로 뺐으므로, 콜론 앞의 ‘a set of very (d) … rules’ 는 simple 이어야 한다. complex 로 두면 콜론 뒤가 부정한 것을 앞 절이 그대로 인정하는 꼴이 되고, 바로 앞 문장의 ‘is really a complexity in the surface of the beach, not a complexity in the ant’ 와도 충돌한다.",
+     "confirmed_at": {
+      "note": "학습자가 실제로 미끄러지는 자리 — 앞 문장들이 궤적이 복잡하다고 거듭 말해 규칙도 복잡할 것 같다. 실제로 지문은 그 추론을 반박하려고 그 말을 깔아 두었다.",
+      "sentence_index": [
+       9
+      ]
+     }
+    },
+    {
+     "n": 5,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "why_tempting": "결론이라면 실제 행동이어야 할 것 같다.",
+     "how_to_reject": "첫 문장부터 관찰자 시점을 깔았으므로 관찰된 행동이 글 방향과 같다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-VOCAB"
+  },
+  {
+   "item_id": "2022#42",
+   "field": "design_intent",
+   "value": "언어 자체가 이미 만들어진 분류라는 글에서, 익숙해서 분류로 안 보이는 묶음을 설명하는 자리에 학술적 인상의 낱말을 넣었다. 그 자리는 당연해 보인다는 쪽이어야 한다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-VOCAB"
+  },
+  {
+   "item_id": "2022#42",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "밑줄마다 바로 앞뒤 문장을 보고 늘림·줄임 방향을 정한다.",
+     "on_fail": "바로 앞뒤 문장 하나씩만 다시 읽고 늘림·줄임을 표시한다."
+    },
+    {
+     "step": "이미 익혀서라는 이유절이 무엇을 낳는지 뒤 문장과 맞댄다.",
+     "on_fail": "뒤 문장에서 같은 말을 되받는 낱말을 찾아 방향을 맞댄다."
+    },
+    {
+     "step": "흔들리는 밑줄은 반대말로 바꿔 넣고 어느 쪽이 이어지는지 본다.",
+     "on_fail": "반대말로 바꾼 쪽이 더 이어지면 그 밑줄이 어긋난 것이다."
+    },
+    {
+     "step": "언어가 기성 분류 체계라는 결론과 각 밑줄을 맞댄다.",
+     "on_fail": "결론 문장과 거꾸로 가는 밑줄이 하나만 남는지 다시 센다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-VOCAB"
+  },
+  {
+   "item_id": "2022#42",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "verdict": "distractor",
+     "how_to_reject": "무작위 진열이면 찾기 매우 어렵다는 같은 문장과 같은 방향이다.",
+     "trap": "겉모양으로 낚기",
+     "why_tempting": "time-consuming 이 쉬운 말이라 너무 약해 보인다."
+    },
+    {
+     "n": 2,
+     "verdict": "distractor",
+     "how_to_reject": "ready-made 와 대비되려면 슈퍼마켓은 따로 설계해야 하므로 방향이 맞다.",
+     "trap": "방향·극성 뒤집기",
+     "why_tempting": "design 이 이미 만들어진 체계와 같은 말처럼 들린다."
+    },
+    {
+     "n": 3,
+     "verdict": "correct",
+     "why_correct": "[7]의 이유절 this is only because you have already mastered the word 는 그 묶음이 분류로 안 느껴지는 원인을 「이미 익숙함」으로 든다. 익숙해서 생기는 인상은 abstract(추상적)가 아니라 「자연스러움·당연함」 쪽이므로, 양보절의 too ___ 자리가 이유절과 맞지 않는다.",
+     "confirmed_at": {
+      "note": "[7] 한 문장 안의 양보–이유 구조로 닫힌다. 공식 정답 수정어는 미확인이라 학습자 필드에 적지 않고 문맥 방향으로만 설명했다.",
+      "sentence_index": [
+       7
+      ]
+     }
+    },
+    {
+     "n": 4,
+     "verdict": "distractor",
+     "how_to_reject": "부모가 가르치려 애썼다는 앞말과 같은 쪽이라 방향이 맞다.",
+     "trap": "겉모양으로 낚기",
+     "why_tempting": "learn 이 당연한 말이라 바뀐 것처럼 보인다."
+    },
+    {
+     "n": 5,
+     "verdict": "distractor",
+     "how_to_reject": "앞의 무작위 진열 슈퍼마켓을 되받는 말이 실제로 있다.",
+     "trap": "받을 말 없이 잇기",
+     "why_tempting": "unorganized 가 무엇을 받는지 몰라 어색해 보인다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-VOCAB"
+  },
+  {
+   "item_id": "2024#42",
+   "field": "design_intent",
+   "value": "언론 접촉의 이득과 위험을 세운 뒤, 접촉을 거부해 얻는 두 결과를 한데 묶었다. 둘째도 이득이어야 하는데 익숙한 연어를 넣어 자연스럽게 읽히게 했다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-VOCAB"
+  },
+  {
+   "item_id": "2024#42",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "밑줄마다 바로 앞뒤 문장을 보고 늘림·줄임 방향을 정한다.",
+     "on_fail": "바로 앞뒤 문장 하나씩만 다시 읽고 늘림·줄임을 표시한다."
+    },
+    {
+     "step": "thereby 로 묶인 두 결과가 같은 쪽인지 맞댄다.",
+     "on_fail": "뒤 문장에서 같은 말을 되받는 낱말을 찾아 방향을 맞댄다."
+    },
+    {
+     "step": "흔들리는 밑줄은 반대말로 바꿔 넣고 어느 쪽이 이어지는지 본다.",
+     "on_fail": "반대말로 바꾼 쪽이 더 이어지면 그 밑줄이 어긋난 것이다."
+    },
+    {
+     "step": "거부하면 이득이 따른다는 결론 방향과 각 밑줄을 맞댄다.",
+     "on_fail": "결론 문장과 거꾸로 가는 밑줄이 하나만 남는지 다시 센다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-VOCAB"
+  },
+  {
+   "item_id": "2024#42",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "verdict": "distractor",
+     "how_to_reject": "but 앞이 긍정이어야 뒤 위험과 대조가 서므로 앞뒤 방향과 같다.",
+     "trap": "방향·극성 뒤집기",
+     "why_tempting": "위험 이야기 앞이라 advantages 가 거꾸로 보인다."
+    },
+    {
+     "n": 2,
+     "verdict": "distractor",
+     "how_to_reject": "접촉이 거의 기대되지 않았다는 뒤 결과와 같은 방향이다.",
+     "trap": "겉모양으로 낚기",
+     "why_tempting": "unusual 이 막연해서 어색하게 들린다."
+    },
+    {
+     "n": 3,
+     "verdict": "distractor",
+     "how_to_reject": "접촉이 권장되지 않던 시절이라 비판받았다는 방향이 맞다.",
+     "trap": "방향·극성 뒤집기",
+     "why_tempting": "criticized 가 부정적이라 반대로 바뀐 듯 보인다."
+    },
+    {
+     "n": 4,
+     "verdict": "distractor",
+     "how_to_reject": "In addition 으로 또 다른 이유를 더하며 인정의 즐거움을 말하므로 방향이 맞다.",
+     "trap": "겉모양으로 낚기",
+     "why_tempting": "enjoy 가 가벼운 말이라 학술 글에 안 맞아 보인다."
+    },
+    {
+     "n": 5,
+     "verdict": "correct",
+     "why_correct": "[9]의 thereby 가 묶는 두 결과 중 preserving more time for their science 는 언론 거부로 얻는 이득인데, 이어진 running the risk of being misquoted 는 [3]이 언론 접촉의 대가로 든 misinterpretations 를 거부한 쪽이 떠안는다는 말이 되어 원인과 결과가 맞지 않는다. avoiding 으로 고쳐야 두 결과가 같은 방향이 된다.",
+     "confirmed_at": {
+      "note": "[3] 의 runs the risk of misinterpretations 가 위험의 출처를 정하고 [9] thereby 가 결과 관계를 정한다. 공식 정답 수정어는 avoiding.",
+      "sentence_index": [
+       3,
+       9
+      ]
+     }
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-VOCAB"
+  },
+  {
+   "item_id": "2025#42",
+   "field": "design_intent",
+   "value": "정밀 파지가 진화의 돌파구였다는 글에서, 돌 도구 제작이 그 손 능력을 필요로 한다는 결론의 동사를 반대로 바꿨다. 목적어를 끝까지 읽지 않으면 넘어가게 했다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-VOCAB"
+  },
+  {
+   "item_id": "2025#42",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "밑줄마다 바로 앞뒤 문장을 보고 늘림·줄임 방향을 정한다.",
+     "on_fail": "바로 앞뒤 문장 하나씩만 다시 읽고 늘림·줄임을 표시한다."
+    },
+    {
+     "step": "동사 뒤 목적어 목록이 손이 해야 할 동작인지 확인한다.",
+     "on_fail": "뒤 문장에서 같은 말을 되받는 낱말을 찾아 방향을 맞댄다."
+    },
+    {
+     "step": "흔들리는 밑줄은 반대말로 바꿔 넣고 어느 쪽이 이어지는지 본다.",
+     "on_fail": "반대말로 바꾼 쪽이 더 이어지면 그 밑줄이 어긋난 것이다."
+    },
+    {
+     "step": "손이 있었기에 도구가 가능했다는 결론과 각 밑줄을 맞댄다.",
+     "on_fail": "결론 문장과 거꾸로 가는 밑줄이 하나만 남는지 다시 센다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-VOCAB"
+  },
+  {
+   "item_id": "2025#42",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "verdict": "distractor",
+     "how_to_reject": "but not 대조로 인간 쪽이 우월해야 하므로 앞뒤 방향과 같다.",
+     "trap": "한 성분 바꾸기",
+     "why_tempting": "efficient 가 다른 영장류와 비교에서 과해 보인다."
+    },
+    {
+     "n": 2,
+     "verdict": "distractor",
+     "how_to_reject": "손끝 패드를 옮겨 방향을 바꾼다는 같은 문장과 이어진다.",
+     "trap": "겉모양으로 낚기",
+     "why_tempting": "displacements 가 낯설어 잘못 놓인 말처럼 보인다."
+    },
+    {
+     "n": 3,
+     "verdict": "distractor",
+     "how_to_reject": "this 가 앞의 정밀 조작을 받으므로 받을 말이 실제로 있다.",
+     "trap": "받을 말 없이 잇기",
+     "why_tempting": "possible 이 무엇을 가능하게 하는지 놓치기 쉽다."
+    },
+    {
+     "n": 4,
+     "verdict": "distractor",
+     "how_to_reject": "이중 부정으로 손이 있었기에 가능했다는 뜻이 되어 방향이 맞다.",
+     "trap": "방향·극성 뒤집기",
+     "why_tempting": "without 이 부정이라 방향이 뒤집힌 듯 보인다."
+    },
+    {
+     "n": 5,
+     "verdict": "correct",
+     "why_correct": "[10]의 hands that could do the job 이 할 일을 [11]이 strong grips · constant rotation and repositioning · forceful, careful strikes 로 나열하므로, 주어 it(돌로 창끝을 만드는 일)과 이 목적어들의 관계는 요구(requires)다. 이렇게 고치면 [12] bloody business 가 그 고된 손 작업을 이어받아 세 문장이 한 방향이 된다",
+     "confirmed_at": {
+      "note": "[10] 의 without hands that could do the job 이 방향을 정하고 [12] 가 작업의 고됨으로 확인한다. 공식 정답 수정어는 requires.",
+      "sentence_index": [
+       10,
+       11,
+       12
+      ]
+     }
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-VOCAB"
+  },
+  {
+   "item_id": "2026#42",
+   "field": "design_intent",
+   "value": "실물 의상이 부족해 그림·사진이 증거를 메운다는 흐름을 쌓고, 마지막 문장에서 그 전제를 걷어낸 뒤 형용사에 부정 접두사를 붙였다. 접두사 하나가 결론을 뒤집는 것을 보는지가 표적이다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-VOCAB"
+  },
+  {
+   "item_id": "2026#42",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "밑줄마다 바로 앞뒤 문장을 보고 늘림·줄임 방향을 정한다.",
+     "on_fail": "바로 앞뒤 문장 하나씩만 다시 읽고 늘림·줄임을 표시한다."
+    },
+    {
+     "step": "Without 으로 전제를 걷어낸 뒤 무엇이 남는지 뒤 결론과 맞댄다.",
+     "on_fail": "뒤 문장에서 같은 말을 되받는 낱말을 찾아 방향을 맞댄다."
+    },
+    {
+     "step": "흔들리는 밑줄은 반대말로 바꿔 넣고 어느 쪽이 이어지는지 본다.",
+     "on_fail": "반대말로 바꾼 쪽이 더 이어지면 그 밑줄이 어긋난 것이다."
+    },
+    {
+     "step": "그림·사진 증거가 꼭 필요하다는 결론과 각 밑줄을 맞댄다.",
+     "on_fail": "결론 문장과 거꾸로 가는 밑줄이 하나만 남는지 다시 센다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-VOCAB"
+  },
+  {
+   "item_id": "2026#42",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "why_tempting": "inevitable 이 학술 서술치고 강해 과장으로 보인다.",
+     "how_to_reject": "실물이 끊겨 있다는 첫 문장과 같은 쪽이라 방향이 맞다."
+    },
+    {
+     "n": 2,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "why_tempting": "뒤에 같은 말이 또 나와 하나는 바뀐 것 같다.",
+     "how_to_reject": "not frozen 의 반대 자리라 같은 문장 대조가 방향을 고정한다."
+    },
+    {
+     "n": 3,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "lifeless 가 필자 주장과 반대로 보인다.",
+     "how_to_reject": "그 판단의 주체는 일부 현대 필자라 앞 문장과 같은 방향이다."
+    },
+    {
+     "n": 4,
+     "trap": "부분을 전체로 올리기",
+     "verdict": "distractor",
+     "why_tempting": "주어가 추상적이라 동사 뜻이 안 잡힌다.",
+     "how_to_reject": "앞 문장의 여러 증거 자료가 주어이므로 증거를 준다는 방향이 맞다."
+    },
+    {
+     "n": 5,
+     "verdict": "correct",
+     "why_correct": "밑줄 (e)가 든 문장은 ‘Without the information contained in art in all of its forms’ 라는 부정 조건절로 시작한다. 바로 앞 문장이 그 정보가 ‘provide evidence about how a garment was worn’ 한다고 적었으므로, 그 정보를 뺀 조건에서 나올 귀결은 전시가 ‘awkward imitations’ 가 된다는 쪽이다. (e) unlikely 는 그 귀결까지 부정해 조건절의 부정과 겹치므로, 이 자리에는 likely 가 와야 Without ~ 절과 앞뒤가 맞는다.",
+     "confirmed_at": {
+      "note": "학습자가 실제로 미끄러지는 자리 — unlikely 가 문장 끝의 부정적 표현(awkward imitations)과 나란히 놓여 두 부정이 자연스럽게 읽힌다.",
+      "sentence_index": [
+       8,
+       9
+      ]
+     }
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-VOCAB"
+  },
+  {
+   "item_id": "M2006#42",
+   "field": "design_intent",
+   "value": "정치 도덕주의와 유토피아 사상을 소개하다 끝에서 이론가의 평가 문장을 놓고 근거를 부정적 사실로 달았다. 근거의 방향과 뒤따르는 역접이 같은 자리를 가리키게 한 설계다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-VOCAB"
+  },
+  {
+   "item_id": "M2006#42",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "밑줄마다 바로 앞뒤 문장을 보고 늘림·줄임 방향을 정한다.",
+     "on_fail": "바로 앞뒤 문장 하나씩만 다시 읽고 늘림·줄임을 표시한다."
+    },
+    {
+     "step": "since 근거와 뒤의 However 가 어느 방향을 요구하는지 맞댄다.",
+     "on_fail": "뒤 문장에서 같은 말을 되받는 낱말을 찾아 방향을 맞댄다."
+    },
+    {
+     "step": "흔들리는 밑줄은 반대말로 바꿔 넣고 어느 쪽이 이어지는지 본다.",
+     "on_fail": "반대말로 바꾼 쪽이 더 이어지면 그 밑줄이 어긋난 것이다."
+    },
+    {
+     "step": "정치 제도가 가치를 지켜야 한다는 결론과 각 밑줄을 맞댄다.",
+     "on_fail": "결론 문장과 거꾸로 가는 밑줄이 하나만 남는지 다시 센다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-VOCAB"
+  },
+  {
+   "item_id": "M2006#42",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "앞 절의 부정에 또 부정 낱말이 와 이중부정처럼 느껴진다.",
+     "how_to_reject": "콜론 뒤가 앞 절을 풀어 쓰는 자리라 배제 쪽 방향이 맞다."
+    },
+    {
+     "n": 2,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "why_tempting": "겹말 앞 형용사가 군더더기로 보인다.",
+     "how_to_reject": "집단적 활동이라는 앞말과 같은 쪽이라 공동 목표가 방향에 맞다."
+    },
+    {
+     "n": 3,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "why_tempting": "철학자가 많다는 것이 놀랍다는 쪽이 더 어울려 보인다.",
+     "how_to_reject": "so 앞 전제에서 바로 따라 나오는 귀결이라 놀랍지 않다는 방향이 맞다."
+    },
+    {
+     "n": 4,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "why_tempting": "마지막 문장에 같은 낱말이 또 나와 부자연스러워 보인다.",
+     "how_to_reject": "뒤 문장이 지킬 가치 목록을 대므로 보호 방향과 같다."
+    },
+    {
+     "n": 5,
+     "verdict": "correct",
+     "why_correct": "밑줄이 든 문장은 since 절로 판단의 근거를 스스로 댄다 — ‘since it has led in the past to justifications of totalitarian violence’. 전체주의 폭력을 정당화했다는 근거에서 나올 평가는 부정적이어야 하므로 ‘a (e) … undertaking’ 자리는 dangerous 계열이다. 바로 뒤 문장이 ‘However, at its best, Utopian thinking is part of a process of striving toward a better society’ 로 역접을 걸어 긍정 평가를 새로 꺼내는 것도, 밑줄 문장이 부정 평가 자리였음을 뒤에서 확인해 준다.",
+     "confirmed_at": {
+      "note": "학습자가 실제로 미끄러지는 자리 — 앞 문장들이 유토피아 사상이 플라톤부터 노직까지 지금도 쓰인다고 소개해 긍정적 평가가 자연스러워 보인다.",
+      "sentence_index": [
+       11
+      ]
+     }
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-VOCAB"
+  },
+  {
+   "item_id": "M2106#42",
+   "field": "design_intent",
+   "value": "물 권리가 토지에서 떨어져 지불 능력 있는 쪽으로 쏠린다는 글에서, 배분이 무너진 원인으로 든 작물 재배의 늘림·줄임을 반대로 바꿨다. 문법상 매끄럽게 읽히도록 한 설계다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-VOCAB"
+  },
+  {
+   "item_id": "M2106#42",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "밑줄마다 바로 앞뒤 문장을 보고 늘림·줄임 방향을 정한다.",
+     "on_fail": "바로 앞뒤 문장 하나씩만 다시 읽고 늘림·줄임을 표시한다."
+    },
+    {
+     "step": "물 먹는 작물이 늘었는지 줄었는지 뒤 문장의 결과와 맞댄다.",
+     "on_fail": "뒤 문장에서 같은 말을 되받는 낱말을 찾아 방향을 맞댄다."
+    },
+    {
+     "step": "흔들리는 밑줄은 반대말로 바꿔 넣고 어느 쪽이 이어지는지 본다.",
+     "on_fail": "반대말로 바꾼 쪽이 더 이어지면 그 밑줄이 어긋난 것이다."
+    },
+    {
+     "step": "물이 돈 낼 수 있는 쪽으로 쏠린다는 결론과 각 밑줄을 맞댄다.",
+     "on_fail": "결론 문장과 거꾸로 가는 밑줄이 하나만 남는지 다시 센다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-VOCAB"
+  },
+  {
+   "item_id": "M2106#42",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "verdict": "distractor",
+     "how_to_reject": "물 권리가 토지와 함께 넘어갔다는 결과와 같은 방향이다.",
+     "trap": "겉모양으로 낚기",
+     "why_tempting": "combined 가 평범해 바뀐 말 같아 보인다."
+    },
+    {
+     "n": 2,
+     "verdict": "distractor",
+     "how_to_reject": "경매는 돈 낼 수 있는 쪽에 유리하다는 대비와 같은 방향이다.",
+     "trap": "방향·극성 뒤집기",
+     "why_tempting": "favours 가 공정하지 않다는 뜻이라 거꾸로 보인다."
+    },
+    {
+     "n": 3,
+     "verdict": "distractor",
+     "how_to_reject": "뒤 문장의 불확실한 공급원과 대비되므로 보장된 쪽이 맞다.",
+     "trap": "방향·극성 뒤집기",
+     "why_tempting": "guaranteed 가 너무 강한 단정으로 보인다."
+    },
+    {
+     "n": 4,
+     "verdict": "correct",
+     "why_correct": "[10]이 그 작물은 requires more than its fair share of water 라 하고 [11]이 그 경제적 지위가 물 권리를 생계 작물로부터 빼앗는다고 하므로, 토지 단위 배분을 우회하게 만든 원인은 물을 많이 먹는 작물 재배의 증가다. decrease 는 물 수요가 줄었다는 말이 되어 [10]·[11]의 물 쟁탈과 맞지 않는다.",
+     "confirmed_at": {
+      "note": "[10] 의 물 요구량과 [11] 의 물 권리 매입이 [9] 의 원인 방향을 확정한다. 공식 정답 수정어는 increase.",
+      "sentence_index": [
+       9,
+       10,
+       11
+      ]
+     }
+    },
+    {
+     "n": 5,
+     "verdict": "distractor",
+     "how_to_reject": "지불할 수 있는 쪽이 유리해졌다는 앞 흐름과 같은 방향이다.",
+     "trap": "부분을 전체로 올리기",
+     "why_tempting": "ensures 가 한 작물 이야기에 과해 보인다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-VOCAB"
+  },
+  {
+   "item_id": "M2109#42",
+   "field": "design_intent",
+   "value": "다른 극단을 보라는 문장으로 지문을 반으로 접고, 뒤 반쪽 값이 앞 반쪽과 반대일 때만 서게 했다. 방향이 명사구 안 수식어 하나에 걸리는 자리를 만든 설계다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-VOCAB"
+  },
+  {
+   "item_id": "M2109#42",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "밑줄마다 바로 앞뒤 문장을 보고 늘림·줄임 방향을 정한다.",
+     "on_fail": "바로 앞뒤 문장 하나씩만 다시 읽고 늘림·줄임을 표시한다."
+    },
+    {
+     "step": "앞 반쪽과 뒤 반쪽의 대응 값을 짝지어 방향을 맞댄다.",
+     "on_fail": "뒤 문장에서 같은 말을 되받는 낱말을 찾아 방향을 맞댄다."
+    },
+    {
+     "step": "흔들리는 밑줄은 반대말로 바꿔 넣고 어느 쪽이 이어지는지 본다.",
+     "on_fail": "반대말로 바꾼 쪽이 더 이어지면 그 밑줄이 어긋난 것이다."
+    },
+    {
+     "step": "맥락을 주지 않는 저자가 잘못한다는 결론과 각 밑줄을 맞댄다.",
+     "on_fail": "결론 문장과 거꾸로 가는 밑줄이 하나만 남는지 다시 센다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-VOCAB"
+  },
+  {
+   "item_id": "M2109#42",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "struggle 이 먼저 눈에 들어와 minimum 이 어색해진다.",
+     "how_to_reject": "전문 지식 없이도 뜻에 닿는다는 앞 문장과 같은 쪽이라 최소의 노력이 맞다."
+    },
+    {
+     "n": 2,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "why_tempting": "저자를 따른다는 말이 수동적이라 좋은 독서와 안 맞아 보인다.",
+     "how_to_reject": "저자에게 자신을 맡긴다는 앞부분과 같은 방향이라 맞다."
+    },
+    {
+     "n": 3,
+     "verdict": "correct",
+     "why_correct": "밑줄 문장 자신의 and 가 앞 절 we must struggle to understand 와 같은 부호를 요구하는데 (c) close correspondence to his original intention 은 반대 부호다. 대칭 구조도 같은 방향을 지정한다 — Now consider the other extreme 로 접힌 앞 반쪽에서 잘 쓰인 글의 독자는 a good approximation of what has been intended by the author 를 얻으므로, 못 쓰인 글에서는 대응이 「거의 없어야」 한다. 방향이 문장이 아니라 명사구 안 수식어 하나(close)에 걸린 자리다.",
+     "confirmed_at": {
+      "note": "다음 문장 understanding comes only at the price of a fairly intense struggle with the text 가 못 쓰인 글 쪽의 부호를 한 번 더 못 박아, (c)가 긍정 값일 수 없음을 확인해 준다.",
+      "sentence_index": [
+       7
+      ]
+     }
+    },
+    {
+     "n": 4,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "why_tempting": "앞 문장을 그대로 되받아 뻔해 보인다.",
+     "how_to_reject": "뒤가 낡은 번역의 씨름을 풀어 써서 같은 경험이라는 방향이 맞다."
+    },
+    {
+     "n": 5,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "mistakenly 가 강한 비난이라 누그러뜨리고 싶어진다.",
+     "how_to_reject": "맥락을 주지 못하는 저자를 다루는 문장이라 잘못이라는 방향이 맞다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-VOCAB"
+  },
+  {
+   "item_id": "M2206#42",
+   "field": "design_intent",
+   "value": "사생활권의 범위가 제한된다는 서술 뒤에, 현대 개념으로 옮기면 경계 긋기가 어려워지고 그 유연성이 강점이라는 흐름을 짰다. 그 결론 자리의 비교 형용사를 반대로 바꿨다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-VOCAB"
+  },
+  {
+   "item_id": "M2206#42",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "밑줄마다 바로 앞뒤 문장을 보고 늘림·줄임 방향을 정한다.",
+     "on_fail": "바로 앞뒤 문장 하나씩만 다시 읽고 늘림·줄임을 표시한다."
+    },
+    {
+     "step": "뒤 문장의 강점이 앞 문장 결론을 받는지 맞댄다.",
+     "on_fail": "뒤 문장에서 같은 말을 되받는 낱말을 찾아 방향을 맞댄다."
+    },
+    {
+     "step": "흔들리는 밑줄은 반대말로 바꿔 넣고 어느 쪽이 이어지는지 본다.",
+     "on_fail": "반대말로 바꾼 쪽이 더 이어지면 그 밑줄이 어긋난 것이다."
+    },
+    {
+     "step": "사생활 개념이 새 위협에 맞춰 넓어진다는 결론과 맞댄다.",
+     "on_fail": "결론 문장과 거꾸로 가는 밑줄이 하나만 남는지 다시 센다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-VOCAB"
+  },
+  {
+   "item_id": "M2206#42",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "verdict": "distractor",
+     "how_to_reject": "두 문장 모두 다른 이익에 의한 제한이라 같은 방향이다.",
+     "trap": "겉모양으로 낚기",
+     "why_tempting": "similarly 가 무엇과 비슷한지 몰라 어색해 보인다."
+    },
+    {
+     "n": 2,
+     "verdict": "correct",
+     "why_correct": "[4]가 [3]의 결론을 This 로 받아 the strength ... in that it can adapt 로 평가하는데, 적응할 수 있다는 강점은 경계가 고정되지 않음을 전제한다. [3]의 easier to establish the limits 는 경계가 분명해진다는 말이라 [4]의 adapt 와 맞물리지 않으므로 harder(more difficult)여야 한다.",
+     "confirmed_at": {
+      "note": "[3] 의 However 만으로는 방향이 정해지지 않고 [4] 의 강점 평가가 확정한다. 공식 정답 수정어는 harder.",
+      "sentence_index": [
+       3,
+       4
+      ]
+     }
+    },
+    {
+     "n": 3,
+     "verdict": "distractor",
+     "how_to_reject": "허락 없는 유포를 막는다는 뒤 문장과 같은 방향이다.",
+     "trap": "겉모양으로 낚기",
+     "why_tempting": "circulated 가 낯선 쓰임이라 바뀐 말처럼 보인다."
+    },
+    {
+     "n": 4,
+     "verdict": "distractor",
+     "how_to_reject": "from 뒤는 막아야 할 침해 자리라 방향이 맞다.",
+     "trap": "방향·극성 뒤집기",
+     "why_tempting": "interference 가 부정어라 보호와 거꾸로 보인다."
+    },
+    {
+     "n": 5,
+     "verdict": "distractor",
+     "how_to_reject": "최근 기술이 새 위협을 낳는다는 뒤 문장과 같은 방향이다.",
+     "trap": "부분을 전체로 올리기",
+     "why_tempting": "pose 가 기술 하나에만 맞는 말처럼 보인다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-VOCAB"
+  },
+  {
+   "item_id": "M2209#42",
+   "field": "design_intent",
+   "value": "무작위 배정·유사성·같은 이력처럼 같은 요구를 말만 바꿔 되풀이한 뒤, 조건 하나를 더 붙이는 자리에 그 요구와 어긋날 수 있는 값을 놓았다. 절차 글의 목적 문장을 붙드는지 가른다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-VOCAB"
+  },
+  {
+   "item_id": "M2209#42",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "밑줄마다 바로 앞뒤 문장을 보고 늘림·줄임 방향을 정한다.",
+     "on_fail": "바로 앞뒤 문장 하나씩만 다시 읽고 늘림·줄임을 표시한다."
+    },
+    {
+     "step": "되풀이된 요구가 두 집단을 같게 만드는 쪽인지 뒤 문장과 맞댄다.",
+     "on_fail": "뒤 문장에서 같은 말을 되받는 낱말을 찾아 방향을 맞댄다."
+    },
+    {
+     "step": "흔들리는 밑줄은 반대말로 바꿔 넣고 어느 쪽이 이어지는지 본다.",
+     "on_fail": "반대말로 바꾼 쪽이 더 이어지면 그 밑줄이 어긋난 것이다."
+    },
+    {
+     "step": "실험 함정을 피해야 한다는 결론과 각 밑줄을 맞댄다.",
+     "on_fail": "결론 문장과 거꾸로 가는 밑줄이 하나만 남는지 다시 센다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-VOCAB"
+  },
+  {
+   "item_id": "M2209#42",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "받을 말 없이 잇기",
+     "verdict": "distractor",
+     "why_tempting": "them 을 실험 방법으로 읽으면 avoid 가 어색해진다.",
+     "how_to_reject": "them 이 받는 말은 앞의 함정이라 피한다는 방향이 맞다."
+    },
+    {
+     "n": 2,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "why_tempting": "다음 문장이 그대로 되받아 너무 뻔해 보인다.",
+     "how_to_reject": "동전 던지기라는 수단까지 적은 뒤 문장과 같은 방향이다."
+    },
+    {
+     "n": 3,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "rule out 을 뜯어 읽으면 뜻이 뒤집힌다.",
+     "how_to_reject": "없애야 할 대상이 어차피 일어났을 차이라 배제 방향이 맞다."
+    },
+    {
+     "n": 4,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "nothing 이 강해 누그러뜨리고 싶어진다.",
+     "how_to_reject": "두 집단이 애초에 다르다는 조건이라 아무것도 증명 못 한다는 방향이 맞다."
+    },
+    {
+     "n": 5,
+     "verdict": "correct",
+     "why_correct": "밑줄 문장 자신의 also 가 앞 문장 the two groups of people must be similar and must have the same track record with respect to colds 의 「같아야 한다」를 이어받으므로, 식단에 대해서도 더할 수 있는 요구는 same·similar 뿐이고 different 는 그 요구를 정면으로 뒤집는다. 바로 뒤 문장이 이유를 자기설명으로 붙인다 — If those in the experimental group were receiving less vitamin C from their usual diet, then any effects of the supplement may not be apparent. 식단이 다르면 보충제 효과가 가려진다는 말이므로 (e)는 different 일 수 없다.",
+     "confirmed_at": {
+      "note": "일곱째 문장 Randomization helps to ensure that results reflect the treatment and not factors that might influence the grouping of subjects 가 글 전체의 목적을 「처치 이외의 요인을 없앤다」로 못 박아, (e) 자리에서 요구되는 방향을 세 번째로 확인해 준다.",
+      "sentence_index": [
+       7
+      ]
+     }
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-VOCAB"
+  },
+  {
+   "item_id": "M2306#42",
+   "field": "design_intent",
+   "value": "방관자가 주변 반응으로 상황을 해석한다는 글에서, 대개 유용하다는 말을 But occasionally 로 꺾은 뒤 사례로 때로는 오해를 부른다를 보였다. 그 전환 문장의 핵심 형용사를 앞 흐름 쪽으로 바꿨다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-VOCAB"
+  },
+  {
+   "item_id": "M2306#42",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "밑줄마다 바로 앞뒤 문장을 보고 늘림·줄임 방향을 정한다.",
+     "on_fail": "바로 앞뒤 문장 하나씩만 다시 읽고 늘림·줄임을 표시한다."
+    },
+    {
+     "step": "But occasionally 뒤 사례가 어느 쪽을 보이는지 맞댄다.",
+     "on_fail": "뒤 문장에서 같은 말을 되받는 낱말을 찾아 방향을 맞댄다."
+    },
+    {
+     "step": "흔들리는 밑줄은 반대말로 바꿔 넣고 어느 쪽이 이어지는지 본다.",
+     "on_fail": "반대말로 바꾼 쪽이 더 이어지면 그 밑줄이 어긋난 것이다."
+    },
+    {
+     "step": "군중의 수동성이 행동을 막는다는 결론과 각 밑줄을 맞댄다.",
+     "on_fail": "결론 문장과 거꾸로 가는 밑줄이 하나만 남는지 다시 센다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-VOCAB"
+  },
+  {
+   "item_id": "M2306#42",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "verdict": "distractor",
+     "how_to_reject": "응급 상황이 늘 분명히 표시되지 않는다는 예와 같은 방향이다.",
+     "trap": "겉모양으로 낚기",
+     "why_tempting": "labeled 가 쉬운 말이라 바뀐 것처럼 보인다."
+    },
+    {
+     "n": 2,
+     "verdict": "distractor",
+     "how_to_reject": "빈 주차장 식당을 고르는 사람이 드물다는 뜻이라 앞 흐름과 같은 방향이다.",
+     "trap": "방향·극성 뒤집기",
+     "why_tempting": "rare 가 앞의 유용함과 거꾸로 들린다."
+    },
+    {
+     "n": 3,
+     "verdict": "correct",
+     "why_correct": "[9]의 But occasionally 는 [7] ordinarily we derive much valuable information 과 짝을 이루는 예외 표지인데, 그 예외 자리에 accurate information 을 넣으면 [7]과 같은 말이 되어 But 가 대조할 대상이 사라진다. [10] a poor indication of their inner anxiety 가 그 예외를 보여 주므로 문맥상 「잘못 이끄는」 쪽 낱말이어야 한다.",
+     "confirmed_at": {
+      "note": "[7] 의 ordinarily 와 [9] 의 But occasionally 짝, [10] 의 poor indication 이 함께 확정한다. 공식 정답 수정어는 미확인이라 학습자 필드에 적지 않고 문맥 방향으로만 설명했다.",
+      "sentence_index": [
+       7,
+       9,
+       10
+      ]
+     }
+    },
+    {
+     "n": 4,
+     "verdict": "distractor",
+     "how_to_reject": "창피함을 피하려 더 태연해 보인다는 앞말과 같은 방향이다.",
+     "trap": "겉모양으로 낚기",
+     "why_tempting": "unconcerned 가 부정적이라 어색해 보인다."
+    },
+    {
+     "n": 5,
+     "verdict": "distractor",
+     "how_to_reject": "군중이 수동성으로 강요하는 것이라 뒤 문장과 같은 방향이다.",
+     "trap": "부분을 전체로 올리기",
+     "why_tempting": "inaction 이 한 사람 이야기로만 보인다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-VOCAB"
+  },
+  {
+   "item_id": "M2309#42",
+   "field": "design_intent",
+   "value": "기후 위기를 상상력의 위기로 규정하고, 재난은 소설에 담기 어렵고 변화는 감지되지 않게 진행된다는 두 축을 세웠다. 따옴표 속 두 낱말을 판정 기준으로 쓰는지가 갈린다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-VOCAB"
+  },
+  {
+   "item_id": "M2309#42",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "밑줄마다 바로 앞뒤 문장을 보고 늘림·줄임 방향을 정한다.",
+     "on_fail": "바로 앞뒤 문장 하나씩만 다시 읽고 늘림·줄임을 표시한다."
+    },
+    {
+     "step": "밑줄이 두 축 중 어디에 걸리는지 뒤 문장과 맞댄다.",
+     "on_fail": "뒤 문장에서 같은 말을 되받는 낱말을 찾아 방향을 맞댄다."
+    },
+    {
+     "step": "흔들리는 밑줄은 반대말로 바꿔 넣고 어느 쪽이 이어지는지 본다.",
+     "on_fail": "반대말로 바꾼 쪽이 더 이어지면 그 밑줄이 어긋난 것이다."
+    },
+    {
+     "step": "따옴표 속 두 낱말이 정한 방향과 각 밑줄을 맞댄다.",
+     "on_fail": "결론 문장과 거꾸로 가는 밑줄이 하나만 남는지 다시 센다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-VOCAB"
+  },
+  {
+   "item_id": "M2309#42",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 3,
+     "verdict": "correct",
+     "why_correct": "밑줄이 든 절은 세미콜론 앞의 'can be “imperceptible”' 을 풀어 쓰는 자리다. 감지되지 않는다는 말과 이어지려면 진행 속도는 느려야 하는데 (c) rapidly 는 반대다. 같은 문장 뒤쪽 only occasionally 가 폭발적 사건이 드물다고 한정하고, 마지막 문단의 changes that ... occurred gradually 가 같은 낱말로 정답 방향을 확인해 준다.",
+     "confirmed_at": {
+      "note": "마지막 문단의 'occurred gradually' 가 이 글이 기후 변화의 진행 속도를 어떻게 규정하는지 문자로 적어 둔 자리다",
+      "sentence_index": [
+       11
+      ]
+     }
+    },
+    {
+     "n": 1,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "문학 글이라 소설을 감쌀 것 같아 실패한다는 말이 어색하다.",
+     "how_to_reject": "같은 문장이 인간의 대응 실패 이유를 대고 다음 문장이 소설에서 빠졌다고 해 방향이 같다."
+    },
+    {
+     "n": 2,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "But 으로 시작해 낱말이 반대말로 바뀌어야 할 것 같다.",
+     "how_to_reject": "앞 문장의 있을 법하지 않다를 받는 낱말이라 방향이 같다."
+    },
+    {
+     "n": 4,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "lure_quote": "Most climate change impacts cannot be observed day-to-day",
+     "why_tempting": "앞 절의 관찰 불가에 끌려 뒤도 부정이어야 할 것 같다.",
+     "how_to_reject": "but 으로 조건이 날마다에서 마주칠 때로 바뀌므로 보인다는 방향이 맞다."
+    },
+    {
+     "n": 5,
+     "trap": "부분을 전체로 올리기",
+     "verdict": "distractor",
+     "lure_quote": "uses “before and after” photographs taken several months apart",
+     "why_tempting": "다큐 사례가 무엇을 보이는지 놓치면 과장처럼 보인다.",
+     "how_to_reject": "안 보이던 서서한 변화를 사진으로 드러낸다는 앞 문장과 같은 방향이다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-VOCAB"
+  },
+  {
+   "item_id": "M2406#42",
+   "field": "design_intent",
+   "value": "고정 파이 신념이 통합적 합의를 막는다는 글에서, 채용 협상 사례를 쟁점이 여럿임을 알면 연봉 문제도 풀린다로 짰다. 그 결과의 동사를 반대로 바꿔 쟁점이 늘면 복잡해진다는 상식에 기대게 했다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-VOCAB"
+  },
+  {
+   "item_id": "M2406#42",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "밑줄마다 바로 앞뒤 문장을 보고 늘림·줄임 방향을 정한다.",
+     "on_fail": "바로 앞뒤 문장 하나씩만 다시 읽고 늘림·줄임을 표시한다."
+    },
+    {
+     "step": "쟁점이 여럿임을 알게 된 결과가 어느 쪽인지 뒤 문장과 맞댄다.",
+     "on_fail": "뒤 문장에서 같은 말을 되받는 낱말을 찾아 방향을 맞댄다."
+    },
+    {
+     "step": "흔들리는 밑줄은 반대말로 바꿔 넣고 어느 쪽이 이어지는지 본다.",
+     "on_fail": "반대말로 바꾼 쪽이 더 이어지면 그 밑줄이 어긋난 것이다."
+    },
+    {
+     "step": "고정 파이 오인이 덜 통합적 합의를 낳는다는 결론과 맞댄다.",
+     "on_fail": "결론 문장과 거꾸로 가는 밑줄이 하나만 남는지 다시 센다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-VOCAB"
+  },
+  {
+   "item_id": "M2406#42",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "verdict": "distractor",
+     "how_to_reject": "가능성이 없다고 믿으면 찾는 노력을 억누른다는 so 의 인과와 같은 방향이다.",
+     "trap": "방향·극성 뒤집기",
+     "why_tempting": "suppress 가 부정적이라 거꾸로 바뀐 듯 보인다."
+    },
+    {
+     "n": 2,
+     "verdict": "correct",
+     "why_correct": "[5]의 which 는 moving expenses and starting date can also be negotiated 라는 발견을 받는데, 이 발견은 [3]이 고정 파이 신봉자에게 없다고 한 mutually beneficial trade-offs 의 가능성이다. 교환 여지가 생긴 결과로 연봉 문제 해결을 「막는다(block)」고 하면 사례가 비판 대상의 가정을 지지하게 되므로, 촉진한다(facilitate)여야 한다.",
+     "confirmed_at": {
+      "note": "같은 단락 [3] 의 trade-offs 와 [5] which 절이 함께 확정한다. 발문이 「적절하지 않은」에서 끊겨 있으나 시험지의 부정형 발문(것은?)으로 읽었다. 공식 정답 수정어는 facilitate.",
+      "sentence_index": [
+       3,
+       5
+      ]
+     }
+    },
+    {
+     "n": 3,
+     "verdict": "distractor",
+     "how_to_reject": "목표에 따라 신념의 영향이 달랐다는 뒤 실험과 같은 방향이다.",
+     "trap": "겉모양으로 낚기",
+     "why_tempting": "varies 가 막연해 어색해 보인다."
+    },
+    {
+     "n": 4,
+     "verdict": "distractor",
+     "how_to_reject": "가치 중심 쪽이 협력적이었다는 대비와 같은 방향이다.",
+     "trap": "방향·극성 뒤집기",
+     "why_tempting": "competitively 가 협상의 좋은 모습과 반대로 보인다."
+    },
+    {
+     "n": 5,
+     "verdict": "distractor",
+     "how_to_reject": "그 오인이 통합적 해결을 없앤다는 글 전체 방향과 같다.",
+     "trap": "부분을 전체로 올리기",
+     "why_tempting": "less integrative 가 사례 하나에만 맞는 말처럼 보인다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-VOCAB"
+  },
+  {
+   "item_id": "M2506#42",
+   "field": "design_intent",
+   "value": "윤리적 사고에는 정해진 정답이 없다는 논지를 쌓고, 마지막 문장에서 자기 안의 요인이 어떻게 되는지 말하는 자리에 일치를 뜻하는 동사를 넣었다. alongside 뒤 타인 이야기와의 대비를 보는지가 표적이다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-VOCAB"
+  },
+  {
+   "item_id": "M2506#42",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "밑줄마다 바로 앞뒤 문장을 보고 늘림·줄임 방향을 정한다.",
+     "on_fail": "바로 앞뒤 문장 하나씩만 다시 읽고 늘림·줄임을 표시한다."
+    },
+    {
+     "step": "alongside 뒤 타인 이야기와 앞말이 대비인지 맞댄다.",
+     "on_fail": "뒤 문장에서 같은 말을 되받는 낱말을 찾아 방향을 맞댄다."
+    },
+    {
+     "step": "흔들리는 밑줄은 반대말로 바꿔 넣고 어느 쪽이 이어지는지 본다.",
+     "on_fail": "반대말로 바꾼 쪽이 더 이어지면 그 밑줄이 어긋난 것이다."
+    },
+    {
+     "step": "원칙이 사람 사이·사람 안에서 달라진다는 결론과 맞댄다.",
+     "on_fail": "결론 문장과 거꾸로 가는 밑줄이 하나만 남는지 다시 센다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-VOCAB"
+  },
+  {
+   "item_id": "M2506#42",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "essential 이 강한 단정이라 정답이 없다는 앞말과 어긋나 보인다.",
+     "how_to_reject": "정답이 없으니 스스로 따지는 훈련이 꼭 필요하다는 방향이 맞다."
+    },
+    {
+     "n": 2,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "why_tempting": "뒤 긴 절 때문에 무엇을 인식하는지 안 잡힌다.",
+     "how_to_reject": "같은 문장 끝의 원칙이 달라진다는 말이 인식 대상이라 방향이 맞다."
+    },
+    {
+     "n": 3,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "why_tempting": "values 를 명사로 읽으면 구조가 깨져 보인다.",
+     "how_to_reject": "사람이 중요하게 여기는 바가 신념과 이어진다는 동사 쓰임이라 맞다."
+    },
+    {
+     "n": 4,
+     "trap": "부분을 전체로 올리기",
+     "verdict": "distractor",
+     "why_tempting": "context dependent 가 굳은 용어라 뒤 절과 안 이어져 보인다.",
+     "how_to_reject": "같은 사람도 상황에 따라 다르게 고른다는 정의와 같은 방향이다."
+    },
+    {
+     "n": 5,
+     "verdict": "correct",
+     "why_correct": "근거 문장의 ‘these principles vary both between and within individuals’ 가 원칙이 사람들 사이에서만이 아니라 한 사람 안에서도 갈린다고 적고, 뒤이어 나오는 (d) 문장도 ‘the same individual may make different choices’ 로 같은 말을 되풀이한다. 밑줄 (e)는 ‘the personal factors that influence your own ‘code of behaviour’ and how these may (e) …’ 로 바로 그 within individuals 쪽을 되받는 자리이므로 differ/vary 계열이 와야 한다. coincide(일치하다)는 vary 를 없애고 같은 문장 끝의 ‘may be different’ 와도 어긋난다.",
+     "confirmed_at": {
+      "note": "학습자가 실제로 미끄러지는 자리 — coincide 가 alongside recognizing and accepting 과 나란히 놓여, 자기 요인과 타인 요인이 만나는 그림으로 읽힌다.",
+      "sentence_index": [
+       5,
+       8
+      ]
+     }
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-VOCAB"
+  },
+  {
+   "item_id": "M2509#42",
+   "field": "design_intent",
+   "value": "시가 일상어와 다르되 같은 재료를 쓴다는 논지 한가운데에, 파도 소리에 익숙해 더는 못 듣는 사람들이라는 직유를 두고 주절 형용사만 뒤집었다. 문장 하나를 끝까지 갈라 읽으면 끝나는 자리다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-VOCAB"
+  },
+  {
+   "item_id": "M2509#42",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "밑줄마다 바로 앞뒤 문장을 보고 늘림·줄임 방향을 정한다.",
+     "on_fail": "바로 앞뒤 문장 하나씩만 다시 읽고 늘림·줄임을 표시한다."
+    },
+    {
+     "step": "직유의 두 항이 같은 방향인지 같은 문장 안에서 맞댄다.",
+     "on_fail": "뒤 문장에서 같은 말을 되받는 낱말을 찾아 방향을 맞댄다."
+    },
+    {
+     "step": "흔들리는 밑줄은 반대말로 바꿔 넣고 어느 쪽이 이어지는지 본다.",
+     "on_fail": "반대말로 바꾼 쪽이 더 이어지면 그 밑줄이 어긋난 것이다."
+    },
+    {
+     "step": "시인은 여전히 전달자라는 결론과 각 밑줄을 맞댄다.",
+     "on_fail": "결론 문장과 거꾸로 가는 밑줄이 하나만 남는지 다시 센다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-VOCAB"
+  },
+  {
+   "item_id": "M2509#42",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "strange 가 시를 깎아내리는 말로 들린다.",
+     "how_to_reject": "청자가 시에서 기대하는 것이라 같은 문장 방향과 같다."
+    },
+    {
+     "n": 2,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "뒤 Rather 문장 때문에 different 가 뒤집힌 듯 보인다.",
+     "how_to_reject": "필자가 비판하는 견해를 옮긴 자리라 different 가 방향에 맞다."
+    },
+    {
+     "n": 3,
+     "verdict": "correct",
+     "why_correct": "밑줄이 든 문장은 ‘In much the same way that’ 로 열리는 직유라 주절의 상태가 종속절의 상태와 같아야 한다. 종속절이 ‘become so accustomed to the sound of waves that they no longer hear it’ 로 더는 듣지 않는 상태를 주므로, 주절의 ‘most of us have become (c) … to the flood tide of words’ 자리에는 insensitive 계열이 와야 한다. sensitive 는 그 직유를 반대로 만들고, 바로 뒤 문장의 ‘so that we will listen to language once again’ 이 지금은 듣지 않는 상태임을 한 번 더 확인해 준다.",
+     "confirmed_at": {
+      "note": "학습자가 실제로 미끄러지는 자리 — 앞 절의 accustomed 와 no longer hear it 을 읽고도, 주절 형용사를 “말이 쏟아지니 예민해졌다”로 자연스럽게 이어 읽는다.",
+      "sentence_index": [
+       5,
+       6
+      ]
+     }
+    },
+    {
+     "n": 4,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "why_tempting": "같은 문장의 strange 와 부딪치는 듯 보인다.",
+     "how_to_reject": "대시 뒤는 새로운 지각을 바꿔 말한 것이라 방향이 같다."
+    },
+    {
+     "n": 5,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "why_tempting": "부정이 겹쳐 방향이 잡히지 않는다.",
+     "how_to_reject": "다음 문장이 여전히 전달자라 하므로 따라올 수 있어야 해 방향이 맞다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-VOCAB"
+  },
+  {
+   "item_id": "M2606#42",
+   "field": "design_intent",
+   "value": "seamless 를 차이를 더는 의식하지 못하는 상태로 앞에서 정의하고, 마지막 문장에서 Similarly 로 로봇 설계에 옮기며 형용사의 부정 접두사를 떼었다. 정의 문장으로 되돌아가는 습관이 표적이다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-VOCAB"
+  },
+  {
+   "item_id": "M2606#42",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "밑줄마다 바로 앞뒤 문장을 보고 늘림·줄임 방향을 정한다.",
+     "on_fail": "바로 앞뒤 문장 하나씩만 다시 읽고 늘림·줄임을 표시한다."
+    },
+    {
+     "step": "Similarly 뒤가 앞 정의와 같은 목표인지 맞댄다.",
+     "on_fail": "뒤 문장에서 같은 말을 되받는 낱말을 찾아 방향을 맞댄다."
+    },
+    {
+     "step": "흔들리는 밑줄은 반대말로 바꿔 넣고 어느 쪽이 이어지는지 본다.",
+     "on_fail": "반대말로 바꾼 쪽이 더 이어지면 그 밑줄이 어긋난 것이다."
+    },
+    {
+     "step": "일상에 녹아들게 한다는 결론과 각 밑줄을 맞댄다.",
+     "on_fail": "결론 문장과 거꾸로 가는 밑줄이 하나만 남는지 다시 센다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-VOCAB"
+  },
+  {
+   "item_id": "M2606#42",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "no longer aware 가 설계 목표와 반대로 들린다.",
+     "how_to_reject": "일상에 녹아든다는 첫 문장 목표와 같은 방향이다."
+    },
+    {
+     "n": 2,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "why_tempting": "옷 솔기 비유를 문자로 읽으면 기술과 무관해 보인다.",
+     "how_to_reject": "숨겨야 천이 아니라 옷으로 보인다는 비유를 풀면 방향이 같다."
+    },
+    {
+     "n": 3,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "why_tempting": "ensures 가 단정적이라 과해 보인다.",
+     "how_to_reject": "사용 편의로 좁힌 앞말과 스트레스 없다는 결과와 같은 방향이다."
+    },
+    {
+     "n": 4,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "부정 형용사가 나와 방향이 꺾인 듯 보인다.",
+     "how_to_reject": "나쁜 경험이 있어야 더 매끄러운 것을 바란다는 뒤 문장과 같은 방향이다."
+    },
+    {
+     "n": 5,
+     "verdict": "correct",
+     "why_correct": "근거 문장이 seamlessness 의 목표를 ‘people are no longer (a) aware of the technology, the interface or the differences between human-technology and human-human interaction’ 으로 정의한다 — 차이가 느껴지지 않는 것이 목표다. 밑줄 (e)가 든 마지막 문장은 Similarly 로 그 정의를 로봇 설계에 그대로 옮기는 자리인데 ‘make humanoids (e) distinguishable from a human body’ 는 차이가 드러나게 만든다는 뜻이라 정의와 정반대다. indistinguishable 이어야 Similarly 가 성립한다.",
+     "confirmed_at": {
+      "note": "학습자가 실제로 미끄러지는 자리 — distinguishable 자체가 긍정적으로 들리고, 로봇을 인간과 구별할 수 있어야 한다는 윤리적 상식이 끼어들어 자연스럽게 읽힌다.",
+      "sentence_index": [
+       2,
+       9
+      ]
+     }
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-VOCAB"
+  },
+  {
+   "item_id": "M2609#42",
+   "field": "design_intent",
+   "value": "매체 풍부성 이론을 소개하며 모호한 메시지는 풍부한 매체, 일상 메시지는 빈약한 매체라는 대칭을 세운 뒤 대칭의 넷째 칸을 뒤집었다. 바로 뒤 예시로 되짚는지를 잰다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-VOCAB"
+  },
+  {
+   "item_id": "M2609#42",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "밑줄마다 바로 앞뒤 문장을 보고 늘림·줄임 방향을 정한다.",
+     "on_fail": "바로 앞뒤 문장 하나씩만 다시 읽고 늘림·줄임을 표시한다."
+    },
+    {
+     "step": "대칭 네 칸을 짝지어 뒤 예시와 맞댄다.",
+     "on_fail": "뒤 문장에서 같은 말을 되받는 낱말을 찾아 방향을 맞댄다."
+    },
+    {
+     "step": "흔들리는 밑줄은 반대말로 바꿔 넣고 어느 쪽이 이어지는지 본다.",
+     "on_fail": "반대말로 바꾼 쪽이 더 이어지면 그 밑줄이 어긋난 것이다."
+    },
+    {
+     "step": "예시 두 개가 확인하는 규칙과 각 밑줄을 맞댄다.",
+     "on_fail": "결론 문장과 거꾸로 가는 밑줄이 하나만 남는지 다시 센다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-VOCAB"
+  },
+  {
+   "item_id": "M2609#42",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "why_tempting": "질을 양으로 정의한 것이 성글어 보인다.",
+     "how_to_reject": "뒤 세 문장이 단서 가짓수로만 비교하므로 정의와 같은 방향이다."
+    },
+    {
+     "n": 2,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "이메일이 더 정제됐다는 상식에 전화 쪽이 뒤집힌 듯 보인다.",
+     "how_to_reject": "단서 수 정의를 대입하면 전화 쪽이 크므로 방향이 맞다."
+    },
+    {
+     "n": 3,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "why_tempting": "같은 낱말이 세 번 나와 하나는 바뀐 것 같다.",
+     "how_to_reject": "대면에 더 가깝다는 같은 문장 이유와 같은 방향이다."
+    },
+    {
+     "n": 4,
+     "verdict": "correct",
+     "why_correct": "밑줄 (d)가 든 문장은 ‘rich media for confusing or ambiguous messages’ 와 ‘lean or less rich media for messages that were (d) …’ 를 and 로 짝지어 대비시킨다. 그 짝의 뒤쪽을 근거 문장이 예시로 푸는데, lean media 쪽에서 쓰이는 것은 ‘a generic email’ 이고 그 메시지는 ‘a change in meeting time from 3:00 to 3:30’ 처럼 뻔한 통지다. 대비의 앞쪽이 confusing or ambiguous 이므로 뒤쪽은 routine 이어야 하고, less routine 은 대비의 방향을 뒤집는다.",
+     "confirmed_at": {
+      "note": "학습자가 실제로 미끄러지는 자리 — less rich media 가 바로 앞에 있어 less 가 한 번 더 나오는 것이 리듬상 자연스럽게 읽힌다.",
+      "sentence_index": [
+       7,
+       9
+      ]
+     }
+    },
+    {
+     "n": 5,
+     "trap": "지문 밖에서 끌어오기",
+     "verdict": "distractor",
+     "why_tempting": "복잡한 계약에 대면을 고르라는 것이 상식처럼 보인다.",
+     "how_to_reject": "모호한 메시지에 풍부한 매체라는 앞 규칙을 그대로 실행한 예라 방향이 같다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-VOCAB"
+  },
+  {
+   "item_id": "M2706#42",
+   "field": "design_intent",
+   "value": "유리가 액체냐 고체냐로 흔들리다 끝에서 아직 이유를 모르니 물질이 아니라 상태라고 착지한다. 그 착지 바로 앞에 순응을 뜻하는 동사를 심어 마지막 방향 전환을 놓치게 했다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-VOCAB"
+  },
+  {
+   "item_id": "M2706#42",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "밑줄마다 바로 앞뒤 문장을 보고 늘림·줄임 방향을 정한다.",
+     "on_fail": "바로 앞뒤 문장 하나씩만 다시 읽고 늘림·줄임을 표시한다."
+    },
+    {
+     "step": "마지막 두 문장의 착지가 앞 밑줄과 같은 쪽인지 맞댄다.",
+     "on_fail": "뒤 문장에서 같은 말을 되받는 낱말을 찾아 방향을 맞댄다."
+    },
+    {
+     "step": "흔들리는 밑줄은 반대말로 바꿔 넣고 어느 쪽이 이어지는지 본다.",
+     "on_fail": "반대말로 바꾼 쪽이 더 이어지면 그 밑줄이 어긋난 것이다."
+    },
+    {
+     "step": "이유를 모른다는 결론 방향과 각 밑줄을 맞댄다.",
+     "on_fail": "결론 문장과 거꾸로 가는 밑줄이 하나만 남는지 다시 센다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-VOCAB"
+  },
+  {
+   "item_id": "M2706#42",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "앞 문장 때문에 반대쪽 낱말로 뒤집혀야 할 것 같다.",
+     "how_to_reject": "부정문과 앞의 latter 를 함께 읽으면 liquid 가 방향에 맞다."
+    },
+    {
+     "n": 2,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "why_tempting": "misshapen 을 모르면 답이라고 찍게 된다.",
+     "how_to_reject": "아래가 두껍고 고르지 않다는 같은·다음 문장이 뜻을 정해 방향이 맞다."
+    },
+    {
+     "n": 3,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "why_tempting": "흘러내린다는 통념과 굳었다가 부딪혀 보인다.",
+     "how_to_reject": "그 통념은 이미 부정됐고 원래 그렇게 만들어졌다는 방향이 맞다."
+    },
+    {
+     "n": 4,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "lure_quote": "despite it being one of the very oldest human-made substances",
+     "why_tempting": "despite 절을 떼어 읽으면 paradox 가 무엇을 받는지 안 보인다.",
+     "how_to_reject": "오래된 물질인데 이유를 모른다는 어긋남을 부르는 이름이라 방향이 맞다."
+    },
+    {
+     "n": 5,
+     "verdict": "correct",
+     "why_correct": "밑줄 (e) 바로 앞이 근거 문장이고, 거기 ‘scientists still struggle to comprehend why glass behaves the way it does’ 가 유리의 거동이 기존 설명으로 잡히지 않는다고 못 박는다. 그런데 (e) 자리는 ‘Glass seems to (e) obey most molecular laws’ 로 분자 법칙을 따른다고 말해, 같은 문장이 paradox 라 부른 사태를 없애 버린다. 바로 뒤 ‘glass is not a material; it’s a state’ 도 같은 방향이므로 이 자리에는 defy 계열이 와야 한다.",
+     "confirmed_at": {
+      "note": "학습자가 실제로 미끄러지는 자리 — “유리는 평범한 물질이 아니다”라는 결론을 읽고도 obey 앞의 seems to 를 완화 표현으로 받아들여 그냥 넘긴다.",
+      "sentence_index": [
+       11,
+       12
+      ]
+     }
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-VOCAB"
+  },
+  {
+   "item_id": "type-report:X-VOCAB",
+   "field": "recurring_traps",
+   "value": [
+    {
+     "trap": "겉모양으로 낚기",
+     "count": 45,
+     "signature": "문장 하나만 떼면 어색하거나 같은 낱말이 되풀이되거나 낯선 말이라 바뀐 것처럼 보이게 한다. 앞뒤 문장 방향과 같으면 바르게 쓰인 낱말이다."
+    },
+    {
+     "trap": "방향·극성 뒤집기",
+     "count": 30,
+     "signature": "부정어·역접·비교·가정 구문에 끌려 낱말의 늘림·줄임을 거꾸로 읽게 한다. 앞뒤 문장 방향과 같은지 대 보고 반대말로 바꿔 넣어 확인한다."
+    },
+    {
+     "trap": "지문 밖에서 끌어오기",
+     "count": 7,
+     "signature": "일상 상식으로 읽으면 어색해 보이게 한다. 판정은 상식이 아니라 앞뒤 문장 방향으로 한다."
+    },
+    {
+     "trap": "부분을 전체로 올리기",
+     "count": 6,
+     "signature": "예시 하나와 규칙의 대응을 놓쳐 낱말이 과장처럼 보이게 한다. 예시가 글 전체 방향을 그대로 실행하는지 본다."
+    },
+    {
+     "trap": "받을 말 없이 잇기",
+     "count": 4,
+     "signature": "지시어가 받는 말을 잘못 잡아 낱말 방향을 거꾸로 읽게 한다. 지시어가 받은 말을 찾아 방향을 이어서 정한다."
+    },
+    {
+     "trap": "한 성분 바꾸기",
+     "count": 4,
+     "signature": "판단의 주체나 비교 대상을 바꿔 읽어 낱말이 필자 주장과 반대로 보이게 한다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-VOCAB"
+  }
+ ]
+}

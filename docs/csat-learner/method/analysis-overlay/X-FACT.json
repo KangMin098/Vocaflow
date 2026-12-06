@@ -1,0 +1,2062 @@
+{
+ "version": "overlay-ledger-v2.2",
+ "entries": [
+  {
+   "item_id": "2014A#45",
+   "field": "design_intent",
+   "value": "필자와 할머니가 서로 가르치고 배우는 관계를 엇갈리게 두고, 한 선지에서 행위의 방향(누가 누구에게)을 뒤집은 설계다. 행위자를 원문 장면에 대는지를 잰다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-FACT"
+  },
+  {
+   "item_id": "2014A#45",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "선지마다 누가·무엇을 했는지 대 볼 항목을 고른다.",
+     "on_fail": "항목이 안 보이면 선지의 주어와 동사부터 표시한다."
+    },
+    {
+     "step": "선지의 행위자·행동을 원문 장면에 대고 같은지 가른다 — 누가 가르치고 누가 들었는지 주어를 확인한다.",
+     "on_fail": "장면을 못 찾으면 선지 순서대로 단락을 따라가며 같은 인물이 나오는 문장을 찾는다."
+    },
+    {
+     "step": "'않았다·못했다' 표지를 보고 원문과 같은 쪽인지 가른다 — 「학교에서 배우지 못했다」의 부정 범위를 확인한다.",
+     "on_fail": "겹친 낱말에 끌리면 낱말보다 긍정·부정 방향을 먼저 대 본다."
+    },
+    {
+     "step": "원문에서 실제로 한 일인지 마음속 일인지 가른다 — 케이크 장식처럼 실제 한 일인지 본다.",
+     "on_fail": "바람·생각 표현이 있으면 그 뒤 장면에서 실제로 했는지 다시 찾는다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-FACT"
+  },
+  {
+   "item_id": "2014A#45",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "lure_quote": "on the morning of my eighteenth birthday",
+     "why_tempting": "여러 인물이 나와 18세가 누구의 나이인지 헷갈린다.",
+     "how_to_reject": "18세에 이민 온 주어가 할머니인지 원문 첫 문장에 대면 같으므로 참이다."
+    },
+    {
+     "n": 2,
+     "trap": "부분을 전체로 올리기",
+     "verdict": "distractor",
+     "lure_quote": "she had written these words all by herself",
+     "why_tempting": "나중에 글을 배운 장면이 있어 「배우지 못했다」가 틀려 보인다.",
+     "how_to_reject": "부정이 「학교에서」로 한정돼 있어 원문 같은 자리에 대면 같다."
+    },
+    {
+     "n": 3,
+     "trap": "부분을 전체로 올리기",
+     "verdict": "distractor",
+     "lure_quote": "I had only taught her the basics of reading",
+     "why_tempting": "「초보자용 책」이 지나치게 구체적이라 덧붙인 말처럼 보인다.",
+     "how_to_reject": "함께 초보자용 책으로 공부한 장면에 대면 주어와 도구가 같다."
+    },
+    {
+     "n": 4,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "lure_quote": "My grandmother decorated a cake with",
+     "why_tempting": "생일 케이크 낱말이 겹쳐 오히려 꾸민 선지처럼 보인다.",
+     "how_to_reject": "할머니가 케이크를 장식한 장면에 대면 행위자와 행동이 같다."
+    },
+    {
+     "n": 5,
+     "verdict": "correct",
+     "why_correct": "선지 ⑤ '필자에게 밤에 재미있는 이야기를 듣는 것을 좋아했다' 에서 어긋나는 성분은 이야기가 오가는 방향, 곧 '필자에게 … 듣는 것' 이다. (D) 첫 문장 'My grandmother liked to tell me these interesting stories at' 은 좋아한 주체(My grandmother=할머니)와 대상(these interesting stories=재미있는 이야기), 때(night=밤)까지 선지와 같게 두고 동사만 tell me 로 적는다 — 들려주는 쪽이 할머니, 듣는 쪽이 me(필자)다. 선지는 그 동사 하나를 '듣는 것' 으로 뒤집었고, 이어지는 'While listening to the stories, I decided that I would not break any promises.' 에서 listening 의 주어가 I 라는 점이 듣는 쪽을 필자로 한 번 더 못박는다.",
+     "confirmed_at": {
+      "note": "(B)(C)에서 필자가 할머니에게 영어 읽기를 가르치는 관계가 이어져 '할머니=배우고 듣는 쪽'이라는 인상이 굳는다. 선지도 '재미있는 이야기'라는 지문 어구를 그대로 써서 대조를 마친 느낌을 준다.",
+      "sentence_index": [
+       15
+      ]
+     }
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-FACT"
+  },
+  {
+   "item_id": "2014B#45",
+   "field": "design_intent",
+   "value": "사건(지역의 큰 변화)은 그대로 두고 「알아차렸다」의 극성만 뒤집은 선지를 둔 설계다. 부정 표지를 원문과 같은 쪽에 대는지를 잰다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-FACT"
+  },
+  {
+   "item_id": "2014B#45",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "선지마다 누가·무엇을 했는지 대 볼 항목을 고른다.",
+     "on_fail": "항목이 안 보이면 선지의 주어와 동사부터 표시한다."
+    },
+    {
+     "step": "선지의 행위자·행동을 원문 장면에 대고 같은지 가른다 — 할아버지가 자란 곳, 지은 집, 자재 출처를 장면별로 찾는다.",
+     "on_fail": "장면을 못 찾으면 선지 순서대로 단락을 따라가며 같은 인물이 나오는 문장을 찾는다."
+    },
+    {
+     "step": "'않았다·못했다' 표지를 보고 원문과 같은 쪽인지 가른다 — 아버지와 할아버지가 변화를 알아차렸는지 원문 극성을 확인한다.",
+     "on_fail": "겹친 낱말에 끌리면 낱말보다 긍정·부정 방향을 먼저 대 본다."
+    },
+    {
+     "step": "원문에서 실제로 한 일인지 마음속 일인지 가른다 — 삶의 모델로 삼은 것이 필자의 실제 생각인지 본다.",
+     "on_fail": "바람·생각 표현이 있으면 그 뒤 장면에서 실제로 했는지 다시 찾는다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-FACT"
+  },
+  {
+   "item_id": "2014B#45",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "받을 말 없이 잇기",
+     "verdict": "distractor",
+     "why_tempting": "He가 누구인지 앞 문장까지 가야 확인된다.",
+     "how_to_reject": "He가 앞서 나온 할아버지를 받으니, 농촌 대가족에서 자랐다는 장면에 대면 같다."
+    },
+    {
+     "n": 2,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "할아버지와 필자 중 누가 누구를 본받았는지 헷갈린다.",
+     "how_to_reject": "필자가 할아버지의 삶을 본받았다는 문장에 대면 주체가 같다."
+    },
+    {
+     "n": 3,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "면적이 다른 표기(가로×세로)로도 나와 수치가 바뀐 것처럼 보인다.",
+     "how_to_reject": "1950년대·600제곱피트·지었다를 원문에 대면 모두 같다."
+    },
+    {
+     "n": 4,
+     "trap": "부분을 전체로 올리기",
+     "verdict": "distractor",
+     "why_tempting": "「대부분」이라는 한정어가 덧붙은 것처럼 보인다.",
+     "how_to_reject": "자재 대부분을 오클랜드 부두에서 구했다는 문장에 대면 같다."
+    },
+    {
+     "n": 5,
+     "verdict": "correct",
+     "why_correct": "근거 문장의 'noticed dramatic changes in their community' 중 'dramatic changes in their community' 는 선지의 '지역 사회의 급격한 변화' 와 그대로 대응하지만, 술어 'noticed'(알아차렸다)는 선지에서 '알아차리지 못했다' 로 극성이 뒤집혔다. 바뀐 성분은 이 술어 하나뿐이다.",
+     "confirmed_at": {
+      "note": "[24] 의 주어에 grandpa 가 들어 있음이 확정 근거이고, [25]~[27] 은 그가 목격한 변화 내용이다. 원장 결함(선지 번호=단락 위치 요령, ① 유인 근거 약함)을 해소: 오답 선지는 V14에 따라 trap/why_tempting 을 비우고 대응 위치만 적었다.",
+      "sentence_index": [
+       24,
+       25,
+       26,
+       27
+      ]
+     }
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-FACT"
+  },
+  {
+   "item_id": "2015#45",
+   "field": "design_intent",
+   "value": "수치와 시점은 그대로 두고 「합격했다」만 뒤집은 선지를 두었다. 앞 단락의 실패 장면 잔상을 이기고 원문 극성에 대는지를 잰다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-FACT"
+  },
+  {
+   "item_id": "2015#45",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "선지마다 누가·무엇을 했는지 대 볼 항목을 고른다.",
+     "on_fail": "항목이 안 보이면 선지의 주어와 동사부터 표시한다."
+    },
+    {
+     "step": "선지의 행위자·행동을 원문 장면에 대고 같은지 가른다 — Jeremy가 수강·준비·가입한 일을 장면별로 찾는다.",
+     "on_fail": "장면을 못 찾으면 선지 순서대로 단락을 따라가며 같은 인물이 나오는 문장을 찾는다."
+    },
+    {
+     "step": "'않았다·못했다' 표지를 보고 원문과 같은 쪽인지 가른다 — 학년말 학생들의 결과가 합격인지 불합격인지 원문 극성을 확인한다.",
+     "on_fail": "겹친 낱말에 끌리면 낱말보다 긍정·부정 방향을 먼저 대 본다."
+    },
+    {
+     "step": "원문에서 실제로 한 일인지 마음속 일인지 가른다 — 교실이 두렵다는 마음과 실제 행동을 구분한다.",
+     "on_fail": "바람·생각 표현이 있으면 그 뒤 장면에서 실제로 했는지 다시 찾는다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-FACT"
+  },
+  {
+   "item_id": "2015#45",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 5,
+     "trap": "반대 진술",
+     "verdict": "correct",
+     "why_correct": "[22]의 「passed」가 선지의 「80퍼센트가 수학 시험에 불합격했다」와 맞선다. 「At the end of the school year」→학년말, 「80 percent」→80퍼센트, 「math test」→수학 시험은 그대로 옮겼고 동사만 반대로 바꿨다.",
+     "confirmed_at": {
+      "note": "수치·시점은 일치, 동사 극성만 다름.",
+      "sentence_index": [
+       22
+      ]
+     }
+    },
+    {
+     "n": 1,
+     "verdict": "distractor",
+     "how_to_reject": "Jeremy가 대학에서 그 수업을 들었다는 장면에 대면 같다.",
+     "trap": "한 성분 바꾸기",
+     "why_tempting": "긍정 심리학 수업이 필자 쪽 수업이라 주체가 바뀐 것처럼 보인다."
+    },
+    {
+     "n": 2,
+     "verdict": "distractor",
+     "how_to_reject": "선지는 준비했다는 사실만 말하니 원문 그 자리에 대면 같다.",
+     "trap": "부분을 전체로 올리기",
+     "why_tempting": "계획이 효과가 없었다는 뒷내용 때문에 틀려 보인다."
+    },
+    {
+     "n": 3,
+     "verdict": "distractor",
+     "how_to_reject": "스트레스 때문에 교실 가기를 두려워했다는 원문 방향과 같다.",
+     "trap": "방향·극성 뒤집기",
+     "why_tempting": "스트레스와 두려움의 인과가 뒤집힌 것처럼 느껴진다."
+    },
+    {
+     "n": 4,
+     "verdict": "distractor",
+     "how_to_reject": "저소득 지역에서 가르칠 지도자를 모집하는 단체에 가입한 장면에 대면 같다.",
+     "trap": "겉모양으로 낚기",
+     "why_tempting": "단체 설명이 길어 덧붙인 내용처럼 보인다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-FACT"
+  },
+  {
+   "item_id": "2016#45",
+   "field": "design_intent",
+   "value": "실제 앉은 자리를 바라던 자리로 바꾼 선지를 두었다. 바람을 실제 한 일처럼 말한 선지를 원문에서 가르는지를 잰다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-FACT"
+  },
+  {
+   "item_id": "2016#45",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "선지마다 누가·무엇을 했는지 대 볼 항목을 고른다.",
+     "on_fail": "항목이 안 보이면 선지의 주어와 동사부터 표시한다."
+    },
+    {
+     "step": "선지의 행위자·행동을 원문 장면에 대고 같은지 가른다 — 운동장·정원·축제·강당 장면을 차례로 찾는다.",
+     "on_fail": "장면을 못 찾으면 선지 순서대로 단락을 따라가며 같은 인물이 나오는 문장을 찾는다."
+    },
+    {
+     "step": "'않았다·못했다' 표지를 보고 원문과 같은 쪽인지 가른다 — 교장 말씀에 집중하지 못했다는 부정을 원문과 맞댄다.",
+     "on_fail": "겹친 낱말에 끌리면 낱말보다 긍정·부정 방향을 먼저 대 본다."
+    },
+    {
+     "step": "원문에서 실제로 한 일인지 마음속 일인지 가른다 — 창가 자리가 바람인지 실제 자리인지 가른다.",
+     "on_fail": "바람·생각 표현이 있으면 그 뒤 장면에서 실제로 했는지 다시 찾는다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-FACT"
+  },
+  {
+   "item_id": "2016#45",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 5,
+     "trap": "부분 사실",
+     "verdict": "correct",
+     "why_correct": "[32]의 「hallway side」(복도 쪽)가 선지의 「창가 자리」와 어긋난다. 「다섯 번째 줄」(fifth row)은 맞게 두고 위치 성분 하나만 even though 절의 window seat로 갈아 끼웠다.",
+     "confirmed_at": {
+      "note": "주절이 실제 자리, even though 절이 바라던 자리.",
+      "sentence_index": [
+       32
+      ]
+     }
+    },
+    {
+     "n": 1,
+     "verdict": "distractor",
+     "how_to_reject": "같은 장소가 앞서 나온 운동장을 받으니, 신입생들 사이에 서 있던 장면과 같다.",
+     "trap": "받을 말 없이 잇기",
+     "why_tempting": "that same place가 무엇을 받는지 앞까지 가야 확인된다."
+    },
+    {
+     "n": 2,
+     "verdict": "distractor",
+     "how_to_reject": "선생님들과 학교 정원에서 사진을 찍은 장면에 대면 같다.",
+     "trap": "겉모양으로 낚기",
+     "why_tempting": "사진 장면이 여러 번 나와 장소가 바뀐 것처럼 보인다."
+    },
+    {
+     "n": 3,
+     "verdict": "distractor",
+     "how_to_reject": "축제에서 친구들과 노래하고 춤춘 회상 장면에 대면 같다.",
+     "trap": "차례 거꾸로 놓기",
+     "why_tempting": "축제는 과거 회상이라 현재 장면과 맞지 않아 보인다."
+    },
+    {
+     "n": 4,
+     "verdict": "distractor",
+     "how_to_reject": "원문도 집중할 수 없었다고 적어 부정 방향이 같다.",
+     "trap": "방향·극성 뒤집기",
+     "why_tempting": "부정 표지가 있어 뒤집은 선지처럼 보인다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-FACT"
+  },
+  {
+   "item_id": "2017#45",
+   "field": "design_intent",
+   "value": "연주를 거부하던 인물이 같은 단락 뒤쪽에서 태도를 바꾸는 장면을 두었다. 앞부분만 보고 판단하지 않고 장면 끝까지 대는지를 잰다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-FACT"
+  },
+  {
+   "item_id": "2017#45",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "선지마다 누가·무엇을 했는지 대 볼 항목을 고른다.",
+     "on_fail": "항목이 안 보이면 선지의 주어와 동사부터 표시한다."
+    },
+    {
+     "step": "선지의 행위자·행동을 원문 장면에 대고 같은지 가른다 — 공연 매진, 연주 시작, 피아노 상태, 함께 친 사람을 찾는다.",
+     "on_fail": "장면을 못 찾으면 선지 순서대로 단락을 따라가며 같은 인물이 나오는 문장을 찾는다."
+    },
+    {
+     "step": "'않았다·못했다' 표지를 보고 원문과 같은 쪽인지 가른다 — 외면했다는 부정적 행동이 단락 끝에서도 유지되는지 본다.",
+     "on_fail": "겹친 낱말에 끌리면 낱말보다 긍정·부정 방향을 먼저 대 본다."
+    },
+    {
+     "step": "원문에서 실제로 한 일인지 마음속 일인지 가른다 — 처음 마음과 실제 한 일을 구분한다.",
+     "on_fail": "바람·생각 표현이 있으면 그 뒤 장면에서 실제로 했는지 다시 찾는다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-FACT"
+  },
+  {
+   "item_id": "2017#45",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "lure_quote": "leaving Erik to anticipate the arrival of soon-to-be furious concert-goers",
+     "why_tempting": "매진이라는 낱말 뜻을 모르면 틀려 보인다.",
+     "how_to_reject": "공연 표가 매진됐다는 문장에 대면 같다."
+    },
+    {
+     "n": 2,
+     "trap": "차례 거꾸로 놓기",
+     "verdict": "distractor",
+     "lure_quote": "Understandably, Keith didn’t want to perform.",
+     "why_tempting": "감동한 장면이 나중 일처럼 보인다.",
+     "how_to_reject": "연주가 시작되자 곧 모두 감동했다는 문장에 대면 같다."
+    },
+    {
+     "n": 3,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "lure_quote": "covering up the piano’s lack of resonance",
+     "why_tempting": "피아노에 결함이 있어 연주를 못 했을 것처럼 보인다.",
+     "how_to_reject": "결함 때문에 세게 쳐야 했다는 장면이라 선지와 같은 쪽이다."
+    },
+    {
+     "n": 4,
+     "verdict": "correct",
+     "why_correct": "선지 ④에서 어긋나는 성분은 술어 「보고도 외면했다」다. 장면(빗속에 서 있는 Erik)은 (C)의 'The pianist looked out at him standing in the rain, completely soaked, and took pity on him.' 과 그대로 같고, 앞 동사 looked out at 도 선지의 '보고'와 맞는다. 어긋나는 것은 and 로 이어진 뒤 동사 하나 — took pity on him(연민을 느꼈다)이 '외면했다'와 정반대다. 같은 단락의 승낙 대사 Never forget · Only for you 와 마지막 문장 'A few hours later, Keith walked out to the unplayable piano in front of a packed concert hall.' 이 실제 연주로 이어졌음을 적어 태도를 확정한다.",
+     "confirmed_at": {
+      "note": "바로 앞 두 문장(Keith didn’t want to perform · 차로 가 버림)이 거절 장면이라 그 인상만으로 판정하면 ④가 참으로 읽힌다. 확정은 and 뒤 동사 took pity on him 에서 난다.",
+      "sentence_index": [
+       16
+      ]
+     }
+    },
+    {
+     "n": 5,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "Erik이 안내한 장면이 있어 연주자가 바뀐 것처럼 보인다.",
+     "how_to_reject": "몇 음을 친 주어가 Keith와 Manfred 두 사람이라 선지와 같다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-FACT"
+  },
+  {
+   "item_id": "2019#45",
+   "field": "design_intent",
+   "value": "이야기의 중심 행위를 부정형으로 바꾼 선지를 두었다. 「못 할 것 같다」는 생각과 실제로 잡은 장면을 가르는지를 잰다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-FACT"
+  },
+  {
+   "item_id": "2019#45",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "선지마다 누가·무엇을 했는지 대 볼 항목을 고른다.",
+     "on_fail": "항목이 안 보이면 선지의 주어와 동사부터 표시한다."
+    },
+    {
+     "step": "선지의 행위자·행동을 원문 장면에 대고 같은지 가른다 — 할머니의 부탁, 밭의 모습, 깨달음, 나비 이야기를 찾는다.",
+     "on_fail": "장면을 못 찾으면 선지 순서대로 단락을 따라가며 같은 인물이 나오는 문장을 찾는다."
+    },
+    {
+     "step": "'않았다·못했다' 표지를 보고 원문과 같은 쪽인지 가른다 — 애벌레를 잡았는지 원문 장면의 극성을 확인한다.",
+     "on_fail": "겹친 낱말에 끌리면 낱말보다 긍정·부정 방향을 먼저 대 본다."
+    },
+    {
+     "step": "원문에서 실제로 한 일인지 마음속 일인지 가른다 — 잡을 수 없을 것 같다는 생각과 실제로 잡은 일을 가른다.",
+     "on_fail": "바람·생각 표현이 있으면 그 뒤 장면에서 실제로 했는지 다시 찾는다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-FACT"
+  },
+  {
+   "item_id": "2019#45",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 2,
+     "trap": "반대 진술",
+     "verdict": "correct",
+     "why_correct": "[14]의 「kept filling her bucket with the caterpillars」(애벌레로 양동이를 계속 채웠다)가 선지의 「애벌레를 잡지 않았다」와 정면으로 맞선다. 주체(Olivia와 Ellie)와 장소(양배추밭)는 그대로 두고 술어 극성만 「잡았다→잡지 않았다」로 뒤집었다.",
+     "confirmed_at": {
+      "note": "[10] picked up · [14] filling her bucket · [30] full buckets 세 곳이 모두 잡은 사실을 확인한다.",
+      "sentence_index": [
+       10,
+       14,
+       30
+      ]
+     }
+    },
+    {
+     "n": 1,
+     "verdict": "distractor",
+     "how_to_reject": "도와 달라고 말한 사람이 할머니라는 장면에 대면 같다.",
+     "trap": "한 성분 바꾸기",
+     "why_tempting": "할머니와 손녀 중 누가 부탁했는지 헷갈린다."
+    },
+    {
+     "n": 3,
+     "verdict": "distractor",
+     "how_to_reject": "양배추밭이 전쟁터 같았다는 문장에 그대로 대면 같다.",
+     "trap": "겉모양으로 낚기",
+     "why_tempting": "전쟁터 비유가 지나쳐 꾸민 말처럼 보인다."
+    },
+    {
+     "n": 4,
+     "verdict": "distractor",
+     "how_to_reject": "갑자기 그 넓이를 떠올렸다는 장면과 뜻이 같다.",
+     "trap": "겉모양으로 낚기",
+     "why_tempting": "「새삼 깨달았다」가 원문 낱말과 달라 보인다."
+    },
+    {
+     "n": 5,
+     "verdict": "distractor",
+     "how_to_reject": "자연의 균형을 해치지 않으려는 할머니의 말에 대면 같다.",
+     "trap": "부분을 전체로 올리기",
+     "why_tempting": "할머니의 말 여러 문장을 묶어 지나친 요약처럼 보인다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-FACT"
+  },
+  {
+   "item_id": "2020#45",
+   "field": "design_intent",
+   "value": "은퇴 생각과 복귀 결심을 서로 다른 장소의 단락에 두고, 한 선지에서 앞의 생각을 뒤 장소에 붙였다. 장면의 장소까지 대는지를 잰다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-FACT"
+  },
+  {
+   "item_id": "2020#45",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "선지마다 누가·무엇을 했는지 대 볼 항목을 고른다.",
+     "on_fail": "항목이 안 보이면 선지의 주어와 동사부터 표시한다."
+    },
+    {
+     "step": "선지의 행위자·행동을 원문 장면에 대고 같은지 가른다 — 차 안, 폭포, 연어 장면을 단락별로 찾는다.",
+     "on_fail": "장면을 못 찾으면 선지 순서대로 단락을 따라가며 같은 인물이 나오는 문장을 찾는다."
+    },
+    {
+     "step": "'않았다·못했다' 표지를 보고 원문과 같은 쪽인지 가른다 — 침묵했다·아무도 없었다의 부정을 원문과 맞댄다.",
+     "on_fail": "겹친 낱말에 끌리면 낱말보다 긍정·부정 방향을 먼저 대 본다."
+    },
+    {
+     "step": "원문에서 실제로 한 일인지 마음속 일인지 가른다 — 은퇴 생각이 어느 장면의 마음속 일인지 가른다.",
+     "on_fail": "바람·생각 표현이 있으면 그 뒤 장면에서 실제로 했는지 다시 찾는다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-FACT"
+  },
+  {
+   "item_id": "2020#45",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "lure_quote": "she remained silent for hours while Marie was driving",
+     "why_tempting": "운전한 사람과 침묵한 사람이 한 문장에 있어 바뀐 것처럼 보인다.",
+     "how_to_reject": "운전은 Marie, 침묵은 Nina라는 원문 주어에 대면 같다."
+    },
+    {
+     "n": 2,
+     "trap": "받을 말 없이 잇기",
+     "verdict": "distractor",
+     "lure_quote": "Marie, her long-time friend and trainer, shared her pain",
+     "why_tempting": "her가 누구를 가리키는지 헷갈린다.",
+     "how_to_reject": "Marie가 Nina의 오랜 친구이자 트레이너라는 동격 구조에 대면 같다."
+    },
+    {
+     "n": 3,
+     "verdict": "correct",
+     "why_correct": "선지 ③에서 어긋나는 성분은 발화 내용 「그만두겠다」다. 폭포에서 Nina 가 Marie 를 향해 실제로 한 말은 둘째 단락 (B) 가운데의 ‘Giving up is not in my vocabulary. Marie, I’ll get my championship belt back.’ 로, 그만두지 않겠다는 선언이자 벨트를 되찾겠다는 다짐이다. 말한 사람·들은 사람·장소는 선지와 같고 발화 내용만 정반대다.",
+     "confirmed_at": {
+      "note": "권투를 그만둔다는 내용 자체는 (A) 차 안 장면의 ‘she was thinking of retiring from boxing’ 에 있으나 생각이지 발화가 아니다 — 선지는 그 생각을 폭포 장면의 말로 옮겨 붙였다(시점 이동). Marie 의 답 ‘Our training begins tomorrow.’ 가 이 대화의 결론이 재개임을 다시 보여 준다.",
+      "sentence_index": [
+       12,
+       13
+      ]
+     }
+    },
+    {
+     "n": 4,
+     "trap": "차례 거꾸로 놓기",
+     "verdict": "distractor",
+     "lure_quote": "No one was there except them.",
+     "why_tempting": "다른 단락의 장면과 섞여 사람이 있었던 것처럼 보인다.",
+     "how_to_reject": "폭포에 둘뿐이었다는 문장에 대면 같다."
+    },
+    {
+     "n": 5,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "why_tempting": "their·her 등 대명사가 많아 시선의 주인이 헷갈린다.",
+     "how_to_reject": "연어를 보던 Marie가 Nina의 시선을 알아챈 장면에 대면 같다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-FACT"
+  },
+  {
+   "item_id": "2021#45",
+   "field": "design_intent",
+   "value": "동생의 고발 대사와 서술자의 사실 문장을 나란히 두었다. 인용 속 주장을 사실로 받지 않고 실제 장면에 대는지를 잰다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-FACT"
+  },
+  {
+   "item_id": "2021#45",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "선지마다 누가·무엇을 했는지 대 볼 항목을 고른다.",
+     "on_fail": "항목이 안 보이면 선지의 주어와 동사부터 표시한다."
+    },
+    {
+     "step": "선지의 행위자·행동을 원문 장면에 대고 같은지 가른다 — 엄마의 일, 부엌으로 달려감, 몰래 봄, 방 위치를 찾는다.",
+     "on_fail": "장면을 못 찾으면 선지 순서대로 단락을 따라가며 같은 인물이 나오는 문장을 찾는다."
+    },
+    {
+     "step": "'않았다·못했다' 표지를 보고 원문과 같은 쪽인지 가른다 — 부정 표지가 있는 선지를 원문 극성에 맞댄다.",
+     "on_fail": "겹친 낱말에 끌리면 낱말보다 긍정·부정 방향을 먼저 대 본다."
+    },
+    {
+     "step": "원문에서 실제로 한 일인지 마음속 일인지 가른다 — 동생의 말(주장)과 형이 실제로 본 것을 가른다.",
+     "on_fail": "바람·생각 표현이 있으면 그 뒤 장면에서 실제로 했는지 다시 찾는다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-FACT"
+  },
+  {
+   "item_id": "2021#45",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "why_tempting": "폭설과 부엌 식탁이 한 문장에 몰려 덧붙인 것처럼 보인다.",
+     "how_to_reject": "폭설 때문에 엄마가 부엌 식탁에서 일했다는 문장에 대면 같다."
+    },
+    {
+     "n": 2,
+     "trap": "차례 거꾸로 놓기",
+     "verdict": "distractor",
+     "lure_quote": "Sean ran to the kitchen right away.",
+     "why_tempting": "부름과 달려감이 이어지는지 확인이 늦다.",
+     "how_to_reject": "부르자 Sean이 곧장 부엌으로 달려간 장면에 대면 같다."
+    },
+    {
+     "n": 3,
+     "trap": "받을 말 없이 잇기",
+     "verdict": "distractor",
+     "lure_quote": "Sean secretly looked inside his brother’s room from the door",
+     "why_tempting": "his가 누구인지 헷갈려 주체가 바뀐 것처럼 보인다.",
+     "how_to_reject": "몰래 들여다본 주어가 Sean이라는 장면에 대면 같다."
+    },
+    {
+     "n": 4,
+     "verdict": "correct",
+     "why_correct": "선지 ④에서 어긋나는 성분은 「게임」이다. 마지막 단락 (D) 둘째 문장 ‘Felix was studying science using a video posted on the school web site.’ 이 Felix 가 자기 방에서 한 일을 studying science 로 못박고, 같은 단락의 대사 ‘I’m watching a lecture video for my science class.’ 가 그 대상을 lecture video 로 한 번 더 지목한다. 지문에서 Felix 가 보던 것을 가리키는 낱말은 video·lecture 뿐이고 게임에 대응하는 표현이 없으므로, 선지는 지문에 없는 사물을 끼워 넣었다.",
+     "confirmed_at": {
+      "note": "(C)에서 Sean 이 외치는 ‘He’s just watching a funny video.’ 은 인물의 주장이지 서술이 아니다. 그 대사를 사실로 받으면 「동영상 → 게임」으로 한 칸 더 옮겨 간다. (A)의 playing home policeman 과 (C)의 playful 은 Sean 을 가리키는 말이고 Felix 의 화면과 무관하다.",
+      "sentence_index": [
+       30,
+       31
+      ]
+     }
+    },
+    {
+     "n": 5,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "lure_quote": "Felix’s room was located next to the kitchen",
+     "why_tempting": "방 위치가 바뀐 것처럼 보인다.",
+     "how_to_reject": "Felix의 방이 부엌 옆이었다는 문장에 대면 같다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-FACT"
+  },
+  {
+   "item_id": "2022#45",
+   "field": "design_intent",
+   "value": "놀람과 반가움을 한 단락 앞부분에 몰아 두고 한 선지에서 놀람을 부정했다. 반응을 덩어리로 기억하지 않고 장면 순서대로 대는지를 잰다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-FACT"
+  },
+  {
+   "item_id": "2022#45",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "선지마다 누가·무엇을 했는지 대 볼 항목을 고른다.",
+     "on_fail": "항목이 안 보이면 선지의 주어와 동사부터 표시한다."
+    },
+    {
+     "step": "선지의 행위자·행동을 원문 장면에 대고 같은지 가른다 — 신입 회원 지도, 도복 구매, 연습 참석 장면을 찾는다.",
+     "on_fail": "장면을 못 찾으면 선지 순서대로 단락을 따라가며 같은 인물이 나오는 문장을 찾는다."
+    },
+    {
+     "step": "'않았다·못했다' 표지를 보고 원문과 같은 쪽인지 가른다 — 놀라지 않았다는 부정이 원문 첫 반응과 같은 쪽인지 본다.",
+     "on_fail": "겹친 낱말에 끌리면 낱말보다 긍정·부정 방향을 먼저 대 본다."
+    },
+    {
+     "step": "원문에서 실제로 한 일인지 마음속 일인지 가른다 — Anna의 생각(but 뒤)이 실제 생각인지 본다.",
+     "on_fail": "바람·생각 표현이 있으면 그 뒤 장면에서 실제로 했는지 다시 찾는다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-FACT"
+  },
+  {
+   "item_id": "2022#45",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "lure_quote": "Close by, her friend Jane was assisting Anna.",
+     "why_tempting": "회원과 회장 중 누가 가르쳤는지 헷갈린다.",
+     "how_to_reject": "가르친 주어가 회장 Anna라는 문장에 대면 같다."
+    },
+    {
+     "n": 2,
+     "verdict": "correct",
+     "why_correct": "선지 ② 에서 어긋나는 성분은 「놀라지 않았다」이다. (B) 둘째 문장 ‘Surprised, Anna and Jane simply looked at her with their eyes wide open.’ 이 Cora 가 들어온 순간의 두 사람 반응을 Surprised 라는 분사와 with their eyes wide open 이라는 묘사로 두 번 겹쳐 적는다. 주체(Anna and Jane)와 장면(Cora 가 들어옴)이 선지와 같고 반응만 부정으로 뒤집혔으므로 이 한 문장으로 ② 이 불일치임이 확정된다.",
+     "confirmed_at": {
+      "note": "「학습자가 미끄러지는 자리」 (B)에서 Cora 가 들어온 직후 Anna 가 ‘No problem! We’re thrilled to have you back!’ 하고 반기는데, 그 반가움이 앞의 놀람 서술을 덮어 버리고 「오래 기다린 사람이 왔으니 놀랄 일이 아니다」라는 상식이 겹쳐 ② 을 참으로 읽게 만든다.",
+      "sentence_index": [
+       10,
+       11
+      ]
+     }
+    },
+    {
+     "n": 3,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "lure_quote": "Although her budget was tight, Anna bought Cora a taekwondo uniform",
+     "why_tempting": "예산이 빠듯했다는 말 때문에 사지 않았을 것처럼 보인다.",
+     "how_to_reject": "주절 동사가 샀다라서 원문과 같은 쪽이다."
+    },
+    {
+     "n": 4,
+     "trap": "부분을 전체로 올리기",
+     "verdict": "distractor",
+     "why_tempting": "한 번 왔다는 말이 있어 「여러 번 빠졌다」가 넘쳐 보인다.",
+     "how_to_reject": "여러 번 연습에 빠졌다는 문장에 대면 같다."
+    },
+    {
+     "n": 5,
+     "trap": "차례 거꾸로 놓기",
+     "verdict": "distractor",
+     "lure_quote": "I know most newcomers don’t keep their commitment to the club",
+     "why_tempting": "but 앞뒤 생각이 섞여 바뀐 것처럼 보인다.",
+     "how_to_reject": "but 뒤 Anna의 실제 생각에 대면 같다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-FACT"
+  },
+  {
+   "item_id": "2024#45",
+   "field": "design_intent",
+   "value": "포기한 꿈을 이룬 일로 바꾼 선지를 두었다. 메달리스트라는 낱말과 회복 이야기에 끌리지 않고 실제 사건에 대는지를 잰다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-FACT"
+  },
+  {
+   "item_id": "2024#45",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "선지마다 누가·무엇을 했는지 대 볼 항목을 고른다.",
+     "on_fail": "항목이 안 보이면 선지의 주어와 동사부터 표시한다."
+    },
+    {
+     "step": "선지의 행위자·행동을 원문 장면에 대고 같은지 가른다 — 출발 준비, 대답, 절벽으로 감, 침묵의 의미를 찾는다.",
+     "on_fail": "장면을 못 찾으면 선지 순서대로 단락을 따라가며 같은 인물이 나오는 문장을 찾는다."
+    },
+    {
+     "step": "'않았다·못했다' 표지를 보고 원문과 같은 쪽인지 가른다 — 꿈을 포기했다는 원문 극성을 확인한다.",
+     "on_fail": "겹친 낱말에 끌리면 낱말보다 긍정·부정 방향을 먼저 대 본다."
+    },
+    {
+     "step": "원문에서 실제로 한 일인지 마음속 일인지 가른다 — 메달리스트가 꿈(바람)인지 실제 이룬 일인지 가른다.",
+     "on_fail": "바람·생각 표현이 있으면 그 뒤 장면에서 실제로 했는지 다시 찾는다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-FACT"
+  },
+  {
+   "item_id": "2024#45",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "차례 거꾸로 놓기",
+     "verdict": "distractor",
+     "why_tempting": "일출과 준비 완료의 앞뒤가 헷갈린다.",
+     "how_to_reject": "일출 직후 준비를 마쳤다는 문장에 대면 같다."
+    },
+    {
+     "n": 2,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "질문이 「다르다」여서 대답도 다르다고 볼 수 있다.",
+     "how_to_reject": "Clara가 꽤 비슷하다고 답한 장면에 대면 같다."
+    },
+    {
+     "n": 3,
+     "verdict": "correct",
+     "why_correct": "근거 [16]의 'her dream of becoming an Olympic medalist in swimming' 은 선지의 「올림픽 수영 경기에서 메달」과 소재가 대응하지만, 원문 술어 'had to give up'(포기해야 했다)과 dream of becoming(되려는 꿈)이 선지에서 「땄다」(이뤘다)로 바뀌었다.",
+     "confirmed_at": {
+      "note": "원장 결함 해소: ①·④에 붙어 있던 근거 없는 유인(just 오독, 이미 도착 오해)과 참 선지의 함정 서술을 모두 지우고 대응 위치로 참임을 보이는 서술로 바꿨다.",
+      "sentence_index": [
+       16
+      ]
+     }
+    },
+    {
+     "n": 4,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "why_tempting": "하얀 절벽 낱말이 겹쳐 꾸민 선지처럼 보인다.",
+     "how_to_reject": "둘이 자전거로 하얀 절벽 쪽으로 간 장면에 대면 같다."
+    },
+    {
+     "n": 5,
+     "trap": "받을 말 없이 잇기",
+     "verdict": "distractor",
+     "why_tempting": "her silence가 누구의 침묵인지 앞까지 가야 확인된다.",
+     "how_to_reject": "앞서 나온 Clara의 침묵을 Emma가 이해했다는 장면과 같다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-FACT"
+  },
+  {
+   "item_id": "2025#45",
+   "field": "design_intent",
+   "value": "세탁소에 간 사건은 그대로 두고 동반자만 바꾼 선지를 두었다. 누가 함께 했는지까지 장면에 대는지를 잰다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-FACT"
+  },
+  {
+   "item_id": "2025#45",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "선지마다 누가·무엇을 했는지 대 볼 항목을 고른다.",
+     "on_fail": "항목이 안 보이면 선지의 주어와 동사부터 표시한다."
+    },
+    {
+     "step": "선지의 행위자·행동을 원문 장면에 대고 같은지 가른다 — 부러움, 하이킹 권유, 서랍 속 물건, 넘어짐 장면을 찾는다.",
+     "on_fail": "장면을 못 찾으면 선지 순서대로 단락을 따라가며 같은 인물이 나오는 문장을 찾는다."
+    },
+    {
+     "step": "'않았다·못했다' 표지를 보고 원문과 같은 쪽인지 가른다 — 「혼자서」 같은 한정어가 원문 장면과 맞는지 본다.",
+     "on_fail": "겹친 낱말에 끌리면 낱말보다 긍정·부정 방향을 먼저 대 본다."
+    },
+    {
+     "step": "원문에서 실제로 한 일인지 마음속 일인지 가른다 — 권유(말)와 실제 한 일을 가른다.",
+     "on_fail": "바람·생각 표현이 있으면 그 뒤 장면에서 실제로 했는지 다시 찾는다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-FACT"
+  },
+  {
+   "item_id": "2025#45",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "받을 말 없이 잇기",
+     "verdict": "distractor",
+     "why_tempting": "she가 누구인지 앞까지 가야 확인된다.",
+     "how_to_reject": "she가 앞서 나온 Grace를 받으니 부러워했다는 문장과 같다."
+    },
+    {
+     "n": 2,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "권유한 사람과 들은 사람이 헷갈린다.",
+     "how_to_reject": "둘이서 하이킹하라고 권한 사람이 Grace라는 장면과 같다."
+    },
+    {
+     "n": 3,
+     "trap": "부분을 전체로 올리기",
+     "verdict": "distractor",
+     "why_tempting": "물건 목록이 길어 선글라스가 빠진 것처럼 보인다.",
+     "how_to_reject": "서랍에서 찾은 목록에 선글라스가 들어 있어 같다."
+    },
+    {
+     "n": 4,
+     "verdict": "correct",
+     "why_correct": "근거 [9]의 'asked his wife to go and pick them up with him' 에서 pick them up(재킷을 찾다)은 선지의 「하이킹 재킷을 찾으러 갔다」와 대응하지만, with him(아내와 함께)이 선지에서 「혼자서」로 바뀌었다. [19] 'Grace quickly reminded him' 이 세탁소 장면에 Grace가 있었음을 확정한다.",
+     "confirmed_at": {
+      "note": "원장 결함(reasoning 인용 'to g and pick' 오타)을 해소: quote·reasoning·why_correct 를 원문 'to go and pick' 기준으로 다시 옮겨 적었다. 정답 근거 위치 [9]는 원장 판정 그대로 보존.",
+      "sentence_index": [
+       9,
+       19
+      ]
+     }
+    },
+    {
+     "n": 5,
+     "trap": "차례 거꾸로 놓기",
+     "verdict": "distractor",
+     "why_tempting": "넘어진 때가 하이킹 중인지 확인이 늦다.",
+     "how_to_reject": "걷다가 돌에 걸려 넘어졌다는 장면에 대면 같다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-FACT"
+  },
+  {
+   "item_id": "2026#45",
+   "field": "design_intent",
+   "value": "거절·설득·수락을 한 단락에 넣어 결과만 기억하면 첫 반응이 지워지게 했다. 처음 반응과 결국 한 일을 가르는지를 잰다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-FACT"
+  },
+  {
+   "item_id": "2026#45",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "선지마다 누가·무엇을 했는지 대 볼 항목을 고른다.",
+     "on_fail": "항목이 안 보이면 선지의 주어와 동사부터 표시한다."
+    },
+    {
+     "step": "선지의 행위자·행동을 원문 장면에 대고 같은지 가른다 — 엄마의 걱정, 책 선정, 서가 탐색, 취향 대사를 찾는다.",
+     "on_fail": "장면을 못 찾으면 선지 순서대로 단락을 따라가며 같은 인물이 나오는 문장을 찾는다."
+    },
+    {
+     "step": "'않았다·못했다' 표지를 보고 원문과 같은 쪽인지 가른다 — 처음 반응이 수락인지 거절인지 원문과 맞댄다.",
+     "on_fail": "겹친 낱말에 끌리면 낱말보다 긍정·부정 방향을 먼저 대 본다."
+    },
+    {
+     "step": "원문에서 실제로 한 일인지 마음속 일인지 가른다 — 결국 참여한 일과 처음 마음을 가른다.",
+     "on_fail": "바람·생각 표현이 있으면 그 뒤 장면에서 실제로 했는지 다시 찾는다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-FACT"
+  },
+  {
+   "item_id": "2026#45",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "lure_quote": "I feel like (a) she is growing distant from us",
+     "why_tempting": "다음 문장의 Sam 발화 때문에 걱정한 사람이 바뀐 것처럼 보인다.",
+     "how_to_reject": "걱정한 주어가 Julia라는 문장에 대면 같다."
+    },
+    {
+     "n": 2,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "책을 고른 사람이 다른 인물처럼 보인다.",
+     "how_to_reject": "모두가 즐긴 책을 Mia가 골랐다는 문장에 대면 같다."
+    },
+    {
+     "n": 3,
+     "trap": "차례 거꾸로 놓기",
+     "verdict": "distractor",
+     "lure_quote": "Mia’s family held their first book club meeting",
+     "why_tempting": "근거가 늦게 나와 없는 말처럼 보인다.",
+     "how_to_reject": "거의 한 시간 서가를 살폈다는 문장에 대면 같다."
+    },
+    {
+     "n": 4,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "lure_quote": "That’s such a mystery.",
+     "why_tempting": "미스터리 낱말이 다른 단락에도 있어 헷갈린다.",
+     "how_to_reject": "Mia가 미스터리를 좋아한다고 답한 대사에 대면 같다."
+    },
+    {
+     "n": 5,
+     "verdict": "correct",
+     "why_correct": "선지 ⑤에서 어긋나는 성분은 시점 부사 '처음부터 환영했다' 의 '처음부터' 다. 제안 직후 Mia 의 첫 반응이 'Mia immediately shook her head and said, \"No, Dad. I don't have time to read books.\"' 곧 거절이고, immediately 가 그것이 첫 반응임을 못박는다. 뒤의 'After some persuasion, Mia reluctantly agreed.' 는 설득 이후의 반응이며 reluctantly 가 환영이 아님을 한 번 더 준다.",
+     "confirmed_at": {
+      "note": "(D) 끝에서 Mia 가 수락하고 첫 책까지 고르겠다고 하므로, 결과만 보면 적극적으로 보인다. '환영했다'가 결과와 겹쳐 참으로 느껴지는 자리다.",
+      "sentence_index": [
+       23,
+       26
+      ]
+     }
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-FACT"
+  },
+  {
+   "item_id": "M1809#45",
+   "field": "design_intent",
+   "value": "성공 이후 시점에 앞 시점의 불만을 붙인 선지를 두었다. 장면의 때까지 대는지를 잰다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-FACT"
+  },
+  {
+   "item_id": "M1809#45",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "선지마다 누가·무엇을 했는지 대 볼 항목을 고른다.",
+     "on_fail": "항목이 안 보이면 선지의 주어와 동사부터 표시한다."
+    },
+    {
+     "step": "선지의 행위자·행동을 원문 장면에 대고 같은지 가른다 — 이름의 유래, 자퇴 결심, 아버지 직업, 성격을 찾는다.",
+     "on_fail": "장면을 못 찾으면 선지 순서대로 단락을 따라가며 같은 인물이 나오는 문장을 찾는다."
+    },
+    {
+     "step": "'않았다·못했다' 표지를 보고 원문과 같은 쪽인지 가른다 — 자랑스러워하지 않았다는 부정을 그 시점 원문에 맞댄다.",
+     "on_fail": "겹친 낱말에 끌리면 낱말보다 긍정·부정 방향을 먼저 대 본다."
+    },
+    {
+     "step": "원문에서 실제로 한 일인지 마음속 일인지 가른다 — 불만을 보인 때와 자랑스러워한 때를 가른다.",
+     "on_fail": "바람·생각 표현이 있으면 그 뒤 장면에서 실제로 했는지 다시 찾는다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-FACT"
+  },
+  {
+   "item_id": "M1809#45",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 2,
+     "trap": "반대 진술",
+     "verdict": "correct",
+     "why_correct": "[8]의 「finally proud of Ricky」가 선지 뒷부분 「아버지가 자랑스러워하지 않았다」와 맞선다. 앞부분 「야구 선수로 성공했지만」은 [6]의 Hall of Fame과 맞고, 바뀐 성분은 아버지 태도의 극성 하나다.",
+     "confirmed_at": {
+      "note": "[6] 성공 시점 · [8] 그 시점의 아버지 태도.",
+      "sentence_index": [
+       6,
+       8
+      ]
+     }
+    },
+    {
+     "n": 1,
+     "verdict": "distractor",
+     "how_to_reject": "아버지 이름을 따서 지었다는 문장에 대면 같다.",
+     "trap": "겉모양으로 낚기",
+     "why_tempting": "이름을 따서 지었다는 표현 뜻을 놓치면 틀려 보인다."
+    },
+    {
+     "n": 3,
+     "verdict": "distractor",
+     "how_to_reject": "야구 선수가 되려고 자퇴를 결심한 장면에 대면 같다.",
+     "trap": "방향·극성 뒤집기",
+     "why_tempting": "아버지의 반대가 있어 결심하지 않았을 것처럼 보인다."
+    },
+    {
+     "n": 4,
+     "verdict": "distractor",
+     "how_to_reject": "he가 같은 문장 앞의 아버지를 받으니 어부라는 선지와 같다.",
+     "trap": "받을 말 없이 잇기",
+     "why_tempting": "he가 Ricky인지 아버지인지 헷갈린다."
+    },
+    {
+     "n": 5,
+     "verdict": "distractor",
+     "how_to_reject": "힘든 일을 두려워하지 않았다는 원문과 부정 방향이 같다.",
+     "trap": "방향·극성 뒤집기",
+     "why_tempting": "부정 표지가 있어 뒤집은 선지처럼 보인다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-FACT"
+  },
+  {
+   "item_id": "M2006#45",
+   "field": "design_intent",
+   "value": "밴드 장면에서 이름은 둘만 밝히고 인원은 한 낱말로만 확정했다. 이름을 세지 않고 인원을 말한 낱말에 대는지를 잰다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-FACT"
+  },
+  {
+   "item_id": "M2006#45",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "선지마다 누가·무엇을 했는지 대 볼 항목을 고른다.",
+     "on_fail": "항목이 안 보이면 선지의 주어와 동사부터 표시한다."
+    },
+    {
+     "step": "선지의 행위자·행동을 원문 장면에 대고 같은지 가른다 — 재능, 아버지의 방문, 생각의 변화, 수업 뒤 장면을 찾는다.",
+     "on_fail": "장면을 못 찾으면 선지 순서대로 단락을 따라가며 같은 인물이 나오는 문장을 찾는다."
+    },
+    {
+     "step": "'않았다·못했다' 표지를 보고 원문과 같은 쪽인지 가른다 — 견해가 바뀌었다는 말이 원문과 같은 쪽인지 본다.",
+     "on_fail": "겹친 낱말에 끌리면 낱말보다 긍정·부정 방향을 먼저 대 본다."
+    },
+    {
+     "step": "원문에서 실제로 한 일인지 마음속 일인지 가른다 — 아버지의 생각 변화가 실제 말로 드러나는지 가른다.",
+     "on_fail": "바람·생각 표현이 있으면 그 뒤 장면에서 실제로 했는지 다시 찾는다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-FACT"
+  },
+  {
+   "item_id": "M2006#45",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "why_tempting": "재능 표현이 낯설어 꾸민 말처럼 보인다.",
+     "how_to_reject": "Joe가 타고난 재능이었다는 문장에 대면 같다."
+    },
+    {
+     "n": 2,
+     "trap": "차례 거꾸로 놓기",
+     "verdict": "distractor",
+     "why_tempting": "초대와 방문이 다른 단락에 흩어져 있다.",
+     "how_to_reject": "초대받은 아버지가 구석에 서 있던 장면에 대면 같다."
+    },
+    {
+     "n": 3,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "lure_quote": "the master’s dislike of crossover music was no secret",
+     "why_tempting": "과소평가했다는 말이 부정적이라 반대로 읽힌다.",
+     "how_to_reject": "과소평가했었다는 고백이 견해가 바뀐 것이라 같은 쪽이다."
+    },
+    {
+     "n": 4,
+     "verdict": "correct",
+     "why_correct": "선지 ④ 에서 어긋나는 성분은 「두 명의 연주자로 구성」이다. (C)의 ‘The trio swung into their routine, as easily as only a group that had practiced long and hard together could.’ 에서 trio 는 3인조를 뜻하고, 같은 단락에서 Brian 이 keyboard 에 손을 얹은 뒤 ‘Beside him, Nick was tuning his guitar.’ 가 이어지며 Joe 가 그 연습실에 들어와 함께 연주하므로 연주자는 셋이다. 인원수만 셋에서 둘로 갈아 끼운 선지이므로 ④ 이 불일치다.",
+     "confirmed_at": {
+      "note": "「학습자가 미끄러지는 자리」 (C)에 이름이 명시된 밴드 구성원은 Brian 과 Nick 둘뿐이라 이름을 세면 정확히 둘이 나오고, Joe 자신이 그 밴드의 일원이라는 사실은 이름 목록에 안 들어온다.",
+      "sentence_index": [
+       22,
+       23
+      ]
+     }
+    },
+    {
+     "n": 5,
+     "trap": "차례 거꾸로 놓기",
+     "verdict": "distractor",
+     "lure_quote": "Joe and his father returned home, both humming the melody",
+     "why_tempting": "수업 뒤인지 앞인지 헷갈린다.",
+     "how_to_reject": "수업 뒤 아버지와 단둘이 있었다는 문장에 대면 같다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-FACT"
+  },
+  {
+   "item_id": "M2106#45",
+   "field": "design_intent",
+   "value": "괴로움에서 가벼움으로 바뀌는 감정을 단락 순서에 흩어 두고, 한 선지에서 앞 감정을 뒤 시점에 붙였다. 그 장면의 감정어에 대는지를 잰다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-FACT"
+  },
+  {
+   "item_id": "M2106#45",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "선지마다 누가·무엇을 했는지 대 볼 항목을 고른다.",
+     "on_fail": "항목이 안 보이면 선지의 주어와 동사부터 표시한다."
+    },
+    {
+     "step": "선지의 행위자·행동을 원문 장면에 대고 같은지 가른다 — 편지 읽기, 아버지의 조언, 진짜 수상자, 동반 계획을 찾는다.",
+     "on_fail": "장면을 못 찾으면 선지 순서대로 단락을 따라가며 같은 인물이 나오는 문장을 찾는다."
+    },
+    {
+     "step": "'않았다·못했다' 표지를 보고 원문과 같은 쪽인지 가른다 — 감정 표지가 그 시점 원문과 같은 쪽인지 본다.",
+     "on_fail": "겹친 낱말에 끌리면 낱말보다 긍정·부정 방향을 먼저 대 본다."
+    },
+    {
+     "step": "원문에서 실제로 한 일인지 마음속 일인지 가른다 — 계획(마음속)과 실제 한 일을 가른다.",
+     "on_fail": "바람·생각 표현이 있으면 그 뒤 장면에서 실제로 했는지 다시 찾는다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-FACT"
+  },
+  {
+   "item_id": "M2106#45",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "lure_quote": "while sitting on the stairs in front of his house",
+     "why_tempting": "계단·자세히 같은 세부가 많아 덧붙인 것처럼 보인다.",
+     "how_to_reject": "현관 계단에 앉아 편지를 자세히 읽은 장면에 대면 같다."
+    },
+    {
+     "n": 2,
+     "verdict": "correct",
+     "why_correct": "선지 ② '방과 후에 집으로 돌아오는 Steven의 발걸음은 무거웠다' 에서 어긋나는 성분은 서술어 '무거웠다' 하나다. (B) 후반 'On the way home after school, his steps were light and full of joy.' 은 시점(On the way home after school=방과 후 집으로 돌아오는 길)도 주어(his steps=Steven의 발걸음)도 선지와 글자 그대로 같고 보어만 light 로 적는다. light 가 '무거웠다' 와 정반대이며, and 로 이어 붙은 full of joy 가 그 방향을 한 번 더 굳힌다.",
+     "confirmed_at": {
+      "note": "(C)에서 Steven 이 밤새 괴로워하고 아침에 miserable 한 상태로 나오므로 학교에 다녀오는 하루 전체가 무거운 하루로 기억된다. 편지와 상품을 Stephanie 에게 돌려준 뒤의 감정 전환을 놓치면 그대로 참으로 통과시킨다.",
+      "sentence_index": [
+       12,
+       13
+      ]
+     }
+    },
+    {
+     "n": 3,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "lure_quote": "Once Steven had heard his dad’s words, tears started to fill up",
+     "why_tempting": "조언한 사람과 들은 사람이 헷갈린다.",
+     "how_to_reject": "조언한 주어가 아빠, 들은 쪽이 Steven이라 같다."
+    },
+    {
+     "n": 4,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "lure_quote": "He knew that he would win the essay contest.",
+     "why_tempting": "상을 받은 사람이 바뀐 것처럼 보인다.",
+     "how_to_reject": "진짜 수상자가 Stephanie라는 문장에 대면 같다."
+    },
+    {
+     "n": 5,
+     "trap": "부분을 전체로 올리기",
+     "verdict": "distractor",
+     "lure_quote": "he handed Steven two Ace Amusement Park tickets and winked",
+     "why_tempting": "동반자가 한정돼 좁아 보인다.",
+     "how_to_reject": "여동생과 가려고 계획했다는 문장에 대면 같다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-FACT"
+  },
+  {
+   "item_id": "M2109#45",
+   "field": "design_intent",
+   "value": "자루 속 내용물과 무게가 실제인지 꾸민 것인지 두 성분을 바꾼 선지를 두었다. 「척하다」 같은 표지까지 대는지를 잰다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-FACT"
+  },
+  {
+   "item_id": "M2109#45",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "선지마다 누가·무엇을 했는지 대 볼 항목을 고른다.",
+     "on_fail": "항목이 안 보이면 선지의 주어와 동사부터 표시한다."
+    },
+    {
+     "step": "선지의 행위자·행동을 원문 장면에 대고 같은지 가른다 — 모인 이유, 짜증, 창고 왕복, 점심 장면을 찾는다.",
+     "on_fail": "장면을 못 찾으면 선지 순서대로 단락을 따라가며 같은 인물이 나오는 문장을 찾는다."
+    },
+    {
+     "step": "'않았다·못했다' 표지를 보고 원문과 같은 쪽인지 가른다 — 무거웠다는 말이 실제인지 원문 표지를 확인한다.",
+     "on_fail": "겹친 낱말에 끌리면 낱말보다 긍정·부정 방향을 먼저 대 본다."
+    },
+    {
+     "step": "원문에서 실제로 한 일인지 마음속 일인지 가른다 — 무거운 척과 실제 무게를 가른다.",
+     "on_fail": "바람·생각 표현이 있으면 그 뒤 장면에서 실제로 했는지 다시 찾는다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-FACT"
+  },
+  {
+   "item_id": "M2109#45",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "모인 이유가 다른 것처럼 보인다.",
+     "how_to_reject": "옥수수 수확을 도우러 모였다는 문장에 대면 같다."
+    },
+    {
+     "n": 2,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "선물을 기다리는 마음이 있어 짜증과 반대로 보인다.",
+     "how_to_reject": "덥고 짜증이 나 떠나고 싶었다는 문장에 대면 같다."
+    },
+    {
+     "n": 3,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "횟수가 바뀐 것처럼 보인다.",
+     "how_to_reject": "각자 창고에 세 번씩 다녀왔다는 문장에 대면 같다."
+    },
+    {
+     "n": 4,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "why_tempting": "점심 낱말이 겹쳐 꾸민 선지처럼 보인다.",
+     "how_to_reject": "아이들이 할머니의 맛있는 점심을 먹은 장면에 대면 같다."
+    },
+    {
+     "n": 5,
+     "verdict": "correct",
+     "why_correct": "근거 [27]의 'pretending that she was carrying a heavy load' 는 선지의 「무거운 자루를 가지고 집으로 갔다」와 대응하지만, pretending(척)이 선지에서 실제 무게로 바뀌었고, [26] 'nothing but useless corn stalks' 의 자루 내용이 선지에서 「옥수수가 담긴」으로 바뀌었다.",
+     "confirmed_at": {
+      "note": "원장 결함 해소: ①~④에 붙어 있던 어휘 함정·부분 사실 등 trap 라벨을 모두 지우고 대응 위치로 참임을 서술했다.",
+      "sentence_index": [
+       12,
+       26,
+       27
+      ]
+     }
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-FACT"
+  },
+  {
+   "item_id": "M2206#45",
+   "field": "design_intent",
+   "value": "졸업 전이라는 시점을 졸업 후로 바꾼 선지를 두었다. 대학 이야기 낱말에 끌리지 않고 그 시점에 대는지를 잰다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-FACT"
+  },
+  {
+   "item_id": "M2206#45",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "선지마다 누가·무엇을 했는지 대 볼 항목을 고른다.",
+     "on_fail": "항목이 안 보이면 선지의 주어와 동사부터 표시한다."
+    },
+    {
+     "step": "선지의 행위자·행동을 원문 장면에 대고 같은지 가른다 — 노 젓기, 몽골 경험, 바위 피함, 물에 대한 대사를 찾는다.",
+     "on_fail": "장면을 못 찾으면 선지 순서대로 단락을 따라가며 같은 인물이 나오는 문장을 찾는다."
+    },
+    {
+     "step": "'않았다·못했다' 표지를 보고 원문과 같은 쪽인지 가른다 — 바위에 부딪치지 않았다는 부정을 원문과 맞댄다.",
+     "on_fail": "겹친 낱말에 끌리면 낱말보다 긍정·부정 방향을 먼저 대 본다."
+    },
+    {
+     "step": "원문에서 실제로 한 일인지 마음속 일인지 가른다 — 계획한 때와 실제 경험한 때를 가른다.",
+     "on_fail": "바람·생각 표현이 있으면 그 뒤 장면에서 실제로 했는지 다시 찾는다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-FACT"
+  },
+  {
+   "item_id": "M2206#45",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "노를 저은 사람이 바뀐 것처럼 보인다.",
+     "how_to_reject": "친구들이 균형을 잡으려 노를 저은 장면에 대면 같다."
+    },
+    {
+     "n": 2,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "몽골에 간 화자가 헷갈린다.",
+     "how_to_reject": "몽골에서 영어를 가르친 화자가 Rebecca라 같다."
+    },
+    {
+     "n": 3,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "부정 표지가 있어 뒤집은 선지처럼 보인다.",
+     "how_to_reject": "바위에 부딪치지 않았다는 원문과 부정 방향이 같다."
+    },
+    {
+     "n": 4,
+     "trap": "차례 거꾸로 놓기",
+     "verdict": "distractor",
+     "why_tempting": "두려워한 때가 언제인지 헷갈린다.",
+     "how_to_reject": "래프팅 전에는 물을 두려워했다는 대답에 대면 같다."
+    },
+    {
+     "n": 5,
+     "verdict": "correct",
+     "why_correct": "근거 [31]의 'something really adventurous to test my bravery' 는 선지의 「용기를 시험할 모험」과 대응하지만, 시점 'before I do'(=[30]의 graduate from college 하기 전)가 선지에서 「대학 졸업 후에」로 바뀌었다.",
+     "confirmed_at": {
+      "note": "원장 결함 해소: measured_ability 의 단락 순서를 (A)-(C)-(D)-(B)로 고치고, ① 에 붙어 있던 함정 라벨을 지워 [4] 대응으로 참임을 서술했다.",
+      "sentence_index": [
+       30,
+       31
+      ]
+     }
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-FACT"
+  },
+  {
+   "item_id": "M2209#45",
+   "field": "design_intent",
+   "value": "「어렵지 않다」의 부정어를 지운 선지를 두었다. 같은 낱말이 다른 인물 대사에도 있어, 누가 무엇에 그 말을 했는지까지 대는지를 잰다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-FACT"
+  },
+  {
+   "item_id": "M2209#45",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "선지마다 누가·무엇을 했는지 대 볼 항목을 고른다.",
+     "on_fail": "항목이 안 보이면 선지의 주어와 동사부터 표시한다."
+    },
+    {
+     "step": "선지의 행위자·행동을 원문 장면에 대고 같은지 가른다 — 귀가, 교수의 말, 채소 꺼냄, 어려움 장면을 찾는다.",
+     "on_fail": "장면을 못 찾으면 선지 순서대로 단락을 따라가며 같은 인물이 나오는 문장을 찾는다."
+    },
+    {
+     "step": "'않았다·못했다' 표지를 보고 원문과 같은 쪽인지 가른다 — 어렵다는 말에 부정어가 있었는지 원문과 맞댄다.",
+     "on_fail": "겹친 낱말에 끌리면 낱말보다 긍정·부정 방향을 먼저 대 본다."
+    },
+    {
+     "step": "원문에서 실제로 한 일인지 마음속 일인지 가른다 — 누가 그 말을 실제로 했는지 가른다.",
+     "on_fail": "바람·생각 표현이 있으면 그 뒤 장면에서 실제로 했는지 다시 찾는다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-FACT"
+  },
+  {
+   "item_id": "M2209#45",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "차례 거꾸로 놓기",
+     "verdict": "distractor",
+     "why_tempting": "수업 전후가 헷갈린다.",
+     "how_to_reject": "사진 수업에서 집으로 돌아왔다는 문장에 대면 같다."
+    },
+    {
+     "n": 2,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "말한 사람이 다른 인물처럼 보인다.",
+     "how_to_reject": "시각적 면이 중요하다고 말한 사람이 Brown 교수라 같다."
+    },
+    {
+     "n": 3,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "why_tempting": "꺼낸 물건이 바뀐 것처럼 보인다.",
+     "how_to_reject": "냉장고에서 채소 그릇을 꺼낸 장면에 대면 같다."
+    },
+    {
+     "n": 4,
+     "verdict": "correct",
+     "why_correct": "근거 [16]의 'It’s not that hard' 는 선지의 「색깔 있는 파스타를 만드는 것이 어렵다」와 같은 대상(colored pasta, [15])을 말하지만, 원문의 부정 not 이 선지에서 빠져 극성이 뒤집혔다. 화자 Sally는 [15] 'Sally ... replied' 로 확정된다.",
+     "confirmed_at": {
+      "note": "[7] 의 hard 는 Katie 의 발화라 이 판정과 무관하다.",
+      "sentence_index": [
+       15,
+       16
+      ]
+     }
+    },
+    {
+     "n": 5,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "why_tempting": "어려움 낱말이 여러 번 나와 대상이 헷갈린다.",
+     "how_to_reject": "Katie가 요리 시험 준비에 애먹는 것을 Sally가 알아본 장면과 같다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-FACT"
+  },
+  {
+   "item_id": "M2306#45",
+   "field": "design_intent",
+   "value": "함께 한 일을 혼자 밤사이 한 일로 시간 관계를 바꾼 선지를 두었다. 시간 접속사에 따라 장면 앞뒤를 대는지를 잰다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-FACT"
+  },
+  {
+   "item_id": "M2306#45",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "선지마다 누가·무엇을 했는지 대 볼 항목을 고른다.",
+     "on_fail": "항목이 안 보이면 선지의 주어와 동사부터 표시한다."
+    },
+    {
+     "step": "선지의 행위자·행동을 원문 장면에 대고 같은지 가른다 — 첫날 실망, 탁자 반응, 동생 기억, 보드게임을 찾는다.",
+     "on_fail": "장면을 못 찾으면 선지 순서대로 단락을 따라가며 같은 인물이 나오는 문장을 찾는다."
+    },
+    {
+     "step": "'않았다·못했다' 표지를 보고 원문과 같은 쪽인지 가른다 — 선지의 한정어가 원문과 같은 쪽인지 본다.",
+     "on_fail": "겹친 낱말에 끌리면 낱말보다 긍정·부정 방향을 먼저 대 본다."
+    },
+    {
+     "step": "원문에서 실제로 한 일인지 마음속 일인지 가른다 — 밤새 계획한 것(마음속)과 실제 옮긴 때를 가른다.",
+     "on_fail": "바람·생각 표현이 있으면 그 뒤 장면에서 실제로 했는지 다시 찾는다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-FACT"
+  },
+  {
+   "item_id": "M2306#45",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "부분을 전체로 올리기",
+     "verdict": "distractor",
+     "why_tempting": "두 문장을 합친 진술이라 넘쳐 보인다.",
+     "how_to_reject": "학기 첫날 방을 보고 실망한 장면에 대면 같다."
+    },
+    {
+     "n": 2,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "노란 탁자에 실망했을 것처럼 보인다.",
+     "how_to_reject": "노란 탁자가 방을 독특하게 해 기뻤다는 문장과 같은 쪽이다."
+    },
+    {
+     "n": 3,
+     "verdict": "correct",
+     "why_correct": "근거 [14]의 'they started to rearrange the furniture' 는 선지의 「가구를 다시 배치했다」와 대응하지만, 시점 'After Steve woke up'(Steve가 깬 뒤)이 선지에서 「Steve가 잠든 사이에」로, 주어 they 가 Noah 혼자로 바뀌었다.",
+     "confirmed_at": {
+      "note": "[13] 은 밤사이 Noah가 한 일이 계획뿐임을 보여 확정을 보강한다.",
+      "sentence_index": [
+       13,
+       14
+      ]
+     }
+    },
+    {
+     "n": 4,
+     "trap": "받을 말 없이 잇기",
+     "verdict": "distractor",
+     "why_tempting": "his가 누구인지 헷갈린다.",
+     "how_to_reject": "Noah가 동생 Sammy의 큰 탁자를 떠올린 장면에 대면 같다."
+    },
+    {
+     "n": 5,
+     "trap": "부분을 전체로 올리기",
+     "verdict": "distractor",
+     "why_tempting": "「둘 다」가 넘쳐 보인다.",
+     "how_to_reject": "Steve와 Noah 둘 다 보드게임을 즐겼다는 문장에 대면 같다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-FACT"
+  },
+  {
+   "item_id": "M2309#45",
+   "field": "design_intent",
+   "value": "두 인물이 번갈아 제안하고 응답하는 대사를 두어, 누가 제안했는지와 무엇을 먼저 했는지에서 갈리게 했다. 화자 표시까지 대는지를 잰다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-FACT"
+  },
+  {
+   "item_id": "M2309#45",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "선지마다 누가·무엇을 했는지 대 볼 항목을 고른다.",
+     "on_fail": "항목이 안 보이면 선지의 주어와 동사부터 표시한다."
+    },
+    {
+     "step": "선지의 행위자·행동을 원문 장면에 대고 같은지 가른다 — 여행 날짜, 기차 제안, 전시실 탐색, 좋아한 그림을 찾는다.",
+     "on_fail": "장면을 못 찾으면 선지 순서대로 단락을 따라가며 같은 인물이 나오는 문장을 찾는다."
+    },
+    {
+     "step": "'않았다·못했다' 표지를 보고 원문과 같은 쪽인지 가른다 — 찾지 못했다는 부정을 원문과 맞댄다.",
+     "on_fail": "겹친 낱말에 끌리면 낱말보다 긍정·부정 방향을 먼저 대 본다."
+    },
+    {
+     "step": "원문에서 실제로 한 일인지 마음속 일인지 가른다 — 좋아함(마음)과 실제 한 일을 가른다.",
+     "on_fail": "바람·생각 표현이 있으면 그 뒤 장면에서 실제로 했는지 다시 찾는다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-FACT"
+  },
+  {
+   "item_id": "M2309#45",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "부분을 전체로 올리기",
+     "verdict": "distractor",
+     "why_tempting": "여행 범위가 넓게 말해진 것처럼 보인다.",
+     "how_to_reject": "여행이 유럽 여름 여행이라는 문장에 대면 같다."
+    },
+    {
+     "n": 2,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "제안한 사람이 바뀐 것처럼 보인다.",
+     "how_to_reject": "기차를 타자고 제안한 화자가 Layla라 같다."
+    },
+    {
+     "n": 3,
+     "verdict": "correct",
+     "why_correct": "선지에서 갈린 성분은 시점 하나, 곧 「점심 식사 전에」다. 근거 문장 Then, after lunch, we can catch the next train. 에서 Emilia 가 정한 탑승 시점은 after lunch, 곧 점심 뒤다. 화자가 Emilia 인 것과 기차를 타자고 말한 것은 원문과 그대로 맞고 앞의 Let’s do that first 도 미루는 방향이라, 어긋나는 것은 전/후 한 자리뿐이다.",
+     "confirmed_at": {
+      "note": "Layla 의 The next train leaves in an hour. Why don’t we take it? 이 「한 시간 뒤」라는 원안이고, Emilia 의 Let’s do that first, Layla! 가 그 원안을 뒤로 미루는 대목이다. 두 문장을 함께 봐야 after lunch 가 원안보다 늦은 시점임이 확정된다.",
+      "sentence_index": [
+       16,
+       18
+      ]
+     }
+    },
+    {
+     "n": 4,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "why_tempting": "부정 표지가 있어 뒤집은 선지처럼 보인다.",
+     "how_to_reject": "전시실을 다 뒤져도 걸작을 못 찾았다는 원문과 같은 쪽이다."
+    },
+    {
+     "n": 5,
+     "trap": "차례 거꾸로 놓기",
+     "verdict": "distractor",
+     "why_tempting": "좋아한 그림 정보가 뒤 단락에 늦게 나온다.",
+     "how_to_reject": "Emilia가 가장 좋아한 그림이었다는 문장에 대면 같다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-FACT"
+  },
+  {
+   "item_id": "M2406#45",
+   "field": "design_intent",
+   "value": "품절된 대상과 대신 산 대상을 뒤섞은 선지를 두었다. 품절 표현이 어느 대상에 붙었는지까지 대는지를 잰다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-FACT"
+  },
+  {
+   "item_id": "M2406#45",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "선지마다 누가·무엇을 했는지 대 볼 항목을 고른다.",
+     "on_fail": "항목이 안 보이면 선지의 주어와 동사부터 표시한다."
+    },
+    {
+     "step": "선지의 행위자·행동을 원문 장면에 대고 같은지 가른다 — 과제, 학생 무리, 아버지 클럽, 카페 전화를 찾는다.",
+     "on_fail": "장면을 못 찾으면 선지 순서대로 단락을 따라가며 같은 인물이 나오는 문장을 찾는다."
+    },
+    {
+     "step": "'않았다·못했다' 표지를 보고 원문과 같은 쪽인지 가른다 — 팔지 못했다는 표현이 어느 스무디에 붙었는지 본다.",
+     "on_fail": "겹친 낱말에 끌리면 낱말보다 긍정·부정 방향을 먼저 대 본다."
+    },
+    {
+     "step": "원문에서 실제로 한 일인지 마음속 일인지 가른다 — 권유받은 일과 실제 전화한 일을 가른다.",
+     "on_fail": "바람·생각 표현이 있으면 그 뒤 장면에서 실제로 했는지 다시 찾는다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-FACT"
+  },
+  {
+   "item_id": "M2406#45",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "과제의 주인이 헷갈린다.",
+     "how_to_reject": "영어 과제를 끝내야 한다고 말한 화자가 Ellen이라 같다."
+    },
+    {
+     "n": 2,
+     "verdict": "correct",
+     "why_correct": "근거 [8]의 'she bought a yogurt smoothie instead' 는 선지의 「요거트 스무디」와 대응하는데, 원문에서 요거트 스무디는 Ellen이 실제로 산(bought) 음료다. 선지는 [7]의 'it was sold out'(품절)을 strawberry smoothie 가 아닌 yogurt smoothie 에 붙여 「팔지 않았다」로 대상을 바꿨다.",
+     "confirmed_at": {
+      "note": "원장 결함(발문 칸에 (A) 표지와 선지① 문장이 섞여 들어옴 · 모든 선지 근거가 1번 문장으로 적힘)을 확인했다. 발문 실질은 「윗글에 관한 내용으로 적절하지 않은 것은?」이고 선지 다섯은 온전하다. 선지별 근거를 [2]·[7]~[8]·[10]·[17]·[22]~[23]으로 각각 다시 지정했다.",
+      "sentence_index": [
+       7,
+       8
+      ]
+     }
+    },
+    {
+     "n": 3,
+     "trap": "차례 거꾸로 놓기",
+     "verdict": "distractor",
+     "why_tempting": "들어온 때가 앞뒤로 헷갈린다.",
+     "how_to_reject": "잠시 후 학생 무리가 들어왔다는 문장에 대면 같다."
+    },
+    {
+     "n": 4,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "가입한 사람이 바뀐 것처럼 보인다.",
+     "how_to_reject": "아버지가 최근 아침 축구 클럽에 가입했다는 문장과 같다."
+    },
+    {
+     "n": 5,
+     "trap": "받을 말 없이 잇기",
+     "verdict": "distractor",
+     "why_tempting": "she가 엄마인지 Ellen인지 헷갈린다.",
+     "how_to_reject": "엄마의 권유 뒤 Ellen이 카페에 전화한 장면과 같다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-FACT"
+  },
+  {
+   "item_id": "M2506#45",
+   "field": "design_intent",
+   "value": "가리킨 옷과 실제 산 옷의 색을 한 단락에서 어긋나게 두었다. 구매자만이 아니라 산 물건까지 장면에 대는지를 잰다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-FACT"
+  },
+  {
+   "item_id": "M2506#45",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "선지마다 누가·무엇을 했는지 대 볼 항목을 고른다.",
+     "on_fail": "항목이 안 보이면 선지의 주어와 동사부터 표시한다."
+    },
+    {
+     "step": "선지의 행위자·행동을 원문 장면에 대고 같은지 가른다 — 지각 사과, 무대 중앙, 관객 반응, 감정 변화를 찾는다.",
+     "on_fail": "장면을 못 찾으면 선지 순서대로 단락을 따라가며 같은 인물이 나오는 문장을 찾는다."
+    },
+    {
+     "step": "'않았다·못했다' 표지를 보고 원문과 같은 쪽인지 가른다 — 관객이 조용했는지 환호했는지 시점별로 본다.",
+     "on_fail": "겹친 낱말에 끌리면 낱말보다 긍정·부정 방향을 먼저 대 본다."
+    },
+    {
+     "step": "원문에서 실제로 한 일인지 마음속 일인지 가른다 — 가리킨 것과 실제로 산 것을 가른다.",
+     "on_fail": "바람·생각 표현이 있으면 그 뒤 장면에서 실제로 했는지 다시 찾는다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-FACT"
+  },
+  {
+   "item_id": "M2506#45",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "lure_quote": "Garcia stood outside Frontcountry Mall, waiting for his brother",
+     "why_tempting": "사과한 사람이 바뀐 것처럼 보인다.",
+     "how_to_reject": "늦어서 사과한 화자가 Jeff라 같다."
+    },
+    {
+     "n": 2,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "lure_quote": "each member took their place on stage",
+     "why_tempting": "진행자와 Garcia 중 누가 섰는지 헷갈린다.",
+     "how_to_reject": "무대 중앙에 선 주어가 Garcia라 같다."
+    },
+    {
+     "n": 3,
+     "trap": "차례 거꾸로 놓기",
+     "verdict": "distractor",
+     "lure_quote": "everyone fell silent, fascinated by the music",
+     "why_tempting": "시작할 때의 침묵과 끝난 뒤의 환호가 섞인다.",
+     "how_to_reject": "연주가 끝난 뒤 관객이 크게 환호한 장면에 대면 같다."
+    },
+    {
+     "n": 4,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "lure_quote": "Garcia felt good as he arrived at the concert hall",
+     "why_tempting": "자신감이 있었다는 말과 반대로 보인다.",
+     "how_to_reject": "자신감이 곧 긴장으로 바뀌었다는 문장에 대면 같다."
+    },
+    {
+     "n": 5,
+     "verdict": "correct",
+     "why_correct": "선지 ⑤ 'Garcia는 본인이 가리킨 색상의 옷을 구매했다' 에서 어긋나는 성분은 옷의 색, 곧 '본인이 가리킨 색상' 이다. Garcia 가 가리킨 옷은 (D) 첫 문장 'Garcia asked, pointing at a patterned red shirt and yellow pants' 의 빨강·노랑이고, 실제로 산 옷을 적은 'Garcia bought the recommended clothes' 의 the recommended clothes 는 바로 앞 문장 'Instead, Jeff picked out a white shirt and black jeans.' 를 받으므로 흰색·검은색이다. 산 사람(Garcia)과 산 행위(bought=구매했다)는 선지와 그대로 같고 색만 다르다.",
+     "confirmed_at": {
+      "note": "옷 고르는 장면에서 말을 먼저 꺼낸 쪽도, 계산한 쪽도 Garcia 라 '가리킨 색상' 이 그대로 구매로 이어졌다고 읽힌다. recommended 가 누구의 추천인지 되짚지 않으면 걸리지 않는다.",
+      "sentence_index": [
+       31
+      ]
+     }
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-FACT"
+  },
+  {
+   "item_id": "M2509#45",
+   "field": "design_intent",
+   "value": "「전문가가 아니다」의 부정어를 지운 선지를 두었다. 관리 요령을 잘 말하는 장면에 끌리지 않고 부정 표지까지 대는지를 잰다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-FACT"
+  },
+  {
+   "item_id": "M2509#45",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "선지마다 누가·무엇을 했는지 대 볼 항목을 고른다.",
+     "on_fail": "항목이 안 보이면 선지의 주어와 동사부터 표시한다."
+    },
+    {
+     "step": "선지의 행위자·행동을 원문 장면에 대고 같은지 가른다 — 알림, 종이 가방, 메시지 교환, 모자 약속을 찾는다.",
+     "on_fail": "장면을 못 찾으면 선지 순서대로 단락을 따라가며 같은 인물이 나오는 문장을 찾는다."
+    },
+    {
+     "step": "'않았다·못했다' 표지를 보고 원문과 같은 쪽인지 가른다 — 전문가라고 말했는지 원문 부정 표지를 확인한다.",
+     "on_fail": "겹친 낱말에 끌리면 낱말보다 긍정·부정 방향을 먼저 대 본다."
+    },
+    {
+     "step": "원문에서 실제로 한 일인지 마음속 일인지 가른다 — 안다는 인상과 실제 한 말을 가른다.",
+     "on_fail": "바람·생각 표현이 있으면 그 뒤 장면에서 실제로 했는지 다시 찾는다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-FACT"
+  },
+  {
+   "item_id": "M2509#45",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "why_tempting": "중고 앱 낱말이 겹쳐 꾸민 선지처럼 보인다.",
+     "how_to_reject": "중고 거래 앱 알림을 받고 기뻐한 문장에 대면 같다."
+    },
+    {
+     "n": 2,
+     "trap": "받을 말 없이 잇기",
+     "verdict": "distractor",
+     "why_tempting": "she가 누구인지 헷갈린다.",
+     "how_to_reject": "큰 종이 가방을 든 she가 Julia라 같다."
+    },
+    {
+     "n": 3,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "메시지 상대가 바뀐 것처럼 보인다.",
+     "how_to_reject": "판매자 Anna와 메시지를 주고받은 장면에 대면 같다."
+    },
+    {
+     "n": 4,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "모자를 쓰겠다는 사람이 헷갈린다.",
+     "how_to_reject": "Helen이 답장에서 검은 야구 모자를 쓰겠다고 한 장면과 같다."
+    },
+    {
+     "n": 5,
+     "verdict": "correct",
+     "why_correct": "근거 [30]의 'I’m not a plant expert' 에서 plant expert(식물 전문가)는 선지의 「식물 전문가」와 대응하지만, 원문의 부정어 not 이 선지에서 빠져 「자신이 식물 전문가라고 말했다」로 극성이 뒤집혔다. 화자 Julia는 [30] 앞의 'Julia replied' 로 확정된다.",
+     "confirmed_at": {
+      "note": "원장 결함 해소: ① 근거를 Anna 게시 문장이 아닌 첫 문장 [1]로 바로잡고, ①~④를 함정 대신 대응 위치로 참임을 보이는 서술로 바꿨다.",
+      "sentence_index": [
+       30
+      ]
+     }
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-FACT"
+  },
+  {
+   "item_id": "M2606#45",
+   "field": "design_intent",
+   "value": "더 산 이유를 판매자 말과 본인 가격 판단 두 겹으로 두고, 한 선지에서 가격 판단을 뒤집었다. 이유까지 장면에 대는지를 잰다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-FACT"
+  },
+  {
+   "item_id": "M2606#45",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "선지마다 누가·무엇을 했는지 대 볼 항목을 고른다.",
+     "on_fail": "항목이 안 보이면 선지의 주어와 동사부터 표시한다."
+    },
+    {
+     "step": "선지의 행위자·행동을 원문 장면에 대고 같은지 가른다 — 도시 출신, 팬케이크 제안, 붐비는 시장, 잼을 찾는다.",
+     "on_fail": "장면을 못 찾으면 선지 순서대로 단락을 따라가며 같은 인물이 나오는 문장을 찾는다."
+    },
+    {
+     "step": "'않았다·못했다' 표지를 보고 원문과 같은 쪽인지 가른다 — 싸다는 판단의 방향을 원문과 맞댄다.",
+     "on_fail": "겹친 낱말에 끌리면 낱말보다 긍정·부정 방향을 먼저 대 본다."
+    },
+    {
+     "step": "원문에서 실제로 한 일인지 마음속 일인지 가른다 — 판매자의 말과 Cathy의 실제 판단을 가른다.",
+     "on_fail": "바람·생각 표현이 있으면 그 뒤 장면에서 실제로 했는지 다시 찾는다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-FACT"
+  },
+  {
+   "item_id": "M2606#45",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "lure_quote": "Cathy had recently moved into Laura’s town",
+     "why_tempting": "분사구문의 주어가 헷갈린다.",
+     "how_to_reject": "도시에서 자라 갓 딴 과일을 산 적 없는 주어가 Cathy라 같다."
+    },
+    {
+     "n": 2,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "why_tempting": "제안한 사람과 받아들인 사람이 헷갈린다.",
+     "how_to_reject": "팬케이크 제안과 Cathy의 수락이 원문 대사와 같다."
+    },
+    {
+     "n": 3,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "lure_quote": "The market was already crowded with people of all ages",
+     "why_tempting": "붐빔과 나이 폭이 한 선지에 몰려 덧붙인 것처럼 보인다.",
+     "how_to_reject": "시장이 여러 나이대 사람으로 붐볐다는 문장에 대면 같다."
+    },
+    {
+     "n": 4,
+     "trap": "부분을 전체로 올리기",
+     "verdict": "distractor",
+     "lure_quote": "noticed Laura holding a box of blueberries and jars of jam",
+     "why_tempting": "잼 종류가 한정돼 좁아 보인다.",
+     "how_to_reject": "Laura가 딸기잼을 발견한 문장에 대면 같다."
+    },
+    {
+     "n": 5,
+     "verdict": "correct",
+     "why_correct": "선지 ⑤ '가격이 비싸다고 생각했다' 에서 어긋나는 성분은 평가어다. 값에 대한 Cathy 의 유일한 발화가 마지막 단락 (D) 끝의 'Oh, I'll get some more then! They're really cheap!' 이고, 인용 앞의 'Hearing that, Cathy said' 가 발화자를 Cathy 로 못박아 주체를 바꿔 볼 여지도 없다. 평가 대상(복숭아 값)은 선지와 같고 방향만 really cheap ↔ 비싸다로 정확히 반대다.",
+     "confirmed_at": {
+      "note": "판매자의 ‘they’re only here until this week’ 가 희소하다는 인상을 남기고, 두 봉지를 샀다는 사실이 값을 치렀다는 그림을 만든다. 구매량은 가격 평가의 근거가 아니다 — 평가어는 따옴표 안 형용사에서만 읽는다.",
+      "sentence_index": [
+       26,
+       27
+      ]
+     }
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-FACT"
+  },
+  {
+   "item_id": "M2609#45",
+   "field": "design_intent",
+   "value": "하나만 부정문으로 만들고 그 근거를 눈에 띄는 자리에 두었다. 근거를 찾은 뒤 부정 표지까지 대는지를 잰다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-FACT"
+  },
+  {
+   "item_id": "M2609#45",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "선지마다 누가·무엇을 했는지 대 볼 항목을 고른다.",
+     "on_fail": "항목이 안 보이면 선지의 주어와 동사부터 표시한다."
+    },
+    {
+     "step": "선지의 행위자·행동을 원문 장면에 대고 같은지 가른다 — 아빠의 귀가, 경기장 셔츠, 타격, 하이파이브를 찾는다.",
+     "on_fail": "장면을 못 찾으면 선지 순서대로 단락을 따라가며 같은 인물이 나오는 문장을 찾는다."
+    },
+    {
+     "step": "'않았다·못했다' 표지를 보고 원문과 같은 쪽인지 가른다 — 부정문 선지를 근거 문장의 극성에 맞댄다.",
+     "on_fail": "겹친 낱말에 끌리면 낱말보다 긍정·부정 방향을 먼저 대 본다."
+    },
+    {
+     "step": "원문에서 실제로 한 일인지 마음속 일인지 가른다 — 실제 한 일과 기대를 가른다.",
+     "on_fail": "바람·생각 표현이 있으면 그 뒤 장면에서 실제로 했는지 다시 찾는다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-FACT"
+  },
+  {
+   "item_id": "M2609#45",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "겉모양으로 낚기",
+     "verdict": "distractor",
+     "lure_quote": "One afternoon, Mike’s dad came home earlier than usual.",
+     "why_tempting": "평소보다 일찍이 선지와 그대로 겹쳐 오히려 의심된다.",
+     "how_to_reject": "아빠가 평소보다 일찍 왔다는 문장에 대면 같다."
+    },
+    {
+     "n": 2,
+     "verdict": "correct",
+     "why_correct": "선지 ②에서 어긋나는 성분은 부정 '홈런을 치지 못했다' 의 '못했다' 하나다. 지문의 'Several hours later, Mike's favorite team hit a home run and won the game.' 이 같은 주어에 hit a home run 을 긍정으로 진술한다. 주어도 어긋나지 않는다 — Mike's favorite team 은 (A)에서 the Arrows 로 지정된 그 팀이다. 곧 선지는 같은 문장의 극성만 뒤집었다.",
+     "confirmed_at": {
+      "note": "다섯 중 유일한 부정 선지라 판정 방향을 한 번 더 뒤집어야 한다. 홈런과 승리가 지문에 있으므로 낱말만 맞추면 참으로 처리된다.",
+      "sentence_index": [
+       8
+      ]
+     }
+    },
+    {
+     "n": 3,
+     "trap": "부분을 전체로 올리기",
+     "verdict": "distractor",
+     "lure_quote": "Mike was so excited that he ran to grab his Arrows hat.",
+     "why_tempting": "모자 이야기와 섞여 셔츠가 아닌 것처럼 보인다.",
+     "how_to_reject": "경기장이 팀 셔츠를 입은 사람들로 가득했다는 문장과 같다."
+    },
+    {
+     "n": 4,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "lure_quote": "Mike reached up with his glove and grabbed the ball",
+     "why_tempting": "친 사람과 잡은 사람이 헷갈린다.",
+     "how_to_reject": "공을 친 주어가 Chavez라는 문장에 대면 같다."
+    },
+    {
+     "n": 5,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "lure_quote": "Both teams kept scoring and the game stayed close.",
+     "why_tempting": "하이파이브 조건이 바뀐 것처럼 보인다.",
+     "how_to_reject": "팀이 득점할 때마다라는 원문 한정과 같다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-FACT"
+  },
+  {
+   "item_id": "M2706#45",
+   "field": "design_intent",
+   "value": "재능에 관한 두 사람의 말을 한 단락에 붙여, 화자만 바꾼 선지를 두었다. 누가 무엇을 말했는지 장면에 대는지를 잰다.",
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-FACT"
+  },
+  {
+   "item_id": "M2706#45",
+   "field": "solve_procedure",
+   "value": [
+    {
+     "step": "선지마다 누가·무엇을 했는지 대 볼 항목을 고른다.",
+     "on_fail": "항목이 안 보이면 선지의 주어와 동사부터 표시한다."
+    },
+    {
+     "step": "선지의 행위자·행동을 원문 장면에 대고 같은지 가른다 — 귀갓길, 음악 재회, 약속, 배우고 싶은 마음을 찾는다.",
+     "on_fail": "장면을 못 찾으면 선지 순서대로 단락을 따라가며 같은 인물이 나오는 문장을 찾는다."
+    },
+    {
+     "step": "'않았다·못했다' 표지를 보고 원문과 같은 쪽인지 가른다 — but 뒤까지 읽어 방향을 맞댄다.",
+     "on_fail": "겹친 낱말에 끌리면 낱말보다 긍정·부정 방향을 먼저 대 본다."
+    },
+    {
+     "step": "원문에서 실제로 한 일인지 마음속 일인지 가른다 — 말한 사람과 바란 사람을 가른다.",
+     "on_fail": "바람·생각 표현이 있으면 그 뒤 장면에서 실제로 했는지 다시 찾는다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-FACT"
+  },
+  {
+   "item_id": "M2706#45",
+   "field": "choice_analysis",
+   "value": [
+    {
+     "n": 1,
+     "trap": "차례 거꾸로 놓기",
+     "verdict": "distractor",
+     "lure_quote": "She took off her headphones and followed the music through the park.",
+     "why_tempting": "헤드폰을 벗는 장면과 섞여 시점이 헷갈린다.",
+     "how_to_reject": "귀갓길에 헤드폰으로 음악을 들었다는 문장에 대면 같다."
+    },
+    {
+     "n": 2,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "lure_quote": "but when she sat, the woman stopped playing",
+     "why_tempting": "but 뒤 사건 때문에 기쁨이 지워진 것처럼 보인다.",
+     "how_to_reject": "but 앞절에서 다시 음악을 들어 기뻤다는 원문과 같다."
+    },
+    {
+     "n": 3,
+     "trap": "한 성분 바꾸기",
+     "verdict": "distractor",
+     "lure_quote": "I hope to see you again tomorrow.",
+     "why_tempting": "약속한 사람이 노부인처럼 보인다.",
+     "how_to_reject": "매일 만나기로 약속한 주어가 Sally라 같다."
+    },
+    {
+     "n": 4,
+     "verdict": "correct",
+     "why_correct": "선지 ④ 'Beatrice는 Sally의 음악적 재능을 칭찬했다' 에서 어긋나는 성분은 술어 '칭찬했다' 다. (C)의 'Beatrice had said, “You just have no musical talent.”' 이 말한 사람을 Beatrice 로, 화제를 musical talent(음악적 재능)로 선지와 같게 두고 그 내용을 have no 로 적는다 — 재능이 없다는 선언이므로 '칭찬했다' 와 정반대다. 재능을 두둔하는 말은 같은 단락에 한 번 더 나오지만 'The old woman winked, handed the violin to Sally, and said, “You don’t need talent to enjoy playing.”' 이라 화자가 노부인이고, 내용도 재능이 필요 없다는 것이지 재능을 칭찬한 것이 아니다.",
+     "confirmed_at": {
+      "note": "talent 라는 낱말과 Beatrice 라는 이름이 지문에 그대로 있어, 이름과 낱말만 맞춰 보면 대조가 끝난 것처럼 느껴진다.",
+      "sentence_index": [
+       18
+      ]
+     }
+    },
+    {
+     "n": 5,
+     "trap": "방향·극성 뒤집기",
+     "verdict": "distractor",
+     "lure_quote": "I just started last year, but I always wanted to learn",
+     "why_tempting": "but 앞 말 때문에 반대로 읽힌다.",
+     "how_to_reject": "but 뒤 항상 배우고 싶었다는 말에 대면 같다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-FACT"
+  },
+  {
+   "item_id": "type-report:X-FACT",
+   "field": "recurring_traps",
+   "value": [
+    {
+     "trap": "한 성분 바꾸기",
+     "count": 30,
+     "signature": "행위자나 대상을 같은 장면의 다른 인물로 바꾼다. 바뀐 행위자를 원문 장면에 대면 갈린다."
+    },
+    {
+     "trap": "겉모양으로 낚기",
+     "count": 26,
+     "signature": "원문 낱말을 그대로 겹쳐 참·거짓 판단을 흐린다. 낱말보다 누가 무엇을 했는지 대 본다."
+    },
+    {
+     "trap": "차례 거꾸로 놓기",
+     "count": 24,
+     "signature": "단락 순서와 사건 시점을 엇갈려 앞 장면의 일을 뒤 장면에 붙인다. 그 선지가 가리키는 장면을 찾아 댄다."
+    },
+    {
+     "trap": "부분을 전체로 올리기",
+     "count": 14,
+     "signature": "한 장면의 일부만 말하거나 범위를 넓혀 말한다. 선지 한정어를 원문 한정과 맞댄다."
+    },
+    {
+     "trap": "방향·극성 뒤집기",
+     "count": 7,
+     "signature": "않았다·못했다 표지 하나로 사건의 극성을 뒤집는다. 원문과 같은 쪽인지 먼저 가른다."
+    },
+    {
+     "trap": "받을 말 없이 잇기",
+     "count": 6,
+     "signature": "대명사가 가리키는 인물을 흐린다. 선지가 가리키는 대상이 원문에 먼저 나왔는지 본다."
+    },
+    {
+     "trap": "기타",
+     "count": 1,
+     "signature": "한 번만 나온 그 밖의 함정이다."
+    }
+   ],
+   "basis": "원장 v2.2 오답 갈래 · 걸음 말로 고침(INBOX 18:15 ⓑ#7) — X-FACT"
+  }
+ ]
+}

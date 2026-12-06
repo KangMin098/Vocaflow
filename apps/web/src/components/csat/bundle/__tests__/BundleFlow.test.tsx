@@ -268,7 +268,7 @@ describe('기출 묶음 — 키보드만으로 완주', () => {
     await press('bundle-contrast-map-s0')
     expect(q('bundle-contrast-reveal')!.dataset.hit).toBe('true')
     expect(q('bundle-lure-how')!.textContent).toContain('주체를 뒤집었다')
-    expect(q('bundle-trap-name')!.textContent).toBe('주체 역전')
+    expect(q('bundle-trap-name')!.textContent).toBe('한 성분 바꾸기')
     // 한 번에 한 장면: 고른 오답(④) 어긋남만 크게 — 근거 · 정답 · 다른 오답은 아직 없다
     expect(q('bundle-lure-scene-4')!.dataset.size).toBe('big')
     expect(q('bundle-transform')).toBeNull()
@@ -286,7 +286,7 @@ describe('기출 묶음 — 키보드만으로 완주', () => {
     await until('bundle-take')
     await press('bundle-take-piece-바라는 일')
     await press('bundle-take-piece-시키는 행동')
-    expect(q('bundle-take-cases')!.querySelector('[data-k="trap"]')!.textContent).toContain('주체를 뒤집었다 (주체 역전)')
+    expect(q('bundle-take-cases')!.querySelector('[data-k="trap"]')!.textContent).toContain('주체를 뒤집었다 (한 성분 바꾸기)')
     await press('bundle-take-save')
     expect(store.formulas[0]).toMatchObject({ sources: ['2026#18', 'M2609#18'], cases: { 'M2609#18': '좌석 부족은 원인이다' } })
     await press('bundle-take-next')
