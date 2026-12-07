@@ -62,19 +62,26 @@ function AdultDialog({ profiles, onClose, onSelect, onCreate, reason, guardian }
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState('')
   const [consent, setConsent] = useState(false)
-  useEffect(() => { const element = dialog.current; element?.showModal(); return () => { element?.close() } }, [])
+  const sending = useRef(false)
+  const mounted = useRef(true)
+  useEffect(() => { mounted.current = true; const element = dialog.current; element?.showModal(); return () => { mounted.current = false; element?.close() } }, [])
   async function create() {
-    if (!name.trim()) return
+    if (sending.current || !name.trim() || name.trim().length > 20 || (onCreate && !consent)) return
     if (!onCreate) { setPreview({ id: 'preview', name: name.trim(), avatar }); return }
-    setSaving(true); setError('')
-    try { await onCreate({ name: name.trim(), avatar, guardianConsent: consent }); onClose() } catch { setError('저장하지 못했어요. 다시 시도해 주세요.') } finally { setSaving(false) }
+    sending.current = true; setSaving(true); setError('')
+    try { await onCreate({ name: name.trim(), avatar, guardianConsent: consent }); if (mounted.current) onClose() }
+    catch { if (mounted.current) setError('저장하지 못했어요. 다시 시도해 주세요.') }
+    finally { sending.current = false; if (mounted.current) setSaving(false) }
   }
   async function select(profile: KidsProfile) {
+    if (sending.current) return
     if (!onSelect) { setPreview(profile); return }
-    setSaving(true); setError('')
-    try { await onSelect(profile); onClose() } catch { setError('프로필을 선택하지 못했어요. 다시 시도해 주세요.') } finally { setSaving(false) }
+    sending.current = true; setSaving(true); setError('')
+    try { await onSelect(profile); if (mounted.current) onClose() }
+    catch { if (mounted.current) setError('프로필을 선택하지 못했어요. 다시 시도해 주세요.') }
+    finally { sending.current = false; if (mounted.current) setSaving(false) }
   }
-  return <dialog ref={dialog} className="kids-adult-dialog" onCancel={onClose}>
+  return <dialog ref={dialog} className="kids-adult-dialog" aria-busy={saving} onCancel={onClose}>
     <button className="kids-button kids-dialog-close" aria-label="닫기" onClick={onClose}><X /></button>
     <h2>보호자 안내</h2>
     <PlayDeviceSetup sampleAudio="/kids/media/curriculum/welcome.wav" />
@@ -86,9 +93,9 @@ function AdultDialog({ profiles, onClose, onSelect, onCreate, reason, guardian }
     {!onCreate && <p>프로필 연결 전 미리보기입니다. 이름과 얼굴은 저장되지 않습니다.</p>}
     {!onCreate && <div className="kids-tools"><Link href={`/login?next=${encodeURIComponent(PLAY_APP_PATH)}`} className="kids-button">보호자 로그인</Link><Link href={`/signup?next=${encodeURIComponent(PLAY_APP_PATH)}`} className="kids-button">보호자 가입</Link></div>}
     <form onSubmit={event => { event.preventDefault(); void create() }}>
-      <label>부를 이름<input value={name} maxLength={20} autoComplete="off" onChange={event => setName(event.target.value)} required /></label>
-      <fieldset><legend>얼굴 고르기</legend><div className="kids-tools">{(['seed', 'shell', 'leaf'] as const).map(value => <button key={value} type="button" className="kids-button" aria-label={value === 'seed' ? '씨앗' : value === 'shell' ? '조개' : '나뭇잎'} aria-pressed={avatar === value} onClick={() => setAvatar(value)}>{value === 'seed' ? <Sprout /> : value === 'shell' ? <Star /> : <Leaf />}</button>)}</div></fieldset>
-      {onCreate && <label className="kids-consent"><input type="checkbox" checked={consent} onChange={event => setConsent(event.target.checked)} required />저는 아이의 보호자이며, 이름·선택한 얼굴·코스 위치를 이 계정에 저장하는 데 동의합니다.</label>}
+      <label>부를 이름<input value={name} disabled={saving} maxLength={20} autoComplete="off" onChange={event => setName(event.target.value)} required /></label>
+      <fieldset disabled={saving}><legend>얼굴 고르기</legend><div className="kids-tools">{(['seed', 'shell', 'leaf'] as const).map(value => <button key={value} type="button" disabled={saving} className="kids-button" aria-label={value === 'seed' ? '씨앗' : value === 'shell' ? '조개' : '나뭇잎'} aria-pressed={avatar === value} onClick={() => setAvatar(value)}>{value === 'seed' ? <Sprout /> : value === 'shell' ? <Star /> : <Leaf />}</button>)}</div></fieldset>
+      {onCreate && <label className="kids-consent"><input type="checkbox" disabled={saving} checked={consent} onChange={event => setConsent(event.target.checked)} required />저는 아이의 보호자이며, 이름·선택한 얼굴·코스 위치를 이 계정에 저장하는 데 동의합니다.</label>}
       <button className="kids-adult-submit" disabled={saving || (!!onCreate && !consent)}>{onCreate ? '프로필 만들기' : '미리보기'}</button>
     </form>
     {preview && <p role="status">{preview.name}의 얼굴을 골랐어요. 이 미리보기는 저장되지 않습니다.</p>}

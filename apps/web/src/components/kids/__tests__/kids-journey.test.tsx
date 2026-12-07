@@ -49,6 +49,17 @@ function gateSequence() {
   return instruction.replace(' 순서로 눌러 주세요.', '').split(', ').map(word => words.indexOf(word))
 }
 async function enterSequence(sequence: number[]) { for (const number of sequence) await click(`숫자 ${number}`) }
+async function openAdult() { await click('보호자 안내'); await enterSequence(gateSequence()) }
+async function fillProfile(consent = true) {
+  await act(async () => {
+    const input = host.querySelector<HTMLInputElement>('.kids-adult-dialog input[autocomplete="off"]')!
+    Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!.call(input, ' 새싹 ')
+    input.dispatchEvent(new Event('input', { bubbles: true }))
+  })
+  if (consent) await act(async () => host.querySelector<HTMLInputElement>('.kids-consent input')!.click())
+}
+function submitProfile() { host.querySelector('.kids-adult-dialog form')!.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true })) }
+function profileButton(name: string) { return [...host.querySelectorAll<HTMLButtonElement>('.kids-profile-list button')].find(button => button.textContent === name)! }
 
 beforeEach(() => {
   vi.clearAllMocks()
@@ -59,6 +70,94 @@ beforeEach(() => {
 afterEach(async () => { if (root) await act(async () => root?.unmount()); root = null; host?.remove(); vi.restoreAllMocks(); vi.useRealTimers() })
 
 describe('Kids island journey', () => {
+  it('sends one profile creation for batched submits and freezes its fields until acknowledgement', async () => {
+    let finish!: () => void
+    const create = vi.fn(() => new Promise<void>(resolve => { finish = resolve }))
+    const select = vi.fn()
+    await render(<KidsHome availability={availability} profiles={profiles} onCreateProfile={create} onSelectProfile={select} />)
+    await openAdult(); await fillProfile()
+    act(() => { submitProfile(); submitProfile(); profileButton('바다').click() })
+    expect(create).toHaveBeenCalledOnce()
+    expect(select).not.toHaveBeenCalled()
+    expect(create).toHaveBeenCalledWith({ name: '새싹', avatar: 'seed', guardianConsent: true })
+    expect(host.querySelector<HTMLInputElement>('.kids-adult-dialog input[autocomplete="off"]')!.disabled).toBe(true)
+    expect(host.querySelector<HTMLInputElement>('.kids-consent input')!.disabled).toBe(true)
+    expect((control('조개') as HTMLButtonElement).disabled).toBe(true)
+    await act(async () => finish())
+    expect(host.querySelector('.kids-adult-dialog')).toBeNull()
+  })
+
+  it('does not send a creation without consent even if a form event bypasses browser validation', async () => {
+    const create = vi.fn()
+    await render(<KidsHome availability={availability} onCreateProfile={create} />)
+    await openAdult(); await fillProfile(false)
+    act(() => submitProfile())
+    expect(create).not.toHaveBeenCalled()
+    expect(host.querySelector('.kids-adult-dialog')).not.toBeNull()
+  })
+
+  it('serializes competing profile selection and creation before React renders', async () => {
+    let finish!: () => void
+    const select = vi.fn(() => new Promise<void>(resolve => { finish = resolve }))
+    const create = vi.fn()
+    await render(<KidsHome availability={availability} profiles={profiles} onSelectProfile={select} onCreateProfile={create} />)
+    await openAdult(); await fillProfile()
+    act(() => { profileButton('나무').click(); profileButton('바다').click(); submitProfile() })
+    expect(select).toHaveBeenCalledOnce()
+    expect(select).toHaveBeenCalledWith(profiles[0])
+    expect(create).not.toHaveBeenCalled()
+    await act(async () => finish())
+  })
+
+  it('allows one retry after creation fails and keeps the entered profile', async () => {
+    const create = vi.fn().mockRejectedValueOnce(new Error('offline')).mockResolvedValue(undefined)
+    await render(<KidsHome availability={availability} onCreateProfile={create} />)
+    await openAdult(); await fillProfile()
+    await act(async () => submitProfile())
+    expect(host.querySelector('[role="alert"]')?.textContent).toContain('저장하지 못했어요')
+    expect(host.querySelector<HTMLInputElement>('.kids-adult-dialog input[autocomplete="off"]')!.disabled).toBe(false)
+    await act(async () => submitProfile())
+    expect(create).toHaveBeenCalledTimes(2)
+    expect(create.mock.calls[1]).toEqual(create.mock.calls[0])
+    expect(host.querySelector('.kids-adult-dialog')).toBeNull()
+  })
+
+  it.each(['resolve', 'reject'] as const)('ignores an old dialog creation response after close and reopen: %s', async outcome => {
+    let finish!: () => void
+    let reject!: (reason: Error) => void
+    const create = vi.fn(() => new Promise<void>((resolve, fail) => { finish = resolve; reject = fail }))
+    await render(<KidsHome availability={availability} onCreateProfile={create} />)
+    await openAdult(); await fillProfile(); await act(async () => submitProfile())
+    await click('보호자 안내 닫기'); await openAdult()
+    await act(async () => outcome === 'resolve' ? finish() : reject(new Error('old response')))
+    expect(host.querySelector('.kids-adult-dialog')).not.toBeNull()
+    expect(host.querySelector('[role="alert"]')).toBeNull()
+    expect(host.querySelector<HTMLInputElement>('.kids-adult-dialog input[autocomplete="off"]')!.value).toBe('')
+  })
+
+  it.each(['resolve', 'reject'] as const)('ignores an old dialog selection response after close and reopen: %s', async outcome => {
+    let finish!: () => void
+    let reject!: (reason: Error) => void
+    const select = vi.fn(() => new Promise<void>((resolve, fail) => { finish = resolve; reject = fail }))
+    await render(<React.StrictMode><KidsHome availability={availability} profiles={profiles} onSelectProfile={select} /></React.StrictMode>)
+    await openAdult(); await act(async () => profileButton('바다').click())
+    await click('보호자 안내 닫기'); await openAdult()
+    await act(async () => outcome === 'resolve' ? finish() : reject(new Error('old response')))
+    expect(host.querySelector('.kids-adult-dialog')).not.toBeNull()
+    expect(host.querySelector('[role="alert"]')).toBeNull()
+    expect(profileButton('나무').disabled).toBe(false)
+  })
+
+  it('keeps selection available after a rejected profile request', async () => {
+    const select = vi.fn().mockRejectedValueOnce(new Error('offline')).mockResolvedValue(undefined)
+    await render(<KidsHome availability={availability} profiles={profiles} onSelectProfile={select} />)
+    await openAdult(); await act(async () => profileButton('바다').click())
+    expect(host.querySelector('[role="alert"]')?.textContent).toContain('선택하지 못했어요')
+    await act(async () => profileButton('바다').click())
+    expect(select.mock.calls).toEqual([[profiles[1]], [profiles[1]]])
+    expect(host.querySelector('.kids-adult-dialog')).toBeNull()
+  })
+
   it('shows playback only for the exact instruction source and clears it on end or other audio', async () => {
     const distinct = { ...course, activities: course.activities.map(activity => ({ ...activity, instructionAudio: `/instruction-${activity.id}.wav` })) }
     await render(<KidsJourney course={distinct} cursor={1} known play={mocks.play} playingAudio="/instruction-repeat.wav" />)
