@@ -16,6 +16,7 @@ type Scene = { kind: 'home' | 'book' | 'book-save' | 'repeat' | 'trace' | 'atlas
 interface FixtureState { quizzes: Quiz[]; events: { type: string; payload: unknown }[]; audioPlayed: string[]; audioFailed: string[]; media: HTMLMediaElement[]; audioErrors: { path: string; name: string; code: number | null }[]; mount: (scene: Scene) => void }
 declare global { interface Window { kidsCurriculumFixture: FixtureState; releaseBookSave?: () => void } }
 const fixture = window.kidsCurriculumFixture
+const libraryPositions = new Map<string, number>()
 fixture.media = []; fixture.audioErrors = []
 // Observe the real browser decoder/play result; do not replace audio with a fake successful promise.
 const nativePlay = HTMLMediaElement.prototype.play
@@ -47,7 +48,11 @@ function SceneView({ scene }: { scene: Scene }) {
     return { correct: !rejected, state: { fixtureOnly: true } }
   }} />
   const course = KIDS_COURSES.find(item => item.id === `${scene.unit ?? 'colors'}-v0-01`)!
-  if (scene.kind === 'home') return <KidsHome availability={{ course, reason: 'ready' }} profiles={[{ id: 'fixture-child', name: '검증', avatar: 'seed' }]} selectedProfileId="fixture-child" initialProgress={0} />
+  if (scene.kind === 'home') return <KidsHome availability={{ course, reason: 'ready' }} profiles={[{ id: 'fixture-child', name: '검증', avatar: 'seed' }]} selectedProfileId="fixture-child" initialProgress={0} library={scene.variant ? [0, 1, 5, 10, 15].map(index => KIDS_COURSES[index]).map(item => ({
+    courseId: item.id, revision: item.revision, activity: item.activities.find(activity => activity.kind === 'book')!,
+    onBegin: async () => { fixture.events.push({ type: 'library-begin', payload: item.id }); return { readId: `fixture-${item.id}`, pageIndex: libraryPositions.get(item.id) ?? 0 } },
+    onPage: async (readId, page) => { libraryPositions.set(item.id, Math.min(4, page + 1)); fixture.events.push({ type: 'library-page', payload: { courseId: item.id, readId, page } }) },
+  })) : undefined} />
   if (scene.kind === 'player') return <KidsCoursePlayer course={course} initialProgress={0} onProgress={async index => { fixture.events.push({ type: 'activity-saved', payload: index }) }} />
   if (scene.kind === 'complete') return <KidsComplete course={course} />
   const activity = scene.kind === 'trace'

@@ -20,20 +20,34 @@ export interface KidsDictionarySource {
 
 /** Both query-side restriction and result-side assertion are intentional. NULL is not approved. */
 export async function selectSafeCourse(source: KidsDictionarySource, courses: readonly KidsCourse[]): Promise<KidsAvailability> {
-  if (courses.length === 0) return { course: null, reason: 'content_pending' }
+  const result = await selectSafeCourses(source, courses)
+  return { course: result.courses[0] ?? null, reason: result.reason }
+}
+
+async function selectSafeCourses(source: KidsDictionarySource, courses: readonly KidsCourse[]): Promise<{ courses: KidsCourse[]; reason: KidsAvailability['reason'] }> {
+  if (courses.length === 0) return { courses: [], reason: 'content_pending' }
   const candidates = [...new Set(courses.flatMap(course => course.activities.flatMap(activityWords).map(word => word.word)))]
   try {
     const core = await source.from('dictionary_kid_core').select('word').eq('kid_v_level', 0).in('word', candidates)
-    if (core.error || !core.data) return { course: null, reason: 'source_unavailable' }
+    if (core.error || !core.data) return { courses: [], reason: 'source_unavailable' }
     const dictionary = await source.from('shared_dictionary').select('word, kid_safe').eq('kid_safe', true).in('word', core.data.map(row => row.word))
-    if (dictionary.error || !dictionary.data) return { course: null, reason: 'source_unavailable' }
+    if (dictionary.error || !dictionary.data) return { courses: [], reason: 'source_unavailable' }
     const coreWords = new Set(core.data.map(row => row.word))
     const safeWords = new Set(dictionary.data.filter(row => row.kid_safe === true && coreWords.has(row.word)).map(row => row.word))
-    const course = courses.find(candidate => isCourseReady(candidate, safeWords)) ?? null
-    return { course, reason: course ? 'ready' : 'content_pending' }
+    const ready = courses.filter(candidate => isCourseReady(candidate, safeWords))
+    return { courses: ready, reason: ready.length ? 'ready' : 'content_pending' }
   } catch {
-    return { course: null, reason: 'source_unavailable' }
+    return { courses: [], reason: 'source_unavailable' }
   }
+}
+
+/** A shelf uses the same live approval/media gate in two batched dictionary reads. */
+export async function loadKidsCourses(courseIds: readonly string[]): Promise<KidsCourse[]> {
+  const requested = new Set(courseIds)
+  const candidates = KIDS_COURSES.filter(course => requested.has(course.id) && courseAssets(course).every(asset => isKidsAsset(asset) && existsSync(join(process.cwd(), 'public', asset))))
+  if (!candidates.length) return []
+  try { return (await selectSafeCourses(await createClient() as unknown as KidsDictionarySource, candidates)).courses }
+  catch { return [] }
 }
 
 export async function loadKidsCourse(courseId?: string): Promise<KidsAvailability> {

@@ -11,6 +11,7 @@ export interface KidsHomeDockProps {
   onAdult: () => void
   rewardsEnabled: boolean
   bookDisabled?: boolean
+  libraryCover?: string
 }
 
 /** An illustration of the room destination, not a projection of owned furniture. */
@@ -34,12 +35,12 @@ function RoomMiniature() {
   </svg>
 }
 
-export function KidsHomeDock({ course, onBook, onRoom, onAdult, rewardsEnabled, bookDisabled = false }: KidsHomeDockProps) {
+export function KidsHomeDock({ course, onBook, onRoom, onAdult, rewardsEnabled, bookDisabled = false, libraryCover }: KidsHomeDockProps) {
   const book = course?.activities.find(activity => activity.kind === 'book')
-  const cover = book?.kind === 'book' ? book.pages[0]?.image : undefined
+  const cover = (book?.kind === 'book' ? book.pages[0]?.image : undefined) ?? libraryCover
   const [failedCover, setFailedCover] = useState<string | null>(null)
   return <nav className="kids-home-dock kids-home-nav" aria-label="섬에서 더 놀기">
-    <button type="button" className="kids-button kids-home-dock-button kids-home-dock-book" aria-label="그림책 다시 읽기" disabled={!cover || bookDisabled} onClick={onBook}>
+    <button type="button" className="kids-button kids-home-dock-button kids-home-dock-book" aria-label={libraryCover ? '그림책 도서관 열기' : '그림책 다시 읽기'} disabled={!cover || bookDisabled} onClick={onBook}>
       <span className="kids-home-dock-book-object" aria-hidden="true">
         <span className="kids-home-dock-pages" />
         <span className="kids-home-dock-cover">
