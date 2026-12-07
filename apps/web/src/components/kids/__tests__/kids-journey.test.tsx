@@ -1,0 +1,217 @@
+// apps/web/src/components/kids/__tests__/kids-journey.test.tsx
+// @vitest-environment happy-dom
+import React, { act } from 'react'
+import { createRoot, type Root } from 'react-dom/client'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { KidsComplete, KidsHome } from '../KidsApp'
+import { journeyState, KidsHoldExit } from '../KidsJourney'
+import type { KidsCourse, KidsWord } from '../contracts'
+
+const mocks = vi.hoisted(() => ({ play: vi.fn(), stop: vi.fn(), track: vi.fn() }))
+vi.mock('../useKidsAudio', () => ({ useKidsAudio: () => ({ ...mocks, failed: false, playing: false }) }))
+vi.mock('@/lib/analytics/client', () => ({ track: mocks.track }))
+vi.mock('next/image', () => ({ default: ({ src, alt, className }: React.ImgHTMLAttributes<HTMLImageElement>) => React.createElement('img', { src, alt: alt ?? '', className }) }))
+vi.mock('next/link', () => ({ default: ({ children, ...props }: React.AnchorHTMLAttributes<HTMLAnchorElement>) => <a {...props}>{children}</a> }))
+
+const audio = '/kids/media/test/audio.mp3'
+const sun: KidsWord = { word: 'sun', ko: '해', kind: 'shape', value: 'sun', audio }
+const moon: KidsWord = { word: 'moon', ko: '달', kind: 'shape', value: 'moon', audio }
+const base = { instruction: '소리를 들어요', instructionAudio: audio }
+const course: KidsCourse = {
+  id: 'test-only', revision: '1', title: 'Test only', welcomeAudio: audio, completeAudio: audio,
+  activities: [
+    { ...base, id: 'listen', kind: 'listen', target: sun, choices: [sun, moon] },
+    { ...base, id: 'trace', kind: 'trace', letter: 'S', letterAudio: audio },
+    { ...base, id: 'initial', kind: 'initial', target: sun, answer: 'S', choices: [{ letter: 'M', audio }, { letter: 'S', audio }] },
+    { ...base, id: 'repeat', kind: 'repeat', target: sun },
+    { ...base, id: 'book', kind: 'book', pages: [{ image: '/kids/media/test/sun.svg', imageAlt: '해', audio, words: [sun], hotspots: [{ wordIndex: 0, x: 50, y: 50 }] }] },
+  ],
+}
+const profiles = [{ id: 'leaf-child', name: '나무', avatar: 'leaf' as const }, { id: 'shell-child', name: '바다', avatar: 'shell' as const }]
+const availability = { course, reason: 'ready' as const }
+const words = ['영', '하나', '둘', '셋', '넷', '다섯', '여섯', '일곱', '여덟', '아홉']
+let root: Root | null = null
+let host: HTMLDivElement
+Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true })
+
+async function render(node: React.ReactNode) {
+  if (!root) { host = document.createElement('div'); document.body.append(host); root = createRoot(host) }
+  await act(async () => root?.render(node))
+}
+function control(label: string) {
+  const item = [...host.querySelectorAll<HTMLElement>('button,a')].find(element => element.getAttribute('aria-label') === label)
+  if (!item) throw new Error(`Missing control: ${label}`)
+  return item
+}
+async function click(label: string) { await act(async () => control(label).click()) }
+function gateSequence() {
+  const instruction = host.querySelector('[data-testid="kids-gate-instruction"]')?.textContent ?? ''
+  return instruction.replace(' 순서로 눌러 주세요.', '').split(', ').map(word => words.indexOf(word))
+}
+async function enterSequence(sequence: number[]) { for (const number of sequence) await click(`숫자 ${number}`) }
+
+beforeEach(() => {
+  vi.clearAllMocks()
+  sessionStorage.clear()
+  vi.spyOn(HTMLDialogElement.prototype, 'showModal').mockImplementation(function (this: HTMLDialogElement) { this.setAttribute('open', '') })
+  vi.spyOn(HTMLDialogElement.prototype, 'close').mockImplementation(function (this: HTMLDialogElement) { this.removeAttribute('open') })
+})
+afterEach(async () => { if (root) await act(async () => root?.unmount()); root = null; host?.remove(); vi.restoreAllMocks(); vi.useRealTimers() })
+
+describe('Kids island journey', () => {
+  it('derives a fixed course-completion reward only from a valid completed cursor', () => {
+    expect(journeyState(course, 4)).toMatchObject({ complete: false, stars: 0 })
+    expect(journeyState(course, 5)).toMatchObject({ complete: true, stars: 3 })
+    for (const index of [undefined, -1, 6, 4.5, NaN]) expect(journeyState(course, index)).toMatchObject({ known: false, complete: false, stars: 0 })
+    expect(journeyState(null, 5).stars).toBe(0)
+  })
+
+  it('shows actual activity positions and the selected saved face, updating without stale progress', async () => {
+    await render(<KidsHome availability={availability} profiles={profiles} selectedProfileId="leaf-child" initialProgress={2} />)
+    expect(host.querySelectorAll('.kids-journey-stop')).toHaveLength(5)
+    expect(host.querySelectorAll('.kids-journey-stop[data-state="done"]')).toHaveLength(2)
+    expect(host.querySelectorAll('[aria-current="step"]')).toHaveLength(1)
+    expect(host.querySelector('.kids-profile .kids-avatar')?.getAttribute('data-avatar')).toBe('leaf')
+    expect(control('오늘 코스 이어하기').getAttribute('href')).toBe('/kids/course')
+    await render(<KidsHome availability={availability} profiles={profiles} selectedProfileId="shell-child" initialProgress={0} />)
+    expect(host.querySelectorAll('.kids-journey-stop[data-state="done"]')).toHaveLength(0)
+    expect(host.querySelector('.kids-profile .kids-avatar')?.getAttribute('data-avatar')).toBe('shell')
+    expect(control('오늘 코스 시작')).toBeTruthy()
+  })
+
+  it('does not promote another tab-local session into an account reward or start permission', async () => {
+    sessionStorage.setItem('vocaflow-kids-session-v1', JSON.stringify({ courseId: course.id, revision: course.revision, index: 5, attempts: Array(5).fill({}) }))
+    await render(<KidsHome availability={availability} />)
+    expect(host.querySelector('.kids-reward-stars')?.getAttribute('data-earned')).toBe('0')
+    expect(host.querySelector('a[href="/kids/course"]')).toBeNull()
+    expect((control('그림책 다시 읽기') as HTMLButtonElement).disabled).toBe(false)
+  })
+
+  it('requires the local word-number gate before revealing guardian controls', async () => {
+    const select = vi.fn()
+    await render(<KidsHome availability={availability} profiles={profiles} selectedProfileId="leaf-child" initialProgress={0} onSelectProfile={select} />)
+    await click('보호자 안내')
+    expect(host.querySelector('h2')?.textContent).toBe('보호자 확인')
+    expect(host.querySelector('a[href^="/login"]')).toBeNull()
+    expect(host.querySelector('.kids-profile-list')).toBeNull()
+    const sequence = gateSequence()
+    expect(sequence).toHaveLength(3)
+    expect(sequence.every(number => number >= 0 && number <= 9)).toBe(true)
+    await enterSequence([(sequence[0] + 1) % 10, sequence[1], sequence[2]])
+    expect(host.querySelector('h2')?.textContent).toBe('보호자 확인')
+    expect(select).not.toHaveBeenCalled()
+    await enterSequence(sequence)
+    expect(host.querySelector('h2')?.textContent).toBe('보호자 안내')
+    const child = [...host.querySelectorAll<HTMLButtonElement>('.kids-profile-list button')].find(button => button.textContent === '바다')!
+    await act(async () => child.click())
+    expect(select).toHaveBeenCalledWith(profiles[1])
+  })
+
+  it('replays a completed book without changing progress, storing inventory or adding stars', async () => {
+    const storage = vi.spyOn(Storage.prototype, 'setItem')
+    await render(<KidsHome availability={availability} initialProgress={5} />)
+    await click('그림책 다시 읽기')
+    expect(host.querySelector('dialog[aria-label="그림책 다시 읽기"]')).not.toBeNull()
+    await click('sun 듣기')
+    expect(mocks.play).toHaveBeenCalledWith(audio)
+    await click('다음 활동')
+    expect(host.querySelector('dialog[aria-label="그림책 다시 읽기"]')).toBeNull()
+    expect(host.querySelector('.kids-reward-stars')?.getAttribute('data-earned')).toBe('3')
+    expect(storage).not.toHaveBeenCalled()
+    expect(mocks.track).not.toHaveBeenCalledWith(expect.objectContaining({ props: expect.objectContaining({ action: 'advance' }) }))
+  })
+
+  it('shows a room preview with the same completion stars and no spending controls', async () => {
+    await render(<KidsHome availability={availability} initialProgress={3} />)
+    await click('핍의 방 미리보기')
+    expect(host.querySelector('.kids-room-dialog .kids-reward-stars')?.getAttribute('data-earned')).toBe('0')
+    expect(host.querySelectorAll('.kids-room-dialog button')).toHaveLength(1)
+    await click('방 닫기')
+    await render(<KidsHome availability={availability} initialProgress={5} />)
+    await click('핍의 방 미리보기')
+    expect(host.querySelector('.kids-room-dialog .kids-reward-stars')?.getAttribute('data-earned')).toBe('3')
+  })
+
+  it('allows safe book replay before course completion without advancing the current activity', async () => {
+    const storage = vi.spyOn(Storage.prototype, 'setItem')
+    await render(<KidsHome availability={availability} initialProgress={2} />)
+    await click('그림책 다시 읽기')
+    await click('다음 활동')
+    expect(host.querySelector('dialog[aria-label="그림책 다시 읽기"]')).toBeNull()
+    expect(host.querySelectorAll('.kids-journey-stop[data-state="done"]')).toHaveLength(2)
+    expect(host.querySelector('.kids-reward-stars')?.getAttribute('data-earned')).toBe('0')
+    expect(storage).not.toHaveBeenCalled()
+  })
+
+  it('requires an 800ms pointer hold and cancels short or abandoned presses', async () => {
+    vi.useFakeTimers()
+    const open = vi.fn()
+    await render(<KidsHoldExit onOpen={open} />)
+    const button = control('코스 나가기 확인')
+    const pointer = (type: string) => act(() => { button.dispatchEvent(new PointerEvent(type, { bubbles: true, button: 0 })) })
+    pointer('pointerdown'); act(() => vi.advanceTimersByTime(400)); pointer('pointerup')
+    act(() => vi.advanceTimersByTime(800)); expect(open).not.toHaveBeenCalled()
+    pointer('pointerdown'); act(() => vi.advanceTimersByTime(799)); expect(open).not.toHaveBeenCalled()
+    act(() => vi.advanceTimersByTime(1)); expect(open).toHaveBeenCalledOnce()
+  })
+
+  it('supports Space hold, Enter confirmation and assistive click without a pointer', async () => {
+    vi.useFakeTimers()
+    const open = vi.fn()
+    await render(<KidsHoldExit onOpen={open} />)
+    const button = control('코스 나가기 확인')
+    act(() => { button.dispatchEvent(new KeyboardEvent('keydown', { key: ' ', bubbles: true })) })
+    act(() => vi.advanceTimersByTime(800))
+    expect(open).toHaveBeenCalledTimes(1)
+    act(() => { button.dispatchEvent(new KeyboardEvent('keyup', { key: ' ', bubbles: true })) })
+    act(() => { button.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true })) })
+    expect(open).toHaveBeenCalledTimes(2)
+    await click('코스 나가기 확인')
+    expect(open).toHaveBeenCalledTimes(3)
+  })
+
+  it('keeps a captured hold through boundary and focus events after an Enter confirmation', async () => {
+    vi.useFakeTimers()
+    const open = vi.fn()
+    await render(<KidsHoldExit onOpen={open} />)
+    const button = control('코스 나가기 확인')
+    Object.assign(button, { setPointerCapture: vi.fn(), hasPointerCapture: () => true })
+    vi.spyOn(button, 'getBoundingClientRect').mockReturnValue({ left: 10, right: 110, top: 10, bottom: 110 } as DOMRect)
+    act(() => { button.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true })) })
+    open.mockClear()
+    act(() => {
+      button.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, button: 0, pointerId: 7, clientX: 50, clientY: 50 }))
+      button.dispatchEvent(new PointerEvent('pointerout', { bubbles: true, pointerId: 7, clientX: 50, clientY: 50 }))
+      button.dispatchEvent(new FocusEvent('focusout', { bubbles: true }))
+      button.dispatchEvent(new PointerEvent('pointermove', { bubbles: true, pointerId: 7, clientX: 60, clientY: 60 }))
+      vi.advanceTimersByTime(850)
+      button.dispatchEvent(new PointerEvent('pointerup', { bubbles: true, pointerId: 7 }))
+    })
+    expect(open).toHaveBeenCalledOnce()
+  })
+
+  it.each(['outside', 'pointercancel', 'lostpointercapture', 'window-blur'])('cancels a captured pointer hold on %s', async reason => {
+    vi.useFakeTimers()
+    const open = vi.fn()
+    await render(<KidsHoldExit onOpen={open} />)
+    const button = control('코스 나가기 확인')
+    Object.assign(button, { setPointerCapture: vi.fn(), hasPointerCapture: () => true })
+    vi.spyOn(button, 'getBoundingClientRect').mockReturnValue({ left: 10, right: 110, top: 10, bottom: 110 } as DOMRect)
+    act(() => {
+      button.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, button: 0, pointerId: 7, clientX: 50, clientY: 50 }))
+      vi.advanceTimersByTime(400)
+      if (reason === 'window-blur') window.dispatchEvent(new Event('blur'))
+      else button.dispatchEvent(new PointerEvent(reason === 'outside' ? 'pointermove' : reason, { bubbles: true, pointerId: 7, clientX: 111, clientY: 50 }))
+      vi.advanceTimersByTime(850)
+    })
+    expect(open).not.toHaveBeenCalled()
+  })
+
+  it('renders three completion stars independently of correctness and keeps copy screen-reader only', async () => {
+    await render(<KidsComplete course={course} />)
+    expect(host.querySelectorAll('.kids-reward-stars svg[data-earned="true"]')).toHaveLength(3)
+    expect(host.querySelector('h1')?.className).toBe('kids-sr')
+    expect(host.querySelector('p')?.textContent).toContain('맞힌 개수와 관계없이')
+    expect(control('섬으로 돌아가기').getAttribute('href')).toBe('/kids')
+  })
+})

@@ -17,5 +17,6 @@ export default async function KidsPage() {
     onCreateProfile={account.signedIn ? createKidsProfile : undefined}
     onSelectProfile={account.signedIn ? selectKidsProfile : undefined}
     initialProgress={initialProgress}
+    selectedProfileId={account.selectedId}
   />
 }

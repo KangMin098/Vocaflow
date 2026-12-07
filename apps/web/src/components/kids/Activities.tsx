@@ -14,31 +14,50 @@ function Next({ onClick }: { onClick: () => void }) {
 
 function ChoiceActivity({ activity, play, onComplete }: Props & { activity: OfKind<'listen'> | OfKind<'initial'> }) {
   const [mistakes, setMistakes] = useState(0)
-  const [first, setFirst] = useState<boolean | null>(null)
+  const first = useRef<boolean | null>(null)
   const [solved, setSolved] = useState(false)
+  const solvedRef = useRef(false)
+  const [lastChoice, setLastChoice] = useState<string | null>(null)
+  const prompt = useRef<HTMLButtonElement>(null)
   const answer = activity.kind === 'listen' ? activity.target.word : activity.answer
   function choose(value: string) {
-    if (solved) return
+    if (solvedRef.current) return
     const correct = value === answer
-    if (first === null) setFirst(correct)
-    if (correct) { setSolved(true); play(activity.target.audio) }
-    else { setMistakes(count => count + 1); play(activity.instructionAudio) }
+    if (first.current === null) first.current = correct
+    setLastChoice(value)
+    if (correct) { solvedRef.current = true; setSolved(true); play(activity.target.audio) }
+    else {
+      setMistakes(count => count + 1)
+      play(activity.target.audio)
+      prompt.current?.focus({ preventScroll: true })
+    }
   }
-  return <div className="kids-choice-scene">
-    <button className="kids-prompt" aria-label={activity.kind === 'listen' ? '낱말 다시 듣기' : `${activity.target.ko} 소리 듣기`} onClick={() => play(activity.target.audio)}>
-      {activity.kind === 'listen' ? <Ear size={76} /> : <Figure word={activity.target} size={150} />}<Volume2 size={32} />
-    </button>
-    <div className="kids-choices">
-      {activity.kind === 'listen' ? activity.choices.map(word => <button key={word.word} className={`kids-answer ${mistakes >= 2 && word.word === answer ? 'kids-hint' : ''}`} aria-label={word.ko} disabled={solved} onClick={() => choose(word.word)}><Figure word={word} size={145} />{solved && word.word === answer && <Check className="kids-correct" size={38} />}</button>) : activity.choices.map(choice => <button key={choice.letter} className={`kids-answer kids-letter ${mistakes >= 2 && choice.letter === answer ? 'kids-hint' : ''}`} aria-label={`글자 ${choice.letter}`} disabled={solved} onClick={() => choose(choice.letter)}>{choice.letter}{solved && choice.letter === answer && <Check className="kids-correct" size={38} />}</button>)}
+  function choiceState(value: string) {
+    if (solved) return value === answer ? 'solved' : 'idle'
+    if (mistakes >= 2 && value === answer) return 'hint'
+    return value === lastChoice ? 'retry' : 'idle'
+  }
+  return <div className="kids-choice-scene kids-activity-board" data-state={solved ? 'solved' : mistakes ? 'retry' : 'listening'}>
+    <div className="kids-choice-orbit">
+      <button ref={prompt} className="kids-prompt" aria-label={activity.kind === 'listen' ? '낱말 다시 듣기' : `${activity.target.ko} 소리 듣기`} onClick={() => play(activity.target.audio)}>
+        <span className="kids-card-art" aria-hidden="true">{activity.kind === 'listen' ? <Ear size={76} /> : <Figure word={activity.target} size={150} />}</span><Volume2 size={32} aria-hidden="true" />
+      </button>
+      <div className="kids-choices">
+        {activity.kind === 'listen' ? activity.choices.map(word => <button key={word.word} className={`kids-answer ${mistakes >= 2 && word.word === answer ? 'kids-hint' : ''}`} data-choice-state={choiceState(word.word)} aria-label={word.ko} disabled={solved} onClick={() => choose(word.word)}><span className="kids-card-art" aria-hidden="true"><Figure word={word} size={145} /></span>{solved && word.word === answer && <Check className="kids-correct" size={38} aria-hidden="true" />}</button>) : activity.choices.map(choice => <button key={choice.letter} className={`kids-answer kids-letter ${mistakes >= 2 && choice.letter === answer ? 'kids-hint' : ''}`} data-choice-state={choiceState(choice.letter)} aria-label={`글자 ${choice.letter}`} disabled={solved} onClick={() => choose(choice.letter)}><span className="kids-card-art" aria-hidden="true">{choice.letter}</span>{solved && choice.letter === answer && <Check className="kids-correct" size={38} aria-hidden="true" />}</button>)}
+      </div>
     </div>
     <p className="kids-sr" role="status">{solved ? '찾았어요! 다음 화살표를 눌러요.' : mistakes ? '소리를 다시 듣고 골라 봐요.' : activity.instruction}</p>
-    {solved && <Next onClick={() => onComplete({ activityId: activity.id, kind: activity.kind, firstCorrect: first, assisted: mistakes >= 2 })} />}
+    <div className="kids-response-dock">{solved && <Next onClick={() => onComplete({ activityId: activity.id, kind: activity.kind, firstCorrect: first.current, assisted: mistakes >= 2 })} />}</div>
   </div>
 }
 
+// An authored guide for the currently published S activity; no guessed stroke order for other letters.
+const S_GUIDE = 'M272 70 C250 42 153 40 126 82 C84 146 260 139 270 205 C278 263 159 282 123 231'
+
 function TraceActivity({ activity, play, onComplete }: Props & { activity: OfKind<'trace'> }) {
   const [paths, setPaths] = useState<string[]>([])
-  const [cursor, setCursor] = useState({ x: 200, y: 150 })
+  const start = activity.letter === 'S' ? { x: 272, y: 70 } : { x: 200, y: 150 }
+  const [cursor, setCursor] = useState(start)
   const drawing = useRef(false)
   const hasInput = paths.some(path => path.includes('L'))
   function drawWithKeyboard(event: React.KeyboardEvent<SVGSVGElement>) {
@@ -53,22 +72,30 @@ function TraceActivity({ activity, play, onComplete }: Props & { activity: OfKin
   }
   function point(event: React.PointerEvent<SVGSVGElement>) {
     const bounds = event.currentTarget.getBoundingClientRect()
-    return `${Math.round((event.clientX - bounds.left) / bounds.width * 400)},${Math.round((event.clientY - bounds.top) / bounds.height * 300)}`
+    if (!bounds.width || !bounds.height) return null
+    return { x: Math.max(5, Math.min(395, Math.round((event.clientX - bounds.left) / bounds.width * 400))),
+      y: Math.max(5, Math.min(295, Math.round((event.clientY - bounds.top) / bounds.height * 300))) }
   }
-  return <div className="kids-trace-scene">
-    <svg className="kids-trace-pad" viewBox="0 0 400 300" role="application" tabIndex={0} aria-label={`${activity.letter} 따라 그리기. 손이나 펜으로 그리거나 방향키로 붓을 움직여요.`} onKeyDown={drawWithKeyboard}
-      onPointerDown={event => { if (!event.isPrimary && event.pointerType !== 'mouse') return; drawing.current = true; event.currentTarget.setPointerCapture(event.pointerId); const start = point(event); setPaths(previous => [...previous, `M${start}`]) }}
-      onPointerMove={event => { if (!drawing.current) return; const next = point(event); setPaths(previous => previous.map((path, index) => index === previous.length - 1 ? `${path} L${next}` : path)) }}
+  return <div className="kids-trace-scene kids-activity-board">
+    <svg className="kids-trace-pad" data-drawn={hasInput} viewBox="0 0 400 300" role="application" tabIndex={0} aria-label={`${activity.letter} 따라 그리기. 손이나 펜으로 그리거나 방향키로 붓을 움직여요.`} onKeyDown={drawWithKeyboard}
+      onPointerDown={event => { if (!event.isPrimary && event.pointerType !== 'mouse') return; const position = point(event); if (!position) return; drawing.current = true; event.currentTarget.setPointerCapture(event.pointerId); setCursor(position); setPaths(previous => [...previous, `M${position.x},${position.y}`]) }}
+      onPointerMove={event => { if (!drawing.current) return; const next = point(event); if (!next) return; setCursor(next); setPaths(previous => previous.map((path, index) => index === previous.length - 1 ? `${path} L${next.x},${next.y}` : path)) }}
       onPointerUp={() => { drawing.current = false }} onPointerCancel={() => { drawing.current = false }}>
-      <text x="200" y="240" textAnchor="middle" className="kids-trace-letter">{activity.letter}</text>
-      {paths.map((path, index) => <path key={index} d={path} fill="none" stroke="#246fa8" strokeWidth="10" strokeLinecap="round" strokeLinejoin="round" />)}
+      {activity.letter === 'S' ? <g className="kids-trace-guide" aria-hidden="true">
+        <path className="kids-trace-guide-road" d={S_GUIDE} fill="none" stroke="#e0e8df" strokeWidth={48} strokeLinecap="round" />
+        <path className="kids-trace-guide-direction" d={S_GUIDE} fill="none" stroke="#749789" strokeWidth={3} strokeDasharray="7 10" strokeLinecap="round" />
+        <circle className="kids-trace-guide-start" cx={272} cy={70} r={13} fill="#ffd45f" stroke="#183e60" strokeWidth={3} />
+        <path className="kids-trace-guide-arrow" d="M249 48 L237 56 L251 62" fill="none" stroke="#183e60" strokeWidth={5} strokeLinecap="round" strokeLinejoin="round" />
+      </g> : <text x="200" y="240" textAnchor="middle" className="kids-trace-letter">{activity.letter}</text>}
+      {paths.map((path, index) => <path className="kids-trace-ink" key={index} d={path} fill="none" stroke="#246fa8" strokeWidth="10" strokeLinecap="round" strokeLinejoin="round" />)}
       <circle className="kids-trace-cursor" cx={cursor.x} cy={cursor.y} r={9} fill="#ffd45f" stroke="#183e60" strokeWidth={3} aria-hidden="true" />
     </svg>
     <div className="kids-tools">
       <button className="kids-button" aria-label="글자 소리 듣기" onClick={() => play(activity.letterAudio)}><Volume2 size={36} /></button>
-      <button className="kids-button" aria-label="지우고 다시 그리기" onClick={() => { setPaths([]); setCursor({ x: 200, y: 150 }) }}><RotateCcw size={36} /></button>
+      <button className="kids-button" aria-label="지우고 다시 그리기" onClick={() => { drawing.current = false; setPaths([]); setCursor(start) }}><RotateCcw size={36} /></button>
     </div>
-    {hasInput && <Next onClick={() => onComplete({ activityId: activity.id, kind: 'trace', firstCorrect: null, assisted: false })} />}
+    <p className="kids-sr" role="status">{hasInput ? '그린 선이 남았어요. 더 그리거나 다음 활동으로 가요.' : activity.letter === 'S' ? '동그란 점에서 화살표 방향으로 길을 따라 그려요.' : activity.instruction}</p>
+    <div className="kids-response-dock">{hasInput && <Next onClick={() => onComplete({ activityId: activity.id, kind: 'trace', firstCorrect: null, assisted: false })} />}</div>
   </div>
 }
 
@@ -109,8 +136,8 @@ function RepeatActivity({ activity, play, onComplete }: Props & { activity: OfKi
     const timer = window.setTimeout(() => { if (recorder.current?.state === 'recording') recorder.current.stop() }, 15000)
     return () => window.clearTimeout(timer)
   }, [status])
-  return <div className="kids-repeat-scene">
-    <button className="kids-picture" aria-label={`${activity.target.ko} 듣고 따라 말하기`} onClick={() => play(activity.target.audio)}><Figure word={activity.target} size={180} /><Volume2 size={36} /></button>
+  return <div className="kids-repeat-scene kids-activity-board" data-recording={status === 'recording'}>
+    <button className="kids-picture" aria-label={`${activity.target.ko} 듣고 따라 말하기`} onClick={() => play(activity.target.audio)}><span className="kids-card-art" aria-hidden="true"><Figure word={activity.target} size={180} /></span><Volume2 size={36} aria-hidden="true" /></button>
     <div className="kids-tools">
       <button className={`kids-button kids-record ${status === 'recording' ? 'kids-recording' : ''}`} onClick={record} aria-label={status === 'recording' ? '녹음 끝내기' : '내 목소리 녹음'}>{status === 'recording' ? <Square size={40} /> : <Mic size={40} />}</button>
       {recording && <button className="kids-button" aria-label="내 목소리 듣기" onClick={() => play(recording)}><Play size={40} /></button>}
@@ -122,16 +149,18 @@ function RepeatActivity({ activity, play, onComplete }: Props & { activity: OfKi
 
 function BookActivity({ activity, play, onComplete }: Props & { activity: OfKind<'book'> }) {
   const [page, setPage] = useState(0)
+  const [activeWord, setActiveWord] = useState<number | null>(null)
   const current = activity.pages[page]
-  return <div className="kids-book-scene">
-    <div className="kids-book-picture">
+  function turnPage(next: number) { setActiveWord(null); setPage(next) }
+  return <div className="kids-book-scene kids-activity-board">
+    <div className="kids-book-frame"><div className="kids-book-picture" data-page={page}>
       {/* Authored local illustrations keep their intrinsic ratio. */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src={current.image} alt={current.imageAlt} />
-      {current.hotspots.map((spot, index) => <button key={index} className="kids-book-hotspot" style={{ left: `${spot.x}%`, top: `${spot.y}%` }} onClick={() => play(current.words[spot.wordIndex].audio)} aria-label={`${current.words[spot.wordIndex].word} 듣기`}><Volume2 size={34} aria-hidden="true" /></button>)}
-    </div>
-    <div className="kids-tools"><button className="kids-button" disabled={page === 0} aria-label="앞 장면" onClick={() => setPage(value => value - 1)}><ArrowRight className="kids-back-arrow" size={36} /></button><button className="kids-button" aria-label="이 장면 읽어 주기" onClick={() => play(current.audio)}><Ear size={36} /></button><span className="kids-page-dots" aria-label={`${activity.pages.length}장 중 ${page + 1}장`}>{activity.pages.map((_, index) => <i key={index} data-active={index === page} />)}</span>
-      <Next onClick={() => page < activity.pages.length - 1 ? setPage(value => value + 1) : onComplete({ activityId: activity.id, kind: 'book', firstCorrect: null, assisted: false })} />
+      {current.hotspots.map((spot, index) => <button key={index} className="kids-book-hotspot" data-active={activeWord === index} style={{ left: `${spot.x}%`, top: `${spot.y}%` }} onClick={() => { setActiveWord(index); play(current.words[spot.wordIndex].audio) }} aria-label={`${current.words[spot.wordIndex].word} 듣기`}><Volume2 size={34} aria-hidden="true" /></button>)}
+    </div></div>
+    <div className="kids-tools"><button className="kids-button" disabled={page === 0} aria-label="앞 장면" onClick={() => turnPage(page - 1)}><ArrowRight className="kids-back-arrow" size={36} /></button><button className="kids-button" aria-label="이 장면 읽어 주기" onClick={() => { setActiveWord(null); play(current.audio) }}><Ear size={36} /></button><span className="kids-page-dots" aria-label={`${activity.pages.length}장 중 ${page + 1}장`}>{activity.pages.map((_, index) => <i key={index} data-active={index === page} />)}</span>
+      <Next onClick={() => page < activity.pages.length - 1 ? turnPage(page + 1) : onComplete({ activityId: activity.id, kind: 'book', firstCorrect: null, assisted: false })} />
     </div>
   </div>
 }

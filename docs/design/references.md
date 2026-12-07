@@ -1,5 +1,12 @@
 # 디자인 레퍼런스 인덱스
 
+## Kids 패드 (2026-12-07)
+
+- [토도영어 공식 소개](https://www.todoclassroom.com/todoenglish/intro): 공식 홈 그림과 데일리 코스·그림책·형성 평가 설명을 확인했다. 오늘 코스 중심 진입, 그림 메뉴, 학습 뒤 자유롭게 다시 읽는 흐름을 `/kids`에 적용한다. 이번 회차는 공식 공개 자료 확인이며 유료 앱 내부·7일 체험의 직접 실측을 주장하지 않는다. 상용 그림·캐릭터·음원·콘텐츠는 제품에 넣지 않는다.
+- [Khan Academy Kids 학습 길](https://khankids.zendesk.com/hc/en-us/articles/360048828572-Learn-more-about-the-Learning-Path): 큰 재생 진입과 어려울 때 도움을 제공하는 동작을 참고했다. 현재 구현은 두 번 놓친 선택의 그림 강조·동일 낱말 재청취이며 적응형 커리큘럼 전체를 구현했다고 하지 않는다.
+- 적용 범위는 Kids 전용 셸·홈·5활동·코스 끝·책 재생·방 미리보기다. 기존 다중 프로필과 안전 낱말·V-Level·DB 이어하기를 결합한다. 원화는 Codex 내장 이미지 생성으로 새로 만들고 프롬프트·해시는 `scripts/kids/island-media.json`에 남긴다.
+- 전후 캡처: `apps/web/test-results/kids-pad-before-final/` → `apps/web/test-results/kids-pad-final/`. Kids 전용 골든은 없고 자기 포트폴리오는 빈 템플릿이므로 해당 비교는 기준 없음이다. 정상 로그인 홈·학습·완료를 같은 iPad 가로 조건에서 직접 열어 비교했고, 세로·Desktop Chrome도 추가 확인했다. 첫 비교의 그림 사각 경계와 시작 단추 모양을 보정했다.
+
 레퍼런스는 전체 화면의 복제 대상이 아니다. 무엇을 채택하고 무엇을 적용하지 않을지 적는다.
 현재 저장소에 있는 근거부터 사용한다. 이미지가 오래됐으면 해당 화면을 새로 캡처한다.
 
