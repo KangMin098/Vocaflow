@@ -17,15 +17,15 @@ export default async function KidsCoursePage() {
     const availability = await loadKidsCourse('sun-moon-v0-01')
     if (!availability.course) return <KidsHome availability={availability} />
     const course = availability.course
-    return <KidsCoursePlayer course={course} initialProgress={await loadKidsProgress(account.selectedId, course.id, course.revision)} onProgress={saveKidsProgress.bind(null, account.selectedId, course.id, course.revision)} />
+    return <KidsCoursePlayer key={`${account.selectedId}:${course.id}:${course.revision}`} course={course} initialProgress={await loadKidsProgress(account.selectedId, course.id, course.revision)} onProgress={saveKidsProgress.bind(null, account.selectedId, course.id, course.revision)} />
   }
   const state = await loadKidsCurriculum(account.selectedId)
-  if (state.status === 'quiz' && state.quiz) return <KidsUnitQuiz key={`${state.quiz.id}:${state.quizAttemptNo}`} quiz={state.quiz} onSubmit={submitKidsUnitQuiz.bind(null, account.selectedId, state.quiz.unitId, state.quiz.revision, state.quizAttemptNo)} />
-  if (state.status === 'support' && state.quiz && state.lastQuiz) return <KidsQuizSupport key={state.lastQuiz.attemptId} quiz={state.quiz} supportIndex={state.supportIndex} lastQuiz={state.lastQuiz} onContinue={submitKidsQuizSupportStep.bind(null, account.selectedId, state.quiz.unitId, state.lastQuiz.attemptId)} />
+  if (state.status === 'quiz' && state.quiz) return <KidsUnitQuiz key={`${account.selectedId}:${state.quiz.id}:${state.quiz.revision}:${state.quizAttemptNo}`} quiz={state.quiz} onSubmit={submitKidsUnitQuiz.bind(null, account.selectedId, state.quiz.unitId, state.quiz.revision, state.quizAttemptNo)} />
+  if (state.status === 'support' && state.quiz && state.lastQuiz) return <KidsQuizSupport key={`${account.selectedId}:${state.quiz.id}:${state.quiz.revision}:${state.lastQuiz.attemptId}:${state.supportIndex ?? 0}`} quiz={state.quiz} supportIndex={state.supportIndex} lastQuiz={state.lastQuiz} onContinue={submitKidsQuizSupportStep.bind(null, account.selectedId, state.quiz.unitId, state.lastQuiz.attemptId)} />
   const availability = state.status === 'unavailable' ? { course: null, reason: 'source_unavailable' as const } : await loadKidsCourse(state.courseId ?? undefined)
   if (!availability.course) return <KidsHome availability={availability} curriculum={state} />
   const course = availability.course
   const book = kidsRewardsEnabled() ? { onBookBegin: beginKidsBookRead.bind(null, account.selectedId, course.id, course.revision), onBookPage: recordKidsBookPage.bind(null, account.selectedId, course.id, course.revision) } : {}
-  if (state.status === 'done_today' || state.status === 'complete') return <KidsComplete course={course} {...book} />
-  return <KidsCoursePlayer course={course} initialProgress={state.activityIndex} onProgress={saveKidsProgress.bind(null, account.selectedId, course.id, course.revision)} {...book} onCourseBegin={kidsRewardsEnabled() ? beginKidsCourse.bind(null, account.selectedId, course.id, course.revision) : undefined} />
+  if (state.status === 'done_today' || state.status === 'complete') return <KidsComplete key={`${account.selectedId}:${course.id}:${course.revision}`} course={course} {...book} />
+  return <KidsCoursePlayer key={`${account.selectedId}:${course.id}:${course.revision}`} course={course} initialProgress={state.activityIndex} onProgress={saveKidsProgress.bind(null, account.selectedId, course.id, course.revision)} {...book} onCourseBegin={kidsRewardsEnabled() ? beginKidsCourse.bind(null, account.selectedId, course.id, course.revision) : undefined} />
 }

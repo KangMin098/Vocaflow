@@ -30,7 +30,7 @@ function find(label: string) { return [...host.querySelectorAll<HTMLButtonElemen
 function button(label: string) { const result = find(label); if (!result) throw new Error(`Missing button: ${label}`); return result }
 async function click(label: string) { await act(async () => button(label).click()) }
 function progress() { return host.querySelector('.kids-progress')?.getAttribute('aria-label') }
-function deferred<T>() { let resolve!: (value: T) => void; const promise = new Promise<T>(done => { resolve = done }); return { promise, resolve } }
+function deferred<T>() { let resolve!: (value: T) => void; let reject!: (reason: Error) => void; const promise = new Promise<T>((done, fail) => { resolve = done; reject = fail }); return { promise, resolve, reject } }
 async function firstFour() {
   await click('소리 찾기 시작')
   for (let index = 0; index < 4; index++) { await click(index % 2 ? '해' : '달'); await click('다음 소리') }
@@ -41,6 +41,34 @@ async function compareBoth(selected: '해' | '달' = '달') {
 }
 
 describe('Kids independent unit quiz', () => {
+  it('does not refresh a replacement child quiz when the previous save resolves', async () => {
+    const pending = deferred<unknown>()
+    const previous = vi.fn(() => pending.promise)
+    const current = vi.fn()
+    await render(<KidsUnitQuiz key="child-a" quiz={quiz} onSubmit={previous} />)
+    await firstFour(); await click('해'); await click('다음 소리')
+    await render(<KidsUnitQuiz key="child-b" quiz={quiz} onSubmit={current} />)
+    await act(async () => pending.resolve({ saved: true }))
+    expect(mocks.refresh).not.toHaveBeenCalled()
+    expect(progress()).toBe('5개 소리 중 1번째')
+    expect(find('소리 찾기 시작')).toBeDefined()
+    expect(current).not.toHaveBeenCalled()
+    expect(host.querySelector('[role="alert"]')).toBeNull()
+  })
+
+  it('keeps the new attempt usable after an old save rejects, including StrictMode replay', async () => {
+    const pending = deferred<unknown>()
+    await render(<React.StrictMode><KidsUnitQuiz key="attempt-1" quiz={quiz} onSubmit={() => pending.promise} /></React.StrictMode>)
+    await firstFour(); await click('해'); await click('다음 소리')
+    const current = vi.fn().mockResolvedValue({})
+    await render(<React.StrictMode><KidsUnitQuiz key="attempt-2" quiz={quiz} onSubmit={current} /></React.StrictMode>)
+    await act(async () => pending.reject(new Error('old offline response')))
+    expect(host.querySelector('[role="alert"]')).toBeNull()
+    await firstFour(); await click('달'); await click('다음 소리')
+    expect(current).toHaveBeenCalledOnce()
+    expect(mocks.refresh).toHaveBeenCalledOnce()
+  })
+
   it('starts audio only after the child gesture and contains no client answer or correctness', async () => {
     await render(<KidsUnitQuiz quiz={quiz} onSubmit={vi.fn()} />)
     expect(mocks.play).not.toHaveBeenCalled()
@@ -135,6 +163,33 @@ describe('Kids independent unit quiz', () => {
 })
 
 describe('Kids assisted comparison support', () => {
+  it.each([true, false])('ignores a late support result after leaving the screen: correct=%s', async correct => {
+    const pending = deferred<{ correct: boolean; state: unknown }>()
+    await render(<KidsQuizSupport quiz={quiz} supportIndex={4} onContinue={() => pending.promise} />)
+    await compareBoth(); await click('다시 만나기 다음')
+    await render(<div>replacement screen</div>)
+    mocks.play.mockClear()
+    await act(async () => pending.resolve({ correct, state: {} }))
+    expect(mocks.play).not.toHaveBeenCalled()
+    expect(mocks.refresh).not.toHaveBeenCalled()
+    expect(host.textContent).toBe('replacement screen')
+  })
+
+  it('does not leak a failed support save or selection into another child', async () => {
+    const pending = deferred<{ correct: boolean; state: unknown }>()
+    await render(<KidsQuizSupport key="child-a" quiz={quiz} onContinue={() => pending.promise} />)
+    await compareBoth(); await click('다시 만나기 다음')
+    const current = vi.fn().mockResolvedValue({ correct: true, state: {} })
+    await render(<React.StrictMode><KidsQuizSupport key="child-b" quiz={quiz} supportIndex={2} onContinue={current} /></React.StrictMode>)
+    await act(async () => pending.reject(new Error('old offline response')))
+    expect(progress()).toBe('5개 다시 만나기 중 3번째')
+    expect(find('다시 만나기 다음')).toBeUndefined()
+    expect(host.querySelector('[role="alert"]')).toBeNull()
+    await compareBoth(); await click('다시 만나기 다음')
+    expect(current).toHaveBeenCalledWith('question-3', 'moon')
+    expect(progress()).toBe('5개 다시 만나기 중 4번째')
+  })
+
   it('resumes at the server support index without replaying or submitting previous questions', async () => {
     const next = vi.fn()
     await render(<KidsQuizSupport quiz={quiz} supportIndex={2} onContinue={next} />)

@@ -1,6 +1,6 @@
 // apps/web/src/components/kids/KidsUnitQuiz.tsx
 'use client'
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { ArrowRight, Ear, Home, Play } from 'lucide-react'
 import Link from 'next/link'
@@ -15,9 +15,20 @@ import { track } from '@/lib/analytics/client'
 export interface KidsQuizView { id: string; unitId: string; revision: string; questions: { id: string; promptAudio: string; choices: KidsWord[] }[] }
 type Answers = { questionId: string; choiceWord: string }[]
 
+/** A receipt may finish saving after navigation; only its original screen may react. */
+function useQuizLifetime() {
+  const active = useRef(true)
+  useEffect(() => {
+    active.current = true
+    return () => { active.current = false }
+  }, [])
+  return active
+}
+
 /** No target or correctness is sent to this independent five-response surface. */
 export function KidsUnitQuiz({ quiz, onSubmit }: { quiz: KidsQuizView; onSubmit: (answers: Answers) => Promise<unknown> }) {
   const router = useRouter()
+  const active = useQuizLifetime()
   const { play, failed, retry } = useKidsAudio()
   const [begun, setBegun] = useState(false)
   const [index, setIndex] = useState(0)
@@ -37,8 +48,8 @@ export function KidsUnitQuiz({ quiz, onSubmit }: { quiz: KidsQuizView; onSubmit:
       return
     }
     sending.current = true; setBusy(true); setError(false)
-    try { await onSubmit(nextAnswers); router.refresh() }
-    catch { setError(true); sending.current = false; setBusy(false) }
+    try { await onSubmit(nextAnswers); if (active.current) router.refresh() }
+    catch { if (!active.current) return; setError(true); sending.current = false; setBusy(false) }
   }
   return <main className="kids-world kids-course kids-unit-quiz" aria-label="유닛 소리 찾기">
     <header className="kids-course-header"><Link className="kids-button" href={PLAY_APP_PATH} aria-label="섬으로 돌아가기"><Home size={34} /></Link><div className="kids-progress" aria-label={`5개 소리 중 ${index + 1}번째`}>{quiz.questions.map((item, at) => <span key={item.id} data-active={at === index} data-done={at < index} />)}</div><span /></header>
@@ -58,6 +69,7 @@ export function KidsUnitQuiz({ quiz, onSubmit }: { quiz: KidsQuizView; onSubmit:
 /** Listening/comparison support is explicitly exposure, never an independent score. */
 export function KidsQuizSupport({ quiz, supportIndex = 0, onContinue }: { quiz: KidsQuizView; supportIndex?: number; lastQuiz?: unknown; onContinue: (questionId: string, choiceWord: string) => Promise<{ correct: boolean; state: unknown }> }) {
   const router = useRouter()
+  const active = useQuizLifetime()
   const { play, failed, retry } = useKidsAudio()
   const [index, setIndex] = useState(supportIndex)
   const [heard, setHeard] = useState<string[]>([])
@@ -71,12 +83,13 @@ export function KidsQuizSupport({ quiz, supportIndex = 0, onContinue }: { quiz: 
     sending.current = true; setBusy(true)
     try {
       const result = await onContinue(question.id, selected)
+      if (!active.current) return
       if (!result.correct) { void play(question.promptAudio); setSelected(null) }
       else if (index < quiz.questions.length - 1) { setIndex(index + 1); setHeard([]); setSelected(null) }
       else { router.refresh(); return }
       sending.current = false; setBusy(false); setError(false)
     }
-    catch { sending.current = false; setBusy(false); setError(true) }
+    catch { if (!active.current) return; sending.current = false; setBusy(false); setError(true) }
   }
   return <main className="kids-world kids-course kids-quiz-support" aria-label="소리 함께 다시 만나기"><header className="kids-course-header"><Link className="kids-button" href={PLAY_APP_PATH} aria-label="섬으로 돌아가기"><Home size={34} /></Link><div className="kids-progress" aria-label={`5개 다시 만나기 중 ${index + 1}번째`}>{quiz.questions.map((item, at) => <span key={item.id} data-active={at === index} data-done={at < index} />)}</div><span /></header>
     <section className="kids-activity-stage"><div className="kids-choice-scene kids-activity-board"><button className="kids-prompt" disabled={busy} aria-label="함께 소리 듣기" onClick={() => { void play(question.promptAudio); setHeard(previous => [...new Set([...previous, 'prompt'])]) }}><Ear size={76} /></button><div className="kids-choices">{question.choices.map(word => <button key={word.word} className="kids-answer" disabled={busy} aria-label={`${word.ko} 비교 듣기`} aria-pressed={selected === word.word} data-selected={selected === word.word} onClick={() => { if (sending.current) return; setSelected(word.word); setHeard(previous => [...new Set([...previous, word.word])]); void play(word.audio) }}><KidsFigure word={word} size={145} /></button>)}</div>
