@@ -14,8 +14,8 @@ export default async function KidsPage() {
   return <KidsHome
     availability={availability}
     profiles={account.profiles}
-    onCreateProfile={createKidsProfile}
-    onSelectProfile={selectKidsProfile}
+    onCreateProfile={account.signedIn ? createKidsProfile : undefined}
+    onSelectProfile={account.signedIn ? selectKidsProfile : undefined}
     initialProgress={initialProgress}
   />
 }

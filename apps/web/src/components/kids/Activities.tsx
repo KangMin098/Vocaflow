@@ -57,7 +57,7 @@ function TraceActivity({ activity, play, onComplete }: Props & { activity: OfKin
   }
   return <div className="kids-trace-scene">
     <svg className="kids-trace-pad" viewBox="0 0 400 300" role="application" tabIndex={0} aria-label={`${activity.letter} 따라 그리기. 손이나 펜으로 그리거나 방향키로 붓을 움직여요.`} onKeyDown={drawWithKeyboard}
-      onPointerDown={event => { if (!event.isPrimary && event.pointerType !== 'mouse') return; drawing.current = true; event.currentTarget.setPointerCapture(event.pointerId); setPaths(previous => [...previous, `M${point(event)}`]) }}
+      onPointerDown={event => { if (!event.isPrimary && event.pointerType !== 'mouse') return; drawing.current = true; event.currentTarget.setPointerCapture(event.pointerId); const start = point(event); setPaths(previous => [...previous, `M${start}`]) }}
       onPointerMove={event => { if (!drawing.current) return; const next = point(event); setPaths(previous => previous.map((path, index) => index === previous.length - 1 ? `${path} L${next}` : path)) }}
       onPointerUp={() => { drawing.current = false }} onPointerCancel={() => { drawing.current = false }}>
       <text x="200" y="240" textAnchor="middle" className="kids-trace-letter">{activity.letter}</text>

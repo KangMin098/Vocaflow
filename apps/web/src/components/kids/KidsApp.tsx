@@ -40,7 +40,7 @@ function AdultDialog({ profiles, onClose, onSelect, onCreate, reason }: { profil
     if (!name.trim()) return
     if (!onCreate) { setPreview({ id: 'preview', name: name.trim(), avatar }); return }
     setSaving(true); setError('')
-    try { await onCreate({ name: name.trim(), avatar, guardianConsent: consent }) } catch { setError('저장하지 못했어요. 다시 시도해 주세요.') } finally { setSaving(false) }
+    try { await onCreate({ name: name.trim(), avatar, guardianConsent: consent }); onClose() } catch { setError('저장하지 못했어요. 다시 시도해 주세요.') } finally { setSaving(false) }
   }
   async function select(profile: KidsProfile) {
     if (!onSelect) { setPreview(profile); return }
@@ -84,12 +84,12 @@ export function KidsHome({ availability, profiles = [], onSelectProfile, onCreat
       <span className="kids-map-flower kids-flower-one" aria-hidden="true">✿</span><span className="kids-map-flower kids-flower-two" aria-hidden="true">✿</span>
       <div className="kids-moru-home"><Moru mood={complete ? 'happy' : 'welcome'} /></div>
       <div className="kids-start-wrap">
-        {course && !complete ? <Link className="kids-button kids-start" href="/kids/course" aria-label={resume?.index ? '오늘 코스 이어하기' : '오늘 코스 시작'} onClick={() => { track({ name: 'kids_action', props: { action: resume?.index ? 'resume' : 'start', activity: 'none' } }) }}><Play fill="currentColor" size={65} /></Link> : <button className="kids-button kids-start" aria-label={complete ? '오늘 코스를 마쳤어요. 보호자 안내' : '코스를 준비하고 있어요. 보호자 안내'} onClick={openAdult}>{complete ? <Check size={70} /> : <Sprout size={70} />}</button>}
-        <h1>{complete ? '오늘도 반가웠어!' : course ? '소리 섬으로 출발!' : '핍가 준비하고 있어요'}</h1>
+        {course && !complete && initialProgress !== undefined ? <Link className="kids-button kids-start" href="/kids/course" aria-label={resume?.index ? '오늘 코스 이어하기' : '오늘 코스 시작'} onClick={() => { track({ name: 'kids_action', props: { action: resume?.index ? 'resume' : 'start', activity: 'none' } }) }}><Play fill="currentColor" size={65} /></Link> : <button className="kids-button kids-start" aria-label={complete ? '오늘 코스를 마쳤어요. 보호자 안내' : course ? '보호자와 코스 준비' : '코스를 준비하고 있어요. 보호자 안내'} onClick={openAdult}>{complete ? <Check size={70} /> : course ? <Play fill="currentColor" size={65} /> : <Sprout size={70} />}</button>}
+        <h1>{complete ? '오늘도 반가웠어!' : course ? '소리 섬으로 출발!' : '핍이 준비하고 있어요'}</h1>
       </div>
       <div className="kids-island-tree" aria-hidden="true"><span /><i /></div>
     </section>
-    <footer className="kids-home-footer"><span className="kids-small-note">{course ? '이 탭에서 이어하는 코스' : '보호자와 함께 기다려 주세요'}</span>{course && <button className="kids-button" aria-label="핍의 인사 듣기" onClick={() => void play(course.welcomeAudio)}><Ear size={34} /></button>}</footer>
+    <footer className="kids-home-footer"><span className="kids-small-note">{course ? initialProgress !== undefined ? '아이 프로필에 이어할 위치가 저장돼요' : '보호자와 프로필을 골라 주세요' : '보호자와 함께 기다려 주세요'}</span>{course && <button className="kids-button" aria-label="핍의 인사 듣기" onClick={() => void play(course.welcomeAudio)}><Ear size={34} /></button>}</footer>
     {failed && <p className="kids-audio-error" role="alert">소리를 재생하지 못했어요. 귀 단추로 다시 들어요.</p>}
     {adult && <AdultDialog profiles={profiles} onClose={() => setAdult(false)} onSelect={onSelectProfile} onCreate={onCreateProfile} reason={availability.reason} />}
   </main>
@@ -113,6 +113,7 @@ export function KidsCoursePlayer({ course, initialProgress, onProgress }: { cour
     try { if (onProgress) await onProgress(next.index); else saveSession(next) }
     catch { setSaveError(true); setSaving(false); return }
     setSession(next); setBegun(false); setSaving(false)
+    if (next.index === course.activities.length) void play(course.completeAudio)
     track({ name: 'kids_action', props: { action: 'advance', activity: attempt.kind } })
   }
   if (!loaded) return <main className="kids-world kids-loading" aria-busy="true"><Moru /></main>
@@ -134,7 +135,7 @@ function VolumeError() { return <Ear size={32} aria-hidden="true" /> }
 export function KidsComplete({ course }: { course: KidsCourse }) {
   const { play } = useKidsAudio()
   useEffect(() => { track({ name: 'kids_viewed', props: { surface: 'complete' } }) }, [])
-  return <main className="kids-world kids-complete"><div className="kids-complete-sun" aria-hidden="true"><Star size={60} /></div><Moru mood="happy" /><h1>핍와 한 바퀴!</h1><p>오늘 놀이를 마쳤어요.</p><div className="kids-tools"><button className="kids-button" aria-label="핍 인사 듣기" onClick={() => void play(course.completeAudio)}><Ear size={40} /></button><Link className="kids-button" href="/kids" aria-label="섬으로 돌아가기"><Home size={40} /></Link></div></main>
+  return <main className="kids-world kids-complete"><div className="kids-complete-sun" aria-hidden="true"><Star size={60} /></div><Moru mood="happy" /><h1>핍과 한 바퀴!</h1><p>오늘 놀이를 마쳤어요.</p><div className="kids-tools"><button className="kids-button" aria-label="핍 인사 듣기" onClick={() => void play(course.completeAudio)}><Ear size={40} /></button><Link className="kids-button" href="/kids" aria-label="섬으로 돌아가기"><Home size={40} /></Link></div></main>
 }
 
 export function KidsCompletionRoute({ course }: { course: KidsCourse | null }) {

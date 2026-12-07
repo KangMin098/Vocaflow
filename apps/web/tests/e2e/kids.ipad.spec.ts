@@ -11,7 +11,7 @@ test('Kids home stays within iPad and desktop viewports', async ({ page }) => {
   }))
   expect(dimensions.content).toBeLessThanOrEqual(dimensions.viewport)
 
-  const start = page.getByRole('button', { name: /코스를 준비|보호자 안내/ }).first()
+  const start = page.locator('.kids-start')
   await start.focus()
   await expect(start).toBeFocused()
 })

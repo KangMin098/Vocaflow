@@ -1,6 +1,7 @@
 /* apps/web/src/components/kids/kids.css */
 .kids-root { --kids-ink: #183e60; --kids-yellow: #ffd45f; --kids-blue: #246fa8; color-scheme: light; color: var(--kids-ink); background: #d8f2f4; font-family: ui-rounded, 'Arial Rounded MT Bold', 'Trebuchet MS', sans-serif; word-break: keep-all; min-height: 100dvh; }
 .kids-root *, .kids-root *::before, .kids-root *::after { box-sizing: border-box; }
+.kids-root h1, .kids-root h2, .kids-root h3 { color: var(--kids-ink); }
 .kids-character { width: 100%; height: auto; object-fit: contain; }
 .kids-root button, .kids-root a, .kids-root input { -webkit-tap-highlight-color: transparent; font: inherit; color: inherit; }
 .kids-root button, .kids-root a { touch-action: manipulation; }
