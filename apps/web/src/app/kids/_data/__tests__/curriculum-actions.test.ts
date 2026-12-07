@@ -2,6 +2,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
+import { LEGACY_PLAY_PATH, PLAY_APP_PATH } from '@/lib/brand'
 import { KIDS_COURSES, KIDS_UNITS } from '../catalog'
 import { KIDS_UNIT_QUIZZES } from '../quiz-catalog'
 import type { CurriculumProgress, CurriculumQuizReceipt, KidsCurriculumState } from '../curriculum'
@@ -122,8 +123,10 @@ describe('Kids curriculum bounded server mutations', () => {
   it('refreshes only the home page after the final activity, preserving active play before then', async () => {
     state = { ...state, status: 'course', courseId: KIDS_COURSES[0].id, activityIndex: 4 }
     await saveKidsProgress(child, state.courseId!, '1', 5)
-    expect(mocks.revalidate).toHaveBeenCalledTimes(1)
-    expect(mocks.revalidate).toHaveBeenCalledWith('/kids', 'page')
+    expect(mocks.revalidate.mock.calls).toEqual([
+      [LEGACY_PLAY_PATH, 'page'],
+      [PLAY_APP_PATH, 'page'],
+    ])
   })
   it('fails closed on RPC errors and changed owner during receipt reload', async () => {
     mocks.rpc.mockResolvedValueOnce({ error: { message: 'blocked' } })
