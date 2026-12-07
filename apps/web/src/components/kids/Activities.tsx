@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { ArrowRight, Check, Ear, Mic, Play, RotateCcw, Square, Volume2 } from 'lucide-react'
 import { KidsFigure as Figure } from './KidsFigure'
 import { TRACE_GUIDES } from './trace-guides'
+import { useVoiceRecorder } from './useVoiceRecorder'
 import type { KidsActivity, KidsAttempt } from './contracts'
 
 export type KidsFeedback = 'correct' | 'retry' | 'help'
@@ -113,79 +114,8 @@ function TraceActivity({ activity, play, onComplete }: Props & { activity: OfKin
 }
 
 function RepeatActivity({ activity, play, onComplete }: Props & { activity: OfKind<'repeat'> }) {
-  const [status, setStatus] = useState<'idle' | 'recording' | 'ready' | 'unavailable'>('idle')
-  const [recording, setRecording] = useState<string | null>(null)
-  const recorder = useRef<MediaRecorder | null>(null)
-  const stream = useRef<MediaStream | null>(null)
-  const objectUrl = useRef<string | null>(null)
-  const alive = useRef(true)
-  const generation = useRef(0)
-  const requesting = useRef<number | null>(null)
-  const timer = useRef<number | null>(null)
-  const clearTimer = useCallback(() => { if (timer.current !== null) window.clearTimeout(timer.current); timer.current = null }, [])
-  const cancelCapture = useCallback(() => {
-    // Invalidate first: stop may dispatch callbacks immediately or much later.
-    generation.current += 1; requesting.current = null; clearTimer()
-    const previous = recorder.current, media = stream.current
-    recorder.current = null; stream.current = null
-    try { if (previous?.state === 'recording') previous.stop() }
-    catch { /* Releasing the microphone still takes priority if the recorder failed. */ }
-    finally { media?.getTracks().forEach(track => track.stop()) }
-  }, [clearTimer])
-  useEffect(() => {
-    alive.current = true
-    const suspend = () => { cancelCapture(); setStatus(objectUrl.current ? 'ready' : 'idle') }
-    const visibility = () => { if (document.visibilityState === 'hidden') suspend() }
-    document.addEventListener('visibilitychange', visibility)
-    window.addEventListener('pagehide', suspend)
-    return () => {
-      alive.current = false
-      document.removeEventListener('visibilitychange', visibility)
-      window.removeEventListener('pagehide', suspend)
-      cancelCapture()
-      if (objectUrl.current) URL.revokeObjectURL(objectUrl.current)
-      objectUrl.current = null
-    }
-  }, [cancelCapture])
-  function stopRecording() {
-    clearTimer()
-    const media = stream.current
-    try { if (recorder.current?.state === 'recording') recorder.current.stop() }
-    catch { cancelCapture(); if (alive.current) setStatus('unavailable') }
-    finally { media?.getTracks().forEach(track => track.stop()) }
-  }
-  async function record() {
-    if (recorder.current) { stopRecording(); return }
-    const pageHidden = () => document.visibilityState === 'hidden'
-    if (requesting.current !== null || pageHidden()) return
-    if (typeof MediaRecorder === 'undefined' || !navigator.mediaDevices?.getUserMedia) { setStatus('unavailable'); return }
-    const request = ++generation.current
-    requesting.current = request
-    try {
-      const media = await navigator.mediaDevices.getUserMedia({ audio: true })
-      if (!alive.current || request !== generation.current || pageHidden()) { media.getTracks().forEach(track => track.stop()); return }
-      stream.current = media
-      const mimeType = ['audio/mp4', 'audio/webm;codecs=opus', 'audio/webm'].find(type => MediaRecorder.isTypeSupported(type))
-      const next = new MediaRecorder(media, mimeType ? { mimeType } : undefined)
-      const chunks: Blob[] = []
-      const isCurrent = () => alive.current && request === generation.current && recorder.current === next
-      next.ondataavailable = event => { if (isCurrent() && event.data.size) chunks.push(event.data) }
-      next.onstop = () => {
-        media.getTracks().forEach(track => track.stop())
-        if (!isCurrent()) return
-        clearTimer(); recorder.current = null; stream.current = null
-        const blob = new Blob(chunks, { type: next.mimeType })
-        if (!blob.size) { setStatus('unavailable'); return }
-        if (objectUrl.current) URL.revokeObjectURL(objectUrl.current)
-        objectUrl.current = URL.createObjectURL(blob)
-        setRecording(objectUrl.current); setStatus('ready')
-      }
-      next.onerror = () => { media.getTracks().forEach(track => track.stop()); if (isCurrent()) { cancelCapture(); setStatus('unavailable') } }
-      recorder.current = next; next.start(); setStatus('recording')
-      timer.current = window.setTimeout(stopRecording, 15000)
-    } catch { if (alive.current && request === generation.current) { cancelCapture(); setStatus('unavailable') } }
-    finally { if (requesting.current === request) requesting.current = null }
-  }
+  const { status, recording, start, stopRecording } = useVoiceRecorder()
+  function record() { if (status === 'recording') stopRecording(); else void start() }
   return <div className="kids-repeat-scene kids-activity-board" data-recording={status === 'recording'}>
     <button className="kids-picture" aria-label={`${activity.target.ko} 듣고 따라 말하기`} onClick={() => play(activity.target.audio)}><span className="kids-card-art" aria-hidden="true"><Figure word={activity.target} size={180} /></span><Volume2 size={36} aria-hidden="true" /></button>
     <div className="kids-tools">

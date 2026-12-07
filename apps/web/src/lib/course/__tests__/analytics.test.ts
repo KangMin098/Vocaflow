@@ -21,6 +21,10 @@ it('preserves Kids validation and ignores unrelated events', () => {
   for (const action of ['room_open', 'room_buy', 'room_equip', 'guardian_report', 'guardian_limit']) expect(kidsPropsValid('kids_action', { action, activity: 'none' })).toBe(true)
   expect(kidsPropsValid('kids_action', { action: 'room_buy', activity: 'none', childId: 'private' })).toBe(false)
   expect(kidsPropsValid('kids_action', { action: 'listen', activity: 'book', name: 'child' })).toBe(false)
+  for (const action of ['device_open', 'device_sound', 'device_record', 'device_replay', 'device_install']) {
+    expect(kidsPropsValid('kids_action', { action, activity: 'none' })).toBe(true)
+    expect(kidsPropsValid('kids_action', { action, activity: 'none', recording: 'blob:private' })).toBe(false)
+  }
   expect(kidsPropsValid('hub_viewed', {})).toBeNull()
 })
 

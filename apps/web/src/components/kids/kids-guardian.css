@@ -76,3 +76,27 @@
 @media (prefers-reduced-motion:reduce) { .kids-room-shop .kids-button { transition:opacity var(--dur-fast,120ms); } .kids-room-shop .kids-button:active { transform:none; } }
 .kids-wallet { display:inline-flex; align-items:center; justify-content:center; gap:10px; min-height:64px; padding:10px 22px; border:3px solid #fffdf2; border-radius:999px; background:#fff3ce; box-shadow:0 4px 0 #dbcfa6; color:var(--kids-ink); font-size:28px; font-weight:800; line-height:1; }
 .kids-wallet svg { width:40px; height:40px; color:#b47c24; fill:#ffd45f; }
+
+/* Guardian preparation uses the same ink and cream as the island, with real controls. */
+.play-device-setup { margin:24px 0; border:2px solid #b8d8cf; border-radius:24px; overflow:hidden; background:#edf4ed; }
+.play-device-toggle { display:flex; align-items:center; gap:14px; width:100%; min-height:80px; padding:16px; border:0; background:transparent; color:var(--kids-ink); text-align:left; cursor:pointer; }
+.play-device-toggle > svg { width:30px; height:30px; flex:none; }
+.play-device-toggle > svg:last-child { margin-left:auto; width:24px; height:24px; }
+.play-device-toggle strong { display:block; font-size:19px; }
+.play-device-toggle small { display:block; margin-top:4px; font-size:14px; }
+.play-device-checks { padding:0 20px 20px; }
+.kids-adult-dialog .play-device-checks p { font-size:14px; line-height:1.65; margin:10px 0; }
+.play-device-checks > section { padding:20px 0; border-top:1px solid #aac9be; }
+.kids-adult-dialog .play-device-checks h3 { display:flex; align-items:center; gap:10px; font-size:19px; margin:0 0 12px; }
+.play-device-checks h3 svg { width:24px; height:24px; flex:none; }
+.play-device-checks h3 svg:last-child:not(:first-child) { margin-left:auto; }
+.play-device-actions, .play-device-platform { display:flex; flex-wrap:wrap; gap:12px; }
+.play-device-actions button, .play-device-platform button { display:inline-flex; justify-content:center; align-items:center; gap:8px; min-width:64px; min-height:64px; padding:12px 16px; border:2px solid #236c70; border-radius:18px; background:#fffdf2; color:var(--kids-ink); font-size:15px; font-weight:650; cursor:pointer; }
+.play-device-actions svg { width:22px; height:22px; flex:none; }
+.play-device-actions button[aria-pressed=true], .play-device-platform button[aria-pressed=true] { background:#d3e8b7; }
+.play-device-actions button:disabled { opacity:.5; cursor:default; }
+.play-device-setup button:focus-visible { outline:4px solid var(--kids-ink); outline-offset:-5px; }
+.play-device-install-steps { display:grid; gap:12px; list-style:decimal; padding-left:26px; margin:18px 0; }
+.play-device-install-steps li { padding-left:8px; font-size:15px; line-height:1.6; }
+.play-device-install-steps svg { display:inline-block; width:22px; height:22px; margin-right:8px; vertical-align:middle; }
+.play-device-checks [role=alert] { color:#923d32; font-weight:650; }

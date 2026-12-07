@@ -4,6 +4,7 @@ import { act, StrictMode } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { KidsActivityView } from '../Activities'
+import { useVoiceRecorder } from '../useVoiceRecorder'
 import type { KidsActivity, KidsWord } from '../contracts'
 
 const audio = '/kids/media/test/audio.mp3'
@@ -27,6 +28,8 @@ const fireEvent = {
 }
 
 describe('Kids local microphone lifecycle', () => {
+  let api: ReturnType<typeof useVoiceRecorder>
+  function VoiceHarness() { api = useVoiceRecorder(); return <output data-status={api.status} /> }
   class Recorder {
     static instances: Recorder[] = []
     static isTypeSupported = () => true
@@ -60,6 +63,43 @@ describe('Kids local microphone lifecycle', () => {
   afterEach(() => {
     if (originalMedia) Object.defineProperty(navigator, 'mediaDevices', originalMedia)
     else Reflect.deleteProperty(navigator, 'mediaDevices')
+  })
+  it('exposes requesting and cancels a pending permission without starting its late stream', async () => {
+    const input = media(); let resolve!: (stream: MediaStream) => void
+    getUserMedia.mockReturnValue(new Promise<MediaStream>(yes => { resolve = yes }))
+    render(<VoiceHarness />)
+    const initial = { start: api.start, stopRecording: api.stopRecording, cancel: api.cancel }
+    let pending!: Promise<void>
+    await act(async () => { pending = api.start(); void api.start() })
+    expect(api.status).toBe('requesting'); expect(getUserMedia).toHaveBeenCalledOnce()
+    act(() => api.cancel()); expect(api.status).toBe('idle')
+    await act(async () => { resolve(input.stream); await pending })
+    expect(input.stop).toHaveBeenCalledOnce(); expect(Recorder.instances).toHaveLength(0)
+    expect({ start: api.start, stopRecording: api.stopRecording, cancel: api.cancel }).toEqual(initial)
+  })
+  it('exposes a completed local recording and revokes it when explicitly cancelled', async () => {
+    const input = media(); getUserMedia.mockResolvedValue(input.stream)
+    render(<VoiceHarness />)
+    await act(async () => api.start()); expect(api.status).toBe('recording')
+    act(() => api.stopRecording()); expect(input.stop).toHaveBeenCalled()
+    act(() => Recorder.instances[0].finish()); expect(api.status).toBe('ready'); expect(api.recording).toBe('blob:local-voice')
+    act(() => api.cancel()); expect(api.status).toBe('idle'); expect(api.recording).toBeNull()
+    expect(URL.revokeObjectURL).toHaveBeenCalledWith('blob:local-voice')
+  })
+  it('reports unsupported recording without requesting microphone access', async () => {
+    vi.stubGlobal('MediaRecorder', undefined)
+    render(<VoiceHarness />)
+    await act(async () => api.start())
+    expect(api.status).toBe('unavailable'); expect(api.unavailableReason).toBe('unsupported'); expect(getUserMedia).not.toHaveBeenCalled()
+  })
+  it('distinguishes permission denial from a failed capture', async () => {
+    getUserMedia.mockRejectedValue(new DOMException('denied', 'NotAllowedError'))
+    render(<VoiceHarness />)
+    await act(async () => api.start())
+    expect(api.status).toBe('unavailable'); expect(api.unavailableReason).toBe('permission')
+    getUserMedia.mockRejectedValue(new Error('capture failed'))
+    await act(async () => api.start())
+    expect(api.unavailableReason).toBe('capture')
   })
   it.each(['hidden', 'pagehide'])('releases microphone and timeout on %s without automatically restarting', async event => {
     const input = media(); getUserMedia.mockResolvedValue(input.stream)
