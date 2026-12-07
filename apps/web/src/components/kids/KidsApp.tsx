@@ -3,12 +3,14 @@
 import Link from 'next/link'
 import Image from 'next/image'
 import { useEffect, useRef, useState } from 'react'
-import { BookOpen, Check, Ear, Home, Leaf, LockKeyhole, Moon, Play, RotateCcw, Sprout, Star, X } from 'lucide-react'
+import { BookOpen, Check, Ear, Home, Leaf, Moon, Play, RotateCcw, Sprout, Star, X } from 'lucide-react'
 import { track } from '@/lib/analytics/client'
 import type { KidsAvailability, KidsAttempt, KidsCourse, KidsProfile } from './contracts'
 import type { KidsCurriculumState } from '@/app/kids/_data/curriculum'
 import { KidsActivityView } from './Activities'
 import { ActivityInvitation } from './ActivityInvitation'
+import { KidsActivityTrail } from './KidsActivityTrail'
+import { KidsHomeDock } from './KidsHomeDock'
 import { Moru } from './Moru'
 import { useKidsAudio } from './useKidsAudio'
 import { journeyState, KidsAvatar, KidsBookReplay, KidsHoldExit, KidsJourney, KidsParentGate, KidsRewardStars, KidsRoomPreview } from './KidsJourney'
@@ -128,7 +130,7 @@ export function KidsHome({ availability, curriculum, profiles = [], selectedProf
         <h1 className="kids-sr">{complete ? '오늘도 반가웠어!' : course ? '소리 섬으로 출발!' : '핍이 준비하고 있어요'}</h1>
       </div>
     </section>
-    <footer className="kids-home-footer"><nav className="kids-home-nav" aria-label="섬에서 더 놀기"><button className="kids-button kids-library-button" aria-label="그림책 다시 읽기" disabled={!book || !canFree} onClick={openBook}><BookOpen size={44} /></button><button className="kids-button kids-room-button" aria-label={rewards ? '핍의 방 꾸미기' : '핍의 방 미리보기'} onClick={() => { stop(); if (canFree) setRoom(true); else void play('/kids/media/curriculum/time-goodbye.wav') }}><Home size={44} /></button><button className="kids-button" aria-label="보호자 안내" onClick={openAdult}><LockKeyhole size={38} /></button></nav><p className="kids-sr">{course ? known ? '아이 프로필에 이어할 위치가 저장돼요' : '보호자와 프로필을 골라 주세요' : '보호자와 함께 기다려 주세요'}</p></footer>
+    <footer className="kids-home-footer"><KidsHomeDock course={course} bookDisabled={!canFree} rewardsEnabled={!!rewards} onBook={openBook} onRoom={() => { stop(); if (canFree) setRoom(true); else void play('/kids/media/curriculum/time-goodbye.wav') }} onAdult={openAdult} /><p className="kids-sr">{course ? known ? '아이 프로필에 이어할 위치가 저장돼요' : '보호자와 프로필을 골라 주세요' : '보호자와 함께 기다려 주세요'}</p></footer>
     {failed && <div className="kids-audio-error" role="alert"><Ear size={32} aria-hidden="true" /><span className="kids-sr">소리를 재생하지 못했어요. 귀 단추로 다시 들어요.</span></div>}
     {gate && <KidsParentGate onClose={() => setGate(false)} onPass={() => { setGate(false); setAdult(true); refreshRewards(); track({ name: 'kids_action', props: { action: 'adult_open', activity: 'none' } }) }} />}
     {adult && <AdultDialog profiles={profiles} onClose={() => setAdult(false)} onSelect={onSelectProfile} onCreate={onCreateProfile} reason={availability.reason} guardian={rewards && profile && <KidsGuardian key={profile.id} profileId={profile.id} profileName={profile.name} state={rewardState ?? null} onSetLimit={rewards.onSetLimit} onReload={rewards.onReload} onChange={changed} onInteraction={familyAction} />} />}
@@ -194,7 +196,7 @@ export function KidsCoursePlayer({ course, initialProgress, onProgress, onBookBe
   if (!loaded) return <main className="kids-world kids-loading" aria-busy="true"><Moru /></main>
   if (!activity) return <KidsComplete course={course} onBookBegin={onBookBegin} onBookPage={onBookPage} />
   return <main className="kids-world kids-course" aria-label="오늘의 소리 놀이" data-saving={saving}>
-    <header className="kids-course-header"><KidsHoldExit onOpen={() => { stop(); setExit(true) }} /><div className="kids-progress" aria-label={`${course.activities.length}개 활동 중 ${session.index + 1}번째`}>{course.activities.map((item, index) => <span key={item.id} data-active={index === session.index} data-done={index < session.index}>{index < session.index && <Check size={20} />}</span>)}</div><span /></header>
+    <header className="kids-course-header"><KidsHoldExit onOpen={() => { stop(); setExit(true) }} /><KidsActivityTrail activities={course.activities} index={session.index} /><span /></header>
     <section className="kids-activity-stage" aria-label={activity.instruction}>
       {!begun ? <ActivityInvitation activity={activity} busy={opening} onStart={() => void startActivity()} /> : <KidsActivityView key={activity.id} activity={activity} play={src => { void play(src); track({ name: 'kids_action', props: { action: 'listen', activity: activity.kind } }) }} playingAudio={playing ? activeSrc : null} onFeedback={setFeedback} onComplete={advance} onBookBegin={onBookBegin} onBookPage={onBookPage ? async (id, page) => { await onBookPage(id, page) } : undefined} />}
     </section>

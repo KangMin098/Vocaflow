@@ -26,7 +26,7 @@ test.beforeAll(async () => {
   const bundle = await build({ entryPoints: [path.join(__dirname, 'fixtures/kids-curriculum-entry.tsx')], bundle: true, write: false, format: 'iife', jsx: 'automatic', alias: { '@': path.join(web, 'src'), 'next/image': shim, 'next/link': shim, 'next/navigation': shim, '@/lib/analytics/client': shim }, define: { 'process.env.NODE_ENV': '"development"' } })
   script = bundle.outputFiles![0].text
   // Real Kids styles in the same order as /kids/layout.tsx, plus browser-reset essentials.
-  css = 'html,body{margin:0;padding:0}button,input{font:inherit}button{cursor:pointer}*{box-sizing:border-box}' + ['kids.css', 'kids-tablet.css', 'kids-delight.css', 'kids-world.css'].map(name => readFileSync(path.join(web, 'src/components/kids', name), 'utf8')).join('\n')
+  css = 'html,body{margin:0;padding:0}button,input{font:inherit}button{cursor:pointer}*{box-sizing:border-box}' + ['kids.css', 'kids-tablet.css', 'kids-delight.css', 'kids-world.css', 'kids-course-trail.css', 'kids-home-dock.css'].map(name => readFileSync(path.join(web, 'src/components/kids', name), 'utf8')).join('\n')
 })
 
 async function mount(page: Page, scene: Scene) {
@@ -57,7 +57,12 @@ async function geometry(page: Page, choices = false) {
   const colorCardBackgrounds = await page.locator('.kids-answer:has([data-kids-word-kind=color])').evaluateAll(cards => cards.map(card => getComputedStyle(card).backgroundColor))
   if (colorCardBackgrounds.length > 1) expect(new Set(colorCardBackgrounds).size, 'Color choices must share a neutral background').toBe(1)
 }
-async function capture(page: Page, info: TestInfo, name: string) { const file = info.outputPath(`UI-fixture-only-${name}.png`); await page.screenshot({ path: file }); await info.attach(`UI-fixture-only-${name}`, { path: file, contentType: 'image/png' }) }
+async function capture(page: Page, info: TestInfo, name: string) {
+  // Capture the settled illustration, not the first frame of its short arrival fade.
+  await page.evaluate(async () => { await Promise.all(document.getAnimations().filter(animation => Number.isFinite(animation.effect?.getComputedTiming().iterations)).map(animation => animation.finished.catch(() => {}))) })
+  const file = info.outputPath(`UI-fixture-only-${name}.png`)
+  await page.screenshot({ path: file }); await info.attach(`UI-fixture-only-${name}`, { path: file, contentType: 'image/png' })
+}
 
 test('Kids curriculum UI fixture: real books, E guide, object atlases and quiz/support fit the tablet', async ({ page }, info) => {
       test.setTimeout(120_000)
@@ -88,6 +93,9 @@ test('Kids curriculum UI fixture: real books, E guide, object atlases and quiz/s
       await test.step('Pip action invitation, supportive retries and large completion choices', async () => {
         await mount(page, { kind: 'player', unit: 'colors' })
         await expect(page.getByTestId('kids-activity-invitation')).toHaveAttribute('data-kind', 'listen')
+        await expect(page.locator('.kids-activity-trail [role=listitem]')).toHaveCount(5)
+        await expect(page.locator('.kids-activity-trail [aria-current=step]')).toHaveAttribute('data-kind', 'listen')
+        await expect(page.locator('.kids-activity-trail button')).toHaveCount(0)
         await expect(page.locator('.kids-invitation .kids-character')).toHaveAttribute('data-mood', 'wonder')
         await expect.poll(() => page.locator('.kids-invitation [data-pose=wonder]').evaluate(image => (image as HTMLImageElement).naturalWidth)).toBeGreaterThan(0)
         await capture(page, info, 'listen-invitation')
@@ -109,6 +117,8 @@ test('Kids curriculum UI fixture: real books, E guide, object atlases and quiz/s
         await capture(page, info, 'found-and-next')
         await page.getByRole('button', { name: '다음 활동', exact: true }).click()
         await expect(page.getByTestId('kids-activity-invitation')).toHaveAttribute('data-kind', 'trace')
+        await expect(page.locator('.kids-activity-trail [aria-current=step]')).toHaveAttribute('data-kind', 'trace')
+        await expect(page.locator('.kids-activity-trail [data-done=true]')).toHaveCount(1)
         await expect.poll(() => page.evaluate(() => (window as unknown as { kidsCurriculumFixture: BrowserFixture }).kidsCurriculumFixture.events.filter(event => event.type === 'activity-saved').length)).toBe(1)
         await capture(page, info, 'trace-invitation')
         await mount(page, { kind: 'complete', unit: 'colors' })
@@ -125,6 +135,7 @@ test('Kids curriculum UI fixture: real books, E guide, object atlases and quiz/s
         await capture(page, info, 'large-completion-choices')
         await page.emulateMedia({ reducedMotion: 'reduce' })
         await mount(page, { kind: 'player', unit: 'colors' })
+        await expect(page.locator('.kids-invitation-art')).toHaveCSS('transform', 'none')
         await page.getByRole('button', { name: '안내 듣고 활동 시작', exact: true }).click(); await played(page, 1)
         await page.getByRole('button', { name: '파랑', exact: true }).click(); await played(page, 2)
         const motion = await page.locator('.kids-guide .kids-character').evaluate(element => ({ animation: getComputedStyle(element).animationName, transform: getComputedStyle(element).transform }))

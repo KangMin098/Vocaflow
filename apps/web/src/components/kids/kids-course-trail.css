@@ -1,0 +1,23 @@
+/* apps/web/src/components/kids/kids-course-trail.css */
+.kids-progress.kids-activity-trail { gap:clamp(13px,2vw,26px); isolation:isolate; min-height:68px; }
+.kids-progress.kids-activity-trail>span { position:relative; flex:none; width:48px; height:48px; border:3px solid #fffdf1; border-radius:18px; background:#eee9da; color:#7c8c83; box-shadow:0 4px 0 #c8c8b5; }
+.kids-progress.kids-activity-trail>span+span::before { content:''; position:absolute; right:calc(100% + 3px); top:50%; width:clamp(13px,2vw,26px); height:5px; border-radius:5px; background:#d8decc; z-index:-1; }
+.kids-progress.kids-activity-trail>span[data-active=true] { width:64px; height:64px; border-radius:23px; border-color:#fff5cc; color:#225f68; background:#ffd15d; box-shadow:0 5px 0 #c08a31,0 0 0 5px #fff4ce; }
+.kids-progress.kids-activity-trail>span[data-done=true] { color:#39765d; border-color:#f7ffed; background:#d2e8bd; box-shadow:0 4px 0 #9bb48b; }
+.kids-trail-picture { width:25px; height:25px; stroke-width:2.3; }
+[data-active=true]>.kids-trail-picture { width:34px; height:34px; }
+.kids-trail-done { position:absolute; right:-5px; bottom:-5px; width:20px; height:20px; padding:2px; border:2px solid #fffbed; border-radius:50%; color:white; background:#39765d; }
+.kids-invitation-art { animation:kids-arrival var(--dur-slower,500ms) var(--ease-out,cubic-bezier(0,0,.2,1)) both; }
+@keyframes kids-arrival { from { opacity:.35; transform:translateY(10px); } to { opacity:1; transform:none; } }
+@keyframes kids-arrival-fade { from { opacity:.35; } to { opacity:1; } }
+html[data-reduced-motion=on] .kids-invitation-art { animation-name:kids-arrival-fade; }
+@media (prefers-reduced-motion:reduce) { .kids-invitation-art { animation-name:kids-arrival-fade; } }
+@media (max-width:649px) {
+  .kids-progress.kids-activity-trail { gap:9px; min-height:54px; }
+  .kids-progress.kids-activity-trail>span { width:34px; height:38px; border-radius:13px; border-width:2px; }
+  .kids-progress.kids-activity-trail>span[data-active=true] { width:46px; height:50px; border-radius:16px; }
+  .kids-progress.kids-activity-trail>span+span::before { width:9px; height:4px; }
+  .kids-trail-picture { width:20px; height:20px; }
+  [data-active=true]>.kids-trail-picture { width:27px; height:27px; }
+  .kids-trail-done { width:17px; height:17px; padding:1px; }
+}
