@@ -9,6 +9,9 @@ import { describe, expect, it } from 'vitest'
 
 import { parseStoryWordSaveInput, saveStoryWord, unitWordAt, type StoryWordSaveClient } from '../save-word'
 import { splitUnitParagraphs, tokenizeWords } from '../../../../components/library/story/story-view'
+import { fetchDueFirstVocabularies } from '@/lib/wordvault/study-queries'
+import type { SupabaseClient } from '@supabase/supabase-js'
+import type { Database } from '@vocaflow/types'
 
 type Json = Record<string, any> // eslint-disable-line @typescript-eslint/no-explicit-any
 
@@ -243,5 +246,33 @@ describe('기존 행 보존 · 멱등 · 오류 정제', () => {
     expect(f.calls.filter((c) => c.startsWith('insert'))).toEqual(['insert:vocabularies'])
     expect(f.inserts[0]).not.toHaveProperty('stability')
     expect(f.inserts[0]).not.toHaveProperty('next_review_at')
+  })
+
+  it('읽기에서 저장한 낱말은 기존 due 우선 큐의 신규 카드로 이어지고 숙달은 늘지 않는다', async () => {
+    const f = fake()
+    await save(f)
+    const now = new Date('2026-12-07T00:00:00Z')
+    const rows = [
+      { id: 'due', user_id: UID, word: 'rock', next_review_at: '2026-12-06T00:00:00Z' },
+      ...f.vocab.map(row => ({ next_review_at: null, stability: null, review_count: 0, ...row })),
+      { id: 'other', user_id: OTHER, word: 'private', next_review_at: null },
+    ] as Json[]
+    const reader = { from: () => {
+      let selected = [...rows]
+      const chain = {
+        select: () => chain,
+        eq: (key: string, value: unknown) => { selected = selected.filter(row => row[key] === value); return chain },
+        not: (key: string) => { selected = selected.filter(row => row[key] !== null); return chain },
+        is: (key: string) => { selected = selected.filter(row => row[key] === null); return chain },
+        lte: (key: string, value: string) => { selected = selected.filter(row => row[key] <= value); return chain },
+        order: () => chain,
+        limit: async (n: number) => ({ data: selected.slice(0, n), error: null }),
+      }
+      return chain
+    } } as unknown as SupabaseClient<Database>
+    const queue = await fetchDueFirstVocabularies(reader, UID, now)
+    expect(queue.map(row => row.word)).toEqual(['rock', 'look'])
+    expect(queue[1]).toMatchObject({ stability: null, review_count: 0, next_review_at: null })
+    expect(f.calls.filter(call => /apply_review|update/.test(call))).toEqual([])
   })
 })

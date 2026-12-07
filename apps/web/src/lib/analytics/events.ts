@@ -24,6 +24,8 @@ type LevelValue = 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | null
  * "지문이 샐 수 없다" 의 구조적 근거다.
  */
 export type PublicEvent =
+  | { name: 'course_progress_viewed'; props: { surface: 'map' | 'growth'; enrolled: boolean } }
+  | { name: 'course_progress_action'; props: { surface: 'map' | 'growth'; action: 'unit' | 'evidence' | 'continue' | 'catalog' } }
   | { name: 'course_viewed'; props: { enrolled: boolean; priority: 'plan' | 'course' | 'unavailable' } }
   | { name: 'course_action'; props: { action: 'register' | 'open' | 'next' | 'pause' | 'skip'; budget: 20 | 40 | 60 } }
   | { name: 'kids_viewed'; props: { surface: 'home' | 'course' | 'complete' } }
@@ -803,6 +805,8 @@ export function trialLinkPropsValid(name: string, props: unknown): boolean | nul
  */
 const EVENT_REGISTRY: Record<PublicEventName, true> = {
   kids_viewed: true,
+  course_progress_viewed: true,
+  course_progress_action: true,
   course_viewed: true,
   course_action: true,
   kids_action: true,
@@ -973,9 +977,11 @@ export function isSafeProps(props: unknown): boolean {
 
 /** Kids/Course events never accept names, profile ids, transcripts or arbitrary strings. */
 export function kidsPropsValid(name: string, props: unknown): boolean | null {
-  if (name !== 'kids_viewed' && name !== 'kids_action' && name !== 'course_viewed' && name !== 'course_action') return null
+  if (name !== 'kids_viewed' && name !== 'kids_action' && name !== 'course_viewed' && name !== 'course_action' && name !== 'course_progress_viewed' && name !== 'course_progress_action') return null
   if (!props || typeof props !== 'object' || Array.isArray(props)) return false
   const values = props as Record<string, unknown>
+  if (name === 'course_progress_viewed') return Object.keys(values).length === 2 && ['map', 'growth'].includes(String(values.surface)) && typeof values.enrolled === 'boolean'
+  if (name === 'course_progress_action') return Object.keys(values).length === 2 && ['map', 'growth'].includes(String(values.surface)) && ['unit', 'evidence', 'continue', 'catalog'].includes(String(values.action))
   if (name === 'course_viewed') return Object.keys(values).length === 2 && typeof values.enrolled === 'boolean' && typeof values.priority === 'string' && ['plan', 'course', 'unavailable'].includes(values.priority)
   if (name === 'course_action') return Object.keys(values).length === 2 && typeof values.action === 'string' && ['register', 'open', 'next', 'pause', 'skip'].includes(values.action) && typeof values.budget === 'number' && [20, 40, 60].includes(values.budget)
   if (name === 'kids_viewed') return Object.keys(values).length === 1 && ['home', 'course', 'complete'].includes(String(values.surface))

@@ -11,6 +11,7 @@ import { courseBudget, nextCoursePosition, type CourseBudget, type CourseSnapsho
 import { COURSE_BLOCK_NAME, PRESCRIPTION_BLOCK_NAME } from '@/lib/learner/prescription-blocks'
 import { track } from '@/lib/analytics/client'
 import { CourseUnitCheck } from './CourseUnitCheck'
+import { projectCourseProgress } from '@/lib/course/progress'
 
 const BUTTON = 'inline-flex min-h-[44px] items-center justify-center rounded-[var(--r-md)] border border-[var(--bd)] px-4 py-2 text-[14px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--p)] disabled:opacity-50'
 
@@ -30,6 +31,8 @@ export function CourseTodayClient({ snapshot, priority, clock = () => performanc
   const [supportVersion, setSupportVersion] = useState(0)
   const startedAt = useRef(0)
   const course = snapshot.courses.find(c => c.id === snapshot.enrollment?.course_id)
+  let progress = null
+  try { progress = projectCourseProgress(snapshot).course } catch { /* Invalid receipts are never displayed as completion. */ }
   const position = course ? nextCoursePosition(course, snapshot.outcomes) : null
   const suggested = courseBudget(budget)
   const owner = snapshot.viewerId
@@ -91,6 +94,7 @@ export function CourseTodayClient({ snapshot, priority, clock = () => performanc
   return (
     <section aria-labelledby="course-today-title" data-course-id={course?.id ?? ''} className="break-keep rounded-[var(--r-lg)] border border-[var(--bd)] bg-[var(--bg)] p-5 md:p-7">
       <h2 id="course-today-title" className="font-display text-xl text-[var(--t1)]">{COURSE_BLOCK_NAME}</h2>
+      {progress && <p data-testid="course-today-progress" data-course-id={progress.id} data-completed-steps={progress.completedSteps} data-total-steps={progress.totalSteps} data-completed-units={progress.completedUnits} className="mt-3 text-sm text-[var(--t2)]">마친 걸음 {progress.completedSteps}/{progress.totalSteps} · 마친 유닛 {progress.completedUnits}/{progress.totalUnits} · 건너뜀 {progress.skippedSteps}</p>}
       <p className="mt-2 text-sm text-[var(--t2)]">고른 교재를 한 걸음씩 이어가요. 쉰 날의 분량은 쌓이지 않아요.</p>
       {snapshot.courses.length === 0 && <p className="mt-4">발행된 자료로 과정을 준비하고 있어요. <Link href="/library/textbooks" className={BUTTON}>교재 둘러보기</Link></p>}
       {(snapshot.courses.length > 0 || snapshot.enrollment) && (
