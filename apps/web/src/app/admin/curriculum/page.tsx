@@ -16,7 +16,7 @@ import { ASSET_LABEL, mostLacking, READINESS_LABEL, SUPPLY_ASSETS } from '@/lib/
 import { AUDIENCE_BANDS } from '@/lib/learner/audience'
 import { createAdminClient } from '@/lib/supabase/admin'
 
-export const metadata = { title: '커리큘럼 공급 지도 — Vocaflow Admin' }
+export const metadata = { title: '커리큘럼 공급 지도 — everyEn Admin' }
 export const dynamic = 'force-dynamic'
 
 const CHIP =

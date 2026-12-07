@@ -11,7 +11,7 @@ import { AdminScreenHelp } from '@/components/admin/AdminScreenHelp'
 import { requireAdmin } from '@/lib/auth/require-admin'
 import { createAdminClient } from '@/lib/supabase/admin'
 
-export const metadata = { title: '연령 적합성 판정 — Vocaflow Admin' }
+export const metadata = { title: '연령 적합성 판정 — everyEn Admin' }
 export const dynamic = 'force-dynamic'
 
 const TABS = [

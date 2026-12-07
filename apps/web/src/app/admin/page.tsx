@@ -46,7 +46,7 @@ import { requireAdmin } from '@/lib/auth/require-admin'
 import { createAdminClient } from '@/lib/supabase/admin'
 
 export const metadata = {
-  title: '대시보드 — Vocaflow Admin',
+  title: '대시보드 — everyEn Admin',
   description: '파이프라인 실측 현황 · 처리 대기 · 최근 변경',
 }
 

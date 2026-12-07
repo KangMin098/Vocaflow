@@ -169,7 +169,7 @@ export async function createAiGeneratedSource(
   const slug = `${input.collectionSlug}-ai-seed-${ts}`
 
   const citation = [
-    'Generated via Vocaflow VCB seed-list command',
+    'Generated via everyEn VCB seed-list command',
     input.specId !== null ? `spec_id=${input.specId}` : null,
     `run_id=${input.runId}`,
     `count=${input.itemCount}`,

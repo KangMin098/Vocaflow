@@ -69,7 +69,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
                 공통으로 쓰는 표식이라, 그걸 로고로 쓰면 로고가 아니라 출신 표시가 된다.
                 (실측: public/ 에 로고 자산 0개 — docs/design/00-inventory.md §0-5) */}
             <LogoMark />
-            <span className="font-display text-[22px] font-[500] tracking-[-0.02em] text-[var(--ju)]">vocaflow</span>
+            <span className="font-display text-[22px] font-[500] tracking-[-0.02em] text-[var(--ju)]">everyEn</span>
           </Link>
 
           {/* 우측 — 미세한 액션 */}
@@ -111,7 +111,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
             개인정보 처리방침
           </Link>
           <span className="text-t3">·</span>
-          <span>© 2026 Vocaflow</span>
+          <span>© 2026 everyEn</span>
         </div>
       </footer>
     </div>

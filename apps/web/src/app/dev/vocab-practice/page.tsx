@@ -17,7 +17,7 @@ export default function Page() {
         <p className="font-mono text-[11px] text-[var(--t3)]">DEV · 격리 화면 · 합성 문항 · 기록 없음</p>
         <h1 className="font-display text-[20px] font-[800] text-[var(--t1)]">어휘 — 문맥에 맞지 않는 낱말 찾기</h1>
         <p className="break-keep font-body text-[13px] text-[var(--t2)]">
-          교재 「Vocaflow Vocab」 의 vocab_choice 유형을 기존 연습 플레이어로 푸는 화면입니다. 학습자 공개 전 — DB 채점 확장 · 공급 자격 승인 대기.
+          교재 「everyEn Vocab」 의 vocab_choice 유형을 기존 연습 플레이어로 푸는 화면입니다. 학습자 공개 전 — DB 채점 확장 · 공급 자격 승인 대기.
         </p>
       </header>
       <VocabPracticeDev />

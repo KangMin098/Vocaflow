@@ -10,7 +10,7 @@ import { OgCard, OG_SIZE, ogCardText, type OgCardProps } from '@/lib/seo/og-card
 import { loadKoreanOgFont } from '@/lib/seo/og-font'
 
 export const runtime = 'edge'
-export const alt = 'Vocaflow — 글이 어려운 게 아니라 내가 아는 비율이 다른 겁니다'
+export const alt = 'everyEn — 글이 어려운 게 아니라 내가 아는 비율이 다른 겁니다'
 export const size = OG_SIZE
 export const contentType = 'image/png'
 

@@ -4,8 +4,9 @@ import { cookies } from 'next/headers'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { createClient } from '@/lib/supabase/server'
 import type { KidsProfile } from '@/components/kids/contracts'
+import { PLAY_PROFILE_COOKIE } from '@/lib/brand'
 
-export const KIDS_PROFILE_COOKIE = 'vocaflow-kids-child'
+export const KIDS_PROFILE_COOKIE = PLAY_PROFILE_COOKIE
 export const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i
 export interface KidsAccount { signedIn: boolean; profiles: KidsProfile[]; selectedId: string | null; available: boolean }
 

@@ -12,7 +12,7 @@ import { fetchVrlTaxonomy, type VrlTaxonomyData } from '@/lib/admin/vrl/queries'
 import { VrlTaxonomyClient } from './VrlTaxonomyClient'
 
 export const metadata = {
-  title: 'VRL Taxonomy — Vocaflow Admin',
+  title: 'VRL Taxonomy — everyEn Admin',
   description: 'VRL 분류 체계 (Levels/Tracks/Domains/Skills) read-only',
 }
 

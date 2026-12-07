@@ -19,7 +19,7 @@
     "reading:1": {
       "band": 1,
       "step": 1,
-      "title": "Vocaflow Reading Starter",
+      "title": "everyEn Reading Starter",
       "schoolBand": "초등 저학년",
       "units": [
         {
@@ -381,7 +381,7 @@
     "reading:2": {
       "band": 2,
       "step": 2,
-      "title": "Vocaflow Reading 1",
+      "title": "everyEn Reading 1",
       "schoolBand": "초등 고학년",
       "units": [
         {
@@ -906,7 +906,7 @@
     "reading:3": {
       "band": 3,
       "step": 3,
-      "title": "Vocaflow Reading 2",
+      "title": "everyEn Reading 2",
       "schoolBand": "중학 1-2학년",
       "units": [
         {
@@ -1451,7 +1451,7 @@
     "reading:4": {
       "band": 4,
       "step": 4,
-      "title": "Vocaflow Reading 3",
+      "title": "everyEn Reading 3",
       "schoolBand": "중학 3학년",
       "units": [
         {
@@ -1998,7 +1998,7 @@
     "reading:5": {
       "band": 5,
       "step": 5,
-      "title": "Vocaflow Reading 4",
+      "title": "everyEn Reading 4",
       "schoolBand": "고1",
       "units": [
         {
@@ -2573,7 +2573,7 @@
     "reading:6": {
       "band": 6,
       "step": 6,
-      "title": "Vocaflow Reading 5",
+      "title": "everyEn Reading 5",
       "schoolBand": "고2",
       "units": [
         {
@@ -3140,7 +3140,7 @@
     "reading:7": {
       "band": 7,
       "step": 7,
-      "title": "Vocaflow Reading 6",
+      "title": "everyEn Reading 6",
       "schoolBand": "고3 / 수능 상위",
       "units": [
         {
@@ -3738,7 +3738,7 @@
       "seriesId": "vocab",
       "unitsPerVolume": 20,
       "step": 2,
-      "title": "Vocaflow Vocab Starter",
+      "title": "everyEn Vocab Starter",
       "schoolBand": "초등 고학년",
       "units": [
         {
@@ -4402,7 +4402,7 @@
       "seriesId": "vocab",
       "unitsPerVolume": 20,
       "step": 3,
-      "title": "Vocaflow Vocab Basic",
+      "title": "everyEn Vocab Basic",
       "schoolBand": "중학 1-2학년",
       "units": [
         {
@@ -5072,7 +5072,7 @@
       "seriesId": "vocab",
       "unitsPerVolume": 20,
       "step": 4,
-      "title": "Vocaflow Vocab Intermediate",
+      "title": "everyEn Vocab Intermediate",
       "schoolBand": "중학 3학년",
       "units": [
         {
@@ -5739,7 +5739,7 @@
       "seriesId": "vocab",
       "unitsPerVolume": 20,
       "step": 5,
-      "title": "Vocaflow Vocab Advanced",
+      "title": "everyEn Vocab Advanced",
       "schoolBand": "고1",
       "units": [
         {
@@ -6402,7 +6402,7 @@
       "seriesId": "vocab",
       "unitsPerVolume": 20,
       "step": 6,
-      "title": "Vocaflow Vocab Master",
+      "title": "everyEn Vocab Master",
       "schoolBand": "고2",
       "units": [
         {
@@ -7069,7 +7069,7 @@
       "seriesId": "vocab",
       "unitsPerVolume": 20,
       "step": 7,
-      "title": "Vocaflow Vocab Final",
+      "title": "everyEn Vocab Final",
       "schoolBand": "고3 / 수능 상위",
       "units": [
         {
@@ -7736,7 +7736,7 @@
       "seriesId": "syntax",
       "unitsPerVolume": 20,
       "step": 2,
-      "title": "Vocaflow Syntax Starter",
+      "title": "everyEn Syntax Starter",
       "schoolBand": "초등 고학년",
       "units": [
         {
@@ -8443,7 +8443,7 @@
       "seriesId": "syntax",
       "unitsPerVolume": 20,
       "step": 3,
-      "title": "Vocaflow Syntax Basic",
+      "title": "everyEn Syntax Basic",
       "schoolBand": "중학 1-2학년",
       "units": [
         {
@@ -9154,7 +9154,7 @@
       "seriesId": "syntax",
       "unitsPerVolume": 20,
       "step": 4,
-      "title": "Vocaflow Syntax Intermediate",
+      "title": "everyEn Syntax Intermediate",
       "schoolBand": "중학 3학년",
       "units": [
         {
@@ -9869,7 +9869,7 @@
       "seriesId": "syntax",
       "unitsPerVolume": 20,
       "step": 5,
-      "title": "Vocaflow Syntax Advanced",
+      "title": "everyEn Syntax Advanced",
       "schoolBand": "고1",
       "units": [
         {
@@ -10579,7 +10579,7 @@
       "seriesId": "syntax",
       "unitsPerVolume": 20,
       "step": 6,
-      "title": "Vocaflow Syntax Master",
+      "title": "everyEn Syntax Master",
       "schoolBand": "고2",
       "units": [
         {
@@ -11291,7 +11291,7 @@
       "seriesId": "syntax",
       "unitsPerVolume": 20,
       "step": 7,
-      "title": "Vocaflow Syntax Final",
+      "title": "everyEn Syntax Final",
       "schoolBand": "고3 / 수능 상위",
       "units": [
         {

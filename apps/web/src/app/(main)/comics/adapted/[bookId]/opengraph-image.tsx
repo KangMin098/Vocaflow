@@ -17,7 +17,7 @@ import { loadKoreanOgFont } from '@/lib/seo/og-font'
 import { ogQueryUrl } from '@/lib/seo/og-queries'
 
 export const runtime = 'edge'
-export const alt = 'Vocaflow — 같은 책, 그림으로 먼저'
+export const alt = 'everyEn — 같은 책, 그림으로 먼저'
 export const size = OG_SIZE
 export const contentType = 'image/png'
 
@@ -50,7 +50,7 @@ export default async function Image({ params }: { params: { bookId: string } }) 
 
   const props: OgCardProps = {
     kind: 'Comics',
-    title: b?.title ?? 'Vocaflow',
+    title: b?.title ?? 'everyEn',
     subtitle: b?.author ?? null,
     badges: [
       b?.cefr_band ?? b?.cefr_level ?? null,

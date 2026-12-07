@@ -12,7 +12,7 @@ import { loadCurriculum } from '@/lib/curriculum/load'
 import { canDoIsEmpty } from '@/lib/curriculum/readiness'
 import { createAdminClient } from '@/lib/supabase/admin'
 
-export const metadata = { title: '커리큘럼 단계 정의 — Vocaflow Admin' }
+export const metadata = { title: '커리큘럼 단계 정의 — everyEn Admin' }
 export const dynamic = 'force-dynamic'
 
 const fmt = (n: number | null) => (n === null ? '—' : n.toLocaleString('ko-KR'))

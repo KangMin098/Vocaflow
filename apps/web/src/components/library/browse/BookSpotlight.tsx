@@ -85,7 +85,7 @@ export function BookSpotlight({ books, recommended, artwork, onOpen }: Props) {
       </div>}
       <div className="book-spotlight__scrim" aria-hidden />
       <div className="book-spotlight__copy" key={`copy-${book?.id ?? 'gallery'}`}>
-        <p className="book-spotlight__eyebrow">{book ? '이야기 속 한 권' : 'VOCAFLOW · BOOKS'}</p>
+        <p className="book-spotlight__eyebrow">{book ? '이야기 속 한 권' : 'everyEn · BOOKS'}</p>
         <h2>{book ? book.title : <>읽고 싶은 이야기,<br />그 안에서 만나는 영어.</>}</h2>
         {book?.author && <p className="book-spotlight__byline">{book.author}</p>}
         {book && <p className="book-spotlight__meta">{[book.genre_norm, book.cefr_band ?? book.cefr_level, formatReadingTime(book.reading_minutes)].filter(Boolean).join(' · ')}</p>}

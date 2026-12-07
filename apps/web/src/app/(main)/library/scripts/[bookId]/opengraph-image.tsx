@@ -22,7 +22,7 @@ import { readableLabel } from '@/lib/library/readable-level'
 // Edge — Node 에서는 Next 가 번들한 기본 폰트를 못 읽어 이미지가 통째로 500 이 난다
 // (`/fit/s` 구현의 실측 주석 참조).
 export const runtime = 'edge'
-export const alt = 'Vocaflow — 영어 원문을 어휘와 함께'
+export const alt = 'everyEn — 영어 원문을 어휘와 함께'
 export const size = OG_SIZE
 export const contentType = 'image/png'
 
@@ -64,7 +64,7 @@ export default async function Image({ params }: { params: { bookId: string } }) 
 
   const props: OgCardProps = {
     kind: 'Dispatches',
-    title: a?.title ?? 'Vocaflow',
+    title: a?.title ?? 'everyEn',
     subtitle: a?.author ?? null,
     badges: [
       a?.cefr_level ?? null,

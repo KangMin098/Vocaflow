@@ -29,7 +29,7 @@ import { createAdminClient } from '@/lib/supabase/admin'
 import { AUDIENCE_BANDS } from '@/lib/learner/audience'
 
 export const metadata = {
-  title: '학습자·보호자 — Vocaflow Admin',
+  title: '학습자·보호자 — everyEn Admin',
   description: '계정 목록 · 구간 · 학년 · 칸 · 목적 · 진단 여부',
 }
 

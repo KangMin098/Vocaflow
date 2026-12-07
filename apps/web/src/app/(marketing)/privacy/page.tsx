@@ -8,7 +8,7 @@ const SECTIONS: LegalSection[] = [
     id: 'overview',
     title: '개요',
     paragraphs: [
-      'Vocaflow(이하 "회사")는 회원의 개인정보를 소중하게 여기며, 「개인정보 보호법」을 비롯한 관련 법령을 준수합니다.',
+      'everyEn(이하 "회사")는 회원의 개인정보를 소중하게 여기며, 「개인정보 보호법」을 비롯한 관련 법령을 준수합니다.',
       '본 방침은 어떤 정보를 수집하고, 어떻게 사용·보관·파기하는지 가능한 한 쉬운 언어로 설명합니다.',
     ],
   },
@@ -112,7 +112,7 @@ const SECTIONS: LegalSection[] = [
     id: 'contact',
     title: '문의 · 책임자',
     paragraphs: [
-      '개인정보 보호 책임자: Vocaflow 개인정보팀',
+      '개인정보 보호 책임자: everyEn 개인정보팀',
       '이메일: privacy@vocaflow.app',
       '본 방침은 법령·서비스 변경에 따라 갱신되며, 중요한 변경은 시행 7일 전 공지합니다. 변경 이력은 페이지 상단 "버전" 표시로 확인할 수 있습니다.',
     ],
@@ -127,7 +127,7 @@ export default function PrivacyPage() {
   return (
     <LegalPage
       title="개인정보처리방침"
-      intro="Vocaflow는 회원의 개인정보를 소중히 다룹니다. 어떤 정보를 어떻게 사용하는지 가능한 한 쉽게 설명했습니다."
+      intro="everyEn은 회원의 개인정보를 소중히 다룹니다. 어떤 정보를 어떻게 사용하는지 가능한 한 쉽게 설명했습니다."
       effectiveDate="2026-05-01"
       version="1.0"
       sections={SECTIONS}

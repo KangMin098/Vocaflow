@@ -11,7 +11,7 @@ import { parsePage } from '@/lib/admin/users-list-math'
 import { requireAdmin } from '@/lib/auth/require-admin'
 import { createAdminClient } from '@/lib/supabase/admin'
 
-export const metadata = { title: '학급 — Vocaflow Admin', description: '교사가 만든 학급과 구성원 수 (조회 전용)' }
+export const metadata = { title: '학급 — everyEn Admin', description: '교사가 만든 학급과 구성원 수 (조회 전용)' }
 export const dynamic = 'force-dynamic'
 
 export default async function AdminClassesPage({

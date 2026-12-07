@@ -12,7 +12,7 @@ import { AdminScreenHelp } from '@/components/admin/AdminScreenHelp'
 import { fetchVrlDiagnostic, type VrlDiagnosticData } from '@/lib/admin/vrl/queries'
 
 export const metadata = {
-  title: 'VRL Diagnostic — Vocaflow Admin',
+  title: 'VRL Diagnostic — everyEn Admin',
   description: 'VRL 진단 테스트/문항 관리',
 }
 

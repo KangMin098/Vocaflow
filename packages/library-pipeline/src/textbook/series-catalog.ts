@@ -107,8 +107,8 @@ function rungFrom(step: number, brand: string, suffix: string, types: SeriesItem
 
 export { audienceRung } from './series-defs/rung'
 
-const VOCAB_BRAND = 'Vocaflow Vocab'
-const SYNTAX_BRAND = 'Vocaflow Syntax'
+const VOCAB_BRAND = 'everyEn Vocab'
+const SYNTAX_BRAND = 'everyEn Syntax'
 
 /** 계단 이름 — 시장이 쓰는 말(Starter/Basic/…)을 따른다. 새 말을 지으면 매대에서 안 읽힌다. */
 const SUFFIX: Record<number, string> = {

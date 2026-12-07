@@ -110,30 +110,30 @@ export const metadata: Metadata = {
   // 메신저·SNS 미리보기에서 무시된다 — 공유 링크에 제목을 붙여 놔도 안 보인다(2026-08-17 실측).
   metadataBase: SITE_URL,
   title: {
-    default: "Vocaflow — 영어 스크립트 기반 종합 학습",
-    template: "%s | Vocaflow",
+    default: "everyEn — 영어 스크립트 기반 종합 학습",
+    template: "%s | everyEn",
   },
   description:
     "영어 스크립트를 붙여넣고 AI가 자동으로 단어장·플래시카드·게임·퀴즈를 생성합니다.",
-  keywords: ["영어 학습", "단어장", "Vocaflow", "WordVault", "SpellForge", "WordBlitz", "ScriptQuiz"],
-  authors: [{ name: "Vocaflow Team" }],
-  creator: "Vocaflow",
+  keywords: ["영어 학습", "단어장", "everyEn", "WordVault", "SpellForge", "WordBlitz", "ScriptQuiz"],
+  authors: [{ name: "everyEn Team" }],
+  creator: "everyEn",
   openGraph: {
     type: "website",
     locale: "ko_KR",
-    siteName: "Vocaflow",
-    title: "Vocaflow — 영어 스크립트 기반 종합 학습",
+    siteName: "everyEn",
+    title: "everyEn — 영어 스크립트 기반 종합 학습",
     description: "AI가 만드는 나만의 영어 학습 코스",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Vocaflow",
+    title: "everyEn",
     description: "영어 스크립트 기반 종합 학습 플랫폼",
   },
   manifest: "/manifest.json",
   icons: {
-    icon: "/favicon.ico",
-    apple: "/apple-touch-icon.png",
+    icon: [{ url: "/everyen-icon.svg", type: "image/svg+xml" }],
+    apple: "/everyen-icon-180.png",
   },
 };
 

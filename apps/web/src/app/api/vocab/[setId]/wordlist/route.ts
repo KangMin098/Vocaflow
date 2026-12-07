@@ -67,7 +67,7 @@ export async function GET(_req: Request, { params }: { params: { setId: string }
     status: 200,
     headers: {
       'Content-Type': 'text/csv; charset=utf-8',
-      'Content-Disposition': `attachment; filename="vocaflow-wordlist-${setId}.csv"`,
+      'Content-Disposition': `attachment; filename="everyen-wordlist-${setId}.csv"`,
       'Cache-Control': 'public, max-age=300',
     },
   })

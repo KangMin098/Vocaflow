@@ -6,12 +6,13 @@ import { loadKidsAccount } from '../_data/profiles'
 import { loadKidsProgress, submitKidsQuizSupportStep, saveKidsProgress, submitKidsUnitQuiz } from '../actions'
 import { kidsCurriculumEnabled, loadKidsCurriculum } from '../_data/curriculum-server'
 import { redirect } from 'next/navigation'
+import { PLAY_APP_PATH } from '@/lib/brand'
 import { kidsRewardsEnabled } from '../_data/rewards-server'
 import { beginKidsBookRead, beginKidsCourse, recordKidsBookPage } from '../_data/rewards-actions'
 
 export default async function KidsCoursePage() {
   const account = await loadKidsAccount()
-  if (!account.selectedId) redirect('/kids')
+  if (!account.selectedId) redirect(PLAY_APP_PATH)
   if (!kidsCurriculumEnabled()) {
     const availability = await loadKidsCourse('sun-moon-v0-01')
     if (!availability.course) return <KidsHome availability={availability} />

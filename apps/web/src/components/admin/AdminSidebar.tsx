@@ -46,7 +46,7 @@ export function AdminSidebar() {
         href="/admin"
         className="flex h-[var(--admin-header-height)] min-h-11 items-center gap-2 px-5 text-sm font-semibold text-[var(--t1)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--bdf)]"
       >
-        <ShieldCheck size={19} aria-hidden /> Vocaflow{' '}
+        <ShieldCheck size={19} aria-hidden /> everyEn{' '}
         <span className="font-mono text-[11px] text-[var(--t2)]">Admin</span>
       </Link>
       <nav aria-label="관리자 업무 영역" className="flex-1 px-3 py-4">

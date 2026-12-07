@@ -20,7 +20,7 @@ const IMPRINT = {
   family: 'structure',
   seriesLine: 'STRUCTURE · 구조 계열',
   grain: '해부와 분해 — 조각으로 나눠 본 것',
-  lockup: { kicker: 'VOCAFLOW VOCABULARY', volumeFormat: 'VOL. {n}', titleMaxLines: 4 },
+  lockup: { kicker: 'everyEn VOCABULARY', volumeFormat: 'VOL. {n}', titleMaxLines: 4 },
   coverGrid: { ratio: '3:4', plateInset: 8, scrimStrength: 0.35 },
   palette: { ink: 'ink', paper: 'paper', accent: 'accent' },
   typography: { display: 'english', body: 'body', numerals: 'mono' },
@@ -33,7 +33,7 @@ describe('각인 → 규격 — 여덟 항목이 전부 화면 쪽으로 건너�
   it('캔버스가 정한 값을 그대로 낸다', () => {
     const lockup = coverLockupOf(IMPRINT)
     expect(lockup).not.toBeNull()
-    expect(lockup!.kicker).toBe('VOCAFLOW VOCABULARY')
+    expect(lockup!.kicker).toBe('everyEn VOCABULARY')
     expect(lockup!.volumeFormat).toBe('VOL. {n}')
     expect(lockup!.titleMaxLines).toBe(4)
     expect(lockup!.plateInset).toBe(8)

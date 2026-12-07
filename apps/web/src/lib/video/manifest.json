@@ -5,7 +5,7 @@
     {
       "id": "intro-platform",
       "kind": "intro",
-      "title": "Vocaflow",
+      "title": "everyEn",
       "subtitle": "글의 난이도가 아니라, 내가 아는 비율을 잽니다.",
       "seconds": 24.73,
       "captions": "intro-platform.vtt",
@@ -236,7 +236,7 @@
     {
       "id": "series-reading",
       "kind": "series",
-      "title": "Vocaflow Reading",
+      "title": "everyEn Reading",
       "subtitle": "글 전체의 논지를 잡는가",
       "seconds": 12.33,
       "captions": "series-reading.vtt",
@@ -248,7 +248,7 @@
       ],
       "evidence": [
         {
-          "label": "Vocaflow Reading 재고",
+          "label": "everyEn Reading 재고",
           "value": "715,607",
           "source": "textbook_shelf_inventory() 2026-09-13 실측"
         },
@@ -285,7 +285,7 @@
     {
       "id": "series-vocab",
       "kind": "series",
-      "title": "Vocaflow Vocab",
+      "title": "everyEn Vocab",
       "subtitle": "문맥에서 낱말을 고르고 쓰는가",
       "seconds": 11.97,
       "captions": "series-vocab.vtt",
@@ -297,7 +297,7 @@
       ],
       "evidence": [
         {
-          "label": "Vocaflow Vocab 재고",
+          "label": "everyEn Vocab 재고",
           "value": "411,607",
           "source": "textbook_shelf_inventory() 2026-09-13 실측"
         },
@@ -334,7 +334,7 @@
     {
       "id": "series-syntax",
       "kind": "series",
-      "title": "Vocaflow Syntax",
+      "title": "everyEn Syntax",
       "subtitle": "문장 구조와 어법을 다루는가",
       "seconds": 11.97,
       "captions": "series-syntax.vtt",
@@ -346,7 +346,7 @@
       ],
       "evidence": [
         {
-          "label": "Vocaflow Syntax 재고",
+          "label": "everyEn Syntax 재고",
           "value": "238,474",
           "source": "textbook_shelf_inventory() 2026-09-13 실측"
         },

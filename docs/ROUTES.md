@@ -1,6 +1,6 @@
 # Routes Map
 
-Vocaflow A4(2026-12-07): `/curriculum`은 로그인한 학습자의 활성 과정 경로를, `/dashboard`는 같은 진행 계산과 실제 유닛 점검/지원 근거를 읽는다. 유닛 탐색은 기록을 쓰지 않으며 과정 실행은 `/hub`로 이어진다. 기존 깃발 뒤 `/guardian`의 자녀 과정 요약은 매 조회에서 active 보호자 연결과 과정 적격성을 검증하고 진행 수만 제공한다. 새 라우트·DB 쓰기 권한은 없다. 상세 수용 범위는 [PROGRESS](./vocaflow-2.0/PROGRESS.md).
+everyEn A4(2026-12-07): `/curriculum`은 로그인한 학습자의 활성 과정 경로를, `/dashboard`는 같은 진행 계산과 실제 유닛 점검/지원 근거를 읽는다. 유닛 탐색은 기록을 쓰지 않으며 과정 실행은 `/hub`로 이어진다. 기존 깃발 뒤 `/guardian`의 자녀 과정 요약은 매 조회에서 active 보호자 연결과 과정 적격성을 검증하고 진행 수만 제공한다. 새 라우트·DB 쓰기 권한은 없다. 상세 수용 범위는 [PROGRESS](./vocaflow-2.0/PROGRESS.md).
 
 도서 팝업 미리보기(2026-11-30): `GET /api/library/books/[bookId]/preview`는 호출자 RLS로 `published`·`copyright_safe_in_kr=true`를 확인한 도서의 목차·첫 장·본문 해시에 결속된 삽화만 반환한다(`private, no-store`). 개인 text ID·장 지정은 받지 않고 등록·진도·단어 쓰기를 실행하지 않는다. RLS에 본문이 가려지면 명시적으로 배포한 《주홍색 연구》 첫 장 공개 샘플판만 `edition=public-sample`로 제공하며 화면에 판본·원문 출처를 표시한다. 그 밖의 책은 본문 준비 불가를 안내한다. 숨겨진 DB 본문을 권한 상승으로 조회하지 않는다. 목록/상세의 ‘본문 미리보기’에서 열며 닫으면 원래 상세와 초점으로 돌아온다.
 
@@ -80,13 +80,15 @@ POST `{ id, action: "revalidate" }`: 원문을 보존하고 한 행의 판정 �
 | `(marketing)` | `/about` / `/curriculum` / `/for/*` / `/standards` / `/fit` / `/fit/s/[payload]` / `/join/[code]` / `/pricing` / `/privacy` / `/terms` / `/video` / `/video/[id]` | 공개 | 랜딩 + 지문 진단 + 학급 초대 + 영상 서가(편별 62) |
 | `(main)` | `/hub` / `/text/*` / `/wordvault/*` 등 | 인증 필요 | AppHeader(상단 막대 + 메가메뉴 · 알약 5 + Class) + CompassRibbon + SessionFrame |
 | `(app)` | `/play/wordblitz` / `/play/pirate-quest` | 인증 | 풀스크린 (셸 메뉴 X · SessionFrame ✓) |
-| `(kids)` | `/kids` / `/kids/course` / `/kids/complete` | guardian authentication | Standalone Kids shell · child profile · today course and resume |
+| standalone Play | `/everyen/play` / `/everyen/play/course` / `/everyen/play/complete` | guardian authentication | everyEn Play · child profile · today course and resume |
 | `admin/*` | `/admin/*` | admin/curator only | AdminSidebar |
 | `dev/*` | `/dev/components` | 개발 | 카탈로그 |
 | `dev/tts-probe` | `/dev/tts-probe` | 개발 | **강의 TTS 프로브(Gate 0)** — 강의 재생에 쓰는 어댑터·엔진을 그대로 돌려 음성 목록·경계 이벤트·40초 발화·큐 연속 재생·낭독 속도를 잰다. `?auto=1` 이면 열자마자 돌고 `window.__TTS_PROBE__` 에 남긴다(하네스 `scripts/csat-lecture/tts-probe.mts`) |
 | `dev/replica/*` | `/dev/replica/tines-home` · `/dev/replica/tines-app` · `/dev/replica/ours-home` · `/dev/replica/ours-app` | **개발 전용 · 배포 차단** | **실물 우선 전환(DD-62) Stage 2 의 자** — 참조 사이트의 판면을 `docs/design/refs/tines/computed.json` 실측값에서 그대로 재현한 내부 복제다. 제품 화면이 아니고 어떤 화면도 이것을 import 하지 않는다. 가드 2겹: `dev/replica/layout.tsx` 가 프로덕션에서 `notFound()`(`REPLICA_ROUTES=on` 일 때만 열린다) + robots `noindex`. 완료 판정은 `node scripts/design/replica-diff.mjs`(홈 픽셀 차이 ≤2% · 앱 상자 ±8px). `ours-*` 는 같은 렌더러·같은 청사진에 **치환 네 가지만**(색·서체·그림·문구) 얹은 것이라 `--ours` 검사가 띠·상자 자리 어긋남 **0** 을 요구한다 |
 | `dev/vocab-practice` | `/dev/vocab-practice` | **개발 전용 · 배포 차단** | **어휘 연습 실행기 격리 화면(v6.2 P-F8d)** — 교재 vocab_choice 유형을 기존 `DcpPlayer` + `DcpUnderlineChoiceItem` 으로 푼다. 합성 문항 · 로컬 채점 · 기록 없음. 프로덕션에서 `notFound()`(`DEV_PRACTICE_ROUTES=on` 일 때만). DB 채점 확장(승인안 A3) 전까지 학습자 화면에 이 유형이 나가지 않는다 |
 | `dev/r0-single-mc` | `/dev/r0-single-mc?material=<목록 id>&attempt=<소문자 uuid>` | **개발 전용 · 기본 꺼짐** | **R0 출처 결속 단일 객관식 이음(T-0375/T-0376)** — 프로덕션 `notFound()` · 서버 전용 `R0_SINGLE_MC_DEV=1` 일 때만(관문이 인증 · 저장소보다 먼저). 같은 시도의 자기 상태를 먼저 읽어 stored 는 읽기 전용 최소 결과(제출 0), ready 만 문항(`R0SingleMcTask`). 개인 내용은 `useStoryAuthGuard` 가 same 일 때만. 새 시도 ID 는 「시작」에서만. 현재 자료 HOLD · 자격 UNKNOWN 이라 문항은 열리지 않는다. 메뉴 · 분석 이벤트 없음 · 평가 · 효과 증거 아님 |
+
+이전 `/kids`, `/kids/course`, `/kids/complete`의 GET은 위 정식 주소로 이동한다. 선택한 자녀는 소유권 재확인 후 이어받으며 기존 API·미디어 주소는 호환성을 유지한다. 브랜드 표기는 [BRANDING](./BRANDING.md)를 따른다.
 
 ---
 
@@ -625,6 +627,6 @@ CSAT 분석은 `#analysis-context`, `#analysis-evidence`, `#analysis-distractor`
 
 CSAT 데스크톱 판면(2026-09-18): `/csat`의 기출 구조 비교와 `/csat/dissect?item=...`의 원문·구조도 판면만 폭을 넓힌다. 예측 학습과 `/csat/formulas`의 읽기 폭은 유지한다. 기존 `#analysis-evidence` 등 deep link는 해당 관계를 선택하고 설명 위치로 연결한다.
 
-### Kids 이용 시간 API (2026-12-07)
+### everyEn Play 이용 시간 API (2026-12-07)
 
-`POST /api/kids/usage`: 로그인한 보호자의 자녀 이용 시간 영수증 전송. 같은 Origin·JSON·4KB 이하·정확한 필드만 허용하며 응답은 `no-store`다. `begin`은 `{childId, operation:'begin', sessionId}`, `tick`은 `{childId, operation:'tick', sessionId, sequence, active}`. 세션/자녀 ID는 UUID이고 tick 순번은 1~1,000,000의 정수, active는 불리언이다. begin은 `{sessionId,nextSequence}`, tick은 서버 원기록에서 계산한 `KidsTimeBudget`을 반환한다. 시각과 이용 초는 클라이언트에서 받지 않는다. 인증·자녀 소유권·멱등 확인은 Kids 서버 액션과 동일하다. JSON/필드 오류는 400, Origin/저장 거부는 일반화된 403이며 GET 변경은 없다. `KIDS_REWARDS_ENABLED` 기본 OFF.
+`POST /api/kids/usage`: 로그인한 보호자의 자녀 이용 시간 영수증 전송. 같은 Origin·JSON·4KB 이하·정확한 필드만 허용하며 응답은 `no-store`다. `begin`은 `{childId, operation:'begin', sessionId}`, `tick`은 `{childId, operation:'tick', sessionId, sequence, active}`. 세션/자녀 ID는 UUID이고 tick 순번은 1~1,000,000의 정수, active는 불리언이다. begin은 `{sessionId,nextSequence}`, tick은 서버 원기록에서 계산한 `KidsTimeBudget`을 반환한다. 시각과 이용 초는 클라이언트에서 받지 않는다. 인증·자녀 소유권·멱등 확인은 everyEn Play 서버 액션과 동일하다. JSON/필드 오류는 400, Origin/저장 거부는 일반화된 403이며 GET 변경은 없다. `KIDS_REWARDS_ENABLED` 기본 OFF.

@@ -79,7 +79,7 @@ export function bookJsonLd(b: BookFacts): JsonLdString {
       // 학습용 서술 — 이 카탈로그가 원문 그대로가 아니라 **어휘와 함께** 읽히는 곳임을 말한다.
       isPartOf: {
         '@type': 'Collection',
-        name: 'Vocaflow Library',
+        name: 'everyEn Library',
         url: absoluteUrl('/library/books'),
       },
       ...(typeof b.wordCount === 'number' && b.wordCount > 0

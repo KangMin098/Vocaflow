@@ -12,7 +12,7 @@ const ok = (over: Partial<VocabBrandCanvas> = {}): VocabBrandCanvas => ({
   family: 'list',
   seriesLine: '목록 계열',
   grain: '축적과 질서 — 세어서 줄 세운 것',
-  lockup: { kicker: 'VOCAFLOW VOCABULARY', volumeFormat: 'VOL. {n}', titleMaxLines: 2 },
+  lockup: { kicker: 'everyEn VOCABULARY', volumeFormat: 'VOL. {n}', titleMaxLines: 2 },
   coverGrid: { ratio: '3:4', plateInset: 8, scrimStrength: 0.35 },
   palette: { ink: 'ink', paper: 'paper', accent: 'accent' },
   typography: { display: 'english', body: 'body', numerals: 'mono' },

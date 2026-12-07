@@ -227,6 +227,14 @@ const nextConfig = {
    * · 독해로 보낸다 — 이 주소가 가리킬 수 있었던 것은 독해뿐이다(매대 함수가 독해 사다리만
    *   읽었으므로 다른 시리즈는 학습자 화면에 존재한 적이 없다). 추측이 아니라 사실이다.
    */
+  async rewrites() {
+    // Public product address; the existing implementation keeps its data contracts.
+    return [
+      { source: '/everyen/play', destination: '/kids' },
+      { source: '/everyen/play/course', destination: '/kids/course' },
+      { source: '/everyen/play/complete', destination: '/kids/complete' },
+    ]
+  },
   async redirects() {
     return [
       {

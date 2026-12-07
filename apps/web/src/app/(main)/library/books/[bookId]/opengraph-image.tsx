@@ -17,7 +17,7 @@ import { loadKoreanOgFont } from '@/lib/seo/og-font'
 import { ogQueryUrl } from '@/lib/seo/og-queries'
 
 export const runtime = 'edge'
-export const alt = 'Vocaflow — 영어 원서를 챕터별 어휘와 함께'
+export const alt = 'everyEn — 영어 원서를 챕터별 어휘와 함께'
 export const size = OG_SIZE
 export const contentType = 'image/png'
 
@@ -54,7 +54,7 @@ export default async function Image({ params }: { params: { bookId: string } }) 
 
   const props: OgCardProps = {
     kind: 'Books',
-    title: b?.title ?? 'Vocaflow',
+    title: b?.title ?? 'everyEn',
     subtitle: b?.author ?? null,
     badges: [
       b?.cefr_band ?? b?.cefr_level ?? null,

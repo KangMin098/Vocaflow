@@ -84,7 +84,7 @@ export const PLAIN_STEPS: readonly PlainStep[] = [
     terms: ['series', 'gradeStep', 'questionType'],
     example: {
       caption: '주문 하나가 필요한 몫으로 바뀌는 모습',
-      before: { label: '고른 것', text: 'Vocaflow Reading · 고1' },
+      before: { label: '고른 것', text: 'everyEn Reading · 고1' },
       after: {
         label: '계산된 것',
         text: '20단원 × 3문제 = 60문제가 필요해요. 이 책이 쓰는 문제 유형 11가지 중 재고가 0인 유형이 있으면 먼저 채워야 해요.',

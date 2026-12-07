@@ -1,4 +1,6 @@
-# Vocaflow
+# everyEn
+
+브랜드와 앱 표기: [everyEn · everyEn Play](docs/BRANDING.md).
 
 > 영어 스크립트 기반 9 모듈 종합 학습 플랫폼. 한국 고등학생~성인 대상.
 > Web (Next.js 14) + iOS/Android (React Native Expo, Phase 2).

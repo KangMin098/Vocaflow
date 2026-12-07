@@ -22,7 +22,7 @@ interface PageProps {
 }
 
 export const metadata = {
-  title: '글 검수 — Vocaflow Admin',
+  title: '글 검수 — everyEn Admin',
 }
 
 interface ArticleRow {

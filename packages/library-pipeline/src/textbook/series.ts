@@ -133,7 +133,7 @@ export interface SeriesRung {
  * ⚠️ 이름은 **사람이 정할 일**이다. 여기 있는 것은 자리를 잡아 두기 위한 것이고,
  *   바꾸려면 이 상수 하나만 고치면 된다 — 화면·리포트가 전부 여기서 읽는다.
  */
-export const SERIES_BRAND = 'Vocaflow Reading' as const
+export const SERIES_BRAND = 'everyEn Reading' as const
 
 /**
  * 계단 일곱.

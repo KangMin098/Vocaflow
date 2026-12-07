@@ -524,7 +524,7 @@ function BookBody({ v, introInHero = false }: { v: BookVariant; introInHero?: bo
             {v.estBasis && (
               <Section title="V-Level 추정 근거">
                 <p className="mb-2 break-keep font-body text-[12px] leading-[1.6] text-[var(--t2)]">
-                  V-Level은 Vocaflow가 단어 난이도로 매긴 단계예요. 숫자가 클수록 어려운 단어가 많아요. 아래는 이 단계로 본 이유예요.
+                  V-Level은 everyEn이 단어 난이도로 매긴 단계예요. 숫자가 클수록 어려운 단어가 많아요. 아래는 이 단계로 본 이유예요.
                 </p>
                 <p className="font-body text-[12px] italic leading-[1.6] text-[var(--t2)]">
                   {v.estBasis}

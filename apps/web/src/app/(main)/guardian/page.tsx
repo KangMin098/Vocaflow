@@ -24,7 +24,7 @@ import { createAdminClient } from '@/lib/supabase/admin'
 import { createClient } from '@/lib/supabase/server'
 
 export const dynamic = 'force-dynamic'
-export const metadata = { title: '보호자 — Vocaflow', robots: { index: false } }
+export const metadata = { title: '보호자 — everyEn', robots: { index: false } }
 
 function GuardianClosed() {
   return (

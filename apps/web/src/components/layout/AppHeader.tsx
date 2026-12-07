@@ -151,11 +151,11 @@ export function AppHeader({ band = null }: AppHeaderProps) {
       <div data-app-nav-row className="mx-auto flex h-[72px] w-full max-w-[1360px] items-center gap-6 border-b border-[color-mix(in_srgb,var(--ju)_16%,transparent)] px-4 lg:px-10">
         <Link
           href="/hub"
-          aria-label="Vocaflow 홈"
+          aria-label="everyEn 홈"
           className={`flex min-h-[44px] shrink-0 items-center gap-2 rounded-full transition-opacity duration-[var(--dur-normal)] hover:opacity-90 ${FOCUS}`}
         >
           <LogoMark />
-          <span className="font-display text-[22px] font-[500] tracking-[-0.02em] text-[var(--ju)]">vocaflow</span>
+          <span className="font-display text-[22px] font-[500] tracking-[-0.02em] text-[var(--ju)]">everyEn</span>
         </Link>
 
         {/* 글자 메뉴 — 오늘 · 과정 · 서재 · 연습 · 기록(미취학은 셋). 순서가 곧 화면의 순서다. */}

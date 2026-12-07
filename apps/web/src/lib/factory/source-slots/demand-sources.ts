@@ -47,7 +47,7 @@ export const DEMAND_SOURCES: readonly DemandSource[] = [
   },
   {
     id: 'series_reading',
-    name: 'Vocaflow Reading 시리즈(독해 7단)',
+    name: 'everyEn Reading 시리즈(독해 7단)',
     kind: 'series',
     books: 7, // SERIES_SPINE 7단 = 7권(1~2단은 초등 — 자리표 수준 밖)
     passagesPerBook: null,
@@ -68,7 +68,7 @@ export const DEMAND_SOURCES: readonly DemandSource[] = [
   },
   {
     id: 'series_vocab',
-    name: 'Vocaflow Vocab 시리즈(어휘 6단)',
+    name: 'everyEn Vocab 시리즈(어휘 6단)',
     kind: 'series',
     books: 6,
     passagesPerBook: null,
@@ -84,7 +84,7 @@ export const DEMAND_SOURCES: readonly DemandSource[] = [
   },
   {
     id: 'series_syntax',
-    name: 'Vocaflow Syntax 시리즈(구문 6단)',
+    name: 'everyEn Syntax 시리즈(구문 6단)',
     kind: 'series',
     books: 6,
     passagesPerBook: null,

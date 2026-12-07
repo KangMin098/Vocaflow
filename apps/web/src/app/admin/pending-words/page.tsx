@@ -37,7 +37,7 @@ import { createClient } from '@/lib/supabase/server'
 import { PendingWordActions } from './PendingWordActions'
 
 export const metadata = {
-  title: 'Pending Words — Vocaflow Admin',
+  title: 'Pending Words — everyEn Admin',
   description: '미매칭 lemma 큐 — 추출 시 shared_dictionary 부재 lemma 누적',
 }
 

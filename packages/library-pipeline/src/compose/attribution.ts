@@ -30,7 +30,7 @@ export const ADAPTATION_PREFIX = 'This is an easier version of an article by'
 export function buildAdaptationAttribution(publisher: string, url?: string): string {
   if (!publisher.trim()) return ''
   const where = url && /^https?:/i.test(url) ? ` (${url})` : ''
-  return `${ADAPTATION_PREFIX} ${publisher}${where}. Vocaflow rewrote it for easier reading.`
+  return `${ADAPTATION_PREFIX} ${publisher}${where}. everyEn rewrote it for easier reading.`
 }
 
 /** 발행사 목록 → 표기 문단 한 줄. */
@@ -40,7 +40,7 @@ export function buildAttribution(publishers: ReadonlyArray<string>): string {
     publishers.length === 1
       ? publishers[0]!
       : `${publishers.slice(0, -1).join(', ')} and ${publishers[publishers.length - 1]!}`
-  return `${ATTRIBUTION_PREFIX} ${names}. Vocaflow wrote this text from those facts.`
+  return `${ATTRIBUTION_PREFIX} ${names}. everyEn wrote this text from those facts.`
 }
 
 /**

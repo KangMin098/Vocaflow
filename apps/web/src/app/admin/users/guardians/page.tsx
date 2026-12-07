@@ -12,7 +12,7 @@ import { parsePage } from '@/lib/admin/users-list-math'
 import { requireAdmin } from '@/lib/auth/require-admin'
 import { createAdminClient } from '@/lib/supabase/admin'
 
-export const metadata = { title: '보호자 연결 — Vocaflow Admin', description: '보호자와 자녀 계정 연결 (조회 전용)' }
+export const metadata = { title: '보호자 연결 — everyEn Admin', description: '보호자와 자녀 계정 연결 (조회 전용)' }
 export const dynamic = 'force-dynamic'
 
 const STATUS: Record<string, string> = { pending: '확인 대기', active: '확인됨', revoked: '해제됨' }

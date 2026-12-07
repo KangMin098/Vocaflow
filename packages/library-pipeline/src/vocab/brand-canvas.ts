@@ -94,7 +94,7 @@ export interface VocabBrandCanvas {
  * 읽으면 DB 를 고쳐도 표지가 안 따라오고, 그 순간 캔버스가 다시 장식이 된다.
  */
 export const BRAND_LOCKUP_SPEC = {
-  kicker: 'VOCAFLOW VOCABULARY',
+  kicker: 'everyEn VOCABULARY',
   volumeFormat: 'VOL. {n}',
   /** 4 인 이유는 `titleMaxLines` 주석에 있다 — 480px 판형이 아니라 150px 타일에서 잰 값이다. */
   titleMaxLines: 4,

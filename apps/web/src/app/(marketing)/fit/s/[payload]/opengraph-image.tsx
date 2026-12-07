@@ -121,7 +121,7 @@ export default async function Image({ params }: { params: { payload: string } })
           >
             V
           </div>
-          <div style={{ display: 'flex', fontSize: 26, fontWeight: 700, color: INK }}>Vocaflow</div>
+          <div style={{ display: 'flex', fontSize: 26, fontWeight: 700, color: INK }}>everyEn</div>
           <div style={{ display: 'flex', fontSize: 22, color: FAINT, marginLeft: 6 }}>
             지문 난이도 진단
           </div>

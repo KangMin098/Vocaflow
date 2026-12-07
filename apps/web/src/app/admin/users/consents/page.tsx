@@ -12,7 +12,7 @@ import { parsePage } from '@/lib/admin/users-list-math'
 import { requireAdmin } from '@/lib/auth/require-admin'
 import { createAdminClient } from '@/lib/supabase/admin'
 
-export const metadata = { title: '동의 기록 — Vocaflow Admin', description: '약관·개인정보 동의 이력 (조회 전용)' }
+export const metadata = { title: '동의 기록 — everyEn Admin', description: '약관·개인정보 동의 이력 (조회 전용)' }
 export const dynamic = 'force-dynamic'
 
 export default async function AdminConsentsPage({

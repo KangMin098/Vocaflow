@@ -19,7 +19,7 @@ import { loadKoreanOgFont } from '@/lib/seo/og-font'
 import { ogQueryUrl } from '@/lib/seo/og-queries'
 
 export const runtime = 'edge'
-export const alt = 'Vocaflow — 퍼블릭 도메인 만화를 영어 원문 그대로'
+export const alt = 'everyEn — 퍼블릭 도메인 만화를 영어 원문 그대로'
 export const size = OG_SIZE
 export const contentType = 'image/png'
 
@@ -71,7 +71,7 @@ export default async function Image({ params }: { params: { slug: string } }) {
         seriesTitle: c.pd_comic_series?.title ?? c.series_title,
         issueNo: c.issue_no,
       })
-    : 'Vocaflow'
+    : 'everyEn'
 
   // 아카이브 원본 표기가 우리 이름표와 다를 때만 부제로 — 같은 말을 두 줄에 겹쳐 쓰지 않는다.
   const subtitle = c && c.title !== title ? c.title : null

@@ -32,7 +32,7 @@ import {
 import { CurationConsole } from './CurationConsole'
 
 export const metadata = {
-  title: 'ACP Pipeline — Vocaflow Admin',
+  title: 'ACP Pipeline — everyEn Admin',
   description: 'Article Curation Pipeline v1.0 — VOA · NASA · NIH · Simple Wikipedia · Wikinews · The Conversation 짧은 글 큐레이션',
 }
 

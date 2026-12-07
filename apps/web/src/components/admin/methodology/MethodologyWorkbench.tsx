@@ -65,7 +65,7 @@ export function MethodologyWorkbench({ bundle, snapshotId }: { bundle: Knowledge
             </section>
           }))}</div>
           <p className={styles.missing}>아직 출처에서 확인하지 못한 항목: {claimKinds.filter(kind => !active.claims.some(c => c.kind === kind)).map(kind => kinds[kind]).join(' · ') || '없음'}</p>
-          <details><summary>같은 의견·다른 의견과 제품 적용</summary>{active.relations.length ? active.relations.map(r => <p key={r.id}>{relationLabels[r.kind]} · {reviewLabels[r.review]} — {r.reason} <button onClick={() => { clear(); selectMethod(r.fromId === active.method.id ? r.toId : r.fromId) }}>연결된 방법 보기</button><span>근거 {r.evidenceIds.length}개</span></p>) : <p>검증할 관계가 아직 등록되지 않았습니다. 의견이 같거나 충돌한다고 결론 내리지 않습니다.</p>}<p>Vocaflow 적용: {active.method.productApplications.join(' · ') || '검토 전. 추천·학습 모듈에 자동 적용하지 않음.'}</p></details>
+          <details><summary>같은 의견·다른 의견과 제품 적용</summary>{active.relations.length ? active.relations.map(r => <p key={r.id}>{relationLabels[r.kind]} · {reviewLabels[r.review]} — {r.reason} <button onClick={() => { clear(); selectMethod(r.fromId === active.method.id ? r.toId : r.fromId) }}>연결된 방법 보기</button><span>근거 {r.evidenceIds.length}개</span></p>) : <p>검증할 관계가 아직 등록되지 않았습니다. 의견이 같거나 충돌한다고 결론 내리지 않습니다.</p>}<p>everyEn 적용: {active.method.productApplications.join(' · ') || '검토 전. 추천·학습 모듈에 자동 적용하지 않음.'}</p></details>
         </> : <><h2>다음 조사로 이어가기</h2><p>선택한 조건에 맞는 확인된 방법이 없습니다. 범위를 넓히거나 조사 공백에서 읽을 자료를 정하세요.</p><button onClick={clear}>전체 범위 보기</button></>}
       </article>
     </div>

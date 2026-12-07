@@ -37,7 +37,7 @@ import {
 import { VocabularyBrowserClient } from './VocabularyBrowserClient'
 
 export const metadata = {
-  title: '사전 DB 직접 관리 — Vocaflow Admin',
+  title: '사전 DB 직접 관리 — everyEn Admin',
   description: 'shared_dictionary 검색 + 다차원 분류 정합 검토',
 }
 

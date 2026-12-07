@@ -14,7 +14,7 @@ const ngsl: SetAttribution = {
   rightsStatus: 'attribution_required_share_alike',
   attributionText: 'NGSL by Browne, Culligan & Phillips',
 }
-const own: SetAttribution = { ...ngsl, title: 'own', license: 'Vocaflow', rightsStatus: 'confirmed', attributionText: null }
+const own: SetAttribution = { ...ngsl, title: 'own', license: 'everyEn', rightsStatus: 'confirmed', attributionText: null }
 
 describe('share-alike word list', () => {
   it('BY-SA 판정 — 권리 상태 또는 라이선스 문자열', () => {
@@ -30,7 +30,7 @@ describe('share-alike word list', () => {
     const lines = csv.trimEnd().split('\n')
     expect(csv).toContain('# Attribution: NGSL by Browne, Culligan & Phillips')
     expect(csv).toContain('https://creativecommons.org/licenses/by-sa/4.0/')
-    expect(csv).toContain('Changes: selected and reordered by Vocaflow.')
+    expect(csv).toContain('Changes: selected and reordered by everyEn.')
     const body = lines.slice(lines.indexOf('word') + 1)
     expect(body).toEqual(['the', 'be', '"a, b"', '"say ""hi"""'])
     expect(lines.filter((l) => !l.startsWith('#')).length).toBe(5)

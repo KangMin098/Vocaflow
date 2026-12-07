@@ -15,6 +15,17 @@ import { createKidsProfile, loadKidsProgress, selectKidsProfile, saveKidsProgres
 describe('guardian account boundary', () => {
   beforeEach(() => { vi.clearAllMocks(); vi.stubEnv('KIDS_CURRICULUM_ENABLED', ''); mocks.course.mockResolvedValue({ course: null, reason: 'content_pending' }); mocks.getUser.mockResolvedValue({ data: { user: { id: 'guardian' } }, error: null }) })
   afterEach(() => { vi.unstubAllEnvs() })
+  it('stores the selected child in one canonical cookie that survives Play reloads', async () => {
+    const id = '11111111-1111-4111-8111-111111111111'
+    const query = { select: vi.fn(), eq: vi.fn(), maybeSingle: vi.fn().mockResolvedValue({ data: { id }, error: null }) }
+    query.select.mockReturnValue(query); query.eq.mockReturnValue(query); mocks.from.mockReturnValue(query)
+    const set = vi.fn()
+    mocks.cookies.mockResolvedValue({ set })
+    await selectKidsProfile({ id, name: 'ignored', avatar: 'seed' })
+    expect(set).toHaveBeenCalledTimes(1)
+    expect(set).toHaveBeenCalledWith('everyen-play-child', id, expect.objectContaining({ path: '/', httpOnly: true, sameSite: 'lax' }))
+    expect(mocks.revalidate).toHaveBeenCalledWith('/everyen/play', 'layout')
+  })
   it('preserves original legacy resume/write before rollout and never opens later courses', async () => {
     const query = { select: vi.fn(), eq: vi.fn(), maybeSingle: vi.fn().mockResolvedValue({ data: { id: 'child', activity_index: 2 }, error: null }), upsert: vi.fn().mockResolvedValue({ error: null }) }
     query.select.mockReturnValue(query); query.eq.mockReturnValue(query); mocks.from.mockReturnValue(query)

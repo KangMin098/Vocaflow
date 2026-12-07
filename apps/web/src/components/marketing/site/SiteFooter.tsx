@@ -16,9 +16,9 @@ export function SiteFooter() {
       <div className="mx-auto max-w-[1360px] px-4 py-14 lg:px-10">
         <div className="grid gap-10 lg:grid-cols-[1fr_3fr]">
           <div>
-            <Link href="/" className={`inline-flex min-h-[44px] items-center gap-2 rounded-full ${FOCUS}`} aria-label="Vocaflow 홈">
+            <Link href="/" className={`inline-flex min-h-[44px] items-center gap-2 rounded-full ${FOCUS}`} aria-label="everyEn 홈">
               <LogoMark />
-              <span className="font-display text-[22px] font-[500] tracking-[-0.02em] text-[var(--ju)]">vocaflow</span>
+              <span className="font-display text-[22px] font-[500] tracking-[-0.02em] text-[var(--ju)]">everyEn</span>
             </Link>
             <p className="mt-3 max-w-[28ch] break-keep font-serif text-[18px] leading-[1.4] text-[var(--ju)]">
               내가 아는 비율로 읽기를 설계합니다.
@@ -42,7 +42,7 @@ export function SiteFooter() {
           </nav>
         </div>
         <p className="mt-10 border-t border-[var(--bd)] pt-6 font-body text-[13px] text-[var(--ju)]">
-          © {new Date().getFullYear()} Vocaflow — 영어 스크립트 기반 어휘 학습
+          © {new Date().getFullYear()} everyEn — 영어 스크립트 기반 어휘 학습
         </p>
       </div>
     </footer>

@@ -32,7 +32,7 @@
 import { SERIES_SPINE } from '../textbook/series'
 
 /** 시리즈 이름. 바꾸려면 이 상수 하나만 고친다 — 화면·리포트가 전부 여기서 읽는다. */
-export const VOCAB_SERIES_BRAND = 'Vocaflow Vocabulary' as const
+export const VOCAB_SERIES_BRAND = 'everyEn Vocabulary' as const
 
 /**
  * `compose/blueprints.ts` 의 청사진 id.

@@ -101,7 +101,7 @@ export default function AboutPage() {
         </section>
 
         <section className={`${WRAP} pb-14`}>
-          <FrameBar tab="Vocaflow 소개" />
+          <FrameBar tab="everyEn 소개" />
           <Frame>
             {intro ? (
               <ComponentVideo video={intro} />
@@ -120,7 +120,7 @@ export default function AboutPage() {
           보라 비중이 63%까지 올라간다(실측 2026-09-23 `ours-corpus`). 크림 위에서 같은 표현을 쓴다. */}
       <section className={`${WRAP} relative grid gap-10 py-20 lg:grid-cols-[1.1fr_1fr]`}>
         <div>
-          <p className="font-display text-[13px] font-[700] uppercase tracking-[0.05em] text-[var(--ju)]">Vocaflow 알아보기</p>
+          <p className="font-display text-[13px] font-[700] tracking-[0.05em] text-[var(--ju)]">everyEn 알아보기</p>
           {/* 참조 문단형 제목 — 앞 문장은 굵게, 이어지는 문장은 같은 크기 보통 굵기 */}
           <h2 className="mt-5 break-keep font-serif text-[32px] leading-[1.15] tracking-[-0.01em] text-[var(--t1)] md:text-[48px]">
             <span className="font-[800]">단어를 외우는 게 아니라 머리에 남게.</span>{' '}

@@ -1,5 +1,6 @@
 // apps/web/src/app/kids/layout.tsx
 import type { Metadata } from 'next'
+import { BRAND_NAME, PLAY_APP_NAME, PLAY_APP_PATH } from '@/lib/brand'
 import '@/components/kids/kids.css'
 import '@/components/kids/kids-tablet.css'
 import '@/components/kids/kids-guardian.css'
@@ -11,7 +12,15 @@ import { KidsUsageSession } from '@/components/kids/KidsUsage'
 import { loadKidsAccount } from './_data/profiles'
 import { kidsRewardsEnabled, loadKidsRewards } from './_data/rewards-server'
 
-export const metadata: Metadata = { title: 'Kids — 핍의 소리 섬', robots: { index: false, follow: false } }
+export const metadata: Metadata = {
+  title: { absolute: `${PLAY_APP_NAME} — 핍의 소리 섬` },
+  applicationName: PLAY_APP_NAME,
+  manifest: '/everyen-play.webmanifest',
+  alternates: { canonical: PLAY_APP_PATH },
+  openGraph: { siteName: BRAND_NAME, title: PLAY_APP_NAME },
+  twitter: { title: PLAY_APP_NAME },
+  robots: { index: false, follow: false },
+}
 
 export default async function KidsLayout({ children }: { children: React.ReactNode }) {
   if (!kidsRewardsEnabled()) return <div className="kids-root">{children}</div>

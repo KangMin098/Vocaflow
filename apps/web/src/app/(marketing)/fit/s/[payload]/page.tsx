@@ -37,8 +37,8 @@ export function generateMetadata({ params }: Params): Metadata {
   const headline = profileHeadline(shared)
   const title =
     shared.fitLevel !== null
-      ? `어휘 기준 ${LEVEL_LABEL[shared.fitLevel]} 수준 추정 · Vocaflow`
-      : `어휘 기준 학년 미확인 · Vocaflow`
+      ? `어휘 기준 ${LEVEL_LABEL[shared.fitLevel]} 수준 추정 · everyEn`
+      : `어휘 기준 학년 미확인 · everyEn`
   const detail = shared.readings
     .filter((r) => [6, 7, 8].includes(r.level))
     .map((r) => `${LEVEL_LABEL[r.level]} ${(r.coverage * 100).toFixed(0)}%`)

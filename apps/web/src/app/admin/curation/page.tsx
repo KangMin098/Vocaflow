@@ -12,7 +12,7 @@ import {
 import { AdminCurationClient } from './AdminCurationClient';
 
 export const metadata = {
-  title: '도서 — Vocaflow Admin',
+  title: '도서 — everyEn Admin',
   description: '도서 수집·검토·발행',
 };
 
