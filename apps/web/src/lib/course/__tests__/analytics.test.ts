@@ -25,11 +25,11 @@ it('preserves Kids validation and ignores unrelated events', () => {
 })
 
 it('allows progress entry and interactions without private identifiers', () => {
-  expect(ALLOWED_EVENTS).toContain('course_progress_viewed')
-  expect(ALLOWED_EVENTS).toContain('course_progress_action')
-  expect(kidsPropsValid('course_progress_viewed', { surface: 'growth', enrolled: true })).toBe(true)
-  expect(kidsPropsValid('course_progress_action', { surface: 'map', action: 'unit' })).toBe(true)
-  expect(kidsPropsValid('course_progress_action', { surface: 'map', action: 'unit', childId: 'private' })).toBe(false)
-  expect(kidsPropsValid('course_progress_viewed', { surface: 'other', enrolled: true })).toBe(false)
-  expect(kidsPropsValid('course_progress_action', { surface: 'growth', action: 'arbitrary' })).toBe(false)
+  expect(ALLOWED_EVENTS).not.toContain('course_progress_viewed')
+  expect(ALLOWED_EVENTS).not.toContain('course_progress_action')
+  expect(kidsPropsValid('course_viewed', { surface: 'growth', enrolled: true })).toBe(true)
+  expect(kidsPropsValid('course_action', { surface: 'map', action: 'unit' })).toBe(true)
+  expect(kidsPropsValid('course_action', { surface: 'map', action: 'unit', childId: 'private' })).toBe(false)
+  expect(kidsPropsValid('course_viewed', { surface: 'other', enrolled: true })).toBe(false)
+  expect(kidsPropsValid('course_action', { surface: 'growth', action: 'arbitrary' })).toBe(false)
 })
