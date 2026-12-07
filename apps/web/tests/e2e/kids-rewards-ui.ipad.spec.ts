@@ -19,7 +19,7 @@ test.beforeAll(async()=>{
   const shim=path.join(__dirname,'fixtures/kids-curriculum-shims.tsx')
   const result=await build({entryPoints:[path.join(__dirname,'fixtures/kids-rewards-entry.tsx')],bundle:true,write:false,format:'iife',jsx:'automatic',alias:{'@':path.join(web,'src'),'next/image':shim,'next/link':shim,'next/navigation':shim,'@/lib/analytics/client':shim},define:{'process.env.NODE_ENV':'"development"'}})
   script=result.outputFiles[0].text
-  css='html,body{margin:0;padding:0}button,input{font:inherit}button{cursor:pointer}*{box-sizing:border-box}'+['kids.css','kids-tablet.css','kids-guardian.css','kids-delight.css'].map(name=>readFileSync(path.join(web,'src/components/kids',name),'utf8')).join('\n')
+  css='html,body{margin:0;padding:0}button,input{font:inherit}button{cursor:pointer}*{box-sizing:border-box}'+['kids.css','kids-tablet.css','kids-guardian.css','kids-delight.css','kids-world.css'].map(name=>readFileSync(path.join(web,'src/components/kids',name),'utf8')).join('\n')
 })
 const read=(page:Page)=>page.evaluate(()=>(window as unknown as {kidsRewardsFixture:BrowserFixture}).kidsRewardsFixture.state)
 async function mount(page:Page,scene:Scene) {
@@ -59,7 +59,7 @@ test('Kids B5 UI fixture: real room purchases, guardian reports and time boundar
     if(url.pathname==='/favicon.ico')return route.fulfill({status:204,body:''})
     if(url.pathname==='/__kids-rewards-fixture.js')return route.fulfill({contentType:'application/javascript',body:script})
     const file=path.resolve(web,'public',`.${decodeURIComponent(url.pathname)}`)
-    if(!(url.pathname.startsWith('/kids/media/')||url.pathname==='/kids/pip-guide.png')||!file.startsWith(path.resolve(web,'public')+path.sep)||!existsSync(file)||! /\.(wav|png|webp|svg)$/.test(file)){unexpected.push(`asset ${url.pathname}`);return route.abort()}
+    if(!(url.pathname.startsWith('/kids/media/')||['/kids/pip-guide.png','/kids/pip-listening-v2.webp','/kids/pip-happy-v2.webp'].includes(url.pathname))||!file.startsWith(path.resolve(web,'public')+path.sep)||!existsSync(file)||! /\.(wav|png|webp|svg)$/.test(file)){unexpected.push(`asset ${url.pathname}`);return route.abort()}
     return route.continue()
   })
   await page.goto(origin)

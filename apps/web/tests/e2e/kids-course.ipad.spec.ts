@@ -105,6 +105,14 @@ test('Kids live five-activity course survives closing its tab and completes with
   else await expect(page.getByRole('img', { name: '이 코스 완료 별 0개', exact: true })).toBeVisible()
   await tabletFrame(page)
   await page.screenshot({ path: testInfo.outputPath('kids-home.png') })
+  const firstStop = page.locator('.kids-journey-node').first()
+  await firstStop.click()
+  await expect(firstStop).toHaveAttribute('data-speaking', 'true')
+  await expect(page.locator('.kids-moru-home .kids-character')).toHaveAttribute('data-mood', 'wonder')
+  await expect.poll(() => page.locator('.kids-moru-home [data-pose=wonder]').evaluate(image => (image as HTMLImageElement).naturalWidth)).toBeGreaterThan(0)
+  await page.screenshot({ path: testInfo.outputPath('kids-home-listening.png') })
+  await expect(firstStop).toHaveAttribute('data-speaking', 'false')
+  await expect(page.locator('.kids-moru-home .kids-character')).toHaveAttribute('data-mood', 'welcome')
   await page.getByRole('button', { name: '그림책 다시 읽기', exact: true }).click()
   const earlyBook = page.getByRole('dialog', { name: '그림책 다시 읽기' })
   await expect(earlyBook.locator('.kids-book-picture img')).toBeVisible()
@@ -158,10 +166,12 @@ test('Kids live five-activity course survives closing its tab and completes with
   await hear(page, '낱말 다시 듣기', 'sun')
   await hear(page, '달', 'sun')
   await expect(page.getByRole('button', { name: '달', exact: true })).toHaveAttribute('data-choice-state', 'retry')
+  await expect(page.locator('.kids-guide .kids-character')).toHaveAttribute('data-mood', 'wonder')
   await expect(page.getByRole('button', { name: '낱말 다시 듣기' })).toBeFocused()
   await hear(page, '달', 'sun')
   await expect(page.getByRole('button', { name: '해', exact: true })).toHaveAttribute('data-choice-state', 'hint')
   await hear(page, '해', 'sun')
+  await expect(page.locator('.kids-guide .kids-character')).toHaveAttribute('data-mood', 'happy')
   await page.getByRole('button', { name: '다음 활동' }).click()
   await begin(page)
   await tabletFrame(page)
@@ -205,6 +215,7 @@ test('Kids live five-activity course survives closing its tab and completes with
   await hear(resumed, '이 장면 읽어 주기', 'story')
   await resumed.getByRole('button', { name: '다음 활동' }).click()
   await expect(resumed.getByRole('heading', { name: '핍과 한 바퀴!' })).toBeVisible()
+  await expect.poll(() => resumed.locator('.kids-complete [data-pose=happy]').evaluate(image => (image as HTMLImageElement).naturalWidth)).toBeGreaterThan(0)
   await expect(resumed.getByRole('img', { name: '이 코스 완료 별 3개', exact: true })).toBeVisible()
   await tabletFrame(resumed)
   await hear(resumed, '핍 인사 듣기', 'complete')
@@ -296,8 +307,16 @@ test('Kids live five-activity course survives closing its tab and completes with
   const width = await resumed.evaluate(() => ({ viewport: document.documentElement.clientWidth, content: document.documentElement.scrollWidth }))
   expect(width.content).toBeLessThanOrEqual(width.viewport)
   expect(lifecycle.filter(item => item.event === 'window-error' || item.event === 'unhandledrejection'), 'Actual window errors and unhandled rejections').toEqual([])
+  await testInfo.attach('usage-navigation-diagnostics', { body: JSON.stringify({ pageErrors, lifecycle, cancelled: cancelled.map(item => ({ ...item, url: new URL(item.url).pathname })), usageSuccess }), contentType: 'application/json' })
+  const usageURL = new URL('/api/kids/usage', process.env.PLAYWRIGHT_BASE_URL ?? 'http://localhost:3000')
+  // Windows WebKit also emits a shortened URL-only console form. Both forms
+  // still require the same pagehide, cancelled request and later successful tick.
+  const unloadMessages = [
+    `Fetch API cannot load ${usageURL.href} due to access control checks.`,
+    `/${usageURL.host}${usageURL.pathname} due to access control checks.`,
+  ]
   const unloadOnly = pageErrors.filter(error => {
-    if (testInfo.project.name === 'chromium' || !/^Fetch API cannot load .*\/api\/kids\/usage due to access control checks\.$/.test(error.message)) return false
+    if (testInfo.project.name === 'chromium' || !unloadMessages.includes(error.message)) return false
     const hide = lifecycle.find(item => item.page === error.page && item.event === 'pagehide' && Math.abs(item.at - error.at) <= 2000)
     return !!hide && cancelled.some(item => item.page === error.page && new URL(item.url).pathname === '/api/kids/usage' && Math.abs(item.at - error.at) <= 2000) && usageSuccess.some(item => item.at > hide.at)
   })

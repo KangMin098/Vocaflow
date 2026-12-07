@@ -98,7 +98,7 @@ export function KidsHome({ availability, curriculum, profiles = [], selectedProf
   const [room, setRoom] = useState(false)
   const [rewardState, setRewardState] = useState(rewards?.state)
   const usage = useKidsUsage()
-  const { play, stop, failed } = useKidsAudio()
+  const { play, stop, failed, playing, activeSrc } = useKidsAudio()
   const course = availability.course
   const { known, cursor, complete, stars } = journeyState(course, initialProgress)
   const quizReady = curriculum?.status === 'quiz' || curriculum?.status === 'support'
@@ -121,8 +121,8 @@ export function KidsHome({ availability, curriculum, profiles = [], selectedProf
     <header className="kids-home-header"><button className="kids-button kids-profile" aria-label="보호자와 프로필 보기" onClick={openAdult}><KidsAvatar profile={profile} /></button><span className="kids-brand">Vocaflow <b>kids</b></span><div className="kids-home-reward">{rewards ? <span className="kids-wallet" aria-label={rewardState?.available ? `남은 별 ${rewardState.balance}개` : '별 기록 확인 중'}><Star fill="currentColor" size={40} /><b>{rewardState?.available ? rewardState.balance : '—'}</b></span> : <KidsRewardStars earned={stars} />}</div></header>
     <section className="kids-island" aria-label="소리 섬 지도">
       <Image className="kids-island-art" src="/kids/media/island/map-v2.webp" alt="" width={1536} height={1024} priority aria-hidden="true" />
-      {course && <KidsJourney course={course} cursor={cursor} known={known} play={src => { void play(src); track({ name: 'kids_action', props: { action: 'listen', activity: 'none' } }) }} />}
-      <div className="kids-moru-home"><Moru mood={complete ? 'happy' : 'welcome'} />{course && <button className="kids-button kids-home-ear" aria-label="핍의 인사 듣기" onClick={() => void play(course.welcomeAudio)}><Ear size={34} /></button>}</div>
+      {course && <KidsJourney course={course} cursor={cursor} known={known} playingAudio={playing ? activeSrc : null} play={src => { void play(src); track({ name: 'kids_action', props: { action: 'listen', activity: 'none' } }) }} />}
+      <div className="kids-moru-home"><Moru mood={complete ? 'happy' : playing ? 'wonder' : 'welcome'} />{course && <button className="kids-button kids-home-ear" aria-label="핍의 인사 듣기" onClick={() => void play(course.welcomeAudio)}><Ear size={34} /></button>}</div>
       <div className="kids-start-wrap">
         {canPlay ? <Link className="kids-button kids-start" href="/kids/course" aria-label={quizReady ? curriculum.status === 'support' ? '소리 함께 다시 만나기' : '유닛 소리 찾기' : cursor ? '오늘 코스 이어하기' : '오늘 코스 시작'} onClick={() => { track({ name: 'kids_action', props: { action: cursor ? 'resume' : 'start', activity: 'none' } }) }}><Play fill="currentColor" size={65} /></Link> : timeBlocked ? <button className="kids-button kids-start" aria-label="오늘은 여기까지. 핍 인사 듣기" onClick={() => void play('/kids/media/curriculum/time-goodbye.wav')}><Moon size={70} /></button> : complete ? <button className="kids-button kids-start" aria-label="오늘 코스를 마쳤어요. 그림책 다시 읽기" onClick={openBook}><Check size={70} /></button> : <button className="kids-button kids-start" aria-label={course ? '보호자와 코스 준비' : '코스를 준비하고 있어요. 보호자 안내'} onClick={openAdult}>{course ? <Play fill="currentColor" size={65} /> : <Sprout size={70} />}</button>}
         <h1 className="kids-sr">{complete ? '오늘도 반가웠어!' : course ? '소리 섬으로 출발!' : '핍이 준비하고 있어요'}</h1>

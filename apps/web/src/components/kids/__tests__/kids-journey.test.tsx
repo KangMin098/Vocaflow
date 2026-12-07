@@ -4,7 +4,7 @@ import React, { act } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { KidsComplete, KidsCoursePlayer, KidsHome } from '../KidsApp'
-import { journeyState, KidsHoldExit } from '../KidsJourney'
+import { journeyState, KidsHoldExit, KidsJourney } from '../KidsJourney'
 import type { KidsCourse, KidsWord } from '../contracts'
 
 const mocks = vi.hoisted(() => ({ play: vi.fn(), stop: vi.fn(), track: vi.fn() }))
@@ -59,6 +59,39 @@ beforeEach(() => {
 afterEach(async () => { if (root) await act(async () => root?.unmount()); root = null; host?.remove(); vi.restoreAllMocks(); vi.useRealTimers() })
 
 describe('Kids island journey', () => {
+  it('shows playback only for the exact instruction source and clears it on end or other audio', async () => {
+    const distinct = { ...course, activities: course.activities.map(activity => ({ ...activity, instructionAudio: `/instruction-${activity.id}.wav` })) }
+    await render(<KidsJourney course={distinct} cursor={1} known play={mocks.play} playingAudio="/instruction-repeat.wav" />)
+    const nodes = () => [...host.querySelectorAll<HTMLButtonElement>('.kids-journey-node')]
+    expect(nodes().map(node => node.dataset.speaking)).toEqual(['false', 'false', 'false', 'true', 'false'])
+    expect(nodes()[1].getAttribute('aria-current')).toBe('step')
+    await render(<KidsJourney course={distinct} cursor={1} known play={mocks.play} playingAudio="/instruction-listen.wav" />)
+    expect(nodes().map(node => node.dataset.speaking)).toEqual(['true', 'false', 'false', 'false', 'false'])
+    for (const playingAudio of [null, '/welcome.wav', undefined]) {
+      await render(<KidsJourney course={distinct} cursor={1} known play={mocks.play} playingAudio={playingAudio} />)
+      expect(host.querySelector('[data-speaking="true"]')).toBeNull()
+    }
+  })
+  it('plays an upcoming instruction without claiming playback, moving the cursor or awarding completion', async () => {
+    const distinct = { ...course, activities: course.activities.map(activity => ({ ...activity, instructionAudio: `/instruction-${activity.id}.wav` })) }
+    await render(<KidsJourney course={distinct} cursor={2} known play={mocks.play} />)
+    await click('그림책 읽기, 안내 듣기')
+    expect(mocks.play).toHaveBeenCalledWith('/instruction-book.wav')
+    expect(host.querySelector('[data-speaking="true"]')).toBeNull()
+    expect([...host.querySelectorAll('.kids-journey-stop')].map(stop => stop.getAttribute('data-state'))).toEqual(['done', 'done', 'current', 'upcoming', 'upcoming'])
+    expect(host.querySelector('[aria-current="step"]')?.getAttribute('aria-label')).toBe('첫소리 찾기, 이어할 활동, 안내 듣기')
+    expect(host.querySelectorAll('.kids-journey-leaf')).toHaveLength(1)
+    expect(host.querySelector('.kids-journey-leaf')?.getAttribute('aria-hidden')).toBe('true')
+  })
+  it('keeps unknown and finished journeys free of a fabricated current marker', async () => {
+    for (const state of [{ cursor: 0, known: false }, { cursor: 5, known: true }]) {
+      await render(<KidsJourney course={course} {...state} play={mocks.play} />)
+      expect(host.querySelector('[aria-current]')).toBeNull()
+      expect(host.querySelector('.kids-journey-leaf')).toBeNull()
+      expect(host.querySelectorAll('button:not([disabled])')).toHaveLength(5)
+    }
+    expect(host.querySelectorAll('.kids-journey-check')).toHaveLength(5)
+  })
   it('does not play a late authorization error after leaving the course', async () => {
     let reject!: (error: Error) => void
     const begin = vi.fn(() => new Promise<void>((_resolve, rejectPromise) => { reject = rejectPromise }))

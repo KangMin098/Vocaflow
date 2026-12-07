@@ -33,16 +33,18 @@ export function KidsRewardStars({ earned }: { earned: number }) {
   </div>
 }
 
-export function KidsJourney({ course, cursor, known, play }: { course: KidsCourse; cursor: number; known: boolean; play: (src: string) => void }) {
+export function KidsJourney({ course, cursor, known, play, playingAudio }: { course: KidsCourse; cursor: number; known: boolean; play: (src: string) => void; playingAudio?: string | null }) {
   return <ol className="kids-journey" aria-label="오늘 코스의 다섯 활동">
     {course.activities.map((activity, index) => {
       const Icon = ICONS[activity.kind]
       const state = known && index < cursor ? 'done' : known && index === cursor ? 'current' : 'upcoming'
       const [x, y] = STOPS[index] ?? STOPS[STOPS.length - 1]
       return <li key={activity.id} className="kids-journey-stop" data-state={state} style={{ '--node-x': `${x}%`, '--node-y': `${y}%` } as CSSProperties}>
-        <button type="button" className="kids-journey-node" aria-current={state === 'current' ? 'step' : undefined} aria-label={`${NAMES[activity.kind]}${state === 'done' ? ', 지나온 활동' : state === 'current' ? ', 이어할 활동' : ''}, 안내 듣기`} onClick={() => play(activity.instructionAudio)}>
+        <button type="button" className="kids-journey-node" data-speaking={playingAudio === activity.instructionAudio} aria-current={state === 'current' ? 'step' : undefined} aria-label={`${NAMES[activity.kind]}${state === 'done' ? ', 지나온 활동' : state === 'current' ? ', 이어할 활동' : ''}, 안내 듣기`} onClick={() => play(activity.instructionAudio)}>
           <Icon size={38} aria-hidden="true" />{state === 'done' && <Check className="kids-journey-check" size={22} aria-hidden="true" />}
+          <span className="kids-journey-sound" aria-hidden="true"><i /><i /><i /></span>
         </button>
+        {state === 'current' && <svg className="kids-journey-leaf" viewBox="0 0 32 26" aria-hidden="true"><path d="M5 21C3 7 14 3 25 4C27 17 18 24 5 21Z" fill="#f4f3b9" stroke="#397557" strokeWidth="2.5" /><path d="M4 23L22 8M10 17L10 11M15 13L21 14" fill="none" stroke="#397557" strokeWidth="2" strokeLinecap="round" /></svg>}
       </li>
     })}
   </ol>

@@ -26,7 +26,7 @@ test.beforeAll(async () => {
   const bundle = await build({ entryPoints: [path.join(__dirname, 'fixtures/kids-curriculum-entry.tsx')], bundle: true, write: false, format: 'iife', jsx: 'automatic', alias: { '@': path.join(web, 'src'), 'next/image': shim, 'next/link': shim, 'next/navigation': shim, '@/lib/analytics/client': shim }, define: { 'process.env.NODE_ENV': '"development"' } })
   script = bundle.outputFiles![0].text
   // Real Kids styles in the same order as /kids/layout.tsx, plus browser-reset essentials.
-  css = 'html,body{margin:0;padding:0}button,input{font:inherit}button{cursor:pointer}*{box-sizing:border-box}' + ['kids.css', 'kids-tablet.css', 'kids-delight.css'].map(name => readFileSync(path.join(web, 'src/components/kids', name), 'utf8')).join('\n')
+  css = 'html,body{margin:0;padding:0}button,input{font:inherit}button{cursor:pointer}*{box-sizing:border-box}' + ['kids.css', 'kids-tablet.css', 'kids-delight.css', 'kids-world.css'].map(name => readFileSync(path.join(web, 'src/components/kids', name), 'utf8')).join('\n')
 })
 
 async function mount(page: Page, scene: Scene) {
@@ -75,7 +75,7 @@ test('Kids curriculum UI fixture: real books, E guide, object atlases and quiz/s
         if (url.pathname === '/favicon.ico') return route.fulfill({ status: 204, body: '' })
         if (url.pathname === '/__kids-curriculum-fixture.js') return route.fulfill({ contentType: 'application/javascript', body: script })
         const file = path.resolve(web, 'public', `.${decodeURIComponent(url.pathname)}`)
-        const permittedMedia = url.pathname.startsWith('/kids/media/') || url.pathname === '/kids/pip-guide.png'
+        const permittedMedia = url.pathname.startsWith('/kids/media/') || ['/kids/pip-guide.png', '/kids/pip-listening-v2.webp', '/kids/pip-happy-v2.webp'].includes(url.pathname)
         if (!permittedMedia || !file.startsWith(path.resolve(web, 'public') + path.sep) || !existsSync(file) || !/\.(?:wav|png|webp|svg)$/.test(file)) { unexpected.push(`asset ${url.pathname}`); return route.abort() }
         // Only checked static media reaches the existing server; no app route or backend request.
         return route.continue()
@@ -88,6 +88,8 @@ test('Kids curriculum UI fixture: real books, E guide, object atlases and quiz/s
       await test.step('Pip action invitation, supportive retries and large completion choices', async () => {
         await mount(page, { kind: 'player', unit: 'colors' })
         await expect(page.getByTestId('kids-activity-invitation')).toHaveAttribute('data-kind', 'listen')
+        await expect(page.locator('.kids-invitation .kids-character')).toHaveAttribute('data-mood', 'wonder')
+        await expect.poll(() => page.locator('.kids-invitation [data-pose=wonder]').evaluate(image => (image as HTMLImageElement).naturalWidth)).toBeGreaterThan(0)
         await capture(page, info, 'listen-invitation')
         await page.getByRole('button', { name: '안내 듣고 활동 시작', exact: true }).click()
         await played(page, 1)
@@ -103,12 +105,14 @@ test('Kids curriculum UI fixture: real books, E guide, object atlases and quiz/s
         await capture(page, info, 'retry-with-pip-help')
         await correct.click(); await played(page, 4)
         await expect(page.locator('.kids-guide')).toHaveAttribute('data-feedback', 'correct')
+        await expect(page.locator('.kids-guide .kids-character')).toHaveAttribute('data-mood', 'happy')
         await capture(page, info, 'found-and-next')
         await page.getByRole('button', { name: '다음 활동', exact: true }).click()
         await expect(page.getByTestId('kids-activity-invitation')).toHaveAttribute('data-kind', 'trace')
         await expect.poll(() => page.evaluate(() => (window as unknown as { kidsCurriculumFixture: BrowserFixture }).kidsCurriculumFixture.events.filter(event => event.type === 'activity-saved').length)).toBe(1)
         await capture(page, info, 'trace-invitation')
         await mount(page, { kind: 'complete', unit: 'colors' })
+        await expect.poll(() => page.locator('.kids-complete [data-pose=happy]').evaluate(image => (image as HTMLImageElement).naturalWidth)).toBeGreaterThan(0)
         const choices = page.locator('.kids-complete-choice')
         await expect(choices).toHaveCount(3)
         for (const choice of await choices.all()) {
