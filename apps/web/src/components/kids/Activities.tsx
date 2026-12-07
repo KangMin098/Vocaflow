@@ -6,15 +6,27 @@ import { KidsFigure as Figure } from './KidsFigure'
 import { TRACE_GUIDES } from './trace-guides'
 import type { KidsActivity, KidsAttempt } from './contracts'
 
-type Props = { activity: KidsActivity; play: (src: string) => void; onComplete: (attempt: KidsAttempt) => void; onBookBegin?: (readId: string) => Promise<void | import('./contracts').KidsBookPosition>; onBookPage?: (readId: string, pageIndex: number) => Promise<void> }
+export type KidsFeedback = 'correct' | 'retry' | 'help'
+type Props = { activity: KidsActivity; play: (src: string) => void; playingAudio?: string | null; onComplete: (attempt: KidsAttempt) => void | Promise<void>; onFeedback?: (state: KidsFeedback) => void; onBookBegin?: (readId: string) => Promise<void | import('./contracts').KidsBookPosition>; onBookPage?: (readId: string, pageIndex: number) => Promise<void> }
 type OfKind<K extends KidsActivity['kind']> = Extract<KidsActivity, { kind: K }>
 
-function Next({ onClick }: { onClick: () => void }) {
-  return <button className="kids-button kids-next" aria-label="다음 활동" onClick={onClick}><ArrowRight size={44} /></button>
+function Next({ onClick }: { onClick: () => void | Promise<void> }) {
+  const sending = useRef(false)
+  const [pending, setPending] = useState(false)
+  const [failed, setFailed] = useState(false)
+  async function advance() {
+    if (sending.current) return
+    sending.current = true; setPending(true); setFailed(false)
+    try { await onClick() }
+    catch { setFailed(true) }
+    finally { sending.current = false; setPending(false) }
+  }
+  return <><button className="kids-button kids-next" aria-label="다음 활동" disabled={pending} aria-busy={pending} onClick={() => void advance()}><ArrowRight size={44} /></button>{failed && <p className="kids-sr" role="alert">다음 활동을 열지 못했어요. 화살표를 다시 눌러요.</p>}</>
 }
 
-function ChoiceActivity({ activity, play, onComplete }: Props & { activity: OfKind<'listen'> | OfKind<'initial'> }) {
+function ChoiceActivity({ activity, play, onComplete, onFeedback, playingAudio }: Props & { activity: OfKind<'listen'> | OfKind<'initial'> }) {
   const [mistakes, setMistakes] = useState(0)
+  const mistakeCount = useRef(0)
   const first = useRef<boolean | null>(null)
   const [solved, setSolved] = useState(false)
   const solvedRef = useRef(false)
@@ -26,10 +38,12 @@ function ChoiceActivity({ activity, play, onComplete }: Props & { activity: OfKi
     const correct = value === answer
     if (first.current === null) first.current = correct
     setLastChoice(value)
-    if (correct) { solvedRef.current = true; setSolved(true); play(activity.target.audio) }
+    if (correct) { solvedRef.current = true; setSolved(true); play(activity.target.audio); onFeedback?.('correct') }
     else {
-      setMistakes(count => count + 1)
+      mistakeCount.current += 1
+      setMistakes(mistakeCount.current)
       play(activity.target.audio)
+      onFeedback?.(mistakeCount.current >= 2 ? 'help' : 'retry')
       prompt.current?.focus({ preventScroll: true })
     }
   }
@@ -40,7 +54,7 @@ function ChoiceActivity({ activity, play, onComplete }: Props & { activity: OfKi
   }
   return <div className="kids-choice-scene kids-activity-board" data-state={solved ? 'solved' : mistakes ? 'retry' : 'listening'}>
     <div className="kids-choice-orbit">
-      <button ref={prompt} className="kids-prompt" aria-label={activity.kind === 'listen' ? '낱말 다시 듣기' : `${activity.target.ko} 소리 듣기`} onClick={() => play(activity.target.audio)}>
+      <button ref={prompt} className="kids-prompt" data-speaking={playingAudio === activity.target.audio} aria-label={activity.kind === 'listen' ? '낱말 다시 듣기' : `${activity.target.ko} 소리 듣기`} onClick={() => play(activity.target.audio)}>
         <span className="kids-card-art" aria-hidden="true">{activity.kind === 'listen' ? <Ear size={76} /> : <Figure word={activity.target} size={150} />}</span><Volume2 size={32} aria-hidden="true" />
       </button>
       <div className="kids-choices">
@@ -105,36 +119,73 @@ function RepeatActivity({ activity, play, onComplete }: Props & { activity: OfKi
   const stream = useRef<MediaStream | null>(null)
   const objectUrl = useRef<string | null>(null)
   const alive = useRef(true)
-  useEffect(() => { alive.current = true; return () => { alive.current = false; if (recorder.current?.state === 'recording') recorder.current.stop(); stream.current?.getTracks().forEach(track => track.stop()); if (objectUrl.current) URL.revokeObjectURL(objectUrl.current) } }, [])
+  const generation = useRef(0)
+  const requesting = useRef<number | null>(null)
+  const timer = useRef<number | null>(null)
+  const clearTimer = useCallback(() => { if (timer.current !== null) window.clearTimeout(timer.current); timer.current = null }, [])
+  const cancelCapture = useCallback(() => {
+    // Invalidate first: stop may dispatch callbacks immediately or much later.
+    generation.current += 1; requesting.current = null; clearTimer()
+    const previous = recorder.current, media = stream.current
+    recorder.current = null; stream.current = null
+    try { if (previous?.state === 'recording') previous.stop() }
+    catch { /* Releasing the microphone still takes priority if the recorder failed. */ }
+    finally { media?.getTracks().forEach(track => track.stop()) }
+  }, [clearTimer])
+  useEffect(() => {
+    alive.current = true
+    const suspend = () => { cancelCapture(); setStatus(objectUrl.current ? 'ready' : 'idle') }
+    const visibility = () => { if (document.visibilityState === 'hidden') suspend() }
+    document.addEventListener('visibilitychange', visibility)
+    window.addEventListener('pagehide', suspend)
+    return () => {
+      alive.current = false
+      document.removeEventListener('visibilitychange', visibility)
+      window.removeEventListener('pagehide', suspend)
+      cancelCapture()
+      if (objectUrl.current) URL.revokeObjectURL(objectUrl.current)
+      objectUrl.current = null
+    }
+  }, [cancelCapture])
+  function stopRecording() {
+    clearTimer()
+    const media = stream.current
+    try { if (recorder.current?.state === 'recording') recorder.current.stop() }
+    catch { cancelCapture(); if (alive.current) setStatus('unavailable') }
+    finally { media?.getTracks().forEach(track => track.stop()) }
+  }
   async function record() {
-    if (status === 'recording') { recorder.current?.stop(); return }
+    if (recorder.current) { stopRecording(); return }
+    const pageHidden = () => document.visibilityState === 'hidden'
+    if (requesting.current !== null || pageHidden()) return
     if (typeof MediaRecorder === 'undefined' || !navigator.mediaDevices?.getUserMedia) { setStatus('unavailable'); return }
+    const request = ++generation.current
+    requesting.current = request
     try {
       const media = await navigator.mediaDevices.getUserMedia({ audio: true })
-      if (!alive.current) { media.getTracks().forEach(track => track.stop()); return }
+      if (!alive.current || request !== generation.current || pageHidden()) { media.getTracks().forEach(track => track.stop()); return }
       stream.current = media
       const mimeType = ['audio/mp4', 'audio/webm;codecs=opus', 'audio/webm'].find(type => MediaRecorder.isTypeSupported(type))
       const next = new MediaRecorder(media, mimeType ? { mimeType } : undefined)
       const chunks: Blob[] = []
-      next.ondataavailable = event => { if (event.data.size) chunks.push(event.data) }
+      const isCurrent = () => alive.current && request === generation.current && recorder.current === next
+      next.ondataavailable = event => { if (isCurrent() && event.data.size) chunks.push(event.data) }
       next.onstop = () => {
         media.getTracks().forEach(track => track.stop())
-        if (!alive.current) return
-        if (objectUrl.current) URL.revokeObjectURL(objectUrl.current)
+        if (!isCurrent()) return
+        clearTimer(); recorder.current = null; stream.current = null
         const blob = new Blob(chunks, { type: next.mimeType })
         if (!blob.size) { setStatus('unavailable'); return }
+        if (objectUrl.current) URL.revokeObjectURL(objectUrl.current)
         objectUrl.current = URL.createObjectURL(blob)
         setRecording(objectUrl.current); setStatus('ready')
       }
-      next.onerror = () => { media.getTracks().forEach(track => track.stop()); if (alive.current) setStatus('unavailable') }
+      next.onerror = () => { media.getTracks().forEach(track => track.stop()); if (isCurrent()) { cancelCapture(); setStatus('unavailable') } }
       recorder.current = next; next.start(); setStatus('recording')
-    } catch { stream.current?.getTracks().forEach(track => track.stop()); if (alive.current) setStatus('unavailable') }
+      timer.current = window.setTimeout(stopRecording, 15000)
+    } catch { if (alive.current && request === generation.current) { cancelCapture(); setStatus('unavailable') } }
+    finally { if (requesting.current === request) requesting.current = null }
   }
-  useEffect(() => {
-    if (status !== 'recording') return
-    const timer = window.setTimeout(() => { if (recorder.current?.state === 'recording') recorder.current.stop() }, 15000)
-    return () => window.clearTimeout(timer)
-  }, [status])
   return <div className="kids-repeat-scene kids-activity-board" data-recording={status === 'recording'}>
     <button className="kids-picture" aria-label={`${activity.target.ko} 듣고 따라 말하기`} onClick={() => play(activity.target.audio)}><span className="kids-card-art" aria-hidden="true"><Figure word={activity.target} size={180} /></span><Volume2 size={36} aria-hidden="true" /></button>
     <div className="kids-tools">
@@ -186,7 +237,7 @@ function BookActivity({ activity, play, onComplete, onBookBegin, onBookPage }: P
         if (!confirmed.current.has(index)) { await callbacks.current.onBookPage(readId.current!, index); confirmed.current.add(index) }
       }
       if (currentPage.current < activity.pages.length - 1) turnPage(currentPage.current + 1)
-      else onComplete({ activityId: activity.id, kind: 'book', firstCorrect: null, assisted: false })
+      else await onComplete({ activityId: activity.id, kind: 'book', firstCorrect: null, assisted: false })
     } catch { setSaveError(true) }
     finally { savingRef.current = false; setSaving(false) }
   }
@@ -198,7 +249,7 @@ function BookActivity({ activity, play, onComplete, onBookBegin, onBookPage }: P
       {current.hotspots.map((spot, index) => <button key={index} className={`kids-book-hotspot ${current.wordArt ? 'kids-book-word-card' : ''}`} data-active={activeWord === index} style={{ left: `${spot.x}%`, top: `${spot.y}%` }} onClick={() => { setActiveWord(index); play(current.words[spot.wordIndex].audio) }} aria-label={`${current.words[spot.wordIndex].word} 듣기`}>{current.wordArt && <Figure word={current.words[spot.wordIndex]} size={128} />}<Volume2 size={34} aria-hidden="true" /></button>)}
     </div></div>
     <div className="kids-tools"><button className="kids-button" disabled={page === 0} aria-label="앞 장면" onClick={() => turnPage(page - 1)}><ArrowRight className="kids-back-arrow" size={36} /></button><button className="kids-button" aria-label="이 장면 읽어 주기" onClick={() => { setActiveWord(null); play(current.audio) }}><Ear size={36} /></button><span className="kids-page-dots" aria-label={`${activity.pages.length}장 중 ${page + 1}장`}>{activity.pages.map((_, index) => <i key={index} data-active={index === page} />)}</span>
-      <span aria-busy={saving}><Next onClick={() => { void forward() }} /></span>
+      <span aria-busy={saving}><Next onClick={forward} /></span>
     </div>
     {saveError && <p className="kids-sr" role="alert">책 위치를 저장하지 못했어요. 다음 화살표로 다시 시도해요.</p>}
   </div>

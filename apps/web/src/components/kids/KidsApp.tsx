@@ -3,11 +3,12 @@
 import Link from 'next/link'
 import Image from 'next/image'
 import { useEffect, useRef, useState } from 'react'
-import { BookOpen, Check, Ear, Home, Leaf, LockKeyhole, Moon, Play, Sprout, Star, X } from 'lucide-react'
+import { BookOpen, Check, Ear, Home, Leaf, LockKeyhole, Moon, Play, RotateCcw, Sprout, Star, X } from 'lucide-react'
 import { track } from '@/lib/analytics/client'
 import type { KidsAvailability, KidsAttempt, KidsCourse, KidsProfile } from './contracts'
 import type { KidsCurriculumState } from '@/app/kids/_data/curriculum'
 import { KidsActivityView } from './Activities'
+import { ActivityInvitation } from './ActivityInvitation'
 import { Moru } from './Moru'
 import { useKidsAudio } from './useKidsAudio'
 import { journeyState, KidsAvatar, KidsBookReplay, KidsHoldExit, KidsJourney, KidsParentGate, KidsRewardStars, KidsRoomPreview } from './KidsJourney'
@@ -144,47 +145,62 @@ export function KidsCoursePlayer({ course, initialProgress, onProgress, onBookBe
   const [saveError, setSaveError] = useState(false)
   const [saving, setSaving] = useState(false)
   const starting = useRef(false)
+  const advancing = useRef(false)
+  const retryAttempt = useRef<KidsAttempt | null>(null)
+  const generation = useRef(0)
+  const [opening, setOpening] = useState(false)
+  const [feedback, setFeedback] = useState<'correct' | 'retry' | 'help' | 'idle'>('idle')
   const initialized = useRef<string | null>(null)
-  const { play, stop, failed } = useKidsAudio()
+  const { play, stop, failed, playing, activeSrc } = useKidsAudio()
   const courseId = course.id, revision = course.revision, activityCount = course.activities.length
+  useEffect(() => () => { generation.current += 1 }, [])
   useEffect(() => {
     const identity = `${courseId}:${revision}`
     if (initialized.current === identity) return
     initialized.current = identity
+    generation.current += 1
+    starting.current = false; advancing.current = false; retryAttempt.current = null
+    setOpening(false); setSaving(false); setSaveError(false); setFeedback('idle'); stop()
     const saved = initialProgress === undefined ? readSession({ id: courseId, revision }, activityCount) : { courseId, revision, index: initialProgress, attempts: [] }
     setSession(saved ?? { courseId, revision, index: 0, attempts: [] }); setBegun(false); setLoaded(true)
     track({ name: 'kids_viewed', props: { surface: 'course' } })
-  }, [courseId, revision, initialProgress, activityCount])
+  }, [courseId, revision, initialProgress, activityCount, stop])
   const activity = course.activities[session.index]
   async function startActivity() {
     if (starting.current) return
-    starting.current = true; setSaveError(false)
+    const token = generation.current
+    starting.current = true; setOpening(true); setSaveError(false); setFeedback('idle')
     // Audio starts within the tap's activation window on WebKit; the activity waits for authorization.
     void play(activity.instructionAudio)
-    try { if (onCourseBegin) await onCourseBegin(); setBegun(true) }
-    catch { stop(); setSaveError(true); void play('/kids/media/curriculum/room-error.wav') }
-    finally { starting.current = false }
+    try { if (onCourseBegin) await onCourseBegin(); if (token === generation.current) setBegun(true) }
+    catch { if (token === generation.current) { stop(); setSaveError(true); void play('/kids/media/curriculum/room-error.wav') } }
+    finally { if (token === generation.current) { starting.current = false; setOpening(false) } }
   }
   async function advance(attempt: KidsAttempt) {
-    if (saving) return
+    if (advancing.current) return
+    const token = generation.current
+    advancing.current = true; retryAttempt.current = attempt
     stop()
     const next = { ...session, index: session.index + 1, attempts: [...session.attempts, attempt] }
     setSaving(true); setSaveError(false)
-    try { if (onProgress) await onProgress(next.index); else saveSession(next) }
-    catch { setSaveError(true); setSaving(false); return }
-    setSession(next); setBegun(false); setSaving(false)
-    track({ name: 'kids_action', props: { action: 'advance', activity: attempt.kind } })
+    try {
+      if (onProgress) await onProgress(next.index); else saveSession(next)
+      if (token !== generation.current) return
+      retryAttempt.current = null; setSession(next); setBegun(false)
+      track({ name: 'kids_action', props: { action: 'advance', activity: attempt.kind } })
+    } catch { if (token === generation.current) { setSaveError(true); void play('/kids/media/curriculum/room-error.wav') } }
+    finally { if (token === generation.current) { advancing.current = false; setSaving(false) } }
   }
   if (!loaded) return <main className="kids-world kids-loading" aria-busy="true"><Moru /></main>
   if (!activity) return <KidsComplete course={course} onBookBegin={onBookBegin} onBookPage={onBookPage} />
-  return <main className="kids-world kids-course" aria-label="오늘의 소리 놀이">
+  return <main className="kids-world kids-course" aria-label="오늘의 소리 놀이" data-saving={saving}>
     <header className="kids-course-header"><KidsHoldExit onOpen={() => { stop(); setExit(true) }} /><div className="kids-progress" aria-label={`${course.activities.length}개 활동 중 ${session.index + 1}번째`}>{course.activities.map((item, index) => <span key={item.id} data-active={index === session.index} data-done={index < session.index}>{index < session.index && <Check size={20} />}</span>)}</div><span /></header>
     <section className="kids-activity-stage" aria-label={activity.instruction}>
-      {!begun ? <button className="kids-button kids-start" aria-label="안내 듣고 활동 시작" onClick={() => void startActivity()}><Play size={65} fill="currentColor" /></button> : <KidsActivityView key={activity.id} activity={activity} play={src => { void play(src); track({ name: 'kids_action', props: { action: 'listen', activity: activity.kind } }) }} onComplete={advance} onBookBegin={onBookBegin} onBookPage={onBookPage ? async (id, page) => { await onBookPage(id, page) } : undefined} />}
+      {!begun ? <ActivityInvitation activity={activity} busy={opening} onStart={() => void startActivity()} /> : <KidsActivityView key={activity.id} activity={activity} play={src => { void play(src); track({ name: 'kids_action', props: { action: 'listen', activity: activity.kind } }) }} playingAudio={playing ? activeSrc : null} onFeedback={setFeedback} onComplete={advance} onBookBegin={onBookBegin} onBookPage={onBookPage ? async (id, page) => { await onBookPage(id, page) } : undefined} />}
     </section>
-    <aside className="kids-guide"><Moru mood={failed ? 'wonder' : 'welcome'} /><button className="kids-button" aria-label="핍 안내 다시 듣기" onClick={() => void play(activity.instructionAudio)}><Ear size={40} /></button></aside>
+    <aside className="kids-guide" data-speaking={playing && activeSrc === activity.instructionAudio} data-feedback={feedback}><Moru mood={feedback === 'correct' ? 'happy' : failed || feedback === 'retry' || feedback === 'help' ? 'wonder' : 'welcome'} /><button className="kids-button" aria-label="핍 안내 다시 듣기" aria-pressed={playing && activeSrc === activity.instructionAudio} onClick={() => void play(activity.instructionAudio)}><Ear size={40} /></button></aside>
     {failed && <div className="kids-audio-error" role="alert"><VolumeError /><span className="kids-sr">소리가 안 들려요. 다시 눌러 주세요.</span></div>}
-    {saveError && <p className="kids-audio-error" role="alert"><VolumeError /><span className="kids-sr">이어할 위치를 저장하지 못했어요. 다음 화살표로 다시 시도해 주세요.</span></p>}
+    {saveError && <div className="kids-audio-error" role="alert"><button className="kids-button kids-save-retry" aria-label="이어할 위치 다시 저장" disabled={saving || opening} onClick={() => { if (retryAttempt.current) void advance(retryAttempt.current); else void startActivity() }}><RotateCcw size={40} /></button><span className="kids-sr">아직 저장하지 못했어요. 동그란 화살표로 다시 시도해 주세요.</span></div>}
     {exit && <ExitDialog onClose={() => setExit(false)} onExit={() => track({ name: 'kids_action', props: { action: 'exit', activity: activity.kind } })} />}
   </main>
 }
@@ -199,7 +215,17 @@ export function KidsComplete({ course, onBookBegin, onBookPage }: { course: Kids
   const book = course.activities.find(activity => activity.kind === 'book')
   const { stars } = journeyState(course, course.activities.length)
   useEffect(() => { track({ name: 'kids_viewed', props: { surface: 'complete' } }) }, [])
-  return <main className="kids-world kids-complete"><KidsRewardStars earned={stars} /><Moru mood="happy" /><h1 className="kids-sr">핍과 한 바퀴!</h1><p className="kids-sr">오늘 놀이를 마쳤어요. 맞힌 개수와 관계없이 코스 완료 별 세 개예요.</p><div className="kids-tools"><button className="kids-button" aria-label="핍 인사 듣기" onClick={() => void play(course.completeAudio)}><Ear size={40} /></button>{book && <button className="kids-button" disabled={!canFree} aria-label="그림책 다시 읽기" onClick={() => { setBookOpen(true); void play(book.instructionAudio); track({ name: 'kids_action', props: { action: 'listen', activity: 'book' } }) }}><BookOpen size={40} /></button>}<a className="kids-button" href="/kids" aria-label="섬으로 돌아가기"><Home size={40} /></a></div>{bookOpen && book && <KidsBookReplay activity={book} play={src => void play(src)} onClose={() => { stop(); setBookOpen(false) }} onBookBegin={onBookBegin} onBookPage={onBookPage ? async (id, page) => { await onBookPage(id, page) } : undefined} />}</main>
+  return <main className="kids-world kids-complete">
+    <KidsRewardStars earned={stars} /><Moru mood="happy" />
+    <h1 className="kids-sr">핍과 한 바퀴!</h1>
+    <p className="kids-sr">오늘 놀이를 마쳤어요. 맞힌 개수와 관계없이 코스 완료 별 세 개예요.</p>
+    <div className="kids-complete-tools">
+      <button className="kids-button kids-complete-choice" data-destination="hello" aria-label="핍 인사 듣기" onClick={() => void play(course.completeAudio)}><Ear size={40} /></button>
+      {book && <button className="kids-button kids-complete-choice" data-destination="book" disabled={!canFree} aria-label="그림책 다시 읽기" onClick={() => { setBookOpen(true); void play(book.instructionAudio); track({ name: 'kids_action', props: { action: 'listen', activity: 'book' } }) }}><span className="kids-complete-book-cover" aria-hidden="true"><Image src={book.pages[0].image} alt="" width={160} height={100} /><BookOpen size={40} /></span></button>}
+      <a className="kids-button kids-complete-choice" data-destination="home" href="/kids" aria-label="섬으로 돌아가기"><Home size={40} /></a>
+    </div>
+    {bookOpen && book && <KidsBookReplay activity={book} play={src => void play(src)} onClose={() => { stop(); setBookOpen(false) }} onBookBegin={onBookBegin} onBookPage={onBookPage ? async (id, page) => { await onBookPage(id, page) } : undefined} />}
+  </main>
 }
 
 export function KidsCompletionRoute({ course }: { course: KidsCourse | null }) {

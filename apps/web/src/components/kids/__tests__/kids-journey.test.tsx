@@ -59,6 +59,50 @@ beforeEach(() => {
 afterEach(async () => { if (root) await act(async () => root?.unmount()); root = null; host?.remove(); vi.restoreAllMocks(); vi.useRealTimers() })
 
 describe('Kids island journey', () => {
+  it('does not play a late authorization error after leaving the course', async () => {
+    let reject!: (error: Error) => void
+    const begin = vi.fn(() => new Promise<void>((_resolve, rejectPromise) => { reject = rejectPromise }))
+    await render(<KidsCoursePlayer course={course} initialProgress={0} onCourseBegin={begin} />)
+    await click('안내 듣고 활동 시작')
+    await act(async () => { root!.unmount(); root = null })
+    await act(async () => reject(new Error('late rejection')))
+    expect(mocks.play).not.toHaveBeenCalledWith('/kids/media/curriculum/room-error.wav')
+  })
+  it('does not let an old course save replace a newly selected course', async () => {
+    let finish!: () => void
+    const save = vi.fn(() => new Promise<void>(resolve => { finish = resolve }))
+    await render(<KidsCoursePlayer course={course} initialProgress={0} onProgress={save} />)
+    await click('안내 듣고 활동 시작'); await click('해'); await click('다음 활동')
+    await render(<KidsCoursePlayer course={{ ...course, id: 'new-course' }} initialProgress={2} onProgress={vi.fn()} />)
+    await act(async () => finish())
+    expect(host.querySelector('.kids-progress')?.getAttribute('aria-label')).toBe('5개 활동 중 3번째')
+    expect(host.querySelector('[data-testid="kids-activity-invitation"]')?.getAttribute('data-kind')).toBe('initial')
+    expect(host.querySelector('.kids-audio-error')).toBeNull()
+  })
+  it('keeps the same activity after a failed save and offers the spoken round-arrow retry', async () => {
+    const save = vi.fn().mockRejectedValueOnce(new Error('offline')).mockResolvedValue(undefined)
+    await render(<KidsCoursePlayer course={course} initialProgress={0} onProgress={save} />)
+    await click('안내 듣고 활동 시작')
+    await click('해')
+    await click('다음 활동')
+    expect(host.querySelector('.kids-progress')?.getAttribute('aria-label')).toBe('5개 활동 중 1번째')
+    expect(mocks.play).toHaveBeenLastCalledWith('/kids/media/curriculum/room-error.wav')
+    expect(control('이어할 위치 다시 저장')).not.toBeNull()
+    expect(host.querySelector('.kids-reward-stars')).toBeNull()
+    await click('이어할 위치 다시 저장')
+    expect(save.mock.calls).toEqual([[1], [1]])
+    expect(host.querySelector('.kids-progress')?.getAttribute('aria-label')).toBe('5개 활동 중 2번째')
+    expect(host.querySelector('[data-testid="kids-activity-invitation"]')?.getAttribute('data-kind')).toBe('trace')
+  })
+  it('can retry course authorization through the same round-arrow control', async () => {
+    const begin = vi.fn().mockRejectedValueOnce(new Error('offline')).mockResolvedValue(undefined)
+    await render(<KidsCoursePlayer course={course} initialProgress={0} onCourseBegin={begin} />)
+    await click('안내 듣고 활동 시작')
+    expect(host.querySelector('.kids-choices')).toBeNull()
+    await click('이어할 위치 다시 저장')
+    expect(begin).toHaveBeenCalledTimes(2)
+    expect(host.querySelector('.kids-choices')).not.toBeNull()
+  })
   it('keeps the active activity when a server response recreates the same course props', async () => {
     const begin = vi.fn().mockResolvedValue(undefined), save = vi.fn().mockResolvedValue(undefined)
     await render(<KidsCoursePlayer course={course} initialProgress={1} onCourseBegin={begin} onProgress={save} />)

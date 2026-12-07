@@ -1,8 +1,8 @@
 // apps/web/src/components/kids/__tests__/activities.test.tsx
 // @vitest-environment happy-dom
-import { act } from 'react'
+import { act, StrictMode } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
-import { afterEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { KidsActivityView } from '../Activities'
 import type { KidsActivity, KidsWord } from '../contracts'
 
@@ -15,7 +15,7 @@ const host = document.createElement('div')
 document.body.append(host)
 Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true })
 function render(node: React.ReactNode) { root = createRoot(host); act(() => root?.render(node)) }
-afterEach(() => { act(() => root?.unmount()); root = null; host.innerHTML = ''; vi.restoreAllMocks() })
+afterEach(() => { act(() => root?.unmount()); root = null; host.innerHTML = ''; vi.restoreAllMocks(); vi.unstubAllGlobals(); vi.useRealTimers() })
 const screen = {
   queryByRole(role: string, options?: { name: string }) { return role === 'textbox' ? host.querySelector<HTMLInputElement>('input') : role === 'application' ? host.querySelector('[role="application"]') : Array.from(host.querySelectorAll<HTMLButtonElement>('button')).find(button => button.getAttribute('aria-label') === options?.name) ?? null },
   getByRole(role: string, options?: { name: string }) { const element = screen.queryByRole(role, options); if (!element) throw new Error(`Missing ${role} ${options?.name}`); return element },
@@ -26,7 +26,161 @@ const fireEvent = {
   pointer(element: Element, type: string, clientX: number, clientY: number) { act(() => element.dispatchEvent(new PointerEvent(type, { clientX, clientY, pointerId: 1, isPrimary: true, pointerType: 'pen', bubbles: true }))) },
 }
 
+describe('Kids local microphone lifecycle', () => {
+  class Recorder {
+    static instances: Recorder[] = []
+    static isTypeSupported = () => true
+    state: RecordingState = 'inactive'
+    mimeType = 'audio/mp4'
+    ondataavailable: ((event: { data: Blob }) => void) | null = null
+    onstop: (() => void) | null = null
+    onerror: (() => void) | null = null
+    start = vi.fn(() => { this.state = 'recording' })
+    // Native stop changes state first; final data and stop arrive asynchronously.
+    stop = vi.fn(() => { this.state = 'inactive' })
+    constructor(readonly media: MediaStream) { Recorder.instances.push(this) }
+    finish() { this.ondataavailable?.({ data: new Blob(['local voice'], { type: this.mimeType }) }); this.onstop?.() }
+  }
+  let visible: DocumentVisibilityState, getUserMedia: ReturnType<typeof vi.fn>, originalMedia: PropertyDescriptor | undefined
+  const media = () => { const stop = vi.fn(); return { stream: { getTracks: () => [{ stop }] } as unknown as MediaStream, stop } }
+  const repeat: KidsActivity = { ...base, kind: 'repeat', target: sun }
+  async function tapMic() { await act(async () => { screen.getByRole('button', { name: '내 목소리 녹음' }).dispatchEvent(new MouseEvent('click', { bubbles: true })) }) }
+  function hide() { act(() => { visible = 'hidden'; document.dispatchEvent(new Event('visibilitychange')) }) }
+  function show() { act(() => { visible = 'visible'; document.dispatchEvent(new Event('visibilitychange')); window.dispatchEvent(new Event('pageshow')) }) }
+  beforeEach(() => {
+    visible = 'visible'; Recorder.instances = []; getUserMedia = vi.fn()
+    originalMedia = Object.getOwnPropertyDescriptor(navigator, 'mediaDevices')
+    Object.defineProperty(navigator, 'mediaDevices', { configurable: true, value: { getUserMedia } })
+    vi.stubGlobal('MediaRecorder', Recorder)
+    vi.spyOn(document, 'visibilityState', 'get').mockImplementation(() => visible)
+    vi.spyOn(URL, 'createObjectURL').mockReturnValue('blob:local-voice')
+    vi.spyOn(URL, 'revokeObjectURL').mockImplementation(() => {})
+    vi.useFakeTimers()
+  })
+  afterEach(() => {
+    if (originalMedia) Object.defineProperty(navigator, 'mediaDevices', originalMedia)
+    else Reflect.deleteProperty(navigator, 'mediaDevices')
+  })
+  it.each(['hidden', 'pagehide'])('releases microphone and timeout on %s without automatically restarting', async event => {
+    const input = media(); getUserMedia.mockResolvedValue(input.stream)
+    render(<KidsActivityView activity={repeat} play={vi.fn()} onComplete={vi.fn()} />)
+    await tapMic(); const recorder = Recorder.instances[0]
+    expect(recorder.start).toHaveBeenCalledOnce(); expect(vi.getTimerCount()).toBe(1)
+    if (event === 'hidden') hide(); else act(() => window.dispatchEvent(new Event('pagehide')))
+    expect(recorder.stop).toHaveBeenCalledOnce(); expect(input.stop).toHaveBeenCalled(); expect(vi.getTimerCount()).toBe(0)
+    show(); act(() => { recorder.finish(); vi.advanceTimersByTime(20000) })
+    expect(getUserMedia).toHaveBeenCalledOnce(); expect(URL.createObjectURL).not.toHaveBeenCalled()
+    expect(host.querySelector('.kids-repeat-scene')?.getAttribute('data-recording')).toBe('false')
+  })
+  it.each(['hidden', 'pagehide', 'unmount'])('rejects a late permission stream after %s', async event => {
+    const input = media(); let resolve!: (stream: MediaStream) => void
+    getUserMedia.mockReturnValue(new Promise<MediaStream>(yes => { resolve = yes }))
+    render(<KidsActivityView activity={repeat} play={vi.fn()} onComplete={vi.fn()} />)
+    await tapMic(); await tapMic(); expect(getUserMedia).toHaveBeenCalledOnce()
+    if (event === 'hidden') { hide(); show() }
+    else if (event === 'pagehide') { act(() => window.dispatchEvent(new Event('pagehide'))); show() }
+    else { act(() => root!.unmount()); root = null }
+    await act(async () => resolve(input.stream))
+    expect(input.stop).toHaveBeenCalledOnce(); expect(Recorder.instances).toHaveLength(0); expect(vi.getTimerCount()).toBe(0)
+  })
+  it('ignores old data, stop and error events while a new recording is active', async () => {
+    const first = media(), second = media(); getUserMedia.mockResolvedValueOnce(first.stream).mockResolvedValueOnce(second.stream)
+    render(<KidsActivityView activity={repeat} play={vi.fn()} onComplete={vi.fn()} />)
+    await tapMic(); const old = Recorder.instances[0]; hide(); show(); await tapMic()
+    act(() => { old.finish(); old.onerror?.() })
+    expect(host.querySelector('.kids-repeat-scene')?.getAttribute('data-recording')).toBe('true')
+    expect(second.stop).not.toHaveBeenCalled(); expect(Recorder.instances[1].stop).not.toHaveBeenCalled()
+    expect(URL.createObjectURL).not.toHaveBeenCalled(); expect(vi.getTimerCount()).toBe(1)
+  })
+  it('keeps a newer microphone alive when an invalidated permission request rejects', async () => {
+    let reject!: (error: Error) => void
+    const second = media()
+    getUserMedia.mockReturnValueOnce(new Promise<MediaStream>((_, no) => { reject = no })).mockResolvedValueOnce(second.stream)
+    render(<KidsActivityView activity={repeat} play={vi.fn()} onComplete={vi.fn()} />)
+    await tapMic(); hide(); show(); await tapMic()
+    await act(async () => reject(new Error('old permission denied')))
+    expect(second.stop).not.toHaveBeenCalled(); expect(host.querySelector('.kids-repeat-scene')?.getAttribute('data-recording')).toBe('true')
+  })
+  it('stops tracks immediately at 15 seconds and waits for local final data', async () => {
+    const input = media(), play = vi.fn(), complete = vi.fn(); getUserMedia.mockResolvedValue(input.stream)
+    render(<KidsActivityView activity={repeat} play={play} onComplete={complete} />)
+    await tapMic(); act(() => vi.advanceTimersByTime(15000))
+    expect(input.stop).toHaveBeenCalled(); expect(Recorder.instances[0].stop).toHaveBeenCalledOnce()
+    expect(URL.createObjectURL).not.toHaveBeenCalled()
+    act(() => Recorder.instances[0].finish())
+    fireEvent.click(screen.getByRole('button', { name: '내 목소리 듣기' }))
+    expect(play).toHaveBeenCalledWith('blob:local-voice'); expect(complete).not.toHaveBeenCalled()
+    act(() => root!.unmount()); root = null; expect(URL.revokeObjectURL).toHaveBeenCalledWith('blob:local-voice')
+  })
+  it('retains recording after StrictMode setup and releases tracks on manual stop and unmount', async () => {
+    const input = media(); getUserMedia.mockResolvedValue(input.stream)
+    render(<StrictMode><KidsActivityView activity={repeat} play={vi.fn()} onComplete={vi.fn()} /></StrictMode>)
+    await tapMic(); expect(Recorder.instances[0].start).toHaveBeenCalledOnce()
+    fireEvent.click(screen.getByRole('button', { name: '녹음 끝내기' }))
+    expect(input.stop).toHaveBeenCalled(); expect(vi.getTimerCount()).toBe(0)
+    act(() => root!.unmount()); root = null
+    act(() => Recorder.instances[0].finish()); expect(URL.createObjectURL).not.toHaveBeenCalled()
+  })
+  it('releases a failed recorder and permits an explicit retry', async () => {
+    const first = media(), second = media(); getUserMedia.mockResolvedValueOnce(first.stream).mockResolvedValueOnce(second.stream)
+    render(<KidsActivityView activity={repeat} play={vi.fn()} onComplete={vi.fn()} />)
+    await tapMic(); act(() => Recorder.instances[0].onerror?.())
+    expect(first.stop).toHaveBeenCalled(); expect(vi.getTimerCount()).toBe(0)
+    await tapMic(); expect(Recorder.instances[1].start).toHaveBeenCalledOnce()
+  })
+  it('releases an active recorder on unmount and ignores its delayed final data', async () => {
+    const input = media(); getUserMedia.mockResolvedValue(input.stream)
+    render(<KidsActivityView activity={repeat} play={vi.fn()} onComplete={vi.fn()} />)
+    await tapMic(); act(() => root!.unmount()); root = null
+    expect(input.stop).toHaveBeenCalled(); expect(Recorder.instances[0].stop).toHaveBeenCalledOnce(); expect(vi.getTimerCount()).toBe(0)
+    act(() => Recorder.instances[0].finish()); expect(URL.createObjectURL).not.toHaveBeenCalled()
+  })
+})
+
 describe('Kids activity evidence', () => {
+  it('marks only the target prompt when its actual audio is playing', () => {
+    const activity: KidsActivity = { ...base, kind: 'listen', target: sun, choices: [sun, moon] }
+    render(<KidsActivityView activity={activity} play={vi.fn()} onComplete={vi.fn()} playingAudio={audio} />)
+    expect(host.querySelector('.kids-prompt')?.getAttribute('data-speaking')).toBe('true')
+    expect(host.querySelector('.kids-answer[data-speaking]')).toBeNull()
+    act(() => root!.render(<KidsActivityView activity={activity} play={vi.fn()} onComplete={vi.fn()} playingAudio="/other.wav" />))
+    expect(host.querySelector('.kids-prompt')?.getAttribute('data-speaking')).toBe('false')
+    act(() => root!.render(<KidsActivityView activity={activity} play={vi.fn()} onComplete={vi.fn()} playingAudio={null} />))
+    expect(host.querySelector('.kids-prompt')?.getAttribute('data-speaking')).toBe('false')
+  })
+  it('reports retry, help and correct in tap order even before React rerenders', async () => {
+    const onFeedback = vi.fn(), complete = vi.fn()
+    render(<KidsActivityView activity={{ ...base, kind: 'listen', target: sun, choices: [sun, moon] }} play={vi.fn()} onComplete={complete} onFeedback={onFeedback} />)
+    act(() => {
+      for (const name of ['달', '달', '해', '달']) screen.getByRole('button', { name }).dispatchEvent(new MouseEvent('click', { bubbles: true }))
+    })
+    expect(onFeedback.mock.calls).toEqual([['retry'], ['help'], ['correct']])
+    await act(async () => { screen.getByRole('button', { name: '다음 활동' }).dispatchEvent(new MouseEvent('click', { bubbles: true })) })
+    expect(complete).toHaveBeenCalledWith({ activityId: 'test', kind: 'listen', firstCorrect: false, assisted: true })
+  })
+  it('submits a solved choice only once while the completion receipt is pending', async () => {
+    let resolve!: () => void
+    const complete = vi.fn(() => new Promise<void>(yes => { resolve = yes }))
+    render(<KidsActivityView activity={{ ...base, kind: 'listen', target: sun, choices: [sun, moon] }} play={vi.fn()} onComplete={complete} />)
+    fireEvent.click(screen.getByRole('button', { name: '해' }))
+    const next = screen.getByRole('button', { name: '다음 활동' })
+    act(() => { next.dispatchEvent(new MouseEvent('click', { bubbles: true })); next.dispatchEvent(new MouseEvent('click', { bubbles: true })) })
+    expect(complete).toHaveBeenCalledTimes(1)
+    expect((next as HTMLButtonElement).disabled).toBe(true)
+    await act(async () => resolve())
+    expect((next as HTMLButtonElement).disabled).toBe(false)
+  })
+  it('allows retrying the same completion evidence after a failed receipt', async () => {
+    const complete = vi.fn().mockRejectedValueOnce(new Error('offline')).mockResolvedValue(undefined)
+    render(<KidsActivityView activity={{ ...base, kind: 'listen', target: sun, choices: [sun, moon] }} play={vi.fn()} onComplete={complete} />)
+    fireEvent.click(screen.getByRole('button', { name: '해' }))
+    await act(async () => { screen.getByRole('button', { name: '다음 활동' }).dispatchEvent(new MouseEvent('click', { bubbles: true })) })
+    expect(host.querySelector('[role="alert"]')?.textContent).toContain('화살표를 다시 눌러요')
+    await act(async () => { screen.getByRole('button', { name: '다음 활동' }).dispatchEvent(new MouseEvent('click', { bubbles: true })) })
+    expect(complete).toHaveBeenCalledTimes(2)
+    expect(complete.mock.calls[1]).toEqual(complete.mock.calls[0])
+    expect(host.querySelector('[role="alert"]')).toBeNull()
+  })
   it('resumes the server-confirmed book page and keeps its original read identity', async () => {
     const complete = vi.fn(), save = vi.fn().mockResolvedValue(undefined)
     const page = { image: '/kids/media/test/sun.svg', imageAlt: '해', audio, words: [sun], hotspots: [{ wordIndex: 0, x: 50, y: 50 }] }
@@ -56,17 +210,17 @@ describe('Kids activity evidence', () => {
     expect(save.mock.calls[2]).toEqual([save.mock.calls[0][0], 1])
     expect(complete).toHaveBeenCalledTimes(1)
   })
-  it('preserves the first incorrect answer after retries and provides a visible hint', () => {
+  it('preserves the first incorrect answer after retries and provides a visible hint', async () => {
     const complete = vi.fn()
     render(<KidsActivityView activity={{ ...base, kind: 'listen', target: sun, choices: [sun, moon] }} play={vi.fn()} onComplete={complete} />)
     fireEvent.click(screen.getByRole('button', { name: '달' }))
     fireEvent.click(screen.getByRole('button', { name: '달' }))
     expect(screen.getByRole('button', { name: '해' }).className).toContain('kids-hint')
     fireEvent.click(screen.getByRole('button', { name: '해' }))
-    fireEvent.click(screen.getByRole('button', { name: '다음 활동' }))
+    await act(async () => { screen.getByRole('button', { name: '다음 활동' }).dispatchEvent(new MouseEvent('click', { bubbles: true })) })
     expect(complete).toHaveBeenCalledWith({ activityId: 'test', kind: 'listen', firstCorrect: false, assisted: true })
   })
-  it('replays the same target audio, marks only the attempted card and returns focus to the picture prompt', () => {
+  it('replays the same target audio, marks only the attempted card and returns focus to the picture prompt', async () => {
     const play = vi.fn(), complete = vi.fn()
     const target = { ...sun, audio: '/kids/media/test/sun.wav' }
     render(<KidsActivityView activity={{ ...base, instructionAudio: '/kids/media/test/listen.wav', kind: 'listen', target, choices: [target, moon] }} play={play} onComplete={complete} />)
@@ -84,10 +238,10 @@ describe('Kids activity evidence', () => {
     fireEvent.click(correct)
     expect(correct.getAttribute('data-choice-state')).toBe('solved')
     expect(wrong.getAttribute('data-choice-state')).toBe('idle')
-    fireEvent.click(screen.getByRole('button', { name: '다음 활동' }))
+    await act(async () => { screen.getByRole('button', { name: '다음 활동' }).dispatchEvent(new MouseEvent('click', { bubbles: true })) })
     expect(complete).toHaveBeenCalledWith({ activityId: 'test', kind: 'listen', firstCorrect: false, assisted: false })
   })
-  it('keeps the first response even when several choices occur before React renders again', () => {
+  it('keeps the first response even when several choices occur before React renders again', async () => {
     const complete = vi.fn()
     render(<KidsActivityView activity={{ ...base, kind: 'listen', target: sun, choices: [sun, moon] }} play={vi.fn()} onComplete={complete} />)
     act(() => {
@@ -95,10 +249,10 @@ describe('Kids activity evidence', () => {
       screen.getByRole('button', { name: '해' }).dispatchEvent(new MouseEvent('click', { bubbles: true }))
       screen.getByRole('button', { name: '달' }).dispatchEvent(new MouseEvent('click', { bubbles: true }))
     })
-    fireEvent.click(screen.getByRole('button', { name: '다음 활동' }))
+    await act(async () => { screen.getByRole('button', { name: '다음 활동' }).dispatchEvent(new MouseEvent('click', { bubbles: true })) })
     expect(complete).toHaveBeenCalledWith({ activityId: 'test', kind: 'listen', firstCorrect: false, assisted: false })
   })
-  it('keeps intended letter tiles while replaying the target word after an initial-sound retry', () => {
+  it('keeps intended letter tiles while replaying the target word after an initial-sound retry', async () => {
     const play = vi.fn(), complete = vi.fn()
     const target = { ...sun, audio: '/kids/media/test/sun.wav' }
     render(<KidsActivityView activity={{ ...base, kind: 'initial', target, choices: [{ letter: 'S', audio }, { letter: 'M', audio }], answer: 'S' }} play={play} onComplete={complete} />)
@@ -110,10 +264,10 @@ describe('Kids activity evidence', () => {
     expect(answer.getAttribute('data-choice-state')).toBe('hint')
     expect(screen.getByRole('button', { name: '글자 M' }).getAttribute('data-choice-state')).toBe('retry')
     fireEvent.click(answer)
-    fireEvent.click(screen.getByRole('button', { name: '다음 활동' }))
+    await act(async () => { screen.getByRole('button', { name: '다음 활동' }).dispatchEvent(new MouseEvent('click', { bubbles: true })) })
     expect(complete).toHaveBeenCalledWith({ activityId: 'test', kind: 'initial', firstCorrect: false, assisted: true })
   })
-  it('supports keyboard tracing without treating input as mastery', () => {
+  it('supports keyboard tracing without treating input as mastery', async () => {
     const complete = vi.fn()
     render(<KidsActivityView activity={{ ...base, kind: 'trace', letter: 'S', letterAudio: audio }} play={vi.fn()} onComplete={complete} />)
     expect(screen.queryByRole('button', { name: '다음 활동' })).toBeNull()
@@ -124,7 +278,7 @@ describe('Kids activity evidence', () => {
     fireEvent.keyDown(screen.getByRole('application'), 'ArrowUp')
     expect(host.querySelector('.kids-trace-ink')?.getAttribute('d')).toBe('M272,70 L272,60')
     expect(screen.getByRole('application').getAttribute('data-drawn')).toBe('true')
-    fireEvent.click(screen.getByRole('button', { name: '다음 활동' }))
+    await act(async () => { screen.getByRole('button', { name: '다음 활동' }).dispatchEvent(new MouseEvent('click', { bubbles: true })) })
     expect(complete).toHaveBeenCalledWith({ activityId: 'test', kind: 'trace', firstCorrect: null, assisted: false })
   })
   it('keeps authored guides after clearing input and does not infer stroke order for unprepared letters', () => {
@@ -159,7 +313,7 @@ describe('Kids activity evidence', () => {
     fireEvent.click(screen.getByRole('button', { name: '녹음 없이 소리 내어 말했어요' }))
     expect(complete).toHaveBeenCalledWith({ activityId: 'test', kind: 'repeat', firstCorrect: null, assisted: false })
   })
-  it('reads individual book words and records only exposure', () => {
+  it('reads individual book words and records only exposure', async () => {
     const complete = vi.fn(), play = vi.fn()
     const activity: KidsActivity = { ...base, kind: 'book', pages: [{ image: '/kids/media/test/sun.svg', imageAlt: '해', audio, words: [sun], hotspots: [{ wordIndex: 0, x: 50, y: 50 }] }] }
     render(<KidsActivityView activity={activity} play={play} onComplete={complete} />)
@@ -170,10 +324,10 @@ describe('Kids activity evidence', () => {
     expect(host.querySelector('.kids-book-frame .kids-book-picture img')).not.toBeNull()
     expect(Array.from(host.querySelectorAll('button')).every(button => button.textContent === '')).toBe(true)
     expect(host.querySelector('.kids-book-words')).toBeNull()
-    fireEvent.click(screen.getByRole('button', { name: '다음 활동' }))
+    await act(async () => { screen.getByRole('button', { name: '다음 활동' }).dispatchEvent(new MouseEvent('click', { bubbles: true })) })
     expect(complete).toHaveBeenCalledWith({ activityId: 'test', kind: 'book', firstCorrect: null, assisted: false })
   })
-  it('preserves page and hotspot audio bindings and clears the previous page selection', () => {
+  it('preserves page and hotspot audio bindings and clears the previous page selection', async () => {
     const complete = vi.fn(), play = vi.fn()
     const firstPage = { image: '/kids/media/test/sun.svg', imageAlt: '해', audio: '/kids/media/test/day.wav', words: [{ ...sun, audio: '/kids/media/test/sun.wav' }], hotspots: [{ wordIndex: 0, x: 35, y: 40 }] }
     const secondPage = { image: '/kids/media/test/moon.svg', imageAlt: '달', audio: '/kids/media/test/night.wav', words: [{ ...moon, audio: '/kids/media/test/moon.wav' }], hotspots: [{ wordIndex: 0, x: 65, y: 45 }] }
@@ -181,7 +335,7 @@ describe('Kids activity evidence', () => {
     fireEvent.click(screen.getByRole('button', { name: 'sun 듣기' }))
     expect(play).toHaveBeenLastCalledWith(firstPage.words[0].audio)
     expect((screen.getByRole('button', { name: 'sun 듣기' }) as HTMLElement).style.left).toBe('35%')
-    fireEvent.click(screen.getByRole('button', { name: '다음 활동' }))
+    await act(async () => { screen.getByRole('button', { name: '다음 활동' }).dispatchEvent(new MouseEvent('click', { bubbles: true })) })
     expect(complete).not.toHaveBeenCalled()
     expect(host.querySelector('.kids-book-picture')?.getAttribute('data-page')).toBe('1')
     expect(screen.getByRole('button', { name: 'moon 듣기' }).getAttribute('data-active')).toBe('false')

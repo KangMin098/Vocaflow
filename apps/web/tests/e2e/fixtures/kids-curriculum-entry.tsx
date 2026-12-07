@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { KidsActivityView } from '../../../src/components/kids/Activities'
+import { KidsCoursePlayer, KidsComplete } from '../../../src/components/kids/KidsApp'
 import { KidsUnitQuiz, KidsQuizSupport } from '../../../src/components/kids/KidsUnitQuiz'
 import { KidsFigure } from '../../../src/components/kids/KidsFigure'
 import { Moru } from '../../../src/components/kids/Moru'
@@ -11,7 +12,7 @@ import type { KidsActivity, KidsAttempt, KidsUnitQuiz as Quiz } from '../../../s
 import { KIDS_COURSES } from '../../../src/app/kids/_data/catalog'
 import { CONTENT_WORDS, OBJECT_WORDS, quizWord } from '../../../src/app/kids/_data/content-words'
 
-type Scene = { kind: 'book' | 'trace' | 'atlas' | 'quiz' | 'support'; unit?: string; variant?: boolean; supportIndex?: number }
+type Scene = { kind: 'book' | 'trace' | 'atlas' | 'quiz' | 'support' | 'player' | 'complete'; unit?: string; variant?: boolean; supportIndex?: number }
 interface FixtureState { quizzes: Quiz[]; events: { type: string; payload: unknown }[]; audioPlayed: string[]; audioFailed: string[]; media: HTMLMediaElement[]; audioErrors: { path: string; name: string; code: number | null }[]; mount: (scene: Scene) => void }
 declare global { interface Window { kidsCurriculumFixture: FixtureState } }
 const fixture = window.kidsCurriculumFixture
@@ -32,7 +33,7 @@ window.addEventListener('kids-fixture-refresh', () => fixture.events.push({ type
 
 function ActivitySurface({ activity }: { activity: KidsActivity }) {
   const { play } = useKidsAudio()
-  return <main className="kids-world kids-course" aria-label="UI fixture activity"><header className="kids-course-header"><span /><div className="kids-progress">{[0, 1, 2, 3, 4].map(index => <span key={index} data-active={index === 0} />)}</div><span /></header><section className="kids-activity-stage"><KidsActivityView activity={activity} play={src => void play(src)} onComplete={(attempt: KidsAttempt) => fixture.events.push({ type: 'activity-complete', payload: attempt })} /></section><aside className="kids-guide"><Moru mood="welcome" /></aside></main>
+  return <main className="kids-world kids-course" aria-label="UI fixture activity"><header className="kids-course-header"><span /><div className="kids-progress">{[0, 1, 2, 3, 4].map(index => <span key={index} data-active={index === 0} />)}</div><span /></header><section className="kids-activity-stage"><KidsActivityView activity={activity} play={src => void play(src)} onComplete={(attempt: KidsAttempt) => { fixture.events.push({ type: 'activity-complete', payload: attempt }) }} /></section><aside className="kids-guide"><Moru mood="welcome" /></aside></main>
 }
 
 function SceneView({ scene }: { scene: Scene }) {
@@ -46,6 +47,8 @@ function SceneView({ scene }: { scene: Scene }) {
     return { correct: !rejected, state: { fixtureOnly: true } }
   }} />
   const course = KIDS_COURSES.find(item => item.id === `${scene.unit ?? 'colors'}-v0-01`)!
+  if (scene.kind === 'player') return <KidsCoursePlayer course={course} initialProgress={0} onProgress={async index => { fixture.events.push({ type: 'activity-saved', payload: index }) }} />
+  if (scene.kind === 'complete') return <KidsComplete course={course} />
   const activity = scene.kind === 'trace'
     ? KIDS_COURSES.flatMap(item => item.activities).find(item => item.kind === 'trace' && item.letter === 'E')!
     : course.activities.find(item => item.kind === 'book')!

@@ -11,7 +11,7 @@ const web = path.resolve(__dirname, '../..')
 const root = path.resolve(web, '../..')
 const requireTool = createRequire(path.join(web, 'package.json'))
 const origin = new URL(process.env.PLAYWRIGHT_BASE_URL ?? 'http://localhost:3200').origin
-type Scene = { kind: 'book' | 'trace' | 'atlas' | 'quiz' | 'support'; unit?: string; variant?: boolean; supportIndex?: number }
+type Scene = { kind: 'book' | 'trace' | 'atlas' | 'quiz' | 'support' | 'player' | 'complete'; unit?: string; variant?: boolean; supportIndex?: number }
 type BrowserFixture = { quizzes: KidsUnitQuiz[]; events: { type: string; payload: unknown }[]; audioPlayed: string[]; audioFailed: string[]; mount: (scene: Scene) => void }
 let script: string, css: string, quizzes: KidsUnitQuiz[]
 test.use({ trace: 'off', video: 'off' })
@@ -26,7 +26,7 @@ test.beforeAll(async () => {
   const bundle = await build({ entryPoints: [path.join(__dirname, 'fixtures/kids-curriculum-entry.tsx')], bundle: true, write: false, format: 'iife', jsx: 'automatic', alias: { '@': path.join(web, 'src'), 'next/image': shim, 'next/link': shim, 'next/navigation': shim, '@/lib/analytics/client': shim }, define: { 'process.env.NODE_ENV': '"development"' } })
   script = bundle.outputFiles![0].text
   // Real Kids styles in the same order as /kids/layout.tsx, plus browser-reset essentials.
-  css = 'html,body{margin:0;padding:0}button,input{font:inherit}button{cursor:pointer}*{box-sizing:border-box}' + ['kids.css', 'kids-tablet.css'].map(name => readFileSync(path.join(web, 'src/components/kids', name), 'utf8')).join('\n')
+  css = 'html,body{margin:0;padding:0}button,input{font:inherit}button{cursor:pointer}*{box-sizing:border-box}' + ['kids.css', 'kids-tablet.css', 'kids-delight.css'].map(name => readFileSync(path.join(web, 'src/components/kids', name), 'utf8')).join('\n')
 })
 
 async function mount(page: Page, scene: Scene) {
@@ -85,6 +85,49 @@ test('Kids curriculum UI fixture: real books, E guide, object atlases and quiz/s
       await page.evaluate(data => { (window as unknown as { kidsCurriculumFixture: Partial<BrowserFixture> }).kidsCurriculumFixture = { quizzes: data, events: [], audioPlayed: [], audioFailed: [] } }, quizzes)
       await page.addScriptTag({ url: `${origin}/__kids-curriculum-fixture.js` })
       await expect(page.locator('.kids-book-scene')).toBeVisible()
+      await test.step('Pip action invitation, supportive retries and large completion choices', async () => {
+        await mount(page, { kind: 'player', unit: 'colors' })
+        await expect(page.getByTestId('kids-activity-invitation')).toHaveAttribute('data-kind', 'listen')
+        await capture(page, info, 'listen-invitation')
+        await page.getByRole('button', { name: '안내 듣고 활동 시작', exact: true }).click()
+        await played(page, 1)
+        const wrong = page.getByRole('button', { name: '파랑', exact: true })
+        const correct = page.getByRole('button', { name: '빨강', exact: true })
+        await wrong.click(); await played(page, 2)
+        await expect(page.locator('.kids-guide')).toHaveAttribute('data-feedback', 'retry')
+        await expect(page.getByRole('button', { name: '다음 활동', exact: true })).toHaveCount(0)
+        await wrong.click(); await played(page, 3)
+        await expect(page.locator('.kids-guide')).toHaveAttribute('data-feedback', 'help')
+        await expect(correct).toHaveAttribute('data-choice-state', 'hint')
+        await expect(page.locator('.kids-prompt')).toHaveAttribute('data-speaking', 'true')
+        await capture(page, info, 'retry-with-pip-help')
+        await correct.click(); await played(page, 4)
+        await expect(page.locator('.kids-guide')).toHaveAttribute('data-feedback', 'correct')
+        await capture(page, info, 'found-and-next')
+        await page.getByRole('button', { name: '다음 활동', exact: true }).click()
+        await expect(page.getByTestId('kids-activity-invitation')).toHaveAttribute('data-kind', 'trace')
+        await expect.poll(() => page.evaluate(() => (window as unknown as { kidsCurriculumFixture: BrowserFixture }).kidsCurriculumFixture.events.filter(event => event.type === 'activity-saved').length)).toBe(1)
+        await capture(page, info, 'trace-invitation')
+        await mount(page, { kind: 'complete', unit: 'colors' })
+        const choices = page.locator('.kids-complete-choice')
+        await expect(choices).toHaveCount(3)
+        for (const choice of await choices.all()) {
+          const box = await choice.boundingBox()
+          expect(box!.width).toBeGreaterThanOrEqual(64); expect(box!.height).toBeGreaterThanOrEqual(64)
+        }
+        const size = await page.evaluate(() => ({ width: innerWidth, content: document.documentElement.scrollWidth, height: innerHeight, contentHeight: document.documentElement.scrollHeight }))
+        expect(size.content).toBeLessThanOrEqual(size.width + 1)
+        expect(size.contentHeight).toBeLessThanOrEqual(size.height + 1)
+        await capture(page, info, 'large-completion-choices')
+        await page.emulateMedia({ reducedMotion: 'reduce' })
+        await mount(page, { kind: 'player', unit: 'colors' })
+        await page.getByRole('button', { name: '안내 듣고 활동 시작', exact: true }).click(); await played(page, 1)
+        await page.getByRole('button', { name: '파랑', exact: true }).click(); await played(page, 2)
+        const motion = await page.locator('.kids-guide .kids-character').evaluate(element => ({ animation: getComputedStyle(element).animationName, transform: getComputedStyle(element).transform }))
+        expect(motion.animation).toBe('kids-gentle-feedback')
+        expect(motion.transform).toBe('none')
+        await page.emulateMedia({ reducedMotion: 'no-preference' })
+      })
       expect(quizzes).toHaveLength(4)
       for (const quiz of quizzes) for (const question of quiz.questions) expect(Object.keys(question).sort()).toEqual(['choices', 'id', 'promptAudio'])
 

@@ -2,6 +2,9 @@
 
 ## Kids 패드 (2026-12-07)
 
+- 감성·반응 품질 후속: [토도 공식 구성 안내](https://www.todoclassroom.com/todoenglish/intro), [공식 커리큘럼](https://www.todoclassroom.com/todoenglish/curri)을 2026-12-07 확인했다. 데일리 코스·다양한 활동·소리/말하기 중심의 친숙함을 참고하고 그림·캐릭터·레벨 체계는 복사하지 않는다. 실제 토도 앱의 유료 로그인 흐름이나 반응 속도를 실측한 증거로 쓰지 않는다.
+- 전후: 기존 `kids-b5-live-verified`의 빈 활동 시작/작은 완료 선택 → `kids-delight-live`의 실제 계정 활동 예고·큰 책/홈 선택. 자체 Pip·원본 그림책·기존 단추를 재구성했으며 새 외부 원화는 없다. `kids-delight-ui-verified`는 실제 소리·화면을 쓰는 UI fixture로, 두 오답 뒤 도움·정답 뒤 다음·64px 선택·세로 한 화면·동작 줄이기의 페이드를 검증했다. 캡처를 직접 열어 비교했으며 이 화면 전용 골든/자기 포트폴리오 기준은 없다. 초기 UI 실행의 명칭 오기와 reduced-motion 선택자 우선순위 실패는 보존하고 최종 통과 수에 넣지 않는다.
+
 - [토도영어 공식 소개](https://www.todoclassroom.com/todoenglish/intro): 공식 홈 그림과 데일리 코스·그림책·형성 평가 설명을 확인했다. 오늘 코스 중심 진입, 그림 메뉴, 학습 뒤 자유롭게 다시 읽는 흐름을 `/kids`에 적용한다. 이번 회차는 공식 공개 자료 확인이며 유료 앱 내부·7일 체험의 직접 실측을 주장하지 않는다. 상용 그림·캐릭터·음원·콘텐츠는 제품에 넣지 않는다.
 - [Khan Academy Kids 학습 길](https://khankids.zendesk.com/hc/en-us/articles/360048828572-Learn-more-about-the-Learning-Path): 큰 재생 진입과 어려울 때 도움을 제공하는 동작을 참고했다. 현재 구현은 두 번 놓친 선택의 그림 강조·동일 낱말 재청취이며 적응형 커리큘럼 전체를 구현했다고 하지 않는다.
 - 적용 범위는 Kids 전용 셸·홈·5활동·코스 끝·책 재생·방 미리보기다. 기존 다중 프로필과 안전 낱말·V-Level·DB 이어하기를 결합한다. 원화는 Codex 내장 이미지 생성으로 새로 만들고 프롬프트·해시는 `scripts/kids/island-media.json`에 남긴다.
